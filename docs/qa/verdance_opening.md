@@ -19,6 +19,16 @@ and [globe](../../tools/walk_map.gd) checks sent trackpad events at
 1440 × 900 on Linux. The globe counted each gesture once. Finder launch,
 physical input and Metal performance still need a Mac.
 
+In Command view, pan with WASD, then aim with the trackpad. Press V on a
+dirty block and check the robot's name. Press again on the same block.
+The existing assignment should hold and the heading should explain why.
+Try a clean block and an inaccessible one. Leave Command view and check
+that V opens Lens again. On a controller, check right-stick click, then
+remap Lens to a paint button and verify that painting still works.
+The [Command tests](../../tests/test_v8bot.gd) exercise these inputs with
+a staged crew. The layout audit runs keyboard, PlayStation and named
+worker replies with an event active at five resolutions and four scales.
+
 ## From the first driver to the Workshop
 
 ### Two optional hires

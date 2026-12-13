@@ -400,3 +400,93 @@ func test_middle_click_never_steals_a_job_or_redirects_a_distant_bases_crew() ->
 	assert_true(next.is_empty() or next.name == first.name)
 	assert_eq(crew._claimed[goal], first.name)
 	assert_eq(crew.robots().filter(func(x: Dictionary) -> bool: return int(x.job) == goal).size(), 1)
+
+
+func test_command_dispatch_uses_the_reticle_without_painting(device: String = use_parameters(["keyboard", "pad", "mouse"])) -> void:
+	var fixture := _three_and_a_zone()
+	var crew: SphereCrew = fixture[0]
+	var goal: int = fixture[2]
+	var cmd := _painter(crew, goal)
+	crew.cells.set_state(goal, 0)
+	crew.cells.set_junk(goal, 1.0)
+	assert_false(crew._claimed.has(goal))
+	var center := get_viewport().get_visible_rect().size * 0.5
+	var motion := InputEventMouseMotion.new()
+	motion.relative = Vector2(14, 0)
+	cmd._unhandled_input(motion)
+	assert_false(cmd.centered())
+	match device:
+		"keyboard":
+			var pan := Settings._key(KEY_W)
+			pan.pressed = true
+			cmd._unhandled_input(pan)
+			assert_true(cmd.centered())
+			var key := Settings._key(KEY_V)
+			key.pressed = true
+			key.echo = true
+			cmd._unhandled_input(key)
+			assert_false(crew._claimed.has(goal), "held keys cannot dispatch again")
+			key.echo = false
+			cmd._unhandled_input(key)
+			assert_false(cmd.using_pad)
+		"pad":
+			cmd.cam.input_enabled = false
+			_pad_edge(cmd, JOY_BUTTON_RIGHT_STICK)
+			assert_false(crew._claimed.has(goal), "a menu blocks orders")
+			cmd.cam.input_enabled = true
+			_pad_edge(cmd, JOY_BUTTON_RIGHT_STICK)
+			assert_true(cmd.using_pad)
+		"mouse":
+			_mouse_edge(cmd, center, MOUSE_BUTTON_MIDDLE, true)
+			_mouse_edge(cmd, center, MOUSE_BUTTON_MIDDLE, false)
+	assert_eq(crew.robots().filter(func(u: Dictionary) -> bool: return int(u.job) == goal).size(), 1)
+	assert_true(crew._claimed.has(goal))
+	assert_false(cmd.zone_here())
+	assert_false(cmd.cam.lens_view)
+	var name_ := str(crew._claimed[goal])
+	var lines := CommandOverlay.hint_lines(cmd)
+	assert_string_contains(lines[0], name_)
+	assert_string_contains(lines[0], "On my way")
+	cmd._dispatch(goal)
+	assert_eq(crew._claimed[goal], name_)
+	assert_string_contains(cmd.dispatch_hint, "Already assigned")
+	assert_eq(CommandOverlay.hint_lines(cmd)[2], lines[2])
+	cmd._dispatch(-1)
+	assert_string_contains(cmd.dispatch_hint, "Pick a block")
+	cmd._process(2.1)
+	assert_eq(cmd.dispatch_hint, "")
+
+
+func test_command_hints_follow_pad_family_and_live_dispatch_binding() -> void:
+	var style := Settings.glyph_style
+	var original := InputMap.action_get_events("lens_view")
+	var cmd := _painter(_crew(), 100)
+	cmd.crew.units.append({"role": "water"})
+	cmd.using_pad = true
+	Settings.glyph_style = PadGlyphs.Style.PLAYSTATION
+	var hints := CommandOverlay.hint_lines(cmd)
+	assert_string_contains(hints[1], "Cross")
+	assert_string_contains(hints[1], "Square")
+	assert_string_contains(hints[2], "Triangle")
+	assert_string_contains(hints[2], "R3")
+	Settings.glyph_style = PadGlyphs.Style.SWITCH
+	hints = CommandOverlay.hint_lines(cmd)
+	assert_string_contains(hints[1], "Hold B")
+	assert_string_contains(hints[1], "Hold Y")
+	assert_string_contains(hints[2], "X ·")
+	assert_string_contains(hints[2], "RS")
+	cmd.crew.units.pop_back()
+	Settings.set_binding("lens_view", Settings._joy(JOY_BUTTON_X))
+	assert_null(SphereCommand.dispatch_binding(true), "erase still owns this button")
+	_pad_edge(cmd, JOY_BUTTON_A)
+	assert_true(cmd.zone_here())
+	_pad_edge(cmd, JOY_BUTTON_X)
+	assert_false(cmd.zone_here())
+	cmd.using_pad = false
+	var key := Settings._key(KEY_J)
+	Settings.set_binding("lens_view", key)
+	assert_string_contains(CommandOverlay.hint_lines(cmd)[2], Settings.event_label(key) + " / ")
+	Settings.set_binding("lens_view", Settings._key(KEY_MINUS))
+	assert_null(SphereCommand.dispatch_binding(false), "the robot count still owns minus")
+	Settings._set_events("lens_view", original)
+	Settings.glyph_style = style

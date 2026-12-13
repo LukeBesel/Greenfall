@@ -496,7 +496,22 @@ func _command_pass() -> void:
 	if ov == null:
 		_report("command", "missing", "Command view overlay", "")
 	else:
+		# Long controller glyph names need their own pass. Keep the device
+		# chosen by the player outside the staged Command audit.
+		var was_pad := ov.cmd.using_pad
+		var style := Settings.glyph_style
+		ov.cmd.using_pad = false
 		await _each_size("command", func(cfg: String) -> void: await _check_command(cfg, ov, hud))
+		ov.cmd.using_pad = true
+		Settings.glyph_style = PadGlyphs.Style.PLAYSTATION
+		await _each_size("command-pad", func(cfg: String) -> void: await _check_command(cfg, ov, hud))
+		ov.cmd.dispatch_hint = "Sprocket-99  ·  " + tr("On my way to work.")
+		ov.cmd._hint_left = 60.0
+		await _each_size("command-reply", func(cfg: String) -> void: await _check_command(cfg, ov, hud))
+		ov.cmd.dispatch_hint = ""
+		ov.cmd._hint_left = 0.0
+		ov.cmd.using_pad = was_pad
+		Settings.glyph_style = style
 	cam.view = "follow"
 	so.get("crews").call("on_view", so)
 	await _wait_s(1.5)

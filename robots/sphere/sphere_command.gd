@@ -7,7 +7,8 @@ extends Node
 ## While the view is on, the streamer's hex outlines are shown (SphereStreamer.outlines).
 ## Input (when `input_enabled`): move keys / left stick pan the view away from Lumi (who stands
 ## still meanwhile), left drag paints the selected role's zone, right drag erases it, middle click
-## sends the nearest robot to the hex, Tab cycles the role, interact (E) recentres on Lumi.
+## or Lens View (V / right stick click) sends the nearest robot to the highlighted hex.
+## Tab cycles the role, interact (E) recentres on Lumi.
 ## CommandOverlay draws the robots (clustered when they crowd), the zone and the role label.
 
 signal cell_picked(cell: int)
@@ -28,6 +29,9 @@ var _paint: int = 0  # 1 paint, -1 erase
 ## erases, Y cycles the role (the flat Command view's pad scheme). A kid on a pad could not
 ## paint a zone at all, so "Send your robot to work" never finished.
 var using_pad: bool = false
+var _keyboard_aim := false
+var dispatch_hint := ""
+var _hint_left := 0.0
 var _pad_paint: int = 0
 var _was_command: bool = false
 ## Lumi's input: off while commanding, so the move keys pan the view instead of walking.
@@ -87,6 +91,7 @@ func roles() -> Array[String]:
 
 
 func next_role() -> void:
+	dispatch_hint = ""
 	var rs: Array[String] = roles()
 	role = rs[(rs.find(role) + 1) % rs.size()]
 	cancel_stroke()
@@ -172,10 +177,40 @@ func cancel_stroke() -> void:
 	_pad_paint = 0
 
 
+## Keyboard panning and the controller share a reticle. Moving the
+## pointer lets a trackpad user point at a hex and press V instead.
+func centered() -> bool:
+	return using_pad or _keyboard_aim
+
+
+func _aim_point(vp: Viewport) -> Vector2:
+	return vp.get_visible_rect().size * 0.5 if centered() else vp.get_mouse_position()
+
+
+## The lens only operates in Follow. Reuse its binding here unless
+## it has been remapped onto one of Command's fixed controls.
+static func dispatch_binding(pad: bool) -> InputEvent:
+	var ev := Settings.binding("lens_view", pad)
+	if ev is InputEventJoypadButton and ev.button_index in [JOY_BUTTON_A, JOY_BUTTON_B, JOY_BUTTON_X, JOY_BUTTON_Y, JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_RIGHT]:
+		return null
+	if ev is InputEventKey and KeyNames.code_of(ev) in [KEY_TAB, KEY_MINUS, KEY_KP_SUBTRACT, KEY_EQUAL, KEY_PLUS, KEY_KP_ADD]:
+		return null
+	if ev is InputEventMouseButton and ev.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT, MOUSE_BUTTON_MIDDLE]:
+		return null
+	return ev
+
+
 func _process(_delta: float) -> void:
 	var on: bool = is_active()
+	if not dispatch_hint.is_empty():
+		_hint_left -= _delta
+		if not on or _hint_left <= 0.0:
+			dispatch_hint = ""
 	if on != _was_command:
 		_was_command = on
+		if on:
+			using_pad = Settings.last_input_pad
+			_keyboard_aim = true
 		if streamer:
 			streamer.outlines = on
 		cancel_stroke()
@@ -197,7 +232,7 @@ func _process(_delta: float) -> void:
 	var vp: Viewport = cam.get_viewport()
 	if vp == null:
 		return
-	var at: Vector2 = vp.get_visible_rect().size * 0.5 if using_pad else vp.get_mouse_position()  # [v3qa]
+	var at := _aim_point(vp)
 	hover_cell = pick_cell(cam.camera, at, surface, grid)
 	var paint: int = _pad_paint if using_pad else _paint
 	if paint != 0 and (using_pad or _count_button(at) == 0):
@@ -220,6 +255,7 @@ func _brush(cell: int, paint: int) -> void:
 		return
 	if paint > 0 and not (crew.zones.get(role, {}) as Dictionary).has(cell):
 		painted_now += 1
+	dispatch_hint = ""
 	crew.set_zone_cell(role, cell, paint > 0)
 
 
@@ -227,12 +263,34 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not input_enabled or not is_active() or not cam.input_enabled:
 		cancel_stroke()
 		return
-	if event is InputEventJoypadButton or (event is InputEventJoypadMotion and absf((event as InputEventJoypadMotion).axis_value) > 0.4):
+	var send := event.is_action_pressed("lens_view")
+	if event is InputEventJoypadButton or (event is InputEventJoypadMotion and (send or absf(event.axis_value) > 0.4)):
 		using_pad = true  # [v3qa]
 		_paint = 0
 	elif event is InputEventMouseMotion and (event as InputEventMouseMotion).relative.length() > 2.0 or event is InputEventMouseButton:
 		using_pad = false
+		_keyboard_aim = false
 		_pad_paint = 0
+	elif event is InputEventKey and event.pressed and not event.echo:
+		if using_pad or (_paint == 0 and (event.is_action_pressed("move_left") or event.is_action_pressed("move_right")
+				or event.is_action_pressed("move_forward") or event.is_action_pressed("move_back"))):
+			_keyboard_aim = true
+		using_pad = false
+		_pad_paint = 0
+	if send and dispatch_binding(using_pad):
+		if event is InputEventJoypadMotion and not Input.is_action_just_pressed_by_event("lens_view", event):
+			return
+		if is_inside_tree():
+			get_viewport().set_input_as_handled()
+		if crew and cam.camera:
+			var point := _aim_point(cam.get_viewport())
+			if not centered() and _count_button(point) != 0:
+				return
+			var cell := pick_cell(cam.camera, point, surface, grid)
+			_dispatch(cell)
+			if cell >= 0:
+				cell_picked.emit(cell)
+		return
 	if event is InputEventJoypadButton:  # [v3qa] A paint, X erase, Y next role
 		var jb: InputEventJoypadButton = event
 		# Y and Tab also open the workbench in Follow. A also interacts.
@@ -295,15 +353,32 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif mb.button_index == MOUSE_BUTTON_RIGHT:
 			_paint = -1
 			_brush(c, _paint)
-		elif mb.button_index == MOUSE_BUTTON_MIDDLE and c >= 0:
-			order_nearest(c)
+		elif mb.button_index == MOUSE_BUTTON_MIDDLE:
+			_dispatch(c)
 		if c >= 0:
 			cell_picked.emit(c)
 	elif event.is_action_pressed("interact"):
 		cam.recenter_command()
 
 
-## A middle click redirects one free worker at the destination yard.
+## Reuse the instruction line so orders never queue over story dialogue.
+func _dispatch(cell: int) -> void:
+	var worker := order_nearest(cell)
+	_hint_left = 2.0
+	if not worker.is_empty():
+		dispatch_hint = str(worker.name) + "  ·  " + tr("On my way to work.")
+		Audio.play("focus", 1.2, -10.0)
+		return
+	if crew and crew._claimed.has(cell):
+		dispatch_hint = str(crew._claimed[cell]) + "  ·  " + tr("Already assigned.")
+	elif not crew or not grid or cell < 0 or cell >= grid.cell_count() or not crew.wants(role, cell):
+		dispatch_hint = tr("Pick a block with work for this robot.")
+	else:
+		dispatch_hint = tr("No available robot can reach this block.")
+	Audio.play("buzz", 1.2, -10.0)
+
+
+## Redirect one free worker at the destination yard.
 ## Share the zone travel metric. Straight-line proximity across a river
 ## can point at a longer road, or a crew that cannot reach this bank.
 func order_nearest(cell: int) -> Dictionary:

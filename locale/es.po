@@ -663,8 +663,8 @@ msgstr "FLOREZCAMOS JUNTOS"
 msgid "LIGHT  WATER  LIFE"
 msgstr "LUZ  AGUA  VIDA"
 
-#: planet/orbit_layers.gd:281 planet/sites/orbit_sites.gd:398 robots/sphere/command_overlay.gd:181
-#: robots/sphere/command_overlay.gd:262 story/treasures.gd:218 ui/bench_bots.gd:233
+#: planet/orbit_layers.gd:281 planet/sites/orbit_sites.gd:398 robots/sphere/command_overlay.gd:180
+#: robots/sphere/command_overlay.gd:261 story/treasures.gd:218 ui/bench_bots.gd:233
 msgid "Base %d"
 msgstr "Base %d"
 
@@ -854,7 +854,7 @@ msgstr "Repara un puesto aquí: %d / %d"
 msgid "Build on the marked spot: %s (%s)"
 msgstr "Construye en el lugar marcado: %s (%s)"
 
-#: planet/sites/hub_purpose.gd:295 robots/sphere/command_overlay.gd:123
+#: planet/sites/hub_purpose.gd:295 robots/sphere/command_overlay.gd:122
 msgid "Build a robot at the Bot Bay"
 msgstr "Construye un robot en la Bahía de robots"
 
@@ -870,7 +870,7 @@ msgstr "Mejora el cohete y luego despierta: %s"
 msgid "Wake the %s (%s)"
 msgstr "Despierta: %s (%s)"
 
-#: planet/sites/hub_purpose.gd:351 tools/ui_audit_run.gd:709
+#: planet/sites/hub_purpose.gd:351 tools/ui_audit_run.gd:724
 msgid "E   Wake the %s  (%s)"
 msgstr "E   Despertar: %s  (%s)"
 
@@ -1470,7 +1470,8 @@ msgstr "Todavía no."
 msgid "Crew shuttle"
 msgstr "Transporte de robots"
 
-#: robots/fabricator/bot_fabricator.gd:511 robots/sphere/crew_talk.gd:115
+#: robots/fabricator/bot_fabricator.gd:511 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:369
+#: tools/ui_audit_run.gd:508
 msgid "On my way to work."
 msgstr "Voy de camino al trabajo."
 
@@ -1543,7 +1544,7 @@ msgstr "Siguiente"
 msgid "Cleaners"
 msgstr "Limpiadores"
 
-#: robots/sphere/command_overlay.gd:17 robots/sphere/command_overlay.gd:265 robots/sphere/crew_talk.gd:71
+#: robots/sphere/command_overlay.gd:17 robots/sphere/command_overlay.gd:264 robots/sphere/crew_talk.gd:71
 #: ui/bench_bots.gd:357 ui/bench_bots.gd:693 ui/coin_flight.gd:145
 #: ui/currency_cluster.gd:300
 msgid "Haulers"
@@ -1577,84 +1578,88 @@ msgstr "Pinta dónde regar."
 msgid "Paint the water to skim first."
 msgstr "Pinta el agua que hay que limpiar primero."
 
-#: robots/sphere/command_overlay.gd:117
+#: robots/sphere/command_overlay.gd:116
 msgid "ROBOT COMMAND"
 msgstr "MANDO DE ROBOTS"
 
-#: robots/sphere/command_overlay.gd:120
+#: robots/sphere/command_overlay.gd:119
 msgid "No robots here yet."
 msgstr "Aún no hay robots aquí."
 
-#: robots/sphere/command_overlay.gd:123 story/objectives.gd:592 data/objectives.json:objectives[bench2].text
+#: robots/sphere/command_overlay.gd:122 story/objectives.gd:592 data/objectives.json:objectives[bench2].text
 msgid "Build the Bot Bay"
 msgstr "Construye la bahía de robots"
 
-#: robots/sphere/command_overlay.gd:127 robots/sphere/command_overlay.gd:269 story/launch_jobs.gd:152
+#: robots/sphere/command_overlay.gd:126 robots/sphere/command_overlay.gd:268 story/launch_jobs.gd:152
 msgid "%d robot"
 msgid_plural "%d robots"
 msgstr[0] "%d robot"
 msgstr[1] "%d robots"
 
-#: robots/sphere/command_overlay.gd:131 ui/bench_bots.gd:705
+#: robots/sphere/command_overlay.gd:130 ui/bench_bots.gd:705
 msgid "About %d hexes an hour"
 msgstr "Unos %d hexágonos por hora"
 
-#: robots/sphere/command_overlay.gd:151
+#: robots/sphere/command_overlay.gd:150
 msgid "Bales in transit"
 msgstr "Pacas en camino"
 
-#: robots/sphere/command_overlay.gd:184 ui/bench_bots.gd:441 ui/bench_bots.gd:644
+#: robots/sphere/command_overlay.gd:183 ui/bench_bots.gd:441 ui/bench_bots.gd:644
 #: data/fabricator.json:name
 msgid "Bot Fabricator"
 msgstr "Fabricador de bots"
 
-#: robots/sphere/command_overlay.gd:221
+#: robots/sphere/command_overlay.gd:220
 msgid "Robots here: all %d"
 msgstr "Robots aquí: todos (%d)"
 
-#: robots/sphere/command_overlay.gd:222
+#: robots/sphere/command_overlay.gd:221
 msgid "Robots here: %d of %d"
 msgstr "Robots aquí: %d de %d"
 
-#: robots/sphere/command_overlay.gd:225
+#: robots/sphere/command_overlay.gd:224
 msgid "%d on the way, %d working here"
 msgstr "%d en camino, %d trabajando aquí"
 
-#: robots/sphere/command_overlay.gd:228
+#: robots/sphere/command_overlay.gd:227
 msgid "D-pad left / right: how many come"
 msgstr "Cruceta izquierda / derecha: cuántos vienen"
 
-#: robots/sphere/command_overlay.gd:229
+#: robots/sphere/command_overlay.gd:228
 msgid "Click - or + (or keys - +): how many come"
 msgstr "Haz clic en - o + (o teclas - +): cuántos vienen"
 
-#: robots/sphere/command_overlay.gd:258
+#: robots/sphere/command_overlay.gd:257
 msgid "OTHER BASES"
 msgstr "OTRAS BASES"
 
-#: robots/sphere/command_overlay.gd:270 robots/sphere/crew_talk.gd:100
+#: robots/sphere/command_overlay.gd:269 robots/sphere/crew_talk.gd:100
 msgid "%d working"
 msgstr "%d trabajando"
 
-#: robots/sphere/command_overlay.gd:279
+#: robots/sphere/command_overlay.gd:278
 msgid "Your robots will work here first."
 msgstr "Tus robots trabajarán aquí primero."
 
-#: robots/sphere/command_overlay.gd:280
-msgid "Hold A: paint   Hold X: erase   %s: back"
-msgstr "Mantén A: pintar   Mantén X: borrar   %s: volver"
+#: robots/sphere/command_overlay.gd:283
+msgid "Hold %s to paint   Hold %s to erase   %s to go back"
+msgstr "Mantén %s para pintar   Mantén %s para borrar   %s para volver"
 
-#: robots/sphere/command_overlay.gd:281
+#: robots/sphere/command_overlay.gd:286
 msgid "Left mouse: paint   Right mouse: erase   %s: back"
 msgstr "Clic izquierdo: pintar   Clic derecho: borrar   %s: volver"
 
-#: robots/sphere/command_overlay.gd:283
-msgid "Y: next job"
-msgstr "Y: siguiente tarea"
+#: robots/sphere/command_overlay.gd:292 robots/sphere/command_overlay.gd:298
+msgid "%s · Send nearest robot"
+msgstr "%s · Enviar el robot más cercano"
 
-#: robots/sphere/command_overlay.gd:283
-msgid "Tab: next job"
-msgstr "Tab: siguiente tarea"
+#: robots/sphere/command_overlay.gd:296
+msgid "Click %s to send the nearest robot"
+msgstr "Pulsa %s para enviar el robot más cercano"
+
+#: robots/sphere/command_overlay.gd:301
+msgid "%s · Next job"
+msgstr "%s · Siguiente tarea"
 
 #: robots/sphere/crew_ride.gd:151 tools/walk_opening_drive.gd:461
 msgid "Pick up a robot here"
@@ -1812,6 +1817,18 @@ msgid "Your robots here cleaned %d hex and earned %s."
 msgid_plural "Your robots here cleaned %d hexes and earned %s."
 msgstr[0] "Tus robots de aquí limpiaron %d hexágono y ganaron %s."
 msgstr[1] "Tus robots de aquí limpiaron %d hexágonos y ganaron %s."
+
+#: robots/sphere/sphere_command.gd:373
+msgid "Already assigned."
+msgstr "Ya está asignado."
+
+#: robots/sphere/sphere_command.gd:375
+msgid "Pick a block with work for this robot."
+msgstr "Elige una manzana con trabajo para este robot."
+
+#: robots/sphere/sphere_command.gd:377
+msgid "No available robot can reach this block."
+msgstr "Ningún robot disponible puede llegar aquí."
 
 #: robots/sphere/sphere_fleet.gd:126 systems/camp/machine_reveal.gd:51
 msgid "%s built."
@@ -19629,6 +19646,15 @@ msgstr "Limpia el 30% de Tidewell"
 #: data/chains/tidewell.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewell al 30%"
+
+#~ msgid "Hold A: paint   Hold X: erase   %s: back"
+#~ msgstr "Mantén A: pintar   Mantén X: borrar   %s: volver"
+
+#~ msgid "Y: next job"
+#~ msgstr "Y: siguiente tarea"
+
+#~ msgid "Tab: next job"
+#~ msgstr "Tab: siguiente tarea"
 
 #~ msgid "A builder bot that makes more robots for your bases. Choose the mix, start the line and upgrade its arms at Bot Bay → Fabricator."
 #~ msgstr "Este robot fabrica robots para tus bases. Elige la proporción, inicia la producción y mejora los brazos en Bahía de robots → Fabricador."

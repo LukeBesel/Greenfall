@@ -1,27 +1,25 @@
 # How to play-test Greenfall
 
-There are two ways to play. Option A is quickest if you just want to play. Option B lets you see the latest changes right away.
+## Play the private Verdance build
 
-## Option A: download a ready-made build (no install)
+Use the ZIP shared with the playtest. The `codex/planet-one` branch does not publish the rolling GitHub release. The updater for that release can replace your private build with an older version.
 
-Every push to this branch builds the game automatically on GitHub.
+### On Mac
 
-1. Open the repository on GitHub, then the **Actions** tab, then the latest **Build game** run.
-2. Scroll to **Artifacts** and download the one for your computer:
-   - **Greenfall-Windows**: unzip it, then double-click `Greenfall.exe`. If Windows SmartScreen appears, click "More info", then "Run anyway". The build isn't code-signed.
-   - **Greenfall-macOS**: unzip it to get `Greenfall.app`. The first time, right-click it and choose **Open**, then **Open** again. It isn't notarized, so macOS asks once.
-   - **Greenfall-Linux**: unzip it, then run `chmod +x Greenfall.x86_64 && ./Greenfall.x86_64`.
-3. Keep the `.pck` file next to the program. The game data lives in it.
+1. Double-click `Greenfall-Mac-56add769.zip` in Finder. Inside the Greenfall folder, drag **Greenfall.app** to Applications. If an older copy is installed, keep both by naming the new copy **Greenfall Playtest.app**.
+2. Open the app. It supports Apple silicon and Intel. The app has an ad hoc signature and has not been notarized by Apple. If macOS blocks the first launch and you trust this copy, use **System Settings → Privacy & Security → Open Anyway** after trying to open it.
+3. Pick a fresh profile for testing or use **Continue**. Move with WASD. Hold **X** to scoop and press **C** for a bale once the Baler is installed. Both keys work in this ZIP even when the prompt shows a mouse button.
 
-## Option B: run the project in the Godot editor
+### On Windows or Linux
 
-1. Install **Godot 4.7.2** (standard build, not .NET) from https://godotengine.org/download/archive/4.7.2-stable/ . It's a single program; unzip it and run it.
-2. Get the code:
+Extract the whole `Greenfall-491b38d6.zip` folder. Keep `Greenfall.pck` beside the programs. On Windows open `Greenfall.exe`. On Linux run `chmod +x Greenfall.x86_64 && ./Greenfall.x86_64` in the extracted folder.
+
+## Run the latest branch in Godot
+
+1. Install the [standard build of Godot 4.7.2](https://godotengine.org/download/archive/4.7.2-stable/).
+2. From a new directory with access to the private repository, run
    ```bash
-   git clone https://github.com/LukeBesel/Greenfall.git
-   ```
-   ```bash
-   cd Greenfall && git checkout claude/kind-wright-rhxixd
+   git clone --branch codex/planet-one --single-branch https://github.com/LukeBesel/Greenfall.git
    ```
 3. Open Godot, click **Import**, pick `Greenfall/project.godot`. The first import takes a few minutes because all the textures get processed.
 4. Press **F5** (or the ▶ button, top right) to play.
@@ -37,22 +35,27 @@ Every push to this branch builds the game automatically on GitHub.
 | Press a bale | Right mouse / C | X |
 | Pick up / interact | E | A |
 | Drop | Q | B |
-| Tools: scoop / plant / water | 1 / 2 / 3, or mouse wheel (Ctrl + wheel zooms) | D-pad, or LB / RB (hold to zoom) |
-| More goals | G | Left stick click |
+| Zoom | Trackpad pinch or mouse wheel | LB / RB |
+| Juno scan / settings | Tap / hold F | Tap / hold left trigger |
+| More goals | G | Hold View or tap the touchpad |
 | Upgrades (at the workbench) | Tab or U | Y |
 | Command robots | B | D-pad down |
 | Survey hologram (planet map) | M | Back / Select |
 | Lens view | V | Right stick click |
-| Photo mode | P (or Pause menu > Photo mode) | Left stick click |
+| Photo mode | P | Pause menu |
 | Pause / settings | Esc | Start |
+
+### In Command view on the latest branch
+
+Press **B**, aim at a dirty block using the trackpad or pan with WASD, then press **V**. The nearest available robot for the selected job answers by name. Middle-click still works. On a controller, pan with the left stick and click the right stick to send a worker. Hold the paint or erase button for larger zones. Switch jobs with Tab or the indicated controller button. Press **B** on the keyboard to return to Lumi. The two ZIPs above predate the V shortcut.
 
 ## Good things to try in a first session
 
 - Watch the intro (Space skips it). Clean your first hex, press a bale, and sell it on the scale.
 - Buy an upgrade at the workbench in the shack.
 - Build a Scoopie and a Haul Bug (Bots tab), then press **B**. Pick the cleaners and drag over hexes to send them there.
-- Press **M** to see the planet hologram in Aurora's hand.
-- Follow the greenhouse signal to plant the first seed.
+- Open the map with **M**. Look for the two banks of the Wend and the next yard.
+- Wake the Gantry Crane, build the Bot Fabricator at the workbench, then start it at the Bot Bay. Watch the first automatic worker head to its job.
 - Settings (Esc, then Settings) covers volume, quality, fullscreen, mouse sensitivity and more.
 
 ## Saves

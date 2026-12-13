@@ -103,9 +103,8 @@ static func back_key(pad: bool) -> String:
 	for ev: InputEvent in InputMap.action_get_events("open_command") if InputMap.has_action("open_command") else []:
 		if pad and (ev is InputEventJoypadButton or ev is InputEventJoypadMotion):
 			return PadGlyphs.event_name(ev)
-		if not pad and ev is InputEventKey:
-			var k: InputEventKey = ev
-			return OS.get_keycode_string(k.physical_keycode if k.keycode == 0 else k.keycode)
+		if not pad and (ev is InputEventKey or ev is InputEventMouseButton):
+			return Settings.event_label(ev)
 	return "B"
 
 
@@ -271,17 +270,36 @@ static func other_bases(crew: SphereCrew, here: int) -> Array:
 	return out
 
 
-## How to paint, for the device in use: [what, how].
+## How to paint and direct one robot, for the device in use.
 static func hint_lines(p_cmd: SphereCommand) -> Array:
 	var pad: bool = p_cmd.using_pad
 	var what: String = TranslationServer.translate(str(PAINT_WHAT.get(p_cmd.role, PAINT_WHAT["clean"])))
 	if p_cmd.painted_now > 0:
 		what = TranslationServer.translate("Your robots will work here first.")
-	var how: String = TranslationServer.translate("Hold A: paint   Hold X: erase   %s: back") % back_key(true) if pad \
-		else TranslationServer.translate("Left mouse: paint   Right mouse: erase   %s: back") % back_key(false)
+	if not p_cmd.dispatch_hint.is_empty():
+		what = p_cmd.dispatch_hint
+	var how: String
+	if pad:
+		how = TranslationServer.translate("Hold %s to paint   Hold %s to erase   %s to go back") % [
+			PadGlyphs.event_name(Settings._joy(JOY_BUTTON_A)), PadGlyphs.event_name(Settings._joy(JOY_BUTTON_X)), back_key(true)]
+	else:
+		how = TranslationServer.translate("Left mouse: paint   Right mouse: erase   %s: back") % back_key(false)
+	var controls := PackedStringArray()
+	var binding := SphereCommand.dispatch_binding(pad)
+	if not pad:
+		var middle := Settings.event_label(Settings._mouse(MOUSE_BUTTON_MIDDLE))
+		var key := Settings.event_label(binding) + " / " if binding else ""
+		controls.append(TranslationServer.translate("%s · Send nearest robot") % (key + middle))
+	elif binding:
+		var label := PadGlyphs.event_name(binding)
+		if binding is InputEventJoypadButton and binding.button_index in [JOY_BUTTON_LEFT_STICK, JOY_BUTTON_RIGHT_STICK]:
+			controls.append(TranslationServer.translate("Click %s to send the nearest robot") % label)
+		else:
+			controls.append(TranslationServer.translate("%s · Send nearest robot") % label)
 	if p_cmd.roles().size() > 1:
-		how += "   " + (TranslationServer.translate("Y: next job") if pad else TranslationServer.translate("Tab: next job"))
-	return [what, how]
+		var next := PadGlyphs.event_name(Settings._joy(JOY_BUTTON_Y)) if pad else KeyNames.label(Settings._key(KEY_TAB))
+		controls.append(TranslationServer.translate("%s · Next job") % next)
+	return [what, how, "   ".join(controls)]
 
 
 func _text(pos: Vector2, text: String, fs: int, col: Color, centred: bool = false) -> float:
@@ -344,7 +362,7 @@ func _draw() -> void:
 			hp.append(hp[0])
 			draw_polyline(hp, Color(1, 1, 1, 0.95), 3.0, true)
 			draw_polyline(hp, Color(zcol, 0.95), 1.5, true)
-	if cmd.using_pad:  # [v3qa] the pad's cursor: a reticle at the screen centre
+	if cmd.centered():
 		var mid: Vector2 = size * 0.5
 		draw_arc(mid, 14.0, 0.0, TAU, 32, Color(zcol, 0.9), 2.5)
 		draw_line(mid - Vector2(22, 0), mid - Vector2(8, 0), Color(zcol, 0.9), 2.0)
@@ -451,17 +469,23 @@ func _draw() -> void:
 	var face := _font
 	var w0 := face.get_string_size(hints[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x
 	var w1 := face.get_string_size(hints[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
-	if maxf(w0, w1) > room:
+	var w2 := face.get_string_size(hints[2], HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
+	if maxf(maxf(w0, w1), w2) > room:
 		face = UITheme.face("cond_semibold")
 		w0 = face.get_string_size(hints[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x
 		w1 = face.get_string_size(hints[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
-	var bw := maxf(w0, w1) + 36.0
+		w2 = face.get_string_size(hints[2], HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
+	var hint_width := maxf(maxf(w0, w1), w2)
+	var bw := hint_width + 36.0
 	var mid_x := maxf(size.x * 0.5, left + bw * 0.5)
-	draw_style_box(_box, Rect2(Vector2(mid_x - bw * 0.5, 16), Vector2(bw, 62)))
-	panels.append({"name": "hints", "rect": Rect2(Vector2(mid_x - bw * 0.5, 16), Vector2(bw, 62)), "text_w": maxf(w0, w1)})  # [v6screens]
+	var hint_box := Rect2(Vector2(mid_x - bw * 0.5, 16), Vector2(bw, 83 if w2 > 0 else 62))
+	draw_style_box(_box, hint_box)
+	panels.append({"name": "hints", "rect": hint_box, "text_w": hint_width})
 	draw_circle(Vector2(mid_x - w0 * 0.5 - 4.0, 36), 7.0, zcol)
 	draw_string(face, Vector2(mid_x - w0 * 0.5 + 10.0, 43), str(hints[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, 22, UITheme.CREAM)
 	draw_string(face, Vector2(mid_x - w1 * 0.5, 67), str(hints[1]), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, UITheme.MUTED)
+	if w2 > 0:
+		draw_string(face, Vector2(mid_x - w2 * 0.5, 88), str(hints[2]), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, UITheme.MUTED)
 	# The robot under the cursor says what it is doing.
 	if not cmd.hover_unit.is_empty():
 		var hu: Dictionary = cmd.hover_unit
