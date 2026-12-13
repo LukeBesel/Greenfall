@@ -1,0 +1,27 @@
+[chk] site 0 level 1 at 8.76 s after boot (world building true)
+[chk] planet verdance site 0 'Landing Yard' state restored, world up 17.7 s after boot
+[chk] home: hub level 5
+[chk] SIMULATED restore of site 0 (home: every YardBuilds machine marked built, the hub levelled by Hub.upgrade): woken false, level 5, yard shack,generator,lamps,composter,radio,locker,camera_bot,nursery,bot_bay,shuttle
+[chk] ==== trace after restored: 8 stations; yard shack,generator,lamps,composter,radio,locker,camera_bot,nursery,bot_bay,shuttle; woken home; level 5; rocket built true at site 0; robots here 0
+[chk]   Slice/RadioReach robots' obstacle map: anchor inside false, 0 circles within 1.5 m, nearest edge inf m
+[chk] Slice/RadioReach at pad-local (5.0, 6.0) r 1.6: reach ''; E taken by it 8/8 (other [], none 0); walk-grid cells in E disc 37, joined to the rocket 37 -> joined; own prompt 'E   CD player: mood music'
+[chk]   Slice/LockerReach robots' obstacle map: anchor inside false, 0 circles within 1.5 m, nearest edge inf m
+[chk] Slice/LockerReach at pad-local (7.6, 6.7) r 2.2: reach ''; E taken by it 7/7 (other [], none 0); walk-grid cells in E disc 37, joined to the rocket 37 -> joined; own prompt 'E   open locker'
+[chk]   Slice/BotBayReach robots' obstacle map: anchor inside false, 0 circles within 1.5 m, nearest edge inf m
+[chk] Slice/BotBayReach at pad-local (6.0, 14.1) r 2.6: reach ''; E taken by it 6/6 (other [], none 0); walk-grid cells in E disc 55, joined to the rocket 55 -> joined; own prompt 'E   open the Bot Bay'
+[chk]   Slice/TrashBinReach robots' obstacle map: anchor inside false, 0 circles within 1.5 m, nearest edge inf m
+[chk] Slice/TrashBinReach at pad-local (-8.0, 5.2) r 1.6: reach ''; E taken by it 7/7 (other [], none 0); walk-grid cells in E disc 19, joined to the rocket 19 -> joined; own prompt 'E   Dented Bin (Lv 1): upgrade to Scrap Skip for 250 cubes'
+[chk]   OrbitSites/RocketSpot robots' obstacle map: anchor inside false, 0 circles within 1.5 m, nearest edge inf m
+[chk] OrbitSites/RocketSpot at pad-local (0.0, 0.0) r 6.5: reach 'solid'; E taken by it 8/8 (other [], none 0); walk-grid cells in E disc 18, joined to the rocket 18 -> joined; own prompt 'E   Rocket: choose where to fly'
+[chk]   Workbench robots' obstacle map: anchor inside true, 2 circles within 1.5 m, nearest edge -1.17 m
+[chk] Workbench at pad-local (-8.0, 14.0) r 3.2: reach ''; E taken by it 6/6 (other [], none 0); walk-grid cells in E disc 57, joined to the rocket 57 -> joined; own prompt 'workbench'
+[chk]   Bin robots' obstacle map: anchor inside false, 0 circles within 1.5 m, nearest edge inf m
+[chk] Bin at pad-local (-8.0, 5.2) r 2.6: reach ''; E taken by it 0/0 (other [], none 0); walk-grid cells in E disc 65, joined to the rocket 65 -> joined; own prompt '(bin: drop / sell by walking in)'
+[chk]   Landmark foot robots' obstacle map: anchor inside false, 1 circles within 1.5 m, nearest edge 0.53 m
+[chk] Landmark foot at pad-local (14.7, -40.6) r 11.0: reach ''; E taken by it 0/8 (other ["E   read the poster"], none 7); walk-grid cells in E disc 63, joined to the rocket 63 -> joined; own prompt 'Water Tower: asleep. '
+[chk] note Landmark foot: its E spot is off here (HubPurpose shows it only at an unwoken far base)
+[chk] rocket: spot true visible true at pad-local (0.0, 0.0, 0.0); parked ship true; flood start (-2.0, 1.0), 22964 cells joined of 22968 free
+[chk] lane: spawned scoopie Bolt-0, haulbug Rivet-1 for hub cell 99758 at pad-local (7.50116, 0.249878, 14.10106) (SIMULATED: SphereCrew.spawn, no bay order)
+[chk] lane 120 game s (time scale 4.0): hexes worked 1, bales cashed 3 (5.2 cubes), robots inside a building 0 of 120 looks, haul drop 0.0 m from the bin's depot; scoopie Bolt-0 78 m now work at (9.798218, 0.000244, 20.98238), haulbug Rivet-1 66 m now to_bale at (-2.296936, 0.000122, 12.71562); modes {"Bolt-0:work":60,"Rivet-1:idle":48,"Rivet-1:to_bale":6,"Rivet-1:to_depot":6}
+[chk] ---- 0 faults
+[chk] PASS
