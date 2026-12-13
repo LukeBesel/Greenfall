@@ -1,0 +1,13 @@
+    hub 1 seed 10919: bot_bay E point (5.8, 0.0, 7.6): a CylinderShape3D solid in layer 'Thrive' is 0.18 m from it (probe half width 0.45)
+    hub 1 seed 10972: bot_bay E point (5.8, 0.0, 7.6): a CylinderShape3D solid in layer 'Thrive' is 0.18 m from it (probe half width 0.45)
+    hub 3 seed 26757: bot_bay E point (5.8, 0.0, 7.6): a CylinderShape3D solid in layer 'Thrive' is 0.18 m from it (probe half width 0.45)
+    hub 3 seed 26810: bot_bay E point (5.8, 0.0, 7.6): a CylinderShape3D solid in layer 'Thrive' is 0.18 m from it (probe half width 0.45)
+    hub 4 seed 34676: bot_bay E point (5.8, 0.0, 7.6): a CylinderShape3D solid in layer 'Thrive' is 0.18 m from it (probe half width 0.45)
+    hub 4 seed 34729: bot_bay E point (5.8, 0.0, 7.6): a CylinderShape3D solid in layer 'Thrive' is 0.18 m from it (probe half width 0.45)
+    hub 6 seed 50514: bot_bay E point (5.8, 0.0, 7.6): a CylinderShape3D solid in layer 'Thrive' is 0.18 m from it (probe half width 0.45)
+    hub 6 seed 50567: bot_bay E point (5.8, 0.0, 7.6): a CylinderShape3D solid in layer 'Thrive' is 0.18 m from it (probe half width 0.45)
+    8 dressing solids on a far-yard machine E point, in 8 level-5 towns
+    [Failed]:  [8] expected to equal [0]:  no dressing solid on a Workbench / Locker / Bot Bay E point at level 5 (8 found)
+0/1 passed.
+    [Failed]:  [8] expected to equal [0]:  no dressing solid on a Workbench / Locker / Bot Bay E point at level 5 (8 found)
+Asserts             1/2
