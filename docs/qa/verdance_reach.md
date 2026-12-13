@@ -70,6 +70,31 @@ two cards with nine local destinations on a 1280 × 720 screen at 125%.
 Keyboard and controller checks include moving down from **Other planets**
 to the first local row and back up before confirming.
 
+### Confirming the first flight
+
+At the pad, a player following Juno could press Return and fly to a
+local base while the card told them to choose Other planets. The earlier
+walk clicked the right button directly. The new check failed on that
+same earned Stack Works save before a local flight could start.
+
+On a copy of the funded six-base save, add
+`--walk-opening-confirm-flight` to `--walk-opening-drive=first` with
+`--walk-opening-fabricator`. Start with the keyboard or controller.
+Open the list beside the rocket. Each confirmation should do one thing.
+
+1. Open Other planets with Ochre selected.
+2. Zoom to Ochre without spending.
+3. Fit Mk V for 1,200,000 cubes and 300 Parts.
+4. Launch after the player has read the briefing.
+
+The keyboard and controller walks at 4× each paid once and kept all 38
+workers on immediate return. The saved survey matched the map at
+1,344 of 8,727 blocks on keyboard and 1,341 on controller.
+The return leg selected Other planets with the pointer. The
+[flight tests](../../tests/test_rocket_picker_input.gd) also check the
+local fallback and buying on Verdance after switching cards. An explicit
+choice of **Bases on this planet** should always lead to the local list.
+
 ### Mac package round trip
 
 The universal Mac playtest 155b422c passed ZIP integrity, executable

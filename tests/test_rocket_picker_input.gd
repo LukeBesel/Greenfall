@@ -385,6 +385,43 @@ func test_other_planets_is_one_press_from_the_first_available_flight() -> void:
 	assert_true(_picked.is_empty())
 
 
+func test_first_departure_does_not_pull_focus_from_local_repairs_or_funding() -> void:
+	var keep := [CradleMode.profile, CradleMode.persist, GameState.flags, GameState.currencies, Homeward.hud_override]
+	CradleMode.persist = false
+	CradleMode.profile = CradleMode.default_profile()
+	GameState.flags = {}
+	GameState.currencies = {"cubes": BigNum.from_float(1200000), "parts": BigNum.from_float(300)}
+	Homeward.state().seen = ["ochre"]
+	var stops: RouteStops = autofree(RouteStops.new())
+	stops.so = autofree(SliceOrbit.new())
+	stops.so.w = autofree(FlightYard.new())
+	var fit := {"id": "home_drive_5"}
+	var fly := {"id": "home_land_1"}
+	Homeward.hud_override = 0.14
+	assert_false(stops._prefer_planets(fit))
+	Homeward.hud_override = 0.15
+	GameState.flags["verdance_repair_route"] = true
+	assert_false(stops._prefer_planets(fit), "the survey cannot bypass the five workshop receipts")
+	GameState.flags.erase("verdance_repair_route")
+	GameState.currencies["parts"] = BigNum.from_float(299)
+	assert_false(stops._prefer_planets(fit), "a missing Part leaves the local list first")
+	GameState.currencies["parts"] = BigNum.from_float(300)
+	assert_true(stops._prefer_planets(fit), "the last Part makes the drive available")
+	assert_false(stops._prefer_planets({"id": "home_drive_5", "_launch_work": {"cue": "claim"}}))
+	assert_false(stops._prefer_planets({"id": "home_drive_5", "_survey_stop": "Stack Works"}))
+	assert_false(stops._prefer_planets(fly))
+	Homeward.state().drive = 5
+	assert_true(stops._prefer_planets(fly), "after buying Mk V the rocket still offers Ochre")
+	assert_false(stops._prefer_planets(fit), "a retired purchase cannot hijack the next flight")
+	Homeward.make_planet_world(1)
+	assert_false(stops._prefer_planets(fly), "a stale launch objective cannot replace a return visit")
+	CradleMode.profile = keep[0]
+	CradleMode.persist = keep[1]
+	GameState.flags = keep[2]
+	GameState.currencies = keep[3]
+	Homeward.hud_override = keep[4]
+
+
 func test_verdance_tool_trip_focuses_other_planets_only_when_required(joy: bool = use_parameters([true, false])) -> void:
 	var keep := [CradleMode.profile, CradleMode.persist, GameState.orbit, GameState.flags, Homeward.hud_override]
 	var size_before := get_tree().root.size
@@ -568,6 +605,14 @@ func test_return_rewards_and_passengers_fit_at_large_scale_in_each_language() ->
 
 
 func test_first_orbit_focus_steps_from_zoom_to_purchase_then_launch(joy: bool = use_parameters([true, false])) -> void:
+	await _first_drive_purchase(joy, false)
+
+
+func test_first_drive_bought_on_verdance_offers_ochre_without_launching(joy: bool = use_parameters([true, false])) -> void:
+	await _first_drive_purchase(joy, true)
+
+
+func _first_drive_purchase(joy: bool, from_verdance: bool) -> void:
 	var keep := [CradleMode.profile, CradleMode.persist, GameState.flags, GameState.stats,
 		GameState.currencies, Homeward.hud_override]
 	CradleMode.persist = false
@@ -579,21 +624,32 @@ func test_first_orbit_focus_steps_from_zoom_to_purchase_then_launch(joy: bool = 
 	Homeward.state().seen = ["ochre"]
 	var m := SystemMap.new()
 	add_child_autofree(m)
+	m.on_here = _p.open
 	m.open_map(false, true)
 	await get_tree().process_frame
 	await get_tree().process_frame
 	assert_eq(m.selected, 1)
 	assert_eq(get_viewport().gui_get_focus_owner(), m._first)
 	assert_eq(m._first.text, tr("Build the drive"))
+	if from_verdance:
+		await _tap("ui_left", joy)
+		assert_eq(m.selected, 0)
+		assert_eq(m._first.text, tr("Bases on this planet"))
 	await _tap("ui_accept", joy)
-	assert_eq(m._zoom_planet, 1)
-	assert_true(m._accept_hint.visible, "show the next press even while Launch is disabled")
+	assert_eq(m._zoom_planet, 0 if from_verdance else 1)
+	if from_verdance:
+		await _tap("ui_down", joy)
+	var build := get_viewport().gui_get_focus_owner() as Button
+	assert_eq(build.text if build else "", tr("Build the drive"))
+	assert_true(m._accept_hint.visible, "show the next press before purchase")
 	assert_eq(GameState.get_currency("parts").to_float(), 300.0, "zoom spends nothing")
 	await _tap("ui_accept", joy)
 	assert_eq(Homeward.drive(), 5)
 	assert_eq(GameState.get_currency("cubes").to_float(), 0.0)
 	assert_eq(GameState.get_currency("parts").to_float(), 0.0)
 	assert_true(m.is_open, "buying the drive never launches")
+	assert_eq(m.selected, 1)
+	assert_eq(m._zoom_planet, 1)
 	assert_eq(get_viewport().gui_get_focus_owner(), m._first)
 	assert_eq(m._first.text, tr("Launch"))
 	assert_false(m._first.disabled)

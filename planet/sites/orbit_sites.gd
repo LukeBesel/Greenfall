@@ -291,8 +291,23 @@ func _open_picker(local_choice: bool) -> void:
 		Subtitles.current.hush(3600.0)
 	# A required tool trip starts with Other planets. An early invitation
 	# to go for the drill leaves the local flights in focus.
-	var ob := so.w.get("objectives") as Objectives
-	picker.open(not local_choice and ob != null and ob.current().has("_tool_trip"))
+	var ob := so.w.get("objectives") as Objectives if so.w else null
+	picker.open(not local_choice and ob != null and _prefer_planets(ob.current()))
+
+
+func _prefer_planets(card: Dictionary) -> bool:
+	if card.has("_tool_trip"):
+		return true
+	# A crew may reach 15% while the player still needs another yard's
+	# Parts. Keep the local selection until the drive can actually be fitted.
+	if Homeward.current_planet() != 0 or card.has("_launch_work") or card.has("_survey_stop"):
+		return false
+	match card.get("id", ""):
+		"home_drive_5":
+			return Homeward.drive() < 5 and Homeward.drive_blocker().is_empty()
+		"home_land_1":
+			return Homeward.drive() >= 5 and Homeward.world_of(1) < 0 and SystemMap.launch_blocker(so.w, 1).is_empty()
+	return false
 
 
 ## Restored destinations already show their live clean and crew status.

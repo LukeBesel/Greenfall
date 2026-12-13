@@ -662,7 +662,7 @@ msgstr ""
 msgid "LIGHT  WATER  LIFE"
 msgstr ""
 
-#: planet/orbit_layers.gd:281 planet/sites/orbit_sites.gd:412 robots/sphere/command_overlay.gd:180
+#: planet/orbit_layers.gd:281 planet/sites/orbit_sites.gd:427 robots/sphere/command_overlay.gd:180
 #: robots/sphere/command_overlay.gd:261 story/treasures.gd:218 ui/bench_bots.gd:233
 msgid "Base %d"
 msgstr ""
@@ -972,19 +972,19 @@ msgstr ""
 msgid "E   Rocket: choose where to fly"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:337
+#: planet/sites/orbit_sites.gd:352
 msgid "HOME"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:337 planet/sites/orbit_sites.gd:391 story/survey_route.gd:198
+#: planet/sites/orbit_sites.gd:352 planet/sites/orbit_sites.gd:406 story/survey_route.gd:198
 msgid "NEXT STOP"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:339 story/objectives.gd:1400
+#: planet/sites/orbit_sites.gd:354 story/objectives.gd:1400
 msgid "Upgrade the rocket first"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:411
+#: planet/sites/orbit_sites.gd:426
 msgid "%s site"
 msgstr ""
 
@@ -1318,7 +1318,7 @@ msgstr ""
 
 #: robots/robot.gd:249 robots/fabricator/bot_fabricator.gd:975 robots/fabricator/bot_fabricator.gd:981
 #: robots/fabricator/bot_fabricator.gd:990 robots/fabricator/bot_fabricator.gd:991 robots/fabricator/bot_fabricator.gd:998
-#: tools/walk_opening_drive.gd:368
+#: tools/walk_opening_drive.gd:370
 msgid "idle"
 msgstr ""
 
@@ -1656,7 +1656,7 @@ msgstr ""
 msgid "%s · Next job"
 msgstr ""
 
-#: robots/sphere/crew_ride.gd:151 tools/walk_opening_drive.gd:470
+#: robots/sphere/crew_ride.gd:151 tools/walk_opening_drive.gd:472
 msgid "Pick up a robot here"
 msgstr ""
 
@@ -2429,7 +2429,7 @@ msgstr ""
 msgid "We could fly to %s and start a crew there."
 msgstr ""
 
-#: story/objectives.gd:474 tools/walk_opening_drive.gd:1102 ui/rocket_picker.gd:245
+#: story/objectives.gd:474 tools/walk_opening_drive.gd:1104 ui/rocket_picker.gd:245
 msgid "Other planets"
 msgstr ""
 
@@ -4413,13 +4413,13 @@ msgstr ""
 msgid "Paid"
 msgstr ""
 
-#: tools/audit_fabricator.gd:210 tools/audit_fabricator.gd:254 tools/walk_opening_drive.gd:990
+#: tools/audit_fabricator.gd:210 tools/audit_fabricator.gd:254 tools/walk_opening_drive.gd:992
 #: ui/bench_lists.gd:432 ui/fabricator_panel.gd:444
 msgid "Queue"
 msgstr ""
 
 #: tools/audit_fabricator.gd:240 tools/title_walk.gd:95 tools/title_walk.gd:104
-#: tools/walk_opening_drive.gd:1004 tools/walk_pad_title.gd:115 ui/bench_lists.gd:408
+#: tools/walk_opening_drive.gd:1006 tools/walk_pad_title.gd:115 ui/bench_lists.gd:408
 #: ui/fabricator_panel.gd:444 ui/lumi_builder.gd:198 ui/profile_picker.gd:274
 #: ui/profile_picker.gd:291
 msgid "Cancel"
@@ -4526,7 +4526,7 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: tools/walk_homecoming.gd:39 tools/walk_opening_drive.gd:1123 ui/system_map.gd:996
+#: tools/walk_homecoming.gd:39 tools/walk_opening_drive.gd:1140 ui/system_map.gd:996
 msgid "Build the drive"
 msgstr ""
 
@@ -4542,11 +4542,11 @@ msgstr ""
 msgid "Optional bench upgrades"
 msgstr ""
 
-#: tools/walk_opening_drive.gd:420 ui/rocket_picker.gd:212
+#: tools/walk_opening_drive.gd:422 ui/rocket_picker.gd:212
 msgid "Fly"
 msgstr ""
 
-#: tools/walk_travel.gd:1389 ui/system_map.gd:1026
+#: tools/walk_travel.gd:1389 ui/system_map.gd:1032
 msgid "Rocket not ready"
 msgstr ""
 
@@ -4635,7 +4635,7 @@ msgstr ""
 msgid "restored"
 msgstr ""
 
-#: ui/ark_bridge.gd:199 ui/frontier_rockets.gd:40 ui/system_map.gd:1016
+#: ui/ark_bridge.gd:199 ui/frontier_rockets.gd:40 ui/system_map.gd:1022
 msgid "You are here"
 msgstr ""
 
@@ -7926,7 +7926,7 @@ msgstr ""
 msgid "%d%% clean"
 msgstr ""
 
-#: ui/system_map.gd:1018
+#: ui/system_map.gd:1024
 msgid "Not discovered yet"
 msgstr ""
 

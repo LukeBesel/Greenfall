@@ -1005,8 +1005,14 @@ func _drive_row(b: VBoxContainer, k: int) -> void:
 	bb.pressed.connect(func() -> void:
 		if Homeward.buy_drive(Homeward.at_home_site(world)):
 			Audio.play("buy", 1.0, -4.0)
-			HomewardDirector.on_drive_built(world, _show_drill(k))
-			_rebuild_cards())
+			# A first Mk V bought on Verdance also leads to the flight
+			# briefing. Leave Launch for a separate press.
+			var offer_ochre := k == 0 and Homeward.drive() == 5 and _first_trip(1) and launch_blocker(world, 1).is_empty()
+			HomewardDirector.on_drive_built(world, _show_drill(1 if offer_ochre else k))
+			if offer_ochre:
+				_select(1)
+			else:
+				_rebuild_cards())
 	b.add_child(bb)
 
 

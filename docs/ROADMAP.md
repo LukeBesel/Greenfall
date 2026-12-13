@@ -2,6 +2,8 @@
 
 ## Active route · December 11–13
 
+On the branch after the Mac export, [the first departure](qa/verdance_reach.md#confirming-the-first-flight) should select Other planets once the Orbital drive is affordable and every repair is complete. Try a missing Part, buying from either planet card and choosing local flights after backing out.
+
 [Mac playtest 155b422c](PLAYTEST.md#on-mac) includes the latest Command and rocket fixes. Try Finder launch and Continue on a Mac. Compare the [Parts model](PACING.md#how-much-do-random-parts-help) with a first player's Workshop purchases. Check the [full crew](qa/verdance_reach.md#the-full-crew-at-the-tool-limit) when the drill becomes required.
 
 In [Command](qa/crew_orders.md#aiming-around-the-crew-card), drag across both panels and try Command-V. Check that the [required tool flight](qa/verdance_reach.md#when-verdance-needs-the-drill) opens the planet map on the first confirmation. Choosing local bases should put the player back on the town list.

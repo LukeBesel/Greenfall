@@ -663,7 +663,7 @@ msgstr "一起绽放"
 msgid "LIGHT  WATER  LIFE"
 msgstr "光  水  生命"
 
-#: planet/orbit_layers.gd:281 planet/sites/orbit_sites.gd:412 robots/sphere/command_overlay.gd:180
+#: planet/orbit_layers.gd:281 planet/sites/orbit_sites.gd:427 robots/sphere/command_overlay.gd:180
 #: robots/sphere/command_overlay.gd:261 story/treasures.gd:218 ui/bench_bots.gd:233
 msgid "Base %d"
 msgstr "基地 %d"
@@ -971,19 +971,19 @@ msgstr "飞行不花钱。"
 msgid "E   Rocket: choose where to fly"
 msgstr "E   火箭：选择飞往哪里"
 
-#: planet/sites/orbit_sites.gd:337
+#: planet/sites/orbit_sites.gd:352
 msgid "HOME"
 msgstr "家"
 
-#: planet/sites/orbit_sites.gd:337 planet/sites/orbit_sites.gd:391 story/survey_route.gd:198
+#: planet/sites/orbit_sites.gd:352 planet/sites/orbit_sites.gd:406 story/survey_route.gd:198
 msgid "NEXT STOP"
 msgstr "下一站"
 
-#: planet/sites/orbit_sites.gd:339 story/objectives.gd:1400
+#: planet/sites/orbit_sites.gd:354 story/objectives.gd:1400
 msgid "Upgrade the rocket first"
 msgstr "先升级火箭"
 
-#: planet/sites/orbit_sites.gd:411
+#: planet/sites/orbit_sites.gd:426
 msgid "%s site"
 msgstr "%s地点"
 
@@ -1321,7 +1321,7 @@ msgstr "待机 · %s"
 
 #: robots/robot.gd:249 robots/fabricator/bot_fabricator.gd:975 robots/fabricator/bot_fabricator.gd:981
 #: robots/fabricator/bot_fabricator.gd:990 robots/fabricator/bot_fabricator.gd:991 robots/fabricator/bot_fabricator.gd:998
-#: tools/walk_opening_drive.gd:368
+#: tools/walk_opening_drive.gd:370
 msgid "idle"
 msgstr "待机"
 
@@ -1657,7 +1657,7 @@ msgstr "按下%s派出最近的机器人"
 msgid "%s · Next job"
 msgstr "%s · 下一项任务"
 
-#: robots/sphere/crew_ride.gd:151 tools/walk_opening_drive.gd:470
+#: robots/sphere/crew_ride.gd:151 tools/walk_opening_drive.gd:472
 msgid "Pick up a robot here"
 msgstr "可在此接上机器人"
 
@@ -2434,7 +2434,7 @@ msgstr "飞往%s"
 msgid "We could fly to %s and start a crew there."
 msgstr "我们可以飞到%s，在那儿组建一支小队。"
 
-#: story/objectives.gd:474 tools/walk_opening_drive.gd:1102 ui/rocket_picker.gd:245
+#: story/objectives.gd:474 tools/walk_opening_drive.gd:1104 ui/rocket_picker.gd:245
 msgid "Other planets"
 msgstr "其他星球"
 
@@ -4404,13 +4404,13 @@ msgstr "最近交付"
 msgid "Paid"
 msgstr "已支付"
 
-#: tools/audit_fabricator.gd:210 tools/audit_fabricator.gd:254 tools/walk_opening_drive.gd:990
+#: tools/audit_fabricator.gd:210 tools/audit_fabricator.gd:254 tools/walk_opening_drive.gd:992
 #: ui/bench_lists.gd:432 ui/fabricator_panel.gd:444
 msgid "Queue"
 msgstr "加入队列"
 
 #: tools/audit_fabricator.gd:240 tools/title_walk.gd:95 tools/title_walk.gd:104
-#: tools/walk_opening_drive.gd:1004 tools/walk_pad_title.gd:115 ui/bench_lists.gd:408
+#: tools/walk_opening_drive.gd:1006 tools/walk_pad_title.gd:115 ui/bench_lists.gd:408
 #: ui/fabricator_panel.gd:444 ui/lumi_builder.gd:198 ui/profile_picker.gd:274
 #: ui/profile_picker.gd:291
 msgid "Cancel"
@@ -4517,7 +4517,7 @@ msgstr "设置"
 msgid "Close"
 msgstr "关闭"
 
-#: tools/walk_homecoming.gd:39 tools/walk_opening_drive.gd:1123 ui/system_map.gd:996
+#: tools/walk_homecoming.gd:39 tools/walk_opening_drive.gd:1140 ui/system_map.gd:996
 msgid "Build the drive"
 msgstr "建造推进器"
 
@@ -4533,11 +4533,11 @@ msgstr "每倒一箱垃圾，就能攒下一笔买打包机的钱。"
 msgid "Optional bench upgrades"
 msgstr "可在工作台选购升级"
 
-#: tools/walk_opening_drive.gd:420 ui/rocket_picker.gd:212
+#: tools/walk_opening_drive.gd:422 ui/rocket_picker.gd:212
 msgid "Fly"
 msgstr "起飞"
 
-#: tools/walk_travel.gd:1389 ui/system_map.gd:1026
+#: tools/walk_travel.gd:1389 ui/system_map.gd:1032
 msgid "Rocket not ready"
 msgstr "火箭尚未就绪"
 
@@ -4626,7 +4626,7 @@ msgstr "%s  ·  %d 个六角格  ·  %d 次方舟波次  ·  %d 件奇物"
 msgid "restored"
 msgstr "已复原"
 
-#: ui/ark_bridge.gd:199 ui/frontier_rockets.gd:40 ui/system_map.gd:1016
+#: ui/ark_bridge.gd:199 ui/frontier_rockets.gd:40 ui/system_map.gd:1022
 msgid "You are here"
 msgstr "你在这里"
 
@@ -7923,7 +7923,7 @@ msgstr "{ui_accept}  放大"
 msgid "%d%% clean"
 msgstr "%d%% 干净"
 
-#: ui/system_map.gd:1018
+#: ui/system_map.gd:1024
 msgid "Not discovered yet"
 msgstr "尚未发现"
 

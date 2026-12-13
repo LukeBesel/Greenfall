@@ -11,6 +11,8 @@ Use the ZIP shared with the playtest. The `codex/planet-one` branch does not pub
 3. Choose **Play** on first launch or **Continue** to resume. To make a backup, quit first. In Finder, press **Shift-Command-G**, enter `~/Library/Application Support/Godot/app_userdata/Greenfall/` and copy the `saves_round` folder somewhere safe.
 4. Move with WASD. Hold **X** to scoop. Walk onto the bin to unload. Once the Baler is installed, press **C** on the check mark. Press **E** to pick up your bale and walk onto the scale to sell it.
 
+**First flight in the Mac ZIP.** After all six bases are awake and the 15% survey and drive price are covered, press **E** at the rocket. Click **Other planets** or move up from the first available town. Select Ochre and choose **Build the drive**. Check the price before buying. **Launch** is a separate action.
+
 ### On Windows or Linux
 
 Extract the whole `Greenfall-491b38d6.zip` folder. Keep `Greenfall.pck` beside the programs. On Windows open `Greenfall.exe`. On Linux run `chmod +x Greenfall.x86_64 && ./Greenfall.x86_64` in the extracted folder.

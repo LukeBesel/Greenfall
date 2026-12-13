@@ -3,6 +3,8 @@ extends RefCounted
 ## Follow the cleanup marker, buy through the local Bay, then take the same
 ## rocket to Ochre and back. The real launch threshold and wallet still apply.
 ## --walk-opening-drive=first also checks the one-time flight and both saves.
+## Add --walk-opening-confirm-flight to use the focused buttons through Mk V
+## and launch. The return trip still selects Other planets by pointer.
 ## --walk-opening-drive=return follows an earned return to the first optional yard.
 ## --walk-opening-drive=yard resumes at that pad and checks the crew and repairs.
 ## --walk-opening-drive=next flies to, staffs and wakes the next suggested yard.
@@ -1103,12 +1105,27 @@ static func _fly(destination: int, verify: bool, boarding: Dictionary) -> void:
 	WalkOpening._check(other != null and not other.disabled, "Other planets is available at the rocket")
 	if not WalkOpening._fails.is_empty():
 		return
-	await WalkOpening._click(other)
+	var confirm := destination == 1 and DevHooks.has("walk-opening-confirm-flight")
+	if confirm:
+		WalkOpening._check(other.has_focus(), "the first confirmation opens Other planets")
+		if not WalkOpening._fails.is_empty():
+			return
+		await WalkOpening._tap("ui_accept")
+	else:
+		await WalkOpening._click(other)
 	await WalkOpening._secs(1.5)
 	var panel := WalkPlanets._map(so.w)
 	WalkOpening._check(panel != null and panel.is_open, "the system map opens")
 	if not WalkOpening._fails.is_empty():
 		return
+	if confirm:
+		WalkOpening._check(panel.selected == destination and panel._zoom_planet < 0,
+			"the map opens on Ochre and waits for a separate zoom")
+		if not WalkOpening._fails.is_empty():
+			return
+		await WalkOpening._tap("ui_accept")
+		await WalkOpening._secs(1.5)
+		WalkOpening._check(panel._zoom_planet == destination, "confirm zooms before purchase")
 	for i: int in 6:
 		if panel.selected == destination:
 			break
@@ -1126,7 +1143,11 @@ static func _fly(destination: int, verify: bool, boarding: Dictionary) -> void:
 			return
 		var cost: Dictionary = Homeward.next_drive()["cost"]
 		earning_drive = WalkOpening._ob.current().get("id") == "home_drive_5"
-		await Towns._pay(cost, "Mk V", WalkOpening._click.bind(button))
+		if confirm:
+			WalkOpening._check(button.has_focus(), "the drive purchase has focus")
+			if not WalkOpening._fails.is_empty():
+				return
+		await Towns._pay(cost, "Mk V", WalkOpening._tap.bind("ui_accept") if confirm else WalkOpening._click.bind(button))
 		WalkOpening._check(Homeward.drive() == 5, "the Orbital drive is installed")
 		_save("mk_v")
 	if verify and destination == 1 and not Homeward.has_tech("deep_drill"):
@@ -1138,6 +1159,8 @@ static func _fly(destination: int, verify: bool, boarding: Dictionary) -> void:
 		WalkOpening._check(shown == 1 and not tool_line.is_empty(), "the first launch card explains the Deep Drill once")
 	var launch := WalkPlanets._launch_button(panel)
 	WalkOpening._check(launch != null and not launch.disabled, "can launch to " + planet)
+	if confirm and launch:
+		WalkOpening._check(launch.has_focus(), "the launch action has focus after the purchase")
 	if not WalkOpening._fails.is_empty():
 		return
 	WalkOpening._next_so = null
@@ -1153,7 +1176,10 @@ static func _fly(destination: int, verify: bool, boarding: Dictionary) -> void:
 	if verify:
 		sample = watch.sample.bind(planet, first)
 		WalkOpening._tree.process_frame.connect(sample)
-	await WalkOpening._click(launch)
+	if confirm:
+		await WalkOpening._tap("ui_accept")
+	else:
+		await WalkOpening._click(launch)
 	var deadline := Time.get_ticks_msec() + 360000
 	while WalkOpening._next_so == null and Time.get_ticks_msec() < deadline:
 		await WalkOpening._tree.process_frame
