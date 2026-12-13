@@ -2,6 +2,8 @@
 
 ## Active route · December 11–13
 
+At Gantry Works, compare [buying the table early and saving for its first order](PACING.md#when-the-first-robot-arrives). Record when a new player starts the line at the Bay, when the first worker reaches a yard and how much they spent after opening the table. The first protected order can begin with 17,650 cubes and 580 Parts before the table purchase.
+
 Check [Crew shuttle at 98 workers](qa/verdance_reach.md#moving-workers-at-the-hiring-limit) with an idle yard. Confirm that both Fabricator screens explain free transfers and that the transferred worker collects or hauls after Continue. When [Verdance Bloom](qa/verdance_reach.md#what-verdance-bloom-means) unlocks, the Codex should describe the signal reaching the Cradle.
 
 On the branch after the Mac export, [the first departure](qa/verdance_reach.md#confirming-the-first-flight) should select Other planets once the Orbital drive is affordable and every repair is complete. Try a missing Part, buying from either planet card and choosing local flights after backing out.

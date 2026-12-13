@@ -1001,10 +1001,13 @@ Run `python3 tools/verdance_pace.py --cells 8727 --trace`. These are **projected
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Manual hires only | — | — | — | — | 197.6 | 218.3 | 218.8 |
 | Start at Gantry | 115.8 | 163.3 | 165.3 | 12 / 6 | 202.8 | 207.8 | 213.1 |
+| Save for the first order at Gantry | 130.3 | 130.3 | 132.3 | 13 / 6 | 202.6 | 206.1 | 212.6 |
 | Start at Signal Heights | 150.1 | 159.3 | 161.3 | 11 / 5 | 196.1 | 203.3 | 206.6 |
 | Gantry with early drivers and fleet tips | 115.3 | 162.3 | 164.3 | 10 / 5 | 197.1 | 203.3 | 205.8 |
 
-Buying at Gantry leaves 341 cubes and 99 Parts on this route. The next 49.5 minutes include research, building the Depot, travel and staffing another yard. Only two minutes of that are assembly. Buying later puts the first automatic worker on the street about four minutes sooner. All three builder routes project a survey earlier than 210 minutes, even when paying for Mk V takes longer.
+Buying at Gantry leaves 341 cubes and 99 Parts on this route. The next 49.5 minutes include research, building the Depot, travel and staffing another yard. Only two minutes of that are assembly. Saving for the full order at Gantry puts the first automatic worker on the street 33 minutes sooner, despite buying the table 14½ minutes later. The model starts production at the Bay before buying Tower II. The previous model let Tower II spend its 900 cubes and 60 Parts first, which could leave a fully funded first order waiting.
+
+For the effect of bonus Parts, run `python3 tools/verdance_pace.py --cells 8727 --part-drop-runs 100`. In these projections, the median first delivery was at 149.3 minutes when buying the table immediately and 130.1 when waiting to cover the order. The corresponding median waits after purchase were 34.5 and 2 minutes. Both routes paid for Mk V a little before the lower end of the target window, at 204.1 and 202.8 minutes. Check how much of the first unassisted run goes to exploration, reading and learning before adjusting the economy.
 
 In a 4× controller run with a 320 ms press response, Lumi already had 20,475 cubes and 1,595 Parts at the Bay at 60.0 game minutes. The first delivery was visible by the 63.6-minute check at Signal Heights. The controller never experienced that long wait. Check how a first-time player reads the reserve and how long they spend working toward their first automatic hire before adjusting prices.
 

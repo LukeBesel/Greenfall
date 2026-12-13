@@ -179,6 +179,7 @@ class Route:
     crew: int = 2  # 1 cleaner, 2 cleaner + hauler, 3 two cleaners + hauler per remote yard
     early_haul: bool = False  # buy the local hauler immediately after the cleaner
     fabricator: str = ""  # yard where the player starts a protected single arm
+    fund_first_order: bool = False  # wait for the Build tab’s example budget before buying
     fleet_tips: bool = False  # take affordable shared upgrades during the remaining local clears
     opening: str = "compactor_pressure"
     extras: bool = False  # optional Locker purchases
@@ -326,11 +327,8 @@ class Run:
             if goal["type"] == "planet_pct" and goal["target"] < GATE:
                 self.mark(f"{goal['target']:.0%} clean")
 
-    def start_order(self):
-        # Use completed deliveries for mix and manual price growth. No
-        # walking or checkout delay when the table pays from the wallet.
-        if self.assembly or sum(sum(team.values()) for team in self.fleet) >= FLEET_CAP:
-            return
+    def order_quote(self):
+        """Use the same mix and protected balance at checkout and at the table."""
         mix = FAB["default_mix"]
         total = sum(self.made.values()) + 1
         robot = max(mix, key=lambda k: mix[k] / sum(mix.values()) - self.made[k] / total)
@@ -341,16 +339,34 @@ class Run:
             bill = DRIVE["cost"]
         elif self.base == 2:
             bill = data("hub")["levels"][2]["cost"]
-        for key, balance in (("cubes", self.money), ("parts", self.parts)):
-            if balance < cost[key] + max(FAB["reserve"][key], bill.get(key, 0)):
-                return
+        required = {key: price + max(FAB["reserve"][key], bill.get(key, 0)) for key, price in cost.items()}
+        return robot, cost, required
+
+    def build_table(self):
+        # A player can wait for the warning to clear before buying. Count
+        # that time in the same ledger as other purchases, but only charge
+        # the table price at the workbench.
+        keep = self.order_quote()[2] if self.r.fund_first_order else None
+        self.buy("Bot Fabricator", FAB["cost"], keep=keep)
+        # This route starts the line at the Bay before buying any more
+        # upgrades. Give it the same chance to pay as a normal work tick.
+        self.start_order()
+
+    def start_order(self):
+        # Use completed deliveries for mix and manual price growth. No
+        # walking or checkout delay when the table pays from the wallet.
+        if self.assembly or sum(sum(team.values()) for team in self.fleet) >= FLEET_CAP:
+            return
+        robot, cost, required = self.order_quote()
+        if self.money < required["cubes"] or self.parts < required["parts"]:
+            return
         self.money -= cost["cubes"]
         self.parts -= cost["parts"]
         self.spent += cost["cubes"]
         self.spent_parts += cost["parts"]
         self.assembly = robot
         self.seconds_left = FAB["build_s"]
-        if total == 1:
+        if not any(self.made.values()):
             self.mark("First automatic payment")
 
     def deliver(self):
@@ -461,13 +477,15 @@ class Run:
         if "gate" not in self.times and self.eligible() >= ceil(self.r.land * GATE):
             self.mark("gate")
 
-    def buy(self, name, cost, *, wake=None):
+    def buy(self, name, cost, *, wake=None, keep=None):
         start, cash, parts = self.time, self.money, self.parts
         loads, manual, crew = self.loads, self.manual_sold, self.sold
-        while self.money < cost.get("cubes", 0) or self.parts < cost.get("parts", 0):
-            if self.money >= cost.get("cubes", 0):
+        cubes_needed = cost.get("cubes", 0) + (keep or {}).get("cubes", 0)
+        parts_needed = cost.get("parts", 0) + (keep or {}).get("parts", 0)
+        while self.money < cubes_needed or self.parts < parts_needed:
+            if self.money >= cubes_needed:
                 self.parts_wait += MINUTES
-            elif self.parts >= cost.get("parts", 0):
+            elif self.parts >= parts_needed:
                 self.cash_wait += MINUTES
             self.advance()
         if name in ("Base level 2", "Orbital drive"):
@@ -599,7 +617,7 @@ class Run:
         if self.r.extras:
             self.buy(f"Locker {i+1}", RULES["yard"]["locker"])
         if self.r.fabricator == hub["id"]:
-            self.buy("Bot Fabricator", FAB["cost"])
+            self.build_table()
 
     def play(self):
         if not self.r.minimum:
@@ -715,10 +733,30 @@ def compare_part_drops(direct, samples):
     print("Times are active minutes. Each column uses its own nearest-rank percentiles.")
     print("          Drop Parts    Haul     Wallet     Wait   Workshop    Gate    Mk V")
     row("No drops", measures(Run(direct).play()))
-    trials = [measures(Run(direct, drop_seed=i).play()) for i in range(samples)]
-    columns = [sorted(values) for values in zip(*trials)]
-    for p in (10, 50, 90):
-        row(f"p{p}", [column[ceil(samples * p / 100) - 1] for column in columns])
+
+    def percentiles(route, measure):
+        trials = [measure(Run(route, drop_seed=i).play()) for i in range(samples)]
+        columns = [sorted(values) for values in zip(*trials)]
+        for p in (10, 50, 90):
+            yield f"p{p}", [column[ceil(samples * p / 100) - 1] for column in columns]
+
+    for label, values in percentiles(direct, measures):
+        row(label, values)
+
+    def delivery(run):
+        table = run.times["Bot Fabricator"]
+        first = run.times["First delivery"]
+        return (table, run.times["First automatic payment"], first, first - table,
+                run.times["gate"], run.times["Orbital drive"])
+
+    print("\nGantry Works. Buy the table at its price or wait for the first protected order budget.")
+    print("Budget     Drops       Table  Payment  Delivery    Wait    Gate    Mk V")
+    for funded in (False, True):
+        route = replace(direct, fabricator=FAB["unlock_site"], fund_first_order=funded)
+        budget = "Funded" if funded else "Table"
+        for label, values in [("No drops", delivery(Run(route).play())), *percentiles(route, delivery)]:
+            table, payment, first, wait, gate, drive = values
+            print(f"{budget:10} {label:9} {table:7.1f} {payment:8.1f} {first:9.1f} {wait:7.1f} {gate:7.1f} {drive:7.1f}")
 
 
 def main():
@@ -726,7 +764,7 @@ def main():
     parser.add_argument("--trace", action="store_true", help="show the direct ledger and compare Workshop and drive costs")
     parser.add_argument("--cells", type=int, default=LAND, help="qualifying land cells from SiteManager.planet_counts().y")
     parser.add_argument("--part-drop-runs", type=int, metavar="N",
-                        help="compare N seeded direct routes with extra Parts from manual metal and electronics pickups")
+                        help="compare N seeded routes with and without the Fabricator using extra Parts from manual metal and electronics pickups")
     parser.add_argument("--verify-opening", type=Path, metavar="GUT_LOG",
                         help="check the opening anchors and regular 15%% projection")
     parser.add_argument("--pre-reward", type=Path, nargs="+", metavar="WALK_LOG",
@@ -748,6 +786,7 @@ def main():
     # is. Apply the same travel assumptions to both first purchases.
     short = dict(aim=2, explore=1, travel=20, boost=0.8, active=0.9, early_haul=True, fleet_tips=True)
     routes = {"direct": {}, "one arm": {"fabricator": FAB["unlock_site"]},
+              "funded arm": {"fabricator": FAB["unlock_site"], "fund_first_order": True},
               "arm at Signal": {"fabricator": "signal_heights"},
               "one arm + tips": {"fabricator": FAB["unlock_site"], "early_haul": True, "fleet_tips": True},
               "no perk": {"opening": "standard"}, "carry first": {"opening": "carry_stack"},
@@ -799,7 +838,7 @@ def main():
             else:
                 print(f"  Table at {table:.1f}m, paid at {paid:.1f}m, first delivery at {delivered:.1f}m "
                       f"({delivered - table:.1f}m after purchase), built {run.made}")
-        if args.trace and name in ("direct", "one arm"):
+        if args.trace and name in ("direct", "one arm", "funded arm"):
             for t, event, pct, money, parts in run.log:
                 print(f"  {t:5.1f}m {event:26} {pct:5.2f}% {floor(money):9,} cubes {floor(parts):5,} Parts")
             print(f"  After first hire: {run.manual:.0f} manual clears, {run.kept:.0f} by keepers, "

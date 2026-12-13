@@ -78,3 +78,31 @@ class VerdancePaceTests(unittest.TestCase):
                 self.assertGreater(run.times["Orbital drive"], run.times["Stack Works"])
                 self.assertGreater(run.times["Orbital drive"], run.times["gate"])
                 self.assertEqual(sum(run.made.values()) + 13, run.count("scoopie") + run.count("haulbug"))
+
+    def test_gantry_budget_starts_the_first_order_before_the_next_purchase(self):
+        run = Run(Route(fabricator="gantry_works", fund_first_order=True))
+        run.woken = run.base = 2
+        run.money, run.parts = 17650, 580
+        run.build_table()
+        self.assertEqual(run.assembly, "scoopie")
+        self.assertEqual(run.times["First automatic payment"], run.times["Bot Fabricator"])
+        self.assertEqual((run.spent, run.spent_parts), (5150, 230))
+        self.assertGreaterEqual(run.money, 12500)
+        self.assertGreaterEqual(run.parts, 350)
+        run.buy("Tower II", {"cubes": 900, "parts": 60})
+        self.assertLess(run.parts, 350)
+        run.advance(1.5, work=False, moving=True)
+        self.assertEqual(run.made["scoopie"], 1)
+        self.assertAlmostEqual(run.times["First delivery"] - run.times["Bot Fabricator"], 2)
+
+    def test_saving_for_the_first_order_changes_the_wait_not_the_price(self):
+        for seed in (None, 0):
+            with self.subTest(seed=seed):
+                early, funded = [Run(Route(land=8727, fabricator="gantry_works", fund_first_order=ready),
+                                     drop_seed=seed).play() for ready in (False, True)]
+                self.assertLess(early.times["Bot Fabricator"], funded.times["Bot Fabricator"])
+                self.assertLess(funded.times["First delivery"], early.times["First delivery"])
+                self.assertAlmostEqual(funded.times["First delivery"] - funded.times["Bot Fabricator"], 2)
+                for run in (early, funded):
+                    self.assertAlmostEqual(run.times["First delivery"] - run.times["First automatic payment"], 2)
+                    self.assertGreater(run.times["Orbital drive"], run.times["gate"])
