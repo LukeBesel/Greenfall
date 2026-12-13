@@ -115,9 +115,12 @@ func test_ark_keeps_paying_during_the_answer_and_announces_the_latest_wave_once(
 	var collect := func(text: String, _kind: String) -> void: notices.append(text)
 	EventBus.toast.connect(collect)
 	var was_playing := CradleAnswers.playing
-	CradleAnswers.playing = true
+	bloom._finale_pending = true
 	bloom._report_waves()
 	for wave: int in 3:
+		if wave == 1:
+			bloom._finale_pending = false
+			CradleAnswers.playing = true
 		GameState.inc_stat("plants_bloomed", Bloom.ark_target(wave))
 		bloom._report_waves()
 		assert_eq(int(GameState.stats.ark_waves), wave + 1)
@@ -168,3 +171,17 @@ func test_bloom_achievements_wired() -> void:
 	assert_true(Achievements.met(Achievements.def("bloom_verdance")))
 	GameState.flags["biomes_visited"] = ["dust_dunes", "frostcap", "rustlands"]
 	assert_true(Achievements.met(Achievements.def("biome_3")))
+
+
+func test_a_crew_milestone_leaves_the_camera_with_the_shuttle_until_touchdown() -> void:
+	var hop := HubHop.new()
+	add_child_autofree(hop)
+	if not hop.is_in_group(&"hub_hop"):
+		hop.add_to_group(&"hub_hop")
+	var bloom := Bloom.new()
+	bloom.world = self
+	hop.flying = true
+	assert_true(bloom._busy_story(), "the crew can earn the Cradle during a local flight")
+	hop.flying = false
+	assert_false(bloom._busy_story(), "the next check can play the transmission")
+	bloom.free()

@@ -2430,7 +2430,7 @@ msgstr ""
 msgid "We could fly to %s and start a crew there."
 msgstr ""
 
-#: story/objectives.gd:487 tools/walk_opening_drive.gd:1120 ui/rocket_picker.gd:245
+#: story/objectives.gd:487 tools/walk_opening_drive.gd:1126 ui/rocket_picker.gd:245
 msgid "Other planets"
 msgstr ""
 
@@ -4415,13 +4415,13 @@ msgstr ""
 msgid "Paid"
 msgstr ""
 
-#: tools/audit_fabricator.gd:210 tools/audit_fabricator.gd:254 tools/walk_opening_drive.gd:1008
+#: tools/audit_fabricator.gd:210 tools/audit_fabricator.gd:254 tools/walk_opening_drive.gd:1014
 #: ui/bench_lists.gd:454 ui/fabricator_panel.gd:456
 msgid "Queue"
 msgstr ""
 
 #: tools/audit_fabricator.gd:240 tools/title_walk.gd:95 tools/title_walk.gd:104
-#: tools/walk_opening_drive.gd:1022 tools/walk_pad_title.gd:115 ui/bench_lists.gd:430
+#: tools/walk_opening_drive.gd:1028 tools/walk_pad_title.gd:115 ui/bench_lists.gd:430
 #: ui/fabricator_panel.gd:456 ui/lumi_builder.gd:198 ui/profile_picker.gd:274
 #: ui/profile_picker.gd:291
 msgid "Cancel"
@@ -4532,7 +4532,7 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: tools/walk_homecoming.gd:39 tools/walk_opening_drive.gd:1156 ui/system_map.gd:996
+#: tools/walk_homecoming.gd:39 tools/walk_opening_drive.gd:1162 ui/system_map.gd:996
 msgid "Build the drive"
 msgstr ""
 

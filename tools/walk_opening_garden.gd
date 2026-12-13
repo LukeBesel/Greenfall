@@ -721,7 +721,12 @@ static func _landing(destination: int, first := false, bent := false) -> Diction
 	WalkOpening._check(hud != null and not hud.visible, "boarding clears the gameplay HUD")
 	await WalkOpening._wait(func() -> bool: return not hop.flying, 150.0)
 	await WalkOpening._secs(1.0)
-	await WalkOpening._wait(func() -> bool: return WalkOpening._input_on() and so.cam.target == p, 40.0)
+	# An earned Cradle transmission can start just after touchdown.
+	# Let its translated lines finish before checking player control.
+	await WalkOpening._wait(func() -> bool: return CradleAnswers.playing or (WalkOpening._input_on() and so.cam.target == p), 40.0)
+	if CradleAnswers.playing:
+		await WalkOpening._wait(func() -> bool: return not CradleAnswers.playing and WalkOpening._input_on(), 150.0)
+		WalkOpening._check(Homeward.answered(), "the Cradle answered after touchdown")
 	WalkOpening._check(not hop.flying and hop._divert == first and not hop._skipped and so.cam.target == p
 		and p.visible and hud != null and hud.visible and WalkOpening._input_on(), "the full flight ends with Lumi back in control")
 	if not WalkOpening._fails.is_empty():

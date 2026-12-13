@@ -835,6 +835,12 @@ static func _return_visit(continuing: bool) -> void:
 	var hud := WalkOpening._w.get("hud") as HUD
 	await WalkOpening._wait(func() -> bool: return not hud.all_held(), 8.0)
 	await WalkOpening._secs(1.0)
+	# The Cradle may take the screen as the arrival title fades. A marker
+	# is only visible in gameplay. Check the same target once control returns.
+	if CradleAnswers.playing:
+		await WalkOpening._wait(func() -> bool: return not CradleAnswers.playing and WalkOpening._input_on(), 150.0)
+		WalkOpening._check(Homeward.answered() and WalkOpening._input_on(), "the Cradle returned control before the first marker")
+		await WalkOpening._secs(1.0)
 	var point: Variant = ob.waypoint_target()
 	var marker: Variant = ob.waypoint.shown_pos()
 	# A harbour block can have its centre behind a wall. Verify both

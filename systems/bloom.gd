@@ -285,7 +285,7 @@ func _process(delta: float) -> void:
 ## now, but let the broadcast finish before announcing the latest total.
 func _report_waves() -> void:
 	var waves := ark_step()
-	if CradleAnswers.playing:
+	if _finale_pending or CradleAnswers.playing:
 		_wave_notice = _wave_notice or waves > 0
 		return
 	if waves == 0 and not _wave_notice:
@@ -365,6 +365,11 @@ func play_finale(force: bool = false) -> void:
 
 ## [beat] Another cinematic owns the screen (intro, first seed, a Bloom Core beat).
 func _busy_story() -> bool:
+	# Crews keep cleaning during local flights. Leave the camera and HUD
+	# with the shuttle until touchdown, then retry the earned transmission.
+	var hud := world.get("hud") as HUD
+	if SaveManager.in_flight() or (hud and hud.all_held()):
+		return true
 	var intro: Variant = world.get("intro")
 	if intro is Intro and (intro as Intro).busy():
 		return true
