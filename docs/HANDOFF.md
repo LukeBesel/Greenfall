@@ -2,10 +2,10 @@
 
 **Game-wide rule for every contributor.** Treat each [playthrough example](ROADMAP.md#mac-playthrough-notes--december-13) as a test case for a wider problem. Find every place the same behavior occurs, fix the shared cause where possible and verify the example plus a different case. Apply this to every feature, screen, input method, base and planet where relevant. Start on Verdance. Record coverage, exceptions and remaining checks in the [handoff](HANDOFF.md#how-to-verify-a-shared-fix).
 
-Lucas asked for a checkpoint and a pause. The playable project is on
+Development resumed after the Mac walkthrough. The current source is on
 [LukeBesel/Greenfall · codex/planet-one](https://github.com/LukeBesel/Greenfall/tree/codex/planet-one).
-The last gameplay commit for this handoff is [87d63ab9](https://github.com/LukeBesel/Greenfall/commit/87d63ab92561f515ca6751643f5ea63b184a94c5).
-Later handoff commits contain instructions and verification. The [Dec 9 notes](HANDOFF_2026-12-09.md)
+The previous packaged Mac checkpoint is [87d63ab9](https://github.com/LukeBesel/Greenfall/commit/87d63ab92561f515ca6751643f5ea63b184a94c5).
+Build from the branch tip for the newer navigation work. The [Dec 9 notes](HANDOFF_2026-12-09.md)
 are historical. Their branch, update script and integration instructions are obsolete here.
 
 ## Start here · Garden Row
@@ -13,9 +13,28 @@ are historical. Their branch, update script and integration instructions are obs
 **Lucas paused the Mac walkthrough because he could not find Garden Row.** The
 [walkthrough checklist](ROADMAP.md#mac-playthrough-notes--december-13) contains 75 open items.
 Read the full list. Items 65, 66, 68 and 69 describe the first problem to reproduce.
-Items 70–75 set the standard for teaching the game. This checkpoint records feedback only.
+Items 70–75 set the standard for teaching the game. The first navigation changes are in source. Keep these items open pending play verification.
 
-1. **Reproduce the lost player’s view.** Once fixes are requested, use an isolated
+**Progress on the shared navigation path.** The follow camera previously projected distant
+goals through the curved planet. Beyond 80 m the guide now uses the local surface bearing.
+The leading diamond shows ground distance for on-screen destinations from 10 m away,
+except for the workbench tool marker. The normal guide deferred to Command view,
+which drew no mission target. The overlay now reads the settled objective, shows a
+distance and an edge cue for distant goals, and marks Lumi with a cyan crosshair.
+This applies to shared waypoint targets, including other towns and local objectives.
+It does not add a compass, obstacle-aware map routes or new tutorial content.
+
+**Automated evidence.** Godot 4.7.2 headless GUT passed 238 tests across
+`waypoint_trail`, `glim_guide`, `guide_clarity`, `overlay_keys`, `hub_plan`,
+`glim_projection` and `crew_v6`. Added checks for distant bearings on both sides,
+target removal and distance text switching between travel and a nearby tool.
+
+**Next verification.** Compare a long walk and a short delivery. Check for overlap with
+the crew card, radio and Rare Part Signal, especially near the screen edges and in
+translated UI. Verify heading after panning away from Lumi, on both sides of the globe,
+and after resuming a save. No native Mac build or visual confirmation for this pass yet.
+
+1. **Reproduce the lost player’s view.** Use an isolated
    Verdance profile at “Walk to Garden Row” after WREN mentions the Windpump’s spare
    lift coil. The player saw 1.5–2 km remaining. A roadside sign repeated the distance.
    A nearby Rare Part Signal had a useful diamond and distance, but the main route
@@ -53,8 +72,7 @@ For each change, record the original case, other cases checked, results and unte
 ## Prompt for any AI
 
 > Read the [Mac walkthrough checklist](ROADMAP.md#mac-playthrough-notes--december-13) first.
-> During the walkthrough, record feedback only. Once Lucas requests fixes,
-> continue Greenfall on codex/planet-one. Read AGENTS.md, docs/TASKS.md,
+> Continue Greenfall on codex/planet-one. Read AGENTS.md, docs/TASKS.md,
 > docs/HANDOFF.md and docs/LUCAS_PLAN.md. Check the live branch and local changes
 > first. Preserve saves, downloads and other contributors' work. Focus on Verdance.
 > Start with the Garden Row route above. Reproduce it in Godot 4.7.2

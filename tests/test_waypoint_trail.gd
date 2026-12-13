@@ -128,3 +128,38 @@ func test_the_renewal_title_has_no_prompt_or_arrow_to_the_next_job() -> void:
 	yard.hud.hold_corner(0.0)
 	yard.hud._process(0.016)
 	assert_true(yard.hud._prompt_mc.visible, "fast launch releases the title early")
+
+
+func test_distant_destination_stays_above_local_horizon_on_either_bank() -> void:
+	var origin := Vector3.UP * 1500
+	for side: float in [-1.0, 1.0]:
+		var goal := origin.rotated(Vector3.FORWARD, side * 1.3)
+		var aim := Waypoint.bearing_point(origin, goal)
+		assert_gt(aim.y, origin.y)
+		assert_gt(aim.x * side, 0.0)
+		assert_true(aim.is_finite())
+
+
+func test_command_target_clears_when_the_guide_changes() -> void:
+	var w := Waypoint.new()
+	add_child_autofree(w)
+	var goal := Vector3(20, 0, 50)
+	w.set_target(goal)
+	w._settle(0.1)
+	assert_eq(w.command_target(), goal)
+	w.set_target(null)
+	assert_null(w.command_target())
+
+
+func test_distance_uses_card_units_and_resets_for_local_tools() -> void:
+	var w := Waypoint.new()
+	add_child_autofree(w)
+	var cam := Camera3D.new()
+	add_child_autofree(cam)
+	var pt := Vector3(0, 0, -20)
+	w._badge.track(cam, pt, false, 1.0, 0.0, null, 1700.0)
+	assert_eq(w._badge._distance, Objectives.dist_text(1700.0))
+	w._badge.track(cam, pt, false, 1.0, 0.0, null, 47.0)
+	assert_eq(w._badge._distance, tr("%d m") % 47)
+	w._badge.track(cam, pt, true, 1.0)
+	assert_eq(w._badge._distance, "")

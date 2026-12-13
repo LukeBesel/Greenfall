@@ -507,6 +507,59 @@ func _draw() -> void:
 			panels.append({"name": "look", "rect": box, "text_w": w})
 			draw_string(_font, box.position + Vector2(8, 19), line, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, UITheme.CREAM)
 
+	_draw_navigation(cam, surf, crew)
+
+
+func _draw_navigation(cam: Camera3D, surf: SphereSurface, crew: SphereCrew) -> void:
+	var pilot := cmd.cam.target
+	if not is_instance_valid(pilot) or not is_instance_valid(crew.world):
+		return
+	var here := pilot.global_position
+	var spot: Variant = screen_of(cam, surf, here)
+	if spot is Vector2 and Rect2(Vector2.ZERO, size).has_point(spot):
+		# White and cyan crosshair distinguishes Lumi from round worker pips.
+		draw_circle(spot, 11, Waypoint.Badge.INK, true, -1, true)
+		draw_arc(spot, 10, 0, TAU, 32, Color.CYAN, 2.0, true)
+		for axis: Vector2 in [Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT, Vector2.UP]:
+			draw_line(spot + axis * 6, spot + axis * 14, Color.WHITE, 2.5, true)
+	var objectives := crew.world.get("objectives") as Objectives
+	if not objectives or not objectives.waypoint or objectives.guide_off():
+		return
+	var target: Variant = objectives.waypoint.command_target()
+	if not target is Vector3:
+		return
+	var metres := OrbitUp.ground_dist(here, target)
+	if metres <= Waypoint.NEAR_M:
+		return
+	var frame := Rect2(Vector2.ZERO, size).grow(-48)
+	var projected: Variant = screen_of(cam, surf, target)
+	var outside := projected == null or not frame.has_point(projected)
+	var local := cam.to_local(target)
+	var direction := Vector2(local.x, -local.y)
+	if direction.is_zero_approx():
+		direction = Vector2.UP
+	var at: Vector2 = Waypoint.edge_point(frame, direction) if outside else projected
+	var avoid: Array[Rect2] = []
+	for panel: Dictionary in panels:
+		avoid.append(panel.rect.grow(14))
+	var hud := crew.world.get("hud") as HUD
+	if hud:
+		for r: Rect2 in hud.guide_panels():
+			avoid.append(r.grow(14))
+	at = Waypoint.Badge.clear_position(at, frame, avoid)
+	if not at.is_finite():
+		return
+	draw_set_transform(at)
+	Waypoint.Badge.draw_badge(self, false, false)
+	# A downward chevron needs the same space as the caption below the pin.
+	if outside and direction.normalized().y > 0.55:
+		draw_set_transform(at - Vector2(0, 58))
+	Waypoint.Badge.draw_distance(self, _font, Waypoint.Badge.distance_text(metres))
+	if outside:
+		draw_set_transform(at, direction.angle())
+		draw_colored_polygon(PackedVector2Array([Vector2(18,-6), Vector2(27,0), Vector2(18,6)]), Waypoint.Badge.GOLD)
+	draw_set_transform(Vector2.ZERO)
+
 
 static func _look_rect(point: Vector2, width: float, viewport: Vector2, card: Rect2) -> Rect2:
 	var box := Rect2(point + Vector2(6, -33), Vector2(width + 16, 28))

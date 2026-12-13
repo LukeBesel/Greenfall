@@ -9,6 +9,7 @@ const LIFT_M: float = 2.85
 const EDGE_INSET: float = 34.0
 var edge := EdgeArrow.new()
 var _bench: bool = false
+var _distance := ""
 
 
 func _ready() -> void:
@@ -62,10 +63,14 @@ static func clear_position(at: Vector2, frame: Rect2, panels: Array[Rect2]) -> V
 	return best
 
 
-func track(cam: Camera3D, point: Vector3, bench: bool, alpha: float, swell: float = 0.0, hud: HUD = null) -> void:
+func track(cam: Camera3D, point: Vector3, bench: bool, alpha: float, swell: float = 0.0, hud: HUD = null, metres: float = 0.0) -> void:
 	if cam == null or alpha <= 0.0:
 		clear()
 		return
+	var caption := distance_text(metres) if metres >= 10.0 else ""
+	if caption != _distance:
+		_distance = caption
+		queue_redraw()
 	var rect := get_viewport().get_visible_rect().grow(-EDGE_INSET)
 	var panels: Array[Rect2] = []
 	if hud:
@@ -86,6 +91,11 @@ func track(cam: Camera3D, point: Vector3, bench: bool, alpha: float, swell: floa
 		edge.place(cue, dir.angle(), alpha)
 		return
 	edge.hide()
+	if not _distance.is_empty():
+		rect = rect.grow(-14.0)
+		for i in panels.size():
+			panels[i] = panels[i].grow(14.0)
+		at = at.clamp(rect.position, rect.end)
 	at = clear_position(at, rect, panels)
 	if not at.is_finite():
 		hide()
@@ -100,7 +110,19 @@ func track(cam: Camera3D, point: Vector3, bench: bool, alpha: float, swell: floa
 
 
 func _draw() -> void:
-	draw_badge(self, _bench)
+	draw_badge(self, _bench, _distance.is_empty())
+	if not _distance.is_empty():
+		draw_distance(self, get_theme_default_font(), _distance)
+
+
+static func distance_text(metres: float) -> String:
+	return Objectives.dist_text(metres) if metres >= 100.0 else TranslationServer.translate("%d m") % roundi(metres)
+
+
+static func draw_distance(item: CanvasItem, font: Font, caption: String) -> void:
+	var at := Vector2(-42, 35)
+	item.draw_string_outline(font, at, caption, HORIZONTAL_ALIGNMENT_CENTER, 84, 16, 5, INK)
+	item.draw_string(font, at, caption, HORIZONTAL_ALIGNMENT_CENTER, 84, 16, LIGHT)
 
 
 static func draw_badge(item: CanvasItem, bench: bool, stem: bool = true) -> void:

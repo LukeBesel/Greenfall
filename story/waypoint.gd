@@ -187,6 +187,21 @@ var _raw: Variant = null
 var _recheck: float = 0.0
 
 
+## The command overlay reads the same settled target even while the 3D guide is hidden.
+func command_target() -> Variant:
+	return _shown if wants() and _same_place(_shown, _target) else null
+
+
+## A distant destination lies below the horizon. Aim along the local surface
+## toward it instead of projecting a chord through the planet.
+static func bearing_point(origin: Vector3, goal: Vector3) -> Vector3:
+	var up := origin.normalized()
+	var tangent := goal.slide(up)
+	if tangent.length_squared() < 0.0001:
+		return goal
+	return origin + tangent.normalized() * 80.0 + up * Badge.LIFT_M
+
+
 func _process(delta: float) -> void:
 	_recheck -= delta  # [v4world]
 	var p: Patch = world.get("patch") as Patch if world else null
@@ -225,7 +240,10 @@ func _process(delta: float) -> void:
 	var bench: bool = _bench_anchor is Vector3
 	var anchor: Vector3 = _bench_anchor if bench else _pos
 	var pt := anchor + OrbitUp.up(anchor) * Badge.LIFT_M
-	_badge.track(get_viewport().get_camera_3d(), pt, bench, _alpha * arrive_curve(_arrive / ARRIVE_S), swell, world.get("hud") as HUD)
+	var metres := OrbitUp.ground_dist(p.global_position, anchor)
+	if OrbitUp.on_globe() and metres > 80.0:
+		pt = bearing_point(p.global_position, anchor)
+	_badge.track(get_viewport().get_camera_3d(), pt, bench, _alpha * arrive_curve(_arrive / ARRIVE_S), swell, world.get("hud") as HUD, metres if is_lead() and not bench else 0.0)
 
 
 ## [opening-guide] The arrivals' soft curve: 0 before, 1 after, eased in and out between.
