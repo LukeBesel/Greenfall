@@ -446,6 +446,29 @@ and no paid order. Both runs recorded zero guide faults. The final
 autosave counted 6,993 of 8,586 blocks. The Deep Drill was still
 needed for full restoration credit.
 
+### Finishing the survey with 98 workers
+
+An accelerated headless run left the shuttle on after the paid return
+to Verdance. All ten yards were awake. The crew had 98 workers, including
+75 built automatically. The player made no new purchases during the
+final stretch. The clock below includes the earlier route on this save.
+
+| Game minutes | Streets cleared | Work still visible on the map |
+| ---: | ---: | --- |
+| 191.3 | 7,192 / 8,586 | Continue with the shuttle on |
+| 244.2 | 8,157 / 8,586 | 160 at Landing Yard and 269 at Tank Hill |
+| 277.2 | 8,501 / 8,586 | 85 at Tank Hill |
+| 296.9 | 8,586 / 8,586 | All ten yards clear, shuttle idle |
+
+At 8,585 the gap since the previous clear reached 260 game seconds.
+Check whether a player can tell what the crew is doing during that gap.
+Juno spoke once at 8,586. The rocket selected Ochre for the Deep Drill.
+On Continue Juno stayed quiet, the shuttle had no destination, and the
+crew kept its 12,500 cubes and 300 Parts in reserve. Both checks recorded
+zero guide faults. The survey finished with restoration credit still
+capped at 68% pending the tool. This checks an automated route at 8×.
+A timed player session is still needed for the departure target.
+
 ### Crew shuttle at the Fabricator
 
 After all ten towns wake, open the Bot Bay and choose **Fabricator → Crew shuttle → Use shuttle**. If the table is paused, resume it. Any paid robot finishes first. The shuttle then checks once a minute for an idle worker at a completed yard with a spare cleaner or hauler. It leaves at least one of that role, respects zone calls and only sends a worker to an open Bay with work and room. A passenger selection or local flight holds the shuttle clock.

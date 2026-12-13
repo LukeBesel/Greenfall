@@ -20,6 +20,8 @@ const STRIPPED_DROP := 0.09
 var cars: Array[Dictionary] = []
 var _batches: Dictionary = {}
 static var _models: Dictionary = {}
+# One sky update covers town streets, driveways and outlying fields.
+static var _mat: ShaderMaterial
 
 
 func build(parent: Node3D, radius: float) -> void:
@@ -148,9 +150,10 @@ static func _model(kind: int) -> ArrayMesh:
 	else:
 		_body(b, kind)
 	var mesh := b.commit()
-	var mat := ShaderMaterial.new()
-	mat.shader = preload("res://art/shaders/parked_vehicles.gdshader")
-	mesh.surface_set_material(0, mat)
+	if _mat == null:
+		_mat = ShaderMaterial.new()
+		_mat.shader = preload("res://art/shaders/parked_vehicles.gdshader")
+	mesh.surface_set_material(0, _mat)
 	_models[kind] = mesh
 	return mesh
 

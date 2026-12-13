@@ -228,6 +228,9 @@ static func _sync_streets(p: Dictionary) -> void:
 	# Glazing uses the same sky as the pavement across all repair states.
 	if BuildingDetail._mat:
 		surfaces.append(BuildingDetail._mat)
+	const Parked := preload("res://planet/street_vehicles.gd")
+	if Parked._mat:
+		surfaces.append(Parked._mat)
 	surfaces.append_array(TownOutskirts.loaded_materials())
 	for road: ShaderMaterial in CleanTrail.extra_mats:
 		if road.shader and road.shader.resource_path == TownRoad.SHADER:

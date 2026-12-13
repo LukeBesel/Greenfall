@@ -987,7 +987,7 @@ msgstr "先にロケットを強化"
 msgid "%s site"
 msgstr "%sの地点"
 
-#: planet/sites/sphere_water.gd:420
+#: planet/sites/sphere_water.gd:423
 msgid "The water... I can see the bottom. Lumi, there's something moving down there."
 msgstr "水が……底が見える。Lumi、下で何かが動いてる。"
 
@@ -2405,7 +2405,7 @@ msgid "Try %s at the Bot Bay. It speeds up every Scoopie."
 msgstr "ボットベイで「%s」を試そう。Scoopieがみんな速くなるよ。"
 
 #: story/launch_jobs.gd:217 systems/research.gd:421 ui/bench_bots.gd:646
-#: ui/bench_lists.gd:317 ui/codex_screen.gd:1001
+#: ui/bench_lists.gd:318 ui/codex_screen.gd:1001
 msgid "%ds"
 msgstr "%d秒"
 
@@ -4405,12 +4405,12 @@ msgid "Paid"
 msgstr "支払済み"
 
 #: tools/audit_fabricator.gd:210 tools/audit_fabricator.gd:254 tools/walk_opening_drive.gd:1008
-#: ui/bench_lists.gd:432 ui/fabricator_panel.gd:456
+#: ui/bench_lists.gd:437 ui/fabricator_panel.gd:456
 msgid "Queue"
 msgstr "予約する"
 
 #: tools/audit_fabricator.gd:240 tools/title_walk.gd:95 tools/title_walk.gd:104
-#: tools/walk_opening_drive.gd:1022 tools/walk_pad_title.gd:115 ui/bench_lists.gd:408
+#: tools/walk_opening_drive.gd:1022 tools/walk_pad_title.gd:115 ui/bench_lists.gd:413
 #: ui/fabricator_panel.gd:456 ui/lumi_builder.gd:198 ui/profile_picker.gd:274
 #: ui/profile_picker.gd:291
 msgid "Cancel"
@@ -4424,7 +4424,7 @@ msgstr "未払いです。組み立て前ならキャンセルできます。"
 msgid "Use shuttle"
 msgstr "シャトルを使う"
 
-#: tools/audit_fabricator.gd:439 ui/bench_lists.gd:329 ui/fabricator_panel.gd:291
+#: tools/audit_fabricator.gd:439 ui/bench_lists.gd:332 ui/fabricator_panel.gd:291
 #: ui/fabricator_panel.gd:405
 msgid "Drive reserve"
 msgstr "エンジン用の積立"
@@ -4450,7 +4450,7 @@ msgstr "ロボシャトルで手の空いたロボットを無料で移動でき
 msgid "Stop shuttle"
 msgstr "シャトル停止"
 
-#: tools/audit_fabricator.gd:526 ui/bench_bots.gd:622 ui/bench_lists.gd:329
+#: tools/audit_fabricator.gd:526 ui/bench_bots.gd:622 ui/bench_lists.gd:332
 #: ui/fabricator_panel.gd:291 ui/fabricator_panel.gd:405
 msgid "Keep in reserve"
 msgstr "確保する資材"
@@ -4678,7 +4678,7 @@ msgstr "受け取る（選択 %d）"
 msgid "Milestone"
 msgstr "マイルストーン"
 
-#: ui/bench_bots.gd:13 ui/bench_lists.gd:337 ui/build_panel.gd:101
+#: ui/bench_bots.gd:13 ui/bench_lists.gd:340 ui/build_panel.gd:101
 #: ui/robot_card.gd:114 ui/robot_card.gd:249 ui/upgrades_screen.gd:14
 #: ui/yard_builds_panel.gd:17
 msgid "Build"
@@ -4729,7 +4729,7 @@ msgstr "モデル"
 #: ui/bench_bots.gd:371 ui/bench_bots.gd:407 ui/bench_lists.gd:67
 #: ui/bench_lists.gd:192 ui/bench_lists.gd:204 ui/bench_lists.gd:226
 #: ui/bench_lists.gd:247 ui/bench_lists.gd:265 ui/bench_lists.gd:307
-#: ui/bench_lists.gd:381 ui/list_detail.gd:987 ui/objective_card.gd:485
+#: ui/bench_lists.gd:386 ui/list_detail.gd:987 ui/objective_card.gd:485
 #: ui/objective_card.gd:515 ui/objective_card.gd:519
 msgid "Cost"
 msgstr "コスト"
@@ -4901,63 +4901,67 @@ msgstr "飛ぶ"
 msgid "BOUGHT  %d / %d"
 msgstr "購入済み  %d / %d"
 
-#: ui/bench_lists.gd:328
+#: ui/bench_lists.gd:329
 msgid "For %s, save %s more after purchase."
 msgstr "購入後、%sを造るにはあと%s必要だよ。"
 
-#: ui/bench_lists.gd:332 ui/objective_card.gd:575
+#: ui/bench_lists.gd:331
+msgid "Enough for the table, %s and reserve."
+msgstr "作業台と%sの費用を払っても予備資金が残ります。"
+
+#: ui/bench_lists.gd:335 ui/objective_card.gd:575
 msgid "Reward"
 msgstr "報酬"
 
-#: ui/bench_lists.gd:349
+#: ui/bench_lists.gd:354
 msgid "Bale stations"
 msgstr "ベールステーション"
 
-#: ui/bench_lists.gd:350 ui/settings_panel.gd:12
+#: ui/bench_lists.gd:355 ui/settings_panel.gd:12
 msgid "Controls"
 msgstr "操作"
 
-#: ui/bench_lists.gd:356
+#: ui/bench_lists.gd:361
 msgid "Telescope"
 msgstr "望遠鏡"
 
-#: ui/bench_lists.gd:362
+#: ui/bench_lists.gd:367
 msgid "BUILT  %d"
 msgstr "建造済み  %d"
 
-#: ui/bench_lists.gd:381 ui/bench_lists.gd:395
+#: ui/bench_lists.gd:386 ui/bench_lists.gd:400
 msgid "Effect"
 msgstr "効果"
 
-#: ui/bench_lists.gd:381 ui/photo_mode.gd:384
+#: ui/bench_lists.gd:386 ui/photo_mode.gd:384
 msgid "Time"
 msgstr "時刻"
 
-#: ui/bench_lists.gd:395
+#: ui/bench_lists.gd:400
 msgid "Left"
 msgstr "残り"
 
-#: ui/bench_lists.gd:397 ui/research_panel.gd:205
+#: ui/bench_lists.gd:402 ui/research_panel.gd:205
 msgid "Queued #%d"
 msgstr "予約 %d 番目"
 
-#: ui/bench_lists.gd:409 ui/bench_lists.gd:410 ui/currency_cluster.gd:192
+#: ui/bench_lists.gd:414 ui/bench_lists.gd:415 ui/currency_cluster.gd:192
 msgid "Refund"
 msgstr "払い戻し"
 
-#: ui/bench_lists.gd:411
+#: ui/bench_lists.gd:416
 msgid "Cancel (refund)"
 msgstr "キャンセル（返却）"
 
-#: ui/bench_lists.gd:432 ui/upgrades_screen.gd:16
+#: ui/bench_lists.gd:437 ui/upgrades_screen.gd:16
 msgid "Research"
 msgstr "研究"
 
-#: ui/bench_lists.gd:451
+#: ui/bench_lists.gd:456
 msgid "PROJECTS KNOWN  %d / %d"
 msgstr "習得済みの研究  %d / %d"
 
-#: ui/bench_lists.gd:453
+#: ui/bench_lists.gd:458
 msgid "%s  ·  %s left"
 msgstr "%s  ·  残り %s"
 

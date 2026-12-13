@@ -484,6 +484,37 @@ func test_bench_repairs_follow_their_own_street_even_without_any_spills() -> voi
 	assert_eq(street._body.get_children(), solids)
 
 
+func test_quay_keeps_a_walkable_entrance_to_each_pier_and_rails_between_them() -> void:
+	var street: StreetFurniture = add_child_autofree(StreetFurniture.new())
+	street.layout = CityLayout.new(4471, CityLayout.PITCH)
+	street._body = PropColliders.body(street)
+	street._rng.seed = 4471
+	street.town_r = 90.0
+	# A straight shore at z=30. The shallow end puts the first pier on
+	# a bench and railing tile, the next on a mooring bollard tile.
+	street.water_fn = func(x: float, z: float) -> bool:
+		return z > 30.0 and (z <= 39.0 or x >= -75.0)
+	await street._waterfront()
+	await wait_physics_frames(2)
+	assert_eq(street.counts.get("piers", 0), 4)
+	var space := street.get_world_3d().direct_space_state
+	var body := CylinderShape3D.new()
+	body.radius = Patch.BODY_R
+	body.height = 0.95
+	var walk := PhysicsShapeQueryParameters3D.new()
+	walk.shape = body
+	walk.collision_mask = PhysLayers.PROP
+	walk.motion = Vector3(0, 0, 5)
+	for x: float in [-75.0, -45.0, -15.0, 15.0]:
+		walk.transform.origin = Vector3(x, 0.725, 28.5)
+		assert_eq(space.cast_motion(walk)[0], 1.0, "walk straight onto the pier at %s" % x)
+		var deck := PhysicsRayQueryParameters3D.create(Vector3(x, 1, 33), Vector3(x, -1, 33), PhysLayers.PROP)
+		assert_eq(space.intersect_ray(deck).get("collider"), street._body, "solid deck at %s" % x)
+	for x: float in [-78.0, -42.0, 18.0]:
+		var rail := PhysicsRayQueryParameters3D.create(Vector3(x, 1, 30), Vector3(x, 1, 33), PhysLayers.PROP)
+		assert_eq(space.intersect_ray(rail).get("collider"), street._body, "rail still stands at %s" % x)
+
+
 func test_moored_and_sunken_boats_keep_their_weathering_on_a_yard_upgrade() -> void:
 	var street: StreetFurniture = add_child_autofree(StreetFurniture.new())
 	street._body = PropColliders.body(street)

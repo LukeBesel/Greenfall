@@ -989,7 +989,7 @@ msgstr "Améliore d'abord la fusée"
 msgid "%s site"
 msgstr "Site : %s"
 
-#: planet/sites/sphere_water.gd:420
+#: planet/sites/sphere_water.gd:423
 msgid "The water... I can see the bottom. Lumi, there's something moving down there."
 msgstr "L'eau... je vois le fond. Lumi, quelque chose bouge là-dessous."
 
@@ -2414,7 +2414,7 @@ msgid "Try %s at the Bot Bay. It speeds up every Scoopie."
 msgstr "Essaie « %s » à la Baie à robots. Tous les Scoopie iront plus vite."
 
 #: story/launch_jobs.gd:217 systems/research.gd:421 ui/bench_bots.gd:646
-#: ui/bench_lists.gd:317 ui/codex_screen.gd:1001
+#: ui/bench_lists.gd:318 ui/codex_screen.gd:1001
 msgid "%ds"
 msgstr "%d s"
 
@@ -4428,12 +4428,12 @@ msgid "Paid"
 msgstr "Payé"
 
 #: tools/audit_fabricator.gd:210 tools/audit_fabricator.gd:254 tools/walk_opening_drive.gd:1008
-#: ui/bench_lists.gd:432 ui/fabricator_panel.gd:456
+#: ui/bench_lists.gd:437 ui/fabricator_panel.gd:456
 msgid "Queue"
 msgstr "Mettre en file"
 
 #: tools/audit_fabricator.gd:240 tools/title_walk.gd:95 tools/title_walk.gd:104
-#: tools/walk_opening_drive.gd:1022 tools/walk_pad_title.gd:115 ui/bench_lists.gd:408
+#: tools/walk_opening_drive.gd:1022 tools/walk_pad_title.gd:115 ui/bench_lists.gd:413
 #: ui/fabricator_panel.gd:456 ui/lumi_builder.gd:198 ui/profile_picker.gd:274
 #: ui/profile_picker.gd:291
 msgid "Cancel"
@@ -4447,7 +4447,7 @@ msgstr "Pas encore payé. Annulation possible avant le montage."
 msgid "Use shuttle"
 msgstr "Activer la navette"
 
-#: tools/audit_fabricator.gd:439 ui/bench_lists.gd:329 ui/fabricator_panel.gd:291
+#: tools/audit_fabricator.gd:439 ui/bench_lists.gd:332 ui/fabricator_panel.gd:291
 #: ui/fabricator_panel.gd:405
 msgid "Drive reserve"
 msgstr "Réserve du moteur"
@@ -4473,7 +4473,7 @@ msgstr "La navette transfère gratuitement les robots disponibles."
 msgid "Stop shuttle"
 msgstr "Arrêter la navette"
 
-#: tools/audit_fabricator.gd:526 ui/bench_bots.gd:622 ui/bench_lists.gd:329
+#: tools/audit_fabricator.gd:526 ui/bench_bots.gd:622 ui/bench_lists.gd:332
 #: ui/fabricator_panel.gd:291 ui/fabricator_panel.gd:405
 msgid "Keep in reserve"
 msgstr "Garder en réserve"
@@ -4701,7 +4701,7 @@ msgstr "Prendre  (%d choix)"
 msgid "Milestone"
 msgstr "Jalon"
 
-#: ui/bench_bots.gd:13 ui/bench_lists.gd:337 ui/build_panel.gd:101
+#: ui/bench_bots.gd:13 ui/bench_lists.gd:340 ui/build_panel.gd:101
 #: ui/robot_card.gd:114 ui/robot_card.gd:249 ui/upgrades_screen.gd:14
 #: ui/yard_builds_panel.gd:17
 msgid "Build"
@@ -4752,7 +4752,7 @@ msgstr "Modèle"
 #: ui/bench_bots.gd:371 ui/bench_bots.gd:407 ui/bench_lists.gd:67
 #: ui/bench_lists.gd:192 ui/bench_lists.gd:204 ui/bench_lists.gd:226
 #: ui/bench_lists.gd:247 ui/bench_lists.gd:265 ui/bench_lists.gd:307
-#: ui/bench_lists.gd:381 ui/list_detail.gd:987 ui/objective_card.gd:485
+#: ui/bench_lists.gd:386 ui/list_detail.gd:987 ui/objective_card.gd:485
 #: ui/objective_card.gd:515 ui/objective_card.gd:519
 msgid "Cost"
 msgstr "Coût"
@@ -4925,63 +4925,67 @@ msgstr "VOLER"
 msgid "BOUGHT  %d / %d"
 msgstr "ACHETÉS  %d / %d"
 
-#: ui/bench_lists.gd:328
+#: ui/bench_lists.gd:329
 msgid "For %s, save %s more after purchase."
 msgstr "Pour %s, il te manquera %s après l’achat."
 
-#: ui/bench_lists.gd:332 ui/objective_card.gd:575
+#: ui/bench_lists.gd:331
+msgid "Enough for the table, %s and reserve."
+msgstr "Budget suffisant pour la table, %s et la réserve."
+
+#: ui/bench_lists.gd:335 ui/objective_card.gd:575
 msgid "Reward"
 msgstr "Récompense"
 
-#: ui/bench_lists.gd:349
+#: ui/bench_lists.gd:354
 msgid "Bale stations"
 msgstr "Stations à balles"
 
-#: ui/bench_lists.gd:350 ui/settings_panel.gd:12
+#: ui/bench_lists.gd:355 ui/settings_panel.gd:12
 msgid "Controls"
 msgstr "Commandes"
 
-#: ui/bench_lists.gd:356
+#: ui/bench_lists.gd:361
 msgid "Telescope"
 msgstr "Télescope"
 
-#: ui/bench_lists.gd:362
+#: ui/bench_lists.gd:367
 msgid "BUILT  %d"
 msgstr "CONSTRUITS  %d"
 
-#: ui/bench_lists.gd:381 ui/bench_lists.gd:395
+#: ui/bench_lists.gd:386 ui/bench_lists.gd:400
 msgid "Effect"
 msgstr "Effet"
 
-#: ui/bench_lists.gd:381 ui/photo_mode.gd:384
+#: ui/bench_lists.gd:386 ui/photo_mode.gd:384
 msgid "Time"
 msgstr "Heure"
 
-#: ui/bench_lists.gd:395
+#: ui/bench_lists.gd:400
 msgid "Left"
 msgstr "Restant"
 
-#: ui/bench_lists.gd:397 ui/research_panel.gd:205
+#: ui/bench_lists.gd:402 ui/research_panel.gd:205
 msgid "Queued #%d"
 msgstr "En file n°%d"
 
-#: ui/bench_lists.gd:409 ui/bench_lists.gd:410 ui/currency_cluster.gd:192
+#: ui/bench_lists.gd:414 ui/bench_lists.gd:415 ui/currency_cluster.gd:192
 msgid "Refund"
 msgstr "Remboursement"
 
-#: ui/bench_lists.gd:411
+#: ui/bench_lists.gd:416
 msgid "Cancel (refund)"
 msgstr "Annuler (remboursé)"
 
-#: ui/bench_lists.gd:432 ui/upgrades_screen.gd:16
+#: ui/bench_lists.gd:437 ui/upgrades_screen.gd:16
 msgid "Research"
 msgstr "Recherche"
 
-#: ui/bench_lists.gd:451
+#: ui/bench_lists.gd:456
 msgid "PROJECTS KNOWN  %d / %d"
 msgstr "PROJETS CONNUS  %d / %d"
 
-#: ui/bench_lists.gd:453
+#: ui/bench_lists.gd:458
 msgid "%s  ·  %s left"
 msgstr "%s  ·  %s restant"
 

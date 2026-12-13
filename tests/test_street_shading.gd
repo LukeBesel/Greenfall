@@ -621,13 +621,17 @@ func test_wet_streets_quay_and_windows_share_the_rivers_sunset_and_night_sky() -
 	add_child_autofree(anchor)
 	var road := TownRoad.material(SphereCells.new(1), SphereCells.TEX_W, false, 0, anchor)
 	var pad := OutpostPad.deck_material()
+	const Parked := preload("res://planet/street_vehicles.gd")
+	var paint := Parked._model(0).surface_get_material(0) as ShaderMaterial
+	for k: int in [1, 2, Parked.SALOON_WRECK]:
+		assert_same(Parked._model(k).surface_get_material(0), paint)
 	var city := BuildingDetail.material()
 	var fringe := TownOutskirts.material()
 	var sky := ShaderMaterial.new()
 	sky.shader = preload("res://planet/orbit/orbit_sky.gdshader")
 	sky.set_shader_parameter("harbour_sky", 1.0)
 	var defaults: Dictionary = {}
-	for surface: ShaderMaterial in OutpostPad.loaded_decks() + [city, fringe]:
+	for surface: ShaderMaterial in OutpostPad.loaded_decks() + [city, fringe, paint]:
 		defaults[surface] = {}
 		for key: String in ["pavement_horizon", "pavement_zenith", "pavement_sun"]:
 			defaults[surface][key] = surface.get_shader_parameter(key)
@@ -642,7 +646,7 @@ func test_wet_streets_quay_and_windows_share_the_rivers_sunset_and_night_sky() -
 		sky.set_shader_parameter("sun1_dir", sun)
 		var p := SphereWater.sky_params(sky, null)
 		SphereWater._sync_streets(p)
-		for surface: ShaderMaterial in [road, pad, city, fringe]:
+		for surface: ShaderMaterial in [road, pad, city, fringe, paint]:
 			var hor: Color = surface.get_shader_parameter("pavement_horizon")
 			var zen: Color = surface.get_shader_parameter("pavement_zenith")
 			var dir: Vector4 = surface.get_shader_parameter("pavement_sun")
@@ -656,7 +660,7 @@ func test_wet_streets_quay_and_windows_share_the_rivers_sunset_and_night_sky() -
 	sky.set_shader_parameter("sun1_dir", Vector3(1, 0.12, 0).normalized())
 	sky.set_shader_parameter("storm", 1.0)
 	SphereWater._sync_streets(SphereWater.sky_params(sky, null))
-	for surface: ShaderMaterial in [road, pad, city, fringe]:
+	for surface: ShaderMaterial in [road, pad, city, fringe, paint]:
 		assert_eq((surface.get_shader_parameter("pavement_sun") as Vector4).w, 0.0)
 	assert_eq(city.get_shader_parameter("life_night"), 1.0)
 	assert_eq(fringe.get_shader_parameter("life_night"), 0.25)

@@ -580,6 +580,21 @@ func build_layout(world: Yard, locale: String, scale: float, quote: bool) -> voi
 		check(not warning.is_empty() and menu._d_req.text == warning, "missing first order shortfall")
 		check(not menu._d_btn.disabled, "reserve blocked the table purchase")
 		layout("before purchase")
+		var gs = root.get_node("GameState")
+		var old: Dictionary = gs.currencies
+		gs.currencies = old.duplicate()
+		var money = load("res://core/big_num.gd")
+		gs.currencies.cubes = money.from_float(1205150)
+		gs.currencies.parts = money.from_float(530)
+		menu.refresh()
+		await wait_frames(12)
+		var note := str(menu._find("bot_fabricator").get("ready_note", ""))
+		check(not note.is_empty() and menu._d_req.text == note, "first protected order can be funded")
+		layout("first order budget")
+		gs.currencies = old
+		menu.refresh()
+		await wait_frames(3)
+		check(menu._d_req.text == warning, "funded message outlived the balance")
 	else:
 		await station_controls()
 	bay.close_screen()

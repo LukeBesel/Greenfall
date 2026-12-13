@@ -306,6 +306,7 @@ static func builds(world: Node) -> Array:
 		var short: bool = reason != "" and HubBuilds.not_enough(reason)
 		var table := [[_tr("Cost"), _price_text(e.get("cost", {}))]]
 		var warning := ""
+		var ready_note := ""
 		if id == "bot_fabricator" and BotFabricator.planet_of(world) == "verdance":
 			# Only the table is charged at checkout. Show an example job
 			# and its separate reserve before the player commits to it.
@@ -326,6 +327,8 @@ static func builds(world: Node) -> Array:
 							gaps.append(L10nFmt.amount(key, gap, false, "", true))
 					if not gaps.is_empty():
 						warning = _tr("For %s, save %s more after purchase.") % [model, ", ".join(gaps)]
+					else:
+						ready_note = _tr("Enough for the table, %s and reserve.") % model
 			var caption := _tr("Drive reserve") if BotFabricator.saving_for_drive("verdance") else _tr("Keep in reserve")
 			table.append([caption, Currencies.cost_text(reserve, 1.0, true)])
 		if e.has("grants") and not e["grants"].is_empty():
@@ -338,6 +341,8 @@ static func builds(world: Node) -> Array:
 			"act": func() -> bool: return HubBuilds.build(world, id)})
 		if not warning.is_empty():
 			out[-1]["spend_warning"] = warning
+		elif not ready_note.is_empty():
+			out[-1]["ready_note"] = ready_note
 	# [v1guide] Per category, at most LOCKED_SHOWN "? ?" rows (five locked yard rows hid the tower).
 	var kept: Array = []
 	for c: Array in BUILD_CATS:

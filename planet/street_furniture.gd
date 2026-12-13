@@ -298,15 +298,19 @@ var _missing: Dictionary[String, Array] = {}
 var _slats: Dictionary[String, MultiMesh] = {}
 
 
-func _bench(p: Vector2, o: Vector2) -> void:
-	var yaw: float = atan2(-o.x, -o.y) + PI  # seat faces the road
-	var xf: Transform3D = _at(p, yaw)
-	var b: KitMesh.Builder = _builder(p)
+func _bench(p: Vector2, o: Vector2, reserve_only: bool = false) -> void:
 	var wood: String = ["paint:#7a5a3a", "paint:#5b6b3a", "paint:#3f5a6b"][_rng.randi() % 3]
 	# A quay can extend beyond the last surveyed block. Keep the draw
 	# even there, but never leave a seat without a crew able to mend it.
 	var key := layout.block_key_at(p.x, p.y)
 	var broken: bool = _rng.randf() < 0.25 and layout.blocks.has(key)
+	# At a pier entrance keep the spacing and both rolls for later seats and boats.
+	obstacles.append(p)
+	if reserve_only:
+		return
+	var yaw: float = atan2(-o.x, -o.y) + PI  # seat faces the road
+	var xf: Transform3D = _at(p, yaw)
+	var b: KitMesh.Builder = _builder(p)
 	for k: int in 3:
 		var slat := xf * KitMesh.xf(Vector3(0, 0.45, -0.17 + k * 0.15))
 		if broken and k == 1:
@@ -321,7 +325,6 @@ func _bench(p: Vector2, o: Vector2) -> void:
 		b.box("paint:#2c2e31", Vector3(0.05, 0.45, 0.45), xf * KitMesh.xf(Vector3(sx, 0.225, -0.08)), 0.01)
 		b.box("paint:#2c2e31", Vector3(0.05, 0.42, 0.05), xf * KitMesh.xf(Vector3(sx, 0.62, -0.3), Vector3(-12, 0, 0)), 0.01)
 	_collide(xf, Vector3(1.8, 0.85, 0.5))
-	obstacles.append(p)
 	_count("benches")
 
 
@@ -833,15 +836,16 @@ func _waterfront() -> void:
 		b.box("paint:#8f8a80", Vector3(QUAY_STEP + 0.05, 0.1, QUAY_STEP + 0.05), xf * KitMesh.xf(Vector3(0, 0.0, 0)), 0.02)
 		b.box("paint:#6f6a62", Vector3(QUAY_STEP + 0.05, 0.9, 0.35), xf * KitMesh.xf(Vector3(0, -0.4, QUAY_STEP * 0.5)), 0.03)
 		var hsh: int = (int(e[2]) * 73856093) ^ (int(e[3]) * 19349663)
-		# Railing runs: two cells of rail, one open (steps down to the water).
-		if posmod(hsh, 3) != 0:
+		# Reserve the deck entrance before placing anything across the quay.
+		var pier := _pier_fits(p, nrm, piers)
+		if not pier and posmod(hsh, 3) != 0:
 			var rx: Transform3D = xf * KitMesh.xf(Vector3(0, 0.05, QUAY_STEP * 0.5 - 0.15))
 			for sx: float in [-1.4, 0.0, 1.4]:
 				b.box("paint:#2f5f66", Vector3(0.06, 1.0, 0.06), rx * KitMesh.xf(Vector3(sx, 0.5, 0)), 0.01)
 			b.box("paint:#2f5f66", Vector3(QUAY_STEP, 0.06, 0.06), rx * KitMesh.xf(Vector3(0, 1.0, 0)), 0.015)
 			b.box("paint:#2f5f66", Vector3(QUAY_STEP, 0.04, 0.04), rx * KitMesh.xf(Vector3(0, 0.55, 0)), 0.01)
 			_collide(rx, Vector3(QUAY_STEP, 1.05, 0.14))
-		elif posmod(hsh >> 3, 2) == 0:
+		elif not pier and posmod(hsh >> 3, 2) == 0:
 			# A mooring bollard on the open edge.
 			var bx: Transform3D = xf * KitMesh.xf(Vector3(0.6, 0.05, QUAY_STEP * 0.5 - 0.4))
 			b.cyl("paint:#2c2e31", 0.16, 0.45, bx, 0.03, 10)
@@ -851,24 +855,26 @@ func _waterfront() -> void:
 			_quay_lamp(xf * KitMesh.xf(Vector3(-1.0, 0.05, 0.6)))
 			obstacles.append(p)
 		elif k % 9 == 5 and _clear_of(p, 3.0):
-			_bench(p - nrm * 0.6, nrm)
+			_bench(p - nrm * 0.6, nrm, pier)
 		k += 1
 		_count("quay")
-		# A pier where the water runs out far enough.
-		var deep: bool = true
-		for d: float in [6.0, 12.0, 18.0, 22.0]:
-			if not _wet(p + nrm * d):
-				deep = false
-				break
-		var spaced: bool = true
-		for q: Vector2 in piers:
-			if q.distance_to(p) < 28.0:
-				spaced = false
-		if deep and spaced and (absf(nrm.x) > 0.92 or absf(nrm.y) > 0.92) and piers.size() < 4:
+		if pier:
 			piers.append(p)
 			_pier(p, nrm.round().normalized())
 	if big_ship:
 		_ship(shore)
+
+
+func _pier_fits(p: Vector2, nrm: Vector2, piers: Array[Vector2]) -> bool:
+	if piers.size() >= 4 or maxf(absf(nrm.x), absf(nrm.y)) <= 0.92:
+		return false
+	for q in piers:
+		if q.distance_to(p) < 28.0:
+			return false
+	for d: float in [6.0, 12.0, 18.0, 22.0]:
+		if not _wet(p + nrm * d):
+			return false
+	return true
 
 
 func _in_rects(p: Vector2, grow: float) -> bool:

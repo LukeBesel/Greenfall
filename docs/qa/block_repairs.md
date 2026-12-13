@@ -155,6 +155,14 @@ dark recess. Move past the windows and check that the sky reflection
 follows the view without any speckling on the enamel. The boats stay weathered. The sunken boats are separate from the
 street crews’ work.
 
+Walk along the quay and onto each pier. A 0.5 m radius body should clear
+all four entrances while the railings between decks still block passage.
+The pier test also checks the solid deck beyond each threshold. In the
+parked car check, use the same kerb camera at window height and above
+the roof. A staged OpenGL run drew both angles before and after the
+repair swap for 84 vehicles. Look for a soft sky tint in the glass, a
+thin seal around each pane and an even finish on the tyres.
+
 Before the stop line change, seed 4471 had 560 parked vehicles. The
 [VD37 measurement](https://github.com/LukeBesel/Greenfall/tree/de7f2fdb749409050e0d6aae2c9afa9a73d23522/tools/claude)
 found cars over 29 stop lines. The generator now leaves 40 cm around
