@@ -1,0 +1,51 @@
+[vd38] revision 56b6e46e, mode save
+[vd38] FORCED: stations built free, route 'Every 4th bale to the recycler'; Lumi at 8.9 m from the pad
+[vd38]   t 0.02 admitted bale 201 -> depot (route_n 4, count now 1, pattern says depot)
+[vd38]   t 2.51 admitted bale 202 -> depot (route_n 4, count now 2, pattern says depot)
+[vd38]   t 4.99 admitted bale 203 -> depot (route_n 4, count now 3, pattern says depot)
+[vd38]   t 6.23 bale 201 gone (sold at the scale) (route_n 4 count 3, parts 0.0 cubes 62.8)
+[vd38]   t 6.58 admitted bale 204 -> recycler (route_n 4, count now 4, pattern says recycler)
+[vd38]   t 8.72 bale 202 gone (sold at the scale) (route_n 4 count 5, parts 0.0 cubes 125.9)
+[vd38]   t 8.15 admitted bale 205 -> depot (route_n 4, count now 5, pattern says depot)
+[vd38]   t 11.20 bale 203 gone (sold at the scale) (route_n 4 count 6, parts 0.0 cubes 189.4)
+[vd38]   t 10.63 admitted bale 206 -> depot (route_n 4, count now 6, pattern says depot)
+[vd38]   t 14.07 bale 204 RECYCLED (route_n 4 count 7, parts 28.0 cubes 304.4)
+[vd38]   t 13.12 admitted bale 207 -> depot (route_n 4, count now 7, pattern says depot)
+[vd38]   t 14.35 bale 205 gone (sold at the scale) (route_n 4 count 7, parts 28.0 cubes 304.4)
+[vd38] [t 14.70] PHASE 1 done (every 4th) | route 'Every 4th bale to the recycler' n 4 count 8 | recycler queue 0/3 | placed 8, admitted 8 (recycler 1, depot 6), refusals 12, sold 4, recycled 1 | parts 28.0 cubes 304.4 | 206 belt->depot, 207 belt->depot, 208 turntable
+[vd38] route button pressed twice (cycle_route): now 'All bales to the recycler', route_n 1 route_count 0
+[vd38]   t 14.70 admitted bale 208 -> recycler (route_n 4, count now 8, pattern says recycler)
+[vd38]   t 16.85 bale 206 gone (sold at the scale) (route_n 1 count 0, parts 28.0 cubes 368.8)
+[vd38]   t 17.18 admitted bale 209 -> recycler (route_n 1, count now 1, pattern says recycler)
+[vd38]   t 19.32 bale 207 gone (sold at the scale) (route_n 1 count 1, parts 28.0 cubes 433.5)
+[vd38]   t 19.66 admitted bale 210 -> recycler (route_n 1, count now 2, pattern says recycler)
+[vd38]   t 22.19 bale 208 RECYCLED (route_n 1 count 3, parts 56.0 cubes 485.5)
+[vd38]   t 22.16 admitted bale 211 -> recycler (route_n 1, count now 3, pattern says recycler)
+[vd38]   t 25.40 bale 209 RECYCLED (route_n 1 count 4, parts 85.0 cubes 537.8)
+[vd38]   t 24.63 admitted bale 212 -> recycler (route_n 1, count now 4, pattern says recycler)
+[vd38]   t 27.11 admitted bale 213 -> recycler (route_n 1, count now 5, pattern says recycler)
+[vd38] [t 28.47] FULL: before the route change | route 'All bales to the recycler' n 1 count 5 | recycler queue 3/3 | placed 14, admitted 13 (recycler 7, depot 6), refusals 27, sold 6, recycled 3 | parts 85.0 cubes 537.8 | 210 recycler working, 211 recycler, 212 recycler, 213 belt->recycler, 214 on pad
+[vd38] route changed (cycle_route): now 'Off: every bale to the scale', route_n 0 route_count 0
+[vd38] saved true (user://saves_vd38x_round/p1/slot_0.save); live stations state: route_n 0 route_count 0 held 4
+[vd38] [t 0.00] AT THE SAVE POINT (uninterrupted from here) | route 'Off: every bale to the scale' n 0 count 0 | recycler queue 3/3 | placed 14, admitted 13 (recycler 7, depot 6), refusals 27, sold 6, recycled 3 | parts 85.0 cubes 537.8 | 210 recycler working, 211 recycler, 212 recycler, 213 belt->recycler, 214 on pad
+[vd38]   t 0.14 bale 210 RECYCLED (route_n 0 count 0, parts 113.0 cubes 590.2)
+[vd38]   t 0.21 admitted bale 214 -> depot (route_n 0, count now 0, pattern says depot)
+[vd38]   t 3.35 bale 211 RECYCLED (route_n 0 count 0, parts 141.0 cubes 643.0)
+[vd38]   t 2.67 admitted bale 215 -> depot (route_n 0, count now 0, pattern says depot)
+[vd38]   t 5.14 admitted bale 216 -> depot (route_n 0, count now 0, pattern says depot)
+[vd38]   t 6.39 bale 214 gone (sold at the scale) (route_n 0 count 0, parts 141.0 cubes 709.9)
+[vd38]   t 6.56 bale 212 RECYCLED (route_n 0 count 0, parts 170.0 cubes 762.9)
+[vd38]   t 7.64 admitted bale 217 -> depot (route_n 0, count now 0, pattern says depot)
+[vd38]   t 8.88 bale 215 gone (sold at the scale) (route_n 0 count 0, parts 170.0 cubes 830.1)
+[vd38]   t 9.77 bale 213 RECYCLED (route_n 0 count 0, parts 198.0 cubes 883.3)
+[vd38]   t 10.09 admitted bale 218 -> depot (route_n 0, count now 0, pattern says depot)
+[vd38]   t 11.37 bale 216 gone (sold at the scale) (route_n 0 count 0, parts 198.0 cubes 950.8)
+[vd38]   t 12.57 admitted bale 219 -> depot (route_n 0, count now 0, pattern says depot)
+[vd38]   t 13.82 bale 217 gone (sold at the scale) (route_n 0 count 0, parts 198.0 cubes 1018.6)
+[vd38]   t 15.04 admitted bale 220 -> depot (route_n 0, count now 0, pattern says depot)
+[vd38]   t 16.29 bale 218 gone (sold at the scale) (route_n 0 count 0, parts 198.0 cubes 1086.8)
+[vd38]   t 18.75 bale 219 gone (sold at the scale) (route_n 0 count 0, parts 198.0 cubes 1155.2)
+[vd38]   t 21.25 bale 220 gone (sold at the scale) (route_n 0 count 0, parts 198.0 cubes 1223.9)
+[vd38] [t 60.01] END (60 s after the save point) | route 'Off: every bale to the scale' n 0 count 0 | recycler queue 0/3 | placed 20, admitted 20 (recycler 7, depot 13), refusals 45, sold 13, recycled 7 | parts 198.0 cubes 1223.9 | 
+[vd38] ---- admitted 20, refusals 45 (route_count before/after: ["1/1", "1/1", "1/1", "2/2", "2/2", "2/2", "5/5", "5/5", "5/5", "6/6", "6/6", "6/6", "0/0", "0/0", "0/0", "1/1", "1/1", "1/1", "2/2", "2/2", "2/2", "3/3", "3/3", "3/3", "4/4", "4/4", "4/4", "0/0", "0/0", "0/0", "0/0", "0/0", "0/0", "0/0", "0/0", "0/0", "0/0", "0/0", "0/0", "0/0", "0/0", "0/0", "0/0", "0/0", "0/0"]), sold 13 [201, 202, 203, 205, 206, 207, 214, 215, 216, 217, 218, 219, 220], recycled 7 [204, 208, 209, 210, 211, 212, 213]
+[vd38] PASS

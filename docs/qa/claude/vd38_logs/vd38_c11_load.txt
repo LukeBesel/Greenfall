@@ -1,0 +1,20 @@
+[vd38] revision c11b84d9, mode load
+[vd38] [t 0.00] FIRST CHECK AFTER LOAD (14 bales placed before the save, 9 of them gone before the first check) | route 'Off: every bale to the scale' n 0 count 0 | recycler queue 0/3 | placed 14, admitted 0 (recycler 0, depot 0), refusals 0, sold 0, recycled 0 | parts 142.0 cubes 512.2 | 210 loose 14.7 m from pad, 211 loose 15.0 m from pad, 212 loose 14.2 m from pad, 213 loose 14.0 m from pad, 214 turntable
+[vd38]   t 0.01 admitted bale 214 -> depot (route_n 0, count now 0, pattern says depot)
+[vd38]   t 2.19 admitted bale 215 -> depot (route_n 0, count now 0, pattern says depot)
+[vd38]   t 5.88 bale 214 gone (sold at the scale) (route_n 0 count 0, parts 142.0 cubes 579.1)
+[vd38]   t 4.70 admitted bale 216 -> depot (route_n 0, count now 0, pattern says depot)
+[vd38]   t 7.16 admitted bale 217 -> depot (route_n 0, count now 0, pattern says depot)
+[vd38]   t 8.42 bale 215 gone (sold at the scale) (route_n 0 count 0, parts 142.0 cubes 646.3)
+[vd38]   t 9.63 admitted bale 218 -> depot (route_n 0, count now 0, pattern says depot)
+[vd38]   t 10.88 bale 216 gone (sold at the scale) (route_n 0 count 0, parts 142.0 cubes 713.8)
+[vd38]   t 12.12 admitted bale 219 -> depot (route_n 0, count now 0, pattern says depot)
+[vd38]   t 13.36 bale 217 gone (sold at the scale) (route_n 0 count 0, parts 142.0 cubes 781.6)
+[vd38]   t 15.82 bale 218 gone (sold at the scale) (route_n 0 count 0, parts 142.0 cubes 849.7)
+[vd38]   t 14.61 admitted bale 220 -> depot (route_n 0, count now 0, pattern says depot)
+[vd38]   t 18.33 bale 219 gone (sold at the scale) (route_n 0 count 0, parts 142.0 cubes 918.2)
+[vd38]   t 20.79 bale 220 gone (sold at the scale) (route_n 0 count 0, parts 142.0 cubes 986.9)
+[vd38] [t 60.01] END (60 s after the load) | route 'Off: every bale to the scale' n 0 count 0 | recycler queue 0/3 | placed 20, admitted 7 (recycler 0, depot 7), refusals 18, sold 7, recycled 0 | parts 142.0 cubes 986.9 | 210 loose 14.4 m from pad, 211 loose 15.0 m from pad, 212 loose 13.9 m from pad, 213 loose 14.3 m from pad
+[vd38] ---- admitted 7, refusals 18 (route_count before/after: ["0/0", "0/0", "0/0", "0/0", "0/0", "0/0", "0/0", "0/0", "0/0", "0/0", "0/0", "0/0", "0/0", "0/0", "0/0", "0/0", "0/0", "0/0"]), sold 7 [214, 215, 216, 217, 218, 219, 220], recycled 0 []
+[vd38] off the feeder, lying loose: 210 loose 14.4 m from pad, 211 loose 15.0 m from pad, 212 loose 13.9 m from pad, 213 loose 14.3 m from pad
+[vd38] PASS

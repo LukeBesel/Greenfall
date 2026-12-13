@@ -1,0 +1,22 @@
+[vd38] revision 56b6e46e, mode load
+[vd38] [t 0.00] FIRST CHECK AFTER LOAD (14 bales placed before the save, 10 of them gone before the first check) | route 'Off: every bale to the scale' n 0 count 0 | recycler queue 2/3 | placed 14, admitted 0 (recycler 0, depot 0), refusals 0, sold 0, recycled 0 | parts 113.0 cubes 590.2 | 211 recycler working, 212 recycler, 213 belt->recycler, 214 turntable
+[vd38]   t 0.01 admitted bale 214 -> depot (route_n 0, count now 0, pattern says depot)
+[vd38]   t 3.16 bale 211 RECYCLED (route_n 0 count 0, parts 141.0 cubes 643.0)
+[vd38]   t 2.32 admitted bale 215 -> depot (route_n 0, count now 0, pattern says depot)
+[vd38]   t 4.77 admitted bale 216 -> depot (route_n 0, count now 0, pattern says depot)
+[vd38]   t 6.04 bale 214 gone (sold at the scale) (route_n 0 count 0, parts 141.0 cubes 709.9)
+[vd38]   t 6.37 bale 212 RECYCLED (route_n 0 count 0, parts 170.0 cubes 762.9)
+[vd38]   t 7.23 admitted bale 217 -> depot (route_n 0, count now 0, pattern says depot)
+[vd38]   t 8.48 bale 215 gone (sold at the scale) (route_n 0 count 0, parts 170.0 cubes 830.1)
+[vd38]   t 9.58 bale 213 RECYCLED (route_n 0 count 0, parts 198.0 cubes 883.3)
+[vd38]   t 9.70 admitted bale 218 -> depot (route_n 0, count now 0, pattern says depot)
+[vd38]   t 10.95 bale 216 gone (sold at the scale) (route_n 0 count 0, parts 198.0 cubes 950.8)
+[vd38]   t 12.17 admitted bale 219 -> depot (route_n 0, count now 0, pattern says depot)
+[vd38]   t 13.42 bale 217 gone (sold at the scale) (route_n 0 count 0, parts 198.0 cubes 1018.6)
+[vd38]   t 14.65 admitted bale 220 -> depot (route_n 0, count now 0, pattern says depot)
+[vd38]   t 15.90 bale 218 gone (sold at the scale) (route_n 0 count 0, parts 198.0 cubes 1086.8)
+[vd38]   t 18.39 bale 219 gone (sold at the scale) (route_n 0 count 0, parts 198.0 cubes 1155.2)
+[vd38]   t 20.87 bale 220 gone (sold at the scale) (route_n 0 count 0, parts 198.0 cubes 1223.9)
+[vd38] [t 60.01] END (60 s after the load) | route 'Off: every bale to the scale' n 0 count 0 | recycler queue 0/3 | placed 20, admitted 7 (recycler 0, depot 7), refusals 18, sold 7, recycled 3 | parts 198.0 cubes 1223.9 | 
+[vd38] ---- admitted 7, refusals 18 (route_count before/after: ["0/0", "0/0", "0/0", "0/0", "0/0", "0/0", "0/0", "0/0", "0/0", "0/0", "0/0", "0/0", "0/0", "0/0", "0/0", "0/0", "0/0", "0/0"]), sold 7 [214, 215, 216, 217, 218, 219, 220], recycled 3 [211, 212, 213]
+[vd38] PASS
