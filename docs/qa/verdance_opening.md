@@ -2,6 +2,49 @@
 
 These checks compare three different measurements. The [opening walk](../../tools/walk_opening.gd) drives the game through its controls. The [seeded opening test](../../tests/test_opening_pace.gd) spends real prices on a small field and counts work without walking. The [projection](../../tools/verdance_pace.py) adds assumptions about finding trash, travel and later purchases. Player timings still need a playtest.
 
+## Keyboard opening after the Mac export
+
+On the branch after f3444fd5, check the approach to the broken workbench.
+WASD changes to E only within reach. Back away without repairing it and
+the movement keys should return without a green completion flash. Repeat
+while WREN speaks. The controller shows the forward binding, then Interact.
+Only the repair itself should move the checklist to the scoop.
+
+Add `--walk-opening-keys` to the full, direct crew walk with assist, early
+haul, rhythm and `--walk-opening-reaction-ms=520`. A fresh December 13
+headless run used Linux at 1440 × 900, 30 fixed frames per second and 4×
+simulation. It sent X and C for harvest and clicked purchases. Linux
+continued to label the mouse buttons. The script samples the HUD's live
+press state and waits before releasing X, then presses C. It does not
+measure rendered frames or a person's response to a prompt.
+
+The first run earned Perfect on 75 of 103 answered cues. On the 28 misses,
+the next bite was 450–517 ms away when the script saw the cue. The manual
+pause on entering the band now lasts at least 740 ms when there is room
+for another bite. A new held-scoop prompt needs 600 ms left. Automatic
+pressing, the Perfect band and the payout are unchanged.
+
+The repeat earned Perfect on 97 of 97 answered cues and 98 of 102 total
+bales. The first chest upgrade took one unload and 21.4 game seconds.
+The script bought a Haul Bug at 655.6 game seconds. Its first delivery
+paid 31.09 cubes. The run reached the Workshop objective at 17.2 game
+minutes with ten clears and zero guidance faults. The runs used fresh
+profiles, so the difference in total bales is not an estimate of player
+speed.
+
+Carry a stack during tower construction, Juno's repair, the Haul Bug
+hire and the Workshop upgrade. Let one delivery cover the bill. Even if
+Lumi passes heavy scrap, check that the remaining bale leads to the
+scale. Empty hands should restore the intended purchase row. Before the
+driver plans unlock, the objective still points to cleanup.
+
+In the Fabricator, queue a Haul Bug under **Build next** while one Part
+short of the protected balance. Set its automatic share to zero or let
+the last job disappear. The main panel should keep the shortfall and
+explain where to cancel the explicit order. Cancel, earn the last Part
+and verify the driver costs nothing. A normal eligible order should
+still explain automatic restart.
+
 ## Playing on a MacBook
 
 Start in a fresh slot. Check the X prompt on the checklist, hold X until

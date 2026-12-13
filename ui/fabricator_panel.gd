@@ -255,11 +255,16 @@ func refresh(entry: Button = null) -> void:
 	var status := fab.display_status()
 	_status.text = status.line
 	var st := BotFabricator.state(fab.planet_id)
+	var waiting := fab.queue() if fab.planet_id == "verdance" else []
+	var next := str(waiting[0]) if not waiting.is_empty() else ""
+	# A manual order survives a zero share or a disappearing job. Explain
+	# where to cancel while there's still time, even if the line lacks funds.
+	var overrides_mix := next != "" and (fab.weight(next) == 0 or not fab._has_work(next))
 	if fab.shuttle_on():
 		_help.text = tr("New orders are on hold. Switch off the shuttle to build again.")
-	elif status.get("waiting_for_funds", false):
+	elif status.get("waiting_for_funds", false) and not overrides_mix:
 		_help.text = restart_help(status)
-	elif fab.planet_id == "verdance" and not fab.queue().is_empty():
+	elif next != "":
 		_help.text = tr("One order ahead of the mix. Cancel it under Build next before work starts.")
 	elif status.get("waiting_for_work", false):
 		_help.text = tr("No jobs for this mix. Building resumes when a job opens.")

@@ -414,7 +414,9 @@ func test_finishing_during_a_tick_keeps_the_completion_then_the_new_hint() -> vo
 	card.tutorial = tutorial
 	add_child_autofree(card)
 	card.set_text("Repair")
+	tutorial.step = 2
 	card.set_text("Dump")
+	assert_true(card._busy)
 	tutorial.step = Tutorial.STEPS.size()
 	card.set_text("")
 	await wait_seconds(2.3)

@@ -598,6 +598,13 @@ func current() -> Dictionary:
 					bay["hint"] = blocker
 					bay["_yard_price"] = {}
 				return bay
+		if chain[step].get("id") in ["tower", "glim", "haul", "base2"]:
+			var pilot := _patch()
+			if pilot and not pilot.carried.is_empty():
+				var cost := _price_for(chain[step])
+				# A locked driver has no quote. Keep the plans objective until then.
+				if not cost.is_empty() and not parts_only_short(cost):
+					return _sell_card(chain[step], pilot.carried.size())
 		if chain[step].get("id") == "bench2" and chain[step].get("type") == "bench" and BenchTiers.tier() < 2:
 			return _bay_card(chain[step])
 		if chain[step].get("id") == "robot" and chain[step].get("key") == "any":
@@ -841,6 +848,15 @@ func _first_crew_card(def: Dictionary) -> Dictionary:
 	return card
 
 
+## Interact drops a bale before opening either bench. Keep the same bill
+## and selected row until the last bale has actually left Lumi's hands.
+func _sell_card(def: Dictionary, count: int) -> Dictionary:
+	var task := def.duplicate()
+	task["_bay_action"] = "sell"
+	task["desc"] = tr("Carry your bale to the scale by the bin.") if count == 1 else tr("Sell bales at the scale for cubes.")
+	return task
+
+
 ## The starter kit can be spent on other upgrades before hiring. Keep the
 ## real bill on the card and lead a loaded player to the scale first.
 func _bay_card(def: Dictionary) -> Dictionary:
@@ -850,14 +866,11 @@ func _bay_card(def: Dictionary) -> Dictionary:
 	if why.is_empty():
 		var cost := BenchTiers.next_cost() if building else _price_for(def)
 		var funded := GameState.can_afford_all(cost)
-		# Interact puts a bale down before opening either the workbench
-		# or the Bay. Keep the selected row during this trip to the scale.
 		var unload := funded and not cost.is_empty()
 		action = "save"
 		var pilot := _patch()
 		if pilot and not pilot.carried.is_empty() and (unload or not GameState.can_afford_all({"cubes": cost.get("cubes", 0)})):
-			action = "sell"
-			why = tr("Carry your bale to the scale by the bin.") if pilot.carried.size() == 1 else tr("Sell bales at the scale for cubes.")
+			return _sell_card(def, pilot.carried.size())
 		elif funded:
 			return def
 		elif GameState.can_afford_all({"parts": cost.get("parts", 0)}):
@@ -3363,6 +3376,11 @@ func situation_hint(dt: float = 0.0) -> String:
 			Audio.play("ding", 0.8, -8.0)
 	_was_full = full
 	var far: bool = is_lost()
+	# A heavy scrap sighting beside the scale must not send a loaded
+	# player to the bench. Use the same scale as the hand delivery cue.
+	if not full and not p.carried.is_empty() and current().get("_bay_action") == "sell":
+		situation_kind = "bale"
+		return _carry_line(FarYard.of(world), far)
 	# [v9a] Goal audit (clarity read-through): on a step with a price (Glim, the Bot Bay, the first
 	# robot, a base level) the line flipped every few seconds between "Need N more cubes" and the
 	# chest / bale line as Lumi worked. The price is what blocks the step: it wins. (Lumi still

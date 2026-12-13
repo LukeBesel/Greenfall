@@ -306,7 +306,7 @@ static func why_stays(ob: Objectives, def: Dictionary) -> bool:
 		return true  # The rocket tab and destination are the whole route.
 	if def.has("_launch_work") or def.has("_partner") or def.has("_haul_offer") or def.get("id") in ["bench2", "robot"]:
 		return true
-	if def.get("id") == "robot2" and def.has("_bay_action"):
+	if def.get("_bay_action") == "sell" or (def.get("id") == "robot2" and def.has("_bay_action")):
 		return true
 	if ob == null or str(def.get("key", "")) != "hubs_woken":
 		return false
@@ -439,13 +439,16 @@ func _set_texts(def: Dictionary, quoted: Variant = null) -> void:
 			if float(fp.get(cid, 0.0)) > 0.0:
 				_price[cid] = float(fp[cid])
 	var title := title_of(def, big)
-	var selling_here := false
+	var selling_here: bool = def.get("_bay_action") == "sell"
 	var purchase_quote := false
 	var ready_to_buy: bool = not pr.is_empty() and _price.is_empty() and def.get("id") in ["baler", "tower", "glim"]
 	var offer := str(def.get("_yard_offer", "")) if not big and not pr.is_empty() and _price.is_empty() else ""
 	if not big and def.has("far_pad") and not pr.is_empty() and _price.is_empty():
 		offer = tr("Launch pad")
-	if not offer.is_empty():
+	if selling_here:
+		# A crew sale can fund the entire purchase while Lumi still carries a bale.
+		offer = ""
+	elif not offer.is_empty():
 		# Keep the action and its actual charge together. Goals retains
 		# the full instruction about the marked spot or local robot.
 		t[1] = offer + "  ·  " + Currencies.cost_text(pr, 1.0, true)

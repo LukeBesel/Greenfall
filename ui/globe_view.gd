@@ -307,7 +307,7 @@ func _ready() -> void:
 	_first_hint.align_center = true
 	_first_hint.visible = false
 	tv.add_child(_first_hint)
-	var hint := PromptLabel.new(tr("[k]Drag to spin   ·   Wheel to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_globe}  close"), 13)  # [deck]
+	var hint := PromptLabel.new(tr("[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_globe}  close"), 13)  # [deck]
 	hint.align_center = true
 	tv.add_child(hint)
 	_hint = hint
@@ -1203,7 +1203,7 @@ func _sync_hint() -> void:
 	if _first_hint != null and _first_hint.visible:
 		_hint.set_template(tr("%s  close") % "{open_globe}")
 	else:
-		_hint.set_template(tr("[k]Drag to spin   ·   Wheel to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"))
+		_hint.set_template(tr("[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"))
 	_find_btn.text = "%s   %s" % [tr("Find Lumi"), Settings.glyph("lens_view")]
 
 

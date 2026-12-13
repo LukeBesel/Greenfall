@@ -27,6 +27,7 @@ var _first_steps: bool = false
 var _fade: Tween
 var _busy: bool = false
 var _current: String = ""
+var _shown_step := ""
 
 
 func _ready() -> void:
@@ -119,22 +120,32 @@ func set_text(text: String) -> void:
 			_current = ""
 			_fade_out(0.5)
 		return
-	var in_tutorial: bool = tutorial != null and not tutorial.done()
-	if had:
-		_tick_then(func() -> void: _show(text, true, in_tutorial))
+	var step_id := tutorial.step_id() if tutorial and not tutorial.done() else ""
+	if had and step_id != "" and step_id == _shown_step:
+		# Walking in and out of reach or changing controls is still the
+		# same step. Keep its progress and replace the key immediately.
+		_set_instruction(text)
+	elif had:
+		_tick_then(func() -> void: _show(text, true, step_id))
 	else:
-		_show(text, false, in_tutorial)
+		_show(text, false, step_id)
 
 
-func _show(text: String, slide: bool, in_tutorial: bool) -> void:
-	if _fade and _fade.is_valid():
-		_fade.kill()
+func _set_instruction(text: String) -> void:
 	_current = text
 	var key := ObjectiveCard.key_of(text)
 	var parts := ObjectiveCard.split_key(_strip_bb(text), key)
 	_key.text = parts[1]
 	_key_chip.visible = _key.text != ""
 	_text.text = parts[0] if _key_chip.visible else text
+
+
+func _show(text: String, slide: bool, step_id: String) -> void:
+	if _fade and _fade.is_valid():
+		_fade.kill()
+	_shown_step = step_id
+	var in_tutorial := step_id != ""
+	_set_instruction(text)
 	_picture = tutorial.picture() if in_tutorial else "star"
 	_badge.queue_redraw()
 	_flash = 0.0

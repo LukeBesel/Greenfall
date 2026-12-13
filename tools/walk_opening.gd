@@ -28,6 +28,8 @@ extends RefCounted
 ## Optional variants (not in check_exit):
 ## --walk-opening-full: no top-ups and no reloads: every price is earned by scooping, baling,
 ##   selling and digging; prints the game minutes each step took.
+## --walk-opening-keys: scoop with X and bale with C. Use pointer clicks
+##   only for menus. The default mouse and controller routes stay separate.
 ## --walk-opening-pad: the same walk on a controller (joypad events through the input map, buys by
 ##   A on the bench's focused row, Y closes).
 ## --walk-opening-crew: continue through two cleaners and the first automatic sale.
@@ -75,6 +77,7 @@ static var _quit_skipped: bool = false  # the last _quit_and_continue could not 
 static var _next_so: SliceOrbit  # set by run_dev when the world is rebuilt after a Continue
 static var _full: bool = false
 static var _pad: bool = false
+static var _harvest_keys := false
 static var _reloads: bool = true
 static var _ts: float = 1.0
 static var _step_start_s: float = 0.0
@@ -94,6 +97,7 @@ static func run_dev(so: SliceOrbit) -> void:
 	_active = true
 	_full = DevHooks.has("walk-opening-full") or DevHooks.has("walk-opening-direct")
 	_pad = DevHooks.has("walk-opening-pad")
+	_harvest_keys = DevHooks.has("walk-opening-keys")
 	_rhythm = DevHooks.has("walk-opening-rhythm")
 	EventBus.cube_made.connect(_measure_press)
 	_reloads = not (_full or _pad or DevHooks.has("walk-opening-no-reload"))
@@ -105,7 +109,14 @@ static func run_dev(so: SliceOrbit) -> void:
 		_tree.quit(1)
 		return
 	var mode := "full grind" if _full else ("reloads" if _reloads else "plain")
-	if _pad:
+	if _harvest_keys:
+		_check(not _pad and _event("scoop") != null and _event("cube") != null,
+			"keyboard harvest needs X and C bindings and no controller override")
+		if not _fails.is_empty():
+			_finish()
+			return
+		mode += " with X/C and pointer purchases"
+	elif _pad:
 		mode += " with controller"
 	if DevHooks.has("walk-opening-direct"):
 		mode += ", Chest Size first"
@@ -330,11 +341,15 @@ static func _checklist() -> void:
 	if tut == null or tut.done():
 		print("%s note: checklist already done" % TAG)
 		return
-	_check(tut.step_id() == "repair" and Settings.glyph("interact") in tut.current_text(), "checklist 1: the card says fix the bench with %s (%s)" % [Settings.glyph("interact"), tut.current_text()])
+	var movement := Settings.glyph("move_forward") if Settings.last_input_pad else PromptGlyph.move_keys()
+	if " " in movement and not Settings.last_input_pad:
+		movement = Settings.glyph("move_forward")
+	_check(tut.step_id() == "repair" and not _w.call("near_bench") and ObjectiveCard.key_of(tut.current_text()) == movement, "checklist 1: show movement on approach (%s)" % tut.current_text())
 	await _secs(0.6)
 	_check(_beam_at(_w.call("bench_pos")), "checklist 1: the beam stands on the bench")
 	await _walk_to(func() -> Vector3: return _w.call("bench_pos"), func() -> bool: return bool(_w.call("near_bench")), "the bench")
 	await _frames(3)
+	_check(tut.step_id() == "repair" and Settings.glyph("interact") in tut.current_text(), "checklist 1: the card says fix the bench with %s (%s)" % [Settings.glyph("interact"), tut.current_text()])
 	var pr: String = _shown_prompt()
 	_check(pr.begins_with(Settings.glyph("interact") + " "), "checklist 1: at the bench the prompt names %s (%s)" % [Settings.glyph("interact"), pr])
 	await _tap("interact")
@@ -2317,6 +2332,14 @@ static func _input_on() -> bool:
 
 
 static func _event(action: String) -> InputEvent:
+	if _harvest_keys and action in ["scoop", "cube"]:
+		var code := KEY_X if action == "scoop" else KEY_C
+		for key: InputEvent in InputMap.action_get_events(action):
+			if key is InputEventKey and key.physical_keycode == code:
+				var press := key.duplicate() as InputEventKey
+				press.keycode = code
+				return press
+		return null
 	for ev: InputEvent in InputMap.action_get_events(action):
 		var pad: bool = ev is InputEventJoypadButton or ev is InputEventJoypadMotion
 		if pad == _pad:

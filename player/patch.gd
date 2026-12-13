@@ -1018,7 +1018,7 @@ func _handle_scoop(delta: float) -> void:
 			Audio.play("ding", 1.0, -6.0, 0.04, "band")  # muted by default, the bale itself rewards
 			# Releasing and pressing again skips the delay. Automation never waits.
 			if compartment.can_accept(cap):
-				_scoop_timer = maxf(_scoop_timer, float(Economy.cube_rules.get("perfect_window_s", 0.55)))
+				_scoop_timer = maxf(_scoop_timer, float(Economy.cube_rules.get("perfect_window_s", 0.74)))
 		_scoop_busy = _scoop_timer + 0.2  # [g9] he works the trash in reach before he moves on
 
 

@@ -1959,6 +1959,41 @@ func test_both_fabricator_menus_quote_only_the_price_but_protect_the_reserve() -
 	await wait_process_frames(2)
 
 
+func test_mix_explains_an_unpaid_override_before_income_can_pay_it(zero_share: bool = use_parameters([true, false])) -> void:
+	var f := _verdance_fab()
+	var jobs := {"haulbug": true}
+	f.work_fn = func(id: String) -> bool: return jobs.get(id, false)
+	var cost := BotFabricator.robot_cost("haulbug", f.planet_id)
+	var keep := f.reserve()
+	_give(keep.cubes + cost.cubes, keep.parts + cost.parts - 1)
+	assert_true(f.prioritize("haulbug"))
+	f.set_paused(false)
+	var panel := FabricatorPanel.new()
+	panel.fab = f
+	add_child_autofree(panel)
+	assert_eq(panel._help.text, tr("Building resumes automatically when the reserve is safe."))
+	if zero_share:
+		f.set_weight("haulbug", 0)
+	else:
+		jobs.haulbug = false
+	f.tick(2.1)
+	panel.refresh()
+	assert_string_contains(panel._status.text, "You still need 1 part.")
+	assert_eq(panel._help.text, tr("One order ahead of the mix. Cancel it under Build next before work starts."))
+	assert_eq(f.queue(), ["haulbug"])
+	var priority := FabricatorPanel.Priority.new(f)
+	add_child_autofree(priority)
+	priority._buttons.haulbug.pressed.emit()
+	assert_true(f.queue().is_empty())
+	GameState.add_currency("parts", BigNum.from_float(1))
+	f.tick(2.1)
+	panel.refresh()
+	assert_false(panel._receipt.visible, "no job eligible in the automatic mix")
+	assert_almost_eq(GameState.get_currency("cubes").to_float(), keep.cubes + cost.cubes, 0.001)
+	assert_almost_eq(GameState.get_currency("parts").to_float(), keep.parts + cost.parts, 0.001)
+	await wait_process_frames(2)
+
+
 func test_unpaid_order_stays_removable_if_a_hire_or_last_bale_changes_the_plan() -> void:
 	var f := _verdance_fab()
 	var jobs := {"haulbug": true}

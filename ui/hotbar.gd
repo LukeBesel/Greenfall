@@ -50,10 +50,10 @@ var _hopper: float = 0.0
 var _hopper_capacity: float = 0.0
 var _hopper_flash: float = 0.0  # [hudpro] a brief brighten when a full chest takes more (was a shake)
 var _perfect_age := 0.0
-# Allow a 320 ms reaction plus two input frames at 30 Hz. This only
+# Allow a 520 ms reaction plus two input frames at 30 Hz. This only
 # affects a newly offered key, never the grade or the next scoop.
 # Once visible, let the countdown run right down to the next bite.
-const PRESS_LEAD_S := 0.40
+const PRESS_LEAD_S := 0.60
 const PRESS_RADIUS := 14.0
 var _press_visible := false
 var _offered_fill := -1.0
@@ -729,7 +729,7 @@ func _draw_press_cue(canvas: Control, center: Vector2, left: float) -> void:
 		PromptGlyph.draw_badge(canvas, Rect2(pos, Vector2(w, h)), spec, Color.WHITE, PromptGlyph.inner_px(15))
 	# Letting go freezes the load. Only a running scoop has a next bite.
 	if not Settings.reduced_motion and patch._scoop_timer > 0.0 and patch.compartment.can_accept(patch.capacity()):
-		var window := float(Economy.cube_rules.get("perfect_window_s", 0.55))
+		var window := float(Economy.cube_rules.get("perfect_window_s", 0.74))
 		var fraction := clampf(patch._scoop_timer / maxf(window, 0.001), 0.0, 1.0)
 		canvas.draw_arc(center, 10.5, -PI * 0.5, -PI * 0.5 + TAU * fraction, 32, Color.WHITE, 2.0, true)
 

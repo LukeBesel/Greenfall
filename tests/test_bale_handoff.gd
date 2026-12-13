@@ -142,7 +142,9 @@ func test_held_scoop_resumes_and_retapping_can_skip_the_window() -> void:
 	_almost_full()
 	var first := player.compartment.reserved_fill()
 	player.model._flash = 0.0
-	player._handle_scoop(0.56)
+	player._handle_scoop(0.60)
+	assert_almost_eq(player.compartment.reserved_fill(), first, 0.0001, "a 520 ms response plus two input frames still fits")
+	player._handle_scoop(float(Economy.cube_rules.perfect_window_s) - 0.60 + 0.01)
 	assert_gt(player.compartment.reserved_fill(), first, "holding still allows overfill")
 	assert_eq(player.model._flash, 0.0)
 	player.compartment.from_dict({})
@@ -197,7 +199,7 @@ func test_live_hand_press_can_borrow_the_prompt_during_speech_without_restoring_
 	bar.prompt_available = true
 	player.input = Holding.new()
 	player.compartment.reserve(player.capacity() * 0.95)
-	player._scoop_timer = 0.55
+	player._scoop_timer = float(Economy.cube_rules.perfect_window_s)
 	bar._process(0.016)
 	assert_eq(bar.modulate.a, 0.0, "the XP and Core dock stays hidden")
 	assert_true(bar.press_on_screen())
@@ -213,7 +215,7 @@ func test_live_hand_press_can_borrow_the_prompt_during_speech_without_restoring_
 	bar.prompt_available = true
 	bar._process(0.016)
 	assert_false(bar.press_on_screen(), "no late offer when the line returns")
-	player._scoop_timer = 0.55
+	player._scoop_timer = float(Economy.cube_rules.perfect_window_s)
 	var speech := radio.pill().get_global_rect()
 	var pad := Settings.last_input_pad
 	for device: bool in [false, true]:
@@ -242,7 +244,7 @@ func test_fading_radio_does_not_offer_a_late_press_or_an_overfilled_bonus() -> v
 	bar.patch = player
 	var cap := player.capacity()
 	player.compartment.reserve(cap * 0.99)
-	player._scoop_timer = 0.53
+	player._scoop_timer = float(Economy.cube_rules.perfect_window_s) - 0.02
 	bar._restore_delay = 0.18
 	bar.modulate.a = 0.0
 	bar._process(0.033)
@@ -252,15 +254,15 @@ func test_fading_radio_does_not_offer_a_late_press_or_an_overfilled_bonus() -> v
 	bar.modulate.a = 0.60
 	bar._process(0.033)
 	assert_false(bar._press_cue(), "the next bite beats a 220 ms response")
-	player._scoop_timer = 0.317
+	player._scoop_timer = 0.517
 	bar._process(0.033)
-	assert_false(bar._press_cue(), "a new press needs 320 ms and time for input sampling")
+	assert_false(bar._press_cue(), "a new press needs 520 ms and time for input sampling")
 	player._scoop_timer = 0.167
 	assert_true(bar._show_perfect_check(), "the load itself still earns Perfect")
 	live.held = false
 	assert_true(bar._press_cue(), "releasing Scoop freezes the load")
 	live.held = true
-	player._scoop_timer = 0.49
+	player._scoop_timer = Hotbar.PRESS_LEAD_S
 	bar._process(0.033)
 	assert_true(bar._press_visible)
 	player._scoop_timer = 0.11

@@ -26,6 +26,7 @@ var step: int = 0
 var marker: TutorialMarker
 var _count: int = 0
 var _target_t: float = 0.0
+var _walking_to_bench := false
 
 
 func _ready() -> void:
@@ -45,8 +46,8 @@ func _ready() -> void:
 		_dev_fill_chest.call_deferred()
 	Settings.input_device_changed.connect(func(_p: bool) -> void:  # [deck] prompts follow the device
 		if not done():
-			EventBus.tutorial_changed.emit(current_text()))
-	Settings.changed.connect(func() -> void: if not done(): EventBus.tutorial_changed.emit(current_text()))  # [prompts] a rebind shows at once
+			_announce())
+	Settings.changed.connect(func() -> void: if not done(): _announce())  # [prompts] a rebind shows at once
 
 
 ## Deferred from _ready (--chest-full) as a method: the engine drops it if this node is freed first (tests/test_deferred_calls.gd).
@@ -105,10 +106,21 @@ func suggests_chest() -> bool:
 		and GameState.can_afford("cubes", Economy.upgrade_cost("compartment_size"))
 
 
+func _walk_to_bench() -> bool:
+	return step_id() == "repair" and world != null and world.has_method("near_bench") and not world.call("near_bench")
+
+
 ## Step text with key glyphs (BBCode colour), no counter.
 func current_text() -> String:
 	if done():
 		return ""
+	if _walk_to_bench():
+		# Lumi starts facing the bench. Keep the key chip short even with
+		# four named keys, and show the player's actual forward input on pad.
+		var keys := Settings.glyph("move_forward") if Settings.last_input_pad else PromptGlyph.move_keys()
+		if not Settings.last_input_pad and " " in keys:
+			keys = Settings.glyph("move_forward")
+		return tr("Reach the workbench") + "  [color=#ffb347]%s[/color]" % keys
 	if step_id() == "scoop" and not Settings.hold_to_scoop:
 		return glyphs_bb(tr("Tap to start or stop scooping  {scoop}"))
 	if suggests_chest():
@@ -131,9 +143,14 @@ func _process(delta: float) -> void:
 	if done() or world == null:
 		return
 	# Steps that depend on state rather than an event.
-	if STEPS[step]["id"] == "repair" and Camp.bench_ok() and not _camp_repairing():
-		_advance()
-		return
+	if step_id() == "repair":
+		if Camp.bench_ok() and not _camp_repairing():
+			_advance()
+			return
+		# Same step and marker. Change only the instruction at the actual
+		# interaction boundary, including when Lumi walks away again.
+		if _walking_to_bench != _walk_to_bench():
+			_announce()
 	elif step_id() == "scoop" and _chest_full():
 		# Older saves may have a full chest but no recorded checklist pickups.
 		_advance()
@@ -277,6 +294,7 @@ func _advance() -> void:
 
 
 func _announce() -> void:
+	_walking_to_bench = _walk_to_bench()
 	EventBus.tutorial_changed.emit(current_text())
 	if done() and marker:
 		marker.finish()

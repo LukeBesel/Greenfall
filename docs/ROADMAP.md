@@ -2,6 +2,8 @@
 
 ## Active route · December 11–13
 
+After the Mac export, [the keyboard opening](qa/verdance_opening.md#keyboard-opening-after-the-mac-export) reached the Workshop with X and C. The next hands-on check covers the workbench approach, manual timing, the last bale before a purchase and an unpaid Build next order after its automatic share reaches zero. Keep the export and later source results separate.
+
 [Mac playtest f3444fd5](PLAYTEST.md#on-mac) includes keyboard controls for collecting, baling and directing a worker. The 1440 × 900 headless replay used the Mac game data in the Linux runtime. At 4×, all 38 workers survived the first flight and immediate return. The paid Scoopie advanced from 78.22% at boarding to 86% after returning to play. The crew earned no extra receipts in the 43 ascent frames. Finder launch, trackpad feel and real-time pacing still need a Mac playtest.
 
 [On the way to the scale](qa/verdance_opening.md#on-the-way-to-the-scale), check that Juno leads back to the right machine after the last bale leaves Lumi’s hands. At the end of the survey, [check the last sale before launch](qa/verdance_reach.md#pay-each-load-once) and the first one after returning.

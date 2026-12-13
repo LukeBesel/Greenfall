@@ -27,7 +27,7 @@
   "cube": {
     "pure_mult": 2.0,
     "perfect_mult": 1.5,
-    "perfect_window_s": 0.55,
+    "perfect_window_s": 0.74,
     "lumpy_mult": 0.8,
     "overfill_grace": 0.09,
     "overfill_grace_max": 1.53,

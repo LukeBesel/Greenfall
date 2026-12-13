@@ -661,6 +661,64 @@ func test_first_bay_and_hire_follow_a_stack_to_the_scale_after_an_optional_purch
 	PlanetCfg.current = planet
 
 
+func test_early_purchases_keep_their_row_until_the_last_bale_sells(job: String = use_parameters(["tower", "glim", "haul", "base2"])) -> void:
+	var planet := PlanetCfg.current
+	PlanetCfg.current = "verdance"
+	GameState.stats = {"hexes_cleaned": 10, "cubes_cashed": 8}
+	var w := _world()
+	var lumi := Lumi.new()
+	w.add_child(lumi)
+	w.patch = lumi
+	w.depot = Node3D.new()
+	w.add_child(w.depot)
+	w.depot.position = Vector3.LEFT * 12
+	w.hub = autofree(Hub.new())
+	w.hub.data = Economy.read_json("res://data/hub.json")
+	var fleet := autofree(SphereFleet.new()) as SphereFleet
+	w.fleet = fleet
+	fleet.crew = autofree(SphereCrew.new())
+	var chain: Array = Economy.read_json(Objectives.PATH)["objectives"]
+	var ob := _objectives(w, chain.filter(func(d: Dictionary) -> bool: return d.id == job))
+	if job == "haul":
+		Glim.set_found()
+		Research.grant("salvage_logic")
+		GameState.flags["bench_tier"] = 2
+		lumi.carried.append(autofree(JunkCube.new()))
+		assert_eq(ob.step_target(ob.current()).to, "hex", "the driver still needs plans")
+		Research.unlock_story("haul_rig")
+		lumi.carried.clear()
+	var price := ob.step_price()
+	assert_gt(float(price.get("cubes", 0)), 0.0)
+	var row := ob.bench_row()
+	GameState.currencies = {"parts": BigNum.from_float(price.get("parts", 0)), "cubes": BigNum.from_float(price.cubes - 1)}
+	lumi.carried.append(autofree(JunkCube.new()))
+	lumi.carried.append(autofree(JunkCube.new()))
+	assert_eq(ob.waypoint_target(), w.depot.global_position, job)
+	GameState.currencies.cubes = BigNum.from_float(price.cubes)
+	lumi.carried.pop_back()
+	assert_eq(ob.waypoint_target(), w.depot.global_position, "the first sale covers the bill but E still drops")
+	var heavy := [Pace.heavy_at, Pace.heavy_need]
+	Pace.heavy_at = Time.get_ticks_msec()
+	Pace.heavy_need = 2
+	ob.situation = ob.situation_hint()
+	assert_eq(ob.situation_kind, "bale")
+	assert_eq(ob.situation_to, "depot")
+	assert_eq(ob.waypoint_target(), w.depot.global_position, "nearby heavy scrap cannot interrupt the last sale")
+	Pace.heavy_at = heavy[0]
+	Pace.heavy_need = heavy[1]
+	assert_true(ObjectiveCard.why_stays(ob, ob.current()))
+	assert_eq(Objectives.texts(ob.current())[1], tr("Carry your bale to the scale by the bin."))
+	assert_eq(ob.bench_row(), row)
+	assert_eq(ob.step_price(), price)
+	lumi.carried.clear()
+	ob.situation = ob.situation_hint()
+	assert_ne(ob.situation_to, "depot")
+	assert_eq(ob.step_target(ob.current()).to, "bench")
+	assert_false(ob.current().has("_bay_action"))
+	assert_eq(ob.bench_row(), row)
+	PlanetCfg.current = planet
+
+
 class HireYard extends World:
 	var interactables := Interactables.new()
 
