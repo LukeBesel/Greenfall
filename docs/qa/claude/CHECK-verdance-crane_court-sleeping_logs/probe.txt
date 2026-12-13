@@ -1,0 +1,20 @@
+[check] crane_court hub 1 state sleeping: woken false, level 1, yard yes
+[check] crane_court console:   collider on the head -> eye line: Slice/Globe/Sites/HubSite1/Site_ruin_block_1/Content/VerdanceSite_ruin_block/Dressing/Base/Props layer 32, shape #6 @CollisionShape3D@9115 box (0.8, 6.0, 0.8) at body-local (-4.678443, 3.0, -48.33), hit 0.97 m from the head [Dressing-local (-4.62, 1.77, -48.73)]
+[check] crane_court dressing: landmark tower_crane centre (-7.10, -53.88), foot radius 4.60, E point (-4.96, -49.40) 4.96 m from the centre; Lumi (-4.96, -49.40), eye (-2.80, -44.98, 4.83 up)
+[check] crane_court dressing:   solid Base/Props box (0.8, 6.0, 0.8) at (-4.68, -48.33, 3.00): 6.06 m from the landmark's centre, 1.11 m from the E point, layer 32
+[check] crane_court dressing:   solid Base/Props box (0.8, 6.0, 0.8) at (4.32, -48.33, 3.00): 12.70 m from the landmark's centre, 9.35 m from the E point, layer 32
+[check] crane_court dressing:   solid Base/@StaticBody3D@9117 box (4.2, 3.2, 4.2) at (-7.10, -53.88, 1.60): 0.00 m from the landmark's centre, 4.96 m from the E point, layer 32
+[check] crane_court dressing:   solid Base/@StaticBody3D@9117 box (1.1, 1.4, 0.7) at (-5.10, -50.59, 0.70): 3.85 m from the landmark's centre, 1.20 m from the E point, layer 32
+[check] crane_court console: E point why='' escapes=true, open ground 0.0 m off, Lumi stood 0.0 m from it (0.0 m from the E point), prompt 'Tower Crane: asleep. Clean hexes here to wake the Tower Crane: 0 / 4', camera arm 6.1 m, collider between head and eye: Slice/Globe/Sites/HubSite1/Site_ruin_block_1/Content/VerdanceSite_ruin_block/Dressing/Base/Props
+[check] crane_court console:   in the view (eye -> Lumi's chest): mesh Slice/Globe/Sites/HubSite1/Site_ruin_block_1/Content/VerdanceSite_ruin_block/Dressing/Base/Deco | ArrayMesh | made by street_dressing.gd (Dressing), verdance_site.gd (VerdanceSite_ruin_block), site_prefab.gd (Site_ruin_block_1), site_manager.gd (Sites) | at 0.76 of the way [Dressing-local (-4.45, 1.60, -48.37)]
+[check] crane_court bin: E point why='solid' escapes=false, open ground 1.5 m off, Lumi stood 0.0 m from it (1.5 m from the E point), prompt '', camera arm 6.2 m
+[check] crane_court bench: E point why='' escapes=true, open ground 0.0 m off, Lumi stood 0.0 m from it (0.0 m from the E point), prompt 'E   Build here: Workbench  (150 cubes)', camera arm 6.2 m
+[check] crane_court locker: E point why='' escapes=true, open ground 0.0 m off, Lumi stood 0.0 m from it (0.0 m from the E point), prompt 'E   Build here: Locker  (600 cubes  ·  120 parts)', camera arm 6.2 m
+[check] crane_court bot_bay: E point why='' escapes=true, open ground 0.0 m off, Lumi stood 0.0 m from it (0.0 m from the E point), prompt 'E   Build here: Bot Bay  (450 cubes  ·  20 parts)', camera arm 6.2 m
+[check] crane_court pad: E point why='' escapes=true, open ground 0.0 m off, Lumi stood 0.0 m from it (0.0 m from the E point), prompt 'E   Rocket: choose where to fly', camera arm 6.2 m
+[check] crane_court robots: spawned a Scoopie and a Haul Bug at the pad cell 143620 (hub cell 143620, depot cell none)
+[check] crane_court robot Bolt-0 (scoopie) near true mode work: junk 46.6 bales 3 hauled 0 cells 0 stall 0.0 s unstuck 0 idle 0.0 s, 25.7 m from the pad, moved 19.2 m
+[check] crane_court robot Rivet-1 (haulbug) near true mode idle: junk 0.0 bales 0 hauled 3 cells 0 stall 0.0 s unstuck 0 idle 96.0 s, 10.6 m from the pad, moved 5.8 m
+[check] crane_court robots: crew cashed +5.14 in 120 game s
+[check] FAIL console: 1 visible mesh(es) between the play camera and Lumi (first: mesh Slice/Globe/Sites/HubSite1/Site_ruin_block_1/Content/VerdanceSite_ruin_block/Dressing/Base/Deco | ArrayMesh | made by street_dressing.gd (Dressing), verdance_site.gd (VerdanceSite_ruin_block), site_prefab.gd (Site_ruin_block_1), site_manager.gd (Sites) | at 0.76 of the way [Dressing-local (-4.45, 1.60, -48.37)])
+[check] RESULT crane_court sleeping FAIL (1)
