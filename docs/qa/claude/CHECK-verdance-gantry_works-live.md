@@ -37,7 +37,7 @@ The wake itself is real. Lumi stands 3.0 m from the crane's foot, E is pressed a
   - woken, one `woke` signal;
   - cubes -600, parts +120 (30 paid, +150 Parts gift);
   - `[hubs] woke site 7 ... level 2, bases 2/6`.
-- **A second E press** 2 s later did nothing. There was still one `woke` signal, and the woken landmark offers no prompt.
+- **A second E press** came later, with still one `woke` signal. **Correction:** the trace had moved Lumi back to the rocket by then, so this E was at the rocket, not at the landmark. CHECK-verdance-garden_row-live redoes it at the landmark: no prompt, nothing happens, one `woke`.
 
 ## Trace during the wake and after it (the same numbers both times)
 
@@ -83,6 +83,18 @@ is right and only the timing is wrong. `tests/test_far_yard.gd` passes 9/9.
 
 **Possible fix, not applied (production files are out of scope):** call `_block(i)` again when the
 rise tween ends, or build the circles from the unscaled shapes.
+
+## Correction (after CHECK-verdance-garden_row-live)
+
+This probe built the Workbench and the Bot Bay in the same frame, a simulated shortcut. Both
+`_block` calls ran while the bench was still at 0.05 scale, so the bench stayed off the map, and
+that is where the Haul Bug parked.
+
+In a player's order, the machines are bought 0.4 s or more apart. Then the bench gets into the map
+when the next machine's build runs `_block` after the bench's rise. The machine that stays out is
+the last one bought, usually the Locker. CHECK-verdance-garden_row-live shows this with real E
+builds. The fault and its cause stand, but the bench case shown here is stronger than normal play.
+The regression covers a machine built on its own (bench, Locker), which is the last-bought case.
 
 ## Notes
 

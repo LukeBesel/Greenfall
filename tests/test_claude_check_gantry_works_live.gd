@@ -66,6 +66,9 @@ func _yard(id: String) -> Dictionary:
 	so.crews = oc
 	var fy := FarYard.new()
 	fy.so = so
+	var sm := SiteManager.new()  # empty: prefab(i) is null, so the bench's pad-light tween is a no-op
+	autofree(sm)
+	fy.sm = sm
 	fy.planet = "verdance"
 	add_child_autofree(fy)
 	fy.set_process(false)
