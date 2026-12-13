@@ -1465,7 +1465,7 @@ msgstr ""
 msgid "Crew shuttle"
 msgstr ""
 
-#: robots/fabricator/bot_fabricator.gd:511 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:369
+#: robots/fabricator/bot_fabricator.gd:511 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:435
 #: tools/ui_audit_run.gd:508
 msgid "On my way to work."
 msgstr ""
@@ -1632,27 +1632,27 @@ msgstr ""
 msgid "%d working"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:278
+#: robots/sphere/command_overlay.gd:279
 msgid "Your robots will work here first."
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:283
+#: robots/sphere/command_overlay.gd:284 robots/sphere/command_overlay.gd:290
 msgid "Hold %s to paint   Hold %s to erase   %s to go back"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:286
+#: robots/sphere/command_overlay.gd:294
 msgid "Left mouse: paint   Right mouse: erase   %s: back"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:292 robots/sphere/command_overlay.gd:298
+#: robots/sphere/command_overlay.gd:300 robots/sphere/command_overlay.gd:306
 msgid "%s · Send nearest robot"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:296
+#: robots/sphere/command_overlay.gd:304
 msgid "Click %s to send the nearest robot"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:301
+#: robots/sphere/command_overlay.gd:309
 msgid "%s · Next job"
 msgstr ""
 
@@ -1813,15 +1813,15 @@ msgid_plural "Your robots here cleaned %d hexes and earned %s."
 msgstr[0] ""
 msgstr[1] ""
 
-#: robots/sphere/sphere_command.gd:373
+#: robots/sphere/sphere_command.gd:439
 msgid "Already assigned."
 msgstr ""
 
-#: robots/sphere/sphere_command.gd:375
+#: robots/sphere/sphere_command.gd:441
 msgid "Pick a block with work for this robot."
 msgstr ""
 
-#: robots/sphere/sphere_command.gd:377
+#: robots/sphere/sphere_command.gd:443
 msgid "No available robot can reach this block."
 msgstr ""
 

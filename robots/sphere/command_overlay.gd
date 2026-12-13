@@ -271,10 +271,11 @@ static func other_bases(crew: SphereCrew, here: int) -> Array:
 
 
 ## How to paint and direct one robot, for the device in use.
-static func hint_lines(p_cmd: SphereCommand) -> Array:
+static func hint_lines(p_cmd: SphereCommand, mac: bool = OS.get_name() == "macOS") -> Array:
 	var pad: bool = p_cmd.using_pad
 	var what: String = TranslationServer.translate(str(PAINT_WHAT.get(p_cmd.role, PAINT_WHAT["clean"])))
-	if p_cmd.painted_now > 0:
+	# The zone can survive Continue or disappear in a single erase.
+	if p_cmd.zone_here():
 		what = TranslationServer.translate("Your robots will work here first.")
 	if not p_cmd.dispatch_hint.is_empty():
 		what = p_cmd.dispatch_hint
@@ -282,6 +283,13 @@ static func hint_lines(p_cmd: SphereCommand) -> Array:
 	if pad:
 		how = TranslationServer.translate("Hold %s to paint   Hold %s to erase   %s to go back") % [
 			PadGlyphs.event_name(Settings._joy(JOY_BUTTON_A)), PadGlyphs.event_name(Settings._joy(JOY_BUTTON_X)), back_key(true)]
+	elif mac or p_cmd.centered():
+		# A trackpad can still point at the block while both strokes use keys.
+		var paint := SphereCommand.paint_binding("scoop")
+		var erase := SphereCommand.paint_binding("cube")
+		how = TranslationServer.translate("Hold %s to paint   Hold %s to erase   %s to go back") % [
+			Settings.event_label(paint if paint else Settings._mouse(MOUSE_BUTTON_LEFT)),
+			Settings.event_label(erase if erase else Settings._mouse(MOUSE_BUTTON_RIGHT)), back_key(false)]
 	else:
 		how = TranslationServer.translate("Left mouse: paint   Right mouse: erase   %s: back") % back_key(false)
 	var controls := PackedStringArray()

@@ -1467,7 +1467,7 @@ msgstr "まだだめ。"
 msgid "Crew shuttle"
 msgstr "ロボシャトル"
 
-#: robots/fabricator/bot_fabricator.gd:511 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:369
+#: robots/fabricator/bot_fabricator.gd:511 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:435
 #: tools/ui_audit_run.gd:508
 msgid "On my way to work."
 msgstr "仕事に向かっている。"
@@ -1633,27 +1633,27 @@ msgstr "ほかの基地"
 msgid "%d working"
 msgstr "%d台が作業中"
 
-#: robots/sphere/command_overlay.gd:278
+#: robots/sphere/command_overlay.gd:279
 msgid "Your robots will work here first."
 msgstr "ロボットはまずここで働くよ。"
 
-#: robots/sphere/command_overlay.gd:283
+#: robots/sphere/command_overlay.gd:284 robots/sphere/command_overlay.gd:290
 msgid "Hold %s to paint   Hold %s to erase   %s to go back"
 msgstr "%s長押しで塗る   %s長押しで消す   %sで戻る"
 
-#: robots/sphere/command_overlay.gd:286
+#: robots/sphere/command_overlay.gd:294
 msgid "Left mouse: paint   Right mouse: erase   %s: back"
 msgstr "左クリック：ぬる   右クリック：消す   %s：もどる"
 
-#: robots/sphere/command_overlay.gd:292 robots/sphere/command_overlay.gd:298
+#: robots/sphere/command_overlay.gd:300 robots/sphere/command_overlay.gd:306
 msgid "%s · Send nearest robot"
 msgstr "%s · 最寄りのロボットを送る"
 
-#: robots/sphere/command_overlay.gd:296
+#: robots/sphere/command_overlay.gd:304
 msgid "Click %s to send the nearest robot"
 msgstr "%sを押し込んで最寄りのロボットを送る"
 
-#: robots/sphere/command_overlay.gd:301
+#: robots/sphere/command_overlay.gd:309
 msgid "%s · Next job"
 msgstr "%s · 次の仕事"
 
@@ -1809,15 +1809,15 @@ msgid "Your robots here cleaned %d hex and earned %s."
 msgid_plural "Your robots here cleaned %d hexes and earned %s."
 msgstr[0] "ここのロボットが%dヘックスを片づけ、%sをかせいだ。"
 
-#: robots/sphere/sphere_command.gd:373
+#: robots/sphere/sphere_command.gd:439
 msgid "Already assigned."
 msgstr "担当が決まっているよ。"
 
-#: robots/sphere/sphere_command.gd:375
+#: robots/sphere/sphere_command.gd:441
 msgid "Pick a block with work for this robot."
 msgstr "このロボットが働ける区画を選ぼう。"
 
-#: robots/sphere/sphere_command.gd:377
+#: robots/sphere/sphere_command.gd:443
 msgid "No available robot can reach this block."
 msgstr "この区画に行けるロボットは今いないよ。"
 

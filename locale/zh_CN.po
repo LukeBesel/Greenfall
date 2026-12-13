@@ -1467,7 +1467,7 @@ msgstr "还不行。"
 msgid "Crew shuttle"
 msgstr "机器人班车"
 
-#: robots/fabricator/bot_fabricator.gd:511 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:369
+#: robots/fabricator/bot_fabricator.gd:511 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:435
 #: tools/ui_audit_run.gd:508
 msgid "On my way to work."
 msgstr "正在去干活的路上。"
@@ -1633,27 +1633,27 @@ msgstr "其他基地"
 msgid "%d working"
 msgstr "%d 台在工作"
 
-#: robots/sphere/command_overlay.gd:278
+#: robots/sphere/command_overlay.gd:279
 msgid "Your robots will work here first."
 msgstr "你的机器人会先在这里干活。"
 
-#: robots/sphere/command_overlay.gd:283
+#: robots/sphere/command_overlay.gd:284 robots/sphere/command_overlay.gd:290
 msgid "Hold %s to paint   Hold %s to erase   %s to go back"
 msgstr "按住%s涂抹   按住%s擦除   按%s返回"
 
-#: robots/sphere/command_overlay.gd:286
+#: robots/sphere/command_overlay.gd:294
 msgid "Left mouse: paint   Right mouse: erase   %s: back"
 msgstr "鼠标左键：涂   鼠标右键：擦除   %s：返回"
 
-#: robots/sphere/command_overlay.gd:292 robots/sphere/command_overlay.gd:298
+#: robots/sphere/command_overlay.gd:300 robots/sphere/command_overlay.gd:306
 msgid "%s · Send nearest robot"
 msgstr "%s · 派出最近的机器人"
 
-#: robots/sphere/command_overlay.gd:296
+#: robots/sphere/command_overlay.gd:304
 msgid "Click %s to send the nearest robot"
 msgstr "按下%s派出最近的机器人"
 
-#: robots/sphere/command_overlay.gd:301
+#: robots/sphere/command_overlay.gd:309
 msgid "%s · Next job"
 msgstr "%s · 下一项任务"
 
@@ -1809,15 +1809,15 @@ msgid "Your robots here cleaned %d hex and earned %s."
 msgid_plural "Your robots here cleaned %d hexes and earned %s."
 msgstr[0] "这里的机器人清理了 %d 个六角格，赚了 %s。"
 
-#: robots/sphere/sphere_command.gd:373
+#: robots/sphere/sphere_command.gd:439
 msgid "Already assigned."
 msgstr "已分配任务。"
 
-#: robots/sphere/sphere_command.gd:375
+#: robots/sphere/sphere_command.gd:441
 msgid "Pick a block with work for this robot."
 msgstr "请为这个机器人选择有活可干的街区。"
 
-#: robots/sphere/sphere_command.gd:377
+#: robots/sphere/sphere_command.gd:443
 msgid "No available robot can reach this block."
 msgstr "空闲的机器人都无法到达这个街区。"
 

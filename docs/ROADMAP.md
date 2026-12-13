@@ -2,6 +2,8 @@
 
 ## Active route · December 11–13
 
+[Command view on a trackpad](PLAYTEST.md#in-command-view) now supports painting and erasing with the scoop and bale keys. Verify the last erase removes the priority message and switching out of the game stops a held brush.
+
 [Verdance deliveries and station prices](qa/verdance_opening.md#crew-deliveries-and-station-prices) now cover an interrupted delivery, Max during a crew sale, the cost of a baler move and the reserve behind a paused order. Check these in the branch build after f3444fd5.
 
 At Stack Works, [check the shelter view](qa/block_repairs.md#camera-under-the-bus-shelter) while backing in, hopping and returning to the road.

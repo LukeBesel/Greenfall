@@ -217,7 +217,15 @@ func test_zone_count_survives_a_reload() -> void:
 	assert_true(crew2.zone_cells().has(120))
 
 
-func _painter(crew: SphereCrew, aim: int) -> SphereCommand:
+## Move the pointer between real projected cells without a desktop cursor.
+class CursorCommand extends SphereCommand:
+	var cursor := Vector2.INF
+
+	func _aim_point(vp: Viewport) -> Vector2:
+		return super._aim_point(vp) if centered() or cursor == Vector2.INF else cursor
+
+
+func _painter(crew: SphereCrew, aim: int) -> CursorCommand:
 	var cam := SphereCam.new()
 	cam.target = crew.focus
 	cam.surface = crew.surface
@@ -228,7 +236,7 @@ func _painter(crew: SphereCrew, aim: int) -> SphereCommand:
 	cam.command_focus = _g.centers[aim]
 	var ground := crew.surface.ground(_g.centers[aim])
 	cam.camera.look_at_from_position(ground + _g.centers[aim] * 80.0, ground, SphereMath.any_perpendicular(_g.centers[aim]))
-	var cmd := SphereCommand.new()
+	var cmd := CursorCommand.new()
 	cmd.crew = crew
 	cmd.surface = crew.surface
 	cmd.cam = cam
@@ -253,6 +261,106 @@ func _mouse_edge(cmd: SphereCommand, position: Vector2, button: MouseButton, dow
 	event.button_index = button
 	event.pressed = down
 	cmd._unhandled_input(event)
+
+
+func _key_edge(cmd: SphereCommand, code: Key, down := true, echo := false) -> void:
+	var key := Settings._key(code)
+	key.pressed = down
+	key.echo = echo
+	cmd._unhandled_input(key)
+
+
+func test_command_keyboard_uses_the_highlight_and_never_paints_through_the_counter() -> void:
+	var fixture := _three_and_a_zone()
+	var crew: SphereCrew = fixture[0]
+	var goal: int = fixture[2]
+	var cmd := _painter(crew, goal)
+	var other := _g.neighbors(goal)[0]
+	cmd.cursor = cmd.cam.camera.unproject_position(crew.surface.ground(_g.centers[other]))
+	_key_edge(cmd, KEY_X)
+	assert_true(crew.zone_for("clean", 100).has(goal), "the keyboard starts on the centre reticle")
+	var motion := InputEventMouseMotion.new()
+	motion.relative = Vector2(18, 0)
+	cmd._unhandled_input(motion)
+	cmd._process(0.1)
+	assert_eq(cmd.hover_cell, other)
+	assert_false(crew.zone_for("clean", 100).has(other), "a centred stroke cannot jump to the cursor")
+	_key_edge(cmd, KEY_X, false)
+	cmd.overlay.buttons["minus"] = Rect2(cmd.cursor - Vector2.ONE * 8, Vector2.ONE * 16)
+	_key_edge(cmd, KEY_X)
+	cmd.overlay.buttons.clear()
+	cmd._process(0.1)
+	assert_false(crew.zone_for("clean", 100).has(other), "starting on a count button never arms a stroke")
+	_key_edge(cmd, KEY_X, false)
+	_key_edge(cmd, KEY_X)
+	_key_edge(cmd, KEY_X, false)
+	assert_true(crew.zone_for("clean", 100).has(other), "short taps use the pointer")
+	var copy := Settings._key(KEY_C)
+	copy.pressed = true
+	copy.meta_pressed = true
+	cmd._unhandled_input(copy)
+	assert_true(crew.zone_for("clean", 100).has(other), "Cmd+C cannot start an erase")
+	_key_edge(cmd, KEY_C)
+	assert_false(crew.zone_for("clean", 100).has(other))
+	cmd.cursor = get_viewport().get_visible_rect().size * 0.5
+	cmd._process(0.1)
+	_key_edge(cmd, KEY_C, false)
+	assert_false(cmd.zone_here(), "holding erase follows the cursor")
+	assert_eq(cmd._paint, 0)
+
+
+func test_command_keyboard_stops_on_interrupt_and_waits_for_a_new_press() -> void:
+	var cmd := _painter(_crew(), 100)
+	for what: int in [Node.NOTIFICATION_APPLICATION_FOCUS_OUT, Node.NOTIFICATION_WM_WINDOW_FOCUS_OUT, Node.NOTIFICATION_PAUSED]:
+		_key_edge(cmd, KEY_X)
+		assert_eq(cmd._paint, 1)
+		cmd.notification(what)
+		_key_edge(cmd, KEY_X, true, true)
+		assert_eq(cmd._paint, 0, "key repeat cannot revive the old stroke")
+		_key_edge(cmd, KEY_X, false)
+	_key_edge(cmd, KEY_X)
+	_key_edge(cmd, KEY_ESCAPE)
+	assert_eq(cmd._paint, 0)
+	_key_edge(cmd, KEY_C)
+	cmd.cam.input_enabled = false
+	cmd._process(0.1)
+	cmd.cam.input_enabled = true
+	_key_edge(cmd, KEY_C, true, true)
+	assert_eq(cmd._paint, 0, "a menu can swallow key-up")
+	_key_edge(cmd, KEY_X)
+	_key_edge(cmd, KEY_C)
+	_key_edge(cmd, KEY_X, false)
+	assert_eq(cmd._paint, -1, "releasing the older key does not stop erase")
+	_pad_edge(cmd, JOY_BUTTON_A)
+	assert_eq(cmd._paint, 0)
+	_key_edge(cmd, KEY_C, false)
+	assert_true(cmd.using_pad)
+	var center := get_viewport().get_visible_rect().size * 0.5
+	_mouse_edge(cmd, center, MOUSE_BUTTON_LEFT, true)
+	_key_edge(cmd, KEY_C)
+	_mouse_edge(cmd, center, MOUSE_BUTTON_LEFT, false)
+	assert_eq(cmd._paint, -1, "a late mouse release does not end a keyboard stroke")
+	_key_edge(cmd, KEY_C, false)
+	cmd.cam.view = "follow"
+	_key_edge(cmd, KEY_X)
+	assert_eq(cmd._paint, 0)
+
+
+func test_command_keyboard_uses_rebound_actions_and_preserves_dispatch() -> void:
+	var original := InputMap.action_get_events("scoop")
+	var cmd := _painter(_crew(), 100)
+	Settings.set_binding("scoop", Settings._key(KEY_J))
+	assert_eq(KeyNames.code_of(SphereCommand.paint_binding("scoop")), KEY_J)
+	_key_edge(cmd, KEY_J)
+	assert_eq(cmd._paint, 1)
+	_key_edge(cmd, KEY_J, false)
+	assert_eq(cmd._paint, 0)
+	for code: Key in [KEY_TAB, KEY_MINUS, KEY_ESCAPE, KEY_V, KEY_W, KEY_C]:
+		Settings._set_events("scoop", [Settings._key(code)])
+		assert_null(SphereCommand.paint_binding("scoop"))
+	_key_edge(cmd, KEY_C)
+	assert_eq(cmd._paint, 0, "ambiguous bindings never change the zone")
+	Settings._set_events("scoop", original)
 
 
 func test_short_taps_paint_and_erase_and_releasing_over_the_counter_ends_a_drag() -> void:

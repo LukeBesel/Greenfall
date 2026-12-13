@@ -6,7 +6,7 @@ extends Node
 ## robot orders and hex picking all speak cell ids like the rest of the sphere code.
 ## While the view is on, the streamer's hex outlines are shown (SphereStreamer.outlines).
 ## Input (when `input_enabled`): move keys / left stick pan the view away from Lumi (who stands
-## still meanwhile), left drag paints the selected role's zone, right drag erases it, middle click
+## still meanwhile), left drag or Scoop paints the job's zone, right drag or Bale erases it, middle click
 ## or Lens View (V / right stick click) sends the nearest robot to the highlighted hex.
 ## Tab cycles the role, interact (E) recentres on Lumi.
 ## CommandOverlay draws the robots (clustered when they crowd), the zone and the role label.
@@ -15,6 +15,7 @@ signal cell_picked(cell: int)
 
 ## [v6crew] Jobs a zone can be painted for (Haul Bugs follow the bales, so they have none).
 const ROLES: Array[String] = ["clean", "plant", "water", "skim"]
+const COMMAND_KEYS := [KEY_TAB, KEY_MINUS, KEY_KP_SUBTRACT, KEY_EQUAL, KEY_PLUS, KEY_KP_ADD, KEY_ESCAPE]
 
 var cam: SphereCam
 var surface: SphereSurface
@@ -25,6 +26,7 @@ var input_enabled: bool = true
 var role: String = "clean"
 var hover_cell: int = -1
 var _paint: int = 0  # 1 paint, -1 erase
+var _paint_key: Key = KEY_NONE  # Only the key that started this stroke can release it.
 ## [v3qa] Controller: the cell under the screen centre is the cursor; A held paints, X held
 ## erases, Y cycles the role (the flat Command view's pad scheme). A kid on a pad could not
 ## paint a zone at all, so "Send your robot to work" never finished.
@@ -109,6 +111,7 @@ func view_hub() -> int:
 
 
 func _ready() -> void:
+	Settings.changed.connect(cancel_stroke)
 	var cl := CanvasLayer.new()
 	cl.layer = 4  # [v7look] under the HUD (5): the overlay's shade dims the world, never the HUD
 	add_child(cl)
@@ -171,10 +174,16 @@ func is_active() -> bool:
 
 
 ## A menu can take the release event or pause the tree entirely.
-## Cancel both strokes on entry so closing it cannot keep painting.
+## Cancel strokes on entry so closing it cannot keep painting.
 func cancel_stroke() -> void:
 	_paint = 0
+	_paint_key = KEY_NONE
 	_pad_paint = 0
+
+
+func _notification(what: int) -> void:
+	if what in [NOTIFICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT]:
+		cancel_stroke()
 
 
 ## Keyboard panning and the controller share a reticle. Moving the
@@ -193,11 +202,22 @@ static func dispatch_binding(pad: bool) -> InputEvent:
 	var ev := Settings.binding("lens_view", pad)
 	if ev is InputEventJoypadButton and ev.button_index in [JOY_BUTTON_A, JOY_BUTTON_B, JOY_BUTTON_X, JOY_BUTTON_Y, JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_RIGHT]:
 		return null
-	if ev is InputEventKey and KeyNames.code_of(ev) in [KEY_TAB, KEY_MINUS, KEY_KP_SUBTRACT, KEY_EQUAL, KEY_PLUS, KEY_KP_ADD]:
+	if ev is InputEventKey and KeyNames.code_of(ev) in COMMAND_KEYS:
 		return null
 	if ev is InputEventMouseButton and ev.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT, MOUSE_BUTTON_MIDDLE]:
 		return null
 	return ev
+
+
+## The default mouse button comes first in both actions. Look up the
+## keyboard alternative directly so the legend and the brush agree.
+static func paint_binding(action: String) -> InputEventKey:
+	if action not in ["scoop", "cube"] or not InputMap.has_action(action):
+		return null
+	for ev: InputEvent in InputMap.action_get_events(action):
+		if ev is InputEventKey and KeyNames.code_of(ev) not in COMMAND_KEYS and Settings.find_conflict(action, ev).is_empty():
+			return ev
+	return null
 
 
 func _process(_delta: float) -> void:
@@ -259,19 +279,56 @@ func _brush(cell: int, paint: int) -> void:
 	crew.set_zone_cell(role, cell, paint > 0)
 
 
+func _key_stroke(event: InputEventKey, action: String) -> void:
+	cancel_stroke()
+	if is_inside_tree():
+		get_viewport().set_input_as_handled()
+	if not crew or not cam.camera:
+		return
+	var point := _aim_point(cam.get_viewport())
+	if not centered() and _count_button(point) != 0:
+		return
+	var cell := pick_cell(cam.camera, point, surface, grid)
+	if cell >= 0:
+		_paint_key = KeyNames.code_of(event)
+		_paint = 1 if action == "scoop" else -1
+		_brush(cell, _paint)
+		cell_picked.emit(cell)
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not input_enabled or not is_active() or not cam.input_enabled:
 		cancel_stroke()
+		return
+	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause") or event.is_action_pressed("open_command"):
+		cancel_stroke()
+		return  # The world handles closing Command or opening Pause.
+	if event is InputEventKey:
+		if not event.pressed:
+			if _paint_key != KEY_NONE and KeyNames.code_of(event) == _paint_key:
+				cancel_stroke()
+			return
+		if event.echo:
+			return
+	# A late release from the previous device cannot move a new stroke.
+	if event is InputEventJoypadButton and not event.pressed and not using_pad:
+		return
+	if event is InputEventMouseButton and not event.pressed and (using_pad or _paint_key != KEY_NONE):
 		return
 	var send := event.is_action_pressed("lens_view")
 	if event is InputEventJoypadButton or (event is InputEventJoypadMotion and (send or absf(event.axis_value) > 0.4)):
 		using_pad = true  # [v3qa]
 		_paint = 0
+		_paint_key = KEY_NONE
 	elif event is InputEventMouseMotion and (event as InputEventMouseMotion).relative.length() > 2.0 or event is InputEventMouseButton:
+		# A pointer stroke follows the trackpad. A centred one must not
+		# jump across the globe when the pointer takes over.
+		if _paint_key != KEY_NONE and (_keyboard_aim or event is InputEventMouseButton):
+			cancel_stroke()
 		using_pad = false
 		_keyboard_aim = false
 		_pad_paint = 0
-	elif event is InputEventKey and event.pressed and not event.echo:
+	elif event is InputEventKey:
 		if using_pad or (_paint == 0 and (event.is_action_pressed("move_left") or event.is_action_pressed("move_right")
 				or event.is_action_pressed("move_forward") or event.is_action_pressed("move_back"))):
 			_keyboard_aim = true
@@ -280,6 +337,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if send and dispatch_binding(using_pad):
 		if event is InputEventJoypadMotion and not Input.is_action_just_pressed_by_event("lens_view", event):
 			return
+		cancel_stroke()
 		if is_inside_tree():
 			get_viewport().set_input_as_handled()
 		if crew and cam.camera:
@@ -314,7 +372,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			var center := cam.get_viewport().get_visible_rect().size * 0.5
 			_brush(pick_cell(cam.camera, center, surface, grid), _pad_paint)
 		return
-	if event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo:  # [v8bot]
+	if event is InputEventKey:  # [v8bot]
 		var kc: Key = (event as InputEventKey).keycode
 		if kc == KEY_NONE:
 			kc = (event as InputEventKey).physical_keycode
@@ -329,6 +387,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		if kc in [KEY_EQUAL, KEY_PLUS, KEY_KP_ADD]:
 			change_count(1)
 			return
+		# Leave shortcuts such as Cmd+C alone. A modifier can itself be
+		# rebound to a tool, in which case its own key-down is intentional.
+		if kc in [KEY_CTRL, KEY_META, KEY_ALT] or not (event.ctrl_pressed or event.meta_pressed or event.alt_pressed):
+			for action: String in ["scoop", "cube"]:
+				if event.is_action_pressed(action) and Settings.same_event(event, paint_binding(action)):
+					_key_stroke(event, action)
+					return
 	if event is InputEventMouseButton:
 		var mb: InputEventMouseButton = event
 		if mb.button_index not in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT, MOUSE_BUTTON_MIDDLE]:
@@ -358,6 +423,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if c >= 0:
 			cell_picked.emit(c)
 	elif event.is_action_pressed("interact"):
+		cancel_stroke()
 		cam.recenter_command()
 
 

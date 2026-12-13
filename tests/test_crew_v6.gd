@@ -652,8 +652,13 @@ func test_command_view_offers_only_jobs_you_have_robots_for() -> void:
 	assert_eq(str(hints[0]), tr("Paint the ground you want cleaned first."))
 	cmd.using_pad = true
 	assert_true(str(CommandOverlay.hint_lines(cmd)[1]).contains("A"), "the pad gets pad keys")
-	cmd.painted_now = 2
+	cmd._brush(100, 1)
 	assert_eq(str(CommandOverlay.hint_lines(cmd)[0]), tr("Your robots will work here first."))
+	cmd._brush(100, -1)
+	assert_eq(str(CommandOverlay.hint_lines(cmd)[0]), hints[0], "erasing the last block restores the instruction")
+	crew.set_zone_cell("clean", 100, true)
+	cmd.painted_now = 0
+	assert_eq(str(CommandOverlay.hint_lines(cmd)[0]), tr("Your robots will work here first."), "a saved zone still counts when reopening Command")
 	assert_true(CommandOverlay.other_bases(crew, 100).is_empty(), "one base: no other-bases rows")
 
 
@@ -863,3 +868,27 @@ func test_hover_label_avoids_command_card_and_paint_hints() -> void:
 		assert_false(box.intersects(card))
 		assert_gte(box.position.y, 86.0)
 		assert_true(Rect2(Vector2.ZERO, screen).encloses(box))
+
+
+func test_command_teaches_the_keys_for_trackpad_and_keyboard_aim() -> void:
+	var w := _world()
+	var cmd: SphereCommand = autofree(SphereCommand.new())
+	cmd.crew = w["crew"]
+	cmd.grid = _g
+	cmd.surface = w["surface"]
+	var original := InputMap.action_get_events("cube")
+	var line := tr("Hold %s to paint   Hold %s to erase   %s to go back")
+	var back := CommandOverlay.back_key(false)
+	var x := Settings.event_label(Settings._key(KEY_X))
+	var c := Settings.event_label(Settings._key(KEY_C))
+	assert_eq(CommandOverlay.hint_lines(cmd, true)[1], line % [x, c, back])
+	assert_eq(CommandOverlay.hint_lines(cmd, false)[1], tr("Left mouse: paint   Right mouse: erase   %s: back") % back)
+	cmd._keyboard_aim = true
+	assert_eq(CommandOverlay.hint_lines(cmd, false)[1], line % [x, c, back])
+	Settings.set_binding("cube", Settings._key(KEY_J))
+	assert_eq(CommandOverlay.hint_lines(cmd, true)[1], line % [x, Settings.event_label(Settings._key(KEY_J)), back])
+	Settings._set_events("cube", [Settings._mouse(MOUSE_BUTTON_RIGHT)])
+	assert_eq(CommandOverlay.hint_lines(cmd, true)[1], line % [x, tr("RMB"), back])
+	Settings._set_events("cube", original)
+	cmd.using_pad = true
+	assert_eq(CommandOverlay.hint_lines(cmd, true)[1], CommandOverlay.hint_lines(cmd, false)[1])

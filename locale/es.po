@@ -1470,7 +1470,7 @@ msgstr "Todavía no."
 msgid "Crew shuttle"
 msgstr "Transporte de robots"
 
-#: robots/fabricator/bot_fabricator.gd:511 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:369
+#: robots/fabricator/bot_fabricator.gd:511 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:435
 #: tools/ui_audit_run.gd:508
 msgid "On my way to work."
 msgstr "Voy de camino al trabajo."
@@ -1637,27 +1637,27 @@ msgstr "OTRAS BASES"
 msgid "%d working"
 msgstr "%d trabajando"
 
-#: robots/sphere/command_overlay.gd:278
+#: robots/sphere/command_overlay.gd:279
 msgid "Your robots will work here first."
 msgstr "Tus robots trabajarán aquí primero."
 
-#: robots/sphere/command_overlay.gd:283
+#: robots/sphere/command_overlay.gd:284 robots/sphere/command_overlay.gd:290
 msgid "Hold %s to paint   Hold %s to erase   %s to go back"
 msgstr "Mantén %s para pintar   Mantén %s para borrar   %s para volver"
 
-#: robots/sphere/command_overlay.gd:286
+#: robots/sphere/command_overlay.gd:294
 msgid "Left mouse: paint   Right mouse: erase   %s: back"
 msgstr "Clic izquierdo: pintar   Clic derecho: borrar   %s: volver"
 
-#: robots/sphere/command_overlay.gd:292 robots/sphere/command_overlay.gd:298
+#: robots/sphere/command_overlay.gd:300 robots/sphere/command_overlay.gd:306
 msgid "%s · Send nearest robot"
 msgstr "%s · Enviar el robot más cercano"
 
-#: robots/sphere/command_overlay.gd:296
+#: robots/sphere/command_overlay.gd:304
 msgid "Click %s to send the nearest robot"
 msgstr "Pulsa %s para enviar el robot más cercano"
 
-#: robots/sphere/command_overlay.gd:301
+#: robots/sphere/command_overlay.gd:309
 msgid "%s · Next job"
 msgstr "%s · Siguiente tarea"
 
@@ -1818,15 +1818,15 @@ msgid_plural "Your robots here cleaned %d hexes and earned %s."
 msgstr[0] "Tus robots de aquí limpiaron %d hexágono y ganaron %s."
 msgstr[1] "Tus robots de aquí limpiaron %d hexágonos y ganaron %s."
 
-#: robots/sphere/sphere_command.gd:373
+#: robots/sphere/sphere_command.gd:439
 msgid "Already assigned."
 msgstr "Ya está asignado."
 
-#: robots/sphere/sphere_command.gd:375
+#: robots/sphere/sphere_command.gd:441
 msgid "Pick a block with work for this robot."
 msgstr "Elige una manzana con trabajo para este robot."
 
-#: robots/sphere/sphere_command.gd:377
+#: robots/sphere/sphere_command.gd:443
 msgid "No available robot can reach this block."
 msgstr "Ningún robot disponible puede llegar aquí."
 

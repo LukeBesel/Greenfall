@@ -50,6 +50,8 @@ Extract the whole `Greenfall-491b38d6.zip` folder. Keep `Greenfall.pck` beside t
 
 Press **B**, aim at a dirty block using the trackpad or pan with WASD, then press **V**. The nearest available robot for the selected job answers by name. Middle-click still works. On a controller, pan with the left stick and click the right stick to send a worker. Hold the paint or erase button for larger zones. Switch jobs with Tab or the indicated controller button. Press **B** on the keyboard to return to Lumi. The new Mac build includes the V shortcut. In the older Windows and Linux build, use middle-click.
 
+On the branch after the Mac playtest, hold **X** to paint a priority zone and **C** to erase. Aim with the trackpad or pan with WASD. A remapped scoop or bale key can change the shortcut shown in Command view. In the ZIP use left and right drag for these two actions.
+
 ## Good things to try in a first session
 
 - Watch the intro (Space skips it). Clean your first hex, press a bale, and sell it on the scale.
