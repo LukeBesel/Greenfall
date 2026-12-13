@@ -1,0 +1,51 @@
+[vd40] start; planet verdance, hubs 10, field seed 4471, flag egg_vending true gitdir: /home/user/Greenfall/.git/worktrees/vdc-cmp
+[vd40] hub 0 picks: duck,jukebox,mural,gnomes,time_capsule,lost_cat,vending,stars,tv,snail,wet_floor,camera
+[vd40] hub 1 picks: back_in_five,listening_dish,scarecrow,fishing_net,builders_notes,hopscotch,night_shift,balloon,jukebox,duck
+[vd40] hub 2 picks: parking,cairn,back_in_five,scarecrow,time_capsule,duck,gold_cube,gnomes,bench_bots,arcade
+[vd40] hub 3 picks: fishing_net,cairn,scarecrow,back_in_five,bonsai,potato,builders_notes,duck,hopscotch,microwave
+[vd40] hub 4 picks: cairn,parking,fishing_net,campfire,potato,gold_cube,microwave,hopscotch,camera,crossword
+[vd40] hub 5 picks: scarecrow,fishing_net,listening_dish,campfire,odd_sock,bench_bots,arcade,lost_cat,vending,time_capsule
+[vd40] hub 6 picks: parking,listening_dish,scarecrow,fishing_net,wet_floor,builders_notes,bench_bots,potato,vending,gold_cube
+[vd40] hub 7 picks: fishing_net,campfire,listening_dish,parking,crossword,potato,lost_cat,gnomes,camera,vending
+[vd40] hub 8 picks: parking,campfire,back_in_five,listening_dish,builders_notes,gold_cube,jukebox,microwave,wet_floor,hopscotch
+[vd40] hub 9 picks: back_in_five,campfire,parking,fishing_net,hopscotch,camera,bonsai,jukebox,arcade,wet_floor
+[vd40] hubs with the vending machine: [0, 5, 6, 7]
+[vd40] load: hub 7, flag egg_vending true, eggs_found ["vending"]
+[vd40] coll hub 7 egg fishing_net#0 pos (-144.192, -23.213, 234.987) yaw 2.902 hex 92301 node (-144.19, -23.21, 234.99) found false
+[vd40] coll hub 7 egg campfire#0 pos (-4.366, -1.907, 132.272) yaw 2.884 hex 61276 node (-4.37, -1.91, 132.27) found false
+[vd40] coll hub 7 egg listening_dish#0 pos (-198.576, -14.619, -119.533) yaw 1.199 hex 61175 node (-198.58, -14.62, -119.53) found false
+[vd40] coll hub 7 egg parking#0 pos (-213.097, -12.055, 23.672) yaw 1.891 hex 61188 node (-213.10, -12.06, 23.67) found false
+[vd40] coll hub 7 egg crossword#0 pos (9.305, -3.394, -144.816) yaw -0.278 hex 15399 node (9.31, -3.39, -144.82) found false
+[vd40] coll hub 7 egg potato#0 pos (227.842, -13.379, -104.190) yaw -1.043 hex 62657 node (227.84, -13.38, -104.19) found false
+[vd40] coll hub 7 egg lost_cat#0 pos (202.798, -9.287, -99.251) yaw -0.788 hex 62654 node (202.80, -9.29, -99.25) found false
+[vd40] coll hub 7 egg lost_cat#1 pos (187.285, -8.348, -122.799) yaw -1.042 hex 62634 node (187.28, -8.35, -122.80) found false
+[vd40] coll hub 7 egg lost_cat#2 pos (-261.573, -18.393, -90.201) yaw 1.035 hex 56491 node (-261.57, -18.39, -90.20) found false
+[vd40] coll hub 7 egg lost_cat#3 pos (88.871, -9.021, 156.964) yaw -2.888 hex 61235 node (88.87, -9.02, 156.96) found false
+[vd40] coll hub 7 egg gnomes#0 pos (89.227, -13.002, 192.691) yaw -2.833 hex 61212 node (89.23, -13.00, 192.69) found false
+[vd40] coll hub 7 egg gnomes#1 pos (57.639, -24.452, 285.975) yaw -3.086 hex 93306 node (57.64, -24.45, 285.97) found false
+[vd40] coll hub 7 egg gnomes#2 pos (-78.500, -19.703, 231.084) yaw 2.666 hex 92217 node (-78.50, -19.70, 231.08) found false
+[vd40] coll hub 7 egg gnomes#3 pos (-42.945, 0.000, -89.564) yaw 0.715 hex 61488 node (-42.95, 0.00, -89.56) found false
+[vd40] coll hub 7 egg gnomes#4 pos (239.349, -14.179, -4.248) yaw -1.828 hex 62334 node (239.35, -14.18, -4.25) found false
+[vd40] coll hub 7 egg camera#0 pos (-23.560, -7.087, 142.174) yaw 2.695 hex 61281 node (-23.56, -7.09, 142.17) found false
+[vd40] coll hub 7 egg vending#0 pos (119.686, -6.663, -161.711) yaw -0.920 hex 15682 node (119.69, -6.66, -161.71) found true
+[vd40] coll hub 7 treasure work_whistle at (-1.76, -15.92, 199.73) hex 92215
+[vd40] coll hub 7 treasure cd:sprout_step at (-140.22, -22.95, -250.30) hex 56677
+[vd40] coll hub 7 outpost 0 at (-70.01, -5.31, -148.58)
+[vd40] coll hub 7 outpost 1 at (127.65, -2.59, -90.34)
+[vd40] coll hub 7 outpost 2 at (92.37, -7.78, 138.53)
+[vd40] coll hub 7 outpost 3 at (-142.57, -6.64, 86.24)
+[vd40] load: vending at frame (119.69, -6.66, -161.71); prompt from the front 'E   give the machine a whack'
+[vd40] VENDING hub 7 at frame (119.69, -6.66, -161.71) town (119.69, -161.71), 201.2 m from the hub centre, yaw -0.920, hex 15682
+[vd40]   surface: centre OUTSKIRT-STREET, c-l-back OUTSKIRT-STREET, c-r-back OUTSKIRT-STREET, c-l-front OUTSKIRT-STREET, c-r-front OUTSKIRT-STREET, can OUTSKIRT-STREET
+[vd40]   cabinet overlaps: clear
+[vd40]   can drop overlaps: clear
+[vd40]   nearest vehicle: none within 9 m
+[vd40]   nearest post: none within 9 m
+[vd40]   nearest other: cabinet gap 5.62 m, approach-strip gap 4.61 m: ConvexPolygonShape3D Mound15682/MoundBody at (113.41, -6.74, -163.10)
+[vd40]   approach -60 deg: surface OUTSKIRT-STREET, colliders clear, why '', reach '', prompt 'E   give the machine a whack' -> ok
+[vd40]   approach -30 deg: surface OUTSKIRT-STREET, colliders clear, why '', reach '', prompt 'E   give the machine a whack' -> ok
+[vd40]   approach  +0 deg: surface OUTSKIRT-STREET, colliders clear, why '', reach '', prompt 'E   give the machine a whack' -> ok
+[vd40]   approach +30 deg: surface OUTSKIRT-STREET, colliders clear, why '', reach '', prompt 'E   give the machine a whack' -> ok
+[vd40]   approach +60 deg: surface OUTSKIRT-STREET, colliders clear, why '', reach '', prompt 'E   give the machine a whack' -> ok
+[vd40]   hub 7 vending summary: on-road points 0/6, cabinet overlaps 0, can overlaps 0, good approaches 5/5
+[vd40] PASS (0 faults)

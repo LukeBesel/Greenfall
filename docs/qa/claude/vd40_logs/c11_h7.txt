@@ -1,0 +1,123 @@
+[vd40] start; planet verdance, hubs 10, field seed 4471, flag egg_vending false gitdir: /home/user/Greenfall/.git/worktrees/vdc
+[vd40] hub 0 picks: duck,jukebox,mural,gnomes,time_capsule,lost_cat,vending,stars,tv,snail,wet_floor,camera
+[vd40] hub 1 picks: back_in_five,listening_dish,scarecrow,fishing_net,builders_notes,hopscotch,night_shift,balloon,jukebox,duck
+[vd40] hub 2 picks: parking,cairn,back_in_five,scarecrow,time_capsule,duck,gold_cube,gnomes,bench_bots,arcade
+[vd40] hub 3 picks: fishing_net,cairn,scarecrow,back_in_five,bonsai,potato,builders_notes,duck,hopscotch,microwave
+[vd40] hub 4 picks: cairn,parking,fishing_net,campfire,potato,gold_cube,microwave,hopscotch,camera,crossword
+[vd40] hub 5 picks: scarecrow,fishing_net,listening_dish,campfire,odd_sock,bench_bots,arcade,lost_cat,vending,time_capsule
+[vd40] hub 6 picks: parking,listening_dish,scarecrow,fishing_net,wet_floor,builders_notes,bench_bots,potato,vending,gold_cube
+[vd40] hub 7 picks: fishing_net,campfire,listening_dish,parking,crossword,potato,lost_cat,gnomes,camera,vending
+[vd40] hub 8 picks: parking,campfire,back_in_five,listening_dish,builders_notes,gold_cube,jukebox,microwave,wet_floor,hopscotch
+[vd40] hub 9 picks: back_in_five,campfire,parking,fishing_net,hopscotch,camera,bonsai,jukebox,arcade,wet_floor
+[vd40] hubs with the vending machine: [0, 5, 6, 7]
+[vd40] hop to hub 7: true in 7210 ms (FORCED travel)
+[vd40] === hub 7: 17 egg parts placed; town frame vs hub frame: 0.000 m, basis diff 0.0000; town_r 116.0
+[vd40] replan hub 7: 17 planned, 17 placed, 0 exactly as planned, 17 differ
+[vd40] replan hub 7: fishing_net#0 moved from (-144.19, 234.99) yaw 2.902 hex 92301 to (53.24, -195.57) yaw 0.009 hex 15397, 473.66 m
+[vd40] replan hub 7: campfire#0 moved from (-4.37, 132.27) yaw 2.884 hex 61276 to (13.38, -259.81) yaw 0.117 hex 61335, 392.48 m
+[vd40] replan hub 7: listening_dish#0 moved from (-198.58, -119.53) yaw 1.199 hex 61175 to (-60.23, -249.09) yaw 0.269 hex 15391, 189.54 m
+[vd40] replan hub 7: parking#0 moved from (-163.31, 141.77) yaw 2.326 hex 5804 to (134.67, 61.69) yaw -1.979 hex 62382, 308.55 m
+[vd40] replan hub 7: crossword#0 moved from (17.72, 6.87) yaw -2.029 hex 61246 to (43.48, 100.80) yaw -2.603 hex 61307, 97.41 m
+[vd40] replan hub 7: potato#0 moved from (-18.81, 129.21) yaw 2.890 hex 61282 to (95.52, -37.01) yaw -0.863 hex 62349, 201.74 m
+[vd40] replan hub 7: lost_cat#0 moved from (185.83, 35.74) yaw -1.781 hex 15650 to (171.86, -230.54) yaw -0.530 hex 62551, 266.65 m
+[vd40] replan hub 7: lost_cat#1 moved from (185.63, -128.29) yaw -1.218 hex 62634 to (-96.76, -25.79) yaw 1.618 hex 15408, 300.42 m
+[vd40] replan hub 7: lost_cat#2 moved from (-261.57, -90.20) yaw 1.035 hex 56491 to (-146.24, -21.02) yaw 1.211 hex 15332, 134.49 m
+[vd40] replan hub 7: lost_cat#3 moved from (88.87, 156.96) yaw -2.888 hex 61235 to (-160.40, -198.23) yaw 0.664 hex 56652, 433.94 m
+[vd40] replan hub 7: gnomes#0 moved from (89.23, 192.69) yaw -2.833 hex 61212 to (-35.61, -196.70) yaw -0.043 hex 61405, 408.92 m
+[vd40] replan hub 7: gnomes#1 moved from (57.64, 285.98) yaw -3.086 hex 93306 to (51.34, -146.00) yaw -0.274 hex 61369, 432.02 m
+[vd40] replan hub 7: gnomes#2 moved from (-78.50, 231.08) yaw 2.666 hex 92217 to (129.06, -243.70) yaw -0.635 hex 62572, 518.17 m
+[vd40] replan hub 7: gnomes#3 moved from (-42.95, -89.56) yaw 0.715 hex 61488 to (-119.83, 60.09) yaw 2.303 hex 61136, 168.25 m
+[vd40] replan hub 7: gnomes#4 moved from (239.35, -4.25) yaw -1.828 hex 62334 to (-120.48, 237.14) yaw 2.397 hex 92257, 433.30 m
+[vd40] replan hub 7: camera#0 moved from (-23.56, 142.17) yaw 2.695 hex 61281 to (42.88, -63.33) yaw -0.774 hex 61439, 215.98 m
+[vd40] replan hub 7: vending#0 moved from (119.69, -161.71) yaw -0.920 hex 15682 to (-55.93, 178.02) yaw 2.554 hex 92180, 382.44 m
+[vd40] coll hub 7 egg fishing_net#0 pos (53.236, -10.853, -195.566) yaw 0.009 hex 15397 node (53.24, -10.85, -195.57) found false
+[vd40] coll hub 7 egg campfire#0 pos (13.384, -19.920, -259.807) yaw 0.117 hex 61335 node (13.38, -19.92, -259.81) found false
+[vd40] coll hub 7 egg listening_dish#0 pos (-60.233, -18.882, -249.089) yaw 0.269 hex 15391 node (-60.23, -18.88, -249.09) found false
+[vd40] coll hub 7 egg parking#0 pos (134.666, -3.625, 61.685) yaw -1.979 hex 62382 node (134.67, -3.62, 61.69) found false
+[vd40] coll hub 7 egg crossword#0 pos (43.483, 0.000, 100.803) yaw -2.603 hex 61307 node (43.48, 0.00, 100.80) found false
+[vd40] coll hub 7 egg potato#0 pos (95.522, -0.000, -37.013) yaw -0.863 hex 62349 node (95.52, -0.00, -37.01) found false
+[vd40] coll hub 7 egg lost_cat#0 pos (171.864, -22.978, -230.539) yaw -0.530 hex 62551 node (171.86, -22.98, -230.54) found false
+[vd40] coll hub 7 egg lost_cat#1 pos (-96.761, 0.000, -25.795) yaw 1.618 hex 15408 node (-96.76, 0.00, -25.79) found false
+[vd40] coll hub 7 egg lost_cat#2 pos (-146.241, -4.590, -21.017) yaw 1.211 hex 15332 node (-146.24, -4.59, -21.02) found false
+[vd40] coll hub 7 egg lost_cat#3 pos (-160.401, -17.956, -198.232) yaw 0.664 hex 56652 node (-160.40, -17.96, -198.23) found false
+[vd40] coll hub 7 egg gnomes#0 pos (-35.615, -12.447, -196.702) yaw -0.043 hex 61405 node (-35.61, -12.45, -196.70) found false
+[vd40] coll hub 7 egg gnomes#1 pos (51.337, -4.333, -146.000) yaw -0.274 hex 61369 node (51.34, -4.33, -146.00) found false
+[vd40] coll hub 7 egg gnomes#2 pos (129.061, -21.829, -243.701) yaw -0.635 hex 62572 node (129.06, -21.83, -243.70) found false
+[vd40] coll hub 7 egg gnomes#3 pos (-119.827, -1.617, 60.089) yaw 2.303 hex 61136 node (-119.83, -1.62, 60.09) found false
+[vd40] coll hub 7 egg gnomes#4 pos (-120.485, -22.234, 237.144) yaw 2.397 hex 92257 node (-120.48, -22.23, 237.14) found false
+[vd40] coll hub 7 egg camera#0 pos (42.883, 0.000, -63.328) yaw -0.774 hex 61439 node (42.88, 0.00, -63.33) found false
+[vd40] coll hub 7 egg vending#0 pos (-55.934, -14.218, 178.022) yaw 2.554 hex 92180 node (-55.93, -14.22, 178.02) found false
+[vd40] coll hub 7 treasure work_whistle at (88.48, -14.96, 206.80) hex 92133
+[vd40] coll hub 7 treasure cd:clean_sweep at (-147.93, -7.15, -90.20) hex 61180
+[vd40] coll hub 7 outpost 0 at (-70.01, -5.31, -148.58)
+[vd40] coll hub 7 outpost 1 at (131.15, -3.01, -93.30)
+[vd40] coll hub 7 outpost 2 at (92.37, -7.78, 138.53)
+[vd40] coll hub 7 outpost 3 at (-142.57, -6.64, 86.24)
+[vd40] replan hub 7: 17 planned, 17 placed, 0 exactly as planned, 17 differ
+[vd40] replan hub 7: fishing_net#0 moved from (-144.19, 234.99) yaw 2.902 hex 92301 to (53.24, -195.57) yaw 0.009 hex 15397, 473.66 m
+[vd40] replan hub 7: campfire#0 moved from (-4.37, 132.27) yaw 2.884 hex 61276 to (13.38, -259.81) yaw 0.117 hex 61335, 392.48 m
+[vd40] replan hub 7: listening_dish#0 moved from (-198.58, -119.53) yaw 1.199 hex 61175 to (-60.23, -249.09) yaw 0.269 hex 15391, 189.54 m
+[vd40] replan hub 7: parking#0 moved from (-163.31, 141.77) yaw 2.326 hex 5804 to (134.67, 61.69) yaw -1.979 hex 62382, 308.55 m
+[vd40] replan hub 7: crossword#0 moved from (17.72, 6.87) yaw -2.029 hex 61246 to (43.48, 100.80) yaw -2.603 hex 61307, 97.41 m
+[vd40] replan hub 7: potato#0 moved from (-18.81, 129.21) yaw 2.890 hex 61282 to (95.52, -37.01) yaw -0.863 hex 62349, 201.74 m
+[vd40] replan hub 7: lost_cat#0 moved from (185.83, 35.74) yaw -1.781 hex 15650 to (171.86, -230.54) yaw -0.530 hex 62551, 266.65 m
+[vd40] replan hub 7: lost_cat#1 moved from (185.63, -128.29) yaw -1.218 hex 62634 to (-96.76, -25.79) yaw 1.618 hex 15408, 300.42 m
+[vd40] replan hub 7: lost_cat#2 moved from (-261.57, -90.20) yaw 1.035 hex 56491 to (-146.24, -21.02) yaw 1.211 hex 15332, 134.49 m
+[vd40] replan hub 7: lost_cat#3 moved from (88.87, 156.96) yaw -2.888 hex 61235 to (-160.40, -198.23) yaw 0.664 hex 56652, 433.94 m
+[vd40] replan hub 7: gnomes#0 moved from (89.23, 192.69) yaw -2.833 hex 61212 to (-35.61, -196.70) yaw -0.043 hex 61405, 408.92 m
+[vd40] replan hub 7: gnomes#1 moved from (57.64, 285.98) yaw -3.086 hex 93306 to (51.34, -146.00) yaw -0.274 hex 61369, 432.02 m
+[vd40] replan hub 7: gnomes#2 moved from (-78.50, 231.08) yaw 2.666 hex 92217 to (129.06, -243.70) yaw -0.635 hex 62572, 518.17 m
+[vd40] replan hub 7: gnomes#3 moved from (-42.95, -89.56) yaw 0.715 hex 61488 to (-119.83, 60.09) yaw 2.303 hex 61136, 168.25 m
+[vd40] replan hub 7: gnomes#4 moved from (239.35, -4.25) yaw -1.828 hex 62334 to (-120.48, 237.14) yaw 2.397 hex 92257, 433.30 m
+[vd40] replan hub 7: camera#0 moved from (-23.56, 142.17) yaw 2.695 hex 61281 to (42.88, -63.33) yaw -0.774 hex 61439, 215.98 m
+[vd40] replan hub 7: vending#0 moved from (119.69, -161.71) yaw -0.920 hex 15682 to (-55.93, 178.02) yaw 2.554 hex 92180, 382.44 m
+[vd40] VENDING hub 7 at frame (-55.93, -14.22, 178.02) town (-55.93, 178.02), 186.6 m from the hub centre, yaw 2.554, hex 92180
+[vd40]   surface: centre OUTSKIRT-STREET, c-l-back OUTSKIRT-STREET, c-r-back OUTSKIRT-STREET, c-l-front OUTSKIRT-STREET, c-r-front OUTSKIRT-STREET, can OUTSKIRT-STREET
+[vd40]   cabinet overlaps: clear
+[vd40]   can drop overlaps: clear
+[vd40]   nearest vehicle: none within 9 m
+[vd40]   nearest post: none within 9 m
+[vd40]   nearest other: cabinet gap 5.32 m, approach-strip gap 5.66 m: box 21.60x8.84x16.04 Tile_-1_3/Body at (-72.67, -12.01, 178.73)
+[vd40]   approach -60 deg: surface OUTSKIRT-STREET, colliders clear, why '', reach '', prompt 'E   give the machine a whack' -> ok
+[vd40]   approach -30 deg: surface OUTSKIRT-STREET, colliders clear, why '', reach '', prompt 'E   give the machine a whack' -> ok
+[vd40]   approach  +0 deg: surface OUTSKIRT-STREET, colliders clear, why '', reach '', prompt 'E   give the machine a whack' -> ok
+[vd40]   approach +30 deg: surface OUTSKIRT-STREET, colliders clear, why '', reach '', prompt 'E   give the machine a whack' -> ok
+[vd40]   approach +60 deg: surface OUTSKIRT-STREET, colliders clear, why '', reach '', prompt 'E   give the machine a whack' -> ok
+[vd40]   hub 7 vending summary: on-road points 0/6, cabinet overlaps 0, can overlaps 0, good approaches 5/5
+[vd40] press: Lumi at 1.26 m from the machine (FORCED placement), prompt 'E   give the machine a whack', flag before false
+[vd40] press: real E -> flag egg_vending true, eggs_found ["vending"], cubes +300.00
+[vd40] press: machine at frame (-55.93, -14.22, 178.02), hub 7
+[vd40] saved: true
+[vd40] FAIL (32 faults)
+[vd40] FAULT hub 7: a find other than the vending machine left its planned spot: fishing_net#0 moved from (-144.19, 234.99) yaw 2.902 hex 92301 to (53.24, -195.57) yaw 0.009 hex 15397, 473.66 m
+[vd40] FAULT hub 7: a find other than the vending machine left its planned spot: campfire#0 moved from (-4.37, 132.27) yaw 2.884 hex 61276 to (13.38, -259.81) yaw 0.117 hex 61335, 392.48 m
+[vd40] FAULT hub 7: a find other than the vending machine left its planned spot: listening_dish#0 moved from (-198.58, -119.53) yaw 1.199 hex 61175 to (-60.23, -249.09) yaw 0.269 hex 15391, 189.54 m
+[vd40] FAULT hub 7: a find other than the vending machine left its planned spot: parking#0 moved from (-163.31, 141.77) yaw 2.326 hex 5804 to (134.67, 61.69) yaw -1.979 hex 62382, 308.55 m
+[vd40] FAULT hub 7: a find other than the vending machine left its planned spot: crossword#0 moved from (17.72, 6.87) yaw -2.029 hex 61246 to (43.48, 100.80) yaw -2.603 hex 61307, 97.41 m
+[vd40] FAULT hub 7: a find other than the vending machine left its planned spot: potato#0 moved from (-18.81, 129.21) yaw 2.890 hex 61282 to (95.52, -37.01) yaw -0.863 hex 62349, 201.74 m
+[vd40] FAULT hub 7: a find other than the vending machine left its planned spot: lost_cat#0 moved from (185.83, 35.74) yaw -1.781 hex 15650 to (171.86, -230.54) yaw -0.530 hex 62551, 266.65 m
+[vd40] FAULT hub 7: a find other than the vending machine left its planned spot: lost_cat#1 moved from (185.63, -128.29) yaw -1.218 hex 62634 to (-96.76, -25.79) yaw 1.618 hex 15408, 300.42 m
+[vd40] FAULT hub 7: a find other than the vending machine left its planned spot: lost_cat#2 moved from (-261.57, -90.20) yaw 1.035 hex 56491 to (-146.24, -21.02) yaw 1.211 hex 15332, 134.49 m
+[vd40] FAULT hub 7: a find other than the vending machine left its planned spot: lost_cat#3 moved from (88.87, 156.96) yaw -2.888 hex 61235 to (-160.40, -198.23) yaw 0.664 hex 56652, 433.94 m
+[vd40] FAULT hub 7: a find other than the vending machine left its planned spot: gnomes#0 moved from (89.23, 192.69) yaw -2.833 hex 61212 to (-35.61, -196.70) yaw -0.043 hex 61405, 408.92 m
+[vd40] FAULT hub 7: a find other than the vending machine left its planned spot: gnomes#1 moved from (57.64, 285.98) yaw -3.086 hex 93306 to (51.34, -146.00) yaw -0.274 hex 61369, 432.02 m
+[vd40] FAULT hub 7: a find other than the vending machine left its planned spot: gnomes#2 moved from (-78.50, 231.08) yaw 2.666 hex 92217 to (129.06, -243.70) yaw -0.635 hex 62572, 518.17 m
+[vd40] FAULT hub 7: a find other than the vending machine left its planned spot: gnomes#3 moved from (-42.95, -89.56) yaw 0.715 hex 61488 to (-119.83, 60.09) yaw 2.303 hex 61136, 168.25 m
+[vd40] FAULT hub 7: a find other than the vending machine left its planned spot: gnomes#4 moved from (239.35, -4.25) yaw -1.828 hex 62334 to (-120.48, 237.14) yaw 2.397 hex 92257, 433.30 m
+[vd40] FAULT hub 7: a find other than the vending machine left its planned spot: camera#0 moved from (-23.56, 142.17) yaw 2.695 hex 61281 to (42.88, -63.33) yaw -0.774 hex 61439, 215.98 m
+[vd40] FAULT hub 7: a find other than the vending machine left its planned spot: fishing_net#0 moved from (-144.19, 234.99) yaw 2.902 hex 92301 to (53.24, -195.57) yaw 0.009 hex 15397, 473.66 m
+[vd40] FAULT hub 7: a find other than the vending machine left its planned spot: campfire#0 moved from (-4.37, 132.27) yaw 2.884 hex 61276 to (13.38, -259.81) yaw 0.117 hex 61335, 392.48 m
+[vd40] FAULT hub 7: a find other than the vending machine left its planned spot: listening_dish#0 moved from (-198.58, -119.53) yaw 1.199 hex 61175 to (-60.23, -249.09) yaw 0.269 hex 15391, 189.54 m
+[vd40] FAULT hub 7: a find other than the vending machine left its planned spot: parking#0 moved from (-163.31, 141.77) yaw 2.326 hex 5804 to (134.67, 61.69) yaw -1.979 hex 62382, 308.55 m
+[vd40] FAULT hub 7: a find other than the vending machine left its planned spot: crossword#0 moved from (17.72, 6.87) yaw -2.029 hex 61246 to (43.48, 100.80) yaw -2.603 hex 61307, 97.41 m
+[vd40] FAULT hub 7: a find other than the vending machine left its planned spot: potato#0 moved from (-18.81, 129.21) yaw 2.890 hex 61282 to (95.52, -37.01) yaw -0.863 hex 62349, 201.74 m
+[vd40] FAULT hub 7: a find other than the vending machine left its planned spot: lost_cat#0 moved from (185.83, 35.74) yaw -1.781 hex 15650 to (171.86, -230.54) yaw -0.530 hex 62551, 266.65 m
+[vd40] FAULT hub 7: a find other than the vending machine left its planned spot: lost_cat#1 moved from (185.63, -128.29) yaw -1.218 hex 62634 to (-96.76, -25.79) yaw 1.618 hex 15408, 300.42 m
+[vd40] FAULT hub 7: a find other than the vending machine left its planned spot: lost_cat#2 moved from (-261.57, -90.20) yaw 1.035 hex 56491 to (-146.24, -21.02) yaw 1.211 hex 15332, 134.49 m
+[vd40] FAULT hub 7: a find other than the vending machine left its planned spot: lost_cat#3 moved from (88.87, 156.96) yaw -2.888 hex 61235 to (-160.40, -198.23) yaw 0.664 hex 56652, 433.94 m
+[vd40] FAULT hub 7: a find other than the vending machine left its planned spot: gnomes#0 moved from (89.23, 192.69) yaw -2.833 hex 61212 to (-35.61, -196.70) yaw -0.043 hex 61405, 408.92 m
+[vd40] FAULT hub 7: a find other than the vending machine left its planned spot: gnomes#1 moved from (57.64, 285.98) yaw -3.086 hex 93306 to (51.34, -146.00) yaw -0.274 hex 61369, 432.02 m
+[vd40] FAULT hub 7: a find other than the vending machine left its planned spot: gnomes#2 moved from (-78.50, 231.08) yaw 2.666 hex 92217 to (129.06, -243.70) yaw -0.635 hex 62572, 518.17 m
+[vd40] FAULT hub 7: a find other than the vending machine left its planned spot: gnomes#3 moved from (-42.95, -89.56) yaw 0.715 hex 61488 to (-119.83, 60.09) yaw 2.303 hex 61136, 168.25 m
+[vd40] FAULT hub 7: a find other than the vending machine left its planned spot: gnomes#4 moved from (239.35, -4.25) yaw -1.828 hex 62334 to (-120.48, 237.14) yaw 2.397 hex 92257, 433.30 m
+[vd40] FAULT hub 7: a find other than the vending machine left its planned spot: camera#0 moved from (-23.56, 142.17) yaw 2.695 hex 61281 to (42.88, -63.33) yaw -0.774 hex 61439, 215.98 m

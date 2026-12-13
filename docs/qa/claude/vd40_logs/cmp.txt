@@ -1,0 +1,159 @@
+[vd40] start; planet verdance, hubs 10, field seed 4471, flag egg_vending false gitdir: /home/user/Greenfall/.git/worktrees/vdc-cmp
+[vd40] hub 0 picks: duck,jukebox,mural,gnomes,time_capsule,lost_cat,vending,stars,tv,snail,wet_floor,camera
+[vd40] hub 1 picks: back_in_five,listening_dish,scarecrow,fishing_net,builders_notes,hopscotch,night_shift,balloon,jukebox,duck
+[vd40] hub 2 picks: parking,cairn,back_in_five,scarecrow,time_capsule,duck,gold_cube,gnomes,bench_bots,arcade
+[vd40] hub 3 picks: fishing_net,cairn,scarecrow,back_in_five,bonsai,potato,builders_notes,duck,hopscotch,microwave
+[vd40] hub 4 picks: cairn,parking,fishing_net,campfire,potato,gold_cube,microwave,hopscotch,camera,crossword
+[vd40] hub 5 picks: scarecrow,fishing_net,listening_dish,campfire,odd_sock,bench_bots,arcade,lost_cat,vending,time_capsule
+[vd40] hub 6 picks: parking,listening_dish,scarecrow,fishing_net,wet_floor,builders_notes,bench_bots,potato,vending,gold_cube
+[vd40] hub 7 picks: fishing_net,campfire,listening_dish,parking,crossword,potato,lost_cat,gnomes,camera,vending
+[vd40] hub 8 picks: parking,campfire,back_in_five,listening_dish,builders_notes,gold_cube,jukebox,microwave,wet_floor,hopscotch
+[vd40] hub 9 picks: back_in_five,campfire,parking,fishing_net,hopscotch,camera,bonsai,jukebox,arcade,wet_floor
+[vd40] hubs with the vending machine: [0, 5, 6, 7]
+[vd40] === hub 0: 19 egg parts placed; town frame vs hub frame: 0.000 m, basis diff 0.0000; town_r 136.0
+[vd40] replan hub 0: 19 planned, 19 placed, 18 exactly as planned, 1 differ
+[vd40] replan hub 0: vending#0 moved from (113.58, -18.07) yaw -1.227 hex 152635 to (119.95, -24.43) yaw -0.785 hex 38210, 9.00 m
+[vd40] coll hub 0 egg duck#0 pos (-271.489, -16.454, -73.213) yaw 1.610 hex 99996 node (-271.49, -16.45, -73.21) found false
+[vd40] coll hub 0 egg jukebox#0 pos (-117.013, 0.000, 65.760) yaw 2.024 hex 25045 node (-117.01, 0.00, 65.76) found false
+[vd40] coll hub 0 egg mural#0 pos (121.409, -2.193, -122.664) yaw -0.862 hex 100330 node (121.41, -2.19, -122.66) found false
+[vd40] coll hub 0 egg gnomes#0 pos (-41.490, 0.000, 22.807) yaw 1.861 hex 99766 node (-41.49, 0.00, 22.81) found false
+[vd40] coll hub 0 egg gnomes#1 pos (-90.293, -12.320, 207.317) yaw 2.974 hex 151971 node (-90.29, -12.32, 207.32) found false
+[vd40] coll hub 0 egg gnomes#2 pos (162.536, -3.663, -4.634) yaw -1.779 hex 152712 node (162.54, -3.66, -4.63) found false
+[vd40] coll hub 0 egg gnomes#3 pos (-193.533, -10.682, -97.343) yaw 1.163 hex 25330 node (-193.53, -10.68, -97.34) found false
+[vd40] coll hub 0 egg gnomes#4 pos (177.752, -19.699, 205.491) yaw -2.375 hex 153215 node (177.75, -19.70, 205.49) found false
+[vd40] coll hub 0 egg time_capsule#0 pos (-18.025, 0.000, -117.973) yaw 0.405 hex 1611 node (-18.02, 0.00, -117.97) found false
+[vd40] coll hub 0 egg lost_cat#0 pos (22.679, 0.000, 67.217) yaw -2.684 hex 151942 node (22.68, 0.00, 67.22) found false
+[vd40] coll hub 0 egg lost_cat#1 pos (45.112, -13.486, -242.047) yaw -0.331 hex 25199 node (45.11, -13.49, -242.05) found false
+[vd40] coll hub 0 egg lost_cat#2 pos (-24.046, -15.264, 255.803) yaw 2.957 hex 151998 node (-24.05, -15.26, 255.80) found false
+[vd40] coll hub 0 egg lost_cat#3 pos (-200.203, -9.042, -23.846) yaw 1.404 hex 99816 node (-200.20, -9.04, -23.85) found false
+[vd40] coll hub 0 egg vending#0 pos (119.949, 0.000, -24.433) yaw -0.785 hex 38210 node (119.95, 0.00, -24.43) found false
+[vd40] coll hub 0 egg stars#0 pos (-255.738, -13.562, -58.218) yaw 1.599 hex 25033 node (-255.74, -13.56, -58.22) found false
+[vd40] coll hub 0 egg tv#0 pos (53.073, -8.576, -186.571) yaw -0.375 hex 100359 node (53.07, -8.58, -186.57) found false
+[vd40] coll hub 0 egg snail#0 pos (174.781, -6.854, -122.827) yaw -1.217 hex 100312 node (174.78, -6.85, -122.83) found false
+[vd40] coll hub 0 egg wet_floor#0 pos (-37.197, -16.870, 270.409) yaw 3.052 hex 9540 node (-37.20, -16.87, 270.41) found false
+[vd40] coll hub 0 egg camera#0 pos (208.109, -14.770, -162.696) yaw -0.757 hex 100426 node (208.11, -14.77, -162.70) found false
+[vd40] coll hub 0 treasure tin_rocket at (9.49, 0.00, -44.46) hex 100280
+[vd40] coll hub 0 outpost 0 at (-138.69, -9.33, 115.72)
+[vd40] coll hub 0 outpost 1 at (17.99, -7.95, -181.20)
+[vd40] coll hub 0 outpost 2 at (167.09, -8.16, 69.71)
+[vd40] VENDING hub 0 at frame (119.95, 0.00, -24.43) town (119.95, -24.43), 122.4 m from the hub centre, yaw -0.785, hex 38210
+[vd40]   surface: centre SIDEWALK, c-l-back SIDEWALK, c-r-back SIDEWALK, c-l-front SIDEWALK, c-r-front SIDEWALK, can SIDEWALK
+[vd40]   cabinet overlaps: clear
+[vd40]   can drop overlaps: clear
+[vd40]   nearest vehicle: cabinet gap 3.52 m, approach-strip gap 1.92 m: box 2.05x2.20x4.35 Furniture/FurnitureBody at (114.42, 1.10, -21.25)
+[vd40]   nearest post: cabinet gap 4.89 m, approach-strip gap 5.49 m: cyl r0.12 h1.30 City/StreetProps at (120.80, 0.66, -30.00)
+[vd40]   nearest other: cabinet gap 1.37 m, approach-strip gap 1.18 m: box 6.00x48.00x10.85 City/ProxyBuildings at (115.10, 24.00, -30.52)
+[vd40]   approach -60 deg: surface SIDEWALK, colliders clear, why 'building', reach '-', prompt 'E   give the machine a whack' -> BAD
+[vd40]   approach -30 deg: surface SIDEWALK, colliders clear, why '', reach '', prompt 'E   give the machine a whack' -> ok
+[vd40]   approach  +0 deg: surface SIDEWALK, colliders clear, why '', reach '', prompt 'E   give the machine a whack' -> ok
+[vd40]   approach +30 deg: surface SIDEWALK, colliders clear, why '', reach '', prompt 'E   give the machine a whack' -> ok
+[vd40]   approach +60 deg: surface SIDEWALK, colliders clear, why '', reach '', prompt 'E   give the machine a whack' -> ok
+[vd40]   hub 0 vending summary: on-road points 0/6, cabinet overlaps 0, can overlaps 0, good approaches 4/5
+[vd40] hop to hub 5: true in 5834 ms (FORCED travel)
+[vd40] === hub 5: 13 egg parts placed; town frame vs hub frame: 0.000 m, basis diff 0.0000; town_r 116.0
+[vd40] replan hub 5: 13 planned, 13 placed, 13 exactly as planned
+[vd40] coll hub 5 egg scarecrow#0 pos (55.909, -15.257, 256.996) yaw -2.880 hex 59265 node (55.91, -15.26, 257.00) found false
+[vd40] coll hub 5 egg fishing_net#0 pos (86.126, -15.577, 256.692) yaw -2.513 hex 59247 node (86.13, -15.58, 256.69) found false
+[vd40] coll hub 5 egg listening_dish#0 pos (233.858, -13.573, 138.006) yaw -2.252 hex 58324 node (233.86, -13.57, 138.01) found false
+[vd40] coll hub 5 egg campfire#0 pos (-101.136, 0.000, -33.138) yaw 1.404 hex 55789 node (-101.14, 0.00, -33.14) found false
+[vd40] coll hub 5 egg odd_sock#0 pos (-173.299, -14.083, -159.782) yaw 1.116 hex 13988 node (-173.30, -14.08, -159.78) found false
+[vd40] coll hub 5 egg bench_bots#0 pos (-7.932, 0.000, 13.707) yaw 2.538 hex 58379 node (-7.93, 0.00, 13.71) found false
+[vd40] coll hub 5 egg arcade#0 pos (-49.185, 0.000, 86.836) yaw 2.901 hex 14613 node (-49.19, 0.00, 86.84) found false
+[vd40] coll hub 5 egg lost_cat#0 pos (-162.346, -6.451, -74.646) yaw 0.933 hex 56088 node (-162.35, -6.45, -74.65) found false
+[vd40] coll hub 5 egg lost_cat#1 pos (127.188, -17.041, 257.849) yaw -2.881 hex 59516 node (127.19, -17.04, 257.85) found false
+[vd40] coll hub 5 egg lost_cat#2 pos (14.455, -9.553, -196.102) yaw -0.199 hex 58085 node (14.45, -9.55, -196.10) found false
+[vd40] coll hub 5 egg lost_cat#3 pos (52.103, -17.781, 276.998) yaw -2.909 hex 59266 node (52.10, -17.78, 277.00) found false
+[vd40] coll hub 5 egg vending#0 pos (213.904, -10.368, 127.862) yaw -2.351 hex 3687 node (213.90, -10.37, 127.86) found false
+[vd40] coll hub 5 egg time_capsule#0 pos (-227.497, -20.925, -146.493) yaw 1.040 hex 56042 node (-227.50, -20.92, -146.49) found false
+[vd40] coll hub 5 treasure cd:old_town_at_rest at (-16.62, -14.67, -234.64) hex 13979
+[vd40] coll hub 5 outpost 0 at (1.35, -8.30, 160.12)
+[vd40] coll hub 5 outpost 1 at (-163.26, -4.26, -21.39)
+[vd40] coll hub 5 outpost 2 at (17.29, -6.25, -163.53)
+[vd40] coll hub 5 outpost 3 at (163.88, -2.92, 4.73)
+[vd40] VENDING hub 5 at frame (213.90, -10.37, 127.86) town (213.90, 127.86), 249.2 m from the hub centre, yaw -2.351, hex 3687
+[vd40]   surface: centre OUTSKIRT-STREET, c-l-back OUTSKIRT-STREET, c-r-back OUTSKIRT-STREET, c-l-front OUTSKIRT-STREET, c-r-front OUTSKIRT-STREET, can OUTSKIRT-STREET
+[vd40]   cabinet overlaps: clear
+[vd40]   can drop overlaps: clear
+[vd40]   nearest vehicle: none within 9 m
+[vd40]   nearest post: none within 9 m
+[vd40]   nearest other: cabinet gap 4.72 m, approach-strip gap 5.19 m: box 15.60x10.77x11.45 Tile_3_2/Body at (213.20, -6.71, 138.92)
+[vd40]   approach -60 deg: surface OUTSKIRT-STREET, colliders clear, why '', reach '', prompt 'E   give the machine a whack' -> ok
+[vd40]   approach -30 deg: surface OUTSKIRT-STREET, colliders clear, why '', reach '', prompt 'E   give the machine a whack' -> ok
+[vd40]   approach  +0 deg: surface OUTSKIRT-STREET, colliders clear, why '', reach '', prompt 'E   give the machine a whack' -> ok
+[vd40]   approach +30 deg: surface OUTSKIRT-STREET, colliders clear, why '', reach '', prompt 'E   give the machine a whack' -> ok
+[vd40]   approach +60 deg: surface OUTSKIRT-STREET, colliders clear, why '', reach '', prompt 'E   give the machine a whack' -> ok
+[vd40]   hub 5 vending summary: on-road points 0/6, cabinet overlaps 0, can overlaps 0, good approaches 5/5
+[vd40] hop to hub 6: true in 6775 ms (FORCED travel)
+[vd40] === hub 6: 10 egg parts placed; town frame vs hub frame: 0.000 m, basis diff 0.0000; town_r 116.0
+[vd40] replan hub 6: 10 planned, 10 placed, 10 exactly as planned
+[vd40] coll hub 6 egg parking#0 pos (300.296, -17.587, 2.700) yaw -1.244 hex 11805 node (300.30, -17.59, 2.70) found false
+[vd40] coll hub 6 egg listening_dish#0 pos (53.096, 0.000, 69.196) yaw -2.392 hex 45938 node (53.10, 0.00, 69.20) found false
+[vd40] coll hub 6 egg scarecrow#0 pos (171.077, -10.440, -164.211) yaw -0.474 hex 42000 node (171.08, -10.44, -164.21) found false
+[vd40] coll hub 6 egg fishing_net#0 pos (57.518, -6.313, -171.087) yaw -0.242 hex 42365 node (57.52, -6.31, -171.09) found false
+[vd40] coll hub 6 egg wet_floor#0 pos (-28.351, -0.000, -3.559) yaw 1.415 hex 41556 node (-28.35, -0.00, -3.56) found false
+[vd40] coll hub 6 egg builders_notes#0 pos (177.058, -7.140, 102.833) yaw -1.874 hex 45982 node (177.06, -7.14, 102.83) found false
+[vd40] coll hub 6 egg bench_bots#0 pos (146.370, -2.505, 52.820) yaw -1.607 hex 46003 node (146.37, -2.51, 52.82) found false
+[vd40] coll hub 6 egg potato#0 pos (238.255, -10.214, 25.136) yaw -1.360 hex 736 node (238.25, -10.21, 25.14) found false
+[vd40] coll hub 6 egg vending#0 pos (178.685, -17.079, 219.665) yaw -2.406 hex 46046 node (178.68, -17.08, 219.67) found false
+[vd40] coll hub 6 egg gold_cube#0 pos (45.260, -9.031, -193.391) yaw -0.358 hex 2660 node (45.26, -9.03, -193.39) found false
+[vd40] coll hub 6 outpost 0 at (33.54, -9.64, 162.50)
+[vd40] coll hub 6 outpost 1 at (-48.11, -3.20, -151.16)
+[vd40] coll hub 6 outpost 2 at (159.39, -2.81, 43.93)
+[vd40] VENDING hub 6 at frame (178.68, -17.08, 219.67) town (178.68, 219.67), 283.2 m from the hub centre, yaw -2.406, hex 46046
+[vd40]   surface: centre LOT, c-l-back LOT, c-r-back LOT, c-l-front LOT, c-r-front LOT, can LOT
+[vd40]   cabinet overlaps: clear
+[vd40]   can drop overlaps: clear
+[vd40]   nearest vehicle: none within 9 m
+[vd40]   nearest post: none within 9 m
+[vd40]   nearest other: none within 9 m
+[vd40]   approach -60 deg: surface LOT, colliders clear, why '', reach '', prompt 'E   give the machine a whack' -> ok
+[vd40]   approach -30 deg: surface LOT, colliders clear, why '', reach '', prompt 'E   give the machine a whack' -> ok
+[vd40]   approach  +0 deg: surface LOT, colliders clear, why '', reach '', prompt 'E   give the machine a whack' -> ok
+[vd40]   approach +30 deg: surface LOT, colliders clear, why '', reach '', prompt 'E   give the machine a whack' -> ok
+[vd40]   approach +60 deg: surface LOT, colliders clear, why '', reach '', prompt 'E   give the machine a whack' -> ok
+[vd40]   hub 6 vending summary: on-road points 0/6, cabinet overlaps 0, can overlaps 0, good approaches 5/5
+[vd40] hop to hub 7: true in 6059 ms (FORCED travel)
+[vd40] === hub 7: 17 egg parts placed; town frame vs hub frame: 0.000 m, basis diff 0.0000; town_r 116.0
+[vd40] replan hub 7: 17 planned, 17 placed, 17 exactly as planned
+[vd40] coll hub 7 egg fishing_net#0 pos (-144.192, -23.213, 234.987) yaw 2.902 hex 92301 node (-144.19, -23.21, 234.99) found false
+[vd40] coll hub 7 egg campfire#0 pos (-4.366, -1.907, 132.272) yaw 2.884 hex 61276 node (-4.37, -1.91, 132.27) found false
+[vd40] coll hub 7 egg listening_dish#0 pos (-198.576, -14.619, -119.533) yaw 1.199 hex 61175 node (-198.58, -14.62, -119.53) found false
+[vd40] coll hub 7 egg parking#0 pos (-213.097, -12.055, 23.672) yaw 1.891 hex 61188 node (-213.10, -12.06, 23.67) found false
+[vd40] coll hub 7 egg crossword#0 pos (9.305, -3.394, -144.816) yaw -0.278 hex 15399 node (9.31, -3.39, -144.82) found false
+[vd40] coll hub 7 egg potato#0 pos (227.842, -13.379, -104.190) yaw -1.043 hex 62657 node (227.84, -13.38, -104.19) found false
+[vd40] coll hub 7 egg lost_cat#0 pos (202.798, -9.287, -99.251) yaw -0.788 hex 62654 node (202.80, -9.29, -99.25) found false
+[vd40] coll hub 7 egg lost_cat#1 pos (187.285, -8.348, -122.799) yaw -1.042 hex 62634 node (187.28, -8.35, -122.80) found false
+[vd40] coll hub 7 egg lost_cat#2 pos (-261.573, -18.393, -90.201) yaw 1.035 hex 56491 node (-261.57, -18.39, -90.20) found false
+[vd40] coll hub 7 egg lost_cat#3 pos (88.871, -9.021, 156.964) yaw -2.888 hex 61235 node (88.87, -9.02, 156.96) found false
+[vd40] coll hub 7 egg gnomes#0 pos (89.227, -13.002, 192.691) yaw -2.833 hex 61212 node (89.23, -13.00, 192.69) found false
+[vd40] coll hub 7 egg gnomes#1 pos (57.639, -24.452, 285.975) yaw -3.086 hex 93306 node (57.64, -24.45, 285.97) found false
+[vd40] coll hub 7 egg gnomes#2 pos (-78.500, -19.703, 231.084) yaw 2.666 hex 92217 node (-78.50, -19.70, 231.08) found false
+[vd40] coll hub 7 egg gnomes#3 pos (-42.945, 0.000, -89.564) yaw 0.715 hex 61488 node (-42.95, 0.00, -89.56) found false
+[vd40] coll hub 7 egg gnomes#4 pos (239.349, -14.179, -4.248) yaw -1.828 hex 62334 node (239.35, -14.18, -4.25) found false
+[vd40] coll hub 7 egg camera#0 pos (-23.560, -7.087, 142.174) yaw 2.695 hex 61281 node (-23.56, -7.09, 142.17) found false
+[vd40] coll hub 7 egg vending#0 pos (119.686, -6.663, -161.711) yaw -0.920 hex 15682 node (119.69, -6.66, -161.71) found false
+[vd40] coll hub 7 treasure work_whistle at (-1.76, -15.92, 199.73) hex 92215
+[vd40] coll hub 7 treasure cd:sprout_step at (-140.22, -22.95, -250.30) hex 56677
+[vd40] coll hub 7 outpost 0 at (-70.01, -5.31, -148.58)
+[vd40] coll hub 7 outpost 1 at (131.15, -3.01, -93.30)
+[vd40] coll hub 7 outpost 2 at (92.37, -7.78, 138.53)
+[vd40] coll hub 7 outpost 3 at (-142.57, -6.64, 86.24)
+[vd40] VENDING hub 7 at frame (119.69, -6.66, -161.71) town (119.69, -161.71), 201.2 m from the hub centre, yaw -0.920, hex 15682
+[vd40]   surface: centre OUTSKIRT-STREET, c-l-back OUTSKIRT-STREET, c-r-back OUTSKIRT-STREET, c-l-front OUTSKIRT-STREET, c-r-front OUTSKIRT-STREET, can OUTSKIRT-STREET
+[vd40]   cabinet overlaps: clear
+[vd40]   can drop overlaps: clear
+[vd40]   nearest vehicle: none within 9 m
+[vd40]   nearest post: none within 9 m
+[vd40]   nearest other: cabinet gap 7.46 m, approach-strip gap 7.84 m: box 6.60x18.93x11.45 Tile_2_-2/Body at (116.10, -1.01, -175.52)
+[vd40]   approach -60 deg: surface OUTSKIRT-STREET, colliders clear, why '', reach '', prompt 'E   give the machine a whack' -> ok
+[vd40]   approach -30 deg: surface OUTSKIRT-STREET, colliders clear, why '', reach '', prompt 'E   give the machine a whack' -> ok
+[vd40]   approach  +0 deg: surface OUTSKIRT-STREET, colliders clear, why '', reach '', prompt 'E   give the machine a whack' -> ok
+[vd40]   approach +30 deg: surface OUTSKIRT-STREET, colliders clear, why '', reach '', prompt 'E   give the machine a whack' -> ok
+[vd40]   approach +60 deg: surface OUTSKIRT-STREET, colliders clear, why '', reach '', prompt 'E   give the machine a whack' -> ok
+[vd40]   hub 7 vending summary: on-road points 0/6, cabinet overlaps 0, can overlaps 0, good approaches 5/5
+[vd40] hop to hub 0: true in 1952 ms (FORCED travel)
+[vd40] press: Lumi at 1.30 m from the machine (FORCED placement), prompt 'E   give the machine a whack', flag before false
+[vd40] press: real E -> flag egg_vending true, eggs_found ["vending"], cubes +300.00
+[vd40] press: machine at frame (119.95, 0.00, -24.43), hub 0
+[vd40] saved: true
+[vd40] PASS (0 faults)
