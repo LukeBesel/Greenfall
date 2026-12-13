@@ -168,7 +168,10 @@ func next_cue(ob: Objectives) -> Dictionary:
 	if d.has("_haul_price") and ob.part_signal_available():
 		return {"id": "parts", "text": tr("Follow the signal and press [%s] to dig.") % Settings.glyph("interact")}
 	var price := ob.step_price()
-	if d.has("_launch_work") and not Objectives.parts_only_short(price):
+	var work: Dictionary = d.get("_launch_work", {})
+	if work.get("local_signal", false):
+		return {"id": "parts", "text": work.why}
+	if not work.is_empty() and (work.get("cue") in ["claim", "fund_trip"] or not Objectives.parts_only_short(price)):
 		return _automatic_task(d, target, ob)
 	if not price.is_empty() and not GameState.can_afford_all(price):
 		if d.get("id") == "base2" and not GameState.can_afford_all({"parts": price.get("parts", 0)}):

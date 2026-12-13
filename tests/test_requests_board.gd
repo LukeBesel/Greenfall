@@ -12,7 +12,7 @@ class Yard extends Node:
 
 class DriveGuide extends Objectives:
 	func current() -> Dictionary:
-		var work := LaunchJobs.board_job(world.get("contracts") as Contracts, true, true)
+		var work := LaunchJobs.board_job(world.get("contracts") as Contracts, true, "cubes")
 		return {"id": "home_drive_5", "_launch_work": work}
 
 

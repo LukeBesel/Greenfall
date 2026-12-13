@@ -992,10 +992,10 @@ func display_status() -> Dictionary:
 	var name_ := tr(str(Economy.robots[order]["name"]))
 	var missing := order_shortfall(order)
 	if not missing.is_empty():
-		# The worker is affordable, but buying it would dip into the
-		# player's reserve. Income can restart this order without input.
+		# Keep the reserve badge distinct from an unaffordable worker.
+		# In either case the running line retries on income.
 		var saving := protected_funds() and GameState.can_afford_all(robot_cost(order, planet_id))
-		return {"tag": tr("SAVING") if saving else tr("idle").to_upper(), "saving": saving,
+		return {"tag": tr("SAVING") if saving else tr("idle").to_upper(), "saving": saving, "waiting_for_funds": true,
 			"line": head + name_ + "  ·  " + missing}
 	return {"tag": tr("ACTIVE"), "line": head + tr("Next") + "  " + name_}
 

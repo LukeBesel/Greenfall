@@ -170,6 +170,74 @@ func test_drive_funding_keeps_live_work_in_reach_when_the_current_yard_runs_out(
 	assert_eq(job.state, "active", "a free flight leaves the same order in place")
 
 
+func test_last_mk_v_part_routes_from_the_outer_ring_to_a_working_yard() -> void:
+	var edge := _grid.cells_around(HOME, 18)[-1]
+	var distant := _grid.cells_around(_far, 17)[-1]
+	_prepare([edge, distant])
+	_save_for_drive()
+	var cost: Dictionary = Homeward.next_drive().cost
+	GameState.currencies.cubes = BigNum.from_float(cost.cubes)
+	GameState.currencies.parts = BigNum.from_float(float(cost.parts) - 1.0)
+	_ob._set_survey(_ob.current())
+	assert_eq(_ob.guide_target(), _field.hex_center(edge), "a local clear can pay the last Part")
+	_field.cells.set_junk(edge, 0.0)
+	_world.patch.carried.append(autofree(JunkCube.new()))
+	assert_false(_ob.current().has("_survey_stop"), "finish carrying before travel")
+	_world.patch.carried.clear()
+	var flight := _ob.current()
+	assert_eq(flight.id, "home_drive_5")
+	assert_eq(_ob.step_price(flight), cost)
+	assert_eq(flight.get("_survey_stop"), _site.site_name(1))
+	assert_string_contains(flight.desc, _site.site_name(1))
+	assert_false(flight.desc.contains(tr("Fly to %s for scrap to sell.") % _site.site_name(1)))
+	assert_eq(_ob.guide_target(), _site.rocket_spot.global_position)
+	_world.interactables = autofree(Interactables.new())
+	_site.hop = autofree(HubHop.new())
+	assert_true(_site._register_rocket())
+	assert_eq(OrbitSites.boarding_prompt(_world, _site.rocket_spot.global_position), _site.rocket_prompt())
+	var row: Dictionary = _site._picker_destinations()[0]
+	assert_eq(row.site, 1)
+	assert_true(row.get("preferred", false), "the rocket selects the yard on the card")
+	_park(1)
+	assert_eq(_ob.guide_target(), _field.hex_center(distant))
+	GameState.currencies.parts = BigNum.from_float(cost.parts)
+	assert_false(_ob.current().has("_launch_work"))
+	assert_eq(_ob.guide_target(), _site.rocket_spot.global_position, "crew income can finish the bill")
+
+
+func test_drive_parts_skip_paid_blocks_and_follow_ready_parts_claims_only() -> void:
+	var paid := _grid.cells_around(HOME, 16)[-1]
+	var distant := _grid.cells_around(_far, 17)[-1]
+	var fresh := _grid.cells_around(HOME, 18)[-1]
+	_prepare([paid, fresh, distant])
+	var job := _save_for_drive()
+	var cost: Dictionary = Homeward.next_drive().cost
+	GameState.currencies.cubes = BigNum.from_float(cost.cubes)
+	GameState.currencies.parts = BigNum.from_float(float(cost.parts) - 1.0)
+	GameState.orbit["hexes_paid"] = {str(paid): true}
+	_field.materialize(paid)
+	_ob._set_survey(_ob.current())
+	assert_false(_ob._hex_ok(paid), "a second cleanup pays no Parts")
+	_ob.target_hex = paid
+	assert_eq(_ob.guide_target(), _field.hex_center(fresh))
+	_field.cells.set_junk(fresh, 0.0)
+	job.state = "done"
+	job.pay = "cubes"
+	assert_eq(_ob.current().get("_survey_stop"), _site.site_name(1))
+	var due := job.duplicate(true)
+	due.pay = "parts"
+	Contracts.slots().append(due)
+	_world.patch.prompt = "dig"
+	assert_false(_ob.current().has("_survey_stop"))
+	assert_string_contains(_ob.current().desc, "dig")
+	assert_eq(_ob.step_target(_ob.current()).to, "")
+	assert_null(_ob.guide_target(), "let the detector lead")
+	_world.patch.prompt = ""
+	assert_eq(_ob.current()._launch_work.get("claim_slot"), 1)
+	assert_eq(_ob.bench_row(), ["contracts", "claim"])
+	assert_eq(_ob.guide_target(), _world.bench_pos())
+
+
 func test_departure_percentages_keep_their_price_and_follow_the_last_counted_work() -> void:
 	var edge := _grid.cells_around(HOME, 18)[-1]
 	var remote := _grid.cells_around(_far, 17)

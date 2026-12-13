@@ -10,9 +10,10 @@ static func spare(cost: Dictionary, purchase: Dictionary) -> bool:
 	return GameState.can_afford_all(needed)
 
 
-static func board_job(board: Contracts, bench: bool, for_cubes: bool = false) -> Dictionary:
+static func board_job(board: Contracts, bench: bool, payout: String = "") -> Dictionary:
 	if not board or not BenchTiers.tab_open("contracts") or not Contracts.unlocked():
 		return {}
+	var for_cubes := payout == "cubes"
 	var active: Dictionary = {}
 	var best := -1.0
 	var needs_switch := false
@@ -25,14 +26,16 @@ static func board_job(board: Contracts, bench: bool, for_cubes: bool = false) ->
 		var task := Contracts.template(str(slot.get("tpl", "")))
 		if kind not in ["done", "active"] or task.is_empty():
 			continue
-		if for_cubes and str(slot.get("pay", "cubes")) != "cubes":
-			continue  # a finished Parts order can't pay a missing cube balance
+		if payout != "" and str(slot.get("pay", "cubes")) != payout:
+			continue  # Only offer a claim that helps pay this bill.
 		if kind == "done":
 			if bench:
 				var hint := TranslationServer.translate("Claim your cubes at the workbench. Open Requests.") if for_cubes \
 					else TranslationServer.translate("Claim a reward at the workbench. Open Requests.")
 				return {"why": hint, "cue": "claim", "requests": true, "claim_slot": i}
 			continue
+		if payout == "parts":
+			continue  # Prefer a new block over starting a request for Parts.
 		var total := int(slot.get("n", 0))
 		if total <= 0:
 			continue

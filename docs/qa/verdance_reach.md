@@ -1,5 +1,15 @@
 # Verdance crew coverage after departure
 
+## One Part short of Mk V
+
+With six main bases awake and the survey complete, check the last Part with the [drive tests](../../tests/test_last_verdance.gd). Give Lumi the drive's exact cube price and one fewer Part than the bill. A first clear can pay Parts even beyond the normal 14-ring search. A previously paid block cannot. Clear the last local block, then check the named yard, rocket prompt and initial destination selection. Once there, follow Juno to fresh ground. As soon as crew income covers the drive, the rocket becomes the destination again.
+
+Try a completed cube request followed by a completed Parts request. The bench should select the Parts reward. A nearby dig prompt takes priority while it is active. A carried bale should not trigger another flight. The tests use a staged two-yard globe. During a full playthrough, check the compact card and Juno's beam when this happens between crew sales.
+
+## An empty wallet at the Bay
+
+Buy the table, start the line and leave too little to pay for a single worker. Both the mix and Build next should explain that earning more starts the build automatically. The order is unpaid until it shows a receipt. Turn the reserve off, then pause. The paused line should never promise an automatic restart. Resume and pay for one worker through cleanup. Check the crew count and wallet after Continue.
+
 ## Reproduce the range checks
 
 From the imported project root with Godot 4.7.2, run the following checks.

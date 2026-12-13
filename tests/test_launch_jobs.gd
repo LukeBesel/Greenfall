@@ -240,35 +240,35 @@ func test_a_tied_board_favors_everyday_work_then_follows_the_players_progress() 
 	var cleaning := _post("clean_hexes")
 	assert_string_contains(_work().why, Contracts.text_of(cleaning))
 	var pieces := _post("scoop")
-	assert_string_contains(Jobs.board_job(yard.contracts, true, true).why, Contracts.text_of(pieces))
+	assert_string_contains(Jobs.board_job(yard.contracts, true, "cubes").why, Contracts.text_of(pieces))
 	GameState.inc_stat("pure_cubes")
 	assert_string_contains(_work().why, "1/%d" % int(pure.n), "real progress takes precedence")
 	pure.state = "done"
-	assert_eq(Jobs.board_job(yard.contracts, true, true).cue, "claim")
+	assert_eq(Jobs.board_job(yard.contracts, true, "cubes").cue, "claim")
 
 
 func test_a_lone_press_order_teaches_the_actual_button_and_retires_on_ejection() -> void:
 	GameState.flags["bench_tier"] = 4
 	GameState.upgrades[Pace.UP_BALER] = 1
 	var pure := _post("pure_bales")
-	var tip: String = Jobs.board_job(yard.contracts, true, true).why
+	var tip: String = Jobs.board_job(yard.contracts, true, "cubes").why
 	assert_string_contains(tip, "0/%d" % int(pure.n))
 	assert_string_contains(tip, "empty chest")
 	assert_string_contains(tip, Settings.glyph("cube"))
 	assert_false("{cube}" in tip)
 	GameState.inc_stat("pure_cubes", int(pure.n))
-	var finished: String = Jobs.board_job(yard.contracts, true, true).why
+	var finished: String = Jobs.board_job(yard.contracts, true, "cubes").why
 	assert_string_contains(finished, "%d/%d" % [int(pure.n), int(pure.n)])
 	assert_false("press" in finished, "no stale action before the next board tick")
 	Contracts.step(Contracts.state(), 0.25, yard.contracts.live_value, func(_i: int) -> Dictionary: return Contracts.wait_slot(15.0))
-	assert_eq(Jobs.board_job(yard.contracts, true, true).cue, "claim")
+	assert_eq(Jobs.board_job(yard.contracts, true, "cubes").cue, "claim")
 	Contracts.slots().clear()
 	_post("perfect_bales")
-	assert_string_contains(Jobs.board_job(yard.contracts, true, true).why, "check appears")
+	assert_string_contains(Jobs.board_job(yard.contracts, true, "cubes").why, "check appears")
 	GameState.upgrades["auto_compactor"] = 1
 	var old := CradleMode.profile
 	CradleMode.profile = CradleMode.default_profile()
-	var automatic: String = Jobs.board_job(yard.contracts, true, true).why
+	var automatic: String = Jobs.board_job(yard.contracts, true, "cubes").why
 	CradleMode.profile = old
 	assert_string_contains(automatic, "switch off Auto Bale")
 	assert_false("check appears" in automatic)
@@ -598,7 +598,7 @@ func test_auto_bale_recommends_work_that_keeps_the_scoop_moving() -> void:
 	var sweep := _post("scoop")
 	GameState.inc_stat("junk_scooped", 6)
 	assert_string_contains(_work().why, "6/%d" % int(sweep.n))
-	assert_string_contains(Jobs.board_job(yard.contracts, true, true).why, Contracts.text_of(sweep))
+	assert_string_contains(Jobs.board_job(yard.contracts, true, "cubes").why, Contracts.text_of(sweep))
 	assert_eq(Contracts.count_of(perfect, yard.contracts.live_value(perfect)), 13.0)
 	assert_true(Pace.automatic_press())
 	assert_true(Pace.set_automatic_press(false))

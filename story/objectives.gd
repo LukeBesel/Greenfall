@@ -35,6 +35,7 @@ var _west_scale := {}
 var _survey: SiteManager
 var _survey_all := false
 var _funding := false
+var _first_clear_only := false
 var _survey_counts := Vector2i.ZERO
 var _survey_at := -100000
 var _survey_route := preload("res://story/survey_route.gd").new()
@@ -939,6 +940,14 @@ static func _spare_drive_parts(cost: Dictionary) -> float:
 ## from it, never spending the Parts set aside for the flight.
 func _drive_work(cost: Dictionary, site: int, fleet: SphereFleet, bay: bool, launch_ready: bool) -> Dictionary:
 	if parts_only_short(cost):
+		var p := _patch()
+		if p and (p.prompt == "dig" or part_signal_available()):
+			return {"why": tr("Follow the signal and press [%s] to dig.") % Settings.glyph("interact"),
+				"cue": "parts", "local_signal": true}
+		if site == 0 or (site > 0 and FarYard.is_built(site, "bench")):
+			var claim := LaunchJobs.board_job(world.get("contracts") as Contracts, true, "parts")
+			if not claim.is_empty():
+				return claim
 		return {"why": tr("Clean new hexes for Parts."), "cue": "parts"}
 	var sell := {"why": tr("Sell full bales to pay for the Orbital drive."), "cue": "fund_drive"}
 	if site < 0:
@@ -958,7 +967,7 @@ func _drive_work(cost: Dictionary, site: int, fleet: SphereFleet, bay: bool, lau
 	# Keep a paying request visible in the field. Near the finish a
 	# sale beats a long task, but an earned claim is still worth collecting.
 	if bench:
-		var job := LaunchJobs.board_job(world.get("contracts") as Contracts, true, true)
+		var job := LaunchJobs.board_job(world.get("contracts") as Contracts, true, "cubes")
 		if not job.is_empty() and (not almost_paid or job.get("requests", false)):
 			return job
 	var spare := _spare_drive_parts(cost)
@@ -1816,7 +1825,8 @@ func _set_survey(def: Dictionary) -> void:
 	var sm := sites.sm if sites else null
 	var funding: bool = def.get("_launch_work", {}).get("cue", "") in ["full_bales", "parts", "fund_drive"] \
 		or (def.get("id") == "home_drive_5" and def.has("_survey_cell"))
-	if sm == _survey and funding == _funding:
+	var first_clear: bool = def.get("id") == "home_drive_5" and def.get("_launch_work", {}).get("cue") == "parts"
+	if sm == _survey and funding == _funding and first_clear == _first_clear_only:
 		return
 	# A milestone payout can cover the drive. During the beat, _refresh
 	# checks whether the same survey still wants this block.
@@ -1825,6 +1835,7 @@ func _set_survey(def: Dictionary) -> void:
 	_survey = sm
 	_survey_all = sm.all_regions_count() if sm else false
 	_funding = funding
+	_first_clear_only = first_clear
 	_survey_at = -100000
 	_trash_t = -100000
 	_far_t = -100000
@@ -1832,6 +1843,8 @@ func _set_survey(def: Dictionary) -> void:
 
 
 func _bank_allows(h: int) -> bool:
+	if _first_clear_only and GameState.orbit.get("hexes_paid", {}).has(str(h)):
+		return false
 	if _survey and not _survey.counts_for_pct(h, _survey_all):
 		return false
 	if _river_id == "" or not Bellford.active():
@@ -2186,6 +2199,8 @@ func step_target(def: Dictionary) -> Dictionary:
 	# marker on cleanup and let the rocket take over as soon as it's paid for.
 	if def.has("_launch_work"):
 		var job: Dictionary = def["_launch_work"]
+		if job.get("local_signal", false):
+			return out  # The detector and dig prompt already point to the Part.
 		out["to"] = "hex"
 		if job.has("bay"):
 			out["row"] = ["bots", job["bay"]]
@@ -3409,7 +3424,12 @@ func situation_hint(dt: float = 0.0) -> String:
 	if short:
 		var only_parts := parts_only_short(price)
 		if f and PlanetCfg.current_or("verdance") == "verdance" and float(price.get("parts", 0.0)) > GameState.get_currency("parts").to_float() + 0.001:
-			var job := str(current().get("id", ""))
+			var task := current()
+			var job := str(task.get("id", ""))
+			var launch: Dictionary = task.get("_launch_work", {})
+			if launch.get("local_signal", false) or launch.get("cue") in ["claim", "fund_trip"]:
+				situation_kind = "part"
+				return ""  # The card already names the signal, reward or next yard.
 			if job == "bench2":
 				situation_kind = "part"
 				return ""  # the Bot Bay's own live instructions already cover this

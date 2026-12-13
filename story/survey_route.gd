@@ -2,7 +2,7 @@ extends RefCounted
 ## Planet surveys can outlast the 14-ring pickup search. Use the same
 ## counted ground as the map without loading distant pieces or changing jobs.
 
-enum Route { RESTORE, DEPART, SELL }
+enum Route { RESTORE, DEPART, SELL, PARTS }
 
 var _cells_id := -1
 var _revision := -1
@@ -21,6 +21,8 @@ var _next_scan := 0
 ## A block with one large piece can still supply plenty of saleable scrap.
 ## Recheck the selected block when its pieces load or a crew takes a bite.
 func _usable(field: SphereField, h: int) -> bool:
+	if _route == Route.PARTS and GameState.orbit.get("hexes_paid", {}).has(str(h)):
+		return false
 	if field.materialized[h] == 0:
 		return true
 	if h == _block and _checked_left == field.hex_left[h]:
@@ -93,7 +95,7 @@ func _choose(sites: OrbitSites, field: SphereField, at: Vector3, route: Route) -
 				return
 	# The outskirts still pay, even if every staffed yard is spotless.
 	# They never count towards the restoration or return surveys.
-	if route == Route.SELL:
+	if route in [Route.SELL, Route.PARTS]:
 		_block = _closest(sm, here, field, at, true)
 
 
@@ -141,8 +143,10 @@ func task(d: Dictionary, world: Node) -> Dictionary:
 	var id := str(d.get("id", ""))
 	var job: Dictionary = d.get("_launch_work", {})
 	var route := Route.RESTORE
-	if id == "home_drive_5" and job.has("price") and job.get("cue", "") not in ["parts", "claim"]:
-		route = Route.SELL
+	if job.get("local_signal", false):
+		return d
+	if id == "home_drive_5" and job.has("price") and job.get("cue", "") != "claim":
+		route = Route.PARTS if job.get("cue") == "parts" else Route.SELL
 	elif id in ["pct_17", "pct_21", "pct_25"] and not job.is_empty():
 		route = Route.DEPART
 	elif d.get("type") != "planet_pct" or (id != "home_restore" and not id.begins_with("verdance_return_")):
@@ -156,10 +160,10 @@ func task(d: Dictionary, world: Node) -> Dictionary:
 		return d
 	if route != Route.RESTORE and p._cubing > 0.0:
 		return d
-	if route == Route.DEPART and (not p.carried.is_empty() or p.prompt == "pick_up"):
+	if route in [Route.DEPART, Route.PARTS] and (not p.carried.is_empty() or p.prompt == "pick_up"):
 		return d
 	var out := d.duplicate()
-	if route != Route.SELL:
+	if route in [Route.RESTORE, Route.DEPART]:
 		out["_survey_cell"] = -1
 		var counts := sites.sm.live_counts()
 		if counts.x >= ceili(float(d.target) * counts.y - 1e-9):
@@ -175,7 +179,7 @@ func task(d: Dictionary, world: Node) -> Dictionary:
 			out["_launch_work"] = {"why": tip, "cue": "fund_drive", "price": job["price"]}
 			return out
 	if _stop < 0:
-		if route != Route.SELL or _block >= 0:
+		if route in [Route.RESTORE, Route.DEPART] or _block >= 0:
 			out["_survey_cell"] = _block
 		return out
 	var pad: Variant = sites.purpose.goal_target("rocket")
@@ -186,6 +190,8 @@ func task(d: Dictionary, world: Node) -> Dictionary:
 		if route != Route.RESTORE:
 			var hint := tr("Fly to %s for scrap to sell.") % name if route == Route.SELL \
 				else tr("Next stop, %s. Pick it at the rocket.") % name
+			if route == Route.PARTS:
+				hint += " " + tr("Clean new hexes for Parts.")
 			out["desc"] = hint
 			out["_launch_work"] = {"why": hint, "cue": "fund_trip", "price": job.get("price", {})}
 			return out

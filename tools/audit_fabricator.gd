@@ -450,6 +450,14 @@ func sample(world: Yard, locale: String, scale: float, orders: Array) -> void:
 	check(driver.get_child(1).get_theme_color("font_color") == colors.SHORT, "mix ignores protected cubes")
 	check(driver.get_child(4).get_theme_color("font_color") == colors.OK, "mix hides available Parts")
 	layout("drive savings")
+	var cubes = gs.currencies.cubes
+	gs.currencies.cubes = load("res://core/big_num.gd").from_float(0)
+	panel.refresh()
+	await wait_frames(5)
+	check(panel._help.text == TranslationServer.translate("Keep cleaning. Building starts automatically when you have enough."), "empty wallet lacks automatic start help")
+	layout("empty wallet")
+	gs.currencies.cubes = cubes
+	panel.refresh()
 	menu.select_id("priority")
 	await wait_frames(8)
 	var single = menu._d_custom

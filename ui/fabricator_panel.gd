@@ -239,6 +239,12 @@ func _back(event: InputEvent, button: Button) -> void:
 		_entry.grab_focus()
 
 
+static func restart_help(status: Dictionary) -> String:
+	if status.get("saving", false):
+		return TranslationServer.translate("Building resumes automatically when the reserve is safe.")
+	return TranslationServer.translate("Keep cleaning. Building starts automatically when you have enough.")
+
+
 func refresh(entry: Button = null) -> void:
 	if fab == null or _status == null:
 		return
@@ -251,9 +257,8 @@ func refresh(entry: Button = null) -> void:
 	var st := BotFabricator.state(fab.planet_id)
 	if fab.shuttle_on():
 		_help.text = tr("New orders are on hold. Switch off the shuttle to build again.")
-	elif status.get("saving", false):
-		# A queued order restarts on income just like a mix order.
-		_help.text = tr("Building resumes automatically when the reserve is safe.")
+	elif status.get("waiting_for_funds", false):
+		_help.text = restart_help(status)
 	elif fab.planet_id == "verdance" and not fab.queue().is_empty():
 		_help.text = tr("One order ahead of the mix. Cancel it under Build next before work starts.")
 	elif status.get("waiting_for_work", false):
@@ -397,8 +402,8 @@ class Priority extends VBoxContainer:
 				var left := _fab.order_shortfall(_pending)
 				if not left.is_empty():
 					_help.text += " " + left
-			elif status.get("saving", false):
-				_help.text += " " + tr("Building resumes automatically when the reserve is safe.")
+			elif status.get("waiting_for_funds", false):
+				_help.text += " " + FabricatorPanel.restart_help(status)
 		elif _fab.shuttle_on():
 			_help.text = tr("New orders are on hold. Switch off the shuttle to build again.")
 		elif full:

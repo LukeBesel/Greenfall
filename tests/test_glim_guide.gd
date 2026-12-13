@@ -1730,6 +1730,19 @@ func test_identical_launch_work_speaks_once_across_new_cards_and_continue() -> v
 	assert_string_contains(director.guide.next_cue(card).text, "scrap metal", "more sales cannot fix a Parts shortfall")
 
 
+func test_drive_claim_flight_and_signal_take_priority_over_generic_salvage() -> void:
+	Glim.set_found()
+	card.chain = [{"id": "home_drive_5", "key": "drive_tier", "target": 5}]
+	card.price = {"parts": 9999}
+	card.metal = true
+	card.chain[0]["_launch_work"] = {"cue": "claim", "why": "Claim the Parts."}
+	assert_true(director.guide.next_cue(card).is_empty(), "the request already announced its reward")
+	card.chain[0]["_launch_work"] = {"cue": "fund_trip", "why": "Next stop, Garden Row."}
+	assert_eq(director.guide.next_cue(card).get("text"), "Next stop, Garden Row.")
+	card.chain[0]["_launch_work"] = {"cue": "parts", "local_signal": true, "why": "Dig here."}
+	assert_eq(director.guide.next_cue(card).get("text"), "Dig here.")
+
+
 func test_optional_crew_and_tool_advice_never_spends_the_funded_rocket_cue() -> void:
 	Glim.set_found()
 	GameState.flags["glim_guide"] = {"earn": true}
