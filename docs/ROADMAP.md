@@ -2,6 +2,8 @@
 
 ## Active route · December 11–13
 
+[Flight selection](qa/verdance_opening.md#follow-the-named-flight) should take Lumi to the town on the card when the player confirms. Try a keyboard and a controller after a supply run. Check that a locked flight stays unavailable and the return survey still gets priority.
+
 [Gantry Works](qa/block_repairs.md#gantry-works) should open a path under the cargo when the crane wakes. Check both rails before the repair, the space under the raised load right after it and the same spot on Continue.
 
 At [Garden Row](qa/verdance_opening.md#the-first-local-driver), compare the Bay’s waiting count before and after hiring the local driver. With a bale in hand and 50 cubes left to earn, follow Juno to the scale and then the Windpump.

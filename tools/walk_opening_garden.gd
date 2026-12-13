@@ -644,12 +644,16 @@ static func _flight(launch: int, order: int, survey := false) -> void:
 		var map := WalkOpening._so.layers.survey.survey_progress()
 		WalkOpening._check(sites.picker._planet_line.text.contains(label) and map.total == total,
 			"the rocket and map include all %d towns, %d awake" % [total, awake])
-	if (first or survey) and WalkOpening._pad:
+	var mission := WalkOpening._ob.flight_destination(WalkOpening._ob.current())
+	if (first or survey or mission == _town) and (WalkOpening._pad or WalkOpening._harvest_keys):
 		# Clicking the row directly can hide a stale focus on Home.
-		WalkOpening._check(button.has_focus(), "confirm selects the survey stop " + _town if survey else "the first orbit attempt selects Gantry Works")
+		WalkOpening._check(button.has_focus(), "confirm selects " + _town)
 		if not WalkOpening._fails.is_empty():
 			return
-		await WalkOpening._tap_ui("ui_accept")
+		if WalkOpening._pad:
+			await WalkOpening._tap_ui("ui_accept")
+		else:
+			await WalkOpening._key_tap(KEY_ENTER)
 	else:
 		await WalkOpening._click(button)
 	await _landing(_site, first)

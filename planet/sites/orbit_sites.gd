@@ -352,12 +352,15 @@ func _picker_destinations() -> Array:
 			e["preferred"] = true
 	if sm.planet_id == "verdance":
 		var ob := so.w.get("objectives") as Objectives if so and so.w else null
-		var stop := str(ob.current().get("_survey_stop", "")) if ob else ""
+		var card := ob.current() if ob else {}
+		var stop := str(card.get("_survey_stop", ""))
+		if ob and stop.is_empty():
+			stop = ob.flight_destination(card)
 		_return_offers(rows, stop)
 	return rows
 
 
-## The survey names one unlocked flight. Bring it into view beside Home
+## The card names one unlocked flight. Bring it into view beside Home
 ## without changing the distance order Juno uses when choosing a town.
 static func _return_offers(rows: Array, stop: String) -> void:
 	var marked := -1

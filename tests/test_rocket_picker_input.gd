@@ -127,6 +127,64 @@ func test_locked_climb_keeps_home_available() -> void:
 	GameState.orbit = orbit
 
 
+class FlightCard extends Objectives:
+	var card := {}
+
+	func current() -> Dictionary:
+		return card
+
+
+class FlightYard extends Node3D:
+	var objectives: Objectives
+
+
+class RouteStops extends OrbitSites:
+	var rows := []
+
+	func destinations() -> Array:
+		return rows.duplicate(true)
+
+
+func test_later_flights_follow_the_active_card_only_when_available(joy: bool = use_parameters([true, false])) -> void:
+	var saved := [GameState.orbit, GameState.flags, PlanetCfg.current]
+	PlanetCfg.current = "verdance"
+	GameState.flags = {"rocket_tier": 3}
+	GameState.orbit = {"rocket_owned": true, "rocket_site": 7, "hub_plan": {"9": {"woken": true}, "7": {"woken": true}}}
+	var stops: RouteStops = autofree(RouteStops.new())
+	stops.sm = autofree(SiteManager.new())
+	stops.sm.sites.resize(10)
+	stops.so = autofree(SliceOrbit.new())
+	var yard: FlightYard = autofree(FlightYard.new())
+	stops.so.w = yard
+	var ob: FlightCard = autofree(FlightCard.new())
+	yard.objectives = ob
+	_p.entries_fn = stops._picker_destinations
+	for site: int in [0, 9, 8, 2, 4]:
+		stops.rows.append({"site": site, "name": HubPlan.hub_name("verdance", site), "home": site == 0, "km": 1.2})
+	await _open()
+	assert_eq(get_viewport().gui_get_focus_owner(), _p._first, "no flight card keeps Home first")
+	_p.close()
+	ob.card = {"id": "hub_fly_4", "_survey_stop": HubPlan.hub_name("verdance", 9)}
+	await _open()
+	await _tap("ui_accept", joy)
+	assert_eq(_picked, [9], "a named survey flight takes priority")
+	ob.card.erase("_survey_stop")
+	stops.rows[2].locked = "Offline"
+	await _open()
+	await _tap("ui_accept", joy)
+	assert_eq(_picked, [9, 0], "a locked destination leaves focus on Home")
+	stops.rows[2].erase("locked")
+	for order: int in [4, 5, 6]:
+		ob.card = {"id": "hub_fly_%d" % order}
+		await _open()
+		await _tap("ui_accept", joy)
+		HubPlan.state(ob.plan_site(order))["woken"] = true
+	assert_eq(_picked, [9, 0, 8, 2, 4], "confirm follows Signal Heights, Fairground and Stack Works")
+	GameState.orbit = saved[0]
+	GameState.flags = saved[1]
+	PlanetCfg.current = saved[2]
+
+
 func test_return_survey_focus_follows_the_named_flight_from_a_far_yard(joy: bool = use_parameters([true, false])) -> void:
 	var survey := {"stop": HubPlan.hub_name("verdance", 6)}
 	_p.entries_fn = func() -> Array:

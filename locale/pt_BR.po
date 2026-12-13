@@ -663,7 +663,7 @@ msgstr "JUNTOS FLORESCEMOS"
 msgid "LIGHT  WATER  LIFE"
 msgstr "LUZ  ÁGUA  VIDA"
 
-#: planet/orbit_layers.gd:281 planet/sites/orbit_sites.gd:398 robots/sphere/command_overlay.gd:180
+#: planet/orbit_layers.gd:281 planet/sites/orbit_sites.gd:401 robots/sphere/command_overlay.gd:180
 #: robots/sphere/command_overlay.gd:261 story/treasures.gd:218 ui/bench_bots.gd:233
 msgid "Base %d"
 msgstr "Base %d"
@@ -684,7 +684,7 @@ msgstr "Conserte a ponte do Wend"
 msgid "Use {interact} at the west end of the bridge."
 msgstr "Use {interact} na ponta oeste da ponte."
 
-#: planet/bellford/bellford.gd:270 story/objectives.gd:3471 ui/list_detail.gd:1048
+#: planet/bellford/bellford.gd:270 story/objectives.gd:3488 ui/list_detail.gd:1048
 #: ui/objective_card.gd:474 ui/objective_card.gd:842
 msgid "Dig up parts, or find them in trash."
 msgstr "Desenterre peças ou ache-as no lixo."
@@ -717,7 +717,7 @@ msgstr "Há peças do foguete nas duas margens. Comece deste lado do Wend."
 msgid "Cross the bridge, Lumi. Your crew can bring the bales back."
 msgstr "Atravesse a ponte, Lumi. A equipe pode trazer os fardos de volta."
 
-#: planet/bellford/bellford.gd:287 story/objectives.gd:2170 systems/glim/glim_guide.gd:369
+#: planet/bellford/bellford.gd:287 story/objectives.gd:2187 systems/glim/glim_guide.gd:369
 msgid "Let your crew handle heavy junk or buy Lift Strength II at the workbench."
 msgstr "Deixe o lixo pesado para a equipe ou compre Força de elevação II na bancada."
 
@@ -746,7 +746,7 @@ msgstr "Bancada"
 msgid "Locker"
 msgstr "Armário"
 
-#: planet/sites/far_yard.gd:129 story/launch_jobs.gd:153 story/objectives.gd:1434
+#: planet/sites/far_yard.gd:129 story/launch_jobs.gd:153 story/objectives.gd:1451
 #: data/camp.json:builds.bot_bay.name data/workbench.json:tiers[1].name
 msgid "Bot Bay"
 msgstr "Baia de robôs"
@@ -836,7 +836,7 @@ msgstr "Novo: %s"
 msgid "New Lumi design: %s"
 msgstr "Novo visual do Lumi: %s"
 
-#: planet/sites/hub_purpose.gd:285 story/objectives.gd:1437 ui/bench_tiers.gd:98
+#: planet/sites/hub_purpose.gd:285 story/objectives.gd:1454 ui/bench_tiers.gd:98
 msgid "Clean %d hex first."
 msgid_plural "Clean %d hexes first."
 msgstr[0] "Limpe %d hexágono primeiro."
@@ -977,15 +977,15 @@ msgstr "E   Foguete: escolha para onde voar"
 msgid "HOME"
 msgstr "CASA"
 
-#: planet/sites/orbit_sites.gd:330 planet/sites/orbit_sites.gd:377 story/survey_route.gd:198
+#: planet/sites/orbit_sites.gd:330 planet/sites/orbit_sites.gd:380 story/survey_route.gd:198
 msgid "NEXT STOP"
 msgstr "PRÓXIMA PARADA"
 
-#: planet/sites/orbit_sites.gd:332 story/objectives.gd:1358
+#: planet/sites/orbit_sites.gd:332 story/objectives.gd:1375
 msgid "Upgrade the rocket first"
 msgstr "Primeiro melhore o foguete"
 
-#: planet/sites/orbit_sites.gd:397
+#: planet/sites/orbit_sites.gd:400
 msgid "%s site"
 msgstr "Local: %s"
 
@@ -2463,7 +2463,7 @@ msgstr "Decolar para casa"
 msgid "Plant the last seed"
 msgstr "Plante a última semente"
 
-#: story/objectives.gd:570 story/objectives.gd:1428
+#: story/objectives.gd:570 story/objectives.gd:1445
 msgid "Wake %s"
 msgstr "Acorde a base %s"
 
@@ -2486,12 +2486,12 @@ msgstr "Pesquisa em andamento. Ajude a limpar o próximo hexágono."
 msgid "Reward: %s"
 msgstr "Recompensa: %s"
 
-#: story/objectives.gd:651 story/objectives.gd:1387 ui/ark_bridge.gd:160
+#: story/objectives.gd:651 story/objectives.gd:1404 ui/ark_bridge.gd:160
 #: ui/ark_bridge.gd:257
 msgid "Back to %s"
 msgstr "Voltar para %s"
 
-#: story/objectives.gd:651 story/objectives.gd:3480
+#: story/objectives.gd:651 story/objectives.gd:3497
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "O foguete espera na plataforma. Casa é o primeiro da lista."
 
@@ -2534,7 +2534,7 @@ msgid "Haul Bug"
 msgstr "Haul Bug"
 
 #: story/objectives.gd:820 story/objectives.gd:825 story/objectives.gd:843
-#: story/objectives.gd:884 story/objectives.gd:965 story/objectives.gd:3279
+#: story/objectives.gd:884 story/objectives.gd:965 story/objectives.gd:3296
 #: story/survey_route.gd:194 systems/glim/glim_guide.gd:187
 msgid "Clean new hexes for Parts."
 msgstr "Limpe novos hexágonos para obter peças."
@@ -2544,7 +2544,7 @@ msgid "You can build a second Scoopie at the Bot Bay now."
 msgstr "Já dá para construir um segundo Scoopie na Baia de robôs."
 
 #: story/objectives.gd:841 story/objectives.gd:857 story/objectives.gd:878
-#: story/objectives.gd:1406 story/survey_route.gd:175 ui/objective_card.gd:388
+#: story/objectives.gd:1423 story/survey_route.gd:175 ui/objective_card.gd:388
 #: ui/objective_card.gd:476
 msgid "Sell bales at the scale for cubes."
 msgstr "Venda fardos na balança para ganhar cubos."
@@ -2553,17 +2553,17 @@ msgstr "Venda fardos na balança para ganhar cubos."
 msgid "Scoopie"
 msgstr "Scoopie"
 
-#: story/objectives.gd:857 story/objectives.gd:3361 ui/objective_card.gd:472
+#: story/objectives.gd:857 story/objectives.gd:3378 ui/objective_card.gd:472
 #: ui/settings_panel.gd:873
 msgid "Carry your bale to the scale by the bin."
 msgstr "Leve seu fardo até a balança, ao lado da lixeira."
 
-#: story/objectives.gd:880 story/objectives.gd:959 story/objectives.gd:3268
+#: story/objectives.gd:880 story/objectives.gd:959 story/objectives.gd:3285
 #: systems/glim/glim_guide.gd:169 systems/glim/glim_guide.gd:183
 msgid "Follow the signal and press [%s] to dig."
 msgstr "Siga o sinal e pressione [%s] para cavar."
 
-#: story/objectives.gd:882 story/objectives.gd:3277 systems/glim/glim_guide.gd:185
+#: story/objectives.gd:882 story/objectives.gd:3294 systems/glim/glim_guide.gd:185
 msgid "Scoop up scrap metal for Parts."
 msgstr "Recolha sucata de metal para obter peças."
 
@@ -2607,136 +2607,136 @@ msgstr "Eu fico de olho na equipe. Dá para melhorar “%s” na bancada."
 msgid "Keep the drive fund. Earn a little more for Mk II."
 msgstr "Guarde o dinheiro do motor. Junte mais um pouco para o Mk II."
 
-#: story/objectives.gd:1251 ui/research_node_card.gd:178 ui/research_panel.gd:202
+#: story/objectives.gd:1264 ui/research_node_card.gd:178 ui/research_panel.gd:202
 msgid "%s left"
 msgstr "Faltam %s"
 
-#: story/objectives.gd:1398 story/objectives.gd:1423
+#: story/objectives.gd:1415 story/objectives.gd:1440
 msgid "Save up for %s."
 msgstr "Junte recursos para construir %s."
 
-#: story/objectives.gd:1404
+#: story/objectives.gd:1421
 msgid "Sell bales at the scale for %s."
 msgstr "Venda fardos na balança para ganhar %s."
 
-#: story/objectives.gd:1413
+#: story/objectives.gd:1430
 msgid "Clear the outpost hex."
 msgstr "Limpe o hexágono do posto avançado."
 
-#: story/objectives.gd:1415 data/achievements.json:achievements[outpost_1].desc
+#: story/objectives.gd:1432 data/achievements.json:achievements[outpost_1].desc
 msgid "Repair a ruined outpost."
 msgstr "Conserte um posto avançado em ruínas."
 
-#: story/objectives.gd:1416
+#: story/objectives.gd:1433
 msgid "Save up to repair the outpost."
 msgstr "Junte recursos para consertar o posto avançado."
 
-#: story/objectives.gd:1418
+#: story/objectives.gd:1435
 msgid "Repair outpost"
 msgstr "Repare o posto"
 
-#: story/objectives.gd:1425 ui/objective_card.gd:482 ui/telescope_panel.gd:46
+#: story/objectives.gd:1442 ui/objective_card.gd:482 ui/telescope_panel.gd:46
 #: ui/yard_builds_panel.gd:126
 msgid "Build %s"
 msgstr "Construir: %s"
 
-#: story/objectives.gd:1432
+#: story/objectives.gd:1449
 msgid "Save up for a local robot."
 msgstr "Junte recursos para construir um robô aqui."
 
-#: story/objectives.gd:1437
+#: story/objectives.gd:1454
 msgid "Clean the hexes round this base."
 msgstr "Limpe os hexágonos em volta desta base."
 
-#: story/objectives.gd:1692
+#: story/objectives.gd:1709
 msgid "Goal complete  ·  %s"
 msgstr "Objetivo concluído  ·  %s"
 
-#: story/objectives.gd:2171 story/objectives.gd:3417 story/objectives.gd:3451
+#: story/objectives.gd:2188 story/objectives.gd:3434 story/objectives.gd:3468
 msgid "Too heavy. Buy Lift Strength at the workbench."
 msgstr "Pesado demais. Compre Força de levantamento na bancada."
 
-#: story/objectives.gd:2723
+#: story/objectives.gd:2740
 msgid "The Windpump has a spare lift coil. Your crew can keep working here."
 msgstr "A bomba de vento tem uma bobina de elevação reserva. Sua equipe pode continuar trabalhando aqui."
 
-#: story/objectives.gd:2857
+#: story/objectives.gd:2874
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "Enfardadeira instalada. Encha seu baú e aperte [%s] para fazer um fardo."
 
-#: story/objectives.gd:2894 story/objectives.gd:3381 tools/walk_opening.gd:1349
+#: story/objectives.gd:2911 story/objectives.gd:3398 tools/walk_opening.gd:1349
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "Seu baú está cheio. Aperte [%s] para fazer um fardo."
 
-#: story/objectives.gd:2949 systems/glim/glim_guide.gd:141
+#: story/objectives.gd:2966 systems/glim/glim_guide.gd:141
 msgid "Watch your red lamp. Faster flashes mean Parts are close."
 msgstr "Olhe a sua luz vermelha. Quanto mais rápido ela piscar, mais perto estão as peças."
 
-#: story/objectives.gd:3274
+#: story/objectives.gd:3291
 msgid "Scoop metal for Parts while the crew sells bales."
 msgstr "Recolha metal para obter peças enquanto a equipe vende fardos."
 
-#: story/objectives.gd:3356
+#: story/objectives.gd:3373
 msgid "Walk onto the outpost scale to sell."
 msgstr "Suba na balança do posto para vender."
 
-#: story/objectives.gd:3358 tools/walk_travel.gd:445
+#: story/objectives.gd:3375 tools/walk_travel.gd:445
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "Leve seu fardo até a balança ao lado da lixeira desta base."
 
-#: story/objectives.gd:3360
+#: story/objectives.gd:3377
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "Leve seu fardo para casa: a balança fica embaixo da fumaça alta."
 
-#: story/objectives.gd:3382
+#: story/objectives.gd:3399
 msgid "Your chest is full. Bring it to the bin."
 msgstr "Seu baú está cheio. Leve até a lixeira."
 
-#: story/objectives.gd:3428
+#: story/objectives.gd:3445
 msgid "Your chest is full. %s has a bin too."
 msgstr "Seu baú está cheio. %s também tem uma caçamba."
 
-#: story/objectives.gd:3432
+#: story/objectives.gd:3449
 msgid "Carry your bale on to %s. It has a scale."
 msgstr "Leve seu fardo até %s. Lá tem uma balança."
 
-#: story/objectives.gd:3436
+#: story/objectives.gd:3453
 msgid "Chest full. Follow the amber marker to this base's bin."
 msgstr "Baú cheio. Siga o marcador âmbar até a lixeira desta base."
 
-#: story/objectives.gd:3436
+#: story/objectives.gd:3453
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "Seu baú está cheio. Volte para casa: a lixeira fica embaixo da fumaça alta."
 
-#: story/objectives.gd:3481
+#: story/objectives.gd:3498
 msgid "Follow the amber marker home to the tall smoke."
 msgstr "Siga o marcador âmbar de volta para casa, até a coluna de fumaça."
 
-#: story/objectives.gd:3489
+#: story/objectives.gd:3506
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "Nada para pegar aqui. Ande até onde tem mais lixo."
 
-#: story/objectives.gd:3566
+#: story/objectives.gd:3583
 msgid "Fly to Garden Row"
 msgstr "Voe até a Rua dos Jardins"
 
-#: story/objectives.gd:3567
+#: story/objectives.gd:3584
 msgid "Take your rocket to Garden Row. The Windpump has a spare lift coil."
 msgstr "Vá de foguete até a Rua dos Jardins. A bomba de vento tem uma bobina de elevação reserva."
 
-#: story/objectives.gd:3633 story/objectives.gd:3686
+#: story/objectives.gd:3650 story/objectives.gd:3703
 msgid "%d m"
 msgstr "%d m"
 
-#: story/objectives.gd:3675
+#: story/objectives.gd:3692
 msgid "Halfway, Lumi. Your crew sold a load back home."
 msgstr "Metade do caminho, Lumi. Sua equipe vendeu uma carga lá na base."
 
-#: story/objectives.gd:3679
+#: story/objectives.gd:3696
 msgid "Halfway, Lumi. I can still hear you."
 msgstr "Metade do caminho, Lumi. Ainda consigo te ouvir."
 
-#: story/objectives.gd:3685 ui/rocket_picker.gd:178
+#: story/objectives.gd:3702 ui/rocket_picker.gd:178
 msgid "%.1f km"
 msgstr "%.1f km"
 

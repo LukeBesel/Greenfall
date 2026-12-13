@@ -1240,6 +1240,19 @@ static func survey_progress(counts: Vector2i, target: float, expanded: bool) -> 
 	return [share / maxf(target, 0.0001), text]
 
 
+## Later main flights name one specific town. Use that name on both
+## the card and the picker so confirming cannot send Lumi home instead.
+func flight_destination(def: Dictionary) -> String:
+	var sid := str(def.get("id", ""))
+	if sid not in ["hub_fly_4", "hub_fly_5", "hub_fly_6"] or def.has("_supply_upgrade") \
+			or PlanetSteps.planet() != "verdance" or not Hub.rocket_built():
+		return ""
+	var site := plan_site(int(sid.get_slice("_", 2)))
+	if site <= 0 or HubPlan.seen(site) or HubPlan.woken(site) or HubPlan.at_limit("verdance"):
+		return ""
+	return HubPlan.hub_name("verdance", site)
+
+
 func progress(expanded: bool = false, def: Dictionary = {}) -> Array:
 	if def.is_empty():
 		def = current()
@@ -1321,6 +1334,10 @@ func progress(expanded: bool = false, def: Dictionary = {}) -> Array:
 		var have_c: float = GameState.get_currency("cubes").to_float()
 		if need_c > 0.0 and have_c < need_c:
 			return [have_c / need_c, "%s / %s" % [Currencies.have_text(have_c), Settings.fmt(BigNum.from_float(need_c))]]
+	if v < tgt and def.get("key") == "hubs_seen":
+		var stop := flight_destination(def)
+		if not stop.is_empty():
+			return [-1.0, stop]
 	if v < tgt and def.get("id") == "hub_fly_3" and Hub.rocket_built():
 		var os := OrbitSites.of(world) if world else null
 		var destination := plan_site(3)

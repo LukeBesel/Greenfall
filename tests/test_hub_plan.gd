@@ -1111,6 +1111,26 @@ func test_first_rocket_shows_the_paid_pad_bill_until_launch_then_names_gantry() 
 	assert_eq(flight.progress(false, flight.current()), [-1.0, "Gantry Works"])
 
 
+func test_later_flights_name_the_town_instead_of_counting_visits(order: int = use_parameters([4, 5, 6])) -> void:
+	var card := _yard_card(_garden_row(), "")
+	var target := card.plan_site(order)
+	var trip := {"id": "hub_fly_%d" % order, "type": "stat", "key": "hubs_seen", "target": order - 1}
+	var town := HubPlan.hub_name("verdance", target)
+	GameState.orbit.merge({"rocket_owned": true, "rocket_site": card.plan_site(order - 1)}, true)
+	GameState.flags.rocket_tier = 3
+	for n: int in range(2, order):
+		HubPlan.state(card.plan_site(n)).woken = true
+	assert_ne(town, "")
+	assert_eq(card.progress(false, trip), [-1.0, town])
+	assert_eq(card.progress(true, trip), [-1.0, town])
+	assert_eq(card.flight_destination(trip.merged({"_supply_upgrade": true})), "")
+	GameState.flags.rocket_tier = 1
+	assert_eq(card.flight_destination(trip), "", "the flight is locked")
+	GameState.flags.rocket_tier = 3
+	HubPlan.state(target).seen = true
+	assert_eq(card.flight_destination(trip), "", "arrival retires the departure cue")
+
+
 func test_garden_row_follows_local_salvage_until_the_machine_or_crew_bill_is_covered() -> void:
 	var yard := _garden_row()
 	var o := _yard_card(yard, "hub_wake_2")

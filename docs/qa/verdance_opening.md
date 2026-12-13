@@ -866,3 +866,32 @@ On the flight list, try both a trackpad click and the [focused confirmation
 key](../../tests/test_rocket_picker_input.gd). The prompt beside Close
 should switch to the controller when using a pad, and should disappear
 if every destination is blocked and there is no other active button.
+
+## Follow the named flight
+
+After upgrading Landing Yard from Gantry Works, compare the objective
+and the focused Fly button. The previous keyboard replay showed 2 / 3
+immediately after the Depot purchase and clicked the destination by
+name. That skipped the picker’s initial selection. The objective now
+names Signal Heights and the list should put focus on its Fly button.
+Up should still reach Landing Yard. Confirm with Return or the bottom
+face button. Repeat with Fairground and Stack Works.
+
+The [flight tests](../../tests/test_rocket_picker_input.gd) cover a
+locked destination, Home without a route, and a survey that already
+names a different destination. The [objective tests](../../tests/test_hub_plan.gd)
+check the short and expanded cards and retirement on arrival. The
+keyboard walker now confirms a named flight from the initial selection.
+
+The Signal Heights save recorded a working Fabricator with one finished
+worker and a Haul Bug in assembly. Continuing the keyboard route restored
+92.4% progress on the paid order of 400 cubes and 40 Parts. The next
+delivery placed Fuse-11 at Landing Yard in slot 11 without another debit.
+
+While Lumi saved for the Solar Yard, the worker kept hauling. At 69.1
+game minutes the card showed Fairground. The keyboard walker pressed
+Return without moving focus or clicking a row. Control returned at
+Fairground at 69.5 minutes. The new crew made 11 sales before the Big
+Wheel woke at 74.2 minutes. Fuse-11 had hauled 18 bales back at Landing
+Yard. The line had built five workers in total and the next Scoopie
+was 70% complete. This was an accelerated headless replay.
