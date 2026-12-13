@@ -469,7 +469,7 @@ func _set_texts(def: Dictionary, quoted: Variant = null) -> void:
 	elif not big and def.get("id") in ["tower", "glim"] and not _price.is_empty() and Pace.baler_unlocked():
 		var pilot := objectives._patch()
 		if pilot and not pilot.carried.is_empty():
-			t[1] = tr("Carry your bale to the scale by the bin.")
+			t[1] = objectives.home_delivery(pilot.carried.size())
 		elif Currencies.missing("parts", float(_price.get("parts", 0))) > 0.0:
 			t[1] = tr("Dig up parts, or find them in trash.")
 		else:
@@ -845,7 +845,10 @@ func _process(delta: float) -> void:
 	if _parts_hint and (raw.is_empty() or not showing_parts):
 		_hint_now = ""
 	_parts_hint = showing_parts
-	if brief or substep != "":
+	# The purchase card already carries this local delivery instruction.
+	# Don't hold a second copy as a hint when the stack changes size.
+	var same_delivery: bool = def.get("_bay_action") == "sell" and objectives.situation_kind == "bale" and raw == def.get("desc")
+	if brief or substep != "" or same_delivery:
 		# Resolve the live action again when the transmission or tutorial ends.
 		# Hidden prompts must not run out their hold time or return stale.
 		_hint_now = ""

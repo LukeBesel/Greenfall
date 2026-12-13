@@ -179,6 +179,25 @@ German and Japanese the checks opened 252 of 252 rows across both
 window sizes with zero reported issues. This checks geometry and focus.
 Check readability on a physical display separately.
 
+### From a press to the scale
+
+Press the first bale over a buried Part. With the chest empty and the
+bale in reach, the three-sale card and the interaction prompt should
+both use the pickup button. On Mac this is E by default. A Perfect
+still shows the pending bonus. Try an ordinary bale too. After pickup,
+the beam should point to the scale. Dropping a bale and walking away
+should leave the press lesson available for the next load.
+
+Buy Carry Stack I after two sales. Watch the existing delivery line
+for the choice to stack or sell. Walk straight to the scale once, then
+try pressing another bale while carrying the first. Check that a full
+stack points to the scale and both bales pay. The option should stop
+appearing after five sales.
+
+Pass a working Scoopie while cleaning. Its status should stay out of
+the way of the next pickup and timed press. Pause beside it to read
+what it's doing. Command view still shows the selected worker’s status.
+
 ## From the first driver to the Workshop
 
 ### Two optional hires

@@ -602,6 +602,35 @@ class Lumi extends Patch:
 		pass
 
 
+func test_new_stack_slot_is_optional_and_keeps_the_scale_marked() -> void:
+	var original := GameState.upgrades
+	GameState.upgrades = {"baler": 1, "carry_stack": 1}
+	GameState.stats = {"cubes_cashed": 3}
+	var w := _world()
+	var lumi := Lumi.new()
+	w.add_child(lumi)
+	w.patch = lumi
+	w.depot = Node3D.new()
+	w.add_child(w.depot)
+	w.depot.position = Vector3.RIGHT * 12
+	var chain: Array = Economy.read_json(Objectives.PATH)["objectives"]
+	var ob := _objectives(w, chain.filter(func(d: Dictionary) -> bool: return d.id == "glim"))
+	GameState.currencies = {"parts": BigNum.from_float(50), "cubes": BigNum.zero()}
+	lumi.carried.append(autofree(JunkCube.new()))
+	var line := tr("Stack another bale or sell at the scale.")
+	assert_eq(Objectives.texts(ob.current())[1], line)
+	assert_eq(ob.situation_hint(), line)
+	assert_eq(ob.waypoint_target(), w.depot.global_position)
+	lumi.carried.append(autofree(JunkCube.new()))
+	assert_ne(Objectives.texts(ob.current())[1], line)
+	assert_eq(ob.situation_hint(), tr("Sell bales at the scale for cubes."))
+	assert_eq(ob.waypoint_target(), w.depot.global_position)
+	GameState.stats.cubes_cashed = 5
+	lumi.carried.pop_back()
+	assert_eq(ob.situation_hint(), tr("Carry your bale to the scale by the bin."))
+	GameState.upgrades = original
+
+
 func test_first_bay_and_hire_follow_a_stack_to_the_scale_after_an_optional_purchase(job: String = use_parameters(["bench2", "robot", "robot2"])) -> void:
 	var w := _world()
 	var lumi := Lumi.new()

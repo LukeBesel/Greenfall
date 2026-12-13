@@ -755,6 +755,11 @@ static func sale_tools(task: Dictionary) -> Array[String]:
 ## The sale count remains the only requirement. Give credit for a Perfect
 ## as soon as it leaves the hatch, even before anyone carries it home.
 func _sale_lesson(def: Dictionary) -> Dictionary:
+	var pilot := _patch()
+	# Pickup changes the active control immediately, before the slower
+	# situation hint can catch up with the stack on the next tick.
+	if pilot and not pilot.carried.is_empty() and pilot.compartment.reserved_fill() <= 0.0001:
+		return _sell_card(def, pilot.carried.size())
 	var g := goals()
 	var offer := g.first_perfect_index() if g else -1
 	if offer < 0 or g.target_of(offer) != 1.0 or Pace.automatic_press():
@@ -765,7 +770,13 @@ func _sale_lesson(def: Dictionary) -> Dictionary:
 	if bonus <= 0 or left <= 0:
 		return def
 	var card := def.duplicate()
-	if g.value_of(offer) < g.target_of(offer):
+	var perfect := g.value_of(offer) >= g.target_of(offer)
+	# The fresh bale can lie on a buried Part. Follow the same interaction
+	# the pilot will use, until they move on or start another load.
+	if pilot and pilot.prompt == "pick_up" and pilot.carried.is_empty() and pilot.compartment.reserved_fill() <= 0.0001:
+		card["desc"] = tr("Perfect! {interact} to pick up. Finish selling for +%d cubes.") % bonus if perfect \
+			else tr("Pick up with {interact}. Carry the bale to the scale.")
+	elif not perfect:
 		card["desc"] = tr("Press {cube} on the check. One Perfect adds %d cubes after %d sales.") % [bonus, sales]
 	elif left == 1:
 		card["desc"] = tr("Perfect! {cube} to bale. Sell one more for +%d cubes.") % bonus
@@ -864,7 +875,7 @@ func _first_crew_card(def: Dictionary) -> Dictionary:
 func _sell_card(def: Dictionary, count: int) -> Dictionary:
 	var task := def.duplicate()
 	task["_bay_action"] = "sell"
-	task["desc"] = tr("Carry your bale to the scale by the bin.") if count == 1 else tr("Sell bales at the scale for cubes.")
+	task["desc"] = home_delivery(count)
 	return task
 
 
@@ -3377,6 +3388,20 @@ func _metal_near() -> bool:
 	return false
 
 
+## The first two trips after the optional upgrade can teach stacking
+## in the existing delivery line. The scale is still the destination.
+func home_delivery(count: int) -> String:
+	if count > 1:
+		return tr("Sell bales at the scale for cubes.")
+	var sold := int(GameState.stats.get("cubes_cashed", 0))
+	if sold >= 2 and sold < 5 and GameState.level_of("carry_stack") > 0:
+		var pilot := _patch()
+		var depot := world.get("depot") as Depot if world else null
+		if pilot and pilot.carry_cap() > count and not (depot and depot.pad_contains(pilot.global_position)):
+			return tr("Stack another bale or sell at the scale.")
+	return tr("Carry your bale to the scale by the bin.")
+
+
 func _carry_line(yard: FarYard, far: bool) -> String:
 	situation_to = "depot"
 	if Outposts.nearer_player_scale(world, yard):
@@ -3385,7 +3410,8 @@ func _carry_line(yard: FarYard, far: bool) -> String:
 		return tr("Carry your bale to this base's scale by its bin.")
 	if far:
 		return tr("Carry your bale home: the scale is under the tall smoke.")
-	return tr("Carry your bale to the scale by the bin.")
+	var pilot := _patch()
+	return home_delivery(pilot.carried.size() if pilot else 1)
 
 
 func situation_hint(dt: float = 0.0) -> String:

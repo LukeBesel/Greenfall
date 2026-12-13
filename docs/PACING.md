@@ -91,6 +91,35 @@ The second and third clears were still about 159 game seconds apart, including t
 
 ## A choice after two sales
 
+### Using both slots
+
+After two sales, Carry Stack I costs eight cubes and Bale Pressure I
+costs ten. In two keyboard walks without timed presses, the wallets
+were 11 and eight. Requesting Pressure in the eight-cube run failed
+the purchase check. The game offered Carry Stack and kept the third
+sale open. Prices were unchanged.
+
+On a fresh 4× keyboard walk, X and C with a 520 ms response left
+12.60 cubes after two sales. Carry Stack cost eight. After sale three
+Lumi had 94 whole cubes, including the 40-cube Perfect bonus. The
+Signal Tower cost 50. While saving for Juno, Lumi took eight bales
+to the scale in four trips. The counter went from three to eleven,
+two at a time. Juno flew at 5.9 game minutes. The first driver sold
+a load independently 8.4 game seconds after hiring. The Workshop
+was available at 17.3 game minutes, with all 94 answered presses
+graded Perfect and six other bales overfull. A controller run with
+a 320 ms response and Chest Size bought first also delivered four
+pairs and reached the first hire in 6.5 game minutes.
+
+The keyboard run demonstrates the extra capacity. It does not measure the time saved against a
+player walking the same route one bale at a time.
+
+Use `--walk-opening-pairs` alongside
+`--walk-opening-sale-tool=carry_stack` to check both receipts on each
+walk to the scale while saving for Juno.
+
+### Comparing purchases
+
 The first unload bought Chest Size. The workbench shows what happens to the current load, including scrap in flight. A full starter chest reads 12 / 12 before fitting the upgrade and 12 / 17 afterwards. Where fractional bonuses would change the displayed quantity of scrap, the bench compares the two capacities instead.
 
 A second sale can pay for a tool. The sale card briefly mentions the option. Expand Goals for the names or open the bench to see the first affordable tool. Carry Stack I lets Lumi hold two bales. Bale Pressure I adds 12% to newly pressed bales of the same scrap. It leaves existing bales alone. Either way the street stays marked and the third sale pays the earned Perfect bonus once.

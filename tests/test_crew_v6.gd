@@ -76,6 +76,32 @@ func test_a_new_robot_says_hello_then_starts_on_the_nearest_dirty_hex_by_itself(
 	assert_lt(_g.distance_m(int(u["job"]), 100), 40.0, "on a dirty hex right by the base")
 
 
+class NearbyPilot extends Patch:
+	func _ready() -> void:
+		pass
+
+
+func test_worker_status_waits_for_lumi_to_stop_scooping_beside_the_robot() -> void:
+	var orbit := OrbitCrews.new()
+	add_child_autofree(orbit)
+	orbit.crew = _world().crew
+	var worker := orbit.crew.spawn("scoopie", 0, 100)
+	orbit.crew.greet(worker)
+	var pilot := NearbyPilot.new()
+	pilot.process_mode = Node.PROCESS_MODE_DISABLED
+	add_child_autofree(pilot)
+	pilot.global_position = worker.bot.global_position
+	pilot._idle_time = 0.1
+	assert_eq(orbit.robot_prompt(pilot), "", "walking past")
+	pilot._idle_time = 0.4
+	pilot._scoop_busy = 0.2
+	assert_eq(orbit.robot_prompt(pilot), "", "finishing a scoop")
+	pilot._scoop_busy = 0.0
+	assert_string_contains(orbit.robot_prompt(pilot), worker.name)
+	pilot.global_position += Vector3.RIGHT * (OrbitCrews.LOOK_M + 1.0)
+	assert_eq(orbit.robot_prompt(pilot), "", "outside the worker's range")
+
+
 func test_robots_take_near_work_first_and_never_idle_while_work_is_in_reach() -> void:
 	var w: Dictionary = _world()
 	var crew: SphereCrew = w["crew"]

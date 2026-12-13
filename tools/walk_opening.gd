@@ -47,6 +47,8 @@ extends RefCounted
 ##   Signal Heights, Fairground or Stack Works, respectively.
 ## --walk-opening-sale-tool=carry_stack or compactor_pressure visits
 ##   the bench after two paid bales in an earned run.
+## --walk-opening-pairs: after buying carry_stack, press two bales
+##   per trip while saving up for Juno and verify both receipts.
 ## --walk-opening-direct: buy Chest Size immediately after the first unload.
 ##   Earn every purchase at the normal price. The default walk keeps testing
 ##   recovery after an early detour into Scoop Speed.
@@ -1543,6 +1545,26 @@ static func _dig_part(range_m: float = 60.0) -> bool:
 
 
 static func _make_and_sell_bale(reload_label: String = "", on_part: bool = false) -> void:
+	await _make_and_lift_bale(reload_label, on_part)
+	if _p.carried.is_empty():
+		return  # Pressed on the scale.
+	# Actually use Carry Stack I on the way to Juno. The third sale
+	# still belongs to the first delivery lesson.
+	var pair: bool = DevHooks.has("walk-opening-pairs") and _ob.current().get("id", "") == "glim"
+	if pair:
+		_check(_p.carry_cap() >= 2, "Carry Stack added a second slot")
+		if _p.carry_cap() >= 2:
+			await _make_and_lift_bale("", false)
+			_check(_p.carried.size() == 2, "Carry Stack holds two bales before the walk home")
+	var dp: Node3D = _w.get("depot") as Node3D
+	var sales := int(GameState.stats.get("cubes_cashed", 0)) + _p.carried.size()
+	await _walk_to(func() -> Vector3: return dp.global_position, func() -> bool: return dp.call("pad_contains", _p.global_position), "the scale")
+	await _wait(func() -> bool: return _p.carried.is_empty() and int(GameState.stats.get("cubes_cashed", 0)) >= sales, 6.0)
+	_check(_p.carried.is_empty() and int(GameState.stats.get("cubes_cashed", 0)) == sales,
+		"Carry Stack sold both bales once at the scale" if pair else "bale: stepping on the scale sells it")
+
+
+static func _make_and_lift_bale(reload_label: String, on_part: bool) -> void:
 	await _scoop_load(0.95, 60.0)
 	if not _answered:
 		await _wait(func() -> bool: return _p.compartment.pending <= 0.0, 3.0)  # the last pieces fly in
@@ -1595,6 +1617,9 @@ static func _make_and_sell_bale(reload_label: String = "", on_part: bool = false
 	var parts_b: float = GameState.get_currency("parts").to_float()
 	if on_part:
 		_check(dig_too, "bale on a buried part: Lumi stands on a part with the bale at his feet")
+		var tip := _card(true)
+		_check(tip.contains("[%s]" % Settings.glyph("interact")) and not tip.contains("[%s]" % Settings.glyph("cube")),
+			"first sale: the card teaches pickup after a press (%s)" % tip)
 	if dig_too:
 		_check(str(_p.prompt) == "pick_up", "bale on a buried part: the prompt is the bale's (%s)" % str(_p.prompt))
 	await _tap("interact")
@@ -1621,11 +1646,6 @@ static func _make_and_sell_bale(reload_label: String = "", on_part: bool = false
 	_guide_check("carrying a bale on %s" % str(_ob.current().get("id", "")))
 	if str(_ob.current().get("id", "")) == "power":
 		_check(str(_ob.step_target(_ob.current()).get("to", "")) == "depot" and _ob.waypoint_target() is Vector3, "bale: carrying it, the beam goes to the scale (%s)" % str(_ob.step_target(_ob.current()).get("to", "")))
-	var dp: Node3D = _w.get("depot") as Node3D
-	var cashed0: int = int(GameState.stats.get("cubes_cashed", 0))
-	await _walk_to(func() -> Vector3: return dp.global_position, func() -> bool: return dp.call("pad_contains", _p.global_position), "the scale")
-	await _wait(func() -> bool: return int(GameState.stats.get("cubes_cashed", 0)) > cashed0, 6.0)
-	_check(int(GameState.stats.get("cubes_cashed", 0)) > cashed0, "bale: stepping on the scale sells it")
 
 
 # --- Scooping ---------------------------------------------------------------------------------

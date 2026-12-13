@@ -108,6 +108,37 @@ func test_perfect_tip_tracks_actual_sales_and_retires_on_continue() -> void:
 	TranslationServer.set_locale(locale)
 
 
+func test_fresh_bale_teaches_pickup_instead_of_another_empty_press() -> void:
+	_at_third_sale(0)
+	GameState.stats.cubes_cashed = 0
+	_yard.patch = autofree(Patch.new())
+	var pilot := _yard.patch
+	pilot.prompt = "pick_up"
+	var pad := Settings.last_input_pad
+	var locale := TranslationServer.get_locale()
+	for lang: String in ["en", "de", "es", "fr", "ja", "pt_BR", "zh_CN"]:
+		TranslationServer.set_locale(lang)
+		for use_pad: bool in [false, true]:
+			Settings.last_input_pad = use_pad
+			for perfect: int in [0, 1]:
+				GameState.stats.perfect_cubes = perfect
+				var lesson := Objectives.texts(_card.current())[1]
+				assert_string_contains(lesson, "[%s]" % Settings.glyph("interact"))
+				assert_false(lesson.contains("[%s]" % Settings.glyph("cube")))
+				assert_eq(lesson.contains("40"), perfect == 1)
+	Settings.last_input_pad = pad
+	TranslationServer.set_locale(locale)
+	pilot.carried.append(autofree(JunkCube.new()))
+	assert_eq(_card.current().desc, tr("Carry your bale to the scale by the bin."), "pickup retires the press immediately")
+	pilot.carried.clear()
+	pilot.compartment.pending = 1.0
+	assert_string_contains(_card.current().desc, "{cube}")
+	pilot.compartment.pending = 0.0
+	pilot.prompt = "dig"
+	assert_string_contains(_card.current().desc, "{cube}")
+	assert_eq(GameState.get_currency("cubes").to_float(), 0.0)
+
+
 func test_two_sale_choices_stay_in_expanded_goals_and_follow_the_wallet() -> void:
 	_at_third_sale(1)
 	GameState.stats.cubes_cashed = 2

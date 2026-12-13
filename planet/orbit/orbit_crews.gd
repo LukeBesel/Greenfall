@@ -164,10 +164,12 @@ var _away_t: float = 0.0
 var _away_quiet: float = 0.0
 
 
-## The line of the robot Lumi stands by ("" if none is close).
-func robot_prompt(pos: Vector3) -> String:
-	if crew == null:
+## Pause beside a worker to read its status. Walking through a busy
+## yard or holding the scoop keeps the interaction slot free.
+func robot_prompt(pilot: Patch) -> String:
+	if crew == null or pilot._idle_time < 0.35 or pilot._scoop_busy > 0.0:
 		return ""
+	var pos := pilot.global_position
 	var best: Dictionary = {}
 	var bd: float = LOOK_M
 	for u: Dictionary in crew.robots():

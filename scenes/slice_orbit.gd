@@ -577,7 +577,7 @@ func interact_prompt(p: Patch) -> String:
 		return tr("E   Fix the workbench") if not Camp.bench_ok() else tr("E   Open the workbench")  # [v3clear]
 	var sp: String = sites.interact_prompt() if sites else ""  # [orbD] the hover-sled
 	if sp == "" and crews:  # [v6crew] standing by a robot: what it is doing, or why it can't work
-		sp = crews.robot_prompt(p.global_position)
+		sp = crews.robot_prompt(p)
 	return sp
 
 
