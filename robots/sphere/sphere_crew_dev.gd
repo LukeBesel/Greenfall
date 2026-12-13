@@ -43,6 +43,8 @@ static func install(src: Object, parent: Node, lumi: Node3D, cam: SphereCam, wri
 	var start: int = int((src.sites[0] as Dictionary)["cell"])
 	crew.hub_cell = start
 	crew.depot_cell = start
+	if src is OrbitPlanet and Bellford.active() and Bellford.inst.so.globe == src:
+		crew.set_banks(src.shore_v, Bellford.inst)
 	var dp: Node3D = parent.get("depot") as Node3D if "depot" in parent else null
 	if dp != null:  # haulers drive up to the Depot itself, not the hub's centre (the pod stands there)
 		var dd: Vector3 = crew.surface.up_at(dp.global_position)
@@ -259,7 +261,7 @@ static func crew_tour(w: Node, lumi: Node3D, cam: SphereCam, crew: SphereCrew) -
 		var sky: Variant = w.get("sky_director")
 		if sky is SkyDirector:
 			(sky as SkyDirector).time_of_day = float(a[1])
-			(sky as SkyDirector).spin = SkyDirector.spin_for_local_time(float(a[1]), lumi.global_position)
+			(sky as SkyDirector).spin = (sky as SkyDirector).phase_for(float(a[1]), lumi.global_position)
 			(sky as SkyDirector).frozen = true
 		await DevHooks.wait_wall_for(float(a[2]) if a.size() > 2 else 4.0)
 		DevHooks.save_viewport("%s_%d.png" % [prefix, k])

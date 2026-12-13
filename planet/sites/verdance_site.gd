@@ -56,6 +56,7 @@ var seed_value: int = 4471
 var level: int = 1
 var restoration: float = 0.0
 var layout: CityLayout
+var _roofs: ImageTexture
 var city: CityView
 var dressing: StreetDressing
 var kit_root: Node3D
@@ -64,6 +65,7 @@ var _foot: Array[Rect2] = []
 var _kit_state: String = ""
 var district_name: String = ""
 var _rubble: Node3D
+var _quay_salvage: Node3D
 var furniture: StreetFurniture  # [v3city] the start town's street life
 var town_r: float = TOWN_R  # [v3city] the town's reach on its pad (the pad's flat radius, less a margin)
 var kind: String = "start"   # [v3city] the town's character (KINDS)
@@ -76,6 +78,16 @@ var water: Callable
 
 func _wet(x: float, z: float) -> bool:
 	return water.is_valid() and bool(water.call(x, z))
+
+
+## Keep the approach open through the last blocks. Discard solid props at the
+## planning stage so their shapes, visuals and the junk exclusion list agree.
+func _lane_blocks(pos: Vector2, radius: float) -> bool:
+	var ground := globe_ctx.get("terrain") as SphereTerrain
+	if ground == null or ground.service_clear_m <= 0.0:
+		return false
+	var xf: Transform3D = globe_ctx["xf"]
+	return ground.on_service_road(xf * Vector3(pos.x, 0.0, pos.y), radius)
 
 
 ## [v3city] Share of sample points (every `step` m) of a rect that lie on water.
@@ -213,6 +225,8 @@ func set_level(l: int) -> void:
 		dressing.set_level(level, is_inside_tree())
 	if _rubble:
 		_rubble.visible = level <= 1
+	if _quay_salvage:
+		_quay_salvage.visible = level <= 1
 	if character and character.is_inside_tree():
 		character.set_level(level)  # [bases]
 	var ks: String = kit_state(level)
@@ -241,6 +255,7 @@ func set_restoration(r: float) -> void:
 
 func _make() -> void:
 	var start: bool = site_id == "start_yard"
+	_roofs = null
 	layout = CityLayout.new(seed_value, START_EXTENT)  # [v3city] every Verdance hub is a town now
 	kind = "start" if start else _pick_kind()
 	_town_layout()
@@ -254,6 +269,7 @@ func _make() -> void:
 	city.buildings = CITY_BUILDINGS  # [v1world] the flat district's brick and factory buildings (owner, Nov 8); was the kit's
 	city.flush_walks = true
 	city.water_fn = water  # [v3city]
+	city.road_clear = _lane_blocks
 	city.cell_fn = func(x: float, z: float) -> int: return _cell_at(Vector3(x, 0.0, z))  # [a2]
 	# [v3city] kit facades on the inner ring, proxies (with colliders) beyond; props everywhere
 	city.detail_ring = 1
@@ -273,6 +289,7 @@ func _make() -> void:
 		furniture = StreetFurniture.new()
 		furniture.name = "Furniture"
 		furniture.water_fn = water
+		furniture.road_clear = _lane_blocks
 		furniture.town_r = town_r
 		furniture.goal_r = maxf(GOAL_R, StartArea.radius_m() + 4.0) if start else 18.0  # [v8hex] no wrecks in the start area
 		furniture.state = kit_state(level)
@@ -328,6 +345,9 @@ func _make() -> void:
 		dressing.lm_kind_override = HubPlan.landmark_kind(_plan_planet(), 0)
 	add_child(dressing)
 	await dressing.build(layout, null, hub_index, district_name, "", level)
+	if start and _plan_planet() == "verdance" and level == 1:
+		_quay_salvage = preload("res://planet/sites/quay_salvage.gd").new()
+		add_child(_quay_salvage)
 	set_level(level)
 	BuildBudget.lap("site:set_level")
 	if DevHooks.has("town-map") and (start or DevHooks.has("town-map-hubs")):
@@ -388,6 +408,9 @@ func _town_layout() -> void:
 				if bd["style"] == "factory" and f > 8:
 					bd["style"] = "apartments"  # towers are offices and flats, not sheds
 			b["buildings"] = CityLayout.drop_overlaps(b["buildings"])  # [v8bld] after the numbers are drawn
+			b["buildings"] = (b["buildings"] as Array).filter(func(building: Dictionary) -> bool:
+				var rect: Rect2 = building["rect"]
+				return not _lane_blocks(rect.get_center(), rect.size.length() * 0.5))
 			if b["buildings"].is_empty():
 				b["type"] = CityLayout.Block.LANDFILL
 		layout.blocks[key] = b
@@ -605,40 +628,59 @@ func _ruin_layout(reshuffle: bool) -> void:
 		layout.blocks[key] = b
 
 
+func _street_material(paving: bool, surface: Node) -> ShaderMaterial:
+	var m := TownRoad.material(globe_ctx.get("cells"), SphereCells.TEX_W, paving, seed_value, surface)
+	if layout:
+		if _roofs == null:
+			_roofs = ImageTexture.create_from_image(TownRoad.roof_image(layout))
+		TownRoad.bind_roofs(m, _roofs)
+	return m
+
+
 func _sidewalk_material() -> Material:
 	# [a2] pavement slabs in the streets' surface language (was pale dry concrete)
-	return TownRoad.material(globe_ctx.get("cells") if not globe_ctx.is_empty() else null, SphereCells.TEX_W, true, seed_value)
+	return _street_material(true, city)
 
 
 ## Asphalt streets between the blocks: one merged mesh of road strips with worn, broken ends
 ## that fade into the ground at the site's edge (vertex alpha), plus patched cracks.
 func _roads() -> void:
 	var e: float = layout.extent + CityLayout.PITCH * 0.5
-	var n: int = int(ceil(layout.extent / CityLayout.PITCH))
+	var n: int = floori(layout.extent / CityLayout.PITCH)
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var half_w: float = CityLayout.ROAD_W * 0.5 + 0.2
-	var step: float = 3.0
-	var town: bool = true  # [v3city] both outer streets, fading out round the town's edge
 	_road_r = town_r + 4.0
+	# Lay the links between junctions once per direction. Only the north/south
+	# strip owns the intersection. Its three cuts exactly meet the three lanes
+	# of both other approaches, including their cell IDs and shore fade.
+	var links: Array[Vector2] = []
+	var crossings: Array[Vector2] = []
+	var start := -e
+	for k: int in range(-n - 1, n + 2):
+		var c := (k + 0.5) * CityLayout.PITCH
+		var end := c - half_w if c <= e else e
+		var count := ceili((end - start) / 3.0)
+		for i: int in count:
+			links.append(Vector2(lerpf(start, end, float(i) / count), lerpf(start, end, float(i + 1) / count)))
+		if c <= e:
+			for i: int in 3:
+				crossings.append(Vector2(c + lerpf(-half_w, half_w, float(i) / 3.0), c + lerpf(-half_w, half_w, float(i + 1) / 3.0)))
+			start = c + half_w
 	for axis: int in 2:
-		for k: int in range(-n - 1 if town else -n, n + 1):
+		var spans := links + crossings if axis == 0 else links
+		for k: int in range(-n - 1, n + 1):
 			var c: float = (k + 0.5) * CityLayout.PITCH
-			if absf(c) > e:
-				continue
-			var t: float = -e
-			while t < e - 0.01:
-				var t1: float = minf(t + step, e)
-				if not town or Vector2(c, t).length() < _road_r + 6.0 or Vector2(c, t1).length() < _road_r + 6.0:
-					_road_quad(st, axis, c, t, t1, half_w, e)
-				t = t1
+			for span: Vector2 in spans:
+				if Vector2(c, span.x).length() < _road_r + 6.0 or Vector2(c, span.y).length() < _road_r + 6.0:
+					_road_quad(st, axis, c, span.x, span.y, half_w, e)
 	st.generate_tangents()
 	var mi := MeshInstance3D.new()
 	mi.name = "Roads"
 	mi.mesh = st.commit()
 	# [a2] Dark damp asphalt that shows the clean-up (art/shaders/town_road.gdshader); the ends break up.
-	var cells: SphereCells = globe_ctx.get("cells") if not globe_ctx.is_empty() else null
-	var m: ShaderMaterial = TownRoad.material(cells, SphereCells.TEX_W, false, seed_value)
+	var m := _street_material(false, mi)
+	m.set_shader_parameter("street_grid", Vector2(CityLayout.PITCH, half_w))
 	mi.material_override = m
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mi.set_meta("no_collide", true)
@@ -651,11 +693,11 @@ var _road_r: float = INF
 func _road_quad(st: SurfaceTool, axis: int, c: float, t0: float, t1: float, hw: float, e: float) -> void:
 	var y: float = 0.03
 	var rr: float = _road_r
-	var fade := func(tt: float, s: float) -> float:
+	var fade := func(tt: float, p: Vector3) -> float:
 		var edge: float = e - absf(tt)
 		if rr < INF:  # [v3city] radial: the town's streets run out into the wasteland
-			edge = rr - Vector2(c + s, tt).length()
-		var wob: float = sin(tt * 0.7 + s * 1.3 + c) * 2.5
+			edge = rr - Vector2(p.x, p.z).length()
+		var wob: float = sin(p.x * 0.7 + p.z * 1.3) * 2.5
 		return clampf((edge - 4.0 + wob) / 10.0, 0.0, 1.0)
 	# [a2] three strips across, so the surface follows the hexes' state (TownRoad: UV2.x = owner cell)
 	for k: int in 3:
@@ -668,7 +710,7 @@ func _road_quad(st: SurfaceTool, axis: int, c: float, t0: float, t1: float, hw: 
 			for q: int in 2:
 				var s: float = lerpf(-hw, hw, float(k + q) / 3.0)
 				var pv: Vector3 = Vector3(c + s, y, tt) if axis == 0 else Vector3(tt, y, c + s)
-				var a: float = fade.call(tt, s)
+				var a: float = fade.call(tt, pv)
 				if a > 0.0 and _wet(pv.x, pv.z):
 					a = 0.0  # [v3city] the street runs out at the lake shore
 				shown += a
@@ -809,12 +851,14 @@ func _build_lots(sliced: bool = false) -> void:
 	lot_junk.clear()
 	add_child(_lot_root)
 	var st: String = _kit_state
-	var b := KitMesh.Builder.new(seed_value + 7, {"main": "cream", "accent": "teal"}, st)
+	var yard_builder := KitMesh.Builder.new(seed_value + 7, {"main": "cream", "accent": "teal"}, st)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_value + 409
 	for lot: Dictionary in _lots:
+		var b := yard_builder
 		var c: Vector2 = lot["c"]
 		var yard: bool = lot["kind"] == "yard"
+		lot.erase("paving")
 		var gp: Node3D
 		if yard and site_id == "start_yard":
 			gp = clean_pad(21.0)  # [v1yard]
@@ -825,6 +869,13 @@ func _build_lots(sliced: bool = false) -> void:
 		else:
 			gp = KitMesh.ground_patch(Vector2(21, 21) if yard else Vector2(18, 18), st, int(lot["seed"]))
 		gp.position = Vector3(c.x, 0.0, c.y)
+		if not yard and site_id == "start_yard" and st == "broken":
+			# One sample per 4.5 m, in the same local frame as the streets.
+			var owners := PackedInt32Array()
+			for z: int in 4:
+				for x: int in 4:
+					owners.append(_cell_at(Vector3(c.x + (x - 1.5) * 4.5, 0.0, c.y + (z - 1.5) * 4.5)))
+			lot["paving"] = TownRoad.wear_lot(gp, globe_ctx.get("cells"), owners, seed_value + int(lot["seed"]))
 		_lot_root.add_child(gp)
 		if sliced:
 			await BuildBudget.check("site:lot")
@@ -846,8 +897,31 @@ func _build_lots(sliced: bool = false) -> void:
 				for x: float in [-4.5, 4.5]:
 					KitProps.planter(b, t * KitMesh.xf(Vector3(x, 0, 10.2)), 2.4, st)
 			continue
+		# Lay the replacement behind the loader. No mesh generation, collision
+		# rebuild or changes to collectable salvage during the actual repair.
+		lot["key"] = Vector2i((c / CityLayout.PITCH).round())
+		lot["ground"] = gp
+		if st != "restored":
+			var fresh: Node3D
+			if sliced:
+				fresh = await KitMesh.ground_patch_async(Vector2(18, 18), "restored", int(lot["seed"]))
+			else:
+				fresh = KitMesh.ground_patch(Vector2(18, 18), "restored", int(lot["seed"]))
+			fresh.name = "RenewedLot"
+			fresh.position = gp.position
+			fresh.visible = false
+			fresh.get_node("Grit").visible = false
+			fresh.get_node("Tufts").visible = false
+			_lot_root.add_child(fresh)
+			lot["fresh"] = fresh
+		else:
+			lot.erase("fresh")
 		if site_id == "start_yard" and StartArea.inside_local(c.x, c.y, 9.0):  # [v8hex] no junk-looking props in the start area
 			continue
+		# Keep cosmetic debris with its own paving instead of baking all
+		# lots into the yard's mesh. One finished lot can now disappear alone.
+		b = KitMesh.Builder.new(seed_value + 7 + int(lot["seed"]), {"main": "cream", "accent": "teal"}, st)
+		t = Transform3D.IDENTITY
 		match st:
 			"broken":
 				if lot["kind"] == "landfill":
@@ -867,8 +941,31 @@ func _build_lots(sliced: bool = false) -> void:
 				for k: int in 4:
 					KitProps.planter(b, t * KitMesh.xf(Vector3(-6.0 + k * 4.0, 0, rng.randf_range(-3, 3)), Vector3(0, 90.0 * (k % 2), 0)), 2.6, st)
 				KitProps.lamp_post(b, t * KitMesh.xf(Vector3(6, 0, 6)), 4.5, st)
+		var props := KitMesh.instance(b)
+		props.name = "LotProps"
+		gp.add_child(props)
 	if sliced:
 		await BuildBudget.check("site:lot props")
-	var mi: MeshInstance3D = KitMesh.instance(b)
+	var mi: MeshInstance3D = KitMesh.instance(yard_builder)
 	mi.name = "LotProps"
 	_lot_root.add_child(mi)
+	var life := get_node_or_null("TownLife") as TownLife
+	if life:
+		life.bind_lots()
+		show_lot_repairs(life)
+
+
+## The same halfway point as the replacement window frames. Upgrading
+## the workbench can rebuild the yard, but it never resets a swept street.
+func show_lot_repairs(life: TownLife) -> void:
+	for lot: Dictionary in _lots:
+		if not lot.has("ground"):
+			continue
+		var fresh := life.repair_mix(lot["key"]) >= 0.5
+		var gp: Node3D = lot["ground"]
+		if lot.has("fresh"):
+			gp.visible = not fresh
+			lot["fresh"].visible = fresh
+		else:
+			gp.get_node("Grit").visible = not fresh
+			gp.get_node("Tufts").visible = not fresh

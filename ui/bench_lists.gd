@@ -8,7 +8,7 @@ extends RefCounted
 const LOCKED_SHOWN: int = 2
 
 # l10n:begin
-const UPGRADE_CATS: Array = [["lumi", "Lumi"], ["base", "Base"], ["machines", "Machines"], ["glim", "Glim"], ["rocket", "Rocket"]]
+const UPGRADE_CATS: Array = [["lumi", "Lumi"], ["base", "Base"], ["machines", "Machines"], ["glim", "Juno"], ["rocket", "Rocket"]]
 const BUILD_CATS: Array = [["story", "Story"], ["yard", "Yard"], ["machines", "Machines"]]  # [v1guide] the signal tower first: it's the first build the story asks for
 # l10n:end
 const BUILD_CAT_OF: Dictionary = {
@@ -38,26 +38,67 @@ static func _price_text(cost: Dictionary) -> String:
 
 # --- Upgrades -----------------------------------------------------------------------------
 
-static func _upgrade_item(id: String, cat: String) -> Dictionary:
+## The bin retires when the press is fitted. Several locks can also
+## bite the same large piece before the scoop moves on.
+static func upgrade_description(id: String, shown_value: float) -> String:
+	if id == "compartment_size" and not Pace.dump_allowed():
+		return _tr("Hold more scrap and stop less often to press bales.")
+	if id == Pace.UP_SCOOP_SIZE:
+		return _tr("Up to %d grabs per scoop, even on one big piece.") % roundi(shown_value)
+	return _tr(str(Economy.upgrade_defs[id].get("desc", "")))
+
+
+static func _upgrade_item(id: String, cat: String, pilot: Patch = null) -> Dictionary:
 	var d: Dictionary = Economy.upgrade_defs[id]
 	var lv: int = GameState.level_of(id)
 	var mx: int = Economy.upgrade_max(id)
 	var unit: String = _tr(str(d.get("unit", "")))
 	var cost: Dictionary = {"cubes": Economy.upgrade_cost(id).to_float()}
-	var locked: bool = not Economy.is_unlocked(id)
+	# The local yard can gate the next purchase. Fully fitted equipment
+	# still works on arrival, even at a level-one bench.
+	var fitted: bool = d.get("travels", false) and Economy.is_maxed(id)
+	var locked: bool = not fitted and not Economy.is_unlocked(id)
 	var now: float = Economy.stat_with_upgrade_level(id, lv)
 	var nxt: float = Economy.stat_with_upgrade_level(id, lv + 1)
 	var it: Dictionary = {"id": id, "cat": cat, "icon": str(d.get("icon", "cube")), "icon_set": "ui", "name": _tr(str(d.get("name", id))),
-		"desc": _tr(str(d.get("desc", ""))), "lv": lv, "max": mx, "price": cost, "_cost": cost.get("cubes", 0.0),
+		"desc": upgrade_description(id, now if fitted else nxt), "lv": lv, "max": mx, "price": cost, "_cost": cost.get("cubes", 0.0),
 		"state": "locked" if locked else ("done" if Economy.is_maxed(id) else _state(cost)),
 		"table": [[_tr("Level"), "%d / %d" % [lv, mx] if mx > 0 else str(lv)], [_tr("Now"), "%s%s" % [_num(now), unit]],
 			[_tr("Next"), "%s%s" % [_num(nxt), unit]], [_tr("Cost"), _price_text(cost)]],
 		"requires": Economy.lock_reason(id) if locked else "",
 		"action": _tr("Buy level %d") % (lv + 1),
 		"act": func() -> bool: return Economy.buy_upgrade(id, 1) > 0}
+	# Show the same load on both sides. The hotbar already counts
+	# scrap in flight, including overfill and fractional capacity bonuses.
+	if id == "compartment_size" and pilot:
+		var load_now := pilot.compartment.reserved_fill()
+		# Fractional limits may round a nearly full load differently at the
+		# next level. In that case keep the precise capacity comparison.
+		if Hotbar.chest_units(load_now, now) == Hotbar.chest_units(load_now, nxt):
+			it.table[1][1] = Hotbar.chest_text(load_now, now)
+			it.table[2][1] = Hotbar.chest_text(load_now, nxt)
 	if str(d.get("stat", "")) == "auto_compactor":
-		it["table"][1][1] = _tr("Off")
+		it["table"][1][1] = _tr("On") if lv > 0 else _tr("Off")
 		it["table"][2][1] = _tr("On")
+	if d.has("chart_levels"):
+		it["picture"] = ""  # Show the equipment's own icon.
+		if locked and lv > 0:
+			it["name"] = _tr("%s Lv %d") % [it["name"], lv]
+	if fitted:
+		it["table"] = it["table"].slice(0, 2)
+		it["action"] = ""
+		it["price"] = {}
+		if id == "auto_compactor":
+			var automatic := Pace.automatic_press()
+			it["table"][1][1] = _tr("On") if automatic else _tr("Off")
+			it["state"] = "ready"
+			it["tag"] = it["table"][1][1]
+			it["action"] = _tr("Press by hand") if automatic else _tr("Turn Auto Bale on")
+			it["desc"] = _tr("Press by hand for Perfect bonuses. Switch back here for automatic bales.")
+			it["setting"] = true
+			it["purchase_sound"] = false
+			# The row may be redrawn while an input is still buffered.
+			it["act"] = Pace.set_automatic_press.bind(not automatic)
 	return it
 
 
@@ -68,7 +109,7 @@ static func _trim(rows: Array) -> Array:
 	var out: Array = []
 	var locked: int = 0
 	for r: Dictionary in rows:
-		if str(r["state"]) == "locked":
+		if str(r["state"]) == "locked" and int(r.get("lv", 0)) == 0:
 			locked += 1
 			if locked > LOCKED_SHOWN:
 				continue
@@ -92,20 +133,45 @@ static func upgrades(world: Node) -> Array:
 	var out: Array = []
 	var lumi: Array = []
 	var machines: Array = []
+	var pilot := world.get("patch") as Patch if world else null
 	for id: String in bench_order():  # [v1guide] fixed order
 		var tab: String = str(Economy.upgrade_defs[id].get("tab", "patch"))
 		if tab == "patch":
-			lumi.append(_upgrade_item(id, "lumi"))
+			if Economy.upgrade_defs[id].has("chart_levels") and Economy.available_levels(id) == 0:
+				continue
+			lumi.append(_upgrade_item(id, "lumi", pilot))
 		elif tab == "hub":
 			var rs: String = str(Economy.upgrade_defs[id].get("requires_station", ""))
 			if rs == "" or Stations.built_in_state(rs):
 				machines.append(_upgrade_item(id, "machines"))
+	_first_hire_budget(world, lumi)
 	out.append_array(_trim(lumi))
 	out.append_array(_base(world))
 	out.append_array(_trim(machines))
 	out.append_array(_glim())
 	out.append_array(_rocket(world))
 	return out
+
+
+## The Bay supplies the first hire's money, but it can be spent freely.
+## Show the trade-off only when this purchase would put the job out of reach.
+static func _first_hire_budget(world: Node, rows: Array) -> void:
+	if not world or GameState.stats.get("robots_built", 0) > 0:
+		return
+	var ob := world.get("objectives") as Objectives
+	var job := ob.current() if ob else {}
+	if job.get("id") not in ["bench2", "robot"]:
+		return
+	var bill := ob.step_price(job)
+	if bill.is_empty() or not GameState.can_afford_all(bill):
+		return
+	for item: Dictionary in rows:
+		if item.state != "ready":
+			continue
+		var short := Currencies.missing("cubes", float(bill.cubes) + float(item.price.get("cubes", 0)))
+		if short > 0.0:
+			var note := _tr("After buying, you’ll need %s more for the Bot Bay.") if job.id == "bench2" else _tr("After buying, you’ll need %s more for Scoopie.")
+			item["desc"] += "\n" + note % Currencies.local_amount(short)
 
 
 static func _base(world: Node) -> Array:
@@ -179,7 +245,7 @@ static func _glim() -> Array:
 			"lv": lv, "max": mx, "price": cost, "_cost": float(cost.get("cubes", 0.0)),
 			"state": "locked" if why != "" else _state(cost),
 			"table": [[_tr("Level"), "%d / %d" % [lv, mx]], [_tr("Cost"), _price_text(cost)]],
-			"requires": _tr(why) if why != "" else "", "action": _tr("Buy level %d") % (lv + 1),
+			"requires": GlimBench.reason_text(id) if why != "" else "", "action": _tr("Buy level %d") % (lv + 1),
 			"act": func() -> bool: return Glim.buy(id)})
 	return _trim(rows)
 
@@ -189,16 +255,17 @@ static func _rocket(world: Node) -> Array:
 	if not UpgradesScreen.tab_visible("rockets", world):
 		return out
 	var nd: Dictionary = RocketTiers.next_def()
-	if not nd.is_empty():
+	var top: int = RocketsPanel.offer_limit()
+	if not nd.is_empty() and int(nd["tier"]) <= top:
 		var cost: Dictionary = nd.get("cost", {})
 		var why: String = RocketTiers.blocker()
 		out.append({"id": "rocket_tier", "cat": "rocket", "icon": "star", "name": _tr(str(nd.get("name", ""))), "desc": _tr(str(nd.get("desc", ""))),
-			"lv": RocketTiers.tier(), "max": RocketTiers.max_tier(), "price": cost,
+			"lv": RocketTiers.tier(), "max": top, "price": cost,
 			"state": "ready" if why == "" else ("short" if not GameState.can_afford_all(cost) else "locked"),
-			"table": [[_tr("Level"), "%d / %d" % [RocketTiers.tier(), RocketTiers.max_tier()]], [_tr("Cost"), _price_text(cost)]],
+			"table": [[_tr("Level"), "%d / %d" % [RocketTiers.tier(), top]], [_tr("Cost"), _price_text(cost)]],
 			"requires": why if why != "" and GameState.can_afford_all(cost) else "", "action": _tr("Upgrade the rocket"),
 			"act": func() -> bool:
-				var ok: bool = RocketTiers.upgrade()
+				var ok: bool = RocketsPanel.buy_offer(int(nd["tier"]))
 				if ok and world and world.has_method("refresh_rocket"):
 					world.refresh_rocket()
 				return ok})
@@ -217,13 +284,15 @@ static func upgrades_counter() -> String:
 	# [ui7] Only what's open to you now (unlocked, machine standing): not every level in the game.
 	for id: String in bench_order():
 		var d: Dictionary = Economy.upgrade_defs[id]
-		if not (str(d.get("tab", "patch")) in ["patch", "hub"]) or not Economy.is_unlocked(id):
+		if not (str(d.get("tab", "patch")) in ["patch", "hub"]):
+			continue
+		if GameState.level_of(id) == 0 and not Economy.is_unlocked(id):
 			continue
 		var rs: String = str(d.get("requires_station", ""))
 		if rs != "" and not Stations.built_in_state(rs):
 			continue
 		have += GameState.level_of(id)
-		total += maxi(Economy.upgrade_max(id), GameState.level_of(id))
+		total += maxi(Economy.available_levels(id), GameState.level_of(id))
 	return _tr("BOUGHT  %d / %d") % [have, total]
 
 
@@ -235,10 +304,13 @@ static func builds(world: Node) -> Array:
 		var id: String = str(e["id"])
 		var reason: String = str(e.get("reason", ""))
 		var short: bool = reason != "" and HubBuilds.not_enough(reason)
+		var table := [[_tr("Cost"), _price_text(e.get("cost", {}))]]
+		if e.has("grants") and not e["grants"].is_empty():
+			table.append([_tr("Reward"), L10nFmt.rewards(e["grants"]), e["grants"]])
 		out.append({"id": id, "cat": str(BUILD_CAT_OF.get(id, "yard")), "icon": "hex", "icon_set": "ui",
 			"name": _tr(str(e.get("name", id))), "desc": _tr(str(e.get("desc", ""))), "price": e.get("cost", {}),
 			"state": "ready" if reason == "" else ("short" if short else "locked"),
-			"table": [[_tr("Cost"), _price_text(e.get("cost", {}))]],
+			"table": table,
 			"requires": "" if reason == "" or short else reason, "action": _tr("Build"),
 			"act": func() -> bool: return HubBuilds.build(world, id)})
 	# [v1guide] Per category, at most LOCKED_SHOWN "? ?" rows (five locked yard rows hid the tower).
@@ -288,15 +360,30 @@ static func research() -> Array:
 		match st:
 			"researched":
 				it["state"] = "done"
-			"active":
+			"active", "queued":
+				# The lab already took payment. Keep cancellation actionable
+				# without showing a purchase prompt or playing a purchase sound.
 				it["state"] = "ready"
-				it["tag"] = Research.time_text(Research.remaining())
-				it["table"] = [[_tr("Effect"), fx], [_tr("Left"), Research.time_text(Research.remaining())]]
-				it["action"] = _tr("Cancel (refund)")
-				it["price"] = {}
-				it["act"] = func() -> bool: return Research.cancel(id)
-			"queued":
-				it["state"] = "ready"
+				it["setting"] = true
+				it["_busy_tag"] = true
+				if st == "active":
+					it["tag"] = Research.time_text(Research.remaining())
+					it["table"] = [[_tr("Effect"), fx], [_tr("Left"), it["tag"]]]
+				else:
+					it["tag"] = _tr("Queued #%d") % (Research.queue_position(id) + 1)
+				var plan := Research.cancellation_plan(id)
+				var names: Array[String] = []
+				for project: String in plan.ids:
+					names.append(_tr(str(Research.def(project).get("name", project))))
+				var refund := {Research.CURRENCY: plan.refund}
+				var amount := Currencies.cost_text(refund, 1.0, true)
+				# Keep the refund and its scope ahead of the effect and duration
+				# on short screens. The project name is already in the header.
+				it["desc"] = ""
+				if names.size() > 1:
+					it.table.push_front([_tr("Cancel"), ", ".join(names)])
+				it.table.push_front([_tr("Refund"), amount, refund])
+				it["refund_tip"] = TipPanel.text(it.tag, ", ".join(names), _tr("Refund") + "  " + amount)
 				it["action"] = _tr("Cancel (refund)")
 				it["price"] = {}
 				it["act"] = func() -> bool: return Research.cancel(id)
@@ -304,18 +391,22 @@ static func research() -> Array:
 				it["state"] = "locked"
 				var names: Array[String] = []
 				for r: String in Research.requires(id):
-					if not Research.has(r):
+					if not Research.has(r) and not Research.is_active(r) and not Research.is_queued(r):
 						names.append(_tr(str(Research.def(r).get("name", r))))
 				it["requires"] = ", ".join(names) if not names.is_empty() else Research.reason(id)
+				# A project and a planet tool can both be missing. Keep both
+				# requirements once the player has visited the source world.
+				var tech := str(d.get("requires_tech", ""))
+				if not names.is_empty() and tech != "" and not Homeward.has_tech(tech):
+					var source := Homeward.planet_index(str(Homeward.tech_def(tech).get("planet", "")))
+					if source > 0 and Homeward.world_of(source) >= 0:
+						it["requires"] += "  ·  " + Research.reason(id)
 			_:
 				var why: String = Research.reason(id)
 				it["state"] = "ready" if Research.can_start(id) else ("short" if not GameState.can_afford("cubes", Research.cost(id)) else "locked")
 				it["requires"] = "" if it["state"] == "ready" or it["state"] == "short" else why
 				it["action"] = _tr("Research") if Research.active().is_empty() else _tr("Queue")
 				it["act"] = func() -> bool: return Research.start(id)
-		if st in ["active", "queued"]:
-			it["state"] = "ready"
-			it["_busy_tag"] = true
 		out.append(it)
 	# Per branch: what's on now and next, the done ones, and at most two locked rows.
 	var trimmed: Array = []
@@ -332,7 +423,8 @@ static func research() -> Array:
 
 static func research_counter() -> String:
 	var a: Dictionary = Research.active()
-	var line: String = _tr("RESEARCHED  %d / %d") % [Research.done_list().size() if not OnePlanet.on() else Research.shown_done(), Research.shown_ids().size()]
+	var projects := Research.shown_counts()
+	var line: String = _tr("PROJECTS KNOWN  %d / %d") % [projects.x, projects.y]
 	if not a.is_empty():
 		line = _tr("%s  ·  %s left") % [_tr(str(Research.def(Research.active_id()).get("name", ""))), Research.time_text(Research.remaining())] + "     " + line
 	return line

@@ -240,7 +240,7 @@ static func _yard(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 	br.y = s.ground_y(br.x, br.z)
 	TideProps.pipe(g, br, Basis(), Vector3(0, 0, 0), Vector3(0, 0.7, 0), 0.38, M("dark"), 12)
 	TideProps.pipe(g, br, Basis(), Vector3(0, 0.7, 0), Vector3(0, 0.78, 0), 0.3, M("lamp_warm"), 12)
-	_light(s, g, br + Vector3(0, 1.2, 0), 6.0, 1.6)
+	_light(g, br + Vector3(0, 1.2, 0), 6.0, 1.6)
 	var chairs: Array[Transform3D] = []
 	for k: int in 3:
 		var ang: float = TAU * k / 3.0 + 0.4
@@ -260,8 +260,8 @@ static func _yard(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 
 
 ## A warm point light (site-local p) for the restored group (TideProps.flush makes it).
-static func _light(s: RimeHubSite, g: KitMesh.Builder, p: Vector3, rng: float, energy: float) -> void:
-	g.lights.push_front({"pos": s.to_global(p) if s.is_inside_tree() else p, "color": KitMat.GLOW["warm"], "range": rng, "energy": energy})
+static func _light(g: KitMesh.Builder, p: Vector3, rng: float, energy: float) -> void:
+	g.lights.push_front({"pos": p, "color": KitMat.GLOW["warm"], "range": rng, "energy": energy})
 
 
 ## A lantern string from p0 to p1 (sagging): a thin dark wire always, warm bulbs when restored.
@@ -684,7 +684,7 @@ static func _lake(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 	TideProps.box(a, tw, Basis(), Vector3(0, th + 0.9, 0), Vector3(1.15, 1.0, 1.15), M("glass"), Vector3(0, 45, 0), 0.02)
 	TideProps.box(g, tw, Basis(), Vector3(0, th + 0.9, 0), Vector3(1.0, 0.9, 1.0), M("lamp_warm"), Vector3(0, 45, 0), 0.02)
 	TideProps.pipe(a, tw, Basis(), Vector3(0, th + 1.6, 0), Vector3(0, th + 2.1, 0), 0.75, M(P(s, "red", "teal")), 4)
-	_light(s, g, tw + Vector3(0, th + 0.9, 0), 14.0, 2.0)
+	_light(g, tw + Vector3(0, th + 0.9, 0), 14.0, 2.0)
 	TideProps.ladder(a, tw, Basis(), Vector3(0, 0, 1.4), Vector3(0, th, 1.0), 0.5, Vector3(0, 0, 1), M("timber2"))
 	TideProps.solid_cyl(s._groups["always"], tw, Basis(), Vector3.ZERO, Vector3(0, th + 2.0, 0), 1.5)
 	foot(s, tw, 2.2)
@@ -835,7 +835,7 @@ static func _borehole(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g:
 	# Glow up the shaft (restored), mist out of it (always: emits when restored, so the cold
 	# mist is a frost cap instead when ruined).
 	TideProps.pipe(g, o, bs, Vector3(0, -11.0, 0), Vector3(0, -10.8, 0), rr - 0.5, M("lamp_warm"), 28)
-	_light(s, g, o + Vector3(0, 1.5, 0), 12.0, 2.2)
+	_light(g, o + Vector3(0, 1.5, 0), 12.0, 2.2)
 	s._steam_at(o + Vector3(0, 0.5, 0), rr * 0.6)
 	s._ice_add("ruin", s._blob_slab(1, 0.1, 1.0), Transform3D(Basis.from_scale(Vector3(rr * 0.9, 0.3, rr * 0.9)), o + Vector3(0, -1.2, 0)), s._ice_mat("frost"))
 	for k: int in 5:
@@ -896,7 +896,7 @@ static func _glasshouse(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, 
 	TideProps.box(a, gh, bs, Vector3(ln * 0.5 + 0.1, 0.5 + w * 0.5, 0), Vector3(0.3, w + 0.6, w * 1.6), M(P(s, "#8a3b2e", "#5d6b78")), Vector3.ZERO, 0.05)
 	TideProps.box(a, gh, bs, Vector3(ln * 0.5 + 0.28, 1.6, 0), Vector3(0.1, 2.1, 1.1), M("navy"))
 	TideProps.lamp(a, g, gh, bs, Vector3(ln * 0.5 + 0.3, 2.9, 0), Vector3(1, 0, 0), M("steel"), M("lamp_warm"))
-	_light(s, g, gh + Vector3(0, 2.0, 0), 10.0, 1.6)
+	_light(g, gh + Vector3(0, 2.0, 0), 10.0, 1.6)
 	TideProps.solid_box(s._groups["always"], gh, bs, Vector3(0, w * 0.5 + 0.5, 0), Vector3(ln + 0.6, w + 1.0, w * 2.0))
 	foot(s, gh, ln * 0.55)
 	# Spring wellhead and its lagged heat main to the domes, on trestles.

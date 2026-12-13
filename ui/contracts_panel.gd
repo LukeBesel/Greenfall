@@ -9,6 +9,7 @@ var world: Node
 var _live_card: PanelContainer
 var _live: Label
 var _rows: VBoxContainer
+var _sort_hint: Label
 var _next: Label
 var _done: Label
 var _sig: String = ""
@@ -36,6 +37,8 @@ func _ready() -> void:
 	_rows = VBoxContainer.new()
 	_rows.add_theme_constant_override("separation", 10)
 	add_child(_rows)
+	_sort_hint = BenchKit.body("", BenchKit.HOLO, 19)
+	add_child(_sort_hint)
 	_next = BenchKit.body("", UITheme.CREAM)
 	add_child(_next)
 	refresh(true)
@@ -46,6 +49,15 @@ func _contracts() -> Contracts:
 
 
 func first_button() -> Button:
+	# A Parts claim can precede the cube order the drive card names.
+	# Only initial focus follows the live order. Keep the rows in place.
+	var ob := world.get("objectives") as Objectives if world else null
+	if ob:
+		var slot := int(ob.current().get("_launch_work", {}).get("claim_slot", -1))
+		if slot >= 0 and slot < _row_refs.size():
+			var claim: Button = _row_refs[slot].btn
+			if claim and not claim.disabled:
+				return claim
 	for r: Dictionary in _row_refs:
 		var b: Button = r.get("btn")
 		if b and not b.disabled:
@@ -71,6 +83,19 @@ func _signature() -> String:
 	return "|".join(bits)
 
 
+## One instruction. An actual request takes priority over a general lesson.
+func _press_hint() -> String:
+	if not Pace.baler_unlocked() or not BenchTiers.tab_open("contracts"):
+		return ""
+	if Glim.is_found() and Contracts.metal_request_active():
+		return tr("With an empty chest, tap {glim_scan}. Face a metal diamond up close and press {cube}.")
+	if Contracts.needs_bales("perfect_bales"):
+		return Contracts.press_tip("perfect_bales")
+	if Contracts.needs_bales("pure_bales") or int(GameState.stats.get("pure_cubes", 0)) == 0:
+		return Contracts.press_tip("pure_bales")
+	return ""
+
+
 func refresh(force: bool = false) -> void:
 	_done.text = tr_n("%d done", "%d done", Contracts.done_total()) % Contracts.done_total()
 	var ev: WorldEvents = world.get("events") as WorldEvents if world else null
@@ -78,6 +103,10 @@ func refresh(force: bool = false) -> void:
 	_live_card.visible = live
 	if live:
 		_live.text = tr("Live now:  %s  ·  %s  ·  %s left") % [tr(str(ev.active.get("name", ""))), str(ev.active.get("hint", "")), _clock(float(ev.active.get("left", 0.0)))]
+	var hint := _press_hint()
+	_sort_hint.visible = not hint.is_empty()
+	if _sort_hint.visible:
+		_sort_hint.text = Tutorial.glyphs(hint)
 	var nt: Dictionary = Contracts.next_track_step(Contracts.done_total())
 	if nt.is_empty():
 		_next.text = tr("Every reward unlocked. Each %d more requests pay a Vintage part's worth of parts.") % int(Contracts.cfg().get("repeat_every", 5))
@@ -98,10 +127,18 @@ static func _clock(s: float) -> String:
 
 
 func _rebuild() -> void:
+	# A claim or a newly finished request replaces every row. Keep navigation on
+	# the same slot, then the next ready one, without stealing focus from Close.
+	var focused: int = -1
+	for old: Dictionary in _row_refs:
+		if (old["btn"] as Button).has_focus():
+			focused = int(old["i"])
+			break
 	for c: Node in _rows.get_children():
 		_rows.remove_child(c)
 		c.queue_free()
 	_row_refs.clear()
+	var target: Control
 	var arr: Array = Contracts.slots()
 	for i: int in arr.size():
 		var s: Dictionary = arr[i]
@@ -133,17 +170,21 @@ func _rebuild() -> void:
 			pay.custom_minimum_size = Vector2(110, 0)
 			pay.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			var pid: String = "parts" if str(s.get("pay", "cubes")) == "parts" else "cubes"
-			var amt: float = float(s.get("parts", 0)) if pid == "parts" else WorldEvents.progress_cubes(float(s.get("income_s", 90.0)))
 			pay.add_child(UITheme.label("+", 20, UITheme.GREEN))
 			pay.add_child(CurrencyIcon.new(pid, 22.0))
-			var al: Label = UITheme.label(Settings.fmt(BigNum.from_float(ceilf(amt))), 20, UITheme.GREEN)
+			var al: Label = UITheme.label("", 20, UITheme.GREEN)
 			al.add_theme_constant_override("outline_size", 0)
 			pay.add_child(al)
+			refs["reward"] = al
 			row.add_child(pay)
 		var b := BenchKit.big_button(tr("Claim"))
 		b.custom_minimum_size = Vector2(150, 48)
 		b.size_flags_horizontal = Control.SIZE_SHRINK_END
 		b.disabled = not done
+		if not done:
+			b.focus_mode = Control.FOCUS_NONE
+		elif i >= focused and target == null:
+			target = b
 		b.visible = st != "wait"
 		b.pressed.connect(func() -> void:
 			var c: Contracts = _contracts()
@@ -154,6 +195,13 @@ func _rebuild() -> void:
 		row.add_child(b)
 		refs["btn"] = b
 		_row_refs.append(refs)
+	if focused >= 0:
+		if target == null:
+			target = first_button()
+		if target == null:
+			target = find_prev_valid_focus()
+		if target:
+			target.grab_focus()
 
 
 func _tick() -> void:
@@ -165,6 +213,12 @@ func _tick() -> void:
 			continue
 		var s: Dictionary = arr[i]
 		var cnt: Label = refs["count"]
+		if refs.has("reward"):
+			# Match Contracts.claim, including income changes while the board is open.
+			var amount: float = float(s.get("parts", 40))
+			if str(s.get("pay", "cubes")) != "parts":
+				amount = WorldEvents.progress_cubes(float(s.get("income_s", 60.0 + 20.0 * int(s.get("tier", 0)))))
+			(refs["reward"] as Label).text = Settings.fmt(BigNum.from_float(amount))
 		match str(s.get("state", "wait")):
 			"wait":
 				cnt.text = _clock(float(s.get("wait", 0.0)))

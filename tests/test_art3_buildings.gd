@@ -4,6 +4,57 @@ extends GutTest
 ## (metres above the foot, metres below the top: grime, ivy and rain runs hang on these).
 
 
+func test_each_masonry_finish_has_its_matching_relief_in_the_block_material() -> void:
+	var mat := BuildingDetail.material()
+	var maps := {"red_brick": "red_brick", "brick": "brick_wall_02", "concrete": "concrete_wall_008"}
+	for name: String in maps:
+		var source: String = maps[name]
+		assert_same(mat.get_shader_parameter("tex_" + name), AssetLib.tex(source, "diff"), source)
+		assert_same(mat.get_shader_parameter("nrm_" + name), AssetLib.tex(source, "nor_gl"), source)
+	var samplers := 0
+	for uniform: Dictionary in mat.shader.get_shader_uniform_list():
+		if uniform["type"] == TYPE_OBJECT:
+			samplers += 1
+	assert_between(samplers, 7, 8, "keep room for the renderer on 16-unit OpenGL hardware")
+
+
+func test_borrowed_window_light_does_not_refit_a_neighbours_facade() -> void:
+	var site := VerdanceSite.new()
+	var grid := SphereGrid.for_freq(8)
+	site.position = Vector3.UP * grid.radius_m
+	site.layout = CityLayout.new(4471, CityLayout.PITCH * 2.0)
+	var street := Vector2i.RIGHT
+	var shore := street * 2
+	for key: Vector2i in site.layout.blocks.keys():
+		if key != street and key != shore:
+			site.layout.blocks.erase(key)
+	add_child_autofree(site)
+	var cells := SphereCells.new(grid.cell_count())
+	var life := TownLife.attach(site, grid, cells, 0)
+	life._process(0.1)
+	# A block over water borrows the lit windows of the street next door.
+	life._cells_of[shore] = PackedInt32Array()
+	for i: int in life._cells_of[street]:
+		cells.set_junk(i, 0.0)
+	life._process(maxf(TownLife.EASE_S, TownLife.REPAIR_S))
+	var origin := Vector2i.ONE * TownLife.HALF
+	var here := life._img.get_pixelv(origin + street)
+	var there := life._img.get_pixelv(origin + shore)
+	assert_gt(here.r, 0.0)
+	assert_eq(here.g, 1.0)
+	assert_eq(here.a, 1.0, "sashes can be restored before planting")
+	assert_eq(there, Color(here, 0.0), "same lamps, clean share and stage, separate repair")
+	assert_same(BuildingDetail.material().get_shader_parameter("life_tex"), life._tex)
+	assert_eq(BuildingDetail.material().get_shader_parameter("life_on"), 1.0)
+	assert_eq(TownOutskirts.material().get_shader_parameter("life_on"), 0.0)
+	var ivy := BuildingDetail.ivy_material()
+	assert_same(ivy.get_shader_parameter("life_tex"), life._tex, "both ivy layers read the same repair")
+	assert_eq(ivy.get_shader_parameter("life_on"), 1.0)
+	life.free()
+	assert_eq(ivy.get_shader_parameter("life_on"), 0.0)
+	assert_null(ivy.get_shader_parameter("life_tex"))
+
+
 func test_mat_packs_the_wall_material_above_the_flags() -> void:
 	var g := BuildingDetail.Geo.new()
 	g.mat(BuildingDetail.K_FACADE, Color.WHITE, BuildingDetail.T_CONCRETE, BuildingDetail.F_RIBBON | BuildingDetail.F_RUIN)

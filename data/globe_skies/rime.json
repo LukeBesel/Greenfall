@@ -40,10 +40,12 @@
     "saturation": 0.95
   },
   "weather": {
+    "precipitation": "snow",
+    "start_clouds": 0.05,
     "cloud_min": 0.0,
-    "cloud_max": 0.12,
+    "cloud_max": 0.18,
     "cloud_min_clean": 0.0,
-    "cloud_max_clean": 0.05
+    "cloud_max_clean": 0.14
   },
   "preview_ground": ["snow_02", [0.92, 0.95, 1.0]]
 }

@@ -59,7 +59,48 @@ func _make_resources() -> void:
 	solid.roughness = 0.85
 	_mats = {"light": light, "solid": solid}
 	_meshes = {"orb": ProcMesh.sphere(0.5, 12, 6), "post": ProcMesh.cyl(0.5, 0.5, 1.0, 8),
-		"planter": FutureLayer.hex_ring_mesh(0.5, 0.38, 0.2)}
+		"planter": _planter_mesh()}
+
+
+## A weathered, tapered pot and a rosette in the same draw as the old rim.
+## The soil is the existing post instance, 0.2 m high. The pot scales by 1.3.
+static func _planter_mesh() -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_smooth_group(-1)
+	# A buried foot, blue-green glaze, exposed clay lip and dark inner wall.
+	var rings := [Vector2(0.408, -0.12), Vector2(0.443, 0.126), Vector2(0.499, 0.15),
+		Vector2(0.488, 0.201), Vector2(0.352, 0.194), Vector2(0.322, 0.122)]
+	var colours := [Color("203133"), Color("396761"), Color("73452b"),
+		Color("ba7747"), Color("925733"), Color("332014")]
+	for i: int in 6:
+		var u := FutureLayer.corner(Vector3.ZERO, 1.0, i)
+		var v := FutureLayer.corner(Vector3.ZERO, 1.0, i + 1)
+		var shade := 0.87 + 0.13 * FutureLayer._h(i, 37)
+		for j: int in rings.size() - 1:
+			for k: int in [0, 1, 2, 2, 1, 3]:
+				var row := j + (k >> 1)
+				var r: Vector2 = rings[row]
+				st.set_color((colours[row] as Color).darkened(1.0 - shade))
+				st.add_vertex((u if k % 2 == 0 else v) * r.x + Vector3.UP * r.y)
+	# Fold the leaves along their midrib. The inner whorl is shorter and upright.
+	var root := Vector3.UP * 0.142
+	for i: int in 9:
+		var a := i * 2.4
+		var out := Vector3(cos(a), 0, sin(a))
+		var mature := i < 6
+		var reach := (0.375 if mature else 0.19) * lerpf(0.8, 1.05, FutureLayer._h(i, 38))
+		var lift := 0.215 - reach * 0.36 + 0.066 * FutureLayer._h(i, 39)
+		var mid := root + out * reach * 0.54 + Vector3.UP * lift * 0.81
+		var wing := out.cross(Vector3.UP) * (0.079 if mature else 0.058)
+		var points := [root, mid - wing, mid + Vector3.UP * 0.048, mid + wing, root + out * reach + Vector3.UP * lift]
+		var tones := [Color("29432a"), Color("528438"), Color("96b854"), Color("749839"), Color("acbb58")]
+		for k: int in [0, 1, 2, 0, 2, 3, 1, 4, 2, 2, 4, 3]:
+			st.set_color(tones[k])
+			st.add_vertex(points[k])
+	st.generate_normals()
+	st.index()
+	return st.commit()
 
 
 func _mat_for(ch: String) -> Material:

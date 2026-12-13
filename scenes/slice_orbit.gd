@@ -11,7 +11,7 @@ extends Node
 ## Depot on the start pad, Lumi Level, the pause menu, hex levels (sparse), the Hub (logic; the
 ## site prefab shows its stage), the workbench + Upgrades, Research/Achievements/Codex, music,
 ## WREN + subtitles, Goals, Tutorial, Requests, Interactables, WorldEvents, the Signal Tower,
-## Extras (CD player, nursery, album, Seed of the Week), the Telescope, Camp (broken
+## Extras (CD player, nursery, album), the Telescope, Camp (broken
 ## bench, trash bin, yard builds), Glim, the crashed pod, CoreCharge, Objectives (+ the cell
 ## outline), the garden (sparse, per cell). Yard systems stand on orbD's hub-0 anchors (yard_slot).
 ## GameState.world is the start site's own dict (GameState.use_orbit_world).
@@ -27,6 +27,8 @@ extends Node
 ## (--orbit=globe, --orbit=v1) are gone.
 
 const SCHEMA: int = OrbitSave.SCHEMA  # GameState.orbit layout: core/save_orbit.gd
+const CoastMileposts := preload("res://planet/sites/coast_mileposts.gd")
+const GlimHatFinds := preload("res://systems/glim/glim_hat_finds.gd")
 const HEX_MILESTONES: Array[int] = [1, 5, 10, 25, 50, 100, 150, 200, 264]  # slice.gd's, by cell id here
 
 var w: Node3D  # the slice (scenes/slice.gd)
@@ -77,6 +79,9 @@ func build(p_world: Node3D) -> void:
 	w.add_child(globe)
 	# An old flat save without a globe yet: its survey and bases move onto this globe (OrbitMigrate).
 	var migrate: bool = loaded and od.is_empty() and OrbitMigrate.can_migrate(int(spec["frequency"]))
+	# Older globes may have only wake totals and no individual workshop receipts.
+	if pid == "verdance" and od.is_empty() and not migrate:
+		GameState.flags["verdance_repair_route"] = true
 	var report: Dictionary = {}
 	var hook := Callable()
 	if migrate:
@@ -142,7 +147,7 @@ func build(p_world: Node3D) -> void:
 	var wait_t: int = Time.get_ticks_msec()
 	while BuildBudget.active() and globe.site_manager and not globe.site_manager.probed.has(0) and Time.get_ticks_msec() - wait_t < 30000:
 		await BuildBudget.pause("site probe")
-	_build_patch()
+	_build_patch(not loaded)
 	BuildBudget.lap("orbit patch")
 	await BuildBudget.check("orbit patch")  # [v5load]
 	_build_depot(site)
@@ -162,15 +167,16 @@ func build(p_world: Node3D) -> void:
 	if DevHooks.has("orbit-bots"):  # [orbC] stand-in bots only on request (the crew replaces them)
 		crews.spawn_demo_bots(globe.start_cell(), int(DevHooks.get_f("orbit-bots", 4.0)), w)
 	await BuildBudget.check("orbit crew")  # [orbE]
-	BuildBudget.span(0.65, 0.8)
+	BuildBudget.span(0.65, 0.7)
 	var garden := Garden.new()  # sparse: a cell's slots come when Lumi plants or waters near it
 	garden.name = "Garden"
 	garden.world = w
 	garden.sparse = true
 	w.add_child(garden)
 	w.set("garden", garden)
-	garden.setup()
+	await garden.setup(BuildBudget.active())
 	BuildBudget.lap("orbit garden")
+	BuildBudget.span(0.7, 0.8)
 	if not AutoGrow.on():  # [v13goals] nothing to plant or water: no soil mounds, drops or rings
 		GardenMarks.attach(w)  # [v4grow] #51: soil mounds, sprouts, thirsty drops, cell rings, the can's ring
 	var hl := HexLevels.new()  # sparse: only cleaned cells are tracked; levels also go to SphereCells
@@ -297,18 +303,24 @@ func build(p_world: Node3D) -> void:
 	LightTour.attach(self)  # [light] --light-tour (tools/light_tour.gd)
 	if DevHooks.has("feel"):  # [v6feel] scripted feel checks (tools/feel_probe.gd)
 		FeelProbe.attach(self)
+	if DevHooks.has("walk-homecoming"):
+		(load("res://tools/walk_homecoming.gd") as GDScript).call("run_dev", self)
 
 
-func _build_patch() -> void:
+func _build_patch(fresh: bool) -> void:
 	var g: OrbitPlanet = globe
 	var hub_cell: int = g.start_cell()
-	# Facing north from the pad's middle: the crashed pod (anchor "pod", 9.8 m south) stays behind
-	# the follow camera (~6 m back) instead of filling the view or swallowing the camera.
+	# Start near the centre, clear of the crashed pod.
 	var spawn_dir: Vector3 = g.terrain.local_to_dir(hub_cell, 0.0, 0.5)
 	if DevHooks.has("orbit-spawn"):  # [v1world] dev: --orbit-spawn=x,z[,yaw_deg] metres from the start cell (renders of the junk field)
 		var sp: PackedStringArray = DevHooks.get_s("orbit-spawn", "0,0").split(",")
 		spawn_dir = g.terrain.local_to_dir(hub_cell, float(sp[0]), float(sp[1]) if sp.size() > 1 else 0.0)
 	var north: Vector3 = -SphereGrid.frame(spawn_dir).z
+	# Face the first repair, keeping the bin in the same shot. Saved headings and
+	# explicit test routes retain their own reference frames.
+	if fresh and not DevHooks.has("orbit-spawn") and not DevHooks.has("orbit-walk"):
+		var yaw: float = float(PlanetCfg.value(PlanetCfg.current, "arrival_yaw_deg", 0.0))
+		north = north.rotated(spawn_dir.normalized(), deg_to_rad(yaw))
 	if DevHooks.has("orbit-spawn") and DevHooks.get_s("orbit-spawn", "").split(",").size() > 2:  # [v1world]
 		var up_s: Vector3 = spawn_dir.normalized()
 		north = north.rotated(up_s, deg_to_rad(float(DevHooks.get_s("orbit-spawn", "").split(",")[2])))
@@ -347,9 +359,22 @@ func _build_patch() -> void:
 	patch.place_on_sphere(g.terrain.ground(spawn_dir), north)
 	patch.detector.field = g.field
 	w.set("patch", patch)
+	if g.terrain.service_clear_m > 0.0:
+		var shore := g._shore_site(g.hubs.size())
+		if shore > 0:
+			var markers := CoastMileposts.new()
+			markers.name = "CoastMileposts"
+			g.add_child(markers)
+			markers.setup(patch, g.terrain, g.grid.centers[hub_cell], g.grid.centers[g.hubs[shore]], shore,
+				func(up: Vector3) -> bool: return g.cells.state[g.grid.cell_at_exact(up)] == OrbitPlanet.WATER)
 	cam.target = patch
 	w.add_child(cam)
 	cam.reset_frame(north)
+	# Frame the landing from the playable camera. User zoom and explicit
+	# shot overrides still take precedence.
+	var framing := PlanetCfg.block(PlanetCfg.current, "play_camera")
+	cam.distance = float(framing.get("distance", cam.distance))
+	cam.pitch = float(framing.get("pitch", cam.pitch))
 	view_mode = DevHooks.get_s("orbit-view", "follow")
 	match view_mode:
 		"ground":
@@ -415,7 +440,7 @@ func piece_bitten(pid: int) -> void:
 ## part again and doesn't count twice), milestones, the first hex's fanfare, the event.
 ## quiet: [orbC] a robot cleaned it out of Lumi's sight: same bonus, stats and milestones, no
 ## chime or sparkles.
-func on_hex_clean(hid: int, quiet: bool = false) -> void:
+func on_hex_clean(hid: int, quiet: bool = false, report: Dictionary = {}) -> void:
 	var field: SphereField = globe.field
 	if field.hex_water[hid] == 0:
 		globe.cells.set_state(hid, 1)
@@ -425,20 +450,41 @@ func on_hex_clean(hid: int, quiet: bool = false) -> void:
 	GameState.orbit["hexes_paid"] = paid
 	var bonus: BigNum = Economy.hex_bonus(field.hex_total[hid] if first else 0.0)
 	GameState.add_currency("cubes", bonus)
+	# Freeze the displayed change before other rewards can alter the balance.
+	# Reports and listeners still receive the full fractional payment.
+	var gain := BigNum.from_float(Currencies.local_gain(bonus.to_float())) if not quiet else null
+	var parts := 0
 	if first:
 		GameState.inc_stat("hexes_cleaned")
-		HexSalvage.pay()  # [pacing] a little Parts from every new clean hex (Parts walls)
+		parts = HexSalvage.pay()  # [pacing] a little Parts from every new clean hex (Parts walls)
+	if not report.is_empty():
+		# Record the actual payment separately from sales. Never pay on return.
+		report["bonus"] = float(report.get("bonus", 0.0)) + bonus.to_float()
+		report["parts"] = int(report.get("parts", 0)) + parts
 	var center: Vector3 = field.hex_center(hid)
 	var u: Vector3 = center.normalized()
 	var patch: Patch = w.get("patch")
 	if not quiet:  # [orbC]
-		FeelFx.hex_done(center, field.hex_size * 1.1, bonus)  # [fx] one quiet event: a wipe, a chime, the pay (art/feel_fx.gd)
+		FeelFx.hex_done(center, field.hex_size * 1.1, gain)
 	EventBus.hex_cleaned.emit(hid, center, bonus)
+	if first:
+		if not report.is_empty():
+			var levels := w.get("hex_levels") as HexLevels
+			if levels and int(levels.levels.get(hid, -1)) == 0:
+				var pending: Dictionary = report.get("pending_clean", {})
+				pending[str(hid)] = true
+				report["pending_clean"] = pending
+		GlimHatFinds.on_clean(hid, center, quiet)
 	EventBus.field_progress_changed.emit(field.cleaned_count, field.junk_hex_count)
 	if patch and not quiet:  # [orbC]
 		patch.model.set_happy(1.0)
 	var n: int = cleaned_by_lumi()
 	if n == 1 and first and not quiet:  # [orbC]
+		# The camera can already be following the next pile when the pay
+		# rises over this cell. Mirror the actual deposit on its green tick.
+		var ob := w.get("objectives") as Objectives
+		if ob and ob.current().get("id") == "hex":
+			ob.first_clear_paid = gain
 		EventBus.hitstop_requested.emit(0.45, 0.25)
 		Audio.play_turn("fanfare", 1.0, -4.0)  # [sound] takes its turn with the stingers
 	if n in HEX_MILESTONES and not GameState.flags.get("hexm_%d" % n, false):
@@ -468,6 +514,8 @@ func cleaned_by_lumi() -> int:
 
 func _on_hex_level(hid: int, lvl: int) -> void:
 	if globe and hid >= 0 and hid < globe.cells.n:
+		if lvl > 0 and globe.cells.level[hid] == 0 and crews and w:
+			crews.record_clean_level(hid, w.get("hex_levels") as HexLevels)
 		globe.cells.set_level(hid, lvl)
 
 
@@ -508,7 +556,7 @@ func try_interact(p: Patch) -> void:
 
 func interact_prompt(p: Patch) -> String:
 	var ia: Interactables = w.get("interactables")
-	var ip: String = ia.prompt(p.global_position) if ia else ""
+	var ip: String = ia.prompt(p.global_position, p.prompt_bill) if ia else ""
 	if ip != "":
 		return ip
 	var fs: FirstSeed = w.get("first_seed")
@@ -534,6 +582,9 @@ func interact_prompt(p: Patch) -> String:
 
 
 func any_modal_open() -> bool:
+	var radio := w.get_node_or_null("TunesPicker") as TunesPicker
+	if radio and radio.is_open:
+		return true
 	for k: String in ["pause_menu", "upgrades", "codex", "doc_view"]:
 		var m: Node = w.get(k)
 		if m != null and bool(m.get("is_open")):
@@ -545,7 +596,7 @@ func any_modal_open() -> bool:
 
 
 ## A screen is up, counting the ones any_modal_open() leaves out for the story's sake (the map,
-## the system map, the rocket's list) and any screen that pauses the game (photo mode, the radio):
+## the system map, the rocket's list) and any screen that pauses the game (photo mode):
 ## no key opens a second screen over it. Also while the opening film plays.
 func any_screen_open() -> bool:
 	if any_modal_open() or w.get_tree().paused:
@@ -939,6 +990,8 @@ func _attach_camp() -> void:
 	var camp: Camp = Camp.attach(w)
 	await BuildBudget.idle()  # [v5load] its setup hands frames back behind the loader
 	w.set("camp", camp)
+	if cam and bench and bench.get_child_count() > 0:
+		cam.bench_board = bench.get_child(0).get_node_or_null("Upper") as Node3D
 	if camp == null:
 		_apply_bench(Camp.bench_ok(), false)
 	var locker: Node3D = w.get_node_or_null("LockerCabinet") as Node3D
@@ -1213,12 +1266,15 @@ func set_input(on: bool) -> void:
 	if patch and patch.input is PlayerInput:
 		(patch.input as PlayerInput).enabled = on and cam.view != "command"  # Command view: the move keys pan the view (SphereCommand)
 	cam.input_enabled = on
+	if not on and cam.view == "command":
+		var cmd := w.get_node_or_null("SphereCommand") as SphereCommand
+		if cmd:
+			cmd.cancel_stroke()
 
 
 func on_modal_closed() -> void:
 	set_input(true)
-	if not w.get("bot") and DisplayServer.get_name() != "headless":
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	crews.on_view(self)  # Return to the free pointer when the map was opened over Command.
 
 
 ## A screen that leaves the game running is up: the map (M), the system map, the rocket's list.
@@ -1236,6 +1292,12 @@ func unhandled_input(event: InputEvent) -> void:
 	var pm: PauseMenu = w.get("pause_menu")
 	if any_screen_open() or overlay_open():
 		return
+	# Keep pause and the flight's own skip available. Opening Command
+	# mid-hop took the chase camera and left movement off on landing.
+	if (sites and sites.hop and sites.hop.flying) or bool(w.get("launching")):
+		if event.is_action_pressed("open_command") or event.is_action_pressed("open_codex") or event.is_action_pressed("open_upgrades"):
+			w.get_viewport().set_input_as_handled()
+			return
 	if event.is_action_pressed("open_codex") and w.get("codex"):
 		open_codex()
 		w.get_viewport().set_input_as_handled()
@@ -1256,7 +1318,7 @@ func unhandled_input(event: InputEvent) -> void:
 		pm.open_menu()
 		set_input(false)
 		w.get_viewport().set_input_as_handled()
-	elif event is InputEventMouseButton and (event as InputEventMouseButton).pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and not w.get("bot"):
+	elif cam.view != "command" and event is InputEventMouseButton and (event as InputEventMouseButton).pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and not w.get("bot"):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
@@ -1272,12 +1334,18 @@ func persist_save() -> void:
 	var root: Node = w.get("_cubes_root")
 	for n: Node in root.get_children():
 		var c: JunkCube = n as JunkCube
-		if c and not c.carried and not c.claimed:
-			var cd: Dictionary = c.to_dict()
-			cd.erase("pos")
-			cd["at"] = g.to_dirh(c.global_position)
-			cd["basis"] = _basis_arr(c.global_basis)
-			cubes.append(cd)
+		if c == null or c.claimed:
+			continue
+		# A hand placement has already left the stack. Other carried bales
+		# still belong to their machine, belt, robot or player.
+		if c.carried and not c.has_meta(Patch.DROP_POSE):
+			continue
+		var xf: Transform3D = c.get_meta(Patch.DROP_POSE) if c.carried else c.global_transform
+		var cd: Dictionary = c.to_dict()
+		cd.erase("pos")
+		cd["at"] = g.to_dirh(xf.origin)
+		cd["basis"] = _basis_arr(xf.basis)
+		cubes.append(cd)
 	var gdn: Garden = w.get("garden")
 	if gdn:
 		GameState.world["garden"] = gdn.persist()  # the hub's dict (GameState.world on the globe)
@@ -1375,6 +1443,9 @@ func restore_world() -> void:
 	crews.restore_crew(self, od)  # [orbC] the crew as saved: no time is made up for a closed game (item 110)
 	# Landing from another planet: this planet's crews are paid for the play time spent elsewhere.
 	var remote: Dictionary = RemoteProgress.arrive(crews)
+	var objectives := w.get("objectives") as Objectives
+	if objectives:
+		objectives.restore_away_hexes(g.site_manager)
 	if float(remote.get("cubes", 0.0)) + float(remote.get("waiting_value", 0.0)) >= 1.0:
 		get_tree().create_timer(2.5).timeout.connect(func() -> void: EventBus.toast.emit(RemoteProgress.arrival_text(remote), "story"))
 	if not remote.is_empty() and HomewardDirector.of(w) != null:  # [away] the cleaned cells go into the stored planet % now
@@ -1403,7 +1474,21 @@ func _build_far_hub() -> void:
 	var p: SitePrefab = sm.build_hub(best)
 	if not p.is_built:
 		await p.rebuilt
+	# A Tallstack checkpoint can put Lumi inside the solid tower base.
+	# Preserve real walking positions outside it, even on an old save.
+	if p.planet_id == "anvil" and p.site_id == "foundry_tower" and patch is Patch \
+			and AnvilSites.inside_tower_base(p.to_local(patch.global_position)):
+		var step: Vector3 = sm.pad_xf(best) * Vector3(4.5, 0, 3.0)
+		var pilot := patch as Patch
+		pilot.place_on_sphere(globe.terrain.ground(step.normalized()), pilot.forward())
+		cam.reset_frame(pilot.forward())
+		cam.snap()
 	await BuildBudget.check("orbit far hub")
+	# The survey's first parking pass preceded this town. Fit the saved
+	# hull and its collision under cover, before the first pad poll in play.
+	if sites.rocket_site() == best:
+		sites._sync_rocket()
+		await BuildBudget.check("orbit far rocket")
 
 
 static func _v_arr(v: Vector3) -> Array:

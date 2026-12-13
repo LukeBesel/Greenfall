@@ -48,8 +48,8 @@ func _ready() -> void:
 	SaveManager.enabled = false
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	if SaveManager.has_save() and not DevHooks.has("menu-nosave"):  # [v7look] dev: the title as on a first launch
-		_save = SaveManager.read_save(SaveManager.slot_path())
+	if not DevHooks.has("menu-nosave"):  # [v7look] dev: the title as on a first launch
+		_save = CradleMode.read_continue_save()
 	if DevHooks.has("menu-long-save"):  # [v8ui] the longest Continue line (ui audit, title shots)
 		_save = long_save()
 	Tunes.setup_title(_save)  # [tunes] a random song (the synth score if there are no files)
@@ -83,10 +83,15 @@ func _build_stage() -> void:
 	env.glow_bloom = 0.05
 	env.glow_hdr_threshold = 1.1
 	env.fog_enabled = true
-	env.fog_mode = Environment.FOG_MODE_EXPONENTIAL
+	# Blend the far edge of the title set into the sky during the flyover.
+	# Keep the entire pod and Lumi clear, even on the low preset.
+	env.fog_mode = Environment.FOG_MODE_DEPTH
+	env.fog_depth_begin = 4.0
+	env.fog_depth_end = 33.0
+	env.fog_depth_curve = 1.5
 	env.fog_light_color = Color(0.95, 0.66, 0.46)
 	env.fog_sun_scatter = 0.35
-	env.fog_sky_affect = 0.25
+	env.fog_sky_affect = 1.0
 	env.volumetric_fog_density = 0.004
 	env.volumetric_fog_albedo = Color(0.95, 0.8, 0.68)
 	env.volumetric_fog_anisotropy = 0.6
@@ -96,6 +101,7 @@ func _build_stage() -> void:
 	we.environment = env
 	add_child(we)
 	Settings.apply_render_quality(env, get_viewport())
+	env.fog_density = 1.0
 	env.ambient_light_energy *= 0.8
 
 	# Low golden sun behind the robot (in view: warm rim and a glowing horizon), plus a cool fill
@@ -362,7 +368,8 @@ func _build_ui() -> void:
 	# Profiles page, each behind its own confirm step (ui/profile_picker.gd).
 	var active: int = SaveManager.profile_slot
 	var others: Array[int] = []
-	var free_slot: int = active if _save.is_empty() else 0
+	var active_played := not _save.is_empty() or (_played(active) and not DevHooks.has("menu-nosave"))
+	var free_slot: int = 0 if active_played else active
 	for n: int in range(1, SaveManager.PROFILES + 1):
 		if n == active:
 			continue
@@ -372,9 +379,11 @@ func _build_ui() -> void:
 		else:
 			others.append(n)
 	var pname: String = ProfileSlots.display_name(CradleMode.profile, active)
-	if not _save.is_empty():
-		var subs: Array[String] = _save_summary_variants()
-		if not others.is_empty():  # several players: say whose this one is
+	if active_played:
+		var subs: Array[String] = [pname]
+		if not _save.is_empty():
+			subs = _save_summary_variants()
+		if not others.is_empty() and not _save.is_empty():  # several players: say whose this one is
 			var named: Array[String] = []
 			for v: String in subs:
 				named.append(pname + "  ·  " + v)
@@ -391,7 +400,7 @@ func _build_ui() -> void:
 		ob.name = "Profile%d" % n
 		_profile_btns[n] = ob
 		buttons.append(ob)
-	if _save.is_empty() and others.is_empty():  # first launch: one big button
+	if not active_played and others.is_empty():  # first launch: one big button
 		_play = _menu_button(tr("Play"), _play_profile.bind(active))
 		_play.name = "Play"
 		_play.add_theme_font_size_override("font_size", 30)
@@ -477,10 +486,10 @@ func _dev_open_worlds() -> void:
 
 ## Deferred from _build_ui (--menu=round-new / round-continue) as a method: the engine drops it if this node is freed first (tests/test_deferred_calls.gd).
 func _dev_start() -> void:
-	if DevHooks.get_s("menu", "") == "round-new" or not SaveManager.has_save():
+	if DevHooks.get_s("menu", "") == "round-new" or not _played(SaveManager.profile_slot):
 		_start_new()
 	else:
-		_go(true)
+		_on_continue()
 
 
 func _title_font() -> FontVariation:
@@ -720,6 +729,9 @@ func _save_summary_variants() -> Array[String]:
 # --- Actions --------------------------------------------------------------------------
 
 func _on_continue() -> void:
+	if _save.is_empty():
+		_open_profiles()
+		return
 	_go(true)
 
 
@@ -732,7 +744,7 @@ static func _played(n: int) -> bool:
 	if not DirAccess.dir_exists_absolute(dir):  # never played: no folder yet (listing it logs an error)
 		return false
 	for nm: String in DirAccess.get_files_at(dir):
-		if nm.begins_with("slot_") and nm.ends_with(".save"):
+		if nm.begins_with("slot_") and (nm.ends_with(".save") or nm.ends_with(".save.tmp")):
 			return true
 	return false
 
@@ -740,12 +752,12 @@ static func _played(n: int) -> bool:
 ## [v10ui] A profile's button on the title: continue it, or start a new game in it if it is empty
 ## (the opening film plays as for any new game). Other profiles are never touched.
 func _play_profile(n: int) -> void:
-	if (n == SaveManager.profile_slot and _save.is_empty()) or (n != SaveManager.profile_slot and not _played(n)):
+	if not _played(n):
 		_picker._use(n)
-		ProfilePicker.start_new_game()
-		_go(true)
+		if ProfilePicker.start_new_game():
+			_go(true)
 	elif n == SaveManager.profile_slot:
-		_go(true)
+		_on_continue()
 	else:
 		if (ProfileSlots.read_profile(n).get("worlds", []) as Array).size() > 1:
 			_open_profiles()  # the world list shows over the Profiles page
@@ -753,10 +765,8 @@ func _play_profile(n: int) -> void:
 
 
 func _start_new() -> void:
-	CradleMode.reset_all()  # [late] New Game erases every Cradle Mode world and the Heirlooms too
-	SaveManager.delete_save()
-	GameState.new_game()
-	_go(true)
+	if ProfilePicker.start_new_game():
+		_go(true)
 
 
 ## Fades out and loads the game. slice.gd loads the save if one exists (and no --fresh).

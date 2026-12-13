@@ -83,8 +83,55 @@ func _make(p_site: String, seed_v: int, water_r: float) -> void:
 		"buoy_field":
 			islands = []
 			_site_buoys()
+	if BERTHS.has(site_id):
+		_landing_berth()
 	_site_water(water_r)
 	_site_junk(float(SITES.get(site_id, {}).get("radius", 50.0)))
+
+
+# Coordinates in each mooring's own heading. Keep the landing gear level,
+# away from buildings, the tilted hoppers and the furthest wandering buoy.
+# The raft has an opening on its north edge. The other two use a slipway.
+const BERTHS := {
+	"hub_raft": [Vector3(1.5, 0, -14), 0.3],
+	"wreck": [Vector3(16.5, 0, -4.0), 0.7],
+	"buoy_field": [Vector3(5.5, 0, -27.5), 0.0],
+}
+const BERTH_Y := 0.75
+
+
+func anchors() -> Dictionary:
+	if not BERTHS.has(site_id):
+		return {}
+	var entry: Array = BERTHS[site_id]
+	var origin: Vector3 = Basis(Vector3.UP, entry[1]) * entry[0]
+	return {"rocket_pad": [origin + Vector3.UP * BERTH_Y, entry[1]]}
+
+
+func _landing_berth() -> void:
+	var pad: Array = anchors()["rocket_pad"]
+	var o: Vector3 = pad[0] - Vector3.UP * BERTH_Y
+	var bs := Basis(Vector3.UP, pad[1])
+	var a := TideProps.builder(self, "always")
+	TideProps.platform(self, a, o, bs, Vector3.ZERO, 14.0, 14.0, BERTH_Y, true)
+	_decks.append(Vector3(o.x, o.z, 10.5))
+	# Four painted corner marks. Leave the central planks and the exit clear.
+	for x: float in [-1.0, 1.0]:
+		for z: float in [-1.0, 1.0]:
+			var at := Vector3(x * 5.6, BERTH_Y + 0.028, z * 5.6)
+			TideProps.box(a, o, bs, at - Vector3(x * 0.65, 0, 0), Vector3(1.5, 0.025, 0.2), TideProps.m(self, "orange"))
+			TideProps.box(a, o, bs, at - Vector3(0, 0, z * 0.85), Vector3(0.2, 0.025, 1.5), TideProps.m(self, "orange"))
+	if site_id != "hub_raft":
+		# A broad sloped lip joins the waterline at +Z. Its walkable
+		# surface is the same mesh plane from either direction.
+		var angle := Vector3(11.0, 0, 0)
+		var center := Vector3(0, 0.29, 8.8)
+		var size := Vector3(4.0, 0.2, 4.0)
+		TideProps.solid_box(_groups["always"], o, bs, center, size, angle, PhysLayers.WORLD)
+		TideProps.box(a, o, bs, center, size, TideProps.m(self, "timber2"), angle, 0.03)
+		for x: float in [-1.86, 1.86]:
+			TideProps.box(a, o, bs, center + Vector3(x, 0.105, 0), Vector3(0.2, 0.045, 4.0), TideProps.m(self, "steel"), angle)
+	TideProps.flush(self, a, "always").name = "RocketBerth"
 
 
 ## Re-dress for a stage (0 ruin, 1 restored, 2 future) and a restoration amount.
@@ -612,6 +659,10 @@ func _site_reef() -> void:
 		var d: float = sqrt(_rng.randf()) * 24.0
 		var p := Vector3(cos(a) * d * 1.3, SEA_Y - _rng.randf_range(0.25, 0.55), sin(a) * d)
 		var s: float = _rng.randf_range(1.0, 1.8)
+		# SitePrefab makes the coral solid. Keep the 12 m core clear for the
+		# pilot. Draw scale first so every other head keeps its old position.
+		if Vector2(p.x, p.z).length_squared() < 12.0 * 12.0:
+			continue
 		var c1: String = live[k % live.size()]
 		var c2: String = live[(k * 3 + 1) % live.size()]
 		for b: Array in [[ruin, "paint:#e9e3d3", "paint:#d8d0bf"], [grn, c1, c2]]:

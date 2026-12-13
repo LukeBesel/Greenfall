@@ -29,6 +29,96 @@ func test_lamps_come_on_before_signs() -> void:
 	assert_lt(TownLife.LAMP_STAGE, TownLife.SIGN_STAGE)
 
 
+func test_a_renewed_towns_windows_answer_the_last_light_without_rewriting_the_block() -> void:
+	var site: VerdanceSite = add_child_autofree(VerdanceSite.new())
+	var grid := SphereGrid.for_freq(8)
+	site.position = Vector3.UP * grid.radius_m
+	site.layout = CityLayout.new(4471, CityLayout.PITCH)
+	for key: Vector2i in site.layout.blocks.keys():
+		if key not in [Vector2i.RIGHT, Vector2i.LEFT, Vector2i.UP]:
+			site.layout.blocks.erase(key)
+	var cells := SphereCells.new(grid.cell_count())
+	var life := TownLife.attach(site, grid, cells, 0)
+	life._process(1.0)
+	for direction: Vector2i in [Vector2i.RIGHT, Vector2i.LEFT]:
+		for ci: int in life._cells_of[direction]:
+			cells.set_junk(ci, 0.0)
+	life._process(TownLife.EASE_S)
+	var clean := life._have.duplicate()
+	var center := Vector2i.ONE * TownLife.HALF
+	var east := center + Vector2i.RIGHT
+	var west := center + Vector2i.LEFT
+	var empty := center + Vector2i.UP
+	var motion := Settings.reduced_motion
+	Settings.reduced_motion = false
+	var title := Control.new()
+	site.add_child(title)
+	life.welcome_home(title, site.to_global(Vector3.RIGHT * CityLayout.PITCH))
+	life._process(0.43)
+	assert_gt(life._img.get_pixelv(east).r, life._img.get_pixelv(west).r, "nearest homes first")
+	assert_gt(BuildingDetail.material().get_shader_parameter("life_night"), 0.8)
+	assert_eq(TownOutskirts.material().get_shader_parameter("life_night"), 0.0)
+	life._process(1.3)
+	assert_gt(life._img.get_pixelv(west).r, TownLife.LIT[3])
+	assert_eq(life._img.get_pixelv(empty).r, 0.0, "junk stays dark")
+	assert_eq(TownOutskirts.material().get_shader_parameter("life_night"), 1.0)
+	title.free()
+	assert_eq(BuildingDetail.material().get_shader_parameter("life_night"), 0.0, "boarding ends the lights")
+	assert_between(life._img.get_pixelv(east).r, TownLife.LIT[2], TownLife.LIT[3])
+	assert_eq(life._have, clean)
+	assert_false(life.lights_on({"at": Vector3.RIGHT * CityLayout.PITCH, "node": site}))
+	Settings.reduced_motion = true
+	title = Control.new()
+	site.add_child(title)
+	life.welcome_home(title, site.global_position)
+	var steady := life._img.get_pixelv(east)
+	assert_eq(steady, life._img.get_pixelv(west))
+	life._process(1.0)
+	assert_eq(life._img.get_pixelv(east), steady)
+	title.free()
+	Settings.reduced_motion = motion
+
+
+func test_swept_shop_windows_reopen_on_return_without_powering_the_signs() -> void:
+	var site := VerdanceSite.new()
+	var grid := SphereGrid.for_freq(8)
+	site.position = Vector3.UP * grid.radius_m
+	site.layout = CityLayout.new(4471, CityLayout.PITCH)
+	for key: Vector2i in site.layout.blocks.keys():
+		if key != Vector2i.RIGHT and key != Vector2i.LEFT:
+			site.layout.blocks.erase(key)
+	add_child_autofree(site)
+	var cells := SphereCells.new(grid.cell_count())
+	var life := TownLife.attach(site, grid, cells, 0)
+	var sign := {"at": Vector3.RIGHT * CityLayout.PITCH, "node": site}
+	var east := Vector2i.ONE * TownLife.HALF + Vector2i.RIGHT
+	var west := Vector2i.ONE * TownLife.HALF + Vector2i.LEFT
+	life._process(1.0)
+	assert_eq(life._img.get_pixelv(east).g, 0.0)
+	for ci: int in life._cells_of[Vector2i.RIGHT]:
+		cells.set_junk(ci, 0.0)
+	life._process(TownLife.EASE_S * 0.5)
+	assert_between(life._img.get_pixelv(east).g, 0.01, 0.99, "the shutter rises gradually")
+	life._process(TownLife.EASE_S)
+	var cleared := life._img.get_pixelv(east)
+	assert_eq(cleared.g, 1.0, "fully open even if the crew never planted")
+	assert_eq(life._img.get_pixelv(west).g, 0.0, "the other block stays shut")
+	assert_false(life.lights_on(sign))
+
+	var loaded := SphereCells.new(cells.n)
+	assert_true(loaded.apply_dict(cells.to_dict()))
+	var back := TownLife.attach(site, grid, loaded, 0)
+	back._process(0.1)
+	assert_same(BuildingDetail.material().get_shader_parameter("life_tex"), back._tex)
+	assert_eq(back._img.get_pixelv(east), cleared, "already open on the first evaluation")
+	assert_false(back.lights_on(sign))
+	loaded.set_level(back._cells_of[Vector2i.RIGHT][0], 2)
+	back._process(TownLife.EASE_S)
+	assert_true(back.lights_on(sign))
+	assert_eq(back._img.get_pixelv(east).b, 1.0)
+	assert_eq(back._img.get_pixelv(east).g, 1.0)
+
+
 func test_butterflies_only_over_planted_clean_land() -> void:
 	assert_eq(Flutter.count_for(0, 0, 0), 0, "junk")
 	assert_eq(Flutter.count_for(1, 1, 0), 0, "clean but bare")
@@ -140,3 +230,371 @@ func test_ambience_reads_its_numbers_from_the_data() -> void:
 	assert_gt(LifeAmbience.weights(0.15, 0.0, got["mix"]).x, 0.3, "the dirty bed starts where the data says")
 	assert_false(LifeAmbience.when_ok("green", 0.0, 0.4, 0.0, got["when"]))
 	la.free()
+
+
+func test_last_repair_cell_hides_when_the_lens_and_street_counts_disagree() -> void:
+	var life: TownLife = autofree(TownLife.new())
+	var key := Vector2i.RIGHT
+	assert_eq(life.last_repair_cell(key), -1)
+	life.cells = SphereCells.new(3)
+	life._progress[key] = Vector2i(1, 2)
+	assert_eq(life.last_repair_cell(key), -1, "still mapping the street")
+	life._cells_of[key] = PackedInt32Array([0, 1, 2])
+	life._owner[0] = key
+	life._owner[1] = key
+	life._owner[2] = Vector2i.ZERO
+	assert_eq(life.last_repair_cell(key), -1, "two owned hexes are still dirty")
+	life.cells.set_junk(1, 0.05)
+	assert_eq(life.last_repair_cell(key), 0, "cell zero is a valid last job")
+	life.cells.set_flag(1, SphereCells.F_HUB)
+	assert_eq(life.last_repair_cell(key), -1, "the denominator changed even though one hex remains")
+	life.cells.set_flag(1, SphereCells.F_HUB, false)
+	life._owner.erase(1)
+	assert_eq(life.last_repair_cell(key), -1, "missing ownership cannot imply a shore")
+	life._owner[1] = Vector2i.ZERO
+	assert_eq(life.last_repair_cell(key), -1, "a remapped centre invalidates the old count")
+	life._owner[1] = key
+	life._cells_of[key] = PackedInt32Array([0, 1, 3])
+	assert_eq(life.last_repair_cell(key), -1, "an index from a previous survey is out of bounds")
+
+
+func test_block_repairs_belong_to_one_street_and_wait_for_the_last_hex() -> void:
+	var site: VerdanceSite = add_child_autofree(VerdanceSite.new())
+	var grid := SphereGrid.for_freq(8)
+	site.position = Vector3.UP * grid.radius_m
+	site.layout = CityLayout.new(4471, CityLayout.PITCH)
+	var cells := SphereCells.new(grid.cell_count())
+	var life := TownLife.attach(site, grid, cells, 0)
+	var motion := Settings.reduced_motion
+	Settings.reduced_motion = false
+	# Explicit boundary: 2 straddles the road with its centre on the east.
+	# 3 is the reserved yard, 4 water. The shore has no centre of its own.
+	var mid := Vector2i.ZERO
+	var east := Vector2i.RIGHT
+	var shore := Vector2i.DOWN
+	var empty := Vector2i.LEFT
+	life._scan = life._keys.size()
+	life._cells_of = {mid:PackedInt32Array([0,1,2,3,4]), east:PackedInt32Array([1,2]),
+			shore:PackedInt32Array([2,4]), empty:PackedInt32Array([3,4])}
+	for i in 5:
+		life._owner[i] = east if i == 2 else mid
+		life._watch[i] = true
+	cells.set_junk(0, 0.0)
+	cells.set_flag(3, SphereCells.F_HUB)
+	cells.set_state(4, 5)
+	var events: Array[Vector2i] = []
+	life.block_repaired.connect(func(key: Vector2i): events.append(key))
+	life._process(0.1)
+	assert_eq(life.block_counts(mid), Vector2i(1, 2))
+	assert_eq(life.last_repair_cell(mid), 1, "the east street's dirty centre does not count here")
+	assert_eq(life.last_repair_cell(east), 2)
+	assert_eq(life.last_repair_cell(shore), 2, "a shore without centres uses touching land")
+	assert_eq(life.last_repair_cell(empty), -1, "the yard and water have no repair job")
+	assert_eq(life.repair_mix(mid), 0.0)
+	assert_eq(life.stats.repaired, 0)
+	cells.set_junk(1, 0.05)
+	assert_eq(life.last_repair_cell(mid), -1, "the crew reached 95% before the next town poll")
+	assert_eq(life.last_repair_cell(east), 2, "a neighbouring cleanup leaves the owner unchanged")
+	life._process(TownLife.REPAIR_S * 0.5)
+	assert_eq(events, [mid])
+	assert_true(life.repaired_at(Vector3.ZERO))
+	assert_eq(life.last_repair_cell(mid), -1, "clean owned land never borrows a dirty neighbour")
+	assert_false(life.repaired_at(Vector3.RIGHT * CityLayout.PITCH))
+	assert_false(life.is_repaired(shore))
+	assert_eq(life.block_counts(empty), Vector2i.ZERO)
+	assert_false(life.is_repaired(empty), "borrowed lights alone never grant repairs")
+	assert_true(life.lights_on({"at": Vector3.LEFT * CityLayout.PITCH}))
+	var pixel := Vector2i.ONE * TownLife.HALF
+	assert_almost_eq(life._img.get_pixelv(pixel).a, 0.5, 0.005)
+	life._process(TownLife.REPAIR_S)
+	assert_eq(life._img.get_pixelv(pixel).a, 1.0)
+	assert_eq(life._img.get_pixelv(pixel + east).a, 0.0)
+	cells.set_level(0, 2)
+	life._process(1.0)
+	assert_eq(events, [mid], "planting does not replay the repair")
+	Settings.reduced_motion = true
+	var amounts: Array[float] = []
+	life.block_repaired.connect(func(key: Vector2i): amounts.append(life.repair_mix(key)))
+	cells.set_junk(2, 0.0)
+	life._process(0.5)
+	assert_eq(amounts, [1.0, 1.0], "east and shore settled before observers run")
+	assert_true(life.is_repaired(shore))
+	assert_eq(life.stats.repaired, 3)
+	Settings.reduced_motion = motion
+
+
+func test_finished_lot_stays_fixed_when_the_base_upgrades_or_reloads() -> void:
+	var site: VerdanceSite = add_child_autofree(VerdanceSite.new())
+	var grid := SphereGrid.for_freq(8)
+	var cells := SphereCells.new(grid.cell_count())
+	site.position = Vector3.UP * grid.radius_m
+	site.site_id = "start_yard"
+	site.layout = CityLayout.new(4471, CityLayout.PITCH)
+	site.globe_ctx = {"grid": grid, "cells": cells, "xf": site.global_transform}
+	site._lots.append({"c": Vector2.ZERO, "kind": "yard", "seed": 1})
+	site._lots.append({"c": Vector2(0, -36), "kind": "landfill", "seed": 2})
+	site._kit_state = "broken"
+	await site._build_lots()
+	var lot := site._lots[1]
+	var empty := cells.to_dict()
+	var life := TownLife.attach(site, grid, cells, 0)
+	var deck := OutpostPad.deck_material()
+	for i in 4:
+		life._process(1.0)
+	assert_same(deck.get_shader_parameter("life_tex"), life._tex)
+	assert_same(lot.paving.get_shader_parameter("life_tex"), life._tex)
+	assert_eq(lot.paving.get_shader_parameter("life_origin"), Vector2(0, -36))
+	assert_true(lot.ground.visible)
+	assert_false(lot.fresh.visible)
+	for ci: int in life._cells_of[Vector2i.UP]:
+		cells.set_junk(ci, 0.0)
+	life._process(TownLife.REPAIR_S)
+	assert_true(lot.fresh.visible)
+	assert_false(lot.fresh.get_node("Grit").visible)
+	assert_false(lot.fresh.get_node("Tufts").visible)
+	assert_false(lot.ground.visible)
+	site._kit_state = "repaired"
+	await site._build_lots()
+	assert_true(lot.fresh.visible)
+	assert_false(lot.ground.visible)
+	var loaded := SphereCells.new(cells.n)
+	assert_true(loaded.apply_dict(cells.to_dict()))
+	var back := TownLife.attach(site, grid, loaded, 0)
+	var replays: Array[Vector2i] = []
+	back.block_repaired.connect(func(key: Vector2i): replays.append(key))
+	for i in 4:
+		back._process(0.1)
+	assert_true(replays.is_empty())
+	assert_eq(back.repair_mix(Vector2i.UP), 1.0)
+	assert_true(lot.fresh.visible)
+	assert_same(deck.get_shader_parameter("life_tex"), back._tex)
+	assert_true(loaded.apply_dict(empty))
+	back._process(TownLife.REPAIR_S)
+	assert_false(lot.fresh.visible)
+	assert_true(lot.ground.visible)
+	back.free()
+	assert_null(deck.get_shader_parameter("life_tex"))
+
+
+func test_sweeping_one_street_removes_only_its_spilled_bags_and_reuses_bin_footprints() -> void:
+	var site: VerdanceSite = add_child_autofree(VerdanceSite.new())
+	var grid := SphereGrid.for_freq(8)
+	site.position = Vector3.UP * grid.radius_m
+	site.layout = CityLayout.new(4471, CityLayout.PITCH)
+	var street := StreetFurniture.new()
+	site.furniture = street
+	site.add_child(street)
+	var east := Transform3D(Basis(), Vector3(30, 0, 2))
+	var west := Transform3D(Basis(), Vector3(-30, 0, 2))
+	street._litter.append({"key":Vector2i.RIGHT, "bag":east, "bin":east})
+	street._litter.append({"key":Vector2i.LEFT, "bag":west, "bin":west})
+	street._litter.append({"key":Vector2i.LEFT, "bag":Transform3D.IDENTITY})
+	street._build_litter()
+	var life := TownLife.attach(site, grid, SphereCells.new(grid.cell_count()), 0)
+	for i in 4:
+		life._process(1.0)
+	assert_eq(street._bags.visible_instance_count, 3)
+	assert_eq(street._fallen.visible_instance_count, 2)
+	assert_eq(street._boxes.visible_instance_count, 0)
+	for ci: int in life._cells_of[Vector2i.RIGHT]:
+		life.cells.set_junk(ci, 0.0)
+	life._process(TownLife.REPAIR_S)
+	assert_eq(street._bags.visible_instance_count, 2)
+	assert_eq(street._fallen.visible_instance_count, 1)
+	assert_eq(street._boxes.visible_instance_count, 1)
+	# Dummy rendering always returns identity from MultiMesh reads.
+	if DisplayServer.get_name() != "headless":
+		assert_eq(street._boxes.get_instance_transform(0), east)
+		assert_eq(street._fallen.get_instance_transform(0), west)
+	var boxes := street.get_node("Recycling") as MultiMeshInstance3D
+	assert_gt(boxes.visibility_range_end, street.town_r)
+	assert_true(boxes.custom_aabb.has_point(Vector3(street.town_r, 0, 0)))
+	for ci: int in life._cells_of[Vector2i.LEFT]:
+		life.cells.set_junk(ci, 0.0)
+	life._process(TownLife.REPAIR_S)
+	assert_eq(street._bags.visible_instance_count, 0)
+	assert_eq(street._fallen.visible_instance_count, 0)
+	assert_eq(street._boxes.visible_instance_count, 2)
+
+
+func test_bench_repairs_follow_their_own_street_even_without_any_spills() -> void:
+	var site: VerdanceSite = add_child_autofree(VerdanceSite.new())
+	var grid := SphereGrid.for_freq(8)
+	site.position = Vector3.UP * grid.radius_m
+	site.layout = CityLayout.new(4471, CityLayout.PITCH)
+	var street := StreetFurniture.new()
+	site.furniture = street
+	site.add_child(street)
+	street.layout = site.layout
+	street._body = PropColliders.body(street)
+	# Replay the same wood and missing-board roll on two neighbouring streets.
+	var roll := RandomNumberGenerator.new()
+	for seed_value: int in 100:
+		roll.seed = seed_value
+		roll.randi()
+		if roll.randf() < 0.25:
+			street._rng.seed = seed_value
+			street._bench(Vector2(36, 0), Vector2.RIGHT)
+			street._rng.seed = seed_value
+			street._bench(Vector2(-36, 0), Vector2.LEFT)
+			var quay: StreetFurniture = add_child_autofree(StreetFurniture.new())
+			quay.layout = CityLayout.new(4471, CityLayout.PITCH)
+			quay.layout.blocks.erase(Vector2i.LEFT)
+			quay._body = PropColliders.body(quay)
+			quay._rng.seed = seed_value
+			quay._bench(Vector2(-36, 0), Vector2.LEFT)
+			assert_true(quay._missing.is_empty(), "a seat outside the surveyed streets starts intact")
+			assert_eq(quay._rng.state, street._rng.state)
+			break
+	street._build_litter()
+	assert_null(street._bags)
+	assert_eq(street._slats.size(), 1)
+	var boards: MultiMesh = street._slats.values()[0]
+	var seats: Array = street._missing.values()[0]
+	assert_eq(boards.instance_count, 2)
+	assert_eq(boards.visible_instance_count, 0)
+	var solids := street._body.get_children()
+	assert_eq(solids.size(), 2)
+	for i: int in 2:
+		var local: Vector3 = (solids[i] as CollisionShape3D).transform.affine_inverse() * seats[i].xf.origin
+		assert_true(local.is_equal_approx(Vector3(0, 0.025, -0.02)), "middle slat sits on the original seat")
+	var cells := SphereCells.new(grid.cell_count())
+	var life := TownLife.attach(site, grid, cells, 0)
+	for i in 4:
+		life._process(1.0)
+	for ci: int in life._cells_of[Vector2i.RIGHT]:
+		cells.set_junk(ci, 0.0)
+	life._process(TownLife.REPAIR_S)
+	assert_eq(boards.visible_instance_count, 1)
+	if DisplayServer.get_name() != "headless":
+		assert_true(boards.get_instance_transform(0).is_equal_approx(seats[0].xf))
+	var saved := cells.to_dict()
+	for ci: int in life._cells_of[Vector2i.LEFT]:
+		cells.set_junk(ci, 0.0)
+	life._process(TownLife.REPAIR_S)
+	assert_eq(boards.visible_instance_count, 2)
+	street.set_state("restored")
+	assert_same(boards.mesh.surface_get_material(0), KitMat.for_key("paint", "restored", false))
+	var back := SphereCells.new(grid.cell_count())
+	assert_true(back.apply_dict(saved))
+	var loaded := TownLife.attach(site, grid, back, 0)
+	for i in 4:
+		loaded._process(0.1)
+	assert_eq(boards.visible_instance_count, 1)
+	assert_eq(street._body.get_children(), solids)
+
+
+func test_moored_and_sunken_boats_keep_their_weathering_on_a_yard_upgrade() -> void:
+	var street: StreetFurniture = add_child_autofree(StreetFurniture.new())
+	street._body = PropColliders.body(street)
+	street._rng.seed = 4471
+	street._boat(Vector2(80, 32), 0.4, false)
+	street._boat(Vector2(90, 32), 0.8, true)
+	await street._flush()
+	var boats := street.get_node("Boats_0_0") as MeshInstance3D
+	assert_eq(street.counts.boats, 2)
+	assert_eq(street.prop_rects.size(), 2)
+	assert_eq(street._body.get_child_count(), 2)
+	assert_eq(boats.visibility_range_end, 330.0)
+	var paint := boats.get_surface_override_material(0)
+	assert_same(paint, KitMat.for_key("paint", "broken", false))
+	street.set_state("restored")
+	assert_same(boats.get_surface_override_material(0), paint)
+
+
+func test_skipping_a_return_flight_restores_the_correct_street_in_the_landing_frame() -> void:
+	var manager: SiteManager = add_child_autofree(SiteManager.new())
+	manager.nearest = 0
+	var grid := SphereGrid.for_freq(8)
+	var cells := SphereCells.new(grid.cell_count())
+	var views: Array[TownLife] = []
+	for i in 2:
+		var prefab := SitePrefab.new()
+		manager.prefabs.append(prefab)
+		manager.add_child(prefab)
+		prefab.content = Node3D.new()
+		prefab.add_child(prefab.content)
+		var site := VerdanceSite.new()
+		prefab.content.add_child(site)
+		site.position = Vector3.UP * grid.radius_m
+		site.layout = CityLayout.new(4471, CityLayout.PITCH)
+		views.append(TownLife.attach(site, grid, cells, i, manager))
+		prefab.is_built = true
+	for mat: ShaderMaterial in [BuildingDetail.material(), BuildingDetail.ivy_material()]:
+		assert_same(mat.get_shader_parameter("life_tex"), views[0]._tex, "building town 2 never takes town 1's windows")
+	manager.activate_landing(1)
+	manager.prefab(0).hide()
+	for mat: ShaderMaterial in [BuildingDetail.material(), BuildingDetail.ivy_material()]:
+		assert_same(mat.get_shader_parameter("life_tex"), views[1]._tex)
+	manager.activate_landing(0)
+	views[1]._push_material()
+	views[1].free()
+	assert_true(manager.prefab(0).visible)
+	for mat: ShaderMaterial in [BuildingDetail.material(), BuildingDetail.ivy_material()]:
+		assert_same(mat.get_shader_parameter("life_tex"), views[0]._tex, "no wait for the next town tick")
+		assert_eq(mat.get_shader_parameter("life_on"), 1.0)
+
+
+func test_vehicle_repairs_keep_the_seeded_lane_and_follow_the_last_clean_hex() -> void:
+	var site: VerdanceSite = add_child_autofree(VerdanceSite.new())
+	var grid := SphereGrid.for_freq(8)
+	site.position = Vector3.UP * grid.radius_m
+	site.layout = CityLayout.new(4471, CityLayout.PITCH)
+	var street := StreetFurniture.new()
+	site.furniture = street
+	site.add_child(street)
+	street.layout = site.layout
+	street._body = PropColliders.body(street)
+	var roll := RandomNumberGenerator.new()
+	# A stripped car in each block, one upside down. Reproduce the original
+	# draw order so changing a wreck never moves a later piece of scenery.
+	for side in [1, -1]:
+		for candidate in 1000:
+			roll.seed = candidate
+			roll.randi()
+			roll.randi()
+			if roll.randf() > 0.3 or (roll.randf() < 0.06) != (side == 1):
+				continue
+			roll.randf_range(-3, 3)
+			roll.randf_range(-4, 4)
+			street._rng.seed = candidate
+			street._car(Vector2(36 * side, 0), 0.23)
+			assert_eq(street._rng.state, roll.state)
+			break
+	var cars := street._parking.cars
+	assert_eq(cars.size(), 2)
+	assert_lt(cars[0].wreck.basis.y.y, -0.99)
+	var original := street.prop_rects.duplicate()
+	street._parking.build(street, street.town_r)
+	var wheels: MultiMesh = street.get_node("Wheels").multimesh
+	assert_eq(wheels.visible_instance_count, 0)
+	for child in street.get_children():
+		if child is MultiMeshInstance3D:
+			assert_true(child.get_meta("no_collide", false))
+			assert_eq(child.multimesh.mesh.get_surface_count(), 1)
+	var cells := SphereCells.new(grid.cell_count())
+	var life := TownLife.attach(site, grid, cells, 0)
+	for i in 4:
+		life._process(1.0)
+	var east: PackedInt32Array = life._cells_of[Vector2i.RIGHT]
+	for i in east.size() - 1:
+		cells.set_junk(east[i], 0.0)
+	life._process(TownLife.REPAIR_S)
+	assert_eq(wheels.visible_instance_count, 0)
+	cells.set_junk(east[-1], 0.0)
+	life._process(TownLife.REPAIR_S)
+	assert_eq(wheels.visible_instance_count, 4)
+	if DisplayServer.get_name() != "headless":
+		var body: MultiMesh = street._parking._batches[cars[0].kind]
+		assert_true(body.get_instance_transform(0).is_equal_approx(cars[0].upright))
+		assert_eq(body.get_instance_custom_data(0).a, 1.0)
+	var saved := cells.to_dict()
+	for ci: int in life._cells_of[Vector2i.LEFT]:
+		cells.set_junk(ci, 0.0)
+	life._process(TownLife.REPAIR_S)
+	assert_eq(wheels.visible_instance_count, 8)
+	assert_true(cells.apply_dict(saved))
+	life._process(TownLife.REPAIR_S)
+	assert_eq(wheels.visible_instance_count, 4)
+	assert_eq(street.prop_rects, original)
+	assert_eq(street._body.get_child_count(), 2)

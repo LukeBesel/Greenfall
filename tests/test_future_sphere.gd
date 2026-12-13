@@ -38,6 +38,26 @@ func test_cell_slots_inside_the_hex() -> void:
 		assert_lt(p.length(), 5.8 * 0.7)
 
 
+func test_planter_keeps_its_footprint_and_roots_in_the_existing_soil() -> void:
+	var pot := FutureLayerSphere._planter_mesh()
+	assert_eq(pot.get_surface_count(), 1, "the plant shares the rim draw")
+	assert_lte(pot.surface_get_array_index_len(0), 96 * 3)
+	var surface := pot.surface_get_arrays(0)
+	var points: PackedVector3Array = surface[Mesh.ARRAY_VERTEX]
+	var tones: PackedColorArray = surface[Mesh.ARRAY_COLOR]
+	var rooted := false
+	var leaves := false
+	var radius := 0.0
+	for i: int in points.size():
+		var p := points[i]
+		radius = maxf(radius, Vector2(p.x, p.z).length())
+		rooted = rooted or (absf(p.x) + absf(p.z) < 0.01 and p.y * 1.3 <= 0.2)
+		leaves = leaves or (p.y > 0.23 and tones[i].g > tones[i].r)
+	assert_lte(radius, 0.5)
+	assert_lt(pot.get_aabb().position.y, 0.0, "the foot beds into sloping ground")
+	assert_true(rooted and leaves, "green shoots emerge from the soil")
+
+
 ## Restored land stays quiet: most cells get nothing, nothing floats, nothing is cyan or magenta,
 ## nothing pulses, and no seams, signs or platforms are planned on the globe.
 func test_restored_land_is_sparse_and_calm() -> void:

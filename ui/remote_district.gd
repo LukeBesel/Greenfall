@@ -16,7 +16,6 @@ const BOT_SPEED: float = 2.6
 const EXTENT: float = 96.0
 
 var snap: Dictionary = {}
-var world_rec: Dictionary = {}
 var axial: Array[Vector2i] = []
 var state: PackedInt32Array
 var prog: PackedFloat32Array  ## junk hexes: share of the hex already cleaned (live)
@@ -31,9 +30,8 @@ var _junk_mm: MultiMesh
 var _sprout_mm: MultiMesh
 var _piece_hex: PackedInt32Array
 var _piece_xf: Array[Transform3D] = []
-var _base_units: float = 0.0  # pending units at open
+var _front: Array[int] = []  # the dirty hexes at departure, nearest first
 var _live_units: float = 0.0
-var _rate: float = 0.0  # remote units per second (estimate)
 var _hex_units: float = RemoteProgress.AVG_HEX_UNITS  # junk units one hex of the model stands for
 var _noise: FastNoiseLite
 var _rng := RandomNumberGenerator.new()
@@ -44,7 +42,6 @@ var _spray_mat: StandardMaterial3D
 
 func setup(p_snap: Dictionary, p_world: Dictionary) -> void:
 	snap = p_snap
-	world_rec = p_world
 	_hex_units = float(snap.get("hex_units", RemoteProgress.AVG_HEX_UNITS))  # [away] a round planet: n / 36 cells a hex
 	_rng.seed = int(snap.get("index", 0)) * 7919 + 13
 	axial = Hex.spiral(int(snap.get("radius", 3)))
@@ -61,12 +58,8 @@ func setup(p_snap: Dictionary, p_world: Dictionary) -> void:
 	_noise.seed = 4177
 	_noise.frequency = 0.07
 	_noise.fractal_octaves = 3
-	# What the crew has done since Lumi left: whole hexes first (nearest the base), then a share.
-	var pend: Dictionary = RemoteProgress.pending(snap, world_rec)
-	_base_units = float(pend["units"])
-	var later: Dictionary = RemoteProgress.pending(snap, world_rec, 60.0)
-	_rate = maxf(0.0, (float(later["units"]) - _base_units) / 60.0)
-	_apply_units(_base_units)
+	_front = _junk_order()
+	show_pending(RemoteProgress.pending(snap, p_world))
 	_build_ground()
 	_build_base()
 	_build_junk()
@@ -144,16 +137,8 @@ func district_share() -> float:
 	return done / land if land > 0.0 else 1.0
 
 
-func active_bots() -> int:
-	var n: int = 0
-	for b: Dictionary in bots:
-		if str(b["state"]) != "idle":
-			n += 1
-	return n
-
-
 func live_units() -> float:
-	return _base_units + _live_units
+	return _live_units
 
 
 ## Junk hexes in work order: nearest the base first (the crew cleans outward).
@@ -166,19 +151,26 @@ func _junk_order() -> Array[int]:
 	return ids
 
 
-func _apply_units(units: float) -> void:
-	var left: float = units
-	for i: int in _junk_order():
-		if left <= 0.0:
-			break
-		var need: float = (1.0 - prog[i]) * _hex_units
-		if left >= need:
-			left -= need
-			prog[i] = 1.0
-			state[i] = 1
-		else:
-			prog[i] += left / _hex_units
-			left = 0.0
+## Use the very same estimate as the telescope's payout. Recompute the
+## small model from its starting order so opening early, reaching a cap
+## or returning after hours of play gives the same picture as a fresh view.
+func show_pending(pending: Dictionary) -> void:
+	var units := float(pending["units"])
+	if units == _live_units:
+		return
+	_live_units = units
+	var done := units / _hex_units
+	var flipped := false
+	for slot: int in _front.size():
+		var i := _front[slot]
+		var cleaned := int(done >= float(slot + 1))
+		flipped = flipped or state[i] != cleaned
+		state[i] = cleaned
+		prog[i] = clampf(done - slot, 0.0, 1.0)
+	if _junk_mm != null:
+		_refresh_piles()
+	if flipped and _ground_mat != null:
+		_ground_mat.albedo_texture = _bake_ground()
 
 
 # --- Build ---------------------------------------------------------------------------------
@@ -557,31 +549,9 @@ func _finish_work(b: Dictionary) -> void:
 
 
 func _process(delta: float) -> void:
-	if bots.is_empty() and _rate <= 0.0:
-		return
+	# Only the animation uses frame time. Work is already boosted and
+	# capped in RemoteProgress.pending when the readout refreshes.
 	var dt: float = delta * boost
-	# Live progress at the remote rate (the boost from a care package doubles it).
-	if _rate > 0.0:
-		var before: Array[int] = _junk_order()
-		var du: float = _rate * delta * boost
-		_live_units += du
-		var flipped: bool = false
-		for i: int in before:
-			var need: float = (1.0 - prog[i]) * _hex_units
-			var take: float = minf(du, need)
-			prog[i] += take / _hex_units
-			du -= take
-			if prog[i] >= 0.999:
-				state[i] = 1
-				flipped = true
-			if du <= 0.0:
-				break
-		_pile_t += delta
-		if _pile_t > 0.5 or flipped:
-			_pile_t = 0.0
-			_refresh_piles()
-		if flipped:
-			_ground_mat.albedo_texture = _bake_ground()
 	for b: Dictionary in bots:
 		var vis: RobotVisual = b["node"]
 		var speed: float = 0.0
@@ -616,6 +586,3 @@ func _process(delta: float) -> void:
 				if float(b["work_t"]) <= 0.0:
 					_finish_work(b)
 		vis.animate(speed, str(b["state"]) == "work", dt)
-
-
-var _pile_t: float = 0.0

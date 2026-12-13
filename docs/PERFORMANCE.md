@@ -2,6 +2,18 @@
 
 Targets, presets, how to measure, and what the draw-call pass changed.
 
+## Waiting crews · December 12
+
+After an unrestricted search of a yard finds no work, the next retry checks the same cells for new debris. A possible job still starts a fresh nearest-first search. The two banks at Bellford retain their own routing. A completed painted order remains saved and can reopen.
+
+The [crew scale fixture](../tests/test_crew_scale.gd) counts calls to the grid distance function. With an eight-ring yard, the first empty search takes over 100 distance checks. The next retry from a different cell in the same empty area uses fewer than three. The fixture restores debris without a cell signal and checks that the nearer job wins for both cleaners and skimmers. These are search counts. A hardware frame-time comparison is still open.
+
+## Live survey · December 12
+
+The story, HUD and flight checks share a clean-land count. A block crossing the cleanup threshold, changing to water or becoming hub ground invalidates that count immediately. Growing grass, ordinary bites and camera movement leave it intact. The save writer can still ask for a full independent count.
+
+In a headless Godot 4.7.2 sample with 8,726 land blocks, the test started with 873 clear, simulated 120 half-second ticks with partial bites and 24 new clears, and requested four surveys per tick. In four alternating trials, 480 direct scans took 1,317–1,403 ms in total. The shared path performed 24 scans after warmup in 48–80 ms total. Every read matched the current numerator and denominator. These are elapsed times inside a synthetic loop. Actual frame rate depends on hardware and other work. [Regression tests](../tests/test_perf_scans.gd) cover streaming, a partial final bite, area changes and loading a different save with the same revision number.
+
 ## Targets
 
 | Hardware | Resolution | Preset | Target |
@@ -527,6 +539,19 @@ and then in the town build). `BuildBudget.threads_ok()` is false there, so `Orbi
 their threads, and a player's renderer is unchanged. So headless `--load-report` frame times no
 longer show the threaded loader: measure those in a rendered run, or headless with `--rid-threads`
 (the old paths, which can hit the race; `tools/rid_race_stress.tscn` shows it).
+
+**Software Vulkan**. On Mesa llvmpipe with LLVM 19, Godot 4.7.2 stopped advancing
+the loading screen with 112 concurrent orbit file requests. This also happened
+when the loader waited for the requests before copying any mesh surfaces.
+On software Vulkan only, `OrbitPreload` now opens one file at a time between
+frame budget checks and retains the results through assembly. The mesh worker
+still runs. Hardware and OpenGL keep their existing load paths.
+
+The isolated import and assembly check completed all 112 files with a live render
+loop. A full Continue from the earned Garden Row save reached shader warmup.
+The 8 GB software renderer test hit its memory guard there. This establishes that
+the loader cleared the previous stall. It gives no frame rate or memory estimate
+for a physical GPU.
 
 One rendered check (software GL, 960x540 Low, same box): the build took 20.6 s before and 18.0 s
 after, over 440 frames instead of 203, longest build slice 4.1 s before and 0.2 s after. What is

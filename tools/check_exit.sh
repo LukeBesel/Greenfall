@@ -136,6 +136,11 @@ job_walk_opening() {
 	run walk_opening -- --fresh --orbit --intro --walk-opening --save-dir=check_exit_open_$$
 }
 
+job_bale_spots() {
+	# A nearby bale remains reachable beside the bench and the Bay.
+	run bale_spots -- --fresh --orbit --no-intro --hop-skip --bale-spots=3 --save-dir=check_exit_bales_$$
+}
+
 job_walk_opening_spots() {
 	# [v9a] Two spots where the opening walk stopped, played alone with real keys: pressed against the
 	# lake's edge by the bin in every key direction Lumi moves or the way is all lake (he froze there),

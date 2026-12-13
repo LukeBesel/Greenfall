@@ -215,3 +215,188 @@ func test_zone_count_survives_a_reload() -> void:
 	crew2.from_dict(d)
 	assert_eq(crew2.zone_count("clean"), 2)
 	assert_true(crew2.zone_cells().has(120))
+
+
+func _painter(crew: SphereCrew, aim: int) -> SphereCommand:
+	var cam := SphereCam.new()
+	cam.target = crew.focus
+	cam.surface = crew.surface
+	add_child_autofree(cam)
+	cam.view = "command"
+	cam.set_physics_process(false)
+	cam.set_process(false)
+	cam.command_focus = _g.centers[aim]
+	var ground := crew.surface.ground(_g.centers[aim])
+	cam.camera.look_at_from_position(ground + _g.centers[aim] * 80.0, ground, SphereMath.any_perpendicular(_g.centers[aim]))
+	var cmd := SphereCommand.new()
+	cmd.crew = crew
+	cmd.surface = crew.surface
+	cmd.cam = cam
+	cmd.grid = _g
+	add_child_autofree(cmd)
+	cmd._process(0.0)
+	return cmd
+
+
+func _pad_edge(cmd: SphereCommand, index: JoyButton) -> void:
+	var event := InputEventJoypadButton.new()
+	event.button_index = index
+	event.pressed = true
+	cmd._unhandled_input(event)
+	event.pressed = false
+	cmd._unhandled_input(event)
+
+
+func _mouse_edge(cmd: SphereCommand, position: Vector2, button: MouseButton, down: bool) -> void:
+	var event := InputEventMouseButton.new()
+	event.position = position
+	event.button_index = button
+	event.pressed = down
+	cmd._unhandled_input(event)
+
+
+func test_short_taps_paint_and_erase_and_releasing_over_the_counter_ends_a_drag() -> void:
+	var fixture := _three_and_a_zone()
+	var crew: SphereCrew = fixture[0]
+	var goal: int = fixture[2]
+	var cmd := _painter(crew, goal)
+	var center := get_viewport().get_visible_rect().size * 0.5
+	_mouse_edge(cmd, center, MOUSE_BUTTON_LEFT, true)
+	_mouse_edge(cmd, center, MOUSE_BUTTON_LEFT, false)
+	assert_true(crew.zone_for("clean", 100).has(goal), "the whole mouse tap fit between frames")
+	assert_eq(cmd.painted_now, 1)
+	_run(crew, 0.6)
+	crew.set_zone_cell("clean", goal, true)
+	assert_false(crew._assign_dirty, "a stationary brush does not keep ranking the whole fleet")
+	_pad_edge(cmd, JOY_BUTTON_X)
+	assert_false(cmd.zone_here())
+	_pad_edge(cmd, JOY_BUTTON_A)
+	assert_true(crew.zone_for("clean", 100).has(goal), "a brief pad press works too")
+	var minus := Rect2(20, 20, 40, 40)
+	cmd.overlay.buttons["minus"] = minus
+	_mouse_edge(cmd, center, MOUSE_BUTTON_LEFT, true)
+	_mouse_edge(cmd, minus.get_center(), MOUSE_BUTTON_LEFT, false)
+	assert_eq(cmd._paint, 0)
+	assert_eq(cmd.count_now(), [0, 3], "a release never changes the count")
+	_mouse_edge(cmd, minus.get_center(), MOUSE_BUTTON_LEFT, true)
+	_mouse_edge(cmd, minus.get_center(), MOUSE_BUTTON_LEFT, false)
+	assert_eq(cmd.count_now(), [2, 3])
+	assert_eq(crew.zone_for("clean", 100).size(), 1)
+	_mouse_edge(cmd, center, MOUSE_BUTTON_RIGHT, true)
+	_mouse_edge(cmd, center, MOUSE_BUTTON_RIGHT, false)
+	assert_false(cmd.zone_here())
+
+
+func test_call_count_follows_the_viewed_base_through_a_save_and_legacy_all_override() -> void:
+	var fixture := _three_and_a_zone()
+	var crew: SphereCrew = fixture[0]
+	var goal: int = fixture[2]
+	var far := _g.cell_at(-_g.centers[100])
+	crew.hubs = PackedInt32Array([100, far])
+	var ring := _g.cells_around(far, 2)
+	for i: int in [1, 2, 3]:
+		crew.spawn("scoopie", 0, ring[i], far)
+	crew.set_zone_cell("clean", goal, true)
+	crew.set_zone_cell("clean", ring[-1], true)
+	crew.set_zone_count("clean", 2)  # The limit in an older save.
+	var cmd := _painter(crew, goal)
+	assert_eq(cmd.count_now(), [2, 3])
+	_pad_edge(cmd, JOY_BUTTON_DPAD_LEFT)
+	assert_eq(cmd.count_now(), [1, 3])
+	cmd.cam.command_focus = _g.centers[far]
+	assert_eq(cmd.count_now(), [2, 3], "home did not take away a remote worker")
+	_pad_edge(cmd, JOY_BUTTON_DPAD_RIGHT)
+	assert_eq(cmd.count_now(), [0, 3])
+	_run(crew, 1.0)
+	assert_eq(crew.zone_crew("clean", 100).called, 1)
+	assert_eq(crew.zone_crew("clean", far).called, 3)
+	assert_true(crew.is_called(fixture[1][0]), "one really sends the closest home worker")
+	assert_eq(crew.zone_count("water", far), 0)
+	var saved: Dictionary = JSON.parse_string(JSON.stringify(crew.to_dict()))
+	var other := _crew()
+	other.hubs = crew.hubs.duplicate()
+	other.from_dict(saved)
+	assert_eq(other.zone_count("clean"), 2, "the default of the old profile remains intact")
+	assert_eq(other.zone_count("clean", 100), 1)
+	assert_eq(other.zone_count("clean", far), 0, "all survives a JSON round trip")
+	_run(other, 1.0)
+	assert_eq(other.zone_crew("clean", 100).called, 1)
+	assert_eq(other.zone_crew("clean", far).called, 3)
+
+
+func test_quick_repaint_redirects_the_same_worker_and_preserves_its_hopper() -> void:
+	var crew := _crew()
+	var ring := _g.cells_around(100, 3)
+	var a := ring[-1]
+	var b := ring[-5]
+	var bot := crew.spawn("scoopie", 0, 100)
+	crew.set_zone_cell("clean", a, true)
+	_run(crew, 3.0)
+	assert_true(crew.is_called(bot))
+	assert_eq(int(bot.job), a)
+	var hopper := float(bot.hopper)
+	crew.set_zone_cell("clean", a, false)
+	crew.set_zone_cell("clean", b, true)
+	_run(crew, 0.8)
+	assert_true(crew.is_called(bot))
+	assert_eq(int(bot.job), b, "the same cleaner heads to the replacement hex")
+	assert_false(crew._claimed.has(a))
+	assert_gte(float(bot.hopper), hopper)
+
+
+func test_reducing_a_call_releases_the_other_jobs_without_emptying_a_hopper() -> void:
+	var fixture := _three_and_a_zone()
+	var crew: SphereCrew = fixture[0]
+	var cleaners: Array = fixture[1]
+	var marked := {}
+	for u: Dictionary in cleaners:
+		var c := crew.unit_cell(u)
+		marked[c] = true
+		crew.set_zone_cell("clean", c, true)
+	_run(crew, 0.8)
+	assert_eq(int(crew.zone_crew("clean", 100).called), 3)
+	var redirected := 0
+	for u: Dictionary in cleaners:
+		assert_true(marked.has(int(u.job)))
+		u.hopper = 0.65
+	crew.set_zone_count("clean", 1, 100)
+	crew._assign_zones()
+	for u: Dictionary in cleaners:
+		assert_eq(float(u.hopper), 0.65)
+		if crew.is_called(u):
+			assert_true(marked.has(int(u.job)))
+		else:
+			assert_false(marked.has(int(u.job)), "a cancelled trip no longer occupies a painted cell")
+			redirected += 1
+	assert_eq(redirected, 2)
+	_run(crew, 0.5)
+	for u: Dictionary in cleaners:
+		if not crew.is_called(u):
+			assert_gte(int(u.job), 0, "released cleaner went back to its other work")
+			assert_false(marked.has(int(u.job)))
+
+
+func test_middle_click_never_steals_a_job_or_redirects_a_distant_bases_crew() -> void:
+	var fixture := _three_and_a_zone()
+	var crew: SphereCrew = fixture[0]
+	var goal: int = fixture[2]
+	var cmd := _painter(crew, goal)
+	var far := _g.cell_at(-_g.centers[100])
+	crew.hubs = PackedInt32Array([100, far])
+	assert_true(cmd.order_nearest(far).is_empty(), "no cleaner was hired there")
+	assert_false(crew._claimed.has(far))
+	crew.cells.set_state(goal, 1)
+	assert_true(cmd.order_nearest(goal).is_empty(), "a clean block cannot cancel an active route")
+	crew.cells.set_state(goal, 0)
+	crew.cells.set_junk(goal, 1.0)
+	assert_false(crew._claimed.has(goal))
+	var first := cmd.order_nearest(goal)
+	assert_false(first.is_empty())
+	if first.is_empty():
+		return
+	assert_eq(int(first.job), goal)
+	assert_eq(crew._claimed[goal], first.name)
+	var next := cmd.order_nearest(goal)
+	assert_true(next.is_empty() or next.name == first.name)
+	assert_eq(crew._claimed[goal], first.name)
+	assert_eq(crew.robots().filter(func(x: Dictionary) -> bool: return int(x.job) == goal).size(), 1)

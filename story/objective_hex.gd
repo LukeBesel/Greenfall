@@ -3,17 +3,9 @@ extends Node3D
 ## [onboard] Outlines an objective's target hex on the ground: a line that follows the hex's
 ## natural border (the same HexField.border_warp the junk placement and the ground use); the % is on
 ## the card and the HUD line. Fades between targets; hides with the HUD (cinematics, menus).
-## [fx] Owner's direction of 8 Dec and docs/ART_DIRECTION.md section 4 (amber = your next step;
-## cyan is Lumi's alone): the objective's line is one amber (FxPalette.MARK) laid on the ground,
-## steady in colour, with a slow soft beat and a low haze over it so it reads over the junk. It was
-## a saturated cyan-to-green laser with a white-hot core, a runner light, an inner wash and a 1.5 m
-## curtain: the loudest thing on screen. The dim focus outline is the same line in cream.
-
-## [v10guide] Critic 21 ("Clean the glowing hex" does not glow: by day one thin pale line). The
-## additive cyan line went white on the pale dusty ground in daylight. The objective's outline now
-## is a saturated laser line drawn over the ground (blend_mix), a white-hot core, a taller curtain,
-## and a clear pulse (owner's rule: a glowing laser outline that pulses). The dim focus outline keeps
-## the soft additive look.
+## The job reads as a thin amber beam with a warm centre, with a low haze
+## on the far edge so the line survives a shallow viewing angle. Subtle
+## cream outlines for the cell under Lumi stay distinct from the job.
 const PULSE_HZ: float = 0.35  # [fx] a slow breath (0.6)
 const STEP_M: float = 0.25  ## contour grid spacing
 const WIDTH_M: float = 0.6  ## the ribbon (the bright core in the shader is ~1/4 of it) [v9d] was 0.22: hard to see from 12 m
@@ -33,22 +25,29 @@ render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabl
 uniform vec4 tint : source_color = vec4(1.0, 0.7, 0.26, 1.0);
 uniform float alpha = 1.0;
 uniform float energy = 2.1;
-uniform float run = 1.0;
-uniform float hot = 0.0;
+uniform bool goal = false;
 void fragment() {
 	float a;
 	vec3 col = tint.rgb;
+	// Size the smallest features in screen pixels. A fixed-width band
+	// swamped nearby pickups, but making it thin throughout lost the far side.
+	float px = min(fwidth(UV.y), 0.5);
 	if (COLOR.a > 0.75) {
 		float d = abs(UV.y - 0.5) * 2.0;
-		float core = 1.0 - smoothstep(0.12, 0.3, d);
-		float halo = exp(-d * d * 7.0) * 0.28;
-		float runner = pow(0.5 + 0.5 * sin(UV.x * 0.55 - TIME * 1.6), 14.0) * run;
-		a = (core + halo) * (0.72 + 0.6 * runner);
-		col = mix(col, vec3(1.0), (1.0 - smoothstep(0.0, 0.14, d)) * hot);
+		float width = goal ? min(0.28, 0.075 + 1.12 * px) : 0.125;
+		float feather = clamp(px, 0.025, 0.24);
+		float core = 1.0 - smoothstep(width - feather, width + feather, d);
+		float halo = exp(-d * d * 6.0);
+		a = 0.88 * core + (goal ? 0.27 : 0.16) * halo;
+		if (goal) {
+			float filament = 1.0 - smoothstep(0.0, width * 1.34 + feather, d);
+			col = mix(tint.rgb * vec3(1.0, 0.68, 0.46), vec3(1.0, 0.94, 0.63), 0.87 * filament);
+		}
 	} else if (COLOR.a > 0.25) {
-		float runner2 = pow(0.5 + 0.5 * sin(UV.x * 0.55 - TIME * 1.6), 8.0) * run;
-		// [fx] a low band standing on the line: a flat ribbon is a hairline from the play camera's low angle
-		a = pow(1.0 - UV.y, 1.3) * (0.7 + 0.25 * runner2);
+		// The same surface viewed from up close only has a short ground glow.
+		float far_edge = smoothstep(0.025, 0.14, px);
+		float y = max(0.0, 1.0 - UV.y);
+		a = mix(0.33 * y * y * y * y, 0.68 * y * y, far_edge);
 	} else {
 		a = pow(1.0 - UV.y, 2.2) * 0.1;
 	}
@@ -90,7 +89,7 @@ func _ready() -> void:
 			_shader_mix.code = SHADER_CODE.replace("blend_add", "blend_mix")
 		_mat.shader = _shader_mix
 		_mat.set_shader_parameter("energy", 1.0)
-		_mat.set_shader_parameter("hot", 0.0)
+		_mat.set_shader_parameter("goal", true)
 	_mi = MeshInstance3D.new()
 	_mi.material_override = _mat
 	_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -138,9 +137,8 @@ func _process(delta: float) -> void:
 		_mat.set_shader_parameter("alpha", _alpha * (0.85 if Settings.reduced_motion else 0.78 + 0.14 * beat))
 		_mat.set_shader_parameter("tint", FxPalette.MARK)
 	else:
-		_mat.set_shader_parameter("alpha", strength * _alpha * (0.8 + 0.2 * sin(Time.get_ticks_msec() * 0.0021)))
+		_mat.set_shader_parameter("alpha", strength * _alpha * (0.8 if Settings.reduced_motion else 0.6 + 0.4 * beat))
 		_mat.set_shader_parameter("tint", FxPalette.PAY)
-	_mat.set_shader_parameter("run", 0.0)  # [fx] no runner light
 	_label.text = "%d%%" % int(floor(frac * 100.0))
 	_label.visible = show_label
 	_label.modulate.a = _alpha

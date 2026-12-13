@@ -85,6 +85,7 @@ static func allowed_here(type_id: String, owned: int = 0, planet_id: String = ""
 ## lit ring. Every later-planet robot wears this face so the crew reads as characters, not vehicles.
 
 static var _arc_cache: Dictionary = {}
+static var _ear_cache: Dictionary = {}
 
 ## Expressions: the eyes carry the mood (the owner's sheet). Same eye MeshInstances, the mesh
 ## swapped: open (the crescents), happy (^ ^ arcs after a nod: a job done, a hello), focus
@@ -148,22 +149,27 @@ static func face(v: RobotVisual, parent: Node3D, at: Vector3, w: float, shell: M
 	v.set_meta("face_since", 9.0)
 	v.set_meta("face_lock", 0.0)
 	v.set_meta("face_w", w)
-	# Ear discs with a thin lit ring, dimmer than the eyes.
+	# Bolt and Pixel greet the player with arches, including on a still
+	# Locker turntable. They keep the job's focus, sleep and blink states.
+	var idle := "happy" if v.theme_id in ["bolt", "pixel"] else "open"
+	v.set_meta("face_idle", idle)
+	if idle != "open":
+		express(v, idle)
+	# Fixed ear guards and their rim lights share one surface apiece. Only the eyes move
+	# separately. Even the busiest crane rigs can wear a fitting without another draw.
 	var ring_mat: StandardMaterial3D = v._glow(eye_col, energy * 0.45)
-	var disc := CylinderMesh.new()
-	disc.top_radius = w * 0.2
-	disc.bottom_radius = w * 0.22
-	disc.height = w * 0.1
-	disc.radial_segments = 16
-	for s2: float in [-1.0, 1.0]:
-		v._mi(head, disc, trim, Vector3(s2 * w * 0.47, -w * 0.02, w * 0.02), Vector3(0, 0, 90))
-		var r := MeshInstance3D.new()
-		r.mesh = _arc(w * 0.13, w * 0.016, 360.0)
-		r.material_override = ring_mat
-		r.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		r.position = Vector3(s2 * w * 0.525, -w * 0.02, w * 0.02)
-		r.rotation_degrees = Vector3(0, 90, 0)
-		head.add_child(r)
+	if not _ear_cache.has(w):
+		var disc := ProcMesh.cyl(w * 0.2, w * 0.22, w * 0.1, 16)
+		disc.rings = 0
+		var ring := _arc(w * 0.13, w * 0.016, 360.0)
+		var guards: Array = []
+		var rims: Array = []
+		for s2: float in [-1.0, 1.0]:
+			guards.append(ProcMesh.part(disc, ProcMesh.xf(Vector3(s2 * w * 0.47, -w * 0.02, w * 0.02), Vector3(0, 0, 90))))
+			rims.append(ProcMesh.part(ring, ProcMesh.xf(Vector3(s2 * w * 0.525, -w * 0.02, w * 0.02), Vector3(0, 90, 0))))
+		_ear_cache[w] = [ProcMesh.merge(guards), ProcMesh.merge(rims)]
+	v._mi(head, _ear_cache[w][0], trim, Vector3.ZERO).name = "EarGuards"
+	v._mi(head, _ear_cache[w][1], ring_mat, Vector3.ZERO).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	if bool(opts.get("antenna", true)):
 		var dark: Material = Mats.metal("dark_steel")
 		var base := Vector3(w * 0.16, w * squash * 0.46, w * 0.08)
@@ -273,7 +279,11 @@ static func feel(v: RobotVisual, working: bool, delta: float) -> void:
 	if lock > 0.0:
 		v.set_meta("face_lock", maxf(0.0, lock - delta))
 	else:
-		var want: String = "happy" if v._happy_t > 0.0 else ("sleepy" if v._rest > 0.5 else ("focus" if working else "open"))
+		var want := "focus" if working else str(v.get_meta("face_idle", "open"))
+		if v._happy_t > 0.0:
+			want = "happy"
+		elif v._rest > 0.5:
+			want = "sleepy"
 		if want != cur and (since >= SWITCH_S or want == "happy") and express(v, want):
 			cur = want
 			v.set_meta("face_blink", SWAP_BLINK_S)

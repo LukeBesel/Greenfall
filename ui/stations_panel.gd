@@ -58,6 +58,8 @@ func _ready() -> void:
 		if str(Economy.upgrade_defs[uid].get("tab", "")) != "hub":
 			continue
 		var card := UpgradeCard.new(uid)
+		# A purchase changes the affordable level count on every machine.
+		card.bought.connect(func(_id: String, _count: int) -> void: refresh())
 		grid.add_child(card)
 		_cards.append(card)
 	refresh()

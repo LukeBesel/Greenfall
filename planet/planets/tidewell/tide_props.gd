@@ -75,7 +75,9 @@ static func flush(env: Node, b: KitMesh.Builder, group: String) -> MeshInstance3
 			ol.omni_range = float(ld.get("range", 6.0))
 			ol.light_energy = float(ld.get("energy", 1.2))
 			ol.shadow_enabled = false
-			ol.position = (env as Node3D).to_local(ld["pos"]) if (env as Node3D).is_inside_tree() else ld["pos"]
+			# Kit lamp positions and meshes share the site frame, even
+			# when a streamed base has already joined the tree.
+			ol.position = ld["pos"]
 			_g(env, group).add_child(ol)
 	if group in ["always", "mid"]:
 		var mats: Dictionary = env.get("_mats")
@@ -527,7 +529,7 @@ static func shack(env: Node, a: KitMesh.Builder, grn: KitMesh.Builder, fut: KitM
 ## A rectangular timber platform module centred at local c (size sx x sz, deck top at y): plank
 ## boards in two tones over a bevelled rim beam, steel corner plates, orange pontoon floats along
 ## the long sides (with the algae waterline), cleats. Adds a WORLD-layer deck collider.
-static func platform(env: Node, a: KitMesh.Builder, o: Vector3, bs: Basis, c: Vector3, sx: float, sz: float, y: float) -> void:
+static func platform(env: Node, a: KitMesh.Builder, o: Vector3, bs: Basis, c: Vector3, sx: float, sz: float, y: float, landing: bool = false) -> void:
 	var rng: RandomNumberGenerator = env.get("_rng")
 	var x: float = -sx * 0.5 + 0.3
 	var i: int = 0
@@ -541,16 +543,22 @@ static func platform(env: Node, a: KitMesh.Builder, o: Vector3, bs: Basis, c: Ve
 		x += w
 		i += 1
 	box(a, o, bs, c + Vector3(0, y - 0.3, 0), Vector3(sx - 0.4, 0.3, sz - 0.4), m(env, "dark"), Vector3.ZERO, 0.05)
+	# The Mk V nose gear stands directly over the centre float. Sink
+	# its 85 cm steel collars below the boards on the three landing pads.
+	var float_y := y - 0.9 if landing else TidewellEnv.SEA_Y + 0.15
 	for sd: float in [-1.0, 1.0]:
 		side_wall(a, o, bs, c + Vector3(0, y - 0.45, sd * (sz * 0.5 - 0.05)), Vector3(0, 0, sd), sx, 0.5, m(env, "timber2"), {"panel": Vector2(2.0, 0.5), "depth": 0.1})
 		side_wall(a, o, bs, c + Vector3(sd * (sx * 0.5 - 0.05), y - 0.45, 0), Vector3(sd, 0, 0), sz, 0.5, m(env, "timber2"), {"panel": Vector2(2.0, 0.5), "depth": 0.1})
 		var n: int = maxi(2, int(sx / 4.5))
 		for k: int in n:
 			var px: float = -sx * 0.5 + 1.6 + k * (sx - 3.2) / maxf(1.0, n - 1)
-			pipe(a, o, bs, c + Vector3(px, TidewellEnv.SEA_Y + 0.15, sd * (sz * 0.5 - 1.6) - 1.4), c + Vector3(px, TidewellEnv.SEA_Y + 0.15, sd * (sz * 0.5 - 1.6) + 1.4), 0.75, m(env, "orange"), 16)
-			pipe(a, o, bs, c + Vector3(px, TidewellEnv.SEA_Y + 0.15, sd * (sz * 0.5 - 1.6) - 1.48), c + Vector3(px, TidewellEnv.SEA_Y + 0.15, sd * (sz * 0.5 - 1.6) - 1.36), 0.85, m(env, "steel"), 16)
-			pipe(a, o, bs, c + Vector3(px, TidewellEnv.SEA_Y + 0.15, sd * (sz * 0.5 - 1.6) + 1.36), c + Vector3(px, TidewellEnv.SEA_Y + 0.15, sd * (sz * 0.5 - 1.6) + 1.48), 0.85, m(env, "steel"), 16)
+			var centre := c + Vector3(px, float_y, sd * (sz * 0.5 - 1.6))
+			pipe(a, o, bs, centre + Vector3.FORWARD * 1.4, centre + Vector3.BACK * 1.4, 0.75, m(env, "orange"), 16)
+			pipe(a, o, bs, centre + Vector3.FORWARD * 1.48, centre + Vector3.FORWARD * 1.36, 0.85, m(env, "steel"), 16)
+			pipe(a, o, bs, centre + Vector3.BACK * 1.36, centre + Vector3.BACK * 1.48, 0.85, m(env, "steel"), 16)
 		for k: int in 3:
+			if landing and sd > 0.0 and k == 1:
+				continue  # leave the middle of the exit clear
 			var cx: float = -sx * 0.3 + k * sx * 0.3
 			box(a, o, bs, c + Vector3(cx, y + 0.1, sd * (sz * 0.5 - 0.15)), Vector3(0.6, 0.12, 0.2), m(env, "steel"), Vector3.ZERO, 0.03)
 	for cx: float in [-1.0, 1.0]:
@@ -673,7 +681,11 @@ static func raft(env: Node) -> void:
 		var ang: float = 2.4 + k * 2.2
 		var bp := Vector3(cos(ang) * 30.0, TidewellEnv.SEA_Y - 0.3, sin(ang) * 30.0)
 		bpts.append(Transform3D(Basis(Vector3.UP, ang), bp))
-		pipe(a, Vector3.ZERO, Basis(), Vector3(cos(ang) * 13.0, y + 0.2, sin(ang) * 10.0), bp + Vector3(0, 0.8, 0), 0.03, m(env, "rope_line"), 5)
+		# Take the northern line from the new berth, clear of the ship.
+		var bollard := Vector3(cos(ang) * 13.0, y + 0.2, sin(ang) * 10.0)
+		if k == 1:
+			bollard = bs * Vector3(1.5, y + 0.1, -20.85)
+		pipe(a, Vector3.ZERO, Basis(), bollard, bp + Vector3(0, 0.8, 0), 0.03, m(env, "rope_line"), 5)
 	env.call("_scatter_models", ["ocean_buoy"], bpts, always, 300.0)
 	# Ruin: junk heaps on the decks, a collapsed net pile, scattered sheet metal.
 	var heap: Array[Transform3D] = []

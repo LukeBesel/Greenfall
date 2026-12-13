@@ -18,6 +18,18 @@ func test_audit_finds_a_known_overlap() -> void:
 	assert_eq(int(CoplanarAudit.audit(g2.v)["pairs"]), 0)
 
 
+func test_broken_roof_is_recessed_behind_surviving_kit_storeys() -> void:
+	var r := Rect2(-46.9, 25.1, 11.0, 15.0)
+	for face: Vector2 in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
+		var body := BuildingDetail.Geo.new()
+		# Shell sides and the planes of the kit's surviving plaster bays.
+		body.abox(Vector3(r.position.x, 0, r.position.y), Vector3(r.size.x, 9, r.size.y), -2)
+		var det := BuildingDetail.Geo.new()
+		BuildingDetail.new().kit_roof(body, det, r, face, 6.0, 3, false, 648354613, true)
+		var result := CoplanarAudit.audit(body.v)
+		assert_eq(result["pairs"], 0, "the lower roof rim must clear every standing wall")
+
+
 func test_proxy_buildings_have_no_coplanar_overlaps() -> void:
 	var worst: Array = []
 	var pairs: int = 0

@@ -74,7 +74,7 @@ func setup() -> void:
 		if _globe:
 			_clear_heaps(o, i)
 		if world.get("interactables") != null:
-			world.interactables.register(o.anchor, 3.0, prompt.bind(i), use.bind(i))
+			world.interactables.register(o.anchor, 3.0, prompt.bind(i), use.bind(i), Callable(), prompt_cost.bind(i))
 	building = false
 	var where: Array[String] = []
 	for sp: Dictionary in spots:
@@ -343,7 +343,11 @@ static func _open(field: HexField, p: Vector3, foot: float, relaxed: bool) -> bo
 func clean_fraction(i: int) -> float:
 	if i < 0 or i >= spots.size():
 		return 0.0
-	return world.field.removed_fraction(int(spots[i]["hex"]))
+	var fraction: float = world.field.removed_fraction(int(spots[i]["hex"]))
+	# A distant crew writes the remaining 10% into a PackedFloat32Array.
+	# That reads back as 0.10000000149. Keep the sign and the payment at 90%.
+	var threshold := clean_needed()
+	return threshold if absf(fraction - threshold) < 0.00000001 else fraction
 
 
 func clean_needed() -> float:
@@ -458,6 +462,17 @@ static func cost_text(cost: Dictionary) -> String:
 	return Currencies.cost_text(cost)  # [money] cubes / parts / seeds only
 
 
+static func _bale_percent(lv: int) -> int:
+	return roundi(float(level_def(lv).get("sell_bonus", 0.0)) * 100.0)
+
+
+func prompt_cost(i: int) -> Dictionary:
+	var lv := level_of(i)
+	if lv <= 0:
+		return repair_cost(i) if clean_fraction(i) >= clean_needed() else {}
+	return upgrade_cost(i) if lv < max_level() else {}
+
+
 func prompt(i: int) -> String:
 	var lv: int = level_of(i)
 	if lv <= 0:
@@ -465,8 +480,18 @@ func prompt(i: int) -> String:
 			return tr("E   Ruined outpost · clear its hex first (%d%% / %d%%)") % [int(clean_fraction(i) * 100.0), int(clean_needed() * 100.0)]
 		return tr("E   Repair outpost · %s%s") % [cost_text(repair_cost(i)), "" if Hub.can_pay(repair_cost(i)) else tr("  (need more)")]
 	if lv >= max_level():
-		return tr("E   Outpost %d · %s · bales +%d%%") % [i + 1, tr(str(level_def(lv).get("name", ""))), int(float(level_def(lv).get("sell_bonus", 0.0)) * 100.0)]
-	return tr("E   Upgrade outpost: %s · %s%s") % [tr(str(level_def(lv + 1).get("name", ""))), cost_text(upgrade_cost(i)), "" if Hub.can_pay(upgrade_cost(i)) else tr("  (need more)")]
+		return tr("E   Outpost %d · %s · bales +%d%%") % [i + 1, tr(str(level_def(lv).get("name", ""))), _bale_percent(lv)]
+	var cost := upgrade_cost(i)
+	var offer := tr(str(level_def(lv + 1).get("name", "")))
+	var before := _bale_percent(lv)
+	var after := _bale_percent(lv + 1)
+	# These are totals over the basic station. The last upgrade replaces
+	# the Big Skip's bonus, so show the change before the player pays.
+	if after > before:
+		offer += " · " + tr("Bales +%d%%") % (before if before > 0 else after)
+		if before > 0:
+			offer += " → +%d%%" % after
+	return tr("E   Upgrade outpost: %s · %s%s") % [offer, cost_text(cost), "" if Hub.can_pay(cost) else tr("  (need more)")]
 
 
 func use(i: int) -> void:
@@ -486,7 +511,7 @@ func use(i: int) -> void:
 			EventBus.toast.emit(tr("Outpost %d upgrade: %s") % [i + 1, why2], "info")
 			Audio.play("error", 1.0, -8.0)
 	else:
-		EventBus.toast.emit(tr("Outpost %d: %s. Bales sell for +%d%% here; robots crossing the pad get a speed charge.") % [i + 1, tr(str(level_def(lv).get("name", ""))), int(float(level_def(lv).get("sell_bonus", 0.0)) * 100.0)], "info")
+		EventBus.toast.emit(tr("Outpost %d: %s. Bales sell for +%d%% here; robots crossing the pad get a speed charge.") % [i + 1, tr(str(level_def(lv).get("name", ""))), _bale_percent(lv)], "info")
 
 
 # --- Queries for robots, water, HUD and Command view -----------------------------------
@@ -512,6 +537,39 @@ static func nearest_depot(w: Node, pos: Vector3) -> Depot:
 		if d < best_d:
 			best_d = d
 			best = o.scale_depot
+	return best
+
+
+## A hand delivery can end at a repaired field scale. Compare against
+## this town's yard, even though world.depot always belongs to Landing.
+static func nearer_player_scale(w: Node, yard: FarYard) -> Depot:
+	var posts := _mgr(w)
+	if not is_instance_valid(posts) or posts.building:
+		return null
+	var pilot := w.get("patch") as Patch
+	var site := maxi(0, yard.site()) if yard else 0
+	if not pilot or not pilot.is_inside_tree() or pilot.carried.is_empty() or posts.hub_index != site:
+		return null
+	var base := yard.depot(site) if site > 0 else w.get("depot") as Depot
+	if not is_instance_valid(base) or not base.is_inside_tree():
+		return null
+	var pos := pilot.global_position
+	var distance := OrbitUp.ground_dist(pos, base.global_position)
+	var best: Depot
+	for post: Outpost in posts.items:
+		if not is_instance_valid(post) or post.is_queued_for_deletion() or not post.working():
+			continue
+		var pad := post.scale_depot
+		if not is_instance_valid(pad) or pad.is_queued_for_deletion() or pad.patch != pilot:
+			continue
+		if not pad.is_visible_in_tree() or not pad.is_physics_processing() or not pad.can_process():
+			continue
+		var d := OrbitUp.ground_dist(pos, pad.global_position)
+		# The river's opposite bank can be close as the crow flies.
+		if d >= distance or (site == 0 and Bellford.on_east(pos) != Bellford.on_east(pad.global_position)):
+			continue
+		distance = d
+		best = pad
 	return best
 
 
@@ -635,6 +693,10 @@ static func plan_cells_async(frame: Node3D, f: SphereField, cells: PackedInt32Ar
 	for id: int in cells:  # the site scan, a slice at a time (the slow part)
 		if Time.get_ticks_usec() - t0 > 2000:
 			await BuildBudget.check("outposts:plan")
+			# This static scan can outlive its town on a scene change.
+			# Leave no partial plan in the shared per-field cache.
+			if not is_instance_valid(frame) or not frame.is_inside_tree():
+				return []
 			t0 = Time.get_ticks_usec()
 		if f.hex_hub[id] != 0 or f.is_water(id) or f.cells.has_flag(id, SphereCells.F_SITE):
 			continue

@@ -53,10 +53,17 @@ const KINDS: Array = [
 ]
 const ITEM_SLOTS: Array[int] = [1, 2, 1, 2, 3, 1, 2, 3, 1]  # the nine tiny-item draws -> bottle, can, tin
 const LOGIC_MESHES: int = 13  # the piece stream still draws among 4 sheets + 9 items
-const SHEET_TILT: float = 0.5  # share of the old tilt a (larger, flatter) sheet keeps
-const SHEET_LIFT: float = 0.035  # metres: the drawn ground can stand a few cm over the height the carpet is laid on
+# The four triangles of a sheet meet at a fold. Receipts lie flat, scrunched
+# paper and packaging have volume. In the same order as the painted atlas.
+const FOLDS: Array[float] = [
+	0.65, 3.6, 0.8, 1.1, 0.7, 1.3, 1.9, 2.2,
+	1.4, 0.6, 0.7, 2.8, 1.6, 1.4, 0.5, 0.35,
+]
 var _art: bool = false
 var _litter_mat: ShaderMaterial
+var _item_mats: Dictionary = {}
+var _seats := PackedVector2Array()  # upright and sideways mesh lifts, before scaling
+var _sites: SiteManager
 
 # [junk3] Litter leaves in motion instead of blinking out. Bookkeeping (alive, counts, thresholds)
 # changes at once as before; only the drawing lags a moment:
@@ -65,8 +72,6 @@ var _litter_mat: ShaderMaterial
 # - a cell that comes clean drains: what is left shrinks and settles into the ground in a wave
 #   that runs out from where the last sweep was (or the cell's middle), WAVE_MPS metres a second.
 # Reduced motion, a cell leaving the near ring and a hidden carpet go at once.
-const SCOOP_S: float = 0.22
-const SCOOP_PULL: float = 0.45  # share of the way to the scoop's mouth a piece travels
 const THIN_S: float = 0.4
 const DRAIN_S: float = 0.45  # one piece's shrink in the wave
 const WAVE_MPS: float = 13.0
@@ -89,6 +94,7 @@ func setup_globe(g: Node) -> void:
 	terrain = g.get("terrain")
 	cells = g.get("cells")
 	sfield = g.get("field")
+	_sites = g.get("site_manager") as SiteManager
 	field = sfield
 	_rng.seed = 4471
 	await _build_meshes()
@@ -152,6 +158,8 @@ func _process(delta: float) -> void:
 		return
 	var q: int = clampi(Settings.quality, 0, 3)
 	_job_ctx = {"q": q, "n_mesh": _meshes.size(), "rem": {}, "piles": {}}
+	if _art and is_instance_valid(_sites):
+		_job_ctx["towns"] = _towns()
 	for c: int in _job_cells:  # field state read here, so the thread never reads what the game writes
 		_job_ctx["rem"][c] = sfield.removed_fraction(c)
 		_job_ctx["piles"][c] = (sfield.hex_piles[c] as Array).duplicate() if c < sfield.hex_piles.size() else []
@@ -189,6 +197,21 @@ func _build_meshes() -> void:
 	_meshes.append(JunkLooks.kit_item("can_crushed", 1))
 	await AssetLib.fetch_model("can_rusted")
 	_meshes.append(JunkLooks.dressed(AssetLib.model_mesh_lite("can_rusted", [24, 90, 140, 140][clampi(Settings.quality, 0, 3)]), "can_rusted"))
+	_seats.resize(_meshes.size())
+	for slot: int in range(1, _meshes.size()):
+		var box: AABB = _meshes[slot].get_aabb()
+		_seats[slot] = Vector2(-box.position.y, box.end.z)
+		if slot <= 2:
+			# Override on the batch only. The source kit and field pickups
+			# sharing the kit retain their original materials and LODs.
+			var source := _meshes[slot].surface_get_material(0) as ShaderMaterial
+			var mat := ShaderMaterial.new()
+			mat.shader = preload("res://art/shaders/litter_item.gdshader")
+			mat.set_shader_parameter("atlas", source.get_shader_parameter("albedo_tex"))
+			mat.set_shader_parameter("bottle", slot == 1)
+			mat.set_shader_parameter("bounds", Vector3(box.position.y, box.end.y, box.end.z))
+			mat.set_shader_parameter("fade_to", ITEM_RANGE[clampi(Settings.quality, 0, 3)])
+			_item_mats[slot] = mat
 	for t: String in ["litter_atlas", "litter_normal"]:
 		var keep: Resource = await BuildBudget.fetch("res://art/models/junk/%s.png" % t)
 		keep = null
@@ -205,6 +228,53 @@ func _litter_material() -> ShaderMaterial:
 		_litter_mat.set_shader_parameter("fade_from", r * 0.4)
 		_litter_mat.set_shader_parameter("fade_to", r)
 	return _litter_mat
+
+
+## Snapshot the street grids on the main thread. Only keys of built blocks
+## are needed. A lake or a missing block has no pavement to sit on.
+func _towns() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for prefab: SitePrefab in _sites.prefabs:
+		if prefab == null or prefab.content == null:
+			continue
+		for child: Node in prefab.content.get_children():
+			var town := child as VerdanceSite
+			if town == null or town.layout == null:
+				continue
+			out.append(street_grid(town))
+	return out
+
+
+static func street_grid(town: VerdanceSite) -> Dictionary:
+	var blocks := {}
+	for key: Vector2i in town.layout.blocks:
+		blocks[key] = true
+	return {"inv": town.global_transform.affine_inverse(), "radius": town.town_r, "blocks": blocks}
+
+
+## Local height, drift bias and street heading. Match VerdanceSite._road_quad
+## (30 mm, 20 cm overlap) and CityView's 20 mm flush globe pavements. The
+## road breaks up before the town runs out, so lose its lift with it.
+static func _street(p: Vector3, radius: float, blocks: Dictionary) -> Vector3:
+	var q := Vector2(p.x, p.z)
+	var k := Vector2i((q / CityLayout.PITCH).round())
+	var local := (q - Vector2(k) * CityLayout.PITCH).abs()
+	var edge := maxf(local.x, local.y) - (CityLayout.PITCH - CityLayout.ROAD_W) * 0.5
+	var paving := edge <= 0.0 and edge > -CityLayout.WALK_W and blocks.has(k)
+	var road := 1.0 - smoothstep(radius - 12.0, radius - 2.0, q.length())
+	var h := 0.02 if paving else 0.0
+	if edge > -0.2:
+		h = maxf(h, 0.03 * road)
+	var bank := (1.0 - smoothstep(0.12, 1.35, absf(edge))) * road
+	var lane := smoothstep(1.1, 3.8, edge) * road
+	return Vector3(h, bank * 0.62 - lane * 0.48, 0.0 if local.x > local.y else PI * 0.5)
+
+
+## The maintenance lane is painted on the terrain, with a 4.5 m carriageway
+## and two wheel ruts. Keep scraps in the ruts small, larger at the verges.
+static func _lane_bias(across: float) -> float:
+	var verge := smoothstep(1.1, 2.2, across) * (1.0 - smoothstep(2.4, 3.6, across))
+	return verge * 0.65 - (1.0 - smoothstep(1.0, 1.75, across)) * 0.60
 
 
 ## [art3] Integer-hash value noise over world metres (thread-safe; the drifts cross cell borders).
@@ -262,6 +332,23 @@ func _compute_cell(c: int) -> Dictionary:
 	var f: Basis = SphereGrid.frame(dir)
 	var origin: Vector3 = terrain.ground(dir)
 	var xf := Transform3D(f, origin)
+	var to_town := Transform3D.IDENTITY
+	var radius := 0.0
+	var blocks: Dictionary = {}
+	for town: Dictionary in _job_ctx.get("towns", []):
+		var t: Transform3D = town["inv"] * xf
+		if t.origin.length() <= float(town["radius"]) + CELL_R:
+			to_town = t
+			radius = float(town["radius"])
+			blocks = town["blocks"]
+			break
+	var street_basis := to_town.basis.transposed()
+	var in_town := radius > 0.0 and to_town.origin.length() + CELL_R <= radius
+	var service := _art and terrain.on_service_road(dir, CELL_R)
+	var heading := 0.0
+	if service:
+		var along := terrain.service_normal.cross(dir)
+		heading = atan2(along.dot(f.x), along.dot(f.z))
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash([c, 4471])
 	# [v1world] The flat carpet's density (LitterView: ~20 a square metre, landfill x2.2), in the
@@ -279,7 +366,9 @@ func _compute_cell(c: int) -> Dictionary:
 		w_drift += float(kd[2])
 		w_gap += float(kd[3])
 	var n: int = int(PI * CELL_R * CELL_R * PER_M2_Q[q] * density_mult)
-	var hg: PackedFloat32Array = _height_grid(dir, f, origin)
+	# A flat town has its exact surface plane. Skip all 81 noise samples there.
+	var hg := PackedFloat32Array() if in_town else _height_grid(dir, f, origin)
+	var bank: BankSeat = BankSeat.new() if _art and not in_town else null
 	var nb := PackedVector3Array()
 	for o: int in grid.neighbors(c):
 		nb.append(grid.centers[o])
@@ -310,44 +399,75 @@ func _compute_cell(c: int) -> Dictionary:
 			continue
 		var m: int = rng.randi() % 4 if rng.randf() < items_share else 4 + rng.randi() % maxi(1, n_mesh - 4)
 		var thr: float = rng.randf()
+		# Consume the entire candidate before testing its threshold. A cell
+		# re-entering the ring half clean must keep the same survivors.
+		var yaw: float = rng.randf() * TAU
+		var tilt: float = rng.randf_range(-0.25, 0.25)
+		var scl: float = rng.randf_range(0.7, 1.3) if m < 4 else rng.randf_range(0.8, 1.0)
+		var col: Color = _color(rng) if m < 4 else Color.WHITE
+		var paint := Vector3(lr.randf(), lr.randf_range(0.62, 1.0), lr.randf_range(-0.05, 0.05)) if _art and m < 4 else Vector3.ZERO
 		if thr < lim:
 			continue
-		var gh: float = _grid_h(hg, lx, lz)
-		var y: float = gh + 0.01 + float(i) / float(n) * 0.05
+		var gh: float = 0.0 if in_town else _grid_h(hg, lx, lz, bank)
+		var layer := float(i) / float(n)
+		var y: float = gh if _art else gh + 0.01 + layer * 0.05
+		var street := Vector3.ZERO
+		var ground := bank.basis if bank != null else Basis.IDENTITY
+		if radius > 0.0:
+			var local: Vector3 = to_town * Vector3(lx, gh, lz)
+			if in_town or Vector2(local.x, local.z).length_squared() <= radius * radius:
+				street = _street(local, radius, blocks)
+				y += (street.x - local.y) / to_town.basis.y.y
+				ground = street_basis
+		if service and street.x == 0.0 and d.dot(terrain.service_mid) >= terrain.service_limit:
+			street.y = _lane_bias(absf(d.dot(terrain.service_normal)) * terrain.R)
+			street.z = heading
+		if street.y > 0.0:
+			# Long wrappers catch in a broken line along the gutter.
+			yaw += sin(2.0 * (street.z - yaw)) * street.y
 		for pile: Vector4 in piles:  # the carpet runs over the heaps too (as the flat one does)
 			var dd: float = Vector2(lx - pile.x, lz - pile.y).length() / pile.z
 			if dd < 1.0:
 				y = maxf(y, gh + pile.w * sqrt(1.0 - dd * dd) * pile_k * 0.9)
-		var bas := Basis(Vector3.UP, rng.randf() * TAU)
-		if m >= 4:
-			bas = bas * Basis(Vector3.RIGHT, PI * 0.5)  # small items lie on their side
-			y += 0.04
-		var tilt: float = rng.randf_range(-0.25, 0.25)
-		var scl: float = rng.randf_range(0.7, 1.3) if m < 4 else rng.randf_range(0.8, 1.0)
-		var col: Color = _color(rng) if m < 4 else Color.WHITE
+		var bas := ground * Basis(Vector3.UP, yaw)
 		if _art and m < 4:
 			# [art3] a kind for this spot: paper and cardboard in the drifts, small dark stuff between
-			var drift: float = smoothstep(0.44, 0.60, _grid_h(zg, lx, lz))
-			var pick: float = lr.randf() * lerpf(w_gap, w_drift, drift)
+			var drift: float = smoothstep(0.44, 0.60, _grid_h(zg, lx, lz) + street.y * 0.17)
+			var pick: float = paint.x * lerpf(w_gap, w_drift, drift)
 			var kind: int = KINDS.size() - 1
 			for ki: int in KINDS.size():
 				pick -= lerpf(float(KINDS[ki][3]), float(KINDS[ki][2]), drift)
 				if pick <= 0.0:
 					kind = ki
 					break
-			y += SHEET_LIFT
 			var kd2: Array = KINDS[kind]
-			var grow: float = scl * lerpf(0.8, 1.05, drift)
-			bas = bas.rotated(Vector3.RIGHT, tilt * SHEET_TILT) * Basis.from_scale(Vector3(float(kd2[0]) * grow, (float(kd2[0]) + float(kd2[1])) * 0.5 * grow, float(kd2[1]) * grow))
-			var v: float = lr.randf_range(0.62, 1.0) * lerpf(0.8, 1.0, drift)
-			var warm: float = lr.randf_range(-0.05, 0.05)
+			var grow: float = scl * lerpf(0.8, 1.05, drift) * (1.0 + street.y * 0.23)
+			var size := Vector2(float(kd2[0]), float(kd2[1])) * grow
+			var roll: float = tilt * 0.25
+			# Seat the low edge and lift the opposite side a few mm.
+			y += 0.004 + layer * 0.009 + absf(sin(roll)) * size.y * 0.5
+			bas = bas * Basis(Vector3.RIGHT, roll) * Basis.from_scale(Vector3(size.x, (size.x + size.y) * 0.5 * FOLDS[kind], size.y))
+			var v: float = paint.y * lerpf(0.8, 1.0, drift)
+			var warm: float = paint.z
 			col = Color(v * (1.0 + warm), v, v * (1.0 - warm), (float(kind) + 0.5) / 16.0)
+			m = 0
+		elif _art:
+			m = ITEM_SLOTS[m - 4]
+			var upright := tilt < -0.19 and street.y >= 0.0
+			if not upright:
+				bas *= Basis(Vector3.RIGHT, PI * 0.5)
+			scl *= 1.0 + street.y * 0.23
+			bas = bas.scaled(Vector3.ONE * scl)
+			y += (_seats[m].x if upright else _seats[m].y) * scl
+			# The scanned tin's shared piece shader has a 12 mm sink.
+			y += 0.009 if m == 3 else -0.002
 		else:
+			if m >= 4:
+				bas *= Basis(Vector3.RIGHT, PI * 0.5)
+				y += 0.04
 			bas = bas.rotated(Vector3.RIGHT, tilt)
 			bas = bas.scaled(Vector3.ONE * scl)
 			col.a = 1.0
-		if _art:
-			m = 0 if m < 4 else ITEM_SLOTS[m - 4]
 		raw.append_array([bas.x.x, bas.y.x, bas.z.x, lx, bas.x.y, bas.y.y, bas.z.y, y, bas.x.z, bas.y.z, bas.z.z, lz, col.r, col.g, col.b, col.a])
 		raw_m.append(m)
 		raw_p.append(xf * Vector3(lx, y, lz))
@@ -484,6 +604,8 @@ func _apply_cell(c: int, data: Dictionary) -> void:
 		mmi.visibility_range_end_margin = 4.0
 		if mm.use_colors:
 			mmi.material_override = _litter_material() if _art else _carpet()
+		elif _item_mats.has(m):
+			mmi.material_override = _item_mats[m]
 		node.add_child(mmi)
 		mms.append(mm)
 	var alive := PackedByteArray()
@@ -508,7 +630,13 @@ func _height_grid(dir: Vector3, f: Basis, origin: Vector3) -> PackedFloat32Array
 	return out
 
 
-func _grid_h(hg: PackedFloat32Array, lx: float, lz: float) -> float:
+## Only the bank uses this output. Reuse it for a whole cell and keep
+## the original scalar height at full precision for the scoop and drift.
+class BankSeat:
+	var basis := Basis.IDENTITY
+
+
+static func _grid_h(hg: PackedFloat32Array, lx: float, lz: float, bank: BankSeat = null) -> float:
 	var step: float = CELL_R * 2.0 / float(HG_N - 1)
 	var u: float = clampf((lx + CELL_R) / step, 0.0, HG_N - 1.001)
 	var v: float = clampf((lz + CELL_R) / step, 0.0, HG_N - 1.001)
@@ -516,8 +644,22 @@ func _grid_h(hg: PackedFloat32Array, lx: float, lz: float) -> float:
 	var j: int = int(v)
 	var fu: float = u - i
 	var fv: float = v - j
-	var a: float = lerpf(hg[j * HG_N + i], hg[j * HG_N + i + 1], fu)
-	var b: float = lerpf(hg[(j + 1) * HG_N + i], hg[(j + 1) * HG_N + i + 1], fu)
+	var k := j * HG_N + i
+	var a0 := hg[k]
+	var a1 := hg[k + 1]
+	var b0 := hg[k + HG_N]
+	var b1 := hg[k + HG_N + 1]
+	var a := lerpf(a0, a1, fu)
+	var b := lerpf(b0, b1, fu)
+	if bank != null:
+		# The four heights also give both slopes. Rotate the entire pose,
+		# including a rolled tin. Ignore the globe's slight curvature.
+		var dx := lerpf(a1 - a0, b1 - b0, fv)
+		var dz := b - a
+		if dx * dx + dz * dz < 0.0001 * step * step:
+			bank.basis = Basis.IDENTITY
+		else:
+			bank.basis = Basis(Quaternion(Vector3.UP, Vector3(-dx, step, -dz).normalized()))
 	return lerpf(a, b, fv)
 
 
@@ -539,36 +681,52 @@ func _carpet() -> StandardMaterial3D:
 	return mat
 
 
-## Patch's scoop / a robot's: hides the pieces within radius of a world point. Returns the count.
+## Only Lumi's scoop sets the origin of the next finishing wave.
 func sweep(pos: Vector3, radius: float) -> int:
 	if grid == null:
 		return 0
-	var n: int = 0
-	var r2: float = radius * radius
 	_sweep_pos = pos
 	_sweep_at = _now()
+	return sweep_lane(pos, pos, radius)
+
+
+## Both ends of a worker's short pass lie in the same hex. Visit its
+## overlapping bins once and pull each scrap towards the nearest brush point.
+func sweep_lane(start: Vector3, pos: Vector3, radius: float) -> int:
+	if grid == null or _cell.is_empty():
+		return 0
+	var n := 0
+	var r2 := radius * radius
+	var lane := start != pos
+	var reach := radius + start.distance_to(pos) * 0.5
 	var c0: int = grid.cell_at(pos)
 	var batch: Dictionary = {}
 	for c: int in grid.cells_around(c0, 1):
 		if not _cell.has(c):
 			continue
 		var cd: Dictionary = _cell[c]
-		var lp: Vector3 = (cd["inv"] as Transform3D) * pos
-		if absf(lp.y) > radius + 3.0 or Vector2(lp.x, lp.z).length() > CELL_R + radius + 1.0:
+		var inv: Transform3D = cd["inv"]
+		var lp := inv * pos
+		var first := inv * start if lane else lp
+		var mid := (first + lp) * 0.5
+		if absf(mid.y) > reach + 3.0 or Vector2(mid.x, mid.z).length() > CELL_R + reach + 1.0:
 			continue
 		var bins: Dictionary = cd["bins"]
 		var wpos: PackedVector3Array = cd["pos"]
 		var alive: PackedByteArray = cd["alive"]
-		var b0 := Vector2i(floori((lp.x - radius) / BIN_M), floori((lp.z - radius) / BIN_M))
-		var b1 := Vector2i(floori((lp.x + radius) / BIN_M), floori((lp.z + radius) / BIN_M))
+		var b0 := Vector2i(floori((minf(first.x, lp.x) - radius) / BIN_M), floori((minf(first.z, lp.z) - radius) / BIN_M))
+		var b1 := Vector2i(floori((maxf(first.x, lp.x) + radius) / BIN_M), floori((maxf(first.z, lp.z) + radius) / BIN_M))
 		for bz: int in range(b0.y, b1.y + 1):
 			for bx: int in range(b0.x, b1.x + 1):
 				var key := Vector2i(bx, bz)
 				if not bins.has(key):
 					continue
 				for i: int in bins[key]:
-					if alive[i] == 1 and wpos[i].distance_squared_to(pos) <= r2:
-						_hide(cd, i, SCOOP_S, (cd["inv"] as Transform3D) * pos, batch)
+					if alive[i] == 0:
+						continue
+					var mouth := Geometry3D.get_closest_point_to_segment(wpos[i], start, pos) if lane else pos
+					if wpos[i].distance_squared_to(mouth) <= r2:
+						_hide(cd, i, SCOOP_S, inv * mouth if lane else lp, batch)
 						alive[i] = 0
 						n += 1
 	return n
@@ -594,6 +752,7 @@ func _hide(cd: Dictionary, i: int, dur: float = 0.0, mouth: Vector3 = Vector3.IN
 	var f: Dictionary = batch.get(mm, {})
 	if f.is_empty():
 		f = {"mm": mm, "slots": PackedInt32Array(), "xfs": [], "to": PackedVector3Array(),
+			"paper": mouth != Vector3.INF and mm.use_colors,
 			"delay": PackedFloat32Array(), "dur": dur, "t": 0.0, "lo": 0, "hi": 0, "node": null}
 		batch[mm] = f
 		_fades.append(f)
@@ -678,6 +837,7 @@ func _step_fades(delta: float) -> void:
 			var delay: PackedFloat32Array = f["delay"]
 			var xfs: Array = f["xfs"]
 			var to: PackedVector3Array = f["to"]
+			var paper: bool = f.get("paper", false)
 			var hi: int = f["hi"]
 			while hi < slots.size() and delay[hi] <= t:
 				hi += 1
@@ -689,8 +849,11 @@ func _step_fades(delta: float) -> void:
 					if j == lo:
 						lo += 1
 					continue
-				var e: float = u * u * (3.0 - 2.0 * u)
 				var xf: Transform3D = xfs[j]
+				if paper:
+					_set_xf(mm, slots[j], swept_sheet(xf, to[j], u))
+					continue
+				var e: float = u * u * (3.0 - 2.0 * u)
 				_set_xf(mm, slots[j], Transform3D(xf.basis.scaled(Vector3.ONE * (1.0 - e)),
 					xf.origin.lerp(to[j], e)))
 			f["lo"] = lo

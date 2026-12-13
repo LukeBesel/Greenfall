@@ -93,6 +93,10 @@ static func tab_visible(id: String, w: Node = null) -> bool:
 		return false
 	if DevHooks.has("bench-all"):
 		return true
+	# A finished hull unlocks this section even if the local yard has no
+	# wake history. Check it before trusting a cached Windpump unlock.
+	if id == "rockets" and not RocketTiers.can_refit():
+		return false
 	if _gates.has(id):
 		return tab_open(id)
 	if not BenchTiers.tab_open(id):  # [v1guide] Bots, Research, Requests: a workbench tier opens them
@@ -134,6 +138,9 @@ var _alloc: AllocationBoard
 var build_at: Callable = func() -> Vector3: return Vector3.ZERO
 ## [v10pace] "" = the workbench; a SOLO_TABS id = that machine's own screen (set before _ready).
 var solo: String = ""
+var _first_bay_open := true
+var _offered_crew_tool := false
+var _offered_sale_tool := false
 
 
 func _ready() -> void:
@@ -170,7 +177,7 @@ func _ready() -> void:
 	header.add_child(sp)
 	# [money] [ui2] The currencies, same icons and size: cubes, parts ([v13goals] no seeds).
 	for cur: String in Currencies.IDS:
-		header.add_child(CurrencyIcon.new(cur, 24.0, Inst.CREAM))  # [g7] one ink for the counters
+		header.add_child(CurrencyIcon.new(cur, 26.0))
 		var l: Label = HoloFrame.mono_label("0", 21, Color.WHITE)
 		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		header.add_child(l)
@@ -449,17 +456,48 @@ func _relayout() -> void:
 ## happens at the bench opens on its row (Objectives.step_target).
 func objective_row() -> Array:
 	var w: Node = fleet.world if fleet else null
+	var tutorial := w.get("tutorial") as Tutorial if w else null
+	# The checklist still owns the card while the three-load objective
+	# counts in the background. Focus the same purchase the card suggests.
+	if solo == "" and tutorial and tutorial.suggests_chest() and tab_visible("patch", w):
+		return ["patch", "compartment_size"]
 	var obj: Objectives = w.get("objectives") as Objectives if w else null
 	if obj == null:
 		return []
 	var r: Array = obj.bench_row()
 	if r.size() < 2:
-		return []
+		# A voluntary visit should match Juno's offer even if the last
+		# visit ended on a different row. Keep the street as the waypoint.
+		if solo == "bots" and obj.current().get("_scoopie_offer", false):
+			return ["bots", "build_scoopie"]
+		if solo.is_empty() and not _offered_sale_tool:
+			var offers := Objectives.sale_tools(obj.current())
+			if not offers.is_empty() and tab_visible("patch", w):
+				return ["patch", offers[0]]
+		return _crew_tool_row(obj)
 	if solo != "":  # [v10pace] a machine's own screen: only its own rows
 		return r if str(r[0]) == solo else []
 	if not tab_visible(str(r[0]), w):
 		return []
 	return r
+
+
+## After the first automatic sale, Lumi can spend time scooping instead of
+## delivering bales. Offer the first extra grab on a voluntary bench visit.
+## Leave the street marked and the Bot Bay and mission rows untouched.
+func _crew_tool_row(obj: Objectives) -> Array:
+	if _offered_crew_tool or solo != "" or not fleet is SphereFleet or PlanetCfg.current != "verdance":
+		return []
+	var sf := fleet as SphereFleet
+	if not sf.crew or sf.here_hub() != sf.crew.hub_cell or GameState.crew_sale_rate() <= 0.0:
+		return []
+	var task := obj.current()
+	if task.get("id") != "hex10" or obj.value_of(task) >= obj.target_of(task):
+		return []
+	var id := Pace.UP_SCOOP_SIZE
+	if GameState.level_of(id) != 0 or not Economy.is_unlocked(id) or not GameState.can_afford("cubes", Economy.upgrade_cost(id)):
+		return []
+	return ["patch", id] if tab_visible("patch", fleet.world) else []
 
 
 func open_screen() -> void:
@@ -468,12 +506,24 @@ func open_screen() -> void:
 		_tab = "patch"
 		_populate()
 	var orow: Array = objective_row()  # [v1guide] straight to what the objective card asks for
+	var intro: BotFabricator
+	if solo == "bots":
+		if orow.is_empty() and fleet:
+			intro = BotFabricator.pending_intro(fleet.world)
+		orow = ["bots", "fabricator"] if intro else BenchBots.opening_row(fleet, orow, _first_bay_open)
+		_first_bay_open = false  # Each Bot Bay keeps its own screen and selected row.
 	if not orow.is_empty():
 		if str(orow[0]) != _tab:
 			_tab = str(orow[0])
 			_populate()
 		if _panel is ListDetail:
-			(_panel as ListDetail).select_id(str(orow[1]))
+			var selected := (_panel as ListDetail).select_id(str(orow[1]))
+			if selected and orow[0] == "patch" and orow[1] in ["carry_stack", "compactor_pressure"]:
+				_offered_sale_tool = true
+			if selected and orow == ["patch", Pace.UP_SCOOP_SIZE]:
+				_offered_crew_tool = true
+			if selected and intro:
+				intro.controls_seen()
 	_style_tabs()  # [onboard] the Requests tab appears once the board is open
 	_root.visible = true
 	_refresh_all()
@@ -493,6 +543,15 @@ func _input(event: InputEvent) -> void:
 	# Handled here (before GUI focus navigation) because Tab is also ui_focus_next.
 	if event.is_action_pressed("open_upgrades"):
 		close_screen()
+		get_viewport().set_input_as_handled()
+		return
+	# A click on blank glass or a live list rebuild can leave nothing
+	# focused. Use the first direction to recover, without skipping a row.
+	if get_viewport().gui_get_focus_owner() == null and (
+		event.is_action_pressed("ui_down") or event.is_action_pressed("ui_up")
+		or event.is_action_pressed("ui_left") or event.is_action_pressed("ui_right")
+	):
+		_focus_default()
 		get_viewport().set_input_as_handled()
 		return
 	if solo == "" and (event.is_action_pressed("ui_tab_next") or event.is_action_pressed("ui_tab_prev")):
@@ -529,8 +588,8 @@ func _unhandled_input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
 	if not is_open:
 		return
-	_currency.text = Currencies.have("cubes")  # [v10ui] one text for a balance everywhere
-	_parts_lbl.text = Currencies.have("parts")
+	_currency.text = Currencies.exact_text(GameState.get_currency("cubes").to_float())
+	_parts_lbl.text = Currencies.exact_text(GameState.get_currency("parts").to_float())
 	if _seeds_lbl:
 		_seeds_lbl.text = Currencies.have("seeds")
 	_refresh_t -= delta

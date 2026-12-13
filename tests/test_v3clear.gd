@@ -33,6 +33,21 @@ func test_short_price_says_what_is_missing_and_how() -> void:
 	GameState.currencies["cubes"] = had
 
 
+func test_shopping_and_guidance_count_one_cube_or_part_from_the_displayed_balance() -> void:
+	var old := GameState.currencies.duplicate(true)
+	var planet := PlanetCfg.current
+	PlanetCfg.current = "verdance"
+	GameState.currencies["cubes"] = BigNum.from_float(49.6)
+	GameState.currencies["parts"] = BigNum.from_float(3)
+	assert_eq(ListDetail.need_text({"cubes": 50}), "You still need 1 cube.")
+	assert_eq(ListDetail.need_text({"parts": 4}), "You still need 1 part.")
+	assert_string_contains(ListDetail.short_text({"cubes": 55}), "6 cubes.")
+	assert_string_contains(ListDetail.short_text({"cubes": 50, "parts": 4}), "1 cube, 1 part.")
+	assert_eq(ListDetail.need_text({"cubes": 40}), "")
+	PlanetCfg.current = planet
+	GameState.currencies = old
+
+
 func test_card_shows_the_situation_hint_under_the_why() -> void:  # [v6story] the reason stays (owner item 60)
 	var o := Objectives.new()
 	o.chain = [{"id": "dump3", "text": "Fill the trash bin 3 times", "desc": "Hold {scoop} to pick up trash.", "type": "stat", "key": "junk_dumps", "target": 3}]
@@ -63,3 +78,113 @@ func test_early_texts_are_short_and_verb_first() -> void:
 		assert_lt(str(d["text"]).split(" ").size(), 8, "short title: %s" % d["text"])
 	for s: Dictionary in Tutorial.STEPS:
 		assert_false(str(s["text"]).to_lower().contains("junk"), "plain words: %s" % s["text"])
+
+
+class Pilot extends Patch:
+	func _ready() -> void:
+		process_mode = PROCESS_MODE_DISABLED
+
+
+class OpeningYard extends Node:
+	var patch := Pilot.new()
+	var depot := Node3D.new()
+	func bench_pos() -> Vector3:
+		return Vector3(2, 0, 3)
+
+
+func test_baler_and_juno_instructions_follow_the_price_and_the_load() -> void:
+	var old := [GameState.upgrades, GameState.currencies, GameState.flags, GameState.stats, Pace.heavy_at, PlanetCfg.current]
+	GameState.upgrades = {"compartment_size": 1}
+	GameState.currencies = {}
+	GameState.flags = {}
+	GameState.stats = {"cubes_cashed": 3}
+	Pace.heavy_at = 0
+	PlanetCfg.current = "verdance"
+	var yard := OpeningYard.new()
+	add_child_autofree(yard)
+	yard.add_child(yard.patch)
+	yard.add_child(yard.depot)
+	var o: Objectives = autofree(Objectives.new())
+	o.world = yard
+	o.revealed = true
+	for task: Dictionary in Economy.read_json("res://data/objectives.json").objectives:
+		if task.id in ["baler", "glim"]:
+			o.chain.append(task)
+	var panel: GoalsPanel = add_child_autofree(GoalsPanel.new())
+	panel.process_mode = Node.PROCESS_MODE_DISABLED
+	var card := panel.objective
+	card.objectives = o
+	card.refresh(false)
+	var cost := o.step_price()
+	GameState.currencies["cubes"] = BigNum.from_float(cost.cubes - 1.0)
+	card._process(ObjectiveCard.WHY_S + 1.0)
+	assert_eq(o.step_target(o.current()).to, "hex")
+	assert_eq(card._title.text, tr("Save up for the Baler"))
+	assert_true(card._chips.visible)
+	GameState.currencies["cubes"] = BigNum.from_float(cost.cubes)
+	card._process(0.1)
+	assert_eq(o.step_target(o.current()).row, ["patch", "baler"])
+	assert_eq(o.step_target(o.current()).to, "bench")
+	assert_eq(card._title.text, tr("Buy the Baler"))
+	assert_true(card._why.visible and not card._chips.visible)
+	assert_string_contains(card._why.text, tr("Upgrades"))
+	panel.expanded = true
+	card._process(0.1)
+	assert_eq(card._why.text, tr("Workbench") + "  ·  " + tr("Upgrades"))
+	# A different purchase can put the price out of reach again.
+	GameState.currencies["cubes"] = BigNum.from_float(1.0)
+	card._process(0.1)
+	assert_eq(card._title.text, tr("Save up for the Baler"))
+	assert_true(card._chips.visible)
+	assert_eq(card._why.text, tr("Empty your chest at the bin to earn cubes."))
+	panel.expanded = false
+
+	GameState.upgrades["baler"] = 1
+	o.step = 1
+	card.refresh(false)
+	cost = o.step_price()
+	GameState.currencies["parts"] = BigNum.from_float(cost.parts - 1.0)
+	GameState.currencies["cubes"] = BigNum.from_float(cost.cubes - 1.0)
+	o.situation = o.situation_hint()
+	card._process(0.1)
+	assert_eq(card._why.text, tr("Dig up parts, or find them in trash."))
+	GameState.currencies["parts"] = BigNum.from_float(cost.parts)
+	o.situation = o.situation_hint()
+	card._process(0.1)
+	assert_eq(card._why.text, tr("Sell bales at the scale for cubes."))
+	yard.patch.compartment.fill = yard.patch.capacity()
+	o._was_full = true
+	o.situation = o.situation_hint()
+	card._process(0.1)
+	assert_string_contains(card.read()[2], Settings.glyph("cube"))
+	yard.patch._cubing = 0.3
+	card._process(0.1)
+	assert_false(card._hint_row.visible, "the press started between objective checks")
+	yard.patch._cubing = 0.0
+	yard.patch.compartment.fill = 0.0
+	o.situation = o.situation_hint()
+	card._process(0.1)
+	assert_false(card._hint_row.visible, "no second press requested after ejection")
+	assert_true(card._chips.visible)
+	yard.patch.carried.append(autofree(JunkCube.new()))
+	o.situation = o.situation_hint()
+	card._process(0.1)
+	assert_eq(o.step_target(o.current()).to, "depot")
+	assert_eq(card._why.text, tr("Carry your bale to the scale by the bin."))
+	assert_true(card._why.visible and card._chips.visible)
+	card._process(ObjectiveCard.WHY_S - 1.5)
+	yard.patch.carried.clear()
+	GameState.currencies["cubes"] = BigNum.from_float(cost.cubes)
+	o.situation = o.situation_hint()
+	card._process(0.1)
+	assert_eq(o.step_target(o.current()).row, ["build", "glim"])
+	assert_eq(o.step_target(o.current()).to, "bench")
+	card._process(2.0)
+	assert_true(card._why.visible and not card._chips.visible)
+	assert_eq(card._why.text, tr(str(o.current().desc)))
+	GameState.upgrades = old[0]
+	GameState.currencies = old[1]
+	GameState.flags = old[2]
+	GameState.stats = old[3]
+	Pace.heavy_at = old[4]
+	PlanetCfg.current = old[5]

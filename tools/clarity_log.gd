@@ -29,6 +29,8 @@ var world: Node
 var _t: float = 0.0
 var _last_card: String = ""
 var _last_prompt: String = ""
+var _last_departure := ""
+var _departure_s := -1.0
 var _empty_since: float = -1.0
 var _worst_empty: float = 0.0
 var _cards: int = 0
@@ -57,8 +59,12 @@ const MISMATCH_S: float = 4.0
 const MISMATCH_M: float = 10.0  # the beam stands on open ground by its place (TargetReach.beacon_point)
 const LOAD_S: float = 3.0
 const REACH_EVERY_S: float = 5.0
+# Each Continue or flight installs a fresh local log. Strict runs
+# have a single process, so a landing must not erase earlier faults.
+static var run_faults: int = 0
 var _faults: Dictionary = {}  # kind -> count
 var _bar_starts: int = 0
+var _cradle_starts := 0
 var _last_guides: String = "-"
 var _two_t: float = 0.0
 var _cards_t: float = 0.0
@@ -168,6 +174,42 @@ func _say(s: String) -> void:
 	print("[clarity] %5.1f min  %s" % [_minutes(), s.replace("\n", " / ")])
 
 
+## Opt-in playtest splits. Keep the card ID stable while numbers change.
+## Compare Lumi's own pickups with crew production. Sales at the depot
+## can include robot deliveries. A long interval is for review, never a fault.
+func departure_sample() -> String:
+	if Homeward.current_planet() != 0 or Homeward.world_of(1) >= 0 or OnePlanet.on():
+		return ""
+	var ob := world.get("objectives") as Objectives if world else null
+	var task := str(ob.current().get("id", "-")) if ob else "-"
+	var installed := Homeward.drive() >= 5
+	var funded := not installed and Homeward.cost_ok(Homeward.drive_def(5).cost)
+	var phase := "saving"
+	if installed:
+		if world and world.get("launching") == true:
+			phase = "boarding"
+		else:
+			phase = "installed" if not SystemMap.launch_blocker(world, 1).is_empty() else "launchable"
+	elif funded:
+		phase = "funded" if not Homeward.drive_blocker(Homeward.at_home_site(world)).is_empty() else "buyable"
+	var split := "task=%s bases=%d repairs=%d survey=%d drive=%s" % [task,
+		HubPlan.restored_main("verdance"), int(Homeward.repair_blocker().is_empty()),
+		int(Homeward.leave_ready(0)), phase]
+	var now := float(GameState.stats.get("time_played", 0.0))
+	if split == _last_departure and now >= _departure_s and now - _departure_s < 60.0:
+		return ""
+	_departure_s = now
+	_last_departure = split
+	var sites := OrbitSites.of(world)
+	var blocks := sites.sm.live_counts() if sites and sites.sm else Vector2i.ZERO
+	var activity := "walked=%.0f sales=%d robots=%d scoops=%d crew_bales=%d" % [
+		float(GameState.stats.get("distance_m", 0.0)), int(GameState.stats.get("cubes_cashed", 0)),
+		int(GameState.stats.get("robots_built", 0)), int(GameState.stats.get("junk_scooped", 0)),
+		int(GameState.stats.get("robot_bales", 0))]
+	return "departure t=%.1f %s %s blocks=%d/%d cubes=%.0f parts=%.0f" % [now, split, activity, blocks.x, blocks.y,
+		GameState.get_currency("cubes").to_float(), GameState.get_currency("parts").to_float()]
+
+
 func _process(delta: float) -> void:
 	if world == null:
 		return
@@ -183,25 +225,30 @@ func _process(delta: float) -> void:
 	# when the game asks for it: the bar paces them, and what the player sees is what counts.
 	var sb: Subtitles = Subtitles.current
 	if sb != null and is_instance_valid(sb):
+		if _cradle_starts < sb.cradle_starts:
+			_cradle_starts = sb.cradle_starts
+			_say("Cradle %d (%s): %s" % [_cradle_starts, sb._cur.get("speaker", ""), sb.current_text()])
 		while _bar_starts < sb.starts_total:
 			_bar_starts += 1
+			if _bar_starts == sb.starts_total:
+				_say("bar %d (%s): %s" % [_bar_starts, sb._cur.get("speaker", ""), sb.current_text()])
 			_message()
 	if DevHooks.has("clarity-quit-at-far") and not _summed:  # New Game to the first far base, then the verdict
 		var os_: OrbitSites = OrbitSites.of(world)
 		if os_ and os_.purpose and os_.purpose.site > 0:
 			_say("arrived at a far base (site %d): the run ends here" % os_.purpose.site)
 			_summary()
-			get_tree().quit(1 if DevHooks.has("clarity-strict") and fault_count() > 0 else 0)
+			get_tree().quit(1 if DevHooks.has("clarity-strict") and run_faults > 0 else 0)
 			return
 	if _load_done and DevHooks.has("clarity-load-quit") and not _summed:
 		_load_quit_t += delta
 		if _load_quit_t >= 3.0:
 			_summary()
-			get_tree().quit(1 if DevHooks.has("clarity-strict") and fault_count() > 0 else 0)
+			get_tree().quit(1 if DevHooks.has("clarity-strict") and run_faults > 0 else 0)
 			return
 	if _quit_at > 0.0 and float(DevHooks.get("_elapsed")) >= _quit_at and not _summed:
 		_summary()
-		if DevHooks.has("clarity-strict") and fault_count() > 0:
+		if DevHooks.has("clarity-strict") and run_faults > 0:
 			get_tree().quit(1)
 			return
 	if not _nudge_hooked and world.get("objectives") is Objectives:
@@ -214,14 +261,18 @@ func _process(delta: float) -> void:
 		var ob: Variant = world.get("objectives")
 		if ob is Objectives:
 			_obj_hooked = true
+			# Wait for the card to confirm whether it took the survey receipt.
 			(ob as Objectives).completed.connect(func(_i: int) -> void:
 				if (ob as Objectives).last_notice != "":
 					_toasts += 1
-					_say("toast(goal): " + (ob as Objectives).last_notice))
+					_say("toast(goal): " + (ob as Objectives).last_notice), CONNECT_DEFERRED)
 	_t -= delta / maxf(Engine.time_scale, 0.001)
 	if _t > 0.0:
 		return
 	_t = POLL_S
+	var entry := departure_sample()
+	if not entry.is_empty():
+		_say(entry)
 	var card: String = card_text(world, false)
 	if card != _last_card:
 		_last_card = card
@@ -278,7 +329,7 @@ func _bar_toast() -> void:
 	if s == null or not is_instance_valid(s):
 		return
 	var cur: Dictionary = s.get("_cur")
-	var text: String = str(cur.get("text", "")) if str(cur.get("speaker", "")).begins_with("toast:") else ""
+	var text: String = str(cur.get("notice", cur.get("text", ""))) if str(cur.get("speaker", "")).begins_with("toast:") else ""
 	if text == _last_bar:
 		return
 	_last_bar = text
@@ -322,6 +373,7 @@ func _lost_check(now: float, card: String, beam: String, prompt: String) -> void
 
 
 func _fault(kind: String, text: String) -> void:
+	run_faults += 1
 	_faults[kind] = int(_faults.get(kind, 0)) + 1
 	_say("FAULT(%s): %s" % [kind, text])
 
@@ -337,8 +389,8 @@ func fault_count() -> int:
 ## TutorialMarker. (The outlined hex is the ground the card's step is about, not a pointer.)
 static func guides(tree: SceneTree, w: Node = null) -> PackedStringArray:
 	var out: PackedStringArray = []
-	for wp: Waypoint in Waypoint.showing():
-		out.append("beam + trail" if wp.trail_shown() else "beam")
+	for _wp: Waypoint in Waypoint.showing():
+		out.append("beam")
 	for n: Node in tree.get_nodes_in_group("guide_3d"):
 		if n is TutorialMarker and (n as TutorialMarker).shown_alpha() > 0.2:
 			out.append("marker")
@@ -368,6 +420,10 @@ static func cards(w: Node) -> PackedStringArray:
 ## Command view (the beam is hidden there on purpose).
 func _guide_off() -> bool:
 	var hud: Variant = world.get("hud")
+	# A landing title hides both the job card and Waypoint while the
+	# wallet's layer remains visible. Judge the target once they return.
+	if hud is HUD and (hud as HUD).all_held():
+		return true
 	if hud is CanvasLayer and not (hud as CanvasLayer).visible:
 		return true
 	if world.has_method("any_modal_open") and bool(world.call("any_modal_open")):
@@ -495,6 +551,9 @@ static func card_text(w: Node, with_count: bool = true) -> String:
 		parts.append(rd[0])
 		if wl and wl.visible and wl.text != "":
 			parts.append(wl.text)
+		elif oc._reward_row.visible and rd[1] != "":
+			# A compact price or payment can outlive the directions above it.
+			parts.append(rd[1].rsplit("\n", true, 1)[-1])
 		if rd[2] != "":
 			parts.append("> " + rd[2])
 		if with_count and rd[3] != "":
@@ -563,6 +622,8 @@ func _summary() -> void:
 	if _summed:
 		return
 	_summed = true
+	if run_faults > fault_count():
+		_say("route: %d total guide faults across scenes" % run_faults)
 	var fk: Array = _faults.keys()
 	fk.sort()
 	var fl: PackedStringArray = []

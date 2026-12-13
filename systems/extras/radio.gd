@@ -144,7 +144,8 @@ static func play(id: String) -> bool:
 		if id != "" and id != Tunes.SHUFFLE and id != Tunes.OFF and not Tunes.play(id):
 			return false
 		if id == Tunes.SHUFFLE:
-			Tunes.shuffle()
+			if not Tunes.shuffle():
+				return false
 		elif id == Tunes.OFF:  # [v10snd] the radio's Stop
 			Tunes.off()
 		elif id == "":
@@ -170,6 +171,17 @@ static func play(id: String) -> bool:
 
 # --- Live node --------------------------------------------------------------------------
 
+## Use the same player and reach point as the live E prompt. Opening the
+## collection in another menu never grants access to a distant CD player.
+func in_reach() -> bool:
+	if not is_visible_in_tree() or not YardBuilds.built("radio") or not is_instance_valid(world):
+		return false
+	if not is_instance_valid(_anchor) or not _anchor.is_visible_in_tree():
+		return false
+	var patch := world.get("patch") as Node3D
+	return is_instance_valid(patch) and patch.is_inside_tree() and OrbitUp.ground_dist(_anchor.global_position, patch.global_position) < REACH
+
+
 func setup(p_world: Node) -> void:
 	world = p_world
 	name = "Radio"
@@ -184,7 +196,7 @@ func setup(p_world: Node) -> void:
 	if world.get("interactables") != null:
 		(world.interactables as Interactables).register(anchor, REACH,
 			func() -> String: return tr("E   CD player: %s") % (tr("stopped") if playing() == Tunes.OFF else (tr(title(playing())) if playing() != "" else tr("mood music"))),  # [camp] owner: it is a CD player
-			func() -> void: ExtrasPanel.open_for(world, "radio"),
+			_open_player,
 			func() -> bool: return visible)  # [camp] only once it's built
 	set_built(YardBuilds.built("radio"), false)  # [camp]
 	# Quietly catch up on songs earned before this build (no toast burst on load).
@@ -193,8 +205,32 @@ func setup(p_world: Node) -> void:
 	var td: Node = Tunes.director()  # [tunes] the CD player's songs come from here
 	if td:
 		td.set("radio_source", self)
-	if playing() != "" and (is_unlocked(playing()) or playing() == Tunes.SHUFFLE or playing() == Tunes.OFF or Tunes.is_found(playing())):
-		play(playing())  # [tunes] routes CDs too
+		td.set("listener", world.get("patch") as Node3D)
+	_restore_selection()
+
+
+## Restore the deck's own saved selection even while Lumi is elsewhere.
+## This isn't a new button press and mustn't increment radio_plays.
+func _open_player() -> void:
+	if Tunes.radio_open() and world.has_node("TunesPicker"):
+		Tunes.open_picker(world)
+	else:
+		ExtrasPanel.open_for(world, "radio")
+
+
+func _restore_selection() -> void:
+	var saved := playing()
+	var td := Tunes.director()
+	var mode := ""
+	if saved == Tunes.OFF or Tunes.can_play_anywhere(saved):
+		mode = saved
+	elif visible and Tunes.first_cd_found():
+		if saved == Tunes.SHUFFLE or (Tunes.is_found(saved) and Tunes.has_file(saved)):
+			mode = saved
+		elif is_unlocked(saved):  # legacy synth radio saves
+			Audio.play_track(saved)
+	if td:
+		td.call("set_radio", mode, true)
 
 
 ## [camp] Shows the radio once it's built (live: it drops onto its crate with a puff).
@@ -204,6 +240,7 @@ func set_built(on: bool, animate: bool) -> void:
 		_anchor.visible = on
 	if not on or not animate:
 		return
+	_restore_selection()
 	# It drops along its own up onto the spot it stands on. (On the round world "y = 0" is not the
 	# ground: the bought CD Player left its spot until the next load.)
 	var rest: Vector3 = position
@@ -214,10 +251,16 @@ func set_built(on: bool, animate: bool) -> void:
 
 
 func _exit_tree() -> void:
-	# Leaving the district (title screen, travel): the next scene sets its own music.
+	# The director outlives the scene. Release only this yard's references.
+	var td := Tunes.director()
+	if td and td.get("radio_source") != self:
+		return
 	Audio.stop_track()
-	if not Tunes.glim_music():  # [tunes] before Glim's Music upgrade the CDs play only here
-		Tunes.stop()
+	if td:
+		td.set("radio_source", null)
+		td.set("listener", null)
+		if not Tunes.glim_music():
+			td.call("set_radio", "", true)
 
 
 func _process(delta: float) -> void:

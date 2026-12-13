@@ -1,0 +1,16 @@
+{
+  "objectives": [
+    {"id": "rime_camp", "text": "Clean 3 hexes on Rime", "type": "stat", "key": "hexes_cleaned", "target": 3,
+     "desc": "Find the steam rising beyond Drill Camp.",
+     "lines": ["I thought this moon had frozen solid. Look at that steam, Lumi."]},
+    {"hub": 2}, {"hub": 3}, {"hub": 4},
+    {"id": "rime_pipes", "text": "Clean 10% of Rime", "type": "planet_pct", "target": 0.1,
+     "desc": "Trace the pipes that carried heat out of the lake.",
+     "lines": ["The miners took heat from under the ice. The old pipes lead to Melt Works."]},
+    {"hubs": "rest"},
+    {"id": "rime_exit", "text": "Clean 25% of Rime", "type": "planet_pct", "target": 0.25,
+     "desc": "Find out who bought the heat from Rime.",
+     "lines": ["The greenhouse glass is fogging up again. The springs can keep it warm."]}
+  ],
+  "goals": []
+}

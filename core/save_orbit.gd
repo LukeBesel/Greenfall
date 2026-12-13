@@ -25,6 +25,45 @@ extends RefCounted
 const SCHEMA: int = 2
 
 
+## A field owns its last immutable save text and a copy of the packed bytes.
+## Compare the actual bytes because streaming, restoration and crew catch-up
+## can write directly into a packed array without sending dirty events.
+class PackedField:
+	# A whole number of 3-byte groups can be replaced without any '='
+	# padding between runs. Only the final block can contain a remainder.
+	const BYTES := 3 * 1024
+	const CHARS := 4 * 1024
+	var _raw := PackedByteArray()
+	var _text := ""
+
+	func encode(data: PackedByteArray) -> String:
+		if data == _raw:
+			return _text
+		if data.is_empty():
+			_text = ""  # raw_to_base64 reports an engine error on an empty buffer.
+		elif data.size() != _raw.size() or data.size() <= BYTES:
+			_text = Marshalls.raw_to_base64(data)
+		else:
+			_text = _update(data)
+		_raw = data.duplicate()
+		return _text
+
+	func _update(data: PackedByteArray) -> String:
+		var pieces := PackedStringArray()
+		var start := 0
+		for i: int in ceili(float(data.size()) / BYTES):
+			var part := data.slice(i * BYTES, (i + 1) * BYTES)
+			if part == _raw.slice(i * BYTES, (i + 1) * BYTES):
+				continue
+			if start < i:
+				pieces.append(_text.substr(start * CHARS, (i - start) * CHARS))
+			pieces.append(Marshalls.raw_to_base64(part))
+			start = i + 1
+		if start * CHARS < _text.length():
+			pieces.append(_text.substr(start * CHARS))
+		return "".join(pieces)
+
+
 ## Upgrades an older orbit dict in place, one step at a time. Returns it.
 static func migrate(od: Dictionary) -> Dictionary:
 	var v: int = int(od.get("schema", 0))

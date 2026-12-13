@@ -303,3 +303,13 @@ func test_body_centres_keep_their_own_near_ring() -> void:
 	s.settle()
 	assert_false(s.is_near(g.cell_at(b)))
 	assert_eq(s.near_cells().size(), only_view)
+
+
+func test_clean_threshold_includes_packed_five_percent_and_no_larger_float() -> void:
+	var cells := SphereCells.new(2)
+	cells.set_junk(0, 0.05)
+	cells.set_junk(1, 0.050000004)  # next higher float32
+	assert_true(SphereCells.clean_left(cells.junk[0]))
+	assert_false(cells.is_dirty(0))
+	assert_false(SphereCells.clean_left(cells.junk[1]))
+	assert_true(cells.is_dirty(1))

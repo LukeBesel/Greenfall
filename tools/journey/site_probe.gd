@@ -19,11 +19,13 @@ func _ready() -> void:
 	op.grid = grid
 	op.planet = planet
 	op.terrain = SphereTerrain.new(grid, 4471)
+	op.shore_v = 0 if "--old" in OS.get_cmdline_user_args() else JourneyGround.VERSION
+	if op.shore_v >= 4:
+		op._prepare_wend(se[int(se.size() * 0.25)], 10, op._shore_site(10), {})
 	op.cells = SphereCells.new(planet.cell_count())
 	op.cells.state = planet.state.duplicate()
 	op.cells.junk = planet.junk.duplicate()
 	op.cells.biome = planet.biome.duplicate()
-	op.shore_v = 0 if "--old" in OS.get_cmdline_user_args() else 1
 	op._place_hubs(10, false)
 	print("[probe] stats %s" % op.stats)
 	var R: float = grid.radius_m
@@ -50,7 +52,7 @@ func _ready() -> void:
 				big = maxi(big, int(sizes[body[k]]))
 				near_m = minf(near_m, grid.centers[k].angle_to(grid.centers[c]) * R)
 		line += "  nearest water %.0f m, biggest body in 600 m: %d cells" % [near_m, big]
-		if int(s["index"]) == 9:
+		if int(s["index"]) == op._shore_site(op.sites.size()):
 			line += "  walk over land (hex steps) %.0f m" % land_path_m(grid, planet, c0, c)
 			var wet: Array = []
 			for k: int in 200:
@@ -58,7 +60,7 @@ func _ready() -> void:
 				if planet.state[grid.cell_at(d)] == PlanetData.State.WATER:
 					wet.append(int(k / 199.0 * grid.centers[c0].angle_to(grid.centers[c]) * R))
 			line += "  water on the straight line at m: %s" % str(wet)
-		print(line)
+		print(line, " dir ", grid.centers[c])
 	var top: Array = sizes.keys()
 	top.sort_custom(func(a: int, b: int) -> bool: return int(sizes[a]) > int(sizes[b]))
 	for i: int in mini(8, top.size()):
@@ -68,6 +70,7 @@ func _ready() -> void:
 			if body[k] == b:
 				best = minf(best, grid.centers[k].angle_to(grid.centers[c0]) * R)
 		print("[probe] water body %d: %d cells (%.2f km2), nearest to base 1 %.0f m" % [b, sizes[b], sizes[b] * 259.8 / 1e6, best])
+	op.free()
 	get_tree().quit()
 
 

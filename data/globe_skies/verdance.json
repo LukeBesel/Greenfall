@@ -1,6 +1,24 @@
 {
   "_doc": "[sky] Verdance's sky on the globe (SkyDirector._load_planet_sky). shader: sky uniforms (a key_clean value is the healed planet's, eased by clarity). light: tints for the sun, fill, fog and moon. weather: cloud_min/max(_clean), storm_chance, storm_amount.",
-  "shader": {},
-  "light": {},
-  "weather": {}
+  "shader": {"harbour_sky": 1.0, "cloud_scale": 4.4, "horizon_day": [0.87, 0.77, 0.72], "haze_day": [0.48, 0.51, 0.56]},
+  "light": {
+    "ambient_day": [0.92, 1.04, 1.17],
+    "ambient_day_clean": [1.0, 1.06, 1.07],
+    "ambient_night": [1.14, 1.16, 1.12],
+    "fill_day": 1.18,
+    "fill_night": 1.35,
+    "sky_share": 0.68,
+    "contrast": 1.0,
+    "sun_energy": 0.84,
+    "golden_fill": 0.8,
+    "golden_exposure": 0.87,
+    "golden_shade": [0.91, 0.995, 1.025],
+    "golden_scatter": 0.18,
+    "golden_blur": 1.18,
+    "sun": [1.0, 1.02, 1.04],
+    "fog_day": [0.97, 1.01, 1.09],
+    "fog_mult": 1.13,
+    "fog_mult_clean": 1.0
+  },
+  "weather": {"start_clouds": 0.60}
 }

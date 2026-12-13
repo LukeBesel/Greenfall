@@ -1,6 +1,139 @@
 # Greenfall Roadmap
 
-Start here in a new session: `docs/PROGRESS.md` (what exists, known issues, next steps), `docs/PLAN.md` (milestones + owner feature requests), `docs/DECISIONS.md` (choices and assumptions), `docs/BUILD_PROMPT.md` (the owner's full brief).
+## Active route · December 11–13
+
+[From Workshop to Windpump](PACING.md#from-a-delayed-hire-to-a-second-crew), check whether a player recognizes the two separate payments, can carry a bale home over the deck and can tell how much the crew earned while away. A working east-bank scale should save a trip. Watch for a blocked turn on the way to the Garden Row workbench.
+
+[The second Scoopie](PACING.md#hiring-while-the-street-is-still-marked) can start before the third block clears. The Bay focuses the offer when Lumi visits. During the first three and ten blocks, watch for the cyan fill between amber clears. Check that a player can tell when the crew finished a block, when to head for the Bay, and whether to keep working instead.
+
+[The first Haul Bug](qa/verdance_opening.md#from-the-first-driver-to-the-workshop) can pick up bales Lumi leaves in the yard. Juno and the Bot Bay now count them together with the crew’s reachable loads. A stalled route no longer triggers an automatic hire. The [Fabricator upgrade](qa/verdance_reach.md#reading-the-protected-balance) shows the time saved on the robot being built and the cost of refilling savings. A finished rocket allows refits in any yard. Watch whether a new player understands when to hire a driver and whether to spend the drive reserve on faster builds.
+
+[The Garden Row road](PACING.md#the-road-signs-and-the-first-hull) has double-sided distance boards. Leaving before recovering the lift coil brings back a distance on the existing job card. Check whether a new player finds the route home by turning around, can distinguish saving for the pad from buying a larger hull and recognizes the first flight to Gantry Works. The paid assembly now clears the salvage marker, and the workbench holds back refits until the last piece is fitted.
+
+[Wend Bridge](BELLFORD.md#the-playable-route) now has a breaker, a live diagram and a moving center deck. Juno marks salvage until the repair is affordable. Empty Haul Bugs pull off the deck when their work disappears. The [Workshop to Windpump run](PACING.md#from-the-second-scoopie-to-the-windpump) records the earnings during the crossing and the walk. Check whether a new player can find the amber panel from the west bank and follow the return route through the east streets.
+
+[Early crew hires](qa/verdance_opening.md#from-the-first-driver-to-the-workshop) now count as soon as the third or tenth block clears. Juno keeps guiding cleanup while the nearby Bot Bay accepts the hire through a pile of bales. Watch for the first delivery at the wallet when turning away from the scale.
+
+[Two paid bales](PACING.md#a-choice-after-two-sales) can open a choice between a bigger stack and a better sale price. The same card keeps the third sale in view. The workbench previews the load after Chest Size, and Juno lets Lumi finish a timed press before teaching the scanner. Watch a first-time player decide whether to spend or save.
+
+[The last street](qa/verdance_reach.md#dispatch-and-restoration-on-continue) now lets a paid cleaner claim a block before the crew shuttle considers it. Continue preserves WREN's unfinished restoration report until its last page clears.
+
+[The returning crews](PACING.md#back-on-the-ground-after-orbit) sold their own bales at Bus Depot, Lake Light, Crane Court and Tank Hill. All ten towns woke and the next objective called for 40% cleanup. While the Cradle speaks, planting keeps paying and the fanfare waits. Juno now drops a hiring tip when the right worker is built in that yard. The landmark pin waits until the repair is ready. Check the transition from the arrival title to the first block using a controller.
+
+[The first trip back](qa/verdance_reach.md#finding-the-next-town-after-orbit) counts all ten towns in the rocket and both map surveys. A crew report resumes after boarding with its unread amounts. After the next survey, check whether a player can spot the marked flight, confirm it and find Home again without help.
+
+[Boarding and return](PACING.md#boarding-and-return-at-normal-speed) protect the radio from delayed gameplay calls. In the next human playtest, listen for the Gantry warning and watch whether the drive card gets the pilot to the rocket before the first interplanetary launch.
+
+[The returning crew](VISUAL_AUDIT.md#december-13--assembly-after-landing) now has a saved price and an estimated yard for the robot on the table. Both Bot Bay views show it separately from protected savings. Below the backlog warning, equally staffed Haul Bug routes favor the larger queue of reachable, unclaimed bales. Check whether a new player can follow a delivery from the estimate to the worker’s first job.
+
+[Stack Works and Garden Row](VISUAL_AUDIT.md#december-13--finding-parts-in-the-street) have a clearer buried-Part reading, a compact saved bale bonus and leafy orchard trees. The Fabricator shows the same paid build time in both views. Passing a curiosity gives a single reward message so the briefing can continue. Next, check whether new players follow the Part signal while moving and understand what the Fabricator has already paid for.
+
+The [sixth base and round trip](PACING.md#through-stack-works-and-back) now have a controller run with both builder arm upgrades, a priority Haul Bug and immediate return. The 3½–5 hour target needs an uncoached 1× run. Check the time to each base before changing cleanup speed.
+
+The [first climb](PACING.md#from-the-lift-coil-to-the-big-wheel) follows the paid build through the drop into Gantry. The controller replay reached the repair with three opening radio cues and no guide faults. A separate pair of flights continued a paid Scoopie at 4% and reached the Big Wheel with five automatic deliveries. Check the [lower windows](VISUAL_AUDIT.md#december-13--garden-row-windows) again when the district is clear.
+
+The [last available job](qa/verdance_reach.md#giving-a-new-worker-the-last-job) now belongs to the arriving worker before the builder pays for another. Watch the Fabricator after Continue, the end of a transfer and the final sale in a small yard. Keep the paid assembly timer moving while the crew looks for work.
+
+On [Garden Row’s hillside](VISUAL_AUDIT.md#december-13--garden-row-on-the-slope), the houses now sit closer to the dirt. The two controller routes both reached the lift coil after a local crew made its first sales. Compare the lower storeys again from a cleared street and check the ground floor windows on the brick houses.
+
+The [Workshop comparison](PACING.md#paying-for-a-bigger-scoop-before-the-bridge) found that adding Scoop Size II and Chest Size IV cut the first east bank clear from 197.1 to 118.6 game seconds. The complete bank took 66.5 seconds less and 14 more presses. Lift II now explains the optional scoop while its whole bill and the repair are affordable. Loaded drivers report their current fork count when Lumi approaches. At Garden Row, follow the local hires through six sales and a paid Windpump repair. Compare the [funded and protected prices](qa/verdance_reach.md#reading-the-protected-balance) on the road to Gantry.
+
+The [first crew card](VISUAL_AUDIT.md#december-13--saving-for-a-second-scoopie) shows what the player still needs for a second cleaner. The [Fabricator](qa/verdance_reach.md#reading-the-protected-balance) uses spendable funds to color the actual robot price in both menus. The [earned opening](qa/verdance_opening.md#saving-for-the-next-hire) reached the Workshop objective in 17.4 game minutes with scripted 4× controller input. Watch the first east bank block in person. It took 197 seconds in the continuation from this save.
+
+Juno keeps the route to Garden Row on a return walk before the first launch. Distant drivers skip bales taken by Lumi. The return objective on an older profile checks the survey before quoting a drive. The opening and route pass cleared 349 tests. A second pass covering protected funds, HUD layout and old saves cleared 201, with some suites in both runs.
+
+The [Stack Works corner](VISUAL_AUDIT.md#december-13--restoring-the-corner-at-stack-works) now grows into a small park when its last cells clear. Separate tests check the lighter tank floor and trimmed grass at base levels 4–5. All 148 checks in 16 suites passed. Compare the bright road at sunrise during a normal playthrough. The park comparison used staged cleanup.
+
+The [Fabricator at 10%](PACING.md#returning-to-the-bot-bay-at-10) still offers Arm II to eligible crews. A last bale in Lumi’s hands or already at the depot no longer prompts an automatic driver purchase. The 208 checks in 14 suites included both handoffs, a second order and the Workshop prompt. Observe a first-time player’s return to the Bay before changing work rates.
+
+Verdance now mixes glass, bags and boxes within each block. The [Stack Works scoop](VISUAL_AUDIT.md#december-13--net-float-at-stack-works) and 193 checks in 15 suites cover pickup, streaming, HUD, translations and the Workshop bridge preview. At the river, check whether players use the west bank count in expanded Goals without losing track of the Workshop.
+
+[The latest flight check](PACING.md#checking-survey-handoffs-and-the-return) reached 15% at 104.5 scripted game minutes, then landed back at home base with 39 workers. The next playtest should check that the survey payment is clear during radio, that a nearby sale cannot be mistaken for the reward, and that players can tell where a new driver will relieve a backlog. Use the optional pickup and crew counters to compare busy and quiet stretches.
+
+[Build next](qa/verdance_reach.md#checking-the-destination-before-payment) now shows the expected yard before ordering. A new driver hauled 12 bales at Signal Heights during a 3× replay. In a live session check whether players understand the estimate, the protected balance and the [separate 15% reward](VISUAL_AUDIT.md#december-13--survey-rewards-and-delivery-estimates). When Verdance reaches 100% off-world with all tools, verify the map and story both point back to Landing Yard and the restoration letter waits for landing.
+
+In the [Stack Works round trip](PACING.md#an-extra-driver-at-stack-works), the requested Haul Bug hauled 47 bales before departure. Check the worker’s destination and activity in Robot Command after a later hire. The first ten survey points now fill individually. Model hints show how many robots benefit across Verdance. Check whether players notice these changes during the long stretch before flight.
+
+[Signal Tower prices and level rewards](VISUAL_AUDIT.md#december-13--signal-tower-and-level-rewards) use the cube and gear. Sunlight now reaches [crossing paint](qa/block_repairs.md#visual-checks) from above and the curb sits above the roadway. Compare at ordinary play distance as well as up close.
+
+The [Build next check](qa/verdance_reach.md#following-one-paid-order-from-stack-works) followed a Haul Bug through a drive reserve hold, payment and a second launch of the game during assembly. Check whether players notice the delivery and understand when the original mix takes over. The [street prices](VISUAL_AUDIT.md) and [first clean](qa/press_choice.md#radio-handoff) share the blue cube and gold gear.
+
+The [ten-town branch with Crew shuttle](qa/verdance_reach.md#crew-shuttle-at-the-fabricator) cleared 8,584 surveyed blocks with 72 robots in 240.8 game minutes. The earlier hiring run finished in 289.9 with 98. The faster run also changed street priorities. A [replay from 99%](qa/verdance_reach.md#replaying-the-final-street) confirmed Juno’s line at the exact final block and a quiet Continue. The 68% restoration limit held. Test human first-departure pacing separately with the [local playtest log](PACING.md).
+
+Both starter projects now lead to [Auto Bale](PACING.md#choosing-auto-bale) while protecting the Mk V budget. The [timed press](qa/press_choice.md#radio-handoff) waits for a free line during speech and the third-sale Perfect payment survives Continue. Check the still cube on a sale with reduced motion. [Crew shuttle](qa/verdance_reach.md#crew-shuttle-at-the-fabricator) previews the next charge before hiring resumes. The 720p audit passed 3,979 checks across 21 layouts. The [outer block comparison](qa/block_repairs.md) shows window and shopfront repairs on one street before its neighbour. Check the timing on the walk into Bellford and during a crew clear. The last street earns a line from Juno when a tool is still needed. Keep the restoration ceremony for full credit.
+
+The last five survey points now each have their own section of the objective bar. The [matched controller saves](PACING.md#matched-progress-after-the-sixth-repair) reached the same 960 blocks 13.9 game minutes apart. The Verdance line checks reachable work before spending on the mix. The Bay can skip an idle role and resume when work returns. The [ten-town test](qa/verdance_reach.md#a-live-ten-town-survey-from-the-hill-tank) passed the 68% tool gate with 5,842 blocks clean. Two home cleaners had spent 109 of 113 clears outside the survey. With ten towns awake, automatic Bellford cleaners now prioritize reachable survey land. At a tool limit, the telescope now separates land from restoration and names the next objective.
+
+The last automatic slot now returns a displaced paid order to the wallet immediately. Check the two currency icons on that receipt. After all ten awakenings, the expanded objective tracks fully cleaned yards. Both telescope views show the whole saved crew even when the close view draws a sample.
+
+Lucas’s priority is Verdance gameplay. Hold development of the later worlds. Compare the active camera against the waterfront references on every major pass. Pause character design and weather work. Check the rhythm from one clean street to an automated base, an earned departure and a later fully restored planet.
+
+[Full plan](LUCAS_PLAN.md) · [Tasks and results](TASKS.md) · [Pacing](PACING.md) · [Independent branches](HELPER_TASKS.md)
+
+The Gantry Crane now unlocks a builder on Verdance. Check [the upgrade and production controls](PACING.md#optional-bot-fabricator-at-gantry-works) beside the first run without the machine. Track how many orders the crew pays for before the next launch and whether a new player can follow the blue cubes and gold Parts from a sale into a purchase.
+
+1. Finish the dry landing, river crossing, first upgrades and paid automation. Compare real play frames at native resolution.
+2. Follow the failed climb through six towns and the Mk V. Verify the 15% gate in both directions and immediate travel back to Verdance. Validate 3½–5 active hours with normal-speed play, optional purchases and staffing choices.
+3. Make the first successful climb answer the failed one. Preserve earned jobs and technology on the return trip. Make the final cleaned block on Verdance visibly and permanently matter, even if a player launches or reloads during the celebration.
+4. Revisit the first town after staffing a distant one. Check whether the crew has made visible progress, whether its earnings make sense, and whether players can find the remaining work on their own. Save the lessons on timing, routes and rewards for the next planet.
+5. Verify each of the 189 linked checks on current profiles, screens and platforms. Keep the performance and save checks below as regression procedures.
+
+### From Fairground to the drive · December 12
+
+Both [normal-speed runs](PACING.md#fairground-to-stack-works-at-normal-speed) earned the sixth repair. The manual run finished at 80.8 scripted game minutes. The builder reached the same point at 81.4 with ten automatic hires. Test the next stretch from Stack Works through 15%, the launch and the immediate return. Watch for unguided work during long bills, misleading purchases near the drive price and changes to a paid order during flight.
+
+The [two arm upgrades](PACING.md#paying-for-faster-arms) left the drive funded. Follow a direct delivery from the Haul Bug to the wallet, then check that the line starts another robot while protecting the drive. On the way back, Juno saves the cleanup lesson until a local block is marked. The departure now counts partial seconds of crew work up to the change of planet.
+
+### After the tenth town · December 12
+
+The two [1× controller routes](PACING.md#matched-progress-after-the-sixth-repair) now include immediate return. Both reached the same threshold. Compare these scripted times with first-time play before adjusting any prices or the size of the survey.
+
+The [optional Crew shuttle](qa/verdance_reach.md#crew-shuttle-at-the-fabricator) moved three existing cleaners into Landing Yard across a restart. Each started work. The paid delivery was the only new hire. The manual pickup flight also saved the passenger correctly and waited for each newly rebuilt town to finish its ground checks. Follow both crews through the final survey.
+
+The [last-hex readout](qa/block_repairs.md#finding-the-last-hex) now gives distance and direction in Lens view. A 1280 × 720 render at Signal Heights showed the final hex 13 m behind Lumi. This used staged progress and lighting. Check the same line while a crew finishes the street in play. Use the optional [departure log](PACING.md#opening-playtest) to review gaps between funding, launch clearance and boarding.
+
+The [live ten-town survey](qa/verdance_reach.md#a-live-ten-town-survey-from-the-hill-tank) resumed at 33.63% and cleared another 119 counted blocks. Follow the next automatic hires into the remaining streets. Check that a useful idle worker is easy to find near the top of the local flight list and that the player chooses whether to bring them. Juno can explain the optional Deep Drill trip while a staffed crew cleans. At the first restoration limit, the rocket becomes the active route.
+
+### Busy yards · December 12
+
+An assisted run from a fresh landing earned two cleaners, paid for a driver at four cleared blocks, saw a sale and reached the Workshop after ten clears. The optional offer keeps the usual price and rejoins the existing missions. The crew now rechecks a bale that moves during collection. Returning players keep their pending growth XP. Late fleet suggestions protect the launch funds. Wend Bridge has paving across its actual spans with grass kept out of the deck. The 184 focused checks passed. Review the live bridge as well as the geometry tests.
+
+### Campaign goals · December 12
+
+Removed the weekly challenge, its timer, launch shortcuts and exclusive rewards. Players can leave a street unfinished and pick it up on their own schedule. Keepsakes still contains Treasures, the CD player, Album and Nursery as they unlock. The [campaign save checks](qa/campaign_parts.md) cover the reserved slot, inactive profiles, remote crew work and the telescope.
+
+The expanded Planet 1 run passed 2,075 tests in 194 suites with 120,802 assertions. A fresh launch and a launch with both obsolete shortcuts each passed the same 200 save and reload checks. Both kept the sightline to Lumi clear, placed the beacons on the named pads and carried earned tools through the save.
+
+The [controller replay](PACING.md#december-12-replay-through-the-sixth-base) continued from the Fairground save, staffed Stack Works and recovered the Rocket Thrusters. Check the gap between the second Scoopie and the first Haul Bug with new players.
+
+### Verdance block recovery · December 12
+
+[Benches, parked cars and roofs](qa/block_repairs.md#vehicles-benches-and-outlying-roofs) now follow the block repairs. Compare the two staged Signal Heights frames. The game still needs a moving camera check when Lumi rounds the van, a crew finishes a street and the player flies back to the same spot.
+
+Follow [one block from the final pickup through Continue](qa/block_repairs.md). Check a shaded storefront and a sunny forecourt. Restored streets should have whole window frames, continuous crossings and a mown verge or lawn where it fits. Look for a Mossback pair on safe ground. Leave the unfinished block across the road weathered. Compare the same view after upgrading the base and on the return flight. Verify on a target GPU with active crews and a real player before signing off visual quality or frame times.
+
+### Earned first departure and return
+
+The [normal-speed route](PACING.md#normal-speed-input-walk--december-1112-central) earned 15% on Verdance in 134.0 game minutes with fast scripted inputs. It paid for Mk V, flew to Ochre and came directly back to six active yards with the ship, record and percentage intact. Human timing remains open. [The second landing check](qa/ochre_kit.md) tests personal tools carried into Ochre. [Automation checks](qa/verdance_reach.md) separate the six actual towns from a ten-yard staffing simulation.
+
+The December 12 run of `tools/check_planet_one.sh` at `3dde28f8` passed 1,895 tests in 187 suites with 115,577 assertions. This includes the [first arrival and return](qa/ochre_kit.md), [campaign earnings](qa/campaign_parts.md), the idle crew passenger and press timing. Three failed writes exercise recovery under deliberately unwritable save paths. The [Tidewell](qa/claude/q08.md) and [Anvil](qa/claude/q10.md) flight reports check approach, touchdown and walking separately.
+
+Follow the actual [first press](qa/press_choice.md#radio-handoff) and [first sweep](qa/verdance_opening.md#junos-first-sweep) at 30 Hz. Lumi should clear the workbench as Juno aims for reachable litter. A controller tap near a loose bale should respect the displayed use action. Exercise the same route on a busy yard with dropped bales, a moving crew and [local orders](qa/crew_orders.md).
+
+When the first yard runs out of work, check whether a rocket ride to another town pays off sooner than a new hire. Reopen the picker on a controller at 125% and check focus. Compare the price and timing of a second Haul Bug on Ochre with the actual delivery backlog. Time growth on a loaded save after many paid blocks and again after ordinary play.
+
+### Earlier evening integration · December 11–12
+
+- [The six Juno shells](progress/juno_family.png) share their design families with [Lumi](progress/lumi_family.png) and [workers](progress/scoopie_family.png). Match Lumi keeps the current hat. Flip a baseball cap without losing its color or [one-letter patch](progress/juno_caps.png). Short transmissions take over the XP readout while the CD remote stays accessible.
+- The first paid crew run used the bench and Bot Bay, gained its second cleaner and sold a load before Workshop. The [extended walk](PACING.md) cleared both banks, crossed the repaired ramp, bought another hauler and hired two Garden Row workers. The Windpump woke at 71.3 game minutes, using accelerated play and resumed checkpoints.
+- [Quit during a sale](qa/depot_resume.md) now pays one time for each accepted bale and leaves belt cargo pending. [The travel test](qa/round_trip.md) includes a normal landing, a skipped approach, local flight and a Tidewell return. Prices, worlds and saves were exercised with staged eligibility.
+- Review the [live and staged frames](VISUAL_AUDIT.md) separately. Verify the actual scene on a target GPU before signing off reflections and performance. The paid walk passed the failed climb and the Gantry repair at 79.4 game minutes. Continue from Tower II through the remaining towns and the Mk V. Verify shared Parts and test the final return with a separate late-game profile.
+
+## Earlier work
+
+Current December 11 integration status and remaining checks are in [TASKS.md](TASKS.md).
+
+Historical planning references include `docs/PROGRESS.md` (what exists, known issues, next steps), `docs/PLAN.md` (milestones + owner feature requests), `docs/DECISIONS.md` (choices and assumptions), `docs/BUILD_PROMPT.md` (the owner's full brief).
 
 
 ## Track G13 lake (9 Dec, branch `game/lake`): Lumi dead at the lake's edge with a key held
@@ -405,7 +538,7 @@ on a 4-core cloud box; GitHub's "Build game" takes about 80 minutes, job limit 1
   to it, an unreadable file is kept as `.broken`, a newer build's save as `.vN`; tests/test_save_damage.gd, test_save_timing.gd);
   a save made during a world event started a new event on every load (the event's start now sets the next wait; the running
   event is still not restored; tests/test_events_save.gd). Open: a full disk could not be simulated; values of the wrong type
-  deep inside `flags` / `world` / `orbit` are not checked; the weekly record (mode off) is not reread on a profile switch.
+  deep inside `flags` / `world` / `orbit` are not checked.
 
 ## 8 Dec, one planet: the game ends on Verdance (game/planet-guide, PR 36, on top of game/goals)
 
@@ -701,7 +834,7 @@ The round world is the game, and the work is on its first planet, Verdance. The 
 - **Reach:** every collectible and objective target stands on reachable ground (`--target-reach`).
 - **Map:** our own survey style with sprout, Lumi and plume glyphs. Travel is at the rocket (press E), not in the map. Glyphs no longer cover each other on the start hub, the map is the planet progress view (item 109: whole-number % clean, a row per base area, always live and free), and the round game has one system map.
 - **Text:** all 3,992 strings are translated into German, French, Spanish, Brazilian Portuguese, Simplified Chinese and Japanese. A test fails when an early-game string has no translation.
-- **Screens (v6screens):** every 2D screen fits 1280x720, 1920x1080, 2560x1080 and 1280x800 at interface scale 0.8-1.5 in all six languages and pseudo, and works with a controller alone (focus always shown, B closes). The WREN line keeps off Lumi and the goal card. Seed of the Week is hidden (data/weekly.json `enabled`). Settings no longer offers Number format, Best-value tags or the Pseudo test language. Checked with `--ui-audit` (docs/QA_VERDANCE.md); not yet seen in a render.
+- **Screens (v6screens):** every 2D screen fits 1280x720, 1920x1080, 2560x1080 and 1280x800 at interface scale 0.8-1.5 in all six languages and pseudo, and works with a controller alone (focus always shown, B closes). The WREN line keeps off Lumi and the goal card. Settings no longer offers Number format, Best-value tags or the Pseudo test language. Checked with `--ui-audit` (docs/QA_VERDANCE.md); not yet seen in a render.
 - **Checks:** the unit tests, the save round trip on the globe (with the shared-state checks of `tools/shared_roundtrip.gd`) and the two-process orbit reload. The dev checks are listed in CLAUDE.md.
 
 - **Owner playtest 2, 13 Nov (owner items 76-85, docs/OWNER_FEEDBACK.md):** the first real play on a MacBook found what the bot could not. Fixed and merged: the first seed could not be planted (the greenhouse stood on a road and its beds took no seed; beds are soil now, the greenhouse stands 40 m east of the bench, every refused attempt says why, `--seed-walk` plays the step with real input); a starter hex stuck at 94% (junk hidden under the greenhouse; `--hex-audit`); no large items within 50 m of the yard (`data/start_area.json`); the cat's purr and the dust-wind bed rattled laptop speakers (`tools/check_audio.py`, `--audio-capture`); world sound kept playing while paused; the "paint a hex" story step is gone and Scoopies work on their own; in the Command view painted hexes call the closest robots at once with a "Robots here" count, and the event banner and play HUD are hidden; the Continue button's summary line fits; building faces on one plane flickered in motion (`--bld-zfight`, `--bld-watch`). The loading screen stays as it is (asked for, then withdrawn). **Not confirmed by the owner yet:** all of it, above all the sound (fixed by measurement only) and whether the building shimmer is gone on the Mac renderer.
@@ -973,10 +1106,9 @@ Owner playtest #1: "SIMPLIFY GAME". The workbench is seven tabs (Lumi, Bots, Hub
   - **Photo album** (`album.gd`): a "before" picture on first arrival, "after" pictures at half clean / 25% Thriving / base 5, from one fixed camera over the base (384x216 one-shot SubViewport, no SDFGI/SSR/volumetrics, `texture_get_data_async` read-back, JPG on a WorkerThreadPool task). Files in `<save_dir>/album/slot_N/` (per profile and slot; `user://extras_scratch` under --fresh). Before/after slider per district + photo-mode thumbnails. `flags.album`.
   - **Robot nursery** (`nursery.gd`): Retire (Builder tab or the Nursery tab, press twice) for Mk I-II robots or ones in service >= 1 h: +2..8 Parts, they become caretakers in a fenced nursery garden at the base (potter, water the beds, wave at Lumi, E to say hi), keep name, parts and trait. +1% plant growth each, cap 6% (`CradleMode.stat_mod`). `flags.nursery`, `flags.nursery_service`.
   - **Welcome back** (`welcome_back.gd`): small card instead of the toast: away time, fleet and what it did, cubes, plants grown/bloomed, air. Idle maths is **`Offline.simulate(world_state, seconds, junk_left, scrubbers, filter_per_s, garden)`** in `core/offline.gd` (cap CAP_S = 8 h and junk left; counts `offline_units` so nothing pays twice; `Offline.apply()` credits once). Plants grow offline only while watered and bloom once.
-  - **Seed of the Week** (`weekly.gd`, `weekly_run.gd`, `data/weekly.json`): ISO week (UTC) -> seed, world type, one of 7 twists (Scoopies Only, Dry Spell, Heavy Junk, Storm Week, Supply Rush, Long Nights, No Haulers). Clean 30 hexes, timed in play time; best time/score and paint chips in `<save_dir>/weekly.save`; runs in save slot 9, main save untouched (round-trip checked). Chips unlock two Garden Mode decorations (`weekly_pennant`, `weekly_arch`, `needs_chips`).
-  - 7 achievements, 2 goals; strings translated in all six languages.
-- Dev: `--extras=radio|album|nursery|weekly`, `--extras-welcome[=H]`, `--album-snap=before+m50`, `--nursery-sample=N`, `--radio-all`, `--radio-play=ID`, `--weekly`, `--extras-cam=x,z,yaw,dist,pitch`, `--extras-nohud`. Tests: `tests/test_extras.gd`; round trip: `tools/extras_roundtrip.gd`.
-- Next: tune the weekly goal (30 hexes) with an autoplay run of the challenge; a radio prop in frontier bases is on the same bench (check it renders there); the welcome card could list research finished offline.
+  - All six languages have translations for the remaining entries.
+- Dev: `--extras=treasures|radio|album|nursery`, `--album-snap=before+m50`, `--nursery-sample=N`, `--radio-all`, `--radio-play=ID`, `--extras-cam=x,z,yaw,dist,pitch`, `--extras-nohud`. Tests: `tests/test_extras.gd`; round trip: `tools/extras_roundtrip.gd`.
+- Check that the radio opens the CD player at a working base.
 
 ## Update: visual QA pass (wt/vqa)
 - Done: Cradle Returns towers are premium curtain-wall glass (`art/shaders/tower_glass.gdshader`: metres-in-UV panel grid, hair-thin satin mullions, spandrels, per-panel tint/tilt, a few lit offices at night) with satin trims instead of white fins and floor bands; glass podiums and pavilions; the apron's dark band was smoothed normals across 30 m faces (`_arc_mesh` now flat); pale cool paving; lush lawn green via biome_tint.
@@ -1800,3 +1932,7 @@ Open: rendered check of the look (the tour render was blocked by memory); the hi
 ## 2026-12-09: first-hour art (branch art/first-hour, PR 91)
 - Done: one branch carrying art/base-looks, art/water, art/sky, game/opening, game/bellford and art/base-looks-arrival, plus two fix commits: haze thins with camera height, dirty water is slate blue-teal with a low-sun path, trashed ground is a darker grey-brown with puddles that mirror our own sky, arrivals keep the base's showpiece in frame, the loader planet has frayed coasts and relief. `--fh-tour=PREFIX [--fh-views=yard,air,river]` (tools/first_hour_tour.gd) renders the yard, air and river views by day (0.42) and golden hour (0.715) from one load.
 - Open: the opening film's weak spots (PR 56 list); near water in shade at golden hour is dark; blocky shore foam; a flat fog band above the horizon from the air; a white unlit paper sheet near the bridge at dusk; `--sea-view` finds no sea at Garden Row on this branch; puddles and water judged in software GL only; full suite and tools/check_exit.sh not run.
+
+## 2026-12-11 · Old Town, radio and shuttles
+
+The starting waterfront, collectible yard scrap, radio placement and first flight are tracked in [the visual audit](VISUAL_AUDIT.md). The first sale, remote machine costs and rocket funding are in [the pacing sheet](PACING.md). Future checks should include an unassisted walk to Garden Row, return to an unattended crew, boarding with a gamepad, and 1080p playback of the first diversion on hardware.

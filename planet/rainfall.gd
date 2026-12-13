@@ -1,10 +1,11 @@
 class_name Rainfall
 extends Node3D
-## Rain comes back to Verdance. The dusty planet has no rain: a shower needs a thick cloud deck
+## Precipitation on the globe. Verdance's rain needs a thick cloud deck
 ## AND clear air where Lumi stands, so it falls on the land that has been cleaned (and, late in
 ## the game, anywhere). Light, straight, quiet rain round the camera, the sun a little dimmer and
 ## the far land a little softer while it lasts, and the ground darker with more puddles until it
-## dries. Nothing is saved: the cloud cover is (SkyDirector).
+## dries. Rime's much thinner cloud deck can instead bring drifting snow.
+## Nothing is saved: the cloud cover is (SkyDirector).
 ##
 ## One call from OrbitLayers: Rainfall.attach(world, sky). Renders and tests: --rain=0..1 holds
 ## the amount, --no-rain turns it off.
@@ -13,7 +14,10 @@ extends Node3D
 const DROPS: int = 150
 const BOX := Vector3(16.0, 9.0, 16.0)  # half extents round the camera, y = up
 const FALL_MPS: float = 15.0
-const ALPHA: float = 0.5
+const ALPHA: float = 0.42
+const FLAKES: int = 580
+const SNOW_MPS: float = 1.45
+const SNOW_SHADER := preload("res://art/shaders/snow_flake.gdshader")
 
 var sky: SkyDirector
 ## 0 dry .. 1 a steady shower. Eased: a shower builds and thins over about 20 s.
@@ -23,7 +27,12 @@ var wet: float = 0.0
 var ground: ShaderMaterial  # the near ground (planet/sphere/sphere_ground.gdshader `wetness`)
 var _ground_base: float = 0.85
 var drops: CPUParticles3D
+var snowing: bool:
+	get:
+		return _ice and amount > 0.03
+var _ice: bool = false
 var _mat: StandardMaterial3D
+var _snow_mat: ShaderMaterial
 var _held: bool = false
 
 
@@ -33,6 +42,7 @@ static func attach(world: Node, p_sky: SkyDirector, p_ground: ShaderMaterial = n
 	var r := Rainfall.new()
 	r.name = "Rainfall"
 	r.sky = p_sky
+	r._ice = p_sky.planet_sky.get("weather", {}).get("precipitation") == "snow"
 	world.add_child(r)
 	if DevHooks.has("rain"):
 		r._held = true
@@ -50,6 +60,11 @@ static func wanted(clouds: float, haze: float) -> float:
 	return smoothstep(0.6, 0.8, clouds) * (1.0 - smoothstep(0.4, 0.7, haze))
 
 
+## Thin clouds over the ice cap, in the same units as Rime's weather table.
+static func snow_wanted(clouds: float) -> float:
+	return smoothstep(0.07, 0.16, clouds)
+
+
 ## The ground's wetness after `delta` s: it soaks toward the shower's strength in about 25 s and
 ## dries in about 4 min once the rain thins.
 static func soak(p_wet: float, p_amount: float, delta: float) -> float:
@@ -62,44 +77,71 @@ func _process(delta: float) -> void:
 	if sky == null or drops == null:
 		return
 	if not _held:
-		amount = move_toward(amount, wanted(sky.clouds, sky.haze), delta * 0.05)
-	sky.rain = amount
+		var target := snow_wanted(sky.clouds) if _ice else wanted(sky.clouds, sky.haze)
+		if sky.weather_grace > 0.0:
+			amount = move_toward(amount, 0.0, delta)
+		else:
+			amount = move_toward(amount, target, delta * 0.05)
+	sky.rain = 0.0 if _ice else amount
+	sky.snow = amount if _ice else 0.0
 	var w0: float = wet
-	wet = amount if _held else soak(wet, amount, delta)
-	if ground and (not is_equal_approx(wet, w0) or _held):  # darker, more puddles; back to the art's own value when dry
+	wet = sky.rain if _held else soak(wet, sky.rain, delta)
+	if not _ice and ground and (not is_equal_approx(wet, w0) or _held):  # darker, more puddles; back to the art's own value when dry
 		ground.set_shader_parameter("wetness", lerpf(_ground_base, 1.0, wet))
-	var in_play: bool = sky.fog_scale >= 1.0 and not (sky.space_fn.is_valid() and bool(sky.space_fn.call()))
-	drops.visible = in_play
-	drops.emitting = in_play and amount > 0.03
-	if not in_play or not sky.eye_fn.is_valid():
+	var in_play: bool = amount > 0.03 and sky.eye_fn.is_valid() and sky.fog_scale >= 1.0
+	drops.visible = in_play and not (sky.space_fn.is_valid() and bool(sky.space_fn.call()))
+	if not drops.visible:
+		drops.emitting = false
 		return
 	var e: Vector3 = sky.eye_fn.call()
-	drops.global_transform = Transform3D(SphereGrid.frame(e), e + e.normalized() * 2.0)
+	# Spawn above the lens. Particles already in flight keep their own
+	# world position while the emitter follows the player around the globe.
+	var height := 4.0 if _ice else BOX.y
+	drops.global_transform = Transform3D(SphereGrid.frame(e), e + e.normalized() * height)
+	drops.emitting = true
+	if _ice:
+		_snow_mat.set_shader_parameter("strength", amount)
+		_snow_mat.set_shader_parameter("daylight", sky.daylight)
+		_snow_mat.set_shader_parameter("gentle", Settings.reduced_motion)
+		return
 	# Lit by the sky it falls from: pale by day, a dim blue at night.
 	# (Looked at by night: at the day's strength the streaks read as beams of light.)
 	var c: Color = Color(0.86, 0.9, 0.95).lerp(Color(0.36, 0.42, 0.58), 1.0 - sky.daylight)
-	_mat.albedo_color = Color(c.r, c.g, c.b, ALPHA * amount * lerpf(0.7, 1.0, sky.daylight))
+	var alpha := ALPHA * amount * lerpf(0.7, 1.0, sky.daylight)
+	_mat.albedo_color = Color(c.r, c.g, c.b, alpha * (0.35 if Settings.reduced_motion else 1.0))
 
 
 func _build() -> void:
 	drops = CPUParticles3D.new()
-	drops.name = "Drops"
-	drops.amount = DROPS
-	drops.lifetime = BOX.y * 2.0 / FALL_MPS
-	drops.preprocess = drops.lifetime
+	drops.name = "Flakes" if _ice else "Drops"
+	drops.amount = (360 if Settings.quality <= 0 else FLAKES) if _ice else DROPS
+	drops.lifetime = 6.8 if _ice else BOX.y * 2.0 / FALL_MPS
+	drops.preprocess = drops.lifetime if _held else 0.0
 	drops.local_coords = false
 	drops.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
-	drops.emission_box_extents = Vector3(BOX.x, 0.5, BOX.z)
-	drops.direction = Vector3(0.06, -1.0, 0.02)  # nearly straight down: calm rain, no gale
-	drops.spread = 1.5
-	drops.initial_velocity_min = FALL_MPS * 0.9
-	drops.initial_velocity_max = FALL_MPS * 1.1
+	if _ice:
+		drops.emission_box_extents = Vector3(11.5, 4.0, 11.5)
+		drops.direction = Vector3(0.24, -1.0, 0.06)
+		drops.spread = 9.0
+		drops.initial_velocity_min = SNOW_MPS * 0.73
+		drops.initial_velocity_max = SNOW_MPS * 1.27
+		var flake := QuadMesh.new()
+		flake.size = Vector2.ONE * 0.085
+		_snow_mat = ShaderMaterial.new()
+		_snow_mat.shader = SNOW_SHADER
+		flake.material = _snow_mat
+		drops.mesh = flake
+	else:
+		drops.emission_box_extents = Vector3(BOX.x, 0.5, BOX.z)
+		drops.direction = Vector3(0.06, -1.0, 0.02)
+		drops.spread = 1.5
+		drops.initial_velocity_min = FALL_MPS * 0.9
+		drops.initial_velocity_max = FALL_MPS * 1.1
+		drops.mesh = _streak_mesh()
 	drops.gravity = Vector3.ZERO
-	drops.mesh = _streak_mesh()
 	drops.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	drops.emitting = false
 	add_child(drops)
-	drops.position = Vector3(0, BOX.y, 0)
 
 
 ## A card of fine streaks that faces the camera. Single thin blades were tried first: at any
@@ -112,6 +154,9 @@ func _streak_mesh() -> QuadMesh:
 	_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	_mat.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
 	_mat.billboard_keep_scale = true
+	_mat.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_ALPHA
+	_mat.distance_fade_min_distance = 1.6
+	_mat.distance_fade_max_distance = 4.0
 	_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	_mat.albedo_texture = _streak_texture()
 	_mat.albedo_color = Color(0.86, 0.9, 0.95, 0.0)

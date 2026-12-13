@@ -16,6 +16,8 @@ extends Node3D
 signal site_built(i: int, prefab: SitePrefab)
 ## Some anchors moved out of the prefab's geometry after the first physics frame (re-read them).
 signal anchors_fixed(i: int, prefab: SitePrefab)
+## Synchronous only. A Rime yard already waiting here can use this walk now.
+signal landing_walk_ready(i: int, walk: SiteReach.LandingWalk)
 
 const BUILD_R: float = 420.0
 const FREE_R: float = 650.0
@@ -52,6 +54,11 @@ var focus_node: Node3D
 var _region_of: Dictionary = {}   # cell -> hub (first hub wins)
 var _reg_cells: PackedInt32Array = PackedInt32Array()  # [perf] _region_of's keys, packed (planet_fraction)
 var _reg_hub: PackedInt32Array = PackedInt32Array()    # their hubs
+var _survey_revision := -1
+var _survey_cells_id := 0
+var _survey_all := false
+var _survey_built := PackedByteArray()
+var _survey_result := Vector2i.ZERO
 var _grow_acc: float = 0.0
 var _poll: float = 0.0
 var _building: bool = false
@@ -60,6 +67,7 @@ var _seed: int = 4471
 
 func setup(p_globe: Node3D, p_planet: String, p_sites: Array[Dictionary], p_seed: int = 4471) -> void:
 	globe = p_globe
+	_survey_revision = -1
 	planet_id = p_planet
 	grid = globe.get("grid")
 	terrain = globe.get("terrain")
@@ -92,7 +100,7 @@ func setup(p_globe: Node3D, p_planet: String, p_sites: Array[Dictionary], p_seed
 ## Builds hub i's prefab now (normally done by distance). Returns it (await .rebuilt if not built).
 ## sync: build it in this frame even while a loading BuildBudget is open (a caller that needs its
 ## anchors right away, like the start site during the scene's _ready).
-func build_hub(i: int, sync: bool = false) -> SitePrefab:
+func build_hub(i: int, sync: bool = false, covered: bool = false) -> SitePrefab:
 	if prefabs[i] != null:
 		return prefabs[i]
 	var budget: BuildBudget = BuildBudget.current
@@ -102,7 +110,9 @@ func build_hub(i: int, sync: bool = false) -> SitePrefab:
 	if not sync and budget == null and is_inside_tree():
 		# [v3city] In play a hub town builds a few ms a frame (it was one long frame; the towns are
 		# bigger now). The budget closes when the prefab is built.
-		play = BuildBudget.begin_play(get_tree(), PLAY_SLICE_US)
+		# A fully covered transfer can spend a larger slice on the new
+		# town, while still yielding to animate the destination caption.
+		play = BuildBudget.begin_play(get_tree(), 24000 if covered else PLAY_SLICE_US)
 		_building = true
 	if i > 0 and DevHooks.has("quit-mid-build") and is_inside_tree():  # [v6qa] dev: quit N frames into a hub town's build (the exit-134 repro)
 		var qt: SceneTree = get_tree()
@@ -170,6 +180,9 @@ func free_hub(i: int) -> void:
 		return
 	(prefabs[i] as Node).queue_free()
 	prefabs[i] = null
+	# A return flight builds a fresh town. Its colliders and station
+	# anchors must pass their own checks before this pad is ready.
+	probed.erase(i)
 
 
 func prefab(i: int) -> SitePrefab:
@@ -197,10 +210,10 @@ const SOLID_ABOVE_M: float = 1.0
 ## cell; a cell under something solid more than SOLID_ABOVE_M above the pad goes clean, so globe
 ## junk never sits inside a building. Returns the cells cleared.
 func _probe_footprints(i: int, p: SitePrefab) -> int:
-	if cells == null or not is_instance_valid(p) or not p.is_inside_tree():
+	if cells == null or not SiteReach._alive(p) or prefab(i) != p:
 		return 0
 	await get_tree().physics_frame
-	if not is_instance_valid(p) or not p.is_inside_tree():
+	if not SiteReach._alive(p) or prefab(i) != p:
 		return 0
 	var n: int = probe_cells(i, p)
 	# [orbE] In play, a few ms a frame: a hub built as Lumi comes near is "constructing" for a
@@ -208,16 +221,21 @@ func _probe_footprints(i: int, p: SitePrefab) -> int:
 	SiteReach.play_budget(get_tree(), 0 if probe_at_once else PLAY_BUDGET_US)
 	var tf: int = Time.get_ticks_msec()
 	var f0: int = SiteReach.frames_yielded
-	var moved: PackedStringArray = await SiteReach.fix_anchors(p, terrain)  # [orbE] yields
-	if not is_instance_valid(p) or not is_inside_tree():
+	var walk: SiteReach.LandingWalk
+	if i > 0 and planet_id == "rime":
+		walk = SiteReach.LandingWalk.new()
+	var moved: PackedStringArray = await SiteReach.fix_anchors(p, terrain, walk)  # [orbE] yields
+	if not is_inside_tree() or not SiteReach._alive(p) or prefab(i) != p:
 		return n  # the site (or the world) went away while the audit was spread over frames
 	if DevHooks.has("load-report"):
 		print("[sites] hub %d reach fix: %d ms over %d frames" % [i, Time.get_ticks_msec() - tf, SiteReach.frames_yielded - f0])
 	print("[sites] %s hub %d (%s): %d junk cells under its buildings cleared%s" % [planet_id, i, p.site_id, n,
 		"" if moved.is_empty() else ", anchors moved clear: " + ",".join(moved)])
+	probed[i] = true  # [orbE] the loading screen waits for the start site's probe
 	if not moved.is_empty():
 		anchors_fixed.emit(i, p)
-	probed[i] = true  # [orbE] the loading screen waits for the start site's probe
+	if walk and walk.terrain == terrain and prefab(i) == p:
+		landing_walk_ready.emit(i, walk)
 	return n
 
 
@@ -384,8 +402,28 @@ func _stream() -> void:
 			set_site_frame(sites[best]["transform"])
 
 
+## Home remains built but hidden while Lumi is away. A short return can
+## finish between two distance polls, including the first playable frames.
+func activate_landing(i: int) -> void:
+	var p := prefab(i)
+	if not is_instance_valid(p) or not p.is_built or not p.is_inside_tree() or p.is_queued_for_deletion():
+		return
+	if i == 0:
+		p.show()
+	nearest = i
+	point_shaders_at(p)
+
+
 static func point_shaders_at(p: SitePrefab) -> void:
 	set_site_frame(p.global_transform if p.is_inside_tree() else Transform3D.IDENTITY)
+	# The first frame of a short flight must use the destination's repairs.
+	# The previous town may still be alive until the end of this frame.
+	if p.content:
+		for child: Node in p.content.get_children():
+			if child is VerdanceSite:
+				var life := child.get_node_or_null("TownLife") as TownLife
+				if life and life.is_node_ready():
+					life._push_material()
 
 
 ## The `site_inv` shader global: world-space shader maths (city, deco, slab, mural, junk coat)
@@ -468,9 +506,14 @@ func _attach_power(i: int, p: SitePrefab) -> void:
 		return
 	# The start site builds with the globe, before the slice makes its HexLevels: wait for them.
 	for k: int in 600:
-		if w.get("hex_levels") is HexLevels or not is_inside_tree():
+		if not is_inside_tree():
+			return
+		if w.get("hex_levels") is HexLevels:
 			break
 		await get_tree().process_frame
+		# A player can leave the town, or the whole planet, during setup.
+		if not is_instance_valid(w) or not is_instance_valid(p) or p.is_queued_for_deletion():
+			return
 	var hl: Variant = w.get("hex_levels")
 	if not (hl is HexLevels) or p.content == null or not is_instance_valid(p.content):
 		return
@@ -484,8 +527,10 @@ func _attach_power(i: int, p: SitePrefab) -> void:
 		lvl = maxi(lvl, int((hub as Hub).level))
 	for c: Node in p.content.get_children():
 		if c is VerdanceSite:
-			TownLife.attach(c, grid, cells, i, self)  # [v6life] blocks wake up as they are cleaned (before the lights: SitePower asks it)
+			var life := TownLife.attach(c, grid, cells, i, self)  # [v6life] blocks wake up as they are cleaned (before the lights: SitePower asks it)
 			TownGreen.attach(c, grid, cells, self)  # [greening] and their streets green up (plants/town_green.gd)
+			if life:
+				preload("res://planet/sites/town_lawns.gd").attach(c, life)
 			var sp: StreetPower = SitePower.attach(c, grid, hl, lvl)
 			if sp:
 				power[i] = sp
@@ -503,8 +548,26 @@ func set_built(i: int, on: bool = true) -> void:
 ## playable world: the number only goes up, it doesn't drop when a new region is woken). The
 ## whole-globe share stays in SphereCells.clean_fraction() for a planet's later "100%".
 func planet_fraction() -> float:
-	var pc: Vector2i = planet_counts()
+	var pc := live_counts()
 	return float(pc.x) / maxf(1.0, float(pc.y))
+
+
+## Goals, the HUD and the flight director can ask for the same survey several
+## times per tick. Read it once until land, eligibility or the survey rule changes.
+## A reload can replace the cells outright. Bulk writes end with refresh_all().
+func live_counts() -> Vector2i:
+	if cells == null:
+		return Vector2i.ZERO
+	var all_regions := all_regions_count()
+	if _survey_revision != cells.survey_revision or _survey_cells_id != cells.get_instance_id() \
+			or _survey_all != all_regions or _reg_cells.size() != _region_of.size() \
+			or (not all_regions and _survey_built != built):
+		_survey_result = planet_counts()
+		_survey_revision = cells.survey_revision
+		_survey_cells_id = cells.get_instance_id()
+		_survey_all = all_regions
+		_survey_built = built.duplicate() if not all_regions else PackedByteArray()
+	return _survey_result
 
 
 ## [away] planet_fraction() as (clean cells, cells that count). Saved with the globe so another
@@ -610,8 +673,10 @@ func pad_xf(i: int) -> Transform3D:
 	var p: SitePrefab = prefabs[i] if i < prefabs.size() else null
 	if p and p.is_built and p.is_inside_tree():
 		return p.anchor_xf("rocket_pad")
-	var core: float = float(SiteBuilders.find(planet_id, SiteBuilders.site_for_hub(planet_id, i)).get("clear_core_m", 12.0))
-	return (sites[i]["transform"] as Transform3D) * Transform3D(Basis(), Vector3(0, 0, -maxf(core, 9.0) * 0.65))
+	var definition: Dictionary = SiteBuilders.find(planet_id, SiteBuilders.site_for_hub(planet_id, i))
+	var frame: Transform3D = SitePrefab.yard_for(definition)
+	var pad: Vector3 = SitePrefab.default_pad(float(definition.get("clear_core_m", 12.0)))
+	return (sites[i]["transform"] as Transform3D) * frame.translated_local(pad)
 
 
 func save_state() -> Dictionary:

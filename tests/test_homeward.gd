@@ -53,6 +53,44 @@ func test_five_fixed_planets_in_order() -> void:
 		assert_true(SolarSystem.cfg().get("planets", {}).has(str(d["id"])), "%s is in the solar system file" % d["id"])
 
 
+func test_last_cell_counts_for_discovery_chart_and_departure_across_saves() -> void:
+	var below := 1313.0 / 8757.0
+	Homeward.hud_override = below
+	Homeward.store_current(below)
+	CradleMode.profile = CradleMode.from_dict(JSON.parse_string(JSON.stringify(CradleMode.to_dict())))
+	assert_false(Homeward.leave_ready(0))
+	assert_false(Homeward.charted(1, Homeward.pct_list()))
+	assert_false(Homeward.discovered(1))
+	Homeward.hud_override = 1314.0 / 8757.0
+	assert_true(Homeward.leave_ready(0))
+	assert_true(Homeward.charted(1, Homeward.pct_list()))
+	assert_true(Homeward.discovered(1))
+
+
+func test_legacy_chart_without_visit_and_earned_tool_survive_once() -> void:
+	CradleMode.profile = CradleMode.from_dict({"homeward": {"drive": 5, "pct": {"verdance": 1313.0 / 8757.0, "ochre": 0.24995}}})
+	assert_eq(Homeward.world_of(1), -1)
+	assert_true(Homeward.unlocked(1), "an existing chart survives without a destination slot")
+	assert_true(Homeward.has_tech("deep_drill"))
+	CradleMode.profile = CradleMode.from_dict(CradleMode.to_dict())
+	assert_true(Homeward.unlocked(1))
+	assert_eq(Homeward.techs().count("deep_drill"), 1)
+	CradleMode.profile = CradleMode.from_dict({"homeward": {"drive": 5, "seen": ["ochre"], "pct": {"verdance": 0.1498}}})
+	assert_true(Homeward.discovered(1))
+	assert_false(Homeward.unlocked(1), "a sighting alone never opens the route")
+
+
+func test_restoration_respects_missing_tools_and_recovers_uncredited_work() -> void:
+	Homeward.hud_override = 1.0
+	assert_eq(Homeward.clean_share(0), Homeward.cap_for(0))
+	assert_false(Homeward.projected(0))
+	Homeward.techs().append_array(["deep_drill", "tide_pump", "heat_core", "cryo_beacon"])
+	assert_eq(Homeward.clean_share(0), 1.0)
+	Homeward.state()["pct"]["verdance"] = 1.0
+	Homeward.techs().clear()
+	assert_eq(Homeward.clean_share(0), 1.0, "earned restoration stays credited")
+
+
 func test_planet_pct_weights_and_cap() -> void:
 	var d: Dictionary = Homeward.planet_def(1)  # Ochre: 110 thriving, 1 base
 	assert_almost_eq(Homeward.planet_pct(d, 0, 0, 0.0), 0.0, 0.0001)
@@ -125,13 +163,13 @@ func test_reach_needs_drive_and_chart() -> void:
 	assert_eq(Homeward.reach_blocker(3, 6, pcts), "")
 
 
-## [planets] Since 8 Dec: Verdance's way out is 25% of it clean (the HUD %), the Mk V is the buy
+## [planets] Verdance's way out is 15% of it clean (the HUD %), the Mk V is the buy
 ## after that, the Mk VI is built on Tidewell at its 25%, and the Homeward rocket needs every planet
 ## fully clean (the owner's call) as well as the home meters.
 func test_drive_gates_and_costs() -> void:
 	var pct: Dictionary = Homeward.state()["pct"]
 	Homeward.hud_override = 0.1
-	assert_ne(Homeward.drive_blocker(), "", "Mk V waits for a quarter of Verdance")
+	assert_ne(Homeward.drive_blocker(), "", "Mk V waits for 15% of Verdance")
 	assert_false(Homeward.system_open())
 	GameState.world["hub_level"] = 5
 	for k: int in range(1, 7):
@@ -139,11 +177,14 @@ func test_drive_gates_and_costs() -> void:
 	assert_false(Homeward.system_open(), "six stations and a tall base alone don't open the way any more")
 	GameState.districts = {0: GameState.world}
 	GameState.world["hub_level"] = 1
-	Homeward.hud_override = 0.25
-	assert_true(Homeward.system_open(), "25% opens the system map")
+	Homeward.hud_override = 0.15
+	assert_true(Homeward.system_open(), "15% opens the system map")
 	assert_string_contains(Homeward.drive_blocker(), Currencies.local_unit(), "then it is the price, in this planet's money")
 	GameState.add_currency("cubes", BigNum.from_float(5.0e6))
-	GameState.add_currency("parts", BigNum.from_float(1000))
+	assert_eq(Homeward.drive_blocker(), tr("You still need %s.") % L10nFmt.amount("parts", 300))
+	GameState.add_currency("parts", BigNum.from_float(299))
+	assert_eq(Homeward.drive_blocker(), tr("You still need %s.") % L10nFmt.amount("parts", 1))
+	GameState.add_currency("parts", BigNum.from_float(701))
 	assert_eq(Homeward.drive_blocker(), "")
 	assert_true(Homeward.buy_drive())
 	assert_eq(Homeward.drive(), 5)
@@ -239,8 +280,8 @@ func test_score_track_waits_for_the_ending() -> void:
 	assert_gt(float(CradleMode.profile.get("starseeds_total", 0.0)), 0.0, "post-game: the score track runs")
 
 
-## [planets] Leaving each planet at a quarter clean opens every next planet in turn, no planet at 100%.
-func test_leave_each_planet_at_a_quarter() -> void:
+## [planets] Leaving each planet at its own clean threshold opens every next planet in turn, no planet at 100%.
+func test_leave_each_planet_at_its_own_threshold() -> void:
 	var pct: Dictionary = Homeward.state()["pct"]
 	GameState.add_currency("cubes", BigNum.from_float(1.0e8))
 	GameState.add_currency("parts", BigNum.from_float(1.0e5))
@@ -248,8 +289,8 @@ func test_leave_each_planet_at_a_quarter() -> void:
 	for d: Dictionary in Homeward.planets():
 		ids.append(str(d["id"]))
 	for k: int in range(1, ids.size()):
-		assert_ne(Homeward.reach_blocker(k, 7, Homeward.pct_list()), "", "%s shut before %s's 25%%" % [ids[k], ids[k - 1]])
-		pct[ids[k - 1]] = 0.25
+		assert_ne(Homeward.reach_blocker(k, 7, Homeward.pct_list()), "", "%s shut before %s's threshold" % [ids[k], ids[k - 1]])
+		pct[ids[k - 1]] = Homeward.leave_pct(k - 1)
 		while Homeward.drive() < int(Homeward.planet_def(k).get("nav", 0)):
 			assert_eq(Homeward.drive_blocker(), "", "drive for %s: %s" % [ids[k], Homeward.drive_blocker()])
 			assert_true(Homeward.buy_drive())
@@ -282,3 +323,790 @@ func test_later_planet_tech_caps_and_unlocks() -> void:
 		assert_eq(Homeward.cap_for(k2), 1.0, "every tech found: 100% possible")
 	var again: Dictionary = Homeward.sanitize(Homeward.state())
 	assert_eq((again["techs"] as Array).size(), Homeward.tech_defs().size(), "techs survive a save")
+
+
+func test_verdance_maps_follow_the_rocket_to_rime_before_anvil_at_ninety_percent() -> void:
+	Homeward.state().drive = 5
+	Homeward.hud_override = 1.0
+	for k: int in [1, 2]:
+		Homeward.make_planet_world(k)
+		Homeward.state().pct[Homeward.planet_def(k).id] = 0.25
+		Homeward.grant_techs(k)
+	assert_eq(Homeward.blocking_tech(0), "heat_core")
+	assert_true(Homeward.discovered(3))
+	assert_false(Homeward.discovered(4))
+	var map: GlobeView = autofree(GlobeView.new())
+	var system: SystemMap = autofree(SystemMap.new())
+	for stage: int in 3:
+		if stage == 1:
+			Homeward.state().drive = 6
+			Homeward.make_planet_world(3)
+			Homeward.state().pct.rime = 0.24999
+			assert_true(Homeward.grant_techs(3).is_empty())
+		elif stage == 2:
+			Homeward.state().pct.rime = 0.25
+			assert_eq(Homeward.grant_techs(3), ["cryo_beacon"] as Array[String])
+			assert_true(Homeward.unlocked(4))
+		var source := 4 if stage == 2 else 3
+		var title := tr("Build the Mk VI drive") if stage == 0 else StoryArc.tool_goal("cryo_beacon" if stage == 1 else "heat_core")
+		assert_eq(Homeward.cap_for(0), 0.9)
+		assert_eq(StoryArc.local_tool_goal(source), title)
+		assert_eq(Objectives._return_trip().text, title)
+		var panel: VBoxContainer = autofree(VBoxContainer.new())
+		system._arc_rows(panel, 0, true)
+		var hint := (panel.get_child(1) as Label).text
+		assert_string_contains(hint, title)
+		assert_string_contains(hint, Homeward.planet_name(source))
+		assert_string_contains(map._restoration_note({"n": 8726, "frac": 1.0, "pct": 100}), hint)
+
+
+func test_loading_old_progress_recovers_earned_tools_once_without_replaying_rewards() -> void:
+	var legacy: Dictionary = {
+		"drive": 6, "pct": {"verdance": 0.68, "ochre": 1.0, "tidewell": 0.2498, "rime": 0.25},
+		"picks": 2, "relics": ["ochre_glass"], "techs": ["heat_core"]
+	}
+	CradleMode.profile = CradleMode.from_dict({"homeward": legacy})
+	assert_true(Homeward.has_tech("deep_drill"), "a completed Ochre cannot raise its best again")
+	assert_true(Homeward.has_tech("cryo_beacon"), "Rime reached the tool threshold exactly")
+	assert_false(Homeward.has_tech("tide_pump"), "Tidewell is just below the threshold")
+	assert_true(Homeward.has_tech("heat_core"), "an existing tool survives missing progress records")
+	assert_almost_eq(Homeward.cap_for(0), 0.8, 0.001, "the recovered drill lets Verdance advance")
+	assert_eq(Homeward.picks(), 2)
+	assert_eq(Homeward.relics(), ["ochre_glass"])
+	assert_eq(legacy["techs"], ["heat_core"], "the source profile was not mutated")
+	var first: Dictionary = Homeward.state().duplicate(true)
+	CradleMode.profile = CradleMode.from_dict(JSON.parse_string(JSON.stringify(CradleMode.to_dict())))
+	assert_eq(Homeward.state(), first, "a second load grants nothing twice")
+	assert_eq(Homeward.grant_techs(1), [] as Array[String], "no duplicate notification on return")
+
+
+func test_tool_recovery_ignores_closed_worlds_until_they_reopen() -> void:
+	DevHooks.args.erase("open-planets")
+	var closing: bool = DevHooks.has("close-planets")
+	DevHooks.args["close-planets"] = true
+	var held: Dictionary = Homeward.sanitize({"pct": {"ochre": 1.0}, "techs": ["heat_core"]})
+	if not closing:
+		DevHooks.args.erase("close-planets")
+	DevHooks.args["open-planets"] = true
+	assert_eq(held["techs"], ["heat_core"], "keep existing tools without unlocking closed ones")
+	assert_eq(Homeward.sanitize(held)["techs"], ["heat_core", "deep_drill"])
+
+
+class LandingWorld extends Node3D:
+	var launching := false
+	var patch: Node3D
+	var wren: Wren
+	var orbit := SliceOrbit.new()
+	var interactables := Interactables.new()
+
+
+func _returning_director() -> HomewardDirector:
+	var yard: LandingWorld = add_child_autofree(LandingWorld.new())
+	yard.add_child(yard.orbit)
+	yard.add_child(yard.interactables)
+	var sites: OrbitSites = autofree(OrbitSites.new())
+	yard.orbit.sites = sites
+	sites.sm = autofree(SiteManager.new())
+	sites.sm.planet_id = "verdance"
+	sites.purpose = HubPurpose.new()
+	sites.purpose.planet = "verdance"
+	yard.add_child(sites.purpose)
+	sites.purpose.set_process(false)
+	sites.purpose._build_ui()
+	yard.wren = Wren.new()
+	yard.wren.world = yard
+	yard.add_child(yard.wren)
+	yard.wren.set_process(false)
+	var show := HomewardDirector.new()
+	show.world = yard
+	yard.add_child(show)
+	show.set_process(false)
+	GameState.flags["signal_tower"] = 2
+	Homeward.mark_beat(StoryArc.exit_beat(0))
+	return show
+
+
+func test_older_full_survey_recovers_the_lights_only_when_the_ground_and_tools_are_ready() -> void:
+	CradleMode.profile["homeward"] = Homeward.sanitize({"pct": {"verdance": 1.0}, "picks": 2})
+	var show := _returning_director()
+	var sm := OrbitSites.of(show.world).sm
+	sm.cells = SphereCells.new(2)
+	sm._region_of = {0: 0, 1: 0}
+	sm.built = PackedByteArray([1])
+	sm.cells.set_junk(0, 0.0)
+	sm.cells.set_junk(1, 0.0)
+	show.record_survey(sm.planet_fraction())
+	assert_false(Homeward.beat_done(Homeward.GREEN_LOG), "a full save from a closed release still needs the tools")
+	for k: int in range(1, 5):
+		Homeward.state()["pct"][Homeward.planet_def(k)["id"]] = 0.25
+		Homeward.grant_techs(k)
+	sm.cells.set_state(1, 0)
+	sm.cells.set_junk(1, 0.2)
+	show.record_survey(1.0)
+	assert_false(Homeward.beat_done(Homeward.GREEN_LOG), "a stored high cannot substitute for the live survey")
+	sm.cells.set_junk(1, 0.0)
+	show.map = autofree(SystemMap.new())
+	show.map.is_open = true
+	show.record_survey(sm.planet_fraction())
+	show.record_survey(sm.planet_fraction())
+	assert_eq(Codex.unlocked_list().count("homeward:verdance_lights"), 1)
+	assert_eq(show._queue, ["restored:0"] as Array[String])
+	assert_false(Homeward.beat_done(Homeward.GREEN_SHOWN))
+	assert_eq(Homeward.picks(), 2)
+	assert_true(Homeward.relics().is_empty())
+	assert_true(Homeward.store_current(1.0).is_empty())
+
+
+func test_last_block_on_a_long_trip_lands_once_with_later_tools_and_milestones() -> void:
+	var show := _returning_director()
+	var sm := OrbitSites.of(show.world).sm
+	var globe: OrbitPlanet = autofree(OrbitPlanet.new())
+	globe.grid = SphereGrid.for_hex_size(3, 10.0)
+	globe.cells = SphereCells.new(globe.grid.cell_count())
+	globe.site_manager = sm
+	sm.grid = globe.grid
+	sm.cells = globe.cells
+	sm.built = PackedByteArray([1])
+	var last := int(sm.grid.neighbors(100)[0])
+	for c: int in sm.grid.cells_around(100, 2):
+		sm._region_of[c] = 0
+		if c != last:
+			sm.cells.set_junk(c, 0.0)
+	sm.cells.set_junk(last, 0.25)
+	var crews: OrbitCrews = autofree(OrbitCrews.new())
+	crews.setup(globe)
+	crews.crew = autofree(SphereCrew.new())
+	var prior := SphereCrew.active
+	crews.crew.visuals = false
+	crews.crew.setup(sm.grid, sm.cells, null, SphereSurface.new(sm.grid.radius_m))
+	SphereCrew.active = prior
+	crews.crew.hub_cell = 100
+	crews.crew.depot_cell = 100
+	crews.crew.rings = 2
+	crews.crew.spawn("scoopie", 0, 100)
+	crews.crew.spawn("haulbug", 0, 100)
+	assert_eq(sm.live_counts().x + 1, sm.live_counts().y)
+	Homeward.store_current(sm.planet_fraction())
+	assert_eq(Homeward.stored_pct(0), Homeward.cap_for(0))
+	for k: int in range(1, 5):
+		Homeward.make_planet_world(k)
+		CradleMode.profile["current"] = k
+		Homeward.store_current(0.25)
+	Homeward.store_current(1.0)  # Anvil is the first restored world.
+	assert_eq(Homeward.cap_for(0), 1.0)
+	assert_false(Homeward.restored(0))
+	assert_false(Achievements.met(Achievements.def("home_planets_2")))
+	CradleMode.worlds()[0]["away_s"] = 1800.0
+	CradleMode.profile["current"] = 0
+	var orbit := GameState.orbit
+	GameState.orbit = {}
+	var work := RemoteProgress.arrive(crews)
+	var paid := GameState.get_currency("cubes").to_float()
+	assert_gt(paid, 0.0)
+	assert_eq(work.cleaned_land, PackedInt32Array([last]))
+	assert_eq(sm.live_counts().x, sm.live_counts().y)
+	assert_true(RemoteProgress.arrive(crews).is_empty())
+	assert_eq(GameState.get_currency("cubes").to_float(), paid)
+	GameState.orbit = orbit
+	show.world.launching = true
+	show.record_survey(sm.planet_fraction())
+	assert_true(Homeward.restored(0))
+	assert_true(Codex.is_unlocked("homeward:verdance_lights"))
+	assert_false(Homeward.beat_done(Homeward.GREEN_SHOWN), "the flight still owns the screen")
+	assert_true(Achievements.met(Achievements.def("home_planets_2")))
+	assert_false(Achievements.met(Achievements.def("home_planets_5")))
+	assert_eq(Homeward.picks(), 1)
+	for k: int in [1, 2, 3]:
+		CradleMode.profile["current"] = k
+		Homeward.store_current(1.0)
+	CradleMode.profile["current"] = 0
+	CradleMode.profile = CradleMode.from_dict(JSON.parse_string(JSON.stringify(CradleMode.to_dict())))
+	Homeward.mirror_stats()
+	assert_true(Achievements.met(Achievements.def("home_planets_5")))
+	assert_eq(Homeward.picks(), 4)
+	assert_eq(Homeward.relics().size(), 4)
+
+
+func test_map_then_takeoff_during_a_transparent_renewal_keeps_the_ship_until_the_leaf_opens() -> void:
+	Homeward.state()["drive"] = 6
+	Homeward.store_current(0.15)
+	Homeward.mark_beat(Homeward.ORBIT_LOG)
+	Homeward.store_current(1.0)
+	assert_eq(Homeward.stored_pct(0), 0.68)
+	for k: int in range(1, 5):
+		Homeward.make_planet_world(k)
+		CradleMode.profile.current = k
+		Homeward.store_current(0.25)
+	Homeward.store_current(1.0)
+	assert_false(Homeward.restored(0), "earning the last tool elsewhere waits for the survey at home")
+	CradleMode.profile.current = 0
+	var show := _returning_director()
+	var town := OrbitSites.of(show.world).purpose
+	var sm := OrbitSites.of(show.world).sm
+	sm.cells = SphereCells.new(2)
+	sm._region_of = {0: 0, 1: 0}
+	sm.built = PackedByteArray([1])
+	for i: int in 2:
+		sm.cells.set_junk(i, 0.0)
+		sm.cells.set_state(i, PlanetData.State.PLANTED if i == 0 else PlanetData.State.GROWING)
+	assert_eq(sm.live_counts(), Vector2i(2, 2))
+	var chart: SystemMap = autofree(SystemMap.new())
+	show.map = chart
+	var pad := Settings.last_input_pad
+	Settings.last_input_pad = false
+	show.record_survey(sm.planet_fraction())
+	var letter := tr(str(Homeward.cfg().docs[Homeward.GREEN_LOG].title))
+	assert_eq(town.title_reason, (tr("Codex  [%s]") % Settings.glyph("open_codex")) + "  ·  " + letter)
+	Settings.last_input_pad = pad
+	assert_eq(town.title_node().modulate.a, 0.0)
+	assert_true(Homeward.restored(0))
+	assert_true(Achievements.met(Achievements.def("home_planets_2")))
+	assert_false(Homeward.beat_done(Homeward.GREEN_SHOWN))
+	chart.is_open = true
+	EventBus.ui_modal_changed.emit(true)
+	show._pump()
+	assert_null(town.title_node())
+	assert_false(Homeward.beat_done(HomewardDirector.RENEWAL_VOICE_DUE))
+	chart.is_open = false
+	EventBus.ui_modal_changed.emit(false)
+	show._pump()
+	assert_not_null(town.title_node())
+	show.world.launching = true
+	town.dismiss_title()
+	CradleMode.profile.current = 4
+	CradleMode.profile = CradleMode.from_dict(JSON.parse_string(JSON.stringify(CradleMode.to_dict())))
+	var away := _returning_director()
+	away._restore_records()
+	assert_true(away._queue.is_empty())
+	var pending: Control = autofree(chart._planet_heading(0))
+	assert_false(pending.get_node("VerdanceEmblem").restored)
+	CradleMode.profile.current = 0
+	var back := _returning_director()
+	back._restore_records()
+	var motion := Settings.reduced_motion
+	Settings.reduced_motion = true
+	Settings.last_input_pad = true
+	back._pump()
+	Settings.last_input_pad = pad
+	var title := OrbitSites.of(back.world).purpose.title_node()
+	assert_not_null(title)
+	if not title:
+		Settings.reduced_motion = motion
+		return
+	await wait_until(func() -> bool: return Homeward.beat_done(Homeward.GREEN_SHOWN), 3.0)
+	Settings.reduced_motion = motion
+	assert_eq(title.modulate.a, 1.0)
+	assert_eq((title.get_child(3) as Label).text, tr("Codex") + "  ·  " + letter, "a retry uses the current input device")
+	var seen: Control = autofree(chart._planet_heading(0))
+	assert_true(seen.get_node("VerdanceEmblem").restored)
+	assert_true(back._queue.is_empty())
+	assert_eq(Homeward.state().beats.count(HomewardDirector.RENEWAL_VOICE_DUE), 1)
+	assert_eq(Codex.unlocked_list().count("homeward:" + Homeward.GREEN_LOG), 1)
+	assert_eq(Codex.unlocked_list().count("homeward:" + Homeward.ORBIT_LOG), 1)
+	assert_eq(Homeward.picks(), 1)
+	assert_eq(Homeward.relics().size(), 1)
+
+
+func test_wren_finishes_an_interrupted_renewal_without_repeating_the_title() -> void:
+	var show := _returning_director()
+	var town := OrbitSites.of(show.world).purpose
+	Homeward.state()["pct"] = {"verdance": 1.0}
+	Homeward.mark_beat(Homeward.GREEN_LOG)
+	show._restore_records()
+	show._pump()
+	show._pump()
+	assert_not_null(town.title_node())
+	await wait_until(func() -> bool: return Homeward.beat_done(Homeward.GREEN_SHOWN), 3.0)
+	assert_true(Homeward.beat_done(Homeward.GREEN_SHOWN))
+	assert_true(Homeward.beat_done(HomewardDirector.RENEWAL_VOICE_DUE))
+	assert_eq(show.world.wren.queued(), 0, "the title still holds the subtitle bar")
+	town.dismiss_title()
+	show._pump()
+	assert_eq(show.world.wren.queued(), 1)
+	# Quit between queuing the line and WREN's turn. Continue from the profile.
+	CradleMode.profile = CradleMode.from_dict(JSON.parse_string(JSON.stringify(CradleMode.to_dict())))
+	var back := _returning_director()
+	var voice := back.world.wren as Wren
+	var heard: Array[String] = []
+	voice.line_out.connect(func(text: String, _stage: int) -> void: heard.append(text))
+	back._restore_records()
+	back._pump()
+	back._pump()
+	assert_null(OrbitSites.of(back.world).purpose.title_node())
+	assert_eq(voice.queued(), 1)
+	back.world.launching = true
+	voice._process(1.0)
+	assert_true(heard.is_empty(), "a new flight took the bar before her turn")
+	assert_true(Homeward.beat_done(HomewardDirector.RENEWAL_VOICE_DUE))
+	back.world.launching = false
+	back._pump()
+	voice._process(1.0)
+	assert_eq(heard, [tr("I left one light on for you, Lumi. You lit up a whole planet.")] as Array[String])
+	assert_false(Homeward.beat_done(HomewardDirector.RENEWAL_VOICE_DUE))
+	CradleMode.profile = CradleMode.from_dict(JSON.parse_string(JSON.stringify(CradleMode.to_dict())))
+	back._restore_records()
+	back._pump()
+	assert_eq(voice.queued(), 0, "the heard line stays out of later visits")
+	assert_null(OrbitSites.of(back.world).purpose.title_node())
+
+
+func test_verdance_report_survives_a_full_radio_and_continue_mid_sentence() -> void:
+	var enabled := Settings.subtitles_enabled
+	Settings.subtitles_enabled = true
+	Homeward.state()["pct"] = {"verdance": 1.0}
+	Homeward.mark_beat(Homeward.GREEN_LOG)
+	Homeward.mark_beat(Homeward.GREEN_SHOWN)
+	Homeward.mark_beat(HomewardDirector.RENEWAL_VOICE_DUE)
+	var show := _returning_director()
+	var bar: Subtitles = add_child_autofree(Subtitles.new())
+	bar.set_process(false)
+	show.world.wren.line_out.connect(bar.show_line)
+	for i: int in Subtitles.PACE_MAX:
+		bar._starts.append(bar._clock)
+	show._pump()
+	show.world.wren._process(1.0)
+	assert_false(bar.is_busy("wren"), "wait until the report can actually start")
+	assert_true(Homeward.beat_done(HomewardDirector.RENEWAL_VOICE_DUE))
+	bar._clock += Subtitles.PACE_WINDOW_S + 1.0
+	show._pump()
+	show.world.wren._process(1.0)
+	assert_ne(bar.current_text(), "")
+	assert_true(Homeward.beat_done(HomewardDirector.RENEWAL_VOICE_DUE), "still reading")
+	CradleMode.profile = CradleMode.from_dict(JSON.parse_string(JSON.stringify(CradleMode.to_dict())))
+	show.world.free()
+	bar.free()
+	var back := _returning_director()
+	bar = add_child_autofree(Subtitles.new())
+	bar.set_process(false)
+	back.world.wren.line_out.connect(bar.show_line)
+	back._restore_records()
+	back._pump()
+	back.world.wren._process(1.0)
+	assert_null(OrbitSites.of(back.world).purpose.title_node())
+	assert_true(bar.is_busy("wren"), "Continue brings back only the unfinished message")
+	for tick: int in 160:
+		if not bar.is_busy("wren"):
+			break
+		assert_true(Homeward.beat_done(HomewardDirector.RENEWAL_VOICE_DUE))
+		bar._process(0.2)
+	assert_false(bar.is_busy("wren"))
+	assert_false(Homeward.beat_done(HomewardDirector.RENEWAL_VOICE_DUE))
+	back._pump()
+	assert_eq(back.world.wren.queued(), 0)
+	Settings.subtitles_enabled = enabled
+
+
+func _last_survey(k: int) -> void:
+	Homeward.state()["drive"] = 6
+	for i: int in Homeward.planets().size():
+		if i > 0:
+			Homeward.make_planet_world(i)
+		Homeward.state()["pct"][Homeward.planet_def(i).id] = 0.9999 if i == k else 1.0
+		Homeward.grant_techs(i)
+		Homeward.mark_beat(StoryArc.exit_beat(i))
+	CradleMode.profile["current"] = k
+
+
+func test_fifth_world_celebrates_the_five_crews_after_a_quick_homeward_build() -> void:
+	_last_survey(0)
+	var show := _returning_director()
+	var sites := OrbitSites.of(show.world)
+	var voice := show.world.wren as Wren
+	var heard: Array[String] = []
+	voice.line_out.connect(func(text: String, _stage: int) -> void: heard.append(text))
+	show.record_survey(1.0)
+	await wait_until(func() -> bool: return Homeward.beat_done(Homeward.GREEN_SHOWN), 3.0)
+	assert_true(Homeward.beat_done(Homeward.GREEN_SHOWN))
+	assert_eq(voice.queued(), 0, "the leaf gets the screen first")
+	sites.purpose.dismiss_title()
+	sites.sm.nearest = 0
+	assert_true(Homeward.buy_drive(Homeward.at_home_site(show.world)))
+	assert_eq(Objectives.home_route(true).id, "home_last_seed")
+	show._pump()
+	voice._process(1.0)
+	show._process(10.0)
+	voice._process(20.0)
+	assert_eq(heard, [tr("I left one light on for you, Lumi. You lit up five whole worlds.")] as Array[String])
+	assert_eq(voice.queued(), 0, "no obsolete instructions to build the rocket")
+	assert_false(Homeward.beat_done(Homeward.SYSTEM_VOICE_DUE))
+
+
+func test_final_survey_behind_the_map_waits_for_the_letter_and_survives_continue() -> void:
+	_last_survey(4)
+	var show := _returning_director()
+	show.map = autofree(SystemMap.new())
+	show.map.is_open = true
+	assert_gt(Homeward.system_pct(), 0.9999)
+	assert_false(Homeward.all_restored(), "one short survey can hide inside a rounded average")
+	show.record_survey(0.9999)
+	assert_false(Homeward.beat_done(Homeward.SYSTEM_VOICE_DUE))
+	show.record_survey(1.0)
+	assert_true(Homeward.all_restored())
+	assert_true(Homeward.beat_done(Homeward.SYSTEM_VOICE_DUE))
+	assert_eq(show.world.wren.queued(), 0)
+	show.map.is_open = false
+	show._opening_letter = true
+	show._pump()
+	show._pump()
+	assert_true(Codex.is_unlocked("homeward:anvil_restored"))
+	assert_eq(show.world.wren.queued(), 0, "no single-world speech over the fifth letter")
+	var picks := Homeward.picks()
+	CradleMode.profile = CradleMode.from_dict(JSON.parse_string(JSON.stringify(CradleMode.to_dict())))
+	var back := _returning_director()
+	var voice := back.world.wren as Wren
+	var heard: Array[String] = []
+	voice.line_out.connect(func(text: String, _stage: int) -> void: heard.append(text))
+	back._restore_records()
+	assert_true(Codex.is_unlocked("homeward:anvil_restored"))
+	GameState.flags["signal_tower"] = 0
+	back._pump()
+	assert_eq(voice.queued(), 0, "wait for a working radio")
+	GameState.flags["signal_tower"] = 2
+	back._pump()
+	assert_eq(voice.queued(), 1)
+	back.world.launching = true
+	voice._process(1.0)
+	assert_true(heard.is_empty())
+	assert_true(Homeward.beat_done(Homeward.SYSTEM_VOICE_DUE))
+	back.world.launching = false
+	back._pump()
+	voice._process(1.0)
+	assert_eq(heard, [tr("I left one light on for you, Lumi. You lit up five whole worlds.")] as Array[String])
+	assert_eq(Objectives.home_route(false).id, "home_return")
+	# Older completed profiles, like a save after this transmission, have
+	# full credit and no pending voice. They owe no replay or further pick.
+	CradleMode.profile = CradleMode.from_dict(JSON.parse_string(JSON.stringify(CradleMode.to_dict())))
+	back._restore_records()
+	back.record_survey(1.0)
+	assert_false(Homeward.beat_done(Homeward.SYSTEM_VOICE_DUE))
+	assert_eq(voice.queued(), 0)
+	assert_eq(Homeward.picks(), picks)
+
+
+func test_planting_the_last_seed_while_the_report_waits_leaves_only_the_invitation() -> void:
+	_last_survey(4)
+	Homeward.store_current(1.0)
+	CradleMode.profile["current"] = 0
+	var show := _returning_director()
+	OrbitSites.of(show.world).sm.nearest = 0
+	assert_true(Homeward.buy_drive(Homeward.at_home_site(show.world)))
+	show._build_bed(show.world, Transform3D.IDENTITY)
+	var voice := show.world.wren as Wren
+	var heard: Array[String] = []
+	voice.line_out.connect(func(text: String, _stage: int) -> void: heard.append(text))
+	show._pump()
+	assert_eq(voice.queued(), 1)
+	show._use_bed()
+	voice._process(1.0)
+	show._pump()
+	voice._process(20.0)
+	assert_true(HomewardDirector.home_ready(show.world))
+	assert_eq(Objectives.home_route(true).id, "home_launch")
+	assert_eq(heard, [tr("The last seed is in. I kept the light on for you, Lumi. Come home.")] as Array[String])
+	assert_false(Homeward.beat_done(Homeward.SYSTEM_VOICE_DUE))
+
+
+func test_homeward_drive_and_seed_bed_on_the_walkable_globe() -> void:
+	var w := LandingWorld.new()
+	add_child_autofree(w)
+	w.add_child(w.orbit)
+	w.add_child(w.interactables)
+	var sites := OrbitSites.new()
+	w.orbit.sites = sites
+	w.add_child(sites)
+	sites.set_process(false)
+	sites.sm = SiteManager.new()
+	sites.add_child(sites.sm)
+	sites.sm.set_process(false)
+	var yard := SitePrefab.new()
+	sites.sm.add_child(yard)
+	yard.transform = Transform3D(Basis(Vector3.RIGHT, 1.1), Vector3(0, 800, 1600))
+	yard.set_anchor("rocket_pad", Vector3(0, 0, -6.5))
+	sites.sm.prefabs = [yard]
+	var director := HomewardDirector.new()
+	director.world = w
+	w.add_child(director)
+	director.set_process(false)
+	Homeward.state()["drive"] = 6
+	for d: Dictionary in Homeward.planets():
+		Homeward.state()["pct"][d["id"]] = 1.0
+	# All scrap may already be gone. The five worlds supply the final drive.
+	assert_true(Homeward.drive_def(7)["cost"].is_empty())
+	sites.sm.nearest = 1
+	assert_false(Homeward.buy_drive(Homeward.at_home_site(w)))
+	sites.sm.nearest = 0
+	assert_true(Homeward.buy_drive(Homeward.at_home_site(w)))
+	# Re-enter with the ship built before SiteManager updates its nearest site.
+	sites.sm.nearest = -1
+	director._build_home_site()
+	director._build_home_site()
+	assert_eq(w.interactables.count(), 1)
+	sites.sm.nearest = 0
+	var pos: Vector3 = yard.anchor_xf("rocket_pad") * HomewardDirector.YARD_BED_OFFSET
+	assert_false(HomewardDirector.home_ready(w))
+	var sprout := director._bed.get_node("Sprout") as Node3D
+	assert_false(sprout.visible)
+	assert_string_contains(w.interactables.prompt(pos), "plant the last seed")
+	assert_true(w.interactables.try_use(pos))
+	assert_true(sprout.visible, "the seed grows in this bed")
+	assert_true(HomewardDirector.home_ready(w))
+	assert_string_contains(w.interactables.prompt(pos), "launch home")
+	assert_eq(int(GameState.stats.get("last_seed", 0)), 1)
+	# Rebuild the bed during the growth animation, as on an immediate Continue.
+	director._bed.free()
+	director._bed = null
+	director._build_home_site()
+	var grown := director._bed.get_node("Sprout") as Node3D
+	assert_true(grown.visible)
+	assert_eq(grown.scale, Vector3.ONE)
+	assert_lt((grown.get_node("Leaf0") as Node3D).rotation.z, 0.7, "the seedling is already open")
+	assert_eq(int(GameState.stats.get("last_seed", 0)), 1, "no second planting")
+
+
+func test_offworld_letters_survive_a_map_held_completion_and_do_not_repay_it() -> void:
+	Homeward.make_planet_world(4)
+	CradleMode.profile["current"] = 1
+	var show: HomewardDirector = autofree(HomewardDirector.new())
+	var yard: LandingWorld = autofree(LandingWorld.new())
+	autofree(yard.orbit)
+	autofree(yard.interactables)
+	show.world = yard
+	show.map = autofree(SystemMap.new())
+	show.map.is_open = true
+	show.record_survey(0.499999)
+	show._restore_records()
+	assert_false(Codex.is_unlocked("homeward:anvil_half"))
+	show.record_survey(0.5)
+	assert_has(show._queue, "half")
+	show.record_survey(1.0)
+	assert_has(show._queue, "restored:4")
+	assert_false(Homeward.beat_done("anvil_restored"))
+	assert_false(Codex.is_unlocked("homeward:anvil_restored"))
+	# Only the profile reached disk before this scene was closed.
+	CradleMode.profile = CradleMode.from_dict(JSON.parse_string(JSON.stringify(CradleMode.to_dict())))
+	CradleMode.profile["current"] = 0
+	GameState.flags.clear()
+	var again: HomewardDirector = autofree(HomewardDirector.new())
+	again._restore_records()
+	again._restore_records()
+	assert_eq(Codex.unlocked_list().count("homeward:anvil_half"), 1)
+	assert_eq(Codex.unlocked_list().count("homeward:anvil_restored"), 1)
+	assert_false(Codex.is_unlocked("homeward:anvil_arrive"))
+	assert_false(Codex.is_unlocked("homeward:verdance_first_orbit"))
+	assert_true(again._queue.is_empty())
+	assert_eq(Homeward.picks(), 1)
+	assert_eq(Homeward.relics().count("anvil_ingot"), 1)
+
+
+func test_a_completed_older_celebration_restores_its_letter_without_replaying() -> void:
+	var show: HomewardDirector = autofree(HomewardDirector.new())
+	var key := "homeward:" + Homeward.GREEN_LOG
+	Homeward.state()["beats"] = [Homeward.GREEN_SHOWN]
+	Homeward.state()["pct"] = {"verdance": 0.999999}
+	show._restore_records()
+	assert_false(Codex.is_unlocked(key))
+	Homeward.state()["pct"]["verdance"] = 1.0
+	show._restore_records()
+	show._restore_records()
+	assert_true(Codex.is_unlocked(key))
+	assert_eq(Codex.unlocked_list().count(key), 1)
+	assert_true(show._queue.is_empty())
+	assert_eq(Homeward.state()["beats"], [Homeward.GREEN_SHOWN])
+
+
+func test_the_inhabited_skyline_survives_a_return_without_replaying_the_lights() -> void:
+	var sm: SiteManager = autofree(SiteManager.new())
+	sm.nearest = 0
+	var site: VerdanceSite = add_child_autofree(VerdanceSite.new())
+	var grid := SphereGrid.for_freq(8)
+	site.position = Vector3.UP * grid.radius_m
+	site.layout = CityLayout.new(4471, CityLayout.PITCH)
+	for key: Vector2i in site.layout.blocks.keys():
+		if key != Vector2i.RIGHT:
+			site.layout.blocks.erase(key)
+	var cells := SphereCells.new(grid.cell_count())
+	cells.junk.fill(0.0)
+	cells.state.fill(1)
+	Homeward.state()["pct"] = {"verdance": 1.0}
+	Homeward.mark_beat(Homeward.GREEN_LOG)
+	var town := TownLife.attach(site, grid, cells, 0, sm)
+	town._process(0.1)
+	var east := Vector2i.ONE * TownLife.HALF + Vector2i.RIGHT
+	var before := town._img.get_pixelv(east)
+	assert_almost_eq(before.r, TownLife.LIT[2], 0.005, "a pending first celebration waits")
+	Homeward.mark_beat(Homeward.GREEN_SHOWN)
+	CradleMode.profile["homeward"] = Homeward.sanitize(Homeward.state())
+	var returned := TownLife.attach(site, grid, cells, 0, sm)
+	returned._process(0.1)
+	assert_gt(returned._img.get_pixelv(east).r, before.r)
+	assert_eq(returned._wave, -1.0)
+	assert_eq(BuildingDetail.material().get_shader_parameter("life_night"), 0.0, "daylight stays daylight")
+	sm.planet_id = "ochre"
+	var other := TownLife.attach(site, grid, cells, 0, sm)
+	other._process(0.1)
+	assert_eq(other._img.get_pixelv(east), before)
+
+
+class RenewalPilot extends Patch:
+	var pulses := 0
+
+	func rumble(_weak: float, _strong: float, _secs: float) -> void:
+		pulses += 1
+
+
+func test_juno_acknowledges_the_last_light_without_taking_the_controls() -> void:
+	var yard: LandingWorld = add_child_autofree(LandingWorld.new())
+	yard.add_child(yard.orbit)
+	yard.add_child(yard.interactables)
+	var pilot: RenewalPilot = autofree(RenewalPilot.new())
+	yard.patch = pilot
+	var companion := GlimDirector.new()
+	companion.name = "GlimDirector"
+	yard.add_child(companion)
+	companion.set_process(false)
+	companion.bot = autofree(GlimBot.new())
+	var show: HomewardDirector = autofree(HomewardDirector.new())
+	show.world = yard
+	var motion := Settings.reduced_motion
+	var pad := Settings.last_input_pad
+	Settings.last_input_pad = true
+	Settings.reduced_motion = true
+	show._renewal_cheer()
+	assert_eq(companion.bot._joy, 0.0)
+	assert_eq(pilot.pulses, 0)
+	Settings.reduced_motion = false
+	show._renewal_cheer()
+	assert_eq(companion.bot._joy, 1.0)
+	assert_eq(pilot.pulses, 1)
+	Settings.last_input_pad = false
+	show._renewal_cheer()
+	assert_eq(pilot.pulses, 1, "keyboard play leaves the controller still")
+	Settings.reduced_motion = motion
+	Settings.last_input_pad = pad
+
+
+func test_the_sprout_phrase_takes_the_last_blocks_reward_turn() -> void:
+	var show: HomewardDirector = autofree(HomewardDirector.new())
+	var yard: LandingWorld = add_child_autofree(LandingWorld.new())
+	yard.add_child(yard.orbit)
+	yard.add_child(yard.interactables)
+	show.world = yard
+	Homeward.state()["pct"] = {"verdance": 1.0}
+	Homeward.mark_beat(Homeward.GREEN_LOG)
+	var previous := [Audio.music_enabled, Settings.music_volume, Audio._turn_wait, Audio._turn_free_s, Audio._sting_last]
+	Audio.music_enabled = true
+	Settings.music_volume = 0.8
+	Audio._turn_wait = {}
+	Audio._turn_free_s = -100.0
+	Audio._sting_last = {}
+	Audio.music_sting("hex_clean")
+	assert_eq(Audio._turn_wait.get("sting"), "hex_clean")
+	show._restored_beat(0)
+	Audio.play_turn("chime")
+	assert_eq(Audio._turn_wait.get("sting"), "first_sprout", "the final block, title and goal share one cue")
+	Audio.music_enabled = previous[0]
+	Settings.music_volume = previous[1]
+	Audio._turn_wait = previous[2]
+	Audio._turn_free_s = previous[3]
+	Audio._sting_last = previous[4]
+
+
+func test_verdance_keeps_the_flight_and_full_recovery_separate_across_continue() -> void:
+	var show: HomewardDirector = autofree(HomewardDirector.new())
+	Homeward.store_current(0.15)
+	assert_true(Homeward.leave_ready(0))
+	assert_false(Homeward.beat_done(Homeward.GREEN_LOG))
+	assert_false(Homeward.restored(0))
+	Homeward.mark_beat(Homeward.ORBIT_LOG)
+	show._restore_records()
+	assert_true(Codex.is_unlocked("homeward:verdance_first_orbit"))
+	assert_false(Codex.is_unlocked("homeward:verdance_lights"))
+	assert_true(show._queue.is_empty())
+	assert_true(Homeward.store_current(1.0).is_empty(), "later technology is still missing")
+	assert_false(Homeward.beat_done(Homeward.GREEN_LOG))
+	for k: int in range(1, 5):
+		var planet: String = Homeward.planet_def(k)["id"]
+		Homeward.state()["pct"][planet] = 0.249999
+		assert_true(Homeward.grant_techs(k).is_empty())
+		assert_true(Homeward.store_current(1.0).is_empty(), "%s's tool still gates the final light" % planet)
+		Homeward.state()["pct"][planet] = 0.25
+		assert_eq(Homeward.grant_techs(k).size(), 1)
+	Homeward.store_current(0.999999)
+	assert_false(Homeward.restored(0))
+	assert_false(Homeward.beat_done(Homeward.GREEN_LOG))
+	var before := Homeward.picks()
+	assert_eq(Homeward.store_current(1.0), [0] as Array[int])
+	# A flight or restart could have started between earning the event and
+	# actually seeing it. Load the saved profile as if the scene had gone.
+	CradleMode.profile["homeward"] = Homeward.sanitize(Homeward.state())
+	GameState.flags.clear()
+	show._restore_records()
+	show._restore_records()
+	assert_true(Codex.is_unlocked("homeward:verdance_first_orbit"))
+	assert_true(Codex.is_unlocked("homeward:verdance_lights"))
+	assert_eq(show._queue, ["restored:0"] as Array[String])
+	assert_false(Homeward.beat_done(Homeward.GREEN_SHOWN))
+	# During Continue the landing animation, then the arrival title,
+	# both own the screen. Only one fanfare should follow them.
+	var yard: LandingWorld = add_child_autofree(LandingWorld.new())
+	yard.add_child(yard.orbit)
+	yard.add_child(yard.interactables)
+	yard.orbit.sites = OrbitSites.new()
+	yard.add_child(yard.orbit.sites)
+	yard.orbit.sites.set_process(false)
+	var town := HubPurpose.new()
+	town.planet = "verdance"
+	yard.add_child(town)
+	town.set_process(false)
+	yard.orbit.sites.purpose = town
+	town._build_ui()
+	show.world = yard
+	yard.launching = true
+	show._pump()
+	assert_false(Homeward.beat_done(Homeward.GREEN_SHOWN))
+	assert_null(town.title_node())
+	yard.launching = false
+	yard.orbit.sites.hop = HubHop.new()
+	yard.add_child(yard.orbit.sites.hop)
+	yard.orbit.sites.hop.set_process(false)
+	yard.orbit.sites.hop.flying = true
+	show._pump()
+	assert_false(Homeward.beat_done(Homeward.GREEN_SHOWN), "a local shuttle owns the camera too")
+	assert_null(town.title_node())
+	yard.orbit.sites.hop.flying = false
+	town.show_title(0)
+	var arrival := town.title_node()
+	assert_not_null(arrival)
+	show._pump()
+	assert_eq(town.title_node(), arrival)
+	assert_false(Homeward.beat_done(Homeward.GREEN_SHOWN))
+	town.dismiss_title()
+	# The final crew can finish while Lumi is beyond the streamed town.
+	# The lighting owner may already have been freed with its buildings.
+	var sm: SiteManager = autofree(SiteManager.new())
+	yard.orbit.sites.sm = sm
+	sm.nearest = 2
+	sm.power[2] = SitePower.SiteLights.new()
+	sm.power[2].free()
+	var music := Audio.music_enabled
+	Audio.music_enabled = false
+	Audio.game_t += 1.0
+	show._pump()
+	Audio.music_enabled = music
+	assert_eq(Audio._last_play.get("chime"), Audio.game_t, "a soft reward remains with music off")
+	await wait_until(func() -> bool: return Homeward.beat_done(Homeward.GREEN_SHOWN), 3.0)
+	assert_true(Homeward.beat_done(Homeward.GREEN_SHOWN))
+	assert_false(sm.power.has(2), "outside town, no attempt to light a stale building")
+	var celebration := town.title_node()
+	assert_not_null(celebration)
+	assert_ne(celebration, arrival)
+	if celebration != null:
+		assert_eq((celebration.get_child(2) as Label).text, tr("100% restored"))
+	show._restore_records()
+	show._pump()
+	assert_eq(town.title_node(), celebration)
+	CradleMode.profile["homeward"] = Homeward.sanitize(Homeward.state())
+	show._restore_records()
+	assert_true(show._queue.is_empty())
+	assert_true(Homeward.store_current(1.0).is_empty())
+	assert_eq(Homeward.picks(), before, "no duplicate pay or extra relic on the starting planet")

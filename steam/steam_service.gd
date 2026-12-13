@@ -167,13 +167,18 @@ func _on_achievement(id: String) -> void:
 	_store_soon()
 
 
-## Push every unlock in the save to Steam (old saves, offline unlocks, a cloud save from another PC).
+## Push current achievements from the save to Steam (old saves, offline unlocks, a cloud save from another PC).
 func sync_achievements() -> void:
 	if not active:
 		return
 	var n: int = 0
-	for id: Variant in Achievements.unlocked_map():
-		var nm: String = api_name(str(id))
+	# An older save may retain timestamps for achievements retired from the catalog.
+	var unlocked := Achievements.unlocked_map()
+	for achievement: Dictionary in Achievements.defs():
+		var id := str(achievement["id"])
+		if not unlocked.has(id):
+			continue
+		var nm: String = api_name(id)
 		var have: Variant = api.call("getAchievement", nm) if api.has_method("getAchievement") else {}
 		if have is Dictionary and bool((have as Dictionary).get("achieved", false)):
 			continue

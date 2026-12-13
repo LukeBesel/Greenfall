@@ -41,7 +41,9 @@ func test_the_spots_have_prices_and_signs() -> void:
 		var sign_id: String = str((FarYard.SPOTS[id] as Array)[3])
 		assert_ne(str(MachineArt.sign_def(sign_id).get("icon", "")), "", "%s has a picture sign" % id)
 		assert_ne(FarYard.title(id), id)
-	assert_gt(MachineArt.sign_post("locker", 2.1).mi(0.12, "S").mesh.get_surface_count(), 0, "the locker's sign draws")
+	var sign := MachineArt.sign_post("locker", 2.1).mi(0.12, "S")
+	autofree(sign)
+	assert_gt(sign.mesh.get_surface_count(), 0, "the locker's sign draws")
 
 
 func test_built_state_is_per_base_and_saved_in_the_orbit() -> void:
@@ -58,12 +60,365 @@ func test_built_state_is_per_base_and_saved_in_the_orbit() -> void:
 	assert_true(bool(GameState.flags.get("locker_owned", false)), "a locker at any base counts as owning one")
 
 
+class LocalYard extends HubPurpose:
+	var workers := 0
+
+	func crew_summary(_site: int) -> Dictionary:
+		return {"robots": workers, "text": "1 working" if workers else "No robots here yet"}
+
+	func town_name(_site: int) -> String:
+		return ""
+
+	func status_text(_site: int) -> String:
+		return "Asleep"
+
+
+func test_return_picker_reports_a_hired_worker_before_the_landmark_wakes() -> void:
+	var sites: OrbitSites = autofree(OrbitSites.new())
+	sites.sm = autofree(SiteManager.new())
+	sites.so = autofree(SliceOrbit.new())
+	sites.so.globe = autofree(OrbitPlanet.new())
+	sites.so.globe.terrain = SphereTerrain.new(SphereGrid.new())
+	var local: LocalYard = autofree(LocalYard.new())
+	sites.purpose = local
+	for i: int in 10:
+		sites.sm.sites.append({"transform": Transform3D(Basis.IDENTITY, Vector3.UP * 500.0 + Vector3.RIGHT * i)})
+	HubPlan.state(9)["seen"] = true
+	assert_eq(sites.destinations()[0]["robots"], "", "no redundant empty-crew line")
+	local.workers = 1
+	var row: Dictionary = sites.destinations()[0]
+	assert_eq(row["site"], 9)
+	assert_eq(row["robots"], "1 working")
+	assert_false(row.has("locked"), "a visited town is always available for a return")
+	local._card = autofree(PanelContainer.new())
+	local.dismiss_title()
+	assert_false(local._card.visible, "departure hides the local card with the HUD")
+
+
 func test_an_older_saves_woken_base_keeps_its_bench() -> void:
 	HubPlan.state(7)["woken"] = true
 	assert_true(FarYard.is_built(7, "bench"), "the free field bench of an older save")
 	assert_false(FarYard.is_built(7, "locker"))
 	FarYard.mark_built(7, "locker")
 	assert_true(FarYard.is_built(7, "bench"), "still there once the yard's own state exists")
+
+
+class PadWorld extends Node3D:
+	var orbit := SliceOrbit.new()
+	var interactables := Interactables.new()
+	var patch: Patch
+	var launching := false
+
+
+func test_continue_parks_only_the_saved_far_rocket_before_the_first_pad_poll() -> void:
+	var world := PadWorld.new()
+	add_child_autofree(world)
+	world.add_child(world.interactables)
+	world.add_child(world.orbit)
+	world.orbit.w = world
+	world.patch = Patch.new()
+	world.patch.process_mode = Node.PROCESS_MODE_DISABLED
+	world.add_child(world.patch)
+	var sites := OrbitSites.new()
+	world.add_child(sites)
+	sites.set_process(false)
+	sites.so = world.orbit
+	world.orbit.sites = sites
+	sites.sm = autofree(SiteManager.new())
+	sites.rocket_spot = Node3D.new()
+	world.add_child(sites.rocket_spot)
+	sites.hop = HubHop.new()
+	world.add_child(sites.hop)
+	for i: int in 2:
+		var p := SitePrefab.new()
+		p.position = Vector3(600.0 * i, 1800.0, 0)
+		p.set_anchor("rocket_pad", Vector3.RIGHT * 9.0)
+		p.is_built = true
+		world.add_child(p)
+		sites.sm.prefabs.append(p)
+		sites.sm.sites.append({"transform": p.transform})
+	world.patch.global_position = sites.sm.prefab(1).global_position
+	GameState.orbit["rocket_site"] = 1
+	await world.orbit._build_far_hub()
+	assert_null(sites.hop.parked(), "the town alone cannot unlock a ship")
+	GameState.orbit["rocket_owned"] = true
+	GameState.orbit["rocket_site"] = 0
+	await world.orbit._build_far_hub()
+	assert_null(sites.hop.parked(), "a distant ship stays on its own pad")
+	GameState.orbit["rocket_site"] = 1
+	await world.orbit._build_far_hub()
+	var ship := sites.hop.parked()
+	assert_not_null(ship, "Continue has a ship before gameplay polls the pad")
+	if ship:
+		assert_eq(ship.global_transform, sites.sm.pad_xf(1))
+		assert_true(ship.has_node(HubHop.SOLID_NAME))
+		sites._sync_rocket()
+		assert_same(sites.hop.parked(), ship)
+		assert_eq(sites.hop.get_child_count(), 1, "the next poll reuses the solid ship")
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+
+
+func test_boarding_after_the_map_releases_the_town_title_and_radio() -> void:
+	var world := PadWorld.new()
+	add_child_autofree(world)
+	world.add_child(world.interactables)
+	world.add_child(world.orbit)
+	world.orbit.w = world
+	var radio := Subtitles.new()
+	world.add_child(radio)
+	var sites: OrbitSites = autofree(OrbitSites.new())
+	sites.so = world.orbit
+	var town := LocalYard.new()
+	town.so = world.orbit
+	world.add_child(town)
+	sites.purpose = town
+	town._build_ui()
+	town.show_title(9)
+	var title := town._title
+	EventBus.ui_modal_changed.emit(true)
+	assert_false(title.is_visible_in_tree())
+	EventBus.ui_modal_changed.emit(false)
+	assert_true(title.is_visible_in_tree(), "the map closed during the arrival title")
+	assert_gt(radio._hush_s, 0.0)
+	# A refused checkpoint leaves the current arrival alone. In a no-save
+	# session the same boarding handoff serves both another planet and Home.
+	var keep := [SaveManager.enabled, SaveManager.dev_dir, CradleMode.persist]
+	SaveManager.enabled = false
+	SaveManager.dev_dir = ""
+	CradleMode.persist = true
+	assert_false(sites._begin_launch())
+	assert_false(world.launching)
+	assert_true(title.visible)
+	assert_gt(radio._hush_s, 0.0)
+	CradleMode.persist = false
+	assert_true(sites._begin_launch())
+	SaveManager.enabled = keep[0]
+	SaveManager.dev_dir = keep[1]
+	CradleMode.persist = keep[2]
+	assert_true(world.launching)
+	assert_false(title.visible, "the old town disappears before the first launch frame")
+	assert_true(title.is_queued_for_deletion())
+	assert_null(town._title)
+	assert_eq(radio._hush_s, 0.0, "flight dialogue can start")
+
+
+func test_ochre_landing_names_the_depot_and_world_then_fits_its_first_task() -> void:
+	var town := HubPurpose.new()
+	town.planet = "ochre"
+	add_child_autofree(town)
+	town._build_ui()
+	town.show_title(0)
+	var title := town.title_node()
+	assert_eq((title.get_child(0) as Label).text, tr("Old Haul Depot").to_upper())
+	assert_eq((title.get_child(1) as Label).text, Homeward.planet_name(Homeward.planet_index("ochre")))
+	var first: Dictionary = PlanetSteps.objectives([], "ochre")[0]
+	assert_eq(first.id, "ochre_depot")
+	assert_string_contains(str(first.text), "Ochre")
+	assert_string_contains(str(first.desc), "depot")
+	var card := ObjectiveCard.new()
+	add_child_autofree(card)
+	card.visible = true
+	card.set_title(ObjectiveCard.title_of(first))
+	card._why.text = Objectives.texts(first)[1]
+	card._why.visible = true
+	await get_tree().process_frame
+	await get_tree().process_frame
+	for line: Label in [card._title, card._why]:
+		assert_eq(line.get_visible_line_count(), line.get_line_count(), "the objective wraps without clipping")
+		assert_lte(line.size.x, ObjectiveCard.W)
+
+
+class ReturnSites extends OrbitSites:
+	var share := 1323.0 / 8726.0
+
+	func planet_fraction() -> float:
+		return share
+
+
+func test_return_from_ochre_names_the_live_survey_then_yields_to_the_next_task() -> void:
+	var radio := Subtitles.new()
+	add_child_autofree(radio)
+	var town := HubPurpose.new()
+	add_child_autofree(town)
+	town.sites = autofree(ReturnSites.new())
+	town._build_ui()
+	town.sites.arriving_from_orbit = true
+	town.show_title(0)
+	var title := town.title_node()
+	assert_eq(title.get_child_count(), 2, "no second starting kit or first-orbit ceremony")
+	assert_eq((title.get_child(0) as Label).text, tr("Landing Yard").to_upper())
+	assert_eq((title.get_child(1) as Label).text, tr("%s: %s%% clean") % [Homeward.planet_name(0), "15.16"])
+	assert_almost_eq(radio._hush_s, HubHop.CANOPY_OPEN_S + HubHop.BOARD_S + 0.5 * HubHop.cfg("title_out_s", 0.9), 0.01)
+	var hold := radio._hush_s
+	town.dismiss_title()
+	town.sites.arriving_from_orbit = false
+	town.show_title(0)
+	assert_eq((town.title_node().get_child(1) as Label).text, town.town_name(0))
+	assert_gt(radio._hush_s, hold, "a local flight keeps the town title timing")
+
+
+func test_return_to_ochre_shows_the_first_three_hexes() -> void:
+	var town := HubPurpose.new()
+	town.planet = "ochre"
+	add_child_autofree(town)
+	var sites: ReturnSites = autofree(ReturnSites.new())
+	sites.share = 3.0 / 5499.0
+	sites.arriving_from_orbit = true
+	town.sites = sites
+	town._build_ui()
+	town.show_title(0)
+	var sub := town.title_node().get_child(1) as Label
+	assert_eq(sub.text, tr("%s: %s%% clean") % [Homeward.planet_name(1), "0.055"])
+
+
+func test_earned_orbit_waits_for_the_pad_and_spends_its_one_welcome_there(
+		score: String = use_parameters(["on", "off", "held", "radio", "scratch"])) -> void:
+	var world := PadWorld.new()
+	add_child_autofree(world)
+	world.add_child(world.interactables)
+	world.add_child(world.orbit)
+	world.orbit.sites = autofree(OrbitSites.new())
+	var town := HubPurpose.new()
+	town.planet = "ochre"
+	world.add_child(town)
+	town._build_ui()
+	world.orbit.sites.purpose = town
+	town.sites = world.orbit.sites
+	town.sites.arriving_from_orbit = true
+	var old_profile := CradleMode.profile
+	var d := Homeward.planet_def(1)
+	var w := {"planet": "ochre", "type": d.type, "modifiers": d.mods}
+	CradleMode.profile = {"current": 0, "worlds": [w]}
+	GameState.flags["arrival_crew_levels"] = {"bot_scoopie_scoop_rate": 2}
+	var old_loader := [Loader.active, Loader.flight_destination, Loader.first_orbit]
+	var previous := [Audio.music_enabled, Settings.music_volume, Audio._turn_wait, Audio._turn_free_s, Audio._sting_last]
+	var deck := Tunes.director()
+	var selection := [deck.radio, deck._scratch_waiting]
+	deck.radio = Tunes.SHUFFLE if score == "radio" else ""
+	deck._scratch_waiting = "sunbaked" if score == "scratch" else ""
+	Audio.music_enabled = true
+	Settings.music_volume = 0.0 if score == "off" else 0.8
+	if score == "held":
+		Audio.hush_music("orbit_test")
+	Audio._turn_wait = {}
+	Audio._turn_free_s = -100.0
+	Audio._sting_last = {}
+	var old_log := Audio.sound_log
+	var log: Node = autofree((load("res://audio/sound_log.gd") as GDScript).new())
+	log._done = true  # no report on disk
+	Audio.sound_log = log
+	Loader.active = true
+	Loader.flight_destination = "Ochre"
+	Loader.first_orbit = true
+	var panel := WorldBanner.show_world(world, w)
+	Loader.active = old_loader[0]
+	Loader.flight_destination = old_loader[1]
+	Loader.first_orbit = old_loader[2]
+	assert_null(panel, "no second panel over the ship on approach")
+	assert_null(town.title_node())
+	assert_false(log._stats.has("chime"), "no chime beneath the loader")
+	assert_true(Audio._turn_wait.is_empty(), "the six-town phrase waits for the pad")
+	var reduced := Settings.reduced_motion
+	Settings.reduced_motion = true
+	town.show_title(0, true)  # the same pad signal even when the whole approach was skipped
+	var title := town.title_node()
+	var mark := title.get_child(0)
+	assert_eq(mark.get("restored"), false, "the gold six-town flight mark")
+	assert_eq(mark.get("_seconds"), 1.8, "reduced motion shows it complete from frame one")
+	assert_eq((title.get_child(1) as Label).text, tr("Old Haul Depot").to_upper())
+	assert_string_contains((title.get_child(2) as Label).text, WorldGen.describe(w))
+	assert_eq((title.get_child(3) as Label).text, WorldBanner.kit_text(1, true))
+	assert_eq((title.get_child(4) as Label).text, WorldBanner.crew_text())
+	assert_eq(Audio._turn_wait.get("sting", ""), "wake" if score == "on" else "")
+	Audio._turn_wait = {}
+	town.dismiss_title()
+	town.sites.arriving_from_orbit = false
+	town.show_title(0)
+	assert_eq(town.title_node().get_child_count(), 2, "a return only names the pad and planet")
+	assert_true(Audio._turn_wait.is_empty(), "a revisit does not replay the phrase")
+	var chime: Dictionary = log._stats.get("chime", {})
+	assert_eq(int(chime.get("n", 0)) + int(chime.get("drops", 0)), 0 if score == "on" else 1, "one cue per landing")
+	deck.radio = selection[0]
+	deck._scratch_waiting = selection[1]
+	Audio.unhush_music("orbit_test")
+	Audio.music_enabled = previous[0]
+	Settings.music_volume = previous[1]
+	Audio._turn_wait = previous[2]
+	Audio._turn_free_s = previous[3]
+	Audio._sting_last = previous[4]
+	Audio.sound_log = old_log
+	Settings.reduced_motion = reduced
+	CradleMode.profile = old_profile
+
+
+func test_unlocked_planet_memos_retain_the_full_briefing() -> void:
+	for k: int in range(1, Homeward.planets().size()):
+		var d := Homeward.planet_def(k)
+		var notes := WorldBanner.planet_notes(k)
+		assert_string_contains(notes, WorldBanner.kit_text(k))
+		assert_string_contains(notes, tr(str(WorldGen.world_type(d.type).desc)))
+		for id: String in d.mods:
+			assert_string_contains(notes, tr(str(WorldGen.modifier(id).desc)))
+
+
+func test_covered_approach_sets_out_only_the_saved_yard_once() -> void:
+	var world := PadWorld.new()
+	add_child_autofree(world)
+	world.add_child(world.interactables)
+	world.add_child(world.orbit)
+	world.orbit.w = world
+	var sites := OrbitSites.new()
+	world.add_child(sites)
+	world.orbit.sites = sites
+	sites.so = world.orbit
+	sites.hop = HubHop.new()
+	world.add_child(sites.hop)
+	sites.hop.flying = true
+	sites.sm = SiteManager.new()
+	world.add_child(sites.sm)
+	sites.sm.prefabs.resize(11)
+	sites.sm.sites.resize(11)
+	for i: int in [0, 2, 7, 8, 9, 10]:
+		var p := SitePrefab.new()
+		world.add_child(p)
+		p.is_built = i != 2
+		p.position = Vector3(i * 100.0, 1800.0, 0)
+		sites.sm.prefabs[i] = p
+		sites.sm.sites[i] = {"transform": p.transform}
+	var yard := FarYard.attach(sites)
+	watch_signals(yard)
+	HubPlan.state(8)["woken"] = true  # legacy save without a yard dictionary
+	FarYard.mark_built(9, "bench")
+	GameState.orbit = {"schema": 1}.merged(SliceOrbit.kept_keys(GameState.orbit))
+	var saved := GameState.orbit.duplicate(true)
+	yard.set_process(false)
+	await sites.hop._prepare_pad(sites.sm, 7, 0)
+	assert_null(yard.depot(7), "no equipment in a disabled yard")
+	yard.set_process(true)
+	for i: int in [0, 2, 7, 8, 9, 10]:
+		await sites.hop._prepare_pad(sites.sm, i, 0)
+	for i: int in [0, 2, 10]:
+		assert_null(yard.depot(i), "no bonus yard at home, a missing pad or a town without a plan")
+	assert_not_null(yard.depot(7), "a fresh far base has its bin before the reveal")
+	for id: String in FarYard.ORDER:
+		assert_false(yard._models["7:" + id].visible, "the first approach gives no free " + id)
+		assert_eq(yard._models["9:" + id].visible, id == "bench", "Continue restores the paid bench only")
+	assert_true(yard._models["8:bench"].visible, "an older awakened town keeps its bench")
+	var depot := yard.depot(9)
+	var count := world.interactables.count()
+	yard.planet = "ochre"
+	sites.sm.prefab(2).is_built = true
+	sites.sm.probed[2] = true
+	await sites.hop._prepare_pad(sites.sm, 2, 0)
+	assert_null(yard.depot(2), "a prefab landing still waits for the walk-in layout")
+	yard.planet = "verdance"
+	sites.hop.flying = false
+	yard.prepare_landing(9)
+	assert_eq(yard.depot(9), depot, "the walk-in poll keeps the prepared yard")
+	assert_eq(world.interactables.count(), count, "no duplicate controls")
+	assert_signal_not_emitted(yard, "built")
+	assert_eq(GameState.orbit, saved, "the reveal neither wakes a town nor buys equipment")
 
 
 func test_a_far_pad_keeps_junk_and_parts_off_itself_only() -> void:
@@ -175,3 +530,621 @@ func test_a_prefab_yard_with_no_room_in_the_core_says_so() -> void:
 		var o: Vector3 = (lay[id] as Transform3D).origin
 		if not (lay["far"] as PackedStringArray).has(id + "(no room)"):
 			assert_true(_free_under(g[0], g[1], o, FarYard.spot_r(id)), "%s past the core still on open ground" % id)
+
+
+func test_hop_uses_the_built_pad_height_and_never_steps_at_transition() -> void:
+	var pad := 2.7
+	var hover := 15.0
+	var approach := 0.64
+	var cruise := 45.0
+	assert_almost_eq(HubHop.flight_height(0.0, true, approach, pad, hover, 10.0, cruise), pad, 0.001)
+	assert_almost_eq(HubHop.flight_height(1.0, false, approach, pad, hover, 10.0, cruise), pad, 0.001)
+	for outbound: bool in [true, false]:
+		var turn := HubHop.RISE_K if outbound else approach
+		for offset: float in [-0.001, 0.0, 0.001]:
+			assert_almost_eq(HubHop.flight_height(turn + offset, outbound, approach, pad, hover, 10.0, cruise), hover, 0.01)
+		assert_gte(HubHop.flight_height(0.45, outbound, approach, pad, hover, 53.0, cruise), 53.0)
+
+
+func test_failed_climb_carries_the_bad_wing_and_heading_through_the_cut() -> void:
+	var land := 0.68
+	assert_true(HubHop.diversion_motion(HubHop.RISE_K, true, land).is_zero_approx())
+	var top := HubHop.diversion_motion(0.55, true, land)
+	var drop := HubHop.diversion_motion(0.65, true, land)
+	assert_gt(top.x, 25.0)
+	assert_lt(drop.x, top.x)
+	assert_gt(drop.y, 0.2, "nose down after losing lift")
+	assert_lt(drop.z, -0.25, "the weak right fan drops that wing")
+	assert_true(HubHop.diversion_motion(1.0, true, land).is_equal_approx(HubHop.diversion_motion(0.0, false, land)))
+	assert_true(HubHop.diversion_motion(1.0, false, land).is_zero_approx())
+	for outbound: bool in [true, false]:
+		var last := 0.0
+		var peak := 0.0
+		for i: int in range(151):
+			var k := i / 150.0
+			var pose := HubHop.diversion_motion(k, outbound, land)
+			var angle := HubHop.diversion_view(k, outbound, land)
+			peak = maxf(peak, angle)
+			assert_lt(absf(last - angle), 0.04, "continuous camera turn")
+			assert_gt(cos(pose.y), 0.90, "the nose still leads")
+			last = angle
+		assert_gt(peak, 0.5, "see the damaged side")
+		assert_almost_eq(last, 0.0, 0.001, "return to centre at the cut and pad")
+
+
+func test_repaired_shuttle_climbs_through_the_old_failure_and_flares_before_touchdown() -> void:
+	var land := 0.68
+	assert_true(HubHop.orbital_motion(HubHop.RISE_K, true, land).is_zero_approx())
+	assert_true(HubHop.orbital_motion(1.0, false, land).is_zero_approx())
+	var last_out := 0.0
+	var last_in := HubHop.ORBIT_CLIMB_M
+	for i: int in range(21):
+		var k := i / 20.0
+		var climb := HubHop.orbital_motion(k, true, land)
+		var descent := HubHop.orbital_motion(k, false, land)
+		assert_gte(climb.x, last_out)
+		assert_lte(descent.x, last_in)
+		assert_gt(cos(climb.y), 0.9, "the nose leads")
+		last_out = climb.x
+		last_in = descent.x
+	assert_almost_eq(last_out, HubHop.orbital_motion(0.0, false, land).x, 0.001)
+	assert_gt(last_out, HubHop.cruise_alt(), "well above a short hop")
+	assert_lt(HubHop.orbital_motion(0.66, true, land).y, 0.0, "the repaired ship keeps climbing")
+	assert_lt(HubHop.orbital_motion(land, false, land).y, 0.0, "flare")
+
+
+func test_orbit_lights_the_earned_thrusters_where_the_gantry_climb_failed() -> void:
+	var reduced := Settings.reduced_motion
+	Settings.reduced_motion = false
+	var hop := HubHop.new()
+	add_child_autofree(hop)
+	var ship := ShipModel.new()
+	hop.add_child(ship)
+	hop.ship = ship
+	ship.set_look(5, PackedStringArray(["thrusters", "fuel"]), ShipModel.COND_SOUND)
+	assert_eq(ship._boosters.size(), 4, "Mk V and the pair fitted at Stack Works")
+	assert_eq(ship._main_jets.size(), 1, "the other half of the main pair")
+	hop._forward_burn(HubHop.FAN_FAIL - 0.01, true, 0.68, true)
+	ship._process(0.016)
+	assert_gt(ship.plume.power, 0.9)
+	assert_eq(ship._main_jets[0].power, ship.plume.power)
+	assert_false(hop._cues.has("mains"))
+	for jet: RocketPlume in ship._boosters:
+		assert_eq(jet.power, 0.0)
+	hop._forward_burn(HubHop.FAN_FAIL + 0.045, true, 0.68, true)
+	ship._process(0.016)
+	assert_true(hop._cues.has("mains"))
+	for jet: RocketPlume in ship._boosters:
+		assert_almost_eq(jet.power, 0.5, 0.01)
+	hop._forward_burn(0.62, true, 0.68, true)
+	ship._process(0.016)
+	for jet: RocketPlume in ship._boosters:
+		assert_eq(jet.power, 1.0)
+		assert_gt(jet.scale.y, 1.4)
+	hop._skipped = true
+	hop._touch_down(Transform3D.IDENTITY, true)
+	ship._process(0.016)
+	for jet: RocketPlume in ship._boosters:
+		assert_eq(jet.power, 0.0, "a skipped departure can park again after a cancelled handoff")
+		assert_true(jet.scale.is_equal_approx(Vector3.ONE))
+	hop._skipped = false
+	for mode: String in ["hop", "arrival", "reduced"]:
+		Settings.reduced_motion = mode == "reduced"
+		hop._forward_burn(0.41, mode != "arrival", 0.68, mode != "hop")
+		ship._process(0.016)
+		assert_gt(ship.plume.power, 0.0)
+		for jet: RocketPlume in ship._boosters:
+			assert_eq(jet.power, ship.plume.power, "%s keeps a single burn" % mode)
+			assert_true(jet.scale.is_equal_approx(Vector3.ONE))
+	Settings.reduced_motion = reduced
+
+
+func test_forced_touchdown_reaches_the_exact_pad_with_weight_then_settles() -> void:
+	var land := 0.68
+	var normal := HubHop.flight_height(0.99, false, land, 3.0, 13.0, 8.0, 45.0)
+	var forced := HubHop.flight_height(0.99, false, land, 3.0, 13.0, 8.0, 45.0, true)
+	assert_gt(forced - 3.0, 5.0 * (normal - 3.0), "harder contact than a normal flare")
+	assert_almost_eq(HubHop.flight_height(1.0, false, land, 3.0, 13.0, 8.0, 45.0, true), 3.0, 0.001)
+	var pad := Transform3D(SphereGrid.frame(Vector3(0.7, -0.2, 0.4)), Vector3(1240, -720, 730))
+	assert_true(HubHop.impact_pose(pad, 0.0).is_equal_approx(pad))
+	assert_true(HubHop.impact_pose(pad, 1.0).is_equal_approx(pad))
+	var bounce := HubHop.impact_pose(pad, 0.25)
+	assert_gt((bounce.origin - pad.origin).dot(pad.basis.y), 0.1)
+	assert_lt(bounce.basis.x.dot(pad.basis.y), 0.0)
+	assert_lt(bounce.origin.distance_to(pad.origin), 0.2)
+
+
+func test_hop_keeps_a_valid_heading_across_globe() -> void:
+	var up := Vector3(1, 3, 2).normalized()
+	for dest: Vector3 in [up, -up, Vector3.BACK, Vector3.LEFT]:
+		var axis := HubHop.flight_axis(up, dest)
+		assert_true(axis.is_normalized())
+		assert_almost_eq(axis.dot(up), 0.0, 0.0001)
+		assert_true(up.rotated(axis, up.angle_to(dest)).distance_to(dest) < 0.001)
+
+
+func test_failed_world_handoff_returns_lumi_and_the_ship_without_an_arrival() -> void:
+	var hop := HubHop.new()
+	var lumi := Patch.new()
+	var cam := SphereCam.new()
+	var sm := SiteManager.new()
+	autofree(sm)
+	add_child_autofree(hop)
+	add_child_autofree(lumi)
+	add_child_autofree(cam)
+	lumi.set_physics_process(false)
+	lumi.enable_sphere(cam.surface, cam)
+	var grid := SphereGrid.new()
+	grid.radius_m = cam.surface.radius
+	var terrain := SphereTerrain.new(grid)
+	sm.sites.append({"transform": Transform3D(Basis(), Vector3.UP * grid.radius_m)})
+	var pad := sm.pad_xf(0)
+	var zoom := cam.distance
+	var shuttle := hop.park(pad)
+	watch_signals(hop)
+	hop.flying = true
+	hop._board(pad, lumi, cam)
+	assert_true(hop.is_processing(), "planet departures also enable the guarded skip")
+	assert_false(lumi.can_process())
+	hop._veil_now(1.0)
+	lumi.global_position = pad.origin + pad.basis.y * 40.0
+	hop.ship.global_position = lumi.global_position
+	hop.ship.set_lift(1.0)
+	cam.distance = HubHop.CLIMB_DIST
+	hop.cancel_departure(sm, lumi, cam, terrain, 0)
+	assert_signal_not_emitted(hop, "hopped")
+	assert_false(hop.flying)
+	assert_false(hop._holding_radio)
+	assert_null(hop._skip_hint)
+	assert_null(hop._veil)
+	assert_null(hop._focus)
+	assert_true(lumi.visible and lumi.can_process())
+	assert_lt(lumi.global_position.distance_to(pad.origin), 12.0)
+	assert_eq(cam.target, lumi)
+	assert_almost_eq(cam.distance, zoom, 0.00001)
+	assert_eq(hop.parked(), shuttle)
+	assert_eq(shuttle.lift, 0.0)
+	assert_eq(shuttle.global_transform, pad)
+
+
+func test_streaming_title_cancels_short_loads_and_leaves_with_the_veil() -> void:
+	var hop := HubHop.new()
+	add_child_autofree(hop)
+	var destination := HubPlan.hub_name("verdance", 7)
+	hop._veil_now(1.0)
+	hop._start_destination(destination)
+	var delay := hop._destination_delay
+	delay.custom_step(0.19)
+	assert_null(hop._destination_title, "no flash on a fast load")
+	hop._end_destination()
+	assert_false(delay.is_valid(), "no late title over the approach")
+	hop._start_destination(destination)
+	hop._destination_delay.custom_step(0.21)
+	var title := hop._destination_title
+	assert_eq(title.text, destination)
+	assert_eq(title.get_parent(), hop._veil)
+	hop.clear_veil()
+	assert_false(title.visible)
+	assert_true(title.is_queued_for_deletion())
+	assert_null(hop._destination_title)
+	assert_null(hop._destination_delay)
+	assert_null(hop._veil)
+
+
+func test_a_night_hop_has_no_daylight_flash_in_either_direction() -> void:
+	var sky := SkyDirector.new()
+	add_child_autofree(sky)
+	sky.sun = DirectionalLight3D.new()
+	sky.add_child(sky.sun)
+	sky.daylight = 1.0
+	assert_true(HubHop.local_cover(sky, Vector3.BACK).is_equal_approx(HubHop.VEIL))
+	assert_eq(HubHop.local_cover(sky, Vector3.FORWARD), HubHop.NIGHT_VEIL, "flying into night")
+	sky.daylight = 0.0
+	assert_eq(HubHop.local_cover(sky, Vector3.BACK), HubHop.NIGHT_VEIL, "leaving night")
+	sky.daylight = 0.5
+	var dusk := HubHop.local_cover(sky, Vector3.BACK).get_luminance()
+	assert_between(dusk, HubHop.NIGHT_VEIL.get_luminance(), HubHop.VEIL.get_luminance())
+
+
+func test_held_look_and_residual_mouse_input_cannot_turn_the_chase_away_from_the_ship() -> void:
+	var target := SphereCam.ChaseFocus.new()
+	var cam := SphereCam.new()
+	add_child_autofree(target)
+	add_child_autofree(cam)
+	target.position = Vector3.UP * (cam.surface.radius + 60.0)
+	cam.target = target
+	cam._look_pending = Vector2(0.7, -0.1)
+	cam.pitch = HubHop.APPROACH_PITCH
+	cam.reset_frame(Vector3.FORWARD)
+	var lens := InputEventAction.new()
+	lens.action = "lens_view"
+	lens.pressed = true
+	cam._unhandled_input(lens)
+	Input.action_press("look_right")
+	for i: int in 8:
+		target.position.y -= 2.0
+		cam.update_camera(0.05)
+	Input.action_release("look_right")
+	assert_false(cam.lens_view)
+	assert_eq(cam._look_pending, Vector2.ZERO)
+	assert_true(cam.frame.z.is_equal_approx(Vector3.BACK))
+	assert_almost_eq(cam.pitch, HubHop.APPROACH_PITCH, 0.0001)
+	assert_lt(cam._focus.distance_to(target.position + Vector3.UP * 1.1), 0.7, "gear stays in frame during descent")
+	var pilot := Node3D.new()
+	add_child_autofree(pilot)
+	pilot.position = target.position
+	cam.target = pilot
+	cam._unhandled_input(lens)
+	assert_true(cam.lens_view, "camera controls are live on touchdown")
+
+
+func test_held_walk_and_first_person_view_take_over_before_the_canopy_opens() -> void:
+	var hop := HubHop.new()
+	var lumi := Patch.new()
+	var ship := ShipModel.new()
+	var cam := SphereCam.new()
+	add_child_autofree(hop)
+	add_child_autofree(lumi)
+	add_child_autofree(ship)
+	add_child_autofree(cam)
+	lumi.set_physics_process(false)
+	lumi.position = Vector3(4.5, 0, 3.0)
+	var reduced := Settings.reduced_motion
+	Settings.reduced_motion = false
+	Input.action_press("move_forward")
+	hop._climb_out(lumi, ship, cam)
+	assert_null(hop._out_tw, "held movement goes straight to the ground pose")
+	assert_true(lumi.input.get_world_move(0.0).is_equal_approx(Vector3.FORWARD))
+	Input.action_release("move_forward")
+	cam.lens_view = true
+	hop._climb_out(lumi, ship, cam)
+	assert_null(hop._out_tw, "the eye never rides the canopy")
+	assert_eq(lumi.model.transform, Transform3D.IDENTITY)
+	assert_eq(cam.follow_focus_offset, Vector3.ZERO)
+	cam.lens_view = false
+	hop._climb_out(lumi, ship, cam)
+	Settings.reduced_motion = reduced
+	assert_not_null(hop._out_tw, "ordinary landings still show the pilot climbing down")
+	hop._end_climb_out()
+
+
+func test_first_input_during_the_exit_acts_from_the_pad_even_before_moving() -> void:
+	var hop := HubHop.new()
+	var lumi := Patch.new()
+	var ship := ShipModel.new()
+	var cam := SphereCam.new()
+	add_child_autofree(hop)
+	add_child_autofree(lumi)
+	add_child_autofree(ship)
+	add_child_autofree(cam)
+	lumi.set_physics_process(false)
+	lumi.sphere_motor = SphereMotor.new(cam.surface)
+	ship.position = Vector3.UP * cam.surface.radius
+	lumi.position = ship.position + Vector3(4.5, 0, 3.0)
+	cam.target = lumi
+	var step := lumi.position
+	var zoom := cam.distance
+	var reduced := Settings.reduced_motion
+	var hold := Settings.hold_to_scoop
+	Settings.reduced_motion = false
+	Settings.hold_to_scoop = true
+	for action: String in ["move_forward", "scoop", "jump", "lens_view"]:
+		hop._climb_out(lumi, ship, cam)
+		cam.reset_frame(Vector3.FORWARD)
+		hop._out_tw.custom_step(0.05)
+		assert_gt(lumi.model.position.length(), 4.0)
+		if action == "lens_view":
+			var lens := InputEventAction.new()
+			lens.action = action
+			lens.pressed = true
+			cam._unhandled_input(lens)
+			cam.update_camera(0.016)  # the camera runs before the exit tween
+		elif action == "jump":
+			lumi.sphere_motor.hopping = true
+		else:
+			Input.action_press(action)
+		hop._out_tw.custom_step(0.016)
+		if action == "scoop":
+			assert_true(lumi.input.scoop_held(), "the first press belongs to the tool")
+		if action == "lens_view":
+			assert_true(cam.lens_view)
+			assert_true(cam.camera.global_position.is_equal_approx(lumi.to_global(lumi.model.lens_point)))
+		if action in ["move_forward", "scoop"]:
+			Input.action_release(action)
+		lumi.sphere_motor.hopping = false
+		assert_null(hop._out_tw, action)
+		assert_eq(lumi.model.transform, Transform3D.IDENTITY, action)
+		assert_eq(lumi.position, step, "the animation never moves the body")
+		assert_eq(ship._canopy_k, 0.0)
+		if action == "lens_view":
+			assert_null(hop._walk_pan, "first person takes over immediately")
+		else:
+			assert_gt(cam.follow_focus_offset.length(), 2.0, "the camera keeps its last aim")
+			assert_not_null(hop._walk_pan)
+			if hop._walk_pan:
+				hop._walk_pan.custom_step(0.25)
+				assert_between(cam.follow_focus_offset.length(), 0.1, 3.5, "ease to the active pilot")
+				hop._walk_pan.custom_step(0.35)
+		assert_eq(cam.follow_focus_offset, Vector3.ZERO)
+		assert_eq(cam.distance, zoom)
+	Settings.reduced_motion = reduced
+	Settings.hold_to_scoop = hold
+
+
+func test_the_homeward_wing_fits_the_tightest_lens_as_it_turns_to_land() -> void:
+	var target := SphereCam.ChaseFocus.new()
+	var cam := SphereCam.new()
+	add_child_autofree(target)
+	add_child_autofree(cam)
+	var tier := ShipTiers.MAX_LOOK
+	var point: Array = ShipModel.points()["wing_big_tip"]
+	var tip := Vector3(point[0], point[1], point[2])
+	var aim := ShipModel.seat(tier) * HubHop.SEAT_FOCUS
+	var pad := Vector3.UP * (cam.surface.radius + 10.0)
+	# The near wingtip sweeps right under the camera as the pilot lines up.
+	var forward := Vector3(aim.x - tip.x, 0, aim.z - tip.z).normalized()
+	target.position = pad + aim + Vector3.UP * 2.0
+	cam.target = target
+	cam.distance = HubHop.LAND_DIST + HubHop.extra_arm(tier)
+	cam.pitch = HubHop.APPROACH_PITCH
+	cam.reset_frame(forward)
+	target.position = pad + aim
+	cam.update_camera(0.05)
+	var in_view := cam.camera.to_local(pad + tip)
+	var half_height := -in_view.z * tan(deg_to_rad(50.0 * 0.5))
+	assert_lt(absf(in_view.y), half_height * 0.95, "clear of the lower edge at 50 degrees")
+	assert_eq(HubHop.extra_arm(1), 0.0, "keep the close framing on the short shuttle")
+
+
+func test_landing_streams_the_walk_out_even_after_a_skip_on_a_slow_frame() -> void:
+	var grid := SphereGrid.for_hex_size(5)
+	var terrain := SphereTerrain.new(grid, 4471)
+	var streamer := SphereStreamer.new()
+	add_child_autofree(streamer)
+	streamer.setup(grid, terrain, SphereCells.new(grid.cell_count()), null, true)
+	streamer.update_every = 0.0  # the next terrain poll can precede every job completion
+	streamer.apply_per_frame = 1
+	var dir := grid.centers[50]
+	var pad := terrain.ground(dir)
+	var chunk := grid.cell_chunk[50]
+	streamer.set_centre("view", pad + dir * 180.0, SphereStreamer.VIEW, 0.0)
+	streamer.settle(5000, true)
+	assert_eq(streamer.loaded_lod(chunk), 0)
+	assert_false(streamer.has_collision(chunk), "the camera can see the ground before the pilot can walk on it")
+	var globe: OrbitPlanet = autofree(OrbitPlanet.new())
+	globe.grid = grid
+	globe.streamer = streamer
+	globe.field = SphereField.new(grid, terrain, streamer.cells)
+	globe.field.density = 0.05
+	globe._live = true
+	streamer.near_changed.connect(globe._on_near_changed)
+	var pilot := Node3D.new()
+	add_child_autofree(pilot)
+	pilot.process_mode = Node.PROCESS_MODE_DISABLED
+	var approach := dir.rotated(SphereGrid.frame(dir).x, -260.0 / terrain.R)
+	pilot.global_position = terrain.ground(approach) + approach * HubHop.cruise_alt()
+	globe.track("lumi", pilot)
+	globe.update_centres()
+	var start := Engine.get_process_frames()
+	await streamer.settle_landing(pad, 0)
+	assert_gt(Engine.get_process_frames(), start, "the cover keeps drawing while a worker supplies the floor")
+	var below := grid.cell_at(approach)
+	assert_true(globe._fill_set.has(below), "terrain under the flying pilot still streams in slices")
+	assert_eq(globe.field.materialized[below], 0, "overflight cannot force a whole ring into this frame")
+	for c: int in grid.cells_within(pad, SphereStreamer.LANDING_CLEAR_M):
+		assert_true(streamer.is_near(c))
+		assert_eq(globe.field.materialized[c], 1, "the walk-out area is already populated for a skip")
+	for c: int in grid.chunks_within(pad, SphereStreamer.LANDING_CLEAR_M):
+		assert_true(streamer.has_collision(c), "skipping still waits for solid ground")
+	pilot.global_position = pad
+	pilot.process_mode = Node.PROCESS_MODE_INHERIT
+	globe.update_centres()
+	streamer.remove_centre(SphereStreamer.LANDING_CENTRE)
+	await get_tree().process_frame
+	assert_true(streamer.landing_cells().is_empty())
+	assert_true(streamer.has_collision(chunk), "the pilot takes over the ring at touchdown")
+
+
+func test_turning_during_canopy_opening_releases_the_seated_model() -> void:
+	var hop := HubHop.new()
+	var lumi := Patch.new()
+	var ship := ShipModel.new()
+	var cam := SphereCam.new()
+	cam.target = lumi
+	cam.distance = 4.0
+	cam.input_enabled = false
+	add_child_autofree(hop)
+	add_child_autofree(lumi)
+	add_child_autofree(ship)
+	add_child_autofree(cam)
+	lumi.set_physics_process(false)
+	ship.position = Vector3.UP * cam.surface.radius
+	lumi.position = ship.position + Vector3(4.5, 0, 3.0)
+	var reduced := Settings.reduced_motion
+	Settings.reduced_motion = false
+	hop._climb_out(lumi, ship, cam)
+	cam.reset_frame(Vector3.FORWARD)
+	Settings.reduced_motion = reduced
+	hop._out_tw.custom_step(0.05)
+	assert_gt(ship._canopy_k, 0.0, "the canopy has started opening")
+	assert_gt(lumi.model.position.length(), 4.0, "Lumi is still seated")
+	assert_eq(cam.target, lumi, "look and movement are live on touchdown")
+	assert_eq(cam.distance, HubHop.LAND_DIST, "the canopy stays in shot at a close play zoom")
+	assert_lt(cam._focus.distance_to(lumi.model.global_position + Vector3.UP * 0.8), 1.0, "the shot is still on the cockpit")
+	lumi.rotate_y(0.35)
+	hop._out_tw.custom_step(0.05)
+	assert_null(hop._out_tw, "a turn alone ends the climb before the canopy is fully open")
+	assert_eq(lumi.model.transform, Transform3D.IDENTITY)
+	assert_eq(lumi.model.process_mode, Node.PROCESS_MODE_INHERIT)
+	assert_eq(ship._canopy_k, 0.0)
+	assert_eq(cam.distance, 4.0, "early movement restores the play zoom")
+	assert_eq(cam.follow_focus_offset, Vector3.ZERO, "a turn hands the full frame back immediately")
+
+
+func test_climb_out_eases_home_but_respects_manual_zoom_and_reduced_motion() -> void:
+	var hop := HubHop.new()
+	var lumi := Patch.new()
+	var ship := ShipModel.new()
+	var cam := SphereCam.new()
+	add_child_autofree(hop)
+	add_child_autofree(lumi)
+	add_child_autofree(ship)
+	autofree(cam)
+	lumi.set_physics_process(false)
+	lumi.position = Vector3(4.5, 0, 3.0)
+	cam.distance = 5.0
+	var reduced := Settings.reduced_motion
+	Settings.reduced_motion = false
+	hop._climb_out(lumi, ship, cam)
+	var start := cam.follow_focus_offset.length()
+	hop._out_tw.custom_step(HubHop.CANOPY_OPEN_S + HubHop.BOARD_S * 0.6)
+	assert_between(cam.distance, 5.1, HubHop.LAND_DIST - 0.1)
+	assert_between(cam.follow_focus_offset.length(), 0.1, start - 0.1, "follow the pilot on the way out")
+	cam.distance = 7.0
+	hop._out_tw.custom_step(HubHop.BOARD_S)
+	assert_eq(cam.distance, 7.0, "manual zoom takes over during the walk out")
+	assert_eq(cam.follow_focus_offset, Vector3.ZERO)
+	assert_null(hop._out_cam)
+	assert_null(hop._out_tw)
+	cam.distance = 18.0
+	hop._climb_out(lumi, ship, cam)
+	hop._out_tw.custom_step(HubHop.CANOPY_OPEN_S + HubHop.BOARD_S * 0.6)
+	assert_eq(cam.distance, 18.0, "a wide view remains wide")
+	assert_gt(cam.follow_focus_offset.length(), 0.1)
+	hop._out_tw.custom_step(HubHop.BOARD_S)
+	assert_eq(cam.follow_focus_offset, Vector3.ZERO, "an uninterrupted walk ends on the pilot")
+	Settings.reduced_motion = true
+	hop._climb_out(lumi, ship, cam)
+	Settings.reduced_motion = reduced
+	assert_null(hop._out_tw)
+	assert_eq(cam.distance, 18.0)
+	assert_eq(cam.follow_focus_offset, Vector3.ZERO, "reduced motion stays with the player")
+
+
+func test_a_pause_then_skip_during_the_launch_probe_does_not_fire_the_engines() -> void:
+	var hop := HubHop.new()
+	add_child_autofree(hop)
+	hop.ship = ShipModel.new()
+	hop.add_child(hop.ship)
+	var pilot := Node3D.new()
+	hop.add_child(pilot)
+	var terrain := SphereTerrain.new(SphereGrid.new())
+	var previous: Variant = Audio._last_play.get("hop:roar")
+	get_tree().physics_frame.connect(func() -> void:
+		hop.process_mode = Node.PROCESS_MODE_DISABLED
+		await get_tree().process_frame
+		hop._skipped = true
+		hop.process_mode = Node.PROCESS_MODE_INHERIT, CONNECT_ONE_SHOT)
+	await hop._leg(Vector3.UP, Vector3.RIGHT, 0.0, 0.01, true, terrain, pilot, terrain.ground(Vector3.UP))
+	assert_true(hop._skipped)
+	assert_eq(Audio._last_play.get("hop:roar"), previous)
+	assert_eq(hop.progress, 0.0)
+
+
+func test_skip_remains_live_while_the_sky_covers_destination_streaming() -> void:
+	var hop := HubHop.new()
+	add_child_autofree(hop)
+	hop._show_skip_hint(true)
+	hop._veil_now(1.0)
+	hop._start_destination(HubPlan.hub_name("verdance", 7))
+	Input.action_press("interact")
+	hop._process(0.16)
+	Input.action_release("interact")
+	assert_false(hop._skipped, "the key confirming the trip cannot skip it")
+	Input.action_press("interact")
+	hop._process(1.0)
+	Input.action_release("interact")
+	assert_false(hop._skipped, "a second press inside the guard is ignored even on a slow frame")
+	Input.action_press("interact")
+	hop._process(0.01)
+	Input.action_release("interact")
+	assert_true(hop._skipped, "a press under the veil skips the approach")
+	assert_null(hop._skip_hint)
+	assert_false(hop.is_processing())
+	assert_eq(hop._veil.color.a, 1.0, "the destination still has cover to build")
+
+
+func test_hull_overheat_only_on_first_onward_trip_after_garden_row() -> void:
+	assert_false(HubHop.first_diversion("verdance", 9, 7))
+	HubPlan.state(9)["woken"] = true
+	assert_true(HubHop.first_diversion("verdance", 9, 7))
+	assert_true(HubHop.first_diversion("verdance", 0, 7), "returning home first preserves the story beat")
+	assert_false(HubHop.first_diversion("verdance", 9, 0))
+	assert_false(HubHop.first_diversion("ochre", 9, 7))
+	HubPlan.state(7)["seen"] = true
+	assert_false(HubHop.first_diversion("verdance", 9, 7))
+
+
+func test_the_first_flight_rises_through_the_arc_and_stays_inside_the_mark() -> void:
+	const Emblem := preload("res://ui/orbit_emblem.gd")
+	var horizon := Emblem.shuttle_pose(0.0, false)
+	assert_almost_eq(horizon.x - 17.0 * horizon.y, 5.0, 0.3, "nose level with the horizon")
+	var nose := 6.0
+	for t: float in [0.0, 0.42, 0.65, 0.85, 1.12, 1.28, 1.8]:
+		var pose := Emblem.shuttle_pose(t, false)
+		var y := pose.x - 17.0 * pose.y
+		assert_lte(y, nose, "no dip between the three pairs of lights")
+		nose = y
+		assert_gte(y, -19.0)
+		assert_lte(pose.x + 16.0 * pose.y, 19.0, "even the exhaust fits the 38px archive")
+	assert_eq(Emblem.shuttle_pose(1.28, false), Vector2(0, 1))
+	assert_eq(Emblem.shuttle_pose(0.0, true), Vector2(0, 1), "the archive and reduced motion hold the finished ship")
+
+
+func test_the_six_town_lights_meet_as_the_leaf_opens() -> void:
+	const Emblem := preload("res://ui/orbit_emblem.gd")
+	var shoot := Emblem.leaf_scale(0.0, false)
+	var closed := Emblem.leaf_scale(Emblem.LEAF_OPEN_S, false)
+	assert_lt(shoot.y, closed.y, "the stem rises before the leaves open")
+	assert_eq(shoot.x, closed.x)
+	assert_between(Emblem.leaf_scale(1.05, false).x, 0.3, 0.8)
+	assert_eq(Emblem.leaf_scale(Emblem.LEAF_FULL_S, false), Vector2.ONE)
+	assert_eq(Emblem.leaf_scale(0.0, true), Vector2.ONE, "reduced motion shows the completed mark")
+
+
+func test_verdance_renewal_shares_the_arrival_slot_even_between_yards() -> void:
+	var town := HubPurpose.new()
+	town.planet = "verdance"
+	add_child_autofree(town)
+	town._build_ui()
+	town.site = -1
+	town.show_renewal()
+	await get_tree().process_frame
+	var title := town.title_node()
+	assert_not_null(title)
+	assert_eq((title.get_child(1) as Label).text, Homeward.planet_name(0).to_upper())
+	assert_eq((title.get_child(2) as Label).text, "100% restored")
+	assert_eq(town.title_reason, "", "no unrelated landmark or errand on this card")
+	assert_lt(title.size.x, town.get_viewport().get_visible_rect().size.x)
+	town.dismiss_title()
+	assert_null(town.title_node(), "a new launch removes it immediately")
+
+
+func test_the_renewal_card_leaves_the_windows_visible_in_every_language() -> void:
+	var town: HubPurpose = add_child_autofree(HubPurpose.new())
+	town._build_ui()
+	var director: HomewardDirector = autofree(HomewardDirector.new())
+	var letter: Dictionary = Homeward.cfg().docs[Homeward.GREEN_LOG]
+	var locale := TranslationServer.get_locale()
+	for code: String in Settings.SYSTEM_LOCALES:
+		TranslationServer.set_locale(code)
+		CJKFallback.apply(code)
+		town.show_renewal(director._codex_notice(letter))
+		await get_tree().process_frame
+		var card := town.title_node()
+		assert_lte(card.size.x, HubPurpose.RENEWAL_W, code)
+		assert_eq((card.get_child(2) as Label).text, tr("100% restored"), code)
+		assert_string_contains((card.get_child(3) as Label).text, tr(str(letter.title)))
+		for index: int in [1, 2, 3]:
+			assert_eq((card.get_child(index) as Label).get_line_count(), 1, code)
+		town.dismiss_title()
+	TranslationServer.set_locale(locale)
+	CJKFallback.apply(locale)
+	town.show_renewal()
+	var restored := town.title_node()
+	var bounds := minf(HubPurpose.TITLE_MAX_W, (restored.get_parent() as Control).size.x * HubPurpose.TITLE_W_SHARE)
+	(restored.get_child(2) as Label).text = "W".repeat(60)
+	town.fit_title()
+	assert_eq(restored.custom_minimum_size.x, bounds, "longer lines can use normal width and wrap")
+	town.show_title(0)
+	assert_eq(town.title_node().custom_minimum_size.x, bounds, "ordinary arrivals keep their room")

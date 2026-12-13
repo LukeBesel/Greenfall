@@ -104,7 +104,7 @@ func test_one_turn_per_day_period() -> void:
 		_sd._process(1.0)  # 100 s = a tenth of a turn
 	var turned: float = fposmod(_sd.spin - s0, TAU) / TAU
 	# [v10pace] by day the clock runs at globe_day.day_speed (data/solar_system.json, item 107)
-	assert_almost_eq(turned, 0.1 * float(SolarSystem.globe_day("verdance")["day_speed"]), 0.01, "the spin is the only clock (daytime, Glim found)")
+	assert_almost_eq(turned, 0.1 * float(SolarSystem.globe_day("verdance")["day_speed"]), 0.01, "the spin is the only clock (daytime, Juno found)")
 
 
 func test_binary_sun_on_the_globe() -> void:
@@ -118,3 +118,66 @@ func test_binary_sun_on_the_globe() -> void:
 	_sd.time_of_day = 0.0
 	_sd._process(0.0)
 	assert_false(_sd.binary.fill.visible, "set with the suns at night")
+
+
+func test_verdance_shade_lift_is_stable_and_does_not_raise_the_key() -> void:
+	_setup(1840.0, Vector3(0, 0, 1840), 0.0)
+	for t: float in [0.0, 0.5]:
+		_sd.spin = SkyDirector.spin_for_local_time(t, _pos)
+		_sd.planet_sky = {}
+		_sd._apply_sphere()
+		var fill: float = _sd.env.ambient_light_energy
+		var key: float = _sd.sun.light_energy
+		_sd.planet_sky = SkyDirector.load_planet_sky("verdance")
+		_sd._apply_sphere()
+		var lifted: float = _sd.env.ambient_light_energy
+		assert_gt(lifted, fill)
+		assert_lte(_sd.sun.light_energy, key)
+		_sd._apply_sphere()
+		assert_almost_eq(_sd.env.ambient_light_energy, lifted, 0.0001)
+
+
+func test_gold_in_the_air_follows_clear_low_sun_without_altering_the_key() -> void:
+	_setup(1840.0, Vector3(0, 0, 1840), 0.0)
+	_sd.spin = SkyDirector.spin_for_local_time(0.278, _pos)
+	_sd.planet_sky = SkyDirector.load_planet_sky("verdance")
+	_sd._apply_sphere()
+	var key: Color = _sd.sun.light_color
+	var shade: Color = _sd.env.ambient_light_color
+	var scatter: float = _sd.env.fog_sun_scatter
+	var blur: float = _sd.sun.shadow_blur
+	assert_gt(scatter, 0.0)
+	assert_gt(blur, _sd._shadow_blur)
+	_sd._apply_sphere()
+	assert_eq(_sd.env.ambient_light_color, shade)
+	assert_eq(_sd.sun.shadow_blur, blur)
+	_sd.rain = 1.0
+	_sd._apply_sphere()
+	assert_eq(_sd.env.fog_sun_scatter, 0.0)
+	assert_gt(_sd.env.ambient_light_color.r, shade.r)
+	assert_eq(_sd.sun.light_color, key)
+	assert_eq(_sd.sun.shadow_blur, _sd._shadow_blur)
+	_sd.rain = 0.0
+	_sd.spin = SkyDirector.spin_for_local_time(0.5, _pos)
+	_sd._apply_sphere()
+	assert_eq(_sd.env.fog_sun_scatter, 0.0)
+
+
+func test_rotated_morning_and_far_side_share_one_clock() -> void:
+	var home := Vector3(0.70827, 0.164034, -0.686619).normalized()
+	_sd.align_sky(home, PlanetCfg.value("verdance", "sky_axis", {}))
+	var axis := _sd.sky_frame
+	assert_almost_eq(axis.determinant(), 1.0, 0.0001)
+	assert_almost_eq((axis.transposed() * home).y, sin(deg_to_rad(44.0)), 0.001)
+	for p: Vector3 in [home, Vector3.RIGHT, Vector3.UP, Vector3.FORWARD]:
+		for t: float in [0.249, 0.50, 0.97]:
+			var s: float = _sd.phase_for(t, p)
+			var near: float = SkyDirector.local_time_at(s, axis.transposed() * p)
+			var far: float = SkyDirector.local_time_at(s, axis.transposed() * -p)
+			assert_almost_eq(near, t, 0.0001)
+			assert_almost_eq(absf(near - far), 0.5, 0.0001)
+	var noon := axis * SkyDirector.sphere_sun_dir(_sd.phase_for(0.5, home))
+	assert_gt(noon.dot(home), 0.5)
+	assert_lt(noon.dot(-home), -0.5)
+	_sd.align_sky(home, {})
+	assert_eq(_sd.sky_frame, Basis.IDENTITY)

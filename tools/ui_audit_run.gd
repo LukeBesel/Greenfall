@@ -11,6 +11,7 @@ extends Node
 ##   --ui-audit-locales=en,de,pseudo       (default LOCALES: the six languages, English, pseudo)
 ##   --ui-audit-screens=pause,settings     (default: all; names in SCREENS / TITLE_SCREENS)
 ##   --ui-audit-verbose                    every issue in every configuration, not one per place
+##   --ui-audit-rows                       select all workbench and Bot Bay list items, including other categories
 ##   --ui-audit-shots=/abs/dir             rendered run: a PNG of every screen at every size and scale
 ##   --ui-audit-stay                       no quit; the long line stays up (for a `--shot` render)
 ## Prints `[ui-audit]` lines and `[ui-audit] done: N issues` and quits (exit 1 on issues). An issue
@@ -346,27 +347,9 @@ func _screens_pass() -> void:
 		get_tree().paused = false
 		await _frames(2)
 	if _want("workbench"):
-		var up := UpgradesScreen.new()
-		up.fleet = w.get("fleet")
-		up.hub = w.get("hub")
-		w.add_child(up)
-		await _frames(2)
-		up.open_screen()
-		await _wait_s(0.6)
-		for t: Dictionary in UpgradesScreen.TABS:
-			var id: String = str(t["id"])
-			if not UpgradesScreen.tab_visible(id, w):
-				continue
-			up.call("_set_tab", id)
-			await _wait_s(0.2)
-			await _each_size("workbench/" + id, func(cfg: String) -> void:
-				_audit(cfg, "workbench", [up], true, _tab_buttons_of(up))
-				await _check_detail(cfg, up))
-		up.close_screen()
-		await _wait_s(0.3)
-		up.queue_free()
-		get_tree().paused = false
-		await _frames(2)
+		await _bench_pass(w, "")
+		if DevHooks.has("ui-audit-rows"):
+			await _bench_pass(w, "bots")
 	if _want("locker"):
 		var cl: CanvasLayer = LockerPanel.open_overlay(w)
 		await _wait_s(0.6)
@@ -616,6 +599,76 @@ func _check_arrival(cfg: String, hp: HubPurpose, hud: HUD, subs: Subtitles) -> v
 		var x: Rect2 = tr_.intersection(others[k])
 		if minf(x.size.x, x.size.y) >= UIAudit.OVERLAP_MIN:
 			_report(cfg, "overlap", "arrival title with " + k, "title %s other %s" % [_r(tr_), _r(others[k])])
+
+
+## Q13. Bot Bay is a stand-alone workbench. Open each machine once per
+## locale, and leave the usual first-selection audit unchanged by default.
+func _bench_pass(w: Node, solo: String) -> void:
+	var up := UpgradesScreen.new()
+	up.solo = solo
+	up.fleet = w.get("fleet")
+	up.hub = w.get("hub")
+	w.add_child(up)
+	await _frames(2)
+	up.open_screen()
+	await _wait_s(0.6)
+	if solo.is_empty():
+		for t: Dictionary in UpgradesScreen.TABS:
+			var id: String = str(t["id"])
+			if not UpgradesScreen.tab_visible(id, w):
+				continue
+			up.call("_set_tab", id)
+			await _wait_s(0.2)
+			await _bench_sizes(up, "workbench/" + id)
+	else:
+		await _bench_sizes(up, "botbay")
+	up.close_screen()
+	await _wait_s(0.3)
+	up.queue_free()
+	get_tree().paused = false
+	await _frames(2)
+
+
+func _bench_sizes(up: UpgradesScreen, page: String) -> void:
+	var screen: String = "workbench" if up.solo.is_empty() else "botbay"
+	await _each_size(page, func(cfg: String) -> void:
+		_audit(cfg, screen, [up], true, _tab_buttons_of(up))
+		await _check_detail(cfg, up)
+		if DevHooks.has("ui-audit-rows"):
+			await _bench_rows(cfg, screen, up))
+
+
+func _bench_rows(cfg: String, screen: String, up: UpgradesScreen) -> void:
+	# Contracts are a board, not a list. A missing expected list is
+	# significant, otherwise a closed screen could report a perfect pass.
+	var ld := up._panel as ListDetail
+	if ld == null or not ld.is_visible_in_tree():
+		if DevHooks.has("bench-all") and up._tab in ["patch", "build", "research", "bots"]:
+			_report(cfg, "missing", up._tab, "expected a visible item list")
+		return
+	var keep := ld._sel
+	var ids := PackedStringArray()
+	for item: Dictionary in ld._items:
+		ids.append(str(item.get("id", "")))
+	var checked := 0
+	for id: String in ids:
+		var row := "%s row %s" % [cfg, id]
+		if id.is_empty() or not ld.select_id(id):
+			_report(row, "missing", id, "could not select the listed item")
+			continue
+		await _frames(3)  # allow the list and selected category to resize
+		await _check_detail(row, up)
+		if ld._sel != id:
+			_report(row, "changed", id, "selection moved to " + ld._sel)
+			continue
+		_audit(row, screen, [up], false)
+		checked += 1
+	print("[ui-audit] rows %s %d/%d" % [cfg, checked, ids.size()])
+	if checked == 0:
+		_report(cfg, "empty", up._tab, "no rows visited")
+	if not keep.is_empty():
+		ld.select_id(keep)
+		await _frames(3)
 
 
 ## [g7] The detail pane of a list screen (ui/list_detail.gd) with the item's picture up: the

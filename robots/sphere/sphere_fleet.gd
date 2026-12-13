@@ -6,11 +6,53 @@ extends Fleet
 ## prices read the crew; build() spawns into it at the bench; Mk upgrades re-dress its robots.
 ## Saving is the crew's (GameState.orbit["robots"]), so Fleet's flat save is off here.
 
+## Manual hire at a particular yard. Robot names can repeat across crews.
+signal hired_at(hub: int, role: String)
+
 var crew: SphereCrew
+
+const BAY_CLEAR_M := 1.4  # room for two of the widest workers
+const BAY_STEP_M := 1.9
 
 
 func _ready() -> void:
-	pass  # no flat WaterNet, no "persist" group (the crew saves itself)
+	# This fleet skips Fleet._ready's flat WaterNet and persist group. It still needs
+	# the Locker hook before the crew promotes a saved or fabricated robot.
+	RobotDesign.register_hooks()
+	EventBus.upgrade_bought.connect(_on_upgrade)
+	EventBus.research_completed.connect(_on_research)
+
+
+func _on_upgrade(id: String, _level: int) -> void:
+	_refresh_stat(str(Economy.upgrade_defs.get(id, {}).get("stat", "")))
+
+
+func _on_research(id: String) -> void:
+	for effect: Dictionary in Research.def(id).get("effects", []):
+		_refresh_stat(str(effect.get("stat", "")))
+
+
+## Work rates are read at each pickup. The drive speed and visible
+## fraction of a loaded bin need refreshing as soon as a purchase lands.
+func _refresh_stat(stat: String) -> void:
+	var bin_changed := stat.ends_with(".capacity")
+	if not is_instance_valid(crew) or not (bin_changed or stat.ends_with(".speed")):
+		return
+	var kind := stat.get_slice(".", 0)
+	for u: Dictionary in crew.robots():
+		if kind != "*" and u["type"] != kind:
+			continue
+		if bin_changed:
+			if float(u["hopper"]) > 0.0:
+				crew._show_hopper(u)
+			continue
+		# Update both the body and the record used by crews at other bases.
+		var speed: float = SphereRobotKinds.speed(u["type"], int(u["tier"]))
+		u["rec"]["speed"] = speed
+		if u.has("spd0"):
+			u["spd0"] = speed  # finish the current slow sweep before speeding up
+		elif u["bot"] != null:
+			(u["bot"] as SphereBot).speed = speed
 
 
 func _process(_delta: float) -> void:
@@ -52,26 +94,77 @@ func here_hub() -> int:
 func build(type_id: String, at: Vector3) -> Robot:
 	if crew == null or not can_build(type_id):
 		return null
+	var job := join_crew(type_id)
 	GameState.spend("parts", build_parts(type_id))
 	GameState.spend("cubes", build_cost(type_id))
 	var cell: int = crew.grid.cell_at(at) if at != Vector3.ZERO else crew.depot_of(crew.hub_cell)
 	var rname: String = NAMES[randi() % NAMES.size()] + "-%02d" % (randi() % 100)
-	# [v6crew] It belongs to the hub it is built at, rolls out and starts by itself.
-	var u: Dictionary = crew.spawn(type_id, tier_of(type_id), cell, crew.nearest_hub(crew.grid.centers[cell]), rname)
-	crew.greet(u)
-	if str(Economy.robots[type_id].get("role", "")) == "any":
-		u["role"] = join_crew(type_id) if join_crew(type_id) != "" else "clean"
-	if Once.take("first_robot_rollout") and world != null and world.get("upgrades") != null and world.get("upgrades").has_method("close_screen"):
+	# Match the actual Bay that sold this worker. Its cell centre can be
+	# across the street. Kits and purchases from other points stay there.
+	var first := Once.take("first_robot_rollout")
+	var hub := crew.nearest_hub(crew.grid.centers[cell])
+	var bay := BotBay.of(world, BotBay.HOME if hub == crew.hub_cell else str(crew.hubs.find(hub)))
+	var at_bay := bay != null and at.is_equal_approx(bay.build_point())
+	var start := Vector3.ZERO
+	var rollout := Vector3.ZERO
+	if at_bay:
+		var pad := crew.surface.up_at(at)
+		start = pad if first else _bay_start(bay, hub, at)
+		if start != Vector3.ZERO:
+			rollout = bay.rollout_direction(crew.focus) if start == pad else start - pad
+	var u: Dictionary = crew.spawn(type_id, tier_of(type_id), cell, hub, rname, job, start)
+	crew.greet(u, rollout)
+	var fab := BotFabricator.of(world)
+	if fab:
+		fab.refund_full_order()
+	if first and world != null and world.get("upgrades") != null and world.get("upgrades").has_method("close_screen"):
 		(world.get("upgrades") as Node).call_deferred("close_screen")  # [v6crew] the first one: watch it roll out
 	GameState.inc_stat("robots_built")
+	hired_at.emit(hub, u["role"])
 	EventBus.robot_built.emit(rname)
-	EventBus.toast.emit(tr("%s %s is built. It starts cleaning.") % [tr(str(Economy.robots[type_id]["name"])), rname], "story" if Once.take("toast_first_robot") else "reward")  # [v4calm] only the first
+	var model_name := tr(str(Economy.robots[type_id]["name"]))
+	var message: String = tr("%s built.") % (model_name + " " + rname)
+	var announce := Once.take("toast_first_robot")
+	if announce and at_bay and type_id == "scoopie" and crew.units.size() == 1 and GameState.stats.robots_built == 1:
+		message = tr("Meet %s! Your first Scoopie is on cleanup duty.") % rname
+	elif u["role"] == "clean":
+		message = tr("%s %s is built. It starts cleaning.") % [model_name, rname]
+	EventBus.toast.emit(message, "story" if announce else "reward")  # [v4calm] only the first
 	var stand_in := Robot.new()
 	stand_in.type_id = type_id
 	stand_in.robot_name = rname
 	stand_in.tier = tier_of(type_id)
 	stand_in.queue_free()
 	return stand_in
+
+
+## Several purchases can land while the screen pauses movement. Use the
+## pad first, then fan out in front of it. Read records too, as the swarm
+## can still be on its previous frame or at the nearby body limit.
+func _bay_start(bay: BotBay, hub: int, at: Vector3) -> Vector3:
+	var occupied: Array[Vector3] = []
+	if is_instance_valid(crew.focus):
+		occupied.append(crew.surface.up_at(crew.focus.global_position))
+	for other: Dictionary in crew.hub_robots(hub):
+		occupied.append(crew.unit_dir(other))
+		var bot: SphereBot = other["bot"]
+		if bot and other["mode"] == "hello" and bot.has_goal():
+			occupied.append(bot.goal)
+	var gap_sq := pow(BAY_CLEAR_M / crew.surface.radius, 2.0)
+	for row: int in 8:
+		for i: int in 2 * row + 1:
+			var side := ((i + 1) >> 1) * (-1 if i % 2 else 1)  # middle, left, right
+			var d := crew.surface.up_at(at + bay.global_basis * Vector3(side, 0, row) * BAY_STEP_M)
+			if crew.cells.state[crew.grid.cell_at(d)] == 5 or (crew.swarm and crew._inside_building(d)):
+				continue
+			var clear := true
+			for pos: Vector3 in occupied:
+				if d.distance_squared_to(pos) < gap_sq:
+					clear = false
+					break
+			if clear:
+				return d
+	return Vector3.ZERO  # sealed apron, use the ordinary land placement
 
 
 ## [away] A robot that lands with Lumi on a new planet (the planet's arrival kit, the Old Crew
@@ -82,9 +175,7 @@ func build(type_id: String, at: Vector3) -> Robot:
 func spawn_kit(type_id: String, p_name: String) -> Dictionary:
 	if crew == null or not Economy.robots.has(type_id):
 		return {}
-	var u: Dictionary = crew.spawn(type_id, tier_of(type_id), crew.depot_of(crew.hub_cell), crew.hub_cell, p_name)
-	if str(Economy.robots[type_id].get("role", "")) == "any":
-		u["role"] = join_crew(type_id) if join_crew(type_id) != "" else "clean"
+	var u: Dictionary = crew.spawn(type_id, tier_of(type_id), crew.depot_of(crew.hub_cell), crew.hub_cell, p_name, join_crew(type_id))
 	crew.greet(u)
 	return u
 
@@ -96,6 +187,10 @@ func upgrade_tier(type_id: String) -> bool:
 	for u: Dictionary in crew.robots():
 		if u["type"] == type_id:
 			u["tier"] = t
+			# The tier affects every base immediately, including robots that
+			# move as records and ones midway through a slow on-screen sweep.
+			u["rec"]["speed"] = SphereRobotKinds.speed(type_id, t)
+			u.erase("spd0")
 			var b: SphereBot = u["bot"]
 			if b != null:
 				SphereRobotKinds.apply(b, type_id, t)
@@ -103,6 +198,7 @@ func upgrade_tier(type_id: String) -> bool:
 				if rv:
 					rv.build(type_id, str(Economy.robot_tiers[clampi(t, 0, Economy.robot_tiers.size() - 1)].get("look", "salvage")))
 				SphereCrew.dress(b, type_id, t)
+				crew._show_hopper(u)  # A larger bin holds the same salvage at a lower level.
 				var bd: BotBadge = b.get_node_or_null("Badge") as BotBadge  # [v6crew] the new model's height, and a flash
 				if bd != null:
 					bd.position.y = BotBadge.top_of(b.visual) + 0.22

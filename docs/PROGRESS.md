@@ -1,5 +1,9 @@
 # Progress
 
+## December 11 · integration
+
+Follow [the current acceptance plan](LUCAS_PLAN.md) and [verification notes](TASKS.md). The initial v4 walk reached Garden Row without a stall and flew back after Continue. Its shore placement and old 25% departure target have been superseded. The latest 15% and 3½–5 hours apply to Verdance. Test each subsequent world separately. Keep the records below as historical results.
+
 ## Current state (Nov 2026)
 The game is playable end to end: title screen → intro cinematic → clean → bale → upgrade → robots → command zones → plant → water robots → sustain → base levels → research → rockets. See `docs/PLAYTEST.md` for how to run it and the controls.
 

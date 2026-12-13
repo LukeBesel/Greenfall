@@ -99,3 +99,35 @@ without Lumi (docs/STORY_VERDANCE.md, D).
 - Dev planets (`"dev": true` in data/planets.json, such as `testworld`) need no story block.
 - The story notes `from` and `answers` are for the people who build each planet. They are
   not shown in the game yet.
+
+## Playable campaign · 11 December 2026
+
+Use this section for new dialogue. The earlier notes preserve previous versions of the ending.
+
+**Verdance.** At Old Town’s Landing Yard, the first signal tower lets WREN test Lumi’s crashed pod.
+The lift coil has cracked. Lumi walks to Garden Row, wakes the Windpump for a replacement and
+builds a rocket on the pad. On the first flight to an unvisited Gantry Works after that repair,
+the coil holds but the hull overheats. The Gantry Crane supplies hull plates. The Signal Mast at
+Signal Heights yields a star chart showing four more worlds. The Fairground’s Big Wheel supplies
+a power cell and Stack Works supplies fuel.
+
+**Where to write.** Keep landmark rewards and base order in `data/planets.json`. Write the local
+objectives in the files below and WREN’s interplanetary messages in `data/story_arc.json`.
+
+| World | Route files |
+|---|---|
+| Verdance | `data/objectives.json` and `data/goals.json` |
+| Ochre | `data/ochre_route.json` |
+| Tidewell | `data/chains/tidewell.json` |
+| Rime | `data/rime_route.json` |
+| Anvil | `data/anvil_route.json` |
+
+**Travel.** Each of the first four worlds contributes fuel and power and charts the next world
+at 25% clean. A player can reach that mark before waking every base. Save references to specific
+recoveries for the landmark scenes. Travel also requires the Mk V drive for Ochre and Tidewell
+and Mk VI for Rime and Anvil. Anvil contributes at 50%. See `data/homeward.json` for the gates.
+
+**Homecoming.** The Mk VII requires 10 fuel, 10 power and 100% restoration on each of the five
+worlds. Build it at Landing Yard on Verdance with no additional cubes or Parts. At the yellow
+fence beside the pad, interact once to plant the last seed and again to launch. Lumi returns the
+tray to the Cradle’s seed vault and reunites with WREN. Free play resumes after the credits.

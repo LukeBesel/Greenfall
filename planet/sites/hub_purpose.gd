@@ -8,7 +8,7 @@ extends Node
 ##   rocket piece, gift and boosts, and stands a field bench by the rocket pad;
 ## - a woken hub's level then follows its region's clean share (hub_defaults.level_at), so the
 ##   robots left there restore the town while Lumi is away;
-## - the HUD's lines: this base's clean % and "Bases n/6" (hud_lines()).
+## - the HUD's lines: this base's clean % and progress across the towns (hud_lines()).
 ## Use: HubPurpose.attach(orbit_sites) once the hop and the site manager exist.
 ## Dev: --hub-wake=N wakes hub N for free at start; --hub-report prints each hub's line;
 ## --hub-dev-chain[=T] does a hub's chain and wake after each arrival; --hub-dev-save=T saves;
@@ -34,6 +34,7 @@ var card_text: String = ""  # what the card shows now (tests, the clarity log)
 var title_reason: String = ""  # the arrival title's "why we came" line (tests, the walkthrough)
 var _t: float = 0.0
 var _lvl_t: float = 0.0
+var _clean_yards := Vector2i.ZERO  # Finished / total once all Verdance yards are awake.
 var _spot: Node3D           # the landmark's interact anchor
 var _beacon: Node3D
 var _way: Waypoint
@@ -42,6 +43,9 @@ var _card: PanelContainer
 var _card_title: Label
 var _card_body: Label
 var _title: Control
+var _renewal_title := false
+var _new_planet := -1
+var _first_orbit := false
 var _lm_site: int = -1
 
 
@@ -92,7 +96,8 @@ func _register_spot() -> bool:
 		return true
 	var ia: Variant = so.w.get("interactables")
 	if ia is Interactables:
-		(ia as Interactables).register(_spot, LANDMARK_REACH_M, landmark_prompt, use_landmark, func() -> bool: return _spot.visible and not sites.hop.flying)
+		(ia as Interactables).register(_spot, LANDMARK_REACH_M, landmark_prompt, use_landmark, func() -> bool: return _spot.visible and not sites.hop.flying,
+			func() -> Dictionary: return HubPlan.wake_cost(planet))
 		_spot_registered = true
 	return _spot_registered
 
@@ -161,27 +166,25 @@ func _enter(i: int, by_rocket: bool) -> void:
 		st["base"] = clean_cells(i)
 		if not HubPlan.is_home(planet, i):
 			GameState.inc_stat("hubs_seen")  # goal steps: "fly to the next hub" = stat hubs_seen >= n
-	var clean: float = sm.region_clean(i)
 	if by_rocket or first:
-		show_title(i, first)
+		var report := ""
+		var return_cell := -1
+		if by_rocket and (not first or HubPlan.is_home(planet, i)) and sites and so and so.crews:
+			var cell := int(sm.sites[i]["cell"])
+			if not sites.arriving_from_orbit:
+				report = so.crews.take_return_report(cell)
+			elif i == 0 and _new_planet < 0:
+				# Consume the yard shift before the landing save. The next
+				# nearby check would otherwise repeat it after Continue.
+				return_cell = cell
+		if report.is_empty():
+			show_title(i, first)
+		else:
+			_present_title(i, first, false, report)
+		if return_cell >= 0:
+			so.crews.announce_return(return_cell, HubPlan.hub_name(planet, i))
 		if first and not HubPlan.is_home(planet, i):  # [clarity] the arrival's sting is its one sound: no chime from "Fly to the next base" finishing under it
 			Objectives.quiet_until_ms = Time.get_ticks_msec() + 3000
-	# [v9c] An arrival says one thing: the title (name, town, landmark, why we came), then the
-	# station's card with its marker. The hub's `hint` toast repeated the title's reason, and "Home.
-	# The workbench is by the pod." / "The rocket waits on the pad..." landed in the same seconds
-	# as WREN's line and the title, so lines scrolled off before they could be read (clarity read,
-	# 13 Nov). The rocket's list shows HOME first; the card's beam shows the bench when a step needs it.
-	if HubPlan.is_home(planet, i) or first:
-		pass
-	elif by_rocket:
-		var was: float = float(st.get("last_clean", clean))
-		var gain: int = int(round((clean - was) * 100.0))
-		var line: String = crew_line(i)
-		if gain >= 1:
-			EventBus.toast.emit(tr("%s: %d%% clean, up %d%% since your last visit.") % [HubPlan.hub_name(planet, i), int(clean * 100.0), gain], "info")
-		elif line != "":
-			EventBus.toast.emit("%s: %s" % [HubPlan.hub_name(planet, i), line], "info")
-	st["last_clean"] = clean
 	if DevHooks.has("hub-dev-chain") and i > 0:
 		_dev_chain(i)
 
@@ -190,24 +193,21 @@ func _enter(i: int, by_rocket: bool) -> void:
 
 ## Clean junk cells of hub i's region (water and hub ground left out).
 func clean_cells(i: int) -> int:
-	if sm.cells == null or i < 0 or i >= sm.regions.size():
-		return 0
-	var n: int = 0
-	var cs: SphereCells = sm.cells
-	for c: int in sm.regions[i]:
-		if cs.state[c] == 5 or (cs.flags[c] & SphereCells.F_HUB) != 0:
-			continue
-		if not cs.is_dirty(c):
-			n += 1
-	return n
+	return sm.region_counts(i).x if i >= 0 else 0
 
 
-## Hexes cleaned at hub i since Lumi first arrived.
-func cleaned_here(i: int) -> int:
+## New clears since first arrival, plus the number of dirty land hexes left.
+## A Fabricator crew can finish a region before Lumi ever sets foot there.
+func _local_counts(i: int) -> Vector2i:
 	var st: Dictionary = HubPlan.peek(i)
-	if not st.has("base"):
-		return 0
-	return maxi(0, clean_cells(i) - int(st["base"]))
+	if not st.has("base") or sm == null or sm.cells == null or i < 0 or i >= sm.regions.size():
+		return Vector2i(0, -1)
+	var counts: Vector2i = sm.region_counts(i)
+	return Vector2i(maxi(0, counts.x - int(st["base"])), counts.y - counts.x)
+
+
+func cleaned_here(i: int) -> int:
+	return _local_counts(i).x
 
 
 func _outposts_here(i: int) -> int:
@@ -222,6 +222,7 @@ func _outposts_here(i: int) -> int:
 func steps(i: int) -> Array:
 	var out: Array = []
 	var ok_so_far: bool = true
+	var local: Vector2i = Vector2i(-1, -1)
 	for s: Dictionary in HubPlan.chain(planet, i):
 		var d: Dictionary = {"do": str(s["do"]), "have": 0, "need": 1, "done": false}
 		match str(s["do"]):
@@ -229,11 +230,17 @@ func steps(i: int) -> Array:
 				d["need"] = int(s.get("hexes", 8))
 				# [v9c] Kept at its best: junk coming back onto a cleaned hex here must not take the
 				# count back down, even after the wake was ready.
+				if local.x < 0:
+					local = _local_counts(i)
 				var best: int = int(HubPlan.peek(i).get("clean_best", 0))
-				var now_c: int = mini(cleaned_here(i), int(d["need"]))
+				# Ask only for what is left. Once the region is spotless, remember
+				# the full target so returning litter cannot reopen a finished step.
+				var now_c: int = int(d["need"]) if local.y == 0 else mini(local.x, int(d["need"]))
 				if now_c > best and HubPlan.seen(i):
 					HubPlan.state(i)["clean_best"] = now_c
-				d["have"] = maxi(now_c, best)
+				if local.y >= 0 and local.x + local.y > 0:
+					d["need"] = mini(int(d["need"]), local.x + local.y)
+				d["have"] = mini(maxi(now_c, best), int(d["need"]))
 			"outposts":
 				d["need"] = int(s.get("count", 1))
 				d["have"] = mini(_outposts_here(i), int(d["need"]))
@@ -265,9 +272,17 @@ func can_wake(i: int) -> bool:
 	return str(current_step(i).get("do", "")) == "wake"
 
 
+## A walker might wake two optional towns before finding the lift coil.
+## Never require an upgrade to a ship that cannot yet be built.
+func needs_supply_upgrade(i: int) -> bool:
+	return HubPlan.at_limit(planet) and not (i == FarYard.rocket_base(planet) and not Hub.rocket_built())
+
+
 func step_text(i: int, d: Dictionary) -> String:
 	match str(d.get("do", "")):
 		"clean":
+			if int(d["need"]) == 1:
+				return tr_n("Clean %d hex first.", "Clean %d hexes first.", 1) % 1
 			# [v10base] It names the landmark and says what the cleaning is for ("Dig the landmark
 			# out" read as a buried thing to find: owner playtest 3 #101).
 			return tr("Clean hexes here to wake the %s: %d / %d") % [HubPlan.landmark_name(planet, i), int(d["have"]), int(d["need"])]
@@ -280,7 +295,7 @@ func step_text(i: int, d: Dictionary) -> String:
 				return tr("Build a robot at the Bot Bay")
 			return tr("Build robots at the Bot Bay: %d / %d") % [int(d["have"]), int(d["need"])]
 		"wake":
-			if HubPlan.at_limit(planet):
+			if needs_supply_upgrade(i):
 				return tr("Upgrade the rocket, then wake the %s") % HubPlan.landmark_name(planet, i)
 			return tr("Wake the %s (%s)") % [HubPlan.landmark_name(planet, i), Outposts.cost_text(HubPlan.wake_cost(planet))]
 	return ""
@@ -330,7 +345,7 @@ func landmark_prompt() -> String:
 	if site < 0 or HubPlan.woken(site):
 		return ""
 	var d: Dictionary = current_step(site)
-	if str(d.get("do", "")) == "wake" and HubPlan.at_limit(planet):
+	if str(d.get("do", "")) == "wake" and needs_supply_upgrade(site):
 		return limit_text()
 	if str(d.get("do", "")) == "wake":
 		return tr("E   Wake the %s  (%s)") % [HubPlan.landmark_name(planet, site), Outposts.cost_text(HubPlan.wake_cost(planet))]
@@ -348,7 +363,7 @@ func use_landmark() -> void:
 	if not can_wake(site):
 		EventBus.toast.emit(step_text(site, current_step(site)), "info")
 		return
-	if HubPlan.at_limit(planet):
+	if needs_supply_upgrade(site):
 		Audio.play("blip", 0.7, -6.0)
 		EventBus.toast.emit(limit_text(), "hint")
 		return
@@ -401,11 +416,17 @@ static func wake_line(head: String, gave: Array[String]) -> String:
 ## A woken hub's level follows its region's clean share (2 at the wake, then level_at).
 func _update_levels() -> void:
 	var at: Variant = HubPlan.defaults(planet).get("level_at", [0.2, 0.45, 0.75])
-	for e: Dictionary in HubPlan.entries(planet):
+	var entries := HubPlan.entries(planet)
+	var awake := 1  # Landing Yard has no wake or automatic level.
+	var clean := 0
+	for e: Dictionary in entries:
 		var i: int = int(e["site"])
 		if i <= 0 or i >= sm.sites.size() or not HubPlan.woken(i):
 			continue
 		var share: float = sm.region_clean(i)
+		awake += 1
+		if share >= 1.0:
+			clean += 1
 		var lv: int = 2
 		if at is Array:
 			for th: Variant in at:
@@ -416,8 +437,13 @@ func _update_levels() -> void:
 			sm.set_level(i, lv)
 			if i == site:
 				EventBus.toast.emit(tr("%s grows: level %d.") % [HubPlan.hub_name(planet, i), lv], "info")
-		if i == site:
-			HubPlan.state(i)["last_clean"] = share
+	# Reuse the level survey, including side towns. Empty regions have zero
+	# share. Only the home region needs an extra count on this three-second tick.
+	_clean_yards = Vector2i.ZERO
+	if planet == "verdance" and awake == entries.size():
+		if sm.region_clean(0) >= 1.0:
+			clean += 1
+		_clean_yards = Vector2i(clean, awake)
 
 
 # --- Robots (v6crew's SphereCrew.hub_summary when present) ------------------------------------------
@@ -440,16 +466,24 @@ func crew_summary(i: int) -> Dictionary:
 
 func crew_line(i: int) -> String:
 	var s: Dictionary = crew_summary(i)
-	# [v10base] Play-tester item 10: the wake says "keeps cleaning when you fly on" and the rocket's
-	# list said "No robots here yet" for the same base. A woken base with no robots of its own does
-	# clean (planet/sites/base_keepers.gd): say so, with how fast.
-	if i > 0 and HubPlan.woken(i) and int(s.get("robots", 0)) <= 0:
-		var per_min: float = BaseKeepers.rate(sm.levels[i] if i < sm.levels.size() else 2, 0)
-		if per_min > 0.0:
-			return tr("Cleans by itself: %d hexes a minute") % int(round(per_min))
+	var n: int = int(s.get("robots", 0))
+	# A woken town keeps cleaning between local visits. Keep the same units
+	# after hiring, and let a missing-hauler warning take the rate's place.
+	# On arrival site can update before nearest, so check both.
+	if i > 0 and sm != null and i != site and i != sm.nearest and i < sm.built.size() and sm.built[i] != 0 \
+			and HubPlan.woken(i) and str(s.get("delivery", "")) == "":
+		var counts := sm.region_counts(i)
+		var per_min := BaseKeepers.rate(sm.levels[i] if i < sm.levels.size() else 1, n)
+		if counts.x < counts.y and per_min > 0.0:
+			if n == 0:
+				return tr("Cleans by itself · %.1f hexes/min") % per_min
+			per_min += float(s.get("active_hexes_per_hour", 0.0)) / 60.0
+			var working := int(s.get("working", n))
+			return tr("%s · about %.1f hexes/min total") % [CrewTalk.working_line(working, n - working), per_min]
+	if i > 0 and n <= 0:
+		return ""
 	if str(s.get("text", "")) != "":
 		return str(s["text"])
-	var n: int = int(s.get("robots", 0))
 	return tr_n("%d robot working", "%d robots working", n) % n if n > 0 else ""
 
 
@@ -469,56 +503,87 @@ func town_name(i: int) -> String:
 var _harbour: Dictionary = {}
 
 
-## "New", "Asleep: 3 / 8 hexes", "Restored: 34% clean".
+## After a visit, give the next local task and its price before the player flies back.
 func status_text(i: int) -> String:
 	if HubPlan.is_home(planet, i):
-		return tr("Home: %d%% clean") % int(sm.region_clean(i) * 100.0)
+		return tr("Home: %s%% clean") % HUD.fmt_area_pct(sm.region_clean(i))
 	if HubPlan.woken(i):
-		return tr("Awake: %d%% clean") % int(sm.region_clean(i) * 100.0)
+		return tr("Awake: %s%% clean") % HUD.fmt_area_pct(sm.region_clean(i))
 	if not HubPlan.seen(i):
 		return tr("New")
 	var d: Dictionary = current_step(i)
-	if str(d.get("do", "")) == "wake":
-		return tr("Ready to wake")
 	if str(d.get("do", "")) == "clean":  # "Asleep: 0 / 4" did not say 0 of 4 what
 		return tr("Asleep: %d of %d hexes clean") % [int(d.get("have", 0)), int(d.get("need", 1))]
-	return tr("Asleep: %d / %d") % [int(d.get("have", 0)), int(d.get("need", 1))]
+	return step_text(i, d)
+
+
+## The site supplying the location line, including the nearest between yards.
+func hud_site() -> int:
+	return site if site >= 0 else (sm.nearest if sm and sm.nearest >= 0 else 0)
 
 
 ## The HUD's two lines on a planet with a hub plan: {"field", "frac", "planet"}.
 func hud_lines() -> Dictionary:
-	var i: int = site if site >= 0 else (sm.nearest if sm.nearest >= 0 else 0)
+	var i := hud_site()
+	if not sm or (HubPlan.has_plan(planet) and not HubPlan.is_home(planet, i) and not HubPlan.seen(i) and not HubPlan.woken(i)):
+		return {}
 	var nm: String = HubPlan.hub_name(planet, i)
 	if nm == "":
 		return {}
 	var share: float = sm.region_clean(i)
+	var planet_name := tr(str(Economy.planet.get("name", "Verdance"))).to_upper()
+	var progress: String
+	if _clean_yards.y > 0:
+		progress = planet_name + "   " + tr("%d of %d bases clean") % [_clean_yards.x, _clean_yards.y]
+	else:
+		var awake := HubPlan.awake_progress(planet)
+		progress = tr("%s   BASES %d/%d") % [planet_name, awake.x, awake.y]
 	return {
-		"field": tr("%s   %d%% CLEAN") % [nm.to_upper(), int(floor(share * 100.0))],
+		"field": tr("%s   %s%% CLEAN") % [nm.to_upper(), HUD.fmt_area_pct(share)],
 		"frac": share,
-		"planet": tr("%s   BASES %d/%d") % [tr(str(Economy.planet.get("name", "Verdance"))).to_upper(), HubPlan.restored_main(planet), HubPlan.main_total(planet)],
+		"planet": progress,
 	}
 
 
 ## [v9c] The ruined outpost of the station Lumi is at that the chain still asks for (its pad),
 ## else null: the beam stands on it during the "Repair an outpost here" step.
 func outpost_target() -> Variant:
+	return outpost_focus().get("pos", null)
+
+
+## The crew may have cleared a ruin while Lumi was away. Prefer a repair
+## that can be made now, then the nearest sign among equally ready ruins.
+func outpost_focus() -> Dictionary:
 	var op: Variant = so.w.get("outposts")
 	if site <= 0 or not (op is Outposts) or (op as Outposts).hub_index != site:
-		return null
+		return {}
 	var o: Outposts = op as Outposts
 	var p: Patch = so.w.get("patch") as Patch
-	var best: Variant = null
+	var best := -1
+	var sign := Vector3.ZERO
+	var threshold := o.clean_needed()
+	var fraction := 0.0
 	var bd: float = INF
-	for k: int in o.items.size():
-		if o.level_of(k) >= 1 or not is_instance_valid(o.items[k]):
+	for k: int in mini(o.items.size(), o.spots.size()):
+		if o.level_of(k) >= 1 or not is_instance_valid(o.items[k]) or not o.items[k].is_inside_tree():
 			continue
 		var it: Outpost = o.items[k]
 		var at: Vector3 = it.anchor.global_position if it.anchor and it.anchor.is_inside_tree() else it.global_position  # where E reaches it
-		var dd: float = at.distance_to(p.global_position) if p else 0.0
-		if dd < bd:
+		var dd := at.distance_squared_to(p.global_position) if p else 0.0
+		var cleared := o.clean_fraction(k)
+		if fraction >= threshold and cleared < threshold:
+			continue
+		if dd < bd or (fraction < threshold and cleared >= threshold):
 			bd = dd
-			best = at
-	return best
+			fraction = cleared
+			best = k
+			sign = at
+	if best < 0:
+		return {}
+	if fraction < threshold:
+		return {"pos": sign, "hex": int(o.spots[best]["hex"]), "have": floori(fraction * 100.0),
+			"need": roundi(threshold * 100.0)}
+	return {"pos": sign, "price": o.repair_cost(best)}
 
 
 ## [v10base] Where to stand for the base's "build" step (in front of its marked spot) or its
@@ -540,7 +605,12 @@ func build_target() -> Variant:
 func goal_target(kind: String) -> Variant:
 	match kind:
 		"rocket":
-			return sites.rocket_spot.global_position if sites.rocket_spot and sites.rocket_spot.visible else null
+			if sites.rocket_spot and sites.rocket_spot.visible:
+				return sites.rocket_spot.global_position
+			# A long walk unloads the parked ship. Its pad stays on the survey.
+			if sm and not sm.sites.is_empty() and sites.rocket_unlocked():
+				return sm.pad_xf(sites.rocket_site()).origin
+			return null
 		"landmark":
 			var lm: Dictionary = landmark(site) if site > 0 else {}
 			return lm["pos"] if not lm.is_empty() else null
@@ -561,7 +631,9 @@ func _refresh() -> void:
 	_spot.visible = far and not lm.is_empty() and not HubPlan.woken(site)
 	if not lm.is_empty():
 		_spot.global_position = lm["pos"]
-	var ready_now: bool = far and not lm.is_empty() and can_wake(site)
+	var d := current_step(site) if far else {}
+	var ready_now: bool = not lm.is_empty() and d.get("do") == "wake"
+	var guided := far and _card_says_it()
 	# [clarity] ONE beam in the world: the card's (Objectives.waypoint). This one stood on the
 	# landmark next to it whenever the base could be woken. It only shows while the card's beam
 	# has nowhere to point.
@@ -571,20 +643,27 @@ func _refresh() -> void:
 	_way.set_target(lm["pos"] if ready_now and _card_empty() else null)
 	# One guide at a time (the guidance run counted "beam, landmark mark" 51 times at the far bases):
 	# the landmark's mark and the woken landmark's glow step back while any beam draws.
-	var beam_up: bool = not Waypoint.showing(0.05).is_empty()
+	# A title hides the mission marker. Do not briefly direct Lumi to
+	# the landmark while the first local job is still taking its place.
+	var hud := so.w.get("hud") as HUD
+	var beam_up := (hud and hud.all_held()) or not Waypoint.showing(0.05).is_empty()
 	_show_beacon(far and not lm.is_empty() and HubPlan.woken(site) and not beam_up, lm)
-	_show_mark(far and not lm.is_empty() and not HubPlan.woken(site) and not beam_up, lm)
+	# Reaching a block, lifting a bale or opening the Bay briefly hides
+	# the trail. Keep that pause quiet until the landmark is the next job.
+	_show_mark(_spot.visible and not beam_up and _landmark_due(guided, ready_now), lm)
 	# The card.
 	var title: String = ""
 	var body: String = ""
 	if far:
 		title = HubPlan.hub_name(planet, site)
-		var d: Dictionary = current_step(site)
 		if not d.is_empty():
 			body = step_text(site, d)
 		else:
 			var nx: int = HubPlan.next_site(planet)
-			if nx >= 0 and HubPlan.is_main(planet, nx) and HubPlan.at_limit(planet) and not HubPlan.seen(nx):
+			if not sites.rocket_unlocked():
+				# The objective card owns the first rocket build at Garden Row.
+				body = ""
+			elif nx >= 0 and HubPlan.is_main(planet, nx) and HubPlan.at_limit(planet) and not HubPlan.seen(nx):
 				# [v14travel] the next base is locked in the rocket's list until the rocket's next tier:
 				# "take the rocket to X" sent the player to a Fly button that is off
 				body = limit_text()
@@ -593,15 +672,26 @@ func _refresh() -> void:
 			elif HubPlan.is_main(planet, site) and HubPlan.restored_main(planet) >= HubPlan.main_total(planet):
 				# [v9c] The drive is built from this rocket's list (E, Other planets); "fly home" sent
 				# the player away from the rocket the card's beam stands on.
-				body = tr("All %d bases stand. Build the drive at the rocket.") % HubPlan.main_total(planet) if Homeward.drive() < 5 else status_text(site)
+				if Homeward.drive() < 5 and Homeward.current_planet() == 0 and not Homeward.ends_here():
+					body = Homeward.departure_blocker(0)
+					if body == "":
+						body = tr("All %d bases stand. Build the drive at the rocket.") % HubPlan.main_total(planet)
+				else:
+					body = status_text(site)
 	card_text = (title + ": " + body) if body != "" else ""
 	# [clarity] ONE card: while the objective card is on this base's own step ("Wake base N": it shows
 	# this same line and count, Objectives._far_step) or on the flight this line names, the station's
 	# card stays away. It shows when the objective card is about something else.
-	_card.visible = body != "" and not bool(so.w.get("launching")) and not (_title != null and is_instance_valid(_title)) and not _card_says_it()  # the name first, then the step
+	_card.visible = body != "" and not bool(so.w.get("launching")) and not (_title != null and is_instance_valid(_title)) and not guided  # the name first, then the step
 	if _card.visible:
 		_card_title.text = title.to_upper()
 		_card_body.text = body
+
+
+func _landmark_due(guided: bool, ready: bool) -> bool:
+	if not guided or planet != "verdance":
+		return true
+	return ready and not needs_supply_upgrade(site) and GameState.can_afford_all(HubPlan.wake_cost(planet))
 
 
 func _objectives() -> Objectives:
@@ -614,14 +704,26 @@ func _card_empty() -> bool:
 	return ob != null and ob.current().is_empty() and not ob.guide_off()
 
 
-## [clarity] True when the objective card is on a station step (fly to / wake a base): it already
-## says what this card would.
+## The objective card owns station steps and the route after the last main base.
 func _card_says_it() -> bool:
 	var ob: Objectives = _objectives()
 	if ob == null:
 		return false
 	var def: Dictionary = ob.current()
-	return str(def.get("key", "")) in ["hubs_woken", "hubs_seen"]
+	if def.has("_ending") or str(def.get("key", "")) in ["hubs_woken", "hubs_seen"]:
+		return true
+	# On Ochre this trip is optional while the survey fills. Juno names
+	# the next reward and the objective keeps the flight advice available.
+	if def.get("id") in ["ochre_power", "ochre_exit"] and HubPlan.woken(site) and not HubPlan.at_limit(planet):
+		return true
+	# At a repaired main base the next step may still be research, a
+	# base level or a rocket upgrade. Leave the route to the objective.
+	if planet == "verdance" and not def.is_empty() and HubPlan.is_main(planet, site) and HubPlan.woken(site):
+		return true
+	# Once the main route is awake this card would leap ahead to the
+	# departure requirement (15%) during the 10% and 13% missions.
+	# Keep the main goal in charge through hints and price changes.
+	return not def.is_empty() and HubPlan.is_main(planet, site) and HubPlan.restored_main(planet) >= HubPlan.main_total(planet)
 
 
 func _show_beacon(on: bool, lm: Dictionary) -> void:
@@ -671,7 +773,7 @@ func _show_beacon(on: bool, lm: Dictionary) -> void:
 ## [v10base] Owner playtest 3 #101 ("Dig landmark out but there is no landmark"): the landmark
 ## stands 50 m off in the ruined town, broken and dark, and nothing marked it until the hexes were
 ## done. While it sleeps a big teal pin bobs over its top on a short glow, so it can be seen
-## from the pad over the roofs from the moment Lumi lands. (The gold glow is the woken one.)
+## over the roofs. In a guided Verdance yard the pin waits for the funded repair.
 ## Neither is a beam: the one beam is the card's (story/waypoint.gd).
 ## A short teal glow under the pin. (It was a 70 m column: a second beam beside the card's.)
 const MARK_H: float = 5.0
@@ -818,14 +920,75 @@ func _build_ui() -> void:
 	_card_body = UITheme.label("", 15, CREAM)
 	_card_body.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(_card_body)
-	EventBus.ui_modal_changed.connect(func(open: bool) -> void: _layer.visible = not open)
+	EventBus.ui_modal_changed.connect(func(open: bool) -> void:
+		# A map keeps running behind its overlay. A half-open leaf must
+		# retry in full when the player is back, not finish while hidden.
+		if open and _renewal_title and title_node() and not Homeward.beat_done(Homeward.GREEN_SHOWN):
+			dismiss_title()
+		_layer.visible = not open)
+
+
+## Leaving immediately after a wake must clear the previous town's name
+## and let the flight warning through.
+func dismiss_title() -> void:
+	if _card:
+		_card.hide()  # its own layer sits above the gameplay HUD during launch
+	if not is_instance_valid(_title):
+		return
+	_title.hide()
+	_title.queue_free()
+	_title = null
+	if Subtitles.current:
+		Subtitles.current.hush(0.0)
+	if so and so.w and so.w.get("hud") is HUD:
+		(so.w.get("hud") as HUD).hold_corner(0.0)
+
+
+## The outbound card asks for a climb test. Once on the ground, give the
+## recovery objective, including after a skipped flight or a return on foot.
+static func arrival_reason(planet_id: String, site_id: int) -> String:
+	if planet_id == "verdance" and HubPlan.entry(planet_id, site_id).get("id", "") == "gantry_works":
+		return Objectives.goal_reason({"id": "hub_wake_3"})
+	return HubPlan.reason(planet_id, site_id)
 
 
 ## The hub's name on screen for a few seconds (an arrival): the name, the town type and its
 ## landmark, and why Lumi came (HubPlan.reason). Timings and the first-arrival sting are data
 ## (hub_defaults.hop: title_in_s, title_hold_s, title_out_s, arrive_sting).
 func show_title(i: int, first: bool = false) -> void:
-	var nm: String = HubPlan.hub_name(planet, i)
+	_present_title(i, first, false)
+
+
+## Share the arrival slot and its HUD handoff. The last block can be
+## finished on any street, including between yards, with no travel.
+func show_renewal(letter_notice: String = "") -> void:
+	_present_title(site, false, true, letter_notice)
+
+
+## Only a new world queues this. The same landing signal follows a skip,
+## and a Continue or return flight creates a new host without the receipt.
+func queue_planet_title(k: int, first_orbit: bool) -> bool:
+	if _layer == null or k <= 0 or k != Homeward.planet_index(planet) or HubPlan.entry(planet, 0).is_empty():
+		return false
+	_new_planet = k
+	_first_orbit = first_orbit and k == 1
+	return true
+
+
+func _arrival_line(vb: VBoxContainer, text: String, color: Color) -> void:
+	if text.is_empty():
+		return
+	var line := UITheme.label(text, 17, color)
+	line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	line.add_theme_constant_override("outline_size", 5)
+	line.add_theme_color_override("font_outline_color", Color(0.03, 0.06, 0.05, 0.85))
+	line.modulate.a = 0.92
+	vb.add_child(line)
+
+
+func _present_title(i: int, first: bool, renewed: bool, report: String = "") -> void:
+	var nm: String = Homeward.planet_name(0) if renewed else HubPlan.hub_name(planet, i)
 	if nm == "" or _layer == null:
 		return
 	if _title and is_instance_valid(_title):
@@ -843,61 +1006,106 @@ func show_title(i: int, first: bool = false) -> void:
 	vb.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	vb.grow_vertical = Control.GROW_DIRECTION_END
 	vb.add_theme_constant_override("separation", 4)
-	var big: Label = UITheme.label(nm.to_upper(), 40, CREAM)
+	var welcome := not renewed and i == 0 and _new_planet > 0
+	var returning := not renewed and i == 0 and not welcome and sites != null and sites.arriving_from_orbit
+	if renewed or (welcome and _first_orbit):
+		var mark := preload("res://ui/orbit_emblem.gd").new()
+		mark.restored = renewed
+		vb.add_child(mark)
+	var big: Label = UITheme.label(nm.to_upper(), 33, Color("#fff5dd"))
 	big.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	big.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	big.add_theme_constant_override("outline_size", 8)
 	big.add_theme_color_override("font_outline_color", Color(0.03, 0.06, 0.05, 0.85))
 	vb.add_child(big)
-	var sub_t: String = town_name(i)
-	if not HubPlan.is_home(planet, i):
-		sub_t = tr("%s  ·  the %s") % [sub_t, HubPlan.landmark_name(planet, i)]
-	var sub: Label = UITheme.label(sub_t, 17, TEAL)
+	var sub_t: String = tr("100% restored") if renewed else town_name(i)
+	# Bespoke landing sites such as Ochre's depot have no town type.
+	# Identify the world under its pad name and beside any landmark.
+	if welcome:
+		sub_t = "%s  ·  %s" % [Homeward.planet_name(_new_planet), WorldGen.describe(CradleMode.current_world())]
+	elif returning:
+		# Away crews have already worked. Read the same survey as the next task.
+		sub_t = tr("%s: %s%% clean") % [Homeward.planet_name(Homeward.planet_index(planet)), HUD.fmt_small_pct(sites.planet_fraction() * 100.0)]
+	elif not renewed and not report.is_empty():
+		sub_t = status_text(i)
+	elif sub_t.is_empty():
+		var planet_index := Homeward.planet_index(planet)
+		if planet_index >= 0:
+			sub_t = Homeward.planet_name(planet_index)
+	if not renewed and not HubPlan.is_home(planet, i):
+		var name_t := HubPlan.landmark_name(planet, i)
+		if not sub_t.contains(name_t):  # A wake task already names the landmark.
+			sub_t = tr("%s  ·  the %s") % [sub_t, name_t]
+	var sub: Label = UITheme.label(sub_t, 18, Color("#84efff"))
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	sub.add_theme_constant_override("outline_size", 5)
 	sub.add_theme_color_override("font_outline_color", Color(0.03, 0.06, 0.05, 0.85))
 	vb.add_child(sub)
-	title_reason = tr(HubPlan.reason(planet, i)) if HubPlan.reason(planet, i) != "" else ""
-	if HubPlan.woken(i) and not HubPlan.is_home(planet, i):  # [v14travel] back at a woken base: how it is doing, not the old errand (its piece is long given)
+	var reason := "" if renewed else arrival_reason(planet, i)
+	title_reason = tr(reason) if reason != "" else ""
+	if not report.is_empty():
+		title_reason = report
+	elif not renewed and HubPlan.woken(i) and not HubPlan.is_home(planet, i):  # [v14travel] back at a woken base: how it is doing, not the old errand (its piece is long given)
 		title_reason = status_text(i)
-	if title_reason != "":
-		var why: Label = UITheme.label(title_reason, 15, CREAM)
-		why.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		why.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		why.add_theme_constant_override("outline_size", 5)
-		why.add_theme_color_override("font_outline_color", Color(0.03, 0.06, 0.05, 0.85))
-		why.modulate.a = 0.92
-		vb.add_child(why)
+	_arrival_line(vb, title_reason, UITheme.GOLD if not report.is_empty() else UITheme.CREAM)
+	if welcome:
+		_arrival_line(vb, WorldBanner.kit_text(_new_planet, true), UITheme.CREAM)
+		_arrival_line(vb, WorldBanner.crew_text(), UITheme.GOLD)
 	# A soft dark plate behind the lines: over a bright wall or the day sky the small lines could
 	# not be read (rendered at Signal Heights by day, 8 Dec).
 	var plate := StyleBoxFlat.new()
-	plate.bg_color = Color(0.03, 0.06, 0.05, 0.46)
-	plate.set_corner_radius_all(12)
+	plate.bg_color = Color("#071521e6")
+	plate.border_width_top = 2
+	plate.border_color = Color("#88edc8") if renewed else Color("#ffbd59")
+	plate.set_corner_radius_all(4)
 	plate.shadow_color = Color(0.03, 0.06, 0.05, 0.3)
-	plate.shadow_size = 18
+	plate.shadow_size = 6
 	vb.draw.connect(func() -> void: vb.draw_style_box(plate, Rect2(Vector2(-20, -8), vb.size + Vector2(40, 18))))
 	vb.resized.connect(vb.queue_redraw)
 	_layer.get_child(0).add_child(vb)
 	_title = vb
+	_renewal_title = renewed
 	fit_title()
 	var hud: Variant = so.w.get("hud") if so and so.w else null
-	var up_s: float = float(HubPlan.hop_cfg("title_in_s", 0.5)) + float(HubPlan.hop_cfg("title_hold_s", 3.0)) + float(HubPlan.hop_cfg("title_out_s", 0.9)) * 0.5
-	if hud is HUD:  # the HUD steps aside while the name is up (only the cube counter stays), then comes back
-		(hud as HUD).hold_corner(up_s, true)
+	var fade_in := HubHop.cfg("title_in_s", 0.5)
+	var hold := HubHop.cfg("title_hold_s", 3.0)
+	var fade_out := HubHop.cfg("title_out_s", 0.9)
+	# A familiar pad only has two lines. Start handing back the goal,
+	# guidance and radio as Lumi's feet reach the deck.
+	if returning:
+		hold = minf(hold, maxf(0.0, HubHop.CANOPY_OPEN_S + HubHop.BOARD_S - fade_in))
+	var up_s := fade_in + hold + fade_out * 0.5
+	if hud is HUD:
+		(hud as HUD).hold_corner(up_s, true, renewed)
 	if Subtitles.current:  # and WREN's bar: the line waits and plays on after
 		Subtitles.current.hush(up_s)
 	var sting: String = str(HubPlan.hop_cfg("arrive_sting", "motif"))
-	if first and sting != "" and not HubPlan.is_home(planet, i):
+	if welcome:
+		# The six lights on the first orbit mark recall the towns that
+		# rebuilt the ship. Play their wake phrase once at the new pad.
+		# A disc held during flight resumes *after* this landing signal.
+		var deck := Tunes.director()
+		var deck_busy: bool = deck and (deck.radio != "" or deck.scratch_busy() or deck.current() != "")
+		if _first_orbit and not deck_busy and Audio.music_enabled and Settings.music_volume > 0.0 \
+				and not Audio.is_music_hushed() and not Audio.is_score_muted():
+			Audio.music_sting("wake")
+		else:
+			Audio.play("chime", 0.8, -6.0)
+		_new_planet = -1
+		_first_orbit = false
+	elif first and sting != "" and not HubPlan.is_home(planet, i):
 		Audio.music_sting(sting)
 	_title = vb
 	vb.modulate.a = 0.0
 	var tw := vb.create_tween()
-	tw.tween_property(vb, "modulate:a", 1.0, float(HubPlan.hop_cfg("title_in_s", 0.5)))
-	tw.tween_interval(float(HubPlan.hop_cfg("title_hold_s", 3.0)))
-	tw.tween_property(vb, "modulate:a", 0.0, float(HubPlan.hop_cfg("title_out_s", 0.9)))
+	tw.tween_property(vb, "modulate:a", 1.0, fade_in)
+	tw.tween_interval(hold)
+	tw.tween_property(vb, "modulate:a", 0.0, fade_out)
 	tw.tween_callback(vb.queue_free)
 	_card.visible = false
+	if renewed:
+		return
 	print("[hubs] arrived at site %d: %s (%s) | %s" % [i, nm, sub_t, title_reason])
 	if DevHooks.has("hop-shots"):  # dev: the arrival frame, and one 9 s later (the dev chain's wake)
 		for wait: float in [1.6, 9.0]:
@@ -918,6 +1126,7 @@ func show_title(i: int, first: bool = false) -> void:
 const TITLE_TOP: float = 0.1
 const TITLE_MAX_W: float = 640.0
 const TITLE_W_SHARE: float = 0.62
+const RENEWAL_W: float = 350.0
 
 
 ## [v7look] Sizes the arrival title's column to the screen (again whenever the screen changes size).
@@ -927,6 +1136,17 @@ func fit_title() -> void:
 	var root: Control = _title.get_parent() as Control
 	var vw: float = root.size.x if root and root.size.x > 1.0 else get_viewport().get_visible_rect().size.x
 	var w: float = minf(TITLE_MAX_W, vw * TITLE_W_SHARE)
+	if _renewal_title:
+		# Leave the lit apartments in view. A long translation can
+		# borrow the width of an ordinary arrival before wrapping.
+		var needed := RENEWAL_W
+		for child: Node in _title.get_children():
+			if child is Label:
+				var line := child as Label
+				var font := line.get_theme_font("font")
+				var px := line.get_theme_font_size("font_size")
+				needed = maxf(needed, ceilf(font.get_string_size(line.text, HORIZONTAL_ALIGNMENT_LEFT, -1.0, px).x) + 16.0)
+		w = minf(w, needed)
 	_title.custom_minimum_size.x = w
 	_title.offset_left = -w * 0.5
 	_title.offset_right = w * 0.5
@@ -967,7 +1187,7 @@ func _shoot_landmark(lmd: Dictionary) -> void:
 	var sky: Variant = so.w.get("sky_director")
 	if sky is SkyDirector:
 		(sky as SkyDirector).time_of_day = 0.8
-		(sky as SkyDirector).spin = SkyDirector.spin_for_local_time(0.8, patch.global_position)
+		(sky as SkyDirector).spin = (sky as SkyDirector).phase_for(0.8, patch.global_position)
 		(sky as SkyDirector).frozen = true
 		await DevHooks.wait_wall_for(12.0)
 		await RenderingServer.frame_post_draw

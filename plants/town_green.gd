@@ -29,6 +29,7 @@ extends Node3D
 ## trees and bushes are "TownTree..." (obstacles and perches, as other props).
 
 const TICK_S: float = 0.5
+const KerbFoliage := preload("res://plants/kerb_foliage.gd")
 const BUDGET_US: int = 900
 ## Per frame while the loader is up (a loaded game shows its green before the curtain lifts).
 const LOAD_BUDGET_US: int = 8000
@@ -41,7 +42,7 @@ const ZONE_M: Array[float] = [12.0, 30.0, 52.0]
 const LOD_M: float = 64.0  # trees past this use their low-detail twins
 
 ## Spot classes. Classes from S_PIT on follow the whole block (S_BUSH on are woody).
-enum { S_MOSS, S_GRASS, S_WEED, S_FERN, S_FLOWER, S_VERGE, S_PIT, S_BUSH, S_TREE }
+enum { S_MOSS, S_GRASS, S_WEED, S_FERN, S_FLOWER, S_VERGE, S_POT, S_PIT, S_BUSH, S_TREE }
 
 ## Street geometry (CityLayout): the kerb line and the inner edge of the sidewalk, from a block's centre.
 const KERB: float = CityLayout.PITCH * 0.5 - CityLayout.ROAD_W * 0.5           # 13.5
@@ -102,7 +103,7 @@ class Block:
 	var yaw := PackedFloat32Array()
 	var rnd := PackedFloat32Array()
 	var m := PackedFloat32Array()
-	var lim := PackedFloat32Array()  # trees and bushes: the crown's half-width that fits; else 0
+	var lim := PackedFloat32Array()  # crown half-width for trees and bushes, pot scale for container plants
 	var cls := PackedByteArray()
 	var vr := PackedByteArray()      # variant: species, flower kind and colour, bush kind
 	var cell := PackedInt32Array()
@@ -200,6 +201,16 @@ static func context_of(vs: VerdanceSite) -> Dictionary:
 			keep.append(Vector3(lp.x, lp.z, foot + 3.0))
 	var ctx: Dictionary = {"obstacles": obstacles, "rects": rects, "keep": keep, "town_r": vs.town_r,
 		"seed": vs.seed_value, "hub_block": Vector2i.ZERO, "density": density_for(Settings.quality)}
+	# Only the permanent shopfront pots. Yard and landmark layers can move or disappear.
+	var pots: Dictionary = {}
+	if vs.dressing:
+		for xf: Transform3D in vs.dressing.shop_pots:
+			var pot: Transform3D = vs.dressing.transform * xf
+			var key: Vector2i = vs.layout.block_key_at(pot.origin.x, pot.origin.z)
+			if not pots.has(key):
+				pots[key] = []
+			pots[key].append(pot)
+	ctx["pots"] = pots
 	ctx["hash"] = obstacle_hash(obstacles)
 	return ctx
 
@@ -244,6 +255,20 @@ static func local_stage(st_cell: float, m: float) -> float:
 	return st_cell + (0.5 - m) * 1.2 * minf(st_cell, 1.0)
 
 
+## A freshly cleared street gets a few short runs of grass at its kerb.
+## Use existing verge spots only. Later growth fills the whole strip, so
+## the first blades stay in place through the transition to a meadow.
+static func verge_stage(stage: float, mask: float) -> float:
+	var first := smoothstep(0.0, 0.8, stage) * (2.67 - 1.16 * mask)
+	return maxf(local_stage(stage, mask), first)
+
+
+## Ground cover on the roads around the open yard, up to the opposite kerb.
+## Sidewalk verges and planters on the facing blocks keep their own stages.
+static func yard_street(p: Vector3) -> bool:
+	return maxf(absf(p.x), absf(p.z)) <= CityLayout.PITCH - KERB and is_equal_approx(p.y, ROAD_Y)
+
+
 ## What a spot shows: [kit mesh name, scale (x along its line, y up, z across), petal tint], or []
 ## for nothing. k: the spot's own stage (local_stage), st: its block's stage (S_PIT and the woody
 ## classes follow it), rnd: the spot's random, v: its variant, zone: its block's distance band,
@@ -252,30 +277,29 @@ static func look(cls: int, k: float, st: float, rnd: float, v: int, zone: int, l
 	var th: float = fmod(rnd * 7.31, 1.0)  # its own threshold, so a line fills in one by one
 	var r2: float = fmod(rnd * 3.71, 1.0)
 	match cls:
-		S_MOSS:  # first: a dark olive skin in the joint, a hand wide, longer along it
+		S_MOSS:  # first: creeping olive leaves rooting in the mossy joint
 			if zone > 2:
 				return []
 			var s: float = smoothstep(0.3 + 0.25 * th, 0.9 + 0.25 * th, k)
 			if s < 0.04:
 				return []
-			# a seam, not a leaf: long along the joint (the spot's yaw), a few centimetres across
-			return ["moss", Vector3((0.28 + 0.3 * r2) * (0.1 + 0.9 * s), 0.3 + 0.7 * s, (0.05 + 0.05 * rnd) * (0.3 + 0.7 * s)), Color.WHITE]
+			return ["moss", Vector3((0.22 + 0.17 * r2) * (0.1 + 0.9 * s), 0.3 + 0.7 * s, (0.12 + 0.1 * rnd) * (0.3 + 0.7 * s)), Color.WHITE]
 		S_GRASS:  # young blades in the joints, longer as the block grows lush
 			if zone > 1:
 				return []
-			var s: float = smoothstep(0.9 + 0.8 * th, 1.7 + 0.8 * th, k)
+			var s: float = smoothstep(0.73 + 0.55 * th, 1.58 + 0.55 * th, k)
 			if s < 0.04:
 				return []
 			var w: float = (0.26 + 0.2 * rnd) * (0.15 + 0.85 * s)
-			var h: float = (0.01 + 0.17 * s) * (1.0 + 0.6 * smoothstep(2.5, 4.6, k)) * (0.8 + 0.4 * r2)
+			var h: float = (0.014 + 0.21 * s) * (1.0 + 0.5 * smoothstep(2.5, 4.6, k)) * (0.76 + 0.48 * r2)
 			return ["grass_a" if zone == 0 else "grass_lod", Vector3(w, h, w), Color.WHITE]
 		S_WEED:  # a dandelion rosette now and then
 			if zone > 1:
 				return []
-			var s: float = smoothstep(0.8 + 0.7 * th, 1.4 + 0.7 * th, k)
+			var s: float = smoothstep(0.68 + 0.56 * th, 1.3 + 0.56 * th, k)
 			if s < 0.04:
 				return []
-			var ws: float = (0.02 + 0.23 * s) * (0.85 + 0.3 * r2)
+			var ws: float = (0.02 + 0.29 * s) * (0.85 + 0.3 * r2)
 			return ["weed", Vector3(ws, ws, ws), YELLOW]
 		S_FERN:  # at the shady foot of a wall, once the block is lush
 			if zone > 1:
@@ -288,12 +312,28 @@ static func look(cls: int, k: float, st: float, rnd: float, v: int, zone: int, l
 		S_FLOWER:  # small and few: low flowers in the verges and at the wall feet
 			if zone > 1:
 				return []
-			var s: float = smoothstep(2.5 + 0.7 * th, 3.2 + 0.7 * th, k)
+			var s: float = smoothstep(2.21 + 0.66 * th, 3.06 + 0.66 * th, k)
 			if s < 0.04:
 				return []
-			var fs: float = (0.03 + 0.33 * s) * (0.85 + 0.3 * r2)
+			var fs: float = (0.03 + 0.36 * s) * (0.78 + 0.42 * r2)
+			var nm: String = STREET_FLOWERS[v % STREET_FLOWERS.size()]
+			# The open poppy head is very broad seen from the kerb. Keep a
+			# long stem and let light through between the individual flowers.
+			var spread: float = fs * (0.69 if nm == "flower_poppy" else 0.9)
 			@warning_ignore("integer_division")
-			return [STREET_FLOWERS[v % STREET_FLOWERS.size()], Vector3(fs, fs, fs), petal(v / STREET_FLOWERS.size())]
+			return [nm, Vector3(spread, fs, spread), petal(v / STREET_FLOWERS.size())]
+		S_POT:  # a rosette first, taller sprays after the patch is planted
+			if zone > 1:
+				return []
+			var start: float = (0.5 if v == 0 else 1.25) + 0.35 * th
+			var s: float = smoothstep(start, start + (0.72 if v == 0 else 1.0), k)
+			if s < 0.04:
+				return []
+			var scale: float = lim * s * (0.87 + 0.26 * r2)
+			if v == 0:
+				return ["fern", Vector3(0.31, 0.56, 0.31) * scale, Color.WHITE]
+			@warning_ignore("integer_division")
+			return [STREET_FLOWERS[(v - 1) % STREET_FLOWERS.size()], Vector3(0.33, 0.58, 0.33) * scale, petal((v - 1) / STREET_FLOWERS.size())]
 		S_VERGE, S_PIT:  # a short, close verge (S_PIT: round a tree's foot, with the tree)
 			if zone > 2:
 				return []
@@ -302,7 +342,7 @@ static func look(cls: int, k: float, st: float, rnd: float, v: int, zone: int, l
 			if s < 0.04:
 				return []
 			var w: float = (0.42 + 0.22 * rnd) * (0.15 + 0.85 * s)
-			var h: float = (0.01 + 0.16 * s) * (1.0 + 0.45 * smoothstep(3.2, 4.8, kk)) * (0.85 + 0.3 * r2)
+			var h: float = (0.01 + 0.21 * s) * (1.0 + 0.48 * smoothstep(3.2, 4.8, kk)) * (0.76 + 0.48 * r2)
 			return ["grass_a" if zone == 0 else "grass_lod", Vector3(w, h, w), Color.WHITE]
 		S_BUSH:  # against a wall or on an open lot's edge, once the block is lush
 			var s: float = smoothstep(3.1 + 0.5 * th, 3.9 + 0.5 * th, st)
@@ -349,7 +389,7 @@ static func crown_half(nm: String) -> float:
 # --- Where the spots are -------------------------------------------------------------------------
 
 ## The planning jobs of one block (each a short piece of work: run_job). The first maps the cells.
-static func plan_jobs(layout: CityLayout, key: Vector2i, _ctx2: Dictionary) -> Array:
+static func plan_jobs(layout: CityLayout, key: Vector2i, ctx: Dictionary) -> Array:
 	var jobs: Array = [["cells"], ["rects"]]
 	var b: Dictionary = layout.blocks.get(key, {})
 	for s: int in 4:
@@ -364,6 +404,8 @@ static func plan_jobs(layout: CityLayout, key: Vector2i, _ctx2: Dictionary) -> A
 		jobs.append(["walls", bi])
 	if not b.is_empty() and int(b["type"]) in [CityLayout.Block.LANDFILL, CityLayout.Block.PARKING, CityLayout.Block.VACANT]:
 		jobs.append(["lot"])
+	if ctx.get("pots", {}).has(key):
+		jobs.append(["pots"])
 	return jobs
 
 
@@ -461,6 +503,21 @@ static func run_job(job: Array, layout: CityLayout, key: Vector2i, ctx: Dictiona
 	var hub: bool = key == ctx.get("hub_block", Vector2i.ZERO)
 	var is_wet := func(q: Vector2) -> bool: return wet.is_valid() and bool(wet.call(q.x, q.y))
 	match str(job[0]):
+		"pots":
+			# Soil in StreetDressing._pot_mesh ends at 0.345 m. The flower roots share
+			# the same transform, including the pot's rotation and scale.
+			var stems: int = clampi(roundi(11.0 * CellVerdure.FLOWER_SHARE / (dens * dens)), 0, 4)
+			for xf: Transform3D in ctx["pots"][key]:
+				if is_wet.call(Vector2(xf.origin.x, xf.origin.z)):
+					continue
+				var scale: float = xf.basis.y.length()
+				var soil: Vector3 = xf * Vector3(0, 0.339, 0)
+				pl.add(soil.x, soil.y, soil.z, pl.rng.randf() * TAU, S_POT, 0, scale)
+				var v: int = _flower_v(c, pl.p.size(), pl.rng) + 1
+				for i: int in stems:
+					var a: float = TAU * float(i) / float(stems)
+					var p: Vector3 = xf * Vector3(cos(a) * 0.092, 0.339, sin(a) * 0.092)
+					pl.add(p.x, p.y, p.z, a + pl.rng.randf(), S_POT, v, scale)
 		"kerb":  # the gutter: the joint between the kerb and the road
 			var ax: Array[Vector2] = side_axes(int(job[1]))
 			var n: Vector2 = ax[0]
@@ -469,7 +526,7 @@ static func run_job(job: Array, layout: CityLayout, key: Vector2i, ctx: Dictiona
 			var u: float = -KERB + pl.rng.randf() * 0.4 if int(job[2]) == 0 else pl.cont  # in two halves
 			var stop_u: float = 0.0 if int(job[2]) == 0 else KERB
 			while u < stop_u:
-				var o: float = KERB + pl.rng.randf_range(0.04, 0.26)
+				var o: float = KERB + pl.rng.randf_range(0.025, 0.15)
 				var q: Vector2 = c + n * o + t * u
 				var cl: int = joint_class(pl.rng.randf())
 				if free_at(layout, ctx, rects, keep, q, 0.35, false) and not is_wet.call(q):
@@ -553,11 +610,18 @@ static func run_job(job: Array, layout: CityLayout, key: Vector2i, ctx: Dictiona
 				var u: float = pl.rng.randf_range(-KERB + 1.0, KERB - 1.0)
 				var dir_r: float = pl.rng.randf()
 				var d: Vector2 = n if dir_r < 0.5 else (t if dir_r < 0.8 else Vector2.from_angle(pl.rng.randf() * TAU))
+				var start: Vector2 = c + n * o + t * u
+				if not on_road and dir_r < 0.8:
+					# The slabs are in site metres. Anchor these roots in a
+					# mortar line before checking walls and furniture.
+					var normal := d.orthogonal()
+					var across := normal.dot(start)
+					start += normal * (snappedf(across, TownRoad.SLAB_M) - across)
 				var length: float = pl.rng.randf_range(0.6, 1.8)
 				var yaw: float = atan2(-d.y, d.x)
 				var a: float = -length * 0.5
 				while a < length * 0.5:
-					var q: Vector2 = c + n * o + t * u + d * a + d.orthogonal() * pl.rng.randf_range(-0.04, 0.04)
+					var q: Vector2 = start + d * a + d.orthogonal() * pl.rng.randf_range(-0.025, 0.025)
 					var lo: float = (q - c).abs().x if absf(n.x) > 0.5 else (q - c).abs().y
 					if not hub and lo > INNER + 0.05 and free_at(layout, ctx, rects, keep, q, 0.3, false) and not is_wet.call(q):
 						var ck: int = joint_class(pl.rng.randf())
@@ -696,7 +760,10 @@ func _kind(nm: String, count: int, mat: Material, woody: bool) -> void:
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.use_colors = true  # white, never changed: on the Compatibility renderer custom data alone reads as 1
 	mm.use_custom_data = true
-	mm.mesh = FloraKit.mesh(nm)
+	match nm:
+		"grass_a": mm.mesh = KerbFoliage.tuft()
+		"moss": mm.mesh = KerbFoliage.mat()
+		_: mm.mesh = FloraKit.mesh(nm)
 	mm.instance_count = count
 	mm.visible_instance_count = 0
 	var mi := MultiMeshInstance3D.new()
@@ -750,7 +817,6 @@ func _process(delta: float) -> void:
 		_tick = 0.0
 		_track()
 		_means()
-		_ivy_life()
 		if DevHooks.has("life-report") or DevHooks.has("town-green-report"):
 			_report_t -= TICK_S
 			if _report_t <= 0.0:
@@ -833,21 +899,6 @@ func _track() -> void:
 			if b.ready:
 				_todo[bi] = true
 	_order_plans()
-
-
-## The ivy cards over the kit facades (BuildingDetail.ivy_material) spread with the same block life
-## TownLife gives the city shader (its life texture, the nearest town's).
-func _ivy_life() -> void:
-	var bm: ShaderMaterial = BuildingDetail.material()
-	var im: ShaderMaterial = BuildingDetail.ivy_material()
-	var tex: Variant = bm.get_shader_parameter("life_tex")
-	if im.get_shader_parameter("life_tex") != tex:
-		im.set_shader_parameter("life_tex", tex)
-	var bon: Variant = bm.get_shader_parameter("life_on")
-	var on: float = float(bon) if tex != null and bon != null else 0.0
-	var cur: Variant = im.get_shader_parameter("life_on")
-	if cur == null or float(cur) != on:
-		im.set_shader_parameter("life_on", on)
 
 
 ## The distance band of a block for Lumi at `at` (site-local): 0..2 small plants, 3 woody, 4 far woody.
@@ -1020,14 +1071,19 @@ func _plan_step(bi: int, b: Block, deadline: int) -> bool:
 	b.sl.resize(n)
 	b.sz.resize(n)
 	var woody := PackedInt32Array()
+	var near_yard := b.key.length_squared() <= 1
 	for i: int in n:
 		var q: Vector3 = b.p[i]
 		var ci: int = _cell_in(b, q.x, q.z)
+		# A yard has only one thin line of growth. Follow the root's actual cell
+		# at the gutter, where two adjacent patches can share a 2 m sample.
+		if b.cls[i] == S_POT or (near_yard and yard_street(q)):
+			ci = grid.cell_at_from(_xf * Vector3(q.x, 0.0, q.z), ci)
 		b.cell[i] = ci
 		b.sk[i] = -1
 		b.sl[i] = -1
 		b.sz[i] = 0.0
-		if b.cls[i] >= S_PIT:
+		if b.cls[i] >= S_PIT or (ci >= 0 and (cells.flags[ci] & SphereCells.F_HUB) != 0):
 			woody.append(i)
 		elif ci >= 0:
 			var refs: PackedInt32Array = _cell_refs.get(ci, PackedInt32Array())
@@ -1083,24 +1139,55 @@ func _wet_at(b: Block, x: float, z: float) -> bool:
 	return ci >= 0 and cells.state[ci] == 5
 
 
+## Vertical adjustment from the surface of the joint. The moss card is
+## already raised 3 cm in the kit. Keep it 4 mm above the paving even as
+## it spreads. The first blades need a shallower seat than mature grass.
+static func root_offset(cl: int, height: float) -> float:
+	if cl == S_MOSS:
+		return 0.004 - 0.03 * height
+	if cl < S_BUSH and cl != S_POT:
+		return -minf(0.004, 0.025 * height)
+	return 0.0
+
+
 ## Shows (or hides) spot i of block b as it should look now.
 func _write_spot(_bi: int, b: Block, i: int) -> void:
 	var cl: int = b.cls[i]
 	var k: float = 0.0
+	var spread := 0.0
 	if cl < S_PIT:
 		if b.zone > 2:
 			k = -1.0
 		else:
 			var ci: int = b.cell[i]
-			if ci < 0 or cells.state[ci] == 5 or (cells.flags[ci] & SphereCells.F_HUB) != 0:
+			if ci < 0 or cells.state[ci] == PlanetData.State.WATER or (cells.state[ci] == PlanetData.State.JUNK and cells.junk[ci] >= 1.0):
+				k = -1.0
+			elif (cells.flags[ci] & SphereCells.F_HUB) != 0:
 				k = local_stage(b.st, b.m[i])  # hub ground (under a footprint, the yard): the block's own pace
-			elif cells.state[ci] < 1 or cells.state[ci] > 4:
-				k = -1.0  # still trash
 			else:
-				k = local_stage(CellVerdure.stage_of(_cell_green(ci)), b.m[i])
+				var stage := CellVerdure.stage_of(_cell_green(ci))
+				k = verge_stage(stage, b.m[i]) if cl == S_VERGE else local_stage(stage, b.m[i])
+				if cl == S_WEED or cl == S_GRASS or cl == S_MOSS:
+					# Pioneers emerge along the seams through leftover rubbish. The
+					# later verge, blooms and tree stages still require clean land.
+					var shoots: float = CellVerdure.sprout_share(cells.state[ci], cells.junk[ci], cells.flags[ci])
+					var mask: float = b.m[i]
+					# The working yard omits verge strips to keep its approaches
+					# clear. Let its existing gutter plants unfurl instead when
+					# the cleared cell starts greening, in uneven runs.
+					if stage > 0.0 and yard_street(b.p[i]):
+						spread = smoothstep(0.04 + 0.28 * mask, 0.65 + 0.48 * mask, stage) * (1.0 - 0.52 * mask)
+					k = maxf(k, shoots * (1.85 - 0.55 * mask) + 0.64 * spread)
 	var a: Array = [] if k < 0.0 else look(cl, k, b.st, b.rnd[i], b.vr[i], b.zone, b.lim[i])
 	var ki: int = -1 if a.is_empty() else int(_kind_of.get(a[0], -1))
 	var sc: Vector3 = a[1] if ki >= 0 else Vector3.ZERO
+	if spread > 0.0:
+		if cl == S_MOSS:
+			sc *= Vector3(1.0 + 0.9 * spread, 1.0, 1.0 + 0.8 * spread)
+		elif cl == S_GRASS:
+			sc *= Vector3(1.0 + 0.44 * spread, 1.0 + 0.49 * spread, 1.0 + 0.44 * spread)
+		else:
+			sc *= 1.0 + 0.32 * spread
 	var size: float = sc.x + sc.y + sc.z
 	if ki != b.sk[i]:
 		if b.sk[i] >= 0:
@@ -1117,11 +1204,13 @@ func _write_spot(_bi: int, b: Block, i: int) -> void:
 		return
 	b.sz[i] = size
 	var mm: MultiMesh = _kinds[ki]["mm"]
-	var xf := Transform3D(Basis(Vector3.UP, b.yaw[i]) * Basis.from_scale(sc), b.p[i])
-	if cl == S_MOSS:
-		xf.origin.y += 0.012  # the moss card lies just over the paving
-	elif cl < S_BUSH:
-		xf.origin.y -= 0.02   # a tuft's foot sits in the joint
+	var yaw: float = b.yaw[i]
+	if cl == S_GRASS or cl == S_VERGE or cl == S_PIT or cl == S_WEED or cl == S_FLOWER:
+		yaw += b.rnd[i] * TAU
+	elif cl == S_MOSS:
+		yaw += 0.52 * (b.rnd[i] - 0.5)
+	var xf := Transform3D(Basis(Vector3.UP, yaw) * Basis.from_scale(sc), b.p[i])
+	xf.origin.y += root_offset(cl, sc.y)
 	mm.set_instance_transform(b.sl[i], xf)
 	var tint: Color = a[2]
 	mm.set_instance_custom_data(b.sl[i], Color(tint.r, tint.g, tint.b, b.rnd[i]))

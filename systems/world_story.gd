@@ -30,6 +30,10 @@ static func attach(slice: Node) -> WorldStory:
 	var w: Dictionary = CradleMode.current_world()
 	s.type_id = str(w.get("type", ""))
 	s.keys = [str(w.get("look", "")), str(WorldLook.current().get("type", "")), s.type_id]  # planet id, its look, the world type
+	# Campaign landings already have a named introduction in HomewardDirector.
+	var planet := Homeward.current_planet()
+	if planet > 0 and not StoryArc.arrive_lines(planet).is_empty() and not "arrival" in seen():
+		seen().append("arrival")
 	s._gap = FIRST_DELAY_S
 	slice.add_child(s)
 	return s

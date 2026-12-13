@@ -35,6 +35,7 @@ var start_site: Node3D
 var site_manager: SiteManager  # [orbD] every hub's site prefab (planet/sites/)
 var planet_id: String = "verdance"  # [orbD] which planet's site prefabs
 var stats: Dictionary = {}
+var _shore_cell: int = -1
 ## Bodies the streamer keeps 3D around (key -> Node3D); "view" is the camera.
 var trackers: Dictionary = {}
 var view_camera: Callable  # -> Vector3: where the camera is (for the "view" centre)
@@ -49,6 +50,9 @@ func build(p_seed: int, p_spec: Dictionary = GlobeSpec.DEFAULT, n_hubs: int = -1
 	seed_value = p_seed
 	spec = p_spec
 	var f: int = int(spec.get("frequency", GlobeSpec.VERDANCE_FREQ))
+	var site_count: int = n_hubs if n_hubs > 0 else int(spec.get("hub_count", 10))
+	var second: int = _shore_site(site_count)
+	_shore_cell = -1
 	var t0: int = Time.get_ticks_msec()
 	# [v5load] The grid cache read (0.6 s), the survey and the terrain's elevation are pure data: behind
 	# the loading screen they all run on a worker thread while the bar keeps moving.
@@ -67,24 +71,8 @@ func build(p_seed: int, p_spec: Dictionary = GlobeSpec.DEFAULT, n_hubs: int = -1
 		if shore_v >= 1 and JourneyGround.applies(str(spec.get("id", "verdance"))) and not planet.hubs.is_empty():  # [journey] no lake in the start town (new games)
 			stats["home_dried"] = JourneyGround.dry_home(planet, planet.hubs[0], sea, shore_v)
 		BellfordRiver.live = {}
-		BellfordRiver.carved = {}
-		if bellford_v >= 1 and BellfordRiver.applies(str(spec.get("id", "verdance"))) and not planet.hubs.is_empty():  # [bellford] the Wend through the start city (new games)
-			var walk_to_shore: bool = shore_v >= 1 and JourneyGround.applies(str(spec.get("id", "verdance")))
-			var snap: Array = [planet.state.duplicate(), planet.elevation.duplicate(), planet.junk.duplicate(), planet.biome.duplicate()] if walk_to_shore else []
-			bellford = BellfordRiver.carve(planet, planet.hubs[0], sea, Array(planet.hubs.slice(1)))
-			# [merge] The walk to the second base (Garden Row, on the lake shore) must not cross the
-			# river: if no shore spot has a dry way from home with the river on this side, it runs on
-			# the other side of town instead.
-			if walk_to_shore:
-				var home_only: Array[int] = [planet.hubs[0]]
-				if JourneyGround.second_pick(planet, home_only, -1) < 0:
-					planet.state = snap[0]
-					planet.elevation = snap[1]
-					planet.junk = snap[2]
-					planet.biome = snap[3]
-					planet.recount()
-					bellford = BellfordRiver.carve(planet, planet.hubs[0], sea, Array(planet.hubs.slice(1)), -float(bellford.get("side", 1.0)))
-					stats["river_side_flipped"] = true
+		if bellford_v >= 1 and BellfordRiver.applies(str(spec.get("id", "verdance"))) and not planet.hubs.is_empty():
+			_prepare_wend(sea, site_count, second, planet_state)
 			stats["river_cells"] = int(bellford.get("cells", 0))
 			BellfordRiver.live = bellford
 		if not planet_state.is_empty():
@@ -105,7 +93,7 @@ func build(p_seed: int, p_spec: Dictionary = GlobeSpec.DEFAULT, n_hubs: int = -1
 	cells.biome = planet.biome.duplicate()
 	stats["grid_ms"] = Time.get_ticks_msec() - t1
 	var tq: int = Time.get_ticks_msec()  # [orbE] load-time breakdown (docs/PERFORMANCE.md)
-	_place_hubs(n_hubs if n_hubs > 0 else int(spec.get("hub_count", 10)), cells_state.is_empty(), site_cells)
+	_place_hubs(site_count, cells_state.is_empty(), site_cells)
 	if not cells_state.is_empty() and not cells.apply_dict(cells_state):
 		push_warning("[orbit] saved cells didn't match this planet; starting its state fresh.")
 		_clear_sites()
@@ -162,6 +150,7 @@ func build(p_seed: int, p_spec: Dictionary = GlobeSpec.DEFAULT, n_hubs: int = -1
 	OrbitQuality.apply_streamer(streamer, Settings.quality, grid.radius_m)  # [orbE] per-preset budgets
 	tq = Time.get_ticks_msec()
 	streamer.setup(grid, terrain, cells, null, true)
+	terrain.bind_service_road(streamer.material)
 	await streamer.build_shell_async()  # [v5load] data on a worker thread behind the loader
 	stats["streamer_setup_ms"] = Time.get_ticks_msec() - tq
 	BuildBudget.lap("globe shell")
@@ -196,9 +185,59 @@ func _planet_junk(pid: String) -> void:
 
 # --- Hubs and sites -----------------------------------------------------------------------
 
-## Farthest-point subset of the survey's hub candidates, starting at the Junkyard Hub, each
-## reserved as a level pad. fresh: clear the yard (the only clean ground at the start).
-func _place_hubs(n: int, fresh: bool, saved := PackedInt32Array()) -> void:
+## Do not pick a new pad on Continue. Both cuts of the river shipped in shore v2.
+## Match the saved water mask to rebuild the right bank, heights and bridge as well.
+func _prepare_wend(sea: float, count: int, second: int, saved: Dictionary) -> void:
+	var home: int = planet.hubs[0]
+	var others: Array = Array(planet.hubs.slice(1))
+	var mask := PackedByteArray()
+	if not saved.is_empty() and shore_v >= 2 and int(saved.get("seed", -1)) == planet.seed_value:
+		mask = Marshalls.base64_to_raw(str(saved.get("state", "")))
+	var restoring: bool = mask.size() == planet.cell_count()
+	var survey: bool = not restoring and shore_v >= 4 and second > 0 and second < planet.hubs.size()
+	var cands: Array = JourneyGround.shore_candidates(planet, _hub_picks(count), second) if survey else []
+	# Snapshot the survey only if the alternate river could be needed.
+	var before: Array = [planet.state.duplicate(), planet.elevation.duplicate(), planet.junk.duplicate(), planet.biome.duplicate()] if restoring or not cands.is_empty() else []
+	bellford = BellfordRiver.carve(planet, home, sea, others)
+	if restoring:
+		if _matches_water(mask, bellford):
+			return
+	elif not cands.is_empty():
+		_shore_cell = JourneyGround.choose_shore(planet, home, cands, bellford["carved"])
+		if _shore_cell >= 0:
+			return
+	else:
+		return
+	var first: Dictionary = bellford
+	var original: Array = [planet.state, planet.elevation, planet.junk, planet.biome]
+	_restore_banks(before)
+	bellford = BellfordRiver.carve(planet, home, sea, others, -float(first["side"]))
+	if not restoring:
+		_shore_cell = JourneyGround.choose_shore(planet, home, cands, bellford["carved"])
+	var use_other: bool = _matches_water(mask, bellford) if restoring else _shore_cell >= 0
+	if use_other:
+		stats["river_side_flipped"] = true
+	else:
+		_restore_banks(original)
+		bellford = first
+
+
+func _matches_water(mask: PackedByteArray, river: Dictionary) -> bool:
+	for c: int in river["carved"]:
+		if mask[c] != WATER:
+			return false
+	return true
+
+
+func _restore_banks(banks: Array) -> void:
+	planet.state = banks[0]
+	planet.elevation = banks[1]
+	planet.junk = banks[2]
+	planet.biome = banks[3]
+	planet.recount()
+
+
+func _hub_picks(n: int, saved := PackedInt32Array()) -> Array[int]:
 	var picks: Array[int] = [planet.hubs[0]]
 	if not saved.is_empty() and saved[0] >= 0 and saved[saved.size() - 1] < grid.cell_count():
 		picks.assign(Array(saved))  # [orbB] the save's pads, whatever the hub picking does now
@@ -213,8 +252,20 @@ func _place_hubs(n: int, fresh: bool, saved := PackedInt32Array()) -> void:
 				best_d = d
 				best = h
 		picks.append(best)
+	return picks
+
+
+## Farthest-point subset of the survey's hub candidates, starting at the Junkyard Hub, each
+## reserved as a level pad. fresh: clear the yard (the only clean ground at the start).
+func _place_hubs(n: int, fresh: bool, saved := PackedInt32Array()) -> void:
+	var picks: Array[int] = _hub_picks(n, saved)
 	if saved.is_empty() and shore_v >= 1 and JourneyGround.applies(str(spec.get("id", "verdance"))):
 		_second_on_shore(picks)
+	if shore_v >= 4:
+		var dest: int = _shore_site(picks.size())
+		if dest > 0 and JourneyGround.dry_line(planet, picks[0], picks[dest]):
+			var road: Dictionary = JourneyGround.cfg()["second"]
+			terrain.service_road(grid.centers[picks[0]], grid.centers[picks[dest]], float(road["road_clear_m"]), float(road["road_inset_m"]))
 	_hubs_name_picks(picks)
 	var blocked := func(c: int) -> bool: return cells.state[c] == WATER
 	for i: int in picks.size():
@@ -231,20 +282,26 @@ func _place_hubs(n: int, fresh: bool, saved := PackedInt32Array()) -> void:
 			_clear_site(s, picks[i], i)
 
 
-## [journey] The second base (the plan's order-2 hub) moves to a big water body's shore at
-## walking distance from home (JourneyGround.second_pick); the other picks stay.
-func _second_on_shore(picks: Array[int]) -> void:
-	var order: int = int((JourneyGround.cfg().get("second", {}) as Dictionary).get("order", 2))
+func _shore_site(count: int) -> int:
 	var pid: String = str(spec.get("id", "verdance"))
+	if shore_v < 1 or not JourneyGround.applies(pid):
+		return -1
+	var order: int = int(JourneyGround.cfg().get("second", {}).get("order", 2))
 	for e: Dictionary in HubPlan.entries(pid):
 		var i: int = int(e.get("site", -1))
-		if int(e.get("order", 0)) != order or i <= 0 or i >= picks.size():
-			continue
-		var c: int = JourneyGround.second_pick(planet, picks, i)
-		if c >= 0:
-			stats["second_moved_m"] = int(grid.centers[c].angle_to(grid.centers[picks[i]]) * grid.radius_m)
-			picks[i] = c
+		if int(e.get("order", 0)) == order and i > 0 and i < count:
+			return i
+	return -1
+
+
+func _second_on_shore(picks: Array[int]) -> void:
+	var i: int = _shore_site(picks.size())
+	if i < 0:
 		return
+	var c: int = _shore_cell if _shore_cell >= 0 else JourneyGround.second_pick(planet, picks, i)
+	if c >= 0:
+		stats["second_moved_m"] = int(grid.centers[c].angle_to(grid.centers[picks[i]]) * grid.radius_m)
+		picks[i] = c
 
 
 ## [journey] Every pad stands on a cell of the survey's hub list (the rocket's list and the map
@@ -376,6 +433,7 @@ func build_start_site() -> Node3D:
 	add_child(site_manager)
 	planet_id = str(spec.get("id", planet_id))  # [orbD] --orbit-planet: that planet's site prefabs
 	site_manager.setup(self, planet_id, sites, seed_value)
+	site_manager.site_built.connect(junk_view.town_built)
 	# [orbE] Behind the loading screen the yard builds across frames like the flat district (it
 	# was one 5-7 s frame); without a budget it builds at once, as before.
 	var p: SitePrefab = site_manager.build_hub(0, not BuildBudget.active())
@@ -419,15 +477,22 @@ func _on_near_changed(added: PackedInt32Array, _removed: PackedInt32Array) -> vo
 	# follow over the next frames under a time budget (they are 35-70 m out, past the scoop's reach).
 	var t0: int = Time.get_ticks_usec()
 	var soon: Array[Vector3] = []
+	var landing := streamer.landing_cells() if streamer else PackedInt32Array()
 	if _live:
 		for k: String in trackers:
 			var b: Node3D = trackers[k]
 			if is_instance_valid(b) and b.is_inside_tree():
+				# During a flight the hidden pilot follows the hull. A great-circle
+				# distance ignores height and would force a whole ring of detailed
+				# junk into one frame beneath it. Stream the scenery in slices and
+				# give the actual walk-out area the usual immediate priority.
+				if k == "lumi" and b.process_mode == Node.PROCESS_MODE_DISABLED:
+					continue
 				soon.append(b.global_position)
 	for c: int in added:
 		if field.materialized[c] == 1:
 			continue
-		var now: bool = not _live and not defer_fill
+		var now: bool = (not _live and not defer_fill) or c in landing
 		for p: Vector3 in soon:
 			if grid.great_circle_m(p, grid.centers[c]) < FILL_NOW_M:
 				now = true

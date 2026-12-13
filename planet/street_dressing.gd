@@ -20,6 +20,7 @@ const VIS_MARGIN_NEAR: float = 8.0
 const NEAR_R: float = 52.0           # facades farther than this from the hub get nothing
 const FLOOR_H: float = 3.0
 const BAY: float = 3.0
+enum Canopy { SCALLOP, HOOD, MARQUEE }
 
 # [a2] Faded cloth and enamel, on the art direction's palette (docs/ART_DIRECTION.md 2 and 9.1): were
 # six saturated colours, the loudest things in every town view.
@@ -93,6 +94,8 @@ var _crates: Array = []
 var _barrels: Array = []
 var _drums: Array = []
 var _pots: Array = []
+## Permanent pots outside shops. TownGreen uses their scaled soil positions when a street recovers.
+var shop_pots: Array[Transform3D] = []
 var _twigs: Array = []
 var _puddles: Array = []    # Transform3D
 var _weeds: Dictionary = {} # model id -> Array[Transform3D]
@@ -138,6 +141,7 @@ var _lm_col := Color(0.35, 0.55, 0.62)
 var _drift: float = 0.0
 var _drift_col := Color(0.86, 0.74, 0.55)
 var _sign_x: float = -3.8
+var _garden_rail := Vector3.ZERO
 var _lm_kind: String = ""
 var lm_kind_override: String = ""  # [v6hubs] set before build(): the landmark kind for this hub
 
@@ -163,6 +167,7 @@ func build(p_layout: CityLayout, p_field: HexField, p_hub: int = 0, p_district: 
 	_cur = self
 	_style.seed = layout.seed_value * 31 + 4242
 	_pick_style()
+	_garden_rail = Vector3.ZERO
 	await BuildBudget.check("dress:layer")  # [v5load]
 	await _begin("Base")
 	if not layout.wild and not skip_facades:  # [biomes]
@@ -209,6 +214,8 @@ func build(p_layout: CityLayout, p_field: HexField, p_hub: int = 0, p_district: 
 	await _begin("Yard")
 	await BuildBudget.check("dress:poles")
 	_build_poles()
+	if _garden_rail != Vector3.ZERO:
+		_garden_solar()
 	await BuildBudget.check("dress:crates")
 	_build_crates()
 	await BuildBudget.check("dress:camp")
@@ -574,6 +581,34 @@ func _facing_hub(c: Vector2, face: Vector2) -> float:
 	return face.dot(-c.normalized())
 
 
+## At an inside corner a second building can hide part of the last bay.
+## Stop the cloth and lettering short of the returning wall and its awning.
+## Leave the shop's footprint and its ground props alone.
+func _shop_span(s: Dictionary) -> Vector2:
+	var c: Vector2 = s["c"]
+	var face: Vector2 = s["face"]
+	var along: Vector2 = s["along"]
+	var half_w: float = s["width"] * 0.5
+	var limits := Vector2(-half_w, half_w)
+	for wall: Dictionary in _facades:
+		var normal: Vector2 = wall["face"]
+		if normal.dot(face) != 0.0:
+			continue
+		var a: Vector2 = wall["a"] - c
+		var b: Vector2 = wall["b"] - c
+		var side := a.dot(along)
+		if absf(side) > half_w + 0.01 or minf(a.dot(face), b.dot(face)) > 1.8 or maxf(a.dot(face), b.dot(face)) <= 0.0:
+			continue
+		# If the two facades meet exactly at an end, trim just one.
+		if absf(side) >= half_w - 0.01 and face.x == 0.0:
+			continue
+		if normal.dot(along) > 0.0:
+			limits.x = maxf(limits.x, side + 1.72)
+		else:
+			limits.y = minf(limits.y, side - 1.72)
+	return limits
+
+
 func _build_shopfronts() -> void:
 	# Neon goes on the shops that face the hub and are closest to it.
 	var order: Array = range(_shops.size())
@@ -591,6 +626,7 @@ func _build_shopfronts() -> void:
 		var t: Variant = names[k]
 		names[k] = names[j]
 		names[j] = t
+	var canopy_ends := {}
 	for idx: int in order:
 		var s: Dictionary = _shops[idx]
 		var c: Vector2 = s["c"]
@@ -604,8 +640,18 @@ func _build_shopfronts() -> void:
 		var roll: float = _rng.randf()
 		var col: Color = _awning_cols[_rng.randi() % _awning_cols.size()]
 		var has_awning: bool = roll < (0.8 if toward else 0.5)
+		var span := _shop_span(s)
+		var exposed := span.y - span.x
+		var front := base + al3 * (span.x + span.y) * 0.5
 		if has_awning:
-			_awning(base + out3 * 0.32, al3, out3, width - 0.4, col)
+			var first := Vector2i(((c - along * width * 0.5) * 10.0).round())
+			var last := Vector2i(((c + along * width * 0.5) * 10.0).round())
+			var style := hash([layout.seed_value, idx]) % 3
+			while style == canopy_ends.get(first, -1) or style == canopy_ends.get(last, -1):
+				style = (style + 1) % 3
+			canopy_ends[first] = style
+			canopy_ends[last] = style
+			_awning(front, al3, out3, width - 0.4, col, style, exposed - 0.4)
 		var want_neon: bool = toward and neon_left > 0 and s["floors"] >= 2 and width >= 5.0
 		if want_neon:
 			var spec: Array = NEON[NEON.size() - neon_left]
@@ -624,13 +670,13 @@ func _build_shopfronts() -> void:
 		elif label_left > 0 and _rng.randf() < 0.75:
 			label_left -= 1
 			var nm: String = names[label_left % names.size()]
-			_painted_sign(nm, base + out3 * 0.36 + Vector3.UP * (3.35 if has_awning else 2.6), al3, out3, minf(width - 0.6, 0.32 * nm.length() + 0.6))
+			_painted_sign(nm, front + out3 * 0.36 + Vector3.UP * (3.35 if has_awning else 2.6), al3, out3, minf(exposed - 0.6, 0.32 * nm.length() + 0.6))
 		# Painted pots by the door, the odd crate or barrel against the wall.
 		var n_pots: int = _rng.randi_range(0, 3) if toward else _rng.randi_range(0, 1)
 		for k: int in n_pots:
 			var off: float = _rng.randf_range(-width * 0.45, width * 0.45)
 			var pp: Vector3 = base + al3 * off + out3 * _rng.randf_range(0.32, 0.45)
-			_pot(pp)
+			_pot(pp, true)
 		if _rng.randf() < 0.35:
 			var off2: float = (_rng.randf_range(0.35, 0.48) * (1.0 if _rng.randf() < 0.5 else -1.0)) * width
 			var cp: Vector3 = base + al3 * off2 + out3 * 0.42
@@ -671,51 +717,103 @@ func _bracket(p: Vector3, face: Vector2) -> void:
 	_deco.rod(p - o * 0.9, p, 0.018, Color(0.15, 0.14, 0.13, STEEL))
 
 
-## Striped canvas awning: slopes out and down from the wall, sags a little between the arms,
-## with a scalloped valance; bleached on top, grimy along the hem.
-func _awning(top_mid: Vector3, al: Vector3, out: Vector3, width: float, col: Color) -> void:
-	var y_top: float = 2.95
-	var depth: float = _rng.randf_range(1.15, 1.45)
-	var drop: float = _rng.randf_range(0.5, 0.7)
-	var stripes: int = maxi(4, int(width / 0.32))
-	var rows: int = 4
-	var left: Vector3 = Vector3(top_mid.x, y_top, top_mid.z) - al * width * 0.5
-	var dirt: float = _rng.randf_range(0.75, 1.0)
-	var torn: int = _rng.randi_range(-1, stripes - 1) if _rng.randf() < 0.4 else -99
+## A run of neighbouring merchants with different fittings on the same wall.
+## Every anchor returns into the masonry. The previous 32 cm gap from the
+## wall to the cloth is part of the projection, keeping the same outer rail.
+func _awning(base: Vector3, al: Vector3, out: Vector3, width: float, col: Color, style: int, exposed: float = INF) -> void:
+	var depth := _rng.randf_range(1.15, 1.45) + 0.32
+	var drop := _rng.randf_range(0.5, 0.7)
+	var stripes := maxi(4, int(width / 0.32))
+	var dirt := _rng.randf_range(0.75, 1.0)
+	var torn := _rng.randi_range(-1, stripes - 1) if _rng.randf() < 0.4 else -99
+	# Keep each original stripe's random draw even for the metal hoods.
+	# The pots, collision shapes and power groups that follow stay put.
+	var shades := PackedFloat32Array()
+	for i: int in stripes:
+		shades.append(0.0 if i == torn or i == torn + 1 else _rng.randf_range(0.88, 1.0) * dirt)
+	if exposed < 1.2:
+		return
+	width = minf(width, exposed)
+	stripes = maxi(4, int(width / 0.32))
+	var left := Vector3(base.x, 2.95, base.z) - al * width * 0.5
+	if style == Canopy.MARQUEE:
+		_marquee(left, al, out, width, depth * 0.85, col)
+		return
+	var hood := style == Canopy.HOOD
+	var rows := 3
 	var pts: Callable = func(i: int, j: int) -> Vector3:
-		var td: float = float(j) / rows
-		var ta: float = float(i) / stripes
-		var sag: float = 0.07 * sin(ta * PI * 2.0) * sin(td * PI) if stripes > 6 else 0.04 * sin(td * PI)
+		var td := float(j) / rows
+		var ta := float(i) / stripes
+		if hood:
+			var arc := td * PI * 0.5
+			return left + al * ta * width + out * (sin(arc) * depth) - Vector3.UP * (1.0 - cos(arc)) * drop
+		var sag := 0.07 * sin(ta * PI * 2.0) * sin(td * PI) if stripes > 6 else 0.04 * sin(td * PI)
 		return left + al * ta * width + out * td * depth - Vector3.UP * (drop * td + absf(sag))
 	for i: int in stripes:
-		if i == torn or i == torn + 1:
-			continue  # a rip: a couple of stripes gone
-		# [a2] sun-bleached canvas: the candy stripes were the loudest thing left in town (art direction, review 3)
-		var base_c: Color = col.lerp(Color(0.6, 0.56, 0.5), 0.45) if i % 2 == 0 else Color(0.7, 0.66, 0.58)
-		var shade: float = _rng.randf_range(0.88, 1.0) * dirt
+		var shade := shades[i]
+		if shade == 0.0:
+			continue
+		var paint := col.lerp(Color(0.6, 0.56, 0.5), 0.38) if i % 2 == 0 else Color(0.7, 0.66, 0.58)
+		if hood:
+			paint = CREAM.darkened(0.16) if i == 1 or i == stripes - 2 else col.lightened(0.14)
 		for j: int in rows:
-			var bleach: float = 0.25 * (1.0 - float(j) / rows)
-			var cc: Color = base_c.lerp(Color(0.95, 0.93, 0.88), bleach) * shade
-			cc.a = 1.0
-			_deco.quad(pts.call(i, j), pts.call(i + 1, j), pts.call(i + 1, j + 1), pts.call(i, j + 1), cc)
-		# Valance: drops from the front edge with a scalloped hem.
-		var a: Vector3 = pts.call(i, rows)
-		var b: Vector3 = pts.call(i + 1, rows)
-		var vh: float = 0.26
-		var vc: Color = base_c * shade * 0.92
-		vc.a = 1.0
-		var hem: Color = vc.darkened(0.25)
-		_deco.quad(a, b, b - Vector3.UP * vh, a - Vector3.UP * vh, vc)
-		var m: Vector3 = (a + b) * 0.5 - Vector3.UP * (vh + 0.09)
-		_deco.tri(a - Vector3.UP * vh, b - Vector3.UP * vh, m, out, hem)
-	# Frame: side arms and a front bar.
-	var frame := Color(0.12, 0.12, 0.13, STEEL)
-	for e: float in [0.0, 1.0]:
-		var w0: Vector3 = left + al * e * width
-		var f0: Vector3 = pts.call(int(e * stripes), rows)
-		_deco.rod(w0 - Vector3.UP * 0.75, f0 - Vector3.UP * 0.02, 0.018, frame)
-		_deco.rod(w0, f0, 0.015, frame)
+			var bleach := 0.24 * (1.0 - float(j) / rows)
+			var cc := paint.lerp(CREAM, bleach) * shade
+			cc.a = FABRIC
+			var a: Vector3 = pts.call(i, j)
+			var d: Vector3 = pts.call(i, j + 1)
+			_deco.quad(a, pts.call(i + 1, j), pts.call(i + 1, j + 1), d, cc, Vector2.ZERO, al.cross(d - a).normalized())
+		var p: Vector3 = pts.call(i, rows)
+		var q: Vector3 = pts.call(i + 1, rows)
+		var down := Vector3.DOWN * (0.18 if hood else 0.26)
+		var hem := paint * (shade * 0.92)
+		hem.a = FABRIC
+		_deco.quad(p, q, q + down, p + down, hem, Vector2.ZERO, out)
+		if hood:
+			var edge := down + Vector3.DOWN * 0.043
+			_deco.quad(p + down, q + down, q + edge, p + edge, Color(0.77, 0.62, 0.39, FABRIC), Vector2.ZERO, out)
+		else:
+			_deco.tri(p + down, q + down, (p + q) * 0.5 + down + Vector3.DOWN * 0.09, out, hem.darkened(0.25))
+	var frame := Color(0.21, 0.22, 0.22, STEEL)
+	for end: int in [0, stripes]:
+		var top: Vector3 = pts.call(end, 0)
+		var nose: Vector3 = pts.call(end, rows)
+		if hood:
+			# Canvas cheeks stretched between the curved hood and its arms.
+			var pivot := top - Vector3.UP * drop
+			for j: int in rows:
+				_deco.tri(pivot, pts.call(end, j), pts.call(end, j + 1), -al if end == 0 else al, Color(col, FABRIC))
+		else:
+			_deco.rod(top - out * 0.025, nose, 0.015, frame)
+		_deco.rod(top - out * 0.025 - Vector3.UP * 0.75, nose - Vector3.UP * 0.02, 0.022, frame)
 	_deco.rod(pts.call(0, rows) - Vector3.UP * 0.02, pts.call(stripes, rows) - Vector3.UP * 0.02, 0.02, frame)
+
+
+## A shallow folded-metal shop canopy with brass trim, a raised seam over
+## each bay and two wall plates taking the weight through diagonal stays.
+func _marquee(left: Vector3, al: Vector3, out: Vector3, width: float, depth: float, col: Color) -> void:
+	var pitch := out * depth + Vector3.DOWN * 0.19
+	var a := left + pitch
+	var b := a + al * width
+	var wall := Basis(-al, Vector3.UP, out)
+	var roof := Basis(-al, al.cross(pitch).normalized(), pitch.normalized())
+	var frame := Color(0.29, 0.3, 0.28, STEEL)
+	var brass := Color(0.73, 0.56, 0.31, STEEL)
+	var enamel := Color(col.lerp(Color(0.23, 0.46, 0.43), 0.58), STEEL)
+	_deco.box(Transform3D(roof, (left + b) * 0.5), Vector3(width, 0.074, pitch.length() + 0.06), enamel)
+	_deco.box(Transform3D(wall, (a + b) * 0.5 + Vector3.DOWN * 0.113), Vector3(width + 0.06, 0.315, 0.107), enamel)
+	for h: float in [0.012, -0.234]:
+		var trim := out * 0.062 + Vector3.UP * h
+		_deco.rod(a + trim, b + trim, 0.024, brass)
+	var bays := maxi(1, roundi(width / BAY))
+	for i: int in range(bays + 1):
+		var joint := left + al * (width * i / bays)
+		var roll := joint + Vector3.UP * 0.042
+		_deco.rod(roll, roll + pitch, 0.022, frame)
+		if i == 0 or i == bays:
+			var foot := joint + Vector3.DOWN * 0.78
+			_deco.box(Transform3D(wall, foot), Vector3(0.11, 0.23, 0.097), frame)
+			_deco.rod(foot, joint + pitch + Vector3.DOWN * 0.2, 0.032, frame)
 
 
 ## Faded hand-painted sign board flat on the wall above a shop.
@@ -725,18 +823,26 @@ func _painted_sign(text: String, center: Vector3, _al: Vector3, out: Vector3, wi
 	var h: float = 0.62
 	var xf := Transform3D(Basis(Vector3.UP.cross(out), Vector3.UP, out), center)
 	var board: Color = bg.lerp(Color(0.75, 0.72, 0.66), _rng.randf_range(0.15, 0.35))
+	if width < 1.2:
+		return
 	board.a = PAINT
 	var trim: Color = fg.darkened(0.3)
 	trim.a = PAINT
 	_deco.box(xf, Vector3(width, h, 0.05), board)
+	# Two timber standoffs clear the projecting shop windows and cornice.
+	for side: float in [-0.37, 0.37]:
+		var foot := center + xf.basis.x * (width * side)
+		_deco.rod(foot - out * 0.37, foot - out * 0.035, 0.042, trim)
 	# Trim
 	_deco.box(xf.translated_local(Vector3(0, h * 0.5, 0.01)), Vector3(width + 0.06, 0.05, 0.07), trim)
 	_deco.box(xf.translated_local(Vector3(0, -h * 0.5, 0.01)), Vector3(width + 0.06, 0.05, 0.07), trim)
 	var l := Label3D.new()
 	l.text = text
+	l.font = UITheme.face("bold", 2)
 	l.font_size = 72
 	l.outline_size = 0
-	l.pixel_size = 0.0048
+	var ink := l.font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, l.font_size)
+	l.pixel_size = minf(0.0076, (width - 0.24) / maxf(ink.x, 1.0))
 	l.modulate = Color(fg.r, fg.g, fg.b, 0.82)
 	l.shaded = true
 	l.double_sided = false
@@ -845,11 +951,15 @@ func _neon_sign(text: String, center: Vector3, out: Vector3, h: float, col: Colo
 	power_groups.append({"at": center, "mats": [nm], "lights": lights, "node": node, "home": home, "tilt": tilt})
 
 
-func _pot(p: Vector3) -> void:
+func _pot(p: Vector3, shop: bool = false) -> void:
 	var col: Color = [Color(0.0, 0.62, 0.6), Color(0.95, 0.35, 0.45), Color(0.98, 0.75, 0.1), Color(0.15, 0.32, 0.85),
 		Color(0.92, 0.45, 0.12), Color(0.55, 0.3, 0.7), Color(0.7, 0.35, 0.22)][_rng.randi() % 7]
 	var s: float = _rng.randf_range(0.75, 1.3)
+	if shop and kit_yard:
+		p.y = 0.02  # Globe sidewalks are flush (CityView._walk_h).
 	var xf := Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3.ONE * s), p)
+	if shop:
+		shop_pots.append(xf)
 	_pots.append([xf, col.darkened(_rng.randf_range(0.0, 0.2))])
 	if _rng.randf() < 0.85:
 		var tw: Color = Color(0.42, 0.33, 0.22).lerp(Color(0.55, 0.5, 0.3), _rng.randf())
@@ -949,15 +1059,25 @@ func _build_billboard() -> void:
 		_deco.box(Transform3D(Basis(), p + Vector3(0, y0 * 0.5, 0)), Vector3(0.45, y0, 0.45), steel)
 		_deco.box(Transform3D(Basis(), p + Vector3(0, 0.3, 0)), Vector3(0.8, 0.6, 0.8), Color(0.55, 0.53, 0.5, PAINT))
 		_solid_box(Transform3D(Basis(), p + Vector3(0, y0 * 0.5, 0)), Vector3(0.8, y0, 0.8))  # [world2] PROP layer
-	# Back panel, frame, catwalk and railing.
-	var c := Vector3(x, y0 + h * 0.5, z)
+		# The rails sit behind the legs. Overlap both at the splice and
+		# stop the extra steel above the sidewalk's two existing colliders.
+		_deco.box(Transform3D(Basis(), p + Vector3(0, y0 + h * 0.5, -0.32)), Vector3(0.3, h + 0.2, 0.3), steel)
+		var side := signf(lx)
+		var foot := p + Vector3(0, y0, -0.36)
+		_deco.rod(foot, Vector3(x + side * w * 0.49, y0 + h / 3.0, z - 0.36), 0.08, rust)
+		_deco.rod(foot, Vector3(x, y0 + h * 2.0 / 3.0, z - 0.36), 0.07, steel)
+		_deco.box(Transform3D(Basis(), Vector3(x + side * (w * 0.5 - 0.08), y0 + h * 0.5, z - 0.32)), Vector3(0.16, h, 0.14), rust)
+	if lm_kind_override == "windpump" and HubPlan.active_planet == "verdance":
+		_garden_rail = Vector3(x, y0 + h, z - 0.3)
 	# [a2] The board itself is gone (review 3: an empty board was a big dark rectangle): the frame's
 	# rails, catwalk and posts stand, with a few planks of the old backing left on them.
 	for k: int in 3:
+		if k == 1 and _garden_rail != Vector3.ZERO:
+			continue  # Leave the top bay free for the seed store's new solar rack.
 		var bw: float = w * [0.16, 0.1, 0.22][k]
 		var bx2: float = x + w * [-0.38, -0.05, 0.3][k]
 		var by: float = y0 + h * [0.3, 0.72, 0.2][k]
-		_deco.box(Transform3D(Basis(Vector3.BACK, [0.03, -0.05, 0.02][k]), Vector3(bx2, by, z - 0.12)), Vector3(bw, h * [0.5, 0.35, 0.3][k], 0.06), Color(0.3, 0.27, 0.24, PAINT))
+		_deco.box(Transform3D(Basis(Vector3.BACK, [0.03, -0.05, 0.02][k]), Vector3(bx2, by, z - 0.20)), Vector3(bw, h * [0.5, 0.35, 0.3][k], 0.06), Color(0.3, 0.27, 0.24, PAINT))
 	for k: int in 4:
 		var yy: float = y0 + k * h / 3.0
 		_deco.box(Transform3D(Basis(), Vector3(x, yy, z - 0.3)), Vector3(w, 0.18, 0.18), rust if k % 2 == 0 else steel)
@@ -969,7 +1089,7 @@ func _build_billboard() -> void:
 	# Gooseneck lamps over the top (dead).
 	for k: int in 4:
 		var px2: float = x - w * 0.375 + k * w * 0.25
-		_deco.rod(Vector3(px2, y0 + h, z - 0.1), Vector3(px2, y0 + h + 0.5, z + 0.3), 0.03, steel)
+		_deco.rod(Vector3(px2, y0 + h, z - 0.3), Vector3(px2, y0 + h + 0.5, z + 0.3), 0.03, steel)
 		_deco.rod(Vector3(px2, y0 + h + 0.5, z + 0.3), Vector3(px2, y0 + h + 0.35, z + 0.9), 0.03, steel)
 		_deco.box(Transform3D(Basis(), Vector3(px2, y0 + h + 0.3, z + 0.95)), Vector3(0.35, 0.12, 0.25), steel)
 	# [v10ui] Owner, playtest 3: "brighter days ahead sign messed up". The slogan was a cream,
@@ -980,6 +1100,23 @@ func _build_billboard() -> void:
 	if start_base:
 		return
 	_style.randi()  # [a2] the slogan strip is gone with the poster (X2); its draw stays so the town's other dressing lands where it did
+
+
+## When Garden Row wakes, reuse the old sign above the seed store.
+## Batch with the repaired yard so Continue and the live reveal agree.
+func _garden_solar() -> void:
+	var frame := Color(0.66, 0.72, 0.71, STEEL)
+	var seam := Color(0.36, 0.53, 0.62, PLAST)
+	for i: int in 6:
+		var top := _garden_rail + Vector3((i - 2.5) * 2.35, 0, 0)
+		var xf := Transform3D(Basis(Vector3.RIGHT, -0.34), top).translated_local(Vector3(0, -1.0, 0.065))
+		_deco.box(xf, Vector3(2.22, 2.0, 0.12), frame)
+		_deco.box(xf.translated_local(Vector3(0, 0, 0.075)), Vector3(2.1, 1.88, 0.055), Color(0.11, 0.24 + 0.015 * (i % 3), 0.36, PLAST))
+		# The lower edge is propped out towards the sun.
+		_deco.rod(top + Vector3(0, -2.16, 0), xf * Vector3(0, -0.94, 0), 0.065, frame)
+		for j: int in [-1, 0, 1]:
+			_deco.box(xf.translated_local(Vector3(0.525 * j, 0, 0.105)), Vector3(0.025, 1.88, 0.012), seam)
+		_deco.box(xf.translated_local(Vector3(0, 0, 0.105)), Vector3(2.1, 0.028, 0.012), seam)
 
 
 # --- Lines across streets: string lights, bunting, laundry ------------------------------
@@ -1136,12 +1273,10 @@ func _build_poles() -> void:
 
 func _build_festoons() -> void:
 	var tops: Array[Vector3] = _pole_tops()
-	# Perimeter and a cross over the yard: warm festoon lights.
+	# Keep the middle of the pad and the shuttle climb clear of cables.
 	for i: int in 4:
 		if i != 2:  # no run along the front edge: it would hang across the default camera view
 			_string_lights(tops[i], tops[(i + 1) % 4], 1.0, true)
-	_string_lights(tops[0], tops[2], 1.6, true, 0.6)
-	_string_lights(tops[1], tops[3], 1.6, true, 0.6)
 	# Bunting just under the back run.
 	_bunting(tops[0] - Vector3(0, 0.45, 0), tops[1] - Vector3(0, 0.45, 0), 1.1)
 	if not start_base and _style_flag(0.5):
@@ -2347,7 +2482,7 @@ func _beach_shack(p: Vector3) -> void:
 	_deco.box(xf.translated_local(Vector3(0, 0.55, 0.7)), Vector3(3.2, 1.1, 0.1), Color(0.9, 0.86, 0.75, PAINT))
 	var roof := Transform3D(b * Basis(Vector3.RIGHT, -0.18), p + b * Vector3(0, 3.05, -0.2))
 	_deco.box(roof, Vector3(3.6, 0.05, 2.9), Color(0.55, 0.55, 0.56, STEEL))
-	_awning(p + out * 0.75, al, out, 3.0, _awning_cols[0])
+	_awning(p + out * 0.43, -al, out, 3.0, _awning_cols[0], Canopy.SCALLOP)
 	_label("BAIT & BOLTS", xf.translated_local(Vector3(0, 0.62, 0.76)), 72, 0.0045, Color(0.12, 0.3, 0.42))
 	_prop("lifebuoy", Transform3D(b * Basis(Vector3.RIGHT, PI * 0.5), p + b * Vector3(1.66, 1.6, 0.4)).scaled_local(Vector3.ONE * 0.9))
 	_col(p + Vector3(0, 1.4, 0), Vector3(3.3, 2.8, 2.6), b)

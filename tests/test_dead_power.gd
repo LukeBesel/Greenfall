@@ -40,11 +40,103 @@ func _build(hub_level: int, sustained: Array = []) -> void:
 	power.add_bulbs(city.lamp_bulbs)
 	power.add_groups(dressing.power_groups)
 	power.apply(false)
-	await wait_frames(2)
+	await wait_physics_frames(2)
 
 
 func _lit() -> Array:
 	return LightAudit.scan(root)
+
+
+func test_street_lantern_panes_fit_between_the_iron_rims() -> void:
+	var casing: ArrayMesh = CityView.StreetLantern.casing()
+	var panes: ArrayMesh = CityView.StreetLantern.panes()
+	assert_eq(casing.get_surface_count(), 1, "cast iron and brass share a batch")
+	assert_eq(panes.get_surface_count(), 1)
+	var glass := panes.get_aabb()
+	var center: float = CityView.StreetLantern.HEAD_Y
+	assert_almost_eq(center + glass.position.y, CityView.StreetLantern.FOOT.y, 0.001)
+	assert_almost_eq(center + glass.end.y, CityView.StreetLantern.RIM.y, 0.001)
+	assert_lte(casing.surface_get_array_index_len(0) + panes.surface_get_array_index_len(0), 888 * 3)
+	var arrays := panes.surface_get_arrays(0)
+	var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+	var uv: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
+	assert_eq(vertices.size(), 6 * 4, "one quad per pane")
+	for i: int in vertices.size():
+		assert_gt(vertices[i].dot(normals[i]), 0.0, "daylight hits the outside of each face")
+		assert_almost_eq(normals[i].dot(normals[i - i % 4]), 1.0, 0.001)
+		assert_eq(uv[i].y, 1.0 if vertices[i].y > 0.0 else 0.0, "hood shade faces up")
+
+
+func test_only_powered_posts_reflect_at_twilight_and_midday_is_clear() -> void:
+	var grid := StreetPower.new()
+	autofree(grid)
+	var sky := SkyDirector.new()
+	autofree(sky)
+	grid._sky = sky
+	grid._sky_looked = true
+	var bulb := [Transform3D(Basis.IDENTITY, Vector3(5, 3, -9)), Color.WHITE]
+	grid.add_bulbs([bulb])
+	var panes := CityView.StreetLantern.panes()
+	var head: ShaderMaterial = grid._groups[0]["mats"][0]
+	assert_eq(head.shader.resource_path, LightAudit.LAMP_GLASS)
+	assert_eq(LightAudit._mat_glow(head, panes), "", "daylight in the panes is not powered")
+	var asphalt := SphereLitter._street(Vector3(0, 0, 18), 72.0, {}).x
+	assert_between(StreetPower.POOL_Y - asphalt, 0.001, 0.01, "shine behind thin road litter")
+	sky.daylight = 1.0
+	sky.time_of_day = 0.75
+	grid._process(0.1)
+	var reflection: ShaderMaterial = grid._pool_mats[0]
+	assert_eq(reflection.get_shader_parameter("power"), 0.0, "a deserted street is dark")
+	grid.set_hub_level(3, false)
+	assert_ne(LightAudit._mat_glow(head, panes), "", "audit recognizes the repaired street lamps")
+	assert_eq(reflection.get_shader_parameter("power"), 1.0)
+	assert_almost_eq(float(reflection.get_shader_parameter("night")), 0.32, 0.001)
+	assert_eq(grid._night(), 0.0, "daylight still controls the real lights")
+	sky.time_of_day = 0.5
+	grid._process(0.1)
+	assert_eq(reflection.get_shader_parameter("night"), 0.0)
+	grid.add_bulbs([bulb])
+	grid._process(0.1)
+	assert_eq(grid._pool_mats[-1].get_shader_parameter("night"), 0.0, "new posts get the current sky")
+	sky.daylight = 0.0
+	sky.time_of_day = 0.0
+	grid._process(0.1)
+	assert_eq(reflection.get_shader_parameter("night"), 1.0)
+	grid.set_hub_level(1, false)
+	assert_eq(LightAudit._mat_glow(head, panes), "", "unpowered glass at night stays cold")
+
+
+func test_street_bulbs_stand_on_posts_and_the_service_lane_stays_clear() -> void:
+	var street := CityLayout.new(4471, 48.0, false)
+	var seeded: int = 0
+	for blocked: bool in [false, true]:
+		var city := CityView.new()
+		add_child_autofree(city)
+		city.layout = street
+		city._rng.seed = 4471
+		city.road_clear = func(_p: Vector2, _radius: float) -> bool: return blocked
+		await city._build_street_props()
+		if blocked:
+			assert_true(city.lamp_bulbs.is_empty(), "no bulb, light or pool without its post")
+			assert_eq(city._rng.state, seeded, "skipping a post leaves the rest of the street in place")
+			continue
+		seeded = city._rng.state
+		assert_gt(city.lamp_bulbs.size(), 2)
+		for item: Array in city.lamp_bulbs:
+			assert_gt((item[0] as Transform3D).origin.y, 3.0, "the wall bracket was at knee height")
+		var short := 0
+		var tall := 0
+		for prop: Node in city._prop_body.get_children():
+			if prop is CollisionShape3D and prop.shape is CylinderShape3D:
+				var post := prop.shape as CylinderShape3D
+				# Physics uses pooled radii in 2.5 cm steps. Junk placement keeps the exact radius.
+				assert_almost_eq((prop.get_meta("foot") as Vector3).z, 0.12, 0.001)
+				assert_almost_eq(post.radius, 0.125, 0.001)
+				short += 1 if is_equal_approx(post.height, 1.30) else 0
+				tall += 1 if is_equal_approx(post.height, 3.85) else 0
+		assert_gt(short, 0, "the old short collision footprint is preserved")
+		assert_gt(tall, 0)
 
 
 func test_fresh_district_has_no_lit_lights() -> void:
@@ -108,3 +200,37 @@ func test_old_save_keeps_what_it_earned() -> void:
 			assert_false(g["on"])
 		assert_almost_eq(float((g["mats"][0] as ShaderMaterial).get_shader_parameter("power")), 1.0 if g["on"] else 0.0, 0.01, "no flicker on load")
 	assert_gt(near_on, 0)
+
+
+func test_restored_kit_lights_follow_their_rotated_planet_sites() -> void:
+	# A newly streamed site can already be in the tree during construction.
+	# Both the general kit and Rime's extra lights use the same local frame.
+	for site: TidewellEnv in [TideSite.new(), RimeHubSite.new()]:
+		add_child_autofree(site)
+		site.transform = Transform3D(Basis(Vector3.RIGHT, 1.2), Vector3(233.0, 850.0, -1821.0))
+		for group: String in ["ruin", "green", "future"]:
+			var parent := Node3D.new()
+			site.add_child(parent)
+			site._groups[group] = parent
+			var kit := KitMesh.Builder.new()
+			var post := Transform3D(Basis(Vector3.UP, 0.9), Vector3(4.5, 0, 7))
+			KitProps.lamp_post(kit, post)
+			var lamp: Vector3 = kit.lights[0]["pos"]
+			var second := Vector3(-8, 6, 2)
+			if site is RimeHubSite:
+				RimeBases._light(kit, second, 8, 1)
+			TideProps.flush(site, kit, group)
+			var lights := parent.find_children("*", "OmniLight3D", false, false)
+			if group == "ruin":
+				assert_true(lights.is_empty(), "an unpowered site never gets a pool of light")
+				continue
+			assert_eq(lights.size(), 2 if site is RimeHubSite else 1)
+			if lights.is_empty():
+				continue
+			var last := lights.back() as OmniLight3D
+			assert_true(last.position.is_equal_approx(lamp))
+			assert_true(last.global_position.is_equal_approx(site.to_global(lamp)))
+			if site is RimeHubSite:
+				assert_true((lights[0] as OmniLight3D).position.is_equal_approx(second))
+			parent.visible = false
+			assert_false(last.is_visible_in_tree(), "the light switches off with its restored group")

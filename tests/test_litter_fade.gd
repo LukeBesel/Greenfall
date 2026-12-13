@@ -33,11 +33,12 @@ func after_each() -> void:
 
 
 ## A cell of n pieces in a row along x (0, 1, 2 ... m), one MultiMesh.
-func _cell(c: int, n: int) -> Dictionary:
+func _cell(c: int, n: int, paper: bool = false) -> Dictionary:
 	var node := Node3D.new()
 	_lit.add_child(node)
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_colors = paper
 	mm.mesh = QuadMesh.new()
 	mm.instance_count = n
 	var wpos := PackedVector3Array()
@@ -94,6 +95,25 @@ func test_a_clean_cell_drains_in_a_wave_from_the_last_sweep() -> void:
 		_lit._step_fades(0.1)
 	assert_true(_lit._fades.is_empty(), "the wave ends")
 	assert_true(node.is_queued_for_deletion(), "and the cell's node goes")
+
+
+func test_loose_sheets_turn_into_the_scoop_without_lifting_a_remote_cleanup() -> void:
+	var cd := _cell(3, 4, true)
+	_lit._hide(cd, 0, SphereLitter.SCOOP_S, Vector3(3.0, 0.2, 0.0))
+	_lit._hide(cd, 1, SphereLitter.THIN_S)
+	_lit._step_fades(SphereLitter.SCOOP_S * 0.5)
+	var sheet := _lit._get_xf(cd["mms"][0], 0)
+	assert_between(sheet.origin.x, 0.15, 0.3, "short tug even at the far edge of the scoop")
+	assert_between(sheet.origin.y, 0.08, 0.15, "just above the road")
+	assert_gt(sheet.basis.x.y, 0.1, "the leading edge lifts")
+	assert_between(sheet.basis.x.length(), 0.65, 0.9, "still legible during the pull")
+	var remote := _lit._get_xf(cd["mms"][0], 1)
+	assert_eq(remote.origin, Vector3.RIGHT)
+	assert_eq(remote.basis.x.y, 0.0)
+	_lit._step_fades(SphereLitter.THIN_S)
+	assert_eq(_scale(cd, 0), 0.0)
+	assert_eq(_scale(cd, 1), 0.0)
+	assert_eq(_scale(cd, 2), 1.0, "untouched sheet")
 
 
 func test_thinning_fades_too_and_reduced_motion_is_instant() -> void:

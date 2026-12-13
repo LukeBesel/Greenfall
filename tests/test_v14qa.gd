@@ -27,12 +27,21 @@ func test_upgrade_card_need_is_the_price_minus_the_shown_balance() -> void:
 			break
 	assert_ne(uid, "", "an upgrade to look at")
 	var cost: float = Economy.upgrade_cost(uid).to_float()
+	# A whole quote can land just below the integer when converted from a
+	# normalized mantissa. Use the mathematical price for the expected HUD.
+	var price := roundf(cost)
+	assert_almost_eq(cost, price, 0.000001, "every upgrade has a whole price")
+	if price != cost:
+		print("[v14qa] %s quoted %.0f, stored %s" % [uid, price, String.num(cost, 15)])
 	var card := UpgradeCard.new(uid)
 	add_child_autofree(card)
 	await get_tree().process_frame
-	for short: float in [5.4, 5.0, 0.6, 12.9]:
-		GameState.currencies["cubes"] = BigNum.from_float(cost - short)
+	for short: float in [5.4, 5.0, 0.6, 12.9, 0.00001]:
+		GameState.currencies["cubes"] = BigNum.from_float(price - short)
 		card.refresh()
 		var want: String = Currencies.missing_text("cubes", cost)
-		assert_eq(card._eta.text.get_slice(" · ", 0), "need %s" % want, "%s short of %.0f (HUD shows %s)" % [short, cost, Currencies.have_text(cost - short)])
-		assert_eq(int(want), int(ceil(cost)) - int(floor(cost - short)), "price as shown minus balance as shown")
+		var shown := floorf(price - short)
+		assert_eq(card._cost.text, Currencies.exact_text(price))
+		assert_eq(Currencies.have_units(GameState.get_currency("cubes").to_float()), shown)
+		assert_eq(card._eta.text.get_slice(" · ", 0), "need %s" % want, "%s short of %.0f (HUD shows %s)" % [short, price, Currencies.have_text(shown)])
+		assert_eq(int(want), int(price - shown), "price as shown minus balance as shown")

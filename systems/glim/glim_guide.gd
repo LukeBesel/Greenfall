@@ -1,0 +1,780 @@
+extends RefCounted
+## Juno speaks the next useful action when it has settled. The mission and
+## its target stay with Objectives. Only spoken cues enter the local save.
+
+const CHECK_S := 0.35
+const SETTLE_S := 1.0
+const GAP_S := 11.0
+
+var _wait := 0.0
+var _candidate := ""
+var _stable := 0.0
+
+
+func tick(delta: float, world: Node) -> String:
+	_wait -= delta
+	if _wait > 0.0:
+		return ""
+	_wait = CHECK_S
+	var bar := Subtitles.current
+	if world == null or Loader.active or not is_instance_valid(bar) or not bar.guide_ready() or not Glim.is_found():
+		return ""
+	if world.has_method("any_screen_open"):
+		if world.any_screen_open():
+			return ""
+	elif world.has_method("any_modal_open") and world.any_modal_open():
+		return ""
+	var wren := world.get("wren") as Wren
+	if (wren and wren.queued() > 0) or CdFinds.reading_first_card(world):
+		return ""
+	var ob := world.get("objectives") as Objectives
+	if not ob or not ob.revealed or ob.guide_off() or ob._hold > 0.0:
+		return ""
+	var tutorial := world.get("tutorial") as Tutorial
+	if tutorial and not tutorial.done():
+		return ""
+	var cue := next_cue(ob)
+	var id := str(cue.get("id", ""))
+	var topic := str(cue.get("topic", id))
+	if topic != _candidate:
+		_candidate = topic
+		_stable = 0.0
+	var said: Dictionary = GameState.flags.get("glim_guide", {})
+	if id.is_empty() or said.has(id) or said.has(topic) or str(cue.get("text", "")).strip_edges().is_empty():
+		return ""
+	_stable += CHECK_S
+	if _stable < SETTLE_S:
+		return ""
+	# Leave the timed press to the player. Keep a settled cue ready for
+	# the first quiet moment, provided the action is still available.
+	if id in ["scan", "hex3/scoopie"]:
+		var pilot := ob._patch()
+		if pilot and (pilot._scoop_busy > 0.0 or pilot._cubing > 0.0 or pilot.compartment.pending > 0.0):
+			return ""
+		if pilot and Pace.baler_unlocked() and not Pace.automatic_press() \
+				and pilot.compartment.in_perfect_band(pilot.capacity(), Economy.cube_rules.get("perfect_band", [0.9, 1.0])):
+			return ""
+	var line := str(cue["text"])
+	bar.queue_line(line, "glim", id)
+	if id == "crew_bale":
+		ob.offered_bale = ob._patch().pickup_target()
+		EventBus.cube_cashed.connect(bar.dismiss_guide.bind(id).unbind(2), CONNECT_ONE_SHOT)
+	if cue.has("hire_role"):
+		var fleet := world.get("fleet") as SphereFleet
+		if fleet and fleet.here_hub() >= 0:
+			if fleet.hired_at.is_connected(_on_hire):
+				fleet.hired_at.disconnect(_on_hire)
+			fleet.hired_at.connect(_on_hire.bind(fleet, fleet.here_hub(), cue.hire_role, bar, id))
+	if id in ["robot", "hex3/scoopie", "robot2", "hex10/haul", "haul"]:
+		# An optional hire tip can expire before the cleanup task.
+		# Godot treats both bound IDs as one listener. Replace the old
+		# one so the purchase dismisses the instruction still on screen.
+		var dismiss := bar.dismiss_guide.bind(id).unbind(1)
+		if EventBus.robot_built.is_connected(dismiss):
+			EventBus.robot_built.disconnect(dismiss)
+		EventBus.robot_built.connect(dismiss, CONNECT_ONE_SHOT)
+	said[id] = true
+	if topic != id:
+		said[topic] = true
+	if id == "signal":
+		GameState.flags["signal_explained"] = true
+	GameState.flags["glim_guide"] = said
+	GameState.flags.erase("glim_hello")
+	_wait = GAP_S
+	return line
+
+
+## A driver tip shares the clean-up goal's ID. Only retire it after
+## the requested hire here, even while the Bot Bay has paused the bar.
+func _on_hire(hub: int, role: String, fleet: SphereFleet, yard: int, wanted: String, bar: Subtitles, id: String) -> void:
+	if hub != yard or (not wanted.is_empty() and wanted != role):
+		return
+	fleet.hired_at.disconnect(_on_hire)
+	if is_instance_valid(bar):
+		bar.dismiss_guide(id)
+
+
+func next_cue(ob: Objectives) -> Dictionary:
+	var said: Dictionary = GameState.flags.get("glim_guide", {})
+	if GameState.flags.get("glim_hello", false) and not said.has("hello"):
+		return {"id": "hello", "text": tr("Lumi! I held on all the way down. Follow my light!")}
+	var d := ob.current()
+	if d.is_empty() or (not d.has("_ending") and ob.value_of(d) >= ob.target_of(d)):
+		return {}
+	# The landing director waits for the approach and disembarkation. Let
+	# WREN explain how to fly back before Juno starts the local assignment.
+	if d.get("id") == "ochre_depot" and HomewardDirector.of(ob.world) and not Homeward.beat_done("ochre_arrive"):
+		return {}
+	var active := ob.situation_target()
+	if not active.is_empty() and active[0] is Vector3:
+		var rocket: Variant = ob.away_rocket()
+		if rocket is Vector3 and active[0] == rocket:
+			return {}
+		match ob.situation_to:
+			"depot":
+				if is_instance_valid(ob.offered_bale):
+					return {}  # already asked for this delivery
+				return {"id": "scale", "text": tr("I'll lead you to the scale. Bring that bale!")}
+			"bin":
+				return {"id": "bin", "text": tr("Full chest? Let's empty it at the bin.")}
+		return {}
+	var target := ob.step_target(d)
+	if target.get("fly_home", false):
+		return {"id": "fly_home", "text": tr("Let's fly back to the workbench at home.")}
+	# A paid builder arrives switched off. Point out its controls once
+	# while the player can still visit the Bay in this yard.
+	if not said.has("builder_start") and BotFabricator.pending_intro(ob.world) \
+			and ob.world.get("launching") != true and not d.has("_visit") \
+			and not str(d.get("id", "")).begins_with("hub_wake_") and target.get("to") != "rocket":
+		return {"id": "builder_start", "text": tr("Your builder is ready. Start it at the Bot Bay.")}
+	if ob.return_invite_until_ms > Time.get_ticks_msec() and not said.has("return_yard") and d.has("_goal"):
+		var town := _return_destination(ob.world)
+		if town != "":
+			return {"id": "return_yard", "text": tr("We could fly to %s and start a crew there.") % town}
+	# A second cleaner can help finish the third block. Mention the
+	# funded hire once before teaching the lamp, leaving the street marked.
+	if d.get("_scoopie_offer", false) and target.get("to") == "hex" and not said.has("hex3/scoopie"):
+		var pilot := ob._patch()
+		if is_instance_valid(pilot) and pilot.carried.is_empty():
+			return {"id": "hex3/scoopie", "text": d["desc"]}
+	if target.get("to") == "hex" and not GameState.flags.get("signal_explained", false) and ob.part_lesson_ready():
+		return {"id": "signal", "text": tr("Watch your red lamp. Faster flashes mean Parts are close.")}
+	# Lumi can finish the first hex before repairing Juno. Offer the control
+	# hints on the next cleanup instead, unless the player has already scanned.
+	if said.has("hello") and not said.has("scan") and target.get("to") == "hex" and GameState.stats.get("glim_scans", 0) == 0:
+		var tap := Settings.glyph("glim_scan")
+		return {"id": "scan", "text": tr("Tap %s and I'll light up the last scraps. Hold %s for my upgrades.") % [tap, tap]}
+	# WREN's plans can arrive several hexes before the hire objective. Once
+	# the Bay can act on them, stop suggesting hand delivery as the only job.
+	if d.get("_haul_offer", false) and target.get("to") == "hex":
+		var pilot := ob._patch()
+		if is_instance_valid(pilot) and pilot.carried.is_empty():
+			return {"id": "hex10/haul", "text": d["desc"]}
+	# Teach hand delivery once, on the bale the button would actually take.
+	# Lumi may already have pressed enough to pay for the second cleaner.
+	if d.get("id") in ["hex3", "robot2", "hex10", "haul"] and target.get("to") == "hex" and not said.has("crew_bale"):
+		var line := _bale_in_reach(ob, d["id"])
+		if not line.is_empty():
+			return {"id": "crew_bale", "text": line}
+	# Share one scanner lesson with the optional driver and the later bills.
+	if Objectives.parts_scan_job(d) and target.get("to") == "hex" and not said.has("base2/metal"):
+		var juno := GlimDirector.of(ob.world)
+		if juno and juno.parts_scan_ready(ob):
+			var button := Settings.glyph("glim_scan")
+			if button != "—":
+				return {"id": "base2/metal", "text": tr("Tap %s. Diamonds mark metal for Parts.") % button}
+	if d.has("_bay_action"):
+		return {"id": "bench2/" + str(d["_bay_action"]), "text": str(d["desc"])}
+	if d.has("_haul_price") and ob.part_signal_available():
+		return {"id": "parts", "text": tr("Follow the signal and press [%s] to dig.") % Settings.glyph("interact")}
+	var price := ob.step_price()
+	if d.has("_launch_work") and not Objectives.parts_only_short(price):
+		return _automatic_task(d, target, ob)
+	if not price.is_empty() and not GameState.can_afford_all(price):
+		if d.get("id") == "base2" and not GameState.can_afford_all({"parts": price.get("parts", 0)}):
+			if said.has("base2/metal") or ob.part_signal_available():
+				return {}
+			return {"id": "base2/save", "text": tr("Save Parts for the Workshop. Your bales will sell for more.")}
+		if Objectives.parts_only_short(price):
+			if ob.part_signal_available():
+				return {"id": "parts", "text": tr("Follow the signal and press [%s] to dig.") % Settings.glyph("interact")}
+			if ob.metal_available():
+				return {"id": "parts", "text": tr("Scoop up scrap metal for Parts.")}
+			if target.get("to") == "hex" and HexSalvage.per_hex() > 0.0:
+				return {"id": "parts", "text": tr("Clean new hexes for Parts.")}
+			return {}
+		if d.get("id") in ["base_4", "rocket_tier_3", "base_5"] and target.get("to") == "hex":
+			if said.has("fleet/backlog"):
+				return {}
+			var tip := _backlog_tip(ob, price)
+			if not tip.is_empty():
+				return {"id": "fleet/backlog", "hire_role": "haul", "text": tip}
+		return {"id": "earn", "text": tr("Let's sell a few more bales to pay for this.")}
+	return _automatic_task(d, target, ob)
+
+
+## Offer one real destination from the local rocket list. Leave the marker
+## and the free flight to Ochre alone until Lumi chooses another town.
+func _return_destination(world: Node) -> String:
+	if not StoryArc.can_revisit_verdance() or Homeward.current_planet() != 0 or StoryArc.full() \
+			or Homeward.clean_share(0) >= Homeward.cap_for(0) - Homeward.SHARE_EPS:
+		return ""
+	if Homeward.drive() == 5 and Homeward.progress_blocker(Homeward.drive_def(6)).is_empty():
+		return ""
+	var sites := OrbitSites.of(world)
+	if not sites or not sites.purpose or not sites.rocket_spot or not sites.rocket_unlocked():
+		return ""
+	var here := sites.purpose.site
+	if here != sites.rocket_site() or HubPlan.at_limit("verdance"):
+		return ""
+	if not HubPlan.is_main("verdance", here) and not HubPlan.woken(here):
+		return ""
+	for row: Dictionary in sites.destinations():
+		var site := int(row.site)
+		if not row.has("locked") and not HubPlan.is_main("verdance", site) and not HubPlan.seen(site) and not HubPlan.woken(site):
+			return str(row.name)
+	return ""
+
+
+## The full task remains available on request. Automatic speech should
+## add something beyond either version of the title already on the card.
+func _automatic_task(d: Dictionary, target: Dictionary, ob: Objectives) -> Dictionary:
+	# The paid pad card covers the action. WREN has already explained
+	# the coil, and the first climb needs room for the descent warning.
+	if d.get("id") == "shuttle" and "shuttle" in GameState.flags.get("wren_steps", []):
+		return {}
+	if d.get("id") == "hub_fly_3" and is_instance_valid(Subtitles.current) \
+			and HubHop.first_diversion(PlanetCfg.current_or("verdance"), int(GameState.orbit.get("rocket_site", -1)), ob.plan_site(3)) \
+			and not Subtitles.current.room_for_warning():
+		return {}
+	var cue := task_cue(d, target, ob)
+	var line := str(cue.get("text", "")).strip_edges()
+	if line.is_empty() or line == ObjectiveCard.title_of(d, true).strip_edges() \
+			or (d.has("short") and line == ObjectiveCard.title_of(d).strip_edges()):
+		return {}
+	return cue
+
+
+## While saving for the last two towns, one optional hire can put a local
+## pile to work. Leave the card, marker and workbench on the original job.
+func _backlog_tip(ob: Objectives, price: Dictionary) -> String:
+	var sites := OrbitSites.of(ob.world) if ob.world else null
+	if not sites or not sites.purpose or not sites.sm or sites.sm.planet_id != "verdance":
+		return ""
+	var site := sites.purpose.site
+	if site <= 0 or site >= sites.sm.sites.size() or not HubPlan.woken(site) or not FarYard.is_built(site, "bot_bay"):
+		return ""
+	var fleet := ob.world.get("fleet") as SphereFleet
+	var hub := int(sites.sm.sites[site].get("cell", -1))
+	if hub < 0 or not fleet or not fleet.crew or not fleet.crew.short_haul.get(hub, false) or fleet.here_hub() != hub:
+		return ""
+	var cash := GameState.get_currency("cubes").to_float()
+	var goal := float(price.get("cubes", 0))
+	# Preserve all required Parts. A hire must be small both against our
+	# savings and the amount left to earn. Let the last tenth go to the goal.
+	if cash >= goal * 0.9 or fleet.build_cost("haulbug").to_float() > 0.1 * minf(cash, goal - cash):
+		return ""
+	if GameState.get_currency("parts").to_float() < float(price.get("parts", 0)) + fleet.build_parts("haulbug").to_float():
+		return ""
+	# The crew's one-second summary can outlive a pickup. Count reachable,
+	# unclaimed bales again and match the hire the Bot Bay opens on.
+	if fleet.crew_size("clean") == 0 or not fleet.can_build("haulbug") or not CrewTalk.needs_hauler(fleet.crew, hub):
+		return ""
+	if fleet.crew_size("haul") == 0:
+		return tr("Add a Haul Bug here to sell the crew’s bales.")
+	return CrewTalk.pile_line(fleet.crew, hub)
+
+
+## The radio and the hire receipt may finish after Lumi leaves the Bay.
+func _cleaner_in_view(world: Node) -> bool:
+	var fleet := world.get("fleet") as SphereFleet if world else null
+	if not fleet or not fleet.crew or not world.is_inside_tree():
+		return false
+	var camera := world.get_viewport().get_camera_3d()
+	if not camera:
+		return false
+	for unit: Dictionary in fleet.crew.units:
+		if unit.get("role") != "clean" or unit.get("mode") == "idle":
+			continue
+		var bot := unit.get("bot") as Node3D
+		if is_instance_valid(bot) and bot.is_visible_in_tree() and camera.is_position_in_frustum(bot.global_position):
+			return true
+	return false
+
+
+func _pickup(ob: Objectives) -> JunkCube:
+	var p := ob._patch()
+	if not is_instance_valid(p) or not p.is_inside_tree() or not p.carried.is_empty():
+		return null
+	var bale := p.pickup_target()
+	return bale if is_instance_valid(bale) and not bale.is_queued_for_deletion() else null
+
+
+func _bale_in_reach(ob: Objectives, step: String) -> String:
+	var fleet := ob.world.get("fleet") as SphereFleet if ob.world else null
+	if not fleet or fleet.crew_size("clean") == 0 or fleet.crew_size("haul") > 0:
+		return ""
+	var bale := _pickup(ob)
+	if not bale:
+		return ""
+	if bale.get_parent() is SphereBales:
+		return _crew_bale_tip(ob.goals())
+	var pile := ob.world.get("_cubes_root") as Node
+	if not pile or bale.get_parent() != pile or pile.get_child_count() < 2 or ob._patch()._cubing > 0.0:
+		return ""
+	var model := "scoopie" if step in ["hex3", "robot2"] and fleet.robot_total() < 2 else "haulbug"
+	if GameState.can_afford("cubes", fleet.build_cost(model)):
+		return ""
+	return tr("Until we hire a Haul Bug, press [%s] by a bale and carry it to the scale.") % Settings.glyph("interact")
+
+
+func _crew_bale_tip(goals: Goals) -> String:
+	var key := Settings.glyph("interact")
+	# A sale advances the count now, even when earlier goals postpone its reward.
+	if goals and "cash_10" not in GameState.flags.get("goals_done", []):
+		for i: int in goals.chain.size():
+			var goal: Dictionary = goals.chain[i]
+			if goal.get("id") != "cash_10":
+				continue
+			if not goals.is_done(i) and goal.get("type") == "stat" and goal.get("key") == "cubes_cashed" \
+					and goals.target_of(i) - goals.value_of(i) == 1.0:
+				return tr("Press [%s] to pick up Scoopie's bale. Take it to the scale to reach %d sales!") % [key, int(goals.target_of(i))]
+			break
+	return tr("Scoopie made a bale! Press [%s] beside it and take it to the scale.") % key
+
+
+## The map's last shore stretch is already the approach to Garden Row.
+## Teach boost on the open road, in the same slot as Juno's directions.
+func _walk_line(ob: Objectives, d: Dictionary, town: String, touch: bool) -> String:
+	var usual := tr("This way to %s. I'll stay close.") % town
+	var pad := Settings.last_input_pad
+	var action := Settings.binding("boost", pad)
+	var p := ob._patch()
+	if not action or (touch and not pad) or not p or not p.sphere_motor or p.sphere_motor.boost_t > 0.0 \
+			or p.sphere_motor.boost_mult <= 1.0 or p.thermal.reset_left > 0.0 or p._cubing > 0.0 \
+			or ob.walk_left_m(d) <= float(JourneyGround.cfg().get("sea_seen_m", 420.0)):
+		return usual
+	var key := Settings.glyph("boost")
+	if action is InputEventJoypadButton and action.button_index in [JOY_BUTTON_LEFT_STICK, JOY_BUTTON_RIGHT_STICK]:
+		return tr("This way to %s. Click and hold [%s] to boost.") % [town, key]
+	return tr("This way to %s. Hold [%s] to boost.") % [town, key]
+
+
+func task_cue(d: Dictionary, target: Dictionary, ob: Objectives) -> Dictionary:
+	var id := str(d.get("id", ""))
+	var key := str(d.get("key", ""))
+	var cue := {"id": id, "text": Objectives.texts(d)[0]}
+	if d.get("_supply_upgrade", false):
+		return {"id": id + "/supply", "text": tr("More towns need supplies. Let's upgrade the rocket at the workbench.")}
+	if d.get("type") == "river":
+		if id == "wend_approach" and target.get("row", []) == ["patch", Pace.UP_LIFT]:
+			cue["text"] = tr("Let your crew handle heavy junk or buy Lift Strength II at the workbench.")
+		elif id == "wend_approach" and target.get("row", []) == ["patch", Pace.UP_SCOOP_SIZE]:
+			cue["text"] = tr("Scoop Size II grabs up to three pieces at once.")
+		elif id == "wend_approach" or d.get("bank") == "repair":
+			# The card gives the action and key. Juno can explain what
+			# lies on the other bank and why the crew needs a crossing.
+			var lines := Objectives.step_lines(d)
+			cue["text"] = str(lines[0]) if not lines.is_empty() else Objectives.texts(d)[1]
+		elif target.get("to") == "place" and d.get("bank") == "east":
+			cue["text"] = tr("Follow my light to the east bank.")
+		elif target.get("to") == "hex" and d.get("bank") == "east":
+			cue["text"] = tr("Help the crew clear the east bank for rocket parts.")
+		elif id == "wend_west" and target.has("scale_cost"):
+			cue["text"] = tr("Repair this outpost for %s to shorten the drive.") % Outposts.cost_text(target.scale_cost)
+		elif target.get("to") == "hex":
+			cue["text"] = tr("Clear this bank for rocket parts. I'll light the way.")
+		return cue
+	if key == "hubs_seen" and id.begins_with("hub_fly_"):
+		var site := ob.plan_site(int(id.get_slice("_", 2)))
+		var planet := PlanetCfg.current_or("verdance")
+		var town := HubPlan.hub_name(planet, site) if site > 0 else ""
+		if town != "":
+			var pad := int(GameState.orbit.get("rocket_site", -1))
+			if ob.walking(d):
+				cue["text"] = _walk_line(ob, d, town, DisplayServer.is_touchscreen_available() or OS.has_feature("mobile"))
+			elif pad >= 0 and Hub.rocket_built() and GameState.orbit.get("hubs_flown", []).is_empty() \
+					and pad == FarYard.rocket_base(planet) and HubHop.first_diversion(planet, pad, site):
+				# Juno clung to the outside of the pod on the way down.
+				cue["text"] = tr("Pick %s at the rocket. I'm riding inside this time!") % town
+			else:
+				cue["text"] = _flight_line(planet, site, town)
+		return cue
+	if key == "hubs_woken":
+		if d.has("_yard_price") and target.get("to") == "":
+			return {}  # Wait until the building spot actually has a marker.
+		return town_cue(ob, d)
+	if id == "ochre_power":
+		var sites := OrbitSites.of(ob.world)
+		if not sites or not sites.purpose or sites.purpose.planet != "ochre" or not sites.rocket_unlocked():
+			return {}
+		var here := sites.purpose.site
+		if here < 0 or here != sites.rocket_site() or (here > 0 and not HubPlan.woken(here)):
+			return {}
+		var next := HubPlan.next_site("ochre")
+		if next <= 0 or HubPlan.at_limit("ochre") or not HubPlan.listed("ochre", next):
+			return {}
+		var reward := Currencies.cost_text(HubPlan.entry("ochre", next).get("gift", {}))
+		if reward.is_empty():
+			return {}
+		cue["id"] = "ochre_power/%d" % next
+		var town := HubPlan.hub_name("ochre", next)
+		var work := _trade_tip(ob, sites.purpose, next, town) if target.get("to") == "hex" else ""
+		cue["text"] = work if work != "" else tr("Fly to {base}. Wake it to earn {reward}.").format({"base": town, "reward": reward})
+		return cue
+	if d.has("_drill_option") and target.get("to") == "hex":
+		# One invitation across every five-percent marker and Continue.
+		var line := tr(str(Homeward.leave_def(0).get("toast", "")))
+		return {"id": "home_restore/drill", "text": line + " " + str(d["_drill_option"])}
+	if d.has("_tool_trip") and target.get("pos") is Vector3 and Homeward.current_planet() == 0:
+		var drill := Homeward.blocking_tech(0) == "deep_drill" and Homeward.stored_pct(0) <= Homeward.cap_for(0) + Homeward.SHARE_EPS
+		# The crew can finish the streets long after hitting a tool limit.
+		# The survey uses exact live land, never the rounded or credited share.
+		# Keep the planet's renewal ceremony for the actual restoration.
+		if Homeward.hud_fraction() >= 1.0 and HubPlan.next_site("verdance") < 0 \
+				and not OnePlanet.on() and Homeward.cap_for(0) < 1.0 and not Homeward.restored(0):
+			var said: Dictionary = GameState.flags.get("glim_guide", {})
+			var line := tr("I checked twice, Lumi. We cleared the streets in all ten towns!")
+			if drill and not said.has("home_restore/drill_limit"):
+				line = tr("All ten towns are clear, Lumi! Ochre's drill gets us past 68%.")
+			return {"id": "home_restore/streets", "text": line}
+		if drill:
+			return {"id": "home_restore/drill_limit", "text": tr(str(Homeward.tech_def("deep_drill").desc))}
+	if id.begins_with("verdance_return_"):
+		# The rocket marker already names the next yard. Save the cleanup
+		# instruction for a landing with a marked hex.
+		if d.has("_survey_stop"):
+			return {}
+		# All optional surveys share one instruction. Skip the reward list.
+		return {"id": id, "topic": "verdance_return", "text": tr(Objectives.goal_reason(d))}
+	if d.has("_launch_work"):
+		# Three cleanup milestones can recommend the same job. Say it once
+		# across all three and keep at most one job announcement per milestone.
+		var work: Dictionary = d["_launch_work"]
+		if work.get("cue", "") in ["request", "claim"]:
+			# The board announces its own rewards. Keep the running count quiet.
+			return {}
+		var topic := "bench" if work.has("bench") else str(work.get("bay", work.get("cue", id)))
+		cue["topic"] = "launch/" + topic
+		if id == "home_drive_5":
+			# One crew or sales tip and one tool tip at most. Keep the actual
+			# drive cue available for the moment we can point at the rocket.
+			cue["id"] = id + ("/tool" if topic == "bench" else "/earn")
+		cue["text"] = work["why"]
+		return cue
+	if not d.get("wait_flag", "").is_empty() and not GameState.flags.get(d["wait_flag"], false):
+		return {"id": id + "/wait", "text": Objectives.texts(d)[1]}
+	if d.has("_research_active"):
+		# Reuse the project's speech key so starting work never adds a prompt.
+		cue["text"] = str(d["desc"])
+		return cue
+	if Objectives.bench_short(d):
+		return {"id": id + "/bench", "text": Objectives.texts(d)[1]}
+	match id:
+		"glim", "tower2", "hex":
+			return {}  # the repair, the radio scene or the scanner cue already covers this
+		"bench2":
+			cue["text"] = tr("Let's build a Bot Bay at the workbench. I could use a hand.")
+		"robot":
+			cue["text"] = tr("The Bot Bay is ready. Let's make our first helper!")
+		"hex3":
+			cue["text"] = tr("Look at it go! Let's clear three hexes together.") if _cleaner_in_view(ob.world) else tr("Let's clear three hexes. Scoopie's work counts too.")
+		"hex10":
+			var fleet := ob.world.get("fleet") as SphereFleet if ob.world else null
+			var bale := _pickup(ob)
+			if bale and bale.get_parent() is SphereBales and fleet and fleet.crew_size("clean") > 0 and fleet.crew_size("haul") == 0:
+				cue["text"] = tr("Haul the crew’s bales while they clear the next hex.")
+			else:
+				cue["text"] = tr("Let's clear ten hexes. I'll count the crew's, too.")
+		"ochre_depot":
+			if target.get("row") == ["patch", Pace.UP_LIFT]:
+				cue["text"] = ob.depot_tip()
+			elif target.get("to") == "hex" and Pace.baler_unlocked() and int(CradleMode.profile.get("travel_upgrades", {}).get("baler", 0)) > 0:
+				# Quote Ochre's bonus on this load, independent of Lumi's
+				# pressure upgrade or any Perfect and Pure multipliers.
+				var bonus := roundi((CradleMode.mod_mult("cube_value_mult", CradleMode.modifiers()) - 1.0) * 100.0)
+				var unit := Currencies.local_unit("ochre")
+				if bonus > 0:
+					cue["text"] = tr("Your tools came along. Sell bales at the scale for %d%% more %s.") % [bonus, unit]
+				else:
+					cue["text"] = tr("Your tools came along, Lumi. Sell bales at the scale for %s.") % unit
+			else:
+				cue["text"] = tr("Three hexes, Lumi. Let's see where those tracks go.")
+		"shuttle":
+			if GameState.flags.get("rocket_piece_repair", false):
+				cue["text"] = tr("We found the coil! Build the rocket on Garden Row's pad.")
+			else:
+				cue["text"] = tr("Build our rocket on the marked pad at Garden Row.")
+		"base_4", "base_5", "rocket_tier_3", "tier_1", "home_drive_5", "home_land_1":
+			cue["text"] = tr(Objectives.goal_reason(d))
+		_:
+			if not d.has("_goal") and not d.has("_planet"):
+				var lines := Objectives.step_lines(d)
+				if not lines.is_empty():
+					cue["text"] = Objectives.glyphs(tr(str(lines[0])))
+	return cue
+
+
+## The pump and mirrors each raise sale prices. Show a useful local action
+## until the next bench and repair are covered. Flights are always free.
+func _trade_tip(ob: Objectives, hp: HubPurpose, next: int, town: String) -> String:
+	var here := hp.site
+	if ob.target_hex < 0 or here <= 0 or not Pace.baler_unlocked():
+		return ""
+	var stop := str(HubPlan.entry("ochre", next).get("id", ""))
+	var from_site := str(HubPlan.entry("ochre", here).get("id", ""))
+	if not ((from_site == "bench_cut" and stop == "mirror_field") or (from_site == "mirror_field" and stop == "truck_stop")):
+		return ""
+	var fleet := ob.world.get("fleet") as SphereFleet
+	if not fleet or not fleet.crew or fleet.here_hub() < 0:
+		return ""
+	var yard := FarYard.of(ob.world)
+	var scale := yard.depot(here) if yard else null
+	if not is_instance_valid(scale) or not scale.is_visible_in_tree() or not scale.is_physics_processing() \
+			or float(Hub.far_cfg().get("sell_growth", 1)) <= 1.0:
+		return ""
+	var bill := float(HubPlan.wake_cost("ochre").get("cubes", 0.0))
+	if not FarYard.is_built(next, "bench"):
+		bill += float(FarYard.cost("ochre", "bench").get("cubes", 0.0))
+	var short := bill - GameState.get_currency("cubes").to_float()
+	if short <= 0:
+		return ""
+	if fleet.crew_size("haul") > 0:
+		return tr("Press bales for our Haul Bug. Its sales will help fund %s.") % town
+	if not GameState.flags.get("glim_guide", {}).has("ochre_power/%d" % next):
+		var cost := _haul_cost(ob.world, hp, next, short)
+		if not cost.is_empty():
+			return tr("For %s, a Bot Bay and Haul Bug can sell our bales here.") % Currencies.cost_text(cost)
+	return tr("Bales pay more now! Scoop the marked hex and sell at the scale to fund %s.") % town
+
+
+func _flight_line(planet: String, site: int, town: String) -> String:
+	# The flight step numbers are reused on every planet.
+	if planet == "verdance":
+		match str(HubPlan.entry(planet, site).get("id", "")):
+			"signal_heights":
+				return tr("Pick %s at the rocket. We need that star chart.") % town
+			"fairground":
+				return tr("Fly to %s. The Big Wheel has a fuel cell.") % town
+			"stack_works":
+				return tr("Fly to %s for the thrusters. Let's beat gravity!") % town
+	return tr("Next stop, %s. Pick it at the rocket.") % town
+
+
+func town_cue(ob: Objectives, d: Dictionary) -> Dictionary:
+	var sites := OrbitSites.of(ob.world)
+	if not sites or not sites.purpose:
+		return {}
+	var hp := sites.purpose
+	var id := str(d["id"])
+	if ob._other_base(d, sites):
+		return {"id": id + "/back", "text": str(d.get("desc", ""))}
+	if hp.site <= 0:
+		return {}
+	var job := hp.current_step(hp.site)
+	if job.is_empty():
+		return {}
+	var action := str(job["do"])
+	var line := hp.step_text(hp.site, job)
+	var cue_id := "%s/%d/%s/%s" % [id, hp.site, action, str(job.get("id", job.get("need", 0)))]
+	var town := str(HubPlan.entry(hp.planet, hp.site).get("id", "")) if hp.planet == "verdance" else ""
+	var repairing := town == "gantry_works" and bool(GameState.flags.get("rocket_frame_bent", false))
+	match action:
+		"clean":
+			if int(job["need"]) > 1:
+				if d.has("_visit") and hp.planet == "verdance" and _can_pair_crew(ob.world, hp):
+					return {"id": cue_id, "hire_role": "haul", "text": tr("Add a Haul Bug here to sell the crew’s bales.")}
+				if town in ["gantry_works", "signal_heights", "fairground"]:
+					var tip := _fleet_tip(ob.world, hp, town)
+					# The recent hires can leave the wallet short. Give the
+					# crew a chance to sell while the clean marker stays up.
+					if tip.get("saving", false) and int(job.get("have", 0)) + 1 < int(job["need"]):
+						return {}
+					if tip.has("text"):
+						tip["id"] = cue_id
+						return tip
+				match town:
+					"gantry_works":
+						line = tr("Help the crew clear the yard for the crane.")
+					"signal_heights":
+						line = tr("Help the crew clear the streets below the mast.")
+					"fairground":
+						line = tr("Let's help the crew. I want to see that wheel turn!")
+					"stack_works":
+						line = tr("Six crews! Let's clear the last hexes for the thrusters.")
+					"":
+						# Other planets can ask for a cleanup before there is a Bot Bay.
+						var have := int(job.get("have", 0))
+						if hp.planet == "ochre" and have > 0 and have + 1 < int(job["need"]):
+							var said: Dictionary = GameState.flags.get("glim_guide", {})
+							if said.has(cue_id) and not said.has("wheel_haul"):
+								var cost := _haul_cost(ob.world, hp, hp.site)
+								if not cost.is_empty():
+									return {"id": "wheel_haul", "text": tr("For %s, a Bot Bay and Haul Bug can sell our bales here.") % Currencies.cost_text(cost)}
+						line = tr("Clear the hexes around the %s.") % HubPlan.landmark_name(hp.planet, hp.site)
+					_:
+						line = tr("The crew can help us clear the rest of this patch.")
+						if town == "garden_row" and _can_improve_chest(hp):
+							line = tr("I'll watch the crew. You can upgrade %s at the bench.") % tr(str(Economy.upgrade_defs["compartment_size"]["name"]))
+			elif town == "garden_row":
+				line = tr("I see Garden Row's Windpump! Clear one hex for our crew.")
+			elif repairing:
+				line = tr("I'm still with you, Lumi. Clear one hex for our repair crew.")
+			else:
+				line = tr("Let's clear a spot for our crew at %s.") % HubPlan.hub_name(hp.planet, hp.site)
+		"robot":
+			if hp.planet == "verdance" and int(job.get("need", 1)) == 1:
+				return {"id": cue_id, "hire_role": "", "text": line}
+		"outposts":
+			if d.get("_outpost", {}).has("hex"):
+				line = tr("Let's clear the marked hex so we can repair the outpost.")
+			else:
+				line = tr("This outpost needs repairs. Follow me!")
+		"build":
+			line = tr("I've marked a spot for the %s.") % FarYard.title(str(job["id"]))
+		"wake":
+			if repairing:
+				line = tr("Wake the crane. Let's get those plates on our rocket.")
+			else:
+				line = tr("Time to wake the %s. Right this way!") % HubPlan.landmark_name(hp.planet, hp.site)
+	return {"id": cue_id, "text": line}
+
+
+## An optional yard only requires one worker. The Fabricator starts
+## sending reinforcements after the wake, so a driver can earn a head start.
+func _can_pair_crew(world: Node, hp: HubPurpose) -> bool:
+	var fleet := world.get("fleet") as SphereFleet
+	if not fleet or not fleet.crew or not FarYard.is_built(hp.site, "bot_bay") or fleet.here_hub() < 0:
+		return false
+	if fleet.crew_size("clean") == 0 or fleet.crew_size("haul") > 0 or not fleet.can_build("haulbug"):
+		return false
+	var bill := HubPlan.wake_cost(hp.planet).duplicate()
+	bill["parts"] = float(bill.get("parts", 0)) + fleet.build_parts("haulbug").to_float()
+	bill["cubes"] = float(bill.get("cubes", 0)) + fleet.build_cost("haulbug").to_float()
+	return GameState.can_afford_all(bill)
+
+
+## Reserve the first bench and wheel in full. At a later, already awake
+## yard, only offer the hire when reachable stock can repay it twice.
+func _haul_cost(world: Node, hp: HubPurpose, goal: int, short := 0.0) -> Dictionary:
+	if short <= 0.0 and HubPlan.entry(hp.planet, hp.site).get("id") != "fallen_wheel":
+		return {}
+	if FarYard.is_built(hp.site, "bot_bay"):
+		return {}
+	var yard := FarYard.of(world)
+	var fleet := world.get("fleet") as SphereFleet
+	if not yard or not yard.spot_point(hp.site, "bot_bay") is Vector3 or not fleet or not fleet.crew:
+		return {}
+	var hub := fleet.here_hub()
+	if hub < 0 or fleet.crew_size("haul") > 0 or not fleet.can_build("haulbug"):
+		return {}
+	var price := FarYard.cost(hp.planet, "bot_bay").duplicate()
+	price["cubes"] = float(price.get("cubes", 0)) + fleet.build_cost("haulbug").to_float()
+	price["parts"] = float(price.get("parts", 0)) + fleet.build_parts("haulbug").to_float()
+	var total := price.duplicate()
+	var bench := {} if FarYard.is_built(goal, "bench") else FarYard.cost(hp.planet, "bench")
+	var repair := HubPlan.wake_cost(hp.planet)
+	if short > 0.0:
+		# Leave the bench, all repair Parts and at least two hires' worth
+		# of Glass. A small gap is quicker to close with a hand sale.
+		if short <= float(price.cubes):
+			return {}
+		repair = {"parts": repair.get("parts", 0), "cubes": 2.0 * float(price.cubes)}
+	for bill: Dictionary in [repair, bench]:
+		for key: String in bill:
+			total[key] = float(total.get(key, 0)) + float(bill[key])
+	if not GameState.can_afford_all(total):
+		return {}
+	var minimum := 2.0 * float(price.cubes) if short > 0.0 else 0.0
+	return price if _paying_load(world, fleet.crew, hub, yard.depot(hp.site), minimum) else {}
+
+
+## Loose bales are still Lumi's until the first local driver adopts them.
+## At Signal Heights the Scoopie can also have stock in the crew ledger.
+func _paying_load(world: Node, crew: SphereCrew, hub: int, scale: Depot, minimum: float, include_crew := false) -> bool:
+	var waiting := 0
+	var stock := 0.0
+	var factor := scale.sell_factor() if minimum > 0.0 and is_instance_valid(scale) else 0.0
+	if include_crew:
+		var trade := Hub.trade_mult()
+		for record: Dictionary in crew.bales:
+			if not str(record.get("claimed", "")).is_empty() or not crew.can_haul(hub, int(record.cell)):
+				continue
+			# Lumi or the scale can take a bale before the ledger syncs.
+			if is_instance_valid(crew.bale_view) and record.has("id") and not crew.bale_view.still_owned(int(record.id)):
+				continue
+			waiting += 1
+			stock += float(record.raw) * factor if record.has("raw") and scale else float(record.get("value", 0.0)) * trade
+			if waiting >= 3 and stock >= minimum:
+				return true
+	var root := world.get("_cubes_root") as Node
+	if not root or not is_instance_valid(crew.bale_view) or not is_instance_valid(crew.focus) or not crew.grid or not crew.surface:
+		return false
+	for child: Node in root.get_children():
+		var bale := child as JunkCube
+		if not bale or bale.carried or bale.claimed or bale.is_queued_for_deletion() or bale.get_meta("reserved", false):
+			continue
+		if bale.linear_velocity.length() > 0.25 or crew.focus.global_position.distance_to(bale.global_position) > SphereBales.NEAR_M:
+			continue
+		if not crew.bale_view.keep_for_haulers(bale, scale):
+			continue
+		if crew.can_haul(hub, crew.grid.cell_at(crew.surface.up_at(bale.global_position))):
+			waiting += 1
+			if minimum > 0.0:
+				stock += bale.value.to_float() * factor
+			if waiting >= 3 and stock >= minimum:
+				return true
+	return false
+
+
+## Use the existing crew line only. Keep the whole Windpump price in reserve.
+func _can_improve_chest(hp: HubPurpose) -> bool:
+	const CHEST := "compartment_size"
+	if GameState.level_of(CHEST) != 1 or not FarYard.is_built(hp.site, "bench"):
+		return false
+	if Economy.is_maxed(CHEST) or not Economy.is_unlocked(CHEST):
+		return false
+	var cost := HubPlan.wake_cost(hp.planet).duplicate()
+	cost["cubes"] = float(cost.get("cubes", 0)) + Economy.upgrade_cost(CHEST).to_float()
+	return GameState.can_afford_all(cost)
+
+
+## Keep the crew cue and its save key. A shared upgrade is useful only once
+## this yard can run on its own and the required repairs are fully funded.
+func _fleet_tip(world: Node, hp: HubPurpose, town: String) -> Dictionary:
+	const PICKUP := "bot_scoopie_scoop_rate"
+	var fleet := world.get("fleet") as SphereFleet
+	if not fleet or not FarYard.is_built(hp.site, "bot_bay") or fleet.here_hub() < 0:
+		return {}
+	if fleet.crew_size("clean") < 1:
+		return {}
+	var bill := HubPlan.wake_cost(hp.planet).duplicate()
+	if fleet.crew_size("haul") < 1:
+		# The builder cannot send a driver until the mast wakes. Keep its
+		# Parts safe and only dip into its cubes for a load that repays us.
+		if town != "signal_heights" or GameState.flags.get("glim_guide", {}).has("fleet/backlog"):
+			return {}
+		if not fleet.crew or not fleet.can_build("haulbug"):
+			return {}
+		var sites := OrbitSites.of(world)
+		var hub := fleet.here_hub()
+		if not sites or not sites.sm or hp.site >= sites.sm.sites.size() or int(sites.sm.sites[hp.site].get("cell", -1)) != hub:
+			return {}
+		var price := fleet.build_cost("haulbug").to_float()
+		bill["parts"] = float(bill.get("parts", 0)) + fleet.build_parts("haulbug").to_float()
+		bill["cubes"] = float(bill.get("cubes", 0)) + price
+		if not GameState.can_afford_all(bill):
+			if not GameState.can_afford_all({"parts": bill.parts}):
+				return {"saving": true}
+			var yard := FarYard.of(world)
+			if not _paying_load(world, fleet.crew, hub, yard.depot(hp.site) if yard else null, price, true):
+				return {"saving": true}
+		return {"topic": "fleet/backlog", "hire_role": "haul", "text": tr("Add a Haul Bug here to sell the crew’s bales.")}
+	if fleet.count("scoopie") < 2:
+		return {}
+	if town == "gantry_works" and int(HubPlan.peek(hp.site).get("outposts", 0)) == 0:
+		var outposts := world.get("outposts") as Outposts
+		if not outposts or outposts.hub_index != hp.site:
+			return {}
+		var repair := outposts.repair_cost()
+		for key: String in repair:
+			bill[key] = float(bill.get(key, 0)) + float(repair[key])
+	var topic := "fleet/pickup"
+	var name_ := tr("Pick-up speed")
+	if GameState.level_of(PICKUP) == 0 and Economy.is_unlocked(PICKUP) and not Economy.is_maxed(PICKUP):
+		bill["cubes"] = float(bill.get("cubes", 0)) + Economy.upgrade_cost(PICKUP).to_float()
+	elif fleet.tier_of("scoopie") == 0:
+		var next := fleet.tier_requirements("scoopie")
+		if next.get("maxed", false):
+			return {}
+		bill["cubes"] = float(bill.get("cubes", 0)) + next.cost.to_float()
+		bill["parts"] = float(bill.get("parts", 0)) + next.parts.to_float()
+		topic = "fleet/scoopie_2"
+		name_ = Economy.tier_name(1)
+	else:
+		return {}
+	if GameState.flags.get("glim_guide", {}).has(topic):
+		return {}
+	if not GameState.can_afford_all(bill):
+		return {"saving": true}
+	return {"topic": topic, "text": tr("Try %s at the Bot Bay. It speeds up every Scoopie.") % name_}

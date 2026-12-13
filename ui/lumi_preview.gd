@@ -126,9 +126,11 @@ func set_zoom(z: float) -> void:
 
 
 func _place_camera() -> void:
-	var dist: float = lerpf(3.1, 1.15, zoom)
-	var look_y: float = lerpf(0.62, 0.86, zoom)
-	var cam_y: float = lerpf(1.02, 0.9, zoom)
+	# Include the tip of the beacon and the thruster pool in the opening view.
+	# The close-up remains centred on the visor when the player zooms in.
+	var dist: float = lerpf(3.62, 1.15, zoom)
+	var look_y: float = lerpf(0.76, 0.96, zoom)
+	var cam_y: float = lerpf(1.96, 1.0, zoom)
 	_cam.position = Vector3(0, cam_y, -dist)
 	_cam.look_at_from_position(_cam.position, Vector3(0, look_y, 0), Vector3.UP)
 
@@ -148,7 +150,7 @@ func _gui_input(event: InputEvent) -> void:
 			accept_event()
 	elif event is InputEventMouseMotion and _drag:
 		_yaw += (event as InputEventMouseMotion).relative.x * 0.01
-		_yaw_vel = (event as InputEventMouseMotion).relative.x * 0.6
+		_yaw_vel = 0.0 if Settings.reduced_motion else (event as InputEventMouseMotion).relative.x * 0.6
 		_idle = 0.0
 		accept_event()
 
@@ -165,7 +167,7 @@ func _process(delta: float) -> void:
 	if absf(zt) > 0.15:
 		set_zoom(zoom + zt * delta * 1.2)
 	_idle += delta
-	if not _drag:
+	if not _drag and not Settings.reduced_motion:
 		_yaw += _yaw_vel * delta
 		_yaw_vel = move_toward(_yaw_vel, 0.0, delta * 3.0)
 		if _idle > 2.5:

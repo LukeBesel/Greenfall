@@ -7,8 +7,8 @@ extends Node3D
 ##   - corner poles: street-name blades, stop signs, dead traffic lights over the junctions
 ##   - parked wrecks: cars, hatchbacks and vans along the kerbs (a few skewed, stripped or on their
 ##     roof), rows of them on the parking lots, a couple on the forecourt lots
-## Everything is built with the shared kit (KitMesh.Builder, one merged mesh per 72 m cell and
-## material) in site-local metres; colliders are boxes on the PROP layer. The wrecks and shelters
+## Furniture and boats use separate 144 m batches in site-local metres.
+## Colliders are boxes on the PROP layer. The wrecks and shelters
 ## hand their footprints to the junk keep-out (prop_rects), so no junk lies inside them.
 ## Nothing goes on lake cells (water_fn), inside `keep_r` of the yard, or out past `town_r`.
 
@@ -21,6 +21,7 @@ const SHELTER_COL: Array[String] = ["#2f6f73", "#3d5f86", "#7a3b30", "#55606b"]
 
 var layout: CityLayout
 var water_fn: Callable
+var road_clear: Callable
 var town_r: float = 136.0
 var keep_r: float = 24.0   # no furniture this close to the yard centre (its machines and the pad)
 var goal_r: float = 40.0   # no wrecks this close (the first hexes)
@@ -33,7 +34,9 @@ var big_ship: bool = false          # one old ship run aground in the lake (the 
 
 var _rng := RandomNumberGenerator.new()
 var _b: Dictionary = {}       # cell -> KitMesh.Builder (street furniture)
-var _cars: Dictionary = {}    # cell -> KitMesh.Builder (wrecks: always broken)
+const Parked := preload("res://planet/street_vehicles.gd")
+var _parking := Parked.new()
+var _boats: Dictionary = {}   # Moored and sunken boats keep their weathering as the yard grows.
 var _paint := SurfaceTool.new()
 var _paint_n: int = 0
 var _body: StaticBody3D
@@ -67,6 +70,8 @@ func set_state(st: String) -> void:
 	for mi: MeshInstance3D in _meshes:
 		if is_instance_valid(mi) and not mi.has_meta("wreck"):
 			KitMat.apply(mi, state, false)
+	for slats: MultiMesh in _slats.values():
+		slats.mesh.surface_set_material(0, KitMat.for_key("paint", state, false))
 
 
 # --- Helpers ----------------------------------------------------------------------------------
@@ -77,7 +82,7 @@ func _wet(p: Vector2) -> bool:
 
 func _ok(p: Vector2, r_min: float = -1.0) -> bool:
 	var d: float = p.length()
-	return d > (keep_r if r_min < 0.0 else r_min) and d < town_r - 2.0 and not _wet(p)
+	return d > (keep_r if r_min < 0.0 else r_min) and d < town_r - 2.0 and not _wet(p) and not (road_clear.is_valid() and road_clear.call(p, 2.6))
 
 
 func _clear_of(p: Vector2, r: float) -> bool:
@@ -87,11 +92,11 @@ func _clear_of(p: Vector2, r: float) -> bool:
 	return true
 
 
-func _builder(p: Vector2, wreck: bool = false) -> KitMesh.Builder:
+func _builder(p: Vector2, boat: bool = false) -> KitMesh.Builder:
 	var c := Vector2i(floori(p.x / CELL), floori(p.y / CELL))
-	var d: Dictionary = _cars if wreck else _b
+	var d: Dictionary = _boats if boat else _b
 	if not d.has(c):
-		d[c] = KitMesh.Builder.new(1 + c.x * 31 + c.y * 7, {}, "broken" if wreck else state)
+		d[c] = KitMesh.Builder.new(1 + c.x * 31 + c.y * 7, {}, "broken" if boat else state)
 	return d[c]
 
 
@@ -118,20 +123,23 @@ func _has(k: Vector2i) -> bool:
 
 # --- Road paint -------------------------------------------------------------------------------
 
-func _quad(c: Vector2, along: Vector2, half_l: float, half_w: float, col: Color) -> void:
+func _quad(c: Vector2, along: Vector2, half_l: float, half_w: float, col: Color, half_dash: bool = false) -> void:
 	if _wet(c) or c.length() > town_r - 3.0:
 		return
 	var across := Vector2(-along.y, along.x)
 	var y: float = 0.045
-	var p: Array[Vector3] = []
-	for s: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
-		var q: Vector2 = c + along * half_l * s.x + across * half_w * s.y
-		p.append(Vector3(q.x, y, q.y))
-	for i: int in [0, 2, 1, 0, 3, 2]:
+	var corners: Array[Vector2] = [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]
+	# Clockwise from above. Two-sided lighting flips the back face normal.
+	for i: int in [0, 2, 3, 0, 1, 2]:
+		var s := corners[i]
+		var q := c + along * half_l * s.x + across * half_w * s.y
 		_paint.set_color(col)
 		_paint.set_normal(Vector3.UP)
-		_paint.set_uv(Vector2(p[i].x, p[i].z) * 0.5)
-		_paint.add_vertex(p[i])
+		_paint.set_uv(q * 0.5)
+		# +/-1 marks a worn edge. The two half dashes meet at the centre,
+		# so their common end must stay inside the paint.
+		_paint.set_uv2(Vector2(minf(s.x, 0.0), s.y) if half_dash else s)
+		_paint.add_vertex(Vector3(q.x, y, q.y))
 	_paint_n += 1
 
 
@@ -167,17 +175,18 @@ func _road_paint() -> void:
 						var off: float = -3.85 + k * 1.1
 						var col := Color(white.r, white.g, white.b, wear * _rng.randf_range(0.6, 1.0))
 						if _rng.randf() < 0.12:
-							continue  # worn away
+							col.a = 0.0  # missing until this block is repainted
 						_quad(zc + across * off, d, 1.3, 0.28, col)
 					# Stop line on the approach half.
 					_quad(ic + d * 8.6 + across * 2.2, across, 2.1, 0.16, Color(white.r, white.g, white.b, wear))
 					_count("crossings")
 				# Centre dashes down this arm to the middle of the block side.
 				for k2: int in 3:
-					var t: float = 10.5 + k2 * 4.0
-					if _rng.randf() < 0.15:
-						continue
-					_quad(ic + d * t, d, 1.1, 0.07, Color(yellow.r, yellow.g, yellow.b, wear * 0.9))
+					# The two facing arms share one dash at the block midpoint.
+					var half_l := 0.55 if k2 == 2 else 1.1
+					var t := ROAD_C - half_l if k2 == 2 else 10.5 + k2 * 4.0
+					var opacity := 0.0 if _rng.randf() < 0.15 else wear * 0.9
+					_quad(ic + d * t, d, half_l, 0.07, Color(yellow.r, yellow.g, yellow.b, opacity), k2 == 2)
 
 
 # --- Sidewalk furniture -----------------------------------------------------------------------
@@ -271,16 +280,30 @@ func _bus_stop(p: Vector2, o: Vector2) -> void:
 	_count("bus_stops")
 
 
+## Keep the missing boards separate from the permanent seats. Kit paint
+## is baked into the mesh, so each of the three wood colours shares a batch.
+const SLAT_SIZE := Vector3(1.8, 0.04, 0.12)
+var _missing: Dictionary[String, Array] = {}
+var _slats: Dictionary[String, MultiMesh] = {}
+
+
 func _bench(p: Vector2, o: Vector2) -> void:
 	var yaw: float = atan2(-o.x, -o.y) + PI  # seat faces the road
 	var xf: Transform3D = _at(p, yaw)
 	var b: KitMesh.Builder = _builder(p)
 	var wood: String = ["paint:#7a5a3a", "paint:#5b6b3a", "paint:#3f5a6b"][_rng.randi() % 3]
-	var broken: bool = _rng.randf() < 0.25
+	# A quay can extend beyond the last surveyed block. Keep the draw
+	# even there, but never leave a seat without a crew able to mend it.
+	var key := layout.block_key_at(p.x, p.y)
+	var broken: bool = _rng.randf() < 0.25 and layout.blocks.has(key)
 	for k: int in 3:
+		var slat := xf * KitMesh.xf(Vector3(0, 0.45, -0.17 + k * 0.15))
 		if broken and k == 1:
+			if not _missing.has(wood):
+				_missing[wood] = []
+			_missing[wood].append({"key": key, "xf": slat})
 			continue
-		b.box(wood, Vector3(1.8, 0.04, 0.12), xf * KitMesh.xf(Vector3(0, 0.45, -0.17 + k * 0.15)), 0.01)
+		b.box(wood, SLAT_SIZE, slat, 0.01)
 	for k2: int in 2:
 		b.box(wood, Vector3(1.8, 0.11, 0.035), xf * KitMesh.xf(Vector3(0, 0.62 + k2 * 0.16, -0.3), Vector3(-12, 0, 0)), 0.01)
 	for sx: float in [-0.75, 0.75]:
@@ -291,22 +314,110 @@ func _bench(p: Vector2, o: Vector2) -> void:
 	_count("benches")
 
 
-func _bin(p: Vector2, o: Vector2) -> void:
-	var b: KitMesh.Builder = _builder(p)
+## Three small shared batches preserve the bins' footprints and seeded
+## placements. A closed recycling box fits the fallen can's original body.
+var _litter: Array[Dictionary] = []
+var _bags: MultiMesh
+var _fallen: MultiMesh
+var _boxes: MultiMesh
+
+
+func _bin_batch(label: String, b: KitMesh.Builder, n: int) -> MultiMesh:
+	var mesh := b.commit()
+	for i: int in mesh.get_surface_count():
+		mesh.surface_set_material(i, KitMat.for_key(mesh.surface_get_name(i), b.state, false))
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = mesh
+	mm.instance_count = n
+	mm.visible_instance_count = 0
+	var view := MultiMeshInstance3D.new()
+	view.name = label
+	view.multimesh = mm
+	# A town-wide batch must not cull a nearby bin on an outer street
+	# just because the last spill on the other bank moved its centre.
+	var radius := town_r + 2.0
+	view.custom_aabb = AABB(Vector3(-radius, -1.0, -radius), Vector3(2.0 * radius, 3.0, 2.0 * radius))
+	view.visibility_range_end = 230.0
+	view.visibility_range_end_margin = 20.0
+	view.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	view.set_meta("no_collide", true)
+	add_child(view)
+	return mm
+
+
+func _build_litter() -> void:
+	for wood: String in _missing:
+		var board := KitMesh.Builder.new(1, {}, state)
+		board.box(wood, SLAT_SIZE, Transform3D.IDENTITY, 0.01)
+		_slats[wood] = _bin_batch("SeatSlats%d" % _slats.size(), board, _missing[wood].size())
+	if _litter.is_empty():
+		return
+	var tipped := 0
+	for item: Dictionary in _litter:
+		if item.has("bin"):
+			tipped += 1
+	var b := KitMesh.Builder.new(1, {}, "broken")
+	b.cyl("paint:#141416", 0.21, 0.26, Transform3D.IDENTITY, 0.08, 8)
+	_bags = _bin_batch("Spills", b, _litter.size())
+	if tipped > 0:
+		b = KitMesh.Builder.new(2, {}, "broken")
+		b.cyl("paint:#2f6f73", 0.27, 0.85, KitMesh.xf(Vector3(0, 0.28, -0.425), Vector3(90, 0, 0)), 0.02, 12)
+		_fallen = _bin_batch("Tipped", b, tipped)
+		b = KitMesh.Builder.new(3, {}, "restored")
+		b.box_on("paint:#226665", Vector3(0.55, 0.49, 0.84), Vector3.ZERO, Vector3.ZERO, 0.04)
+		b.box_on("paint:#244043", Vector3(0.6, 0.06, 0.9), Vector3.UP * 0.49, Vector3.ZERO, 0.02)
+		b.box_on("paint:#98d1a3", Vector3(0.075, 0.015, 0.76), Vector3(0.16, 0.55, 0.0))
+		_boxes = _bin_batch("Recycling", b, tipped)
+	show_bin_repairs(null)
+
+
+func show_bin_repairs(life: TownLife) -> void:
+	for wood: String in _slats:
+		var fitted := 0
+		for seat: Dictionary in _missing[wood]:
+			if life and life.repair_mix(seat.key) >= 0.5:
+				_slats[wood].set_instance_transform(fitted, seat.xf)
+				fitted += 1
+		_slats[wood].visible_instance_count = fitted
+	if not _bags:
+		return
+	var bags := 0
+	var fallen := 0
+	var boxes := 0
+	for item: Dictionary in _litter:
+		if life and life.repair_mix(item.key) >= 0.5:
+			if item.has("bin"):
+				_boxes.set_instance_transform(boxes, item.bin)
+				boxes += 1
+			continue
+		_bags.set_instance_transform(bags, item.bag)
+		bags += 1
+		if item.has("bin"):
+			_fallen.set_instance_transform(fallen, item.bin)
+			fallen += 1
+	_bags.visible_instance_count = bags
+	if _fallen:
+		_fallen.visible_instance_count = fallen
+		_boxes.visible_instance_count = boxes
+
+
+func _bin(p: Vector2, _o: Vector2) -> void:
 	var col: String = ["paint:#2f4f3a", "paint:#2f6f73", "paint:#3a3d42"][_rng.randi() % 3]
 	var yaw: float = _rng.randf() * TAU
-	if _rng.randf() < 0.18:  # knocked over, lid off, its bag spilled
-		var xf: Transform3D = _at(p, yaw) * KitMesh.xf(Vector3(0, 0.28, 0), Vector3(0, 0, 90))
-		b.cyl(col, 0.27, 0.85, xf * KitMesh.xf(Vector3(0, -0.42, 0)), 0.02, 12)
-		b.cyl("paint:#141416", 0.24, 0.3, _at(p + o * 0.0 + Vector2(cos(yaw), sin(yaw)) * 0.75, yaw) * KitMesh.xf(Vector3(0, 0.0, 0)), 0.08, 8)
+	var key := layout.block_key_at(p.x, p.y)
+	if _rng.randf() < 0.18:
+		var spilled := p + Vector2(cos(yaw), sin(yaw)) * 0.75
+		_litter.append({"key": key, "bin": _at(p, yaw), "bag": _at(spilled, yaw)})
 		_collide(_at(p, yaw), Vector3(0.6, 0.55, 0.9))
 	else:
+		var b: KitMesh.Builder = _builder(p)
 		var xf2: Transform3D = _at(p, yaw)
 		b.cyl(col, 0.27, 0.82, xf2, 0.02, 12)
 		b.cyl("paint:#2c2e31", 0.3, 0.07, xf2 * KitMesh.xf(Vector3(0, 0.82, 0)), 0.02, 12)
 		b.box("paint:#2c2e31", Vector3(0.22, 0.04, 0.06), xf2 * KitMesh.xf(Vector3(0, 0.9, 0)), 0.01)
 		if _rng.randf() < 0.5:  # overflowing
-			b.cyl("paint:#141416", 0.2, 0.25, xf2 * KitMesh.xf(Vector3(0.05, 0.86, 0.02), Vector3(8, 0, 6)), 0.08, 8)
+			_litter.append({"key": key, "bag": xf2 * KitMesh.xf(Vector3(0.05, 0.86, 0.02), Vector3(8, 0, 6))})
 		_collide(xf2, Vector3(0.55, 0.9, 0.55))
 	obstacles.append(p)
 	_count("bins")
@@ -427,12 +538,27 @@ func _traffic_light(p: Vector2, ic: Vector2) -> void:
 	# Arm out over the road with the signal head hanging from it; a second head on the pole.
 	var arm_l: float = 4.2
 	b.rod("paint:#2c2e31", xf * Vector3(0, 4.4, 0), xf * Vector3(0, 4.55, -arm_l), 0.055, 8)
-	for at: Vector3 in [Vector3(0, 3.65, -arm_l + 0.3), Vector3(0.0, 2.6, 0.2)]:
-		var hx: Transform3D = xf * KitMesh.xf(at)
+	# The suspension pipe meets the sloping arm at the head's actual setback.
+	# Build in pole space so the clamp and light lean together on bent poles.
+	var head := Vector3(0, 3.65, -arm_l + 0.3)
+	var joint := Vector3(0, lerpf(4.4, 4.55, -head.z / arm_l), head.z)
+	# The arm runs diagonally. Aim the hanging head down the lane with
+	# the stop line below it, the lower one along the adjoining kerb.
+	var diagonal := to.x != 0.0 and to.y != 0.0
+	var hanging := xf * KitMesh.xf(head, Vector3.UP * (-45.0 if diagonal else 0.0))
+	var lower := xf * KitMesh.xf(Vector3.UP * 2.6, Vector3.UP * (-135.0 if diagonal else 0.0))
+	# The housing is 15 cm deep on each side. Seat its back 1 cm
+	# inside the 9 cm post and keep all three lenses clear of the steel.
+	lower = lower.translated_local(Vector3.FORWARD * 0.23)
+	b.rod("paint:#2c2e31", xf * (head + Vector3.UP * 0.44), xf * joint, 0.048, 8)
+	b.box("paint:#474b50", Vector3(0.16, 0.16, 0.21), xf * KitMesh.xf(joint), 0.02)
+	b.box("paint:#474b50", Vector3(0.19, 0.09, 0.21), hanging.translated_local(Vector3.UP * 0.49), 0.015)
+	b.rod("paint:#2c2e31", xf * Vector3(0, 3.79, 0), xf * Vector3(0, 4.44, -1.15), 0.04, 8)
+	for hx: Transform3D in [hanging, lower]:
 		b.box("paint:#2a2c30", Vector3(0.36, 0.95, 0.3), hx, 0.03)
 		var lens: Array[String] = ["trim:red", "trim:#ffb020", "trim:green"]
 		for k: int in 3:
-			b.cyl(lens[k], 0.1, 0.05, hx * KitMesh.xf(Vector3(0, 0.3 - k * 0.3, -0.15), Vector3(90, 0, 0)), 0.01, 12)
+			b.cyl(lens[k], 0.1, 0.05, hx * KitMesh.xf(Vector3(0, 0.3 - k * 0.3, -0.14), Vector3(-90, 0, 0)), 0.01, 12)
 			b.box("paint:#2a2c30", Vector3(0.26, 0.04, 0.16), hx * KitMesh.xf(Vector3(0, 0.42 - k * 0.3, -0.22)), 0.01)
 	_collide(_at(p, 0.0), Vector3(0.26, 4.6, 0.26))
 	_count("traffic_lights")
@@ -543,61 +669,37 @@ func _in_building(b: Dictionary, p: Vector2, grow: float) -> bool:
 	return false
 
 
+func show_vehicle_repairs(life: TownLife) -> void:
+	_parking.show_repairs(life)
+
+
 ## A wrecked car at p, its length along local Z after `yaw`. Kinds: sedan, hatchback, van.
 ## Some lost their wheels (sitting on the ground, nose down), a few lie on their roof.
 func _car(p: Vector2, yaw: float) -> void:
 	for o: Vector2 in obstacles:
 		if o.distance_squared_to(p) < 9.0:
 			return
-	var b: KitMesh.Builder = _builder(p, true)
+	# Keep the original random draws and footprint for seeded street layouts.
 	var kind: int = _rng.randi() % 3
-	var paint: String = "paint:" + CAR_COLS[_rng.randi() % CAR_COLS.size()]
-	var L: float = [4.3, 3.8, 4.8][kind]
-	var W: float = 1.78 if kind != 2 else 1.95
-	var wheels: bool = _rng.randf() > 0.3
-	var flipped: bool = _rng.randf() < 0.06
-	var lift: float = 0.0 if wheels else -0.2
-	var tilt := Vector3(_rng.randf_range(-3, 3), 0, _rng.randf_range(-4, 4)) if not wheels else Vector3.ZERO
-	var clr: float = 0.3
-	var body_h: float = 0.62 if kind != 2 else 0.9
-	var top: float = clr + body_h + [0.5, 0.55, 1.0][kind]
-	var root: Transform3D = _at(p, yaw) * KitMesh.xf(Vector3(0, lift, 0), tilt)
+	var paint := KitMat.color(CAR_COLS[_rng.randi() % CAR_COLS.size()])
+	var L: float = Parked.LENGTH[kind]
+	var W: float = Parked.WIDTH[kind]
+	var wheels := _rng.randf() > 0.3
+	var flipped := _rng.randf() < 0.06
+	var upright := _at(p, yaw)
+	var wreck := upright
+	var flats: Array[float] = []
+	if not wheels:
+		var tilt := Vector3(_rng.randf_range(-3, 3), 0, _rng.randf_range(-4, 4))
+		wreck *= KitMesh.xf(Vector3(0, -0.2, 0), tilt)
+	else:
+		for i in 4:
+			flats.append(0.06 if _rng.randf() < 0.4 else 0.0)
 	if flipped:
-		root = _at(p, yaw) * KitMesh.xf(Vector3(0, top - 0.02, 0), Vector3(0, 0, 180))
-	b.box(paint, Vector3(W, body_h, L), root * KitMesh.xf(Vector3(0, clr + body_h * 0.5, 0)), 0.09)
-	var cab_y: float = clr + body_h
-	match kind:
-		0:  # sedan: cabin in the middle, sloped glass front and back
-			b.box(paint, Vector3(W - 0.16, 0.5, L * 0.46), root * KitMesh.xf(Vector3(0, cab_y + 0.25, -0.1)), 0.08)
-			b.box("glass", Vector3(W - 0.24, 0.5, 0.05), root * KitMesh.xf(Vector3(0, cab_y + 0.22, L * 0.23 + 0.12), Vector3(-55, 0, 0)), 0.01)
-			b.box("glass", Vector3(W - 0.24, 0.45, 0.05), root * KitMesh.xf(Vector3(0, cab_y + 0.2, -L * 0.23 - 0.3), Vector3(50, 0, 0)), 0.01)
-			for sx: float in [-1.0, 1.0]:
-				b.box("glass", Vector3(0.03, 0.34, L * 0.4), root * KitMesh.xf(Vector3(sx * (W - 0.15) * 0.5, cab_y + 0.27, -0.1)), 0.005)
-		1:  # hatchback: cabin to the back
-			b.box(paint, Vector3(W - 0.14, 0.55, L * 0.55), root * KitMesh.xf(Vector3(0, cab_y + 0.27, -L * 0.2)), 0.08)
-			b.box("glass", Vector3(W - 0.24, 0.5, 0.05), root * KitMesh.xf(Vector3(0, cab_y + 0.24, L * 0.08 + 0.12), Vector3(-55, 0, 0)), 0.01)
-			for sx2: float in [-1.0, 1.0]:
-				b.box("glass", Vector3(0.03, 0.36, L * 0.42), root * KitMesh.xf(Vector3(sx2 * (W - 0.13) * 0.5, cab_y + 0.3, -L * 0.2)), 0.005)
-		_:  # van: a tall box, short bonnet
-			b.box(paint, Vector3(W - 0.06, 1.0, L * 0.78), root * KitMesh.xf(Vector3(0, cab_y + 0.5, -L * 0.11)), 0.08)
-			b.box("glass", Vector3(W - 0.2, 0.55, 0.05), root * KitMesh.xf(Vector3(0, cab_y + 0.6, L * 0.28 + 0.03), Vector3(-20, 0, 0)), 0.01)
-			for sx3: float in [-1.0, 1.0]:
-				b.box("glass", Vector3(0.03, 0.42, 0.7), root * KitMesh.xf(Vector3(sx3 * (W - 0.05) * 0.5, cab_y + 0.62, L * 0.18)), 0.005)
-	# Bumpers, lights, wheels.
-	for sz: float in [-1.0, 1.0]:
-		b.box("paint:#2c2e31", Vector3(W + 0.04, 0.16, 0.14), root * KitMesh.xf(Vector3(0, clr + 0.14, sz * (L * 0.5 + 0.02))), 0.04)
-		for sx4: float in [-1.0, 1.0]:
-			var lamp: String = "paint:#e8e2cf" if sz > 0.0 else "paint:#9a2a22"
-			b.box(lamp, Vector3(0.32, 0.12, 0.04), root * KitMesh.xf(Vector3(sx4 * (W * 0.5 - 0.25), clr + body_h - 0.16, sz * (L * 0.5 + 0.005))), 0.01)
-	if wheels:
-		for sx5: float in [-1.0, 1.0]:
-			for sz2: float in [-1.0, 1.0]:
-				var flat: float = 0.06 if _rng.randf() < 0.4 else 0.0
-				var wx: Transform3D = root * KitMesh.xf(Vector3(sx5 * (W * 0.5 - 0.02) - sx5 * 0.11, 0.33 - flat * 0.5, sz2 * L * 0.32), Vector3(0, 0, 90))
-				b.cyl("paint:#141416", 0.33, 0.22, wx * KitMesh.xf(Vector3(0, -0.11, 0)), 0.06, 14)
-				b.cyl("paint:#9a9c9e", 0.18, 0.24, wx * KitMesh.xf(Vector3(0, -0.12, 0)), 0.02, 10)
-	var h: float = clr + body_h + (1.0 if kind == 2 else 0.55)
-	_collide(_at(p, yaw), Vector3(W + 0.1, h, L + 0.1))
+		wreck = upright * KitMesh.xf(Vector3(0, Parked.HEIGHT[kind] - 0.02, 0), Vector3(0, 0, 180))
+	_parking.cars.append({"kind": kind, "key": layout.block_key_at(p.x, p.y), "paint": paint,
+		"upright": upright, "wreck": wreck, "flats": flats})
+	_collide(upright, Vector3(W + 0.1, 2.2 if kind == 2 else 1.47, L + 0.1))
 	prop_rects.append(_rect_of(p, Vector2(W, L), yaw))
 	obstacles.append(p)
 	_count("wrecks")
@@ -828,12 +930,14 @@ func _ship(shore: Array) -> void:
 # --- Flush ------------------------------------------------------------------------------------
 
 func _flush() -> void:
+	_parking.build(self, town_r)
+	_build_litter()
 	for pass_i: int in 2:
-		var d: Dictionary = _b if pass_i == 0 else _cars
+		var d: Dictionary = _b if pass_i == 0 else _boats
 		for c: Vector2i in d:
 			var b: KitMesh.Builder = d[c]
 			var mi := MeshInstance3D.new()
-			mi.name = ("Furniture_%d_%d" if pass_i == 0 else "Wrecks_%d_%d") % [c.x, c.y]
+			mi.name = ("Furniture_%d_%d" if pass_i == 0 else "Boats_%d_%d") % [c.x, c.y]
 			mi.mesh = b.commit()
 			KitMat.apply(mi, "broken" if pass_i == 1 else state, false)
 			mi.visibility_range_end = 230.0 if pass_i == 0 else 330.0
@@ -850,12 +954,8 @@ func _flush() -> void:
 		var pm := MeshInstance3D.new()
 		pm.name = "RoadPaint"
 		pm.mesh = _paint.commit()
-		var m := StandardMaterial3D.new()
-		m.vertex_color_use_as_albedo = true
-		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		m.roughness = 0.85
-		m.cull_mode = BaseMaterial3D.CULL_DISABLED
-		m.albedo_color = Color(0.86, 0.85, 0.8)
+		var m := ShaderMaterial.new()
+		m.shader = preload("res://art/shaders/road_paint.gdshader")
 		pm.material_override = m
 		pm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		pm.visibility_range_end = 260.0
@@ -863,4 +963,4 @@ func _flush() -> void:
 		pm.set_meta("no_collide", true)
 		add_child(pm)
 	_b.clear()
-	_cars.clear()
+	_boats.clear()

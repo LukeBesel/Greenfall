@@ -5,12 +5,10 @@ extends RefCounted
 ## audio/tunes_director.gd, a child of the Audio autoload, reached through the helpers below.
 ##
 ## - A song whose file is missing is skipped everywhere, so new MP3s can be dropped in by id.
-## - Songs with unlock "start" are owned at once; every other song is a CD found in the rubble of
-##   its planet (planet/cd_finds.gd). Owned CDs: GameState.flags.songs.found (in the order found).
-## - [v10snd] No song plays in the world before the first CD (first_cd_found). After it the
-##   background shuffle (pick_next) plays the songs that fit the planet and the moment (all of
-##   them while "shuffle_all" is on), and the radio (ui/tunes_picker.gd, N) plays a found song on
-##   repeat or the collection on shuffle, anywhere. The yard's CD player opens the same list.
+## - Songs with unlock "start" are owned at once. CDs come from rubble, treasure or a curiosity.
+##   Owned CDs live in GameState.flags.songs.found, in discovery order.
+## - The first CD starts the owned-song shuffle. Sunbaked travels with Lumi. Other CDs
+##   play on the yard's CD player, or anywhere after Glim's Music upgrade.
 
 const PATH: String = "res://data/songs.json"
 const DIR: String = "res://audio/songs/"
@@ -241,6 +239,8 @@ static func trim_db(id: String) -> float:
 static func moment_songs(moment: String, planet: String) -> Array[String]:
 	var out: Array[String] = []
 	for id: String in available():
+		if is_secret(id) and not is_found(id):
+			continue
 		if has_moment(id, moment) and (on_planet(id, planet) or planets_of(id).is_empty()):
 			out.append(id)
 	return out
@@ -356,6 +356,65 @@ static func is_start(id: String) -> bool:
 	return str(song(id).get("unlock", "cd")) == "start"
 
 
+## A curiosity's saved flag is its receipt, even if the player discovers
+## the secret before the first CD, or the audio is missing from this build.
+static func is_secret(id: String) -> bool:
+	return song(id).has("secret")
+
+
+## Cradle Mode brings the music discovery along without completing the
+## underlying local curiosity in another world.
+static func secret_earned(id: String) -> bool:
+	var flag := str(song(id).get("secret", ""))
+	if flag.is_empty():
+		return false
+	var receipts: Variant = st().get("secrets")
+	return bool(GameState.flags.get(flag, false)) or (receipts is Array and flag in receipts)
+
+
+static func secret_source(id: String) -> String:
+	match str(song(id).get("secret", "")):
+		"jukebox_encore":
+			return TranslationServer.translate("The Last Jukebox")
+		"egg_lost_cat":
+			return TranslationServer.translate("Lost: Biscuit")
+	return ""
+
+
+static func secret_hint(id: String) -> String:
+	if not is_secret(id) or is_found(id):
+		return ""
+	var flag := str(song(id)["secret"])
+	if secret_earned(id):
+		return TranslationServer.translate("Hidden CD! Find Sunbaked by the landing pad.") if not first_cd_found() else ""
+	match flag:
+		"jukebox_encore":
+			if bool(GameState.flags.get("egg_jukebox", false)):
+				return TranslationServer.translate("Thump the jukebox again.")
+			return TranslationServer.translate("Wake the jukebox in Old Town.")
+		"egg_lost_cat":
+			var posters := EggCollect.count("lost_cat")
+			if posters >= 3:
+				return TranslationServer.translate("Find Biscuit and pet him.")
+			return TranslationServer.translate("Read the lost cat posters in Old Town (%d/3).") % posters
+	return ""
+
+
+## Reconcile earned bonus CDs on pickup and Continue. The first song keeps
+## playing and the radio stays on the player's chosen mode.
+static func collect_secret_cds(quiet: bool = false) -> void:
+	if not first_cd_found():
+		return
+	for entry: Dictionary in songs():
+		if not entry.has("secret"):
+			continue
+		var id := str(entry["id"])
+		if not secret_earned(id) or not has_file(id) or not grant(id, true):
+			continue
+		if not quiet:
+			EventBus.toast.emit(discovery_text(id), "story")
+
+
 static func is_found(id: String) -> bool:
 	if song(id).is_empty():
 		return false
@@ -379,13 +438,24 @@ static func found_count() -> int:
 static func grant(id: String, quiet: bool = false) -> bool:
 	if song(id).is_empty() or is_found(id):
 		return false
+	if is_secret(id) and (not first_cd_found() or not secret_earned(id) or not has_file(id)):
+		return false
 	(st()["found"] as Array).append(id)
+	_drop_owned_previews()
 	GameState.inc_stat("cds_found")
 	print("[tunes] CD found: %s" % id)
 	if not quiet:
-		EventBus.toast.emit(toast_text(id), "info" if Once.take("toast_first_cd") else "reward")  # [v4calm] the first CD only
+		EventBus.toast.emit(discovery_text(id), "story")
 		Audio.play("find_rare", 1.0, -6.0)  # [finds] a CD found in the rubble (CdFinds.take); the first CD is quiet here
 	return true
+
+
+static func discovery_text(id: String) -> String:
+	var key := Settings.glyph("open_radio")
+	var hint := TranslationServer.translate("Press %s at the CD player. Juno’s Music upgrade lets you play anywhere.") % key
+	if glim_music():
+		hint = TranslationServer.translate("Press %s to play it anywhere.") % key
+	return toast_text(id) + ". " + hint
 
 
 static func toast_text(id: String) -> String:
@@ -469,6 +539,14 @@ static func held() -> Array:
 	return st_["scratched"]
 
 
+## A permanent unlock (including another planet's library) frees up its old case slots.
+static func _drop_owned_previews() -> void:
+	var case: Array = held()
+	for i: int in range(case.size() - 1, -1, -1):
+		if is_found(str(case[i])):
+			case.remove_at(i)
+
+
 static func case_size() -> int:
 	return int(scratch_cfg().get("case_size", 4))
 
@@ -479,25 +557,23 @@ static func case_full() -> bool:
 
 ## Keeps a scratched CD for later (false when the case is full or the song is owned already).
 static func hold(id: String) -> bool:
-	if case_full() or is_found(id) or song(id).is_empty():
+	if case_full() or is_found(id) or is_secret(id) or song(id).is_empty():
 		return false
 	held().append(id)
+	CdFinds.pending().erase("s:" + id)
 	return true
 
 
 ## Songs a scratched CD may carry on `planet`: ones you don't own yet (files present), not
-## already in your case. Other planets' songs first; never an owned song.
+## already in your case. A scratched CD previews another planet.
 static func scratch_candidates(planet: String) -> Array[String]:
 	var other: Array[String] = []
-	var here: Array[String] = []
 	for id: String in available():
-		if is_found(id) or id in held() or cd_hidden(id):  # [one planet] its intact CD can't be found: no scratched one either
+		if id == first_cd_id() or is_secret(id) or is_found(id) or id in held() or cd_hidden(id):
 			continue
-		if home(id) == planet:
-			here.append(id)
-		else:
+		if home(id) != planet:
 			other.append(id)
-	return other if not other.is_empty() else here
+	return other
 
 
 static func plays() -> Dictionary:
@@ -515,32 +591,47 @@ static func play_count(id: String) -> int:
 	return int(plays().get(id, 0))
 
 
-## Plays a held scratched CD once (it breaks at the end). False if not in the case.
-static func play_scratched(id: String) -> bool:
-	if not (id in held()) or not has_file(id):
+## Muting either slider must not silently spend the only listen.
+static func scratch_muted() -> bool:
+	return not Audio.music_enabled or Settings.master_volume <= 0.0001 or Settings.music_volume <= 0.0001
+
+
+## A full case can play a disc straight from its saved spot in the rubble.
+## Leave it there until it actually starts, just as a kept CD waits in the case.
+static func can_play_scratched(id: String, in_rubble: bool = false) -> bool:
+	if not first_cd_found() or is_secret(id) or is_found(id) or not has_file(id):
 		return false
+	if in_rubble:
+		var spot: Variant = CdFinds.pending().get("s:" + id)
+		return spot is Dictionary and bool(spot.get("scratched", false))
+	return id in held()
+
+
+static func play_scratched(id: String, in_rubble: bool = false) -> bool:
 	var d: Node = director()
-	if d == null:
+	return d != null and bool(d.call("play_once", id, in_rubble))
+
+
+## Spend exactly one physical copy before any start signal can trigger a save.
+## The end-of-song effect never modifies the save that happens to be open then.
+static func spend_scratched(id: String, in_rubble: bool) -> bool:
+	if not can_play_scratched(id, in_rubble):
 		return false
-	return bool(d.call("play_once", id))
-
-
-## The scratched CD finished: it breaks and leaves the case.
-static func break_scratched(id: String) -> void:
-	var h: Array = held()
-	var i: int = h.find(id)
-	if i >= 0:
-		h.remove_at(i)
+	if in_rubble:
+		CdFinds.pending().erase("s:" + id)
+	else:
+		held().erase(id)
 	note_play(id)
 	GameState.inc_stat("scratched_cds_played")
+	return true
 
 
-## CDs still to find on a planet (files present, not owned), data order.
+## CDs still in the ground (rubble and treasures), in data order.
 static func cds_left(planet: String) -> Array[String]:
 	var out: Array[String] = []
 	for s: Dictionary in songs():
 		var id: String = str(s["id"])
-		if str(s.get("unlock", "cd")) == "cd" and str(s.get("found_on", "")) == planet and has_file(id) and not is_found(id):
+		if not s.has("secret") and str(s.get("unlock", "cd")) == "cd" and str(s.get("found_on", "")) == planet and has_file(id) and not is_found(id):
 			out.append(id)
 	return out
 
@@ -576,16 +667,8 @@ static func songs_by(artist_id: String) -> Array[String]:
 
 
 # --- The first CD and the radio (v10snd) ---------------------------------------------------
-## Owner, 2026-11-15: "the first song should play when you find a cd in the rubble close by at
-## the start. It should play sun baked and tell you when you find cds you can play at will ...
-## Just allow all songs to play at random for now but first song is after CD and player can play
-## sun baked whenever they want."
-## - No song plays in the world until the first CD is found (data/songs.json "first_cd": the song,
-##   where the disc lies; planet/cd_finds.gd puts it in the junk by the start pad).
-## - Finding it plays that song at once and opens the radio (ui/tunes_picker.gd, key N): any
-##   found song at will, stop, or back to the songs that come by themselves.
-## - From then on songs come up at random with quiet in between: every song with a file while
-##   "shuffle_all" is true ("for now"), else only the found ones.
+## The starting CD lies in the rubble near the pad. It plays once on discovery,
+## then joins the owned-song shuffle.
 ## State: GameState.flags.songs.first_cd (true once found). A save from before this rule that
 ## has already been played counts as found (adopt_old_save).
 
@@ -604,9 +687,9 @@ static func first_cd_found() -> bool:
 	return first_cd_id() == "" or bool(st().get("first_cd", false))
 
 
-## Songs that may come up by themselves: all with a file ("shuffle_all"), else the found ones.
+## Both shuffle modes draw only from the player's playable collection.
 static func shuffle_pool() -> Array[String]:
-	return available() if bool(cfg().get("shuffle_all", false)) else found()
+	return found()
 
 
 ## The radio is open: the first CD is found, or any CD ([treasures] one hidden at a base, found
@@ -628,16 +711,17 @@ static func find_first_cd() -> bool:
 	var d: Node = director()
 	if d:
 		d.call("play_now", id)
+	collect_secret_cds()
 	return true
 
 
-## The one line shown with the first CD (planet/cd_finds.gd shows it on a card with a CD picture).
-## Owner: "tell you when you find cds you can play at will through glim". Glim is built later.
+## Pause's radio button becomes Juno settings once the companion is built.
 static func first_cd_text(id: String) -> String:
-	var t: String = TranslationServer.translate("You found a CD: %s. Press %s to play it any time.") % [TranslationServer.translate(title(id)), Settings.glyph("open_radio")]
-	if glim_built():
-		return t + " " + TranslationServer.translate("Glim is your radio.")
-	return t + " " + TranslationServer.translate("Glim will be your radio when you build it.")
+	var heading := TranslationServer.translate("New CD: %s by %s") % [TranslationServer.translate(title(id)), TranslationServer.translate(artist_name(id))]
+	if Settings.last_input_pad:
+		var item := TranslationServer.translate("Juno settings") if glim_built() else TranslationServer.translate("Radio")
+		return heading + "\n" + TranslationServer.translate("Pause") + " > " + item
+	return heading + "\n" + TranslationServer.translate("Replay anywhere with %s. Juno’s Music upgrade carries other CDs.") % Settings.glyph("open_radio")
 
 
 ## A save made before the first-CD rule: one that has been played (a clean hex, or the songs it
@@ -645,15 +729,16 @@ static func first_cd_text(id: String) -> String:
 ## songs that used to be owned from the start ("first_cd".old_start). A new game gets the CD.
 static func adopt_old_save() -> void:
 	var d: Dictionary = st()
-	if d.has("first_cd") or first_cd_id() == "":
-		return
-	var played: bool = float(GameState.stats.get("hexes_cleaned", 0.0)) >= 1.0 or not (d["found"] as Array).is_empty()
-	d["first_cd"] = played
-	if played:
-		for id: Variant in [first_cd_id()] + (first_cd_cfg().get("old_start", []) as Array):
-			if not song(str(id)).is_empty() and not is_found(str(id)):
-				(d["found"] as Array).append(str(id))
-		print("[tunes] an earlier save: the first CD counts as found")
+	if not d.has("first_cd") and first_cd_id() != "":
+		var played: bool = float(GameState.stats.get("hexes_cleaned", 0.0)) >= 1.0 or not (d["found"] as Array).is_empty()
+		d["first_cd"] = played
+		if played:
+			for id: Variant in [first_cd_id()] + (first_cd_cfg().get("old_start", []) as Array):
+				if not song(str(id)).is_empty() and not is_found(str(id)):
+					(d["found"] as Array).append(str(id))
+			print("[tunes] an earlier save: the first CD counts as found")
+	_drop_owned_previews()
+	collect_secret_cds(true)
 
 
 # --- Shuffle -----------------------------------------------------------------------------
@@ -756,7 +841,7 @@ static func _weighted(pool: Array[String], recent: Array, rng: RandomNumberGener
 # --- Glim's Music upgrade (wt/buddy; looked up at runtime so either branch runs alone) --
 
 static func glim_music() -> bool:
-	if DevHooks.has("glim-music") or radio_open():  # [v10snd] the radio goes everywhere from the first CD
+	if DevHooks.has("glim-music"):
 		return true
 	if not _glim_checked:
 		_glim_checked = true
@@ -780,6 +865,33 @@ static func now_playing() -> String:
 	return str(d.call("current")) if d else ""
 
 
+## A skip follows the same collection order as the picker. An uncollected
+## track, held preview or out-of-range deck never becomes a shortcut.
+static func adjacent(id: String, step: int) -> String:
+	if id.is_empty() or step == 0 or not first_cd_found():
+		return ""
+	var pool := found()
+	if first_cd_id() in pool:
+		pool.erase(first_cd_id())
+		pool.push_front(first_cd_id())
+	var i := pool.find(id)
+	if i < 0:
+		return ""
+	for n in range(1, pool.size()):
+		var next: String = pool[posmod(i + signi(step) * n, pool.size())]
+		if can_play(next):
+			return next
+	return ""
+
+
+static func skip_track(step: int) -> bool:
+	var deck := director()
+	if not deck or not deck.on_air() or deck.scratch_busy():
+		return false
+	var choice := adjacent(now_playing(), step)
+	return not choice.is_empty() and Radio.play(choice)
+
+
 ## Tempo of the song playing now (Glim bobs to it). 100 when none.
 static func bpm() -> float:
 	var id: String = now_playing()
@@ -787,7 +899,7 @@ static func bpm() -> float:
 
 
 ## [tunes] The title screen's songs: the owned songs of the save shown on the title (start songs
-## plus its found CDs), or on a brand-new save any song. [v1menu] The main theme first every time
+## plus its found CDs), or on a brand-new save just the main theme. [v1menu] The main theme first every time
 ## the game opens, then pick_main_rule.
 static func setup_title(save: Dictionary) -> void:
 	var d: Node = director()
@@ -803,9 +915,8 @@ static func setup_title(save: Dictionary) -> void:
 		for id: String in available():
 			if is_start(id) or (got is Array and id in (got as Array)):
 				pool.append(id)
-	else:
-		pool = available()
-		main_w = 3.0
+	elif has_file(main_id()):
+		pool.append(main_id())
 
 	if not _title_opened:  # [v1menu] the main theme first whenever the game opens
 		_title_opened = true
@@ -827,9 +938,27 @@ static func context() -> String:
 	return str(d.get("context")) if d else ""
 
 
-## The CD player / Glim: play one owned song on repeat. False if not owned or missing.
+static func can_play_anywhere(id: String) -> bool:
+	if not first_cd_found():
+		return false
+	if id == SHUFFLE:
+		return glim_music() and not found().is_empty()
+	return is_found(id) and has_file(id) and (id == first_cd_id() or glim_music())
+
+
+## Never trust the menu used to reach this list. Check the live yard interaction.
+static func can_play(id: String) -> bool:
+	if can_play_anywhere(id):
+		return true
+	if not first_cd_found() or (id != SHUFFLE and (not is_found(id) or not has_file(id))):
+		return false
+	var d := director()
+	var deck: Radio = d.get("radio_source") as Radio if d else null
+	return is_instance_valid(deck) and deck.in_reach() and (id != SHUFFLE or not found().is_empty())
+
+
 static func play(id: String) -> bool:
-	if not is_found(id) or not has_file(id):
+	if not can_play(id):
 		return false
 	var d: Node = director()
 	if d:
@@ -838,10 +967,8 @@ static func play(id: String) -> bool:
 
 
 ## Every owned song back to back, at random.
-static func shuffle() -> void:
-	var d: Node = director()
-	if d:
-		d.call("set_radio", SHUFFLE)
+static func shuffle() -> bool:
+	return play(SHUFFLE)
 
 
 ## [v6sound] A story moment ("launch", "ending", "base_restored"): plays one of the songs marked

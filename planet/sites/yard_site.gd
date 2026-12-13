@@ -228,6 +228,10 @@ func _build(bench: Node3D) -> void:
 	var fab_slot: Node3D = _slot("fabricator")
 	_fabricator = FabricatorModel.new()
 	fab_slot.add_child(_fabricator)
+	world.set_meta("builder_table", _fabricator)
+	var line := BotFabricator.of(world)
+	if line:
+		line.bind_table(_fabricator)
 	# The escape pod in its crash site (story/intro.gd's pod, story/crash_site.gd), hatch open.
 	await BuildBudget.check("yard site")  # [v5load]
 	var pod_slot: Node3D = _slot("pod")
@@ -397,7 +401,8 @@ static func bin_bay(dep: Vector3, bin: Vector3) -> Node3D:
 	# [art-bases] Owner's rule: nothing works when you land. The bay's lamp is dark until this base has
 	# power (YardSite.bay_power: once the base's workbench is fixed or woken).
 	YardArt.set_powered(post, false)
-	YardArt.solid(post, Vector3(0.3, 2.0, 0.3), Vector3(0, 1.0, 0), "PostBody")
+	var body := YardArt.solid(post, Vector3(0.3, 2.0, 0.3), Vector3(0, 1.0, 0), "PostBody")
+	body.add_to_group(&"yard_post_body")
 	return bay
 
 

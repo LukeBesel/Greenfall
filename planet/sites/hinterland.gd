@@ -335,6 +335,13 @@ func _candidate(c: int) -> Array:
 	var v: Variant = _cand.get(c)
 	if v == null:
 		v = _decide_alone(c)
+		# Cross streets can meet the lane, but keep sheds, fences and
+		# dead-end barriers out of it before registering any collision.
+		if terrain.service_clear_m > 0.0:
+			for item: Array in v:
+				if int(item[0]) != K_TRACK and terrain.on_service_road((item[1] as Transform3D).origin, (item[2] as Vector2).length() * 0.5):
+					v = (v as Array).filter(func(entry: Array) -> bool: return int(entry[0]) == K_TRACK)
+					break
 		_cand[c] = v
 	return v
 

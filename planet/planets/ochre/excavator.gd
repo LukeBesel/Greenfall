@@ -178,6 +178,10 @@ static func build(groups: Dictionary, xf: Transform3D, mats: Dictionary, kind: S
 		if kind == "fallen":
 			wheel.position = tip + Vector3(3.0, 1.2, 4.0)
 			wheel.rotation = Vector3(deg_to_rad(84.0), deg_to_rad(10.0), 0.0)
+			# The teeth and planter rims extend beyond the ring. The two
+			# warning boards beside them stand another four metres out.
+			(groups[g] as Node3D).set_meta("guide_disc", {
+				"center": xf * wheel.position, "radius": (WHEEL_R + 2.25) * xf.basis.x.length() + 4.0})
 		(nodes[g] as Node3D).add_child(wheel)
 		_wheel(wheel, mats, kind == "fallen" or g == "ruin", rng)
 		if g == "up":

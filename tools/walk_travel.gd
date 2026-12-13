@@ -30,7 +30,7 @@ extends RefCounted
 ## --walk-travel-midflight: the pause key in the middle of a hop (the flight waits under the menu,
 ## closing it gives no control in the air), then Quit and Continue mid-flight and during the landing:
 ## Lumi stands on the ground by the rocket's pad each time (_midflight).
-## --walk-travel-save: stops at station 2 mid-chain (two hexes cleaned) and saves; a second run
+## --walk-travel-save: saves at station 2 after starting its crew and cleaning two hexes. A second run
 ## with --walk-travel-resume (same --save-dir, no --fresh) checks the station came back and finishes it.
 ## tools/check_exit.sh runs all three.
 
@@ -85,7 +85,12 @@ static func run_dev(so: SliceOrbit) -> void:
 			str((w.get("fleet") as Fleet).robot_total()) if w.get("fleet") is Fleet else "?"])
 		tree.quit(0)
 		return
-	if DevHooks.has("walk-travel-planet"):  # [v14travel] off Verdance and back (tools/walk_bases.gd)
+	if DevHooks.has("fresh") and not Hub.rocket_built():
+		WalkBellford.stage_route()
+	if DevHooks.has("walk-travel-returns"):
+		await Loader.wait_done()
+		await WalkBases.returns(so)
+	elif DevHooks.has("walk-travel-planet"):  # [v14travel] off Verdance and back (tools/walk_bases.gd)
 		await WalkBases.planet_trip(so)
 	elif DevHooks.has("walk-travel-all"):  # [v14travel] every base, both ways, a reload at each (tools/walk_bases.gd)
 		await WalkBases.run(so)
@@ -162,13 +167,13 @@ static func _station_two(so: SliceOrbit) -> void:
 	await _fly_by_click(so, site, true)
 	_check(GameState.stats.get("hubs_seen", 0) >= 1 and str(ob.current().get("id", "")) == "hub_wake_2",
 		"landed: hubs_seen 1, the card says '%s'" % ob.texts(ob.current())[0])
-	# 4. The station's chain: clean 4 hexes, with the hex outlined (not a beam on the landmark).
+	# 4. The station's first clean step, with the hex outlined.
 	for k: int in 12:  # the card's next-step beat first
 		await _wait(tree, 0.5)
 		if ob.target_hex >= 0:
 			break
 	var st: Dictionary = hp.current_step(site)
-	_check(str(st.get("do", "")) == "clean" and hp.card_text.contains("0 / %d" % int(st.get("need", 0))),
+	_check(st.get("do", "") == "clean" and int(st["have"]) == 0 and hp.card_text.contains(hp.step_text(site, st)),
 		"the station's card: '%s'" % hp.card_text)
 	tgt = ob.step_target(ob.current())
 	_check(str(tgt.get("to", "")) == "hex" and ob.target_hex >= 0 and _in_region(os_, site, ob.target_hex),
@@ -176,16 +181,11 @@ static func _station_two(so: SliceOrbit) -> void:
 	_count_hexes(so, ob, p, site)
 	await _wait(tree, 4.0)
 	await _shot(tree, "2_station_card")
-	# Real scooping at the station: the hexes the card outlines, one after another, chest pressed
-	# into bales and set down as it fills (two first when the run stops to save).
-	var parts0: float = GameState.get_currency("parts").to_float()
-	var want: int = 2 if DevHooks.has("walk-travel-save") else int(st.get("need", 4))
-	var got: int = await _clean_real(so, site, want, 900.0)
-	st = hp.current_step(site)
-	var counted: int = int(st.get("have", 0)) if str(st.get("do", "")) == "clean" else want
-	_check(got >= want and counted >= want, "%d hexes cleaned by real scooping: the card counts %d (step now '%s')" % [got, counted, hp.card_text])
-	print("%s   Parts found while cleaning here: %+.0f" % [TAG, GameState.get_currency("parts").to_float() - parts0])
-	if DevHooks.has("walk-travel-save"):
+	var stop_at: int = 2 if DevHooks.has("walk-travel-save") else 0
+	if not await _prepare_station(so, site, true, stop_at):
+		return
+	if stop_at > 0:
+		_check(int(hp.crew_summary(site).get("robots", 0)) >= 1, "the local crew is working before the save")
 		print("%s saved mid-chain at site %d: %s" % [TAG, site, str(SaveManager.save_game())])
 		return
 	if DevHooks.has("walk-travel-pad"):  # the controller pass: the wake by A, then stop
@@ -197,6 +197,57 @@ static func _station_two(so: SliceOrbit) -> void:
 	await _fly_by_click(so, 0, false)
 	_check(hp.site == 0 or os_.sm.nearest == 0, "with no cubes the rocket flies home (at site %d)" % os_.sm.nearest)
 	await _home_check(so, yard_had, yard_shown, "home from station 2")
+
+
+## Follow the card through cleanup, machines and the first local robot. The cleanup targets
+## on either side of building the crew are both totals since arrival, including on Continue.
+static func _prepare_station(so: SliceOrbit, site: int, real_clean: bool, stop_at: int = 0, must_sell: bool = false) -> bool:
+	var hp: HubPurpose = so.sites.purpose
+	var tree: SceneTree = so.w.get_tree()
+	var sold: bool = false
+	for k: int in HubPlan.chain(hp.planet, site).size() + 1:
+		var st: Dictionary = hp.current_step(site)
+		match str(st.get("do", "")):
+			"clean":
+				var target: int = int(st["need"])
+				if stop_at > 0:
+					target = mini(target, stop_at)
+				if real_clean:
+					var parts0: float = GameState.get_currency("parts").to_float()
+					await _clean_real(so, site, target, 900.0)
+					print("%s   Parts found while cleaning here: %+.0f" % [TAG, GameState.get_currency("parts").to_float() - parts0])
+				else:
+					# A resumed save can have fewer clean hexes on the ground than its best.
+					_clean_cells(so.sites, site, target - hp.cleaned_here(site))
+				await _wait(tree, 1.2)
+				var count: int = _station_cleaned(hp, site)
+				_check(count >= target, "site %d has %d / %d clean hexes since arrival ('%s')" % [site, count, target, hp.card_text])
+				if count < target:
+					return false
+				if stop_at > 0 and target == stop_at:
+					return true
+			"build":
+				if not sold:
+					await _far_sell(so, site, real_clean or must_sell)
+					sold = true
+				var id: String = str(st["id"])
+				await _build_spot(so, site, id)
+				if real_clean and id == "bench" and not FarYard.is_built(site, "locker"):
+					await _build_spot(so, site, "locker", false)
+				await _wait(tree, 1.2)
+			"robot":
+				await _robot_step(so, site)
+			_:
+				if stop_at > 0:
+					var reached: bool = _station_cleaned(hp, site) >= stop_at
+					_check(reached, "the station reached the save milestone")
+					return reached
+				return true
+		if hp.current_step(site) == st:
+			_check(false, "site %d stalled on %s" % [site, str(st)])
+			return false
+	_check(false, "site %d did not finish its setup" % site)
+	return false
 
 
 ## The rest of a station's chain from wherever it stands, then the wake by E.
@@ -212,25 +263,9 @@ static func _finish_station(so: SliceOrbit, site: int, redirty: bool) -> void:
 	# card's road (the card is on another step) the base shows its own card and the landmark's mark,
 	# and draws no beam of its own.
 	var on_road: bool = str(ob.current().get("key", "")) == "hubs_woken"
+	if not await _prepare_station(so, site, false):
+		return
 	var st: Dictionary = hp.current_step(site)
-	if str(st.get("do", "")) == "clean":
-		_clean_cells(os_, site, int(st.get("need", 0)) - int(st.get("have", 0)))
-	await _wait(tree, 1.2)
-	st = hp.current_step(site)
-	var sold: bool = false
-	while str(st.get("do", "")) == "build":  # [v10base] the base's own machines on their marked spots: the Workbench, then the Bot Bay
-		if not sold:
-			await _far_sell(so, site, redirty)  # the stations played by real scooping have a bale to sell
-			sold = true
-		var bid: String = str(st.get("id", "bench"))
-		await _build_spot(so, site, bid)
-		if redirty and bid == "bench":  # station 2, played in full: the machine the player may add
-			await _build_spot(so, site, "locker", false)
-		await _wait(tree, 1.2)
-		st = hp.current_step(site)
-	if str(st.get("do", "")) == "robot":  # the base's first robot, at its own Bot Bay
-		await _robot_step(so, site)
-		st = hp.current_step(site)
 	if str(st.get("do", "")) == "outposts":
 		var op: Variant = hp.outpost_target()
 		var wt: Variant = ob.waypoint_target()
@@ -439,6 +474,30 @@ static func _junk_hex_near(so: SliceOrbit, site: int, at: Vector3, bin: Vector3)
 	return best
 
 
+## Check the route before moving into interaction range. The Bot Bay may
+## have just closed with Lumi still standing at its controls.
+static func _yard_guide(so: SliceOrbit, site: int, at: Vector3, job: String) -> void:
+	var ob := so.w.get("objectives") as Objectives
+	var p := so.w.get("patch") as Patch
+	if p.global_position.distance_to(at) < 6.0:
+		var pad := so.sites.sm.pad_xf(site)
+		var side := -1.0 if (at - pad.origin).dot(pad.basis.x) > 0.0 else 1.0
+		_stand(so, p, pad * Vector3(4.5 * side, 0, -3.0), at)
+		await _frames(so.w.get_tree(), 6)
+	var keep: Array[float] = [GameState.get_currency("cubes").to_float(), GameState.get_currency("parts").to_float()]
+	var bill := ob.step_price()
+	if not bill.is_empty():
+		_set_money(0.0, 0.0)
+		_check(ob.step_target(ob.current()).get("to") == "hex", "short of the %s price, the guide points to salvage" % job)
+		_set_money(float(bill.get("cubes", 0)), float(bill.get("parts", 0)))
+	var wt: Variant = ob.waypoint_target()
+	var distance := p.global_position.distance_to(at)
+	_check(distance >= 6.0 and wt is Vector3 and (wt as Vector3).distance_to(at) < 1.5,
+		"with the price, the beam marks %s from %.1f m away" % [job, distance])
+	if not bill.is_empty():
+		_set_money(keep[0], keep[1])
+
+
 ## The base's build step: the marked spot, its sign, the beam; E short of the price is refused with
 ## a line; E with the price builds the machine there; it then works (the bench opens by E).
 static func _build_spot(so: SliceOrbit, site: int, id: String, chain: bool = true) -> void:
@@ -454,16 +513,15 @@ static func _build_spot(so: SliceOrbit, site: int, id: String, chain: bool = tru
 		"the %s's build spot is marked on the pad, with its picture sign" % id)
 	if not (at is Vector3):
 		return
-	if chain:  # the base's chain asks for this one (the Locker and the Bot Bay are the player's choice)
+	if chain:  # the base's chain asks for this one (the Locker is optional)
 		for k: int in 12:  # the station card refreshes on its own poll
 			if hp.card_text.contains("marked spot"):
 				break
 			await _wait(tree, 0.25)
 		_check(hp.card_text.contains("marked spot"), "the base's card: '%s'" % hp.card_text)
 		await _wait(tree, 1.6)
-		var wt: Variant = ob.waypoint_target()
 		if str(ob.current().get("key", "")) == "hubs_woken":
-			_check(wt is Vector3 and (wt as Vector3).distance_to(at) < 1.5, "the beam stands on the build spot")
+			await _yard_guide(so, site, at, id + " build spot")
 		else:  # off the card's road: the one beam stays the card's; the spot's outline and sign and the base's card say it
 			_check(_off_road_guide(so, at), "off the card's road (card '%s'): the base's card names the build ('%s'), no beam stands on the spot" % [str(ob.current().get("id", "")), hp.card_text])
 	var a3: Vector3 = at
@@ -587,8 +645,10 @@ static func _robot_step(so: SliceOrbit, site: int) -> void:
 		return
 	var keep: Array[float] = [GameState.get_currency("cubes").to_float(), GameState.get_currency("parts").to_float()]
 	_check(hp.card_text.contains("Bot Bay"), "the robot step: the card asks for a robot at the Bot Bay ('%s')" % hp.card_text)
-	var wt: Variant = ob.waypoint_target()
-	_check(wt is Vector3 and (wt as Vector3).distance_to(bay.stand_point()) < 1.5, "the robot step: the beam stands in front of this base's Bot Bay")
+	if str(ob.current().get("key", "")) == "hubs_woken":
+		await _yard_guide(so, site, bay.stand_point(), "robot at the Bot Bay")
+	else:
+		_check(_off_road_guide(so, bay.stand_point()), "the base's card points to the Bot Bay while the beam stays on the mission")
 	# The price in hand before E, as a player walks up with it: the screen's rows refresh four times a
 	# second, so money given 4 frames before the click left the Scoopie's row "short" and the click was
 	# refused ("Not enough cubes or parts.") whenever Lumi came short of it (--walk-journey, a fresh game).
@@ -968,13 +1028,13 @@ static func _lift_off(so: SliceOrbit, to_site: int) -> bool:
 
 ## After a Continue from a save made in the air: Lumi on the ground by the rocket's pad, in control.
 static func _stock() -> Array:
-	return [GameState.get_currency("cubes").to_float(), GameState.get_currency("parts").to_float(), GameState.get_currency("seeds").to_float()]
+	return [GameState.get_currency("cubes").to_float(), GameState.get_currency("parts").to_float()]
 
 
 static func _after_air_reload(so: SliceOrbit, what: String, stock: Array) -> void:
 	var now: Array = _stock()
-	_check(absf(now[0] - stock[0]) < 0.5 and absf(now[1] - stock[1]) < 0.5 and absf(now[2] - stock[2]) < 0.5,
-		"%s: cubes, Parts and seeds as they were (%s -> %s)" % [what, str(stock), str(now)])
+	_check(absf(now[0] - stock[0]) < 0.5 and absf(now[1] - stock[1]) < 0.5,
+		"%s: money and Parts as they were (%s -> %s)" % [what, str(stock), str(now)])
 	var os_: OrbitSites = so.sites
 	var p: Patch = so.w.get("patch") as Patch
 	var at: int = os_.rocket_site()
@@ -1002,8 +1062,10 @@ static func _resume(so: SliceOrbit) -> void:
 		await tree.create_timer(0.5).timeout
 	_check(hp.site == site, "reloaded at Garden Row (at site %d)" % hp.site)
 	_check(str(ob.current().get("id", "")) == "hub_wake_2", "the card is still 'Wake station 2' (%s)" % str(ob.current().get("id", "")))
-	var st: Dictionary = hp.current_step(site)
-	_check(str(st.get("do", "")) == "clean" and int(st.get("have", 0)) >= 2, "the count came back: %d / %d" % [int(st.get("have", 0)), int(st.get("need", 0))])
+	var cleaned: int = _station_cleaned(hp, site)
+	_check(cleaned >= 2, "the count came back: %d / %d" % [cleaned, _station_goal(hp, site)])
+	_check(FarYard.is_built(site, "bench") and FarYard.is_built(site, "bot_bay") and int(hp.crew_summary(site).get("robots", 0)) >= 1,
+		"the Workbench, Bot Bay and local crew came back")
 	_check(os_.rocket_spot.visible and os_.rocket_site() == site, "the rocket waits on this station's pad")
 	await _finish_station(so, site, false)
 
@@ -1019,7 +1081,7 @@ static func _after_end(so: SliceOrbit) -> void:
 	await _wait(tree, 20.0)
 	var hd: HomewardDirector = HomewardDirector.of(w)
 	_check(hd != null and (hd.tbc == null or not hd.tbc.is_open) and not tree.paused, "no end card on load")  # [planets]
-	_check(Homeward.drive() >= 5 and HubPlan.restored_main(os_.sm.planet_id) == 6 and Homeward.stored_pct(0) >= 0.25, "the drive, the six stations and the 25% are kept")
+	_check(Homeward.drive() >= 5 and HubPlan.restored_main(os_.sm.planet_id) == 6 and Homeward.stored_pct(0) >= Homeward.leave_pct(0), "the drive, the six stations and the 15% are kept")
 	var gid: String = str(ob.current().get("id", ""))
 	_check(gid != "" and gid != "ending_home" and gid != "home_drive_5", "the card goes on ('%s')" % gid)
 	await _wait_beat(tree)  # a Bloom Core film may play after the load (seen once on a busy machine): a player watches it
@@ -1269,8 +1331,9 @@ static func _late(so: SliceOrbit) -> void:
 	await _wait(tree, 4.0)
 	await _shot(tree, "clean_step_%d" % site)
 	_count_hexes(so, ob, p, site)
-	var got: int = await _clean_real(so, site, 4, 900.0)
-	_check(got >= 4, "%d hexes cleaned by real scooping at Stack Works" % got)
+	if not await _prepare_station(so, site, true):
+		return
+	_check(_station_cleaned(hp, site) >= _station_goal(hp, site), "Stack Works meets its cleanup goal")
 	await _outpost_repair(so, site)  # not in its chain: the one more station whose outpost is repaired by E
 	await _finish_station(so, site, true)
 	_check(HubPlan.restored_main(hp.planet) == HubPlan.main_total(hp.planet), "six of six stations awake")
@@ -1280,13 +1343,13 @@ static func _late(so: SliceOrbit) -> void:
 			break
 		await _wait(tree, 0.5)
 	_check(str(ob.current().get("id", "")) == "home_drive_5", "the card: '%s'" % ob.texts(ob.current())[0])
-	# [planets] The way off Verdance is 25% of it clean (the HUD %), not the six stations: held
+	# [planets] The way off Verdance is 15% of it clean (the HUD %), not the six stations: held
 	# here as a player at this step has it (the pacing runs measure the %; tools/walk_planets.gd
-	# plays the gate itself, below and at 25%).
+	# plays the gate itself, below and at 15%).
 	_check(not Homeward.system_open() or Homeward.leave_ready(0), "six stations alone don't open the way")
-	Homeward.hud_override = 0.26
+	Homeward.hud_override = Homeward.leave_pct(0)
 	await _wait(tree, 1.0)
-	_check(Homeward.system_open(), "25% of Verdance opens the way off it")
+	_check(Homeward.system_open(), "15% of Verdance opens the way off it")
 	var dc: Dictionary = Homeward.next_drive().get("cost", {})
 	_set_money(float(dc.get("cubes", 0)) + 1000.0, float(dc.get("parts", 0)) + 10.0)
 	await _wait(tree, 1.6)
@@ -1335,7 +1398,7 @@ static func _late(so: SliceOrbit) -> void:
 # --- Steps ---------------------------------------------------------------------------------------
 
 ## E at the rocket, a click on the station's Fly button, E skips the flight; checks the landing.
-static func _fly_by_click(so: SliceOrbit, to_site: int, first: bool) -> void:
+static func _fly_by_click(so: SliceOrbit, to_site: int, first: bool, skip_covered: bool = false) -> void:
 	var w: Node = so.w
 	var tree: SceneTree = w.get_tree()
 	var os_: OrbitSites = so.sites
@@ -1407,13 +1470,15 @@ static func _fly_by_click(so: SliceOrbit, to_site: int, first: bool) -> void:
 	if b == null:
 		os_.picker.close()
 		return
-	var stock0: Array = [GameState.get_currency("cubes").to_float(), GameState.get_currency("parts").to_float(), 0.0]
+	var stock0: Array = _stock()
 	await _click(tree, b)
 	await _frames(tree, 3)
 	_check(os_.hop.flying, "the click on Fly lifts off")
 	os_.hop.nose_dot_min = 1.0
 	os_.hop.clear_min = INF
-	if DevHooks.has("walk-travel-back") and first:  # the whole flight, unskipped: the nose leads all the way
+	if DevHooks.has("walk-travel-returns"):
+		await WalkBases.watch_cover(so, to_site, skip_covered)
+	elif DevHooks.has("walk-travel-back") and first:  # the whole flight, unskipped
 		for k: int in 400:
 			if not os_.hop.flying:
 				break
@@ -1431,8 +1496,8 @@ static func _fly_by_click(so: SliceOrbit, to_site: int, first: bool) -> void:
 	await _wait_beat(tree)  # a Bloom Core film waits for the landing and may start with it: a player watches it
 	_check(not os_.hop.flying and p.visible and (p.input as PlayerInput).enabled and p.process_mode != Node.PROCESS_MODE_DISABLED,
 		"landed at %s: Lumi back in control (flying %s, shown %s, input %s, mode %d)" % [nm, os_.hop.flying, p.visible, (p.input as PlayerInput).enabled, p.process_mode])
-	var stock1: Array = [GameState.get_currency("cubes").to_float(), GameState.get_currency("parts").to_float(), 0.0]
-	_check(stock1[0] >= stock0[0] - 0.5 and stock1[1] >= stock0[1] - 0.5 and stock1[2] >= stock0[2] - 0.5, "the trip cost nothing (cubes, Parts, seeds %s -> %s)" % [str(stock0), str(stock1)])
+	var stock1: Array = _stock()
+	_check(stock1[0] >= stock0[0] - 0.5 and stock1[1] >= stock0[1] - 0.5, "the trip cost nothing (money and Parts %s -> %s)" % [str(stock0), str(stock1)])
 	_check(p.global_position.distance_to(os_.sm.pad_xf(to_site).origin) < 12.0, "Lumi stands by the pad (%.1f m)" % p.global_position.distance_to(os_.sm.pad_xf(to_site).origin))
 	if to_site > 0 and first:
 		await _shot(tree, "landed_%d" % to_site)
@@ -1492,6 +1557,19 @@ static func _scoop_real(so: SliceOrbit, p: Patch, hex: int = -1) -> void:
 	_check(n1 > n0 or f.removed_fraction(h) > r0, "real scoops at the station take its junk (%d pieces, hex %.0f%% -> %.0f%%)" % [int(n1 - n0), r0 * 100.0, f.removed_fraction(h) * 100.0])
 
 
+## Cleanup progress survives regrowth and does not reset when the card switches to a build.
+static func _station_cleaned(hp: HubPurpose, site: int) -> int:
+	return maxi(hp.cleaned_here(site), int(HubPlan.peek(site).get("clean_best", 0)))
+
+
+static func _station_goal(hp: HubPurpose, site: int) -> int:
+	var total: int = 0
+	for step: Dictionary in HubPlan.chain(hp.planet, site):
+		if step["do"] == "clean":
+			total = maxi(total, int(step.get("hexes", 8)))
+	return total
+
+
 ## The station's finishable hexes near the pad (HexAudit.far_hub: with the player's Lift, the
 ## 95% rule and the leftover rule), at least the chain's count within 100 m.
 static func _count_hexes(so: SliceOrbit, ob: Objectives, p: Patch, site: int) -> void:
@@ -1500,7 +1578,7 @@ static func _count_hexes(so: SliceOrbit, ob: Objectives, p: Patch, site: int) ->
 	var lines: PackedStringArray = []
 	var inv: Transform3D = (g.sites[site]["transform"] as Transform3D).affine_inverse()
 	var r: Array = HexAudit.far_hub(hl, g, g.field, site, int(g.sites[site]["cell"]), 100.0, Pace.lift_class(), inv, lines)
-	var need: int = int(so.sites.purpose.current_step(site).get("need", 4)) if str(so.sites.purpose.current_step(site).get("do", "")) == "clean" else 4
+	var need: int = _station_goal(so.sites.purpose, site)
 	_check(int(r[0]) >= need, "%d finishable hexes within 100 m of the pad (of %d dirty land hexes, Lift %d; the step needs %d)" % [r[0], r[1], Pace.lift_class(), need])
 
 
@@ -1556,9 +1634,9 @@ static func _clean_real(so: SliceOrbit, site: int, need: int, max_s: float) -> i
 	if InputMap.has_action("tool_scoop"):
 		await _tap(tree, "tool_scoop")
 	if DevHooks.has("walk-travel-shots"):  # pictures only: real scooping at 2 fps would take hours
-		_clean_cells(so.sites, site, need - int(hp.current_step(site).get("have", 0)))
+		_clean_cells(so.sites, site, need - hp.cleaned_here(site))
 		await _wait(tree, 1.0)
-		return need
+		return _station_cleaned(hp, site)
 	var t_end: float = float(GameState.stats.get("time_played", 0.0)) + max_s
 	var tries: Dictionary = {}
 	var hex_t: Dictionary = {}  # hex -> [tries, best removed]
@@ -1566,12 +1644,12 @@ static func _clean_real(so: SliceOrbit, site: int, need: int, max_s: float) -> i
 	var bales: int = 0
 	var repress: int = 0
 	var started: int = Time.get_ticks_msec()
+	var old_scale: float = Engine.time_scale
 	Engine.time_scale = 3.0
 	_send("scoop", true)
 	while true:
 		var st: Dictionary = hp.current_step(site)
-		var have: int = int(st.get("have", 0)) if str(st.get("do", "")) == "clean" else 99
-		if have >= need or float(GameState.stats.get("time_played", 0.0)) > t_end:
+		if st.get("do", "") != "clean" or int(st.get("have", 0)) >= need or float(GameState.stats.get("time_played", 0.0)) > t_end:
 			break
 		if p.compartment.fill >= p.capacity() * 0.9:
 			_send("scoop", false)
@@ -1648,9 +1726,8 @@ static func _clean_real(so: SliceOrbit, site: int, need: int, max_s: float) -> i
 		_stand(so, p, pp + side * 1.1, pp)
 		await _frames(tree, 8)
 	_send("scoop", false)
-	Engine.time_scale = 1.0
-	var st2: Dictionary = hp.current_step(site)
-	var got: int = int(st2.get("have", 0)) if str(st2.get("do", "")) == "clean" else need
+	Engine.time_scale = old_scale
+	var got: int = _station_cleaned(hp, site)
 	print("%s   real cleaning at site %d: %d hexes, %d pieces, %d bales, %.0f s of wall time" % [TAG, site, got, int(float(GameState.stats.get("junk_scooped", 0)) - n0), bales, (Time.get_ticks_msec() - started) / 1000.0])
 	return got
 
@@ -1671,19 +1748,8 @@ static func _outpost_no_parts(so: SliceOrbit, site: int) -> void:
 	var tree: SceneTree = w.get_tree()
 	var ob: Objectives = w.get("objectives") as Objectives
 	var hp: HubPurpose = so.sites.purpose
-	var st: Dictionary = hp.current_step(site)
-	if str(st.get("do", "")) == "clean":
-		_clean_cells(so.sites, site, int(st.get("need", 0)) - int(st.get("have", 0)))
-		await _wait(tree, 1.2)
-	var sold: bool = false
-	while str(hp.current_step(site).get("do", "")) == "build":  # [v10base] the base's own workbench and Bot Bay first
-		if not sold:
-			await _far_sell(so, site, true)
-			sold = true
-		await _build_spot(so, site, str(hp.current_step(site).get("id", "bench")))
-		await _wait(tree, 1.2)
-	if str(hp.current_step(site).get("do", "")) == "robot":
-		await _robot_step(so, site)
+	if not await _prepare_station(so, site, false, 0, true):
+		return
 	_check(str(hp.current_step(site).get("do", "")) == "outposts", "the chain reaches its outpost step")
 	await _wait(tree, 1.0)
 	await _shot(tree, "outpost_step_%d" % site)

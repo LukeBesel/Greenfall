@@ -18,6 +18,7 @@ uniform vec3 moon_dir = vec3(0.0, -1.0, 0.0);
 uniform float day = 1.0;          // 0 night .. 1 full day (at the camera)
 uniform float sun2_strength = 0.6;
 uniform float sun2_size = 0.55;   // companion disc, relative to the primary
+uniform mat3 world_to_stars = mat3(1.0);
 uniform float star_phi = 0.0;     // planet rotation phase: stars turn with the suns
 uniform float space = 0.0;        // 1 = seen from orbit: black space, stars and suns only
 uniform float haze = 1.0;         // 1 dusty (Act 1) .. 0 clear
@@ -26,6 +27,8 @@ uniform float haze = 1.0;         // 1 dusty (Act 1) .. 0 clear
 // more stars. SkyDirector.clarity_of(cleaned share).
 uniform float clarity = 0.0;
 uniform float morning = 0.0;      // [sky] 1 before noon: dawn takes a fresher, pinker palette than dusk
+uniform float harbour_sky = 0.0; // warm maritime light and stratified cloud banks
+uniform float cloud_scale = 1.0;  // finer cloud banks above the port
 uniform float clouds = 0.35;      // cloud cover 0..1
 uniform float cloud_t = 0.0;      // seconds (wind drift)
 uniform float storm = 0.0;        // dust storm 0..1
@@ -74,7 +77,8 @@ float fbm(vec3 p) {
 	return s;
 }
 
-vec3 star_dir(vec3 d) {
+vec3 star_dir(vec3 world_dir) {
+	vec3 d = world_to_stars * world_dir;
 	float cp = cos(-star_phi);
 	float sp = sin(-star_phi);
 	return vec3(cp * d.x + sp * d.z, d.y, -sp * d.x + cp * d.z);
@@ -153,7 +157,6 @@ void sky() {
 	vec3 night_col = mix(horizon_night, zenith_night, pow(h, 0.7)) * lift;
 	float s1e = dot(sun1_dir, up_dir);
 	float s2e = dot(sun2_dir, up_dir);
-	float low1 = (1.0 - smoothstep(0.0, 0.45, abs(s1e))) * smoothstep(-0.2, 0.0, s1e);  // (the clouds read it)
 	// [sky] Where the view looks round the horizon: 1 toward the sun, 0 away from it.
 	vec3 dh = d - up_dir * e;
 	vec3 sh = sun1_dir - up_dir * s1e;
@@ -197,7 +200,11 @@ void sky() {
 	// dusty air and tight in clean air. Low suns redden and dim through the long air path.
 	float a1 = 2.0 * asin(clamp(length(d - sun1_dir) * 0.5, 0.0, 1.0));
 	float a2 = 2.0 * asin(clamp(length(d - sun2_dir) * 0.5, 0.0, 1.0));
-	float r1 = 0.02;
+	// A little atmospheric enlargement over the port. Keep a small clear disc
+	// and let the light scatter in the vapour around it.
+	float coast = harbour_sky * (1.0 - space) * (1.0 - rain) * (1.0 - storm);
+	float low_day = coast * vis1 * (1.0 - smoothstep(0.12, 0.42, s1e));
+	float r1 = 0.02 + 0.003 * low_day;
 	float r2s = r1 * sun2_size;
 	float path1 = smoothstep(-0.02, 0.3, s1e);
 	vec3 ext1 = mix(vec3(1.0, 0.42, 0.16), vec3(1.0), path1 * (1.0 - 0.25 * haze));
@@ -209,9 +216,20 @@ void sky() {
 	// [sky] The golden hour's glow (Lucas's target: a warm sun breaking through the clouds): a
 	// low sun lights a broad warm patch of sky round itself, gold near, amber further out. It is
 	// part of the sky, so the clouds in front of it take it too (cloud_deck runs after this).
+	// At sea level the pink edge of the haze falls away rapidly into
+	// cooler sky. Preserve the fog colour immediately above the skyline.
+	float band = smoothstep(0.0, 0.07, h) * (1.0 - smoothstep(0.35, 0.64, h));
+	vec3 coast_colour = mix(vec3(1.0, 0.52, 0.27), vec3(1.0, 0.63, 0.49), smoothstep(0.055, 0.15, h));
+	coast_colour = mix(coast_colour, vec3(0.39, 0.43, 0.73), smoothstep(0.09, 0.31, h));
+	coast_colour = mix(coast_colour, vec3(0.22, 0.33, 0.62), smoothstep(0.27, 0.50, h));
+	float glow_edge = exp(-a1 * 7.0);
+	col = mix(col, coast_colour, low_day * band * (0.54 + 0.18 * side) * (1.0 - 0.66 * glow_edge));
 	float gold = (1.0 - smoothstep(0.04, 0.42, s1e)) * vis1 * clear_sky * (1.0 - rain * 0.7);
 	col += (vec3(1.0, 0.62, 0.28) * exp(-a1 / 0.34) * 0.4 + vec3(1.0, 0.78, 0.5) * exp(-a1 / 0.09) * 0.34) * gold * mix(1.0, 0.75, clarity);
 	col += sun1_color * ext1 * ((sun_disc(a1, r1) * mix(5.0, 16.0, path1) + bloom1) * disc_on * hard + aur1 * mix(1.0, 0.6, float(AT_CUBEMAP_PASS))) * vis1 * clear_sky;
+	// Amber limb scatter. Exclude the environment map so polished machines
+	// reflect the sky without a second bright spot in the same direction.
+	col += vec3(1.0, 0.35, 0.085) * (0.27 * glow_edge + 0.44 * exp(-a1 * 27.0)) * low_day * hard * disc_on;
 	float path2 = smoothstep(-0.02, 0.3, s2e);
 	vec3 ext2 = mix(vec3(1.0, 0.5, 0.25), vec3(1.0), path2);
 	float aur2 = exp(-a2 / (aw * 0.6)) * mix(0.04, 0.12, haze) * mix(1.0, 0.6, clarity);
@@ -228,7 +246,21 @@ void sky() {
 	float occl = 0.0;
 	col = planet_extras(col, d, e, c1, s1e, occl, AT_CUBEMAP_PASS);
 	col = night_stars(col, d, e, clear_sky * (1.0 - occl), AT_CUBEMAP_PASS);
-	col = cloud_deck(col, d, e, c1, cm, vism, vis1, low1, lift);
+	col = cloud_deck(col, d, e, c1, cm, vism, vis1, lift);
+#if CURRENT_RENDERER != RENDERER_COMPATIBILITY
+	// The harbour palette and cloud rims are painted for the display.
+	// Restore contrast under linear lighting. Preserve the fog seam,
+	// overhead blues and the radiance used for reflections and bounce.
+	if (!AT_CUBEMAP_PASS && low_day > 0.0) {
+		float harbour = low_day * smoothstep(0.0, 0.063, h) * (1.0 - smoothstep(0.49, 0.89, h));
+		float slant = side * side * side * (1.0 - smoothstep(0.12, 0.49, h));
+		float warmth = (0.32 + 0.68 * slant) * (1.0 - 0.32 * morning);
+		vec3 bank = col * vec3(1.0 + 0.05 * slant, 1.0 - 0.27 * warmth, 1.0 - 0.47 * warmth);
+		float rim = smoothstep(0.90, 1.25, max(col.r, max(col.g, col.b)));
+		vec3 lit_bank = mix(pow(max(bank, vec3(0.0)), vec3(1.46)), bank, rim);
+		col = mix(col, lit_bank * vec3(0.96, 0.78, 0.84), harbour);
+	}
+#endif
 	// Below the horizon: the planet curves away; show haze, never black.
 	vec3 below = mix(horizon_night * 1.2 * lift, mix(horizon_clear * 0.75, haze_day, haze), day);
 	below = mix(below, dust * mix(0.3, 0.8, day), storm * 0.7);

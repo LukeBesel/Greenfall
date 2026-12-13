@@ -39,6 +39,13 @@ static func summary_from(prof: Dictionary, save: Dictionary, n: int) -> Dictiona
 	for k: String in ["cubes", "seeds"]:
 		out[k] = BigNum.from_serialized(money[k]).to_float() if money.has(k) else 0.0
 	out["parts"] = BigNum.from_serialized(money["parts"]).to_float() if money.has("parts") else float((save.get("parts", []) as Array).size())
+	if not ws.is_empty() and ws[cur] is Dictionary and CradleMode.CampaignParts.campaign(ws[cur]):
+		var wallet := CradleMode.CampaignParts.receipt(prof)
+		var checkpoint := CradleMode.CampaignParts.receipt(save)
+		if int(checkpoint.get("rev", 0)) > int(wallet.get("rev", 0)):
+			wallet = checkpoint
+		if not wallet.is_empty():
+			out["parts"] = BigNum.from_serialized(wallet["amount"]).to_float()
 	out["saved_unix"] = maxf(float(save.get("saved_unix", 0.0)), float(prof.get("saved_unix", 0.0)))
 	return out
 
@@ -63,7 +70,10 @@ static func profile_file(n: int) -> String:
 static func read_profile(n: int) -> Dictionary:
 	if n == SaveManager.profile_slot and not CradleMode.profile.is_empty() and (FileAccess.file_exists(profile_file(n)) or not CradleMode.persist):
 		return CradleMode.profile
-	return SaveManager.read_save(profile_file(n))
+	# Apply the same world selection as Continue before reading a parked
+	# world's money or play time. A missing profile must still look empty.
+	var saved := SaveManager.read_save(profile_file(n))
+	return CradleMode.from_dict(saved) if not saved.is_empty() else {}
 
 
 static func summary(n: int) -> Dictionary:
@@ -76,8 +86,14 @@ static func summary(n: int) -> Dictionary:
 		var cur: int = clampi(int(prof.get("current", 0)), 0, ws.size() - 1)
 		slot = int((ws[cur] as Dictionary).get("slot", 0))
 	var sp: String = SaveManager.profile_dir(n).path_join("slot_%d.save" % slot)
-	var save: Dictionary = SaveManager.read_save(sp)  # the older copy if the newest file is damaged: never "empty" over a game that can still load
-	return summary_from(prof, save, n)
+	var save := SaveManager.read_world(sp)
+	var card := summary_from(prof, save, n)
+	# An unreadable slot with no profile file must never offer an unconfirmed
+	# Play action over files that may still be recoverable.
+	if save.is_empty() and (FileAccess.file_exists(sp) or FileAccess.file_exists(sp + ".tmp")):
+		card["empty"] = false
+		card["unreadable"] = true
+	return card
 
 
 ## Renames profile n (written to its profile.save; it syncs to the cloud like any save).

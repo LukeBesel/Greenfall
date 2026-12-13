@@ -29,6 +29,10 @@ static func start(p_world: Node) -> void:
 	p_world.add_child(b)
 
 
+func progress() -> float:
+	return clampf(_t / BUILD_S, 0.0, 1.0)
+
+
 func _ready() -> void:
 	for scr: String in ["upgrades"]:
 		var u: Variant = world.get(scr)
@@ -91,5 +95,7 @@ func _finish(at: Vector3) -> void:
 	set_process(false)
 	if at != Vector3.ZERO:
 		Audio.play("chime", 1.0, -6.0)
-		MachineReveal.reveal(world, tr(str(YardBuilds.def("shuttle").get("name", "Rocket"))), at)
+		# The chapter announces the launch and WREN gives the destination.
+		# Keep the pad light and chime without repeating the build on the radio.
+		MachineReveal.reveal(world, tr(str(YardBuilds.def("shuttle").get("name", "Rocket"))), at, false)
 	queue_free()

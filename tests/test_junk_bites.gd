@@ -32,8 +32,8 @@ func before_all() -> void:
 
 
 func after_all() -> void:
-	_view.queue_free()
-	_cam.queue_free()
+	_view.free()
+	_cam.free()
 
 
 ## A near, alive piece heavy enough for several bites.

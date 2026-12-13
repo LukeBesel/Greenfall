@@ -80,6 +80,21 @@ func test_haul_bug_arrives_minutes_after_the_first_robot() -> void:  # [v10pace]
 	assert_true(Research.robot_unlocked("skimmer"))
 
 
+func test_fast_crew_gets_the_plans_when_the_haul_objective_starts() -> void:
+	GameState.stats["robots_built"] = 2.0
+	GameState.stats["hexes_cleaned"] = 10.0
+	Research.grant("salvage_logic")
+	Research.check_story()
+	assert_false(Research.robot_unlocked("haulbug"), "the timer still applies before the step")
+	for d: Dictionary in Economy.read_json("res://data/objectives.json")["objectives"]:
+		if d["id"] == "haul":
+			GameState.flags[d["sets_flag"]] = true
+	assert_eq(Research.story_progress("haul_rig"), 1.0)
+	assert_eq(Research.check_story(), ["haul_rig"] as Array[String])
+	assert_true(Research.robot_unlocked("haulbug"))
+	assert_true(Research.check_story().is_empty(), "the plans arrive once")
+
+
 func test_late_bases_get_the_plans_at_once() -> void:
 	Research.grant("salvage_logic")
 	var hl: Variant = GameState.world.get("hub_level", 1)

@@ -72,7 +72,7 @@ func test_no_seed_currency() -> void:
 	assert_eq(GameState.get_currency("seeds").to_float(), 0.0, "seeds are worth nothing outside a save")
 	for g: Dictionary in Economy.read_json("res://data/goals.json").get("goals", []):
 		assert_false((g.get("reward", {}) as Dictionary).has("seeds"), "goal %s pays no seeds" % str(g["id"]))
-	for f: String in ["glim", "decor", "museum", "style_parts", "eggs", "events", "bloom", "homeward", "weekly", "camp", "planets"]:
+	for f: String in ["glim", "decor", "museum", "style_parts", "eggs", "events", "bloom", "homeward", "camp", "planets"]:
 		var text: String = JSON.stringify(Economy.read_json("res://data/%s.json" % f))
 		assert_false(text.contains("\"seeds\":"), "%s has no seed cost or reward" % f)
 

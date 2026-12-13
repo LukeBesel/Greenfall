@@ -10,6 +10,7 @@ extends CanvasLayer
 ## cards on narrow screens; the streak sits in the hotbar's right column (ui/hotbar.gd).
 
 const BANNER_W: float = 320.0
+const STREAK_W := 140.0
 ## Off-screen arrows run along a frame this far in from the screen edges...
 const EDGE_INSET: float = 64.0
 ## ...except across the bottom-centre band (hotbar, level bar, prompt): an arrow that would land
@@ -21,6 +22,8 @@ const NUDGE_S: float = 12.0  # "REQUEST READY" shows this long after the count g
 var events: WorldEvents
 
 var _root: Control
+const SHOWER_NOTICE_S := 8.0
+var _shower_elapsed := 0.0
 var _banner: PanelContainer
 var _b_icon: Control
 var _b_col: Color = UITheme.GOLD
@@ -34,9 +37,11 @@ var _nudge_t: float = 0.0
 var _banner_box: VBoxContainer
 var _marker: Control
 var _streak: PanelContainer
+var _s_caption: Label
 var _s_tier: Label
 var _s_bonus: Label
 var _s_bar: ProgressBar
+var _s_chain: HBoxContainer
 var _s_pips: Array[ColorRect] = []
 var _flash: ColorRect
 var _rain: ColorRect
@@ -134,6 +139,8 @@ func _build_banner() -> void:
 	_banner.visible = false
 	_nudge = UITheme.label("", HudReadable.PX_CAPTION, Color(UITheme.GOLD, 0.95))  # [hudpro] something to claim: amber (was green)
 	_nudge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_nudge.custom_minimum_size.x = BANNER_W
+	_nudge.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_nudge.modulate.a = 0.0
 	vb.add_child(_nudge)
 
@@ -161,17 +168,17 @@ func _place_banner() -> void:
 
 
 func _build_streak() -> void:
-	# [hud] Small and panel-free, to the right of the hotbar; only visible while a streak runs.
-	# [hudpro] In the hotbar's right-hand column (with "+XP" above and the hopper's numbers below),
-	# bottom-aligned with the slots.
+	# Keep the end of the bonus strip on the hopper baseline. The strip
+	# grows up from there only when the live chain has a value to show.
 	_streak = PanelContainer.new()
-	_streak.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+	_streak.add_theme_stylebox_override("panel", UITheme.box(Hotbar.PANEL, Hotbar.EDGE, 1, 3, 4))
+	_streak.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_streak.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_streak.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	_streak.offset_left = Hotbar.LEVEL_W * 0.5 + 10.0
-	_streak.offset_right = _streak.offset_left + 140.0
-	_streak.offset_top = -104.0
-	_streak.offset_bottom = -42.0
+	_streak.offset_right = _streak.offset_left + STREAK_W
+	_streak.offset_bottom = -Hotbar.BOTTOM_PAD - 6.0
+	_streak.offset_top = _streak.offset_bottom - 30.0
 	_root.add_child(_streak)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 4)
@@ -182,31 +189,48 @@ func _build_streak() -> void:
 	top.add_theme_constant_override("separation", 6)
 	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.add_child(top)
-	top.add_child(UITheme.label(tr("STREAK"), HudReadable.PX_CAPTION, UITheme.MUTED))
-	_s_tier = UITheme.label("x0", HudReadable.PX_BODY, UITheme.CREAM)
+	# Give the tier and bonus priority over a long translated caption. The
+	# entire row stays in the 140 px reserved by Hotbar.BAND_HALF_W.
+	_s_caption = UITheme.label(tr("STREAK"), HudReadable.PX_CAPTION, UITheme.MUTED)
+	_s_caption.add_theme_font_override("font", UITheme.face("cond_semibold"))
+	_s_caption.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_s_caption.clip_text = true
+	_s_caption.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	top.add_child(_s_caption)
+	_s_tier = UITheme.label("", HudReadable.PX_BODY, UITheme.CREAM)
 	top.add_child(_s_tier)
 	_s_bonus = UITheme.label("", HudReadable.PX_CAPTION, UITheme.CREAM)
 	top.add_child(_s_bonus)
-	var pips := HBoxContainer.new()
-	pips.add_theme_constant_override("separation", 3)
-	pips.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	vb.add_child(pips)
+	_s_chain = HBoxContainer.new()
+	_s_chain.add_theme_constant_override("separation", 3)
+	_s_chain.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vb.add_child(_s_chain)
 	var n: int = events.streak.max_tier if events else 5
 	for i: int in n:
 		var p := ColorRect.new()
 		p.custom_minimum_size = Vector2(18, 2)
 		p.color = Color(1, 1, 1, 0.12)
 		p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		pips.add_child(p)
+		p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_s_chain.add_child(p)
 		_s_pips.append(p)
 	_s_bar = ProgressBar.new()
 	_s_bar.show_percentage = false
+	_s_bar.add_theme_stylebox_override("background", UITheme.box(Color(1, 1, 1, 0.16), Color.TRANSPARENT, 0, 0, 0))
+	_s_bar.add_theme_stylebox_override("fill", UITheme.box(Color.WHITE, Color.TRANSPARENT, 0, 0, 0))
 	_s_bar.max_value = 1.0
 	_s_bar.custom_minimum_size = Vector2(0, 2)
 	_s_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_s_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.add_child(_s_bar)
 	_streak.modulate.a = 0.0
+	_streak.minimum_size_changed.connect(_fit_streak)
+
+
+func _fit_streak() -> void:
+	# A free-standing panel grows for the live meter but needs to be
+	# fitted again when that meter vanishes or the text scale falls.
+	_streak.offset_top = _streak.offset_bottom - maxf(30.0, _streak.get_combined_minimum_size().y)
 
 
 ## [hudpro] Neutral cream that warms to amber at the top tier (it ran cyan to amber: cyan is Lumi's).
@@ -241,8 +265,15 @@ func _process(delta: float) -> void:
 	# the title like the goal card and the hotbar do.
 	var hud: HUD = events.world.get("hud") as HUD if events.world else null
 	_root.visible = not _modal() and not SphereCommand.open_in(events.world) and not (hud != null and hud.has_method("all_held") and hud.all_held())  # [v8bot] the Command view's hint sits where the banner does
-	_banner_box.visible = Settings.hud_mode != Settings.HudMode.HIDDEN  # [hud]
-	_streak.visible = Settings.hud_mode != Settings.HudMode.HIDDEN
+	# On a narrow canvas the event banner and radio both use the space below
+	# currency. Wait to present event text until the channel is clear.
+	# Crew work continues through dialogue and films. The streak belongs
+	# beside the hopper, never by itself in the middle of a transmission.
+	var clear := Settings.hud_mode != Settings.HudMode.HIDDEN and not Hotbar.radio_active() and (hud == null or hud.visible)
+	_banner_box.visible = clear
+	var dock := hud.hotbar if hud else null
+	var room := _root.size.x * 0.5 >= Hotbar.BAND_HALF_W + HudReadable.SAFE
+	_streak.visible = clear and room and (not dock or (dock.is_visible_in_tree() and dock.modulate.a > 0.1 and not dock.celebrating()))
 	_update_banner(delta)
 	_update_streak(delta)
 	if _banner_box.visible:
@@ -252,17 +283,25 @@ func _process(delta: float) -> void:
 
 func _update_banner(delta: float) -> void:
 	var a: Dictionary = events.active
-	if a.is_empty():
+	var shower := str(a.get("id", "")) == "rain_shower"
+	if not shower:
+		_shower_elapsed = 0.0
+	elif _banner_box.is_visible_in_tree():
+		_shower_elapsed += delta
+	# Short, passive bonuses give way to ready jobs. Full HUD keeps the clock.
+	var quiet := shower and _shower_elapsed >= SHOWER_NOTICE_S and Settings.hud_mode != Settings.HudMode.FULL
+	if a.is_empty() or quiet:
 		if _banner.visible and _shown_id != "":
 			var tw := create_tween()
 			tw.tween_property(_banner, "modulate:a", 0.0, 0.4)
-			tw.tween_callback(func() -> void: _banner.visible = events.active.size() > 0)
+			tw.tween_callback(func() -> void: _banner.visible = _shown_id != "")
 		_shown_id = ""
 		var ready_n: int = Contracts.count_state("done")
 		if ready_n > _nudge_n:
 			_nudge_t = NUDGE_S  # [hudpro] a new one to claim: say so for a while, then leave it to the workbench
 		_nudge_n = ready_n
-		_nudge_t = maxf(0.0, _nudge_t - delta)
+		if _banner_box.visible:
+			_nudge_t = maxf(0.0, _nudge_t - delta)
 		_nudge.text = (tr("REQUEST READY  ·  claim it at the workbench") if ready_n == 1 else tr("%d REQUESTS READY  ·  claim them at the workbench") % ready_n) if ready_n > 0 else ""
 		var want: float = 1.0 if ready_n > 0 and (_nudge_t > 0.0 or Settings.hud_mode == Settings.HudMode.FULL) else 0.0
 		_nudge.modulate.a = move_toward(_nudge.modulate.a, want, delta * (3.0 if want > 0.0 else 0.8))
@@ -279,8 +318,11 @@ func _update_banner(delta: float) -> void:
 		Audio.play("blip", 1.5, -10.0)
 		_b_icon.queue_redraw()
 	_b_title.text = tr(str(a.get("name", ""))).to_upper()
-	_b_hint.text = tr(str(a.get("hint", "")))
-	_b_prog.text = str(a.get("progress", ""))
+	if shower:
+		_b_title.text = (tr("Rain  ·  %s× growth") % String.num(WorldEvents.RAIN_GROW, 1)).to_upper() if AutoGrow.on() else tr("Every plant is drinking").to_upper()
+	_b_hint.text = "" if shower else tr(str(a.get("hint", "")))
+	_b_hint.visible = _b_hint.text != ""
+	_b_prog.text = "" if shower else str(a.get("progress", ""))
 	_b_prog.visible = _b_prog.text != ""
 	var left: float = maxf(float(a.get("left", 0.0)), 0.0)
 	@warning_ignore("integer_division")
@@ -292,22 +334,33 @@ func _update_streak(delta: float) -> void:
 	var s: Streak = events.streak
 	var tier: int = s.tier()
 	var col: Color = tier_color(tier, s.max_tier)
-	var want: float = 1.0 if s.active() else 0.0
+	# The pips always show the live chain. A load keeps its best bonus
+	# even after Continue. Once pressed, only the next scoop can carry it on.
+	var baling := (tier > 0 or s.bale_peak > 0) and Pace.baler_unlocked()
+	var held := baling and s.bale_peak > tier
+	var upcoming := baling and s.bale_peak == 0
+	var want: float = 1.0 if held or tier > 0 or (s.active() and s.fill() >= 0.5) else 0.0
 	_streak.modulate.a = move_toward(_streak.modulate.a, want, delta * (3.0 if want > 0.0 else 0.8))
 	_pulse = maxf(0.0, _pulse - delta * 1.5)  # [hudpro] a tier-up brightens the number once; no scale pop
-	_s_tier.text = "x%d" % tier
+	_s_caption.text = tr("BALE") if held else (tr("NEXT") if upcoming else tr("STREAK"))
+	_s_tier.visible = not held and not upcoming
+	_s_tier.text = "%d/%d" % [tier, s.max_tier] if tier > 0 else ""
 	_s_tier.add_theme_color_override("font_color", col.lerp(Color.WHITE, 0.6 * _pulse) if tier > 0 else UITheme.MUTED)
 	for i: int in _s_pips.size():
 		_s_pips[i].color = Color(col, 0.9) if i < tier else Color(1, 1, 1, 0.14)
+	_s_chain.visible = not held or tier > 0
+	_s_bar.visible = _s_chain.visible
 	_s_bar.value = s.fill()
 	_s_bar.modulate = Color(col, 0.8)
-	var draining: bool = s.since_scoop > s.grace_s
-	_s_bonus.text = ("+%d%%" % int(round(s.bonus() * 100.0))) if tier > 0 else ""
-	_s_bonus.add_theme_color_override("font_color", UITheme.MUTED if draining else Color(UITheme.CREAM, 0.8))
+	var bonus := s.bonus() if upcoming else s.bale_bonus()
+	_s_bonus.text = ("+%d%%" % int(round(bonus * 100.0))) if baling else ""
+	_s_bonus.add_theme_color_override("font_color", UITheme.GOLD if held else UITheme.CREAM)
 
 
 ## Diamond over the event, or an arrow at the screen edge pointing to it.
 func _draw_marker() -> void:
+	if events == null or not _banner_box.visible:
+		return
 	var p: Variant = events.marker_pos()
 	if not (p is Vector3):
 		return

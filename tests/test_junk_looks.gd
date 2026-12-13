@@ -42,13 +42,14 @@ func test_both_kits_are_whole_and_used() -> void:
 	assert_eq((m.get_shader_parameter("albedo_tex") as Texture2D).resource_path, "res://art/models/junk/junk_kit_b_albedo.png", "a colony look wears the colony atlas")
 
 
-func test_a_look_sits_on_its_hosts_base_and_centre() -> void:
+func test_a_look_sits_on_its_hosts_base_and_centre_or_pickup_pivot() -> void:
 	for look: String in JunkLooks.all_looks():
 		var host: AABB = AssetLib.model_aabb(JunkLooks.host(look))
 		var box: AABB = JunkLooks.look_aabb(look, "")
+		var center := Vector3.ZERO if JunkLooks.host(look) == "wine_bottles_01" else host.get_center()
 		assert_almost_eq(box.position.y, host.position.y, 0.002, look + " stands on the host's base")
-		assert_almost_eq(box.get_center().x, host.get_center().x, 0.002, look + " centred in x")
-		assert_almost_eq(box.get_center().z, host.get_center().z, 0.002, look + " centred in z")
+		assert_almost_eq(box.get_center().x, center.x, 0.002, look + " centred in x")
+		assert_almost_eq(box.get_center().z, center.z, 0.002, look + " centred in z")
 		assert_gte(JunkLooks.lie_drop(look), 0.0, look + " is never pushed up")
 		var limit: float = maxf(host.size.length() * 0.577, JunkLooks.MAX_SIZE)
 		assert_lte(box.size.length() * 0.577, limit + 0.001, look + " is drawn no bigger than its model (StartArea's 0.6 m rule, with the 1.1 scale jitter)")
@@ -68,6 +69,51 @@ func test_pick_is_stable_and_follows_the_shares() -> void:
 	var share: float = float(JunkLooks.variants("Television_01")[0]["share"])
 	assert_almost_eq(float(n.get("Television_01#0", 0)) / 4000.0, share, 0.04)
 	assert_eq(JunkLooks.pick("old_tyre", 5), "", "a model without looks draws as itself")
+
+
+func test_open_shipping_cartons_and_crates_keep_their_bases_down() -> void:
+	var grid := SphereGrid.for_freq(2)
+	var field := SphereField.new(grid, SphereTerrain.new(grid), SphereCells.new(grid.cell_count()))
+	var view := SphereJunkView.new()
+	add_child_autofree(view)
+	view.set_process(false)
+	view.setup(field)
+	var up := grid.centers[0]
+	var turned := SphereGrid.frame(up) * Basis(Vector3.UP, 0.72)
+	var rolled := turned * Basis(Vector3.RIGHT, PI * 0.5)
+	for row: Array in [["cardboard_box_01#0", "paper", 1.0], ["plastic_crate_01#0", "plastic", 2.0]]:
+		var look: String = row[0]
+		var model := JunkLooks.host(look)
+		var kind := Economy.junk_ids.find(row[1])
+		var pid := field._add_piece(0, up, rolled, field._lifts(model)[1], kind, model, 1, row[2], 1.0, 0.0)
+		view._grow_pid_arrays()
+		var group := view._group_for(model, row[2], look)
+		view._grp[pid] = group
+		view._build_far(group)
+		for band: int in [1, 2]:
+			view._append(pid, band)
+			var batch := view._g_mm[2 * group + band - 1]
+			var lift := view.piece_transform(pid)
+			var base := batch.mesh.get_aabb().position.y
+			assert_true(lift.basis.is_equal_approx(turned), "undo only the roll, preserve the seeded turn")
+			assert_almost_eq((lift.origin - field.terrain.ground(up)).dot(up) + base, 0.0, 0.002)
+			assert_same(view.piece_mesh(pid), JunkLooks.look_mesh(look, 0))
+			assert_eq(field.piece_pose[pid], 1, "the saved piece still has its original pose")
+			view.hide_piece(pid)
+			assert_eq(batch.visible_instance_count, 0)
+
+
+func test_glass_and_drive_bays_follow_the_fitted_mesh_at_both_distances() -> void:
+	for look: String in JunkLooks.all_looks():
+		var item: String = JunkLooks.spec(look)["mesh"]
+		if item not in ["crt_monitor", "pc_case"]:
+			continue
+		var finish := JunkLooks.Finish.MONITOR if item == "crt_monitor" else JunkLooks.Finish.TOWER
+		for band: int in 2:
+			var mesh := JunkLooks.look_mesh(look, band)
+			var mat := mesh.surface_get_material(0) as ShaderMaterial
+			assert_eq(mat.get_shader_parameter("finish"), finish, look)
+			assert_eq(mesh.get_surface_count(), 1)
 
 
 func test_dressed_scan_keeps_its_shape() -> void:

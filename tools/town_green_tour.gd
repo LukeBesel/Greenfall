@@ -71,7 +71,7 @@ static func run(w: Node, globe: OrbitPlanet, hub: int) -> void:
 		if sky is SkyDirector:
 			(sky as SkyDirector).weather_frozen = true
 			(sky as SkyDirector).time_of_day = float(a[3])
-			(sky as SkyDirector).spin = SkyDirector.spin_for_local_time(float(a[3]), (patch as Node3D).global_position)
+			(sky as SkyDirector).spin = (sky as SkyDirector).phase_for(float(a[3]), (patch as Node3D).global_position)
 			(sky as SkyDirector).frozen = true
 		var until: int = Time.get_ticks_msec() + int(float(a[4]) * 1000.0)
 		while Time.get_ticks_msec() < until:

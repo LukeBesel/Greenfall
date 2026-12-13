@@ -13,41 +13,41 @@
       "title": "A voice on the air",
       "starts_at": "tower",
       "line": "Power's back. Now a signal, so we can talk.",
-      "done": "WREN can reach you, and Glim is back."
+      "done": "WREN can reach you, and Juno is back."
     },
     {
       "id": "first_crew",
       "title": "The first crew",
       "starts_at": "bench2",
       "line": "This base used to build robots. It still remembers how.",
-      "done": "Three robots now work on their own."
+      "done": "Your crew can clean and sell bales without you."
     },
     {
       "id": "coast",
       "title": "The walk to the coast",
       "starts_at": "hub_fly_2",
-      "line": "You've done all you can here for now.",
+      "line": "The last launch pad on this coast is at Garden Row.",
       "done": "Garden Row is awake, and a rocket stands on its pad."
     },
     {
       "id": "by_air",
       "title": "Bases by air",
       "starts_at": "hub_fly_3",
-      "line": "No more long walks, Lumi. The rocket can carry you now.",
+      "line": "Let's try for orbit over Gantry Works. I'll guide you up, Lumi.",
       "done": "All six bases are awake again."
     },
     {
       "id": "quarter",
-      "title": "A quarter of Verdance",
+      "title": "Preparing for orbit",
       "starts_at": "pct_17",
-      "line": "Six bases, six crews. Now we clean the land between them.",
-      "done": "A quarter of Verdance is clean."
+      "line": "Clean around our bases, Lumi. At {pct} we can fit the Orbital drive.",
+      "done": "We've charted a route to Ochre."
     },
     {
       "id": "off_ground",
       "title": "Off the ground",
       "starts_at": "home_drive_5",
-      "line": "Verdance is on its way back. Other worlds still need you.",
+      "line": "Our next stop is Ochre. Its solar mirrors can charge the rocket.",
       "done": "The rocket can leave Verdance now."
     }
   ]

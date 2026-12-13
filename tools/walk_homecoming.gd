@@ -1,0 +1,106 @@
+extends RefCounted
+## Exercise the final purchase, both uses of the real globe bed, orbital reunion,
+## credits and free play. No save directory is needed. --fresh keeps the profile
+## in memory. Pass --save-dir=UNIQUE_TEST_NAME to also check the world checkpoint.
+## godot --headless --path . -- --fresh --orbit --no-intro --hop-skip --walk-homecoming
+
+const TAG := "[walk-homecoming]"
+
+
+static func run_dev(so: SliceOrbit) -> void:
+	var w: Node = so.w
+	var tree: SceneTree = w.get_tree()
+	if not _check(tree, DevHooks.has("fresh") and not Homeward.done() and not GameState.flags.get("home_last_seed", false), "fresh profile required"):
+		return
+	await WalkPlanets._ready(so)
+	await WalkTravel._wait(tree, 2.0)
+	var hd: HomewardDirector = HomewardDirector.of(w)
+	var p: Patch = w.get("patch") as Patch
+	if not _check(tree, hd != null and hd.map != null and p != null and Homeward.at_home_site(w), "at the home yard on Verdance"):
+		return
+	# Seed the state just before the last purchase. Use the actual price and
+	# stored records so a mismatch between the gate and the map is visible.
+	YardBuilds.mark_built("shuttle")
+	YardBuilds.state()["bench"] = true
+	GameState.orbit["rocket_owned"] = true
+	GameState.flags["onboard_brief"] = true
+	GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
+	Homeward.state()["drive"] = 6
+	for k: int in Homeward.planets().size():
+		Homeward.state()["pct"][Homeward.planet_def(k)["id"]] = 1.0
+	Homeward.hud_override = 1.0
+	Homeward.mirror_stats()
+	var cost: Dictionary = Homeward.drive_def(7)["cost"]
+	WalkPlanets._set_money(float(cost.get("cubes", 0)), float(cost.get("parts", 0)))
+	if not _check(tree, StoryArc.full() and Homeward.drive_blocker(true) == "", "enough fuel, power and materials for Mk VII"):
+		return
+	hd.map.open_map(false, true)
+	await WalkTravel._wait(tree, 1.5)
+	var button: Button = WalkTravel._find_button(hd.map, TranslationServer.translate("Build the drive"))
+	if not _check(tree, button != null and not button.disabled, "drive purchase available on the system map"):
+		return
+	await WalkTravel._click(tree, button)
+	await WalkTravel._wait(tree, 0.5)
+	hd.map.close_map()
+	await WalkTravel._frames(tree, 5)
+	if not _check(tree, Homeward.drive() == 7 and hd._bed != null and hd._bed.is_visible_in_tree(), "purchase places the last seed bed"):
+		return
+	if not _check(tree, GameState.get_currency("cubes").to_float() < 0.5 and GameState.get_currency("parts").to_float() < 0.5, "purchase took the listed price"):
+		return
+	var bed: Node3D = hd._bed
+	WalkTravel._stand(so, p, bed.to_global(Vector3(0, 0, 1.7)), bed.global_position)
+	await WalkTravel._wait_input(tree, p)
+	await WalkTravel._tap(tree, "interact")
+	if not _check(tree, HomewardDirector.home_ready(w) and (bed.get_node("Sprout") as Node3D).visible and not bool(w.get("launching")), "first interaction plants and stays on the ground"):
+		return
+	await WalkTravel._wait(tree, 0.5)
+	await WalkTravel._tap(tree, "interact")
+	for i: int in 180:
+		if Homecoming.playing:
+			break
+		await WalkTravel._wait(tree, 0.25)
+	if not _check(tree, Homecoming.playing, "second interaction launches the orbital reunion"):
+		return
+	if not DevHooks.has("watch-homecoming"):
+		await WalkTravel._wait(tree, 1.0)
+		await WalkTravel._tap(tree, "ui_cancel")
+	var roll: CreditsRoll
+	for i: int in 600:
+		for child: Node in w.get_children():
+			if child is CreditsRoll:
+				roll = child
+		if roll != null:
+			break
+		await WalkTravel._wait(tree, 0.25)
+	if not _check(tree, roll != null and Homeward.done() and tree.paused, "home reached and credits running"):
+		return
+	if SaveManager.dev_dir != "":
+		var saved: Dictionary = SaveManager.read_save(SaveManager.slot_path())
+		var flags: Dictionary = saved.get("flags", {})
+		if not _check(tree, flags.get("home_last_seed", false) and flags.get("credits_seen", false), "world checkpoint includes the final seed and credits"):
+			return
+	await WalkTravel._wait(tree, 1.0)
+	await WalkTravel._tap(tree, "ui_accept")
+	for i: int in 80:
+		if not is_instance_valid(roll):
+			break
+		await WalkTravel._wait(tree, 0.25)
+	if not _check(tree, not tree.paused and not Homecoming.playing and not bool(w.get("launching")) and not HomewardDirector.home_ready(w), "credits skipped and launch closed"):
+		return
+	if not _check(tree, p.is_visible_in_tree() and p.is_physics_processing() and (p.input as PlayerInput).enabled and so.cam.input_enabled and w.hud.visible, "player, camera and HUD restored"):
+		return
+	var start: Vector3 = p.global_position
+	await WalkTravel._hold(tree, "move_right", 0.6)
+	if not _check(tree, OrbitUp.ground_dist(start, p.global_position) > 0.2, "movement works after credits"):
+		return
+	if not _check(tree, WalkTravel._fails.is_empty(), "all controls were visible and bound"):
+		return
+	print(TAG, " ALL PASS")
+	tree.quit(0)
+
+
+static func _check(tree: SceneTree, ok: bool, what: String) -> bool:
+	print(TAG, " PASS " if ok else " FAIL ", what)
+	if not ok:
+		tree.quit(1)
+	return ok

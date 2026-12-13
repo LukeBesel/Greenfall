@@ -16,6 +16,19 @@ uniform float tex_scale = 0.22;
 uniform vec3 tint_dirt = vec3(1.0);
 uniform vec3 tint_clean = vec3(1.0);
 uniform vec3 tint_grass = vec3(1.0);
+uniform sampler2D tex_paving : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform bool town_paving = false;
+// Garden Row's old service road. Great-circle normal and globe radius (zero
+// disables it), then the section's midpoint direction and cosine of half its arc.
+uniform vec4 service_lane = vec4(0.0);
+uniform vec4 service_span = vec4(0.0);
+// Wend Bridge, measured in world metres. W holds half span, run-out
+// and half width. A zero span leaves the ground alone on other worlds.
+uniform vec4 wend_center = vec4(0.0);
+uniform vec4 wend_axis = vec4(0.0);
+uniform vec4 wend_side = vec4(0.0);
+uniform vec4 wend_bay = vec4(0.0); // control bay centre from west end, half size
+uniform bool wend_fixed = false;
 // 1 on the far shell: coarser texture, no fine detail (it is only seen from far away).
 uniform float far_shell = 0.0;
 // [art3] Owner's world target (art/concept/world_target.jpg): dark, damp ground with puddles that
@@ -45,10 +58,6 @@ const vec3 SEA_SHALLOW = vec3(0.025, 0.155, 0.18);
 const vec3 MURKY_DEEP = vec3(0.024, 0.038, 0.054);  // [first-hour] slate, as sphere_water.gdshader
 const vec3 MURKY_SHALLOW = vec3(0.058, 0.076, 0.084);
 const vec3 SCUM = vec3(0.14, 0.15, 0.14);
-const vec3 WD[4] = vec3[](vec3(0.71, 0.12, 0.69), vec3(-0.35, 0.62, 0.70), vec3(0.88, -0.45, 0.15), vec3(-0.6, -0.5, 0.62));
-const float WK[4] = float[](0.698132, 1.102313, 1.847996, 2.991993);
-const float WSP[4] = float[](3.746661, 2.981677, 2.302834, 1.809809);
-const float WS[4] = float[](0.05, 0.05, 0.045, 0.04);
 // [water] The waterline in `wet` units (UV2.y): the bank drops 0.6 m over wet 0.55..0.85
 // (sphere_chunk_job) and meets the lake surface (SphereWater.BELOW_LAND under the land) about here.
 const float WL = 0.68;
@@ -69,11 +78,14 @@ varying vec4 st;
 varying vec3 wpos;
 varying vec3 wnrm;
 varying float wet;
+varying float in_town;
 varying float verd;  // [v6life] how green a clean cell is (state_tex R on clean land; junk left on junk and water)
 
 void vertex() {
 	int idx = int(UV2.x + 0.5);
 	st = texelFetch(state_tex, ivec2(idx % state_w, idx / state_w), 0);
+	// Read F_SITE before interpolation. A saved level or hub shares this byte.
+	in_town = mod(floor(st.a * 255.0 + 0.5), 2.0);
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	wnrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	wet = UV2.y;
@@ -124,14 +136,18 @@ void fragment() {
 	float biome = floor(st.b * 255.0 / 17.0 + 0.5);
 	float n = dot(tri(tex_rubble, wpos * mix(0.031, 0.002, far_shell), w), vec3(0.33));
 	float dirty = smoothstep(0.38, 0.62, junk + (n - 0.45) * 0.7);
+	float contact = 0.0;
 	if (trail_size > 0.0) {
 		// [fx] Near Lumi the dirt lies where junk still lies: swept ground is clean at once, and a
 		// finished hex gives up its last dirt in a wipe outward from him.
 		vec2 tuv = vec2(dot(wpos, trail_ax), dot(wpos, trail_az)) / trail_size + 0.5;
 		vec2 te = min(tuv, 1.0 - tuv);
 		float cover = smoothstep(0.0, 0.1, min(te.x, te.y)) * step(0.0, dot(wpos, trail_dir));
-		float swept = smoothstep(0.35, 0.6, texture(trail_tex, tuv).r + (n - 0.45) * 0.4);
+		vec2 trail = texture(trail_tex, tuv).rg;
+		float swept = smoothstep(0.35, 0.6, trail.r + (n - 0.45) * 0.4);
 		float lying = step(0.004, junk) * step(state, 0.5) * (1.0 - swept);
+		// Surviving pieces still touch the swept ground.
+		contact = trail.g * cover * step(0.004, junk) * step(state, 0.5);
 		dirty = mix(dirty, lying, cover);
 		float hold = rev * smoothstep(reveal_r - reveal_edge, reveal_r, distance(wpos, reveal_from)) * (1.0 - swept);
 		dirty = max(dirty, hold * cover);
@@ -162,6 +178,7 @@ void fragment() {
 	// (a soft low-frequency mask, finer breakup near), thin and yellow-green at its edge, with moss
 	// darkening the soil just ahead of it. The tufts and flowers are CellVerdure's.
 	float gcov = 0.0;
+	float fine = 0.0;
 	vec3 gcol = grass;
 	if (verd > 0.004) {
 		float dist = length(VERTEX);
@@ -182,7 +199,7 @@ void fragment() {
 		// [v7look] Break the lawn up (it rendered as one flat lime carpet, which the owner has rejected
 		// before): darker clumps and sunlit dry tips at two scales, a little warmer where it is thin.
 		float clump = vnoise3(wpos * 1.9) * 0.6 + vnoise3(wpos * 5.3) * 0.4;
-		float fine = vnoise3(wpos * 13.0);
+		fine = vnoise3(wpos * 13.0);
 		gcol *= mix(0.7, 1.15, clump) * mix(0.85, 1.08, fine);  // [light] the sward in shade fell under the dusk ground number
 		gcol = mix(gcol, gcol * vec3(1.12, 1.05, 0.8), smoothstep(0.55, 0.85, clump) * (1.0 - lush * 0.3));  // [light] dry tips, quieter: on the dark swept earth the old ones read yellow-lime
 		clean = mix(clean, clean * vec3(0.78, 0.86, 0.7), smoothstep(-0.25, 0.0, k) * (1.0 - gcov) * 0.7);
@@ -283,9 +300,14 @@ void fragment() {
 		float slow = mix(1.0, 0.45, calm);
 		vec3 g = vec3(0.0);
 		float lost = 0.0;
+		// Keep the lookup tables local. GLES retains global array names on each shader compile.
+		const vec3 WD[4] = vec3[](vec3(0.71, 0.12, 0.69), vec3(-0.35, 0.62, 0.70), vec3(0.88, -0.45, 0.15), vec3(-0.6, -0.5, 0.62));
+		const float WK[4] = float[](0.698132, 1.102313, 1.847996, 2.991993);
+		const float WSP[4] = float[](3.746661, 2.981677, 2.302834, 1.809809);
+		const float WS[4] = float[](0.05, 0.05, 0.045, 0.04);
 		for (int i = 0; i < 4; i++) {
 			float wph = dot(wpos, WD[i]) * WK[i] - TIME * WSP[i] * slow * WK[i] + float(i) * 1.7;
-			float a = WS[i] * mix(1.0, i < 3 ? 0.6 : 0.2, calm) * (i < 2 ? mix(0.65, 1.0, sea) : 1.0) * rough;
+			float a = WS[i] * mix(1.0, i < 3 ? 0.86 : 0.55, calm) * (i < 2 ? mix(0.65, 1.0, sea) : 1.0) * rough;
 			float keep = 1.0 - smoothstep(0.5, 1.3, fp * WK[i]);
 			g += WD[i] * a * keep * cos(wph);
 			lost += a * a * (1.0 - keep * keep);
@@ -312,14 +334,19 @@ void fragment() {
 		vec3 rvh = rv - up * dot(rv, up);  // [first-hour] the low sun's glow in the water (as sphere_water.gdshader)
 		vec3 sdh = sun_dir - up * dot(sun_dir, up);
 		float toward = pow(max(dot(normalize(rvh + vec3(1e-5)), normalize(sdh + vec3(1e-5))), 0.0), 3.0) * sky_low * sun_vis;
-		sky = mix(sky, sun_col * vec3(1.0, 0.84, 0.66), toward * 0.5);
+		// Wind catches the film in narrow facets. Carry the same sky tint
+		// and moving highlights across the near and distant water.
+		float facet = smoothstep(-0.06, 0.075, dot(g, vw));
+		sky = mix(sky, vec3(dot(sky, vec3(0.27, 0.53, 0.2))) * vec3(0.76, 1.02, 1.13), 0.68 * (1.0 - c));
+		sky = mix(sky, sun_col * vec3(1.0, 0.88, 0.72), toward * 0.62);
+		sky *= mix(0.64, 1.46, facet);
 		float matte = (1.0 - foam * 0.8) * (1.0 - scum_w * 0.6);
 		wem = sky * min(fres, mix(0.9, mix(0.8, 0.88, sky_low), sky_day)) * mix(0.5, mix(0.72, 0.82, sea), c) * matte * mix(1.5, 1.0, sky_day);
 		vec3 hv = normalize(sun_dir + vw);
 		float nh = clamp(dot(nw, hv), 0.0, 1.0);
 		float es = mix(140.0, 600.0, c);
 		float ee = 1.0 / (1.0 / es + lost * 0.5);  // a wider, dimmer glitter path where waves were filtered
-		float glint = pow(nh, ee) * mix(0.06, 4.0, c * c) * (ee / es) + pow(nh, 60.0) * mix(0.03, 0.12, c);  // stagnant water: hardly a glint
+		float glint = pow(nh, ee) * mix(0.65, 4.0, c * c) * (ee / es) + pow(nh, 60.0) * mix(0.08, 0.12, c);
 		wem += sun_col * glint * sun_vis * matte;
 		wem += sun_col * pow(nh, 26.0) * 0.55 * sky_low * sun_vis * matte * mix(0.75, 1.0, c);  // [first-hour] the low sun's path
 		wem += mix(sky_hor, sky_zen, 0.5) * 0.3 * (1.0 - sky_day) * (1.0 - foam);  // [art1]
@@ -329,13 +356,128 @@ void fragment() {
 		}
 		col = mix(col, mix(wcol, foam_c, foam * mix(0.3, 0.45, c)), ow);
 	}
+	// Worn bitumen shows through the dirt in town. Scattered aggregate
+	// continues under the weeds and mixed gravel on the river's shoulders.
+	float pore = 0.0;
+	float paving = 0.0;
+	float surface = 0.0;
+	if (town_paving && far_shell < 0.5) {
+		vec3 asphalt = tri(tex_paving, wpos * 0.155, w);
+		float exposure = OUTPUT_IS_SRGB ? 4.4 : 22.5;
+		float stone = dot(asphalt, vec3(0.26, 0.53, 0.21)) * exposure;
+		float broken = smoothstep(0.25, 0.77, tl2 + (tl - 0.4) * 0.6);
+		float undergrowth = smoothstep(0.45, 0.99, green);
+		surface = (1.0 - smoothstep(0.29, 0.50, wet)) * (1.0 - far_k) * (1.0 - undergrowth);
+		float extent = smoothstep(0.12, 0.85, in_town + (broken - 0.5) * 0.28);
+		float deposits = clamp(0.55 * broken + 0.45 * smoothstep(0.075, 0.26, grain), 0.0, 1.0);
+		float salt = clamp(1.0 + (stone - 1.0) * (OUTPUT_IS_SRGB ? 1.56 : 0.82), 0.43, 2.05);
+		pore = clamp((salt - 1.0) * 0.92 + (deposits - 0.5) * 0.48, -0.75, 0.68) * surface;
+		float river = smoothstep(0.01, 0.16, wet);
+		paving = surface * max(extent, dirty * (0.22 + 0.45 * river));
+		vec3 tar = mix(vec3(0.095, 0.107, 0.125), vec3(0.192, 0.162, 0.130), dirty * (0.16 + deposits * 0.84));
+		if (!OUTPUT_IS_SRGB) { tar *= 0.58; }
+		col = mix(col, tar * (0.78 + 0.46 * deposits), paving * 0.94);
+		col *= 1.0 + pore * 0.77;
+		pn += (tl - tl2) * 0.43 - pore * 0.17;
+	}
+	// Old municipal asphalt. Reuse the sampled rubble, damp patches and fine
+	// grass to keep the wear fixed to the ground, including across chunk seams.
+	if (service_lane.w > 0.0 && far_shell < 0.5 && wet < 0.34) {
+		float across = abs(dot(up, service_lane.xyz)) * service_lane.w;
+		float inside = dot(up, service_span.xyz) - service_span.w;
+		if (across < 3.6 && inside > 0.0) {
+			// Feather the ends over four metres and give way to the natural bank.
+			float end_band = 4.0 * sqrt(max(0.0, 1.0 - service_span.w * service_span.w)) / service_lane.w;
+			float span = smoothstep(0.0, max(0.0000001, end_band), inside) * (1.0 - smoothstep(0.05, 0.34, wet));
+			span *= 1.0 - smoothstep(90.0, 160.0, length(VERTEX));
+			float chips = tl2 - tl;
+			float edge = across + (pn - 0.5) * 0.64 + chips * 0.55;
+			float verge = smoothstep(1.15, 2.14, edge);
+			float regrowth = smoothstep(0.08, 0.75, verd) * (1.0 - dirty);
+			float road = span * (1.0 - smoothstep(1.96, 2.52, edge)) * (1.0 - 0.9 * verge * regrowth);
+
+			// Paired wheel ruts, interrupted tar repairs and the last islands of
+			// amber paint. Thin details die away before they shimmer at distance.
+			float detail = 1.0 - smoothstep(0.035, 0.16, fp);
+			float rut = 1.0 - smoothstep(0.10, 0.42, abs(across - 0.86 + (pn - 0.5) * 0.09));
+			float tar = (1.0 - smoothstep(0.002, 0.011, abs(pn + 0.045 * chips - 0.435))) * smoothstep(0.23, 0.5, tl) * detail;
+			float along = dot(up, cross(service_lane.xyz, service_span.xyz)) * service_lane.w;
+			float dash = abs(fract(along / 5.2) - 0.5) * 5.2;
+			float paint = (1.0 - smoothstep(0.055, 0.088, across)) * (1.0 - smoothstep(0.77, 0.93, dash + chips * 0.3));
+			paint *= smoothstep(0.28, 0.64, pn + chips * 1.4) * (1.0 - tar) * detail;
+			vec3 asphalt = vec3(0.077, 0.074, 0.071) * (0.77 + 1.55 * grain + 0.48 * chips);
+			asphalt *= 1.0 - 0.13 * rut - 0.42 * tar;
+			asphalt = mix(asphalt, vec3(0.68, 0.33, 0.065), paint * 0.68);
+			asphalt = mix(asphalt, dirt, dirty * (0.18 + verge * 0.34));
+			col = mix(col, asphalt, road);
+
+			// Grass advances from both shoulders, then ivory and gold drifts
+			// open in the same fine clumps as the surrounding sward.
+			float bank = span * verge * regrowth * (1.0 - smoothstep(2.3, 3.4, edge));
+			float bloom = smoothstep(0.69, 0.84, fine) * smoothstep(0.45, 0.62, pn) * (1.0 - smoothstep(0.018, 0.06, fp));
+			vec3 petals = mix(vec3(0.91, 0.59, 0.13), vec3(0.91, 0.87, 0.66), smoothstep(0.31, 0.49, n));
+			col = mix(col, mix(gcol, petals, bloom), bank * 0.85);
+			// Let the existing wet surface shade the worn tracks and gutters.
+			pn += road * (0.045 * rut + 0.065 * verge);
+			green = max(green * (1.0 - road), bank);
+			dirty *= 1.0 - road * 0.62;
+		}
+	}
+	// Carry the two ramps onto dry land. Test the distance to the span
+	// first so the rest of Verdance skips the paving and paint work.
+	if (wend_center.w > 0.0 && far_shell < 0.5 && wet < 0.39) {
+		vec3 rel = wpos - wend_center.xyz;
+		float reach = wend_center.w + wend_axis.w + 2.0;
+		if (dot(rel, rel) < reach * reach) {
+			vec2 q = vec2(dot(rel, wend_axis.xyz), dot(rel, wend_side.xyz));
+			float run = abs(q.x) - wend_center.w;
+			if (run > -2.0 && abs(q.y) < wend_bay.y + wend_bay.w + 1.0) {
+				float aa = clamp(fp * 0.55, 0.012, 0.17);
+				float detail = 1.0 - smoothstep(0.05, 0.18, fp);
+				float chip = clamp(0.44 * (pn - 0.5) + 0.32 * (tl2 - tl), -0.24, 0.24);
+				float fade = smoothstep(-2.0, -0.5, run) * (1.0 - smoothstep(0.07, 0.39, wet));
+				fade *= 1.0 - smoothstep(68.0, 106.0, length(VERTEX));
+				float worn = smoothstep(0.0, wend_axis.w, run);
+				float edge = abs(q.y) - wend_side.w + chip * worn;
+				float drive = 1.0 - smoothstep(-aa, aa + 0.12, edge);
+				drive *= 1.0 - smoothstep(0.56 * wend_axis.w, wend_axis.w, run + chip * 3.0);
+				// The pullout is on the controls' side of the west ramp only.
+				vec2 pad = q + vec2(wend_center.w, 0.0) - wend_bay.xy;
+				vec2 b = abs(pad) - wend_bay.zw;
+				float bay = 1.0 - smoothstep(-aa, aa + 0.10, max(b.x, b.y) + chip * 0.25);
+				float cover = fade * max(drive, bay);
+				float kerb = smoothstep(-0.74 - aa, -0.66 + aa, edge);
+				float track = 1.0 - smoothstep(0.08, 0.46, abs(abs(q.y) - 0.95 + chip * 0.38));
+				vec3 tar = OUTPUT_IS_SRGB ? vec3(0.165, 0.172, 0.185) : vec3(0.024, 0.026, 0.029);
+				vec3 concrete = OUTPUT_IS_SRGB ? vec3(0.36, 0.344, 0.316) : vec3(0.108, 0.098, 0.083);
+				vec2 seam = abs(mod(pad + 0.67, 1.34) - 0.67);
+				float cut = mix(abs(mod(run + 0.6, 1.2) - 0.6), min(seam.x, seam.y), bay);
+				concrete *= 1.0 - 0.34 * detail * (1.0 - smoothstep(0.006, 0.024 + aa, cut));
+				vec3 bed = mix(tar * (1.0 - 0.16 * track), concrete, max(kerb, bay));
+				bed *= 0.98 + 0.24 * chip + 0.6 * (grain - 0.14);
+				bed = mix(bed, dirt, dirty * (0.28 + 0.36 * worn));
+				// Match the 17 cm ochre stripe applied to the repaired kerbs.
+				float stripe = 1.0 - smoothstep(0.085 - aa, 0.085 + aa, abs(edge + 0.47));
+				stripe *= (1.0 - bay) * detail * (1.0 - worn) * (wend_fixed ? 1.0 : 0.0);
+				bed = mix(bed, OUTPUT_IS_SRGB ? vec3(0.83, 0.59, 0.22) : vec3(0.66, 0.31, 0.04), stripe * (1.0 - 0.48 * dirty));
+				col = mix(col, bed, cover);
+				green *= 1.0 - cover;
+				pn += cover * (0.045 * track - 0.095 * max(kerb, bay));
+				surface = max(surface, cover);
+			}
+		}
+	}
 	// [art3] Damp patches and standing puddles on level ground (world-space noise, so they stay put
 	// and cross cell borders): damp ground is darker and a little glossy, a puddle is a dark mirror.
 	// Grass drinks them; the far shell only gets the darkening.
 	float level = smoothstep(0.965, 0.992, dot(wnrm, normalize(wpos)));  // [first-hour] was 0.985..0.998: hardly any ground counted as level
 	float soak = wetness * (1.0 - green * 0.8) * (1.0 - water);
 	float damp = smoothstep(0.3, 0.56, pn) * soak;
-	float puddle = smoothstep(0.575, 0.62, pn) * soak * level * (1.0 - far_shell);  // [first-hour] a few more (was 0.6..0.64)
+	// A shallow pool among the rubbish reflects through the same silt as the
+	// streets. Only a swept patch gets the full mirror back. Leave shore water alone.
+	float silt = dirty * (1.0 - smoothstep(0.12, 0.4, wet)) * (1.0 - far_shell);
+	float puddle = smoothstep(0.575, 0.64, pn) * soak * level * (1.0 - far_shell);
+	puddle *= (1.0 - 0.74 * silt) * (1.0 - contact);
 	// [first-hour] A puddle mirrors our own sky (as the water does: the renderer's probe showed a grey
 	// smear on opengl3), warm toward a low sun; damp ground takes a faint sheen of it.
 	if (damp > 0.01 && far_shell < 0.5) {
@@ -346,16 +488,23 @@ void fragment() {
 		vec3 psd = sun_dir - up * dot(sun_dir, up);
 		float ptw = pow(max(dot(normalize(prh + vec3(1e-5)), normalize(psd + vec3(1e-5))), 0.0), 3.0) * sky_low * sun_vis;
 		psky = mix(psky, sun_col * vec3(1.0, 0.84, 0.66), ptw * 0.55);
-		sheen += psky * pf * (puddle * 0.85 + damp * (1.0 - puddle) * 0.1) * mix(1.4, 1.0, sky_day);
+		sheen += psky * pf * (1.0 - 0.32 * surface) * (puddle * 0.85 + damp * (1.0 - puddle) * 0.1) * mix(1.4, 1.0, sky_day);
 	}
 	col *= mix(1.0, 0.66, wetness * (1.0 - green * 0.6) * (1.0 - water) * 0.6);  // the whole ground sits darker
 	col *= mix(1.0, 0.7, damp);
 	col = mix(col, col * 0.4 + vec3(0.004, 0.006, 0.008), puddle);
+	col *= (1.0 - 0.59 * contact) * (1.0 - 0.17 * silt);
 	col = mix(col, col * lod_color, lod_tint);
 	ALBEDO = col;
 	ROUGHNESS = mix(mix(mix(mix(0.78, 0.96, dirty), 0.6, water), 1.0, ow), 0.3, damp * (1.0 - ow) * (1.0 - dirty * 0.8));  // [a2] swept earth: its wet patches mirror the sky (art direction's ruling of 9 Dec: 0.25-0.35 in the wet mask); grime is matt
-	ROUGHNESS = mix(ROUGHNESS, 0.05, puddle);
+	ROUGHNESS = mix(ROUGHNESS, 0.14 + 0.2 * silt + 0.19 * surface, puddle);
 	ROUGHNESS = mix(ROUGHNESS, 0.5, film * (1.0 - ow) * 0.6);  // [water] the swash film
 	SPECULAR = mix(mix(mix(0.35, 0.4, water), 0.0, ow), 0.6, puddle);  // [v4world] open water: the sky is our own (wem)
-	EMISSION = wem * ow + sheen * (1.0 - ow);
+	// Low sun catches the puddles between the weeds. The plants themselves
+	// scatter it, even where a wet road and a restored verge share a cell.
+	float dry_cover = (1.0 - water) * (1.0 - far_shell) * (1.0 - puddle) * (1.0 - film);
+	float diffuse = dry_cover * smoothstep(0.14, 0.82, green) * (1.0 - dirty);
+	ROUGHNESS = mix(ROUGHNESS, max(ROUGHNESS, 0.94), diffuse);
+	SPECULAR *= (1.0 - 0.91 * diffuse) * (1.0 - 0.31 * surface) * (1.0 - 0.56 * silt) * (1.0 - 0.7 * contact);
+	EMISSION = wem * ow + sheen * (1.0 - ow) * (1.0 - 0.56 * silt) * (1.0 - 0.74 * contact);
 }

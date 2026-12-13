@@ -126,6 +126,13 @@ func _run() -> void:
 		key.shadow_enabled = true
 		vp.add_child(key)
 		vp.add_child(model)
+		if model is FabricatorModel:
+			# Face the open bay. Its side panels hide the builder from the usual angle.
+			key.light_energy = 0.72
+			env.tonemap_exposure = 0.8
+			model.set_level(2)
+			model.set_building(true)
+			model.set_process(false)
 		await get_tree().process_frame
 		await get_tree().process_frame
 		var box: AABB = _bounds(model)
@@ -136,6 +143,9 @@ func _run() -> void:
 		var r: float = maxf(box.size.length() * 0.5, 0.2)
 		var dist: float = r / tan(deg_to_rad(cam.fov * 0.5)) * 1.08
 		var dir: Vector3 = Vector3(0.62, 0.36, 0.7).normalized()
+		if model is FabricatorModel:
+			dir = Vector3(-0.28, 0.23, 1.0).normalized()
+			dist *= 0.81
 		cam.look_at_from_position(c + dir * dist, c, Vector3.UP)
 		cam.current = true
 		for i: int in 6:

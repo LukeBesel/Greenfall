@@ -1,10 +1,20 @@
 class_name RocketsPanel
 extends VBoxContainer
-## Rockets tab: launch pad status and the nearest bases to fly to, with each district's progress.
-## The pad needs a level 5 base. Launching closes the workbench and starts the launch sequence.
-## Also the rocket's tier (Mk I-IV, automation/rocket_tiers.gd): stats and the upgrade button.
+## Workbench launch pad status, local supply range and optional hull.
 
 var world: Node
+
+
+## Keep the supply upgrades on every globe, even on saves that first
+## bought a drive with a smaller rocket. Mk V includes all the Mk IV parts.
+static func offer_limit() -> int:
+	return 3 if Homeward.drive() >= 5 else RocketTiers.max_tier()
+
+
+## A workbench row can survive a click in the other upgrade control.
+## Only charge for the model on the button.
+static func buy_offer(tier: int) -> bool:
+	return tier == RocketTiers.tier() + 1 and tier <= offer_limit() and RocketTiers.upgrade()
 
 
 func _ready() -> void:
@@ -17,6 +27,9 @@ func _ready_to_launch() -> bool:
 		return false
 	if not Demo.rockets_allowed():  # [steam]
 		return false
+	var sites: OrbitSites = OrbitSites.of(world)
+	if sites:
+		return sites.rocket_unlocked()
 	return world.rocket_status() == "" if world.has_method("rocket_status") else ((world.hub != null and Hub.rocket_open(world.hub.level)) or DevHooks.has("rocket"))
 
 
@@ -33,9 +46,9 @@ func refresh() -> void:
 	var sv := VBoxContainer.new()
 	status.add_child(sv)
 	sv.add_child(UITheme.label(tr("LAUNCH PAD"), 13, UITheme.MUTED))
-	var why: String = world.rocket_status() if world.has_method("rocket_status") else ""
+	var why: String = world.rocket_status() if world.get("orbit") == null and world.has_method("rocket_status") else ""
 	if ready_:
-		sv.add_child(UITheme.label(tr("Cells charged and ready. Pick a base to fly to."), 20, UITheme.GREEN))
+		sv.add_child(UITheme.label(tr("Flying costs nothing."), 20, UITheme.GREEN))
 	elif why.begins_with(tr("Energy cells recharging: %s. Rocket upgrades refill them faster.").get_slice("%", 0)):  # [l10n]
 		var lr := UITheme.label(why, 18, UITheme.GOLD)
 		lr.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -96,7 +109,8 @@ func refresh() -> void:
 	FrontierRockets.add_section(self, world, ready_)  # [biomes] late-game frontier destinations
 
 
-## Current rocket tier with its travel stats, and the next tier's upgrade.
+## The globe runs HubHop for every model. Old countdown, warp and cargo
+## schedules don't apply to the pilot's flight or to cargo at the yard.
 func _tier_box() -> void:
 	var box := PanelContainer.new()
 	box.add_theme_stylebox_override("panel", UITheme.box(UITheme.PLUM_LIGHT, UITheme.RUST, 1, 6, 14))
@@ -107,27 +121,27 @@ func _tier_box() -> void:
 	var d: Dictionary = RocketTiers.def()
 	v.add_child(UITheme.label(tr("ROCKET"), 13, UITheme.MUTED))
 	v.add_child(UITheme.label(tr(str(d.get("name", ""))), 20, UITheme.CREAM))
-	v.add_child(_stats_label(d, {}))
+	var coverage: String = tr("Supplies every base on this planet") if RocketTiers.tier() >= 3 else tr("Supplies up to %d bases") % RocketTiers.hub_limit()
+	var reach := UITheme.label(coverage, 14, UITheme.GREEN)
+	reach.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	v.add_child(reach)
 	var nd: Dictionary = RocketTiers.next_def()
-	if nd.is_empty():
-		v.add_child(UITheme.label(tr("Top tier: warp hops, no recharge."), 14, UITheme.GREEN))
+	if nd.is_empty() or int(nd["tier"]) > offer_limit():
 		return
 	v.add_child(HSeparator.new())
-	v.add_child(UITheme.label("NEXT: " + tr(str(nd["name"])).to_upper(), 13, UITheme.GOLD))
+	v.add_child(UITheme.label(tr("Next").to_upper() + "  ·  " + tr(str(nd["name"])).to_upper(), 13, UITheme.GOLD))
 	var desc := UITheme.label(tr(str(nd.get("desc", ""))), 14, UITheme.CREAM)
 	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(desc)
-	v.add_child(_stats_label(nd, d))
-	var cost := UITheme.label(HubPanel.cost_text(nd.get("cost", {})), 13, UITheme.MUTED)
-	cost.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	v.add_child(cost)
+	v.add_child(BenchKit.flight_price(nd.get("cost", {})))
 	var b := Button.new()
 	var why: String = RocketTiers.blocker()
 	b.text = tr("Upgrade to %s") % tr(str(nd["name"])) if why == "" else why
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	b.disabled = why != ""
 	b.custom_minimum_size = Vector2(300, 42)
 	b.pressed.connect(func() -> void:
-		if RocketTiers.upgrade():
+		if buy_offer(int(nd["tier"])):
 			Audio.play("buy", 0.8, -2.0)
 			Audio.music_sting("upgrade")
 			if world and world.has_method("refresh_rocket"):
@@ -136,13 +150,3 @@ func _tier_box() -> void:
 			Audio.play("buzz", 1.2, -8.0)
 		refresh())
 	v.add_child(b)
-
-
-static func _stats_label(d: Dictionary, prev: Dictionary) -> Label:
-	var rs: float = float(d.get("recharge_s", 0.0))
-	var txt: String = TranslationServer.translate("Countdown %ds  ·  Flight %.1fs  ·  Recharge %s  ·  Cargo pods x%.1f every %ds") % [
-		int(d.get("countdown_s", 5)), float(d.get("flight_s", 5.0)), "none" if rs <= 0.0 else RocketTiers.fmt_time(rs),
-		float(d.get("cargo_mult", 1.0)), int(d.get("cargo_period_s", 60))]
-	if bool(d.get("warp", false)):
-		txt += TranslationServer.translate("  ·  WARP")
-	return UITheme.label(txt, 13, UITheme.GREEN if not prev.is_empty() else UITheme.CREAM)

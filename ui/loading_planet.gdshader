@@ -6,10 +6,11 @@ shader_type canvas_item;
 // soft ragged front) and a small cyan light (Lumi) rides the front with a soft glow and a short
 // fading trail. Seas have depth (teal shallows at the coast, deep blue offshore) and a warm sheen
 // where they face the low sun. A faint green airglow band sits high over the dusk side.
-// Kept cheap (it runs full screen): 15 value-noise lookups per planet pixel, 1 in the sky, 4 hashes
-// for the stars; no loops over lights, no textures.
+// Rocket transfers use four octaves of dust in the sky, a sunrise on the limb and a fitted
+// 3D shuttle on a separate canvas. Ordinary loads keep the green front and Lumi's light.
 
 uniform float progress : hint_range(0.0, 1.0) = 0.0;
+uniform bool in_flight = false;
 uniform float t = 0.0;
 uniform vec2 res = vec2(1280.0, 720.0);
 
@@ -102,6 +103,16 @@ void fragment() {
 	star *= 0.55 + 0.45 * sin(t * (0.6 + h * 1.5) + h * 40.0);
 	float sun_d = length((px - sun_px) / s);
 	col += vec3(0.85, 0.85, 0.9) * star * 0.32 * smoothstep(0.25, 0.9, sun_d);
+	if (in_flight) {
+		// Cool starlight behind the ship, angled through the warm limb.
+		vec2 sky = (px - 0.5 * res) / s;
+		float dust = fbm4(sky * vec2(4.0, 6.0) + 13.0);
+		float band = abs(sky.y + sky.x * 0.37 + 0.11 + (dust - 0.5) * 0.38);
+		float veil = exp(-band * 6.0);
+		col += vec3(0.045, 0.075, 0.15) * (1.0 - UV.y);
+		col += vec3(0.17, 0.27, 0.43) * dust * dust * veil;
+		col += vec3(0.7, 0.84, 1.0) * star * (0.58 + veil) * (1.0 - UV.y);
+	}
 	// The sun's glow behind the limb and the warm haze it lights along the horizon.
 	col += sun_col * 0.75 * exp(-sun_d * 9.0);
 	col += haze * 0.20 * exp(-sun_d * 2.2);
@@ -138,7 +149,7 @@ void fragment() {
 		float across = clamp((px.x / res.x - 0.02) / 0.96, 0.0, 1.0);
 		float front = progress * 1.08 - 0.04;
 		float rag = (fbm3(sp * 5.0 + 30.0) - 0.5) * 0.10;
-		float g = smoothstep(front + 0.015, front - 0.03, across + rag);
+		float g = in_flight ? 0.0 : smoothstep(front + 0.015, front - 0.03, across + rag);
 		float g_front = g;
 		float lo = 0.38 - 0.07 * progress;
 		g *= smoothstep(lo, lo + 0.24, m2 * 0.6 + m * 0.6);  // patches, not paint
@@ -187,6 +198,15 @@ void fragment() {
 	col += haze * atmo * (0.10 + 0.75 * sun_side2);
 	col += sun_col * exp(-max(edge, 0.0) / (0.004 * s)) * smoothstep(-3.0, 0.0, edge) * 0.6 * sun_side2 * sun_side2;
 
+	if (in_flight) {
+		// Ground sunrise in the actual limb, even on very wide displays.
+		float shoulder = (px.x - sun_px.x) / s;
+		float rim_distance = length(vec2(shoulder, edge / s));
+		col += haze * exp(-rim_distance * 7.0) * 0.55;
+		col += sun_col * exp(-rim_distance * 31.0) * 1.3;
+		col += vec3(1.0, 0.95, 0.85) * exp(-rim_distance * 90.0) * 2.2;
+		col += haze * exp(-abs(edge) / (s * 0.045)) * sun_side2 * 0.19;
+	}
 	// Lumi: a small cyan light just above the limb at the green front, a soft breathing glow and a
 	// faint short trail along the curve behind it. It stops short of the right edge at the end.
 	float fx = clamp(progress * 1.08 - 0.04, 0.0, 0.93) * 0.96 + 0.02;
@@ -207,7 +227,7 @@ void fragment() {
 	float tail = clamp(1.0 - along, 0.0, 1.0);
 	float trail = step(0.0, along) * tail * tail * exp(-across_t * across_t / (0.0022 * 0.0022));
 	lumi += LUMI * trail * 0.22;
-	col += lumi * on;
+	if (!in_flight) { col += lumi * on; }
 
 	// Vignette, and a gentle lift so blacks are not crushed.
 	vec2 v = UV - 0.5;

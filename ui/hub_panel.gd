@@ -228,10 +228,8 @@ func refresh() -> void:
 		line2 = tr(str(sd.get("desc", "")))
 	_scrub.text = tr("%s   %d / %d\n%s") % [tr(str(sd.get("name", ""))), hub.scrubbers, int(sd.get("max", 6)), line2]
 	_scrub_btn.text = tr("All built") if maxed else tr("Build Air Scrubber")
-	_scrub_btn.disabled = locked or maxed or not Hub.can_pay(sd.get("cost", {}), hub.scrubber_cost_mult())
-	var sdc: Dictionary = (sd.get("cost", {}) as Dictionary).duplicate()
-	for k: String in sdc:
-		sdc[k] = float(sdc[k]) * hub.scrubber_cost_mult()
+	var sdc := hub.scrubber_cost()
+	_scrub_btn.disabled = locked or maxed or not Hub.can_pay(sdc)
 	_scrub_cost.set_cost({} if locked or maxed else sdc, " ")
 	if _stations:  # [stations]
 		_stations.refresh()

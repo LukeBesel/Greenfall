@@ -19,6 +19,7 @@ var world: Node
 var items: Array = []           # [{t, x, z, r}]
 var nodes: Array[Node3D] = []   # parallel to items
 var _occupied: Dictionary = {}  # Vector2i cell -> item index
+var _retired: Array = []       # saved records with no current catalogue entry
 
 
 static func cfg() -> Dictionary:
@@ -34,8 +35,6 @@ static func types() -> Array:
 static func type_ids() -> Array[String]:
 	var out: Array[String] = []
 	for t: Dictionary in types():
-		if int(t.get("needs_chips", 0)) > 0 and not WeeklyChallenge.enabled():  # [v6screens] no chips to earn while the weekly is off
-			continue
 		out.append(str(t["id"]))
 	return out
 
@@ -117,9 +116,6 @@ static func buy_block_reason(type_id: String) -> String:
 	var finds: int = int(d.get("needs_finds", 0))
 	if finds > 0 and Collection.count() < finds:
 		return TranslationServer.translate("Needs %d Collection finds (%d so far)") % [finds, Collection.count()]
-	var chips: int = int(d.get("needs_chips", 0))  # [extras] Seed of the Week paint chips
-	if chips > 0 and WeeklyChallenge.chip_count() < chips:
-		return TranslationServer.translate("Needs %d Seed of the Week paint chips (%d so far)") % [chips, WeeklyChallenge.chip_count()]
 	if not GameState.can_afford_all(cost(type_id)):  # [money]
 		return TranslationServer.translate("Needs %s") % cost_text(type_id)
 	return ""
@@ -149,8 +145,14 @@ func setup(p_world: Node) -> void:
 	var st: Variant = _state()
 	if st is Dictionary:
 		for it: Variant in (st as Dictionary).get("items", []):
-			if it is Dictionary and not def(str((it as Dictionary).get("t", ""))).is_empty():
+			if not it is Dictionary:
+				continue
+			if def(str(it.get("t", ""))).is_empty():
+				# Round-trip old placements without a prop, charm or occupied cell.
+				_retired.append(it.duplicate(true))
+			else:
 				_add((it as Dictionary).duplicate(), false)
+	_count_kinds()
 	_store()
 
 
@@ -159,12 +161,13 @@ func persist_save() -> void:
 
 
 func _store() -> void:
+	var saved := {"items": (items + _retired).duplicate(true)}
 	if _globe and hub_index != 0:  # [orbB] another hub's garden: its own list in the start site's dict
 		if not GameState.world.get("orbit_decor") is Dictionary:
 			GameState.world["orbit_decor"] = {}
-		(GameState.world["orbit_decor"] as Dictionary)[str(hub_index)] = {"items": items.duplicate(true)}
+		(GameState.world["orbit_decor"] as Dictionary)[str(hub_index)] = saved
 	else:
-		GameState.world["decor"] = {"items": items.duplicate(true)}
+		GameState.world["decor"] = saved
 	GameState.world["decor_charm"] = charm_of(items)  # (the globe: the charm of the hub Lumi is at)
 
 
@@ -172,8 +175,21 @@ func charm() -> float:
 	return charm_of(items)
 
 
+## Keep the history in the save, but only count types in the current garden.
+func _count_kinds() -> void:
+	var kinds: Variant = GameState.flags.get("decor_kinds")
+	if kinds is Array:
+		var count := 0
+		for t: Dictionary in types():
+			if t["id"] in kinds:
+				count += 1
+		GameState.stats["decor_kinds"] = float(count)
+
+
 ## Why a decoration can't go here ("" = it can). Ignores cost.
 func place_block_reason(type_id: String, cell: Vector2i, rot: int, ignore_item: int = -1) -> String:
+	if def(type_id).is_empty():
+		return "unknown"
 	if world == null or world.get("field") == null:
 		return "no field"
 	var f: HexField = world.field
@@ -222,7 +238,7 @@ func place(type_id: String, cell: Vector2i, rot: int, pay: bool = true, fx: bool
 	if not (type_id in kinds):
 		kinds.append(type_id)
 	GameState.flags["decor_kinds"] = kinds
-	GameState.stats["decor_kinds"] = float(kinds.size())
+	_count_kinds()
 	GameState.stats["decor_charm_best"] = maxf(float(GameState.stats.get("decor_charm_best", 0.0)), charm())
 	_store()
 	return true

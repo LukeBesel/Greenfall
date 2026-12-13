@@ -27,12 +27,19 @@ var _idle_said: bool = false
 var world: Node
 var _pass: Dictionary = {}  # [onboard] lines allowed through without a tower (her last message)
 var _chatter_t: float = 0.0
+var _yard_sale_s := 0.0
+var _growth_s := 0.0
 
 
 func _ready() -> void:
 	lines = Economy.read_json("res://data/wren_lines.json")
 	line_started.connect(_gate)  # [onboard]
+	var fleet := world.get("fleet") as SphereFleet if world else null
+	if fleet and fleet.crew:
+		fleet.crew.hub_bale_cashed.connect(_yard_sale.bind(fleet.crew.hub_cell))
+	Story.grass_returned.connect(func() -> void: say("first_grass", 1.0, true))
 	EventBus.hex_cleaned.connect(_on_hex)
+	EventBus.hex_level_changed.connect(_on_growth)
 	EventBus.milestone_reached.connect(func(_id: String) -> void: say("milestone", 0.0, true))
 	EventBus.cube_made.connect(func(info: Dictionary) -> void:
 		if info.get("perfect", false):
@@ -62,23 +69,94 @@ func _on_hex(_h: int, _p: Vector3, _b: BigNum) -> void:
 	say("hex_clean", 0.4)
 
 
+## Answer the first blade of grass during the long cleanup after Stack Works.
+## A slower crew can already have 400 thriving blocks. Wait for a new hundred
+## in play, so loading the yard never delivers a missed line.
+func _on_growth(h: int, level: int) -> void:
+	if level != HexLevels.MAX_LEVEL or GameState.flags.get("wren_growth_map", false):
+		return
+	var grown := int(GameState.stats.get("hex_lvl_5", 0))
+	if grown < 400 or grown % 100 != 0 or not GameState.flags.get("beat_first_hex", false):
+		return
+	if not AutoGrow.on() or not _growth_map_ready():
+		return
+	var ground := (world.get("globe") as GlobeView).cells
+	if h >= 0 and h < ground.n and CellVerdure.is_land_clean(ground.state[h]) and ground.green[h] > 0:
+		_growth_s = 12.0
+
+
+func _growth_map_ready() -> bool:
+	if not world or world.get("building") or world.get("launching") or not awake() or not Homeward.first_repair_route():
+		return false
+	var map := world.get("globe") as GlobeView
+	if not map or map.is_open or not map.planet or not map.cells or not map.shell or not map.progress_mode():
+		return false
+	var ob := world.get("objectives") as Objectives
+	return ob != null and ob.current().get("id") == "pct_17"
+
+
+## The yard scale is out of earshot on the far bank. Give the first
+## crossing directions room, then listen for a real sale by the home crew.
+func _working_across_wend() -> bool:
+	if GameState.flags.get("wren_yard_sale", false) or GameState.flags.get(Bellford.FLAG_BANKS, false):
+		return false
+	if not Bellford.active() or not Bellford.bridge_fixed() or not awake():
+		return false
+	var ob := world.get("objectives") as Objectives
+	var d := ob.current() if ob else {}
+	if d.get("id") != "wend_east" or int(d.get("have", 0)) < 2 or int(d["have"]) >= int(d.get("need", 0)):
+		return false
+	var pilot := world.get("patch") as Node3D
+	var geo := Bellford.inst.geo
+	return pilot != null and pilot.is_inside_tree() and not geo.is_empty() \
+		and BellfordRiver.in_east_town(geo, BellfordRiver.to_site(geo, pilot.global_position))
+
+
+func _yard_sale(hub: int, amount: float, home: int) -> void:
+	if hub == home and amount > 0.0 and _yard_sale_s <= 0.0 and _working_across_wend():
+		_yard_sale_s = 12.0
+
+
 ## [onboard] Queue a scripted line (already translated), whether or not she is "awake" yet.
 ## force: passes even with no tower (her last message in the crash).
 ## [v6story] keep: when given, the line is dropped unsaid if keep() is false by the time its turn
 ## comes (a step line whose step is already done: she was still reading the lines before it).
-func speak(text: String, stage: int = 1, force: bool = false, keep: Callable = Callable()) -> void:
+## A cue runs as the line is spoken, after the modal and subtitle gates.
+func speak(text: String, stage: int = 1, force: bool = false, keep: Callable = Callable(), cue: Callable = Callable()) -> void:
 	if text != "":
 		if force:
 			_pass[text] = true
 		var l: Dictionary = {"text": text, "stage": stage}
 		if keep.is_valid():
 			l["keep"] = keep
+		if cue.is_valid():
+			l["cue"] = cue
 		_queue.append(l)
 
 
 ## Lines still waiting for their turn (a story moment waits until she has said them).
 func queued() -> int:
-	return _queue.size()
+	return _queue.size() + (1 if GameState.flags.has("wren_gantry") and awake() else 0)
+
+
+## The Gantry checkpoint is written before the arrival title gives the radio back.
+## Resume the next unsent line on Continue. Older wrecks have no pending call.
+func _gantry_report() -> void:
+	if not GameState.flags.get("rocket_frame_bent", false):
+		GameState.flags.erase("wren_gantry")
+		return
+	if not awake() or PlanetCfg.current_or("verdance") != "verdance" or Loader.active or Subtitles.film_holds_toasts:
+		return
+	if world and (world.get("building") or (world.has_method("any_screen_open") and world.any_screen_open())):
+		return
+	if _bar_busy() or (Settings.subtitles_enabled and is_instance_valid(Subtitles.current) and not Subtitles.current.guide_ready()):
+		return
+	if int(GameState.flags["wren_gantry"]) == 1:
+		speak(tr("Lumi? There you are. Verdance's gravity is stronger than I calculated."), stage(), false, Callable(),
+			func() -> void: GameState.flags["wren_gantry"] = 2)
+	else:
+		speak(tr("For orbit we need a stronger frame, guidance, a fuel cell and thrusters. One short hop at a time."), stage(), false, Callable(),
+			func() -> void: GameState.flags.erase("wren_gantry"))
 
 
 ## [onboard] The signal gate between line_started and the subtitles.
@@ -112,6 +190,9 @@ func on_signal_raised(tier_: int) -> void:
 ## ark's own relay, clear from the first line).
 func say(trigger: String, chance: float = 1.0, important: bool = false, vars: Dictionary = {}, stage_override: int = -1) -> void:
 	if not awake() and stage_override < 0:  # [onboard] no tower, no WREN (other worlds: the ark's relay)
+		return
+	# New planets start with a fresh set of local flags, not a second crash.
+	if trigger in ["robot_built", "first_robot_hint", "globe", "wake"] and PlanetCfg.current_or("verdance") != "verdance":
 		return
 	if trigger in MUTED or (trigger.begins_with("event_") and stage_override < 0):  # [v4calm] item 49 (events: their toast says it)
 		return
@@ -150,18 +231,34 @@ func say(trigger: String, chance: float = 1.0, important: bool = false, vars: Di
 	if stage_override >= 0:
 		_pass[text] = true
 	_queue.append({"text": text, "stage": st if stage_override < 0 else stage_override})
+	if trigger == "signal_up":
+		_queue.back()["after_story"] = true  # A quick tower purchase can beat the frame repair receipt.
 
 
 ## [clarity] One line at a time: her next line waits until the bar has shown the one before it
 ## (toasts go ahead of speech on the bar, so her own timer alone let lines pile up and get dropped).
 func _bar_busy() -> bool:
+	# Boarding and story shots own the radio. Flight cues such as the
+	# failed climb go straight to Subtitles. Ordinary calls wait here.
+	if Subtitles.film_holds_toasts:
+		return true
 	var s: Subtitles = Subtitles.current
-	return s != null and is_instance_valid(s) and s.is_busy("wren")
+	if CdFinds.reading_first_card(world):
+		return true
+	if not is_instance_valid(s):
+		return false
+	return s.is_busy("wren") or s.is_busy("glim") \
+		or (not _queue.is_empty() and _queue[0].get("after_story", false) and s.is_busy("toast:story"))
 
 
 func _stale(l: Dictionary) -> bool:
 	var k: Variant = l.get("keep")
 	return k is Callable and (k as Callable).is_valid() and not bool((k as Callable).call())
+
+
+func _room_for_moment() -> bool:
+	return _cooldown <= 0.0 and _queue.is_empty() and not _bar_busy() \
+		and is_instance_valid(Subtitles.current) and Subtitles.current.guide_ready()
 
 
 func _process(delta: float) -> void:
@@ -170,9 +267,32 @@ func _process(delta: float) -> void:
 	var modal: bool = world != null and world.has_method("any_modal_open") and bool(world.call("any_modal_open"))
 	while not _queue.is_empty() and _stale(_queue[0]):  # [v6story] a step line that came too late
 		_queue.pop_front()
+	if GameState.flags.has("wren_gantry") and not modal and _queue.is_empty() and _cooldown <= 0.0:
+		_gantry_report()
+	# These optional moments never queue behind a scene or block a new job.
+	if _yard_sale_s > 0.0:
+		_yard_sale_s -= delta
+		if not _working_across_wend():
+			_yard_sale_s = 0.0
+		elif _yard_sale_s > 0.0 and not modal and _room_for_moment():
+			_yard_sale_s = 0.0
+			GameState.flags["wren_yard_sale"] = true
+			speak(tr("I can hear your crew from orbit, Lumi. The yard scale just rang."), stage())
+	if _growth_s > 0.0:
+		_growth_s -= delta
+		if modal or not world or (world.has_method("any_screen_open") and world.any_screen_open()):
+			_growth_s = 0.0
+		elif _growth_s > 0.0 and _room_for_moment():
+			_growth_s = 0.0
+			if _growth_map_ready() and Settings.binding("open_globe", Settings.last_input_pad):
+				GameState.flags["wren_growth_map"] = true
+				speak(tr("Remember that first blade of grass, Lumi? Look at your map now [%s].") % Settings.glyph("open_globe"), stage())
 	if _cooldown <= 0.0 and not _queue.is_empty() and not modal and not _bar_busy():  # [v2guide] nothing during modals
 		var l: Dictionary = _queue.pop_front()
 		line_started.emit(l["text"], int(l["stage"]))
+		var cue: Callable = l.get("cue", Callable())
+		if cue.is_valid() and awake():
+			cue.call()
 		_cooldown = Subtitles.total_time(str(l["text"])) + 0.6  # [intro2] the line is fully read before the next
 	# Idle remark once per idle stretch.
 	if world and world.patch:

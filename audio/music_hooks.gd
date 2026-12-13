@@ -106,13 +106,15 @@ func _tunes_setup() -> void:
 		Tunes.grant(id.strip_edges(), true)
 	for id: String in DevHooks.get_s("scratched", "").split(",", false):
 		Tunes.hold(id.strip_edges())
-	if DevHooks.has("cd-play"):  # --cd-play=shuffle|song id: the CD player plays it
-		Radio.play(DevHooks.get_s("cd-play", "shuffle"))
 	if DevHooks.has("cd-drop"):
 		Tunes.st()["pity"] = 999
 	Tunes.adopt_old_save()  # [v10snd] a save from before the first-CD rule has heard music already
 	if Tunes.context() != "intro":
 		Tunes.set_context("play")
+	if DevHooks.has("cd-play"):
+		# Make the same ownership checks as the live transport after the test
+		# collection has been migrated and before the world is shown.
+		Radio.play(DevHooks.get_s("cd-play", "shuffle"))
 	if world == null:
 		return
 	var cd := CdFinds.new()

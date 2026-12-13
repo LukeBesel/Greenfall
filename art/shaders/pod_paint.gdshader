@@ -15,6 +15,13 @@ uniform float pearl : hint_range(0.0, 1.0) = 0.4;
 
 float hash(float x) { return fract(sin(x * 127.1) * 43758.5453); }
 
+float hull_grain(vec2 p) {
+	vec2 k = floor(p);
+	vec2 v = smoothstep(vec2(0.0), vec2(1.0), fract(p));
+	float n = k.x + 73.0 * k.y;
+	return mix(mix(hash(n), hash(n + 1.0), v.x), mix(hash(n + 73.0), hash(n + 74.0), v.x), v.y);
+}
+
 void fragment() {
 	float y = height_override >= 0.0 ? height_override : UV.y;
 	float h = clamp(1.0 - y / heat_top, 0.0, 1.0);
@@ -35,12 +42,22 @@ void fragment() {
 	col = mix(col, col * vec3(0.96, 0.99, 1.05), pearl * fres);
 	col = mix(col, tint * mix(vec3(1.0), paint_color.rgb, 0.25), heat * 0.8 * smoothstep(0.22, 0.8, hs));
 	col = mix(col, soot, heat * smoothstep(0.86, 1.0, hs));
+	// Wider abrasion trails on the lower hull, broken by the flow of
+	// re-entry. Fine chips fade with pixel size to avoid a crawling edge.
+	float clean = 1.0 - heat;
+	float trails = hull_grain(UV * vec2(16.0, 2.9));
+	float patina = hull_grain(UV * 6.0);
+	float band = heat * (1.0 - smoothstep(0.18, 1.84, y + 0.46 * trails - 0.3 * patina));
+	float close = 1.0 - smoothstep(0.008, 0.045, length(fwidth(UV)));
+	float flake = smoothstep(0.77, 0.98, hull_grain(UV * vec2(44.0, 29.0))) * close;
+	col *= mix(vec3(0.82,0.86,0.89), vec3(1.0), clean);
+	col *= 1.0 - band * (0.16 + 0.24 * trails) - heat * (0.07 * patina + flake * 0.26);
 	ALBEDO = col;
 	float burnt = heat * hs;
-	ROUGHNESS = clamp(roughness + burnt * 0.35, 0.0, 1.0);
+	ROUGHNESS = clamp(roughness + burnt * 0.35 + band * 0.16, 0.0, 1.0);
 	METALLIC = 0.05 + burnt * 0.35;
 	CLEARCOAT = clearcoat_amt * (1.0 - burnt);
-	CLEARCOAT_ROUGHNESS = 0.12 + burnt * 0.4;
+	CLEARCOAT_ROUGHNESS = 0.18 + burnt * 0.4 + 0.08 * heat;
 	RIM = 0.15;
 	RIM_TINT = 0.4;
 }

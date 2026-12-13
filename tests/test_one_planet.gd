@@ -116,7 +116,11 @@ func test_curiosities_of_other_worlds_are_not_listed() -> void:
 	var all: Array[Dictionary] = Codex.curiosities()
 	var n_new: int = Codex.egg_defs().filter(func(e: Dictionary) -> bool: return str(e.get("where", "")) == "new_world").size()
 	assert_gt(n_new, 0)
-	assert_eq(all.size(), Codex.egg_defs().size() - n_new)
+	var ids := all.map(func(e: Dictionary): return e["id"])
+	assert_has(ids, "welcome_home", "the welcome sign is on Verdance")
+	for id: String in ["sand_piano", "snow_bot", "bottle_message"]:
+		assert_does_not_have(ids, id, "this frontier now belongs to another planet")
+	assert_eq(all.size(), Codex.egg_defs().size() - n_new - 3)
 	for c: Dictionary in all:
 		assert_ne(str(c["where"]), "Other worlds")
 		_clean("%s | %s" % [c["name"], c["hint"]], "curiosity %s" % c["id"])
@@ -127,7 +131,11 @@ func test_curiosities_of_other_worlds_are_not_listed() -> void:
 
 func test_collection_has_no_planet_relics() -> void:
 	var xs: Array = Museum.exhibits()
-	assert_eq(xs.size(), (Museum.cfg()["exhibits"] as Array).size() - 4)
+	var hidden := 4  # later planet relics and the personal effects found there
+	for pid: String in Treasures.planets():
+		if pid != "verdance":
+			hidden += Treasures.total_on(pid)
+	assert_eq(xs.size(), (Museum.cfg()["exhibits"] as Array).size() - hidden)
 	for x: Dictionary in xs:
 		assert_ne(str(x.get("kind", "")), "relic", "%s" % x["id"])
 		_clean("%s | %s" % [x["name"], Museum.hint(x)], "exhibit %s" % x["id"])

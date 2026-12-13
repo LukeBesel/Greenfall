@@ -297,6 +297,31 @@ func test_reward_sounds_keep_quiet_while_the_ending_film_plays() -> void:
 	assert_gt(Audio._voices_of(Audio.streams_of("fanfare")), fan, "after the film the fanfare is back")
 
 
+func test_flight_and_memory_cues_have_the_floor_until_the_pilot_lands() -> void:
+	_turns_reset()
+	Audio.game_t += 20.0
+	assert_true(Audio._turn_ask("level_up", 10.0, {"sting": "level_up"}))
+	Subtitles.film_hold(true)
+	assert_eq(_played(10.2), "", "a level earned as Lumi boards cannot sound over the engines")
+	assert_false(_turn("fanfare", 10.3), "work continues without incidental rewards")
+	Audio.music_sting("robot_built")
+	assert_true(Audio._turn_wait.is_empty())
+	for sound: String in ["detector", "chime", "fanfare"]:
+		Audio.play(sound, 1.0, -40.0)
+		assert_ne(Audio._last_play.get(sound), Audio.game_t)
+	for sound: String in ["blip", "charge", "roar", "whoosh", "thud", "steam", "clunk", "beep"]:
+		assert_false(Audio.film_holds(sound), sound)
+	for sound: String in ["chime", "fanfare"]:
+		Audio.film_cue(sound, 1.0, -40.0)
+		assert_eq(Audio._last_play.get("film:" + sound), Audio.game_t, "Core and Homecoming cues keep their beat")
+	assert_true(Audio._turn_ask("motif", 10.4, {"sting": "motif"}))
+	assert_eq(_played(10.6), "motif")
+	Subtitles.film_hold(false)
+	Audio.play("chime", 1.0, -40.0)
+	assert_eq(Audio._last_play.get("chime"), Audio.game_t, "touchdown can sound on the release frame")
+	_turns_reset()
+
+
 ## The envelope's strongest 15-45 Hz component, relative to its mean (a steady chop's depth).
 static func _chop_depth(b: PackedFloat32Array) -> float:
 	var hop: int = int(RATE / 400.0)

@@ -4,6 +4,7 @@ extends Node
 ## Flags:
 ##   --fresh            ignore and don't write the save file
 ##   --nosave           don't write saves (but load if present)
+##   --shot-after-load  count shot delay in gameplay seconds from the end of loading, exit after last shot
 ##   --shot=PATH        save a viewport PNG (res:// or relative to project) after --shot-delay seconds
 ##   --shots=N          take N screenshots spaced by --shot-every seconds (suffix _0, _1, ...)
 ##   --quit-after=S     quit after S seconds (game time)
@@ -77,6 +78,7 @@ extends Node
 var args: Dictionary = {}
 var _elapsed: float = 0.0
 var _shots_taken: int = 0
+var _play_seconds: float = 0.0
 var _perf_t: float = 0.0
 var _start_ms: int = Time.get_ticks_msec()
 ## [v7look] Flags that make a run leave user://settings.cfg alone (Settings.no_write).
@@ -187,8 +189,16 @@ func _process(delta: float) -> void:
 		var count: int = int(get_f("shots", 1.0))
 		var delay: float = get_f("shot-delay", 2.0)
 		var every: float = get_f("shot-every", 1.0)
-		if _shots_taken < count and _elapsed >= delay + every * _shots_taken:
+		var after_load := has("shot-after-load")
+		if after_load and not Loader.busy() and not get_tree().paused:
+			var scene := get_tree().current_scene
+			if scene and scene.get("patch") != null and not scene.get("building"):
+				_play_seconds += delta
+		var clock := _play_seconds if after_load else _elapsed
+		if _shots_taken < count and clock >= delay + every * _shots_taken and (not after_load or clock > 0.0):
 			_take_shot(count)
+			if after_load and _shots_taken == count:
+				get_tree().quit()
 	if has("perf"):
 		# Wall clock too: on software rendering the clamped delta never adds up to 3 s.
 		_perf_t = maxf(_perf_t + delta, _elapsed - _perf_wall)

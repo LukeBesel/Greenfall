@@ -104,6 +104,59 @@ func test_held_hop_reaches_the_set_height_and_lands_once() -> void:
 	assert_true(lumi.sphere_motor.grounded)
 
 
+func test_tilted_berth_starts_the_first_hop_on_the_deck() -> void:
+	_place(Vector3(0.7364, -0.1948, -0.648))
+	var pad := Transform3D(SphereGrid.frame(_up) * Basis(Vector3.UP, 0.7), _up * (R + 0.75))
+	var deck := _box(Vector3(14, 1.2, 14), Vector3.ZERO, PhysLayers.WORLD)
+	deck.global_transform = pad.translated_local(Vector3.DOWN * 0.6)
+	await _ticks(2)
+	# HubHop re-enables Lumi and gives him the terrain under the step-off point.
+	var step := pad * Vector3(4.5, 0, 3)
+	lumi.process_mode = Node.PROCESS_MODE_DISABLED
+	lumi.process_mode = Node.PROCESS_MODE_INHERIT
+	lumi.place_on_sphere(lumi.sphere.project(step), -pad.basis.z)
+	assert_lt(lumi.global_position.distance_to(step), 0.003)
+	var report := await _hop(60)
+	assert_almost_eq(float(report[0]), float(_cfg()["height_m"]), 0.08)
+	assert_eq(report[2], 1)
+	await _ticks(30)
+	assert_lt(lumi.global_position.distance_to(step), 0.03)
+	inp.stick = -pad.basis.z
+	await _ticks(30)
+	assert_gt((lumi.global_position - step).dot(-pad.basis.z), 0.8)
+
+
+func test_continue_finds_the_deck_built_after_placement() -> void:
+	_place(Vector3(-0.6, -0.7, 0.3))
+	lumi.set_physics_process(false)
+	# An old save can be below the deck. Casting only from ray_top here
+	# starts inside the thicker platform and misses its top.
+	var pad := Transform3D(SphereGrid.frame(_up), _up * (R + 1.22))
+	lumi.place_on_sphere(pad.origin - _up * 0.2, -pad.basis.z)
+	var deck := _box(Vector3(14, 1.2, 14), Vector3.ZERO, PhysLayers.WORLD)
+	deck.global_transform = pad.translated_local(Vector3.DOWN * 0.6)
+	await _ticks(2)
+	lumi.set_physics_process(true)
+	await _ticks(1)
+	assert_lt(lumi.global_position.distance_to(pad.origin), 0.003)
+	assert_true(lumi.sphere_motor.grounded)
+	# The same contact applies when the hub is ready before restore.
+	lumi.place_on_sphere(pad.origin, -pad.basis.z)
+	assert_lt(lumi.global_position.distance_to(pad.origin), 0.003)
+
+
+func test_placement_leaves_clear_ground_roofs_and_obstructions_alone() -> void:
+	_box(Vector3(2, 0.1, 2), Vector3(3, 1.45, 0), PhysLayers.WORLD)
+	_box(Vector3(2, 0.2, 2), Vector3(6, 4, 0), PhysLayers.WORLD)
+	_box(Vector3(2, 0.75, 2), Vector3(9, 0.375, 0), PhysLayers.PROP)
+	_box(Vector3(2, 0.75, 2), Vector3(12, 0.375, 0), PhysLayers.WORLD)
+	_box(Vector3(2, 0.2, 2), Vector3(12, 1.8, 0), PhysLayers.PROP)
+	await _ticks(2)
+	for x: int in [0, 3, 6, 9, 12]:
+		lumi.place_on_sphere(Vector3(x, R + 0.75, 0), Vector3.FORWARD)
+		assert_almost_eq(_alt(), 0.0, 0.002, "terrain at x=%d" % x)
+
+
 func test_height_is_small_on_purpose() -> void:
 	# What he can get onto is about height_m + 0.25 m (his body rides 0.25 m up): bales and kerbs,
 	# never a 1 m fence or bin. Raising it needs the world audits rerun (docs/ADJUSTING.md).
@@ -359,9 +412,11 @@ func test_space_and_a_are_the_hop_and_rebindable() -> void:
 func test_use_wins_the_shared_button() -> void:
 	await _ticks(20)
 	lumi.prompt = "pick_up"
+	assert_true(lumi.has_use_target(), "the station takes A before pressing it")
 	inp.interact = true
 	assert_true(lumi._use_takes_press(), "something to use: the press is 'use'")
 	lumi.prompt = ""
+	assert_false(lumi.has_use_target(), "A can hop on open ground")
 	inp.interact = true
 	assert_false(lumi._use_takes_press(), "nothing to use: the press is the hop")
 	# A bale in reach is picked up by E / A (Patch._handle_interact) even on a frame before the
@@ -373,6 +428,7 @@ func test_use_wins_the_shared_button() -> void:
 	await _ticks(2)
 	assert_eq(lumi.nearest_loose_cube(), b, "the test bale is in reach")
 	lumi.prompt = ""
+	assert_true(lumi.has_use_target(), "a loose bale takes A before the prompt")
 	inp.interact = true
 	assert_true(lumi._use_takes_press(), "a bale in reach, no prompt yet: the press is 'use'")
 

@@ -1,5 +1,11 @@
 # Decisions and assumptions
 
+## Current decisions · December 11
+
+[Lucas’s plan](LUCAS_PLAN.md) governs conflicts below. Target 15% of Verdance in 3½–5 hours. Treat later speeds as planet-specific and test the effect of inherited tech. A healthy loop alternates satisfying sales, choices, earned tools, optional discoveries and visible improvements while the next move stays clear. No closed-game earnings. Plants appear through recovery. Lumi and WREN are male. WREN is the Settlers' caretaker aboard the ark. Only complete global recovery unlocks the trip home.
+
+The lighting and debris reference applies to the riverfront. Keep the initial pod well inland with a real river crossing and no city lake. Honor earlier shore data when continuing a profile. Cosmetics depend on a built level-two Locker. Sunbaked is the first track after the landing, with wider portable playback earned via Glim Music. Preserve older purchases.
+
 Format: **Decision** — reason. Items marked *(assumption)* are unverified until tested; *(verified)* means tested here.
 
 ## Engine and tooling
@@ -239,7 +245,7 @@ Mechanics:
 - **One idle-gains entry point**: `Offline.simulate` (time cap, junk cap, `offline_units` bookkeeping) so the welcome card and any remote view (telescope) share one capped calculation; currency only moves in `Offline.apply`.
 - **Radio songs are MusicDirector moods** (same key and layers), so they crossfade like any mood; the override lives in Audio and is cleared when the district leaves the tree.
 - **Album pictures use a fixed camera over the base**, not the player's view, so before and after line up in the slider; the HUD never appears in them.
-- **The weekly challenge is a save slot, not a world**: `WeeklyChallenge.active` steers CradleMode's seed/mix/modifiers; it never banks Starseeds, and its record and chips sit next to the profile so they belong to the save profile, not to a world.
+- **No weekly challenge (12 Dec).** Campaign goals follow the player’s progress. Slot 9 stays reserved so a new world cannot overwrite an old challenge save. Ignore retired unlocks when counting achievements or syncing them to Steam.
 
 ## Planet globes (wt/globes, Nov 7)
 - **One reusable component for every planet seen from space**: `ui/planet_globe.gd` (`PlanetGlobe`,
@@ -363,5 +369,27 @@ Supersedes "Planet travel: districts per base on a 40k-hex planet" above.
 - **No villain.** The worlds were mined out long ago by "the miners" and left under their trash; the old memos are signed "Mine Office". The arc is the count: fuel and power across the planets to get the ark home (docs/STORY_ARC.md).
 - **Removed, not switched off**: scripts, data, strings, the build, the event, the Codex pages. Shared helpers moved to their users: `Decor.YARD_ANCHORS`, `WorldEvents.compass_label`, `HoloFrame.mono()`.
 - **Saves**: version 5 (`SaveManager.drop_ledger`) drops the Ledger keys, renames `shards:ledger_memo` to `shards:pause_memo` and `homeward:ledger_system` to `homeward:buried_worlds` (so found pages stay found and the shard count stays 8), drops the audit trinkets and pays built Signal Jammers back in cubes and parts.
-- **No progress while the game is closed (20 Nov, owner item 110).** "They work when I am in different locations and on different planets but not when i log off." The away / offline earnings are removed (`core/offline.gd`, the welcome-back card, the "While you were away, your robots earned N cubes" line, the offline jump on load). A save loads as exactly the world that was saved; the game never works out "time since the save". The only stamps left (`saved_unix`, `created_unix`, photo and achievement dates) are for display and for picking the newer file. Research, the rocket's cells, other planets' crews and care packages run on play time (`stats.time_played`, `EventBus.sim_tick`), so pausing stops them too. Kept and separate: robots working where Lumi is not while the game runs (far crews in `SphereCrew`, `BaseKeepers`, `RemoteProgress` for other planets). Save version 6 (`SaveManager.drop_offline`). Seed of the Week stays on the calendar (it only picks which seed; off on the round world). `tests/test_offline_gone.gd` lists every file that may read the system clock and why.
+- **No progress while the game is closed (20 Nov, owner item 110).** "They work when I am in different locations and on different planets but not when i log off." The away / offline earnings are removed (`core/offline.gd`, the welcome-back card, the "While you were away, your robots earned N cubes" line, the offline jump on load). A save loads as exactly the world that was saved; the game never works out "time since the save". The only stamps left (`saved_unix`, `created_unix`, photo and achievement dates) are for display and for picking the newer file. Research, the rocket's cells, other planets' crews and care packages run on play time (`stats.time_played`, `EventBus.sim_tick`), so pausing stops them too. Kept and separate: robots working where Lumi is not while the game runs (far crews in `SphereCrew`, `BaseKeepers`, `RemoteProgress` for other planets). Save version 6 (`SaveManager.drop_offline`). `tests/test_offline_gone.gd` lists every file that may read the system clock and why.
 - **Not renamed**: the material key `ledger` (a yellow paint) in the planet art scripts under `planet/planets/`. It is never shown.
+## December 11 build
+Use int/merge-all (6742f510) because main contains only a README. Preserve the globe, save identity and existing tooling. Earlier owner requests removed planting, offline rewards and the Ledger. The December 11 brief restores those targets. Treat old exclusion tests as migration constraints to revisit with each change.
+
+### Follow-up from Lucas
+Keep automatic recovery under working cleanup crews and the five-world journey. Retain the robot called Lumi and its unlockable Patch design from the supplied lineup. Use the current globe, adjustable three-quarter follow camera, player controls and existing save IDs. Match low sunset colors at dawn so the first shift stays bright. Preserve studio art and tuning beyond these changes. The final goal is the robot's own return to WREN. The earlier single-world test mode remains a separate path.
+
+### Route home and costs
+1. Keep station order and the 25% onward gates. Crews clean their own regions. The last world awards its contribution at 50%. The final ship checks each planet individually at full restoration, so an average rounded up to 100% cannot hide unfinished cells.
+2. The Mk VII uses the five planetary contributions (10 fuel, 10 power). Drop its additional 8,000,000 cubes and 2,000 Parts bill. Finite salvage made an exhausted wallet a possible dead end after completing every region. Earlier drives still cost money and Parts. Keep the existing serialized currency IDs and regional money names.
+3. Use Landing Yard on Verdance as the last launch pad. The legacy frontier was unreachable on the globe. The pad-local bed accepts one interaction to plant and another to launch. The reunion happens aboard the Cradle. Checkpoint the local world as well as the profile before credits and restore free play on the globe.
+4. Grant Haul Bug plans upon reaching the relevant objective if faster than the existing seven-minute route. Keep all existing earlier unlocks. Preserve automatic regrowth and existing save format. This pass does not reinstate an offline simulator or the removed Ledger.
+5. PlanetCfg and GlobeSpec already consume per-planet dictionaries. Extend this path, preserving site indices and old saves. Anvil keeps 20 sites and gains 10 optional plans. A second parallel resource format would risk incompatible sources of truth.
+
+### December 11 · Old Town and the first flight
+
+- Preserve the planet grid, save keys and full field of collectible trash. New Verdance games use shore version 3. A southern basin feeds the existing water, town and pier generators. Older saves retain their shoreline. Only the southern skyline steps down towards the quay.
+- The starting deck has worn asphalt and wet seams. The near salvage feeds the same chest as field junk and retains its own swept IDs because the yard has no production cells. Later restoration clears the remainder.
+- In play, radio traffic has a reserved space left of the level and tool dock. Narrow screens move it away from the controls. Films keep centered captions. Use a single amber emblem at a target instead of the old purple trail and radius.
+- A first loose sale covers any gap to Chest Size I. Buying the Baler early closes the bin lesson without adding fictitious sales. A crew retains cruising speed while unattended and receives upgrades away from the player.
+- The first tower link lets WREN test Lumi’s damaged pod. The player walks to Garden Row for a lift coil, wakes the windpump and can build the rocket using the one-time wake reward. On the first flight to unvisited Gantry Works after waking Garden Row the hull overheats. The crane can supply hull plates. The later stations recover a chart, power and fuel. Retain the five-planet restoration goal and homecoming.
+- The vertical lift and the heat diversion are narrative beats. A first visit to another base does not grant a named landmark's progress. The campaign still charts the next world by clean share and drive tier. Overnight time does not count. Crews on other planets accrue up to 24 hours of unpaused play at the existing half-speed rate after a two-minute minimum.
+- Store the current assignment and rates with each robot to preserve hauling jobs and telescope estimates. A pending landing interval in the profile and a matching ID alongside the world save protect crew earnings across interrupted descents. A missing destination checkpoint falls back to the latest saved world in that profile.

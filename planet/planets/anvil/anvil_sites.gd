@@ -120,6 +120,7 @@ static func eff(stage: int, restoration: float) -> float:
 ## The site's own ground: a noisy-edged disc of dust with low bumps, dipping under at the rim so it
 ## melts into whatever surface the site is placed on.
 static func ground_patch(kit: AnvilEnv, root: Node3D, radius: float, seed_v: int) -> void:
+	var yard: Vector3 = root.get_meta("yard_centre", Vector3.INF)
 	var nz := FastNoiseLite.new()
 	nz.seed = seed_v
 	nz.frequency = 0.05
@@ -136,6 +137,8 @@ static func ground_patch(kit: AnvilEnv, root: Node3D, radius: float, seed_v: int
 			var x: float = cos(a) * rr
 			var z: float = sin(a) * rr
 			var y: float = nz.get_noise_2d(x, z) * 0.35 * smoothstep(0.15, 0.5, u) - 0.3 * smoothstep(0.85, 1.0, u) - 0.03
+			if yard.is_finite():
+				y = lerpf(-0.04, y, smoothstep(13.0, 16.0, yard.distance_to(Vector3(x, 0, z))))
 			st.add_vertex(Vector3(x, y, z))
 	for j: int in na:
 		for i: int in nr - 1:
@@ -200,7 +203,10 @@ static func ground_cover(kit: AnvilEnv, root: Node3D, radius: float, keep_r: flo
 			pts.append(Vector3(cos(a) * r, 0.0, sin(a) * r))
 		paths.append(pts)
 		path_ribbon(kit, root, pts, 1.8, seed_v + p)
+	var yard: Vector3 = root.get_meta("yard_centre", Vector3.INF)
 	var near_path := func(x: float, z: float, w: float) -> bool:
+		if yard.is_finite() and yard.distance_to(Vector3(x, 0, z)) < 13.0:
+			return true
 		for pts: PackedVector3Array in paths:
 			for k: int in range(0, pts.size(), 1):
 				if Vector2(pts[k].x - x, pts[k].z - z).length() < w:
@@ -345,6 +351,7 @@ static func trash(kit: AnvilEnv, root: Node3D, radius: float, keep_r: float, cou
 	coat.set_shader_parameter("film", 0.55)
 	var left: float = 1.0 - clampf(restoration * 1.1, 0.0, 1.0)
 	var per: int = int(float(count) / TRASH.size())
+	var yard: Vector3 = root.get_meta("yard_centre", Vector3.INF)
 	for id: String in TRASH:
 		if not AssetLib.has_model(id):
 			continue
@@ -353,6 +360,7 @@ static func trash(kit: AnvilEnv, root: Node3D, radius: float, keep_r: float, cou
 		mm.mesh = AssetLib.model_mesh_lite(id, 420)
 		mm.instance_count = per
 		var aabb: AABB = mm.mesh.get_aabb()
+		var used: int = 0
 		for i: int in per:
 			# Clumped: most junk lies in drifts, some scattered.
 			var a: float = rng.randf() * TAU
@@ -360,9 +368,12 @@ static func trash(kit: AnvilEnv, root: Node3D, radius: float, keep_r: float, cou
 			var p := Vector3(cos(a) * r, 0, sin(a) * r)
 			var tilt := Basis(Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)).normalized(), rng.randf_range(0.0, 1.4)) if rng.randf() < 0.55 else Basis()
 			var bs: Basis = Basis(Vector3.UP, rng.randf() * TAU) * tilt * Basis.from_scale(Vector3.ONE * rng.randf_range(1.1, 1.8))
+			if yard.is_finite() and p.distance_to(yard) < 14.0:
+				continue
 			p.y = -aabb.position.y * 0.6 - 0.05 + y0
-			mm.set_instance_transform(i, Transform3D(bs, p))
-		mm.visible_instance_count = int(per * left)
+			mm.set_instance_transform(used, Transform3D(bs, p))
+			used += 1
+		mm.visible_instance_count = int(used * left)
 		var mmi := MultiMeshInstance3D.new()
 		mmi.name = prefix + id
 		mmi.multimesh = mm
@@ -376,7 +387,9 @@ static func trash(kit: AnvilEnv, root: Node3D, radius: float, keep_r: float, cou
 		var a: float = rng.randf() * TAU
 		var r: float = rng.randf_range(keep_r + 4.0, radius * 0.85)
 		var w: float = rng.randf_range(2.0, 5.0)
-		b.add(AnvilProps.slag_mesh(seed_v + k), Transform3D(Basis(Vector3.UP, rng.randf() * TAU) * Basis.from_scale(Vector3(w, w * rng.randf_range(0.35, 0.6), w * 0.8)), Vector3(cos(a) * r, -0.15, sin(a) * r)), kit.mat("rust") if k % 2 == 0 else kit.mat("ore"))
+		var xf := Transform3D(Basis(Vector3.UP, rng.randf() * TAU) * Basis.from_scale(Vector3(w, w * rng.randf_range(0.35, 0.6), w * 0.8)), Vector3(cos(a) * r, -0.15, sin(a) * r))
+		if not yard.is_finite() or xf.origin.distance_to(yard) >= 12.0 + w:
+			b.add(AnvilProps.slag_mesh(seed_v + k), xf, kit.mat("rust") if k % 2 == 0 else kit.mat("ore"))
 	b.flush(root)
 
 
@@ -561,12 +574,38 @@ static func _foundry_yard_steps(kit: AnvilEnv, root: Node3D, stage: int, restora
 	return steps
 
 
+## The original touchdown and work area were inside the closed octagonal
+## plinth. Surface queries from the inside cannot see its back faces.
+static func inside_tower_base(local: Vector3) -> bool:
+	var edge: float = 7.0 * 1.5 * cos(PI / 8.0)
+	var x: float = absf(local.x)
+	var z: float = absf(local.z)
+	return local.y < 2.95 and maxf(x, z) < edge and (x + z) < edge * sqrt(2.0)
+
+
+## The authored frame also locates the standard yard anchors, parked
+## hull, lights and the destination while this site is streamed out.
+static func _landing_pad(root: Node3D, b: KitMesh.Builder, site_id: String) -> void:
+	var definition: Dictionary = SiteBuilders.find("anvil", site_id)
+	var yard: Transform3D = SitePrefab.yard_for(definition)
+	root.set_meta("yard_centre", yard.origin)
+	var pad: Transform3D = yard.translated_local(SitePrefab.default_pad(float(definition.get("clear_core_m", 12.0))))
+	b.box("concrete", Vector3(8.6, 0.2, 8.6), pad.translated_local(Vector3.DOWN * 0.1), 0.05)
+	for x: float in [-1.0, 1.0]:
+		for z: float in [-1.0, 1.0]:
+			b.box("hazard", Vector3(1.6, 0.012, 0.2), pad.translated_local(Vector3(x * 3, 0.006, z * 3.7)), 0)
+			b.box("hazard", Vector3(0.2, 0.012, 1.4), pad.translated_local(Vector3(x * 3.7, 0.006, z * 2.9)), 0)
+
+
 static func _foundry_tower(kit: AnvilEnv, root: Node3D, stage: int, restoration: float) -> void:
 	var r: float = eff(stage, restoration)
 	var pw: bool = stage >= 2
+	var b := _b(stage, 21, AnvilKit.FOUNDRY)
+	_landing_pad(root, b, "foundry_tower")
+	# Wake the tower at the east edge of its base, facing the landing.
+	root.set_meta("landmark", {"pos": Vector3(10.0, 0, -2.0), "top": Vector3(0, 122, 0)})
 	ground_patch(kit, root, 42.0, 202)
 	_kit_patch(root, Vector2(28, 28), stage, 9, Vector3.ZERO, 20.0)
-	var b := _b(stage, 21, AnvilKit.FOUNDRY)
 	AnvilKit.stack(b, AnvilKit.x(Vector3.ZERO), 118.0, 7.0, 3)
 	# Buttresses: four lattice legs braced to the first gallery, on concrete feet.
 	for k: int in 4:
@@ -611,12 +650,15 @@ static func _foundry_tower(kit: AnvilEnv, root: Node3D, stage: int, restoration:
 static func _lava_forge(kit: AnvilEnv, root: Node3D, stage: int, restoration: float) -> void:
 	var r: float = eff(stage, restoration)
 	var pw: bool = stage >= 2
+	var b := _b(stage, 31, AnvilKit.FOUNDRY)
+	_landing_pad(root, b, "lava_forge")
+	# The dry side of the tap, outside the lava channel.
+	root.set_meta("landmark", {"pos": Vector3(-11.0, 0, -7.0), "top": Vector3(-6, 20, -18)})
 	ground_patch(kit, root, 46.0, 303)
 	var heat: float = 1.0 - 0.9 * smoothstep(0.1, 0.85, r)
 	var lava: ShaderMaterial = lava_material(heat)
 	var f := Vector3(-6, 0, -18)
 	_kit_patch(root, Vector2(24, 12), stage, 13, f + Vector3(0, 0, 14))
-	var b := _b(stage, 31, AnvilKit.FOUNDRY)
 	AnvilKit.furnace(b, AnvilKit.x(f))
 	# The pour: a channel winding out to a cooling pool, a ladle crane straddling it.
 	var pts := PackedVector3Array()

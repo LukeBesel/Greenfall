@@ -16,7 +16,11 @@ const TAG: String = "[bale-spot]"
 
 static func run_dev(so: SliceOrbit) -> void:
 	var tree: SceneTree = so.w.get_tree()
-	await tree.create_timer(6.0).timeout
+	# A fixed-rate headless walk can cover every home station while the
+	# loader still owns input. Wait for the playable slice before placing
+	# Lumi, the station anchors or any test cargo.
+	await Loader.wait_done()
+	await tree.create_timer(1.0).timeout
 	var w: Node = so.w
 	for k: int in 240:
 		if not bool(w.get("building")) and w.get("patch") != null and not BuildBudget.active():
@@ -46,6 +50,10 @@ static func run_dev(so: SliceOrbit) -> void:
 	for f: String in flagged:
 		print("%s FLAG %s" % [TAG, f])
 	print("%s %s" % [TAG, "PASS" if flagged.is_empty() and tried > 0 else "FAIL"])
+	SaveManager.finish_write()
+	tree.unload_current_scene()
+	for frame: int in 3:
+		await tree.process_frame
 	tree.quit(0 if flagged.is_empty() and tried > 0 else 1)
 
 
@@ -180,6 +188,8 @@ static func _input_on(w: Node, p: Patch) -> bool:
 
 
 static func _input_why(w: Node, p: Patch) -> String:
+	if Loader.active:
+		return "loading"
 	if not (p.input is PlayerInput) or not (p.input as PlayerInput).enabled:
 		return "player input off"
 	if bool(p.get("cine_hold")):

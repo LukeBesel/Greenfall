@@ -156,6 +156,29 @@ func test_decorations_persist() -> void:
 	assert_eq(d2.nodes.size(), 3)
 
 
+func test_retired_decorations_leave_the_plot_free_and_survive_a_save() -> void:
+	_clean_all()
+	var old := {"t": "weekly_arch", "x": _open_cell().x, "z": _open_cell().y, "r": 0}
+	GameState.world["decor"] = {"items": [old]}
+	GameState.flags["decor_kinds"] = ["weekly_arch", "weekly_pennant", "lamp"]
+	GameState.stats["decor_kinds"] = 3.0
+	var d := _decor()
+	assert_eq(d.nodes.size(), 0)
+	assert_eq(d.item_at(_open_cell()), -1)
+	assert_eq(d.charm(), 0.0)
+	assert_eq(GameState.stats["decor_kinds"], 1.0)
+	assert_false(d.place("weekly_arch", _open_cell(), 0, false))
+	assert_true(d.place("bench", _open_cell(), 0, false))
+	assert_eq(GameState.stats["decor_kinds"], 2.0)
+	d.persist_save()
+	d.free()
+	var restored := _decor()
+	assert_eq(restored.nodes.size(), 1)
+	assert_eq(restored.items[0]["t"], "bench")
+	assert_eq(GameState.world["decor"]["items"].size(), 2)
+	assert_has(GameState.world["decor"]["items"], old)
+
+
 func test_wildlife_hook_groups() -> void:
 	_clean_all()
 	var d: Decor = _decor()

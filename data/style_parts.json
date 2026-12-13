@@ -565,6 +565,18 @@
       }
     },
     {
+      "id": "mural_rose",
+      "name": "Mural rose",
+      "color": "#fa668c",
+      "unlock": {
+        "all": [
+          {"type": "flag", "key": "egg_mural", "target": 1},
+          {"type": "stat", "key": "plants_bloomed", "target": 40}
+        ],
+        "text": "Find the Old Town crew mural and see 40 blooms"
+      }
+    },
+    {
       "id": "seaglass",
       "name": "Sea glass",
       "color": "#8fe0d0",

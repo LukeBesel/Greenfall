@@ -9,7 +9,7 @@
      "any": [{"type": "thriving_districts", "target": 1}], "reward": {"cubes": 4600}},
     {"id": "green_shoots", "name": "Green Shoots", "desc": "Reclaim 0.25% of the planet, as the hologram counts it.",
      "any": [{"type": "planet_pct", "target": 0.25}, {"type": "thriving_hexes", "target": 150}], "reward": {"cubes": 6600}},
-    {"id": "verdance_bloom", "name": "Verdance Bloom", "desc": "The Cradle Returns landing pad is alive (or 2% of the planet reclaimed). Lumi's Bloom Core is full and the Cradle comes home.",
+    {"id": "verdance_bloom", "name": "Verdance Bloom", "desc": "The Cradle picked up Lumi's signal.",
      "any": [{"type": "cradle_returned", "target": 1}, {"type": "planet_pct", "target": 2.0}], "finale": true,
      "reward": {"cubes": 21500}},
     {"id": "wide_bloom", "name": "Wide Bloom", "desc": "Six bases in bloom, or 3% of the planet clean.",

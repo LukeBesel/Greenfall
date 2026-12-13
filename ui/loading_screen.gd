@@ -15,10 +15,10 @@ extends CanvasLayer
 ## then it fades out. [opening] The picture (owner, 8 Dec: the old one was "not up to par"; his
 ## style reference is a warm golden-hour waterfront): Verdance from orbit at golden hour, a huge
 ## dusty limb with a low sun behind it, green spreading over the lit land as the load goes on and
-## a small cyan light (Lumi) at the green's edge; "GREENFALL", a hairline bar and one status line.
-## One shader (ui/loading_planet.gdshader) on a full-screen rect; the words on this canvas. The
-## 3D LoadingVignette stays dormant; animation steps are capped per frame, so a long build slice
-## slows the drift for a frame instead of making it jump.
+## a small cyan light at the green's edge. Lumi cleans along the bar on the loader's
+## own canvas, with a clock independent of the real load progress.
+## A flight between worlds uses the fitted ship and the destination's
+## unaltered terrain. Loading progress never claims to restore a planet.
 ##   Loader.goto("res://scenes/slice.tscn")      # instead of change_scene_to_file
 ##   Loader.reload()                              # instead of reload_current_scene
 ##   await Loader.wait_done()                    # e.g. the intro starts once the cover is gone
@@ -31,7 +31,7 @@ const RED_DARK := Color(0.55, 0.1, 0.1)
 const WHITE := Color(0.95, 0.93, 0.9)
 const GLOW := Color(1.0, 0.33, 0.5)
 const CREAM := Color(0.95, 0.92, 0.85)
-const BAR_W: float = 560.0
+const BAR_W: float = 410.0
 const TITLE_TOP: float = 28.0  # [qafix] px between the screen top and the title's cap line
 const MIN_SHOW_S: float = 1.1
 const LUMI_SCALE: float = 1.6
@@ -45,9 +45,10 @@ const SEA := Color(0.1, 0.36, 0.42)
 const LAND := Color(0.36, 0.6, 0.3)
 const ATMO := Color(0.55, 0.85, 1.0)
 const PLANET_SHADER := preload("res://ui/loading_planet.gdshader")
-## [opening] Title, status line and hairline bar (warm white on the golden-hour picture).
+const Scoop := preload("res://ui/loading_scoop.gd")
+const Flight := preload("res://ui/loading_flight.gd")
+## [opening] Title, status line and progress bar (warm white on the golden-hour picture).
 const INK := Color(0.96, 0.92, 0.85)
-const HAIR_W: float = 260.0
 ## [loader2] Hand-over fades (seconds, eased): in over the title's own 0.45 s fade to black (or
 ## over the boot splash's colour at start-up), out to what is under the cover: the film's black
 ## on a new game (its first shot then fades in from black), the world on Continue, the title.
@@ -56,7 +57,7 @@ const FADE_OUT_S: float = 0.7
 ## [loader2] The picture's colours per planet (shader uniforms of ui/loading_planet.gdshader): the
 ## destination of a trip, or of New Game / Continue. A planet's data/planets.json "look": {"loader":
 ## {...}} block overrides any of these keys ([r, g, b] lists, numbers). The green that spreads with
-## the progress and Lumi's light are the same on every planet.
+## the progress and Lumi's light appear only on ordinary loads.
 const PLANET_LOOKS: Dictionary = {
 	"verdance": {  # ochre dust and slate seas, a warm gold haze
 		"land_a": Vector3(0.36, 0.25, 0.16), "land_b": Vector3(0.52, 0.38, 0.24), "land_dark": Vector3(0.20, 0.15, 0.12),
@@ -121,16 +122,24 @@ var _warm_t0: int = 0
 var _warm_max_ms: float = 0.0
 ## [loader2] Whose colours the picture shows (a PLANET_LOOKS key).
 var planet_id: String = ""
+## Capture the route before OrbitSites consumes the one-shot arrival flag.
+var flight_destination: String = ""
+var first_orbit := false
+var _flight: Flight
 static var _planets_json: Dictionary = {}
 var _stall_stage: int = 0
 var _last_frame_us: int = 0
 var _build_frames: int = -1
 var _build_still: int = 0
+const SLOW_FRAME_US := 125000  # below eight frames a second
+var _slow_draws := 0
+var _covered_view: Viewport
 
 
 func _ready() -> void:
 	layer = 120
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	set_process_input(false)
 	_root = Control.new()
 	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_root.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -187,6 +196,8 @@ func reload() -> void:
 func goto(path: String) -> void:
 	if active and _stage in [1, 2]:
 		return
+	_restore_view()
+	_slow_draws = 0
 	_path = path
 	if _warm:
 		_warm.queue_free()
@@ -207,10 +218,19 @@ func goto(path: String) -> void:
 	target = 0.03
 	_scene_changed = false
 	_tip = randi()
-	_reset_pieces()
+	_orbit_a = 0.0
 	_ensure_vignette()
-	_status.text = _status_text(0)
 	set_planet(_planet_for(path))
+	flight_destination = flight_name(path, planet_id, bool(GameState.flags.get("arrived_from_rocket", false)))
+	first_orbit = opening_flight(planet_id, flight_destination, GameState.flags)
+	_clear_flight()
+	if not flight_destination.is_empty():
+		_sky_mat.set_shader_parameter("in_flight", true)
+		if DisplayServer.get_name() != "headless":
+			_flight = Flight.new()
+			add_child(_flight)
+	_status.text = _status_text(0)
+	set_process_input(not flight_destination.is_empty())
 	visible = true
 	if _alpha <= 0.0:
 		# [loader2] Fades in over whatever is under it: the title's fade to black, the game, or at
@@ -218,7 +238,9 @@ func goto(path: String) -> void:
 		_alpha = 0.0
 	_apply_alpha()
 	_threaded = BuildBudget.threads_ok()
-	var err: int = ResourceLoader.load_threaded_request(path, "PackedScene", true) if _threaded else OK
+	# The title and game scenes each reference a single script. Load it on
+	# the scene worker. A nested request leaks a RefCounted on first load in 4.7.
+	var err: int = ResourceLoader.load_threaded_request(path, "PackedScene", false) if _threaded else OK
 	if err != OK:
 		push_warning("[loader] threaded request failed for %s (%d), loading directly" % [path, err])
 		_threaded = false
@@ -232,7 +254,29 @@ func _is_boot() -> bool:
 	return cur != null and cur.scene_file_path == "res://scenes/boot.tscn"
 
 
+static func flight_name(path: String, id: String, arriving: bool) -> String:
+	if not arriving or not path.ends_with("slice.tscn"):
+		return ""
+	return TranslationServer.translate(PlanetCfg.name_of(id))
+
+
+static func opening_flight(id: String, destination: String, flags: Dictionary) -> bool:
+	return id == "ochre" and not destination.is_empty() and bool(flags.get("home_first_orbit", false))
+
+
+func _input(event: InputEvent) -> void:
+	# The destination resumes processing before warmup and the fade finish.
+	# Don't open a hidden pause menu under the cover. The actual flight can pause.
+	if event.is_action_pressed("pause"):
+		get_viewport().set_input_as_handled()
+
+
 func _status_text(stage: int) -> String:
+	if not flight_destination.is_empty():
+		match stage:
+			0: return tr("Engines steady")
+			1: return tr("In transit")
+			2: return tr("Approaching the landing pad")
 	match stage:
 		0: return tr("Loading")
 		1: return tr("Setting the scene")
@@ -263,19 +307,67 @@ func _apply_alpha() -> void:
 	visible = _alpha > 0.001
 
 
+## The paused title and the already warmed scene can spend seconds per
+## frame drawing behind an opaque picture. The 2D bar can advance on its
+## own. Leave a viewport disabled by another system in that system's hands.
+func _skip_covered_draw(frame_us: int, can_skip: bool) -> void:
+	if _slow_draws < 2:
+		_slow_draws = _slow_draws + 1 if frame_us > SLOW_FRAME_US else 0
+	if not can_skip or _slow_draws < 2 or _alpha < 1.0 or _covered_view != null:
+		return
+	var vp := get_viewport()
+	if vp and not vp.disable_3d:
+		_covered_view = vp
+		vp.disable_3d = true
+
+
+func _restore_view() -> void:
+	if is_instance_valid(_covered_view):
+		_covered_view.disable_3d = false
+	_covered_view = null
+
+
+func _fade_out(real: float, frame_us: int) -> void:
+	_restore_view()
+	# On a slow renderer delta is capped well below elapsed time. Keep
+	# an intermediate fade frame even when the draw took the entire fade.
+	var fade_dt := real
+	if _slow_draws >= 2 and frame_us > SLOW_FRAME_US:
+		fade_dt = minf(frame_us * 0.000001, FADE_OUT_S * 0.5)
+	_alpha = maxf(0.0, _alpha - fade_dt / FADE_OUT_S)
+	_apply_alpha()
+	if _alpha <= 0.0:
+		_stage = 0
+		active = false
+		_fading_out = false
+		_clear_flight()
+		flight_destination = ""
+		first_orbit = false
+		set_process_input(false)
+		done.emit()
+
+
+func _exit_tree() -> void:
+	_restore_view()
+
+
 func _process(delta: float) -> void:
 	if _hc_prefix != "":
 		_handover_capture(delta)
-	if not visible and not active:
+	# Only goto starts a transition. A busy flag alone at stage 0 must
+	# never raise the input shield, which has no fade-out until stage 4.
+	if _stage == 0 or (not visible and not active):
 		return
+	var frame_us: int = 0
 	if active:
 		var now_us: int = Time.get_ticks_usec()
 		if _last_frame_us > 0:
-			if (now_us - _last_frame_us) / 1000.0 > max_stall_ms:
-				max_stall_ms = (now_us - _last_frame_us) / 1000.0
+			frame_us = now_us - _last_frame_us
+			if frame_us / 1000.0 > max_stall_ms:
+				max_stall_ms = frame_us / 1000.0
 				_stall_stage = _stage
 			if _stage == 3:
-				_warm_max_ms = maxf(_warm_max_ms, (now_us - _last_frame_us) / 1000.0)
+				_warm_max_ms = maxf(_warm_max_ms, frame_us / 1000.0)
 		_last_frame_us = now_us
 		if BuildBudget.lap_on:  # [v5load] --load-report: the main thread's own CPU time per frame (a busy box inflates wall time)
 			var cpu: int = BuildBudget.cpu_us()
@@ -291,6 +383,9 @@ func _process(delta: float) -> void:
 	if not _fading_out and _alpha < 1.0:
 		_alpha = minf(1.0, _alpha + real / FADE_IN_S)
 		_apply_alpha()
+	if _stage in [1, 2]:
+		var old := get_tree().current_scene
+		_skip_covered_draw(frame_us, old != null and old.process_mode == Node.PROCESS_MODE_DISABLED)
 	match _stage:
 		1:
 			var prog: Array = []
@@ -311,6 +406,8 @@ func _process(delta: float) -> void:
 				_status.text = _status_text(1)
 				_stage = 5
 		5:
+			_restore_view()  # the new scene remembers the viewport state in _ready
+			_slow_draws = 0
 			_stage = 6
 			var ps: PackedScene = ResourceLoader.load_threaded_get(_path) as PackedScene if _threaded else null
 			if ps == null:
@@ -342,7 +439,9 @@ func _process(delta: float) -> void:
 			var wk: float = _warm.progress() if _warm else 1.0
 			target = maxf(target, 0.86 + 0.12 * wk)
 			var min_ok: bool = (Time.get_ticks_msec() - _shown_ms) / 1000.0 >= (0.0 if _headless() else MIN_SHOW_S)
-			if (_warm == null or _warm.finished()) and min_ok:
+			var warmed := _warm == null or _warm.finished()
+			_skip_covered_draw(frame_us, warmed)
+			if warmed and min_ok:
 				target = 1.0
 				if shown >= 0.985 or _headless():
 					_stage = 4
@@ -357,16 +456,8 @@ func _process(delta: float) -> void:
 					if BuildBudget.lap_on:  # [v5load]
 						print("[loader] longest frame by main-thread CPU time: %.0f ms (stage %s); longest build slice %.0f ms at %s" % [_max_cpu_us / 1000.0, ["idle", "load", "pre-build", "warm-up", "fade", "switch", "build"][_cpu_stage], BuildBudget.longest_cpu_us / 1000.0, BuildBudget.longest_cpu_at])
 		4:
-			_alpha = maxf(0.0, _alpha - real / FADE_OUT_S)
-			_apply_alpha()
-			if _alpha <= 0.0:
-				_stage = 0
-				active = false
-				_fading_out = false
-				done.emit()
-	# Smooth, never backwards; a little creep keeps it alive during the blocking steps.
-	if shown < target:
-		shown = minf(target, shown + maxf((target - shown) * minf(1.0, real * 3.5), real * 0.04))
+			_fade_out(real, frame_us)
+	shown = progress_step(shown, target, real)
 	_update_lumi(minf(real, ANIM_DT_MAX))
 	if _vignette:
 		_vignette.progress = shown
@@ -481,10 +572,14 @@ func _headless() -> bool:
 
 # --- [opening] The picture: Verdance from orbit at golden hour --------------------------------
 ## The planet, sun, haze, stars and the green spreading with progress are one shader on _sky;
-## this canvas draws only the words and the hairline bar. Calm: nothing moves fast.
+## this canvas draws the words and Lumi sorting the trash along the bar.
 
-func _reset_pieces() -> void:
-	pass
+## Never advance past the actual work or retreat when a stage changes.
+## Limit the distance covered in one rendered frame after a long build slice.
+static func progress_step(previous: float, actual: float, dt: float) -> float:
+	var remaining := clampf(actual, previous, 1.0) - previous
+	var advance := maxf(remaining * 3.5, 0.04) * maxf(dt, 0.0)
+	return previous + minf(remaining, minf(advance, 0.04))
 
 
 ## [loader2] The planet the load is going to: the game's current planet (already the destination
@@ -531,9 +626,12 @@ static func _data_look(id: String) -> Dictionary:
 	return ld if ld is Dictionary else {}
 
 
-## Kept for the old callers: the picture's slow clock (the shader drifts the land and twinkles).
+## This clock advances during a stalled stage, even if progress is unchanged.
 func _update_lumi(dt: float) -> void:
-	_orbit_a += dt
+	if not Settings.reduced_motion:
+		_orbit_a += dt
+	if _flight:
+		_flight.track(shown, Settings.reduced_motion or _slow_draws >= 2)
 	if _sky_mat:
 		_sky_mat.set_shader_parameter("t", _orbit_a)
 		_sky_mat.set_shader_parameter("progress", shown)
@@ -544,25 +642,74 @@ func _draw_bar() -> void:
 	var c: Control = _canvas
 	var sz: Vector2 = c.size
 	var k: float = clampf(sz.y / 720.0, 0.75, 2.0)  # sizes follow the window height
+	if not flight_destination.is_empty():
+		_draw_flight(c)
+		return
 	var title_font: Font = UITheme.face("semibold", int(round(14.0 * k)))
 	var small_font: Font = UITheme.face("cond", int(round(3.0 * k)))
-	var title: String = "GREENFALL"
+	var title := "GREENFALL"
 	var ts: int = int(round(34.0 * k))
 	var tw: float = title_font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, ts).x
-	var ty: float = sz.y * 0.36
+	var ty := sz.y * 0.32
+	var tx := (sz.x - tw) * 0.5 + 7.0 * k
 	# A soft dark bed under the words so they read over the haze.
-	c.draw_string(title_font, Vector2((sz.x - tw) * 0.5 + 7.0 * k, ty + 2.0), title, HORIZONTAL_ALIGNMENT_LEFT, -1, ts, Color(0, 0, 0, 0.25))
-	c.draw_string(title_font, Vector2((sz.x - tw) * 0.5 + 7.0 * k, ty), title, HORIZONTAL_ALIGNMENT_LEFT, -1, ts, Color(INK, 0.92))
-	# Hairline progress bar.
-	var bw: float = HAIR_W * k
-	var by: float = ty + 30.0 * k
+	c.draw_string(title_font, Vector2(tx, ty + 2.0), title, HORIZONTAL_ALIGNMENT_LEFT, -1, ts, Color(0, 0, 0, 0.25))
+	c.draw_string(title_font, Vector2(tx, ty), title, HORIZONTAL_ALIGNMENT_LEFT, -1, ts, Color(INK, 0.92))
+	# Leave room for the antenna and the grabber even at the ends of the bar.
+	var bw: float = minf(BAR_W * k, maxf(1.0, sz.x - 110.0 * k))
+	var by: float = ty + 86.0 * k
 	var bx: float = (sz.x - bw) * 0.5
-	var hh: float = maxf(1.0, 1.5 * k)
-	c.draw_rect(Rect2(bx, by, bw, hh), Color(1, 1, 1, 0.1))
+	var hh: float = maxf(2.0, 3.0 * k)
+	c.draw_rect(Rect2(bx, by, bw, hh), Color(INK, 0.2))
 	if shown > 0.001:
-		c.draw_rect(Rect2(bx, by, bw * clampf(shown, 0.0, 1.0), hh), Color(INK, 0.85))
+		c.draw_rect(Rect2(bx, by, bw * clampf(shown, 0.0, 1.0), hh), Color(INK, 0.92))
+	Scoop.draw(c, Vector2(bx, by), bw, k, shown, _orbit_a, Settings.reduced_motion)
 	# Status, small caps under the bar.
 	var st: String = _status.text.to_upper()
-	var ss: int = int(round(12.0 * k))
+	var ss: int = int(round(15.0 * k))
 	var sw: float = small_font.get_string_size(st, HORIZONTAL_ALIGNMENT_LEFT, -1, ss).x
-	c.draw_string(small_font, Vector2((sz.x - sw) * 0.5 + 1.5 * k, by + 24.0 * k), st, HORIZONTAL_ALIGNMENT_LEFT, -1, ss, Color(CREAM, 0.55))
+	c.draw_string(small_font, Vector2((sz.x - sw) * 0.5 + 1.5 * k, by + 31.0 * k), st, HORIZONTAL_ALIGNMENT_LEFT, -1, ss, Color(CREAM, 0.8))
+
+
+func _clear_flight() -> void:
+	_sky_mat.set_shader_parameter("in_flight", false)
+	if _flight:
+		_flight.queue_free()
+		_flight = null
+		_canvas.queue_redraw()
+
+
+func _draw_flight(c: Control) -> void:
+	if _flight:
+		_flight.draw_ship(c, Flight.shuttle_pose(shown, _orbit_a, Settings.reduced_motion), _orbit_a)
+	var k := minf(c.size.y / 720.0, c.size.x / 1110.0)
+	var anchor := c.size * Vector2(0.09, 0.44)
+	var gold := Color("ffca79")
+	var face := UITheme.face("semibold", roundi(5 * k))
+	var small := UITheme.face("cond", roundi(3 * k))
+	var available := c.size.x * Flight.CAPTION_END - anchor.x
+	if first_orbit:
+		_flight_line(c, small, anchor - Vector2(0, 70) * k, tr("First orbit"), 17 * k, gold, available)
+	_flight_line(c, face, anchor, flight_destination, 62 * k, INK, available)
+	var start := anchor + Vector2(0, 27) * k
+	var bar := Vector2(330.0, 2.0) * k
+	c.draw_rect(Rect2(start, bar), Color(INK, 0.2))
+	c.draw_rect(Rect2(start, Vector2(bar.x * clampf(shown, 0, 1), bar.y)), gold)
+	_flight_line(c, small, start + Vector2(0, 32) * k, _status.text, 16 * k, Color(CREAM, 0.9), available)
+
+
+## Longer destination names and localized approach text stay inside the
+## caption column, independent of the pose of the wing on the far side.
+static func flight_text_size(face: Font, line: String, requested: float, available: float) -> int:
+	var fs := maxi(1, roundi(requested))
+	while fs > 1:
+		var w := face.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		if w <= available:
+			break
+		fs = maxi(1, mini(fs - 1, floori(fs * available / w)))
+	return fs
+
+
+func _flight_line(c: Control, face: Font, pos: Vector2, line: String, fs: float, tint: Color, width: float) -> void:
+	var caption := line.to_upper()
+	c.draw_string(face, pos, caption, HORIZONTAL_ALIGNMENT_LEFT, -1, flight_text_size(face, caption, fs, width), tint)

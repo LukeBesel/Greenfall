@@ -21,7 +21,7 @@ const REBINDABLE: Array = [
 	["toggle_goals", "Show more goals"],  # [hud]
 	["zoom_in", "Zoom in"], ["zoom_out", "Zoom out"],
 	["photo_mode", "Photo mode"],  # [photo]
-	["glim_scan", "Glim: scan (hold: upgrades)"],  # [buddy]
+	["glim_scan", "Juno: scan (hold: upgrades)"],  # [buddy]
 	["boost", "Hover boost"],  # [orbD] hold on the walkable globe (SphereInput)
 	["jump", "Jump"],  # [v11jump] Lumi's hop (SphereInput)
 ]
@@ -828,7 +828,8 @@ func apply_quality_to_tree(root: Node) -> void:
 ## screen-space effects while keeping the same art direction (also the Mobile-renderer tier).
 func apply_render_quality(env: Environment, vp: Viewport) -> void:
 	var q: int = quality
-	if RenderingServer.get_current_rendering_method() != "forward_plus":
+	var renderer := RenderingServer.get_current_rendering_method()
+	if renderer != "forward_plus":
 		q = Quality.LOW
 	env.sdfgi_enabled = q >= Quality.HIGH
 	env.ssil_enabled = q >= Quality.HIGH
@@ -841,17 +842,19 @@ func apply_render_quality(env: Environment, vp: Viewport) -> void:
 	env.glow_enabled = q >= Quality.MEDIUM
 	if vp:
 		vp.use_taa = q >= Quality.HIGH
-		# [deck] Low: no MSAA (costly on APUs); FXAA instead.
-		# [v1menu] No MSAA on any preset: changing the sample count rebuilt every pipeline, the main
-		# reason a preset change stalled. Low/Medium use FXAA, High/Ultra TAA.
-		vp.msaa_3d = Viewport.MSAA_DISABLED
-		var ssaa_ok: bool = RenderingServer.get_current_rendering_method() != "gl_compatibility"  # [qafix] QA #35: FXAA only warns there
-		vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if (q <= Quality.MEDIUM and ssaa_ok) else Viewport.SCREEN_SPACE_AA_DISABLED
-		vp.mesh_lod_threshold = [4.0, 2.0, 1.0, 0.5][q]
+		# Compatibility lacks FXAA and TAA. Keep hardware coverage AA on its
+		# 3D pass instead. The UI still renders at native canvas resolution.
+		var compat := renderer == "gl_compatibility"
+		vp.msaa_3d = Viewport.MSAA_2X if compat else Viewport.MSAA_DISABLED
+		vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if q <= Quality.MEDIUM and not compat else Viewport.SCREEN_SPACE_AA_DISABLED
+		vp.mesh_lod_threshold = [2.0, 1.5, 1.0, 0.5][q]
 	RenderingServer.directional_shadow_atlas_set_size([2048, 4096, 4096, 8192][q], true)
 	# [deck] Shadow filtering: fewer PCF taps on Low (still soft-edged).
 	var sq: RenderingServer.ShadowQuality = RenderingServer.SHADOW_QUALITY_SOFT_VERY_LOW if q == Quality.LOW else RenderingServer.SHADOW_QUALITY_SOFT_LOW
-	RenderingServer.directional_soft_shadow_filter_set_quality(sq)
+	# OpenGL shares Low's 2048 atlas. Filter the long shadows on the
+	# pavement without adding another cascade or a larger shadow map.
+	var sun_quality := RenderingServer.SHADOW_QUALITY_SOFT_LOW if renderer == "gl_compatibility" else sq
+	RenderingServer.directional_soft_shadow_filter_set_quality(sun_quality)
 	RenderingServer.positional_soft_shadow_filter_set_quality(sq)
 
 

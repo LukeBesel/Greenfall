@@ -98,6 +98,62 @@ func test_discovered_is_not_unlocked_until_chart_and_drive() -> void:
 	assert_ne(SystemMap.launch_blocker(null, 2), "")
 
 
+class LaunchYard extends Node:
+	var patch: Patch
+	var launching := false
+
+
+func _launch_status(m: SystemMap) -> String:
+	var panel: PanelContainer = autofree(m._info_panel())
+	return (panel.get_child(0).get_child(2) as Label).text
+
+
+func test_first_launch_briefing_keeps_the_drill_on_the_ready_card() -> void:
+	_set_pct({"verdance": 0.15})
+	var m := _map()
+	m.selected = 1
+	m.travel = true
+	var script := HomewardDirector.exit_lines("drive_built")
+	assert_false(script.is_empty())
+	var label := " ".join(script)
+	for phase: int in 3:
+		if phase == 1:
+			Homeward.state().drive = 5
+		if phase == 2:
+			Homeward.make_planet_world(1)
+		var panel: PanelContainer = autofree(m._info_panel())
+		var found := 0
+		for item in panel.find_children("*", "Label", true, false):
+			if item.text == label:
+				found += 1
+		assert_eq(found, int(phase == 1), "only on the first ready launch")
+
+
+func test_first_ochre_launch_explains_the_return_after_blockers_and_cargo() -> void:
+	_set_pct({"verdance": 0.15})
+	var m := _map()
+	m.selected = 1
+	m.travel = true
+	var blocker := SystemMap.launch_blocker(null, 1)
+	assert_ne(blocker, "")
+	assert_eq(_launch_status(m), blocker)
+	Homeward.state().drive = 5
+	assert_eq(_launch_status(m), tr("You can fly straight back to Verdance."))
+	assert_eq(m._first.text, tr("Launch"))
+	assert_false(m._first.disabled)
+	m.travel = false
+	assert_eq(_launch_status(m), tr("Ready to launch"), "the survey map keeps its status")
+	m.travel = true
+	var yard: LaunchYard = autofree(LaunchYard.new())
+	yard.patch = autofree(Patch.new())
+	m.world = yard
+	yard.patch.compartment.reserve(1.875)
+	assert_eq(_launch_status(m), tr("Your load stays on %s. Parts travel with you.") % Homeward.planet_name(0))
+	m.world = null
+	Homeward.make_planet_world(1)
+	assert_eq(_launch_status(m), tr("Ready to launch"), "regular visits keep the launch status")
+
+
 func test_telescope_spots_only_the_next_planet() -> void:
 	assert_false(Homeward.spot(2), "can't skip ahead")
 	assert_true(Homeward.spot(1))
@@ -138,6 +194,31 @@ func test_map_has_no_3d_text_and_shows_only_discovered_planets() -> void:
 	assert_false(get_tree().paused)
 
 
+func test_planet_meter_shows_the_first_job_and_never_rounds_up_to_departure_or_restoration() -> void:
+	_set_pct({"verdance": 1323.0 / 8726.0, "ochre": 3.0 / 5499.0})
+	for requirement: Array in Homeward.planet_def(0).needs_tech:
+		Homeward.techs().append(requirement[0])
+	var m := SystemMap.new()
+	add_child_autofree(m)
+	m.open_map()
+	for sample: Array in [
+		[1, 3.0 / 5499.0, "0.055%"],
+		[0, 1308.0 / 8726.0, "14.98%"],
+		[0, 0.15, "15.00%"],
+		[0, 1309.0 / 8726.0, "15.00%"],
+		[0, 8725.0 / 8726.0, "99.98%"],
+		[0, 1.0, "100.00%"],
+	]:
+		m.selected = sample[0]
+		_set_pct({Homeward.planet_def(m.selected).id: sample[1]})
+		m._rebuild_cards()
+		var bar := m._panel.find_children("*", "ProgressBar", true, false)[0] as ProgressBar
+		var label := bar.get_parent().get_child(1) as Label
+		assert_eq(label.text, sample[2])
+		assert_almost_eq(bar.value, sample[1], 0.0000001)
+	m.close_map()
+
+
 func test_overview_fits_left_of_the_panel() -> void:
 	_set_pct({"verdance": 1.0, "ochre": 1.0, "tidewell": 1.0, "rime": 1.0})
 	var m := SystemMap.new()
@@ -151,3 +232,100 @@ func test_overview_fits_left_of_the_panel() -> void:
 	var on_screen := Rect2(bx.position - shift, bx.size)
 	assert_true(fr.grow(0.01).encloses(on_screen), "every orbit stays in the free area: %s in %s" % [on_screen, fr])
 	m.close_map()
+
+
+func test_rocket_prices_show_exact_cubes_and_parts_and_leave_the_free_drive_clear() -> void:
+	var m := _map()
+	m.travel = true
+	for level: int in [4, 5, 6]:
+		Homeward.state().drive = level
+		var box := VBoxContainer.new()
+		add_child_autofree(box)
+		if level == 5:
+			Homeward.state().seen = ["ochre", "tidewell", "rime"]
+		m._drive_row(box, 3 if level == 5 else 0)
+		await get_tree().process_frame
+		if level == 6:
+			assert_eq(box.get_child_count(), 2, "the last drive needs no money")
+			continue
+		assert_eq(box.get_child_count(), 3)
+		if box.get_child_count() < 3:
+			continue
+		var row := box.get_child(1) as BenchKit.CostRow
+		assert_not_null(row)
+		if not row:
+			continue
+		assert_eq(row.get_child(0).currency, "cubes")
+		assert_eq(row.get_child(1).text, Currencies.exact_text(1200000))
+		assert_eq(row.get_child(3).currency, "parts")
+		assert_eq(row.get_child(4).text, "300" if level == 4 else "500")
+		assert_eq(row.accessibility_name, Currencies.cost_text(Homeward.next_drive().cost, 1.0, true))
+		assert_lte(row.get_combined_minimum_size().x, SystemMap.PANEL_W - 28)
+
+
+func test_drive_and_controls_fit_at_720p_with_150_percent_interface() -> void:
+	var locale := TranslationServer.get_locale()
+	var balances := GameState.currencies
+	GameState.currencies = {"cubes": BigNum.from_float(55)}
+	_set_pct({"verdance": 0.15})
+	Homeward.state().seen = ["ochre"]
+	var view := SubViewport.new()
+	view.size = Vector2i(853, 480)
+	add_child_autofree(view)
+	var m := SystemMap.new()
+	view.add_child(m)
+	m.travel = true
+	m._root.show()
+	m._cards = Control.new()
+	m._root.add_child(m._cards)
+	m._cards.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	m._layout_orbits()
+	for lang in ["en", "fr", "pt_BR"]:
+		TranslationServer.set_locale(lang)
+		for k in [0, 1]:
+			m.selected = k
+			m._rebuild_cards()
+			for frame in 6:
+				await get_tree().process_frame
+			assert_true(view.get_visible_rect().encloses(m._panel.get_global_rect()), lang)
+			var buttons := m._panel.find_children("*", "Button", true, false)
+			assert_eq(buttons.size(), 2)
+			if buttons.size() == 2:
+				assert_eq(buttons[1].text, tr("You still need %s.") % L10nFmt.amount("cubes", 1199945, false, "", true))
+				assert_false(buttons[1].clip_text)
+	TranslationServer.set_locale(locale)
+	GameState.currencies = balances
+
+
+func test_optional_departure_log_separates_funding_and_the_actual_gate() -> void:
+	var prior := GameState.currencies
+	var stats := GameState.stats
+	GameState.currencies = {"cubes": BigNum.from_float(0.0), "parts": BigNum.from_float(0.0)}
+	GameState.stats = {"time_played": 120.0, "distance_m": 27.0, "cubes_cashed": 3}
+	var logbook: ClarityLog = autofree(ClarityLog.new())
+	var start := logbook.departure_sample()
+	assert_string_contains(start, "survey=0 drive=saving")
+	assert_string_contains(start, "walked=27 sales=3")
+	assert_eq(logbook.departure_sample(), "")
+	GameState.stats.junk_scooped = 7
+	GameState.stats.robot_bales = 4
+	GameState.currencies.parts = BigNum.from_float(102.0)
+	assert_eq(logbook.departure_sample(), "", "robot income does not flood the log")
+	GameState.stats.time_played += 60.0
+	var tick := logbook.departure_sample()
+	assert_string_contains(tick, "t=180.0")
+	assert_string_contains(tick, "scoops=7 crew_bales=4 blocks=0/0 cubes=0 parts=102")
+	for id: String in Homeward.drive_def(5).cost:
+		GameState.currencies[id] = BigNum.from_float(Homeward.drive_def(5).cost[id])
+	assert_string_contains(logbook.departure_sample(), "survey=0 drive=funded")
+	_set_pct({"verdance": 0.15})
+	assert_string_contains(logbook.departure_sample(), "survey=1 drive=buyable")
+	Homeward.state().drive = 5
+	assert_string_contains(logbook.departure_sample(), "drive=launchable")
+	logbook.world = autofree(LaunchYard.new())
+	logbook.world.set("launching", true)
+	assert_string_contains(logbook.departure_sample(), "drive=boarding")
+	Homeward.make_planet_world(1)
+	assert_eq(logbook.departure_sample(), "")
+	GameState.currencies = prior
+	GameState.stats = stats

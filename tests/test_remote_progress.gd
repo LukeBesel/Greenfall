@@ -60,6 +60,50 @@ func test_capped_by_junk_left() -> void:
 	assert_eq(float(none["cubes"]), 0.0, "a clean district pays nothing")
 
 
+func test_saved_mixed_crew_splits_the_last_load_by_pickup_rate() -> void:
+	var save := _globe_save([0, 1], {"500": [40.0, 0.0, 1, 40.0]})
+	save.orbit.planet_id = "verdance"
+	var bots := [
+		{"hub": 500, "type": "multibot", "role": "clean", "unit_rate": 1.0, "efficiency": 0.5},
+		{"hub": 500, "type": "scoopie", "unit_rate": 3.0, "efficiency": 1.5},
+	]
+	save.orbit.robots.robots = bots
+	var stay := {"away_s": 600.0}
+	var expected := (10.0 * 0.5 + 30.0 * 1.5) * CrewRate.AVG_VALUE_PER_UNIT
+	var waiting := RemoteProgress.pending(RemoteProgress.snapshot_from_save(save), stay)
+	assert_eq(waiting.units, 40.0)
+	assert_eq(waiting.cubes, 0.0)
+	assert_almost_eq(waiting.waiting_value, expected, 0.00001)
+	bots.reverse()
+	bots.append({"hub": 500, "type": "multibot", "role": "haul", "unit_rate": 1.0, "efficiency": 0.5})
+	var snap := RemoteProgress.snapshot_from_save(JSON.parse_string(JSON.stringify(save)))
+	var paid := RemoteProgress.pending(snap, stay)
+	assert_eq(paid.units, 40.0)
+	assert_eq(paid.waiting_value, 0.0)
+	assert_almost_eq(paid.cubes, expected, 0.00001, "changing hire order and adding a driver preserve the bale values")
+
+
+func test_returning_verdance_crew_earns_the_sum_of_its_own_bales() -> void:
+	var grid := SphereGrid.new()
+	grid.generate(5)
+	var cells := SphereCells.new(grid.cell_count())
+	var cleaner := {"type": "multibot", "role": "clean", "tier": 0}
+	var scoop := {"type": "scoopie", "tier": 2}
+	var fleet := [cleaner, scoop, {"type": "haulbug"}]
+	var seconds := RemoteProgress.min_away_s()
+	var work_s := seconds * RemoteProgress.factor()
+	var expected := 0.0
+	for bot: Dictionary in [cleaner, scoop]:
+		var units := CrewRate.unit_rate(bot.type, bot.tier) * work_s
+		expected += units * CrewRate.AVG_VALUE_PER_UNIT * Economy.robot_stat(bot.type, "efficiency", bot.tier)
+	var hubs := [{"cell": 500, "robots": fleet, "rings": 6}]
+	var result := SphereWork.catch_up(grid, cells, null, hubs, seconds, "verdance", RemoteProgress.factor())
+	assert_almost_eq(result.cubes, expected, 0.00001)
+	fleet.reverse()
+	var again := SphereWork.catch_up(grid, cells, null, hubs, seconds, "verdance", RemoteProgress.factor())
+	assert_almost_eq(again.cubes, expected, 0.00001, "the same work pays the same after a roster reorder")
+
+
 func test_no_robots_no_gain() -> void:
 	var r: Dictionary = RemoteProgress.compute([], 3600.0)
 	assert_eq(float(r["cubes"]) + float(r["waiting_value"]), 0.0)
@@ -207,6 +251,99 @@ func _globe_save(pct: Array = [1200, 10000], hubs: Dictionary = {"500": [80000.0
 			"hub_worlds": {"0": {"hub_level": 3}}}}
 
 
+func _save_two_worlds(home_save: Dictionary = {}) -> String:
+	var keep_dir := SaveManager.dev_dir
+	SaveManager.dev_dir = "away_sparse_%d_%d" % [OS.get_process_id(), Time.get_ticks_usec()]
+	CradleMode.profile = CradleMode.from_dict({"current": 2, "worlds": [
+		{"index": 0, "slot": 0, "name": "Verdance", "planet": "verdance"},
+		{"index": 1, "slot": CradleMode.LEGACY_CHALLENGE_SLOT},
+		{"index": 2, "slot": 12, "name": "Ochre", "planet": "ochre"}]})
+	var dir := SaveManager.slot_path(0).get_base_dir()
+	DirAccess.make_dir_recursive_absolute(dir)
+	for w: Dictionary in CradleMode.worlds():
+		var save := home_save if w.slot == 0 and not home_save.is_empty() else _globe_save()
+		save.orbit.planet_id = w.planet
+		assert_true(SaveManager.write_dict(SaveManager.slot_path(w.slot), save))
+	return keep_dir
+
+
+func _restore_save_dir(keep_dir: String) -> void:
+	var dir := SaveManager.slot_path(0).get_base_dir()
+	for w: Dictionary in CradleMode.worlds():
+		DirAccess.remove_absolute(SaveManager.slot_path(w.slot))
+	DirAccess.remove_absolute(dir)
+	DirAccess.remove_absolute(dir.get_base_dir())
+	SaveManager.dev_dir = keep_dir
+	RemoteProgress._snaps.clear()
+	RemoteProgress._gains.clear()
+
+
+func test_partial_second_survives_save_and_counts_once_for_verdance_at_departure() -> void:
+	var keep_dir := _save_two_worlds()
+	var keep := [SaveManager.slot, GameState.flags, GameState.stats, GameState.world, GameState.districts]
+	SaveManager.slot = CradleMode.current_world().slot
+	GameState.flags = {}
+	GameState.stats = {}
+	GameState.world = {}
+	GameState.districts = {GameState.current_hub: GameState.world}
+	var home: Dictionary = CradleMode.worlds()[0]
+	var step := 1.0 / GameState.SIM_HZ
+	var minimum := RemoteProgress.min_away_s()
+	for i: int in roundi(minimum / step) - 1:
+		RemoteProgress.tick(step)
+		if i + 1 == int(GameState.SIM_HZ):
+			assert_eq(RemoteProgress.away_s(home), 1.0, "ten simulation ticks make a full second")
+	RemoteProgress.flush()
+	CradleMode.profile = CradleMode.from_dict(JSON.parse_string(JSON.stringify(CradleMode.to_dict())))
+	home = CradleMode.worlds()[0]
+	assert_almost_eq(RemoteProgress.away_s(home), minimum - step, 0.000001)
+	assert_true(RemoteProgress.landing_claim(home, 0).is_empty())
+	var snap := RemoteProgress.snapshot(home)
+	assert_eq(RemoteProgress.pending(snap, home).cubes, 0.0, "one tick early earns nothing")
+	RemoteProgress.tick(step)  # ascent after the last pad save
+	CradleMode.bank()
+	assert_eq(RemoteProgress.landing_claim(home, 0).get("seconds"), minimum)
+	assert_gt(RemoteProgress.pending(snap, home).cubes, 0.0)
+	CradleMode.profile.current = 0
+	RemoteProgress.tick(step)
+	RemoteProgress.flush()
+	RemoteProgress.flush()
+	assert_eq(RemoteProgress.away_s(home), minimum)
+	assert_eq(RemoteProgress.away_s(CradleMode.worlds()[1]), step, "only the first tick back counts for Ochre")
+	SaveManager.slot = keep[0]
+	GameState.flags = keep[1]
+	GameState.stats = keep[2]
+	GameState.world = keep[3]
+	GameState.districts = keep[4]
+	_restore_save_dir(keep_dir)
+
+
+func test_sparse_world_list_keeps_local_crew_out_of_remote_rewards_and_telescope() -> void:
+	var keep_dir := _save_two_worlds()
+	var home: Dictionary = CradleMode.worlds()[0]
+	var here := CradleMode.current_world()
+	assert_eq(CradleMode.current_index(), 1)
+	assert_eq(here.index, 2, "the generated world keeps its original index")
+	RemoteProgress.tick(3600.0)
+	assert_true(RemoteProgress.landing_claim(here, 0).is_empty(), "playing on Ochre earns no extra landing payout there")
+	assert_eq(RemoteProgress.landing_claim(home, 0).get("seconds"), 3600.0)
+	var view := autofree(TelescopeView.new()) as TelescopeView
+	view._gather()
+	var visible := {}
+	for entry: Dictionary in view.entries:
+		if not entry.world.is_empty():
+			visible[entry.world.slot] = [entry.here, entry.visited]
+	assert_eq(visible.get(12), [true, false], "Ochre shows You are here")
+	assert_eq(visible.get(0), [false, true], "Verdance can be viewed remotely")
+	CradleMode.profile.current = 0
+	RemoteProgress.tick(3600.0)
+	assert_gt(RemoteProgress.estimate_gain(here), 0.0, "Ochre earns work on a real trip to Verdance")
+	CradleMode.profile.current = 1
+	assert_eq(RemoteProgress.estimate_gain(here), 0.0, "no stale estimate on the way back in")
+	assert_eq(RemoteProgress.landing_claim(here, 0).get("seconds"), 3600.0, "only time spent on Verdance counts")
+	_restore_save_dir(keep_dir)
+
+
 func test_globe_snapshot_reads_the_orbit_save() -> void:
 	var save: Dictionary = _globe_save()
 	var before: String = JSON.stringify(save)
@@ -238,6 +375,233 @@ func test_globe_estimate_is_capped_by_the_junk_left() -> void:
 	assert_almost_eq(float(long["gain"]), 0.002, 0.00001, "2 of 1000 counted cells")
 	var none: Dictionary = RemoteProgress.estimate(s, {})
 	assert_eq(float(none["gain"]), 0.0, "no play time elsewhere, nothing gained")
+
+
+func test_whole_cell_preview_follows_partly_cleared_ground_and_the_survey_boundary() -> void:
+	var cells := SphereCells.new(6)
+	cells.set_junk(0, 0.5)
+	cells.set_junk(2, 0.25)
+	var list := PackedInt32Array([0, 1, 2, 3, 4, 5])
+	var counts := func(c: int) -> bool: return c != 1
+	var land := SphereWork.land_summary(cells, list, counts)
+	assert_eq(land["dirty"], 5)
+	assert_eq(land["runs"].size(), 4, "two runs, including a gap for work outside the survey")
+	var save := _globe_save([0, 8757], {"500": [land["land_units"], 0, land["dirty"], land["dirty_units"], land["steps"], land["runs"]]})
+	var snap := RemoteProgress.snapshot_from_save(JSON.parse_string(JSON.stringify(save)))
+	var hub: Dictionary = snap["hubs"][0]
+	assert_eq(hub["cell"], 500)
+	var u := SphereWork.UNITS_PER_CELL
+	for budget: float in [0.44, 0.46, 1.60, 1.71, 2.75, 4.73, 10.0]:
+		var copy := SphereCells.new(6)
+		copy.junk = cells.junk.duplicate()
+		SphereWork.take_units(copy, null, list, budget * u)
+		var actual := 0
+		for c: int in list:
+			if counts.call(c) and not copy.is_dirty(c):
+				actual += 1
+		assert_eq(SphereWork.completed_cells(hub, budget * u), actual, "budget %.2f cells" % budget)
+
+
+func test_unfinished_cells_do_not_add_across_crews_or_change_pay() -> void:
+	var hub := {"robots": FLEET, "land_units": 1000.0, "dirty": 10, "dirty_units": 1000.0}
+	var seconds := 60.0 / float(CrewRate.fleet_work(FLEET, 1.0)["units"])
+	var one := CrewRate.fleet_work(FLEET, seconds)
+	var estimate := SphereWork.estimate([hub, hub], seconds)
+	assert_gt(2.0 * float(one["units"]), 100.0)
+	assert_eq(estimate["cells"], 0.0, "two half-finished cells in an older save count as zero")
+	assert_almost_eq(estimate["cubes"], 2.0 * float(one["cubes"]), 0.001)
+	hub["runs"] = [0, 61.0]
+	estimate = SphereWork.estimate([hub, hub], seconds)
+	assert_eq(estimate["cells"], 0.0, "the unfinished first cell at each hub still counts as zero")
+	assert_almost_eq(estimate["units"], 2.0 * float(one["units"]), 0.001)
+
+
+## The two-process campaign_parts trip. Recreate the departure from the
+## recorded hub, fleet, time, planet count and remaining junk on return.
+func test_campaign_parts_trip_pays_partial_work_without_claiming_a_cell() -> void:
+	var cells := SphereCells.new(816)
+	var list := PackedInt32Array()
+	for c: int in cells.n:
+		list.append(c)
+	var land := SphereWork.land_summary(cells, list, func(_c: int) -> bool: return true)
+	land["cell"] = 143620
+	land["robots"] = [{"type": "scoopie", "tier": 0, "role": "clean", "efficiency": 0.6, "unit_rate": 0.441}]
+	var truck := {"cell": 99758, "robots": [{"type": "haulbug", "role": "haul"}], "land_units": 100737.0}
+	var snap := {"globe": true, "pct_n": 8864, "hubs": [truck, land]}
+	var stay := {"away_s": 179.3}
+	var preview := RemoteProgress.pending(snap, stay)
+	assert_almost_eq(float(preview["waiting_value"]), 17.7910425, 0.000001)
+	assert_eq(preview["gain"], 0.0)
+	land.erase("runs")  # the original departure used the ten-sample format
+	assert_eq(RemoteProgress.pending(snap, stay), preview)
+	var real := SphereWork.take_units(cells, null, list, float(preview["units"]))
+	assert_eq(real["cells"], 0)
+	assert_almost_eq(SphereWork.units_left(cells, list), 51368.46, 0.005)
+
+
+func _telescope(planet_name: String, snap: Dictionary, stay: Dictionary) -> TelescopeView:
+	var view := autofree(TelescopeView.new()) as TelescopeView
+	view._left = autofree(Label.new())
+	view._right = autofree(Label.new())
+	view._care_btn = autofree(Button.new())
+	view.entries.append({"name": planet_name, "world": stay})
+	view.picked = 0
+	view.district = autofree(RemoteDistrict.new()) as RemoteDistrict
+	view.district.setup(snap, stay)
+	view._refresh_remote()
+	return view
+
+
+func test_telescope_counts_the_whole_verdance_fleet_at_both_zoom_levels() -> void:
+	var save := _globe_save()
+	save.orbit.planet_id = "verdance"
+	var roster: Array = save.orbit.robots.robots
+	while roster.size() < 16:
+		roster.append({"type": "scoopie", "tier": 1, "hub": 500})
+	save.flags = {"fabricator": {"verdance": {"built": true, "cur": "scoopie", "paid": {"cubes": 100}, "t": 0.5}}}
+	var snap := RemoteProgress.snapshot_from_save(save)
+	var stay := {"planet": "verdance", "away_s": 300.0}
+	var earnings := RemoteProgress.pending(snap, stay)
+	var view := _telescope("Verdance", snap, stay)
+	assert_eq(view.district.bots.size(), RemoteDistrict.MAX_BOTS)
+	assert_lt(view.district.bots.size(), roster.size())
+	assert_string_contains(TelescopeView._globe_info(view.entries[0], snap), "16 robots")
+	assert_string_contains(view._left.text, "16 robots")
+	for bot: Dictionary in view.district.bots:
+		bot.state = "idle"
+	view._refresh_remote()
+	assert_string_contains(view._left.text, "16 robots", "the model and unfinished order do not change the crew count")
+	assert_eq(RemoteProgress.pending(snap, stay), earnings)
+
+
+func test_telescope_separates_verdance_land_from_tool_credit_at_both_zoom_levels() -> void:
+	var save := _globe_save([8000, 10000], {"500": [40000.0, 0.0, 1000, 30000.0], "900": [40000.0, 90.0, 1000, 30000.0]})
+	var keep_dir := _save_two_worlds(save)
+	var home: Dictionary = CradleMode.worlds()[0]
+	Homeward.state().pct.verdance = 0.68
+	var snap := RemoteProgress.snapshot(home)
+	var en := {"world": home, "name": "Verdance", "id": "verdance"}
+	for detailed: bool in [false, true]:
+		var info := TelescopeView._globe_info(en, snap, detailed)
+		assert_string_contains(info, "80.00% clean" if detailed else "80% clean")
+		assert_string_contains(info, "68.00% restored" if detailed else "68% restored")
+		assert_string_contains(info, StoryArc.tool_goal("deep_drill"))
+		assert_string_contains(info, "3 robots")
+	home.away_s = 3600.0
+	var away := TelescopeView._globe_info(en, snap, true)
+	assert_string_contains(away, "Planet ~", "parked crews still advance the land survey")
+	assert_false(away.contains("~68.00%"), "the drill limit is already on record")
+	Homeward.techs().append("deep_drill")
+	var raised := TelescopeView._globe_info(en, snap, true)
+	assert_string_contains(raised, "80.00% restored")
+	assert_string_contains(raised, StoryArc.tool_goal("tide_pump"))
+	assert_false(raised.contains(StoryArc.tool_goal("deep_drill")))
+	_restore_save_dir(keep_dir)
+
+
+func _check_scope_layout(view: TelescopeView, lang: String) -> void:
+	var screen := view.get_viewport().get_visible_rect().grow(1.0)
+	var seen: Array[Rect2] = []
+	for label: Label in [view._title, view._left, view._right, view._hint]:
+		var rect := label.get_global_rect()
+		assert_true(screen.encloses(rect), lang + " " + label.text)
+		assert_eq(label.get_visible_line_count(), label.get_line_count(), lang + " " + label.text)
+		for prior: Rect2 in seen:
+			assert_false(prior.intersects(rect), lang + " overlapping readings")
+		seen.append(rect)
+	var previous: Button
+	for button: Button in view._bar.get_children():
+		var rect := button.get_global_rect()
+		assert_true(screen.encloses(rect), lang + " " + button.text)
+		for prior: Rect2 in seen:
+			assert_false(prior.intersects(rect), lang + " overlap at " + button.text)
+		seen.append(rect)
+		if previous:
+			assert_eq(previous.get_node_or_null(previous.focus_neighbor_right), button)
+			assert_eq(button.get_node_or_null(button.focus_neighbor_left), previous)
+		previous = button
+
+
+func test_telescope_readings_and_navigation_fit_at_720p_with_150_percent_interface() -> void:
+	var keep_dir := _save_two_worlds(_globe_save([8000, 10000]))
+	var locale := TranslationServer.get_locale()
+	var home: Dictionary = CradleMode.worlds()[0]
+	home.away_s = 3600.0
+	home.boost_left_s = 179.0
+	Homeward.state().pct.verdance = 0.68
+	var screen := SubViewport.new()
+	screen.size = Vector2i(853, 480)
+	add_child_autofree(screen)
+	var view := TelescopeView.new()
+	screen.add_child(view)
+	view._build()
+	view._root.show()
+	for lang: String in Settings.SYSTEM_LOCALES:
+		TranslationServer.set_locale(lang)
+		view._show_system()
+		await wait_process_frames(6)
+		assert_eq(view._bar.get_child_count(), 6, lang + " five planets and Close")
+		var first := view._bar.get_child(0) as Button
+		var last := view._bar.get_child(-1) as Button
+		assert_gt(last.position.y, first.position.y, lang + " wrap the controls")
+		assert_string_contains(view._right.text, StoryArc.tool_goal("deep_drill"))
+		_check_scope_layout(view, lang)
+		view._zoom_to(view._first.get_index(), true)
+		await wait_process_frames(6)
+		assert_eq(view._bar.get_child_count(), 4, lang + " remote controls")
+		assert_string_contains(view._left.text, "68.00%")
+		assert_string_contains(view._left.text, StoryArc.tool_goal("deep_drill"))
+		var pay := RemoteProgress.pending(view.district.snap, home)
+		assert_string_contains(view._right.text, Currencies.local_amount(pay.cubes + pay.waiting_value, "verdance"))
+		_check_scope_layout(view, lang)
+	TranslationServer.set_locale(locale)
+	_restore_save_dir(keep_dir)
+
+
+func test_live_telescope_piles_follow_the_same_paid_work_as_the_readout() -> void:
+	# Open before the first payable second, leave the view up through a
+	# care package and compare it with a fresh look after a long stay.
+	var save := _globe_save()
+	for bot: Dictionary in save.orbit.robots.robots:
+		bot.merge({"unit_rate": 10.0, "efficiency": 1.0})
+	var snap := RemoteProgress.snapshot_from_save(save)
+	var stay := {"planet": "ochre", "away_s": RemoteProgress.min_away_s() - 1.0, "boost_left_s": 300.0}
+	var view := _telescope("Ochre", snap, stay)
+	var district := view.district
+	district._process(0.5)
+	assert_eq(district.live_units(), 0.0, "watching an animation cannot earn an early payout")
+	RemoteProgress.add_away(stay, 1.0)
+	view._refresh_remote()
+	assert_gt(district.live_units(), 0.0, "the view starts without needing to close and reopen")
+	RemoteProgress.add_away(stay, 299.0)
+	view._refresh_remote()
+	var pending := RemoteProgress.pending(snap, stay)
+	var money := float(pending.cubes) + float(pending.waiting_value)
+	assert_string_contains(view._right.text, Currencies.local_amount(money, "ochre"))
+	assert_eq(district.live_units(), float(pending.units), "only the capped boost appears")
+	RemoteProgress.add_away(stay, RemoteProgress.CAP_S)
+	view._refresh_remote()
+	var fresh := autofree(RemoteDistrict.new()) as RemoteDistrict
+	fresh.setup(snap, stay)
+	assert_eq(district.state, fresh.state)
+	assert_eq(district.prog, fresh.prog)
+	assert_eq(district.live_units(), fresh.live_units())
+	district._process(0.5)
+	assert_eq(district.live_units(), 120000.0, "the crew has exhausted its reachable land")
+
+
+func test_telescope_only_shows_work_that_landing_would_credit() -> void:
+	var snap: Dictionary = RemoteProgress.snapshot_from_save(_globe_save())
+	var minimum: float = RemoteProgress.min_away_s()
+	var w: Dictionary = {"away_s": minimum - 1.0, "boost_used_s": 10.0}
+	var early := RemoteProgress.pending(snap, w)
+	for key: String in ["units", "cubes", "waiting_value", "gain"]:
+		assert_eq(float(early[key]), 0.0, "no %s credited before the minimum" % key)
+	assert_eq(RemoteProgress.away_s(w), minimum - 1.0, "the preview preserves the timer")
+	var ahead := RemoteProgress.pending(snap, w, 1.0)
+	RemoteProgress.add_away(w, 1.0)
+	assert_gt(float(ahead["units"]), 0.0)
+	assert_eq(RemoteProgress.pending(snap, w), ahead, "the full stay counts at the threshold")
 
 
 func test_globe_estimate_follows_the_arrival_maths() -> void:
@@ -338,6 +702,26 @@ func test_estimate_gain_reads_the_planet_save() -> void:
 	assert_almost_eq(g1, float(RemoteProgress.estimate(RemoteProgress.snapshot(w), w)["gain"]), 0.000001)
 	assert_almost_eq(RemoteProgress.saved_pct(w), 0.12, 0.0001)
 	assert_almost_eq(Homeward.planet_clean(1), 0.12 + g1, 0.000001, "saved % + the crews' work since")
+	assert_true(Homeward.projected(1))
+	var en := {"world": w, "name": "Ochre", "id": "ochre"}
+	var snap := RemoteProgress.snapshot(w)
+	assert_string_contains(TelescopeView._globe_info(en, snap), "~", "the orrery marks live estimates")
+	assert_string_contains(TelescopeView._globe_info(en, snap, true), "~", "the close view marks the same estimates")
+	CradleMode.profile["current"] = 1
+	Homeward.hud_override = 0.2
+	assert_false(Homeward.projected(1), "the active world cannot show an old away estimate")
+	assert_eq(Homeward.clean_share(1), 0.2)
+	assert_string_contains(TelescopeView._globe_info(en, snap, true), "20.00%")
+	assert_false(TelescopeView._globe_info(en, snap, true).contains("~"))
+	Homeward.hud_override = 0.99999
+	var capped := TelescopeView._globe_info(en, snap, true)
+	assert_string_contains(capped, "75.00% restored", "limited by the Tide Pump")
+	assert_string_contains(capped, StoryArc.tool_goal("tide_pump"))
+	Homeward.techs().append_array(["tide_pump", "heat_core"])
+	assert_string_contains(TelescopeView._globe_info(en, snap, true), "99.99%", "never rounds up to 100%")
+	assert_false(TelescopeView._globe_info(en, snap, true).contains(StoryArc.tool_goal("tide_pump")))
+	Homeward.hud_override = -1.0
+	CradleMode.profile["current"] = 0
 	w["away_s"] = 7200.0
 	assert_gt(RemoteProgress.estimate_gain(w), g1, "more play elsewhere, more cleaned")
 	DirAccess.remove_absolute(p)
@@ -357,3 +741,13 @@ func test_arrival_line_says_the_planet_pct_and_the_cubes() -> void:
 	assert_false(t.to_lower().contains("while you were away"), "Lumi and WREN were away together")
 	var t2: String = RemoteProgress.arrival_text({"cubes": 50.0, "waiting_value": 0.0, "pct_gain": 0.0}, "Verdance")
 	assert_false(t2.contains("%"), "no 0% claim when no hex turned clean")
+
+
+func test_unfinished_landing_retries_only_before_destination_checkpoint() -> void:
+	var claim := RemoteProgress.landing_claim({"away_s": 240.0, "boost_used_s": 45.0}, 0)
+	var w := {"landing_claim": claim}
+	assert_eq(RemoteProgress.landing_claim(w, 0), claim, "during descent the slot still holds its pre-flight balance")
+	assert_true(RemoteProgress.landing_claim(w, 1).is_empty(), "a saved payout never repeats")
+	RemoteProgress.add_away(w, 180.0)
+	var next := RemoteProgress.landing_claim(w, 1)
+	assert_eq(next, {"id": 2, "seconds": 180.0, "boost": 0.0})

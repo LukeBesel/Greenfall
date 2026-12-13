@@ -12,9 +12,9 @@
   120
  ],
  "_doc_gaps": "[main] Owner: songs then breaks, like Minecraft. [v10snd] Owner, 2026-11-15: 'could use a bit more music': the breaks are halved. gap_s: 3-7.5 min of only the world's own sounds between songs (was 6-15); first_gap_s: 1-2 min after loading a save. Shorter breaks: lower these numbers. A song never starts over a spoken line and never twice in a row.",
- "_doc_first_cd": "[v10snd] Owner, 2026-11-15: 'the first song should play when you find a cd in the rubble close by at the start. It should play sun baked ... Just allow all songs to play at random for now but first song is after CD and player can play sun baked whenever they want.' first_cd.song: the CD lying in the junk by the start pad of first_cd.planet (planet/cd_finds.gd); no song plays in the world before it is found, finding it plays the song at once and opens the radio (N). old_start: songs a save from before this rule owned from the start (it keeps them). shuffle_all: true = every song with a file may come up at random after the first CD, found or not ('for now'); false = only found songs. A new song: drop the file in audio/songs/ (it plays at random and is on the radio at once), or add one line here with \"unlock\": \"cd\", \"found_on\": \"verdance\" to make it a CD to find.",
+ "_doc_first_cd": "The first CD lies in the rubble by the starting pad. Finding it starts the music, opens the collection and lets Lumi replay Sunbaked anywhere. Other songs require the CD player or Juno’s Music upgrade. Both shuffles use owned songs with files. old_start keeps previously owned tracks for saves from before this rule.",
  "first_cd": {"song": "sunbaked", "planet": "verdance", "old_start": ["clean_sweep", "morning_shift", "sunbaked", "strip_mine_shuffle", "dune_caravan"]},
- "shuffle_all": true,
+ "_doc_secret": "A CD with a secret names a saved curiosity flag. It joins the collection once that flag and the first CD are both present. It stays out of rubble, treasure assignments, scratched discs and the shuffle until earned.",
  "_doc_landing": "[v10snd] After the crash landing no song plays until the first CD is found (first_cd below; it replaced landing_gap_s, a fixed 9-12 min wait). A new song also waits while WREN or a story line is speaking (audio/tunes_director.gd).",
  "main_share": 0.6,
  "_doc_v1menu": "[v1menu] gap_s: silence between background songs; first_gap_s: after a load; main_share: chance the main theme is picked when it may play (never twice in a row), so it stays the most common song.",
@@ -39,13 +39,12 @@
  "planets": {
   "_doc": "One block per planet, all the same shape. songs: extra song ids for this planet's playlist (its own group's songs are on it already). Any rule from the top of this file can be repeated here to change it on this planet only, e.g. \"gap_s\": [120, 240].",
   "verdance": {
-   "_doc": "[main] Owner, playtest: only three songs on Verdance got boring. Until more songs arrive, Ochre's three play here too and the main theme comes up less often. Remove them from this list once Verdance has its own. [v10snd] They are CDs again (Sunbaked is the first CD, by the start pad); with shuffle_all they still come up at random.",
+   "_doc": "These Ochre tracks can also join the Verdance playlist once owned.",
    "songs": [
     "sunbaked",
     "strip_mine_shuffle",
     "dune_caravan"
-   ],
-   "main_share": 0.3
+   ]
   },
   "ochre": {
    "songs": []
@@ -96,14 +95,14 @@
    "home": "verdance",
    "name": "Lil' Rustbucket",
    "genre": "Chiptune",
-   "bio": "A retired sweeper bot who refused to stop making beats. Every track was recorded on its own diagnostic beeper, between error codes."
+   "bio": "The night clerk at the arcade made songs from the sounds of the prize machines. The last token on each shift went into a tape recorder."
   },
   {
    "id": "recycle_bin",
    "home": "verdance",
    "name": "DJ Recycle Bin",
    "genre": "Lofi beats",
-   "bio": "Only samples sounds from the city dump: lids, crinkles, a fridge door with real soul. Released three albums and never once got out of bed for them."
+   "bio": "Resident DJ at the nightclub above the ferry dock. A ticket punch kept the beat. The last ferry always got a horn solo."
   },
   {
    "id": "pianissimo",
@@ -173,6 +172,7 @@
   {
    "id": "greenfall_main",
    "title": "Greenfall (Main Theme)",
+   "sleeve": "The orchestra recorded this by the falls. Between the last two chords you can hear the water.",
    "artist": "farewell",
    "group": "story",
    "kind": "title",
@@ -183,6 +183,7 @@
   {
    "id": "fall_of_lm1",
    "title": "The Fall of LM-1",
+   "sleeve": "LM-1 was a shooting star. Every rooftop in Old Town went dark for eleven seconds so everyone could see it.",
    "artist": "farewell",
    "group": "story",
    "kind": "cinematic",
@@ -190,7 +191,7 @@
    "bpm": 90,
    "unlock": "cd",
    "found_on": "verdance",
-   "desc": "Meteors, alarms, one small pod falling. Then quiet piano.",
+   "desc": "LM-1 was a shooting star. Every rooftop in Old Town went dark for eleven seconds so everyone could see it.",
    "moments": [
     "title",
     "intro"
@@ -199,6 +200,7 @@
   {
    "id": "sprout_step",
    "title": "Sprout Step",
+   "sleeve": "The garage steps were the band's lost and found. By Sunday the sprout had three yellow shoes.",
    "artist": "compactors",
    "group": "verdance",
    "kind": "playlist",
@@ -209,6 +211,7 @@
   {
    "id": "clean_sweep",
    "title": "Clean Sweep",
+   "sleeve": "The bookshop swept the red leaves into a curve each morning. By noon there was a path of tiny footprints through it.",
    "artist": "compactors",
    "group": "verdance",
    "kind": "playlist",
@@ -229,6 +232,7 @@
   {
    "id": "neon_gutters",
    "title": "Neon Gutters",
+   "sleeve": "The club printed fold lines on its pink tickets. On rainy nights a whole fleet sailed down the gutter.",
    "artist": "recycle_bin",
    "group": "verdance",
    "kind": "playlist",
@@ -239,6 +243,7 @@
   {
    "id": "morning_shift",
    "title": "Morning Shift",
+   "sleeve": "The first tram rang twice at the gates. The Compactors kept both bells on the record.",
    "artist": "compactors",
    "group": "verdance",
    "kind": "playlist",
@@ -269,6 +274,7 @@
   {
    "id": "old_town_at_rest",
    "title": "Old Town at Rest",
+   "sleeve": "After ten the clock tower went quiet. The café piano took the night shift.",
    "artist": "pianissimo",
    "group": "verdance",
    "kind": "playlist",
@@ -289,6 +295,7 @@
   {
    "id": "verdance_in_bloom",
    "title": "Verdance in Bloom",
+   "sleeve": "The orchestra played Sunday waltzes by the glasshouse. The fountain always came in a beat late.",
    "artist": "farewell",
    "group": "verdance",
    "kind": "restored",
@@ -299,6 +306,7 @@
   {
    "id": "sunbaked",
    "title": "Sunbaked",
+   "sleeve": "In Ochre, café tables faced west. At the second sunset the band struck up a tango and the coffee went cold.",
    "artist": "two_suns",
    "group": "ochre",
    "kind": "playlist",
@@ -309,6 +317,7 @@
   {
    "id": "strip_mine_shuffle",
    "title": "Strip Mine Shuffle",
+   "sleeve": "The night crew could tell the time by the ore carts. On Fridays the whole pit swung to the beat.",
    "artist": "two_suns",
    "group": "ochre",
    "kind": "playlist",
@@ -319,6 +328,7 @@
   {
    "id": "dune_caravan",
    "title": "Dune Caravan",
+   "sleeve": "At dawn the lead truck sent a tune down the line. Each driver added a verse before the next dune.",
    "artist": "two_suns",
    "group": "ochre",
    "kind": "playlist",
@@ -329,6 +339,7 @@
   {
    "id": "glass_dunes",
    "title": "Glass Dunes",
+   "sleeve": "The glass wave hummed in the afternoon wind. The Mirage Brothers gave it a solo.",
    "artist": "mirage_bros",
    "group": "ochre",
    "kind": "playlist",
@@ -409,6 +420,7 @@
   {
    "id": "salt_and_sails",
    "title": "Salt and Sails",
+   "sleeve": "A red sail meant the band was in town. Showtimes were on the tide table.",
    "artist": "salty_buoys",
    "group": "tidewell",
    "kind": "playlist",
@@ -419,6 +431,7 @@
   {
    "id": "low_tide_lofi",
    "title": "Low Tide Lofi",
+   "sleeve": "The trio took tips in seashells. This one paid for an encore.",
    "artist": "barnacle_trio",
    "group": "tidewell",
    "kind": "playlist",
@@ -489,6 +502,7 @@
   {
    "id": "aurora_drift",
    "title": "Aurora Drift",
+   "sleeve": "The cabin lights shared a circuit with the synths. Every bass note dimmed the porch lamp.",
    "artist": "streetlights",
    "group": "rime",
    "kind": "playlist",
@@ -569,6 +583,7 @@
   {
    "id": "ember_market",
    "title": "Ember Market",
+   "sleeve": "Each bottle at the glass stall had a musical note on its tag. Smelter Skelter bought a whole octave.",
    "artist": "smelter",
    "group": "anvil",
    "kind": "playlist",
@@ -1075,6 +1090,32 @@
    "bpm": 78,
    "unlock": "cd",
    "found_on": "anvil"
+  },
+  {
+   "id": "harbor_lights",
+   "title": "Harbor Lights",
+   "sleeve": "The diner played this for the last ferry home. From the window, every light had a twin in the water.",
+   "artist": "recycle_bin",
+   "group": "verdance",
+   "kind": "playlist",
+   "bpm": 86,
+   "unlock": "cd",
+   "found_on": "verdance",
+   "secret": "jukebox_encore",
+   "desc": "The diner kept this one for the last ferry home. It was stuck behind the jukebox drum."
+  },
+  {
+   "id": "pocket_orbit",
+   "title": "Pocket Orbit",
+   "sleeve": "Win three games at the arcade and you got a tiny planet. Shake it and it played these four notes.",
+   "artist": "rustbucket",
+   "group": "verdance",
+   "kind": "playlist",
+   "bpm": 112,
+   "unlock": "cd",
+   "found_on": "verdance",
+   "secret": "egg_lost_cat",
+   "desc": "A tiny disc tucked into Biscuit’s collar. His purr keeps perfect time."
   }
  ]
 }

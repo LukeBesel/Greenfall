@@ -468,8 +468,13 @@ static func _chart(s: ShipModel, k: Kit) -> void:
 	var dish_c: Vector3 = mb + Vector3(0, 0.5, 0.02)
 	var tilt := Basis(Vector3(0, 1, 0), 0.5) * Basis(Vector3(1, 0, 0), 1.05)
 	var dish: Array = [[0.0, 0.0, 0.0], [0.05, 0.004, 0.0], [0.1, 0.018, 0.0], [0.14, 0.04, 0.4], [0.15, 0.055, 0.9], [0.145, 0.06, 0.9], [0.13, 0.05, 0.3], [0.09, 0.028, 0.0], [0.04, 0.012, 0.0], [0.0, 0.008, 0.0]]
-	k.lathe(dish, 22, "trim", Transform3D(tilt.scaled(Vector3(1.35, 1.35, 1.35)), dish_c), 0.4)
-	k.lathe([[0.008, 0.0, 0.0], [0.008, 0.12, 0.0], [0.018, 0.13, 0.5], [0.0, 0.14, 0.0]], 8, "steel", Transform3D(tilt.scaled(Vector3(1.35, 1.35, 1.35)), dish_c), 0.0)
+	# Only the reflector and feed turn. The cradle and mast stay bolted to the plinth.
+	var head := Kit.new(s)
+	var mount := Transform3D(tilt.scaled(Vector3.ONE * 1.35), dish_c)
+	head.lathe(dish, 22, "trim", mount, 0.4)
+	head.lathe([[0.008, 0.0, 0.0], [0.008, 0.12, 0.0], [0.018, 0.13, 0.5], [0.0, 0.14, 0.0]], 8, "steel", mount, 0.0)
+	s._guide_dish = head.finish(null, "Dish", dish_c)
+	k.extra(s._guide_dish, dish_c)
 	k.box(Vector3(0.07, 0.05, 0.05), "trim", dish_c + Vector3(0, -0.02, 0), Basis.IDENTITY, 0.01)
 	k.lathe([[0.006, 0.0, 0.0], [0.004, 0.42, 0.0], [0.0, 0.43, 0.0]], 6, "trim", Transform3D(Basis.IDENTITY, mb + Vector3(0.0, 0.52, 0.0)), 0.0)
 	k.lathe([[0.0, 0.0, 0.0], [0.016, 0.0, 0.0], [0.016, 0.03, 0.0], [0.0, 0.03, 0.0]], 8, "lamp", Transform3D(Basis.IDENTITY, mb + Vector3(0.0, 0.94, 0.0)), 0.0)
@@ -694,7 +699,8 @@ class Kit:
 		n.name = name
 		var o: Vector3 = origin if at == null else (at as Vector3)
 		n.position = o
-		parent.add_child(n)
+		if parent:
+			parent.add_child(n)
 		for mat: String in _parts:
 			var parts: Array = _parts[mat]
 			for p: Dictionary in parts:

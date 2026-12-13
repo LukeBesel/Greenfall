@@ -157,9 +157,9 @@ func test_hex_levels_follow_the_plants_without_watering() -> void:
 	w.hex_levels.step(1.0)
 	assert_gte(w.hex_levels.level_of(h), 2, "Grassy once a quarter of its soil grows")
 	# Every plant grows to bloom (no water given), then the sustain window passes.
-	var window: int = int(w.hex_levels.th("sustain_window_s", 180.0)) + 2  # the self-greening window (auto_sustain_window_s)
+	var window: int = int(w.hex_levels.th("sustain_window_s", 180.0))
 	# The hex has stood Grassy for longer than the window already: Blooming is still its own stage.
-	for k: int in window:
+	for k: int in window + 2:
 		w.hex_levels.step(1.0)
 	for sl: int in w.garden.hex_slots[h]:
 		if w.garden.slot_species[sl] >= 0:
@@ -167,13 +167,25 @@ func test_hex_levels_follow_the_plants_without_watering() -> void:
 	w.garden._recount(h)
 	w.hex_levels.step(1.0)
 	assert_eq(w.hex_levels.level_of(h), 3, "Blooming first, however long it stood Grassy")
-	for k: int in window - 12:
-		w.hex_levels.step(1.0)
+	w.hex_levels.step(window - 1)
 	assert_eq(w.hex_levels.level_of(h), 3, "still Blooming inside the window")
-	for k: int in 14:
-		w.hex_levels.step(1.0)
+	w.hex_levels.step(1.0)
 	assert_eq(w.hex_levels.level_of(h), 5, "Thriving, with nobody watering it")
+	assert_eq(w.hex_levels._ring_i[h], 0)
+	w.hex_levels.step(2.0)
+	assert_eq(w.hex_levels._ring_i[h], 2, "identical full readings still advance the clock")
 	assert_almost_eq(GameState.get_currency("cubes").to_float(), cubes0, 0.01, "levels past Clean pay no cubes: they come by themselves")
+	# Check a dry reading from an older save and the next replenishment.
+	for sl: int in w.garden.hex_slots[h]:
+		w.garden.slot_water[sl] = 0.0
+	w.hex_levels.step(1.0)
+	assert_eq(w.hex_levels._ring[h][2], 0)
+	assert_lt(w.hex_levels.watered_ratio(h), 1.0)
+	w.garden._process(0.5)
+	w.hex_levels.step(1.0)
+	assert_eq(w.hex_levels._ring[h][3], 100)
+	assert_eq(w.hex_levels._ring[h][2], 0)
+	assert_eq(w.hex_levels.level_of(h), 5)
 
 
 func test_old_planting_rules_still_there_to_turn_back() -> void:

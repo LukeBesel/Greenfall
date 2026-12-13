@@ -20,12 +20,17 @@
     "baler_unlocked": 0.0,
     "lift_class": 0.0,
     "signal_finder": 0.0,
-    "hover_water": 0.0
+    "hover_water": 0.0,
+    "air_conditioner": 0.0,
+    "heater": 0.0
   },
   "cube": {
     "pure_mult": 2.0,
     "perfect_mult": 1.5,
+    "perfect_window_s": 0.55,
     "lumpy_mult": 0.8,
+    "overfill_grace": 0.09,
+    "overfill_grace_max": 1.53,
     "perfect_band": [
       0.9,
       1.0

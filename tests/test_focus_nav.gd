@@ -393,7 +393,9 @@ func test_list_detail_price_tag_and_dim_button_say_what_and_why() -> void:
 	assert_eq(tip[1], "Scoop size")
 	assert_string_contains(tip[2], "40")
 	var short: Dictionary = {"id": "b", "name": "Bigger hopper", "state": "short", "action": "Upgrade", "price": {"cubes": 1.0e12}}
-	assert_string_contains(ListDetail.block_reason(short), "Need")
+	var missing := Currencies.missing("cubes", short.price.cubes)
+	assert_gt(missing, 0.0)
+	assert_eq(ListDetail.block_reason(short), "You still need %s." % L10nFmt.amount("cubes", missing))
 	var locked: Dictionary = {"id": "c", "name": "Magnet", "state": "locked", "requires": "Hub level 2"}
 	assert_string_contains(ListDetail.tag_tip(locked), "Hub level 2")
 	assert_eq(ListDetail.tag_tip({"id": "d", "state": "done"}), "", "nothing to say on a done row")

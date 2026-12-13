@@ -5,6 +5,12 @@ extends GutTest
 var _flags: Dictionary
 var _stats: Dictionary
 var _cur: Dictionary
+var _income: Array[Vector2]
+
+
+class Yard extends Node:
+	var patch := Node3D.new()
+	var wren := Wren.new()
 
 
 func before_each() -> void:
@@ -12,6 +18,8 @@ func before_each() -> void:
 	_flags = GameState.flags.duplicate(true)
 	_stats = GameState.stats.duplicate(true)
 	_cur = GameState.currencies.duplicate()
+	_income = GameState._income_log
+	GameState._income_log = []
 	GameState.flags = {}
 	GameState.currencies = {}
 
@@ -21,6 +29,7 @@ func after_each() -> void:
 	GameState.flags = _flags
 	GameState.stats = _stats
 	GameState.currencies = _cur
+	GameState._income_log = _income
 
 
 func _egg_data() -> Array:
@@ -37,8 +46,11 @@ func test_curiosities_list_every_egg_with_hint_and_found_state() -> void:
 	# [one planet] The ones that lie on other worlds are not listed while those planets are closed
 	# (tests/test_one_planet.gd has the open case).
 	var away: int = Codex.egg_defs().filter(func(e: Dictionary) -> bool: return str(e.get("where", "")) == "new_world").size()
+	if not GameState.orbit.is_empty():
+		away += 3  # frontier sites on Ochre, Rime and Tidewell
 	assert_true(Homeward.next_closed())
 	assert_eq(list.size(), Codex.egg_defs().size() - away)
+	assert_eq(Codex.curiosities_total(), list.size())
 	assert_gte(list.size(), 27, "at least 10 new eggs on top of the first 17")
 	for c: Dictionary in list:
 		assert_ne(str(c["hint"]), "", str(c["id"]) + " has a hint for the Codex")
@@ -95,10 +107,16 @@ func test_wild_eggs_only_in_wilderness_districts() -> void:
 
 
 func test_biome_sets_reference_real_models() -> void:
-	assert_false(Economy.biome_sets.is_empty())
-	for b: String in Economy.biome_sets:
+	# A visit to another planet can register extra procedural meshes in
+	# Economy. Test every authored wilderness entry here and the dynamic
+	# registrations against their own planet definitions in test_planet_junk.
+	var wilderness: Dictionary = Economy.read_json("res://data/junk.json")["biomes"]
+	assert_false(wilderness.is_empty())
+	for b: String in wilderness:
+		assert_true(Economy.biome_sets.has(b), b + " is registered")
 		assert_true(b in PlanetData.BIOMES, b + " is a planet biome")
-		var bs: Dictionary = Economy.biome_sets[b]
+		var bs: Dictionary = Economy.biome_set(b)
+		assert_eq(bs, wilderness[b], b + " still uses its own authored models")
 		for t: String in bs.get("models", {}):
 			assert_true(Economy.junk_types.has(t), "%s: junk type %s exists" % [b, t])
 			for m: Dictionary in bs["models"][t]:
@@ -137,6 +155,50 @@ func test_biome_junk_keeps_piece_count_and_types() -> void:
 func test_codex_lists_biome_landmarks() -> void:
 	assert_false(Codex.entry("landmarks:old_drill_press").is_empty())
 	assert_false(Codex.entry("landmarks:ocean_buoy").is_empty())
+
+
+func test_hopscotch_walk_by_pays_once_and_leaves_the_briefing_alone() -> void:
+	GameState.flags = {"signal_tower": 1, "egg_mural": true, "eggs_found": ["mural"]}
+	GameState.stats["eggs_found"] = 1.0
+	var yard := Yard.new()
+	add_child_autofree(yard)
+	yard.add_child(yard.patch)
+	yard.add_child(yard.wren)
+	yard.wren.set_process(false)  # Hold the flight briefing in the radio queue.
+	yard.wren.speak("Flight briefing")
+	var eggs := EasterEggs.new()
+	eggs.defs = _egg_data()[1]
+	eggs.world = yard
+	yard.add_child(eggs)
+	eggs.set_process(false)
+	var chalk := Node3D.new()
+	eggs.add_child(chalk)
+	yard.patch.position = Vector3.UP * 10.0
+	chalk.position = yard.patch.position
+	eggs.placed.append({"id": "hopscotch", "kind": "hopscotch", "def": eggs.defs["hopscotch"], "node": chalk})
+	watch_signals(EventBus)
+	eggs._process(0.16)
+	eggs._process(0.16)
+	var receipt := tr("Curiosity found: %s  (%d / %d)   %s") % [tr("Hopscotch"), 2, eggs.defs.size(), L10nFmt.reward("cubes", 400)]
+	assert_signal_emit_count(EventBus, "toast", 1)
+	assert_signal_emitted_with_parameters(EventBus, "toast", [receipt, "goal"])
+	assert_false(Subtitles.cut(receipt, "goal"))
+	assert_signal_emit_count(EventBus, "easter_egg_found", 1)
+	assert_eq(GameState.get_currency("cubes").to_float(), 400.0)
+	assert_eq(GameState.stats["eggs_found"], 2.0)
+	assert_eq(GameState.flags["eggs_found"], ["mural", "hopscotch"])
+	assert_true(EasterEggs.is_found("hopscotch"))
+	await wait_seconds(2.7)  # Past the delayed WREN response for deliberate interactions.
+	assert_eq(yard.wren.queued(), 1, "Only the flight briefing should be waiting")
+
+
+func test_rekindling_the_campfire_keeps_its_story_toast() -> void:
+	var eggs := EasterEggs.new()
+	eggs.defs = _egg_data()[1]
+	add_child_autofree(eggs)
+	watch_signals(EventBus)
+	eggs.found("campfire")
+	assert_signal_emitted_with_parameters(EventBus, "toast", [tr(str(eggs.defs["campfire"]["toast"])), "story"], 0)
 
 
 func test_wild_egg_found_counts_for_achievement() -> void:

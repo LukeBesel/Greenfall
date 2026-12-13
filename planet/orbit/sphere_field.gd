@@ -688,6 +688,8 @@ func clear_piles_near(p: Vector3, r: float) -> PackedInt32Array:
 
 ## Whether a disc (centre p, radius r m) reaches into a pile_clear disc.
 func _clear_hit(p: Vector3, r: float) -> bool:
+	if terrain.on_service_road(p, r):
+		return true
 	for pc: Array in pile_clear:
 		if grid.great_circle_m(p, pc[0]) < float(pc[1]) + r:
 			return true
@@ -696,17 +698,12 @@ func _clear_hit(p: Vector3, r: float) -> bool:
 
 ## The piles of a cell that keep clear of every pile_clear disc.
 func _clear_of(cell: int, piles: Array) -> Array:
-	if pile_clear.is_empty() or piles.is_empty():
+	if piles.is_empty() or (pile_clear.is_empty() and terrain.service_clear_m <= 0.0):
 		return piles
 	var kept: Array = []
 	for pile: Vector4 in piles:
 		var pd: Vector3 = pile_transform(cell, pile).origin.normalized()
-		var ok: bool = true
-		for pc: Array in pile_clear:
-			if grid.great_circle_m(pd, pc[0]) < float(pc[1]) + pile.z * 1.1:
-				ok = false
-				break
-		if ok:
+		if not _clear_hit(pd, pile.z * 1.1):
 			kept.append(pile)
 	return kept
 
@@ -1010,7 +1007,7 @@ func find_scoop_target(origin: Vector3, forward: Vector3, reach: float, width: f
 
 
 ## [orbB] The scoop zone, skipping pieces above a size class (Pace's lift strength).
-func find_scoop_target_sized(origin: Vector3, forward: Vector3, reach: float, width: float, max_size: int) -> int:
+func find_scoop_target_sized(origin: Vector3, forward: Vector3, reach: float, width: float, max_size: int, material: int = -1) -> int:
 	var u: Vector3 = origin.normalized()
 	var fwd: Vector3 = (forward - u * forward.dot(u)).normalized()
 	var right: Vector3 = fwd.cross(u)
@@ -1028,7 +1025,7 @@ func find_scoop_target_sized(origin: Vector3, forward: Vector3, reach: float, wi
 		if locked.has(hid):
 			continue
 		for pid: int in pieces_in(hid):
-			if piece_alive[pid] == 0:
+			if piece_alive[pid] == 0 or (material >= 0 and piece_type[pid] != material):
 				continue
 			var d: Vector3 = piece_pos[pid] - origin
 			var z: float = d.dot(fwd)

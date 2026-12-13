@@ -197,7 +197,7 @@ func _ready() -> void:
 		_sky_spin = _sky.spin
 		_sky_frozen = _sky.frozen
 		_sky.frozen = true
-		_sky.spin = SkyDirector.spin_for_local_time(FILM_HOUR, _c)
+		_sky.spin = _sky.phase_for(FILM_HOUR, _c)
 	_ark = park_ark(world, _c)
 	_park = _ark.global_position
 	_ark.global_position = _c + _fb * FAR

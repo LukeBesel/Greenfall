@@ -1594,16 +1594,19 @@ func _shop(want: Dictionary) -> void:
 			if gd:
 				gd.refresh()
 			_event("glim_" + gid, {"tier": Glim.tier(gid)})
-	# 2d) [orbC] The Bot Fabricator (3rd planet on): built as soon as it is paid for; until then
-	# ordinary robot builds wait (it builds them cheaper), and the upgrade loop saves for it.
+	# Keep the current yard's bill covered before buying Verdance's optional builder.
+	# Later worlds can wait for their cheaper automatic hires.
 	var fab_wait: bool = false
 	if HubBuilds.listed(world, "bot_fabricator") and not BotFabricator.built(world):
-		if str(HubBuilds.entry(world, "bot_fabricator")["reason"]) == "" and HubBuilds.build(world, "bot_fabricator"):
+		var pid := BotFabricator.planet_of(world)
+		var bill := BotFabricator.cost(pid)
+		var spare := pid != "verdance" or _card_spare(float(bill.cubes), float(bill.parts))
+		if spare and str(HubBuilds.entry(world, "bot_fabricator")["reason"]) == "" and HubBuilds.build(world, "bot_fabricator"):
 			_event("build", {"id": "bot_fabricator"})
 			_mark("fabricator_s")
 			_progress()
 		else:
-			fab_wait = true
+			fab_wait = pid != "verdance"
 	_fabricator_mix(world)
 	# 3) Robots ([ui2] Parts + cubes; keep the next base level's Parts unless the robot can't wait).
 	var robot: String = str(want.get("robot", "")) if fleet != null and BenchTiers.tab_open("bots") else ""  # [orbB] no Fleet on the globe yet (orbC)  # [v1guide] the Bots tab is open
@@ -1682,10 +1685,10 @@ func _shop(want: Dictionary) -> void:
 	if not BenchTiers.next_def().is_empty() and BenchTiers.block_reason(world) == "":
 		reserve = maxf(reserve, float(BenchTiers.next_cost().get("cubes", 0.0)))  # [v1guide] a person saves for the next bench tier
 	if HubBuilds.listed(world, "bot_fabricator") and not BotFabricator.built(world):
-		reserve = maxf(reserve, float(BotFabricator.cost().get("cubes", 0)))  # [orbC] a person saves for the Fabricator
+		reserve = maxf(reserve, float(BotFabricator.cost(BotFabricator.planet_of(world)).get("cubes", 0)))  # [orbC] a person saves for the Fabricator
 	var fab_now: BotFabricator = BotFabricator.of(world)
 	if fab_now != null and fab_now.fleet_size() < fab_now.cap_now():
-		reserve = maxf(reserve, float(BotFabricator.robot_cost("scoopie")["cubes"]))  # [orbC] keep the line running
+		reserve = maxf(reserve, float(BotFabricator.robot_cost("scoopie", fab_now.planet_id)["cubes"]))  # [orbC] keep the line running
 	guard = 0
 	while guard < 20:
 		guard += 1
@@ -1714,9 +1717,14 @@ func _shop(want: Dictionary) -> void:
 
 ## [orbC] The Fabricator's mix: cleaners and haulers, plus planters and waterers once researched
 ## (Thriving hexes are half of a planet's restoration).
-func _fabricator_mix(world: Node) -> void:
+static func _fabricator_mix(world: Node) -> void:
 	var fab: BotFabricator = BotFabricator.of(world)
 	if fab == null:
+		return
+	if fab.planet_id == "verdance":
+		# Start the paid line with the player's saved recipe and reserve.
+		if fab.paused():
+			fab.set_paused(false)
 		return
 	var want: Dictionary = {"scoopie": 3, "haulbug": 1}
 	var ok: Array[String] = BotFabricator.types()

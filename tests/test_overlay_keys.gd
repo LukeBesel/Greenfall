@@ -137,3 +137,100 @@ func test_the_keys_still_work_in_play() -> void:
 	await _tap("open_command")
 	assert_eq(so.cam.view, "follow", "and back")
 	await _close_all()
+
+
+func test_command_owns_job_shortcuts_and_drops_a_held_brush_on_map_open() -> void:
+	await _close_all()
+	var so := _so()
+	var cmd := _world.get_node("SphereCommand") as SphereCommand
+	await _tap("open_command")
+	GameState.flags.erase("bench_hint_seen")
+	await _tap("open_upgrades")  # physical Tab, as bound by default
+	assert_false(GameState.flags.get("bench_hint_seen", false), "Tab belongs to the job selector")
+	var y := InputEventJoypadButton.new()
+	y.button_index = JOY_BUTTON_Y
+	for down: bool in [true, false]:
+		y.pressed = down
+		get_viewport().push_input(y, true)
+	assert_false(GameState.flags.get("bench_hint_seen", false), "Y does not also ask for a workbench")
+	assert_true(cmd.using_pad)
+	var a := InputEventJoypadButton.new()
+	a.button_index = JOY_BUTTON_A
+	a.pressed = true
+	get_viewport().push_input(a, true)
+	assert_eq(cmd._pad_paint, 1)
+	await _tap("open_globe")
+	assert_true(so.layers.survey.is_open)
+	assert_eq(cmd._pad_paint, 0, "opening the map ends the held brush")
+	assert_false(cmd.overlay.visible)
+	var zone_before := cmd.crew.zone_cells().duplicate()
+	var erase := InputEventJoypadButton.new()
+	erase.button_index = JOY_BUTTON_X
+	erase.pressed = true
+	cmd._unhandled_input(erase)
+	assert_eq(cmd.crew.zone_cells(), zone_before, "no erasing through the map")
+	so.layers.survey.close_view()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	assert_true(cmd.is_active() and cmd.overlay.visible)
+	assert_false(cmd.lumi_input.enabled)
+	assert_eq(cmd._pad_paint, 0, "a release swallowed by the map cannot leave a live brush")
+	await _tap("open_command")
+	assert_true(cmd.lumi_input.enabled)
+	await _close_all()
+
+
+func test_junos_live_receiver_blocks_gameplay_keys_and_releases_the_player() -> void:
+	await _close_all()
+	var flags := GameState.flags.duplicate(true)
+	GameState.flags["songs"] = {"first_cd": true, "found": ["sunbaked"]}
+	var picker: TunesPicker = _world.get_node("TunesPicker")
+	var player: PlayerInput = (_world.get("patch") as Patch).input
+	var so := _so()
+	await _tap("open_radio")
+	assert_true(picker.is_open)
+	assert_true(so.any_screen_open())
+	assert_false(get_tree().paused)
+	assert_false(player.enabled)
+	assert_false(so.cam.input_enabled)
+	var clock := float(_world._t)
+	await _tap("open_codex")
+	await _tap("open_command")
+	await _tap("open_upgrades")
+	assert_true(picker.is_open)
+	assert_gt(float(_world._t), clock, "The actual world advances behind the settings")
+	assert_false(_world.codex.is_open)
+	assert_false(_world.upgrades.is_open)
+	assert_eq(so.cam.view, "follow")
+	await _tap("open_radio")
+	assert_false(picker.is_open)
+	assert_true(player.enabled)
+	assert_true(so.cam.input_enabled)
+	GameState.flags = flags
+
+
+func test_receiver_shows_one_juno_and_restores_only_its_own_follower() -> void:
+	await _close_all()
+	var flags := GameState.flags.duplicate(true)
+	var guide := GlimDirector.of(_world)
+	Glim.set_found(true)
+	guide._spawn(false)
+	var picker: TunesPicker = _world.get_node("TunesPicker")
+	assert_true(guide.bot.is_visible_in_tree())
+	await _tap("open_radio")
+	assert_true(picker.is_open)
+	assert_true(picker._hero.is_visible_in_tree())
+	assert_true(picker._hero._juno, "the foreground portrait belongs to Juno")
+	if DisplayServer.get_name() != "headless":
+		assert_true(picker._hero.bot.is_visible_in_tree())
+	assert_false(guide.bot.is_visible_in_tree(), "only the close-up is visible")
+	guide.refresh()
+	assert_false(guide.bot.visible, "refreshing an outfit does not bring back the second model")
+	await _tap("open_radio")
+	assert_true(guide.bot.is_visible_in_tree(), "the shoulder companion returns")
+	guide.bot.hide()
+	picker.open()
+	picker.close()
+	assert_false(guide.bot.visible, "a companion hidden before opening stays hidden")
+	guide.bot.show()
+	GameState.flags = flags

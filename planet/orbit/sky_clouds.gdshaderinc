@@ -20,14 +20,19 @@ float cloud_shell_t(vec3 d, float r) {
 	return -b + sqrt(disc);
 }
 
+#include "res://planet/orbit/harbour_clouds.gdshaderinc"
+
 // The deck's two coarse octaves (the first two of fbm), used to look along the deck toward the light.
 float cloud_coarse(vec3 q) {
 	return 0.5 * vnoise(q) + 0.25 * vnoise(q * 2.03 + vec3(1.7, 9.2, 3.1));
 }
 
-vec3 cloud_deck(vec3 col, vec3 d, float e, float c1, float cm, float vism, float vis1, float low1, float lift) {
+vec3 cloud_deck(vec3 col, vec3 d, float e, float c1, float cm, float vism, float vis1, float lift) {
 	if (space > 0.5 || e < -0.02) {
 		return col;
+	}
+	if (harbour_sky > 0.5) {
+		return harbour_clouds(col, d, e, c1, cm, vism, lift);
 	}
 	float s1e = dot(sun1_dir, up_dir);
 	// How dingy the air makes the clouds: the start town's dust, and the planet still mostly dirty.
@@ -76,7 +81,7 @@ vec3 cloud_deck(vec3 col, vec3 d, float e, float c1, float cm, float vism, float
 		return col;
 	}
 	vec3 hit = eye_pos + d * t;
-	vec3 q0 = (hit + wind) / 520.0;
+	vec3 q0 = (hit + wind) * (cloud_scale / 520.0);
 	vec3 q1 = q0 * 2.03 + vec3(1.7, 9.2, 3.1);
 	vec3 q2 = q1 * 2.03 + vec3(1.7, 9.2, 3.1);
 	vec3 q3 = q2 * 2.03 + vec3(1.7, 9.2, 3.1);
@@ -84,7 +89,7 @@ vec3 cloud_deck(vec3 col, vec3 d, float e, float c1, float cm, float vism, float
 	float n = coarse + 0.125 * vnoise(q2) + 0.0625 * vnoise(q3);
 	// Broken edges and small cloudlets: crisp over a clean planet, smudged in dusty air.
 	float crisp = mix(1.3, 0.55, dingy);
-	vec3 qd = (hit + wind * 1.3) / 130.0;
+	vec3 qd = (hit + wind * 1.3) * (cloud_scale / 130.0);
 	float puff = vnoise(qd);
 	n += ((puff - 0.5) * 0.16 + (vnoise((hit + wind * 1.6) / 47.0) - 0.5) * 0.07) * crisp;
 	float cover = mix(0.72, 0.38, clouds);

@@ -19,7 +19,7 @@ extends Node
 ## screen is up.
 
 signal song_started(id: String)
-## A scratched CD: plays once, then breaks (Tunes.break_scratched on finish).
+## A scratched CD spends its one listen on start. The finish signal plays the break effect.
 signal scratch_started(id: String)
 signal scratch_finished(id: String)
 
@@ -31,6 +31,9 @@ const THEMED: Array[String] = ["explore", "base", "night"]
 var context: String = "none"
 var radio: String = ""  # "" (background), "shuffle", "off" (stopped) or a song id
 var paused: bool = false
+# Independent of the intro pauser and Audio's world/menu holds.
+var listening_paused := false
+var _resume_after_menu := false
 ## Pre-Glim: the CD player's songs come from the CD player, softer far from it.
 var radio_source: Node3D
 var listener: Node3D
@@ -46,6 +49,12 @@ var menu_pool: Array[String] = []
 var menu_first: String = ""  # plays first (the main theme on the very first launch)
 var menu_main_weight: float = 1.0
 var _scratch_t: float = 0.0
+var _scratch_waiting := ""
+var _scratch_in_rubble := false
+var _scratch_owner: Dictionary = {}
+var _case_in_transit := false
+var _first_waiting := ""
+var _intro_waiting := ""
 ## [v6sound] A story moment's song ("launch", "ending", "base_restored") playing once over the shuffle.
 var moment: String = ""
 var _moment_id: String = ""
@@ -112,23 +121,69 @@ static func crackle_stream() -> AudioStreamWAV:
 
 
 ## A scratched CD's one play: the other music fades out, a crackle, the song once, then it breaks.
-func play_once(id: String) -> bool:
-	if scratch != "" or not Tunes.has_file(id) or Tunes.stream(id) == null:
+func play_once(id: String, in_rubble: bool = false) -> bool:
+	if context != "play" or scratch_busy() or Tunes.scratch_muted():
+		return false
+	if not Tunes.can_play_scratched(id, in_rubble) or Tunes.stream(id) == null:
+		return false
+	_listen(false)
+	_scratch_in_rubble = in_rubble
+	_scratch_owner = Tunes.st()
+	_scratch_waiting = id
+	return _start_blocked() or _start_scratch()
+
+
+func scratch_busy() -> bool:
+	return scratch != "" or _scratch_waiting != ""
+
+
+## Only a successful rocket handoff can move a request to a different
+## library. The locker carries the physical case, never a find left in
+## rubble. Nothing is spent or written to the save until the stream starts.
+func carry_case_request(source: Variant) -> void:
+	if _scratch_waiting.is_empty():
+		return
+	if _scratch_in_rubble or not is_same(source, _scratch_owner) or not Tunes.can_play_scratched(_scratch_waiting):
+		_finish_scratch()
+		return
+	_scratch_owner = Tunes.st()
+	_case_in_transit = true  # includes the frame before the deferred loader
+
+
+func _start_scratch() -> bool:
+	var id := _scratch_waiting
+	_scratch_waiting = ""
+	# A line, pause or loading screen can outlive the world that requested the listen.
+	var same_world := is_same(_scratch_owner, Tunes.st())
+	_scratch_owner = {}
+	if not same_world or Tunes.scratch_muted() or not Tunes.can_play_scratched(id, _scratch_in_rubble):
 		return false
 	scratch = id
+	if not _start(id, 1.6):
+		scratch = ""
+		return false
+	if scratch != id:
+		return true  # a song_started listener already stopped it
+	moment = ""
+	_moment_id = ""
+	_first_waiting = ""
 	_scratch_t = 0.0
 	_crackle.play()
-	_start(id, 1.6)
-	print("[tunes] scratched CD: %s (last play)" % id)
-	scratch_started.emit(id)
+	print("[tunes] scratched CD: %s (last play)" % scratch)
+	scratch_started.emit(scratch)
 	return true
 
 
 func _finish_scratch() -> void:
+	_case_in_transit = false
+	_scratch_waiting = ""
+	_scratch_owner = {}
+	if scratch == "":
+		return  # cancelling a request never spends the CD or plays a break effect
 	var id: String = scratch
 	scratch = ""
+	_crackle.stop()
 	_fade_all(1.2)
-	Tunes.break_scratched(id)
 	print("[tunes] scratched CD broke: %s" % id)
 	scratch_finished.emit(id)
 	if context == "play" and radio == "":
@@ -152,30 +207,47 @@ static func _empty() -> Dictionary:
 func set_context(c: String) -> void:
 	if c == context:
 		return
+	_listen(false)
 	context = c
+	if c != "intro":
+		_intro_waiting = ""
+	if c != "play":
+		_first_waiting = ""
+		if c != "none" or not _case_in_transit:
+			_finish_scratch()
 	print("[tunes] context %s" % c)
 	if c == "play":
+		_case_in_transit = false
 		_start_gap(true)  # [v10snd] after the landing no song at all until the first CD (Tunes.pick_next)
 	elif c != "intro":
 		_fade_all(1.5)
 
 
 ## The CD player / Glim: "" (background), "shuffle" or an owned song id.
-func set_radio(mode: String) -> void:
-	if mode == radio:
+func set_radio(mode: String, restoring: bool = false) -> void:
+	if restoring and not _scratch_waiting.is_empty():
+		# Unbinding and restoring a yard's deck are not player selections.
+		radio = mode
+		return
+	_listen(false)
+	if mode == radio and not scratch_busy():
 		return
 	radio = mode
 	print("[tunes] CD player: %s" % (mode if mode != "" else "off"))
-	if scratch != "":
-		return  # the scratched CD finishes its one play first
+	_finish_scratch()
 	# An explicit radio choice takes over from the first-CD or story cue immediately.
 	moment = ""
 	_moment_id = ""
+	_first_waiting = ""
 	if mode == "":
 		_fade_all(2.0)
 		_start_gap(true)
 	elif mode == Tunes.OFF:  # [v10snd] Stop
 		_fade_all(1.5)
+	elif mode == current():
+		return  # keep the same playhead even if the user selected it in a paused menu
+	elif context != "play" or _start_blocked():
+		_fade_all(0.3)  # _drive_radio will start the selected mode once clear
 	else:
 		var id: String = Tunes.pick_any(recent, rng) if mode == Tunes.SHUFFLE else mode
 		_select_radio_song(id)
@@ -195,17 +267,26 @@ func _select_radio_song(id: String) -> void:
 
 ## The intro's first frame: The Fall of LM-1 from the top.
 func intro_start() -> void:
+	_finish_scratch()
+	_listen(false)
 	context = "intro"
 	paused = false
 	var pool: Array[String] = Tunes.moment_songs("intro", _planet())
 	if not pool.is_empty():
-		_start(pool[0], 0.25)
+		if _start_blocked():
+			_intro_waiting = pool[0]
+		else:
+			_start(pool[0], 0.25)
 
 
 ## [v6sound] Plays a song marked for a story moment ("launch", "ending", "base_restored") once,
 ## whatever the shuffle is doing. False when no song with a file is marked for it here.
 func play_moment(m: String) -> bool:
-	if scratch != "":
+	if m == "launch" and scratch != "":
+		_finish_scratch()
+	if scratch != "" or (not _scratch_waiting.is_empty() and m not in ["launch", "ending"]):
+		return false
+	if not Tunes.first_cd_found() or _start_blocked(true):
 		return false
 	var pool: Array[String] = Tunes.moment_songs(m, _planet())
 	while not pool.is_empty():
@@ -221,7 +302,12 @@ func play_moment(m: String) -> bool:
 ## [v10snd] The first CD: its song plays now, once, whatever the shuffle was doing; then the
 ## usual quiet and the random songs. False when the file will not load.
 func play_now(id: String) -> bool:
-	if scratch != "" or not _start(id, 1.5):
+	if scratch_busy() or not Tunes.has_file(id):
+		return false
+	if _start_blocked():
+		_first_waiting = id
+		return true
+	if not _start(id, 1.5):
 		return false
 	moment = "first_cd"
 	_moment_id = id
@@ -230,15 +316,51 @@ func play_now(id: String) -> bool:
 
 ## The pod lands: the score fades out.
 func intro_land(fade: float = 4.0) -> void:
+	_intro_waiting = ""
 	_fade_all(fade)
+
+
+## Returning to the title, changing songs, and landing cannot inherit a
+## paused speaker. Pausing a single-use disc holds its stream, never replays it.
+func _listen(hold: bool) -> void:
+	if listening_paused == hold:
+		return
+	listening_paused = hold
+	_resume_after_menu = not hold and (get_tree().paused or Audio.is_world_paused())
+	if not _resume_after_menu:
+		_sync_players()
+
+
+func toggle_listening() -> bool:
+	if context != "play" or current().is_empty() or paused or _scratch_waiting != "":
+		return false
+	_listen(not listening_paused)
+	return true
+
+
+func _sync_players() -> void:
+	for p: AudioStreamPlayer in _p:
+		if p.stream:
+			p.stream_paused = paused or listening_paused
+	_crackle.stream_paused = paused or listening_paused
+
+
+## Suppress the transport for a distant local deck, an intro or a silent gap.
+func on_air() -> bool:
+	if context != "play" or current().is_empty() or Tunes.scratch_muted():
+		return false
+	return radio == "" or moment != "" or scratch != "" or _radio_falloff() > 0.001
+
+
+func track_length() -> float:
+	return float(_slot[_main]["len"]) if current() != "" else 0.0
 
 
 func set_paused(on: bool) -> void:
 	if on == paused:
 		return
 	paused = on
-	for p: AudioStreamPlayer in _p:
-		p.stream_paused = on
+	_sync_players()
 
 
 ## The song audible now ("" in a gap or when nothing plays).
@@ -264,16 +386,25 @@ func _process(_delta: float) -> void:
 func tick(dt: float) -> void:
 	var loading: bool = _loading()
 	if loading and not _was_loading:
-		_fade_all(0.6)
+		_listen(false)
 		if scratch != "":
 			_finish_scratch()
+		_crackle.stop()
+		for i: int in _slot.size():
+			_clear_slot(i)
+		moment = ""
+		_moment_id = ""
 	if _was_loading and not loading and context == "play":
 		_start_gap(true)
 	_was_loading = loading
-	if not loading:
+	if not Audio.is_world_paused() and not get_tree().paused:
+		if _resume_after_menu or (listening_paused and _p[_main].playing and not _p[_main].stream_paused):
+			_resume_after_menu = false
+			_sync_players()
+	if not loading and not paused and not listening_paused and not Audio.is_world_paused():
 		_drive(dt)
-	_advance(dt)
-	var want: bool = _wants_hush()
+		_advance(dt)
+	var want: bool = loading or _wants_hush()
 	if want != hush:
 		hush = want
 		if Audio.has_method("tunes_hush"):
@@ -287,7 +418,38 @@ func _loading() -> bool:
 	return ld != null and ld.has_method("busy") and bool(ld.call("busy"))
 
 
+func _film_active() -> bool:
+	return context == "play" and (Subtitles.film_holds_toasts or Audio.get_music_mood() == "homecoming")
+
+
+func _start_blocked(film_cue: bool = false) -> bool:
+	# The player can open and confirm a menu before Audio's next process tick.
+	var menu := get_tree().paused and not Audio.film_plays
+	if _case_in_transit or (not film_cue and _film_active()):
+		return true
+	return paused or listening_paused or menu or Audio.is_world_paused() or _loading() or Audio.voice_busy() or Audio.is_music_hushed()
+
+
 func _drive(dt: float) -> void:
+	# WREN can already be speaking as the film starts. Allow the radio
+	# to fade for the Homecoming score even while new songs must wait.
+	if context == "play" and Audio.get_music_mood() == "homecoming" and scratch == "" and moment == "" and current() != "":
+		_fade_all(2.0)
+	if _start_blocked(true):
+		return
+	var film := _film_active() or moment in ["launch", "ending"]
+	if _intro_waiting != "" and context == "intro":
+		_start(_intro_waiting, 0.25)
+		_intro_waiting = ""
+		return
+	if _first_waiting != "" and context == "play" and not film:
+		var id := _first_waiting
+		_first_waiting = ""
+		play_now(id)
+		return
+	if _scratch_waiting != "" and context == "play" and not film:
+		_start_scratch()
+		return
 	var s: Dictionary = _slot[_main]
 	var playing: bool = str(s["id"]) != "" and float(s["target"]) > 0.0
 	var xf: float = float(Tunes.cfg().get("crossfade_s", 4.0))
@@ -320,6 +482,8 @@ func _drive(dt: float) -> void:
 					_fade_all(2.0)
 				gap_left = maxf(gap_left, 4.0)
 				return
+			if film:
+				return
 			if radio != "":
 				_drive_radio(s, playing, xf)
 				return
@@ -330,9 +494,6 @@ func _drive(dt: float) -> void:
 				return
 			gap_left -= dt
 			if gap_left > 0.0:
-				return
-			if Audio.get_duck() > 0.01:  # [main] owner: a song never starts over a WREN or story line
-				gap_left = 4.0
 				return
 			var id: String = Tunes.pick_next(_planet(), Audio.get_music_mood(), Audio.get_restoration(), recent, rng)
 			if id == "" or not _start(id, 2.0):
@@ -378,7 +539,7 @@ func _planet() -> String:
 
 func _advance(dt: float) -> void:
 	var mul: float = 1.0 if Audio.music_enabled else 0.0
-	if radio != "" and context == "play" and scratch == "":
+	if radio != "" and context == "play" and scratch == "" and moment == "":
 		mul *= _radio_falloff()
 	for i: int in _p.size():
 		var s: Dictionary = _slot[i]
@@ -401,13 +562,15 @@ func _clear_slot(i: int) -> void:
 	_slot[i] = _empty()
 
 
-## Pre-Glim the CD player is a box in the yard: full volume near it, a soft 30% across the map.
+## Apart from Sunbaked, the deck is local until Glim downloads the collection.
 func _radio_falloff() -> float:
-	if Tunes.glim_music() or radio_source == null or not is_instance_valid(radio_source) \
-			or listener == null or not is_instance_valid(listener) or not radio_source.is_inside_tree() or not listener.is_inside_tree():
+	if radio == Tunes.first_cd_id() or Tunes.glim_music():
 		return 1.0
+	if not is_instance_valid(radio_source) or not radio_source.is_visible_in_tree() \
+			or not is_instance_valid(listener) or not listener.is_inside_tree():
+		return 0.0
 	var d: float = radio_source.global_position.distance_to(listener.global_position)
-	return lerpf(1.0, 0.3, smoothstep(18.0, 70.0, d))
+	return 1.0 - smoothstep(4.0, 20.0, d)
 
 
 func _wants_hush() -> bool:
@@ -485,6 +648,11 @@ func _start(id: String, fade: float) -> bool:
 	_p[k].stream_paused = paused
 	_p[k].volume_db = -80.0
 	_p[k].play()
+	# The player has accepted the stream. Spend the physical disc before either
+	# start signal, since listeners may save or leave the world synchronously.
+	if scratch == id and (not _p[k].playing or not Tunes.spend_scratched(id, _scratch_in_rubble)):
+		_clear_slot(k)
+		return false
 	if recent.is_empty() or recent[recent.size() - 1] != id:
 		recent.append(id)
 		if scratch != id:

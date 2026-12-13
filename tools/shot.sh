@@ -15,7 +15,12 @@ cores=$(nproc 2>/dev/null || echo 2)
 export LP_NUM_THREADS="${LP_NUM_THREADS:-$(( cores > 2 ? cores - 1 : 1 ))}"
 RES="${RES:-960x540}"
 DELAY="${DELAY:-40}"
+mkdir -p screenshots
+log="screenshots/${NAME}.log"
+rc=0
 stdbuf -oL flock -o /tmp/gf-render.lock timeout "${TIMEOUT:-900}" xvfb-run -a -s "-screen 0 1280x720x24" stdbuf -oL \
   godot --path . --rendering-driver opengl3 --resolution "$RES" -- --fresh --quality="${QUALITY:-0}" --perf \
-  --shot="screenshots/${NAME}.png" --shot-delay="$DELAY" --quit-after="$((DELAY + 5))" "$@" > "screenshots/${NAME}.log" 2>&1 || true
-grep -aE "screenshot|perf\]|SCRIPT ERROR|ERROR: (?!Condition \"status)" "screenshots/${NAME}.log" | tail -4 || true
+  --shot="screenshots/${NAME}.png" --shot-delay="$DELAY" --quit-after="$((DELAY + 5))" "$@" > "$log" 2>&1 || rc=$?
+grep -aE 'screenshot|perf\]|ERROR:' "$log" | grep -av 'ERROR: Condition "status' | tail -4 || true
+awk -f tools/check_render_log.awk "$log"
+exit "$rc"

@@ -263,6 +263,12 @@ static func raft_centres(f: HexField, id: int) -> Array[Vector3]:
 
 ## Entry point (brief): builds the planet's look on a district that was made with the hooks above.
 static func apply(p_world: Node, p_field: HexField, p_kind: Dictionary) -> TidewellEnv:
+	# On the globe the ocean and its islands are part of the spherical map.
+	# Keep water travel, without the planar mirror and TideHover writing to
+	# Lumi's local pose while the pilot climbs into or out of the rocket.
+	if p_field is SphereField:
+		p_world.set_meta("hover_water", true)
+		return null
 	var old: Node = p_world.get_node_or_null("TidewellEnv")
 	if old:
 		old.free()

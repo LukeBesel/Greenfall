@@ -83,7 +83,10 @@ func _garage_block(c: BaseCharacter, bt: Batch, r: Rect2) -> void:
 	for s: float in [-1.0, 1.0]:
 		b.box("paint:brick", Vector3(0.4, h, gd), t * _x(Vector3(s * (gw * 0.5 - 0.2), h * 0.5, z0 + gd * 0.5)), 0.04, 2)
 		for k: int in 3:
-			b.box("glass", Vector3(0.06, 1.4, 1.8), t * _x(Vector3(s * (gw * 0.5 + 0.01), 3.2, z0 + 2.2 + k * 3.4)), 0.01)
+			b.box(PANE, Vector3(0.06, 1.4, 1.8), t * _x(Vector3(s * (gw * 0.5 + 0.01), 3.2, z0 + 2.2 + k * 3.4)), 0.01)
+			var frame := t * _x(Vector3(s * (gw * 0.5 + 0.05), 3.2, z0 + 2.2 + k * 3.4))
+			b.box("paint:iron", Vector3(0.06, 1.42, 0.07), frame, 0.01)
+			b.box("paint:iron", Vector3(0.06, 0.07, 1.82), frame * _x(Vector3(0, 0.28, 0)), 0.01)
 			b.box("stone", Vector3(0.12, 0.14, 2.0), t * _x(Vector3(s * (gw * 0.5 + 0.03), 2.45, z0 + 2.2 + k * 3.4)), 0.01)
 	# front: piers between four bays, a fascia band
 	var bays: int = 4
@@ -113,7 +116,9 @@ func _garage_block(c: BaseCharacter, bt: Batch, r: Rect2) -> void:
 		var xa: float = -gw * 0.5 + k * tw
 		var xb: float = xa + tw
 		b.box("steel", Vector3(ln, 0.12, gd + 0.5), t * _x(Vector3((xa + xb) * 0.5, h + th * 0.5, z0 + gd * 0.5), Vector3(0, 0, rad_to_deg(slope))), 0.02, 3)
-		b.box("glass", Vector3(0.06, th - 0.2, gd - 0.4), t * _x(Vector3(xb - 0.03, h + th * 0.5 - 0.05, z0 + gd * 0.5)), 0.01)
+		b.box(PANE, Vector3(0.06, th - 0.2, gd - 0.4), t * _x(Vector3(xb - 0.03, h + th * 0.5 - 0.05, z0 + gd * 0.5)), 0.01)
+		for j: int in range(1, 7):
+			b.box("paint:iron", Vector3(0.1, th, 0.1), t * _x(Vector3(xb, h + th * 0.5, z0 + gd * j / 7.0)), 0.01)
 		b.box("paint:iron", Vector3(0.16, th, 0.16), t * _x(Vector3(xb - 0.06, h + th * 0.5, z1 + 0.15)), 0.01)
 		b.box("paint:iron", Vector3(0.16, 0.16, gd + 0.5), t * _x(Vector3(xb - 0.06, h + th, z0 + gd * 0.5)), 0.01)
 		for zz: float in [z1 - 0.1, z0 + 0.1]:
@@ -169,6 +174,54 @@ func _park_block(c: BaseCharacter, bt: Batch, r: Rect2) -> void:
 			planter(c, bt, q, yaw, 1.6)
 
 
+## The old fleet's two-digit route display and a line of stops. Flat
+## segments share the lamp surface and light up when the yard wakes.
+const DIGITS := ["abcdef", "bc", "abdeg", "abcdg", "bcfg", "acdfg", "acdefg", "abc", "abcdefg", "abcdfg"]
+const PANE := "paint:#193748"
+
+
+func _route_display(b: KitMesh.Builder, t: Transform3D, route: int) -> void:
+	b.box("rubber", Vector3(1.58, 0.32, 0.1), t, 0.04)
+	var points := [Vector2(0, 2), Vector2(1, 1), Vector2(1, -1), Vector2(0, -2),
+		Vector2(-1, -1), Vector2(-1, 1), Vector2.ZERO]
+	for i: int in 2:
+		var digit: String = DIGITS[int(route / 10.0) if i == 0 else route % 10]
+		for k: int in points.size():
+			if not digit.contains("abcdefg"[k]):
+				continue
+			var p: Vector2 = points[k]
+			var size := Vector2(0.094, 0.029) if p.x == 0 else Vector2(0.029, 0.083)
+			b.add("trim:#ff931f", KitMesh.quad(size), t * _x(Vector3(-0.61 + i * 0.2 + p.x * 0.06, p.y * 0.054, 0.056)))
+	for i: int in 5:
+		var x := -0.18 + i * 0.205
+		b.add("trim:warm", KitMesh.quad(Vector2(0.072, 0.092)), t * _x(Vector3(x, 0, 0.056)))
+		if i < 4:
+			b.add("trim:#ff931f", KitMesh.quad(Vector2(0.115, 0.025)), t * _x(Vector3(x + 0.1025, 0, 0.056)))
+
+
+## Front details sit inside the bumper. The gasket wraps around the cab
+## and closes the gap between the side windows and the split windscreen.
+func _cab(b: KitMesh.Builder, nose: Transform3D, seed_: int) -> void:
+	_route_display(b, nose * _x(Vector3(0, 2.68, 0.036)), 2 + seed_)
+	b.box("rubber", Vector3(2.38, 1.14, 0.09), nose * _x(Vector3(0, 1.95, 0.008)), 0.04)
+	for s: float in [-1.0, 1.0]:
+		var x := s * 0.565
+		b.add(PANE, KitMesh.quad(Vector2(1.065, 1.0)), nose * _x(Vector3(x, 1.95, 0.06)))
+		b.add("paint:#396074", KitMesh.quad(Vector2(1.065, 0.17)), nose * _x(Vector3(x, 2.35, 0.068)))
+		b.add("paint:#648596", KitMesh.quad(Vector2(0.035, 0.46)), nose * _x(Vector3(x + 0.25, 2.15, 0.075), Vector3(0, 0, -26)))
+		# A pair of articulated wipers, stopped partway on the tilted buses.
+		var angle := 26.0 if seed_ % 3 == 1 else 9.0
+		b.rod("rubber", nose * Vector3(x - 0.27, 1.42, 0.087), nose * Vector3(x, 1.6, 0.087), 0.018, 4)
+		b.add("rubber", KitMesh.quad(Vector2(0.82, 0.037)), nose * _x(Vector3(x, 1.6, 0.108), Vector3(0, 0, angle)))
+		b.box("rubber", Vector3(0.55, 0.27, 0.085), nose * _x(Vector3(s * 0.87, 0.94, 0.012)), 0.04)
+		b.box("trim:white", Vector3(0.31, 0.15, 0.045), nose * _x(Vector3(s * 0.81, 0.94, 0.064)), 0.02)
+		b.add("trim:#ff780e", KitMesh.quad(Vector2(0.09, 0.15)), nose * _x(Vector3(s * 1.055, 0.94, 0.07)))
+		b.add("trim:#ff931f", KitMesh.quad(Vector2(0.16, 0.055)), nose * _x(Vector3(s * 0.97, 2.67, 0.02)))
+	for k: int in 4:
+		b.add("rubber", KitMesh.quad(Vector2(0.8 - k * 0.055, 0.045)), nose * _x(Vector3(0, 1.05 - k * 0.082, 0.012)))
+	b.add("paint:awn_ochre", KitMesh.quad(Vector2(0.46, 0.12)), nose * _x(Vector3(0, 0.43, 0.126)))
+
+
 ## A single-deck bus, front +Z: red skirt, cream body, a band of windows, a lit destination blind.
 func bus(c: BaseCharacter, bt: Batch, p: Vector2, yaw: float, seed_: int) -> void:
 	var t := Transform3D(_yaw(yaw), Vector3(p.x, 0, p.y))
@@ -179,13 +232,19 @@ func bus(c: BaseCharacter, bt: Batch, p: Vector2, yaw: float, seed_: int) -> voi
 	var W: float = 2.5
 	b.box("paint:awn_red", Vector3(W, 0.95, L), t * _x(Vector3(0, 0.85, 0)), 0.08, 2)
 	b.box("paint:awn_cream", Vector3(W, 0.3, L), t * _x(Vector3(0, 1.47, 0)), 0.03)
-	b.box("glass", Vector3(W - 0.08, 0.9, L - 0.5), t * _x(Vector3(0, 2.07, -0.1)), 0.02)
-	for k: int in 7:
-		b.box("paint:awn_cream", Vector3(W + 0.02, 0.9, 0.14), t * _x(Vector3(0, 2.07, -L * 0.5 + 0.5 + k * (L - 1.0) / 6.0)), 0.01)
+	b.box("rubber", Vector3(W - 0.04, 0.96, L - 0.04), t * _x(Vector3(0, 2.07, 0)), 0.035)
+	for s: float in [-1.0, 1.0]:
+		var side := t * _x(Vector3(s * W * 0.5, 0, 0), Vector3(0, s * 90, 0))
+		for k: int in 7:
+			var x := (k - 3) * 1.45
+			b.add(PANE, KitMesh.quad(Vector2(1.32, 0.8)), side * _x(Vector3(x, 2.07, 0)))
+			b.add("paint:#396074", KitMesh.quad(Vector2(1.32, 0.14)), side * _x(Vector3(x, 2.38, 0.008)))
+			if k < 6:
+				b.add("paint:awn_cream", KitMesh.quad(Vector2(0.062, 0.89)), side * _x(Vector3(x + 0.725, 2.07, 0.007)))
+		b.add("paint:awn_ochre", KitMesh.quad(Vector2(L - 0.2, 0.072)), side * _x(Vector3(0, 1.18, 0.012)))
+		b.add("paint:awn_cream", KitMesh.quad(Vector2(L - 0.2, 0.037)), side * _x(Vector3(0, 1.09, 0.012)))
 	b.box("paint:awn_cream", Vector3(W, 0.42, L), t * _x(Vector3(0, 2.72, 0)), 0.16, 2)
-	b.box("glass", Vector3(W - 0.2, 1.05, 0.06), t * _x(Vector3(0, 1.95, L * 0.5 - 0.01)), 0.02)
-	b.box("dark_steel", Vector3(1.3, 0.24, 0.06), t * _x(Vector3(0, 2.62, L * 0.5 + 0.01)), 0.01)
-	b.box("trim:warm", Vector3(1.1, 0.16, 0.03), t * _x(Vector3(0, 2.62, L * 0.5 + 0.04)), 0.01)
+	_cab(b, t * _x(Vector3(0, 0, L * 0.5)), seed_)
 	b.box("dark_steel", Vector3(W + 0.06, 0.28, 0.2), t * _x(Vector3(0, 0.42, L * 0.5 + 0.02)), 0.03)
 	b.box("dark_steel", Vector3(W + 0.06, 0.28, 0.2), t * _x(Vector3(0, 0.42, -L * 0.5 - 0.02)), 0.03)
 	for s: float in [-1.0, 1.0]:
@@ -222,9 +281,9 @@ func fuel_island(c: BaseCharacter, bt: Batch, p: Vector2, yaw: float) -> void:
 func shelter(c: BaseCharacter, bt: Batch, p: Vector2, yaw: float) -> void:
 	var t := Transform3D(_yaw(yaw), Vector3(p.x, 0, p.y))
 	var b: KitMesh.Builder = bt.g("all")
-	b.box("glass", Vector3(3.2, 2.0, 0.05), t * _x(Vector3(0, 1.2, -0.6)), 0.01)
+	b.box("glasshouse", Vector3(3.2, 2.0, 0.05), t * _x(Vector3(0, 1.2, -0.6)), 0.01)
 	for s: float in [-1.0, 1.0]:
-		b.box("glass", Vector3(0.05, 2.0, 1.1), t * _x(Vector3(s * 1.6, 1.2, -0.05)), 0.01)
+		b.box("glasshouse", Vector3(0.05, 2.0, 1.1), t * _x(Vector3(s * 1.6, 1.2, -0.05)), 0.01)
 		for z: float in [-0.62, 0.5]:
 			b.box("paint:iron", Vector3(0.08, 2.5, 0.08), t * _x(Vector3(s * 1.62, 1.25, z)), 0.01)
 	b.box("paint:iron", Vector3(3.5, 0.12, 1.5), t * _x(Vector3(0, 2.55, -0.05)), 0.02)

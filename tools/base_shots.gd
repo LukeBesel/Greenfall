@@ -147,7 +147,7 @@ static func _time(so: Node, t: float) -> void:
 	var patch: Patch = so.get("w").get("patch")
 	if sky is SkyDirector:
 		(sky as SkyDirector).time_of_day = t
-		(sky as SkyDirector).spin = SkyDirector.spin_for_local_time(t, patch.global_position)
+		(sky as SkyDirector).spin = (sky as SkyDirector).phase_for(t, patch.global_position)
 		(sky as SkyDirector).frozen = true
 
 

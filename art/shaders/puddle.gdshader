@@ -43,9 +43,10 @@ void fragment() {
 	if (shape > 0.92) {
 		discard;
 	}
-	float water = smoothstep(0.86, 0.66, shape);
-	float film = fbm(v_world.xz * 1.9 + vec2(TIME * 0.015, -TIME * 0.01));
+	float water = 1.0 - smoothstep(0.66, 0.86, shape);
+	float film = fbm(v_world.xz * 1.9);
 	float oil_mask = smoothstep(0.55, 0.75, fbm(v_world.xz * 0.55 + vec2(3.0, 7.0))) * oil * water;
+	// A still film on pavement. Open water has its own wind and current.
 	float ndv = clamp(dot(NORMAL, VIEW), 0.0, 1.0);
 	vec3 rainbow = 0.5 + 0.5 * cos(6.2831 * (film * 2.6 + ndv * 0.9 + vec3(0.0, 0.33, 0.67)));
 	// [qafix] QA #9: without screen-space reflections (Low, Medium, High, the Compatibility and
@@ -58,8 +59,8 @@ void fragment() {
 	float fres = pow(1.0 - ndv, 3.0);
 	vec3 sheen = vec3(0.3, 0.32, 0.35) * fres * water * 0.3;
 	ALBEDO = mix(mix(wet, deep, water), rainbow * 0.04 + deep, oil_mask * 0.4) + sheen;
-	ROUGHNESS = mix(0.5, 0.1, water);
+	ROUGHNESS = mix(0.52, 0.22, water);
 	METALLIC = 0.0;
-	SPECULAR = 0.6;
+	SPECULAR = 0.41;
 	
 }

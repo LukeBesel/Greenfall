@@ -250,13 +250,13 @@ func _spawn_baler(pos: Vector3, animate: bool) -> void:
 # --- Routing -----------------------------------------------------------------------
 
 ## Where the next bale on the feeder goes: "recycler" every Nth bale (if built), else "depot".
-func next_route() -> String:
+func next_route(advance: bool = true) -> String:
 	if recycler == null or route_n <= 0:
 		return "depot"
-	route_count += 1
-	if route_count % route_n == 0:
-		return "recycler"
-	return "depot"
+	var next := route_count + 1
+	if advance:
+		route_count = next
+	return "recycler" if next % route_n == 0 else "depot"
 
 
 func cycle_route() -> void:
@@ -377,7 +377,9 @@ func persist_save() -> void:
 	if conveyor:
 		held.append_array(conveyor.held_dicts())
 	if recycler:
-		held.append_array(recycler.held_dicts())
+		for record: Dictionary in recycler.held_dicts():
+			record["recycler_queue"] = true
+			held.append(record)
 	if baler:
 		held.append_array(baler.held_dicts())
 	st["held"] = held
@@ -387,6 +389,14 @@ func _restore_held(list: Array) -> void:
 	var i: int = 0
 	for cd: Dictionary in list:
 		var c: JunkCube = JunkCube.from_dict(cd)
+		if conveyor and conveyor.restore_bale(c, cd):
+			continue
+		if recycler and cd.get("recycler_queue", false):
+			recycler.add_child(c)
+			c.global_position = recycler.throat_world()
+			recycler.feed(c)
+			continue
+		# Earlier saves and the auto-baler have no assigned destination.
 		var base: Vector3 = conveyor.hopper_pos() if conveyor else Vector3(1.5, 0, 1.5)
 		@warning_ignore("integer_division")
 		add_loose(c, base + Vector3(-0.5 + (i % 3) * 0.5, 0.5 + (i / 3) * 0.6, -0.4 + (i % 2) * 0.6))

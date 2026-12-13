@@ -93,6 +93,86 @@ func test_auto_route_every_nth() -> void:
 	assert_eq(s.route_n, 0, "wraps back to off")
 
 
+func test_a_blocked_belt_does_not_advance_auto_route(dest: String = use_parameters(["depot", "recycler"])) -> void:
+	var before := 1 if dest == "depot" else 3
+	GameState.world["stations"] = {"conveyor": true, "recycler": true, "route_n": 4, "route_count": before}
+	var s := _stations()
+	var belt := s.conveyor
+	var line: Conveyor.Line = belt.lines[dest]
+	var previous := _bale()
+	previous.claimed = true
+	previous.set_carried(true)
+	line.items.append({"cube": previous, "s": 0.0})
+	var waiting := _bale()
+	waiting.global_position = belt.to_global(belt.hopper_pos() + Vector3.UP * 0.5)
+	for i: int in 3:
+		belt._try_feed()
+		assert_eq(s.route_count, before)
+		assert_null(belt._pending)
+		assert_false(waiting.claimed)
+	line.items[0]["s"] = 2.0
+	belt._try_feed()
+	assert_eq(belt._pending, waiting)
+	assert_eq(belt._pending_dest, dest)
+	assert_eq(s.route_count, before + 1)
+
+
+func test_continue_keeps_both_belts_turntable_and_recycler_in_their_assigned_routes() -> void:
+	GameState.world["stations"] = {"conveyor": true, "recycler": true, "route_n": 2, "route_count": 3}
+	var s := _stations()
+	var belt := s.conveyor
+	for dest: String in ["depot", "recycler"]:
+		var c := JunkCube.create(BigNum.from_float(12.0 if dest == "depot" else 16.0), {"dominant": "glass"})
+		belt.add_child(c)
+		c.claimed = true
+		c.set_carried(true)
+		if dest == "depot":
+			c.set_meta("crew_delivery", true)
+		var line: Conveyor.Line = belt.lines[dest]
+		line.items.append({"cube": c, "s": 1.75})
+	var queued := JunkCube.create(BigNum.from_float(20.0), {"dominant": "metal"})
+	s.recycler.add_child(queued)
+	s.recycler.feed(queued)
+	var pending := JunkCube.create(BigNum.from_float(24.0), {"dominant": "plastic"})
+	s.add_child(pending)
+	pending.set_meta("crew_delivery", true)
+	pending.position = belt.hopper_pos() + Vector3.UP * 0.5
+	belt._try_feed()
+	assert_eq(belt._pending, pending)
+	assert_eq(s.route_count, 4)
+	assert_eq(belt._pending_dest, "recycler")
+	s.persist_save()
+	GameState.world["stations"] = JSON.parse_string(JSON.stringify(s.state()))
+	s.remove_from_group("stations")
+	var restored := _stations()
+	var cv := restored.conveyor
+	assert_eq(restored.route_count, 4)
+	assert_eq(restored.next_route(false), "depot", "the next new arrival is the fifth bale")
+	for dest: String in ["depot", "recycler"]:
+		var line: Conveyor.Line = cv.lines[dest]
+		assert_eq(line.items.size(), 1)
+		if line.items.is_empty():
+			return
+		var c: JunkCube = line.items[0].cube
+		assert_true(c.claimed and c.carried)
+		assert_eq(c.value.to_float(), 12.0 if dest == "depot" else 16.0)
+		assert_eq(c.has_meta("crew_delivery"), dest == "depot")
+		assert_eq(line.items[0].s, 1.75)
+	assert_not_null(cv._pending)
+	assert_eq(restored.recycler.queue.size(), 1)
+	if not cv._pending or restored.recycler.queue.is_empty():
+		return
+	assert_eq(cv._pending_dest, "recycler")
+	assert_true(cv._pending.has_meta("crew_delivery"))
+	assert_eq(cv._pending.value.to_float(), 24.0)
+	assert_eq(restored.recycler.queue[0].value.to_float(), 20.0)
+	restored.persist_save()
+	assert_eq(restored.state().held.size(), 4, "a second save keeps every unpaid bale once")
+	assert_eq(restored.route_count, 4)
+	assert_true(GameState.get_currency("cubes").is_zero())
+	assert_true(GameState.get_currency("parts").is_zero())
+
+
 func test_recycler_destroys_bale_and_pays_parts() -> void:
 	var s := _stations()
 	_rich()
@@ -131,6 +211,46 @@ func test_upgrade_multipliers() -> void:
 	assert_gt(Stations.belt_mult(), 1.0)
 	assert_gt(Stations.baler_mult(), 1.0)
 	assert_eq(str(Economy.upgrade_defs["recycler_yield"]["tab"]), "hub")
+
+
+func test_bale_station_cards_quote_and_charge_the_exact_local_max() -> void:
+	var stations := _stations()
+	_rich()
+	GameState.world["hub_level"] = 2
+	for machine: String in ["conveyor", "auto_baler", "recycler"]:
+		assert_true(stations.build(machine))
+	var panel: StationsPanel
+	for entry: Dictionary in BenchLists.builds(stations):
+		if entry.id == "stations_ctl":
+			panel = entry.custom.call(stations) as StationsPanel
+	assert_not_null(panel)
+	if not panel:
+		return
+	var old := PlanetCfg.current
+	PlanetCfg.current = "ochre"
+	add_child_autofree(panel)
+	assert_eq(panel._cards.size(), 3)
+	for card: UpgradeCard in panel._cards:
+		var id := card.upgrade_id
+		var cap := Economy.upgrade_max(id)
+		var total := Currencies.price_units(Economy.cost_for_n(id, cap).to_float())
+		assert_true(card._btnmax.is_visible_in_tree(), id)
+		GameState.currencies["cubes"] = BigNum.from_float(total - 1.0)
+		panel.refresh()
+		var lower := Economy.cost_for_n(id, cap - 1).to_float()
+		assert_string_contains(card._btnmax.tooltip_text, Currencies.cost_text({"cubes": lower}, 1.0, true))
+		GameState.currencies["cubes"] = BigNum.from_float(total)
+		panel.refresh()
+		assert_false(card._btn1.disabled)
+		assert_false(card._btnmax.disabled)
+		assert_string_contains(card._btnmax.tooltip_text, Currencies.cost_text({"cubes": total}, 1.0, true))
+		card._btnmax.pressed.emit()
+		assert_eq(GameState.level_of(id), cap)
+		assert_true(GameState.get_currency("cubes").is_zero())
+		for other: UpgradeCard in panel._cards:
+			assert_true(other._btnmax.disabled, other.upgrade_id + " must refresh its own quote")
+			assert_true(other._btn1.disabled)
+	PlanetCfg.current = old
 
 
 func test_auto_baler_presses_a_bale() -> void:
@@ -216,3 +336,7 @@ func test_hub_panel_shows_stations_section() -> void:
 	s.build("conveyor")
 	hp.refresh()
 	assert_true(sp.visible)
+	# Refresh detaches the old yard rows and prices, then queues their deletion.
+	# Allow one complete frame before GUT counts detached nodes.
+	await get_tree().process_frame
+	await get_tree().process_frame

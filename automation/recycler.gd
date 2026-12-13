@@ -50,7 +50,8 @@ func throat_world() -> Vector3:
 func pad_contains(p: Vector3) -> bool:
 	var lp: Vector3 = _l(p)  # [orbD] world -> recycler-local
 	var d: Vector3 = lp - PAD_LOCAL
-	return absf(d.x) <= PAD_HALF and absf(d.z) <= PAD_HALF and lp.y < 1.6
+	var height := absf(lp.y) if JunkCube.planet_radius > 0.0 else lp.y
+	return absf(d.x) <= PAD_HALF and absf(d.z) <= PAD_HALF and height < 1.6
 
 
 func can_feed() -> bool:
@@ -141,7 +142,7 @@ func _physics_process(delta: float) -> void:
 	if _feed_t <= 0.0 and can_feed():
 		_feed_t = 0.3
 		var p: Node3D = stations.patch_node() if stations else null
-		if p and pad_contains(p.global_position) and p.has_method("pop_carried_cube"):
+		if p and p.can_process() and pad_contains(p.global_position) and p.has_method("pop_carried_cube"):
 			var c: JunkCube = p.pop_carried_cube()
 			if c:
 				feed(c)
@@ -213,14 +214,17 @@ func _work(delta: float) -> void:
 func _finish() -> void:
 	var c: JunkCube = _cur
 	_cur = null
+	var before := Currencies.have_units(GameState.get_currency("parts").to_float())
 	var got: Dictionary = recycle(c)
 	Audio.play_machine("steam", self, 0.9, -4.0)
 	Audio.play_machine("clunk", self, 0.7, -6.0)
 	var window: Vector3 = to_global(Vector3(-2.15, 0.62, -0.3))
 	Vfx.burst("steam", to_global(Vector3(-1.55, 3.55, -0.3)), Color(0.95, 0.95, 0.97, 0.6), 1.0)
 	Vfx.burst("sparkle", window, Color(1.0, 0.55, 0.15), 1.0)
-	var txt: String = L10nFmt.amount("parts", float(got["parts"]), true)  # [money]
-	Vfx.float_text(throat_world() + Vector3(0, 0.8, 0), txt, Color(0.75, 0.95, 1.0), 0.7, 1.2)
+	# Include whole Parts just completed by earlier fractional salvage.
+	var received := Currencies.have_units(GameState.get_currency("parts").to_float()) - before
+	var txt: String = L10nFmt.amount("parts", received, true)
+	Vfx.float_text(throat_world() + Vector3(0, 0.8, 0), txt, CurrencyCluster.gain_color("parts"), 0.7, 1.2)
 	Vfx.float_text(throat_world() + Vector3(0, 1.25, 0), tr("GONE FOR GOOD  -%d kg") % int(got["kg"]), Color(0.7, 1.0, 0.7), 0.55, 1.4)
 	_pop_ingot()
 

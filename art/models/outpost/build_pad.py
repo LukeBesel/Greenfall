@@ -4,14 +4,13 @@ A raised concrete quay, 21 x 21 m, built of real parts (not a flat slab):
   36 cast slabs 3.3 m square with open joints you can see into, each settled a few mm its own way;
   an iron drain channel inside the kerb; kerb stones 1.1 m long with worn chamfers and a face that
   runs down below the ground; a steel ramp plate on the way out north; deck-edge light lenses in
-  the drain channel and round the landing ring (their own material: dark until the yard has power).
+  the drain channel (their own material: dark until the yard has power).
 Everything is unwrapped straight down onto the painted maps of build_pad_maps.py (run it first:
 it writes pad_layout.json, which this reads). Out: outpost_pad.glb with two materials,
-"pad_deck" and "pad_lights". Godot side: planet/sites/yard_pad.gd.
+"pad_deck" and "pad_lights". Godot side: planet/sites/outpost_pad.gd.
 Coordinates here are the game's (x east, y up, z south); they are turned into Blender's on write.
 """
 import json
-import math
 import os
 import random
 import bpy
@@ -138,14 +137,10 @@ def lens(x, z, hw, hd, y0, y1, m=1):
 		quad(t[i], t[j], b[j], b[i], m)
 
 
-# deck-edge lights in the drain channel, and eight studs round the landing ring
+# deck-edge lights in the drain channel,
 for (lx, lz, turn) in L["lights"]:
 	hw, hd = (0.12, 0.045) if turn == 0 else (0.045, 0.12)
 	lens(lx, lz, hw, hd, ty - 0.002, ty + 0.014)
-cx, cz = PAD["circle"]
-for k in range(8):
-	a = (k + 0.5) * math.pi / 4
-	lens(cx + math.cos(a) * (PAD["circle_r"] + 0.38), cz + math.sin(a) * (PAD["circle_r"] + 0.38), 0.05, 0.05, TOP - 0.004, TOP + 0.016)
 
 # ---------------------------------------------------------------- mesh, UVs straight down, write
 bpy.ops.wm.read_factory_settings(use_empty=True)

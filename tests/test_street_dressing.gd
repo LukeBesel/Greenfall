@@ -93,3 +93,48 @@ func test_starter_yard_is_never_ruined() -> void:
 	assert_true((d.get_node("Salvage") as Node3D).visible)
 	d.set_level(2, false)
 	assert_true((d.get_node("Yard") as Node3D).visible, "[camp] poles, crates and festoons come with level 2")
+
+
+func test_billboard_rails_and_lamps_stay_on_their_posts_after_garden_row_wakes() -> void:
+	var d := StreetDressing.new()
+	add_child_autofree(d)
+	d.layout = layout
+	d._cur = d
+	d.lm_kind_override = "windpump"
+	await d._begin("Base")
+	var planet := HubPlan.active_planet
+	HubPlan.active_planet = "verdance"
+	d._build_billboard()
+	HubPlan.active_planet = planet
+	var shapes := []
+	_shapes(d, shapes)
+	assert_eq(shapes.size(), 2, "only the original legs occupy the sidewalk")
+	_assert_connected(d._deco.v)
+	var before := d._deco.v.size()
+	assert_ne(d._garden_rail, Vector3.ZERO)
+	d._garden_solar()
+	assert_gt(d._deco.v.size(), before)
+	_assert_connected(d._deco.v)
+	shapes.clear()
+	_shapes(d, shapes)
+	assert_eq(shapes.size(), 2)
+
+
+func _assert_connected(vertices: PackedVector3Array) -> void:
+	# Each Geo box (including a square rod) has six faces of two triangles.
+	var pending: Array[AABB] = []
+	var grounded: Array[AABB] = []
+	for i: int in range(0, vertices.size(), 36):
+		var box := AABB(vertices[i], Vector3.ZERO)
+		for j: int in range(i + 1, i + 36):
+			box = box.expand(vertices[j])
+		if box.position.y <= 0.001:
+			grounded.append(box)
+		else:
+			pending.append(box)
+	while not grounded.is_empty():
+		var part: AABB = grounded.pop_back()
+		for i: int in range(pending.size() - 1, -1, -1):
+			if part.grow(0.002).intersects(pending[i]):
+				grounded.append(pending.pop_at(i))
+	assert_true(pending.is_empty(), "detached sign parts: %s" % str(pending))

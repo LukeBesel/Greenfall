@@ -210,6 +210,7 @@ func _make_scale() -> void:
 	scale_depot.set_physics_process(true)
 	scale_depot.pad_radius = float(def.get("pad_radius", 1.6))
 	scale_depot.value_bonus = float(def.get("sell_bonus", 0.0))
+	scale_depot.feed_interval = float(def.get("feed_interval", Depot.FEED_INTERVAL))
 	scale_depot._chute_mouth = _skip_pos(level) + Vector3(0, _skip_size(level).y + 0.4, 0) - PAD
 	var needle: Node = _fixed.get_node_or_null("Needle") if _fixed else null
 	scale_depot._needle = needle as MeshInstance3D

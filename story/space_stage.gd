@@ -44,6 +44,8 @@ var _t: float = 0.0
 var _vault_lights: Array[OmniLight3D] = []
 var _leaf_mat: StandardMaterial3D
 var _leaf_mesh: ArrayMesh
+## The Cradle's reply never cuts inside or follows a pod. Choose before entering the tree.
+var orbit_only := false
 ## [v9intro] Warm bounce light off the planet (fills the ark's belly, which was black on black).
 var fill: DirectionalLight3D
 ## [v9intro] Drifting specks around the camera in the space set: they give speed and depth to a
@@ -104,8 +106,9 @@ func _ready() -> void:
 	vp.add_child(cam)
 	cam.current = true
 	_build_space()
-	_build_vault()
-	_build_garden()
+	if not orbit_only:
+		_build_vault()
+		_build_garden()
 	show_set("space")
 
 
@@ -234,6 +237,8 @@ func _build_space() -> void:
 	planet.add_child(atmo)
 	ark = CradleShip.new()
 	root.add_child(ark)
+	if orbit_only:
+		return
 	pod = Intro.build_pod()
 	(pod.get_node("Scorch") as Node3D).visible = false
 	pod.visible = false
@@ -247,6 +252,10 @@ func root_of(id: String) -> Node3D:
 
 func set_planet_green(g: float) -> void:
 	_planet_mat.set_shader_parameter("green", g)
+
+
+func set_fall_detail(on: bool) -> void:
+	_planet_mat.set_shader_parameter("falling", on)
 
 
 ## [v11film] The seed vault is the inside of the ark's garden dome (the one on its back in the

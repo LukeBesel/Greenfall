@@ -31,7 +31,14 @@ static func _col(body: Control, width: float, title: String) -> VBoxContainer:
 
 
 ## [treasures] Where a missing CD is: hidden at a base (story/treasures.gd), else its planet's rubble.
+static func access_hint() -> String:
+	return _t("Use the CD player at base or fit Juno’s Music upgrade.")
+
+
 static func _where(id: String) -> String:
+	var hint := Tunes.secret_hint(id)
+	if not hint.is_empty():
+		return hint
 	var pid: String = Tunes.where_found(id)  # [one planet] the first CD lies where the opening puts it
 	var site: int = Treasures.cd_site(pid, id)
 	if site >= 0:
@@ -73,6 +80,9 @@ static func build(_panel: Node, body: Control, on_btn: Callable, rebuild: Callab
 	var left: VBoxContainer = _col(body, 440, _t("CDS  ·  %d / %d") % [Tunes.found_count(), avail.size()])
 	var shuf: Button = _row(left, "%s%s\n%s" % ["▶  " if mode == Tunes.SHUFFLE else "", _t("Shuffle"), _t("All your CDs, at random")],
 		"recycle", CD_COLOR, func() -> void:
+			if not Tunes.can_play(Tunes.SHUFFLE):
+				EventBus.toast.emit(access_hint(), "hint")
+				return
 			if Radio.play(Tunes.SHUFFLE):
 				EventBus.toast.emit(_t("CD player: shuffle"), "low")
 			rebuild.call())
@@ -82,19 +92,23 @@ static func build(_panel: Node, body: Control, on_btn: Callable, rebuild: Callab
 	for id: String in avail:
 		var ok: bool = Tunes.is_found(id)
 		var cur: bool = id == mode
+		var playable := ok and Tunes.can_play(id)
 		var txt: String
 		if ok:
 			txt = "%s%s\n%s" % ["▶  " if cur else "", _t(Tunes.title(id)), Tunes.credit(id)]
 		else:
 			txt = "? ? ?\n%s" % _where(id)
-		var b: Button = _row(left, txt, "" if ok else "lock", Color(UITheme.MUTED, 0.7), func() -> void:
+		var b: Button = _row(left, txt, "" if playable else "lock", Color(UITheme.MUTED, 0.7), func() -> void:
 			if not ok:
 				EventBus.toast.emit(_t("Not found yet: %s.") % _where(id), "hint")
+				return
+			if not Tunes.can_play(id):
+				EventBus.toast.emit(access_hint(), "hint")
 				return
 			if Radio.play(id):
 				EventBus.toast.emit(_t("Now playing: %s by %s") % [_t(Tunes.title(id)), _t(Tunes.artist_name(id))], "low")
 			rebuild.call())
-		b.add_theme_color_override("font_color", UITheme.GOLD if cur else (UITheme.CREAM if ok else UITheme.MUTED))
+		b.add_theme_color_override("font_color", UITheme.GOLD if cur else (UITheme.CREAM if playable else UITheme.MUTED))
 		on_btn.call(b)
 		if cur:
 			focus = b
@@ -102,8 +116,7 @@ static func build(_panel: Node, body: Control, on_btn: Callable, rebuild: Callab
 		left.add_child(UITheme.label(_t("CD CASE  ·  SCRATCHED, ONE PLAY EACH  ·  %d / %d") % [Tunes.held().size(), Tunes.case_size()], 12, UITheme.MUTED))
 		for id: String in Tunes.held():
 			var sb: Button = _row(left, "%s\n%s" % [_t("Play once: %s") % _t(Tunes.title(id)), _t("by %s") % _t(Tunes.artist_name(id))], "", Color.WHITE, func() -> void:
-				if Tunes.play_scratched(id):
-					EventBus.toast.emit(_t("Last play: %s by %s") % [_t(Tunes.title(id)), _t(Tunes.artist_name(id))], "low")
+				Tunes.play_scratched(id)
 				rebuild.call())
 			sb.add_theme_color_override("font_color", Color(0.75, 0.8, 0.86))
 			on_btn.call(sb)
@@ -130,7 +143,9 @@ static func build(_panel: Node, body: Control, on_btn: Callable, rebuild: Callab
 	else:
 		right.add_child(UITheme.label(_t("The day's music"), 26, Color.WHITE))
 		right.add_child(_wrap(_t("Your CDs come on now and then while you work, with quiet in between. Pick one here, or Shuffle, to play them back to back."), 15, UITheme.MUTED))
-	if Tunes.glim_music():
+	if not Tunes.can_play(Tunes.SHUFFLE):
+		right.add_child(_wrap(access_hint(), 14, UITheme.GOLD))
+	elif Tunes.glim_music():
 		right.add_child(_wrap(_t("Press %s anywhere for the radio.") % Settings.glyph(TunesPicker.ACTION), 13, UITheme.GREEN))  # [v10snd]
 	else:
 		right.add_child(_wrap(_t("The music comes from the CD player, so it's softer far away from it."), 13, UITheme.MUTED))

@@ -2,7 +2,7 @@ class_name GlimBench
 extends VBoxContainer
 ## [buddy] The "Glim" section of the workbench Upgrades tab (ui/upgrades_panel.gd): one BenchRow
 ## per Glim track (Lantern, Hex Scanner, Auto-Scan, Tidy Tug, Music). Hidden until Glim is found.
-## Buying goes through Glim.buy (cubes / parts / seeds); the hold-F Glim panel stays a shortcut.
+## Buying goes through Glim.buy with the world's money and parts.
 
 var world: Node
 var _rows: Dictionary = {}  # track id -> BenchRow
@@ -10,7 +10,7 @@ var _rows: Dictionary = {}  # track id -> BenchRow
 
 func _ready() -> void:
 	add_theme_constant_override("separation", 10)
-	add_child(BenchKit.caps(tr("Glim")))
+	add_child(BenchKit.caps(tr("Juno")))
 	for t: Variant in Glim.tracks():
 		var id: String = str((t as Dictionary)["id"])
 		var row := BenchRow.new()
@@ -41,7 +41,7 @@ static func reason_text(id: String) -> String:
 		return TranslationServer.translate(why)
 	if not GameState.can_afford_all(Glim.next_cost(id)):
 		# TRANSLATORS: %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
-		return TranslationServer.translate("Not enough %s, parts or seeds") % Currencies.local_unit()  # [planets-money]
+		return TranslationServer.translate("Not enough %s or parts.") % Currencies.local_unit()
 	return ""
 
 

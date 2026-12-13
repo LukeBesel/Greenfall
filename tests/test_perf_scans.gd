@@ -12,6 +12,132 @@ class FakeGlobe:
 	var lumi: Node3D = null
 
 
+class SurveySites extends SiteManager:
+	var walks := 0
+	var local_walks := 0
+
+	func planet_counts() -> Vector2i:
+		walks += 1
+		return super.planet_counts()
+
+	func region_counts(i: int) -> Vector2i:
+		local_walks += 1
+		return super.region_counts(i)
+
+
+class SurveyWorld extends Node3D:
+	var orbit: SliceOrbit
+	var goals: Goals
+	var fleet: SphereFleet
+	var contracts: Contracts
+
+
+class SurveyCard extends Objectives:
+	var reads := 0
+
+	func current() -> Dictionary:
+		reads += 1
+		return super.current()
+
+
+func test_story_hud_only_reads_the_visible_goal_in_both_layouts() -> void:
+	var sm: SurveySites = autofree(SurveySites.new())
+	sm.cells = SphereCells.new(8726)
+	sm.built = PackedByteArray([1])
+	for i: int in sm.cells.n:
+		sm._region_of[i] = 0
+		if i < 437:
+			sm.cells.set_junk(i, 0.0)
+	var w: SurveyWorld = autofree(SurveyWorld.new())
+	w.orbit = autofree(SliceOrbit.new())
+	w.orbit.sites = autofree(OrbitSites.new())
+	w.orbit.sites.sm = sm
+	w.goals = autofree(Goals.new())
+	w.goals.world = w
+	for d: Dictionary in Economy.read_json("res://data/goals.json")["goals"]:
+		if d.id in ["pct_17", "tier_1", "pct_21"]:
+			w.goals.chain.append(d)
+	var panel := GoalsPanel.new()
+	add_child_autofree(panel)
+	panel.process_mode = Node.PROCESS_MODE_DISABLED
+	panel.visible = true
+	panel._goals = w.goals
+	# The standalone view still shows its rows until the story takes over.
+	panel.expanded = true
+	panel._process(0.1)
+	panel._process(0.1)
+	assert_true(panel._rows[0].wrap.visible and panel._rows[2].wrap.visible)
+	assert_gt(sm.walks, 0)
+	var o: SurveyCard = autofree(SurveyCard.new())
+	o.world = w
+	o.revealed = true
+	w.goals.driven = true
+	panel.objective.bind(o)
+	# Freeze the display clock only. A forced refresh below reads the next cell.
+	o._survey_at = Time.get_ticks_msec() + 60000
+	for detail: bool in [false, true]:
+		panel.expanded = detail
+		sm.walks = 0
+		o.reads = 0
+		for frame: int in 12:
+			panel._process(1.0 / 60.0)
+			panel.objective._process(1.0 / 60.0)
+		assert_false(panel._head.visible)
+		for row: Dictionary in panel._rows:
+			assert_false(row.wrap.visible)
+		assert_true(panel.objective._bar.is_visible_in_tree())
+		assert_eq(panel.objective._count.text, "5.00%  ·  437 / 873" if detail else "5.00% / 10%")
+		assert_eq(o.reads, 12, "one current step per rendered frame")
+		assert_eq(sm.walks, 0, "no extra survey while the display sample is fresh")
+	sm.cells.set_junk(437, 0.0)
+	o._survey_at = -100000
+	panel.objective._process(0.1)
+	assert_eq(sm.walks, 1)
+	assert_eq(panel.objective._count.text, "5.01%  ·  438 / 873")
+
+
+func test_location_line_only_scans_the_displayed_ground_and_updates_on_arrival() -> void:
+	var saved := GameState.orbit
+	GameState.orbit = {"schema": 1}
+	var orb: SliceOrbit = autofree(SliceOrbit.new())
+	orb.sites = autofree(OrbitSites.new())
+	var hp: HubPurpose = autofree(HubPurpose.new())
+	hp.set_process(true)
+	orb.sites.purpose = hp
+	var sm: SurveySites = autofree(SurveySites.new())
+	hp.sm = sm
+	orb.sites.sm = sm
+	sm.cells = SphereCells.new(3)
+	sm.cells.set_junk(2, 0.0)
+	sm.regions.resize(10)
+	sm.regions[0] = PackedInt32Array([0, 1])
+	sm.regions[5] = PackedInt32Array([2])
+	sm._region_of = {0: 0, 1: 0, 2: 5}
+	sm.built.resize(10)
+	sm.built.fill(1)
+	var hud := HUD.new()
+	hud.process_mode = Node.PROCESS_MODE_DISABLED
+	add_child_autofree(hud)
+	hp.site = 0
+	for frame: int in 12:
+		hud._sample_area(orb, 1.0 / 60.0)
+	assert_eq(sm.local_walks, 1)
+	assert_eq(sm.walks, 0, "no hidden planet survey when showing the base")
+	assert_eq(hud._base_lines.get("frac"), 0.0)
+	HubPlan.state(5)["seen"] = true
+	hp.site = 5
+	hud._sample_area(orb, 0.01)
+	assert_eq(sm.local_walks, 2)
+	assert_eq(hud._base_lines.get("frac"), 1.0)
+	hp.site = -1
+	sm.nearest = 9
+	hud._sample_area(orb, 0.01)
+	assert_eq(sm.walks, 1)
+	assert_true(hud._base_lines.is_empty(), "do not leak an unvisited name")
+	assert_almost_eq(hud._planet_frac, 1.0 / 3.0, 0.000001)
+	GameState.orbit = saved
+
+
 func _ref_counts(sm: SiteManager, cells: Array) -> Vector2i:
 	var n: int = 0
 	var ok: int = 0
@@ -237,3 +363,43 @@ func test_obstacles_near_matches_the_linear_scan() -> void:
 	var d2: Vector3 = (obs[150][0] as Vector3)
 	assert_true(obs[150] in sw.obstacles_near(d2, 1.0))
 	assert_false(obs[300] in sw.obstacles_near(obs[300][0], 1.0) and not (obs[300] in sw.obstacles), "dropped obstacles are gone")
+
+
+func test_repeated_survey_reads_reuse_one_count_until_a_block_actually_changes() -> void:
+	var sm: SurveySites = autofree(SurveySites.new())
+	sm.cells = SphereCells.new(8726)
+	sm.built = PackedByteArray([1])
+	for i: int in sm.cells.n:
+		sm._region_of[i] = 0
+	for i: int in 873:
+		sm.cells.set_junk(i, 0.0)
+	assert_eq(sm.live_counts(), Vector2i(873, 8726))
+	var snapshot := sm.cells.to_dict()
+	for tick: int in 120:
+		# Near-ring streaming, grass, town levels and partial bites keep
+		# changing the scene while leaving the progress number alone.
+		sm.cells.set_flag(tick, SphereCells.F_NEAR)
+		sm.cells.set_state(tick, 4)
+		sm.cells.set_green(tick, 90)
+		sm.cells.set_level(tick, 3)
+		sm.cells.set_junk(873, 1.0 - tick * 0.007)
+		assert_almost_eq(sm.planet_fraction(), 873.0 / 8726.0, 0.000001)
+	assert_eq(sm.walks, 1)
+	sm.cells.set_junk(873, SphereCells.CLEAN_LEFT - 0.0001)
+	assert_eq(sm.live_counts(), Vector2i(874, 8726))
+	sm.cells.set_junk(873, 0.0)
+	assert_eq(sm.live_counts(), Vector2i(874, 8726))
+	assert_eq(sm.walks, 2, "finishing the last scraps keeps the same credit")
+	sm.cells.set_state(873, 5)
+	assert_eq(sm.live_counts(), Vector2i(873, 8725))
+	sm.cells.set_flag(872, SphereCells.F_HUB)
+	assert_eq(sm.live_counts(), Vector2i(872, 8724))
+	sm.cells.set_flag(872, SphereCells.F_HUB, false)
+	assert_eq(sm.live_counts(), Vector2i(873, 8725))
+	assert_true(sm.cells.apply_dict(snapshot))
+	assert_eq(sm.live_counts(), Vector2i(873, 8726), "restored save is visible immediately")
+	var replacement := SphereCells.new(8726)
+	replacement.survey_revision = sm.cells.survey_revision
+	sm.cells = replacement
+	assert_eq(sm.live_counts(), Vector2i(0, 8726), "different planet, same revision")
+	assert_eq(sm.walks, 7)

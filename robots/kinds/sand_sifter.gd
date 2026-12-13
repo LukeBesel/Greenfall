@@ -73,6 +73,7 @@ static func build(v: RobotVisual) -> void:
 			hub = pale
 			blade = v._gloss(Color(0.58, 0.59, 0.61), 0.25, 0.75, 0.4)
 			mesh_col = Color(0.2, 0.21, 0.23, 1.0)
+	v.theme_paint(body, pale)
 	var body_p: Array = []
 	var pale_p: Array = []
 	var dark_p: Array = []
@@ -163,6 +164,10 @@ static func build(v: RobotVisual) -> void:
 	var gm := v._mi(drum, grid, _mesh_mat(mesh_col), Vector3.ZERO, Vector3(90, 0, 0))
 	gm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var cage: Array = []
+	# Two broad painted ribs opposite one another make the speed readable from above.
+	# The cream end marks, spokes and dented retention hoop all share the cage draw.
+	var graphite := Color("#695a48") if v.look == "salvage" else Color("#40494e")
+	var ochre := Color("#c58439") if v.look == "salvage" else Color("#e7a439")
 	for i: int in 3:
 		var hz: float = (float(i) - 1.0) * (DRUM_L * 0.5 - 0.02)
 		var scl := Vector3.ONE
@@ -172,15 +177,24 @@ static func build(v: RobotVisual) -> void:
 			scl = Vector3(1.04, 1.0, 0.8)  # the dented middle hoop: flattened on one side, skewed
 			rot = Vector3(90, 0, 16)
 			off = Vector3(0.0, -0.02, 0.025)
-		cage.append(ProcMesh.part(ProcMesh.torus(DRUM_R - 0.004, DRUM_R + 0.026, 20, 4), ProcMesh.xf(Vector3(0, 0, hz) + off, rot, scl)))
+		cage.append(ProcMesh.part(ProcMesh.torus(DRUM_R - 0.004, DRUM_R + 0.026, 20, 4), ProcMesh.xf(Vector3(0, 0, hz) + off, rot, scl), ochre if i == 1 else graphite))
 	for k: int in 6:
 		var a: float = float(k) * TAU / 6.0
-		cage.append(ProcMesh.part(ProcMesh.box(Vector3(0.018, 0.034, DRUM_L - 0.03)), Transform3D(Basis(Vector3.BACK, a), Vector3(cos(a), sin(a), 0) * (DRUM_R + 0.004))))
+		var rib := Transform3D(Basis(Vector3.BACK, a), Vector3(cos(a), sin(a), 0) * (DRUM_R + 0.004))
+		var marked := k % 3 == 0
+		cage.append(ProcMesh.part(ProcMesh.box(Vector3(0.018, 0.054 if marked else 0.034, DRUM_L - 0.03)), rib, ochre if marked else graphite))
+		if marked:
+			cage.append(ProcMesh.part(ProcMesh.box(Vector3(0.009, 0.054, 0.068)), rib.translated_local(Vector3(0.01, 0, 0.16)), Color("#fff1ca")))
 	for k2: int in 3:
 		var a2: float = float(k2) * TAU / 3.0 + 0.5
-		cage.append(_rodp(Vector3(0, 0, DRUM_L * 0.5 - 0.02), Vector3(cos(a2), sin(a2), 0) * DRUM_R + Vector3(0, 0, DRUM_L * 0.5 - 0.02), 0.012, 6))
-	cage.append(ProcMesh.part(ProcMesh.cyl(0.035, 0.035, 0.08, 10), ProcMesh.xf(Vector3(0, 0, DRUM_L * 0.5), Vector3(90, 0, 0))))
-	v._mi(drum, ProcMesh.merge(cage), dark if v.look != "salvage" else Mats.metal("dark_steel"), Vector3.ZERO)
+		var spoke := _rodp(Vector3(0, 0, DRUM_L * 0.5 - 0.02), Vector3(cos(a2), sin(a2), 0) * DRUM_R + Vector3(0, 0, DRUM_L * 0.5 - 0.02), 0.012, 6)
+		spoke["color"] = graphite
+		cage.append(spoke)
+	cage.append(ProcMesh.part(ProcMesh.cyl(0.035, 0.035, 0.08, 10), ProcMesh.xf(Vector3(0, 0, DRUM_L * 0.5), Vector3(90, 0, 0)), graphite))
+	var cage_mat := v._gloss(Color.WHITE, 0.43, 0.42, 0.2)
+	cage_mat.vertex_color_use_as_albedo = true
+	cage_mat.vertex_color_is_srgb = true
+	v._mi(drum, ProcMesh.merge(cage), cage_mat, Vector3.ZERO).name = "SieveCage"
 	# Sand riding in the drum (does not turn; it leans up the wall while the drum works).
 	var bed := v._node(v._body, dc)
 	var sand_mat := StandardMaterial3D.new()
@@ -251,8 +265,9 @@ static func animate(v: RobotVisual, speed: float, working: bool, delta: float) -
 	if v._body == null or not v._body.has_meta("sf_drum"):
 		return
 	var b: Node3D = v._body
-	# Quirk offsets on the body come off first (nothing else owns its roll on wheels).
-	b.rotation.z -= float(b.get_meta("sf_qroll", 0.0))
+	# The hovering hull gets a fresh roll each frame. On wheels, undo our previous lean.
+	if not v.hover:
+		b.rotation.z -= float(b.get_meta("sf_qroll", 0.0))
 	# Personality. Quirk: the head looks back over its shoulder, the drum gives a quick half turn
 	# (the hull rocks against it), a little puff of sand drops out and the head tips to watch it.
 	# Hello: the drum ticks round a notch.
@@ -289,6 +304,8 @@ static func animate(v: RobotVisual, speed: float, working: bool, delta: float) -
 	drum.rotation.z = fmod(drum.rotation.z + rate * delta + push, TAU)
 	# The hull rocks against the drum as it speeds up and slows down.
 	var roll: float = -0.013 * sin(clampf((u - 0.14) / 0.34, 0.0, 1.0) * TAU) * q.y if u >= 0.0 else 0.0
+	if not Settings.reduced_motion:
+		roll -= clampf((target - rate) * 0.021, -0.035, 0.035)
 	b.rotation.z += roll
 	b.set_meta("sf_qroll", roll)
 	var puff: float = _env(u, 0.3, 0.38, 0.5, 0.74) * q.y

@@ -97,6 +97,9 @@ func test_a_robot_belongs_to_the_hub_it_is_built_at() -> void:
 	var a: Dictionary = crew.spawn("scoopie", 0, 100, 100)
 	var b: Dictionary = crew.spawn("scoopie", 0, far, far)
 	var hb: Dictionary = crew.spawn("haulbug", 0, far, far)
+	var sold: Dictionary = {}
+	crew.hub_bale_cashed.connect(func(hub: int, amount: float) -> void:
+		sold[hub] = float(sold.get(hub, 0.0)) + amount)
 	crew.run_far(600.0, 0.5)
 	_run(crew, 5.0)
 	assert_lt(_g.distance_m(crew.unit_cell(b), far), crew.region_m(), "the far hub's robot stays and cleans around its hub")
@@ -105,6 +108,8 @@ func test_a_robot_belongs_to_the_hub_it_is_built_at() -> void:
 	assert_gt(float(b["log"]["junk"]), 50.0, "and works while Lumi is at the other hub")
 	assert_gt(float(hb["log"]["hauled"]), 0.0, "bales are cashed at the far hub, not carried across the planet")
 	assert_gt(float(crew.hub_log[far]["cubes"]), 0.0)
+	assert_eq(float(sold.get(far, 0.0)), float(crew.hub_log[far]["cubes"]))
+	assert_false(sold.has(100), "the home crew has no hauler")
 
 
 func test_haulers_leave_another_hubs_bales_alone() -> void:
@@ -119,6 +124,10 @@ func test_haulers_leave_another_hubs_bales_alone() -> void:
 	assert_eq(str(hb["idle"]), "no bales")
 	assert_eq(crew.bales_waiting(100), 0)
 	assert_eq(crew.bales_waiting(far), 1)
+	crew.bales[0]["claimed"] = "Haul Bug"
+	assert_eq(crew.bales_waiting(far), 0, "a Haul Bug is already collecting this bale")
+	crew.bales[0]["claimed"] = ""
+	assert_eq(crew.bales_waiting(far), 1, "an abandoned job counts again")
 
 
 func test_a_zone_belongs_to_the_hub_it_is_painted_at() -> void:
@@ -175,7 +184,257 @@ func test_scoopies_ask_for_a_haul_bug_when_bales_pile_up() -> void:
 	# [v10guide] Critic 20: with a Haul Bug already there the line never says "Build a Haul Bug".
 	assert_eq(CrewTalk.pile_line(crew, 100), tr("Bales are piling up. One more Haul Bug would help."))
 	assert_eq(CrewTalk.pile_line(crew, 101), tr("Bales are piling up. Build a Haul Bug."))
+	for i: int in CrewTalk.PILE_NO_HAULER + CrewTalk.PILE_PER_HAULER:
+		crew.bales.append({"id": 1000 + i, "cell": 100, "claimed": ""})
+	var cmd: SphereCommand = autofree(SphereCommand.new())
+	cmd.crew = crew
+	cmd.surface = w["surface"]
+	var lines: Array = CommandOverlay.card_lines(cmd).map(func(row: Dictionary) -> String: return str(row["text"]))
+	assert_has(lines, CrewTalk.pile_line(crew, 100), "the command card acknowledges the existing Haul Bug")
 	GameState.flags = fl
+
+
+func test_haul_bug_build_message_does_not_promise_cleaning() -> void:
+	var w := _world()
+	var fleet := SphereFleet.new()
+	fleet.crew = w["crew"]
+	add_child_autofree(fleet)
+	var old_flags := GameState.flags.duplicate(true)
+	var old_stats := GameState.stats.duplicate(true)
+	var old_funds := GameState.currencies
+	GameState.flags["research"] = {"done": [Research.robot_requirement("haulbug")]}
+	GameState.currencies = {"cubes": fleet.build_cost("haulbug"), "parts": fleet.build_parts("haulbug")}
+	var messages: Array[String] = []
+	var on_toast := func(text: String, _kind: String) -> void: messages.append(text)
+	EventBus.toast.connect(on_toast)
+	var robot := fleet.build("haulbug", Vector3.ZERO)
+	EventBus.toast.disconnect(on_toast)
+	assert_not_null(robot)
+	if robot:
+		var label := tr(str(Economy.robots["haulbug"]["name"])) + " " + robot.robot_name
+		assert_has(messages, tr("%s built.") % label)
+	# SphereFleet returns a stand-in queued for deletion after this frame.
+	await get_tree().process_frame
+	GameState.flags = old_flags
+	GameState.stats = old_stats
+	GameState.currencies = old_funds
+
+
+class RolloutYard extends Node3D:
+	var fleet: SphereFleet
+	var _ruin_bits := {}
+
+
+class BayDetector extends PartDetector:
+	var reachable := false
+
+	func can_dig() -> bool:
+		return reachable
+
+
+func test_the_wave_uses_the_clear_side_of_the_view_without_moving_the_camera() -> void:
+	var bay := BotBay.new()
+	var lumi := Node3D.new()
+	var cam := Camera3D.new()
+	add_child_autofree(bay)
+	add_child_autofree(lumi)
+	add_child_autofree(cam)
+	cam.current = true
+	for side: float in [-1.0, 1.0]:
+		lumi.position = Vector3(0.1, 0.0, 3.0)
+		var angle := Basis(Vector3.UP, 0.55 * side)
+		var pose := Transform3D(angle, lumi.position + angle.z * 7.0 + Vector3.UP)
+		cam.global_transform = pose
+		assert_gt(bay.rollout_direction(lumi).x * side, 0.5)
+		assert_eq(cam.global_transform, pose)
+		assert_true(cam.current)
+		lumi.position = Vector3(side, 0.0, 2.0)
+		assert_lt(bay.rollout_direction(lumi).x * side, -0.5, "Lumi occupies that side")
+	lumi.position = Vector3(0.1, 0.0, 3.0)
+	cam.keep_aspect = Camera3D.KEEP_WIDTH
+	cam.fov = 64.0
+	cam.look_at_from_position(Vector3(1.3, 0.65, 0.8), Vector3(0.1, 0.65, 3.0))
+	assert_false(cam.is_position_in_frustum(Vector3(-1.25, 0.65, 2.0)))
+	assert_true(cam.is_position_in_frustum(Vector3(1.25, 0.65, 2.0)))
+	assert_gt(bay.rollout_direction(lumi).x, 0.5, "a tight view leaves one visible side")
+
+
+func test_paid_first_hire_leaves_the_real_bay_and_its_prompt_stays_clear(side: float = use_parameters([-1.0, 1.0])) -> void:
+	var old := [GameState.flags, GameState.stats, GameState.currencies]
+	GameState.flags = {"bench_tier": 2, "research": {"done": [Research.robot_requirement("scoopie")]}}
+	GameState.stats = {}
+	var crew: SphereCrew = _world().crew
+	var yard := RolloutYard.new()
+	add_child_autofree(yard)
+	var fleet := SphereFleet.new()
+	yard.fleet = fleet
+	fleet.world = yard
+	fleet.crew = crew
+	yard.add_child(fleet)
+	GameState.currencies = {"cubes": fleet.build_cost("scoopie"), "parts": fleet.build_parts("scoopie").add_f(14.0)}
+	var frame := SphereGrid.frame(_g.centers[100])
+	var bay := BotBay.new()
+	yard.add_child(bay)
+	bay.add_to_group("bot_bay")
+	bay.global_transform = Transform3D(frame * Basis(Vector3.UP, -PI * 0.5),
+		crew.focus.global_position + frame * Vector3(8.0, 0.0, 7.6))
+	crew.focus.global_position = bay.to_global(Vector3(side * 0.35, 0.0, 2.0))
+	var opening := tr("E   open the Bot Bay")
+	var hud := HUD.new()
+	hud.process_mode = Node.PROCESS_MODE_DISABLED
+	yard.add_child(hud)
+	hud.world = yard
+	hud.patch = autofree(Patch.new())
+	hud.patch.prompt = opening
+	var detector: BayDetector = autofree(BayDetector.new())
+	hud.patch.detector = detector
+	hud._on_signal("Buried part", Color.RED, 0.7)
+	hud._currency._warm = 0.0
+	hud._on_modal(false)
+	assert_ne(hud._prompt.text, "")
+	hud._on_modal(true)
+	var messages: Array[String] = []
+	var on_toast := func(text: String, _kind: String) -> void: messages.append(text)
+	EventBus.toast.connect(on_toast)
+	var camp: Camp = autofree(Camp.new())
+	camp.world = yard
+	camp._on_built("bot_bay")
+	assert_true(yard.get_node_or_null("MachineReveal") is MachineReveal, "the Bay still lights up")
+	assert_eq(messages.size(), 0, "no stale build toast over the robot")
+	var robot := fleet.build("scoopie", bay.build_point())
+	EventBus.toast.disconnect(on_toast)
+	assert_not_null(robot)
+	if robot:
+		assert_has(messages, tr("Meet %s! Your first Scoopie is on cleanup duty.") % robot.robot_name)
+		var unit := crew.units[0]
+		var start := crew.surface.up_at(bay.build_point())
+		assert_lt(start.angle_to(crew.unit_dir(unit)) * crew.surface.radius, 0.05, "on the pad, even between hex centres")
+		hud._on_modal(false)
+		assert_eq(hud._prompt.text, "", "no stale button even before the HUD ticks")
+		assert_eq(hud.patch.prompt, opening, "interact still works")
+		assert_eq(HUD._field_prompt(yard, "pick_up"), "pick_up")
+		hud._update_context(0.5, true)
+		assert_eq(hud._context.modulate.a, 0.0, "the passive signal yields to the wave")
+		detector.reachable = true
+		hud._update_context(0.5, true)
+		assert_gt(hud._context.modulate.a, 0.9, "a dig in reach keeps its readout")
+		detector.reachable = false
+		detector.digging = 0.6
+		hud._update_context(0.5, true)
+		assert_gt(hud._context.modulate.a, 0.9, "digging keeps its readout")
+		detector.digging = 0.0
+		hud.patch.prompt = ""
+		hud._update_context(0.5, true)
+		assert_gt(hud._context.modulate.a, 0.9, "the detector returns on stepping away")
+		hud.patch.prompt = opening
+		assert_eq(GameState.get_currency("parts").to_float(), 14.0)
+		var chip: Dictionary = hud._currency._chip_map.parts
+		assert_string_contains(chip.label.text, "14")
+		assert_eq(chip.delta_label.text, "", "the chip keeps the balance without a second price")
+		GameState.refund_currency("parts", BigNum.from_float(5.0))
+		assert_eq(chip.delta_label.text, "+5", "a real gain still shows during the wave")
+		_run(crew, 2.1)
+		var at := bay.to_local(crew.surface.ground(crew.unit_dir(unit)))
+		assert_gt(at.z, 1.6, "through the open mouth")
+		assert_lt(at.x * side, -0.85, "Scoopie steps past Lumi on the free side")
+		assert_eq(HUD._field_prompt(yard, opening), "", "clear during the wave")
+		_run(crew, 1.6)
+		assert_ne(str(unit.mode), "hello")
+		assert_eq(HUD._field_prompt(yard, opening), opening)
+		# Resume the same crew and buy again. Only the original helper
+		# received the introduction, and the new hire still has its receipt.
+		GameState.flags = GameState.to_dict()["flags"].duplicate(true)
+		crew.from_dict(crew.to_dict())
+		assert_true(Once.done("first_robot_rollout") and Once.done("toast_first_robot"))
+		assert_eq(str(crew.units[0].name), robot.robot_name)
+		assert_ne(str(crew.units[0].mode), "hello")
+		GameState.currencies = {"cubes": fleet.build_cost("scoopie"), "parts": fleet.build_parts("scoopie")}
+		messages.clear()
+		EventBus.toast.connect(on_toast)
+		var second := fleet.build("scoopie", bay.build_point())
+		EventBus.toast.disconnect(on_toast)
+		assert_not_null(second)
+		if second:
+			assert_eq(messages.size(), 1)
+			assert_has(messages, tr("%s %s is built. It starts cleaning.") % [tr("Scoopie"), second.robot_name])
+	GameState.flags = old[0]
+	GameState.stats = old[1]
+	GameState.currencies = old[2]
+	await get_tree().process_frame
+
+
+func test_paid_hires_leave_the_active_bay_without_stacking(yard_case: String = use_parameters(["home", "away", "wall", "budget"])) -> void:
+	var old := [GameState.flags, GameState.stats, GameState.currencies, JunkCube.planet_radius]
+	GameState.flags = {"bench_tier": 2, "research": {"done": [
+		Research.robot_requirement("scoopie"), Research.robot_requirement("haulbug")]}}
+	GameState.stats = {}
+	Once.take("first_robot_rollout")
+	Once.take("toast_first_robot")
+	var crew: SphereCrew = _world().crew
+	crew.hubs = PackedInt32Array([crew.hub_cell, _far_hub()])
+	JunkCube.planet_radius = crew.surface.radius
+	var site := 1 if yard_case in ["away", "wall"] else 0
+	var hub := crew.hubs[site]
+	var yard := RolloutYard.new()
+	add_child_autofree(yard)
+	var fleet := SphereFleet.new()
+	fleet.world = yard
+	fleet.crew = crew
+	yard.fleet = fleet
+	yard.add_child(fleet)
+	var bay := BotBay.new()
+	yard.add_child(bay)
+	bay.key = str(site)
+	bay.add_to_group("bot_bay")
+	var basis := SphereGrid.frame(_g.centers[hub])
+	bay.global_transform = Transform3D(basis * Basis(Vector3.UP, -PI * 0.5),
+		crew.surface.ground(_g.centers[hub]) + basis * Vector3(8.0, 0.0, 7.6))
+	crew.focus.global_position = bay.stand_point()
+	var pad := crew.surface.up_at(bay.build_point())
+	if yard_case == "wall":
+		crew.set_obstacles("bay", [[pad, 0.7]])
+		crew._refresh_swarm_obstacles(2.0)
+	if yard_case == "budget":
+		crew.max_near = 1
+	var starts: Array[Vector3] = []
+	# The menu can stay open for several hires without a single game tick.
+	for kind: String in ["haulbug", "scoopie", "haulbug", "scoopie", "haulbug", "scoopie"]:
+		GameState.currencies = {"cubes": fleet.build_cost(kind), "parts": fleet.build_parts(kind)}
+		var robot := fleet.build(kind, bay.build_point())
+		assert_not_null(robot)
+		if not robot:
+			break
+		var hired := crew.units.back() as Dictionary
+		var at := crew.unit_dir(hired)
+		assert_eq(int(hired.hub), hub)
+		assert_almost_eq(GameState.get_currency("cubes").to_float(), 0.0, 0.001)
+		assert_almost_eq(GameState.get_currency("parts").to_float(), 0.0, 0.001)
+		if yard_case == "wall":
+			assert_false(crew._inside_building(at))
+		elif starts.is_empty():
+			assert_lt(pad.angle_to(at) * crew.surface.radius, 0.05, "the actual pad is free")
+		for earlier: Vector3 in starts:
+			assert_gt(earlier.angle_to(at) * crew.surface.radius, 1.35, "clear space between workers")
+		assert_gt(crew._focus_dist(at), 1.1, "leave Lumi room to use the Bay")
+		starts.append(at)
+	var saved := crew.to_dict()
+	if yard_case == "budget":
+		assert_eq(crew.near_count(), 1, "even records have their own start position")
+	else:
+		_run(crew, 1.7, 0.05)
+		for i: int in starts.size():
+			var at := crew.unit_dir(crew.units[i])
+			for j: int in i:
+				assert_gt(at.angle_to(crew.unit_dir(crew.units[j])) * crew.surface.radius, 1.2, "clear through the greeting")
+	crew.from_dict(saved)
+	for i: int in starts.size():
+		assert_lt(crew.unit_dir(crew.units[i]).angle_to(starts[i]) * crew.surface.radius, 0.05)
+		assert_ne(crew.units[i].mode, "hello", "Continue cannot replay an introduction")
+	GameState.flags = old[0]
+	GameState.stats = old[1]
+	GameState.currencies = old[2]
+	JunkCube.planet_radius = old[3]
+	await get_tree().process_frame
 
 
 func test_more_robots_clean_faster_and_the_readout_says_so() -> void:
@@ -434,3 +693,86 @@ func test_mk_tier_shows_as_rank_pips_and_in_its_line() -> void:
 	var w: Dictionary = _world()
 	var u: Dictionary = (w["crew"] as SphereCrew).spawn("scoopie", 1, 100)
 	assert_true(CrewTalk.look_text(w["crew"], u).contains(Economy.tier_name(1)), CrewTalk.look_text(w["crew"], u))
+	# The old rank strip is detached immediately and freed at frame end.
+	await get_tree().process_frame
+	await get_tree().process_frame
+	assert_false(is_instance_valid(rk), "the old rank strip was released")
+
+
+func test_multibot_keeps_hauling_after_continue_and_in_telescope() -> void:
+	var crew: SphereCrew = _world()["crew"]
+	crew.spawn("scoopie", 0, 100)
+	crew.spawn("multibot", 0, 100)["role"] = "haul"
+	var saved := crew.to_dict()
+	crew.from_dict(saved)
+	assert_eq(crew.robots()[1]["role"], "haul")
+	assert_eq(SphereRobotKinds.role_of("multibot"), "clean", "pre-role saves still clean")
+	assert_eq(SphereRobotKinds.role_of("scoopie", "haul"), "clean", "specialists keep their job")
+	saved["robots"][0]["unit_rate"] = 2.0
+	saved["robots"][0]["efficiency"] = 1.0
+	var snap := RemoteProgress.globe_snapshot({}, {"robots": saved, "crew_regions": {"pct": [0, 1], "hubs": {}}})
+	var fleet: Array = snap["robots"]
+	var work := CrewRate.fleet_work(fleet, 10.0)
+	assert_eq(work["units"], 20.0, "the hauler does no scooping and the telescope reads the saved rate")
+	assert_eq(work["cubes"], 15.0, "the Multibot delivers the cleaner's bales")
+	assert_eq(SphereWork.split_roles(fleet)[1].size(), 1, "it also hauls for skimmers")
+	fleet.reverse()
+	assert_eq(CrewRate.fleet_work(fleet, 10.0)["cubes"], 15.0, "a hauler first in the roster does not set the price")
+	assert_eq(SphereRobotKinds.saved_role({"type": "multibot", "carry": [8.0]}), "haul")
+
+
+func test_command_tracks_a_requested_worker_from_empty_and_busy_yards() -> void:
+	var old := GameState.flags
+	GameState.flags = {}
+	var w := _world()
+	var crew: SphereCrew = w.crew
+	var far := _far_hub()
+	crew.hubs = PackedInt32Array([100, far])
+	var yard := RolloutYard.new()
+	add_child_autofree(yard)
+	yard.fleet = SphereFleet.new()
+	yard.add_child(yard.fleet)
+	yard.fleet.crew = crew
+	crew.world = yard
+	var fab := BotFabricator.new()
+	fab.name = "BotFabricator"
+	fab.world = yard
+	yard.add_child(fab)
+	fab.set_process(false)
+	var cmd: SphereCommand = autofree(SphereCommand.new())
+	cmd.crew = crew
+	cmd.surface = w.surface
+	var unit := crew.spawn("haulbug", 0, far, far)
+	var state := BotFabricator.state("verdance")
+	state.built = true
+	state.latest_request = {"slot": unit.slot, "hub": far, "name": unit.name, "type": unit.type, "site": 1}
+	unit.mode = "hello"
+	var rows := CommandOverlay.card_lines(cmd)
+	var activity := rows.map(func(row: Dictionary) -> String: return str(row.text))
+	assert_has(activity, "%s  →  %s" % [unit.name, HubPlan.hub_name("verdance", 1)])
+	assert_has(activity, tr("Just built. Looking around."))
+	crew.spawn("scoopie", 0, 100)
+	unit.mode = "to_depot"
+	rows = CommandOverlay.card_lines(cmd)
+	activity = rows.map(func(row: Dictionary) -> String: return str(row.text))
+	assert_has(activity, tr("Carrying bales home."))
+	assert_false(activity.has(tr("Just built. Looking around.")))
+	var short := CommandOverlay.card_lines(cmd, 198)
+	var height := 14.0
+	for row: Dictionary in short:
+		height += CommandOverlay._row_height(row)
+	assert_lte(height, 198.0)
+	assert_eq(short.back().text, rows.back().text, "a short card keeps the other yard")
+	unit.hub = 100
+	assert_true(CommandOverlay._dispatch(crew).is_empty(), "the worker left its assigned yard")
+	GameState.flags = old
+
+
+func test_hover_label_avoids_command_card_and_paint_hints() -> void:
+	var card := Rect2(22, 96, 375, 406)
+	var screen := Vector2(1280, 720)
+	for point: Vector2 in [Vector2(0, 0), Vector2(90, 152), Vector2(1279, 719)]:
+		var box := CommandOverlay._look_rect(point, 350, screen, card)
+		assert_false(box.intersects(card))
+		assert_gte(box.position.y, 86.0)
+		assert_true(Rect2(Vector2.ZERO, screen).encloses(box))

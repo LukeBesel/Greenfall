@@ -4,12 +4,15 @@ extends Node3D
 ## still lying in them gets a small floating marker (one MultiMesh, per-instance colour) that
 ## pops in as the ring passes, bobs for a few seconds and fades. Pieces too big for Lumi's lift
 ## right now get an amber marker instead of cyan (see GlimScan.too_big).
+## For early Parts shortfalls and metal requests, manual scans use purple diamonds.
 
 const MAX_MARKERS: int = 512
 const HOLD_S: float = 4.5
 const RING_SPEED: float = 9.0  # m/s
 const COL_OK := Color(0.35, 0.95, 1.0)
 const COL_BIG := Color(1.0, 0.62, 0.22)
+const COL_METAL := Color(0.86, 0.32, 1.0)
+const GEM_HEIGHT := 0.22
 
 var field: HexField
 var world: Node
@@ -20,6 +23,7 @@ var _mmi: MultiMeshInstance3D
 var _pids := PackedInt32Array()
 var _delay := PackedFloat32Array()
 var _big := PackedByteArray()
+var _metal := PackedByteArray()
 var _t: float = -1.0
 var _origin := Vector3.ZERO
 var _reach: float = 0.0
@@ -35,9 +39,9 @@ uniform float radius = 1.0;
 uniform float width = 0.35;
 uniform float fade = 1.0;
 varying vec3 wp;
-void vertex() { wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz - MODEL_MATRIX[3].xyz; }
+void vertex() { wp = (MODEL_MATRIX * vec4(VERTEX, 0.0)).xyz; }
 void fragment() {
-	float d = length(wp.xz);
+	float d = length(wp);
 	float band = 1.0 - smoothstep(0.0, width, abs(d - radius));
 	float trail = smoothstep(radius - width * 6.0, radius, d) * step(d, radius) * 0.18;
 	float a = (band * 0.9 + trail) * fade;
@@ -46,11 +50,12 @@ void fragment() {
 }
 """
 
+## Adding the colour of both faces over bright ground washes every tip white.
 const MARK_SHADER := """
 shader_type spatial;
-render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled;
+render_mode unshaded, blend_mix, depth_draw_never, cull_disabled, shadows_disabled;
 void fragment() {
-	ALBEDO = COLOR.rgb * COLOR.a * 1.6;
+	ALBEDO = COLOR.rgb;
 	ALPHA = COLOR.a;
 }
 """
@@ -69,11 +74,11 @@ func _ready() -> void:
 	_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_ring.visible = false
 	add_child(_ring)
-	# Marker: a small double cone (a gem / chevron), shared by every piece.
+	# One cone for a chevron, two for a diamond.
 	var gem := CylinderMesh.new()
 	gem.top_radius = 0.0
 	gem.bottom_radius = 0.11
-	gem.height = 0.22
+	gem.height = GEM_HEIGHT
 	gem.radial_segments = 4
 	gem.rings = 1
 	var mm_mat := ShaderMaterial.new()
@@ -100,7 +105,7 @@ static func too_big(_world: Node, f: HexField, pid: int) -> bool:
 
 
 ## The pieces still lying in `hexes` (alive, not locked), for the markers.
-static func remaining(f: HexField, hexes: Array[int]) -> PackedInt32Array:
+static func remaining(f: HexField, hexes: Array[int], limit: int = 0) -> PackedInt32Array:
 	var out := PackedInt32Array()
 	for h: int in hexes:
 		if h < 0 or f.is_clean(h) or f.locked.has(h):
@@ -108,27 +113,42 @@ static func remaining(f: HexField, hexes: Array[int]) -> PackedInt32Array:
 		for pid: int in f.hex_pieces[h]:
 			if f.piece_alive[pid] == 1:
 				out.append(pid)
+				if out.size() == limit:
+					return out
 	return out
 
 
+## Never promise a metal mark outside the current ring or marker budget.
+func can_mark_metal(hexes: Array[int], kind: int) -> bool:
+	for pid: int in remaining(field, hexes, MAX_MARKERS):
+		if field.piece_type[pid] == kind and not too_big(world, field, pid):
+			return true
+	return false
+
+
 ## Start a pulse from `origin` over `hexes`. Returns how many pieces were marked.
-func pulse(origin: Vector3, hexes: Array[int]) -> int:
+func pulse(origin: Vector3, hexes: Array[int], metal_kind: int = -1) -> int:
 	if field == null:
 		return 0
 	_origin = origin
-	_pids = remaining(field, hexes)
-	if _pids.size() > MAX_MARKERS:
-		_pids.resize(MAX_MARKERS)
+	_pids = remaining(field, hexes, MAX_MARKERS)
 	_delay.resize(_pids.size())
 	_big.resize(_pids.size())
+	_metal.resize(_pids.size())
+	var instances := _pids.size()
 	_reach = 0.0
 	last_big = 0
 	for i: int in _pids.size():
-		var d: float = Vector2(field.piece_pos[_pids[i]].x - origin.x, field.piece_pos[_pids[i]].z - origin.z).length()
+		var d := OrbitUp.ground_dist(origin, field.piece_pos[_pids[i]])
 		_delay[i] = d / RING_SPEED
 		_reach = maxf(_reach, d)
 		_big[i] = 1 if too_big(world, field, _pids[i]) else 0
 		last_big += _big[i]
+		_metal[i] = 1 if metal_kind >= 0 and _big[i] == 0 and field.piece_type[_pids[i]] == metal_kind else 0
+		instances += _metal[i]
+	if instances > _mm.instance_count:
+		_mm.instance_count = MAX_MARKERS * 2
+		_mm.visible_instance_count = 0
 	for h: int in hexes:  # the ring covers the scanned hexes even when they're empty
 		if h >= 0:
 			_reach = maxf(_reach, OrbitUp.ground_dist(origin, field.hex_center(h)) + field.hex_size)  # [orbB]
@@ -148,6 +168,39 @@ func active() -> bool:
 	return _t >= 0.0
 
 
+## A precise empty-chest press can aim past scrap at the side of the scoop.
+## If a diamond competes with a different material, a direct aim wins
+## either way. Keep the usual reach, spread, locks and lift limits.
+func marked_sort_target(ordinary: int, origin: Vector3, aim: Vector3, reach: float, width: float, lift: int) -> int:
+	if not active() or not _metal.has(1) or not Contracts.metal_request_active():
+		return ordinary
+	var pid := Pace.find_scoop_target(field, origin, aim, reach, minf(width, 0.16), lift)
+	if pid < 0 or pid == ordinary or (field.piece_pos[pid] - origin).dot(aim) <= 0.0:
+		return ordinary
+	return pid if _visible_diamond(pid) or _visible_diamond(ordinary) else ordinary
+
+
+func _visible_diamond(pid: int) -> bool:
+	var index := _pids.find(pid)
+	if index < 0 or _metal[index] == 0:
+		return false
+	var age := _t - _delay[index]
+	return age > 0.0 and age < HOLD_S
+
+
+## The gem's tip points down along the local up axis, including on the
+## equator. Flip the cone before rotating it into the surface frame.
+static func marker_transform(p: Vector3, top: float, pid: int, age: float, t: float, still: bool) -> Transform3D:
+	var pop := 1.0 if still else 1.0 + 0.6 * exp(-age * 7.0)
+	var bob := 0.0 if still else sin(t * 3.0 + float(pid) * 0.7) * 0.06
+	var angle := 0.0 if still else t * 2.2 + float(pid)
+	var up := OrbitUp.up(p)
+	var axes := Basis(Vector3.UP, angle).scaled(Vector3(pop, -pop, pop))
+	if OrbitUp.on_globe():
+		axes = SphereGrid.frame(up) * axes
+	return Transform3D(axes, p + up * (top + bob))
+
+
 func _process(delta: float) -> void:
 	if _t < 0.0:
 		return
@@ -162,6 +215,7 @@ func _process(delta: float) -> void:
 		_ring_mat.set_shader_parameter("width", 0.35)
 		_ring_mat.set_shader_parameter("fade", 1.0 - smoothstep(_reach * 0.75, _reach + 1.5, r))
 	var shown: int = 0
+	var metal_color := UITheme.OKABE_PURPLE if UITheme.colorblind() else COL_METAL
 	for i: int in _pids.size():
 		var pid: int = _pids[i]
 		var age: float = _t - _delay[i]
@@ -171,16 +225,22 @@ func _process(delta: float) -> void:
 		var a: float = minf(1.0, age * 5.0) * (1.0 - smoothstep(life - 1.0, life, age))
 		if a <= 0.0:
 			continue
-		var pop: float = 1.0 + 0.6 * exp(-age * 7.0)  # a small pop as the ring passes
 		var p: Vector3 = field.piece_pos[pid]
 		var top: float = 0.55 + clampf(field.visual_vol(pid), 0.0, 2.0) * 0.5  # [orbB] how big it looks
-		var xf := Transform3D(Basis(Vector3.UP, _t * 2.2 + float(pid)).scaled(Vector3(pop, -pop, pop)),
-			Vector3(p.x, p.y + top + sin(_t * 3.0 + float(pid) * 0.7) * 0.06, p.z))  # point down at the piece
-		if OrbitUp.on_globe():  # [orbB] above the piece along its local up
-			var pu: Vector3 = p.normalized()
-			xf = Transform3D((SphereGrid.frame(pu) * Basis(Vector3.UP, _t * 2.2 + float(pid))).scaled(Vector3(pop, -pop, pop)), p + pu * (top + sin(_t * 3.0 + float(pid) * 0.7) * 0.06))
-		_mm.set_instance_transform(shown, xf)
+		var pose := marker_transform(p, top, pid, age, _t, Settings.reduced_motion)
 		var c: Color = COL_BIG if _big[i] == 1 else COL_OK
+		if _metal[i] == 1:
+			# Mirror the tipped cone across its base for a taller diamond.
+			# Its silhouette works without colour and follows the local up.
+			pose.basis = pose.basis.scaled(Vector3.ONE * 1.35)
+			var cap := pose
+			cap.origin -= pose.basis.y * GEM_HEIGHT
+			cap.basis.y = -pose.basis.y
+			_mm.set_instance_transform(shown, cap)
+			_mm.set_instance_color(shown, Color(metal_color.lightened(0.28), a))
+			shown += 1
+			c = metal_color
+		_mm.set_instance_transform(shown, pose)
 		c.a = a
 		_mm.set_instance_color(shown, c)
 		shown += 1

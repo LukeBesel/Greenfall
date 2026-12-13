@@ -128,8 +128,15 @@ static func _all_reach(reach_at: Callable, c: Vector3, rad: float) -> bool:
 	return true
 
 
-static func audit(p: SitePrefab, terrain: SphereTerrain, only: Node = null) -> Dictionary:
+## Empty means the site or the particular set of colliders went away.
+## A proposed landing point lets fix_anchors test a move before publishing it.
+static func audit(p: SitePrefab, terrain: SphereTerrain, only: Node = null, landing: Vector3 = Vector3.INF) -> Dictionary:
+	if not _alive(p) or not _alive(p.content) or terrain == null:
+		return {}
+	var content := p.content
 	var own: Node = only if only else p
+	if not _alive(own):
+		return {}
 	var space: PhysicsDirectSpaceState3D = p.get_world_3d().direct_space_state
 	var shape := BoxShape3D.new()
 	shape.size = BOX - Vector3(0.06, 0.06, 0.06)
@@ -203,7 +210,7 @@ static func audit(p: SitePrefab, terrain: SphereTerrain, only: Node = null) -> D
 					_dbg["other:" + nm2] = int(_dbg.get("other:" + nm2, 0)) + 1
 		state[idx] = 1 if ok else 2
 		return ok
-	var start_l: Vector3 = p.anchor_local("rocket_pad") * Vector3(4.5, 0, 3.0)
+	var start_l: Vector3 = landing if landing.is_finite() else p.anchor_local("rocket_pad") * Vector3(4.5, 0, 3.0)
 	var s0: int = to_idx.call(start_l.x, start_l.z)
 	var reach: int = 0
 	if s0 >= 0 and free.call(s0):
@@ -214,8 +221,8 @@ static func audit(p: SitePrefab, terrain: SphereTerrain, only: Node = null) -> D
 		while not stack.is_empty():
 			if (reach & 63) == 0 and _due():  # [orbE] hand frames back (loading screen or gameplay budget)
 				await _pause("site audit")
-				if not _alive(p):
-					return {}  # the site went away while we waited
+				if not _same_build(p, content) or not _alive(own):
+					return {}
 			var c: int = stack[stack.size() - 1]
 			stack.resize(stack.size() - 1)
 			reach += 1
@@ -390,7 +397,13 @@ static func _due() -> bool:
 
 
 static func _alive(p: Variant) -> bool:  # Variant: a freed site can't be passed as a Node
-	return is_instance_valid(p) and (p as Node).is_inside_tree()
+	return is_instance_valid(p) and (p as Node).is_inside_tree() and not (p as Node).is_queued_for_deletion()
+
+
+## A stage change can replace Content while the same SitePrefab and
+## its marker nodes remain in the tree. A previous flood no longer applies.
+static func _same_build(p: Variant, content: Variant) -> bool:
+	return _alive(p) and _alive(content) and p.content == content
 
 
 static func _pause(at: String) -> void:
@@ -402,27 +415,67 @@ static func _pause(at: String) -> void:
 	_since = Time.get_ticks_usec()
 
 
+## Only handed from the anchor probe to the yard on the same call stack.
+## The yard normally queries the whole prefab. The anchor probe queries
+## Content only, so even one separate collider requires a fresh pass.
+class LandingWalk:
+	var content: Node3D
+	var terrain: SphereTerrain
+	var pose: Transform3D
+	var pad: Transform3D
+	var grid: Dictionary
+
+	func grid_for(p: SitePrefab, ground: SphereTerrain) -> Dictionary:
+		if grid.is_empty() or ground != terrain or not SiteReach._same_build(p, content):
+			return {}
+		if p.global_transform != pose or p.anchor_local("rocket_pad") != pad:
+			return {}
+		for body: Node in p.find_children("*", "PhysicsBody3D", true, false):
+			if not content.is_ancestor_of(body):
+				return {}
+		return grid
+
+
 ## [orbE] A coroutine: behind the globe's loading screen it yields between candidate spots (the
 ## yard's 16 machines took ~5 s of flood fills in one frame on Anvil); without a BuildBudget it
 ## runs straight through, exactly as before.
-static func fix_anchors(p: SitePrefab, terrain: SphereTerrain) -> PackedStringArray:
-	var moved := PackedStringArray()
+static func fix_anchors(p: SitePrefab, terrain: SphereTerrain, walk: LandingWalk = null) -> PackedStringArray:
+	# A freshly re-dressed site may still be waiting for its initial probe.
+	# Give its replacement a fresh pass, with a bound for repeated rebuilds.
+	for attempt: int in 2:
+		if not _alive(p) or not _alive(p.content) or terrain == null:
+			break
+		var content := p.content
+		var moved := await _fix_build(p, terrain, content, walk)
+		if _same_build(p, content):
+			return moved
+		if attempt == 0 and _alive(p):
+			# As in the first footprint probe, let the new bodies reach physics.
+			await p.get_tree().physics_frame
+	return PackedStringArray()
+
+
+static func _fix_build(p: SitePrefab, terrain: SphereTerrain, content: Node3D, walk: LandingWalk) -> PackedStringArray:
+	# Keep all proposals local until the same build has passed both searches.
+	var changes: Array[Dictionary] = []
 	# 1. The rocket pad: the spot Lumi steps off to must be free of the prefab's geometry.
 	var pad: Marker3D = p.anchor("rocket_pad")
-	var reserved: Array[Vector3] = []
+	var pad_xf := p.anchor_local("rocket_pad")
+	# Match HubHop._step_off even when a mooring turns with its pier.
+	var offset := pad_xf.basis * Vector3(4.5, 0, 3.0)
+	var has_pad := pad != null
 	if pad:
-		var step: Vector3 = pad.position + Vector3(4.5, 0, 3.0)
-		var to: Vector3 = nearest_free(p, terrain, step, 18.0, p.content)
+		var step := pad.position + offset
+		var to := nearest_free(p, terrain, step, 18.0, content)
 		if to.distance_to(step) > 0.01:
-			pad.position = to - Vector3(4.5, 0, 3.0)
-			moved.append("rocket_pad")
-		reserved.append(pad.position)
-		reserved.append(pad.position + Vector3(4.5, 0, 3.0))
+			pad_xf.origin = to - offset
+			changes.append({"name": "rocket_pad", "marker": pad, "pos": pad_xf.origin})
 	# 2. Every other anchor: on ground Lumi can reach from there (a raft's deck, not the sea), clear
 	# of the prefab's geometry and of the other machines' footprints with a walking lane between.
-	var r: Dictionary = await audit(p, terrain, p.content)  # [orbE] a coroutine (yields behind the loader)
-	if r.is_empty() or not _alive(p):
-		return moved
+	var pose := p.global_transform
+	var r: Dictionary = await audit(p, terrain, content, pad_xf.origin + offset)
+	if r.is_empty() or not _same_build(p, content):
+		return PackedStringArray()
 	var state: PackedByteArray = r["state"]
 	var n: int = r["n"]
 	var reach_at := func(l: Vector3) -> bool:
@@ -430,8 +483,9 @@ static func fix_anchors(p: SitePrefab, terrain: SphereTerrain) -> PackedStringAr
 		var iz: int = int(round((l.z + HALF_M) / STEP))
 		return ix >= 0 and iz >= 0 and ix < n and iz < n and state[iz * n + ix] == 3
 	var placed: Array = []  # [pos, radius]
-	if pad:
-		placed.append([pad.position + Vector3(4.5, 0, 3.0), 1.2])  # Lumi's landing spot
+	var land := pad_xf.origin + offset if has_pad else Vector3.ZERO
+	if has_pad:
+		placed.append([land, 1.2])  # Lumi's landing spot
 	var spaced := func(l: Vector3, rad: float) -> bool:
 		for q: Array in placed:
 			var qp: Vector3 = q[0]
@@ -450,19 +504,21 @@ static func fix_anchors(p: SitePrefab, terrain: SphereTerrain) -> PackedStringAr
 	todo.sort_custom(func(x: String, y: String) -> bool: return foot(x) > foot(y))  # big machines first
 	for nm: String in todo:  # pass 2: the rest go to the nearest reachable spot with room
 		var m: Marker3D = p.anchor(nm)
+		if not _alive(m):
+			return PackedStringArray()
 		var at: Vector3 = m.position
 		var rad: float = foot(nm)
 		var rr: float = STEP
 		var found: bool = false
-		var land: Vector3 = pad.position + Vector3(4.5, 0, 3.0) if pad else Vector3.ZERO
+		var chosen := at
 		var before: Array = []  # [orbE] what's reached with the anchors placed so far: fixed during this search, flood-filled once (was per candidate)
 		while rr <= HALF_M and not found:
 			var k_n: int = maxi(8, int(TAU * rr / STEP))
 			for k: int in k_n:
 				if _due():  # [orbE]
 					await _pause("site reach")
-					if not _alive(p):
-						return moved
+					if not _same_build(p, content) or not _alive(m):
+						return PackedStringArray()
 				var a: float = TAU * k / k_n
 				var c := at + Vector3(cos(a) * rr, 0, sin(a) * rr)
 				if _all_reach(reach_at, c, rad) and spaced.call(c, rad):
@@ -471,15 +527,28 @@ static func fix_anchors(p: SitePrefab, terrain: SphereTerrain) -> PackedStringAr
 					if before.is_empty():
 						before = _reached(state, n, placed, land)
 					if _no_worse(before, _reached(state, n, trial, land)):
-						m.position = c
+						chosen = c
 						found = true
 						break
 			rr += STEP
 		if found:
-			moved.append(nm)
+			changes.append({"name": nm, "marker": m, "pos": chosen})
 		if DevHooks.has("reach-debug"):
-			print("[reach-fix] %s r=%.1f %s at (%.1f, %.1f)" % [nm, rad, "placed" if found else "NO ROOM", m.position.x, m.position.z])
-		placed.append([m.position, rad])
+			print("[reach-fix] %s r=%.1f %s at (%.1f, %.1f)" % [nm, rad, "placed" if found else "NO ROOM", chosen.x, chosen.z])
+		placed.append([chosen, rad])
+	for change: Dictionary in changes:
+		if not _alive(change.marker) or p.anchor(change.name) != change.marker:
+			return PackedStringArray()
+	var moved := PackedStringArray()
+	for change: Dictionary in changes:
+		change.marker.position = change.pos
+		moved.append(change.name)
 	if not moved.is_empty():
 		p.anchors_moved.emit(moved)
+	if walk and has_pad and _same_build(p, content):
+		walk.content = content
+		walk.terrain = terrain
+		walk.pose = pose
+		walk.pad = pad_xf
+		walk.grid = {"state": state, "n": n}
 	return moved

@@ -943,7 +943,7 @@ static func run_views(so: SliceOrbit) -> void:
 		var sky: Variant = so.w.get("sky_director")
 		if sky is SkyDirector:
 			(sky as SkyDirector).time_of_day = float(v[3])
-			(sky as SkyDirector).spin = SkyDirector.spin_for_local_time(float(v[3]), patch.global_position)
+			(sky as SkyDirector).spin = (sky as SkyDirector).phase_for(float(v[3]), patch.global_position)
 			(sky as SkyDirector).frozen = true
 		await DevHooks.wait_wall_for(DevHooks.get_f("art-guard-view-wait", 6.0))
 		for k: int in 4:

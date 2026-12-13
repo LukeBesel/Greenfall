@@ -7,6 +7,7 @@ extends RefCounted
 ##
 ## Design (GameState.flags["robot_designs"][type_id]):
 ##   {"parts": {slot: part_id}  (Robot Builder parts; owned parts fit every robot),
+##    "theme": "" | Lumi design id (paint, native tool finish, head accessory and default lights),
 ##    "livery": "" | livery id (the fleet paints won from Requests: underglow, pennant, halo),
 ##    "glow": "" | glow id (data below: recolours the robot's light strips)}
 ## A type with no design keeps the stock look (and the old fleet-wide livery, if one is equipped).
@@ -17,6 +18,8 @@ const GLOWS: Array = [
 	["rose", "Rose", "#ff6f9a"], ["violet", "Violet", "#b98cff"], ["white", "Moonlight", "#e8f0ff"],
 ]
 # l10n:end
+## Each light swatch is recovered with its matching suit.
+const GLOW_THEMES := {"cyan": "aurora", "mint": "sprout", "amber": "bolt", "rose": "pixel", "violet": "nova", "white": "patch"}
 
 
 static func _all() -> Dictionary:
@@ -28,12 +31,35 @@ static func _all() -> Dictionary:
 
 
 static func of(type_id: String) -> Dictionary:
-	var d: Variant = _all().get(type_id, {})
+	# Looking up a design for a preview or a stock robot must not create save state.
+	var designs: Variant = GameState.flags.get("robot_designs")
+	if not designs is Dictionary:
+		return {}
+	var d: Variant = (designs as Dictionary).get(type_id, {})
 	return d if d is Dictionary else {}
 
 
 static func parts(type_id: String) -> Dictionary:
 	return of(type_id).get("parts", {})
+
+
+## Designs are earned once for the crew. Wearing one here never changes Lumi's bonus.
+static func theme_unlocked(id: String) -> bool:
+	return LockerCabinet.owned() and (id == "" or (not Designs.def(id).is_empty() and Designs.is_unlocked(id)))
+
+
+static func theme_for(type_id: String) -> String:
+	# A worn design still travels with its crew to a planet without a local Locker.
+	var id: String = str(of(type_id).get("theme", ""))
+	return id if id != "" and not Designs.def(id).is_empty() and Designs.is_unlocked(id) else ""
+
+
+static func set_theme(fleet: Fleet, type_id: String, id: String) -> bool:
+	return set_field(fleet, type_id, "theme", id)
+
+
+static func glow_unlocked(id: String) -> bool:
+	return LockerCabinet.owned() and (id == "" or (GLOW_THEMES.has(id) and theme_unlocked(GLOW_THEMES[id])))
 
 
 static func glow_color(id: String) -> Color:
@@ -44,7 +70,26 @@ static func glow_color(id: String) -> Color:
 
 
 ## Changes one field of a type's design and puts it on every robot of that type now.
-static func set_field(fleet: Fleet, type_id: String, key: String, value: Variant) -> void:
+static func set_field(fleet: Fleet, type_id: String, key: String, value: Variant) -> bool:
+	if not Economy.robots.has(type_id) or not LockerCabinet.owned() or not value is String:
+		return false
+	match key:
+		"theme":
+			if not theme_unlocked(value):
+				return false
+		"glow":
+			if not glow_unlocked(value):
+				return false
+		"livery":
+			if value != "" and (Contracts.shop_item(value).is_empty() or value not in Contracts.owned()):
+				return false
+		_:
+			return false
+	_wear(fleet, type_id, key, value)
+	return true
+
+
+static func _wear(fleet: Fleet, type_id: String, key: String, value: Variant) -> void:
 	var d: Dictionary = of(type_id).duplicate(true)
 	d[key] = value
 	_all()[type_id] = d
@@ -54,6 +99,8 @@ static func set_field(fleet: Fleet, type_id: String, key: String, value: Variant
 
 ## Fits a Builder part ("" = stock) into a slot of a type's design. Returns "" or why not.
 static func set_part(fleet: Fleet, type_id: String, slot: String, part_id: String) -> String:
+	if not LockerCabinet.owned() or not Economy.robots.has(type_id):
+		return TranslationServer.translate("Not unlocked yet")
 	if part_id != "":
 		var p: Dictionary = RobotBuilder.part(part_id)
 		if p.is_empty() or str(p.get("slot", "")) != slot:
@@ -68,7 +115,7 @@ static func set_part(fleet: Fleet, type_id: String, slot: String, part_id: Strin
 	else:
 		ps[slot] = part_id
 		GameState.inc_stat("builder_parts_fitted")
-	set_field(fleet, type_id, "parts", ps)
+	_wear(fleet, type_id, "parts", ps)
 	RobotBuilder.note_build(ps)
 	return ""
 
@@ -77,9 +124,32 @@ static func set_part(fleet: Fleet, type_id: String, slot: String, part_id: Strin
 static func apply_type(fleet: Fleet, type_id: String) -> void:
 	if fleet == null:
 		return
+	if fleet is SphereFleet:
+		# Only visible units have a visual. Far records read this job's design on promotion.
+		var crew: SphereCrew = (fleet as SphereFleet).crew
+		if crew == null:
+			return
+		for unit: Dictionary in crew.robots():
+			if unit["type"] != type_id:
+				continue
+			var bot := unit.get("bot") as SphereBot
+			if not is_instance_valid(bot) or not bot.visual is RobotVisual:
+				continue
+			var v := bot.visual as RobotVisual
+			v.build(type_id, v.look)
+			dress_sphere(bot, v, type_id, int(unit["tier"]))
+			var badge := bot.get_node_or_null("Badge") as BotBadge
+			if badge != null:
+				badge.position.y = BotBadge.top_of(v) + 0.22
+		return
 	for r: Robot in fleet.robots():
 		if r.type_id == type_id:
-			apply(r)
+			# Refresh even when there are no Builder parts. Switching back to stock has
+			# to remove the old shell, head accessory and manually overridden lights.
+			if of(type_id).has("parts"):
+				apply(r)
+			elif r.visual != null:
+				r.rebuild_visual()
 	Liveries.sync(fleet)
 
 
@@ -93,16 +163,20 @@ static func apply(r: Robot) -> void:
 
 ## Called after a robot's visual is (re)built: the type's glow colour on its light strips.
 static func after_visual(r: Robot) -> void:
-	var gid: String = str(of(r.type_id).get("glow", ""))
-	if gid == "" or r.visual == null:
-		return
+	apply_glow(r.visual, str(of(r.type_id).get("glow", "")))
+
+
+static func apply_glow(visual: Node3D, gid: String) -> void:
 	var col: Color = glow_color(gid)
-	var mats: Variant = r.visual.get("_glow_mats")
-	if mats is Array:
-		for m: Variant in mats:
-			if m is StandardMaterial3D:
-				(m as StandardMaterial3D).emission = col
-				(m as StandardMaterial3D).albedo_color = col.darkened(0.3)
+	if col.a == 0.0 or not visual is RobotVisual:
+		return
+	var v := visual as RobotVisual
+	for m: StandardMaterial3D in v._glow_mats:
+		m.emission = col
+		m.albedo_color = col.darkened(0.3)
+	if v._worker:
+		v._far_mat.set_shader_parameter("glow", col)
+		v._tint_ground()
 
 
 ## The livery a robot wears: its type's choice if the design has one, else the fleet-wide one.
@@ -138,12 +212,4 @@ static func dress_sphere(body: Node3D, visual: Node3D, type_id: String, _tier: i
 		return
 	if of(type_id).has("parts") and visual is RobotVisual:
 		RobotKit.fit(visual as RobotVisual, parts(type_id), str(Economy.robots.get(type_id, {}).get("role", "clean")))
-	var gid: String = str(of(type_id).get("glow", ""))
-	if gid != "":
-		var col: Color = glow_color(gid)
-		var mats: Variant = visual.get("_glow_mats")
-		if mats is Array:
-			for m: Variant in mats:
-				if m is StandardMaterial3D:
-					(m as StandardMaterial3D).emission = col
-					(m as StandardMaterial3D).albedo_color = col.darkened(0.3)
+	apply_glow(visual, str(of(type_id).get("glow", "")))

@@ -70,6 +70,18 @@ func test_cubes_keep_their_fractions() -> void:
 	assert_almost_eq(GameState.get_currency("cubes").to_float(), 1.5, 0.0001, "cubes are money, not things: unchanged")
 
 
+func test_large_parts_payment_never_consumes_an_unfinished_part() -> void:
+	var price := BigNum.from_float(1.0e12)
+	GameState.add_currency("parts", price)
+	GameState.add_currency("parts", BigNum.from_float(0.9999999))
+	assert_false(GameState.can_afford("parts", price.add_f(1.0)))
+	assert_true(GameState.spend("parts", price))
+	assert_true(GameState.get_currency("parts").is_zero())
+	assert_almost_eq(float(GameState.flags.whole_carry.parts), 0.9999999, 0.00000000001)
+	GameState.add_currency("parts", BigNum.from_float(0.0000001))
+	assert_eq(GameState.get_currency("parts").to_float(), 1.0)
+
+
 func test_an_old_save_with_half_a_seed_loads_whole() -> void:
 	var d: Dictionary = GameState.to_dict()
 	d["currencies"] = {"seeds": BigNum.from_float(2.5).serialize(), "parts": BigNum.from_float(30.3).serialize(), "cubes": BigNum.from_float(10.5).serialize()}
@@ -211,11 +223,26 @@ func test_base_one_comes_before_the_first_flight() -> void:
 	assert_eq(str(sh["sets_flag"]), str(YardBuilds.def("shuttle")["requires_flag"]), "the step is what asks for the rocket")
 
 
-## [playtest] The card says "Build the rocket"; when it stands on Garden Row's pad, its reveal label and
-## toast read the build's name (ShuttleBuild._finish: "%s built."), and that said "Shuttle". Player words:
-## rocket.
-func test_the_built_rocket_is_called_a_rocket() -> void:
-	assert_eq(str(YardBuilds.def("shuttle").get("name", "")), "Rocket", "the reveal and the toast say 'Rocket built.'")
+func test_the_built_rocket_is_named_on_the_pad_without_a_second_notice() -> void:
+	var world := Node3D.new()
+	add_child_autofree(world)
+	var notices := []
+	var labels := []
+	var notify := func(text: String, _kind: String) -> void: notices.append(text)
+	var label := func(text: String, _at: Vector3) -> void: labels.append(text)
+	EventBus.toast.connect(notify)
+	MachineReveal.events.revealed.connect(label)
+	ShuttleBuild.start(world)
+	var build := world.get_node("ShuttleBuild") as ShuttleBuild
+	build._t = ShuttleBuild.BUILD_S * 0.5
+	assert_eq(build.progress(), 0.5)
+	build._finish(Vector3.UP)
+	MachineReveal.events.revealed.disconnect(label)
+	EventBus.toast.disconnect(notify)
+	assert_eq(labels, ["Rocket"])
+	assert_eq(notices, [])
+	await get_tree().process_frame
+	assert_false(ShuttleBuild.building)
 
 
 func test_shuttle_has_a_real_price_and_is_hidden_until_asked() -> void:

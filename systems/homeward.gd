@@ -4,7 +4,7 @@ extends RefCounted
 ## Five fixed planets in a set order: Verdance (world 0) and four that were strip-mined and left
 ## under its trash. Each is a world in the Cradle Mode profile (its own save slot) that restores
 ## like Verdance. The rocket's interplanetary drive (Mk V Orbital, Mk VI Interplanetary) opens them;
-## once every planet is restored, the Mk VII Homeward rocket is built at Verdance's Cradle Returns,
+## once every planet is restored, the Mk VII Homeward rocket is built at Verdance's Landing Yard,
 ## Lumi plants the last seed and launches up to the Cradle: the true ending (story/homecoming.gd).
 ##
 ## State lives in the profile (CradleMode.profile["homeward"], read and written only through
@@ -12,13 +12,19 @@ extends RefCounted
 ##   pct      {planet id: best restoration 0..1}     drive   interplanetary drive tier (0, 5, 6, 7)
 ##   relics   [relic ids]                            picks   unspent Heirloom picks (one per restored planet)
 ##   answered the Cradle answered at Verdance        launched / done  the home launch / the ending played
-##   beats    [story beat keys already played]
+##   beats    [story milestones and pending radio lines]
 ## Pure helpers (tests): planet_pct, system_pct, can_reach, drive_blocker.
 
 const PATH: String = "res://data/homeward.json"
 ## Rocket targets below this are planets (-100 - planet index); HOME is the launch to the Cradle.
 const PLANET_BASE: int = -100
 const HOME: int = -200
+## The crew can finish Verdance during boarding. Keep earning the record
+## and showing the title separate so the flight cannot eat the moment.
+const ORBIT_LOG := "verdance_first_orbit"
+const GREEN_LOG := "verdance_lights"
+const GREEN_SHOWN := "verdance_lights_seen"
+const SYSTEM_VOICE_DUE := "five_worlds_voice_pending"
 
 static var _cfg: Dictionary = {}
 
@@ -140,20 +146,39 @@ static func state() -> Dictionary:
 	return s
 
 
+## Only absorb floating point noise when combining a saved ratio and a
+## projected gain. The older 0.0001 tolerance could span several cells.
+const SHARE_EPS := 1e-10
+
+
 ## A loaded profile's homeward dict, cleaned (numbers back to ints after JSON).
 static func sanitize(d: Variant) -> Dictionary:
-	var out: Dictionary = {"pct": {}, "beats": [], "relics": [], "techs": []}
+	var out: Dictionary = {"pct": {}, "beats": [], "relics": [], "techs": [], "whole_cells": true}
 	if not (d is Dictionary):
 		return out
 	var src: Dictionary = d
+	var legacy := not bool(src.get("whole_cells", false))
 	for k: Variant in src.get("pct", {}):
-		(out["pct"] as Dictionary)[str(k)] = clampf(float(src["pct"][k]), 0.0, 1.0)
+		var credit := clampf(float(src["pct"][k]), 0.0, 1.0)
+		if legacy:
+			# Preserve a previously charted destination even if the player
+			# never flew there. Spotting it alone is not a chart.
+			var mark := leave_pct(planet_index(str(k)))
+			if mark > 0.0 and credit >= mark - 0.0001:
+				credit = maxf(credit, mark)
+		(out["pct"] as Dictionary)[str(k)] = credit
 	out["seen"] = []  # [sysmap2] planet ids spotted early by the telescope
 	for x: Variant in src.get("seen", []):
 		(out["seen"] as Array).append(str(x))
 	for k: String in ["beats", "relics", "techs"]:  # [pace2] techs: tools found on later planets
 		for x: Variant in src.get(k, []):
 			(out[k] as Array).append(str(x))
+	# Older profiles can predate tool records. A completed planet can never raise its
+	# best again, so recover its tools here without replaying the restoration rewards.
+	for pid: String in out["pct"]:
+		var source: int = planet_index(pid)
+		if source >= 0 and planet_open(source):
+			_grant_tools(pid, float(out["pct"][pid]), out["techs"], legacy)
 	out["drive"] = int(src.get("drive", 0))
 	out["rocket_tier"] = int(src.get("rocket_tier", 1))
 	out["picks"] = int(src.get("picks", 0))
@@ -180,28 +205,28 @@ static func answered() -> bool:
 	return bool(state().get("answered", false))
 
 
-## [pace2] The system (map, drives, other planets) opens with partial progress: the Cradle's
-## answer, a built Mk V, or Verdance far enough along for the Mk V gate (data: drive requires_*).
+## A first departure opens the system when the Orbital drive becomes available.
+## Previously visited worlds keep their return routes, even at zero local cleanup.
 static func system_open() -> bool:
-	if ends_here():  # [end] one planet: no system map, no "Other planets"
+	if ends_here() and current_planet() == 0:  # [end] one planet: no system map, no "Other planets"
 		return false
-	if answered() or drive() >= 5:
+	if current_planet() > 0 or world_of(1) >= 0 or drive() >= 5 or (answered() and not first_repair_route()):
 		return true
 	var d5: Dictionary = drive_def(5)
 	return not d5.is_empty() and progress_blocker(d5) == ""
 
 
-## [pace2] "" when a drive tier's partial-progress gates hold (pure on the stored percentages):
+## [pace2] "" when a drive tier's progress gates hold, including Verdance's repairs.
 ## requires_planet_pct [k, pct]: planet k restored to pct; requires_other_pct: any planet other
-## than Verdance restored to pct (its chart). 100% and relics stay optional except where a tier
-## still lists requires_relics / requires_system ([v7arc] none today: Mk VII takes requires_home).
+## than Verdance restored to pct (its chart). For Mk VII, drive_blocker
+## also checks the full home meters and all five completed surveys.
 static func progress_blocker(nd: Dictionary) -> String:
 	var pp: Variant = nd.get("requires_planet_pct")
 	if pp is Array and (pp as Array).size() >= 2:
 		var k: int = int(pp[0])
 		var need: float = float(pp[1])
-		if leave_pct(k) > 0.0:  # [planets] the planet's own clean share opens the drive, nothing else
-			return "" if leave_ready(k) else leave_text(k)
+		if leave_pct(k) > 0.0:
+			return departure_blocker(k)
 		# [pace2] or a base that far along there. [v6pace] Owner note 58: leaving a planet is not tied
 		# to cleaning it. Each planet names its own leave gate (planets[k].leave.base_level); the
 		# drive's or_base_level is the fallback.
@@ -275,18 +300,66 @@ static func leave_pct(k: int) -> float:
 ## [planets] True once planet k is clean enough to move on (its leave.pct reached on planet_clean).
 static func leave_ready(k: int) -> bool:
 	var need: float = leave_pct(k)
-	return need > 0.0 and clean_share(k) >= need - 0.0001
+	return need > 0.0 and clean_share(k) >= need - SHARE_EPS
 
 
-## [planets] The share the gates read: the live clean share (planet_clean), or the stored % when that
-## is higher (a planet whose save is not on this machine yet, an older profile).
+## Fresh Verdance globes require the five workshop receipts. Older saves may
+## have only aggregate counts. Never check local towns on another planet.
+static func first_repair_route() -> bool:
+	return bool(GameState.flags.get("verdance_repair_route", false)) and current_planet() == 0 \
+		and world_of(1) < 0 and drive() < 5
+
+
+## The HUD percentage is one requirement. WREN, the drive and the map must also
+## wait for the actual towns and fittings, regardless of the order of arrival.
+static func repair_blocker() -> String:
+	if not first_repair_route():
+		return ""
+	for e: Dictionary in HubPlan.entries("verdance"):
+		var site := int(e["site"])
+		if site == 0 or not HubPlan.is_main("verdance", site):
+			continue
+		var piece := str((e.get("piece", {}) as Dictionary).get("id", ""))
+		if not HubPlan.woken(site) or (piece != "" and not GameState.flags.get("rocket_piece_" + piece, false)) \
+				or (piece == "plates" and GameState.flags.get("rocket_frame_bent", false)):
+			return TranslationServer.translate("Wake the %s (%s)") % [HubPlan.landmark_name("verdance", site), HubPlan.hub_name("verdance", site)]
+		if piece == "repair" and not Hub.rocket_built():
+			return TranslationServer.translate("Build the rocket") + " · " + HubPlan.hub_name("verdance", site)
+	return ""
+
+
+static func departure_blocker(k: int) -> String:
+	if not leave_ready(k):
+		return leave_text(k)
+	return repair_blocker() if k == 0 else ""
+
+
+## Use the same credit for the map, telescope and gates as store_current.
+## Later tools can raise it without losing restoration earned on an older save.
 static func clean_share(k: int) -> float:
-	return maxf(stored_pct(k), planet_clean(k))
+	return maxf(stored_pct(k), minf(cap_for(k), planet_clean(k)))
 
 
-## [planets] "Clean 25% of Verdance (17% now)": the one line the gate shows while it is shut.
+## Only mark an estimate where parked work actually raised the shown
+## percentage. The active globe always has a live survey.
+static func projected(k: int) -> bool:
+	if k < 0 or k == current_planet():
+		return false
+	var wi := world_of(k)
+	if wi < 0:
+		return false
+	var w: Dictionary = CradleMode.worlds()[wi]
+	if RemoteProgress.estimate_gain(w) <= 0.0:
+		return false
+	var base := maxf(stored_pct(k), minf(cap_for(k), RemoteProgress.saved_pct(w)))
+	return clean_share(k) > base + SHARE_EPS
+
+
+## [planets] "Clean 15% of Verdance (13% now)": the one line the gate shows while it is shut.
 static func leave_text(k: int) -> String:
-	return TranslationServer.translate("Clean %d%% of %s (%d%% now)") % [int(round(leave_pct(k) * 100.0)), planet_name(k), int(floor(clean_share(k) * 100.0 + 0.0001))]
+	# Match leave_ready even when a saved share is just below the threshold.
+	var progress := floori((clean_share(k) + SHARE_EPS) * 100.0)
+	return TranslationServer.translate("Clean %d%% of %s (%d%% now)") % [roundi(leave_pct(k) * 100.0), planet_name(k), progress]
 
 
 ## Hubs of the world Lumi is on at base level `l` or better: the round planet's sites
@@ -344,8 +417,11 @@ static func tech_name(id: String) -> String:
 	return TranslationServer.translate(str(tech_def(id).get("name", id)))
 
 
-## "Deep Drill: found on Ochre" (the hint shown wherever a tech gates something).
+## Locked research and the last restoration goal use the same threshold
+## as the maps. A checked-off tool is already in the hold.
 static func tech_hint(id: String) -> String:
+	if not has_tech(id):
+		return StoryArc.tool_goal(id)
 	var pid: String = str(tech_def(id).get("planet", ""))
 	var pname: String = pid
 	for k: int in planets().size():
@@ -383,12 +459,16 @@ static func blocking_tech(k: int) -> String:
 
 ## Grants the tech found on planet k once its restoration reaches each tech's `at`. Returns new ids.
 static func grant_techs(k: int) -> Array[String]:
+	return _grant_tools(str(planet_def(k).get("id", "")), stored_pct(k), techs())
+
+
+static func _grant_tools(pid: String, fraction: float, owned: Array, legacy: bool = false) -> Array[String]:
 	var out: Array[String] = []
-	var pid: String = str(planet_def(k).get("id", ""))
+	var slack := 0.0001 if legacy else SHARE_EPS
 	for t: Dictionary in tech_defs():
 		var id: String = str(t.get("id", ""))
-		if str(t.get("planet", "")) == pid and not (id in techs()) and stored_pct(k) >= float(t.get("at", 0.25)) - 0.0001:
-			techs().append(id)
+		if str(t.get("planet", "")) == pid and not (id in owned) and fraction >= float(t.get("at", 0.25)) - slack:
+			owned.append(id)
 			out.append(id)
 	return out
 
@@ -461,7 +541,15 @@ static func system_pct() -> float:
 
 
 static func restored(k: int) -> bool:
-	return stored_pct(k) >= 0.9999
+	return stored_pct(k) >= 1.0
+
+
+## The system average can round up while one planet is still short.
+static func all_restored() -> bool:
+	for k: int in planets().size():
+		if not restored(k):
+			return false
+	return true
 
 
 ## Live restoration of the current world, if it is a system planet: the HUD's planet % (owner's
@@ -540,12 +628,21 @@ static func store_current(v: float) -> Array[int]:
 	(state()["pct"] as Dictionary)[id] = now
 	for tid: String in grant_techs(k):  # [pace2]
 		EventBus.toast.emit(TranslationServer.translate("New tech: %s. %s") % [tech_name(tid), TranslationServer.translate(str(tech_def(tid).get("desc", "")))], "story")
-	if old < 0.9999 and now >= 0.9999:
+	if old < 1.0 and now >= 1.0:
+		if k == 0 and not ends_here() and not beat_done(GREEN_LOG):
+			(state()["beats"] as Array).append(GREEN_LOG)
+		# Save the last report with the earned survey. Loading a completed
+		# profile or viewing a crew forecast never queues a new transmission.
+		if not ends_here() and not done() and drive() < 7 and all_restored() and not beat_done(SYSTEM_VOICE_DUE):
+			(state()["beats"] as Array).append(SYSTEM_VOICE_DUE)
 		out.append(k)
 		var relic: String = str(planet_def(k).get("relic", ""))
-		if relic != "" and not (relic in relics()):
+		var had_relic: bool = relic in relics()
+		if relic != "" and not had_relic:
 			relics().append(relic)
-		if k > 0:
+		# Legacy profiles could already hold a relic at 99.99%. Do not
+		# award a second pick for finishing those last few cells.
+		if k > 0 and not had_relic:
 			state()["picks"] = picks() + 1
 	mirror_stats()
 	save()
@@ -581,7 +678,7 @@ static func charted(k: int, pcts: Array) -> bool:
 	# has played (on Verdance: six stations awake; Signal Heights gives the star chart), not only at
 	# chart_at. Verdance's % is its Bloom Core charge, which is not tied to the stations.
 	if leave_pct(k - 1) > 0.0:  # [planets] the previous planet's clean share charts the way (pcts = planet_clean)
-		return float(pcts[k - 1]) >= leave_pct(k - 1) - 0.0001
+		return float(pcts[k - 1]) >= leave_pct(k - 1) - SHARE_EPS
 	var lv: Variant = leave_def(k - 1)
 	if lv is Dictionary and str((lv as Dictionary).get("chart", "")) == "leave" and beat_done(StoryArc.exit_beat(k - 1)):
 		return true
@@ -612,7 +709,19 @@ static func pct_list() -> Array:
 
 
 static func can_reach(k: int) -> bool:
-	return reach_blocker(k, drive(), pct_list()) == ""
+	return flight_blocker(k) == ""
+
+
+## Already visited planets keep their routes even if a restored save has a
+## lower local clean share. New destinations need a chart and a working ship.
+static func flight_blocker(k: int) -> String:
+	if k >= 0 and world_of(k) >= 0:
+		return ""
+	if k > 0 and first_repair_route():
+		var why := departure_blocker(0)
+		if why != "":
+			return why
+	return reach_blocker(k, drive(), pct_list())
 
 
 # --- [sysmap2] Discovery ------------------------------------------------------------------------
@@ -634,7 +743,7 @@ static func discovered_of(k: int, pcts: Array, seen: Array, visited: Array) -> b
 	var at: float = float(cfg().get("discover_at", 0.25))
 	if leave_pct(k - 1) > 0.0:  # [planets] found when the planet before it opens the way
 		at = minf(at, leave_pct(k - 1))
-	return float(pcts[k - 1]) >= at - 0.0001
+	return float(pcts[k - 1]) >= at - SHARE_EPS
 
 
 static func _visited_list() -> Array:
@@ -645,7 +754,10 @@ static func _visited_list() -> Array:
 
 
 static func discovered(k: int) -> bool:
-	return discovered_of(k, pct_list(), state().get("seen", []), _visited_list())
+	var seen: Array = state().get("seen", [])
+	if k == 1 and first_repair_route() and str(planet_def(k)["id"]) not in seen and departure_blocker(0) != "":
+		return false
+	return discovered_of(k, pct_list(), seen, _visited_list())
 
 
 ## Travel allowed: discovered, charted and the drive reaches it (or Lumi is already there).
@@ -710,11 +822,18 @@ static func drive_blocker(at_home_site: bool = false) -> String:
 		return TranslationServer.translate("Needs full fuel and power. %s") % StoryArc.meter_text()
 	if relics().size() < int(nd.get("requires_relics", 0)):
 		return TranslationServer.translate("Needs %d planet relics (%d)") % [int(nd["requires_relics"]), relics().size()]
-	if system_pct() < float(nd.get("requires_system", 0.0)) - 0.0001:
+	var required: float = float(nd.get("requires_system", 0.0))
+	if required >= 1.0:
+		if not all_restored():
+			return StoryArc.route_hint()
+	elif system_pct() < required - 0.0001:
 		return TranslationServer.translate("Restore every planet first (%d%%)") % int(floor(system_pct() * 100.0))
 	if bool(nd.get("home_only", false)) and not at_home_site:
-		return TranslationServer.translate("Build it at Verdance's Cradle Returns")
+		return TranslationServer.translate("Build it at Verdance's Landing Yard")
 	if not cost_ok(nd.get("cost", {})):
+		var need := Currencies.need_text(nd.cost, true)
+		if not need.is_empty():
+			return need
 		return TranslationServer.translate("Not enough %s or parts") % Currencies.local_unit()
 	return ""
 
@@ -725,14 +844,70 @@ static func buy_drive(at_home_site: bool = false) -> bool:
 	var nd: Dictionary = next_drive()
 	if nd.is_empty():
 		return false
-	for k: String in nd.get("cost", {}):
-		GameState.spend(_cur(k), BigNum.from_float(float(nd["cost"][k])))
-	state()["drive"] = int(nd["tier"])
-	GameState.inc_stat("drive_upgrades")
+	var tier := int(nd["tier"])
+	var cost: Dictionary = nd.get("cost", {})
+	if CradleMode.persist and not cost.is_empty():
+		if not _pay_drive(tier, cost):
+			return false
+	else:
+		_spend_drive(tier, cost)
+	state()["drive"] = tier
 	mirror_stats()
 	save()
 	EventBus.toast.emit(TranslationServer.translate("Rocket drive built: %s.") % TranslationServer.translate(str(nd["name"])), "story")
 	return true
+
+
+static func _spend_drive(tier: int, cost: Dictionary) -> void:
+	for k: String in cost:
+		GameState.spend(_cur(k), BigNum.from_float(float(cost[k])))
+	GameState.inc_stat("drive_upgrades")
+	GameState.stats["drive_tier"] = float(tier)
+
+
+## The price lives in a world, the drive in its profile. Stage only a unique
+## token there until the world has saved the payment and upgrade together.
+## An interruption on either side of that write is resolved in load_profile.
+static func _pay_drive(tier: int, cost: Dictionary) -> bool:
+	if current_planet() < 0 or SaveManager.slot != int(CradleMode.current_world().get("slot", -1)):
+		return false
+	SaveManager.finish_write()
+	var token := Crypto.new().generate_random_bytes(16).hex_encode()
+	CradleMode.profile["pending_drive"] = token
+	if token.is_empty() or not CradleMode.save_profile():
+		CradleMode.profile.erase("pending_drive")
+		return false
+	var funds := GameState.currencies.duplicate()
+	var carry: Variant = GameState.flags.get("whole_carry")
+	if carry is Dictionary:
+		carry = carry.duplicate()
+	var old := GameState.stats.duplicate()
+	var previous: Variant = GameState.flags.get("drive_payment")
+	GameState.flags["drive_payment"] = token
+	_spend_drive(tier, cost)
+	var paid := SaveManager.save_game()
+	CradleMode.profile.erase("pending_drive")
+	if paid:
+		return true
+	# A refused write must not spend a balance or count a refund as income.
+	if carry == null:
+		GameState.flags.erase("whole_carry")
+	else:
+		GameState.flags["whole_carry"] = carry
+	if previous == null:
+		GameState.flags.erase("drive_payment")
+	else:
+		GameState.flags["drive_payment"] = previous
+	for key: String in ["drive_tier", "drive_upgrades"]:
+		if old.has(key):
+			GameState.stats[key] = old[key]
+		else:
+			GameState.stats.erase(key)
+	for k: String in cost:
+		var id := _cur(k)
+		GameState.currencies[id] = funds[id]
+		EventBus.currency_changed.emit(id, funds[id])
+	return false
 
 
 static func cost_text(cost: Dictionary) -> String:
@@ -753,8 +928,65 @@ static func arrival_kit(k: int) -> Dictionary:
 	return (planet_def(k).get("arrival", {}) as Dictionary).duplicate(true) if k > 0 else {}
 
 
+## Existing saves contribute their fleet levels the next time Lumi leaves.
+## Keep a snapshot on that planet's record, without reading any other slot.
+static func archive_crew_upgrades(w: Dictionary, upgrades: Dictionary = GameState.upgrades) -> void:
+	if current_planet() < 0:
+		return
+	var types: Array = Economy.robot_cfg.get("arrival_upgrades", {}).get("robots", [])
+	var levels: Dictionary = {}
+	for id: String in upgrades:
+		var def: Dictionary = Economy.upgrade_defs.get(id, {})
+		if def.get("robot", "") in types and int(upgrades[id]) > 0:
+			levels[id] = int(upgrades[id])
+	if not levels.is_empty():
+		w["crew_upgrades"] = levels
+
+
+## Only crew members already in the destination's kit can bring their
+## upgrades. Take the best previous level, never a sum across planets.
+static func arrival_upgrades(k: int) -> Dictionary:
+	var cfg_: Dictionary = Economy.robot_cfg.get("arrival_upgrades", {})
+	var cap := int(cfg_.get("levels", {}).get(str(planet_def(k).get("id", "")), 0))
+	var levels: Dictionary = {}
+	if k <= 0 or cap <= 0:
+		return levels
+	var bots: Array = arrival_kit(k).get("robots", [])
+	for earlier: int in k:
+		var wi := world_of(earlier)
+		if wi < 0:
+			continue
+		var saved: Variant = CradleMode.worlds()[wi].get("crew_upgrades")
+		if not (saved is Dictionary):
+			continue
+		for id: String in saved:
+			var def: Dictionary = Economy.upgrade_defs.get(id, {})
+			var bot := str(def.get("robot", ""))
+			if bot not in bots or bot not in cfg_.get("robots", []):
+				continue
+			var limit := Economy.upgrade_max(id)
+			var level := mini(int(saved[id]), mini(cap, limit - 1) if limit > 0 else cap)
+			if level > int(levels.get(id, 0)):
+				levels[id] = level
+	return levels
+
+
 static func apply_arrival(k: int) -> Dictionary:
-	return apply_kit(arrival_kit(k))
+	var kit := arrival_kit(k)
+	if kit.is_empty() or GameState.flags.has("arrival_crew_levels"):
+		return {}
+	# Applying real Bot Bay levels keeps the local and away work rates in
+	# sync. No purchase events or extra robots. The receipt belongs to this
+	# save slot and guards the whole package against a repeated arrival.
+	var levels := arrival_upgrades(k)
+	var carried: Dictionary = {}
+	for id: String in levels:
+		var gain := int(levels[id]) - GameState.level_of(id)
+		if gain > 0:
+			GameState.upgrades[id] = levels[id]
+			carried[id] = gain
+	GameState.flags["arrival_crew_levels"] = carried
+	return apply_kit(kit)
 
 
 static func apply_kit(a: Dictionary) -> Dictionary:
@@ -797,11 +1029,14 @@ static func make_planet_world(k: int) -> Dictionary:
 ## Flies to planet k (after the rocket's launch): saves this world, then loads or starts planet k.
 ## The rocket arrival plays there.
 static func travel_to_planet(k: int, tree: SceneTree) -> bool:
-	if k < 0 or k >= planets().size() or k == current_planet():
+	if not first_launch_allowed(k):
 		return false
 	var cargo: Variant = GameState.flags.get("patch_cargo")
 	var wi: int = world_of(k)
-	GameState.inc_stat("planet_flights")
+	# Capture the stamped departure, before the old world's crew and tower
+	# flags are swapped out. A visit, dev flight or failed purchase is not a first.
+	var debut := k == 1 and wi < 0 and current_planet() == 0 and drive() >= 5 \
+		and stored_pct(0) >= leave_pct(0) and HubPlan.restored_main("verdance") >= HubPlan.main_total("verdance")
 	if wi >= 0:
 		if not CradleMode.switch_world(wi, tree):
 			return false
@@ -809,26 +1044,57 @@ static func travel_to_planet(k: int, tree: SceneTree) -> bool:
 		CradleMode.bank()
 		if tree:
 			SaveManager.save_game()
+		CradleMode.CampaignParts.leave_in_memory()
 		var carry: Dictionary = CradleMode._carry_flags()
 		carry["rocket_tier"] = maxi(int(GameState.flags.get("rocket_tier", 1)), 1)
 		make_planet_world(k)
+		if debut and not beat_done(ORBIT_LOG):
+			(state()["beats"] as Array).append(ORBIT_LOG)
 		CradleMode.profile["current"] = CradleMode.worlds().size() - 1
 		CradleMode.apply_current()
 		CradleMode.prepare_new_world_state(carry)
 		CradleMode.save_profile()
 		print("[home] new planet %d %s seed=%d" % [k, planet_def(k).get("name", "?"), int(planet_def(k).get("seed", 0))])
 		CradleMode._change_scene(tree)
-	GameState.flags["arrived_from_rocket"] = true
-	GameState.flags["home_arrived_planet"] = k
+	GameState.inc_stat("planet_flights")
+	queue_rocket_arrival(k, debut)
 	if cargo != null:
 		GameState.flags["patch_cargo"] = cargo
 	return true
 
 
-## The Homeward complex: Verdance's Cradle Returns frontier district.
+## The paid launch is in the profile before Ochre has a checkpoint. If the
+## game closes in between, either the rocket or the world picker can retry it.
+static func queue_rocket_arrival(k: int, debut: bool = false) -> void:
+	GameState.flags["arrived_from_rocket"] = true
+	GameState.flags["home_arrived_planet"] = k
+	var pending := k == 1 and CradleMode.persist and beat_done(ORBIT_LOG) \
+		and not CradleMode.current_world().has("last_unix") and not SaveManager.has_save() \
+		and not beat_done("ochre_arrive") and not Achievements.is_unlocked("home_landed")
+	if debut or pending:
+		GameState.flags["home_first_orbit"] = true
+	else:
+		GameState.flags.erase("home_first_orbit")
+
+
+## Direct launch requests check the map rules before takeoff and at the save
+## handoff. Dev tours intentionally jump straight to another world.
+static func first_launch_allowed(k: int) -> bool:
+	if k < 0 or k >= planets().size() or k == current_planet():
+		return false
+	if current_planet() != 0 or not GameState.flags.get("verdance_repair_route", false) \
+			or world_of(1) >= 0 or DevHooks.has("orbit-planet-hop") or DevHooks.has("soak-planet"):
+		return true
+	return planet_open(k) and discovered(k) and can_reach(k)
+
+
+## The Homeward complex is at Verdance's Landing Yard on the globe.
 static func at_home_site(world: Node) -> bool:
 	if current_planet() != 0 or world == null:
 		return false
+	var sites: OrbitSites = OrbitSites.of(world)
+	if sites:
+		return sites.sm != null and sites.sm.nearest == 0 and sites.sm.planet_id == str(planet_def(0)["id"])
 	return Frontiers.world_kind(world) == str(cfg().get("homeward_frontier", "cradle_returns"))
 
 

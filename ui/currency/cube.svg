@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="-64 -64 128 128">
+  <defs>
+    <radialGradient id="halo">
+      <stop stop-color="#00dfff" stop-opacity=".9"/>
+      <stop offset=".48" stop-color="#00bdff" stop-opacity=".67"/>
+      <stop offset=".7" stop-color="#007dff" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#006bff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="top" x2=".5" y2="1">
+      <stop stop-color="#ffffff"/><stop offset=".5" stop-color="#73faff"/><stop offset="1" stop-color="#009dfb"/>
+    </linearGradient>
+    <linearGradient id="west" x1=".95" x2="0" y2=".65">
+      <stop stop-color="#54fbff"/><stop offset=".48" stop-color="#039eff"/><stop offset="1" stop-color="#0045ca"/>
+    </linearGradient>
+    <linearGradient id="east" x1="0" y1="0" x2=".6" y2="1">
+      <stop stop-color="#00bdff"/><stop offset=".5" stop-color="#0062ec"/><stop offset="1" stop-color="#042378"/>
+    </linearGradient>
+    <radialGradient id="heart">
+      <stop stop-color="#ffffff"/><stop offset=".2" stop-color="#dbffff" stop-opacity=".94"/>
+      <stop offset=".47" stop-color="#38eeff" stop-opacity=".72"/><stop offset="1" stop-color="#00dfff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle r="64" fill="url(#halo)"/>
+  <g stroke-linejoin="round">
+    <path d="M0 -44L39 -22V22L0 44L-39 22V-22Z" fill="#062c65" stroke="#001938" stroke-width="8"/>
+    <path d="M0 -44L39 -22L0 0L-39 -22Z" fill="url(#top)"/>
+    <path d="M-39 -22L0 0V44L-39 22Z" fill="url(#west)"/>
+    <path d="M39 -22L0 0V44L39 22Z" fill="url(#east)"/>
+    <path d="M0 -44L39 -22V22L0 44L-39 22V-22Z" fill="none" stroke="#43efff" stroke-width="4"/>
+    <path d="M0 -31L26 -16V15L0 30L-26 15V-16Z" stroke="#063689" stroke-opacity=".74" stroke-width="3.5" fill="none"/>
+    <path d="M0 -27L23 -14L0 -2L-23 -14Z" fill="#befdff" fill-opacity=".9"/>
+    <path d="M-23 -11L-3 1V25L-23 13Z" fill="#00cfff"/>
+    <path d="M23 -11L3 1V25L23 13Z" fill="#0066ff"/>
+    <circle r="28" fill="url(#heart)"/>
+    <path d="M-39 -22L0 0L39 -22M0 0V43" stroke="#b7ffff" stroke-width="4" fill="none"/>
+    <path d="M-39 -11V-22L-26 -29M-10 -38L0 -44L14 -36M28 -28L39 -22V-12M-39 10V22L-29 28M29 28L39 22V10" fill="none" stroke="#f4ffff" stroke-width="4.6"/>
+    <path d="M-11 -6L0 -2L11 -6L2 2L0 13L-2 2Z" fill="#fff"/>
+  </g>
+</svg>

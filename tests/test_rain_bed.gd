@@ -67,6 +67,20 @@ func test_no_rain_node_means_no_sound() -> void:
 	assert_eq(bed.amount, 0.0)
 
 
+func test_visible_snow_does_not_trigger_liquid_rain_audio() -> void:
+	var w := _world(false)
+	var sky := SkyDirector.new()
+	w.add_child(sky)
+	sky.set_process(false)
+	sky.planet_sky = SkyDirector.load_planet_sky("rime")
+	sky.clouds = 0.18
+	sky.eye_fn = func() -> Vector3: return Vector3.UP * 1000.0
+	var snow := Rainfall.attach(w, sky)
+	snow._process(30.0)
+	assert_true(snow.snowing and snow.drops.emitting)
+	assert_eq((w.get_node("RainBed") as RainBed).wanted(), 0.0)
+
+
 func test_it_follows_the_rain_and_stops_when_the_drops_do() -> void:
 	var w: Node = _world(true)
 	var bed: RainBed = w.get_node("RainBed")

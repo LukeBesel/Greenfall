@@ -101,3 +101,51 @@ func test_sweep_draws_one_strip() -> void:
 	CleanTrail.live = null
 	CleanTrail.sweep(Vector3.UP, Vector3.UP)  # no trail in play: nothing happens
 	t.free()
+
+
+func test_a_maxed_scoop_keeps_the_first_load_in_flight_without_spawning_nodes() -> void:
+	_count_scoop_arrivals(120, false)
+	_count_scoop_arrivals(30, true)
+
+
+func _count_scoop_arrivals(hz: int, big: bool) -> void:
+	var fx := PickupFx.new()
+	add_child_autofree(fx)
+	fx.set_process(false)
+	var cam := Camera3D.new()
+	add_child_autofree(cam)
+	cam.current = true
+	var original_nodes := fx.get_child_count()
+	var scrap := BoxMesh.new()
+	scrap.size = Vector3.ONE * 0.16
+	var dt := 1.0 / hz
+	var arrived := {}
+	var solid := {}
+	var next := 0.0
+	# Two seconds at the final five-lock, 21 Hz rate. Also let the last
+	# pieces finish. These are visual deliveries only, with no XP or sale.
+	for tick in 3 * hz:
+		if tick < 2 * hz and tick * dt >= next:
+			next += 1.0 / 21.0
+			for k in 5:
+				fx.launch(scrap, Transform3D(Basis.IDENTITY, Vector3(0.4 * k - 0.8, 0.0, -2.0)), 0.52 if big else 0.4, big, Color.BURLYWOOD)
+		fx._process(dt)
+		for s in fx._slots:
+			if s.active and s.popped:
+				arrived[s.seq] = true
+				if s.flyer:
+					solid[s.seq] = true
+	assert_eq(fx._seq, 210)
+	assert_eq(arrived.size(), 210, "rushes never cut off previous flights")
+	for i in PickupFx.POOL:
+		assert_true(solid.has(i + 1), "the first batch reaches the mouth as actual models")
+	assert_eq(fx.get_child_count(), original_nodes)
+	assert_eq(fx.active_count(), 0)
+	assert_eq(fx._im.get_surface_count(), 0)
+
+
+func test_lumi_can_keep_the_pickup_light_near_the_poles() -> void:
+	var fx := PickupFx.new()
+	add_child_autofree(fx)
+	for axis: Vector3 in [Vector3.UP, Vector3.DOWN, Vector3.RIGHT, Vector3.FORWARD]:
+		assert_true(fx._im_node.custom_aabb.has_point(axis * 1840.0))

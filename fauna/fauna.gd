@@ -42,6 +42,7 @@ class Animal:
 	var kind: String = ""
 	var key: String = ""
 	var hex: int = -1
+	var block := Vector2i.MAX  # a resident Mossback's restored city block
 	var pos: Vector3 = Vector3.ZERO
 	var home: Vector3 = Vector3.ZERO
 	var target: Vector3 = Vector3.ZERO
@@ -116,6 +117,8 @@ var _space_t: float = 0.0
 var _cyl := CylinderShape3D.new()
 var ambience: FaunaAmbience
 var _frame_dt: float = 0.016
+var _town: TownLife
+var _just_repaired := Vector2i.MAX
 
 
 func setup(p_world: Node) -> void:
@@ -254,7 +257,10 @@ func _rp_contexts() -> void:
 
 
 func _rp_make_plan() -> void:
-	_rp_plan = FaunaRules.plan(_rp_ctxs, regs, _night > 0.5, district_seed + (0 if not dense else 1), _rp_fd, clarity()) if not dense else _dense_plan(_rp_ctxs, _rp_fd)
+	if dense:
+		_rp_plan = _dense_plan(_rp_ctxs, _rp_fd)
+	else:
+		_rp_plan = FaunaRules.plan(_rp_ctxs, regs, _night > 0.5, district_seed, _rp_fd, clarity(), _family_homes())
 
 
 func _rp_apply() -> void:
@@ -278,6 +284,14 @@ func _rp_apply_part(budget_us: int) -> bool:
 			return false
 		var e: Dictionary = plan[_rp_ai]
 		_rp_ai += 1
+		if e.has("family"):
+			var base: String = "family|%s|" % str(e["family"])
+			if e["family"] == _just_repaired:
+				e["arrival"] = true
+				_just_repaired = Vector2i.MAX
+			_desired[base + "0"] = e
+			_desired[base + "1"] = e
+			continue
 		var h: int = int(e["hex"])
 		if h >= 0 and float(fd.get(h, 0.0)) > spawn_r:  # (before the def lookup: most entries are far)
 			continue
@@ -511,6 +525,183 @@ func _in_view(p: Vector3) -> bool:
 	return _cam != null and _cam.is_position_in_frustum(_w(p)) and _l(_cam.global_position).distance_to(p) < 30.0
 
 
+## TownLife and this hub's Fauna share the same tangent frame. A streamed
+## site can finish loading after the frame or be replaced while it lives.
+func bind_town(town: TownLife) -> void:
+	if is_instance_valid(_town):
+		_town.block_repaired.disconnect(_on_block_repaired)
+	_town = town
+	_just_repaired = Vector2i.MAX
+	if _town:
+		_town.block_repaired.connect(_on_block_repaired)
+		_plan_t = minf(_plan_t, 0.2)
+
+
+func _on_block_repaired(key: Vector2i) -> void:
+	if Vector2(_lumi_pos.x, _lumi_pos.z).distance_to(Vector2(key) * CityLayout.PITCH) > CityLayout.PITCH:
+		return
+	_just_repaired = key
+	_plan_t = minf(_plan_t, 0.2)
+
+
+func _family_homes() -> Array[Vector2i]:
+	var homes: Array[Vector2i] = []
+	if not _globe or "city" not in regs:
+		return homes
+	if not is_instance_valid(_town):
+		var frame := get_parent() as HubFrame
+		if not frame or not frame.so or not frame.so.globe:
+			return homes
+		var sm: SiteManager = frame.so.globe.site_manager
+		if not sm or sm.planet_id != "verdance":
+			return homes
+		var prefab := sm.prefab(frame.hub)
+		if not prefab or not prefab.content:
+			return homes
+		for child in prefab.content.get_children():
+			if child is VerdanceSite:
+				bind_town(child.get_node_or_null("TownLife") as TownLife)
+				break
+	if not is_instance_valid(_town) or (_town.manager and _town.manager.planet_id != "verdance"):
+		return homes
+	# Derive residents on arrival too. Never replay a town's completion
+	# events, or scan the whole region to find the two closest families.
+	var at := Vector2(_lumi_pos.x, _lumi_pos.z)
+	var here := _town.site.layout.block_key_at(at.x, at.y)
+	var scores := {}
+	for dx: int in range(-1, 2):
+		for dz: int in range(-1, 2):
+			var key := here + Vector2i(dx, dz)
+			if not _town.is_repaired(key):
+				continue
+			var off := (at - Vector2(key) * CityLayout.PITCH).abs() - Vector2.ONE * CityLayout.PITCH * 0.5
+			var d := off.max(Vector2.ZERO).length()
+			if d <= 16.0:
+				scores[key] = d - (8.0 if key == _just_repaired else 0.0)
+				homes.append(key)
+	homes.sort_custom(func(a: Vector2i, b: Vector2i) -> bool: return scores[a] < scores[b])
+	if homes.size() > 2:
+		homes.resize(2)
+	return homes
+
+
+## Site paving sits on top of the tangent ground. The yard and the raised
+## kerbs of the kit plates are out of bounds (negative). The new grass can
+## grow above the plates while a resident is already standing there.
+func _family_floor(block: Vector2i, p: Vector3, with_grass: bool = false) -> float:
+	var site := _town.site
+	var at := Vector2(p.x, p.z)
+	var off := (at - Vector2(block) * CityLayout.PITCH).abs()
+	var d := maxf(off.x, off.y)
+	var y := 0.0
+	if block == Vector2i.ZERO and d < YardKeepOut.PAD_HALF_M + 0.5:
+		return -1.0
+	if d < Garden.LOT_HALF + 0.4:
+		for lot: Dictionary in site._lots:
+			if (lot["c"] as Vector2).is_equal_approx(Vector2(block) * CityLayout.PITCH):
+				if d > Garden.LOT_HALF - Garden.LOT_KERB_M - 0.4:
+					return -1.0
+				y = Garden.PLATE_TOP
+				break
+	if with_grass:
+		match site.layout.surface_at(p.x, p.z):
+			CityLayout.Surface.SIDEWALK: y = 0.02
+			CityLayout.Surface.ROAD: y = 0.03
+		var lawns := site.get_node_or_null("TownLawns")
+		if lawns:
+			y = maxf(y, lawns.ground_lift(block, at))
+	return y
+
+
+## Safe for the whole shell, including on the edge of the street. On the
+## globe the field itself has no CityLayout, so ask this particular town.
+func _family_ground(a: Animal, p: Vector3) -> bool:
+	if not is_instance_valid(_town) or not _town.is_repaired(a.block):
+		return false
+	var site := _town.site
+	if site.layout.block_key_at(p.x, p.z) != a.block or Vector2(p.x, p.z).length() > site.town_r - 0.6:
+		return false
+	var h := _hex_at(p)
+	if h < 0 or world.field.hex_hub[h] != 0 or world.field.is_water(h) or world.field.locked.has(h):
+		return false
+	if _family_floor(a.block, p) < 0.0 or not FaunaSpace.layout_ok(site.layout, p, 0.6) or near_outpost(p):
+		return false
+	return FaunaRules.spot_ok(world.field, _w(p), 0.48)
+
+
+## Pick a place in walking view, leaving Lumi room. A smaller companion
+## stays beside its adult. Never put an animal on a blocked fallback spot.
+func _family_spot(a: Animal, young: bool) -> Vector3:
+	if not is_instance_valid(_town):
+		return Vector3.INF
+	var centre := Vector2(a.block) * CityLayout.PITCH
+	var edge := Vector2.ONE * (CityLayout.PITCH * 0.5 - 0.75)
+	var at := Vector2(_lumi_pos.x, _lumi_pos.z).clamp(centre - edge, centre + edge)
+	var radius := 4.3
+	var heading := 0.0
+	if _cam:
+		var view: Vector3 = global_basis.inverse() * -_cam.global_basis.z
+		heading = Vector2(view.x, view.z).angle()
+	if young:
+		var adult := animals.find_custom(func(o: Animal) -> bool: return o.block == a.block and o.state != St.LEAVE)
+		if adult < 0:
+			return Vector3.INF
+		var home := animals[adult].home
+		at = Vector2(home.x, home.z)
+		radius = 1.05
+	var best := Vector3.INF
+	var crossing := Vector3.INF
+	for i: int in 20:
+		# At the middle of the yard only the last ring reaches its pavement.
+		if i >= 14 and crossing != Vector3.INF:
+			break
+		var r := 13.0 if i >= 14 and not young else radius * (1.0 + 0.22 * (i % 4))
+		var offset := Vector2.from_angle(heading + 0.55 + i * 2.4) * r
+		var xz := (at + offset).clamp(centre - edge, centre + edge)
+		var p := Vector3(xz.x, 0.0, xz.y)
+		if _dist_xz(p) < 3.2 or (young and xz.distance_to(at) < 0.8):
+			continue
+		var road := _town.site.layout.surface_at(p.x, p.z) == CityLayout.Surface.ROAD
+		if road and crossing != Vector3.INF:
+			continue
+		p.y = _ground_y(p)
+		var in_view := _in_view(p)
+		if (best != Vector3.INF or crossing != Vector3.INF) and not in_view:
+			continue
+		if not _family_ground(a, p) or not spot_free(p, a.sp, a.kind, null, a.size):
+			continue
+		if in_view:
+			var ray := PhysicsRayQueryParameters3D.create(_cam.global_position, _w(p + Vector3.UP * 0.18), 1 | PhysLayers.PROP)
+			if get_world_3d().direct_space_state.intersect_ray(ray).is_empty():
+				if not road or young:
+					return p
+				# Prefer the verge or a lawn to open asphalt when both are in sight.
+				crossing = p
+		best = p
+	return crossing if crossing != Vector3.INF else best
+
+
+## Short, checked strolls, both when the pair emerges and while grazing.
+## A normal 14 m walk-in can cross the road into an unfinished block.
+func _family_walk(a: Animal, arriving: bool = false) -> Vector3:
+	for i: int in 5:
+		var d := Vector2.from_angle(_rng.randf() * TAU) * _rng.randf_range(0.75, 1.35)
+		var p := a.home + Vector3(d.x, 0.0, d.y)
+		if arriving and (_dist_xz(p) < 3.0 or (_in_view(a.home) and not _in_view(p))):
+			continue
+		if not _family_ground(a, p) or not spot_free(p, a.sp, a.kind, a, a.size):
+			continue
+		var clear := true
+		for q: Vector3 in FaunaArrival.path_points(a.pos, p, 0.4):
+			if not _family_ground(a, q) or _props_blocked(q, 0.35):
+				clear = false
+				break
+		if clear:
+			p.y = _ground_y(p)
+			return p
+	return a.pos
+
+
 ## A free spot on hex h for the species (land, shore edge or water), or Vector3.INF.
 func find_spot(sid: String, h: int, near: Vector3 = Vector3.INF, spread: float = -1.0) -> Vector3:
 	var f: HexField = world.field
@@ -723,6 +914,8 @@ func _separate(a: Animal) -> void:
 		if l < m:
 			var push: Vector2 = (d / l if l > 0.001 else Vector2(1, 0)) * (m - l) * 0.5
 			var np := Vector3(a.pos.x + push.x, a.pos.y, a.pos.z + push.y)
+			if a.block != Vector2i.MAX and not _family_ground(a, np):
+				continue
 			if a.kind == "swim" or not _props_blocked(np, ra * 0.8):
 				a.pos = np
 
@@ -740,7 +933,15 @@ func _spawn(key: String, e: Dictionary) -> bool:
 	a.phase = _rng.randf() * TAU
 	var f: HexField = world.field
 	var p := Vector3.INF
-	if key == "named_cat":
+	if e.has("family"):
+		a.block = e["family"]
+		var young := key.ends_with("|1")
+		a.size = 0.77 if young else 1.12
+		a.coat = posmod(hash([district_seed, a.block, young]), maxi(1, (d["coats"] as Array).size()))
+		p = _family_spot(a, young)
+		if p != Vector3.INF:
+			a.hex = _hex_at(p)
+	elif key == "named_cat":
 		a.named = true
 		a.cat_name = str(adopted_cat().get("name", "Biscuit"))
 		a.coat = int(adopted_cat().get("coat", 0))
@@ -856,7 +1057,19 @@ func _spawn(key: String, e: Dictionary) -> bool:
 				_attach_rig(a, "stag" if hash(a.key) % 3 == 0 else "deer")
 			elif sid in ["fox", "fennec", "arctic_fox"]:
 				_attach_rig(a, sid)
-	FaunaArrival.begin(self, a)  # [wildlife] in view or near Lumi: walks in to its spot (fauna/fauna_arrival.gd)
+	if a.block != Vector2i.MAX:
+		# On a return visit the adult watches Lumi while the little one eats.
+		a.state = St.GRAZE if key.ends_with("|1") else St.IDLE
+		if a.state == St.IDLE:
+			a.yaw = atan2(p.x - _lumi_pos.x, p.z - _lumi_pos.z) + 0.55
+		if e.get("arrival", false):
+			a.pos = _family_walk(a, true)
+			a.state = St.WALK
+			a.t = 0.65 if key.ends_with("|1") else 0.0
+			var to := a.home - a.pos
+			a.yaw = atan2(-to.x, -to.z)
+	else:
+		FaunaArrival.begin(self, a)  # [wildlife] in view or near Lumi: walks in to its spot (fauna/fauna_arrival.gd)
 	animals.append(a)
 	return true
 
@@ -946,6 +1159,9 @@ func _leave(a: Animal) -> void:
 		return  # dev: a posed animal stays for its frame (tools/fauna_tour.sh)
 	a.state = St.LEAVE
 	a.t = 0.0
+	if a.block != Vector2i.MAX:
+		a.target = a.pos  # fade here instead of crossing an untested street
+		return
 	if a.anchor:
 		var ints: Node = world.get("interactables")
 		if ints:
@@ -1094,14 +1310,7 @@ func _process(delta: float) -> void:
 		if a.anchor:
 			a.anchor.position = a.pos  # [orbB] (identical on the flat game)
 	_draw_all()
-	_sight_t -= delta
-	if _sight_t <= 0.0:
-		_sight_t = 0.5
-		_sightings()
-	_toast_t -= delta
-	if _toast_t <= 0.0 and not _toast_q.is_empty():
-		_toast_t = 4.0
-		EventBus.toast.emit(_toast_q.pop_front(), "hint")
+	_sightings_tick(delta)
 	_ambience(delta)
 	if not _look_done and DevHooks.has("fauna-look"):
 		_dev_look()
@@ -1229,7 +1438,11 @@ func _update(a: Animal, dt: float) -> void:
 	if a.check_t <= 0.0:
 		a.check_t = 1.0 + _rng.randf()
 		if a.kind in ["quad", "deer", "hopper", "cat", "lizard", "frog", "seal", "heron", "skitter"] or (a.kind == "bird" and a.state != St.FLY and a.state != St.SOAR and a.state != St.PERCH):  # [wildlife] skitter
-			if not FaunaRules.spot_ok(world.field, _w(a.pos), 0.2, false) or _props_blocked(a.pos, FaunaSpace.radius_of(a.sp, a.kind) * a.size * 0.8):
+			if a.block != Vector2i.MAX:
+				if not _family_ground(a, a.pos) or _props_blocked(a.pos, 0.3 * a.size):
+					_leave(a)
+					return
+			elif not FaunaRules.spot_ok(world.field, _w(a.pos), 0.2, false) or _props_blocked(a.pos, FaunaSpace.radius_of(a.sp, a.kind) * a.size * 0.8):
 				a.target = _wander_target(a, 4.0)
 				a.state = St.WALK
 	if a.kind != "school" and a.kind != "swarm":
@@ -1799,6 +2012,9 @@ func _update_mossback(a: Animal, dt: float) -> void:
 				a.state = St.IDLE
 				a.t = _rng.randf_range(2.0, 4.0)
 		St.WALK:
+			if a.block != Vector2i.MAX and a.t > 0.0:
+				_look_at_lumi(a, dt, 0.5)
+				return
 			var arrived: bool = _step(a, 0.22, dt)
 			a.phase += dt * 1.9
 			a.gait = lerpf(a.gait, 0.35, minf(dt * 3.0, 1.0))
@@ -1827,7 +2043,7 @@ func _update_mossback(a: Animal, dt: float) -> void:
 
 func _mossback_next(a: Animal) -> void:
 	if _rng.randf() < 0.45:
-		a.target = _wander_target(a, 3.5)
+		a.target = _family_walk(a) if a.block != Vector2i.MAX else _wander_target(a, 3.5)
 		a.state = St.WALK
 	else:
 		a.state = St.GRAZE if _rng.randf() < 0.7 else St.IDLE
@@ -2607,6 +2823,8 @@ func _draw_all() -> void:
 				if a.kind == "cat" and a.state == St.SLEEP:
 					breathe = 1.0 + sin(now * 1.6 + a.phase) * 0.025
 				var xf := Transform3D((b2 * Basis.from_scale(Vector3(s, s * breathe, s))) if _globe else b2.scaled(Vector3(s, s * breathe, s)), a.pos + tb * Vector3(0, a.bob, 0))
+				if a.block != Vector2i.MAX and is_instance_valid(_town):
+					xf.origin.y = maxf(xf.origin.y, _family_floor(a.block, a.pos, true))
 				if a.rig:
 					a.rig.visible = true
 					_drive_rig(a, Transform3D(tb * Basis(Vector3.UP, a.yaw).scaled(Vector3.ONE * s), a.pos + tb * Vector3(0, a.bob, 0)), _frame_dt)
@@ -2731,11 +2949,26 @@ func mark_seen(sid: String) -> bool:
 	return true
 
 
+## The opening owns the camera from its loading cover through the final
+## fade. Hold previously queued notices too, including on a rewatch.
+func _sightings_tick(delta: float) -> void:
+	_sight_t -= delta
+	_toast_t -= delta
+	if _sight_t > 0.0 and (_toast_t > 0.0 or _toast_q.is_empty()):
+		return
+	var intro: Variant = world.get("intro") if world else null
+	if Loader.busy() or (intro is Intro and (intro as Intro).busy()):
+		return
+	if _sight_t <= 0.0:
+		_sight_t = 0.5
+		_sightings()
+	if _toast_t <= 0.0 and not _toast_q.is_empty():
+		_toast_t = 4.0
+		EventBus.toast.emit(_toast_q.pop_front(), "hint")
+
+
 func _sightings() -> void:
 	if _cam == null:
-		return
-	var intro: Variant = world.get("intro") if world else null  # [main] no sighting popups during the intro cinematic
-	if intro is Intro and (intro as Intro).running:
 		return
 	for a: Animal in animals:
 		if a.seen or a.state == St.LEAVE or a.fade < 0.9:

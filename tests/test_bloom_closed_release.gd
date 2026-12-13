@@ -16,9 +16,9 @@ var _args: Dictionary
 
 
 func before_all() -> void:
+	_args = DevHooks.args.duplicate()
 	DevHooks.args["close-planets"] = true  # [planets] these checks are the one-planet release's: every planet after Verdance shut
 	_was_enabled = SaveManager.enabled
-	_args = DevHooks.args.duplicate()
 	SaveManager.enabled = false
 	for k: String in ["fresh", "orbit", "no-intro"]:
 		DevHooks.args[k] = "1"

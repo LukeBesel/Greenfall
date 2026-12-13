@@ -22,7 +22,7 @@ uniform float half_height = 0.17;
 uniform float eye_spacing = 0.7;    // eye centre offset from the middle (in half-heights)
 uniform float eye_radius = 0.52;
 // [hero] Eye shape for the character builder: 0 crescent C (Aurora), 1 round, 2 happy arcs,
-// 3 visor bar (one rounded bar across both eyes), 4 heart. Blink/happy/wink work on every shape.
+// 3 visor bars (one per side), 4 heart. Blink/happy/wink work on every shape.
 uniform int eye_shape = 0;
 uniform float ring_inner = 0.56;    // [art2] C ring: inner radius (in eye radii); PatchModel sets the concept's thin stroke (0.7)
 uniform vec2 gap_dir = vec2(-0.78, 0.62); // [art2] where the C opens (-x = viewer's right, +y = up)
@@ -113,10 +113,12 @@ void fragment() {
 	vec4 a = eye(p, vec2(eye_spacing, 0.02) + off, eye_radius, blink, hp);
 	vec4 b = eye(p, vec2(-eye_spacing, 0.02) + off, eye_radius, max(blink, wink), hp);
 	if (eye_shape == 3) {
-		// Visor bar: one rounded bar across both eye positions (squashes for blink and happy).
-		float open_ = max((1.0 - blink * 0.94) * (1.0 - smoothstep(0.0, 0.5, hp)), 0.0);
+		// Two short visor bars. Keep the same clear bridge between them as the round eyes.
 		vec2 bp = p - vec2(0.0, 0.02) - off;
-		vec2 hs = vec2(eye_spacing + eye_radius * 0.75, eye_radius * 0.32 * max(open_, 0.05));
+		float lid = bp.x < 0.0 ? max(blink, wink) : blink;
+		float open_ = max((1.0 - lid * 0.94) * (1.0 - smoothstep(0.0, 0.5, hp)), 0.0);
+		bp.x = abs(bp.x) - eye_spacing;
+		vec2 hs = vec2(eye_radius, eye_radius * 0.45 * max(open_, 0.05));
 		float rr = hs.y;
 		vec2 qd = abs(bp) - hs + vec2(rr);
 		float sd = length(max(qd, 0.0)) + min(max(qd.x, qd.y), 0.0) - rr;

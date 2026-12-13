@@ -5,15 +5,17 @@ extends Node3D
 
 const PAD_RADIUS: float = 1.7
 const FEED_INTERVAL: float = 0.16
+const INTAKE_HEIGHT := 3.0
 
 var patch: Node3D  # Patch (set by the scene)
 ## [outposts] Outpost scales reuse this class: `bare` skips the main depot's visuals (the outpost
 ## builds its own and sets `mouth_local`), `world` names the slice when the parent isn't it, and
-## `value_bonus` adds to the hub's sell multiplier.
+## `value_bonus` is the gain over a basic field scale in this same town.
 var bare: bool = false
 var world: Node
 var pad_radius: float = PAD_RADIUS
 var value_bonus: float = 0.0
+var feed_interval: float = FEED_INTERVAL
 var mouth_local := Vector3.ZERO
 var cashed: int = 0  ## bales cashed here this session (dev reports)
 var _chute: Node3D
@@ -78,8 +80,16 @@ func _build() -> void:
 
 func pad_contains(world_pos: Vector3) -> bool:
 	var d: Vector3 = _local(world_pos)  # [orbit] the pad's own up (a depot on a round planet is tilted)
-	d.y = 0.0
-	return d.length() <= pad_radius
+	return _at_pad_height(d) and _over_plate(d)
+
+
+func _at_pad_height(d: Vector3) -> bool:
+	# The scale's projection also passes through the far side of a globe.
+	return JunkCube.planet_radius <= 0.0 or absf(d.y) < INTAKE_HEIGHT
+
+
+func _over_plate(d: Vector3) -> bool:
+	return d.x * d.x + d.z * d.z <= pad_radius * pad_radius
 
 
 ## A world point in the depot's frame (unscaled): y is height above the pad.
@@ -87,14 +97,14 @@ func _local(world_pos: Vector3) -> Vector3:
 	return global_basis.orthonormalized().inverse() * (world_pos - global_position)
 
 
-## What a bale is worth here relative to its base value (hub level bonus + this scale's bonus).
+## A Big Skip pays its advertised increase even after upgrading the hub.
+## The trade route and the frontier each apply once, at the sale.
 func sell_factor() -> float:
 	var w: Node = world if world else get_parent()
-	var m: float = 1.0 + value_bonus
-	if not bare:
-		m *= TrashBin.value_mult()  # [camp] the bin's level
+	var m: float = 1.0 if bare else TrashBin.value_mult()
 	if w and w.get("hub") != null:
 		m += float(w.hub.sell_mult())
+	m *= 1.0 + value_bonus
 	m *= Hub.trade_mult()  # [v6pace] restored far hubs
 	if w and w.get("field") != null:  # [biomes] frontier junk sells for more (data/frontiers.json value_mult)
 		m *= float(Frontiers.def_for_biome(str(w.field.biome)).get("value_mult", 1.0))
@@ -119,36 +129,57 @@ func _physics_process(delta: float) -> void:
 	if _combo_timer <= 0.0:
 		_combo = 0
 	_feed_timer -= delta
-	if patch and _feed_timer <= 0.0 and pad_contains(patch.global_position) and patch.has_method("pop_carried_cube"):
-		var cube: JunkCube = patch.pop_carried_cube()
-		if cube:
-			_feed_timer = FEED_INTERVAL if bare else TrashBin.feed_interval()  # [camp]
-			_swallow(cube)
-	if patch and not bare and _feed_timer <= 0.0:  # [pace] no Baler yet: empty the chest loose
-		var bin: Node3D = Pace.trash_bin(get_tree(), global_position)
-		if bin:
-			Pace.try_dump(patch, bin.global_position, Pace.BIN_RADIUS, bin)
-		else:
-			Pace.try_dump(patch, global_position, pad_radius)
-			# [v9a] Goal audit: the beam for "empty your chest" stands on the bin's body, 3.3 m off the
-			# scale's centre; standing at the bin did nothing (the reach was only the scale plate).
-			if _chute:
-				Pace.try_dump(patch, bin_world(), Pace.BIN_RADIUS)
-				if not Pace.dump_allowed():
-					Pace.bin_refused_hint(patch, bin_world())
-	# Loose cubes on the pad get sucked in.
+	# HubHop moves the disabled pilot with the shuttle. Even at low altitude,
+	# passing over a scale or bin must leave the cargo aboard.
+	if patch and patch.can_process() and _feed_timer <= 0.0:
+		var d := _local(patch.global_position)
+		if _at_pad_height(d):
+			_feed_player(d)
+	# Ground deliveries still run while the pilot is away.
 	for n: Node in get_tree().get_nodes_in_group("junk_cube"):
 		var c: JunkCube = n
 		if c.carried or c.claimed:
 			continue
-		var low: bool = c.global_position.y < 3.0 if JunkCube.planet_radius <= 0.0 else _local(c.global_position).y < 3.0  # [orbit]
-		if pad_contains(c.global_position) and low:
+		if pad_contains(c.global_position) and (JunkCube.planet_radius > 0.0 or c.global_position.y < INTAKE_HEIGHT):
 			_swallow(c)
 
 
+func _feed_player(d: Vector3) -> void:
+	if _over_plate(d) and patch.has_method("pop_carried_cube"):
+		var cube: JunkCube = patch.pop_carried_cube()
+		if cube:
+			_feed_timer = feed_interval if bare else TrashBin.feed_interval()  # [camp]
+			if patch is Patch and Settings.last_input_pad:
+				(patch as Patch).rumble(0.09, 0.14, 0.07)
+			if cube.has_meta("crew_delivery"):
+				cube.remove_meta("crew_delivery")
+			_swallow(cube)
+	if not bare and _feed_timer <= 0.0:  # [pace] no Baler yet: empty the chest loose
+		var bin: Node3D = Pace.trash_bin(get_tree(), global_position)
+		if bin:
+			Pace.try_dump(patch, bin.global_position, Pace.BIN_RADIUS, bin)
+		else:
+			Pace.try_dump(patch, global_position, pad_radius, null, mouth_world())
+			# [v9a] Goal audit: the beam for "empty your chest" stands on the bin's body, 3.3 m off the
+			# scale's centre; standing at the bin did nothing (the reach was only the scale plate).
+			if _chute:
+				Pace.try_dump(patch, bin_world(), Pace.BIN_RADIUS, null, mouth_world())
+				if not Pace.dump_allowed():
+					Pace.bin_refused_hint(patch, bin_world())
+
+
 func _swallow(cube: JunkCube) -> void:
+	if cube.claimed or cube.is_queued_for_deletion():
+		return
+	# The instant a bale leaves the save's list of loose or carried cargo,
+	# the wallet owns its value. Quitting or flying away during the animation
+	# cannot lose it. No tween is entrusted with granting currency or XP.
 	cube.claimed = true
 	cube.set_carried(true)
+	_cash(cube)
+	if Settings.reduced_motion:
+		_finish_intake(cube)
+		return
 	var start: Vector3 = cube.global_position
 	var end: Vector3 = mouth_world()
 	# [fx] The bale goes in with its weight: a low lift over the lip (slow off the pad), then it
@@ -166,7 +197,7 @@ func _swallow(cube: JunkCube) -> void:
 		cube.global_basis = Basis(q0.slerp(q1, e))
 		, 0.0, 1.0, 0.42)
 	tw.tween_property(cube, "global_position", end - global_basis.y.normalized() * 0.5, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	tw.tween_callback(_cash.bind(cube))
+	tw.tween_callback(_finish_intake.bind(cube))
 
 
 func _cash(cube: JunkCube) -> void:
@@ -175,17 +206,29 @@ func _cash(cube: JunkCube) -> void:
 	cashed += 1
 	var v: BigNum = cube.value
 	v = v.mul_f(sell_factor())
-	GameState.add_currency("cubes", v)
+	var delivered := cube.has_meta("crew_delivery")
+	if delivered:
+		# Lumi may already be at another yard when the belt arrives.
+		var fleet := world.get("fleet") as SphereFleet if world else null
+		if fleet and fleet.crew and fleet.crew.surface:
+			var crew := fleet.crew
+			crew.record_sale(crew.nearest_hub(crew.surface.up_at(global_position)), v.to_float())
+		GameState.add_crew_sale(v)
+	else:
+		GameState.add_currency("cubes", v)
 	GameState.inc_stat("cubes_cashed")
 	if bare:
 		GameState.inc_stat("outpost_bales")  # [outposts]
 	EventBus.cube_cashed.emit(v, mouth_world())
 	Audio.play_machine("coin", self, Audio.scale_pitch(mini(_combo - 1, 8)), -4.0, 0.0)
 	var du: Vector3 = global_basis.y.normalized()  # [v6feel] the pad's up (world +Y only on the flat world)
-	FeelFx.bale_sold(mouth_world(), du, v, bool(cube.info.get("perfect", false)))  # [fx] the pay, the dust (art/feel_fx.gd)
+	FeelFx.bale_sold(mouth_world(), du, v, bool(cube.info.get("perfect", false)), delivered)
+
+
+func _finish_intake(cube: JunkCube) -> void:
 	Audio.play_machine("clunk", self, 0.8, -4.0)
 	_needle_t = 1.0
-	if _ram:  # [camp] the compactor presses each bale
+	if _ram and not Settings.reduced_motion:  # [camp] the compactor presses each bale
 		var tw := create_tween()
 		tw.tween_property(_ram, "position:y", 1.35, 0.08)
 		tw.tween_property(_ram, "position:y", 1.95, 0.3).set_trans(Tween.TRANS_SINE)
