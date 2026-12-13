@@ -136,6 +136,14 @@ the dark arch liner. The body sits level on four blocks with 21 cm under
 the sill. An overturned car should have no blocks. The [vehicle
 test](../../tests/test_town_life.gd) checks all three body sizes and
 restores a save from before the last cleanup.
+
+Compare the [overturned car](../progress/verdance_chassis.png) with
+[the same car upright](../progress/verdance_upright.png). Check the
+axles and stamped ribs between the tyres. These low-quality preset captures
+use a fixed camera in Landing Yard with litter hidden and a 58 m draw
+distance. The second shot stages the repair in memory. To check persistence,
+finish a block in play and revisit the street after Continue.
+
 At the same halfway point in the repair as the shop windows, stripped cars get
 four tyres, overturned cars stand upright, paint is renewed and benches get
 their missing boards. Returning to the same street reads that state from the

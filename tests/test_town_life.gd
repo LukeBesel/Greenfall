@@ -551,6 +551,20 @@ func test_compact_vehicle_silhouettes_keep_round_tyres_and_fit_their_footprints(
 		assert_almost_eq(body.end.y, Parked.HEIGHT[k], 0.005, "roof meets the road when overturned")
 
 
+func test_overturned_vehicles_show_a_recessed_floor_that_clears_the_road_on_blocks() -> void:
+	const Parked := preload("res://planet/street_vehicles.gd")
+	for k in 3:
+		var body := Parked._model(k)
+		var mesh := body.generate_triangle_mesh()
+		var axle: float = Parked.LENGTH[k] * Parked.AXLE_FRACTION
+		for z: float in [-axle, 0.0, axle]:
+			var hit := mesh.intersect_segment(Vector3(0, 0, z), Vector3(0, 0.32, z))
+			assert_false(hit.is_empty(), "the chassis covers the middle of the painted floor")
+			var y: float = hit.get("position", Vector3.ZERO).y
+			assert_almost_eq(y, 0.16 if z != 0 else 0.218, 0.002)
+		assert_gt(body.get_aabb().position.y - Parked.STRIPPED_DROP, 0.06)
+
+
 func test_hinterland_wreck_has_the_town_saloon_and_four_exposed_wheels_in_one_mesh() -> void:
 	const Parked := preload("res://planet/street_vehicles.gd")
 	var outskirts := Hinterland.new()

@@ -186,6 +186,21 @@ static func _strip(b: KitMesh.Builder, key: String, a: Vector3, end: Vector3, wi
 	_trim(b, key, Vector3(width, a.distance_to(end), width), a, KitMesh.look_y(a, end - a).basis)
 
 
+## A rolled wreck exposes the pressed floor and the suspension rails.
+## Keep the entire assembly inside the sills, including on the short hatch.
+static func _underbody(b: KitMesh.Builder, w: float, l: float, axle: float) -> void:
+	const SHIELD := "paint:#424a4e"
+	const RAIL := "paint:#30383c"
+	_trim(b, RAIL, Vector3(2*w-0.30, 0.05, 2*l-0.38), Vector3(0, 0.264, 0))
+	_trim(b, SHIELD, Vector3(1.02, 0.052, 2*axle-0.32), Vector3(0, 0.218, 0))
+	for side: float in [-1.0, 1.0]:
+		_trim(b, RUBBER, Vector3(0.105, 0.07, 2*axle+0.30), Vector3(side*(w-0.26), 0.20, 0))
+		_trim(b, RUBBER, Vector3(2*w-0.12, 0.09, 0.17), Vector3(0, 0.174, side*axle))
+		_trim(b, SHIELD, Vector3(0.46, 0.055, 0.33), Vector3(0, 0.16, side*axle))
+		for rib: int in 2:
+			_trim(b, RAIL, Vector3(0.81, 0.021, 0.046), Vector3(0, 0.202, side*axle*(0.25+0.32*rib)))
+
+
 static func _body(b: KitMesh.Builder, k: int) -> void:
 	var van := k == 2
 	var w: float = WIDTH[k] * 0.5
@@ -203,6 +218,7 @@ static func _body(b: KitMesh.Builder, k: int) -> void:
 	var axle: float = LENGTH[k] * AXLE_FRACTION
 	var arch := KitMesh.lathe(PackedVector3Array([
 		Vector3(0.38, -0.009, 0), Vector3(0.36, 0.012, 0), Vector3(0, 0.012, 0)]), 8, 180.0)
+	_underbody(b, w, l, axle)
 	b.box_on(BODY, Vector3(2*w, h-0.30, 2*l), Vector3(0, 0.30, 0), Vector3.ZERO, 0.115)
 	b.box_on(BODY, Vector3(2*roof+0.095, 0.096, nose-tail+0.095), Vector3(0, top-0.036, (nose+tail)*0.5), Vector3.ZERO, 0.042)
 	_panel(b, GLASS, Vector3(-belt,h,front), Vector3(belt,h,front), Vector3(roof,top,nose), Vector3(-roof,top,nose))

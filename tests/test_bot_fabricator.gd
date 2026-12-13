@@ -1111,6 +1111,7 @@ func test_unbuilt_table_separates_the_price_worker_and_protected_balance() -> vo
 		assert_eq(keep.cubes, 1200000.0 if stage == 5 else 12500.0)
 		var balance := func() -> Dictionary:
 			return BenchLists.builds(yard).filter(func(item: Dictionary) -> bool: return item.id == "bot_fabricator")[0]
+		assert_string_contains(row.get("spend_warning", ""), "Scoopie", "the mix may choose another worker if there is no cleaning job")
 		assert_string_contains(row.get("spend_warning", ""), Currencies.exact_text(keep.cubes + worker.cubes))
 		assert_string_contains(row.get("spend_warning", ""), Currencies.exact_text(keep.parts + worker.parts))
 		_give(table.cubes + keep.cubes + worker.cubes, table.parts + keep.parts + worker.parts - 1)

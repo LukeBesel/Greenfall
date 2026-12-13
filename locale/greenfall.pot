@@ -2400,7 +2400,7 @@ msgid "Try %s at the Bot Bay. It speeds up every Scoopie."
 msgstr ""
 
 #: story/launch_jobs.gd:217 systems/research.gd:421 ui/bench_bots.gd:630
-#: ui/bench_lists.gd:316 ui/codex_screen.gd:1001
+#: ui/bench_lists.gd:317 ui/codex_screen.gd:1001
 msgid "%ds"
 msgstr ""
 
@@ -4399,12 +4399,12 @@ msgid "Paid"
 msgstr ""
 
 #: tools/audit_fabricator.gd:210 tools/audit_fabricator.gd:254 tools/walk_opening_drive.gd:974
-#: ui/bench_lists.gd:431 ui/fabricator_panel.gd:436
+#: ui/bench_lists.gd:432 ui/fabricator_panel.gd:436
 msgid "Queue"
 msgstr ""
 
 #: tools/audit_fabricator.gd:240 tools/title_walk.gd:95 tools/title_walk.gd:104
-#: tools/walk_opening_drive.gd:985 tools/walk_pad_title.gd:115 ui/bench_lists.gd:407
+#: tools/walk_opening_drive.gd:985 tools/walk_pad_title.gd:115 ui/bench_lists.gd:408
 #: ui/fabricator_panel.gd:436 ui/lumi_builder.gd:198 ui/profile_picker.gd:274
 #: ui/profile_picker.gd:291
 msgid "Cancel"
@@ -4418,7 +4418,7 @@ msgstr ""
 msgid "Use shuttle"
 msgstr ""
 
-#: tools/audit_fabricator.gd:439 ui/bench_lists.gd:328 ui/fabricator_panel.gd:274
+#: tools/audit_fabricator.gd:439 ui/bench_lists.gd:329 ui/fabricator_panel.gd:274
 #: ui/fabricator_panel.gd:386
 msgid "Drive reserve"
 msgstr ""
@@ -4445,7 +4445,7 @@ msgstr ""
 msgid "New orders are on hold. Switch off the shuttle to build again."
 msgstr ""
 
-#: tools/audit_fabricator.gd:519 ui/bench_bots.gd:610 ui/bench_lists.gd:328
+#: tools/audit_fabricator.gd:519 ui/bench_bots.gd:610 ui/bench_lists.gd:329
 #: ui/fabricator_panel.gd:274 ui/fabricator_panel.gd:386
 msgid "Keep in reserve"
 msgstr ""
@@ -4673,7 +4673,7 @@ msgstr ""
 msgid "Milestone"
 msgstr ""
 
-#: ui/bench_bots.gd:13 ui/bench_lists.gd:336 ui/build_panel.gd:101
+#: ui/bench_bots.gd:13 ui/bench_lists.gd:337 ui/build_panel.gd:101
 #: ui/robot_card.gd:114 ui/robot_card.gd:249 ui/upgrades_screen.gd:14
 #: ui/yard_builds_panel.gd:17
 msgid "Build"
@@ -4724,7 +4724,7 @@ msgstr ""
 #: ui/bench_bots.gd:359 ui/bench_bots.gd:395 ui/bench_lists.gd:67
 #: ui/bench_lists.gd:192 ui/bench_lists.gd:204 ui/bench_lists.gd:226
 #: ui/bench_lists.gd:247 ui/bench_lists.gd:265 ui/bench_lists.gd:307
-#: ui/bench_lists.gd:380 ui/list_detail.gd:968 ui/objective_card.gd:482
+#: ui/bench_lists.gd:381 ui/list_detail.gd:968 ui/objective_card.gd:482
 #: ui/objective_card.gd:512 ui/objective_card.gd:516
 msgid "Cost"
 msgstr ""
@@ -4897,63 +4897,63 @@ msgstr ""
 msgid "BOUGHT  %d / %d"
 msgstr ""
 
-#: ui/bench_lists.gd:327
-msgid "After purchase, save %s more for the first robot."
+#: ui/bench_lists.gd:328
+msgid "For %s, save %s more after purchase."
 msgstr ""
 
-#: ui/bench_lists.gd:331 ui/objective_card.gd:572
+#: ui/bench_lists.gd:332 ui/objective_card.gd:572
 msgid "Reward"
 msgstr ""
 
-#: ui/bench_lists.gd:348
+#: ui/bench_lists.gd:349
 msgid "Bale stations"
 msgstr ""
 
-#: ui/bench_lists.gd:349 ui/settings_panel.gd:12
+#: ui/bench_lists.gd:350 ui/settings_panel.gd:12
 msgid "Controls"
 msgstr ""
 
-#: ui/bench_lists.gd:355
+#: ui/bench_lists.gd:356
 msgid "Telescope"
 msgstr ""
 
-#: ui/bench_lists.gd:361
+#: ui/bench_lists.gd:362
 msgid "BUILT  %d"
 msgstr ""
 
-#: ui/bench_lists.gd:380 ui/bench_lists.gd:394
+#: ui/bench_lists.gd:381 ui/bench_lists.gd:395
 msgid "Effect"
 msgstr ""
 
-#: ui/bench_lists.gd:380 ui/photo_mode.gd:384
+#: ui/bench_lists.gd:381 ui/photo_mode.gd:384
 msgid "Time"
 msgstr ""
 
-#: ui/bench_lists.gd:394
+#: ui/bench_lists.gd:395
 msgid "Left"
 msgstr ""
 
-#: ui/bench_lists.gd:396 ui/research_panel.gd:205
+#: ui/bench_lists.gd:397 ui/research_panel.gd:205
 msgid "Queued #%d"
 msgstr ""
 
-#: ui/bench_lists.gd:408 ui/bench_lists.gd:409 ui/currency_cluster.gd:192
+#: ui/bench_lists.gd:409 ui/bench_lists.gd:410 ui/currency_cluster.gd:192
 msgid "Refund"
 msgstr ""
 
-#: ui/bench_lists.gd:410
+#: ui/bench_lists.gd:411
 msgid "Cancel (refund)"
 msgstr ""
 
-#: ui/bench_lists.gd:431 ui/upgrades_screen.gd:16
+#: ui/bench_lists.gd:432 ui/upgrades_screen.gd:16
 msgid "Research"
 msgstr ""
 
-#: ui/bench_lists.gd:450
+#: ui/bench_lists.gd:451
 msgid "PROJECTS KNOWN  %d / %d"
 msgstr ""
 
-#: ui/bench_lists.gd:452
+#: ui/bench_lists.gd:453
 msgid "%s  ·  %s left"
 msgstr ""
 
