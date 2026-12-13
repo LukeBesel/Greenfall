@@ -3605,15 +3605,19 @@ msgstr "Deine Roboter haben auf %s weitergearbeitet, während wir weg waren. %s.
 msgid "Your robots cleaned %s%% of %s while we were away. %s."
 msgstr "Deine Roboter haben %s%% von %s gereinigt, während wir weg waren. %s."
 
-#: systems/remote_progress.gd:567
+#: systems/remote_progress.gd:578 systems/remote_progress.gd:584
 msgid "No world in view."
 msgstr "Keine Welt im Blick."
 
-#: systems/remote_progress.gd:569
+#: systems/remote_progress.gd:580
 msgid "A care package is already on its way."
 msgstr "Ein Hilfspaket ist schon unterwegs."
 
-#: systems/remote_progress.gd:571
+#: systems/remote_progress.gd:586
+msgid "A care package won’t help this crew clean any faster."
+msgstr "Mit einem Hilfspaket räumt dieses Team auch nicht schneller auf."
+
+#: systems/remote_progress.gd:588
 msgid "Needs %s."
 msgstr "Braucht %s."
 
@@ -8059,19 +8063,19 @@ msgstr ""
 msgid "Send a care package (%s)"
 msgstr "Hilfspaket schicken (%s)"
 
-#: ui/telescope_view.gd:732
+#: ui/telescope_view.gd:731
 msgid "Care package sent to %s. Up to %s× speed for %d minutes."
 msgstr "Hilfspaket nach %s geschickt. Bis zu %s× Tempo für %d Minuten."
 
-#: ui/telescope_view.gd:816
+#: ui/telescope_view.gd:815
 msgid "Deer"
 msgstr "Reh"
 
-#: ui/telescope_view.gd:817
+#: ui/telescope_view.gd:816
 msgid "Logged through the telescope: %s. New Codex entry."
 msgstr "Durchs Teleskop erfasst: %s. Neuer Kodex-Eintrag."
 
-#: ui/telescope_view.gd:818
+#: ui/telescope_view.gd:817
 msgid "Codex: %s"
 msgstr "Kodex: %s"
 

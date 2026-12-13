@@ -3582,15 +3582,19 @@ msgstr "私たちが留守の間も、ロボットたちは%sで働き続けて�
 msgid "Your robots cleaned %s%% of %s while we were away. %s."
 msgstr "私たちが留守の間に、ロボットたちが%s%%ぶん%sをきれいにしたよ。%s。"
 
-#: systems/remote_progress.gd:567
+#: systems/remote_progress.gd:578 systems/remote_progress.gd:584
 msgid "No world in view."
 msgstr "視界に世界がない。"
 
-#: systems/remote_progress.gd:569
+#: systems/remote_progress.gd:580
 msgid "A care package is already on its way."
 msgstr "支援物資はもう向かっている。"
 
-#: systems/remote_progress.gd:571
+#: systems/remote_progress.gd:586
+msgid "A care package won’t help this crew clean any faster."
+msgstr "このチームに支援物資を送っても、清掃はこれ以上速くならない。"
+
+#: systems/remote_progress.gd:588
 msgid "Needs %s."
 msgstr "%s が必要。"
 
@@ -8031,19 +8035,19 @@ msgstr ""
 msgid "Send a care package (%s)"
 msgstr "支援物資を送る（%s）"
 
-#: ui/telescope_view.gd:732
+#: ui/telescope_view.gd:731
 msgid "Care package sent to %s. Up to %s× speed for %d minutes."
 msgstr "%sに支援物資を送ったよ。最大%s倍の速さで%d分間働けるよ。"
 
-#: ui/telescope_view.gd:816
+#: ui/telescope_view.gd:815
 msgid "Deer"
 msgstr "シカ"
 
-#: ui/telescope_view.gd:817
+#: ui/telescope_view.gd:816
 msgid "Logged through the telescope: %s. New Codex entry."
 msgstr "望遠鏡で記録：%s。図鑑に新しい項目。"
 
-#: ui/telescope_view.gd:818
+#: ui/telescope_view.gd:817
 msgid "Codex: %s"
 msgstr "図鑑：%s"
 

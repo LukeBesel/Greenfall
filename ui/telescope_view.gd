@@ -714,19 +714,18 @@ func _refresh_remote() -> void:
 	# TRANSLATORS: the first %s is an amount of that planet's money with its word ("320 cubes", "320 glass"); the second an optional line.
 	_right.text = tr("Your robots there work while you play here.\nWaiting for you: %s%s") % [Currencies.local_amount(cubes, Currencies.world_planet(w)), boost_line]  # [planets-money] that planet's own money
 	district.boost = float(RemoteProgress.care_cfg().get("boost_mult", 2.0)) if bl > 0.0 else 1.0
-	var why: String = RemoteProgress.care_block_reason(w)
+	var why: String = RemoteProgress.care_block_reason(w, snap)
 	_care_btn.text = tr("Send a care package (%s)") % Currencies.local_amount(RemoteProgress.care_cost())  # [planets-money] paid here, in this planet's money
 	_care_btn.tooltip_text = why
 
 
 func _on_care() -> void:
 	var w: Dictionary = entries[picked]["world"]
-	var why: String = RemoteProgress.care_block_reason(w)
-	if why != "":
+	var snap: Dictionary = district.snap if district else {}
+	if not RemoteProgress.send_care(w, snap):
 		Audio.play("buzz", 1.2, -8.0)
-		_hint.text = why
-		return
-	if RemoteProgress.send_care(w):
+		_hint.text = RemoteProgress.care_block_reason(w, snap)
+	else:
 		Audio.play("buy", 1.1, -4.0)
 		var c: Dictionary = RemoteProgress.care_cfg()
 		_hint.text = tr("Care package sent to %s. Up to %s× speed for %d minutes.") % [

@@ -452,6 +452,55 @@ func _telescope(planet_name: String, snap: Dictionary, stay: Dictionary) -> Tele
 	return view
 
 
+func _care_snapshot(rate: float, land: float) -> Dictionary:
+	var save := _globe_save([0, 1], {"500": [land, 0.0, 1, land]})
+	save.orbit.planet_id = "verdance"
+	save.orbit.robots.robots = [
+		{"type": "scoopie", "hub": 500, "unit_rate": rate, "efficiency": 1.0},
+		{"type": "haulbug", "hub": 500}]
+	return RemoteProgress.snapshot_from_save(save)
+
+
+func test_second_package_cannot_charge_after_the_first_exhausts_the_boost() -> void:
+	var snap := _care_snapshot(10.0, 50000.0)
+	var stay := {"planet": "verdance", "away_s": 300.0, "boost_used_s": 300.0}
+	var once := RemoteProgress.pending(snap, stay, 300.0)
+	var twice := RemoteProgress.pending(snap, {"away_s": 600.0, "boost_used_s": 600.0})
+	assert_almost_eq(once.units, twice.units, 0.00001)
+	assert_almost_eq(once.cubes, twice.cubes, 0.00001)
+	GameState.currencies.cubes = BigNum.from_float(RemoteProgress.care_cost())
+	var original := stay.duplicate()
+	var view := _telescope("Verdance", snap, stay)
+	view._hint = autofree(Label.new())
+	var reason := view._care_btn.tooltip_text
+	assert_ne(reason, "")
+	view._on_care()
+	assert_eq(view._hint.text, reason)
+	assert_eq(stay, original)
+	assert_eq(GameState.get_currency("cubes").to_float(), RemoteProgress.care_cost())
+
+
+func test_care_protects_the_last_pile_but_allows_an_earlier_partial_clear() -> void:
+	GameState.currencies.cubes = BigNum.from_float(RemoteProgress.care_cost())
+	var stay := {"away_s": 300.0, "boost_used_s": 300.0}
+	# This crew will finish within five minutes either way, but a
+	# second package gets the last unit cleared sooner.
+	var snap := _care_snapshot(1.0, 301.0)
+	assert_eq(RemoteProgress.care_block_reason(stay, snap), "")
+	assert_false(RemoteProgress.send_care(stay, _care_snapshot(1.0, 300.0)), "already cleared")
+	assert_false(RemoteProgress.send_care({"away_s": RemoteProgress.CAP_S}, _care_snapshot(1.0, 1e6)))
+	assert_false(RemoteProgress.send_care({"away_s": 0.0}, _care_snapshot(1.0, 10.0)), "cleared before the minimum stay")
+	assert_eq(GameState.get_currency("cubes").to_float(), RemoteProgress.care_cost())
+	var trial := stay.duplicate()
+	var stats := GameState.stats
+	GameState.stats = stats.duplicate()
+	assert_true(RemoteProgress.send_care(trial, snap))
+	GameState.stats = stats
+	assert_eq(GameState.get_currency("cubes").to_float(), 0.0)
+	RemoteProgress.add_away(trial, 0.1)
+	assert_gt(RemoteProgress.pending(snap, trial).units, RemoteProgress.pending(snap, stay, 0.1).units)
+
+
 func test_telescope_counts_the_whole_verdance_fleet_at_both_zoom_levels() -> void:
 	var save := _globe_save()
 	save.orbit.planet_id = "verdance"

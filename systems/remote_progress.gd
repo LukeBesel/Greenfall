@@ -561,12 +561,29 @@ static func care_cost() -> float:
 	return float(care_cfg().get("cost_cubes", 400))
 
 
+## A second package shares the first one's cap for this stay. Compare
+## cleanup at the first payable tick, before an unboosted crew might also
+## finish the last pile. Even a fraction of a block can be worth sending.
+static func _care_adds_work(snap: Dictionary, w: Dictionary) -> bool:
+	var step := maxf(1.0 / GameState.SIM_HZ, min_away_s() - away_s(w))
+	var trial := w.duplicate()
+	trial["boost_left_s"] = float(care_cfg().get("boost_s", 300.0))
+	add_away(trial, step)
+	return float(pending(snap, trial).units) > float(pending(snap, w, step).units) + 1e-6
+
+
 ## "" when a care package can go to world w now, else why not.
-static func care_block_reason(w: Dictionary) -> String:
+static func care_block_reason(w: Dictionary, snap: Dictionary = {}) -> String:
 	if w.is_empty():
 		return TranslationServer.translate("No world in view.")
 	if boost_left(w) > 0.0:
 		return TranslationServer.translate("A care package is already on its way.")
+	if snap.is_empty() and w.has("slot"):
+		snap = snapshot(w)
+		if snap.is_empty():
+			return TranslationServer.translate("No world in view.")
+	if away_s(w) >= CAP_S or (not snap.is_empty() and not _care_adds_work(snap, w)):
+		return TranslationServer.translate("A care package won’t help this crew clean any faster.")
 	if not GameState.can_afford("cubes", BigNum.from_float(care_cost())):
 		return TranslationServer.translate("Needs %s.") % Currencies.local_amount(care_cost())  # [planets-money] the planet's money
 	return ""
@@ -574,10 +591,10 @@ static func care_block_reason(w: Dictionary) -> String:
 
 ## Sends a care package: the crew on world `w` works at boost_mult for the next boost_s seconds
 ## of play (counted by add_away, so it waits while the game is closed or paused).
-static func send_care(w: Dictionary) -> bool:
-	if care_block_reason(w) != "":
+static func send_care(w: Dictionary, snap: Dictionary = {}) -> bool:
+	credit_elapsed()  # Include any final fraction of a second before checking the limit.
+	if care_block_reason(w, snap) != "":
 		return false
-	credit_elapsed()  # the new boost only covers play after this purchase
 	GameState.spend("cubes", BigNum.from_float(care_cost()))
 	w["boost_left_s"] = float(care_cfg().get("boost_s", 300.0))
 	GameState.inc_stat("care_packages")

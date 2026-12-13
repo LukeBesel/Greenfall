@@ -3582,15 +3582,19 @@ msgstr "我们离开期间，你的机器人一直在%s上工作。%s。"
 msgid "Your robots cleaned %s%% of %s while we were away. %s."
 msgstr "我们离开期间，你的机器人清理了%s%%的%s。%s。"
 
-#: systems/remote_progress.gd:567
+#: systems/remote_progress.gd:578 systems/remote_progress.gd:584
 msgid "No world in view."
 msgstr "视野中没有世界。"
 
-#: systems/remote_progress.gd:569
+#: systems/remote_progress.gd:580
 msgid "A care package is already on its way."
 msgstr "补给包已经在路上了。"
 
-#: systems/remote_progress.gd:571
+#: systems/remote_progress.gd:586
+msgid "A care package won’t help this crew clean any faster."
+msgstr "送补给包也无法让这支队伍清理得更快。"
+
+#: systems/remote_progress.gd:588
 msgid "Needs %s."
 msgstr "需要 %s。"
 
@@ -8031,19 +8035,19 @@ msgstr ""
 msgid "Send a care package (%s)"
 msgstr "发送补给包（%s）"
 
-#: ui/telescope_view.gd:732
+#: ui/telescope_view.gd:731
 msgid "Care package sent to %s. Up to %s× speed for %d minutes."
 msgstr "已向%s发送补给包。工作速度最高可达%s倍，持续%d分钟。"
 
-#: ui/telescope_view.gd:816
+#: ui/telescope_view.gd:815
 msgid "Deer"
 msgstr "鹿"
 
-#: ui/telescope_view.gd:817
+#: ui/telescope_view.gd:816
 msgid "Logged through the telescope: %s. New Codex entry."
 msgstr "通过望远镜记录：%s。图鉴新条目。"
 
-#: ui/telescope_view.gd:818
+#: ui/telescope_view.gd:817
 msgid "Codex: %s"
 msgstr "图鉴：%s"
 
