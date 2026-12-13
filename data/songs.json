@@ -13,7 +13,7 @@
  ],
  "_doc_gaps": "[main] Owner: songs then breaks, like Minecraft. [v10snd] Owner, 2026-11-15: 'could use a bit more music': the breaks are halved. gap_s: 3-7.5 min of only the world's own sounds between songs (was 6-15); first_gap_s: 1-2 min after loading a save. Shorter breaks: lower these numbers. A song never starts over a spoken line and never twice in a row.",
  "_doc_first_cd": "The first CD lies in the rubble by the starting pad. Finding it starts the music, opens the collection and lets Lumi replay Sunbaked anywhere. Other songs require the CD player or Juno’s Music upgrade. Both shuffles use owned songs with files. old_start keeps previously owned tracks for saves from before this rule.",
- "first_cd": {"song": "sunbaked", "planet": "verdance", "old_start": ["clean_sweep", "morning_shift", "sunbaked", "strip_mine_shuffle", "dune_caravan"]},
+ "first_cd": {"song": "sunbaked", "bonus_track": "morning_shift", "planet": "verdance", "old_start": ["clean_sweep", "morning_shift", "sunbaked", "strip_mine_shuffle", "dune_caravan"]},
  "_doc_secret": "A CD with a secret names a saved curiosity flag. It joins the collection once that flag and the first CD are both present. It stays out of rubble, treasure assignments, scratched discs and the shuffle until earned.",
  "_doc_landing": "[v10snd] After the crash landing no song plays until the first CD is found (first_cd below; it replaced landing_gap_s, a fixed 9-12 min wait). A new song also waits while WREN or a story line is speaking (audio/tunes_director.gd).",
  "main_share": 0.6,

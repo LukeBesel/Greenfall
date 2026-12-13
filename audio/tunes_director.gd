@@ -35,8 +35,14 @@ var paused: bool = false
 var listening_paused := false
 var _resume_after_menu := false
 ## Pre-Glim: the CD player's songs come from the CD player, softer far from it.
-var radio_source: Node3D
-var listener: Node3D
+# A world can unload while the shared music deck keeps playing. CD finds
+# can set the listener even in a yard with no radio to clear it on exit.
+var radio_source: Node3D:
+	get:
+		return radio_source if is_instance_valid(radio_source) else null
+var listener: Node3D:
+	get:
+		return listener if is_instance_valid(listener) else null
 var gap_left: float = 0.0
 var recent: Array[String] = []
 var rng := RandomNumberGenerator.new()

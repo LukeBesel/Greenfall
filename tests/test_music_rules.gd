@@ -194,7 +194,7 @@ func test_quiet_minutes_after_the_pod_lands() -> void:
 	var seen: Dictionary = {}
 	for i: int in 600:
 		seen[Tunes.pick_next("verdance", "explore", 0.0, [], _rng)] = true
-	assert_true(seen.has(MAIN) and seen.has("sunbaked"))
+	assert_true(seen.has(MAIN) and seen.has("sunbaked") and seen.has("morning_shift"))
 	for id: String in seen:
 		assert_has(Tunes.found(), id, "unearned tracks never play")
 	assert_false(Tunes.is_found("clean_sweep"))
@@ -512,3 +512,19 @@ func test_no_song_starts_over_a_spoken_line() -> void:
 			break
 	assert_true(started, "the song comes once the line is over")
 	d.set_context("none")
+
+
+func test_first_disc_bonus_on_resume_is_once_and_keeps_the_pickup_count() -> void:
+	GameState.flags = {"songs": {"found": ["sunbaked"], "first_cd": true, "scratched": ["morning_shift"]}}
+	var old_count := int(GameState.stats.get("cds_found", 0))
+	CdFinds.pending()["morning_shift"] = {"hex": 42}
+	Tunes.file_override["morning_shift"] = false
+	Tunes.adopt_old_save()
+	assert_false(Tunes.is_found("morning_shift"))
+	Tunes.file_override["morning_shift"] = true
+	Tunes.adopt_old_save()
+	Tunes.adopt_old_save()
+	assert_eq(Tunes.st()["found"].count("morning_shift"), 1)
+	assert_false(CdFinds.pending().has("morning_shift"))
+	assert_false(Tunes.held().has("morning_shift"))
+	assert_eq(int(GameState.stats.get("cds_found", 0)), old_count)

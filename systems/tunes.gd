@@ -707,12 +707,27 @@ static func find_first_cd() -> bool:
 	st()["first_cd"] = true
 	Once.take("toast_first_cd")
 	grant(id, true)
+	_first_disc_bonus()
 	print("[tunes] first CD found: %s" % id)
 	var d: Node = director()
 	if d:
 		d.call("play_now", id)
 	collect_secret_cds()
 	return true
+
+
+## One disc, two tracks. The extra track joins the shuffle without counting as
+## another pickup or interrupting Sunbaked. Apply it to existing collections too.
+static func _first_disc_bonus() -> void:
+	var bonus := str(first_cd_cfg().get("bonus_track", ""))
+	if bonus.is_empty() or not first_cd_found() or is_secret(bonus) or not has_file(bonus):
+		return
+	if not is_found(bonus):
+		(st()["found"] as Array).append(bonus)
+		_drop_owned_previews()
+	var pending := CdFinds.pending()
+	pending.erase(bonus)
+	pending.erase("s:" + bonus)
 
 
 ## play_now also accepts queued requests. Only the live discovery track
@@ -747,6 +762,7 @@ static func adopt_old_save() -> void:
 				if not song(str(id)).is_empty() and not is_found(str(id)):
 					(d["found"] as Array).append(str(id))
 			print("[tunes] an earlier save: the first CD counts as found")
+	_first_disc_bonus()
 	_drop_owned_previews()
 	collect_secret_cds(true)
 

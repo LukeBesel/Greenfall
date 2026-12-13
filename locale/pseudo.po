@@ -124,7 +124,7 @@ msgstr "[Ļéñš vîéŵ ~]"
 msgid "Codex"
 msgstr "[Çôðéx ~]"
 
-#: autoload/Settings.gd:20 systems/tunes.gd:733 ui/fabricator_panel.gd:305
+#: autoload/Settings.gd:20 systems/tunes.gd:748 ui/fabricator_panel.gd:305
 msgid "Pause"
 msgstr "[Þàûšé ~]"
 
@@ -3980,7 +3980,7 @@ msgstr "[Þŕéšš %s àţ ţĥé ÇÐ þļàýéŕ. Ĵûñô’š Mûšîç û
 msgid "Press %s to play it anywhere."
 msgstr "[Þŕéšš %s ţô þļàý îţ àñýŵĥéŕé. ~~~~~~~]"
 
-#: systems/tunes.gd:463 systems/tunes.gd:728
+#: systems/tunes.gd:463 systems/tunes.gd:743
 msgid "New CD: %s by %s"
 msgstr "[Ñéŵ ÇÐ: %s bý %s ~~~]"
 
@@ -3996,23 +3996,23 @@ msgstr "[bý %s ~]"
 msgid "by %s, from %s"
 msgstr "[bý %s, ƒŕôm %s ~~]"
 
-#: systems/tunes.gd:730
+#: systems/tunes.gd:745
 msgid "New CD found – playing now!"
 msgstr "[Ñéŵ ÇÐ ƒôûñð – þļàýîñĝ ñôŵ! ~~~~~~]"
 
-#: systems/tunes.gd:730
+#: systems/tunes.gd:745
 msgid "%s by %s"
 msgstr "[%s bý %s ~]"
 
-#: systems/tunes.gd:732 ui/glim_panel.gd:67 ui/pause_menu.gd:258
+#: systems/tunes.gd:747 ui/glim_panel.gd:67 ui/pause_menu.gd:258
 msgid "Juno settings"
 msgstr "[Ĵûñô šéţţîñĝš ~~]"
 
-#: systems/tunes.gd:732 ui/key_names.gd:15
+#: systems/tunes.gd:747 ui/key_names.gd:15
 msgid "Radio"
 msgstr "[Ŕàðîô ~]"
 
-#: systems/tunes.gd:734
+#: systems/tunes.gd:749
 msgid "Replay anywhere with %s. Juno’s Music upgrade carries other CDs."
 msgstr "[Ŕéþļàý àñýŵĥéŕé ŵîţĥ %s. Ĵûñô’š Mûšîç ûþĝŕàðé çàŕŕîéš ôţĥéŕ ÇÐš. ~~~~~~~~~~~~~~~~~~~]"
 

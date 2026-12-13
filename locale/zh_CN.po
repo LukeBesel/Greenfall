@@ -127,7 +127,7 @@ msgstr "透镜视图"
 msgid "Codex"
 msgstr "图鉴"
 
-#: autoload/Settings.gd:20 systems/tunes.gd:733 ui/fabricator_panel.gd:305
+#: autoload/Settings.gd:20 systems/tunes.gd:748 ui/fabricator_panel.gd:305
 msgid "Pause"
 msgstr "暂停"
 
@@ -3960,7 +3960,7 @@ msgstr "在CD播放器旁按 %s。给 Juno 升级“音乐”后，在哪儿都�
 msgid "Press %s to play it anywhere."
 msgstr "按 %s，随时随地听这首歌。"
 
-#: systems/tunes.gd:463 systems/tunes.gd:728
+#: systems/tunes.gd:463 systems/tunes.gd:743
 msgid "New CD: %s by %s"
 msgstr "新CD：%s，演奏：%s"
 
@@ -3976,23 +3976,23 @@ msgstr "演奏：%s"
 msgid "by %s, from %s"
 msgstr "演奏：%s，来自%s"
 
-#: systems/tunes.gd:730
+#: systems/tunes.gd:745
 msgid "New CD found – playing now!"
 msgstr "发现新 CD，正在播放！"
 
-#: systems/tunes.gd:730
+#: systems/tunes.gd:745
 msgid "%s by %s"
 msgstr "%s（%s）"
 
-#: systems/tunes.gd:732 ui/glim_panel.gd:67 ui/pause_menu.gd:258
+#: systems/tunes.gd:747 ui/glim_panel.gd:67 ui/pause_menu.gd:258
 msgid "Juno settings"
 msgstr "Juno设置"
 
-#: systems/tunes.gd:732 ui/key_names.gd:15
+#: systems/tunes.gd:747 ui/key_names.gd:15
 msgid "Radio"
 msgstr "收音机"
 
-#: systems/tunes.gd:734
+#: systems/tunes.gd:749
 msgid "Replay anywhere with %s. Juno’s Music upgrade carries other CDs."
 msgstr "按 %s 随时随地重听。升级“音乐”后，Juno 还能带上其他CD。"
 

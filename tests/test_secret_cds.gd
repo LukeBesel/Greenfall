@@ -74,7 +74,7 @@ func test_work_wakes_the_jukebox_but_only_a_thump_earns_the_disc() -> void:
 	Tunes.adopt_old_save()
 	assert_false(Tunes.first_cd_found())
 	assert_true(Tunes.find_first_cd())
-	assert_eq(Tunes.st()["found"], ["sunbaked", "harbor_lights"], "first play stays with Sunbaked")
+	assert_eq(Tunes.st()["found"], ["sunbaked", "morning_shift", "harbor_lights"], "first play stays with Sunbaked")
 	assert_has(Tunes.shuffle_pool(), "harbor_lights")
 	assert_eq(Tunes.secret_hint("harbor_lights"), "")
 	Tunes.adopt_old_save()
@@ -185,3 +185,16 @@ func test_deck_reach_saved_selection_and_glim_music() -> void:
 	assert_null(d.listener)
 	d.radio_source = old_source
 	d.listener = old_listener
+
+
+func test_director_releases_a_departed_listener_without_a_radio() -> void:
+	var d := Tunes.director()
+	if not d:
+		return
+	var previous: Node3D = d.listener
+	var walker := Node3D.new()
+	d.listener = walker
+	assert_same(d.listener, walker)
+	walker.free()
+	assert_null(d.listener)
+	d.listener = previous

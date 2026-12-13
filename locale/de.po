@@ -127,7 +127,7 @@ msgstr "Linsenansicht"
 msgid "Codex"
 msgstr "Kodex"
 
-#: autoload/Settings.gd:20 systems/tunes.gd:733 ui/fabricator_panel.gd:305
+#: autoload/Settings.gd:20 systems/tunes.gd:748 ui/fabricator_panel.gd:305
 msgid "Pause"
 msgstr "Pause"
 
@@ -3983,7 +3983,7 @@ msgstr "Drücke %s am CD-Player. Mit Junos Musik-Upgrade kannst du überall Musi
 msgid "Press %s to play it anywhere."
 msgstr "Drücke %s, um den Titel überall abzuspielen."
 
-#: systems/tunes.gd:463 systems/tunes.gd:728
+#: systems/tunes.gd:463 systems/tunes.gd:743
 msgid "New CD: %s by %s"
 msgstr "Neue CD: %s von %s"
 
@@ -3999,23 +3999,23 @@ msgstr "von %s"
 msgid "by %s, from %s"
 msgstr "von %s, aus %s"
 
-#: systems/tunes.gd:730
+#: systems/tunes.gd:745
 msgid "New CD found – playing now!"
 msgstr "Neue CD gefunden – läuft jetzt!"
 
-#: systems/tunes.gd:730
+#: systems/tunes.gd:745
 msgid "%s by %s"
 msgstr "%s von %s"
 
-#: systems/tunes.gd:732 ui/glim_panel.gd:67 ui/pause_menu.gd:258
+#: systems/tunes.gd:747 ui/glim_panel.gd:67 ui/pause_menu.gd:258
 msgid "Juno settings"
 msgstr "Juno-Einstellungen"
 
-#: systems/tunes.gd:732 ui/key_names.gd:15
+#: systems/tunes.gd:747 ui/key_names.gd:15
 msgid "Radio"
 msgstr "Radio"
 
-#: systems/tunes.gd:734
+#: systems/tunes.gd:749
 msgid "Replay anywhere with %s. Juno’s Music upgrade carries other CDs."
 msgstr "Mit %s überall wieder abspielen. Mit dem Musik-Upgrade trägt Juno weitere CDs."
 

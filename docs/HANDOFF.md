@@ -67,6 +67,8 @@ and after resuming a save. No native Mac build or visual confirmation for this p
 
 **Base guidance and crew portraits.** Both ground outlines clip against the nearest yard on the globe. Ground probes use the world layer so street props such as parked cars no longer lift the ribbon. The weigh plate has a green rim independent of bloom. Check parking rows, the quay and a second yard in motion on Mac. Command view uses its own geometry. Godot passed 79 tests across onboard, far yard and checklist focus. The three shader variants passed an isolated OpenGL compile check. All six shop portraits were rendered from the game models and checked together for front visibility. Regenerate with tools/item_pictures.gd when models change.
 
+**First CD and old saves.** Sunbaked starts as before. Morning Shift now joins it and Greenfall in the early shuffle, including on Continue. This bonus track does not consume a second pickup or unlock the Music upgrade. The shared music director now treats deleted listeners and decks as absent after a scene change. A combined test run caught a stale listener from a different suite. All 73 tests then passed across music rules, Tunes, picker, scratched CDs, secrets and profile rewards. Verify the three tracks on a real early save and check audio between yards. Still teach the difference between permanent CDs, one-play discs and Juno’s portable player in the game.
+
 ## How to verify a shared fix
 
 For each item, identify the affected family, trace the shared implementation and check for separate paths. Preserve intentional differences. Examples of coverage include
