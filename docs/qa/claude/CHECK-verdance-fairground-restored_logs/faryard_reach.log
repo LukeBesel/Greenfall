@@ -1,0 +1,55 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[DevHooks] args: { "fresh": "1", "orbit": "1", "no-intro": "1", "hub-wake": "2", "orbit-hop": "2", "hop-skip": "1", "faryard-reach": "1", "faryard-reach-quit": "1" }
+[loader] loading res://scenes/slice.tscn
+[town] hub 0 start town: 37 blocks (types { 1: 29, 2: 4, 4: 1, 3: 2, 0: 1 }), 114 buildings up to 25 floors, 0 blocks left to the lake
+[base-look] landing_yard: 64 solids
+[bellford] east bank town: 178 buildings round (354.0, 31.0)
+[town] hub 0 outskirts (start): { "tiles": 72, "buildings": 627, "skipped_wet": 167, "skipped_slope": 1, "lots": 51, "tallest": 30, "footprints": 627, "pilings": 293 }
+[sites] verdance hub 0 (start_yard): 0 junk cells under its buildings cleared
+[tunes] 90 songs listed, 7 with a file, 83 waiting for one (skipped)
+[hubs] woke site 2 (fairground): level 2, bases 2/6, gave ["The Big Wheel\'s power cell. It turned that wheel for forty summers. It can lift a rocket.", "New Lumi design: Pixel", "Everything sells for x3.5 now."]
+[tunes] context play
+[hubframe] hub 0
+[outposts] hub 0: 3 outposts hex6305@(-139,116) hex100362@(18,-181) hex152665@(167,70) levels []
+[treasures] verdance hub 0: ["tin_rocket hex 100280 under trash"]
+[eggs] hub 0: 12 eggs, 19 props placed
+[orbit] verdance f=128 near ring: pieces=12429 parts=29 landmarks=0 mounds=0
+[orbit] slice on the globe: R=1840m hexes=163842 around=11.6km hubs=10 (nearest hub mean 1616m, min 1105m) loaded=false built=15911ms planet=1035ms grid=44ms settle=1100ms junk_fill=2414ms
+[warmup] 752 materials across 2 viewports
+[loader] ready in 17135 ms, longest frame 881 ms (ending in stage build) (res://scenes/slice.tscn)
+[town] hub 2 harbour town: 15 blocks (types { 1: 10, 4: 2, 0: 1, 2: 2 }), 35 buildings up to 8 floors, 6 blocks left to the lake
+[tunes] CD in the rubble: first:sunbaked at hex 99759 (still there)
+[hubframe] asleep (between hubs)
+[orbit-perf] process_ms avg=176.47 max=802.60 physics_ms avg=10.70 junk=21631 (near 2400 far 19431) junk_ms=0 mounds=63 landmarks=27 draw_calls=0 prims=0 streamer={"apply_us_max":16671,"apply_us_sum":63289,"build_us_max":117988,"build_us_sum":1587676,"built":22,"chunk_tris":97762,"collide":6,"horizon_m":459.5689482675,"jobs":0,"lod0":10,"lod1":12,"lod2":0,"near":111,"pending":0,"settle_loop_ms":579,"settle_wants_ms":113,"shell_ms":326,"shell_tris":61440,"view_alt":5.05190404774862}
+[base-look] fairground: fair on block (0, -1), pier yes, 13 solids
+[town] hub 2 outskirts (harbour): { "tiles": 42, "buildings": 303, "skipped_wet": 279, "skipped_slope": 0, "lots": 45, "tallest": 16, "footprints": 303, "pilings": 254 }
+[outposts] hub 2: 4 outposts hex77030@(126,100) hex77255@(-54,153) hex77100@(-160,-32) hex78013@(137,-89) levels []
+[eggs] hub 2: 10 eggs, 14 props placed
+[treasures] verdance hub 2: ["ride_token hex 77009 under trash"]
+[hubframe] hub 2
+[hop] least clearance over the town inf m
+[hubs] arrived at site 2: Fairground (Harbour town  ·  the Big Wheel) | Awake: 0% clean
+[hop] hub 0 -> 2: ok
+[hop] to hub 2: ok in 12332 ms, 5.4 m from its pad, site built true
+[faryard] base 2 (Fairground): bin ready; built ["bench"]
+[faryard] reach spots base 2 bin E at site-local (-8.0, -1.3): why='solid' escapes=false box_fits=true open ground 1.5 m off -> ok
+[faryard] reach spots base 2 bench E at site-local (-6.3, 7.5): why='' escapes=true box_fits=true -> ok
+[faryard] reach spots base 2 locker E at site-local (6.9, 0.2): why='' escapes=true box_fits=true -> ok
+[faryard] reach spots base 2 bot_bay E at site-local (5.8, 7.6): why='' escapes=true box_fits=true -> ok
+[faryard] base 2: built locker
+[faryard] base 2: built bot_bay
+[faryard] reach built base 2 bin E at site-local (-8.0, -1.3): why='solid' escapes=false box_fits=true open ground 1.5 m off -> ok
+[faryard] reach built base 2 bench E at site-local (-6.3, 7.5): why='' escapes=true box_fits=true -> ok
+[faryard] reach built base 2 locker E at site-local (6.9, 0.2): why='' escapes=true box_fits=true -> ok
+[faryard] reach built base 2 bot_bay E at site-local (5.8, 7.6): why='' escapes=true box_fits=true -> ok
+[faryard] reach base 2 (verdance): PASS
+[tunes] context none
+WARNING: 26 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 7 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: 1 RID allocations of type 'P11JoltShape3D' were leaked at exit.
+ERROR: 1 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
