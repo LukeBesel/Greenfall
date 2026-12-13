@@ -573,6 +573,57 @@ func test_hinterland_wreck_has_the_town_saloon_and_four_exposed_wheels_in_one_me
 	assert_eq(hubs.size(), 4)
 
 
+func test_hinterland_field_and_driveway_tyres_meet_a_dry_slope_without_moving_the_car() -> void:
+	const Parked := preload("res://planet/street_vehicles.gd")
+	var h: Hinterland = autofree(Hinterland.new())
+	h.grid = SphereGrid.for_freq(8)
+	h.terrain = SphereTerrain.new(h.grid, 4471)
+	var c := 0
+	while c < h.grid.cell_count() and h._hash01(c, 24) >= 0.3:
+		c += 1
+	assert_lt(c, h.grid.cell_count(), "a seeded driveway")
+	var up := h.grid.centers[c]
+	var b := SphereGrid.frame(up) * Basis(Vector3.UP, 0.37)
+	# A site pad is a true plane. Offset its normal to give the car both roll and pitch.
+	var n := (up + b.x * 0.13 - b.z * 0.09).normalized()
+	var r := h.terrain.R
+	h.terrain.sites.append({"dir": n, "h0": r * (up.dot(n) - 1.0),
+			"cos_out": cos(70.0 / r), "flat": 60.0, "blend": 10.0})
+	var yard := []
+	h._yard(c, b, up, Vector2(9, 8), yard)
+	assert_eq(yard.back()[0], -1)
+	for xf: Transform3D in [Transform3D(b, up * r), yard.back()[1]]:
+		h._wreck_poses.clear()
+		var pose := h._wreck_pose(c, xf)
+		assert_true(pose.basis.get_scale().is_equal_approx(Vector3.ONE))
+		assert_gt(pose.basis.z.dot(xf.basis.z), 0.97, "same heading")
+		assert_lt(pose.origin.normalized().distance_to(xf.origin.normalized()) * r, 0.001)
+		for i in 4:
+			var tyre := pose * (Parked._wheel_pose(0, i).origin - Vector3.UP * 0.33)
+			assert_almost_eq((tyre - up * r).dot(n), 0.0, 0.002, "contact %d" % i)
+		assert_eq(h._wreck_pose(c, xf), pose, "streaming reuses the same pose")
+
+
+func test_hinterland_tyres_follow_the_rendered_dry_triangles() -> void:
+	var h: Hinterland = autofree(Hinterland.new())
+	h.grid = SphereGrid.for_freq(8)
+	h.terrain = SphereTerrain.new(h.grid, 4471)
+	var job := SphereChunkJob.new()
+	job.grid = h.grid
+	job.terrain = h.terrain
+	job.chunk = h.grid.cell_chunk[0]
+	job.lod = 0
+	job.want_collision = true
+	job.run()
+	var c := h.grid.cells_in_chunk(job.chunk)[0]
+	var region := PackedInt32Array([c])
+	var vertices := {}
+	for t in h.grid.nbr_count[c] * 4:
+		var p := (job.faces[t * 3] + job.faces[t * 3 + 1] + job.faces[t * 3 + 2]) / 3.0
+		assert_lt(h._tyre_ground(region, p.normalized(), vertices).distance_to(p), 0.002)
+	assert_eq(vertices.size(), 1 + 3 * h.grid.nbr_count[c], "one sample per distinct vertex")
+
+
 func test_vehicle_repairs_keep_the_seeded_lane_and_follow_the_last_clean_hex() -> void:
 	var site: VerdanceSite = add_child_autofree(VerdanceSite.new())
 	var grid := SphereGrid.for_freq(8)

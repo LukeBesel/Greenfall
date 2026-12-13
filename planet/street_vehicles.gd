@@ -113,8 +113,6 @@ static func _model(kind: int) -> ArrayMesh:
 	var mesh := b.commit()
 	var mat := ShaderMaterial.new()
 	mat.shader = preload("res://art/shaders/parked_vehicles.gdshader")
-	mat.set_shader_parameter("patina", AssetLib.tex("rusty_metal_02", "arm"))
-	mat.set_shader_parameter("corrosion", AssetLib.tex("rusty_metal_02", "diff"))
 	mesh.surface_set_material(0, mat)
 	_models[kind] = mesh
 	return mesh

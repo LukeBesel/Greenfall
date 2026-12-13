@@ -40,7 +40,7 @@ const ARCH: Array = [
 ]
 const PROPS: Array[String] = ["car", "pole", "tank", "fence", "shed", "picket", "track", "barrier"]
 const Parked := preload("res://planet/street_vehicles.gd")
-const WRECK_PAINT := Color("7a3b3000")  # alpha zero keeps the rust on the saloon
+const WRECK_PAINT := Color("7a3b3000")  # alpha zero keeps the faded paint on the saloon
 ## Keep the original clearance for slope samples and seeded neighbour choices.
 const CAR_CLEARANCE := Vector2(2.0, 4.4)
 const VARIANTS: int = 4  # looks per archetype (palette, shopfront, roof clutter, roof colour)
@@ -76,6 +76,7 @@ var _track := FastNoiseLite.new()
 var _track_n: Dictionary = {}   # cell -> noise value
 var _track_is: Dictionary = {}  # cell -> bool
 var _decided: Dictionary = {}   # cell -> Array of [kind (archetype index, or -1 - prop index), Transform3D world, size: Vector2]
+var _wreck_poses: Dictionary = {}  # at most one field or driveway wreck per cell
 var _pending := PackedInt32Array()
 var _pending_at: int = 0
 var _last_pos := Vector3.INF
@@ -596,6 +597,58 @@ func _yard(c: int, b: Basis, d2: Vector3, size: Vector2, out: Array) -> void:
 		out.append([-1, _beside(b, d2, -side * (hw + 1.7), 0.8, (_hash01(c, 25) - 0.5) * 0.5), CAR_CLEARANCE, 0])
 
 
+## Only fit accepted wrecks as they come into view. Keep the original candidate
+## for neighbour gaps and junk exclusion, even after a streaming rebuild.
+func _wreck_pose(c: int, xf: Transform3D) -> Transform3D:
+	if _wreck_poses.has(c):
+		return _wreck_poses[c]
+	var vertices := {}
+	var region := grid.cells_around(c, 1)  # a driveway can reach the next hex
+	var contacts := PackedVector3Array()
+	for i in 4:
+		var foot := Parked._wheel_pose(0, i).origin
+		foot.y = 0.0
+		contacts.append(_tyre_ground(region, (xf * foot).normalized(), vertices))
+	# Average the front and rear crossfalls and both left and right grades.
+	# The resulting plane splits a diagonal bump evenly between all four tyres.
+	var right := (contacts[2] - contacts[0]) + (contacts[3] - contacts[1])
+	var forward := (contacts[1] - contacts[0]) + (contacts[3] - contacts[2])
+	var normal := forward.cross(right).normalized()
+	var middle := (contacts[0] + contacts[1] + contacts[2] + contacts[3]) * 0.25
+	var up := xf.origin.normalized()
+	var pose := Transform3D(Basis(Quaternion(xf.basis.y, normal)) * xf.basis,
+			up * (middle.dot(normal) / up.dot(normal)))
+	_wreck_poses[c] = pose
+	return pose
+
+
+## Dry LOD 0 faces from SphereChunkJob. Noise queried at the tyre itself can
+## differ from the visible triangle. Sample only vertices of contacted faces.
+func _tyre_ground(region: PackedInt32Array, dir: Vector3, vertices: Dictionary) -> Vector3:
+	var r := terrain.R
+	for cell: int in region:
+		var center := grid.centers[cell]
+		var base := cell * SphereGrid.MAX_N
+		var n := grid.nbr_count[cell]
+		for i in n:
+			var a := grid.tri_center[grid.cell_tri[base + i]]
+			var b := grid.tri_center[grid.cell_tri[base + (i + 1) % n]]
+			if Geometry3D.ray_intersects_triangle(Vector3.ZERO, dir, center * r, a * r, b * r) == null:
+				continue
+			var s0 := (center + a).normalized()
+			var s1 := (center + b).normalized()
+			var e := (a + b).normalized()
+			for face: Array in [[center, s1, s0], [s0, e, a], [s0, s1, e], [s1, b, e]]:
+				if Geometry3D.ray_intersects_triangle(Vector3.ZERO, dir, face[0] * r, face[1] * r, face[2] * r) == null:
+					continue
+				for d: Vector3 in face:
+					if not vertices.has(d):
+						vertices[d] = d * (r + terrain.height(d))
+				var plane := Plane(vertices[face[0]], vertices[face[1]], vertices[face[2]])
+				return dir * (plane.d / plane.normal.dot(dir))
+	return terrain.ground(dir)  # precision at an exact shared edge
+
+
 # --- Streaming ------------------------------------------------------------------------------
 
 func _process(_delta: float) -> void:
@@ -734,6 +787,8 @@ func _rebuild(pos: Vector3) -> void:
 				(prop_l[-k - 1] as Array).append(xf)
 				n_t += 1
 			elif d2 < 320.0 * 320.0:
+				if k == -1:
+					xf = _wreck_pose(c, xf)
 				(prop_l[-k - 1] as Array).append(xf)
 				n_p += 1
 	for i3: int in ARCH.size() * VARIANTS:
@@ -782,6 +837,7 @@ func _colliders(pos: Vector3) -> void:
 				continue
 			var sz: Vector2 = e[2]
 			if k == -1:
+				xf = _wreck_pose(c, xf)
 				sz = Vector2(Parked.WIDTH[0] + 0.2, Parked.LENGTH[0] + 0.2)
 			if k == K_PICKET and sz.x < sz.y:
 				sz = Vector2(sz.y, sz.x)

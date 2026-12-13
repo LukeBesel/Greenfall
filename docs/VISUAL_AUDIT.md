@@ -1,5 +1,15 @@
 # VISUAL AUDIT
 
+## December 13 · Paint and tyre contact
+
+In Landing Yard the teal and red pair now have plain enamel, with no rust texture on the paint, glass or wheels. The second view stages the block repair. It puts the missing wheels back on the teal car and rights the saloon behind the crossing. Both are 1280 × 720 captures from the Low preset in software OpenGL with the HUD hidden.
+
+| Before repair | After repair |
+|---|---|
+| ![Teal and red cars beside the shops](progress/verdance_paint.png) | ![The same pair after repairs](progress/verdance_paint_restored.png) |
+
+Outside town, check all four tyre bottoms against the triangles used for ground collisions. On dry terrain with seed 4471, four regions of radius 320 m held 371 visible field and driveway cars in 5,194 cells. Before fitting each chassis to the slope, 65 cars had a tyre more than 10 cm above or below the ground. The largest difference after fitting was about 1.2 cm. This sample excludes shore transitions and distant terrain.
+
 ## December 13 · Kerbs and crossings
 
 A fresh Landing Yard rendered in Godot at 1280 × 720 on Low using software OpenGL. Three inspection cameras sampled pairs along the kerb with the HUD hidden. The second frame uses the same spot with just vehicle repairs staged, so the road and buildings stay in their original condition. The green van starts with no wheels and recovers all four. The red vending machine moved out of the traffic lane. Walk these gaps again with a full load during regular play.
