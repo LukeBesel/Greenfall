@@ -192,6 +192,7 @@ func test_the_launch_fund_remains_whole_even_after_an_actual_board_purchase() ->
 	_budget(cost.cubes, cost.parts)
 	assert_true(_work("pct_17", false).is_empty(), "no bench here")
 	assert_eq(_work().get("bench"), "bench_tier")
+	assert_eq(_work().get("upgrade_cost"), cost)
 	assert_true(_work("pct_25").is_empty(), "no new purchases for the final stretch")
 	assert_true(BenchTiers.buy(yard))
 	assert_true(Homeward.cost_ok(drive))
@@ -370,6 +371,7 @@ func test_ten_percent_pickup_offer_opens_the_paid_row_and_speeds_both_yards() ->
 	assert_false(_work("pct_21", true, false).has("bay"), "no local Bay")
 	var hint := _work("pct_21", true, true)
 	assert_eq(hint.get("bay"), PICKUP)
+	assert_eq(hint.get("upgrade_cost"), {"cubes": price})
 	assert_string_contains(hint.get("why", ""), tr("Pick-up speed"))
 	var ob: Objectives = autofree(Objectives.new())
 	ob.world = yard
@@ -418,6 +420,18 @@ func test_pickup_offer_expires_and_yields_to_requests_and_a_built_line() -> void
 	for paused: bool in [true, false]:
 		st.paused = paused
 		assert_false(_work("pct_21", true, true).has("bay"), "leave the 11% cue for the builder")
+
+
+func test_late_drive_funding_leaves_time_to_buy_mk_iii_before_the_driver_offer() -> void:
+	GameState.flags["tier_scoopie"] = 1
+	var price := fleet.tier_requirements("scoopie")
+	Homeward.hud_override = 0.079
+	_budget(price.cost.to_float() - 1, price.parts.to_float())
+	assert_false(_work("pct_17", true, true).has("bay"))
+	_budget(price.cost.to_float(), price.parts.to_float())
+	assert_eq(_work("pct_17", true, true).get("bay"), "tier_scoopie")
+	Homeward.hud_override = 0.08
+	assert_false(_work("pct_17", true, true).has("bay"))
 
 
 func test_fleet_tip_yields_to_the_active_order_and_expires_if_skipped() -> void:
@@ -483,6 +497,7 @@ func _follow_press_research(chain: Array[String]) -> void:
 	for project: String in chain:
 		var job := _work()
 		assert_eq(job.get("research"), project)
+		assert_eq(job.get("upgrade_cost"), {"cubes": Research.cost(project).to_float()})
 		var target := ob.step_target({"id": "pct_17", "_launch_work": job})
 		assert_eq(target.to, "hex", "the laser stays on cleaning")
 		assert_eq(target.row, ["research", project])
@@ -500,6 +515,7 @@ func _follow_press_research(chain: Array[String]) -> void:
 	assert_eq(Research.update(Research.now() + 600.0).size(), 4)
 	assert_eq(_work("pct_21").get("bench"), "auto_compactor")
 	assert_eq(_work("pct_17").get("bench"), "auto_compactor")
+	assert_eq(_work().get("upgrade_cost"), {"cubes": Economy.upgrade_cost("auto_compactor").to_float()})
 	assert_true(_work("pct_25").is_empty())
 	assert_eq(Economy.buy_upgrade("auto_compactor", 1), 1)
 	assert_eq(Economy.stat("auto_compactor"), 1.0)
@@ -508,6 +524,7 @@ func _follow_press_research(chain: Array[String]) -> void:
 	assert_true(_work().is_empty())
 	_budget(Research.cost("bigger_hopper").to_float(), 0)
 	assert_eq(_work("pct_21").get("research"), "bigger_hopper")
+	assert_eq(_work("pct_21").get("upgrade_cost"), {"cubes": Research.cost("bigger_hopper").to_float()})
 
 
 func test_launch_tools_respect_short_budgets_missing_benches_and_fitted_equipment() -> void:
@@ -523,6 +540,7 @@ func test_launch_tools_respect_short_budgets_missing_benches_and_fitted_equipmen
 	assert_false(_work("pct_21").has("research"), "no new long chain at 10%")
 	GameState.upgrades["compartment_size"] = 5
 	assert_eq(_work().get("bench"), "compartment_size")
+	assert_eq(_work().get("upgrade_cost"), {"cubes": Economy.upgrade_cost("compartment_size").to_float()})
 	GameState.upgrades["auto_compactor"] = 1
 	assert_true(_work().is_empty(), "a press carried from elsewhere already works")
 	assert_false(Research.has("auto_baler"))
@@ -570,6 +588,7 @@ func test_auto_bale_recommends_work_that_keeps_the_scoop_moving() -> void:
 	assert_string_contains(only.why, "13/18")
 	assert_string_contains(only.why, "switch off Auto Bale")
 	assert_eq(only.get("bench", ""), "auto_compactor", "show the installed switch, never change it silently")
+	assert_false(only.has("upgrade_cost"), "an installed switch is free")
 	var ob: Objectives = autofree(Objectives.new())
 	ob.world = yard
 	var aim := ob.step_target({"id": "pct_25", "_launch_work": only})

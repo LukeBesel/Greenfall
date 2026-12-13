@@ -87,12 +87,14 @@ static func press_help(cost: Dictionary, stage: String) -> Dictionary:
 		var req: Dictionary = Economy.upgrade_defs["auto_compactor"]["requires"]
 		var target := int(req["compartment_size"])
 		if GameState.level_of("compartment_size") < target:
-			if Economy.is_unlocked("compartment_size") and spare(cost, {"cubes": Economy.upgrade_cost("compartment_size").to_float()}):
-				return {"bench": "compartment_size", "why": TranslationServer.translate("Upgrade Chest Size to level %d for Auto Bale.") % target}
+			var price := {"cubes": Economy.upgrade_cost("compartment_size").to_float()}
+			if Economy.is_unlocked("compartment_size") and spare(cost, price):
+				return {"bench": "compartment_size", "upgrade_cost": price, "why": TranslationServer.translate("Upgrade Chest Size to level %d for Auto Bale.") % target}
 			return {}
 		if Research.has("auto_baler"):
-			if Economy.is_unlocked("auto_compactor") and spare(cost, {"cubes": Economy.upgrade_cost("auto_compactor").to_float()}):
-				return {"bench": "auto_compactor", "why": Tutorial.glyphs(TranslationServer.translate("Fit Auto Bale at the bench. Hold {scoop} to keep going."))}
+			var price := {"cubes": Economy.upgrade_cost("auto_compactor").to_float()}
+			if Economy.is_unlocked("auto_compactor") and spare(cost, price):
+				return {"bench": "auto_compactor", "upgrade_cost": price, "why": Tutorial.glyphs(TranslationServer.translate("Fit Auto Bale at the bench. Hold {scoop} to keep going."))}
 			return {}
 		# The first stage has time for the full chain. Finish a started
 		# logistics project later, but don't start a fresh chain at 10%.
@@ -103,12 +105,15 @@ static func press_help(cost: Dictionary, stage: String) -> Dictionary:
 			for project: String in ["scoop_beam", "wide_beam", "field_notebook", "conveyor", "auto_baler"]:
 				if Research.status(project) in ["researched", "active", "queued"]:
 					continue
-				if not Research.can_start(project) or not spare(cost, {"cubes": Research.cost(project).to_float()}):
+				var price := {Research.CURRENCY: Research.cost(project).to_float()}
+				if not Research.can_start(project) or not spare(cost, price):
 					return {}
 				var label := TranslationServer.translate(str(Research.def(project)["name"]))
-				return {"research": project, "cue": "auto", "why": TranslationServer.translate("Research %s at the bench for Auto Bale.") % label}
-	if stage == "pct_21" and Research.can_start("bigger_hopper") and spare(cost, {"cubes": Research.cost("bigger_hopper").to_float()}):
-		return {"research": "bigger_hopper", "cue": "capacity", "why": TranslationServer.translate("Research Bigger Chest for fewer presses.")}
+				return {"research": project, "upgrade_cost": price, "cue": "auto", "why": TranslationServer.translate("Research %s at the bench for Auto Bale.") % label}
+	if stage == "pct_21" and Research.can_start("bigger_hopper"):
+		var price := {Research.CURRENCY: Research.cost("bigger_hopper").to_float()}
+		if spare(cost, price):
+			return {"research": "bigger_hopper", "upgrade_cost": price, "cue": "capacity", "why": TranslationServer.translate("Research Bigger Chest for fewer presses.")}
 	return {}
 
 
@@ -149,14 +154,14 @@ static func _model_tip(fleet: SphereFleet, model: String, cost: Dictionary) -> D
 
 
 ## The first two models can already be Mk II when Stack Works wakes.
-## Give each next step one percentage point on the card. A skipped offer
-## never gates the survey or spends a second reminder on the same model.
+## The drive may only be paid off near the end of 6%. Leave Mk III
+## cleaners available through 7% unless a request needs that slot.
 static func _fleet_window(fleet: SphereFleet, id: String, cost: Dictionary, job: Dictionary) -> Dictionary:
 	if PlanetCfg.current != "verdance":
 		return {}
 	var percent := floori(Homeward.hud_fraction() * 100.0)
-	if id == "pct_17" and percent in [6, 8]:
-		var model := "scoopie" if percent == 6 else "haulbug"
+	if id == "pct_17" and (percent in [6, 8] or (percent == 7 and job.is_empty())):
+		var model := "scoopie" if percent < 8 else "haulbug"
 		if fleet.tier_of(model) == 1:
 			return _model_tip(fleet, model, cost)
 	# Manual crews can improve their Mk III cleaners without using Parts.
@@ -167,9 +172,10 @@ static func _fleet_window(fleet: SphereFleet, id: String, cost: Dictionary, job:
 			return {}
 		if Economy.is_maxed(PICKUP) or not Economy.is_unlocked(PICKUP):
 			return {}
-		if spare(cost, {"cubes": Economy.upgrade_cost(PICKUP).to_float()}):
+		var price := {"cubes": Economy.upgrade_cost(PICKUP).to_float()}
+		if spare(cost, price):
 			var label := TranslationServer.translate("Pick-up speed")
-			return {"why": TranslationServer.translate("Try %s at the Bot Bay. It speeds up every Scoopie.") % label, "bay": PICKUP}
+			return {"why": TranslationServer.translate("Try %s at the Bot Bay. It speeds up every Scoopie.") % label, "bay": PICKUP, "upgrade_cost": price}
 	if id == "pct_21" and percent == 12 and fleet.tier_of("scoopie") == 2:
 		return _model_tip(fleet, "scoopie", cost)
 	return {}
@@ -236,8 +242,10 @@ static func funded(world: Node, id: String, cost: Dictionary, bench: bool, bay: 
 		return job
 	if not help.is_empty():
 		return help
-	if bench and can_build_board(world) and spare(cost, BenchTiers.next_cost()):
-		return {"why": TranslationServer.translate("Build the Request Board for jobs while we clean."), "bench": "bench_tier"}
+	if bench and can_build_board(world):
+		var price := BenchTiers.next_cost()
+		if spare(cost, price):
+			return {"upgrade_cost": price, "why": TranslationServer.translate("Build the Request Board for jobs while we clean."), "bench": "bench_tier"}
 	if not at_bay:
 		return {}
 	# A shared upgrade has value across all six bases. Offer one tier per

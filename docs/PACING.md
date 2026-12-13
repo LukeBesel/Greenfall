@@ -1,5 +1,13 @@
 # Pacing sheet · 13 December 2026
 
+## Through Stack Works and back
+
+A controller run chained earned saves from a fresh game through both Wend banks, the failed climb and all six main bases. At Stack Works the clock read 84.0 game minutes, with 445 of 8,727 blocks clean. The first flight opened at 1,310 blocks and 105.9 minutes. The player paid 1,200,000 cubes and 300 Parts at 106.3 and returned from Ochre at 106.4. The before and after counts include crew work during the walk to the rocket.
+
+**Assembly.** The priority Haul Bug waited behind the paid order. The builder displayed Saving for the drive, then charged 400 cubes and 40 Parts once. Dibs-26 hauled at Stack Works and the line resumed the player's mix. Both arm upgrades landed, at 95.0 and 99.5 minutes. All 13 automatic purchases during this leg preserved the drive budget. The wallet delayed assembly for 280 game seconds in one stretch. On return all 38 workers retained their slots, names, assignments and tiers. The same paid Scoopie advanced from 66.89% at boarding to 74.67% when control returned.
+
+**Where the controller had an advantage.** The final leg used 4× simulation with 320 ms press reactions and hit 194 of 194 cues. It bought Mk III cleaners at 6% before Juno offered them. The wallet covered the drive at 6.90%, leaving eight blocks before the original suggestion expired. The new offer can stay through 7% if no request needs the space. Add `--walk-opening-model-offers` to the [priority order run](qa/verdance_reach.md) to restrict model purchases at the survey stops to Juno's actual offers. Check the displayed prices, the highlighted Bay row and the drive balance. Human time to first flight still needs measurement against 210–300 active minutes.
+
 ## A paid assembly in orbit
 
 The Linux desktop pack from 491b38d6 resumed a copy of a 14% controller save at 4×. The walker crossed the threshold at 1,311 of 8,726 blocks after another 89.5 game seconds. It paid 1,200,000 cubes and 300 Parts for Mk V, landed on Ochre and came straight home. All six bases and the identities, roles and tiers of 39 workers survived. The paid Scoopie stayed at 43.33% through boarding and reached 51.11% after touchdown and return to control. The Fabricator still protected 12,500 cubes and 300 Parts. There was no second charge for the Scoopie.

@@ -1,6 +1,9 @@
 extends GutTest
 ## At 10% restoration the guided model, bill and physical Bay must agree.
 
+class PanelHost extends Control:
+	var expanded := false
+
 class Yard extends Node:
 	var fleet: SphereFleet
 	var tutorial: Tutorial
@@ -208,6 +211,8 @@ func test_optional_survey_hires_leave_the_drive_parts_in_the_wallet() -> void:
 		assert_false(_card._launch_work("pct_17").has("bay"))
 		_wallet(100000, parts)
 		assert_eq(_card._launch_work("pct_17").get("bay"), "build_" + model)
+		assert_eq(_card._launch_work("pct_17").get("upgrade_cost"),
+			{"cubes": _bay.build_cost(model).to_float(), "parts": _bay.build_parts(model).to_float()})
 		_wallet(float(_drive.cubes) * 0.9, parts)
 		assert_eq(_card._launch_work("pct_17").get("cue"), "fund_drive")
 		_bay.crew.units.append({"type": model, "role": Fleet.crew_of_type(model), "hub": 100})
@@ -251,3 +256,27 @@ func test_haul_advice_needs_a_local_driver_and_spare_cash_for_an_effective_level
 	assert_eq(_row("bot_haulbug_speed").state, "ready")
 	assert_eq(BenchBots._haul_upgrade(_bay, 100), "")
 	_bay.crew.units.clear()
+
+
+func test_survey_card_shows_the_purchase_price_in_play_and_reward_in_goals() -> void:
+	_after_stack_works()
+	_bay.crew.units.append({"type": "haulbug", "role": "haul", "hub": 100, "tier": 0, "rec": {}, "bot": null})
+	GameState.flags.tier_scoopie = 1
+	assert_true(_card._fold_front())
+	var cost: Dictionary = _row("tier_haulbug").price
+	_wallet(100000, float(_drive.parts) + float(cost.parts))
+	var task := _card.current()
+	assert_eq(task.id, "pct_21")
+	assert_eq(task._launch_work.get("upgrade_cost"), cost)
+	var panel := PanelHost.new()
+	add_child_autofree(panel)
+	var card := ObjectiveCard.new()
+	panel.add_child(card)
+	card.bind(_card)
+	for show_goals: bool in [false, true, false]:
+		panel.expanded = show_goals
+		card._set_texts(task)
+		assert_true(card._reward_row.visible)
+		assert_eq(card._reward, task.reward if show_goals else cost)
+		assert_eq(card._reward_row.get_child(0).text, tr("Reward") if show_goals else tr("Cost"))
+		assert_lte(card.get_combined_minimum_size().x, ObjectiveCard.W)

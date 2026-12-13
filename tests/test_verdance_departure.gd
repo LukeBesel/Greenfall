@@ -772,6 +772,25 @@ func _awaiting_drive() -> Node3D:
 	return pad
 
 
+func test_funded_flight_keeps_the_real_price_and_rocket_directions_together() -> void:
+	_awaiting_drive()
+	var o := _world.objectives
+	var cost: Dictionary = Homeward.next_drive()["cost"]
+	GameState.currencies["cubes"] = BigNum.from_float(cost.cubes)
+	GameState.currencies["parts"] = BigNum.from_float(cost.parts)
+	var card := ObjectiveCard.new()
+	card.process_mode = Node.PROCESS_MODE_DISABLED
+	add_child_autofree(card)
+	card.bind(o)
+	card._set_texts(o.current())
+	assert_eq(o.current().id, "home_drive_5")
+	assert_true(card._reward_row.visible)
+	assert_string_contains(card._why.text, "Other planets")
+	assert_eq(card._reward, cost)
+	assert_eq(card._reward_row.get_child(0).text, tr("Cost"))
+	assert_lte(card.get_combined_minimum_size().x, ObjectiveCard.W)
+
+
 func test_early_fifteen_percent_keeps_the_drive_bill_and_offers_only_small_local_help() -> void:
 	var pad := _awaiting_drive()
 	var o := _world.objectives

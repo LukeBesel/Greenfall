@@ -14,6 +14,8 @@ extends RefCounted
 ## --walk-opening-drive=shuttle uses the local Bot Bay on a ten-town
 ## save with one paid robot in assembly and spare workers at a clean yard.
 ## Run again on its saved shuttle checkpoint to follow two more trips.
+## Add --walk-opening-model-offers to buy only the models Juno actually
+## suggests at each stop, checking both the quote and the selected row.
 ## Add --walk-opening-arms to buy the two optional builder upgrades.
 ## Keep --walk-opening-fabricator after route 6 to check the paid line on return.
 ## Add --walk-opening-priority with --walk-opening-pad --walk-opening-fabricator
@@ -898,6 +900,9 @@ static func _earn(fleet: SphereFleet, watch: ReserveWatch) -> void:
 		match percent:
 			6:
 				await _model(fleet, "scoopie", 2)
+			7:
+				if DevHooks.has("walk-opening-model-offers"):
+					await _model(fleet, "scoopie", 2)
 			8:
 				await _model(fleet, "haulbug", 2)
 				await _help_yard(fleet)
@@ -1040,6 +1045,17 @@ static func _model(fleet: SphereFleet, model: String, tier: int) -> void:
 	if not req.get("ok", false):
 		return
 	var price := {"cubes": req.cost.to_float(), "parts": req.parts.to_float()}
+	var id := "tier_" + model
+	var follow := DevHooks.has("walk-opening-model-offers")
+	if follow:
+		var offer: Dictionary = WalkOpening._ob.current().get("_launch_work", {})
+		if offer.get("bay") != id:
+			print("%s skipped %s without Juno's offer" % [TAG, id])
+			return
+		WalkOpening._check(offer.get("upgrade_cost") == price and Homeward.cost_ok(Homeward.next_drive().cost)
+			and _spare(price), "the offered %s price matches the Bay and protects the drive" % id)
+		if not WalkOpening._fails.is_empty():
+			return
 	if not _spare(price):
 		return
 	var site := Towns._site
@@ -1048,7 +1064,10 @@ static func _model(fleet: SphereFleet, model: String, tier: int) -> void:
 	await WalkOpening._open_bay(site)
 	if not WalkOpening._fails.is_empty():
 		return
-	var id := "tier_" + model
+	if follow:
+		WalkOpening._check(WalkOpening._sel(WalkOpening._ld(site)) == id, "the Bot Bay opens on " + id)
+		if not WalkOpening._fails.is_empty():
+			return
 	await Towns._pay(price, id, WalkOpening._click_tag.bind(id, site))
 	await WalkOpening._close_bay(site)
 	WalkOpening._check(fleet.tier_of(model) == tier,

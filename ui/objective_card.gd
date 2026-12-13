@@ -506,6 +506,11 @@ func _set_texts(def: Dictionary, quoted: Variant = null) -> void:
 	if not big and not _price.is_empty() and job.has("price") and job.has("why"):
 		# Keep just the active bill on screen while saving for the drive.
 		t[1] = Objectives.glyphs(job.why)
+	elif not big and not brief and def.get("id") == "home_drive_5" and not pr.is_empty() and _price.is_empty():
+		# Carry the flight bill through the walk to the rocket. Expanded
+		# Goals still shows the completion bonus.
+		offer = tr("Cost")
+		t[1] = t[1].get_slice("\n", 0) + "\n" + offer + "  ·  " + Currencies.cost_text(pr, 1.0, true)
 	elif not big and not brief and pr.is_empty() and job.has("upgrade_cost"):
 		pr = job.upgrade_cost
 		offer = tr("Cost")

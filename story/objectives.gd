@@ -906,10 +906,12 @@ func _launch_work(id: String) -> Dictionary:
 		var cleaners := fleet.crew_size("clean")
 		if cleaners > 0 and fleet.crew_size("haul") == 0 and fleet.can_build("haulbug") \
 				and fleet.build_parts("haulbug").to_float() <= spare:
-			return {"why": tr("Add a Haul Bug here to sell the crew’s bales."), "bay": "build_haulbug"}
+			return {"why": tr("Add a Haul Bug here to sell the crew’s bales."), "bay": "build_haulbug",
+				"upgrade_cost": {"cubes": fleet.build_cost("haulbug").to_float(), "parts": fleet.build_parts("haulbug").to_float()}}
 		if id == "pct_17" and cleaners == 1 and fleet.can_build("scoopie") \
 				and fleet.build_parts("scoopie").to_float() <= spare:
-			return {"why": tr("A second Scoopie here can clear another hex."), "bay": "build_scoopie"}
+			return {"why": tr("A second Scoopie here can clear another hex."), "bay": "build_scoopie",
+				"upgrade_cost": {"cubes": fleet.build_cost("scoopie").to_float(), "parts": fleet.build_parts("scoopie").to_float()}}
 		if id == "pct_21":
 			for model: String in ["scoopie", "haulbug"]:
 				if fleet.count(model) == 0 or fleet.tier_of(model) != 0:
@@ -917,7 +919,8 @@ func _launch_work(id: String) -> Dictionary:
 				var upgrade := fleet.tier_requirements(model)
 				if upgrade.get("ok", false) and upgrade.parts.to_float() <= spare:
 					var why := tr("Upgrade every Scoopie to clean faster.") if model == "scoopie" else tr("Upgrade every Haul Bug for faster deliveries.")
-					return {"why": why, "bay": "tier_" + model}
+					return {"why": why, "bay": "tier_" + model,
+						"upgrade_cost": {"cubes": upgrade.cost.to_float(), "parts": upgrade.parts.to_float()}}
 	return {"why": tr("Press at 90–100% full for a better price."), "cue": "full_bales"}
 
 
