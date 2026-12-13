@@ -95,6 +95,27 @@ class VerdancePaceTests(unittest.TestCase):
         self.assertEqual(run.made["scoopie"], 1)
         self.assertAlmostEqual(run.times["First delivery"] - run.times["Bot Fabricator"], 2)
 
+    def test_builder_tip_leaves_the_larger_of_the_job_and_reserve_after_first_payment(self):
+        for job, cubes, parts in [({"cubes": 900}, 17650, 580),
+                                  ({"cubes": 16000, "parts": 450}, 21150, 680)]:
+            for wakes, dc, dp in [(1, 0, 0), (2, -1, 0), (2, 0, -1), (2, 0, 0), (5, 0, 0)]:
+                with self.subTest(job=job, wakes=wakes, dc=dc, dp=dp):
+                    run = Run(Route(builder_tip=True))
+                    run.base, run.woken = 2, wakes
+                    run.money, run.parts = cubes + dc, parts + dp
+                    before = run.time
+                    run.offer_builder(job)
+                    if wakes != 2 or dc or dp:
+                        self.assertNotIn("Bot Fabricator", run.times)
+                        self.assertEqual((run.spent, run.spent_parts, run.time), (0, 0, before))
+                        continue
+                    self.assertEqual(run.assembly, "scoopie")
+                    self.assertGreaterEqual(run.money, cubes - 5150)
+                    self.assertGreaterEqual(run.parts, parts - 230)
+                    run.money = run.parts = 50000
+                    run.offer_builder(job)
+                    self.assertEqual((run.spent, run.spent_parts), (5150, 230))
+
     def test_saving_for_the_first_order_changes_the_wait_not_the_price(self):
         for seed in (None, 0):
             with self.subTest(seed=seed):

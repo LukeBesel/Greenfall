@@ -1011,6 +1011,12 @@ For the effect of bonus Parts, run `python3 tools/verdance_pace.py --cells 8727 
 
 In a 4× controller run with a 320 ms press response, Lumi already had 20,475 cubes and 1,595 Parts at the Bay at 60.0 game minutes. The first delivery was visible by the 63.6-minute check at Signal Heights. The controller never experienced that long wait. Check how a first-time player reads the reserve and how long they spend working toward their first automatic hire before adjusting prices.
 
+### Can a player miss Juno’s invitation?
+
+The `Juno at bench` route in `python3 tools/verdance_pace.py --trace` takes early drivers and fleet tips and visits each story upgrade as soon as its price is covered. Between the Gantry repair and Stack Works it accepts the optional builder offer only if a first order leaves enough for both protected savings and the story purchase. The larger balance covers both. It never waits to trigger the tip.
+
+On 8,864 cells the model reached 15% at 213.8 minutes without receiving the offer. Across bonus Part seeds 0–99 on each of 8,864 and 8,727 cells, no route had spare funds at these visits. Median survey times were 211.1 and 209.8 minutes. To repeat, run `Run(Route(land=n, builder_tip=True, early_haul=True, fleet_tips=True), drop_seed=i).play()` from `tools.verdance_pace` and check for `"Bot Fabricator"` in each run’s `times`. These estimates sample checkout opportunities only. In the [scripted return to Gantry](qa/verdance_reach.md#finding-the-builder-after-continue), Lumi arrived with enough surplus and Juno did speak. Test discovery with low savings as well as with an already funded table.
+
 ## Estimated active minutes to leave Verdance
 
 Run `python3 tools/verdance_pace.py --trace` for a projected purchase ledger and sensitivity comparisons. A fresh seed 4471 Bellford report counted 8,864 eligible land hexes, 1,599 on the west bank and 445 on the east. Repair opens at 16 west, the banks need 32 west and 9 east, and 15% requires 1,330 qualifying clears. The bank boundaries extend beyond the yard's region. The model estimates 14% overlap for east-bank work, counting only that share toward departure. Use `--cells N` to test a different planetary total.

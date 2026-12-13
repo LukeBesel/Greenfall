@@ -180,6 +180,7 @@ class Route:
     early_haul: bool = False  # buy the local hauler immediately after the cleaner
     fabricator: str = ""  # yard where the player starts a protected single arm
     fund_first_order: bool = False  # wait for the Build tab’s example budget before buying
+    builder_tip: bool = False  # accept a funded offer during a story workbench visit
     fleet_tips: bool = False  # take affordable shared upgrades during the remaining local clears
     opening: str = "compactor_pressure"
     extras: bool = False  # optional Locker purchases
@@ -352,6 +353,19 @@ class Run:
         # upgrades. Give it the same chance to pay as a normal work tick.
         self.start_order()
 
+    def offer_builder(self, job):
+        """Try the optional Juno tip at the bench without waiting for extra income."""
+        if "Bot Fabricator" in self.times or not 2 <= self.woken < len(HUBS) - 1:
+            return
+        _, order, protected = self.order_quote()
+        wallet = {"cubes": self.money, "parts": self.parts}
+        for key, price in FAB["cost"].items():
+            # The reserve can cover the job. Both must survive the first payment.
+            need = price + max(protected[key], job.get(key, 0) + order[key])
+            if wallet[key] < need:
+                return
+        self.build_table()
+
     def start_order(self):
         # Use completed deliveries for mix and manual price growth. No
         # walking or checkout delay when the table pays from the wallet.
@@ -477,7 +491,7 @@ class Run:
         if "gate" not in self.times and self.eligible() >= ceil(self.r.land * GATE):
             self.mark("gate")
 
-    def buy(self, name, cost, *, wake=None, keep=None):
+    def buy(self, name, cost, *, wake=None, keep=None, story_bench=False):
         start, cash, parts = self.time, self.money, self.parts
         loads, manual, crew = self.loads, self.manual_sold, self.sold
         cubes_needed = cost.get("cubes", 0) + (keep or {}).get("cubes", 0)
@@ -488,6 +502,8 @@ class Run:
             elif self.parts >= parts_needed:
                 self.cash_wait += MINUTES
             self.advance()
+        if story_bench and self.r.builder_tip:
+            self.offer_builder(cost)
         if name in ("Base level 2", "Orbital drive"):
             # Exclude the approach and checkout. Crews can earn more in that half minute.
             self.saving.append((name, start, cash, parts, self.time - start, self.loads - loads,
@@ -521,12 +537,12 @@ class Run:
         self.tech[uid] = level + 1
 
     def improve_home(self):
-        self.buy("Base level " + str(self.base + 1), data("hub")["levels"][self.base]["cost"])
+        self.buy("Base level " + str(self.base + 1), data("hub")["levels"][self.base]["cost"], story_bench=True)
         self.base += 1
         self.fold()
 
     def rocket(self, tier):
-        self.buy(f"Rocket {tier}", data("rockets")["tiers"][tier-1]["cost"])
+        self.buy(f"Rocket {tier}", data("rockets")["tiers"][tier-1]["cost"], story_bench=True)
         self.counts["rocket_tier"] = tier
         self.fold()
 
@@ -616,7 +632,7 @@ class Run:
             self.robot("scoopie")
         if self.r.extras:
             self.buy(f"Locker {i+1}", RULES["yard"]["locker"])
-        if self.r.fabricator == hub["id"]:
+        if self.r.fabricator == hub["id"] and "Bot Fabricator" not in self.times:
             self.build_table()
 
     def play(self):
@@ -654,11 +670,11 @@ class Run:
             for uid in ("compartment_size", "compactor_pressure", "tread_speed"):
                 self.upgrade(uid)
         self.station(2)
-        self.buy("Tower II", data("signal_tower")["tiers"][1]["cost"])
+        self.buy("Tower II", data("signal_tower")["tiers"][1]["cost"], story_bench=True)
         self.fold()
-        self.buy("Research Desk", data("workbench")["tiers"][2]["cost"])
+        self.buy("Research Desk", data("workbench")["tiers"][2]["cost"], story_bench=True)
         project = by_id(data("research")["nodes"])["scoop_beam"]
-        self.buy("Scoop Beam", {"cubes": project["cost"]})
+        self.buy("Scoop Beam", {"cubes": project["cost"]}, story_bench=True)
         self.advance(project["time_s"] / 60)
         self.counts["research_done"] = 1
         self.fold()
@@ -787,6 +803,7 @@ def main():
     short = dict(aim=2, explore=1, travel=20, boost=0.8, active=0.9, early_haul=True, fleet_tips=True)
     routes = {"direct": {}, "one arm": {"fabricator": FAB["unlock_site"]},
               "funded arm": {"fabricator": FAB["unlock_site"], "fund_first_order": True},
+              "Juno at bench": {"builder_tip": True, "early_haul": True, "fleet_tips": True},
               "arm at Signal": {"fabricator": "signal_heights"},
               "one arm + tips": {"fabricator": FAB["unlock_site"], "early_haul": True, "fleet_tips": True},
               "no perk": {"opening": "standard"}, "carry first": {"opening": "carry_stack"},
@@ -829,7 +846,9 @@ def main():
         checkpoints = ["Scoopie", "haulbug 1", "bridge ready", "Bridge", "East ready", "Both banks"] + [h["name"] for h in HUBS[1:]] + ["gate", "Orbital drive"]
         print(f"{name:15}", *(f"{run.times.get(c, 0):5.1f}" for c in checkpoints),
               f"   {run.parts_wait:6.1f}     {run.cash_wait:6.1f}      {run.longest[0]:4.1f} {run.longest[1]}")
-        if run.r.fabricator:
+        if run.r.builder_tip and "Bot Fabricator" not in run.times:
+            print("  No spare funds during a story bench visit")
+        if "Bot Fabricator" in run.times:
             table = run.times["Bot Fabricator"]
             paid = run.times.get("First automatic payment")
             delivered = run.times.get("First delivery")
@@ -838,7 +857,7 @@ def main():
             else:
                 print(f"  Table at {table:.1f}m, paid at {paid:.1f}m, first delivery at {delivered:.1f}m "
                       f"({delivered - table:.1f}m after purchase), built {run.made}")
-        if args.trace and name in ("direct", "one arm", "funded arm"):
+        if args.trace and name in ("direct", "one arm", "funded arm", "Juno at bench"):
             for t, event, pct, money, parts in run.log:
                 print(f"  {t:5.1f}m {event:26} {pct:5.2f}% {floor(money):9,} cubes {floor(parts):5,} Parts")
             print(f"  After first hire: {run.manual:.0f} manual clears, {run.kept:.0f} by keepers, "

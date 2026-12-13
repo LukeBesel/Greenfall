@@ -41,6 +41,8 @@ take the damaged ship back for supplies. On Continue, follow the rocket
 distance to the pad. Check that the destination matches Juno’s card
 and the Gantry Crane repairs the hull once.
 
+Test [discovery on a tight budget](PACING.md#can-a-player-miss-junos-invitation) with a player who missed the crane caption and spent their savings on the next job.
+
 Check [Juno’s builder invitation](qa/verdance_reach.md#finding-the-builder-after-continue)
 at the Gantry workbench. After the first automatic delivery, find
 the new worker in its assigned town and check its work record.
