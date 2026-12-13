@@ -129,6 +129,27 @@ func _wet(x: float, z: float) -> bool:
 	return cells.state[grid.cell_at(_dir(x, z))] == 5
 
 
+## A bend in the Wend can touch the middle of a wall while both
+## corners are dry. Keep the same two metres clear around the whole lot.
+func _wet_setback(r: Rect2) -> bool:
+	var edge := r.grow(2.0)
+	var corners := [edge.position, Vector2(edge.end.x, edge.position.y),
+		edge.end, Vector2(edge.position.x, edge.end.y)]
+	for corner: Vector2 in corners:
+		if _wet(corner.x, corner.y):
+			return true
+	if kind == "start" and not BellfordRiver.live.is_empty():
+		for i: int in 4:
+			var a: Vector2 = corners[i]
+			var b: Vector2 = corners[(i + 1) % 4]
+			var steps := ceili(a.distance_to(b) / 1.5)
+			for j: int in range(1, steps):
+				var p := a.lerp(b, float(j) / steps)
+				if _wet(p.x, p.y):
+					return true
+	return false
+
+
 ## Invert _dir so each hex centre belongs to one block even
 ## across the Wend, where a projection onto the landing pad would drift.
 func _street_cells(key: Vector2i) -> PackedInt32Array:
@@ -435,12 +456,7 @@ func _build_tile(tk: Vector2i, blds: Array, cleared: Dictionary) -> void:
 			if _wet(q.x, q.y):
 				wet = true
 				break
-		if not wet:
-			var gq: Rect2 = r.grow(2.0)
-			for q2: Vector2 in [gq.position, Vector2(gq.end.x, gq.position.y), gq.end, Vector2(gq.position.x, gq.end.y)]:
-				if _wet(q2.x, q2.y):
-					wet = true
-		if wet:
+		if wet or _wet_setback(r):
 			stats["skipped_wet"] += 1
 			continue
 		var lo: float = INF

@@ -1228,6 +1228,53 @@ class FairgroundScale extends FarYard:
 		return null
 
 
+func test_recent_heavy_scrap_keeps_garden_rows_scale_and_funded_jobs_in_reach() -> void:
+	var saved := [PlanetCfg.current, Pace.heavy_at, Pace.heavy_need]
+	PlanetCfg.current = "verdance"
+	GameState.upgrades = {"baler": 1, "lift_strength": 1}
+	GameState.currencies = {"cubes": BigNum.from_float(10000), "parts": BigNum.from_float(1000)}
+	var yard := _garden_row()
+	var o := _yard_card(yard, "hub_wake_2")
+	var local := FairgroundScale.new()
+	local.current_site = 9
+	local.name = "FarYard"
+	yard.sites.add_child(local)
+	var scale := Depot.new()
+	scale.bare = true
+	add_child_autofree(scale)
+	scale.position = Vector3(-8, 0, 2)
+	local._depots[9] = scale
+	var bench: Node3D = add_child_autofree(Node3D.new())
+	bench.position = Vector3(-8, 0, 7.5)
+	local._models["9:bench"] = bench
+	var fleet: SphereFleet = autofree(SphereFleet.new())
+	fleet.crew = autofree(SphereCrew.new())
+	o.world.fleet = fleet
+	var pilot: Patch = autofree(Patch.new())
+	o.world.patch = pilot
+	pilot.carried.append(autofree(JunkCube.new()))
+	Pace.heavy_at = Time.get_ticks_msec()
+	Pace.heavy_need = Pace.SIZE_LARGE
+	o.situation = o.situation_hint()
+	assert_string_contains(o.situation, "this base's scale")
+	assert_eq(o.waypoint_target(), scale.global_position)
+	pilot.carried.clear()
+	o.situation = o.situation_hint()
+	assert_eq(o.situation_to, "", "no trip home for Lift before the first block")
+	yard.sm.cells.set_junk(0, 0.0)
+	for job: String in ["bench", "bot_bay", "robot"]:
+		o.situation = o.situation_hint()
+		assert_eq(o.waypoint_target(), yard.build_target(), job)
+		if job != "robot":
+			FarYard.mark_built(9, job)
+	yard.robots = 1
+	o.situation = o.situation_hint()
+	assert_eq(o.waypoint_target(), bench.global_position, "the next cleanup can use the local Lift upgrade")
+	PlanetCfg.current = saved[0]
+	Pace.heavy_at = saved[1]
+	Pace.heavy_need = saved[2]
+
+
 func test_ochre_truck_funding_survives_a_sale_trip_to_the_mirrors() -> void:
 	var planet := PlanetCfg.current
 	PlanetCfg.current = "ochre"

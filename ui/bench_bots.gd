@@ -601,15 +601,20 @@ static func _shuttle_row(fab: BotFabricator) -> Dictionary:
 			var order := fab._order(st, allowed)
 			if not order.is_empty():
 				var price := BotFabricator.robot_cost(order, fab.planet_id)
-				if not GameState.can_afford_all(fab._required(order)):
-					desc = _tr("Building resumes automatically when the reserve is safe.") if GameState.can_afford_all(price) else _tr("Waiting for cubes and parts.")
+				# Income cannot switch off the shuttle. Quote the actual
+				# shortfall for hiring, including any protected savings.
+				var missing := fab.order_shortfall(order)
+				if not missing.is_empty():
+					desc = missing
+					if fab.protected_funds() and GameState.can_afford_all(price):
+						desc = _tr("Keep in reserve") + "  ·  " + missing
 				desc = "%s  %s  ·  %s\n%s" % [_tr("Next"), _tr(str(Economy.robots[order].name)), Currencies.cost_text(price, 1.0, true), desc]
 			elif st.cur == "":
 				if BotFabricator.next_type(st.mix, st.made, allowed).is_empty():
 					action = _tr("Stop shuttle")
 					desc = _tr("Set a mix to start.")
 				else:
-					desc = _tr("No jobs for this mix. Building resumes when a job opens.")
+					desc = _tr("Waiting for work.")
 			if st.cur != "":
 				desc = fab.status_line() + "\n" + desc
 	elif fab.paused():

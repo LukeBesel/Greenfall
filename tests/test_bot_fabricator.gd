@@ -1073,6 +1073,67 @@ func test_held_delivery_survives_failed_dispatch_and_reload() -> void:
 	assert_eq(GameState.get_currency("cubes").to_float(), 0.0)
 
 
+func test_gantry_orders_follow_the_depot_reserve(override_savings: bool = use_parameters([false, true])) -> void:
+	var f := _verdance_fab()
+	var yard = autofree(preload("res://scenes/slice.gd").new())
+	f.world = yard
+	var hub := Hub.new()
+	autofree(hub)
+	yard.hub = hub
+	hub.data = Hub._hub_cfg()
+	hub.level = 2
+	GameState.flags.erase("rocket_piece_fuel")
+	GameState.flags.erase("rocket_piece_plates")
+	var standard := f.reserve()
+	assert_eq(standard.parts, 300.0, "the Workshop alone does not change a legacy line")
+	GameState.flags.rocket_piece_plates = true
+	var card := Objectives.new()
+	autofree(card)
+	card.world = yard
+	var depot := card._price_for({"id": "base3", "type": "hub_level", "target": 3})
+	var driver := BotFabricator.robot_cost("haulbug", f.planet_id)
+	var keep := f.reserve()
+	assert_eq(keep.parts, depot.parts)
+	assert_eq(keep.cubes, standard.cubes)
+	_give(keep.cubes + driver.cubes, depot.parts)
+	f.set_paused(false)
+	f.tick(0.1)
+	assert_eq(f.display_status().tag, "SAVING", "the mix must leave the Depot funded")
+	assert_true(f.prioritize("haulbug"))
+	var mix := FabricatorPanel.new()
+	mix.fab = f
+	add_child_autofree(mix)
+	var priority := FabricatorPanel.Priority.new(f)
+	add_child_autofree(priority)
+	for protected: bool in [true, false, true]:
+		f.set_protected_funds(protected)
+		mix.refresh()
+		priority.refresh()
+		assert_eq(priority._reserve_row.visible, protected)
+		assert_eq(f.display_status().tag, "SAVING" if protected else "ACTIVE")
+		for panel: Variant in [mix, priority]:
+			assert_string_contains(panel._status.text, "Haul Bug")
+			assert_eq(panel._status.text.contains("You still need 40 parts."), protected)
+			if protected:
+				assert_eq(panel._funds.get_child(4).text, Currencies.exact_text(depot.parts))
+		for row: BenchKit.CostRow in [mix._costs.haulbug, priority._prices.haulbug]:
+			assert_eq(row.get_child(4).text, Currencies.exact_text(driver.parts))
+			assert_eq(row.get_child(4).get_theme_color("font_color"), BenchKit.SHORT if protected else BenchKit.OK)
+	f.tick(0.1)
+	assert_eq(f.queue(), ["haulbug"])
+	if override_savings:
+		f.set_protected_funds(false)
+	else:
+		GameState.add_currency("parts", BigNum.from_float(driver.parts))
+	f.tick(0.1)
+	assert_eq(BotFabricator.state(f.planet_id).cur, "haulbug")
+	assert_eq(GameState.can_afford_all(depot), not override_savings)
+	assert_eq(f.protected_funds(), not override_savings)
+	hub.level = 3
+	assert_eq(f.reserve(), standard)
+	await wait_process_frames(2)
+
+
 func test_verdance_protects_the_drive_and_only_ships_to_open_yards() -> void:
 	var orbit := GameState.orbit.duplicate(true)
 	GameState.orbit = {}
@@ -1442,7 +1503,9 @@ func test_shuttle_preview_keeps_the_saved_order_and_explains_the_first_payment()
 	_give(keep.cubes + price.cubes, keep.parts + price.parts - 1.0)
 	row = BenchBots._shuttle_row(f)
 	assert_eq(row.action, "Resume hiring")
-	assert_string_contains(row.desc, "Building resumes automatically when the reserve is safe.")
+	assert_string_contains(row.desc, "Keep in reserve")
+	assert_string_contains(row.desc, f.order_shortfall("haulbug"))
+	assert_false(row.desc.contains("automatically"))
 	assert_string_contains(row.desc, "Haul Bug")
 	assert_string_contains(row.desc, Currencies.cost_text(price, 1.0, true))
 	_give(keep.cubes + price.cubes, keep.parts + price.parts)
@@ -1477,7 +1540,9 @@ func test_shuttle_preview_quotes_a_queued_request_behind_paid_work() -> void:
 	assert_string_contains(row.desc, f.status_line())
 	assert_string_contains(row.desc, "Haul Bug")
 	assert_string_contains(row.desc, Currencies.cost_text(price, 1.0, true))
-	assert_string_contains(row.desc, "Building resumes automatically when the reserve is safe.")
+	assert_string_contains(row.desc, "Keep in reserve")
+	assert_string_contains(row.desc, f.order_shortfall("haulbug"))
+	assert_false(row.desc.contains("automatically"))
 	assert_true(row.price.is_empty())
 	assert_true(f.shuttle_on())
 	assert_eq(f.queue(), ["haulbug"])
@@ -1506,7 +1571,7 @@ func test_shuttle_preview_waits_for_work_or_a_mix() -> void:
 	BotFabricator.state(f.planet_id)["shuttle"] = true
 	f.work_fn = func(_type: String) -> bool: return false
 	var row := BenchBots._shuttle_row(f)
-	assert_eq(row.desc, "No jobs for this mix. Building resumes when a job opens.")
+	assert_eq(row.desc, "Waiting for work.")
 	f.set_mix({})
 	row = BenchBots._shuttle_row(f)
 	assert_eq(row.action, "Stop shuttle")

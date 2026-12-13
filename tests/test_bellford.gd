@@ -49,6 +49,45 @@ func test_straight_at_the_bridge() -> void:
 		assert_almost_eq(BellfordRiver.mid_n(_g, t), d, 0.5, "straight round the bridge at t=%.0f" % t)
 
 
+func test_the_last_block_updates_the_crossing_before_the_next_poll() -> void:
+	var previous := Bellford.inst
+	var flags := GameState.flags
+	GameState.flags = {}
+	var town: Bellford = autofree(Bellford.new())
+	Bellford.inst = town
+	town.so = autofree(SliceOrbit.new())
+	town.so.globe = autofree(OrbitPlanet.new())
+	town.so.globe.shore_v = 5
+	town.bridge = autofree(BellfordBridge.new())
+	town._registered = true
+	var cells := SphereCells.new(150)
+	town.so.globe.cells = cells
+	town.west_cells = PackedInt32Array(range(100))
+	town.east_cells = PackedInt32Array(range(100, 150))
+	town._measure()
+	assert_eq(town.crossing_task().id, "wend_approach")
+	cells.set_junk(0, 0.06)
+	town._process(0.016)
+	assert_eq(town.totals.west.x, 0)
+	assert_gt(town._t, 0.0, "an ordinary scoop does not trigger a full count")
+	cells.set_junk(0, 0.05)
+	town._process(0.016)
+	assert_eq(town.crossing_task().id, "wend_repair")
+	assert_false(Bellford.bridge_fixed(), "the repair still needs input")
+	GameState.flags[Bellford.FLAG_FIXED] = true
+	assert_eq(town.crossing_task().id, "wend_east")
+	cells.set_junk(101, 0.0)
+	town._process(0.016)
+	assert_eq(town.crossing_task().id, "wend_west")
+	assert_eq(town.crossing_task().have, 1)
+	cells.set_junk(1, 0.0)
+	town._process(0.016)
+	assert_true(GameState.flags.get(Bellford.FLAG_BANKS, false))
+	assert_true(town.crossing_task().is_empty())
+	Bellford.inst = previous
+	GameState.flags = flags
+
+
 func test_the_last_part_moves_both_goals_and_the_marker_to_the_controls() -> void:
 	var previous := Bellford.inst
 	var flags := GameState.flags

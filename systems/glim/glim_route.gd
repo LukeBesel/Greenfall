@@ -41,6 +41,12 @@ func bales_near(at: Vector3) -> bool:
 	return not space.intersect_shape(_nearby, 1).is_empty()
 
 
+## Juno's lamp can see over a bale that stops Lumi. Check the first stride
+## from his feet, leaving cargo beside the destination out of the way.
+func bale_in_first_step(at: Vector3, dest: Vector3) -> bool:
+	return terrain != null and bales_near(at) and not _bale_clear(at, at.move_toward(dest, STEP_M))
+
+
 func _bale_clear(start: Vector3, end: Vector3) -> bool:
 	var frame := SphereGrid.frame(start)
 	var center := start + frame.y * 0.725

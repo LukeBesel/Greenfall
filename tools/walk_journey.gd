@@ -23,6 +23,7 @@ extends RefCounted
 ## walking (default 3; 1 for a rendered run). --walk-journey-direct ignores the visible
 ## lane and steers only at the beam (also useful for a wander off the marked road).
 ## --walk-journey-boost holds the mapped boost on the open service road and checks ground speed.
+## --walk-travel-pad steers with the left stick instead of W/A/S/D.
 
 const TAG: String = "[walk-journey]"
 
@@ -214,7 +215,9 @@ static func walk_there(so: SliceOrbit, probe_chest: bool = true) -> Dictionary:
 			if back == 1:
 				_check(false, "the beam left Garden Row on the walk: it stands %.0f m from its pad (situation '%s')" % [tgt.distance_to(pad), ob.situation])
 		var d: Vector3 = _flat(p, tgt - p.global_position)
-		var dir: Vector3 = _steer(p, d.normalized(), 1.6, side_dir)
+		# A path corner can be nearer than the normal lookahead. Don't
+		# steer away from a clear turn because a wall stands beyond it.
+		var dir: Vector3 = _steer(p, d.normalized(), minf(d.length(), 1.6), side_dir)
 		if side > 0.0 and path.is_empty():
 			side -= dt
 			dir = _steer(p, dir.rotated(p.global_position.normalized(), PI * 0.5 * side_dir), 1.2, side_dir)
@@ -431,6 +434,9 @@ static func _keys(p: Patch, dir: Vector3) -> void:
 	var fr: Basis = cam.get("frame") if cam and "frame" in cam else p.global_basis
 	var x: float = dir.dot(fr.x)
 	var z: float = dir.dot(fr.z)
+	if DevHooks.has("walk-travel-pad"):
+		_stick(Vector2(x, z).normalized())
+		return
 	var n: float = maxf(absf(x), absf(z))
 	_hold("move_right", x > n * 0.4)
 	_hold("move_left", x < -n * 0.4)
@@ -441,6 +447,18 @@ static func _keys(p: Patch, dir: Vector3) -> void:
 static var _held: Dictionary = {}
 
 
+## Opposite directions share an axis. Releasing left after pressing
+## right sent the stick back to neutral and left right marked as held.
+static func _stick(direction: Vector2) -> void:
+	for axis: JoyAxis in [JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y]:
+		var motion := InputEventJoypadMotion.new()
+		motion.device = 0
+		motion.axis = axis
+		motion.axis_value = direction.x if axis == JOY_AXIS_LEFT_X else direction.y
+		Input.parse_input_event(motion)
+	Input.flush_buffered_events()
+
+
 static func _hold(action: String, on: bool) -> void:
 	if bool(_held.get(action, false)) == on:
 		return
@@ -449,6 +467,8 @@ static func _hold(action: String, on: bool) -> void:
 
 
 static func _release() -> void:
+	if DevHooks.has("walk-travel-pad"):
+		_stick(Vector2.ZERO)
 	for a: String in ["move_right", "move_left", "move_back", "move_forward", "boost"]:
 		_hold(a, false)
 

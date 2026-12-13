@@ -3356,13 +3356,17 @@ func situation_hint(dt: float = 0.0) -> String:
 	# those few seconds it comes before the step's price (v9b's "Needs Lift N" met v9a's price rule).
 	if Time.get_ticks_msec() - Pace.heavy_at < HEAVY_MS and Pace.heavy_at > 0 and Pace.lift_class() < maxi(Pace.heavy_need, 1):
 		var active := current()
+		# Roadside scrap can still be in the hint window on arrival. Before
+		# the local bench stands, its upgrade would send Lumi all the way home.
+		var local_job := active.has("_yard_clean") or active.has("_yard_price")
+		var keep_job := active.has("_yard_offer") or (local_job and (full or not p.carried.is_empty() or not field_bench() is Vector3))
+		var trip: bool = active.get("key") == "hubs_seen" or active.has("far_pad") or _walk_site(active) >= 0
 		if _depot_lift(active):
 			if not full and p.carried.is_empty():
 				return depot_tip()
 		# Roadside scrap still shows its Lift requirement. Keep the marker
 		# on a ready trip, including the walk and the funded launch pad.
-		elif (active.get("key") != "hubs_seen" and not active.has("far_pad") and _walk_site(active) < 0) \
-				or step_target(active).get("to") != "place":
+		elif not keep_job and not (trip and step_target(active).get("to") == "place"):
 			situation_to = "bench"
 			return Pace.heavy_line() if Pace.heavy_need > 0 else tr("Too heavy. Buy Lift Strength at the workbench.")
 	var price: Dictionary = _step_price()

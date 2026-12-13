@@ -41,6 +41,46 @@ automatic payout](../../tests/test_guide_clarity.gd) replaces the dig hint
 with the repair quote and sends the next beam to the bridge controls.
 The repair still waits for the player's input.
 
+### Passing the east bank shops
+
+Two December 13 replays continued separate copies of the same ten-block
+save at 17.2 game minutes. Each bought the Workshop and tools, then spent
+the 25 Parts for the repair. These are scripted timings at 4×, with a
+320 ms reaction setting. The walker hit every press it answered.
+
+| Checkpoint | First replay | After the street and crew changes |
+| --- | ---: | ---: |
+| Bridge repaired, game minutes | 22.1 | 22.5 |
+| Time to first east block | 154.8 s | 153.8 s |
+| Time to nine east blocks | 638.5 s | 632.6 s |
+| Bales pressed during those nine clears | 68 | 67 |
+| Both banks paid, game minutes | 45.0 | 44.7 |
+
+In the first replay, the eighth clear took 98.1 seconds, with 12 pickups
+and no new press. The walker tried to squeeze between a wall and the
+river in both directions. The second run chose different piles, so it
+cannot measure the effect of moving that wall. The [street test](../../tests/test_bellford_crew.gd)
+uses the actual new-game river cut. The first shop fails the setback and
+the next shop stays. At street level, check the gap around (245, −30)
+in yard metres. Walk north from the air conditioner to the pile and back.
+In a separate 1× test with a staged starting position and empty hands,
+stick input took Lumi roughly 20 metres north through the gap in 4.62 seconds
+and back in 4.88 seconds. Neither leg entered the water.
+
+The first trip continued on foot without boost, reaching Garden Row at
+50.3 game minutes. A paid local Scoopie and Haul Bug made their first sale
+in 50 game seconds. The Windpump gave up the coil at 56.1 minutes with
+five local sales and 40 home sales since loading. The travel leg used
+keyboard steering even though the cleanup used the controller. For the
+stick route, add `--walk-travel-pad --walk-journey-boost --walk-journey-scale=1`.
+The first attempt with these flags sent conflicting releases to the same
+axis and stopped among street furniture after 44.5 seconds. After sending
+a single signed value per stick axis, a copy of the 45.1-minute autosave
+reached the Garden Row arrival trigger in 80.8 game seconds at 1×, with
+no three-second stalls and two sales back home. Lumi covered 1,621 m.
+The card measured 1,805 m to the pad at the start. Entering the town
+counts as arrival before reaching the pad itself.
+
 ### On the way to the scale
 
 1. Carry a bale from the east bank with the Wend open. Follow Juno to the ramp, cross and watch the target return to the scale. Repair an east-bank outpost and repeat nearby. The working local scale should win.

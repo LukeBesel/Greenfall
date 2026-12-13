@@ -272,7 +272,7 @@ func test_loose_bales_turn_the_arrows_from_lumis_feet_until_picked_up() -> void:
 	assert_eq(guide._marks, straight, "pickup reopens the lane without moving Lumi")
 
 
-func test_starting_against_a_bale_allows_a_step_out_but_never_through() -> void:
+func test_starting_against_a_bale_allows_a_step_out_but_never_through(distance: float = use_parameters([18.0, 10.0])) -> void:
 	guide.set_process(false)
 	bot.set_process(false)
 	var grid := SphereGrid.for_freq(32, 10.0)
@@ -296,11 +296,13 @@ func test_starting_against_a_bale_allows_a_step_out_but_never_through() -> void:
 	assert_true(route._bale_clear(at, at - ahead * Route.STEP_M))
 	bot.target.position = at
 	bot.position = at + pad.basis.y
-	yard.objectives.spot = at + ahead * 18.0
+	yard.objectives.spot = at + ahead * distance
 	var camera := yard.get_viewport().get_camera_3d()
 	camera.global_position = at - ahead * 7.0 + pad.basis.y * 3.0
 	camera.look_at(at + ahead * 2.0, pad.basis.y)
 	guide._process(0.1)
+	assert_null(guide._hit, "even the short beam must wait for a clear first step")
+	assert_eq(guide._goal, yard.objectives.spot)
 	assert_false(guide._marks.is_empty(), "step clear of the stack")
 	if not guide._marks.is_empty():
 		assert_lt((guide._marks[0].origin - at).dot(ahead), 0.0)
@@ -319,7 +321,10 @@ func test_starting_against_a_bale_allows_a_step_out_but_never_through() -> void:
 	assert_true(route.bales_near(at))
 	assert_false(guide._turning)
 	assert_true(guide.visible, "the lamp resumes without a move or a camera turn")
-	if not guide._marks.is_empty():
+	if distance <= GuideLight.LASER_M:
+		assert_not_null(guide._hit, "the bale beside the lane leaves the direct beam clear")
+		assert_true(guide._marks.is_empty())
+	elif not guide._marks.is_empty():
 		assert_gt((guide._marks[0].origin - at).dot(ahead), 2.0)
 
 

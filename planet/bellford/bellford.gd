@@ -32,6 +32,7 @@ var _ramp_cells: Dictionary = {}
 var shares: Dictionary = {"west": 0.0, "east": 0.0}
 var totals := {"west": Vector2i.ZERO, "east": Vector2i.ZERO}
 var _t: float = 0.0
+var _survey_revision := -1
 var _registered: bool = false
 var _bank_from := Vector3.ZERO
 var _bank_goal := Vector3.ZERO
@@ -169,6 +170,7 @@ func _measure_bank(key: String, list: PackedInt32Array) -> void:
 
 
 func _measure() -> void:
+	_survey_revision = so.globe.cells.survey_revision
 	_measure_bank("west", west_cells)
 	_measure_bank("east", east_cells)
 	var goal: float = bank_goal()
@@ -182,7 +184,10 @@ func _process(delta: float) -> void:
 	if not _registered:
 		_register()
 	_t += delta
-	if _t < POLL_S:
+	# A newly clean block loses its partial fill immediately. Count it on
+	# the same update, even when the crew finished it across the river.
+	# After the crossing story, keep the slower survey for the map.
+	if _t < POLL_S and (GameState.flags.get(FLAG_BANKS, false) or _survey_revision == so.globe.cells.survey_revision):
 		return
 	_t = 0.0
 	_measure()

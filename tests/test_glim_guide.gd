@@ -819,6 +819,39 @@ func test_garden_walk_without_juno_still_names_the_destination_once() -> void:
 	assert_eq(GameState.flags.wren_steps.count("hub_fly_2"), 1)
 
 
+func test_the_automatic_boost_lesson_waits_for_the_lane_but_the_controls_are_available_in_town() -> void:
+	var walk: CoastWalk = autofree(CoastWalk.new())
+	walk.world = world
+	walk.revealed = true
+	var story: Array = Economy.read_json(Objectives.PATH)["objectives"]
+	walk.chain = story.filter(func(d: Dictionary) -> bool: return d.id == "hub_fly_2")
+	world.objectives = walk
+	world.patch = RadioListener.new()
+	world.patch.process_mode = Node.PROCESS_MODE_DISABLED
+	world.add_child(world.patch)
+	world.patch.sphere_motor = SphereMotor.new()
+	world.orbit = autofree(SliceOrbit.new())
+	world.orbit.w = world
+	world.orbit.globe = autofree(OrbitPlanet.new())
+	var terrain := SphereTerrain.new(SphereGrid.for_freq(8, GlobeSpec.HEX_M))
+	world.orbit.globe.terrain = terrain
+	terrain.service_road(Vector3.UP, Vector3.RIGHT, 6.0, 1.0)
+	world.patch.position = Vector3.UP * terrain.R
+	GameState.flags["walk_from_m"] = walk.left
+	Glim.set_found()
+	var guide := director.guide
+	_settle()
+	assert_true(_spoken.is_empty(), "still between the buildings")
+	assert_string_contains(guide.task_cue(walk.current(), {}, walk).text, "boost")
+	walk.left -= 110.0
+	assert_string_contains(guide.next_cue(walk).text, "boost", "side streets also get the lesson")
+	walk.left += 110.0
+	world.patch.position = terrain.service_mid * terrain.R
+	_settle()
+	assert_eq(_spoken.size(), 1)
+	assert_true(GameState.flags["glim_guide"].has("hub_fly_2"))
+
+
 func test_garden_walk_teaches_the_bound_boost_once_and_does_not_repeat_wrens_crew_line() -> void:
 	var old_pad := Settings.last_input_pad
 	var original := InputMap.action_get_events("boost")

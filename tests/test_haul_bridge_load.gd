@@ -233,6 +233,41 @@ func test_loaded_trip_can_collect_an_item_on_the_way_home() -> void:
 	assert_eq(hauler.log.hauled, 2.0)
 
 
+func test_failed_last_pickup_sends_a_partial_load_home(reason: String = use_parameters(["stall", "no path"])) -> void:
+	var hauler := crew.spawn("haulbug", 0, west)
+	hauler.carry.append_array([1.0, 2.0, 3.0, 4.0, 5.0])
+	# Five different streets share the same approach. After five stalls
+	# the first street would already be eligible again.
+	_bale(east, 30.0)
+	for cell: int in crew.grid.neighbors(east).slice(0, 4):
+		_bale(cell, 30.0)
+	if reason == "stall":
+		crew._promote(hauler)
+		assert_true(crew._find_haul(hauler, west))
+		assert_eq(hauler.mode, "to_bale")
+		crew._check_stall(hauler, 0.0)
+		crew._check_stall(hauler, SphereCrew.STALL_S + 0.1)
+		crew._demote(hauler)
+	else:
+		# The yard survey sees dry east streets, but the mandatory
+		# west ramp has no dry approach.
+		for cell: int in crew.grid.neighbors(crew.crossing.west_end):
+			crew.cells.state[cell] = 5
+		assert_true(crew.can_haul(HOME, east))
+		assert_true(crew._find_haul(hauler, west))
+	assert_eq(hauler.mode, "to_depot")
+	assert_eq(hauler.bale, -1)
+	assert_eq(crew._skip.size(), 1)
+	for bale: Dictionary in crew.bales:
+		assert_eq(bale.claimed, "")
+	assert_eq(hauler.carry.size(), 5)
+	assert_eq(crew.cashed, 0.0)
+	_first_sale(hauler)
+	assert_eq(hauler.log.hauled, 5.0)
+	assert_almost_eq(crew.cashed, 15.0 * Hub.trade_mult(), 0.01)
+	assert_eq(crew.bales.size(), 5)
+
+
 func test_another_street_is_not_part_of_the_pickup() -> void:
 	var hauler := crew.spawn("haulbug", 0, east)
 	_bale(east, 5.0)

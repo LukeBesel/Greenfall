@@ -227,6 +227,17 @@ func _automatic_task(d: Dictionary, target: Dictionary, ob: Objectives) -> Dicti
 			and HubHop.first_diversion(PlanetCfg.current_or("verdance"), int(GameState.orbit.get("rocket_site", -1)), ob.plan_site(3)) \
 			and not Subtitles.current.room_for_warning():
 		return {}
+	# WREN explains the coil on departure. Save the single boost lesson
+	# for the open lane, or the first 100 m if Lumi takes a side street.
+	# Asking for directions manually still gives the controls at once.
+	if d.get("id") == "hub_fly_2" and ob.walking(d):
+		var orbit := ob.world.get("orbit") as SliceOrbit
+		var terrain := orbit.globe.terrain if orbit and orbit.globe else null
+		var pilot := ob._patch()
+		if terrain and terrain.service_clear_m > 0.0 and pilot and not terrain.on_service_road(pilot.global_position):
+			var left := ob.walk_left_m(d)
+			if float(GameState.flags.get("walk_from_m", left)) - left < 100.0:
+				return {}
 	var cue := task_cue(d, target, ob)
 	var line := str(cue.get("text", "")).strip_edges()
 	if line.is_empty() or line == ObjectiveCard.title_of(d, true).strip_edges() \

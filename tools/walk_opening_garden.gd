@@ -295,8 +295,8 @@ static func _clean_until(done: Callable, label: String) -> void:
 			break
 		if _now() >= next_log:
 			print("%s %s %.1f s in | target %d, %d local clears, %.1f s since last, %d Parts, %d home sales, %d bales pressed" % [
-				TAG, label, _now() - start, h, count, _now() - last_progress, WalkOpening._wallet("parts"), _home_sales,
-				int(GameState.stats.get("cubes_made", 0))])
+				TAG, label, _now() - start, h, count, _now() - last_progress, WalkOpening._wallet("parts"), _home_sales - sales,
+				int(GameState.stats.get("cubes_made", 0)) - bales])
 			next_log += 60.0
 		if _now() - last_progress > 300.0:
 			break

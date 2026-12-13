@@ -2424,8 +2424,13 @@ func _check_stall(u: Dictionary, dt: float) -> void:
 	var bi: int = _bale_index(int(u["bale"]))
 	if bi >= 0 and str(u["mode"]) == "to_bale":
 		_skip[int(bales[bi]["cell"])] = _t + SKIP_S
+	var unload := str(u["mode"]) == "to_bale" and not (u["carry"] as Array).is_empty()
 	_drop_job(u)
 	u["stall_t"] = 0.0
+	# Several pickups can share one blocked ramp. Their cooldowns can
+	# expire in rotation while a loaded driver keeps trying to top up.
+	if unload:
+		_deliver_load(u)
 
 
 # --- Bales and hauling ---------------------------------------------------------------------
@@ -2819,7 +2824,8 @@ func _find_haul(u: Dictionary, here: int) -> bool:
 			return true
 		bales[best]["claimed"] = ""
 		u["bale"] = -1
-		return false
+		if carry.is_empty():
+			return false
 	if not carry.is_empty():
 		return _deliver_load(u)
 	# Continue forgets the old route, and Lumi can take the last deck bale.

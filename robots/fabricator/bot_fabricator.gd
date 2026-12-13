@@ -197,12 +197,19 @@ func drive_reserve_active() -> bool:
 
 func reserve() -> Dictionary:
 	var keep: Dictionary = settings(planet_id).get("reserve", {}).duplicate()
+	var bill: Dictionary = {}
 	# Once the thrusters are in, keep the full orbital drive payment safe.
 	# Release the extra funds on return, after the drive is fitted.
 	if drive_reserve_active():
-		var drive: Dictionary = Homeward.drive_def(5).get("cost", {})
-		for key: String in drive:
-			keep[key] = maxf(float(keep.get(key, 0.0)), float(drive[key]))
+		bill = Homeward.drive_def(5).get("cost", {})
+	elif planet_id == "verdance" and world and GameState.flags.get("rocket_piece_plates", false):
+		# Gantry unlocks the line before the required Depot. Use the same
+		# price as the objective card until Landing Yard reaches level 3.
+		var hub := world.get("hub") as Hub
+		if hub and hub.level == 2:
+			bill = hub.level_def(3).get("cost", {})
+	for key: String in bill:
+		keep[key] = maxf(float(keep.get(key, 0.0)), float(bill[key]))
 	return keep
 
 

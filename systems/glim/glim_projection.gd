@@ -125,7 +125,7 @@ func _sample(at: Vector3) -> void:
 			_marks = _route.guide(at, destination, Vector3.ZERO, bend)
 			_anchor = at
 			return
-	if at.distance_to(destination) <= LASER_M:
+	if at.distance_to(destination) <= LASER_M and not _route.bale_in_first_step(at, destination):
 		var aim: Vector3 = destination + destination.normalized() * 0.27
 		var q := PhysicsRayQueryParameters3D.create(_bot.projection_origin(), aim, PhysLayers.SOLID)
 		var hit := space.intersect_ray(q)

@@ -674,6 +674,27 @@ func _opening_town() -> Bellford:
 	return opening
 
 
+func test_a_bend_between_dry_corners_keeps_the_way_to_the_north_pile_open() -> void:
+	var opening := _opening_town()
+	var live := opening.so.globe
+	var bank: TownOutskirts = autofree(TownOutskirts.new())
+	bank.grid = live.grid
+	bank.site_xf = Transform3D(SphereGrid.frame(live.grid.centers[live.planet.hubs[0]]), Vector3.ZERO)
+	bank.R = live.grid.radius_m
+	bank.cells = live.cells
+	var previous := BellfordRiver.live
+	BellfordRiver.live = opening.geo
+	# South-facing shops in block (7, -1). The first left a dead end
+	# beside the tip of the river, below the pile in hex 152832.
+	var shop := Rect2(241.1, -35.95, 9.0, 10.85)
+	var edge := shop.grow(2.0)
+	assert_false(bank._wet(edge.position.x, edge.position.y))
+	assert_false(bank._wet(edge.position.x, edge.end.y))
+	assert_true(bank._wet_setback(shop))
+	assert_false(bank._wet_setback(Rect2(shop.end.x, shop.position.y, 12.0, shop.size.y)), "the next shop stays")
+	BellfordRiver.live = previous
+
+
 func _dry_segment(live: OrbitPlanet, a: Vector3, b: Vector3) -> bool:
 	var steps := ceili(a.distance_to(b) * 2.0)
 	for k: int in range(1, steps + 1):
