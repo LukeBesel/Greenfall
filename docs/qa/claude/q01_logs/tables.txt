@@ -1,0 +1,886 @@
+==============================================================================
+docs/qa/claude/q01_logs/run1.json  (60.0 game min)
+
+Milestones (game min):
+  first piece picked up by hand                      0.0
+  first chest emptied in the bin (first pay)         0.1
+  first upgrade bought                               1.4
+  first bale pressed (Baler)                         4.0
+  first bale sold at the scale                       4.1
+  first hex cleaned                                  6.8
+  first Scoopie built                               12.9
+  first crew bale sold (carried to the scale)       13.9
+  first Haul Bug built                              21.2
+  first sale by the crew (Haul Bug)                 21.7
+
+Card steps (start, minutes up, kind):
+    0.0    0.1  ?                          
+    0.1    0.4  do           dump3         Fill the trash bin 3 times
+    0.4    1.0  money        compartment   Buy a bigger chest
+    1.4    2.4  money        baler         Save up for the Baler  <-- over 60 s
+    3.8    1.0  do           power         Sell 3 bales
+    4.8    2.2  money        tower         Build the signal tower  <-- over 60 s
+    7.0    0.0  money        glim          Repair Glim
+    7.0    0.0  do           hex           Clean the glowing hex
+    7.0    0.0  money        bench2        Build the Bot Bay
+    7.0    5.9  money        robot         Build your first robot  <-- over 60 s
+   13.0    3.8  do           hex3          Clean 3 hexes  <-- over 60 s
+   16.8    0.0  money        robot2        Build a second robot
+   16.8    5.5  do           hex10         Clean 10 hexes  <-- over 60 s
+   22.3    0.0  wait+money   haul          Build a Haul Bug
+   22.3    0.2  money        base2         Rebuild the base to level 2
+   22.6    6.8  do           hub_fly_2     Walk to Garden Row  <-- over 60 s
+   29.4    8.6  do+money     hub_wake_2    Wake base 2 of 6  <-- over 60 s
+   37.9    0.1  money        shuttle       Build the rocket
+   38.1    1.3  do           hub_fly_3     Fly to the next base  <-- over 60 s
+   39.4    7.9  do+money     hub_wake_3    Wake base 3 of 6  <-- over 60 s
+   47.3    0.0  money        tower2        Boost the signal tower
+   47.3    0.0  wait         research1     Finish a research project
+   47.3    0.0  do           hex20         Clean 20 hexes
+   47.4    0.1  money        rocket_tier_2 Upgrade the rocket to Mk II
+   47.5    2.1  money        base3         Rebuild the base to level 3  <-- over 60 s
+   49.6    7.2  ?            hub_fly_4     Fly to the next base  <-- over 60 s
+   56.7    3.3  ?            hub_wake_4    Wake base 4 of 6  <-- over 60 s
+
+Gaps over 60 s with no progress event (upgrade, robot, hex, research, card change):
+    1.4 ->   3.8   2.4 min  after card:baler, until upgrade:baler
+    4.8 ->   6.8   2.0 min  after upgrade:lift_strength, until hex:99760
+    7.0 ->  12.9   5.9 min  after card:robot, until robot:scoopie
+   13.0 ->  14.2   1.2 min  after card:hex3, until hex:109
+   14.2 ->  15.7   1.4 min  after upgrade:glim_scan, until robot:scoopie
+   15.7 ->  16.8   1.1 min  after robot:scoopie, until hex:151939
+   19.8 ->  21.0   1.2 min  after upgrade:scoop_speed, until hex:100874
+  total 15.3 min
+
+Lumi standing (moved < 5 m and no pickup per 10 s sample) for 60 s or more:
+   32.9 ->  33.9  card hub_wake_2|Wake base 2 of 6
+   55.5 ->  56.6  card hub_fly_4|Fly to the next base
+
+Sales by source, per 10 game min:
+   0-10 min: bin_dump 18 (72 c), lumi 17 (88 c)
+  10-20 min: crew_bale 11 (19 c), lumi 29 (165 c)
+  20-30 min: crew_bale 4 (7 c), crew_haul 15 (211 c), lumi 3 (27 c)
+  30-40 min: crew_haul 12 (173 c)
+  40-50 min: crew_haul 12 (706 c)
+  50-60 min: crew_haul 10 (2047 c)
+
+Choice points (the workbench sells two or more things the purse covers):
+  samples with >=1 payable: 293 of 356, with >=2: 291
+    2.4  first payable: up:scoop_speed
+    2.5  first payable: up:lift_strength
+    2.5  first payable: build:signal_tower
+    2.7  first payable: up:compartment_size
+    2.7  first payable: up:multi_lock
+    2.7  first payable: up:scoop_width
+    2.9  first payable: up:tread_speed
+    6.9  first payable: up:carry_stack
+    6.9  first payable: up:compactor_pressure
+    6.9  first payable: up:detector_range
+    6.9  first payable: up:hb_trash_bin
+    6.9  first payable: build:shack
+    6.9  first payable: build:generator
+    7.1  first payable: up:glim_light
+    7.1  first payable: up:glim_scan
+   12.8  first payable: bot:build_scoopie
+   14.3  first payable: bot:bot_scoopie_speed
+   14.3  first payable: bot:bot_scoopie_scoop_rate
+   14.3  first payable: bot:bot_scoopie_capacity
+   14.8  first payable: bot:bot_scoopie_efficiency
+   18.8  first payable: up:laser_reach
+   21.1  first payable: up:glim_auto
+   21.1  first payable: bot:build_haulbug
+   21.7  first payable: bot:bot_haulbug_speed
+   21.7  first payable: bot:bot_haulbug_carry
+   21.9  first payable: build:lamps
+   22.4  first payable: up:hub_level
+   22.4  first payable: up:hb_signal_tower
+   22.4  first payable: up:glim_music
+   22.4  first payable: bot:tier_scoopie
+   22.6  first payable: build:camera_bot
+   25.0  first payable: up:hb_air_scrubber
+   25.0  first payable: build:radio
+   25.5  first payable: up:hover_jets
+   26.0  first payable: up:glim_magnet
+   26.3  first payable: build:locker
+   27.2  first payable: up:hover_sled
+   27.2  first payable: up:bench_tier
+   31.1  first payable: bot:tier_haulbug
+   38.0  first payable: res:scoop_beam
+   38.0  first payable: res:hardy_weeds
+   38.0  first payable: res:big_tanks
+   41.2  first payable: up:rocket_tier
+   41.7  first payable: build:conveyor
+   47.6  first payable: res:wide_beam
+   48.1  first payable: bot:build_skimmer
+   48.3  first payable: up:magnet_arm
+   48.3  first payable: res:bigger_hopper
+   48.3  first payable: res:spray_heads
+   48.3  first payable: res:auto_baler
+   49.8  first payable: res:auto_sort
+   49.8  first payable: res:seedling_blueprint
+   49.8  first payable: res:pollinator_survey
+   49.8  first payable: res:recycler
+   50.6  first payable: up:signal_finder
+   54.4  first payable: up:auto_compactor
+   54.4  first payable: build:auto_baler
+
+Purchases:
+    1.4  upgrade compartment_size 1
+    3.8  upgrade baler 1
+    4.8  upgrade lift_strength 1
+   12.9  robot scoopie 
+   14.2  upgrade glim_light 1
+   14.2  upgrade glim_scan 1
+   15.7  robot scoopie 
+   16.8  upgrade lift_strength 2
+   16.8  upgrade glim_light 2
+   17.1  robot scoopie 
+   17.4  upgrade scoop_speed 1
+   17.4  upgrade compartment_size 2
+   17.4  upgrade scoop_width 1
+   17.9  upgrade multi_lock 1
+   18.7  upgrade tread_speed 1
+   18.9  upgrade scoop_speed 2
+   18.9  upgrade compartment_size 3
+   18.9  upgrade scoop_width 2
+   19.5  upgrade tread_speed 2
+   19.5  upgrade bot_scoopie_speed 1
+   19.5  upgrade bot_scoopie_scoop_rate 1
+   19.8  upgrade scoop_speed 3
+   19.8  upgrade carry_stack 1
+   21.2  robot haulbug 
+   22.0  upgrade glim_scan 2
+   22.6  robot haulbug 
+   22.6  robot scoopie 
+   37.4  upgrade glim_light 3
+   37.4  upgrade glim_scan 3
+   37.4  robot scoopie 
+   37.9  research_done soil_survey 
+   38.4  research_done water_testing 
+   38.9  research_done field_notebook 
+   41.6  research_done conveyor 
+   45.0  robot scoopie 
+   47.5  upgrade bot_haulbug_speed 1
+   47.5  upgrade bot_scoopie_capacity 1
+   47.5  upgrade compartment_size 4
+   47.9  research_done scoop_beam 
+   48.2  upgrade multi_lock 2
+   48.2  upgrade tread_speed 3
+   48.2  upgrade scoop_width 3
+   48.2  upgrade bot_scoopie_speed 2
+   48.8  research_done hardy_weeds 
+   49.8  research_done big_tanks 
+   50.5  upgrade compactor_pressure 1
+   50.5  upgrade detector_range 1
+   50.5  upgrade bot_scoopie_efficiency 1
+   50.5  upgrade bot_haulbug_speed 2
+   50.5  upgrade bot_scoopie_scoop_rate 2
+   50.5  upgrade laser_reach 1
+   50.5  upgrade scoop_speed 4
+   50.5  upgrade compartment_size 5
+   50.5  upgrade tread_speed 4
+   50.5  upgrade bot_scoopie_capacity 2
+   50.5  upgrade scoop_width 4
+   50.5  upgrade bot_scoopie_speed 3
+   50.7  research_done wide_beam 
+   51.9  upgrade compactor_pressure 2
+   51.9  upgrade bot_haulbug_carry 1
+   51.9  upgrade bot_haulbug_speed 3
+   51.9  upgrade detector_range 2
+   51.9  upgrade bot_scoopie_efficiency 2
+   51.9  upgrade bot_scoopie_scoop_rate 3
+   54.2  upgrade scoop_speed 5
+   54.2  upgrade tread_speed 5
+   54.2  upgrade compartment_size 6
+   54.2  upgrade laser_reach 2
+   54.3  research_done auto_baler 
+   55.7  research_done bigger_hopper 
+==============================================================================
+docs/qa/claude/q01_logs/run2.json  (60.0 game min)
+
+Milestones (game min):
+  first piece picked up by hand                      0.0
+  first chest emptied in the bin (first pay)         0.1
+  first upgrade bought                               1.4
+  first bale pressed (Baler)                         4.1
+  first bale sold at the scale                       4.2
+  first hex cleaned                                  7.0
+  first Scoopie built                               13.9
+  first crew bale sold (carried to the scale)       16.5
+  first Haul Bug built                              22.4
+  first sale by the crew (Haul Bug)                 22.9
+
+Card steps (start, minutes up, kind):
+    0.0    0.1  ?                          
+    0.1    0.3  do           dump3         Fill the trash bin 3 times
+    0.4    1.0  money        compartment   Buy a bigger chest  <-- over 60 s
+    1.4    2.5  money        baler         Save up for the Baler  <-- over 60 s
+    3.9    1.0  do           power         Sell 3 bales
+    4.9    2.3  money        tower         Build the signal tower  <-- over 60 s
+    7.1    0.0  money        glim          Repair Glim
+    7.2    0.0  do           hex           Clean the glowing hex
+    7.2    0.0  money        bench2        Build the Bot Bay
+    7.2    6.7  money        robot         Build your first robot  <-- over 60 s
+   13.9    2.6  do           hex3          Clean 3 hexes  <-- over 60 s
+   16.5    0.0  money        robot2        Build a second robot
+   16.5    5.8  do           hex10         Clean 10 hexes  <-- over 60 s
+   22.3    0.1  wait+money   haul          Build a Haul Bug
+   22.5    2.2  money        base2         Rebuild the base to level 2  <-- over 60 s
+   24.7    6.9  do           hub_fly_2     Walk to Garden Row  <-- over 60 s
+   31.6    6.8  do+money     hub_wake_2    Wake base 2 of 6  <-- over 60 s
+   38.4    0.6  money        shuttle       Build the rocket
+   39.0    1.1  do           hub_fly_3     Fly to the next base  <-- over 60 s
+   40.2    7.3  do+money     hub_wake_3    Wake base 3 of 6  <-- over 60 s
+   47.5    0.2  money        tower2        Boost the signal tower
+   47.7    0.5  wait         research1     Finish a research project
+   48.2    0.0  do           hex20         Clean 20 hexes
+   48.2    5.7  money        rocket_tier_2 Upgrade the rocket to Mk II  <-- over 60 s
+   53.9    0.0  money        base3         Rebuild the base to level 3
+   54.0    5.0  ?            hub_fly_4     Fly to the next base  <-- over 60 s
+   59.0    1.0  ?            hub_wake_4    Wake base 4 of 6  <-- over 60 s
+
+Gaps over 60 s with no progress event (upgrade, robot, hex, research, card change):
+    1.4 ->   3.9   2.5 min  after card:baler, until upgrade:baler
+    4.9 ->   7.0   2.1 min  after upgrade:lift_strength, until hex:99760
+    7.2 ->  13.9   6.7 min  after card:robot, until robot:scoopie
+   13.9 ->  15.3   1.4 min  after card:hex3, until hex:25026
+   15.5 ->  16.5   1.0 min  after upgrade:glim_scan, until hex:109
+   16.5 ->  18.1   1.5 min  after card:hex10, until hex:99759
+   22.5 ->  24.1   1.7 min  after card:base2, until hex:151943
+   24.8 ->  26.4   1.6 min  after hex:151940, until hex:151942
+   27.1 ->  28.7   1.7 min  after hex:99764, until hex:151944
+   29.2 ->  31.2   2.0 min  after hex:99766, until hex:9535
+   31.6 ->  32.9   1.3 min  after card:hub_wake_2, until hex:40595
+   33.6 ->  35.3   1.6 min  after hex:151955, until hex:162319
+   36.4 ->  37.6   1.3 min  after hex:162056, until hex:99780
+  total 26.4 min
+
+Lumi standing (moved < 5 m and no pickup per 10 s sample) for 60 s or more:
+   57.9 ->  58.9  card hub_fly_4|Fly to the next base
+
+Sales by source, per 10 game min:
+   0-10 min: bin_dump 18 (72 c), lumi 19 (102 c)
+  10-20 min: crew_bale 10 (17 c), lumi 25 (141 c)
+  20-30 min: crew_bale 5 (9 c), crew_haul 8 (156 c), lumi 6 (58 c)
+  30-40 min: crew_haul 8 (134 c)
+  40-50 min: crew_haul 7 (645 c)
+  50-60 min: crew_haul 11 (3447 c)
+
+Choice points (the workbench sells two or more things the purse covers):
+  samples with >=1 payable: 293 of 356, with >=2: 288
+    2.4  first payable: up:scoop_speed
+    2.5  first payable: up:compartment_size
+    2.5  first payable: up:lift_strength
+    2.5  first payable: build:signal_tower
+    2.9  first payable: up:multi_lock
+    2.9  first payable: up:scoop_width
+    3.0  first payable: up:tread_speed
+    7.1  first payable: up:carry_stack
+    7.1  first payable: up:compactor_pressure
+    7.1  first payable: up:detector_range
+    7.1  first payable: up:hb_trash_bin
+    7.1  first payable: build:shack
+    7.1  first payable: build:generator
+   10.4  first payable: up:glim_scan
+   15.4  first payable: up:glim_light
+   15.4  first payable: bot:build_scoopie
+   15.4  first payable: bot:bot_scoopie_speed
+   15.4  first payable: bot:bot_scoopie_scoop_rate
+   15.4  first payable: bot:bot_scoopie_capacity
+   15.4  first payable: bot:bot_scoopie_efficiency
+   19.3  first payable: up:laser_reach
+   19.3  first payable: up:glim_auto
+   22.4  first payable: up:hub_level
+   22.4  first payable: up:hb_signal_tower
+   22.4  first payable: up:glim_music
+   22.4  first payable: build:lamps
+   22.4  first payable: bot:build_haulbug
+   22.5  first payable: bot:bot_haulbug_speed
+   22.5  first payable: bot:bot_haulbug_carry
+   23.2  first payable: bot:tier_scoopie
+   24.7  first payable: build:camera_bot
+   24.9  first payable: build:locker
+   27.1  first payable: up:hover_jets
+   27.1  first payable: up:hb_air_scrubber
+   27.1  first payable: build:radio
+   28.3  first payable: up:glim_magnet
+   29.3  first payable: up:hover_sled
+   29.3  first payable: up:bench_tier
+   32.2  first payable: bot:tier_haulbug
+   38.4  first payable: up:rocket_tier
+   48.2  first payable: res:scoop_beam
+   48.2  first payable: res:hardy_weeds
+   48.2  first payable: res:big_tanks
+   48.9  first payable: bot:build_skimmer
+   49.3  first payable: bot:bot_skimmer_speed
+   49.4  first payable: bot:bot_skimmer_scoop_rate
+   49.4  first payable: bot:bot_skimmer_capacity
+   51.0  first payable: bot:tier_skimmer
+   52.0  first payable: build:conveyor
+   52.0  first payable: res:wide_beam
+   52.0  first payable: res:seedling_blueprint
+   52.0  first payable: res:pollinator_survey
+   52.0  first payable: res:spray_heads
+   53.0  first payable: up:belt_speed
+   53.3  first payable: res:bale_tuning
+   54.3  first payable: res:hedgerows
+   57.0  first payable: res:bigger_hopper
+   57.0  first payable: res:auto_baler
+
+Purchases:
+    1.4  upgrade compartment_size 1
+    3.9  upgrade baler 1
+    4.9  upgrade lift_strength 1
+    7.2  upgrade glim_light 1
+   13.9  robot scoopie 
+   15.5  upgrade glim_scan 1
+   15.5  robot scoopie 
+   16.5  upgrade lift_strength 2
+   16.5  upgrade glim_light 2
+   18.1  robot scoopie 
+   18.1  upgrade scoop_speed 1
+   18.1  upgrade compartment_size 2
+   18.1  upgrade scoop_width 1
+   18.4  upgrade multi_lock 1
+   19.4  upgrade tread_speed 1
+   19.4  upgrade scoop_speed 2
+   19.4  upgrade compartment_size 3
+   19.4  upgrade scoop_width 2
+   19.6  upgrade tread_speed 2
+   20.0  upgrade bot_scoopie_speed 1
+   20.0  upgrade bot_scoopie_scoop_rate 1
+   20.6  upgrade scoop_speed 3
+   20.6  upgrade carry_stack 1
+   20.6  upgrade bot_scoopie_capacity 1
+   20.9  upgrade compartment_size 4
+   20.9  upgrade multi_lock 2
+   22.4  upgrade glim_light 3
+   22.4  robot haulbug 
+   24.7  upgrade glim_scan 2
+   38.4  robot scoopie 
+   45.5  robot scoopie 
+   47.7  upgrade glim_scan 3
+   47.7  robot haulbug 
+   47.7  robot haulbug 
+   48.2  research_done soil_survey 
+   48.7  research_done water_testing 
+   49.2  research_done field_notebook 
+   49.2  robot skimmer 
+   51.9  research_done conveyor 
+   52.4  research_done scoop_beam 
+   53.3  research_done hardy_weeds 
+   54.2  research_done big_tanks 
+   56.9  research_done seedling_blueprint 
+==============================================================================
+docs/qa/claude/q01_logs/run3.json  (60.0 game min)
+
+Milestones (game min):
+  first piece picked up by hand                      0.0
+  first chest emptied in the bin (first pay)         0.1
+  first upgrade bought                               1.4
+  first bale pressed (Baler)                         4.3
+  first bale sold at the scale                       4.4
+  first hex cleaned                                  7.0
+  first Scoopie built                               11.5
+  first crew bale sold (carried to the scale)       12.6
+  first Haul Bug built                              20.8
+  first sale by the crew (Haul Bug)                 21.3
+
+Card steps (start, minutes up, kind):
+    0.0    0.1  ?                          
+    0.1    0.3  do           dump3         Fill the trash bin 3 times
+    0.4    1.0  money        compartment   Buy a bigger chest  <-- over 60 s
+    1.4    2.7  money        baler         Save up for the Baler  <-- over 60 s
+    4.1    0.9  do           power         Sell 3 bales
+    5.0    2.2  money        tower         Build the signal tower  <-- over 60 s
+    7.2    0.0  money        glim          Repair Glim
+    7.2    0.0  do           hex           Clean the glowing hex
+    7.2    0.0  money        bench2        Build the Bot Bay
+    7.3    4.2  money        robot         Build your first robot  <-- over 60 s
+   11.5    3.3  do           hex3          Clean 3 hexes  <-- over 60 s
+   14.8    0.0  money        robot2        Build a second robot
+   14.8    6.8  do           hex10         Clean 10 hexes  <-- over 60 s
+   21.6    0.0  wait+money   haul          Build a Haul Bug
+   21.6    0.1  money        base2         Rebuild the base to level 2
+   21.7    7.1  do           hub_fly_2     Walk to Garden Row  <-- over 60 s
+   28.8    7.8  do+money     hub_wake_2    Wake base 2 of 6  <-- over 60 s
+   36.6    0.6  money        shuttle       Build the rocket
+   37.3    1.2  do           hub_fly_3     Fly to the next base  <-- over 60 s
+   38.5    8.3  do+money     hub_wake_3    Wake base 3 of 6  <-- over 60 s
+   46.8    0.2  money        tower2        Boost the signal tower
+   47.0    0.5  wait         research1     Finish a research project
+   47.5    0.0  do           hex20         Clean 20 hexes
+   47.5    3.3  money        rocket_tier_2 Upgrade the rocket to Mk II  <-- over 60 s
+   50.8    0.0  money        base3         Rebuild the base to level 3
+   50.8    5.3  ?            hub_fly_4     Fly to the next base  <-- over 60 s
+   56.1    3.9  ?            hub_wake_4    Wake base 4 of 6  <-- over 60 s
+
+Gaps over 60 s with no progress event (upgrade, robot, hex, research, card change):
+    1.4 ->   4.1   2.7 min  after card:baler, until upgrade:baler
+    5.0 ->   7.0   2.0 min  after upgrade:lift_strength, until hex:99760
+    7.3 ->  11.5   4.2 min  after card:robot, until robot:scoopie
+   11.5 ->  14.1   2.6 min  after card:hex3, until hex:109
+   15.0 ->  16.5   1.5 min  after upgrade:lift_strength, until upgrade:scoop_width
+   18.7 ->  20.0   1.2 min  after hex:25024, until hex:25026
+   21.7 ->  23.1   1.4 min  after upgrade:tread_speed, until hex:100274
+   23.8 ->  25.3   1.4 min  after hex:99764, until hex:152615
+   25.9 ->  27.4   1.5 min  after hex:99766, until hex:38204
+   30.5 ->  31.7   1.2 min  after hex:40595, until hex:100279
+   34.6 ->  35.9   1.3 min  after hex:162056, until hex:100277
+  total 21.1 min
+
+Lumi standing (moved < 5 m and no pickup per 10 s sample) for 60 s or more:
+   54.8 ->  56.0  card hub_fly_4|Fly to the next base
+
+Sales by source, per 10 game min:
+   0-10 min: bin_dump 18 (72 c), lumi 17 (101 c)
+  10-20 min: crew_bale 17 (29 c), lumi 20 (157 c)
+  20-30 min: crew_bale 1 (2 c), crew_haul 11 (176 c)
+  30-40 min: crew_haul 8 (133 c)
+  40-50 min: crew_haul 8 (556 c)
+  50-60 min: crew_haul 12 (2194 c)
+
+Choice points (the workbench sells two or more things the purse covers):
+  samples with >=1 payable: 304 of 356, with >=2: 302
+    2.4  first payable: up:scoop_speed
+    2.7  first payable: up:lift_strength
+    2.7  first payable: build:signal_tower
+    2.9  first payable: up:compartment_size
+    2.9  first payable: up:multi_lock
+    2.9  first payable: up:scoop_width
+    3.0  first payable: up:tread_speed
+    7.1  first payable: up:carry_stack
+    7.1  first payable: up:compactor_pressure
+    7.1  first payable: up:detector_range
+    7.1  first payable: up:hb_trash_bin
+    7.1  first payable: build:shack
+    7.1  first payable: build:generator
+    8.4  first payable: up:glim_scan
+   14.1  first payable: up:laser_reach
+   14.1  first payable: up:glim_light
+   14.1  first payable: bot:build_scoopie
+   14.1  first payable: bot:bot_scoopie_speed
+   14.1  first payable: bot:bot_scoopie_scoop_rate
+   14.1  first payable: bot:bot_scoopie_capacity
+   14.1  first payable: bot:bot_scoopie_efficiency
+   14.9  first payable: up:glim_auto
+   14.9  first payable: build:lamps
+   20.0  first payable: bot:build_haulbug
+   20.9  first payable: bot:bot_haulbug_speed
+   20.9  first payable: bot:bot_haulbug_carry
+   23.4  first payable: up:hb_air_scrubber
+   23.4  first payable: build:radio
+   23.9  first payable: up:hover_jets
+   25.9  first payable: up:hover_sled
+   29.7  first payable: up:glim_music
+   29.8  first payable: up:bench_tier
+   29.8  first payable: up:hb_signal_tower
+   29.8  first payable: up:glim_magnet
+   30.3  first payable: build:camera_bot
+   31.9  first payable: build:locker
+   31.9  first payable: bot:tier_scoopie
+   31.9  first payable: bot:tier_haulbug
+   36.8  first payable: up:hub_level
+   36.8  first payable: up:rocket_tier
+   46.6  first payable: bot:build_skimmer
+   47.6  first payable: res:scoop_beam
+   47.6  first payable: res:seedling_blueprint
+   47.6  first payable: res:hardy_weeds
+   47.6  first payable: res:pollinator_survey
+   47.6  first payable: res:big_tanks
+   51.0  first payable: up:signal_finder
+   51.0  first payable: up:magnet_arm
+   51.3  first payable: build:conveyor
+   51.3  first payable: res:wide_beam
+
+Purchases:
+    1.4  upgrade compartment_size 1
+    4.1  upgrade baler 1
+    5.0  upgrade lift_strength 1
+    7.2  upgrade scoop_speed 1
+    7.2  upgrade compartment_size 2
+    7.2  upgrade glim_light 1
+   11.5  robot scoopie 
+   14.2  upgrade glim_scan 1
+   14.2  robot scoopie 
+   15.0  upgrade lift_strength 2
+   16.5  upgrade scoop_width 1
+   16.9  upgrade glim_light 2
+   17.3  upgrade multi_lock 1
+   17.3  upgrade tread_speed 1
+   17.3  upgrade scoop_speed 2
+   17.3  upgrade compartment_size 3
+   17.9  robot scoopie 
+   18.4  upgrade scoop_width 2
+   20.1  upgrade glim_scan 2
+   20.8  robot haulbug 
+   21.7  upgrade tread_speed 2
+   21.7  upgrade bot_scoopie_speed 1
+   21.7  upgrade bot_haulbug_speed 1
+   21.7  upgrade bot_scoopie_scoop_rate 1
+   21.7  upgrade scoop_speed 3
+   36.6  robot scoopie 
+   44.6  robot scoopie 
+   47.0  upgrade glim_light 3
+   47.0  upgrade glim_scan 3
+   47.0  robot haulbug 
+   47.5  research_done soil_survey 
+   48.0  research_done water_testing 
+   48.5  research_done field_notebook 
+   50.8  robot haulbug 
+   50.8  upgrade bot_scoopie_capacity 1
+   50.8  upgrade compartment_size 4
+   50.8  upgrade multi_lock 2
+   50.8  upgrade tread_speed 3
+   50.8  upgrade scoop_width 3
+   50.8  upgrade bot_scoopie_speed 2
+   50.8  upgrade compactor_pressure 1
+   50.8  upgrade detector_range 1
+   50.8  upgrade bot_scoopie_efficiency 1
+   50.8  upgrade bot_haulbug_speed 2
+   50.8  upgrade bot_scoopie_scoop_rate 2
+   50.8  upgrade laser_reach 1
+   50.8  upgrade scoop_speed 4
+   50.8  upgrade compartment_size 5
+   50.8  upgrade tread_speed 4
+   50.8  upgrade bot_scoopie_capacity 2
+   50.8  upgrade scoop_width 4
+   50.8  upgrade bot_scoopie_speed 3
+   50.8  upgrade compactor_pressure 2
+   50.8  upgrade bot_haulbug_carry 1
+   50.8  upgrade bot_haulbug_speed 3
+   50.8  upgrade detector_range 2
+   50.8  upgrade bot_scoopie_efficiency 2
+   51.2  research_done conveyor 
+   51.7  research_done scoop_beam 
+   52.2  upgrade bot_scoopie_scoop_rate 3
+   52.6  research_done hardy_weeds 
+   55.3  research_done seedling_blueprint 
+==============================================================================
+docs/qa/claude/q01_logs/run4.json  (40.0 game min)
+
+Milestones (game min):
+  first piece picked up by hand                      0.0
+  first chest emptied in the bin (first pay)         0.1
+  first upgrade bought                               1.4
+  first bale pressed (Baler)                         4.0
+  first bale sold at the scale                       4.1
+  first hex cleaned                                  6.8
+  first Scoopie built                               11.3
+  first crew bale sold (carried to the scale)       12.3
+  first Haul Bug built                              19.8
+  first sale by the crew (Haul Bug)                 20.3
+
+Card steps (start, minutes up, kind):
+    0.0    0.1  ?                          
+    0.1    0.3  do           dump3         Fill the trash bin 3 times
+    0.4    1.0  money        compartment   Buy a bigger chest  <-- over 60 s
+    1.4    2.5  money        baler         Save up for the Baler  <-- over 60 s
+    3.9    0.9  do           power         Sell 3 bales
+    4.8    2.2  money        tower         Build the signal tower  <-- over 60 s
+    7.0    0.0  money        glim          Repair Glim
+    7.0    0.0  do           hex           Clean the glowing hex
+    7.0    0.0  money        bench2        Build the Bot Bay
+    7.0    4.2  money        robot         Build your first robot  <-- over 60 s
+   11.3    3.3  do           hex3          Clean 3 hexes  <-- over 60 s
+   14.6    0.0  money        robot2        Build a second robot
+   14.6    5.6  do           hex10         Clean 10 hexes  <-- over 60 s
+   20.3    0.0  wait+money   haul          Build a Haul Bug
+   20.3    0.2  money        base2         Rebuild the base to level 2
+   20.4    7.0  do           hub_fly_2     Walk to Garden Row  <-- over 60 s
+   27.4    7.2  do+money     hub_wake_2    Wake base 2 of 6  <-- over 60 s
+   34.7    0.0  money        shuttle       Build the rocket
+   34.7    1.2  do           hub_fly_3     Fly to the next base  <-- over 60 s
+   35.9    4.1  do+money     hub_wake_3    Wake base 3 of 6  <-- over 60 s
+
+Gaps over 60 s with no progress event (upgrade, robot, hex, research, card change):
+    1.4 ->   3.9   2.5 min  after card:baler, until upgrade:baler
+    4.8 ->   6.8   2.0 min  after upgrade:lift_strength, until hex:99760
+    7.0 ->  11.3   4.2 min  after card:robot, until robot:scoopie
+   11.3 ->  13.9   2.6 min  after card:hex3, until hex:109
+   20.5 ->  22.1   1.6 min  after upgrade:glim_scan, until hex:151940
+   22.6 ->  24.2   1.6 min  after hex:99764, until hex:6301
+   24.7 ->  26.3   1.6 min  after hex:99766, until hex:99779
+   29.5 ->  30.5   1.0 min  after hex:162320, until hex:99780
+   31.0 ->  32.6   1.6 min  after hex:99761, until hex:25031
+   33.2 ->  34.7   1.5 min  after hex:99763, until hex:162323
+  total 20.2 min
+
+Lumi standing (moved < 5 m and no pickup per 10 s sample) for 60 s or more:
+
+Sales by source, per 10 game min:
+   0-10 min: bin_dump 18 (74 c), lumi 17 (100 c)
+  10-20 min: crew_bale 18 (31 c), lumi 21 (152 c)
+  20-30 min: crew_haul 13 (188 c)
+  30-40 min: crew_haul 9 (281 c)
+
+Choice points (the workbench sells two or more things the purse covers):
+  samples with >=1 payable: 172 of 238, with >=2: 170
+    1.4  first payable: up:compartment_size
+    2.4  first payable: up:scoop_speed
+    2.5  first payable: up:lift_strength
+    2.5  first payable: build:signal_tower
+    2.7  first payable: up:multi_lock
+    2.7  first payable: up:scoop_width
+    3.0  first payable: up:tread_speed
+    6.9  first payable: up:carry_stack
+    6.9  first payable: up:compactor_pressure
+    6.9  first payable: up:detector_range
+    6.9  first payable: up:hb_trash_bin
+    6.9  first payable: build:shack
+    6.9  first payable: build:generator
+    8.1  first payable: up:glim_scan
+   13.9  first payable: up:laser_reach
+   13.9  first payable: up:glim_light
+   13.9  first payable: bot:build_scoopie
+   13.9  first payable: bot:bot_scoopie_speed
+   13.9  first payable: bot:bot_scoopie_scoop_rate
+   13.9  first payable: bot:bot_scoopie_capacity
+   13.9  first payable: bot:bot_scoopie_efficiency
+   14.6  first payable: up:glim_auto
+   14.6  first payable: build:lamps
+   19.7  first payable: bot:build_haulbug
+   20.2  first payable: bot:bot_haulbug_speed
+   20.2  first payable: bot:bot_haulbug_carry
+   20.4  first payable: up:hub_level
+   20.4  first payable: up:hb_signal_tower
+   20.4  first payable: up:glim_music
+   22.4  first payable: up:hb_air_scrubber
+   22.4  first payable: build:radio
+   22.7  first payable: up:hover_jets
+   24.8  first payable: up:hover_sled
+   28.3  first payable: up:bench_tier
+   28.3  first payable: up:glim_magnet
+   28.8  first payable: build:camera_bot
+   29.8  first payable: build:locker
+   32.5  first payable: bot:tier_scoopie
+   32.5  first payable: bot:tier_haulbug
+   35.1  first payable: up:signal_finder
+   35.1  first payable: up:magnet_arm
+   38.5  first payable: up:rocket_tier
+
+Purchases:
+    1.4  upgrade compartment_size 1
+    3.9  upgrade baler 1
+    4.8  upgrade lift_strength 1
+    6.9  upgrade scoop_speed 1
+    6.9  upgrade compartment_size 2
+    7.0  upgrade glim_light 1
+   11.3  robot scoopie 
+   14.3  upgrade glim_scan 1
+   14.3  robot scoopie 
+   14.7  upgrade lift_strength 2
+   15.0  robot scoopie 
+   15.7  upgrade scoop_width 1
+   16.2  upgrade multi_lock 1
+   16.4  upgrade tread_speed 1
+   16.4  upgrade scoop_speed 2
+   16.4  upgrade compartment_size 3
+   16.7  upgrade scoop_width 2
+   17.3  upgrade tread_speed 2
+   17.3  upgrade bot_scoopie_speed 1
+   17.8  upgrade bot_scoopie_scoop_rate 1
+   17.8  upgrade scoop_speed 3
+   17.8  upgrade carry_stack 1
+   19.1  upgrade glim_light 2
+   19.8  robot haulbug 
+   20.5  upgrade glim_scan 2
+   20.5  upgrade bot_haulbug_speed 1
+   34.7  robot scoopie 
+   35.0  upgrade bot_scoopie_capacity 1
+   35.0  upgrade compartment_size 4
+   35.0  upgrade multi_lock 2
+   35.0  upgrade tread_speed 3
+   35.0  upgrade scoop_width 3
+   35.0  upgrade bot_scoopie_speed 2
+   35.0  upgrade compactor_pressure 1
+   35.0  upgrade detector_range 1
+   35.0  upgrade bot_scoopie_efficiency 1
+   35.0  upgrade bot_haulbug_speed 2
+   35.0  upgrade bot_scoopie_scoop_rate 2
+   35.0  upgrade laser_reach 1
+   35.0  upgrade scoop_speed 4
+   35.0  upgrade compartment_size 5
+   35.0  upgrade tread_speed 4
+   35.0  upgrade bot_scoopie_capacity 2
+   35.0  upgrade scoop_width 4
+   35.0  upgrade bot_scoopie_speed 3
+   35.0  upgrade compactor_pressure 2
+   35.0  upgrade bot_haulbug_carry 1
+==============================================================================
+docs/qa/claude/q01_logs/run5.json  (40.0 game min)
+
+Milestones (game min):
+  first piece picked up by hand                      0.0
+  first chest emptied in the bin (first pay)         0.1
+  first upgrade bought                               1.3
+  first bale pressed (Baler)                         4.4
+  first bale sold at the scale                       4.5
+  first hex cleaned                                  6.9
+  first Scoopie built                               11.5
+  first crew bale sold (carried to the scale)       12.5
+  first Haul Bug built                              20.4
+  first sale by the crew (Haul Bug)                 21.0
+
+Card steps (start, minutes up, kind):
+    0.0    0.1  ?                          
+    0.1    0.3  do           dump3         Fill the trash bin 3 times
+    0.4    1.0  money        compartment   Buy a bigger chest
+    1.3    2.8  money        baler         Save up for the Baler  <-- over 60 s
+    4.2    0.9  do           power         Sell 3 bales
+    5.1    2.0  money        tower         Build the signal tower  <-- over 60 s
+    7.1    0.0  money        glim          Repair Glim
+    7.1    0.0  do           hex           Clean the glowing hex
+    7.2    0.0  money        bench2        Build the Bot Bay
+    7.2    4.3  money        robot         Build your first robot  <-- over 60 s
+   11.5    3.9  do           hex3          Clean 3 hexes  <-- over 60 s
+   15.4    0.0  money        robot2        Build a second robot
+   15.4    5.2  do           hex10         Clean 10 hexes  <-- over 60 s
+   20.7    0.0  wait+money   haul          Build a Haul Bug
+   20.7    2.5  money        base2         Rebuild the base to level 2  <-- over 60 s
+   23.2    6.4  do           hub_fly_2     Walk to Garden Row  <-- over 60 s
+   29.6    4.5  do+money     hub_wake_2    Wake base 2 of 6  <-- over 60 s
+   34.1    0.0  money        shuttle       Build the rocket
+   34.1    1.3  do           hub_fly_3     Fly to the next base  <-- over 60 s
+   35.4    4.6  do+money     hub_wake_3    Wake base 3 of 6  <-- over 60 s
+
+Gaps over 60 s with no progress event (upgrade, robot, hex, research, card change):
+    1.3 ->   4.2   2.8 min  after card:baler, until upgrade:baler
+    5.1 ->   6.9   1.8 min  after upgrade:lift_strength, until hex:99760
+    7.2 ->  11.5   4.3 min  after card:robot, until robot:scoopie
+   11.5 ->  12.8   1.3 min  after card:hex3, until hex:109
+   12.8 ->  14.5   1.6 min  after upgrade:glim_scan, until robot:scoopie
+   18.6 ->  19.9   1.3 min  after hex:25026, until hex:100874
+   23.2 ->  24.7   1.5 min  after upgrade:scoop_width, until hex:100274
+   25.6 ->  26.8   1.2 min  after hex:99766, until hex:152614
+   27.7 ->  28.9   1.2 min  after hex:99762, until hex:153090
+  total 17.1 min
+
+Lumi standing (moved < 5 m and no pickup per 10 s sample) for 60 s or more:
+
+Sales by source, per 10 game min:
+   0-10 min: bin_dump 19 (76 c), lumi 17 (88 c)
+  10-20 min: crew_bale 15 (26 c), lumi 30 (174 c)
+  20-30 min: crew_bale 2 (3 c), crew_haul 12 (284 c)
+  30-40 min: crew_haul 9 (306 c)
+
+Choice points (the workbench sells two or more things the purse covers):
+  samples with >=1 payable: 187 of 238, with >=2: 184
+    2.4  first payable: up:scoop_speed
+    2.5  first payable: up:lift_strength
+    2.5  first payable: build:signal_tower
+    2.7  first payable: up:compartment_size
+    2.7  first payable: up:multi_lock
+    2.7  first payable: up:scoop_width
+    3.0  first payable: up:tread_speed
+    6.9  first payable: up:carry_stack
+    6.9  first payable: up:compactor_pressure
+    6.9  first payable: up:detector_range
+    6.9  first payable: up:hb_trash_bin
+    6.9  first payable: build:shack
+    6.9  first payable: build:generator
+    7.2  first payable: up:glim_light
+    7.2  first payable: up:glim_scan
+   12.9  first payable: bot:bot_scoopie_speed
+   12.9  first payable: bot:bot_scoopie_scoop_rate
+   12.9  first payable: bot:bot_scoopie_capacity
+   13.8  first payable: bot:bot_scoopie_efficiency
+   15.5  first payable: up:glim_auto
+   15.5  first payable: bot:build_scoopie
+   17.6  first payable: up:laser_reach
+   19.9  first payable: bot:build_haulbug
+   20.4  first payable: build:lamps
+   20.5  first payable: bot:bot_haulbug_speed
+   20.5  first payable: bot:bot_haulbug_carry
+   21.7  first payable: up:glim_music
+   21.9  first payable: up:hb_signal_tower
+   22.4  first payable: up:glim_magnet
+   23.1  first payable: up:hub_level
+   24.8  first payable: up:hb_air_scrubber
+   24.8  first payable: build:radio
+   25.3  first payable: up:hover_jets
+   25.3  first payable: up:magnet_arm
+   27.7  first payable: up:hover_sled
+   30.5  first payable: up:bench_tier
+   30.5  first payable: build:camera_bot
+   31.0  first payable: build:locker
+   31.2  first payable: bot:tier_scoopie
+   31.2  first payable: bot:tier_haulbug
+   35.4  first payable: up:rocket_tier
+
+Purchases:
+    1.3  upgrade compartment_size 1
+    4.2  upgrade baler 1
+    5.1  upgrade lift_strength 1
+   11.5  robot scoopie 
+   12.8  upgrade glim_light 1
+   12.8  upgrade glim_scan 1
+   14.5  robot scoopie 
+   15.4  upgrade lift_strength 2
+   15.5  upgrade glim_light 2
+   15.9  robot scoopie 
+   16.1  upgrade scoop_speed 1
+   16.1  upgrade compartment_size 2
+   16.1  upgrade scoop_width 1
+   16.8  upgrade multi_lock 1
+   17.5  upgrade tread_speed 1
+   17.7  upgrade scoop_speed 2
+   17.7  upgrade compartment_size 3
+   17.7  upgrade scoop_width 2
+   18.1  upgrade tread_speed 2
+   18.1  upgrade bot_scoopie_speed 1
+   18.1  upgrade bot_scoopie_scoop_rate 1
+   19.9  upgrade glim_scan 2
+   20.4  robot haulbug 
+   20.9  upgrade bot_haulbug_speed 1
+   20.9  upgrade scoop_speed 3
+   20.9  upgrade bot_scoopie_capacity 1
+   21.5  upgrade compartment_size 4
+   22.7  upgrade multi_lock 2
+   22.7  upgrade tread_speed 3
+   23.2  upgrade scoop_width 3
+   23.2  upgrade bot_scoopie_speed 2
+   23.2  upgrade compactor_pressure 1
+   34.1  robot scoopie 
+
+| milestone (game min) | run1 | run2 | run3 | run4 | run5 |
+|---|---|---|---|---|---|
+| first piece picked up by hand | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| first chest emptied in the bin (first pay) | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
+| first upgrade bought | 1.4 | 1.4 | 1.4 | 1.4 | 1.3 |
+| first bale pressed (Baler) | 4.0 | 4.1 | 4.3 | 4.0 | 4.4 |
+| first bale sold at the scale | 4.1 | 4.2 | 4.4 | 4.1 | 4.5 |
+| first hex cleaned | 6.8 | 7.0 | 7.0 | 6.8 | 6.9 |
+| first Scoopie built | 12.9 | 13.9 | 11.5 | 11.3 | 11.5 |
+| first crew bale sold (carried to the scale) | 13.9 | 16.5 | 12.6 | 12.3 | 12.5 |
+| first Haul Bug built | 21.2 | 22.4 | 20.8 | 19.8 | 20.4 |
+| first sale by the crew (Haul Bug) | 21.7 | 22.9 | 21.3 | 20.3 | 21.0 |
+
+| card step: minutes up | run1 | run2 | run3 | run4 | run5 |
+|---|---|---|---|---|---|
+| dump3 do | 0.4 (from 0.1) | 0.3 (from 0.1) | 0.3 (from 0.1) | 0.3 (from 0.1) | 0.3 (from 0.1) |
+| compartment money | 1.0 (from 0.4) | 1.0 (from 0.4) | 1.0 (from 0.4) | 1.0 (from 0.4) | 1.0 (from 0.4) |
+| baler money | 2.4 (from 1.4) | 2.5 (from 1.4) | 2.7 (from 1.4) | 2.5 (from 1.4) | 2.8 (from 1.3) |
+| power do | 1.0 (from 3.8) | 1.0 (from 3.9) | 0.9 (from 4.1) | 0.9 (from 3.9) | 0.9 (from 4.2) |
+| tower money | 2.2 (from 4.8) | 2.3 (from 4.9) | 2.2 (from 5.0) | 2.2 (from 4.8) | 2.0 (from 5.1) |
+| glim money | 0.0 (from 7.0) | 0.0 (from 7.1) | 0.0 (from 7.2) | 0.0 (from 7.0) | 0.0 (from 7.1) |
+| hex do | 0.0 (from 7.0) | 0.0 (from 7.2) | 0.0 (from 7.2) | 0.0 (from 7.0) | 0.0 (from 7.1) |
+| bench2 money | 0.0 (from 7.0) | 0.0 (from 7.2) | 0.0 (from 7.2) | 0.0 (from 7.0) | 0.0 (from 7.2) |
+| robot money | 5.9 (from 7.0) | 6.7 (from 7.2) | 4.2 (from 7.3) | 4.2 (from 7.0) | 4.3 (from 7.2) |
+| hex3 do | 3.8 (from 13.0) | 2.6 (from 13.9) | 3.3 (from 11.5) | 3.3 (from 11.3) | 3.9 (from 11.5) |
+| robot2 money | 0.0 (from 16.8) | 0.0 (from 16.5) | 0.0 (from 14.8) | 0.0 (from 14.6) | 0.0 (from 15.4) |
+| hex10 do | 5.5 (from 16.8) | 5.8 (from 16.5) | 6.8 (from 14.8) | 5.6 (from 14.6) | 5.2 (from 15.4) |
+| haul wait+money | 0.0 (from 22.3) | 0.1 (from 22.3) | 0.0 (from 21.6) | 0.0 (from 20.3) | 0.0 (from 20.7) |
+| base2 money | 0.2 (from 22.3) | 2.2 (from 22.5) | 0.1 (from 21.6) | 0.2 (from 20.3) | 2.5 (from 20.7) |
+| hub_fly_2 do | 6.8 (from 22.6) | 6.9 (from 24.7) | 7.1 (from 21.7) | 7.0 (from 20.4) | 6.4 (from 23.2) |
+| hub_wake_2 do+money | 8.6 (from 29.4) | 6.8 (from 31.6) | 7.8 (from 28.8) | 7.2 (from 27.4) | 4.5 (from 29.6) |
+| shuttle money | 0.1 (from 37.9) | 0.6 (from 38.4) | 0.6 (from 36.6) | 0.0 (from 34.7) | 0.0 (from 34.1) |
+| hub_fly_3 do | 1.3 (from 38.1) | 1.1 (from 39.0) | 1.2 (from 37.3) | 1.2 (from 34.7) | 1.3 (from 34.1) |
+| hub_wake_3 do+money | 7.9 (from 39.4) | 7.3 (from 40.2) | 8.3 (from 38.5) | 4.1 (from 35.9) | 4.6 (from 35.4) |
+| tower2 money | 0.0 (from 47.3) | 0.2 (from 47.5) | 0.2 (from 46.8) | - | - |
+| research1 wait | 0.0 (from 47.3) | 0.5 (from 47.7) | 0.5 (from 47.0) | - | - |
+| hex20 do | 0.0 (from 47.3) | 0.0 (from 48.2) | 0.0 (from 47.5) | - | - |
+| rocket_tier_2 money | 0.1 (from 47.4) | 5.7 (from 48.2) | 3.3 (from 47.5) | - | - |
+| base3 money | 2.1 (from 47.5) | 0.0 (from 53.9) | 0.0 (from 50.8) | - | - |
+| hub_fly_4  | 7.2 (from 49.6) | 5.0 (from 54.0) | 5.3 (from 50.8) | - | - |
+| hub_wake_4  | 3.3 (from 56.7) | 1.0 (from 59.0) | 3.9 (from 56.1) | - | - |
