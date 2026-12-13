@@ -649,6 +649,13 @@ func _hold_hint(raw: String, delta: float, kind: String) -> void:
 			_hint_now = ""
 			_hint_t = 0.0
 		return
+	# A device change or rebind can change the bale key mid-load.
+	# Keep the same instruction's reading time while updating its key.
+	if kind == "chest" and _hint_now != "" and _hint_pic.visible and _hint_pic.kind == "chest" \
+			and Pace.baler_unlocked() and not Pace.dump_allowed():
+		_hint_now = raw
+		_hint_clear_t = 0.0
+		return
 	if _hint_now == "" or _hint_t >= HINT_HOLD_S:
 		_hint_now = raw
 		# Keep the icon with this hint until the held line clears too.

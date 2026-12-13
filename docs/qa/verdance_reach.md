@@ -107,6 +107,8 @@ The automated guide audit reported zero faults. The run used earned saves from s
 
 Continuing with `--walk-opening-drive=return`, the crews reached 1,397 eligible blocks with nine personal sales still recorded. Juno named Bus Depot and Confirm selected it. At touchdown the line had produced two more workers, bringing the fleet to 45. A matching cleanup marker was 14 m from Lumi. The ground checks finished and the new save recorded 1,434 of 8,689 eligible blocks at 119.3 game minutes.
 
+A separate `--walk-opening-drive=yard` run continued from that Bus Depot landing. The first block took 62.8 game seconds. The Bay showed ten bales with no driver. After hiring the Haul Bug, the first sale occurred within 36 game seconds. By the time Lumi paid 610,000 cubes and 160 Parts to relight the Last Bus, the local crew had sold 12 loads. At 124.1 minutes the game saved the two workers, the repair and 1,698 qualifying cells. The next destination appeared and the guide audit reported zero faults.
+
 ## The first survey on return
 
 Continue the [keyboard round trip](../PACING.md#one-priority-order-by-primary-click)

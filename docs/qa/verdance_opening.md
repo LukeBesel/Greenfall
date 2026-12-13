@@ -36,6 +36,12 @@ The longest interval between clears after hiring was 131.5 game seconds.
 The audit found no guide faults. This checks the archive on Linux.
 Native Mac input, frame times and new-player pacing remain unmeasured.
 
+### Switching to keyboard during a full load
+
+After installing the Baler, fill the chest. While the full-chest instruction is visible, switch from a controller to keyboard. Check the timing badge and the prompt on the same load. On a Mac with the standard bindings both should show **C** at the next objective update. Switch back before the message expires. It should show the controller button without extending the hold. Pressing the bale should clear the prompt at once.
+
+The [prompt test](../../tests/test_input_glyphs.gd) exercises the Mac binding choice for X and C on Linux. The [HUD test](../../tests/test_v3clear.gd) changes devices on the same load. Test physical trackpad and controller switching on macOS separately.
+
 ## Following the first sale on the branch
 
 For a build after eac1c823, hold scoop over fresh scrap through a

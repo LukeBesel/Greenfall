@@ -685,7 +685,7 @@ msgid "Use {interact} at the west end of the bridge."
 msgstr "橋の西端で{interact}を押そう。"
 
 #: planet/bellford/bellford.gd:270 story/objectives.gd:3571 ui/list_detail.gd:1053
-#: ui/objective_card.gd:493 ui/objective_card.gd:862
+#: ui/objective_card.gd:493 ui/objective_card.gd:869
 msgid "Dig up parts, or find them in trash."
 msgstr "パーツを掘り出すか、ゴミの中から見つけよう。"
 
@@ -1126,7 +1126,7 @@ msgstr "種は土に植えよう。道路や台の上はだめ。"
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "収納が空っぽ。まずゴミを拾おう。"
 
-#: player/patch.gd:1309 ui/objective_card.gd:790
+#: player/patch.gd:1309 ui/objective_card.gd:797
 msgid "PERFECT BALE  %s"
 msgstr "パーフェクトベール  %s"
 
@@ -1842,7 +1842,7 @@ msgstr "発射台のロケットまで歩いて、[%s]を押して行き先を�
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "エネルギーセル充電中：%s。ロケットのアップグレードで充電が速くなる。"
 
-#: scenes/slice_orbit.gd:505 ui/objective_card.gd:795
+#: scenes/slice_orbit.gd:505 ui/objective_card.gd:802
 msgid "Milestone: %d hexes clean!"
 msgstr "マイルストーン：きれいなヘックス %d 個！"
 
@@ -2479,7 +2479,7 @@ msgstr "ここでHaul Bugを作って仲間のベールを売ろう。"
 msgid "Research is running. Help clear the next hex."
 msgstr "研究中だよ。次のヘックスの片付けを手伝おう。"
 
-#: story/objectives.gd:659 ui/objective_card.gd:597 ui/objective_card.gd:806
+#: story/objectives.gd:659 ui/objective_card.gd:597 ui/objective_card.gd:813
 msgid "Reward: %s"
 msgstr "報酬：%s"
 
@@ -2508,7 +2508,7 @@ msgid "Perfect! {cube} to bale. Finish selling for +%d cubes."
 msgstr "パーフェクト！{cube}で圧縮。売り終えたら+%dキューブ。"
 
 #: story/objectives.gd:806 ui/bench_kit.gd:180 ui/objective_card.gd:602
-#: ui/objective_card.gd:1043 ui/upgrade_card.gd:272
+#: ui/objective_card.gd:1050 ui/upgrade_card.gd:272
 msgid "need %s"
 msgstr "あと%s"
 
@@ -6140,7 +6140,7 @@ msgstr "ドラッグで星を回す。スクロールでズーム。"
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr "[k]ドラッグで回転   ·   スクロールでズーム   ·   [/k][p]{@look}  回転     {zoom_out}{zoom_in}  ズーム     [/p]{open_globe}  閉じる"
 
-#: ui/goals_panel.gd:264 ui/list_detail.gd:585 ui/objective_card.gd:790
+#: ui/goals_panel.gd:264 ui/list_detail.gd:585 ui/objective_card.gd:797
 msgid "DONE"
 msgstr "完了"
 
@@ -6924,7 +6924,7 @@ msgstr "ベーラーを買う"
 msgid "Workshop"
 msgstr "作業場"
 
-#: ui/objective_card.gd:795
+#: ui/objective_card.gd:802
 msgid "First hex clean!"
 msgstr "最初のヘックスを清掃！"
 

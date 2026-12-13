@@ -685,7 +685,7 @@ msgid "Use {interact} at the west end of the bridge."
 msgstr "在桥的西端按{interact}。"
 
 #: planet/bellford/bellford.gd:270 story/objectives.gd:3571 ui/list_detail.gd:1053
-#: ui/objective_card.gd:493 ui/objective_card.gd:862
+#: ui/objective_card.gd:493 ui/objective_card.gd:869
 msgid "Dig up parts, or find them in trash."
 msgstr "挖出零件，或者在垃圾里找。"
 
@@ -1126,7 +1126,7 @@ msgstr "种子要种在泥土里，不能种在路上或平台上。"
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "你的胸舱是空的。先去捡些垃圾。"
 
-#: player/patch.gd:1309 ui/objective_card.gd:790
+#: player/patch.gd:1309 ui/objective_card.gd:797
 msgid "PERFECT BALE  %s"
 msgstr "完美捆包  %s"
 
@@ -1842,7 +1842,7 @@ msgstr "走到发射台上的火箭旁，按 [%s] 选择要飞去的地方。"
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "能量电池充能中：%s。火箭升级能让它们充得更快。"
 
-#: scenes/slice_orbit.gd:505 ui/objective_card.gd:795
+#: scenes/slice_orbit.gd:505 ui/objective_card.gd:802
 msgid "Milestone: %d hexes clean!"
 msgstr "里程碑：%d 个六角格已清理！"
 
@@ -2479,7 +2479,7 @@ msgstr "在这里建造 Haul Bug，卖掉队友的捆包。"
 msgid "Research is running. Help clear the next hex."
 msgstr "研究正在进行。去帮忙清理下一个六角格吧。"
 
-#: story/objectives.gd:659 ui/objective_card.gd:597 ui/objective_card.gd:806
+#: story/objectives.gd:659 ui/objective_card.gd:597 ui/objective_card.gd:813
 msgid "Reward: %s"
 msgstr "奖励：%s"
 
@@ -2508,7 +2508,7 @@ msgid "Perfect! {cube} to bale. Finish selling for +%d cubes."
 msgstr "完美！按{cube}打包。完成销售后额外获得%d方块。"
 
 #: story/objectives.gd:806 ui/bench_kit.gd:180 ui/objective_card.gd:602
-#: ui/objective_card.gd:1043 ui/upgrade_card.gd:272
+#: ui/objective_card.gd:1050 ui/upgrade_card.gd:272
 msgid "need %s"
 msgstr "还差%s"
 
@@ -6140,7 +6140,7 @@ msgstr "拖动可以转动星球。滚动可以缩放。"
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr "[k]拖动旋转   ·   滚动缩放   ·   [/k][p]{@look}  旋转     {zoom_out}{zoom_in}  缩放     [/p]{open_globe}  关闭"
 
-#: ui/goals_panel.gd:264 ui/list_detail.gd:585 ui/objective_card.gd:790
+#: ui/goals_panel.gd:264 ui/list_detail.gd:585 ui/objective_card.gd:797
 msgid "DONE"
 msgstr "完成"
 
@@ -6924,7 +6924,7 @@ msgstr "购买打包机"
 msgid "Workshop"
 msgstr "车间"
 
-#: ui/objective_card.gd:795
+#: ui/objective_card.gd:802
 msgid "First hex clean!"
 msgstr "首个六边格已清理！"
 

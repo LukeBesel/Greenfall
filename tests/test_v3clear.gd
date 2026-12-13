@@ -157,6 +157,20 @@ func test_baler_and_juno_instructions_follow_the_price_and_the_load() -> void:
 	o.situation = o.situation_hint()
 	card._process(0.1)
 	assert_string_contains(card.read()[2], Settings.glyph("cube"))
+	var pad := Settings.last_input_pad
+	var held := card._hint_t
+	var first := o.situation
+	Settings.last_input_pad = not pad
+	o.situation = o.situation_hint()
+	card._process(0.1)
+	assert_ne(o.situation, first)
+	assert_eq(card._hint.text, o.situation, "use the new bale key on the same full chest")
+	assert_gt(card._hint_t, held, "changing the key does not restart the hold")
+	assert_lt(card._hint_t, ObjectiveCard.HINT_HOLD_S)
+	Settings.last_input_pad = pad
+	o.situation = o.situation_hint()
+	card._process(0.1)
+	assert_eq(card._hint.text, first)
 	yard.patch._cubing = 0.3
 	card._process(0.1)
 	assert_false(card._hint_row.visible, "the press started between objective checks")
