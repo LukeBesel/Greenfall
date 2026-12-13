@@ -550,7 +550,7 @@ A useful first-time playtest here is whether the four repairs feel distinct. By 
 
 ### Check the gap between estimates and earned saves
 
-The current [pace model](../tools/verdance_pace.py) estimates 114.3 minutes to Gantry Works. The scripted controller reached that point at 59.1 minutes, before buying the Fabricator. The model’s regular route then estimates 197.8 minutes at Stack Works, compared with 83.8 on the builder run. It reaches 15% at 219.6 minutes, compared with 105.3 with upgraded arms. Different early shopping, pressing, navigation and crew assumptions affect all of these comparisons. The model omits the automatic assembly line. Its estimate within the 210–300 minute target gives no measure of first-time human pacing.
+The [pace model](../tools/verdance_pace.py) estimates 114.3 minutes to Gantry Works. The scripted controller reached it at 59.1 minutes, before buying the Fabricator. The regular route with manual hires estimates 197.6 minutes at Stack Works and the early controller run with upgraded arms took 83.8. Different early shopping, pressing, navigation and crew assumptions affect these comparisons. See the [single-arm estimates](#when-the-first-robot-arrives) for the effect of the reserve.
 
 For a controlled comparison, start three 1× runs on copies of the same Gantry save. Use identical manual hires, model upgrades and routes. Leave the table unbuilt in one, start the standard line in the second and buy both arms in the third. At each base, at departure and 20 minutes after returning, record manual and crew sales separately, waiting loads, reserve pauses and new hires. In a separate fresh human playtest, record time spent reading, navigating, buying and learning to press. Check the interval between meaningful new actions, especially after the drive is funded.
 
@@ -874,6 +874,23 @@ In the `[departure]` log, check sales against the actual junk collected, subtrac
 
 In a paired run on the 8,680-hex test globe, the last wake came at roughly 685 clean hexes. The active route hired a second local cleaner, upgraded both models and handled 148 more loads. It covered the drive cost after 12 minutes and reached 1,302 clean hexes after 34. The crew-only route took 40 minutes to cover both requirements. The largest gaps between a purchase opportunity or percentage milestone were 13 and 15 simulated minutes respectively. These times describe the stretch after Stack Works. Test the funded-drive hint in particular, since crews can still need time to reach 15%.
 
+## When the first robot arrives
+
+Buying the table and paying for the first robot are separate decisions. The Build tab now shows the 5,000 cubes and 200 Parts for the table, a sample 120-second Scoopie order and the protected balance. Start the line at the Bay. Before the Depot upgrade, a protected Scoopie can start at 12,650 cubes and 380 Parts. It spends 150 and 30, leaving 12,500 and 350. After the Depot the Parts reserve drops to 300. The thrusters raise the cube reserve to 1,200,000 until the drive is fitted.
+
+Run `python3 tools/verdance_pace.py --cells 8727 --trace`. These are **projected active minutes**. The table starts with one arm and two Scoopies per Haul Bug. The model checks the wallet every 15 seconds or sooner at purchases and deliveries. It approximates dispatch from yard workloads and missing partners. It does not trace individual bales, walking paths or upgraded arms.
+
+| Route | Table | First charge | First delivery | Built cleaners / haulers | Stack Works | 15% | Mk V |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Manual hires only | — | — | — | — | 197.6 | 218.3 | 218.8 |
+| Start at Gantry | 115.8 | 163.3 | 165.3 | 12 / 6 | 202.8 | 207.8 | 213.1 |
+| Start at Signal Heights | 150.1 | 159.3 | 161.3 | 11 / 5 | 196.1 | 203.3 | 206.6 |
+| Gantry with early drivers and fleet tips | 115.3 | 162.3 | 164.3 | 10 / 5 | 197.1 | 203.3 | 205.8 |
+
+Buying at Gantry leaves 341 cubes and 99 Parts on this route. The next 49.5 minutes include research, building the Depot, travel and staffing another yard. Only two minutes of that are assembly. Buying later puts the first automatic worker on the street about four minutes sooner. All three builder routes project a survey earlier than 210 minutes, even when paying for Mk V takes longer.
+
+In a 4× controller run with a 320 ms press response, Lumi already had 20,475 cubes and 1,595 Parts at the Bay at 60.0 game minutes. The first delivery was visible by the 63.6-minute check at Signal Heights. The controller never experienced that long wait. Check how a first-time player reads the reserve and how long they spend working toward their first automatic hire before adjusting prices.
+
 ## Estimated active minutes to leave Verdance
 
 Run `python3 tools/verdance_pace.py --trace` for a projected purchase ledger and sensitivity comparisons. A fresh seed 4471 Bellford report counted 8,864 eligible land hexes, 1,599 on the west bank and 445 on the east. Repair opens at 16 west, the banks need 32 west and 9 east, and 15% requires 1,330 qualifying clears. The bank boundaries extend beyond the yard's region. The model estimates 14% overlap for east-bank work, counting only that share toward departure. Use `--cells N` to test a different planetary total.
@@ -882,7 +899,7 @@ These are estimates, rounded to the nearest active minute. A timed playtest is s
 
 | Route | Scoopie | Haul Bug | Both banks | Garden Row | Gantry Works | Sixth base | 15% | Departure |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Regular upgrades, two robots per remote yard | 23 | 39 | 78 | 95 | 114 | 198 | 220 | 220 |
+| Regular upgrades, two robots per remote yard | 23 | 39 | 78 | 95 | 114 | 198 | 219 | 220 |
 | Hire the local Haul Bug immediately after the Scoopie | 23 | 39 | 78 | 95 | 114 | 198 | 219 | 220 |
 | Same hiring order, take Juno's affordable fleet tips | 23 | 39 | 78 | 95 | 114 | 192 | 214 | 214 |
 | 20 m round trips before the first hire | 19 | 36 | 74 | 91 | 111 | 194 | 216 | 216 |

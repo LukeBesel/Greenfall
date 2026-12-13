@@ -503,7 +503,7 @@ msgstr "OBSERVATORIUM"
 msgid "E   Telescope: look across the system"
 msgstr "E   Teleskop: über das System blicken"
 
-#: core/currencies.gd:308 robots/fabricator/bot_fabricator.gd:1003
+#: core/currencies.gd:308 robots/fabricator/bot_fabricator.gd:1012
 msgid "You still need %s."
 msgstr "Du brauchst noch %s."
 
@@ -924,7 +924,7 @@ msgstr "Neu"
 msgid "Asleep: %d of %d hexes clean"
 msgstr "Schläft: %d von %d Hexfeldern sauber"
 
-#: planet/sites/hub_purpose.gd:537 robots/fabricator/bot_fabricator.gd:972 ui/globe_view.gd:769
+#: planet/sites/hub_purpose.gd:537 robots/fabricator/bot_fabricator.gd:981 ui/globe_view.gd:769
 #: ui/system_map.gd:910
 msgid "%d of %d bases clean"
 msgstr "%d von %d Basen sauber"
@@ -1275,9 +1275,9 @@ msgstr "Gebaut auf %s"
 msgid "Locked · research %s"
 msgstr "Gesperrt · Forschung %s"
 
-#: robots/fleet.gd:155 robots/fabricator/bot_fabricator.gd:869 robots/fabricator/bot_fabricator.gd:895
-#: robots/fabricator/bot_fabricator.gd:934 robots/fabricator/bot_fabricator.gd:965 robots/fabricator/bot_fabricator.gd:976
-#: tools/audit_fabricator.gd:487 tools/audit_fabricator.gd:494 ui/bench_bots.gd:597
+#: robots/fleet.gd:155 robots/fabricator/bot_fabricator.gd:878 robots/fabricator/bot_fabricator.gd:904
+#: robots/fabricator/bot_fabricator.gd:943 robots/fabricator/bot_fabricator.gd:974 robots/fabricator/bot_fabricator.gd:985
+#: tools/audit_fabricator.gd:488 tools/audit_fabricator.gd:495 ui/bench_bots.gd:597
 #: ui/bench_bots.gd:644 ui/fabricator_panel.gd:388 ui/fabricator_panel.gd:405
 msgid "No room for more robots."
 msgstr "Kein Platz für mehr Roboter."
@@ -1321,8 +1321,8 @@ msgstr "kehrt zur Basis zurück"
 msgid "idle · %s"
 msgstr "untätig · %s"
 
-#: robots/robot.gd:249 robots/fabricator/bot_fabricator.gd:966 robots/fabricator/bot_fabricator.gd:972
-#: robots/fabricator/bot_fabricator.gd:981 robots/fabricator/bot_fabricator.gd:982 robots/fabricator/bot_fabricator.gd:989
+#: robots/robot.gd:249 robots/fabricator/bot_fabricator.gd:975 robots/fabricator/bot_fabricator.gd:981
+#: robots/fabricator/bot_fabricator.gd:990 robots/fabricator/bot_fabricator.gd:991 robots/fabricator/bot_fabricator.gd:998
 #: tools/walk_opening_drive.gd:359
 msgid "idle"
 msgstr "untätig"
@@ -1465,74 +1465,74 @@ msgstr "WASSER"
 msgid "Not yet."
 msgstr "Noch nicht."
 
-#: robots/fabricator/bot_fabricator.gd:420 robots/fabricator/bot_fabricator.gd:972 robots/fabricator/bot_fabricator.gd:974
-#: tools/audit_fabricator.gd:499 ui/bench_bots.gd:623
+#: robots/fabricator/bot_fabricator.gd:429 robots/fabricator/bot_fabricator.gd:981 robots/fabricator/bot_fabricator.gd:983
+#: tools/audit_fabricator.gd:500 ui/bench_bots.gd:623
 msgid "Crew shuttle"
 msgstr "Crew-Shuttle"
 
-#: robots/fabricator/bot_fabricator.gd:502 robots/sphere/crew_talk.gd:115
+#: robots/fabricator/bot_fabricator.gd:511 robots/sphere/crew_talk.gd:115
 msgid "On my way to work."
 msgstr "Ich fahre zur Arbeit."
 
-#: robots/fabricator/bot_fabricator.gd:888 robots/fabricator/bot_fabricator.gd:958 tools/audit_fabricator.gd:506
+#: robots/fabricator/bot_fabricator.gd:897 robots/fabricator/bot_fabricator.gd:967 tools/audit_fabricator.gd:507
 #: ui/bench_bots.gd:597 ui/bench_bots.gd:621
 msgid "Paused."
 msgstr "Pausiert."
 
-#: robots/fabricator/bot_fabricator.gd:905 robots/fabricator/bot_fabricator.gd:912 robots/fabricator/bot_fabricator.gd:982
+#: robots/fabricator/bot_fabricator.gd:914 robots/fabricator/bot_fabricator.gd:921 robots/fabricator/bot_fabricator.gd:991
 #: ui/bench_bots.gd:617 ui/fabricator_panel.gd:407
 msgid "Waiting for work."
 msgstr "Wartet auf Arbeit."
 
-#: robots/fabricator/bot_fabricator.gd:912 robots/fabricator/bot_fabricator.gd:981 ui/bench_bots.gd:615
+#: robots/fabricator/bot_fabricator.gd:921 robots/fabricator/bot_fabricator.gd:990 ui/bench_bots.gd:615
 msgid "Set a mix to start."
 msgstr "Lege eine Mischung fest, um zu starten."
 
-#: robots/fabricator/bot_fabricator.gd:915
+#: robots/fabricator/bot_fabricator.gd:924
 msgid "Waiting for cubes and parts."
 msgstr "Wartet auf Würfel und Teile."
 
-#: robots/fabricator/bot_fabricator.gd:929 story/objectives.gd:580
+#: robots/fabricator/bot_fabricator.gd:938 story/objectives.gd:580
 msgid "Building."
 msgstr "Baut."
 
-#: robots/fabricator/bot_fabricator.gd:938 robots/fabricator/bot_fabricator.gd:966
+#: robots/fabricator/bot_fabricator.gd:947 robots/fabricator/bot_fabricator.gd:975
 msgid "Waiting for delivery."
 msgstr "Wartet auf Auslieferung."
 
-#: robots/fabricator/bot_fabricator.gd:956
+#: robots/fabricator/bot_fabricator.gd:965
 msgid "Robots %d / %d"
 msgstr "Roboter %d / %d"
 
-#: robots/fabricator/bot_fabricator.gd:961 ui/pause_menu.gd:66
+#: robots/fabricator/bot_fabricator.gd:970 ui/pause_menu.gd:66
 msgid "PAUSED"
 msgstr "PAUSE"
 
-#: robots/fabricator/bot_fabricator.gd:965 robots/fabricator/bot_fabricator.gd:976 robots/sphere/crew_talk.gd:71
-#: tools/audit_fabricator.gd:334 tools/audit_fabricator.gd:485 ui/ark_bridge.gd:303
+#: robots/fabricator/bot_fabricator.gd:974 robots/fabricator/bot_fabricator.gd:985 robots/sphere/crew_talk.gd:71
+#: tools/audit_fabricator.gd:335 tools/audit_fabricator.gd:486 ui/ark_bridge.gd:303
 #: ui/bench_bots.gd:377 ui/bench_bots.gd:646 ui/bench_bots.gd:680
 #: ui/settings_panel.gd:647
 msgid "Full"
 msgstr "Voll"
 
-#: robots/fabricator/bot_fabricator.gd:968 robots/fabricator/bot_fabricator.gd:974 robots/fabricator/bot_fabricator.gd:991
+#: robots/fabricator/bot_fabricator.gd:977 robots/fabricator/bot_fabricator.gd:983 robots/fabricator/bot_fabricator.gd:1000
 #: ui/list_detail.gd:576 ui/profile_picker.gd:99
 msgid "ACTIVE"
 msgstr "AKTIV"
 
-#: robots/fabricator/bot_fabricator.gd:968
+#: robots/fabricator/bot_fabricator.gd:977
 msgid "Building a %s, %d%%"
 msgstr "Baut gerade: %s, %d%%"
 
-#: robots/fabricator/bot_fabricator.gd:974
+#: robots/fabricator/bot_fabricator.gd:983
 msgid "Next check in %s"
 msgstr "Nächste Prüfung in %s"
 
-#: robots/fabricator/bot_fabricator.gd:989 tools/audit_fabricator.gd:437
+#: robots/fabricator/bot_fabricator.gd:998 tools/audit_fabricator.gd:438
 msgid "SAVING"
 msgstr "SPART"
 
-#: robots/fabricator/bot_fabricator.gd:991 tools/audit_fabricator.gd:348 ui/bench_bots.gd:440
+#: robots/fabricator/bot_fabricator.gd:1000 tools/audit_fabricator.gd:349 ui/bench_bots.gd:440
 #: ui/bench_bots.gd:611 ui/bench_bots.gd:648 ui/bench_lists.gd:67
 #: ui/bench_lists.gd:191 ui/list_detail.gd:967 ui/rockets_panel.gd:132
 #: ui/stations_panel.gd:137 ui/tunes_picker.gd:196
@@ -1885,7 +1885,7 @@ msgstr "Hexfelder geräumt"
 msgid "Bales made"
 msgstr "Ballen gepresst"
 
-#: steam/demo_end_screen.gd:62 tools/audit_fabricator.gd:348 tools/audit_fabricator.gd:473
+#: steam/demo_end_screen.gd:62 tools/audit_fabricator.gd:349 tools/audit_fabricator.gd:474
 #: ui/bench_bots.gd:435 ui/codex_screen.gd:917
 msgid "Robots built"
 msgstr "Roboter gebaut"
@@ -2397,7 +2397,7 @@ msgid "Try %s at the Bot Bay. It speeds up every Scoopie."
 msgstr "Probier „%s“ in der Bot-Bucht. Damit werden alle Scoopies schneller."
 
 #: story/launch_jobs.gd:214 systems/research.gd:421 ui/bench_bots.gd:630
-#: ui/codex_screen.gd:1001
+#: ui/bench_lists.gd:314 ui/codex_screen.gd:1001
 msgid "%ds"
 msgstr "%ds"
 
@@ -2511,7 +2511,7 @@ msgstr "Verkauf Ballen an der Waage, während dein Team aufräumt."
 msgid "Clean new hexes for Parts. Sell bales for cubes."
 msgstr "Säubere neue Hexfelder für Teile. Verkauf Ballen für Würfel."
 
-#: story/objectives.gd:810 story/objectives.gd:812 tools/audit_fabricator.gd:529
+#: story/objectives.gd:810 story/objectives.gd:812 tools/audit_fabricator.gd:530
 #: data/robots.json:types[haulbug].name
 msgid "Haul Bug"
 msgstr "Haul Bug"
@@ -4386,67 +4386,68 @@ msgstr "Zeit zum Aufwecken! Hier entlang zu „%s“."
 msgid "Found %s for Juno. Try it on at the Locker."
 msgstr "%s für Juno gefunden. Probier es am Spind an."
 
-#: tools/audit_fabricator.gd:113 ui/bench_bots.gd:530
+#: tools/audit_fabricator.gd:114 ui/bench_bots.gd:530
 msgid "Recent deliveries"
 msgstr "Letzte Lieferungen"
 
-#: tools/audit_fabricator.gd:165 ui/fabricator_panel.gd:28
+#: tools/audit_fabricator.gd:166 ui/fabricator_panel.gd:28
 msgid "Paid"
 msgstr "Bezahlt"
 
-#: tools/audit_fabricator.gd:209 tools/audit_fabricator.gd:253 tools/walk_opening_drive.gd:974
-#: ui/bench_lists.gd:407 ui/fabricator_panel.gd:431
+#: tools/audit_fabricator.gd:210 tools/audit_fabricator.gd:254 tools/walk_opening_drive.gd:974
+#: ui/bench_lists.gd:418 ui/fabricator_panel.gd:431
 msgid "Queue"
 msgstr "Einreihen"
 
-#: tools/audit_fabricator.gd:239 tools/title_walk.gd:95 tools/title_walk.gd:104
-#: tools/walk_opening_drive.gd:985 tools/walk_pad_title.gd:115 ui/bench_lists.gd:383
+#: tools/audit_fabricator.gd:240 tools/title_walk.gd:95 tools/title_walk.gd:104
+#: tools/walk_opening_drive.gd:985 tools/walk_pad_title.gd:115 ui/bench_lists.gd:394
 #: ui/fabricator_panel.gd:431 ui/lumi_builder.gd:198 ui/profile_picker.gd:274
 #: ui/profile_picker.gd:291
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#: tools/audit_fabricator.gd:239 ui/fabricator_panel.gd:385
+#: tools/audit_fabricator.gd:240 ui/fabricator_panel.gd:385
 msgid "Unpaid. Cancel before assembly starts."
 msgstr "Noch offen. Stornierung bis Baubeginn möglich."
 
-#: tools/audit_fabricator.gd:415 ui/bench_bots.gd:589
+#: tools/audit_fabricator.gd:416 ui/bench_bots.gd:589
 msgid "Use shuttle"
 msgstr "Shuttle nutzen"
 
-#: tools/audit_fabricator.gd:438 ui/fabricator_panel.gd:269 ui/fabricator_panel.gd:381
+#: tools/audit_fabricator.gd:439 ui/bench_lists.gd:317 ui/fabricator_panel.gd:269
+#: ui/fabricator_panel.gd:381
 msgid "Drive reserve"
 msgstr "Antriebsreserve"
 
-#: tools/audit_fabricator.gd:439 tools/audit_fabricator.gd:511 ui/fabricator_panel.gd:256
+#: tools/audit_fabricator.gd:440 tools/audit_fabricator.gd:512 ui/fabricator_panel.gd:256
 #: ui/fabricator_panel.gd:401
 msgid "Building resumes automatically when the reserve is safe."
 msgstr "Sobald die Rücklage reicht, geht der Bau automatisch weiter."
 
-#: tools/audit_fabricator.gd:472 ui/fabricator_panel.gd:260
+#: tools/audit_fabricator.gd:473 ui/fabricator_panel.gd:260
 msgid "No jobs for this mix. Building resumes when a job opens."
 msgstr "Keine Aufträge für diesen Mix. Der Bau startet bei Bedarf wieder."
 
-#: tools/audit_fabricator.gd:493 tools/audit_fabricator.gd:506 ui/bench_bots.gd:596
+#: tools/audit_fabricator.gd:494 tools/audit_fabricator.gd:507 ui/bench_bots.gd:596
 #: ui/bench_bots.gd:614
 msgid "Stop shuttle"
 msgstr "Shuttle stoppen"
 
-#: tools/audit_fabricator.gd:500 ui/fabricator_panel.gd:253 ui/fabricator_panel.gd:390
+#: tools/audit_fabricator.gd:501 ui/fabricator_panel.gd:253 ui/fabricator_panel.gd:390
 #: ui/fabricator_panel.gd:403
 msgid "New orders are on hold. Switch off the shuttle to build again."
 msgstr "Neue Aufträge warten. Schalte das Shuttle aus, um weiterzubauen."
 
-#: tools/audit_fabricator.gd:510 ui/bench_bots.gd:610 ui/fabricator_panel.gd:269
-#: ui/fabricator_panel.gd:381
+#: tools/audit_fabricator.gd:511 ui/bench_bots.gd:610 ui/bench_lists.gd:317
+#: ui/fabricator_panel.gd:269 ui/fabricator_panel.gd:381
 msgid "Keep in reserve"
 msgstr "Zurücklegen"
 
-#: tools/audit_fabricator.gd:516 ui/bench_bots.gd:592
+#: tools/audit_fabricator.gd:517 ui/bench_bots.gd:592
 msgid "Resume hiring"
 msgstr "Wieder einstellen"
 
-#: tools/audit_fabricator.gd:517 ui/bench_bots.gd:593
+#: tools/audit_fabricator.gd:518 ui/bench_bots.gd:593
 msgid "The Fabricator charges for each new robot as soon as work starts."
 msgstr "Der Fabrikator bucht den Preis jedes Roboters zu Baubeginn ab."
 
@@ -4665,7 +4666,7 @@ msgstr "Nehmen  (%d Wahlen)"
 msgid "Milestone"
 msgstr "Meilenstein"
 
-#: ui/bench_bots.gd:13 ui/bench_lists.gd:314 ui/build_panel.gd:101
+#: ui/bench_bots.gd:13 ui/bench_lists.gd:325 ui/build_panel.gd:101
 #: ui/robot_card.gd:114 ui/robot_card.gd:249 ui/upgrades_screen.gd:14
 #: ui/yard_builds_panel.gd:17
 msgid "Build"
@@ -4716,7 +4717,7 @@ msgstr "Modell"
 #: ui/bench_bots.gd:359 ui/bench_bots.gd:395 ui/bench_lists.gd:67
 #: ui/bench_lists.gd:192 ui/bench_lists.gd:204 ui/bench_lists.gd:226
 #: ui/bench_lists.gd:247 ui/bench_lists.gd:265 ui/bench_lists.gd:307
-#: ui/bench_lists.gd:356 ui/list_detail.gd:968 ui/objective_card.gd:482
+#: ui/bench_lists.gd:367 ui/list_detail.gd:968 ui/objective_card.gd:482
 #: ui/objective_card.gd:512 ui/objective_card.gd:516
 msgid "Cost"
 msgstr "Kosten"
@@ -4889,59 +4890,59 @@ msgstr "FLIEGEN"
 msgid "BOUGHT  %d / %d"
 msgstr "GEKAUFT  %d / %d"
 
-#: ui/bench_lists.gd:309 ui/objective_card.gd:572
+#: ui/bench_lists.gd:320 ui/objective_card.gd:572
 msgid "Reward"
 msgstr "Belohnung"
 
-#: ui/bench_lists.gd:324
+#: ui/bench_lists.gd:335
 msgid "Bale stations"
 msgstr "Ballenstationen"
 
-#: ui/bench_lists.gd:325 ui/settings_panel.gd:12
+#: ui/bench_lists.gd:336 ui/settings_panel.gd:12
 msgid "Controls"
 msgstr "Steuerung"
 
-#: ui/bench_lists.gd:331
+#: ui/bench_lists.gd:342
 msgid "Telescope"
 msgstr "Teleskop"
 
-#: ui/bench_lists.gd:337
+#: ui/bench_lists.gd:348
 msgid "BUILT  %d"
 msgstr "GEBAUT  %d"
 
-#: ui/bench_lists.gd:356 ui/bench_lists.gd:370
+#: ui/bench_lists.gd:367 ui/bench_lists.gd:381
 msgid "Effect"
 msgstr "Wirkung"
 
-#: ui/bench_lists.gd:356 ui/photo_mode.gd:384
+#: ui/bench_lists.gd:367 ui/photo_mode.gd:384
 msgid "Time"
 msgstr "Zeit"
 
-#: ui/bench_lists.gd:370
+#: ui/bench_lists.gd:381
 msgid "Left"
 msgstr "Restzeit"
 
-#: ui/bench_lists.gd:372 ui/research_panel.gd:205
+#: ui/bench_lists.gd:383 ui/research_panel.gd:205
 msgid "Queued #%d"
 msgstr "In Warteschlange #%d"
 
-#: ui/bench_lists.gd:384 ui/bench_lists.gd:385 ui/currency_cluster.gd:192
+#: ui/bench_lists.gd:395 ui/bench_lists.gd:396 ui/currency_cluster.gd:192
 msgid "Refund"
 msgstr "Erstattung"
 
-#: ui/bench_lists.gd:386
+#: ui/bench_lists.gd:397
 msgid "Cancel (refund)"
 msgstr "Abbrechen (Erstattung)"
 
-#: ui/bench_lists.gd:407 ui/upgrades_screen.gd:16
+#: ui/bench_lists.gd:418 ui/upgrades_screen.gd:16
 msgid "Research"
 msgstr "Forschung"
 
-#: ui/bench_lists.gd:426
+#: ui/bench_lists.gd:437
 msgid "PROJECTS KNOWN  %d / %d"
 msgstr "BEKANNTE PROJEKTE  %d / %d"
 
-#: ui/bench_lists.gd:428
+#: ui/bench_lists.gd:439
 msgid "%s  ·  %s left"
 msgstr "%s  ·  noch %s"
 
@@ -12569,8 +12570,8 @@ msgid "Contract fulfilled. The board's lit up green."
 msgstr "Auftrag erfüllt. Die Tafel leuchtet grün."
 
 #: data/fabricator.json:verdance.desc
-msgid "A builder bot that makes more robots for your bases. Choose the mix, start the line and upgrade its arms at Bot Bay → Fabricator."
-msgstr "Dieser Bot baut Roboter für deine Basen. Unter Bot-Bucht → Fabrikator kannst du den Mix wählen, den Bau starten und die Arme aufrüsten."
+msgid "Start and upgrade the line at the Bot Bay. Each robot costs extra. Orders wait until your reserve is safe."
+msgstr "Starte und verbessere die Fertigung in der Roboterbucht. Jeder Roboter kostet extra. Die Reserve bleibt geschützt."
 
 #: data/fabricator.json:desc
 msgid "A builder bot that makes more robots for your bases. Set the mix in Bot Bay → Fabricator."
@@ -19624,6 +19625,9 @@ msgstr "Räum 30% von Tidewell auf"
 #: data/chains/tidewell.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewell auf 30%"
+
+#~ msgid "A builder bot that makes more robots for your bases. Choose the mix, start the line and upgrade its arms at Bot Bay → Fabricator."
+#~ msgstr "Dieser Bot baut Roboter für deine Basen. Unter Bot-Bucht → Fabrikator kannst du den Mix wählen, den Bau starten und die Arme aufrüsten."
 
 #~ msgid "Not enough to repair the bridge yet: %s"
 #~ msgstr "Für die Reparatur fehlt noch etwas. Kosten %s"

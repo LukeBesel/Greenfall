@@ -3,6 +3,7 @@ extends SceneTree
 ## and a crew over the local hiring limit. Drive the order controls by gamepad.
 ## godot --headless --path . --resolution 1280x720 --fixed-fps 60 --script res://tools/audit_fabricator.gd -- --no-steam --fresh --save-dir=qa_bay_$$ --quality=0 --locale=en
 
+## Append --quote to check the table price and reserve before building it.
 ## Append --stations to check the Build tab’s bale routing and upgrade controls instead.
 const LANGS := ["en", "de", "fr", "es", "pt_BR", "zh_CN", "ja"]
 const SCALES := [1.0, 1.25, 1.5]
@@ -540,7 +541,7 @@ func sample(world: Yard, locale: String, scale: float, orders: Array) -> void:
 	await wait_frames(2)
 
 
-func station_layout(world: Yard, locale: String, scale: float) -> void:
+func build_layout(world: Yard, locale: String, scale: float, quote: bool) -> void:
 	context = "Build %s %.2fx" % [locale, scale]
 	var settings = root.get_node("Settings")
 	settings.locale_override = locale
@@ -556,6 +557,21 @@ func station_layout(world: Yard, locale: String, scale: float) -> void:
 	bay.open_screen()
 	bay._set_tab("build")
 	menu = bay._panel
+	if quote:
+		check(menu.select_id("bot_fabricator"), "missing builder")
+		await wait_frames(12)
+		check(menu._d_table.visible and menu._d_table.get_child_count() == 4, "worker and reserve rows")
+		layout("before purchase")
+	else:
+		await station_controls()
+	bay.close_screen()
+	await wait_frames(8)
+	bay.queue_free()
+	await wait_frames(2)
+	tested += 1
+
+
+func station_controls() -> void:
 	check(menu.select_id("stations_ctl"), "missing Bale stations")
 	await wait_frames(12)
 	var panel = menu._d_custom
@@ -579,11 +595,6 @@ func station_layout(world: Yard, locale: String, scale: float) -> void:
 		await pad(JOY_BUTTON_DPAD_LEFT)
 	await pad(JOY_BUTTON_B)
 	check(row.has_focus(), "B missed Bale stations")
-	bay.close_screen()
-	await wait_frames(8)
-	bay.queue_free()
-	await wait_frames(2)
-	tested += 1
 
 
 func run() -> void:
@@ -633,6 +644,14 @@ func run() -> void:
 	root.get_node("Settings").text_scale = 1.0
 	root.get_node("Settings").no_write = true
 	root.size = Vector2i(1280, 720)
+	if hooks.has("quote"):
+		for locale: String in LANGS:
+			for scale: float in SCALES:
+				await build_layout(world, locale, scale, true)
+		check(tested == LANGS.size() * SCALES.size(), "incomplete preview coverage")
+		print("[bay-audit] ", "PASS" if errors == 0 else "FAIL", " preview layouts=", tested, " errors=", errors)
+		quit(0 if errors == 0 else 1)
+		return
 	if hooks.has("stations"):
 		for machine in ["conveyor", "recycler", "auto_baler"]:
 			research.grant(machine)
@@ -640,7 +659,7 @@ func run() -> void:
 		world.add_child(load("res://automation/stations.gd").new())
 		for locale: String in LANGS:
 			for scale: float in SCALES:
-				await station_layout(world, locale, scale)
+				await build_layout(world, locale, scale, false)
 		check(reached == 8 * LANGS.size() * SCALES.size(), "incomplete station traversal")
 		print("[bay-audit] ", "PASS" if errors == 0 else "FAIL", " station layouts=", tested, " controls=", reached, " checks=", checks, " errors=", errors)
 		quit(0 if errors == 0 else 1)

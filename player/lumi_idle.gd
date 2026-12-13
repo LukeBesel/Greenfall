@@ -452,7 +452,7 @@ static func scan_around(tree: SceneTree, world: Node, at: Vector3, up: Vector3 =
 				continue
 			var wp: Vector3 = fa._w(a.pos)
 			if wp.distance_to(at) < float(LOOKS["animal"][1]):
-				out.append({"kind": "animal", "id": a, "pos": func() -> Variant: return fa._w(a.pos) + up * 0.15 if is_instance_valid(fa) else null})
+				out.append({"kind": "animal", "id": a, "pos": _animal_pos(fa, a, up)})
 	for n: Node in tree.get_nodes_in_group("robot"):
 		var r: Node3D = n as Node3D
 		if r and r.is_visible_in_tree() and r.global_position.distance_to(at) < float(LOOKS["robot"][1]):
@@ -471,7 +471,7 @@ static func scan_around(tree: SceneTree, world: Node, at: Vector3, up: Vector3 =
 			near.sort_custom(func(x: Array, y: Array) -> bool: return x[0] < y[0])
 			for i: int in mini(near.size(), 3):
 				var pid: int = near[i][1]
-				out.append({"kind": "junk", "id": "piece%d" % pid, "pos": func() -> Variant: return hf.piece_pos[pid] if hf.piece_alive[pid] == 1 else null})
+				out.append({"kind": "junk", "id": "piece%d" % pid, "pos": _piece_pos(hf, pid)})
 		var ob: Variant = world.get("objectives")
 		if ob is Objectives:
 			var wt: Variant = (ob as Objectives).waypoint_target()
@@ -479,6 +479,26 @@ static func scan_around(tree: SceneTree, world: Node, at: Vector3, up: Vector3 =
 				var bp: Vector3 = wt
 				out.append({"kind": "beam", "id": "beam", "pos": func() -> Variant: return bp + up * 1.2})
 	return out
+
+
+## The site can unload during a look. Capturing a freed node in a lambda
+## would raise an error before even entering the callable.
+static func _animal_pos(fa: Fauna, a: Fauna.Animal, up: Vector3) -> Callable:
+	var wr: WeakRef = weakref(fa)
+	return func() -> Variant:
+		var local := wr.get_ref() as Fauna
+		if local == null or not local.is_inside_tree() or a.fade < 0.5 or a.state == Fauna.St.LEAVE:
+			return null
+		return local._w(a.pos) + up * 0.15
+
+
+static func _piece_pos(field: HexField, pid: int) -> Callable:
+	var wr: WeakRef = weakref(field)
+	return func() -> Variant:
+		var local := wr.get_ref() as HexField
+		if local == null or pid >= local.piece_alive.size() or local.piece_alive[pid] != 1:
+			return null
+		return local.piece_pos[pid]
 
 
 static func _node_pos(n: Node3D, lift: float) -> Callable:

@@ -287,3 +287,41 @@ func test_patch_hook() -> void:
 	assert_false(lumi.model.sleeping, "the scoop wakes him")
 	assert_true(lumi.model._idl_wake_t >= 0.0, "with a startle")
 	inp.scoop = false
+
+
+func test_leaving_a_town_releases_the_animal_lumi_was_following() -> void:
+	var fa := Fauna.new()
+	fa.process_mode = Node.PROCESS_MODE_DISABLED
+	add_child(fa)
+	fa.add_to_group("fauna")
+	var cat := Fauna.Animal.new()
+	cat.kind = "cat"
+	cat.fade = 1.0
+	cat.pos = Vector3(0, 0, -3)
+	fa.animals.append(cat)
+	var targets := LumiIdle.scan_around(get_tree(), null, Vector3.ZERO)
+	var idle := _idle(3)
+	for candidate: Dictionary in targets:
+		if candidate.id == cat:
+			idle.target = candidate
+	assert_false(idle.target.is_empty())
+	if idle.target.is_empty():
+		fa.free()
+		return
+	cat.pos.x += 1.0
+	assert_eq(idle.target.pos.call(), cat.pos + Vector3.UP * 0.15)
+	fa.free()
+	idle._attend(DT, 4.0, XF)
+	assert_true(idle.target.is_empty(), "the next town can supply a new look")
+
+
+func test_junk_target_expires_with_the_field() -> void:
+	var field := HexField.new()
+	field.piece_alive = PackedByteArray([1])
+	field.piece_pos = PackedVector3Array([Vector3.FORWARD])
+	var position := LumiIdle._piece_pos(field, 0)
+	assert_eq(position.call(), Vector3.FORWARD)
+	field.piece_alive.clear()
+	assert_null(position.call())
+	field = null
+	assert_null(position.call())

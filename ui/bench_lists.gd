@@ -305,6 +305,17 @@ static func builds(world: Node) -> Array:
 		var reason: String = str(e.get("reason", ""))
 		var short: bool = reason != "" and HubBuilds.not_enough(reason)
 		var table := [[_tr("Cost"), _price_text(e.get("cost", {}))]]
+		if id == "bot_fabricator" and BotFabricator.planet_of(world) == "verdance":
+			# Only the table is charged at checkout. Show an example job
+			# and its separate reserve before the player commits to it.
+			var config := BotFabricator.settings("verdance")
+			var example := BotFabricator.next_type(config.default_mix, {}, BotFabricator.types())
+			if example != "":
+				var label := _tr(str(Economy.robots[example].name)) + " · " + _tr("%ds") % roundi(config.build_s)
+				table.append([label, Currencies.cost_text(BotFabricator.robot_cost(example, "verdance"), 1.0, true)])
+			var reserve := BotFabricator.reserve_for(world, "verdance")
+			var caption := _tr("Drive reserve") if BotFabricator.saving_for_drive("verdance") else _tr("Keep in reserve")
+			table.append([caption, Currencies.cost_text(reserve, 1.0, true)])
 		if e.has("grants") and not e["grants"].is_empty():
 			table.append([_tr("Reward"), L10nFmt.rewards(e["grants"]), e["grants"]])
 		out.append({"id": id, "cat": str(BUILD_CAT_OF.get(id, "yard")), "icon": "hex", "icon_set": "ui",

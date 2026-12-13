@@ -2,6 +2,8 @@
 
 ## Active route · December 11–13
 
+[The first automatic worker](PACING.md#when-the-first-robot-arrives) can arrive sooner when the player waits to buy the table. Check that the player can distinguish its purchase price, robot price and protected balance before buying. During pod travel, verify that Lumi releases wildlife and scrap from the previous town. A scripted sweep checked spacing and bale clearance for 560 cars in ten towns.
+
 [The Fairground run](qa/verdance_opening.md#a-clear-route-past-the-bay) now checks the full width of a Haul Bug past the Bay. Look for a smooth turn when a second driver joins it and check the same sale after Continue. [The desktop round trip](PACING.md#a-paid-assembly-in-orbit) keeps an active Fabricator order through the first interplanetary flight.
 
 [Verdance street and station checks](qa/verdance_opening.md#on-the-way-to-the-scale) cover the first hire with full hands, a clear walk between parked cars, routing bales with a controller and resuming a loaded recycler. At a later base, queue a Haul Bug while a Scoopie is building and switch to the crew shuttle. Check that Resume hiring shows the next payment and respects the balance you set aside.

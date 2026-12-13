@@ -1073,6 +1073,46 @@ func test_held_delivery_survives_failed_dispatch_and_reload() -> void:
 	assert_eq(GameState.get_currency("cubes").to_float(), 0.0)
 
 
+func test_unbuilt_table_separates_the_price_worker_and_protected_balance() -> void:
+	Research.grant("salvage_logic")
+	Research.grant("haul_rig")
+	var yard = autofree(preload("res://scenes/slice.gd").new())
+	yard.hub = autofree(Hub.new())
+	yard.hub.data = Hub._hub_cfg()
+	yard.hub.level = 2
+	GameState.flags.erase("fabricator")
+	GameState.flags["fabricator_unlocked"] = true
+	GameState.flags["rocket_piece_plates"] = true
+	Homeward.state()["drive"] = 0
+	var table := BotFabricator.cost("verdance")
+	_give(table.cubes, table.parts)
+	var worker := BotFabricator.robot_cost("scoopie", "verdance")
+	for stage: int in [2, 3, 5]:
+		yard.hub.level = stage
+		GameState.flags["rocket_piece_fuel"] = stage == 5
+		var builds := BenchLists.builds(yard).filter(func(row: Dictionary) -> bool: return row.id == "bot_fabricator")
+		assert_eq(builds.size(), 1)
+		if builds.is_empty():
+			return
+		var row: Dictionary = builds[0]
+		assert_eq(row.state, "ready", "only the table must be affordable")
+		assert_eq(row.price, table)
+		var details: Array = ListDetail.squeeze_table(row.table)[3]
+		assert_eq(details.size(), 2)
+		if details.size() != 2:
+			return
+		assert_string_contains(details[0][0], "Scoopie")
+		assert_string_contains(details[0][0], "120s")
+		assert_eq(details[0][1], Currencies.cost_text(worker, 1.0, true))
+		var keep := BotFabricator.reserve_for(yard, "verdance")
+		assert_eq(details[1][0], "Drive reserve" if stage == 5 else "Keep in reserve")
+		assert_eq(details[1][1], Currencies.cost_text(keep, 1.0, true))
+		assert_eq(keep.parts, 350.0 if stage == 2 else 300.0)
+		assert_eq(keep.cubes, 1200000.0 if stage == 5 else 12500.0)
+		assert_false(BotFabricator.built(yard))
+		assert_true(GameState.can_afford_all(table))
+
+
 func test_gantry_orders_follow_the_depot_reserve(override_savings: bool = use_parameters([false, true])) -> void:
 	var f := _verdance_fab()
 	var yard = autofree(preload("res://scenes/slice.gd").new())

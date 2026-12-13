@@ -191,21 +191,30 @@ func upgrade() -> bool:
 	return true
 
 
+static func saving_for_drive(pid: String) -> bool:
+	return pid == "verdance" and GameState.flags.get("rocket_piece_fuel", false) and Homeward.drive() < 5
+
+
 func drive_reserve_active() -> bool:
-	return planet_id == "verdance" and GameState.flags.get("rocket_piece_fuel", false) and Homeward.drive() < 5
+	return saving_for_drive(planet_id)
 
 
 func reserve() -> Dictionary:
-	var keep: Dictionary = settings(planet_id).get("reserve", {}).duplicate()
+	return reserve_for(world, planet_id)
+
+
+## The Build tab can show the actual savings rule before the table exists.
+static func reserve_for(w: Node, pid: String) -> Dictionary:
+	var keep: Dictionary = settings(pid).get("reserve", {}).duplicate()
 	var bill: Dictionary = {}
 	# Once the thrusters are in, keep the full orbital drive payment safe.
 	# Release the extra funds on return, after the drive is fitted.
-	if drive_reserve_active():
+	if saving_for_drive(pid):
 		bill = Homeward.drive_def(5).get("cost", {})
-	elif planet_id == "verdance" and world and GameState.flags.get("rocket_piece_plates", false):
+	elif pid == "verdance" and w and GameState.flags.get("rocket_piece_plates", false):
 		# Gantry unlocks the line before the required Depot. Use the same
 		# price as the objective card until Landing Yard reaches level 3.
-		var hub := world.get("hub") as Hub
+		var hub := w.get("hub") as Hub
 		if hub and hub.level == 2:
 			bill = hub.level_def(3).get("cost", {})
 	for key: String in bill:

@@ -41,6 +41,9 @@ POWER_SALES = by_id(data("objectives")["objectives"])["power"]["target"]
 PLANS = by_id(data("research")["story_unlocks"])["haul_rig"]["when"]
 GATE = HOME["leave"]["pct"]
 DRIVE = next(d for d in data("homeward")["drive"] if d["tier"] == 5)
+FAB = data("fabricator")["verdance"]
+CELLS = 10 * PLANET["globe"]["frequency"] ** 2 + 2
+FLEET_CAP = round(CELLS * data("fabricator")["cap_per_kcell"] / 1000)
 PATCH = data("patch")["stats"]
 CLEAN = data("hex_levels")["auto_levels"][1]["reward"]["cubes"]
 HEX = data("planet")["slice_field"]
@@ -174,6 +177,7 @@ class Route:
     manual_first: int = RULES["clean_before_crew"]
     crew: int = 2  # 1 cleaner, 2 cleaner + hauler, 3 two cleaners + hauler per remote yard
     early_haul: bool = False  # buy the local hauler immediately after the cleaner
+    fabricator: str = ""  # yard where the player starts a protected single arm
     fleet_tips: bool = False  # take affordable shared upgrades during the remaining local clears
     opening: str = "compactor_pressure"
     extras: bool = False  # optional Locker purchases
@@ -218,6 +222,9 @@ class Run:
         self.clean = [0.0] * len(HUBS)
         self.fleet = [{"scoopie": 0, "haulbug": 0} for _ in HUBS]
         self.fleet[0]["scoopie"] = 1
+        self.made = dict.fromkeys(FAB["default_mix"], 0)
+        self.assembly = None
+        self.seconds_left = 0.0
         self.tech = {"compartment_size": 1, "baler": 1}
         self.goal = next(i for i, g in enumerate(GOALS) if g["id"] == "lift_1")
         self.counts = {"research_done": 0, "robot_bales": 0, "rocket_tier": 0}
@@ -288,7 +295,74 @@ class Run:
             if goal["type"] == "planet_pct" and goal["target"] < GATE:
                 self.mark(f"{goal['target']:.0%} clean")
 
+    def start_order(self):
+        # Use completed deliveries for mix and manual price growth. No
+        # walking or checkout delay when the table pays from the wallet.
+        if self.assembly or sum(sum(team.values()) for team in self.fleet) >= FLEET_CAP:
+            return
+        mix = FAB["default_mix"]
+        total = sum(self.made.values()) + 1
+        robot = max(mix, key=lambda k: mix[k] / sum(mix.values()) - self.made[k] / total)
+        cost = {k: ceil(ROBOTS[robot][field] * FAB["cost_mult"])
+                for k, field in (("cubes", "cost"), ("parts", "parts"))}
+        bill = {}
+        if self.woken == len(HUBS) - 1:
+            bill = DRIVE["cost"]
+        elif self.base == 2:
+            bill = data("hub")["levels"][2]["cost"]
+        for key, balance in (("cubes", self.money), ("parts", self.parts)):
+            if balance < cost[key] + max(FAB["reserve"][key], bill.get(key, 0)):
+                return
+        self.money -= cost["cubes"]
+        self.parts -= cost["parts"]
+        self.spent += cost["cubes"]
+        self.spent_parts += cost["parts"]
+        self.assembly = robot
+        self.seconds_left = FAB["build_s"]
+        if total == 1:
+            self.mark("First automatic payment")
+
+    def deliver(self):
+        # The estimate has yard totals but no individual bales or paths.
+        # Prefer unfinished work, missing partners and then balanced crews.
+        robot = self.assembly
+        other = "haulbug" if robot == "scoopie" else "scoopie"
+        region = self.r.land / PLANET["globe"]["hub_count"]
+
+        def priority(i):
+            team = self.fleet[i]
+            pair = team[robot] == 0 and team[other] > 0
+            rank = (sum(team.values()), team[robot])
+            if robot == "haulbug":
+                rank = rank[::-1]
+            return self.clean[i] >= region, not pair, rank, HUBS[i]["site"]
+
+        site = min(range(self.woken + 1), key=priority)
+        self.fleet[site][robot] += 1
+        self.made[robot] += 1
+        if sum(self.made.values()) == 1:
+            self.times["First delivery"] = self.time
+        self.assembly = None
+        self.mark(f"Auto {robot} {self.made[robot]} at {site+1}")
+
     def advance(self, dt=MINUTES, work=True, moving=False):
+        if "Bot Fabricator" not in self.times:
+            self.advance_work(dt, work, moving)
+            return
+        while dt > 1e-9:
+            if not self.assembly:
+                self.start_order()
+            step = min(dt, MINUTES)
+            if self.assembly:
+                step = min(step, self.seconds_left / 60)
+            self.advance_work(step, work, moving)
+            dt -= step
+            if self.assembly:
+                self.seconds_left -= step * 60
+                if self.seconds_left < 1e-7:
+                    self.deliver()
+
+    def advance_work(self, dt, work, moving):
         r = self.r
         old = sum(self.clean)
         self.time += dt
@@ -354,7 +428,7 @@ class Run:
         if "gate" not in self.times and self.eligible() >= ceil(self.r.land * GATE):
             self.mark("gate")
 
-    def buy(self, name, cost):
+    def buy(self, name, cost, *, wake=None):
         start, cash, parts = self.time, self.money, self.parts
         loads, manual, crew = self.loads, self.manual_sold, self.sold
         while self.money < cost.get("cubes", 0) or self.parts < cost.get("parts", 0):
@@ -371,12 +445,18 @@ class Run:
         self.spent_parts += cost.get("parts", 0)
         self.money -= cost.get("cubes", 0)
         self.parts -= cost.get("parts", 0)
+        if wake is not None:
+            # HubPlan awards the piece and gift on payment. In particular,
+            # the drive reserve applies before another order can start.
+            self.woken += 1
+            gift = wake.get("gift", {})
+            self.credit(gift.get("cubes", 0), gift.get("parts", 0))
         self.advance(0.5, False)  # approach, compare, build
         self.mark(name)
 
     def robot(self, robot):
         cfg = data("robots")
-        n = self.count(robot)
+        n = self.count(robot) - self.made.get(robot, 0)
         price = {k: round_price(ROBOTS[robot][field] * cfg[field + "_growth"] ** n)
                  for k, field in (("cubes", "cost"), ("parts", "parts"))}
         self.buy(f"{robot} {n+1}", price)
@@ -473,10 +553,7 @@ class Run:
             while self.manual - start < data("outposts")["clean_needed"]:
                 self.advance()
             self.buy("Weigh Station", data("outposts")["repair_cost"])
-        self.buy(hub["name"], wake_cost(self.woken))
-        self.woken += 1
-        gift = hub.get("gift", {})
-        self.credit(gift.get("cubes", 0), gift.get("parts", 0))
+        self.buy(hub["name"], wake_cost(self.woken), wake=hub)
         self.fold()
         if hub.get("first_rocket"):
             self.buy("First rocket", data("camp")["builds"]["shuttle"]["cost"])
@@ -488,6 +565,8 @@ class Run:
             self.robot("scoopie")
         if self.r.extras:
             self.buy(f"Locker {i+1}", RULES["yard"]["locker"])
+        if self.r.fabricator == hub["id"]:
+            self.buy("Bot Fabricator", FAB["cost"])
 
     def play(self):
         if not self.r.minimum:
@@ -606,7 +685,10 @@ def main():
     # Short 1× input walks take the nearest piles and know where the bench
     # is. Apply the same travel assumptions to both first purchases.
     short = dict(aim=2, explore=1, travel=20, boost=0.8, active=0.9, early_haul=True, fleet_tips=True)
-    routes = {"direct": {}, "no perk": {"opening": "standard"}, "carry first": {"opening": "carry_stack"},
+    routes = {"direct": {}, "one arm": {"fabricator": FAB["unlock_site"]},
+              "arm at Signal": {"fabricator": "signal_heights"},
+              "one arm + tips": {"fabricator": FAB["unlock_site"], "early_haul": True, "fleet_tips": True},
+              "no perk": {"opening": "standard"}, "carry first": {"opening": "carry_stack"},
               "chest first": {"opening": "chest_first"}, "speed first": {"opening": "scoop_speed_first"},
               "held chest": {"opening": "chest_held"}, "held scoop": {"opening": "scoop_speed_held"},
               "held all sold": {"opening": "scoop_speed_sold_held"},
@@ -646,13 +728,22 @@ def main():
         checkpoints = ["Scoopie", "haulbug 1", "bridge ready", "Bridge", "East ready", "Both banks"] + [h["name"] for h in HUBS[1:]] + ["gate", "Orbital drive"]
         print(f"{name:15}", *(f"{run.times.get(c, 0):5.1f}" for c in checkpoints),
               f"   {run.parts_wait:6.1f}     {run.cash_wait:6.1f}      {run.longest[0]:4.1f} {run.longest[1]}")
-        if args.trace and name == "direct":
+        if run.r.fabricator:
+            table = run.times["Bot Fabricator"]
+            paid = run.times.get("First automatic payment")
+            delivered = run.times.get("First delivery")
+            if delivered is None:
+                print(f"  Table at {table:.1f}m, no delivery before departure")
+            else:
+                print(f"  Table at {table:.1f}m, paid at {paid:.1f}m, first delivery at {delivered:.1f}m "
+                      f"({delivered - table:.1f}m after purchase), built {run.made}")
+        if args.trace and name in ("direct", "one arm"):
             for t, event, pct, money, parts in run.log:
                 print(f"  {t:5.1f}m {event:26} {pct:5.2f}% {floor(money):9,} cubes {floor(parts):5,} Parts")
             print(f"  After first hire: {run.manual:.0f} manual clears, {run.kept:.0f} by keepers, "
                   f"{run.manual_sold:,.0f} manual and {run.sold:,.0f} robot sales, "
                   f"{run.spent:,} cubes and {run.spent_parts:,} Parts spent.")
-        if args.trace and name in ("direct", "no more gear", "required only"):
+        if args.trace and name in ("direct", "one arm", "one arm + tips", "no more gear", "required only"):
             lag = run.times["Orbital drive"] - run.times["gate"]
             print(f"  {GATE:.0%} survey to Mk V purchase: {lag:.2f}m including checkout")
             for purchase, start, cash, parts, wait, loads, manual, crew in run.saving:
