@@ -624,6 +624,26 @@ func test_hinterland_tyres_follow_the_rendered_dry_triangles() -> void:
 	assert_eq(vertices.size(), 1 + 3 * h.grid.nbr_count[c], "one sample per distinct vertex")
 
 
+func test_stripped_wrecks_stand_on_blocks_with_exposed_brake_discs() -> void:
+	const Parked := preload("res://planet/street_vehicles.gd")
+	var mesh := Parked._model(Parked.STRIPPED)
+	var box := mesh.get_aabb()
+	assert_lt(box.end.x, Parked._model(Parked.TYRE).get_aabb().end.x, "fits inside the wheel face")
+	var rim := 0
+	for v: Vector3 in mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]:
+		# The arch mask sits 62 mm out from the axle centre. Look for a
+		# full disc face in front of it, not just a protruding centre cap.
+		if v.x > 0.062 and absf(Vector2(v.y, v.z).length() - 0.167) < 0.001:
+			rim += 1
+	assert_gte(rim, 12)
+	for k in 3:
+		for i in 4:
+			var wheel := Parked._wheel_pose(k, i)
+			var fitted := wheel.translated_local(Vector3.DOWN * Parked.STRIPPED_DROP) * box
+			assert_almost_eq(fitted.position.y, 0.0, 0.001, "block touches asphalt")
+			assert_lt(maxf(absf(fitted.position.z), absf(fitted.end.z)), Parked.LENGTH[k] * 0.5)
+
+
 func test_vehicle_repairs_keep_the_seeded_lane_and_follow_the_last_clean_hex() -> void:
 	var site: VerdanceSite = add_child_autofree(VerdanceSite.new())
 	var grid := SphereGrid.for_freq(8)
@@ -653,13 +673,18 @@ func test_vehicle_repairs_keep_the_seeded_lane_and_follow_the_last_clean_hex() -
 	var cars := street._parking.cars
 	assert_eq(cars.size(), 2)
 	assert_lt(cars[0].wreck.basis.y.y, -0.99)
+	assert_true(cars[1].wreck.basis.is_equal_approx(cars[1].upright.basis), "level on all four blocks")
+	assert_almost_eq(cars[1].wreck.origin.y + 0.30, 0.21, 0.001, "clear sill")
 	for car in cars:
 		assert_true(car.wreck.basis.get_scale().is_equal_approx(Vector3.ONE))
 		assert_true(car.upright.basis.get_scale().is_equal_approx(Vector3.ONE))
 	var original := street.prop_rects.duplicate()
 	street._parking.build(street, street.town_r)
 	var wheels: MultiMesh = street.get_node("Wheels").multimesh
+	var brakes: MultiMesh = street.get_node("Brakes").multimesh
 	assert_eq(wheels.visible_instance_count, 0)
+	assert_eq(brakes.instance_count, 4, "no blocks on a flipped car")
+	assert_eq(brakes.visible_instance_count, 4)
 	for child in street.get_children():
 		if child is MultiMeshInstance3D:
 			assert_true(child.get_meta("no_collide", false))
@@ -676,6 +701,7 @@ func test_vehicle_repairs_keep_the_seeded_lane_and_follow_the_last_clean_hex() -
 	cells.set_junk(east[-1], 0.0)
 	life._process(TownLife.REPAIR_S)
 	assert_eq(wheels.visible_instance_count, 4)
+	assert_eq(brakes.visible_instance_count, 4, "the other car is still stripped")
 	if DisplayServer.get_name() != "headless":
 		var body: MultiMesh = street._parking._batches[cars[0].kind]
 		assert_true(body.get_instance_transform(0).is_equal_approx(cars[0].upright))
@@ -685,8 +711,10 @@ func test_vehicle_repairs_keep_the_seeded_lane_and_follow_the_last_clean_hex() -
 		cells.set_junk(ci, 0.0)
 	life._process(TownLife.REPAIR_S)
 	assert_eq(wheels.visible_instance_count, 8)
+	assert_eq(brakes.visible_instance_count, 0, "wheels replace the blocks and hubs")
 	assert_true(cells.apply_dict(saved))
 	life._process(TownLife.REPAIR_S)
 	assert_eq(wheels.visible_instance_count, 4)
+	assert_eq(brakes.visible_instance_count, 4, "stripped parts return on load")
 	assert_eq(street.prop_rects, original)
 	assert_eq(street._body.get_child_count(), 2)

@@ -1,5 +1,21 @@
 # VISUAL AUDIT
 
+## December 13 · Stripped cars on blocks
+
+Inspect the teal hatchback below. The brake discs sit in front of the wheel
+arches and the sills clear the asphalt. Repairing its block replaces the
+supports and hubs with four tyres. The red car stays in its parking space.
+
+| Before the block clears | After the vehicle repair |
+|---|---|
+| ![Teal hatchback on blocks](progress/verdance_stripped.png) | ![Hatchback on its wheels](progress/verdance_refitted.png) |
+
+These staged vehicle checks used Godot 4.7.2 on software OpenGL at 1280 × 720.
+The full-distance capture exceeded the test machine's memory. The inspection
+camera used a 58 m far plane, with loose litter and custom junk models
+disabled. This cuts off the distant skyline in both pictures. Keep the
+normal game camera for the next driving and walking checks.
+
 ## December 13 · Paint and tyre contact
 
 In Landing Yard the teal and red pair now have plain enamel, with no rust texture on the paint, glass or wheels. The second view stages the block repair. It puts the missing wheels back on the teal car and rights the saloon behind the crossing. Both are 1280 × 720 captures from the Low preset in software OpenGL with the HUD hidden.

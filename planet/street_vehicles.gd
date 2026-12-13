@@ -13,7 +13,9 @@ const WIDTH := [1.78, 1.78, 1.95]
 const HEIGHT := [1.47, 1.47, 2.2]
 const AXLE_FRACTION := 0.32
 const TYRE := 3
-const SALOON_WRECK := 4
+const STRIPPED := 4
+const SALOON_WRECK := 5
+const STRIPPED_DROP := 0.09
 
 var cars: Array[Dictionary] = []
 var _batches: Dictionary = {}
@@ -23,9 +25,11 @@ static var _models: Dictionary = {}
 func build(parent: Node3D, radius: float) -> void:
 	if cars.is_empty():
 		return
-	var counts := [0, 0, 0, 4 * cars.size()]
+	var counts := [0, 0, 0, 4 * cars.size(), 0]
 	for car in cars:
 		counts[car.kind] += 1
+		if car.flats.is_empty() and car.wreck.basis.y.y > 0.0:
+			counts[STRIPPED] += 4
 	for i in counts.size():
 		if not counts[i]:
 			continue
@@ -36,9 +40,9 @@ func build(parent: Node3D, radius: float) -> void:
 		mm.instance_count = counts[i]
 		_batches[i] = mm
 		var view := MultiMeshInstance3D.new()
-		view.name = ["Saloons", "Hatches", "Vans", "Wheels"][i]
+		view.name = ["Saloons", "Hatches", "Vans", "Wheels", "Brakes"][i]
 		view.multimesh = mm
-		if i == TYRE:
+		if i == TYRE or i == STRIPPED:
 			view.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		var r := radius + 4.0
 		view.custom_aabb = AABB(Vector3(-r, -1, -r), Vector3(2*r, 4, 2*r))
@@ -52,8 +56,7 @@ func build(parent: Node3D, radius: float) -> void:
 func show_repairs(life: TownLife) -> void:
 	if _batches.is_empty():
 		return
-	var counts := [0, 0, 0, 0]
-	var tyres: MultiMesh = _batches[TYRE]
+	var counts := [0, 0, 0, 0, 0]
 	for car in cars:
 		var k: int = car.kind
 		var body: MultiMesh = _batches[k]
@@ -63,14 +66,19 @@ func show_repairs(life: TownLife) -> void:
 		body.set_instance_transform(counts[k], pose)
 		body.set_instance_custom_data(counts[k], tint)
 		counts[k] += 1
-		if not done and car.flats.is_empty():
-			continue
+		var stripped: bool = not done and car.flats.is_empty()
+		if stripped and pose.basis.y.y < 0.0:
+			continue  # no blocks under an overturned car
+		var part := STRIPPED if stripped else TYRE
+		var batch: MultiMesh = _batches[part]
 		for i in 4:
-			var flat: float = 0.0 if done else car.flats[i]
-			tyres.set_instance_transform(counts[TYRE], pose * _wheel_pose(k, i, flat))
-			tyres.set_instance_custom_data(counts[TYRE], tint)
-			counts[TYRE] += 1
-	tyres.visible_instance_count = counts[TYRE]
+			var flat: float = 0.0 if done or stripped else car.flats[i]
+			batch.set_instance_transform(counts[part], pose * _wheel_pose(k, i, flat))
+			batch.set_instance_custom_data(counts[part], tint)
+			counts[part] += 1
+	_batches[TYRE].visible_instance_count = counts[TYRE]
+	if _batches.has(STRIPPED):
+		_batches[STRIPPED].visible_instance_count = counts[STRIPPED]
 
 
 static func _wheel_pose(k: int, i: int, flat: float = 0.0) -> Transform3D:
@@ -96,12 +104,32 @@ static func _tyre(b: KitMesh.Builder, pose := Transform3D.IDENTITY) -> void:
 		Vector3(0.078, 0.088, 0), Vector3(0, 0.117, 0)]), 12), axis)
 
 
+## Same axle and outward +X as a tyre. The disc clears the arch mask and
+## its raised centre stays inside the normal wheel's outboard face.
+static func _stripped(b: KitMesh.Builder) -> void:
+	var axis := KitMesh.xf(Vector3.ZERO, Vector3(0, 0, -90))
+	b.add(STEEL, KitMesh.lathe(PackedVector3Array([
+		Vector3(0, 0.012, 0), Vector3(0.167, 0.012, 0), Vector3(0.167, 0.081, 0),
+		Vector3(0.094, 0.081, 0)]), 12), axis)
+	b.add("paint:#594339", KitMesh.lathe(PackedVector3Array([
+		Vector3(0.094, 0.081, 0), Vector3(0.075, 0.097, 0), Vector3(0.042, 0.097, 0)]), 12), axis)
+	b.add(STEEL, KitMesh.lathe(PackedVector3Array([
+		Vector3(0.042, 0.097, 0), Vector3(0, 0.115, 0)]), 12), axis)
+	# Low hollow concrete block tucked under the sill beside the hub.
+	var foot := Vector3(-0.14, STRIPPED_DROP - 0.33, 0.36)
+	_trim(b, "paint:#958879", Vector3(0.29, 0.30 - STRIPPED_DROP, 0.34), foot)
+	for z: float in [-0.076, 0.076]:
+		_trim(b, RUBBER, Vector3(0.01, 0.10, 0.106), foot + Vector3(0.145, 0.055, z))
+
+
 static func _model(kind: int) -> ArrayMesh:
 	if _models.has(kind):
 		return _models[kind]
 	var b := KitMesh.Builder.new(85 + kind, {}, "restored")
 	if kind == TYRE:
 		_tyre(b)
+	elif kind == STRIPPED:
+		_stripped(b)
 	elif kind == SALOON_WRECK:
 		# Field and driveway wrecks never change pose. Batch the four
 		# wheels with their saloon so each car needs just one instance.

@@ -131,6 +131,11 @@ moving player camera and a complete human-paced playthrough remain open.
 ## Vehicles, benches and outlying roofs
 
 Parked vehicles use their original footprints for collision and trash placement.
+Check an upright stripped car at wheel height. Each exposed hub should clear
+the dark arch liner. The body sits level on four blocks with 21 cm under
+the sill. An overturned car should have no blocks. The [vehicle
+test](../../tests/test_town_life.gd) checks all three body sizes and
+restores a save from before the last cleanup.
 At the same halfway point in the repair as the shop windows, stripped cars get
 four tyres, overturned cars stand upright, paint is renewed and benches get
 their missing boards. Returning to the same street reads that state from the

@@ -703,7 +703,7 @@ func show_vehicle_repairs(life: TownLife) -> void:
 
 
 ## A wrecked car at p, its length along local Z after `yaw`. Kinds: sedan, hatchback, van.
-## Some lost their wheels (sitting on the ground, nose down), a few lie on their roof.
+## Some lost their wheels and stand on blocks, a few lie on their roof.
 func _car(p: Vector2, yaw: float, kerb_axis: int = -1) -> void:
 	for o: Vector2 in obstacles:
 		if o.distance_squared_to(p) < 9.0:
@@ -725,8 +725,10 @@ func _car(p: Vector2, yaw: float, kerb_axis: int = -1) -> void:
 	var wreck := upright
 	var flats: Array[float] = []
 	if not wheels:
-		var tilt := Vector3(_rng.randf_range(-3, 3), 0, _rng.randf_range(-4, 4))
-		wreck *= KitMesh.xf(Vector3(0, -0.2, 0), tilt)
+		# Keep the old pitch and roll draws for the next block's seed.
+		_rng.randf_range(-3, 3)
+		_rng.randf_range(-4, 4)
+		wreck = upright.translated_local(Vector3.DOWN * Parked.STRIPPED_DROP)
 	else:
 		for i in 4:
 			flats.append(0.06 if _rng.randf() < 0.4 else 0.0)
