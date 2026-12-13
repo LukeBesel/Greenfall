@@ -70,6 +70,38 @@ two cards with nine local destinations on a 1280 × 720 screen at 125%.
 Keyboard and controller checks include moving down from **Other planets**
 to the first local row and back up before confirming.
 
+### Mac package round trip
+
+The universal Mac playtest 155b422c passed ZIP integrity, executable
+permissions, both signed code page lists and all signed resources.
+The [package check](../../tools/check_mac_playtest.py) rejected test
+copies with a truncated second slice, a changed byte in either CPU’s
+code, a changed Info.plist or an altered resource manifest.
+
+A Linux release runtime loaded the exact bundled game data at 4× from
+an earned 15% save. The player bought Mk V and returned immediately.
+All 38 workers stayed with their bases. The same prepaid Scoopie went
+from 75.78% at boarding to 83.56% when control returned. The save and
+map agreed on 1,339 of 8,727 counted blocks. Check native launch,
+Gatekeeper and input on real Apple hardware separately.
+
+### The full crew at the tool limit
+
+Continue the 40% save from the keyboard run above at 8×. The script
+left Lumi at Tank Hill and checked the real crew every five game
+seconds. At 150.9 game minutes the map showed 4,299 of 8,586 blocks
+clean with 88 workers. The last ten slots filled by 160.9 minutes.
+At 167.5 minutes the objective named the Deep Drill. The final save
+had 5,840 counted blocks clean, 98 workers and 75 automatic hires.
+The Fabricator reported no room and kept the 12,500 cube and 300 Part
+reserve. The run logged zero guide faults.
+
+Fairground and Garden Row were clear. Landing Yard had 662 counted
+blocks left, with six jobs claimed. Tank Hill also had 662 left,
+with seven claimed. Both still had work even with a full roster.
+The survey stops here to check the tool requirement. The planet
+still needs the drill for further restoration credit.
+
 ### Continue with eight sales
 
 The first 8× replay of the Hill Tank landing briefly showed **Sell 10

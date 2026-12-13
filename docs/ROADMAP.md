@@ -2,6 +2,8 @@
 
 ## Active route · December 11–13
 
+[Mac playtest 155b422c](PLAYTEST.md#on-mac) includes the latest Command and rocket fixes. Try Finder launch and Continue on a Mac. Compare the [Parts model](PACING.md#how-much-do-random-parts-help) with a first player's Workshop purchases. Check the [full crew](qa/verdance_reach.md#the-full-crew-at-the-tool-limit) when the drill becomes required.
+
 In [Command](qa/crew_orders.md#aiming-around-the-crew-card), drag across both panels and try Command-V. Check that the [required tool flight](qa/verdance_reach.md#when-verdance-needs-the-drill) opens the planet map on the first confirmation. Choosing local bases should put the player back on the town list.
 
 [First sales](qa/verdance_opening.md#from-a-press-to-the-scale) should teach pickup as soon as the bale lands. Check the [two-bale trip](PACING.md#using-both-slots) and whether a new player can spot the extra slot while saving for Juno.

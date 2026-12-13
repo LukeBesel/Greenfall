@@ -10,6 +10,7 @@ from functools import cache
 import json
 from math import acos, ceil, floor, log10, sqrt
 from pathlib import Path
+from random import Random
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -205,9 +206,39 @@ def wake_cost(n):
     return cost
 
 
+class PartDrops:
+    """Approximate Patch._maybe_salvage_part on manual bites after the measured opening."""
+    # SphereField.FLAT_BITE_VOL. Use independent junk draws in place of the
+    # actual pile layout, bag swaps and repeated bites from the same piece.
+    BITE = 1.22
+    chance = (sum(j["weight"] * data("robots")["part_drop"].get(j["id"], 0) for j in JUNK)
+              / sum(j["weight"] for j in JUNK))
+    payouts = [r["parts"] for r in data("parts")["rarities"]]
+    weights = [r["weight"] for r in data("parts")["rarities"]]
+
+    def __init__(self, seed):
+        self.rng = Random(seed)
+        self.volume = 0.0
+        self.bites = 0
+        self.paid = 0
+
+    def scoop(self, volume):
+        # Carry partial bites across time steps. Only complete bites roll.
+        self.volume += volume
+        total = floor(self.volume / self.BITE + 1e-9)
+        parts = 0
+        for _ in range(self.bites, total):
+            if self.rng.random() < self.chance:
+                parts += self.rng.choices(self.payouts, self.weights)[0]
+        self.bites = total
+        self.paid += parts
+        return parts
+
+
 class Run:
-    def __init__(self, route):
+    def __init__(self, route, *, drop_seed=None):
         self.r = route
+        self.drops = PartDrops(drop_seed) if drop_seed is not None else None
         self.log = []
         self.saving = []
         self.times = {}
@@ -390,6 +421,8 @@ class Run:
             sale = 0 if self.crossing else raw * scale * trade
             self.manual_sold += sale
             self.credit(sale, volume * 0.11 * r.parts)
+            if self.drops:
+                self.credit(parts=self.drops.scoop(volume))
         # CrewRate.unit_rate and units_value, discounted for movement, pickup
         # and missed deliveries. A cleaner without a local hauler earns no sales.
         bot = ROBOTS["scoopie"]["stats"]
@@ -663,10 +696,37 @@ def verify_pacing(times):
                          f"({drive - gate:+.2f}m from survey)")
 
 
+def compare_part_drops(direct, samples):
+    def measures(run):
+        # First entry in the savings ledger is the Workshop, before saving.
+        _, _, _, parts, wait, *_ = run.saving[0]
+        return (run.drops.paid if run.drops else 0, run.times["haulbug 1"], floor(parts), wait,
+                run.times["Base level 2"], run.times["gate"], run.times["Orbital drive"])
+
+    def row(label, values):
+        paid, haul, parts, wait, workshop, gate, drive = values
+        print(f"{label:9} {paid:10,d} {haul:7.1f} {parts:10,d} {wait:8.2f} {workshop:10.1f} {gate:7.1f} {drive:7.1f}")
+
+    print(f"\nDirect route with metal and electronics drops after the first hire. {samples} Python seeds starting at 0.")
+    print(f"Roll once per {PartDrops.BITE:g} units scooped by hand. Weighted junk mix gives a {PartDrops.chance:.3%} chance per roll.")
+    print("Rolls are independent and use configured rarity payouts. Opening and base salvage rules stay fixed.")
+    print("Drop Parts cover the full route, excluding digging and crew pickups.")
+    print("Wallet shows whole Parts when saving for the Workshop starts. Wait ends when both costs are covered.")
+    print("Times are active minutes. Each column uses its own nearest-rank percentiles.")
+    print("          Drop Parts    Haul     Wallet     Wait   Workshop    Gate    Mk V")
+    row("No drops", measures(Run(direct).play()))
+    trials = [measures(Run(direct, drop_seed=i).play()) for i in range(samples)]
+    columns = [sorted(values) for values in zip(*trials)]
+    for p in (10, 50, 90):
+        row(f"p{p}", [column[ceil(samples * p / 100) - 1] for column in columns])
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--trace", action="store_true", help="show the direct ledger and compare Workshop and drive costs")
     parser.add_argument("--cells", type=int, default=LAND, help="qualifying land cells from SiteManager.planet_counts().y")
+    parser.add_argument("--part-drop-runs", type=int, metavar="N",
+                        help="compare N seeded direct routes with extra Parts from manual metal and electronics pickups")
     parser.add_argument("--verify-opening", type=Path, metavar="GUT_LOG",
                         help="check the opening anchors and regular 15%% projection")
     parser.add_argument("--pre-reward", type=Path, nargs="+", metavar="WALK_LOG",
@@ -674,6 +734,8 @@ def main():
     args = parser.parse_args()
     if args.cells < 1000:
         parser.error("--cells must describe the land around all Verdance yards")
+    if args.part_drop_runs is not None and args.part_drop_runs < 1:
+        parser.error("--part-drop-runs must be positive")
     try:
         if args.verify_opening:
             verify_openings(args.verify_opening)
@@ -750,6 +812,8 @@ def main():
                 item = "Workshop" if purchase == "Base level 2" else "Mk V"
                 print(f"  {item} at {start:.1f}m | cubes {floor(cash):,} | Parts {floor(parts):,}"
                       f" | {wait:.2f}m to afford | {loads:.0f} loads | sales {manual:,.0f} manual, {crew:,.0f} crew")
+    if args.part_drop_runs:
+        compare_part_drops(direct, args.part_drop_runs)
 
 
 if __name__ == "__main__":

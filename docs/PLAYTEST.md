@@ -6,7 +6,7 @@ Use the ZIP shared with the playtest. The `codex/planet-one` branch does not pub
 
 ### On Mac
 
-1. Double-click `Greenfall-Mac-f3444fd5.zip` in Finder. Inside the Greenfall folder, drag **Greenfall.app** to Applications. If an older copy is installed, keep both by naming the new copy **Greenfall Playtest.app**.
+1. Double-click `Greenfall-Mac-155b422c.zip` in Finder. Inside the Greenfall folder, drag **Greenfall.app** to Applications. If an older copy is installed, keep both by naming the new copy **Greenfall Playtest.app**.
 2. Open the app. It supports Apple silicon and Intel. The app has an ad hoc signature and has not been notarized by Apple. If macOS blocks the first launch and you trust this copy, use **System Settings → Privacy & Security → Open Anyway** after trying to open it.
 3. Choose **Play** on first launch or **Continue** to resume. To make a backup, quit first. In Finder, press **Shift-Command-G**, enter `~/Library/Application Support/Godot/app_userdata/Greenfall/` and copy the `saves_round` folder somewhere safe.
 4. Move with WASD. Hold **X** to scoop. Walk onto the bin to unload. Once the Baler is installed, press **C** on the check mark. Press **E** to pick up your bale and walk onto the scale to sell it.
@@ -51,21 +51,21 @@ Extract the whole `Greenfall-491b38d6.zip` folder. Keep `Greenfall.pck` beside t
 
 Press **B**, aim at a dirty block using the trackpad or pan with WASD, then press **V**. The nearest available robot for the selected job answers by name. Middle-click still works. On a controller, pan with the left stick and click the right stick to send a worker. Hold the paint or erase button for larger zones. Switch jobs with Tab or the indicated controller button. Press **B** on the keyboard to return to Lumi. The new Mac build includes the V shortcut. In the older Windows and Linux build, use middle-click.
 
-On the branch after the Mac playtest, hold **X** to paint a priority zone and **C** to erase. Aim with the trackpad or pan with WASD. A remapped scoop or bale key can change the shortcut shown in Command view. In the ZIP use left and right drag for these two actions.
+On Mac, hold **X** to paint a priority zone and **C** to erase. Aim with the trackpad or pan with WASD. A remapped scoop or bale key can change the shortcut shown in Command view. Left and right drag work on all desktops. Aim away from the crew card and instructions to reach the ground.
 
-On the branch, try panning with WASD and then sliding one finger slowly across the trackpad. The target should move from the center to the pointer. If you assign keyboard shortcuts to Zoom in and Zoom out in Settings, try them with the map open. Close the map with **M** and check that your view of the yard stayed at the same distance.
+On Mac, try panning with WASD and then sliding one finger slowly across the trackpad. The target should move from the center to the pointer. If you assign keyboard shortcuts to Zoom in and Zoom out in Settings, try them with the map open. Close the map with **M** and check that your view of the yard stayed at the same distance.
 
 ## Good things to try in a first session
 
-- Watch the intro (Space skips it). Clean your first hex, press a bale, and sell it on the scale.
+- During the intro, **Space** pauses or resumes and **Esc** skips. Clean your first hex, press a bale, and sell it on the scale.
 - Buy an upgrade at the workbench in the shack.
 - Hire a Scoopie and a Haul Bug at the Bot Bay, then press **B**. Pick the cleaners and drag over hexes to send them there.
 - Open the map with **M**. Look for the two banks of the Wend and the next yard. Take the service road to Garden Row and hold **Shift** to boost once the road opens up. Your crew keeps selling bales while you travel.
-- At the rocket, press **E** to open the flight list. Use the arrow keys to select a stop, then **Return** on Mac or **Enter** on PC to confirm. You can also click **Fly**.
+- At the rocket, press **E** to open the flight list. Use the arrow keys to select a stop, then **Return** on Mac or **Enter** on PC to confirm. You can also click **Fly**. On Mac, when Verdance needs the Deep Drill, **Return** opens the planet map. Choose **Bases on this planet** if you want a local flight.
 - Wake the Gantry Crane and check the Fabricator price at the workbench. The table and each worker cost money separately. Buy the table, go to **Bot Bay → Fabricator** and start the line. The reserve starts on. Watch the first automatic worker head to its job.
 - Settings (Esc, then Settings) covers volume, quality, fullscreen, mouse sensitivity and more.
 
-The playtest ZIPs predate a fix at the Landing Yard water tower. Give the trough between the front legs a wide berth. If Lumi gets stuck there, the [latest branch](#run-the-latest-branch-in-godot) can resume that save with room to move.
+The older Windows and Linux playtest predates a fix at the Landing Yard water tower. Give the trough between the front legs a wide berth. If Lumi gets stuck there, the [latest branch](#run-the-latest-branch-in-godot) can resume that save with room to move.
 
 ## Saves
 

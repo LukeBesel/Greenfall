@@ -63,6 +63,31 @@ projects 218.8 active minutes for the regular direct route. The gap
 between that estimate and the keyboard run needs a first-time human
 playtest before changing prices or adding more required clears.
 
+### How much do random Parts help?
+
+Run `python3 tools/verdance_pace.py --cells 8727 --part-drop-runs 100`.
+This repeats the direct route with the same measured opening. Starting
+after the first hire, each 1.22 units scooped by hand gets a 0.746%
+chance of a bonus, based on the junk mix, metal and electronics drop
+rates and rarity payouts. The normal salvage credit still applies.
+The model treats bites independently even when several would come
+from one piece. It excludes digging and random drops from crew work.
+
+| Milestone in active minutes | Without bonus | Median of 100 seeds | 10th to 90th percentile |
+|---|---:|---:|---:|
+| First Haul Bug | 39.1 | 35.1 | 30.6–38.1 |
+| Workshop | 55.6 | 48.9 | 48.1–51.1 |
+| 15% survey | 218.3 | 216.1 | 215.6–216.6 |
+| Mk V purchased | 218.8 | 216.6 | 216.1–217.1 |
+
+The median Parts balance when saving for the Workshop was 17. The
+10th and 90th percentiles were 0 and 104. Two [earned walks](qa/verdance_opening.md#from-the-haul-bug-to-the-workshop)
+had 5 and 156 Parts after hiring the driver. The walk with five Parts also
+searched for buried finds. Random Parts affect the first purchases
+more than the departure time in this model. That still leaves a large
+gap to the optimized run. Check how a new player finds the bridge,
+hires drivers and starts automatic assembly before changing prices.
+
 ## Through Stack Works and back
 
 A controller run chained earned saves from a fresh game through both Wend banks, the failed climb and all six main bases. At Stack Works the clock read 84.0 game minutes, with 445 of 8,727 blocks clean. The first flight opened at 1,310 blocks and 105.9 minutes. The player paid 1,200,000 cubes and 300 Parts at 106.3 and returned from Ochre at 106.4. The before and after counts include crew work during the walk to the rocket.
