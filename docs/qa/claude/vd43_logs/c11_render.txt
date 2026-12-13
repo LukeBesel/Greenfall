@@ -1,0 +1,110 @@
+[vd43] site VerdanceSite_start_yard, furniture /root/Slice/Globe/Sites/StartSite/Site_start_yard_0/Content/VerdanceSite_start_yard/Furniture, sidewalk top 0.02 m, Lumi 0.5 m from the site's middle
+[vd43] town: 313144 wreck vertices, 99 car collider boxes (c11b84d9 baked wreck meshes; repaired pose not in snapshot)
+[vd43] town #1 kerb now body corners (stripped): corners off the ground [+0.021, +0.096, +0.098, +0.174] (lowest +0.021, highest +0.174); against the layout [+0.021, +0.097, +0.098, +0.174] over ["road", "road", "road", "road"]
+[vd43] town #2 kerb now body corners (stripped): corners off the ground [+0.130, +0.102, +0.096, +0.068] (lowest +0.068, highest +0.130); against the layout [+0.130, +0.102, +0.096, +0.068] over ["road", "road", "road", "road"]
+[vd43] town #4 kerb now body corners (stripped): corners off the ground [+0.016, +0.080, +0.116, +0.180] (lowest +0.016, highest +0.180); against the layout [+0.016, +0.080, +0.116, +0.180] over ["road", "road", "road", "road"]
+[vd43] town #6 kerb now body corners (stripped): corners off the ground [+0.222, +0.126, +0.066, -0.030] (lowest -0.030, highest +0.222); against the layout [+0.222, +0.127, +0.066, -0.030] over ["road", "road", "road", "road"]
+[vd43] town #12 roof now tyres: tyre bottoms off the ground [+0.770, +0.740, +0.740, +0.740] (lowest +0.740, highest +0.770); against the layout [+0.770, +0.740, +0.740, +0.740] over ["road", "road", "road", "road"]
+[vd43] town #19 kerb now body corners (stripped): corners off the ground [+0.109, +0.059, +0.138, +0.088] (lowest +0.059, highest +0.138); against the layout [+0.109, +0.059, +0.138, +0.088] over ["road", "road", "road", "road"]
+[vd43] town #20 kerb now body corners (stripped): corners off the ground [+0.077, +0.058, +0.140, +0.121] (lowest +0.058, highest +0.140); against the layout [+0.077, +0.058, +0.140, +0.122] over ["road", "road", "road", "road"]
+[vd43] town #22 kerb now body corners (stripped): corners off the ground [+0.041, +0.120, +0.075, +0.154] (lowest +0.041, highest +0.154); against the layout [+0.041, +0.120, +0.075, +0.155] over ["road", "road", "road", "road"]
+[vd43] town #30 kerb now body corners (stripped): corners off the ground [+0.071, -0.024, +0.216, +0.121] (lowest -0.024, highest +0.216); against the layout [+0.071, -0.024, +0.216, +0.121] over ["road", "road", "road", "road"]
+[vd43] town #34 kerb now body corners (stripped): corners off the ground [-0.001, +0.008, +0.188, +0.198] (lowest -0.001, highest +0.198); against the layout [-0.001, +0.008, +0.189, +0.198] over ["road", "road", "road", "road"]
+[vd43] town #37 roof now tyres: tyre bottoms off the ground [+0.820, +0.790, +0.820, +0.790] (lowest +0.790, highest +0.820); against the layout [+0.820, +0.790, +0.820, +0.790] over ["road", "road", "road", "road"]
+[vd43] town #40 kerb now body corners (stripped): corners off the ground [+0.118, +0.217, -0.025, +0.074] (lowest -0.025, highest +0.217); against the layout [+0.118, +0.217, -0.025, +0.074] over ["road", "road", "road", "road"]
+[vd43] town #41 kerb now body corners (stripped): corners off the ground [+0.168, +0.213, -0.019, +0.027] (lowest -0.019, highest +0.213); against the layout [+0.168, +0.213, -0.018, +0.027] over ["road", "road", "road", "road"]
+[vd43] town #42 kerb now body corners (stripped): corners off the ground [+0.235, +0.160, +0.032, -0.043] (lowest -0.043, highest +0.235); against the layout [+0.235, +0.161, +0.032, -0.043] over ["road", "road", "road", "road"]
+[vd43] town #44 kerb now body corners (stripped): corners off the ground [-0.017, +0.004, +0.191, +0.212] (lowest -0.017, highest +0.212); against the layout [-0.017, +0.004, +0.192, +0.212] over ["road", "road", "road", "road"]
+[vd43] town #49 kerb now body corners (stripped): corners off the ground [+0.157, +0.058, +0.136, +0.037] (lowest +0.037, highest +0.157); against the layout [+0.158, +0.059, +0.136, +0.037] over ["road", "road", "road", "road"]
+[vd43] town #55 roof now tyres: tyre bottoms off the ground [+0.820, +0.790, +0.820, +0.790] (lowest +0.790, highest +0.820); against the layout [+0.820, +0.790, +0.820, +0.790] over ["road", "road", "road", "road"]
+[vd43] town #59 kerb now body corners (stripped): corners off the ground [+0.156, +0.213, -0.018, +0.038] (lowest -0.018, highest +0.213); against the layout [+0.156, +0.213, -0.018, +0.038] over ["road", "road", "road", "road"]
+[vd43] town #60 roof now tyres: tyre bottoms off the ground [+0.790, +0.820, +0.820, +0.790] (lowest +0.790, highest +0.820); against the layout [+0.790, +0.820, +0.820, +0.790] over ["road", "road", "road", "road"]
+[vd43] town #69 kerb now body corners (stripped): corners off the ground [+0.177, +0.108, +0.088, +0.018] (lowest +0.018, highest +0.177); against the layout [+0.177, +0.108, +0.088, +0.019] over ["road", "road", "road", "road"]
+[vd43] town #72 roof now tyres: tyre bottoms off the ground [+0.740, +0.770, +0.740, +0.740] (lowest +0.740, highest +0.770); against the layout [+0.740, +0.770, +0.740, +0.740] over ["road", "road", "road", "road"]
+[vd43] town #74 kerb now body corners (stripped): corners off the ground [+0.034, +0.080, +0.117, +0.163] (lowest +0.034, highest +0.163); against the layout [+0.034, +0.080, +0.117, +0.163] over ["road", "road", "road", "road"]
+[vd43] town #75 kerb now body corners (stripped): corners off the ground [+0.146, +0.095, +0.102, +0.051] (lowest +0.051, highest +0.146); against the layout [+0.146, +0.095, +0.102, +0.051] over ["road", "road", "road", "road"]
+[vd43] town #77 roof now tyres: tyre bottoms off the ground [+0.740, +0.770, +0.740, +0.740] (lowest +0.740, highest +0.770); against the layout [+0.740, +0.770, +0.740, +0.740] over ["road", "road", "road", "road"]
+[vd43] town #79 kerb now body corners (stripped): corners off the ground [+0.059, -0.032, +0.224, +0.132] (lowest -0.032, highest +0.224); against the layout [+0.060, -0.032, +0.224, +0.132] over ["road", "road", "road", "road"]
+[vd43] town #84 kerb now body corners (stripped): corners off the ground [+0.113, +0.154, +0.043, +0.084] (lowest +0.043, highest +0.154); against the layout [+0.113, +0.154, +0.043, +0.084] over ["road", "road", "road", "road"]
+[vd43] town #86 kerb now body corners (stripped): corners off the ground [+0.120, +0.076, +0.121, +0.078] (lowest +0.076, highest +0.121); against the layout [+0.120, +0.076, +0.122, +0.078] over ["road", "road", "road", "road"]
+[vd43] town #87 kerb now body corners (stripped): corners off the ground [+0.086, +0.014, +0.181, +0.108] (lowest +0.014, highest +0.181); against the layout [+0.087, +0.014, +0.181, +0.108] over ["road", "road", "road", "road"]
+[vd43] town #95 lot now body corners (stripped): corners off the ground [+0.230, +0.177, +0.017, -0.036] (lowest -0.036, highest +0.230); against the layout [+0.230, +0.177, +0.017, -0.036] over ["lot", "lot", "lot", "lot"]
+[vd43] town kerb now wheels: 61 cars, contact -0.030 .. +0.000 m; 0 with a point more than 0.05 m off (0 sunk, 0 floating); 0 unmeasured
+[vd43] town kerb now stripped: 22 cars, contact -0.043 .. +0.235 m; 22 with a point more than 0.05 m off (0 sunk, 22 floating); 0 unmeasured
+[vd43] town roof now wheels: 6 cars, contact +0.740 .. +0.820 m; 6 with a point more than 0.05 m off (0 sunk, 6 floating); 0 unmeasured
+[vd43] town open now wheels: 4 cars, contact -0.030 .. -0.000 m; 0 with a point more than 0.05 m off (0 sunk, 0 floating); 0 unmeasured
+[vd43] town lot now wheels: 5 cars, contact -0.030 .. -0.000 m; 0 with a point more than 0.05 m off (0 sunk, 0 floating); 0 unmeasured
+[vd43] town lot now stripped: 1 cars, contact -0.036 .. +0.230 m; 1 with a point more than 0.05 m off (0 sunk, 1 floating); 0 unmeasured
+[vd43] shot kerb_stripped: car #42 at (1391.978, 272.1551, -1178.465)
+[vd43] shot /tmp/vd43/shots_c11/01_kerb_stripped_side0.png
+[vd43] shot /tmp/vd43/shots_c11/02_kerb_stripped_side1.png
+[vd43] shot kerb_wheels: car #21 at (1375.251, 280.8106, -1193.652)
+[vd43] shot /tmp/vd43/shots_c11/03_kerb_wheels_side0.png
+[vd43] shot /tmp/vd43/shots_c11/04_kerb_wheels_side1.png
+[vd43] shot lot_stripped: car #95 at (1316.793, 225.3225, -1267.209)
+[vd43] shot /tmp/vd43/shots_c11/05_lot_stripped_side0.png
+[vd43] shot /tmp/vd43/shots_c11/06_lot_stripped_side1.png
+[vd43] shot play: Lumi 3.5 m from car #42, camera 6.6 m from Lumi
+[vd43] shot /tmp/vd43/shots_c11/07_play_distance.png
+[vd43] hinterland: 188 car entries decided, 697 houses; nearest drive car 237 m from Lumi
+[vd43] hinterland: Lumi placed 5.5 m from that car
+[vd43] hinterland: /root/Slice/Hinterland/Prop_car, 92 cars drawn within 320 m of Lumi
+[vd43] hinterland #2 drive now tyres: tyre bottoms off the ground [+0.100, -0.009, +0.024, -0.099] (lowest -0.099, highest +0.100) tilt 0.2 deg, house 6.3 m, 152 m from Lumi
+[vd43] hinterland #3 drive now tyres: tyre bottoms off the ground [+0.022, -0.078, +0.072, -0.025] (lowest -0.078, highest +0.072) tilt 0.2 deg, house 6.3 m, 88 m from Lumi
+[vd43] hinterland #5 drive now tyres: tyre bottoms off the ground [+0.051, -0.081, +0.089, -0.051] (lowest -0.081, highest +0.089) tilt 0.2 deg, house 6.3 m, 269 m from Lumi
+[vd43] hinterland #6 drive now tyres: tyre bottoms off the ground [+0.084, -0.111, +0.118, -0.079] (lowest -0.111, highest +0.118) tilt 0.2 deg, house 6.3 m, 299 m from Lumi
+[vd43] hinterland #7 drive now tyres: tyre bottoms off the ground [-0.062, +0.147, -0.151, +0.063] (lowest -0.151, highest +0.147) tilt 0.2 deg, house 6.3 m, 257 m from Lumi
+[vd43] hinterland #8 drive now tyres: tyre bottoms off the ground [-0.071, +0.040, -0.037, +0.072] (lowest -0.071, highest +0.072) tilt 0.2 deg, house 6.3 m, 5 m from Lumi
+[vd43] hinterland #9 drive now tyres: tyre bottoms off the ground [-0.046, +0.032, -0.025, +0.059] (lowest -0.046, highest +0.059) tilt 0.2 deg, house 6.3 m, 213 m from Lumi
+[vd43] hinterland #15 drive now tyres: tyre bottoms off the ground [+0.098, -0.089, +0.083, -0.097] (lowest -0.097, highest +0.098) tilt 0.2 deg, house 6.3 m, 261 m from Lumi
+[vd43] hinterland #16 drive now tyres: tyre bottoms off the ground [+0.087, +0.025, -0.025, -0.082] (lowest -0.082, highest +0.087) tilt 0.2 deg, house 6.3 m, 276 m from Lumi
+[vd43] hinterland #22 drive now tyres: tyre bottoms off the ground [-0.001, +0.049, -0.053, -0.006] (lowest -0.053, highest +0.049) tilt 0.2 deg, house 6.3 m, 233 m from Lumi
+[vd43] hinterland #26 drive now tyres: tyre bottoms off the ground [+0.048, -0.067, +0.065, -0.050] (lowest -0.067, highest +0.065) tilt 0.2 deg, house 6.3 m, 132 m from Lumi
+[vd43] hinterland #28 drive now tyres: tyre bottoms off the ground [+0.057, -0.014, +0.022, -0.062] (lowest -0.062, highest +0.057) tilt 0.2 deg, house 6.3 m, 300 m from Lumi
+[vd43] hinterland #30 drive now tyres: tyre bottoms off the ground [-0.055, +0.014, -0.014, +0.064] (lowest -0.055, highest +0.064) tilt 0.2 deg, house 6.3 m, 172 m from Lumi
+[vd43] hinterland #33 drive now tyres: tyre bottoms off the ground [+0.075, -0.021, +0.026, -0.066] (lowest -0.066, highest +0.075) tilt 0.2 deg, house 6.3 m, 77 m from Lumi
+[vd43] hinterland #34 drive now tyres: tyre bottoms off the ground [-0.041, +0.063, -0.059, +0.047] (lowest -0.059, highest +0.063) tilt 0.2 deg, house 6.3 m, 84 m from Lumi
+[vd43] hinterland #35 drive now tyres: tyre bottoms off the ground [-0.050, +0.062, -0.066, +0.044] (lowest -0.066, highest +0.062) tilt 0.2 deg, house 6.3 m, 93 m from Lumi
+[vd43] hinterland #38 drive now tyres: tyre bottoms off the ground [+0.040, +0.081, -0.079, -0.030] (lowest -0.079, highest +0.081) tilt 0.2 deg, house 6.3 m, 99 m from Lumi
+[vd43] hinterland #40 drive now tyres: tyre bottoms off the ground [-0.020, +0.063, -0.062, +0.020] (lowest -0.062, highest +0.063) tilt 0.2 deg, house 6.3 m, 243 m from Lumi
+[vd43] hinterland #41 drive now tyres: tyre bottoms off the ground [-0.119, +0.143, -0.135, +0.110] (lowest -0.135, highest +0.143) tilt 0.2 deg, house 6.3 m, 179 m from Lumi
+[vd43] hinterland #42 drive now tyres: tyre bottoms off the ground [-0.012, +0.082, -0.081, +0.013] (lowest -0.081, highest +0.082) tilt 0.2 deg, house 6.3 m, 133 m from Lumi
+[vd43] hinterland #44 drive now tyres: tyre bottoms off the ground [+0.016, -0.054, +0.051, -0.021] (lowest -0.054, highest +0.051) tilt 0.2 deg, house 6.3 m, 112 m from Lumi
+[vd43] hinterland #45 drive now tyres: tyre bottoms off the ground [-0.052, +0.027, -0.021, +0.060] (lowest -0.052, highest +0.060) tilt 0.2 deg, house 6.3 m, 250 m from Lumi
+[vd43] hinterland #47 drive now tyres: tyre bottoms off the ground [-0.036, +0.158, -0.158, +0.037] (lowest -0.158, highest +0.158) tilt 0.2 deg, house 6.4 m, 157 m from Lumi
+[vd43] hinterland #48 drive now tyres: tyre bottoms off the ground [+0.050, +0.030, -0.030, -0.050] (lowest -0.050, highest +0.050) tilt 0.2 deg, house 6.3 m, 159 m from Lumi
+[vd43] hinterland #50 drive now tyres: tyre bottoms off the ground [-0.048, -0.000, +0.015, +0.067] (lowest -0.048, highest +0.067) tilt 0.2 deg, house 6.3 m, 147 m from Lumi
+[vd43] hinterland #51 drive now tyres: tyre bottoms off the ground [+0.007, +0.065, -0.052, +0.001] (lowest -0.052, highest +0.065) tilt 0.2 deg, house 6.3 m, 133 m from Lumi
+[vd43] hinterland #53 drive now tyres: tyre bottoms off the ground [-0.043, +0.056, -0.039, +0.048] (lowest -0.043, highest +0.056) tilt 0.2 deg, house 6.3 m, 256 m from Lumi
+[vd43] hinterland #54 drive now tyres: tyre bottoms off the ground [+0.076, -0.111, +0.107, -0.080] (lowest -0.111, highest +0.107) tilt 0.2 deg, house 6.3 m, 310 m from Lumi
+[vd43] hinterland #55 drive now tyres: tyre bottoms off the ground [-0.071, -0.034, +0.038, +0.068] (lowest -0.071, highest +0.068) tilt 0.2 deg, house 6.3 m, 255 m from Lumi
+[vd43] hinterland #56 field now tyres: tyre bottoms off the ground [-0.047, +0.055, -0.029, +0.068] (lowest -0.047, highest +0.068) tilt 0.0 deg, house 31.7 m, 215 m from Lumi
+[vd43] hinterland #57 drive now tyres: tyre bottoms off the ground [-0.054, +0.069, -0.069, +0.063] (lowest -0.069, highest +0.069) tilt 0.2 deg, house 6.3 m, 168 m from Lumi
+[vd43] hinterland #59 drive now tyres: tyre bottoms off the ground [-0.069, +0.006, -0.008, +0.079] (lowest -0.069, highest +0.079) tilt 0.2 deg, house 6.3 m, 188 m from Lumi
+[vd43] hinterland #60 drive now tyres: tyre bottoms off the ground [-0.027, +0.064, -0.082, +0.019] (lowest -0.082, highest +0.064) tilt 0.2 deg, house 6.3 m, 308 m from Lumi
+[vd43] hinterland #63 drive now tyres: tyre bottoms off the ground [+0.054, -0.044, +0.055, -0.044] (lowest -0.044, highest +0.055) tilt 0.2 deg, house 6.2 m, 198 m from Lumi
+[vd43] hinterland #66 drive now tyres: tyre bottoms off the ground [+0.032, +0.063, -0.063, -0.025] (lowest -0.063, highest +0.063) tilt 0.2 deg, house 6.3 m, 224 m from Lumi
+[vd43] hinterland #67 drive now tyres: tyre bottoms off the ground [-0.016, +0.108, -0.107, +0.010] (lowest -0.107, highest +0.108) tilt 0.2 deg, house 6.3 m, 267 m from Lumi
+[vd43] hinterland #69 drive now tyres: tyre bottoms off the ground [+0.030, -0.049, +0.059, -0.026] (lowest -0.049, highest +0.059) tilt 0.2 deg, house 6.3 m, 211 m from Lumi
+[vd43] hinterland #70 drive now tyres: tyre bottoms off the ground [+0.073, -0.023, +0.025, -0.069] (lowest -0.069, highest +0.073) tilt 0.2 deg, house 6.3 m, 305 m from Lumi
+[vd43] hinterland #72 drive now tyres: tyre bottoms off the ground [+0.119, -0.067, +0.059, -0.133] (lowest -0.133, highest +0.119) tilt 0.2 deg, house 6.2 m, 235 m from Lumi
+[vd43] hinterland #75 drive now tyres: tyre bottoms off the ground [-0.024, +0.051, -0.049, +0.029] (lowest -0.049, highest +0.051) tilt 0.2 deg, house 6.3 m, 302 m from Lumi
+[vd43] hinterland #77 drive now tyres: tyre bottoms off the ground [+0.011, +0.075, -0.070, -0.001] (lowest -0.070, highest +0.075) tilt 0.2 deg, house 6.3 m, 277 m from Lumi
+[vd43] hinterland #81 drive now tyres: tyre bottoms off the ground [+0.057, +0.007, +0.009, -0.044] (lowest -0.044, highest +0.057) tilt 0.2 deg, house 6.3 m, 301 m from Lumi
+[vd43] hinterland #82 field now tyres: tyre bottoms off the ground [-0.018, +0.097, -0.086, +0.033] (lowest -0.086, highest +0.097) tilt 0.0 deg, house 15.8 m, 313 m from Lumi
+[vd43] hinterland #83 drive now tyres: tyre bottoms off the ground [-0.038, +0.053, -0.056, +0.038] (lowest -0.056, highest +0.053) tilt 0.2 deg, house 6.2 m, 279 m from Lumi
+[vd43] hinterland #85 drive now tyres: tyre bottoms off the ground [+0.003, +0.059, -0.055, -0.005] (lowest -0.055, highest +0.059) tilt 0.2 deg, house 6.3 m, 314 m from Lumi
+[vd43] hinterland #87 drive now tyres: tyre bottoms off the ground [+0.019, -0.065, +0.066, -0.021] (lowest -0.065, highest +0.066) tilt 0.2 deg, house 6.3 m, 297 m from Lumi
+[vd43] hinterland #89 field now tyres: tyre bottoms off the ground [+0.021, +0.054, -0.049, -0.016] (lowest -0.049, highest +0.054) tilt 0.0 deg, house 18.3 m, 310 m from Lumi
+[vd43] hinterland #90 field now tyres: tyre bottoms off the ground [+0.017, -0.068, +0.085, +0.006] (lowest -0.068, highest +0.085) tilt 0.0 deg, house 16.2 m, 315 m from Lumi
+[vd43] hinterland #91 drive now tyres: tyre bottoms off the ground [+0.061, -0.052, +0.046, -0.073] (lowest -0.073, highest +0.061) tilt 0.2 deg, house 6.3 m, 319 m from Lumi
+[vd43] hinterland drive now wheels: 86 cars, contact -0.158 .. +0.158 m; 45 with a point more than 0.05 m off (37 sunk, 44 floating); 0 unmeasured
+[vd43] hinterland field now wheels: 6 cars, contact -0.086 .. +0.097 m; 4 with a point more than 0.05 m off (2 sunk, 4 floating); 0 unmeasured
+[vd43] shot drive: car #47 (drive) at (1601.429, 235.4637, -878.5404)
+[vd43] shot /tmp/vd43/shots_c11/08_drive_side0.png
+[vd43] shot /tmp/vd43/shots_c11/09_drive_side1.png
+[vd43] notes: 0
+[vd43] FAIL (3 faults)
+[vd43] FAULT town kerb now stripped: contact -0.043 .. +0.235 m (beyond 0.10 m)
+[vd43] FAULT town lot now stripped: contact -0.036 .. +0.230 m (beyond 0.10 m)
+[vd43] FAULT hinterland drive now wheels: contact -0.158 .. +0.158 m (beyond 0.10 m)
