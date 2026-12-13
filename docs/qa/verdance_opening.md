@@ -100,6 +100,40 @@ that Juno's first line asks for one clear. At the final wake step the
 same subtitle slot should explain that bales will be worth 3.5× as much.
 The subsequent lift coil reveal still belongs to the story.
 
+### From Gantry to all six crews
+
+The December 13 run continued the lift coil route through each save with
+`--walk-opening-route=4 --walk-opening-fabricator`, then orders 5 and 6.
+The script used the controller at 4× with the 320 ms reaction setting.
+Every answered press in these three legs scored Perfect. The counts are
+observations from an optimized route. A first-time player still needs to
+test whether the menu decisions and time between upgrades feel right.
+
+| At the wake | Game minutes | Clean blocks | Fleet | Built automatically | Next order in progress |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Signal Heights | 66.0 | 131 | 11 | 1 | Haul Bug 72% |
+| Fairground | 74.3 | 237 | 17 | 5 | Scoopie 85% |
+| Stack Works | 84.0 | 445 | 24 | 10 | Haul Bug 69% |
+
+The table at Gantry cost 5,000 cubes and 200 Parts. Its first Bay visit
+opened the paused mix. Confirm highlighted Start, and the next press
+started the line. The Depot cost 9,000 cubes and 350 Parts. The line
+kept savings on. Both subsequent reloads finished the paid worker once
+and delivered it to the expected roster slot. The six wakes left 865
+more blocks before launch at the survey size shown at Stack Works.
+
+Three details to check in the next desktop playtest came from that run.
+
+- At Signal Heights, the Request Board tip used to arrive before a bench
+  existed. Check for it after building a bench and earning the purchase
+  price, including any Parts. Buying the board first should retire the tip.
+- At half charge, listen for WREN as Lumi brightens. With speech captions
+  on, her line should own the slot. With captions off, the 50% notice
+  should replace it.
+- Two Haul Bugs had the same name at different bases. The older save
+  keeps both. New workers should have distinct names in the Bay and
+  delivery receipts, including automatic deliveries to a remote base.
+
 ### On the way to the scale
 
 1. Carry a bale from the east bank with the Wend open. Follow Juno to the ramp, cross and watch the target return to the scale. Repair an east-bank outpost and repeat nearby. The working local scale should win.

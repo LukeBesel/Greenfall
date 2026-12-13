@@ -188,10 +188,27 @@ func set_banks(shore_version: int, town: Bellford) -> void:
 
 # --- Spawning, queries ----------------------------------------------------------------------
 
+## The Bay rolls a name and the Fabricator counts workers. A collision
+## advances only the suffix, leaving the next roll and roster slot alone.
+## Explicit names (including repeats in old saves) bypass this check.
+func generated_name(stem: String, serial: int, padded := false) -> String:
+	var pattern := "%s-%02d" if padded else "%s-%d"
+	var candidate := pattern % [stem, serial]
+	if planet_id != "verdance":
+		return candidate
+	var used := {}
+	for u: Dictionary in units:
+		used[u["name"]] = true
+	while used.has(candidate):
+		serial += 1
+		candidate = pattern % [stem, serial]
+	return candidate
+
+
 ## Assign a Multibot's job before the robot joins the crew or gets its role badge.
 func spawn(type_id: String, tier: int, cell: int, hub: int = -1, p_name: String = "", assigned: String = "", start_dir: Vector3 = Vector3.ZERO) -> Dictionary:
 	if p_name == "":
-		p_name = "%s-%d" % [Fleet.NAMES[_names % Fleet.NAMES.size()], _names]
+		p_name = generated_name(Fleet.NAMES[_names % Fleet.NAMES.size()], _names)
 	_names += 1
 	var d: Vector3 = _free_spot(start_dir if start_dir != Vector3.ZERO else grid.centers[cell])
 	var u: Dictionary = {"name": p_name, "type": type_id, "tier": tier, "role": SphereRobotKinds.role_of(type_id, assigned),

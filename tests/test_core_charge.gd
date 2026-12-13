@@ -97,6 +97,35 @@ func test_store_never_drops_and_records_beats_once() -> void:
 	assert_eq(CoreCharge.beats_done(), [25, 50, 75, 100])
 
 
+func test_half_charge_has_one_visible_announcement(captions: bool = use_parameters([true, false])) -> void:
+	var previous := Settings.subtitles_enabled
+	Settings.subtitles_enabled = captions
+	var core: CoreCharge = autofree(CoreCharge.new())
+	var radio := Wren.new()
+	add_child_autofree(radio)
+	var speech: Array[String] = []
+	var notices: Array[String] = []
+	radio.line_out.connect(func(line: String, _stage: int) -> void: speech.append(line))
+	var note := func(line: String, kind: String) -> void:
+		if kind == "story":
+			notices.append(line)
+	EventBus.toast.connect(note)
+	GameState.flags["signal_tower"] = 2
+	core._announce_glow(radio)
+	assert_eq(speech.size(), 1)
+	assert_string_contains(speech.front(), "Half charged")
+	assert_eq(notices.size(), 0 if captions else 1)
+	GameState.flags["signal_tower"] = 0
+	notices.clear()
+	core._announce_glow(radio)
+	assert_eq(speech.size(), 1)
+	assert_eq(notices.size(), 1)
+	assert_string_contains(notices.front(), "50%")
+	assert_false(GameState.flags.has("wren_backlog"), "never replay this before a later goal")
+	EventBus.toast.disconnect(note)
+	Settings.subtitles_enabled = previous
+
+
 func test_glow_brightens_after_half_charge() -> void:
 	assert_eq(CoreCharge.glow_for_flags(), CoreCharge.GLOW_DIM)
 	CoreCharge.store(0.5)

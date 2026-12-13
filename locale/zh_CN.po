@@ -547,7 +547,7 @@ msgstr "鸟儿们觉得你还不错。面包屑袋已加入你的收藏。"
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "这只猫认定你是她的了。来认识一下%s吧。她现在住在这个基地。"
 
-#: fauna/fauna.gd:2948 ui/subtitles.gd:778
+#: fauna/fauna.gd:2948 ui/subtitles.gd:784
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "新发现：%s。已收入图鉴。"
 
@@ -1969,27 +1969,27 @@ msgstr "还记得花园甲板吗？你每块苗床都浇两遍，就为了保险
 msgid "Every patch you clean down there turns into a bed like these. You're not lost, Lumi. You're bringing it back."
 msgstr "你在下面清理的每一块地，都会变成这样的花床。你没有迷路，Lumi。你在让它重新活过来。"
 
-#: story/core_charge.gd:370
-msgid "Bloom Core 50%: Lumi's glow is back, brighter than it has been in years."
-msgstr "绽放核心 50%：Lumi 的光芒回来了，比这些年来都要亮。"
-
-#: story/core_charge.gd:372
+#: story/core_charge.gd:378
 msgid "Half charged. You're glowing, Lumi. Properly glowing. I'd forgotten you could be this bright."
 msgstr "充了一半。你在发光，Lumi。是真正地发光。我都忘了你能这么亮。"
 
-#: story/core_charge.gd:406
+#: story/core_charge.gd:381
+msgid "Bloom Core 50%: Lumi's glow is back, brighter than it has been in years."
+msgstr "绽放核心 50%：Lumi 的光芒回来了，比这些年来都要亮。"
+
+#: story/core_charge.gd:414
 msgid "That night..."
 msgstr "那天夜里……"
 
-#: story/core_charge.gd:430
+#: story/core_charge.gd:438
 msgid "Lumi, look up. That light. West to east, steady, not twinkling."
 msgstr "Lumi，抬头看。那道光。从西到东，平稳，不闪烁。"
 
-#: story/core_charge.gd:435
+#: story/core_charge.gd:443
 msgid "That's the Cradle. I can see your lamp from here. Can you see mine?"
 msgstr "那就是Cradle号。我在这里看得见你的灯。你能看见我的吗？"
 
-#: story/core_charge.gd:445
+#: story/core_charge.gd:453
 msgid "Bloom Core 75%. Look for the Cradle crossing the night sky."
 msgstr "绽放核心 75%。留意划过夜空的Cradle号。"
 
@@ -2914,7 +2914,7 @@ msgstr "Lumi，还记得最初那棵小草吗？快看看现在的地图 [%s]。
 msgid "%d achievements unlocked. See them in the Codex ({open_codex})."
 msgstr "已解锁 %d 个成就。在图鉴（{open_codex}）里查看。"
 
-#: systems/achievements.gd:206 ui/subtitles.gd:776
+#: systems/achievements.gd:206 ui/subtitles.gd:782
 msgid "Achievement: %s. %s"
 msgstr "成就：%s。%s"
 
@@ -3060,43 +3060,43 @@ msgstr "委托完成：%s。到工作台领取。"
 msgid "Requests complete. Claim your rewards at the workbench."
 msgstr "委托已完成。前往工作台领取奖励。"
 
-#: systems/contracts.gd:381
+#: systems/contracts.gd:398
 msgid "The Requests board is ready to build: workbench, Upgrades tab, Request Board."
 msgstr "委托板可以建造了：工作台，升级标签页，委托板。"
 
-#: systems/contracts.gd:390
+#: systems/contracts.gd:407
 msgid "New at the workbench: the Requests board. Small jobs, real rewards."
 msgstr "工作台新功能：委托板。小活儿，真奖励。"
 
-#: systems/contracts.gd:393
+#: systems/contracts.gd:410
 msgid "The signal tower can hear the Cradle's old work orders now. They are on the Requests board at the workbench."
 msgstr "信号塔现在能收到 Cradle号的旧工作单了。它们在工作台的委托板上。"
 
-#: systems/contracts.gd:498
+#: systems/contracts.gd:515
 msgid "Request done: %s."
 msgstr "委托已领取：%s。"
 
-#: systems/contracts.gd:542
+#: systems/contracts.gd:559
 msgid "Requests reward: %s. Paint your robots with it in the Locker."
 msgstr "委托奖励：%s。在储物柜里用它给机器人涂装。"
 
-#: systems/contracts.gd:545
+#: systems/contracts.gd:562
 msgid "Requests reward: %s. Fit it in the Locker."
 msgstr "委托奖励：%s。去储物柜装上。"
 
-#: systems/contracts.gd:549 systems/contracts.gd:563
+#: systems/contracts.gd:566 systems/contracts.gd:580
 msgid "Requests reward: %s."
 msgstr "委托奖励：%s。"
 
-#: systems/contracts.gd:571
+#: systems/contracts.gd:588
 msgid "Unknown item"
 msgstr "未知物品"
 
-#: systems/contracts.gd:584
+#: systems/contracts.gd:601
 msgid "Unlocks after %d requests"
 msgstr "完成 %d 个委托后解锁"
 
-#: systems/contracts.gd:585 ui/glim_panel.gd:404 ui/locker_panel.gd:249
+#: systems/contracts.gd:602 ui/glim_panel.gd:404 ui/locker_panel.gd:249
 #: ui/tunes_picker.gd:875
 msgid "Locked"
 msgstr "未解锁"

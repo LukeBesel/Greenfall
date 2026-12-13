@@ -547,7 +547,7 @@ msgstr "Os pássaros decidiram que você é gente boa. Saco de migalhas adiciona
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "A gata decidiu que você é dela. Conheça %s. Agora ela mora nesta base."
 
-#: fauna/fauna.gd:2948 ui/subtitles.gd:778
+#: fauna/fauna.gd:2948 ui/subtitles.gd:784
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "Novo avistamento: %s. Já está no Códice."
 
@@ -1978,27 +1978,27 @@ msgstr "Lembra do deck jardim? Você regava cada canteiro duas vezes, só para g
 msgid "Every patch you clean down there turns into a bed like these. You're not lost, Lumi. You're bringing it back."
 msgstr "Cada pedaço que você limpa lá embaixo vira um canteiro como estes. Você não está perdido, Lumi. Está trazendo tudo de volta."
 
-#: story/core_charge.gd:370
-msgid "Bloom Core 50%: Lumi's glow is back, brighter than it has been in years."
-msgstr "Núcleo Floral 50%: o brilho de Lumi voltou, mais forte do que em anos."
-
-#: story/core_charge.gd:372
+#: story/core_charge.gd:378
 msgid "Half charged. You're glowing, Lumi. Properly glowing. I'd forgotten you could be this bright."
 msgstr "Meia carga. Você está brilhando, Lumi. Brilhando de verdade. Eu tinha esquecido como você podia ser brilhante."
 
-#: story/core_charge.gd:406
+#: story/core_charge.gd:381
+msgid "Bloom Core 50%: Lumi's glow is back, brighter than it has been in years."
+msgstr "Núcleo Floral 50%: o brilho de Lumi voltou, mais forte do que em anos."
+
+#: story/core_charge.gd:414
 msgid "That night..."
 msgstr "Naquela noite..."
 
-#: story/core_charge.gd:430
+#: story/core_charge.gd:438
 msgid "Lumi, look up. That light. West to east, steady, not twinkling."
 msgstr "Lumi, olha para cima. Aquela luz. De oeste para leste, firme, sem piscar."
 
-#: story/core_charge.gd:435
+#: story/core_charge.gd:443
 msgid "That's the Cradle. I can see your lamp from here. Can you see mine?"
 msgstr "É o Berço. Daqui eu vejo sua luz. Consegue ver a minha?"
 
-#: story/core_charge.gd:445
+#: story/core_charge.gd:453
 msgid "Bloom Core 75%. Look for the Cradle crossing the night sky."
 msgstr "Núcleo Floral a 75%. Procure o Berço cruzando o céu à noite."
 
@@ -2923,7 +2923,7 @@ msgstr "Lembra daquela primeira folhinha de grama, Lumi? Olha o mapa agora [%s].
 msgid "%d achievements unlocked. See them in the Codex ({open_codex})."
 msgstr "%d conquistas desbloqueadas. Veja no Códice ({open_codex})."
 
-#: systems/achievements.gd:206 ui/subtitles.gd:776
+#: systems/achievements.gd:206 ui/subtitles.gd:782
 msgid "Achievement: %s. %s"
 msgstr "Conquista: %s. %s"
 
@@ -3069,43 +3069,43 @@ msgstr "Pedido concluído: %s. Receba na bancada."
 msgid "Requests complete. Claim your rewards at the workbench."
 msgstr "Pedidos concluídos. Pegue suas recompensas na bancada."
 
-#: systems/contracts.gd:381
+#: systems/contracts.gd:398
 msgid "The Requests board is ready to build: workbench, Upgrades tab, Request Board."
 msgstr "O quadro de pedidos já pode ser construído: bancada, aba Melhorias, Quadro de pedidos."
 
-#: systems/contracts.gd:390
+#: systems/contracts.gd:407
 msgid "New at the workbench: the Requests board. Small jobs, real rewards."
 msgstr "Novo na bancada: o quadro de pedidos. Trabalhos pequenos, recompensas de verdade."
 
-#: systems/contracts.gd:393
+#: systems/contracts.gd:410
 msgid "The signal tower can hear the Cradle's old work orders now. They are on the Requests board at the workbench."
 msgstr "A torre de sinal já capta as velhas ordens de serviço da Cradle. Elas estão no quadro de pedidos, na bancada."
 
-#: systems/contracts.gd:498
+#: systems/contracts.gd:515
 msgid "Request done: %s."
 msgstr "Pedido pago: %s."
 
-#: systems/contracts.gd:542
+#: systems/contracts.gd:559
 msgid "Requests reward: %s. Paint your robots with it in the Locker."
 msgstr "Recompensa de pedidos: %s. Pinte seus robôs com ela no Armário."
 
-#: systems/contracts.gd:545
+#: systems/contracts.gd:562
 msgid "Requests reward: %s. Fit it in the Locker."
 msgstr "Recompensa de pedidos: %s. Instale no Armário."
 
-#: systems/contracts.gd:549 systems/contracts.gd:563
+#: systems/contracts.gd:566 systems/contracts.gd:580
 msgid "Requests reward: %s."
 msgstr "Recompensa de pedidos: %s."
 
-#: systems/contracts.gd:571
+#: systems/contracts.gd:588
 msgid "Unknown item"
 msgstr "Item desconhecido"
 
-#: systems/contracts.gd:584
+#: systems/contracts.gd:601
 msgid "Unlocks after %d requests"
 msgstr "Libera após %d pedidos"
 
-#: systems/contracts.gd:585 ui/glim_panel.gd:404 ui/locker_panel.gd:249
+#: systems/contracts.gd:602 ui/glim_panel.gd:404 ui/locker_panel.gd:249
 #: ui/tunes_picker.gd:875
 msgid "Locked"
 msgstr "Bloqueado"

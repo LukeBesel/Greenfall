@@ -139,6 +139,47 @@ func test_bay_reports_the_actual_destination_and_last_three_workers_after_reload
 	await get_tree().process_frame  # Retire the replaced delivery rows.
 
 
+func test_fabricator_skips_taken_names_without_changing_saved_workers_or_slots() -> void:
+	var fab: BotFabricator = add_child_autofree(BotFabricator.new())
+	fab.set_process(false)
+	var sites := [{"cell": HOME}]
+	# Garden Row already had Fuse-11 when the Fabricator sent the
+	# driver in slot 11 to Landing Yard. Include an old duplicate too.
+	var saved_names := {5: "Fuse-11", 6: "Fuse-12", 8: "Fuse-11"}
+	for i: int in 11:
+		crew.spawn("haulbug", 0, AWAY, AWAY, saved_names.get(i, "Crew-%d" % i))
+	assert_true(BotFabricator.spawn_on_globe(crew, sites, "haulbug", 0, fab._record_delivery.bind(sites)))
+	var slip: Dictionary = BotFabricator.state("verdance").deliveries[0]
+	assert_eq(slip.name, "Fuse-13")
+	assert_eq(slip.slot, 11)
+	assert_eq(crew.spawn("scoopie", 0, HOME).name, "Grommet-12", "one serial per worker")
+	crew.from_dict(JSON.parse_string(JSON.stringify(crew.to_dict())))
+	assert_eq(crew.units[5].name, "Fuse-11")
+	assert_eq(crew.units[8].name, "Fuse-11", "Continue preserves old duplicates")
+	assert_true(is_same(fab._delivery_worker(crew, slip), crew.units[11]))
+
+
+func test_bay_hire_uses_a_free_name_across_yards_without_rerolling() -> void:
+	Research.grant("salvage_logic")
+	GameState.currencies = {"cubes": BigNum.from_float(1000.0), "parts": BigNum.from_float(100.0)}
+	crew.max_near = 0
+	var fleet := _fleet_at(HOME)
+	seed(4471)
+	var stem := Fleet.NAMES[randi() % Fleet.NAMES.size()]
+	var serial := randi() % 100
+	var following := randi()
+	crew.spawn("haulbug", 0, AWAY, AWAY, "%s-%02d" % [stem, serial])
+	watch_signals(EventBus)
+	seed(4471)
+	var hire := fleet.build("scoopie", crew.focus.global_position)
+	assert_eq(randi(), following, "a name collision consumes no extra random draws")
+	assert_not_null(hire)
+	var expected := "%s-%02d" % [stem, serial + 1]
+	assert_eq(crew.units[1].name, expected)
+	assert_eq(hire.robot_name, expected)
+	assert_signal_emitted_with_parameters(EventBus, "robot_built", [expected])
+
+
 func test_fabricated_hauler_joins_distant_scoopie_and_sells_its_bales() -> void:
 	crew.spawn("scoopie", 0, AWAY, AWAY)
 	BotFabricator.spawn_on_globe(crew, [{"cell": HOME}, {"cell": AWAY}], "haulbug", 0)

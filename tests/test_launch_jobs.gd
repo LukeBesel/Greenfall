@@ -7,9 +7,21 @@ const Jobs := preload("res://story/launch_jobs.gd")
 class Yard extends Node:
 	var contracts: Contracts
 	var patch: Patch
+	var orbit: SliceOrbit
+	var launching := false
+	var menu_open := false
+
+	func any_screen_open() -> bool:
+		return menu_open
 
 	func bench_pos() -> Vector3:
 		return Vector3(4, 5, 6)
+
+class Visit extends HubPurpose:
+	var bench: Variant
+
+	func bench_point() -> Variant:
+		return bench
 
 class Pilot extends Patch:
 	func _ready() -> void:
@@ -69,6 +81,76 @@ func _budget(cubes: float, parts: float) -> void:
 
 func _work(id: String = "pct_17", bench: bool = true, bay: bool = false) -> Dictionary:
 	return Jobs.funded(yard, id, drive, bench, bay, fleet)
+
+
+func test_request_hint_rechecks_the_yard_and_price_when_the_radio_is_free() -> void:
+	var previous_bar := Subtitles.current
+	var subtitles := Settings.subtitles_enabled
+	var bar: Subtitles = add_child_autofree(Subtitles.new())
+	bar.set_process(false)
+	Settings.subtitles_enabled = false  # optional speech off, shop notices still on
+	yard.orbit = autofree(SliceOrbit.new())
+	yard.orbit.hub_frame = autofree(HubFrame.new())
+	yard.orbit.hub_frame.hub = 0
+	var sites: OrbitSites = autofree(OrbitSites.new())
+	sites.so = yard.orbit
+	yard.orbit.sites = sites
+	sites.hop = autofree(HubHop.new())
+	var visit: Visit = autofree(Visit.new())
+	sites.purpose = visit
+	var cost := BenchTiers.next_cost()
+	GameState.currencies = {"cubes": BigNum.from_float(cost.cubes), "parts": BigNum.from_float(cost.parts)}
+	Camp.set_bench_ok(true)
+	watch_signals(EventBus)
+	# The last hub upgrade filled the radio slots. The next one comes
+	# free in flight, then the new yard has no workbench yet.
+	bar._starts.assign([0.0, 0.0, 0.0])
+	yard.contracts._process(0.5)
+	assert_false(GameState.flags.has("requests_bench_hint"))
+	sites.hop.flying = true
+	bar._clock = Subtitles.PACE_WINDOW_S + 1.0
+	yard.contracts._process(0.5)
+	sites.hop.flying = false
+	yard.orbit.hub_frame.hub = -1
+	yard.contracts._process(0.5)
+	yard.orbit.hub_frame.hub = 8
+	visit.site = 8
+	yard.contracts._process(0.5)
+	visit.bench = Vector3(8, 0, -7)
+	GameState.currencies.cubes = BigNum.from_float(cost.cubes - 1.0)
+	yard.contracts._process(0.5)
+	GameState.currencies.cubes = BigNum.from_float(cost.cubes)
+	GameState.currencies.parts = BigNum.from_float(cost.parts - 1.0)
+	yard.contracts._process(0.5)
+	GameState.currencies.parts = BigNum.from_float(cost.parts)
+	yard.launching = true
+	yard.contracts._process(0.5)
+	yard.launching = false
+	assert_signal_not_emitted(EventBus, "toast")
+	yard.contracts._process(0.5)
+	assert_true(GameState.flags.get("requests_bench_hint", false))
+	assert_false(GameState.flags.get("requests_unlocked", false))
+	assert_true(BenchTiers.can_buy(yard), "a hint buys nothing")
+	GameState.flags = JSON.parse_string(JSON.stringify(GameState.flags))
+	yard.contracts._process(0.5)
+	assert_signal_emit_count(EventBus, "toast", 1, "once across Continue")
+	Settings.subtitles_enabled = subtitles
+	Subtitles.current = previous_bar
+
+
+func test_buying_the_board_manually_skips_a_pending_build_hint() -> void:
+	_budget(0.0, 0.0)
+	Camp.set_bench_ok(true)
+	yard.menu_open = true
+	yard.contracts._process(0.5)
+	assert_false(GameState.flags.has("requests_bench_hint"))
+	assert_true(BenchTiers.buy(yard))
+	yard.contracts._process(0.5)
+	yard.menu_open = false
+	yard.contracts._process(0.5)
+	assert_true(GameState.flags.get("requests_unlocked", false))
+	assert_false(Contracts.slots().is_empty())
+	assert_false(GameState.flags.has("requests_bench_hint"), "already installed")
 
 
 func test_late_board_offer_needs_a_nearby_bench_a_small_price_and_every_flight_part() -> void:

@@ -98,7 +98,7 @@ func build(type_id: String, at: Vector3) -> Robot:
 	GameState.spend("parts", build_parts(type_id))
 	GameState.spend("cubes", build_cost(type_id))
 	var cell: int = crew.grid.cell_at(at) if at != Vector3.ZERO else crew.depot_of(crew.hub_cell)
-	var rname: String = NAMES[randi() % NAMES.size()] + "-%02d" % (randi() % 100)
+	var rname := crew.generated_name(NAMES[randi() % NAMES.size()], randi() % 100, true)
 	# Match the actual Bay that sold this worker. Its cell centre can be
 	# across the street. Kits and purchases from other points stay there.
 	var first := Once.take("first_robot_rollout")

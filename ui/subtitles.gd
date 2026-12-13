@@ -651,11 +651,17 @@ func _fit_width() -> void:
 ## Directions are ephemeral. Juno waits for a free slot and checks the
 ## live objective again instead of queuing instructions behind radio scenes.
 func guide_ready() -> bool:
-	if Loader.active or not Settings.subtitles_enabled or not visible or _under_screen or film_holds_toasts:
+	return Settings.subtitles_enabled and story_toast_ready()
+
+
+## Story notices and Juno share the same pacing. Turning off spoken
+## subtitles leaves workbench notices on.
+func story_toast_ready() -> bool:
+	if Loader.active or not visible or _under_screen or film_holds_toasts:
 		return false
 	if _phase != 0 or not _queue.is_empty() or not _held_toasts.is_empty() or hushed() or _is_low():
 		return false
-	return pace_wait({"speaker": "glim"}, _starts, _last_hint, _clock) <= 0.0
+	return pace_wait({"speaker": "toast:story"}, _starts, _last_hint, _clock) <= 0.0
 
 
 ## A voluntary flight hint needs two free starts. The warning in the

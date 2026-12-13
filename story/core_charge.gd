@@ -367,10 +367,18 @@ func _beat_glow() -> void:
 	Vfx.burst("sparkle", p + gu * 0.6, Color(0.7, 1.0, 0.6), 1.0)
 	Audio.play("fanfare", 1.3, -10.0)
 	if Homeward.current_planet() == 0:
-		EventBus.toast.emit(tr("Bloom Core 50%: Lumi's glow is back, brighter than it has been in years."), "story")
-		if world.get("wren") != null:
-			world.wren.line_started.emit(tr("Half charged. You're glowing, Lumi. Properly glowing. I'd forgotten you could be this bright."), 2)
+		_announce_glow(world.get("wren") as Wren)
 	await get_tree().create_timer(2.0).timeout
+
+
+## Let WREN carry this moment. Without a signal or captions, keep the
+## milestone readable in the same slot as the quarter-charge fallback.
+func _announce_glow(radio: Wren) -> void:
+	if radio and radio.awake():
+		radio.line_started.emit(tr("Half charged. You're glowing, Lumi. Properly glowing. I'd forgotten you could be this bright."), 2)
+		if Settings.subtitles_enabled:
+			return
+	EventBus.toast.emit(tr("Bloom Core 50%: Lumi's glow is back, brighter than it has been in years."), "story")
 
 
 # --- 75%: the ark crosses the night sky ---------------------------------------------------

@@ -547,7 +547,7 @@ msgstr "鳥たちはきみを気に入ったみたい。パンくず袋をコレ
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "このネコはきみを自分のものだと決めたらしい。%s だよ。これからはこの基地で暮らすって。"
 
-#: fauna/fauna.gd:2948 ui/subtitles.gd:778
+#: fauna/fauna.gd:2948 ui/subtitles.gd:784
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "新しく発見：%s。図鑑に追加されたよ。"
 
@@ -1969,27 +1969,27 @@ msgstr "庭園デッキのこと、覚えてる？念のためにって、どの
 msgid "Every patch you clean down there turns into a bed like these. You're not lost, Lumi. You're bringing it back."
 msgstr "きみが下で きれいにした場所は、どこも こんな花壇になる。迷子なんかじゃないよ、Lumi。きみが取り戻しているんだ。"
 
-#: story/core_charge.gd:370
-msgid "Bloom Core 50%: Lumi's glow is back, brighter than it has been in years."
-msgstr "ブルームコア 50%：Lumi の輝きが戻った。ここ何年でいちばん明るい。"
-
-#: story/core_charge.gd:372
+#: story/core_charge.gd:378
 msgid "Half charged. You're glowing, Lumi. Properly glowing. I'd forgotten you could be this bright."
 msgstr "半分充電。光ってるよ、Lumi。ちゃんと光ってる。こんなに明るくなれるの、忘れてた。"
 
-#: story/core_charge.gd:406
+#: story/core_charge.gd:381
+msgid "Bloom Core 50%: Lumi's glow is back, brighter than it has been in years."
+msgstr "ブルームコア 50%：Lumi の輝きが戻った。ここ何年でいちばん明るい。"
+
+#: story/core_charge.gd:414
 msgid "That night..."
 msgstr "あの夜……"
 
-#: story/core_charge.gd:430
+#: story/core_charge.gd:438
 msgid "Lumi, look up. That light. West to east, steady, not twinkling."
 msgstr "Lumi、上を見て。あの光。西から東へ、ゆっくりと、またたかずに。"
 
-#: story/core_charge.gd:435
+#: story/core_charge.gd:443
 msgid "That's the Cradle. I can see your lamp from here. Can you see mine?"
 msgstr "あれがCradle号だよ。ここから君のランプが見える。私の灯りも見える？"
 
-#: story/core_charge.gd:445
+#: story/core_charge.gd:453
 msgid "Bloom Core 75%. Look for the Cradle crossing the night sky."
 msgstr "ブルームコア 75%。夜空を横切るCradle号を探してみよう。"
 
@@ -2914,7 +2914,7 @@ msgstr "Lumi、最初の草の芽を覚えてる？ 今の地図を見てみて 
 msgid "%d achievements unlocked. See them in the Codex ({open_codex})."
 msgstr "実績を %d 個解除。図鑑（{open_codex}）で見られます。"
 
-#: systems/achievements.gd:206 ui/subtitles.gd:776
+#: systems/achievements.gd:206 ui/subtitles.gd:782
 msgid "Achievement: %s. %s"
 msgstr "実績：%s。%s"
 
@@ -3060,43 +3060,43 @@ msgstr "依頼達成：%s。作業台で受け取ろう。"
 msgid "Requests complete. Claim your rewards at the workbench."
 msgstr "依頼を達成！作業台で報酬を受け取ろう。"
 
-#: systems/contracts.gd:381
+#: systems/contracts.gd:398
 msgid "The Requests board is ready to build: workbench, Upgrades tab, Request Board."
 msgstr "依頼ボードを作れるようになったよ：作業台、アップグレードタブ、依頼ボード。"
 
-#: systems/contracts.gd:390
+#: systems/contracts.gd:407
 msgid "New at the workbench: the Requests board. Small jobs, real rewards."
 msgstr "作業台に新機能：依頼ボード。小さな仕事、ちゃんとした報酬。"
 
-#: systems/contracts.gd:393
+#: systems/contracts.gd:410
 msgid "The signal tower can hear the Cradle's old work orders now. They are on the Requests board at the workbench."
 msgstr "信号塔が Cradle号の古い作業指示を拾えるようになったよ。作業台の依頼ボードにある。"
 
-#: systems/contracts.gd:498
+#: systems/contracts.gd:515
 msgid "Request done: %s."
 msgstr "依頼完了：%s。"
 
-#: systems/contracts.gd:542
+#: systems/contracts.gd:559
 msgid "Requests reward: %s. Paint your robots with it in the Locker."
 msgstr "依頼の報酬：%s。ロッカーでロボットに塗ろう。"
 
-#: systems/contracts.gd:545
+#: systems/contracts.gd:562
 msgid "Requests reward: %s. Fit it in the Locker."
 msgstr "依頼の報酬：%s。ロッカーで取り付けよう。"
 
-#: systems/contracts.gd:549 systems/contracts.gd:563
+#: systems/contracts.gd:566 systems/contracts.gd:580
 msgid "Requests reward: %s."
 msgstr "依頼の報酬：%s。"
 
-#: systems/contracts.gd:571
+#: systems/contracts.gd:588
 msgid "Unknown item"
 msgstr "不明なアイテム"
 
-#: systems/contracts.gd:584
+#: systems/contracts.gd:601
 msgid "Unlocks after %d requests"
 msgstr "依頼 %d 件で解放"
 
-#: systems/contracts.gd:585 ui/glim_panel.gd:404 ui/locker_panel.gd:249
+#: systems/contracts.gd:602 ui/glim_panel.gd:404 ui/locker_panel.gd:249
 #: ui/tunes_picker.gd:875
 msgid "Locked"
 msgstr "ロック中"

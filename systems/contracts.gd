@@ -375,7 +375,24 @@ func _process(delta: float) -> void:
 func _bench_hint() -> void:
 	if GameState.flags.get("requests_bench_hint", false):
 		return
-	if BenchTiers.tier() + 1 != BenchTiers.tier_for_tab("contracts") or BenchTiers.block_reason(world) != "":
+	if BenchTiers.tier() + 1 != BenchTiers.tier_for_tab("contracts") or not BenchTiers.can_buy(world):
+		return
+	# A queued purchase hint can cross a flight and arrive in a town with
+	# no bench. Retry on the next poll while the board is still unbuilt.
+	if Loader.active or world.get("launching") == true or (world.has_method("any_screen_open") and world.call("any_screen_open")):
+		return
+	var sites := OrbitSites.of(world)
+	if sites:
+		if sites.hop and sites.hop.flying:
+			return
+		var frame := sites.so.hub_frame if sites.so else null
+		if not frame or frame.hub < 0:
+			return
+		# SliceOrbit.bench_position() falls back to the home anchor.
+		# At another yard only a local, assembled bench can open the menu.
+		if frame.hub > 0 and (not sites.purpose or sites.purpose.site != frame.hub or not sites.purpose.bench_point() is Vector3):
+			return
+	if not Camp.bench_ok() or (is_instance_valid(Subtitles.current) and not Subtitles.current.story_toast_ready()):
 		return
 	GameState.flags["requests_bench_hint"] = true
 	EventBus.toast.emit(tr("The Requests board is ready to build: workbench, Upgrades tab, Request Board."), "story")
