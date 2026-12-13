@@ -40,6 +40,8 @@ Juno is the name Lucas chose for Lumi’s companion. Follow the [latest Juno, mu
 
 ## December 13 checks
 
+A separate headless run passed 329 tests in 11 suites with 5,758 assertions. On Continue at ten blocks with an early driver, check the [Workshop purchase](../tests/test_verdance_departure.gd) one Part short and after the next block. Compare a [driver’s load](../tests/test_crew_handoff.gd) beside the worker and in the Fabricator while working in another yard. At the [restoration limit](qa/verdance_reach.md#a-full-survey-and-an-unfinished-homeward-journey), verify that the growing cleanup count stays beside the restoration bar.
+
 Godot 4.7.2 passed 361 tests with 8,223 assertions in 15 focused suites. The headless runs used fresh data directories. The visual checks used separate copies of earned saves.
 
 - Follow one requested [driver](qa/verdance_reach.md#following-one-paid-order-from-stack-works) from Stack Works. The 1× controller walk reached 15% at 104.4 game minutes and came straight back with all six bases and 39 robots. Check whether a new player can find that driver in Robot Command after the last three deliveries have changed.

@@ -736,9 +736,8 @@ func _renewal_visible(title: Control) -> void:
 
 func _finish_restoration(k: int, renewed: bool) -> void:
 	if renewed:
-		var voice := world.get("wren") as Wren
-		if voice and voice.awake() and not Homeward.all_restored():
-			# One profile write records the title and the still-unheard line.
+		if not Homeward.all_restored() and not Homeward.beat_done(RENEWAL_VOICE_DUE):
+			# Save the unheard line with the title. Delivery waits for a working local mast.
 			(Homeward.state()["beats"] as Array).append(RENEWAL_VOICE_DUE)
 		Homeward.mark_beat(Homeward.GREEN_SHOWN)
 	var d := Homeward.planet_def(k)

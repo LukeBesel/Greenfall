@@ -219,6 +219,34 @@ func test_planet_meter_shows_the_first_job_and_never_rounds_up_to_departure_or_r
 	m.close_map()
 
 
+func test_last_street_keeps_both_readings_in_the_same_meter() -> void:
+	var prior := Homeward.hud_override
+	var locale := TranslationServer.get_locale()
+	_set_pct({"verdance": 0.68})
+	Homeward.state().drive = 5
+	var m := SystemMap.new()
+	add_child_autofree(m)
+	m.open_map()
+	m.selected = 0
+	Homeward.hud_override = 8725.0 / 8726.0
+	assert_eq(m._progress_label(0, Homeward.clean_share(0)), "99.98% clean  ·  68.00% restored")
+	Homeward.hud_override = 1.0
+	for lang in ["en", "fr", "de", "es", "pt_BR", "ja", "zh_CN"]:
+		TranslationServer.set_locale(lang)
+		m._rebuild_cards()
+		for frame in 4:
+			await get_tree().process_frame
+		var bar := m._panel.find_children("*", "ProgressBar", true, false)[0] as ProgressBar
+		var label := bar.get_parent().get_child(1) as Label
+		assert_eq(label.text, (tr("%s%% clean") % "100.00") + "  ·  " + (tr("%s restored") % "68.00%"), lang)
+		assert_almost_eq(bar.value, 0.68, 0.000001)
+		assert_gte(bar.size.x, 44.0, lang)
+		assert_lte(m._panel.size.x, SystemMap.PANEL_W + 1.0, lang)
+	TranslationServer.set_locale(locale)
+	Homeward.hud_override = prior
+	m.close_map()
+
+
 func test_overview_fits_left_of_the_panel() -> void:
 	_set_pct({"verdance": 1.0, "ochre": 1.0, "tidewell": 1.0, "rime": 1.0})
 	var m := SystemMap.new()

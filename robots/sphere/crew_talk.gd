@@ -117,10 +117,16 @@ static func line(crew: SphereCrew, u: Dictionary) -> String:
 			if role == "clean" and bool(crew.short_haul.get(int(u["hub"]), false)):
 				return pile_line(crew, int(u["hub"]))
 			return TranslationServer.translate(str(WORK_LINE.get(role, WORK_LINE["clean"])))
-		"to_bale":
-			return TranslationServer.translate("Fetching a bale.")
-		"to_depot":
-			return TranslationServer.translate("Carrying bales home.")
+		"to_bale", "to_depot":
+			# The nearby prompt, Command and the Fabricator follow the same
+			# load while a driver visits several piles before selling it.
+			var activity := TranslationServer.translate("Fetching a bale.") if u.mode == "to_bale" \
+				else TranslationServer.translate("Carrying bales home.")
+			var bales: Array = u.get("carry", [])
+			if not bales.is_empty():
+				var capacity := SphereRobotKinds.bale_limit(u.type, int(u.get("tier", 0)))
+				activity += "  ·  %d/%d" % [bales.size(), capacity]
+			return activity
 		"to_baler":
 			return TranslationServer.translate("Tipping trash into the baler.")
 		"to_refill", "refill":
@@ -137,15 +143,7 @@ static func look_text(crew: SphereCrew, u: Dictionary) -> String:
 	if int(u.get("tier", 0)) > 0:  # [v6crew] the rank shows in its line too
 		# TRANSLATORS: a robot kind and its Mk tier, e.g. "Scoopie (Mk II)".
 		kind = TranslationServer.translate("%s (%s)") % [kind, Economy.tier_name(int(u["tier"]))]
-	var activity := line(crew, u)
-	# A driver can visit several piles before selling one load. Show the
-	# same fork limit as dispatch, including model and equipment upgrades.
-	if u.mode in ["to_bale", "to_depot"]:
-		var bales: Array = u.get("carry", [])
-		if not bales.is_empty():
-			var capacity := SphereRobotKinds.bale_limit(u.type, int(u.get("tier", 0)))
-			activity += "  ·  %d/%d" % [bales.size(), capacity]
-	return TranslationServer.translate("%s the %s: %s") % [str(u["name"]), kind, activity]
+	return TranslationServer.translate("%s the %s: %s") % [str(u["name"]), kind, line(crew, u)]
 
 
 ## Clean hexes an hour a robot manages (cleaners and skimmers; 0 for the others).

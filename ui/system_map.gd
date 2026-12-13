@@ -693,6 +693,27 @@ func _bar(v: float, col: Color) -> ProgressBar:
 	return b
 
 
+## Once Verdance needs a tool, the green bar stops at the restored share.
+## Keep the crew's work visible alongside it, even after clearing the last street.
+func _progress_label(k: int, credit: float) -> String:
+	var pct := HUD.fmt_small_pct(credit * 100.0) + "%"
+	if Homeward.projected(k):
+		pct = "~" + pct
+	if credit >= 1.0 or credit < Homeward.cap_for(k) - Homeward.SHARE_EPS or Homeward.blocking_tech(k).is_empty():
+		return pct
+	var restored := tr("%s restored") % pct
+	if k != 0:
+		return restored
+	var land := Homeward.planet_clean(k)
+	if land <= credit + Homeward.SHARE_EPS:
+		return restored
+	var clean := HUD.fmt_small_pct(land * 100.0)
+	var wi := Homeward.world_of(k)
+	if wi >= 0 and k != Homeward.current_planet() and RemoteProgress.estimate_gain(CradleMode.worlds()[wi]) > 0.0:
+		clean = "~" + clean
+	return (tr("%s%% clean") % clean) + "  ·  " + restored
+
+
 func _button(b: Button, accent := ObjectiveCard.ICE) -> void:
 	RocketPicker.style_flight_button(b, accent)
 	b.clip_text = true
@@ -797,13 +818,7 @@ func _info_panel() -> PanelContainer:
 		bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(bar)
-		# Share the survey's precision. The first Ochre job clears only 3 of 5,499.
-		var pct_t := HUD.fmt_small_pct(p * 100.0) + "%"
-		if Homeward.projected(k):
-			pct_t = "~" + pct_t
-		if not Homeward.blocking_tech(k).is_empty() and p >= Homeward.cap_for(k) - Homeward.SHARE_EPS and p < 1.0:
-			pct_t = tr("%s restored") % pct_t
-		row.add_child(UITheme.label(pct_t, 13, Color.WHITE))
+		row.add_child(UITheme.label(_progress_label(k, p), 13, Color.WHITE))
 		b.add_child(row)
 	var one: bool = OnePlanet.on()  # [g7] nothing about the trip home or other planets on the card
 	if one:

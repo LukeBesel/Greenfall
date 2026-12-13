@@ -650,6 +650,37 @@ func test_wren_finishes_an_interrupted_renewal_without_repeating_the_title() -> 
 	assert_null(OrbitSites.of(back.world).purpose.title_node())
 
 
+func test_verdance_report_waits_for_a_local_mast_across_continue() -> void:
+	_last_survey(0)
+	Homeward.state()["pct"]["anvil"] = 0.25  # Verdance is not the fifth world.
+	CradleMode.profile["wren_relay"] = 3
+	var show := _returning_director()
+	GameState.flags["signal_tower"] = 0
+	show.record_survey(1.0)
+	await wait_until(func() -> bool: return Homeward.beat_done(Homeward.GREEN_SHOWN), 3.0)
+	assert_true(Homeward.beat_done(Homeward.GREEN_SHOWN))
+	assert_true(Homeward.beat_done(HomewardDirector.RENEWAL_VOICE_DUE))
+	assert_false(Homeward.beat_done(Homeward.SYSTEM_VOICE_DUE))
+	CradleMode.profile = CradleMode.from_dict(JSON.parse_string(JSON.stringify(CradleMode.to_dict())))
+	show.world.free()
+	var back := _returning_director()
+	GameState.flags["signal_tower"] = 0
+	var voice := back.world.wren as Wren
+	var heard: Array[String] = []
+	voice.line_out.connect(func(text: String, _stage: int) -> void: heard.append(text))
+	back._restore_records()
+	back._pump()
+	assert_null(OrbitSites.of(back.world).purpose.title_node())
+	assert_eq(voice.queued(), 0, "a distant relay still needs a local mast")
+	GameState.flags["signal_tower"] = 1
+	back._pump()
+	voice._process(1.0)
+	assert_eq(heard, [tr("I left one light on for you, Lumi. You lit up a whole planet.")] as Array[String])
+	assert_false(Homeward.beat_done(HomewardDirector.RENEWAL_VOICE_DUE))
+	back._pump()
+	assert_eq(voice.queued(), 0)
+
+
 func test_verdance_report_survives_a_full_radio_and_continue_mid_sentence() -> void:
 	var enabled := Settings.subtitles_enabled
 	Settings.subtitles_enabled = true

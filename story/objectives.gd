@@ -1058,7 +1058,10 @@ func restore_away_hexes(sm: SiteManager) -> void:
 			ids.resize(room)
 		if not ids.is_empty():
 			_away_hexes[id] = {"ids": ids}
-	if revealed and step < chain.size() and _away_hexes.has(chain[step]["id"]):
+	# A save between a clean and the card refresh can reach a hire in
+	# _ready(), before the paid crew exists. Recheck it before showing the Bay.
+	if revealed and step < chain.size() and (_away_hexes.has(chain[step]["id"]) \
+			or (sm.planet_id == "verdance" and chain[step]["id"] in ["robot", "robot2", "haul"])):
 		var prior := step
 		_catch_up()
 		if step != prior:

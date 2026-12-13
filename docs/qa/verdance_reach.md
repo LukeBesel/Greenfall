@@ -352,6 +352,18 @@ survey can show **100% clean** while the system map shows **68% restored**.
 On the system map, select Verdance. The line under the bar identifies the
 next tool, its source and how much of that world to restore.
 
+Check the [same map row](../../tests/test_system_map.gd) on a save with no
+Deep Drill. At 80% land cleared, the row should show **80.00% clean · 68.00%
+restored**. The green bar stays at 68%. After an hour of [remote
+work](../../tests/test_remote_progress.gd), only the growing cleanup estimate
+gets a tilde. Return to the yard to confirm the actual count. Earning the
+tool can increase restoration without paying a second time for those streets.
+
+On an older return save with the local mast offline, complete the last
+block after earning every tool. Save after the leaf appears, Continue and
+repair the mast. Listen for [WREN's reply](../../tests/test_homeward.gd)
+once. The leaf should stay closed on the second visit.
+
 | Lowest missing tool | Where to earn it | Credited limit while missing |
 | --- | --- | ---: |
 | Deep Drill | 25% of Ochre | 68% |

@@ -393,6 +393,60 @@ func test_bridge_prompt_counts_the_same_blocks_as_the_mission() -> void:
 	assert_eq(_scene.interactables.prompt(Vector3.ZERO), "")
 
 
+func test_continue_at_ten_clears_keeps_the_driver_and_earns_the_last_workshop_part() -> void:
+	_attach_sites()
+	var so := _world.orbit
+	so.globe.sites.append({"cell": HOME, "transform": Transform3D(Basis(), _focus.position)})
+	for kind: String in ["scoopie", "scoopie", "haulbug"]:
+		_crew.spawn(kind, 0, HOME)
+	_crew.units.back().log.hauled = 1.0
+	var price: Dictionary = _world.hub.level_def(2).cost
+	GameState.currencies.cubes = BigNum.from_float(price.cubes)
+	GameState.currencies.parts = BigNum.from_float(price.parts - 1)
+	GameState.stats.hexes_cleaned = 10
+	# Save as the tenth block clears, before the next objective refresh.
+	var index := _world.objectives.chain.find_custom(func(d: Dictionary) -> bool: return d.id == "hex10")
+	GameState.flags.merge({"objective_step": index, "onboard_brief": true, "bench_tier": 2,
+		"objectives_v2": true, "objectives_v3": true, "objectives_v4": true,
+		"objectives_v5": true, "objectives_journey": true}, true)
+	GameState.orbit.robots = so.crews.save_crew()
+	GameState.from_dict(JSON.parse_string(JSON.stringify(GameState.to_dict())))
+	_crew.from_dict({})
+	# SliceOrbit builds Objectives before restore_world brings back the crew.
+	var o := Objectives.new()
+	o.world = _world
+	o.process_mode = Node.PROCESS_MODE_DISABLED
+	add_child_autofree(o)
+	o.waypoint.process_mode = Node.PROCESS_MODE_DISABLED  # The fixture has no live SliceOrbit tree.
+	_world.objectives = o
+	so.crews.restore_crew(so, GameState.orbit)
+	o.restore_away_hexes(_sm)
+	assert_eq(o.current().id, "base2")
+	assert_eq(o.chimes, 0, "Continue quietly counts the early hire")
+	assert_eq(_fleet.count("haulbug"), 1)
+	assert_eq(_crew.units.back().log.hauled, 1.0)
+	assert_eq(o.step_price(), price)
+	assert_eq(o.step_target(o.current()).to, "hex")
+	var workshop := func(row: Dictionary) -> bool: return row.id == "hub_level"
+	var row: Dictionary = BenchLists.upgrades(_world).filter(workshop)[0]
+	assert_eq(row.state, "short")
+	assert_false(row.act.call())
+	assert_eq(_balance("cubes"), float(price.cubes))
+	assert_eq(_balance("parts"), float(price.parts - 1))
+	assert_eq(HexSalvage.pay(), 1)
+	assert_eq(o.step_target(o.current()).to, "bench")
+	assert_eq(o.step_target(o.current()).pos, _world.bench_pos())
+	assert_eq(o.bench_row(), ["patch", "hub_level"])
+	row = BenchLists.upgrades(_world).filter(workshop)[0]
+	assert_eq(row.state, "ready")
+	assert_true(row.act.call())
+	assert_eq(_world.hub.level, 2)
+	assert_eq(_balance("cubes"), 0.0)
+	assert_eq(_balance("parts"), 0.0)
+	o._catch_up()
+	assert_eq(o.current().id, "wend_approach")
+
+
 func test_expanded_workshop_previews_the_wend_without_changing_the_purchase() -> void:
 	_attach_sites()
 	_river.so.w = _scene

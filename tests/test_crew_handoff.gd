@@ -1659,6 +1659,34 @@ func _request_line() -> BotFabricator:
 	return fab
 
 
+func test_requested_driver_shows_the_same_live_load_from_another_yard_after_continue() -> void:
+	var fab := _request_line()
+	assert_true(fab.prioritize("haulbug"))
+	fab.tick(fab.build_seconds())
+	var slip := fab.latest_request()
+	var driver := crew.units[int(slip.slot)]
+	driver.mode = "to_bale"
+	driver.carry = [7.0, 8.0, 9.0]
+	var report: BenchBots.Deliveries = add_child_autofree(BenchBots.Deliveries.new(fab))
+	var row := report.get_child(1) as BenchBots.Delivery
+	var initial := tr("Fetching a bale.") + "  ·  3/6"
+	assert_eq(row.activity.text, initial)
+	assert_string_contains(CrewTalk.look_text(crew, driver), initial)
+	crew.focus.global_position = crew.surface.ground(grid.centers[HOME])
+	crew.from_dict(JSON.parse_string(JSON.stringify(crew.to_dict())))
+	GameState.upgrades.bot_haulbug_carry = 1
+	driver = crew.units[int(slip.slot)]
+	driver.mode = "to_depot"
+	report._process(0.51)
+	assert_eq(row.activity.text, tr("Carrying bales home.") + "  ·  3/7")
+	assert_eq(fab.delivery_line(fab.latest_request()), row.activity.text)
+	assert_eq(crew.cashed, 0.0, "the load is still on the fork")
+	driver.carry.clear()
+	driver.mode = "to_bale"
+	report._process(0.51)
+	assert_eq(row.activity.text, tr("Fetching a bale."))
+
+
 func test_latest_request_survives_continue_and_rotating_deliveries_until_replaced() -> void:
 	var fab := _request_line()
 	var seconds := fab.build_seconds()
