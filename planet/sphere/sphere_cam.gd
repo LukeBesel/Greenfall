@@ -97,6 +97,7 @@ const HIDE_OUT_M: float = 1.6
 ## Extra downward pitch (radians) while a wall close behind Lumi cuts the arm short: the camera
 ## climbs the wall and looks down at him instead of sitting in the back of his head.
 var _tilt: float = 0.0
+var _tilt_rate: float = 0.0
 const TILT_BELOW_M: float = 3.0
 const TILT_MAX: float = -1.5  # [v6feel] the steepest the climb goes (radians; -PI/2 is straight down)
 const WHISKER: float = 0.38  # radians either side of the arm, and above it
@@ -116,6 +117,8 @@ var _yaw_rate: float = 0.0
 ## so a wall coming into the arm while the player looked round swung the view at up to 5.7 rad/s.
 const TILT_IN_RATE: float = 1.4
 const TILT_OUT_RATE: float = 0.6
+const TILT_ACCEL: float = 6.0  # rad/s²
+const BENCH_IN_RATE: float = 1.1  # the shelf has advance warning, unlike a wall
 ## [g9] The boost's camera: how much further back (share of the arm) and how much wider the lens
 ## (degrees) at full boost. Restrained on purpose: speed is felt, the picture stays calm.
 const BOOST_BACK: float = 0.22
@@ -628,13 +631,19 @@ func _update_camera(delta: float) -> void:
 					tilt_to = pitch - pt
 				if dt_ >= minf(want_d, TILT_BELOW_M + 0.6):
 					break
+		var in_rate := TILT_IN_RATE if tilt_to > 0.0 else BENCH_IN_RATE
 		if not chasing and follow_focus_offset == Vector3.ZERO:
 			tilt_to = maxf(tilt_to, _bench_tilt(vf, want_d, motor.hv if motor else Vector3.ZERO))
-		# [g9] Eased toward it, and never faster than TILT_IN_RATE / TILT_OUT_RATE.
-		var tilt_new: float = lerpf(_tilt, tilt_to, SphereMath.damp(5.0 if tilt_to > _tilt else 1.5, delta))
-		_tilt = move_toward(_tilt, tilt_new, (TILT_IN_RATE if tilt_to > _tilt else TILT_OUT_RATE) * delta)
-	elif delta <= 0.0:
-		_tilt = 0.0
+		# A glance past the shelf used to start the full climb in one frame.
+		# Ease the angular speed too. The hard wall sweep below stays immediate.
+		var change := (tilt_to - _tilt) * SphereMath.damp(5.0 if tilt_to > _tilt else 1.5, delta)
+		var rate := clampf(change / delta, -TILT_OUT_RATE, in_rate)
+		_tilt_rate = move_toward(_tilt_rate, rate, TILT_ACCEL * delta)
+		_tilt = maxf(0.0, _tilt + _tilt_rate * delta)
+	else:
+		_tilt_rate = 0.0
+		if delta <= 0.0:
+			_tilt = 0.0
 	var pitch_v: float = maxf(pitch - _tilt, TILT_MAX)
 	var dir: Vector3 = (vf.z * cos(pitch_v) - vf.y * sin(pitch_v)).normalized()
 	var d: float = _collide(_focus, dir, want_d, false)  # walls: the hard limit

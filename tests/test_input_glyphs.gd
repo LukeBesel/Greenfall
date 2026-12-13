@@ -405,3 +405,13 @@ func test_prompt_label_fades_in_when_it_gets_text() -> void:
 	await wait_seconds(0.3)
 	assert_almost_eq(l.modulate.a, 1.0, 0.01)
 	assert_true(l.get_child(0) is PromptGlyph)
+
+
+func test_focus_loss_releases_movement_even_if_the_key_up_is_lost() -> void:
+	var controls := PlayerInput.new()
+	for notice: int in [Node.NOTIFICATION_APPLICATION_FOCUS_OUT, Node.NOTIFICATION_WM_WINDOW_FOCUS_OUT, Node.NOTIFICATION_APPLICATION_PAUSED]:
+		Input.action_press("move_forward")
+		assert_gt(controls.get_world_move(0.0).length(), 0.0)
+		Settings._notification(notice)
+		assert_eq(controls.get_world_move(0.0), Vector3.ZERO)
+		Input.action_release("move_forward")

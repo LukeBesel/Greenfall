@@ -303,3 +303,12 @@ func test_level_award_keeps_each_wallet_token_once_while_the_radio_is_up() -> vo
 	dock.lumi.leveled.emit(11, "New reward")
 	assert_eq(dock._reward.size(), 1)
 	assert_eq(dock._reward[0].text, "+450")
+
+
+func test_capacity_is_the_end_of_the_gauge_even_when_overfill_is_possible() -> void:
+	var bar := Hotbar.new()
+	add_child_autofree(bar)
+	for cap: float in [12.0, 17.0, 22.0, 105.0]:
+		for fill: float in [0.0, cap - 1.0, cap, cap * 1.15]:
+			bar.set_hopper(fill, cap)
+			assert_almost_eq(Hotbar.gauge_fraction(bar._hopper) * cap, minf(fill, cap), 0.0001)

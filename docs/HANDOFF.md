@@ -57,6 +57,8 @@ and after resuming a save. No native Mac build or visual confirmation for this p
 4. **Continue the full checklist.** Recheck the Mac issues and pacing below. Mark an
    item complete only with evidence and keep outstanding human checks visible.
 
+**Movement, camera and cargo.** Both gauge fills now use capacity as the right edge. Overfill still changes the count and color. Camera tilt accelerates gradually at workbenches and walls. Focus loss releases all four movement actions. Godot headless passed 79 tests across input glyphs, dock clearance, sphere lens, camera bot and bale handoff. Check 16/17, full and overfill on Mac. Try a fast turn near a shelf and a wall, then release W while switching apps. The original stuck movement cause is unconfirmed.
+
 ## How to verify a shared fix
 
 For each item, identify the affected family, trace the shared implementation and check for separate paths. Preserve intentional differences. Examples of coverage include

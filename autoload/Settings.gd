@@ -219,6 +219,15 @@ func apply_accessibility() -> void:
 var _device := InputDevice.new()
 
 
+## A key released in another window may never send a release to the game.
+## Clear held actions even if a menu is paused or saving is disabled.
+func _notification(what: int) -> void:
+	if what in [NOTIFICATION_WM_WINDOW_FOCUS_OUT, NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED]:
+		for action: StringName in [&"move_left", &"move_right", &"move_forward", &"move_back"]:
+			if InputMap.has_action(action):
+				Input.action_release(action)
+
+
 func _input(event: InputEvent) -> void:
 	var now: int = _device.feed(event, Time.get_ticks_msec() * 0.001, last_input_pad)
 	if _device.pad_device >= 0 and _device.pad_device != last_pad_device:

@@ -536,7 +536,7 @@ func _draw_slots(cx: float, y: float) -> void:
 		var icol: Color = UITheme.CREAM.lerp(Color.WHITE, s) if on else Color(UITheme.MUTED, 0.45)
 		if i == 0 and on:
 			# Hopper fill rises inside the Scoop slot as a faint tint.
-			var fh: float = (SLOT - 4.0) * clampf(_hopper / 1.15, 0.0, 1.0)
+			var fh: float = (SLOT - 4.0) * gauge_fraction(_hopper)
 			if fh > 0.5:
 				var hc: Color = _hopper_color()
 				draw_rect(Rect2(r.position.x + 2.0, r.end.y - 2.0 - fh, SLOT - 4.0, fh), Color(hc, 0.13))  # [hudpro] a tint only: its top line crossed the key number
@@ -620,6 +620,11 @@ static func chest_units(fill: float, capacity: float) -> int:
 	else:
 		units = maxi(units, limit)
 	return units
+
+
+## Capacity is the right edge. Overfill still changes the count and warning colour.
+static func gauge_fraction(ratio: float) -> float:
+	return clampf(ratio, 0.0, 1.0)
 
 
 static func chest_text(fill: float, capacity: float) -> String:
@@ -749,23 +754,22 @@ func _draw_hopper(cx: float, y: float) -> void:
 	var count_w := _font.get_string_size(count, HORIZONTAL_ALIGNMENT_LEFT, -1, HudReadable.PX_BODY).x
 	var width := gauge_width(count_w)
 	var x0: float = cx - LEVEL_W * 0.5 + 18.0
-	var scale_max: float = 1.15
 	var band: Array = Economy.cube_rules.get("perfect_band", [0.9, 1.0])
 	var pal: Dictionary = UITheme.meter_colors()
 	var o := Vector2(x0, y)
 	draw_rect(Rect2(o, Vector2(width, 4.0)), Color(1, 1, 1, 0.21))
-	var b0: float = float(band[0]) / scale_max * width
-	var b1: float = float(band[1]) / scale_max * width
+	var b0: float = gauge_fraction(float(band[0])) * width
+	var b1: float = gauge_fraction(float(band[1])) * width
 	var scoring := patch != null and Pace.baler_unlocked()
 	var perfect := scoring and _show_perfect_check()
 	if scoring:
 		draw_rect(Rect2(o + Vector2(b0, -2.0), Vector2(b1 - b0, 8.0)), pal["band"])
-	var w: float = clampf(_hopper / scale_max, 0.0, 1.0) * width
+	var w: float = gauge_fraction(_hopper) * width
 	if w > 0.0:
 		draw_rect(Rect2(o, Vector2(w, 4.0)), _hopper_color().lerp(Color.WHITE, 0.5 * clampf(_hopper_flash / 0.4, 0.0, 1.0)))
 		if patch and patch.compartment.pending > 0.0:
 			# A thin highlight on the end of the fill shows what's still in flight.
-			var landed := patch.compartment.ratio(patch.capacity()) / scale_max * width
+			var landed := gauge_fraction(patch.compartment.ratio(patch.capacity())) * width
 			if landed < w:
 				draw_line(o + Vector2(landed, 0), o + Vector2(w, 0), Color.WHITE, 1.5)
 	draw_line(o + Vector2(b1, -4.0), o + Vector2(b1, 8.0), Color(1, 1, 1, 0.6), 1.0)

@@ -187,8 +187,10 @@ func test_follow_looks_over_the_workbench_and_eases_back_past_its_corner() -> vo
 	assert_lt(_sight_height(cam, board), 1.84, "ordinary follow looks into the pegboard")
 	cam.bench_board = board
 	var step := 1.0 / 60.0
+	var start_eye := cam.camera.global_position
 	cam.update_camera(step)
 	assert_between(cam._tilt, 0.001, SphereCam.TILT_IN_RATE * step + 0.0001)
+	assert_lt(cam.camera.global_position.distance_to(start_eye), 0.02, "no 17 cm lurch on the first frame")
 	for i: int in 60:
 		cam.update_camera(step)
 	assert_gt(_sight_height(cam, board), 1.94, "clear line to Lumi over the shelf and jars")
@@ -248,6 +250,8 @@ func test_return_from_juno_repair_clears_the_post_while_moving(side: float = use
 	cam.reset_frame(-(board.global_basis * Basis(Vector3.UP, side * 0.91)).z)
 	var lowest := INF
 	var step := 1.0 / 30.0
+	var speed := 0.0
+	var peak_accel := 0.0
 	for segment in range(1, path.size()):
 		for frame in range(1, 5):
 			var at := path[segment - 1].lerp(path[segment], float(frame) / 4.0)
@@ -257,6 +261,9 @@ func test_return_from_juno_repair_clears_the_post_while_moving(side: float = use
 			var tilt := cam._tilt
 			cam.update_camera(step)
 			assert_lte(cam._tilt - tilt, SphereCam.TILT_IN_RATE * step + 0.0001)
+			var next_speed := (cam._tilt - tilt) / step
+			peak_accel = maxf(peak_accel, absf(next_speed - speed) / step)
+			speed = next_speed
 			var pilot := board.to_local(target.global_position + cam.frame.y * 0.78)
 			var eye := board.to_local(cam.camera.global_position)
 			var hit := pilot.lerp(eye, (-0.32 - pilot.z) / (eye.z - pilot.z))
@@ -264,6 +271,7 @@ func test_return_from_juno_repair_clears_the_post_while_moving(side: float = use
 				lowest = minf(lowest, hit.y)
 	assert_true(is_finite(lowest), "the route crosses behind the shelf")
 	assert_gt(lowest, 1.94, "the shelf no longer covers Lumi while the arm follows")
+	assert_lte(peak_accel, 6.01, "ease into the climb and out again on both corners")
 	assert_almost_eq(cam.pitch, -0.27, 0.0001)
 	target.global_position = board.to_global(Vector3(side * 1.48, 0, 0.86))
 	motor.hv = board.global_basis.x * (-side * 4.2)
