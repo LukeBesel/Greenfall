@@ -1,7 +1,7 @@
 class_name CurrencyCluster
 extends VBoxContainer
-## The top-left wallet shows local money and income. Parts get one temporary
-## chip that accumulates nearby finds. A sale lights the wallet on arrival.
+## Keep the Parts balance visible beside the cube counter. Finds briefly
+## replace the plain balance with a receipt showing the same balance and gain.
 
 const FIRST_BALE_BONUS := "first_crew_notes"
 const CHIP_LIFE: float = 3.5
@@ -12,6 +12,8 @@ const CHIP_IDS: Array[String] = ["parts"]  # [v13goals] no seeds
 var _count: Label
 var _rate: Label
 var _icon: Control
+var _parts_frame: PanelContainer
+var _parts_count: Label
 var _chips: VBoxContainer
 var _chip_map: Dictionary = {}  # id -> {node, icon, label, delta_label, delta, left, age, turn}
 var _prev: Dictionary = {}
@@ -70,6 +72,17 @@ func _ready() -> void:
 	rate_box.add_theme_constant_override("margin_bottom", maxi(0, int(round(hf.get_descent(HudReadable.PX_DISPLAY) - hf.get_descent(HudReadable.PX_TITLE)))))
 	rate_box.add_child(_rate)
 	row.add_child(rate_box)
+	_parts_frame = _wallet_frame(20.0)
+	add_child(_parts_frame)
+	var parts := HBoxContainer.new()
+	parts.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parts.add_theme_constant_override("separation", 6)
+	_parts_frame.add_child(parts)
+	parts.add_child(CurrencyIcon.new(Currencies.PARTS, 20.0))
+	_parts_count = UITheme.label("", HudReadable.PX_BODY, UITheme.CREAM)
+	ObjectiveCard.lettering(_parts_count)
+	parts.add_child(_parts_count)
+	_refresh_parts()
 	_chips = VBoxContainer.new()
 	_chips.add_theme_constant_override("separation", 3)
 	_chips.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -100,10 +113,17 @@ func _draw_icon() -> void:
 	CurrencyIcon.draw_token(_icon, Currencies.CUBES, _icon.size * 0.5, radius, tint)
 
 
+func _refresh_parts() -> void:
+	var amount := Currencies.have_text(GameState.get_currency(Currencies.PARTS).to_float())
+	_parts_count.text = "%s  %s" % [Currencies.short_name(Currencies.PARTS), amount]
+
+
 func _on_currency(id: String, amount: BigNum) -> void:
 	var v: float = amount.to_float()
 	var before: float = float(_prev.get(id, 0.0))
 	_prev[id] = v
+	if id == Currencies.PARTS:
+		_refresh_parts()
 	if not (id in CHIP_IDS) or (_warm > 0.0 and not _chip_map.has(id)):
 		return
 	var d := Currencies.have_units(v) - Currencies.have_units(before)
@@ -127,7 +147,7 @@ func _chip(id: String, amount_text: String, delta: float, note: String = "") -> 
 		ObjectiveCard.lettering(dl)
 		hb.add_child(dl)
 		var frame := _wallet_frame(ic.custom_minimum_size.x)
-		frame.modulate.a = 0.0
+		_parts_frame.hide()
 		frame.add_child(hb)
 		_chips.add_child(frame)
 		c = {"node": frame, "icon": ic, "label": l, "delta_label": dl, "delta": 0.0, "left": CHIP_LIFE, "age": 0.0}
@@ -156,6 +176,7 @@ func _chip(id: String, amount_text: String, delta: float, note: String = "") -> 
 func _notification(what: int) -> void:
 	if what != NOTIFICATION_TRANSLATION_CHANGED or not is_node_ready():
 		return
+	_refresh_parts()
 	for id: String in _chip_map:
 		var chip: Dictionary = _chip_map[id]
 		if is_instance_valid(chip.label):
@@ -168,6 +189,7 @@ func _finish_order(chip: Dictionary) -> void:
 	slip.queue_free()
 	chip.erase("order")
 	chip.erase("order_until")
+	_parts_frame.hide()
 	chip.icon.get_parent().show()
 	chip.turn = 1.0 if chip.delta > 0.0 and not Settings.reduced_motion else 0.0
 
@@ -184,6 +206,7 @@ func _order_paid(model: String, price: Dictionary, refund: bool = false) -> void
 	chip.delta = 0.0
 	chip.turn = 0.0
 	chip.order_until = chip.age + ORDER_HOLD
+	_parts_frame.show()
 	chip.icon.get_parent().hide()
 	var row := HBoxContainer.new()
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -288,8 +311,10 @@ func _process(delta: float) -> void:
 		c["turn"] = 0.0 if Settings.reduced_motion else maxf(0.0, float(c["turn"]) - delta / 0.32)
 		icon.pivot_offset = icon.size * 0.5
 		icon.rotation = -PI * 0.25 * smoothstep(0.0, 1.0, float(c["turn"]))
-		n.modulate.a = minf(clampf(float(c["age"]) / 0.25, 0.0, 1.0), clampf(float(c["left"]) / 0.7, 0.0, 1.0))
+		c.delta_label.modulate.a = minf(clampf(float(c["age"]) / 0.25, 0.0, 1.0), clampf(float(c["left"]) / 0.7, 0.0, 1.0))
 		if float(c["left"]) <= 0.0:
+			n.hide()
+			_parts_frame.show()
 			n.queue_free()
 			_chip_map.erase(id)
 

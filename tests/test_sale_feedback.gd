@@ -1091,3 +1091,19 @@ func test_a_world_change_keeps_crew_introductions_separate() -> void:
 	GameState.add_currency("cubes", BigNum.from_float(3))
 	assert_true(CoinFlight.receipt(HERE, 3.0))
 	assert_true(Once.done(CoinFlight.FIRST_HAUL), "replacing the old receipt cannot clear a loaded flag")
+
+
+func test_parts_balance_survives_pickups_and_spending() -> void:
+	var wallet := _hud.cluster
+	wallet._process(2.0)
+	assert_true(wallet._parts_frame.visible)
+	GameState.add_currency("parts", BigNum.from_float(85))
+	assert_false(wallet._parts_frame.visible, "the pickup includes the live balance")
+	assert_eq(wallet._chip_map.parts.label.text, wallet._parts_count.text)
+	wallet._process(CurrencyCluster.CHIP_LIFE + 1.0)
+	assert_true(wallet._parts_frame.visible)
+	assert_eq(wallet._parts_count.text, Currencies.short_name("parts") + "  85")
+	assert_true(GameState.spend("parts", BigNum.from_float(85)))
+	wallet._process(CurrencyCluster.CHIP_LIFE + 1.0)
+	assert_true(wallet._parts_frame.visible)
+	assert_eq(wallet._parts_count.text, Currencies.short_name("parts") + "  0")

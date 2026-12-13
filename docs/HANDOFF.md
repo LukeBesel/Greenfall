@@ -59,6 +59,8 @@ and after resuming a save. No native Mac build or visual confirmation for this p
 
 **Movement, camera and cargo.** Both gauge fills now use capacity as the right edge. Overfill still changes the count and color. Camera tilt accelerates gradually at workbenches and walls. Focus loss releases all four movement actions. Godot headless passed 79 tests across input glyphs, dock clearance, sphere lens, camera bot and bale handoff. Check 16/17, full and overfill on Mac. Try a fast turn near a shelf and a wall, then release W while switching apps. The original stuck movement cause is unconfirmed.
 
+**Parts wallet.** The idle Parts row returns after a pickup receipt and stays visible during automatic orders. The balance itself no longer fades. Godot headless passed 94 tests across HUD, sale feedback, dock clearance and crew v6. Verify the wallet alongside the order receipt at small resolutions on Mac.
+
 ## How to verify a shared fix
 
 For each item, identify the affected family, trace the shared implementation and check for separate paths. Preserve intentional differences. Examples of coverage include
