@@ -561,6 +561,58 @@ func test_other_planets_offers_verdance_then_keeps_a_deliberate_choice_without_r
 	GameState.flags = keep[2]
 
 
+func test_return_to_verdance_after_reloading_the_drill_with_tidewell_open(joy: bool = use_parameters([true, false])) -> void:
+	var keep := [CradleMode.profile, CradleMode.persist, GameState.flags, RemoteProgress.sample, Settings.last_input_pad]
+	CradleMode.persist = false
+	CradleMode.profile = CradleMode.default_profile()
+	GameState.flags = {}
+	Homeward.make_planet_world(1)
+	CradleMode.profile.current = 1
+	Homeward.state().drive = 5
+	Homeward.state().pct.verdance = 0.68
+	Homeward.state().pct.ochre = 1375.0 / 5499.0
+	assert_eq(Homeward.grant_techs(1), ["deep_drill"] as Array[String])
+	CradleMode.profile = CradleMode.from_dict(JSON.parse_string(JSON.stringify(CradleMode.to_dict())))
+	RemoteProgress.sample = {"world": CradleMode.worlds()[0], "snap": {}}
+	assert_true(Homeward.has_tech("deep_drill"))
+	assert_eq(SystemMap.launch_blocker(null, 2), "", "the same survey opens Tidewell")
+
+	var m := SystemMap.new()
+	add_child_autofree(m)
+	m.on_here = _p.open
+	_p.planets_open = Homeward.system_open
+	_p.open_planets = m.open_map.bind(false, true)
+	_p.entries_fn = func() -> Array: return [{"site": 0, "name": "Old Haul Depot", "km": 2.0, "home": true}]
+	await _open()
+	await _tap("ui_up", joy)
+	await _tap("ui_accept", joy)
+	assert_true(m.is_open)
+	assert_eq(m.selected, 1, "two real destinations leave the choice on Ochre")
+	await _tap("ui_right", joy)
+	assert_eq(m.selected, 0, "Verdance is next in orbital order")
+	assert_eq(get_viewport().gui_get_focus_owner(), m._first)
+	# Observe the button without attaching a world or starting a real flight.
+	var launches: Array[int] = []
+	if m._first:
+		assert_eq(m._first.text, tr("Launch"))
+		assert_false(m._first.disabled)
+		m._first.pressed.connect(func() -> void: launches.append(m.selected))
+	await _tap("ui_accept", joy)
+	assert_eq(m._zoom_planet, 0)
+	assert_true(launches.is_empty())
+	await _tap("ui_accept", joy)
+	assert_eq(launches, [0] as Array[int])
+	assert_false(m.is_open)
+	assert_true(_picked.is_empty())
+	m.close_map()
+	_p.close()
+	CradleMode.profile = keep[0]
+	CradleMode.persist = keep[1]
+	GameState.flags = keep[2]
+	RemoteProgress.sample = keep[3]
+	Settings.last_input_pad = keep[4]
+
+
 func test_return_rewards_and_passengers_fit_at_large_scale_in_each_language() -> void:
 	var locale := TranslationServer.get_locale()
 	var scale_before := Settings.ui_scale

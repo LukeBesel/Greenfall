@@ -70,6 +70,19 @@ two cards with nine local destinations on a 1280 × 720 screen at 125%.
 Keyboard and controller checks include moving down from **Other planets**
 to the first local row and back up before confirming.
 
+Park at a distant base, walk far enough to unload it, then save and
+Continue. Juno and the amber marker should point to the saved pad until
+the town appears, then to the boarding point. With the town hidden,
+the [staged test](../../tests/test_last_verdance.gd) used to send both
+to the center of Verdance.
+
+For the return, the [picker test](../../tests/test_rocket_picker_input.gd)
+reloads a staged profile with 1,375 of 5,499 blocks clean on Ochre.
+The Deep Drill is aboard and Tidewell is open. Choose **Other planets**,
+move right from Ochre to Verdance, and confirm once to zoom. A second
+confirmation should press **Launch** once. This checks the keyboard
+and controller inputs up to the button press.
+
 ### Confirming the first flight
 
 At the pad, a player following Juno could press Return and fly to a

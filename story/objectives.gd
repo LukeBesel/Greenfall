@@ -2242,8 +2242,13 @@ func step_target(def: Dictionary) -> Dictionary:
 		if def["id"] in ["home_last_seed", "home_launch"] and director and is_instance_valid(director._bed):
 			return {"to": "place", "pos": director._bed.global_position, "row": []}
 		var sites := OrbitSites.of(world)
-		if sites and sites.rocket_spot:
+		if sites and sites.rocket_spot and sites.rocket_spot.visible:
 			return {"to": "place", "pos": sites.rocket_spot.global_position, "row": []}
+		# Continue can load the pilot before the town holding the rocket.
+		if sites and sites.purpose:
+			var pad: Variant = sites.purpose.goal_target("rocket")
+			if pad is Vector3:
+				return {"to": "place", "pos": pad, "row": []}
 		return out
 	if def.has("_ending"):  # [end] home: the rocket from a far base, else the home base's tower
 		var ar: Variant = away_rocket()

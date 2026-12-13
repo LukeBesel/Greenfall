@@ -444,6 +444,27 @@ func test_the_return_job_obeys_the_actual_list_and_an_unloaded_rocket_still_has_
 	assert_false(_ob.current().has("_survey_stop"))
 
 
+func test_drill_flight_on_continue_points_to_the_parked_pad_before_the_town_loads() -> void:
+	_prepare([_grid.cells_around(HOME, 17)[-1]])
+	Homeward.techs().clear()
+	Homeward.state().drive = 5
+	Homeward.state().beats.clear()
+	Homeward.state().pct.clear()
+	Homeward.state().pct.verdance = 0.68
+	Homeward.state().pct.ochre = 0.0
+	GameState.orbit.rocket_site = 1
+	_site.rocket_spot.visible = false
+	_site.rocket_spot.global_position = Vector3.ZERO
+	_ob._refresh_route()
+	assert_true(_ob.current().has("_tool_trip"))
+	var pad := _site.sm.pad_xf(1).origin
+	assert_eq(_ob.waypoint_target(), pad)
+	assert_eq(_ob.guide_target(), pad)
+	_site.rocket_spot.global_position = pad + Vector3.UP
+	_site.rocket_spot.visible = true
+	assert_eq(_ob.guide_target(), _site.rocket_spot.global_position, "use the boarding point once it loads")
+
+
 func test_a_pending_return_survey_keeps_its_reward_and_finishes_the_local_yard_first() -> void:
 	var local := _grid.cells_around(HOME, 17)[-1]
 	var distant := _grid.cells_around(_far, 17)[-1]
