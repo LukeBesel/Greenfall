@@ -1,0 +1,35 @@
+[vd42] locale de, ui_scale 1.50 (text factor 1.00), window (0, 0), root content scale 1.50, visible rect [P: (0.0, 0.0), S: (853.3333, 480.0)]; stations: conveyor true baler true recycler true route 2
+[vd42] upgrade belt_speed: level 0 / 10, unlocked true, affordable 10
+[vd42] upgrade baler_speed: level 0 / 10, unlocked true, affordable 10
+[vd42] upgrade recycler_yield: level 0 / 12, unlocked true, affordable 12
+[vd42] Lumi 1.50 m from the bench, near_bench true, prompt 'E   Werkbank öffnen'
+[vd42] bench open: tab patch
+[vd42] upg: row belt_speed reached '0 D-pad' (category machines), price square '300'
+[vd42] upg: row belt_speed: LS (buy_max) level 0 -> 0; then A -> 1
+[vd42] upg: row baler_speed reached '1 D-pad' (category machines), price square '600'
+[vd42] upg: row baler_speed: LS (buy_max) level 0 -> 0; then A -> 1
+[vd42] upg: row recycler_yield reached '1 D-pad' (category machines), price square '800'
+[vd42] upg: row recycler_yield: LS (buy_max) level 0 -> 0; then A -> 1
+[vd42] build: tab build, category machines, rows ["stations_ctl"]
+[vd42] build: the 'Bale stations' row reached: '0 D-pad' (focus @Button@6715 '')
+[vd42] build: panel VBoxContainer, focus after A @Button@6720 'Auto-Route: Jeder 2. Ballen zum Recycler', 8 visible focusable buttons, 3 upgrade cards (3 shown)
+[vd42] build:   button @Button@6720 'Auto-Route: Jeder 2. Ballen zum Recycler' disabled false
+[vd42] build:   button @Button@6722 'An die Grenze versetzen  ·  40 Würfel' disabled false
+[vd42] build:   button @Button@6742 'Kaufen' disabled false cut: off screen (rect (474,642 152x42), screen (0,0 853x480)); cut by @ScrollContainer@6660 (ScrollContainer): 0% of it shown
+[vd42] build:   button @Button@6744 'Max. (9)' disabled false cut: off screen (rect (634,642 153x42), screen (0,0 853x480)); cut by @ScrollContainer@6660 (ScrollContainer): 0% of it shown
+[vd42] build:   button @Button@6766 'Kaufen' disabled false cut: off screen (rect (474,901 152x42), screen (0,0 853x480)); cut by @ScrollContainer@6660 (ScrollContainer): 0% of it shown
+[vd42] build:   button @Button@6768 'Max. (9)' disabled false cut: off screen (rect (634,901 153x42), screen (0,0 853x480)); cut by @ScrollContainer@6660 (ScrollContainer): 0% of it shown
+[vd42] build:   button @Button@6790 'Kaufen' disabled false cut: off screen (rect (474,1134 152x42), screen (0,0 853x480)); cut by @ScrollContainer@6660 (ScrollContainer): 0% of it shown
+[vd42] build:   button @Button@6792 'Max. (11)' disabled false cut: off screen (rect (634,1134 153x42), screen (0,0 853x480)); cut by @ScrollContainer@6660 (ScrollContainer): 0% of it shown
+[vd42] build: card belt_speed as first shown: price '510' needs 27 px, box 27 px; Buy 'Kaufen' Max 'Max. (9)'; card on screen: off screen (rect (462,447 337x249), screen (0,0 853x480)); cut by @ScrollContainer@6660 (ScrollContainer): 0% of it shown
+[vd42] build: card baler_speed as first shown: price '1 020' needs 43 px, box 43 px; Buy 'Kaufen' Max 'Max. (9)'; card on screen: off screen (rect (462,706 337x249), screen (0,0 853x480)); cut by @ScrollContainer@6660 (ScrollContainer): 0% of it shown
+[vd42] build: card recycler_yield as first shown: price '1 400' needs 43 px, box 43 px; Buy 'Kaufen' Max 'Max. (11)'; card on screen: off screen (rect (462,965 337x223), screen (0,0 853x480)); cut by @ScrollContainer@6660 (ScrollContainer): 0% of it shown
+[vd42] build: card belt_speed: Buy reached '2 D-pad' (Buy fully shown); right -> Max yes (focus @Button@6744 'Max. (9)'); price '510' box 27 px; Max 'Max. (9)' disabled false
+[vd42] build: card belt_speed: A on Max: level 1 -> 10; focus now @Button@6715 ''
+[vd42] build: card baler_speed: Buy reached '2 D-pad' (Buy fully shown); right -> Max yes (focus @Button@6768 'Max. (9)'); price '1 020' box 43 px; Max 'Max. (9)' disabled false
+[vd42] build: card baler_speed: A on Max: level 1 -> 10; focus now @Button@6715 ''
+[vd42] build: card recycler_yield: Buy reached '2 D-pad' (Buy fully shown); right -> Max yes (focus @Button@6792 'Max. (11)'); price '1 400' box 43 px; Max 'Max. (11)' disabled false
+[vd42] build: card recycler_yield: A on Max: level 1 -> 12; focus now @Button@6715 ''
+[vd42] build: B -> focus <none>, bench open false
+[vd42] notes: 0
+[vd42] PASS (0 faults)
