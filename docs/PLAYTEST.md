@@ -6,9 +6,10 @@ Use the ZIP shared with the playtest. The `codex/planet-one` branch does not pub
 
 ### On Mac
 
-1. Double-click `Greenfall-Mac-56add769.zip` in Finder. Inside the Greenfall folder, drag **Greenfall.app** to Applications. If an older copy is installed, keep both by naming the new copy **Greenfall Playtest.app**.
+1. Double-click `Greenfall-Mac-f3444fd5.zip` in Finder. Inside the Greenfall folder, drag **Greenfall.app** to Applications. If an older copy is installed, keep both by naming the new copy **Greenfall Playtest.app**.
 2. Open the app. It supports Apple silicon and Intel. The app has an ad hoc signature and has not been notarized by Apple. If macOS blocks the first launch and you trust this copy, use **System Settings → Privacy & Security → Open Anyway** after trying to open it.
-3. Pick a fresh profile for testing or use **Continue**. Move with WASD. Hold **X** to scoop and press **C** for a bale once the Baler is installed. Both keys work in this ZIP even when the prompt shows a mouse button.
+3. Choose **Play** on first launch or **Continue** to resume. To make a backup, quit first. In Finder, press **Shift-Command-G**, enter `~/Library/Application Support/Godot/app_userdata/Greenfall/` and copy the `saves_round` folder somewhere safe.
+4. Move with WASD. Hold **X** to scoop. Walk onto the bin to unload. Once the Baler is installed, press **C** on the check mark. Press **E** to pick up your bale and walk onto the scale to sell it.
 
 ### On Windows or Linux
 
@@ -45,9 +46,9 @@ Extract the whole `Greenfall-491b38d6.zip` folder. Keep `Greenfall.pck` beside t
 | Photo mode | P | Pause menu |
 | Pause / settings | Esc | Start |
 
-### In Command view on the latest branch
+### In Command view
 
-Press **B**, aim at a dirty block using the trackpad or pan with WASD, then press **V**. The nearest available robot for the selected job answers by name. Middle-click still works. On a controller, pan with the left stick and click the right stick to send a worker. Hold the paint or erase button for larger zones. Switch jobs with Tab or the indicated controller button. Press **B** on the keyboard to return to Lumi. The two ZIPs above predate the V shortcut.
+Press **B**, aim at a dirty block using the trackpad or pan with WASD, then press **V**. The nearest available robot for the selected job answers by name. Middle-click still works. On a controller, pan with the left stick and click the right stick to send a worker. Hold the paint or erase button for larger zones. Switch jobs with Tab or the indicated controller button. Press **B** on the keyboard to return to Lumi. The new Mac build includes the V shortcut. In the older Windows and Linux build, use middle-click.
 
 ## Good things to try in a first session
 
@@ -55,7 +56,7 @@ Press **B**, aim at a dirty block using the trackpad or pan with WASD, then pres
 - Buy an upgrade at the workbench in the shack.
 - Build a Scoopie and a Haul Bug (Bots tab), then press **B**. Pick the cleaners and drag over hexes to send them there.
 - Open the map with **M**. Look for the two banks of the Wend and the next yard.
-- Wake the Gantry Crane, build the Bot Fabricator at the workbench, then start it at the Bot Bay. Watch the first automatic worker head to its job.
+- Wake the Gantry Crane and check the Fabricator price at the workbench. The table and each worker cost money separately. Buy the table, go to **Bot Bay → Fabricator** and start the line. The reserve starts on. Watch the first automatic worker head to its job.
 - Settings (Esc, then Settings) covers volume, quality, fullscreen, mouse sensitivity and more.
 
 ## Saves

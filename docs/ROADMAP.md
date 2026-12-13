@@ -2,6 +2,8 @@
 
 ## Active route · December 11–13
 
+[Mac playtest f3444fd5](PLAYTEST.md#on-mac) includes keyboard controls for collecting, baling and directing a worker. The 1440 × 900 headless replay used the Mac game data in the Linux runtime. At 4×, all 38 workers survived the first flight and immediate return. The paid Scoopie advanced from 78.22% at boarding to 86% after returning to play. The crew earned no extra receipts in the 43 ascent frames. Finder launch, trackpad feel and real-time pacing still need a Mac playtest.
+
 [On the way to the scale](qa/verdance_opening.md#on-the-way-to-the-scale), check that Juno leads back to the right machine after the last bale leaves Lumi’s hands. At the end of the survey, [check the last sale before launch](qa/verdance_reach.md#pay-each-load-once) and the first one after returning.
 
 [The first automatic worker](PACING.md#when-the-first-robot-arrives) can arrive sooner when the player waits to buy the table. Check that the player can distinguish its purchase price, robot price and protected balance before buying. During pod travel, verify that Lumi releases wildlife and scrap from the previous town. The [street sweep](qa/block_repairs.md#vehicles-benches-and-outlying-roofs) now checks stop lines, the gaps between cars and chassis clearance. Compare the overturned car with its repaired state at the same kerb. In [Command view](qa/verdance_opening.md#playing-on-a-macbook), check a worker's reply when pressing V on a MacBook trackpad target.
