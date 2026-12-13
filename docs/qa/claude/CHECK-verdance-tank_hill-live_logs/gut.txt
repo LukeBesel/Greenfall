@@ -1,0 +1,12 @@
+    seed 4471: shelter at (-103.0, 11.5): nothing solid at its roof (-103.0, 2.52, 12.2)
+    seed 4471: shelter at (-96.5, 31.0): nothing solid at its roof (-95.8, 2.52, 31.0)
+    seed 4471: shelter at (-67.0, -60.5): nothing solid at its roof (-67.0, 2.52, -59.8)
+    seed 4471: shelter at (-67.0, -47.5): nothing solid at its roof (-67.0, 2.52, -48.2)
+    seed 4471: shelter at (-83.5, 41.0): nothing solid at its roof (-84.2, 2.52, 41.0)
+    seed 4471: shelter at (-24.5, -103.0): nothing solid at its roof (-23.8, 2.52, -103.0)
+    105 bus shelters, 105 with a roof the play camera's prop sweep cannot see
+[31m    [Failed]:  [0m[105] expected to equal [0]:  every shelter roof has a solid the camera sees (105 of 105 have none)
+[31m    [Failed]:  [0m[105] expected to equal [0]:  every shelter roof has a solid the camera sees (105 of 105 have none)
+Passing Tests      none
+Failing Tests         1
+Asserts             1/2
