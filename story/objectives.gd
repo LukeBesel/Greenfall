@@ -611,7 +611,7 @@ func current() -> Dictionary:
 			var partner: Dictionary = chain[step].duplicate()
 			partner["_partner"] = "haulbug"
 			partner["desc"] = tr("Add a Haul Bug here to sell the crew’s bales.")
-			return partner
+			return _bay_card(partner)
 		if chain[step].get("id") == "research1" and not Research.active_id().is_empty():
 			# The bench now offers to cancel the project. Show its live clock
 			# and give Lumi something to do until the work finishes.
@@ -850,9 +850,9 @@ func _bay_card(def: Dictionary) -> Dictionary:
 	if why.is_empty():
 		var cost := BenchTiers.next_cost() if building else _price_for(def)
 		var funded := GameState.can_afford_all(cost)
-		# Interact puts a carried bale down before it can open the Bay.
-		# Free Lumi's hands even if the starter kit covers the first hire.
-		var unload: bool = def.get("id") == "robot" and funded and not cost.is_empty()
+		# Interact puts a bale down before opening either the workbench
+		# or the Bay. Keep the selected row during this trip to the scale.
+		var unload := funded and not cost.is_empty()
 		action = "save"
 		var pilot := _patch()
 		if pilot and not pilot.carried.is_empty() and (unload or not GameState.can_afford_all({"cubes": cost.get("cubes", 0)})):

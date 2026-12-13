@@ -2,6 +2,8 @@
 
 ## Active route · December 11–13
 
+[On the way to the scale](qa/verdance_opening.md#on-the-way-to-the-scale), check that Juno leads back to the right machine after the last bale leaves Lumi’s hands. At the end of the survey, [check the last sale before launch](qa/verdance_reach.md#pay-each-load-once) and the first one after returning.
+
 [The first automatic worker](PACING.md#when-the-first-robot-arrives) can arrive sooner when the player waits to buy the table. Check that the player can distinguish its purchase price, robot price and protected balance before buying. During pod travel, verify that Lumi releases wildlife and scrap from the previous town. The [street sweep](qa/block_repairs.md#vehicles-benches-and-outlying-roofs) now checks stop lines, the gaps between cars and chassis clearance. Compare the overturned car with its repaired state at the same kerb. In [Command view](qa/verdance_opening.md#playing-on-a-macbook), check a worker's reply when pressing V on a MacBook trackpad target.
 
 [The Fairground run](qa/verdance_opening.md#a-clear-route-past-the-bay) now checks the full width of a Haul Bug past the Bay. Look for a smooth turn when a second driver joins it and check the same sale after Continue. [The desktop round trip](PACING.md#a-paid-assembly-in-orbit) keeps an active Fabricator order through the first interplanetary flight.

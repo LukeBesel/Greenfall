@@ -1670,6 +1670,9 @@ func _process(delta: float) -> void:
 ## One crew step: near robots think every frame (their SphereBots move themselves), far robots
 ## are stepped every far_every seconds; demotion and promotion with hysteresis.
 func tick(delta: float) -> void:
+	# After the pad save, the outgoing world's receipts can no longer be saved.
+	if world and world.get("launching") == true:
+		return
 	_t += delta
 	_talk_t -= delta
 	if _talk_t <= 0.0:  # [v6crew]

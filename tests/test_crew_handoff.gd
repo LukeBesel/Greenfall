@@ -15,12 +15,14 @@ var income: Array[Vector2]
 
 
 class HaulYard extends Node3D:
+	var launching := false
 	var _cubes_root := Node3D.new()
 	var depot := Depot.new()
 	var fleet: SphereFleet
 
 
 class CrewBay extends Node:
+	var patch: Patch
 	var fleet: SphereFleet
 	var objectives: Objectives
 	var orbit: SliceOrbit
@@ -676,6 +678,21 @@ func test_ready_driver_can_be_the_second_robot_without_requiring_one(choose_driv
 	assert_eq(BenchBots.opening_row(yard.fleet, ["bots", ""]), ob.bench_row())
 	assert_eq(ob.step_price(shown), _build_row(yard.fleet, "build_haulbug").price)
 	assert_false(ob.chain.front().has("_partner"))
+	yard.patch = autofree(Patch.new())
+	yard.patch.carried.append(autofree(JunkCube.new()))
+	var loaded := ob.current()
+	assert_eq(ob.step_target(loaded).to, "depot")
+	assert_eq(ob.step_price(loaded), ob.step_price(shown))
+	assert_eq(ob.bench_row(), ["bots", "build_haulbug"])
+	yard.patch.carried.clear()
+	assert_eq(ob.step_target(ob.current()).pos, ob.bay_point())
+	GameState.currencies = {"cubes": BigNum.from_float(603), "parts": BigNum.from_float(76)}
+	await get_tree().process_frame
+	assert_false(ob.current().has("_partner"), "sales can now cover both workers")
+	assert_eq(ob.step_price(), _build_row(yard.fleet, "build_scoopie").price)
+	GameState.currencies = {"cubes": BigNum.from_float(425), "parts": BigNum.from_float(60)}
+	await get_tree().process_frame
+	assert_eq(ob.current().get("_partner"), "haulbug")
 	var row := _build_row(yard.fleet, "build_haulbug" if choose_driver else "build_scoopie")
 	assert_true(row.act.call())
 	assert_eq(ob.value_of(shown), 2.0)
@@ -1652,6 +1669,14 @@ func test_haul_bug_lifts_lumis_bale_then_sells_once_after_a_mid_trip_reload() ->
 	assert_true(crew.bales.is_empty())
 	assert_eq(hauler["carry"].size(), 1)
 	assert_eq(crew.cashed, 0.0, "pickup alone does not pay")
+	yard.launching = true
+	for i: int in 80:
+		bot.step(0.1)
+		crew.tick(0.1)
+	assert_eq(crew.cashed, 0.0, "no receipts after the pad checkpoint")
+	assert_eq(hauler["carry"].size(), 1)
+	assert_eq(GameState.get_currency("cubes").to_float(), 0.0)
+	yard.launching = false
 	crew.focus.global_position = crew.surface.ground(grid.centers[HOME])
 	crew.from_dict(crew.to_dict())
 	crew.run_far(30.0, 0.5)

@@ -1,5 +1,13 @@
 # Verdance crew coverage after departure
 
+## Pay each load once
+
+Save on the pad with a Haul Bug carrying a bale. Watch the crew total from liftoff until the loading screen appears. The pad save is the last record of this world, so new sales must wait. On return, the same driver should finish the trip and earn one receipt. Repeat on a local hop between Verdance yards. The crews should keep working through that flight.
+
+The [fork test](../../tests/test_crew_handoff.gd) advances a loaded driver for eight seconds after boarding. The [scale](../../tests/test_haul_scale.gd) and [machine](../../tests/test_stations.gd) checks stage a loose bale, a moving press and belt, and a fully timed recycler. Clearing the departure flag simulates a canceled launch. Check that the machines resume from the same point and the ready loads pay once.
+
+A headless 4× controller replay from the earned 15% save checked 43 frames of the ascent from Verdance. Crew sales held steady until the loader. All 38 workers retained their identities, jobs, bases and tiers through immediate return. The same prepaid Scoopie went from 76.67% on boarding to 84.00% at touchdown and 84.44% when the controls returned. The next job was 16% clean.
+
 ## One Part short of Mk V
 
 With six main bases awake and the survey complete, check the last Part with the [drive tests](../../tests/test_last_verdance.gd). Give Lumi the drive's exact cube price and one fewer Part than the bill. A first clear can pay Parts even beyond the normal 14-ring search. A previously paid block cannot. Clear the last local block, then check the named yard, rocket prompt and initial destination selection. Once there, follow Juno to fresh ground. As soon as crew income covers the drive, the rocket becomes the destination again.

@@ -7,6 +7,7 @@ const MANUAL_VALUE := 20.0
 
 
 class Yard extends Node3D:
+	var launching := false
 	var hub := Hub.new()
 	var depot := Depot.new()
 	var outposts := Outposts.new()
@@ -187,6 +188,24 @@ func test_offscreen_driver_delivers_its_load_when_lumi_takes_the_last_bale() -> 
 	assert_eq(driver.mode, "to_depot")
 	assert_false(cube.is_queued_for_deletion())
 	_check_delivery((MANUAL_VALUE + robot_value) * station.scale_depot.sell_factor(), 2)
+
+
+func test_loose_delivery_waits_for_an_aborted_launch_before_paying() -> void:
+	var pad := station.scale_depot
+	var bale := JunkCube.create(BigNum.from_float(MANUAL_VALUE), {})
+	yard.add_child(bale)
+	bale.global_position = pad.global_position
+	bale.set_meta("crew_delivery", true)
+	yard.launching = true
+	pad._physics_process(1.0)
+	assert_eq(pad.cashed, 0)
+	assert_false(bale.claimed)
+	assert_true(GameState.get_currency("cubes").is_zero())
+	yard.launching = false
+	pad._physics_process(0.1)
+	pad._physics_process(0.1)
+	assert_eq(pad.cashed, 1)
+	assert_almost_eq(GameState.get_currency("cubes").to_float(), MANUAL_VALUE * pad.sell_factor(), 0.001)
 
 
 func test_a_paid_scale_takes_the_next_bale_sooner_and_pays_its_listed_rate(level: int = use_parameters([1, 2, 3])) -> void:

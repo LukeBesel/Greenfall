@@ -338,6 +338,12 @@ static func on_feeder(c: JunkCube) -> bool:
 
 # --- Helpers -----------------------------------------------------------------------
 
+## Keep the saved press, belt and recycler in sync through an interplanet
+## ascent. Local shuttle trips leave the machines running.
+func departing() -> bool:
+	return world != null and world.get("launching") == true
+
+
 func patch_node() -> Node3D:
 	return world.get("patch") if world and world.get("patch") != null else null
 

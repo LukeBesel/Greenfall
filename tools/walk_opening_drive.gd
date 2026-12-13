@@ -184,6 +184,9 @@ class FlightWatch:
 	var valid := true
 	var boost := false
 	var approach := false
+	var ascent_frames := 0
+	var pad_sales := 0.0
+	var held_sales := true
 
 	func sample(planet: String, first: bool) -> void:
 		if Loader.active:
@@ -195,6 +198,12 @@ class FlightWatch:
 		var hop := WalkOpening._tree.get_first_node_in_group(HubHop.FLIGHT_GROUP) as HubHop
 		if not hop or not hop.flying or not hop.ship or hop._skipped:
 			return
+		if first and frames == 0 and WalkOpening._w.get("launching") == true:
+			var sales := WalkOpening._so.crews.crew.cashed
+			if ascent_frames == 0:
+				pad_sales = sales
+			held_sales = held_sales and sales == pad_sales
+			ascent_frames += 1
 		if frames == 0 and hop.ship.plume.power > 0.5:
 			boost = boost or Settings.reduced_motion or (not hop.ship._boosters.is_empty() and hop.ship._boosters[0].scale.y > 1.0)
 		elif frames > 0 and hop.progress > 0.5 and hop._skip_hint:
@@ -1174,6 +1183,8 @@ static func _fly(destination: int, verify: bool, boarding: Dictionary) -> void:
 			WalkOpening._check(goals.count("home_drive_5") == 1 and not goals.has("home_land_1"),
 				"Verdance saved the drive reward before boarding and reserved the landing reward")
 		if verify:
+			WalkOpening._check(watch.ascent_frames > 1 and watch.held_sales,
+				"no extra Verdance crew sales during %d ascent frames" % watch.ascent_frames)
 			_check_kit(departure, landed)
 		boarding.merge(_assembly_snapshot(departure))
 		_check_return_crew(at_pad, boarding, "boarding")

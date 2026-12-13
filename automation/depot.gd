@@ -121,6 +121,8 @@ func mouth_world() -> Vector3:
 
 
 func _physics_process(delta: float) -> void:
+	if world and world.get("launching") == true:
+		return
 	_t += delta
 	_needle_t = maxf(0.0, _needle_t - delta * 0.8)
 	if _needle:

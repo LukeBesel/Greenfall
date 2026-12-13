@@ -141,6 +141,8 @@ func build_in() -> void:
 # --- Running ------------------------------------------------------------------------
 
 func _physics_process(delta: float) -> void:
+	if stations and stations.departing():
+		return
 	_clock += delta
 	_feed_t -= delta
 	if _feed_t <= 0.0 and can_feed():

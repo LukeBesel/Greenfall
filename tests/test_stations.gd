@@ -240,6 +240,36 @@ func test_continue_near_the_end_of_a_full_recycler_queue_opens_one_slot_after_on
 	assert_eq(resumed.route_count, 8)
 
 
+class LaunchYard extends Node:
+	var launching := true
+
+
+func test_no_machine_advances_after_the_departure_save_and_a_cancel_resumes_once() -> void:
+	GameState.world["stations"] = {"conveyor": true, "baler": {}, "recycler": true, "held": [
+		{"value": 8, "recycler_queue": true, "recycler_elapsed_s": 100.0}]}
+	var s := _stations()
+	var yard := LaunchYard.new()
+	add_child_autofree(yard)
+	s.world = yard
+	s.baler.accept({"metal": 15.0}, Vector3.ZERO)
+	s.baler._start_press()
+	for machine: Node in [s.baler, s.conveyor, s.recycler]:
+		machine._physics_process(0.1)
+	assert_eq(s.baler.press_progress(), 0.0)
+	assert_eq(s.conveyor.distance, 0.0)
+	assert_eq(s.recycler.queue.size(), 1)
+	assert_true(GameState.get_currency("cubes").is_zero())
+	assert_true(GameState.get_currency("parts").is_zero())
+	yard.launching = false
+	for machine: Node in [s.baler, s.conveyor, s.recycler]:
+		machine._physics_process(0.1)
+		machine._physics_process(0.1)
+	assert_gt(s.baler.press_progress(), 0.0)
+	assert_gt(s.conveyor.distance, 0.0)
+	assert_true(s.recycler.queue.is_empty())
+	assert_almost_eq(GameState.get_currency("cubes").to_float(), 2.0, 0.001)
+
+
 func test_a_saved_recycler_timer_past_the_current_duration_waits_for_play_to_pay() -> void:
 	GameState.world["stations"] = {"recycler": true, "held": [
 		{"value": 8, "recycler_queue": true, "recycler_elapsed_s": 100.0}]}

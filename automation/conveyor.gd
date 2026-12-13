@@ -222,6 +222,8 @@ func _roller(parent: Node3D, pos: Vector3, r: float, w: float) -> void:
 # --- Running ------------------------------------------------------------------------
 
 func _physics_process(delta: float) -> void:
+	if stations and stations.departing():
+		return
 	_t += delta
 	var v: float = speed()
 	distance += v * delta

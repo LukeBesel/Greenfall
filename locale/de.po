@@ -403,7 +403,7 @@ msgstr "AUSSENPOSTEN %d  RUINE · Reparatur ab %d%% sauber"
 msgid "OUTPOST %d  %s"
 msgstr "AUSSENPOSTEN %d  %s"
 
-#: automation/recycler.gd:240
+#: automation/recycler.gd:242
 msgid "GONE FOR GOOD  -%d kg"
 msgstr "FÜR IMMER WEG  -%d kg"
 
@@ -1323,7 +1323,7 @@ msgstr "untätig · %s"
 
 #: robots/robot.gd:249 robots/fabricator/bot_fabricator.gd:975 robots/fabricator/bot_fabricator.gd:981
 #: robots/fabricator/bot_fabricator.gd:990 robots/fabricator/bot_fabricator.gd:991 robots/fabricator/bot_fabricator.gd:998
-#: tools/walk_opening_drive.gd:359
+#: tools/walk_opening_drive.gd:368
 msgid "idle"
 msgstr "untätig"
 
@@ -1661,7 +1661,7 @@ msgstr "%s drücken, um den nächsten Roboter zu schicken"
 msgid "%s · Next job"
 msgstr "%s · Nächste Aufgabe"
 
-#: robots/sphere/crew_ride.gd:151 tools/walk_opening_drive.gd:461
+#: robots/sphere/crew_ride.gd:151 tools/walk_opening_drive.gd:470
 msgid "Pick up a robot here"
 msgstr "Hier einen Roboter abholen"
 
@@ -2438,7 +2438,7 @@ msgstr "Flieg nach %s"
 msgid "We could fly to %s and start a crew there."
 msgstr "Wir könnten nach %s fliegen und dort ein Team aufstellen."
 
-#: story/objectives.gd:460 tools/walk_opening_drive.gd:1083 ui/rocket_picker.gd:244
+#: story/objectives.gd:460 tools/walk_opening_drive.gd:1092 ui/rocket_picker.gd:244
 msgid "Other planets"
 msgstr "Andere Planeten"
 
@@ -4412,13 +4412,13 @@ msgstr "Letzte Lieferungen"
 msgid "Paid"
 msgstr "Bezahlt"
 
-#: tools/audit_fabricator.gd:210 tools/audit_fabricator.gd:254 tools/walk_opening_drive.gd:974
+#: tools/audit_fabricator.gd:210 tools/audit_fabricator.gd:254 tools/walk_opening_drive.gd:983
 #: ui/bench_lists.gd:432 ui/fabricator_panel.gd:436
 msgid "Queue"
 msgstr "Einreihen"
 
 #: tools/audit_fabricator.gd:240 tools/title_walk.gd:95 tools/title_walk.gd:104
-#: tools/walk_opening_drive.gd:985 tools/walk_pad_title.gd:115 ui/bench_lists.gd:408
+#: tools/walk_opening_drive.gd:994 tools/walk_pad_title.gd:115 ui/bench_lists.gd:408
 #: ui/fabricator_panel.gd:436 ui/lumi_builder.gd:198 ui/profile_picker.gd:274
 #: ui/profile_picker.gd:291
 msgid "Cancel"
@@ -4525,7 +4525,7 @@ msgstr "Einstellungen"
 msgid "Close"
 msgstr "Schließen"
 
-#: tools/walk_homecoming.gd:39 tools/walk_opening_drive.gd:1104 ui/system_map.gd:996
+#: tools/walk_homecoming.gd:39 tools/walk_opening_drive.gd:1113 ui/system_map.gd:996
 msgid "Build the drive"
 msgstr "Baue den Antrieb"
 
@@ -4541,7 +4541,7 @@ msgstr "Mit jeder Ladung kommst du der Ballenpresse näher."
 msgid "Optional bench upgrades"
 msgstr "Werkbank · Extra-Upgrades"
 
-#: tools/walk_opening_drive.gd:411 ui/rocket_picker.gd:211
+#: tools/walk_opening_drive.gd:420 ui/rocket_picker.gd:211
 msgid "Fly"
 msgstr "Fliegen"
 

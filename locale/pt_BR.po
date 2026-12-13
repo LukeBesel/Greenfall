@@ -403,7 +403,7 @@ msgstr "POSTO %d  EM RUÍNAS · conserte com %d%% limpo"
 msgid "OUTPOST %d  %s"
 msgstr "POSTO %d  %s"
 
-#: automation/recycler.gd:240
+#: automation/recycler.gd:242
 msgid "GONE FOR GOOD  -%d kg"
 msgstr "SUMIU DE VEZ  -%d kg"
 
@@ -1323,7 +1323,7 @@ msgstr "ocioso · %s"
 
 #: robots/robot.gd:249 robots/fabricator/bot_fabricator.gd:975 robots/fabricator/bot_fabricator.gd:981
 #: robots/fabricator/bot_fabricator.gd:990 robots/fabricator/bot_fabricator.gd:991 robots/fabricator/bot_fabricator.gd:998
-#: tools/walk_opening_drive.gd:359
+#: tools/walk_opening_drive.gd:368
 msgid "idle"
 msgstr "ocioso"
 
@@ -1661,7 +1661,7 @@ msgstr "Pressione %s para enviar o robô mais próximo"
 msgid "%s · Next job"
 msgstr "%s · Próxima tarefa"
 
-#: robots/sphere/crew_ride.gd:151 tools/walk_opening_drive.gd:461
+#: robots/sphere/crew_ride.gd:151 tools/walk_opening_drive.gd:470
 msgid "Pick up a robot here"
 msgstr "Busque um robô aqui"
 
@@ -2438,7 +2438,7 @@ msgstr "Voe para %s"
 msgid "We could fly to %s and start a crew there."
 msgstr "A gente podia voar até %s e montar uma equipe lá."
 
-#: story/objectives.gd:460 tools/walk_opening_drive.gd:1083 ui/rocket_picker.gd:244
+#: story/objectives.gd:460 tools/walk_opening_drive.gd:1092 ui/rocket_picker.gd:244
 msgid "Other planets"
 msgstr "Outros planetas"
 
@@ -4412,13 +4412,13 @@ msgstr "Entregas recentes"
 msgid "Paid"
 msgstr "Pago"
 
-#: tools/audit_fabricator.gd:210 tools/audit_fabricator.gd:254 tools/walk_opening_drive.gd:974
+#: tools/audit_fabricator.gd:210 tools/audit_fabricator.gd:254 tools/walk_opening_drive.gd:983
 #: ui/bench_lists.gd:432 ui/fabricator_panel.gd:436
 msgid "Queue"
 msgstr "Pôr na fila"
 
 #: tools/audit_fabricator.gd:240 tools/title_walk.gd:95 tools/title_walk.gd:104
-#: tools/walk_opening_drive.gd:985 tools/walk_pad_title.gd:115 ui/bench_lists.gd:408
+#: tools/walk_opening_drive.gd:994 tools/walk_pad_title.gd:115 ui/bench_lists.gd:408
 #: ui/fabricator_panel.gd:436 ui/lumi_builder.gd:198 ui/profile_picker.gd:274
 #: ui/profile_picker.gd:291
 msgid "Cancel"
@@ -4525,7 +4525,7 @@ msgstr "Configurações"
 msgid "Close"
 msgstr "Fechar"
 
-#: tools/walk_homecoming.gd:39 tools/walk_opening_drive.gd:1104 ui/system_map.gd:996
+#: tools/walk_homecoming.gd:39 tools/walk_opening_drive.gd:1113 ui/system_map.gd:996
 msgid "Build the drive"
 msgstr "Construa o propulsor"
 
@@ -4541,7 +4541,7 @@ msgstr "Cada carga aqui ajuda a pagar a enfardadeira."
 msgid "Optional bench upgrades"
 msgstr "Bancada · Melhorias opcionais"
 
-#: tools/walk_opening_drive.gd:411 ui/rocket_picker.gd:211
+#: tools/walk_opening_drive.gd:420 ui/rocket_picker.gd:211
 msgid "Fly"
 msgstr "Voar"
 
