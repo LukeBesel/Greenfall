@@ -2,6 +2,37 @@
 
 These checks compare three different measurements. The [opening walk](../../tools/walk_opening.gd) drives the game through its controls. The [seeded opening test](../../tests/test_opening_pace.gd) spends real prices on a small field and counts work without walking. The [projection](../../tools/verdance_pace.py) adds assumptions about finding trash, travel and later purchases. Player timings still need a playtest.
 
+## The first purchase and hire
+
+For a trackpad check, press the Chest Size price, drag past its edge and
+release. The wallet and level should stay unchanged. Tap the price once
+to buy the upgrade. Opening a paid research timer should show the refund
+before any cancellation.
+
+A December 13 headless keyboard run at 1× used a new profile with a
+650 ms scripted response. It deliberately bought Scoop Speed before
+Chest Size. The wallet then had four cubes. A refused Chest Size purchase
+correctly said 31 more were needed, but the same number appeared in the
+field after a deposit raised the wallet to eight. Check that the shortage
+now stays beside the live price and updates to 27 after that deposit.
+
+The same run showed the first cleaner's name about 23 game seconds
+after hiring. The Bay hint had used the third message slot and WREN
+reacted before the name appeared. On a quick hire, look for the name
+first. If the player waits, Juno can still explain the Bay. Keep the
+three-message limit. A fresh 4× repeat with a 520 ms delay showed
+the named greeting for Pip-15 in the same tenth of a game minute as
+the purchase. WREN reacted afterwards. The earlier refusal still
+showed the missing 31 cubes at the bench and queued no field message.
+
+The second Scoopie cost 203 cubes and 36 Parts at 8.3 game minutes.
+The Haul Bug cost 400 cubes and 40 Parts at 11.1 minutes and sold a
+load for 29.63 cubes 10.3 seconds later. Ten clears led to the Workshop
+in 15.3 game minutes with zero guidance faults and no message bursts.
+The script earned Perfect on 97 of 97 answered cues across 102 bales.
+It reads the HUD state on every physics tick. Measure first-time player
+reactions separately.
+
 ## Crew deliveries and station prices
 
 On December 13 a fresh keyboard run took both early hires. At 4× speed

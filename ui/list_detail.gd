@@ -422,13 +422,24 @@ func _rebuild_rows(rows: Array) -> void:
 		tag.tooltip_text = tr("Buy")  # [focus] the full tip (action, name, price or what is missing) is set in _style_row
 		tag.gui_input.connect(func(ev: InputEvent) -> void:
 			var mb: InputEventMouseButton = ev as InputEventMouseButton
-			if mb and mb.button_index == MOUSE_BUTTON_LEFT and not mb.pressed:
-				tag.accept_event()
-				_select(id)
-				# Inspecting a paid timer must never cancel the queue.
-				# The action button and controller still act on the selection.
-				if not _find(id).has("refund_tip"):
-					_do(id))
+			if not mb or mb.button_index != MOUSE_BUTTON_LEFT:
+				return
+			tag.accept_event()
+			# Godot captures the release even when a trackpad drag ends
+			# outside this tag. Leaving it cancels the purchase.
+			var inside := Rect2(Vector2.ZERO, tag.size).has_point(mb.position)
+			if mb.pressed:
+				tag.set_meta("armed", inside)
+				return
+			var armed := bool(tag.get_meta("armed", false))
+			tag.set_meta("armed", false)
+			if not armed or not inside:
+				return
+			_select(id)
+			# Inspecting a paid timer must never cancel the queue.
+			# The action button and controller still act on the selection.
+			if not _find(id).has("refund_tip"):
+				_do(id))
 		hb.add_child(tag)
 		var tl := HBoxContainer.new()
 		tl.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -679,6 +690,14 @@ func _do(id: String) -> void:
 	if str(it.get("state", "")) != "ready" or not (act is Callable) or not (act as Callable).is_valid():
 		Audio.play("buzz", 1.2, -10.0)
 		var why: String = str(it.get("reason", ""))  # [v9d] say why
+		# A sale can change the wallet before a queued shortage reaches
+		# the field. Keep the feedback beside the live quote instead.
+		if id == _sel and it.get("state") == "short" and why.is_empty() and str(it.get("requires", "")).is_empty():
+			refresh()
+			if _sel == id and _d_req.is_visible_in_tree() and not Settings.reduced_motion:
+				_d_req.modulate = Color(1.6, 1.4, 1.1)
+				_d_req.create_tween().set_ignore_time_scale(true).tween_property(_d_req, "modulate", Color.WHITE, 0.35)
+			return
 		Refuse.say(why if why != "" else (ListDetail.short_text(it.get("price", {})) if it.get("price") is Dictionary else ""))
 		return
 	if bool((act as Callable).call()):

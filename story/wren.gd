@@ -231,8 +231,10 @@ func say(trigger: String, chance: float = 1.0, important: bool = false, vars: Di
 	if stage_override >= 0:
 		_pass[text] = true
 	_queue.append({"text": text, "stage": st if stage_override < 0 else stage_override})
-	if trigger == "signal_up":
-		_queue.back()["after_story"] = true  # A quick tower purchase can beat the frame repair receipt.
+	# A quick purchase can leave the frame repair or first hire receipt
+	# waiting beneath the menu. Let the player see it before WREN reacts.
+	if trigger in ["signal_up", "robot_built"]:
+		_queue.back()["after_story"] = true
 
 
 ## [clarity] One line at a time: her next line waits until the bar has shown the one before it

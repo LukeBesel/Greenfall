@@ -260,3 +260,63 @@ func test_bay_shows_the_first_robot_kit_separately_from_its_purchase_price() -> 
 	assert_true(panel._d_cost.visible)
 	assert_eq(panel._d_cost.get_child(1).text, "180")
 	assert_eq(panel._d_cost.get_child(4).text, "35")
+
+
+func _price_pointer(at: Vector2, down: bool, motion: bool = false) -> void:
+	var event: InputEventMouse
+	if motion:
+		var move := InputEventMouseMotion.new()
+		move.relative = at - get_viewport().get_mouse_position()
+		event = move
+	else:
+		var click := InputEventMouseButton.new()
+		click.button_index = MOUSE_BUTTON_LEFT
+		click.pressed = down
+		event = click
+	event.position = at
+	event.global_position = at
+	event.button_mask = MOUSE_BUTTON_MASK_LEFT if down else 0
+	get_viewport().push_input(event, true)
+	await wait_process_frames(2)
+
+
+func test_dragging_off_chest_price_cancels_then_a_tap_buys_once() -> void:
+	var mode := Input.mouse_mode
+	var pad := Settings.last_input_pad
+	var pointer := UIFeel.pointer_mode()
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	var cash := 1000.0
+	var price := Economy.upgrade_cost("compartment_size").to_float()
+	GameState.currencies.cubes = BigNum.from_float(cash)
+	var layer := CanvasLayer.new()
+	layer.layer = 129  # Above GUT's output so the real price tag receives the drag.
+	add_child_autofree(layer)
+	var panel := ListDetail.new()
+	panel.modules = true
+	panel.provider = func() -> Array: return BenchLists.upgrades(null)
+	panel.categories = BenchLists.UPGRADE_CATS
+	panel.size = Vector2(940, 520)
+	layer.add_child(panel)
+	assert_true(panel.select_id("compartment_size"))
+	await wait_process_frames(5)
+	var row: Button = panel._rows.compartment_size
+	var tag := (row.get_meta("parts") as Array)[3] as Control
+	var inside := tag.get_global_transform_with_canvas() * (tag.size * 0.5)
+	var outside := tag.get_global_transform_with_canvas() * Vector2(-30.0, tag.size.y * 0.5)
+	await _price_pointer(inside, false, true)
+	var hovered := get_viewport().gui_get_hovered_control()
+	assert_true(hovered == tag or (hovered != null and tag.is_ancestor_of(hovered)))
+	await _price_pointer(inside, true)
+	await _price_pointer(outside, true, true)
+	await _price_pointer(outside, false)
+	assert_eq(GameState.level_of("compartment_size"), 0, "dragging away cancels")
+	assert_almost_eq(GameState.get_currency("cubes").to_float(), cash, 0.001)
+	await _price_pointer(inside, false, true)
+	await _price_pointer(inside, true)
+	await _price_pointer(inside, false)
+	assert_eq(GameState.level_of("compartment_size"), 1, "the next tap still works")
+	assert_almost_eq(GameState.get_currency("cubes").to_float(), cash - price, 0.001)
+	Input.mouse_mode = mode
+	Settings.last_input_pad = pad
+	if UIFeel.get_feel():
+		UIFeel.get_feel().pointer = pointer

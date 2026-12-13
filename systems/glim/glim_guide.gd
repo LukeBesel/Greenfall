@@ -222,6 +222,10 @@ func _return_destination(world: Node) -> String:
 ## The full task remains available on request. Automatic speech should
 ## add something beyond either version of the title already on the card.
 func _automatic_task(d: Dictionary, target: Dictionary, ob: Objectives) -> Dictionary:
+	# Keep a start for the named receipt if Lumi hires immediately. The
+	# Bot Bay hint can still play when a second slot opens before the hire.
+	if d.get("id") == "robot" and is_instance_valid(Subtitles.current) and not Subtitles.current.room_for_warning():
+		return {}
 	# The paid pad card covers the action. WREN has already explained
 	# the coil, and the first climb needs room for the descent warning.
 	if d.get("id") == "shuttle" and "shuttle" in GameState.flags.get("wren_steps", []):

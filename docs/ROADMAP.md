@@ -2,6 +2,8 @@
 
 ## Active route · December 11–13
 
+[The first purchase and hire](qa/verdance_opening.md#the-first-purchase-and-hire) cover trackpad cancellation, an out-of-order upgrade and a cleaner rolling out before WREN speaks. Check whether a first player can find the scale and see which robot is theirs.
+
 [Command view on a trackpad](PLAYTEST.md#in-command-view) now supports painting and erasing with the scoop and bale keys. Verify the last erase removes the priority message and switching out of the game stops a held brush.
 
 [Verdance deliveries and station prices](qa/verdance_opening.md#crew-deliveries-and-station-prices) now cover an interrupted delivery, Max during a crew sale, the cost of a baler move and the reserve behind a paused order. Check these in the branch build after f3444fd5.

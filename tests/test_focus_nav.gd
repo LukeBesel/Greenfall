@@ -399,3 +399,38 @@ func test_list_detail_price_tag_and_dim_button_say_what_and_why() -> void:
 	var locked: Dictionary = {"id": "c", "name": "Magnet", "state": "locked", "requires": "Hub level 2"}
 	assert_string_contains(ListDetail.tag_tip(locked), "Hub level 2")
 	assert_eq(ListDetail.tag_tip({"id": "d", "state": "done"}), "", "nothing to say on a done row")
+
+
+func test_refused_price_stays_on_the_live_panel_when_an_unload_changes_the_bill() -> void:
+	var old_wallet := GameState.currencies
+	var planet := PlanetCfg.current
+	PlanetCfg.current = "verdance"
+	GameState.currencies = {"cubes": BigNum.from_float(4.0)}
+	var price := {"cubes": 35.0}
+	var menu := ListDetail.new()
+	menu.size = Vector2(750, 420)
+	menu.provider = func() -> Array:
+		return [{"id": "chest", "name": "Chest Size", "action": "Buy",
+			"state": "ready" if GameState.can_afford_all(price) else "short", "price": price}]
+	_layer.add_child(menu)
+	await _frames(3)
+	var stale := ListDetail.short_text(price)
+	var notices: Array[String] = []
+	var listener := func(line: String, _kind: String) -> void: notices.append(line)
+	EventBus.toast.connect(listener)
+	menu._do("chest")
+	EventBus.toast.disconnect(listener)
+	assert_eq(menu._d_req.text, "You still need 31 cubes.")
+	assert_true(menu._d_req.is_visible_in_tree())
+	assert_true(menu._d_btn.disabled)
+	assert_false(notices.has(stale), "the old balance must never reach the field after closing the workbench")
+	GameState.currencies.cubes = BigNum.from_float(8.0)
+	menu.refresh()
+	assert_eq(menu._d_req.text, "You still need 27 cubes.")
+	GameState.currencies.cubes = BigNum.from_float(35.0)
+	menu.refresh()
+	assert_false(menu._d_btn.disabled)
+	assert_eq(menu._d_req.text, "You can buy this now.")
+	await _frames(2)  # Allow the discarded price chips to leave the tree.
+	GameState.currencies = old_wallet
+	PlanetCfg.current = planet

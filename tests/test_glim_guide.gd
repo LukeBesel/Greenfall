@@ -236,6 +236,67 @@ func test_radio_goes_first_and_a_changed_card_never_speaks_the_old_instruction()
 	assert_eq(_spoken.size(), 1, "a resumed save never repeats the same instruction")
 
 
+func test_first_helper_hint_returns_if_lumi_takes_longer_to_hire() -> void:
+	Glim.set_found()
+	card.step = 1
+	bar._starts.assign([0.0, 6.0])
+	bar._clock = 14.0
+	_settle()
+	assert_true(_spoken.is_empty(), "leave the last start for a quick purchase")
+	assert_string_contains(director.guide.task_cue(card.current(), card.target, card).text, "first helper")
+	bar._clock = Subtitles.PACE_WINDOW_S + 0.1
+	_settle()
+	assert_string_contains(bar.current_text(), "first helper")
+	assert_eq(bar._starts.size(), Subtitles.PACE_MAX - 1, "one start remains for the receipt")
+
+
+func test_first_hire_receipt_precedes_the_radio_and_cleanup_at_the_pace_limit(full: bool = use_parameters([false, true])) -> void:
+	Glim.set_found()
+	card.step = 1
+	bar._starts.assign([0.0, 6.0])
+	if full:
+		bar._starts.append(12.0)
+	bar._clock = 14.0
+	_settle()
+	assert_true(_spoken.is_empty())
+	# The Bay hides the bar when the hire and its receipt arrive together.
+	bar._under_screen = true
+	world.wren.lines = Economy.read_json("res://data/wren_lines.json")
+	world.wren.line_started.connect(world.wren._gate)
+	world.wren.line_out.connect(bar.show_line)
+	world.wren.say("robot_built", 1.0, true, {"robot": "Dibs-38"})
+	bar.queue_toast(tr("Meet %s! Your first Scoopie is on cleanup duty.") % "Dibs-38", "story")
+	card.chain.append({"id": "hex3", "key": "cleanup_test"})
+	card.step = 2
+	bar._under_screen = false
+	# Give WREN the first frame after closing, before the bar can redraw.
+	world.wren._process(0.1)
+	bar._process(0.1)
+	assert_eq(world.wren.queued(), 1, "the reaction waits behind the receipt")
+	if full:
+		assert_eq(bar.current_text(), "", "a full window still holds the receipt")
+		assert_eq(bar.starts_total, 0)
+		bar._clock = Subtitles.PACE_WINDOW_S + 0.1
+		bar._process(0.1)
+	assert_string_contains(bar.current_text(), "Dibs-38")
+	assert_eq(bar.starts_total, 1)
+	_settle()
+	assert_true(_spoken.is_empty())
+	for i: int in 60:
+		bar._process(0.2)
+		if not bar.is_busy("toast:story"):
+			break
+	assert_false(bar.is_busy("toast:story"))
+	bar._process(Subtitles.TOAST_GAP_S + 0.1)
+	bar._clock += Subtitles.PACE_WINDOW_S
+	world.wren._process(0.1)
+	assert_eq(bar._cur.get("speaker"), "wren")
+	bar.clear()
+	_settle()
+	assert_eq(_spoken.size(), 1)
+	assert_string_contains(bar.current_text(), "three hexes")
+
+
 func test_hiring_retires_only_the_first_helper_instruction(radio: bool = use_parameters([false, true])) -> void:
 	Glim.set_found()
 	card.step = 1

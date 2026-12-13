@@ -219,7 +219,12 @@ func test_workbench_marks_prepaid_projects_and_refunds_only_cancelled_work() -> 
 	var timer: PanelContainer = panel._rows.scoop_beam.get_meta("parts")[3]
 	var click := InputEventMouseButton.new()
 	click.button_index = MOUSE_BUTTON_LEFT
-	timer.gui_input.emit(click)
+	await wait_process_frames(3)
+	click.position = timer.size * 0.5
+	for down: bool in [true, false]:
+		click.pressed = down
+		timer.gui_input.emit(click)
+	assert_eq(panel._sel, "scoop_beam")
 	assert_eq(Research.active_id(), "scoop_beam", "inspecting a timer cannot undo the queue")
 	assert_string_contains(timer.tooltip_text, Currencies.exact_text(1850))
 	assert_string_contains(timer.tooltip_text, tr(Research.def("wide_beam").name))
