@@ -1,0 +1,20 @@
+[vd33] revision c11b84d9, mode control
+[vd33] FORCED: Stations built free, route 'Every 2nd bale to the recycler' (route_n 2, count 0); recycler process_time 3.20 s, MAX_QUEUE 3, recycler belt 2.86 m, belt speed 1.10 m/s
+[vd33] FORCED: bales 101, 102, 103 fed into the Recycler (feed()), 104 on its belt at 90%; parts 0.0 cubes 0.0
+[vd33]   t 0.46  bale 101: recycler QUEUE (arriving) -> recycler QUEUE  (parts 0.0, cubes 0.0, route_count 0, recycled 0, cashed 0)
+[vd33]   t 0.46  bale 102: recycler QUEUE (arriving) -> recycler QUEUE  (parts 0.0, cubes 0.0, route_count 0, recycled 0, cashed 0)
+[vd33]   t 0.46  bale 103: recycler QUEUE (arriving) -> recycler QUEUE  (parts 0.0, cubes 0.0, route_count 0, recycled 0, cashed 0)
+[vd33]   t 0.47  bale 101: recycler QUEUE -> recycler WORKING  (parts 0.0, cubes 0.0, route_count 0, recycled 0, cashed 0)
+[vd33] [t 0.00] AT THE SAME POINT (no save) | working: 1.59 s left on 101 (t 1.61 of 3.20) | queue 3 | route_n 2 route_count 0 -> next feeder bale to depot | 101: recycler WORKING, 102: recycler QUEUE, 103: recycler QUEUE, 104: belt->recycler | parts 0.0 cubes 0.0 recycled 0 cashed 0
+[vd33]   t 1.60  bale 101: recycler WORKING -> gone  (parts 28.0, cubes 25.2, route_count 0, recycled 1, cashed 0)
+[vd33]   t 1.61  bale 102: recycler QUEUE -> recycler WORKING  (parts 28.0, cubes 25.2, route_count 0, recycled 1, cashed 0)
+[vd33]   t 1.61  bale 104: belt->recycler -> recycler QUEUE (arriving)  (parts 28.0, cubes 25.2, route_count 0, recycled 1, cashed 0)
+[vd33]   t 2.06  bale 104: recycler QUEUE (arriving) -> recycler QUEUE  (parts 28.0, cubes 25.2, route_count 0, recycled 1, cashed 0)
+[vd33]   t 4.81  bale 102: recycler WORKING -> gone  (parts 56.0, cubes 50.7, route_count 0, recycled 2, cashed 0)
+[vd33]   t 4.82  bale 103: recycler QUEUE -> recycler WORKING  (parts 56.0, cubes 50.7, route_count 0, recycled 2, cashed 0)
+[vd33]   t 8.02  bale 103: recycler WORKING -> gone  (parts 85.0, cubes 76.5, route_count 0, recycled 3, cashed 0)
+[vd33]   t 8.03  bale 104: recycler QUEUE -> recycler WORKING  (parts 85.0, cubes 76.5, route_count 0, recycled 3, cashed 0)
+[vd33]   t 11.23  bale 104: recycler WORKING -> gone  (parts 113.0, cubes 102.5, route_count 0, recycled 4, cashed 0)
+[vd33] over 45 s: parts +113.0, cubes +102.5
+[vd33] [t 45.01] END (45 s after the point) | working: - | queue 0 | route_n 2 route_count 0 -> next feeder bale to depot | 101: gone, 102: gone, 103: gone, 104: gone | parts 113.0 cubes 102.5 recycled 4 cashed 0
+[vd33] bales finished [t, value]: ["1.60:101", "4.81:102", "8.02:103", "11.23:104"]

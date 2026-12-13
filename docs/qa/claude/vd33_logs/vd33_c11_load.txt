@@ -1,0 +1,6 @@
+[vd33] revision c11b84d9, mode load
+[vd33] [t 0.00] FIRST FRAME WITH STATIONS AFTER LOAD | working: - | queue 0 | route_n 2 route_count 0 -> next feeder bale to depot | 101: loose 14.7 m from the hopper pad, 102: loose 15.0 m from the hopper pad, 103: loose 14.2 m from the hopper pad, 104: loose 14.0 m from the hopper pad | parts 0.0 cubes 0.0 recycled 0 cashed 0
+[vd33] over 45 s: parts +0.0, cubes +0.0
+[vd33] [t 45.01] END (45 s after the Stations came up) | working: - | queue 0 | route_n 2 route_count 0 -> next feeder bale to depot | 101: loose 14.4 m from the hopper pad, 102: loose 15.0 m from the hopper pad, 103: loose 13.9 m from the hopper pad, 104: loose 14.3 m from the hopper pad | parts 0.0 cubes 0.0 recycled 0 cashed 0
+[vd33] world building at end: false
+[vd33] bales finished [t, value]: []
