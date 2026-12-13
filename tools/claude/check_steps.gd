@@ -204,9 +204,16 @@ func _restore(i: int) -> void:
 				break
 		print("%s home: hub level %d" % [TAG, hub.level if hub else -1])
 	else:
-		so.sites.purpose.wake(i, true)
+		# The yard first, 0.8 s apart (a player's order: the chain wants the bench and the Bot Bay
+		# before the wake), then the wake. Waking first made FarYard.is_built(i, "bench") true by
+		# the old-save rule (a woken base with no yard record had its bench), so build() skipped
+		# the bench and its model stayed hidden and not solid: a probe artifact in the earlier
+		# restored / reloaded checks' pre-save traces.
 		for id: String in FarYard.ORDER:
-			fy.build(i, id, true)
+			var okb: bool = fy.build(i, id, true)
+			print("%s restore: FarYard.build(%d, %s, free) -> %s" % [TAG, i, id, str(okb)])
+			await _wait(0.8)
+		so.sites.purpose.wake(i, true)
 	sm.set_level(i, 5)
 	var pf: SitePrefab = sm.prefab(i)
 	if pf:
@@ -830,6 +837,14 @@ func _machine_map() -> void:
 		var m: Node3D = fy._models.get("%d:%s" % [site, id]) as Node3D
 		if m and FarYard.is_built(site, id):
 			var inside: bool = crew._inside_building(crew.surface.up_at(m.global_position), 0.0)
+			var tr0: TargetReach = TargetReach.for_world(w, true, w.get("patch") as Patch)
+			print("%s machine-map:   %s model %s visible %s (in tree %s), parent %s; Lumi's TargetReach at its centre: free %s ('%s')" % [TAG, id, m.name, str(m.visible), str(m.is_visible_in_tree()), m.get_parent().name, str(tr0.is_free(m.global_position.normalized())), tr0.why(m.global_position.normalized())])
+			for cs0: Node in m.find_children("*", "CollisionShape3D", true, false):
+				var c0: CollisionShape3D = cs0
+				var ab0: AABB = SphereObstacles._shape_aabb(c0.shape) if c0.shape else AABB()
+				var lc0: Vector3 = _local(c0.global_transform * ab0.get_center())
+				print("%s machine-map:   %s shape %s under %s (%s) size %s at pad-local (%.2f, %.2f) disabled %s, visible %s, circles %d, in the map %s" % [TAG, id, c0.shape.get_class() if c0.shape else "-", c0.get_parent().name, c0.get_parent().get_class(), str(ab0.size), lc0.x, lc0.z, str(c0.disabled), str(c0.is_visible_in_tree()),
+					SphereObstacles._circles_of(c0.global_transform, ab0, crew.surface).size(), str(_in_map(c0.global_transform * ab0.get_center()))])
 			out.append("%s %s" % [id, "in the map" if inside else "NOT in the map"])
 			if not inside and id != "bot_bay":
 				print("%s machine-map: %s built but not in the robots' obstacle map (scale %s)" % [TAG, id, str(m.scale)])

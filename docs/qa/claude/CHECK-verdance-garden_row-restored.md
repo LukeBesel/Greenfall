@@ -11,8 +11,10 @@ reachable, joined to the rocket and offers its own E.
 map. A loaded Haul Bug whose way home ran past the pad drove through the rocket's lower hull in 2 of
 2 runs.
 
-**Known (#98, CHECK-verdance-gantry_works-live):** the Locker (and the bench) stay out of
-`faryard9`. Here a Haul Bug drove into the Locker in 2 of 2 runs.
+**Known (#98, CHECK-verdance-gantry_works-live), as first reported:** the Locker (and the bench)
+stay out of `faryard9`, and a Haul Bug drove into the Locker in 2 of 2 runs. **Corrected below:**
+this was the probe's restore order. Run 3, with a player's order, has all three machines in the map,
+and the rocket fault stands.
 
 ## Commands
 
@@ -32,7 +34,7 @@ now runs the yard-solids report and `--chk-cross` at any site. New here, for mes
 
 The lane's by-geometry check now also covers every yard solid, the ship's hull included.
 
-Logs: `CHECK-verdance-garden_row-restored_logs/restored_run1.txt`, `restored_run2.txt`.
+Logs: `CHECK-verdance-garden_row-restored_logs/restored_run1.txt`, `restored_run2.txt` (old restore order), `restored_run3_fixed_order.txt` (see Correction).
 
 **Simulated:**
 - the restore: `HubPurpose.wake(9, true)`, the three machines built free in one frame, level 5, prefab state 5 / 1.0;
@@ -100,7 +102,26 @@ only in the built world.
 - register `"ship"` circles in `HubHop.park` / `_climb_out`, for example one circle of about 2 m at the pad's middle;
 - clear them on lift-off, where the solid goes.
 
-## Notes
+## Correction (after CHECK-verdance-gantry_works-restored)
 
-- **The known Locker / bench map fault** shows here because the restore builds all three machines in one frame. A Continue fixes it (CHECK-verdance-gantry_works-reloaded).
-- **The Workbench is missing from the yard-solids list.** I did not find out why. The lane's geometry check still covers it, through the FarYard model, as "bench".
+Runs 1 and 2 used the old probe restore: a free wake first, then all three machines built in one frame.
+
+**The bench.**
+- After the wake, `FarYard.is_built(9, "bench")` was already true. This is the old-save rule in `far_yard.gd:91-99`: a woken base with no yard record had its bench.
+- So `build()` skipped the bench, and its model stayed hidden with its collider disabled.
+- That is why the bench was missing from my yard-solids list, and why `machine-map` said "bench NOT in the map".
+
+**The Locker.** It was built in the same frame as the Bot Bay. `_block` ran while the Locker was at 0.05 scale, so it stayed out of the map. This is the known timing fault, but in its strongest, simulated form.
+
+**Run 3, the fixed probe.** The bench, Locker and Bot Bay are built 0.8 s apart, then the base is woken. Log: `restored_run3_fixed_order.txt`, same command, lane 240 s.
+- **Robots' map:** `faryard9` has 8 circles, with the bench, the Locker and the Bot Bay all in it. The FieldBench is in the yard-solids list, 1/1.
+- **Trace:**
+  - rocket 6/8 (2 spots offered the birds' crumbs);
+  - Locker 5/5, Bot Bay 6/6, bench 8/8 with 85 cells in its E disc (its solid stands now), bin 65/65, Windpump 82/82;
+  - 17 618 of 17 628 cells joined.
+- **Lane, 240 s:** 2 hexes, 7 bales (41.9 cubes), nothing inside anything, no stalls.
+- **The rocket still fails.** 35 frames under the hull (lowest 0.20 m), on the track `(1.3,-1.9) (0.3,-0.2) (-0.8,1.5)`, 0.6 m from the rocket's axis.
+
+So the Locker crossings in runs 1 and 2 are probe artifacts. The parked-rocket fault is the result of this check.
+
+The free wake with no yard record is a dev and test path: in play, the chain needs the bench before the wake. It is not counted as a game fault.
