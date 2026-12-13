@@ -50,6 +50,15 @@ godot --headless --path . --import
 godot --path . -- --no-steam --save-dir=playtest13
 ```
 
+## Fastest way to resume the campaign
+
+In the private kit open **START HERE.md**. It has two launch commands
+and seven scripted saves. `tower573` starts just before the Cradle timing
+regression. `tank578` starts after the fix, with all ten towns awake,
+74 workers and 2,940 of 8,586 eligible blocks (34.2%). The next survey
+target is 35%. Use a copy in an isolated profile. Do not load these into
+a player's normal save folder. A new checkout can also start from scratch.
+
 ## Do these next
 
 1. **Run on a Mac.** Lucas uses macOS. Follow [PLAYTEST](PLAYTEST.md). Check Finder launch,
@@ -128,6 +137,10 @@ Do not replace the signed pack inside someone's installed app.
   player control and the first block marker. The marker check runs only once
   the player can see it. See `tests/test_bloom.gd`, `tools/walk_opening_drive.gd`
   and `tools/walk_opening_garden.gd`. All 54 related tests passed.
+  The run reached 140.8 game minutes. Tank Hill made its first sale in
+  30 game seconds and 12 sales before the repair. The Hill Tank cost
+  39,000,000 cubes and 440 Parts. All 34 presses on this leg were perfect.
+  The guide audit had zero faults.
 - [Vehicle work](VISUAL_AUDIT.md) in `planet/street_vehicles.gd` and
   `art/shaders/parked_vehicles.gdshader` removes the blotchy rust, restores
   round wheels, shades glass and seats, and gives vans fitted cargo doors.
@@ -139,6 +152,27 @@ Do not replace the signed pack inside someone's installed app.
   These were 4× runs on the Linux release engine. Neither is a native Mac test.
   Translation checks passed for 4,717 entries in each of six languages.
   The entire suite did not run again after the last fixes.
+
+## Check the private downloads
+
+Run `shasum -a 256 FILE.zip` on a Mac (or `sha256sum FILE.zip` on Linux).
+These files are separate from the source checkout.
+
+```text
+1cdf88d155aa3582950007f6af33ea50107217542414cbb40d573120221a7438  Greenfall-Mac-eac1c823.zip
+ce015149aabf8ca883ced405cdb19550dddf9312fd7790fe95d010752c4b5131  Greenfall-Mac-eac1c823-to-87d63ab9.zip
+290bf2f0c968568c79b79e62da55a4fc4c21e54c0b08ac46524e33ff57f7e776  Greenfall-491b38d6.zip
+```
+
+The final 87d63ab9 pack repeated the 4× round trip from the earned
+flight335 checkpoint in the Linux release runtime. All 38 workers kept
+their names, slots, models, jobs, tiers and homes. The map and save both
+showed 1,338 of 8,727 eligible blocks. The guide audit found zero faults.
+The Mac app itself still needs a native hardware test.
+
+The update's shell routine rejected an invalid source pack and reconstructed
+the expected SHA-256 from the original. The resulting Greenfall.pck digest
+is `856be629d50be59c1fda3a867ce30ff6b6c4d6f13425f71c936cd281c391e84a`.
 
 ## Reproduce
 
