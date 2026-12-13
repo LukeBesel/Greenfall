@@ -1109,6 +1109,17 @@ func test_unbuilt_table_separates_the_price_worker_and_protected_balance() -> vo
 		assert_eq(details[1][1], Currencies.cost_text(keep, 1.0, true))
 		assert_eq(keep.parts, 350.0 if stage == 2 else 300.0)
 		assert_eq(keep.cubes, 1200000.0 if stage == 5 else 12500.0)
+		var balance := func() -> Dictionary:
+			return BenchLists.builds(yard).filter(func(item: Dictionary) -> bool: return item.id == "bot_fabricator")[0]
+		assert_string_contains(row.get("spend_warning", ""), Currencies.exact_text(keep.cubes + worker.cubes))
+		assert_string_contains(row.get("spend_warning", ""), Currencies.exact_text(keep.parts + worker.parts))
+		_give(table.cubes + keep.cubes + worker.cubes, table.parts + keep.parts + worker.parts - 1)
+		assert_string_contains(balance.call().get("spend_warning", ""), "1 part more")
+		_give(table.cubes + keep.cubes + worker.cubes, table.parts + keep.parts + worker.parts)
+		assert_false(balance.call().has("spend_warning"))
+		_give(table.cubes - 1, table.parts)
+		assert_false(balance.call().has("spend_warning"), "show the purchase shortfall alone")
+		_give(table.cubes, table.parts)
 		assert_false(BotFabricator.built(yard))
 		assert_true(GameState.can_afford_all(table))
 

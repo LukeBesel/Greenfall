@@ -305,15 +305,26 @@ static func builds(world: Node) -> Array:
 		var reason: String = str(e.get("reason", ""))
 		var short: bool = reason != "" and HubBuilds.not_enough(reason)
 		var table := [[_tr("Cost"), _price_text(e.get("cost", {}))]]
+		var warning := ""
 		if id == "bot_fabricator" and BotFabricator.planet_of(world) == "verdance":
 			# Only the table is charged at checkout. Show an example job
 			# and its separate reserve before the player commits to it.
 			var config := BotFabricator.settings("verdance")
 			var example := BotFabricator.next_type(config.default_mix, {}, BotFabricator.types())
+			var reserve := BotFabricator.reserve_for(world, "verdance")
 			if example != "":
 				var label := _tr(str(Economy.robots[example].name)) + " · " + _tr("%ds") % roundi(config.build_s)
-				table.append([label, Currencies.cost_text(BotFabricator.robot_cost(example, "verdance"), 1.0, true)])
-			var reserve := BotFabricator.reserve_for(world, "verdance")
+				var worker := BotFabricator.robot_cost(example, "verdance")
+				table.append([label, Currencies.cost_text(worker, 1.0, true)])
+				if reason == "":
+					var gaps := PackedStringArray()
+					for key: String in worker:
+						var total := float(e.cost.get(key, 0)) + float(worker[key]) + float(reserve.get(key, 0))
+						var gap := Currencies.missing(key, total)
+						if gap > 0:
+							gaps.append(L10nFmt.amount(key, gap, false, "", true))
+					if not gaps.is_empty():
+						warning = _tr("After purchase, save %s more for the first robot.") % ", ".join(gaps)
 			var caption := _tr("Drive reserve") if BotFabricator.saving_for_drive("verdance") else _tr("Keep in reserve")
 			table.append([caption, Currencies.cost_text(reserve, 1.0, true)])
 		if e.has("grants") and not e["grants"].is_empty():
@@ -324,6 +335,8 @@ static func builds(world: Node) -> Array:
 			"table": table,
 			"requires": "" if reason == "" or short else reason, "action": _tr("Build"),
 			"act": func() -> bool: return HubBuilds.build(world, id)})
+		if not warning.is_empty():
+			out[-1]["spend_warning"] = warning
 	# [v1guide] Per category, at most LOCKED_SHOWN "? ?" rows (five locked yard rows hid the tower).
 	var kept: Array = []
 	for c: Array in BUILD_CATS:

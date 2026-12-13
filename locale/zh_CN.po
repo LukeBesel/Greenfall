@@ -2405,7 +2405,7 @@ msgid "Try %s at the Bot Bay. It speeds up every Scoopie."
 msgstr "去机器人舱试试“%s”吧。所有Scoopie都会提速。"
 
 #: story/launch_jobs.gd:217 systems/research.gd:421 ui/bench_bots.gd:630
-#: ui/bench_lists.gd:314 ui/codex_screen.gd:1001
+#: ui/bench_lists.gd:316 ui/codex_screen.gd:1001
 msgid "%ds"
 msgstr "%d秒"
 
@@ -4390,12 +4390,12 @@ msgid "Paid"
 msgstr "已支付"
 
 #: tools/audit_fabricator.gd:210 tools/audit_fabricator.gd:254 tools/walk_opening_drive.gd:974
-#: ui/bench_lists.gd:418 ui/fabricator_panel.gd:436
+#: ui/bench_lists.gd:431 ui/fabricator_panel.gd:436
 msgid "Queue"
 msgstr "加入队列"
 
 #: tools/audit_fabricator.gd:240 tools/title_walk.gd:95 tools/title_walk.gd:104
-#: tools/walk_opening_drive.gd:985 tools/walk_pad_title.gd:115 ui/bench_lists.gd:394
+#: tools/walk_opening_drive.gd:985 tools/walk_pad_title.gd:115 ui/bench_lists.gd:407
 #: ui/fabricator_panel.gd:436 ui/lumi_builder.gd:198 ui/profile_picker.gd:274
 #: ui/profile_picker.gd:291
 msgid "Cancel"
@@ -4409,7 +4409,7 @@ msgstr "尚未付款。组装开始前可取消。"
 msgid "Use shuttle"
 msgstr "启用班车"
 
-#: tools/audit_fabricator.gd:439 ui/bench_lists.gd:317 ui/fabricator_panel.gd:274
+#: tools/audit_fabricator.gd:439 ui/bench_lists.gd:328 ui/fabricator_panel.gd:274
 #: ui/fabricator_panel.gd:386
 msgid "Drive reserve"
 msgstr "引擎预留资金"
@@ -4436,7 +4436,7 @@ msgstr "停止接驳"
 msgid "New orders are on hold. Switch off the shuttle to build again."
 msgstr "新订单已暂停。关闭班车即可恢复制造。"
 
-#: tools/audit_fabricator.gd:519 ui/bench_bots.gd:610 ui/bench_lists.gd:317
+#: tools/audit_fabricator.gd:519 ui/bench_bots.gd:610 ui/bench_lists.gd:328
 #: ui/fabricator_panel.gd:274 ui/fabricator_panel.gd:386
 msgid "Keep in reserve"
 msgstr "预留资源"
@@ -4664,7 +4664,7 @@ msgstr "领取（%d 次选择）"
 msgid "Milestone"
 msgstr "里程碑"
 
-#: ui/bench_bots.gd:13 ui/bench_lists.gd:325 ui/build_panel.gd:101
+#: ui/bench_bots.gd:13 ui/bench_lists.gd:336 ui/build_panel.gd:101
 #: ui/robot_card.gd:114 ui/robot_card.gd:249 ui/upgrades_screen.gd:14
 #: ui/yard_builds_panel.gd:17
 msgid "Build"
@@ -4715,7 +4715,7 @@ msgstr "型号"
 #: ui/bench_bots.gd:359 ui/bench_bots.gd:395 ui/bench_lists.gd:67
 #: ui/bench_lists.gd:192 ui/bench_lists.gd:204 ui/bench_lists.gd:226
 #: ui/bench_lists.gd:247 ui/bench_lists.gd:265 ui/bench_lists.gd:307
-#: ui/bench_lists.gd:367 ui/list_detail.gd:968 ui/objective_card.gd:482
+#: ui/bench_lists.gd:380 ui/list_detail.gd:968 ui/objective_card.gd:482
 #: ui/objective_card.gd:512 ui/objective_card.gd:516
 msgid "Cost"
 msgstr "费用"
@@ -4887,59 +4887,63 @@ msgstr "起飞"
 msgid "BOUGHT  %d / %d"
 msgstr "已购买  %d / %d"
 
-#: ui/bench_lists.gd:320 ui/objective_card.gd:572
+#: ui/bench_lists.gd:327
+msgid "After purchase, save %s more for the first robot."
+msgstr "购买后还需攒够%s才能组装第一个机器人。"
+
+#: ui/bench_lists.gd:331 ui/objective_card.gd:572
 msgid "Reward"
 msgstr "奖励"
 
-#: ui/bench_lists.gd:335
+#: ui/bench_lists.gd:348
 msgid "Bale stations"
 msgstr "捆包站"
 
-#: ui/bench_lists.gd:336 ui/settings_panel.gd:12
+#: ui/bench_lists.gd:349 ui/settings_panel.gd:12
 msgid "Controls"
 msgstr "操作"
 
-#: ui/bench_lists.gd:342
+#: ui/bench_lists.gd:355
 msgid "Telescope"
 msgstr "望远镜"
 
-#: ui/bench_lists.gd:348
+#: ui/bench_lists.gd:361
 msgid "BUILT  %d"
 msgstr "已建造  %d"
 
-#: ui/bench_lists.gd:367 ui/bench_lists.gd:381
+#: ui/bench_lists.gd:380 ui/bench_lists.gd:394
 msgid "Effect"
 msgstr "效果"
 
-#: ui/bench_lists.gd:367 ui/photo_mode.gd:384
+#: ui/bench_lists.gd:380 ui/photo_mode.gd:384
 msgid "Time"
 msgstr "时间"
 
-#: ui/bench_lists.gd:381
+#: ui/bench_lists.gd:394
 msgid "Left"
 msgstr "剩余"
 
-#: ui/bench_lists.gd:383 ui/research_panel.gd:205
+#: ui/bench_lists.gd:396 ui/research_panel.gd:205
 msgid "Queued #%d"
 msgstr "排队第 %d 位"
 
-#: ui/bench_lists.gd:395 ui/bench_lists.gd:396 ui/currency_cluster.gd:192
+#: ui/bench_lists.gd:408 ui/bench_lists.gd:409 ui/currency_cluster.gd:192
 msgid "Refund"
 msgstr "退款"
 
-#: ui/bench_lists.gd:397
+#: ui/bench_lists.gd:410
 msgid "Cancel (refund)"
 msgstr "取消（返还）"
 
-#: ui/bench_lists.gd:418 ui/upgrades_screen.gd:16
+#: ui/bench_lists.gd:431 ui/upgrades_screen.gd:16
 msgid "Research"
 msgstr "研究"
 
-#: ui/bench_lists.gd:437
+#: ui/bench_lists.gd:450
 msgid "PROJECTS KNOWN  %d / %d"
 msgstr "已掌握的项目  %d / %d"
 
-#: ui/bench_lists.gd:439
+#: ui/bench_lists.gd:452
 msgid "%s  ·  %s left"
 msgstr "%s  ·  剩余 %s"
 

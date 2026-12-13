@@ -569,6 +569,9 @@ func build_layout(world: Yard, locale: String, scale: float, quote: bool) -> voi
 		check(menu.select_id("bot_fabricator"), "missing builder")
 		await wait_frames(12)
 		check(menu._d_table.visible and menu._d_table.get_child_count() == 4, "worker and reserve rows")
+		var warning := str(menu._find("bot_fabricator").get("spend_warning", ""))
+		check(not warning.is_empty() and menu._d_req.text == warning, "missing first order shortfall")
+		check(not menu._d_btn.disabled, "reserve blocked the table purchase")
 		layout("before purchase")
 	else:
 		await station_controls()
@@ -653,6 +656,9 @@ func run() -> void:
 	root.get_node("Settings").no_write = true
 	root.size = Vector2i(1280, 720)
 	if hooks.has("quote"):
+		gs.currencies.cubes = money.from_float(5000)
+		gs.currencies.parts = money.from_float(200)
+		gs.flags.rocket_piece_fuel = true
 		for locale: String in LANGS:
 			for scale: float in SCALES:
 				await build_layout(world, locale, scale, true)
