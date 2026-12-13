@@ -1,0 +1,2 @@
+[vd34] revision c11b84d9
+[vd34] NOT IN SNAPSHOT: no Juno guide light (systems/glim/glim_projection.gd) and no bale-aware route (glim_route.gd) in this revision; nothing to time

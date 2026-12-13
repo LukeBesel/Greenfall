@@ -1,0 +1,28 @@
+[vd34] revision 56b6e46e
+[vd34] FORCED: chest filled (12.0 / 12.0) for a guide target
+[vd34] guide gates: guide_off false revealed true hold 0.0 found true modal false tut_done true value 0.0/3.0 waypoint (-8.00, -1.30) target_hex -1 step_target { "to": "bin", "row": [], "pos": (1308.417, 303.0551, -1257.279) }
+[vd34] guide light found; step dump3, guide target (-8.00, -1.30), SHOW_S 2.65 REPEAT_S 6.80 CHECK_S 0.22, Route.STEP_M 2.20
+[vd34] clear heading with no bales: first step (2.94, -3.80), 3.29 m from Lumi at (6.00, -5.00)
+[vd34] [hold=0.5s] Lumi still at (6.00, -5.00) against bale 900 (0.92 m centre to centre), side bale 800 at 1.65 m; before the take: no light within 8 s (now: visible false, marks 3, hit <null>, turning true, age 0.00, blocked_from set true, covered false)
+[vd34] [hold=0.5s] hold=0.5s: FORCED move 40 m after 0.5 s standing (light vis false, gesture age 0.00 s, turning true); first clear step 0.04 s after the take (gesture age 0.00 s, -7 deg off the clear heading); Lumi moved 0.03 m in all
+[vd34] [hold=2.0s] Lumi still at (6.00, -5.00) against bale 901 (0.92 m centre to centre), side bale 801 at 1.65 m; before the take: no light within 8 s (now: visible false, marks 3, hit <null>, turning true, age 0.01, blocked_from set true, covered false)
+[vd34] [hold=2.0s] hold=2.0s: FORCED move 40 m after 2.0 s standing (light vis false, gesture age 0.01 s, turning true); first clear step 0.06 s after the take (gesture age 0.00 s, -7 deg off the clear heading); Lumi moved 0.03 m in all
+[vd34] [hold=4.0s] Lumi still at (6.00, -5.00) against bale 902 (0.92 m centre to centre), side bale 802 at 1.65 m; before the take: no light within 8 s (now: visible false, marks 3, hit <null>, turning true, age 0.01, blocked_from set true, covered false)
+[vd34] [hold=4.0s] hold=4.0s: FORCED move 40 m after 4.0 s standing (light vis false, gesture age 0.01 s, turning true); first clear step 0.10 s after the take (gesture age 0.00 s, -7 deg off the clear heading); Lumi moved 0.03 m in all
+[vd34] [hold=7.0s] Lumi still at (6.00, -5.00) against bale 903 (0.92 m centre to centre), side bale 803 at 1.65 m; before the take: no light within 8 s (now: visible false, marks 3, hit <null>, turning true, age 0.01, blocked_from set true, covered false)
+[vd34] [hold=7.0s] hold=7.0s: FORCED move 40 m after 7.0 s standing (light vis false, gesture age 0.01 s, turning true); first clear step 0.03 s after the take (gesture age 0.00 s, -7 deg off the clear heading); Lumi moved 0.03 m in all
+[vd34] [hold=10.0s] Lumi still at (6.00, -5.00) against bale 904 (0.92 m centre to centre), side bale 804 at 1.65 m; before the take: no light within 8 s (now: visible false, marks 3, hit <null>, turning true, age 0.01, blocked_from set true, covered false)
+[vd34] [hold=10.0s] hold=10.0s: FORCED move 40 m after 10.0 s standing (light vis false, gesture age 0.01 s, turning true); first clear step 0.15 s after the take (gesture age 0.00 s, -7 deg off the clear heading); Lumi moved 0.03 m in all
+[vd34] [driver] Lumi still at (6.00, -5.00) against bale 905 (0.92 m centre to centre), side bale 805 at 1.65 m; before the take: no light within 8 s (now: visible false, marks 3, hit <null>, turning true, age 0.01, blocked_from set true, covered false)
+[vd34] [driver] FORCED: bale 905 made a crew bale (id 1); Haul Bug Bolt-0 spawned at the home depot
+[vd34]   [driver] 0.02 s: record true claimed 'Bolt-0', cube lying, collider at the spot true, hauler to_bale, hauler 6.94 m away, light vis false marks 3
+[vd34]   [driver] 1.55 s: record false claimed '', cube none, collider at the spot false, hauler idle, hauler 2.57 m away, light vis false marks 3
+[vd34] [driver] driver: record gone (taken) 1.5 s after the hand-over (hauler 2.57 m from the spot), gesture age 0.01 s, Lumi moved 0.03 m; first clear step 0.19 s after the take (gesture age 0.00 s, -7 deg off the clear heading); Lumi moved 0.03 m in all
+[vd34] ---- 6 trials
+[vd34] RESULT hold=0.5s: FORCED move 40 m after 0.5 s standing (light vis false, gesture age 0.00 s, turning true); first clear step 0.04 s after the take (gesture age 0.00 s, -7 deg off the clear heading); Lumi moved 0.03 m in all
+[vd34] RESULT hold=2.0s: FORCED move 40 m after 2.0 s standing (light vis false, gesture age 0.01 s, turning true); first clear step 0.06 s after the take (gesture age 0.00 s, -7 deg off the clear heading); Lumi moved 0.03 m in all
+[vd34] RESULT hold=4.0s: FORCED move 40 m after 4.0 s standing (light vis false, gesture age 0.01 s, turning true); first clear step 0.10 s after the take (gesture age 0.00 s, -7 deg off the clear heading); Lumi moved 0.03 m in all
+[vd34] RESULT hold=7.0s: FORCED move 40 m after 7.0 s standing (light vis false, gesture age 0.01 s, turning true); first clear step 0.03 s after the take (gesture age 0.00 s, -7 deg off the clear heading); Lumi moved 0.03 m in all
+[vd34] RESULT hold=10.0s: FORCED move 40 m after 10.0 s standing (light vis false, gesture age 0.01 s, turning true); first clear step 0.15 s after the take (gesture age 0.00 s, -7 deg off the clear heading); Lumi moved 0.03 m in all
+[vd34] RESULT driver: record gone (taken) 1.5 s after the hand-over (hauler 2.57 m from the spot), gesture age 0.01 s, Lumi moved 0.03 m; first clear step 0.19 s after the take (gesture age 0.00 s, -7 deg off the clear heading); Lumi moved 0.03 m in all
+[vd34] PASS
