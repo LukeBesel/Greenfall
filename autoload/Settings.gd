@@ -729,6 +729,20 @@ static func event_label(ev: InputEvent) -> String:
 	return ""
 
 
+## On a Mac trackpad, teach the keys for scooping and timing a press
+## without requiring a held click or secondary click. Keep custom bindings
+## and the primary inputs shown in the rebinding screen intact.
+func prompt_binding(action: String, pad: bool, mac: bool = OS.get_name() == "macOS") -> InputEvent:
+	var ev := binding(action, pad)
+	if ev == null:
+		ev = binding(action, not pad)
+	if mac and action in ["scoop", "cube"] and ev is InputEventMouseButton and same_event(ev, _defaults[action][0]):
+		for alt: InputEvent in InputMap.action_get_events(action):
+			if alt is InputEventKey:
+				return alt
+	return ev
+
+
 ## Glyph text for an action on the device last used (e.g. "E" or "A"), for HUD prompts.
 ## [prompts] An action with no binding at all reads "—" (never "?" or an id); one bound only on
 ## the other device shows that binding. Drawn prompts use PromptGlyph (ui/prompt_glyph.gd).
@@ -737,9 +751,7 @@ func glyph(action: String) -> String:
 		var mb: InputEvent = binding(PadHold.SHORT_ACTION, true)
 		if mb and is_pad_event(mb):
 			return tr("hold %s") % PadGlyphs.event_name(mb)
-	var ev: InputEvent = binding(action, last_input_pad)
-	if ev == null:
-		ev = binding(action, not last_input_pad)
+	var ev := prompt_binding(action, last_input_pad)
 	if ev and is_pad_event(ev):
 		return PadGlyphs.event_name(ev)  # [deck] Xbox / PlayStation / Deck / Switch names
 	var t: String = event_label(ev) if ev else ""

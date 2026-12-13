@@ -36,7 +36,7 @@ static func run_dev(so: SliceOrbit) -> void:
 	WalkHome._base_state()
 	await _secs(1.0)
 	_check(WalkScreens._input_on(), "play: Lumi takes input")
-	for step: Callable in [_held_across_map, _glim_close, _sled_use, _zoom, _bumpers, _bench_spam, _jump_spam]:
+	for step: Callable in [_held_across_map, _glim_close, _sled_use, _zoom, _bumpers, _bench_spam, _jump_spam, _keyboard_bale]:
 		await _reset()
 		await step.call()
 	print("%s %s" % [TAG, "PASS" if _fails.is_empty() else "FAIL (%d): %s" % [_fails.size(), "; ".join(_fails)]])
@@ -305,17 +305,40 @@ static func _jump_spam() -> void:
 	_check(a.distance_to(_p.global_position) < 0.05, "and stands still (moved %.2f m)" % a.distance_to(_p.global_position))
 
 
+## Exercise the same physical keys the Mac prompts teach, without a mouse.
+## Stage a small load if the reset spot has no loose material within reach.
+static func _keyboard_bale() -> void:
+	var hold := Settings.hold_to_scoop
+	Settings.hold_to_scoop = true
+	await _send_key(KEY_X, true)
+	_check(_p.input.scoop_held(), "X holds the scoop")
+	await _send_key(KEY_X, false)
+	_check(not _p.input.scoop_held(), "releasing X stops the scoop")
+	Settings.hold_to_scoop = hold
+	if _p.compartment.reserved_fill() <= 0.0001:
+		_p.compartment.add("metal", 2.0)
+	var before := int(GameState.stats.get("cubes_made", 0))
+	await _send_key(KEY_C, true)
+	await _send_key(KEY_C, false)
+	await _secs(Patch.CUBE_TIME + 0.5)
+	_check(int(GameState.stats.get("cubes_made", 0)) == before + 1, "C makes exactly one bale")
+
+
+static func _send_key(code: Key, down: bool) -> void:
+	var e := InputEventKey.new()
+	e.physical_keycode = code
+	e.keycode = code
+	e.pressed = down
+	Input.parse_input_event(e)
+	Input.flush_buffered_events()
+	await _tree.physics_frame
+	await _tree.physics_frame
+
+
 static func _quick_tap(action: String) -> void:
 	var src: InputEvent = WalkGoals._event(action)
 	for down: bool in [true, false]:
-		var e := InputEventKey.new()
-		e.physical_keycode = (src as InputEventKey).physical_keycode
-		e.keycode = e.physical_keycode
-		e.pressed = down
-		Input.parse_input_event(e)
-		Input.flush_buffered_events()
-		await _tree.physics_frame
-		await _tree.physics_frame
+		await _send_key((src as InputEventKey).physical_keycode, down)
 
 
 static func _reset() -> void:

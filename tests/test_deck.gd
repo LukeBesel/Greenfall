@@ -177,7 +177,7 @@ func test_tutorial_text_uses_glyphs() -> void:
 	Settings.glyph_style = PadGlyphs.Style.XBOX
 	assert_eq(Tutorial.glyphs("Hold  {scoop}  to scoop"), "Hold  RT  to scoop")
 	Settings.last_input_pad = false
-	assert_eq(Tutorial.glyphs("Hold  {scoop}  to scoop"), "Hold  LMB  to scoop")
+	assert_eq(Tutorial.glyphs("Hold  {scoop}  to scoop"), "Hold  %s  to scoop" % Settings.glyph("scoop"))
 
 
 func test_prompt_glyph_specs() -> void:

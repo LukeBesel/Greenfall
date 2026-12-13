@@ -56,6 +56,7 @@ const EARLY_ADDED: int = 4
 
 func _ready() -> void:
 	EventBus.upgrade_bought.connect(_on_upgrade_bought)  # [v1guide] the bale how-to
+	EventBus.currency_changed.connect(_on_parts_changed)
 	var cfg: Dictionary = Economy.read_json(PATH)
 	chain = PlanetSteps.objectives(cfg.get("objectives", []))  # [v7planet] a planet's own hub steps (story/planet_steps.gd); Verdance's as they are
 	brief_lines = (cfg.get("brief", {}) as Dictionary).get("lines", [])
@@ -1453,6 +1454,19 @@ func hex_fraction() -> float:
 
 
 # --- Frame ------------------------------------------------------------------------------------
+
+## The Recycler or crew can cover the last Part between guide updates.
+## Retire the dig hint before the HUD draws and refresh the beam this frame.
+func _on_parts_changed(id: String, balance: BigNum) -> void:
+	if id != "parts" or situation_kind != "part":
+		return
+	var need := float(_step_price().get("parts", 0.0))
+	if need > 0.0 and balance.to_float() >= need:
+		situation = ""
+		situation_kind = ""
+		signal_part = -1
+		_t = 0.0
+
 
 func _process(delta: float) -> void:
 	if world == null:

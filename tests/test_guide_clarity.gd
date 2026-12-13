@@ -722,6 +722,54 @@ func test_funded_first_scoopie_waits_for_empty_hands_before_marking_the_bay() ->
 	PlanetCfg.current = planet
 
 
+func test_recycler_pays_the_last_bridge_part_between_guide_updates() -> void:
+	var previous := Bellford.inst
+	var w := _world()
+	w.patch = Lumi.new()
+	w.add_child(w.patch)
+	w.patch.position = Vector3.UP * 1840.0
+	var town: Bellford = autofree(Bellford.new())
+	Bellford.inst = town
+	town.geo = BellfordRiver.frame(Vector3.UP, 1840.0)
+	town.so = autofree(SliceOrbit.new())
+	town.so.globe = autofree(OrbitPlanet.new())
+	town.so.globe.shore_v = 5
+	town.west_cells = PackedInt32Array([1])
+	town.east_cells = PackedInt32Array([2])
+	town.shares.west = town.west_needed()
+	town.bridge = autofree(BellfordBridge.new())
+	town.bridge.repair_anchor = Node3D.new()
+	w.add_child(town.bridge.repair_anchor)
+	town.bridge.repair_anchor.position = w.patch.position + Vector3.RIGHT * 10
+	GameState.currencies.parts = BigNum.from_float(town.cost().parts - 1)
+	GameState.flags.onboard_brief = true
+	var o := Objectives.new()
+	o.world = w
+	w.add_child(o)
+	o.chain = [{"id": "hub_fly_2", "walk_to": 2}]
+	o.step = 0
+	o._process(0.016)
+	var card := ObjectiveCard.new()
+	w.add_child(card)
+	card.bind(o)
+	card._process(0.016)
+	assert_true(card._hint.visible and card._chips.visible)
+	assert_eq(o.step_target(o.current()).to, "hex")
+	var recycler: Recycler = autofree(Recycler.new())
+	var bale := JunkCube.create(BigNum.zero(), {"fill": 1.0})
+	w.add_child(bale)
+	recycler.recycle(bale)
+	# The HUD can draw before Objectives gets its next process callback.
+	card._process(0.016)
+	assert_false(card._hint.visible)
+	assert_true(card._why.visible and card._reward_row.visible)
+	assert_eq(o.step_target(o.current()).pos, Bellford.repair_spot())
+	o._process(0.016)
+	assert_true(o.waypoint.points_to(Bellford.repair_spot()))
+	assert_false(Bellford.bridge_fixed(), "the player still chooses when to pay")
+	Bellford.inst = previous
+
+
 func test_workshop_only_suggests_salvage_that_can_actually_pay_parts() -> void:
 	var w := _world()
 	var lumi := Lumi.new()

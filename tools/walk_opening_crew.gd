@@ -188,7 +188,17 @@ static func _assist_until(next: String, label: String, ready: Callable = Callabl
 	var bots := int(GameState.stats.get("robot_bales", 0))
 	var collected := _crew_collected()
 	var watching_offer := ready.is_valid()
-	if not watching_offer:
+	if watching_offer:
+		# Juno can speak as the new Scoopie rolls out. Keep collecting while
+		# it reaches its first pile, with a hard limit for a stalled crew.
+		var noticed := ready
+		ready = func() -> bool:
+			if not noticed.call():
+				return false
+			if _now() - start >= 30.0:
+				return true
+			return int(GameState.stats.get("junk_scooped", 0)) > before and _crew_collected() > collected
+	else:
 		ready = func() -> bool: return WalkOpening._ob.current().get("id") == next
 	await load("res://tools/walk_opening_garden.gd")._clean_until(ready, label)
 	var taken := int(GameState.stats.get("junk_scooped", 0)) - before

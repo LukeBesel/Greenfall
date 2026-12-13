@@ -27,8 +27,8 @@ func test_steps_teach_one_thing_and_stay_short() -> void:
 func test_glyphs_bb_colours_keys() -> void:
 	var bb: String = Tutorial.glyphs_bb("Hold  {scoop}  to scoop")
 	assert_true(bb.contains("[color="))
-	assert_true(bb.contains("LMB"))
-	assert_eq(ChecklistCard._strip_bb(bb), "Hold  LMB  to scoop")
+	assert_true(bb.contains(Settings.glyph("scoop")))
+	assert_eq(ChecklistCard._strip_bb(bb), "Hold  %s  to scoop" % Settings.glyph("scoop"))
 
 
 func test_tutorial_progress_counts_scoops() -> void:

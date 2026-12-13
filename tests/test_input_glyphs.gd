@@ -187,9 +187,35 @@ func test_badge_sized_to_the_text() -> void:
 	assert_eq(PromptGlyph.badge_w(key, 16), float(PromptGlyph.badge_h(16)), "a one-letter key is square")
 
 
+func test_mac_trackpad_prompts_follow_live_keys_without_rebinding() -> void:
+	for action: String in ["scoop", "cube"]:
+		var primary := Settings.binding(action, false)
+		var key := _key(KEY_X if action == "scoop" else KEY_C)
+		assert_true(Settings.same_event(Settings.prompt_binding(action, false, true), key))
+		assert_true(InputMap.action_has_event(action, key))
+		assert_true(Settings.same_event(Settings.prompt_binding(action, false, false), primary))
+		assert_true(Settings.same_event(Settings.prompt_binding(action, true, true), Settings.binding(action, true)))
+		var spec := PromptGlyph.spec_for(action, false)
+		if OS.get_name() == "macOS":
+			assert_eq(spec.shape, "key")
+			assert_eq(spec.text, KeyNames.label(key))
+			assert_eq(Settings.glyph(action), spec.text)
+		else:
+			assert_eq(spec.shape, "mouse")
+			assert_eq(spec.button, "left" if action == "scoop" else "right")
+			assert_eq(Settings.glyph(action), Settings.event_label(primary))
+		var custom := InputEventMouseButton.new()
+		custom.button_index = MOUSE_BUTTON_MIDDLE
+		Settings.set_binding(action, custom)
+		assert_true(Settings.same_event(Settings.prompt_binding(action, false, true), custom))
+		Settings.set_binding(action, primary)
+		var events := InputMap.action_get_events(action)
+		InputMap.action_erase_event(action, key)
+		assert_true(Settings.same_event(Settings.prompt_binding(action, false, true), primary))
+		Settings._set_events(action, events)
+
+
 func test_badge_specs_per_device() -> void:
-	assert_eq(str(PromptGlyph.spec_for("scoop", false)["shape"]), "mouse", "mouse buttons are a mouse, not 'LMB'")
-	assert_eq(str(PromptGlyph.spec_for("scoop", false)["button"]), "left")
 	assert_eq(str(PromptGlyph.spec_for("zoom_in", false)["button"]), "wheel_up")
 	assert_eq(str(PromptGlyph.spec_for("@look", false)["shape"]), "mouse")
 	assert_eq(PromptGlyph.move_keys(), "WASD")

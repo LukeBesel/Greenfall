@@ -93,9 +93,7 @@ static func spec_for(p_action: String, use_pad: bool) -> Dictionary:
 			var hs: Dictionary = PadGlyphs.badge(mb)
 			hs["hold"] = true
 			return hs
-	var ev: InputEvent = Settings.binding(p_action, use_pad)
-	if ev == null:
-		ev = Settings.binding(p_action, not use_pad)
+	var ev := Settings.prompt_binding(p_action, use_pad)
 	if ev == null:
 		return {"shape": "key", "text": "—", "color": UITheme.CREAM, "dir": Vector2.ZERO}
 	return PadGlyphs.badge(ev)

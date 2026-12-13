@@ -2,6 +2,23 @@
 
 These checks compare three different measurements. The [opening walk](../../tools/walk_opening.gd) drives the game through its controls. The [seeded opening test](../../tests/test_opening_pace.gd) spends real prices on a small field and counts work without walking. The [projection](../../tools/verdance_pace.py) adds assumptions about finding trash, travel and later purchases. Player timings still need a playtest.
 
+## Playing on a MacBook
+
+Start in a fresh slot. Check the X prompt on the checklist, hold X until
+the scoop starts and release it. After buying the Baler, press C in the
+Perfect band. The chest should make one bale. Both mouse buttons still
+work. Rebind the primary input for each action and check the checklist and
+timing badge. Connect a controller and confirm both prompts switch again.
+
+Use two fingers and pinch to zoom in the yard and on the globe. Turn the
+globe and find Lumi. Close the map and check the yard camera returns to
+the original distance. The keyboard check confirmed that holding X starts
+the scoop, releasing X stops it and tapping C makes one bale. It uses a
+staged Baler and supplies metal if the chest is empty. The December 13 [input](../../tools/walk_input.gd)
+and [globe](../../tools/walk_map.gd) checks sent trackpad events at
+1440 × 900 on Linux. The globe counted each gesture once. Finder launch,
+physical input and Metal performance still need a Mac.
+
 ## From the first driver to the Workshop
 
 ### Two optional hires
@@ -15,6 +32,14 @@ See the [two compact cards](../VISUAL_AUDIT.md#december-13--first-crew-progress)
 Repeat the [press handoff](../../tests/test_bale_handoff.gd) with a load in the Perfect band and a piece in flight. Let go of Scoop and watch for the button. Press Scoop again near litter. A pickup can now happen immediately, so the old button should disappear. The check still reports the actual grade. A continuous hold keeps the existing countdown. The grade boundaries, pickup interval and reaction setting are unchanged.
 
 After the prompt fix, the deferred route reached the Workshop at 16.7 minutes and hit all 95 answered cues. It still made five overfull bales. Continue from a copy with `--walk-opening-garden --walk-opening-garden-tools` in place of the crew options. The [second leg](../PACING.md#from-a-delayed-hire-to-a-second-crew) hit 236 of 236 cues through the Windpump.
+
+### Earning the bridge repair
+
+After buying the Workshop, leave the Wend repair one Part short. Send a
+bale into the Recycler with the bridge card on screen. Check that [the
+automatic payout](../../tests/test_guide_clarity.gd) replaces the dig hint
+with the repair quote and sends the next beam to the bridge controls.
+The repair still waits for the player's input.
 
 ### On the way to the scale
 
@@ -50,6 +75,21 @@ The earlier assisted replay took a detour at ten clean blocks. At 1,110.5 game s
 In the new replay the first Scoopie arrived at 6.5 game minutes and the second at 10.8. Juno offered the driver at 663.2 game seconds with four blocks clear, seven waiting bales, 754 cubes and 41 Parts. The first delivery paid 35.22 cubes. The script detected the sale 8.4 game seconds after the Bay interaction. Lumi bought Scoop Size I and Chest Size II. The next stretch included 15 home deliveries. At block ten the only recorded next step was the Workshop. The run finished at 17.2 game minutes, with 96 of 96 answered prompts hitting Perfect and zero guide faults. The walker took alternate paths around obstacles. The two runs used different loot and routes, so the time difference does not measure the impact of the fix.
 
 Repeat the [two-sale route](../PACING.md#a-choice-after-two-sales) with Bale Pressure and add `--walk-opening-crew --walk-opening-assist --walk-opening-early-haul --walk-opening-haul-tools`. This uses 4× game time and scripted movement. It does not measure how long a player takes to understand the Bay or notice a first sale.
+
+In a December 13 replay, Juno spoke just five game seconds after the
+second Scoopie rolled out. Both workers were moving and neither had logged
+a stall. The [assisted walk](../../tools/walk_opening_crew.gd) now records
+the offer immediately and keeps scooping if either side is still travelling.
+It still requires both Lumi and a cleaner to pick up trash. After 30 seconds
+of work, the next offer check fails if either has yet to collect anything.
+
+A new 4× run with a 320 ms scripted response hired the two Scoopies at
+6.0 and 10.1 game minutes. At four blocks, the driver cost 400 cubes and
+40 Parts. Its first sale paid 31.57 cubes. During the final stretch to ten
+blocks the crew sold 17 loads. The controller reached the Workshop objective
+at 17.2 minutes without a second driver prompt or a guide fault. Of the 107
+bales, 101 were Perfect and six were overfull. A person still needs to time
+this route.
 
 ## Saving for the next hire
 
