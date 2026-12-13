@@ -602,7 +602,15 @@ func test_gantry_wake_points_to_an_optional_purchase_at_the_local_workbench() ->
 	FarYard.mark_built(yard.site, "bot_bay")
 	if not DevHooks.has("fabricator"):
 		assert_false(HubBuilds.listed(w, "bot_fabricator"))
+	var plans := func() -> Array:
+		return BenchBots.rows(w.fleet, Callable()).filter(func(item: Dictionary) -> bool: return item.cat == "fabricator")
+	assert_true(plans.call().is_empty())
 	var gave := HubPlan.wake("verdance", yard.site)
+	var preview: Array = plans.call()
+	assert_eq(preview.size(), 1)
+	if not preview.is_empty():
+		assert_eq(preview[0].id, "fabricator_preview")
+		assert_false(preview[0].has("act"))
 	var news := HubPurpose.wake_line("Gantry Crane is awake. Gantry Works keeps cleaning when you fly on.", gave)
 	var captions := Subtitles.chunks(news)
 	assert_eq(captions.size(), 2, "keep the repair and the plans together in the existing reward caption")

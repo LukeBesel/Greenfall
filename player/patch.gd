@@ -1496,10 +1496,18 @@ func _maybe_salvage_part(type_id: String) -> void:
 			r = i
 			break
 	var t: int = randi() % Economy.parts.get("types", [1]).size()
+	_pay_scoop_part(t, r)
+
+
+func _pay_scoop_part(t: int, r: int) -> void:
 	var paid := RobotParts.salvage(t, r)
 	FeelFx.parts_paid(self, paid)
 	var rd: Dictionary = Economy.rarity(r)
-	EventBus.toast.emit(tr("Found: %s") % L10nFmt.part_label(tr(str(rd.get("name", ""))), tr(str(Economy.part_type(t).get("name", "part")))) + "  " + RobotParts.gain_text(r), "reward")  # [v4calm] cut  [i18n2] [ui2]
+	var gain := RobotParts.gain_text(r)
+	# The wallet merges simultaneous gains. Show the rare scoop's own value above the gear.
+	if paid > 0.0 and rd.get("id") == "legendary" and Currencies.planet_id() == Currencies.VERDANCE and is_inside_tree():
+		Vfx.float_text(global_position + up() * 1.8, gain, UITheme.rarity_color(r), 0.55, 0.0 if Settings.reduced_motion else 0.8)
+	EventBus.toast.emit(tr("Found: %s") % L10nFmt.part_label(tr(str(rd.get("name", ""))), tr(str(Economy.part_type(t).get("name", "part")))) + "  " + gain, "reward")  # [v4calm] cut  [i18n2] [ui2]
 	Audio.play("ding", 1.3, -10.0)
 
 

@@ -111,6 +111,39 @@ func test_affordable_partner_opens_the_right_row_only_at_the_bay() -> void:
 	assert_eq(ob.current().id, "hex3")
 
 
+func test_clarity_log_keeps_the_cleanup_count_then_only_the_visible_hire_price() -> void:
+	var plan: Array = Economy.read_json(Objectives.PATH)["objectives"]
+	var ob: Objectives = autofree(Objectives.new())
+	ob.world = yard
+	ob.revealed = true
+	ob.chain = plan.filter(func(d: Dictionary) -> bool: return d.id in ["hex3", "robot2"])
+	yard.fleet.crew.units.pop_back()
+	GameState.stats.hexes_cleaned = 2
+	GameState.currencies.cubes = BigNum.from_float(107)
+	var hud := HUD.new()
+	hud.process_mode = Node.PROCESS_MODE_DISABLED
+	hud.patch = yard.patch
+	yard.add_child(hud)
+	yard.hud = hud
+	var card := hud.goals.objective
+	card.bind(ob)
+	card._process(0.1)
+	assert_true(card._count.visible)
+	assert_string_contains(ClarityLog.card_text(yard), "[2 / 3]")
+	GameState.stats.hexes_cleaned = 3
+	ob._catch_up()
+	card.refresh(false)
+	card._process(0.1)
+	assert_true(card._chips.visible)
+	assert_false(card._count.visible)
+	var fields := card.read()
+	assert_string_contains(fields[2], "cubes ")
+	assert_ne(fields[3], "", "tools can still read the underlying savings progress")
+	var shown := ClarityLog.card_text(yard)
+	assert_string_contains(shown, "> " + fields[2])
+	assert_false(shown.contains("[" + fields[3] + "]"), "the price appears only once")
+
+
 func test_three_hexes_offer_a_second_scoopie_then_count_an_early_hire() -> void:
 	var plan: Array = Economy.read_json(Objectives.PATH)["objectives"]
 	var ob: Objectives = autofree(Objectives.new())

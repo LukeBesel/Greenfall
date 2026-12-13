@@ -6,6 +6,7 @@ const Jobs := preload("res://story/launch_jobs.gd")
 
 class Yard extends Node:
 	var contracts: Contracts
+	var fleet: SphereFleet
 	var patch: Patch
 	var orbit: SliceOrbit
 	var launching := false
@@ -289,6 +290,36 @@ func test_shared_upgrade_requires_the_whole_surplus_and_a_local_bay() -> void:
 	assert_true(_work("pct_17", false, true).is_empty(), "only one tier at this stage")
 	assert_eq(_work("pct_21", false, true).get("bay"), "tier_scoopie")
 	assert_true(_work("pct_25", false, true).is_empty())
+
+
+func test_optional_stack_works_hires_name_the_bay_while_the_beam_stays_on_cleanup() -> void:
+	var ob: Objectives = autofree(Objectives.new())
+	ob.world = yard
+	yard.orbit = autofree(SliceOrbit.new())
+	yard.orbit.sites = autofree(OrbitSites.new())
+	yard.orbit.sites.purpose = autofree(HubPurpose.new())
+	yard.orbit.sites.purpose.site = 4
+	for site: int in [9, 7, 8, 2, 4]:
+		HubPlan.state(site)["woken"] = true
+	FarYard.mark_built(4, "bot_bay")
+	Research.grant("haul_rig")
+	yard.fleet = fleet
+	fleet.world = yard
+	fleet.crew = autofree(SphereCrew.new())
+	fleet.crew.units.append({"type": "scoopie", "role": "clean", "hub": 100})
+	_budget(100000.0 - drive.cubes, 1000.0)
+	for stage: String in ["pct_17", "pct_25"]:
+		_assert_hire_tip(ob, stage, "haulbug", tr("A Haul Bug from the Bot Bay can sell your bales too."))
+	fleet.crew.units.append({"type": "haulbug", "role": "haul", "hub": 100})
+	_assert_hire_tip(ob, "pct_17", "scoopie", tr("You can build a second Scoopie at the Bot Bay now."))
+
+
+func _assert_hire_tip(ob: Objectives, stage: String, model: String, line: String) -> void:
+	var hint := ob._launch_work(stage)
+	assert_eq(hint.get("why"), line)
+	var aim := ob.step_target({"id": stage, "_launch_work": hint})
+	assert_eq(aim.to, "hex")
+	assert_eq(aim.row, ["bots", "build_" + model])
 
 
 func test_stack_works_model_hints_match_the_bay_and_keep_the_rocket_paid() -> void:

@@ -303,6 +303,37 @@ static func upgrades_counter() -> String:
 
 # --- Build --------------------------------------------------------------------------------
 
+## The Bay shows the same example as the workbench before the machine is built.
+static func fabricator_quote(world: Node, price: Dictionary, show_balance: bool) -> Dictionary:
+	var table := []
+	var warning := ""
+	var ready_note := ""
+	# Only the table is charged at checkout. Show an example job
+	# and its separate reserve before the player commits to it.
+	var config := BotFabricator.settings("verdance")
+	var example := BotFabricator.next_type(config.default_mix, {}, BotFabricator.types())
+	var reserve := BotFabricator.reserve_for(world, "verdance")
+	if example != "":
+		var model := _tr(str(Economy.robots[example].name))
+		var label := model + " · " + _tr("%ds") % roundi(config.build_s)
+		var worker := BotFabricator.robot_cost(example, "verdance")
+		table.append([label, Currencies.cost_text(worker, 1.0, true), worker, "cost"])
+		if show_balance:
+			var gaps := PackedStringArray()
+			for key: String in worker:
+				var total := float(price.get(key, 0)) + float(worker[key]) + float(reserve.get(key, 0))
+				var gap := Currencies.missing(key, total)
+				if gap > 0:
+					gaps.append(L10nFmt.amount(key, gap, false, "", true))
+			if not gaps.is_empty():
+				warning = _tr("For %s, save %s more after purchase.") % [model, ", ".join(gaps)]
+			else:
+				ready_note = _tr("Enough for the table, %s and reserve.") % model
+	var caption := _tr("Drive reserve") if BotFabricator.saving_for_drive("verdance") else _tr("Keep in reserve")
+	table.append([caption, Currencies.cost_text(reserve, 1.0, true), reserve, "cost"])
+	return {"rows": table, "warning": warning, "ready": ready_note}
+
+
 static func builds(world: Node) -> Array:
 	var out: Array = []
 	for e: Dictionary in HubBuilds.available(world, "one_time"):
@@ -313,29 +344,10 @@ static func builds(world: Node) -> Array:
 		var warning := ""
 		var ready_note := ""
 		if id == "bot_fabricator" and BotFabricator.planet_of(world) == "verdance":
-			# Only the table is charged at checkout. Show an example job
-			# and its separate reserve before the player commits to it.
-			var config := BotFabricator.settings("verdance")
-			var example := BotFabricator.next_type(config.default_mix, {}, BotFabricator.types())
-			var reserve := BotFabricator.reserve_for(world, "verdance")
-			if example != "":
-				var model := _tr(str(Economy.robots[example].name))
-				var label := model + " · " + _tr("%ds") % roundi(config.build_s)
-				var worker := BotFabricator.robot_cost(example, "verdance")
-				table.append([label, Currencies.cost_text(worker, 1.0, true)])
-				if reason == "":
-					var gaps := PackedStringArray()
-					for key: String in worker:
-						var total := float(e.cost.get(key, 0)) + float(worker[key]) + float(reserve.get(key, 0))
-						var gap := Currencies.missing(key, total)
-						if gap > 0:
-							gaps.append(L10nFmt.amount(key, gap, false, "", true))
-					if not gaps.is_empty():
-						warning = _tr("For %s, save %s more after purchase.") % [model, ", ".join(gaps)]
-					else:
-						ready_note = _tr("Enough for the table, %s and reserve.") % model
-			var caption := _tr("Drive reserve") if BotFabricator.saving_for_drive("verdance") else _tr("Keep in reserve")
-			table.append([caption, Currencies.cost_text(reserve, 1.0, true)])
+			var quote := fabricator_quote(world, e.cost, reason == "")
+			table.append_array(quote.rows)
+			warning = quote.warning
+			ready_note = quote.ready
 		if e.has("grants") and not e["grants"].is_empty():
 			table.append([_tr("Reward"), L10nFmt.rewards(e["grants"]), e["grants"]])
 		out.append({"id": id, "cat": str(BUILD_CAT_OF.get(id, "yard")), "icon": "hex", "icon_set": "ui",

@@ -40,6 +40,34 @@ func test_only_paid_verdance_salvage_shows_a_single_gear_per_burst() -> void:
 	assert_eq(GameState.get_currency("parts").to_float(), balance, "effects cannot pay the find again")
 
 
+func test_only_lumis_legendary_scoop_shows_its_own_parts_gain(still: bool = use_parameters([false, true])) -> void:
+	var saved := GameState.currencies
+	GameState.currencies = {}
+	Settings.reduced_motion = still
+	_patch.global_position = Vector3(55, 0, 70)
+	var next := Vfx._text_idx
+	_patch._maybe_salvage_part("no_drop")
+	_patch._pay_scoop_part(0, 3)
+	RobotParts.salvage(0, 4)  # A remote find shares the wallet.
+	PlanetCfg.current = "ochre"
+	_patch._pay_scoop_part(0, 4)
+	assert_eq(Vfx._text_idx, next, "ordinary scoops, other worlds and remote finds stay quiet")
+	PlanetCfg.current = "verdance"
+	var before := GameState.get_currency("parts").to_float()
+	_patch._pay_scoop_part(0, 4)
+	assert_eq(GameState.get_currency("parts").to_float() - before, RobotParts.value(4))
+	GameState.currencies = saved
+	assert_eq(Vfx._text_idx, (next + 1) % Vfx._texts.size())
+	var label := Vfx._texts[next]
+	assert_eq(label.text, RobotParts.gain_text(4))
+	assert_eq(Color(label.modulate, 1.0), UITheme.rarity_color(4))
+	var start := label.global_position
+	var tw := label.get_meta("tween") as Tween
+	tw.custom_step(0.7)
+	assert_eq(label.global_position.is_equal_approx(start), still)
+	tw.custom_step(1.0)
+
+
 func test_dig_reveals_the_find_then_returns_the_gear_to_the_moving_chest() -> void:
 	var item := BoxMesh.new()
 	var at := Vector3(1, 0, -1)

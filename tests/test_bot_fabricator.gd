@@ -1073,6 +1073,78 @@ func test_held_delivery_survives_failed_dispatch_and_reload() -> void:
 	assert_eq(GameState.get_currency("cubes").to_float(), 0.0)
 
 
+func test_unbuilt_table_at_the_bay_is_a_read_only_plan_until_purchase() -> void:
+	var mode := Input.mouse_mode
+	var pad := Settings.last_input_pad
+	var pointer := UIFeel.pointer_mode()
+	GameState.flags["bench_tier"] = 3
+	Research.grant("salvage_logic")
+	Research.unlock_story("haul_rig")
+	GameState.flags.erase("fabricator")
+	GameState.flags["fabricator_unlocked"] = true
+	GameState.flags.erase("rocket_piece_plates")
+	var bench := UpgradesScreen.new()
+	bench.solo = "bots"
+	bench.fleet = autofree(Fleet.new())
+	bench.fleet.world = self
+	var has_plan := func(row: Dictionary) -> bool: return row.id == "fabricator_preview"
+	assert_false(BenchBots.rows(bench.fleet, Callable()).any(has_plan), "a campaign unlock alone is too early")
+	GameState.flags["rocket_piece_plates"] = true
+	_give(4999, 200)
+	add_child_autofree(bench)
+	bench.open_screen()
+	var menu := bench._panel as ListDetail
+	await wait_process_frames(4)
+	assert_ne(menu._cat, "fabricator", "leave staffing selected")
+	var key := InputEventKey.new()
+	key.keycode = KEY_LEFT
+	for i: int in BenchBots.CATS.size():
+		if menu._cat == "fabricator":
+			break
+		await _tap(key)
+	assert_eq(menu._sel, "fabricator_preview")
+	assert_string_contains(menu._d_desc.text, "Workbench → Build → Machines")
+	assert_eq(menu._counter.text, "Verdance")
+	assert_string_contains(menu._d_req.text, "1 cube")
+	assert_false(menu._d_btn.visible)
+	assert_false(menu._d_cost.visible)
+	var rows: Array = menu._find(menu._sel).get("table", [])
+	assert_eq(rows.size(), 3)
+	if rows.size() == 3:
+		for i: int in rows.size():
+			var chips := menu._d_table.get_child(2 * i + 1) as HBoxContainer
+			assert_not_null(chips)
+			if chips:
+				assert_eq(chips.accessibility_name, rows[i][1])
+				assert_eq(chips.get_child_count(), 4)
+				assert_true(chips.get_child(0) is CurrencyIcon)
+				assert_true(chips.get_child(2) is CurrencyIcon)
+				assert_false(chips.get_child(1).text.begins_with("+"))
+		assert_eq(rows[0][1], Currencies.cost_text(BotFabricator.cost("verdance"), 1.0, true))
+		assert_string_contains(rows[1][0], "Scoopie")
+		assert_eq(rows[2][1], Currencies.cost_text(BotFabricator.reserve_for(self, "verdance"), 1.0, true))
+	_give(5000, 200)
+	menu.refresh()
+	assert_string_contains(menu._d_req.text, "save")
+	_give(20000, 800)
+	menu.refresh()
+	assert_string_contains(menu._d_req.text, "Enough for the table")
+	var refusals := Refuse._last.duplicate()
+	key.keycode = KEY_ENTER
+	await _tap(key)
+	await _pad(JOY_BUTTON_A)
+	assert_eq(Refuse._last, refusals)
+	assert_eq(menu._sel, "fabricator_preview")
+	assert_eq(GameState.get_currency("cubes").to_float(), 20000.0)
+	assert_eq(GameState.get_currency("parts").to_float(), 800.0)
+	assert_false(BotFabricator.built(self))
+	bench.close_screen()
+	Input.mouse_mode = mode
+	Settings.last_input_pad = pad
+	if UIFeel.get_feel():
+		UIFeel.get_feel().pointer = pointer
+
+
 func test_unbuilt_table_separates_the_price_worker_and_protected_balance() -> void:
 	Research.grant("salvage_logic")
 	Research.grant("haul_rig")

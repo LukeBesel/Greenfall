@@ -7,7 +7,7 @@ extends RefCounted
 ##   Tiers      - the next Mk step of each robot type you have.
 ##   Fleet      - the fleet upgrades (speed, hopper, ...): the cheapest few you can buy soon plus
 ##                at most two locked rows.
-##   Fabricator - automatic orders and the next arm upgrade once the Fabricator is built.
+##   Fabricator - plans at Gantry, then automatic orders and the next arm upgrade.
 
 # l10n:begin
 const CATS: Array = [["build", "Build"], ["tiers", "Models"], ["fleet", "Robots"], ["fabricator", "Fabricator"]]
@@ -469,6 +469,23 @@ static func rows(fleet: Fleet, build_at: Callable) -> Array:
 				"icon": "fab_next", "icon_set": "ui", "name": _tr("Build next"),
 				"desc": "", "state": "busy", "tag": badge, "action": "",
 				"custom": func(_w: Node) -> Control: return FabricatorPanel.Priority.new(fab)})
+	elif world and GameState.flags.get("rocket_piece_plates", false) and BotFabricator.planet_of(world) == "verdance" \
+			and HubBuilds.listed(world, "bot_fabricator"):
+		# Keep the plans accessible even when the player missed the crane
+		# caption and is still saving. Only the workbench sells the table.
+		var price := BotFabricator.cost("verdance")
+		var shortfall := Currencies.need_text(price, true)
+		var quote := BenchLists.fabricator_quote(world, price, shortfall.is_empty())
+		var note: String = quote.warning if quote.warning != "" else quote.ready
+		var table := [[_tr("Build"), Currencies.cost_text(price, 1.0, true), price, "cost"]]
+		table.append_array(quote.rows)
+		var path := " → ".join([_tr("Workbench"), _tr("Build"), _tr("Machines")])
+		out.append({"id": "fabricator_preview", "counter": _tr("Verdance"), "cat": "fabricator", "icon": "fab_line", "icon_set": "ui",
+			"picture": "bot_fabricator", "name": _tr("Bot Fabricator"), "tag": _tr("Workbench"),
+			"desc": path + "\n" + _tr("Start automatic orders at any Bot Bay on Verdance."),
+			"table": table, "state": "busy", "action": "", "read_only": true,
+			"desc_color": UITheme.CREAM, "note": shortfall if not shortfall.is_empty() else note,
+			"note_color": BenchKit.OK if not quote.ready.is_empty() else UITheme.GOLD})
 	# Anything else plugged in through set_fabricator().
 	if _fabricator.is_valid():
 		var fr: Variant = _fabricator.call(world)

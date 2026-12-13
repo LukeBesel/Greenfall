@@ -89,6 +89,24 @@ to the Bot Bay. Try returning with one Part missing from the protected
 budget. The optional tip should wait. A manual purchase stays available
 as soon as the table alone is affordable.
 
+### Finding the plans with little money
+
+After repairing the frame, open **Bot Bay → Fabricator** before buying the machine. Leave the first hiring row as the default. The plans should show **Workbench → Build → Machines**, a separate table price, an example worker with build time, and the protected balance. At 4,999 cubes and 200 Parts the machine needs one more cube. Give it that last cube. The shortage now describes the first order. It should change again when the order and reserve are covered. Confirm must leave the wallet alone and stay quiet. Buy the table at the workbench, then confirm the same Bay category now opens on the stopped line.
+
+The [720p audit](../../tools/audit_fabricator.gd) with `--quote` checked the plans and the workbench in seven languages at 100%, 125% and 150% scale. All 21 layouts passed. The isolated OpenGL screenshots show the [standard panel](../progress/verdance_bay_plans.png) and [large text](../progress/verdance_bay_plans_large.png). This fixture stages a wallet with only the machine price and a drive still to buy. The reserve rises to 1,200,000 cubes in that case. At the larger scale the small arm icon leaves room for the full amounts.
+
+### Following one priority order to the survey
+
+Continue the 82.2-minute Fairground checkpoint with `--walk-opening-route=6 --walk-opening-fabricator`. In the scripted keyboard run, the prepaid Scoopie arrived as Tin-18. Lumi paid for Mk III and the fifth base level, flew to Stack Works, staffed the yard and paid 200,000 cubes and 60 Parts for the Tall Stack. By 92.7 minutes Tin had cleared six blocks and pressed 21 bales back at Fairground. There were 26 workers, including 12 automatic hires. The crew needed another 828 eligible blocks for departure.
+
+On a copy of the Stack Works save, use `--walk-opening-drive=first --walk-opening-arms --walk-opening-priority --walk-opening-model-offers --walk-opening-fabricator` with the same 4× keyboard input and 520 ms response. The paid Scoopie finished before the priority order. **Build next** waited for the drive reserve and charged exactly 150 cubes and 30 Parts. Pip-29 went to Signal Heights. The next automatic order was a Haul Bug from the original mix. The drive was funded at 99.2 minutes. The Bot Bay opened on the offered arm upgrades at 9% and 11%. Each kept the 1,200,000 cubes and 300 Parts intact. The build interval went from 120 to 90 seconds at 103.1 minutes and to 60 seconds at 108.4.
+
+At 116.8 minutes, 1,311 of 8,727 cells qualified. That leg included 14 new automatic orders and a 277.7-second wait while the reserve held. The 27th automatic worker arrived on the walk to the rocket. Lumi paid for Mk V at 117.2 minutes, visited Ochre for the first time and returned immediately. At 117.3 minutes the save had 1,333 qualifying cells and 43 workers. Their names, jobs, bases, slots, models and tiers matched at touchdown. The next prepaid Scoopie progressed from 33.33% at boarding to 41.11% once control returned. The line stayed on, and the reserve dropped back to 12,500 cubes and 300 Parts.
+
+The automated guide audit reported zero faults. The run used earned saves from separate processes and answered all 217 press cues on the final leg perfectly. Compare against the [active-time estimate](../PACING.md#estimated-active-minutes-to-leave-verdance) with a new player. The replay predates the Bot Bay preview and the new hiring directions. Check the optional second Scoopie prompt while the beam is pointing toward a dirty block. The text should name the Bot Bay and the Bay should select that hire.
+
+Continuing with `--walk-opening-drive=return`, the crews reached 1,397 eligible blocks with nine personal sales still recorded. Juno named Bus Depot and Confirm selected it. At touchdown the line had produced two more workers, bringing the fleet to 45. A matching cleanup marker was 14 m from Lumi. The ground checks finished and the new save recorded 1,434 of 8,689 eligible blocks at 119.3 game minutes.
+
 ## The first survey on return
 
 Continue the [keyboard round trip](../PACING.md#one-priority-order-by-primary-click)

@@ -566,6 +566,24 @@ func build_layout(world: Yard, locale: String, scale: float, quote: bool) -> voi
 	await wait_frames(3)
 	check(TranslationServer.get_locale() == locale, "unexpected locale")
 	check(absf(root.get_visible_rect().size.y * scale - 720.0) < 2, "unexpected viewport")
+	if quote:
+		bay = load("res://ui/upgrades_screen.gd").new()
+		bay.solo = "bots"
+		bay.fleet = world.fleet
+		world.add_child(bay)
+		bay.open_screen()
+		menu = bay._panel
+		check(menu.select_id("fabricator_preview"), "missing plans in the Bot Bay")
+		await wait_frames(12)
+		check(menu._d_table.visible and menu._d_table.get_child_count() == 6, "table, worker and reserve")
+		check(menu._d_desc.text.contains(TranslationServer.translate("Machines")), "missing workbench direction")
+		check(not menu._d_btn.visible and not menu._d_cost.visible, "plans have a purchase button")
+		check(not menu._d_req.text.is_empty(), "missing example shortfall")
+		layout("Bot Bay plans")
+		bay.close_screen()
+		await wait_frames(8)
+		bay.queue_free()
+		await wait_frames(2)
 	bay = load("res://ui/upgrades_screen.gd").new()
 	bay.fleet = world.fleet
 	world.add_child(bay)
@@ -681,6 +699,7 @@ func run() -> void:
 		gs.currencies.cubes = money.from_float(5000)
 		gs.currencies.parts = money.from_float(200)
 		gs.flags.rocket_piece_fuel = true
+		gs.flags.rocket_piece_plates = true
 		for locale: String in LANGS:
 			for scale: float in SCALES:
 				await build_layout(world, locale, scale, true)

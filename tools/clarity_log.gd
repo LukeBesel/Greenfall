@@ -592,7 +592,8 @@ static func card_text(w: Node, with_count: bool = true) -> String:
 			parts.append(rd[1].rsplit("\n", true, 1)[-1])
 		if rd[2] != "":
 			parts.append("> " + rd[2])
-		if with_count and rd[3] != "":
+		# read() also exposes the underlying progress while cost chips replace it.
+		if with_count and oc._count.visible and rd[3] != "":
 			parts.append("[" + rd[3] + "]")
 	var ck: ChecklistCard = gp.checklist
 	if ck and ck.visible:

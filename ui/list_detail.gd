@@ -676,7 +676,7 @@ var _did_ms: int = -100000
 
 func _do(id: String) -> void:
 	var it: Dictionary = _find(id)
-	if it.is_empty():
+	if it.is_empty() or it.get("read_only", false):
 		return
 	if id == _did_id and Time.get_ticks_msec() - _did_ms < REACT_MS:
 		return
@@ -882,7 +882,8 @@ func _show_detail(it: Dictionary) -> void:
 			if modules:
 				k.add_theme_font_override("font", HoloFrame.mono())
 			_d_table.add_child(k)
-			if row.size() == 3 and row[2] is Dictionary:
+			var is_cost: bool = row.size() == 4 and row[3] == "cost"
+			if (is_cost or row.size() == 3) and row[2] is Dictionary:
 				var amounts := Currencies.fold(row[2])
 				var reward := HBoxContainer.new()
 				reward.accessibility_name = str(row[1])
@@ -892,7 +893,8 @@ func _show_detail(it: Dictionary) -> void:
 					var n := roundi(float(amounts.get(id, 0)))
 					if n > 0:
 						reward.add_child(CurrencyIcon.new(id, 18.0))
-						var gain := UITheme.label("+" + Currencies.exact_text(n), 17, BenchKit.OK)
+						var prefix := "" if is_cost else "+"
+						var gain := UITheme.label(prefix + Currencies.exact_text(n), 17, Color.WHITE if is_cost else BenchKit.OK)
 						gain.add_theme_constant_override("outline_size", 0)
 						reward.add_child(gain)
 				_d_table.add_child(reward)
@@ -916,6 +918,9 @@ func _show_detail(it: Dictionary) -> void:
 	elif req != "":
 		_d_req.text = tr("REQUIRES   %s") % req
 		_d_req.add_theme_color_override("font_color", Inst.MUTED if st == "short" else UITheme.MUTED)
+	elif it.get("read_only", false):
+		_d_req.text = str(it.get("note", ""))
+		_d_req.add_theme_color_override("font_color", it.get("note_color", UITheme.MUTED))
 	elif st == "ready" and it.has("spend_warning"):
 		_d_req.text = it.spend_warning
 		_d_req.add_theme_color_override("font_color", UITheme.GOLD)

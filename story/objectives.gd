@@ -947,11 +947,11 @@ func _launch_work(id: String) -> Dictionary:
 		var cleaners := fleet.crew_size("clean")
 		if cleaners > 0 and fleet.crew_size("haul") == 0 and fleet.can_build("haulbug") \
 				and fleet.build_parts("haulbug").to_float() <= spare:
-			return {"why": tr("Add a Haul Bug here to sell the crew’s bales."), "bay": "build_haulbug",
+			return {"why": tr("A Haul Bug from the Bot Bay can sell your bales too."), "bay": "build_haulbug",
 				"upgrade_cost": {"cubes": fleet.build_cost("haulbug").to_float(), "parts": fleet.build_parts("haulbug").to_float()}}
 		if id == "pct_17" and cleaners == 1 and fleet.can_build("scoopie") \
 				and fleet.build_parts("scoopie").to_float() <= spare:
-			return {"why": tr("A second Scoopie here can clear another hex."), "bay": "build_scoopie",
+			return {"why": tr("You can build a second Scoopie at the Bot Bay now."), "bay": "build_scoopie",
 				"upgrade_cost": {"cubes": fleet.build_cost("scoopie").to_float(), "parts": fleet.build_parts("scoopie").to_float()}}
 		if id == "pct_21":
 			for model: String in ["scoopie", "haulbug"]:
@@ -1020,7 +1020,7 @@ func _drive_work(cost: Dictionary, site: int, fleet: SphereFleet, bay: bool, lau
 	# even to a player who has chosen to carry every bale by hand.
 	if bay and not by_bench and fleet.crew_size("clean") > 0 and fleet.crew_size("haul") == 0 and fleet.can_build("haulbug") \
 			and fleet.build_cost("haulbug").to_float() <= budget and fleet.build_parts("haulbug").to_float() <= spare:
-		return {"why": tr("Add a Haul Bug here to sell the crew’s bales."), "bay": "build_haulbug"}
+		return {"why": tr("A Haul Bug from the Bot Bay can sell your bales too."), "bay": "build_haulbug"}
 	if not bench:
 		return sell
 	if launch_ready and LaunchJobs.can_build_board(world):
