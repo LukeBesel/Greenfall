@@ -192,6 +192,47 @@ func test_below_warning_extra_cleaners_do_not_outweigh_a_missing_driver() -> voi
 	assert_eq(BotFabricator.dispatch_target(crew, sites, "haulbug").hub, far, "one driver there, two here")
 
 
+func test_a_waiting_driver_yields_to_uncovered_pickups_at_a_busier_yard() -> void:
+	var sites := [{"cell": HOME}, {"cell": far}]
+	for hub: int in [HOME, far]:
+		crew.cells.set_junk(hub, 1.0)
+		crew.cells.set_junk(grid.neighbors(hub)[0], 1.0)
+		crew.spawn("scoopie", 0, hub, hub)
+	var driver := crew.spawn("haulbug", 0, HOME, HOME)
+	for i: int in 3:
+		crew.spawn("haulbug", 0, far, far)
+	# Bus Depot had one driver and no bales. Fairground had three and 21.
+	for i: int in 21:
+		crew.bales.append({"id": i + 1, "cell": far, "claimed": "", "value": 12.0})
+	assert_eq(BotFabricator.dispatch_target(crew, sites, "haulbug").hub, HOME, "let the new arrival check first")
+	crew.run_far(0.25, 0.25)
+	assert_eq(driver.idle, "no bales")
+	assert_eq(crew.bales_waiting(far), 18)
+	assert_eq(BotFabricator.dispatch_target(crew, sites, "haulbug").hub, far)
+	# A third yard with two fresh drivers would win a pairwise comparison
+	# against the busy yard, but lose to the single waiting driver.
+	var third := grid.cell_at(SphereMath.any_perpendicular(grid.centers[HOME]))
+	crew.hubs.append(third)
+	crew.cells.set_junk(third, 1.0)
+	for model: String in ["scoopie", "haulbug", "haulbug"]:
+		crew.spawn(model, 0, third, third)
+	sites.append({"cell": third})
+	assert_eq(BotFabricator.dispatch_target(crew, sites, "haulbug").hub, far)
+	sites.reverse()
+	assert_eq(BotFabricator.dispatch_target(crew, sites, "haulbug").hub, far)
+	assert_eq(crew.bales_waiting(far), 18, "the preview leaves the pickups free")
+	for i: int in 2:
+		crew.bales.append({"id": 22 + i, "cell": HOME, "claimed": "", "value": 12.0})
+		assert_eq(BotFabricator.dispatch_target(crew, sites, "haulbug").hub, far if i == 0 else HOME,
+			"one bale is covered, a second needs a driver")
+	crew.bales.pop_back()
+	crew.run_far(1.0, 1.0)
+	assert_eq(driver.mode, "to_bale")
+	assert_eq(crew.bales_waiting(HOME), 0)
+	assert_eq(BotFabricator.dispatch_target(crew, sites, "haulbug").hub, far,
+		"the first driver just claimed the last pickup")
+
+
 func test_paid_worker_still_prefers_a_covered_bale_to_an_empty_yard(kind: String = use_parameters(["haulbug", "multibot"])) -> void:
 	var sites := [{"cell": HOME}, {"cell": far}]
 	crew.spawn("haulbug", 0, HOME, HOME)

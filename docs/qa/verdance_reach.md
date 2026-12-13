@@ -109,6 +109,35 @@ Continuing with `--walk-opening-drive=return`, the crews reached 1,397 eligible 
 
 A separate `--walk-opening-drive=yard` run continued from that Bus Depot landing. The first block took 62.8 game seconds. The Bay showed ten bales with no driver. After hiring the Haul Bug, the first sale occurred within 36 game seconds. By the time Lumi paid 610,000 cubes and 160 Parts to relight the Last Bus, the local crew had sold 12 loads. At 124.1 minutes the game saved the two workers, the repair and 1,698 qualifying cells. The next destination appeared and the guide audit reported zero faults.
 
+### When a driver has already claimed the last bale
+
+Continue that Bus Depot save with `--walk-opening-drive=next`. A trace of
+the original assignment showed the lone Bus Depot driver taking its final
+pickup. Fairground had 20 reachable unclaimed bales and three drivers.
+The builder sent a second Haul Bug to Bus Depot anyway. In one run that
+worker sold seven bales and spent 103.7 game seconds idle before the wake.
+
+The builder now checks for uncovered pickups after balancing the crews.
+A first partner and a backlog warning still come first. A prepaid driver
+finishing on Continue can wait one distant crew update for the saved
+drivers to claim their jobs. The [employment tests](../../tests/test_crew_employment.gd)
+cover an idle driver, a claimed last bale, a third yard and reversed site
+order. The [builder tests](../../tests/test_bot_fabricator.gd) cover a
+resumed payment with and without the crew clock.
+
+The 4× keyboard replay sent Gizmo-52 to Fairground. At 129.3 game minutes
+the driver carried 12 bales with no idle time recorded. The load still
+needed to reach the scale. Lake Light made its own first sale within 35
+game seconds and had 12 local sales by the Lighthouse repair. The repair
+cost 2,500,000 cubes and 230 Parts. The save held 2,031 of 8,659 eligible
+blocks. These runs used scripted inputs, with 32 perfect presses on the
+second run. They do not measure typical player income.
+
+Check the card and beam on the frame the Lighthouse wakes. With nine
+manual sales the earlier build could briefly ask for the tenth before
+offering the next flight. The [story regression](../../tests/test_story_arc.gd)
+checks for the flight immediately, with the manual goal still unpaid.
+
 ## The first survey on return
 
 Continue the [keyboard round trip](../PACING.md#one-priority-order-by-primary-click)

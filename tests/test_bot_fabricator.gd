@@ -1480,6 +1480,55 @@ func test_remote_cleaner_gets_the_last_block_before_another_payment(scenario: St
 	assert_signal_emit_count(EventBus, "fabricator_order_paid", 2)
 
 
+func test_paid_driver_waits_for_restored_yard_claims(crew_steps: bool = use_parameters([true, false])) -> void:
+	var orbit := GameState.orbit
+	GameState.orbit = {"bot_bays": {"1": true}}
+	HubPlan.state(1).woken = true
+	var crew := _crew()
+	var far := _g5.cell_at(-_g5.centers[100])
+	crew.hubs = PackedInt32Array([100, far])
+	crew.rings = 8
+	crew.cells.junk.fill(0.0)
+	for hub: int in crew.hubs:
+		crew.cells.set_junk(hub, 1.0)
+		crew.cells.set_junk(_g5.neighbors(hub)[0], 1.0)
+		crew.spawn("scoopie", 0, hub, hub)
+		crew.spawn("haulbug", 0, hub, hub)
+	crew.spawn("haulbug", 0, far, far)
+	for i: int in 5:
+		crew.bales.append({"id": i + 1, "cell": far, "claimed": "", "value": 12.0})
+	crew.tick(crew.far_every)
+	var f := _attached_verdance_fab(crew)
+	var world := f.world
+	var slice_orbit: SliceOrbit = world.get("orbit")
+	slice_orbit.globe.sites.append({"cell": far})
+	f.set_mix({"haulbug": 1})
+	_give(20000.0, 1000.0)
+	watch_signals(EventBus)
+	f.tick(f.build_seconds() - crew.far_every * 0.25)
+	assert_eq(f.projected_site("haulbug"), 1)
+	var save: Dictionary = JSON.parse_string(JSON.stringify(crew.to_dict()))
+	f.free()
+	GameState.flags.fabricator = JSON.parse_string(JSON.stringify(GameState.flags.fabricator))
+	f = BotFabricator.attach(world)
+	crew.from_dict(save)
+	var st := BotFabricator.state("verdance")
+	f.tick(crew.far_every * 0.5)
+	assert_eq(st.cur, "haulbug", "the builder ran before the distant crew")
+	assert_eq(st.t, 1.0)
+	assert_eq(f.built_count(), 0)
+	if crew_steps:
+		crew.tick(crew.far_every)
+	else:
+		f.tick(crew.far_every)  # A simulation without a crew clock must still deliver.
+	f.tick(0.01)
+	assert_eq(f.built_count(), 1)
+	if crew_steps:
+		assert_eq(crew.units.back().hub, far, "home has a waiting driver and the far yard still has pickups")
+	assert_signal_emit_count(EventBus, "fabricator_order_paid", 1)
+	GameState.orbit = orbit
+
+
 func test_multibot_covers_one_final_bale_after_continue(scenario: String = use_parameters(["idle", "extra", "cleaning"])) -> void:
 	var crew := _crew()
 	crew.cells.junk.fill(0.0)

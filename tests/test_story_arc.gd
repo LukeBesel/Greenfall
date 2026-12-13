@@ -13,6 +13,7 @@ class ReturnYard extends Node3D:
 	var goals: Goals
 	var orbit: SliceOrbit
 	var fleet: SphereFleet
+	var patch: Patch
 
 
 class ReturnCrew extends SphereFleet:
@@ -1101,11 +1102,24 @@ func test_paid_return_guides_automated_yard_without_granting_a_manual_sale() -> 
 	GameState.orbit = visited
 	for i: int in 6:
 		picker.sm.sites.append({"cell": i})
-	HubPlan.state(5)["woken"] = true
 	picker.purpose.site = 5
 	GameState.orbit["rocket_site"] = 5
 	resumed._refresh_route()
+	assert_eq(resumed.current().id, "visit_5")
+	yard.patch = autofree(Patch.new())
+	resumed.waypoint = autofree(Waypoint.new())
+	resumed.waypoint.set_target(Vector3.ZERO)
+	resumed.situation = "Carry a bale"
+	resumed.situation_to = "depot"
+	HubPlan.state(5)["woken"] = true
+	picker.purpose.woke.emit(5)
+	assert_eq(resumed.current().id, "return_yard", "no frame of Sell 10 bales before the next flight")
 	assert_string_contains(ObjectiveCard.title_of(resumed.current()), "Tank Hill", "another yard after the Last Bus")
+	assert_eq(resumed.situation, "")
+	assert_true(resumed.waypoint.points_to(picker.rocket_spot.global_position))
+	assert_false(yard.goals._done.has("cash_10"))
+	assert_eq(GameState.stats.cubes_cashed, 9)
+	yard.patch = null
 
 	# Once the last yard wakes the crew can keep advancing the land survey
 	# without another reward or a personal sale from Lumi.

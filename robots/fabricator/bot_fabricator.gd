@@ -524,6 +524,11 @@ static func _log_delivery(st: Dictionary, entry: Dictionary) -> void:
 ## any work. The destination is chosen again when assembly finishes.
 static func dispatch_target(crew: SphereCrew, sites: Array, type_id: String) -> Dictionary:
 	const OPEN_WORK := 6
+	var role := SphereRobotKinds.role_of(type_id)
+	var check_coverage := role == "haul" and crew.planet_id == "verdance" and sites.size() > 1 and not crew.bales.is_empty()
+	var available := {}
+	var searched := {}
+	var alternatives: Array[int] = []
 	var per_hub: Dictionary = {}
 	for s: Dictionary in sites:
 		per_hub[int(s["cell"])] = Vector2i.ZERO  # cleaners and skimmers, haulers
@@ -531,12 +536,18 @@ static func dispatch_target(crew: SphereCrew, sites: Array, type_id: String) -> 
 		var home := int(u["hub"])
 		if per_hub.has(home):
 			per_hub[home] += Vector2i(0, 1) if u["role"] == "haul" else Vector2i(1, 0)
+			if check_coverage and SphereBales.available_to_haul(u):
+				if u.mode == "idle" and u.bale < 0 and u.carry.is_empty():
+					available[home] = int(available.get(home, 0)) + 1
+				# A driver heading for the last bale has already checked this yard.
+				# Give fresh arrivals a chance to search before overriding fleet balance.
+				if u.bale >= 0 or not u.carry.is_empty() or (u.mode == "idle" and u.idle == "no bales"):
+					searched[home] = true
 	var hub: int = crew.hub_cell
 	var best: int = 1 << 30
 	var fewest_in_job := 0
 	var best_waiting := -1
 	var priority := -1
-	var role := SphereRobotKinds.role_of(type_id)
 	var multi := type_id == "multibot"
 	var assigned := role
 	for h: int in per_hub:  # sites[0] (the start hub) first on ties
@@ -562,8 +573,10 @@ static func dispatch_target(crew: SphereCrew, sites: Array, type_id: String) -> 
 		var size := team.x + team.y
 		var in_job := team.y if job == "haul" else team.x
 		var wins_tie := size < best or (size == best and in_job < fewest_in_job)
-		# Below the backlog warning, balance drivers first. With equal
-		# drivers, a larger queue beats a smaller team of cleaners.
+		# Below the warning, balance drivers first. Keep the ordinary
+		# candidates in case the preferred yard has every pickup covered.
+		if urgency == OPEN_WORK and not searched.is_empty():
+			alternatives.append(h)
 		var waiting := -1
 		var tied_drivers := urgency == priority and urgency >= OPEN_WORK and job == "haul" and assigned == "haul"
 		if tied_drivers and urgency == OPEN_WORK and in_job != fewest_in_job:
@@ -583,7 +596,31 @@ static func dispatch_target(crew: SphereCrew, sites: Array, type_id: String) -> 
 			best_waiting = waiting
 			hub = h
 			assigned = job
+	if priority == OPEN_WORK and alternatives.size() > 1 and searched.has(hub):
+		var free_here := int(available.get(hub, 0))
+		if crew.bales_waiting(hub, free_here + 1) <= free_here:
+			hub = _pickup_yard(crew, hub, alternatives, per_hub, available)
 	return {"hub": hub, "role": assigned}
+
+
+## Only reconsider the final choice. Comparing a quiet yard, a new arrival
+## and a live queue pairwise would make the result depend on site order.
+static func _pickup_yard(crew: SphereCrew, fallback: int, sites: Array[int], teams: Dictionary, available: Dictionary) -> int:
+	var best := fallback
+	var fewest := 1 << 30
+	var largest := -1
+	for h: int in sites:
+		var team: Vector2i = teams[h]
+		if h == fallback or team.y > fewest:
+			continue
+		var waiting := crew.bales_waiting(h)
+		if waiting <= int(available.get(h, 0)):
+			continue
+		if team.y < fewest or waiting > largest or (waiting == largest and team.x < teams[best].x):
+			best = h
+			fewest = team.y
+			largest = waiting
+	return best
 
 
 static func spawn_on_globe(crew: SphereCrew, sites: Array, type_id: String, tier: int, delivered: Callable = Callable()) -> bool:
@@ -883,6 +920,11 @@ func refund_full_order() -> bool:
 	return true
 
 
+## Continue restores bales before distant drivers have searched for them.
+## Give a saved order at most one crew step, even in a simulation without a crew clock.
+var _restore_wait_s := 0.0
+
+
 func _tick_line(delta: float) -> void:
 	var st: Dictionary = state(planet_id)
 	if not bool(st.get("built", false)) or not spawn_fn.is_valid():
@@ -931,16 +973,23 @@ func _tick_line(delta: float) -> void:
 			st.erase("requested")
 		st["cur"] = nt
 		st["t"] = 0.0
+		_restore_wait_s = INF  # New orders don't need the Continue wait.
 		cur = nt
 		if planet_id == "verdance":
 			EventBus.fabricator_order_paid.emit(nt, st.paid.duplicate())
 	st["t"] = minf(1.0, float(st["t"]) + delta / build_seconds())
 	status = "Building."  # l10n
+	var settling := cur == "haulbug" and _survey_crew and _restore_wait_s < _survey_crew.far_every
+	if settling:
+		_restore_wait_s += delta
 	if float(st["t"]) < 1.0:
 		return
 	# On other planets a slot can reopen, so keep the finished order.
 	if fleet_size() >= cap:
 		status = "No room for more robots."  # l10n
+		return
+	if settling and _survey_crew.hubs.size() > 1 and not _survey_crew.bales.is_empty() and _survey_crew.claims_pending():
+		status = "Waiting for delivery."  # l10n
 		return
 	var tier: int = int(GameState.flags.get("tier_" + cur, 0))
 	if not bool(spawn_fn.call(cur, tier)):

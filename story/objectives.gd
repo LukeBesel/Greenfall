@@ -388,6 +388,8 @@ func _refresh_route() -> void:
 				and HubPlan.listed("verdance", here) and not sites.purpose.current_step(here).is_empty():
 			visit = here
 			route = {}
+			if not sites.purpose.woke.is_connected(_on_yard_woken):
+				sites.purpose.woke.connect(_on_yard_woken)
 		elif not survey and route.is_empty():
 			route = _return_trip()
 			if route.is_empty():
@@ -411,6 +413,17 @@ func _refresh_route() -> void:
 		if not same_survey:
 			_set_hex(-1)
 		changed.emit(step)
+
+
+## The local step disappears on payment. Switch the card and beam together
+## before the next frame can expose an unrelated starter goal.
+func _on_yard_woken(site: int) -> void:
+	if site != _visiting_yard:
+		return
+	_refresh_route()
+	situation = situation_hint()
+	if waypoint:
+		waypoint.set_target(null if guide_off() else waypoint_target())
 
 
 ## The pilot may have handed sales to a Haul Bug before the tenth bale.

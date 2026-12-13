@@ -9,6 +9,11 @@ player’s timing and number of Perfect presses before tuning costs.
 The same pack reached ten clears and the Workshop at 17 game minutes
 with a driver working from block four.
 
+At Lake Light, [check the extra driver](qa/verdance_reach.md#when-a-driver-has-already-claimed-the-last-bale).
+Watch the next sale after Continue and the flight marker immediately
+after the Lighthouse wakes. Check the [new glass and van doors](VISUAL_AUDIT.md)
+while driving past a repaired block.
+
 In the next build, [follow the first sale](qa/verdance_opening.md#following-the-first-sale-on-the-branch)
 while turning away and while selling another bale. Check for a single
 wallet credit and a readable source. Leave the tenth block to a worker
