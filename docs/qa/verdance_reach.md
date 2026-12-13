@@ -119,7 +119,15 @@ replays. Use a new profile for a first-time pacing test.
 
 ### Mac package round trip
 
-The universal Mac playtest 155b422c passed ZIP integrity, executable
+The [eac1c823 playtest](https://github.com/LukeBesel/Greenfall/tree/f459abd779df3367282717df88f5daa9b1f6574d)
+passed both CPU and resource signature checks. Its packaged data
+passed the 4× controller trip above on a Linux release runtime,
+including the first confirmation opening Other planets. The saved
+survey matched the map at 1,338 of 8,727 on return. Check the full
+app on a Mac for Finder launch, Metal rendering, keyboard focus and
+trackpad controls.
+
+The earlier universal Mac playtest 155b422c passed ZIP integrity, executable
 permissions, both signed code page lists and all signed resources.
 The [package check](../../tools/check_mac_playtest.py) rejected test
 copies with a truncated second slice, a changed byte in either CPU’s

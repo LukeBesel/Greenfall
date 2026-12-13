@@ -6,12 +6,14 @@ Use the ZIP shared with the playtest. The `codex/planet-one` branch does not pub
 
 ### On Mac
 
-1. Double-click `Greenfall-Mac-155b422c.zip` in Finder. Inside the Greenfall folder, drag **Greenfall.app** to Applications. If an older copy is installed, keep both by naming the new copy **Greenfall Playtest.app**.
+1. Double-click `Greenfall-Mac-eac1c823.zip` in Finder. Inside the Greenfall folder, drag **Greenfall.app** to Applications. If an older copy is installed, keep both by naming the new copy **Greenfall Playtest.app**.
 2. Open the app. It supports Apple silicon and Intel. The app has an ad hoc signature and has not been notarized by Apple. If macOS blocks the first launch and you trust this copy, use **System Settings → Privacy & Security → Open Anyway** after trying to open it.
 3. Choose **Play** on first launch or **Continue** to resume. To make a backup, quit first. In Finder, press **Shift-Command-G**, enter `~/Library/Application Support/Godot/app_userdata/Greenfall/` and copy the `saves_round` folder somewhere safe.
 4. Move with WASD. Hold **X** to scoop. Walk onto the bin to unload. Once the Baler is installed, press **C** on the check mark. Press **E** to pick up your bale and walk onto the scale to sell it.
 
-**First flight in the Mac ZIP.** After all six bases are awake and the 15% survey and drive price are covered, press **E** at the rocket. Click **Other planets** or move up from the first available town. Select Ochre and choose **Build the drive**. Check the price before buying. **Launch** is a separate action.
+**First automated order.** Wake the Gantry Crane and look for the Bot Fabricator under **Workbench → Build → Machines**. The green estimate means you can cover the table, the example Scoopie and your reserve. The table price alone gets you the machine. Go to **Bot Bay → Fabricator → Start building** to begin funding workers from cleanup earnings.
+
+**First flight.** Wake all six main bases, finish the repairs and clean 15% of Verdance. Save 1,200,000 cubes and 300 Parts. Press **E** at the rocket. With the drive ready to buy, **Return** opens **Other planets**. Confirm Ochre to zoom in, then choose **Build the drive**. **Launch** is a separate action. To return immediately, use the rocket on Ochre and choose Verdance.
 
 ### On Windows or Linux
 
@@ -20,7 +22,7 @@ Extract the whole `Greenfall-491b38d6.zip` folder. Keep `Greenfall.pck` beside t
 ## Run the latest branch in Godot
 
 1. Install the [standard build of Godot 4.7.2](https://godotengine.org/download/archive/4.7.2-stable/).
-2. From a new directory with access to the private repository, run
+2. To check out the source in a new directory, run
    ```bash
    git clone --branch codex/planet-one --single-branch https://github.com/LukeBesel/Greenfall.git
    ```

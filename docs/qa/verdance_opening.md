@@ -2,6 +2,29 @@
 
 These checks compare three different measurements. The [opening walk](../../tools/walk_opening.gd) drives the game through its controls. The [seeded opening test](../../tests/test_opening_pace.gd) spends real prices on a small field and counts work without walking. The [projection](../../tools/verdance_pace.py) adds assumptions about finding trash, travel and later purchases. Player timings still need a playtest.
 
+## Fresh start from the Mac ZIP
+
+The eac1c823 archive contains the same data used for the [round trip](verdance_reach.md#mac-package-round-trip).
+The Linux release runtime opened that data on a new profile at 4× with
+a 1440 × 900 viewport, a fixed 30 fps and 520 ms scripted responses.
+Use `--fresh --intro --walk-opening --walk-opening-full --walk-opening-keys`
+with `--walk-opening-direct --walk-opening-rhythm --walk-opening-reaction-ms=520`
+and `--clarity-log --clarity-strict` in an isolated profile.
+
+Space paused and resumed the intro. Esc skipped it and left the pause
+menu closed. The script bought Chest Size first and paid for every
+purchase from play. At 6.8 game minutes the first Scoopie rolled out.
+The next goal was three clean blocks. The ledger showed nine dumps,
+23 bales, nine sales and one clean block. All 20 answered cues earned
+Perfect and the other three bales were overfull. Twelve checks compared
+the guide with the card and the audit found zero faults.
+
+The script knew the route. A new player may spend more time looking for
+the bin, learning to press a bale and choosing upgrades. Compare the
+first hire with the 25-minute target at normal speed. Check the physical
+trackpad and X/C prompts on macOS. The Linux run displayed mouse glyphs
+while accepting keyboard controls.
+
 ## The first purchase and hire
 
 For a trackpad check, press the Chest Size price, drag past its edge and

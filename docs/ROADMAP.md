@@ -2,12 +2,17 @@
 
 ## Active route · December 11–13
 
+Start a [fresh Mac playtest](qa/verdance_opening.md#fresh-start-from-the-mac-zip)
+and time the first Scoopie, then the first Haul Bug sale. The scripted
+opening reached the Scoopie at 6.8 game minutes. Compare the first
+player’s timing and number of Perfect presses before tuning costs.
+
 Watch the [Fairground sign](qa/block_repairs.md#the-fairground-sign)
 as the yard wakes. Check that the next hauler can take the opening
 without waiting for a reload.
 
 On a slower Mac, repeat the [Continue check with three loaded Haul Bugs](qa/verdance_reach.md#sales-on-the-first-playable-frame)
-on the branch. Check the saved balance before the first delivery and
+in the new build. Check the saved balance before the first delivery and
 listen for each sale. The 8× headless replay had three sales after the
 screen cleared and matched the uninterrupted total.
 
@@ -24,9 +29,9 @@ At Gantry Works, compare [buying the table early and saving for its first order]
 
 Check [Crew shuttle at 98 workers](qa/verdance_reach.md#moving-workers-at-the-hiring-limit) with an idle yard. Confirm that both Fabricator screens explain free transfers and that the transferred worker collects or hauls after Continue. When [Verdance Bloom](qa/verdance_reach.md#what-verdance-bloom-means) unlocks, the Codex should describe the signal reaching the Cradle.
 
-On the branch after the Mac export, [the first departure](qa/verdance_reach.md#confirming-the-first-flight) should select Other planets once the Orbital drive is affordable and every repair is complete. Try a missing Part, buying from either planet card and choosing local flights after backing out.
+In the [new Mac playtest](PLAYTEST.md#on-mac), [the first departure](qa/verdance_reach.md#confirming-the-first-flight) should select Other planets once the Orbital drive is affordable and every repair is complete. Try a missing Part, buying from either planet card and choosing local flights after backing out.
 
-[Mac playtest 155b422c](PLAYTEST.md#on-mac) includes the latest Command and rocket fixes. Try Finder launch and Continue on a Mac. Compare the [Parts model](PACING.md#how-much-do-random-parts-help) with a first player's Workshop purchases. Check the [full crew](qa/verdance_reach.md#the-full-crew-at-the-tool-limit) when the drill becomes required.
+[Mac playtest eac1c823](PLAYTEST.md#on-mac) includes the first-order budget, live yard routes, crew shuttle, pier openings and loading screen fixes. Try Finder launch and Continue on a Mac. Compare the [Parts model](PACING.md#how-much-do-random-parts-help) with a first player's Workshop purchases. Check the [full crew](qa/verdance_reach.md#the-full-crew-at-the-tool-limit) when the drill becomes required.
 
 In [Command](qa/crew_orders.md#aiming-around-the-crew-card), drag across both panels and try Command-V. Check that the [required tool flight](qa/verdance_reach.md#when-verdance-needs-the-drill) opens the planet map on the first confirmation. Choosing local bases should put the player back on the town list.
 
