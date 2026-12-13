@@ -1,5 +1,68 @@
 # Pacing sheet · 13 December 2026
 
+## Keyboard and trackpad controls through six bases
+
+An earned keyboard route used X for the beam, C for timed presses,
+E at machines and primary clicks in the menus. After the picker
+change, Return confirmed the named flights to Fairground and Stack
+Works. Each leg continued a copy of the previous save. The initial
+Workshop leg ran at 1× with 650 ms reactions. Subsequent legs ran at
+4× with 520 ms reactions. Times are game minutes in a headless Godot
+run. Check pace, camera and readability separately with a new player.
+
+| Milestone | Minutes | What changed |
+|---|---:|---|
+| Workshop available | 15.3 | Two cleaners and a driver worked at home |
+| Both Wend banks | 41.8 | 32 west and 10 east |
+| Garden Row arrival | 46.8 | Walked without boost, no stalls |
+| Windpump | 52.6 | Earned the lift coil after five local sales |
+| Failed climb | 53.3 | Regained control by the wreck |
+| Gantry Crane | 60.1 | Hull repaired, Fabricator plans available |
+| Signal Mast | 66.6 | One automatic hire, next driver at 92.4% on Continue |
+| Big Wheel | 74.2 | Five automatic hires, Fuse-11 hauled 18 bales back home |
+| Tall Stack | 84.7 | 24 workers, ten automatic, 460 of 8,727 blocks |
+
+Rivet-17 finished assembly at Fairground after Continue. When the Tall
+Stack woke, that Scoopie had pressed 19 bales and cleared four blocks.
+The active Haul Bug was 93% built. The drive still needed 1,200,000
+cubes and 300 Parts to purchase. Another 850 surveyed blocks would
+meet the departure threshold. This route includes deliberate early
+purchases, fast navigation and consistent timing. Compare it with
+the [regular play model](#estimated-active-minutes-to-leave-verdance) before tuning.
+
+### One priority order by primary click
+
+Continue a copy of the earned Tall Stack save with the same 4× inputs.
+Use `--walk-opening-keys --walk-opening-drive=first --walk-opening-arms`
+and `--walk-opening-priority --walk-opening-model-offers --walk-opening-fabricator`.
+In the local Bay, click Fabricator, Build next and Queue beside the
+Haul Bug. The requested model should lead the forecast while the
+original production mix stays intact. Watch Saving until a new order
+can leave enough for Mk V. Cancel remains available during that wait.
+
+The reserve held for 397 game seconds. The first charge at assembly
+was 400 cubes and 40 Parts. Dibs-26 arrived at Stack Works in slot 26.
+The next automatic order was a Scoopie. The first faster arm was
+offered at 9% and installed at 96.5 game minutes. At 99.1 minutes
+Dibs-26 was fetching another bale with nine of twelve slots full.
+
+The last arm was offered at 11% and fitted at 102.0 minutes. At 110.8
+minutes the map counted 1,310 of 8,727 blocks. Dibs-26 had hauled 122
+bales. There were 40 robots including 25 automatic hires. The line
+completed its 89% Haul Bug on the walk to the pad. Mk V cost 1,200,000
+cubes and 300 Parts at 111.4 minutes.
+
+The immediate Ochre return preserved all 41 workers and the new paid
+Scoopie. The order was 44.44% complete at boarding and 52.22% complete
+when Lumi regained control. No extra Verdance sales occurred during
+43 ascent frames. The save matched the live map at 1,334 blocks. The
+drive reserve released to 12,500 cubes and 300 Parts. No guidance
+faults were recorded. The script hit 236 of 236 Perfect cues on this
+leg. At this land count, `python3 tools/verdance_pace.py --cells 8727`
+projects 218.8 active minutes for the regular direct route. The gap
+between that estimate and the keyboard run needs a first-time human
+playtest before changing prices or adding more required clears.
+
 ## Through Stack Works and back
 
 A controller run chained earned saves from a fresh game through both Wend banks, the failed climb and all six main bases. At Stack Works the clock read 84.0 game minutes, with 445 of 8,727 blocks clean. The first flight opened at 1,310 blocks and 105.9 minutes. The player paid 1,200,000 cubes and 300 Parts at 106.3 and returned from Ochre at 106.4. The before and after counts include crew work during the walk to the rocket.

@@ -18,7 +18,7 @@ extends RefCounted
 ## suggests at each stop, checking both the quote and the selected row.
 ## Add --walk-opening-arms to buy the two optional builder upgrades.
 ## Keep --walk-opening-fabricator after route 6 to check the paid line on return.
-## Add --walk-opening-priority with --walk-opening-pad --walk-opening-fabricator
+## Add --walk-opening-priority with --walk-opening-fabricator (pad or pointer)
 ## on the first Stack Works visit to follow one Build next order through
 ## delivery, work and the next automatic purchase from the original mix.
 
@@ -939,9 +939,9 @@ static func _earn(fleet: SphereFleet, watch: ReserveWatch) -> void:
 
 static func _build_next(watch: ReserveWatch) -> void:
 	var fab := watch.fab
-	WalkOpening._check(WalkOpening._pad and fab and not fab.paused() and fab.protected_funds()
+	WalkOpening._check(fab and not fab.paused() and fab.protected_funds()
 		and fab.drive_reserve_active() and fab.queue().is_empty() and not Homeward.system_open(),
-		"Build next needs a pad and an active protected Fabricator before the survey ends")
+		"Build next needs an active protected Fabricator before the survey ends")
 	if not WalkOpening._fails.is_empty():
 		return
 	var site := Towns._site
@@ -950,14 +950,20 @@ static func _build_next(watch: ReserveWatch) -> void:
 	WalkOpening._check(menu != null, "open the local Bot Bay for Build next")
 	if not WalkOpening._fails.is_empty():
 		return
-	for i: int in menu._cat_btns.size():
-		if menu._rows.has("priority"):
-			break
-		await WalkOpening._tap_ui("ui_right")
-	WalkOpening._check(menu._rows.has("priority"), "the D-pad reaches the Fabricator category")
+	if WalkOpening._pad:
+		for i: int in menu._cat_btns.size():
+			if menu._rows.has("priority"):
+				break
+			await WalkOpening._tap_ui("ui_right")
+	elif not menu._rows.has("priority"):
+		await WalkOpening._click(menu._cat_btns.get("fabricator") as Button)
+	WalkOpening._check(menu._rows.has("priority"), "the Fabricator category offers Build next")
 	if not WalkOpening._fails.is_empty():
 		return
-	await WalkOpening._pad_accept(menu._rows.priority)
+	if WalkOpening._pad:
+		await WalkOpening._pad_accept(menu._rows.priority)
+	else:
+		await WalkOpening._click(menu._rows.priority)
 	var panel := menu._d_custom as FabricatorPanel.Priority
 	WalkOpening._check(panel != null, "Build next opens its model controls")
 	if not WalkOpening._fails.is_empty():
@@ -975,19 +981,23 @@ static func _build_next(watch: ReserveWatch) -> void:
 	if not WalkOpening._fails.is_empty():
 		return
 	var button := panel._buttons[choice]
-	for i: int in panel._buttons.size():
-		if button.has_focus():
-			break
-		await WalkOpening._tap_ui("ui_down")
+	if WalkOpening._pad:
+		for i: int in panel._buttons.size():
+			if button.has_focus():
+				break
+			await WalkOpening._tap_ui("ui_down")
 	var quote := Currencies.cost_text(BotFabricator.robot_cost(choice, fab.planet_id), 1.0, true)
-	WalkOpening._check(button.has_focus() and not button.disabled and button.text == TranslationServer.translate("Queue")
+	WalkOpening._check((not WalkOpening._pad or button.has_focus()) and not button.disabled and button.text == TranslationServer.translate("Queue")
 		and button.accessibility_name.contains(quote),
-		"the D-pad selects %s ahead of forecast %s" % [choice, str(next)])
+		"Build next offers %s ahead of forecast %s" % [choice, str(next)])
 	if not WalkOpening._fails.is_empty():
 		return
 	watch.priority = PriorityOrder.new()
 	watch.priority.start(fab, choice)
-	await WalkOpening._tap_ui("ui_accept")
+	if WalkOpening._pad:
+		await WalkOpening._tap_ui("ui_accept")
+	else:
+		await WalkOpening._click(button)
 	var order := watch.priority
 	if not order.paid:
 		WalkOpening._check(fab.queue() == [choice] and fab.upcoming(1) == [choice] and fab.mix() == order.mix

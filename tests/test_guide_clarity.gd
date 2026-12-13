@@ -2034,6 +2034,39 @@ class QuietAudit extends ClarityLog:
 		pass
 
 
+func test_clarity_log_counts_a_direct_goal_once_across_request_and_display() -> void:
+	var audit: QuietAudit = autofree(QuietAudit.new())
+	var previous := Subtitles.current
+	var bar: Subtitles = autofree(Subtitles.new())
+	Subtitles.current = bar
+	var notice := "Goal complete  ·  Fly to the next base    +1K cubes"
+	bar._queue.append({"speaker": "toast:goal", "text": notice})
+	audit._goal_notice(notice)
+	audit._bar_toast()
+	assert_eq(audit._toasts, 1, "the request counts while it waits")
+	assert_eq(audit._bar_starts, 0, "a queued request has no display start")
+	bar._cur = bar._queue.pop_front()
+	bar._cur["notice"] = notice
+	bar._cur["text"] = "Goal complete"
+	audit._bar_toast()
+	audit._bar_toast()
+	assert_eq(audit._toasts, 1, "displaying the first page does not repeat the request")
+	bar._cur = {"speaker": "toast:goal", "text": notice}
+	audit._bar_toast()
+	assert_eq(audit._toasts, 2, "a later identical goal can reach the bar first")
+	audit._goal_notice(notice)
+	assert_eq(audit._toasts, 2, "the deferred signal follows that same display")
+	bar._cur = {}
+	bar._queue.append({"speaker": "toast:goal", "text": notice})
+	audit._goal_notice(notice)
+	bar._queue.clear()
+	audit._bar_toast()
+	bar._cur = {"speaker": "toast:goal", "text": notice}
+	audit._bar_toast()
+	assert_eq(audit._toasts, 4, "an expired request cannot hide a future identical toast")
+	Subtitles.current = previous
+
+
 func test_flying_and_returning_keeps_the_departure_audit() -> void:
 	var prior := ClarityLog.run_faults
 	var departure := QuietAudit.new()

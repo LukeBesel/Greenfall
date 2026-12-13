@@ -98,6 +98,8 @@ var _nudge_n: int = 0
 var _nudge_hooked: bool = false
 var _bus_toasts: Array[String] = []  # texts that came over EventBus.toast (already logged)
 var _last_bar: String = ""
+var _last_goal: Dictionary = {}
+var _pending_goals: Dictionary = {}
 var _obj_hooked: bool = false  # [chapters]
 var _last_chapter: String = ""
 
@@ -263,9 +265,7 @@ func _process(delta: float) -> void:
 			_obj_hooked = true
 			# Wait for the card to confirm whether it took the survey receipt.
 			(ob as Objectives).completed.connect(func(_i: int) -> void:
-				if (ob as Objectives).last_notice != "":
-					_toasts += 1
-					_say("toast(goal): " + (ob as Objectives).last_notice), CONNECT_DEFERRED)
+				_goal_notice((ob as Objectives).last_notice), CONNECT_DEFERRED)
 	_t -= delta / maxf(Engine.time_scale, 0.001)
 	if _t > 0.0:
 		return
@@ -323,16 +323,43 @@ func _process(delta: float) -> void:
 	_lost_check(now, card, beam, pr)
 
 
+## Count a direct request even if it expires before its turn. An immediate
+## display can reach _bar_toast before the deferred completion callback.
+func _goal_notice(notice: String) -> void:
+	if notice.is_empty():
+		return
+	var text := Objectives.glyphs(tr(notice)) if "{" in notice else tr(notice)
+	var s := Subtitles.current
+	if is_instance_valid(s) and is_same(s._cur, _last_goal) and _last_bar == text:
+		return
+	_pending_goals[text] = true
+	_toasts += 1
+	_say("toast(goal): " + notice)
+
+
 ## [clarity] Toasts that reach the bar without EventBus.toast (hud.notify: a finished step or goal).
 func _bar_toast() -> void:
 	var s: Subtitles = Subtitles.current
 	if s == null or not is_instance_valid(s):
+		_pending_goals.clear()
 		return
 	var cur: Dictionary = s.get("_cur")
 	var text: String = str(cur.get("notice", cur.get("text", ""))) if str(cur.get("speaker", "")).begins_with("toast:") else ""
-	if text == _last_bar:
+	var goal := str(cur.get("speaker", "")) == "toast:goal"
+	var counted := goal and _pending_goals.erase(text)
+	# A merged or expired request must never mask a later identical notice.
+	for pending: String in _pending_goals.keys():
+		var matches := func(q: Dictionary) -> bool:
+			return q.get("speaker") == "toast:goal" and q.get("text") == pending
+		if not s._queue.any(matches) and not s._held_toasts.any(matches):
+			_pending_goals.erase(pending)
+	if text == _last_bar and (not goal or is_same(cur, _last_goal)):
 		return
 	_last_bar = text
+	if goal:
+		_last_goal = cur
+		if counted:
+			return
 	var key: String = str(cur.get("key", ""))  # Subtitles.merge_key: digits become "#"; a later chunk ends in "#<n>"
 	if text == "" or (key.length() > 1 and key[key.length() - 1].is_valid_int()):  # a later chunk of a toast already logged
 		return

@@ -2,6 +2,8 @@
 
 ## Active route · December 11–13
 
+[The keyboard round trip](PACING.md#keyboard-and-trackpad-controls-through-six-bases) reached the flight gate in 110.8 game minutes and returned with 41 workers. Check real Mac controls, the priority delivery, the time to reach the gate and whether the flight reward is clear. Count each direct goal receipt once in the clarity log even if the subtitle waits.
+
 [Flight selection](qa/verdance_opening.md#follow-the-named-flight) should take Lumi to the town on the card when the player confirms. Try a keyboard and a controller after a supply run. Check that a locked flight stays unavailable and the return survey still gets priority.
 
 [Gantry Works](qa/block_repairs.md#gantry-works) should open a path under the cargo when the crane wakes. Check both rails before the repair, the space under the raised load right after it and the same spot on Continue.
