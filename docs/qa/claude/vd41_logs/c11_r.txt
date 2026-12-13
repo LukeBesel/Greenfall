@@ -1,0 +1,147 @@
+[vd41] hub 4 is stack_works, woken false, level 1; camera distance 6.20, near 0.050, fov 62
+[vd41] console: E point pad-local (-14.06, 0.00, -35.02), Lumi on open ground 1.50 m from it, prompt 'Tall Stack: asleep. Clean hexes here to wake the Tall Stack: 0 / 4'
+[vd41] shot /tmp/vd41/shots_c11/console_settled.png
+[vd41] console (settled): Lumi pad-local (-12.58, -0.00, -34.77), arm 6.17 m (cam _arm 6.20), eye pad-local (-9.00, 3.18, -30.18), eye in solid '', within 0.15 m: '', roof between false, 0 visible mesh(es) on eye -> chest
+[vd41] shelter: 25 in the loaded towns; the nearest is 44.1 m from Lumi at pad-local (31.00, 0.00, -41.60), open side facing pad-local (31.00, 0.00, -42.60); solid at the roof's middle: NONE
+[vd41] ===== run A facing in: in with move_forward + Space, out with move_back
+[vd41] shot /tmp/vd41/shots_c11/a_facing_in_shelter_mouth_settled_3_m_in_front.png
+[vd41] A facing in: shelter mouth (settled, 3 m in front): Lumi pad-local (31.00, -0.00, -44.60), arm 6.17 m (cam _arm 6.20), eye pad-local (31.05, 2.89, -50.57) (shelter-local y 2.89), eye in solid '', within 0.15 m: '', roof between false, 0 visible mesh(es) on eye -> chest
+[vd41]   t  0.03 Lumi local (0.00, 2.99) y 0.00 | arm 6.18 (cam _arm 6.20, prop cut 0.00) pitch -0.32 | eye y 2.89
+[vd41]   t  0.23 Lumi local (-0.00, 2.58) y 0.01 | arm 6.38 (cam _arm 6.20, prop cut 0.00) pitch -0.32 | eye y 2.89
+[vd41]   t  0.43 Lumi local (-0.01, 1.75) y 0.52 AIR | arm 6.42 (cam _arm 6.20, prop cut 0.00) pitch -0.32 | eye y 2.95
+[vd41]   t  0.63 Lumi local (-0.00, 0.82) y 0.00 AIR | arm 6.59 (cam _arm 6.20, prop cut 0.00) pitch -0.32 | eye y 2.97 UNDER
+[vd41]   t  0.83 Lumi local (-0.00, 0.02) y 0.01 | arm 6.46 (cam _arm 6.20, prop cut 0.00) pitch -0.32 | eye y 2.93 UNDER
+[vd41]   t  1.03 Lumi local (-0.00, 0.02) y 0.00 | arm 6.19 (cam _arm 6.20, prop cut 0.00) pitch -0.32 | eye y 2.91 UNDER
+[vd41]   t  1.23 Lumi local (-0.00, 0.02) y 0.00 | arm 6.17 (cam _arm 6.20, prop cut 0.00) pitch -0.32 | eye y 2.90 UNDER
+[vd41]   t  1.43 Lumi local (-0.00, 0.02) y 0.00 | arm 6.17 (cam _arm 6.20, prop cut 0.00) pitch -0.32 | eye y 2.90 UNDER
+[vd41]   t  1.63 Lumi local (-0.00, 0.02) y 0.00 | arm 6.17 (cam _arm 6.20, prop cut 0.00) pitch -0.32 | eye y 2.90 UNDER
+[vd41]   t  1.83 Lumi local (-0.00, 0.02) y 0.00 | arm 6.17 (cam _arm 6.20, prop cut 0.00) pitch -0.32 | eye y 2.90 UNDER
+[vd41]   t  2.03 Lumi local (-0.00, 0.02) y 0.00 | arm 6.17 (cam _arm 6.20, prop cut 0.00) pitch -0.32 | eye y 2.90 UNDER
+[vd41]   t  2.23 Lumi local (-0.00, 0.02) y 0.00 | arm 6.17 (cam _arm 6.20, prop cut 0.00) pitch -0.32 | eye y 2.90 UNDER
+[vd41]   t  2.43 Lumi local (-0.00, 0.02) y 0.00 | arm 6.17 (cam _arm 6.20, prop cut 0.00) pitch -0.32 | eye y 2.90 UNDER
+[vd41]   t  2.63 Lumi local (-0.00, 0.02) y 0.00 | arm 6.17 (cam _arm 6.20, prop cut 0.00) pitch -0.32 | eye y 2.90 UNDER
+[vd41]   t  2.83 Lumi local (-0.00, 0.02) y 0.00 | arm 6.17 (cam _arm 6.20, prop cut 0.00) pitch -0.32 | eye y 2.90 UNDER
+[vd41]   t  3.03 Lumi local (-0.00, 0.02) y 0.00 | arm 6.17 (cam _arm 6.20, prop cut 0.00) pitch -0.32 | eye y 2.90 UNDER
+[vd41]   t  3.23 Lumi local (-0.00, 0.02) y 0.00 | arm 6.17 (cam _arm 6.20, prop cut 0.00) pitch -0.32 | eye y 2.90 UNDER
+[vd41] A facing in: hop in (key held, Space at 0.25 s; under the roof at 0.80 s): 96 frames, arm 6.17..6.59 m; eye in a solid 0, eye within 0.15 m of a solid 0, roof between eye and Lumi 0, eye over the roof 0
+[vd41] shot /tmp/vd41/shots_c11/a_facing_in_under_the_roof_standing.png
+[vd41] A facing in: under the roof (standing): Lumi pad-local (31.00, 0.00, -41.62), arm 6.17 m (cam _arm 6.20), eye pad-local (31.05, 2.90, -47.58) (shelter-local y 2.90), eye in solid '', within 0.15 m: '', roof between false, 0 visible mesh(es) on eye -> chest
+[vd41]   t  3.33 Lumi local (-0.00, 0.03) y 0.00 | arm 6.16 (cam _arm 6.20, prop cut 0.00) pitch -0.32 | eye y 2.90 UNDER
+[vd41]   t  3.53 Lumi local (-0.00, 0.44) y -0.01 | arm 5.95 (cam _arm 6.20, prop cut 0.00) pitch -0.32 | eye y 2.89 UNDER
+[vd41]   t  3.73 Lumi local (-0.00, 1.27) y -0.02 | arm 5.81 (cam _arm 6.20, prop cut 0.00) pitch -0.32 | eye y 2.88
+[vd41]   t  3.93 Lumi local (-0.00, 2.18) y -0.02 | arm 5.78 (cam _arm 6.20, prop cut 0.00) pitch -0.32 | eye y 2.87
+[vd41]   t  4.13 Lumi local (-0.00, 3.09) y -0.02 | arm 5.78 (cam _arm 6.20, prop cut 0.00) pitch -0.32 | eye y 2.86
+[vd41]   t  4.33 Lumi local (-0.00, 4.00) y -0.02 | arm 5.78 (cam _arm 6.20, prop cut 0.00) pitch -0.32 | eye y 2.86
+[vd41]   t  4.53 Lumi local (-0.00, 4.91) y -0.02 | arm 5.78 (cam _arm 6.20, prop cut 0.00) pitch -0.32 | eye y 2.85
+[vd41]   t  4.73 Lumi local (-0.00, 5.82) y -0.02 | arm 5.78 (cam _arm 6.20, prop cut 0.00) pitch -0.32 | eye y 2.85
+[vd41]   t  4.93 Lumi local (-0.00, 6.72) y -0.02 | arm 4.85 (cam _arm 5.27, prop cut 1.40) pitch -0.32 | eye y 2.58
+[vd41]   t  5.13 Lumi local (-0.00, 7.63) y -0.02 | arm 4.39 (cam _arm 4.81, prop cut 1.40) pitch -0.32 | eye y 2.44
+[vd41]   t  5.33 Lumi local (-0.00, 7.67) y -0.00 | arm 4.74 (cam _arm 4.80, prop cut 1.40) pitch -0.32 | eye y 2.45
+[vd41]   t  5.53 Lumi local (-0.00, 7.67) y -0.00 | arm 4.77 (cam _arm 4.80, prop cut 1.40) pitch -0.32 | eye y 2.46
+[vd41]   t  5.73 Lumi local (-0.00, 7.67) y -0.00 | arm 4.81 (cam _arm 4.84, prop cut 1.32) pitch -0.32 | eye y 2.48
+[vd41]   t  5.93 Lumi local (-0.00, 7.67) y -0.00 | arm 5.01 (cam _arm 5.04, prop cut 1.01) pitch -0.32 | eye y 2.54
+[vd41]   t  6.13 Lumi local (-0.00, 7.67) y -0.00 | arm 5.08 (cam _arm 5.11, prop cut 0.63) pitch -0.32 | eye y 2.56
+[vd41]   t  6.33 Lumi local (-0.00, 7.67) y -0.00 | arm 5.09 (cam _arm 5.12, prop cut 0.38) pitch -0.32 | eye y 2.56
+[vd41]   t  6.53 Lumi local (-0.00, 7.67) y -0.00 | arm 5.09 (cam _arm 5.12, prop cut 0.23) pitch -0.32 | eye y 2.56
+[vd41]   t  6.73 Lumi local (-0.00, 7.67) y -0.00 | arm 5.09 (cam _arm 5.12, prop cut 0.14) pitch -0.32 | eye y 2.56
+[vd41]   t  6.93 Lumi local (-0.00, 7.67) y -0.00 | arm 5.09 (cam _arm 5.12, prop cut 0.09) pitch -0.32 | eye y 2.56
+[vd41]   t  7.13 Lumi local (-0.00, 7.67) y -0.00 | arm 5.09 (cam _arm 5.12, prop cut 0.05) pitch -0.32 | eye y 2.56
+[vd41]   t  7.33 Lumi local (-0.00, 7.67) y -0.00 | arm 5.09 (cam _arm 5.12, prop cut 0.05) pitch -0.32 | eye y 2.56
+[vd41]   t  7.53 Lumi local (-0.00, 7.67) y -0.00 | arm 5.09 (cam _arm 5.12, prop cut 0.05) pitch -0.32 | eye y 2.56
+[vd41]   t  7.73 Lumi local (-0.00, 7.67) y -0.00 | arm 5.09 (cam _arm 5.12, prop cut 0.05) pitch -0.32 | eye y 2.56
+[vd41]   t  7.93 Lumi local (-0.00, 7.67) y -0.00 | arm 5.09 (cam _arm 5.12, prop cut 0.05) pitch -0.32 | eye y 2.56
+[vd41]   t  8.13 Lumi local (-0.00, 7.67) y -0.00 | arm 5.09 (cam _arm 5.12, prop cut 0.05) pitch -0.32 | eye y 2.56
+[vd41]   t  8.33 Lumi local (-0.00, 7.67) y -0.00 | arm 5.09 (cam _arm 5.12, prop cut 0.05) pitch -0.32 | eye y 2.56
+[vd41]   t  8.53 Lumi local (-0.00, 7.67) y -0.00 | arm 5.09 (cam _arm 5.12, prop cut 0.05) pitch -0.32 | eye y 2.56
+[vd41]   t  8.73 Lumi local (-0.00, 7.67) y -0.00 | arm 5.09 (cam _arm 5.12, prop cut 0.05) pitch -0.32 | eye y 2.56
+[vd41]   t  8.93 Lumi local (-0.00, 7.67) y -0.00 | arm 5.09 (cam _arm 5.12, prop cut 0.05) pitch -0.32 | eye y 2.56
+[vd41]   t  9.13 Lumi local (-0.00, 7.67) y -0.00 | arm 5.09 (cam _arm 5.12, prop cut 0.05) pitch -0.32 | eye y 2.56
+[vd41]   t  9.33 Lumi local (-0.00, 7.67) y -0.00 | arm 5.09 (cam _arm 5.12, prop cut 0.05) pitch -0.32 | eye y 2.56
+[vd41]   t  9.53 Lumi local (-0.00, 7.67) y -0.00 | arm 5.09 (cam _arm 5.12, prop cut 0.05) pitch -0.32 | eye y 2.56
+[vd41]   t  9.73 Lumi local (-0.00, 7.67) y -0.00 | arm 5.09 (cam _arm 5.12, prop cut 0.05) pitch -0.32 | eye y 2.56
+[vd41]   t  9.93 Lumi local (-0.00, 7.67) y -0.00 | arm 5.09 (cam _arm 5.12, prop cut 0.05) pitch -0.32 | eye y 2.56
+[vd41]   t 10.13 Lumi local (-0.00, 7.67) y -0.00 | arm 5.09 (cam _arm 5.12, prop cut 0.05) pitch -0.32 | eye y 2.56
+[vd41]   t 10.33 Lumi local (-0.00, 7.67) y -0.00 | arm 5.09 (cam _arm 5.12, prop cut 0.05) pitch -0.32 | eye y 2.56
+[vd41]   t 10.53 Lumi local (-0.00, 7.67) y -0.00 | arm 5.09 (cam _arm 5.12, prop cut 0.05) pitch -0.32 | eye y 2.56
+[vd41]   t 10.73 Lumi local (-0.00, 7.67) y -0.00 | arm 5.09 (cam _arm 5.12, prop cut 0.05) pitch -0.32 | eye y 2.56
+[vd41] A facing in: back away (key held 2.5 s, then 5 s still): 225 frames, arm 4.39..6.16 m; eye in a solid 0, eye within 0.15 m of a solid 0, roof between eye and Lumi 0, eye over the roof 0
+[vd41] A facing in: back away: left the roof's footprint at 0.37 s, arm back to the mouth's 6.17 m (-0.3) at never; arm now 5.09 m
+[vd41] shot /tmp/vd41/shots_c11/a_facing_in_backed_away_standing_live_camera.png
+[vd41] A facing in: backed away (standing, live camera): Lumi pad-local (31.00, -0.00, -49.27), arm 5.09 m (cam _arm 5.12), eye pad-local (31.04, 2.56, -54.20) (shelter-local y 2.56), eye in solid '', within 0.15 m: '', roof between false, 1 visible mesh(es) on eye -> chest
+[vd41]   A facing in: backed away (standing, live camera): in the view: mesh Furniture/Wrecks_0_-1 at 0.70 of the way (eye 0 .. Lumi 1)
+[vd41] A facing in: backed away: live arm 5.09 m, a fresh reset on the same spot 5.09 m (Lumi moved 0.00 m)
+[vd41] shot /tmp/vd41/shots_c11/a_facing_in_backed_away_fresh_reset.png
+[vd41] A facing in: backed away (fresh reset): Lumi pad-local (31.00, -0.00, -49.27), arm 5.09 m (cam _arm 5.12), eye pad-local (31.04, 2.56, -54.20) (shelter-local y 2.56), eye in solid '', within 0.15 m: '', roof between false, 1 visible mesh(es) on eye -> chest
+[vd41]   A facing in: backed away (fresh reset): in the view: mesh Furniture/Wrecks_0_-1 at 0.70 of the way (eye 0 .. Lumi 1)
+[vd41] ===== run B backing in: in with move_back + Space, out with move_forward
+[vd41] shot /tmp/vd41/shots_c11/b_backing_in_shelter_mouth_settled_3_m_in_front.png
+[vd41] B backing in: shelter mouth (settled, 3 m in front): Lumi pad-local (31.00, -0.00, -44.60), arm 3.28 m (cam _arm 3.31), eye pad-local (31.04, 2.23, -41.52) (shelter-local y 2.23), eye in solid '', within 0.15 m: '', roof between false, 0 visible mesh(es) on eye -> chest
+[vd41] shot /tmp/vd41/shots_c11/b_backing_in_eye_in_the_wall.png
+[vd41]   t  0.03 Lumi local (0.00, 2.99) y 0.00 | arm 3.27 (cam _arm 3.31, prop cut 2.89) pitch -0.32 | eye y 2.23
+[vd41]   t  0.23 Lumi local (-0.00, 2.58) y 0.01 | arm 2.99 (cam _arm 3.24, prop cut 3.00) pitch -0.32 | eye y 2.21
+[vd41]   t  0.43 Lumi local (-0.01, 1.75) y 0.52 AIR | arm 2.11 (cam _arm 2.61, prop cut 3.72) pitch -0.32 | eye y 2.05
+[vd41]   t  0.63 Lumi local (-0.00, 0.82) y 0.00 AIR | arm 1.60 (cam _arm 1.93, prop cut 4.37) pitch -0.32 | eye y 2.31 UNDER
+[vd41]   t  0.80 Lumi local (-0.00, 0.06) y 0.01 | arm 1.26 (cam _arm 1.56, prop cut 4.66) pitch -0.32 | eye y 2.32 UNDER EYE-IN-SOLID eye<0.15m:Furniture/FurnitureBody
+[vd41]   t  0.83 Lumi local (-0.00, 0.02) y 0.01 | arm 1.32 (cam _arm 1.55, prop cut 4.66) pitch -0.32 | eye y 2.36 UNDER EYE-IN-SOLID eye<0.15m:Furniture/FurnitureBody
+[vd41]   t  0.87 Lumi local (-0.00, 0.02) y 0.01 | arm 1.38 (cam _arm 1.55, prop cut 4.66) pitch -0.32 | eye y 2.39 UNDER EYE-IN-SOLID eye<0.15m:Furniture/FurnitureBody
+[vd41]   t  0.90 Lumi local (-0.00, 0.02) y 0.01 | arm 1.42 (cam _arm 1.55, prop cut 4.66) pitch -0.32 | eye y 2.43 UNDER EYE-IN-SOLID eye<0.15m:Furniture/FurnitureBody
+[vd41]   t  1.10 Lumi local (-0.00, 0.02) y 0.00 | arm 1.45 (cam _arm 1.54, prop cut 4.66) pitch -0.32 | eye y 2.59 UNDER ROOF-BETWEEN
+[vd41]   t  1.30 Lumi local (-0.00, 0.02) y 0.00 | arm 1.45 (cam _arm 1.54, prop cut 4.65) pitch -0.32 | eye y 2.63 UNDER ROOF-BETWEEN
+[vd41]   t  1.50 Lumi local (-0.00, 0.02) y 0.00 | arm 1.64 (cam _arm 1.74, prop cut 4.27) pitch -0.32 | eye y 2.84 UNDER ROOF-BETWEEN
+[vd41]   t  1.70 Lumi local (-0.00, 0.02) y 0.00 | arm 2.50 (cam _arm 2.60, prop cut 3.14) pitch -0.32 | eye y 3.69 UNDER ROOF-BETWEEN
+[vd41]   t  1.93 Lumi local (-0.00, 0.02) y 0.00 | arm 3.86 (cam _arm 3.96, prop cut 1.79) pitch -0.32 | eye y 5.06 UNDER ROOF-BETWEEN
+[vd41]   t  2.17 Lumi local (-0.00, 0.02) y 0.00 | arm 4.83 (cam _arm 4.93, prop cut 1.00) pitch -0.32 | eye y 6.02 UNDER ROOF-BETWEEN
+[vd41]   t  2.40 Lumi local (-0.00, 0.02) y 0.00 | arm 5.39 (cam _arm 5.49, prop cut 0.56) pitch -0.32 | eye y 6.58 UNDER ROOF-BETWEEN
+[vd41]   t  2.63 Lumi local (-0.00, 0.02) y 0.00 | arm 5.70 (cam _arm 5.80, prop cut 0.31) pitch -0.32 | eye y 6.90 UNDER ROOF-BETWEEN
+[vd41]   t  2.87 Lumi local (-0.00, 0.02) y 0.00 | arm 5.88 (cam _arm 5.98, prop cut 0.17) pitch -0.32 | eye y 7.07 UNDER ROOF-BETWEEN
+[vd41]   t  3.10 Lumi local (-0.00, 0.02) y 0.00 | arm 5.98 (cam _arm 6.08, prop cut 0.10) pitch -0.32 | eye y 7.17 UNDER ROOF-BETWEEN
+[vd41]   t  3.33 Lumi local (-0.00, 0.02) y 0.00 | arm 6.03 (cam _arm 6.13, prop cut 0.05) pitch -0.32 | eye y 7.22 UNDER ROOF-BETWEEN
+[vd41] B backing in: hop in (key held, Space at 0.25 s; under the roof at 0.80 s): 97 frames, arm 1.26..6.03 m; eye in a solid 4, eye within 0.15 m of a solid 11, roof between eye and Lumi 73, eye over the roof 73
+[vd41] shot /tmp/vd41/shots_c11/b_backing_in_under_the_roof_standing.png
+[vd41] B backing in: under the roof (standing): Lumi pad-local (31.00, 0.00, -41.62), arm 6.04 m (cam _arm 6.14), eye pad-local (31.12, 7.23, -41.37) (shelter-local y 7.23), eye in solid '', within 0.15 m: '', roof between true, 1 visible mesh(es) on eye -> chest
+[vd41]   B backing in: under the roof (standing): in the view: mesh Furniture/Furniture_0_-1 at 0.71 of the way (eye 0 .. Lumi 1)
+[vd41]   t  3.37 Lumi local (-0.00, 0.03) y 0.00 | arm 6.04 (cam _arm 6.14, prop cut 0.05) pitch -0.32 | eye y 7.23 UNDER ROOF-BETWEEN
+[vd41]   t  3.60 Lumi local (-0.00, 0.56) y -0.01 | arm 6.07 (cam _arm 6.15, prop cut 0.05) pitch -0.32 | eye y 7.23 UNDER ROOF-BETWEEN
+[vd41]   t  3.83 Lumi local (-0.00, 1.57) y -0.02 | arm 6.12 (cam _arm 6.15, prop cut 0.05) pitch -0.32 | eye y 7.17
+[vd41]   t  4.07 Lumi local (-0.00, 2.63) y -0.02 | arm 6.17 (cam _arm 6.15, prop cut 0.05) pitch -0.32 | eye y 6.99
+[vd41]   t  4.30 Lumi local (-0.00, 3.69) y -0.02 | arm 6.23 (cam _arm 6.15, prop cut 0.05) pitch -0.32 | eye y 6.70
+[vd41]   t  4.53 Lumi local (-0.00, 4.75) y -0.02 | arm 6.29 (cam _arm 6.15, prop cut 0.05) pitch -0.32 | eye y 6.30
+[vd41]   t  4.77 Lumi local (-0.00, 5.82) y -0.02 | arm 6.34 (cam _arm 6.15, prop cut 0.05) pitch -0.32 | eye y 5.80
+[vd41]   t  5.00 Lumi local (-0.00, 6.88) y -0.02 | arm 6.39 (cam _arm 6.15, prop cut 0.05) pitch -0.32 | eye y 5.20
+[vd41]   t  5.23 Lumi local (-0.00, 7.67) y -0.01 | arm 6.24 (cam _arm 6.15, prop cut 0.05) pitch -0.32 | eye y 4.66
+[vd41]   t  5.47 Lumi local (-0.00, 7.67) y -0.00 | arm 6.10 (cam _arm 6.15, prop cut 0.05) pitch -0.32 | eye y 4.26
+[vd41]   t  5.70 Lumi local (-0.00, 7.67) y -0.00 | arm 6.11 (cam _arm 6.15, prop cut 0.05) pitch -0.32 | eye y 3.97
+[vd41]   t  5.93 Lumi local (-0.00, 7.67) y -0.00 | arm 6.11 (cam _arm 6.15, prop cut 0.05) pitch -0.32 | eye y 3.75
+[vd41]   t  6.17 Lumi local (-0.00, 7.67) y -0.00 | arm 6.11 (cam _arm 6.15, prop cut 0.05) pitch -0.32 | eye y 3.59
+[vd41]   t  6.40 Lumi local (-0.00, 7.67) y -0.00 | arm 6.12 (cam _arm 6.15, prop cut 0.05) pitch -0.32 | eye y 3.48
+[vd41]   t  6.63 Lumi local (-0.00, 7.67) y -0.00 | arm 6.12 (cam _arm 6.15, prop cut 0.05) pitch -0.32 | eye y 3.40
+[vd41]   t  6.87 Lumi local (-0.00, 7.67) y -0.00 | arm 6.12 (cam _arm 6.15, prop cut 0.05) pitch -0.32 | eye y 3.34
+[vd41]   t  7.10 Lumi local (-0.00, 7.67) y -0.00 | arm 6.12 (cam _arm 6.15, prop cut 0.05) pitch -0.32 | eye y 3.30
+[vd41]   t  7.33 Lumi local (-0.00, 7.67) y -0.00 | arm 6.12 (cam _arm 6.15, prop cut 0.05) pitch -0.32 | eye y 3.28
+[vd41]   t  7.57 Lumi local (-0.00, 7.67) y -0.00 | arm 6.12 (cam _arm 6.15, prop cut 0.05) pitch -0.32 | eye y 3.26
+[vd41]   t  7.80 Lumi local (-0.00, 7.67) y -0.00 | arm 6.12 (cam _arm 6.15, prop cut 0.05) pitch -0.32 | eye y 3.24
+[vd41]   t  8.03 Lumi local (-0.00, 7.67) y -0.00 | arm 6.12 (cam _arm 6.15, prop cut 0.05) pitch -0.32 | eye y 3.23
+[vd41]   t  8.27 Lumi local (-0.00, 7.67) y -0.00 | arm 6.12 (cam _arm 6.15, prop cut 0.05) pitch -0.32 | eye y 3.22
+[vd41]   t  8.50 Lumi local (-0.00, 7.67) y -0.00 | arm 6.12 (cam _arm 6.15, prop cut 0.05) pitch -0.32 | eye y 3.22
+[vd41]   t  8.73 Lumi local (-0.00, 7.67) y -0.00 | arm 6.12 (cam _arm 6.15, prop cut 0.05) pitch -0.32 | eye y 3.22
+[vd41]   t  8.97 Lumi local (-0.00, 7.67) y -0.00 | arm 6.12 (cam _arm 6.15, prop cut 0.05) pitch -0.32 | eye y 3.21
+[vd41]   t  9.20 Lumi local (-0.00, 7.67) y -0.00 | arm 6.12 (cam _arm 6.15, prop cut 0.05) pitch -0.32 | eye y 3.21
+[vd41]   t  9.43 Lumi local (-0.00, 7.67) y -0.00 | arm 6.12 (cam _arm 6.15, prop cut 0.05) pitch -0.32 | eye y 3.21
+[vd41]   t  9.67 Lumi local (-0.00, 7.67) y -0.00 | arm 6.12 (cam _arm 6.15, prop cut 0.05) pitch -0.32 | eye y 3.21
+[vd41]   t  9.90 Lumi local (-0.00, 7.67) y -0.00 | arm 6.12 (cam _arm 6.15, prop cut 0.05) pitch -0.32 | eye y 3.21
+[vd41]   t 10.13 Lumi local (-0.00, 7.67) y -0.00 | arm 6.12 (cam _arm 6.15, prop cut 0.05) pitch -0.32 | eye y 3.21
+[vd41]   t 10.37 Lumi local (-0.00, 7.67) y -0.00 | arm 6.12 (cam _arm 6.15, prop cut 0.05) pitch -0.32 | eye y 3.21
+[vd41]   t 10.60 Lumi local (-0.00, 7.67) y -0.00 | arm 6.12 (cam _arm 6.15, prop cut 0.05) pitch -0.32 | eye y 3.21
+[vd41]   t 10.83 Lumi local (-0.00, 7.67) y -0.00 | arm 6.12 (cam _arm 6.15, prop cut 0.05) pitch -0.32 | eye y 3.21
+[vd41] B backing in: back away (key held 2.5 s, then 5 s still): 226 frames, arm 6.04..6.42 m; eye in a solid 0, eye within 0.15 m of a solid 0, roof between eye and Lumi 12, eye over the roof 30
+[vd41] B backing in: back away: left the roof's footprint at 0.37 s, arm back to the mouth's 3.28 m (-0.3) at 0.00 s after leaving; arm now 6.12 m
+[vd41] shot /tmp/vd41/shots_c11/b_backing_in_backed_away_standing_live_camera.png
+[vd41] B backing in: backed away (standing, live camera): Lumi pad-local (31.00, -0.00, -49.27), arm 6.12 m (cam _arm 6.15), eye pad-local (31.05, 3.21, -43.52) (shelter-local y 3.21), eye in solid '', within 0.15 m: '', roof between false, 0 visible mesh(es) on eye -> chest
+[vd41] B backing in: backed away: live arm 6.12 m, a fresh reset on the same spot 6.17 m (Lumi moved 0.00 m)
+[vd41] shot /tmp/vd41/shots_c11/b_backing_in_backed_away_fresh_reset.png
+[vd41] B backing in: backed away (fresh reset): Lumi pad-local (31.00, -0.00, -49.27), arm 6.17 m (cam _arm 6.20), eye pad-local (31.06, 3.23, -43.48) (shelter-local y 3.23), eye in solid '', within 0.15 m: '', roof between false, 0 visible mesh(es) on eye -> chest
+[vd41] FAIL (4 faults)
+[vd41] FAULT A facing in: backed away (standing, live camera): 1 visible mesh(es) between the camera and Lumi (first: mesh Furniture/Wrecks_0_-1 at 0.70 of the way (eye 0 .. Lumi 1))
+[vd41] FAULT A facing in: backed away (fresh reset): 1 visible mesh(es) between the camera and Lumi (first: mesh Furniture/Wrecks_0_-1 at 0.70 of the way (eye 0 .. Lumi 1))
+[vd41] FAULT B backing in: hop in (key held, Space at 0.25 s; under the roof at 0.80 s): the camera's eye was inside a solid in 4 frames
+[vd41] FAULT B backing in: under the roof (standing): 1 visible mesh(es) between the camera and Lumi (first: mesh Furniture/Furniture_0_-1 at 0.71 of the way (eye 0 .. Lumi 1))
