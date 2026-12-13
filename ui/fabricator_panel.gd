@@ -313,6 +313,7 @@ class Priority extends VBoxContainer:
 	var _funds: BenchKit.CostRow
 	var _last_press := -10000
 	var _pending := ""
+	var _held_order: Dictionary[String, String] = {}
 
 	func _init(machine: BotFabricator) -> void:
 		_fab = machine
@@ -361,6 +362,7 @@ class Priority extends VBoxContainer:
 		action.custom_minimum_size = Vector2(116, 44)
 		action.add_theme_font_size_override("font_size", HudReadable.PX_TITLE)
 		action.gui_input.connect(_back.bind(action))
+		action.button_down.connect(func() -> void: _held_order[id] = _pending)
 		action.pressed.connect(_choose.bind(id))
 		row.add_child(action)
 		_buttons[id] = action
@@ -425,6 +427,7 @@ class Priority extends VBoxContainer:
 				old.queue_free()
 				_names.erase(id)
 				_buttons.erase(id)
+				_held_order.erase(id)
 				_prices.erase(id)
 		for i: int in roster.size():
 			var id: String = roster[i]
@@ -455,6 +458,12 @@ class Priority extends VBoxContainer:
 			_wire()
 
 	func _choose(id: String) -> void:
+		# The release can come long after a crew sale changed Cancel to Queue.
+		# A fresh press captures the new order, even after dragging off the row.
+		var intent: String = _held_order.get(id, _pending)
+		_held_order.erase(id)
+		if intent != _pending:
+			return
 		var now := Time.get_ticks_msec()
 		if now - _last_press < ListDetail.REACT_MS:
 			return

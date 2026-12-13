@@ -599,6 +599,34 @@ func test_earned_survey_steps_keep_the_partial_block_until_the_drive_takes_over(
 	assert_eq(_ob.target_hex, -1)
 
 
+func test_crew_reaching_35_percent_keeps_the_partial_block_until_it_is_clear() -> void:
+	var dirty := _departure_survey(34, [])
+	# Back from Ochre with ten yards awake and the return survey paid.
+	Homeward.state().drive = 5
+	Homeward.state().pct.clear()
+	Homeward.state().beats.clear()
+	Homeward.techs().clear()
+	GameState.flags.goals_done = ["home_land_1", "verdance_return_68"]
+	GameState.flags.verdance_return_job = {"id": "verdance_return_68", "target": 16}
+	_start_block(dirty[0])
+	assert_eq(_ob.current().id, "home_restore")
+	assert_eq(_ob.current().target, 0.35)
+	_field.materialize(dirty[1])
+	_world.patch._focus_hex = dirty[1]
+	_ob._refresh()
+	assert_eq(_ob.target_hex, dirty[0], "looking at a fresh block keeps the partial one")
+	_crew_clears(dirty.back())
+	assert_eq(_ob.current().target, 0.40)
+	assert_eq(_ob.target_hex, dirty[0], "a higher target keeps the same outline")
+	_field.force_clean(dirty[0])
+	_crew_clears(dirty[0])
+	assert_eq(_ob.target_hex, dirty[1])
+	Homeward.state().pct.verdance = 0.68
+	_ob._refresh()
+	assert_true(_ob.current().has("_tool_trip"))
+	assert_eq(_ob.target_hex, -1, "the required flight retires the outline")
+
+
 func test_unearned_mk_ii_interrupts_the_survey_outline() -> void:
 	var dirty := _departure_survey(9, ["pct_17", "tier_1", "pct_21"])
 	_start_block(dirty[0])

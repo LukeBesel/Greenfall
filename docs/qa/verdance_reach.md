@@ -43,6 +43,15 @@ every extra town but leave one landmark unfinished. The flight back
 should show that town’s actual repair progress and keep the manual sale
 count intact.
 
+### Keep a half-cleared block in view
+
+At 34% after the return flight, start a block and point at its neighbor.
+When the crew reaches 35% elsewhere, the card should move to 40% and
+the outline should stay with the piece you started. Finish the block
+and check that the next one lights up. At the 68% tool limit, follow
+the new flight instruction. The [survey test](../../tests/test_last_verdance.gd)
+stages 100 counted blocks to check all three transitions.
+
 ## A useful first hire
 
 On a fresh inland Bay, unlock the Skimmer while the first cleaner and
@@ -245,7 +254,7 @@ On Verdance, choose **Bot Bay → Fabricator → Build next**. The [720p capture
 
 1. Set the automatic mix to cleaners. With a bale to collect, queue one Haul Bug. Check that the Scoopie finishes first and the usual mix remains unchanged.
 2. Keep the reserve on. Stop one cube short of the driver price plus the reserve. The order waits for a sale. **Cancel** removes an unpaid request, including while paused or using the shuttle. An explicit order still builds if the last job disappears. The menu warns when that happens.
-3. Let a crew sale pay the difference. At assembly start the Fabricator charges the price once, leaves protected funds in the wallet and frees the extra slot. A late Cancel press must never place a duplicate order. Continue from a save during the build and watch for one delivery followed by the usual mix.
+3. Let a crew sale pay the difference. At assembly start the Fabricator charges the price once, leaves protected funds in the wallet and frees the extra slot. Hold Return on **Cancel** as the last cube comes in. Wait for **Queue** to appear and release Return after a second. The line should still have one paid worker and no waiting order. A fresh Return press can order another. Continue from a save during the build and watch for one delivery followed by the usual mix.
 
 The December 12 [controller audit](../../tools/audit_fabricator.gd) staged four eligible models, three deliveries and a paid build. It reached 357 controller stops over 21 combinations of language and scale. All 5,470 checks passed, including queueing, cancellation, the return path after rebuilding the list and D-pad navigation through all three deliveries. The [Fabricator tests](../../tests/test_bot_fabricator.gd) exercise payment, saved state and crew production separately. The staged yard supplies its own demand. Timing, discovery and the choice to keep a pending order need live player observation.
 

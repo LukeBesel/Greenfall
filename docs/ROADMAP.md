@@ -2,6 +2,8 @@
 
 ## Active route · December 11–13
 
+Check a [partly cleared block](qa/verdance_reach.md#keep-a-half-cleared-block-in-view) as a remote worker finishes the 35% milestone. In Build next, hold Cancel through the final sale and release after the button changes. Check that only a fresh press places another order.
+
 [MacBook controls](qa/verdance_opening.md#slow-trackpad-movement-and-the-map) should follow deliberate trackpad movement after WASD and keep the yard camera still during map zoom. Check the small Build list and the station’s Buy and Max buttons at 150% scale.
 
 [Return flights and hiring](qa/verdance_reach.md#the-first-survey-on-return) need a player check with both eight and ten personal sales. Confirm the town Juno names, revisit a half-finished yard and check that the first hire has local work. Look for a spare Multibot covering the final bale before a new payment.

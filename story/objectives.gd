@@ -399,9 +399,13 @@ func _refresh_route() -> void:
 				and value_of(chain[step]) < target_of(chain[step]):
 			visit = hp.site
 	if route != _home_route or visit != _visiting_yard:
+		# The crew can move the next restoration mark while Lumi is
+		# mid-block. Let _pick_hex recheck the existing outline.
+		var same_survey: bool = route.get("type") == "planet_pct" and _home_route.get("type") == "planet_pct"
 		_home_route = route
 		_visiting_yard = visit
-		_set_hex(-1)
+		if not same_survey:
+			_set_hex(-1)
 		changed.emit(step)
 
 

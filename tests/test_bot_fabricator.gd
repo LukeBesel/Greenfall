@@ -1852,6 +1852,42 @@ func test_live_crew_sale_cannot_turn_cancel_into_a_second_order() -> void:
 	await wait_process_frames(2)  # Allow replaced price controls to exit.
 
 
+func test_holding_return_on_cancel_across_payment_never_queues_a_second_robot() -> void:
+	var f := _verdance_fab()
+	var keep := f.reserve()
+	var cost := BotFabricator.robot_cost("haulbug", f.planet_id)
+	_give(keep.cubes + cost.cubes - 1, keep.parts + cost.parts)
+	assert_true(f.prioritize("haulbug"))
+	f.set_paused(false)
+	var panel := FabricatorPanel.Priority.new(f)
+	add_child_autofree(panel)
+	var driver: Button = panel._buttons.haulbug
+	driver.grab_focus()
+	await wait_process_frames(2)
+	assert_eq(driver.text, tr("Cancel"))
+	var enter := InputEventKey.new()
+	enter.keycode = KEY_ENTER
+	enter.pressed = true
+	get_viewport().push_input(enter, true)
+	assert_true(driver.button_pressed)
+	# A sale covers the missing cube before the next menu refresh.
+	_give(keep.cubes + cost.cubes, keep.parts + cost.parts)
+	f.tick(0.2)
+	panel.refresh()
+	assert_eq(BotFabricator.state(f.planet_id).cur, "haulbug")
+	assert_eq(driver.text, tr("Queue"))
+	assert_false(driver.disabled)
+	panel._last_press -= ListDetail.REACT_MS + 1
+	enter = enter.duplicate()
+	enter.pressed = false
+	get_viewport().push_input(enter, true)
+	assert_true(f.queue().is_empty(), "releasing Cancel cannot accept the new label")
+	assert_eq(BotFabricator.state(f.planet_id).cur, "haulbug")
+	panel._last_press -= ListDetail.REACT_MS + 1
+	await _tap(enter)
+	assert_eq(f.queue(), ["haulbug"], "a fresh Return press can still queue one")
+
+
 func test_priority_reports_the_unpaid_gap_while_a_different_worker_is_building() -> void:
 	var f := _verdance_fab()
 	f.set_mix({"scoopie": 1})
