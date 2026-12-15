@@ -65,3 +65,21 @@ func test_planets_are_mostly_robot_ground() -> void:
 		var walked: float = hubs * PI * ring_m * ring_m / cell_area
 		assert_gt(cells, 50000, "%s is big (%d hexes)" % [id, cells])
 		assert_lt(walked / cells, 0.05, "%s: the base rings are %.1f%% of its hexes" % [id, 100.0 * walked / cells])
+
+
+## [GF-025] "Travel: a speed boost, a buyable vehicle later, and the rocket between bases. No vehicle
+## at the start." Lucas, 15 Dec: the hover-sled "should probably be more like 10000".
+func test_hover_sled_is_a_later_buy() -> void:
+	var had: bool = Economy.upgrade_defs.has(HoverSled.UPGRADE_ID)
+	HoverSled.register_upgrade()
+	var def: Dictionary = Economy.upgrade_defs[HoverSled.UPGRADE_ID]
+	assert_gte(float(def["base_cost"]), 10000.0, "the sled costs about 10,000 cubes")
+	var saved: Variant = GameState.upgrades.get(HoverSled.UPGRADE_ID)
+	GameState.upgrades.erase(HoverSled.UPGRADE_ID)
+	assert_eq(HoverSled.owned_tier(), 0, "no vehicle at the start")
+	if saved != null:
+		GameState.upgrades[HoverSled.UPGRADE_ID] = saved
+	if not had:
+		Economy.upgrade_defs.erase(HoverSled.UPGRADE_ID)
+		Economy.upgrade_order.erase(HoverSled.UPGRADE_ID)
+		Economy._index_upgrades()

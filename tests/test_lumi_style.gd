@@ -99,7 +99,7 @@ func test_unlock_gating() -> void:
 	GameState.flags["locker_owned"] = true
 	assert_true(LumiStyle.option_unlocked("head", "fin"))
 	assert_true(LumiStyle.option_unlocked("eye_shape", "crescent"))
-	assert_false(LumiStyle.option_unlocked("eye_shape", "round"), "round eyes come with Lumi Level 3")
+	assert_false(LumiStyle.option_unlocked("eye_shape", "round"), "round eyes come with Lumi Level 15 (Lucas, 15 Dec: earned later)")
 	assert_false(LumiStyle.option_unlocked("head", "catears"))
 	assert_false(LumiStyle.swatch_unlocked("violet"))
 	GameState.flags["skins_unlocked"] = ["aurora", "nova"]
@@ -107,7 +107,9 @@ func test_unlock_gating() -> void:
 	assert_true(LumiStyle.swatch_unlocked("violet"), "and their colours")
 	# Condition (Requests) and achievement unlocks.
 	assert_false(LumiStyle.option_unlocked("companion", "firefly"))
-	GameState.stats["contracts_done"] = 3
+	GameState.stats["contracts_done"] = 9
+	assert_false(LumiStyle.option_unlocked("companion", "firefly"), "the firefly takes 10 Requests (Lucas, 15 Dec: earned later)")
+	GameState.stats["contracts_done"] = 10
 	assert_true(LumiStyle.option_unlocked("companion", "firefly"))
 	assert_false(LumiStyle.option_unlocked("head", "halo"))
 	Achievements.unlocked_map()["restored_1"] = 1.0

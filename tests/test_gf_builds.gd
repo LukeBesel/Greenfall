@@ -81,3 +81,28 @@ func test_no_photo_mode_before_blink() -> void:
 	assert_true(played > 0.0 and played <= 1800.0, "early-ish: listed by half an hour of play (%d s)" % played)
 	YardBuilds.mark_built(CameraBot.ID)
 	assert_ne(pm.block_reason(true), "locked", "Blink built: photo mode opens")
+
+
+## [GF-088] "Cosmetic parts unlock throughout the whole game, on long targets." Lucas, 15 Dec: "more
+## should be earned later". Besides the default look's own starters, nothing in Lumi's builder opens
+## at the Locker's base level 2, before Lumi Level 10, or before 10 finished Requests.
+func test_lumi_parts_are_earned_late() -> void:
+	var d: Dictionary = Economy.read_json("res://data/style_parts.json")
+	var items: Array = (d["swatches"] as Array).duplicate()
+	for slot: String in d["options"]:
+		items.append_array(d["options"][slot])
+	var free := 0
+	for it: Dictionary in items:
+		var u: Dictionary = it.get("unlock", {})
+		if u.is_empty():
+			if str(it["id"]) != "none":
+				free += 1
+			continue
+		if u.has("lumi_level"):
+			assert_gte(int(u["lumi_level"]), 10, "%s: Lumi Level %d is too early" % [it["id"], int(u["lumi_level"])])
+		var c: Dictionary = u.get("cond", {})
+		if str(c.get("type", "")) == "hub_level":
+			assert_gte(int(c["target"]), 4, "%s: base level %d comes with the Locker" % [it["id"], int(c["target"])])
+		if str(c.get("key", "")) == "contracts_done":
+			assert_gte(int(c["target"]), 10, "%s: %d Requests is too few" % [it["id"], int(c["target"])])
+	assert_lte(free, 9, "only the default look's own pieces are free (%d)" % free)

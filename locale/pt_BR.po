@@ -694,7 +694,7 @@ msgid "Use {interact} at the west end of the bridge."
 msgstr "Use {interact} na ponta oeste da ponte."
 
 #: planet/bellford/bellford.gd:257 story/objectives.gd:3512 tools/walk_home.gd:1256
-#: ui/list_detail.gd:1141 ui/objective_card.gd:481 ui/objective_card.gd:866
+#: ui/list_detail.gd:1143 ui/objective_card.gd:481 ui/objective_card.gd:866
 msgid "Dig up parts, or find them in trash."
 msgstr "Desenterre peças ou ache-as no lixo."
 
@@ -1526,7 +1526,7 @@ msgid "Full"
 msgstr "Completo"
 
 #: robots/fabricator/bot_fabricator.gd:961 robots/fabricator/bot_fabricator.gd:967 robots/fabricator/bot_fabricator.gd:984
-#: ui/list_detail.gd:624 ui/profile_picker.gd:204
+#: ui/list_detail.gd:626 ui/profile_picker.gd:204
 msgid "ACTIVE"
 msgstr "ATIVO"
 
@@ -1544,7 +1544,7 @@ msgstr "POUPANDO"
 
 #: robots/fabricator/bot_fabricator.gd:984 tools/audit_fabricator.gd:326 ui/bench_bots.gd:456
 #: ui/bench_bots.gd:622 ui/bench_bots.gd:659 ui/bench_lists.gd:89
-#: ui/bench_lists.gd:213 ui/list_detail.gd:1070 ui/rockets_panel.gd:135
+#: ui/bench_lists.gd:213 ui/list_detail.gd:1072 ui/rockets_panel.gd:135
 #: ui/stations_panel.gd:137 ui/tunes_picker.gd:196
 msgid "Next"
 msgstr "Próximo"
@@ -4278,7 +4278,7 @@ msgstr "%s, por aqui! Segure [%s] para acelerar."
 msgid "More towns need supplies. Let's upgrade the rocket at the workbench."
 msgstr "Mais cidades precisam de suprimentos. Vamos melhorar o foguete na bancada."
 
-#: systems/glim/glim_guide.gd:353 ui/list_detail.gd:984
+#: systems/glim/glim_guide.gd:353 ui/list_detail.gd:986
 msgid "Scoop Size II grabs up to three pieces at once."
 msgstr "Com Tamanho da pá II, você coleta até três itens de uma vez."
 
@@ -4781,7 +4781,7 @@ msgstr "Modelo"
 #: ui/bench_bots.gd:365 ui/bench_bots.gd:406 ui/bench_lists.gd:89
 #: ui/bench_lists.gd:214 ui/bench_lists.gd:226 ui/bench_lists.gd:248
 #: ui/bench_lists.gd:269 ui/bench_lists.gd:287 ui/bench_lists.gd:329
-#: ui/bench_lists.gd:378 ui/list_detail.gd:239 ui/list_detail.gd:1071
+#: ui/bench_lists.gd:378 ui/list_detail.gd:239 ui/list_detail.gd:1073
 #: ui/objective_card.gd:492 ui/objective_card.gd:521
 msgid "Cost"
 msgstr "Custo"
@@ -4819,8 +4819,8 @@ msgstr "Níveis herdados"
 
 #: ui/bench_bots.gd:459 ui/bench_lists.gd:88 ui/bench_lists.gd:210
 #: ui/bench_lists.gd:226 ui/bench_lists.gd:248 ui/bench_lists.gd:269
-#: ui/bench_lists.gd:287 ui/hotbar.gd:377 ui/list_detail.gd:933
-#: ui/list_detail.gd:1068
+#: ui/bench_lists.gd:287 ui/hotbar.gd:377 ui/list_detail.gd:935
+#: ui/list_detail.gd:1070
 msgid "Level"
 msgstr "Nível"
 
@@ -4846,7 +4846,7 @@ msgid "Off"
 msgstr "Desligado"
 
 #: ui/bench_bots.gd:648 ui/bench_lists.gd:88 ui/bench_lists.gd:211
-#: ui/list_detail.gd:1069
+#: ui/list_detail.gd:1071
 msgid "Now"
 msgstr "Agora"
 
@@ -6220,7 +6220,7 @@ msgstr "do planeta recuperado  ·  %s de %s hexágonos de terra"
 msgid "[k]Drag to spin   ·   Wheel to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr "[k]Arraste para girar   ·   Roda para zoom   ·   [/k][p]{@look}  girar     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  fechar"
 
-#: ui/goals_panel.gd:245 ui/list_detail.gd:622 ui/objective_card.gd:794
+#: ui/goals_panel.gd:245 ui/list_detail.gd:624 ui/objective_card.gd:794
 msgid "DONE"
 msgstr "FEITO"
 
@@ -6647,44 +6647,44 @@ msgstr "Reparar a quadra · faltam %d hexágonos"
 msgid "Nothing here yet. Keep playing."
 msgstr "Nada aqui ainda. Continue jogando."
 
-#: ui/list_detail.gd:486 ui/list_detail.gd:606 ui/list_detail.gd:1058
+#: ui/list_detail.gd:486 ui/list_detail.gd:608 ui/list_detail.gd:1060
 #: ui/tunes_picker.gd:938 ui/upgrade_card.gd:88 ui/upgrade_card.gd:231
 msgid "Buy"
 msgstr "Comprar"
 
-#: ui/list_detail.gd:610 ui/list_detail.gd:620 ui/list_detail.gd:980
+#: ui/list_detail.gd:612 ui/list_detail.gd:622 ui/list_detail.gd:982
 msgid "LOCKED"
 msgstr "BLOQUEADO"
 
-#: ui/list_detail.gd:620
+#: ui/list_detail.gd:622
 msgid "LOCKED.  To unlock: %s"
 msgstr "BLOQUEADO.  Para desbloquear: %s"
 
-#: ui/list_detail.gd:643
+#: ui/list_detail.gd:645
 msgid "FREE"
 msgstr "GRÁTIS"
 
-#: ui/list_detail.gd:978 ui/list_detail.gd:1035
+#: ui/list_detail.gd:980 ui/list_detail.gd:1037
 msgid "Locked. Keep playing to unlock it."
 msgstr "Bloqueado. Continue jogando para desbloquear."
 
-#: ui/list_detail.gd:987
+#: ui/list_detail.gd:989
 msgid "REQUIRES   %s"
 msgstr "REQUER   %s"
 
-#: ui/list_detail.gd:995
+#: ui/list_detail.gd:997
 msgid "You can buy this now."
 msgstr "Você já pode comprar isto."
 
-#: ui/list_detail.gd:1035
+#: ui/list_detail.gd:1037
 msgid "To unlock: %s"
 msgstr "Para desbloquear: %s"
 
-#: ui/list_detail.gd:1141
+#: ui/list_detail.gd:1143
 msgid "Pick up trash to earn more."
 msgstr "Recolha lixo para ganhar mais."
 
-#: ui/list_detail.gd:1144
+#: ui/list_detail.gd:1146
 msgid "You still need %s. %s"
 msgstr "Você ainda precisa de %s. %s"
 
@@ -18246,8 +18246,8 @@ msgid "base level"
 msgstr "nível da base"
 
 #: data/style_parts.json:options.head[antenna].unlock.text
-msgid "Upgrade a base to level 2"
-msgstr "Melhore uma base para o nível 2"
+msgid "Upgrade a base to level 4"
+msgstr "Melhore uma base para o nível 4"
 
 #: data/style_parts.json:options.head[sprout].name
 msgid "Sprout leaf"
@@ -18305,9 +18305,9 @@ msgstr "Borboleta"
 msgid "requests"
 msgstr "pedidos"
 
-#: data/style_parts.json:options.companion[firefly].unlock.text
-msgid "Finish 3 Requests"
-msgstr "Conclua 3 pedidos"
+#: data/style_parts.json:options.companion[firefly].unlock.text data/style_parts.json:swatches[royal].unlock.text
+msgid "Finish 10 Requests"
+msgstr "Conclua 10 pedidos"
 
 #: data/style_parts.json:options.companion[drone].name
 msgid "Tiny drone"
@@ -18330,8 +18330,8 @@ msgid "Sky"
 msgstr "Céu"
 
 #: data/style_parts.json:swatches[mint].unlock.text
-msgid "Upgrade a base to level 3"
-msgstr "Melhore uma base para o nível 3"
+msgid "Upgrade a base to level 5"
+msgstr "Melhore uma base para o nível 5"
 
 #: data/style_parts.json:swatches[hazard].name
 msgid "Hazard yellow"
@@ -18401,17 +18401,13 @@ msgstr "Encontre 12 bugigangas da Coleção"
 msgid "Royal blue"
 msgstr "Azul royal"
 
-#: data/style_parts.json:swatches[royal].unlock.text
-msgid "Finish 5 Requests"
-msgstr "Conclua 5 pedidos"
-
 #: data/style_parts.json:swatches[lilac].name
 msgid "Lilac"
 msgstr "Lilás"
 
 #: data/style_parts.json:swatches[lilac].unlock.text
-msgid "Finish 15 Requests"
-msgstr "Conclua 15 pedidos"
+msgid "Finish 25 Requests"
+msgstr "Conclua 25 pedidos"
 
 #: data/style_parts.json:swatches[gold].name
 msgid "Gold"
@@ -20235,6 +20231,21 @@ msgstr "Limpe 30% de Tidewell"
 #: data/chains/tidewell.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewell a 30%"
+
+#~ msgid "Upgrade a base to level 2"
+#~ msgstr "Melhore uma base para o nível 2"
+
+#~ msgid "Finish 3 Requests"
+#~ msgstr "Conclua 3 pedidos"
+
+#~ msgid "Upgrade a base to level 3"
+#~ msgstr "Melhore uma base para o nível 3"
+
+#~ msgid "Finish 5 Requests"
+#~ msgstr "Conclua 5 pedidos"
+
+#~ msgid "Finish 15 Requests"
+#~ msgstr "Conclua 15 pedidos"
 
 #~ msgid "Outpost %d: %s. Bales sell for +%d%% here; robots crossing the pad get a speed charge."
 #~ msgstr "Posto avançado %d: %s. Fardos valem +%d%% aqui; robôs que passam pela plataforma ganham um impulso de velocidade."
