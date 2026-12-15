@@ -233,13 +233,22 @@ func _new(n: int, empty: bool) -> void:
 
 ## No slot changes until the player commits. Empty input keeps the existing
 ## name or the automatic profile label. Continue bypasses this dialog.
+# LineEdit.max_length cuts a pasted character before we see its full sequence.
+static func _limit_name(entry: LineEdit) -> void:
+	entry.text_changed.connect(func(value: String) -> void:
+		if value.length() > ProfileSlots.NAME_MAX:
+			var caret := entry.caret_column
+			entry.text = ProfileSlots.clean_name(value)
+			entry.caret_column = mini(caret, entry.text.length()))
+
+
 func _ask_name(n: int) -> void:
 	_close_dialog()
 	var box := _dialog_box(tr("Choose your name"))
 	var entry := LineEdit.new()
 	entry.name = "PilotName"
 	entry.placeholder_text = ProfileSlots.summary(n)["name"]
-	entry.max_length = ProfileSlots.NAME_MAX
+	_limit_name(entry)
 	entry.custom_minimum_size = Vector2(380, 48)
 	box.add_child(entry)
 	var error := UITheme.label(tr("Couldn’t save your name. Try again."), 15, UITheme.GOLD)
@@ -289,7 +298,7 @@ func _rename(n: int) -> void:
 	var box: VBoxContainer = _dialog_box(tr("RENAME PROFILE"))
 	var le := LineEdit.new()
 	le.text = ProfileSlots.summary(n)["name"]
-	le.max_length = ProfileSlots.NAME_MAX
+	_limit_name(le)
 	le.custom_minimum_size = Vector2(380, 44)
 	le.select_all_on_focus = true
 	box.add_child(le)

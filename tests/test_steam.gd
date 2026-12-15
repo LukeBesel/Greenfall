@@ -284,3 +284,25 @@ func test_short_cloud_read_preserves_both_devices_and_can_retry() -> void:
 	assert_eq(cloud.sync_dir(TMP_DIR, "r_p1_").get("slot_0.save"), "cloud")
 	assert_eq(SaveManager.read_dict(path).flags.m, "Mac")
 	assert_eq(SaveManager.read_dict(path + ".local_bak").flags.m, "Windows")
+
+
+func test_cloud_checks_the_save_itself_even_when_reported_size_matches() -> void:
+	_fake.cloud_on = true
+	var cloud := SteamCloud.new(_fake)
+	DirAccess.make_dir_recursive_absolute(TMP_DIR)
+	var path := TMP_DIR.path_join("slot_0.save")
+	_write_save(path, 2000, "newer")
+	var data := FileAccess.get_file_as_bytes(path)
+	assert_true(SteamCloud.complete_save(data))
+	for n in data.size():
+		assert_false(SteamCloud.complete_save(data.slice(0, n)))
+	_fake.files["slot_0.save"] = data.slice(0, -2)
+	_write_save(path, 1000, "older")
+	assert_true(cloud.sync_dir(TMP_DIR).is_empty())
+	assert_eq(_fake.files["slot_0.save"], data.slice(0, -2))
+	assert_eq(SaveManager.read_dict(path).flags.m, "older")
+	for size: int in [4095, 4096, 4097, 8192, 65536]:
+		var writer := FileAccess.open_compressed(path, FileAccess.WRITE, FileAccess.COMPRESSION_ZSTD)
+		writer.store_buffer("X".repeat(size).to_utf8_buffer())
+		writer.close()
+		assert_true(SteamCloud.complete_save(FileAccess.get_file_as_bytes(path)), "payload %d" % size)

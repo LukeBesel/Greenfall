@@ -821,7 +821,7 @@ func parts_in(cell: int) -> PackedInt32Array:
 # --- [orbB] Landmarks --------------------------------------------------------------------------
 
 func _roll_landmark(cell: int) -> void:
-	if landmark_defs.is_empty() or not cells.is_dirty(cell) or small_only.has(cell):  # [v8hex] no wrecks in the start area
+	if landmark_defs.is_empty() or small_only.has(cell):  # [v8hex] no wrecks in the start area
 		return
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash([seed_value, cell, 7])
@@ -836,6 +836,10 @@ func _roll_landmark(cell: int) -> void:
 		var dir: Vector3 = (ctr + (f.x * off.x + f.z * off.y) / grid.radius_m).normalized()
 		var yaw: float = rng.randf() * TAU
 		var model: String = str(d["id"])
+		# F211: a first visit after a remote clear must reproduce the same
+		# scenery roll. Never reroll a removed stove into another object.
+		if not cells.is_dirty(cell) and Economy.landmark_is_junk(model):
+			return
 		if model in ["covered_car", "concrete_road_barrier", "concrete_road_barrier_02"]:
 			yaw = (PI * 0.5 if rng.randf() < 0.5 else 0.0) + rng.randf_range(-0.25, 0.25)
 		var lf: Basis = SphereGrid.frame(dir)

@@ -16,7 +16,6 @@ extends RefCounted
 ## tools/check_exit.sh runs it with the tests.
 
 static var _fails: Array[String] = []
-static var _toasts: Array[String] = []
 static var _dumps_before_scoop: float = 0.0
 
 
@@ -34,7 +33,6 @@ static func run_dev(so: SliceOrbit) -> void:
 		print("[walk-goals] FAIL: no Lumi / goals")
 		tree.quit(1)
 		return
-	EventBus.toast.connect(func(t: String, _k: String) -> void: _toasts.append(t))
 	# 1. The audit, with the globe's numbers.
 	var fails: Array[String] = GoalAudit.audit(w)
 	for f: String in fails:
@@ -190,13 +188,16 @@ static func _upgrade(so: SliceOrbit, w: Node, p: Patch, gl: Goals) -> void:
 	GameState.spend("cubes", BigNum.from_float(cubes))
 	await tree.create_timer(0.6).timeout  # the list refreshes
 	var lv1: int = GameState.level_of(id)
-	var t0: int = _toasts.size()
 	if row:
 		await _click(tree, row)
 		await _frames(tree, 6)
 	var it2: Dictionary = ld.call("_find", id)
 	_check(GameState.level_of(id) == lv1 and str(it2.get("state", "")) != "ready", "upgrade: with no cubes a click buys nothing (state %s, reason '%s')" % [str(it2.get("state", "")), str(it2.get("reason", ""))])
-	_check(_toasts.size() > t0, "upgrade: the refused click says why (%s)" % (_toasts[-1] if _toasts.size() > t0 else "nothing"))
+	# Shortages stay beside the live price. A queued toast could be stale
+	# after an automatic sale, or come from an unrelated goal.
+	var missing := ListDetail.need_text(it2.get("price", {}))
+	_check(ld._sel == id and ld._d_req.is_visible_in_tree() and not missing.is_empty() and ld._d_req.text == missing
+		and ld._d_btn.disabled, "upgrade: the disabled purchase shows the live shortage (%s)" % ld._d_req.text)
 	GameState.add_currency("cubes", BigNum.from_float(cubes))
 	var gi: int = _goal(gl, "compartment_3")
 	_check(gi < 0 or gl.value_of(gi) == float(GameState.level_of(id)), "upgrade: \"Chest Size level 3\" reads the level")

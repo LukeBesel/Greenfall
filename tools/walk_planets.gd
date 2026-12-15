@@ -76,6 +76,7 @@ static func run_dev(so: SliceOrbit) -> void:
 		await _return_route(so)
 		_end(tree)
 		return
+	_check_survey(so, 0)
 	var crew_home: int = await _leave_verdance(so)
 	if DevHooks.has("walk-planets-all"):
 		await _tour(tree)
@@ -419,6 +420,7 @@ static func _tour(tree: SceneTree) -> void:
 		if so == null:
 			return
 		await _land(so, k)
+		_check_survey(so, k)
 		if k + 1 >= n:
 			await _last(so, k)
 			return
@@ -757,3 +759,45 @@ static func _find_button(root: Node, text: String) -> Button:
 
 static func _stand(so: SliceOrbit, p: Patch, pos: Vector3, look: Vector3) -> void:
 	WalkTravel._stand(so, p, pos, look)
+
+
+## --walk-planets-all --walk-planets-survey. Work on a detached copy of
+## each actual landing. Check the last two survey states without changing
+## the live world's progress, crew, save or flight conditions.
+static func _check_survey(so: SliceOrbit, k: int) -> void:
+	if not DevHooks.has("walk-planets-survey"):
+		return
+	var source := so.sites.sm
+	var name := Homeward.planet_name(k)
+	var original := source.live_counts()
+	var survey := SiteManager.new()
+	survey.planet_id = source.planet_id
+	survey._region_of = source._region_of.duplicate()
+	survey.built = source.built.duplicate()
+	var cells := SphereCells.new(source.cells.n)
+	survey.cells = cells
+	cells.state = source.cells.state.duplicate()
+	cells.junk = source.cells.junk.duplicate()
+	cells.flags = source.cells.flags.duplicate()
+	cells.refresh_all()
+	var all := survey.all_regions_count()
+	_check(survey.live_counts() == original, "%s: detached survey matches landing" % name)
+	var remaining := PackedInt32Array()
+	var total := 0
+	for c: int in survey._region_of:
+		if survey.counts_for_pct(c, all):
+			total += 1
+			if cells.is_dirty(c):
+				remaining.append(c)
+	_check(total == original.y and remaining.size() == total - original.x and not remaining.is_empty(),
+			"%s: every unfinished survey cell has a cleanup target (%d of %d)" % [name, remaining.size(), total])
+	if not remaining.is_empty():
+		for i in remaining.size() - 1:
+			cells.set_junk(remaining[i], 0.0)
+		_check(survey.live_counts() == Vector2i(total - 1, total) and survey.planet_fraction() < 1.0,
+				"%s: one outstanding cell prevents full survey" % name)
+		cells.set_junk(remaining[-1], 0.0)
+		_check(survey.live_counts() == Vector2i(total, total) and survey.planet_fraction() == 1.0,
+				"%s: final cell gives exactly 100 percent land cleanup" % name)
+	survey.free()
+	_check(source.live_counts() == original, "%s: live survey unchanged" % name)

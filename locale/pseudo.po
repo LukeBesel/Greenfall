@@ -3762,7 +3762,7 @@ msgstr "[F9: šþééð ţéšţ ~~]"
 msgid "Profile %d"
 msgstr "[Þŕôƒîļé %d ~]"
 
-#: systems/profile_slots.gd:125
+#: systems/profile_slots.gd:135
 msgid "%d:%02d h"
 msgstr "[%d:%02d ĥ ~]"
 
@@ -4628,8 +4628,8 @@ msgstr "[Qûéûé ~]"
 
 #: tools/audit_fabricator.gd:240 tools/title_walk.gd:95 tools/title_walk.gd:104
 #: tools/walk_opening_drive.gd:1028 tools/walk_pad_title.gd:115 ui/bench_lists.gd:430
-#: ui/fabricator_panel.gd:456 ui/lumi_builder.gd:198 ui/profile_picker.gd:259
-#: ui/profile_picker.gd:303 ui/profile_picker.gd:320 ui/settings_panel.gd:216
+#: ui/fabricator_panel.gd:456 ui/lumi_builder.gd:198 ui/profile_picker.gd:268
+#: ui/profile_picker.gd:312 ui/profile_picker.gd:329 ui/settings_panel.gd:216
 msgid "Cancel"
 msgstr "[Çàñçéļ ~]"
 
@@ -4715,12 +4715,12 @@ msgstr "[Ŕéñàmé ~]"
 
 #: tools/title_walk.gd:90 tools/title_walk.gd:92 tools/title_walk.gd:97
 #: tools/title_walk.gd:98 tools/walk_pad_title.gd:107 tools/walk_pad_title.gd:122
-#: tools/walk_pad_title.gd:125 ui/profile_picker.gd:122 ui/profile_picker.gd:284
+#: tools/walk_pad_title.gd:125 ui/profile_picker.gd:122 ui/profile_picker.gd:293
 msgid "Delete"
 msgstr "[Ðéļéţé ~]"
 
 #: tools/title_walk.gd:100 ui/main_menu.gd:404 ui/profile_picker.gd:114
-#: ui/profile_picker.gd:259 ui/tunes_picker.gd:558
+#: ui/profile_picker.gd:268 ui/tunes_picker.gd:558
 msgid "Play"
 msgstr "[Þļàý ~]"
 
@@ -7489,27 +7489,27 @@ msgstr "[ŠŢÀŔŢ ÔVÉŔ ÎÑ %s? ~~~]"
 msgid "Everything in this profile will be erased. The other profiles stay as they are."
 msgstr "[Évéŕýţĥîñĝ îñ ţĥîš þŕôƒîļé ŵîļļ bé éŕàšéð. Ţĥé ôţĥéŕ þŕôƒîļéš šţàý àš ţĥéý àŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/profile_picker.gd:238
+#: ui/profile_picker.gd:247
 msgid "Choose your name"
 msgstr "[Çĥôôšé ýôûŕ ñàmé ~~~]"
 
-#: ui/profile_picker.gd:245
+#: ui/profile_picker.gd:254
 msgid "Couldn’t save your name. Try again."
 msgstr "[Çôûļðñ’ţ šàvé ýôûŕ ñàmé. Ţŕý àĝàîñ. ~~~~~~~~~]"
 
-#: ui/profile_picker.gd:282
+#: ui/profile_picker.gd:291
 msgid "DELETE %s?"
 msgstr "[ÐÉĻÉŢÉ %s? ~]"
 
-#: ui/profile_picker.gd:283
+#: ui/profile_picker.gd:292
 msgid "This profile's progress will be erased. This can't be undone."
 msgstr "[Ţĥîš þŕôƒîļé'š þŕôĝŕéšš ŵîļļ bé éŕàšéð. Ţĥîš çàñ'ţ bé ûñðôñé. ~~~~~~~~~~~~~~~~~~]"
 
-#: ui/profile_picker.gd:289
+#: ui/profile_picker.gd:298
 msgid "RENAME PROFILE"
 msgstr "[ŔÉÑÀMÉ ÞŔÔFÎĻÉ ~~]"
 
-#: ui/profile_picker.gd:303
+#: ui/profile_picker.gd:312
 msgid "Save"
 msgstr "[Šàvé ~]"
 

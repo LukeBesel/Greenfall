@@ -530,3 +530,16 @@ func test_pilot_name_waits_for_confirmation_and_survives_reload() -> void:
 	assert_eq(CradleMode.profile.get("name"), "Sol")
 	assert_true(ProfilePicker.start_new_game("  "))
 	assert_eq(CradleMode.profile.get("name"), "Sol")
+
+
+func test_pilot_name_paste_never_splits_a_visible_character() -> void:
+	var prefix := "a".repeat(ProfileSlots.NAME_MAX - 1)
+	var entry := LineEdit.new()
+	add_child_autofree(entry)
+	ProfilePicker._limit_name(entry)
+	for tail: String in ["e\u0301", "🇺🇸", "👩‍🚀", "🤖"]:
+		entry.text = prefix + tail
+		entry.text_changed.emit(entry.text)
+		assert_eq(entry.text, prefix + tail if tail.length() == 1 else prefix)
+		assert_eq(ProfileSlots.clean_name(entry.text), entry.text)
+	assert_eq(ProfileSlots.clean_name("Ada\rLumi"), "Ada Lumi")

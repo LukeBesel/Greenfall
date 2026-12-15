@@ -75,7 +75,7 @@ func read(name: String) -> PackedByteArray:
 		r = r.get("buf")
 	if not r is PackedByteArray or (api.has_method("getFileSize") and r.size() != size):
 		return PackedByteArray()
-	return r
+	return r if complete_save(r) else PackedByteArray()
 
 
 ## [worlds2] The cloud name of a local save: save profiles (user://saves/p2/slot_0.save) share one flat
@@ -105,7 +105,7 @@ func push(local_path: String, name: String = "") -> bool:
 	if _unread.has(remote) or not enabled() or not FileAccess.file_exists(local_path):
 		return false
 	var bytes: PackedByteArray = FileAccess.get_file_as_bytes(local_path)
-	if bytes.is_empty():
+	if not complete_save(bytes):
 		return false
 	return bool(api.call("fileWrite", remote, bytes, bytes.size()))
 
@@ -122,7 +122,7 @@ func adopt_legacy(prefix: String = "p1_") -> int:
 			continue  # already a profile file
 		if nm.begins_with(ROUND_PREFIX):
 			continue  # [v5load] a round-world save: never a pre-profile flat save
-		if (prefix + nm) in have:
+		if (prefix + nm) in have or cloud_exists(prefix + nm):
 			continue
 		var bytes: PackedByteArray = read(nm)
 		if not bytes.is_empty() and bool(api.call("fileWrite", prefix + nm, bytes, bytes.size())):
@@ -216,3 +216,22 @@ static func _stage(path: String, bytes: PackedByteArray) -> bool:
 		return true
 	DirAccess.remove_absolute(path)
 	return false
+
+
+## F162. Steam may report a truncated length matching the partial download.
+## Validate the block table and footer before Godot opens the compressed save.
+static func complete_save(data: PackedByteArray) -> bool:
+	if data.size() < 24 or data.slice(0, 4).get_string_from_ascii() != "GCPF" or data.slice(-4).get_string_from_ascii() != "GCPF":
+		return false
+	var block := data.decode_u32(8)
+	var total := data.decode_u32(12)
+	if block <= 0 or total <= 0:
+		return false
+	# Godot writes a terminal block even at exact block boundaries.
+	var blocks := floori(float(total) / block) + 1
+	var size := 20 + 4 * blocks
+	if size > data.size():
+		return false
+	for i in blocks:
+		size += data.decode_u32(16 + i * 4)
+	return size == data.size()

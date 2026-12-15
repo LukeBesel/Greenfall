@@ -58,8 +58,18 @@ static func display_name(prof: Dictionary, n: int) -> String:
 
 ## A typed name made safe: trimmed, one line, at most NAME_MAX characters (pure).
 static func clean_name(s: String) -> String:
-	var t: String = s.replace("\n", " ").replace("\t", " ").strip_edges()
-	return t.substr(0, NAME_MAX).strip_edges()
+	var t := RegEx.create_from_string(r"[\p{Cc}\p{Zl}\p{Zp}]").sub(s, " ", true).strip_edges()
+	if t.length() <= NAME_MAX:
+		return t
+	# Never split an accented letter, flag pair or joined emoji at the limit.
+	var cluster := RegEx.create_from_string(r"\X")
+	var end := 0
+	while end < NAME_MAX:
+		var found := cluster.search(t, end)
+		if not found or found.get_end() > NAME_MAX:
+			break
+		end = found.get_end()
+	return t.left(end).strip_edges()
 
 
 static func profile_file(n: int) -> String:

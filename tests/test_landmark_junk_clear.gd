@@ -91,3 +91,25 @@ func test_clean_hex_never_rolls_a_junk_landmark_later() -> void:
 	f.cells.set_state(start, 1)
 	f.materialize(start)
 	assert_false(f._cell_landmark.has(start), "no tank on ground that was already clean")
+
+
+func test_precleaned_cells_keep_the_same_scenery_without_regrowing_debris() -> void:
+	var original := _field_with("concrete_road_barrier")
+	var c := _landmark_cell(original)
+	assert_ne(c, -1)
+	if c == -1:
+		return
+	var landmark: Dictionary = original.landmarks[original._cell_landmark[c]]
+	_clean(original, c)
+	var reloaded := _field_with("concrete_road_barrier")
+	reloaded.cells.set_junk(c, 0.0)
+	reloaded.materialize(c)
+	assert_true(reloaded._cell_landmark.has(c), "a visit after cleanup should preserve the barrier")
+	if reloaded._cell_landmark.has(c):
+		var after: Dictionary = reloaded.landmarks[reloaded._cell_landmark[c]]
+		assert_eq(after.pos, landmark.pos)
+		assert_eq(after.yaw, landmark.yaw)
+	var debris := _field_with("electric_stove")
+	debris.cells.set_junk(c, 0.0)
+	debris.materialize(c)
+	assert_false(debris._cell_landmark.has(c))
