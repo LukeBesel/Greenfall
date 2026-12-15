@@ -6,7 +6,10 @@ extends RefCounted
 ## Only the card is a stand-in: an Objectives whose current step, target and sensors the model sets.
 
 ## What the world can unlock, in any order. Each maps to one input of the chooser.
-const FACTS: Array[String] = ["juno", "cleanup", "lamp", "scoopie", "driver", "bay", "short"]
+const FACTS: Array[String] = ["juno", "cleanup", "lamp"]
+## The card Lumi is on. The game shows one of these at a time (Objectives._first_crew_card, _bay_card,
+## _price_for), so the model never mixes them.
+const CARDS: Array[String] = ["plain", "scoopie", "driver", "bay", "short"]
 const STEP_S := 0.36
 
 
@@ -82,6 +85,11 @@ var spoken_at: Array[float] = []
 var clock := 0.0
 var facts := {}
 var max_waiting := 0             # most lines waiting in the bar at once
+var shown_s := {}                # cue id -> seconds its line was on the bar
+var _text := {}                  # cue id -> its line
+var min_gap := 1.0e9             # shortest time between two lessons with no Continue in between
+var _last_continue := -1.0
+var queued_behind := 0           # a lesson queued while another line was on the bar or waiting
 var repeats := 0                 # a cue id queued a second time
 
 
@@ -120,6 +128,11 @@ func setup(parent: Node) -> void:
 	GameState.flags["wren_briefed"] = true
 	spoken.clear()
 	spoken_at.clear()
+	shown_s = {}
+	_text = {}
+	queued_behind = 0
+	min_gap = 1.0e9
+	_last_continue = -1.0
 	facts = {}
 	clock = 0.0
 	max_waiting = 0
@@ -127,7 +140,7 @@ func setup(parent: Node) -> void:
 	_apply()
 
 
-func set_fact(name: String, on: bool = true) -> void:
+func set_fact(name: String, on: Variant = true) -> void:
 	facts[name] = on
 	_apply()
 
@@ -141,16 +154,17 @@ func _apply() -> void:
 			GameState.flags["glim_hello"] = true  # as the repair moment leaves it
 	card.target = {"to": "hex" if facts.get("cleanup", false) else "place", "pos": Vector3(9, 3, 7)}
 	card.lamp = facts.get("lamp", false)
-	if facts.get("scoopie", false):
+	var kind := str(facts.get("card", "plain"))
+	if kind == "scoopie":
 		d["_scoopie_offer"] = true
 		d["desc"] = "A second Scoopie would finish this block sooner."
-	if facts.get("driver", false):
+	if kind == "driver":
 		d["_haul_offer"] = true
 		d["desc"] = "A Haul Bug could carry these bales."
-	if facts.get("bay", false):
+	if kind == "bay":
 		d["_bay_action"] = "robot"
 		d["desc"] = "Open the Bot Bay and build a helper."
-	card.price = {"cubes": 1.0e12} if facts.get("short", false) else {}
+	card.price = {"cubes": 1.0e12} if kind == "short" else {}
 	card.d = d
 
 
@@ -184,15 +198,28 @@ func said_ids() -> Array:
 func step(dt: float = STEP_S) -> void:
 	clock += dt
 	var before: Dictionary = (GameState.flags.get("glim_guide", {}) as Dictionary).duplicate()
+	var busy := bar.is_busy() or not bar._queue.is_empty()
+	var cue := director.guide.next_cue(card) if is_instance_valid(bar) else {}
 	director._guide_tick(dt)
 	var after: Dictionary = GameState.flags.get("glim_guide", {})
 	for id: String in after:
 		if not before.has(id):
 			if spoken.has(id):
 				repeats += 1
+			if id != str(cue.get("id", "")):
+				continue  # the topic key saved beside the id
+			if not spoken_at.is_empty() and spoken_at[-1] > _last_continue:
+				min_gap = minf(min_gap, clock - spoken_at[-1])
 			spoken.append(id)
 			spoken_at.append(clock)
+			_text[id] = str(cue.get("text", ""))
+			if busy:
+				queued_behind += 1
 	bar._process(dt)
+	var on_bar := bar.current_text()
+	for id: String in _text:
+		if on_bar != "" and str(_text[id]).begins_with(on_bar.substr(0, 12)):
+			shown_s[id] = float(shown_s.get(id, 0.0)) + dt
 	max_waiting = maxi(max_waiting, bar._queue.size())
 
 
@@ -210,6 +237,7 @@ func do_continue() -> void:
 	director.guide = GlimDirector.GuideVoice.new()
 	bar.clear()
 	world.wren._queue.clear()
+	_last_continue = clock
 	_apply()
 
 
@@ -230,14 +258,19 @@ func derive_graph() -> Dictionary:
 	var heard_at := {}     # a -> array of heard-sets at its picks
 	var facts_at := {}     # a -> array of fact-sets at its picks
 	var states := 0
-	for mask: int in 1 << FACTS.size():
+	for mask: int in (1 << FACTS.size()) * CARDS.size():
 		var on := {}
 		for i: int in FACTS.size():
 			if mask & (1 << i):
 				on[FACTS[i]] = true
+		var kind: String = CARDS[mask >> FACTS.size()]
+		if kind != "plain":
+			on["card:" + kind] = true
 		# Drain this world: pick, mark heard, pick again, until Juno has nothing to add.
 		_reset_flags()
-		facts = on.duplicate()
+		facts = {"card": kind}
+		for f: String in FACTS:
+			facts[f] = on.has(f)
 		_apply()
 		var order: Array[String] = []
 		for n: int in 16:
