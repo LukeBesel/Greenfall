@@ -107,6 +107,7 @@ One warm key, a cool fill from the sky, and warm bounce from the ground. Never a
   grass in drifts with bare soil showing; then shrubs and a few trees. Growth is in clumps, never an even lawn of spikes.
 
 ## 7. Interface
+- **Lucas, 15 Dec 2026:** smoky glass + cyan is THE interface look (it replaces MachineKit painted steel). The "no cyan in interface chrome" line below is out of date and is being reworked with the machine-screens restyle; until then, follow the smoky-glass panels ChatGPT built.
 - One language: graphite glass panels (`UITheme.PLUM`), a hairline border, cream text (`CREAM`), amber for the one thing to do.
   No cyan in interface chrome (it is Lumi's), no blue subtitle labels, no gradients, no glow, no rounded-toy buttons.
 - In play: the cube count (top left), ONE goal card (top right, two short lines at most), the hotbar, one prompt at Lumi's feet.
