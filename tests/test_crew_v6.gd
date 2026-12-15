@@ -1053,9 +1053,18 @@ func test_juno_signal_follows_lumi_tower_and_restored_sites_not_zoom() -> void:
 			sample = c
 			break
 	assert_false(cmd.in_signal(sample))
+	var frame := Rect2(40, 40, 800, 600)
+	var pilot := Vector2(240, 240)
+	var pin := Vector2(400, 320)
+	var bearing := pin - pilot
+	assert_eq(CommandOverlay.route_pin(frame, pilot, pin, bearing, cmd.in_signal(sample)), Vector2(840, 540))
+	assert_eq(CommandOverlay.route_pin(frame, pilot, null, Vector2.UP, false), Vector2(240, 40))
+	assert_eq(CommandOverlay.route_pin(frame, pilot, null, Vector2.LEFT, false), Vector2(40, 240))
+	assert_eq(CommandOverlay.route_pin(frame, null, null, Vector2.DOWN, false), Vector2(440, 640))
 	GameState.flags.signal_tower = 3
 	cmd.refresh_signal(0.3)
 	assert_true(cmd.in_signal(sample))
+	assert_eq(CommandOverlay.route_pin(frame, pilot, pin, bearing, cmd.in_signal(sample)), pin)
 	sm.built[1] = 1
 	cmd.refresh_signal(0.3)
 	assert_true(cmd.in_signal(far))

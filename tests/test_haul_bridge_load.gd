@@ -507,3 +507,79 @@ func test_continuous_west_production_leaves_room_for_an_older_east_load() -> voi
 		assert_almost_eq(crew.cashed, (30.0 * east_sold + 5.0 * west_sold) * Hub.trade_mult(), 0.01)
 		print("[haul-bridge] %d haulers in 8 min, started with %d east, sold %d east, %d west, %.2f cubes" % [
 			drivers, east_count, east_sold, west_sold, crew.cashed])
+
+
+## Real moving bodies share one depot. Continue during the approach while
+## other loads are still on the ground. Keep the same obstacle field.
+func test_four_haulers_share_the_depot_and_keep_every_load_on_continue(
+		fps: int = use_parameters([60, 30, 15])) -> void:
+	crew.set_process(false)
+	crew.swarm = SphereSwarm.new(crew.surface)
+	crew.focus = Node3D.new()
+	add_child_autofree(crew.focus)
+	var home := crew.grid.centers[HOME]
+	crew.focus.global_position = crew.surface.ground(home)
+	var axis := SphereGrid.frame(home).x
+	var radius := crew.surface.radius
+	var machine: Vector3 = SphereMath.advance(home, axis, 12.0 / radius)[0]
+	crew.set_obstacles("bay", [[machine, 2.0]])
+	for i: int in 4:
+		var dir: Vector3 = SphereMath.advance(home, axis.rotated(home, (i - 1.5) * 0.13), 26.0 / radius)[0]
+		var unit := crew.spawn("haulbug", 0, crew.grid.cell_at(dir), HOME, "", "", dir)
+		# At fixed count, powers of two expose any duplicated or missing load.
+		unit.carry = [float(1 << i)]
+		for j: int in 2:
+			var at: Vector3 = SphereMath.advance(home, axis.rotated(home, (i - 1.5) * 0.24), (32.0 + j * 5.0) / radius)[0]
+			crew._bale_seq += 1
+			crew.bales.append({"id": crew._bale_seq, "dir": at, "cell": crew.grid.cell_at(at),
+				"value": float(1 << (4 + i * 2 + j)), "claimed": ""})
+	var paid := [0.0]
+	crew.bale_cashed.connect(func(value: float) -> void: paid[0] += value)
+	var closest := INF
+	var expected := float((1 << 12) - 1) * Hub.trade_mult()
+	var reloaded := false
+	var searches := 0
+	var dt := 1.0 / fps
+	var finished := -1
+	for frame: int in 120 * fps:
+		var previous: int = crew._yard_drive._task
+		# Omit meshes in this fixture but use the live crew's detour hook.
+		crew.tick(dt)
+		crew._yard_drive.update(crew)
+		if previous == -1 and crew._yard_drive._task >= 0:
+			searches += 1
+		crew.swarm._frame = -1
+		for unit: Dictionary in crew.units:
+			var bot: SphereBot = unit.bot
+			bot.set_process(false)
+			bot.step(dt)
+			closest = minf(closest, bot.dir.angle_to(machine) * radius - bot.body_radius - 2.0)
+		if frame == roundi(1.5 * fps):
+			crew.from_dict(JSON.parse_string(JSON.stringify(crew.to_dict())))
+			assert_eq(crew.swarm.bots.size(), 4)
+			var aboard := 0
+			for bot: SphereBot in crew.swarm.bots:
+				bot.set_process(false)
+			for unit: Dictionary in crew.units:
+				aboard += unit.carry.size()
+			assert_gt(aboard, 0)
+			assert_gt(crew.bales.size(), 0)
+			reloaded = true
+		if crew._yard_drive._task >= 0:
+			await get_tree().process_frame
+		if crew.cashed >= expected - 0.001 and finished < 0:
+			finished = frame
+		if finished >= 0 and frame > finished + 2 * fps:
+			break
+	print("[busy-yard] %d fps, searches %d, clearance %.3f m, paid %.3f, finished frame %d" % [fps, searches, closest, paid[0], finished])
+	assert_true(reloaded)
+	assert_gt(searches, 0)
+	assert_gte(closest, -0.01)
+	assert_true(crew.bales.is_empty())
+	var delivered := 0
+	for unit: Dictionary in crew.units:
+		assert_true(unit.carry.is_empty())
+		delivered += int(unit.log.hauled)
+	assert_eq(delivered, 12)
+	assert_almost_eq(float(paid[0]), expected, 0.001)
+	assert_almost_eq(crew.cashed, expected, 0.001)

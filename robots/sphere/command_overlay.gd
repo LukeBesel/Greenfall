@@ -607,13 +607,25 @@ func _draw_navigation(cam: Camera3D, surf: SphereSurface, crew: SphereCrew) -> v
 	if metres <= Waypoint.NEAR_M:
 		return
 	var frame := Rect2(Vector2.ZERO, size).grow(-48)
-	var projected: Variant = screen_of(cam, surf, target)
-	var outside := projected == null or not frame.has_point(projected)
+	var covered := cmd.coverage == null or cmd.in_signal(cmd.grid.cell_at(surf.up_at(target)))
+	var projected: Variant = screen_of(cam, surf, target) if covered else null
 	var local := cam.to_local(target)
 	var direction := Vector2(local.x, -local.y)
+	if spot is Vector2 and frame.has_point(spot):
+		# On the globe the initial bearing follows the tangent at Lumi.
+		var tangent := ((target as Vector3) - here).slide(surf.up_at(here))
+		direction = Vector2(tangent.dot(cam.global_basis.x), -tangent.dot(cam.global_basis.y))
+		if projected is Vector2:
+			direction = projected - spot
 	if direction.is_zero_approx():
 		direction = Vector2.UP
-	var at: Vector2 = Waypoint.edge_point(frame, direction) if outside else projected
+	var outside := projected == null or not frame.has_point(projected)
+	var at := route_pin(frame, spot, projected, direction, covered)
+	if spot is Vector2 and frame.has_point(spot):
+		if at.distance_to(spot) > 84.0:
+			_draw_bearing(spot, direction.normalized(), avoid)
+		if outside:
+			avoid.append(Rect2(spot - Vector2(23, 23), Vector2(46, 46)))
 	at = Waypoint.Badge.clear_position(at, frame, avoid)
 	if not at.is_finite():
 		return
@@ -627,6 +639,33 @@ func _draw_navigation(cam: Camera3D, surf: SphereSurface, crew: SphereCrew) -> v
 		draw_set_transform(at, direction.angle())
 		draw_colored_polygon(PackedVector2Array([Vector2(18,-6), Vector2(27,0), Vector2(18,6)]), Waypoint.Badge.GOLD)
 	draw_set_transform(Vector2.ZERO)
+
+
+## Zooming out must never reveal the exact pin beyond tower coverage.
+static func route_pin(frame: Rect2, spot: Variant, projected: Variant, direction: Vector2, covered: bool) -> Vector2:
+	if covered and projected is Vector2 and frame.has_point(projected):
+		return projected
+	if not spot is Vector2 or not frame.has_point(spot):
+		return Waypoint.edge_point(frame, direction)
+	var edge := Vector2(frame.end.x if direction.x > 0 else frame.position.x,
+			frame.end.y if direction.y > 0 else frame.position.y)
+	var room: Vector2 = edge - spot
+	var tx := room.x / direction.x if not is_zero_approx(direction.x) else INF
+	var ty := room.y / direction.y if not is_zero_approx(direction.y) else INF
+	return spot + direction * minf(tx, ty)
+
+
+func _draw_bearing(origin: Vector2, forward: Vector2, avoid: Array[Rect2]) -> void:
+	var side := forward.orthogonal() * 5.0
+	for offset: float in [27.0, 40.0]:
+		var tip := origin + forward * offset
+		for panel: Rect2 in avoid:
+			if panel.has_point(tip):
+				return
+		var rear := tip - forward * 5.0
+		var points := PackedVector2Array([rear - side, tip, rear + side])
+		draw_polyline(points, Waypoint.Badge.INK, 4.5, true)
+		draw_polyline(points, Waypoint.Badge.GOLD, 2.0, true)
 
 
 static func _look_rect(point: Vector2, width: float, viewport: Vector2, card: Rect2) -> Rect2:

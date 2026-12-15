@@ -168,6 +168,8 @@ Independently reproduced five F001 failures (9dd4fccd) and two F006 failures (52
 
 **Walk195 · Mac d7761946.** Cumulative ZIP SHA-256 41ab6b8d805b7ae599ffa65df499d3adf4bb53726d3b11baededf84a911f861e. Verified shell, executable bit, wrong base refusal, rebuilt pack, archive and 2,400 frames of Linux headless Godot 4.7.2 release with fresh Verdance and intro skipped. No engine errors, loader ready in 13.982 s, 276 ms longest frame. Native Metal, crowd behavior and manual walkthrough still open. Next stress the live Bot Bay to depot lane with simultaneous haulers and mid-trip changes, then resume navigation and restoration checks.
 
+**Walk196–199 · Juno bearings and busy yards.** Two short chevrons from Lumi give the initial bearing to an active goal in Command. Exact pins require signal even at maximum zoom. An out-of-range target uses an edge arrow and ground distance. This is a bearing, not street pathfinding. Walk199 passed 187 headless tests with 3216 assertions including offset map origins and a tower upgrade. Walk198 passed 152 tests with 3827 assertions. Four haulers delivered all 12 differently valued loads around a synthetic circular machine after a mid-trip JSON crew reload at 60, 30 and 15 simulated FPS. Minimum clearance 0.573 m, no duplicate payouts. Verify on Mac from the first yard to Garden Row with a panned map, obstacle edges, and real traffic.
+
 ## How to verify a shared fix
 
 For each item, identify the affected family, trace the shared implementation and check for separate paths. Preserve intentional differences. Examples of coverage include
