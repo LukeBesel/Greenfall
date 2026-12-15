@@ -10,6 +10,11 @@ New files only. Nothing here is wired into the game; Codex integrates.
 - "Parts are just found within the junk, but only you and the specific robot whose job it is
   to find them. Not other bots."
 
+## Lucas's decision on the finder (15 Dec 2026, 22:59Z)
+
+"only find parts." The finder robot does not clean. This is what the model already assumes, so
+the tables below stand as they are.
+
 ## Proposed rates
 
 | Who | Rate | In play |
@@ -86,8 +91,7 @@ rates while exploring):
   re-rolled. Lumi's average there is close under both rules (about 0.22 Parts a unit today from
   flat salvage plus drops, 0.25 proposed).
 - The finder sifts at a Scoopie's rate and stops when its yard is clean. It adds nothing to the
-  cleaned share in the model. If Codex's finder also cleans, 15% arrives earlier by about one
-  Scoopie's share.
+  cleaned share in the model. Lucas has decided it only finds Parts, so this matches.
 - Goal rewards, wake gifts and opening Parts are kept as they are.
 - This is a model run, not a played game. Not run: full suite, `tools/check_exit.sh`, live game.
 
@@ -154,7 +158,6 @@ Remove or change:
 
 ## Open for Lucas
 
-- Should the finder robot also clean, or only find Parts? Modelled: only finds.
 - One finder, or one allowed at every base? Modelled: one at home; more change nothing but the
   surplus.
 - What happens to the rarity names (Rusty to Legendary Settler-Made) once parts are plain
