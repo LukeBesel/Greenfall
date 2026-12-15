@@ -328,6 +328,13 @@ static func _far_bench_row(so: SliceOrbit, site: int, what: String) -> void:
 			if what in t.to_lower():
 				has = true
 				break
+	if not (up != null and up.is_open and has):  # what was there instead, for the log
+		var seen: PackedStringArray = []
+		if up and up.is_open:
+			for n: Node in up.find_children("*", "", true, false):
+				if (n is Label or n is Button) and (n as Control).is_visible_in_tree() and str(n.get("text")) != "":
+					seen.append(str(n.get("text")).left(30))
+		print("%s   all: bench open %s, prompt '%s', shown: %s" % [TAG, str(up != null and up.is_open), (w.get("interactables") as Interactables).prompt(p.global_position) if w.get("interactables") else "?", ", ".join(seen.slice(0, 40))])
 	WalkTravel._check(up != null and up.is_open and has, "at %s the card '%s' points at this base's workbench: E opens it, and it has the %s" % [HubPlan.hub_name(so.sites.sm.planet_id, site), card, what])
 	await WalkTravel._shot(tree, "far_bench_%d" % site)
 	if up and up.is_open:

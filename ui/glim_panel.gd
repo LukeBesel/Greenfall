@@ -6,6 +6,7 @@ extends CanvasLayer
 var world: Node
 var director: GlimDirector
 var is_open: bool = false
+var _hidden_hud: Array[CanvasLayer] = []  # [machines3] the HUD layers this screen hides while open
 var _root: Control
 var _tracks: VBoxContainer
 var _balances: Dictionary[String, Label] = {}
@@ -93,6 +94,7 @@ func open_panel() -> void:
 	if is_open:
 		return
 	is_open = true
+	_hidden_hud = HoloFrame.hide_hud(get_tree(), layer)  # [machines3] no HUD over this screen
 	_rebuild()
 	_root.visible = true
 	_root.modulate.a = 0.0
@@ -107,6 +109,7 @@ func close_panel() -> void:
 	if not is_open:
 		return
 	is_open = false
+	HoloFrame.show_hud(_hidden_hud)
 	_root.visible = false
 	get_tree().paused = false
 	EventBus.ui_modal_changed.emit(false)
@@ -235,6 +238,12 @@ func _open_settings() -> void:
 	if player:
 		close_panel()
 		player.open.call_deferred()
+
+
+func _input(event: InputEvent) -> void:
+	if is_open and MachineKit.tab_closes(event):  # [machines3] Tab closes it, as it closes the workbench
+		close_panel()
+		get_viewport().set_input_as_handled()
 
 
 func _unhandled_input(event: InputEvent) -> void:

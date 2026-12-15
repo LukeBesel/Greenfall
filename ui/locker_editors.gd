@@ -40,19 +40,28 @@ class BotEditor extends VBoxContainer:
 	var modules: bool = false  # [ui7] floating glass modules (ui/holo_frame.gd)
 
 	func _ready() -> void:
-		add_theme_constant_override("separation", HoloFrame.GAP if modules else 8)
+		add_theme_constant_override("separation", MachineKit.GAP if modules else 8)
 		size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		size_flags_vertical = Control.SIZE_EXPAND_FILL
 		if fleet == null and world:
 			fleet = world.get("fleet") as Fleet
 		_chips = HFlowContainer.new()
-		_chips.add_theme_constant_override("h_separation", 6)
+		_chips.add_theme_constant_override("h_separation", 4)
+		_chips.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		# [machines] Which robot: a slim row of tabs, the same cream label as the Locker's tabs.
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 12)
+		var lead: Label = MachineKit.eyebrow(TranslationServer.translate("Robot"))
+		lead.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(lead)
+		row.add_child(_chips)
 		if modules:
-			var cm: PanelContainer = HoloFrame.module(6)
+			var cm: PanelContainer = MachineKit.panel(6)
 			add_child(cm)
-			cm.add_child(_chips)
+			cm.add_child(row)
+			cm.visible = LockerEditors.bot_types(fleet).size() > 1  # [machines] one robot type: the list says whose it is
 		else:
-			add_child(_chips)
+			add_child(row)
 		_ld = WardrobeList.new()
 		_ld.world = world
 		_ld.modules = modules
@@ -79,7 +88,7 @@ class BotEditor extends VBoxContainer:
 		for rid: String in types:
 			var b := Button.new()
 			b.text = TranslationServer.translate(str(Economy.robots[rid].get("name", rid)))
-			b.custom_minimum_size = Vector2(106, 36)
+			b.custom_minimum_size = Vector2(84, 32)
 			b.add_theme_font_size_override("font_size", 16)
 			b.set_meta("type", rid)
 			b.pressed.connect(func() -> void: set_type(rid))
@@ -99,7 +108,7 @@ class BotEditor extends VBoxContainer:
 	func _style_chips() -> void:
 		for b: Node in _chips.get_children():
 			var on: bool = str(b.get_meta("type")) == _type
-			Inst.tab(b as Button, on)
+			MachineKit.tab(b as Button, on)
 
 	func first_button() -> Button:
 		return _ld.first_button() if _ld else null

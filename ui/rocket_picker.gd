@@ -11,6 +11,7 @@ signal picked(site: int)
 signal picked_with_robot(site: int, passenger: Dictionary)
 
 var is_open: bool = false
+var _hidden_hud: Array[CanvasLayer] = []  # [machines3] the HUD layers this screen hides while open
 ## Rows to offer: [{"site": int, "name": String, "km": float}], in the order shown. [v6hubs]
 ## Optional per row: "town", "offer", "state", "robots", "tag" (HOME / NEXT STOP), "locked" (why it
 ## can't be flown to yet; its Fly button is off), "preferred" (initial Fly focus).
@@ -101,6 +102,7 @@ func open() -> void:
 	if is_open:
 		return
 	is_open = true
+	_hidden_hud = HoloFrame.hide_hud(get_tree(), layer)  # [machines3] no HUD over this screen
 	var initial := _rebuild()
 	_root.visible = true
 	_root.modulate.a = 0.0
@@ -116,6 +118,7 @@ func close() -> void:
 	if not is_open:
 		return
 	is_open = false
+	HoloFrame.show_hud(_hidden_hud)
 	_root.visible = false
 	EventBus.ui_modal_changed.emit(false)
 	closed.emit()
@@ -313,6 +316,12 @@ static func style_flight_button(b: Button, accent := ICE) -> void:
 	b.add_theme_color_override("font_focus_color", CREAM)
 	b.add_theme_color_override("font_hover_color", CREAM)
 	b.add_theme_color_override("font_disabled_color", Color(INK, 0.80))
+
+
+func _input(event: InputEvent) -> void:
+	if is_open and MachineKit.tab_closes(event):  # [machines3] Tab closes it, as it closes the workbench
+		close()
+		get_viewport().set_input_as_handled()
 
 
 func _unhandled_input(event: InputEvent) -> void:

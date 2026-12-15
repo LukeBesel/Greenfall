@@ -14,13 +14,15 @@ var _sig: String = ""
 
 func _ready() -> void:
 	add_theme_constant_override("separation", 10)
-	add_child(BenchKit.caps(tr("Build")))
+	add_child(MachineKit.eyebrow(tr("Build")))  # [machines2]
 	_list = VBoxContainer.new()
 	_list.add_theme_constant_override("separation", 12)
 	add_child(_list)
-	_empty = BenchKit.body(tr("Nothing new to build yet. More opens as the base grows."), UITheme.MUTED, BenchKit.SMALL_SIZE)
+	_empty = MachineKit.text(tr("Nothing new to build yet. More opens as the base grows."), 14, MachineKit.MUTED)
+	_empty.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(_empty)
-	_built = BenchKit.body("", UITheme.MUTED, BenchKit.SMALL_SIZE)
+	_built = MachineKit.text("", 14, MachineKit.OLIVE)
+	_built.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(_built)
 	refresh()
 
@@ -88,6 +90,7 @@ func _row(id: String) -> VBoxContainer:
 	h.add_theme_constant_override("separation", 12)
 	v.add_child(h)
 	var b: Button = BenchKit.soft_button("")
+	MachineKit.primary(b)  # [machines2] the verb is amber; steel and why when it can't be pressed
 	b.name = "Btn"
 	b.clip_text = true
 	b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -124,5 +127,9 @@ func _fill(row: Node, e: Dictionary) -> void:
 	l.text = "%s\n%s" % [head, line2]
 	var upgrade: bool = str(e["kind"]) == "tiered"
 	b.text = tr("Upgrade to %s") % tr(str(e["name"])) if upgrade else tr("Build %s") % tr(str(e["name"]))
+	if why != "" and HubBuilds.not_enough(why):  # [machines2] the button says what is missing
+		var need: String = ListDetail.need_text(e["cost"])
+		if need != "":
+			b.text = need
 	b.disabled = why != ""
 	cr.set_cost(e["cost"], tr("Free"))

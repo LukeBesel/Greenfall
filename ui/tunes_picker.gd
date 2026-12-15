@@ -18,6 +18,7 @@ const PAGES := ["shells","hats","glows","designs"]
 
 var world: Node
 var is_open := false
+var _hidden_hud: Array[CanvasLayer] = []  # [machines3] the HUD layers this screen hides while open
 var _shoulder: GlimBot
 var _root: Control
 var _card: Control
@@ -277,6 +278,12 @@ func _scroll_by(step: int) -> void:
 	_scroll.scroll_horizontal += step*190
 
 
+func _input(event: InputEvent) -> void:
+	if is_open and MachineKit.tab_closes(event):  # [machines3] Tab closes it, as it closes the workbench
+		close()
+		get_viewport().set_input_as_handled()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(ACTION) and not event.is_echo():
 		if is_open:
@@ -314,6 +321,7 @@ func open() -> void:
 	if not can_open():
 		return
 	is_open = true
+	_hidden_hud = HoloFrame.hide_hud(get_tree(), layer)  # [machines3] no HUD over this screen
 	# Juno flies into the foreground. Keep his follower moving with the
 	# world, but show him only once. Other systems can hide him for a cut.
 	var guide := GlimDirector.of(world)
@@ -357,6 +365,7 @@ func close() -> void:
 	if not is_open:
 		return
 	is_open = false
+	HoloFrame.show_hud(_hidden_hud)
 	_restore_guide()
 	_root.visible = false
 	_hero.sleep()
