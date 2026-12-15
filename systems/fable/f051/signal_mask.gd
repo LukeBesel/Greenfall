@@ -124,11 +124,14 @@ func sees_cell(cell: int) -> bool:
 	return cell >= 0 and cell < _in.size() and _in[cell] == 1
 
 
-## Whether a place is in signal: the answer of the hex it lies in.
+## Whether a place is in signal: the answer of the hex it lies in. The hex is decided in 64-bit
+## (SphereGrid.cell_at_exact), so a place by a hex edge gets one answer, not a speckle.
 func sees_dir(dir: Vector3, hint_cell: int = -1) -> bool:
 	if dir.length_squared() < 1e-12:
 		return false
-	return sees_cell(grid.cell_at_from(dir.normalized(), hint_cell) if hint_cell >= 0 else grid.cell_at(dir.normalized()))
+	if hint_cell >= 0 and hint_cell < grid.cell_count() and grid.centers[hint_cell].is_equal_approx(dir.normalized()):
+		return sees_cell(hint_cell)  # a cell's own centre
+	return sees_cell(grid.cell_at_exact(dir.normalized()))
 
 
 ## Every cell in signal, ascending.

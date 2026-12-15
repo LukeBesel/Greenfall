@@ -123,7 +123,7 @@ func test_everything_in_one_hex_shares_one_answer() -> void:
 		for c: int in group:
 			for k: int in 12:
 				var d: Vector3 = (_g5.centers[c] + LeakProbe._random_dir(r) * (6.0 / _g5.radius_m) * r.randf()).normalized()
-				assert_eq(m.sees_dir(d), m.sees_cell(_g5.cell_at(d)))
+				assert_eq(m.sees_dir(d), m.sees_cell(_g5.cell_at_exact(d)))
 				checked += 1
 	gut.p("[F051] %d places at the signal's edge agree with their hex" % checked)
 
