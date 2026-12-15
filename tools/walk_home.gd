@@ -667,9 +667,14 @@ static func _part_green() -> void:
 	_stand(yard + _north(yard) * 4.0, yard)
 	Engine.time_scale = 8.0
 	var t0: int = Time.get_ticks_msec()
-	while Time.get_ticks_msec() - t0 < 40000 and (float(GameState.stats.get("plants_sprouted", 0.0)) <= sprouted0 or hl.count_at_least(2) <= lv0):
-		await tree.create_timer(0.5, true, false, true).timeout
+	# [green] Up to 320 game s (40 s at x8 on a quick box), counted in game time: a busy runner gets
+	# through far less game time in 40 real seconds (no plant had come up yet). Real cap 4 min.
+	var gs: float = 0.0
+	while gs < 320.0 and Time.get_ticks_msec() - t0 < 240000 and (float(GameState.stats.get("plants_sprouted", 0.0)) <= sprouted0 or hl.count_at_least(2) <= lv0):
+		await tree.create_timer(4.0, true, false, false).timeout
+		gs += 4.0
 	Engine.time_scale = 1.0
+	print("[walk-home] green: waited %.0f game s (%.0f real s)" % [gs, (Time.get_ticks_msec() - t0) / 1000.0])
 	var grown: int = g.planted_slots().size()
 	_check(float(GameState.stats.get("plants_sprouted", 0.0)) > sprouted0 and grown > 0, "green: plants come up by themselves on clean ground (%d growing, +%d)" % [grown, int(float(GameState.stats.get("plants_sprouted", 0.0)) - sprouted0)])
 	_check(hl.count_at_least(2) > lv0, "green: a clean hex turns Grassy by itself (%d -> %d at level 2+)" % [lv0, hl.count_at_least(2)])

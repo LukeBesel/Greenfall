@@ -50,6 +50,29 @@ jobs:
       - name: Tests and clean exit
         run: PATH="$PWD:$PATH" tools/run_tests.sh
 
+      # A failed check's own log (what it printed before the FAIL line), in the job log and as a file.
+      - name: Print the failed checks' logs
+        if: failure()
+        run: |
+          for f in screenshots/check_exit_*.log; do
+            grep -q -E "FAIL|SCRIPT ERROR" "$f" || continue
+            echo "::group::$f"
+            grep -v -E "^(WARNING|ERROR): .*(leaked|still in use)" "$f" > /tmp/check.log
+            echo "--- each FAIL with the 40 lines before it"
+            grep -n -B40 -E " FAIL |SCRIPT ERROR" /tmp/check.log | head -n 400
+            echo "--- the last 120 lines"
+            tail -n 120 /tmp/check.log
+            echo "::endgroup::"
+          done
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: check-logs
+          path: |
+            screenshots/check_exit_*.log
+            screenshots/check_exit_times.tsv
+          retention-days: 14
+
       - name: Export Windows and Linux
         run: |
           mkdir -p build/windows build/linux build/macos

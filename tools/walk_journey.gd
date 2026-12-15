@@ -171,6 +171,8 @@ static func walk_there(so: SliceOrbit, probe_chest: bool = true) -> Dictionary:
 	var best: float = start_m
 	var still: float = 0.0
 	var snags: Array[String] = []
+	var detours: int = 0
+	var anchor: Vector3 = p.global_position
 	var side: float = 0.0
 	var side_dir: int = 1
 	var next_log: float = start_m - 200.0
@@ -238,22 +240,31 @@ static func walk_there(so: SliceOrbit, probe_chest: bool = true) -> Dictionary:
 		if left < best - 0.3:
 			best = left
 			still = 0.0
+			anchor = p.global_position
 		else:
 			still += dt
 		if still > 3.0:
-			snags.append("%.0f m left" % left)
-			var terrain := so.globe.terrain
-			var cross_m: float = p.global_position.dot(terrain.service_normal)
-			print("%s   %.0f m left, %.1f m across lane, position %s, %s" % [TAG, left, cross_m, p.global_position, _what_near(p)])
+			# A snag is Lumi held in place (under 1.5 m in those 3 s). Walking round a fence or a mound
+			# without getting nearer is a detour, not a snag: the walked/crow-flies check below
+			# judges those. (On a busy runner the detours alone took the count past 12.)
+			if _flat(p, p.global_position - anchor).length() < 1.5:
+				snags.append("%.0f m left" % left)
+				var cross_m: float = p.global_position.dot(so.globe.terrain.service_normal)
+				print("%s   %.0f m left, %.1f m across lane, position %s, %s" % [TAG, left, cross_m, p.global_position, _what_near(p)])
+			else:
+				detours += 1
+			anchor = p.global_position
 			if snags.size() > 12:
 				break  # The smoothness check below has failed already.
 			# As a player does: look at the ground round him and take the way round (a gate, the
 			# end of a fence), toward the beam.
 			path = _plan_path(so, p, beam)
 			if path.is_empty():
-				side = 1.0 + 0.4 * mini(snags.size(), 4)
+				side = 1.0 + 0.4 * mini(snags.size() + detours, 4)
 				side_dir = -side_dir
 			still = 0.0
+			if (snags.size() + detours) % 5 == 0:
+				print("%s   snag/detour %d at %.0f m left, by %s" % [TAG, snags.size() + detours, left, _what_near(p)])
 		if left < next_log:
 			next_log -= 200.0
 			var pr: Array = ob.progress()
@@ -275,7 +286,7 @@ static func walk_there(so: SliceOrbit, probe_chest: bool = true) -> Dictionary:
 		_check(mean_speed > walk_speed, "boosted %.1f of %.1f travel s, %.0f m at %.2f m/s vs %.2f m/s walking" % [boosted_s, gt, boosted_m, mean_speed, walk_speed])
 		_check(not Input.is_action_pressed("boost"), "boost released at the end of the walk")
 	var real_s: float = (Time.get_ticks_msec() - t0) / 1000.0
-	print("%s   arrived: %.0f game s (%.1f min), walked %.0f m for %.0f m as the crow flies, %d snags %s (real %.0f s)" % [TAG, gt, gt / 60.0, walked, start_m, snags.size(), str(snags.slice(0, 12)), real_s])
+	print("%s   arrived: %.0f game s (%.1f min), walked %.0f m for %.0f m as the crow flies, %d snags %s, %d detours (real %.0f s)" % [TAG, gt, gt / 60.0, walked, start_m, snags.size(), str(snags.slice(0, 12)), detours, real_s])
 	var whys: Array = slow_why.keys()
 	whys.sort_custom(func(a: String, b: String) -> bool: return float(slow_why[a]) > float(slow_why[b]))
 	print("%s   under half speed for %.0f s: %s" % [TAG, slow_t, ", ".join(whys.slice(0, 8).map(func(k: String) -> String: return "%s %.0fs" % [k, float(slow_why[k])]))])

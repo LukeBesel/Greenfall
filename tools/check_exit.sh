@@ -350,7 +350,9 @@ job_shore() {
 	# [g9] Lumi cannot get into a lake without Hover Jets, from any point of the start town's shores
 	# at any heading, walking, on the boost or wandering along the edge, and no push on the edge is
 	# dead (tools/feel_probe.gd --feel=shore; the full sweep is the same line without step/headings).
-	run shore --fixed-fps 60 -- --fresh --orbit --no-intro --feel=shore --feel-step=6 --feel-headings=8 --feel-push-s=0.4 --feel-r=240 --feel-quit
+	# ~24 min on a 4-core box under load and over 30 on a slow CI runner (killed at 1800 s): its own
+	# limit, and it starts in the first wave (FIRST) so it never sets the run's end.
+	CHECK_EXIT_TIMEOUT=3600 run shore --fixed-fps 60 -- --fresh --orbit --no-intro --feel=shore --feel-step=6 --feel-headings=8 --feel-push-s=0.4 --feel-r=240 --feel-quit
 }
 
 job_guide() {
@@ -413,7 +415,7 @@ job_quit15() {
 # A new step: add `job_NAME() { run NAME -- ...; }` above; nothing else. Every job_ function runs.
 # FIRST lists the long ones (times of 8 Dec, docs/PERFORMANCE.md "Test time"): they start first, so
 # no long walk is left waiting at the end behind short steps. The rest follow in the file's order.
-FIRST="walk_travel walk_opening guide planet_music hex_audit_hubs walk_home walk_screens walk_opening_spots walk_travel_save clock_save old_ledger sound_repeat walk_travel_back"
+FIRST="shore walk_travel walk_opening guide planet_music hex_audit_hubs walk_home walk_screens walk_opening_spots walk_travel_save clock_save old_ledger sound_repeat walk_travel_back"
 ORDER=""
 for n in $FIRST; do
 	declare -F "job_$n" >/dev/null || { echo "[check_exit] FAIL: FIRST names $n, but there is no job_$n (tools/check_exit.sh)"; exit 1; }
