@@ -6,7 +6,7 @@ Lucas wants only Fable 5 family work for this pass. Use **Fable 5.2** if that is
 
 Read AGENTS.md, docs/TASKS.md, docs/HANDOFF.md and the Mac walkthrough in docs/ROADMAP.md. Fetch LukeBesel/Greenfall branch **codex/planet-one** and record the exact starting SHA. Use its latest head containing 4c3e4c21. Ignore legacy queues, #98, old integration snapshots and PR #129 as starting points. Keep existing work intact. Target Verdance, including returning to it. Never use a player's saves. This list is a set of engineering assignments, not confirmed bugs.
 
-**Wave two is ready below for new workers (F101–F160).**
+**Start with wave three below (F161–F240).** Finish current claims first.
 
 **Original wave priority in order** — F001, F011, F021, F031, F041, F051, F061, F071, F081, F091. Start with F001. With verified Fable-only parallel capacity, split the first three among separate workers. Otherwise work serially. One owner per group. Advance down each group as capacity allows. Prefer a complete tested change over starting many. Skip a task already covered by equivalent evidence. If Claude already has a branch, compare its diff against this exact base before taking any code. Never merge an older branch wholesale.
 
@@ -254,3 +254,139 @@ Use the real skim role only. No planting robots, seed economy or new water roles
 - **F158** Stress asynchronous detour snapshots when a robot is sold, unloaded or reassigned. Prove stale results never steer a replacement.
 - **F159** Quantify worst-case scheduling budgets when completion, discovery and activation happen in the same frame. Prototype bounded deferral preserving event order.
 - **F160** Replay a full active Verdance economy with manual build waits, scarce parts, scanner detours and local-first dispatch combined. Report median and tails to 15% versus 3.5–5 hours, isolating the largest delay.
+
+## Wave three · F161–F240 · Fable 5.2 only
+
+Use the current codex/planet-one containing 440020e1. Follow Start here and Prevent conflicts. For this wave create only new files in the four ID-specific paths above. Keep Steam, saves, CI, builds, input, HUD, map, event code and all other existing files untouched. Test production behavior with isolated fixtures and fake services. Deliver runnable reproductions, measured candidate solutions and integration diffs in your report. Do not use real accounts, cloud files or paid services. Separate native evidence from simulations.
+
+Take F191, F176, F161, F231, F201 and F206 first. Then F236, F171, F186, F196, F211, F216, F181, F166, F221 and F226. One worker per five-ID group, serial within a group. Check remote branches and reports across all prior waves for equivalent coverage. Skip duplicates and already claimed work. Only report confirmed results.
+
+Lucas wants optional signals discoverable in Juno without routine compass clutter. Explicitly selected paths win collisions, otherwise prefer the closer contact. Codex owns implementation and visual verification.
+
+### F161–F165 · Desktop save interchange
+
+- **F161** Replay a Mac → Windows → Mac profile transfer with conflicting slot timestamps and disjoint unlocks. Build a loss detector comparing recoverable player choices.
+- **F162** Fault-inject partial Steam reads, stale size reports and timeouts during profile enumeration. Identify any write that destroys a newer unseen slot.
+- **F163** Model simultaneous offline edits on two devices with clock skew up to 24 hours. Compare conservative conflict policies by lost progress and false alarms.
+- **F164** Prove round, legacy, demo and full saves stay isolated across prefix adoption and repeated sign-in under two fake accounts.
+- **F165** Test interrupted transfer followed by disk exhaustion during backup rotation. Recover the last valid payload byte-for-byte in an isolated sandbox.
+
+### F166–F170 · Windows and Mac portability
+
+- **F166** Run a case-sensitive export dependency trace for actual Verdance resources. Emulate insensitive aliases, including dynamic paths, and minimize unresolved chains.
+- **F167** Round-trip player names with composed accents, emoji and Windows reserved filenames through actual saves and generated display data. Detect truncation and path leakage.
+- **F168** Compare deterministic terrain and reward IDs under randomized directory iteration orders and differing local decimal separators.
+- **F169** Reproduce path handling under long Windows home paths and decomposed Mac folder names using a virtual filesystem. Test profile migration and restoration.
+- **F170** Simulate platform time source changes during sleep and wake. Bound missed or doubled fabrication time across large wall-clock jumps.
+
+### F171–F175 · Night Ferry expedition
+
+- **F171** Find seeds where all three real Night Ferry pickups cannot be collected on foot. Certify reachable dry approach points from both ends of the trail.
+- **F172** Generate permutations of the ferry finds, USB and ongoing signal. Verify each reward survives Continue and is granted once across old and new flags.
+- **F173** Compare direct-to-Garden and deliberate exploration routes using measured traversal, detour costs and reward timing. Identify dominant or pointless detours.
+- **F174** Analyze route hints against player visibility at each signal tier. Detect circular dependencies where a clue requires its own reward to discover.
+- **F175** Search for streaming boundaries that duplicate or despawn ferry finds during a fast sled pass. Replay the smallest failure at three physics rates.
+
+### F176–F180 · Juno orders and priorities
+
+- **F176** Reproduce the reported 20–30 minute delay for distant painted orders after completion. Compare preemptive and bounded local work against actual dispatcher traces.
+- **F177** Build a priority arbitration prototype for drag orders, area paint, story districts and autonomous work. Prove a direct order survives concurrent reassignment.
+- **F178** Find disconnected dirty islands that keep a touching order alive indefinitely. Derive a completion rule that preserves reachable unfinished work.
+- **F179** Replay simultaneous order edits as signal expands or contracts with Lumi in motion. Ensure invalid targets cannot silently replace a valid order.
+- **F180** Quantify crew churn when player steering repeatedly crosses boundaries. Compare minimum commitments without delaying intentional redirection.
+
+### F181–F185 · First-hour exploration economy
+
+- **F181** Model alternate first-hour paths that trade manual finds for scanner investment. Identify the earliest point where ignoring Lumi upgrades always dominates.
+- **F182** Calculate affordable paths to a useful first upgrade before the first Scoopie under bottom-decile gear finds, without granting free currency.
+- **F183** Measure how the Night Ferry bonus changes scanner payback across low and high density areas. Detect compounding loops that trivialize gear scarcity.
+- **F184** Optimize a cleaner-heavy opening under actual station caps and timed releases. Compare idle minutes against four haulers and five cleaners.
+- **F185** Replay legitimate early 10,000-cube sled purchases and quantify which story beats can be skipped, preserving player freedom to explore.
+
+### F186–F190 · Scrap beetles
+
+- **F186** Stress simultaneous scoop, throw, CD discovery and beetle resolution. Prove free projectiles cannot consume held cargo or yield sale income.
+- **F187** Trace beetle rewards through cell unload, save, reload and repeated approach from the opposite side. Bound farming per encounter.
+- **F188** Search procedural spawn candidates for unreachable, submerged or enclosed encounters using the actual globe and nearest playable surface.
+- **F189** Derive a two-hit targeting tolerance from recorded approach trajectories across frame rates. Quantify false captures of unrelated nearby items.
+- **F190** Verify optional encounters never gate section restoration or count toward mandatory junk. Minimize failures involving the final dirty cell.
+
+### F191–F195 · Fabricator production chains
+
+- **F191** Model-check mutually funding auto-builders under income bursts and tier changes. Enforce finite production and per-base reserves across all orderings.
+- **F192** Simulate two builders competing for the last role slot while a completed manual build waits for release. Prove the reserved slot remains claimable.
+- **F193** Compare one-minute manual fabrication with upgrade-driven throughput under interrupted station access. Find upgrade tiers with no measurable benefit.
+- **F194** Construct deadlock traces involving missing gear, blocked haulers and full build slots. Prototype recovery preserving spending limits and queued intent.
+- **F195** Verify immediately withdrawing a newly released worker cannot bootstrap a refund or duplicate a builder job through Continue.
+
+### F196–F200 · Bridge and district sequence
+
+- **F196** Run paired old-profile and fresh-profile walks with identical cleanup. Assert the promised old threshold survives while fresh profiles finish west first.
+- **F197** Generate bank transitions with crew finishing the last block during repair interaction. Detect lost credit or double payment.
+- **F198** Search for inaccessible mandatory west blocks after base expansion and construction. Measure reachable surplus under multiple globe seeds.
+- **F199** Prove early free exploration to Garden Row cannot strand later guided arrival credit. Compare arrival on foot, sled and after Continue.
+- **F200** Minimize repeated west/east mission transitions when a player leaves mid-task and offscreen cleanup crosses both thresholds.
+
+### F201–F205 · Rare signals and attention
+
+- **F201** Replay actual event scheduling across rapid travel, pauses and reloads. Measure repeated rare invitations per active hour and clustered gaps.
+- **F202** Prototype a bounded invitation cooldown that survives Continue without consuming active time while paused. Compare suppression and lost opportunities.
+- **F203** Model player-selected signal expiry during pickup, event replacement and area exit. Prove a personal flag survives and selection cannot transfer to another part.
+- **F204** Construct adversarial traces of simultaneous story, discovery and crew alerts. Compare deferred delivery policies for stale information and missed critical actions.
+- **F205** Measure optional detour fatigue by counting interruptions per mandatory route kilometer across representative save stages and seeds.
+
+### F206–F210 · Compass and map oracles
+
+- **F206** Build a headless adversarial interval-packing oracle for bearings wrapping across north. Include translated names, meters and counts. Selected route wins, then nearest.
+- **F207** Derive stable contact clusters as mixed robot types cross a heading seam. Measure identity churn and count conservation when bots despawn.
+- **F208** Test selection precedence under alternating flag, story and rare targets at exactly coincident bearings. Generate minimal traces for stale focus after Continue.
+- **F209** Compute terrain-aware direction error for target clusters across horizon and polar turns. Compare heading to actual first traversable route segment.
+- **F210** Replay fast yaw and crossing contacts at multiple frame rates. Bound flicker from nearest-distance ties without suppressing an explicit selection.
+
+### F211–F215 · Restoration continuity
+
+- **F211** Find prop ownership disagreements between adjacent cleaned hexes, streamed distant yards and return visits. Separate permanent landmarks from removable debris.
+- **F212** Compute wildlife habitat components across unloaded cells. Prevent isolated green tiles spawning herds while preserving established connected habitat.
+- **F213** Quantify false completion caused by rounding near bank and district thresholds. Compare raw eligible cell IDs with reported totals after restoration.
+- **F214** Replay base relocation through partially restored neighborhoods. Detect resurrected pollution and lost qualifying cells across rebuilds.
+- **F215** Identify sections where water or nonworkable coast fragments prevent the final restoration reward. Supply an eligibility proof per failing seed.
+
+### F216–F220 · Skimmer and hauler cooperation
+
+- **F216** Prototype coastal handoff points minimizing combined water and land distance while proving every bale reachable from shore.
+- **F217** Stress saturated shoreline boxes across two neighboring Skimmer routes. Detect starvation and unbounded accumulation when one hauler is recalled.
+- **F218** Compare nearest-drop and batched delivery under bridge restrictions, with real travel speeds and capacity upgrades. Measure unpaid cargo tails.
+- **F219** Inject stream-out at every phase of a cross-role pickup handoff. Reconcile unique cargo identities and exact cumulative income.
+- **F220** Search for endless shoreline oscillation when a painted region straddles water. Recover without sending land bots across closed crossings.
+
+### F221–F225 · Earned equipment
+
+- **F221** Build a reachability graph for earned paints and worker skins using live availability. Detect unlock cycles requiring the item being unlocked.
+- **F222** Prove per-worker appearance attribution survives duplicate display names, upgrades, selling one sibling and rebuilding the same role.
+- **F223** Model a discovered optic shared between Lumi and Juno. Compare reversible assignment against permanent upgrade for stranded progression and duplicate effects.
+- **F224** Generate save permutations where earned cosmetics predate stricter starter rules. Verify entitlement preservation without granting the entire catalog.
+- **F225** Quantify duplicate collectible droughts after most inventory is owned. Derive a bounded discovery policy preserving rare finds.
+
+### F226–F230 · Audio and collectibles
+
+- **F226** Test finite track rotation under repeated scene changes with exactly three permanent tracks and one broken disc. Quantify early repeats.
+- **F227** Replay damaged-disc consumption during device loss, suspension, seek and resume. Distinguish successful playback from failed starts.
+- **F228** Generate multilingual discovery sequences with duplicate song titles and changing locale. Prove persistent ownership uses stable identifiers.
+- **F229** Verify catalog completion remains possible after consuming every single-play recording before opening the Codex or transferring devices.
+- **F230** Measure repeated audio resource retention after long autoplay, interrupted fades and base changes. Attribute growth to actual owners.
+
+### F231–F235 · Controller and suspend resilience
+
+- **F231** Generate synthetic input traces for focus loss during forward movement, overlays and controller reconnect. Reduce any latched action to minimum events.
+- **F232** Test simultaneous keyboard and controller ownership during a manual bot release. Prove one physical intent causes one transaction.
+- **F233** Replay suspend during loading and a delayed first frame. Detect real-time jumps that skip story gates or finish jobs twice.
+- **F234** Compare mouse, controller and rebound action traces for equivalent command outcomes across hold and tap thresholds using production handlers.
+- **F235** Stress device removal while rebinding or holding conflicting actions. Verify recoverable input state on return without resetting earned preferences.
+
+### F236–F240 · Long-run integration
+
+- **F236** Build a cross-version replay corpus from anonymized synthetic starter, bridge and return states. Detect semantic drift independent of serialized key order.
+- **F237** Generate random valid sequences combining USB leads, painted work, manual releases and interrupted travel. Shrink the first invariant violation.
+- **F238** Measure peak memory across ten Verdance reentries with mixed active events and completed construction. Separate cache warmup from retained game objects.
+- **F239** Compare identical seeded 15 percent runs across different frame and simulation step sizes. Trace the first divergence in mission outcomes or spend.
+- **F240** Construct a combined late-return soak with a full fleet, nearly clean districts and unfinished collectibles. Prove all remaining rewards and home routes stay reachable.

@@ -230,6 +230,8 @@ Independently reproduced five F001 failures (9dd4fccd) and two F006 failures (52
 
 **Walk265–267** Mac delta 78e41336 against eac1c823, SHA-256 1ba899e048a716c25bba9e9bb1311296c975e060b61aa616c2a0d3552bf75fbc. Reconstructed pack matched, rejected wrong input, 2,400-frame Linux headless release smoke reached the yard. Focused GUT 362/362 then 42/42. Native Mac and Windows checks remain open.
 
+**Fable wave three** F161–F240 are available in docs/FABLE_QUEUE.md. These are assignments, with no implied completion. Codex owns runtime changes and platform verification.
+
 ## How to verify a shared fix
 
 For each item, identify the affected family, trace the shared implementation and check for separate paths. Preserve intentional differences. Examples of coverage include
