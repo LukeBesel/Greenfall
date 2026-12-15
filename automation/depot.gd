@@ -134,8 +134,7 @@ func _physics_process(delta: float) -> void:
 			# scale's centre; standing at the bin did nothing (the reach was only the scale plate).
 			if _chute:
 				Pace.try_dump(patch, bin_world(), Pace.BIN_RADIUS)
-				if not Pace.dump_allowed():
-					Pace.bin_refused_hint(patch, bin_world())
+				Pace.bin_refused_hint(patch, bin_world())  # [frame-cpu] it checks dump_allowed itself (after its cheaper tests)
 	# Loose cubes on the pad get sucked in.
 	for n: Node in get_tree().get_nodes_in_group("junk_cube"):
 		var c: JunkCube = n

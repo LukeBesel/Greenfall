@@ -262,6 +262,10 @@ func _watch_sites(g: Object) -> void:
 	var add: Callable = func(i: int, p: SitePrefab) -> void:
 		if p == null or crew == null:
 			return
+		if sm.is_inside_tree() and BuildBudget.current == null:  # [perf] in play: a frame of its own, after the town's last build frame (12-18 ms)
+			await sm.get_tree().process_frame
+			if not is_instance_valid(p) or not p.is_inside_tree() or crew == null or sm.prefabs[i] != p:
+				return
 		var circ: Array = SphereObstacles.circles(p, crew.surface)
 		crew.set_obstacles("site%d" % i, circ)
 		if not p.rebuilt.is_connected(_on_site_rebuilt.bind(i, p)):

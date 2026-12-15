@@ -163,7 +163,7 @@ func build(p_layout: CityLayout, p_field: HexField, p_hub: int = 0, p_district: 
 	_cur = self
 	_style.seed = layout.seed_value * 31 + 4242
 	_pick_style()
-	await BuildBudget.check("dress:layer")  # [v5load]
+	await BuildBudget.check("dress:layer Base")  # [v5load]
 	await _begin("Base")
 	if not layout.wild and not skip_facades:  # [biomes]
 		_collect_facades()
@@ -189,23 +189,23 @@ func build(p_layout: CityLayout, p_field: HexField, p_hub: int = 0, p_district: 
 	await BuildBudget.check("dress:landmark")
 	_pick_landmark()
 	if biome == "" and HubLandmarks.has(_lm_kind):  # [v6yard] the kit model's geometry a frame ahead of its mesh
-		HubLandmarks.warm(_lm_kind, HubLandmarks.state_for_level(level), hub_index + 1, HubPlan.active_planet)
+		await HubLandmarks.prepare_async(_lm_kind, HubLandmarks.state_for_level(level), hub_index + 1, HubPlan.active_planet)  # [perf] on a worker where meshes may be made there
 		await BuildBudget.check("dress:landmark mesh")
 	_build_landmark()
 	await BuildBudget.check("dress:name_sign")
 	if level <= 1 and not start_base:
-		await BuildBudget.check("dress:layer")  # [v5load]
+		await BuildBudget.check("dress:layer Ruin")  # [v5load]
 		await _begin("Ruin")
 		await BuildBudget.check("dress:ruin")
 		await _build_ruin()
-	await BuildBudget.check("dress:layer")  # [v5load]
+	await BuildBudget.check("dress:layer Salvage")  # [v5load]
 	await _begin("Salvage")
 	_build_name_sign(false)  # [world2] no yard fence
-	await BuildBudget.check("dress:layer")  # [v5load]
+	await BuildBudget.check("dress:layer Lamps")  # [v5load]
 	await _begin("Lamps")  # [camp2] the pole lamps are part of the "Yard Lamps" Hub build
 	await BuildBudget.check("dress:pole_lamps")
 	_build_pole_lamps()
-	await BuildBudget.check("dress:layer")  # [v5load]
+	await BuildBudget.check("dress:layer Yard")  # [v5load]
 	await _begin("Yard")
 	await BuildBudget.check("dress:poles")
 	_build_poles()
@@ -218,20 +218,20 @@ func build(p_layout: CityLayout, p_field: HexField, p_hub: int = 0, p_district: 
 	if not layout.wild and not start_base:
 		await BuildBudget.check("dress:street_lines")
 		_build_street_lines()
-	await BuildBudget.check("dress:layer")  # [v5load]
+	await BuildBudget.check("dress:layer Future")  # [v5load]
 	await _begin("Future")
 	_build_pole_sleeves()  # [world2] the white panel fence is gone; the pole sleeves stay
 	await BuildBudget.check("dress:holo_sign")
 	_build_holo_sign()
 	await BuildBudget.check("dress:guide_lights")
 	_build_guide_lights()
-	await BuildBudget.check("dress:layer")  # [v5load]
+	await BuildBudget.check("dress:layer Thrive")  # [v5load]
 	await _begin("Thrive")
 	await BuildBudget.check("dress:planters")
 	_build_planters()
 	await BuildBudget.check("dress:drones")
 	await _build_drones()
-	await BuildBudget.check("dress:layer")  # [v5load]
+	await BuildBudget.check("dress:layer Beacon")  # [v5load]
 	await _begin("Beacon")
 	await BuildBudget.check("dress:beacon")
 	_build_beacon()

@@ -42,11 +42,13 @@ func build(c: BaseCharacter) -> void:
 	if bl.has(_garage):
 		var bt := Batch.new(c.rng.seed + 11)
 		_garage_block(c, bt, (bl[_garage] as Dictionary)["rect"])
+		await BuildBudget.check("site:character flush")  # [perf] geometry and meshes in separate frames
 		flush(c, bt, "garage")
 		await BuildBudget.check("site:character")
 	if bl.has(_park):
 		var bt := Batch.new(c.rng.seed + 17)
 		_park_block(c, bt, (bl[_park] as Dictionary)["rect"])
+		await BuildBudget.check("site:character flush")
 		flush(c, bt, "bus_park")
 	print("[base-look] bus_depot: garage on block %s, bus park on %s, %d solids" % [str(_garage), str(_park), c.foot.size()])
 
