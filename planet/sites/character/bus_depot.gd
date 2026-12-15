@@ -4,9 +4,16 @@ extends "res://planet/sites/character/town_look.gd"
 ## a fuel island on its apron; on the other a bus park, a row of buses, with shelters and a
 ## timetable board on its edge facing the yard. Faded, rusty and dark while broken; clean livery,
 ## lit signs and canopy when restored.
+## [V02] One bay, the third in local x (clear of the fuel island), is the one the depot comes back through
+## (bus_depot_bay.gd): asleep, its roller door hangs jammed askew over a dark bus; woken in play,
+## the door catches level and rolls up, the bay and the bench in front of it light, then the bus.
 
 var _garage: Vector2i = Vector2i(99, 99)
 var _park: Vector2i = Vector2i(99, 99)
+## [V02] The repaired bay (door, bench, bus): plays once on a live wake.
+var bay: BusDepotBay
+var _last_state: String = ""
+const BAY: int = 2  # which bay (local x order) is repaired: clear of the fuel island's canopy
 
 
 func plan(c: BaseCharacter) -> void:
@@ -99,10 +106,12 @@ func _garage_block(c: BaseCharacter, bt: Batch, r: Rect2) -> void:
 	b.box("paint:awn_red", Vector3(gw + 0.22, 0.14, 0.82), t * _x(Vector3(0, h - 0.95, z1 - 0.35)), 0.01)
 	# bay numbers: a lit lamp over each bay
 	for k: int in bays:
+		if k == BAY:
+			continue  # [V02] the repaired bay's lamp and door move: bus_depot_bay.gd
 		var x: float = -gw * 0.5 + (k + 0.5) * bw
 		b.box("dark_steel", Vector3(0.5, 0.2, 0.35), t * _x(Vector3(x, h - 1.2, z1 - 0.1)), 0.02)
 		b.box("trim:warm", Vector3(0.4, 0.04, 0.25), t * _x(Vector3(x, h - 1.31, z1 - 0.1)), 0.01)
-		# roller door: half down on two bays
+		# roller door: half down on one bay
 		if k == 1:
 			b.box("steel", Vector3(bw - 0.95, 1.4, 0.12), t * _x(Vector3(x, h - 1.75 - 0.7, z1 - 0.5)), 0.01, 2)
 	# sawtooth roof: ridges run front to back, so the street sees the teeth; the glazed faces of
@@ -126,6 +135,8 @@ func _garage_block(c: BaseCharacter, bt: Batch, r: Rect2) -> void:
 	# inside: a dark floor and buses nose out in two bays
 	b.box("dirt", Vector3(gw - 0.8, 0.03, gd - 0.8), t * _x(Vector3(0, 0.015, z0 + gd * 0.5)), 0.01)
 	for k: int in [0, 2, 3]:
+		if k == BAY:
+			continue  # [V02] the repaired bay's bus stands deep inside, behind its door (_make_bay)
 		var x: float = -gw * 0.5 + (k + 0.5) * bw
 		var zc: float = [z1 - 5.6, 0.0, z1 - 2.6, z1 - 0.2][k]  # one in, one half out, one on the apron
 		bus(c, bt, _site2(t, Vector3(x, 0, zc)), yaw, k)
@@ -138,6 +149,44 @@ func _garage_block(c: BaseCharacter, bt: Batch, r: Rect2) -> void:
 		c.solid(t * Vector3(x, 0, z1 - 0.35), Vector3(0.9, h, 0.7), yaw)
 	# apron: a fuel island to one side, the middle left open
 	fuel_island(c, bt, _site2(t, Vector3(-gw * 0.5 + 4.6, 0, z1 + 4.4)), yaw)
+	_make_bay(c, t, -gw * 0.5 + (BAY + 0.5) * bw, z1, bw - 0.9)
+
+
+## [V02] The repaired bay: its door, the bench in front and the bus behind (bus_depot_bay.gd).
+func _make_bay(c: BaseCharacter, t: Transform3D, x: float, z1: float, open_w: float) -> void:
+	var yaw: float = t.basis.get_euler().y
+	var bxf: Transform3D = t * Transform3D(Basis(), Vector3(x, 0, z1))
+	# The bus parked deep in the bay, nose to the door (its own mesh: its lights come on last).
+	var bbt := Batch.new(c.rng.seed + 23)
+	bus(c, bbt, _site2(t, Vector3(x, 0, z1 - 5.95)), yaw, 0)
+	var bus_mi: MeshInstance3D = c.add_kit(bbt.g("all"), Transform3D.IDENTITY)
+	bus_mi.name = "garage_baybus"
+	bay = BusDepotBay.new()
+	bay.name = "RepairedBay"
+	bay.open_w = open_w
+	bay.transform = bxf
+	c.add_child(bay)
+	bay.setup(PALETTE, c.rng.seed + 29, bus_mi)
+	var bb: Array = bay.bench_box()
+	c.solid(bxf * (bb[0] as Vector3), bb[1], yaw)
+	bay.show_broken()
+
+
+func set_state(c: BaseCharacter, state: String, level: int) -> void:
+	super.set_state(c, state, level)
+	# [V02] The bay: played once on a live broken -> powered change (the base woken in play); a load,
+	# a base streamed back in or a repeated update shows the settled pose at once.
+	if is_instance_valid(bay):
+		var powered: bool = state != "broken"
+		var live: bool = _last_state == "broken" and powered and bay.is_inside_tree()
+		bay.set_look(state, level)
+		if not powered:
+			bay.show_broken()
+		elif live:
+			bay.play()
+		elif not bay.playing:
+			bay.show_settled()
+	_last_state = state
 
 
 func _park_block(c: BaseCharacter, bt: Batch, r: Rect2) -> void:
