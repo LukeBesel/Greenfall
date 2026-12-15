@@ -855,7 +855,8 @@ func _bay_card(def: Dictionary) -> Dictionary:
 		var pilot := _patch()
 		if pilot and not pilot.carried.is_empty() and (unload or not GameState.can_afford_all({"cubes": cost.get("cubes", 0)})):
 			action = "sell"
-			why = tr("Carry your bale to the scale by the bin.") if pilot.carried.size() == 1 else tr("Sell bales at the scale for cubes.")
+			why = tr("Carry your bale to the scale by the bin.") if pilot.carried.size() == 1 and not bale_lesson_done() \
+				else tr("Sell bales at the scale for cubes.")
 		elif funded:
 			return def
 		elif GameState.can_afford_all({"parts": cost.get("parts", 0)}):
@@ -1472,6 +1473,7 @@ func _process(delta: float) -> void:
 	_full_float_t = maxf(0.0, _full_float_t - delta)
 	_bale_reminder(delta)
 	_hold = maxf(0.0, _hold - delta)
+	_parts_line_t += delta
 	_t -= delta
 	if _t > 0.0:
 		return
@@ -2780,6 +2782,11 @@ func _say_chapter(w: Wren) -> void:
 	_chapter_due = -1
 	if Chapters.entry(c).get("id") == "by_air" and (HubPlan.seen(plan_site(3)) or HubPlan.woken(plan_site(3))):
 		return  # A player who already scouted Gantry won't make the first orbit attempt.
+	if Chapters.entry(c).get("id") == "voice":
+		# [todo-guide] GF-035: WREN can only speak once the tower stands, so "Now a signal, so we
+		# can talk" always came AFTER her tower greeting and her plan home (clarity log 3.5 min,
+		# right after "No lift. The lift coil cracked..."). The card's chapter label marks it.
+		return
 	if Chapters.entry(c).get("id") == "off_ground" and HomewardDirector.of(world):
 		return  # The departure scene already names Ochre and its mirrors.
 	var l: String = Chapters.line(c)
@@ -2950,6 +2957,14 @@ var situation_price: bool = false
 var situation_kind: String = ""
 ## Bales sold before "Carry your bale to the scale by the bin." stops being said at home.
 const BALE_LINE_SALES: float = 3.0
+
+
+## [todo-guide] GF-178: "Carry your bale to the scale" is a lesson for the first few bales. After
+## that a saving card keeps one steady line ("Sell bales at the scale for cubes.") instead of
+## swapping lines every time Lumi lifts and sells a bale (the clarity log saw the card's line
+## change every 6-12 game seconds for whole minutes while saving for Juno and the first robot).
+static func bale_lesson_done() -> bool:
+	return float(GameState.stats.get("cubes_cashed", 0.0)) >= BALE_LINE_SALES
 ## The specific pickup Juno just offered can come after many hand sales.
 ## Only that one trip should interrupt cleanup, even in a pile of bales.
 var offered_bale: JunkCube
@@ -3202,19 +3217,36 @@ static func parts_only_short(price: Dictionary) -> bool:
 
 ## While the home crew earns the Workshop and Garden Row costs, show one
 ## action Lumi can take now. The trail stays on the cleanup, never a loose part.
+## [todo-guide] GF-178/GF-180: the line used to follow every flicker of the world (a robot
+## switching between carrying and cleaning, a metal piece coming into or out of reach): on
+## "Base to level 2" it changed every 5 game seconds for two minutes. A chosen line now holds
+## for PARTS_LINE_HOLD_S unless the dig signal comes up or Lumi's hands fill.
+const PARTS_LINE_HOLD_S: float = 12.0
+var _parts_line: String = ""
+var _parts_line_t: float = 0.0
+
+
 func _crew_parts_hint(p: Patch, f: HexField, only_parts: bool) -> String:
 	if f == null or not p.carried.is_empty() or p.prompt == "dig":
 		return ""
 	if part_signal_available():
 		signal_part = p.detector.target
 		return tr("Follow the signal and press [%s] to dig.") % Settings.glyph("interact")
+	var line := _crew_parts_pick(f, only_parts)
+	if line != _parts_line and not _parts_line.is_empty() and _parts_line_t < PARTS_LINE_HOLD_S:
+		return _parts_line
+	if line != _parts_line:
+		_parts_line = line
+		_parts_line_t = 0.0
+	return line
+
+
+func _crew_parts_pick(f: HexField, only_parts: bool) -> String:
 	var fleet := world.get("fleet") as SphereFleet
-	if fleet and fleet.crew:
-		for bot: Dictionary in fleet.crew.units:
-			if bot["mode"] in ["to_bale", "to_depot"]:
-				if metal_available():
-					return tr("Scoop metal for Parts while the crew sells bales.")
-				break
+	# Whether a robot is carrying a bale right now flips every few seconds; a crew with a
+	# Haul Bug sells bales the whole time.
+	if fleet and fleet.crew and fleet.crew_size("haul") > 0 and metal_available():
+		return tr("Scoop metal for Parts while the crew sells bales.")
 	if only_parts and metal_available():
 		return tr("Scoop up scrap metal for Parts.")
 	if target_hex >= 0 and HexSalvage.per_hex() > 0.0 and not GameState.orbit.get("hexes_paid", {}).has(str(target_hex)) and _hex_ok(target_hex):

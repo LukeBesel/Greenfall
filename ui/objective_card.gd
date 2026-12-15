@@ -465,7 +465,7 @@ func _set_texts(def: Dictionary, quoted: Variant = null) -> void:
 		t[1] = tr("Workbench") + "  ·  " + tr("Upgrades")
 	elif not big and def.get("id") in ["tower", "glim"] and not _price.is_empty() and Pace.baler_unlocked():
 		var pilot := objectives._patch()
-		if pilot and not pilot.carried.is_empty():
+		if pilot and not pilot.carried.is_empty() and not Objectives.bale_lesson_done():
 			t[1] = tr("Carry your bale to the scale by the bin.")
 		elif Currencies.missing("parts", float(_price.get("parts", 0))) > 0.0:
 			t[1] = tr("Dig up parts, or find them in trash.")

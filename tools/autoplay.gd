@@ -335,7 +335,7 @@ func update(delta: float) -> void:
 		_escape_t -= delta
 		_move = _escape_dir
 		return
-	if not (_do_tin(p) or _do_bench(p) or _do_shard(p) or _do_dump(p) or _do_deliver(p) or _do_pickup(p) or _do_dig(p) or _do_pet(p) or _do_garden(p)):
+	if not (_do_tin(p) or _do_bridge(p) or _do_bench(p) or _do_shard(p) or _do_dump(p) or _do_deliver(p) or _do_pickup(p) or _do_dig(p) or _do_pet(p) or _do_garden(p)):
 		_do_clean(p)
 	_watch_stuck(p, delta)
 
@@ -522,6 +522,42 @@ func _do_tin(p: Patch) -> bool:
 	if fs.near_tin(p.global_position) and _cooldown <= 0.0:
 		_interact = true
 		_cooldown = 1.0
+	return true
+
+
+## [todo-guide] The Wend Bridge (planet/bellford): the card's step "Repair the Wend Bridge" waits
+## for E at the bridge's west end. The bot never went there, so every autoplay run (and the guide
+## check, tools/check_guide.sh) stood on that card for the rest of the run. Walk to the controls
+## the beam marks and use them as soon as the west bank is clean and the Parts are there.
+var _bridge_t: float = 0.0
+
+
+func _do_bridge(p: Patch) -> bool:
+	if not Bellford.active() or Bellford.bridge_fixed() or Bellford.inst.bridge == null:
+		return false
+	var ob: Objectives = world.get("objectives") as Objectives
+	if ob == null or str(ob.current().get("id", "")) != "wend_repair":
+		return false
+	var b: Bellford = Bellford.inst
+	if float(b.shares["west"]) < b.west_needed() or not GameState.can_afford_all(b.cost()):
+		return false
+	if _bridge_t > 0.0:
+		_bridge_t -= _dt
+		return false
+	var at: Vector3 = Bellford.repair_spot()
+	if p.global_position.distance_to(at) < 3.0:
+		b.use()
+		_event("bridge", {"fixed": Bellford.bridge_fixed()})
+		if not Bellford.bridge_fixed():
+			_bridge_t = 20.0
+		return true
+	if _task != "bridge":
+		_set_task("bridge")
+	_go(p, at, 2.0)
+	if _task_t > 90.0:
+		print("[Autoplay] %.1f min  could not reach the bridge controls (%.0f m left)" % [_now() / 60.0, p.global_position.distance_to(at)])
+		_bridge_t = 60.0
+		_task_t = 0.0
 	return true
 
 
