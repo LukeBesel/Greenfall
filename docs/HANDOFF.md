@@ -3,7 +3,7 @@
 **Game-wide rule for every contributor.** Treat each [playthrough example](ROADMAP.md#mac-playthrough-notes--december-13) as a test case for a wider problem. Find every place the same behavior occurs, fix the shared cause where possible and verify the example plus a different case. Apply this to every feature, screen, input method, base and planet where relevant. Start on Verdance. Record coverage, exceptions and remaining checks in the [handoff](HANDOFF.md#how-to-verify-a-shared-fix).
 
 Current source is on [codex/planet-one](https://github.com/LukeBesel/Greenfall/tree/codex/planet-one).
-The latest private Mac patch [a8d16185](https://github.com/LukeBesel/Greenfall/commit/a8d1618579e033216e1a06d3d8cb25f2e8517728) includes camera and focus changes, Codex discovery, the west bank, persistent goals, Juno, CD guidance and Keepsakes.
+The latest private Mac patch [9031a385](https://github.com/LukeBesel/Greenfall/commit/9031a3856b351d03a84e23f30c3b87bfc63b2981) includes a8d16185 and the shore, wildlife, yard, cleanup and command changes below.
 Apply it to the **original eac1c823** app. Keep the resulting copy separate and back up saves before testing. The [Dec 9 notes](HANDOFF_2026-12-09.md)
 are historical. Their branch, update script and integration instructions are obsolete here.
 
@@ -115,6 +115,8 @@ Only a fresh Verdance landing sets wend_local_route. Continue retains the origin
 **Walk122 · recovered ground** Adopted Claude 8436a0d1. Junk landmarks clear through manual and crew paths. Selected scenery remains. Restored distant yards omit crates and barrels. Seven suites passed 34 tests including stove removal and scenery retention. Revisit the green shoreline at night on Mac to confirm the rendered result.
 
 **Walk123 and 124b · command and routing** Adapted Claude ad7b16e5 and the panel reservation from 5401a7e5. Keep the cyan return bearing during outward trips, suppress it inside 65 m and for overlapping home goals. Juno explains count limits and immediately clears a refusal on a successful change. Haul Bug bonus capacity capped at 2× fork size. 129 crew and progression tests passed, simulated readiness 226.2 and 233.1 min. Another 40 route tests passed. All six translations checked. Still measure early Haul Bug balance, the first hire wait and real playtime on Mac.
+
+**Mac update 9031a385 and Walk126.** SHA-256 611ae4f887354ec105c7225d4b920ce79ee53a3b9105e6bf934829cabaef031f. Verified ZIP, shell syntax, executable mode, wrong-base rejection and rebuilt pack digest. Headless Linux release ran 2400 frames on fresh Verdance without intro, loader 13.1 s with a 448 ms build frame. Mac launch, graphics, audio and actual walkthrough remain open. 44 tests passed. Controlled two-minute backlog of 30 local bales with no manual trips or new production yielded 0 vs 6 bales/min and 0 vs 18.75 cubes/min with one starting driver, leaving 18 bales. Does not establish player balance with live production.
 
 ## How to verify a shared fix
 

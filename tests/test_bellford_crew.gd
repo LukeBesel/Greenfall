@@ -1018,3 +1018,32 @@ func test_skimmer_lines_avoid_both_bridge_entrances() -> void:
 			assert_false(crew.crossing.on_deck(box.dir))
 			assert_ne(int(globe.cells.state[box.cell]), 5)
 			assert_true(crew.can_haul(home, box.cell))
+
+
+## Compare the exact same local pile before and after hiring a starter
+## driver. No player input, so the leftovers are available manual trips.
+func test_starter_driver_local_backlog_and_manual_headroom() -> void:
+	var upgrades := GameState.upgrades
+	GameState.upgrades = {}
+	var pile := []
+	for cell: int in globe.grid.cells_around(home, 4):
+		if globe.grid.distance_m(home, cell) < 35.0 or globe.cells.state[cell] == 5:
+			continue
+		pile.append({"cell": cell, "value": 10.0, "raw": 10.0})
+		if pile.size() == 30:
+			break
+	assert_eq(pile.size(), 30)
+	for drivers: int in [0, 1]:
+		crew.from_dict({"bales": pile.duplicate(true)})
+		if drivers:
+			crew.spawn("haulbug", 0, home)
+		crew.run_far(120.0, 0.5)
+		var sold := int(crew.units[0].log.hauled) if drivers else 0
+		var loaded := (crew.units[0].carry as Array).size() if drivers else 0
+		print("[starter-driver] drivers=", drivers, " sales/min=", sold / 2.0, " cubes/min=", crew.cashed / 2.0, " uncollected=", crew.bales.size(), " carried=", loaded)
+		assert_eq(sold + loaded + crew.bales.size(), pile.size())
+		assert_almost_eq(crew.cashed, sold * 10.0 * Hub.trade_mult(), 0.001)
+		if drivers:
+			assert_gt(sold, 0)
+			assert_gt(crew.bales.size(), 0)
+	GameState.upgrades = upgrades
