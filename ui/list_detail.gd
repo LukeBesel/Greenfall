@@ -777,14 +777,20 @@ func _fit_picture() -> void:
 	if _d_pic == null or _d_pic_want == null:
 		return
 	var rest: float = _detail.get_combined_minimum_size().y  # everything but the picture, icon shown
-	var room: float = scroll.size.y - rest - float(_detail.get_theme_constant("separation")) - 4.0
+	# [machines3] The detail panel hugs its content (_fit_detail): the picture may take what the
+	# pane could grow to, the body's height less the button foot and the panel's margins.
+	var pane: float = scroll.size.y
+	if _body != null and _foot != null:
+		pane = maxf(pane, _body.size.y - _foot.get_combined_minimum_size().y - 14.0 * 2.0 - 12.0)
+	var room: float = pane - rest - float(_detail.get_theme_constant("separation")) - 4.0
 	if room < 56.0:
 		return
 	_d_icon_box.visible = false
 	_d_pic.texture = _d_pic_want
 	_d_pic.modulate = Color(0.55, 0.55, 0.55) if _d_pic_locked else Color.WHITE
-	_d_pic.custom_minimum_size = Vector2(0, minf(room, 260.0))
+	_d_pic.custom_minimum_size = Vector2(0, minf(room, 220.0))
 	_d_pic.visible = true
+	_fit_detail()  # the pane grows to hold it
 
 
 ## True when the detail pane shows everything without scrolling (tools/ui_audit_run.gd: with a

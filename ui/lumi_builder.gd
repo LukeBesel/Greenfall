@@ -208,7 +208,9 @@ func _build() -> void:
 
 func _foot_btn(text: String, pad: String, cb: Callable) -> Button:
 	var b := Button.new()
-	b.text = text if pad == "" else "%s  (%s)" % [text, pad]
+	b.text = text
+	if pad != "":  # [machines3] the controller's button only on a controller (a keyboard has no Y)
+		Settings.bind_text(b, func() -> String: return "%s  (%s)" % [text, pad] if Settings.last_input_pad else text)
 	b.custom_minimum_size = Vector2(0, 34)
 	b.focus_mode = Control.FOCUS_ALL
 	b.pressed.connect(cb)
