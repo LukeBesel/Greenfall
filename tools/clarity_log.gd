@@ -145,7 +145,10 @@ func _bin_check() -> void:
 ## [calm] Counts a message that reached the screen; BURST_AT or more inside BURST_WINDOW_S is a burst
 ## (the bar shows them one after another for that long: nothing calm about it). One line per burst.
 func _message() -> void:
-	var now: float = _minutes() * 60.0
+	# On the bar's own clock (frame time, as ui/subtitles.gd paces its holds and gaps), not the
+	# play-time stat: on a slow runner the two drift apart and paced messages looked bunched
+	# (a burst fault on CI only).
+	var now: float = _bar_clock
 	_msg_t.append(now)
 	while not _msg_t.is_empty() and now - _msg_t[0] > BURST_WINDOW_S:
 		_msg_t.remove_at(0)
@@ -168,7 +171,11 @@ func _say(s: String) -> void:
 	print("[clarity] %5.1f min  %s" % [_minutes(), s.replace("\n", " / ")])
 
 
+var _bar_clock: float = 0.0
+
+
 func _process(delta: float) -> void:
+	_bar_clock += delta
 	if world == null:
 		return
 	if not _wren_hooked:

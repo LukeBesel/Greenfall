@@ -19,7 +19,8 @@ timeout -k 30 900 godot --headless --path . -- --orbit --no-intro --clarity-log 
 	--quit-after=600 --save-dir="$DIR" >"$LOAD" 2>&1 || { echo "[guide] FAIL the loaded run exited $?"; code=1; }
 for f in "$LOG" "$LOAD"; do
 	if grep -q "SCRIPT ERROR" "$f"; then echo "[guide] FAIL script error in $f"; grep -m3 -A2 "SCRIPT ERROR" "$f"; code=1; fi
-	if grep -q "FAULT(" "$f"; then echo "[guide] FAIL faults in $f:"; grep -m12 "FAULT(" "$f"; code=1; fi
+	if grep -q "FAULT(" "$f"; then echo "[guide] FAIL faults in $f:"; grep -m12 "FAULT(" "$f"; code=1
+		echo "[guide] what led up to each (orbit-perf lines left out):"; grep -v "orbit-perf" "$f" | grep -m4 -B25 "FAULT("; fi
 	grep "\[clarity\].* guide: [0-9]* faults" "$f" | tail -n 1
 done
 grep -q "\[clarity\].* guide: [0-9]* faults" "$LOG" || { echo "[guide] FAIL the played run wrote no guide summary"; code=1; }
