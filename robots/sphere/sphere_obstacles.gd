@@ -17,9 +17,17 @@ const STEP_M: float = 3.0
 static func circles(root: Node3D, surface: SphereSurface) -> Array:
 	var out: Array = []
 	var yard := root as SitePrefab
-	var sliced: StaticBody3D = yard.body if yard and yard.planet_id == "ochre" else null
+	# [todo-qa] Every prefab planet's SiteBody is cut at robot height, not only Ochre's: its
+	# trimeshes are whole batched meshes (a kit's railings, crates and pad dressing in one), and a
+	# box round one tiled the whole 21 m pad with circles. Idle Haul Bugs then stood "inside" the
+	# pad at Tidewell, Rime and Anvil bases (--walk-stations=all), and routes kept off the yard.
+	var cut_all: bool = yard != null and yard.planet_id != "" and yard.planet_id != "verdance"
+	var sliced: StaticBody3D = yard.body if cut_all else null
+	var to_root: Transform3D = root.global_transform.affine_inverse() if root.is_inside_tree() else Transform3D.IDENTITY
 	var walls: Dictionary = {}
 	for b: Node in root.find_children("*", "StaticBody3D", true, false):
+		if b.is_in_group("ground"):  # [todo-qa] a base's own terrain (Rime's drifts) is walked on, not round
+			continue
 		for c: Node in (b as Node).get_children():
 			var cs: CollisionShape3D = c as CollisionShape3D
 			if cs == null or cs.shape == null or cs.disabled:
@@ -28,6 +36,10 @@ static func circles(root: Node3D, surface: SphereSurface) -> Array:
 				# SiteBody is at the prefab origin. Cut in its local upright frame,
 				# even for the digger's tilted bucket wheel.
 				_wall_tiles(cs.transform * (cs.shape as ConcavePolygonShape3D).get_faces(), walls)
+				continue
+			if cut_all and cs.shape is ConcavePolygonShape3D and cs.is_inside_tree():
+				# A builder's own trimesh is cut the same way: boxed, one big mesh tiles the yard.
+				_wall_tiles((to_root * cs.global_transform) * (cs.shape as ConcavePolygonShape3D).get_faces(), walls)
 				continue
 			var ab: AABB = _shape_aabb(cs.shape)
 			if ab.size == Vector3.ZERO:
