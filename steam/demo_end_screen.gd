@@ -49,7 +49,7 @@ func _ready() -> void:
 	var head := UITheme.label(lead, 20, UITheme.CREAM)
 	head.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(head)
-	var body := UITheme.label(tr("In the full game Lumi builds the base up to level 5, plants whole districts until they thrive, grows them into a bright future city, and flies rockets to dozens of bases across the planet. Your demo progress carries over."), 15, UITheme.MUTED)
+	var body := UITheme.label(tr("In the full game Lumi builds the base up to level 5, wakes the old bases across Verdance, and flies on to four more worlds to bring the Settlers home. Your demo progress carries over."), 15, UITheme.MUTED)
 	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(body)
 
