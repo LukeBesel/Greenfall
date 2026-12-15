@@ -111,6 +111,7 @@ func build(c: BaseCharacter) -> void:
 	_crane(c, ac + Vector2(cx, face_z * 7.6), atan2(fa.x - (ac.x + cx), fa.y - (ac.y + face_z * 7.6)), 40)
 	await BuildBudget.check("site:character")
 	_hoarding(c, ar, face_z)
+	await BuildBudget.check("site:character")
 	_materials(c, ar, face_z)
 	if _b.x != 99:
 		var br: Rect2 = _rect(c, _b)

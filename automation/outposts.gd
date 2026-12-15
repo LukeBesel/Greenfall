@@ -69,7 +69,7 @@ func setup() -> void:
 		else:
 			o.global_position = spots[i]["pos"]
 			o.rotation.y = float(spots[i]["yaw"])
-		o.setup(i, int(lv[i]), world)
+		await o.setup(i, int(lv[i]), world)
 		items.append(o)
 		if _globe:
 			_clear_heaps(o, i)

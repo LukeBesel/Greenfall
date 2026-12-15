@@ -102,14 +102,10 @@ func setup(p_world: Node, globe: OrbitPlanet) -> void:
 	grid = globe.grid
 	terrain = globe.terrain
 	var bm := ShaderMaterial.new()
-	var bs := Shader.new()
-	bs.code = BUTTERFLY
-	bm.shader = bs
+	bm.shader = ShaderWarmup.shared_shader(BUTTERFLY)  # [stutter] one compile per session, warmed at load
 	_bfly = _mmi("Butterflies", _wing_mesh(), bm)
 	_fmat = ShaderMaterial.new()
-	var fs := Shader.new()
-	fs.code = FIREFLY
-	_fmat.shader = fs
+	_fmat.shader = ShaderWarmup.shared_shader(FIREFLY)
 	var q := QuadMesh.new()
 	q.size = Vector2(0.16, 0.16)
 	_ffly = _mmi("Fireflies", q, _fmat)

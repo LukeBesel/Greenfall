@@ -40,6 +40,10 @@ func _ready() -> void:
 		var bw := BldWatch.new()
 		bw.setup(so)
 		add_child(bw)
+	if DevHooks.has("town-probe"):  # [perf] each hub town's build in play, frame by frame (tools/town_probe.gd)
+		var tp := TownProbe.new()
+		tp.setup(so)
+		add_child(tp)
 	if DevHooks.has("orbit-reload"):
 		_reload_check.call_deferred()
 	if DevHooks.has("orbit-fauna-perf"):

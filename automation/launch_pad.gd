@@ -246,9 +246,7 @@ func _build() -> void:
 
 func _chase() -> ShaderMaterial:
 	var m := ShaderMaterial.new()
-	var sh := Shader.new()
-	sh.code = CHASE_SHADER
-	m.shader = sh
+	m.shader = ShaderWarmup.shared_shader(CHASE_SHADER)  # [stutter] one compile per session, warmed at load
 	return m
 
 
