@@ -362,6 +362,7 @@ func delete_save(s: int = -1) -> void:
 	if FileAccess.file_exists(path):
 		DirAccess.remove_absolute(path)
 		SteamService.on_deleted(path)  # [steam]
+	SaveThumb.remove_for(path)  # [menus] its picture on the Profiles page (systems/save_thumb.gd)
 
 
 ## The save written before the current one stays next to it as <name>.bak: what load_game and the

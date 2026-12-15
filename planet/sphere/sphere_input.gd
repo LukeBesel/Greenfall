@@ -80,13 +80,13 @@ static func _jb(b: JoyButton) -> InputEvent:
 ## y. `relative` is measured on the stretched 1280x720 canvas: full screen at 1440p halved the turn
 ## for the same hand movement and a 150% interface scale cut it by a third. A motion made in code
 ## with only `relative` set still counts.
-static func mouse_look(m: InputEventMouseMotion, inv: float) -> Vector2:
+static func mouse_look(m: InputEventMouseMotion, inv: float, invx: float = 1.0) -> Vector2:
 	var d: Vector2 = m.screen_relative
 	if d == Vector2.ZERO:
 		d = m.relative
 	else:
 		d /= maxf(DisplayServer.screen_get_scale(), 1.0)
-	return Vector2(d.x, d.y * inv)
+	return Vector2(d.x * invx, d.y * inv)  # [menus] invx: Invert look X
 
 
 func _init() -> void:
