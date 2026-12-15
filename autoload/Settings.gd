@@ -92,6 +92,8 @@ var colorblind: bool:
 ## True when the most recent input came from a controller (prompt glyphs follow it).
 var last_input_pad: bool = false
 var reduced_motion: bool = false
+## [a11y] Short captions for sounds that matter ("[locator ping, left]"), ui/sound_captions.gd.
+var sound_captions: bool = false
 var hold_to_scoop: bool = true  # false = toggle
 var master_volume: float = 0.9
 var sfx_volume: float = 0.9
@@ -191,6 +193,8 @@ func _a11y_arg(a: String) -> void:
 			colorblind_mode = maxi(0, ["", "protan", "deutan", "tritan"].find(v.left(6))) if v != "" else ColorblindPalette.Mode.DEUTERANOPIA
 		"reduced-motion":
 			reduced_motion = true
+		"sound-captions":
+			sound_captions = true
 		"subtitle-size":
 			subtitle_size = clampi(int(v), 0, SubtitleSize.EXTRA_LARGE)
 		"subtitle-backing":
@@ -348,6 +352,7 @@ func save_settings() -> void:
 	cfg.set_value("subtitles", "size", subtitle_size)
 	cfg.set_value("subtitles", "background", subtitle_background)  # older builds read this one
 	cfg.set_value("subtitles", "backing", subtitle_backing)  # [a11y]
+	cfg.set_value("subtitles", "sound_captions", sound_captions)  # [a11y]
 	for action: String in _overrides:
 		var evs: Array = []
 		for ev: InputEvent in _overrides[action]:
@@ -421,6 +426,7 @@ func load_settings() -> void:
 				_set_events(action, evs)
 	_drop_space_from_old_scoop()
 	reduced_motion = _flag(cfg, "feel", "reduced_motion", reduced_motion)
+	sound_captions = _flag(cfg, "subtitles", "sound_captions", sound_captions)
 	hold_to_scoop = _flag(cfg, "controls", "hold_to_scoop", hold_to_scoop)
 	mouse_sensitivity = clampf(_num(cfg, "controls", "mouse_sensitivity", mouse_sensitivity), 0.001, 0.008)  # the slider's range: 0 or less and the camera cannot be turned
 	invert_y = _flag(cfg, "controls", "invert_y", invert_y)

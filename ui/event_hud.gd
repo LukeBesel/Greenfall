@@ -248,7 +248,7 @@ static func tier_color(tier: int, max_tier: int) -> Color:
 
 
 func flash() -> void:
-	if Settings.reduced_motion:  # [a11y] no full-screen flash
+	if Settings.reduced_motion or not Calm.flash_gate():  # [a11y] no full-screen flash; never 4 in a second
 		return
 	_flash.color.a = 0.85
 	var tw := create_tween()

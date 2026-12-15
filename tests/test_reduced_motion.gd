@@ -126,3 +126,29 @@ func _function_body(path: String, fn_name: String) -> String:
 		if fn[0] == fn_name:
 			return "\n".join(fn[2])
 	return ""
+
+
+## [a11y] Flash limits (PR 83 review; WCAG 2.2 three flashes): a fourth flash inside a second is
+## skipped, the window opens again after a second, and a light burst is soft under Reduced motion.
+func test_never_more_than_three_flashes_a_second() -> void:
+	Calm.reset_flashes()
+	assert_true(Calm.flash_gate(10.0))
+	assert_true(Calm.flash_gate(10.2))
+	assert_true(Calm.flash_gate(10.4))
+	assert_false(Calm.flash_gate(10.6), "a fourth inside one second")
+	assert_true(Calm.flash_gate(11.05), "a second after the first, room again")
+	Calm.reset_flashes()
+	var was: bool = Settings.reduced_motion
+	Settings.reduced_motion = true
+	assert_almost_eq(Calm.burst_k(), Calm.FLASH_3D_STILL, 0.001)
+	Settings.reduced_motion = false
+	Calm.reset_flashes()
+	assert_eq(Calm.burst_k(), 1.0)
+	Settings.reduced_motion = was
+	Calm.reset_flashes()
+
+
+func test_every_big_flash_asks_the_gate() -> void:
+	for f: String in ["res://ui/event_hud.gd", "res://ui/photo_mode.gd", "res://story/space_stage.gd", "res://story/intro.gd"]:
+		var src: String = FileAccess.get_file_as_string(f)
+		assert_true(src.contains("Calm.flash_gate()") or src.contains("Calm.burst_k()"), f)

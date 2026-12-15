@@ -904,7 +904,7 @@ func capture() -> String:
 	print("[photo] saved %s (%dx%d)" % [abs_path, img.get_width(), img.get_height()])
 	Audio.play("click", 0.55, -4.0)
 	if _flash:
-		_flash.color.a = Calm.flash(0.35)  # [a11y] no white flash under Reduced motion
+		_flash.color.a = Calm.flash(0.35) if Calm.flash_gate() else 0.0  # [a11y] fast captures: never 4 flashes in a second  # [a11y] no white flash under Reduced motion
 		create_tween().tween_property(_flash, "color:a", 0.0, 0.35)
 	if _panel:
 		_panel.flash_capture()
