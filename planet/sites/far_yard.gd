@@ -557,6 +557,11 @@ func _block(i: int) -> void:
 	if crew == null or root == null or crew.surface == null:
 		return
 	crew.set_obstacles("faryard%d" % i, SphereObstacles.circles(root, crew.surface))
+	# [todo-qa] Haul Bugs unload at the scale where it stands: a prefab planet's layout moves the
+	# depot off the fixed spot the crew is set up with (site-local 5, 3: 8 m off on two Tidewell bases).
+	var dep: Depot = _depots.get(i) as Depot
+	if dep and dep.is_inside_tree():
+		crew.depot_points[int(sm.sites[i]["cell"])] = crew.surface.up_at(dep.global_position)
 
 
 ## [art-bases] The deck-edge lenses of base i's pad (OutpostPad.power_pad): on once its workbench is awake.
