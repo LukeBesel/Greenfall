@@ -127,7 +127,8 @@ msgstr "Linsenansicht"
 msgid "Codex"
 msgstr "Kodex"
 
-#: autoload/Settings.gd:20 systems/tunes.gd:743 ui/fabricator_panel.gd:305
+#: autoload/Settings.gd:20 systems/tunes.gd:743 ui/extras_panel.gd:283
+#: ui/fabricator_panel.gd:305
 msgid "Pause"
 msgstr "Pause"
 
@@ -4093,7 +4094,7 @@ msgstr "Blühend"
 msgid "Base level 5"
 msgstr "Basis Stufe 5"
 
-#: systems/extras/album.gd:237
+#: systems/extras/album.gd:249
 msgid "Album: an \"after\" picture of %s (%s)."
 msgstr "Album: ein „Nachher“-Bild von %s (%s)."
 
@@ -5812,85 +5813,94 @@ msgstr "ANDENKEN"
 msgid "%s / %s  switch tabs"
 msgstr "%s / %s  Tabs wechseln"
 
-#: ui/extras_panel.gd:238
+#: ui/extras_panel.gd:247
 msgid "DISTRICTS"
 msgstr "VIERTEL"
 
-#: ui/extras_panel.gd:240
+#: ui/extras_panel.gd:249
 msgid "Lumi takes a picture of each base on arrival, and \"after\" pictures as it gets clean."
 msgstr "Lumi macht bei der Ankunft ein Bild von jeder Basis und „Nachher“-Bilder, wenn sie sauber wird."
 
-#: ui/extras_panel.gd:244
+#: ui/extras_panel.gd:253
 msgid "Before only"
 msgstr "Nur vorher"
 
-#: ui/extras_panel.gd:252
+#: ui/extras_panel.gd:261
 msgid "PHOTOS  ·  %d"
 msgstr "FOTOS  ·  %d"
 
-#: ui/extras_panel.gd:264
+#: ui/extras_panel.gd:273
 msgid "Photo"
 msgstr "Foto"
 
-#: ui/extras_panel.gd:273
+#: ui/extras_panel.gd:282
 msgid "Photos you take in photo mode show up here."
 msgstr "Fotos aus dem Fotomodus erscheinen hier."
 
-#: ui/extras_panel.gd:277 ui/photo_panel.gd:59
+#: ui/extras_panel.gd:283 ui/pause_menu.gd:107 ui/pause_menu.gd:115
+#: ui/pause_menu.gd:117
+msgid "Photo mode  [%s]"
+msgstr "Fotomodus  [%s]"
+
+#: ui/extras_panel.gd:287 ui/photo_panel.gd:59
 msgid "PHOTO MODE"
 msgstr "FOTOMODUS"
 
-#: ui/extras_panel.gd:287
+#: ui/extras_panel.gd:297 ui/extras_panel.gd:425
+msgid "No picture yet"
+msgstr "Noch kein Bild"
+
+#: ui/extras_panel.gd:301
 msgid "No pictures yet."
 msgstr "Noch keine Bilder."
 
-#: ui/extras_panel.gd:298
+#: ui/extras_panel.gd:312
 msgid "BEFORE"
 msgstr "VORHER"
 
-#: ui/extras_panel.gd:317
+#: ui/extras_panel.gd:325
+msgid "A district picture is missing. You can still take your own photos in Photo mode."
+msgstr "Ein Bezirksbild fehlt. Im Fotomodus kannst du selbst Fotos machen."
+
+#: ui/extras_panel.gd:332
 msgid "not yet"
 msgstr "noch nicht"
 
-#: ui/extras_panel.gd:327
+#: ui/extras_panel.gd:342
 msgid "The \"after\" picture comes when the land round the base is half clean."
 msgstr "Das „Nachher“-Bild kommt, wenn das Land um die Basis halb aufgeräumt ist."
 
-#: ui/extras_panel.gd:333
+#: ui/extras_panel.gd:348
 msgid "CARETAKERS  ·  %d"
 msgstr "GÄRTNER  ·  %d"
 
-#: ui/extras_panel.gd:334
+#: ui/extras_panel.gd:349
 msgid "Garden bonus: plants grow %d%% faster (up to %d%%)."
 msgstr "Gartenbonus: Pflanzen wachsen %d%% schneller (bis zu %d%%)."
 
-#: ui/extras_panel.gd:337
+#: ui/extras_panel.gd:352
 msgid "No one has retired yet. Old or Mk I-II robots can retire here; they'll look after the nursery garden at the base."
 msgstr "Noch ist niemand in Rente. Alte Roboter oder Mk I-II können hier in Rente gehen; sie kümmern sich dann um den Gärtnereigarten an der Basis."
 
-#: ui/extras_panel.gd:346
+#: ui/extras_panel.gd:361
 msgid "RETIRE A ROBOT"
 msgstr "ROBOTER IN RENTE SCHICKEN"
 
-#: ui/extras_panel.gd:348
+#: ui/extras_panel.gd:363
 msgid "Retiring gives a few parts back, and the robot keeps its name and personality in the nursery."
 msgstr "Die Rente gibt ein paar Teile zurück, und der Roboter behält in der Gärtnerei Namen und Persönlichkeit."
 
-#: ui/extras_panel.gd:350
+#: ui/extras_panel.gd:365
 msgid "No robots at this base."
 msgstr "Keine Roboter an dieser Basis."
 
-#: ui/extras_panel.gd:357
+#: ui/extras_panel.gd:372
 msgid "Press again to retire (+%d parts)"
 msgstr "Nochmal drücken für die Rente (+%d Teile)"
 
-#: ui/extras_panel.gd:357
+#: ui/extras_panel.gd:372
 msgid "Retire  (+%d parts)"
 msgstr "In Rente  (+%d Teile)"
-
-#: ui/extras_panel.gd:406
-msgid "No picture yet"
-msgstr "Noch kein Bild"
 
 #: ui/fabricator_panel.gd:53
 msgid "Likely yard · %s"
@@ -7002,10 +7012,6 @@ msgstr "Nintendo Switch"
 #: ui/pad_glyphs.gd:12
 msgid "Generic"
 msgstr "Generisch"
-
-#: ui/pause_menu.gd:107 ui/pause_menu.gd:115 ui/pause_menu.gd:117
-msgid "Photo mode  [%s]"
-msgstr "Fotomodus  [%s]"
 
 #: ui/pause_menu.gd:119 ui/pause_menu.gd:125 ui/pause_menu.gd:127
 #: ui/pause_menu.gd:258

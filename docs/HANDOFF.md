@@ -98,6 +98,8 @@ Only a fresh Verdance landing sets wend_local_route. Continue retains the origin
 
 **After 3a9f190f · Juno and CDs.** On the first disc, teach its origin and the replay and track controls. Pause shows Radio until Juno joins, then Juno. Repair and world finds use the queued introduction with the live shortcut. Damaged pickups warn before playback and keep the safe default. The Locker owns cosmetics. Eight GUT scripts passed 159 tests and 4,949 assertions. Check small Mac screens, remapping during discovery and a real controller before signing off.
 
+**Keepsakes after a0fcede8.** Use the initial site transform for consistent planet shots. Detect uniform old frames without rewriting player files. Compare only two usable captures. Show the surviving shot, Photo mode path and empty state if needed. Rapid panel changes no longer focus detached controls. GUT extras and photo_mode passed 18 tests and 369 assertions without engine errors. Still check actual Metal readback after a new landing, travel and save reload. Missing historical frames cannot be recreated from already cleared land.
+
 ## How to verify a shared fix
 
 For each item, identify the affected family, trace the shared implementation and check for separate paths. Preserve intentional differences. Examples of coverage include

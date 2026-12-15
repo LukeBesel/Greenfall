@@ -124,7 +124,8 @@ msgstr "[Ļéñš vîéŵ ~]"
 msgid "Codex"
 msgstr "[Çôðéx ~]"
 
-#: autoload/Settings.gd:20 systems/tunes.gd:743 ui/fabricator_panel.gd:305
+#: autoload/Settings.gd:20 systems/tunes.gd:743 ui/extras_panel.gd:283
+#: ui/fabricator_panel.gd:305
 msgid "Pause"
 msgstr "[Þàûšé ~]"
 
@@ -4090,7 +4091,7 @@ msgstr "[Ţĥŕîvîñĝ ~]"
 msgid "Base level 5"
 msgstr "[Bàšé ļévéļ 5 ~]"
 
-#: systems/extras/album.gd:237
+#: systems/extras/album.gd:249
 msgid "Album: an \"after\" picture of %s (%s)."
 msgstr "[Àļbûm: àñ \"àƒţéŕ\" þîçţûŕé ôƒ %s (%s). ~~~~~~~~~~]"
 
@@ -5809,85 +5810,94 @@ msgstr "[ĶÉÉÞŠÀĶÉŠ ~]"
 msgid "%s / %s  switch tabs"
 msgstr "[%s / %s  šŵîţçĥ ţàbš ~~~~]"
 
-#: ui/extras_panel.gd:238
+#: ui/extras_panel.gd:247
 msgid "DISTRICTS"
 msgstr "[ÐÎŠŢŔÎÇŢŠ ~]"
 
-#: ui/extras_panel.gd:240
+#: ui/extras_panel.gd:249
 msgid "Lumi takes a picture of each base on arrival, and \"after\" pictures as it gets clean."
 msgstr "[Ļûmî ţàķéš à þîçţûŕé ôƒ éàçĥ bàšé ôñ àŕŕîvàļ, àñð \"àƒţéŕ\" þîçţûŕéš àš îţ ĝéţš çļéàñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/extras_panel.gd:244
+#: ui/extras_panel.gd:253
 msgid "Before only"
 msgstr "[Béƒôŕé ôñļý ~]"
 
-#: ui/extras_panel.gd:252
+#: ui/extras_panel.gd:261
 msgid "PHOTOS  ·  %d"
 msgstr "[ÞĤÔŢÔŠ  ·  %d ~~]"
 
-#: ui/extras_panel.gd:264
+#: ui/extras_panel.gd:273
 msgid "Photo"
 msgstr "[Þĥôţô ~]"
 
-#: ui/extras_panel.gd:273
+#: ui/extras_panel.gd:282
 msgid "Photos you take in photo mode show up here."
 msgstr "[Þĥôţôš ýôû ţàķé îñ þĥôţô môðé šĥôŵ ûþ ĥéŕé. ~~~~~~~~~~~~]"
 
-#: ui/extras_panel.gd:277 ui/photo_panel.gd:59
+#: ui/extras_panel.gd:283 ui/pause_menu.gd:107 ui/pause_menu.gd:115
+#: ui/pause_menu.gd:117
+msgid "Photo mode  [%s]"
+msgstr "[Þĥôţô môðé  [%s] ~~~]"
+
+#: ui/extras_panel.gd:287 ui/photo_panel.gd:59
 msgid "PHOTO MODE"
 msgstr "[ÞĤÔŢÔ MÔÐÉ ~]"
 
-#: ui/extras_panel.gd:287
+#: ui/extras_panel.gd:297 ui/extras_panel.gd:425
+msgid "No picture yet"
+msgstr "[Ñô þîçţûŕé ýéţ ~~]"
+
+#: ui/extras_panel.gd:301
 msgid "No pictures yet."
 msgstr "[Ñô þîçţûŕéš ýéţ. ~~~]"
 
-#: ui/extras_panel.gd:298
+#: ui/extras_panel.gd:312
 msgid "BEFORE"
 msgstr "[BÉFÔŔÉ ~]"
 
-#: ui/extras_panel.gd:317
+#: ui/extras_panel.gd:325
+msgid "A district picture is missing. You can still take your own photos in Photo mode."
+msgstr "[À ðîšţŕîçţ þîçţûŕé îš mîššîñĝ. Ýôû çàñ šţîļļ ţàķé ýôûŕ ôŵñ þĥôţôš îñ Þĥôţô môðé. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: ui/extras_panel.gd:332
 msgid "not yet"
 msgstr "[ñôţ ýéţ ~]"
 
-#: ui/extras_panel.gd:327
+#: ui/extras_panel.gd:342
 msgid "The \"after\" picture comes when the land round the base is half clean."
 msgstr "[Ţĥé \"àƒţéŕ\" þîçţûŕé çôméš ŵĥéñ ţĥé ļàñð ŕôûñð ţĥé bàšé îš ĥàļƒ çļéàñ. ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/extras_panel.gd:333
+#: ui/extras_panel.gd:348
 msgid "CARETAKERS  ·  %d"
 msgstr "[ÇÀŔÉŢÀĶÉŔŠ  ·  %d ~~~]"
 
-#: ui/extras_panel.gd:334
+#: ui/extras_panel.gd:349
 msgid "Garden bonus: plants grow %d%% faster (up to %d%%)."
 msgstr "[Ĝàŕðéñ bôñûš: þļàñţš ĝŕôŵ %d%% ƒàšţéŕ (ûþ ţô %d%%). ~~~~~~~~~~~~~~~]"
 
-#: ui/extras_panel.gd:337
+#: ui/extras_panel.gd:352
 msgid "No one has retired yet. Old or Mk I-II robots can retire here; they'll look after the nursery garden at the base."
 msgstr "[Ñô ôñé ĥàš ŕéţîŕéð ýéţ. Ôļð ôŕ Mķ Î-ÎÎ ŕôbôţš çàñ ŕéţîŕé ĥéŕé; ţĥéý'ļļ ļôôķ àƒţéŕ ţĥé ñûŕšéŕý ĝàŕðéñ àţ ţĥé bàšé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/extras_panel.gd:346
+#: ui/extras_panel.gd:361
 msgid "RETIRE A ROBOT"
 msgstr "[ŔÉŢÎŔÉ À ŔÔBÔŢ ~~]"
 
-#: ui/extras_panel.gd:348
+#: ui/extras_panel.gd:363
 msgid "Retiring gives a few parts back, and the robot keeps its name and personality in the nursery."
 msgstr "[Ŕéţîŕîñĝ ĝîvéš à ƒéŵ þàŕţš bàçķ, àñð ţĥé ŕôbôţ ķééþš îţš ñàmé àñð þéŕšôñàļîţý îñ ţĥé ñûŕšéŕý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/extras_panel.gd:350
+#: ui/extras_panel.gd:365
 msgid "No robots at this base."
 msgstr "[Ñô ŕôbôţš àţ ţĥîš bàšé. ~~~~~]"
 
-#: ui/extras_panel.gd:357
+#: ui/extras_panel.gd:372
 msgid "Press again to retire (+%d parts)"
 msgstr "[Þŕéšš àĝàîñ ţô ŕéţîŕé (+%d þàŕţš) ~~~~~~~~~]"
 
-#: ui/extras_panel.gd:357
+#: ui/extras_panel.gd:372
 msgid "Retire  (+%d parts)"
 msgstr "[Ŕéţîŕé  (+%d þàŕţš) ~~~~]"
-
-#: ui/extras_panel.gd:406
-msgid "No picture yet"
-msgstr "[Ñô þîçţûŕé ýéţ ~~]"
 
 #: ui/fabricator_panel.gd:53
 msgid "Likely yard · %s"
@@ -6999,10 +7009,6 @@ msgstr "[Ñîñţéñðô Šŵîţçĥ ~~]"
 #: ui/pad_glyphs.gd:12
 msgid "Generic"
 msgstr "[Ĝéñéŕîç ~]"
-
-#: ui/pause_menu.gd:107 ui/pause_menu.gd:115 ui/pause_menu.gd:117
-msgid "Photo mode  [%s]"
-msgstr "[Þĥôţô môðé  [%s] ~~~]"
 
 #: ui/pause_menu.gd:119 ui/pause_menu.gd:125 ui/pause_menu.gd:127
 #: ui/pause_menu.gd:258

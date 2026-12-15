@@ -161,7 +161,12 @@ func _rebuild() -> void:
 		"album": _build_album()
 		"nursery": _build_nursery()
 	if _first:
-		_first.call_deferred("grab_focus")
+		_focus_current.call_deferred(_first)
+
+
+func _focus_current(control: Control) -> void:
+	if is_instance_valid(control) and control == _first and control.is_visible_in_tree():
+		control.grab_focus()
 
 
 # --- Shared bits -------------------------------------------------------------------------
@@ -209,10 +214,14 @@ func _wrap(text: String, size: int, col: Color) -> Label:
 	return l
 
 
-func _tex(path: String) -> Texture2D:
-	if not _tex_cache.has(path):
-		_tex_cache[path] = PhotoAlbum.load_texture(path)
-	return _tex_cache[path]
+func _tex(path: String, district: bool = false) -> Texture2D:
+	var key := ("district/" if district else "photo/") + path
+	if not _tex_cache.has(key):
+		var texture := PhotoAlbum.load_texture(path, district)
+		if texture == null:
+			return null  # A background save may still be writing this file.
+		_tex_cache[key] = texture
+	return _tex_cache[key]
 
 
 # --- Radio -------------------------------------------------------------------------------
@@ -271,6 +280,7 @@ func _build_album() -> void:
 			_first = tb
 	if photos.is_empty():
 		left.add_child(_wrap(tr("Photos you take in photo mode show up here."), 13, UITheme.MUTED))
+		left.add_child(_wrap(tr("Pause") + " > " + PromptGlyph.shortcut(tr("Photo mode  [%s]"), "photo_mode"), 14, UITheme.CREAM))
 	var right: VBoxContainer = _col(0)
 	if _album_photo >= 0 and _album_photo < photos.size():
 		var p2: Dictionary = photos[_album_photo]
@@ -280,7 +290,11 @@ func _build_album() -> void:
 		tr_.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		tr_.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		tr_.texture = _tex(str(p2.get("src", ""))) if _tex(str(p2.get("src", ""))) else _tex(str(p2.get("thumb", "")))
-		right.add_child(tr_)
+		if tr_.texture:
+			right.add_child(tr_)
+		else:
+			tr_.free()
+			right.add_child(_wrap(tr("No picture yet"), 15, UITheme.MUTED))
 		right.add_child(UITheme.label(Time.get_datetime_string_from_unix_time(int(float(p2.get("unix", 0.0))), true), 13, UITheme.MUTED))
 		return
 	if _album_hub < 0:
@@ -292,22 +306,23 @@ func _build_album() -> void:
 	right.add_child(UITheme.label(tr(str(e2.get("name", ""))).to_upper(), 12, UITheme.MUTED))
 	_view = BeforeAfterView.new()
 	_view.custom_minimum_size = VIEW_SIZE
-	_view.before = _tex(str(e2.get("before", "")))
-	_view.after = _tex(str(e2.get(_album_kind, ""))) if _album_kind != "" else null
+	_view.before = _tex(str(e2.get("before", "")), true)
+	_view.after = _tex(str(e2.get(_album_kind, "")), true) if _album_kind != "" else null
 	_view.after_label = PhotoAlbum.milestone_name(_album_kind).to_upper() if _album_kind != "" else ""
 	_view.before_label = tr("BEFORE")
 	right.add_child(_view)
-	_slider = HSlider.new()
-	_slider.min_value = 0.0
-	_slider.max_value = 1.0
-	_slider.step = 0.01
-	_slider.value = 0.5
-	_slider.custom_minimum_size = Vector2(VIEW_SIZE.x, 24)
-	_slider.value_changed.connect(func(v: float) -> void: _view.split = v)
-	_slider.editable = _album_kind != ""
-	right.add_child(_slider)
-	if _album_kind != "":
+	if _view.before != null and _view.after != null:
+		_slider = HSlider.new()
+		_slider.min_value = 0.0
+		_slider.max_value = 1.0
+		_slider.step = 0.01
+		_slider.value = 0.5
+		_slider.custom_minimum_size = Vector2(VIEW_SIZE.x, 24)
+		_slider.value_changed.connect(func(v: float) -> void: _view.split = v)
+		right.add_child(_slider)
 		_first = _slider
+	elif _view.before == null or _album_kind != "":
+		right.add_child(_wrap(tr("A district picture is missing. You can still take your own photos in Photo mode."), 14, UITheme.MUTED))
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
 	right.add_child(row)
@@ -403,6 +418,10 @@ class BeforeAfterView extends Control:
 		draw_rect(r, Color(0.03, 0.035, 0.04))
 		var font: Font = UITheme.font()
 		if before == null:
+			if after != null:
+				draw_texture_rect(after, r, false)
+				_tag(font, after_label, Vector2(size.x - 10.0, 22.0), true)
+				return
 			draw_string(font, Vector2(16, size.y * 0.5), TranslationServer.translate("No picture yet"), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, UITheme.MUTED)
 			return
 		if after == null:

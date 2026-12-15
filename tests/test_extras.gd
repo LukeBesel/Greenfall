@@ -197,3 +197,42 @@ func _closed_hidden() -> int:
 	for id: Variant in Homeward.later_cfg().get("achievements", []):
 		hide[str(id)] = true
 	return hide.size()
+
+
+func test_album_pose_follows_the_yard_on_a_rotated_planet() -> void:
+	for site: Transform3D in [Transform3D.IDENTITY, Transform3D(Basis(Vector3.RIGHT, 1.2), Vector3(510, 620, -1400))]:
+		var pose := PhotoAlbum.camera_pose(site)
+		assert_true(pose.origin.is_equal_approx(site * PhotoAlbum.CAM_POS))
+		assert_true((-pose.basis.z).is_equal_approx(pose.origin.direction_to(site * PhotoAlbum.CAM_AT)))
+
+
+func test_blank_old_district_never_offers_a_dead_slider() -> void:
+	var panel := ExtrasPanel.new()
+	add_child_autofree(panel)
+	panel.tab = "album"
+	panel._album_hub = 0
+	var entry := PhotoAlbum.entry(0)
+	var img := Image.create(48, 27, false, Image.FORMAT_RGB8)
+	img.fill(Color.BEIGE)
+	var path := "user://album_blank_test.png"
+	assert_eq(img.save_png(path), OK)
+	entry["before"] = path
+	panel._rebuild()
+	assert_null(panel._view.before)
+	assert_null(panel._slider)
+	assert_not_null(panel._tex(path), "A personal photo is never filtered")
+	img.fill_rect(Rect2i(4, 4, 16, 12), Color.GREEN)
+	assert_eq(img.save_png(path), OK)
+	panel._rebuild()
+	assert_not_null(panel._view.before)
+	assert_null(panel._slider)
+	entry["m50"] = path
+	panel._rebuild()
+	assert_not_null(panel._slider)
+	panel._slider.value = 0.72
+	assert_almost_eq(panel._view.split, 0.72, 0.001)
+	entry["before"] = path + ".missing"
+	panel._rebuild()
+	assert_null(panel._slider)
+	assert_not_null(panel._view.after)
+	DirAccess.remove_absolute(path)

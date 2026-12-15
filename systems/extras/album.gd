@@ -113,11 +113,23 @@ static func reached(clean_share: float, thriving_share: float, hub_level: int) -
 	return out
 
 
-static func load_texture(path: String) -> Texture2D:
+## Old builds sometimes saved a single flat colour from inside the globe.
+## Check district shots only. Never discard or rewrite a player's own photos.
+static func has_scenery(img: Image) -> bool:
+	var first := img.get_pixel(0, 0)
+	for y: int in range(0, img.get_height(), maxi(1, img.get_height() / 12)):
+		for x: int in range(0, img.get_width(), maxi(1, img.get_width() / 16)):
+			var diff := img.get_pixel(x, y) - first
+			if maxf(absf(diff.r), maxf(absf(diff.g), absf(diff.b))) > 0.025:
+				return true
+	return false
+
+
+static func load_texture(path: String, district: bool = false) -> Texture2D:
 	if path == "" or not FileAccess.file_exists(path):
 		return null
 	var img: Image = Image.load_from_file(path)
-	if img == null or img.is_empty():
+	if img == null or img.is_empty() or (district and not has_scenery(img)):
 		return null
 	return ImageTexture.create_from_image(img)
 
@@ -238,6 +250,10 @@ func capture(kind: String) -> void:
 	_busy = false
 
 
+static func camera_pose(site: Transform3D) -> Transform3D:
+	return Transform3D(Basis.IDENTITY, site * CAM_POS).looking_at(site * CAM_AT, site.basis.y)
+
+
 ## Renders the album view once; returns the image (a generated placeholder without a renderer).
 func _render() -> Image:
 	if DisplayServer.get_name() == "headless" or not is_inside_tree():
@@ -266,7 +282,13 @@ func _render() -> Image:
 		cam.environment = e2
 	vp.add_child(cam)
 	add_child(vp)
-	cam.look_at_from_position(CAM_POS, CAM_AT, Vector3.UP)
+	# The globe album tracks a planet. Anchor every milestone to its first yard,
+	# even when Lumi has moved to a different local base.
+	var site := Transform3D.IDENTITY
+	var orbit := world.get("orbit") as SliceOrbit
+	if orbit and orbit.globe and not orbit.globe.sites.is_empty():
+		site = orbit.globe.sites[0]["transform"]
+	cam.global_transform = camera_pose(site)
 	cam.current = true
 	await RenderingServer.frame_post_draw
 	await RenderingServer.frame_post_draw
