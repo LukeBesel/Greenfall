@@ -232,6 +232,12 @@ func stage() -> String:
 func run(p: Dictionary) -> Dictionary:
 	_policy = policy(p)
 	_rng.seed = int(_policy["seed"])
+	# The engine's own physics frames tick the play clock between open()
+	# and here. Start on a whole tick at zero so two runs can be compared.
+	GameState._sim_accum = 0.0
+	GameState.stats["time_played"] = 0.0
+	# The crew draws bale materials and rescans from the global generator.
+	seed(int(_policy["seed"]) * 7919 + 17)
 	Camp.set_bench_ok(true)
 	world.tutorial._process(0.0)
 	_note("start")
