@@ -2201,6 +2201,12 @@ func _next_robot() -> String:
 	# Nearly all land junk gone: no more cleaners or haulers (the lake still wants a Skimmer).
 	var late: bool = _land_left_frac() < 0.12
 	var saving: bool = not _hub_need().is_empty() and not _hub_mats_short()
+	# [todo-guide] The card names a robot (Tidewell's "Build a Dredger"): that one first. The bot
+	# only knew Verdance's types and sat on the card for 15+ min, spending on others.
+	var ob_r: Objectives = world.get("objectives") as Objectives
+	var card_r: Dictionary = ob_r.current() if ob_r else {}
+	if str(card_r.get("type", "")) == "robot" and not (str(card_r.get("key", "")) in ["", "any"]):
+		order.append(str(card_r["key"]))
 	if AutoplayCampaign.frontier_kid(world) == "sunken_city" and _lake_dirty() and fleet.count("skimmer") < 14:
 		order.append("skimmer")  # [beat] the flooded city is skimmed, not scooped
 	if seeds_on and _drips() < maxi(1, gardens):
