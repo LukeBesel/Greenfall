@@ -17,8 +17,8 @@ static var wrapping_up: bool = false
 const LINES: Array[Array] = [
 	["Lumi. Look up.", 3.5],
 	["CRADLE:  SIX BASES HEARD.  GREEN FOUND ON VERDANCE.  COMING DOWN.", 5.5],
-	["It waited a long time for green to come back. You cleaned the ground, and it did.", 6.0],
-	["CRADLE:  WELCOME HOME, VERDANCE.", 5.0],
+	["For three hundred years I looked down and saw grey. Look at it now.", 6.0],
+	["Opening the doors. They are stiff, but they open.", 5.0],
 	["The Settlers can come home now.", 4.5],
 	["Thank you, {name}. We are home.", 5.0],
 ]
@@ -252,7 +252,7 @@ func play() -> void:
 		await roll.finished
 		print("[finale] credits done; the game goes on")
 	if not ends:  # [end] where the game ends the end card follows (ui/to_be_continued.gd): no toast
-		EventBus.toast.emit(tr("The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. Progress shows on the hologram ({open_globe})."), "story")
+		EventBus.toast.emit(tr("The Cradle is home. Every bloom on Verdance now counts toward the next Seed Ark wave. See it on the map ({open_globe})."), "story")
 	wrapping_up = false
 	await get_tree().create_timer(1.0).timeout
 	queue_free()

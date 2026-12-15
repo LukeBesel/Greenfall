@@ -442,7 +442,7 @@ func bin_prompt() -> String:
 func use_bin() -> void:
 	if TrashBin.upgrade(hub_level()):
 		Audio.play("buy", 0.9, -2.0)
-		EventBus.toast.emit(tr("Trash bin upgraded: %s. Bales sell for %d%% here.") % [tr(TrashBin.name_of()), int(round(TrashBin.value_mult() * 100.0))], "info")
+		EventBus.toast.emit(tr("Trash bin upgraded: %s. Bales burned here make %d%% cubes.") % [tr(TrashBin.name_of()), int(round(TrashBin.value_mult() * 100.0))], "info")
 	else:
 		Audio.play("buzz", 1.2, -8.0)
 		var why: String = TrashBin.block_reason(hub_level())

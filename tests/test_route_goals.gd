@@ -86,16 +86,16 @@ func test_perfect_tip_tracks_actual_sales_and_retires_on_continue() -> void:
 	var bonus := _yard.goals.first_perfect_index()
 	assert_gte(bonus, 0)
 	var before := view._why.text
-	assert_string_contains(before, "40 cubes after 3 sales")
+	assert_string_contains(before, "40 cubes after 3 bales burned")
 	assert_eq(_card.value_of(_card.current()), 0.0)
 	view._step_t = ObjectiveCard.WHY_S - 0.1
 	GameState.stats.perfect_cubes = 1
 	view._set_texts(_card.current())
-	assert_string_contains(view._why.text, "Perfect!")
+	assert_string_contains(view._why.text, "Perfect.")
 	assert_eq(view._step_t, 0.0, "give the new sales direction its own reading time")
 	GameState.stats.cubes_cashed = 2
 	view._set_texts(_card.current())
-	assert_string_contains(view._why.text, "Sell one more")
+	assert_string_contains(view._why.text, "Burn one more")
 	assert_eq(_card.value_of(_card.current()), 2.0)
 	assert_eq(GameState.get_currency("cubes").to_float(), 0.0, "the hint pays nothing")
 	GameState.flags.goals_done = ["perfect_1"]
@@ -389,7 +389,7 @@ func test_saving_in_a_restored_yard_then_returning_to_its_bench(
 	view._process(ObjectiveCard.WHY_S + 1.0)
 	assert_true(view._chips.visible and view._why.visible)
 	assert_false(view._reward_row.visible)
-	assert_eq(view._why.text, tr("Sell bales at the scale for cubes."))
+	assert_eq(view._why.text, tr("Incinerate bales at the scale for cubes."))
 	tray.expanded = true
 	view._process(0.1)
 	assert_eq(view._why.text, goal.desc, "the reason and reward remain available")
@@ -444,7 +444,7 @@ func test_yard_savings_leave_priority_to_deliveries_parts_and_radio() -> void:
 	var view := ObjectiveCard.new()
 	add_child_autofree(view)
 	view.bind(_card)
-	assert_eq(view._why.text, tr("Clean new hexes for Parts. Sell bales for cubes."))
+	assert_eq(view._why.text, tr("Clean new hexes for Parts. Incinerate bales for cubes."))
 	GameState.currencies.parts = BigNum.from_float(cost.parts)
 	_yard.patch.carried.append(autofree(JunkCube.new()))
 	_card.situation_kind = "bale"
@@ -506,7 +506,7 @@ func test_saving_for_the_drive_shows_one_bill_until_the_last_part() -> void:
 	view.bind(_card)
 	view._process(ObjectiveCard.WHY_S + 1.0)
 	assert_true(view._chips.visible and view._why.visible)
-	assert_eq(view._why.text, tr("Sell full bales to pay for the Orbital drive."))
+	assert_eq(view._why.text, tr("Incinerate full bales to pay for the Orbital drive."))
 	assert_false(view._reward_row.visible)
 	GameState.add_currency("cubes", BigNum.from_float(1))
 	view._process(0.5)

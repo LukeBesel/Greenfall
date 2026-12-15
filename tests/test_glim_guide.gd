@@ -799,7 +799,7 @@ func test_garden_walk_halfway_reports_only_the_work_done_back_home(work: String 
 	walk.left = 800.0
 	walk._walk_beats(job)
 	assert_eq(world.wren.queued(), 1, "backtracking cannot repeat the check-in")
-	var expected := {"sale": "sold a load", "clean": "turning the yard green", "other": "still hear you", "shore": "sea"}
+	var expected := {"sale": "burned a load", "clean": "turning the yard green", "other": "still hear you", "shore": "sea"}
 	assert_string_contains(world.wren._queue[0].text, expected[work])
 
 
@@ -2137,7 +2137,7 @@ func test_crew_bale_mentions_a_sale_only_one_short_of_a_tracked_unpaid_goal() ->
 	var pending: Dictionary = guide.next_cue(card)
 	assert_eq(pending.id, "crew_bale")
 	assert_string_contains(pending.text, Settings.glyph("interact"))
-	assert_string_contains(pending.text, "10 sales")
+	assert_string_contains(pending.text, "10 bales burned")
 	assert_false("80" in pending.text, "the story can defer payment")
 	for count: int in [8, 10, 11]:
 		GameState.stats["cubes_cashed"] = count

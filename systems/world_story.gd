@@ -85,6 +85,8 @@ func _process(delta: float) -> void:
 	var h: Variant = world.get("hub")
 	if h is Hub:
 		lv = int((h as Hub).level)
+	if not w.awake():
+		return  # Lucas (15 Dec): silent on this planet until its own signal tower stands
 	var b: String = next_beat(WorldLook.progress(lv, frac), lv, bool(GameState.flags.get("bloom_finale_seen", false)), seen())
 	if b == "":
 		return

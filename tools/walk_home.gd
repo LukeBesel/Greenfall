@@ -1116,8 +1116,8 @@ static func _part_robot2() -> void:
 	# hexes); the Bot Bay itself is the beam's and the funded card's (below).
 	var key: String = Settings.glyph("interact")
 	var earn: Array[String] = [TranslationServer.translate("Follow the signal and press [%s] to dig.") % key,
-		TranslationServer.translate("Scoop metal for Parts. Sell bales for cubes."),
-		TranslationServer.translate("Clean new hexes for Parts. Sell bales for cubes.")]
+		TranslationServer.translate("Scoop metal for Parts. Incinerate bales for cubes."),
+		TranslationServer.translate("Clean new hexes for Parts. Incinerate bales for cubes.")]
 	var want_line: String = earn[0] if ob.part_signal_available() else (earn[1] if ob.metal_available() else earn[2])
 	var chip: String = "cubes %s / %s  parts %s / %s" % [Currencies.have_text(GameState.get_currency("cubes").to_float()), Settings.fmt(BigNum.from_float(float(price.get("cubes", 0.0)))),
 		Currencies.have_text(GameState.get_currency("parts").to_float()), Settings.fmt(BigNum.from_float(float(price.get("parts", 0.0))))]

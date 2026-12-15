@@ -43,4 +43,4 @@ func _on_scooped(type_id: String, pos: Vector3) -> void:
 	Audio.play("chime", 1.6, -12.0)
 	if not GameState.flags.get("seed_find_hint", false):
 		GameState.flags["seed_find_hint"] = true
-		EventBus.toast.emit(tr("A dry old seed, still sealed in its husk. Junk hides a few of these."), "hint")
+		EventBus.toast.emit(tr("A dry old seed, still sealed in its husk. A few turn up in the trash."), "hint")

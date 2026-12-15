@@ -169,7 +169,7 @@ func test_curiosity_rewards_use_the_hud_number_format() -> void:
 
 func test_perfect_bale_card_names_its_money_and_fits_every_language() -> void:
 	var o: Objectives = autofree(Objectives.new())
-	o.chain = [{"id": "power", "text": "Sell 3 bales", "type": "stat", "key": "cubes_cashed", "target": 3}]
+	o.chain = [{"id": "power", "text": "Incinerate 3 bales", "type": "stat", "key": "cubes_cashed", "target": 3}]
 	o.revealed = true
 	for loc: String in LOCALES:
 		TranslationServer.set_locale(loc)

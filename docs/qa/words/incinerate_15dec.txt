@@ -1,0 +1,47 @@
+# Lucas, 15 Dec 2026: bales are not sold (there is nobody to sell to); the trash is incinerated, and the clean burn makes cubes.
+Outpost %d: %s. Bales sell for +%d%% here; robots crossing the pad get a speed charge. ==> Outpost %d: %s. Bales burned here make +%d%% cubes; robots crossing the pad get a speed charge.
+Everything sells for x%s now. ==> Every bale burned makes x%s cubes now.
+Add a Haul Bug here to sell the crew’s bales. ==> Add a Haul Bug here to carry the crew’s bales to the incinerator.
+Press {cube} on the check. One Perfect adds %d cubes after %d sales. ==> Press {cube} on the check. One Perfect adds %d cubes after %d bales burned.
+Perfect! {cube} to bale. Sell one more for +%d cubes. ==> Perfect. {cube} to bale. Burn one more for +%d cubes.
+Perfect! {cube} to bale. Finish selling for +%d cubes. ==> Perfect. {cube} to bale. Burn the rest for +%d cubes.
+Your crew can clean and sell bales without you. ==> Your crew can clean and burn bales without you.
+A Haul Bug from the Bot Bay can sell your bales too. ==> A Haul Bug from the Bot Bay can carry your bales to be burned too.
+Sell bales at the scale while your crew cleans. ==> Incinerate bales at the scale while your crew cleans.
+Clean new hexes for Parts. Sell bales for cubes. ==> Clean new hexes for Parts. Incinerate bales for cubes.
+Sell bales at the scale for cubes. ==> Incinerate bales at the scale for cubes.
+Scoop metal for Parts. Sell bales for cubes. ==> Scoop metal for Parts. Incinerate bales for cubes.
+Sell full bales to pay for the Orbital drive. ==> Incinerate full bales to pay for the Orbital drive.
+Sell bales at the scale for %s. ==> Incinerate bales at the scale for %s.
+Scoop metal for Parts while the crew sells bales. ==> Scoop metal for Parts while the crew burns bales.
+Walk onto the outpost scale to sell. ==> Walk onto the outpost scale to incinerate.
+Halfway, Lumi. Your crew sold a load back home. ==> Halfway, Lumi. Your crew burned a load back home.
+Fly to %s for scrap to sell. ==> Fly to %s for trash to incinerate.
+Trash bin upgraded: %s. Bales sell for %d%% here. ==> Trash bin upgraded: %s. Bales burned here make %d%% cubes.
+Save Parts for the Workshop. Your bales will sell for more. ==> Save Parts for the Workshop. Your bales will burn for more cubes.
+Let's sell a few more bales to pay for this. ==> A few more bales to burn, and this is paid for.
+Press [%s] to pick up Scoopie's bale. Take it to the scale to reach %d sales! ==> Press [%s] to pick up Scoopie's bale. Take it to the scale to reach %d bales burned.
+Your tools came along. Sell bales at the scale for %d%% more %s. ==> Your tools came along. Incinerate bales at the scale for %d%% more %s.
+Your tools came along, Lumi. Sell bales at the scale for %s. ==> Your tools came along, Lumi. Incinerate bales at the scale for %s.
+Press bales for our Haul Bug. Its sales will help fund %s. ==> Press bales for our Haul Bug. What it burns will help fund %s.
+For %s, a Bot Bay and Haul Bug can sell our bales here. ==> For %s, a Bot Bay and Haul Bug can burn our bales here.
+Bales pay more now! Scoop the marked hex and sell at the scale to fund %s. ==> Bales make more cubes now. Scoop the marked hex and burn the bales at the scale to fund %s.
+Unexplored  ·  bales sell x%d here ==> Unexplored  ·  bales make x%d here
+Bales sell for +%d%% (now +%d%%) ==> Bales burn for +%d%% cubes (now +%d%%)
+Now: level %d, %s. Bales sell for +%d%%. ==> Now: level %d, %s. Bales burn for +%d%% cubes.
+Bales sell for 10% more per level. ==> Bales burn for 10% more cubes per level.
+Nights last twice as long. The night shift pays: bales sell for 10% more. ==> Nights last twice as long. The night shift pays: bales burn for 10% more cubes.
+The junk here is better stuff: bales sell for 30% more, but the hopper fills 10% sooner. ==> The trash here burns hotter: bales make 30% more cubes, but the hopper fills 10% sooner.
+Dense, heavy scrap: scooping is 10% slower, bales sell for 20% more. ==> Dense, heavy trash: scooping is 10% slower, bales burn for 20% more cubes.
+Sell a bale at the scale ==> Burn a bale at the scale
+Sell a bale ==> Incinerate a bale
+Sell 10 bales ==> Incinerate 10 bales
+Walls, a roll-up door, floodlights. Bales sell for more at a proper scale. ==> Walls, a roll-up door, floodlights. A proper scale burns bales hotter, for more cubes.
+Sell 3 bales ==> Incinerate 3 bales
+Build a Haul Bug. It'll sell bales while we're away. ==> Build a Haul Bug. It carries bales to be burned while we are away.
+A bigger skip and a wider, faster scale plate. Bales here sell for 15% more. ==> A bigger skip and a wider, faster scale plate. Bales here burn for 15% more cubes.
+A little sorting comb in the intake. Cleaner bales sell for more. ==> A little sorting comb in the intake. Cleaner bales burn for more cubes.
+Bales you press after this upgrade sell for more. ==> Bales you press after this upgrade burn for more cubes.
+Sell three bales for Salt ==> Incinerate three bales for Salt
+Build a Haul Bug. It carries bales to be burned while we are away. ==> Build a Haul Bug. It takes bales to burn while we are away.
+A Haul Bug from the Bot Bay can carry your bales to be burned too. ==> A Haul Bug from the Bot Bay can take your bales to burn.

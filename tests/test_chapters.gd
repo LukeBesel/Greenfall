@@ -216,7 +216,7 @@ func test_a_new_chapter_is_one_quiet_moment() -> void:
 	var notes: Array = w.get("hud").get("notes")
 	assert_eq(notes.size(), 1, "one notice, no second toast")
 	# [clarity] main line: a step change itself says nothing (the card is the message); a chapter's end is the one notice
-	assert_true(str(notes[0]).ends_with("Your crew can clean and sell bales without you."), "the finished chapter's done line: %s" % notes[0])
+	assert_true(str(notes[0]).ends_with("Your crew can clean and burn bales without you."), "the finished chapter's done line: %s" % notes[0])
 	assert_eq(o.chapter_label(), "Chapter 4 · The walk to the coast")
 	assert_true("coast" in (GameState.flags["chapters_seen"] as Array))
 	var wren: Wren = w.get("wren")
@@ -283,7 +283,7 @@ func test_old_save_shows_its_chapter_without_a_moment() -> void:
 func test_catch_up_never_fires_a_moment() -> void:
 	var w: Node = _world_node()
 	GameState.flags["objective_step"] = _story_ids().find("power")
-	GameState.stats["cubes_cashed"] = 3  # "Sell 3 bales" already holds: the load passes it silently
+	GameState.stats["cubes_cashed"] = 3  # "Incinerate 3 bales" already holds: the load passes it silently
 	var o: Objectives = _objectives(w)
 	assert_eq(str(o.chain[o.step]["id"]), "tower", "caught up to the tower")
 	assert_eq(o.chapter(), 1)

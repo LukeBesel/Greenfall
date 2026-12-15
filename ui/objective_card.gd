@@ -394,8 +394,8 @@ func _yard_sale_hint() -> String:
 	if not is_instance_valid(scale) or not scale.is_visible_in_tree() or not scale.is_physics_processing():
 		return ""
 	if Currencies.missing("parts", float(_price.get("parts", 0))) > 0.0 and HexSalvage.per_hex() > 0.0:
-		return tr("Clean new hexes for Parts. Sell bales for cubes.")
-	return tr("Sell bales at the scale for cubes.")
+		return tr("Clean new hexes for Parts. Incinerate bales for cubes.")
+	return tr("Incinerate bales at the scale for cubes.")
 
 
 ## The first crew can reach the bridge controls while Lumi is saving for
@@ -480,7 +480,7 @@ func _set_texts(def: Dictionary, quoted: Variant = null) -> void:
 		elif Currencies.missing("parts", float(_price.get("parts", 0))) > 0.0:
 			t[1] = tr("Dig up parts, or find them in trash.")
 		else:
-			t[1] = tr("Sell bales at the scale for cubes.")
+			t[1] = tr("Incinerate bales at the scale for cubes.")
 	elif def.get("id") in ["base2", "wend_repair"] and not pr.is_empty() and _price.is_empty():
 		# Both are one payment. Retain the actual cost when the last
 		# sale arrives, even on a long walk to the breaker. Let the

@@ -1,5 +1,8 @@
 class_name StoryArc
 extends RefCounted
+
+## Story beats held until the planet's signal tower stands (GameState.flags, so per planet and saved).
+const HELD_KEY := "wren_held"
 ## The Homeward rocket needs fuel and drive power. Every planet in data/homeward.json's order has a story block in
 ## data/story_arc.json: what it gives toward home, its one-line reason to go, its open question,
 ## and WREN's lines on arrival and on leaving. Read generically: no planet-specific code.
@@ -339,6 +342,15 @@ static func leave_open(k: int) -> bool:
 static func speak(w: Node, lines: Array[String]) -> int:
 	var wv: Variant = w.get("wren") if w else null
 	var wr: Wren = wv as Wren if wv is Wren else null
+	if wr != null and not wr.awake():
+		# Lucas (15 Dec): WREN is silent on every planet until its own signal tower stands. Story
+		# beats that come before it are held and said, in order, right after his first line there.
+		var held: Array = GameState.flags.get(HELD_KEY, [])
+		for l: String in lines:
+			if not (l in held):
+				held.append(l)
+		GameState.flags[HELD_KEY] = held
+		return lines.size()
 	for l: String in lines:
 		if wr != null:
 			wr.speak(l, wr.stage(), true)

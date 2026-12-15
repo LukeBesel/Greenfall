@@ -36,6 +36,16 @@ The December 12 [Fabricator and wallet pass](VISUAL_AUDIT.md) cleared 2,119 test
 
 Juno is the name Lucas chose for Lumi’s companion. Follow the [latest Juno, music and salvage directions](LUCAS_PLAN.md#juno-and-the-waterfront--latest-direction). Preserve existing save IDs.
 
+## December 15 story pass (branches game/todo-story, merged as PR 130, and game/story-port, PR 143)
+
+Done: GF-031–035, 041, 044 and 152 (signed off in LUCAS_PLAN's verification log). Lucas's calls on 15 Dec: the trash is incinerated for cubes, never sold; WREN is silent on every planet until that planet's own signal tower and then says what he held back. PR 143 also brings the held story PRs 47, 48, 63, 64 and 67 (296 rewrites, WREN's line per base in story/place_lines.gd, ten Settler notes); all 4,773 strings are translated in six languages.
+
+Not done:
+- GF-040: Space / pad A pauses the opening, the Verdance ending, the ark finale, the TV broadcast and the Bloom Core films. The opening and the Bloom Core memory (Codex, "Watch the memory again") can be rewatched; the ending, the finale and the failed launch cannot yet (each changes the world, so a rewatch needs a stand-in like the opening's).
+- Garden Row's wake shows three toasts and two cards in 6 s (docs/qa/STORY_PLAY_ORDER.md).
+- Watch the held arrival lines in a real Verdance-to-Ochre flight (`--walk-planets`).
+- The incinerator itself (issue #125): the scale and bin still look like before; only the words changed.
+
 ## December 15 sound pass (branch game/todo-sound)
 
 Signed off GF-036, 037, 107-112, 115, 123, 125 and 127 in LUCAS_PLAN.md with their evidence. Changes: a WREN line pool said in full stays quiet (no restart), Juno's upgrade button and four refusals used sound names that do not exist and were silent (`tests/test_sound_names.gd` now guards every `Audio.play` name), sprout pops by Lumi are at most one per 8 s (35 to 7 a minute on green ground), and every CD message carries the artist's first bio sentence. Measured, not heard.

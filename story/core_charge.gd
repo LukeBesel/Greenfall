@@ -140,6 +140,26 @@ static func mark_played(beat: int) -> void:
 		played.append(beat)
 
 
+## GF-040: the 25% memory (the garden deck) can be watched again from the Codex once it has
+## played. Only the film runs: no toast, no flag, no beat marked, so a rewatch changes nothing.
+static func memory_seen() -> bool:
+	var played: Variant = GameState.flags.get("core_beats_played", [])
+	return played is Array and (25 in (played as Array) or 25.0 in (played as Array))
+
+
+func can_replay_memory() -> bool:
+	return memory_seen() and not _busy and _quiet()
+
+
+func replay_memory() -> void:
+	if not can_replay_memory():
+		return
+	_busy = true
+	print("[core] rewatch 25%")
+	await _beat_memory()
+	_busy = false
+
+
 ## Lumi's core glow for the saved state: a little dim until the 50% beat, bright after.
 static func glow_for_flags() -> float:
 	return GLOW_BRIGHT if (50 in beats_done()) else GLOW_DIM
@@ -273,10 +293,10 @@ func _play(beat: int) -> void:
 	print("[core] beat %d%%" % beat)
 	match beat:
 		25:
-			# The film already names the milestone and lets WREN confirm the signal.
+			# The film already names the milestone. Signal clarity belongs to the tower tiers (GF-034), so the toast does not mention WREN.
 			var skipped := await _beat_memory()
 			if skipped or not Settings.subtitles_enabled:
-				EventBus.toast.emit(tr("Bloom Core 25%: WREN's signal is clear now."), "story")
+				EventBus.toast.emit(tr("Bloom Core 25%. Lumi's core is a quarter full of green light."), "story")
 		50:
 			await _beat_glow()
 		75:
@@ -341,7 +361,7 @@ func _beat_memory() -> bool:
 		lumi.beam_at(g + Vector3(0.1 + sin(t * 0.8) * 0.3, 0.1, 0.3))
 		if t > 1.0 and said == 0:
 			said = 1
-			c.wren(tr("Remember the garden deck? You watered every bed twice, just to be sure."), 2)
+			c.wren(tr("Remember the garden deck? You checked every bed twice, just to be sure."), 2)
 		if t > 5.8 and said == 1:
 			said = 2
 			c.wren(tr("Every patch you clean down there turns into a bed like these. You're not lost, Lumi. You're bringing it back."), 2)
@@ -369,7 +389,7 @@ func _beat_glow() -> void:
 	if Homeward.current_planet() == 0:
 		EventBus.toast.emit(tr("Bloom Core 50%: Lumi's glow is back, brighter than it has been in years."), "story")
 		if world.get("wren") != null:
-			world.wren.line_started.emit(tr("Half charged. You're glowing, Lumi. Properly glowing. I'd forgotten you could be this bright."), 2)
+			world.wren.line_started.emit(tr("Half charged. You are glowing, Lumi."), 2)
 	await get_tree().create_timer(2.0).timeout
 
 
