@@ -116,21 +116,21 @@ static func build(s: RimeHubSite) -> void:
 	var f := TideProps.builder(s, "future")
 	match s.site_id:
 		"hub_springs":
-			_springs(s, a, r, g, f)
+			await _springs(s, a, r, g, f)
 		"hub_derrick":
-			_derrick(s, a, r, g, f)
+			await _derrick(s, a, r, g, f)
 		"hub_lake":
-			_lake(s, a, r, g, f)
+			await _lake(s, a, r, g, f)
 		"hub_melt":
-			_melt(s, a, r, g, f)
+			await _melt(s, a, r, g, f)
 		"hub_borehole":
-			_borehole(s, a, r, g, f)
+			await _borehole(s, a, r, g, f)
 		"hub_glasshouse":
-			_glasshouse(s, a, r, g, f)
+			await _glasshouse(s, a, r, g, f)
 		"hub_depot":
-			_depot(s, a, r, g, f)
+			await _depot(s, a, r, g, f)
 		"hub_relay":
-			_relay(s, a, r, g, f)
+			await _relay(s, a, r, g, f)
 	await TideProps.step(s)  # [perf] yields when the site builds in play (RimeHubSite._step)
 	_yard(s, a, r, g, f)
 	await TideProps.step(s)
@@ -525,6 +525,7 @@ static func _springs(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: 
 				TideProps.add_mesh(r, M("snow"), s._lumpy(k % 4, 0.3, 1.5), TidewellEnv._lxf(q + Vector3(0, -0.02, 0), Vector3(0, s._rng.randf() * 360.0, 0), Vector3(0.7, 0.22, 0.5)))
 		s._steam_at(c + Vector3(0, 0.4, 0), rr * 0.6)
 		foot(s, c, rr + 0.6)
+	await TideProps.step(s)  # [perf] a section a slice while the site builds in play
 	# The bathhouse: long, timber, red roof, lit windows, a porch to the boardwalk.
 	_shed(s, a, g, f, 15.0, -9.0, -0.5, Vector3(9.0, 3.2, 5.0), P(s, "#7a5038", "#5d6b78"), P(s, "cream", "ledger"))
 	_shed(s, a, g, f, -15.0, -12.0, 0.6, Vector3(3.6, 2.6, 3.0), P(s, "teal", "#8a3b2e"), "cream")  # changing hut
@@ -534,6 +535,7 @@ static func _springs(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: 
 	for k: int in 5:
 		var q: Vector3 = L(s, [-9.0, -13.4, -13.6, 9.0, 9.5][k], [5.8, 8.0, 11.5, -6.6, 10.4][k])
 		_lantern_post(s, a, g, q, 2.0)
+	await TideProps.step(s)  # [perf] a section a slice while the site builds in play
 	# Spring tank on legs by the changing hut, lagged pipe to the big pool.
 	var tk: Vector3 = G(s, -19.5, -6.0)
 	KitProps.tank(a, Transform3D(Basis(), tk + Vector3(0, 1.4, 0)), 1.5, 3.2, M(P(s, "cream", "orange")), a.state)
@@ -545,6 +547,7 @@ static func _springs(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: 
 	foot(s, tk, 2.2)
 	_trestle_run(s, a, [[-19.5, -4.0], [-20.0, 1.5], [-18.5, 4.0]], 0.7, 0.18, P(s, "red", "ledger"))
 	s._steam_at(tk + Vector3(0, 5.2, 0), 0.4)
+	await TideProps.step(s)  # [perf] a section a slice while the site builds in play
 	# Towel racks and a bench by the pools (restored), frozen-in junk at the rims (ruin).
 	for k: int in 3:
 		var q: Vector3 = G(s, -11.0 + k * 1.4, 1.8 + k * 0.3)
@@ -561,6 +564,7 @@ static func _springs(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: 
 			var q: Vector3 = c + Vector3(cos(ang), 0, sin(ang)) * float(pd[2]) * 0.6
 			hp.append(Transform3D(Basis(Vector3.UP, s._rng.randf() * TAU).rotated(Vector3.RIGHT, 0.4), q + Vector3(0, 0.05, 0)))
 	s._scatter_models(["plastic_bottle_gallon", "metal_jerrycan", "old_tyre"], hp, s._groups["ruin"], 160.0)
+	await TideProps.step(s)  # [perf] a section a slice while the site builds in play
 	# Future: white pool decks with cool edge light.
 	TideProps.box(f, G(s, 15.0, -9.0), Basis(Vector3.UP, Y(s, -0.5)), Vector3(0, 0.05, 3.6), Vector3(9.0, 0.1, 1.6), M("white"), Vector3.ZERO, 0.03)
 
@@ -571,6 +575,7 @@ static func _springs(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: 
 ## yard, its drawworks shed, two drill-pipe racks, fuel sledges lined up, a mud tank.
 static func _derrick(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: KitMesh.Builder, f: KitMesh.Builder) -> void:
 	var o: Vector3 = _derrick_tower(s, a, r, g, f, -15.0, -16.0, 0.4, 30.0)
+	await TideProps.step(s)  # [perf] a section a slice while the site builds in play
 	_cab(s, a, g, f, -6.5, -19.5, 0.1, Vector3(5.5, 2.7, 3.2), P(s, "orange", "teal"))  # drawworks shed
 	TideProps.pipe(a, Vector3.ZERO, Basis(), L(s, -8.5, -18.5) + Vector3(0, s.ground_y(L(s, -8.5, -18.5).x, L(s, -8.5, -18.5).z) + 3.0, 0), o + Vector3(0, 30.5, 0), 0.04, M("dark"), 4)
 	_pipe_rack(s, a, 16.0, -6.0, 1.2, 8.0)
@@ -582,6 +587,7 @@ static func _derrick(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: 
 	_cab(s, a, g, f, 14.5, -15.5, -0.6, Vector3(7.0, 2.8, 3.4), P(s, "red", "cream"))  # crew cabin
 	_drums(s, a, r, -9.0, -11.5, 4, "ledger")
 	_drums(s, a, r, 10.5, 14.5, 3, "red")
+	await TideProps.step(s)  # [perf] a section a slice while the site builds in play
 	# The fallen crown block and a snapped girt in the snow (ruin).
 	TideProps.box(r, o, Basis(), Vector3(5.5, 0.8, 5.5), Vector3(2.4, 1.6, 2.4), M("ledger"), Vector3(20, 35, 40))
 	TideProps.pipe(r, o, Basis(), Vector3(4.0, 0.3, -3.0), Vector3(9.0, 0.8, -5.0), 0.16, M(P(s, "orange", "red")), 6)
@@ -602,7 +608,9 @@ static func _tank(s: RimeHubSite, a: KitMesh.Builder, x: float, z: float, yaw: f
 static func _lake(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: KitMesh.Builder, f: KitMesh.Builder) -> void:
 	var lc: Vector3 = G(s, 22.0, 3.0)
 	var lr: float = 14.0
+	await TideProps.step(s)  # [perf] a section a slice while the site builds in play
 	# The ice sheet: the pool surface frozen over (thaw stays 0: the lake never opens), big and
+	await TideProps.step(s)  # [perf] a section a slice while the site builds in play
 	# flat just proud of the snow, with a frosted, snow-banked rim.
 	var pm := ShaderMaterial.new()
 	pm.shader = RimeHubSite.POOL_SHADER
@@ -628,6 +636,7 @@ static func _lake(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 		var q: Vector3 = lc + Vector3(cos(ang) * lr * 0.98, 0, sin(ang) * lr * 0.83)
 		var sc: float = s._rng.randf_range(0.6, 1.3)
 		TideProps.add_mesh(a, M("snow"), s._lumpy(k % 5, 0.35, 1.6), TidewellEnv._lxf(q + Vector3(0, -0.15, 0), Vector3(0, s._rng.randf() * 360.0, 0), Vector3(sc * 2.0, sc * 0.4, sc)))
+	await TideProps.step(s)  # [perf] a section a slice while the site builds in play
 	# Cracks: thin pale lines wandering across the sheet.
 	for k: int in 7:
 		var ang: float = s._rng.randf() * TAU
@@ -640,6 +649,7 @@ static func _lake(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 				break
 			a.rod(M("#f4f8ff"), q + Vector3(0, 0.075, 0), q2 + Vector3(0, 0.075, 0), 0.03, 3)
 			q = q2
+	await TideProps.step(s)  # [perf] a section a slice while the site builds in play
 	# Fishing huts on the ice, each with a hole, a stool and a rod.
 	var huts: Array = [[17.0, -3.0, 0.3, "red"], [25.0, -4.0, -0.4, "ledger"], [20.0, 9.0, 0.9, "teal"], [29.0, 6.0, 1.6, "cream"]]
 	var paints1: Array = ["sky", "orange", "plum", "olive"]
@@ -657,6 +667,7 @@ static func _lake(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 		a.rod(M("dark"), hole + Vector3(-0.5, 0.5, 0.3), hole + Vector3(0.1, 1.3, 0), 0.015, 3)
 		TideProps.lamp(a, g, hp, Basis(Vector3.UP, yaw), Vector3(-0.6, 2.2, 1.12), Vector3(0, 0, 1), M("steel"), M("lamp_warm"))
 		foot(s, hp, 2.3)
+	await TideProps.step(s)  # [perf] a section a slice while the site builds in play
 	# Lantern strings across the ice between timber poles.
 	var poles: Array[Vector3] = []
 	for pd: Array in [[12.5, -6.0], [21.0, 3.0], [31.0, 0.5], [14.0, 11.0], [23.0, 14.0]]:
@@ -668,6 +679,7 @@ static func _lake(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 		foot(s, q, 0.6)
 	for pr: Array in [[0, 1], [1, 2], [3, 1], [1, 4], [0, 3]]:
 		_string(s, a, g, poles[pr[0]] + Vector3(0, 4.0, 0), poles[pr[1]] + Vector3(0, 4.0, 0), 14, 0.9)
+	await TideProps.step(s)  # [perf] a section a slice while the site builds in play
 	# The lantern tower: four timber legs, cross braces, a platform with a lantern room.
 	var tw: Vector3 = G(s, 9.5, -13.0)
 	var th: float = 9.0
@@ -693,6 +705,7 @@ static func _lake(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 	TideProps.ladder(a, tw, Basis(), Vector3(0, 0, 1.4), Vector3(0, th, 1.0), 0.5, Vector3(0, 0, 1), M("timber2"))
 	TideProps.solid_cyl(s._groups["always"], tw, Basis(), Vector3.ZERO, Vector3(0, th + 2.0, 0), 1.5)
 	foot(s, tw, 2.2)
+	await TideProps.step(s)  # [perf] a section a slice while the site builds in play
 	# Shore camp: a gear cabin, an auger sled, a fish-drying rack.
 	_cab(s, a, g, f, -15.0, -10.0, 0.5, Vector3(6.0, 2.6, 3.4), P(s, "teal", "red"))
 	_sledge(s, a, -14.0, 11.0, -0.8, 3.6, "drums")
@@ -703,6 +716,7 @@ static func _lake(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 	for k: int in 6:
 		TideProps.box(g, rk, Basis(Vector3.UP, Y(s, 0.5)), Vector3(-1.3 + k * 0.52, 1.55, 0), Vector3(0.12, 0.55, 0.05), M("#9aa8b0"), Vector3(0, 0, 4), 0.02)
 	foot(s, rk, 2.0)
+	await TideProps.step(s)  # [perf] a section a slice while the site builds in play
 	# Ruin: drifts over the ice, a hut's roof torn off lying on the ice.
 	for k: int in 6:
 		var ang: float = s._rng.randf() * TAU
@@ -730,9 +744,11 @@ static func _melt(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 		s._ice_add("always", s._lumpy(i, 0.3, 1.5), Transform3D(Basis.from_scale(Vector3(1.6, 0.4, 1.6)), tp + Vector3(0, 7.9, 0)), s._ice_mat("frost"))
 		TideProps.lamp(a, g, tp, bs, Vector3(-1.0, 3.2, 2.45), Vector3(0, 0, 1), M("steel"), M("lamp_warm"))
 		s._steam_at(tp + Vector3(0, 8.6, 0), 0.5)
+	await TideProps.step(s)  # [perf] a section a slice while the site builds in play
 	# Catwalk across the tank tops.
 	TideProps.box(a, pl, bs, Vector3(0, 8.4, 0), Vector3(14.0, 0.14, 1.0), M("steel"), Vector3.ZERO, 0.03)
 	TideProps.rail(a, pl, bs, [Vector3(-7.0, 8.45, 0.5), Vector3(7.0, 8.45, 0.5)] as Array[Vector3], 0.9, M("ledger"))
+	await TideProps.step(s)  # [perf] a section a slice while the site builds in play
 	# Ice hopper and inclined conveyor from the ice heap to the first tank.
 	var hp: Vector3 = G(s, -13.5, -16.0)
 	var hbs := Basis(Vector3.UP, Y(s, 0.5))
@@ -746,10 +762,12 @@ static func _melt(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 	a.box(M("steel"), Vector3(1.0, (top - hp - Vector3(0, 3.0, 0)).length(), 0.3), cb)
 	TideProps.solid_box(s._groups["always"], hp, hbs, Vector3(0, 1.8, 0), Vector3(2.8, 3.6, 2.8))
 	foot(s, hp, 2.4)
+	await TideProps.step(s)  # [perf] a section a slice while the site builds in play
 	# Ice heap the hopper eats from.
 	for k: int in 6:
 		var q: Vector3 = hp + Vector3(s._rng.randf_range(-3.5, -1.5), -0.3, s._rng.randf_range(-2.0, 2.0))
 		s._ice_add("always", s._lumpy(k % 5, 0.4, 1.8), TidewellEnv._lxf(q, Vector3(0, s._rng.randf() * 360.0, 0), Vector3(1.2, 0.9, 1.0)), s._ice_mat("clear" if k % 2 else "ice"))
+	await TideProps.step(s)  # [perf] a section a slice while the site builds in play
 	# Boiler house with a guyed stack, pipe gallery on trestles to the tanks.
 	_shed(s, a, g, f, 17.0, -6.0, -1.2, Vector3(6.5, 3.6, 4.5), P(s, "#6d7d86", "#7a5038"), P(s, "orange", "cream"))
 	var st: Vector3 = G(s, 20.5, -9.5)
@@ -770,6 +788,7 @@ static func _melt(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 	foot(s, st, 1.6)
 	_trestle_run(s, a, [[14.5, -8.0], [12.0, -14.0], [6.5, -17.0]], 2.6, 0.26, P(s, "red", "orange"))
 	_trestle_run(s, a, [[15.0, -7.0], [12.5, -13.2], [7.0, -16.2]], 2.0, 0.18, "cream")
+	await TideProps.step(s)  # [perf] a section a slice while the site builds in play
 	# Fuel: a horizontal fuel tank, a drum yard, a fuel sledge.
 	_tank(s, a, -17.0, 2.0, 1.5, 6.5, 1.25, P(s, "red", "orange"))
 	_drums(s, a, r, -13.0, 14.0, 4, "red")
@@ -777,6 +796,7 @@ static func _melt(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 	_drums(s, a, r, 15.5, 12.0, 3, "teal")
 	_sledge(s, a, -15.5, 15.0, 0.9, 4.4, "fuel")
 	_cab(s, a, g, f, 14.0, 16.5, -2.6, Vector3(6.0, 2.6, 3.2), P(s, "teal", "red"))
+	await TideProps.step(s)  # [perf] a section a slice while the site builds in play
 	# Future: white cladding on the tanks with cool bands.
 	for i: int in 3:
 		var tp: Vector3 = pl + bs * Vector3(-6.0 + i * 6.0, 0.55, 0)
@@ -810,6 +830,7 @@ static func _borehole(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g:
 		for j: int in 20:
 			var am: float = TAU * (j + 0.5) / 20.0
 			TideProps.box(a, o, bs, Vector3(cos(am), 0, sin(am)) * (rr + 0.1) + Vector3(0, y - 1.0, 0), Vector3(0.3, 2.2, TAU * rr / 20.0 + 0.05), M("concrete" if k < 2 else "dark"), Vector3(0, -rad_to_deg(am), 0), 0.04)
+	await TideProps.step(s)  # [perf] a section a slice while the site builds in play
 	# Headframe: two A-frame trusses, a sheave deck with two wheels, ropes down the hole.
 	var ht: float = 17.0
 	for sd: float in [-1.0, 1.0]:
@@ -828,6 +849,7 @@ static func _borehole(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g:
 	TideProps.box(a, o, bs, Vector3(1.0, -3.5, 0), Vector3(1.6, 2.4, 1.6), M("ledger"))
 	TideProps.pipe(g, o, bs, Vector3(0, ht + 0.8, 0), Vector3(0, ht + 1.0, 0), 0.2, M("lamp_red"), 8)
 	TideProps.lamp(a, g, o, bs, Vector3(0, ht - 0.3, 1.4), Vector3(0, 0, 1), M("steel"), M("lamp_warm"))
+	await TideProps.step(s)  # [perf] a section a slice while the site builds in play
 	# Winder house with a rope run up to the sheaves, a transformer, a tank.
 	_shed(s, a, g, f, -17.0, -6.0, 1.0, Vector3(7.0, 4.0, 5.0), P(s, "#6b3a2c", "#4f6470"), P(s, "cream", "ledger"))
 	var wh: Vector3 = G(s, -17.0, -6.0)
@@ -837,7 +859,9 @@ static func _borehole(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g:
 	_tank(s, a, 16.0, -9.0, -0.5, 5.0, 1.0, P(s, "red", "teal"))
 	_drums(s, a, r, -15.0, 6.5, 4, "slate")
 	_sledge(s, a, -12.5, -14.5, 0.6, 3.8, "crates")
+	await TideProps.step(s)  # [perf] a section a slice while the site builds in play
 	# Glow up the shaft (restored), mist out of it (always: emits when restored, so the cold
+	await TideProps.step(s)  # [perf] a section a slice while the site builds in play
 	# mist is a frost cap instead when ruined).
 	TideProps.pipe(g, o, bs, Vector3(0, -11.0, 0), Vector3(0, -10.8, 0), rr - 0.5, M("lamp_warm"), 28)
 	_light(g, o + Vector3(0, 1.5, 0), 12.0, 2.2)
@@ -867,6 +891,7 @@ static func _glasshouse(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, 
 	foot(s, L(s, -15.0, 12.0), 4.6)
 	s._dome(a, r, g, L(s, 14.0, 12.0), 3.4)
 	foot(s, L(s, 14.0, 12.0), 3.8)
+	await TideProps.step(s)  # [perf] a section a slice while the site builds in play
 	# The long glasshouse: arched cream ribs, glazing, a brick-red end wall with a door.
 	var gh: Vector3 = G(s, 3.0, -20.0)
 	var bs := Basis(Vector3.UP, Y(s, 0.0))
@@ -904,6 +929,7 @@ static func _glasshouse(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, 
 	_light(g, gh + Vector3(0, 2.0, 0), 10.0, 1.6)
 	TideProps.solid_box(s._groups["always"], gh, bs, Vector3(0, w * 0.5 + 0.5, 0), Vector3(ln + 0.6, w + 1.0, w * 2.0))
 	foot(s, gh, ln * 0.55)
+	await TideProps.step(s)  # [perf] a section a slice while the site builds in play
 	# Spring wellhead and its lagged heat main to the domes, on trestles.
 	var wh: Vector3 = G(s, 17.0, -5.0)
 	TideProps.box(a, wh, Basis(), Vector3(0, 0.4, 0), Vector3(2.2, 0.8, 2.2), M("concrete"))
@@ -945,6 +971,7 @@ static func _depot(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Ki
 	for sd: float in [-1.0, 1.0]:
 		TideProps.side_wall(a, o, bs, Vector3(sd * w * 0.5, 0.2, 0), Vector3(sd, 0, 0), d, h, wall, {"panel": Vector2(0.6, h - 0.2)})
 	a.box(M("dark"), Vector3(w - 0.3, h - 0.2, d - 0.3), Transform3D(bs, o + bs * Vector3(0, h * 0.5 + 0.1, -0.2)))
+	await TideProps.step(s)  # [perf] a section a slice while the site builds in play
 	# Front: four posts, three bays; bays 0 and 2 have roller doors down, bay 1 open.
 	var bw: float = w / 3.0
 	for k: int in 4:
@@ -955,6 +982,7 @@ static func _depot(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Ki
 			TideProps.side_wall(a, o, bs, Vector3(x, 0.2, d * 0.5 - 0.15), Vector3(0, 0, 1), bw - 0.5, h - 1.0, M(P(s, "cream", "white")), {"panel": Vector2(bw - 0.5, 0.3)})
 		TideProps.decal(a, o, bs, Vector3(x, h - 0.35, d * 0.5 + 0.27), Vector3(0, 0, 1), 0.7, 0.7, "num_0%d" % (k + 1))
 		TideProps.lamp(a, g, o, bs, Vector3(x, h - 0.2, d * 0.5 + 0.3), Vector3(0, 0, 1), M("steel"), M("lamp_warm"))
+	await TideProps.step(s)  # [perf] a section a slice while the site builds in play
 	# Shallow pitched roof with snow on it.
 	for sd: float in [-1.0, 1.0]:
 		TideProps.box(a, o, bs, Vector3(0, h + 0.55, sd * d * 0.26), Vector3(w + 1.0, 0.2, d * 0.56), M(P(s, "red", "navy")), Vector3(sd * 9.0, 0, 0), 0.05)
@@ -962,12 +990,14 @@ static func _depot(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Ki
 	TideProps.pipe(a, o, bs, Vector3(-w * 0.3, h + 0.6, -d * 0.3), Vector3(-w * 0.3, h + 2.4, -d * 0.3), 0.18, M("steel"), 8)
 	TideProps.solid_box(s._groups["always"], o, bs, Vector3(0, h * 0.5, -0.3), Vector3(w, h + 0.4, d - 0.6))
 	foot(s, o, 11.0)
+	await TideProps.step(s)  # [perf] a section a slice while the site builds in play
 	# The open bay's snowcat (half in) and two parked out front / to the side.
 	s._snowcat(a, g, o + bs * Vector3(0, 0, 2.6), Y(s, 0.0), P(s, "orange", "red"))
 	s._snowcat(a, g, L(s, 16.5, 4.5), Y(s, 2.7), P(s, "ledger", "teal"))
 	foot(s, L(s, 16.5, 4.5), 2.6)
 	s._snowcat(a, g, L(s, -14.5, 14.0), Y(s, -0.6), P(s, "red", "ledger"))
 	foot(s, L(s, -14.5, 14.0), 2.6)
+	await TideProps.step(s)  # [perf] a section a slice while the site builds in play
 	# Fuel island: a concrete plinth, two pumps, a canopy on posts, a hose.
 	var fi: Vector3 = G(s, -16.0, 5.0)
 	var fbs := Basis(Vector3.UP, Y(s, 1.2))
@@ -986,6 +1016,7 @@ static func _depot(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Ki
 	TideProps.solid_box(s._groups["always"], fi, fbs, Vector3(0, 1.0, 0), Vector3(5.0, 2.0, 1.2))
 	foot(s, fi, 3.0)
 	_tank(s, a, -19.5, 10.5, 0.4, 5.5, 1.1, P(s, "ledger", "red"))
+	await TideProps.step(s)  # [perf] a section a slice while the site builds in play
 	# Plough blades leaning and lying, spare tracks, tyres, a workbench.
 	for k: int in 3:
 		var q: Vector3 = G(s, 13.0 + k * 2.4, -9.0 - k * 0.8)
@@ -1007,6 +1038,7 @@ static func _depot(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Ki
 	var tools: Array[Transform3D] = [Transform3D(bs, wb + Vector3(0, 0.95, 0)), Transform3D(bs, wb + bs * Vector3(1.5, 0, 0.4))]
 	s._scatter_models(["metal_toolbox", "tire_pump"], tools, s._groups["always"], 120.0)
 	foot(s, wb, 1.6)
+	await TideProps.step(s)  # [perf] a section a slice while the site builds in play
 	# Future: white shed front with a cool strip.
 	TideProps.box(f, o, bs, Vector3(0, h + 0.05, d * 0.5 + 0.3), Vector3(w + 0.4, 0.5, 0.2), M("white"), Vector3.ZERO, 0.05)
 	TideProps.box(f, o, bs, Vector3(0, h - 0.1, d * 0.5 + 0.42), Vector3(w + 0.3, 0.05, 0.03), M("lamp_cool"), Vector3.ZERO, 0.01)
@@ -1034,10 +1066,12 @@ static func _relay(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Ki
 	TideProps.solid_box(s._groups["always"], dk, Basis(Vector3.UP, Y(s, 0.3)), Vector3(0, 1.0, 0), Vector3(9.0, 2.2, 9.0))
 	TideProps.solid_cyl(s._groups["always"], dk, Basis(), Vector3(0, 1.8, 0), Vector3(0, 8.0, 0), 2.2)
 	foot(s, dk, 7.0)
+	await TideProps.step(s)  # [perf] a section a slice while the site builds in play
 	# Tall lattice mast with a beacon; a second small antenna on the hut.
 	var mp: Vector3 = L(s, 16.0, -11.0)
 	s._mast(a, g, mp, 24.0)
 	foot(s, mp, 2.0)
+	await TideProps.step(s)  # [perf] a section a slice while the site builds in play
 	# Equipment hut: cabin with an aircon box, cable trays to the dish and mast.
 	_cab(s, a, g, f, 16.0, 8.0, -1.3, Vector3(6.5, 2.8, 3.6), P(s, "cream", "orange"))
 	_cab(s, a, g, f, -15.0, 10.0, 1.7, Vector3(5.0, 2.6, 3.2), P(s, "teal", "navy"))
@@ -1045,6 +1079,7 @@ static func _relay(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Ki
 	s._scatter_models(["exterior_aircon_unit"], ac, s._groups["always"], 160.0)
 	_trestle_run(s, a, [[14.0, 5.5], [15.5, -8.5]], 0.9, 0.12, "dark")
 	_trestle_run(s, a, [[-13.0, 7.5], [-12.5, -9.0]], 0.9, 0.12, "dark")
+	await TideProps.step(s)  # [perf] a section a slice while the site builds in play
 	# Cable drums, a reel trailer, a generator.
 	_spool(s, a, 9.5, -14.5, 0.4, 1.1, "dark")
 	_spool(s, a, 12.0, -16.0, 0.9, 0.9, "red")
@@ -1053,6 +1088,7 @@ static func _relay(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Ki
 	_drums(s, a, r, 13.5, 15.0, 3, "ledger")
 	var gn: Array[Transform3D] = [Transform3D(Basis(Vector3.UP, Y(s, 0.6)), G(s, 12.0, 12.0))]
 	s._scatter_models(["portable_generator"], gn, s._groups["always"], 160.0)
+	await TideProps.step(s)  # [perf] a section a slice while the site builds in play
 	# Solar row (restored) and a fallen antenna section (ruin).
 	for k: int in 4:
 		var q: Vector3 = G(s, -6.0 + k * 2.6, -17.5)
