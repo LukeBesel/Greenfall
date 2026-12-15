@@ -15,7 +15,7 @@ See [the December 13 checkpoint](HANDOFF.md) for the playable builds and the rem
 
 Lucas paused his Verdance playthrough because he could not find the way to Garden Row. These are open observations and design requests. When fixes resume, start with navigation and teach each new feature during play.
 
-### Next Mac walkthrough · candidate 1f0f59f3
+### Next Mac walkthrough · candidate 3a3af71e
 
 Start on the East Bank during “Walk to Garden Row”. Check whether a new player reaches the west ramp, follows the road and recognizes the Windpump without opening a guide. The amber bearing should name Garden Row when space allows, with the remaining distance to the pad. The cyan house should stay separate. Trigger a delivery, then resume the walk. The scale must never inherit the town name. Repeat with a radio line and a Rare Part Signal. Check Command view both within and beyond tower range.
 

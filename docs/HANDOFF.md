@@ -3,7 +3,7 @@
 **Game-wide rule for every contributor.** Treat each [playthrough example](ROADMAP.md#mac-playthrough-notes--december-13) as a test case for a wider problem. Find every place the same behavior occurs, fix the shared cause where possible and verify the example plus a different case. Apply this to every feature, screen, input method, base and planet where relevant. Start on Verdance. Record coverage, exceptions and remaining checks in the [handoff](HANDOFF.md#how-to-verify-a-shared-fix).
 
 Current source is on [codex/planet-one](https://github.com/LukeBesel/Greenfall/tree/codex/planet-one).
-The latest private Mac patch [1f0f59f3](https://github.com/LukeBesel/Greenfall/commit/1f0f59f3341709bb1277783fc8a0570fb358f81c) includes cargo settlement, named walking directions, earned departure protection, unique landing counts, Garden Row turn guidance, staggered loading, yard recovery, split cleaner dispatch, Juno edge bearings, yard detours, solid machines during construction, bank counts, stranded crew recovery, Juno signal and drag orders, and timed Bot Bay releases.
+The latest private Mac patch [3a3af71e](https://github.com/LukeBesel/Greenfall/commit/3a3af71ef55d14fa61e33c1cdcb13dd34e6f9442) includes final pickup accounting, cargo settlement, named walking directions, earned departure protection, unique landing counts, Garden Row turn guidance, staggered loading, yard recovery, split cleaner dispatch, Juno edge bearings, yard detours, solid machines during construction, bank counts, stranded crew recovery, Juno signal and drag orders, and timed Bot Bay releases.
 Apply it to the **original eac1c823** app. Keep the resulting copy separate and back up saves before testing. The [Dec 9 notes](HANDOFF_2026-12-09.md)
 are historical. Their branch, update script and integration instructions are obsolete here.
 
@@ -205,6 +205,8 @@ Independently reproduced five F001 failures (9dd4fccd) and two F006 failures (52
 **Walk234 · Mac 1f0f59f3.** SHA-256 fa1ca95d3ab9fbe1404e97ce39c7308119e7bac53ab8c5d552cff77c799409c3. Verified archive, executable, shell syntax, wrong app rejection and expected reconstructed pack. Linux headless release passed 2400 frames with no engine errors, fresh start and intro skipped. Ready in 14.197 s, longest frame 188 ms. Native Mac and the complete in-game route remain open. Follow the next walkthrough in ROADMAP.md.
 
 **Walk235–236 · F113 final pickup.** The final physical piece can finish a distant job before its fractional work catches up. Subtract only uncollected swept scraps from the outstanding balance. The Fable replay and adjacent suites passed 44 tests. Five water hexes, two Skimmers, 99 units available. Always near 95.58, always distant 89.46 → 95.93, switching every three seconds 91.41 → 98.05. Pickup order and timing still differ. The latter produced eight loads instead of seven. Keep native shore handoff checks open. Five crew suites passed 152 tests including the new distant Scoopie fixture with a 10% manual pickup, 3% swept scraps and exactly 87% credited once. No save schema changes.
+
+**Walk237 · Mac 3a3af71e.** SHA-256 c3f9997ef58c8ef9a27c4f4f0da85c7a11e37755478ad74e5c27d76025bd0e91. Archive, mode, syntax, wrong pack rejection and reconstructed game pack verified. 2400 Linux headless frames, fresh intro skipped, no engine errors. Ready in 12.822 s, longest frame 183 ms. Native Mac testing remains open.
 
 ## How to verify a shared fix
 
