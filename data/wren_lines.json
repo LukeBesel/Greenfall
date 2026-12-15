@@ -4,7 +4,7 @@
     ["Lumi. There you are.", "Lumi. I hear you. Thin, but I hear you."]
   ],
   "first_grass": [
-    ["Lumi, it's green! Three hundred years at this window, and today I can see grass."]
+    ["Lumi, it is green. Three hundred years at this window, and today I can see grass."]
   ],
   "signal_up": [
     ["Better. I lose fewer of your words now."],
@@ -302,18 +302,18 @@
   "new_world": [["...new ground... new junk..."], ["New world, new sky. Same job. You're better at it than you were the first time."], ["Look at that. Ruined, dusty, nothing's grown here in centuries. You know what to do."]],
   "garden_place": [["That looks good there."], ["A place to sit. The Settlers would like that."], ["A bench, a lamp, a fountain. It looks like a place people would come back to."]],
   "home_arrive": [["...new sky... two suns..."], ["New planet, same two suns. The miners have been here too. You can smell the rust."], ["Another world left for dead. It doesn't know about you yet. It's about to."]],
-  "home_half": [["...signal... old one..."], ["Picked up something old on the band. An old message. Want to read it?"], ["Half-way here. Every time this place gets greener, its ghosts start talking. I've got another one for you."]],
-  "home_restored": [["...green... all of it..."], ["That's the whole planet breathing again. The Cradle will have seen that from orbit."], ["Another world alive. I logged it for the Cradle: 'Planet restored. Robot insufferably pleased with itself.' Accurate?"]],
+  "home_half": [["...signal... old one..."], ["There is an old message on the band, Lumi. I put it in the Codex for you."], ["Half of this world is green. The greener it gets, the more of its old voices I can hear. One is in the Codex."]],
+  "home_restored": [["...green... all of it..."], ["That's the whole planet breathing again. The Cradle will have seen that from orbit."], ["Another world alive. I have logged it for the Cradle, with your name beside it."]],
   "home_rocket": [["...big... very big..."], ["That is the biggest rocket I've ever seen, and I've seen the inside of a cargo pod at re-entry."], ["The Homeward rocket. Made from all five worlds. Plant the last seed, Lumi, and then we fly."]],
   "home_last_seed": [["The last seed is in. I kept the light on for you, Lumi. Come home."]],
   "world_ice_moon_arrival": [
-    ["An ice moon. The miners kept their cold storage out here. Cold keeps things, {name}. Even old secrets.", "Everything froze where they dropped it. Even the junk looks like it's waiting for a refund."]
+    ["An ice moon. The miners took its warm core and left the rest to freeze. Cold keeps things, {name}. Even old secrets."]
   ],
   "world_ice_moon_memory_1": [
-    ["Old ice-haul lists, still in the silo's memory. The miners melted this moon's lakes for coolant and shipped the water off-world. The trash, they left right here."]
+    ["The silo still keeps its haul lists. The miners tapped this moon's warm core and sold the heat. The lakes froze over, and they left their trash on the ice."]
   ],
   "world_ice_moon_halfway": [
-    ["Halfway. The lakes under the ice are filling again. Nobody planned for things coming back."]
+    ["Halfway. The ice over the lakes is thinning. Nobody planned for anything coming back."]
   ],
   "world_ice_moon_memory_2": [
     ["That silo was a seed vault before the miners made it a depot. Someone kept seeds hidden in the bottom tier anyway. I'd have liked to meet them."]
@@ -322,31 +322,31 @@
     ["Green under a ringed sky. The miners wrote this moon off as a loss. They were wrong about that too."]
   ],
   "world_desert_world_arrival": [
-    ["A desert world. It wasn't always one. The miners pumped its water dry and sold it by the litre.", "Sun, sand and one very small robot. I like our odds. Mostly."]
+    ["A desert world. It was not always one. The miners pumped its water dry and sold it by the litre."]
   ],
   "world_desert_world_memory_1": [
-    ["Old survey file, partial: 'Remaining yield negligible. Recommend abandonment in place.' In place. That's their phrase for leaving the mess."]
+    ["An old survey file: 'Remaining yield negligible. Abandon in place.' That was their way of saying they left the mess."]
   ],
   "world_desert_world_halfway": [
-    ["Halfway green, on a planet they filed as 'negligible'. I'm keeping a list of their mistakes. It's getting long."]
+    ["Half of Ochre is green now. The miners filed this world as negligible."]
   ],
   "world_desert_world_memory_2": [
     ["That solar tower powered the pumps. When the water ran out they stopped paying for the mirrors, and they fell over one by one. You're standing them back up."]
   ],
   "world_desert_world_restored": [
-    ["Shade, water, flowers in the sand. 'Negligible', they said. I'm framing that word."]
+    ["Flowers in the sand, and shade to sit in. They called this world negligible. They were wrong."]
   ],
   "world_ocean_world_arrival": [
-    ["An ocean world. The miners dredged its sea floor for metals and dumped the tailings along every coast. Mind the edges.", "Salt in the air, salt on the junk. Don't lick anything, {name}."]
+    ["An ocean world. The miners dredged its sea floor for metals and dumped the tailings along every coast. Mind the edges."]
   ],
   "world_ocean_world_memory_1": [
     ["I found the dumping schedule. Every tide for forty years. They called it 'coastal storage'. The sea called it something else."]
   ],
   "world_ocean_world_halfway": [
-    ["Halfway. The water's clearing. The fish are cautiously reconsidering."]
+    ["Halfway. The water is clearing. The fish are coming back into the shallows."]
   ],
   "world_ocean_world_memory_2": [
-    ["Those surge gates kept the dredging yards dry. When they left, nobody closed them, and the sea took the yards back. Fair."]
+    ["Those surge gates kept the dredging yards dry. When the miners left, nobody closed them, and the sea took the yards back."]
   ],
   "world_ocean_world_restored": [
     ["Green to the waterline, clear water past it. 'Coastal storage' is just coast again."]
@@ -367,13 +367,13 @@
     ["Clear air over the marsh. Reeds, frogs, real flowers. The runoff is just rain now."]
   ],
   "world_rust_world_arrival": [
-    ["A rust world. This is where the miners broke up their old ships. Pole to pole, and nothing switched off properly.", "The air tastes like old pennies. I don't have a tongue. I can still tell."]
+    ["A rust world. This is where the miners broke up their old ships. Pole to pole, and nothing switched off properly."]
   ],
   "world_rust_world_memory_1": [
     ["The miners' books: the tonnage stripped from every planet in the system, filed here. They kept perfect books on how they ruined everything."]
   ],
   "world_rust_world_halfway": [
-    ["Halfway. Less rust in the wind. I don't have lungs, but I have standards."]
+    ["Halfway. There is less rust in the wind now."]
   ],
   "world_rust_world_memory_2": [
     ["That gantry scrapped the mining fleet when the money ran out. The ark was on the list. Someone took it off. I think about that a lot."]

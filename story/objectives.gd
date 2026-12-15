@@ -2778,6 +2778,8 @@ func _say_chapter(w: Wren) -> void:
 	if handoff and is_instance_valid(Subtitles.current) and Subtitles.current.is_busy("toast:story"):
 		return
 	_chapter_due = -1
+	if Chapters.entry(c).get("id") == "voice":
+		return  # GF-034: WREN is only heard once the tower stands, so "now a signal" is already late; his wake line is this chapter's moment.
 	if Chapters.entry(c).get("id") == "by_air" and (HubPlan.seen(plan_site(3)) or HubPlan.woken(plan_site(3))):
 		return  # A player who already scouted Gantry won't make the first orbit attempt.
 	if Chapters.entry(c).get("id") == "off_ground" and HomewardDirector.of(world):
