@@ -147,6 +147,11 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 - GF-187 · All six cases in `test_offline_gone.gd` passed. Changing the system clock and loading an old save gave no extra earnings or research. Crews on other planets advance during play.
 - GF-189 · Fresh inland layout and the older stored river cuts pass tests/test_journey.gd. The v5 spawn is dry. See [the native gameplay frame](progress/bellford_native.png).
 - GF-154 · `tests/test_reward_receipts.gd` (12 tests) credits each reward path with a fractional carry already in the wallet and checks its message names the exact whole amount the HUD gained, with the money's name: world events, Lumi levels (line and hotbar plate), Requests claims and capsules, Seed Ark waves, the recycler, base-wake gifts, curiosities and the Perfect Bale card. Silent credits (Bot Bay kit, hex salvage Parts, stipends) show no message.
+- GF-171 · `tests/test_gf_economy.gd` checks that `Currencies.IDS` holds only cubes and Parts, that fractional wallets (6.91, 9.5, 12.32) display floored and prices (182.4, 7.2) display rounded up with no decimal point anywhere, and that Parts stay a whole balance after two 0.6 credits. The card's saving-up line and the rocket list's landmark gift now use the same whole-number helpers. 7/7 pass with test_money, test_planet_money and test_economy.
+- GF-172 · `test_gf_economy.gd` `test_upgrade_prices_grow_geometrically` checks every multi-level upgrade's price rises at least 10% per level, and Mk V costs 1,200,000 cubes and 300 Parts. The [pace model](PACING.md#estimated-active-minutes-to-leave-verdance) keeps the longest gap between listed purchases or completions at 16½ minutes on the regular route. A human pacing test is still open.
+- GF-173 · `test_gf_economy.gd` `test_two_bales_buy_about_one_upgrade`: two first bales (14.22 cubes each at the starter chest) cover the cheapest tool (Carry Stack I, 8) but not a third one (Chest Size, 35). `test_magnet_comes_late_and_is_capped` checks base level 2, Lift Strength and Scoop Size first, 6 levels of 0.6 m and a first price over 20 bales. `test_magnet_sweep.gd` `test_recheck_lift_and_block_access_before_the_next_pull` keeps heavy pieces out of the pull.
+- GF-176 · `tests/test_start_liftable.gd` `test_95_percent_clears_the_rest` removes pieces until the hex flips at 95%, then finds every leftover swept and the hex clean. `test_robots_near_and_far_use_the_rule` and `test_hex_leftovers.gd` `test_bite_over_95_flips` cover robots and far cells. All pass.
+- GF-177 · Fresh `--hex-audit --hex-audit-hubs --hex-audit-quit` on 15 Dec: 33 start-area hexes (50 m), stuck 0, big 0, and every far station's 85 m pad ring clearable at Lift 0 (stations_short=0). Beyond the start area the goal chain asks for Lift Strength I before the first hex (`data/goals.json` lift_1). `test_start_liftable.gd` passes 4/4.
 
 ## December 11 checklist · source wording
 
@@ -454,16 +459,16 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 
 #### Economy
 
-- [ ] [GF-171](reference/lucas_dec11.txt#L219) Few currencies: Cubes (each planet's own money) and Parts. Always whole numbers, never fractions.
-- [ ] [GF-172](reference/lucas_dec11.txt#L220) Big numbers that grow semi-exponentially like an incremental game; leaving the planet costs hundreds of thousands. Time per step stays about steady because income grows too.
-- [ ] [GF-173](reference/lucas_dec11.txt#L221) After two bales you can afford about one upgrade. Overpowered upgrades are slowed; the magnet comes late, is capped and never pulls what Lumi can't lift.
+- [x] [GF-171](reference/lucas_dec11.txt#L219) Few currencies: Cubes (each planet's own money) and Parts. Always whole numbers, never fractions.
+- [x] [GF-172](reference/lucas_dec11.txt#L220) Big numbers that grow semi-exponentially like an incremental game; leaving the planet costs hundreds of thousands. Time per step stays about steady because income grows too.
+- [x] [GF-173](reference/lucas_dec11.txt#L221) After two bales you can afford about one upgrade. Overpowered upgrades are slowed; the magnet comes late, is capped and never pulls what Lumi can't lift.
 - [ ] [GF-174](reference/lucas_dec11.txt#L222) Supplies are only found in the world, never crates out of nowhere.
 - [ ] [GF-175](reference/lucas_dec11.txt#L223) Instead of planting by hand, the planet grows plants on its own as you clean it.
 
 #### Hexes
 
-- [ ] [GF-176](reference/lucas_dec11.txt#L225) When a hex reaches 95% clean, the rest clears automatically and it counts as clean.
-- [ ] [GF-177](reference/lucas_dec11.txt#L226) Every starting hex can be fully cleaned with the starter scoop.
+- [x] [GF-176](reference/lucas_dec11.txt#L225) When a hex reaches 95% clean, the rest clears automatically and it counts as clean.
+- [x] [GF-177](reference/lucas_dec11.txt#L226) Every starting hex can be fully cleaned with the starter scoop.
 
 #### Guidance
 
