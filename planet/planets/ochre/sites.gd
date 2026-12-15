@@ -593,7 +593,10 @@ static func _hub_base(site: Node3D, stage: int, _restore: float, _rng: RandomNum
 		"mirrors":
 			lm = OchreHubs.mirror_field(site, b, stage)
 		"bench", "slag":
-			lm = OchreHubs.kit_landmark(site, "windpump" if variant == "bench" else "smokestack", Vector3(19.0, 0, -13.0), stage, 4100 + hash(variant) % 97)
+			var lm_kind: String = "windpump" if variant == "bench" else "smokestack"
+			await OchreHubs.prepare_landmark(site, lm_kind, stage, 4100 + hash(variant) % 97)
+			lm = OchreHubs.kit_landmark(site, lm_kind, Vector3(19.0, 0, -13.0), stage, 4100 + hash(variant) % 97)
+			await _pause(site)
 			_avoid.append([Vector2(19.0, -13.0), 8.0])
 			if variant == "bench":
 				OchreHubs.bench_wall(site, b, stage, _rng)
@@ -972,9 +975,12 @@ static func _oasis(site: Node3D, stage: int, restore: float, rng: RandomNumberGe
 	# the beds and planters when restored, lamps; scrap barrels in the dry pan while ruined.
 	var lm: Dictionary = {}
 	if variant == "glass":  # [planet-ochre] Sun-Glass Flats: the survey mast instead of the dome, glass shards in the pan
+		await OchreHubs.prepare_landmark(site, "radio_mast", stage, 6177)
 		lm = OchreHubs.kit_landmark(site, "radio_mast", Vector3(-26.0, 0, 12.0), stage, 6177)
 		_avoid.append([Vector2(-26.0, 12.0), 9.0])
+		await _pause(site)
 		OchreHubs.glass_shards(site, stage, restore, rng)
+		await _pause(site)
 	else:
 		greenhouse(okb, KitMesh.xf(Vector3(-27.0, 0, 13.0), Vector3(0, 60, 0)) * Transform3D(Basis.from_scale(Vector3.ONE * 1.45), Vector3.ZERO), stage, site)  # the hero
 		_avoid.append([Vector2(-27.0, 13.0), 14.0])
