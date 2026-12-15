@@ -152,6 +152,10 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 - GF-160 · `test_gf_menus.gd` `test_pause_has_no_save_button_and_quit_saves` builds the pause menu: no Save button; Resume, Codex, Photo mode, Keepsakes, Settings and Quit stay, and Quit saves before it goes to the title.
 - GF-161 · `test_gf_menus.gd` `test_title_buttons_have_no_credits_and_no_new_game` builds the title's buttons: Settings and Quit, no Credits and no New Game (starting over is per profile, `test_v10ui.gd`).
 - GF-162 · `test_gf_menus.gd`: Settings opens on one short page with Quality on it and no lone BASICS header; a quality click changes the setting at once and applies 0.45 s after the last click. High is the first-run preset (GF-010).
+- GF-053 · `test_hub_builds.gd` `test_one_time_builds_drop_off_and_need_the_bench`: a one-time build leaves the Build list once built and can't be bought twice. `test_machines_appear.gd` and `test_v10pace.gd`: every machine bought spawns visible at once with `MachineReveal` (light pillar, name, chime and a dotted trail from Lumi), and machine upgrades can't be bought before their machine stands.
+- GF-067 · Skimmer Plans (the only way to the water robot, `Research.robot_requirement`) need the Haul Bug's plans first and come 35 min after the first robot with 6 clean hexes, or at base level 3; the Haul Bug comes after 7 min. `test_v4bots.gd` and `test_gf_economy.gd` `test_water_robot_comes_late`.
+- GF-087 · `test_v10pace.gd`: no design unlocks or is announced before a Locker stands, whatever was done (500 robots, 500 cats petted), and the first robot brings no look; `test_glim.gd`/`test_glim_hat_finds.gd`: no Juno customization without the Locker. A Lucky Clover takes over 20 robot-hours on average.
+- GF-089 · `test_lumi_style.gd` `test_locked_design_is_a_silhouette` and locked targets read "???" in the Locker (`test_locker_interface.gd`), Juno's editor (`test_glim_designs.gd`) and her hat grid (`test_glim_art.gd`).
 - GF-170 · On game/chatgpt-fold c9c7bc6 (15 Dec), `tools/check_exit.sh` passed all 13 travel and base walks with real input: walk_travel, walk_travel_end, walk_travel_all, walk_travel_back, walk_travel_save, walk_travel_resume, walk_travel_midflight, quit_on_hop, walk_home, walk_stations, walk_planets, walk_planets_all and home_rocket_save. Every hop lands at the right pad, saves and resumes, and every base's stations take a real E press.
 - GF-171 · `tests/test_gf_economy.gd` checks that `Currencies.IDS` holds only cubes and Parts, that fractional wallets (6.91, 9.5, 12.32) display floored and prices (182.4, 7.2) display rounded up with no decimal point anywhere, and that Parts stay a whole balance after two 0.6 credits. The card's saving-up line and the rocket list's landmark gift now use the same whole-number helpers. 7/7 pass with test_money, test_planet_money and test_economy.
 - GF-172 · `test_gf_economy.gd` `test_upgrade_prices_grow_geometrically` checks every multi-level upgrade's price rises at least 10% per level, and Mk V costs 1,200,000 cubes and 300 Parts. The [pace model](PACING.md#estimated-active-minutes-to-leave-verdance) keeps the longest gap between listed purchases or completions at 16½ minutes on the regular route. A human pacing test is still open.
@@ -248,7 +252,7 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 #### The yard
 
 - [ ] [GF-052](reference/lucas_dec11.txt#L66) The landing pad is clean and flat. At first it holds only the pod, a broken workbench and the trash bin, close together, with a clearly defined bin area. Lumi plays a short repair animation on the bench first.
-- [ ] [GF-053](reference/lucas_dec11.txt#L67) Nothing appears on its own: everything else is a build you buy. One-time builds drop off the build list once built. Buying a machine makes it visibly appear with a build effect and a pointer.
+- [x] [GF-053](reference/lucas_dec11.txt#L67) Nothing appears on its own: everything else is a build you buy. One-time builds drop off the build list once built. Buying a machine makes it visibly appear with a build effect and a pointer.
 - [ ] [GF-054](reference/lucas_dec11.txt#L68) The trash bin upgrades: Dented Bin, Scrap Skip, Weigh Skip, Compactor, Shredder.
 - [ ] [GF-055](reference/lucas_dec11.txt#L69) The radio (a CD player) is built later, away from the workbench, and its prompt names it. The telescope sits away from spawn and its view doesn't glitch.
 - [ ] [GF-056](reference/lucas_dec11.txt#L70) Yard things are spaced about 3 m apart. No starting fences.
@@ -271,7 +275,7 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 - [ ] [GF-064](reference/lucas_dec11.txt#L81) The first robot comes at about 25 minutes of play, not 45.
 - [x] [GF-065](reference/lucas_dec11.txt#L82) The Scoopie comes first, and you have just him for a while before the Haul Bug (hauler).
 - [x] [GF-066](reference/lucas_dec11.txt#L83) You have several robots and passive income well before you reach a new base.
-- [ ] [GF-067](reference/lucas_dec11.txt#L84) The water robot unlocks much later than it used to.
+- [x] [GF-067](reference/lucas_dec11.txt#L84) The water robot unlocks much later than it used to.
 
 #### Fully working robots
 
@@ -309,9 +313,9 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 
 #### Unlocking looks
 
-- [ ] [GF-087](reference/lucas_dec11.txt#L110) Cosmetics are super rare. Nothing is given, dropped or unlocked before you have a Locker.
+- [x] [GF-087](reference/lucas_dec11.txt#L110) Cosmetics are super rare. Nothing is given, dropped or unlocked before you have a Locker.
 - [ ] [GF-088](reference/lucas_dec11.txt#L111) Cosmetic parts unlock throughout the whole game, on long targets.
-- [ ] [GF-089](reference/lucas_dec11.txt#L112) Locked designs are hidden as a dark silhouette or "???".
+- [x] [GF-089](reference/lucas_dec11.txt#L112) Locked designs are hidden as a dark silhouette or "???".
 - [x] [GF-090](reference/lucas_dec11.txt#L113) Unlockable colourways for Lumi: Bolt, Sprout, Pixel, Nova, Patch.
 
 #### Lumi
