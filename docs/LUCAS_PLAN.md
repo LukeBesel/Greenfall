@@ -139,8 +139,11 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 - GF-119 · `test_music_rules.gd` verifies the quiet interval limits and shuffled tracks. `test_tunes.gd` checks the gaps with the actual director and CD player.
 - GF-120 · `test_music_rules.gd` covers the landing delay, the intro, waiting for WREN and deferred first-disc and radio requests.
 - GF-121 · `test_loading_silences_a_live_song_and_defers_a_new_choice` in `test_music_rules.gd` checks both directions of the loading gate.
+- GF-164 · On the map (M) the card now leads with the planet. Its big "N% clean" uses the HUD's planet number and digits (`SiteManager.planet_fraction` through `HUD.fmt_small_pct`). Under it are "N hexes left" (total minus clean), "X of Y bases clean" and this base's own %, with one row per base below. `test_v5map.gd` `test_live_map_counts_optional_ground_once_and_names_only_a_known_side_stop` checks that the big text equals the HUD's string for `sm.planet_fraction()` (42.85%), 4 hexes left of 7 and 0 of 6 bases. `test_v10ui.gd` `test_progress_card_fits_every_language_and_screen` checks 21.16%, 473 left, 1 of 6 bases, Old Town's 30% and six rows in all 8 locales at 720p. Both pass.
+- GF-165 · In `test_v10ui.gd`, `test_map_drag_through_the_window_turns_the_drawn_globe` presses and drags the mouse through the viewport's GUI onto the map's root. The yaw and the drawn globe's pivot basis both turn, and letting go releases the globe. `test_map_root_mouse_turns_the_globe_and_not_from_the_card` checks that a drag starting on a card does not turn the globe. Both pass.
 - GF-183 · The [earned route](PACING.md#normal-speed-input-walk--december-1112-central) paid for each local workbench, Bot Bay and crew before powering the Windpump, Gantry Crane, Signal Mast, Big Wheel and Tall Stack. In `test_hub_plan.gd`, `test_spotless_before_arrival_still_requires_machines_and_a_robot` checks the same order on already clean land.
 - GF-184 · `test_events.gd` checks that posted jobs start automatically, stay active beyond three old time limits and keep their progress on Continue. `test_launch_jobs.gd` buys the board at Mk IV. The live reward tests in `test_requests_board.gd` passed in the twelve-suite repeat.
+- GF-185 · The map's card shows the planet's clean % in the HUD's digits and how much is left as "N hexes left" plus "X of Y bases clean". The same `test_v5map.gd` and `test_v10ui.gd` checks as GF-164 pass, with left = total - clean (4 of 7; 473 of 600).
 - GF-187 · All six cases in `test_offline_gone.gd` passed. Changing the system clock and loading an old save gave no extra earnings or research. Crews on other planets advance during play.
 - GF-189 · Fresh inland layout and the older stored river cuts pass tests/test_journey.gd. The v5 spawn is dry. See [the native gameplay frame](progress/bellford_native.png).
 
@@ -434,8 +437,8 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 
 #### Map and progress
 
-- [ ] [GF-164](reference/lucas_dec11.txt#L209) The map (M) shows planet progress: a big "N% clean", how many sections are left, how many bases are clean, and a row per base.
-- [ ] [GF-165](reference/lucas_dec11.txt#L210) You can turn the map globe with the mouse.
+- [x] [GF-164](reference/lucas_dec11.txt#L209) The map (M) shows planet progress: a big "N% clean", how many sections are left, how many bases are clean, and a row per base.
+- [x] [GF-165](reference/lucas_dec11.txt#L210) You can turn the map globe with the mouse.
 - [ ] [GF-166](reference/lucas_dec11.txt#L211) The HUD always shows the hex % or the base name.
 
 ### Pacing, economy and guidance
@@ -470,7 +473,7 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 - [ ] [GF-182](reference/lucas_dec11.txt#L232) Nothing asks you to save up for, or use, something that isn't unlocked yet.
 - [x] [GF-183](reference/lucas_dec11.txt#L233) Each far base asks you to build its Workbench, Bot Bay and a first robot before it wakes.
 - [x] [GF-184](reference/lucas_dec11.txt#L234) Requests (side jobs) unlock later, start themselves and never expire.
-- [ ] [GF-185](reference/lucas_dec11.txt#L235) The map shows how much of the planet is clean and what's left.
+- [x] [GF-185](reference/lucas_dec11.txt#L235) The map shows how much of the planet is clean and what's left.
 
 ### Never in the game
 
