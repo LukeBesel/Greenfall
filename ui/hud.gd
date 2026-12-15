@@ -371,6 +371,18 @@ func hold_corner(s: float, all: bool = false, renewed: bool = false) -> void:
 	_renewal = _hold_all and renewed
 
 
+## [todo-hud] GF-166 "The HUD always shows the hex % or the base name": what of them is readable now
+## ("" for none): the line under Lumi, the dock's hex caption, or the base card top right.
+func where_shown() -> String:
+	if _context and _context.is_visible_in_tree() and _context.modulate.a > 0.1 and _context.text.strip_edges() != "" and not _finder.visible:
+		return "line: " + _context.text
+	if hotbar and hotbar.is_visible_in_tree() and hotbar.modulate.a > 0.1 and hotbar.ground_status != "" and not Hotbar.radio_active():
+		return "dock: " + hotbar.ground_status
+	if _district_card and _district_card.is_visible_in_tree() and _district_card.modulate.a > 0.1 and _top_right.modulate.a > 0.1:
+		return "card: " + _field_label.text
+	return ""
+
+
 ## [g7] True while everything steps aside for a base's arrival title (the event banner asks).
 func all_held() -> bool:
 	return _hold_all and _hold_corner_s > 0.0

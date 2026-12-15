@@ -18,6 +18,7 @@ extends Node
 ##   reach      the beam stands where Lumi cannot walk
 ##   late       after a load: the card and its guide took more than LOAD_S to show
 ##   burst      BURST_AT messages started on the message bar inside BURST_WINDOW_S
+##   where      neither the hex % nor the base name on screen for WHERE_S (GF-166; not during a line)
 ## --clarity-quit-at-far: the run ends (with its verdict) when Lumi first lands at a far base.
 ## --clarity-strict: the run exits 1 when any fault was written (tools/check_guide.sh).
 ## --clarity-load-quit: a run that loaded a save ends 3 game seconds after the "late" verdict.
@@ -67,6 +68,10 @@ var _bar_starts: int = 0
 var _cradle_starts := 0
 var _last_guides: String = "-"
 var _two_t: float = 0.0
+var _where_t: float = 0.0
+var _where_said: bool = false
+## [todo-hud] how long the HUD may go without the hex % or the base name (GF-166) before a "where" fault
+const WHERE_S: float = 10.0
 var _cards_t: float = 0.0
 var _cards_said: bool = false
 var _two_said: bool = false
@@ -456,6 +461,16 @@ func _watch_guide(delta: float) -> void:
 	elif _two_t >= TWO_S and not _two_said:
 		_two_said = true
 		_fault("two", "%d guides at once for %.1f s: %s (card: %s)" % [gs.size(), TWO_S, ", ".join(gs), card_text(world, false)])
+	# [todo-hud] GF-166: the hex % or the base name on screen (not during a radio line, a title or a screen)
+	var hud: HUD = world.get("hud") as HUD
+	var where: String = hud.where_shown() if hud else "?"
+	var quiet: bool = off or Hotbar.radio_active() or (Subtitles.current != null and is_instance_valid(Subtitles.current) and Subtitles.current.current_text() != "")
+	_where_t = _where_t + delta if where == "" and not quiet else 0.0
+	if _where_t < WHERE_S:
+		_where_said = false
+	elif not _where_said:
+		_where_said = true
+		_fault("where", "neither the hex %% nor the base name on screen for %d s (card: %s)" % [int(WHERE_S), card_text(world, false)])
 	# two cards at once
 	var cs: PackedStringArray = PackedStringArray() if off else cards(world)
 	_cards_t = _cards_t + delta if cs.size() > 1 else 0.0

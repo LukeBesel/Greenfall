@@ -315,6 +315,25 @@ static func _beams() -> int:
 	return n
 
 
+## [todo-hud] Why the card's badge is not drawing, for a "0 beams" verdict: what of the marker's own
+## hide rules holds now (story/waypoint.gd _process).
+static func _why_hidden() -> String:
+	var bits: Array[String] = []
+	var hud: Variant = w.get("hud")
+	if hud is CanvasLayer and not (hud as CanvasLayer).visible:
+		bits.append("HUD hidden")
+	if hud is HUD and (hud as HUD).all_held():
+		bits.append("HUD held (a title)")
+	if w.has_method("any_modal_open") and bool(w.call("any_modal_open")):
+		bits.append("a screen is open")
+	if ob.guide_off():
+		bits.append("guide off")
+	if ob.waypoint.yields():
+		bits.append("yields to another marker")
+	bits.append(ob.waypoint.state_text())
+	return ", ".join(bits)
+
+
 static func _vstr(v: Variant) -> String:
 	if v is Vector3:
 		var q: Vector3 = v
@@ -333,6 +352,7 @@ static func _card_id() -> String:
 static func _judge(tag: String, card: String, exp: Dictionary) -> void:
 	await _wait(SETTLE_S)
 	await _through_cines(tag)
+	await _through_title()
 	var got: String = _card_id()
 	if got != card:
 		if card != "" and _holds(card):  # a working robot finished it while the card settled: folded, as in play
@@ -382,8 +402,22 @@ static func _judge(tag: String, card: String, exp: Dictionary) -> void:
 			bad.append(rw)
 	var near: bool = raw is Vector3 and OrbitUp.ground_dist(p.global_position, raw) <= Waypoint.NEAR_M + 0.5
 	if nb != (0 if near else 1):
-		bad.append("%d beams showing" % nb)
+		bad.append("%d beams showing (%s)" % [nb, _why_hidden()])
 	_check(bad.is_empty(), tag, "%s: %s%s" % [what, _vstr(raw), ("  BAD: " + ", ".join(bad)) if not bad.is_empty() else ""])
+
+
+## [todo-hud] A base's arrival title has the screen for about 4 s (planet/sites/hub_purpose.gd
+## hold_corner): the badge steps aside on purpose and comes back after. Judge the step once it is
+## gone (the audit judged it 0.9 s after a landing and read "0 beams" at the rocket and bench steps).
+static func _through_title() -> void:
+	var hud: Variant = w.get("hud")
+	if not (hud is HUD) or not (hud as HUD).all_held():
+		return
+	for k: int in 40:
+		if not (hud as HUD).all_held():
+			break
+		await _wait(0.25)
+	await _wait(SETTLE_S)
 
 
 ## A cinematic (a Bloom Core beat) owns the screen: no beam through it; the step is judged after.

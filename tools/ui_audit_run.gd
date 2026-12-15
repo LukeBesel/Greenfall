@@ -240,6 +240,12 @@ func _play_pass(cfg: String) -> void:
 		hud.set("prompt_override", "E   " + TranslationServer.translate("E   open locker").substr(4))  # [v9d] a prompt and a line at once
 		subs.show_now(tr(LONG_LINE), "wren")
 		await _frames(40)
+		# [todo-hud] The bar paces lines (Subtitles.pace_wait: at most 3 starts in 32 s) and the
+		# opening's own WREN lines can hold this one back: measure it once it is up, not before.
+		for k: int in 600:
+			if subs.pill().visible and subs.pill().modulate.a >= 0.5 and subs.current_text() != "":
+				break
+			await _frames(1)
 		_check_play(c2, hud, cam, patch, subs, goals)
 		subs.clear()
 		hud.set("prompt_override", "")
