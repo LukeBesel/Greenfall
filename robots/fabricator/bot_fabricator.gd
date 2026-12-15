@@ -339,6 +339,7 @@ func _wire() -> void:
 	_survey_crew = null
 	work_fn = Callable()
 	route_fn = Callable()
+	sites_open_fn = Callable()
 	shuttle_fn = Callable()
 	_reset_survey()
 	var so: Object = world.get("orbit")
@@ -349,6 +350,7 @@ func _wire() -> void:
 		count_fn = func() -> int: return crew.robots().size()
 		if planet_id == "verdance":
 			_survey_crew = crew
+			sites_open_fn = func() -> int: return delivery_sites(g.get("sites")).size()
 			shuttle_fn = _send_worker
 			route_fn = func(type_id: String) -> int:
 				return route_now(crew, g.get("sites"), type_id)
@@ -885,6 +887,22 @@ func _order(st: Dictionary, allowed: Array[String]) -> String:
 
 
 var _stepping := false
+var _survey_seen: Array = []
+## Open delivery yards, for the survey stamp (set with the crew adapters).
+var sites_open_fn: Callable
+
+
+## What the shared survey was taken from. A finished or claimed hex, a new or
+## sold worker, a pressed, claimed or collected bale, the bridge or a new Bay
+## is news: ask again now instead of showing the old answer for two seconds.
+func _survey_stamp() -> Array:
+	if not _survey_crew:
+		return []
+	var claims := 0
+	for u: Dictionary in _survey_crew.units:
+		claims = (claims * 31 + int(u.job) * 7 + int(u.bale)) & 0x7fffffff
+	return [_survey_crew.cells.survey_revision, _survey_crew.units.size(), _survey_crew.bales.size(), claims,
+		Bellford.bridge_fixed(), int(sites_open_fn.call()) if sites_open_fn.is_valid() else 0]
 
 
 ## Runs the line: start a robot when it can pay (paid up front), finish it after build_s.
@@ -896,9 +914,11 @@ func tick(delta: float) -> void:
 		return
 	_stepping = true
 	_survey_left -= delta
-	if _survey_left <= 0.0:
+	var stamp := _survey_stamp()
+	if _survey_left <= 0.0 or stamp != _survey_seen:
 		_reset_survey()
 		_survey_left = 2.0
+		_survey_seen = stamp
 	_tick_line(delta)
 	_sync_model()
 	_stepping = false
