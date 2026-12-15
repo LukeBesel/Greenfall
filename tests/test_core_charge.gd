@@ -307,3 +307,31 @@ func test_interrupted_film_only_releases_its_own_caption_hold() -> void:
 		film.free()
 		assert_eq(Subtitles.film_holds_toasts, already_held)
 	Subtitles.film_hold(false)
+
+
+class CountingMemory extends CoreCharge:
+	var played := 0
+
+	func _beat_memory() -> bool:
+		played += 1
+		return false
+
+
+## GF-040: the 25% memory can be rewatched from the Codex once it has played, and a rewatch
+## changes nothing: no toast, no beat marked, no flag.
+func test_the_memory_can_be_watched_again_without_changing_the_save() -> void:
+	var room := _room()
+	var cc := CountingMemory.new()
+	autofree(cc)
+	cc.world = room
+	assert_false(CoreCharge.memory_seen(), "nothing to rewatch before the memory played")
+	assert_false(cc.can_replay_memory())
+	GameState.flags["core_beats_played"] = [25]
+	var before: Dictionary = GameState.flags.duplicate(true)
+	watch_signals(EventBus)
+	assert_true(cc.can_replay_memory())
+	await cc.replay_memory()
+	assert_eq(cc.played, 1)
+	assert_eq(GameState.flags, before, "a rewatch writes nothing")
+	assert_signal_not_emitted(EventBus, "toast")
+	assert_false(cc._busy)

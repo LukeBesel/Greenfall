@@ -140,6 +140,26 @@ static func mark_played(beat: int) -> void:
 		played.append(beat)
 
 
+## GF-040: the 25% memory (the garden deck) can be watched again from the Codex once it has
+## played. Only the film runs: no toast, no flag, no beat marked, so a rewatch changes nothing.
+static func memory_seen() -> bool:
+	var played: Variant = GameState.flags.get("core_beats_played", [])
+	return played is Array and (25 in (played as Array) or 25.0 in (played as Array))
+
+
+func can_replay_memory() -> bool:
+	return memory_seen() and not _busy and _quiet()
+
+
+func replay_memory() -> void:
+	if not can_replay_memory():
+		return
+	_busy = true
+	print("[core] rewatch 25%")
+	await _beat_memory()
+	_busy = false
+
+
 ## Lumi's core glow for the saved state: a little dim until the 50% beat, bright after.
 static func glow_for_flags() -> float:
 	return GLOW_BRIGHT if (50 in beats_done()) else GLOW_DIM

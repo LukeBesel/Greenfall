@@ -110,6 +110,20 @@ func _ready() -> void:
 				Subtitles.say(tr("Go back to your pod to watch it.")))
 	header.add_child(story)
 	_story_btn = story
+	# GF-040: the Bloom Core memory can be watched again once it has played.
+	if CoreCharge.memory_seen():
+		var mem := Button.new()
+		mem.text = tr("Watch the memory again")
+		mem.custom_minimum_size = Vector2(120, 44)
+		mem.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		mem.focus_mode = Control.FOCUS_NONE
+		mem.pressed.connect(func() -> void:
+			close_screen()
+			var w: Node = get_tree().current_scene
+			var cc: Variant = w.get("core_charge") if w else null
+			if cc is CoreCharge:
+				get_tree().create_timer(0.25).timeout.connect((cc as CoreCharge).replay_memory))
+		header.add_child(mem)
 	var close := Button.new()
 	Settings.bind_text(close, func() -> String: return tr("Close  [%s]") % Settings.glyph("open_codex" if not Settings.last_input_pad else "ui_cancel"))  # [deck]
 	close.custom_minimum_size = Vector2(140, 44)
