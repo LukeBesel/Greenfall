@@ -289,3 +289,22 @@ func test_tv_broadcast_plays_through_and_can_close() -> void:
 	await wait_process_frames(2)
 	b.close()
 	assert_true(done[0])
+
+
+func test_tv_broadcast_pauses_on_space_and_close_resumes() -> void:
+	# [GF-040] Space holds the broadcast with the story films' pause card; turning it off lets go.
+	var b := TvBroadcast.new()
+	add_child_autofree(b)
+	b.start()
+	b._process(1.0)
+	var space := InputEventKey.new()
+	space.keycode = KEY_SPACE
+	space.pressed = true
+	b._unhandled_input(space)
+	assert_true(b._pauser.paused, "Space pauses")
+	assert_eq(Engine.time_scale, 0.0, "the broadcast's clock stands still")
+	b._unhandled_input(space)
+	assert_false(b._pauser.paused, "Space again resumes")
+	b._unhandled_input(space)
+	b.close()
+	assert_eq(Engine.time_scale, 1.0, "turning it off never leaves the game paused")

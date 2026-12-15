@@ -400,7 +400,7 @@ func task_cue(d: Dictionary, target: Dictionary, ob: Objectives) -> Dictionary:
 		cue["id"] = "ochre_power/%d" % next
 		var town := HubPlan.hub_name("ochre", next)
 		var work := _trade_tip(ob, sites.purpose, next, town) if target.get("to") == "hex" else ""
-		cue["text"] = work if work != "" else tr("Fly to {base}. Wake it to earn {reward}.").format({"base": town, "reward": reward})
+		cue["text"] = work if work != "" else tr("Fly to {base}. Its old stores open when it wakes: {reward}.").format({"base": town, "reward": reward})
 		return cue
 	if d.has("_drill_option") and target.get("to") == "hex":
 		# One invitation across every five-percent marker and Continue.
@@ -537,7 +537,7 @@ func _flight_line(planet: String, site: int, town: String) -> String:
 			"fairground":
 				return tr("Fly to %s. The Big Wheel has a fuel cell.") % town
 			"stack_works":
-				return tr("Fly to %s for the thrusters. Let's beat gravity!") % town
+				return tr("Fly to %s for the thrusters.") % town
 	return tr("Next stop, %s. Pick it at the rocket.") % town
 
 

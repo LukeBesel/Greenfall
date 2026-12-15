@@ -188,8 +188,8 @@ plain words a child can read. Rules for every string, in English and in every tr
   really happened. Never say what the screen already shows, and never say a thing twice (a WREN
   line must not repeat its card).
 - **WREN** is the ark's mind: three hundred years awake, tired, kind. Short whole sentences to
-  Lumi (informal address). She says what she sees from up there and what it means to her. She is
-  not a mascot: no jokes about herself, no stammering dots (the subtitle's glitch shows the weak
+  Lumi (informal address). He says what he sees from up there and what it means to him (Lucas, GF-034:
+  WREN is "he"; use masculine forms where a language needs one). He is not a mascot: no jokes about himself, no stammering dots (the subtitle's glitch shows the weak
   signal).
 - **One name per thing**, and one word for it in each language:
 

@@ -1,8 +1,9 @@
 class_name Wren
 extends Node
 ## WREN: the ark Cradle's AI, whispering to Lumi over a failing relay. Speaks in short subtitled lines.
-## Her memory returns with restoration (stage 0..2 pick the line pools); every line is shown clean
-## on the one subtitle line (ui/subtitles.gd). A line she has said never comes back (GF-036).
+## His signal clears as the Signal Tower rises (stage 0..2 pick the line pools); every line is shown
+## clean on the one subtitle line (ui/subtitles.gd). A pool line plays once per save, never again
+## (GF-036): a spent pool stays silent.
 
 signal line_started(text: String, stage: int)
 ## [onboard] What actually reaches the subtitles: line_started passes the signal gate first. With no
@@ -151,11 +152,14 @@ func _gantry_report() -> void:
 		return
 	if _bar_busy() or (Settings.subtitles_enabled and is_instance_valid(Subtitles.current) and not Subtitles.current.guide_ready()):
 		return
+	# GF-044: he does the maths after the failed climb. The four needs are one per town on the
+	# route (data/planets.json pieces: Gantry Works frame, Signal Heights guidance, Fairground fuel
+	# cell, Stack Works thrusters), in that order.
 	if int(GameState.flags["wren_gantry"]) == 1:
-		speak(tr("Lumi? There you are. Verdance's gravity is stronger than I calculated."), stage(), false, Callable(),
+		speak(tr("You are down, Lumi. I did the sums again. Verdance's gravity is far stronger than the dome's."), stage(), false, Callable(),
 			func() -> void: GameState.flags["wren_gantry"] = 2)
 	else:
-		speak(tr("For orbit we need a stronger frame, guidance, a fuel cell and thrusters. One short hop at a time."), stage(), false, Callable(),
+		speak(tr("For orbit we need more power: a stronger frame, guidance, a fuel cell and thrusters. Each one is in a different town, and I will find them."), stage(), false, Callable(),
 			func() -> void: GameState.flags.erase("wren_gantry"))
 
 
@@ -179,9 +183,14 @@ func _gate(text: String, st: int) -> void:
 ## [clarity] No replay of what she couldn't send: the tower moment is ONE ordered sequence (this
 ## line, her two-line briefing, then the next step's line: story/objectives.gd _narrate). The missed
 ## lines were old news said on top of it, and pushed her first line off the bar.
+## GF-034: each raise has its own line, clearer each time (signal_up pool 0 at tier 2, 1 at tier 3,
+## 2 at tier 4), so no raise repeats the line of the one before.
 func on_signal_raised(tier_: int) -> void:
 	GameState.flags["wren_awake"] = true
-	say("wake" if tier_ == 1 else "signal_up", 1.0, true)
+	if tier_ <= 1:
+		say("wake", 1.0, true)
+	else:
+		say("signal_up", 1.0, true, {}, clampi(tier_ - 2, 0, 2))
 	GameState.flags["wren_backlog"] = []
 
 
@@ -222,10 +231,7 @@ func say(trigger: String, chance: float = 1.0, important: bool = false, vars: Di
 		if not (i in used):
 			options.append(i)
 	if options.is_empty():
-		# [GF-036] Owner, 11 Dec: "A line that has played once never repeats." A pool she has said in
-		# full stays quiet (it used to start over: the night line came back every night, a storm
-		# warning every storm). The toast or HUD that goes with a repeating event still shows.
-		return
+		return  # GF-036: a line that has played once never plays again (the pool is spent).
 	var pick: int = options[randi() % options.size()]
 	used.append(pick)
 	GameState.flags[used_key] = used

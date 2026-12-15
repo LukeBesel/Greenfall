@@ -282,7 +282,7 @@ func _play_brief(heard := 0) -> void:
 		return
 	# In the film the camera is still on the broken bench. During play the
 	# checklist owns the repair and Lumi can already be scooping by this line.
-	var last := tr("That junk has parts for a signal tower. I'll guide you [glitch]ho—[/glitch]")
+	var last := tr("The bin turns trash into cubes. Cubes build robots and a signal tower. [glitch]Lu—[/glitch]")
 	# [intro3] Not CONNECT_ONE_SHOT: that dropped the handler on the first line, so the card only
 	# came after the 30 s fallback.
 	var on_line := func(text: String, _st: int) -> void:
@@ -2809,6 +2809,8 @@ func _say_chapter(w: Wren) -> void:
 	if handoff and is_instance_valid(Subtitles.current) and Subtitles.current.is_busy("toast:story"):
 		return
 	_chapter_due = -1
+	if Chapters.entry(c).get("id") == "voice":
+		return  # GF-034: WREN is only heard once the tower stands, so "now a signal" is already late; his wake line is this chapter's moment.
 	if Chapters.entry(c).get("id") == "by_air" and (HubPlan.seen(plan_site(3)) or HubPlan.woken(plan_site(3))):
 		return  # A player who already scouted Gantry won't make the first orbit attempt.
 	if Chapters.entry(c).get("id") == "voice":
