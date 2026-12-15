@@ -221,7 +221,7 @@ static func _dressing(kit: AnvilEnv, root: Node3D, stage: int, r: float, seed_v:
 
 static func _ground(kit: AnvilEnv, root: Node3D, stage: int, seed_v: int, apron: Vector2, apron_at: Vector3 = Vector3(0, 0, -1)) -> void:
 	AnvilSites.ground_patch(kit, root, 48.0, seed_v)
-	AnvilSites._kit_patch(root, apron, stage, seed_v % 50 + 3, apron_at)
+	await AnvilSites._kit_patch(root, apron, stage, seed_v % 50 + 3, apron_at)
 
 
 static func _lamps(b: KitMesh.Builder, at: Array) -> void:
@@ -447,7 +447,7 @@ static func _rolling_mill(kit: AnvilEnv, root: Node3D, stage: int, restoration: 
 	var pal: Dictionary = _pal(AnvilKit.FOUNDRY, v)
 	var steps: Array[Callable] = []
 	steps.append(func() -> void:
-		_ground(kit, root, stage, 111, Vector2(26, 22)))
+		await _ground(kit, root, stage, 111, Vector2(26, 22)))
 	# The mill shed along the north side: the yard's long saw-tooth silhouette.
 	steps.append(func() -> void:
 		var b := _b(stage, 112 + v.seed_v, pal)
@@ -584,7 +584,7 @@ static func _slag_quarry(kit: AnvilEnv, root: Node3D, stage: int, restoration: f
 	var prof: Array = [[9.0, 0.0], [10.5, 0.6], [11.6, top_h * 0.33], [15.2, top_h * 0.36], [16.4, top_h * 0.66], [19.8, top_h * 0.7], [21.2, top_h], [25.5, top_h * 1.02], [29.0, top_h * 0.55], [33.0, 0.4], [34.5, 0.0]]
 	var steps: Array[Callable] = []
 	steps.append(func() -> void:
-		_ground(kit, root, stage, 222, Vector2(24, 20), Vector3(0, 0, 2)))
+		await _ground(kit, root, stage, 222, Vector2(24, 20), Vector3(0, 0, 2)))
 	# The terraced tips.
 	steps.append(func() -> void:
 		var mi := MeshInstance3D.new()
@@ -882,7 +882,7 @@ static func _rail_depot(kit: AnvilEnv, root: Node3D, stage: int, restoration: fl
 	var tracks: Array[float] = [-17.0, -21.5, -26.0, -30.5]
 	var steps: Array[Callable] = []
 	steps.append(func() -> void:
-		_ground(kit, root, stage, 333, Vector2(24, 20), Vector3(0, 0, 1)))
+		await _ground(kit, root, stage, 333, Vector2(24, 20), Vector3(0, 0, 1)))
 	# Sidings: four tracks along the north side, a ladder of points to a lead at the west.
 	steps.append(func() -> void:
 		var b := _b(stage, 334 + v.seed_v, pal)
@@ -1055,7 +1055,7 @@ static func _cooling_towers(kit: AnvilEnv, root: Node3D, stage: int, restoration
 	var pump := Vector3(-4, 0, -17.5)
 	var steps: Array[Callable] = []
 	steps.append(func() -> void:
-		_ground(kit, root, stage, 444, Vector2(24, 20), Vector3(0, 0, 2)))
+		await _ground(kit, root, stage, 444, Vector2(24, 20), Vector3(0, 0, 2)))
 	steps.append(func() -> void:
 		var b := _b(stage, 445 + v.seed_v, pal)
 		for k: int in towers.size():
@@ -1229,7 +1229,7 @@ static func _furnace_row(kit: AnvilEnv, root: Node3D, stage: int, restoration: f
 	pal["main"] = "#d8c9a8"  # cream window frames and boards
 	var steps: Array[Callable] = []
 	steps.append(func() -> void:
-		_ground(kit, root, stage, 555, Vector2(26, 22), Vector3(0, 0, 0))
+		await _ground(kit, root, stage, 555, Vector2(26, 22), Vector3(0, 0, 0))
 		# Cobbled street along the north row, a lane along the west row.
 		var cb := _b(stage, 556, pal)
 		cb.box("cobble", Vector3(58.0, 0.12, 6.0), x(Vector3(-2, 0.0, -17.0)), 0.02)
@@ -1411,7 +1411,7 @@ static func _ore_dock(kit: AnvilEnv, root: Node3D, stage: int, restoration: floa
 	var wet: bool = r > 0.45
 	var steps: Array[Callable] = []
 	steps.append(func() -> void:
-		_ground(kit, root, stage, 666, Vector2(24, 20), Vector3(0, 0, 2)))
+		await _ground(kit, root, stage, 666, Vector2(24, 20), Vector3(0, 0, 2)))
 	# The canal: quay walls with copings and bollards, the bed (silt, or water when restored),
 	# stairs down at both ends.
 	steps.append(func() -> void:

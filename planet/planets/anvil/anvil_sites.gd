@@ -494,7 +494,16 @@ static func _b(stage: int, seed_v: int, palette: Dictionary) -> KitMesh.Builder:
 
 
 static func _kit_patch(root: Node3D, size: Vector2, stage: int, seed_v: int, pos: Vector3, yaw_deg: float = 0.0) -> void:
-	var gp: Node3D = KitMesh.ground_patch(size, AnvilKit.kit_state(stage), seed_v)
+	var gp: Node3D
+	if root.has_meta("_steps"):  # [perf] in play: the plates are laid over a few frames (70-95 ms at once)
+		gp = await KitMesh.ground_patch_async(size, AnvilKit.kit_state(stage), seed_v)
+		if not is_instance_valid(root):
+			if is_instance_valid(gp):
+				gp.free()
+			await (Engine.get_main_loop() as SceneTree).create_timer(1.0e9, false).timeout  # freed mid-build: never goes on
+			return
+	else:
+		gp = KitMesh.ground_patch(size, AnvilKit.kit_state(stage), seed_v)
 	gp.position = pos + Vector3(0, 0.02, 0)
 	gp.rotation_degrees.y = yaw_deg
 	root.add_child(gp)
@@ -553,7 +562,7 @@ static func _foundry_yard_steps(kit: AnvilEnv, root: Node3D, stage: int, restora
 	steps.append(func() -> void:
 		ground_patch(kit, root, 48.0, 101)
 		await pause(root)
-		_kit_patch(root, Vector2(26, 22), stage, 5, Vector3(0, 0, -2)))
+		await _kit_patch(root, Vector2(26, 22), stage, 5, Vector3(0, 0, -2)))
 	# Kit buildings: the casting hall, an office module, a machine house and a tank farm.
 	steps.append(func() -> void: await AnvilKit.building_async(root, "hangar", stage, 11, AnvilKit.FOUNDRY, Vector3(-2, 0, -29), 0.0, 1.6))
 	steps.append(func() -> void: await AnvilKit.building_async(root, "module_medium", stage, 12, AnvilKit.HABITAT, Vector3(-27, 0, 4), 70.0, 1.2))
@@ -608,7 +617,7 @@ static func _foundry_tower(kit: AnvilEnv, root: Node3D, stage: int, restoration:
 	await pause(root)
 	ground_patch(kit, root, 42.0, 202)
 	await pause(root)
-	_kit_patch(root, Vector2(28, 28), stage, 9, Vector3.ZERO, 20.0)
+	await _kit_patch(root, Vector2(28, 28), stage, 9, Vector3.ZERO, 20.0)
 	var b := _b(stage, 21, AnvilKit.FOUNDRY)
 	AnvilKit.stack(b, AnvilKit.x(Vector3.ZERO), 118.0, 7.0, 3)
 	# Buttresses: four lattice legs braced to the first gallery, on concrete feet.
@@ -669,7 +678,7 @@ static func _lava_forge(kit: AnvilEnv, root: Node3D, stage: int, restoration: fl
 	var lava: ShaderMaterial = lava_material(heat)
 	var f := Vector3(-6, 0, -18)
 	await pause(root)
-	_kit_patch(root, Vector2(24, 12), stage, 13, f + Vector3(0, 0, 14))
+	await _kit_patch(root, Vector2(24, 12), stage, 13, f + Vector3(0, 0, 14))
 	var b := _b(stage, 31, AnvilKit.FOUNDRY)
 	AnvilKit.furnace(b, AnvilKit.x(f))
 	# The pour: a channel winding out to a cooling pool, a ladle crane straddling it.
@@ -734,7 +743,7 @@ static func _ruined_smelter(kit: AnvilEnv, root: Node3D, stage: int, restoration
 	await pause(root)
 	ground_patch(kit, root, 42.0, 404)
 	await pause(root)
-	_kit_patch(root, Vector2(38, 24), stage, 17, Vector3(0, 0, -4), -6.0)
+	await _kit_patch(root, Vector2(38, 24), stage, 17, Vector3(0, 0, -4), -6.0)
 	var b := _b(stage, 41, AnvilKit.FOUNDRY)
 	var broken: bool = stage == 1
 	var key: String = "rusty" if broken else "paint:main"
