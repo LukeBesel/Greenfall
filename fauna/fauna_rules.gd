@@ -14,6 +14,10 @@ extends RefCounted
 ## "coast" when its hub region holds sea.
 
 const PATH: String = "res://data/fauna.json"
+## [fauna-area] How far (grid rings) a hex looks around itself for its "area" share: the cleaned
+## share of the land nearby, base yards and water left out. A species' "min_area" gates on it, so one
+## cleaned hex in a junked town (or the start yard) no longer draws birds or cats.
+const AREA_RINGS: int = 2
 
 static var _cfg: Dictionary = {}
 static var _by_id: Dictionary = {}
@@ -113,11 +117,13 @@ static func suits(d: Dictionary, ctx: Dictionary, regs: Array, night: bool) -> b
 		return false  # [wildlife] in a coast hub gulls and seals keep to the sea's shore, not a lake's
 	if bool(d.get("fresh", false)) and bool(ctx.get("sea_shore", false)) and not bool(ctx.get("lake_shore", true)):
 		return false  # [wildlife] frogs: fresh water only (a shore on the sea alone won't do)
+	if float(ctx.get("area", 1.0)) < float(d.get("min_area", 0.0)):
+		return false  # [fauna-area] the land around isn't restored enough yet
 	var level: int = int(ctx.get("level", -1))
 	if bool(ctx.get("hub", false)):
 		if not bool(d.get("hub_ok", false)):
 			return false
-		level = 1
+		level = int(ctx.get("near_level", -1))  # [fauna-area] a base yard is as green as the land beside it (no free level 1)
 	if level < 0:
 		return false
 	if level < int(lv[0]) or level > int(lv[1]):
@@ -210,6 +216,32 @@ static func plan(contexts: Array, regs: Array, night: bool, district_seed: int, 
 	return out
 
 
+## [fauna-area] Cleaned share of the land within AREA_RINGS of h (h included). nbrs: Callable(id) ->
+## neighbour ids; counted: Callable(id) -> bool (land that is not a base yard); clean: Callable(id) -> bool.
+## 0 when there is no such land nearby (a base yard in a ring of water or other yards).
+static func area_share(h: int, nbrs: Callable, counted: Callable, clean: Callable) -> float:
+	var seen: Dictionary = {h: true}
+	var ring: Array[int] = [h]
+	for _i: int in AREA_RINGS:
+		var nxt: Array[int] = []
+		for c: int in ring:
+			for j: Variant in nbrs.call(c):
+				var jj: int = int(j)
+				if jj < 0 or seen.has(jj):
+					continue
+				seen[jj] = true
+				nxt.append(jj)
+		ring = nxt
+	var n: int = 0
+	var ok: int = 0
+	for c: Variant in seen:
+		if bool(counted.call(int(c))):
+			n += 1
+			if bool(clean.call(int(c))):
+				ok += 1
+	return float(ok) / float(n) if n > 0 else 0.0
+
+
 ## Hex contexts for a live district. level_of: Callable(hid) -> int (-1 when untracked).
 static func contexts(field: HexField, level_of: Callable, cells := PackedInt32Array()) -> Array:
 	if field is SphereField:  # [orbB] the globe: a hub region's cells
@@ -219,6 +251,13 @@ static func contexts(field: HexField, level_of: Callable, cells := PackedInt32Ar
 	lv.resize(field.hex_count())
 	for h: int in field.hex_count():
 		lv[h] = int(level_of.call(h))
+	var flat_nb: Callable = func(c: int) -> Array:
+		var r: Array = []
+		for nb: Vector2i in Hex.neighbors(field.hex_axial[c]):
+			r.append(int(field.axial_to_id.get(nb, -1)))
+		return r
+	var counted: Callable = func(c: int) -> bool: return not field.is_water(c) and field.hex_hub[c] == 0
+	var cleanf: Callable = func(c: int) -> bool: return field.is_clean(c)
 	for h: int in field.hex_count():
 		var water: bool = field.is_water(h)
 		var hub: bool = field.hex_hub[h] != 0
@@ -233,10 +272,11 @@ static func contexts(field: HexField, level_of: Callable, cells := PackedInt32Ar
 			if field.is_water(j):
 				shore = true
 				continue
-			near = maxi(near, 1 if field.hex_hub[j] != 0 else lv[j])
+			if field.hex_hub[j] == 0:  # [fauna-area] a base yard next door lends no level
+				near = maxi(near, lv[j])
 			if lv[j] < 4 and field.hex_hub[j] == 0:
 				edge = true
-		out.append({"hex": h, "level": lv[h], "hub": hub, "water": water, "shore": shore and not water,
+		out.append({"area": area_share(h, flat_nb, counted, cleanf), "hex": h, "level": lv[h], "hub": hub, "water": water, "shore": shore and not water,
 			"clean": field.is_clean(h) or hub, "removed": field.removed_fraction(h), "locked": field.locked.has(h),
 			"edge": edge and lv[h] >= 4, "near_level": near})
 	return out
@@ -256,6 +296,8 @@ static func _contexts_cells(field: SphereField, level_of: Callable, cells: Packe
 	var wf: Callable = field.is_water
 	var nf: Callable = field.grid.neighbors
 	var land_clean: Callable = func(c: int) -> bool: return field.is_clean(c) or field.hex_hub[c] != 0
+	var counted: Callable = func(c: int) -> bool: return not field.is_water(c) and field.hex_hub[c] == 0  # [fauna-area]
+	var cleanf: Callable = func(c: int) -> bool: return field.is_clean(c)
 	for h: int in cells:
 		var water: bool = field.is_water(h)
 		var hub: bool = field.hex_hub[h] != 0
@@ -276,10 +318,11 @@ static func _contexts_cells(field: SphereField, level_of: Callable, cells: Packe
 			if field.is_water(j):
 				shore = true
 				continue
-			near = maxi(near, 1 if field.hex_hub[j] != 0 else int(lv[j]))
+			if field.hex_hub[j] == 0:  # [fauna-area] a base yard next door lends no level
+				near = maxi(near, int(lv[j]))
 			if int(lv[j]) < 4 and field.hex_hub[j] == 0:
 				edge = true
-		var c: Dictionary = {"hex": h, "level": int(lv[h]), "hub": hub, "water": water, "shore": (shore or sea_shore) and not water,
+		var c: Dictionary = {"area": area_share(h, nf, counted, cleanf), "hex": h, "level": int(lv[h]), "hub": hub, "water": water, "shore": (shore or sea_shore) and not water,
 			"clean": field.is_clean(h) or hub, "removed": field.removed_fraction(h), "locked": field.locked.has(h),
 			"edge": edge and int(lv[h]) >= 4, "near_level": near, "sea_shore": sea_shore, "lake_shore": lake_shore}
 		if water and sea.is_sea(h, wf, nf):  # [wildlife]
