@@ -6048,6 +6048,10 @@ msgstr "%s / %s ヘックス"
 msgid "%s of %s hexes around the bases"
 msgstr "基地のまわり %s / %s ヘックス"
 
+#: ui/globe_view.gd
+msgid "%s hexes left"
+msgstr "残り%sヘックス"
+
 #: ui/globe_view.gd:768
 msgid "How much is clean"
 msgstr "どれだけきれいになった？"

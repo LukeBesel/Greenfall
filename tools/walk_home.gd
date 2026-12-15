@@ -504,7 +504,6 @@ static func _map_look(tag: String) -> Dictionary:
 	await tree.create_timer(0.8).timeout
 	var rd: Dictionary = gv.read_progress()
 	var survey := sm.planet_counts()
-	var home_counts := sm.region_counts(0)
 	var rows_ok: bool = true
 	var areas: Array = so.layers.map_areas()
 	for i: int in areas.size():
@@ -516,8 +515,12 @@ static func _map_look(tag: String) -> Dictionary:
 		"map %s: planetary survey includes all regions once (%d / %d)" % [tag, survey.x, survey.y])
 	var home: Dictionary = rd["rows"][0]
 	var hud_pct: int = int(floor(sm.region_clean(0) * 100.0))
-	_check(str(rd["sub"]).contains(GlobeView._num(home_counts.x)) and str(rd["big"]).contains(str(hud_pct)) and not str(rd["big"]).contains("."),
-		"map %s: the local headline and its count reflect home (%s, %s)" % [tag, str(rd["big"]), str(rd["sub"])])
+	# [GF-164] The big number is the HUD's planet % (same count, same digits); under it the hexes
+	# left, the bases clean and home's own %.
+	var home_line := gv.tr("%s: %s%% clean") % [str(areas[0]["name"]), GlobeView._area_pct(areas[0])]
+	_check(str(rd["big"]) == gv.tr("%s%% clean") % HUD.fmt_small_pct(sm.planet_fraction() * 100.0) and int(rd["left"]) == survey.y - survey.x
+			and str(rd["sub"]).contains(GlobeView._num(survey.y - survey.x)) and str(rd["sub"]).contains(home_line),
+		"map %s: the headline is the HUD's planet %%, then the hexes left and home's own %% (%s, %s)" % [tag, str(rd["big"]), str(rd["sub"])])
 	_check(str(home["kind"]) == "home" and bool(home["here"]) and int(home["pct"]) == hud_pct,
 		"map %s: the home row is where Lumi is and shows the HUD's %d%% (%s)" % [tag, hud_pct, str(home)])
 	var locked: int = 0

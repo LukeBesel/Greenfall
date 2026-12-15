@@ -6075,6 +6075,10 @@ msgstr "%s de %s hexágonos"
 msgid "%s of %s hexes around the bases"
 msgstr "%s de %s hexágonos alrededor de las bases"
 
+#: ui/globe_view.gd
+msgid "%s hexes left"
+msgstr "faltan %s hexágonos"
+
 #: ui/globe_view.gd:768
 msgid "How much is clean"
 msgstr "Cuánto está limpio"

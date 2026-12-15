@@ -338,11 +338,13 @@ func test_progress_card_fits_every_language_and_screen() -> void:
 		var rd: Dictionary = g.read_progress()
 		assert_string_contains(rd["planet"], SignalTower.signal_label(), "the map shows the current WREN signal")
 		assert_eq(int(rd["shown_rows"]), 6, "%s: six rows, the locked ones too" % loc)
-		# The local headline stays whole. The smaller planet line matches the survey on the HUD.
-		assert_true(str(rd["big"]).contains(str(int(rd["here_pct"]))), "%s: the big number is this base's whole %%: %s" % [loc, rd["big"]])
-		assert_false(str(rd["big"]).contains("."), "%s: no decimals: %s" % [loc, rd["big"]])
-		assert_string_contains(rd["planet"], "21.16%", "%s: 127 of 600 blocks" % loc)
-		assert_ne(str(rd["title"]), "", "%s: the card names the base" % loc)
+		# [GF-164] The big number is the planet's, in the HUD's digits; this base's whole % is on the
+		# line under it, beside the hexes left and the bases done.
+		assert_string_contains(rd["big"], "21.16%", "%s: 127 of 600 blocks, the HUD's digits: %s" % [loc, rd["big"]])
+		assert_string_contains(rd["sub"], TranslationServer.translate("%s: %s%% clean") % [areas[0]["name"], str(int(rd["here_pct"]))], "%s: this base's whole %% under it" % loc)
+		assert_string_contains(rd["sub"], TranslationServer.translate("%s hexes left") % "473", "%s: 600 - 127 hexes left" % loc)
+		assert_string_contains(rd["sub"], TranslationServer.translate("%d of %d bases clean") % [1, 6], "%s: the bases done" % loc)
+		assert_ne(str(rd["title"]), "", "%s: the card names the planet" % loc)
 		assert_false(g._resurvey.visible, "%s: no paid re-survey" % loc)
 		var card: Control = g._left_card
 		var sz: Vector2 = card.get_combined_minimum_size()
@@ -516,6 +518,70 @@ func test_map_root_mouse_turns_the_globe_and_not_from_the_card() -> void:
 	g._on_root_input(mag)
 	assert_almost_eq(g._zoom_to, GlobeView.ZOOM_HOME / 1.25, 0.001, "a pinch zooms, once per event")
 	g.is_open = false
+
+
+## A mouse event as the OS sends it, headless: Input keeps the button state (the map lets go when
+## Input says the button is up) and the viewport's GUI gets the event (no window to dispatch it).
+func _mouse(ev: InputEvent) -> void:
+	Input.parse_input_event(ev)
+	Input.flush_buffered_events()
+	get_viewport().push_input(ev, true)
+
+
+## [GF-165] The same drag sent through the viewport's input (as a real mouse would): the GUI hands
+## it to the map's root, not a card, and the drawn globe turns (the pivot's basis, not only the number).
+func test_map_drag_through_the_window_turns_the_drawn_globe() -> void:
+	var g := GlobeView.new()
+	g.areas_fn = func() -> Array: return _areas()
+	g.planet = PlanetData.new()
+	add_child_autofree(g)
+	var gut_layer := get_tree().root.find_child("GutLayer", true, false) as CanvasLayer
+	if gut_layer:  # GUT's own output panel (layer 128) lies over the window: out of the way meanwhile
+		gut_layer.visible = false
+	g._root.visible = true
+	g.is_open = true
+	g._refresh_text()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var at: Vector2 = Vector2(g._root.size.x * 0.75, g._root.size.y * 0.7)
+	assert_false(g._on_ui(at), "the spot is on the globe, off the cards")
+	var b0: Basis = g._pivot.basis
+	var y0: float = g._yaw
+	var press := InputEventMouseButton.new()
+	press.button_index = MOUSE_BUTTON_LEFT
+	press.pressed = true
+	press.button_mask = MOUSE_BUTTON_MASK_LEFT
+	press.position = at
+	press.global_position = at
+	var hv := InputEventMouseMotion.new()
+	hv.position = at
+	hv.global_position = at
+	_mouse(hv)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var hc: Control = get_viewport().gui_get_hovered_control()
+	assert_true(hc != null and (hc == g._root or g._root.is_ancestor_of(hc)), "the pointer is over the map, not a card")
+	_mouse(press)
+	await get_tree().process_frame
+	assert_true(g._drag, "the press on the globe takes hold of it")
+	for i: int in 4:
+		var mv := InputEventMouseMotion.new()
+		mv.position = at + Vector2(20.0 * (i + 1), 0)
+		mv.global_position = mv.position
+		mv.relative = Vector2(20, 0)
+		mv.button_mask = MOUSE_BUTTON_MASK_LEFT
+		_mouse(mv)
+		await get_tree().process_frame
+	assert_gt(g._yaw, y0 + 0.01, "the drag turned the globe")
+	assert_false(g._pivot.basis.is_equal_approx(b0), "and the drawn globe turned with it")
+	var up := press.duplicate() as InputEventMouseButton
+	up.pressed = false
+	up.button_mask = 0
+	_mouse(up)
+	assert_false(g._drag, "letting go lets go")
+	g.is_open = false
+	if gut_layer:
+		gut_layer.visible = true
 
 
 # --- the map's globe names only what the list names ---------------------------------------------

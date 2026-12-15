@@ -6058,6 +6058,10 @@ msgstr ""
 msgid "%s of %s hexes around the bases"
 msgstr ""
 
+#: ui/globe_view.gd
+msgid "%s hexes left"
+msgstr ""
+
 #: ui/globe_view.gd:768
 msgid "How much is clean"
 msgstr ""

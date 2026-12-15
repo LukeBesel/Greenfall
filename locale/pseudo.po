@@ -6072,6 +6072,10 @@ msgstr "[%s ôƒ %s ĥéxéš ~~]"
 msgid "%s of %s hexes around the bases"
 msgstr "[%s ôƒ %s ĥéxéš àŕôûñð ţĥé bàšéš ~~~~~~~~]"
 
+#: ui/globe_view.gd
+msgid "%s hexes left"
+msgstr "[%s ĥéxéš ļéƒţ ~~~~]"
+
 #: ui/globe_view.gd:768
 msgid "How much is clean"
 msgstr "[Ĥôŵ mûçĥ îš çļéàñ ~~~]"
