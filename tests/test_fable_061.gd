@@ -35,7 +35,7 @@ func test_a_new_landing_follows_one_card_at_a_time_to_the_rocket() -> void:
 	assert_eq(route.stuck_at, "", "the card can always be moved by its own job")
 	assert_eq(route.cards, ["dump3", "compartment", "baler", "power", "tower", "glim", "hex", "bench2", "robot", "hex3", "robot2",
 		"hex10", "haul", "base2", "wend_approach", "wend_repair", "wend_east", "hub_fly_2", "hub_wake_2", "shuttle"] as Array[String])
-	assert_eq(route.sides, ["west", "east"] as Array[String], "one trip over the river, never back")
+	assert_eq(route.sides, ["west", "east", "west"] as Array[String], "over the river for the east bank and back once for Garden Row")
 	assert_eq(s.dead_ends().size(), 0)
 	assert_eq(s.misdirected().size(), 0)
 	assert_eq(s.steps_back().size(), 0, "Continue never lands on an earlier step")
@@ -62,11 +62,10 @@ func test_a_globe_from_before_the_river_has_no_river_cards() -> void:
 	assert_eq(s.dead_ends().size(), 0)
 
 
-## FINDING (reproduction). A river profile made before the "finish the home side first" route
-## (13 to 15 Dec builds: no flags.wend_local_route) repairs the bridge at 1% of the west bank, is
-## sent east, and is then sent back west for the rest of the 2% before the walk to Garden Row.
-## docs/fable/F061.md and F063.md carry the proposed one-line change; this test pins today's route.
-func test_an_older_river_profile_is_sent_back_over_the_river() -> void:
+## A river profile made before the "finish the home side first" route (no flags.wend_local_route)
+## repairs at 1% of the home bank and owes the rest of the 2% after the east bank. Garden Row is
+## on the home side, so that job lies on the way back: the same two crossings as a new landing.
+func test_an_older_river_profile_takes_no_extra_trip() -> void:
 	rig.fresh(true, false)
 	var s := _search(0)
 	var route := s.card_route()
@@ -74,9 +73,9 @@ func test_an_older_river_profile_is_sent_back_over_the_river() -> void:
 	var east_at: int = route.cards.find("wend_east")
 	var west_at: int = route.cards.find("wend_west")
 	assert_gt(east_at, 0)
-	assert_gt(west_at, east_at, "the west bank is asked for again after the east bank")
-	assert_eq(route.sides, ["west", "east", "west", "east"] as Array[String])
-	assert_eq(s.dead_ends().size(), 0, "a detour, not a dead end")
+	assert_gt(west_at, east_at, "the rest of the home bank comes after the east bank")
+	assert_eq(route.sides, ["west", "east", "west"] as Array[String], "out and back once, like a new landing")
+	assert_eq(s.dead_ends().size(), 0)
 
 
 ## FINDING (reproduction, older saves only). A save already past "Walk to Garden Row" whose river
@@ -127,17 +126,17 @@ func test_older_facts_under_an_honest_save_never_step_back_on_continue() -> void
 	assert_gt(tried, 15)
 
 
-func test_the_real_ground_puts_garden_row_over_the_river_with_a_dry_way_round() -> void:
+func test_the_real_ground_puts_garden_row_on_the_home_side_with_a_dry_walk() -> void:
 	var g := Ground.new()
 	g.build()
 	var garden := g.hubs[FarYard.rocket_base("verdance")]
-	assert_true(g.east(garden), "Garden Row stands on the east bank")
+	assert_true(bool(g.globe.stats.get("river_side_flipped", false)), "seed 4471 carves the Wend on the other side to keep the walk dry")
+	assert_false(g.east(garden), "Garden Row stands on the home side of the Wend")
 	assert_false(g.east(g.home))
-	var round_m := g.path_m(g.dry_path(g.home, garden))
-	assert_gt(round_m, 2000.0, "a walk with no bridge exists and is long")
-	assert_gt(round_m, g.globe.grid.distance_m(g.home, garden) * 1.5)
+	var walk := g.path_m(g.dry_path(g.home, garden))
+	assert_between(walk, 1800.0, 2400.0, "a dry walk of about 2.1 km")
 	assert_gt(g.town.west_cells.size(), 1000)
-	assert_gt(g.town.east_cells.size(), 400)
+	assert_gt(g.town.east_cells.size(), 300)
 	g.free_all()
 
 

@@ -215,7 +215,7 @@ func card_route() -> Dictionary:
 			moves.append(str(hop[0]))
 			if str(hop[0]) in TRAVEL:
 				continue
-			var side := "west" if str(nodes[hop[1]].at) == "home" else "east"
+			var side := "east" if str(nodes[hop[1]].at) == "east" else "west"
 			if sides.is_empty() or sides.back() != side:
 				sides.append(side)
 		k = f.to

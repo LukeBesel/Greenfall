@@ -1,12 +1,11 @@
 extends GutTest
-## F063: every river card can be done from the bank Lumi stands on, and the card never sends him
-## back over the Wend. The game's own Bellford and Objectives decide every card
+## F063: every river card can be done from the bank it points to, and the card's route crosses
+## the Wend out and back once and no more (Garden Row is on the home side). The game's own Bellford and Objectives decide every card
 ## (systems/fable/f061/story_rig.gd); the river is set to every mix of old and new totals.
 
 const Rig := preload("res://systems/fable/f061/story_rig.gd")
 const Search := preload("res://tools/fable/f061/quest_search.gd")
 const Ground := preload("res://systems/fable/f061/real_ground.gd")
-const WestFirst := preload("res://systems/fable/f063/west_first_bellford.gd")
 
 var rig: Rig
 
@@ -52,93 +51,40 @@ func _sides(local: bool, river: Array) -> Dictionary:
 	return s.card_route()
 
 
-## Trips back to the west bank that the card asks for after it has sent Lumi east.
-func _returns(sides: Array, started_east: bool) -> int:
-	var n := 0
-	for i: int in range(1, sides.size()):
-		if sides[i] == "west" and sides[i - 1] == "east":
-			n += 1
-	# A player who walked round early and is called home once did that himself.
-	if started_east and n > 0 and sides.size() > 1 and sides[0] == "east" and sides[1] == "west":
-		n -= 1
-	return n
-
-
-## `honest_only` leaves out rivers no play can reach: a repaired bridge with fewer home blocks
-## than the repair itself asks for.
-func _sweep(local: bool, honest_only: bool = false) -> Dictionary:
-	var out := {"cases": 0, "stuck": 0, "returns": 0, "worst": []}
+func _sweep(local: bool) -> Dictionary:
+	var out := {"cases": 0, "stuck": 0, "most_crossings": 0, "worst": []}
 	for river: Array in _rivers(local):
-		if honest_only and bool(river[2]) and int(river[0]) < rig.town._blocks_needed(Rig.WEST, rig.town.west_needed()):
-			continue
 		var route := _sides(local, river)
 		out.cases += 1
 		if str(route.stuck_at) != "":
 			out.stuck += 1
 			gut.p("stuck: %s" % [river])
-		var back := _returns(route.sides, str(river[3]) == "east")
-		if back > 0:
-			out.returns += 1
-			if (out.worst as Array).is_empty():
-				out.worst = [river, route.cards, route.sides]
+		if int(route.crossings) > int(out.most_crossings):
+			out.most_crossings = int(route.crossings)
+			out.worst = [river, route.cards, route.sides]
 	return out
 
 
-func test_new_landings_are_never_sent_back_west() -> void:
+func test_no_river_state_asks_for_more_than_one_trip_out_and_back() -> void:
 	_open()
-	var r := _sweep(true, true)
-	gut.p("new landing: %s" % [r])
-	assert_gt(int(r.cases), 50)
-	assert_eq(int(r.stuck), 0, "every river card can be moved by its own job")
-	assert_eq(int(r.returns), 0, "no trip back over the river")
-
-
-## FINDING (reproduction): profiles from before the home-side route.
-func test_older_river_profiles_are_sent_back_west_today() -> void:
-	_open()
-	var r := _sweep(false)
-	gut.p("older profile, today's rule: %s" % [r])
-	assert_eq(int(r.stuck), 0)
-	assert_gt(int(r.returns), 0, "west > east > west happens under today's rule")
-	var worst: Array = r.worst
-	assert_true("wend_east" in worst[1] and "wend_west" in worst[1])
-	assert_lt((worst[1] as Array).find("wend_east"), (worst[1] as Array).find("wend_west"))
-
-
-func test_the_proposed_rule_keeps_every_profile_on_one_crossing() -> void:
-	_open(WestFirst)
-	for local: bool in [false, true]:
+	var seen: Array = []
+	for local: bool in [true, false]:
 		var r := _sweep(local)
-		gut.p("proposed rule, local route %s: %s" % [local, r])
-		assert_eq(int(r.stuck), 0)
-		assert_eq(int(r.returns), 0, "home bank first, then one trip east")
+		gut.p("local route %s: %s" % [local, r])
+		assert_eq(int(r.cases), 96)
+		assert_eq(int(r.stuck), 0, "every river card can be moved by its own job")
+		assert_eq(int(r.most_crossings), 2, "home bank, east bank, home side again for Garden Row")
+		seen.append(int(r.most_crossings))
+	assert_eq(seen[0], seen[1], "an older profile crosses no more often than a new landing")
 
 
-func test_the_proposed_rule_changes_nothing_for_a_new_landing() -> void:
-	var routes: Array = []
-	for town: GDScript in [Bellford, WestFirst]:
-		_open(town)
-		rig.fresh(true, true)
-		var s := Search.new(rig)
-		s.explore(true, 0)
-		routes.append(s.card_route().cards)
-		assert_eq(s.dead_ends().size(), 0)
-		rig.close()
-		rig = null
-	assert_eq(routes[1], routes[0])
-
-
-func test_the_proposed_rule_never_moves_the_repair_threshold_or_the_goal() -> void:
-	_open(WestFirst)
-	for local: bool in [false, true]:
-		rig.fresh(true, local)
-		var a := [rig.town.west_needed(), rig.town.bank_goal()]
-		rig.close()
-		_open(Bellford)
-		rig.fresh(true, local)
-		assert_eq([rig.town.west_needed(), rig.town.bank_goal()], a, "a promised threshold stays as it was")
-		rig.close()
-		_open(WestFirst)
+func test_the_east_bank_is_never_asked_for_twice() -> void:
+	_open()
+	for local: bool in [true, false]:
+		for river: Array in _rivers(local):
+			var route := _sides(local, river)
+			assert_lte((route.cards as Array).count("wend_east"), 1, "%s" % [river])
+			assert_lte((route.sides as Array).count("east"), 1, "%s: one stay on the east bank" % [river])
 
 
 ## Each river card names a job on one bank, and the game lets it be done from there.

@@ -1,6 +1,8 @@
 extends RefCounted
-## The real Verdance starter ground (seed 4471, inland landing, the Wend carved), built the way
-## tests/test_bellford_crew.gd builds it, with no scene and no save. Read only.
+## The real Verdance starter ground (seed 4471, inland landing, the Wend carved), built with
+## OrbitPlanet's own survey steps (the river side and the shore base as the game places them),
+## with no scene and no save. Read only. An earlier version carved the river directly and put
+## Garden Row on the wrong bank; the F036 thread's ground_probe.gd caught it.
 
 const SEED := 4471
 
@@ -12,19 +14,30 @@ var hubs: PackedInt32Array
 
 
 func build() -> void:
+	# The globe's own survey steps, in OrbitPlanet.build's order: the river is carved on the side
+	# that leaves the shore base a dry straight walk from home, and that base is then moved there.
 	globe = OrbitPlanet.new()
+	globe.seed_value = SEED
+	globe.spec = GlobeSpec.of("verdance")
 	globe.shore_v = JourneyGround.VERSION
-	globe.grid = SphereGrid.for_freq(GlobeSpec.VERDANCE_FREQ, GlobeSpec.HEX_M)
-	globe.planet = PlanetData.new(SEED, SphereGrid.level_of_freq(GlobeSpec.VERDANCE_FREQ), GlobeSpec.HEX_M)
+	globe.bellford_v = BellfordRiver.VERSION
+	var f := int(globe.spec.get("frequency", GlobeSpec.VERDANCE_FREQ))
+	var count := int(globe.spec.get("hub_count", 10))
+	globe.grid = SphereGrid.for_freq(f, GlobeSpec.HEX_M)
+	globe.planet = PlanetData.new(SEED, SphereGrid.level_of_freq(f), GlobeSpec.HEX_M)
 	var p := globe.planet
 	p.generate()
-	home = p.hubs[0]
-	hubs = PackedInt32Array(p.hubs)
 	var heights := p.elevation.duplicate()
 	heights.sort()
 	var sea := heights[int(heights.size() * 0.25)]
-	JourneyGround.dry_home(p, home, sea, JourneyGround.VERSION)
-	geo = BellfordRiver.carve(p, home, sea, Array(p.hubs.slice(1)))
+	JourneyGround.dry_home(p, p.hubs[0], sea, globe.shore_v)
+	var second := globe._shore_site(count)
+	globe._prepare_wend(sea, count, second, {})
+	geo = globe.bellford
+	var picks := globe._hub_picks(count)
+	globe._second_on_shore(picks)
+	home = picks[0]
+	hubs = PackedInt32Array(picks)
 	globe.terrain = SphereTerrain.new(globe.grid, SEED)
 	globe.terrain.set_cell_elevation(p.elevation, 14.0, sea)
 	globe.surface = SphereSurface.new(globe.grid.radius_m)

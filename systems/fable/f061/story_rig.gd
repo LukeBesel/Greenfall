@@ -16,8 +16,8 @@ extends RefCounted
 
 const SliceWorld := preload("res://scenes/slice.gd")
 ## The real bank sizes on the starter ground (tools/fable/f061/geo_probe.tscn).
-const WEST := 1436
-const EAST := 649
+const WEST := 1606
+const EAST := 445
 const GARDEN_STEPS := 4  # clean 4 hexes, bench, Bot Bay, one robot (data/planets.json hub_defaults)
 const FULL_WALLET := 1.0e9
 
@@ -45,7 +45,8 @@ var fleet: StubFleet
 var cells: SphereCells
 var garden: int = -1  # Garden Row's site
 
-## Where Lumi stands: "home" (the west bank, the yard), "east" (the east bank), "garden".
+## Where Lumi stands: "home" (the home bank, the yard), "east" (the far bank), "garden" (Garden Row,
+## on the home side: 1,867 m straight and dry from the pad on the real ground).
 var at: String = "home"
 var garden_jobs: int = 0
 var inland: bool = true
@@ -269,7 +270,7 @@ func can(m: String) -> bool:
 		"go_home":
 			return at == "garden"
 		"to_garden":
-			return at == "east"
+			return at == "home"  # Garden Row is a dry walk on the home side of the Wend
 		"garden_job":
 			return at == "garden" and not HubPlan.woken(garden) and garden_jobs < GARDEN_STEPS
 		"wake":
@@ -315,7 +316,7 @@ func do(m: String) -> void:
 		"cross", "walk_round":
 			at = "east" if at == "home" else "home"
 		"go_home":
-			at = "east"
+			at = "home"
 		"to_garden":
 			at = "garden"
 			if not HubPlan.seen(garden):
