@@ -337,7 +337,20 @@ func test_finished_lot_stays_fixed_when_the_base_upgrades_or_reloads() -> void:
 	await site._build_lots()
 	var lot := site._lots[1]
 	var empty := cells.to_dict()
+	site.dressing = StreetDressing.new()
+	site.add_child(site.dressing)
+	var base := Node3D.new()
+	base.name = "Base"
+	site.dressing.add_child(base)
+	var pools := MultiMeshInstance3D.new()
+	pools.name = "Puddles"
+	base.add_child(pools)
+	var wet := ShaderMaterial.new()
+	wet.shader = preload("res://art/shaders/puddle.gdshader")
+	pools.material_override = wet
 	var life := TownLife.attach(site, grid, cells, 0)
+	assert_same(wet.get_shader_parameter("life_tex"), life._tex)
+	assert_eq(wet.get_shader_parameter("life_on"), 1.0)
 	var deck := OutpostPad.deck_material()
 	for i in 4:
 		life._process(1.0)
@@ -360,6 +373,7 @@ func test_finished_lot_stays_fixed_when_the_base_upgrades_or_reloads() -> void:
 	var loaded := SphereCells.new(cells.n)
 	assert_true(loaded.apply_dict(cells.to_dict()))
 	var back := TownLife.attach(site, grid, loaded, 0)
+	assert_same(wet.get_shader_parameter("life_tex"), back._tex)
 	var replays: Array[Vector2i] = []
 	back.block_repaired.connect(func(key: Vector2i): replays.append(key))
 	for i in 4:

@@ -176,6 +176,8 @@ Independently reproduced five F001 failures (9dd4fccd) and two F006 failures (52
 
 **Walk207 · Mac 353e86ae.** ZIP SHA-256 daee807150f45ba00e26962c499d6124c76c330b66d0b7b17f377fcc922563e0. Verified shell, executable mode, wrong-base rejection, archive integrity and reconstructed pack hash. Linux headless release, fresh Verdance, skipped intro, 2400 frames, no engine errors. Loader ready in 16.148 s with 326 ms peak. Native Mac test outstanding. Mark two separated pairs of hexes, watch the nearby crew split, adjust the count, then save and continue. Confirm the pending order stays visible and any closed crossing remains respected. Resume Verdance restoration visuals and navigation checks.
 
+**Walk208–210 · Pad recovery.** Bound the Base/Puddles material to each town's local repair texture on attach and reload. The central block drains its puddle meshes and reflected water. The three bolted plates on the starting deck lose rust and gain cyan strips. Six headless suites passed 85 tests and 3487 assertions, including landmark clearing. Rendered the actual pad and a sample pool at a fixed angle in Linux OpenGL compatibility with synthetic repair alpha 0 and 1. The first comparison exposed remaining rust around the steel, corrected in the second render. Inspect in live towns with street lighting, at other base levels, and on Mac before signing off. No changes to the cleanup threshold or saves.
+
 ## How to verify a shared fix
 
 For each item, identify the affected family, trace the shared implementation and check for separate paths. Preserve intentional differences. Examples of coverage include

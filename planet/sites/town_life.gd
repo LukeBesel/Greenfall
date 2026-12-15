@@ -177,6 +177,10 @@ func bind_lots() -> void:
 
 func _bind_streets() -> void:
 	bind_lots()
+	if site.dressing:
+		var puddles := site.dressing.get_node_or_null("Base/Puddles") as MultiMeshInstance3D
+		if puddles:
+			_bind_surface(puddles.material_override)
 	var roads := site.get_node_or_null("Roads") as MeshInstance3D
 	if roads:
 		_bind_surface(roads.material_override)

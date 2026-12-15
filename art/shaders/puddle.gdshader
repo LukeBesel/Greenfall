@@ -7,6 +7,9 @@ render_mode cull_back;
 // nearest hub site's local metres, y up on its pad (planet/sites/site_manager.gd).
 global uniform mat4 site_inv;
 
+// Yard pools and their gutter strip share the central block with the pad.
+uniform sampler2D life_tex : filter_nearest;
+uniform float life_on = 0.0;
 uniform float oil = 1.0;
 
 varying vec3 v_world;
@@ -34,6 +37,10 @@ float fbm(vec2 p) {
 }
 
 void vertex() {
+	if (life_on > 0.5) {
+		float repair = textureLod(life_tex, vec2(8.5) / 16.0, 0.0).a;
+		VERTEX.xz *= 1.0 - repair;
+	}
 	v_world = (site_inv * MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }
 

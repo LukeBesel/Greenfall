@@ -50,7 +50,7 @@ void fragment() {
 	vec2 duv = mix(opos.xz, vec2(opos.x + opos.z, opos.y * 1.7), upright) * detail_scale;
 	vec4 d = texture(detail_tex, duv);
 	float close = (1.0 - smoothstep(0.005, 0.023, pixel_m)) * (1.0 - smoothstep(detail_fade * 0.3, detail_fade, length(VERTEX)));
-	float water = 1.0 - smoothstep(0.15, 0.57, orm.g);
+	float water = (1.0 - smoothstep(0.15, 0.57, orm.g)) * (1.0 - v_repair);
 	float k = close * (1.0 - water);
 	a *= mix(1.0, 0.96 + 0.08 * d.a, k);
 	a *= mix(1.0, 0.72, upright * (1.0 - smoothstep(-0.25, 0.1, opos.y)));  // the quay face darkens toward the ground
@@ -72,6 +72,7 @@ void fragment() {
 	// cracks are baked into albedo and AO. Protect the full 3.3 m joints
 	// and the recessed tie-downs at quarter points in build_pad_maps.py.
 	float coat = 0.0;
+	float inlay = 0.0;
 	if (v_repair > 0.0) {
 		vec2 inset = abs(mod(opos.xz, 3.3) - 1.65);
 		float panel = 1.0 - smoothstep(1.60, 1.63, max(inset.x, inset.y));
@@ -86,7 +87,33 @@ void fragment() {
 		float fill = 1.0 - smoothstep(0.52, 0.98, orm.r);
 		a = mix(a, cement * (1.0 - 0.29 * water), (0.8 + 0.18 * fill) * coat);
 		orm.r = mix(orm.r, 1.0, coat);
-		orm.g = mix(orm.g, min(orm.g, 0.55), coat);
+		orm.g = mix(orm.g, 0.57, coat);
+		// Refinish the three bolted panels from build_pad_maps.py. Their
+		// oxidised pixels have almost zero metallic, just like the apron.
+		if (patched_apron) {
+			vec2 m = (UV - 0.5) * 21.0;
+			vec2 p = abs(m - vec2(2.3, 2.7)) - vec2(0.85, 0.575);
+			vec2 q = abs(m - vec2(-3.3, -8.0)) - vec2(0.625);
+			vec2 r = abs(m - vec2(6.9, -2.6)) - vec2(0.55, 0.75);
+			float edge = min(max(p.x, p.y), min(max(q.x, q.y), max(r.x, r.y)));
+			float steel = v_repair * (1.0 - upright) * (1.0 - smoothstep(-0.015, 0.025, edge));
+			// A clean gasket covers the rust bleed baked around the plate.
+			float footprint = clamp(pixel_m, 0.008, 0.05);
+			float surround = v_repair * (1.0 - upright) * (1.0 - smoothstep(0.15, 0.24, edge));
+			float rim = 1.0 - smoothstep(0.005, 0.012 + footprint, abs(edge));
+			a = mix(a, cement, surround * panel);
+			orm.r = mix(orm.r, 1.0, surround * panel);
+			vec3 zinc = OUTPUT_IS_SRGB ? vec3(0.34, 0.38, 0.41) : vec3(0.095, 0.119, 0.140);
+			vec2 nearest = max(p.x, p.y) < max(q.x, q.y) ? p : q;
+			nearest = max(nearest.x, nearest.y) < max(r.x, r.y) ? nearest : r;
+			float bolt = 1.0 - smoothstep(0.027, 0.032 + footprint, length(nearest + 0.09));
+			a = mix(a, zinc * (1.0 + 0.42 * bolt), steel);
+			a *= 1.0 - 0.58 * rim * surround;
+			inlay = steel * (1.0 - smoothstep(0.005, 0.01 + footprint, abs(edge + 0.056)));
+			inlay *= smoothstep(0.16, 0.24, -min(nearest.x, nearest.y)) * (1.0 - smoothstep(0.025, 0.05, pixel_m));
+			n.xy = mix(n.xy, vec2(0.5), surround);
+			orm.gb = mix(orm.gb, vec2(0.43, 0.65), steel);
+		}
 	}
 	float resolved = mix(0.40, 1.0, 1.0 - smoothstep(0.006, 0.040, pixel_m));
 	n.xy = (n.xy - 0.5) * normal_strength * resolved * (1.0 - 0.98 * water)
@@ -107,7 +134,7 @@ void fragment() {
 	float joint = apron * (1.0 - smoothstep(0.024, 0.074, opos.y));
 	film += 0.14 * joint * (0.5 + 0.5 * water);
 	film += apron * 0.085 * water * (1.0 - pool) * concrete;
-	film += 0.036 * coat * (1.0 - water);
+	film *= 1.0 - v_repair;
 	// The short occlusion at the feet of the salvage suppresses the
 	// reflected sky even on settings without screen-space occlusion.
 	float contact = texture(salvage_contact, opos.xz / 21.0 + 0.5).r;
@@ -115,6 +142,7 @@ void fragment() {
 	ALBEDO = a * brightness * mix(vec3(1.0),vec3(0.89, 0.945, 0.98),binder * (1.0 - orm.b));
 	ALBEDO *= 1.0 - 0.36 * contact;
 	EMISSION = street_reflection(VIEW, NORMAL, INV_VIEW_MATRIX, film * (1.0 - contact));
+	EMISSION += vec3(0.03, 0.65, 0.86) * inlay;
 	ROUGHNESS = clamp(orm.g + (d.b - 0.5) * 0.06 * k, rough_min, 1.0);
 	METALLIC = orm.b;
 	SPECULAR = mix(spec * 0.76, 0.185 - 0.045 * grazing, water) * (1.0 - 0.8 * contact);
