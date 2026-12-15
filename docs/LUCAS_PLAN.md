@@ -112,6 +112,8 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 - GF-023 · `test_story_arc.gd` checks what all five worlds give, WREN’s spoken progress, the full 10 fuel and 10 power requirement, and the separate requirement to finish every restoration before heading home.
 - GF-028 · `test_system_map.gd` checks the initial globe, sequential discovery and hidden destinations, including cycling the selection. `test_planets_gate.gd` checks the full order and return access.
 - GF-030 · `test_rocket_picker.gd` checks the absence of Launch on the map. The [five interplanetary legs](qa/round_trip.md) each started at the rocket prompt.
+- GF-036 · `test_calm.gd` test_wren_line_never_repeats_after_pool_is_used: a WREN pool said in full now stays quiet (it used to restart, so the night line came back every night). One-off beats such as the lake line use Once flags (test_lake_line_plays_once_for_many_lake_hexes). Bird chatter: see GF-123.
+- GF-037 · No voice files exist; `test_beep_talk_is_one_soft_chirp_for_wren_only` keeps one soft chirp (-22 dB) under a spoken line. Sprout pops by Lumi are now at most one per 8 s: a 150 s --sound-log run on green ground went from 35 to 7 pops a minute.
 - GF-042 · Fresh --walk-bellford confirmed a blocked crossing, the west bank repair using real input, an on-foot crossing and return, then the Garden Row objective after both work quotas. Only the cleanup counts and repair price were staged.
 - GF-043 · The [earned route](PACING.md) passed both banks, spent 2,000 cubes and 100 Parts at Garden Row, watched the failed orbital climb, resumed control and saved the bent frame at Gantry Works at 72.6 game minutes. The crane repaired it at minute 79.4.
 - GF-045 · The [normal-speed run](PACING.md#normal-speed-input-walk--december-1112-central) woke the sixth base at 93.6 game minutes and earned departure at 15% after 134.0 minutes. The revised percentage replaces the earlier 25%. This verifies the six stops. We still need a human pacing test.
@@ -133,12 +135,22 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 - GF-099 · `test_glim.gd` covers the remaining pieces, heavy amber markers and range per tier. `test_glim_designs.gd` follows a real piece north on the spherical field.
 - GF-100 · `test_glim.gd` exercises the night light before and after repair, the track purchases and tier caps. `test_glim_art.gd` covers putting on earned designs, initials and [reversing the brim](progress/juno_caps.png).
 - GF-101 · tests/test_secret_cds.gd test_deck_reach_saved_selection_and_glim_music checks the real deck, Juno Music and travel. Uncollected tracks stay unavailable.
+- GF-107 · `test_music_rules.gd` test_main_theme_first_whenever_the_game_opens, test_quiet_minutes_after_the_pod_lands and `test_tunes.gd` test_director_plays_title_and_intro_songs: a new save's title plays the main theme only, the intro plays The Fall of LM-1, and nothing plays after landing until the first CD.
+- GF-108 · planet/cd_finds.gd first_hex() puts Sunbaked in the nearest dirty land hex within 40 m of the trash bin; picking it up plays the song at once (Tunes.find_first_cd). --walk-radio (check_exit walk_radio) passed on 15 Dec with real keys and two reloads.
+- GF-109 · Tunes.grant shows "New CD: song by artist", the artist's first bio sentence and how to play it (CD player key, or anywhere after Juno's Music upgrade). `test_tunes.gd` test_cd_message_carries_the_artist_blurb.
+- GF-110 · `test_tunes.gd` test_intact_cds_only_on_their_home_planet; every song's found_on matches its artist's home in data/songs.json (checked 15 Dec). The message names the home planet once that planet is open in the release.
+- GF-111 · data/songs.json scratched.per_planet [5, 10] with a 2.5% chance; ui/scratched_cd_ui.gd labels it "SCRATCHED CD · 1 PLAY" with Play now / Keep for later / Leave it. `test_scratched_cds.gd` (13 tests) and `test_tunes.gd` test_scratched_cd_plays_once_then_breaks.
+- GF-112 · ui/tunes_picker.gd: Random songs, a pick from the list, and Off. `test_tunes_picker.gd` and `test_tunes.gd` test_director_background_gaps_and_cd_player.
 - GF-113 · `test_tunes_picker.gd` and `test_secret_cds.gd` check portable play after the Music upgrade. The same player opens through Juno settings. Unfound masters stay locked.
+- GF-115 · Radio picks replace the background shuffle (tunes_director _wants_hush); the jukebox hushes the Music and Songs buses until its waltz ends or Lumi walks 12 m off. `test_eggs2.gd` test_jukebox_hushes_music_until_lumi_walks_away, test_jukebox_end_restores_music.
 - GF-116 · `test_music_rules.gd` covers a new song without a catalog entry, per-planet and moment restrictions, weight, level, missing files and failed decoding. The local [audio guide](../audio/songs/README.md) lists the formats.
 - GF-118 · `test_music_rules.gd` covers the title’s first selection, main theme weighting and adjacent-repeat exclusion.
 - GF-119 · `test_music_rules.gd` verifies the quiet interval limits and shuffled tracks. `test_tunes.gd` checks the gaps with the actual director and CD player.
 - GF-120 · `test_music_rules.gd` covers the landing delay, the intro, waiting for WREN and deferred first-disc and radio requests.
 - GF-121 · `test_loading_silences_a_live_song_and_defers_a_new_choice` in `test_music_rules.gd` checks both directions of the loading gate.
+- GF-123 · check_exit sound_repeat (15 Dec): 1.2 bird calls a minute on green ground, no take twice running, 0 failing. Rules in tools/check_audio.py --repeat; `test_fauna_space.gd` test_bird_sounds_are_occasional.
+- GF-125 · Reward sounds have their own bus and "Reward sounds" slider (Jingles). Juno's upgrade button and four refusals asked for sound names that do not exist and played nothing; fixed, and `test_sound_names.gd` now fails on any unknown name.
+- GF-127 · `test_pause_audio.gd`: tree pause and story pauses hold every world player (songs keep their playhead); menu sounds still play. `test_music_rules.gd` test_paused_world_holds_songs_and_waits_to_start_a_scratched_disc.
 - GF-183 · The [earned route](PACING.md#normal-speed-input-walk--december-1112-central) paid for each local workbench, Bot Bay and crew before powering the Windpump, Gantry Crane, Signal Mast, Big Wheel and Tall Stack. In `test_hub_plan.gd`, `test_spotless_before_arrival_still_requires_machines_and_a_robot` checks the same order on already clean land.
 - GF-184 · `test_events.gd` checks that posted jobs start automatically, stay active beyond three old time limits and keep their progress on Continue. `test_launch_jobs.gd` buys the board at Mk IV. The live reward tests in `test_requests_board.gd` passed in the twelve-suite repeat.
 - GF-187 · All six cases in `test_offline_gone.gd` passed. Changing the system clock and loading an old save gave no extra earnings or research. Crews on other planets advance during play.
@@ -201,8 +213,8 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 - [ ] [GF-033](reference/lucas_dec11.txt#L43) The hero is "he". The sleepers on the ark are called the Settlers.
 - [ ] [GF-034](reference/lucas_dec11.txt#L44) WREN is the ark's caretaker AI. He leaves one last message as the pod crashes, then goes silent. Signal towers bring him back, with more and clearer messages as the signal grows.
 - [ ] [GF-035](reference/lucas_dec11.txt#L45) After the tower restores contact, WREN narrates the goals and the plan to get home, not just hello. Early on he says something like "pick up pieces and look for parts to build the receiver."
-- [ ] [GF-036](reference/lucas_dec11.txt#L46) WREN and bird chatter is rare. A line that has played once ("I can see the bottom", "I hear another voice") never repeats.
-- [ ] [GF-037](reference/lucas_dec11.txt#L47) Robot beeps under the lines, no human voice-over, and less beeping overall.
+- [x] [GF-036](reference/lucas_dec11.txt#L46) WREN and bird chatter is rare. A line that has played once ("I can see the bottom", "I hear another voice") never repeats.
+- [x] [GF-037](reference/lucas_dec11.txt#L47) Robot beeps under the lines, no human voice-over, and less beeping overall.
 - [ ] [GF-038](reference/lucas_dec11.txt#L48) Glim, the little floating bot, is a big deal: a helper who followed you and clung to the pod to be with you. You build him; you don't get him right away.
 - [ ] [GF-039](reference/lucas_dec11.txt#L49) The TV shows images that tell what happened to the world.
 - [ ] [GF-040](reference/lucas_dec11.txt#L50) You can pause the story (Space) and rewatch it and its cutscenes for a while after they play.
@@ -329,15 +341,15 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 
 #### CDs and songs
 
-- [ ] [GF-107](reference/lucas_dec11.txt#L136) You start with only the main theme playing on the title and The Fall of LM-1 in the intro. No song plays after the landing until you find your first CD.
-- [ ] [GF-108](reference/lucas_dec11.txt#L137) The first CD, Sunbaked, is in the rubble close to the start. Finding it plays the song, and from then on you can play Sunbaked whenever you want.
-- [ ] [GF-109](reference/lucas_dec11.txt#L138) More songs unlock from CDs found in the rubble, each with a readable "New song" message telling you it can now be played at will (through Glim / the radio).
-- [ ] [GF-110](reference/lucas_dec11.txt#L139) An intact CD is found on its song's home planet and unlocks that song for good. Its artist is shown as being from that planet.
-- [ ] [GF-111](reference/lucas_dec11.txt#L140) Broken (scratched) CDs, about 5-10 per planet and rare, hold songs from other planets. Each plays once as a sneak peek (Play now or Keep), then breaks, and is clearly labelled as one listen.
-- [ ] [GF-112](reference/lucas_dec11.txt#L141) The radio is a CD player with a Random mode, and it also lets you pick a song.
+- [x] [GF-107](reference/lucas_dec11.txt#L136) You start with only the main theme playing on the title and The Fall of LM-1 in the intro. No song plays after the landing until you find your first CD.
+- [x] [GF-108](reference/lucas_dec11.txt#L137) The first CD, Sunbaked, is in the rubble close to the start. Finding it plays the song, and from then on you can play Sunbaked whenever you want.
+- [x] [GF-109](reference/lucas_dec11.txt#L138) More songs unlock from CDs found in the rubble, each with a readable "New song" message telling you it can now be played at will (through Glim / the radio).
+- [x] [GF-110](reference/lucas_dec11.txt#L139) An intact CD is found on its song's home planet and unlocks that song for good. Its artist is shown as being from that planet.
+- [x] [GF-111](reference/lucas_dec11.txt#L140) Broken (scratched) CDs, about 5-10 per planet and rare, hold songs from other planets. Each plays once as a sneak peek (Play now or Keep), then breaks, and is clearly labelled as one listen.
+- [x] [GF-112](reference/lucas_dec11.txt#L141) The radio is a CD player with a Random mode, and it also lets you pick a song.
 - [x] [GF-113](reference/lucas_dec11.txt#L142) Later, Glim's "Music" upgrade downloads your CDs so you can play any found song anywhere.
 - [ ] [GF-114](reference/lucas_dec11.txt#L143) Every song has a funny in-world artist with a short bio, from a recurring cast of about 6-8 artists, shown on the CD message, in the radio and on a Codex Artists page. The game never mentions Suno; the credits say "Music by Lucas".
-- [ ] [GF-115](reference/lucas_dec11.txt#L144) The radio and the jukebox stop the background music and play only their own song.
+- [x] [GF-115](reference/lucas_dec11.txt#L144) The radio and the jukebox stop the background music and play only their own song.
 - [x] [GF-116](reference/lucas_dec11.txt#L145) New MP3s can be dropped in by song name, and which planet, when, how often and how loud are set in data, not code.
 - [ ] [GF-117](reference/lucas_dec11.txt#L146) He wants fun, upbeat songs for now, and more songs per planet so Verdance doesn't get boring.
 
@@ -351,11 +363,11 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 #### Sound
 
 - [ ] [GF-122](reference/lucas_dec11.txt#L153) Professional, natural and restrained: "just enough but not too much", lively but peaceful. Nothing AI-techy or beepy.
-- [ ] [GF-123](reference/lucas_dec11.txt#L154) Birds and other calls are rare, varied and never the same chirp over and over.
+- [x] [GF-123](reference/lucas_dec11.txt#L154) Birds and other calls are rare, varied and never the same chirp over and over.
 - [ ] [GF-124](reference/lucas_dec11.txt#L155) No rattling wind, no constant wind or wave noise, and the cat must not sound like a helicopter.
-- [ ] [GF-125](reference/lucas_dec11.txt#L156) Reward and upgrade sounds are quiet, with their own volume slider.
+- [x] [GF-125](reference/lucas_dec11.txt#L156) Reward and upgrade sounds are quiet, with their own volume slider.
 - [ ] [GF-126](reference/lucas_dec11.txt#L157) Throwing trash in the bin has a visual and a sound so it doesn't just vanish.
-- [ ] [GF-127](reference/lucas_dec11.txt#L158) Pausing pauses every game sound.
+- [x] [GF-127](reference/lucas_dec11.txt#L158) Pausing pauses every game sound.
 - [ ] [GF-128](reference/lucas_dec11.txt#L159) Sound effects stay satisfying.
 
 ### World visuals
