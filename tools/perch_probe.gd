@@ -1,9 +1,9 @@
 extends RefCounted
 ## [todo-qa] GF-002 check of Patch._perch_watch on a real site: stands Lumi up on a ledge the
 ## --target-reach audit lists as a hop trap, then holds a direction and keeps hopping with real
-## input for 16 s, and says whether the perch watch lifted him down to open ground.
+## input (four ways, twice, 32 s), and says whether the perch watch lifted him down to open ground.
 ## godot --headless --path . -- --fresh --orbit --no-intro --orbit-planet=ochre --orbit-hop=1 --hop-skip --perch-probe=-10.8,-0.2
-## ([perch] lines, exit 1 when he is still up there.)
+## ([perch] lines, exit 1 when he neither got 15 m away nor was lifted.)
 
 const TAG := "[perch]"
 
@@ -35,17 +35,20 @@ static func run_dev(so: SliceOrbit) -> void:
 	print("%s on %s, %.2f m up, perched %s" % [TAG, str((hit["collider"] as Node).name), h0, str(p._perched_up())])
 	var start: Vector3 = p.global_position
 	var r0: int = p.rescues
-	WalkTravel._send("move_right", true)
-	for k: int in 16:
-		WalkTravel._send("jump", true)
-		await WalkTravel._wait(tree, 0.3)
-		WalkTravel._send("jump", false)
-		await WalkTravel._wait(tree, 0.7)
-		if p.rescues > r0:
+	var far: float = 0.0
+	for dir: String in ["move_right", "move_forward", "move_left", "move_back", "move_right", "move_forward", "move_left", "move_back"]:
+		WalkTravel._send(dir, true)
+		for k: int in 4:
+			WalkTravel._send("jump", true)
+			await WalkTravel._wait(tree, 0.3)
+			WalkTravel._send("jump", false)
+			await WalkTravel._wait(tree, 0.7)
+			far = maxf(far, OrbitUp.ground_dist(start, p.global_position))
+		WalkTravel._send(dir, false)
+		if p.rescues > r0 or far > 15.0:
 			break
-	WalkTravel._send("move_right", false)
 	await WalkTravel._wait(tree, 1.0)
 	var h1: float = p.sphere.altitude(p.global_position) - p.sphere_motor.ride_height
-	var ok: bool = p.rescues > r0 or not p._perched_up() or OrbitUp.ground_dist(start, p.global_position) > Patch.PERCH_SPAN_M
-	print("%s %s lifts %d, %.2f m up now (was %.2f), moved %.1f m" % [TAG, "PASS" if ok else "FAIL", p.rescues - r0, h1, h0, OrbitUp.ground_dist(start, p.global_position)])
+	var ok: bool = p.rescues > r0 or far > 15.0
+	print("%s %s lifts %d, %.2f m up now (was %.2f), got %.1f m away at most" % [TAG, "PASS" if ok else "FAIL", p.rescues - r0, h1, h0, far])
 	tree.quit(0 if ok else 1)
