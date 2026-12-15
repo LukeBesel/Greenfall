@@ -69,6 +69,10 @@ static func state(pid: String) -> Dictionary:
 		all[pid] = {"built": false, "paused": false, "mix": (settings(pid).get("default_mix", {"scoopie": 3, "haulbug": 1}) as Dictionary).duplicate(),
 			"queue": [], "made": {}, "cur": "", "t": 0.0}
 	var st: Dictionary = all[pid]
+	if st.get("cur", "") != "" and not Economy.robots.has(str(st.cur)):
+		# An order paid for a retired model (Seedling, Drip) is still owed a
+		# robot. It cleans, as retired crew members do when a save loads.
+		st["cur"] = "scoopie"
 	if pid == "verdance" and st.get("cur", "") != "" and not st.has("paid"):
 		# Older orders predate receipts. Resolve their price before a
 		# player can change the reserve setting introduced with local plans.
