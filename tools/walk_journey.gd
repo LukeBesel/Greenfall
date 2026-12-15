@@ -150,6 +150,8 @@ static func walk_there(so: SliceOrbit) -> Dictionary:
 	var still: float = 0.0
 	var snags: Array[String] = []
 	var detours: int = 0
+	var same: int = 0
+	var last_snag: Vector3 = Vector3.INF
 	var anchor: Vector3 = p.global_position
 	var side: float = 0.0
 	var side_dir: int = 1
@@ -207,8 +209,18 @@ static func walk_there(so: SliceOrbit) -> Dictionary:
 			# judges those. (On a busy runner the detours alone took the count past 12.)
 			if _flat(p, p.global_position - anchor).length() < 1.5:
 				snags.append("%.0f m left" % left)
+				# [green] Held in the same spot again: a player hops out (Space / A), as he would over a
+				# kerb or out of a gap between street props (CI: 494 snags at one spot by StreetProps).
+				same = same + 1 if _flat(p, p.global_position - last_snag).length() < 2.0 else 0
+				last_snag = p.global_position
+				if same >= 1:
+					print("%s   held at %.0f m left (%d times here): hop, by %s" % [TAG, left, same + 1, _what_near(p)])
+					WalkTravel._send("jump", true)
+					await WalkTravel._frames(tree, 8)
+					WalkTravel._send("jump", false)
 			else:
 				detours += 1
+				same = 0
 			anchor = p.global_position
 			# As a player does: look at the ground round him and take the way round (a gate, the
 			# end of a fence), toward the beam.
