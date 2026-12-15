@@ -372,6 +372,12 @@ static func _open(id: String, d: Dictionary, first: bool) -> bool:
 	if str(d["open_by"]) == "interact":
 		WalkHome._stand(spot[0], spot[1])
 		await WalkHome._frames(4)
+		# [machines3] E takes a bale in reach or digs a buried part before it reaches the world's
+		# prompt (Patch._handle_interact, and the hint Lumi shows says so): robots drop bales and
+		# the detector finds parts all over the yard as the walk goes on. Stand on the far side.
+		if _e_taken():
+			WalkHome._stand(spot[1] + (spot[1] - spot[0]), spot[1])
+			await WalkHome._frames(4)
 		var pr: String = str(WalkHome.so.interact_prompt(WalkHome.p))
 		if first:
 			var word: String = str(d["word"])
@@ -383,17 +389,35 @@ static func _open(id: String, d: Dictionary, first: bool) -> bool:
 	else:
 		await WalkHome._tap(str(d["open_by"]))
 	var ok: bool = await _until(is_open, 4.0)
+	# [machines3] A bale in reach or a buried part under Lumi takes E first, as Lumi's own hint says
+	# (Patch._handle_interact): a player presses E again. The note's shards lie in cleaned ground,
+	# where the detector finds parts as the walk goes on.
+	for k: int in 2:
+		if ok or str(d["open_by"]) != "interact":
+			break
+		print("%s note: %s: E went to a bale or a buried part first; E again" % [TAG, id])
+		await WalkHome._tap("interact")
+		ok = await _until(is_open, 4.0)
 	if first or not ok:
 		var why: String = ""
 		if not ok:  # what the world saw: the prompt where Lumi stands, its input, a pause or modal left on
 			var pin: Variant = WalkHome.p.input
-			why = " (prompt '%s', %.1f m from the spot, input %s, paused %s, others %s)" % [str(WalkHome.so.interact_prompt(WalkHome.p)),
+			why = " (prompt '%s', %.1f m from the spot, input %s, paused %s, others %s, E taken by a bale or a dig %s)" % [str(WalkHome.so.interact_prompt(WalkHome.p)),
 				WalkHome.p.global_position.distance_to(spot[0]), str((pin as PlayerInput).enabled) if pin is PlayerInput else "?",
-				str(WalkHome.tree.paused), ", ".join(_others_open(id))]
+				str(WalkHome.tree.paused), ", ".join(_others_open(id)), str(_e_taken())]
 		_check(ok, "%s: %s opens it%s" % [id, {"interact": "E", "glim_scan": "holding F", "open_radio": "N"}.get(str(d["open_by"]), "its key"), why])
 	if ok:
 		await _settle(0.4)  # the open motion
 	return ok
+
+
+## [machines3] True when E would pick up a bale or dig a part here instead of using the machine.
+static func _e_taken() -> bool:
+	var p: Patch = WalkHome.p
+	var c: JunkCube = p.nearest_loose_cube()
+	if c and p.carried.size() < p.carry_cap() and not p._bench_first():
+		return true
+	return p.detector != null and p.detector.can_dig() and p.carried.is_empty()
 
 
 ## Closes with Esc (the pause key), Tab or the pad's B, and checks what else happened.
