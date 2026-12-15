@@ -1,5 +1,7 @@
 # Greenfall · current work
 
+**December 15 handoff from Claude:** [CLAUDE_HANDOFF_2026-12-15.md](CLAUDE_HANDOFF_2026-12-15.md) lists what each Claude PR did, Lucas's December 15 decisions (15% gate, smoky glass + cyan, incinerate not sell, WREN silent until the tower, keep 13 artists) and what is still open.
+
 ## Current plan
 
 **Verdance only, December 13.** Hold new planets, character designs and weather. Keep the existing flight available. Use the return trip to verify that Verdance retains the work the player did here. Compare the moving player view with Lucas’s warm waterfront references. The ground, street clutter, clean strip, regrowth, direction and next interaction should read in a single glance. Every improvement needs to change what happens when the player next picks up, delivers, builds or visits.
