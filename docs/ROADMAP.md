@@ -15,7 +15,11 @@ See [the December 13 checkpoint](HANDOFF.md) for the playable builds and the rem
 
 Lucas paused his Verdance playthrough because he could not find the way to Garden Row. These are open observations and design requests. When fixes resume, start with navigation and teach each new feature during play.
 
-### Next Mac walkthrough · candidate d88f581e
+### Next Mac walkthrough · candidate 6720c048
+
+1. In Juno Command set a flag with R, move it and clear it with Shift+R. On a controller toggle with D-pad up. Compare the violet bearing, cyan house, amber goal and grouped robot counts while turning near a busy base. Make sure a USB clue leaves your own flag intact.
+2. See if you can discover the Night Ferry trail without a guide. Read the locked Trail Finds hints in the Codex. Look for mint lights near the Garden Row road around 110, 285 and 475 m from Landing Yard. Check Juno’s extra 40 m of range, the one-time 30 Parts fare and the scanner’s extra 5 m after Continue. Check that the rewards apply in any order.
+3. After the first CD and bridge repair, look for the pink USB drive outside Landing Yard. Follow it to the actual song and watch the automatic flag clear. In open dirty country face a scrap beetle with Scoop equipped. Two free tosses should earn five Parts once. Confirm neither diversion interrupts the main route.
 
 Start on the East Bank during “Walk to Garden Row”. Check whether a new player reaches the west ramp, follows the road and recognizes the Windpump without opening a guide. The amber bearing should name Garden Row when space allows, with the remaining distance to the pad. Turn around and check the cyan house points back to Landing Yard. Check the house and amber diamond when they align, and compare crew dots against Juno Command within 55 m. Trigger a delivery, then resume the walk. The scale must never inherit the town name. Repeat with a radio line and a Rare Part Signal. Check Command view both within and beyond tower range.
 
