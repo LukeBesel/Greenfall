@@ -161,3 +161,21 @@ func test_speech_lines_draw_their_keys() -> void:
 	s.queue_line("Tap [%s] and I'll show you what you missed." % Settings.glyph("glim_scan"), "glim")
 	await get_tree().process_frame
 	assert_true((s.get("_label") as KeyLabel).is_keyed(), s.current_text())
+
+
+func test_a_line_on_screen_follows_a_device_switch() -> void:
+	var s := Subtitles.new()
+	add_child_autofree(s)
+	await get_tree().process_frame
+	var was: bool = Settings.last_input_pad
+	s.queue_toast("Press {interact} to open it.", "info")
+	await get_tree().process_frame
+	Settings.last_input_pad = not was
+	Settings.input_device_changed.emit(not was)
+	for i: int in 3:
+		await get_tree().process_frame
+	var l: KeyLabel = s.get("_label")
+	assert_true(l.is_keyed(), "still a badge after the switch (%s)" % l.text)
+	assert_true(l.text.contains("[%s]" % Settings.glyph("interact")), "named for the device now (%s)" % l.text)
+	Settings.last_input_pad = was
+	Settings.input_device_changed.emit(was)

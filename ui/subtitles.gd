@@ -1061,7 +1061,7 @@ func _glitch(_delta: float) -> void:
 	# "Rocket piece: Se%d Stock" and "so we can 1$/k a0%", and the cyan / magenta flicker, read as
 	# a font bug. It was a 150 ms scramble on every line (toasts share this bar) and a constant
 	# one on [glitch] spans. The markup is still parsed and never reaches the screen.
-	if _label.text != _chars:
+	if _label.text != _chars and not (_keys != "" and _label.is_keyed()):  # [keys] a keyed line renames its keys itself on a device switch
 		_put(_chars)
 	if offset != Vector2.ZERO or _dirty:
 		offset = Vector2.ZERO
