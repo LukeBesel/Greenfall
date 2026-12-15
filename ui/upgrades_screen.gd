@@ -393,12 +393,47 @@ func _style_tabs() -> void:
 		var on: bool = TABS[i]["id"] == _tab
 		var b: Button = _tab_buttons[i]
 		var tid: String = str(TABS[i]["id"])
-		b.visible = (on or tab_visible(tid, fleet.world if fleet else null)) and not (tid in SOLO_TABS)  # [ui2] tabs appear once they are open
-		b.tooltip_text = tr(str(TABS[i]["name"]))
+		# [GF-158] Owner (11 Dec): "Locked tabs show a lock and can't be opened." Every workbench tab
+		# is on the row from the start; a shut one is faint, has a lock and says what opens it.
+		var open_: bool = on or tab_visible(tid, fleet.world if fleet else null)
+		b.visible = not (tid in SOLO_TABS)
+		b.disabled = not open_
+		b.tooltip_text = tr(str(TABS[i]["name"])) if open_ else "%s: %s" % [tr(str(TABS[i]["name"])), tab_lock_reason(tid)]
 		# [machines] The open tab is the cream label with dark ink, the rest are plain text.
 		MachineKit.tab(b, on)
 		b.add_theme_font_size_override("font_size", TAB_FONT)
+		_lock_tab(b, not open_)
 	_fit_tabs()
+
+
+## [GF-158] Why a workbench tab is still shut, in words the player can act on.
+static func tab_lock_reason(id: String) -> String:
+	if _gates.has(id):
+		var h: String = str(_gate_hints.get(id, ""))
+		return h if h != "" else TranslationServer.translate("Not yet. Keep playing.")
+	if not BenchTiers.tab_open(id):
+		return TranslationServer.translate("Upgrade the workbench")
+	return TranslationServer.translate("Not yet. Keep playing.")
+
+
+const LOCK_PX: float = 14.0
+
+
+## [GF-158] A shut tab: a small faint lock left of its name, and room for it.
+func _lock_tab(b: Button, locked: bool) -> void:
+	var g: Control = b.get_node_or_null("Lock") as Control
+	if locked and g == null:
+		g = BenchKit.Glyph.new("lock", LOCK_PX, MachineKit.FAINT)
+		g.name = "Lock"
+		g.set_anchors_preset(Control.PRESET_CENTER_LEFT)
+		g.position = Vector2(8.0, -LOCK_PX * 0.5)
+		b.add_child(g)
+	if g:
+		g.visible = locked
+	if locked:
+		var sb: StyleBox = b.get_theme_stylebox("disabled").duplicate()
+		sb.content_margin_left += LOCK_PX + 4.0
+		b.add_theme_stylebox_override("disabled", sb)
 
 
 ## [machines2] Every tab shows its whole name: each is as wide as its name (at least 104 px), and
@@ -426,7 +461,7 @@ func _fit_tabs() -> void:
 		widths.clear()
 		var total: float = other
 		for b: Button in shown:
-			var w: float = maxf(font.get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + pad, 104.0 if px == TAB_FONT else 72.0)
+			var w: float = maxf(font.get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + pad + (LOCK_PX + 4.0 if b.disabled else 0.0), 104.0 if px == TAB_FONT else 72.0)  # [GF-158] room for a shut tab's lock
 			widths.append(w)
 			total += w
 		if total <= room or px <= 14 or room <= 1.0:

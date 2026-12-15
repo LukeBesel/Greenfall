@@ -1087,7 +1087,7 @@ static func _tab_count(layers: Array[CanvasLayer]) -> int:
 			if tb is Array:
 				var k: int = 0
 				for b: Variant in tb:
-					if b is Button and is_instance_valid(b) and (b as Button).is_visible_in_tree():
+					if b is Button and is_instance_valid(b) and (b as Button).is_visible_in_tree() and not (b as Button).disabled:  # [GF-158] a shut tab shows a lock and is no stop
 						k += 1
 				best = maxi(best, k)
 			if n is ListDetail:
