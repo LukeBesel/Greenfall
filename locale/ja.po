@@ -49,7 +49,7 @@ msgstr "%sの基地を起動"
 msgid "Needs %s Lv %d"
 msgstr "%s Lv %dが必要"
 
-#: autoload/Economy.gd:241 ui/bench_lists.gd:417
+#: autoload/Economy.gd:241
 msgid "Needs research: %s"
 msgstr "研究が必要：%s"
 
@@ -127,7 +127,7 @@ msgstr "レンズビュー"
 msgid "Codex"
 msgstr "図鑑"
 
-#: autoload/Settings.gd:20 systems/tunes.gd:723 ui/fabricator_panel.gd:289
+#: autoload/Settings.gd:20 systems/tunes.gd:723 ui/fabricator_panel.gd:282
 msgid "Pause"
 msgstr "ポーズ"
 
@@ -337,7 +337,7 @@ msgstr "まず周りのゴミを片づけよう（%d%% / %d%%）。"
 
 #. %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
 #: automation/outposts.gd:381 automation/outposts.gd:396 automation/stations.gd:132
-#: systems/museum.gd:136 systems/camp/hub_builds.gd:73 ui/glim_bench.gd:46
+#: systems/museum.gd:136 systems/camp/hub_builds.gd:73 ui/glim_bench.gd:44
 #: ui/refuse.gd:12
 msgid "Not enough %s or parts."
 msgstr "%sかパーツが足りない。"
@@ -346,7 +346,7 @@ msgstr "%sかパーツが足りない。"
 msgid "Repair it first."
 msgstr "先に修理しよう。"
 
-#: automation/outposts.gd:392 automation/trash_bin.gd:82 ui/bench_bots.gd:657
+#: automation/outposts.gd:392 automation/trash_bin.gd:82 ui/bench_bots.gd:653
 #: ui/bench_tiers.gd:83
 msgid "Fully upgraded."
 msgstr "アップグレード完了済み。"
@@ -694,7 +694,7 @@ msgid "Use {interact} at the west end of the bridge."
 msgstr "橋の西端で{interact}を押そう。"
 
 #: planet/bellford/bellford.gd:246 story/objectives.gd:3429 tools/walk_home.gd:1241
-#: ui/list_detail.gd:1142 ui/objective_card.gd:471 ui/objective_card.gd:834
+#: ui/list_detail.gd:1141 ui/objective_card.gd:471 ui/objective_card.gd:834
 msgid "Dig up parts, or find them in trash."
 msgstr "パーツを掘り出すか、ゴミの中から見つけよう。"
 
@@ -1285,8 +1285,8 @@ msgstr "ロック中 · 研究 %s"
 
 #: robots/fleet.gd:155 robots/fabricator/bot_fabricator.gd:862 robots/fabricator/bot_fabricator.gd:888
 #: robots/fabricator/bot_fabricator.gd:927 robots/fabricator/bot_fabricator.gd:958 robots/fabricator/bot_fabricator.gd:969
-#: tools/audit_fabricator.gd:463 tools/audit_fabricator.gd:470 ui/bench_bots.gd:617
-#: ui/bench_bots.gd:659 ui/fabricator_panel.gd:394 ui/fabricator_panel.gd:411
+#: tools/audit_fabricator.gd:463 tools/audit_fabricator.gd:470 ui/bench_bots.gd:613
+#: ui/bench_bots.gd:655 ui/fabricator_panel.gd:387 ui/fabricator_panel.gd:404
 msgid "No room for more robots."
 msgstr "これ以上ロボットを置けない。"
 
@@ -1473,7 +1473,7 @@ msgid "Not yet."
 msgstr "まだだめ。"
 
 #: robots/fabricator/bot_fabricator.gd:413 robots/fabricator/bot_fabricator.gd:965 robots/fabricator/bot_fabricator.gd:967
-#: tools/audit_fabricator.gd:475 ui/bench_bots.gd:638
+#: tools/audit_fabricator.gd:475 ui/bench_bots.gd:634
 msgid "Crew shuttle"
 msgstr "ロボシャトル"
 
@@ -1482,20 +1482,20 @@ msgid "On my way to work."
 msgstr "仕事に向かっている。"
 
 #: robots/fabricator/bot_fabricator.gd:881 robots/fabricator/bot_fabricator.gd:951 tools/audit_fabricator.gd:482
-#: ui/bench_bots.gd:617 ui/bench_bots.gd:636
+#: ui/bench_bots.gd:613 ui/bench_bots.gd:632
 msgid "Paused."
 msgstr "一時停止中。"
 
 #: robots/fabricator/bot_fabricator.gd:898 robots/fabricator/bot_fabricator.gd:905 robots/fabricator/bot_fabricator.gd:975
-#: ui/fabricator_panel.gd:413
+#: ui/fabricator_panel.gd:406
 msgid "Waiting for work."
 msgstr "作業待ち。"
 
-#: robots/fabricator/bot_fabricator.gd:905 robots/fabricator/bot_fabricator.gd:974 ui/bench_bots.gd:630
+#: robots/fabricator/bot_fabricator.gd:905 robots/fabricator/bot_fabricator.gd:974 ui/bench_bots.gd:626
 msgid "Set a mix to start."
 msgstr "組み合わせを決めると始まる。"
 
-#: robots/fabricator/bot_fabricator.gd:908 ui/bench_bots.gd:625
+#: robots/fabricator/bot_fabricator.gd:908 ui/bench_bots.gd:621
 msgid "Waiting for cubes and parts."
 msgstr "キューブとパーツを待っている。"
 
@@ -1517,13 +1517,13 @@ msgstr "ポーズ中"
 
 #: robots/fabricator/bot_fabricator.gd:958 robots/fabricator/bot_fabricator.gd:969 robots/sphere/crew_talk.gd:71
 #: tools/audit_fabricator.gd:312 tools/audit_fabricator.gd:461 ui/ark_bridge.gd:303
-#: ui/bench_bots.gd:388 ui/bench_bots.gd:661 ui/bench_bots.gd:695
+#: ui/bench_bots.gd:388 ui/bench_bots.gd:657 ui/bench_bots.gd:691
 #: ui/settings_panel.gd:932
 msgid "Full"
 msgstr "フル"
 
 #: robots/fabricator/bot_fabricator.gd:961 robots/fabricator/bot_fabricator.gd:967 robots/fabricator/bot_fabricator.gd:984
-#: ui/list_detail.gd:626 ui/profile_picker.gd:204
+#: ui/list_detail.gd:624 ui/profile_picker.gd:204
 msgid "ACTIVE"
 msgstr "進行中"
 
@@ -1539,19 +1539,19 @@ msgstr "次の確認まで %s"
 msgid "SAVING"
 msgstr "積立中"
 
-#: robots/fabricator/bot_fabricator.gd:984 tools/audit_fabricator.gd:326 ui/bench_bots.gd:412
-#: ui/bench_bots.gd:460 ui/bench_bots.gd:626 ui/bench_bots.gd:663
-#: ui/bench_lists.gd:89 ui/bench_lists.gd:213 ui/list_detail.gd:1071
-#: ui/rockets_panel.gd:138 ui/stations_panel.gd:138 ui/tunes_picker.gd:196
+#: robots/fabricator/bot_fabricator.gd:984 tools/audit_fabricator.gd:326 ui/bench_bots.gd:456
+#: ui/bench_bots.gd:622 ui/bench_bots.gd:659 ui/bench_lists.gd:89
+#: ui/bench_lists.gd:213 ui/list_detail.gd:1070 ui/rockets_panel.gd:135
+#: ui/stations_panel.gd:137 ui/tunes_picker.gd:196
 msgid "Next"
 msgstr "次"
 
-#: robots/sphere/command_overlay.gd:17 ui/bench_bots.gd:363 ui/bench_bots.gd:706
+#: robots/sphere/command_overlay.gd:17 ui/bench_bots.gd:363 ui/bench_bots.gd:702
 msgid "Cleaners"
 msgstr "清掃係"
 
 #: robots/sphere/command_overlay.gd:17 robots/sphere/command_overlay.gd:265 robots/sphere/crew_talk.gd:71
-#: ui/bench_bots.gd:363 ui/bench_bots.gd:708 ui/coin_flight.gd:145
+#: ui/bench_bots.gd:363 ui/bench_bots.gd:704 ui/coin_flight.gd:145
 #: ui/currency_cluster.gd:300
 msgid "Haulers"
 msgstr "運搬係"
@@ -1601,7 +1601,7 @@ msgid "%d robot"
 msgid_plural "%d robots"
 msgstr[0] "ロボット%d台"
 
-#: robots/sphere/command_overlay.gd:131 ui/bench_bots.gd:720
+#: robots/sphere/command_overlay.gd:131 ui/bench_bots.gd:716
 msgid "About %d hexes an hour"
 msgstr "1時間に約%dヘックス"
 
@@ -1609,7 +1609,7 @@ msgstr "1時間に約%dヘックス"
 msgid "Bales in transit"
 msgstr "運搬中のベール"
 
-#: robots/sphere/command_overlay.gd:184 ui/bench_bots.gd:461 ui/bench_bots.gd:659
+#: robots/sphere/command_overlay.gd:184 ui/bench_bots.gd:457 ui/bench_bots.gd:655
 #: data/fabricator.json:name
 msgid "Bot Fabricator"
 msgstr "ボットファブリケーター"
@@ -1887,7 +1887,7 @@ msgid "Bales made"
 msgstr "作ったベール"
 
 #: steam/demo_end_screen.gd:62 tools/audit_fabricator.gd:326 tools/audit_fabricator.gd:449
-#: ui/bench_bots.gd:455 ui/codex_screen.gd:917
+#: ui/bench_bots.gd:451 ui/codex_screen.gd:917
 msgid "Robots built"
 msgstr "作ったロボット"
 
@@ -2398,7 +2398,7 @@ msgstr "拾う速度"
 msgid "Try %s at the Bot Bay. It speeds up every Scoopie."
 msgstr "ボットベイで「%s」を試そう。Scoopieがみんな速くなるよ。"
 
-#: story/launch_jobs.gd:208 systems/research.gd:421 ui/bench_bots.gd:645
+#: story/launch_jobs.gd:208 systems/research.gd:421 ui/bench_bots.gd:641
 #: ui/codex_screen.gd:1001
 msgid "%ds"
 msgstr "%d秒"
@@ -2423,7 +2423,7 @@ msgstr "%sへ飛ぶ"
 msgid "We could fly to %s and start a crew there."
 msgstr "%sまで飛んで、新しい仲間を集めるのはどう？"
 
-#: story/objectives.gd:458 tools/walk_opening_drive.gd:1064 ui/rocket_picker.gd:248
+#: story/objectives.gd:458 tools/walk_opening_drive.gd:1064 ui/rocket_picker.gd:247
 msgid "Other planets"
 msgstr "ほかの惑星"
 
@@ -2453,7 +2453,7 @@ msgid "Wake %s"
 msgstr "%sを目覚めさせよう"
 
 #: story/objectives.gd:578 ui/bench_lists.gd:11 ui/globe_view.gd:285
-#: ui/locker_editors.gd:312 ui/locker_panel.gd:256 ui/upgrades_panel.gd:53
+#: ui/locker_editors.gd:312 ui/locker_panel.gd:241 ui/upgrades_panel.gd:53
 #: data/camp.json:builds.shuttle.name
 msgid "Rocket"
 msgstr "ロケット"
@@ -2756,7 +2756,7 @@ msgstr "信号 %d%%。WREN の声が届く。"
 msgid "Signal %d%%. WREN is clearer now."
 msgstr "信号 %d%%。WREN の声がはっきりしてきた。"
 
-#: story/story_pause.gd:30 ui/pause_menu.gd:70 ui/tunes_picker.gd:571
+#: story/story_pause.gd:30 ui/pause_menu.gd:70 ui/tunes_picker.gd:565
 msgid "Paused"
 msgstr "一時停止"
 
@@ -3107,8 +3107,8 @@ msgstr "不明なアイテム"
 msgid "Unlocks after %d requests"
 msgstr "依頼 %d 件で解放"
 
-#: systems/contracts.gd:585 ui/glim_panel.gd:422 ui/locker_panel.gd:269
-#: ui/tunes_picker.gd:881
+#: systems/contracts.gd:585 ui/glim_panel.gd:413 ui/locker_panel.gd:254
+#: ui/tunes_picker.gd:875
 msgid "Locked"
 msgstr "ロック中"
 
@@ -3998,7 +3998,7 @@ msgstr "%s"
 msgid "by %s, from %s"
 msgstr "%s（%s出身）"
 
-#: systems/tunes.gd:722 ui/glim_panel.gd:67 ui/pause_menu.gd:271
+#: systems/tunes.gd:722 ui/glim_panel.gd:68 ui/pause_menu.gd:271
 msgid "Juno settings"
 msgstr "Junoの設定"
 
@@ -4138,11 +4138,11 @@ msgstr "ラジオに新しい曲：%s"
 msgid "Find Juno first"
 msgstr "まず Juno を見つけよう"
 
-#: systems/glim/glim.gd:23 ui/glim_bench.gd:64 ui/glim_panel.gd:188
+#: systems/glim/glim.gd:23 ui/glim_bench.gd:62 ui/glim_panel.gd:185
 msgid "Maxed"
 msgstr "最大"
 
-#: systems/glim/glim.gd:23 ui/glim_bench.gd:41 ui/glim_panel.gd:196
+#: systems/glim/glim.gd:23 ui/glim_bench.gd:39 ui/glim_panel.gd:192
 msgid "Needs %s %d"
 msgstr "%s %d が必要"
 
@@ -4158,8 +4158,8 @@ msgstr "ヘックスを %d 個片づける"
 msgid "Scan %d times with Juno"
 msgstr "Juno で %d 回スキャンする"
 
-#: systems/glim/glim.gd:23 ui/bench_lists.gd:11 ui/glim_bench.gd:15
-#: ui/locker_panel.gd:250 ui/tunes_picker.gd:332
+#: systems/glim/glim.gd:23 ui/bench_lists.gd:11 ui/glim_bench.gd:13
+#: ui/locker_panel.gd:235 ui/tunes_picker.gd:326
 msgid "Juno"
 msgstr "Juno"
 
@@ -4255,7 +4255,7 @@ msgstr "%sはこっちだよ。[%s]を長押しで加速！"
 msgid "More towns need supplies. Let's upgrade the rocket at the workbench."
 msgstr "ほかの街にも物資が必要だね。作業台でロケットを強化しよう。"
 
-#: systems/glim/glim_guide.gd:353 ui/list_detail.gd:986
+#: systems/glim/glim_guide.gd:353 ui/list_detail.gd:984
 msgid "Scoop Size II grabs up to three pieces at once."
 msgstr "スコップサイズIIなら一度に最大3個拾えるよ。"
 
@@ -4420,62 +4420,62 @@ msgstr "%sを目覚めさせよう。こっちだよ！"
 msgid "Found %s for Juno. Try it on at the Locker."
 msgstr "Juno用の「%s」を見つけたよ。ロッカーで試着してみよう。"
 
-#: tools/audit_fabricator.gd:113 ui/bench_bots.gd:550
+#: tools/audit_fabricator.gd:113 ui/bench_bots.gd:546
 msgid "Recent deliveries"
 msgstr "最近の配備先"
 
-#: tools/audit_fabricator.gd:165 ui/fabricator_panel.gd:31
+#: tools/audit_fabricator.gd:165 ui/fabricator_panel.gd:28
 msgid "Paid"
 msgstr "支払済み"
 
 #: tools/audit_fabricator.gd:209 tools/audit_fabricator.gd:253 tools/walk_opening_drive.gd:969
-#: ui/bench_lists.gd:429 ui/fabricator_panel.gd:437
+#: ui/bench_lists.gd:429 ui/fabricator_panel.gd:430
 msgid "Queue"
 msgstr "予約する"
 
 #: tools/audit_fabricator.gd:239 tools/title_walk.gd:95 tools/title_walk.gd:104
 #: tools/walk_opening_drive.gd:980 tools/walk_pad_title.gd:115 ui/bench_lists.gd:405
-#: ui/fabricator_panel.gd:437 ui/lumi_builder.gd:203 ui/profile_picker.gd:504
+#: ui/fabricator_panel.gd:430 ui/lumi_builder.gd:203 ui/profile_picker.gd:504
 #: ui/profile_picker.gd:547
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: tools/audit_fabricator.gd:239 ui/fabricator_panel.gd:391
+#: tools/audit_fabricator.gd:239 ui/fabricator_panel.gd:384
 msgid "Unpaid. Cancel before assembly starts."
 msgstr "未払いです。組み立て前ならキャンセルできます。"
 
-#: tools/audit_fabricator.gd:391 ui/bench_bots.gd:609
+#: tools/audit_fabricator.gd:391 ui/bench_bots.gd:605
 msgid "Use shuttle"
 msgstr "シャトルを使う"
 
-#: tools/audit_fabricator.gd:414 ui/fabricator_panel.gd:275 ui/fabricator_panel.gd:387
+#: tools/audit_fabricator.gd:414 ui/fabricator_panel.gd:268 ui/fabricator_panel.gd:380
 msgid "Drive reserve"
 msgstr "エンジン用の積立"
 
-#: tools/audit_fabricator.gd:415 tools/audit_fabricator.gd:486 ui/bench_bots.gd:625
-#: ui/fabricator_panel.gd:266 ui/fabricator_panel.gd:407
+#: tools/audit_fabricator.gd:415 tools/audit_fabricator.gd:486 ui/bench_bots.gd:621
+#: ui/fabricator_panel.gd:259 ui/fabricator_panel.gd:400
 msgid "Building resumes automatically when the reserve is safe."
 msgstr "積立分を確保できると、自動で製造を再開します。"
 
-#: tools/audit_fabricator.gd:448 ui/bench_bots.gd:632 ui/fabricator_panel.gd:264
+#: tools/audit_fabricator.gd:448 ui/bench_bots.gd:628 ui/fabricator_panel.gd:257
 msgid "No jobs for this mix. Building resumes when a job opens."
 msgstr "この編成に合う作業がありません。作業が見つかると製造を再開します。"
 
-#: tools/audit_fabricator.gd:469 tools/audit_fabricator.gd:482 ui/bench_bots.gd:616
-#: ui/bench_bots.gd:629
+#: tools/audit_fabricator.gd:469 tools/audit_fabricator.gd:482 ui/bench_bots.gd:612
+#: ui/bench_bots.gd:625
 msgid "Stop shuttle"
 msgstr "シャトル停止"
 
-#: tools/audit_fabricator.gd:476 ui/fabricator_panel.gd:260 ui/fabricator_panel.gd:396
-#: ui/fabricator_panel.gd:409
+#: tools/audit_fabricator.gd:476 ui/fabricator_panel.gd:253 ui/fabricator_panel.gd:389
+#: ui/fabricator_panel.gd:402
 msgid "New orders are on hold. Switch off the shuttle to build again."
 msgstr "新規注文は保留中。シャトルを止めると製造を再開できます。"
 
-#: tools/audit_fabricator.gd:491 ui/bench_bots.gd:612
+#: tools/audit_fabricator.gd:491 ui/bench_bots.gd:608
 msgid "Resume hiring"
 msgstr "雇用を再開"
 
-#: tools/audit_fabricator.gd:492 ui/bench_bots.gd:613
+#: tools/audit_fabricator.gd:492 ui/bench_bots.gd:609
 msgid "The Fabricator charges for each new robot as soon as work starts."
 msgstr "製造機はロボットごとに組み立て開始時に代金を引き落とします。"
 
@@ -4484,7 +4484,7 @@ msgstr "製造機はロボットごとに組み立て開始時に代金を引き
 msgid "Quit"
 msgstr "終了"
 
-#: tools/focus_shot.gd:131 ui/bench_lists.gd:227 ui/glim_bench.gd:64
+#: tools/focus_shot.gd:131 ui/bench_lists.gd:227 ui/glim_bench.gd:62
 #: ui/hub_panel.gd:68 ui/upgrades_panel.gd:150
 msgid "Upgrade"
 msgstr "アップグレード"
@@ -4518,7 +4518,7 @@ msgid "Delete"
 msgstr "削除"
 
 #: tools/title_walk.gd:100 ui/main_menu.gd:459 ui/profile_picker.gd:228
-#: ui/tunes_picker.gd:566
+#: ui/tunes_picker.gd:560
 msgid "Play"
 msgstr "あそぶ"
 
@@ -4531,8 +4531,8 @@ msgstr "消去して始める"
 msgid "Settings"
 msgstr "設定"
 
-#: tools/ui_audit_run.gd:358 ui/locker_panel.gd:87 ui/telescope_view.gd:402
-#: ui/tunes_picker.gd:334
+#: tools/ui_audit_run.gd:358 ui/locker_panel.gd:80 ui/telescope_view.gd:398
+#: ui/tunes_picker.gd:328
 msgid "Close"
 msgstr "閉じる"
 
@@ -4585,7 +4585,7 @@ msgstr "ロケットの準備ができていない"
 msgid "Tin Rocket"
 msgstr "ブリキのロケット"
 
-#: ui/allocation_board.gd:16 ui/bench_bots.gd:423
+#: ui/allocation_board.gd:16 ui/bench_bots.gd:419
 msgid "Multibot jobs"
 msgstr "Multibotの仕事"
 
@@ -4720,9 +4720,9 @@ msgstr "建造"
 msgid "Models"
 msgstr "モデル"
 
-#: ui/bench_bots.gd:13 ui/bench_bots.gd:405 ui/bench_bots.gd:413
-#: ui/bench_bots.gd:660 ui/codex_screen.gd:916 ui/locker_panel.gd:255
-#: ui/upgrades_screen.gd:15 data/codex.json:categories[robots].name
+#: ui/bench_bots.gd:13 ui/bench_bots.gd:405 ui/bench_bots.gd:656
+#: ui/codex_screen.gd:916 ui/locker_panel.gd:240 ui/upgrades_screen.gd:15
+#: data/codex.json:categories[robots].name
 msgid "Robots"
 msgstr "ロボット"
 
@@ -4758,11 +4758,11 @@ msgstr "所持数"
 msgid "Model"
 msgstr "モデル"
 
-#: ui/bench_bots.gd:365 ui/bench_bots.gd:406 ui/bench_bots.gd:413
-#: ui/bench_lists.gd:89 ui/bench_lists.gd:214 ui/bench_lists.gd:226
-#: ui/bench_lists.gd:248 ui/bench_lists.gd:269 ui/bench_lists.gd:287
-#: ui/bench_lists.gd:329 ui/bench_lists.gd:378 ui/list_detail.gd:241
-#: ui/list_detail.gd:1072 ui/objective_card.gd:482 ui/objective_card.gd:511
+#: ui/bench_bots.gd:365 ui/bench_bots.gd:406 ui/bench_lists.gd:89
+#: ui/bench_lists.gd:214 ui/bench_lists.gd:226 ui/bench_lists.gd:248
+#: ui/bench_lists.gd:269 ui/bench_lists.gd:287 ui/bench_lists.gd:329
+#: ui/bench_lists.gd:378 ui/list_detail.gd:239 ui/list_detail.gd:1071
+#: ui/objective_card.gd:482 ui/objective_card.gd:511
 msgid "Cost"
 msgstr "コスト"
 
@@ -4782,95 +4782,95 @@ msgstr "最初の%sを建造"
 msgid "Every %s gets the new look and works faster."
 msgstr "すべての%sが新しい見た目になり、仕事が速くなる。"
 
-#: ui/bench_bots.gd:400 ui/bench_bots.gd:439
+#: ui/bench_bots.gd:400 ui/bench_bots.gd:435
 msgid "Upgrades %d robot on this planet"
 msgid_plural "Upgrades %d robots on this planet"
 msgstr[0] "この惑星のロボット%d台を強化"
 
-#: ui/bench_bots.gd:411 ui/bench_bots.gd:652 ui/bench_lists.gd:88
-#: ui/bench_lists.gd:211 ui/list_detail.gd:1070
-msgid "Now"
-msgstr "現在"
-
-#: ui/bench_bots.gd:414 ui/bench_bots.gd:687 ui/robot_card.gd:280
-#: ui/rockets_panel.gd:150 ui/yard_builds_panel.gd:129
+#: ui/bench_bots.gd:410 ui/bench_bots.gd:683 ui/robot_card.gd:280
+#: ui/rockets_panel.gd:142 ui/yard_builds_panel.gd:129
 msgid "Upgrade to %s"
 msgstr "%s にアップグレード"
 
-#: ui/bench_bots.gd:446 ui/world_banner.gd:102
+#: ui/bench_bots.gd:442 ui/world_banner.gd:102
 msgid "Levels from earlier crews"
 msgstr "引き継いだレベル"
 
-#: ui/bench_bots.gd:463 ui/bench_lists.gd:88 ui/bench_lists.gd:210
+#: ui/bench_bots.gd:459 ui/bench_lists.gd:88 ui/bench_lists.gd:210
 #: ui/bench_lists.gd:226 ui/bench_lists.gd:248 ui/bench_lists.gd:269
-#: ui/bench_lists.gd:287 ui/hotbar.gd:377 ui/list_detail.gd:935
-#: ui/list_detail.gd:1069
+#: ui/bench_lists.gd:287 ui/hotbar.gd:377 ui/list_detail.gd:933
+#: ui/list_detail.gd:1068
 msgid "Level"
 msgstr "レベル"
 
-#: ui/bench_bots.gd:477
+#: ui/bench_bots.gd:473
 msgid "Build next"
 msgstr "優先製造"
 
-#: ui/bench_bots.gd:610
+#: ui/bench_bots.gd:606
 msgid "Check every %ds for a spare bot to move for free. Paid work finishes first. New orders wait."
 msgstr "%d秒ごとに空きロボットを探して無料で移動。支払い済みの注文を先に仕上げ、新規注文は保留。"
 
-#: ui/bench_bots.gd:638 ui/bench_lists.gd:103 ui/bench_lists.gd:104
-#: ui/bench_lists.gd:115 ui/fabricator_panel.gd:281 ui/photo_panel.gd:243
+#: ui/bench_bots.gd:634 ui/bench_lists.gd:103 ui/bench_lists.gd:104
+#: ui/bench_lists.gd:115 ui/fabricator_panel.gd:274 ui/photo_panel.gd:243
 #: ui/photo_panel.gd:245 ui/photo_panel.gd:283 ui/settings_panel.gd:1217
 msgid "On"
 msgstr "オン"
 
-#: ui/bench_bots.gd:638 ui/bench_lists.gd:103 ui/bench_lists.gd:115
-#: ui/colorblind_palette.gd:24 ui/fabricator_panel.gd:281 ui/photo_mode.gd:373
+#: ui/bench_bots.gd:634 ui/bench_lists.gd:103 ui/bench_lists.gd:115
+#: ui/colorblind_palette.gd:24 ui/fabricator_panel.gd:274 ui/photo_mode.gd:373
 #: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
 #: ui/settings_panel.gd:1217
 msgid "Off"
 msgstr "オフ"
 
-#: ui/bench_bots.gd:654
+#: ui/bench_bots.gd:648 ui/bench_lists.gd:88 ui/bench_lists.gd:211
+#: ui/list_detail.gd:1069
+msgid "Now"
+msgstr "現在"
+
+#: ui/bench_bots.gd:650
 msgid "Build speed"
 msgstr "組み立て速度"
 
-#: ui/bench_bots.gd:664
+#: ui/bench_bots.gd:660
 msgid "An extra arm shortens the time to build each robot."
 msgstr "アームを増やすと、1体あたりの組み立て時間が短くなります。"
 
-#: ui/bench_bots.gd:673
+#: ui/bench_bots.gd:669
 msgid "Time left on %s"
 msgstr "%sの残り時間"
 
-#: ui/bench_bots.gd:684
+#: ui/bench_bots.gd:680
 msgid "You’ll need %s to refill the reserve."
 msgstr "強化後は備蓄が%s不足します。"
 
-#: ui/bench_bots.gd:706 ui/globe_view.gd:759
+#: ui/bench_bots.gd:702 ui/globe_view.gd:759
 msgid "This base"
 msgstr "この基地"
 
-#: ui/bench_bots.gd:790
+#: ui/bench_bots.gd:786
 msgid "At this base"
 msgstr "この基地"
 
-#: ui/bench_bots.gd:822
+#: ui/bench_bots.gd:818
 msgid "%d built  ·  full"
 msgstr "%d台  ·  満員"
 
-#: ui/bench_bots.gd:823 ui/robot_card.gd:250
+#: ui/bench_bots.gd:819 ui/robot_card.gd:250
 msgid "%d built  ·  %d free"
 msgstr "%d台  ·  空き%d"
 
-#: ui/bench_bots.gd:827 ui/robot_card.gd:254
+#: ui/bench_bots.gd:823 ui/robot_card.gd:254
 msgid "Water Tanks %d / %d  ·  place them from the Command view"
 msgstr "給水タンク %d / %d  ·  コマンドビューで設置"
 
-#: ui/bench_bots.gd:905
+#: ui/bench_bots.gd:901
 msgid "Build robots that clean for you."
 msgstr "代わりに掃除してくれるロボットを作ろう。"
 
 #: ui/bench_lists.gd:11 ui/photo_mode.gd:389 ui/photo_mode.gd:416
-#: ui/settings_panel.gd:1399 ui/tunes_picker.gd:332 ui/upgrades_panel.gd:36
+#: ui/settings_panel.gd:1399 ui/tunes_picker.gd:326 ui/upgrades_panel.gd:36
 msgid "Lumi"
 msgstr "Lumi"
 
@@ -5265,8 +5265,8 @@ msgstr "統計"
 msgid "Curiosities"
 msgstr "珍品"
 
-#: ui/codex_screen.gd:22 ui/tunes_picker.gd:407 ui/tunes_picker.gd:469
-#: ui/tunes_picker.gd:573
+#: ui/codex_screen.gd:22 ui/tunes_picker.gd:401 ui/tunes_picker.gd:463
+#: ui/tunes_picker.gd:567
 msgid "Collection"
 msgstr "コレクション"
 
@@ -5568,11 +5568,11 @@ msgid "Next unlock in %d request:  %s"
 msgid_plural "Next unlock in %d requests:  %s"
 msgstr[0] "次の解放まで依頼%d件：  %s"
 
-#: ui/contracts_panel.gd:174
+#: ui/contracts_panel.gd:173
 msgid "A new request is on its way"
 msgstr "新しい依頼が届きます"
 
-#: ui/contracts_panel.gd:198
+#: ui/contracts_panel.gd:197
 msgid "Claim"
 msgstr "受け取る"
 
@@ -5674,7 +5674,7 @@ msgstr "新しいデザインを解放"
 msgid "Wear it at the Locker"
 msgstr "ロッカーで着替えよう"
 
-#: ui/disc_row.gd:33 ui/scratched_cd_ui.gd:99 ui/tunes_picker.gd:566
+#: ui/disc_row.gd:33 ui/scratched_cd_ui.gd:99 ui/tunes_picker.gd:560
 msgid "1 PLAY"
 msgstr "残り1回"
 
@@ -5718,7 +5718,7 @@ msgstr "基地のCDプレーヤーを使うか、Junoの音楽機能を取り付
 msgid "Hidden under the trash in %s"
 msgstr "%sのゴミの下に隠れている"
 
-#: ui/extras_cd_list.gd:48 ui/tunes_picker.gd:551
+#: ui/extras_cd_list.gd:48 ui/tunes_picker.gd:545
 msgid "Found on %s"
 msgstr "%sで見つかる"
 
@@ -5726,7 +5726,7 @@ msgstr "%sで見つかる"
 msgid "CDS  ·  %d / %d"
 msgstr "CD  ·  %d / %d"
 
-#: ui/extras_cd_list.gd:115 ui/extras_cd_list.gd:162 ui/tunes_picker.gd:338
+#: ui/extras_cd_list.gd:115 ui/extras_cd_list.gd:162 ui/tunes_picker.gd:332
 msgid "Shuffle"
 msgstr "シャッフル"
 
@@ -5750,11 +5750,11 @@ msgstr "再生中：%s（%s）"
 msgid "CD CASE  ·  SCRATCHED, ONE PLAY EACH  ·  %d / %d"
 msgstr "CDケース  ·  傷あり、各1回だけ再生  ·  %d / %d"
 
-#: ui/extras_cd_list.gd:152 ui/tunes_picker.gd:680
+#: ui/extras_cd_list.gd:152 ui/tunes_picker.gd:674
 msgid "Play once: %s"
 msgstr "1回だけ再生：%s"
 
-#: ui/extras_cd_list.gd:158 ui/tunes_picker.gd:571
+#: ui/extras_cd_list.gd:158 ui/tunes_picker.gd:565
 msgid "NOW PLAYING"
 msgstr "再生中"
 
@@ -5802,139 +5802,131 @@ msgstr "アルバム"
 msgid "Nursery"
 msgstr "苗床"
 
-#: ui/extras_panel.gd:78
+#: ui/extras_panel.gd:81
 msgid "KEEPSAKES"
 msgstr "思い出"
 
-#: ui/extras_panel.gd:78
-msgid "Your CDs, photos and retired robots."
-msgstr "CD、写真、引退したロボット。"
-
-#: ui/extras_panel.gd:94
+#: ui/extras_panel.gd:93
 msgid "%s / %s  switch tabs"
 msgstr "%s / %s  タブ切り替え"
 
-#: ui/extras_panel.gd:96
-msgid "{ui_cancel}  close"
-msgstr "{ui_cancel}  閉じる"
-
-#: ui/extras_panel.gd:246
+#: ui/extras_panel.gd:241
 msgid "DISTRICTS"
 msgstr "地区"
 
-#: ui/extras_panel.gd:248
+#: ui/extras_panel.gd:243
 msgid "Lumi takes a picture of each base on arrival, and \"after\" pictures as it gets clean."
 msgstr "Lumi は到着した基地を一枚撮り、きれいになっていくと「アフター」写真も撮る。"
 
-#: ui/extras_panel.gd:252
+#: ui/extras_panel.gd:247
 msgid "Before only"
 msgstr "ビフォーのみ"
 
-#: ui/extras_panel.gd:260
+#: ui/extras_panel.gd:255
 msgid "PHOTOS  ·  %d"
 msgstr "写真  ·  %d"
 
-#: ui/extras_panel.gd:272
+#: ui/extras_panel.gd:267
 msgid "Photo"
 msgstr "写真"
 
-#: ui/extras_panel.gd:281
+#: ui/extras_panel.gd:276
 msgid "Photos you take in photo mode show up here."
 msgstr "フォトモードで撮った写真がここに並ぶ。"
 
-#: ui/extras_panel.gd:285 ui/photo_panel.gd:59
+#: ui/extras_panel.gd:280 ui/photo_panel.gd:59
 msgid "PHOTO MODE"
 msgstr "フォトモード"
 
-#: ui/extras_panel.gd:295
+#: ui/extras_panel.gd:290
 msgid "No pictures yet."
 msgstr "まだ写真がない。"
 
-#: ui/extras_panel.gd:306
+#: ui/extras_panel.gd:301
 msgid "BEFORE"
 msgstr "ビフォー"
 
-#: ui/extras_panel.gd:325
+#: ui/extras_panel.gd:320
 msgid "not yet"
 msgstr "まだ"
 
-#: ui/extras_panel.gd:335
+#: ui/extras_panel.gd:330
 msgid "The \"after\" picture comes when the land round the base is half clean."
 msgstr "基地のまわりの土地が半分きれいになると「アフター」写真が撮れる。"
 
-#: ui/extras_panel.gd:341
+#: ui/extras_panel.gd:336
 msgid "CARETAKERS  ·  %d"
 msgstr "世話係  ·  %d"
 
-#: ui/extras_panel.gd:342
+#: ui/extras_panel.gd:337
 msgid "Garden bonus: plants grow %d%% faster (up to %d%%)."
 msgstr "ガーデンボーナス：植物の成長が %d%% 速い（最大 %d%%）。"
 
-#: ui/extras_panel.gd:345
+#: ui/extras_panel.gd:340
 msgid "No one has retired yet. Old or Mk I-II robots can retire here; they'll look after the nursery garden at the base."
 msgstr "まだ誰も引退していない。古いロボットや Mk I-II のロボットはここで引退でき、基地の苗床ガーデンの世話をしてくれる。"
 
-#: ui/extras_panel.gd:354
+#: ui/extras_panel.gd:349
 msgid "RETIRE A ROBOT"
 msgstr "ロボットを引退させる"
 
-#: ui/extras_panel.gd:356
+#: ui/extras_panel.gd:351
 msgid "Retiring gives a few parts back, and the robot keeps its name and personality in the nursery."
 msgstr "引退するとパーツが少し戻り、ロボットは苗床で名前と性格をそのまま保つ。"
 
-#: ui/extras_panel.gd:358
+#: ui/extras_panel.gd:353
 msgid "No robots at this base."
 msgstr "この基地にロボットはいない。"
 
-#: ui/extras_panel.gd:365
+#: ui/extras_panel.gd:360
 msgid "Press again to retire (+%d parts)"
 msgstr "もう一度押すと引退（+%d パーツ）"
 
-#: ui/extras_panel.gd:365
+#: ui/extras_panel.gd:360
 msgid "Retire  (+%d parts)"
 msgstr "引退  （+%d パーツ）"
 
-#: ui/extras_panel.gd:414
+#: ui/extras_panel.gd:415
 msgid "No picture yet"
 msgstr "まだ写真がない"
 
-#: ui/fabricator_panel.gd:56
+#: ui/fabricator_panel.gd:53
 msgid "Likely yard · %s"
 msgstr "配属予定 · %s"
 
-#: ui/fabricator_panel.gd:262
+#: ui/fabricator_panel.gd:255
 msgid "One order ahead of the mix. Cancel it under Build next before work starts."
 msgstr "優先注文が1件あります。組み立て前に「優先製造」でキャンセルできます。"
 
-#: ui/fabricator_panel.gd:268
+#: ui/fabricator_panel.gd:261
 msgid "Mix · Set a model to 0 to skip it."
 msgstr "配分 · 0 にした機種は作りません。"
 
-#: ui/fabricator_panel.gd:270
+#: ui/fabricator_panel.gd:263
 msgid "Each robot is paid for when work starts. Set its share to zero to skip it."
 msgstr "費用は組み立て開始時に支払います。作らない機種の割合は0にしてください。"
 
-#: ui/fabricator_panel.gd:275 ui/fabricator_panel.gd:387
+#: ui/fabricator_panel.gd:268 ui/fabricator_panel.gd:380
 msgid "Keep in reserve"
 msgstr "確保する資材"
 
-#: ui/fabricator_panel.gd:287 ui/pause_menu.gd:100
+#: ui/fabricator_panel.gd:280 ui/pause_menu.gd:100
 msgid "Resume"
 msgstr "再開"
 
-#: ui/fabricator_panel.gd:287
+#: ui/fabricator_panel.gd:280
 msgid "Start building"
 msgstr "組み立て開始"
 
-#: ui/fabricator_panel.gd:398
+#: ui/fabricator_panel.gd:391
 msgid "This order will still build even if no jobs remain."
 msgstr "仕事がなくなってもこのロボットは製造されます。"
 
-#: ui/fabricator_panel.gd:400
+#: ui/fabricator_panel.gd:393
 msgid "Start the line in Bot Fabricator."
 msgstr "ボットファブリケーターで製造を開始してください。"
 
-#: ui/fabricator_panel.gd:415
+#: ui/fabricator_panel.gd:408
 msgid "Queue one ahead of the mix. Pay when assembly starts. Routes can change."
 msgstr "1体だけ優先します。組み立て開始時に支払います。配属先は変わることがあります。"
 
@@ -5970,19 +5962,19 @@ msgstr "[%s] 置く   [%s] 回す   [%s / %s] アイテム   [%s] 拾う   [%s] 
 msgid "Picked up: %s. Put it down somewhere else, or leave it in storage."
 msgstr "拾った：%s。別の場所に置くか、しまっておこう。"
 
-#: ui/glim_bench.gd:62
+#: ui/glim_bench.gd:60
 msgid "Level %d"
 msgstr "レベル %d"
 
-#: ui/glim_panel.gd:38
+#: ui/glim_panel.gd:40
 msgid "JUNO"
 msgstr "JUNO"
 
-#: ui/glim_panel.gd:40
+#: ui/glim_panel.gd:42
 msgid "lantern robot"
 msgstr "ランタンのロボット"
 
-#: ui/glim_panel.gd:73 ui/globe_view.gd:1204
+#: ui/glim_panel.gd:74 ui/globe_view.gd:1204
 msgid "%s  close"
 msgstr "%s  閉じる"
 
@@ -5990,85 +5982,85 @@ msgstr "%s  閉じる"
 msgid "UPGRADES"
 msgstr "アップグレード"
 
-#: ui/glim_panel.gd:313
+#: ui/glim_panel.gd:304
 msgid "Previous design"
 msgstr "前のデザイン"
 
-#: ui/glim_panel.gd:320
+#: ui/glim_panel.gd:311
 msgid "Next design"
 msgstr "次のデザイン"
 
-#: ui/glim_panel.gd:368
+#: ui/glim_panel.gd:359
 msgid "Initial"
 msgstr "頭文字"
 
-#: ui/glim_panel.gd:380
+#: ui/glim_panel.gd:371
 msgid "Apply"
 msgstr "適用"
 
-#: ui/glim_panel.gd:419
+#: ui/glim_panel.gd:410
 msgid "Design %d / %d"
 msgstr "デザイン %d / %d"
 
-#: ui/glim_panel.gd:422 ui/glim_panel.gd:585 ui/lumi_builder.gd:601
-#: ui/tunes_picker.gd:942
+#: ui/glim_panel.gd:413 ui/glim_panel.gd:576 ui/lumi_builder.gd:601
+#: ui/tunes_picker.gd:936
 msgid "Equipped"
 msgstr "装備中"
 
-#: ui/glim_panel.gd:422 ui/tunes_picker.gd:942
+#: ui/glim_panel.gd:413 ui/tunes_picker.gd:936
 msgid "Equip"
 msgstr "装備する"
 
-#: ui/glim_panel.gd:452
+#: ui/glim_panel.gd:443
 msgid "Wear hat"
 msgstr "帽子をかぶる"
 
-#: ui/glim_panel.gd:459 ui/glim_panel.gd:680 ui/tunes_picker.gd:891
+#: ui/glim_panel.gd:450 ui/glim_panel.gd:671 ui/tunes_picker.gd:885
 msgid "Remove hat"
 msgstr "帽子を脱ぐ"
 
-#: ui/glim_panel.gd:501 ui/tunes_picker.gd:728
+#: ui/glim_panel.gd:492 ui/tunes_picker.gd:722
 msgid "Forward"
 msgstr "前向き"
 
-#: ui/glim_panel.gd:501 ui/tunes_picker.gd:728
+#: ui/glim_panel.gd:492 ui/tunes_picker.gd:722
 msgid "Backward"
 msgstr "後ろ向き"
 
-#: ui/glim_panel.gd:513 ui/tunes_picker.gd:879
+#: ui/glim_panel.gd:504 ui/tunes_picker.gd:873
 msgid "Find hats in the rubble."
 msgstr "がれきの中から帽子を探そう。"
 
-#: ui/glim_panel.gd:519
+#: ui/glim_panel.gd:510
 msgid "Baseball Cap"
 msgstr "野球帽"
 
-#: ui/glim_panel.gd:520
+#: ui/glim_panel.gd:511
 msgid "Pom-Pom Beanie"
 msgstr "ボンボンニット帽"
 
-#: ui/glim_panel.gd:521
+#: ui/glim_panel.gd:512
 msgid "Bucket Hat"
 msgstr "バケットハット"
 
-#: ui/glim_panel.gd:587 ui/tunes_picker.gd:345
+#: ui/glim_panel.gd:578 ui/tunes_picker.gd:339
 msgid "Hats"
 msgstr "帽子"
 
-#: ui/glim_panel.gd:646
+#: ui/glim_panel.gd:637
 msgid "Shell"
 msgstr "外装"
 
-#: ui/glim_panel.gd:646 ui/locker_editors.gd:14 ui/locker_editors.gd:15
-#: ui/tunes_picker.gd:346 ui/tunes_picker.gd:904 ui/tunes_picker.gd:910
+#: ui/glim_panel.gd:637 ui/locker_editors.gd:14 ui/locker_editors.gd:15
+#: ui/tunes_picker.gd:340 ui/tunes_picker.gd:898 ui/tunes_picker.gd:904
 msgid "Glow"
 msgstr "発光"
 
-#: ui/glim_panel.gd:646
+#: ui/glim_panel.gd:637
 msgid "Top"
 msgstr "頭飾り"
 
-#: ui/glim_panel.gd:671
+#: ui/glim_panel.gd:662
 msgid "???  %s"
 msgstr "???  %s"
 
@@ -6195,7 +6187,7 @@ msgstr "の土地を取り戻した  ·  陸のヘックス %s / %s"
 msgid "[k]Drag to spin   ·   Wheel to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr "[k]ドラッグで回転   ·   ホイールでズーム   ·   [/k][p]{@look}  回転     {zoom_out}{zoom_in}  ズーム     [/p]{open_globe}  閉じる"
 
-#: ui/goals_panel.gd:245 ui/list_detail.gd:624 ui/objective_card.gd:762
+#: ui/goals_panel.gd:245 ui/list_detail.gd:622 ui/objective_card.gd:762
 msgid "DONE"
 msgstr "完了"
 
@@ -6614,44 +6606,44 @@ msgstr "街区の修復 · 残り%dヘックス"
 msgid "Nothing here yet. Keep playing."
 msgstr "まだ何もありません。プレイを続けよう。"
 
-#: ui/list_detail.gd:488 ui/list_detail.gd:608 ui/list_detail.gd:1059
-#: ui/tunes_picker.gd:944 ui/upgrade_card.gd:88 ui/upgrade_card.gd:231
+#: ui/list_detail.gd:486 ui/list_detail.gd:606 ui/list_detail.gd:1058
+#: ui/tunes_picker.gd:938 ui/upgrade_card.gd:88 ui/upgrade_card.gd:231
 msgid "Buy"
 msgstr "買う"
 
-#: ui/list_detail.gd:612 ui/list_detail.gd:622 ui/list_detail.gd:982
+#: ui/list_detail.gd:610 ui/list_detail.gd:620 ui/list_detail.gd:980
 msgid "LOCKED"
 msgstr "未解放"
 
-#: ui/list_detail.gd:622
+#: ui/list_detail.gd:620
 msgid "LOCKED.  To unlock: %s"
 msgstr "ロック中。  解放するには：%s"
 
-#: ui/list_detail.gd:645
+#: ui/list_detail.gd:643
 msgid "FREE"
 msgstr "無料"
 
-#: ui/list_detail.gd:980 ui/list_detail.gd:1036
+#: ui/list_detail.gd:978 ui/list_detail.gd:1035
 msgid "Locked. Keep playing to unlock it."
 msgstr "ロック中。プレイを続けると解放されるよ。"
 
-#: ui/list_detail.gd:989
+#: ui/list_detail.gd:987
 msgid "REQUIRES   %s"
 msgstr "必要条件   %s"
 
-#: ui/list_detail.gd:997
+#: ui/list_detail.gd:995
 msgid "You can buy this now."
 msgstr "いま買えるよ。"
 
-#: ui/list_detail.gd:1036
+#: ui/list_detail.gd:1035
 msgid "To unlock: %s"
 msgstr "解放するには：%s"
 
-#: ui/list_detail.gd:1142
+#: ui/list_detail.gd:1141
 msgid "Pick up trash to earn more."
 msgstr "ゴミを拾ってもっと稼ごう。"
 
-#: ui/list_detail.gd:1145
+#: ui/list_detail.gd:1144
 msgid "You still need %s. %s"
 msgstr "あと%sが必要だよ。%s"
 
@@ -6704,7 +6696,7 @@ msgstr "ロボット"
 msgid "Every %s wears this"
 msgstr "すべての%sがこれを着る"
 
-#: ui/locker_editors.gd:141 ui/locker_panel.gd:204
+#: ui/locker_editors.gd:141 ui/locker_panel.gd:192
 msgid "Build the Locker in the Build tab, then open it in the yard."
 msgstr "建設タブでロッカーを建て、庭で開こう。"
 
@@ -6733,21 +6725,21 @@ msgstr "解放して着る"
 msgid "Plain"
 msgstr "無地"
 
-#: ui/locker_panel.gd:79 ui/lumi_builder.gd:118
+#: ui/locker_panel.gd:74 ui/lumi_builder.gd:118
 msgid "LOCKER"
 msgstr "ロッカー"
 
-#: ui/locker_panel.gd:79 ui/lumi_builder.gd:118
-msgid "Pick who to dress, then pick a look."
-msgstr "着せる相手を選んで、見た目を選ぼう。"
-
-#: ui/locker_panel.gd:203
+#: ui/locker_panel.gd:191
 msgid "The Locker"
 msgstr "ロッカー"
 
-#: ui/locker_panel.gd:205
+#: ui/locker_panel.gd:193
 msgid "Style Lumi and every robot: colours, eyes, head pieces, toppers, robot paint. New pieces unlock as you play."
 msgstr "Lumi とすべてのロボットを着せ替え：色、目、頭パーツ、飾り、ロボットの塗装。新しいパーツは遊ぶうちに増えるよ。"
+
+#: ui/lumi_builder.gd:118
+msgid "Pick who to dress, then pick a look."
+msgstr "着せる相手を選んで、見た目を選ぼう。"
 
 #: ui/lumi_builder.gd:157
 msgid "Randomize"
@@ -7414,23 +7406,27 @@ msgstr "この種類のロボット全員が速く働きます。"
 msgid "Build one first."
 msgstr "まず1台作ろう。"
 
-#: ui/rocket_picker.gd:73 ui/rockets_panel.gd:125
+#: ui/rocket_picker.gd:72 ui/rockets_panel.gd:125
 msgid "ROCKET"
 msgstr "ロケット"
 
-#: ui/rocket_picker.gd:80 ui/rocket_picker.gd:145
+#: ui/rocket_picker.gd:79 ui/rocket_picker.gd:146
 msgid "Where to?"
 msgstr "どこへ行く？"
 
-#: ui/rocket_picker.gd:158
+#: ui/rocket_picker.gd:96
+msgid "{ui_cancel}  close"
+msgstr "{ui_cancel}  閉じる"
+
+#: ui/rocket_picker.gd:159
 msgid "No other bases found yet."
 msgstr "ほかの基地はまだ見つかっていない。"
 
-#: ui/rocket_picker.gd:266
+#: ui/rocket_picker.gd:265
 msgid "An idle robot you bring will work at the new base."
 msgstr "待機中のロボットを連れていくと、新しい拠点で働きます。"
 
-#: ui/rocket_picker.gd:275
+#: ui/rocket_picker.gd:274
 msgid "Fly with %s"
 msgstr "%sと飛ぶ"
 
@@ -7462,18 +7458,6 @@ msgstr "この惑星の全基地に補給可能"
 msgid "Supplies up to %d bases"
 msgstr "最大%dか所の基地に補給可能"
 
-#: ui/rockets_panel.gd:135
-msgid "Top tier: warp hops, no recharge."
-msgstr "最高ティア：ワープジャンプ、充電不要。"
-
-#: ui/rockets_panel.gd:170
-msgid "Countdown %ds  ·  Flight %.1fs  ·  Recharge %s  ·  Cargo pods x%.1f every %ds"
-msgstr "カウントダウン %d秒  ·  飛行 %.1f秒  ·  充電 %s  ·  貨物ポッド x%.1f %d秒ごと"
-
-#: ui/rockets_panel.gd:174
-msgid "  ·  WARP"
-msgstr "  ·  ワープ"
-
 #: ui/scratched_cd_ui.gd:95
 msgid "SCRATCHED CD"
 msgstr "傷だらけのCD"
@@ -7502,7 +7486,7 @@ msgstr "%sで無傷のCDを見つければ、ずっと聴ける。"
 msgid "Your CD case is full (%d)."
 msgstr "CDケースがいっぱいだ（%d）。"
 
-#: ui/scratched_cd_ui.gd:215 ui/tunes_picker.gd:467 ui/tunes_picker.gd:543
+#: ui/scratched_cd_ui.gd:215 ui/tunes_picker.gd:461 ui/tunes_picker.gd:537
 msgid "A scratched CD breaks after one play."
 msgstr "キズのあるCDは1回再生すると壊れます。"
 
@@ -7510,11 +7494,11 @@ msgstr "キズのあるCDは1回再生すると壊れます。"
 msgid "Leave it here and come back later."
 msgstr "ここに置いて、あとで取りに来よう。"
 
-#: ui/scratched_cd_ui.gd:220 ui/tunes_picker.gd:663
+#: ui/scratched_cd_ui.gd:220 ui/tunes_picker.gd:657
 msgid "Turn up the volume to play this CD."
 msgstr "音量を上げてCDを再生しよう。"
 
-#: ui/scratched_cd_ui.gd:222 ui/tunes_picker.gd:663 ui/tunes_picker.gd:672
+#: ui/scratched_cd_ui.gd:222 ui/tunes_picker.gd:657 ui/tunes_picker.gd:666
 msgid "Wait for the current disc to finish."
 msgstr "再生中のCDが終わるまで待ってね。"
 
@@ -7935,27 +7919,27 @@ msgstr "ボーダーレス"
 msgid "Fullscreen"
 msgstr "フルスクリーン"
 
-#: ui/stations_panel.gd:17
+#: ui/stations_panel.gd:16
 msgid "BALE AUTOMATION  &  RECYCLING"
 msgstr "ベール自動化  &  リサイクル"
 
-#: ui/stations_panel.gd:130
+#: ui/stations_panel.gd:129
 msgid "Move to frontier"
 msgstr "辺境へ移す"
 
-#: ui/stations_panel.gd:135
+#: ui/stations_panel.gd:134
 msgid "Auto-route: %s"
 msgstr "自動ルート：%s"
 
-#: ui/stations_panel.gd:138 data/research.json:nodes[recycler].name data/stations.json:recycler.name
+#: ui/stations_panel.gd:137 data/research.json:nodes[recycler].name data/stations.json:recycler.name
 msgid "Recycler"
 msgstr "リサイクラー"
 
-#: ui/stations_panel.gd:138 data/hub.json:levels[2].name
+#: ui/stations_panel.gd:137 data/hub.json:levels[2].name
 msgid "Depot"
 msgstr "デポ"
 
-#: ui/stations_panel.gd:140
+#: ui/stations_panel.gd:139
 msgid "Bales recycled %d   ·   Trash recycled %s kg   ·   Parts %s"
 msgstr "リサイクルしたベール %d   ·   リサイクルしたゴミ %s kg   ·   パーツ %s"
 
@@ -7984,7 +7968,7 @@ msgstr "すぐにVerdanceに戻れるよ。"
 msgid "Ready to launch"
 msgstr "発射準備完了"
 
-#: ui/system_map.gd:805 ui/telescope_view.gd:691
+#: ui/system_map.gd:805 ui/telescope_view.gd:687
 msgid "%s restored"
 msgstr "復元率 %s"
 
@@ -8044,19 +8028,19 @@ msgstr "図鑑：ファーストライト"
 msgid "Look at the worlds you have visited."
 msgstr "訪れた世界を眺めよう。"
 
-#: ui/telescope_view.gd:387
+#: ui/telescope_view.gd:383
 msgid "TELESCOPE  ·  SYSTEM VIEW"
 msgstr "望遠鏡  ·  星系ビュー"
 
-#: ui/telescope_view.gd:393
+#: ui/telescope_view.gd:389
 msgid "%s (here)"
 msgstr "%s（ここ）"
 
-#: ui/telescope_view.gd:395
+#: ui/telescope_view.gd:391
 msgid "%s  ·  not visited"
 msgstr "%s  ·  未訪問"
 
-#: ui/telescope_view.gd:405
+#: ui/telescope_view.gd:401
 msgid ""
 "Two suns, one system.\n"
 "Worlds visited: %d"
@@ -8064,19 +8048,19 @@ msgstr ""
 "ふたつの太陽、ひとつの星系。\n"
 "訪れた世界：%d"
 
-#: ui/telescope_view.gd:407
+#: ui/telescope_view.gd:403
 msgid "Pick a world you've visited to watch its crew. The one you stand on can't see itself."
 msgstr "訪れたことのある世界を選ぶと、そこのクルーを見られる。いま立っている世界は自分自身を見られない。"
 
-#: ui/telescope_view.gd:407
+#: ui/telescope_view.gd:403
 msgid "No other world visited yet. Visit another world, then come back to watch its crew."
 msgstr "まだ他の世界を訪れていない。別の世界を訪れてから戻ってくると、そのクルーの様子が見られるよ。"
 
-#: ui/telescope_view.gd:503
+#: ui/telescope_view.gd:499
 msgid "Spotted %s: it now shows on the system map"
 msgstr "%s を発見：星系マップに表示されるようになった"
 
-#: ui/telescope_view.gd:511
+#: ui/telescope_view.gd:507
 msgid ""
 "%s\n"
 "You are here."
@@ -8084,7 +8068,7 @@ msgstr ""
 "%s\n"
 "ここにいる。"
 
-#: ui/telescope_view.gd:514
+#: ui/telescope_view.gd:510
 msgid ""
 "An unknown world.\n"
 "Too faint to chart yet."
@@ -8092,7 +8076,7 @@ msgstr ""
 "未知の世界。\n"
 "まだ暗すぎて記録できない。"
 
-#: ui/telescope_view.gd:514
+#: ui/telescope_view.gd:510
 msgid ""
 "%s\n"
 "Charted. No landing yet."
@@ -8100,51 +8084,51 @@ msgstr ""
 "%s\n"
 "記録済み。まだ着陸していない。"
 
-#: ui/telescope_view.gd:521
+#: ui/telescope_view.gd:517
 msgid "You stand on %s."
 msgstr "いまは %s にいる。"
 
-#: ui/telescope_view.gd:521
+#: ui/telescope_view.gd:517
 msgid "%s: nobody of yours down there yet."
 msgstr "%s：まだ仲間は誰もいない。"
 
-#: ui/telescope_view.gd:535
+#: ui/telescope_view.gd:531
 msgid "unknown"
 msgstr "不明"
 
-#: ui/telescope_view.gd:538
+#: ui/telescope_view.gd:534
 msgid "%d min ago"
 msgstr "%d 分前"
 
-#: ui/telescope_view.gd:540
+#: ui/telescope_view.gd:536
 msgid "%.1f h ago"
 msgstr "%.1f 時間前"
 
-#: ui/telescope_view.gd:541
+#: ui/telescope_view.gd:537
 msgid "%d days ago"
 msgstr "%d 日前"
 
-#: ui/telescope_view.gd:630
+#: ui/telescope_view.gd:626
 msgid "TELESCOPE  ·  %s"
 msgstr "望遠鏡  ·  %s"
 
-#: ui/telescope_view.gd:631
+#: ui/telescope_view.gd:627
 msgid "◀ Look"
 msgstr "◀ 視点"
 
-#: ui/telescope_view.gd:632
+#: ui/telescope_view.gd:628
 msgid "Look ▶"
 msgstr "視点 ▶"
 
-#: ui/telescope_view.gd:634
+#: ui/telescope_view.gd:630
 msgid "Back to system"
 msgstr "星系に戻る"
 
-#: ui/telescope_view.gd:635
+#: ui/telescope_view.gd:631
 msgid "Right stick or drag: turn and zoom.  Hold something in the reticle to log it."
 msgstr "右スティックかドラッグ：回転とズーム。  照準に何かをとらえ続けると記録できる。"
 
-#: ui/telescope_view.gd:708
+#: ui/telescope_view.gd:704
 msgid ""
 "%s\n"
 "Planet %d%% clean · %d robots\n"
@@ -8154,7 +8138,7 @@ msgstr ""
 "惑星 %d%% きれい · ロボット %d 台\n"
 "最後の訪問 %s"
 
-#: ui/telescope_view.gd:710
+#: ui/telescope_view.gd:706
 msgid ""
 "%s\n"
 "District %d%% clean · %d robots\n"
@@ -8164,7 +8148,7 @@ msgstr ""
 "地区 %d%% きれい · ロボット %d 台\n"
 "最終訪問 %s"
 
-#: ui/telescope_view.gd:728
+#: ui/telescope_view.gd:724
 msgid ""
 "\n"
 "CARE PACKAGE  %d:%02d left"
@@ -8173,7 +8157,7 @@ msgstr ""
 "支援物資  残り %d:%02d"
 
 #. the first %s is an amount of that planet's money with its word ("320 cubes", "320 glass"); the second an optional line.
-#: ui/telescope_view.gd:730
+#: ui/telescope_view.gd:726
 msgid ""
 "Your robots there work while you play here.\n"
 "Waiting for you: %s%s"
@@ -8181,23 +8165,23 @@ msgstr ""
 "あちらのロボットは、君がここで遊んでいるあいだも働くよ。\n"
 "受け取り待ち：%s%s"
 
-#: ui/telescope_view.gd:733
+#: ui/telescope_view.gd:729
 msgid "Send a care package (%s)"
 msgstr "支援物資を送る（%s）"
 
-#: ui/telescope_view.gd:747
+#: ui/telescope_view.gd:743
 msgid "Care package sent to %s. Up to %s× speed for %d minutes."
 msgstr "%sに支援物資を送ったよ。最大%s倍の速さで%d分間働けるよ。"
 
-#: ui/telescope_view.gd:831
+#: ui/telescope_view.gd:827
 msgid "Deer"
 msgstr "シカ"
 
-#: ui/telescope_view.gd:832
+#: ui/telescope_view.gd:828
 msgid "Logged through the telescope: %s. New Codex entry."
 msgstr "望遠鏡で記録：%s。図鑑に新しい項目。"
 
-#: ui/telescope_view.gd:833
+#: ui/telescope_view.gd:829
 msgid "Codex: %s"
 msgstr "図鑑：%s"
 
@@ -8237,52 +8221,52 @@ msgstr "前へ"
 msgid "Music volume"
 msgstr "音楽の音量"
 
-#: ui/tunes_picker.gd:333
+#: ui/tunes_picker.gd:327
 msgid "%s / Esc  close"
 msgstr "%s / Esc  閉じる"
 
-#: ui/tunes_picker.gd:338
+#: ui/tunes_picker.gd:332
 msgid "Random songs"
 msgstr "ランダムに流す"
 
-#: ui/tunes_picker.gd:338
+#: ui/tunes_picker.gd:332
 msgid "Stop the music"
 msgstr "音楽を止める"
 
-#: ui/tunes_picker.gd:343
+#: ui/tunes_picker.gd:337
 msgid "Skins"
 msgstr "スキン"
 
-#: ui/tunes_picker.gd:344
+#: ui/tunes_picker.gd:338
 msgid "Wings"
 msgstr "翼"
 
-#: ui/tunes_picker.gd:408 ui/tunes_picker.gd:469 ui/tunes_picker.gd:573
-#: ui/tunes_picker.gd:600
+#: ui/tunes_picker.gd:402 ui/tunes_picker.gd:463 ui/tunes_picker.gd:567
+#: ui/tunes_picker.gd:594
 msgid "Scratched"
 msgstr "キズあり"
 
-#: ui/tunes_picker.gd:460 ui/tunes_picker.gd:466
+#: ui/tunes_picker.gd:454 ui/tunes_picker.gd:460
 msgid "Find scratched CDs in the rubble. Each has one play left."
 msgstr "がれきの中からキズのあるCDが見つかるよ。1枚につき1回だけ再生できる。"
 
-#: ui/tunes_picker.gd:466 ui/tunes_picker.gd:761
+#: ui/tunes_picker.gd:460 ui/tunes_picker.gd:755
 msgid "Find a CD"
 msgstr "CDを見つけよう"
 
-#: ui/tunes_picker.gd:549
+#: ui/tunes_picker.gd:543
 msgid "Juno can play your collection anywhere."
 msgstr "Junoがどこでもコレクションを再生してくれる。"
 
-#: ui/tunes_picker.gd:724 ui/tunes_picker.gd:939
+#: ui/tunes_picker.gd:718 ui/tunes_picker.gd:933
 msgid "Match Lumi"
 msgstr "Lumiとおそろい"
 
-#: ui/tunes_picker.gd:740 ui/tunes_picker.gd:923
+#: ui/tunes_picker.gd:734 ui/tunes_picker.gd:917
 msgid "Hat initial"
 msgstr "帽子の頭文字"
 
-#: ui/tunes_picker.gd:877
+#: ui/tunes_picker.gd:871
 msgid "Build the Locker at the workbench."
 msgstr "作業台でロッカーを作ろう。"
 
@@ -19746,6 +19730,18 @@ msgstr "Tidewellの30%を片づける"
 #: data/chains/tidewell.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewellを30%に"
+
+#~ msgid "Your CDs, photos and retired robots."
+#~ msgstr "CD、写真、引退したロボット。"
+
+#~ msgid "Top tier: warp hops, no recharge."
+#~ msgstr "最高ティア：ワープジャンプ、充電不要。"
+
+#~ msgid "Countdown %ds  ·  Flight %.1fs  ·  Recharge %s  ·  Cargo pods x%.1f every %ds"
+#~ msgstr "カウントダウン %d秒  ·  飛行 %.1f秒  ·  充電 %s  ·  貨物ポッド x%.1f %d秒ごと"
+
+#~ msgid "  ·  WARP"
+#~ msgstr "  ·  ワープ"
 
 #~ msgid "Found: %s. Kept in Pause > Keepsakes > Treasures."
 #~ msgstr "見つけた：%s。ポーズ > 思い出の品 > 宝物 に保管しました。"

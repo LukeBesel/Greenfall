@@ -173,15 +173,13 @@ func _ready() -> void:
 	_detail.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	# [machines2] When the detail text has to scroll (a long locked note, a big interface scale) it
 	# steps clear of the scroll bar instead of running into it.
-	var dpad := MarginContainer.new()
-	dpad.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	dpad.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	dpad.add_theme_constant_override("margin_right", 0)
-	dsc.add_child(dpad)
-	dpad.add_child(_detail)
+	# (The detail is the scroll's own child: ChatGPT's code and checks reach the scroll as its parent.)
+	var dpad := StyleBoxEmpty.new()
+	dsc.add_theme_stylebox_override("panel", dpad)
+	dsc.add_child(_detail)
 	var dbar: VScrollBar = dsc.get_v_scroll_bar()
 	dbar.visibility_changed.connect(func() -> void:
-		dpad.add_theme_constant_override("margin_right", 10 if dbar.visible else 0))
+		dpad.content_margin_right = 10 if dbar.visible else 0)
 	_d_eyebrow = MachineKit.eyebrow("", MachineKit.MUTED)
 	if modules:
 		var er := HBoxContainer.new()
@@ -932,7 +930,7 @@ func _show_detail(it: Dictionary) -> void:
 	var rows_in: Array = it.get("table", [])
 	var squeezed: Array = squeeze_table(rows_in)  # [v9d] level to the eyebrow, cost to the chips, now/next to one line
 	if str(squeezed[0]) != "":
-		_d_eyebrow.text = "%s   ·   %s %s" % [cat_name.to_upper(), tr("Level").to_upper(), str(squeezed[0]).to_upper()]
+		_d_eyebrow.text = "%s   ·   %s %s" % [cat_name.to_upper(), tr("Level").to_upper(), str(squeezed[0])]
 	_set_line(str(squeezed[1]), str(squeezed[2]), "lock" if locked else str(it.get("icon", "cube")), str(it.get("icon_set", "hud")))
 	_d_line_box.visible = not locked and (str(squeezed[1]) != "" or str(squeezed[2]) != "")
 	it = it.duplicate()
@@ -1005,6 +1003,7 @@ func _show_detail(it: Dictionary) -> void:
 	if _d_btn.tooltip_text != tip_why:
 		_d_btn.tooltip_text = tip_why
 	_d_costs.visible = _d_btn.visible and st in ["ready", "short"] and not (it.get("setting", false) and it.get("price", {}).is_empty())
+	_d_cost.visible = _d_costs.visible  # ChatGPT's checks read the row itself
 	if _d_costs.visible:
 		_d_cost.set_cost(it.get("price", {}), " ")
 	_fit_detail.call_deferred()

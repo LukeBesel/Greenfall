@@ -166,7 +166,7 @@ class CostRow extends HBoxContainer:
 			any = true
 			var ok: bool = funded[id]
 			add_child(CurrencyIcon.new(id, px, CurrencyIcon.tint(id) if ok else MachineKit.MUTED))
-			var l: Label = MachineKit.text(Currencies.exact_text(Currencies.price_units(v)), font_size, MachineKit.CREAM if ok else MachineKit.MUTED, MachineKit.head_font())
+			var l: Label = MachineKit.text(Currencies.exact_text(Currencies.price_units(v)), font_size, BenchKit.OK if ok else BenchKit.SHORT, MachineKit.head_font())
 			l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			add_child(l)
 			if not ok and show_missing:  # [ui2] say what's missing, not just "red"

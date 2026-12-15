@@ -414,7 +414,7 @@ static func research() -> Array:
 				for r: String in Research.requires(id):
 					if not Research.has(r) and not Research.is_active(r) and not Research.is_queued(r):
 						names.append(_tr(str(Research.def(r).get("name", r))))
-				it["requires"] = (_tr("Needs research: %s") % ", ".join(names)) if not names.is_empty() else Research.reason(id)  # [machines] plain words, not a bare name
+				it["requires"] = ", ".join(names) if not names.is_empty() else Research.reason(id)
 				# A project and a planet tool can both be missing. Keep both
 				# requirements once the player has visited the source world.
 				var tech := str(d.get("requires_tech", ""))

@@ -37,7 +37,7 @@ var _changed: bool = false
 var _focus_after: Vector2i = Vector2i(-1, 0)
 var _panel: PanelContainer
 var _scroll: ScrollContainer
-var _sub: Label
+var _subtitle: Label
 var _title: Label
 var _compact: bool = false
 var _cards: Array[PanelContainer] = []
@@ -63,10 +63,10 @@ func _ready() -> void:
 	vb.add_child(head)
 	_title = _text(tr("SAVE PROFILES"), "semibold", 22, UITheme.CREAM, 2)
 	head.add_child(_title)
-	_sub = _text(tr("Each profile has its own progress. Settings are shared."), "regular", 14, UITheme.MUTED)
-	_sub.clip_text = true  # one line (a wrapping label's height follows its width, and the fit with it)
-	_sub.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	head.add_child(_sub)
+	_subtitle = _text(tr("Each profile has its own progress. Settings are shared."), "regular", 14, UITheme.MUTED)
+	_subtitle.clip_text = true  # one line (a wrapping label's height follows its width, and the fit with it)
+	_subtitle.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	head.add_child(_subtitle)
 	vb.add_child(_rule())
 	_scroll = ScrollContainer.new()
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -94,7 +94,7 @@ func _ready() -> void:
 
 
 func open_picker() -> void:
-	_sub.text = tr("Each profile has its own progress. Settings are shared.")
+	_subtitle.text = tr("Each profile has its own progress. Settings are shared.")
 	visible = true
 	_fit.call_deferred()
 	if Settings.reduced_motion:
@@ -140,7 +140,7 @@ func _fit() -> void:
 	var pad: int = 14 if _compact else 24
 	_panel.add_theme_stylebox_override("panel", UITheme.box(PANEL_BG, UITheme.RUST, 1, 4, pad))
 	_panel.custom_minimum_size.x = minf(PANEL_W, vp.x - 32.0)
-	_sub.visible = not _compact
+	_subtitle.visible = not _compact
 	_title.add_theme_font_size_override("font_size", 19 if _compact else 22)
 	# Everything but the list, as laid out with the list at its least height (scrolling).
 	_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
@@ -447,7 +447,7 @@ func _continue_world(i: int) -> void:
 		_worlds.close_picker()
 	if not visible:
 		open_picker()
-	_sub.text = tr("Couldn’t read this save. Your files are unchanged.")
+	_subtitle.text = tr("Couldn’t read this save. Your files are unchanged.")
 
 
 func _new(n: int, empty: bool) -> void:
