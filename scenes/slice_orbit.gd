@@ -307,6 +307,8 @@ func build(p_world: Node3D) -> void:
 		(load("res://tools/walk_homecoming.gd") as GDScript).call("run_dev", self)
 	if DevHooks.has("perch-probe"):  # [todo-qa] the lift down from a hop-trap ledge (tools/perch_probe.gd)
 		(load("res://tools/perch_probe.gd") as GDScript).call("run_dev", self)
+	if DevHooks.has("hop-audit"):  # [todo-qa] GF-026: every base-to-base flight, clearance and heading (tools/hop_audit.gd)
+		(load("res://tools/hop_audit.gd") as GDScript).call("run_dev", self)
 
 
 func _build_patch(fresh: bool) -> void:

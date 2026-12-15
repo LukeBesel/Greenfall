@@ -112,6 +112,7 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 - GF-024 · The Verdance globe log reads 10 hubs, nearest hub mean 1,616 m and minimum 1,105 m apart on an 11.6 km circumference. `--walk-stations=all --hop-skip` takes the rocket to every base and passed all 145 checks.
 - GF-049 · `--hex-audit --hex-audit-hubs --hex-audit-quit` on Verdance (15 Dec, game/chatgpt-fold plus PR 126): `RESULT hexes=33 stuck=0 big=0` within 50 m of the start, with no piece over the starter scoop's lift and no wreck landmark or junk-looking prop there (StartArea.big_things). Past 50 m, Lift Strength I is needed by design.
 - GF-095 · `Patch.can_hover_water()` is true only with Hover Jets (data/upgrades.json, 1,500 cubes after Tread Speed 1), on the hover-sled, or on Tidewell's ocean world. `tests/test_v4bots.gd` test_hover_jets_upgrade (Lumi starts without them) and `tests/test_shore_hold.gd` (8/8: held at the shore, slides along it, walks back out when shoved in, the Hover Jets lesson after a sustained push) pass.
+- GF-026 · `--orbit-planet=P --hop-audit` (tools/hop_audit.gd, PR 126) flies the real hop, unskipped, between every pair of neighbouring bases and back to the start on all five planets: 66 legs, 0 fails. The least clearance over what stands under the ship away from the pads is 7.0 m (the hop's 7 m floor) and the ship flies nose first on every leg (least heading 1.000). It rises straight up and floats down at the pads (HubHop.flight_height); the crash diversion's heading is checked by `--walk-stations`.
 - GF-094 · `tests/test_jump.gd` (23/23): Space or A hops (rebindable), a held hop reaches the set height and lands once, a tap is a small hop, coyote and early-press hops work, and Lumi cannot hop a fence, the workbench or a 0.9 m top. Every hop trap left on the five planets was walked off or lifted in a `--perch-probe` run (PR 126).
 - GF-020 · `tests/test_homeward.gd` (37/37): test_later_planet_tech_caps_and_unlocks caps Verdance at 68% until the Deep Drill and every planet below 100% until all four tools are found, granted once and kept in a save. test_verdance_maps_follow_the_rocket_to_rime_before_anvil_at_ninety_percent checks that the map, system map and goal card name the missing tool and the planet it comes from.
 - GF-021 · `test_bot_fabricator.gd` checks the arrival supplies and carried upgrade levels for later planets. Crew pickup and travel improvements apply once per worker while local and away. The third planet opens automated construction.
@@ -191,7 +192,7 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 
 - [x] [GF-024](reference/lucas_dec11.txt#L32) Bases are far apart on the globe, so you need the rocket to travel between them on the same planet.
 - [ ] [GF-025](reference/lucas_dec11.txt#L33) Travel: a speed boost, a buyable vehicle later, and the rocket between bases. No vehicle at the start.
-- [ ] [GF-026](reference/lucas_dec11.txt#L34) The ship never flies through buildings (rise straight up, float down), and never flies backwards.
+- [x] [GF-026](reference/lucas_dec11.txt#L34) The ship never flies through buildings (rise straight up, float down), and never flies backwards.
 - [ ] [GF-027](reference/lucas_dec11.txt#L35) Real day and night sides of the planet.
 
 #### System map
