@@ -1251,12 +1251,12 @@ func progress(expanded: bool = false, def: Dictionary = {}) -> Array:
 		var bn: float = float(BenchTiers.next_cost().get("cubes", 0.0))
 		if bn > 0.0 and BenchTiers.block_reason(world) == "":
 			var bh: float = minf(GameState.get_currency("cubes").to_float(), bn)
-			return [bh / bn, "%s / %s" % [Currencies.have_text(bh), Settings.fmt(BigNum.from_float(bn))]]
+			return [bh / bn, "%s / %s" % [Currencies.have_text(bh), Currencies.price_text(bn)]]
 	if str(def.get("type", "")) == "bench" and BenchTiers.tier() < int(def.get("target", 2)):  # [v1guide] saving up: cubes toward the tier
 		var need: float = float(BenchTiers.next_cost().get("cubes", 0.0))
 		if need > 0.0:
 			var have: float = minf(GameState.get_currency("cubes").to_float(), need)
-			return [have / need, "%s / %s" % [Currencies.have_text(have), Settings.fmt(BigNum.from_float(need))]]
+			return [have / need, "%s / %s" % [Currencies.have_text(have), Currencies.price_text(need)]]
 	var fs: Dictionary = _far_step(def)
 	if not fs.is_empty() and int(fs.get("need", 0)) > 0:  # [v13goals] the far base's own count (clean N hexes, repair an outpost)
 		var fn: int = int(fs["need"])
@@ -1290,7 +1290,7 @@ func progress(expanded: bool = false, def: Dictionary = {}) -> Array:
 		var need_c: float = float(pc.get("cubes", 0.0))
 		var have_c: float = GameState.get_currency("cubes").to_float()
 		if need_c > 0.0 and have_c < need_c:
-			return [have_c / need_c, "%s / %s" % [Currencies.have_text(have_c), Settings.fmt(BigNum.from_float(need_c))]]
+			return [have_c / need_c, "%s / %s" % [Currencies.have_text(have_c), Currencies.price_text(need_c)]]
 	if v < tgt and def.get("id") == "hub_fly_3" and Hub.rocket_built():
 		var os := OrbitSites.of(world) if world else null
 		var destination := plan_site(3)

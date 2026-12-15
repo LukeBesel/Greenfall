@@ -275,6 +275,11 @@ static func have_text(v: float) -> String:
 	return Settings.fmt(BigNum.from_float(have_units(v)))
 
 
+## [GF-171] A price or target as a whole number, rounded up the way the bench lists it.
+static func price_text(v: float) -> String:
+	return Settings.fmt(BigNum.from_float(price_units(v)))
+
+
 ## How much of `id` to show right now. Cubes follow the HUD counter while it is on screen (it
 ## counts up as the coins land), so the card never runs ahead of the corner; else the real amount.
 static func shown(id: String) -> float:
