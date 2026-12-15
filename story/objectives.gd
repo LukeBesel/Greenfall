@@ -1761,6 +1761,7 @@ func _nudge_tick(dt: float, def: Dictionary) -> void:
 
 # --- The target hex -----------------------------------------------------------------------------
 
+## lift: Lumi's lift class when the caller has it (one stat lookup per search, not per hex), else -1.
 func _hex_ok(h: int, lift: int = -1) -> bool:
 	var f: HexField = world.field
 	# [v9c] A hex whose pieces aren't laid yet looked finishable to Pace.hex_clearable (no pieces, so
@@ -1869,8 +1870,9 @@ func _pick_hex(check_depot: bool = false) -> int:
 	var at: Vector3 = p.global_position
 	var fh: int = p.focus_hex()
 	var h: int = target_hex
-	if _hex_ok(h):
-		if fh != h and _hex_ok(fh) and f.removed_fraction(fh) > f.removed_fraction(h) + 0.15:
+	var lc: int = Pace.lift_class()  # [perf] once per search (an Economy.stat chain)
+	if _hex_ok(h, lc):
+		if fh != h and _hex_ok(fh, lc) and f.removed_fraction(fh) > f.removed_fraction(h) + 0.15:
 			h = fh
 		elif OrbitUp.ground_dist(at, f.hex_center(h)) > f.hex_size * 6.0:  # [orbB] along the ground
 			h = -1
@@ -1882,15 +1884,13 @@ func _pick_hex(check_depot: bool = false) -> int:
 			return -1
 		h = r
 	if h < 0:
-		if _hex_ok(fh):
+		if _hex_ok(fh, lc):
 			h = fh
 		else:
 			var best: float = -INF
 			for hid: int in f.hexes_near(at, 2):
-				if not _hex_ok(hid):
-					continue
 				var score: float = f.removed_fraction(hid) - f.hex_center(hid).distance_to(at) * 0.01
-				if score > best:
+				if score > best and _hex_ok(hid, lc):  # [perf] the hex test (it walks the pieces) only for a better score: the same hex wins
 					best = score
 					h = hid
 			if h < 0:  # [v9c] a far station's pad stands in its town: its junk starts 4+ hexes out, so look wider (nearest first)
@@ -1907,7 +1907,7 @@ func _pick_hex(check_depot: bool = false) -> int:
 						continue
 					if dd >= bd:  # [perf] only a nearer hex can win: test it (Pace.hex_clearable walks its pieces) only then
 						continue
-					if not _hex_ok(hid):
+					if not _hex_ok(hid, lc):
 						# A block still streaming is not evidence for buying a tool.
 						if check_depot and not _depot_blocked and _hex_ok(hid, Pace.SIZE_LARGE) and not Pace.hex_clearable(f, hid, Pace.SIZE_MEDIUM):
 							_depot_blocked = true
@@ -1961,7 +1961,7 @@ var _far_t: int = -100000
 ## every 2 s, out to HEX_FAR_RINGS; a hex whose pieces aren't laid yet is laid a little at a time
 ## so it can be judged), or -1 when there is none.
 func _far_hex(p: Patch, f: HexField) -> int:
-	if _far_h >= 0 and _hex_ok(_far_h):
+	if _far_h >= 0 and _hex_ok(_far_h, Pace.lift_class()):
 		if Time.get_ticks_msec() - _far_t < 2000:
 			return _far_h
 	elif Time.get_ticks_msec() - _far_t < 2000:

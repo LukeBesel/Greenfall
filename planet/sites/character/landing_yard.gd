@@ -12,11 +12,13 @@ func build(c: BaseCharacter) -> void:
 	for side: float in [-1.0, 1.0]:
 		var bt := Batch.new(c.rng.seed + int(side * 7.0))
 		_market(c, bt, side)
+		await BuildBudget.check("site:character flush")  # [perf] geometry and meshes in separate frames
 		flush(c, bt, "market_w" if side < 0.0 else "market_e")
 		await BuildBudget.check("site:character")
 	for sz: float in [-1.0, 1.0]:
 		var bt := Batch.new(c.rng.seed + int(sz * 13.0))
 		_main_street(c, bt, sz)
+		await BuildBudget.check("site:character flush")
 		flush(c, bt, "street_n" if sz < 0.0 else "street_s")
 		await BuildBudget.check("site:character")
 	# The town's own ivy cards already climb these fronts (docs/art/TOWN_LOOK.md): no second ivy here.

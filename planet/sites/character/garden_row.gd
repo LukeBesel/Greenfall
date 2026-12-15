@@ -43,9 +43,10 @@ func build(c: BaseCharacter) -> void:
 		if bd.is_empty():
 			continue
 		var r: Rect2 = bd["rect"]
-		_block(c, r, ROLES[i % ROLES.size()], i)
+		await _block(c, r, ROLES[i % ROLES.size()], i)
 		await BuildBudget.check("site:character")
 	_seafront(c)
+	await BuildBudget.check("site:character pier")  # [perf] the sea front and the pier in frames of their own
 	_beach_pier(c)
 	print("[base-look] garden_row: sea %s, gardens %s, %s" % [
 		"none" if sea.is_empty() else "%.0f m at %.0f deg" % [float(sea["r"]), rad_to_deg(sea_a)], str(gardens), str(stats)] + " tris %d" % _tris())
@@ -61,6 +62,7 @@ func _block(c: BaseCharacter, r: Rect2, role: String, i: int) -> void:
 	K.bx(bs["g"], "leaves", Vector3(h * 2.0 + 0.6, 0.04, h * 2.0 + 0.6), K.x(Vector3(0, 0.02, 0)))
 	K.bx(bs["d"], "paint:#5e5236", Vector3(h * 2.0 + 0.6, 0.04, h * 2.0 + 0.6), K.x(Vector3(0, 0.02, 0)))  # rank dry grass
 	_hedge_ring(s, h)
+	await BuildBudget.check("site:character block")  # [perf] a garden block was 20-30 ms of one play frame
 	match role:
 		"store":
 			_store(c, tb, bs, h)
@@ -70,6 +72,7 @@ func _block(c: BaseCharacter, r: Rect2, role: String, i: int) -> void:
 			_orchard(c, tb, bs, h)
 		_:
 			_allotments(c, tb, bs, h)
+	await BuildBudget.check("site:character trees")
 	# a fruit tree in each corner, inside the hedge: tall enough to read from the pad
 	for q: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
 		var tp: Vector2 = q * (h - 0.2)
@@ -80,6 +83,7 @@ func _block(c: BaseCharacter, r: Rect2, role: String, i: int) -> void:
 			_solid(c, tb, tp, Vector3(0.45, 2.0, 0.45))
 			_bump("trees")
 	c.keep_off(r.grow(0.2))
+	await BuildBudget.check("site:character commit")
 	_commit(c, bs, tb, "Garden")
 
 
