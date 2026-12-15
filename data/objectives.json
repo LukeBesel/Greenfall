@@ -1,5 +1,5 @@
 {
-  "_doc": "[onboard] The first-minutes story objectives (story/objectives.gd, ui/objective_card.gd). One at a time, in order, each with a one-line why (desc). brief.lines: WREN's one last message in the crash (two subtitle lines), then she is silent until the Signal Tower (story/signal_tower.gd). Objective fields: text (title), desc (the why), hint (shown instead of desc until wait_flag is set), [v10pace] Owner (playtest 3): the first flight comes late and for a reason. After three clean hexes: a second robot, a Haul Bug (three robots at work, cubes coming in by themselves), ten clean hexes, then WREN says why to fly on (step shuttle: say_all = she speaks every line of the step, sets_flag = a flag set when the step starts, which lists the Shuttle in the Build tab) and the player builds the shuttle (type build: key = a data/builds.json id, done when it stands). No rocket stands and no 'Fly to' card shows before that. [v6pace] the hub steps (hub_fly_2, hub_wake_N, rocket_tier_2: stats hubs_seen, hubs_woken, rocket_tier) sit between the base steps so a new station comes about every 20 bot minutes; their why lines are v6story's (data/story_reasons.json), so they carry no desc here. type stat|robot|zone|hub_level|flag|core|tower|upgrade|bench ([v1guide] the workbench tier, ui/bench_tiers.gd), key, target (absolute: lifetime stats), desc/hint may hold {action} key glyphs, e.g. {cube} ([v1guide]); hex (true: outline the target hex on the ground with its % cleaned), lines (WREN, when the objective starts); [v9b] needs_bench N: the step also needs workbench tier N (its tab), so until then the card shows hint, its price and the bench's tier row. [journey] Owner, 8 Dec: Lumi walks to the second base and builds the first rocket there. hub_fly_2 has walk_to = the hub order (data/planets.json hubs[].order) it walks to: the beam stands on that base's pad, the card counts the distance down, a full chest or a bale on the way keeps pointing there (that base has a bin and scale). shuttle comes after hub_wake_2; far_pad = the hub order whose pad takes the rocket (its marked spot there builds it; the home workbench no longer lists it). Data stays English; tr() at display.",
+  "_doc": "[onboard] The first-minutes story objectives (story/objectives.gd, ui/objective_card.gd). One at a time, in order, each with a one-line why (desc). brief.lines: WREN's one last message in the crash (two subtitle lines), then she is silent until the Signal Tower (story/signal_tower.gd). Objective fields: text (title), desc (the why), hint (shown instead of desc until wait_flag is set), [v10pace] Owner (playtest 3): the first flight comes late and for a reason. After three clean hexes: a second robot, a Haul Bug (three robots at work, cubes coming in by themselves), ten clean hexes, then WREN says why to fly on (step shuttle: say_all = she speaks every line of the step, sets_flag = a flag set when the step starts, which lists the Shuttle in the Build tab) and the player builds the shuttle (type build: key = a data/builds.json id, done when it stands). No rocket stands and no 'Fly to' card shows before that. [v6pace] the hub steps (hub_fly_2, hub_wake_N, rocket_tier_2: stats hubs_seen, hubs_woken, rocket_tier) sit between the base steps so a new station comes about every 20 bot minutes; their why lines are v6story's (data/story_reasons.json), so they carry no desc here. type stat|robot|zone|hub_level|flag|core|tower|upgrade|bench ([v1guide] the workbench tier, ui/bench_tiers.gd), key, target (absolute: lifetime stats), desc/hint may hold {action} key glyphs, e.g. {cube} ([v1guide]); hex (true: outline the target hex on the ground with its % cleaned), lines (WREN, when the objective starts); [v9b] needs_bench N: the step also needs workbench tier N (its tab), so until then the card shows hint, its price and the bench's tier row. [journey] Owner, 8 Dec: Lumi walks to the second base and builds the first rocket there. hub_fly_2 has walk_to = the hub order (data/planets.json hubs[].order) it walks to: the beam stands on that base's pad, the card counts the distance down, a full chest or a bale on the way keeps pointing there (that base has a bin and scale). shuttle comes after hub_wake_2; far_pad = the hub order whose pad takes the rocket (its marked spot there builds it; the home workbench no longer lists it). Data stays English; tr() at display. [flow] Lucas, 8 Dec: the start city Bellford is split by the river Wend (planet/bellford). After base2: clean the near bank (type bank: Bellford.bank_value(key) west|east|both against Bellford.bank_goal), repair the Wend Bridge (flag bellford_bridge_fixed), clean both banks; then the rocket is built on the HOME pad and its first flight (crash = the hub order it comes down at) stalls and crashes at Garden Row; hub_wake_2 plays WREN's crash lines (crash_lines); repair = the wreck patched with Garden Row's repair parts (flag rocket_repaired, story/crash_rocket.gd). Steps marked flow: bellford are left out of a save that was already past base2 on the old walk (Objectives.flow_chain puts the walk back for it); a globe with no river counts the bank and bridge steps done.",
   "wren_brief": {
     "_doc": "[v2guide] WREN once the signal tower carries her (story/objectives.gd _narrate): who she is and the plan home. Then each new story step speaks its lines[0], once.",
     "lines": [
@@ -16,7 +16,8 @@
   "objectives": [
     {
       "id": "dump3",
-      "text": "Fill the trash bin 3 times", "short": "Fill the bin",
+      "text": "Fill the trash bin 3 times",
+      "short": "Fill the bin",
       "desc": "The bin turns trash into cubes. You build with cubes.",
       "type": "stat",
       "key": "junk_dumps",
@@ -75,7 +76,9 @@
       "type": "flag",
       "key": "glim_repaired",
       "target": 1,
-      "lines": ["Something is still holding on to your pod, Lumi. Small, with a lamp. Repair him at the workbench."]
+      "lines": [
+        "Something is still holding on to your pod, Lumi. Small, with a lamp. Repair him at the workbench."
+      ]
     },
     {
       "id": "hex",
@@ -158,7 +161,8 @@
     },
     {
       "id": "base2",
-      "text": "Rebuild the base to level 2", "short": "Base to level 2",
+      "text": "Rebuild the base to level 2",
+      "short": "Base to level 2",
       "desc": "Workbench, Upgrades tab. A bigger base powers more robots.",
       "type": "hub_level",
       "target": 2,
@@ -167,41 +171,128 @@
       ]
     },
     {
+      "id": "bank_west",
+      "text": "Clean this side of Bellford",
+      "short": "Clean the near bank",
+      "desc": "The Wend splits the town. The bridge needs this bank first.",
+      "type": "bank",
+      "key": "west",
+      "target": 0.2,
+      "flow": "bellford",
+      "say_all": true,
+      "lines": [
+        "Bellford was a river town, Lumi. The Wend runs right through it.",
+        "The bridge is down. Clean this bank and we can see what it needs."
+      ]
+    },
+    {
+      "id": "bridge",
+      "text": "Repair the Wend Bridge",
+      "short": "Repair the bridge",
+      "desc": "Parts put its middle back. Then robots can cross too.",
+      "type": "flag",
+      "key": "bellford_bridge_fixed",
+      "target": 1,
+      "flow": "bellford",
+      "lines": [
+        "The bridge only lost its middle. Parts can put it back."
+      ]
+    },
+    {
+      "id": "banks",
+      "text": "Clean both banks",
+      "short": "Clean both banks",
+      "desc": "Two clean banks hold enough Parts for a rocket.",
+      "type": "bank",
+      "key": "both",
+      "target": 0.35,
+      "flow": "bellford",
+      "lines": [
+        "Nobody has crossed this bridge in three hundred years. Go on. I am watching."
+      ]
+    },
+    {
+      "id": "shuttle",
+      "text": "Build the rocket",
+      "desc": "Workbench, Build tab. It stands on the home pad.",
+      "type": "build",
+      "key": "shuttle",
+      "target": 1,
+      "sets_flag": "shuttle_plans",
+      "say_all": true,
+      "lines": [
+        "There are enough Parts for a rocket now, Lumi.",
+        "A small one. One seat, short wings. It should reach the Cradle."
+      ],
+      "walk_flow": {
+        "far_pad": 2,
+        "desc": "A rocket can fly you between the old bases.",
+        "lines": [
+          "Garden Row still has its launch pad. Someone kept it swept.",
+          "From here, home is a short flight. So is everywhere else."
+        ]
+      }
+    },
+    {
       "id": "hub_fly_2",
-      "text": "Walk to Garden Row",
-      "short": "Walk to Garden Row",
+      "text": "Launch the rocket",
+      "short": "Launch the rocket",
+      "desc": "Up to the Cradle. WREN says the rocket will make it.",
       "type": "stat",
       "key": "hubs_seen",
       "target": 1,
-      "walk_to": 2,
       "say_all": true,
       "lines": [
-        "The Cradle still cannot find the way down, Lumi. Our signal is too weak.",
-        "The nearest old base is Garden Row, down on the coast.",
-        "It is a long walk. Your robots will keep this base clean while you are gone."
-      ]
+        "The Cradle is right above us, Lumi. Take us home."
+      ],
+      "crash": 2,
+      "walk_flow": {
+        "_drop": ["desc"],
+        "text": "Walk to Garden Row",
+        "short": "Walk to Garden Row",
+        "walk_to": 2,
+        "say_all": true,
+        "lines": [
+          "The Cradle still cannot find the way down, Lumi. Our signal is too weak.",
+          "The nearest old base is Garden Row, down on the coast.",
+          "It is a long walk. Your robots will keep this base clean while you are gone."
+        ]
+      }
     },
     {
       "id": "hub_wake_2",
       "text": "Wake base 2 of 6",
       "type": "stat",
       "key": "hubs_woken",
-      "target": 1
-    },
-    {
-      "id": "shuttle",
-      "text": "Build the rocket",
-      "desc": "A rocket can fly you between the old bases.",
-      "type": "build",
-      "key": "shuttle",
       "target": 1,
-      "sets_flag": "shuttle_plans",
-      "far_pad": 2,
+      "crash_lines": true,
       "say_all": true,
       "lines": [
-        "Garden Row still has its launch pad. Someone kept it swept.",
-        "From here, home is a short flight. So is everywhere else."
-      ]
+        "Lumi. Are you in one piece? Good. The rocket is not.",
+        "I did the sums. Verdance pulls three times harder than the dome did.",
+        "You learned weight up there, Lumi. So did I."
+      ],
+      "walk_flow": {
+        "lines": [],
+        "say_all": false,
+        "crash_lines": false
+      }
+    },
+    {
+      "id": "repair",
+      "text": "Repair the rocket",
+      "short": "Repair the rocket",
+      "desc": "Garden Row's repair parts patch the hull. It will fly low.",
+      "type": "flag",
+      "key": "rocket_repaired",
+      "target": 1,
+      "flow": "bellford",
+      "lines": [
+        "We need bigger thrusters, a power cell, a frame that holds, fuel and a chart.",
+        "We can build the thrusters. The old towns kept the rest.",
+        "Patch this one first. It can still hop between the towns."
+      ],
+      "say_all": true
     },
     {
       "id": "hub_fly_3",
@@ -253,14 +344,16 @@
     },
     {
       "id": "rocket_tier_2",
-      "text": "Upgrade the rocket to Mk II", "short": "Rocket to Mk II",
+      "text": "Upgrade the rocket to Mk II",
+      "short": "Rocket to Mk II",
       "type": "stat",
       "key": "rocket_tier",
       "target": 2
     },
     {
       "id": "base3",
-      "text": "Rebuild the base to level 3", "short": "Base to level 3",
+      "text": "Rebuild the base to level 3",
+      "short": "Base to level 3",
       "desc": "Upgrades tab. A stronger base runs bigger machines.",
       "type": "hub_level",
       "target": 3,

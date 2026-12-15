@@ -76,6 +76,16 @@ func speak(text: String, stage: int = 1, force: bool = false, keep: Callable = C
 		_queue.append(l)
 
 
+## [flow] A line that belongs to this moment (the failing rocket's few seconds in the air): ahead of
+## whatever is waiting, said as soon as the bar is free.
+func speak_now(text: String, stage: int = 1) -> void:
+	if text == "":
+		return
+	_pass[text] = true
+	_queue.push_front({"text": text, "stage": stage})
+	_cooldown = 0.0
+
+
 ## Lines still waiting for their turn (a story moment waits until she has said them).
 func queued() -> int:
 	return _queue.size()

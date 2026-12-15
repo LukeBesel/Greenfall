@@ -83,6 +83,10 @@ func _setup() -> void:
 		WalkTravel.run_dev(so)
 	if DevHooks.has("walk-bellford"):  # [bellford] dev: the Wend Bridge broken, repaired and crossed with real input (tools/walk_bellford.gd)
 		WalkBellford.run_dev(so)
+	if DevHooks.has("walk-crash"):  # [flow] dev: the failed first rocket, the wreck and its patch, real input (tools/walk_crash.gd)
+		WalkCrash.run_dev(so)
+	if DevHooks.has("crash-clip"):  # [flow] dev: the failing flight alone, for clips (with --hop-frames)
+		WalkCrash.run_clip(so)
 	if DevHooks.has("walk-journey"):  # [journey] dev: the walk to the second base and its rocket, real input (tools/walk_journey.gd)
 		WalkJourney.run_dev(so)
 	if DevHooks.has("base-shots"):  # [art-bases] dev: the start yard at each build stage (tools/base_shots.gd)
@@ -244,11 +248,28 @@ func rocket_site() -> int:
 
 
 func rocket_prompt() -> String:
+	if CrashRocket.wrecked():  # [flow] the wreck at Garden Row
+		var why: String = CrashRocket.repair_blocker()
+		return tr("Rocket: %s") % why if why != "" else tr("E   Patch the rocket  (%s)") % Outposts.cost_text(CrashRocket.repair_cost())
+	if CrashRocket.pending(so.w):  # [flow] the first flight: straight up, no list
+		return tr("E   Launch the rocket")
 	return tr("E   Rocket: choose where to fly")
 
 
 func open_rocket() -> void:
 	if picker == null or picker.is_open or hop.flying:
+		return
+	if CrashRocket.wrecked():  # [flow] E at the wreck patches it, once Garden Row gave its parts
+		if CrashRocket.repair():
+			Audio.play("clunk", 0.9, -4.0)
+			EventBus.toast.emit(tr("The rocket is patched. It will fly low, from town to town."), "info")
+			_sync_rocket()
+		else:
+			Audio.play("blip", 0.7, -6.0)
+			EventBus.toast.emit(CrashRocket.repair_blocker(), "info")
+		return
+	if CrashRocket.pending(so.w):
+		launch_crash()
 		return
 	so.set_input(false)
 	if Subtitles.current:  # [v10base] play-tester item 22: a WREN line stayed readable through the list
@@ -341,6 +362,8 @@ func _sync_rocket() -> void:
 	rocket_spot.global_transform = xf
 	if ship == null:
 		ship = hop.park(xf, int(GameState.flags.get("rocket_tier", 1)))
+	if CrashRocket.dress(ship, ship.tier):  # [flow] wreck, patch and the pieces found, on the hull
+		HubHop.set_solid(ship, false)
 	ship.visible = true
 	if ship.global_position.distance_to(xf.origin) > 0.5:
 		ship.global_transform = xf
@@ -635,6 +658,25 @@ func interact_prompt() -> String:
 
 func planet_fraction() -> float:
 	return sm.planet_fraction() if sm else 0.0
+
+
+## [flow] The first flight: from the home pad straight at the crash base (CrashRocket.crash_site),
+## the climb stalls and the rocket comes down there a wreck (HubHop.crash). The card's step counts it
+## (hubs_seen, as any first landing at a base).
+func launch_crash() -> bool:
+	if sm == null or hop.flying:
+		return false
+	var to_i: int = CrashRocket.crash_site(sm.planet_id)
+	if to_i <= 0:
+		return false
+	GameState.flags["shuttle_plans"] = true
+	hop.crash = true
+	var ok: bool = await hop_to(to_i)
+	hop.crash = false
+	if ok:
+		GameState.flags[CrashRocket.FLAG_CRASHED] = true
+		_sync_rocket()
+	return ok
 
 
 ## Rocket hop to hub i from the nearest one.

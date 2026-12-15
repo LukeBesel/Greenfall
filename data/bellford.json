@@ -23,9 +23,9 @@
   "cost": {
    "parts": 25
   },
-  "west_share": 0.2
+  "west_share": 0.04
  },
- "banks_goal": 0.35,
+ "banks_goal": 0.08,
  "east_town": {
   "core_m": 150.0,
   "core_r_m": 105.0,

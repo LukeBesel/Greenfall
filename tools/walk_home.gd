@@ -1106,9 +1106,9 @@ static func _part_robot2() -> void:
 
 
 static func _part_shuttle() -> void:
-	# [journey] Owner, 8 Dec: after base 2, Lumi WALKS to Garden Row and builds the first rocket on its
-	# pad (tools/walk_journey.gd plays the walk, the wake and the build there). Home's side of it:
-	# nothing to build or fly here, the card points the way.
+	# [flow] Owner, 8 Dec (17:25Z): Bellford's two banks give the Parts for a short rocket, built at
+	# home, that fails and crash-lands at base 2. Here: nothing before WREN asks, then the Build tab
+	# by mouse, then the launch card (its flight is CrashRocket's; walk_travel flies the hops).
 	var os_: OrbitSites = OrbitSites.of(w)
 	# The state before: no rocket was ever built or flown, WREN has not asked for one.
 	# [v10pace] Base 2 comes right before the shuttle: step back to an unfinished step before it so
@@ -1127,28 +1127,49 @@ static func _part_shuttle() -> void:
 	_check(not ob.chain.slice(0, ids.find("shuttle")).any(func(d: Dictionary) -> bool: return str(d.get("key", "")) == "hubs_woken" and ids.find(str(d["id"])) < ids.find("hub_fly_2")),
 		"shuttle: no 'Wake' step stands before the walk to Garden Row")
 	GameState.stats["hexes_cleaned"] = maxf(hexes_real, 10.0)
-	if not await _goto("hub_fly_2"):
+	# [flow] 15 Dec: after both banks of Bellford, the rocket is built at home (Build tab, home pad)
+	# and its first flight fails (story/crash_rocket.gd); the walk to Garden Row is only for saves
+	# on the old way (Objectives.walk_flow; tools/walk_journey.gd).
+	if not await _goto("shuttle"):
 		return
 	await tree.create_timer(1.0).timeout
 	var c: Array[String] = _card()
-	_check(c[0] == "Walk to Garden Row" and c[1].contains("Garden Row"), "shuttle: the card says Walk to Garden Row and why (%s)" % str(c))
-	var pad9: Vector3 = os_.sm.pad_xf(ob.plan_site(2)).origin
-	var wt: Variant = ob.waypoint_target()
-	_check(wt is Vector3 and (wt as Vector3).distance_to(pad9) < 1.0, "shuttle: the beam stands on Garden Row's pad, not on the home pad")
-	_check(ob.step_price().is_empty(), "shuttle: the walk has no price (%s)" % str(ob.step_price()))
-	var pr: Array = ob.progress()
-	_check(str(pr[1]).ends_with("km"), "shuttle: the card counts the way (%s)" % str(pr))
-	GameState.flags["shuttle_plans"] = true  # even once the rocket is asked for, home does not build it
+	_check(c[0] == "Build the rocket", "shuttle: the card says Build the rocket (%s)" % str(c))
+	_check(bool(GameState.flags.get("shuttle_plans", false)), "shuttle: the step asks for the rocket (shuttle_plans)")
+	_check(HubBuilds.listed(w, "shuttle"), "shuttle: the home Build tab lists the rocket")
+	var cost: Dictionary = YardBuilds.def("shuttle").get("cost", {})
+	_set_money(float(cost.get("cubes", 0.0)), float(cost.get("parts", 0.0)))
+	await tree.create_timer(0.6).timeout
+	var ld: ListDetail = await _open_bench()
+	if ld == null:
+		return
+	if _tab() != "build":  # the bench may open on another tab: the rocket is a one-time build
+		var bb: Button = _tab_button("build")
+		_check(bb != null and bb.visible, "shuttle: the Build tab is there")
+		if bb != null:
+			await _click(bb)
+		ld = _list()
+	var tag: Control = _price_tag(ld, "shuttle")
+	_check(tag != null, "shuttle: the rocket row has a price tag")
+	if tag != null:
+		await _click(tag)
+	await _close_bench()
+	for k: int in 60:
+		if Hub.rocket_built():
+			break
+		await tree.create_timer(0.25).timeout
+	_check(Hub.rocket_built(), "shuttle: clicking its price builds the rocket at home")
+	var moved: bool = await _wait_step_not("shuttle", 6.0)
+	_check(moved and _step_id() == "hub_fly_2", "shuttle done: the card moves on to the launch (%s)" % _step_id())
 	await tree.create_timer(1.0).timeout
-	spot = w.get_node_or_null("BuildSpot_shuttle") as Node3D
-	_check(not HubBuilds.listed(w, "shuttle") and (spot == null or not spot.visible), "shuttle: home never offers the rocket (it is built at Garden Row)")
-	GameState.flags.erase("shuttle_plans")
-	await _shot("walk_start")
-	await _reload("walk to Garden Row", func() -> Dictionary: return {"step": _step_id(), "built": Hub.rocket_built()})
-	os_ = OrbitSites.of(w)
+	c = _card()
+	_check(c[0] == "Launch the rocket", "launch: the card says Launch the rocket (%s)" % str(c))
+	_check(CrashRocket.pending(w), "launch: this flight is the one that fails")
+	_check(ob.step_price().is_empty(), "launch: the failed flight has no price (%s)" % str(ob.step_price()))
+	await _shot("launch_start")
+	await _reload("launch the rocket", func() -> Dictionary: return {"step": _step_id(), "built": Hub.rocket_built()})
 	await tree.create_timer(1.0).timeout
-	wt = ob.waypoint_target()
-	_check(_step_id() == "hub_fly_2" and wt is Vector3 and (wt as Vector3).distance_to(os_.sm.pad_xf(ob.plan_site(2)).origin) < 1.0, "shuttle: after a reload the card and the beam still point to Garden Row (%s)" % _step_id())
+	_check(_step_id() == "hub_fly_2" and Hub.rocket_built() and CrashRocket.pending(w), "launch: after a reload the rocket stands and the card still asks for the launch (%s)" % _step_id())
 
 
 # --- tower2 ----------------------------------------------------------------------------------------

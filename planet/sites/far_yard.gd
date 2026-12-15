@@ -129,7 +129,11 @@ static func title(id: String) -> String:
 
 
 ## [journey] The base whose pad takes the first rocket (data/planets.json hubs[].first_rocket), -1.
+## [flow] Only for a save on the old walk (Objectives.walk_flow): in the Bellford flow the rocket is
+## built on the home pad and crashes at Garden Row.
 static func rocket_base(planet_id: String) -> int:
+	if not Objectives.walk_flow():
+		return -1
 	for e: Dictionary in HubPlan.entries(planet_id):
 		if bool(e.get("first_rocket", false)):
 			return int(e.get("site", -1))

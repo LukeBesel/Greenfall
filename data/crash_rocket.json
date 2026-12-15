@@ -1,0 +1,16 @@
+{
+  "_doc": "[flow] The first rocket's failed flight (story/crash_rocket.gd, docs/BELLFORD.md 'The crash'). Lucas, 8 Dec: the rocket built from Bellford's Parts is too small for Verdance's pull; it stalls on the climb and comes down at Garden Row. crash_order: the hub order (data/planets.json hubs[].order) it comes down at. repair_cost: what patching the wreck costs once Garden Row is woken (needs_flag: the repair parts its wake gives). flight.lines: WREN in the air (out leg, in leg), the story's own lines (docs/STORY.md on game/story). Data stays English; tr() at display.",
+  "crash_order": 2,
+  "needs_flag": "rocket_piece_repair",
+  "repair_cost": {
+    "parts": 60,
+    "cubes": 1500
+  },
+  "flight": {
+    "_doc": "WREN in the air: lines[0] as the climb stalls (out leg), lines[1] on the way down (in leg).",
+    "lines": [
+      "Lumi, you are slowing down.",
+      "Too heavy. Hold on."
+    ]
+  }
+}

@@ -222,6 +222,11 @@ func _hexes() -> Variant:
 
 
 func _go(p: Patch, target: Vector3, stop_dist: float = 0.3) -> float:
+	if Bellford.inst != null:  # [flow] the Wend between here and there: over the bridge, as a player goes
+		var via: Variant = Bellford.via(p.global_position, target)
+		if via is Vector3:
+			_go_raw(p, via, 0.6)
+			return maxf(target.distance_to(p.global_position), stop_dist + 1.0)
 	var orb: Variant = world.get("orbit")  # [orbD] on a globe hub site: round its buildings along the streets
 	if orb is SliceOrbit and (orb as SliceOrbit).globe.site_manager:
 		var via: Vector3 = (orb as SliceOrbit).globe.site_manager.detour(p.global_position, target)
@@ -945,8 +950,12 @@ func _pick_focus(p: Patch) -> int:
 		return _focus_hex
 	var best: int = -1
 	var best_s: float = INF
-	for h: int in _hexes():
-		if not _land(h) or f.is_clean(h) or _skip_hex.has(h) or f.locked.has(h):
+	var pool: Variant = _hexes()
+	var need: String = _bank_need()
+	if need != "":  # [flow] a bank step: that bank's hexes (the east bank reaches past the play area)
+		pool = Bellford.inst.east_cells if need == "east" else Bellford.inst.west_cells
+	for h: int in pool:
+		if not _land(h) or f.is_clean(h) or _skip_hex.has(h) or f.locked.has(h) or Bellford.cut_off(h):
 			continue
 		var c: Vector3 = f.hex_center(h)
 		var s: float = c.length() + 0.6 * c.distance_to(p.global_position) - 25.0 * f.removed_fraction(h)
@@ -959,6 +968,17 @@ func _pick_focus(p: Patch) -> int:
 				_skip_hex.erase(k)
 	_focus_hex = best
 	return best
+
+
+## [flow] The Bellford bank the card's bank step still needs ("" when the step is not one).
+func _bank_need() -> String:
+	if not Bellford.active():
+		return ""
+	var ob: Objectives = world.get("objectives") as Objectives
+	var d: Dictionary = ob.current() if ob else {}
+	if str(d.get("type", "")) != "bank":
+		return ""
+	return Bellford.bank_short(str(d.get("key", "both")))
 
 
 func _do_clean(p: Patch) -> void:
@@ -1020,7 +1040,8 @@ func _do_clean(p: Patch) -> void:
 	else:
 		_stuck_timer = 0.0
 	# The same piece for a long time without it disappearing: skip it.
-	_stall_check_t += _dt
+	if dist2 < 10.0:  # [flow] the walk there (over the Wend bridge, say) is not a stall
+		_stall_check_t += _dt
 	if _stall_check_t > 15.0 and _target_piece >= 0:
 		_ignore_piece[_target_piece] = true
 		_target_piece = -1
@@ -1122,7 +1143,7 @@ func _planet_line() -> String:
 		int(world.fleet.robot_total()) if world.get("fleet") != null else 0]
 
 
-var _hop_state: int = 0  # 0 home, 1 flying out, 2 at the far hub, 3 flying back, [journey] 4 walking out, 5 at the far hub saving for the rocket
+var _hop_state: int = 0  # 0 home, 1 flying out, 2 at the far hub, 3 flying back, [journey] 4 walking out, 5 at the far hub saving for the rocket, [flow] 6 patching the wreck at the crash base
 var _hop_t: float = 0.0
 var _exit_done: bool = false
 var _hop_to: int = -1
@@ -1203,6 +1224,34 @@ func _arc(p: Patch) -> bool:
 					_hop_t = _now()
 				return true
 			_far_focus(p, os_)  # earn its price here: clean this base's ground
+			if _focus_hex >= 0 and world.field.hex_center(_focus_hex).distance_to(p.global_position) > 12.0:
+				_set_task("far_walk")
+				_go(p, world.field.hex_center(_focus_hex), 3.0)
+				return true
+			return false
+		6:  # [flow] the wreck at the crash base: patch it once it can be paid (earn here meanwhile), then fly home
+			if not CrashRocket.wrecked():
+				if _now() - _hop_t < 2.0:
+					return true
+				print("[arc] %.1f min  flying home in the patched rocket from site %d" % [_now() / 60.0, _hop_to])
+				_hop_state = 3
+				_hop_t = _now()
+				os_.hop_to(0)
+				return true
+			if CrashRocket.repair_blocker() == "" and os_.rocket_spot != null:
+				var wk: Vector3 = os_.rocket_spot.global_position
+				if p.global_position.distance_to(wk) > 5.5 and _task_t < 60.0:
+					_set_task("wreck")
+					_go(p, wk, 4.0)
+					return true
+				os_.open_rocket()
+				if not CrashRocket.wrecked():
+					_progress()
+					_mark("repair_s")
+					print("[arc] %.1f min  the rocket is patched at site %d  %s" % [_now() / 60.0, _hop_to, _planet_line()])
+					_hop_t = _now()
+				return true
+			_far_focus(p, os_)  # earn the patch here: clean this base's ground
 			if _focus_hex >= 0 and world.field.hex_center(_focus_hex).distance_to(p.global_position) > 12.0:
 				_set_task("far_walk")
 				_go(p, world.field.hex_center(_focus_hex), 3.0)
@@ -1315,6 +1364,10 @@ func _arc(p: Patch) -> bool:
 				_hop_state = 5
 				_hop_t = _now()
 				return true
+			if CrashRocket.wrecked():  # [flow] the wreck stands here: patch it, then home by it
+				_hop_state = 6
+				_hop_t = _now()
+				return true
 			_hop_state = 3
 			_hop_t = _now()
 			os_.hop_to(0)
@@ -1338,6 +1391,36 @@ func _arc(p: Patch) -> bool:
 			if OrbitUp.ground_dist(p.global_position, es) > HomewardDirector.HOME_R * 0.5:
 				_set_task("go_home")
 				_go(p, es, 2.0)
+			return true
+	# [flow] The Wend Bridge: once the near bank is clean enough and the Parts are there, walk to the
+	# repair spot and press E there (Bellford.use, as the player's E does).
+	if str(d.get("id", "")) == "bridge" and Bellford.active() and not Bellford.bridge_fixed() and _hop_state == 0 and p_ok(p):
+		var bf: Bellford = Bellford.inst
+		if GameState.can_afford_all(bf.cost()) and Bellford.share("west") >= bf.west_needed():
+			var rs: Vector3 = Bellford.repair_spot()
+			if p.global_position.distance_to(rs) > 2.2:
+				_set_task("bridge")
+				_go(p, rs, 1.0)
+				return true
+			bf.use()
+			if Bellford.bridge_fixed():
+				_progress()
+				_mark("bridge_s")
+				_focus_hex = -1
+				print("[arc] %.1f min  the Wend Bridge repaired  west %.0f%%  east %.0f%%  %s" % [_now() / 60.0, Bellford.share("west") * 100.0, Bellford.share("east") * 100.0, _planet_line()])
+			return true
+	# [flow] The first flight: the card asks for it and the rocket stands at home. It stalls and
+	# comes down at the crash base (OrbitSites.launch_crash); that base's chain is then played as any.
+	if CrashRocket.pending(world) and _hop_state == 0 and Hub.rocket_built() and not ShuttleBuild.building and p_ok(p) and _at_base(p):
+		var cs_: int = CrashRocket.crash_site(os_.sm.planet_id)
+		if cs_ > 0:
+			_hop_state = 1
+			_hop_t = _now()
+			_hop_to = cs_
+			_event("launch", {"to": _hop_to, "crash": true})
+			print("[arc] %.1f min  launching the first rocket (it will not make it)  %s" % [_now() / 60.0, _planet_line()])
+			os_.launch_crash()
+			_mark.call_deferred("crash_s")
 			return true
 	# The next hub: once the rocket stands on the pad and the restore is paid for. The card's own
 	# price comes first unless the hub is the cheaper of the two (a player takes the near win).
@@ -1527,6 +1610,8 @@ func _shopping_list() -> Dictionary:
 				out["trip"] = true
 	if _pace_upgrade() != "":
 		out["trip"] = true  # [pace]
+	if HubBuilds.listed(world, "shuttle") and str(HubBuilds.entry(world, "shuttle")["reason"]) == "":
+		out["trip"] = true  # [flow] the rocket the card asks for, as soon as it is paid for
 	var up: String = _best_upgrade(float(out["reserve"]), float(out.get("hub_save", 0.0)) <= 0.0)
 	if up != "" and (_goal_upgrade() != "" or Economy.upgrade_cost(up).to_float() * 3.0 < cubes):
 		out["trip"] = true
@@ -2411,6 +2496,8 @@ func _snapshot() -> void:
 		int(GameState.get_currency("cubes").to_float()), GameState.income_rate(), GameState.get_currency("parts").to_float(),
 		GameState.get_currency("seeds").to_float(), GameState.parts.size(),
 		world.field.cleaned_count, str(lv), str(types), int(world.hub.level), _task, ngoals, Research.active_id(), str(world.patch.global_position.snappedf(0.1)), _escapes])
+	if Bellford.active():
+		print("[Autoplay] %5.1f min bellford west %.1f%% east %.1f%% bridge %s" % [_now() / 60.0, Bellford.share("west") * 100.0, Bellford.share("east") * 100.0, "fixed" if Bellford.bridge_fixed() else "down"])
 
 
 func _stat_pick(keys: Array) -> Dictionary:

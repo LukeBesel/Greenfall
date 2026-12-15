@@ -25,7 +25,18 @@ static func cfg() -> Dictionary:
 static func list(planet: String = "") -> Array:
 	var p: String = planet if planet != "" else PlanetSteps.planet()
 	var v: Variant = cfg().get(p, [])
-	return v if v is Array else []
+	if not (v is Array):
+		return []
+	# [flow] Chapters marked "flow" belong to one way through Verdance's start: "walk" (a save on the
+	# old walk to Garden Row) or "bellford" (the river city, the bridge and the crash).
+	var walk: bool = Objectives.walk_flow()
+	var out: Array = []
+	for ch: Variant in v:
+		var fl: String = str((ch as Dictionary).get("flow", "")) if ch is Dictionary else ""
+		if (fl == "walk" and not walk) or (fl == "bellford" and walk):
+			continue
+		out.append(ch)
+	return out
 
 
 ## The story steps' ids in data/objectives.json order (the default timeline).

@@ -1870,6 +1870,11 @@ static func _bench_upgrade(so: SliceOrbit, to_tier: int) -> void:
 
 static func _set_story(ob: Objectives, id: String) -> void:
 	var idx: int = ob.chain.map(func(d: Dictionary) -> String: return str(d["id"])).find(id)
+	# [flow] The first launch from home fails and crash-lands at base 2 (story/crash_rocket.gd; its
+	# own walk: --walk-crash). Here the rocket's hops are tested: that flight was flown and patched.
+	if id == "hub_fly_2" and not DevHooks.has("walk-crash"):
+		GameState.flags["rocket_crashed"] = true
+		GameState.flags["rocket_repaired"] = true
 	ob.step = idx
 	ob.revealed = true
 	GameState.flags["objective_step"] = idx

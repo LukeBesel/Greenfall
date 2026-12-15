@@ -375,6 +375,10 @@ job_bench() {
 	fi
 }
 
+job_walk_crash() {
+	run walk_crash -- --fresh --orbit --no-intro --walk-crash --quit-after=900 --save-dir=check_exit_crash_$$
+}
+
 job_walk_journey() {
 	run walk_journey -- --fresh --orbit --no-intro --walk-journey --quit-after=1500 --save-dir=check_exit_journey_$$
 }

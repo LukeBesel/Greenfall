@@ -47,6 +47,9 @@ func _ready() -> void:
 	EventBus.upgrade_bought.connect(_on_upgrade_bought)  # [v1guide] the bale how-to
 	var cfg: Dictionary = Economy.read_json(PATH)
 	chain = PlanetSteps.objectives(cfg.get("objectives", []))  # [v7planet] a planet's own hub steps (story/planet_steps.gd); Verdance's as they are
+	step = int(GameState.flags.get("objective_step", 0))
+	_bellford_steps()  # [flow] before the chain is cut to the save's flow
+	chain = flow_chain(chain, walk_flow(), PlanetSteps.planet())
 	brief_lines = (cfg.get("brief", {}) as Dictionary).get("lines", [])
 	wren_brief = (cfg.get("wren_brief", {}) as Dictionary).get("lines", [])  # [v2guide]
 	step = int(GameState.flags.get("objective_step", 0))
@@ -145,6 +148,7 @@ func _late_rocket_steps() -> void:
 	GameState.flags["objective_step"] = step
 	GameState.flags["objectives_v5"] = true  # [v13goals] mapped straight onto today's chain
 	GameState.flags["objectives_journey"] = true  # [journey] (today's chain already has the walk)
+	GameState.flags["objectives_bellford"] = true  # [flow] and the river city
 
 
 ## [v13goals] Owner, 26 Nov: the player only cleans and the goal line is simpler. "Plant the first
@@ -170,6 +174,7 @@ func _drop_planting_steps() -> void:
 	step = remap_step(step, ORDER_V4, ids)
 	GameState.flags["objective_step"] = step
 	GameState.flags["objectives_journey"] = true  # [journey] mapped straight onto today's chain, walk included
+	GameState.flags["objectives_bellford"] = true  # [flow] river city included
 
 
 ## [journey] Owner, 8 Dec: Lumi walks to the second base and builds the first rocket there, so
@@ -192,6 +197,80 @@ func _journey_steps() -> void:
 	before.insert(before.find("hub_fly_2"), "shuttle")
 	step = remap_step(step, before, now)
 	GameState.flags["objective_step"] = step
+	GameState.flags["objectives_bellford"] = true  # [flow] mapped onto today's chain, river city included
+
+
+## [flow] Lucas, 8 Dec: the start city is Bellford, split by the river Wend. After base2 the card asks
+## for the near bank, the bridge and both banks; the rocket is built on the home pad and its first
+## flight crashes at Garden Row (it was: walk to Garden Row, build the rocket there). The chain as it
+## was on the main line before this (ORDER_JOURNEY). A save still at base2 or before goes on in the
+## new order (remapped by id); a save already past base2 keeps the walk (flags.walk_flow: the chain
+## is cut back to it by flow_chain, the rocket is still built on Garden Row's pad).
+const ORDER_JOURNEY: Array[String] = ["dump3", "compartment", "baler", "power", "tower", "glim", "hex", "bench2", "robot",
+	"hex3", "robot2", "hex10", "haul", "base2", "hub_fly_2", "hub_wake_2", "shuttle", "hub_fly_3", "hub_wake_3", "tower2",
+	"research1", "hex20", "rocket_tier_2", "base3", "hub_fly_4", "hub_wake_4"]
+
+
+func _bellford_steps() -> void:
+	if GameState.flags.has("objectives_bellford"):
+		return
+	var now: Array[String] = []
+	for d: Variant in chain:
+		now.append(str((d as Dictionary).get("id", "")))
+	if not now.has("bank_west"):
+		return  # another planet's own chain: decided when the save is next on Verdance
+	GameState.flags["objectives_bellford"] = true
+	if not GameState.flags.has("objective_step"):
+		return  # a new game
+	if not GameState.flags.has("objectives_journey"):
+		return  # an older save: the older migrations map it straight onto today's chain
+	if step > ORDER_JOURNEY.find("base2"):
+		GameState.flags["walk_flow"] = true
+		return
+	step = remap_step(step, ORDER_JOURNEY, now)
+	GameState.flags["objective_step"] = step
+
+
+## [flow] Whether this save plays the old walk to Garden Row (see _bellford_steps).
+static func walk_flow() -> bool:
+	return bool(GameState.flags.get("walk_flow", false))
+
+
+## [flow] The chain for a save: on the old walk, steps marked flow "bellford" are left out and each
+## step's walk_flow fields are put back (hub_fly_2 the walk, the rocket on Garden Row's pad after
+## its wake); off Verdance the river city's steps are left out too (no Wend there).
+static func flow_chain(src: Array, walk: bool, planet_id: String) -> Array:
+	var out: Array = []
+	for d: Variant in src:
+		if not (d is Dictionary):
+			out.append(d)
+			continue
+		var def: Dictionary = d
+		if str(def.get("flow", "")) == "bellford" and (walk or planet_id != "verdance"):
+			continue
+		if walk and def.get("walk_flow") is Dictionary:
+			def = def.duplicate(true)
+			def.merge(def["walk_flow"] as Dictionary, true)
+			for k: Variant in def.get("_drop", []):  # fields the walk never had (the launch's desc)
+				def.erase(k)
+			def.erase("_drop")
+			def.erase("crash")
+			def.erase("walk_flow")
+		elif not walk and planet_id != "verdance" and def.has("crash"):
+			def = def.duplicate(true)
+			def.erase("crash")
+		out.append(def)
+	if walk:  # the rocket after Garden Row's wake, as on the walk
+		var ids: Array[String] = []
+		for d2: Variant in out:
+			ids.append(str((d2 as Dictionary).get("id", "")) if d2 is Dictionary else "")
+		var si: int = ids.find("shuttle")
+		var wi: int = ids.find("hub_wake_2")
+		if si >= 0 and wi > si:
+			var sd: Variant = out[si]
+			out.remove_at(si)
+			out.insert(wi, sd)
+	return out
 
 
 ## The step in `now` (ids, new order) for a save at `old_step` of `before` (ids, old order): the
@@ -394,6 +473,8 @@ static func goal_reason(g: Dictionary) -> String:
 func target_of(def: Dictionary) -> float:
 	if def.has("_goal") and goals():
 		return goals().target_of(int(def["_goal"]))
+	if str(def.get("type", "")) == "bank" and Bellford.river_here():  # [flow] data/bellford.json's own shares
+		return Bellford.bank_goal(str(def.get("key", "both")))
 	return float(def.get("target", 1))
 
 
@@ -415,7 +496,15 @@ func value_of(def: Dictionary) -> float:
 		"hub_level":
 			return float(GameState.world.get("hub_level", 1))
 		"flag":
+			if key.begins_with("bellford_") and not Bellford.river_here():
+				return 1.0  # [flow] a globe with no Wend: nothing to cross
 			return 1.0 if GameState.flags.get(key, false) else 0.0
+		"bank":  # [flow] a Bellford bank's cleaned share (west, east, both = the lower)
+			if not Bellford.river_here():
+				return target_of(def)
+			if key == "both" and GameState.flags.get(Bellford.FLAG_BANKS, false):
+				return target_of(def)  # both reached the goal once: it stays done
+			return Bellford.bank_value(key)
 		"core":
 			return float(GameState.flags.get("core_charge", 0.0))
 		"tower":
@@ -536,6 +625,8 @@ func progress() -> Array:
 			return [have_c / need_c, "%s / %s" % [Currencies.have_text(have_c), Settings.fmt(BigNum.from_float(need_c))]]
 	if str(def.get("type", "")) == "core":
 		return [v / maxf(tgt, 0.0001), "%d%%" % int(floor(v * 100.0))]
+	if str(def.get("type", "")) == "bank":  # [flow] the bank's clean share toward its mark: "12% / 20%"
+		return [v / maxf(tgt, 0.0001), "%d%% / %d%%" % [int(floor(v * 100.0)), int(round(tgt * 100.0))]]
 	if str(def.get("type", "")) == "planet_pct":  # [missions] "17% / 21%": the HUD's own number toward the mark
 		return [v / maxf(tgt, 0.0001), "%d%% / %d%%" % [int(floor(v * 100.0)), int(round(tgt * 100.0))]]
 	if v < tgt and str(def.get("key", "")) in ORDINAL_KEYS and not _step_price().is_empty():
@@ -821,7 +912,25 @@ func _hex_ok(h: int) -> bool:
 	var mz: Variant = f.get("materialized")
 	if mz is PackedByteArray and h >= 0 and h < (mz as PackedByteArray).size() and (mz as PackedByteArray)[h] == 0:
 		return false
+	if h >= 0 and not _bank_ok(h):
+		return false
 	return h >= 0 and h < f.hex_count() and not f.is_clean(h) and f.hex_hub[h] == 0 and not f.is_water(h) and not f.locked.has(h) and Pace.hex_clearable(f, h)  # [v2feel] clearable now
+
+
+## [flow] On a bank step the hex to outline is on the bank still short (any hex otherwise).
+var _bank_need: String = ""
+var _bank_need_f: int = -1
+
+
+func _bank_ok(h: int) -> bool:
+	if _bank_need_f != Engine.get_process_frames():  # once a frame: hexes are judged in loops
+		_bank_need_f = Engine.get_process_frames()
+		_bank_need = ""
+		if Bellford.active() and step < chain.size():
+			var def: Dictionary = chain[step]
+			if str(def.get("type", "")) == "bank":
+				_bank_need = Bellford.bank_short(str(def.get("key", "both")))
+	return _bank_need == "" or Bellford.cell_on(h, _bank_need)
 
 
 ## The hex to finish: kept while it is unfinished, so the outline doesn't flicker as Lumi walks.
@@ -1081,6 +1190,31 @@ func step_target(def: Dictionary) -> Dictionary:
 				var pad_at: Variant = far_pad_point(def)  # [journey] built on a far base's pad: its marked spot
 				if pad_at is Vector3:
 					out = {"to": "place", "pos": pad_at, "row": []} if GameState.can_afford_all(YardBuilds.def("shuttle").get("cost", {})) else {"to": "hex", "row": []}
+			"bank_west", "banks":  # [flow] the bank still short: across the bridge first when it is the other one
+				out["to"] = "hex"
+				var need: String = Bellford.bank_short(key) if Bellford.active() else ""
+				if need == "east" and p != null and not Bellford.on_east(p.global_position):
+					var ends: Array[Vector3] = Bellford.bridge_ends()
+					if not ends.is_empty():
+						var v: Variant = Bellford.via(p.global_position, ends[1] + (ends[1] - ends[0]).normalized() * 20.0)
+						out = {"to": "place", "pos": v if v is Vector3 else ends[1], "row": []}
+				elif need == "west" and p != null and Bellford.on_east(p.global_position):
+					var ends2: Array[Vector3] = Bellford.bridge_ends()
+					if not ends2.is_empty():
+						var v2: Variant = Bellford.via(p.global_position, ends2[0])
+						out = {"to": "place", "pos": v2 if v2 is Vector3 else ends2[0], "row": []}
+			"bridge":  # [flow] the repair spot once the Parts are there (and the near bank is clean), else earn
+				var bf: Bellford = Bellford.inst if Bellford.active() else null
+				if bf != null and GameState.can_afford_all(bf.cost()) and Bellford.share("west") >= bf.west_needed():
+					out = {"to": "place", "pos": Bellford.repair_spot(), "row": []}
+				else:
+					out["to"] = "hex"
+			"repair":  # [flow] the wreck once its parts and price are there; Garden Row's landmark before its wake
+				var ar2: Variant = away_rocket()
+				if CrashRocket.repair_blocker() == "" and ar2 is Vector3:
+					out = {"to": "place", "pos": ar2, "row": []}
+				else:
+					out["to"] = "hex"
 			"haul":  # [v4bots] waits for the Haul Bug plans (Research.check_story): clean meanwhile
 				out = {"to": "bench", "row": ["bots", "build_haulbug"]} if Research.robot_unlocked("haulbug") else {"to": "hex", "row": []}
 			"research1":  # [v3clear]
@@ -1717,6 +1851,12 @@ func _step_price() -> Dictionary:
 	# "Need N more parts" while the player saved up, only "Build tab" and the hex outline.
 	if typ == "flag" and key == "glim_repaired" and not GameState.flags.get(key, false):
 		return (YardBuilds.def("glim").get("cost", {}) as Dictionary).duplicate()
+	if typ == "flag" and key == Bellford.FLAG_FIXED and Bellford.active() and not Bellford.bridge_fixed():  # [flow]
+		return (Bellford.inst.cost() as Dictionary).duplicate()
+	if typ == "flag" and key == CrashRocket.FLAG_REPAIRED and CrashRocket.wrecked():  # [flow] the patch
+		return CrashRocket.repair_cost()
+	if def.has("crash"):  # [flow] the first flight costs nothing
+		return {}
 	# [v5play] Base levels and robots cost cubes and parts: say what is still missing for them too
 	# (the "Rebuild the base" steps gave no hint while the parts were short).
 	if typ == "hub_level" and world != null and world.get("hub") is Hub:

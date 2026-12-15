@@ -52,6 +52,7 @@ func _load(old_step: int, flags: Array[String]) -> int:
 		o._late_rocket_steps()
 		o._drop_planting_steps()
 		o._journey_steps()
+		o._bellford_steps()
 		at.append(o.step)
 		GameState.flags["objective_step"] = o.step
 		o.free()
@@ -65,8 +66,8 @@ func _id(i: int) -> String:
 
 func test_the_chain_is_the_one_these_saves_map_onto() -> void:
 	assert_eq(_now, ["dump3", "compartment", "baler", "power", "tower", "glim", "hex", "bench2", "robot", "hex3", "robot2", "hex10",
-		"haul", "base2", "hub_fly_2", "hub_wake_2", "shuttle", "hub_fly_3", "hub_wake_3", "tower2", "research1", "hex20",
-		"rocket_tier_2", "base3", "hub_fly_4", "hub_wake_4"] as Array[String], "this file's tables are written for this chain")
+		"haul", "base2", "bank_west", "bridge", "banks", "shuttle", "hub_fly_2", "hub_wake_2", "repair", "hub_fly_3", "hub_wake_3",
+		"tower2", "research1", "hex20", "rocket_tier_2", "base3", "hub_fly_4", "hub_wake_4"] as Array[String], "this file's tables are written for this chain")
 
 
 ## The main line's chain (claude/kind-wright-rhxixd): every step id lands where it should.
@@ -75,7 +76,7 @@ func test_main_line_saves_land_on_the_step_they_had_not_finished() -> void:
 		"power": "power", "tower": "tower", "glim": "glim", "hex": "hex", "bench2": "bench2", "robot": "robot",
 		"hex2": "hex3", "hex3": "hex3", "seed": "robot2", "robot2": "robot2", "haul": "hex10", "hex10": "hex10",  # [v13goals] ten hexes come before the Haul Bug now: a save on the Haul Bug owes them first
 		"map": "base2", "base2": "base2",
-		"shuttle": "hub_fly_2",  # saving up for the rocket at home: the walk to Garden Row now
+		"shuttle": "shuttle",  # [flow] saving up for the rocket at home: still built at home (it crashes at Garden Row)
 		"hub_fly_2": "hub_fly_2",  # the rocket stands at home: it flies there (see the rocket test)
 		"hub_wake_2": "hub_wake_2", "hub_fly_3": "hub_fly_3", "hub_wake_3": "hub_wake_3", "tower2": "tower2",
 		"research1": "research1", "hex20": "hex20", "rocket_tier_2": "rocket_tier_2", "base3": "base3",
@@ -97,8 +98,6 @@ func test_saves_from_before_the_walk_land_on_the_step_they_had_not_finished() ->
 	var flags: Array[String] = ["objectives_v2", "objectives_v3", "objectives_v4", "objectives_v5"]
 	for i: int in before.size():
 		var want: String = before[i]
-		if want == "shuttle":
-			want = "hub_fly_2"  # not built yet: walk first, it is built at Garden Row
 		assert_eq(_id(_load(i, flags)), want, "goals-v5 save on '%s'" % before[i])
 
 
@@ -135,3 +134,36 @@ func o_def(id: String) -> Dictionary:
 		if str(d["id"]) == id:
 			return d
 	return {}
+
+
+## [flow] A save of the 12 Dec main line (the walk to Garden Row, flags up to objectives_journey):
+## at base2 or before it goes on in the river city flow on the same step; past base2 it keeps the
+## walk (walk_flow), and its chain (flow_chain) is the walk's own, so its step still means the same.
+func test_main_line_walk_saves_keep_their_way() -> void:
+	var flags: Array[String] = ["objectives_v2", "objectives_v3", "objectives_v4", "objectives_v5", "objectives_journey"]
+	var old: Array[String] = Objectives.ORDER_JOURNEY
+	var src: Array = Economy.read_json("res://data/objectives.json").get("objectives", [])
+	for i: int in old.size():
+		var at: int = _load(i, flags)
+		if i <= old.find("base2"):
+			assert_false(Objectives.walk_flow(), "save on '%s': the river city" % old[i])
+			assert_eq(_id(at), old[i], "save on '%s' stays on it" % old[i])
+		else:
+			assert_true(Objectives.walk_flow(), "save on '%s': keeps the walk" % old[i])
+			var walk: Array = Objectives.flow_chain(src, true, "verdance")
+			var ids: Array = walk.map(func(d: Dictionary) -> String: return str(d["id"]))
+			assert_eq(ids, Array(old), "the walk's chain is the old one")
+			assert_eq(at, i, "save on '%s' stays on it" % old[i])
+	var walk2: Array = Objectives.flow_chain(src, true, "verdance")
+	var fly: Dictionary = walk2[old.find("hub_fly_2")]
+	assert_eq(int(fly.get("walk_to", 0)), 2, "the walk to Garden Row")
+	assert_false(fly.has("crash"), "no crash on the walk")
+	assert_eq(int((walk2[old.find("shuttle")] as Dictionary).get("far_pad", 0)), 2, "the rocket on Garden Row's pad")
+
+
+## [flow] Off Verdance, the river city's steps are left out.
+func test_other_planets_have_no_river_steps() -> void:
+	var src: Array = Economy.read_json("res://data/objectives.json").get("objectives", [])
+	var ids: Array = Objectives.flow_chain(src, false, "ochre").map(func(d: Dictionary) -> String: return str(d["id"]))
+	for id: String in ["bank_west", "bridge", "banks", "repair"]:
+		assert_false(ids.has(id), "%s is Verdance's" % id)

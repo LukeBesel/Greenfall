@@ -209,23 +209,71 @@ func _has_goal(u: Dictionary) -> bool:
 
 func _go(u: Dictionary, cell_path: PackedInt32Array) -> void:
 	var dirs: Array[Vector3] = []
-	for i: int in range(1, cell_path.size()):
-		dirs.append(grid.centers[cell_path[i]])
+	var over: Array = _bridge_split(cell_path)  # [flow] [before, ends, after] when it crosses the Wend
+	if not over.is_empty():
+		dirs.append_array(over[0])
+		dirs.append_array(over[1])
+		dirs.append_array(over[2])
+	else:
+		for i: int in range(1, cell_path.size()):
+			dirs.append(grid.centers[cell_path[i]])
 	if dirs.is_empty():
 		dirs.append(grid.centers[cell_path[cell_path.size() - 1]])
 	if u["bot"] != null:
 		var b: SphereBot = u["bot"]
 		var on: Dictionary = {}
 		for c: int in cell_path:
-			on[c] = true
+			if not Bellford.crossing(c):  # [flow] no straight run cuts over the river beside the deck
+				on[c] = true
 		u["path_cells"] = on
-		b.go_via(pull_path(b.dir, dirs, on, str(u["role"])))
+		if not over.is_empty():  # [flow] straight runs up to the bridge, its two ends kept, straight runs after
+			var ends: Array[Vector3] = over[1]
+			var lead: Array[Vector3] = over[0]
+			lead = lead.duplicate()
+			lead.append(ends[0])
+			var way: Array[Vector3] = pull_path(b.dir, lead, on, str(u["role"]))
+			way.append(ends[1])
+			var rest: Array[Vector3] = over[2]
+			if not rest.is_empty():
+				way.append_array(pull_path(ends[1], rest, on, str(u["role"])))
+			b.go_via(way)
+		else:
+			b.go_via(pull_path(b.dir, dirs, on, str(u["role"])))
 	else:
 		var r: Dictionary = u["rec"]
 		r["goal"] = dirs.pop_front()
 		r["path"] = dirs
 	u["stall_best"] = INF
 	u["stall_t"] = 0.0
+
+
+## [flow] A hex path over the fixed Wend Bridge: [waypoints before it, [near end, far end],
+## waypoints after it] (unit directions), so a robot drives onto the deck at one end and off at the
+## other instead of through the river hexes' centres beside it. [] when the path does not cross.
+func _bridge_split(cell_path: PackedInt32Array) -> Array:
+	if Bellford.inst == null or not Bellford.bridge_fixed():
+		return []
+	var i0: int = -1
+	var i1: int = -1
+	for i: int in cell_path.size():
+		if Bellford.crossing(cell_path[i]):
+			if i0 < 0:
+				i0 = i
+			i1 = i
+	if i0 < 0:
+		return []
+	var ends: Array[Vector3] = Bellford.bridge_ends()
+	var from_east: bool = Bellford.on_east(grid.centers[cell_path[maxi(i0 - 1, 0)]] * surface.radius)
+	var near: Vector3 = (ends[1] if from_east else ends[0]).normalized()
+	var far: Vector3 = (ends[0] if from_east else ends[1]).normalized()
+	var before: Array[Vector3] = []
+	for i: int in range(1, i0):
+		before.append(grid.centers[cell_path[i]])
+	var after: Array[Vector3] = []
+	for i: int in range(i1 + 1, cell_path.size()):
+		after.append(grid.centers[cell_path[i]])
+	var ends2: Array[Vector3] = [near, far]
+	return [before, ends2, after]
 
 
 # --- [v6crew] Straight runs: string-pulling the hex path ------------------------------------------
@@ -686,6 +734,15 @@ func claim_dirty(from: int, hub: int, p_rings: int = -1, role: String = "clean",
 
 
 func _claim_in(from: int, hub: int, lim: float, role: String, who: String, zone: Dictionary, avoid: Dictionary = {}) -> int:
+	# [flow] Bridge fixed, the east bank still short of its share: half the cleaners cross the Wend.
+	if role != "skim" and role != "plant" and role != "water" and Bellford.crew_east() and (who.hash() & 1) == 0:
+		var e: int = _claim_scan(from, hub, lim, role, who, zone, avoid, true)
+		if e >= 0:
+			return e
+	return _claim_scan(from, hub, lim, role, who, zone, avoid, false)
+
+
+func _claim_scan(from: int, hub: int, lim: float, role: String, who: String, zone: Dictionary, avoid: Dictionary, east_only: bool) -> int:
 	if zone.is_empty() and grid.distance_m(from, hub) >= lim:
 		from = hub  # outside its region (just built, or ordered away): search from the hub
 	var seen: Dictionary = {from: true}
@@ -695,7 +752,8 @@ func _claim_in(from: int, hub: int, lim: float, role: String, who: String, zone:
 		var nxt := PackedInt32Array()
 		for c: int in front:
 			steps += 1
-			if (zone.is_empty() or zone.has(c)) and not avoid.has(c) and not _claimed.has(c) and float(_skip.get(c, -1.0)) < _t and wants(role, c):
+			if (zone.is_empty() or zone.has(c)) and not avoid.has(c) and not _claimed.has(c) and float(_skip.get(c, -1.0)) < _t and wants(role, c) \
+					and (role == "skim" or not Bellford.cut_off(c)) and (not east_only or Bellford.cell_on(c, "east")):  # [flow] the east bank waits for the bridge
 				_claimed[c] = who
 				return c
 			for k: int in grid.nbr_count[c]:
@@ -737,7 +795,7 @@ func route(from: int, to: int, role: String = "clean") -> PackedInt32Array:
 		to = land_cell(to)
 	if from == to:
 		return PackedInt32Array([to])
-	var pass_fn: Callable = func(c: int) -> bool: return cells.state[c] != 5 and not blocked.has(c)
+	var pass_fn: Callable = func(c: int) -> bool: return (cells.state[c] != 5 or Bellford.crossing(c)) and not blocked.has(c)  # [flow] the fixed bridge
 	if role == "skim":
 		pass_fn = func(c: int) -> bool: return not blocked.has(c)  # skimmers float: lakes and shore alike
 	# [v5play] In a town the cells under buildings and street kit cut the cell graph into pockets
@@ -755,7 +813,7 @@ func route(from: int, to: int, role: String = "clean") -> PackedInt32Array:
 		if not strict.is_empty():
 			return strict
 		_loose_to[key] = _t + LOOSE_S
-	var loose_fn: Callable = func(c: int) -> bool: return cells.state[c] != 5
+	var loose_fn: Callable = func(c: int) -> bool: return cells.state[c] != 5 or Bellford.crossing(c)
 	if role == "skim":
 		loose_fn = func(_c: int) -> bool: return true
 	var lt: int = Hitch.t()
@@ -771,13 +829,15 @@ func route(from: int, to: int, role: String = "clean") -> PackedInt32Array:
 var _pocket: Dictionary = {}  # cell -> pocket number
 var _pocket_n: int = 0
 var _pocket_blocked: int = -1
+var _pocket_bridge: bool = false
 
 
 func _pocket_of(c: int) -> int:
-	if _pocket_blocked != blocked.size():
+	if _pocket_blocked != blocked.size() or _pocket_bridge != Bellford.bridge_fixed():
 		_pocket.clear()
 		_pocket_blocked = blocked.size()
-	if cells.state[c] == 5 or blocked.has(c):
+		_pocket_bridge = Bellford.bridge_fixed()  # [flow] the fixed bridge joins the two banks' pockets
+	if (cells.state[c] == 5 and not Bellford.crossing(c)) or blocked.has(c):
 		return -1
 	if _pocket.has(c):
 		return int(_pocket[c])
@@ -792,7 +852,7 @@ func _pocket_of(c: int) -> int:
 		i += 1
 		for k: int in grid.nbr_count[cur]:
 			var nb: int = grid.nbr[cur * SphereGrid.MAX_N + k]
-			if _pocket.has(nb) or cells.state[nb] == 5 or blocked.has(nb) or o.angle_to(grid.centers[nb]) > lim:
+			if _pocket.has(nb) or (cells.state[nb] == 5 and not Bellford.crossing(nb)) or blocked.has(nb) or o.angle_to(grid.centers[nb]) > lim:
 				continue
 			_pocket[nb] = _pocket_n
 			q.append(nb)
