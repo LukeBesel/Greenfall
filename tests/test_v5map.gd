@@ -131,15 +131,19 @@ func test_live_map_counts_optional_ground_once_and_names_only_a_known_side_stop(
 	assert_eq(rd.n, 7)
 	assert_eq(rd.pct, 42, "three of seven, even though the main rows sum to three of six")
 	assert_string_contains(rd.big, "42.85%", "without a named yard the headline shows the planet")
+	# [GF-164/GF-185] The big number is the HUD's own: SiteManager.planet_fraction in the HUD's digits.
+	assert_eq(rd.big, g.tr("%s%% clean") % HUD.fmt_small_pct(sm.planet_fraction() * 100.0), "the map's big % is the HUD's planet %")
+	assert_eq(rd.left, 4, "seven hexes count, three are clean: four left")
+	assert_string_contains(rd.sub, g.tr("%s hexes left") % "4")
+	assert_string_contains(rd.sub, g.tr("%d of %d bases clean") % [0, 6])
 	HubPlan.state(5)["seen"] = true
 	sm.nearest = 0
 	layers.so.sites.purpose.site = 5
 	g._refresh_text()
 	rd = g.read_progress()
-	assert_eq(rd.title, HubPlan.hub_name("verdance", 5), "the current side stop takes priority")
+	assert_string_contains(rd.sub, g.tr("%s: %s%% clean") % [HubPlan.hub_name("verdance", 5), "50"], "the current side stop takes priority under the planet")
 	assert_eq(rd.here_pct, 50)
-	assert_string_contains(rd.big, "50%")
-	assert_string_contains(rd.planet, "42.85%")
+	assert_string_contains(rd.big, "42.85%", "the big number stays the planet's at a base")
 	sm.cells.set_junk(6, 0.0)
 	HubPlan.state(9)["seen"] = true
 	g._refresh_text()

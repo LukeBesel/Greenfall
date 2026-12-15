@@ -124,6 +124,8 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 - GF-023 · `test_story_arc.gd` checks what all five worlds give, WREN’s spoken progress, the full 10 fuel and 10 power requirement, and the separate requirement to finish every restoration before heading home.
 - GF-028 · `test_system_map.gd` checks the initial globe, sequential discovery and hidden destinations, including cycling the selection. `test_planets_gate.gd` checks the full order and return access.
 - GF-030 · `test_rocket_picker.gd` checks the absence of Launch on the map. The [five interplanetary legs](qa/round_trip.md) each started at the rocket prompt.
+- GF-036 · `test_calm.gd` test_wren_line_never_repeats_after_pool_is_used: a WREN pool said in full now stays quiet (it used to restart, so the night line came back every night). One-off beats such as the lake line use Once flags (test_lake_line_plays_once_for_many_lake_hexes). Bird chatter: see GF-123.
+- GF-037 · No voice files exist; `test_beep_talk_is_one_soft_chirp_for_wren_only` keeps one soft chirp (-22 dB) under a spoken line. Sprout pops by Lumi are now at most one per 8 s: a 150 s --sound-log run on green ground went from 35 to 7 pops a minute.
 - GF-042 · Fresh --walk-bellford confirmed a blocked crossing, the west bank repair using real input, an on-foot crossing and return, then the Garden Row objective after both work quotas. Only the cleanup counts and repair price were staged.
 - GF-043 · The [earned route](PACING.md) passed both banks, spent 2,000 cubes and 100 Parts at Garden Row, watched the failed orbital climb, resumed control and saved the bent frame at Gantry Works at 72.6 game minutes. The crane repaired it at minute 79.4.
 - GF-045 · The [normal-speed run](PACING.md#normal-speed-input-walk--december-1112-central) woke the sixth base at 93.6 game minutes and earned departure at 15% after 134.0 minutes. The revised percentage replaces the earlier 25%. This verifies the six stops. We still need a human pacing test.
@@ -145,16 +147,47 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 - GF-099 · `test_glim.gd` covers the remaining pieces, heavy amber markers and range per tier. `test_glim_designs.gd` follows a real piece north on the spherical field.
 - GF-100 · `test_glim.gd` exercises the night light before and after repair, the track purchases and tier caps. `test_glim_art.gd` covers putting on earned designs, initials and [reversing the brim](progress/juno_caps.png).
 - GF-101 · tests/test_secret_cds.gd test_deck_reach_saved_selection_and_glim_music checks the real deck, Juno Music and travel. Uncollected tracks stay unavailable.
+- GF-107 · `test_music_rules.gd` test_main_theme_first_whenever_the_game_opens, test_quiet_minutes_after_the_pod_lands and `test_tunes.gd` test_director_plays_title_and_intro_songs: a new save's title plays the main theme only, the intro plays The Fall of LM-1, and nothing plays after landing until the first CD.
+- GF-108 · planet/cd_finds.gd first_hex() puts Sunbaked in the nearest dirty land hex within 40 m of the trash bin; picking it up plays the song at once (Tunes.find_first_cd). --walk-radio (check_exit walk_radio) passed on 15 Dec with real keys and two reloads.
+- GF-109 · Tunes.grant shows "New CD: song by artist", the artist's first bio sentence and how to play it (CD player key, or anywhere after Juno's Music upgrade). `test_tunes.gd` test_cd_message_carries_the_artist_blurb.
+- GF-110 · `test_tunes.gd` test_intact_cds_only_on_their_home_planet; every song's found_on matches its artist's home in data/songs.json (checked 15 Dec). The message names the home planet once that planet is open in the release.
+- GF-111 · data/songs.json scratched.per_planet [5, 10] with a 2.5% chance; ui/scratched_cd_ui.gd labels it "SCRATCHED CD · 1 PLAY" with Play now / Keep for later / Leave it. `test_scratched_cds.gd` (13 tests) and `test_tunes.gd` test_scratched_cd_plays_once_then_breaks.
+- GF-112 · ui/tunes_picker.gd: Random songs, a pick from the list, and Off. `test_tunes_picker.gd` and `test_tunes.gd` test_director_background_gaps_and_cd_player.
+- GF-145 · The target hex's outline (`story/objective_hex.gd`) is a thin glowing line on the ground that breathes at 0.35 Hz and holds still under Reduced motion. `test_interface_items.gd` `test_target_outline_pulses_softly` keeps it under 1 Hz; `test_onboard.gd` checks the line sits on the hex border. 15 Dec.
+- GF-148 · `test_fauna.gd` `test_sightings_and_queued_notices_wait_for_the_whole_opening` holds "New sighting" and other notices until the film ends; `walk_opening` PASS on 15 Dec.
+- GF-151 · One message line: toasts, rewards and hints share the subtitle bar's queue with reading time and pacing (`ui/subtitles.gd`); the dock steps aside while a line shows. `tools/clarity_log.gd` faults two screen messages at once (`lines`, `HUD.messages_shown`): a 45-minute autoplay on 15 Dec found none on screen (floating in-world "+122" text over the thing it is about is counted as world feedback). `test_subtitles.gd` 12, `test_subtitle_place.gd` 10 pass.
+- GF-152 · The bar sits at the bottom with a soft or solid backing (Accessibility > Subtitle backing); the letter scramble is gone and only [REDACTED] spans glitch (`test_subtitles.gd` `test_glitch_spans_stay_balanced_and_marked`, steady under Reduced motion).
+- GF-160 · `test_interface_items.gd` `test_pause_has_no_save_button_and_quit_saves`: no Save button, Quit saves first, Photo mode, Codex and Keepsakes stay.
+- GF-162 · `test_interface_items.gd` `test_settings_simple_and_high_by_default`: Settings opens on the simple page with no header and High quality on a first run. Quality changes apply from the one row on that page.
+- GF-163 · `--menu --ui-audit` on 15 Dec: every title screen and Settings tab at all sizes, scales and languages, plus the pad pass, 0 issues. In game, `--ui-audit` play, hud, event, card and prompts: 0 issues.
+- GF-166 · When neither the hex % nor the base name is on screen, the base card stays up (`ui/hud.gd`, GF-166 note). `tools/clarity_log.gd` faults ten seconds without a place line (`where`); a 45-minute autoplay through the Wend bridge on 15 Dec had none. `test_interface_items.gd` `test_hud_keeps_a_place_line`.
 - GF-113 · `test_tunes_picker.gd` and `test_secret_cds.gd` check portable play after the Music upgrade. The same player opens through Juno settings. Unfound masters stay locked.
+- GF-115 · Radio picks replace the background shuffle (tunes_director _wants_hush); the jukebox hushes the Music and Songs buses until its waltz ends or Lumi walks 12 m off. `test_eggs2.gd` test_jukebox_hushes_music_until_lumi_walks_away, test_jukebox_end_restores_music.
 - GF-116 · `test_music_rules.gd` covers a new song without a catalog entry, per-planet and moment restrictions, weight, level, missing files and failed decoding. The local [audio guide](../audio/songs/README.md) lists the formats.
 - GF-118 · `test_music_rules.gd` covers the title’s first selection, main theme weighting and adjacent-repeat exclusion.
 - GF-119 · `test_music_rules.gd` verifies the quiet interval limits and shuffled tracks. `test_tunes.gd` checks the gaps with the actual director and CD player.
 - GF-120 · `test_music_rules.gd` covers the landing delay, the intro, waiting for WREN and deferred first-disc and radio requests.
 - GF-121 · `test_loading_silences_a_live_song_and_defers_a_new_choice` in `test_music_rules.gd` checks both directions of the loading gate.
+- GF-164 · On the map (M) the card now leads with the planet. Its big "N% clean" uses the HUD's planet number and digits (`SiteManager.planet_fraction` through `HUD.fmt_small_pct`). Under it are "N hexes left" (total minus clean), "X of Y bases clean" and this base's own %, with one row per base below. `test_v5map.gd` `test_live_map_counts_optional_ground_once_and_names_only_a_known_side_stop` checks that the big text equals the HUD's string for `sm.planet_fraction()` (42.85%), 4 hexes left of 7 and 0 of 6 bases. `test_v10ui.gd` `test_progress_card_fits_every_language_and_screen` checks 21.16%, 473 left, 1 of 6 bases, Old Town's 30% and six rows in all 8 locales at 720p. Both pass.
+- GF-165 · In `test_v10ui.gd`, `test_map_drag_through_the_window_turns_the_drawn_globe` presses and drags the mouse through the viewport's GUI onto the map's root. The yaw and the drawn globe's pivot basis both turn, and letting go releases the globe. `test_map_root_mouse_turns_the_globe_and_not_from_the_card` checks that a drag starting on a card does not turn the globe. Both pass.
+- GF-123 · check_exit sound_repeat (15 Dec): 1.2 bird calls a minute on green ground, no take twice running, 0 failing. Rules in tools/check_audio.py --repeat; `test_fauna_space.gd` test_bird_sounds_are_occasional.
+- GF-125 · Reward sounds have their own bus and "Reward sounds" slider (Jingles). Juno's upgrade button and four refusals asked for sound names that do not exist and played nothing; fixed, and `test_sound_names.gd` now fails on any unknown name.
+- GF-127 · `test_pause_audio.gd`: tree pause and story pauses hold every world player (songs keep their playhead); menu sounds still play. `test_music_rules.gd` test_paused_world_holds_songs_and_waits_to_start_a_scratched_disc.
 - GF-183 · The [earned route](PACING.md#normal-speed-input-walk--december-1112-central) paid for each local workbench, Bot Bay and crew before powering the Windpump, Gantry Crane, Signal Mast, Big Wheel and Tall Stack. In `test_hub_plan.gd`, `test_spotless_before_arrival_still_requires_machines_and_a_robot` checks the same order on already clean land.
 - GF-184 · `test_events.gd` checks that posted jobs start automatically, stay active beyond three old time limits and keep their progress on Continue. `test_launch_jobs.gd` buys the board at Mk IV. The live reward tests in `test_requests_board.gd` passed in the twelve-suite repeat.
+- GF-185 · The map's card shows the planet's clean % in the HUD's digits and how much is left as "N hexes left" plus "X of Y bases clean". The same `test_v5map.gd` and `test_v10ui.gd` checks as GF-164 pass, with left = total - clean (4 of 7; 473 of 600).
+- GF-186 · The 3x Salvage Surge cannot start (`test_events.gd` `test_eligibility_from_context`, `tools/events_check.gd` surge_gone) and the hex-clean gold ring and sparkles are gone (`art/feel_fx.gd` `hex_done`). On 15 Dec the last three gold flashes went too: the robot tier-up ring (`sphere_fleet.gd`), the auto-baler drop ring and the hex level 5 ring. Only the green regrowth ring stays.
 - GF-187 · All six cases in `test_offline_gone.gd` passed. Changing the system clock and loading an old save gave no extra earnings or research. Crews on other planets advance during play.
 - GF-189 · Fresh inland layout and the older stored river cuts pass tests/test_journey.gd. The v5 spawn is dry. See [the native gameplay frame](progress/bellford_native.png).
+- GF-154 · `tests/test_reward_receipts.gd` (12 tests) credits each reward path with a fractional carry already in the wallet and checks its message names the exact whole amount the HUD gained, with the money's name: world events, Lumi levels (line and hotbar plate), Requests claims and capsules, Seed Ark waves, the recycler, base-wake gifts, curiosities and the Perfect Bale card. Silent credits (Bot Bay kit, hex salvage Parts, stipends) show no message.
+- GF-171 · `tests/test_gf_economy.gd` checks that `Currencies.IDS` holds only cubes and Parts, that fractional wallets (6.91, 9.5, 12.32) display floored and prices (182.4, 7.2) display rounded up with no decimal point anywhere, and that Parts stay a whole balance after two 0.6 credits. The card's saving-up line and the rocket list's landmark gift now use the same whole-number helpers. 7/7 pass with test_money, test_planet_money and test_economy.
+- GF-172 · `test_gf_economy.gd` `test_upgrade_prices_grow_geometrically` checks every multi-level upgrade's price rises at least 10% per level, and Mk V costs 1,200,000 cubes and 300 Parts. The [pace model](PACING.md#estimated-active-minutes-to-leave-verdance) keeps the longest gap between listed purchases or completions at 16½ minutes on the regular route. A human pacing test is still open.
+- GF-173 · `test_gf_economy.gd` `test_two_bales_buy_about_one_upgrade`: two first bales (14.22 cubes each at the starter chest) cover the cheapest tool (Carry Stack I, 8) but not a third one (Chest Size, 35). `test_magnet_comes_late_and_is_capped` checks base level 2, Lift Strength and Scoop Size first, 6 levels of 0.6 m and a first price over 20 bales. `test_magnet_sweep.gd` `test_recheck_lift_and_block_access_before_the_next_pull` keeps heavy pieces out of the pull.
+- GF-176 · `tests/test_start_liftable.gd` `test_95_percent_clears_the_rest` removes pieces until the hex flips at 95%, then finds every leftover swept and the hex clean. `test_robots_near_and_far_use_the_rule` and `test_hex_leftovers.gd` `test_bite_over_95_flips` cover robots and far cells. All pass.
+- GF-177 · Fresh `--hex-audit --hex-audit-hubs --hex-audit-quit` on 15 Dec: 33 start-area hexes (50 m), stuck 0, big 0, and every far station's 85 m pad ring clearable at Lift 0 (stations_short=0). Beyond the start area the goal chain asks for Lift Strength I before the first hex (`data/goals.json` lift_1). `test_start_liftable.gd` passes 4/4.
+- GF-153 · Card and goal text: the objective card's labels wrap and `test_v10ui.gd` fits them in every language; the expanded goal rows wrap instead of "…" and every goal reads in at most three lines (`test_reward_receipts.gd` `test_goal_rows_wrap_and_never_cut_in_any_language`). The goal line's count and reward ran up to 16 px past the row in English, German and French (earn_100k); the bar now gives way and `test_expanded_goal_line_fits_the_count_and_reward_in_every_language` passes in 8 locales. Prices round up the same way on the card, bench and prompts (`Currencies.price_units`), and the card's saving-up line uses `Currencies.price_text`. 13/13 pass.
+- GF-174 · `data/events.json` keeps the parachuted `supply_drop` event disabled. `test_events.gd` `test_eligibility_from_context` finds it ineligible early and late ("no crates out of the sky"), and no collectible is sourced from it (`Collection.unfound("supply_drop")` is empty). Parts come from buried finds (`rare_part_signal`, the detector) and salvage. 28/28 pass on 15 Dec.
+- GF-175 · `test_auto_grow.gd` checks that plants come up by themselves on clean ground only, faster beside clean neighbours, up to max fill, with hex levels following without watering. `test_planting_gone.gd` checks that no text asks the player to plant or water and that there is no seed currency or planting goal, robot or step. 6/6 and 6/6 pass on 15 Dec.
 
 ## December 11 checklist · source wording
 
@@ -213,8 +246,8 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 - [ ] [GF-033](reference/lucas_dec11.txt#L43) The hero is "he". The sleepers on the ark are called the Settlers.
 - [ ] [GF-034](reference/lucas_dec11.txt#L44) WREN is the ark's caretaker AI. He leaves one last message as the pod crashes, then goes silent. Signal towers bring him back, with more and clearer messages as the signal grows.
 - [ ] [GF-035](reference/lucas_dec11.txt#L45) After the tower restores contact, WREN narrates the goals and the plan to get home, not just hello. Early on he says something like "pick up pieces and look for parts to build the receiver."
-- [ ] [GF-036](reference/lucas_dec11.txt#L46) WREN and bird chatter is rare. A line that has played once ("I can see the bottom", "I hear another voice") never repeats.
-- [ ] [GF-037](reference/lucas_dec11.txt#L47) Robot beeps under the lines, no human voice-over, and less beeping overall.
+- [x] [GF-036](reference/lucas_dec11.txt#L46) WREN and bird chatter is rare. A line that has played once ("I can see the bottom", "I hear another voice") never repeats.
+- [x] [GF-037](reference/lucas_dec11.txt#L47) Robot beeps under the lines, no human voice-over, and less beeping overall.
 - [ ] [GF-038](reference/lucas_dec11.txt#L48) Glim, the little floating bot, is a big deal: a helper who followed you and clung to the pod to be with you. You build him; you don't get him right away.
 - [ ] [GF-039](reference/lucas_dec11.txt#L49) The TV shows images that tell what happened to the world.
 - [ ] [GF-040](reference/lucas_dec11.txt#L50) You can pause the story (Space) and rewatch it and its cutscenes for a while after they play.
@@ -341,15 +374,15 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 
 #### CDs and songs
 
-- [ ] [GF-107](reference/lucas_dec11.txt#L136) You start with only the main theme playing on the title and The Fall of LM-1 in the intro. No song plays after the landing until you find your first CD.
-- [ ] [GF-108](reference/lucas_dec11.txt#L137) The first CD, Sunbaked, is in the rubble close to the start. Finding it plays the song, and from then on you can play Sunbaked whenever you want.
-- [ ] [GF-109](reference/lucas_dec11.txt#L138) More songs unlock from CDs found in the rubble, each with a readable "New song" message telling you it can now be played at will (through Glim / the radio).
-- [ ] [GF-110](reference/lucas_dec11.txt#L139) An intact CD is found on its song's home planet and unlocks that song for good. Its artist is shown as being from that planet.
-- [ ] [GF-111](reference/lucas_dec11.txt#L140) Broken (scratched) CDs, about 5-10 per planet and rare, hold songs from other planets. Each plays once as a sneak peek (Play now or Keep), then breaks, and is clearly labelled as one listen.
-- [ ] [GF-112](reference/lucas_dec11.txt#L141) The radio is a CD player with a Random mode, and it also lets you pick a song.
+- [x] [GF-107](reference/lucas_dec11.txt#L136) You start with only the main theme playing on the title and The Fall of LM-1 in the intro. No song plays after the landing until you find your first CD.
+- [x] [GF-108](reference/lucas_dec11.txt#L137) The first CD, Sunbaked, is in the rubble close to the start. Finding it plays the song, and from then on you can play Sunbaked whenever you want.
+- [x] [GF-109](reference/lucas_dec11.txt#L138) More songs unlock from CDs found in the rubble, each with a readable "New song" message telling you it can now be played at will (through Glim / the radio).
+- [x] [GF-110](reference/lucas_dec11.txt#L139) An intact CD is found on its song's home planet and unlocks that song for good. Its artist is shown as being from that planet.
+- [x] [GF-111](reference/lucas_dec11.txt#L140) Broken (scratched) CDs, about 5-10 per planet and rare, hold songs from other planets. Each plays once as a sneak peek (Play now or Keep), then breaks, and is clearly labelled as one listen.
+- [x] [GF-112](reference/lucas_dec11.txt#L141) The radio is a CD player with a Random mode, and it also lets you pick a song.
 - [x] [GF-113](reference/lucas_dec11.txt#L142) Later, Glim's "Music" upgrade downloads your CDs so you can play any found song anywhere.
 - [ ] [GF-114](reference/lucas_dec11.txt#L143) Every song has a funny in-world artist with a short bio, from a recurring cast of about 6-8 artists, shown on the CD message, in the radio and on a Codex Artists page. The game never mentions Suno; the credits say "Music by Lucas".
-- [ ] [GF-115](reference/lucas_dec11.txt#L144) The radio and the jukebox stop the background music and play only their own song.
+- [x] [GF-115](reference/lucas_dec11.txt#L144) The radio and the jukebox stop the background music and play only their own song.
 - [x] [GF-116](reference/lucas_dec11.txt#L145) New MP3s can be dropped in by song name, and which planet, when, how often and how loud are set in data, not code.
 - [ ] [GF-117](reference/lucas_dec11.txt#L146) He wants fun, upbeat songs for now, and more songs per planet so Verdance doesn't get boring.
 
@@ -363,11 +396,11 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 #### Sound
 
 - [ ] [GF-122](reference/lucas_dec11.txt#L153) Professional, natural and restrained: "just enough but not too much", lively but peaceful. Nothing AI-techy or beepy.
-- [ ] [GF-123](reference/lucas_dec11.txt#L154) Birds and other calls are rare, varied and never the same chirp over and over.
+- [x] [GF-123](reference/lucas_dec11.txt#L154) Birds and other calls are rare, varied and never the same chirp over and over.
 - [ ] [GF-124](reference/lucas_dec11.txt#L155) No rattling wind, no constant wind or wave noise, and the cat must not sound like a helicopter.
-- [ ] [GF-125](reference/lucas_dec11.txt#L156) Reward and upgrade sounds are quiet, with their own volume slider.
+- [x] [GF-125](reference/lucas_dec11.txt#L156) Reward and upgrade sounds are quiet, with their own volume slider.
 - [ ] [GF-126](reference/lucas_dec11.txt#L157) Throwing trash in the bin has a visual and a sound so it doesn't just vanish.
-- [ ] [GF-127](reference/lucas_dec11.txt#L158) Pausing pauses every game sound.
+- [x] [GF-127](reference/lucas_dec11.txt#L158) Pausing pauses every game sound.
 - [ ] [GF-128](reference/lucas_dec11.txt#L159) Sound effects stay satisfying.
 
 ### World visuals
@@ -409,7 +442,7 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 
 #### Guide marks
 
-- [ ] [GF-145](reference/lucas_dec11.txt#L184) Hex outlines look like glowing lasers on the floor; the target hex pulses softly.
+- [x] [GF-145](reference/lucas_dec11.txt#L184) Hex outlines look like glowing lasers on the floor; the target hex pulses softly.
 
 ### Opening, menus and screens
 
@@ -418,16 +451,16 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 
 - [ ] [GF-146](reference/lucas_dec11.txt#L187) The opening looks like a legit, professional animation of something bad happening, with no visual issues: peace on the ark, the storm and the pod thrown clear, the long fall, Lumi waking.
 - [ ] [GF-147](reference/lucas_dec11.txt#L188) During the fall the whole planet looks covered in trash.
-- [ ] [GF-148](reference/lucas_dec11.txt#L189) No pop-ups (like "New sighting") during the opening.
+- [x] [GF-148](reference/lucas_dec11.txt#L189) No pop-ups (like "New sighting") during the opening.
 - [ ] [GF-149](reference/lucas_dec11.txt#L190) A clean, good-looking loading screen with a real loading bar and continuous animation (Lumi scooping junk along the bar). He found the current opening and loading screen not up to par.
 - [ ] [GF-150](reference/lucas_dec11.txt#L191) Title screen: Lumi with normal eyes; the camera starts high over the junk, drifts past the smoking pod and glides down to Lumi cleaning.
 
 #### Text and messages
 
-- [ ] [GF-151](reference/lucas_dec11.txt#L193) Only one message line on screen at a time, anywhere (subtitles, toasts, rewards, hints), each up long enough for an average reader. Far fewer messages overall.
-- [ ] [GF-152](reference/lucas_dec11.txt#L194) Subtitles at the bottom, readable on any background. Heavy glitch effect only on redacted story text.
-- [ ] [GF-153](reference/lucas_dec11.txt#L195) Card and goal text never cut off, and the same numbers everywhere (HUD, card and bench agree).
-- [ ] [GF-154](reference/lucas_dec11.txt#L196) Every reward message names exactly what you got.
+- [x] [GF-151](reference/lucas_dec11.txt#L193) Only one message line on screen at a time, anywhere (subtitles, toasts, rewards, hints), each up long enough for an average reader. Far fewer messages overall.
+- [x] [GF-152](reference/lucas_dec11.txt#L194) Subtitles at the bottom, readable on any background. Heavy glitch effect only on redacted story text.
+- [x] [GF-153](reference/lucas_dec11.txt#L195) Card and goal text never cut off, and the same numbers everywhere (HUD, card and bench agree).
+- [x] [GF-154](reference/lucas_dec11.txt#L196) Every reward message names exactly what you got.
 
 #### Machine screens (workbench, Bot Bay, Locker and the rest)
 
@@ -439,16 +472,16 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 
 #### Menus and settings
 
-- [ ] [GF-160](reference/lucas_dec11.txt#L204) No Save button in pause: saving is automatic, and Quit saves and returns to the title. Fewer buttons, but Photo mode, Codex and Keepsakes stay.
+- [x] [GF-160](reference/lucas_dec11.txt#L204) No Save button in pause: saving is automatic, and Quit saves and returns to the title. Fewer buttons, but Photo mode, Codex and Keepsakes stay.
 - [ ] [GF-161](reference/lucas_dec11.txt#L205) No Credits button. No New Game button when there are profiles.
-- [ ] [GF-162](reference/lucas_dec11.txt#L206) Simplified settings, no "Basic" header, a fast quality change, High by default.
-- [ ] [GF-163](reference/lucas_dec11.txt#L207) Menu text always fits its buttons on any screen size (like his MacBook).
+- [x] [GF-162](reference/lucas_dec11.txt#L206) Simplified settings, no "Basic" header, a fast quality change, High by default.
+- [x] [GF-163](reference/lucas_dec11.txt#L207) Menu text always fits its buttons on any screen size (like his MacBook).
 
 #### Map and progress
 
-- [ ] [GF-164](reference/lucas_dec11.txt#L209) The map (M) shows planet progress: a big "N% clean", how many sections are left, how many bases are clean, and a row per base.
-- [ ] [GF-165](reference/lucas_dec11.txt#L210) You can turn the map globe with the mouse.
-- [ ] [GF-166](reference/lucas_dec11.txt#L211) The HUD always shows the hex % or the base name.
+- [x] [GF-164](reference/lucas_dec11.txt#L209) The map (M) shows planet progress: a big "N% clean", how many sections are left, how many bases are clean, and a row per base.
+- [x] [GF-165](reference/lucas_dec11.txt#L210) You can turn the map globe with the mouse.
+- [x] [GF-166](reference/lucas_dec11.txt#L211) The HUD always shows the hex % or the base name.
 
 ### Pacing, economy and guidance
 
@@ -462,16 +495,16 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 
 #### Economy
 
-- [ ] [GF-171](reference/lucas_dec11.txt#L219) Few currencies: Cubes (each planet's own money) and Parts. Always whole numbers, never fractions.
-- [ ] [GF-172](reference/lucas_dec11.txt#L220) Big numbers that grow semi-exponentially like an incremental game; leaving the planet costs hundreds of thousands. Time per step stays about steady because income grows too.
-- [ ] [GF-173](reference/lucas_dec11.txt#L221) After two bales you can afford about one upgrade. Overpowered upgrades are slowed; the magnet comes late, is capped and never pulls what Lumi can't lift.
-- [ ] [GF-174](reference/lucas_dec11.txt#L222) Supplies are only found in the world, never crates out of nowhere.
-- [ ] [GF-175](reference/lucas_dec11.txt#L223) Instead of planting by hand, the planet grows plants on its own as you clean it.
+- [x] [GF-171](reference/lucas_dec11.txt#L219) Few currencies: Cubes (each planet's own money) and Parts. Always whole numbers, never fractions.
+- [x] [GF-172](reference/lucas_dec11.txt#L220) Big numbers that grow semi-exponentially like an incremental game; leaving the planet costs hundreds of thousands. Time per step stays about steady because income grows too.
+- [x] [GF-173](reference/lucas_dec11.txt#L221) After two bales you can afford about one upgrade. Overpowered upgrades are slowed; the magnet comes late, is capped and never pulls what Lumi can't lift.
+- [x] [GF-174](reference/lucas_dec11.txt#L222) Supplies are only found in the world, never crates out of nowhere.
+- [x] [GF-175](reference/lucas_dec11.txt#L223) Instead of planting by hand, the planet grows plants on its own as you clean it.
 
 #### Hexes
 
-- [ ] [GF-176](reference/lucas_dec11.txt#L225) When a hex reaches 95% clean, the rest clears automatically and it counts as clean.
-- [ ] [GF-177](reference/lucas_dec11.txt#L226) Every starting hex can be fully cleaned with the starter scoop.
+- [x] [GF-176](reference/lucas_dec11.txt#L225) When a hex reaches 95% clean, the rest clears automatically and it counts as clean.
+- [x] [GF-177](reference/lucas_dec11.txt#L226) Every starting hex can be fully cleaned with the starter scoop.
 
 #### Guidance
 
@@ -482,11 +515,11 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 - [ ] [GF-182](reference/lucas_dec11.txt#L232) Nothing asks you to save up for, or use, something that isn't unlocked yet.
 - [x] [GF-183](reference/lucas_dec11.txt#L233) Each far base asks you to build its Workbench, Bot Bay and a first robot before it wakes.
 - [x] [GF-184](reference/lucas_dec11.txt#L234) Requests (side jobs) unlock later, start themselves and never expire.
-- [ ] [GF-185](reference/lucas_dec11.txt#L235) The map shows how much of the planet is clean and what's left.
+- [x] [GF-185](reference/lucas_dec11.txt#L235) The map shows how much of the planet is clean and what's left.
 
 ### Never in the game
 
-- [ ] [GF-186](reference/lucas_dec11.txt#L237) Gold rings and the timed "3x" salvage surge.
+- [x] [GF-186](reference/lucas_dec11.txt#L237) Gold rings and the timed "3x" salvage surge.
 - [x] [GF-187](reference/lucas_dec11.txt#L238) Earnings while the game is closed.
 - [ ] [GF-188](reference/lucas_dec11.txt#L239) Busy effects and constant chatter, chirps or beeps.
 - [x] [GF-189](reference/lucas_dec11.txt#L240) A lake in the middle of the start city, or an ocean there.

@@ -1055,11 +1055,12 @@ func blast(pos: Vector3, scale_k: float = 1.0, col: Color = Color(1.0, 0.7, 0.35
 	holder.add_child(n)
 	n.global_position = pos
 	var tw := n.create_tween().set_parallel(true)
+	var fk: float = Calm.burst_k()  # [a11y] flash limits: never 4 in a second, soft under Reduced motion
 	for k: int in 2:
 		var ball := MeshInstance3D.new()
 		ball.mesh = ProcMesh.sphere(1.0, 16, 10)
 		var c: Color = Color(1.0, 0.97, 0.92) if k == 0 else col
-		var m: ShaderMaterial = glow_mat(c, 2.0 if k == 0 else 3.0, 3.0 if k == 0 else 1.1)
+		var m: ShaderMaterial = glow_mat(c, 2.0 if k == 0 else 3.0, (3.0 if k == 0 else 1.1) * fk)
 		ball.material_override = m
 		ball.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		ball.scale = Vector3.ONE * (1.2 if k == 0 else 0.8) * scale_k
@@ -1070,7 +1071,7 @@ func blast(pos: Vector3, scale_k: float = 1.0, col: Color = Color(1.0, 0.7, 0.35
 		tw.tween_property(m, "shader_parameter/strength", 0.0, life).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 	var light := OmniLight3D.new()
 	light.light_color = col
-	light.light_energy = 10.0
+	light.light_energy = 10.0 * fk
 	light.omni_range = 22.0 * scale_k
 	n.add_child(light)
 	tw.tween_property(light, "light_energy", 0.0, 0.5).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)

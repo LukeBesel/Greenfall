@@ -123,9 +123,14 @@ func test_big_num_rounding_rolls_into_the_next_suffix() -> void:
 
 func test_currencies_never_go_negative() -> void:
 	GameState.currencies["cubes"] = BigNum.from_float(1000.0)
-	# gte() treats near-equal mantissas as equal: spending a hair more must not leave -0.
-	assert_true(GameState.spend("cubes", BigNum.from_float(1000.000001)))
+	# [GF-153] Prices are exact and shown rounded up: a hair over 1000 reads "1001" on the bench, so
+	# 1000 cubes can't pay it, and the refused spend leaves the wallet as it was (never -0).
+	assert_false(GameState.spend("cubes", BigNum.from_float(1000.000001)))
+	assert_almost_eq(GameState.get_currency("cubes").to_float(), 1000.0, 0.0)
+	# Float noise from adding prices up still counts as the same price.
+	assert_true(GameState.spend("cubes", BigNum.from_float(0.1 + 0.2).mul_f(10000.0 / 3.0)))
 	assert_false(GameState.get_currency("cubes").mantissa < 0.0)
+	assert_eq(GameState.get_currency("cubes").to_float(), 0.0)
 	GameState.add_currency("cubes", BigNum.from_float(-50.0))
 	assert_false(GameState.get_currency("cubes").mantissa < 0.0)
 

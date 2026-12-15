@@ -3,8 +3,10 @@
 # whenever the planet, its score, the mood, the restoration or the ambience bed changes):
 #   1. Verdance: its own score, no planet bed (its ambience is the wildlife and the life bed).
 #   2. The globe as Ochre (--orbit-planet=ochre): Ochre's score and Ochre's bed with its loops.
-#   3. The ending (--homecoming): the homecoming mood for the whole film, the finale and the
-#      credits, then the planet's own music again (it used to stay on the ending's tune).
+#   3. The ending (--homecoming): the orbital reunion (story/homecoming.gd; since the integration
+#      snapshot it is the ending, BloomFinale's "[finale]" film is the separate one-planet release's)
+#      keeps the homecoming mood through the film and its credits (ui/credits_roll.gd), then the
+#      planet's own music comes back (it used to stay on the ending's tune).
 # Each run ends on what it has seen (--music-watch-quit: the first [music] line, or the ending's
 # mood come and gone), not on a clock: with four checks side by side the globe took longer to
 # build than the old fixed 60 s and the run quit before the first line. --quit-after is only the
@@ -58,9 +60,23 @@ want "and Ochre's bed: warm wind and heat buzz" "^\[music\].*bed=ochre loops=.*h
 never "nothing of Verdance's score on Ochre" "^\[music\].*planet=ochre theme=verdance"
 
 play ending --homecoming=3 --time-scale=4 --music-watch-quit=ending --quit-after=1700
+want "the ending is the homecoming film" "^\[home\] homecoming: the rocket rises to the Cradle"
 want "the ending plays the homecoming mood" "^\[music\].*mood=homecoming"
-want "the credits end" "^\[finale\] credits done"
-if awk '/^\[finale\] credits done/{done=1} done && /^\[music\]/{last=$0} END{exit !(done && last ~ /mood=(base|explore|night)/)}' "$log"; then
+if awk '/^\[home\] homecoming:/{film=1} film && /^\[credits\] done/{done=1} END{exit !done}' "$log"; then
+	echo "[planet-music] PASS the ending's credits end"
+else
+	echo "[planet-music] FAIL the ending's credits end (no [credits] done after [home] homecoming)"
+	grep -aE "^\[(home|credits)\]" "$log" | tail -n 4
+	fail=1
+fi
+if awk '/^\[home\] homecoming:/{film=1} /^\[credits\] done/{film=0} film && /^\[music\]/ && !/mood=homecoming/{bad=1} END{exit bad}' "$log"; then
+	echo "[planet-music] PASS the film and its credits keep the homecoming mood"
+else
+	echo "[planet-music] FAIL the mood left the homecoming before the credits ended"
+	grep -aE "^\[(music|home|credits)\]" "$log" | tail -n 6
+	fail=1
+fi
+if awk '/^\[credits\] done/{done=1} done && /^\[music\]/{last=$0} END{exit !(done && last ~ /mood=(base|explore|night)/)}' "$log"; then
 	echo "[planet-music] PASS after the credits the planet's own music is back"
 else
 	echo "[planet-music] FAIL after the credits the mood is still the ending's"

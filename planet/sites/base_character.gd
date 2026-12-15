@@ -61,6 +61,30 @@ static func data() -> Dictionary:
 	return _data
 
 
+## [perf] Every base's builder script, loaded behind the loading screen and held for the session.
+## Loaded (parsed and compiled) on the first visit it was 60-100 ms inside the first frame of a
+## town's build: the jolt walking up to Garden Row or Crane Court ("site:town layout").
+static var _held: Array[Resource] = []
+
+
+static func prewarm() -> void:
+	if not _held.is_empty():
+		return
+	var seen: Dictionary = {}
+	for v: Variant in (data().get("bases", {}) as Dictionary).values():
+		var bname: String = str((v as Dictionary).get("builder", "")) if v is Dictionary else ""
+		var path: String = "res://planet/sites/character/%s.gd" % bname
+		if bname == "" or seen.has(path) or not ResourceLoader.exists(path):
+			continue
+		seen[path] = true
+		var r: Resource = await BuildBudget.fetch(path)
+		if r == null:
+			r = load(path)
+		if r:
+			_held.append(r)
+		await BuildBudget.check("base looks")
+
+
 ## The look entry for a hub id ({} when the base has none).
 static func look_for(id: String) -> Dictionary:
 	var d: Dictionary = data().get("bases", {})

@@ -15,6 +15,8 @@ extends InputSource
 ##   godot --headless --path . -- --fresh --autoplay --time-scale=8 --quit-after=950
 ## Research and the rocket's cells run on the play clock (stats.time_played), so a time-scaled run
 ## sees them at the same pace a player would.
+## [q02] --autoplay-spend=plan|free|useful adds Q02's purchasing-power meters (report key "q02");
+## free / useful play a player who spends freely (tools/claude/q02_spend.gd, docs/qa/claude/q02.md).
 
 const BENCH_POS := Vector3(-3.6, 0, 2.2)
 const BENCH_STAND := Vector3(-1.4, 0, 2.2)
@@ -84,6 +86,9 @@ var _skip_shard: Dictionary = {}
 var _shard_t: Dictionary = {}
 var _stopping: bool = false
 var _start_t: float = 0.0
+## [q02] --autoplay-spend: Q02's meters, and with free / useful a player who spends freely
+## (tools/claude/q02_spend.gd). null without the flag: the bot plays as before.
+var _q02: RefCounted = null
 
 
 func _init(p_world: Node) -> void:
@@ -92,6 +97,8 @@ func _init(p_world: Node) -> void:
 	pw.world = p_world
 	p_world.add_child.call_deferred(pw)
 	_start_t = float(GameState.stats.get("time_played", 0.0))
+	if DevHooks.has("autoplay-spend"):  # [q02]
+		_q02 = (load("res://tools/claude/q02_spend.gd") as GDScript).new(self)
 	_hook(EventBus.cube_made, func(_i: Dictionary) -> void: _mark("first_cube_s"))
 	_hook(EventBus.cube_cashed, func(_v: BigNum, _p: Vector3) -> void:
 		_mark("first_cashin_s")
@@ -335,7 +342,7 @@ func update(delta: float) -> void:
 		_escape_t -= delta
 		_move = _escape_dir
 		return
-	if not (_do_tin(p) or _do_bench(p) or _do_shard(p) or _do_dump(p) or _do_deliver(p) or _do_pickup(p) or _do_dig(p) or _do_pet(p) or _do_garden(p)):
+	if not (_do_tin(p) or _do_bridge(p) or _do_bench(p) or _do_shard(p) or _do_dump(p) or _do_deliver(p) or _do_pickup(p) or _do_dig(p) or _do_pet(p) or _do_garden(p)):
 		_do_clean(p)
 	_watch_stuck(p, delta)
 
@@ -522,6 +529,42 @@ func _do_tin(p: Patch) -> bool:
 	if fs.near_tin(p.global_position) and _cooldown <= 0.0:
 		_interact = true
 		_cooldown = 1.0
+	return true
+
+
+## [todo-guide] The Wend Bridge (planet/bellford): the card's step "Repair the Wend Bridge" waits
+## for E at the bridge's west end. The bot never went there, so every autoplay run (and the guide
+## check, tools/check_guide.sh) stood on that card for the rest of the run. Walk to the controls
+## the beam marks and use them as soon as the west bank is clean and the Parts are there.
+var _bridge_t: float = 0.0
+
+
+func _do_bridge(p: Patch) -> bool:
+	if not Bellford.active() or Bellford.bridge_fixed() or Bellford.inst.bridge == null:
+		return false
+	var ob: Objectives = world.get("objectives") as Objectives
+	if ob == null or str(ob.current().get("id", "")) != "wend_repair":
+		return false
+	var b: Bellford = Bellford.inst
+	if float(b.shares["west"]) < b.west_needed() or not GameState.can_afford_all(b.cost()):
+		return false
+	if _bridge_t > 0.0:
+		_bridge_t -= _dt
+		return false
+	var at: Vector3 = Bellford.repair_spot()
+	if p.global_position.distance_to(at) < 3.0:
+		b.use()
+		_event("bridge", {"fixed": Bellford.bridge_fixed()})
+		if not Bellford.bridge_fixed():
+			_bridge_t = 20.0
+		return true
+	if _task != "bridge":
+		_set_task("bridge")
+	_go(p, at, 2.0)
+	if _task_t > 90.0:
+		print("[Autoplay] %.1f min  could not reach the bridge controls (%.0f m left)" % [_now() / 60.0, p.global_position.distance_to(at)])
+		_bridge_t = 60.0
+		_task_t = 0.0
 	return true
 
 
@@ -1347,6 +1390,9 @@ func _arc(p: Patch) -> bool:
 	var arc_turn: bool = _saving_arc  # the card asks for a hub or a rocket tier (_card_cost -> _arc_cost)
 	var ck: String = _card_key()
 	var want_hub: bool = ck in HUB_KEYS
+	if _optional_hop(os_, d):  # Ochre 10%/25%: the card says "Fly to new bases", a player takes that trip
+		want_hub = true
+		arc_turn = true
 	if os_.rocket_unlocked() and (ck == "rocket_tier" or (want_hub and nf + 2 > RocketTiers.hub_limit())):
 		# The rocket's next tier (it reaches the next hub).
 		if _at_base(p) and RocketTiers.blocker() == "" and RocketTiers.upgrade():
@@ -1398,7 +1444,7 @@ func _arc(p: Patch) -> bool:
 			_stopping = true
 			_stop_run("ending played (one planet)")
 			return true
-	if str(d.get("key", "")) == "planets_landed" and Homeward.drive() >= 5 and SystemMap.launch_blocker(world, 1) != "" and not DevHooks.has("past-exit"):
+	if str(d.get("key", "")) in LAND_KEYS and Homeward.drive() >= 5 and SystemMap.launch_blocker(world, 1) != "" and not DevHooks.has("past-exit"):
 		# [v6pace] The drive is the planet's leave point. If the launch itself stays blocked (the next
 		# planet's reach, the rocket's state), say why and end the pacing run with its report.
 		if _now() - float(_report.get("drive_5_s", _now())) > 120.0:
@@ -1406,7 +1452,7 @@ func _arc(p: Patch) -> bool:
 			_stopping = true
 			_stop_run("drive-built")
 			return true
-	if str(d.get("key", "")) == "planets_landed" and Homeward.drive() >= 5 and SystemMap.launch_blocker(world, 1) == "":
+	if str(d.get("key", "")) in LAND_KEYS and Homeward.drive() >= 5 and SystemMap.launch_blocker(world, 1) == "":
 		_exit_done = true
 		_mark("planet_exit_s")
 		print("[arc] %.1f min  PLANET EXIT: launch onward  %s  earned=%.0f" % [_now() / 60.0, _planet_line(),
@@ -1420,8 +1466,16 @@ func _arc(p: Patch) -> bool:
 	return false
 
 
+## [todo-guide] The goal after the drive is "Fly to another planet" (data/goals.json home_land_1,
+## key planets_visited; it was planets_landed). With only the old key the bot stood on that card for
+## the rest of every run (15+ min QUIET in the clarity log) instead of ending or launching.
+const LAND_KEYS: Array[String] = ["planets_landed", "planets_visited"]
+
+
 func _manage(p: Patch) -> void:
 	_log_card()
+	if _q02:
+		_q02.tick()  # [q02]
 	_paint_zones()
 	_campaign(p)
 	if world.get("hub") != null and int(world.hub.level) != _hub_level_seen:
@@ -1527,6 +1581,8 @@ func _shopping_list() -> Dictionary:
 				out["trip"] = true
 	if _pace_upgrade() != "":
 		out["trip"] = true  # [pace]
+	if _q02 and _q02.free and _q02.any_affordable():
+		out["trip"] = true  # [q02] a free spender walks back for anything he can pay for
 	var up: String = _best_upgrade(float(out["reserve"]), float(out.get("hub_save", 0.0)) <= 0.0)
 	if up != "" and (_goal_upgrade() != "" or Economy.upgrade_cost(up).to_float() * 3.0 < cubes):
 		out["trip"] = true
@@ -1535,6 +1591,8 @@ func _shopping_list() -> Dictionary:
 
 func _shop(want: Dictionary) -> void:
 	var fleet: Fleet = world.fleet
+	if _q02 and _q02.free:
+		_q02.free_pass()  # [q02] the cheapest affordable thing first, until nothing is affordable
 	# 0) [onboard] The Signal Tower: the first tier right away (WREN), later tiers with the base level.
 	var tower: SignalTower = world.get_node_or_null("SignalTower") as SignalTower
 	if tower and SignalTower.tier() < mini(SignalTower.max_tier(), maxi(1, int(GameState.world.get("hub_level", 1)))) \
@@ -1942,6 +2000,16 @@ func _arc_cost() -> Dictionary:
 		_saving_arc = true
 		return Hub.far_cost(nf)
 	return {}
+
+
+## [guide] A planet-percent card whose advice is to fly on and wake more bases (Ochre's
+## ochre_power / ochre_exit; HubPurpose._card_says_it hands such a trip to the card). The trip is
+## optional for a player, but without it the bot cleaned 1% -> 10% by hand on one card for 40+ min.
+func _optional_hop(os_: OrbitSites, d: Dictionary) -> bool:
+	if os_.purpose == null or not (str(d.get("id", "")) in ["ochre_power", "ochre_exit"]):
+		return false
+	var pl: String = os_.purpose.planet
+	return not HubPlan.at_limit(pl) and HubPlan.next_site(pl) > 0
 
 
 ## The stats the card's hub steps read (data/objectives.json hub_fly_N, hub_wake_N).
@@ -2486,6 +2554,8 @@ func write_report() -> void:
 	_report["ignored_pieces"] = _ignore_piece.size()
 	_report["campaign_min"] = AutoplayCampaign.timeline_min()  # [beat] milestones across stages
 	_report["district"] = str(world.get("district_name"))
+	if _q02:
+		_report["q02"] = _q02.report()  # [q02]
 	var path: String = ProjectSettings.globalize_path("res://screenshots/autoplay_report.json")
 	if DevHooks.get_s("save-dir", "") != "":  # [orbC] parallel staged runs keep their own report
 		path = path.replace(".json", "_%s.json" % DevHooks.get_s("save-dir", "").validate_filename())

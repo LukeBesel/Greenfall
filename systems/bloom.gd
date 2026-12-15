@@ -12,6 +12,9 @@ const PATH: String = "res://data/bloom.json"
 const CHECK_S: float = 2.0
 
 static var _cfg: Dictionary = {}
+## [GF-154] What the Seed Ark paid since its last notice ({currency: amount}), so the notice names
+## the gift instead of "drops a gift".
+static var ark_paid: Dictionary = {}
 
 var world: Node
 var _t: float = 0.0
@@ -110,11 +113,12 @@ static func check(m: Dictionary, held_finale: bool = false) -> Array[String]:
 	return out
 
 
-static func _pay(reward: Dictionary, mult: float) -> String:
+static func _pay(reward: Dictionary, mult: float, paid: Dictionary = {}) -> String:
 	var bits: Array[String] = []
 	for k: String in reward:
 		var amt: float = round(float(reward[k]) * mult)
 		GameState.add_currency(k, BigNum.from_float(amt))
+		paid[k] = float(paid.get(k, 0.0)) + amt
 		bits.append(L10nFmt.amount(k, amt, true))  # [i18n2]
 	return "  ".join(bits)
 
@@ -172,7 +176,7 @@ static func ark_step() -> int:
 		st["start"] = float(st["start"]) + ark_target(w)
 		st["wave"] = w + 1
 		var a: Dictionary = cfg().get("seed_ark", {})
-		_pay(a.get("reward", {}), pow(float(a.get("reward_growth", 1.35)), w))
+		_pay(a.get("reward", {}), pow(float(a.get("reward_growth", 1.35)), w), ark_paid)
 		GameState.inc_stat("ark_waves")
 		n += 1
 	return n
@@ -290,12 +294,21 @@ func _report_waves() -> void:
 		return
 	if waves == 0 and not _wave_notice:
 		return
-	var w: int = int(ark_state()["wave"])
-	EventBus.toast.emit(tr("Seed Ark wave %d planted across Verdance. The Cradle drops a gift. Next wave: %d blooms.") % [w, ark_target(w)], "story")
+	EventBus.toast.emit(ark_notice(), "story")
 	Audio.play("fanfare", 1.1, -8.0)
 	if not _wave_notice and world and world.get("wren") != null:
 		world.wren.say("ark_wave", 1.0, true)
 	_wave_notice = false
+
+
+## [GF-154] The Seed Ark's notice, naming every gift paid since the last one ("+5.3K cubes"), then
+## clearing the tally.
+static func ark_notice() -> String:
+	var w: int = int(ark_state()["wave"])
+	var text := TranslationServer.translate("Seed Ark wave %d planted across Verdance. The Cradle drops a gift. Next wave: %d blooms.") % [w, ark_target(w)]
+	var gift := _reward_text(ark_paid)
+	ark_paid = {}
+	return text + ("  " + gift if gift != "" else "")
 
 
 func _celebrate(id: String) -> void:

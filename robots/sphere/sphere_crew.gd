@@ -122,6 +122,9 @@ var _near_n: int = 0
 ## Site buildings (SphereObstacles): key -> circles [[dir, radius_m], ...]; cells under them.
 var _site_obs: Dictionary = {}
 var _yard_walls := {}  # hub cell -> obstacle lookup independent of Lumi's position
+## [perf] Each key's blocked cells (SphereObstacles.blocked_cells of its circles), kept so a new town's
+## buildings do not make every other site's cells again (8-16 ms in the frame a town finished).
+var _site_blocked: Dictionary = {}
 var blocked: Dictionary = {}  # cell -> true
 ## Near bales as real JunkCubes (only with visuals).
 var bale_view: SphereBales
@@ -1423,11 +1426,15 @@ func set_obstacles(key: Variant, circles: Array) -> void:
 	_yard_walls.clear()
 	if circles.is_empty():
 		_site_obs.erase(key)
+		_site_blocked.erase(key)
 	else:
 		_site_obs[key] = circles
+		_site_blocked[key] = SphereObstacles.blocked_cells(grid, circles, -2.0)  # inflated: routes keep 2 m off walls
 	blocked.clear()
 	for k: Variant in _site_obs:
-		for c: int in SphereObstacles.blocked_cells(grid, _site_obs[k], -2.0):  # inflated: routes keep 2 m off walls
+		if not _site_blocked.has(k):
+			_site_blocked[k] = SphereObstacles.blocked_cells(grid, _site_obs[k], -2.0)
+		for c: int in _site_blocked[k]:
 			blocked[c] = true
 	_pocket.clear()  # [g11] the buildings changed
 	_obs_t = INF  # refresh the swarm's list on the next tick

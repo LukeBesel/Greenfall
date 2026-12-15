@@ -35,9 +35,13 @@ func test_narrow_radio_clears_currency_dock_actor_and_objective() -> void:
 	var rect := await _show(view, "Repariere die alte Werkbank. Im Schrott sind Teile für einen Funkturm.")
 	assert_false(rect.intersects(Rect2(0, 0, 230, 98)))
 	assert_false(rect.intersects(Rect2(531, 24, 300, 260)))
-	assert_false(rect.intersects(Rect2(275, 304, 302, 176)))
 	assert_false(rect.intersects(Rect2(375, 190, 104, 120)))
 	assert_true(Rect2(Vector2.ZERO, view).encloses(rect))
+	# [GF-152] The line stays at the bottom at every size; the tool dock under it steps aside while
+	# the line is up (Hotbar.radio_active), so it no longer jumps to the top left.
+	assert_gt(rect.end.y, view.y * 0.6, "the line stays at the bottom")
+	if Subtitles.current == subs:
+		assert_true(Hotbar.radio_active(), "the dock knows to step aside")
 
 
 func test_widescreen_keeps_short_toast_left_of_the_action() -> void:
@@ -55,7 +59,8 @@ func test_resize_reflows_a_live_message() -> void:
 	var narrow := subs.pill().get_global_rect()
 	assert_lt(narrow.size.x, wide.size.x)
 	assert_lt(narrow.end.x, 380.0)
-	assert_lt(narrow.end.y, 304.0)
+	assert_gt(narrow.end.y, 480.0 * 0.6, "[GF-152] still at the bottom after the resize")
+	assert_lte(narrow.end.y, 480.0)
 
 
 func test_cinematic_caption_remains_centred() -> void:
@@ -76,7 +81,7 @@ func test_large_type_pages_before_the_radio_covers_the_dock() -> void:
 	for part: Dictionary in subs._queue:
 		complete += " " + str(part["text"])
 	assert_eq(complete, text)
-	assert_lt(rect.end.y, 304.0)
+	assert_lte(rect.end.y, 480.0, "[GF-152] at the bottom, inside the view")
 	assert_lt(rect.end.x, 375.0)
 	Settings.subtitle_size = old
 

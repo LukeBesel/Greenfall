@@ -409,7 +409,7 @@ func test_gantry_repair_precedes_the_tower_request_or_fast_purchase(buy_early: b
 	assert_true(read_frame, "the pilot learns what the crane actually repaired")
 	assert_false(cut_in)
 	assert_eq(heard.size(), 1)
-	assert_string_contains(" ".join(heard), "wind" if buy_early else "Boost the tower")
+	assert_string_contains(" ".join(heard), "fewer of your words" if buy_early else "Boost the tower")
 
 
 func test_gantry_continue_waits_for_an_affordable_tower_and_remembers_the_line() -> void:

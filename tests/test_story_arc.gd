@@ -790,8 +790,10 @@ func test_map_shows_the_tool_for_current_return_work_and_retires_it_after_paymen
 		survey.destination = ""
 		g.quiet = true
 		(yard.orbit.sites.sm as ReturnSurvey).fraction = g.target_of(i)
-		Homeward.hud_override = g.target_of(i)  # [todo-qa] Goals.planet_pct reads the held HUD % first (main line merge)
+		var held := Homeward.hud_override
+		Homeward.hud_override = g.target_of(i)  # Goals.planet_pct reads the held HUD % in checks
 		assert_eq(g.check(), i)
+		Homeward.hud_override = held
 		map._refresh_progress()
 		assert_false(map.read_progress().planet.contains(hint), "restore the signal after the survey")
 

@@ -310,7 +310,7 @@ func _beat_memory() -> bool:
 		model.set_happy(1.0)
 	Audio.film_cue("chime", 1.2, -8.0)
 	c.caption(tr("Bloom Core  25%"))
-	c.wren(tr("There. The signal holds now. I can hear you clearly, Lumi."), 1)
+	c.wren(tr("There. Your core is a quarter full, Lumi. I can see your glow from up here."), 1)  # GF-034: clarity belongs to the tower tiers, not the core
 	if await c.hold(4.6):
 		await c.end()
 		return true

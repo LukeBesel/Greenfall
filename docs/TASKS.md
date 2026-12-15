@@ -36,6 +36,12 @@ The December 12 [Fabricator and wallet pass](VISUAL_AUDIT.md) cleared 2,119 test
 
 Juno is the name Lucas chose for Lumi’s companion. Follow the [latest Juno, music and salvage directions](LUCAS_PLAN.md#juno-and-the-waterfront--latest-direction). Preserve existing save IDs.
 
+## December 15 sound pass (branch game/todo-sound)
+
+Signed off GF-036, 037, 107-112, 115, 123, 125 and 127 in LUCAS_PLAN.md with their evidence. Changes: a WREN line pool said in full stays quiet (no restart), Juno's upgrade button and four refusals used sound names that do not exist and were silent (`tests/test_sound_names.gd` now guards every `Audio.play` name), sprout pops by Lumi are at most one per 8 s (35 to 7 a minute on green ground), and every CD message carries the artist's first bio sentence. Measured, not heard.
+
+Still open: GF-114 (13 artists, the brief says about 6-8; trimming the cast is Lucas's call), GF-140 (bird flapping glitch is visual and needs a rendered look). `--walk-treasures` fails on the base commit too: the treasure pickup line now points at the Codex instead of Pause > Keepsakes, and the CD-kept reload check loses the outlined hex.
+
 ## December 13 checks
 
 Godot 4.7.2 passed 361 tests with 8,223 assertions in 15 focused suites. The headless runs used fresh data directories. The visual checks used separate copies of earned saves.

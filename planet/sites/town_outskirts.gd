@@ -193,6 +193,7 @@ func build() -> void:
 	var half: float = CityLayout.PITCH * 0.5 - CityLayout.ROAD_W * 0.5 - CityLayout.WALK_W
 	var lots: int = 0
 	for bx: int in range(-n, n + 1):
+		await BuildBudget.check("town:outskirts plan")  # [perf] a row of lots at a time (the whole plan was 40-60 ms of one play frame)
 		for bz: int in range(-n, n + 1):
 			var c := Vector2(bx, bz) * CityLayout.PITCH
 			var rect := Rect2(c - Vector2(half, half), Vector2(half, half) * 2.0)

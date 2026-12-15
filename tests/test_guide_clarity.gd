@@ -283,7 +283,7 @@ func test_task_completion_only_keeps_the_result_and_progress_flash() -> void:
 		card._process(0.01)
 		assert_eq(card._title.text, step_title)
 		assert_eq(card._pic.kind, Currencies.local_icon() if bonus else step_icon)
-		assert_eq(card._count.text, tr("PERFECT BALE  %s") % "+40" if bonus else tr("DONE"))
+		assert_eq(card._count.text, tr("PERFECT BALE  %s") % Currencies.local_amount(40, "", true) if bonus else tr("DONE"))  # [GF-154] names its money
 		assert_true(card._count.visible)
 		assert_eq(card._hint_now, "")
 		assert_eq(card._hint.text, "")

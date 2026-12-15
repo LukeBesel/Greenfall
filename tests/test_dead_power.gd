@@ -278,3 +278,19 @@ func test_restored_kit_lights_follow_their_rotated_planet_sites() -> void:
 				assert_true((lights[0] as OmniLight3D).position.is_equal_approx(second))
 			parent.visible = false
 			assert_false(last.is_visible_in_tree(), "the light switches off with its restored group")
+
+
+## [claude Q03] A light freed while its flicker runs (the town rebuilt or let go while the tween
+## waits): PowerFx stepped it with `l is Light3D`, a script error on a freed instance (63 of them in
+## a Q03 census run that restored the bases one after another). It is passed over.
+func test_a_light_freed_mid_flicker_is_passed_over() -> void:
+	var gone := OmniLight3D.new()
+	var kept := OmniLight3D.new()
+	kept.light_energy = 2.0
+	add_child_autofree(kept)
+	var lights: Array = [gone, kept]
+	gone.free()
+	PowerFx._step([], lights, 0.5)
+	PowerFx.set_power([], lights, true)
+	assert_almost_eq(kept.light_energy, 2.0, 0.001, "the live light still follows the power")
+	assert_true(kept.visible)

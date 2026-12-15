@@ -401,3 +401,13 @@ func test_director_background_gaps_and_cd_player() -> void:
 	assert_eq(d.current(), "", "off: back to the quiet between songs")
 	assert_gt(d.gap_left, 0.0)
 	d.set_context("none")
+
+
+## [GF-114] The CD message says who the artist are: the first sentence of their bio.
+func test_cd_message_carries_the_artist_blurb() -> void:
+	var blurb := Tunes.artist_blurb("sunbaked")
+	assert_true(blurb.begins_with("The hardest-working band"), blurb)
+	assert_false(blurb.contains(". "), "one sentence")
+	assert_string_contains(Tunes.discovery_text("sunbaked"), blurb)
+	assert_string_contains(Tunes.first_cd_text("sunbaked"), blurb)
+	assert_eq(Tunes.artist_blurb("no_such_song"), "")

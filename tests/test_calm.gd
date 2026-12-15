@@ -103,3 +103,16 @@ func test_beep_gate_shares_one_slot() -> void:
 	assert_true(BeepGate.take("bot", 8.0))
 	assert_false(BeepGate.take("bot", 8.0), "a second bot right after: silent")
 	assert_true(BeepGate.take("other", 8.0), "slots are separate")
+
+
+## [GF-036] A pool she has said in full stays quiet: the night line does not come back every night.
+func test_wren_line_never_repeats_after_pool_is_used() -> void:
+	var w := Wren.new()
+	add_child_autofree(w)
+	w.lines = {"night": [["One night line.", "Another night line."]]}
+	w._cooldown = 0.0
+	for i: int in 6:
+		w.say("night", 1.0, true, {}, 0)  # stage_override: no tower needed, the ark's relay
+	var texts: Array = w._queue.map(func(l: Dictionary) -> String: return str(l["text"]))
+	assert_eq(texts.size(), 2, "each line once, then silence")
+	assert_ne(texts[0], texts[1], "two different lines")

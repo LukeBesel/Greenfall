@@ -7,7 +7,7 @@ extends RefCounted
 ##      tools/seed_walk.gd): the counter the goal reads must move when the player does the thing.
 ##        stat   "Pick up 15 pieces of trash"  hold the scoop button at junk     -> junk_scooped
 ##        stat   "Empty your chest in the bin" walk (move key) into the bin      -> junk_dumps
-##        earned "Earn 1,000 cubes"            the bin pays                      -> cubes_earned_total
+##        earned "Make 1,000 cubes"            the bin pays                      -> cubes_earned_total
 ##        upgrade "Chest Size level 3"         E at the bench, click Buy on the card -> level, upgrades_bought
 ##        stat   "Pet a stray cat"             E by a cat (when one is about)    -> cats_petted
 ##      (robots, base levels,
@@ -134,7 +134,7 @@ static func _dump(so: SliceOrbit, w: Node, p: Patch, gl: Goals) -> void:
 	var e1: float = BigNum.from_serialized(GameState.stats.get("cubes_earned_total", [0.0, 0])).to_float()
 	_check(float(GameState.stats.get("junk_dumps", 0.0)) > d0, "stat: walking into the bin counts junk_dumps (\"Empty your chest in the bin\")")
 	_check(e1 > e0, "earned: the bin's cubes count toward lifetime cubes (%.0f -> %.0f)" % [e0, e1])
-	_check(gi < 0 or gl.value_of(gi) > v0, "earned: \"Earn 1,000 cubes\" moves")
+	_check(gi < 0 or gl.value_of(gi) > v0, "earned: \"Make 1,000 cubes\" moves")
 
 
 ## upgrade: E at the bench opens it; a click on the Chest Size card's Buy button buys a level.

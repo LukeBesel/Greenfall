@@ -60,6 +60,7 @@ func build(p_world: Node3D) -> void:
 	AssetLib.tracing = DevHooks.has("load-report") or DevHooks.has("record-preload")  # [v5load] blocking model loads, to the end of the build
 	AssetLib.traced.clear()
 	var ck_task: int = BuildBudget.add_task(FaunaSounds.crickets_loop, "crickets") if BuildBudget.active() else -1  # [v5load] the cricket bed's synthesis (pure maths)
+	var ns_task: int = BuildBudget.add_task(FaunaNativeSounds.synth_ahead, "native sounds") if BuildBudget.active() else -1  # [perf] the wildlife calls' synthesis (pure maths, 420 ms), off the main thread
 	var preload_n: int = OrbitPreload.start()  # [orbE] junk models load on threads while the planet builds
 	# The planet: --orbit-planet=<id>, else the saved one, else Verdance. Its size is data (GlobeSpec).
 	var home_pid: String = str(Homeward.planet_def(maxi(Homeward.current_planet(), 0)).get("id", "verdance"))  # [orbD] a new world after an interplanet flight
@@ -227,8 +228,11 @@ func build(p_world: Node3D) -> void:
 	BuildBudget.lap("orbit codex")
 	await BuildBudget.check("orbit codex")  # [orbE]
 	await BuildBudget.join(ck_task)  # [v5load]
+	await BuildBudget.join(ns_task)  # [perf]
+	FaunaNativeSounds.ensure()  # [perf] registered here (made on the worker), not in the first hub's Fauna.setup
 	if BuildBudget.active():
 		await FaunaModels.prewarm()  # [v5load] the animals' procedural meshes, before the hub frame makes the wildlife
+		await BaseCharacter.prewarm()  # [perf] the bases' builder scripts (60-100 ms each at a town's first build)
 		StorySfx.ensure()  # [v6qa] the eggs' synthesised sounds (40 ms): behind the loader, not at the first hub switch (a save loaded between hubs)
 		await BuildBudget.check("story sfx")
 	_build_story()
@@ -1253,7 +1257,7 @@ func repair_bench() -> void:
 		set_input(true)
 		GameState.inc_stat("bench_repaired")
 		Audio.play("chime", 1.0, -4.0)
-		EventBus.toast.emit(tr("Workbench fixed! Press %s at it to buy upgrades.") % Settings.glyph("interact"), "info"))  # [v9a] the key glyph, not a fixed E
+		EventBus.toast.emit(KeyText.fill(tr("Workbench fixed. Press %s at it to build with your cubes."), ["interact"]), "info"))  # [v9a] the key glyph, not a fixed E
 
 
 func open_codex(tab: String = "") -> void:

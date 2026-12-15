@@ -193,3 +193,25 @@ func test_size_presets() -> void:
 	Settings.subtitle_size = s0
 	Settings.text_scale = t0
 	Settings.ui_scale = u0
+
+
+## [GF-152] Heavy glitch only on redacted text: the marked span breaks up, the readable words never
+## change, and every frame of it is as wide as the label allows for.
+func test_heavy_glitch_only_inside_marked_spans() -> void:
+	var gm: Array = Subtitles.glitch_mask("I will guide you [glitch]ho—[/glitch]")
+	var chars: String = gm[0]
+	var mask: Array = gm[1]
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7
+	var broke: bool = false
+	for k: int in 40:
+		var f: String = Subtitles.noise_text(chars, mask, rng)
+		assert_eq(f.length(), chars.length(), "one character for one character")
+		assert_eq(f.substr(0, 17), "I will guide you ", "the readable words never scramble")
+		for i: int in range(17, f.length()):
+			assert_true(f[i] == chars[i] or Subtitles.HEAVY_NOISE.contains(f[i]), "a redacted letter is itself or static")
+		if f != chars:
+			broke = true
+	assert_true(broke, "the redacted span does break up")
+	var clean: Array = Subtitles.glitch_mask("Nothing grows in the trash. The Settlers sleep, and we wait.")
+	assert_eq(Subtitles.noise_text(clean[0], clean[1], rng), clean[0], "a line with no marked span is never touched")

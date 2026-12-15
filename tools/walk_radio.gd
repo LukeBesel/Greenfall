@@ -68,7 +68,13 @@ static func run_dev(p_so: SliceOrbit) -> void:
 		_check(hid >= 0, "the CD's hex is saved (%d)" % hid)
 		var far: float = WalkHome.p.global_position.distance_to(spot)
 		EventBus.hex_cleaned.emit(hid, WalkHome.w.field.hex_center(hid), BigNum.new(0.0))
+		# The song waits for a WREN line still on the radio to end (GF-120: the opening brief is longer
+		# since the story pass), then starts: up to 12 s, the card checked as soon as it plays.
 		await tree.create_timer(2.0).timeout
+		for k: int in 40:
+			if Tunes.now_playing() == song:
+				break
+			await tree.create_timer(0.25).timeout
 		_check(Tunes.first_cd_found() and Tunes.now_playing() == song, "its hex comes clean with Lumi %.0f m away: the CD flies to him and Sunbaked plays ('%s')" % [far, Tunes.now_playing()])
 		_check(cdf0.get_node_or_null("FirstCdCard") != null and "Juno" in cdf0.first_card_text, "and the card shows")
 		_check(not (await _disc(1)).is_finite() and not CdFinds.pending().keys().any(func(k: Variant) -> bool: return str(k).begins_with(CdFinds.FIRST_KEY)), "no CD is left behind")
