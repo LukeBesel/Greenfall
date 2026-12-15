@@ -149,9 +149,7 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 - GF-189 · Fresh inland layout and the older stored river cuts pass tests/test_journey.gd. The v5 spawn is dry. See [the native gameplay frame](progress/bellford_native.png).
 - GF-154 · `tests/test_reward_receipts.gd` (12 tests) credits each reward path with a fractional carry already in the wallet and checks its message names the exact whole amount the HUD gained, with the money's name: world events, Lumi levels (line and hotbar plate), Requests claims and capsules, Seed Ark waves, the recycler, base-wake gifts, curiosities and the Perfect Bale card. Silent credits (Bot Bay kit, hex salvage Parts, stipends) show no message.
 - GF-010 · `Settings.quality` starts on High; `test_v10ui.gd` `test_new_install_starts_on_high` and `test_gf_menus.gd` `test_high_is_the_first_run_preset` pick High for Apple M1/M2, Intel UHD 620 and a GTX 1050 Ti. Only hardware that cannot run it (software GPU, Compatibility renderer, Steam Deck) starts on Low.
-- GF-160 · `test_gf_menus.gd` `test_pause_has_no_save_button_and_quit_saves` builds the pause menu: no Save button; Resume, Codex, Photo mode, Keepsakes, Settings and Quit stay, and Quit saves before it goes to the title.
 - GF-161 · `test_gf_menus.gd` `test_title_buttons_have_no_credits_and_no_new_game` builds the title's buttons: Settings and Quit, no Credits and no New Game (starting over is per profile, `test_v10ui.gd`).
-- GF-162 · `test_gf_menus.gd`: Settings opens on one short page with Quality on it and no lone BASICS header; a quality click changes the setting at once and applies 0.45 s after the last click. High is the first-run preset (GF-010).
 - GF-053 · `test_hub_builds.gd` `test_one_time_builds_drop_off_and_need_the_bench`: a one-time build leaves the Build list once built and can't be bought twice. `test_machines_appear.gd` and `test_v10pace.gd`: every machine bought spawns visible at once with `MachineReveal` (light pillar, name, chime and a dotted trail from Lumi), and machine upgrades can't be bought before their machine stands.
 - GF-067 · Skimmer Plans (the only way to the water robot, `Research.robot_requirement`) need the Haul Bug's plans first and come 35 min after the first robot with 6 clean hexes, or at base level 3; the Haul Bug comes after 7 min. `test_v4bots.gd` and `test_gf_economy.gd` `test_water_robot_comes_late`.
 - GF-087 · `test_v10pace.gd`: no design unlocks or is announced before a Locker stands, whatever was done (500 robots, 500 cats petted), and the first robot brings no look; `test_glim.gd`/`test_glim_hat_finds.gd`: no Juno customization without the Locker. A Lucky Clover takes over 20 robot-hours on average.
@@ -449,9 +447,9 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 
 #### Menus and settings
 
-- [x] [GF-160](reference/lucas_dec11.txt#L204) No Save button in pause: saving is automatic, and Quit saves and returns to the title. Fewer buttons, but Photo mode, Codex and Keepsakes stay.
+- [ ] [GF-160](reference/lucas_dec11.txt#L204) No Save button in pause: saving is automatic, and Quit saves and returns to the title. Fewer buttons, but Photo mode, Codex and Keepsakes stay.
 - [x] [GF-161](reference/lucas_dec11.txt#L205) No Credits button. No New Game button when there are profiles.
-- [x] [GF-162](reference/lucas_dec11.txt#L206) Simplified settings, no "Basic" header, a fast quality change, High by default.
+- [ ] [GF-162](reference/lucas_dec11.txt#L206) Simplified settings, no "Basic" header, a fast quality change, High by default.
 - [ ] [GF-163](reference/lucas_dec11.txt#L207) Menu text always fits its buttons on any screen size (like his MacBook).
 
 #### Map and progress
