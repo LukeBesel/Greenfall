@@ -187,9 +187,11 @@ func at_verdance_limit() -> bool:
 func upgrade() -> bool:
 	var st := state(planet_id)
 	var price := upgrade_cost()
-	if not st.built or price.is_empty() or at_verdance_limit() or not GameState.spend_all(price):
+	if not st.built or price.is_empty() or at_verdance_limit() or not _quietly(GameState.spend_all.bind(price)):
 		return false
+	# As with an order: the arm is fitted before anyone hears the wallet move.
 	st["level"] = level() + 1
+	_announce(price)
 	if is_instance_valid(model):
 		model.set_level(level())
 	return true
