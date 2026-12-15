@@ -109,6 +109,13 @@ static func site_kit(id: String) -> String:
 	return str(defaults().get("site_kit", "towns"))
 
 
+## [GF-057] Junk right up to every far base's landing pad on a prefab planet (the entry's
+## "far_pad_junk"; towns planets always do it through their start yard keep-out). Off, the far
+## pads clear every cell within 60 m (Ochre: its raised ground disc would bury pieces).
+static func far_pad_junk(id: String) -> bool:
+	return has(id) and bool((all()[id] as Dictionary).get("far_pad_junk", false))
+
+
 static func uses_towns(id: String) -> bool:
 	return site_kit(id) == "towns"
 

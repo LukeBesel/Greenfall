@@ -184,6 +184,7 @@ func test_chatter_is_rare_and_spaced() -> void:  # [onboard]
 		wren._queue.clear()
 		wren._cooldown = 0.0
 		wren._chatter_t = 0.0
+		GameState.flags.erase("wren_used_night_2")  # GF-036: a spent pool is silent; measure the rate alone
 		wren.say("night", 1.0)  # [v4calm] hex_clean is muted now
 		n += wren._queue.size()
 	assert_between(n, 40, 110, "about a third of the old rate")
@@ -210,6 +211,34 @@ func test_no_repeats_until_pool_exhausted() -> void:
 	for q: Dictionary in wren._queue:
 		seen[q["text"]] = true
 	assert_eq(seen.size(), pool.size())
+
+
+## GF-036: a line that has played once never plays again, even after its pool is spent.
+func test_a_spent_pool_stays_silent() -> void:
+	GameState.flags["signal_tower"] = 3
+	var pool: Array = wren.lines["night"][2]
+	for i: int in pool.size() + 3:
+		wren.say("night", 1.0, true)
+	assert_eq(wren._queue.size(), pool.size(), "each line once, then nothing")
+
+
+## GF-034: each tower raise after the first has its own line, clearer each time, none repeated.
+func test_each_tower_raise_has_its_own_clearer_line() -> void:
+	var heard: Array = []
+	for t: int in [1, 2, 3, 4]:
+		GameState.flags["signal_tower"] = t
+		wren._queue.clear()
+		wren.on_signal_raised(t)
+		assert_eq(wren._queue.size(), 1, "one line at tier %d" % t)
+		heard.append(str(wren._queue[0]["text"]))
+	var ups: Array = wren.lines["signal_up"]
+	assert_eq(heard[1], tr(str(ups[0][0])))
+	assert_eq(heard[2], tr(str(ups[1][0])))
+	assert_eq(heard[3], tr(str(ups[2][0])))
+	var unique: Dictionary = {}
+	for h: String in heard:
+		unique[h] = true
+	assert_eq(unique.size(), 4, "no raise repeats a line")
 
 
 func test_vars_formatted() -> void:

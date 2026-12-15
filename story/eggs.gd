@@ -109,7 +109,7 @@ func _setup_globe(data: Dictionary) -> void:
 	for s: Dictionary in Outposts.plan_cells(self, f, frame_cells, {}, hub_index):  # keep off the outpost slabs
 		avoid.append(s["pos"] as Vector3)
 	await BuildBudget.check("eggs:outposts")
-	var plan: Array[Dictionary] = plan_spots_cells(self, f, frame_cells, ids, defs, avoid, f.seed_value + 9091 + hub_index * 31)
+	var plan: Array[Dictionary] = await plan_spots_cells_async(self, f, frame_cells, ids, defs, avoid, f.seed_value + 9091 + hub_index * 31)  # [perf] an egg a slice
 	if "vending" in ids and PlanetCfg.current_or() == "verdance" and so is SliceOrbit:
 		var globe := (so as SliceOrbit).globe
 		var site: SitePrefab = globe.site_manager.prefab(hub_index) if globe and globe.site_manager else null
@@ -187,6 +187,29 @@ func _move_road_vending(town: VerdanceSite, f: SphereField, plan: Array[Dictiona
 ## plan_spots for a globe hub region, in `frame`'s local metres (+Y up): open, clean-able land away
 ## from the yard, wrecks, heaps, water and each other. Deterministic per hub.
 static func plan_spots_cells(frame: Node3D, f: SphereField, cells: PackedInt32Array, ids: Array[String], all_defs: Dictionary, avoid: Array[Vector3], seed_v: int) -> Array[Dictionary]:
+	var st: Dictionary = _spots_begin(frame, f, cells, avoid, seed_v)
+	if st.is_empty():
+		return []
+	for egg_id: String in ids:
+		_spots_egg(st, frame, f, egg_id, all_defs)
+	return st["out"]
+
+
+## [perf] plan_spots_cells over frames under a budget (a hub switch in play: the whole plan was
+## 40-45 ms of one frame), one egg a slice. The same calls in the same order: the same spots.
+static func plan_spots_cells_async(frame: Node3D, f: SphereField, cells: PackedInt32Array, ids: Array[String], all_defs: Dictionary, avoid: Array[Vector3], seed_v: int) -> Array[Dictionary]:
+	var st: Dictionary = _spots_begin(frame, f, cells, avoid, seed_v)
+	if st.is_empty():
+		return []
+	for egg_id: String in ids:
+		await BuildBudget.check("eggs:plan")
+		if not is_instance_valid(frame) or not frame.is_inside_tree():
+			return st["out"]
+		_spots_egg(st, frame, f, egg_id, all_defs)
+	return st["out"]
+
+
+static func _spots_begin(frame: Node3D, f: SphereField, cells: PackedInt32Array, avoid: Array[Vector3], seed_v: int) -> Dictionary:
 	var r := RandomNumberGenerator.new()
 	r.seed = seed_v
 	var used: Array[Vector3] = avoid.duplicate()
@@ -196,47 +219,54 @@ static func plan_spots_cells(frame: Node3D, f: SphereField, cells: PackedInt32Ar
 		if f.hex_hub[c] == 0 and not f.is_water(c):
 			hexes.append(c)
 	if hexes.is_empty():
-		return out
+		return {}
 	var lms: Array[Vector3] = []
 	for lm: Dictionary in f.landmarks:
 		lms.append(frame.to_local(lm["pos"]))
-	for egg_id: String in ids:
-		var d: Dictionary = all_defs[egg_id]
-		var n_parts: int = int(d.get("parts", 1))
-		var has_final: bool = d.has("final")
-		var min_r: float = maxf(15.0, float(d.get("min_spawn_dist", 0.0)))
-		for part: int in n_parts + (1 if has_final else 0):
-			var best := Vector3.INF
-			var best_hex: int = -1
-			for attempt: int in 120:
-				var hid: int = hexes[r.randi() % hexes.size()]
-				var c: Vector3 = frame.to_local(f.hex_center(hid))
-				var p: Vector3 = c + Vector3(r.randf_range(-1, 1), 0, r.randf_range(-1, 1)) * f.hex_size * 0.6
-				var wp: Vector3 = f.terrain.ground(frame.to_global(p).normalized())
-				if f.hex_at(wp) != hid or Vector2(p.x, p.z).length() < min_r or f.ground_height(hid, wp) > 0.05:
-					continue
-				if f.keep_out.is_valid() and bool(f.keep_out.call(wp.normalized())):
-					continue  # [v3city] not inside a town building or a parked wreck
-				var min_d: float = 9.0 if attempt < 70 else 5.0
-				var clash: bool = false
-				for u: Vector3 in used + lms:
-					if Vector2(u.x - p.x, u.z - p.z).length() < min_d:
-						clash = true
-						break
-				if clash:
-					continue
-				var tr_: TargetReach = TargetReach.for_field(f)  # [v4world] #55: reachable (not walled in, steep or wet)
-				if tr_ and tr_.reach(wp) != "":
-					continue
-				best = frame.to_local(wp)
-				best_hex = hid
-				break
-			if best == Vector3.INF:
+	return {"r": r, "used": used, "out": out, "hexes": hexes, "lms": lms}
+
+
+static func _spots_egg(st: Dictionary, frame: Node3D, f: SphereField, egg_id: String, all_defs: Dictionary) -> void:
+	var r: RandomNumberGenerator = st["r"]
+	var used: Array[Vector3] = st["used"]
+	var out: Array[Dictionary] = st["out"]
+	var hexes: Array[int] = st["hexes"]
+	var lms: Array[Vector3] = st["lms"]
+	var d: Dictionary = all_defs[egg_id]
+	var n_parts: int = int(d.get("parts", 1))
+	var has_final: bool = d.has("final")
+	var min_r: float = maxf(15.0, float(d.get("min_spawn_dist", 0.0)))
+	for part: int in n_parts + (1 if has_final else 0):
+		var best := Vector3.INF
+		var best_hex: int = -1
+		for attempt: int in 120:
+			var hid: int = hexes[r.randi() % hexes.size()]
+			var c: Vector3 = frame.to_local(f.hex_center(hid))
+			var p: Vector3 = c + Vector3(r.randf_range(-1, 1), 0, r.randf_range(-1, 1)) * f.hex_size * 0.6
+			var wp: Vector3 = f.terrain.ground(frame.to_global(p).normalized())
+			if f.hex_at(wp) != hid or Vector2(p.x, p.z).length() < min_r or f.ground_height(hid, wp) > 0.05:
 				continue
-			used.append(best)
-			var yaw: float = atan2(-best.x, -best.z) + r.randf_range(-0.35, 0.35)  # facing back toward the hub
-			out.append({"id": egg_id, "part": part, "final": has_final and part == n_parts, "pos": best, "yaw": yaw, "hex": best_hex})
-	return out
+			if f.keep_out.is_valid() and bool(f.keep_out.call(wp.normalized())):
+				continue  # [v3city] not inside a town building or a parked wreck
+			var min_d: float = 9.0 if attempt < 70 else 5.0
+			var clash: bool = false
+			for u: Vector3 in used + lms:
+				if Vector2(u.x - p.x, u.z - p.z).length() < min_d:
+					clash = true
+					break
+			if clash:
+				continue
+			var tr_: TargetReach = TargetReach.for_field(f)  # [v4world] #55: reachable (not walled in, steep or wet)
+			if tr_ and tr_.reach(wp) != "":
+				continue
+			best = frame.to_local(wp)
+			best_hex = hid
+			break
+		if best == Vector3.INF:
+			continue
+		used.append(best)
+		var yaw: float = atan2(-best.x, -best.z) + r.randf_range(-0.35, 0.35)  # facing back toward the hub
+		out.append({"id": egg_id, "part": part, "final": has_final and part == n_parts, "pos": best, "yaw": yaw, "hex": best_hex})
 
 
 # --- Placement (pure, deterministic) -------------------------------------------------
@@ -1275,7 +1305,7 @@ func found(id: String) -> void:
 	var bits: Array[String] = []
 	for k: String in rew:
 		GameState.add_currency(k, BigNum.from_float(float(rew[k])))
-		bits.append(L10nFmt.reward(k, int(rew[k])))  # [i18n2]
+		bits.append(L10nFmt.amount(k, float(rew[k]), true))  # [i18n2] [GF-154] the HUD's number format ("+1.1K cubes")
 	var pos: Vector3 = world.patch.global_position + OrbitUp.up(world.patch.global_position) * 1.8 if world and world.patch else Vector3.ZERO
 	Vfx.burst("confetti", pos, Color.WHITE, 0.5)
 	Audio.play("sparkle", 1.0, -4.0)

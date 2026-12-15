@@ -427,7 +427,7 @@ static func grant(gift: Dictionary) -> Array[String]:
 		GameState.add_all(pay)
 		if pay.has("cubes"):
 			# TRANSLATORS: a gift of the planet's money: {amount} is a number, {money} the money by name (Cubes, Glass, Salt, Ice, Ingots).
-			out.append(TranslationServer.translate("+{amount} {money}").format({"amount": BigNum.from_float(float(pay["cubes"])).format(), "money": Currencies.local_name()}))  # [planets-money]
+			out.append(TranslationServer.translate("+{amount} {money}").format({"amount": Currencies.have_text(Currencies.local_gain(float(pay["cubes"]))), "money": Currencies.local_name()}))  # [planets-money]
 		if pay.has("parts"):
 			out.append(TranslationServer.translate("+%d Parts") % int(pay["parts"]))
 		if pay.has("seeds"):

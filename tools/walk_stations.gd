@@ -173,6 +173,15 @@ static func _base(so: SliceOrbit, site: int, watch_s: float) -> void:
 	if fy.site() != site:
 		return
 	var hub: int = int(so.sites.sm.sites[site]["cell"])
+	# [todo-qa] A prefab planet's yard is laid out after the landing (FarYard.prefab_layout audits the
+	# base's colliders over several frames), so the bin comes a moment later; a player can't build
+	# before it stands either. Wait for it, as on Verdance's fixed town pads it is there at once.
+	var t_yard: float = 0.0
+	while (fy.depot(site) == null or not (fy.bin_point() is Vector3)) and t_yard < 40.0:
+		await _wait(tree, 0.5)
+		t_yard += 0.5
+	if t_yard > 0.0:
+		print("%s %s: the yard stood %.1f s after the landing" % [TAG, nm, t_yard])
 	var dep: Depot = fy.depot(site)
 	_check(dep != null and dep.is_inside_tree() and fy.bin_point() is Vector3, "%s: the bin and scale stand ready" % nm)
 	# Clear the starter hex before paying for the machines. Only work done
@@ -195,6 +204,11 @@ static func _base(so: SliceOrbit, site: int, watch_s: float) -> void:
 			"%s: the %s is built on its spot for its price (%s)" % [nm, FarYard.title(id), Currencies.cost_text(c)])
 	await _wait(tree, 1.0)
 	var bay: BotBay = BotBay.of(w, str(site))
+	var t_bay: float = 0.0
+	while (bay == null or not bay.is_visible_in_tree()) and t_bay < 40.0:  # [todo-qa] a stage rebuild lays the prefab yard out again
+		await _wait(tree, 0.5)
+		t_bay += 0.5
+		bay = BotBay.of(w, str(site))
 	_check(bay != null and bay.is_visible_in_tree(), "%s: the Bot Bay stands" % nm)
 	_check(Research.robot_unlocked("scoopie"), "%s: the Bot Bay brings the Scoopie's plans" % nm)
 	if bay == null:
@@ -258,6 +272,13 @@ static func _base(so: SliceOrbit, site: int, watch_s: float) -> void:
 			if absf(lp.x) < 11.0 and absf(lp.z) < 11.0 and crew._inside_building(crew.unit_dir(u), 0.0):
 				inside += 1
 				print("%s %s: %s %s (%s) is inside something at site-local (%.1f, %.1f)" % [TAG, nm, str(u["type"]), str(u["name"]), str(u["mode"]), lp.x, lp.z])
+				if DevHooks.has("walk-stations-why"):  # [todo-qa] which obstacle circle holds the robot
+					var inv0: Transform3D = (so.sites.sm.sites[site]["transform"] as Transform3D).affine_inverse()
+					for key: Variant in crew._site_obs:
+						for ob: Array in crew._site_obs[key]:
+							if crew.unit_dir(u).angle_to(ob[0]) * crew.surface.radius < float(ob[1]):
+								var oc: Vector3 = inv0 * crew.surface.ground(ob[0])
+								print("%s   in %s circle at (%.1f, %.1f) r %.1f; spawned at bay %s" % [TAG, str(key), oc.x, oc.z, float(ob[1]), str(inv0 * bay.build_point())])
 			if str(u["mode"]) != "idle":
 				busy += 1
 		if busy == 0:

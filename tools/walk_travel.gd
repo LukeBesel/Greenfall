@@ -16,6 +16,9 @@ extends RefCounted
 ##     "Go home" with the beam on the rocket, the rocket's list offers no Other planets and no drive
 ##     is sold; a click flies home; at the home base the finale plays, the credits are skipped by a
 ##     key, the end card comes, E closes it and the goals go on.
+##   after station 6 (_late, the planets build): pct_17 on the card ("Clean Verdance to 10%", the
+##     crews' work, no beam on a place), the 15% gate held, tier_1 (beam on the Bot Bay's model row,
+##     E there and a click upgrades), then home_drive_5 with the beam on the rocket and the drive.
 ## --walk-travel-ending: the ending alone, from a fresh game with the six stations woken free (the
 ##     long walk above ends with the same steps); it saves, and a second run with --walk-travel-end
 ##     (same --save-dir, no --fresh) checks the save after the ending.
@@ -259,6 +262,10 @@ static func _finish_station(so: SliceOrbit, site: int, redirty: bool) -> void:
 	var hp: HubPurpose = os_.purpose
 	var p: Patch = w.get("patch") as Patch
 	var step_id: String = str(ob.current().get("id", ""))
+	# Just landed on the card's own flight: the card turns to this base's wake on its next beat.
+	if step_id.begins_with("hub_fly_") and HubPlan.seen(site) and ob.plan_site(int(step_id.get_slice("_", 2))) == site:
+		await _card_turns(tree, ob, "hub_wake_" + step_id.get_slice("_", 2))
+		step_id = str(ob.current().get("id", ""))
 	# The one beam is the card's (owner's rule: one beam, only for the card's step). At a base off the
 	# card's road (the card is on another step) the base shows its own card and the landmark's mark,
 	# and draws no beam of its own.
@@ -971,8 +978,10 @@ static func _midflight(so: SliceOrbit) -> void:
 	# 1. Out of the pad: the pause key in the air.
 	if not await _lift_off(so, site):
 		return
-	await _wait(tree, 1.0)
 	var hop: HubHop = so.sites.hop
+	# Lumi climbs aboard and the engines spool on the pad first (HubHop._spool): the pause comes in the air.
+	_check(await _airborne(tree, hop), "the ship leaves the pad (progress %.3f)" % hop.progress)
+	await _wait(tree, 1.0)
 	var pr0: float = hop.progress
 	await _tap(tree, "pause")
 	var pm: PauseMenu = w.get("pause_menu") as PauseMenu
@@ -1024,6 +1033,16 @@ static func _lift_off(so: SliceOrbit, to_site: int) -> bool:
 	await _frames(tree, 3)
 	_check(os_.hop.flying, "the click on Fly lifts off for %s" % HubPlan.hub_name(os_.purpose.planet, to_site))
 	return os_.hop.flying
+
+
+## The ship is off the pad, in its leg (progress > 0): Lumi's climb aboard and the engines' spool on the
+## pad come first (HubHop._spool, a few seconds). False if it is not up within `secs`.
+static func _airborne(tree: SceneTree, hop: HubHop, secs: float = 10.0) -> bool:
+	for k: int in ceili(secs / 0.1):
+		if hop.progress > 0.0 or not hop.flying:
+			break
+		await _wait(tree, 0.1)
+	return hop.flying and hop.progress > 0.0
 
 
 ## After a Continue from a save made in the air: Lumi on the ground by the rocket's pad, in control.
@@ -1266,6 +1285,7 @@ static func _late(so: SliceOrbit) -> void:
 	_set_money(float(c3.get("cubes", 0)) + 2000.0, float(c3.get("parts", 0)) + 6.0)
 	await _wait(tree, 1.6)
 	await _fly_by_click(so, 7, true)
+	await _await_card(tree, ob, "hub_wake_3")
 	_check(str(ob.current().get("id", "")) == "hub_wake_3", "landed: the card says '%s'" % ob.texts(ob.current())[0])
 	_count_hexes(so, ob, p, 7)
 	await _outpost_no_parts(so, 7)
@@ -1284,7 +1304,15 @@ static func _late(so: SliceOrbit) -> void:
 		await _wait(tree, 1.6)
 		_check(str(ob.current().get("id", "")) == str(e[0]), "the card: '%s'" % ob.texts(ob.current())[0])
 		await _fly_by_click(so, int(e[1]), true)
-		_check(str(ob.current().get("id", "")).begins_with("hub_wake_"), "landed: the card says '%s'" % ob.texts(ob.current())[0])
+		var want: String = "hub_wake_%s" % str(e[0]).get_slice("_", 2)
+		for k: int in 80:  # [merge] the card turns on the next check after the landing counts (a busy box: up to 20 s later)
+			if str(ob.current().get("id", "")) == want:
+				break
+			await _wait_beat(tree)  # a Bloom Core beat that started after the landing holds the card until it ends
+			await _wait(tree, 0.25)
+		if str(ob.current().get("id", "")) != want:
+			print("%s   landed at %d: the card is still '%s' (hubs_seen %d, situation '%s')" % [TAG, int(e[1]), str(ob.current().get("id", "")), int(GameState.stats.get("hubs_seen", 0)), ob.situation])
+		_check(str(ob.current().get("id", "")) == want, "landed: the card says '%s'" % ob.texts(ob.current())[0])
 		_count_hexes(so, ob, p, int(e[1]))
 		await _finish_station(so, int(e[1]), false)
 		await _fly_by_click(so, 0, false)
@@ -1321,6 +1349,7 @@ static func _late(so: SliceOrbit) -> void:
 	tgt = ob.step_target(ob.current())
 	_check(tgt.get("pos", null) is Vector3 and (tgt["pos"] as Vector3).distance_to(os_.rocket_spot.global_position) < 1.0, "the beam stands on the rocket")
 	await _fly_by_click(so, site, true)
+	await _card_turns(tree, ob, "hub_wake_6")
 	_check(str(ob.current().get("id", "")) == "hub_wake_6", "landed: the card says '%s'" % ob.texts(ob.current())[0])
 	for k: int in 12:
 		await _wait(tree, 0.5)
@@ -1337,19 +1366,26 @@ static func _late(so: SliceOrbit) -> void:
 	await _outpost_repair(so, site)  # not in its chain: the one more station whose outpost is repaired by E
 	await _finish_station(so, site, true)
 	_check(HubPlan.restored_main(hp.planet) == HubPlan.main_total(hp.planet), "six of six stations awake")
-	# The drive: from the rocket's list, Other planets, the map comes up on the planet that needs it.
-	for k: int in 40:
-		if str(ob.current().get("id", "")) == "home_drive_5":
-			break
-		await _wait(tree, 0.5)
-	_check(str(ob.current().get("id", "")) == "home_drive_5", "the card: '%s'" % ob.texts(ob.current())[0])
-	# [planets] The way off Verdance is 15% of it clean (the HUD %), not the six stations: held
-	# here as a player at this step has it (the pacing runs measure the %; tools/walk_planets.gd
-	# plays the gate itself, below and at 15%).
+	# [planets] After the sixth wake the card goes on to the survey (data/goals.json: pct_17, tier_1,
+	# pct_21, pct_25, then home_drive_5): "Clean Verdance to 10%" with work for the crews, the ground
+	# outlined, no beam of its own; the drive's card comes after the % and a robot's Mk II.
+	await _card_turns(tree, ob, "pct_17", 20.0)
+	var cur: Dictionary = ob.current()
+	tgt = ob.step_target(cur)
+	_check(str(cur.get("id", "")) == "pct_17" and cur.has("_launch_work") and str(tgt.get("to", "")) == "hex" and tgt.get("pos", null) == null,
+		"after the sixth wake the card: '%s', with the crews' work and no beam on a place (%s)" % [ob.texts(cur)[0] if not cur.is_empty() else "", str(tgt)])
+	# The way off Verdance is 15% of it clean (the HUD %), not the six stations: held here as a
+	# player at this step has it (the pacing runs measure the %; tools/walk_planets.gd plays the
+	# gate itself, below and at 15%).
 	_check(not Homeward.system_open() or Homeward.leave_ready(0), "six stations alone don't open the way")
 	Homeward.hud_override = Homeward.leave_pct(0)
 	await _wait(tree, 1.0)
 	_check(Homeward.system_open(), "15% of Verdance opens the way off it")
+	await _tier_step(so, site)
+	# The drive: from the rocket's list, Other planets, the map comes up on the planet that needs it.
+	# The 13% and 15% goals already hold: they fold away and the drive's card comes up.
+	await _card_turns(tree, ob, "home_drive_5", 20.0)
+	_check(str(ob.current().get("id", "")) == "home_drive_5", "the card: '%s'" % ob.texts(ob.current())[0])
 	var dc: Dictionary = Homeward.next_drive().get("cost", {})
 	_set_money(float(dc.get("cubes", 0)) + 1000.0, float(dc.get("parts", 0)) + 10.0)
 	await _wait(tree, 1.6)
@@ -1396,6 +1432,63 @@ static func _late(so: SliceOrbit) -> void:
 
 
 # --- Steps ---------------------------------------------------------------------------------------
+
+## The card turns to step `id` within `secs` (a finished goal is paid on the card's next beat,
+## Objectives.REFRESH_S, and the next one comes after its NEXT_DELAY_S).
+static func _card_turns(tree: SceneTree, ob: Objectives, id: String, secs: float = 4.0) -> void:
+	for k: int in ceili(secs / 0.25):
+		if str(ob.current().get("id", "")) == id:
+			return
+		await _wait(tree, 0.25)
+
+
+## The robot Mk II goal (tier_1) after the survey's first 10%: the card names it, the beam stands on
+## this base's Bot Bay with the model's row; E at the bay and a click on the row's button upgrades
+## every robot of that model; the card moves on.
+static func _tier_step(so: SliceOrbit, site: int) -> void:
+	var w: Node = so.w
+	var tree: SceneTree = w.get_tree()
+	var ob: Objectives = w.get("objectives") as Objectives
+	var p: Patch = w.get("patch") as Patch
+	await _card_turns(tree, ob, "tier_1", 10.0)
+	var cur: Dictionary = ob.current()
+	_check(str(cur.get("id", "")) == "tier_1", "at 15%% the card: '%s'" % (ob.texts(cur)[0] if not cur.is_empty() else ""))
+	if str(cur.get("id", "")) != "tier_1":
+		return
+	var bay: BotBay = BotBay.of(w, str(site))
+	var fl: Fleet = w.get("fleet") as Fleet
+	var tgt: Dictionary = ob.step_target(cur)
+	var row: Array = tgt.get("row", [])
+	var rid: String = str(row[1]) if row.size() > 1 else ""
+	_check(bay != null and fl != null and rid.begins_with("tier_") and tgt.get("pos", null) is Vector3 and (tgt["pos"] as Vector3).distance_to(bay.stand_point()) < 1.5,
+		"the robot Mk II step: the beam stands on this base's Bot Bay, on the model's row (%s)" % str(tgt))
+	if bay == null or fl == null or not rid.begins_with("tier_"):
+		return
+	var model: String = rid.trim_prefix("tier_")
+	var t0: int = fl.tier_of(model)
+	_stand(so, p, bay.stand_point(), bay.global_position)
+	await _frames(tree, 6)
+	await _tap(tree, "interact")
+	await _wait(tree, 1.0)
+	_check(bay.is_open(), "the robot Mk II step: E at the Bot Bay opens its screen")
+	await _frames(tree, 4)
+	var ld: ListDetail = bay.screen.get("_panel") as ListDetail if bay.is_open() else null
+	var b: Button = (ld.get("_rows") as Dictionary).get(rid) as Button if ld else null
+	if b == null and ld:
+		ld.select_id(rid)
+		await _frames(tree, 3)
+		b = (ld.get("_rows") as Dictionary).get(rid) as Button
+	_check(b != null, "the Bot Bay lists the card's row ('%s')" % rid)
+	if b:
+		await _click(tree, (b.get_meta("parts") as Array)[3] as Control)
+		await _wait(tree, 1.0)
+	if bay.is_open():
+		await _tap(tree, "ui_cancel")
+		await _wait(tree, 0.8)
+	_check(fl.tier_of(model) == t0 + 1, "a click on the row upgrades every %s (Mk %d -> Mk %d)" % [model, t0 + 1, fl.tier_of(model) + 1])
+	await _wait(tree, 2.0)
+	_check(str(ob.current().get("id", "")) != "tier_1", "the card moves on from the robot Mk II ('%s')" % str(ob.current().get("id", "")))
+
 
 ## E at the rocket, a click on the station's Fly button, E skips the flight; checks the landing.
 static func _fly_by_click(so: SliceOrbit, to_site: int, first: bool, skip_covered: bool = false) -> void:
@@ -1485,7 +1578,7 @@ static func _fly_by_click(so: SliceOrbit, to_site: int, first: bool, skip_covere
 			await tree.create_timer(0.25).timeout
 	await _wait(tree, 1.0)
 	_check(os_.hop.nose_dot_min > 0.9, "the ship flies nose first (nose . travel %.2f at worst)" % os_.hop.nose_dot_min)
-	_check(os_.hop.clear_min > 1.0, "the ship never flies through a building (least clearance %.1f m)" % os_.hop.clear_min)
+	var watched: bool = DevHooks.has("walk-travel-back") and first  # the whole flight was flown, unskipped
 	if os_.hop.flying:
 		await _tap(tree, "interact")  # skip the flight
 	for k: int in 240:
@@ -1494,6 +1587,12 @@ static func _fly_by_click(so: SliceOrbit, to_site: int, first: bool, skip_covere
 		await tree.create_timer(0.5).timeout
 	await _wait(tree, 1.0)
 	await _wait_beat(tree)  # a Bloom Core film waits for the landing and may start with it: a player watches it
+	# The ship's least clearance over the flight. It is INF until the ship is 8 m off the pad, so a
+	# flight skipped after a second says nothing; a flight watched whole must have measured it.
+	if watched:
+		_check(is_finite(os_.hop.clear_min) and os_.hop.clear_min > 1.0, "the ship never flies through a building (least clearance %.1f m over the whole flight)" % os_.hop.clear_min)
+	else:
+		_check(not is_finite(os_.hop.clear_min) or os_.hop.clear_min > 1.0, "the ship never flies through a building (least clearance %.1f m)" % os_.hop.clear_min)
 	_check(not os_.hop.flying and p.visible and (p.input as PlayerInput).enabled and p.process_mode != Node.PROCESS_MODE_DISABLED,
 		"landed at %s: Lumi back in control (flying %s, shown %s, input %s, mode %d)" % [nm, os_.hop.flying, p.visible, (p.input as PlayerInput).enabled, p.process_mode])
 	var stock1: Array = _stock()
@@ -2137,6 +2236,17 @@ static func _wait_input(tree: SceneTree, p: Patch) -> void:
 ## takes the next key as "skip": a press sent into it did nothing in the world (E at a build spot
 ## built nothing, the bale key pressed no bale). A player watches it; so does the walk, before any
 ## key meant for the world.
+## [green] After a landing the card turns once the landing counts; on a busy runner (frames of
+## seconds, a Bloom Core beat that starts with the landing) that is up to 20 s later.
+static func _await_card(tree: SceneTree, ob: Objectives, id: String) -> void:
+	for k: int in 80:
+		if str(ob.current().get("id", "")) == id:
+			return
+		await _wait_beat(tree)
+		await _wait(tree, 0.25)
+	print("%s   the card is still '%s', not '%s' (hubs_seen %d, situation '%s')" % [TAG, str(ob.current().get("id", "")), id, int(GameState.stats.get("hubs_seen", 0)), ob.situation])
+
+
 static func _wait_beat(tree: SceneTree) -> void:
 	var cs: Node = tree.current_scene
 	var cc: Variant = cs.get("core_charge") if cs else null

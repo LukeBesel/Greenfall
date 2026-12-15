@@ -27,13 +27,25 @@ static var stats: Dictionary = {"prim_hits": 0, "prim_builds": 0, "mesh_hits": 0
 
 ## Cache a built mesh (or any Resource) under key. build: Callable returning the Resource.
 static func cached(key: String, build: Callable) -> Resource:
-	if _meshes.has(key):
+	_lock.lock()
+	var hit: Resource = _meshes.get(key) as Resource
+	if hit != null:
 		stats["mesh_hits"] = int(stats["mesh_hits"]) + 1
-		return _meshes[key]
+	_lock.unlock()
+	if hit != null:
+		return hit
 	var r: Resource = build.call()
+	_lock.lock()
 	_meshes[key] = r
 	stats["mesh_builds"] = int(stats["mesh_builds"]) + 1
+	_lock.unlock()
 	return r
+
+
+## [perf] Kit geometry is also made on worker threads (hub landmarks and kit buildings while a
+## town builds in play, where the renderer allows it): the shared caches are read and written
+## under this lock (never held while a shape is built).
+static var _lock := Mutex.new()
 
 
 static func clear_cache() -> void:
@@ -42,12 +54,21 @@ static func clear_cache() -> void:
 
 
 static func _prim(key: String, build: Callable) -> Array:
+	_lock.lock()
 	if _prims.has(key):
 		stats["prim_hits"] = int(stats["prim_hits"]) + 1
-		return _prims[key]
+		var got: Array = _prims[key]
+		_lock.unlock()
+		return got
+	_lock.unlock()
 	var a: Array = build.call()
-	_prims[key] = a
-	stats["prim_builds"] = int(stats["prim_builds"]) + 1
+	_lock.lock()
+	if _prims.has(key):
+		a = _prims[key]  # another thread made it meanwhile: keep one copy
+	else:
+		_prims[key] = a
+		stats["prim_builds"] = int(stats["prim_builds"]) + 1
+	_lock.unlock()
 	return a
 
 
@@ -762,9 +783,11 @@ static func ground_patch_async(size: Vector2, state: String = "repaired", seed_:
 	if not _meshes.has(key):
 		var r := _PatchData.new()
 		await _build_patch_steps(r, size, state, seed_, opts, true)
+		_lock.lock()
 		if not _meshes.has(key):
 			_meshes[key] = r
 			stats["mesh_builds"] = int(stats["mesh_builds"]) + 1
+		_lock.unlock()
 	return ground_patch(size, state, seed_, opts)
 
 

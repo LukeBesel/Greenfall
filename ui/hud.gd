@@ -371,6 +371,54 @@ func hold_corner(s: float, all: bool = false, renewed: bool = false) -> void:
 	_renewal = _hold_all and renewed
 
 
+## [todo-hud] GF-166 "The HUD always shows the hex % or the base name": what of them is readable now
+## ("" for none): the line under Lumi, the dock's hex caption, or the base card top right.
+func where_shown(with_card: bool = true) -> String:
+	if _context and _context.is_visible_in_tree() and _context.modulate.a > 0.1 and _context.text.strip_edges() != "" and not _finder.visible:
+		return "line: " + _context.text
+	if hotbar and hotbar.is_visible_in_tree() and hotbar.modulate.a > 0.1 and hotbar.ground_status != "" and not Hotbar.radio_active():
+		return "dock: " + hotbar.ground_status
+	if with_card and _district_card and _district_card.is_visible_in_tree() and _district_card.modulate.a > 0.1 and _top_right.modulate.a > 0.1:
+		return "card: " + _field_label.text
+	return ""
+
+
+## [todo-hud] GF-151 "Only one message line on screen at a time, anywhere": the messages readable now
+## (the radio / message bar, notification rows, the dock's reward or level strip, the event nudge,
+## and with `world_text` reward text floating in the world). tools/clarity_log.gd faults on two
+## screen messages for a while; floating text sits on the thing it is about (a sale's "+122" over
+## the scale, a hex's new level) and is feedback in the world, not a message line, so it is left out.
+func messages_shown(world_text: bool = false) -> PackedStringArray:
+	var out: PackedStringArray = []
+	var bar: Subtitles = Subtitles.current if is_instance_valid(Subtitles.current) else null
+	if bar and bar.pill() and bar.pill().is_visible_in_tree() and bar.pill().modulate.a > 0.3 and not bar.hushed() and bar.current_text() != "":
+		out.append("bar: " + bar.current_text())
+	if _notify and _notify.is_visible_in_tree():
+		for r: Dictionary in _notify.get("_rows"):
+			var n: Variant = r.get("node")
+			if n is CanvasItem and is_instance_valid(n) and (n as CanvasItem).modulate.a > 0.3:
+				out.append("row: " + str(r.get("text", "")))
+	if hotbar and hotbar.is_visible_in_tree() and hotbar.celebrating() and not Hotbar.radio_active():
+		out.append("dock strip: " + str(hotbar.get("_lvl_text")))
+	var ev: WorldEvents = world.get("events") as WorldEvents if world else null
+	if ev and is_instance_valid(ev.hud) and ev.hud._nudge.is_visible_in_tree() and ev.hud._nudge.modulate.a > 0.3 and ev.hud._nudge.text != "":
+		out.append("nudge: " + ev.hud._nudge.text)
+	var fx: Node = get_node_or_null("/root/Vfx") if world_text else null
+	if fx:
+		for l: Label3D in fx.get("_texts"):
+			if is_instance_valid(l) and l.is_visible_in_tree() and l.modulate.a > 0.3:
+				out.append("floating: " + l.text)
+	return out
+
+
+## [todo-hud] What hides each place line now (tools/clarity_log.gd prints it with a "where" fault).
+func where_debug() -> String:
+	return "line '%s' a=%.2f vis=%s finder=%s; dock '%s' vis=%s a=%.2f radio=%s; card vis=%s a=%.2f corner a=%.2f" % [
+		_context.text, _context.modulate.a, _context.is_visible_in_tree(), _finder.visible,
+		hotbar.ground_status, hotbar.is_visible_in_tree(), hotbar.modulate.a, Hotbar.radio_active(),
+		_district_card.is_visible_in_tree(), _district_card.modulate.a, _top_right.modulate.a]
+
+
 ## [g7] True while everything steps aside for a base's arrival title (the event banner asks).
 func all_held() -> bool:
 	return _hold_all and _hold_corner_s > 0.0
@@ -444,10 +492,13 @@ func _on_compartment(fill: float, cap: float) -> void:
 func show_toast(text: String, kind: String = "info") -> void:
 	if Subtitles.cut(text, kind):  # [v4calm] item 49: reward chatter never shows
 		return
-	if "{" in text:  # [v9d] key names follow the player's binding ({interact} -> [E] / [A])
+	# [keys] The message line draws "{interact}" keys as badges of the device in use (ui/subtitles.gd,
+	# ui/key_label.gd); the fallback stack names them ([v9d] {interact} -> [E] / [A]).
+	if Subtitles.post(text, kind):
+		return
+	if "{" in text:
 		text = Objectives.glyphs(tr(text))
-	if not Subtitles.post(text, kind):
-		_notify.push(text, kind)
+	_notify.push(text, kind)
 
 
 func notify(text: String, kind: String = "info") -> void:
@@ -544,6 +595,11 @@ func _process(delta: float) -> void:
 	_area_details(brief)
 	_district_idle += delta
 	var dwant: float = 1.0 if goals.expanded or not minimal or _district_idle < FADE_AFTER_S else 0.0
+	# [todo-hud] GF-166: the hex % or the base name is always on screen. When the line under Lumi gives
+	# way (a prompt on the base's ground, a robot's line) and the dock has no hex caption, the base card
+	# stays instead of fading in the Minimal HUD (autoplay at the bridge: nothing for minutes).
+	if dwant < 1.0 and not brief and where_shown(false) == "":
+		dwant = 1.0
 	if get_viewport().get_visible_rect().size.y < 500.0 and goals and goals.objective and goals.objective.visible:
 		dwant = 0.0  # [v9d] a short screen (large UI scale): the objective card has the corner to itself
 		_district_card.modulate.a = 0.0

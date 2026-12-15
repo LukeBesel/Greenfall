@@ -282,7 +282,7 @@ func _play_brief(heard := 0) -> void:
 		return
 	# In the film the camera is still on the broken bench. During play the
 	# checklist owns the repair and Lumi can already be scooping by this line.
-	var last := tr("That junk has parts for a signal tower. I'll guide you [glitch]ho—[/glitch]")
+	var last := tr("The bin turns trash into cubes. Cubes build robots and a signal tower. [glitch]Lu—[/glitch]")
 	# [intro3] Not CONNECT_ONE_SHOT: that dropped the handler on the first line, so the card only
 	# came after the 30 s fallback.
 	var on_line := func(text: String, _st: int) -> void:
@@ -1286,12 +1286,12 @@ func progress(expanded: bool = false, def: Dictionary = {}) -> Array:
 		var bn: float = float(BenchTiers.next_cost().get("cubes", 0.0))
 		if bn > 0.0 and BenchTiers.block_reason(world) == "":
 			var bh: float = minf(GameState.get_currency("cubes").to_float(), bn)
-			return [bh / bn, "%s / %s" % [Currencies.have_text(bh), Settings.fmt(BigNum.from_float(bn))]]
+			return [bh / bn, "%s / %s" % [Currencies.have_text(bh), Currencies.price_text(bn)]]
 	if str(def.get("type", "")) == "bench" and BenchTiers.tier() < int(def.get("target", 2)):  # [v1guide] saving up: cubes toward the tier
 		var need: float = float(BenchTiers.next_cost().get("cubes", 0.0))
 		if need > 0.0:
 			var have: float = minf(GameState.get_currency("cubes").to_float(), need)
-			return [have / need, "%s / %s" % [Currencies.have_text(have), Settings.fmt(BigNum.from_float(need))]]
+			return [have / need, "%s / %s" % [Currencies.have_text(have), Currencies.price_text(need)]]
 	var fs: Dictionary = _far_step(def)
 	if not fs.is_empty() and int(fs.get("need", 0)) > 0:  # [v13goals] the far base's own count (clean N hexes, repair an outpost)
 		var fn: int = int(fs["need"])
@@ -1325,7 +1325,7 @@ func progress(expanded: bool = false, def: Dictionary = {}) -> Array:
 		var need_c: float = float(pc.get("cubes", 0.0))
 		var have_c: float = GameState.get_currency("cubes").to_float()
 		if need_c > 0.0 and have_c < need_c:
-			return [have_c / need_c, "%s / %s" % [Currencies.have_text(have_c), Settings.fmt(BigNum.from_float(need_c))]]
+			return [have_c / need_c, "%s / %s" % [Currencies.have_text(have_c), Currencies.price_text(need_c)]]
 	if v < tgt and def.get("id") == "hub_fly_3" and Hub.rocket_built():
 		var os := OrbitSites.of(world) if world else null
 		var destination := plan_site(3)
@@ -1796,6 +1796,7 @@ func _nudge_tick(dt: float, def: Dictionary) -> void:
 
 # --- The target hex -----------------------------------------------------------------------------
 
+## lift: Lumi's lift class when the caller has it (one stat lookup per search, not per hex), else -1.
 func _hex_ok(h: int, lift: int = -1) -> bool:
 	var f: HexField = world.field
 	# [v9c] A hex whose pieces aren't laid yet looked finishable to Pace.hex_clearable (no pieces, so
@@ -1904,23 +1905,27 @@ func _pick_hex(check_depot: bool = false) -> int:
 	var at: Vector3 = p.global_position
 	var fh: int = p.focus_hex()
 	var h: int = target_hex
-	if _hex_ok(h):
-		if fh != h and _hex_ok(fh) and f.removed_fraction(fh) > f.removed_fraction(h) + 0.15:
+	var lc: int = Pace.lift_class()  # [perf] once per search (an Economy.stat chain)
+	if _hex_ok(h, lc):
+		if fh != h and _hex_ok(fh, lc) and f.removed_fraction(fh) > f.removed_fraction(h) + 0.15:
 			h = fh
 		elif OrbitUp.ground_dist(at, f.hex_center(h)) > f.hex_size * 6.0:  # [orbB] along the ground
 			h = -1
 	else:
 		h = -1
+	if h < 0 and _resume_hex != -1:  # [load] the hex the save outlined, laid first
+		var r: int = _resume_pick(f, at)
+		if r == -2:
+			return -1
+		h = r
 	if h < 0:
-		if _hex_ok(fh):
+		if _hex_ok(fh, lc):
 			h = fh
 		else:
 			var best: float = -INF
 			for hid: int in f.hexes_near(at, 2):
-				if not _hex_ok(hid):
-					continue
 				var score: float = f.removed_fraction(hid) - f.hex_center(hid).distance_to(at) * 0.01
-				if score > best:
+				if score > best and _hex_ok(hid, lc):  # [perf] the hex test (it walks the pieces) only for a better score: the same hex wins
 					best = score
 					h = hid
 			if h < 0:  # [v9c] a far station's pad stands in its town: its junk starts 4+ hexes out, so look wider (nearest first)
@@ -1937,7 +1942,7 @@ func _pick_hex(check_depot: bool = false) -> int:
 						continue
 					if dd >= bd:  # [perf] only a nearer hex can win: test it (Pace.hex_clearable walks its pieces) only then
 						continue
-					if not _hex_ok(hid):
+					if not _hex_ok(hid, lc):
 						# A block still streaming is not evidence for buying a tool.
 						if check_depot and not _depot_blocked and _hex_ok(hid, Pace.SIZE_LARGE) and not Pace.hex_clearable(f, hid, Pace.SIZE_MEDIUM):
 							_depot_blocked = true
@@ -1954,6 +1959,29 @@ func _pick_hex(check_depot: bool = false) -> int:
 	return h
 
 
+var _resume_hex: int = -2  # [load] the outlined hex the save holds for this step (-2: not read yet)
+
+
+## [load] After Continue only the ground right round Lumi is laid; the rest is laid a cell at a
+## time as the card looks for a hex. At a far base whose near junk is all too heavy, the hex the
+## card outlined before the save (and its beam) took half a minute to come back. Lay that one
+## first and keep it while it is still one to finish. -2 while it is being laid, else the hex or -1.
+func _resume_pick(f: HexField, at: Vector3) -> int:
+	if _resume_hex == -2:
+		var r: Variant = GameState.flags.get("objective_hex", [])
+		_resume_hex = int(r[1]) if r is Array and (r as Array).size() == 2 and str(r[0]) == str(current().get("id", "")) else -1
+	var hid: int = _resume_hex
+	if hid < 0 or hid >= f.hex_count() or not f.hexes_near(at, 6).has(hid):
+		_resume_hex = -1
+		return -1
+	var mz: Variant = f.get("materialized")
+	if mz is PackedByteArray and (mz as PackedByteArray)[hid] == 0 and f.has_method("materialize_step") \
+			and not bool(f.call("materialize_step", hid, 2500)):
+		return -2
+	_resume_hex = -1
+	return hid if _hex_ok(hid) else -1
+
+
 ## [v9d] How far the cleaning steps look for a hex Lumi can finish when the near rings are clean.
 const HEX_FAR_RINGS: int = 14
 ## [v9d] A cleaning step's outlined hex also gets the beam once it is this far or off screen.
@@ -1968,7 +1996,7 @@ var _far_t: int = -100000
 ## every 2 s, out to HEX_FAR_RINGS; a hex whose pieces aren't laid yet is laid a little at a time
 ## so it can be judged), or -1 when there is none.
 func _far_hex(p: Patch, f: HexField) -> int:
-	if _far_h >= 0 and _hex_ok(_far_h):
+	if _far_h >= 0 and _hex_ok(_far_h, Pace.lift_class()):
 		if Time.get_ticks_msec() - _far_t < 2000:
 			return _far_h
 	elif Time.get_ticks_msec() - _far_t < 2000:
@@ -2074,6 +2102,8 @@ static func nearest_trash_hex(f: HexField, at: Vector3, rings: int, survey: Site
 
 
 func _set_hex(h: int) -> void:
+	if h >= 0 and h != target_hex:  # [load] Continue outlines it again (_resume_pick)
+		GameState.flags["objective_hex"] = [str(current().get("id", "")), h]
 	target_hex = h
 	if not _west_scale.is_empty() and h != _west_scale.hex:
 		_west_scale = {}
@@ -2816,6 +2846,8 @@ func _say_chapter(w: Wren) -> void:
 	if handoff and is_instance_valid(Subtitles.current) and Subtitles.current.is_busy("toast:story"):
 		return
 	_chapter_due = -1
+	if Chapters.entry(c).get("id") == "voice":
+		return  # GF-034: WREN is only heard once the tower stands, so "now a signal" is already late; his wake line is this chapter's moment.
 	if Chapters.entry(c).get("id") == "by_air" and (HubPlan.seen(plan_site(3)) or HubPlan.woken(plan_site(3))):
 		return  # A player who already scouted Gantry won't make the first orbit attempt.
 	if Chapters.entry(c).get("id") == "voice":

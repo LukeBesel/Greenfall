@@ -275,7 +275,9 @@ func hop_with(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTerra
 	if g and g.has_method("update_centres"):
 		g.call("update_centres")
 	var deadline := Time.get_ticks_msec() + 6000
+	var hb := Hitch.t()  # what the landing frames hold (docs/qa/claude/q05.md)
 	var p: SitePrefab = sm.build_hub(to_i, false, true)
+	Hitch.mark("hop build_hub", hb)
 	if not p.is_built:
 		await p.rebuilt
 	# _on_built defers the footprint pass. Its first physics tick moves
@@ -309,7 +311,9 @@ func hop_with(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTerra
 	print("[hop] least clearance over the town %.1f m" % clear_min)
 	flying = false
 	_release_radio()
+	var hh := Hitch.t()
 	hopped.emit(to_i)
+	Hitch.mark("hop hopped signal", hh)
 	if _skipped:
 		_fade(0.0, true)
 	else:

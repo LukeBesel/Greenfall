@@ -48,6 +48,15 @@ static func building(root: Node3D, kind: String, stage: int, seed_v: int, palett
 	return k
 
 
+## [perf] building() inside a site's stepped build: the mesh made on a worker first where it may be,
+## and a yield before it (AnvilSites.pause). Without the step mark: building() at once.
+static func building_async(root: Node3D, kind: String, stage: int, seed_v: int, palette: Dictionary, pos: Vector3, yaw_deg: float, scl: float = 1.0) -> KitBuilding:
+	if root.has_meta("_steps"):
+		await KitBuilding.prepare_async(kind, kit_state(stage), seed_v, palette)
+		await AnvilSites.pause(root)
+	return building(root, kind, stage, seed_v, palette, pos, yaw_deg, scl)
+
+
 ## A foundry smokestack: octagonal plinth, a flanged and bolted shell tapering to a lip, sooted
 ## crown, accent bands, two galleries with railings and braces, a caged ladder on standoffs, a
 ## flanged riser pipe, decals. Restored: planted shells and planters, warm trims.
