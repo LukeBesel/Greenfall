@@ -101,8 +101,13 @@ func test_rest_comes_with_time_and_lumi_wakes_it() -> void:
 	var l: BotLife = p[1]
 	_run(v, l, 5.0, CrewTalk.IDLE, Vector3.ZERO)
 	assert_eq(v.mood, RobotVisual.MOOD_READY, "not at once")
-	var open_lid: float = v._eye.scale.y
-	_run(v, l, 50.0, CrewTalk.IDLE, Vector3.ZERO)
+	# The open lid, also sampled between blinks: one read could land mid-blink (0.10, a CI failure).
+	var open_lid: float = 0.0
+	for i: int in 40:
+		l.tick(v, 0.05, CrewTalk.IDLE, 0.0, v.global_position, Vector3.ZERO, 2.0, 0.0)
+		v.animate(0.0, false, 0.05)
+		open_lid = maxf(open_lid, v._eye.scale.y)
+	_run(v, l, 48.0, CrewTalk.IDLE, Vector3.ZERO)
 	assert_eq(v.mood, RobotVisual.MOOD_REST)
 	assert_gt(v._rest, 0.9, "settled")
 	# Sample the lid between blinks.
