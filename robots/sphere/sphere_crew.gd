@@ -58,6 +58,9 @@ var bales: Array[Dictionary] = []  # {id, cell, value, claimed}
 ## Painted Command zones: role -> {cell: true}. Empty = the whole hub region.
 var zones: Dictionary = {}
 var _pending_area: Dictionary = {}  # Only real work should trigger a completion cue.
+## A cleaner goes on within this many rings of the painted patch it worked.
+const STAY_RINGS: int = 2
+var _patches: Dictionary = {}  # painted clean cell -> {cells, area} of its edge-connected patch
 var cashed: float = 0.0
 var depots: Dictionary = {}  # hub cell -> depot cell
 ## Exact drop-off points (unit directions) per hub cell, e.g. the Depot's spot on the start pad.
@@ -774,6 +777,7 @@ func order(u: Dictionary, cell: int) -> void:
 	if path.is_empty() or path[-1] != cell:
 		return  # A shore fallback is not a route to the selected block.
 	_drop_job(u)
+	_leave_patch(u)  # a direct order ends a sweep beside an earlier patch
 	_first_jobs.erase(u.slot)
 	_claimed[cell] = u["name"]
 	u["job"] = cell
@@ -853,10 +857,17 @@ func zone_for(role: String, hub: int) -> Dictionary:
 		var z: Dictionary = {}
 		var lim: float = region_m() + 60.0
 		for c: Variant in all:
-			if hubs.size() <= 1 or grid.distance_m(int(c), hub) < lim or (crossing != null and hub == hub_cell and crossing.includes(int(c))):
+			if _zone_reaches(hub, int(c), lim):
 				z[int(c)] = true
 		_zone_hub[key] = z
 	return _zone_hub[key]
+
+
+## Whether painted cell `c` belongs to `hub` (zone_for's rule for one cell).
+func _zone_reaches(hub: int, c: int, lim: float = -1.0) -> bool:
+	if lim < 0.0:
+		lim = region_m() + 60.0
+	return hubs.size() <= 1 or grid.distance_m(c, hub) < lim or (crossing != null and hub == hub_cell and crossing.includes(c))
 
 
 ## Planting and watering keep to a painted zone (seeds and water cost something). Cleaning and
@@ -1540,6 +1551,7 @@ func set_zone_cell(role: String, cell: int, on: bool) -> void:
 	if (zones.get(role, {}) as Dictionary).has(cell) == on:
 		return  # A held brush can sample the same cell every frame.
 	_zone_hub.clear()  # [v6crew]
+	_patches.clear()
 	_assign_dirty = true  # [v8bot]
 	if not zones.has(role):
 		zones[role] = {}
@@ -1547,8 +1559,8 @@ func set_zone_cell(role: String, cell: int, on: bool) -> void:
 		if role == "clean" and cells != null and cells.is_dirty(cell):
 			_pending_area[cell] = true
 			for u: Dictionary in units:
-				if u.has("sweep_near") and nearest_hub(grid.centers[cell]) == int(u.hub):
-					u.erase("sweep_near")
+				if (u.has("sweep_near") or u.has("stay_at")) and (nearest_hub(grid.centers[cell]) == int(u.hub) or _zone_reaches(int(u.hub), cell)):
+					_leave_patch(u)
 		(zones[role] as Dictionary)[cell] = true
 		if not _paint_added.has(role):
 			_paint_added[role] = {}
@@ -1603,13 +1615,122 @@ func _completed_patch(seed: int, z: Dictionary, seen: Dictionary) -> int:
 			_paint_added["clean"].erase(cell)
 	if not worked:
 		return patch.size()
+	# Include early finishers in the split. A cleaner whose own
+	# tile finished early is part of the group, wherever it stands now.
+	var beside := _cells_beside(patch)
+	var groups := {}
 	for u: Dictionary in units:
-		if u.role == "clean" and (int(u.job) in patch or (int(u.job) < 0 and unit_cell(u) in patch)):
+		if u.role == "clean" and (int(u.job) in patch or int(u.get("stay_at", -1)) in patch or (int(u.job) < 0 and unit_cell(u) in patch)):
 			u["sweep_near"] = true
+			u["sweep_area"] = beside
+			u.erase("stay_at")
+			if not groups.has(u.hub):
+				groups[u.hub] = []
+			(groups[u.hub] as Array).append(u)
 	_zone_hub.clear()
+	# A second painted island deserves a response before every neighbour is clean.
+	# Free up to half the group for normal dispatch. A lone cleaner gets one
+	# local pickup before it can be called back.
+	for hub: int in groups:
+		var zone := zone_for("clean", hub)
+		if not _open_paint(zone):
+			continue
+		var group: Array = groups[hub]
+		if group.size() == 1:
+			group[0]["last_local"] = true
+			continue
+		var limit := zone_count("clean", hub)
+		var slots := group.size() >> 1
+		if limit > 0:
+			slots = mini(slots, limit)
+		for index: int in slots:
+			_leave_patch(group[index])
+	_patches.clear()
 	_assign_dirty = true
 	area_finished.emit(patch.size())
 	return patch.size()
+
+
+## Every cell within STAY_RINGS of a patch, the patch included.
+func _cells_beside(patch: Array) -> Dictionary:
+	var out := {}
+	for c: int in patch:
+		for n: int in grid.cells_around(c, STAY_RINGS):
+			out[n] = true
+	return out
+
+
+## The edge-connected painted patch that holds `cell`: {cells, area}. Empty
+## once the paint is gone. Cached until the paint changes.
+func _patch_at(cell: int) -> Dictionary:
+	var z: Dictionary = zones.get("clean", {})
+	if not z.has(cell):
+		return {}
+	if not _patches.has(cell):
+		var members: Array[int] = [cell]
+		var seen := {cell: true}
+		var i := 0
+		while i < members.size():
+			for nb: int in grid.neighbors(members[i]):
+				if z.has(nb) and not seen.has(nb):
+					seen[nb] = true
+					members.append(nb)
+			i += 1
+		var rec := {"cells": seen, "area": _cells_beside(members)}
+		for c: int in members:
+			_patches[c] = rec
+	return _patches[cell]
+
+
+func _leave_patch(u: Dictionary) -> void:
+	u.erase("stay_at")
+	u.erase("sweep_area")
+	u.erase("last_local")
+	u.erase("return_to_orders")
+	if u.has("sweep_near"):
+		u.erase("sweep_near")
+		_assign_dirty = true  # the painted zones may call it again
+
+
+## Work for a cleaner that belongs beside a painted patch. First the rest of
+## that patch, then painted orders within STAY_RINGS of it, then unpainted
+## ground there. -1 once all of that is taken or clean: the cleaner is then
+## free for distant orders.
+func _claim_beside(u: Dictionary, here: int) -> int:
+	var hub := int(u.hub)
+	var who := str(u.name)
+	var lim := region_m()
+	var area: Dictionary = u.get("sweep_area", {})
+	if u.has("stay_at"):
+		var patch := _patch_at(int(u["stay_at"]))
+		if patch.is_empty():
+			u.erase("stay_at")  # erased by the player before it finished
+		else:
+			var rest := _claim_in(here, hub, lim, "clean", who, patch["cells"])
+			if rest >= 0:
+				return rest
+			area = patch["area"]
+	if not area.is_empty():
+		var zone := zone_for("clean", hub)
+		var orders := {}
+		for c: int in area:
+			if zone.has(c):
+				orders[c] = true
+		if not orders.is_empty():
+			var painted := _claim_in(here, hub, lim, "clean", who, orders)
+			if painted >= 0:
+				return painted
+		if u.has("return_to_orders") and _open_paint(zone):
+			_leave_patch(u)
+			return -1
+		var c2 := _claim_in(here, hub, lim, "clean", who, area, zone)
+		if c2 >= 0:
+			if u.has("last_local"):
+				u.erase("last_local")
+				u["return_to_orders"] = true
+			return c2
+	_leave_patch(u)
+	return -1
 
 
 ## [zones-clear] Drops finished cells from every painted zone and clears a zone once it is empty, so
@@ -1636,12 +1757,14 @@ func prune_zones() -> int:
 			clear_zone(role)
 	if dropped > 0:
 		_zone_hub.clear()
+		_patches.clear()
 		_assign_dirty = true
 	return dropped
 
 
 func clear_zone(role: String) -> void:
 	_zone_hub.clear()  # [v6crew]
+	_patches.clear()
 	_assign_dirty = true  # [v8bot]
 	zones.erase(role)
 	if role == "clean":
@@ -1666,6 +1789,11 @@ func set_zone_count(role: String, n: int, hub: int = -1) -> void:
 		zone_n.erase(key)
 	else:
 		zone_n[key] = n
+	# Changing the requested crew size overrides any automatic local sweep.
+	if role == "clean":
+		for u: Dictionary in units:
+			if u.role == role and (hub < 0 or u.hub == hub):
+				_leave_patch(u)
 	_assign_dirty = true
 
 
@@ -1967,6 +2095,7 @@ func _think(u: Dictionary, dt: float) -> void:
 	var job: int = int(u["job"])
 	if job >= 0 and u["role"] in ["clean", "skim"] and not (cells.is_dirty(job) or water_dirty(job)):
 		_left.erase(job)
+		_close_paint(u, job)
 		_drop_job(u)
 		u["rescan"] = 0.0
 		if b != null:
@@ -2063,14 +2192,12 @@ func _find_job(u: Dictionary) -> bool:
 		u["idle"] = "out of seeds"
 		return false
 	var c := -1
-	if role == "clean" and u.has("sweep_near"):
-		var nearby := {}
-		for nb: int in grid.cells_around(here, 2):
-			nearby[nb] = true
-		c = _claim_in(here, int(u.hub), region_m(), role, str(u.name), nearby, zone_for(role, int(u.hub)))
-		if c < 0:
-			u.erase("sweep_near")
-			_assign_dirty = true
+	if role == "clean" and (u.has("sweep_near") or u.has("stay_at")):
+		c = _claim_beside(u, here)
+		if c < 0 and _assign_dirty:
+			# Its sweep just ended. Let the painted zones call it before it
+			# claims, or it starts toward unpainted ground for one beat.
+			_assign_zones()
 	if c < 0:
 		c = claim_dirty(here, int(u["hub"]), rings, role, str(u["name"]), is_called(u))
 	if c < 0:
@@ -2540,11 +2667,20 @@ func _cell_done(u: Dictionary) -> void:
 	hl["cells"] = float(hl["cells"]) + 1.0
 
 
+## A cleaner's painted tile is finished, by itself or by Lumi. It now belongs
+## beside that patch. Close the patch here, before the cleaner looks for its
+## next job, so it cannot leave for a distant order in between.
+func _close_paint(u: Dictionary, cell: int) -> void:
+	if not zones.has("clean") or not zones["clean"].has(cell) or u.get("role") != "clean":
+		return
+	u["stay_at"] = cell
+	_completed_patch(cell, zones["clean"], {})
+	if zones["clean"].is_empty():
+		clear_zone("clean")
+
+
 func _finish_job(u: Dictionary) -> void:
-	if u.role == "clean" and zones.has("clean") and zones["clean"].has(int(u.job)):
-		_completed_patch(int(u.job), zones["clean"], {})
-		if zones["clean"].is_empty():
-			clear_zone("clean")
+	_close_paint(u, int(u.job))
 	u.erase("brush_from")
 	release(int(u["job"]))
 	u["job"] = -1
@@ -3359,6 +3495,7 @@ func from_dict(d: Dictionary) -> void:
 	zones.clear()  # [v3qa]
 	_pending_area.clear()
 	_zone_hub.clear()  # [v6crew]
+	_patches.clear()
 	_paint_added.clear()
 	zone_n.clear()  # [v8bot]
 	var zn: Dictionary = d.get("zone_n", {})
