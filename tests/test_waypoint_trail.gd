@@ -321,3 +321,32 @@ func test_side_events_keep_the_compass_and_mission_card_free() -> void:
 			assert_true(Rect2(Vector2.ZERO, view).encloses(card))
 			for panel: Rect2 in [wallet, mission, nav]:
 				assert_false(card.intersects(panel))
+
+
+func test_selected_pin_then_nearest_contact_wins_label_conflicts() -> void:
+	var nav := Waypoint.Badge.Navigator.new()
+	add_child_autofree(nav)
+	var font := nav.get_theme_default_font()
+	nav.destination = "Garden Row  1.8 km"
+	nav.home = "25 m"
+	nav.goal_m = 1800
+	nav.home_m = 25
+	for width: float in [184.0, 275.0, 620.0]:
+		nav.size = Vector2(width, 106)
+		nav.home_angle = 0
+		nav.route_angle = 0
+		nav.personal = ""
+		var pins := nav.layout_pins(font)
+		assert_eq(pins.size(), 1)
+		assert_eq(pins[0].kind, "home")
+		nav.personal = "2.7 km"
+		assert_eq(nav.layout_pins(font)[0].kind, "pin")
+		for i in range(-180, 181, 10):
+			nav.route_angle = i
+			nav.home_angle = -i
+			var boxes: Array[Rect2] = []
+			for pin: Dictionary in nav.layout_pins(font):
+				assert_true(Rect2(Vector2.ZERO, nav.size).encloses(pin.box))
+				for box: Rect2 in boxes:
+					assert_false(box.intersects(pin.box))
+				boxes.append(pin.box)

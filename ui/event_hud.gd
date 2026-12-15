@@ -306,6 +306,9 @@ func _update_banner(delta: float) -> void:
 		_shower_elapsed += delta
 	# Short, passive bonuses give way to ready jobs. Full HUD keeps the clock.
 	var quiet := shower and _shower_elapsed >= SHOWER_NOTICE_S and Settings.hud_mode != Settings.HudMode.FULL
+	# Age comes from the saved event so reopening the game cannot re-announce it.
+	if a.get("id") == "rare_part_signal":
+		quiet = float(a.get("dur", 0)) - float(a.get("left", 0)) >= 5.0
 	if a.is_empty() or quiet:
 		if _banner.visible and _shown_id != "":
 			var tw := create_tween()
@@ -376,6 +379,9 @@ func _update_streak(delta: float) -> void:
 ## Diamond over the event, or an arrow at the screen edge pointing to it.
 func _draw_marker() -> void:
 	if events == null or not _banner_box.visible:
+		return
+	# Juno retains the signal diamond. Players can mark their own route there.
+	if events.active.get("id") == "rare_part_signal":
 		return
 	var p: Variant = events.marker_pos()
 	if not (p is Vector3):

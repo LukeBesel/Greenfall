@@ -128,10 +128,7 @@ static func route_hint() -> String:
 		return TranslationServer.translate("Plant the last seed at Landing Yard on Verdance.")
 	if not full():
 		return TranslationServer.translate(str(home().get("why", "")))
-	var next_world: int = -1
-	for k: int in Homeward.planets().size():
-		if not Homeward.restored(k) and (next_world < 0 or Homeward.stored_pct(k) < Homeward.stored_pct(next_world)):
-			next_world = k
+	var next_world := next_unfinished()
 	if next_world >= 0:
 		var share := Homeward.stored_pct(next_world)
 		# The last tool can lift Verdance's ceiling while Lumi is away.
@@ -142,6 +139,15 @@ static func route_hint() -> String:
 				return TranslationServer.translate("Return to Landing Yard on Verdance")
 		return TranslationServer.translate("Restore every planet. %s is %d%% clean.") % [Homeward.planet_name(next_world), floori(share * 100.0)]
 	return TranslationServer.translate("Build the Homeward rocket at Landing Yard on Verdance.")
+
+
+## The compact card and the expanded explanation must agree on where to fly.
+static func next_unfinished() -> int:
+	var next_world: int = -1
+	for k: int in Homeward.planets().size():
+		if not Homeward.restored(k) and (next_world < 0 or Homeward.stored_pct(k) < Homeward.stored_pct(next_world)):
+			next_world = k
+	return next_world
 
 
 static func reason(k: int) -> String:

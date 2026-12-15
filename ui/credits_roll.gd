@@ -142,7 +142,7 @@ static func entries(md_path: String = "res://docs/CREDITS.md") -> Array:
 		elif in_tail and line != "":
 			tail.append(["small", line])
 		elif not in_tail and line != "" and not line.begins_with("#") and not line.begins_with("|") and not line.begins_with("Regenerated"):
-			intro.append(line.replace(" (https://polyhaven.com)", "").strip_edges())
+			intro.append(credit_text(line))
 	out.append(["head", TranslationServer.translate("MADE FROM TRASH, WITH CARE")])
 	out.append(["name", TranslationServer.translate("Code, procedural meshes, synthesized music and sound, and writing are original to Greenfall.")])
 	out.append(["name", TranslationServer.translate("Music by Lucas")])  # [tunes]
@@ -206,3 +206,8 @@ func skip() -> void:
 func _exit_tree() -> void:
 	if not _done and get_tree():
 		get_tree().paused = _was_paused
+
+
+static func credit_text(line: String) -> String:
+	var links := RegEx.create_from_string(r"\[([^\]]+)\]\([^)]+\)")
+	return links.sub(line, "$1", true).replace(" (https://polyhaven.com)", "").replace("`", "").strip_edges()

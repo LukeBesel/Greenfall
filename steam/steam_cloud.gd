@@ -10,6 +10,8 @@ extends RefCounted
 ## A cloud copy that replaces a local save leaves the old local file as <name>.local_bak.
 
 var api: Object
+# After a failed download an autosave must not bypass the failed sync.
+var _unread: Dictionary = {}
 
 
 func _init(p_api: Object) -> void:
@@ -67,9 +69,13 @@ func read(name: String) -> PackedByteArray:
 		return PackedByteArray()
 	var size: int = int(api.call("getFileSize", name)) if api.has_method("getFileSize") else 0
 	var r: Variant = api.call("fileRead", name, size)
-	if r is Dictionary and bool((r as Dictionary).get("ret", false)):
-		return (r as Dictionary).get("buf", PackedByteArray())
-	return r if r is PackedByteArray else PackedByteArray()
+	if r is Dictionary:
+		if not bool(r.get("ret", false)):
+			return PackedByteArray()
+		r = r.get("buf")
+	if not r is PackedByteArray or (api.has_method("getFileSize") and r.size() != size):
+		return PackedByteArray()
+	return r
 
 
 ## [worlds2] The cloud name of a local save: save profiles (user://saves/p2/slot_0.save) share one flat
@@ -95,12 +101,13 @@ static func profile_prefix(n: int, round_world: bool) -> String:
 
 ## Upload a local file. Returns true when Steam accepted it.
 func push(local_path: String, name: String = "") -> bool:
-	if not enabled() or not FileAccess.file_exists(local_path):
+	var remote := name if name != "" else cloud_name(local_path)
+	if _unread.has(remote) or not enabled() or not FileAccess.file_exists(local_path):
 		return false
 	var bytes: PackedByteArray = FileAccess.get_file_as_bytes(local_path)
 	if bytes.is_empty():
 		return false
-	return bool(api.call("fileWrite", name if name != "" else cloud_name(local_path), bytes, bytes.size()))
+	return bool(api.call("fileWrite", remote, bytes, bytes.size()))
 
 
 ## [worlds2] Saves uploaded before save profiles existed (no prefix) become profile 1's, so an old
@@ -156,23 +163,56 @@ func sync_dir(dir: String, prefix: String = "") -> Dictionary:
 			names[nm.substr(prefix.length())] = true
 	for nm: String in DirAccess.get_files_at(dir):
 		if nm.ends_with(".save"):
-			names[nm] = true
+			names.get_or_add(nm, false)
 	for nm: String in names:
-		var path: String = dir.path_join(nm)
-		var bytes: PackedByteArray = read(prefix + nm)
-		var pick: String = pick_newer(FileAccess.file_exists(path), saved_unix_of_file(path), not bytes.is_empty(), saved_unix_of_bytes(bytes))
-		if pick == "cloud":
-			if FileAccess.file_exists(path):
-				DirAccess.copy_absolute(path, path + ".local_bak")
-			var f := FileAccess.open(path + ".tmp", FileAccess.WRITE)
-			if f == null:
+		if nm != nm.get_file() or not nm.is_valid_filename():
+			continue
+		var path := dir.path_join(nm)
+		var remote := prefix + nm
+		var listed := bool(names[nm]) or cloud_exists(remote)
+		var bytes := read(remote)
+		# Never interpret a failed read as permission to upload over another
+		# computer's save. Validate the on-disk payload before any replacement.
+		var tmp := path + ".download"
+		var stamp := 0.0
+		if listed or not bytes.is_empty() or _unread.has(remote):
+			_unread[remote] = true
+			if bytes.is_empty() or not _stage(tmp, bytes):
 				continue
-			f.store_buffer(bytes)
-			f.close()
-			if FileAccess.file_exists(path):
-				DirAccess.remove_absolute(path)
-			DirAccess.rename_absolute(path + ".tmp", path)
-		elif pick == "local":
-			push(path, prefix + nm)
+			var incoming := SaveManager.read_dict(tmp)
+			if incoming.is_empty():
+				DirAccess.remove_absolute(tmp)
+				continue
+			stamp = float(incoming.get("saved_unix", 0))
+		var exists := FileAccess.file_exists(path)
+		var valid := exists and not SaveManager.read_dict(path).is_empty()
+		var pick := pick_newer(valid, saved_unix_of_file(path) if valid else 0.0, not bytes.is_empty(), stamp)
+		if pick == "cloud":
+			if exists and not _stage(path + ".local_bak", FileAccess.get_file_as_bytes(path)):
+				DirAccess.remove_absolute(tmp)
+				continue
+			if DirAccess.rename_absolute(tmp, path) != OK:
+				continue
+		else:
+			if not bytes.is_empty():
+				DirAccess.remove_absolute(tmp)
+			_unread.erase(remote)
+			if pick != "local" or not push(path, remote):
+				continue
+		_unread.erase(remote)
 		result[nm] = pick
 	return result
+
+
+static func _stage(path: String, bytes: PackedByteArray) -> bool:
+	if bytes.is_empty():
+		return false
+	var f := FileAccess.open(path, FileAccess.WRITE)
+	if not f:
+		return false
+	f.store_buffer(bytes)
+	f.close()
+	if FileAccess.get_file_as_bytes(path) == bytes:
+		return true
+	DirAccess.remove_absolute(path)
+	return false

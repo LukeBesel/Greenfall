@@ -232,6 +232,8 @@ class Navigator extends Control:
 	const DARK := Color("#04121d")
 	const CARDINALS := ["N", "E", "S", "W"]
 	var heading := 0.0
+	var goal_m := INF
+	var home_m := INF
 	var destination := ""
 	var home := ""
 	var personal := ""
@@ -293,6 +295,7 @@ class Navigator extends Control:
 		var mid := size.x * 0.5
 		var scale_x := (mid - 16.0) / HALF_ARC
 		var spacing := 15 if size.x >= 450 else (30 if size.x >= 260 else 45)
+		var occupied: Array[Rect2] = []
 		var start := floori((heading - HALF_ARC) / 5.0)
 		for k: int in range(start, start + 32):
 			var delta_deg := k * 5.0 - heading
@@ -309,17 +312,45 @@ class Navigator extends Control:
 			draw_line(p, tip, Color(1, 1, 1, fade * (1.0 if major else 0.72)), 2 if major else 1.3, true)
 			if major:
 				var label: String = CARDINALS[degree / 90] if cardinal else str(degree)
-				_text(font, label, x, 37 if cardinal else 35, 18 if cardinal else 13, Color(1, 1, 1, fade))
+				var width := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 18 if cardinal else 13).x
+				var bounds := Rect2(x - width * 0.5, 23, width, 20).grow(4)
+				if not occupied.is_empty() and occupied.back().intersects(bounds):
+					continue
+				occupied.append(bounds)
+				_text(font, label, x, 38 if cardinal else 36, 18 if cardinal else 13, Color(1, 1, 1, fade))
 		draw_colored_polygon(PackedVector2Array([Vector2(mid-5,0),Vector2(mid+5,0),Vector2(mid,6)]), SKY)
-		_draw_contacts(font)
-		var used: Array[Rect2] = []
-		var icons: Array[float] = []
-		if destination != "":
-			_pin(font, route_angle, destination, "goal", used, icons)
-		if home != "":
-			_pin(font, home_angle, home, "home", used, icons)
-		if personal != "":
-			_pin(font, personal_angle, personal, "pin", used, icons)
+		_draw_contacts(font, occupied)
+		for pin: Dictionary in layout_pins(font):
+			_draw_pin(font, pin.angle, pin.label, pin.kind, pin.box)
+
+	# Reserve the player's chosen path first, then nearest world targets.
+	# A label stays under its own bearing or yields to a higher priority.
+	func layout_pins(font: Font) -> Array[Dictionary]:
+		var goal := {"kind":"goal", "angle":route_angle, "label":destination}
+		var base := {"kind":"home", "angle":home_angle, "label":home}
+		var pins: Array[Dictionary] = [{"kind":"pin", "angle":personal_angle, "label":personal}]
+		pins.append_array([base, goal] if home_m < goal_m else [goal, base])
+		var result: Array[Dictionary] = []
+		for pin: Dictionary in pins:
+			if pin.label == "":
+				continue
+			var x := bearing_x(pin.angle)
+			var w := ceilf(font.get_string_size(pin.label, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x) + 20
+			if w > size.x and pin.kind == "goal":
+				pin.label = str(pin.label).split("  ")[-1]
+				w = ceilf(font.get_string_size(pin.label, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x) + 20
+			if w > size.x:
+				continue
+			var box := Rect2(clampf(x - w * 0.5, 0, size.x - w), 45, w, 21)
+			var fits := true
+			for other: Dictionary in result:
+				if box.grow(4).intersects(other.box):
+					fits = false
+					break
+			if fits:
+				pin.box = box
+				result.append(pin)
+		return result
 
 	# Keep unlike roles separate even when a convoy shares a heading.
 	func groups() -> Array[Dictionary]:
@@ -341,13 +372,15 @@ class Navigator extends Control:
 		result.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.distance < b.distance)
 		return result
 
-	func _draw_contacts(font: Font) -> void:
-		var occupied: Array[float] = []
+	func _draw_contacts(font: Font, occupied: Array[Rect2]) -> void:
+		var drawn := 0
 		for group: Dictionary in groups():
 			var tint := BotBadge.role_color(group.role)
 			for shift: float in [0.0, 17.0, -17.0, 34.0, -34.0]:
 				var x := bearing_x(group.angle) + shift
-				if x < 10 or x > size.x - 10:
+				var width := font.get_string_size(str(group.n), HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x + 9 if group.n > 1 else 14.0
+				var bounds := Rect2(x - width * 0.5, 0, width, 30 if group.n > 1 else 17)
+				if bounds.position.x < 0 or bounds.end.x > size.x:
 					continue
 				if destination != "" and absf(x - bearing_x(route_angle)) < 19:
 					continue
@@ -356,52 +389,34 @@ class Navigator extends Control:
 				if personal != "" and absf(x - bearing_x(personal_angle)) < 19:
 					continue
 				var clear := true
-				for other: float in occupied:
-					if absf(other - x) < 16:
+				for other: Rect2 in occupied:
+					if other.grow(1).intersects(bounds):
 						clear = false
 						break
 				if not clear:
 					continue
-				var dot := Vector2(x, 8 if group.n > 1 else 16)
+				var dot := Vector2(x, 7 if group.n > 1 else 10)
 				draw_circle(dot, 6, DARK, true, -1, true)
 				draw_circle(dot, 4, Color(tint, 1.0 - group.distance * 0.45), true, -1, true)
 				if group.n > 1:
 					_text(font, str(group.n), x, 23, 12, tint)
-				occupied.append(x)
+				occupied.append(bounds)
+				drawn += 1
 				break
-			if occupied.size() == 10:
+			if drawn == 10:
 				break
 
-	func _pin(font: Font, a: float, label: String, kind: String, used: Array[Rect2], icons: Array[float]) -> void:
+	func _draw_pin(font: Font, a: float, label: String, kind: String, box: Rect2) -> void:
 		var house := kind == "home"
 		var tint := Color("#d99bff") if kind == "pin" else (SKY if house else AMBER)
 		var mid := size.x * 0.5
 		var x := bearing_x(a)
-		var joined := false
-		for other: float in icons:
-			if absf(other - x) < 21:
-				joined = true
-		if not joined:
-			icons.append(x)
-		var w := ceilf(font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x) + (34 if joined else 20)
-		var box := Rect2(clampf(x - w * 0.5, 0, size.x - w), 41, w, 20)
-		for row: int in 2:
-			var fits := true
-			for other: Rect2 in used:
-				if other.grow(1).intersects(box):
-					fits = false
-					break
-			if fits:
-				break
-			box.position.y += 22
-		used.append(box)
 		var c := Vector2(x, box.position.y + 10)
-		var icon := Vector2(box.position.x + 10, c.y) if joined else Vector2(x, 14)
+		var icon := Vector2(x, 12)
 		draw_rect(box, Color(DARK, 0.86))
-		if not joined:
-			draw_circle(icon, 14, Color(tint, 0.19), true, -1, true)
-			draw_circle(icon, 10, DARK, true, -1, true)
-			draw_line(Vector2(x-5,box.position.y),Vector2(x+5,box.position.y),tint,1.5)
+		draw_circle(icon, 14, Color(tint, 0.19), true, -1, true)
+		draw_circle(icon, 10, DARK, true, -1, true)
+		draw_line(Vector2(x-5,box.position.y),Vector2(x+5,box.position.y),tint,1.5)
 		if absf(a) > HALF_ARC:
 			var side := signf(a)
 			var end := Vector2(mid + side * (mid - 2), icon.y)
@@ -415,4 +430,4 @@ class Navigator extends Control:
 		else:
 			draw_polyline(PackedVector2Array([icon+Vector2.LEFT*7,icon+Vector2.UP*7,icon+Vector2.RIGHT*7,icon+Vector2.DOWN*7,icon+Vector2.LEFT*7]),tint,2,true)
 			draw_circle(icon,2,Color.WHITE)
-		_text(font,label,box.get_center().x + (7 if joined else 0),c.y+5,14,tint)
+		_text(font,label,box.get_center().x,c.y+5,14,tint)

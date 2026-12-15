@@ -312,3 +312,17 @@ func test_capacity_is_the_end_of_the_gauge_even_when_overfill_is_possible() -> v
 		for fill: float in [0.0, cap - 1.0, cap, cap * 1.15]:
 			bar.set_hopper(fill, cap)
 			assert_almost_eq(Hotbar.gauge_fraction(bar._hopper) * cap, minf(fill, cap), 0.0001)
+
+
+func test_rare_signal_banner_retires_but_map_target_remains() -> void:
+	var ev := EventHUD.new()
+	add_child_autofree(ev)
+	ev.set_process(false)
+	ev.events = autofree(WorldEvents.new())
+	ev.events.active = {"id":"rare_part_signal", "name":"Signal", "hint":"Look", "left":479.0, "dur":480.0, "pos":Vector3.UP}
+	ev._update_banner(0.1)
+	assert_eq(ev._shown_id, "rare_part_signal")
+	ev.events.active.left = 475.0
+	ev._update_banner(0.1)
+	assert_eq(ev._shown_id, "")
+	assert_eq(ev.events.marker_pos(), Vector3.UP)

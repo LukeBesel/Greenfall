@@ -35,7 +35,11 @@ class FakeSteam:
 	func fileWrite(n: String, data: PackedByteArray, _size: int = 0) -> bool:
 		files[n] = data
 		return true
-	func fileRead(n: String, _size: int) -> Dictionary: return {"ret": files.has(n), "buf": files.get(n, PackedByteArray())}
+	var short_read := false
+	func fileRead(n: String, _size: int) -> Dictionary:
+		if short_read:
+			return {"ret":true, "buf":PackedByteArray([1,2])}
+		return {"ret": files.has(n), "buf": files.get(n, PackedByteArray())}
 	func fileExists(n: String) -> bool: return files.has(n)
 	func getFileSize(n: String) -> int: return (files.get(n, PackedByteArray()) as PackedByteArray).size()
 	func fileDelete(n: String) -> bool: return files.erase(n)
@@ -260,3 +264,23 @@ func test_demo_caps_the_base() -> void:
 	Demo.override = 0
 	assert_true(hub.upgrade(), "full game keeps going")
 	assert_eq(hub.level, 3)
+
+
+func test_short_cloud_read_preserves_both_devices_and_can_retry() -> void:
+	_fake.cloud_on = true
+	var cloud := SteamCloud.new(_fake)
+	DirAccess.make_dir_recursive_absolute(TMP_DIR)
+	var path := TMP_DIR.path_join("slot_0.save")
+	_write_save(path, 2000, "Mac")
+	assert_true(cloud.push(path, "r_p1_slot_0.save"))
+	var remote: PackedByteArray = _fake.files["r_p1_slot_0.save"]
+	_write_save(path, 1000, "Windows")
+	_fake.short_read = true
+	assert_true(cloud.sync_dir(TMP_DIR, "r_p1_").is_empty())
+	assert_false(cloud.push(path, "r_p1_slot_0.save"), "autosave cannot bypass the failed read")
+	assert_eq(_fake.files["r_p1_slot_0.save"], remote)
+	assert_eq(SaveManager.read_dict(path).flags.m, "Windows")
+	_fake.short_read = false
+	assert_eq(cloud.sync_dir(TMP_DIR, "r_p1_").get("slot_0.save"), "cloud")
+	assert_eq(SaveManager.read_dict(path).flags.m, "Mac")
+	assert_eq(SaveManager.read_dict(path + ".local_bak").flags.m, "Windows")

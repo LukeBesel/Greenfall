@@ -20,6 +20,7 @@ var arrow: EdgeArrow
 var _route: Control
 var _route_dir := Vector2.UP
 var _route_label := ""
+var _route_metres := INF
 var _route_size := Badge.COMPACT
 var _title_point := Vector3.INF
 var _route_title := ""
@@ -28,6 +29,7 @@ var _nav: Badge.Navigator
 var _home: Control
 var _home_dir := Vector2.UP
 var _home_label := ""
+var _home_metres := INF
 static var _all: Array[Waypoint] = []
 
 ## The card can briefly switch targets when the camera moves. Hold for 0.3s
@@ -368,6 +370,7 @@ func _track_home(orb: SliceOrbit, here: Vector3, hud: HUD) -> void:
 	if not at.is_finite():
 		return
 	_home.position = at
+	_home_metres = metres
 	_home_label = Badge.distance_text(metres)
 	_home.show()
 	_home.queue_redraw()
@@ -466,6 +469,7 @@ func _track_route(here: Vector3, goal: Vector3, hud: HUD) -> void:
 	var title := _destination_name(goal)
 	_route_size = Badge.route_size(at, get_viewport().get_visible_rect(), avoid, _route.get_theme_default_font(), title)
 	_route.position = at
+	_route_metres = metres
 	_route_label = Badge.distance_text(metres)
 	_route.show()
 	_route.queue_redraw()
@@ -486,6 +490,8 @@ func _track_nav(orb: SliceOrbit, here: Vector3, space: Rect2, has: bool, delta: 
 	var north := -SphereGrid.frame(here).z
 	_nav.heading = -Badge.Navigator.angle(home_direction(here, north, cam.global_basis))
 	_nav.home = _home_label if _home.visible else ""
+	_nav.home_m = _home_metres
+	_nav.goal_m = _route_metres
 	_nav.home_angle = Badge.Navigator.angle(_home_dir)
 	_nav.destination = ""
 	if _route.visible:
@@ -498,6 +504,7 @@ func _track_nav(orb: SliceOrbit, here: Vector3, space: Rect2, has: bool, delta: 
 		var distance := OrbitUp.ground_dist(here, goal)
 		if distance > NEAR_M and distance <= 80.0:
 			_nav.route_angle = Badge.Navigator.angle(home_direction(here, goal, cam.global_basis))
+			_nav.goal_m = distance
 			_nav.destination = Badge.distance_text(distance)
 	# One house for a homebound goal on the same bearing. Keep separate
 	# turn guidance when the next crossing leads away from the yard.

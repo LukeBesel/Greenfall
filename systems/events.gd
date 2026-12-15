@@ -226,6 +226,9 @@ func _process(delta: float) -> void:
 	if _paused():
 		return
 	streak.tick(delta)
+	var schedule := persist_state()
+	if float(schedule.get("signal_wait", 0.0)) > 0.0:
+		schedule["signal_wait"] = maxf(0.0, float(schedule.signal_wait) - delta)
 	if not _loaded:
 		_loaded = true
 		resume_saved()
@@ -280,6 +283,9 @@ func context() -> Dictionary:
 func start_random() -> bool:
 	var st: Dictionary = persist_state()
 	var elig: Dictionary = eligible_ids(context())
+	# Apply before both the weighted roll and any fallback attempt.
+	if float(st.get("signal_wait", 0.0)) > 0.0:
+		elig.erase("rare_part_signal")
 	# Try the weighted pick first, then anything eligible (a pick can fail if no spot fits).
 	var first: String = pick_event(defs(), elig, st.get("recent", []), rng.randf(), int(sched().get("no_repeat", 2)))
 	if first != "" and start(first):
@@ -343,12 +349,14 @@ func start(id: String, force: bool = false) -> bool:
 		arg = str(active.get("robot_name", "A robot"))
 	# A passing shower has no action to take. Its timed growth bonus
 	# already appears on the HUD, leaving the radio free for WREN.
-	if id != "rain_shower":
+	if id == "rare_part_signal":
+		persist_state()["signal_wait"] = 25.0 * 60.0
+	if id != "rain_shower" and id != "rare_part_signal":
 		var toast: String = Tutorial.glyphs(tr(str(d.get("toast", d.get("name", id)))))
 		EventBus.toast.emit(toast % arg if "%s" in toast else toast, "story")
 		Audio.play("blip", 1.25, -4.0)
 		Audio.play("chime", 1.5, -8.0)
-	if world.get("wren") != null:
+	if id != "rare_part_signal" and world.get("wren") != null:
 		world.wren.say("event_" + id, 1.0, true, {"robot": str(active.get("robot_name", "")), "animal": str(active.get("animal_name", ""))})
 	GameState.inc_stat("ev_events_started")
 	persist_state()["active"] = _saved_event()

@@ -504,17 +504,25 @@ static func home_route(at_yard: bool, local_done: bool = false) -> Dictionary:
 					return {}
 				# The local story can end at 25%. A return visit still
 				# needs a land target until the planet is finished.
-				var work := {"id": "home_restore", "_home_route": true, "text": "Restore all five planets"}
+				var work := {"id": "home_restore", "_home_route": true}
 				var cap := Homeward.cap_for(here)
 				var share := Homeward.clean_share(here)
 				if share < cap - Homeward.SHARE_EPS:
 					work["type"] = "planet_pct"
-					work["target"] = cap
+					# Give the compact card a reachable milestone even when the
+					# remaining survey spans most of the planet.
+					var mark := mini(roundi(cap * 100.0), (floori(share * 20.0 + 0.000001) + 1) * 5)
+					work["target"] = mark / 100.0
+					work["text"] = TranslationServer.translate("Clean %d%% of %s (%d%% now)") % [mark, Homeward.planet_name(here), floori(share * 100.0 + 1e-8)]
 					work["desc"] = TranslationServer.translate("Restore %s to %d%% (%d%%)") % [Homeward.planet_name(here), roundi(cap * 100.0), floori(share * 100.0 + 1e-8)]
 				else:
 					work["type"] = "ending"
 					work["_ending"] = true
-					work["desc"] = Homeward.tech_hint(Homeward.blocking_tech(here)) if cap < 1.0 and not Homeward.restored(here) else StoryArc.route_hint()
+					var needs_tool := cap < 1.0 and not Homeward.restored(here)
+					var tool := Homeward.blocking_tech(here) if needs_tool else ""
+					var next := Homeward.planet_index(str(Homeward.tech_def(tool).planet)) if needs_tool else StoryArc.next_unfinished()
+					work["text"] = TranslationServer.translate("Fly to %s") % Homeward.planet_name(next)
+					work["desc"] = Homeward.tech_hint(tool) if needs_tool else StoryArc.route_hint()
 				return work
 	var id := "home_drive_7"
 	var title := "Build the Homeward rocket"  # l10n

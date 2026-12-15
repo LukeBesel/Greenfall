@@ -2,6 +2,12 @@
 
 Windows and macOS are both release targets. This checklist covers the remaining platform work, Steamworks setup and verification.
 
+## Commercial release check
+
+Run `python3 tools/steam/check_release.py` before preparing **either** public depot. Exit 1 means hold distribution. The check is independent of private playtests. Steam IDs and the native extension are still required for the intended integration.
+
+The seven MP3s identified in [the soundtrack notes](../../audio/songs/README.md) have personal-use restrictions. Replace or clear those recordings for commercial distribution. Verify the other tracks too. Record each cleared recording by full SHA-256 in [music_rights.json](music_rights.json), with its file name, status `cleared` and a non-sensitive evidence reference. Retain private licenses separately. Renaming a track keeps its restriction. Replacing its audio requires a new review. Check the actual exported audio and all third-party asset licenses before publishing.
+
 ## What is already done
 
 | Piece | Where |
@@ -64,7 +70,7 @@ App Admin > *Stats & Achievements*:
 
 1. **Stats** first: one per line of `docs/steam/stats.csv` (API name, type INT/FLOAT, *Set By: Client*,
    *Increment only*: yes).
-2. **Achievements**: one per line of `docs/steam/achievements.csv` (71). The API name must match exactly
+2. **Achievements**: one per line of `docs/steam/achievements.csv` (103). The API name must match exactly
    (`FIRST_SCOOP`, ...). Where `progress_stat` is filled, set *Progress Stat* to that stat with the given
    min and max so Steam shows a progress bar. Rows with `hidden=yes` are easter eggs.
 3. Icons: `achievement_icons/<API_NAME>.png` (unlocked) and `<API_NAME>_locked.png`, 256x256.

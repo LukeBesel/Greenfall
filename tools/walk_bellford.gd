@@ -6,8 +6,8 @@ extends RefCounted
 ##   2. broken: walking at the bridge from the west end keeps Lumi on the west bank and out of the water
 ##   3. the repair spot asks for a cleaner west bank first; E there does nothing yet
 ##   4. with the west bank clean enough and the parts, E repairs it (flag set, parts spent)
-##      Add --walk-bellford-load to take a bale through the repair and both crossings.
-##   5. fixed: Lumi walks over to the east bank, and back again
+##      Add --walk-bellford-load to take a bale through the repair and the crossing.
+##   5. fixed: Lumi walks over to the east bank, then continues to Garden Row. Use --walk-bellford-legacy to test the old return trip.
 ##   6. the flag is in the save (GameState.to_dict)
 ## [walk-bellford] lines; exit 1 on a failure.
 
@@ -39,10 +39,14 @@ static func run_dev(so: SliceOrbit) -> void:
 	if bf == null or p == null:
 		_end(tree)
 		return
+	var legacy := DevHooks.has("walk-bellford-legacy")
+	if legacy:
+		GameState.flags.erase("wend_local_route")
 	var ob := w.get("objectives") as Objectives
 	WalkTravel._set_story(ob, "hub_fly_2")
 	_check(ob.current().get("id") == "wend_approach", "the first task is on the landing side")
-	_check(ob.progress()[1] == "0 / 16", "fresh profile asks for sixteen local cells")
+	var expected := "0 / 16" if legacy else "0 / 100"
+	_check(ob.progress()[1] == expected, "opening west quota %s (got %s)" % [expected, ob.progress()[1]])
 	var g: Dictionary = bf.geo
 	var br: Dictionary = g.get("bridge", {})
 	var N: Vector2 = g["N"]
@@ -98,16 +102,19 @@ static func run_dev(so: SliceOrbit) -> void:
 	_check(ob.current().get("id") == "wend_east", "east cleanup follows the repair")
 	_check(is_zero_approx(GameState.get_currency("parts").to_float()), "the repair took exactly its Parts")
 	# 5. Walk from the actual controls, outside the rail. Follow the
-	# mission's approach and exit points in both directions.
+	# mission's approach and exit points for the current profile.
 	await tree.create_timer(2.2).timeout
 	await _follow_bridge(tree, p, ob, "east")
 	clear_for_test(bf, "east", bf.bank_goal())
-	_check(ob.current().get("id") == "wend_west", "the remaining work is on the west bank")
-	await _follow_bridge(tree, p, ob, "west")
-	clear_for_test(bf, "west", bf.bank_goal())
+	if legacy:
+		_check(ob.current().get("id") == "wend_west", "legacy profile has remaining west work")
+		await _follow_bridge(tree, p, ob, "west")
+		clear_for_test(bf, "west", bf.bank_goal())
+	else:
+		_check(Bellford.on_east(p.global_position) and bf.shares.west >= bf.bank_goal(), "home bank finished before leaving the east bank")
 	_check(not Bellford.crossing_due() and ob.current().get("id") == "hub_fly_2", "both banks lead to the Garden Row walk")
 	if cargo:
-		_check(p.carried.has(cargo), "the same bale crossed to both banks")
+		_check(p.carried.has(cargo), "the same bale survived the route")
 	# 6. Saved.
 	var d: Dictionary = GameState.to_dict()
 	_check(bool((d.get("flags", {}) as Dictionary).get(Bellford.FLAG_FIXED, false)), "the bridge flag is in the save")

@@ -232,6 +232,8 @@ Independently reproduced five F001 failures (9dd4fccd) and two F006 failures (52
 
 **Fable wave three** F161–F240 are available in docs/FABLE_QUEUE.md. These are assignments, with no implied completion. Codex owns runtime changes and platform verification.
 
+**Walk268–281** Map near 26 machine views, fresh and legacy Bellford with cargo, and a staged five-world tour passed. The tour uses real Verdance cell counts and simulated later percentages. Separate staged homecoming reached free movement and a saved credits checkpoint. Return cards now name the flight or next five points of cleanup. A state test finishes each planet last in turn. This does not measure human play or prove all terrain reachable. Rendered three Garden Row headings. Personal flag wins label conflicts, otherwise nearest wins. Rare invitations last five seconds with a 25 active minute cooldown. Juno keeps the marker. GUT reruns 203/203 and 132/132 with overlap. Partial cloud downloads defer autosave uploads until retry. Run python3 tools/steam/check_release.py before considering distribution. Currently blocked by soundtrack clearance, placeholder IDs and absent GodotSteam. Verify native and human play separately.
+
 ## How to verify a shared fix
 
 For each item, identify the affected family, trace the shared implementation and check for separate paths. Preserve intentional differences. Examples of coverage include

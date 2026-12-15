@@ -592,13 +592,16 @@ func test_ongoing_restoration_guides_the_return_visit_through_the_last_cell() ->
 	var visit := Objectives.home_route(false, true)
 	var o: Objectives = autofree(Objectives.new())
 	assert_eq(visit["id"], "home_restore")
-	assert_eq(visit["target"], 1.0)
+	assert_eq(visit["target"], 0.30)
+	assert_string_contains(visit.text, "Ochre")
+	assert_string_contains(visit.text, "30%")
 	assert_eq(o.step_target(visit)["to"], "hex")
 	assert_string_contains(visit["desc"], "Ochre")
 	Homeward.techs().clear()
 	Homeward.hud_override = 0.98
 	var blocked := Objectives.home_route(false, true)
 	assert_string_contains(blocked["desc"], Homeward.tech_name("tide_pump"))
+	assert_string_contains(blocked.text, "Tidewell")
 	assert_ne(o.step_target(blocked)["to"], "hex", "more clearing cannot raise a capped survey")
 	Homeward.techs().append_array(["tide_pump", "heat_core"])
 	Homeward.store_current(1.0)
@@ -1302,7 +1305,8 @@ func test_verdance_restoration_and_home_credit_do_not_wait_for_optional_goals() 
 	o._refresh_route()
 	assert_eq(o.current().id, "home_restore")
 	assert_eq(o.step_target(o.current()).to, "hex")
-	assert_eq(o.current().target, 0.68)
+	assert_eq(o.current().target, 0.35)
+	assert_string_contains(o.current().desc, "68%")
 	Homeward.hud_override = 0.68
 	o._refresh_route()
 	assert_eq(o.current().desc, StoryArc.tool_goal("deep_drill"))
@@ -1622,3 +1626,41 @@ func test_local_survey_does_not_erase_legacy_credit_or_repeat_a_finished_world()
 		assert_eq((card.get_child(0) as Label).text, StoryArc.gives_text(0))
 		assert_eq(StoryArc.local_tool_goal(1), "")
 	assert_false(Homeward.has_tech("deep_drill"), "preserving old credit does not grant a tool")
+
+
+func test_follow_compact_cards_to_full_recovery_from_each_final_planet() -> void:
+	for last: int in Homeward.planets().size():
+		CradleMode.profile = CradleMode.default_profile()
+		Homeward.state()["drive"] = 6
+		for k: int in Homeward.planets().size():
+			if k > 0:
+				Homeward.make_planet_world(k)
+			CradleMode.profile["current"] = k
+			# Anvil has no departure gate. Its Heat Core is earned at 25%.
+			Homeward.store_current(Homeward.leave_pct(k) if k < 4 else float(Homeward.tech_def("heat_core").at))
+			Homeward.mark_beat(StoryArc.exit_beat(k))
+		assert_true(StoryArc.full())
+		for offset: int in Homeward.planets().size():
+			var k := (last + offset + 1) % Homeward.planets().size()
+			CradleMode.profile["current"] = k
+			assert_eq(Homeward.cap_for(k), 1.0)
+			for step in 21:
+				if Homeward.restored(k):
+					break
+				var card := Objectives.home_route(false, true)
+				assert_string_contains(card.text, Homeward.planet_name(k))
+				var before := Homeward.stored_pct(k)
+				var target := float(card.get("target", 0.0))
+				assert_gt(target, before)
+				assert_lte(target - before, 0.050001)
+				Homeward.store_current(target)
+			assert_true(Homeward.restored(k))
+			if not Homeward.all_restored():
+				var next := StoryArc.next_unfinished()
+				var flight := Objectives.home_route(false, true)
+				assert_eq(flight.text, tr("Fly to %s") % Homeward.planet_name(next))
+				assert_string_contains(flight.desc, Homeward.planet_name(next))
+		assert_true(Homeward.all_restored())
+		assert_eq(Objectives.home_route(false, true).id, "home_return")
+		CradleMode.profile["current"] = 0
+		assert_eq(Objectives.home_route(true, true).id, "home_drive_7")

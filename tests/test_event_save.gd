@@ -125,6 +125,7 @@ func test_a_signal_keeps_its_part_and_place() -> void:
 	ev._process(0.1)
 	var ev2: WorldEvents = _reload(w, ev)
 	ev2._process(0.1)
+	assert_almost_eq(float(WorldEvents.persist_state().get("signal_wait", 0)), 1499.8, 0.01, "Continue keeps the active-time cooldown")
 	assert_eq(int(ev2.active.get("part", -1)), part, "the same buried part")
 	assert_almost_eq((ev2.active["pos"] as Vector3).distance_to(pos), 0.0, 0.01, "the beam stands where it stood")
 	# Dug up while the game was closed cannot happen; dug up after the load pays as before.
