@@ -373,7 +373,7 @@ static func _dump3() -> void:
 	if not await _on_step("dump3"):
 		return
 	if DevHooks.has("walk-opening-direct"):
-		_check(_card(true) == TranslationServer.translate("Each load here helps pay for the Baler."), "dump3: the next loads pay for the Baler")
+		_check(_card(true) == TranslationServer.translate("Each load brings the Baler closer."), "dump3: the next loads pay for the Baler")
 	_check(_card().contains("3") and _progress_label() != "", "dump3: the card counts the loads (%s %s)" % [_card(), _progress_label()])
 	for k: int in 4:
 		if _ob.current().get("id", "") != "dump3":
