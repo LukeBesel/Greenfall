@@ -419,6 +419,15 @@ func keep_for_haulers(c: JunkCube, depot: Node3D = null, rest_s: float = 0.0) ->
 ## The record pays what the Depot would (crew cash is raw value), so a hauled bale of Lumi's is
 ## worth the same as one he carries in; the cube keeps its own value if he picks it up again.
 func adopt(c: JunkCube) -> int:
+	# A crew bale Lumi picked up and put down again inside one sync still has
+	# its old record. Parking the cube here again would make that record count
+	# as owned: one bale, two records, and two bales after Continue.
+	var stale: Variant = _cubes.find_key(c)
+	if stale != null:
+		_cubes.erase(stale)
+		var old := crew._bale_index(int(stale))
+		if old >= 0:
+			crew.bale_taken(crew.bales[old])
 	crew._bale_seq += 1
 	var id: int = crew._bale_seq
 	var d: Vector3 = crew.surface.up_at(c.global_position)
