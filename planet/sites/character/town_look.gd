@@ -607,6 +607,9 @@ func flower_cart(c: BaseCharacter, bt: Batch, p: Vector2, yaw: float) -> void:
 			var head := q + Vector3(cos(a) * 0.13, 0.52 + (j % 2) * 0.06, sin(a) * 0.13)
 			_flower(f, t, q + Vector3.UP * 0.26, head, fk, PI * 0.5 - a)
 	c.solid(Vector3(p.x, 0, p.y), Vector3(2.0, 1.0, 1.4), yaw)
+	# [todo-qa] GF-061: the handles reach 0.7 m past the box (art guard walk-through at the home
+	# square). Not a foot: the layout round the cart stays as it was.
+	c.staged_solid(t * Vector3(-1.35, 0, 0), Vector3(0.8, 0.95, 0.9), yaw)
 
 
 ## A street clock on a fluted cast-iron post, two faces along the local z.
