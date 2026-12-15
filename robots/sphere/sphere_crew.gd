@@ -772,11 +772,24 @@ func order(u: Dictionary, cell: int) -> void:
 	var hub := int(u["hub"])
 	if u["role"] == "clean" and _local_cell(hub, cell, region_m(), _survey_for(hub)) and not haul_land(hub, cell).has(cell):
 		return  # land_cell can redirect a floating bale to shore, never a cleaner's work
+	# Refuse before anything is given up: a tile another robot holds, or one
+	# with no way there, must leave this robot on the job it has.
+	if _claimed.has(cell) and int(u["job"]) != cell:
+		return
+	var from: int = unit_cell(u)
+	if crossing != null and u["role"] != "skim" and crossing.on_deck(unit_dir(u)):
+		from = crossing.east_end if crossing.east.has(cell) else crossing.west_end
+	var way: PackedInt32Array = route(from, cell, str(u["role"]))
+	if way.is_empty() or (u["role"] != "haul" and way[-1] != cell):
+		return
 	_drop_job(u)
 	_leave_patch(u)  # a direct order ends a sweep beside an earlier patch
 	_first_jobs.erase(u.slot)
 	_claimed[cell] = u["name"]
 	u["job"] = cell
+	# The player's own order for this robot. Calls to a painted zone, a
+	# changed call count and a hire leave it alone until the tile is done.
+	u["ordered"] = cell
 	_route_to(u, cell, "go")
 
 
@@ -1007,6 +1020,7 @@ func can_employ_at(hub: int, job: String, multi: bool = false, hiring: bool = fa
 ## point, says hello and cleans around there from now on.
 func transfer(u: Dictionary, hub: int) -> void:
 	_drop_job(u)
+	_leave_patch(u)  # a patch at the hub it leaves has no hold on it
 	if u["bot"] != null:
 		_demote(u)
 	var slot: float = float(absi(hash(str(u["name"]))) % 8) / 8.0 * TAU
@@ -1892,6 +1906,8 @@ func _assign_zones() -> void:
 func _answer_call(u: Dictionary, z: Dictionary) -> void:
 	if not str(u["mode"]) in ["go", "work", "idle"]:
 		return  # hello, carrying, refilling: it comes when that is done
+	if int(u["job"]) >= 0 and int(u.get("ordered", -1)) == int(u["job"]):
+		return  # on a direct order
 	if int(u["job"]) >= 0 and z.has(int(u["job"])):
 		return
 	if int(u["job"]) >= 0:
@@ -2651,6 +2667,7 @@ func _close_paint(u: Dictionary, cell: int) -> void:
 
 func _finish_job(u: Dictionary) -> void:
 	_close_paint(u, int(u.job))
+	u.erase("ordered")
 	u.erase("brush_from")
 	release(int(u["job"]))
 	u["job"] = -1
@@ -2659,6 +2676,7 @@ func _finish_job(u: Dictionary) -> void:
 
 
 func _drop_job(u: Dictionary) -> void:
+	u.erase("ordered")
 	u.erase("brush_from")
 	if int(u["job"]) >= 0:
 		release(int(u["job"]))
