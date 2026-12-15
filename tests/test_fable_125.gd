@@ -144,3 +144,35 @@ func test_leftover_rule_gives_no_credit_for_a_heavy_piece_in_the_open() -> void:
 			assert_eq(Audit.need(_f, h, 1), Pace.SIZE_LARGE)
 	gut.p("[f125] Lift I on 400 West Bank hexes: %d stop between 80%% and 95%% with only heavy pieces left; none is given credit" % high)
 	assert_gt(high, 0)
+
+
+## Follow-up (Lucas, 15 Dec: "Lift I should finish some"). A ring out to 80 m with nothing larger
+## than medium: Lift I finishes the ring, Lift 0 gains nothing, and Lumi alone still stays under
+## the 100 West Bank blocks the crossing asks for, so the first robot is still needed.
+func test_a_medium_ring_to_80_m_gives_lift_one_48_hexes_and_lift_zero_none() -> void:
+	const Band := preload("res://systems/fable/f125/lift_band.gd")
+	var pad: int = int(_w.sm.sites[0]["cell"])
+	var ring := Band.cells(_f, pad)
+	assert_eq(ring.size(), 48)
+	for h: int in ring:
+		assert_false(_f.small_only.has(h), "the start area keeps its own rule")
+	assert_gt(Band.apply(_f, ring), 0)
+	var lift0 := 0
+	for h: int in _near:
+		if _f.materialized[h] == 0:
+			_f.materialize(h)  # a hex that is not laid out has no pieces to weigh yet
+		if Pace.hex_clearable(_f, h, 0):
+			lift0 += 1
+	assert_eq(lift0, 33, "Lift 0 finishes what it finished before")
+	var lift1 := 0
+	for h: int in _near:
+		var was_ring := ring.has(h)
+		var done := bool(Audit.solo_clean(_f, h, 1).clean)
+		if done:
+			lift1 += 1
+		elif was_ring:
+			fail_test("ring hex %d did not finish at Lift I" % h)
+		if done and not was_ring:
+			assert_true(_f.small_only.has(h), "outside the ring only the start area finishes")
+	assert_eq(lift1, 81, "33 at the start and 48 in the ring")
+	assert_lt(lift1, 100, "under the crossing's 100 West Bank blocks")
