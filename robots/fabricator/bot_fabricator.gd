@@ -884,14 +884,24 @@ func _order(st: Dictionary, allowed: Array[String]) -> String:
 	return _mix_order(st, st.made, allowed)
 
 
+var _stepping := false
+
+
 ## Runs the line: start a robot when it can pay (paid up front), finish it after build_s.
+## One step pays for at most one robot and delivers at most one, whatever the wallet holds.
 func tick(delta: float) -> void:
+	# Payment and delivery announce themselves mid-step. A listener that
+	# steps the line again would deliver the order this step still holds.
+	if _stepping:
+		return
+	_stepping = true
 	_survey_left -= delta
 	if _survey_left <= 0.0:
 		_reset_survey()
 		_survey_left = 2.0
 	_tick_line(delta)
 	_sync_model()
+	_stepping = false
 
 
 ## A manual hire can take the last delivery slot while assembly is paused.
