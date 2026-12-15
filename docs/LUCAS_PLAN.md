@@ -110,6 +110,7 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 - GF-035 · After the tower WREN gives the plan (pod test, no lift, spare coil at Garden Row) and one line per step; clarity log 15 Dec at 3.0-3.6 min.
 - GF-041 · data/story_arc.json: arrival, reason and leave lines on all five planets, each handing on to the next; the ending needs all five at 100% (`tests/test_story_arc.gd`).
 - GF-044 · After the failed climb WREN does the sums: gravity far stronger than the dome's; frame, guidance, fuel cell and thrusters, one per town (story/wren.gd `_gantry_report`).
+- GF-114 · Lucas decided on 15 Dec to keep all 13 artists (no cut to 6-8). Each song names its artist and planet, the CD message adds the artist's first bio sentence (`test_tunes.gd` test_cd_message_carries_the_artist_blurb), the CD player and the Codex Artists page show the full bio, and credits say "Music by Lucas" with no Suno mention (`test_tunes.gd`).
 - GF-152 · PR 130: in-play subtitles stay bottom-left at UI 150%; heavy glitch only inside [glitch] spans (`tests/test_subtitles.gd`).
 - GF-011 · The five entries in data/homeward.json pass tests/test_homeward.gd test_five_fixed_planets_in_order and tests/test_planets_gate.gd test_every_planet_is_open.
 - GF-014 · The five globe radius factors in data/planets.json are 1.00, 0.85, 1.30, 1.60 and 2.00 in campaign order. Sphere area scales with the square of the radius, giving Anvil four times the surface area of Verdance.
@@ -417,7 +418,7 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 - [x] [GF-111](reference/lucas_dec11.txt#L140) Broken (scratched) CDs, about 5-10 per planet and rare, hold songs from other planets. Each plays once as a sneak peek (Play now or Keep), then breaks, and is clearly labelled as one listen.
 - [x] [GF-112](reference/lucas_dec11.txt#L141) The radio is a CD player with a Random mode, and it also lets you pick a song.
 - [x] [GF-113](reference/lucas_dec11.txt#L142) Later, Glim's "Music" upgrade downloads your CDs so you can play any found song anywhere.
-- [ ] [GF-114](reference/lucas_dec11.txt#L143) Every song has a funny in-world artist with a short bio, from a recurring cast of about 6-8 artists, shown on the CD message, in the radio and on a Codex Artists page. The game never mentions Suno; the credits say "Music by Lucas".
+- [x] [GF-114](reference/lucas_dec11.txt#L143) Every song has a funny in-world artist with a short bio, from a recurring cast of about 6-8 artists, shown on the CD message, in the radio and on a Codex Artists page. The game never mentions Suno; the credits say "Music by Lucas".
 - [x] [GF-115](reference/lucas_dec11.txt#L144) The radio and the jukebox stop the background music and play only their own song.
 - [x] [GF-116](reference/lucas_dec11.txt#L145) New MP3s can be dropped in by song name, and which planet, when, how often and how loud are set in data, not code.
 - [ ] [GF-117](reference/lucas_dec11.txt#L146) He wants fun, upbeat songs for now, and more songs per planet so Verdance doesn't get boring.

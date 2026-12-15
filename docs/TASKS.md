@@ -53,7 +53,7 @@ Not done:
 
 Signed off GF-036, 037, 107-112, 115, 123, 125 and 127 in LUCAS_PLAN.md with their evidence. Changes: a WREN line pool said in full stays quiet (no restart), Juno's upgrade button and four refusals used sound names that do not exist and were silent (`tests/test_sound_names.gd` now guards every `Audio.play` name), sprout pops by Lumi are at most one per 8 s (35 to 7 a minute on green ground), and every CD message carries the artist's first bio sentence. Measured, not heard.
 
-Still open: GF-114 (13 artists, the brief says about 6-8; trimming the cast is Lucas's call), GF-140 (bird flapping glitch is visual and needs a rendered look). `--walk-treasures` fails on the base commit too: the treasure pickup line now points at the Codex instead of Pause > Keepsakes, and the CD-kept reload check loses the outlined hex.
+Still open: GF-140 (bird flapping glitch is visual and needs a rendered look). `--walk-treasures` fails on the base commit too: the treasure pickup line now points at the Codex instead of Pause > Keepsakes, and the CD-kept reload check loses the outlined hex.
 
 Second pass (PR 142, branch game/todo-sound-2), from the PR 80 sound brief: interface and reward sounds count their repeat gap in real seconds, so pause-menu clicks, focus ticks and refusal buzzes after the first are no longer dropped while the game is paused; WREN and Juno get one radio chirp per exchange (a line within 12 s of their last gets none); held-key focus ticks are at least 0.12 s apart. `--walk-treasures` passes on this base (the walk expects the Codex line). The rest of the PR 80 brief (surface contacts, planet beds, crew tool sounds) needs new recordings.
 
