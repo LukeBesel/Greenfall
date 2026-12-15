@@ -92,6 +92,8 @@ static func pause(at: String = "") -> void:
 	if b == null:
 		return
 	b._note(at)
+	if b.play_slice_us > 0:  # [perf] --hitch: a play build's slice (a town, a hub switch) names itself in the frame's line
+		Hitch.mark("build to " + at, b._since)
 	last_at = at
 	var t0: int = Time.get_ticks_usec()
 	await b.tree.process_frame
