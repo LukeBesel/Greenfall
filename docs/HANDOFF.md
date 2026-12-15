@@ -112,6 +112,8 @@ Only a fresh Verdance landing sets wend_local_route. Continue retains the origin
 
 **Walk121 · Juno orders** Adapted Claude 3206ddc9. Plant and water orders release at their own stage. Each connected clean patch clears independently, announces once for actual work and sends its cleaner to adjacent work before normal dispatch. Six suites passed 175 tests with 2,336 assertions including stale replays and two disconnected patches. All six locale checks passed. Check the audible and visible cue on Mac, especially during other dialogue.
 
+**Walk122 · recovered ground** Adopted Claude 8436a0d1. Junk landmarks clear through manual and crew paths. Selected scenery remains. Restored distant yards omit crates and barrels. Seven suites passed 34 tests including stove removal and scenery retention. Revisit the green shoreline at night on Mac to confirm the rendered result.
+
 ## How to verify a shared fix
 
 For each item, identify the affected family, trace the shared implementation and check for separate paths. Preserve intentional differences. Examples of coverage include

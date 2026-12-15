@@ -109,6 +109,7 @@ static func sync_clean(cells: SphereCells, field: SphereField, c: int) -> bool:
 	field.hex_clean[c] = 1
 	if field.hex_hub[c] == 0 and field.hex_water[c] == 0:
 		field.cleaned_count += 1
+	field.clear_junk_landmark(c)  # Codex audit #11: stoves, barrels... go with the junk
 	return true
 
 

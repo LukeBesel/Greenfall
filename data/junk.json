@@ -53,6 +53,8 @@
        {"id": "long_life_food", "vol": 0.4, "w": 1.0, "lie": 0.3}
      ]}
   ],
+  "landmark_scenery_doc": "Landmarks listed here are scenery (wrecked cars, road barriers, dead trees, rocks, buoys) and stay when their hex is cleaned. Every other landmark (stoves, aircon units, barrels, cans, tanks, chairs, crates, compressors...) is junk and goes when its hex turns clean (SphereField.clear_junk_landmark).",
+  "landmark_scenery": ["covered_car", "concrete_road_barrier", "concrete_road_barrier_02", "dead_tree_trunk", "tree_stump_01", "dead_quiver_trunk", "namaqualand_rocks_01", "ocean_buoy", "utility_box_01"],
   "landmarks": [
     {"id": "covered_car", "count": 3},
     {"id": "concrete_road_barrier", "count": 6},

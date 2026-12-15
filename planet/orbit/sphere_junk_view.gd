@@ -83,6 +83,8 @@ func setup(p_field: HexField) -> void:
 	sfield = p_field as SphereField
 	if sfield and not sfield.hex_swept.is_connected(_on_swept):  # [v2feel] 95% clean sweeps the rest
 		sfield.hex_swept.connect(_on_swept)
+	if sfield and not sfield.landmark_cleared.is_connected(_on_landmark_cleared):  # Codex audit #11
+		sfield.landmark_cleared.connect(_on_landmark_cleared)
 	quality = clampi(Settings.quality, 0, 3)
 	near_radius = JunkLod.NEAR_RADIUS[quality]
 	heavy_radius = JunkLod.HEAVY_RADIUS[quality]
@@ -712,6 +714,15 @@ func piles_changed(id: int) -> void:
 		_reseat_piece(pid)
 	_update_mounds(id)
 	if _cell_props.has(id) and not sfield._cell_landmark.has(id):  # its wreck went too
+		var n: Node = _cell_props[id]
+		if is_instance_valid(n):
+			n.queue_free()
+		_cell_props.erase(id)
+
+
+## A junk landmark went with its hex's cleaning (SphereField.clear_junk_landmark): drop its prop.
+func _on_landmark_cleared(id: int) -> void:
+	if _cell_props.has(id):
 		var n: Node = _cell_props[id]
 		if is_instance_valid(n):
 			n.queue_free()
