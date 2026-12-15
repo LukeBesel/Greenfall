@@ -676,8 +676,8 @@ msgstr "いっしょに咲こう"
 msgid "LIGHT  WATER  LIFE"
 msgstr "光  水  いのち"
 
-#: planet/orbit_layers.gd:281 planet/sites/orbit_sites.gd:427 robots/sphere/command_overlay.gd:190
-#: robots/sphere/command_overlay.gd:271 story/treasures.gd:218 ui/bench_bots.gd:233
+#: planet/orbit_layers.gd:281 planet/sites/orbit_sites.gd:427 robots/sphere/command_overlay.gd:206
+#: robots/sphere/command_overlay.gd:287 story/treasures.gd:218 ui/bench_bots.gd:233
 msgid "Base %d"
 msgstr "基地 %d"
 
@@ -879,7 +879,7 @@ msgstr "ここの前哨基地を修理：%d / %d"
 msgid "Build on the marked spot: %s (%s)"
 msgstr "しるしの場所に建てよう：%s (%s)"
 
-#: planet/sites/hub_purpose.gd:295 robots/sphere/command_overlay.gd:132
+#: planet/sites/hub_purpose.gd:295 robots/sphere/command_overlay.gd:148
 msgid "Build a robot at the Bot Bay"
 msgstr "ボットベイでロボットを作ろう"
 
@@ -1493,7 +1493,7 @@ msgstr "まだだめ。"
 msgid "Crew shuttle"
 msgstr "ロボシャトル"
 
-#: robots/fabricator/bot_fabricator.gd:522 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:595
+#: robots/fabricator/bot_fabricator.gd:522 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:615
 #: tools/ui_audit_run.gd:515
 msgid "On my way to work."
 msgstr "仕事に向かっている。"
@@ -1567,7 +1567,7 @@ msgstr "次"
 msgid "Cleaners"
 msgstr "清掃係"
 
-#: robots/sphere/command_overlay.gd:17 robots/sphere/command_overlay.gd:274 robots/sphere/crew_talk.gd:71
+#: robots/sphere/command_overlay.gd:17 robots/sphere/command_overlay.gd:290 robots/sphere/crew_talk.gd:71
 #: ui/bench_bots.gd:394 ui/bench_bots.gd:753 ui/coin_flight.gd:155
 #: ui/currency_cluster.gd:325
 msgid "Haulers"
@@ -1601,93 +1601,101 @@ msgstr "水をやる場所をぬろう。"
 msgid "Paint the water to skim first."
 msgstr "先にすくいたい水面をぬろう。"
 
-#: robots/sphere/command_overlay.gd:115
+#: robots/sphere/command_overlay.gd:131
 msgid "ROBOT COMMAND"
 msgstr "ロボット司令"
 
-#: robots/sphere/command_overlay.gd:124 systems/events.gd:1133
+#: robots/sphere/command_overlay.gd:140 systems/events.gd:1133
 msgid "Signal %d%%"
 msgstr "シグナル %d%%"
 
-#: robots/sphere/command_overlay.gd:129
+#: robots/sphere/command_overlay.gd:145
 msgid "No robots here yet."
 msgstr "ここにはまだロボットがいない。"
 
-#: robots/sphere/command_overlay.gd:132 story/objectives.gd:623 data/objectives.json:objectives[bench2].text
+#: robots/sphere/command_overlay.gd:148 story/objectives.gd:623 data/objectives.json:objectives[bench2].text
 msgid "Build the Bot Bay"
 msgstr "ボットベイを建てる"
 
-#: robots/sphere/command_overlay.gd:136 robots/sphere/command_overlay.gd:278 story/launch_jobs.gd:152
+#: robots/sphere/command_overlay.gd:152 robots/sphere/command_overlay.gd:294 story/launch_jobs.gd:152
 msgid "%d robot"
 msgid_plural "%d robots"
 msgstr[0] "ロボット%d台"
 
-#: robots/sphere/command_overlay.gd:140 ui/bench_bots.gd:765
+#: robots/sphere/command_overlay.gd:156 ui/bench_bots.gd:765
 msgid "About %d hexes an hour"
 msgstr "1時間に約%dヘックス"
 
-#: robots/sphere/command_overlay.gd:160
+#: robots/sphere/command_overlay.gd:176
 msgid "Bales in transit"
 msgstr "運搬中のベール"
 
-#: robots/sphere/command_overlay.gd:193 ui/bench_bots.gd:480 ui/bench_bots.gd:511
+#: robots/sphere/command_overlay.gd:209 ui/bench_bots.gd:480 ui/bench_bots.gd:511
 #: ui/bench_bots.gd:704 data/fabricator.json:name
 msgid "Bot Fabricator"
 msgstr "ボットファブリケーター"
 
-#: robots/sphere/command_overlay.gd:230
+#: robots/sphere/command_overlay.gd:246
 msgid "Robots here: all %d"
 msgstr "ここのロボット：ぜんぶ（%d）"
 
-#: robots/sphere/command_overlay.gd:231
+#: robots/sphere/command_overlay.gd:247
 msgid "Robots here: %d of %d"
 msgstr "ここのロボット：%d / %d"
 
-#: robots/sphere/command_overlay.gd:234
+#: robots/sphere/command_overlay.gd:250
 msgid "%d on the way, %d working here"
 msgstr "%d 向かっている、%d ここで作業中"
 
-#: robots/sphere/command_overlay.gd:237
+#: robots/sphere/command_overlay.gd:253
 msgid "D-pad left / right: how many come"
 msgstr "十字キー左右：来る数"
 
-#: robots/sphere/command_overlay.gd:238
+#: robots/sphere/command_overlay.gd:254
 msgid "Click - or + (or keys - +): how many come"
 msgstr "- か + をクリック（キー - +）：来る数"
 
-#: robots/sphere/command_overlay.gd:267
+#: robots/sphere/command_overlay.gd:283
 msgid "OTHER BASES"
 msgstr "ほかの基地"
 
-#: robots/sphere/command_overlay.gd:279 robots/sphere/crew_talk.gd:100
+#: robots/sphere/command_overlay.gd:295 robots/sphere/crew_talk.gd:100
 msgid "%d working"
 msgstr "%d台が作業中"
 
-#: robots/sphere/command_overlay.gd:289
+#: robots/sphere/command_overlay.gd:305
 msgid "Your robots will work here first."
 msgstr "ロボットはまずここで働くよ。"
 
-#: robots/sphere/command_overlay.gd:296 robots/sphere/command_overlay.gd:302
+#: robots/sphere/command_overlay.gd:309 robots/sphere/command_overlay.gd:560
+msgid "Drag to a work hex."
+msgstr "作業するマスへドラッグしよう。"
+
+#: robots/sphere/command_overlay.gd:311 robots/sphere/sphere_command.gd:607
+msgid "This robot is busy."
+msgstr "このロボットは作業中です。"
+
+#: robots/sphere/command_overlay.gd:319 robots/sphere/command_overlay.gd:325
 msgid "Hold %s to paint   Hold %s to erase   %s to go back"
 msgstr "%s長押しで塗る   %s長押しで消す   %sで戻る"
 
-#: robots/sphere/command_overlay.gd:306
+#: robots/sphere/command_overlay.gd:329
 msgid "Left mouse: paint   Right mouse: erase   %s: back"
 msgstr "左クリック：ぬる   右クリック：消す   %s：もどる"
 
-#: robots/sphere/command_overlay.gd:310
+#: robots/sphere/command_overlay.gd:333
 msgid "Drag to pan · Shift-drag to paint"
 msgstr "ドラッグで移動 · Shift＋ドラッグで指定"
 
-#: robots/sphere/command_overlay.gd:313 robots/sphere/command_overlay.gd:319
+#: robots/sphere/command_overlay.gd:336 robots/sphere/command_overlay.gd:342
 msgid "%s · Send nearest robot"
 msgstr "%s · 最寄りのロボットを送る"
 
-#: robots/sphere/command_overlay.gd:317
+#: robots/sphere/command_overlay.gd:340
 msgid "Click %s to send the nearest robot"
 msgstr "%sを押し込んで最寄りのロボットを送る"
 
-#: robots/sphere/command_overlay.gd:322
+#: robots/sphere/command_overlay.gd:345
 msgid "%s · Next job"
 msgstr "%s · 次の仕事"
 
@@ -1847,31 +1855,31 @@ msgstr[0] "ここのロボットが%dヘックスを片づけ、%sをかせい�
 msgid "Out of signal. Move closer or upgrade the Signal Tower."
 msgstr "圏外です。近づくか、信号塔を強化しよう。"
 
-#: robots/sphere/sphere_command.gd:135
+#: robots/sphere/sphere_command.gd:136
 msgid "Paint a zone first."
 msgstr "まずエリアを塗ろう。"
 
-#: robots/sphere/sphere_command.gd:140
+#: robots/sphere/sphere_command.gd:141
 msgid "No robots for this job here yet."
 msgstr "ここにはこの作業ができるロボットがまだいないよ。"
 
-#: robots/sphere/sphere_command.gd:145
+#: robots/sphere/sphere_command.gd:146
 msgid "All robots for this job are already assigned."
 msgstr "この作業ができるロボットは全員配置済みだよ。"
 
-#: robots/sphere/sphere_command.gd:145
+#: robots/sphere/sphere_command.gd:146
 msgid "At least one robot works a zone. Erase the paint to call none."
 msgstr "エリアには最低１台必要だよ。全員を外すには塗った場所を消そう。"
 
-#: robots/sphere/sphere_command.gd:599
+#: robots/sphere/sphere_command.gd:619
 msgid "Already assigned."
 msgstr "担当が決まっているよ。"
 
-#: robots/sphere/sphere_command.gd:601
+#: robots/sphere/sphere_command.gd:621
 msgid "Pick a block with work for this robot."
 msgstr "このロボットが働ける区画を選ぼう。"
 
-#: robots/sphere/sphere_command.gd:603
+#: robots/sphere/sphere_command.gd:623
 msgid "No available robot can reach this block."
 msgstr "この区画に行けるロボットは今いないよ。"
 

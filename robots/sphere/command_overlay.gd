@@ -25,6 +25,21 @@ const BTN_W: float = 36.0
 const BTN_H: float = 26.0
 const PIP_R: float = 8.0  # [v7look] was 6: robots read as specks on the pale ground
 
+# Hit-test the same single dots that were drawn. A cluster never picks an arbitrary worker.
+var dots: Array[Dictionary] = []
+
+
+func worker_at(at: Vector2) -> Dictionary:
+	var nearest := {}
+	var limit := 14.0
+	for dot: Dictionary in dots:
+		var d := at.distance_to(dot.pos)
+		if d < limit:
+			nearest = dot.unit
+			limit = d
+	return nearest
+
+
 var cmd: SphereCommand
 var _font: Font
 var _box: StyleBoxFlat
@@ -80,6 +95,7 @@ static func cluster(points: Array, cell_px: float) -> Array:
 			cells[k] = {"pos": Vector2.ZERO, "n": 0, "roles": {}, "worst": 0}
 		var cl: Dictionary = cells[k]
 		cl["pos"] = (cl["pos"] as Vector2) + sp
+		cl["unit"] = pt.get("unit", {})
 		cl["n"] = int(cl["n"]) + 1
 		(cl["roles"] as Dictionary)[pt["role"]] = int((cl["roles"] as Dictionary).get(pt["role"], 0)) + 1
 		cl["worst"] = maxi(int(cl["worst"]), int(pt["state"]))
@@ -289,7 +305,14 @@ static func hint_lines(p_cmd: SphereCommand, mac: bool = OS.get_name() == "macOS
 		what = TranslationServer.translate("Your robots will work here first.")
 	if p_cmd.beyond_signal or not p_cmd.focus_in_signal():
 		what = p_cmd.signal_hint()
-	if not p_cmd.dispatch_hint.is_empty():
+	if not p_cmd.drag_worker.is_empty():
+		var action := TranslationServer.translate("Drag to a work hex.")
+		if p_cmd.drag_worker.role == "haul" or p_cmd.drag_worker.mode not in ["go", "work", "idle"]:
+			action = TranslationServer.translate("This robot is busy.")
+		elif p_cmd.beyond_signal:
+			action = p_cmd.signal_hint()
+		return [str(p_cmd.drag_worker.name), action, ""]
+	if not p_cmd.dispatch_hint.is_empty() and p_cmd.drag_worker.is_empty():
 		what = p_cmd.dispatch_hint
 	var how: String
 	if pad:
@@ -418,7 +441,8 @@ func _draw() -> void:
 			continue
 		var st: int = CrewTalk.state(crew, u)
 		var state: int = 2 if crew.is_stuck(u) or st == CrewTalk.HELP else (1 if st == CrewTalk.IDLE else 0)
-		pts.append({"pos": sp, "role": str(u["role"]), "state": state})
+		pts.append({"unit": u, "pos": sp, "role": str(u["role"]), "state": state})
+	dots.clear()
 	var groups: Array = cluster(pts, CLUSTER_PX)
 	var nclusters: int = 0
 	var pulse: float = 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.006)
@@ -431,6 +455,8 @@ func _draw() -> void:
 				best = r
 		var col: Color = ROLE_COL.get(best, Color.WHITE)
 		var pos: Vector2 = cl["pos"]
+		if cl.n == 1:
+			dots.append({"pos": pos, "unit": cl.unit})
 		var worst: int = int(cl["worst"])
 		if int(cl["n"]) == 1:
 			draw_circle(pos, PIP_R + 2.5, Color(0, 0, 0, 0.7))
@@ -453,6 +479,12 @@ func _draw() -> void:
 			draw_arc(pos, rr, 0.0, TAU, 24, BotBadge.AMBER, 2.2, true)
 			_text(pos + Vector2(0, -rr - 3.0), "!", 18, BotBadge.AMBER, true)
 	stats = {"robots": pts.size(), "marks": groups.size(), "clusters": nclusters, "zone_hexes": drawn}
+	if not cmd.drag_worker.is_empty() and cmd._map_dragging:
+		var end := cmd._map_last
+		var col := Color.CYAN if cmd.hover_cell >= 0 else BotBadge.AMBER
+		draw_line(cmd._map_origin, end, Color(col, 0.2), 6.0, true)
+		draw_dashed_line(cmd._map_origin, end, col, 2.0, 8.0, true, true)
+		draw_arc(end, 11, 0, TAU, 32, col, 2.0, true)
 	# The card (left, under the cube counter) and the paint hints (top centre, clear of the HUD).
 	var hud := crew.world.get("hud") as HUD if is_instance_valid(crew.world) else null
 	var wallet := hud.top_left_rect() if hud else Rect2()
@@ -518,12 +550,14 @@ func _draw() -> void:
 	if w2 > 0:
 		draw_string(face, Vector2(mid_x - w2 * 0.5, 88), str(hints[2]), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, UITheme.MUTED)
 	# The robot under the cursor says what it is doing.
-	if not cmd.hover_unit.is_empty():
+	if cmd.drag_worker.is_empty() and not cmd.hover_unit.is_empty():
 		var hu: Dictionary = cmd.hover_unit
 		var hp3: Vector3 = surf.ground(crew.unit_dir(hu))
 		var hs: Variant = screen_of(cam, surf, hp3 + surf.up_at(hp3) * 0.8)
 		if hs != null:
 			var line: String = CrewTalk.look_text(crew, hu)
+			if hu.role != "haul" and hu.mode in ["go", "work", "idle"] and not cmd.centered() and is_same(worker_at(hs), hu):
+				line += "  ·  " + tr("Drag to a work hex.")
 			var w: float = _font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
 			var box := _look_rect(hs, w, size, card)
 			draw_style_box(_box, box)

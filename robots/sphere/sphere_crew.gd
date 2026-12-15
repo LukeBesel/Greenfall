@@ -761,16 +761,22 @@ func _stop(u: Dictionary) -> void:
 		(u["rec"] as Dictionary)["path"] = []
 
 
-## Direct order (Command view): drop the current job and work `cell` next.
+## Preflight before releasing the current job, its progress or its claim.
 func order(u: Dictionary, cell: int) -> void:
+	if cell < 0 or cell >= grid.cell_count() or _claimed.has(cell) or int(u.job) == cell:
+		return
 	var hub := int(u["hub"])
 	if u["role"] == "clean" and _local_cell(hub, cell, region_m(), _survey_for(hub)) and not haul_land(hub, cell).has(cell):
 		return  # land_cell can redirect a floating bale to shore, never a cleaner's work
+	var path := _route_from_worker(u, cell)
+	if path.is_empty() or path[-1] != cell:
+		return  # A shore fallback is not a route to the selected block.
 	_drop_job(u)
 	_first_jobs.erase(u.slot)
 	_claimed[cell] = u["name"]
 	u["job"] = cell
-	_route_to(u, cell, "go")
+	_go(u, path)
+	u["mode"] = "go"
 
 
 # --- [v6crew] Hubs, the hello, hub readouts ----------------------------------------------------
@@ -2071,13 +2077,18 @@ func _find_job(u: Dictionary) -> bool:
 	return _route_to(u, c, "go")
 
 
-func _route_to(u: Dictionary, c: int, mode: String) -> bool:
+func _route_from_worker(u: Dictionary, c: int) -> PackedInt32Array:
 	var here: int = unit_cell(u)
 	if crossing != null and u["role"] != "skim" and crossing.on_deck(unit_dir(u)):
 		here = crossing.east_end if crossing.east.has(c) else crossing.west_end
-	var p: PackedInt32Array = route(here, c, str(u["role"]))
+	return route(here, c, str(u["role"]))
+
+
+func _route_to(u: Dictionary, c: int, mode: String) -> bool:
+	var p := _route_from_worker(u, c)
 	if p.is_empty():
 		if DevHooks.has("crew-debug"):  # [v5play]
+			var here := unit_cell(u)
 			var nb_ok: int = 0
 			for o: int in grid.neighbors(here):
 				nb_ok += 1 if cells.state[o] != 5 and not blocked.has(o) else 0

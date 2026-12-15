@@ -776,3 +776,48 @@ func test_count_keys_explain_when_they_cannot_change_anything() -> void:
 	cmd.change_count(-1)
 	assert_string_contains(cmd.dispatch_hint, "At least one", "- below one says so")
 	assert_eq(cmd.count_now(), [1, 3])
+
+
+func test_drag_one_worker_without_panning_painting_or_stealing_a_claim() -> void:
+	var fixture := _three_and_a_zone()
+	var crew: SphereCrew = fixture[0]
+	var goal: int = fixture[2]
+	var cmd := _painter(crew, goal)
+	crew.cells.set_state(goal, 0)
+	crew.cells.set_junk(goal, 1.0)
+	var chosen: Dictionary = fixture[1][2]
+	var other: Dictionary = fixture[1][0]
+	var old_job := int(chosen.job)
+	var center := get_viewport().get_visible_rect().size * 0.5
+	var dot := center + Vector2(88, 42)
+	cmd.overlay.dots.append({"unit": chosen, "pos": dot})
+	var focus := cmd.cam.command_focus
+	var motion := InputEventMouseMotion.new()
+	motion.position = center
+	_mouse_edge(cmd, dot, MOUSE_BUTTON_LEFT, true)
+	assert_true(is_same(cmd.drag_worker, chosen))
+	cmd._unhandled_input(motion)
+	cmd.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	_mouse_edge(cmd, center, MOUSE_BUTTON_LEFT, false)
+	assert_eq(int(chosen.job), old_job)
+	assert_false(crew.is_claimed(goal))
+	_mouse_edge(cmd, dot, MOUSE_BUTTON_LEFT, true)
+	cmd._unhandled_input(motion)
+	_mouse_edge(cmd, center, MOUSE_BUTTON_LEFT, false)
+	assert_true(cmd.drag_worker.is_empty())
+	assert_eq(cmd.cam.command_focus, focus)
+	assert_eq(cmd.painted_now, 0)
+	assert_eq(int(chosen.job), goal, "the selected worker, even when another one is closer")
+	assert_eq(crew._claimed.get(goal, ""), chosen.name)
+	var other_job := int(other.job)
+	crew.order(other, goal)
+	assert_eq(int(other.job), other_job)
+	assert_eq(crew._claimed.get(goal, ""), chosen.name)
+	var far := _g.cell_at(-_g.centers[100])
+	for neighbor: int in _g.neighbors(far):
+		crew.cells.set_state(neighbor, 5)
+	var path := crew.route(crew.unit_cell(chosen), far)
+	assert_true(path.is_empty() or path[-1] != far, "the water isolates the destination")
+	crew.order(chosen, far)
+	assert_eq(int(chosen.job), goal, "reject unreachable orders before releasing the old job")
+	assert_eq(crew._claimed.get(goal, ""), chosen.name)
