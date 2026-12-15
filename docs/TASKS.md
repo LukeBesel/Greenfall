@@ -42,6 +42,8 @@ Signed off GF-036, 037, 107-112, 115, 123, 125 and 127 in LUCAS_PLAN.md with the
 
 Still open: GF-114 (13 artists, the brief says about 6-8; trimming the cast is Lucas's call), GF-140 (bird flapping glitch is visual and needs a rendered look). `--walk-treasures` fails on the base commit too: the treasure pickup line now points at the Codex instead of Pause > Keepsakes, and the CD-kept reload check loses the outlined hex.
 
+Second pass (PR 142, branch game/todo-sound-2), from the PR 80 sound brief: interface and reward sounds count their repeat gap in real seconds, so pause-menu clicks, focus ticks and refusal buzzes after the first are no longer dropped while the game is paused; WREN and Juno get one radio chirp per exchange (a line within 12 s of their last gets none); held-key focus ticks are at least 0.12 s apart. `--walk-treasures` passes on this base (the walk expects the Codex line). The rest of the PR 80 brief (surface contacts, planet beds, crew tool sounds) needs new recordings.
+
 ## December 13 checks
 
 Godot 4.7.2 passed 361 tests with 8,223 assertions in 15 focused suites. The headless runs used fresh data directories. The visual checks used separate copies of earned saves.
