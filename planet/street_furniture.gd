@@ -382,31 +382,47 @@ func _build_litter() -> void:
 func show_bin_repairs(life: TownLife) -> void:
 	for wood: String in _slats:
 		var fitted := 0
+		var seat_xfs: Array = []
 		for seat: Dictionary in _missing[wood]:
 			if life and life.repair_mix(seat.key) >= 0.5:
 				_slats[wood].set_instance_transform(fitted, seat.xf)
+				seat_xfs.append(seat.xf)
 				fitted += 1
 		_slats[wood].visible_instance_count = fitted
+		_keep_xfs(_slats[wood], seat_xfs)
 	if not _bags:
 		return
-	var bags := 0
-	var fallen := 0
-	var boxes := 0
+	var bags: Array = []
+	var fallen: Array = []
+	var boxes: Array = []
 	for item: Dictionary in _litter:
 		if life and life.repair_mix(item.key) >= 0.5:
 			if item.has("bin"):
-				_boxes.set_instance_transform(boxes, item.bin)
-				boxes += 1
+				_boxes.set_instance_transform(boxes.size(), item.bin)
+				boxes.append(item.bin)
 			continue
-		_bags.set_instance_transform(bags, item.bag)
-		bags += 1
+		_bags.set_instance_transform(bags.size(), item.bag)
+		bags.append(item.bag)
 		if item.has("bin"):
-			_fallen.set_instance_transform(fallen, item.bin)
-			fallen += 1
-	_bags.visible_instance_count = bags
+			_fallen.set_instance_transform(fallen.size(), item.bin)
+			fallen.append(item.bin)
+	_bags.visible_instance_count = bags.size()
+	_keep_xfs(_bags, bags)
 	if _fallen:
-		_fallen.visible_instance_count = fallen
-		_boxes.visible_instance_count = boxes
+		_fallen.visible_instance_count = fallen.size()
+		_boxes.visible_instance_count = boxes.size()
+		_keep_xfs(_fallen, fallen)
+		_keep_xfs(_boxes, boxes)
+
+
+## [todo-qa] The CPU copy of a batch's shown transforms ("inst_xf", as other builders keep): the
+## headless checks (art guard, collider audit) can't read a MultiMesh back, and without it the
+## tipped bins' colliders read as invisible walls (163 in the start town).
+func _keep_xfs(mm: MultiMesh, xfs: Array) -> void:
+	for c: Node in get_children():
+		if c is MultiMeshInstance3D and (c as MultiMeshInstance3D).multimesh == mm:
+			c.set_meta("inst_xf", xfs.duplicate())
+			return
 
 
 func _bin(p: Vector2, _o: Vector2) -> void:
