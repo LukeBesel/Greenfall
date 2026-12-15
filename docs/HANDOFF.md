@@ -3,7 +3,7 @@
 **Game-wide rule for every contributor.** Treat each [playthrough example](ROADMAP.md#mac-playthrough-notes--december-13) as a test case for a wider problem. Find every place the same behavior occurs, fix the shared cause where possible and verify the example plus a different case. Apply this to every feature, screen, input method, base and planet where relevant. Start on Verdance. Record coverage, exceptions and remaining checks in the [handoff](HANDOFF.md#how-to-verify-a-shared-fix).
 
 Current source is on [codex/planet-one](https://github.com/LukeBesel/Greenfall/tree/codex/planet-one).
-The latest private Mac patch [7366fc47](https://github.com/LukeBesel/Greenfall/commit/7366fc474e25eae247da73718abd4f1de7750789) includes earned departure protection, unique landing counts, Garden Row turn guidance, staggered loading, yard recovery, split cleaner dispatch, Juno edge bearings, yard detours, solid machines during construction, bank counts, stranded crew recovery, Juno signal and drag orders, and timed Bot Bay releases.
+The latest private Mac patch [687ffdaf](https://github.com/LukeBesel/Greenfall/commit/687ffdafcd17731bab9c2b2ee9bdf71024364121) includes named walking directions, earned departure protection, unique landing counts, Garden Row turn guidance, staggered loading, yard recovery, split cleaner dispatch, Juno edge bearings, yard detours, solid machines during construction, bank counts, stranded crew recovery, Juno signal and drag orders, and timed Bot Bay releases.
 Apply it to the **original eac1c823** app. Keep the resulting copy separate and back up saves before testing. The [Dec 9 notes](HANDOFF_2026-12-09.md)
 are historical. Their branch, update script and integration instructions are obsolete here.
 
@@ -197,6 +197,8 @@ Independently reproduced five F001 failures (9dd4fccd) and two F006 failures (52
 **Walk227 · Mac 7366fc47.** Cumulative patch from eac1c823. SHA-256 60338e75e9795d0d0932757e2c1fcd4ae6747656007dd06aa98342bf54655dd5. Verified executable mode, updater syntax, wrong pack rejection, ZIP and rebuilt pack digest. Fresh Verdance in Linux release headless with intro skipped, 2400 frames, no engine errors, ready in 14.086 s, longest frame 214 ms. Mac graphics and real play remain open. Next visual pass should identify the destination on the top bearing when space allows and keep its compact fallback around other HUD panels.
 
 **Walk228–230 · Destination names.** Follow mode now names the active walk only on its actual destination. Long names or occupied screen space keep the compact strip. The route reserves the entire expanded rectangle for home, radio and other cues. 98 tests in waypoint trail, guide clarity, projection and overlay keys. 97 in overlapping projection, trail and guide tests including an interruption for delivery. Rendered actual badge code over an isolated Godot yard fixture, on Linux OpenGL with sample names and distances. Native Mac movement, language coverage and a full landmark compass remain open.
+
+**Walk231 · Mac 687ffdaf.** Cumulative patch on eac1c823. SHA-256 0a4d103c4543cf1b49c7b596a077cf47d96714d90dc1a0c0560cbf10234c5034. ZIP, mode, updater syntax, incompatible app refusal and reconstructed pack verified. 2400 Linux release headless frames after a fresh start with intro skipped, no engine errors. Ready in 19.128 s with a concurrent Fable replay, longest frame 452 ms. No native timing claim.
 
 ## How to verify a shared fix
 
