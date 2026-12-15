@@ -650,23 +650,23 @@ msgstr "按  {open_globe}  看看星球有多少已经干净"
 
 #: planet/bellford/bellford.gd:262
 msgid "Both banks of Bellford are clean. There should be enough parts for a small rocket now."
-msgstr ""
+msgstr "Bellford 两岸都干净了。现在应该有足够的零件造一枚小火箭了。"
 
 #: planet/bellford/bellford.gd:305
 msgid "Wend Bridge: clean this side of town first (%d%% of %d%%)"
-msgstr ""
+msgstr "Wend 桥：先把城这一边清理干净（%d%% / %d%%）"
 
 #: planet/bellford/bellford.gd:306
 msgid "E   Repair the Wend Bridge  (%s)"
-msgstr ""
+msgstr "E   修复 Wend 桥  （%s）"
 
 #: planet/bellford/bellford.gd:319
 msgid "Not enough to repair the bridge yet: %s"
-msgstr ""
+msgstr "还不够修桥：%s"
 
 #: planet/bellford/bellford.gd:331
 msgid "The Wend Bridge is open. The east bank of Bellford is in reach."
-msgstr ""
+msgstr "Wend 桥通了。Bellford 的东岸可以去了。"
 
 #: planet/orbit/orbit_crews.gd:221
 msgid "Your robot cleaned a hex: %d / %d"
@@ -888,15 +888,15 @@ msgstr "飞行不花钱。"
 
 #: planet/sites/orbit_sites.gd:249
 msgid "Rocket: %s"
-msgstr ""
+msgstr "火箭：%s"
 
 #: planet/sites/orbit_sites.gd:249
 msgid "E   Patch the rocket  (%s)"
-msgstr ""
+msgstr "E   修补火箭  （%s）"
 
 #: planet/sites/orbit_sites.gd:251
 msgid "E   Launch the rocket"
-msgstr ""
+msgstr "E   发射火箭"
 
 #: planet/sites/orbit_sites.gd:252
 msgid "E   Rocket: choose where to fly"
@@ -904,7 +904,7 @@ msgstr "E   火箭：选择飞往哪里"
 
 #: planet/sites/orbit_sites.gd:261
 msgid "The rocket is patched. It will fly low, from town to town."
-msgstr ""
+msgstr "火箭修补好了。它能低飞，从一个镇到另一个镇。"
 
 #: planet/sites/orbit_sites.gd:305
 msgid "HOME"
@@ -1878,11 +1878,11 @@ msgstr "Cradle 号正在轨道上等待。恢复整个星系：太阳系地图�
 
 #: story/crash_rocket.gd:59
 msgid "Wake Garden Row first. Its sheds hold repair parts."
-msgstr ""
+msgstr "先唤醒花园街。那里的棚子里有修理零件。"
 
 #: story/crash_rocket.gd:61
 msgid "Not enough to patch the rocket yet: %s"
-msgstr ""
+msgstr "还不够修补火箭：%s"
 
 #: story/egg_props.gd:187
 msgid "SELECT  A1  ·  B4  ·  C7"
@@ -8202,27 +8202,27 @@ msgstr "现在有三个机器人在自己干活了。"
 
 #: data/chapters.json:verdance[wend].title
 msgid "The bridge"
-msgstr ""
+msgstr "桥"
 
 #: data/chapters.json:verdance[wend].line
 msgid "The river cut Bellford in two. Time to join it up."
-msgstr ""
+msgstr "河把 Bellford 一分为二。该把它连起来了。"
 
 #: data/chapters.json:verdance[wend].done
 msgid "Both banks of Bellford are clean."
-msgstr ""
+msgstr "Bellford 两岸都干净了。"
 
 #: data/chapters.json:verdance[too_heavy].title
 msgid "Too heavy to leave"
-msgstr ""
+msgstr "太重飞不走"
 
 #: data/chapters.json:verdance[too_heavy].line
 msgid "Enough Parts for a rocket. Let us go home, Lumi."
-msgstr ""
+msgstr "零件够造一枚火箭了。我们回家吧，Lumi。"
 
 #: data/chapters.json:verdance[too_heavy].done
 msgid "The rocket flies again. Low, but it flies."
-msgstr ""
+msgstr "火箭又能飞了。飞得低，但能飞。"
 
 #: data/chapters.json:verdance[coast].title
 msgid "The walk to the coast"
@@ -8242,7 +8242,7 @@ msgstr "飞往各个基地"
 
 #: data/chapters.json:verdance[by_air].line
 msgid "The rocket can carry you now. The old towns kept the rest."
-msgstr ""
+msgstr "现在火箭能载你了。剩下的都在旧城镇里。"
 
 #: data/chapters.json:verdance[by_air].done
 msgid "All six bases are awake again."
@@ -9546,11 +9546,11 @@ msgstr "从南极到北极遍布旧工业：锈蚀之地与蔓延的城区。"
 
 #: data/crash_rocket.json:flight.lines
 msgid "Lumi, you are slowing down."
-msgstr ""
+msgstr "Lumi，你在减速。"
 
 #: data/crash_rocket.json:flight.lines
 msgid "Too heavy. Hold on."
-msgstr ""
+msgstr "太重了。抓紧。"
 
 #: data/currencies.json:currencies[cubes].name
 msgid "Cubes"
@@ -12908,51 +12908,51 @@ msgstr "基地太小，容不下更多机器人了。把它重建吧，Lumi。"
 
 #: data/objectives.json:objectives[bank_west].text
 msgid "Clean this side of Bellford"
-msgstr ""
+msgstr "清理 Bellford 这一边"
 
 #: data/objectives.json:objectives[bank_west].short
 msgid "Clean the near bank"
-msgstr ""
+msgstr "清理近岸"
 
 #: data/objectives.json:objectives[bank_west].desc
 msgid "The Wend splits the town. The bridge needs this bank first."
-msgstr ""
+msgstr "Wend 把城分开了。修桥要先清理这一岸。"
 
 #: data/objectives.json:objectives[bank_west].lines
 msgid "Bellford was a river town, Lumi. The Wend runs right through it."
-msgstr ""
+msgstr "Bellford 曾是一座河边小城，Lumi。Wend 从城中间流过。"
 
 #: data/objectives.json:objectives[bank_west].lines
 msgid "The bridge is down. Clean this bank and we can see what it needs."
-msgstr ""
+msgstr "桥塌了。把这一岸清理干净，我们就知道它需要什么。"
 
 #: data/objectives.json:objectives[bridge].text
 msgid "Repair the Wend Bridge"
-msgstr ""
+msgstr "修复 Wend 桥"
 
 #: data/objectives.json:objectives[bridge].short
 msgid "Repair the bridge"
-msgstr ""
+msgstr "修桥"
 
 #: data/objectives.json:objectives[bridge].desc
 msgid "Parts put its middle back. Then robots can cross too."
-msgstr ""
+msgstr "用零件补上中间那段。这样机器人也能过河。"
 
 #: data/objectives.json:objectives[bridge].lines
 msgid "The bridge only lost its middle. Parts can put it back."
-msgstr ""
+msgstr "桥只是断了中间一段。零件可以补上。"
 
 #: data/objectives.json:objectives[banks].text data/objectives.json:objectives[banks].short
 msgid "Clean both banks"
-msgstr ""
+msgstr "清理两岸"
 
 #: data/objectives.json:objectives[banks].desc
 msgid "Two clean banks hold enough Parts for a rocket."
-msgstr ""
+msgstr "两岸干净了，就有够造火箭的零件。"
 
 #: data/objectives.json:objectives[banks].lines
 msgid "Nobody has crossed this bridge in three hundred years. Go on. I am watching."
-msgstr ""
+msgstr "三百年来没有人走过这座桥。去吧。我看着呢。"
 
 #: data/objectives.json:objectives[shuttle].text
 msgid "Build the rocket"
@@ -12960,15 +12960,15 @@ msgstr "建造火箭"
 
 #: data/objectives.json:objectives[shuttle].desc
 msgid "Workbench, Build tab. It stands on the home pad."
-msgstr ""
+msgstr "工作台，建造页签。它立在家里的发射台上。"
 
 #: data/objectives.json:objectives[shuttle].lines
 msgid "There are enough Parts for a rocket now, Lumi."
-msgstr ""
+msgstr "零件够造一枚火箭了，Lumi。"
 
 #: data/objectives.json:objectives[shuttle].lines
 msgid "A small one. One seat, short wings. It should reach the Cradle."
-msgstr ""
+msgstr "小小一枚。一个座位，短翅膀。应该够飞到 Cradle号。"
 
 #: data/objectives.json:objectives[shuttle].walk_flow.desc
 msgid "A rocket can fly you between the old bases."
@@ -12984,11 +12984,11 @@ msgstr "从这里回家，只是一小段飞行。去别处也一样。"
 
 #: data/objectives.json:objectives[hub_fly_2].text data/objectives.json:objectives[hub_fly_2].short
 msgid "Launch the rocket"
-msgstr ""
+msgstr "发射火箭"
 
 #: data/objectives.json:objectives[hub_fly_2].lines
 msgid "The Cradle is right above us, Lumi. Take us home."
-msgstr ""
+msgstr "Cradle号就在我们正上方，Lumi。带我们回家。"
 
 #: data/objectives.json:objectives[hub_fly_2].walk_flow.text data/objectives.json:objectives[hub_fly_2].walk_flow.short
 msgid "Walk to Garden Row"
@@ -13012,35 +13012,35 @@ msgstr "唤醒第 2 座基地(共 6 座)"
 
 #: data/objectives.json:objectives[hub_wake_2].lines
 msgid "Lumi. Are you in one piece? Good. The rocket is not."
-msgstr ""
+msgstr "Lumi。你还完整吗？很好。火箭可不完整。"
 
 #: data/objectives.json:objectives[hub_wake_2].lines
 msgid "I did the sums. Verdance pulls three times harder than the dome did."
-msgstr ""
+msgstr "我重新算过了。Verdance 的引力是圆顶的三倍。"
 
 #: data/objectives.json:objectives[hub_wake_2].lines
 msgid "You learned weight up there, Lumi. So did I."
-msgstr ""
+msgstr "你是在上面学会重量的，Lumi。我也是。"
 
 #: data/objectives.json:objectives[repair].text data/objectives.json:objectives[repair].short
 msgid "Repair the rocket"
-msgstr ""
+msgstr "修补火箭"
 
 #: data/objectives.json:objectives[repair].desc
 msgid "Garden Row's repair parts patch the hull. It will fly low."
-msgstr ""
+msgstr "用花园街的修理零件补好船体。它能低飞。"
 
 #: data/objectives.json:objectives[repair].lines
 msgid "We need bigger thrusters, a power cell, a frame that holds, fuel and a chart."
-msgstr ""
+msgstr "我们需要更大的推进器、一块能量电池、一副结实的骨架、燃料，还有一张星图。"
 
 #: data/objectives.json:objectives[repair].lines
 msgid "We can build the thrusters. The old towns kept the rest."
-msgstr ""
+msgstr "推进器我们能造。剩下的都在旧城镇里。"
 
 #: data/objectives.json:objectives[repair].lines
 msgid "Patch this one first. It can still hop between the towns."
-msgstr ""
+msgstr "先把这枚补好。它还能在镇与镇之间跳着飞。"
 
 #: data/objectives.json:objectives[hub_wake_3].text
 msgid "Wake base 3 of 6"

@@ -650,23 +650,23 @@ msgstr "{open_globe}  を押すと、星がどれだけきれいか見られる�
 
 #: planet/bellford/bellford.gd:262
 msgid "Both banks of Bellford are clean. There should be enough parts for a small rocket now."
-msgstr ""
+msgstr "Bellford の両岸がきれいになった。小さなロケットを作れるだけのパーツがあるはずだ。"
 
 #: planet/bellford/bellford.gd:305
 msgid "Wend Bridge: clean this side of town first (%d%% of %d%%)"
-msgstr ""
+msgstr "Wend 橋：まず町のこちら側をきれいにしよう（%d%% / %d%%）"
 
 #: planet/bellford/bellford.gd:306
 msgid "E   Repair the Wend Bridge  (%s)"
-msgstr ""
+msgstr "E   Wend 橋を直す  （%s）"
 
 #: planet/bellford/bellford.gd:319
 msgid "Not enough to repair the bridge yet: %s"
-msgstr ""
+msgstr "橋を直すにはまだ足りない：%s"
 
 #: planet/bellford/bellford.gd:331
 msgid "The Wend Bridge is open. The east bank of Bellford is in reach."
-msgstr ""
+msgstr "Wend 橋が開いた。Bellford の東岸に行けるようになった。"
 
 #: planet/orbit/orbit_crews.gd:221
 msgid "Your robot cleaned a hex: %d / %d"
@@ -888,15 +888,15 @@ msgstr "飛ぶのにお金はかからない。"
 
 #: planet/sites/orbit_sites.gd:249
 msgid "Rocket: %s"
-msgstr ""
+msgstr "ロケット：%s"
 
 #: planet/sites/orbit_sites.gd:249
 msgid "E   Patch the rocket  (%s)"
-msgstr ""
+msgstr "E   ロケットを継ぎはぎする  （%s）"
 
 #: planet/sites/orbit_sites.gd:251
 msgid "E   Launch the rocket"
-msgstr ""
+msgstr "E   ロケットを打ち上げる"
 
 #: planet/sites/orbit_sites.gd:252
 msgid "E   Rocket: choose where to fly"
@@ -904,7 +904,7 @@ msgstr "E   ロケット：行き先を選ぶ"
 
 #: planet/sites/orbit_sites.gd:261
 msgid "The rocket is patched. It will fly low, from town to town."
-msgstr ""
+msgstr "ロケットを継ぎはぎした。低くなら、町から町へ飛べる。"
 
 #: planet/sites/orbit_sites.gd:305
 msgid "HOME"
@@ -1878,11 +1878,11 @@ msgstr "Cradle は軌道上で待機中。星系をまるごと再生しよう�
 
 #: story/crash_rocket.gd:59
 msgid "Wake Garden Row first. Its sheds hold repair parts."
-msgstr ""
+msgstr "先にガーデン通りを目覚めさせよう。そこの物置に修理用パーツがある。"
 
 #: story/crash_rocket.gd:61
 msgid "Not enough to patch the rocket yet: %s"
-msgstr ""
+msgstr "ロケットを継ぎはぎするにはまだ足りない：%s"
 
 #: story/egg_props.gd:187
 msgid "SELECT  A1  ·  B4  ·  C7"
@@ -8202,27 +8202,27 @@ msgstr "これで3台のロボットが自分で働いている。"
 
 #: data/chapters.json:verdance[wend].title
 msgid "The bridge"
-msgstr ""
+msgstr "橋"
 
 #: data/chapters.json:verdance[wend].line
 msgid "The river cut Bellford in two. Time to join it up."
-msgstr ""
+msgstr "川が Bellford を二つに分けた。つなぎ直す時だ。"
 
 #: data/chapters.json:verdance[wend].done
 msgid "Both banks of Bellford are clean."
-msgstr ""
+msgstr "Bellford の両岸がきれいになった。"
 
 #: data/chapters.json:verdance[too_heavy].title
 msgid "Too heavy to leave"
-msgstr ""
+msgstr "重すぎて飛べない"
 
 #: data/chapters.json:verdance[too_heavy].line
 msgid "Enough Parts for a rocket. Let us go home, Lumi."
-msgstr ""
+msgstr "ロケット一機分のパーツがそろった。帰りましょう、Lumi。"
 
 #: data/chapters.json:verdance[too_heavy].done
 msgid "The rocket flies again. Low, but it flies."
-msgstr ""
+msgstr "ロケットがまた飛ぶ。低いけれど、飛ぶ。"
 
 #: data/chapters.json:verdance[coast].title
 msgid "The walk to the coast"
@@ -8242,7 +8242,7 @@ msgstr "空から基地へ"
 
 #: data/chapters.json:verdance[by_air].line
 msgid "The rocket can carry you now. The old towns kept the rest."
-msgstr ""
+msgstr "もうロケットで運べる。残りは昔の町が持っている。"
 
 #: data/chapters.json:verdance[by_air].done
 msgid "All six bases are awake again."
@@ -9546,11 +9546,11 @@ msgstr "極から極まで古い工業地帯。サビの大地と広がる街。
 
 #: data/crash_rocket.json:flight.lines
 msgid "Lumi, you are slowing down."
-msgstr ""
+msgstr "Lumi、速度が落ちています。"
 
 #: data/crash_rocket.json:flight.lines
 msgid "Too heavy. Hold on."
-msgstr ""
+msgstr "重すぎる。つかまって。"
 
 #: data/currencies.json:currencies[cubes].name
 msgid "Cubes"
@@ -12908,51 +12908,51 @@ msgstr "この基地は小さくて、もうロボットをふやせない。建
 
 #: data/objectives.json:objectives[bank_west].text
 msgid "Clean this side of Bellford"
-msgstr ""
+msgstr "Bellford のこちら側をきれいにしよう"
 
 #: data/objectives.json:objectives[bank_west].short
 msgid "Clean the near bank"
-msgstr ""
+msgstr "手前の岸をきれいにしよう"
 
 #: data/objectives.json:objectives[bank_west].desc
 msgid "The Wend splits the town. The bridge needs this bank first."
-msgstr ""
+msgstr "Wend が町を分けている。橋にはまずこちらの岸が必要だ。"
 
 #: data/objectives.json:objectives[bank_west].lines
 msgid "Bellford was a river town, Lumi. The Wend runs right through it."
-msgstr ""
+msgstr "Bellford は川の町でした、Lumi。Wend が真ん中を流れています。"
 
 #: data/objectives.json:objectives[bank_west].lines
 msgid "The bridge is down. Clean this bank and we can see what it needs."
-msgstr ""
+msgstr "橋が落ちています。この岸をきれいにすれば、何が要るかわかります。"
 
 #: data/objectives.json:objectives[bridge].text
 msgid "Repair the Wend Bridge"
-msgstr ""
+msgstr "Wend 橋を直そう"
 
 #: data/objectives.json:objectives[bridge].short
 msgid "Repair the bridge"
-msgstr ""
+msgstr "橋を直そう"
 
 #: data/objectives.json:objectives[bridge].desc
 msgid "Parts put its middle back. Then robots can cross too."
-msgstr ""
+msgstr "パーツで真ん中を戻せる。そうすればロボットも渡れる。"
 
 #: data/objectives.json:objectives[bridge].lines
 msgid "The bridge only lost its middle. Parts can put it back."
-msgstr ""
+msgstr "橋は真ん中を失っただけです。パーツで戻せます。"
 
 #: data/objectives.json:objectives[banks].text data/objectives.json:objectives[banks].short
 msgid "Clean both banks"
-msgstr ""
+msgstr "両岸をきれいにしよう"
 
 #: data/objectives.json:objectives[banks].desc
 msgid "Two clean banks hold enough Parts for a rocket."
-msgstr ""
+msgstr "両岸がきれいなら、ロケット一機分のパーツが集まる。"
 
 #: data/objectives.json:objectives[banks].lines
 msgid "Nobody has crossed this bridge in three hundred years. Go on. I am watching."
-msgstr ""
+msgstr "三百年、誰もこの橋を渡っていません。行って。見ています。"
 
 #: data/objectives.json:objectives[shuttle].text
 msgid "Build the rocket"
@@ -12960,15 +12960,15 @@ msgstr "ロケットを建てる"
 
 #: data/objectives.json:objectives[shuttle].desc
 msgid "Workbench, Build tab. It stands on the home pad."
-msgstr ""
+msgstr "作業台の建設タブ。家の発射台に建つ。"
 
 #: data/objectives.json:objectives[shuttle].lines
 msgid "There are enough Parts for a rocket now, Lumi."
-msgstr ""
+msgstr "ロケットを作れるだけのパーツがそろいました、Lumi。"
 
 #: data/objectives.json:objectives[shuttle].lines
 msgid "A small one. One seat, short wings. It should reach the Cradle."
-msgstr ""
+msgstr "小さいのを。座席ひとつ、短い翼。Cradle号までなら届くはずです。"
 
 #: data/objectives.json:objectives[shuttle].walk_flow.desc
 msgid "A rocket can fly you between the old bases."
@@ -12984,11 +12984,11 @@ msgstr "ここからなら、家までひとっ飛びです。ほかのどこへ
 
 #: data/objectives.json:objectives[hub_fly_2].text data/objectives.json:objectives[hub_fly_2].short
 msgid "Launch the rocket"
-msgstr ""
+msgstr "ロケットを打ち上げよう"
 
 #: data/objectives.json:objectives[hub_fly_2].lines
 msgid "The Cradle is right above us, Lumi. Take us home."
-msgstr ""
+msgstr "Cradle号はすぐ真上です、Lumi。家に帰りましょう。"
 
 #: data/objectives.json:objectives[hub_fly_2].walk_flow.text data/objectives.json:objectives[hub_fly_2].walk_flow.short
 msgid "Walk to Garden Row"
@@ -13012,35 +13012,35 @@ msgstr "基地2/6を目覚めさせよう"
 
 #: data/objectives.json:objectives[hub_wake_2].lines
 msgid "Lumi. Are you in one piece? Good. The rocket is not."
-msgstr ""
+msgstr "Lumi。無事ですか。よかった。ロケットは無事ではありません。"
 
 #: data/objectives.json:objectives[hub_wake_2].lines
 msgid "I did the sums. Verdance pulls three times harder than the dome did."
-msgstr ""
+msgstr "計算し直しました。Verdance の重力はドームの三倍です。"
 
 #: data/objectives.json:objectives[hub_wake_2].lines
 msgid "You learned weight up there, Lumi. So did I."
-msgstr ""
+msgstr "あなたは上で重さを覚えたのです、Lumi。私もです。"
 
 #: data/objectives.json:objectives[repair].text data/objectives.json:objectives[repair].short
 msgid "Repair the rocket"
-msgstr ""
+msgstr "ロケットを継ぎはぎしよう"
 
 #: data/objectives.json:objectives[repair].desc
 msgid "Garden Row's repair parts patch the hull. It will fly low."
-msgstr ""
+msgstr "ガーデン通りの修理用パーツで船体を継ぎはぎする。低くなら飛べる。"
 
 #: data/objectives.json:objectives[repair].lines
 msgid "We need bigger thrusters, a power cell, a frame that holds, fuel and a chart."
-msgstr ""
+msgstr "もっと大きなスラスター、パワーセル、丈夫なフレーム、燃料、そして星図が要ります。"
 
 #: data/objectives.json:objectives[repair].lines
 msgid "We can build the thrusters. The old towns kept the rest."
-msgstr ""
+msgstr "スラスターは作れます。残りは昔の町が持っています。"
 
 #: data/objectives.json:objectives[repair].lines
 msgid "Patch this one first. It can still hop between the towns."
-msgstr ""
+msgstr "まずこれを継ぎはぎしましょう。町から町へ跳ぶくらいはできます。"
 
 #: data/objectives.json:objectives[hub_wake_3].text
 msgid "Wake base 3 of 6"

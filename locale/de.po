@@ -650,23 +650,23 @@ msgstr "Drück  {open_globe}  und sieh, wie viel vom Planeten sauber ist"
 
 #: planet/bellford/bellford.gd:262
 msgid "Both banks of Bellford are clean. There should be enough parts for a small rocket now."
-msgstr ""
+msgstr "Beide Ufer von Bellford sind sauber. Jetzt sollten genug Teile für eine kleine Rakete da sein."
 
 #: planet/bellford/bellford.gd:305
 msgid "Wend Bridge: clean this side of town first (%d%% of %d%%)"
-msgstr ""
+msgstr "Wend-Brücke: Mach erst diese Seite der Stadt sauber (%d%% von %d%%)"
 
 #: planet/bellford/bellford.gd:306
 msgid "E   Repair the Wend Bridge  (%s)"
-msgstr ""
+msgstr "E   Repariere die Wend-Brücke  (%s)"
 
 #: planet/bellford/bellford.gd:319
 msgid "Not enough to repair the bridge yet: %s"
-msgstr ""
+msgstr "Noch nicht genug für die Brücke: %s"
 
 #: planet/bellford/bellford.gd:331
 msgid "The Wend Bridge is open. The east bank of Bellford is in reach."
-msgstr ""
+msgstr "Die Wend-Brücke ist offen. Das Ostufer von Bellford ist erreichbar."
 
 #: planet/orbit/orbit_crews.gd:221
 msgid "Your robot cleaned a hex: %d / %d"
@@ -889,15 +889,15 @@ msgstr "Fliegen kostet nichts."
 
 #: planet/sites/orbit_sites.gd:249
 msgid "Rocket: %s"
-msgstr ""
+msgstr "Rakete: %s"
 
 #: planet/sites/orbit_sites.gd:249
 msgid "E   Patch the rocket  (%s)"
-msgstr ""
+msgstr "E   Flick die Rakete  (%s)"
 
 #: planet/sites/orbit_sites.gd:251
 msgid "E   Launch the rocket"
-msgstr ""
+msgstr "E   Starte die Rakete"
 
 #: planet/sites/orbit_sites.gd:252
 msgid "E   Rocket: choose where to fly"
@@ -905,7 +905,7 @@ msgstr "E   Rakete: Flugziel wählen"
 
 #: planet/sites/orbit_sites.gd:261
 msgid "The rocket is patched. It will fly low, from town to town."
-msgstr ""
+msgstr "Die Rakete ist geflickt. Sie fliegt tief, von Stadt zu Stadt."
 
 #: planet/sites/orbit_sites.gd:305
 msgid "HOME"
@@ -1884,11 +1884,11 @@ msgstr "Die Cradle hält ihre Umlaufbahn. Stelle das ganze System wieder her: Di
 
 #: story/crash_rocket.gd:59
 msgid "Wake Garden Row first. Its sheds hold repair parts."
-msgstr ""
+msgstr "Weck zuerst die Gartenzeile. In ihren Schuppen liegen Ersatzteile."
 
 #: story/crash_rocket.gd:61
 msgid "Not enough to patch the rocket yet: %s"
-msgstr ""
+msgstr "Noch nicht genug, um die Rakete zu flicken: %s"
 
 #: story/egg_props.gd:187
 msgid "SELECT  A1  ·  B4  ·  C7"
@@ -8227,27 +8227,27 @@ msgstr "Jetzt arbeiten drei Roboter von allein."
 
 #: data/chapters.json:verdance[wend].title
 msgid "The bridge"
-msgstr ""
+msgstr "Die Brücke"
 
 #: data/chapters.json:verdance[wend].line
 msgid "The river cut Bellford in two. Time to join it up."
-msgstr ""
+msgstr "Die Wend hat Bellford in zwei Hälften geteilt. Zeit, sie zu verbinden."
 
 #: data/chapters.json:verdance[wend].done
 msgid "Both banks of Bellford are clean."
-msgstr ""
+msgstr "Beide Ufer von Bellford sind sauber."
 
 #: data/chapters.json:verdance[too_heavy].title
 msgid "Too heavy to leave"
-msgstr ""
+msgstr "Zu schwer zum Abheben"
 
 #: data/chapters.json:verdance[too_heavy].line
 msgid "Enough Parts for a rocket. Let us go home, Lumi."
-msgstr ""
+msgstr "Genug Teile für eine Rakete. Fliegen wir nach Hause, Lumi."
 
 #: data/chapters.json:verdance[too_heavy].done
 msgid "The rocket flies again. Low, but it flies."
-msgstr ""
+msgstr "Die Rakete fliegt wieder. Tief, aber sie fliegt."
 
 #: data/chapters.json:verdance[coast].title
 msgid "The walk to the coast"
@@ -8267,7 +8267,7 @@ msgstr "Per Luft zu den Basen"
 
 #: data/chapters.json:verdance[by_air].line
 msgid "The rocket can carry you now. The old towns kept the rest."
-msgstr ""
+msgstr "Die Rakete kann dich jetzt tragen. Den Rest haben die alten Städte."
 
 #: data/chapters.json:verdance[by_air].done
 msgid "All six bases are awake again."
@@ -9571,11 +9571,11 @@ msgstr "Alte Industrie von Pol zu Pol: Rostland und Wildwuchs der Städte."
 
 #: data/crash_rocket.json:flight.lines
 msgid "Lumi, you are slowing down."
-msgstr ""
+msgstr "Lumi, du wirst langsamer."
 
 #: data/crash_rocket.json:flight.lines
 msgid "Too heavy. Hold on."
-msgstr ""
+msgstr "Zu schwer. Halt dich fest."
 
 #: data/currencies.json:currencies[cubes].name
 msgid "Cubes"
@@ -12933,51 +12933,51 @@ msgstr "Die Basis ist zu klein für mehr Roboter. Bau sie aus, Lumi."
 
 #: data/objectives.json:objectives[bank_west].text
 msgid "Clean this side of Bellford"
-msgstr ""
+msgstr "Mach diese Seite von Bellford sauber"
 
 #: data/objectives.json:objectives[bank_west].short
 msgid "Clean the near bank"
-msgstr ""
+msgstr "Mach das nahe Ufer sauber"
 
 #: data/objectives.json:objectives[bank_west].desc
 msgid "The Wend splits the town. The bridge needs this bank first."
-msgstr ""
+msgstr "Die Wend teilt die Stadt. Die Brücke braucht zuerst dieses Ufer."
 
 #: data/objectives.json:objectives[bank_west].lines
 msgid "Bellford was a river town, Lumi. The Wend runs right through it."
-msgstr ""
+msgstr "Bellford war eine Stadt am Fluss, Lumi. Die Wend fließt mitten hindurch."
 
 #: data/objectives.json:objectives[bank_west].lines
 msgid "The bridge is down. Clean this bank and we can see what it needs."
-msgstr ""
+msgstr "Die Brücke ist eingestürzt. Mach dieses Ufer sauber, dann sehen wir, was sie braucht."
 
 #: data/objectives.json:objectives[bridge].text
 msgid "Repair the Wend Bridge"
-msgstr ""
+msgstr "Repariere die Wend-Brücke"
 
 #: data/objectives.json:objectives[bridge].short
 msgid "Repair the bridge"
-msgstr ""
+msgstr "Repariere die Brücke"
 
 #: data/objectives.json:objectives[bridge].desc
 msgid "Parts put its middle back. Then robots can cross too."
-msgstr ""
+msgstr "Teile setzen ihr Mittelstück wieder ein. Dann können auch Roboter hinüber."
 
 #: data/objectives.json:objectives[bridge].lines
 msgid "The bridge only lost its middle. Parts can put it back."
-msgstr ""
+msgstr "Der Brücke fehlt nur ihr Mittelstück. Mit Teilen lässt es sich ersetzen."
 
 #: data/objectives.json:objectives[banks].text data/objectives.json:objectives[banks].short
 msgid "Clean both banks"
-msgstr ""
+msgstr "Mach beide Ufer sauber"
 
 #: data/objectives.json:objectives[banks].desc
 msgid "Two clean banks hold enough Parts for a rocket."
-msgstr ""
+msgstr "Zwei saubere Ufer haben genug Teile für eine Rakete."
 
 #: data/objectives.json:objectives[banks].lines
 msgid "Nobody has crossed this bridge in three hundred years. Go on. I am watching."
-msgstr ""
+msgstr "Seit dreihundert Jahren ist niemand über diese Brücke gegangen. Geh nur. Ich sehe zu."
 
 #: data/objectives.json:objectives[shuttle].text
 msgid "Build the rocket"
@@ -12985,15 +12985,15 @@ msgstr "Bau die Rakete"
 
 #: data/objectives.json:objectives[shuttle].desc
 msgid "Workbench, Build tab. It stands on the home pad."
-msgstr ""
+msgstr "Werkbank, Tab „Bauen“. Sie steht auf der Startrampe zu Hause."
 
 #: data/objectives.json:objectives[shuttle].lines
 msgid "There are enough Parts for a rocket now, Lumi."
-msgstr ""
+msgstr "Jetzt sind genug Teile für eine Rakete da, Lumi."
 
 #: data/objectives.json:objectives[shuttle].lines
 msgid "A small one. One seat, short wings. It should reach the Cradle."
-msgstr ""
+msgstr "Eine kleine. Ein Sitz, kurze Flügel. Bis zur Cradle sollte sie reichen."
 
 #: data/objectives.json:objectives[shuttle].walk_flow.desc
 msgid "A rocket can fly you between the old bases."
@@ -13009,11 +13009,11 @@ msgstr "Von hier ist dein Zuhause nur einen kurzen Flug entfernt. Alles andere a
 
 #: data/objectives.json:objectives[hub_fly_2].text data/objectives.json:objectives[hub_fly_2].short
 msgid "Launch the rocket"
-msgstr ""
+msgstr "Starte die Rakete"
 
 #: data/objectives.json:objectives[hub_fly_2].lines
 msgid "The Cradle is right above us, Lumi. Take us home."
-msgstr ""
+msgstr "Die Cradle ist direkt über uns, Lumi. Bring uns nach Hause."
 
 #: data/objectives.json:objectives[hub_fly_2].walk_flow.text data/objectives.json:objectives[hub_fly_2].walk_flow.short
 msgid "Walk to Garden Row"
@@ -13037,35 +13037,35 @@ msgstr "Weck Basis 2 von 6"
 
 #: data/objectives.json:objectives[hub_wake_2].lines
 msgid "Lumi. Are you in one piece? Good. The rocket is not."
-msgstr ""
+msgstr "Lumi. Bist du ganz? Gut. Die Rakete ist es nicht."
 
 #: data/objectives.json:objectives[hub_wake_2].lines
 msgid "I did the sums. Verdance pulls three times harder than the dome did."
-msgstr ""
+msgstr "Ich habe nachgerechnet. Verdance zieht dreimal stärker als die Kuppel."
 
 #: data/objectives.json:objectives[hub_wake_2].lines
 msgid "You learned weight up there, Lumi. So did I."
-msgstr ""
+msgstr "Du hast da oben gelernt, was Gewicht ist, Lumi. Ich auch."
 
 #: data/objectives.json:objectives[repair].text data/objectives.json:objectives[repair].short
 msgid "Repair the rocket"
-msgstr ""
+msgstr "Flick die Rakete"
 
 #: data/objectives.json:objectives[repair].desc
 msgid "Garden Row's repair parts patch the hull. It will fly low."
-msgstr ""
+msgstr "Die Ersatzteile der Gartenzeile flicken den Rumpf. Sie fliegt tief."
 
 #: data/objectives.json:objectives[repair].lines
 msgid "We need bigger thrusters, a power cell, a frame that holds, fuel and a chart."
-msgstr ""
+msgstr "Wir brauchen größere Triebwerke, eine Energiezelle, einen festen Rahmen, Treibstoff und eine Karte."
 
 #: data/objectives.json:objectives[repair].lines
 msgid "We can build the thrusters. The old towns kept the rest."
-msgstr ""
+msgstr "Die Triebwerke können wir bauen. Den Rest haben die alten Städte."
 
 #: data/objectives.json:objectives[repair].lines
 msgid "Patch this one first. It can still hop between the towns."
-msgstr ""
+msgstr "Flick erst diese hier. Von Stadt zu Stadt hüpfen kann sie noch."
 
 #: data/objectives.json:objectives[hub_wake_3].text
 msgid "Wake base 3 of 6"
