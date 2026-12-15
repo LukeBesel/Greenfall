@@ -1,20 +1,19 @@
 extends RefCounted
 ## F108: painted cleaning groups under paint, erase, cleaning and Continue,
 ## on a real SphereCrew, against an independent model of what should be
-## announced. Events are [kind, cell]:
+## announced. has_fix() tells whether the crew saves finished marks
+## (codex/planet-one 44b7733 and later). Events are [kind, cell]:
 ##   "paint", "erase"   the Command brush (set_zone_cell)
 ##   "lumi"             the player clears the tile (the crew sees it at its 1 s prune)
 ##   "robot"            a cleaner finishes the tile (SphereCrew._work, the real path)
 ##   "reload"           save and load; cell 1 = before the crew's next prune
 ##                      (inside the second after the last event), 0 = after it
 
-const Ledger := preload("res://systems/fable/f108/completion_ledger.gd")
 const GRID_LEVEL := 5
 const HUB := 100
 
 var grid: SphereGrid
 var crew: SphereCrew
-var use_ledger := false
 var announced: Array[int] = []
 var _worker: Dictionary
 
@@ -27,9 +26,8 @@ static func new_grid() -> SphereGrid:
 
 
 ## The caller adds the returned crew to the tree and frees it.
-func build(p_grid: SphereGrid, ledger: bool) -> SphereCrew:
+func build(p_grid: SphereGrid) -> SphereCrew:
 	grid = p_grid
-	use_ledger = ledger
 	var cells := SphereCells.new(grid.cell_count())
 	cells.state.fill(0)
 	cells.junk.fill(1.0)
@@ -45,6 +43,10 @@ func build(p_grid: SphereGrid, ledger: bool) -> SphereCrew:
 	_worker = crew.spawn("scoopie", 0, grid.cells_around(HUB, 6)[-1], HUB, "", "clean")
 	_worker["mode"] = "idle"
 	return crew
+
+
+func has_fix() -> bool:
+	return crew.to_dict().has("finished_area")
 
 
 ## Applies one event. Returns the sizes announced by it.
@@ -75,11 +77,7 @@ func apply(ev: Array) -> Array[int]:
 		"reload":
 			if c == 0:
 				crew.prune_zones()
-			var saved: Dictionary = JSON.parse_string(JSON.stringify(Ledger.save(crew) if use_ledger else crew.to_dict()))
-			if use_ledger:
-				Ledger.load(crew, saved)
-			else:
-				crew.from_dict(saved)
+			crew.from_dict(JSON.parse_string(JSON.stringify(crew.to_dict())))
 			_worker = crew.units[0]
 	return announced.slice(before)
 
