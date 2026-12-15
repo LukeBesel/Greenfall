@@ -707,8 +707,8 @@ msgstr "Appuie sur {interact} au bout ouest du pont."
 
 #: planet/bellford/bellford.gd:325 story/objectives.gd:3634 ui/list_detail.gd:1053
 #: ui/objective_card.gd:494 ui/objective_card.gd:866
-msgid "Dig up parts, or find them in trash."
-msgstr "Déterre des pièces, ou trouves-en dans les déchets."
+msgid "Scan for parts or find them in trash."
+msgstr "Cherche des pièces au scanner ou dans les déchets."
 
 #: planet/bellford/bellford.gd:326
 msgid "The bridge controls are on your side. The crew can cross once you fix it."
@@ -1173,7 +1173,7 @@ msgstr "TROP PLEINE  %s"
 msgid "PURE  %s"
 msgstr "PURE  %s"
 
-#: player/patch.gd:1317 ui/event_hud.gd:194 ui/event_hud.gd:345
+#: player/patch.gd:1317 ui/event_hud.gd:210 ui/event_hud.gd:361
 msgid "STREAK"
 msgstr "SÉRIE"
 
@@ -1616,7 +1616,7 @@ msgstr "Peins l'eau à écumer en premier."
 msgid "ROBOT COMMAND"
 msgstr "COMMANDE DES ROBOTS"
 
-#: robots/sphere/command_overlay.gd:141 systems/events.gd:1133
+#: robots/sphere/command_overlay.gd:141 systems/events.gd:1135
 msgid "Signal %d%%"
 msgstr "Signal %d%%"
 
@@ -1711,15 +1711,15 @@ msgstr "Appuie sur %s pour envoyer le robot le plus proche"
 msgid "%s · Next job"
 msgstr "%s · Tâche suivante"
 
-#: robots/sphere/command_overlay.gd:751
+#: robots/sphere/command_overlay.gd:756
 msgid "%s  ·  Set waypoint"
 msgstr "%s  ·  Placer un repère"
 
-#: robots/sphere/command_overlay.gd:754
+#: robots/sphere/command_overlay.gd:759
 msgid "%s  ·  Move flag or mark it again to clear"
 msgstr "%s  ·  Déplace le drapeau ou marque-le à nouveau pour l’effacer"
 
-#: robots/sphere/command_overlay.gd:756
+#: robots/sphere/command_overlay.gd:761
 msgid "%s  ·  Move waypoint     Shift + %s  ·  Clear"
 msgstr "%s  ·  Déplacer le repère     Maj + %s  ·  Effacer"
 
@@ -2671,8 +2671,8 @@ msgstr "Scoopie"
 
 #: story/objectives.gd:924 story/objectives.gd:1003 story/objectives.gd:3416
 #: systems/glim/glim_guide.gd:176 systems/glim/glim_guide.gd:190
-msgid "Follow the signal and press [%s] to dig."
-msgstr "Suis le signal et appuie sur [%s] pour creuser."
+msgid "Follow the signal. Press [%s] to collect the part."
+msgstr "Suis le signal. Appuie sur [%s] pour ramasser la pièce."
 
 #: story/objectives.gd:926 story/objectives.gd:3425 systems/glim/glim_guide.gd:192
 msgid "Scoop up scrap metal for Parts."
@@ -3414,11 +3414,11 @@ msgstr "Clic ! %s rejoint ta collection. %s"
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "Clic ! Encore une jolie photo : %s. %s"
 
-#: systems/events.gd:1137
+#: systems/events.gd:1139
 msgid "That was the signal: a stash with a rare part inside. %s"
 msgstr "C'était donc ça, le signal : une cachette avec une pièce rare. %s"
 
-#: systems/events.gd:1139
+#: systems/events.gd:1141
 msgid "The signal faded. The part is still down there; the detector will find it."
 msgstr "Le signal s'est éteint. La pièce est toujours là-dessous ; le détecteur la trouvera."
 
@@ -5878,27 +5878,27 @@ msgstr "{interact}  [k]/ Échap  [/k]fermer"
 msgid "M E M O R Y   S H A R D   ·   %s"
 msgstr "É C L A T   D E   M É M O I R E   ·   %s"
 
-#: ui/event_hud.gd:305
+#: ui/event_hud.gd:321
 msgid "REQUEST READY  ·  claim it at the workbench"
 msgstr "DEMANDE PRÊTE  ·  récupère-la à l'établi"
 
-#: ui/event_hud.gd:305
+#: ui/event_hud.gd:321
 msgid "%d REQUESTS READY  ·  claim them at the workbench"
 msgstr "%d DEMANDES PRÊTES  ·  récupère-les à l'établi"
 
-#: ui/event_hud.gd:322
+#: ui/event_hud.gd:338
 msgid "Rain  ·  %s× growth"
 msgstr "Pluie  ·  pousse ×%s"
 
-#: ui/event_hud.gd:322
+#: ui/event_hud.gd:338
 msgid "Every plant is drinking"
 msgstr "Toutes les plantes boivent"
 
-#: ui/event_hud.gd:345
+#: ui/event_hud.gd:361
 msgid "BALE"
 msgstr "BALLOT"
 
-#: ui/event_hud.gd:345
+#: ui/event_hud.gd:361
 msgid "NEXT"
 msgstr "SUIVANT"
 
@@ -6545,8 +6545,8 @@ msgid "%s   pick up bale"
 msgstr "%s   ramasser la balle"
 
 #: ui/hud.gd:960
-msgid "%s   dig up part"
-msgstr "%s   déterrer la pièce"
+msgid "%s   collect part"
+msgstr "%s   ramasser la pièce"
 
 #: ui/hud.gd:961
 msgid "%s   read memory shard"
@@ -8947,8 +8947,8 @@ msgid "Magpie"
 msgstr "Pie voleuse"
 
 #: data/achievements.json:achievements[parts_10].desc
-msgid "Dig up 10 robot parts."
-msgstr "Déterre 10 pièces de robot."
+msgid "Collect 10 robot parts."
+msgstr "Ramasse 10 pièces de robot."
 
 #: data/achievements.json:achievements[air].name
 msgid "Breath of Fresh Air"
@@ -12207,8 +12207,8 @@ msgid "A rare part signal %s of you. Follow the violet beam."
 msgstr "Signal d'une pièce rare au %s de toi. Suis le rayon violet."
 
 #: data/events.json:events[rare_part_signal].hud
-msgid "Dig up the part under the violet beam"
-msgstr "Déterre la pièce sous le rayon violet"
+msgid "Collect the part under the violet beam"
+msgstr "Ramasse la pièce sous le rayon violet"
 
 #: data/events.json:animals[glowtail_fox].name
 msgid "Glowtail Fox"
@@ -12271,8 +12271,8 @@ msgid "Press %d bales together"
 msgstr "Pressez %d ballots en équipe"
 
 #: data/events.json:contracts.templates[dig_parts].text
-msgid "Dig up %d buried parts"
-msgstr "Déterre %d pièces enfouies"
+msgid "Collect %d hidden parts"
+msgstr "Ramasse %d pièces cachées"
 
 #: data/events.json:contracts.templates[streak].text
 msgid "Reach a tier %d cleaning streak"
@@ -13344,8 +13344,8 @@ msgid "Find a memory shard"
 msgstr "Trouve un éclat de mémoire"
 
 #: data/goals.json:goals[parts_2].text
-msgid "Dig up 2 robot parts"
-msgstr "Déterre 2 pièces de robot"
+msgid "Collect 2 robot parts"
+msgstr "Ramasse 2 pièces de robot"
 
 #: data/goals.json:goals[lift_2].text
 msgid "Lift Strength level 2"
@@ -18644,8 +18644,8 @@ msgid "Workbench Mk III: Research Desk"
 msgstr "Établi Mk III : Bureau de recherche"
 
 #: data/workbench.json:tiers[2].desc
-msgid "Adds a research desk. Study what you dig up to unlock new machines."
-msgstr "Ajoute un bureau de recherche. Étudie ce que tu déterres pour débloquer de nouvelles machines."
+msgid "Adds a research desk. Study your finds to unlock new machines."
+msgstr "Ajoute un bureau de recherche. Étudie tes trouvailles pour débloquer de nouvelles machines."
 
 #: data/workbench.json:tiers[3].name
 msgid "Workbench Mk IV: Request Board"
@@ -19922,6 +19922,30 @@ msgstr "Nettoie 30% de Tidewell"
 #: data/chains/tidewell.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewell à 30%"
+
+#~ msgid "Dig up parts, or find them in trash."
+#~ msgstr "Déterre des pièces, ou trouves-en dans les déchets."
+
+#~ msgid "Follow the signal and press [%s] to dig."
+#~ msgstr "Suis le signal et appuie sur [%s] pour creuser."
+
+#~ msgid "%s   dig up part"
+#~ msgstr "%s   déterrer la pièce"
+
+#~ msgid "Dig up 10 robot parts."
+#~ msgstr "Déterre 10 pièces de robot."
+
+#~ msgid "Dig up the part under the violet beam"
+#~ msgstr "Déterre la pièce sous le rayon violet"
+
+#~ msgid "Dig up %d buried parts"
+#~ msgstr "Déterre %d pièces enfouies"
+
+#~ msgid "Dig up 2 robot parts"
+#~ msgstr "Déterre 2 pièces de robot"
+
+#~ msgid "Adds a research desk. Study what you dig up to unlock new machines."
+#~ msgstr "Ajoute un bureau de recherche. Étudie ce que tu déterres pour débloquer de nouvelles machines."
 
 #~ msgid "Dented Bin"
 #~ msgstr "Poubelle cabossée"

@@ -127,6 +127,17 @@ static func draw_distance(item: CanvasItem, font: Font, caption: String) -> void
 	item.draw_string(font, at, caption, HORIZONTAL_ALIGNMENT_CENTER, 84, 16, LIGHT)
 
 
+## A hollow diamond distinguishes a side signal from the solid mission badge
+## and the player's flag, even when they share a colour.
+static func draw_signal(item: CanvasItem, at: Vector2, tint: Color) -> void:
+	var rim := PackedVector2Array([at + Vector2.UP * 10, at + Vector2.RIGHT * 10,
+		at + Vector2.DOWN * 10, at + Vector2.LEFT * 10, at + Vector2.UP * 10])
+	item.draw_colored_polygon(rim.slice(0, 4), Color(INK, 0.78))
+	item.draw_polyline(rim, INK, 4.0, true)
+	item.draw_polyline(rim, tint, 1.8, true)
+	item.draw_circle(at, 2.5, tint, true, -1, true)
+
+
 static func draw_badge(item: CanvasItem, bench: bool, stem: bool = true) -> void:
 	# Clipped corners leave a flat seat for the small stem beneath the badge.
 	var rim := PackedVector2Array([
@@ -241,7 +252,7 @@ class Navigator extends Control:
 		for panel: Rect2 in avoid:
 			if panel.has_area() and panel.end.y > top and panel.position.y < top + depth:
 				half = minf(half, maxf(panel.position.x - middle, middle - panel.end.x) - 8.0)
-		if half < 130 or view.size.y < 92:
+		if half < 92 or view.size.y < depth + 6:
 			return Rect2()
 		return Rect2(middle - half, top, half * 2, depth)
 
@@ -281,7 +292,7 @@ class Navigator extends Control:
 		var font := get_theme_default_font()
 		var mid := size.x * 0.5
 		var scale_x := (mid - 16.0) / HALF_ARC
-		var spacing := 15 if size.x >= 450 else 30
+		var spacing := 15 if size.x >= 450 else (30 if size.x >= 260 else 45)
 		var start := floori((heading - HALF_ARC) / 5.0)
 		for k: int in range(start, start + 32):
 			var delta_deg := k * 5.0 - heading

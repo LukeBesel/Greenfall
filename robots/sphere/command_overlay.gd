@@ -589,7 +589,12 @@ func _draw_navigation(cam: Camera3D, surf: SphereSurface, crew: SphereCrew) -> v
 	if hud:
 		for r: Rect2 in hud.guide_panels():
 			avoid.append(r.grow(14))
+	if spot is Vector2:
+		avoid.append(Rect2(spot - Vector2(16, 16), Vector2(32, 32)))
 	_draw_flag(cam, surf, here, spot, avoid)
+	var events := crew.world.get("events") as WorldEvents
+	if events and events.marker_pos() is Vector3:
+		_draw_event(cam, surf, here, events.marker_pos(), events.active.get("color", UITheme.GOLD), avoid)
 	var objectives := crew.world.get("objectives") as Objectives
 	if not objectives or not objectives.waypoint or objectives.guide_off():
 		return
@@ -792,3 +797,22 @@ func _draw_flag(cam: Camera3D, surf: SphereSurface, here: Vector3, spot: Variant
 		draw_colored_polygon(PackedVector2Array([centre + tip * 16 + side, centre + tip * 24, centre + tip * 16 - side]), FLAG)
 	_text(at + Vector2(0, 21), Waypoint.Badge.distance_text(OrbitUp.ground_dist(here, point)), 15, FLAG, true)
 	avoid.append(Rect2(at - Vector2(55, 54), Vector2(110, 106)))
+
+
+## Show only the event's public search location inside Juno's coverage.
+## The exact hidden pickup and the player's flag remain independent.
+func _draw_event(cam: Camera3D, surf: SphereSurface, here: Vector3, target: Vector3, tint: Color, avoid: Array[Rect2]) -> void:
+	if cmd.coverage and not cmd.in_signal(cmd.grid.cell_at(surf.up_at(target))):
+		return
+	var projected: Variant = screen_of(cam, surf, target)
+	var frame := Rect2(Vector2.ZERO, size).grow(-48)
+	if not projected is Vector2 or not frame.has_point(projected):
+		return
+	var at := Waypoint.Badge.clear_position(projected, frame, avoid)
+	if not at.is_finite():
+		return
+	if at.distance_to(projected) > 12:
+		draw_line(at, projected, Color(tint, 0.65), 1.5, true)
+	Waypoint.Badge.draw_signal(self, at, tint)
+	_text(at + Vector2(0, 26), Waypoint.Badge.distance_text(OrbitUp.ground_dist(here, target)), 15, tint, true)
+	avoid.append(Rect2(at - Vector2(38, 15), Vector2(76, 48)))

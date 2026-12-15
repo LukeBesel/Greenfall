@@ -175,3 +175,25 @@ func test_the_scheduler_still_starts_events_in_play() -> void:
 	ev._process(0.1)
 	assert_false(ev.active.is_empty(), "a countdown that runs out in play starts an event")
 	assert_true(WorldEvents.persist_state().get("active") is Dictionary, "and the save knows it")
+
+
+func test_part_selection_and_signal_strength_follow_the_curved_surface() -> void:
+	var old := JunkCube.planet_radius
+	var w := _world()
+	var ev := _events(w)
+	JunkCube.planet_radius = 1840.0
+	var origin := Vector3.RIGHT * JunkCube.planet_radius
+	w.patch.global_position = origin
+	# On this meridian an x/z-only reading loses nearly the entire first walk.
+	w.field.part_pos = PackedVector3Array([
+		origin.rotated(Vector3.BACK, 25.0 / JunkCube.planet_radius),
+		origin.rotated(Vector3.UP, 34.0 / JunkCube.planet_radius)])
+	w.field.part_found = PackedByteArray([0, 0])
+	assert_true(ev.start("rare_part_signal", true))
+	assert_eq(ev.active.get("part", -1), 0)
+	ev._update_signal()
+	assert_eq(ev.active.get("progress", ""), tr("Signal %d%%") % 37)
+	w.patch.global_position = w.field.part_pos[0]
+	ev._update_signal()
+	assert_eq(ev.active.get("progress", ""), tr("Signal %d%%") % 100)
+	JunkCube.planet_radius = old

@@ -707,8 +707,8 @@ msgstr "在桥的西端按{interact}。"
 
 #: planet/bellford/bellford.gd:325 story/objectives.gd:3634 ui/list_detail.gd:1053
 #: ui/objective_card.gd:494 ui/objective_card.gd:866
-msgid "Dig up parts, or find them in trash."
-msgstr "挖出零件，或者在垃圾里找。"
+msgid "Scan for parts or find them in trash."
+msgstr "扫描或在垃圾中寻找零件。"
 
 #: planet/bellford/bellford.gd:326
 msgid "The bridge controls are on your side. The crew can cross once you fix it."
@@ -1171,7 +1171,7 @@ msgstr "塞爆了  %s"
 msgid "PURE  %s"
 msgstr "纯净  %s"
 
-#: player/patch.gd:1317 ui/event_hud.gd:194 ui/event_hud.gd:345
+#: player/patch.gd:1317 ui/event_hud.gd:210 ui/event_hud.gd:361
 msgid "STREAK"
 msgstr "连击"
 
@@ -1613,7 +1613,7 @@ msgstr "涂出要先打捞的水面。"
 msgid "ROBOT COMMAND"
 msgstr "机器人指挥"
 
-#: robots/sphere/command_overlay.gd:141 systems/events.gd:1133
+#: robots/sphere/command_overlay.gd:141 systems/events.gd:1135
 msgid "Signal %d%%"
 msgstr "信号 %d%%"
 
@@ -1707,15 +1707,15 @@ msgstr "按下%s派出最近的机器人"
 msgid "%s · Next job"
 msgstr "%s · 下一项任务"
 
-#: robots/sphere/command_overlay.gd:751
+#: robots/sphere/command_overlay.gd:756
 msgid "%s  ·  Set waypoint"
 msgstr "%s  ·  设置路标"
 
-#: robots/sphere/command_overlay.gd:754
+#: robots/sphere/command_overlay.gd:759
 msgid "%s  ·  Move flag or mark it again to clear"
 msgstr "%s  ·  移动旗子，在原地再按一次即可清除"
 
-#: robots/sphere/command_overlay.gd:756
+#: robots/sphere/command_overlay.gd:761
 msgid "%s  ·  Move waypoint     Shift + %s  ·  Clear"
 msgstr "%s  ·  移动路标     Shift + %s  ·  清除"
 
@@ -2662,8 +2662,8 @@ msgstr "Scoopie"
 
 #: story/objectives.gd:924 story/objectives.gd:1003 story/objectives.gd:3416
 #: systems/glim/glim_guide.gd:176 systems/glim/glim_guide.gd:190
-msgid "Follow the signal and press [%s] to dig."
-msgstr "跟随信号，按[%s]挖掘。"
+msgid "Follow the signal. Press [%s] to collect the part."
+msgstr "跟着信号走。按 [%s] 收集零件。"
 
 #: story/objectives.gd:926 story/objectives.gd:3425 systems/glim/glim_guide.gd:192
 msgid "Scoop up scrap metal for Parts."
@@ -3405,11 +3405,11 @@ msgstr "咔嚓！%s已加入你的收藏。%s"
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "咔嚓！又一张漂亮的%s照片。%s"
 
-#: systems/events.gd:1137
+#: systems/events.gd:1139
 msgid "That was the signal: a stash with a rare part inside. %s"
 msgstr "原来是这个信号：一个藏着稀有零件的储藏点。%s"
 
-#: systems/events.gd:1139
+#: systems/events.gd:1141
 msgid "The signal faded. The part is still down there; the detector will find it."
 msgstr "信号消失了。零件还在下面；探测器会找到它的。"
 
@@ -5851,27 +5851,27 @@ msgstr "{interact}  [k]/ Esc  [/k]关闭"
 msgid "M E M O R Y   S H A R D   ·   %s"
 msgstr "记 忆 碎 片   ·   %s"
 
-#: ui/event_hud.gd:305
+#: ui/event_hud.gd:321
 msgid "REQUEST READY  ·  claim it at the workbench"
 msgstr "委托已就绪  ·  到工作台领取"
 
-#: ui/event_hud.gd:305
+#: ui/event_hud.gd:321
 msgid "%d REQUESTS READY  ·  claim them at the workbench"
 msgstr "%d 个委托已就绪  ·  到工作台领取"
 
-#: ui/event_hud.gd:322
+#: ui/event_hud.gd:338
 msgid "Rain  ·  %s× growth"
 msgstr "降雨  ·  生长速度×%s"
 
-#: ui/event_hud.gd:322
+#: ui/event_hud.gd:338
 msgid "Every plant is drinking"
 msgstr "所有植物都在喝水"
 
-#: ui/event_hud.gd:345
+#: ui/event_hud.gd:361
 msgid "BALE"
 msgstr "本捆"
 
-#: ui/event_hud.gd:345
+#: ui/event_hud.gd:361
 msgid "NEXT"
 msgstr "下捆"
 
@@ -6518,8 +6518,8 @@ msgid "%s   pick up bale"
 msgstr "%s   拿起捆包"
 
 #: ui/hud.gd:960
-msgid "%s   dig up part"
-msgstr "%s   挖出零件"
+msgid "%s   collect part"
+msgstr "%s   收集零件"
 
 #: ui/hud.gd:961
 msgid "%s   read memory shard"
@@ -8919,8 +8919,8 @@ msgid "Magpie"
 msgstr "喜鹊"
 
 #: data/achievements.json:achievements[parts_10].desc
-msgid "Dig up 10 robot parts."
-msgstr "挖出 10 个机器人零件。"
+msgid "Collect 10 robot parts."
+msgstr "收集10个机器人零件。"
 
 #: data/achievements.json:achievements[air].name
 msgid "Breath of Fresh Air"
@@ -12179,8 +12179,8 @@ msgid "A rare part signal %s of you. Follow the violet beam."
 msgstr "你的%s有稀有零件信号。跟着紫色光束走。"
 
 #: data/events.json:events[rare_part_signal].hud
-msgid "Dig up the part under the violet beam"
-msgstr "挖出紫色光束下的零件"
+msgid "Collect the part under the violet beam"
+msgstr "收集紫色光束下的零件"
 
 #: data/events.json:animals[glowtail_fox].name
 msgid "Glowtail Fox"
@@ -12243,8 +12243,8 @@ msgid "Press %d bales together"
 msgstr "和队友一起压制%d个废料包"
 
 #: data/events.json:contracts.templates[dig_parts].text
-msgid "Dig up %d buried parts"
-msgstr "挖出 %d 个埋藏的零件"
+msgid "Collect %d hidden parts"
+msgstr "收集%d个隐藏零件"
 
 #: data/events.json:contracts.templates[streak].text
 msgid "Reach a tier %d cleaning streak"
@@ -13316,8 +13316,8 @@ msgid "Find a memory shard"
 msgstr "找到一块记忆碎片"
 
 #: data/goals.json:goals[parts_2].text
-msgid "Dig up 2 robot parts"
-msgstr "挖出 2 个机器人零件"
+msgid "Collect 2 robot parts"
+msgstr "收集2个机器人零件"
 
 #: data/goals.json:goals[lift_2].text
 msgid "Lift Strength level 2"
@@ -18616,8 +18616,8 @@ msgid "Workbench Mk III: Research Desk"
 msgstr "工作台 Mk III：研究桌"
 
 #: data/workbench.json:tiers[2].desc
-msgid "Adds a research desk. Study what you dig up to unlock new machines."
-msgstr "加一张研究桌。研究你挖出来的东西，解锁新机器。"
+msgid "Adds a research desk. Study your finds to unlock new machines."
+msgstr "增加研究台。研究找到的物品，解锁新机器。"
 
 #: data/workbench.json:tiers[3].name
 msgid "Workbench Mk IV: Request Board"
@@ -19894,6 +19894,30 @@ msgstr "清理Tidewell的 30%"
 #: data/chains/tidewell.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewell达 30%"
+
+#~ msgid "Dig up parts, or find them in trash."
+#~ msgstr "挖出零件，或者在垃圾里找。"
+
+#~ msgid "Follow the signal and press [%s] to dig."
+#~ msgstr "跟随信号，按[%s]挖掘。"
+
+#~ msgid "%s   dig up part"
+#~ msgstr "%s   挖出零件"
+
+#~ msgid "Dig up 10 robot parts."
+#~ msgstr "挖出 10 个机器人零件。"
+
+#~ msgid "Dig up the part under the violet beam"
+#~ msgstr "挖出紫色光束下的零件"
+
+#~ msgid "Dig up %d buried parts"
+#~ msgstr "挖出 %d 个埋藏的零件"
+
+#~ msgid "Dig up 2 robot parts"
+#~ msgstr "挖出 2 个机器人零件"
+
+#~ msgid "Adds a research desk. Study what you dig up to unlock new machines."
+#~ msgstr "加一张研究桌。研究你挖出来的东西，解锁新机器。"
 
 #~ msgid "Dented Bin"
 #~ msgstr "凹瘪垃圾桶"

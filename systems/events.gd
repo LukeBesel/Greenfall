@@ -1088,7 +1088,7 @@ func _start_signal(_d: Dictionary, force: bool) -> bool:
 	for i: int in f.part_pos.size():
 		if f.part_found[i] == 1:
 			continue
-		var dd: float = Vector2(f.part_pos[i].x - pp.x, f.part_pos[i].z - pp.z).length()
+		var dd: float = OrbitUp.ground_dist(pp, f.part_pos[i])
 		var score: float = absf(dd - 25.0)  # not on top of Patch, not across the map
 		if (dd >= 8.0 or force) and score < best_d:
 			best_d = score
@@ -1099,7 +1099,9 @@ func _start_signal(_d: Dictionary, force: bool) -> bool:
 			return false
 	if best < 0:
 		return false
-	var fuzzy: Vector3 = f.part_pos[best] + Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)).normalized() * rng.randf_range(0.8, 2.6)
+	var frame := SphereGrid.frame(f.part_pos[best].normalized()) if OrbitUp.on_globe() else Basis.IDENTITY
+	var offset := Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)).normalized()
+	var fuzzy: Vector3 = f.part_pos[best] + frame * offset * rng.randf_range(0.8, 2.6)
 	var pos: Vector3 = _gp(_saved_v3(_resume, "pos", fuzzy))
 	active["part"] = best
 	active["pos"] = pos
@@ -1129,7 +1131,7 @@ func _update_signal() -> void:
 		var s: float = 1.0 + 0.06 * sin(_anim_t * 5.0)
 		ring.scale = Vector3(s, 1, s)
 	var idx: int = int(active["part"])
-	var d: float = Vector2(world.field.part_pos[idx].x - world.patch.global_position.x, world.field.part_pos[idx].z - world.patch.global_position.z).length()
+	var d: float = OrbitUp.ground_dist(world.patch.global_position, world.field.part_pos[idx])
 	active["progress"] = tr("Signal %d%%") % int(clampf(1.0 - d / 40.0, 0.0, 1.0) * 100.0)
 	if world.field.part_found[idx] == 1:
 		var got: String = _pay(def("rare_part_signal").get("reward", {}), world.field.part_pos[idx], "rare_part_signal")

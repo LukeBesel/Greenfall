@@ -322,7 +322,7 @@ func crossing_task() -> Dictionary:
 	if not bridge_fixed() and shares.west >= west_needed():
 		return {"id": "wend_repair", "type": "river", "bank": "repair",
 			"text": tr("Repair the Wend Bridge"),
-			"desc": tr("Use {interact} at the west end of the bridge.") if GameState.can_afford_all(cost()) else tr("Dig up parts, or find them in trash."),
+			"desc": tr("Use {interact} at the west end of the bridge.") if GameState.can_afford_all(cost()) else tr("Scan for parts or find them in trash."),
 			"lines": [tr("The bridge controls are on your side. The crew can cross once you fix it.")]}
 	var west: bool = not bridge_fixed() or shares.east >= bank_goal()
 	var key: String = "west" if west else "east"

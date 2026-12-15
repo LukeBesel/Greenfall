@@ -1177,7 +1177,7 @@ func test_manual_scan_marks_only_liftable_metal_while_saving_for_parts(job: Stri
 	if job == "base2":
 		assert_true(juno.guide.next_cue(o).is_empty(), "leave the lamp and dig prompt clear")
 	else:
-		assert_string_contains(juno.guide.next_cue(o).get("text", ""), "dig")
+		assert_string_contains(juno.guide.next_cue(o).get("text", ""), "collect the part")
 	lumi.prompt = "pick_up"
 	assert_false(juno.parts_scan_ready(o), "a bale on top of buried Parts does not override this")
 	lumi.prompt = ""

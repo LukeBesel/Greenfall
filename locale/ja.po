@@ -707,8 +707,8 @@ msgstr "橋の西端で{interact}を押そう。"
 
 #: planet/bellford/bellford.gd:325 story/objectives.gd:3634 ui/list_detail.gd:1053
 #: ui/objective_card.gd:494 ui/objective_card.gd:866
-msgid "Dig up parts, or find them in trash."
-msgstr "パーツを掘り出すか、ゴミの中から見つけよう。"
+msgid "Scan for parts or find them in trash."
+msgstr "スキャンするか、ゴミの中からパーツを探そう。"
 
 #: planet/bellford/bellford.gd:326
 msgid "The bridge controls are on your side. The crew can cross once you fix it."
@@ -1171,7 +1171,7 @@ msgstr "詰め込みすぎ  %s"
 msgid "PURE  %s"
 msgstr "ピュア  %s"
 
-#: player/patch.gd:1317 ui/event_hud.gd:194 ui/event_hud.gd:345
+#: player/patch.gd:1317 ui/event_hud.gd:210 ui/event_hud.gd:361
 msgid "STREAK"
 msgstr "コンボ"
 
@@ -1613,7 +1613,7 @@ msgstr "先にすくいたい水面をぬろう。"
 msgid "ROBOT COMMAND"
 msgstr "ロボット司令"
 
-#: robots/sphere/command_overlay.gd:141 systems/events.gd:1133
+#: robots/sphere/command_overlay.gd:141 systems/events.gd:1135
 msgid "Signal %d%%"
 msgstr "シグナル %d%%"
 
@@ -1707,15 +1707,15 @@ msgstr "%sを押し込んで最寄りのロボットを送る"
 msgid "%s · Next job"
 msgstr "%s · 次の仕事"
 
-#: robots/sphere/command_overlay.gd:751
+#: robots/sphere/command_overlay.gd:756
 msgid "%s  ·  Set waypoint"
 msgstr "%s  ·  目印を置く"
 
-#: robots/sphere/command_overlay.gd:754
+#: robots/sphere/command_overlay.gd:759
 msgid "%s  ·  Move flag or mark it again to clear"
 msgstr "%s  ·  旗を移動。同じ場所でもう一度押すと消える"
 
-#: robots/sphere/command_overlay.gd:756
+#: robots/sphere/command_overlay.gd:761
 msgid "%s  ·  Move waypoint     Shift + %s  ·  Clear"
 msgstr "%s  ·  目印を移動     Shift + %s  ·  消す"
 
@@ -2662,8 +2662,8 @@ msgstr "Scoopie"
 
 #: story/objectives.gd:924 story/objectives.gd:1003 story/objectives.gd:3416
 #: systems/glim/glim_guide.gd:176 systems/glim/glim_guide.gd:190
-msgid "Follow the signal and press [%s] to dig."
-msgstr "信号をたどって[%s]で掘ろう。"
+msgid "Follow the signal. Press [%s] to collect the part."
+msgstr "信号をたどり、[%s] でパーツを集めよう。"
 
 #: story/objectives.gd:926 story/objectives.gd:3425 systems/glim/glim_guide.gd:192
 msgid "Scoop up scrap metal for Parts."
@@ -3405,11 +3405,11 @@ msgstr "パシャ！%s がコレクションに入った。%s"
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "パシャ！%s のすてきな写真をもう一枚。%s"
 
-#: systems/events.gd:1137
+#: systems/events.gd:1139
 msgid "That was the signal: a stash with a rare part inside. %s"
 msgstr "あれがシグナルの正体：レアパーツが入った隠し場所。%s"
 
-#: systems/events.gd:1139
+#: systems/events.gd:1141
 msgid "The signal faded. The part is still down there; the detector will find it."
 msgstr "シグナルが消えた。パーツはまだ下にある。探知機が見つけてくれる。"
 
@@ -5851,27 +5851,27 @@ msgstr "{interact}  [k]/ Esc  [/k]閉じる"
 msgid "M E M O R Y   S H A R D   ·   %s"
 msgstr "メ モ リ ー の 破 片   ·   %s"
 
-#: ui/event_hud.gd:305
+#: ui/event_hud.gd:321
 msgid "REQUEST READY  ·  claim it at the workbench"
 msgstr "依頼完了  ·  作業台で受け取ろう"
 
-#: ui/event_hud.gd:305
+#: ui/event_hud.gd:321
 msgid "%d REQUESTS READY  ·  claim them at the workbench"
 msgstr "依頼 %d 件完了  ·  作業台で受け取ろう"
 
-#: ui/event_hud.gd:322
+#: ui/event_hud.gd:338
 msgid "Rain  ·  %s× growth"
 msgstr "雨  ·  成長速度%s倍"
 
-#: ui/event_hud.gd:322
+#: ui/event_hud.gd:338
 msgid "Every plant is drinking"
 msgstr "すべての植物が水を飲んでいる"
 
-#: ui/event_hud.gd:345
+#: ui/event_hud.gd:361
 msgid "BALE"
 msgstr "ベール"
 
-#: ui/event_hud.gd:345
+#: ui/event_hud.gd:361
 msgid "NEXT"
 msgstr "次"
 
@@ -6518,8 +6518,8 @@ msgid "%s   pick up bale"
 msgstr "%s   ベールを持つ"
 
 #: ui/hud.gd:960
-msgid "%s   dig up part"
-msgstr "%s   パーツを掘り出す"
+msgid "%s   collect part"
+msgstr "%s   パーツを集める"
 
 #: ui/hud.gd:961
 msgid "%s   read memory shard"
@@ -8919,8 +8919,8 @@ msgid "Magpie"
 msgstr "カササギ"
 
 #: data/achievements.json:achievements[parts_10].desc
-msgid "Dig up 10 robot parts."
-msgstr "ロボットのパーツを10個掘り出す。"
+msgid "Collect 10 robot parts."
+msgstr "ロボットのパーツを10個集めよう。"
 
 #: data/achievements.json:achievements[air].name
 msgid "Breath of Fresh Air"
@@ -12179,8 +12179,8 @@ msgid "A rare part signal %s of you. Follow the violet beam."
 msgstr "君の%sにレアパーツの信号。むらさきの光を追おう。"
 
 #: data/events.json:events[rare_part_signal].hud
-msgid "Dig up the part under the violet beam"
-msgstr "紫のビームの下のパーツを掘り出そう"
+msgid "Collect the part under the violet beam"
+msgstr "紫のビームの下のパーツを集めよう"
 
 #: data/events.json:animals[glowtail_fox].name
 msgid "Glowtail Fox"
@@ -12243,8 +12243,8 @@ msgid "Press %d bales together"
 msgstr "仲間と一緒に%d個のベールを作ろう"
 
 #: data/events.json:contracts.templates[dig_parts].text
-msgid "Dig up %d buried parts"
-msgstr "埋まったパーツを %d 個掘り出す"
+msgid "Collect %d hidden parts"
+msgstr "隠れたパーツを%d個集めよう"
 
 #: data/events.json:contracts.templates[streak].text
 msgid "Reach a tier %d cleaning streak"
@@ -13316,8 +13316,8 @@ msgid "Find a memory shard"
 msgstr "メモリーの破片を見つける"
 
 #: data/goals.json:goals[parts_2].text
-msgid "Dig up 2 robot parts"
-msgstr "ロボットのパーツを2個掘り出す"
+msgid "Collect 2 robot parts"
+msgstr "ロボットのパーツを2個集めよう"
 
 #: data/goals.json:goals[lift_2].text
 msgid "Lift Strength level 2"
@@ -18616,8 +18616,8 @@ msgid "Workbench Mk III: Research Desk"
 msgstr "作業台 Mk III：研究デスク"
 
 #: data/workbench.json:tiers[2].desc
-msgid "Adds a research desk. Study what you dig up to unlock new machines."
-msgstr "研究机を追加する。掘り出したものを調べて 新しい機械を使えるようにしよう。"
+msgid "Adds a research desk. Study your finds to unlock new machines."
+msgstr "研究台を追加。見つけた物を研究して新しい機械を解放しよう。"
 
 #: data/workbench.json:tiers[3].name
 msgid "Workbench Mk IV: Request Board"
@@ -19894,6 +19894,30 @@ msgstr "Tidewellの30%を片づける"
 #: data/chains/tidewell.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewellを30%に"
+
+#~ msgid "Dig up parts, or find them in trash."
+#~ msgstr "パーツを掘り出すか、ゴミの中から見つけよう。"
+
+#~ msgid "Follow the signal and press [%s] to dig."
+#~ msgstr "信号をたどって[%s]で掘ろう。"
+
+#~ msgid "%s   dig up part"
+#~ msgstr "%s   パーツを掘り出す"
+
+#~ msgid "Dig up 10 robot parts."
+#~ msgstr "ロボットのパーツを10個掘り出す。"
+
+#~ msgid "Dig up the part under the violet beam"
+#~ msgstr "紫のビームの下のパーツを掘り出そう"
+
+#~ msgid "Dig up %d buried parts"
+#~ msgstr "埋まったパーツを %d 個掘り出す"
+
+#~ msgid "Dig up 2 robot parts"
+#~ msgstr "ロボットのパーツを2個掘り出す"
+
+#~ msgid "Adds a research desk. Study what you dig up to unlock new machines."
+#~ msgstr "研究机を追加する。掘り出したものを調べて 新しい機械を使えるようにしよう。"
 
 #~ msgid "Dented Bin"
 #~ msgstr "へこんだゴミ箱"

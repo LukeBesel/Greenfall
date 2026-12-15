@@ -502,7 +502,7 @@
   {
    "id": "parts_10",
    "name": "Magpie",
-   "desc": "Dig up 10 robot parts.",
+   "desc": "Collect 10 robot parts.",
    "icon": "chip",
    "cond": {
     "type": "stat",

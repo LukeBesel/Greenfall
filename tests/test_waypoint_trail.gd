@@ -306,3 +306,18 @@ func test_personal_pin_round_trip_and_removal() -> void:
 	Waypoint.set_personal(Vector3.ZERO)
 	assert_eq(Waypoint.personal_point(), Vector3.ZERO)
 	Waypoint.set_personal(old)
+
+
+func test_side_events_keep_the_compass_and_mission_card_free() -> void:
+	for width: float in [853.0, 960.0, 1280.0, 1920.0]:
+		var view := Vector2(width, width * 0.5625)
+		var wallet := Rect2(18, 16, 160, 86)
+		var mission := Rect2(width - 322, 16, 304, 136)
+		for pin: bool in [false, true]:
+			var at := EventHUD.event_slot(view, wallet, mission, 320, pin)
+			var card := Rect2(at, Vector2(320, 110))
+			var nav := Waypoint.Badge.Navigator.slot(Rect2(Vector2.ZERO, view), [wallet, mission, card], pin)
+			assert_true(nav.has_area(), "signal keeps navigation at %d" % width)
+			assert_true(Rect2(Vector2.ZERO, view).encloses(card))
+			for panel: Rect2 in [wallet, mission, nav]:
+				assert_false(card.intersects(panel))

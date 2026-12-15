@@ -129,6 +129,9 @@ func _park(i: int) -> void:
 
 
 func _save_for_drive() -> Dictionary:
+	# This fixture rewinds the 99% return visit to before first departure.
+	# Clear its saved threshold too or the 10–15% jobs are already earned.
+	Homeward.state().pct.verdance = 0.0
 	Homeward.state().drive = 0
 	GameState.flags["goals_done"] = []
 	GameState.flags["bench_tier"] = 4
@@ -229,7 +232,7 @@ func test_drive_parts_skip_paid_blocks_and_follow_ready_parts_claims_only() -> v
 	Contracts.slots().append(due)
 	_world.patch.prompt = "dig"
 	assert_false(_ob.current().has("_survey_stop"))
-	assert_string_contains(_ob.current().desc, "dig")
+	assert_string_contains(_ob.current().desc, "collect the part")
 	assert_eq(_ob.step_target(_ob.current()).to, "")
 	assert_null(_ob.guide_target(), "let the detector lead")
 	_world.patch.prompt = ""

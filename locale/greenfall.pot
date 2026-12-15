@@ -706,7 +706,7 @@ msgstr ""
 
 #: planet/bellford/bellford.gd:325 story/objectives.gd:3634 ui/list_detail.gd:1053
 #: ui/objective_card.gd:494 ui/objective_card.gd:866
-msgid "Dig up parts, or find them in trash."
+msgid "Scan for parts or find them in trash."
 msgstr ""
 
 #: planet/bellford/bellford.gd:326
@@ -1168,7 +1168,7 @@ msgstr ""
 msgid "PURE  %s"
 msgstr ""
 
-#: player/patch.gd:1317 ui/event_hud.gd:194 ui/event_hud.gd:345
+#: player/patch.gd:1317 ui/event_hud.gd:210 ui/event_hud.gd:361
 msgid "STREAK"
 msgstr ""
 
@@ -1611,7 +1611,7 @@ msgstr ""
 msgid "ROBOT COMMAND"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:141 systems/events.gd:1133
+#: robots/sphere/command_overlay.gd:141 systems/events.gd:1135
 msgid "Signal %d%%"
 msgstr ""
 
@@ -1706,15 +1706,15 @@ msgstr ""
 msgid "%s · Next job"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:751
+#: robots/sphere/command_overlay.gd:756
 msgid "%s  ·  Set waypoint"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:754
+#: robots/sphere/command_overlay.gd:759
 msgid "%s  ·  Move flag or mark it again to clear"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:756
+#: robots/sphere/command_overlay.gd:761
 msgid "%s  ·  Move waypoint     Shift + %s  ·  Clear"
 msgstr ""
 
@@ -2657,7 +2657,7 @@ msgstr ""
 
 #: story/objectives.gd:924 story/objectives.gd:1003 story/objectives.gd:3416
 #: systems/glim/glim_guide.gd:176 systems/glim/glim_guide.gd:190
-msgid "Follow the signal and press [%s] to dig."
+msgid "Follow the signal. Press [%s] to collect the part."
 msgstr ""
 
 #: story/objectives.gd:926 story/objectives.gd:3425 systems/glim/glim_guide.gd:192
@@ -3400,11 +3400,11 @@ msgstr ""
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr ""
 
-#: systems/events.gd:1137
+#: systems/events.gd:1139
 msgid "That was the signal: a stash with a rare part inside. %s"
 msgstr ""
 
-#: systems/events.gd:1139
+#: systems/events.gd:1141
 msgid "The signal faded. The part is still down there; the detector will find it."
 msgstr ""
 
@@ -5861,27 +5861,27 @@ msgstr ""
 msgid "M E M O R Y   S H A R D   ·   %s"
 msgstr ""
 
-#: ui/event_hud.gd:305
+#: ui/event_hud.gd:321
 msgid "REQUEST READY  ·  claim it at the workbench"
 msgstr ""
 
-#: ui/event_hud.gd:305
+#: ui/event_hud.gd:321
 msgid "%d REQUESTS READY  ·  claim them at the workbench"
 msgstr ""
 
-#: ui/event_hud.gd:322
+#: ui/event_hud.gd:338
 msgid "Rain  ·  %s× growth"
 msgstr ""
 
-#: ui/event_hud.gd:322
+#: ui/event_hud.gd:338
 msgid "Every plant is drinking"
 msgstr ""
 
-#: ui/event_hud.gd:345
+#: ui/event_hud.gd:361
 msgid "BALE"
 msgstr ""
 
-#: ui/event_hud.gd:345
+#: ui/event_hud.gd:361
 msgid "NEXT"
 msgstr ""
 
@@ -6526,7 +6526,7 @@ msgid "%s   pick up bale"
 msgstr ""
 
 #: ui/hud.gd:960
-msgid "%s   dig up part"
+msgid "%s   collect part"
 msgstr ""
 
 #: ui/hud.gd:961
@@ -8904,7 +8904,7 @@ msgid "Magpie"
 msgstr ""
 
 #: data/achievements.json:achievements[parts_10].desc
-msgid "Dig up 10 robot parts."
+msgid "Collect 10 robot parts."
 msgstr ""
 
 #: data/achievements.json:achievements[air].name
@@ -12102,7 +12102,7 @@ msgid "A rare part signal %s of you. Follow the violet beam."
 msgstr ""
 
 #: data/events.json:events[rare_part_signal].hud
-msgid "Dig up the part under the violet beam"
+msgid "Collect the part under the violet beam"
 msgstr ""
 
 #: data/events.json:animals[glowtail_fox].name
@@ -12166,7 +12166,7 @@ msgid "Press %d bales together"
 msgstr ""
 
 #: data/events.json:contracts.templates[dig_parts].text
-msgid "Dig up %d buried parts"
+msgid "Collect %d hidden parts"
 msgstr ""
 
 #: data/events.json:contracts.templates[streak].text
@@ -13239,7 +13239,7 @@ msgid "Find a memory shard"
 msgstr ""
 
 #: data/goals.json:goals[parts_2].text
-msgid "Dig up 2 robot parts"
+msgid "Collect 2 robot parts"
 msgstr ""
 
 #: data/goals.json:goals[lift_2].text
@@ -18360,7 +18360,7 @@ msgid "Workbench Mk III: Research Desk"
 msgstr ""
 
 #: data/workbench.json:tiers[2].desc
-msgid "Adds a research desk. Study what you dig up to unlock new machines."
+msgid "Adds a research desk. Study your finds to unlock new machines."
 msgstr ""
 
 #: data/workbench.json:tiers[3].name

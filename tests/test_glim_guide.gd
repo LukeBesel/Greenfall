@@ -634,9 +634,9 @@ func test_first_signal_is_visible_and_still_present_when_the_speaker_gets_a_turn
 	assert_false(bar.current_text().contains("beeps"), "only the lamp speeds up")
 	assert_true(GameState.flags.get("signal_explained", false))
 	card.price = {"parts": 90000}
-	assert_string_contains(director.guide.next_cue(card).text, "dig")
+	assert_string_contains(director.guide.next_cue(card).text, "collect the part")
 	det.field.part_found[0] = 1
-	assert_false(director.guide.next_cue(card).text.contains("dig"))
+	assert_false(director.guide.next_cue(card).text.contains("collect the part"))
 
 
 func test_first_bot_bay_card_moves_from_prerequisite_to_earnings_to_the_build_tab() -> void:
@@ -696,7 +696,7 @@ func test_the_workshop_has_a_reason_while_saving_and_a_destination_when_ready() 
 	assert_string_contains(saving.text, workshop.name)
 	assert_string_contains(saving.text, "Parts")
 	assert_string_contains(saving.text, "bales")
-	assert_false(saving.text.contains("dig"))
+	assert_false(saving.text.contains("collect the part"))
 	for key: String in card.price:
 		GameState.currencies[key] = BigNum.from_float(card.price[key])
 	var ready := director.guide.next_cue(card)

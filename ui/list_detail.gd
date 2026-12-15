@@ -1050,7 +1050,7 @@ static func short_text(price: Dictionary) -> String:
 		if left > 0.0:
 			miss.append(Currencies.amount_text(cid, left))
 			if how == "":
-				how = TranslationServer.translate("Pick up trash to earn more.") if cid == "cubes" else TranslationServer.translate("Dig up parts, or find them in trash.")
+				how = TranslationServer.translate("Pick up trash to earn more.") if cid == "cubes" else TranslationServer.translate("Scan for parts or find them in trash.")
 	if miss.is_empty():
 		return ""
 	return TranslationServer.translate("You still need %s. %s") % [", ".join(miss), how]

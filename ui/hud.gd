@@ -500,7 +500,7 @@ func _sample_area(orb: SliceOrbit, delta: float) -> void:
 			if not bank.is_empty():
 				var parts := split_line(_base_lines.field)
 				_base_lines.frac = bank.frac
-				_base_lines.field = tr("%s   %s%% CLEAN") % [parts[0] + " · " + str(bank.name).to_upper(), fmt_area_pct(bank.frac)]
+				_base_lines.field = tr("%s   %s%% CLEAN") % [parts[0] + "\n" + str(bank.name).to_upper(), fmt_area_pct(bank.frac)]
 		Hitch.mark("hud base lines", ht)
 		return
 	if orb and orb.sites:
@@ -957,7 +957,7 @@ func _prompt_text(kind: String) -> String:
 	match kind:
 		# TRANSLATORS: %s is the interact key or pad button glyph (E / A).
 		"pick_up": return tr("%s   pick up bale") % g
-		"dig": return tr("%s   dig up part") % g
+		"dig": return tr("%s   collect part") % g
 		"shard": return tr("%s   read memory shard") % g
 		"seed": return tr("%s   pick up the seed tin") % g
 		"place": return tr("%s   set bale down") % g

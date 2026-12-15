@@ -704,8 +704,8 @@ msgstr "[Ûšé {interact} àţ ţĥé ŵéšţ éñð ôƒ ţĥé bŕîðĝé. 
 
 #: planet/bellford/bellford.gd:325 story/objectives.gd:3634 ui/list_detail.gd:1053
 #: ui/objective_card.gd:494 ui/objective_card.gd:866
-msgid "Dig up parts, or find them in trash."
-msgstr "[Ðîĝ ûþ þàŕţš, ôŕ ƒîñð ţĥém îñ ţŕàšĥ. ~~~~~~~~~~]"
+msgid "Scan for parts or find them in trash."
+msgstr "[Šçàñ ƒôŕ þàŕţš ôŕ ƒîñð ţĥém îñ ţŕàšĥ. ~~~~~~~~~~]"
 
 #: planet/bellford/bellford.gd:326
 msgid "The bridge controls are on your side. The crew can cross once you fix it."
@@ -1170,7 +1170,7 @@ msgstr "[ÔVÉŔŠŢÛFFÉÐ  %s ~~]"
 msgid "PURE  %s"
 msgstr "[ÞÛŔÉ  %s ~]"
 
-#: player/patch.gd:1317 ui/event_hud.gd:194 ui/event_hud.gd:345
+#: player/patch.gd:1317 ui/event_hud.gd:210 ui/event_hud.gd:361
 msgid "STREAK"
 msgstr "[ŠŢŔÉÀĶ ~]"
 
@@ -1613,7 +1613,7 @@ msgstr "[Þàîñţ ţĥé ŵàţéŕ ţô šķîm ƒîŕšţ. ~~~~~~~]"
 msgid "ROBOT COMMAND"
 msgstr "[ŔÔBÔŢ ÇÔMMÀÑÐ ~~]"
 
-#: robots/sphere/command_overlay.gd:141 systems/events.gd:1133
+#: robots/sphere/command_overlay.gd:141 systems/events.gd:1135
 msgid "Signal %d%%"
 msgstr "[Šîĝñàļ %d%% ~]"
 
@@ -1708,15 +1708,15 @@ msgstr "[Çļîçķ %s ţô šéñð ţĥé ñéàŕéšţ ŕôbôţ ~~~~~~~~~]"
 msgid "%s · Next job"
 msgstr "[%s · Ñéxţ ĵôb ~~]"
 
-#: robots/sphere/command_overlay.gd:751
+#: robots/sphere/command_overlay.gd:756
 msgid "%s  ·  Set waypoint"
 msgstr "[%s  ·  Šéţ ŵàýþôîñţ ~~~~]"
 
-#: robots/sphere/command_overlay.gd:754
+#: robots/sphere/command_overlay.gd:759
 msgid "%s  ·  Move flag or mark it again to clear"
 msgstr "[%s  ·  Môvé ƒļàĝ ôŕ màŕķ îţ àĝàîñ ţô çļéàŕ ~~~~~~~~~~~~]"
 
-#: robots/sphere/command_overlay.gd:756
+#: robots/sphere/command_overlay.gd:761
 msgid "%s  ·  Move waypoint     Shift + %s  ·  Clear"
 msgstr "[%s  ·  Môvé ŵàýþôîñţ     Šĥîƒţ + %s  ·  Çļéàŕ ~~~~~~~~~~~~~]"
 
@@ -2668,8 +2668,8 @@ msgstr "[Šçôôþîé ~]"
 
 #: story/objectives.gd:924 story/objectives.gd:1003 story/objectives.gd:3416
 #: systems/glim/glim_guide.gd:176 systems/glim/glim_guide.gd:190
-msgid "Follow the signal and press [%s] to dig."
-msgstr "[Fôļļôŵ ţĥé šîĝñàļ àñð þŕéšš [%s] ţô ðîĝ. ~~~~~~~~~~~]"
+msgid "Follow the signal. Press [%s] to collect the part."
+msgstr "[Fôļļôŵ ţĥé šîĝñàļ. Þŕéšš [%s] ţô çôļļéçţ ţĥé þàŕţ. ~~~~~~~~~~~~~~~]"
 
 #: story/objectives.gd:926 story/objectives.gd:3425 systems/glim/glim_guide.gd:192
 msgid "Scoop up scrap metal for Parts."
@@ -3411,11 +3411,11 @@ msgstr "[Šñàþ! Ţĥé %s îš îñ ýôûŕ Çôļļéçţîôñ. %s ~~~~~~~
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "[Šñàþ! Àñôţĥéŕ ļôvéļý šĥôţ ôƒ ţĥé %s. %s ~~~~~~~~~~~]"
 
-#: systems/events.gd:1137
+#: systems/events.gd:1139
 msgid "That was the signal: a stash with a rare part inside. %s"
 msgstr "[Ţĥàţ ŵàš ţĥé šîĝñàļ: à šţàšĥ ŵîţĥ à ŕàŕé þàŕţ îñšîðé. %s ~~~~~~~~~~~~~~~~~]"
 
-#: systems/events.gd:1139
+#: systems/events.gd:1141
 msgid "The signal faded. The part is still down there; the detector will find it."
 msgstr "[Ţĥé šîĝñàļ ƒàðéð. Ţĥé þàŕţ îš šţîļļ ðôŵñ ţĥéŕé; ţĥé ðéţéçţôŕ ŵîļļ ƒîñð îţ. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
@@ -5875,27 +5875,27 @@ msgstr "[{interact}  [k]/ Éšç  [/k]çļôšé ~~~~~~~~]"
 msgid "M E M O R Y   S H A R D   ·   %s"
 msgstr "[M É M Ô Ŕ Ý   Š Ĥ À Ŕ Ð   ·   %s ~~~~~~~~]"
 
-#: ui/event_hud.gd:305
+#: ui/event_hud.gd:321
 msgid "REQUEST READY  ·  claim it at the workbench"
 msgstr "[ŔÉQÛÉŠŢ ŔÉÀÐÝ  ·  çļàîm îţ àţ ţĥé ŵôŕķbéñçĥ ~~~~~~~~~~~~]"
 
-#: ui/event_hud.gd:305
+#: ui/event_hud.gd:321
 msgid "%d REQUESTS READY  ·  claim them at the workbench"
 msgstr "[%d ŔÉQÛÉŠŢŠ ŔÉÀÐÝ  ·  çļàîm ţĥém àţ ţĥé ŵôŕķbéñçĥ ~~~~~~~~~~~~~~]"
 
-#: ui/event_hud.gd:322
+#: ui/event_hud.gd:338
 msgid "Rain  ·  %s× growth"
 msgstr "[Ŕàîñ  ·  %s× ĝŕôŵţĥ ~~~~]"
 
-#: ui/event_hud.gd:322
+#: ui/event_hud.gd:338
 msgid "Every plant is drinking"
 msgstr "[Évéŕý þļàñţ îš ðŕîñķîñĝ ~~~~~]"
 
-#: ui/event_hud.gd:345
+#: ui/event_hud.gd:361
 msgid "BALE"
 msgstr "[BÀĻÉ ~]"
 
-#: ui/event_hud.gd:345
+#: ui/event_hud.gd:361
 msgid "NEXT"
 msgstr "[ÑÉXŢ ~]"
 
@@ -6542,8 +6542,8 @@ msgid "%s   pick up bale"
 msgstr "[%s   þîçķ ûþ bàļé ~~~]"
 
 #: ui/hud.gd:960
-msgid "%s   dig up part"
-msgstr "[%s   ðîĝ ûþ þàŕţ ~~~]"
+msgid "%s   collect part"
+msgstr "[%s   çôļļéçţ þàŕţ ~~~]"
 
 #: ui/hud.gd:961
 msgid "%s   read memory shard"
@@ -8944,8 +8944,8 @@ msgid "Magpie"
 msgstr "[Màĝþîé ~]"
 
 #: data/achievements.json:achievements[parts_10].desc
-msgid "Dig up 10 robot parts."
-msgstr "[Ðîĝ ûþ 10 ŕôbôţ þàŕţš. ~~~~~]"
+msgid "Collect 10 robot parts."
+msgstr "[Çôļļéçţ 10 ŕôbôţ þàŕţš. ~~~~~]"
 
 #: data/achievements.json:achievements[air].name
 msgid "Breath of Fresh Air"
@@ -12204,8 +12204,8 @@ msgid "A rare part signal %s of you. Follow the violet beam."
 msgstr "[À ŕàŕé þàŕţ šîĝñàļ %s ôƒ ýôû. Fôļļôŵ ţĥé vîôļéţ béàm. ~~~~~~~~~~~~~~~~]"
 
 #: data/events.json:events[rare_part_signal].hud
-msgid "Dig up the part under the violet beam"
-msgstr "[Ðîĝ ûþ ţĥé þàŕţ ûñðéŕ ţĥé vîôļéţ béàm ~~~~~~~~~~]"
+msgid "Collect the part under the violet beam"
+msgstr "[Çôļļéçţ ţĥé þàŕţ ûñðéŕ ţĥé vîôļéţ béàm ~~~~~~~~~~]"
 
 #: data/events.json:animals[glowtail_fox].name
 msgid "Glowtail Fox"
@@ -12268,8 +12268,8 @@ msgid "Press %d bales together"
 msgstr "[Þŕéšš %d bàļéš ţôĝéţĥéŕ ~~~~~]"
 
 #: data/events.json:contracts.templates[dig_parts].text
-msgid "Dig up %d buried parts"
-msgstr "[Ðîĝ ûþ %d bûŕîéð þàŕţš ~~~~~]"
+msgid "Collect %d hidden parts"
+msgstr "[Çôļļéçţ %d ĥîððéñ þàŕţš ~~~~~]"
 
 #: data/events.json:contracts.templates[streak].text
 msgid "Reach a tier %d cleaning streak"
@@ -13341,8 +13341,8 @@ msgid "Find a memory shard"
 msgstr "[Fîñð à mémôŕý šĥàŕð ~~~~]"
 
 #: data/goals.json:goals[parts_2].text
-msgid "Dig up 2 robot parts"
-msgstr "[Ðîĝ ûþ 2 ŕôbôţ þàŕţš ~~~~]"
+msgid "Collect 2 robot parts"
+msgstr "[Çôļļéçţ 2 ŕôbôţ þàŕţš ~~~~]"
 
 #: data/goals.json:goals[lift_2].text
 msgid "Lift Strength level 2"
@@ -18641,8 +18641,8 @@ msgid "Workbench Mk III: Research Desk"
 msgstr "[Ŵôŕķbéñçĥ Mķ ÎÎÎ: Ŕéšéàŕçĥ Ðéšķ ~~~~~~~~]"
 
 #: data/workbench.json:tiers[2].desc
-msgid "Adds a research desk. Study what you dig up to unlock new machines."
-msgstr "[Àððš à ŕéšéàŕçĥ ðéšķ. Šţûðý ŵĥàţ ýôû ðîĝ ûþ ţô ûñļôçķ ñéŵ màçĥîñéš. ~~~~~~~~~~~~~~~~~~~~]"
+msgid "Adds a research desk. Study your finds to unlock new machines."
+msgstr "[Àððš à ŕéšéàŕçĥ ðéšķ. Šţûðý ýôûŕ ƒîñðš ţô ûñļôçķ ñéŵ màçĥîñéš. ~~~~~~~~~~~~~~~~~~~]"
 
 #: data/workbench.json:tiers[3].name
 msgid "Workbench Mk IV: Request Board"

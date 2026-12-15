@@ -1,7 +1,7 @@
 class_name EventHUD
 extends CanvasLayer
 ## World-event and streak overlay (owned by WorldEvents):
-##   top centre    event banner: name, what to do, live progress, time left; or a "contract ready" nudge
+##   below wallet during navigation    event banner: name, what to do, live progress, time left; or a "contract ready" nudge
 ##   on screen     a diamond marker over the event (clamped to the screen edge with an arrow when off-screen)
 ##   bottom right  cleaning streak meter: tier pips, fill bar, bale bonus
 ##   full screen   camera flash (wildlife photos) and a soft cool tint while it rains
@@ -145,8 +145,20 @@ func _build_banner() -> void:
 	vb.add_child(_nudge)
 
 
-## [hudpro] Top centre; on a narrow screen it slides left of the top-right cards, and when even
-## that would run into the cube counter it sits under the counter instead.
+## Reserve the compass before placing transient cards. Using the previous
+## frame's visible compass makes the two compete when a banner fades in.
+static func event_slot(view: Vector2, wallet: Rect2, goal: Rect2, width: float, pin: bool) -> Vector2:
+	var nav := Waypoint.Badge.Navigator.slot(Rect2(Vector2.ZERO, view), [wallet, goal], pin)
+	var x := wallet.position.x if wallet.has_area() else float(HudReadable.SAFE)
+	var y := maxf(16.0, wallet.end.y + 12.0)
+	if nav.has_area() and x + width + 8.0 > nav.position.x:
+		y = maxf(y, nav.end.y + 8.0)
+	if goal.has_area() and x + width + 8.0 > goal.position.x:
+		y = maxf(y, goal.end.y + 8.0)
+	return Vector2(x, y)
+
+
+## Keep the original centred layout for modes without a compass.
 func _place_banner() -> void:
 	var vs: Vector2 = _root.size
 	_banner_box.size = _banner_box.get_combined_minimum_size()
@@ -157,6 +169,10 @@ func _place_banner() -> void:
 	if hud and hud.has_method("corner_rect") and hud.has_method("top_left_rect"):
 		var cr: Rect2 = hud.call("corner_rect")
 		var tl: Rect2 = hud.call("top_left_rect")
+		var orbit := events.world.get("orbit") as SliceOrbit
+		if orbit and orbit.cam and orbit.cam.view == "follow":
+			_banner_box.position = event_slot(vs, tl, cr, w, Waypoint.personal_point() != Vector3.ZERO)
+			return
 		var right: float = cr.position.x - 12.0 if cr.size.x > 0.0 else vs.x - float(HudReadable.SAFE)
 		var left: float = tl.end.x + 12.0 if tl.size.x > 0.0 else float(HudReadable.SAFE)
 		if x + w > right:
@@ -369,26 +385,32 @@ func _draw_marker() -> void:
 		return
 	var w: Node = events.world
 	var col: Color = events.active.get("color", UITheme.GOLD)
-	var wp: Vector3 = (p as Vector3) + Vector3(0, 2.2, 0)
+	var wp: Vector3 = (p as Vector3) + OrbitUp.up(p) * 2.2
 	var vs: Vector2 = _marker.size
 	var behind: bool = cam.is_position_behind(wp)
 	var sp: Vector2 = cam.unproject_position(wp)
 	var dist: float = 0.0
 	if w and w.get("patch") != null:
-		dist = (p as Vector3).distance_to(w.patch.global_position)
+		dist = OrbitUp.ground_dist(w.patch.global_position, p)
+	var avoid: Array[Rect2] = []
+	var hud := w.get("hud") as HUD if w else null
+	if hud:
+		avoid = hud.guide_panels()
+	var ob := w.get("objectives") as Objectives if w else null
+	if ob and ob.waypoint and ob.waypoint._badge and ob.waypoint._badge.visible:
+		avoid.append(Rect2(ob.waypoint._badge.position - Vector2(25, 22), Vector2(50, 64)))
 	var m: float = 56.0
 	var on_screen: bool = not behind and sp.x > m and sp.x < vs.x - m and sp.y > m and sp.y < vs.y - m
 	if on_screen:
 		if dist < 4.0:
 			return
-		var c: Vector2 = sp  # [hudpro] steady (it bobbed)
-		var r: float = 9.0
-		var pts := PackedVector2Array([c + Vector2(0, -r), c + Vector2(r, 0), c + Vector2(0, r), c + Vector2(-r, 0)])
-		_marker.draw_colored_polygon(pts, Color(col, 0.22))
-		pts.append(pts[0])
-		_marker.draw_polyline(pts, col, 1.5, true)
-		_marker.draw_circle(c, 2.5, col)
-		_dist_text(c + Vector2(0, r + 17.0), dist)
+		var c := Waypoint.Badge.clear_position(sp, Rect2(Vector2.ZERO, vs).grow(-m), avoid)
+		if not c.is_finite():
+			return
+		if c.distance_to(sp) > 12.0:
+			_marker.draw_line(c, sp, Color(col, 0.65), 1.5, true)
+		Waypoint.Badge.draw_signal(_marker, c, col)
+		_dist_text(c + Vector2(0, 26), dist)
 		return
 	# Off screen: an arrow on the edge of the inset frame, beside the bottom-centre band (it sat on
 	# the hotbar, or under the subtitle line, when the event was behind Lumi).
@@ -406,6 +428,13 @@ func _draw_marker() -> void:
 	var side_x: float = Hotbar.BAND_HALF_W + 30.0
 	if at.y > vs.y - BAND_TOP and absf(at.x - vs.x * 0.5) < side_x:
 		at = Vector2(vs.x * 0.5 + (side_x if dir.x >= 0.0 else -side_x), vs.y - BAND_ARROW_Y)
+	# Room for the inward caption as well as the arrowhead.
+	for i: int in avoid.size():
+		if avoid[i].has_area():
+			avoid[i] = avoid[i].grow(20.0)
+	at = Waypoint.Badge.clear_position(at.clamp(area.position, area.end), area, avoid)
+	if not at.is_finite():
+		return
 	var perp := Vector2(-dir.y, dir.x)
 	var tip: Vector2 = at + dir * 12.0
 	var tri := PackedVector2Array([tip, at - dir * 3.0 + perp * 9.0, at - dir * 3.0 - perp * 9.0])
@@ -421,7 +450,7 @@ func _draw_marker() -> void:
 func _dist_text(at: Vector2, dist: float) -> void:
 	var f: Font = HudReadable.font()
 	var px: int = HudReadable.PX_CAPTION
-	var t: String = "%d m" % int(dist)
+	var t := Waypoint.Badge.distance_text(dist)
 	var w: float = f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
 	var p := Vector2(at.x - w * 0.5, at.y)
 	_marker.draw_string_outline(f, p + Vector2(0, 1), t, HORIZONTAL_ALIGNMENT_LEFT, -1, px, HudReadable.HALO_PX, HudReadable.HALO)

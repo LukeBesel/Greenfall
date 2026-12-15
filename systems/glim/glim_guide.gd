@@ -173,7 +173,7 @@ func next_cue(ob: Objectives) -> Dictionary:
 	if d.has("_bay_action"):
 		return {"id": "bench2/" + str(d["_bay_action"]), "text": str(d["desc"])}
 	if d.has("_haul_price") and ob.part_signal_available():
-		return {"id": "parts", "text": tr("Follow the signal and press [%s] to dig.") % Settings.glyph("interact")}
+		return {"id": "parts", "text": tr("Follow the signal. Press [%s] to collect the part.") % Settings.glyph("interact")}
 	var price := ob.step_price()
 	var work: Dictionary = d.get("_launch_work", {})
 	if work.get("local_signal", false):
@@ -187,7 +187,7 @@ func next_cue(ob: Objectives) -> Dictionary:
 			return {"id": "base2/save", "text": tr("Save Parts for the Workshop. Your bales will sell for more.")}
 		if Objectives.parts_only_short(price):
 			if ob.part_signal_available():
-				return {"id": "parts", "text": tr("Follow the signal and press [%s] to dig.") % Settings.glyph("interact")}
+				return {"id": "parts", "text": tr("Follow the signal. Press [%s] to collect the part.") % Settings.glyph("interact")}
 			if ob.metal_available():
 				return {"id": "parts", "text": tr("Scoop up scrap metal for Parts.")}
 			if target.get("to") == "hex" and HexSalvage.per_hex() > 0.0:

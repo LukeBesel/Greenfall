@@ -677,6 +677,13 @@ static func _compass(so: SliceOrbit) -> void:
 	_check(so.has_node("NightFerry") and so.has_node("UsbClues") and so.sites.has_node("ScrapBeetles"), "Verdance exploration encounters loaded")
 	var previous_pin := Waypoint.personal_point()
 	Waypoint.set_personal(home + SphereGrid.frame(home).x * 125.0)
+	var signal_event := so.w.get("events") as WorldEvents
+	var with_signal := DevHooks.has("walk-journey-signal")
+	if with_signal:
+		_check(signal_event.start("rare_part_signal", true), "rare part signal starts beside the route")
+		if Subtitles.current:
+			Subtitles.current.hush(60.0)
+		await WalkTravel._wait(tree, 0.8)
 	var headings: Array[float] = []
 	for i: int in 3:
 		if i:
@@ -691,6 +698,9 @@ static func _compass(so: SliceOrbit) -> void:
 		_check(bar.home != "" and bar.destination.contains("Garden Row"), "home and destination visible")
 		var hud: HUD = so.w.get("hud")
 		_check(not bar.get_global_rect().intersects(hud.corner_rect()), "goal stays clear")
+		if with_signal:
+			var card := signal_event.hud._banner
+			_check(card.is_visible_in_tree() and not bar.get_global_rect().intersects(card.get_global_rect()), "event leaves the compass clear")
 		await _shot(tree, "compass_%d" % i)
 	Waypoint.set_personal(previous_pin)
 	_check(absf(wrapf(headings[2] - headings[0], -180, 180)) > 150, "compass follows the camera through a half turn")

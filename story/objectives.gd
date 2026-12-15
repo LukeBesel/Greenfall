@@ -921,7 +921,7 @@ func _bay_card(def: Dictionary) -> Dictionary:
 		elif GameState.can_afford_all({"parts": cost.get("parts", 0)}):
 			why = tr("Sell bales at the scale for cubes.")
 		elif part_signal_available():
-			why = tr("Follow the signal and press [%s] to dig.") % Settings.glyph("interact")
+			why = tr("Follow the signal. Press [%s] to collect the part.") % Settings.glyph("interact")
 		elif metal_available():
 			why = tr("Scoop up scrap metal for Parts.") if parts_only_short(cost) else tr("Scoop metal for Parts. Sell bales for cubes.")
 		else:
@@ -1000,7 +1000,7 @@ func _drive_work(cost: Dictionary, site: int, fleet: SphereFleet, bay: bool, lau
 	if parts_only_short(cost):
 		var p := _patch()
 		if p and (p.prompt == "dig" or part_signal_available()):
-			return {"why": tr("Follow the signal and press [%s] to dig.") % Settings.glyph("interact"),
+			return {"why": tr("Follow the signal. Press [%s] to collect the part.") % Settings.glyph("interact"),
 				"cue": "parts", "local_signal": true}
 		if site == 0 or (site > 0 and FarYard.is_built(site, "bench")):
 			var claim := LaunchJobs.board_job(world.get("contracts") as Contracts, true, "parts")
@@ -3413,7 +3413,7 @@ func _crew_parts_hint(p: Patch, f: HexField, only_parts: bool) -> String:
 		return ""
 	if part_signal_available():
 		signal_part = p.detector.target
-		return tr("Follow the signal and press [%s] to dig.") % Settings.glyph("interact")
+		return tr("Follow the signal. Press [%s] to collect the part.") % Settings.glyph("interact")
 	var fleet := world.get("fleet") as SphereFleet
 	if fleet and fleet.crew:
 		for bot: Dictionary in fleet.crew.units:
@@ -3631,7 +3631,7 @@ func situation_hint(dt: float = 0.0) -> String:
 			# [clarity] Cubes covered, parts missing: the chips say how many, nothing said HOW to get
 			# parts (a full autoplay stood 45 min on "Build a Haul Bug  parts 24 / 40"). The card says it.
 			situation_kind = "part"
-			return tr("Dig up parts, or find them in trash.")
+			return tr("Scan for parts or find them in trash.")
 		situation_price = true
 		situation_kind = ""
 		return ListDetail.short_text(price)

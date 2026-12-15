@@ -24,7 +24,7 @@
       "reward": {"income_s": 60, "trinket_chance": 1.0}},
     {"id": "rare_part_signal", "name": "Rare Part Signal", "weight": 2, "requires": {"flag": "has_signal_finder"}, "duration_s": 480, "color": "#c08bff",
       "toast": "A rare part signal %s of you. Follow the violet beam.",
-      "hud": "Dig up the part under the violet beam",
+      "hud": "Collect the part under the violet beam",
       "reward": {"income_s": 40, "parts": [50, 100], "part_rarity": [3, 4], "trinket_chance": 0.3}}
   ],
   "animals": [
@@ -47,7 +47,7 @@
       {"id": "clean_hexes", "cleanup": true, "text": "Clean %d hexes", "stat": "hexes_cleaned", "n": [2, 3, 5, 7], "time_s": [600, 720, 900, 900], "pay": "parts", "parts": [40, 60, 90, 130]},
       {"id": "scoop", "cleanup": true, "text": "Pick up %d pieces of trash", "stat": "junk_scooped", "n": [120, 200, 320, 450], "time_s": [480, 600, 720, 720], "pay": "cubes", "income_s": [90, 120, 150, 180]},
       {"id": "team_press", "cleanup": true, "text": "Press %d bales together", "stat": "cubes_made", "add_stat": "robot_bales", "n": [8, 16, 30, 54], "time_s": [600, 720, 900, 900], "pay": "parts", "parts": [25, 40, 60, 90], "requires": "has_baler"},
-      {"id": "dig_parts", "text": "Dig up %d buried parts", "stat": "parts_found", "n": [2, 3, 4, 5], "time_s": [600, 720, 840, 900], "pay": "parts", "parts": [30, 45, 70, 100]},
+      {"id": "dig_parts", "text": "Collect %d hidden parts", "stat": "parts_found", "n": [2, 3, 4, 5], "time_s": [600, 720, 840, 900], "pay": "parts", "parts": [30, 45, 70, 100]},
       {"id": "streak", "text": "Reach a tier %d cleaning streak", "peak": "streak", "n": [3, 4, 5, 5], "time_s": [480, 480, 480, 360], "pay": "cubes", "income_s": [90, 120, 150, 180]}
     ],
     "_requests": "[money] Requests board: contracts and world events are one board (workbench Requests tab). A request pays Cubes (income_s seconds of current income, WorldEvents.progress_cubes) or Parts (parts[tier]); there are no tokens. Every finished request and every handled world event counts toward the reward track: liveries, Builder parts, Curio Capsules and rare robot parts unlock at those counts (they used to be the token shop). After the last step, every repeat_every requests prints a Vintage robot part.",
