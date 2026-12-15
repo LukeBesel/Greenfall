@@ -1222,10 +1222,13 @@ static func _late(so: SliceOrbit) -> void:
 		await _wait(tree, 1.6)
 		_check(str(ob.current().get("id", "")) == str(e[0]), "the card: '%s'" % ob.texts(ob.current())[0])
 		await _fly_by_click(so, int(e[1]), true)
-		for k: int in 40:  # [merge] the card turns on the next check after the landing counts (a busy box: up to 10 s later)
+		for k: int in 80:  # [merge] the card turns on the next check after the landing counts (a busy box: up to 20 s later)
 			if str(ob.current().get("id", "")).begins_with("hub_wake_"):
 				break
+			await _wait_beat(tree)  # a Bloom Core beat that started after the landing holds the card until it ends
 			await _wait(tree, 0.25)
+		if not str(ob.current().get("id", "")).begins_with("hub_wake_"):
+			print("%s   landed at %d: the card is still '%s' (hubs_seen %d, situation '%s')" % [TAG, int(e[1]), str(ob.current().get("id", "")), int(GameState.stats.get("hubs_seen", 0)), ob.situation])
 		_check(str(ob.current().get("id", "")).begins_with("hub_wake_"), "landed: the card says '%s'" % ob.texts(ob.current())[0])
 		_count_hexes(so, ob, p, int(e[1]))
 		await _finish_station(so, int(e[1]), false)
@@ -1429,7 +1432,7 @@ static func _fly_by_click(so: SliceOrbit, to_site: int, first: bool) -> void:
 			await tree.create_timer(0.25).timeout
 	await _wait(tree, 1.0)
 	_check(os_.hop.nose_dot_min > 0.9, "the ship flies nose first (nose . travel %.2f at worst)" % os_.hop.nose_dot_min)
-	_check(os_.hop.clear_min > 1.0, "the ship never flies through a building (least clearance %.1f m)" % os_.hop.clear_min)
+	var watched: bool = DevHooks.has("walk-travel-back") and first  # the whole flight was flown, unskipped
 	if os_.hop.flying:
 		await _tap(tree, "interact")  # skip the flight
 	for k: int in 240:
@@ -1438,6 +1441,12 @@ static func _fly_by_click(so: SliceOrbit, to_site: int, first: bool) -> void:
 		await tree.create_timer(0.5).timeout
 	await _wait(tree, 1.0)
 	await _wait_beat(tree)  # a Bloom Core film waits for the landing and may start with it: a player watches it
+	# The ship's least clearance over the flight. It is INF until the ship is 8 m off the pad, so a
+	# flight skipped after a second says nothing; a flight watched whole must have measured it.
+	if watched:
+		_check(is_finite(os_.hop.clear_min) and os_.hop.clear_min > 1.0, "the ship never flies through a building (least clearance %.1f m over the whole flight)" % os_.hop.clear_min)
+	else:
+		_check(not is_finite(os_.hop.clear_min) or os_.hop.clear_min > 1.0, "the ship never flies through a building (least clearance %.1f m)" % os_.hop.clear_min)
 	_check(not os_.hop.flying and p.visible and (p.input as PlayerInput).enabled and p.process_mode != Node.PROCESS_MODE_DISABLED,
 		"landed at %s: Lumi back in control (flying %s, shown %s, input %s, mode %d)" % [nm, os_.hop.flying, p.visible, (p.input as PlayerInput).enabled, p.process_mode])
 	var stock1: Array = [GameState.get_currency("cubes").to_float(), GameState.get_currency("parts").to_float(), 0.0]
