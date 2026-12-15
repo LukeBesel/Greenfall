@@ -3,7 +3,7 @@
 **Game-wide rule for every contributor.** Treat each [playthrough example](ROADMAP.md#mac-playthrough-notes--december-13) as a test case for a wider problem. Find every place the same behavior occurs, fix the shared cause where possible and verify the example plus a different case. Apply this to every feature, screen, input method, base and planet where relevant. Start on Verdance. Record coverage, exceptions and remaining checks in the [handoff](HANDOFF.md#how-to-verify-a-shared-fix).
 
 Current source is on [codex/planet-one](https://github.com/LukeBesel/Greenfall/tree/codex/planet-one).
-The latest private Mac patch [d7a93ef0](https://github.com/LukeBesel/Greenfall/commit/d7a93ef0caf9f62dd33ae221bfc2e5c119c4b98f) includes staggered loading, yard recovery, split cleaner dispatch, Juno edge bearings, yard detours, solid machines during construction, bank counts, stranded crew recovery, Juno signal and drag orders, and timed Bot Bay releases.
+The latest private Mac patch [e263ed9a](https://github.com/LukeBesel/Greenfall/commit/e263ed9a552e690eb1756e4d723570aa60e77f86) includes Garden Row turn guidance, staggered loading, yard recovery, split cleaner dispatch, Juno edge bearings, yard detours, solid machines during construction, bank counts, stranded crew recovery, Juno signal and drag orders, and timed Bot Bay releases.
 Apply it to the **original eac1c823** app. Keep the resulting copy separate and back up saves before testing. The [Dec 9 notes](HANDOFF_2026-12-09.md)
 are historical. Their branch, update script and integration instructions are obsolete here.
 
@@ -187,6 +187,8 @@ Independently reproduced five F001 failures (9dd4fccd) and two F006 failures (52
 **Fable wave two.** F101–160 in docs/FABLE_QUEUE.md are available for isolated work. Prioritize painted order latency, manual release, safe travel, stale routes and Skimmer continuity. No assignments are claimed by this note.
 
 **Walk219–220 · Garden Row.** The long walk HUD and Juno arrows sample Juno’s road approach, including the dry east-bank approach, repaired deck and first wall avoidance step. Exact pins and distance still use the pad. 195 guidance and crew tests passed followed by 68 overlapping tests including a real collision fixture and interrupted walk. Check turns at boost speed and on native Mac. Old saves without the road keep direct bearings. Reviewed F027 and F081 decisions, replaced F111–115 with Skimmer-only work. F066 repeated flight IDs and F068 launch threshold race merit targeted reproduction.
+
+**Walk221 · Mac e263ed9a.** ZIP SHA-256 9895a3a2272b1ce667f4331027496d02926131db1f1ecfa1f7bb4bf3d9faf14e. Verified archive, executable mode, shell syntax, wrong-base rejection and reconstructed game pack. Linux release headless fresh Verdance 2400 frames with no engine errors. Ready in 16.364 s, longest frame 401 ms with a concurrent audit. Native Metal, controller feel, visual playtest and boost turns pending.
 
 ## How to verify a shared fix
 
