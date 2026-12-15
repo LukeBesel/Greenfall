@@ -584,7 +584,7 @@ static func platform(env: Node, a: KitMesh.Builder, o: Vector3, bs: Basis, c: Ve
 		for cz: float in [-1.0, 1.0]:
 			box(a, o, bs, c + Vector3(cx * (sx * 0.5 - 0.35), y + 0.01, cz * (sz * 0.5 - 0.35)), Vector3(0.8, 0.04, 0.8), m(env, "steel"), Vector3.ZERO, 0.015)
 			# old tyre fenders hang off the corners
-	solid_box(_g(env, "always"), o, bs, c + Vector3(0, y - 0.6, 0), Vector3(sx, 1.2, sz), Vector3.ZERO, PhysLayers.WORLD)
+	solid_floor(_g(env, "always"), o, bs, c + Vector3(0, y - 0.6, 0), Vector3(sx, 1.2, sz), Vector3.ZERO, PhysLayers.WORLD)
 
 
 ## The anchored raft base: three timber platform modules joined by gangways (workshop, store and
@@ -621,7 +621,7 @@ static func raft(env: Node) -> void:
 		box(a, o, bs, gc + Vector3(0, y - 0.05, 0), Vector3(2.4, 0.16, 2.2), m(env, "timber2"))
 		for sd: float in [-1.0, 1.0]:
 			rail(a, o, bs, [gc + Vector3(-1.2, y, sd * 1.05), gc + Vector3(1.2, y, sd * 1.05)] as Array[Vector3], 0.95, m(env, "ledger"), 0.035)
-		solid_box(always, o, bs, gc + Vector3(0, y - 0.6, 0), Vector3(2.6, 1.2, 2.2), Vector3.ZERO, PhysLayers.WORLD)  # [orbD] a floor: Lumi crossed into the sea here
+		solid_floor(always, o, bs, gc + Vector3(0, y - 0.6, 0), Vector3(2.6, 1.2, 2.2), Vector3.ZERO, PhysLayers.WORLD)  # [orbD] a floor: Lumi crossed into the sea here
 	# [orbD] The boardwalk to the annex: planks on stringers, Ledger rails both sides, floats under it.
 	var bw_a: Vector3 = Vector3(ANNEX_GAP_X, 0, 7.0)
 	var bw_len: float = (ANNEX[0] as Vector3).z - float(ANNEX[2]) * 0.5 - 7.0 + 0.4
@@ -634,13 +634,13 @@ static func raft(env: Node) -> void:
 		box(a, o, bs, bw_c + Vector3(sd * 1.0, y - 0.22, 0), Vector3(0.18, 0.2, bw_len), m(env, "timber2"))
 		rail(a, o, bs, [bw_a + Vector3(sd * 1.25, y, -0.2), bw_a + Vector3(sd * 1.25, y, bw_len - 0.2)] as Array[Vector3], 0.95, m(env, "ledger"), 0.035)
 	pipe(a, o, bs, bw_c + Vector3(-1.3, TidewellEnv.SEA_Y + 0.15, 0), bw_c + Vector3(1.3, TidewellEnv.SEA_Y + 0.15, 0), 0.6, m(env, "orange"), 14)
-	solid_box(always, o, bs, bw_c + Vector3(0, y - 0.6, 0), Vector3(2.6, 1.2, bw_len), Vector3.ZERO, PhysLayers.WORLD)
+	solid_floor(always, o, bs, bw_c + Vector3(0, y - 0.6, 0), Vector3(2.6, 1.2, bw_len), Vector3.ZERO, PhysLayers.WORLD)
 	# Slipway off the small module into the sea (Lumi and bots can get up here).
 	var sp := Vector3(-14.0, 0, 9.5)
 	box(a, o, bs, sp + Vector3(0, (y + TidewellEnv.SEA_Y - 0.3) * 0.5, 1.6), Vector3(3.2, 0.2, 4.2), m(env, "steel"), Vector3(-12, 0, 0))
 	for k: int in 8:
 		box(a, o, bs, sp + Vector3(0, y - 0.05 - k * 0.11, 0.0 + k * 0.48), Vector3(3.0, 0.06, 0.08), m(env, "hazard"), Vector3(-12, 0, 0), 0.01)
-	solid_box(always, o, bs, sp + Vector3(0, (y + TidewellEnv.SEA_Y - 0.3) * 0.5 - 0.2, 1.6), Vector3(3.2, 0.4, 4.4), Vector3(-12, 0, 0), PhysLayers.WORLD)
+	solid_floor(always, o, bs, sp + Vector3(0, (y + TidewellEnv.SEA_Y - 0.3) * 0.5 - 0.2, 1.6), Vector3(3.2, 0.4, 4.4), Vector3(-12, 0, 0), PhysLayers.WORLD)
 	await step(env)
 	# Shacks: workshop and store on the main module, a hut on the crane module.
 	shack(env, a, grn, fut, o + bs * Vector3(-4.5, y, -2.5), 0.3, Vector3(6.4, 3.0, 4.6), "cream", "teal")
@@ -890,6 +890,14 @@ static func solid_box(parent: Node3D, o: Vector3, bs: Basis, pos: Vector3, size:
 	body.add_child(cs)
 	body.transform = Transform3D(bs * Basis.from_euler(rot * (PI / 180.0)), o + bs * pos)
 	parent.add_child(body)
+	return body
+
+
+## [tidewell-reach] A walkable floor (deck, gangway, boardwalk, slipway): a solid_box in
+## TargetReach.DECK_GROUP, so reach checks stand on its top instead of reading it as a wall.
+static func solid_floor(parent: Node3D, o: Vector3, bs: Basis, pos: Vector3, size: Vector3, rot: Vector3 = Vector3.ZERO, layer: int = PhysLayers.WORLD) -> StaticBody3D:
+	var body := solid_box(parent, o, bs, pos, size, rot, layer)
+	body.add_to_group(TargetReach.DECK_GROUP)
 	return body
 
 
