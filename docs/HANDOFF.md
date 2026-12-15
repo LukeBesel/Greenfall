@@ -3,7 +3,7 @@
 **Game-wide rule for every contributor.** Treat each [playthrough example](ROADMAP.md#mac-playthrough-notes--december-13) as a test case for a wider problem. Find every place the same behavior occurs, fix the shared cause where possible and verify the example plus a different case. Apply this to every feature, screen, input method, base and planet where relevant. Start on Verdance. Record coverage, exceptions and remaining checks in the [handoff](HANDOFF.md#how-to-verify-a-shared-fix).
 
 Current source is on [codex/planet-one](https://github.com/LukeBesel/Greenfall/tree/codex/planet-one).
-The latest private Mac patch [c68d91c2](https://github.com/LukeBesel/Greenfall/commit/c68d91c2fcf3cf3039e0d23314fd1ab3c6d38b45) includes 96cf7d7d plus timed manual Bay orders, release and F041 bale accounting.
+The latest private Mac patch [88b12dc5](https://github.com/LukeBesel/Greenfall/commit/88b12dc5198cbc81ed33d179e922e6fdb75c5c9e) includes timed manual orders, pickup directions and automatic Fabricator payment and delivery fixes.
 Apply it to the **original eac1c823** app. Keep the resulting copy separate and back up saves before testing. The [Dec 9 notes](HANDOFF_2026-12-09.md)
 are historical. Their branch, update script and integration instructions are obsolete here.
 
@@ -145,6 +145,8 @@ Only a fresh Verdance landing sets wend_local_route. Continue retains the origin
 **Walk151–161 · Bay pickup and automatic hires.** The first mouse run missed the return beacon. The ready card now targets the issuing Bay's standing point. Keyboard harvesting passed through first release. Mouse rerun reached release but counted seven guide comparisons when a resource hint replaced a station marker. Added a separate card versus pickup trail comparison and kept the eight-check minimum. Linux headless, synthetic input, top-ups, no intro or reload. No pacing or native Mac claim. Six suites passed 219/219 including home and remote card checks.
 
 Independently reproduced five F001 failures (9dd4fccd) and two F006 failures (5209783f). A delivery callback even made 400 robots instead of five in a stress case. Ported the nested-step and handover guards, with a shared staged receipt and wallet update instead of globally blocking events. Before callbacks, both balances and the queue now agree. Full Fable schedule replay plus related suites passed 113/113. Kept the two regression cases from F006 in routine CI to avoid a long replay per run. Final four suites passed 107/107. F051 signal reach still needs integration and play checks.
+
+**Walk160 and Mac 88b12dc5.** Mouse rerun passed all nine route comparisons through release, including the pickup card, beam and trail. Private cumulative update ZIP SHA-256 91a63c4d9332a5c3a2aa4ca55f7ae8fd62ca2ebda34a554c586b88876dc8be9d. Verified shell syntax, executable bit, wrong pack rejection, archive integrity and reconstructed game pack digest. Linux release headless 2,400 frames on that pack, fresh Verdance without intro, zero errors, ready at 16.302 s with a 463 ms worst load frame. Native Metal, pacing, actual Mac installer and long travel remain open. Next review F051–F055 at 689c437c and F056 at 428da0dc together. Keep distant objective bearings visible while masking unearned worker information and blocking out-of-range orders. Check both near and distant restored bases.
 
 ## How to verify a shared fix
 
