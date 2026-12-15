@@ -85,6 +85,8 @@ func _setup() -> void:
 		WalkBellford.run_dev(so)
 	if DevHooks.has("walk-crash"):  # [flow] dev: the failed first rocket, the wreck and its patch, real input (tools/walk_crash.gd)
 		WalkCrash.run_dev(so)
+	if DevHooks.has("crash-clip"):  # [flow] dev: the failing flight alone, for clips (with --hop-frames)
+		WalkCrash.run_clip(so)
 	if DevHooks.has("walk-journey"):  # [journey] dev: the walk to the second base and its rocket, real input (tools/walk_journey.gd)
 		WalkJourney.run_dev(so)
 	if DevHooks.has("base-shots"):  # [art-bases] dev: the start yard at each build stage (tools/base_shots.gd)

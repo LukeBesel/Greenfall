@@ -49,6 +49,38 @@ static func run_dev(so: SliceOrbit) -> void:
 	so.w.get_tree().quit(0 if fails.is_empty() else 1)
 
 
+## --crash-clip (a rendered run, with --hop-frames=PREFIX and --fixed-fps): the failing flight
+## alone, from the home pad to the wreck at base 2, then quit.
+static func run_clip(so: SliceOrbit) -> void:
+	var tree: SceneTree = so.w.get_tree()
+	await tree.create_timer(DevHooks.get_f("crash-clip", 6.0)).timeout
+	var w: Node = so.w
+	for k: int in 240:
+		if not bool(w.get("building")) and w.get("objectives") != null and so.sites != null and so.sites.purpose != null:
+			break
+		await tree.create_timer(0.5).timeout
+	GameState.flags["onboard_brief"] = true
+	GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
+	GameState.flags["wren_awake"] = true
+	GameState.flags["bellford_bridge_fixed"] = true
+	GameState.flags["bellford_banks_clean"] = true
+	YardBuilds.mark_built("shuttle")
+	GameState.flags["shuttle_plans"] = true
+	YardBuilds.state()["bench"] = true
+	WalkTravel._set_story(w.get("objectives") as Objectives, "hub_fly_2")
+	await tree.create_timer(4.0).timeout
+	await WalkTravel._stand_at_rocket(so)
+	await tree.create_timer(1.0).timeout
+	so.sites.launch_crash()
+	await tree.create_timer(1.0).timeout
+	for k: int in 400:
+		if not so.sites.hop.flying:
+			break
+		await tree.create_timer(0.1).timeout
+	await tree.create_timer(1.5).timeout
+	tree.quit(0)
+
+
 static func _play(so: SliceOrbit, wren_said: Array[String]) -> SliceOrbit:
 	var w: Node = so.w
 	var tree: SceneTree = w.get_tree()

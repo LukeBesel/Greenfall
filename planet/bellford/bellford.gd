@@ -64,6 +64,8 @@ func _ready() -> void:
 		_dev_view.call_deferred()
 	if DevHooks.has("bellford-clip"):
 		_dev_clip.call_deferred()
+	if DevHooks.has("bellford-crew-clip"):
+		_dev_crew_clip.call_deferred()
 
 
 func _exit_tree() -> void:
@@ -406,6 +408,30 @@ func _dev_view() -> void:
 	cam.make_current()
 	set_meta("view_cam", cam)
 	print("[bellford] view %s from %s" % [mode, str(from.snapped(Vector3.ONE * 0.1))])
+
+
+## [flow] --bellford-crew-clip=PREFIX (rendered, with --robots=... --bellford-view=deck --fixed-fps):
+## the bridge fixed and the east bank short, so half the crew crosses; every rendered frame from
+## --bellford-crew-from (game s, default 20) to --bellford-crew-to (default 70) saved as PREFIX_NNNN.png.
+func _dev_crew_clip() -> void:
+	await get_tree().create_timer(2.0).timeout
+	_fix(true)
+	GameState.flags.erase(FLAG_BANKS)
+	var tree: SceneTree = get_tree()
+	var t0: float = DevHooks.get_f("bellford-crew-from", 20.0)
+	var t1: float = DevHooks.get_f("bellford-crew-to", 70.0)
+	var pre: String = DevHooks.get_s("bellford-crew-clip", "screenshots/crew/f")
+	var start: int = Time.get_ticks_msec()
+	await tree.create_timer(t0).timeout
+	var n: int = 0
+	var t: float = t0
+	while t < t1:
+		await RenderingServer.frame_post_draw
+		DevHooks.save_viewport("%s_%04d.png" % [pre, n])
+		n += 1
+		t += get_process_delta_time()
+	print("[bellford] crew clip: %d frames (%.0f s)" % [n, (Time.get_ticks_msec() - start) / 1000.0])
+	tree.quit(0)
 
 
 ## --bellford-clip: in a rendered --fixed-fps run, the broken bridge, its repair (a calm settle) and
