@@ -214,7 +214,6 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 
 - [ ] [GF-001](reference/lucas_dec11.txt#L5) A polished, professional sci-fi game about cleaning up planets, with the cosy "moon sweeper" loop, that never looks or sounds AI-made.
 - [ ] [GF-002](reference/lucas_dec11.txt#L6) No bugs and no glitches. Every goal works, nothing can leave you stuck (a stuck seed or a hex stuck at 94% "ruins the whole game").
-  - Progress 15 Dec (PR 140, not done): Lumi wedged against a solid (e.g. the wrecked car by the start yard at 1303.7, 236.0, -1278.2) is lifted out after 3 s of pushing with no progress (`Patch._wedge_watch`); autoplay hops after 4 snags and logs `[arc] WARN wedged`. Still open: fit street car colliders to the ground.
 - [ ] [GF-003](reference/lucas_dec11.txt#L7) Simple enough for a young kid to understand and play, addictive, and guided the whole way, with a real story behind everything you do.
 - [ ] [GF-004](reference/lucas_dec11.txt#L8) Original: inspired by Moon Sweepers and Potato Please, never a copy (the map view in particular must be our own style).
 - [ ] [GF-005](reference/lucas_dec11.txt#L9) Grounded, realistic look with atmosphere first, dry gentle humour, calm mood.
@@ -314,8 +313,6 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 #### Building robots
 
 - [x] [GF-062](reference/lucas_dec11.txt#L79) Every station (base) has a full, correct setup you build, ending with robot workers you start yourself.
-- [ ] [GF-063](reference/lucas_dec11.txt#L80) The Bot Bay is its own machine, separate from the workbench like the tool bench, with its own screen. Robots are built there; their looks are designed at the Locker.
-- [ ] [GF-062](reference/lucas_dec11.txt#L79) Every station (base) has a full, correct setup you build, ending with robot workers you start yourself.
 - [x] [GF-063](reference/lucas_dec11.txt#L80) The Bot Bay is its own machine, separate from the workbench like the tool bench, with its own screen. Robots are built there; their looks are designed at the Locker.
 - [ ] [GF-064](reference/lucas_dec11.txt#L81) The first robot comes at about 25 minutes of play, not 45.
 - [x] [GF-065](reference/lucas_dec11.txt#L82) The Scoopie comes first, and you have just him for a while before the Haul Bug (hauler).
@@ -370,9 +367,6 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 - [ ] [GF-093](reference/lucas_dec11.txt#L117) The main character model matches the concept art closely, down to scuffs, speckles and glints.
 - [x] [GF-094](reference/lucas_dec11.txt#L118) A jump.
 - [x] [GF-095](reference/lucas_dec11.txt#L119) Hovering over water needs an upgrade.
-- [ ] [GF-096](reference/lucas_dec11.txt#L120) Picking up starts small (a few pieces at a time) and grows with upgrades; big items need a lift-strength upgrade.
-- [ ] [GF-094](reference/lucas_dec11.txt#L118) A jump.
-- [ ] [GF-095](reference/lucas_dec11.txt#L119) Hovering over water needs an upgrade.
 - [x] [GF-096](reference/lucas_dec11.txt#L120) Picking up starts small (a few pieces at a time) and grows with upgrades; big items need a lift-strength upgrade.
 - [ ] [GF-097](reference/lucas_dec11.txt#L121) A carried bale sits clearly outside his body and never clips.
 
@@ -489,8 +483,8 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 
 #### Machine screens (workbench, Bot Bay, Locker and the rest)
 
-- [ ] [GF-155](reference/lucas_dec11.txt#L198) Clean, simple and in our own un-AI look, small and futuristic, not full screen. _(15 Dec, PR 141: machine screens float at about 80% of the screen in the HUD's smoky glass + cyan look Lucas chose; his sign-off on the look is still open)_
-- [ ] [GF-156](reference/lucas_dec11.txt#L199) Upgrade screens as simple as his reference: a plain one-line list (icon, name, level pips, price, "?" for locked rows) and one detail panel with a big Install button. 3-4 tabs at most. _(15 Dec, PR 141: one-line rows with name, pips and price and one detail panel with a big amber button, 4 tabs; still open: locked rows show a lock and keep their name, not "?")_
+- [ ] [GF-155](reference/lucas_dec11.txt#L198) Clean, simple and in our own un-AI look, small and futuristic, not full screen.
+- [ ] [GF-156](reference/lucas_dec11.txt#L199) Upgrade screens as simple as his reference: a plain one-line list (icon, name, level pips, price, "?" for locked rows) and one detail panel with a big Install button. 3-4 tabs at most.
 - [x] [GF-157](reference/lucas_dec11.txt#L200) Clicking an upgrade shows its details; only the price button buys. Upgrades stay in a fixed order.
 - [x] [GF-158](reference/lucas_dec11.txt#L201) Tabs: Upgrades (everything with tiers) and Build (one-time buildings). Tabs unlock by upgrading the workbench itself. Locked tabs show a lock and can't be opened.
 - [x] [GF-159](reference/lucas_dec11.txt#L202) It's very clear what you can and can't afford. Currency icons look cool. No Trade tab.
@@ -501,10 +495,6 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 - [x] [GF-161](reference/lucas_dec11.txt#L205) No Credits button. No New Game button when there are profiles.
 - [x] [GF-162](reference/lucas_dec11.txt#L206) Simplified settings, no "Basic" header, a fast quality change, High by default.
 - [x] [GF-163](reference/lucas_dec11.txt#L207) Menu text always fits its buttons on any screen size (like his MacBook).
-- [ ] [GF-160](reference/lucas_dec11.txt#L204) No Save button in pause: saving is automatic, and Quit saves and returns to the title. Fewer buttons, but Photo mode, Codex and Keepsakes stay.
-- [x] [GF-161](reference/lucas_dec11.txt#L205) No Credits button. No New Game button when there are profiles.
-- [ ] [GF-162](reference/lucas_dec11.txt#L206) Simplified settings, no "Basic" header, a fast quality change, High by default.
-- [ ] [GF-163](reference/lucas_dec11.txt#L207) Menu text always fits its buttons on any screen size (like his MacBook).
 
 #### Map and progress
 
@@ -518,7 +508,6 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 #### Pacing
 
 - [ ] [GF-167](reference/lucas_dec11.txt#L214) Verdance from the start to 25% clean takes about 5-6 hours of play.
-  - Progress 15 Dec (PR 140, not done): target is now 15% in 3½–5 active hours. Bot (8x autoplay) reaches 15% in 99–117 bot min (person ≈ 2x: 3.3–3.9 h); Bellford bank goals scale with the gate (`starter.gate_ref`). Run-to-run spread is ~18 min, so time with 2+ runs. Verdance keepers are in data/homeward.json, not hub.json.
 - [ ] [GF-168](reference/lucas_dec11.txt#L215) Something new every 5-20 minutes, never a stretch over 10-15 minutes with no goal. A bit grindy, but upgrades keep speeding you up.
 - [ ] [GF-169](reference/lucas_dec11.txt#L216) The start isn't slow (less walking between trash and the bin), but you don't rush off either: no rocket appears early, you build the shuttle yourself and know why you're leaving.
 - [x] [GF-170](reference/lucas_dec11.txt#L217) Fast travel and bases all make sense and work.
