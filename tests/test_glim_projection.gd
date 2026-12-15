@@ -579,3 +579,44 @@ func test_side_target_outside_view_does_not_cast_a_stray_laser() -> void:
 	camera.look_at(yard.objectives.spot, Vector3.UP)
 	guide._process(0.2)
 	assert_true(guide.visible)
+
+
+func test_top_bearing_and_command_take_junos_first_safe_step_past_a_wall() -> void:
+	guide.set_process(false)
+	var grid := SphereGrid.for_freq(32)
+	var ground := SphereTerrain.new(grid)
+	var pad := ground.ground(Vector3.FORWARD)
+	ground.service_road(Vector3.RIGHT, pad, 6.0, 34.0)
+	yard.field = SphereField.new(grid, ground, SphereCells.new(grid.cell_count()))
+	var at := ground.ground(ground.service_mid)
+	var ahead := Vector3.UP.cross(at.normalized())
+	bot.target.position = at
+	bot.position = at + Vector3.UP
+	yard.objectives.walk = pad
+	yard.objectives.spot = pad
+	var marker := Waypoint.new()
+	yard.add_child(marker)
+	marker.set_process(false)
+	marker.world = yard
+	yard.objectives.waypoint = marker
+	marker._raw = pad
+	var wall := StaticBody3D.new()
+	yard.add_child(wall)
+	wall.collision_layer = PhysLayers.PROP
+	wall.position = at + ahead * 1.6 + at.normalized() * 0.7
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3.ONE * 0.8
+	shape.shape = box
+	wall.add_child(shape)
+	await get_tree().physics_frame
+	guide._process(0.1)
+	var aim := marker.walk_heading(at, pad)
+	assert_false(guide._marks.is_empty())
+	if not guide._marks.is_empty():
+		assert_eq(aim, guide._marks[0].origin)
+	assert_lt((aim - at).normalized().dot(ahead), 0.97, "turn before the wall")
+	assert_eq(marker._raw, pad, "the final destination still owns the distance")
+	var sale := ground.ground(Vector3.LEFT)
+	marker._raw = sale
+	assert_eq(marker.walk_heading(at, sale), sale, "a delivery interrupts road guidance immediately")

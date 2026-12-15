@@ -613,9 +613,10 @@ func _draw_navigation(cam: Camera3D, surf: SphereSurface, crew: SphereCrew) -> v
 	var direction := Vector2(local.x, -local.y)
 	if spot is Vector2 and frame.has_point(spot):
 		# On the globe the initial bearing follows the tangent at Lumi.
-		var tangent := ((target as Vector3) - here).slide(surf.up_at(here))
+		var aim := objectives.waypoint.walk_heading(here, target)
+		var tangent := (aim - here).slide(surf.up_at(here))
 		direction = Vector2(tangent.dot(cam.global_basis.x), -tangent.dot(cam.global_basis.y))
-		if projected is Vector2:
+		if projected is Vector2 and aim == target:
 			direction = projected - spot
 	if direction.is_zero_approx():
 		direction = Vector2.UP

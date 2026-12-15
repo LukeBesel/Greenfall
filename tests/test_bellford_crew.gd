@@ -835,13 +835,15 @@ func test_junos_coast_walk_from_the_east_bank_returns_by_the_repaired_bridge() -
 	var pos := live.terrain.ground(live.grid.centers[9610])
 	assert_false(_dry_segment(live, pos, pad), "the straight bearing from the east bank crosses the Wend")
 	assert_eq(guide.road_turn(pos, pad), Vector3.ZERO, "an older world without a road keeps its route")
+	assert_eq(Waypoint.road_heading(guide, pos, pad, pad), pad, "no detour for old saves without a lane")
 	live.terrain.service_road(live.grid.centers[home], pad, 6.0, 34.0)
 	var first := opening.crossing_target({"bank": "west"}, pos)
 	assert_eq(guide.road_turn(pos, pad), first.pos, "the same dry turn as the original crossing")
+	assert_eq(Waypoint.road_heading(guide, pos, pad, pad), first.pos, "the top strip and command arrows turn to the ramp")
 	var span := opening.bridge
 	for x: float in [span.length - 1.0, span.length * 0.5, 1.0]:
 		var deck := span.to_global(Vector3(x, span.deck_h(x), 0.0))
-		var across := span.to_local(guide.road_turn(deck, pad))
+		var across := span.to_local(Waypoint.road_heading(guide, deck, pad, pad))
 		assert_lt(across.x, -Bellford.EXIT_RADIUS, "stay on deck and walk clear of the west ramp")
 		assert_almost_eq(across.z, 0.0, 0.2)
 	# Last west clear on the paid walk. It's 40 m off the road's axis,

@@ -173,13 +173,15 @@ All 60 tasks are isolated. Only create new ID-specific files under the four allo
 - **F109** Measure crew clumping on serpentine blocks versus compact areas at equal debris weight. Implement a work-spreading policy and quantify lost hauling time.
 - **F110** Compare one urgent order behind a broken bridge with reachable lower priority work. Require immediate reconsideration after repair without idle loops.
 
-### F111–F115 · Plant and water crews
+### F111–F115 · Skimmer shoreline work
 
-- **F111** Construct a real planting-to-watering chain where all marked jobs finish. Ensure the second crew does not retain stale work after growth transitions.
-- **F112** Derive a water refill reserve using return distance, terrain and competing pump requests. Measure dry runs and completed beds per cycle.
-- **F113** Simulate a bed being watered during the final cleanup tick and again after streaming. Check growth credit against a serial event oracle.
-- **F114** Prototype joint allocation to a line of dry beds with staggered planting times. Compare wasted revisits and drought time to current behavior.
-- **F115** Replay fully watered islands separated by immature beds. Ensure sleepers wake on actual growth or new orders without scanning every tile each tick.
+Use the real skim role only. No planting robots, seed economy or new water roles. No early Parts bonuses in any group.
+
+- **F111** Reproduce completion of a painted inlet when the remaining marked tiles are land. Test release into adjacent unmarked water without crossing dry ground.
+- **F112** Find a reachable drop point under changing shore occupancy. Measure travel and stall time when the closest beach fills mid-trip.
+- **F113** Replay a Skimmer unloading as its coast streams out. Check both cargo and pickup ownership through reactivation.
+- **F114** Prototype joint allocation of several Skimmers to disconnected coves. Compare wasted revisits and starvation to current behavior.
+- **F115** Prove exhausted lakes stop requesting new assignments and wake only on reachable work or changed orders. Profile idle cost across lake sizes.
 
 ### F116–F120 · Scanner and active exploration
 

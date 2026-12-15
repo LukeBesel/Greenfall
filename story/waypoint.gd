@@ -364,12 +364,55 @@ func route_rect() -> Rect2:
 	return Rect2(_route.position - Vector2(68, 22), Vector2(136, 44)) if _route and _route.visible else Rect2()
 
 
+const WalkRoute := preload("res://systems/glim/glim_route.gd")
+var _walk: WalkRoute
+var _walk_at := Vector3.INF
+var _walk_goal := Vector3.INF
+var _walk_aim := Vector3.ZERO
+var _walk_until := 0
+
+
+## Match Juno's feet-level guidance between flashes. Keep the real pad
+## for distance, arrival and map pins. Never divert a delivery onto the road.
+func walk_heading(here: Vector3, goal: Vector3) -> Vector3:
+	if not world or here.distance_to(goal) < 150.0:
+		return goal
+	var field := world.get("field") as SphereField
+	if not field or not field.terrain or field.terrain.service_clear_m <= 0.0:
+		return goal
+	var now := Time.get_ticks_msec()
+	if now < _walk_until and goal == _walk_goal and _walk.field == field and here.distance_to(_walk_at) < 0.8:
+		return _walk_aim
+	_walk_at = here
+	_walk_goal = goal
+	_walk_until = now + 220
+	_walk_aim = goal
+	if not _walk or _walk.field != field:
+		_walk = WalkRoute.new()
+		_walk.setup(world)
+	var ob := world.get("objectives") as Objectives
+	if ob and ob.waypoint == self:
+		var pad: Variant = ob.walk_point(ob.current())
+		if pad is Vector3 and points_to(pad):
+			_walk.space = get_world_3d().direct_space_state
+			_walk_aim = road_heading(_walk, here, pad, goal)
+	return _walk_aim
+
+
+static func road_heading(route: WalkRoute, here: Vector3, pad: Vector3, goal: Vector3) -> Vector3:
+	var bend := route.road_turn(here, pad)
+	if bend == Vector3.ZERO:
+		return goal
+	var marks := route.guide(here, pad, Vector3.ZERO, bend)
+	return marks[0].origin if not marks.is_empty() else bend
+
+
 func _track_route(here: Vector3, goal: Vector3, hud: HUD) -> void:
 	var camera := get_viewport().get_camera_3d()
 	var metres := OrbitUp.ground_dist(here, goal)
 	if not camera or metres <= 80.0:
 		return
-	_route_dir = home_direction(here, goal, camera.global_basis)
+	_route_dir = home_direction(here, walk_heading(here, goal), camera.global_basis)
 	if _route_dir.is_zero_approx():
 		return
 	var avoid: Array[Rect2] = []
