@@ -36,3 +36,11 @@ Done on the same branch, no production change. Report `docs/fable/F062.md`. Pric
 `systems/fable/f062/repurchase_search.gd` (75,000 steps, 0 faults). Open for Codex or Lucas:
 the old-save grant can pass a row's maximum (3-line diff in the report), the shore hint names
 Hover Jets at the broken bridge, and a dry walk round the river exists (matters for F063/F066).
+
+## Stop point (15 Dec 2026, 21:30Z)
+
+Branch head after this note. Done here: F006 to F010, F035, F062. F062 sits in the F061-F065
+range of the F001 worker, who has been told; a claim stub for F063 was pushed and withdrawn,
+nothing was started. This worker took no further ID: the only one without a report on any
+fable branch was F094, which is in the F091-F095 worker's range. Nothing merged, no PR.
+Full suite and `tools/check_exit.sh` were never run on this branch.
