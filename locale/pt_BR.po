@@ -1942,7 +1942,7 @@ msgstr "Os Colonos já podem voltar para casa."
 
 #: story/bloom_finale.gd:23
 msgid "Thank you, {name}. We are home."
-msgstr "Obrigada, {name}. Estamos em casa."
+msgstr "Obrigado, {name}. Estamos em casa."
 
 #: story/bloom_finale.gd:255
 msgid "The Cradle is home. Every bloom on Verdance now counts toward the next Seed Ark wave. See it on the map ({open_globe})."
@@ -9998,7 +9998,7 @@ msgstr "Espalhadas pelas Planícies de Poeira."
 
 #: data/codex.json:landmarks.namaqualand_rocks_01.desc
 msgid "Wind-polished stones. One of them looks a lot like WREN's logo. WREN says it does not."
-msgstr "Pedras polidas pelo vento. Uma delas parece muito o logo da WREN. A WREN diz que não."
+msgstr "Pedras polidas pelo vento. Uma delas parece muito o logo do WREN. O WREN diz que não."
 
 #: data/codex.json:landmarks.small_lpg_tank.name
 msgid "Gas Bottle"
@@ -11198,7 +11198,7 @@ msgstr "Uma máquina de bebidas segurando alguma coisa."
 
 #: data/eggs.json:eggs[stars].name data/museum.json:exhibits[wren].name
 msgid "WREN's Constellation"
-msgstr "A constelação da WREN"
+msgstr "A constelação do WREN"
 
 #: data/eggs.json:eggs[stars].prompt
 msgid "E   look through the telescope"
@@ -11520,7 +11520,7 @@ msgstr ""
 "\n"
 "Dia 15. Tentamos empilhar os cubos mais alto. Eles caíram. Empilhamos mais alto mesmo assim.\n"
 "\n"
-"Dia 22. A WREN sempre fica com as melhores falas. Parece justo.\n"
+"Dia 22. O WREN sempre fica com as melhores falas. Parece justo.\n"
 "\n"
 "Dia 30. Se você está lendo isto: obrigado por limpar. Escondemos mais algumas coisas. Vai procurar.\n"
 "\n"
@@ -12150,7 +12150,7 @@ msgstr "Estêncil das caixas da Cradle"
 
 #: data/events.json:trinkets[crate_stencil].desc
 msgid "The stencil used to paint every supply crate. WREN asked for it back. You said no."
-msgstr "O estêncil usado para pintar cada caixa de suprimentos. A WREN pediu de volta. Você disse não."
+msgstr "O estêncil usado para pintar cada caixa de suprimentos. O WREN pediu de volta. Você disse não."
 
 #: data/events.json:trinkets[golden_bolt].name
 msgid "Golden Bolt"
@@ -14056,7 +14056,7 @@ msgstr "Não decola. A bobina de elevação rachou na queda. Tem outra na Rua do
 
 #: data/objectives.json:brief.lines
 msgid "Lumi? It's WREN. I saw your pod go down. I'm keeping the light on for you."
-msgstr "Lumi? É a WREN. Vi sua cápsula cair. Vou deixar a luz acesa para você."
+msgstr "Lumi? É o WREN. Vi sua cápsula cair. Vou deixar a luz acesa para você."
 
 #: data/objectives.json:brief.lines
 msgid "Fix the old workbench. The bin turns trash into cubes. Cubes build robots and a signal tower. [glitch]Lu—[/glitch]"
@@ -14116,7 +14116,7 @@ msgstr "Construa a torre de sinal"
 
 #: data/objectives.json:objectives[tower].desc
 msgid "With a tower, WREN can reach you again."
-msgstr "Com uma torre, a WREN consegue falar com você de novo."
+msgstr "Com uma torre, o WREN consegue falar com você de novo."
 
 #: data/objectives.json:objectives[tower].lines
 msgid "Build it, Lumi. I would like to hear more than static."
@@ -14188,7 +14188,7 @@ msgstr "Os hexágonos que sua equipe limpa também contam."
 
 #: data/objectives.json:objectives[haul].hint
 msgid "Keep cleaning. WREN is looking for Haul Bug plans."
-msgstr "Continue limpando. A WREN está procurando os planos do Haul Bug."
+msgstr "Continue limpando. O WREN está procurando os planos do Haul Bug."
 
 #: data/objectives.json:objectives[haul].lines
 msgid "Build a Haul Bug. It takes bales to burn while we are away."
@@ -14248,7 +14248,7 @@ msgstr "Reforce a torre de sinal"
 
 #: data/objectives.json:objectives[tower2].desc
 msgid "Workbench, Upgrades tab. Boost WREN's signal."
-msgstr "Bancada, aba Melhorias. Reforce o sinal da WREN."
+msgstr "Bancada, aba Melhorias. Reforce o sinal do WREN."
 
 #: data/objectives.json:objectives[tower2].lines
 msgid "Boost the tower. I'll listen for the next town."
@@ -15677,7 +15677,7 @@ msgstr "Planos do Haul Bug"
 
 #: data/research.json:story_unlocks[haul_rig].hint
 msgid "WREN is looking for Haul Bug plans. Keep your Scoopie busy."
-msgstr "A WREN está procurando os planos do Haul Bug. Mantenha seu Scoopie ocupado."
+msgstr "O WREN está procurando os planos do Haul Bug. Mantenha seu Scoopie ocupado."
 
 #: data/research.json:story_unlocks[haul_rig].line
 msgid "Bales are piling up, Lumi. I found plans for a Haul Bug."
@@ -15689,7 +15689,7 @@ msgstr "Planos do Skimmer"
 
 #: data/research.json:story_unlocks[skimmer_rig].hint
 msgid "Comes later: WREN will send Skimmer plans once the land is greening."
-msgstr "Vem depois: a WREN vai mandar os planos do Skimmer quando a terra estiver verdejando."
+msgstr "Vem depois: o WREN vai mandar os planos do Skimmer quando a terra estiver verdejando."
 
 #: data/research.json:story_unlocks[skimmer_rig].line
 msgid "Trash floats on the lakes too, Lumi. I found plans for a Skimmer. It nets what floats."
@@ -19625,7 +19625,7 @@ msgstr "Alguém ficou para lembrar onde ficavam as ruas. A padaria ficava na esq
 
 #: data/wren_lines.json:egg_bottle_message
 msgid "Red lever goes down, not up. Noted. Thank you, R."
-msgstr "Alavanca vermelha para baixo, não para cima. Anotado. Obrigada, R."
+msgstr "Alavanca vermelha para baixo, não para cima. Anotado. Obrigado, R."
 
 #: data/wren_lines.json:egg_welcome_home
 msgid "...welcome home..."
