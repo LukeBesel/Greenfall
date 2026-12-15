@@ -8,9 +8,9 @@ Branch fable/verdance-F001-e200112, on codex/planet-one e200112c. One commit per
 | F002 | 5643b44 | none | fixed 300 Parts reserve leaves Tank Hill (320) and Lake Light (440) waiting for a full fleet when Parts are scarce | Codex and Lucas: the three-line reserve_for proposal in F002.md |
 | F003 | c19c61a8 | bot_fabricator.gd | old Seedling or Drip orders become a Scoopie | nothing |
 | F004 | 50f9c265 | none | no defect in 120 random trials | nothing |
-| F005 | see log | bot_fabricator.gd | levels already right; arm purchase made one step | nothing |
+| F005 | 9590cb06 | bot_fabricator.gd | levels already right; arm purchase made one step | nothing |
 
-Total change to robots/fabricator/bot_fabricator.gd: see `git diff e200112c -- robots/fabricator/bot_fabricator.gd` (about 55 lines). The worker on F006 to F010 edits the same file.
+Total change to robots/fabricator/bot_fabricator.gd: see `git diff e200112c -- robots/fabricator/bot_fabricator.gd` (46 lines added, 7 removed). The worker on F006 to F010 edits the same file.
 
 ## To verify everything here
 
