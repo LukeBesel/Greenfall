@@ -401,6 +401,8 @@ func _tiny_model(t: Dictionary, type_id: String, pid: int) -> Dictionary:
 ## leftover pieces sweep away. Every removal path (Lumi, robots, outposts, fauna) goes through here;
 ## the junk view hides the swept pieces with a poof (hex_swept). Their cubes are simply dropped.
 signal hex_swept(cell: int, pids: PackedInt32Array)
+## A junk landmark (stove, barrel, can...) went with its hex's cleaning (clear_junk_landmark).
+signal landmark_cleared(cell: int)
 
 
 func remove_piece(pid: int) -> bool:
@@ -409,6 +411,7 @@ func remove_piece(pid: int) -> bool:
 		flipped = _leftover_flip(piece_hex[pid])  # [v8hex]
 	if flipped:
 		sweep_cell(piece_hex[pid])
+		clear_junk_landmark(piece_hex[pid])  # Codex audit #11 (HexField.remove_piece flips without _flip_clean)
 	return flipped
 
 
@@ -437,7 +440,24 @@ func _leftover_flip(cell: int) -> bool:
 func _flip_clean(cell: int) -> bool:
 	hex_clean[cell] = 1
 	cleaned_count += 1  # as HexField.remove_piece (callers that skip hub ground and lakes take it off)
+	clear_junk_landmark(cell)
 	hex_became_clean.emit(cell)
+	return true
+
+
+## Codex audit #11: a junk landmark (stove, aircon, barrel, can, tank, chair...; anything not in
+## Economy.landmark_scenery) goes once its hex is clean; cars, barriers and trunks stay as
+## scenery. Its entry stays in `landmarks` marked "gone", as with clear_piles_near. Every path
+## that turns a hex clean calls this (_flip_clean, settle, SphereWork.sync_clean). True if one went.
+func clear_junk_landmark(cell: int) -> bool:
+	if not _cell_landmark.has(cell):
+		return false
+	var lm: Dictionary = landmarks[_cell_landmark[cell]]
+	if not bool(lm.get("junk", false)):
+		return false
+	_cell_landmark.erase(cell)
+	lm["gone"] = true
+	landmark_cleared.emit(cell)
 	return true
 
 
@@ -827,7 +847,7 @@ func _roll_landmark(cell: int) -> void:
 			return  # [v8fix] no wreck on an outpost's ground (clear_piles_near)
 		_cell_landmark[cell] = landmarks.size()
 		landmarks.append({"model": model, "pos": terrain.ground(dir), "yaw": yaw, "hex": cell, "clear": clear,
-			"basis": Basis(lf.y, yaw) * lf})
+			"basis": Basis(lf.y, yaw) * lf, "junk": Economy.landmark_is_junk(model)})
 		return
 
 
@@ -1000,6 +1020,8 @@ func settle(cell: int) -> void:
 	if not cell_dirty(cell) and hex_clean[cell] == 0:  # [orbB] lakes too
 		hex_clean[cell] = 1
 		cleaned_count += 1
+	if hex_clean[cell] == 1:
+		clear_junk_landmark(cell)
 
 
 func find_scoop_target(origin: Vector3, forward: Vector3, reach: float, width: float) -> int:

@@ -896,11 +896,14 @@ func _build_lots(sliced: bool = false) -> void:
 			# [v8hex] Owner (Nov 13): "get rid of large items around base 1 like that large barrel": the
 			# start yard keeps no crate stacks or tipped barrel on its edge (they look like junk Lumi
 			# can't take). Other hubs' yards keep them.
+			# Codex audit #11: a restored yard is clean ground, so its crates and barrel are gone too
+			# (the rng draw stays, so the rest of the yard lays out as before).
+			var yard_clutter: bool = site_id != "start_yard" and st != "restored"
 			for p: Vector3 in [Vector3(-10.2, 0, -8.2), Vector3(10.2, 0, -3.6)]:
 				var cyaw: float = rng.randf() * 90.0
-				if site_id != "start_yard":
+				if yard_clutter:
 					KitProps.crate_stack(b, t * KitMesh.xf(p, Vector3(0, cyaw, 0)), 3, st)
-			if site_id != "start_yard":
+			if yard_clutter:
 				KitProps.barrel(b, t * KitMesh.xf(Vector3(-10.4, 0, 5.7)), "paint:barrel", st == "broken")
 				lot_junk.append([Vector2(c.x - 10.4, c.y + 5.7), "barrel"])
 			if st == "restored":

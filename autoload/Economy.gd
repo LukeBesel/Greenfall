@@ -10,6 +10,7 @@ var patch_base: Dictionary = {}
 var cube_rules: Dictionary = {}
 var planet: Dictionary = {}
 var landmarks: Array = []
+var landmark_scenery: PackedStringArray = PackedStringArray()  # data/junk.json: landmarks that stay on clean ground
 ## Wilderness biome junk sets (data/junk.json "biomes"), keyed by PlanetData biome name.
 var biome_sets: Dictionary = {}
 var parts: Dictionary = {}
@@ -40,6 +41,7 @@ func load_data() -> void:
 	junk_ids.clear()
 	var jd: Dictionary = read_json("res://data/junk.json")
 	landmarks = jd.get("landmarks", [])
+	landmark_scenery = PackedStringArray(jd.get("landmark_scenery", []))
 	biome_sets = jd.get("biomes", {})
 	for t: Dictionary in jd.get("types", []):
 		junk_types[t["id"]] = t
@@ -405,3 +407,9 @@ func biome_set(biome: String) -> Dictionary:
 ## Landmark list for a district: the biome's own wrecks in the wilderness, else the city list.
 func landmarks_for(biome: String) -> Array:
 	return biome_set(biome).get("landmarks", landmarks)
+
+
+## Whether a landmark model is junk that goes when its hex is cleaned (stoves, barrels, cans,
+## tanks, chairs...) rather than scenery that stays (cars, barriers, trunks: landmark_scenery).
+func landmark_is_junk(model: String) -> bool:
+	return not landmark_scenery.has(model)
