@@ -1,7 +1,6 @@
 # Greenfall on Steam: owner checklist
 
-Everything that can be done without your Steam account is already in the repo. This page lists
-what is left for you, in order, and where each piece lives.
+Windows and macOS are both release targets. This checklist covers the remaining platform work, Steamworks setup and verification.
 
 ## What is already done
 
@@ -123,6 +122,12 @@ The demo keeps its saves in `user://saves_demo`. On the first start of the full 
 into `user://saves/p1` (only when that slot is empty), so demo progress carries over.
 
 ## 5. Builds and depots
+
+Windows x64 and universal Mac (Apple silicon and Intel) are required targets for every gameplay change. Use the same commit and save format on both. The private Mac updater is for playtests only.
+
+Run **Build game** manually on the candidate branch. After the exports, the native-launch job downloads the full and demo artifacts onto Windows and macOS runners. Each executable must load Verdance with Steam disabled and exit cleanly. The Mac runner also checks the signatures and both architectures. Manual runs do not publish a release.
+
+Before shipping, test through Steam on Windows and on both Mac architectures. Verify new game, intro, Continue, mouse and controller navigation, Juno map flags, a collectible upgrade, overlay, achievements and a cloud save round trip between platforms. Check the demo limits and save migration separately. Record the commit, hardware and results in the handoff. Headless launch tests cannot establish graphics performance or Steam behavior.
 
 Steamworks > *SteamPipe* > *Depots*: three depots for the full game, three for the demo app:
 

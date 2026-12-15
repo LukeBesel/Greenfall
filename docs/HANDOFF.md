@@ -2,6 +2,8 @@
 
 **Game-wide rule for every contributor.** Treat each [playthrough example](ROADMAP.md#mac-playthrough-notes--december-13) as a test case for a wider problem. Find every place the same behavior occurs, fix the shared cause where possible and verify the example plus a different case. Apply this to every feature, screen, input method, base and planet where relevant. Start on Verdance. Record coverage, exceptions and remaining checks in the [handoff](HANDOFF.md#how-to-verify-a-shared-fix).
 
+**Steam targets.** Every feature must work on Windows x64 and macOS (Apple silicon and Intel). See the [desktop release checks](steam/README.md#5-builds-and-depots). The standalone Mac playtest is one testing route.
+
 Current source is on [codex/planet-one](https://github.com/LukeBesel/Greenfall/tree/codex/planet-one).
 The latest private Mac patch [6720c048](https://github.com/LukeBesel/Greenfall/commit/6720c048d416833f508013b9fdc82ab8a74b0aaa) includes player flags, counted contacts, Night Ferry finds, USB clues, scrap beetles, the scrolling compass, saved area cues, final pickup accounting, cargo settlement, named walking directions, earned departure protection, unique landing counts, Garden Row turn guidance, staggered loading, yard recovery, split cleaner dispatch, Juno edge bearings, yard detours, solid machines during construction, bank counts, stranded crew recovery, Juno signal and drag orders, and timed Bot Bay releases.
 Apply it to the **original eac1c823** app. Keep the resulting copy separate and back up saves before testing. The [Dec 9 notes](HANDOFF_2026-12-09.md)
@@ -221,6 +223,8 @@ Independently reproduced five F001 failures (9dd4fccd) and two F006 failures (52
 **Walk254 · Mac candidate 6720c048.** Greenfall-Mac-eac1c823-to-6720c048.zip SHA-256 a7750cf197aed654de333e676ddd82e8909dbde6e0fd87cda9b90d74b94aa016. Checked archive, script syntax, incorrect pack rejection and full reconstruction from the original. Linux headless release pack ran 2,400 frames without logged errors on a fresh Verdance start with intro skipped. Loader reported 13.283 s, longest frame 245 ms in build. Native app signing, Mac frame pacing and a player-led route check are open.
 
 **Walk255–256 · Source after Mac patch.** Addressed the early text coverage failure. 28 new messages per language, 4,774 of 4,774 present in all six catalogs. Steam mock, localization and formatting checks passed 29/29, 505 assertions. The private 6720c048 patch predates these translations and falls back to English for new strings.
+
+**Walk257 · Desktop targets.** Manual Build game runs check packaged full and demo launches on both Windows and Mac. YAML and artifact pairs checked locally. Log parser accepted the Linux release pack log, rejected errors, incomplete loads and mismatched demo tags. Native job execution remains unverified. Real Steam IDs, GodotSteam binaries, Developer ID signing and notarization are still pending.
 
 ## How to verify a shared fix
 

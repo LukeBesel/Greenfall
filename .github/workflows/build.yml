@@ -70,8 +70,9 @@ jobs:
           ./godot --headless --path . --export-release "Linux Demo" build/demo/linux/GreenfallDemo.x86_64
 
       - name: Export macOS demo
-        continue-on-error: true
-        run: ./godot --headless --path . --export-release "macOS Demo" build/demo/macos/GreenfallDemo.zip
+        run: |
+          ./godot --headless --path . --export-release "macOS Demo" "$RUNNER_TEMP/GreenfallDemo.app"
+          (cd "$RUNNER_TEMP" && zip -qry "$GITHUB_WORKSPACE/build/demo/macos/GreenfallDemo.zip" GreenfallDemo.app)
 
       - uses: actions/upload-artifact@v4
         with:
@@ -116,3 +117,41 @@ jobs:
           gh release create latest release/* --prerelease --target "$GITHUB_SHA" \
             --title "Greenfall (latest build)" \
             --notes "Newest build of ${GITHUB_REF_NAME} at ${GITHUB_SHA::7}. Mac: run update-greenfall.sh to install or update without security prompts."
+
+  native-launch:
+    if: github.event_name == 'workflow_dispatch'
+    needs: export
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-latest
+            platform: Windows
+          - runner: macos-latest
+            platform: macOS
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/check_desktop_launch.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: Greenfall-${{ matrix.platform }}
+          path: full
+      - uses: actions/download-artifact@v4
+        with:
+          name: GreenfallDemo-${{ matrix.platform }}
+          path: demo
+      - name: Launch full game and load Verdance
+        run: python tools/check_desktop_launch.py full
+      - name: Launch demo and load Verdance
+        if: success() || failure()
+        run: python tools/check_desktop_launch.py demo --demo
