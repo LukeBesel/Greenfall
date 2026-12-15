@@ -383,6 +383,34 @@ func where_shown(with_card: bool = true) -> String:
 	return ""
 
 
+## [todo-hud] GF-151 "Only one message line on screen at a time, anywhere": the messages readable now
+## (the radio / message bar, notification rows, the dock's reward or level strip, the event nudge,
+## and with `world_text` reward text floating in the world). tools/clarity_log.gd faults on two
+## screen messages for a while; floating text sits on the thing it is about (a sale's "+122" over
+## the scale, a hex's new level) and is feedback in the world, not a message line, so it is left out.
+func messages_shown(world_text: bool = false) -> PackedStringArray:
+	var out: PackedStringArray = []
+	var bar: Subtitles = Subtitles.current if is_instance_valid(Subtitles.current) else null
+	if bar and bar.pill() and bar.pill().is_visible_in_tree() and bar.pill().modulate.a > 0.3 and not bar.hushed() and bar.current_text() != "":
+		out.append("bar: " + bar.current_text())
+	if _notify and _notify.is_visible_in_tree():
+		for r: Dictionary in _notify.get("_rows"):
+			var n: Variant = r.get("node")
+			if n is CanvasItem and is_instance_valid(n) and (n as CanvasItem).modulate.a > 0.3:
+				out.append("row: " + str(r.get("text", "")))
+	if hotbar and hotbar.is_visible_in_tree() and hotbar.celebrating() and not Hotbar.radio_active():
+		out.append("dock strip: " + str(hotbar.get("_lvl_text")))
+	var ev: WorldEvents = world.get("events") as WorldEvents if world else null
+	if ev and is_instance_valid(ev.hud) and ev.hud._nudge.is_visible_in_tree() and ev.hud._nudge.modulate.a > 0.3 and ev.hud._nudge.text != "":
+		out.append("nudge: " + ev.hud._nudge.text)
+	var fx: Node = get_node_or_null("/root/Vfx") if world_text else null
+	if fx:
+		for l: Label3D in fx.get("_texts"):
+			if is_instance_valid(l) and l.is_visible_in_tree() and l.modulate.a > 0.3:
+				out.append("floating: " + l.text)
+	return out
+
+
 ## [todo-hud] What hides each place line now (tools/clarity_log.gd prints it with a "where" fault).
 func where_debug() -> String:
 	return "line '%s' a=%.2f vis=%s finder=%s; dock '%s' vis=%s a=%.2f radio=%s; card vis=%s a=%.2f corner a=%.2f" % [

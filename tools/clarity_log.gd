@@ -18,6 +18,7 @@ extends Node
 ##   reach      the beam stands where Lumi cannot walk
 ##   late       after a load: the card and its guide took more than LOAD_S to show
 ##   burst      BURST_AT messages started on the message bar inside BURST_WINDOW_S
+##   lines      two messages readable at once for TWO_S (GF-151: bar, notification rows, dock strip, nudge, floating reward text)
 ##   where      neither the hex % nor the base name on screen for WHERE_S (GF-166; not during a line)
 ## --clarity-quit-at-far: the run ends (with its verdict) when Lumi first lands at a far base.
 ## --clarity-strict: the run exits 1 when any fault was written (tools/check_guide.sh).
@@ -69,6 +70,8 @@ var _cradle_starts := 0
 var _last_guides: String = "-"
 var _two_t: float = 0.0
 var _where_t: float = 0.0
+var _lines_t: float = 0.0
+var _lines_said: bool = false
 var _where_said: bool = false
 ## [todo-hud] how long the HUD may go without the hex % or the base name (GF-166) before a "where" fault
 const WHERE_S: float = 10.0
@@ -471,6 +474,14 @@ func _watch_guide(delta: float) -> void:
 	elif not _where_said:
 		_where_said = true
 		_fault("where", "neither the hex %% nor the base name on screen for %d s (card: %s) [%s]" % [int(WHERE_S), card_text(world, false), hud.where_debug() if hud else ""])
+	# [todo-hud] GF-151: one message line at a time
+	var ms: PackedStringArray = hud.messages_shown() if hud and not off else PackedStringArray()
+	_lines_t = _lines_t + delta if ms.size() > 1 else 0.0
+	if ms.size() <= 1:
+		_lines_said = false
+	elif _lines_t >= TWO_S and not _lines_said:
+		_lines_said = true
+		_fault("lines", "%d messages at once for %.1f s: %s" % [ms.size(), TWO_S, " | ".join(ms)])
 	# two cards at once
 	var cs: PackedStringArray = PackedStringArray() if off else cards(world)
 	_cards_t = _cards_t + delta if cs.size() > 1 else 0.0
