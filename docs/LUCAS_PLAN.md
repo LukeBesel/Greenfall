@@ -173,6 +173,15 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 - GF-162 · `test_interface_items.gd` `test_settings_simple_and_high_by_default`: Settings opens on the simple page with no header and High quality on a first run. Quality changes apply from the one row on that page.
 - GF-163 · `--menu --ui-audit` on 15 Dec: every title screen and Settings tab at all sizes, scales and languages, plus the pad pass, 0 issues. In game, `--ui-audit` play, hud, event, card and prompts: 0 issues.
 - GF-166 · When neither the hex % nor the base name is on screen, the base card stays up (`ui/hud.gd`, GF-166 note). `tools/clarity_log.gd` faults ten seconds without a place line (`where`); a 45-minute autoplay through the Wend bridge on 15 Dec had none. `test_interface_items.gd` `test_hud_keeps_a_place_line`.
+- GF-029 · The system map has no 3D text and shows only discovered planets with their orbits (`test_system_map.gd` `test_map_has_no_3d_text_and_shows_only_discovered_planets`); one info panel, with the overview kept left of it (`test_overview_fits_left_of_the_panel`) and the drive and controls fitting at 720p with a 150% interface. 15/15 pass on 15 Dec, and `--ui-audit` of the system, Locker, Codex, loading and photo screens (every size, scale and language) found 0 issues.
+- GF-084 · The Locker's top rail chooses Lumi, Glim, a worker job or the ship, each with its own editor; locked targets keep their place but cannot open (`test_locker_interface.gd` `test_four_positions_stay_put_and_locked_targets_never_open`, `test_new_job_can_be_dressed_before_its_first_hire`). 4/4 pass on 15 Dec.
+- GF-086 · `test_interface_items.gd` `test_character_builder_has_every_slot_lucas_named`: colours (paint, trim, accent), eyes and eye shape, head piece, held item, companion, glow and laser colours are all builder slots with choices.
+- GF-105 · Finds go to the Codex's Collection page and the Museum; no collectible has a yard display (`test_eggs2.gd` `test_no_base_display_for_collectibles`). 18/18 pass on 15 Dec.
+- GF-106 · One Museum hall, offered once the last main town wakes, with a plinth for every exhibit and a ghost in each empty slot; filling it sets `museum_complete` once (`test_eggs2.gd` `test_museum_builds_with_ghosts_for_missing`, `test_museum_progress_and_completion`, `test_museum_unlocks_at_the_end`; `test_museum_route.gd` 9/9). In this one-planet release the matching achievement is hidden (`data/homeward.json` hide_achievements), the flag and its moment still fire.
+- GF-188 · `test_calm.gd` (10/10 on 15 Dec): reward chatter is cut and never queues, one message at a time with spacing, WREN's talk is one soft chirp per turn (narration silent), the beep gate shares one slot, the detector is silent unless very close, WREN never repeats a line from a used pool. `test_sound_variety.gd` (13/13): never the same take twice running, one species never calls twice inside its gap, the full-chest buzz sounds once until the chest changes. Busy rings: GF-186. Flashes: at most three a second (`Calm.flash_gate`, `test_reduced_motion.gd`).
+- GF-149 (built, not ticked: the look is Lucas's call) · The loader shows a real progress bar (scene load, district build budget, shader warm-up) with Lumi scooping junk along it on its own clock, over Verdance from orbit at golden hour (`ui/loading_screen.gd`, `ui/loading_scoop.gd`). Still from 15 Dec in project files: hud/loader_now.png (`--loader-shot=PREFIX`).
+- GF-150 (built, not ticked: the look is Lucas's call) · `ui/title_cinematic.gd`: a 72 s loop that starts 14 m over the junk, drifts down past the smoking, sparking pod (POD_AT) and settles low behind Lumi cleaning piece by piece, then rises and starts over; Lumi wears the round play eyes (`main_menu.gd`, set_happy 0.7). Dev: `--menu --title-t=SECONDS --title-hold`.
+- GF-055 (radio part verified, not ticked) · The CD player is a level-2 yard build on its own crate at least 8 m from the workbench (`test_camp.gd`), and its prompt names it ("CD player: <song>"). The telescope sits away from spawn (`test_camp.gd` spacing); whether its view glitches needs a look in play.
 - GF-113 · `test_tunes_picker.gd` and `test_secret_cds.gd` check portable play after the Music upgrade. The same player opens through Juno settings. Unfound masters stay locked.
 - GF-115 · Radio picks replace the background shuffle (tunes_director _wants_hush); the jukebox hushes the Music and Songs buses until its waltz ends or Lumi walks 12 m off. `test_eggs2.gd` test_jukebox_hushes_music_until_lumi_walks_away, test_jukebox_end_restores_music.
 - GF-116 · `test_music_rules.gd` covers a new song without a catalog entry, per-planet and moment restrictions, weight, level, missing files and failed decoding. The local [audio guide](../audio/songs/README.md) lists the formats.
@@ -263,7 +272,7 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 #### System map
 
 - [x] [GF-028](reference/lucas_dec11.txt#L37) Planets unlock in order; undiscovered ones are hidden or a silhouette, with no "unvisited" label.
-- [ ] [GF-029](reference/lucas_dec11.txt#L38) Clean map: no names or text over the planets, one small info panel, nothing overlapping.
+- [x] [GF-029](reference/lucas_dec11.txt#L38) Clean map: no names or text over the planets, one small info panel, nothing overlapping.
 - [x] [GF-030](reference/lucas_dec11.txt#L39) Travel controls are not in the map: they appear only when you press E at the rocket.
 
 ### Story, WREN and the hero
@@ -357,9 +366,9 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 - [x] [GF-081](reference/lucas_dec11.txt#L103) The Locker is a physical build in the yard, bought with Parts, that you open with E. It is not a workbench tab.
 - [x] [GF-082](reference/lucas_dec11.txt#L104) It unlocks with the base (base level 2), and every base can build its own.
 - [ ] [GF-083](reference/lucas_dec11.txt#L105) All cosmetics live at the Locker and nowhere else: Lumi, Glim, the robots and the rockets.
-- [ ] [GF-084](reference/lucas_dec11.txt#L106) It combines cosmetics and the character builder, with a selector for which robot you're editing.
+- [x] [GF-084](reference/lucas_dec11.txt#L106) It combines cosmetics and the character builder, with a selector for which robot you're editing.
 - [x] [GF-085](reference/lucas_dec11.txt#L107) Robot looks are designed per robot type or job, and every robot of that type wears it, including new ones (for example, all planting robots green).
-- [ ] [GF-086](reference/lucas_dec11.txt#L108) Character builder: colours, eyes, head piece, held item, companion, glow colour and laser colour.
+- [x] [GF-086](reference/lucas_dec11.txt#L108) Character builder: colours, eyes, head piece, held item, companion, glow colour and laser colour.
 
 #### Unlocking looks
 
@@ -396,8 +405,8 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 
 - [ ] [GF-103](reference/lucas_dec11.txt#L131) Keep the silly curiosities (squeaky ducks, gnomes and the rest) exactly as they are.
 - [ ] [GF-104](reference/lucas_dec11.txt#L132) Add serious collectibles alongside them, kept for later.
-- [ ] [GF-105](reference/lucas_dec11.txt#L133) Finds go into a Codex collection page, not a display at the base.
-- [ ] [GF-106](reference/lucas_dec11.txt#L134) Near the end of Verdance you build one Museum, left behind for whoever comes after. It shows every collectible, with empty plinths for missing ones. Filling it is the 100% goal.
+- [x] [GF-105](reference/lucas_dec11.txt#L133) Finds go into a Codex collection page, not a display at the base.
+- [x] [GF-106](reference/lucas_dec11.txt#L134) Near the end of Verdance you build one Museum, left behind for whoever comes after. It shows every collectible, with empty plinths for missing ones. Filling it is the 100% goal.
 
 #### CDs and songs
 
@@ -548,5 +557,5 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 
 - [x] [GF-186](reference/lucas_dec11.txt#L237) Gold rings and the timed "3x" salvage surge.
 - [x] [GF-187](reference/lucas_dec11.txt#L238) Earnings while the game is closed.
-- [ ] [GF-188](reference/lucas_dec11.txt#L239) Busy effects and constant chatter, chirps or beeps.
+- [x] [GF-188](reference/lucas_dec11.txt#L239) Busy effects and constant chatter, chirps or beeps.
 - [x] [GF-189](reference/lucas_dec11.txt#L240) A lake in the middle of the start city, or an ocean there.
