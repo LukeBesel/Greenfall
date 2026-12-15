@@ -502,7 +502,7 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 
 #### Machine screens (workbench, Bot Bay, Locker and the rest)
 
-- [ ] [GF-155](reference/lucas_dec11.txt#L198) Clean, simple and in our own un-AI look, small and futuristic, not full screen. _(15 Dec: Lucas chose smoky glass + cyan that morning, and the workbench and Bot Bay now wear it (PR 141). His final sign-off on the look is still open.)_
+- [ ] [GF-155](reference/lucas_dec11.txt#L198) Clean, simple and in our own un-AI look, small and futuristic, not full screen.
 - [x] [GF-156](reference/lucas_dec11.txt#L199) Upgrade screens as simple as his reference: a plain one-line list (icon, name, level pips, price, "?" for locked rows) and one detail panel with a big Install button. 3-4 tabs at most.
 - [x] [GF-157](reference/lucas_dec11.txt#L200) Clicking an upgrade shows its details; only the price button buys. Upgrades stay in a fixed order.
 - [x] [GF-158](reference/lucas_dec11.txt#L201) Tabs: Upgrades (everything with tiers) and Build (one-time buildings). Tabs unlock by upgrading the workbench itself. Locked tabs show a lock and can't be opened.
