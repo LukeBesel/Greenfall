@@ -180,7 +180,7 @@ func test_shuttle_receipt_follows_the_right_driver_through_continue_and_stops_af
 	var slip := Ride.redeploy(sites)
 	assert_eq(slip.get("slot"), 2)
 	assert_eq(spare.mode, "hello")
-	assert_eq(fab.delivery_line(slip), tr("On my way to work."))
+	assert_eq(fab.delivery_line(slip), tr("Heading to work."))
 	crew.transfer(hauler, HOME)
 	crew.from_dict(JSON.parse_string(JSON.stringify(crew.to_dict())))
 	var restored: Dictionary = JSON.parse_string(JSON.stringify(slip))

@@ -792,7 +792,7 @@ func test_a_hand_delivery_follows_the_dry_approach_and_deck_until_the_scale_is_r
 	post.add_child(post.scale_depot)
 	post.scale_depot.position = Outpost.PAD
 	ob.situation = ob.situation_hint()
-	assert_eq(ob.situation, tr("Walk onto the outpost scale to sell."))
+	assert_eq(ob.situation, tr("Walk onto the outpost scale to incinerate."))
 	assert_eq(ob.waypoint_target(), post.scale_depot.global_position)
 	assert_eq(ob.guide_target(), post.scale_depot.global_position)
 	Bellford.inst = previous

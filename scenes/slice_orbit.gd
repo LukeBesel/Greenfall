@@ -508,7 +508,7 @@ func on_hex_clean(hid: int, quiet: bool = false, report: Dictionary = {}) -> voi
 			Audio.play_turn("fanfare", 1.0, -5.0)  # [sound] takes its turn with the stingers
 			if patch:
 				Vfx.burst("confetti", patch.global_position + patch.up() * 1.5, Color.WHITE)
-			EventBus.toast.emit(tr("Milestone: %d hexes clean!") % n, "reward")  # [v4calm] cut (the fanfare says it)
+			EventBus.toast.emit(tr("Milestone: %d hexes clean.") % n, "reward")  # [v4calm] cut (the fanfare says it)
 
 
 ## [v10ui] Critic 7: the name of the base Lumi stands at (HUD "GARDEN ROW  BASE", the map's row

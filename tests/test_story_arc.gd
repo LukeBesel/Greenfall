@@ -178,6 +178,7 @@ func test_verdance_exit_shows_the_right_numbers() -> void:
 	d.set_process(false)
 	var toasts: Array = []
 	var cb := func(t: String, _kind: String) -> void: toasts.append(t)
+	GameState.flags["signal_tower"] = 1  # the exit beat comes long after Verdance's tower (WREN is awake)
 	EventBus.toast.connect(cb)
 	d._exit_beat(0)
 	EventBus.toast.disconnect(cb)
@@ -308,8 +309,13 @@ func test_first_ochre_landing_explains_the_return_only_once() -> void:
 	assert_true(toasts.is_empty(), "the depot has buildings and its own welcome")
 	director._arrival_beat(1)
 	assert_eq(SystemMap.launch_blocker(null, 0), "", "Lumi can fly back from the landing pad immediately")
-	assert_eq(bag.wren._queue.size(), 1)
+	# Lucas (15 Dec): WREN is silent on Ochre until its own signal tower; the landing line waits for it.
+	assert_eq(bag.wren._queue.size(), 0, "no WREN before Ochre's tower")
+	assert_string_contains(str(GameState.flags.get(StoryArc.HELD_KEY, [])), "back to Verdance")
+	GameState.flags["signal_tower"] = 1
+	(bag.wren as Wren).on_signal_raised(1)
 	assert_string_contains(str(bag.wren._queue), "back to Verdance")
+	assert_false(GameState.flags.has(StoryArc.HELD_KEY), "held lines are said once")
 	assert_true(Homeward.beat_done("ochre_arrive"))
 	var memo := Codex.entry("homeward:ochre_arrive")
 	assert_true(Codex.is_unlocked("homeward:ochre_arrive"))

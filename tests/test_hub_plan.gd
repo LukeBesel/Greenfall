@@ -1350,7 +1350,7 @@ func test_big_wheel_funding_keeps_the_scale_and_then_the_landmark_in_reach() -> 
 	assert_string_contains(o.current().desc, "Save up for")
 	scale.set_physics_process(true)
 	assert_eq(ObjectiveCard.title_of(o.current()), "Recover the fuel cell")
-	assert_eq(o.current().desc, "Sell bales at the scale for cubes.")
+	assert_eq(o.current().desc, "Incinerate bales at the scale for cubes.")
 	assert_eq(o.step_price(), bill)
 	assert_eq(o.step_target(o.current()).to, "hex")
 	w.patch.carried.append(autofree(JunkCube.new()))

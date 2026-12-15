@@ -1,0 +1,297 @@
+# Held story PRs 47, 48, 64, 67 ported onto game/chatgpt-fold (15 Dec 2026); only rewrites whose old line was still in the game.
+Squeaky. Bouncy. Sad. ==> It still bounces.
+Laptops, radios and televisions with nothing left to say. Inside are tiny useful parts. Lumi keeps the good ones for new friends. ==> Laptops, radios and televisions with nothing left to say. Inside are tiny useful parts. Lumi keeps the good ones for building robots.
+Bold stripes, big smile. ==> Striped petals.
+Stingy, stubborn and wonderful. Nettles pull nutrients up from deep down, and caterpillars adore them. ==> Stinging and stubborn. Nettles pull goodness up from deep in the ground, and caterpillars love them.
+A dense green wall, alive with small rustlings. Hedges are highways for hedgehogs, and hotels for wrens. ==> A dense green wall, full of small rustlings. Hedgehogs travel along it, and wrens nest inside.
+Someone's to-do list for a garden. Half the items are ticked. ==> A gardener's to-do list. None of it got done.
+A maintenance log for a unit that looked a lot like Lumi. ==> The log of a cleaning robot that waited at its dock for a very long time.
+An office memo about the evacuation. Very polite. Very tired. ==> An office memo telling the town's cleaning robots to stop and wait.
+A voicemail transcript. Someone was calling to say they were safe. ==> A voicemail from a dad, the night before the town left.
+The irony is not lost on Lumi. ==> Still waiting to be used.
+Cut, not fallen. The rings count back further than the town. Moss has started a quiet negotiation with the bark. ==> Cut, not fallen. The rings count back further than the town. Moss is slowly climbing the bark.
+Centuries of wind have polished this drum down to bare, shining metal. In the dunes even the junk gets buffed. ==> Centuries of wind have polished this drum down to bare, shining metal. In the dunes even the trash gets polished.
+Wind-polished stones. Lumi swears one of them looks like WREN's logo. WREN says it does not. ==> Wind-polished stones. One of them looks a lot like WREN's logo. WREN says it does not.
+A small gas bottle with a frozen valve. The harbour heaters once ran on these. Now they run on Lumi. ==> A small gas bottle with a frozen valve. The harbour heaters once ran on these. The port has been cold ever since they ran out.
+A container harbour frozen solid. Junk is locked in ice until it is thawed: Lumi's beam melts it slowly, heaters melt it fast and warm the hexes around them. Plants need a greenhouse, or Cold-Hardy Seeds. ==> A container harbour frozen solid. The trash is locked in ice. Lumi's beam melts it slowly. A heater melts it fast and warms the hexes around it.
+A downtown that went under when the sea walls failed. Skimmers net the floating junk; once most of a ring is clean, the old pumps run and the water drops, revealing streets full of stranded debris. ==> A downtown that went under when the sea walls failed. Skimmers net the floating trash. Once most of a ring is clean, the old pumps run, the water drops, and streets full of trash come back up.
+The launch city the Cradle left from. Its towers were kept by ground crews, but the landing field is buried. Clean and green the pad, and the ark can come home. ==> The launch city the Cradle left from. Its towers were kept by ground crews, but the landing field is buried. Clean the pad, and the ark can come home.
+Rats live in the gaps between the piles. They are not villains, just tenants: clean a hex and they pack up and move to the next heap. ==> Rats live in the gaps between the piles. Clean a hex and they pack up and move to the next heap.
+When the Settlers left Verdance, most of them went into the long sleep in the Cradle's lower decks. Their charter was one line long: wake us when the system can feed us. Not one world. All five. The Cradle has kept that promise for three hundred years, and it will not break it for anybody, even a very persuasive small robot. ==> When the Settlers left Verdance, most of them went into the long sleep in the Cradle's lower decks. Their charter was one line long: wake us when the worlds can feed us. One green world is not enough. The Cradle has kept that promise for three hundred years, and it will not break it for anybody, even a very persuasive small robot.
+Verdance was never the only one. Long ago, miners dug up every world around the two suns: Ochre's sands, Tidewell's seabed, Rime's warm core, Anvil's whole crust. When the ore ran out they packed up and left five planets under their trash. Nobody came back to clean it up. Until now. ==> Verdance was never the only one. Long ago, miners dug up every world around the two suns: Ochre's sands, Tidewell's seabed, Rime's warm core, Anvil's whole crust. When the ore ran out they packed up and left five planets under their trash. Nobody came back to clean it up. Lumi is the first.
+Restore every world and launch home. ==> Wake every world and fly home.
+Five worlds alive again. A rocket built from all of them. One seed planted in a bed with a yellow fence. The Cradle opened its bay for a small robot with a seedling tray, and below decks the Settlers woke up to a green sky. ==> Five worlds awake again, and a rocket built from all of them. The Cradle opened its bay for a small robot with a seedling tray, and below decks the Settlers woke up to a green sky.
+Clean building blocks. The bin makes them from trash and bales. Everything is built from cubes. Bigger machines need many more. ==> Clean building blocks. The bin presses them from trash, and a tight bale makes the most. Everything on Verdance is built from cubes.
+Hello from Class 4B! We are burying this under the playground so you can find it in 100 years. By then the robots will have cleaned everything up and there will be gardens on every roof (Mira says). We put in: one marble, a drawing of our class snail (his name is Gus), and this letter. Please water the school garden. It is the one with the yellow fence. If you are a robot, hello robot. You are doing a great job.\n\n— Class 4B, last spring ==> Hello from Class 4B! We are burying this under the playground so you can find it in 100 years. By then the robots will have cleaned everything up and there will be gardens on every roof (Mira says). We put in: one marble, a drawing of our class snail (his name is Gus), and this letter. Please look after the school garden. It is the one with the yellow fence. If you are a robot, hello robot. You are doing a great job.\n\nClass 4B, last spring
+Biscuit! A little robot cat shell, curled up exactly where the posters said. It purrs. ==> Biscuit. A little robot cat shell, curled up exactly where the posters said. It purrs.
+LOST CAT — BISCUIT\nOrange, stripy, very friendly. Purrs when you pat his head (that is his reset button). Last seen chasing a leaf toward the market.\nIf found please call the number on his collar. Reward: one (1) fresh-baked muffin. ==> LOST CAT: BISCUIT\nOrange, stripy, very friendly. Purrs when you pat his head (that is his reset button). Last seen chasing a leaf toward the market.\nIf found please call the number on his collar. Reward: one (1) fresh-baked muffin.
+Old Town's amateur telescope still points at the five stars the Settlers called 'the Wren'. The Cradle's AI was named after them. ==> Old Town's amateur telescope still points at the five stars the Settlers called 'the Wren'. The Cradle's mind was named after them.
+A television on a lawn chair, still looping Old Town's last news broadcast: the spring seed swap, the mining rigs coming down on their cables, the two suns' worlds strip-mined and buried in waste, the shuttles rising to the Cradle, and a banner on the town hall that says WE'LL BE BACK. Then static. ==> A television on a lawn chair, still looping Old Town's last news broadcast: the spring seed swap, the mining rigs coming down on their cables, the worlds around the two suns dug out and buried in waste, the rockets rising to the Cradle, and a banner on the town hall that says WE'LL BE BACK. Then static.
+A snail. Small, slow, unbothered. Lumi decides his name is Gus. ==> A snail, in no hurry at all. Lumi decides his name is Gus.
+'TODAY: A LIGHT DRIZZLE OF CONFETTI. TOMORROW: SMOOTH JAZZ.' ==> 'TOMORROW: RAIN, THEN SNOW, THEN A HEAT WAVE.' The sky is clear in every direction.
+Day 1. Made a small blue robot. It is rusty on purpose. Do not fix the rust.\n\nDay 4. The junk should look like candy, not like sadness. Teal bottles. Orange cones. Yellow ducks. Lots of ducks.\n\nDay 9. Added a snail. Nobody asked for a snail. The snail stays.\n\nDay 15. Tried to make the cubes stack higher. They fell over. Made them stack higher anyway.\n\nDay 22. WREN keeps getting the best lines. That seems fair.\n\nDay 30. If you are reading this: thank you for cleaning up. We hid a few more things. Go and look.\n\n— the builders ==> Day 1. Made a small blue robot. It is rusty on purpose. Do not fix the rust.\n\nDay 4. Made the trash bright. Teal bottles. Orange cones. Yellow ducks. Lots of ducks.\n\nDay 9. Added a snail. Nobody asked for a snail. The snail stays.\n\nDay 15. Tried to make the cubes stack higher. They fell over. Made them stack higher anyway.\n\nDay 22. WREN keeps getting the best lines. That seems fair.\n\nDay 30. If you are reading this: thank you for cleaning up. We hid a few more things. Go and look.\n\nthe builders
+A small, safe, warm glow. Lumi sits for a moment. ==> The fire catches. Lumi sits by it for a moment.
+Snowbot ==> The Snow Loader
+Lumi straightens the snowbot's scarf. Its old lamp eyes flicker once, as if to say thanks. ==> Lumi straightens the snowman's scarf. The loader's old lamps flicker once, as if to say thanks.
+The water is at the second-floor windows now. Most people went up to the Cradle. Some of us stayed, because somebody has to remember where the streets were.\n\nThe pumps are fine, by the way. They only need someone to clean the intakes. Ask for Dot at the pump house; if Dot is not there, the big red lever goes DOWN, not up. Ignore the sign.\n\nIf you are reading this, the water went down. Good. Plant something where the bakery was. It always smelled nice there.\n\n— R., who stayed ==> The water is at the second-floor windows now. Most people went up to the Cradle. Some of us stayed, because somebody has to remember where the streets were.\n\nThe pumps are fine, by the way. They only need someone to clean the intakes. Ask for Dot at the pump house. If Dot isn't there, the big red lever goes DOWN, not up. Ignore the sign.\n\nIf you're reading this, the water went down. Good. I hope something grows where the bakery was. It always smelled nice there.\n\nR., who stayed
+A hand-painted banner on two poles at the edge of the old landing field. The ground crews kept repainting it for every generation of the ark that never came back. Until now. ==> A hand-painted banner on two poles at the edge of the old landing field. The ground crews repainted it every year for an ark that did not come.
+ACROSS\n1. Rubbish, but bigger (4) — JUNK\n4. It runs on the hour, then stops for good (5) — CLOCK\n7. What the robots were for (8) — CLEANING\n9. Last thing anyone saw of the Cradle (5) — LIGHT\n\nDOWN\n2. What the cleaning robots did when the power ran low (6) — PAUSED\n3. What grows back if you let it (5) — G R E E N\n\n(The last answer is in a different pen. The letters are very careful, like a robot wrote them.) ==> ACROSS\n1. What the bins were for (5): TRASH\n4. It runs on the hour, then stops for good (5): CLOCK\n7. What the robots were for (8): CLEANING\n9. Last thing anyone saw of the Cradle (5): LIGHT\n\nDOWN\n2. What the cleaning robots did when the power ran low (6): PAUSED\n3. What grows back if you let it (5): G R E E N\n\n(The last answer is in a different pen. The letters are very careful, like a robot wrote them.)
+Dear robot,\n\nMum says the cleaning robots will come back when the paperwork is sorted. I don't know what paperwork is but it sounds very slow.\n\nWhen you get here, the street with the blue door is ours. The flower box is mine. It has a tomato in it (it is not a flower but it is allowed).\n\nPlease water it. Also please don't scoop the cat. He is orange and he is not junk, even when he sits on junk.\n\nThank you for cleaning up,\nPip (age 7) ==> Dear robot,\n\nMum says the cleaning robots will come back when the paperwork is sorted. I don't know what paperwork is but it sounds very slow.\n\nWhen you get here, the street with the blue door is ours. The flower box is mine. It has a tomato in it (it is not a flower but it is allowed).\n\nPlease say hello to it. Also please don't scoop the cat. He is orange and he is not trash, even when he sits on trash.\n\nThank you for cleaning up,\nPip (age 7)
+Lumi turns the dish a few degrees. For a second there's a faint carrier tone: the Cradle's beacon, three hundred years late and right on time. ==> Lumi turns the dish a few degrees. For a second there is a faint tone. It is the Cradle's beacon.
+Day 1. Landed. Nothing here is green. Planted the first tray anyway.\n\nDay 40. The junk is heavier than at home. The rain is kind.\n\nDay 212. Battery low. Tray 3 is flowering. I think it will be fine without me now.\n\nIf another seed-keeper comes: start by the water. The ground remembers more than it looks like it does.\n\n— SK-0 ==> Day 1. Landed. Nothing here is green. Planted the first tray anyway.\n\nDay 40. The trash is heavier than at home. The rain is kind.\n\nDay 212. Battery low. Tray 3 is flowering. I think it will be fine without me now.\n\nIf another seed-keeper comes: start by the water. The ground remembers more than it looks like it does.\n\nSK-0
+Crate inbound. From... me? I don't remember sending that. Open it. ==> A crate, coming down. I do not remember sending it.
+Supply drop! I found an old Cradle pod still in orbit and nudged it down. ==> I found an old Cradle pod still in orbit. I nudged it down to you.
+Another care package. I've been saving them for good days. This is one. ==> Another crate. I have been saving them for good days. This is one.
+Is that... water? From the sky? ==> Water. From the sky.
+Rain. I'd forgotten the sound. Your plants hadn't. ==> Rain. I had forgotten the sound of it on a roof.
+Rain on clean ground. It smells like a memory. ==> Rain on clean ground. The grass will be up by morning.
+{robot} has the hiccups. Try a firm pat on the chassis. ==> {robot} has the hiccups. A firm pat usually does it.
+{robot} needs you. Gently, they're sensitive. ==> {robot} needs you. Gently. It is an old design.
+Something alive is moving out there. Not a robot. ==> Something alive, out there.
+A visitor! Go slowly. Take a picture, it lasts longer. ==> A visitor. Go slowly, and it may stay for a picture.
+The thriving hexes are calling things home. Look. ==> The green is bringing them back. Look, by the hedge.
+That ping is Settler-grade. Follow the violet light. ==> That ping is Settler work. They built things to last.
+Well done. That's going in my log. ==> That is going in my log.
+You make this look easy. ==> Done. I watched the whole thing.
+You're on a roll! ==> That is a lot of trash.
+Max streak. The scoop is singing. ==> The scoop has not stopped for a while.
+Look at you go. ==> I have stopped counting the pieces.
+Contract complete. Collect at the workbench. ==> Request done.
+Another contract done. Tokens are waiting. ==> Another request done. Someone will be pleased.
+Contract fulfilled. The board's lit up green. ==> Another one done. The board is green again.
+The miners' first strip mine: open pits and slag dunes. Rich salvage, steady wind, very little water. ==> The miners dug their first pits here. Now it is slag dunes and steady wind, and hardly any water.
+An ocean the dredgers drained of minerals. Towns on islands, rain every hour, life desperate to come back. ==> A sea the dredgers scraped bare. It rains every hour on the island towns.
+A moon core-mined until its heat ran out and it froze. Long nights, thin soil, lakes under the ice. ==> A moon the miners drilled until its heat ran out. The lakes froze, and the nights are long.
+The miners' foundry world and head office. Pole-to-pole rust, the heaviest scrap in the system, and a hollow core. ==> The miners' foundry world, and their head office. Rust from pole to pole, and the heaviest trash anywhere.
+Slag fused clear by the dune winds. It holds a little of Ochre's light. ==> Slag the two suns melted into clear glass. It holds a little of Ochre's light.
+A great green-light rocket, filled with the fuel and power of every world you woke. One trip: up to the Cradle. ==> A big rocket filled with the fuel and power of every world you woke. It makes one trip, up to the Cradle.
+OCHRE OPEN PIT 1: CLOSED\n\nOre grade below threshold. All extraction ends at shift change.\nRemaining equipment: abandon in place (removal not cost-effective).\nWaste rock, slag and packaging: leave on site.\nResidents: none of our concern; contracts expired.\n\nThank you for your years of service.\n— Mine Office ==> OCHRE OPEN PIT 1: CLOSED\n\nOre grade below threshold. All extraction ends at shift change.\nRemaining equipment: abandon in place (removal not cost-effective).\nWaste rock, slag and packaging: leave on site.\nResidents: none of our concern; contracts expired.\n\nThank you for your years of service.\nMine Office
+To whoever finds this,\n\nThe sea used to be so green you could see it from the hill. Grandad said it would come back if someone gave it a reason.\n\nThank you for being the reason.\n\n— Pim, age 9, Tidewell ==> To whoever finds this,\n\nThe sea used to be so green you could see it from the hill. Grandad says it will come back if someone gives it a reason.\n\nIf you're reading this, I think it came back. Say hi to the fish for me.\n\nPim, age 9, Tidewell
+Day 1. The heaters are off. Moved the seedlings to the kitchen.\nDay 9. Kitchen's cold too. Wrapped them in my coat.\nDay 30. We're leaving on the last shuttle. I left the coat. And a note: please keep them warm. I know that's silly. You're a frozen moon. ==> Day 1. The heaters are off. Moved the seedlings to the kitchen.\nDay 9. Kitchen's cold too. Wrapped them in my coat.\nDay 30. We're leaving on the last rocket. I left the coat. And a note: please keep them warm. I know that's silly. You're a frozen moon.
+ITEM 1: The system is spent. Motion to dissolve: carried.\nITEM 2: Clean-up costs. Motion to not: carried.\nITEM 3: The Settlers' ark keeps asking about a 'charter'. Motion to ignore: carried.\nITEM 4: Audit drones to continue indefinitely, for form's sake.\n\nMeeting closed. Lights left on. ==> ITEM 1: The system is spent. Motion to dissolve: carried.\nITEM 2: Clean-up costs. Motion to not: carried.\nITEM 3: The Settlers' ark keeps asking about a 'charter'. Motion to ignore: carried.\nITEM 4: The counting robot to keep counting, for form's sake.\n\nMeeting closed. Lights left on.
+Whoever you are,\n\nI kept the books for forty years. I wrote down every ton we took. I never wrote down what we left.\n\nIf you're reading this in a garden on Anvil, then someone finally balanced the account. Thank you.\n\n— T. Hale, Accounts ==> Whoever you are,\n\nI kept the books for forty years. I wrote down every ton we took. I never wrote down what we left.\n\nIf you're reading this in a garden on Anvil, then someone finally balanced the account. Thank you.\n\nT. Hale, Accounts
+An ice moon, core-mined until it froze. ==> An ice moon. The miners took its heat, and it froze.
+Cabins on skids round a plated yard, a greenhouse dome, fuel tanks, a comms mast and a snowcat. ==> Cabins on skids around a yard, with a greenhouse dome, fuel tanks and a snowcat.
+An old core-drill derrick frozen into the ice; a geothermal tap when restored. ==> An old drill tower frozen into the ice. Wake it and it taps the warm rock below.
+The shaft under its headframe and winder house; cold mist, then a warm glow. ==> A deep shaft under its winding house. Cold mist now, and a warm glow once it wakes.
+Geothermal pools with a bathhouse and boardwalk; frozen, then steaming. ==> Warm pools with a bathhouse and a boardwalk. Frozen over, until they steam again.
+The miners' first open-pit strip mine, closest to the twin suns. ==> The miners' first open pit, closest to the two suns.
+Timber raft deck on rusted pontoons: workshop shack, store, deck crane, fuel tank, moorings. ==> A timber raft on rusted floats, with a workshop shed, a deck crane and a fuel tank.
+A sandy islet with a stilt deck and huts over the water, boardwalk, beached skiff. ==> A sandy islet with huts on stilts over the water and a small boat pulled up on the beach.
+A half-sunk mining barge by a sandbar; hoppers turn to planters when restored. ==> A half-sunk mining barge by a sandbar. Once it is clean, green grows in its old ore hoppers.
+An old jack-up dredging rig with bucket ladder, derrick and crane. ==> An old dredging rig standing in the shallows, its bucket ladder still down.
+Bleached coral breaking the surface among nets; live coral and floating gardens when restored. ==> White, dead coral tangled in old nets. Clean it and the coral comes back to life.
+Rows of mooring buoys strung with rope and ghost nets; light caps when futuristic. ==> Rows of mooring buoys strung with rope and lost fishing nets.
+hub base: casting hall, two stacks, conveyor truss and hopper, ore spur, ember slag tip, buried hauler ==> Your base here. A casting hall, two chimneys, a long conveyor and an ore truck half buried in slag.
+a colossal 130 m foundry stack on buttresses, pipes and slag tips ==> A foundry chimney 130 metres tall, braced on huge buttresses.
+running furnace pouring molten slag down a channel to a pool; ladle crane; cools as restored ==> A furnace still pouring molten slag into a pool. It cools as the ground around it is cleaned.
+collapsed smelter hall frame, tipped and spilled pots, a toppled stack; restored as a planted pergola ==> A fallen smelter hall with tipped pots and a toppled chimney. Clean it, and green climbs the old frame.
+A dark, groovy forge that learns to hope. ==> A dark, groovy forge that slowly brightens.
+The ark's theme, for the journey home. ==> The Cradle's theme, for the flight home.
+BACK SOON\n\nGone to the evacuation briefing.\nIf you need bread, the key is under the blue pot.\nPay me next week.\n\n— Marta ==> BACK SOON\n\nGone to the meeting about the Cradle.\nIf you need bread, the key's under the blue pot.\nPay me next week.\n\nMarta
+- water the tomatoes (again)\n- ask the council about the haze, AGAIN\n- seed swap Saturday\n- tell the cleanup units the park is not a dumping zone, they keep sorting the benches\n- buy gloves\n- don't cry about the oak ==> - water the tomatoes (again)\n- ask the council about the haze, AGAIN\n- seed swap Saturday\n- tell the cleaning robots the park benches are not trash, they keep stacking them\n- buy gloves\n- don't cry about the oak
+TO: All Cleaning Robots\nFROM: Town Cleaning Office\nRE: Pause\n\nThe town is leaving for the Cradle.\nThere is not enough power left to keep every robot running.\nAll robots will pause until we come back.\n\nThank you for your work.\nWe will be back. ==> TO: All Cleaning Robots\nFROM: Town Cleaning Office\nRE: Pause\n\nThe town is leaving for the Cradle.\nThere isn't enough power left to keep every robot running, so all robots will pause until we come back.\n\nThank you for your work. The streets never looked better.\n\nJ. Pell, Office Manager
+\"Hi, it's Dad. The shuttle's tomorrow at six. They said one bag each, so... pick your favorite stuffed animal, not all of them, okay? And... we're leaving the cleanup bots running. They'll keep it tidy for when we come back. It won't be long. Love you. Bye.\"\n\n[Message saved] ==> \"Hi, it's Dad. The rocket's tomorrow at six. They said one bag each, so pick your favourite stuffed animal, not all of them, okay? And we're leaving the cleaning robots running. They'll keep it tidy for when we come back. It won't be long. Love you. Bye.\"\n\n[Message saved]
+THE CRADLE IS WATCHING OVER US\n\nEvery seed. Every spore. Every egg.\nSafe in orbit until the Greenfall.\n\nKEEP YOUR STREETS CLEAN — THE ROBOTS CAN'T DO IT ALONE\n\n(Someone has scratched underneath: \"they can if you let them\") ==> THE CRADLE IS WATCHING OVER US\n\nEvery seed. Every spore. Every egg.\nSafe in orbit until the Greenfall.\n\nKEEP YOUR STREETS CLEAN. THE ROBOTS CAN'T DO IT ALONE.\n\n(Someone has scratched underneath: \"they can if you let them\")
+A beach band that played on floating junk rafts, drifting between islands mid-song. Their tour schedule depended entirely on the tide. ==> A beach band that played on rafts of floating trash, drifting between islands mid-song. Their tour dates depended entirely on the tide.
+Rime's beloved pianist, who played every concert in mittens. Critics called it muffled genius. Mittens called it frostbite prevention. ==> Rime's favourite pianist, who played every concert in mittens. Critics said it sounded muffled. She said it was forty below.
+Tidewell. Islands and rain, and the harbour radio is still on. ==> Tidewell. Rain, islands, and the harbour radio is still on.
+Rime. So cold, Lumi. The miners took this moon's warm heart. ==> Rime. Ice to the horizon. The lakes were warm once.
+Every mine memo comes from one head office. It is on Anvil. ==> Every memo here is signed by one office. It is on Anvil.
+A wider sweep. ==> A wider sweep. More trash in one pass.
+One of the old cleaners, working again. I had stopped hoping to see that. ==> A robot at work again. I had stopped hoping to see that.
+The whole planet. Blue is water. The rest is waiting for you. ==> The whole planet. I knew every coast of it once.
+Night on your side. I'm still here. ==> Night on your side. I am still here.
+The jukebox. It plays when someone works nearby. The diner cook put it on every night at closing. ==> The diner jukebox. The cook played this one every night at closing.
+Music on the ground again. Keep working, {name}. It plays as long as you do. ==> Music on the ground again, {name}. The cook would have turned it up.
+They wanted gardens on every roof. Let's give them that. ==> They wanted gardens on every roof. Two of the roofs have moss on them already.
+You didn't only clean this world, {name}. You remembered it. ==> The Settlers left in a hurry, {name}. Their things are in order now.
+Small. Slow. Alive. ==> A snail. Alive.
+A signal. From above? ==> A signal. From above.
+Whoever built all this cared about it. You can tell. ==> Whoever built all this meant it to last. It nearly did.
+That car is not going anywhere. It would make a good planter. ==> That car is not going anywhere. There is grass coming up through the floor.
+Sit by the fire a while, {name}. You have earned it. ==> Sit by the fire a while, {name}. The trash will still be there in the morning.
+...seed ark... wave... complete... ==> ...more green...
+Seed Ark wave done. The Cradle is already loading the next one. More seeds, more green. More light for your core. ==> More green across the planet. I did not ask it to grow. It grew anyway.
+Another wave planted across the planet. The Cradle hums a little louder each time. ==> Another stretch of green on the map. The Cradle hums a little louder each time.
+Wave after wave. We're not finishing a job any more, {name}. We're tending a garden. ==> Grass where the trash was, {name}. I keep checking the map to be sure.
+New ground. I don't know this place. ==> New ground. I do not know this place.
+Open country. No streets, no walls. The same work. ==> Open country. The trash got out here too.
+Every part of Verdance has its own colours under the trash. Let's see what these are. ==> Every part of Verdance has its own colours under the trash. I would like to see these.
+Every outpost you repair brings the far ground closer. ==> Another light on the far ground. I can count them from here.
+The outpost is stronger now. ==> The outpost is bigger now.
+The outpost is upgraded. Bales weigh in for more there. ==> The outpost pays more for bales now.
+...hot... so much sand... Lumi? ==> ...so much sand...
+...cold... ice on the lens... ==> ...ice on the lens...
+The Frozen Port. Everything is locked in ice, junk included. Your beam can melt it, slowly. Heaters do it properly. ==> The Frozen Port. Everything is locked in ice, the trash too. Your beam can melt it, slowly. Heaters do it properly.
+...water... everywhere... rooftops? ==> ...rooftops...
+The Sunken City. That's the old downtown under there. Skimmers first: clean the water and the old pumps can run again. ==> The Sunken City. That is the old downtown under there. Clean the water and the old pumps can run again.
+The Sunken City. I had friends in those towers. Their names are in my archive. Let's bring the streets back up for them. ==> The Sunken City. I had friends in those towers. Their names are in my archive. I would like them to have their streets back.
+...Cradle... signal... strong... ==> ...the Cradle...
+This is where the Cradle left from. The launch city. The ground crews kept the towers shining. Only the landing field is buried. ==> This is where the Cradle left from. The ground crews kept the towers shining. Only the landing field is buried.
+Cradle Returns. If we clean and green that pad, the ark can land. I mean really land. Here. ==> If that pad is clean and green again, the Cradle can land. Really land. Here.
+...wind... coming... ==> ...wind...
+Storm front from the flats. Get the robots home or keep sweeping, your choice. The hedges will hold. ==> Storm front from the flats. The hedges will hold. I would keep the robots close.
+...quiet... again... ==> ...quiet again...
+Storm's past. It dropped junk on {n} hexes. The sheltered ones came through clean. ==> The storm has passed. It dropped trash on {n} hexes. The sheltered ones came through clean.
+Storm over. Every Sustained hex out there is a wall now. Good walls. ==> Storm over. The green hexes stood like walls.
+...melting... good... ==> ...melting...
+There, the ice let go. The junk underneath is just junk again. Scoop away. ==> There. The ice let go. The trash under it is only trash again.
+...glass... warm... ==> ...warm glass...
+Glass, a frame and a little heat. That's all a garden needs, apparently. ==> Glass and a little heat. Apparently that is all a garden needs.
+...pumps... running... ==> ...pumps running...
+The pumps are running! The water's going down. Look, a street. ==> The pumps are running. The water is going down. Look, a street.
+Water level dropped. There's a whole ring of streets out there now, and a lot of stranded junk on them. ==> The water dropped. There is a whole ring of streets out there now, and a lot of trash on them.
+...pad... lights... ==> ...pad lights...
+Pad's clear. The ark won't land on bare concrete, though. It wants green under it. ==> The pad is clear. The Cradle will not land on bare concrete. It wants green under it.
+The pad lights are on. The Cradle can see them from orbit. It's watching, Lumi. ==> The pad lights are on, Lumi. I can see them from orbit.
+...Cradle... coming... home... ==> ...coming home...
+Lumi. The beacon is lit. The Cradle has answered. It's coming home. ==> Lumi. The pad is lit. The Cradle is coming home.
+Pad green, district thriving, beacon lit. Ark Cradle, you are clear to land. I have waited a long time to say that. ==> Cradle, you are clear to land. I have waited a long time to say that.
+Lumi. The Cradle is coming home. Because of you. Small, blue, stubborn you. ==> Lumi. We are coming home. I will wake the Settlers myself.
+...brighter... you're brighter... ==> ...you are brighter...
+Half charged. You're glowing, Lumi. Properly glowing. ==> Half charged. You are glowing, Lumi.
+Half full. The ark's sensors flagged you as a new star. I didn't correct them. ==> Half full. The Cradle's sensors logged you as a new star. I did not correct them.
+...look up... tonight... look up... ==> ...look up tonight...
+Look up tonight. The steady light, west to east. That's us. We're coming. ==> Look up tonight. The steady light, moving west to east. That is us.
+The Cradle is close enough to see now. Every night, a little closer. ==> The Cradle is close enough to see now. A bit closer every night.
+...you're dim... find green... any green... ==> ...find green...
+...music... out here?... ==> ...music, out here...
+A piano. In the desert. I have so many questions and none of them will be answered. ==> A piano, in the desert. Nobody will ever tell me how.
+It's out of tune in a way that sounds deliberate now. Like the dunes learned a song. ==> It is out of tune in a way that sounds on purpose now. The sand has been playing it.
+...someone dressed it... for the cold... ==> ...it has a scarf...
+They built snowmen around the old loaders for luck. I think it worked, a bit. It's still standing. ==> They built snowmen around the old loaders for luck. This one is still standing.
+...a letter... from before the water... ==> ...a letter in a bottle...
+Somebody stayed to remember where the streets were. We should plant where the bakery was. ==> Somebody stayed to remember where the streets were. The bakery was on the corner.
+...welcome... home... ==> ...welcome home...
+They kept repainting it. Three hundred years of 'welcome home' for a ship that hadn't come yet. ==> They kept repainting it. Three hundred years of 'welcome home' for a ship that had not come yet.
+...a puzzle... one left... ==> ...one clue left...
+Five letters, what grows back if you let it. You got it on the first try. ==> Five letters: what grows back if you let it. You got it on the first try.
+...hop... hop... ==> ...hopscotch...
+One, two, three... I'm counting the hover bowl as a foot. Don't tell anyone. ==> One, two, three. I am counting the hover bowl as a foot. Do not tell anyone.
+...up... it went up... ==> ...a red balloon...
+It's heading for the Cradle. I'll tell the bridge to watch for a red balloon. ==> It is heading my way. I will watch for a red balloon.
+...a letter... for you... ==> ...a letter...
+'Please don't scoop the cat.' Excellent advice. Still valid. ==> 'Please don't scoop the cat.' Good advice. Still true.
+The blue door, the flower box, the tomato that counts as a flower. Let's find it. ==> The blue door, the flower box, the tomato that counts as a flower. I would like to see that house.
+...small... old... patient... ==> ...a small tree...
+It looks like it's been expecting you. Trees are like that. ==> It looks as if it expected you. Trees are like that.
+...a signal... faint... ==> ...a faint signal...
+That tone. That's the Cradle's beacon. Somebody out here kept listening the whole time. ==> That tone is the Cradle's call sign. Somebody out here kept listening the whole time.
+...another pod... older... ==> ...an older pod...
+SK-0. A seed-keeper before you. I didn't know there were any. The Cradle never told me. ==> SK-0. A seed-keeper before you. I did not know there was one. Nobody told me.
+...soil... from home... ==> ...soil from home...
+A bit of the first garden, already spilled on new ground. That's how it starts. ==> A bit of the first garden, spilled on new ground. That is how it starts.
+...the vault... other worlds... ==> ...other worlds...
+The Cradle's seed vault has a lot more in it than one planet's worth. There are other worlds out here, Lumi. Ruined ones. Waiting. ==> There are other worlds out here, Lumi. The miners dug them out too, and left.
+Heirlooms, a whole map of worlds. Verdance stays green; we just take what we learned somewhere new. ==> Verdance will keep greening while you are gone. The robots will see to it.
+...new ground... new junk... ==> ...new ground...
+New world, new sky. Same job. You're better at it than you were the first time. ==> A new sky. The same job. You are better at it than you were the first time.
+A bench, a lamp, a fountain. It looks like a place people would come back to. ==> A lamp by the path. It looks like a place people would come back to.
+...new sky... two suns... ==> ...two suns...
+Another world left for dead. It doesn't know about you yet. It's about to. ==> Another world left for dead. The miners did not even switch the lights off.
+...signal... old one... ==> ...an old message...
+...green... all of it... ==> ...all of it green...
+That's the whole planet breathing again. The Cradle will have seen that from orbit. ==> The whole planet is green again. I watched it happen from orbit.
+...big... very big... ==> ...very big...
+That is the biggest rocket I've ever seen, and I've seen the inside of a cargo pod at re-entry. ==> That is the biggest rocket I have ever seen. I have seen a great many rockets.
+The Homeward rocket. Made from all five worlds. Plant the last seed, Lumi, and then we fly. ==> The Homeward rocket. Built from all five worlds. When you are ready, Lumi, we fly.
+That silo was a seed vault before the miners made it a depot. Someone kept seeds hidden in the bottom tier anyway. I'd have liked to meet them. ==> That silo was a seed vault before the miners made it a depot. Someone kept seeds hidden in the bottom tier anyway. I would have liked to meet them.
+That solar tower powered the pumps. When the water ran out they stopped paying for the mirrors, and they fell over one by one. You're standing them back up. ==> That solar tower powered the pumps. When the water ran out they stopped paying for the mirrors, and they fell over one by one.
+Mist on everything. If you get lost, follow the squelching. That'll be you. ==> Mist on everything. I can only see your lamp from here. That will do.
+Old report: 'Runoff within acceptable limits.' Acceptable to whom, I'd like to ask. The frogs weren't consulted. ==> Old report: 'Runoff within acceptable limits.' Acceptable to whom. Nobody asked the frogs.
+Halfway. The mist smells less like a laboratory every morning. Progress has a smell. It's mud. ==> Halfway. The mist smells less like a laboratory every morning. More like mud. Good mud.
+That cooling tower ran the chemical works. The fungi moved in after the miners moved out. They've been cleaning up longer than we have. Respect. ==> That cooling tower ran the chemical works. The fungi moved in after the miners moved out. They have been cleaning up longer than we have.
+Clear air over the marsh. Reeds, frogs, real flowers. The runoff is just rain now. ==> Clear air over the marsh, and frogs in the reeds. The runoff is just rain now.
+BUILT BY HANDS & BOTS ==> BUILT BY HANDS & ROBOTS
+PLANT SOMETHING TODAY ==> PICNICS ON THE GREEN
+TOGETHER WE BLOOM ==> PARK OPEN TILL DUSK
+The water... I can see the bottom. Lumi, there's something moving down there. ==> Clear to the bottom. Lumi, something is moving down there.
+A dry old seed, still sealed in its husk. Junk hides a few of these. ==> A dry old seed, still sealed in its husk. A few turn up in the trash.
+Paint where to plant. ==> Paint where your Gardeners go first.
+Paint where to water. ==> Paint where your Sprayers go first.
+My zone is done. Paint more ground for me. ==> Zone done. Paint more ground for it to clean.
+Nothing to water yet. Plant something first. ==> Nothing to water yet.
+No water nearby to fill my tank. ==> No water nearby to fill its tank.
+I can't find a way there. Trying another spot. ==> No way through. Trying another spot.
+On my way to work. ==> Heading to work.
+Filling my water tank. ==> Filling its water tank.
+Water Tank placed. Waterers nearby will refill here. ==> Water Tank placed. Sprayers nearby will refill here.
+Milestone: %d hexes clean! ==> Milestone: %d hexes clean.
+The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. Progress shows on the hologram ({open_globe}). ==> The Cradle is home. Every bloom on Verdance now counts toward the next Seed Ark wave. See it on the map ({open_globe}).
+Remember the garden deck? You watered every bed twice, just to be sure. ==> Remember the garden deck? You checked every bed twice, just to be sure.
+Half charged. You're glowing, Lumi. Properly glowing. I'd forgotten you could be this bright. ==> Half charged. You are glowing, Lumi.
+Lumi. Look up. That star isn't moving like a star. ==> Lumi. Look up. That star is not moving like a star.
+The Cradle is holding orbit. Restore the whole system: the solar map is on the hologram ({open_globe}). Build the Mk V Orbital drive to reach Ochre and Tidewell. ==> The Cradle is holding orbit. The solar map is on the hologram ({open_globe}). Build the Mk V Orbital drive to reach Ochre and Tidewell.
+NEW CHALLENGER! ==> NEW CHALLENGER
+A seed tin! The Settlers left it here, long ago. ==> A seed tin. The Settlers left it here, a long time ago.
+Nothing grows here on its own any more. Somebody has to plant it. ==> Nothing has grown here for three hundred years. The trash saw to that.
+That somebody is you, Lumi. Small. Stubborn. Perfect. ==> Clean ground is different, Lumi. Give it a little time.
+Find clean ground. Plant the seed. Then water it. ==> Keep cleaning. The ground will do the rest.
+...It's green. Lumi, it's actually green. ==> Green. Lumi, that is green.
+Keep it watered. Every bloom gives seeds back, and a little green light for your core. This is how it starts. ==> Clean ground remembers how to grow. This is how it starts.
+Five worlds, green. They were left as rubbish. You left them as gardens. ==> Five worlds, all green. From up here I cannot see a single heap of trash.
+CRADLE:  SYSTEM SURVEY: FIVE WORLDS.  FIVE ALIVE. ==> CRADLE:  FIVE WORLDS CHECKED.  FIVE ALIVE.
+I can't keep you safe here. I have to let you go. ==> I cannot keep you safe up here. I have to let you go.
+My engines are gone. I can't come after you. ==> My engines are gone. I cannot follow you.
+Lumi— I will find you— I will find— ==> Lumi. I will find you. I will find
+New at the workbench: the Requests board. Small jobs, real rewards. ==> New at the workbench: the Requests board. Small jobs, each with a reward.
+Snap! The %s is in your Collection. %s ==> Got it. The %s is in your Collection. %s
+Snap! Another lovely shot of the %s. %s ==> Another good photo of the %s. %s
+%s spotted something green and lucky: a Lucky Clover! ==> %s found a Lucky Clover in the grass.
+Bale stations ==> Bale machines
+First Scoop ==> First Piece
+Tidy Ten ==> A Clean Street
+Century of Hexes ==> A Hundred Hexes
+Bale Begins ==> First Bale
+Bale Baron ==> A Hundred Bales
+Pure Intentions ==> Sorted
+Lumpy but Loved ==> Lumpy Is Fine
+Million-Cube Planet ==> A Million Cubes
+Plastic Purge ==> Bags and Bottles
+Glass Act ==> Broken Glass
+Bounce Back ==> Old Tyres
+Circuit Breaker ==> Dead Radios
+Paper Trail ==> Rags and Paper
+A Tonne of Fun ==> One Tonne
+Fleet Commander ==> A Proper Crew
+Beam Me Up ==> Long Arm
+Data Hoarder ==> Field Notes
+Marathon Treads ==> Worn Treads
+Upgrade the hub. ==> Rebuild the base once.
+Hub Sweet Hub ==> Built to Last
+Reach hub level 5. ==> Rebuild the base to level 5.
+Naturalist ==> Well Read
+Fill in 20 codex entries. ==> Fill in 20 Codex entries.
+Unlock 25 achievements. ==> Earn 25 achievements.
+Oh, Deer ==> First Deer
+Unlock an Heirloom. ==> Earn an Heirloom.
+Cabinet of Curiosities ==> Full Cabinet
+Five Alive ==> All Five
+Fold Space ==> Further Out
+Unlock 6 songs on the base radio. ==> Find 6 songs for the base radio.
+Unlock every song on the base radio. ==> Find every song for the base radio.
+Lift Strength level 1 ==> Get Lift Strength level 1
+Robots press 20 bales ==> Let robots press 20 bales
+Chest Size level 3 ==> Get Chest Size level 3
+Lift Strength level 2 ==> Get Lift Strength level 2
+Robots press 100 bales ==> Let robots press 100 bales
+Launch the rocket onward ==> Fly the rocket onward
+Fully custom-build a robot ==> Build a robot all your own
+Unlock an Heirloom ==> Earn an Heirloom
+Six bases awake. The Cradle can hear us now. Come home, Lumi. ==> Six bases awake. The Cradle can hear every one of them, Lumi.
+Start small, Lumi. Every load in the bin earns cubes. ==> Start small, Lumi. That bin has not been fed in three hundred years.
+Carry bales to the scale by the bin. Three of them make plenty of cubes. ==> Three bales should be enough for a tower. I have done the sums.
+Workbench, Build tab. Then WREN can talk to you. ==> With a tower, WREN can reach you again.
+Build the tower, Lumi. Then I can stay with you. ==> Build it, Lumi. I would like to hear more than static.
+Build tab. He lights the dark and finds missed trash. ==> He lights the dark and spots trash you missed.
+Build a Bot Bay, Lumi. You shouldn't do this alone. ==> The Settlers never sent one robot to do a job. Neither will I.
+A hydraulic baling press dropped at the cleaning frontier. Cleaner robots tip their hoppers into it instead of baling on the spot; it presses denser bales for the haulers. ==> A baling press you set down where the robots are cleaning. They tip their trash into it, and it presses denser bales for the Haul Bugs.
+Shredder drums and a little smelter. Bales go in and never come back: out come parts and clean building stock. Every bale burnt clean helps the sky. ==> Shredder drums and a small smelter. Bales go in, and parts come out. Every bale it takes helps clear the sky.
+A bigger rocket can fly to more bases. ==> A bigger rocket can carry supplies to more bases.
+More robots, more clean ground. They carry on when you fly on. ==> More robots, more clean ground, even while you are away.
+It waited a long time for green to come back. You cleaned the ground, and it did. ==> For three hundred years I looked down and saw grey. Look at it now.
+CRADLE:  WELCOME HOME, VERDANCE. ==> Opening the doors. They are stiff, but they open.
+Your robot cleans on its own. Clean ground turns green. ==> Your robot cleans on its own. Work beside it.
+Read all eight memory shards. ==> Read every memory shard.
+Memory Shards (Act 1-2). kind sets the document styling. Revealed when the hex holding them is cleaned. ==> Memory Shards. kind sets the document styling. Revealed when the hex holding them is cleaned. Without hub: in the start base's region, nearest first (story/shards.gd). hub: a base id from data/planets.json hubs[] (planet: its planet, default verdance): the shard lies in that base's own town.

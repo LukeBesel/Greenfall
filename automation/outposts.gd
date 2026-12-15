@@ -511,7 +511,7 @@ func use(i: int) -> void:
 			EventBus.toast.emit(tr("Outpost %d upgrade: %s") % [i + 1, why2], "info")
 			Audio.play("buzz", 1.0, -8.0)  # [GF-125] "error" is no sound (it played nothing): the refusal buzz
 	else:
-		EventBus.toast.emit(tr("Outpost %d: %s. Bales sell for +%d%% here; robots crossing the pad get a speed charge.") % [i + 1, tr(str(level_def(lv).get("name", ""))), _bale_percent(lv)], "info")
+		EventBus.toast.emit(tr("Outpost %d: %s. Bales burned here make +%d%% cubes; robots crossing the pad get a speed charge.") % [i + 1, tr(str(level_def(lv).get("name", ""))), _bale_percent(lv)], "info")
 
 
 # --- Queries for robots, water, HUD and Command view -----------------------------------

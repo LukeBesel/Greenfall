@@ -1752,7 +1752,7 @@ func test_bay_follows_the_delivered_worker_through_continue_and_stops_on_transfe
 	crew.from_dict(JSON.parse_string(JSON.stringify(crew.to_dict())))
 	crew.units[0].mode = "work"
 	crew.units[1].mode = "go"
-	assert_eq(fab.delivery_line(slip), tr("On my way to work."))
+	assert_eq(fab.delivery_line(slip), tr("Heading to work."))
 	assert_eq(fab.delivery_line({"name": "Tin-9", "type": "scoopie", "site": 1}), "", "older saves have no reliable roster slot")
 	var label := row.destination.text
 	crew.transfer(crew.units[1], HOME)

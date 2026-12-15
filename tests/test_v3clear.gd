@@ -151,7 +151,7 @@ func test_baler_and_juno_instructions_follow_the_price_and_the_load() -> void:
 	GameState.currencies["parts"] = BigNum.from_float(cost.parts)
 	o.situation = o.situation_hint()
 	card._process(0.1)
-	assert_eq(card._why.text, tr("Sell bales at the scale for cubes."))
+	assert_eq(card._why.text, tr("Incinerate bales at the scale for cubes."))
 	yard.patch.compartment.fill = yard.patch.capacity()
 	o._was_full = true
 	o.situation = o.situation_hint()
