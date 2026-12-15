@@ -190,6 +190,8 @@ Independently reproduced five F001 failures (9dd4fccd) and two F006 failures (52
 
 **Walk221 · Mac e263ed9a.** ZIP SHA-256 9895a3a2272b1ce667f4331027496d02926131db1f1ecfa1f7bb4bf3d9faf14e. Verified archive, executable mode, shell syntax, wrong-base rejection and reconstructed game pack. Linux release headless fresh Verdance 2400 frames with no engine errors. Ready in 16.364 s, longest frame 401 ms with a concurrent audit. Native Metal, controller feel, visual playtest and boost turns pending.
 
+**Walk222–224 · Fable review, source ahead of Mac.** Surveyed diffs of 26 remote Fable heads. F066 2ffdc474 exposed mixed JSON floats and integer landing IDs. Canonicalize for both the actual rocket arrival and the district objective, preserving visit order. Walk224 passed 107 across hub plan, tiers, picker, planets gate and the isolated F068 probe from d5d69fba. The probe reproduced a remaining issue in a model using game gate logic. 1309/8726 opens then paving one clean cell drops to 1308/8725 before the 3 s poll. Next protect the earned threshold without skipping the exit beat or crediting a departing scene. Check the goal card and Continue. F066 also found early Gantry walks skip the failed flight. Keep that separate. Walk222 extended search still running at this checkpoint.
+
 ## How to verify a shared fix
 
 For each item, identify the affected family, trace the shared implementation and check for separate paths. Preserve intentional differences. Examples of coverage include

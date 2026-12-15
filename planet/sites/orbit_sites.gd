@@ -222,10 +222,7 @@ func _wire_survey() -> void:
 	hop.hopped.connect(func(to_i: int) -> void:
 		GameState.orbit["rocket_site"] = to_i
 		GameState.orbit["rocket_owned"] = true
-		var flown: Array = GameState.orbit.get("hubs_flown", [])  # [v5play] the "Launch the rocket onward" goal counts these
-		if not flown.has(to_i):
-			flown.append(to_i)
-		GameState.orbit["hubs_flown"] = flown
+		GameState.orbit["hubs_flown"] = landing_history(to_i)
 		# Interaction and collision follow the ship as soon as the pilot
 		# regains control, even before the next half-second pad refresh.
 		_sync_rocket())
@@ -260,6 +257,17 @@ func _wire_survey() -> void:
 		var pick: int = int(keys[clampi(int(DevHooks.get_f("orbit-survey-launch", 1.0)), 0, keys.size() - 1)])
 		print("[hop] rocket list %d hubs (at site %d), flying to site %d" % [keys.size(), rocket_site(), pick])
 		hop_to(pick)
+
+
+## Continue decodes numeric IDs as floats. Compare canonical IDs and
+## repair repeated landings from older saves without changing visit order.
+static func landing_history(arrival := -1) -> Array:
+	var visited := {}
+	for site: Variant in GameState.orbit.get("hubs_flown", []):
+		visited[int(site)] = true
+	if arrival >= 0:
+		visited[arrival] = true
+	return visited.keys()
 
 
 ## Whether Lumi has a rocket on this globe: [v10pace] the player builds it (the shuttle,

@@ -1851,3 +1851,14 @@ func test_return_picker_marks_the_flight_and_shows_only_unclaimed_gifts() -> voi
 	assert_false(visited[0].has("gift"))
 	p.close()
 	await get_tree().process_frame
+
+
+func test_continue_counts_each_landing_once_including_a_legacy_duplicate() -> void:
+	var goals: Goals = autofree(Goals.new())
+	goals.chain = [{"type": "districts"}]
+	GameState.orbit["hubs_flown"] = JSON.parse_string("[6,0,6,2]")
+	assert_eq(goals.value_of(0), maxf(3.0, float(GameState.districts.size())))
+	assert_eq(OrbitSites.landing_history(6), [6, 0, 2])
+	GameState.orbit["hubs_flown"] = JSON.parse_string(JSON.stringify(OrbitSites.landing_history(7)))
+	assert_eq(OrbitSites.landing_history(0), [6, 0, 2, 7])
+	assert_eq(goals.value_of(0), maxf(4.0, float(GameState.districts.size())))
