@@ -233,3 +233,45 @@ static func device_words(t: String) -> String:
 		if str(w[0]) in t:
 			t = t.replace(str(w[0]), Settings.glyph(str(w[1])))
 	return t
+
+
+## [keys] Gameplay actions whose "[NAME]" in finished text is read back as a key (from_plain), in
+## the order a clash is settled (two actions on one key: the first named here wins).
+const READ_BACK: Array[String] = ["interact", "scoop", "cube", "drop", "glim_scan", "boost", "jump",
+	"open_globe", "open_radio", "open_codex", "open_upgrades", "open_command", "lens_view",
+	"garden_mode", "tool_plant", "tool_water", "photo_mode"]
+
+
+## [keys] Text already written with key names ("Follow the signal and press [E] to dig.", built
+## with Settings.glyph by code and tests that read words) as keyed text: each "[NAME]" that is the
+## current name of a READ_BACK action becomes its "{action}" token, so a KeyLabel draws the badge.
+## Anything else in brackets stays. Pure apart from the bindings.
+static func from_plain(t: String) -> String:
+	if not "[" in t:
+		return t
+	var names: Dictionary = {}
+	for a: String in READ_BACK:
+		if not InputMap.has_action(a):
+			continue
+		var n: String = Settings.glyph(a)
+		if n != "" and n != "—" and not names.has(n):
+			names[n] = a
+	var out: String = ""
+	var i: int = 0
+	while i < t.length():
+		var j: int = t.find("[", i)
+		if j < 0:
+			out += t.substr(i)
+			break
+		var k: int = t.find("]", j + 1)
+		if k < 0:
+			out += t.substr(i)
+			break
+		out += t.substr(i, j - i)
+		var n2: String = t.substr(j + 1, k - j - 1)
+		if names.has(n2) and t.substr(j, OPEN.length()) != OPEN:
+			out += "{%s}" % str(names[n2])
+		else:
+			out += t.substr(j, k - j + 1)
+		i = k + 1
+	return out

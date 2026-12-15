@@ -672,8 +672,12 @@ func queue_line(text: String, speaker: String = "", guide_id: String = "") -> vo
 		return
 	var cs: PackedStringArray = chunks(text)
 	var items: Array[Dictionary] = []
+	var keyed: String = KeyText.from_plain(text)  # [keys] "press [E]" in a line: the badge, drawn by the label
+	if not KeyText.has_keys(keyed):
+		keyed = ""
 	for i: int in cs.size():
-		items.append({"text": cs[i], "speaker": speaker, "first": i == 0, "last": i == cs.size() - 1, "prio": 3, "t": _clock})
+		items.append({"text": cs[i], "speaker": speaker, "first": i == 0, "last": i == cs.size() - 1, "prio": 3, "t": _clock,
+			"keys": KeyText.piece_of(keyed, cs[i]) if keyed != "" else ""})
 		if not guide_id.is_empty():
 			items[i]["guide"] = guide_id
 	_enqueue(items)

@@ -36,12 +36,14 @@ var _chapter_locale: String = ""
 var _pic: StepIcons.Picture
 var _count: Label
 var _title: Label
-var _why: Label
+var _why: KeyLabel  # [keys] "[E]" in the reason shows as the key's badge
+## [keys] How many characters of _why show (-1 all): the reward line under it is drawn as a row.
+var _why_cut: int = -1
 var _reward_row: HBoxContainer
 var _reward: Dictionary = {}
 var _key_chip: PanelContainer
 var _key_label: Label
-var _hint: Label
+var _hint: KeyLabel  # [keys] the situation line draws its keys as badges
 var _hint_row: HBoxContainer
 var _hint_pic: StepIcons.Picture
 var _bar: Control
@@ -185,7 +187,7 @@ func _ready() -> void:
 	_chips.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_chips.visible = false
 	vb.add_child(_chips)
-	_hint = UITheme.label("", 14, HINT)  # [v6story] the situation line
+	_hint = KeyLabel.make("", 14, HINT)  # [v6story] the situation line
 	lettering(_hint, "semibold")
 	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_hint.custom_minimum_size = Vector2(tw, 0)
@@ -199,7 +201,7 @@ func _ready() -> void:
 	_hint_row.add_child(_hint_pic)
 	_hint_row.add_child(_hint)
 	vb.add_child(_hint_row)
-	_why = UITheme.label("", 14, WHY)
+	_why = KeyLabel.make("", 14, WHY)
 	lettering(_why, "semibold")
 	_why.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_why.visible_characters_behavior = TextServer.VC_CHARS_BEFORE_SHAPING
@@ -540,10 +542,10 @@ func _set_texts(def: Dictionary, quoted: Variant = null) -> void:
 	# can show both, so the player can always look up the reason for a step.
 	var explain := _hint_now == "" and (selling_here or purchase_quote or _step_t < WHY_S or why_stays(objectives, def))
 	var show_why := not brief and _why.text != "" and (big or explain)
-	_reward_row.visible = show_why and _why.visible_characters >= 0
+	_reward_row.visible = show_why and _why_cut >= 0
 	var quote_only := (def.has("_hire_gap") or purchase_quote) and _reward_row.visible and _step_t >= WHY_S and not big
-	_why.visible = show_why and _why.visible_characters != 0 and not quote_only
-	_hint.text = _hint_now
+	_why.visible = show_why and _why_cut != 0 and not quote_only
+	_hint.set_keyed(KeyText.from_plain(_hint_now))  # [keys] the words stay _hint.text
 	_hint.visible = not brief and _hint.text != ""
 	_hint_row.visible = _hint.visible
 
@@ -554,8 +556,8 @@ func _set_why(text: String, amounts: Dictionary = {}, action: String = "", short
 	if text == _why.text and amounts == _reward:
 		return
 	_reward = amounts
-	_why.text = text
-	_why.visible_characters = -1
+	_why_cut = -1
+	_put_why(text)
 	_reward_row.visible = false
 	for child in _reward_row.get_children():
 		child.free()
@@ -591,7 +593,19 @@ func _set_why(text: String, amounts: Dictionary = {}, action: String = "", short
 			lettering(value, "bold")
 			_reward_row.add_child(value)
 	if _reward_row.get_combined_minimum_size().x <= _why.custom_minimum_size.x:
-		_why.visible_characters = maxi(0, text.length() - line.length() - 1)
+		_why_cut = maxi(0, text.length() - line.length() - 1)
+		_put_why(text)
+
+
+## [keys] The reason line: its keys as badges when all of it shows; cut short (a reward row
+## under it), plain words with the cut.
+func _put_why(text: String) -> void:
+	var keyed: String = KeyText.from_plain(text) if _why_cut < 0 else ""
+	if keyed != "" and KeyText.has_keys(keyed):
+		_why.set_keyed(keyed)
+	else:
+		_why.text = text
+		_why.visible_characters = _why_cut
 
 
 ## The objective samples every quarter second. A press or sale can finish
@@ -777,7 +791,7 @@ func _on_completed(_i: int) -> void:
 		var receipt := objectives.survey_payment
 		var line := tr("Reward: %s") % GoalsPanel.reward_text(receipt.reward, 1.0)
 		_set_why(line, receipt.reward)
-		_reward_row.visible = _why.visible_characters == 0
+		_reward_row.visible = _why_cut == 0
 		receipt.shown = _reward_row.visible
 		if receipt.shown and not receipt.get("chapter", "").is_empty():
 			set_title(receipt.chapter)

@@ -133,3 +133,31 @@ func test_device_words_never_show_keyboard_words_on_a_pad() -> void:
 	assert_true(t.contains(Settings.glyph("ui_cancel")), t)
 	assert_false(KeyText.device_words("Échap  Passer").contains("Échap"))
 	Settings.last_input_pad = was
+
+
+func test_from_plain_reads_key_names_back_as_keys() -> void:
+	var g: String = Settings.glyph("interact")
+	var t: String = "Follow the signal and press [%s] to dig." % g
+	assert_eq(KeyText.from_plain(t), "Follow the signal and press {interact} to dig.")
+	assert_eq(KeyText.plain(KeyText.from_plain(t)), t, "read as words it is the same line")
+	assert_eq(KeyText.from_plain("A [glitch]word[/glitch] and [nothing]"), "A [glitch]word[/glitch] and [nothing]", "other brackets stay")
+
+
+func test_goal_card_draws_badges_and_keeps_its_words() -> void:
+	var card := ObjectiveCard.new()
+	add_child_autofree(card)
+	await get_tree().process_frame
+	var t: String = "Follow the signal and press [%s] to dig." % Settings.glyph("interact")
+	card.call("_set_why", t)
+	var why: KeyLabel = card.get("_why")
+	assert_true(why.is_keyed(), "the reason's key is a badge")
+	assert_eq(why.text, t, "tools and tests still read the words")
+
+
+func test_speech_lines_draw_their_keys() -> void:
+	var s := Subtitles.new()
+	add_child_autofree(s)
+	await get_tree().process_frame
+	s.queue_line("Tap [%s] and I'll show you what you missed." % Settings.glyph("glim_scan"), "glim")
+	await get_tree().process_frame
+	assert_true((s.get("_label") as KeyLabel).is_keyed(), s.current_text())
