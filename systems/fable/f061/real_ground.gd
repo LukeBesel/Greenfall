@@ -25,6 +25,10 @@ func build() -> void:
 	var sea := heights[int(heights.size() * 0.25)]
 	JourneyGround.dry_home(p, home, sea, JourneyGround.VERSION)
 	geo = BellfordRiver.carve(p, home, sea, Array(p.hubs.slice(1)))
+	globe.terrain = SphereTerrain.new(globe.grid, SEED)
+	globe.terrain.set_cell_elevation(p.elevation, 14.0, sea)
+	globe.surface = SphereSurface.new(globe.grid.radius_m)
+	globe.surface.height_fn = globe.terrain.height
 	globe.cells = SphereCells.new(globe.grid.cell_count())
 	globe.cells.state = p.state.duplicate()
 	town = Bellford.new()

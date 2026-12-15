@@ -51,6 +51,8 @@ var garden_jobs: int = 0
 var inland: bool = true
 var _west_now := 0
 var _east_now := 0
+## F063: a Bellford subclass to try a proposed rule without touching the game's file.
+var town_script: GDScript = Bellford
 var _saved: Dictionary = {}
 var _profile: Dictionary
 var _planet: String
@@ -67,7 +69,7 @@ func open() -> void:
 	world = SliceWorld.new()
 	fleet = StubFleet.new()
 	world.fleet = fleet
-	town = Bellford.new()
+	town = town_script.new()
 	town.so = SliceOrbit.new()
 	town.so.globe = OrbitPlanet.new()
 	town.bridge = BellfordBridge.new()
@@ -372,6 +374,30 @@ func _clean() -> void:
 	else:
 		_ground(_west_now, _east_now + n)
 	GameState.stats["hexes_cleaned"] = int(GameState.stats.get("hexes_cleaned", 0)) + n
+
+
+## The shortest honest play up to the walk step (the river jobs come up under it).
+const TO_WALK: Array[String] = ["dump", "dump", "dump", "buy_chest", "buy_baler", "sell", "sell", "sell", "tower", "juno", "clean",
+	"bay", "hire", "clean", "hire", "clean", "clean", "hire_haul", "base2"]
+
+
+func play(moves: Array[String]) -> void:
+	for m: String in moves:
+		assert(can(m), "move not allowed here: " + m)
+		do(m)
+
+
+## Sets the river as an older save could hold it, then loads the story over it.
+func set_river(west: int, east: int, fixed: bool, place: String) -> void:
+	_ground(west, east)
+	GameState.stats["hexes_cleaned"] = maxi(int(GameState.stats.get("hexes_cleaned", 0)), west + east)
+	if fixed:
+		GameState.flags[Bellford.FLAG_FIXED] = true
+	else:
+		GameState.flags.erase(Bellford.FLAG_FIXED)
+	GameState.flags.erase(Bellford.FLAG_BANKS)
+	at = place
+	load_story()
 
 
 # --- Snapshots --------------------------------------------------------------------------------------
