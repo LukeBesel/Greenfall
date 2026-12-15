@@ -3,7 +3,7 @@
 **Game-wide rule for every contributor.** Treat each [playthrough example](ROADMAP.md#mac-playthrough-notes--december-13) as a test case for a wider problem. Find every place the same behavior occurs, fix the shared cause where possible and verify the example plus a different case. Apply this to every feature, screen, input method, base and planet where relevant. Start on Verdance. Record coverage, exceptions and remaining checks in the [handoff](HANDOFF.md#how-to-verify-a-shared-fix).
 
 Current source is on [codex/planet-one](https://github.com/LukeBesel/Greenfall/tree/codex/planet-one).
-The latest private Mac patch [9031a385](https://github.com/LukeBesel/Greenfall/commit/9031a3856b351d03a84e23f30c3b87bfc63b2981) includes a8d16185 and the shore, wildlife, yard, cleanup and command changes below.
+The latest private Mac patch [64a79ba7](https://github.com/LukeBesel/Greenfall/commit/64a79ba7514cdd16d5e15d929ce636b60b846dea) includes 9031a385 plus the gold destination bearing, bank names, Core Incinerator, profile naming, free Verdance Locker and paint discoveries.
 Apply it to the **original eac1c823** app. Keep the resulting copy separate and back up saves before testing. The [Dec 9 notes](HANDOFF_2026-12-09.md)
 are historical. Their branch, update script and integration instructions are obsolete here.
 
@@ -21,7 +21,7 @@ except for the workbench tool marker. The normal guide deferred to Command view,
 which drew no mission target. The overlay now reads the settled objective, shows a
 distance and an edge cue for distant goals, and marks Lumi with a cyan crosshair.
 This applies to shared waypoint targets, including other towns and local objectives.
-It does not add a compass, obstacle-aware map routes or new tutorial content.
+Beyond 80 m the top strip now points toward the active target with distance. Home has a separate cyan cue beyond 65 m. Still open are a full landmark compass and obstacle-aware routes. Check the trip back to base as well as the outward journey.
 
 **Automated evidence.** Godot 4.7.2 headless GUT passed 238 tests across
 `waypoint_trail`, `glim_guide`, `guide_clarity`, `overlay_keys`, `hub_plan`,
@@ -125,6 +125,8 @@ Only a fresh Verdance landing sets wend_local_route. Continue retains the origin
 **Walk129–132 · Core Incinerator** Five tiers keep the existing mouth, collision dimensions, scale and payouts. A local delivery charges the emissive rim without consuming energy or changing saves. The animated energy boost respects reduced motion. 66 tests passed including repeated deliveries and locality. Inspected Godot Vulkan renders for tiers 1, 2 and 5, corrected tint and emission. Check in-yard throw timing, outpost variants and native Mac lighting separately.
 
 **Walk133–135 · pilot and Locker** New profiles can choose a name before launch. Verdance main bases include the labeled Locker free, including on existing saves. Five starter paints plus three local cleanup discoveries, skipping owned colors and avoiding hat drops. Walk135 passed 136 tests in ten scripts. POT current at 4,736 strings. Check the intro transition and wardrobe visibility in a native Mac run.
+
+**Walk136 · Mac patch 64a79ba7** ZIP SHA256 f2875ab4c0505663a3220f7b7e71c8bfa215af42346bf2a7cffdc4167cf0ffe0. Verified archive, shell, pack digest and rejection of a wrong base. Linux release headless fresh Verdance without intro ran 2,400 frames with no errors. Ready in 12.35 s, longest build frame 441 ms. Native Mac startup, intro, interactions and a real Garden Row walk remain unverified. Command currently pans with move keys or stick, left drag paints and right drag erases. Still needed are drag panning, expanded zoom with earned signal range, larger selection footprints and individual bot dragging. Review F051–F056 branches before implementing shared logic.
 
 ## How to verify a shared fix
 
