@@ -359,9 +359,11 @@ func test_speed_past_the_calm_top_becomes_load() -> void:
 	var top_tier: int = Economy.robot_tiers.size() - 1
 	var raw: float = SphereRobotKinds.stat_speed("haulbug", top_tier)
 	assert_gt(raw, SphereRobotKinds.top_speed("haulbug"), "the top tier's speed stat is past the calm top (%.1f m/s)" % raw)
-	# What the upgrade is worth is kept: speed x load is the stat's speed x the stat's load.
+	# What the upgrade is worth is kept up to the load cap: speed x load is the stat's speed, at most
+	# LOAD_CAP x the top speed.
 	var carry0: float = Economy.robot_stat("haulbug", "carry", top_tier)
-	assert_almost_eq(SphereRobotKinds.speed("haulbug", top_tier) * SphereRobotKinds.load_mult("haulbug", top_tier), raw, 0.01)
+	assert_almost_eq(SphereRobotKinds.speed("haulbug", top_tier) * SphereRobotKinds.load_mult("haulbug", top_tier),
+		minf(raw, SphereRobotKinds.top_speed("haulbug") * SphereRobotKinds.LOAD_CAP), 0.01)
 	# In play: a top-tier Haul Bug takes more bales a trip than its carry stat, at the calm speed.
 	for k: int in 24:
 		_bale(crew, _g5.cells_around(100, 2)[7 + (k % 10)])
