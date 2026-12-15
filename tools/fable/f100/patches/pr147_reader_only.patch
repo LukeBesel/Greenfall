@@ -1,0 +1,26 @@
+diff --git a/plants/hex_levels.gd b/plants/hex_levels.gd
+index 42850ef7..9604c4e7 100644
+--- a/plants/hex_levels.gd
++++ b/plants/hex_levels.gd
+@@ -419,10 +419,19 @@ func _load() -> void:
+ 	if int(d.get("window", 0)) != _window:
+ 		return
+ 	var rings: Dictionary = d.get("rings", {})
++	# Saves from the "ring_bufs" writer (PR 147) name a shared buffer by its index. Read both
++	# forms, so a profile that was saved by that build keeps its sustain windows here.
++	var bufs: Array = d.get("ring_bufs", []) if d.get("ring_bufs") is Array else []
+ 	for k: Variant in rings:
+ 		var id: int = int(str(k))
+-		var e: Array = rings[k]
+-		var b: PackedByteArray = Marshalls.base64_to_raw(str(e[0]))
++		var e: Array = rings[k] if rings[k] is Array else []
++		if e.size() < 3:
++			continue
++		var b: PackedByteArray
++		if e[0] is String:
++			b = Marshalls.base64_to_raw(str(e[0]))
++		elif int(e[0]) >= 0 and int(e[0]) < bufs.size():
++			b = Marshalls.base64_to_raw(str(bufs[int(e[0])]))
+ 		if b.size() != _window or not levels.has(id):
+ 			continue
+ 		_ring[id] = b

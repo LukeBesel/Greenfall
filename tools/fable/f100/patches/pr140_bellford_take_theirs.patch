@@ -1,0 +1,40 @@
+diff --git a/planet/bellford/bellford.gd b/planet/bellford/bellford.gd
+index 270b07aa..9d542c41 100644
+--- a/planet/bellford/bellford.gd
++++ b/planet/bellford/bellford.gd
+@@ -281,7 +281,7 @@ func inland() -> bool:
+ 
+ func bank_goal() -> float:
+ 	var tuning: Dictionary = cfgv("starter", {}) if inland() else {}
+-	return float(tuning.get("banks_goal", cfgv("banks_goal", 0.35)))
++	return float(tuning.get("banks_goal", cfgv("banks_goal", 0.35))) * gate_scale(tuning)
+ 
+ 
+ ## New landings finish the home side before crossing. Existing saves retain
+@@ -291,15 +291,18 @@ func local_route() -> bool:
+ 
+ 
+ func west_needed() -> float:
+-	var total: int = totals.west.y
+-	if local_route() and total > 0:
+-		var target := int(cfgv("starter", {}).get("west_blocks", 100))
+-		# Scale down on unusually small banks. Avoid a second west trip.
+-		var limit := maxi(1, floori(total * 0.2))
+-		var blocks := maxi(_blocks_needed(total, bank_goal()), mini(limit, target))
+-		return float(blocks) / total
+ 	var tuning: Dictionary = cfgv("starter", {}) if inland() else {}
+-	return float(tuning.get("west_share", bcfg().get("west_share", 0.2)))
++	return float(tuning.get("west_share", bcfg().get("west_share", 0.2))) * gate_scale(tuning)
++
++
++## The starter shares are tuned for Verdance's departure gate at starter.gate_ref. If the gate
++## moves, the banks move with it. 1.0 for the older profiles and with no gate_ref (PR 140).
++static func gate_scale(tuning: Dictionary) -> float:
++	var ref: float = float(tuning.get("gate_ref", 0.0))
++	if ref <= 0.0:
++		return 1.0
++	var gate: float = Homeward.leave_pct(maxi(0, Homeward.planet_index("verdance")))
++	return gate / ref if gate > 0.0 else 1.0
+ 
+ 
+ ## Earlier profiles, atypical maps without a crossing and other planets retain

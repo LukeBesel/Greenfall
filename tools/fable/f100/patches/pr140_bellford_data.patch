@@ -1,0 +1,14 @@
+diff --git a/data/bellford.json b/data/bellford.json
+index 9bc87284..6577e418 100644
+--- a/data/bellford.json
++++ b/data/bellford.json
+@@ -32,7 +32,8 @@
+   "west_blocks": 100,
+   "west_stage": 10,
+   "east_stage": 3,
+-  "banks_goal": 0.02
++  "banks_goal": 0.02,
++  "gate_ref": 0.15
+  },
+  "east_town": {
+   "core_m": 150.0,

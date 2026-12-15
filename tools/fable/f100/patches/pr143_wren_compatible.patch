@@ -1,0 +1,19 @@
+diff --git a/story/wren.gd b/story/wren.gd
+index 417e94c4..ee54f032 100644
+--- a/story/wren.gd
++++ b/story/wren.gd
+@@ -182,6 +182,14 @@ func _gate(text: String, st: int) -> void:
+ func on_signal_raised(tier_: int) -> void:
+ 	GameState.flags["wren_awake"] = true
+ 	say("wake" if tier_ == 1 else "signal_up", 1.0, true)
++	# Story beats that StoryArc.speak held while there was no tower here (StoryArc.HELD_KEY,
++	# PR 143): said once, in order, after the first line. Without this they are never said.
++	if GameState.flags.has("wren_held"):
++		var held: Variant = GameState.flags["wren_held"]
++		if held is Array:
++			for l: Variant in held:
++				speak(str(l), stage(), true)
++		GameState.flags.erase("wren_held")
+ 	GameState.flags["wren_backlog"] = []
+ 
+ 
