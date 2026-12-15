@@ -15,9 +15,9 @@ See [the December 13 checkpoint](HANDOFF.md) for the playable builds and the rem
 
 Lucas paused his Verdance playthrough because he could not find the way to Garden Row. These are open observations and design requests. When fixes resume, start with navigation and teach each new feature during play.
 
-### Next Mac walkthrough · candidate 3a3af71e
+### Next Mac walkthrough · candidate d88f581e
 
-Start on the East Bank during “Walk to Garden Row”. Check whether a new player reaches the west ramp, follows the road and recognizes the Windpump without opening a guide. The amber bearing should name Garden Row when space allows, with the remaining distance to the pad. The cyan house should stay separate. Trigger a delivery, then resume the walk. The scale must never inherit the town name. Repeat with a radio line and a Rare Part Signal. Check Command view both within and beyond tower range.
+Start on the East Bank during “Walk to Garden Row”. Check whether a new player reaches the west ramp, follows the road and recognizes the Windpump without opening a guide. The amber bearing should name Garden Row when space allows, with the remaining distance to the pad. Turn around and check the cyan house points back to Landing Yard. Check the house and amber diamond when they align, and compare crew dots against Juno Command within 55 m. Trigger a delivery, then resume the walk. The scale must never inherit the town name. Repeat with a radio line and a Rare Part Signal. Check Command view both within and beyond tower range.
 
 For a second check, leave two Skimmers working while repeatedly walking away and back. Look for lost cargo, duplicate shore boxes and robots freezing mid-job. The automated replay still shows a small difference between continuous and intermittent visibility. Also retry Continue near 15% cleanup after new construction and revisit a previously flown-to town. Record hardware, build ID, save age, actual route and any confusing turn in [HANDOFF](HANDOFF.md). Leave each box open until its full acceptance check passes.
 
