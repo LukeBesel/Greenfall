@@ -160,7 +160,17 @@ static func run_all(rig: Rig, verbose: bool = false, grounds: Array = [], with_t
 				rig.load_story()
 				var s2 := Search.new(rig)
 				s2.explore(true, 0)
-				_findings(s2, "%s | save on '%s' | %s" % [ground, card, tweak], lines, totals, verbose)
+				var label := "%s | save on '%s' | %s" % [ground, card, tweak]
+				if s2.dead_ends().is_empty():
+					_findings(s2, label, lines, totals, verbose)
+					continue
+				# The card's own job goes nowhere. Is there any way out at all?
+				var first: Dictionary = s2.nodes[s2.start].snap
+				rig.restore(first, true)
+				var wide := Search.new(rig)
+				wide.max_nodes = 12000
+				wide.explore(false, 4)
+				_findings(wide, label + " | card's own job goes nowhere, any four other moves allowed", lines, totals, true)
 	var out := totals.duplicate()
 	out["lines"] = lines
 	return out
