@@ -61,6 +61,30 @@ static func data() -> Dictionary:
 	return _data
 
 
+## [perf] Every base's builder script, loaded behind the loading screen and held for the session.
+## Loaded (parsed and compiled) on the first visit it was 60-100 ms inside the first frame of a
+## town's build: the jolt walking up to Garden Row or Crane Court ("site:town layout").
+static var _held: Array[Resource] = []
+
+
+static func prewarm() -> void:
+	if not _held.is_empty():
+		return
+	var seen: Dictionary = {}
+	for v: Variant in (data().get("bases", {}) as Dictionary).values():
+		var bname: String = str((v as Dictionary).get("builder", "")) if v is Dictionary else ""
+		var path: String = "res://planet/sites/character/%s.gd" % bname
+		if bname == "" or seen.has(path) or not ResourceLoader.exists(path):
+			continue
+		seen[path] = true
+		var r: Resource = await BuildBudget.fetch(path)
+		if r == null:
+			r = load(path)
+		if r:
+			_held.append(r)
+		await BuildBudget.check("base looks")
+
+
 ## The look entry for a hub id ({} when the base has none).
 static func look_for(id: String) -> Dictionary:
 	var d: Dictionary = data().get("bases", {})
@@ -207,6 +231,24 @@ func solid(at: Vector3, size: Vector3, yaw: float = 0.0) -> void:
 	var s: float = absf(sin(yaw))
 	var ext := Vector2(size.x * c + size.z * s, size.x * s + size.z * c)
 	foot.append(Rect2(Vector2(at.x, at.z) - ext * 0.5, ext))
+
+
+## [todo-qa] GF-061: a box for a piece shown only at some levels (a tipped crate at level 1). Not a
+## footprint (foot) or a showpiece part; the builder turns it on and off with its group.
+func staged_solid(at: Vector3, size: Vector3, yaw: float = 0.0) -> CollisionShape3D:
+	if _body == null:
+		_body = StaticBody3D.new()
+		_body.name = "Solids"
+		_body.collision_layer = PhysLayers.WORLD | PhysLayers.PROP
+		_body.collision_mask = 0
+		add_child(_body)
+	var cs := CollisionShape3D.new()
+	var bx := BoxShape3D.new()
+	bx.size = size
+	cs.shape = bx
+	cs.transform = Transform3D(Basis(Vector3.UP, yaw), at + Vector3(0, size.y * 0.5, 0))
+	_body.add_child(cs)
+	return cs
 
 
 ## A kit mesh (KitMesh.Builder) as a MeshInstance3D under this layer, in the base's state.

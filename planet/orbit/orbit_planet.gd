@@ -119,6 +119,9 @@ func build(p_seed: int, p_spec: Dictionary = GlobeSpec.DEFAULT, n_hubs: int = -1
 		field = SphereField.new(grid, terrain, cells, seed_value)
 	_planet_junk(str(spec.get("id", planet_id)))
 	var ko: YardKeepOut = yard_keep_out()  # [v1yard] junk right up to the pad's edge, small pieces near the start
+	if ko == null and far_keep_out():  # [GF-057] a prefab planet's far pads: pieces keep off the pads only
+		field.keep_out = far_keep_out().blocks
+		field.part_avoid = far_keep_out().near_e_point
 	if ko:
 		field.keep_out = ko.blocks
 		field.part_avoid = ko.near_e_point  # [v9a] no buried part by the bench, bin, scale or pod
@@ -135,6 +138,8 @@ func build(p_seed: int, p_spec: Dictionary = GlobeSpec.DEFAULT, n_hubs: int = -1
 			var ci: int = int(sites[i]["cell"])
 			for c: int in grid.cells_within(grid.centers[ci], sr, ci):
 				field.small_only[c] = true
+	if DevHooks.has("far-pad-report"):
+		_far_pad_report()
 	stats["field_ms"] = Time.get_ticks_msec() - tq
 	BuildBudget.lap("globe field")
 	await BuildBudget.check("globe field")  # [orbE]
@@ -350,9 +355,10 @@ func _clear_site(s: Dictionary, hub_cell: int, i: int) -> void:
 			cells.flags[c] |= SphereCells.F_HUB
 
 
-## [v10base] The keep-out with far hub i's pad in it (towns-kit planets), else null.
+## [v10base] The keep-out with far hub i's pad in it (towns-kit planets; [GF-057] and prefab
+## planets with far_pad_junk), else null.
 func _far_pad(s: Dictionary, i: int) -> YardKeepOut:
-	var ko: YardKeepOut = yard_keep_out() if i > 0 else null
+	var ko: YardKeepOut = (yard_keep_out() if yard_keep_out() else far_keep_out()) if i > 0 else null
 	if ko:
 		ko.add_pad(i, s["transform"] if s.has("transform") else terrain.site_transform(s))
 	return ko
@@ -408,6 +414,21 @@ func yard_keep_out() -> YardKeepOut:
 
 
 var _keep_out: YardKeepOut
+
+
+## [GF-057] Owner (Dec 11): "Junk surrounds every base right up to the landing spot." On a prefab
+## planet with far_pad_junk (Tidewell, Rime, Anvil) the far bases keep their junk to the 21 m
+## landing pad's edge, piece by piece, like Verdance's (YardKeepOut.add_pad). Before, every cell
+## within 60 m of a far pad went clean. The start site keeps its own 22 m clear core. Cells under
+## a prefab's buildings go clean once it is built (SiteManager._probe_footprints).
+func far_keep_out() -> YardKeepOut:
+	if _far_ko == null and PlanetCfg.far_pad_junk(str(spec.get("id", "verdance"))) and not PlanetCfg.uses_towns(str(spec.get("id", "verdance"))):
+		_far_ko = YardKeepOut.new()
+		_far_ko.radius = terrain.R
+	return _far_ko
+
+
+var _far_ko: YardKeepOut
 
 
 func start_cell() -> int:
@@ -696,3 +717,37 @@ func hub_spacing(min_only: bool) -> float:
 		s += d
 		mn = minf(mn, d)
 	return mn if min_only else s / maxf(1.0, sites.size())
+
+
+## [GF-057] Dev QA (`--far-pad-report`, headless): per far hub, how many cells within 60 m of its
+## pad start clean and how close the nearest junk cell is; then the planet's land and clean totals.
+## `--pads-old` gives the old 60 m clear to compare.
+func _far_pad_report() -> void:
+	var pid := str(spec.get("id", "verdance"))
+	for s: Dictionary in sites:
+		var i: int = int(s["index"])
+		if i == 0:
+			continue
+		var c0: int = int(s["cell"])
+		var bare: int = 0
+		var near: float = INF
+		for c: int in grid.cells_within(grid.centers[c0], 60.0, c0):
+			if cells.state[c] == WATER:
+				continue
+			if cells.state[c] != 0:
+				bare += 1
+			elif cells.junk[c] > 0.0:
+				near = minf(near, grid.distance_m(c, c0))
+		print("[farpad] %s hub %d: %d clean land cells within 60 m, nearest junk cell %.0f m" % [pid, i, bare, near])
+	var land: int = 0
+	var done: int = 0
+	var hub: int = 0
+	for c: int in cells.n:
+		if cells.state[c] == WATER:
+			continue
+		land += 1
+		if cells.state[c] != 0:
+			done += 1
+		if cells.has_flag(c, SphereCells.F_HUB):
+			hub += 1
+	print("[farpad] %s: land %d, clean at start %d (%.2f%%), hub ground %d" % [pid, land, done, 100.0 * done / maxf(land, 1), hub])

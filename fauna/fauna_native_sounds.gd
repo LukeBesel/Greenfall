@@ -11,14 +11,30 @@ const MusicSynth := preload("res://audio/music_synth.gd")
 const NAMES: Array[String] = ["glasswing_call", "skipper_click", "mossback_tuck", "longback_breath"]
 
 static var _done: bool = false
+## [perf] The takes made ahead of time (synth_ahead), waiting for ensure() to register them.
+static var _ahead: Dictionary = {}
+
+
+## [perf] synth_all() alone (pure maths, no Audio calls): run on a worker thread during the load
+## (scenes/slice_orbit.gd, beside the crickets), so the first Fauna.setup only registers the takes.
+## Made in Fauna.setup it was the 420 ms frame of every first hub switch ("hub frame Fauna": the
+## walk into Garden Row or Crane Court froze the game for almost half a second) and of the load.
+static func synth_ahead() -> void:
+	if _done or not _ahead.is_empty():
+		return
+	var bufs: Dictionary = {}
+	synth_all(bufs)
+	_ahead = bufs
 
 
 static func ensure() -> void:
 	if _done or Audio.has_sound("glasswing_call"):
 		return
 	_done = true
-	var bufs: Dictionary = {}
-	synth_all(bufs)
+	var bufs: Dictionary = _ahead
+	_ahead = {}
+	if bufs.is_empty():
+		synth_all(bufs)
 	for nm: String in NAMES:
 		Audio.override(nm, bufs[nm])
 

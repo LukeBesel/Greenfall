@@ -42,6 +42,7 @@ func build(c: BaseCharacter) -> void:
 		if not bd.is_empty():
 			_cottages(c, bd["rect"])
 			await BuildBudget.check("site:character")
+	await BuildBudget.check("site:character shore")
 	_shore(c)
 	print("[base-look] lake_light: water %s, village %s, %s" % [
 		"none" if water.is_empty() else "%.0f m at %.0f deg" % [float(water["r"]), rad_to_deg(wa)], str(village), str(stats)] + " tris %d" % _tris())

@@ -271,10 +271,11 @@ static func secondary(btn: Button) -> void:
 ## A screen arriving: it eases in with a little weight (no flash, no unfold from a line).
 static func arrive(c: Control) -> void:
 	c.pivot_offset = c.size * 0.5
-	c.scale = Vector2(0.985, 0.985)
+	c.scale = Vector2.ONE if Calm.still() else Vector2(0.985, 0.985)  # [a11y] Reduced motion: a fade alone
 	c.modulate = Color(1, 1, 1, 0.0)
 	var tw := c.create_tween().set_parallel()
-	tw.tween_property(c, "scale", Vector2.ONE, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	if not Calm.still():
+		tw.tween_property(c, "scale", Vector2.ONE, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw.tween_property(c, "modulate:a", 1.0, 0.14)
 
 

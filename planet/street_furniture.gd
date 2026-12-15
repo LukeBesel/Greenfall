@@ -269,6 +269,9 @@ func _bus_stop(p: Vector2, o: Vector2) -> void:
 	b.box("paint:#7a5a3a", Vector3(2.0, 0.06, 0.38), xf * KitMesh.xf(Vector3(-0.2, 0.46, -0.3)), 0.01)
 	for sx2: float in [-0.9, 0.5]:
 		b.box("paint:#2c2e31", Vector3(0.06, 0.44, 0.3), xf * KitMesh.xf(Vector3(sx2, 0.22, -0.3)), 0.01)
+	# [todo-qa] GF-061: the seat inside had no collider (Lumi rolled through it; the art guard saw it
+	# once its pole fix stopped dropping long thin faces). Same footprint as the seat, a hop up.
+	_collide(xf * Transform3D(Basis(), Vector3(-0.2, 0, -0.3)), Vector3(2.0, 0.49, 0.38))
 	# Stop pole by the kerb with its round sign and a timetable box.
 	# [v6feel] 1.25 m past the shelter's end (was 0.7): the 0.6 m gap wedged Lumi; now he fits through.
 	var pole := xf * KitMesh.xf(Vector3(w * 0.5 + 1.25, 0, 0.5))
@@ -279,6 +282,8 @@ func _bus_stop(p: Vector2, o: Vector2) -> void:
 	b.box("paint:#8f8672", Vector3(0.26, 0.36, 0.05), pole * KitMesh.xf(Vector3(0, 1.5, 0.05)), 0.01)
 	_collide(xf * Transform3D(Basis(), Vector3(0, 0, -d * 0.5 + 0.1)), Vector3(w, h, 0.25))
 	_collide(xf * Transform3D(Basis(), Vector3(w * 0.5 - 0.1, 0, 0)), Vector3(0.25, h, d))
+	# [todo-qa] GF-061: the glass end had no collider (the art guard's walk-through at every stop).
+	_collide(xf * Transform3D(Basis(), Vector3(-w * 0.5 + 0.04, 0, 0)), Vector3(0.12, h, d))
 	_collide(pole, Vector3(0.15, 2.7, 0.15))
 	var gx: Vector2 = Vector2(cos(-yaw), sin(-yaw))
 	prop_rects.append(_rect_of(p, Vector2(w + 0.4, d + 0.4), yaw))
@@ -382,31 +387,47 @@ func _build_litter() -> void:
 func show_bin_repairs(life: TownLife) -> void:
 	for wood: String in _slats:
 		var fitted := 0
+		var seat_xfs: Array = []
 		for seat: Dictionary in _missing[wood]:
 			if life and life.repair_mix(seat.key) >= 0.5:
 				_slats[wood].set_instance_transform(fitted, seat.xf)
+				seat_xfs.append(seat.xf)
 				fitted += 1
 		_slats[wood].visible_instance_count = fitted
+		_keep_xfs(_slats[wood], seat_xfs)
 	if not _bags:
 		return
-	var bags := 0
-	var fallen := 0
-	var boxes := 0
+	var bags: Array = []
+	var fallen: Array = []
+	var boxes: Array = []
 	for item: Dictionary in _litter:
 		if life and life.repair_mix(item.key) >= 0.5:
 			if item.has("bin"):
-				_boxes.set_instance_transform(boxes, item.bin)
-				boxes += 1
+				_boxes.set_instance_transform(boxes.size(), item.bin)
+				boxes.append(item.bin)
 			continue
-		_bags.set_instance_transform(bags, item.bag)
-		bags += 1
+		_bags.set_instance_transform(bags.size(), item.bag)
+		bags.append(item.bag)
 		if item.has("bin"):
-			_fallen.set_instance_transform(fallen, item.bin)
-			fallen += 1
-	_bags.visible_instance_count = bags
+			_fallen.set_instance_transform(fallen.size(), item.bin)
+			fallen.append(item.bin)
+	_bags.visible_instance_count = bags.size()
+	_keep_xfs(_bags, bags)
 	if _fallen:
-		_fallen.visible_instance_count = fallen
-		_boxes.visible_instance_count = boxes
+		_fallen.visible_instance_count = fallen.size()
+		_boxes.visible_instance_count = boxes.size()
+		_keep_xfs(_fallen, fallen)
+		_keep_xfs(_boxes, boxes)
+
+
+## [todo-qa] The CPU copy of a batch's shown transforms ("inst_xf", as other builders keep): the
+## headless checks (art guard, collider audit) can't read a MultiMesh back, and without it the
+## tipped bins' colliders read as invisible walls (163 in the start town).
+func _keep_xfs(mm: MultiMesh, xfs: Array) -> void:
+	for c: Node in get_children():
+		if c is MultiMeshInstance3D and (c as MultiMeshInstance3D).multimesh == mm:
+			c.set_meta("inst_xf", xfs.duplicate())
+			return
 
 
 func _bin(p: Vector2, _o: Vector2) -> void:

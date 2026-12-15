@@ -83,7 +83,7 @@ func test_level_receipt_includes_parts_in_place_of_a_collected_keepsake() -> voi
 
 # #14: the Glim discovery line used to end in "He'll…"; the message line splits it into chunks.
 func test_long_toast_is_never_cut() -> void:
-	var t: String = "Something in the trash blinks at you. This is Juno, a small lantern robot. He lights the way at night."
+	var t: String = "Juno, the small lantern robot who held on to your pod, wakes beside you. He lights the way at night."
 	var parts: PackedStringArray = Subtitles.chunks(t)
 	var joined: String = " ".join(parts)
 	assert_true(joined.contains("lights the way at night"), "the whole line is shown: %s" % [parts])

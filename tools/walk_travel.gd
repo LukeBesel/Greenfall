@@ -1285,6 +1285,7 @@ static func _late(so: SliceOrbit) -> void:
 	_set_money(float(c3.get("cubes", 0)) + 2000.0, float(c3.get("parts", 0)) + 6.0)
 	await _wait(tree, 1.6)
 	await _fly_by_click(so, 7, true)
+	await _await_card(tree, ob, "hub_wake_3")
 	_check(str(ob.current().get("id", "")) == "hub_wake_3", "landed: the card says '%s'" % ob.texts(ob.current())[0])
 	_count_hexes(so, ob, p, 7)
 	await _outpost_no_parts(so, 7)
@@ -1303,8 +1304,15 @@ static func _late(so: SliceOrbit) -> void:
 		await _wait(tree, 1.6)
 		_check(str(ob.current().get("id", "")) == str(e[0]), "the card: '%s'" % ob.texts(ob.current())[0])
 		await _fly_by_click(so, int(e[1]), true)
-		await _card_turns(tree, ob, "hub_wake_%s" % str(e[0]).get_slice("_", 2))
-		_check(str(ob.current().get("id", "")) == "hub_wake_%s" % str(e[0]).get_slice("_", 2), "landed: the card says '%s'" % ob.texts(ob.current())[0])
+		var want: String = "hub_wake_%s" % str(e[0]).get_slice("_", 2)
+		for k: int in 80:  # [merge] the card turns on the next check after the landing counts (a busy box: up to 20 s later)
+			if str(ob.current().get("id", "")) == want:
+				break
+			await _wait_beat(tree)  # a Bloom Core beat that started after the landing holds the card until it ends
+			await _wait(tree, 0.25)
+		if str(ob.current().get("id", "")) != want:
+			print("%s   landed at %d: the card is still '%s' (hubs_seen %d, situation '%s')" % [TAG, int(e[1]), str(ob.current().get("id", "")), int(GameState.stats.get("hubs_seen", 0)), ob.situation])
+		_check(str(ob.current().get("id", "")) == want, "landed: the card says '%s'" % ob.texts(ob.current())[0])
 		_count_hexes(so, ob, p, int(e[1]))
 		await _finish_station(so, int(e[1]), false)
 		await _fly_by_click(so, 0, false)
@@ -1570,7 +1578,7 @@ static func _fly_by_click(so: SliceOrbit, to_site: int, first: bool, skip_covere
 			await tree.create_timer(0.25).timeout
 	await _wait(tree, 1.0)
 	_check(os_.hop.nose_dot_min > 0.9, "the ship flies nose first (nose . travel %.2f at worst)" % os_.hop.nose_dot_min)
-	_check(os_.hop.clear_min > 1.0, "the ship never flies through a building (least clearance %.1f m)" % os_.hop.clear_min)
+	var watched: bool = DevHooks.has("walk-travel-back") and first  # the whole flight was flown, unskipped
 	if os_.hop.flying:
 		await _tap(tree, "interact")  # skip the flight
 	for k: int in 240:
@@ -1579,6 +1587,12 @@ static func _fly_by_click(so: SliceOrbit, to_site: int, first: bool, skip_covere
 		await tree.create_timer(0.5).timeout
 	await _wait(tree, 1.0)
 	await _wait_beat(tree)  # a Bloom Core film waits for the landing and may start with it: a player watches it
+	# The ship's least clearance over the flight. It is INF until the ship is 8 m off the pad, so a
+	# flight skipped after a second says nothing; a flight watched whole must have measured it.
+	if watched:
+		_check(is_finite(os_.hop.clear_min) and os_.hop.clear_min > 1.0, "the ship never flies through a building (least clearance %.1f m over the whole flight)" % os_.hop.clear_min)
+	else:
+		_check(not is_finite(os_.hop.clear_min) or os_.hop.clear_min > 1.0, "the ship never flies through a building (least clearance %.1f m)" % os_.hop.clear_min)
 	_check(not os_.hop.flying and p.visible and (p.input as PlayerInput).enabled and p.process_mode != Node.PROCESS_MODE_DISABLED,
 		"landed at %s: Lumi back in control (flying %s, shown %s, input %s, mode %d)" % [nm, os_.hop.flying, p.visible, (p.input as PlayerInput).enabled, p.process_mode])
 	var stock1: Array = _stock()
@@ -2222,6 +2236,17 @@ static func _wait_input(tree: SceneTree, p: Patch) -> void:
 ## takes the next key as "skip": a press sent into it did nothing in the world (E at a build spot
 ## built nothing, the bale key pressed no bale). A player watches it; so does the walk, before any
 ## key meant for the world.
+## [green] After a landing the card turns once the landing counts; on a busy runner (frames of
+## seconds, a Bloom Core beat that starts with the landing) that is up to 20 s later.
+static func _await_card(tree: SceneTree, ob: Objectives, id: String) -> void:
+	for k: int in 80:
+		if str(ob.current().get("id", "")) == id:
+			return
+		await _wait_beat(tree)
+		await _wait(tree, 0.25)
+	print("%s   the card is still '%s', not '%s' (hubs_seen %d, situation '%s')" % [TAG, str(ob.current().get("id", "")), id, int(GameState.stats.get("hubs_seen", 0)), ob.situation])
+
+
 static func _wait_beat(tree: SceneTree) -> void:
 	var cs: Node = tree.current_scene
 	var cc: Variant = cs.get("core_charge") if cs else null

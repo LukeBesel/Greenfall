@@ -136,7 +136,7 @@ func test_baler_and_juno_instructions_follow_the_price_and_the_load() -> void:
 	card._process(0.1)
 	assert_eq(card._title.text, tr("Save up for the Baler"))
 	assert_true(card._chips.visible)
-	assert_eq(card._why.text, tr("Empty your chest at the bin to earn cubes."))
+	assert_eq(card._why.text, tr("Keep filling the bin. Pressed bales make more cubes."))
 	panel.expanded = false
 
 	GameState.upgrades["baler"] = 1

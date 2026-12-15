@@ -189,7 +189,7 @@ func _show(id: String, force: bool = false) -> void:
 
 func _wear(id: String) -> void:
 	if not Designs.is_unlocked(id):
-		Audio.play("error", 1.0, -6.0)
+		Audio.play("buzz", 1.2, -8.0)  # [GF-125] "error" is no sound: the refusal buzz
 		_show(id, true)
 		return
 	if not LumiStyle.wear_preset(id):  # [style] wearing a design = its preset look

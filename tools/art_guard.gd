@@ -399,7 +399,7 @@ static func _band_points(mesh: Mesh, xf: Transform3D, ground: Callable, radius: 
 	var pts: Array = []
 	var seen: Dictionary = {}
 	for i: int in range(0, faces.size(), 3):
-		var stack: Array = [[xf * faces[i], xf * faces[i + 1], xf * faces[i + 2]]]
+		var stack: Array = [[xf * faces[i], xf * faces[i + 1], xf * faces[i + 2], true]]
 		while not stack.is_empty():
 			var tri: Array = stack.pop_back()
 			var a: Vector3 = tri[0]
@@ -415,13 +415,16 @@ static func _band_points(mesh: Mesh, xf: Transform3D, ground: Callable, radius: 
 			if mx.y < g + BAND_LO or mn.y > g + BAND_HI:
 				continue
 			var e_max: float = maxf((b - a).length(), maxf((cc - b).length(), (a - cc).length()))
-			if e_max > 0.0 and (b - a).cross(cc - a).length() / e_max < 0.025:
+			# [todo-qa] Only a whole face can be a wire's sliver: halving a pole's tall side face keeps
+			# its shape but shrinks it under the bar, which hid every sign post and bus stop pole (47
+			# "invisible walls" that were in plain view).
+			if tri[3] and e_max > 0.0 and (b - a).cross(cc - a).length() / e_max < 0.025:
 				continue  # a wire's sliver
 			if e_max > 1.0:
 				var ab: Vector3 = (a + b) * 0.5
 				var bc: Vector3 = (b + cc) * 0.5
 				var ca: Vector3 = (cc + a) * 0.5
-				stack.append_array([[a, ab, ca], [ab, b, bc], [ca, bc, cc], [ab, bc, ca]])
+				stack.append_array([[a, ab, ca, false], [ab, b, bc, false], [ca, bc, cc, false], [ab, bc, ca, false]])
 				continue
 			var ctr: Vector3 = (a + b + cc) / 3.0
 			if ctr.y < g + BAND_LO or ctr.y > g + BAND_HI:
