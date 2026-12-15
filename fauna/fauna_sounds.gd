@@ -634,25 +634,77 @@ static var _loops: Dictionary = {}
 static func ensure_frontier() -> void:
 	if Audio.has_sound("ice_creak"):
 		return
+	var made: Dictionary = _synth_frontier()
+	for name: String in made:
+		Audio.override(name, made[name])
+
+
+## The frontier calls (name -> takes), in the original rng order. Pure maths: worker-safe.
+static func _synth_frontier() -> Dictionary:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 6161
-	Audio.override("ice_creak", [wav(ice_creak(rng, 0.0)), wav(ice_creak(rng, 0.25)), wav(ice_creak(rng, -0.2))])
-	Audio.override("heron", [wav(heron(rng, 0.0)), wav(heron(rng, 0.08)), wav(heron(rng, -0.06))])
+	var out: Dictionary = {}
+	out["ice_creak"] = [wav(ice_creak(rng, 0.0)), wav(ice_creak(rng, 0.25)), wav(ice_creak(rng, -0.2))]
+	out["heron"] = [wav(heron(rng, 0.0)), wav(heron(rng, 0.08)), wav(heron(rng, -0.06))]
+	return out
 
 
 ## Seamless ambience beds, made on first use: wind (desert gusts), insects (cicadas and a
 ## buzz), lapping (water against stones).
 static func loop_stream(id: String) -> AudioStreamWAV:
 	if not _loops.has(id):
-		var rng := RandomNumberGenerator.new()
-		rng.seed = hash(id)
-		var b := PackedFloat32Array()
-		match id:
-			"wind": b = wind(rng)
-			"insects": b = insects(rng)
-			"lapping": b = lapping(rng)
-		_loops[id] = wav(b, true)
+		_loops[id] = _synth_loop(id)
 	return _loops[id]
+
+
+static func _synth_loop(id: String) -> AudioStreamWAV:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(id)
+	var b := PackedFloat32Array()
+	match id:
+		"wind": b = wind(rng)
+		"insects": b = insects(rng)
+		"lapping": b = lapping(rng)
+	return wav(b, true)
+
+
+static var _frontier_busy: bool = false
+
+## [perf] ensure_frontier() and loop_stream() for `ids`, for a caller that can wait frames (a
+## frontier hub's FaunaAmbience while the hub builds behind the loader or in play): the synthesis
+## runs on a worker (it was 250 ms of one frame on Ochre's first hub), the same calls in the same
+## order, so the sounds are the same; they are registered here on the main thread.
+static func prepare_frontier_async(ids: Array) -> void:
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	while _frontier_busy and tree:
+		await tree.process_frame  # another hub's ambience is making them: wait for it
+	var need_calls: bool = not Audio.has_sound("ice_creak")
+	var need: Array = ids.filter(func(id: Variant) -> bool: return not _loops.has(str(id)))
+	if not need_calls and need.is_empty():
+		return
+	if tree == null:
+		ensure_frontier()
+		for id: Variant in need:
+			loop_stream(str(id))
+		return
+	_frontier_busy = true
+	var out: Dictionary = {}
+	var task: int = WorkerThreadPool.add_task(func() -> void:
+		if need_calls:
+			out["_calls"] = _synth_frontier()
+		for id: Variant in need:
+			out[str(id)] = _synth_loop(str(id)), false, "frontier sounds")
+	while not WorkerThreadPool.is_task_completed(task):
+		await tree.process_frame
+	WorkerThreadPool.wait_for_task_completion(task)
+	_frontier_busy = false
+	if out.has("_calls") and not Audio.has_sound("ice_creak"):
+		var calls: Dictionary = out["_calls"]
+		for name: String in calls:
+			Audio.override(name, calls[name])
+	for id: Variant in need:
+		if not _loops.has(str(id)):
+			_loops[str(id)] = out[str(id)]
 
 
 ## Makes a buffer loop seamlessly: its last `fade` seconds are crossfaded into its start and

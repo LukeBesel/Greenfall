@@ -41,15 +41,30 @@ func setup(regs: Array) -> void:
 	_rng.seed = hash(kind)
 	if kind == "":
 		return
-	FaunaSounds.ensure_frontier()
-	for id: String in levels(kind, 0.0):
+	var ids: Array = levels(kind, 0.0).keys()
+	var later: bool = BuildBudget.active()  # [perf] behind a build: the beds' synthesis on a worker
+	if not later:
+		FaunaSounds.ensure_frontier()
+	for id: String in ids:
 		var p := AudioStreamPlayer.new()
 		p.bus = "Ambience"  # [v6sound] follows the Ambience slider
-		p.stream = FaunaSounds.loop_stream(id)
+		p.stream = null if later else FaunaSounds.loop_stream(id)
 		p.volume_db = -80.0
 		add_child(p)
 		_beds[id] = p
 		_vol[id] = 0.0
+	if later:
+		_fill_beds(_beds.duplicate())
+
+
+## [perf] Gives the beds their streams once FaunaSounds has made them on a worker (static: the
+## ambience may be freed meanwhile, with its hub).
+static func _fill_beds(beds: Dictionary) -> void:
+	await FaunaSounds.prepare_frontier_async(beds.keys())
+	for id: String in beds:
+		var p: Variant = beds[id]
+		if is_instance_valid(p) and (p as AudioStreamPlayer).stream == null:
+			(p as AudioStreamPlayer).stream = FaunaSounds.loop_stream(id)
 
 
 func tick(delta: float, night: float, sound_at: Callable, lumi: Vector3) -> void:
@@ -61,7 +76,7 @@ func tick(delta: float, night: float, sound_at: Callable, lumi: Vector3) -> void
 		_vol[id] = move_toward(float(_vol[id]), float(want.get(id, 0.0)), delta * 0.25)
 		var v: float = float(_vol[id])
 		if v > 0.01:
-			if not p.playing and not Audio.holds(p):  # [v8pause] a paused bed stays paused
+			if not p.playing and p.stream != null and not Audio.holds(p):  # [v8pause] a paused bed stays paused; [perf] no stream yet: still being made
 				p.play(_rng.randf() * 4.0)
 			AudioVol.set_db(p, linear_to_db(v) - 20.0)  # [qafix] crash fix; [v10snd] was -12: "way too much wind or waves"
 		elif p.playing:
