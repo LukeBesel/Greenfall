@@ -6,7 +6,7 @@ F083, F085, F088 and F089 were not started here; another worker has them.
 
 | ID | Commit | Result | Tests | Needs |
 |---|---|---|---|---|
-| F081 | be3ce7c | Crew-only players need 26 / 66 / 146 hexes for Scoopie 2 / Haul Bug 1 / Workshop; diggers a median of 5 / 9 / 17 | 5, 444 asserts | Lucas: adopt +1 Part on the first 60 hexes? Diff in F081.md |
+| F081 | be3ce7c | Crew-only players need 26 / 66 / 146 hexes for Scoopie 2 / Haul Bug 1 / Workshop; diggers a median of 5 / 9 / 17 | 5, 444 asserts | REJECTED by Lucas 15 Dec: no extra early Parts; finding help comes later from a scanner or Juno |
 | F082 | 5b8fa4a | No defect: a buried part pays once in every dig / clear / save order | 3, 89 | none |
 | F090 | b933250 | Parts ledger exact over a trip and back. Bug beside it: the rare-part signal saves an array index and never resumed on its own part (0 of 36) | 1 + 1 pending, 305 | Codex: save the part key in events.gd. Diff in F090.md |
 | F087 | b933250 | No defect: a full crew sweep removes or duplicates nothing; it collects 10% of the Parts in the ground | 2, 2,157 | Design: nothing tells the player parts remain under clean ground |
