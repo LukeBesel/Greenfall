@@ -48,6 +48,12 @@ func crosses(a: int, b: int) -> bool:
 	return (east.has(a) and (west.has(b) or _pad.has(b))) or (east.has(b) and (west.has(a) or _pad.has(a)))
 
 
+## [F036] A home robot standing on the east bank while the bridge is down. No job the home crew
+## may take can be reached from there, so it must wait for the repair without claiming anything.
+func cut_off(cell: int) -> bool:
+	return east.has(cell) and not Bellford.bridge_fixed()
+
+
 func includes(c: int) -> bool:
 	return west.has(c) or east.has(c)
 
