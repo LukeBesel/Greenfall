@@ -33,6 +33,7 @@ var _foot: VBoxContainer
 var _root: Control
 var _list: VBoxContainer
 var _first: Button
+var _panel: PanelContainer
 
 ## [machines] Painted steel, the rocket's livery orange in the header (docs/MACHINE_SCREENS.md).
 const CREAM := MachineKit.CREAM
@@ -49,6 +50,7 @@ func _ready() -> void:
 	add_child(_root)
 	_root.add_child(MachineKit.backdrop())
 	var pc: PanelContainer = MachineKit.panel(18)
+	_panel = pc
 	pc.custom_minimum_size = Vector2(500, 0)
 	pc.set_anchors_preset(Control.PRESET_CENTER)
 	pc.grow_horizontal = Control.GROW_DIRECTION_BOTH
@@ -118,10 +120,15 @@ func offered_sites() -> Array:
 
 
 func _rebuild() -> void:
+	# [machines] Out of the list now, not at the frame's end: the old rows stood above the new ones for a
+	# frame, so the focus scrolled the list down past them and the top rows (HOME first) opened hidden.
 	for c: Node in _list.get_children():
+		_list.remove_child(c)
 		c.queue_free()
 	for c: Node in _foot.get_children():
+		_foot.remove_child(c)
 		c.queue_free()
+	_scroll.scroll_vertical = 0
 	_first = null
 	var pl_t: String = str(planet_line_fn.call())
 	_planet_line.text = pl_t
@@ -207,8 +214,19 @@ func _rebuild() -> void:
 
 ## [v6hubs] The list takes the height it needs, up to what the screen leaves.
 func _fit() -> void:
-	var room: float = maxf(160.0, get_viewport().get_visible_rect().size.y - 210.0 - _foot.get_combined_minimum_size().y)
+	# [machines] Measured, not guessed: the painted header and panel take more than the old 210 px, and
+	# a centred panel taller than the screen pushed its top rows (HOME first) off it.
+	var chrome: float = _panel.get_combined_minimum_size().y - _scroll.get_combined_minimum_size().y
+	var room: float = maxf(160.0, get_viewport().get_visible_rect().size.y - 48.0 - chrome)
 	_scroll.custom_minimum_size.y = minf(_list.get_combined_minimum_size().y, room)
+	_recentre.call_deferred()
+
+
+## Back to the list's own size, centred (after a longer list the panel kept its old height).
+func _recentre() -> void:
+	_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER, Control.PRESET_MODE_MINSIZE)
+	_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_panel.grow_vertical = Control.GROW_DIRECTION_BOTH
 
 
 func _button(text: String) -> Button:
