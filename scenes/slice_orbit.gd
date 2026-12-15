@@ -226,6 +226,7 @@ func build(p_world: Node3D) -> void:
 	FaunaNativeSounds.ensure()  # [perf] registered here (made on the worker), not in the first hub's Fauna.setup
 	if BuildBudget.active():
 		await FaunaModels.prewarm()  # [v5load] the animals' procedural meshes, before the hub frame makes the wildlife
+		await BaseCharacter.prewarm()  # [perf] the bases' builder scripts (60-100 ms each at a town's first build)
 		StorySfx.ensure()  # [v6qa] the eggs' synthesised sounds (40 ms): behind the loader, not at the first hub switch (a save loaded between hubs)
 		await BuildBudget.check("story sfx")
 	_build_story()
