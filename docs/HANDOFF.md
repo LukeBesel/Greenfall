@@ -118,6 +118,8 @@ Only a fresh Verdance landing sets wend_local_route. Continue retains the origin
 
 **Mac update 9031a385 and Walk126.** SHA-256 611ae4f887354ec105c7225d4b920ce79ee53a3b9105e6bf934829cabaef031f. Verified ZIP, shell syntax, executable mode, wrong-base rejection and rebuilt pack digest. Headless Linux release ran 2400 frames on fresh Verdance without intro, loader 13.1 s with a 448 ms build frame. Mac launch, graphics, audio and actual walkthrough remain open. 44 tests passed. Controlled two-minute backlog of 30 local bales with no manual trips or new production yielded 0 vs 6 bales/min and 0 vs 18.75 cubes/min with one starting driver, leaving 18 bales. Does not establish player balance with live production.
 
+**Fable 5 only** See [FABLE_QUEUE.md](FABLE_QUEUE.md) for 100 advanced assignments and ownership boundaries. Keep work on independent branches. Codex owns visual changes, onboarding, the Locker for Lumi, Juno and field robots, and integration. No hourly automation.
+
 ## How to verify a shared fix
 
 For each item, identify the affected family, trace the shared implementation and check for separate paths. Preserve intentional differences. Examples of coverage include

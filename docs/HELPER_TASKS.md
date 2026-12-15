@@ -1,4 +1,5 @@
 # Independent tasks for another checkout
+> **Fable 5 only** — Use [the 100-task engineering queue](FABLE_QUEUE.md). Older queues and schedules below are historical. Do not restart them.
 
 **December 12 update for helpers** — Pick Verdance work only, including from the older queues below. Keep later planets in the backlog. Use a fresh profile for the opening or an earned save for a specific town. Record a short reproduction and what the player actually sees.
 
