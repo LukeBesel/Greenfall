@@ -424,6 +424,13 @@ func next_planet_route() -> Dictionary:
 	if k >= Homeward.planets().size() or not Homeward.planet_open(k):
 		return {"id": "planet_keep", "type": "planet_pct", "_home_route": true, "target": 1.0,
 			"text": "Restore all five planets", "desc": keep}
+	var nav := int(Homeward.planet_def(k).get("nav", 0))
+	if Homeward.drive() < nav:
+		# The way on is the next drive (Tidewell -> Rime: Mk VI). Say that, with its price, instead
+		# of "Fly to Rime" over a blocker line (the bot sat 14+ min on it; so would a player).
+		var title := "Build the Mk VI drive" if nav == 6 else "Build the Mk V Orbital drive"  # data/goals.json texts
+		return {"id": "next_drive", "type": "stat", "key": "drive_tier", "_home_route": true, "target": float(nav),
+			"text": title, "desc": tr("Fly to %s") % Homeward.planet_name(k) + "\n" + keep}
 	var why := Homeward.flight_blocker(k)
 	return {"id": "next_planet", "type": "stat", "key": "planets_visited", "_home_route": true,
 		"target": float(GameState.stats.get("planets_visited", 0.0)) + 1.0,
@@ -2176,6 +2183,8 @@ func step_target(def: Dictionary) -> Dictionary:
 	if def.has("_home_route"):
 		if def.get("type") == "planet_pct":
 			return {"to": "hex", "row": []}
+		if def.get("id") == "next_drive" and not GameState.can_afford_all(_price_for(def)):
+			return {"to": "hex", "row": []}  # earn the drive's price first, as every priced step does
 		var director := HomewardDirector.of(world)
 		if def["id"] in ["home_last_seed", "home_launch"] and director and is_instance_valid(director._bed):
 			return {"to": "place", "pos": director._bed.global_position, "row": []}
