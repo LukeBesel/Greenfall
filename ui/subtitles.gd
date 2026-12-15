@@ -92,7 +92,8 @@ var _pill: TransmissionPanel
 var _badge: VBoxContainer
 var _mark: TransmissionPanel.SignalMark
 var _tag: Label
-var _label: Label
+var _label: KeyLabel  # [keys] a toast's "{interact}" keys show as badges of the device in use
+var _keys: String = ""  # [keys] the line on screen with its keys as tokens ("" = none)
 var _queue: Array[Dictionary] = []
 var _cur: Dictionary = {}
 var _phase: int = 0  # 0 idle, 1 fade in, 2 hold, 3 fade out, 4 gap, 5 waiting to start
@@ -553,7 +554,7 @@ func _ready() -> void:
 	_tag.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_tag.set_meta(&"a11y_text_fixed", true)  # [a11y] sized here: preset x Text size (font_sizes)
 	_badge.add_child(_tag)
-	_label = UITheme.label("", 19, Color(0.95, 0.94, 0.9))
+	_label = KeyLabel.make("", 19, Color(0.95, 0.94, 0.9))
 	_label.add_theme_font_override("font", UITheme.face("medium"))
 	_label.add_theme_constant_override("line_spacing", -1)
 	_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -736,6 +737,10 @@ func queue_toast(text: String, kind: String = "info") -> void:
 	text = tr(text) if text != "" else text
 	if text.strip_edges() == "":
 		return
+	var keyed: String = ""  # [keys] "{interact}" tokens: words here, badges drawn by the line's KeyLabel
+	if KeyText.has_keys(text):
+		keyed = KeyText.tidy(text)
+		text = KeyText.plain(keyed)
 	kind = toast_kind(text, kind)
 	if kind in CUT_KINDS:  # [v4calm] item 49
 		cut_count += 1
@@ -747,11 +752,12 @@ func queue_toast(text: String, kind: String = "info") -> void:
 	for q: Dictionary in _queue:
 		if q.has("key") and str(q["key"]) == key:
 			q["text"] = text  # the newer numbers win; one line instead of several
+			q["keys"] = keyed
 			q["t"] = _clock
 			return
 	# Merge and expire whole notices. Splitting before a merge left old
 	# numbers in the tail, even when the first page had been updated.
-	_enqueue([{"text": text, "speaker": "toast:" + kind, "last": true, "prio": prio, "t": _clock, "key": key}])
+	_enqueue([{"text": text, "speaker": "toast:" + kind, "last": true, "prio": prio, "t": _clock, "key": key, "keys": keyed}])
 	# Too many toasts waiting: the lowest-value, oldest go (story is kept).
 	var n: int = 0
 	for q: Dictionary in _queue:
@@ -921,10 +927,15 @@ func _next() -> void:
 	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if _badge.visible else HORIZONTAL_ALIGNMENT_CENTER
 	_col = sp["col"]
 	_label.add_theme_color_override("font_color", _col)
+	var whole_keys: String = str(_cur.get("keys", ""))
+	if whole_keys != "" and _cur.has("key") and is_start(_cur):
+		_cur["text"] = KeyText.plain(whole_keys)  # [keys] names for the device in use now, not when it queued
 	_paginate_radio(toast and _cur.has("key") and is_start(_cur))
 	var gm: Array = glitch_mask(str(_cur["text"]))
 	_chars = gm[0]
 	_mask = gm[1]
+	# [keys] This page's own keys (a long notice is cut into pages from its words).
+	_keys = KeyText.piece_of(whole_keys, _chars) if whole_keys != "" else ""
 	_choose_lines()
 	_heavy = _mask.has(true)
 	_calm_drawn = false
@@ -1019,11 +1030,11 @@ func _choose_lines() -> void:
 	if not _is_low():
 		# Flow the translation into the radio column. A manual break plus
 		# word wrapping would leave an orphan word on the middle line.
-		_label.text = _chars
+		_put(_chars)
 		_fit_width()
 		return
 	var wrapped: String = wrap_two(_chars)
-	_label.text = wrapped
+	_put(wrapped)
 	_fit_width()
 	if wrapped.length() > _chars.length():  # CJK: a break was inserted, not swapped for a space
 		_mask.insert(wrapped.find("\n"), false)
@@ -1037,7 +1048,7 @@ func _glitch(_delta: float) -> void:
 	if Settings.reduced_motion:
 		if not _calm_drawn:
 			_calm_drawn = true
-			_label.text = calm_text(_chars, _mask)
+			_put(calm_text(_chars, _mask))
 			_label.add_theme_color_override("font_color", _col)
 			offset = Vector2.ZERO
 			_dirty = false
@@ -1047,11 +1058,21 @@ func _glitch(_delta: float) -> void:
 	# a font bug. It was a 150 ms scramble on every line (toasts share this bar) and a constant
 	# one on [glitch] spans. The markup is still parsed and never reaches the screen.
 	if _label.text != _chars:
-		_label.text = _chars
+		_put(_chars)
 	if offset != Vector2.ZERO or _dirty:
 		offset = Vector2.ZERO
 		_label.add_theme_color_override("font_color", _col)
 		_dirty = false
+
+
+## [keys] Puts `s` on the line: the page's keys as badges when `s` is its words (wrapped or not),
+## else plain text (speech, a redacted block).
+func _put(s: String) -> void:
+	var k: String = KeyText.rekey(s, _keys) if _keys != "" else ""
+	if k != "":
+		_label.set_keyed(k)
+	else:
+		_label.text = s
 
 
 ## [a11y] The line with its heavy-glitch characters as a steady block (reduced motion). Pure.

@@ -253,7 +253,7 @@ func repair_bench() -> void:
 		if p_in is PlayerInput:
 			(p_in as PlayerInput).enabled = true
 		GameState.inc_stat("bench_repaired")
-		EventBus.toast.emit(tr("Workbench fixed! Press %s at it to buy upgrades.") % Settings.glyph("interact"), "info"))  # [v3clear] the key glyph
+		EventBus.toast.emit(KeyText.fill(tr("Workbench fixed! Press %s at it to buy upgrades."), ["interact"]), "info"))  # [v3clear] the key glyph
 
 
 ## Instant repair (autoplay, tests).
