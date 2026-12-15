@@ -3,9 +3,15 @@ extends "res://planet/sites/character/town_look.gd"
 ## lattice masts and dishes on their roofs (leaning and drooping while broken, upright and aimed,
 ## red lamps on top, when repaired). One block beside the yard is opened for the old star-chart
 ## house: a stone drum under a patina dome with its observing slit, a portico facing the yard and a
-## star map set in the paving in front. Its telescope shows in the slit once the base is restored.
+## star map set in the paving in front. Asleep, the dome is parked with its slit turned away and the
+## shutter shut; woken in play, it turns its slit out over the yard, rolls the shutter back and lowers
+## the telescope to its sightline (signal_dome.gd, issue 98 V01). Repaired or restored, it stands open.
 
 var _obs: Vector2i = Vector2i(99, 99)
+## The observatory's dome, shutter and telescope (signal_dome.gd): parked while the base sleeps,
+## turned open to its sightline on the wake.
+var dome: SignalDome
+var _last_state: String = ""
 
 
 func plan(c: BaseCharacter) -> void:
@@ -93,41 +99,15 @@ func _observatory(c: BaseCharacter, bt: Batch, r: Rect2) -> void:
 		if k % 2 == 0:
 			b.box("glass", Vector3(0.6, 1.6, 0.05), t * Transform3D(_yaw(a + TAU / 32.0), Vector3(0, 3.6, 0)) * _x(Vector3(0, 0, R + 0.02)), 0.01)
 	b.cyl("stone", R + 0.35, 0.5, t * _x(Vector3(0, 0.45 + H, 0)), 0.06, 32)
-	# the dome (patina copper) with its slit and ribs
+	# The dome, its shutter and the telescope move (signal_dome.gd, issue 98 V01): the drum carries
+	# the eight bogies the dome's ring rides on.
 	var y0: float = 0.95 + H
-	var prof := PackedVector3Array()
-	for k: int in 9:
-		var a: float = PI * 0.5 * k / 8.0
-		prof.append(Vector3(cos(a) * R, y0 + sin(a) * R * 0.92, 0))
-	prof.append(Vector3(0, y0 + R * 0.92, 0))
-	b.add("paint:dome", KitMesh.lathe(prof, 32), t)
-	for k: int in 7:
-		var a0: float = PI * 0.5 * k / 7.0
-		var a1: float = PI * 0.5 * (k + 1) / 7.0
-		var q0 := Vector3(0, y0 + sin(a0) * R * 0.92, cos(a0) * R)
-		var q1 := Vector3(0, y0 + sin(a1) * R * 0.92, cos(a1) * R)
-		var mid: Vector3 = (q0 + q1) * 0.5
-		var ang: float = atan2(q1.y - q0.y, q1.z - q0.z)
-		b.box("dark_steel", Vector3(1.3, 0.12, q0.distance_to(q1) + 0.05), t * _x(mid + Vector3(0, 0.02, 0.03), Vector3(-rad_to_deg(ang), 0, 0)), 0.01)
-		for s: float in [-1.0, 1.0]:
-			b.box("paint:iron", Vector3(0.12, 0.2, q0.distance_to(q1) + 0.05), t * _x(mid + Vector3(s * 0.7, 0.05, 0.06), Vector3(-rad_to_deg(ang), 0, 0)), 0.01)
-	for k: int in 8:
-		var a: float = TAU * k / 8.0 + PI / 8.0
-		b.box("paint:iron", Vector3(0.1, 0.1, 0.1), t * Transform3D(_yaw(a), Vector3(0, y0 + 0.05, R + 0.05)), 0.01)
-	b.cyl("paint:iron", 0.3, 0.5, t * _x(Vector3(0, y0 + R * 0.92 - 0.05, 0)), 0.04, 10)
-	# the telescope in the slit (restored)
-	b = bt.g("bloom")
-	var tt: Transform3D = t * _x(Vector3(0, y0 + 1.2, 1.0), Vector3(-50, 0, 0))
-	b.cyl("paint:awn_cream", 0.55, 4.6, tt, 0.06, 14)
-	b.cyl("dark_steel", 0.6, 0.4, tt * _x(Vector3(0, 4.4, 0)), 0.04, 14)
-	# holes in the dome (broken)
-	b = bt.g("broken")
-	for k: int in 5:
-		var a: float = TAU * (k * 0.21 + 0.37)
-		var e: float = deg_to_rad(20.0 + k * 11.0)
-		var q := Vector3(sin(a) * cos(e) * R, y0 + sin(e) * R * 0.92, cos(a) * cos(e) * R) * 1.004
-		var bs := Basis.looking_at(Vector3(q.x, (q.y - y0) / 0.92, q.z).normalized(), Vector3.UP)
-		b.box("dark_steel", Vector3(1.2, 0.9, 0.08), t * Transform3D(bs, q), 0.01)
+	for k: int in 16:  # rollers on axles, a short block under each
+		var a: float = TAU * k / 16.0 + PI / 16.0
+		var rt: Transform3D = t * Transform3D(_yaw(a), Vector3(0, y0, R + 0.06))
+		b.cyl("dark_steel", 0.12, 0.2, rt * Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(0, 0, -0.1)), 0.02, 10)
+		b.box("paint:iron", Vector3(0.32, 0.08, 0.28), rt * _x(Vector3(0, -0.02, 0)), 0.01)
+	_make_dome(c, t, R, y0 + 0.12)  # the dome's ring rides on the rollers' tops
 	# portico facing the yard
 	b = bt.g("all")
 	var pz: float = R + 1.4
@@ -171,3 +151,37 @@ func _observatory(c: BaseCharacter, bt: Batch, r: Rect2) -> void:
 			lantern(c, bt, lp, 4.8, yaw + (PI if s > 0.0 else 0.0))
 	c.solid(Vector3(p.x, 0, p.y), Vector3(R * 1.78, H, R * 1.78), yaw)
 	c.solid(t * Vector3(0, 0, pz - 0.6), Vector3(6.0, 0.5, 3.2), yaw)
+
+
+## The moving dome in the observatory's frame `t`, its meshes in this base's level groups.
+func _make_dome(c: BaseCharacter, t: Transform3D, R: float, y0: float) -> void:
+	dome = SignalDome.new()
+	dome.name = "StarDome"
+	dome.radius = R
+	dome.base_y = y0
+	dome.transform = t
+	c.add_child(dome)
+	var sd: int = c.hub_index * 17 + 61
+	dome.setup(func(s: int) -> KitMesh.Builder: return KitMesh.Builder.new(s, PALETTE),
+		func(bb: KitMesh.Builder, lo: int, hi: int) -> MeshInstance3D:
+			var mi: MeshInstance3D = c.add_kit(bb, Transform3D.IDENTITY)
+			_parts.append([mi, lo, hi, "", -1])  # town_look.gd parts carry a foliage surface index now: none here
+			return mi, sd)
+	dome.show_parked()
+
+
+## The town pieces' levels (town_look.gd), then the dome: played once on a live broken -> powered
+## change (the base woken in play); a load, a base streamed back in or a repeated update shows the
+## settled pose at once.
+func set_state(c: BaseCharacter, state: String, level: int) -> void:
+	super.set_state(c, state, level)
+	if is_instance_valid(dome):
+		var powered: bool = level >= 2
+		var live: bool = _last_state == "broken" and powered and dome.is_inside_tree()
+		if not powered:
+			dome.show_parked()
+		elif live:
+			dome.play()
+		elif not dome.playing:
+			dome.show_settled()
+	_last_state = state
