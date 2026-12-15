@@ -179,6 +179,15 @@ func open_panel() -> void:
 	_first_focus().call_deferred("grab_focus")  # [v6screens] Basics alone hides the tab row: focus its first row
 
 
+## [a11y] Opens straight on one tab (TABS index) with the full tab row: the title's first-launch
+## Settings goes to Accessibility, so text size, subtitles, sound captions and motion are one press
+## from the first screen, before the opening film (PR 83 review "Settings before the opening").
+func open_panel_at(tab: int) -> void:
+	_set_more(true)
+	_show_tab(clampi(tab, 0, TABS.size() - 1))
+	open_panel()
+
+
 ## [v6screens] Where the focus starts: the tab, or on Basics alone (no tab row) its first row.
 func _first_focus() -> Control:
 	if _more:

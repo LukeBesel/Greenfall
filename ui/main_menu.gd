@@ -421,7 +421,14 @@ func _build_ui() -> void:
 	_first_btn = buttons[0]
 	if Demo.is_demo():  # [steam]
 		buttons.append(_menu_button(tr("Wishlist on Steam"), SteamService.open_store_page))
-	buttons.append(_menu_button(tr("Settings"), _open_settings))
+	# [a11y] First launch: Settings says what is there for reading and comfort and opens on the
+	# Accessibility tab, so it is set before the opening film (PR 83 review). Later: as before.
+	if not active_played and others.is_empty():
+		var acc: Button = _menu_button(tr("Settings"), _open_settings.bind(SettingsPanel.TABS.find("Accessibility")), tr("Text size, subtitles, motion"))
+		acc.name = "SettingsFirst"
+		buttons.append(acc)
+	else:
+		buttons.append(_menu_button(tr("Settings"), _open_settings))
 	# [v1menu] No Credits button (owner, 2026-11-08); the panel stays for --menu=credits.
 	buttons.append(_menu_button(tr("Quit"), func() -> void: get_tree().quit()))
 	_all_buttons = buttons
@@ -806,10 +813,13 @@ func _on_profiles_closed(changed: bool) -> void:
 	_on_sub_closed(4)
 
 
-func _open_settings() -> void:
+func _open_settings(tab: int = -1) -> void:
 	_main.process_mode = Node.PROCESS_MODE_DISABLED
 	_main.visible = false
-	_settings.open_panel()
+	if tab >= 0:
+		_settings.open_panel_at(tab)
+	else:
+		_settings.open_panel()
 
 
 func _open_credits() -> void:
