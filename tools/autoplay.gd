@@ -15,6 +15,8 @@ extends InputSource
 ##   godot --headless --path . -- --fresh --autoplay --time-scale=8 --quit-after=950
 ## Research and the rocket's cells run on the play clock (stats.time_played), so a time-scaled run
 ## sees them at the same pace a player would.
+## [q02] --autoplay-spend=plan|free|useful adds Q02's purchasing-power meters (report key "q02");
+## free / useful play a player who spends freely (tools/claude/q02_spend.gd, docs/qa/claude/q02.md).
 
 const BENCH_POS := Vector3(-3.6, 0, 2.2)
 const BENCH_STAND := Vector3(-1.4, 0, 2.2)
@@ -84,6 +86,9 @@ var _skip_shard: Dictionary = {}
 var _shard_t: Dictionary = {}
 var _stopping: bool = false
 var _start_t: float = 0.0
+## [q02] --autoplay-spend: Q02's meters, and with free / useful a player who spends freely
+## (tools/claude/q02_spend.gd). null without the flag: the bot plays as before.
+var _q02: RefCounted = null
 
 
 func _init(p_world: Node) -> void:
@@ -92,6 +97,8 @@ func _init(p_world: Node) -> void:
 	pw.world = p_world
 	p_world.add_child.call_deferred(pw)
 	_start_t = float(GameState.stats.get("time_played", 0.0))
+	if DevHooks.has("autoplay-spend"):  # [q02]
+		_q02 = (load("res://tools/claude/q02_spend.gd") as GDScript).new(self)
 	_hook(EventBus.cube_made, func(_i: Dictionary) -> void: _mark("first_cube_s"))
 	_hook(EventBus.cube_cashed, func(_v: BigNum, _p: Vector3) -> void:
 		_mark("first_cashin_s")
@@ -1422,6 +1429,8 @@ func _arc(p: Patch) -> bool:
 
 func _manage(p: Patch) -> void:
 	_log_card()
+	if _q02:
+		_q02.tick()  # [q02]
 	_paint_zones()
 	_campaign(p)
 	if world.get("hub") != null and int(world.hub.level) != _hub_level_seen:
@@ -1527,6 +1536,8 @@ func _shopping_list() -> Dictionary:
 				out["trip"] = true
 	if _pace_upgrade() != "":
 		out["trip"] = true  # [pace]
+	if _q02 and _q02.free and _q02.any_affordable():
+		out["trip"] = true  # [q02] a free spender walks back for anything he can pay for
 	var up: String = _best_upgrade(float(out["reserve"]), float(out.get("hub_save", 0.0)) <= 0.0)
 	if up != "" and (_goal_upgrade() != "" or Economy.upgrade_cost(up).to_float() * 3.0 < cubes):
 		out["trip"] = true
@@ -1535,6 +1546,8 @@ func _shopping_list() -> Dictionary:
 
 func _shop(want: Dictionary) -> void:
 	var fleet: Fleet = world.fleet
+	if _q02 and _q02.free:
+		_q02.free_pass()  # [q02] the cheapest affordable thing first, until nothing is affordable
 	# 0) [onboard] The Signal Tower: the first tier right away (WREN), later tiers with the base level.
 	var tower: SignalTower = world.get_node_or_null("SignalTower") as SignalTower
 	if tower and SignalTower.tier() < mini(SignalTower.max_tier(), maxi(1, int(GameState.world.get("hub_level", 1)))) \
@@ -2486,6 +2499,8 @@ func write_report() -> void:
 	_report["ignored_pieces"] = _ignore_piece.size()
 	_report["campaign_min"] = AutoplayCampaign.timeline_min()  # [beat] milestones across stages
 	_report["district"] = str(world.get("district_name"))
+	if _q02:
+		_report["q02"] = _q02.report()  # [q02]
 	var path: String = ProjectSettings.globalize_path("res://screenshots/autoplay_report.json")
 	if DevHooks.get_s("save-dir", "") != "":  # [orbC] parallel staged runs keep their own report
 		path = path.replace(".json", "_%s.json" % DevHooks.get_s("save-dir", "").validate_filename())
