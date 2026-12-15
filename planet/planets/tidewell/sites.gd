@@ -127,7 +127,7 @@ func _landing_berth() -> void:
 		var angle := Vector3(11.0, 0, 0)
 		var center := Vector3(0, 0.29, 8.8)
 		var size := Vector3(4.0, 0.2, 4.0)
-		TideProps.solid_box(_groups["always"], o, bs, center, size, angle, PhysLayers.WORLD)
+		TideProps.solid_floor(_groups["always"], o, bs, center, size, angle, PhysLayers.WORLD)
 		TideProps.box(a, o, bs, center, size, TideProps.m(self, "timber2"), angle, 0.03)
 		for x: float in [-1.86, 1.86]:
 			TideProps.box(a, o, bs, center + Vector3(x, 0.105, 0), Vector3(0.2, 0.045, 4.0), TideProps.m(self, "steel"), angle)
@@ -555,7 +555,7 @@ func _site_stilts() -> void:
 			if px < 4:
 				var q := Vector3(-sx * 0.5 + 0.6 + (px + 1) * (sx - 1.2) / 4.0, 0, pp.z)
 				TideProps.pipe(a, deck_c, bs, pp + Vector3(0, -0.2, 0), q + Vector3(0, deck_y - 0.5, 0), 0.07, TideProps.m(self, "timber2"), 6)
-	TideProps.solid_box(_groups["always"], deck_c, bs, Vector3(0, deck_y - 0.6, 0), Vector3(sx, 1.2, sz), Vector3.ZERO, PhysLayers.WORLD)
+	TideProps.solid_floor(_groups["always"], deck_c, bs, Vector3(0, deck_y - 0.6, 0), Vector3(sx, 1.2, sz), Vector3.ZERO, PhysLayers.WORLD)
 	for k: int in 6:
 		TideProps.solid_cyl(_groups["always"], deck_c, bs, Vector3(-sx * 0.5 + 0.6 + (k % 3) * (sx - 1.2) / 2.0, -2.5, -sz * 0.5 + 0.6 + (k / 3) * (sz - 1.2)), Vector3(-sx * 0.5 + 0.6 + (k % 3) * (sx - 1.2) / 2.0, deck_y - 1.2, -sz * 0.5 + 0.6 + (k / 3) * (sz - 1.2)), 0.3)
 	TideProps.rail(a, deck_c, bs, [Vector3(-sx * 0.5 + 0.2, deck_y, sz * 0.5 - 0.2), Vector3(-sx * 0.5 + 0.2, deck_y, -sz * 0.5 + 0.2), Vector3(sx * 0.5 - 0.2, deck_y, -sz * 0.5 + 0.2)] as Array[Vector3], 1.0, TideProps.m(self, "ledger"))
@@ -578,7 +578,7 @@ func _site_stilts() -> void:
 		a.rod(TideProps.m(self, "rope_line"), w0 + wb * Vector3(sd, 0.95, 0), w1 + wb * Vector3(sd, 0.95, 0), 0.025, 5)
 	var wz: Vector3 = (w1 - w0).normalized()
 	var wx: Vector3 = Vector3.UP.cross(wz).normalized()
-	TideProps.solid_box(_groups["always"], (w0 + w1) * 0.5, Basis(wx, wz.cross(wx), wz), Vector3(0, -0.25, 0), Vector3(1.6, 0.4, w0.distance_to(w1)), Vector3.ZERO, PhysLayers.WORLD)
+	TideProps.solid_floor(_groups["always"], (w0 + w1) * 0.5, Basis(wx, wz.cross(wx), wz), Vector3(0, -0.25, 0), Vector3(1.6, 0.4, w0.distance_to(w1)), Vector3.ZERO, PhysLayers.WORLD)
 	# Beach: rocks (natural), a beached skiff, a net rack, crates, a lamp post.
 	var c: Vector2 = islands[0]["c"]
 	var rock_mat: StandardMaterial3D = AssetLib.pbr_material("dry_ground_rocks", 0.45, Color(0.7, 0.68, 0.62), true)
