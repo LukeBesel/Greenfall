@@ -4,10 +4,15 @@ extends "res://planet/sites/character/green_look.gd"
 ## vents and hatches) and its brick pump house, pipe runs between them, and terraces of cottages
 ## with front gardens round them. Broken: rust and faded paint, dry grass on the reservoir, bare
 ## gardens. Restored: clean paint, a green roof, flowers by the doors, warm lamps.
+## [V03] The reservoir's float gauge and the valve on its main (tank_hill_gauge.gd): woken in play,
+## the valve is opened, the dial comes up and the gauge's pointer creeps down into the green: full.
 
 const TANK_PAINT: Array[String] = ["paint:#8e9786", "paint:#9a5a3e", "paint:#c9bfa4"]
 
 var picks: Dictionary = {}  # role -> Array[Vector2i]
+## [V03] The reservoir's gauge and main valve: plays once on a live wake.
+var gauge: TankHillGauge
+var _last_state: String = ""
 
 
 func plan(c: BaseCharacter) -> void:
@@ -154,11 +159,47 @@ func _reservoir(c: BaseCharacter, tb: Transform3D, bs: Dictionary, h: float) -> 
 	for px: float in [1.6, 5.4]:
 		KitProps.pipe_run(s, Transform3D.IDENTITY, PackedVector3Array([Vector3(px, 0.6, zc + d * 0.5), Vector3(px, 0.6, ph.y - 2.3)]), 0.24, "paint:#4c5558")
 	K.water_butt(s, K.x(Vector3(-0.2, 0.1, ph.y + 1.5)))
+	_make_gauge(c, tb, w, d, zc, ph)
 	# planters by the door (flowers when restored)
 	KitProps.planter(bs["f"], K.x(Vector3(-4.0, 0, h - 1.8)), 2.4, "restored")
 	KitProps.planter(s, K.x(Vector3(-4.0, 0, h - 1.8)), 2.4, "broken")
 	_solid(c, tb, Vector2(-4.0, h - 1.8), Vector3(2.4, 0.6, 0.8))
 	_bump("reservoir")
+
+
+## [V03] The float gauge on the ground at the reservoir's front-west corner, its back to the wall
+## (facing the street to the west, the yard on the slant), the valve on the west main between the
+## reservoir and the pump house.
+func _make_gauge(c: BaseCharacter, tb: Transform3D, w: float, d: float, zc: float, ph: Vector2) -> void:
+	if gauge != null:
+		return  # one reservoir per base
+	var gp := Vector3(-w * 0.5 - 0.45, 0.0, zc + d * 0.5 - 1.6)
+	var front: float = zc + d * 0.5
+	gauge = TankHillGauge.new()
+	gauge.name = "ReservoirGauge"
+	gauge.transform = tb
+	c.add_child(gauge)
+	gauge.sleeve = Vector3(0.3, 1.9, -1.2)  # on the roof, 0.75 m in from the wall
+	gauge.setup(c.hub_index * 37 + 11, Transform3D(Basis(Vector3.UP, -PI * 0.5), gp), Transform3D(Basis(), Vector3(1.6, 0.6, (front + ph.y - 2.3) * 0.5)))
+	_solid(c, tb, Vector2(gp.x - 0.05, gp.z), Vector3(0.6, TankHillGauge.PULLEY_Y + 0.3, 1.3))
+	gauge.show_broken()
+
+
+func set_state(c: BaseCharacter, state: String, level: int) -> void:
+	super.set_state(c, state, level)
+	# [V03] Played once on a live broken -> powered change; a load, the base streamed back in or a
+	# repeated update shows the reservoir full at once.
+	if is_instance_valid(gauge):
+		var on: bool = state != "broken"
+		var live: bool = _last_state == "broken" and on and gauge.is_inside_tree()
+		gauge.set_look(state)
+		if not on:
+			gauge.show_broken()
+		elif live:
+			gauge.play()
+		elif not gauge.playing:
+			gauge.show_settled()
+	_last_state = state
 
 
 ## Two terraces of cottages back to back: a row facing the yard-side street and a row facing away,
