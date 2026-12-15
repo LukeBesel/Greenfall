@@ -282,7 +282,7 @@ func _play_brief(heard := 0) -> void:
 		return
 	# In the film the camera is still on the broken bench. During play the
 	# checklist owns the repair and Lumi can already be scooping by this line.
-	var last := tr("That junk has parts for a signal tower. I'll guide you [glitch]ho—[/glitch]")
+	var last := tr("The bin turns trash into cubes. Cubes build robots and a signal tower. [glitch]Lu—[/glitch]")
 	# [intro3] Not CONNECT_ONE_SHOT: that dropped the handler on the first line, so the card only
 	# came after the 30 s fallback.
 	var on_line := func(text: String, _st: int) -> void:

@@ -4,9 +4,8 @@ extends CanvasLayer
 ## and cinematic captions all go through here.
 ## Rules (owner playtest #1: "way too fast", "multiple lines at once", "words glitching"):
 ##   - ONE line on screen at a time, left in play and bottom centre in films.
-##   - Readable text never scrambles while it is up: it fades in with a light glitch (a quick
-##     chromatic flicker and a 1-2 frame scramble that resolves within ~150 ms), then stays clean.
-##   - Story-redacted text glitches HEAVILY, but only the marked spans: wrap them in
+##   - Readable text never glitches: it fades in and stays clean ([g7]: scrambled words read as a bug).
+##   - Story-redacted text glitches HEAVILY (GF-152), but only the marked spans: wrap them in
 ##     [glitch]...[/glitch] (or write [REDACTED] / ████), and the rest of the line stays clean.
 ##   - Each line stays fully visible for duration_for(text) = 55 ms per character + 1.2 s
 ##     (at least 2.5 s; Chinese and Japanese 120 ms per character), then fades, then a short gap
@@ -1030,10 +1029,13 @@ func _choose_lines() -> void:
 	_chars = wrapped
 
 
-## Purposeful glitches. Readable words: a light flicker and scramble on appearance only (~150 ms).
-## Marked spans ([glitch], [REDACTED], █): heavy, continuous scramble.
+## Purposeful glitches (GF-152: "heavy glitch effect only on redacted story text"). Readable words
+## never change: no flicker, jitter or scramble. Marked spans ([glitch], [REDACTED], █) break up
+## heavily and keep breaking up while the line is up (noise_text): each of their characters flips
+## between itself and a block of static. The label keeps the width of its widest flip so the clean
+## words beside the span never shift.
 ## [a11y] Reduced motion: none of it; redacted words show once as a steady block (calm_text).
-func _glitch(_delta: float) -> void:
+func _glitch(delta: float) -> void:
 	if Settings.reduced_motion:
 		if not _calm_drawn:
 			_calm_drawn = true
@@ -1046,12 +1048,52 @@ func _glitch(_delta: float) -> void:
 	# "Rocket piece: Se%d Stock" and "so we can 1$/k a0%", and the cyan / magenta flicker, read as
 	# a font bug. It was a 150 ms scramble on every line (toasts share this bar) and a constant
 	# one on [glitch] spans. The markup is still parsed and never reaches the screen.
-	if _label.text != _chars:
+	if _heavy:
+		_noise_t -= delta
+		if _noise_t <= 0.0:
+			_noise_t = HEAVY_TICK_S
+			_label.text = noise_text(_chars, _mask, _noise_rng)
+			if _label.autowrap_mode == TextServer.AUTOWRAP_OFF:
+				_label.custom_minimum_size.x = _heavy_width()
+	elif _label.text != _chars:
 		_label.text = _chars
 	if offset != Vector2.ZERO or _dirty:
 		offset = Vector2.ZERO
 		_label.add_theme_color_override("font_color", _col)
 		_dirty = false
+
+
+## [GF-152] Seconds between two flips of a redacted span.
+const HEAVY_TICK_S: float = 0.07
+## [GF-152] The static a redacted character breaks into (block elements: one width in any font).
+const HEAVY_NOISE: String = "▒░▓█"
+var _noise_rng := RandomNumberGenerator.new()
+
+
+## [GF-152] One frame of a breaking-up line: every heavy-glitch character is itself or a block of
+## static, at random; every other character (the readable words, spaces, line breaks) is untouched.
+static func noise_text(chars: String, mask: Array, rng: RandomNumberGenerator) -> String:
+	var out: PackedStringArray = chars.split("")
+	for i: int in out.size():
+		if i < mask.size() and bool(mask[i]) and out[i] != " " and out[i] != "\n" and rng.randf() < 0.6:
+			out[i] = HEAVY_NOISE[rng.randi_range(0, HEAVY_NOISE.length() - 1)]
+	return "".join(out)
+
+
+## [GF-152] The widest the line can get while its span flips (each redacted character at its wider
+## form), so the label does not change size under the reader's eyes.
+func _heavy_width() -> float:
+	var font: Font = _label.get_theme_font("font")
+	var px: int = _label.get_theme_font_size("font_size")
+	var widest: float = 0.0
+	for line: String in _chars.split("\n"):
+		widest = maxf(widest, font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x)
+	var extra: float = 0.0
+	var block: float = font.get_string_size("█", HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+	for i: int in _chars.length():
+		if i < _mask.size() and bool(_mask[i]) and _chars[i] != " " and _chars[i] != "\n":
+			extra += maxf(0.0, block - font.get_string_size(_chars[i], HORIZONTAL_ALIGNMENT_LEFT, -1, px).x)
+	return ceilf(widest + extra)
 
 
 ## [a11y] The line with its heavy-glitch characters as a steady block (reduced motion). Pure.
@@ -1087,10 +1129,12 @@ static func radio_width(canvas_w: float) -> float:
 	return minf(RADIO_MAX, maxf(180.0, canvas_w * 0.5 - HudReadable.SAFE - 68.0))
 
 
+## [GF-152] Subtitles stay at the bottom at every size: the tool dock steps aside while a line is up
+## (Hotbar.radio_active), so a wide line on a narrow screen (960 wide, UI 150%) no longer jumps to
+## the top left. Touch screens keep it high: the move stick owns the bottom-left corner there.
 static func radio_origin(view: Vector2, panel: Vector2) -> Vector2:
-	var gap := view.x * 0.5 - Hotbar.LEVEL_W * 0.5 - HudReadable.SAFE - panel.x
 	var y := view.y - HudReadable.SAFE - panel.y
-	if gap < RADIO_GAP - 1.0 or DisplayServer.is_touchscreen_available():
+	if DisplayServer.is_touchscreen_available():
 		y = minf(112.0, y)
 	return Vector2(HudReadable.SAFE, maxf(HudReadable.SAFE, y))
 

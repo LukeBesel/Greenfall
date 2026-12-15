@@ -1422,7 +1422,7 @@ func test_wind_pump_prices_help_fund_the_next_repair_without_replacing_the_marke
 	var price := float(HubPlan.wake_cost("ochre").cubes) + float(FarYard.cost("ochre", "bench").cubes)
 	GameState.currencies["cubes"] = BigNum.from_float(price - 1.0)
 	var flight := guide.next_cue(card)
-	assert_string_contains(flight.text, "earn", "the 4K gift is not a repair price")
+	assert_string_contains(flight.text, "stores", "the 4K gift is not a repair price")
 	assert_string_contains(flight.text, Currencies.cost_text({"cubes": 4000}))
 	GameState.upgrades["baler"] = 1
 	var sale := guide.next_cue(card)
