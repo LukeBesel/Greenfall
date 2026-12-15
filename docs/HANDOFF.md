@@ -200,6 +200,8 @@ Independently reproduced five F001 failures (9dd4fccd) and two F006 failures (52
 
 **Walk231 · Mac 687ffdaf.** Cumulative patch on eac1c823. SHA-256 0a4d103c4543cf1b49c7b596a077cf47d96714d90dc1a0c0560cbf10234c5034. ZIP, mode, updater syntax, incompatible app refusal and reconstructed pack verified. 2400 Linux release headless frames after a fresh start with intro skipped, no engine errors. Ready in 19.128 s with a concurrent Fable replay, longest frame 452 ms. No native timing claim.
 
+**Walk232–233 · F113 integration.** Reproduced the Skimmer report on Fable 723289fe with all four original probes, then exercised the live fix with a local adaptation of that replay, sphere_crew and worker_load (44 tests). Two boats on five hexes, seed 4471, 44 demotions, 42 promotions. Cargo delivered to bale records improved from 77.38 to 91.41 units compared to 95.58 continuously visible. Keep the remaining 4.2% discrepancy open for the far-mode final crumbs rule. Land regression covers a Scoopie, manual pickups and repeated settlement. This change credits only a positive shortfall and checks capacity before the next pickup. No save or pricing changes. No claim about physical cube rendering or native Mac behavior.
+
 ## How to verify a shared fix
 
 For each item, identify the affected family, trace the shared implementation and check for separate paths. Preserve intentional differences. Examples of coverage include

@@ -641,3 +641,23 @@ func test_haulbug_fetches_a_bale_lying_on_a_lake_cell() -> void:
 	crew.run_far(600.0, 1.0)
 	assert_eq(crew.bales.size(), 0, "the bale on the lake was fetched")
 	assert_gt(crew.cashed, c0, "and sold")
+
+
+func test_scoopie_settles_whole_piece_overhang_once_without_crediting_player_pickups() -> void:
+	var w := _world()
+	var crew: SphereCrew = w.crew
+	var c := _g5.cells_around(100, 1)[3]
+	var u := crew.spawn("scoopie", 0, c)
+	# Crew had credited 20%, removed 25%. Lumi picked up another 10%.
+	crew._left[c] = [0.80, 0.75]
+	crew.cells.set_junk(c, 0.65)
+	crew._settle_pieces(u, c)
+	var expected := crew.units_per(c) * 0.05
+	assert_almost_eq(float(u.hopper), expected, 0.0001)
+	assert_almost_eq(float(u.log.junk), expected, 0.0001)
+	assert_false(crew._left.has(c))
+	crew._settle_pieces(u, c)
+	assert_almost_eq(float(u.hopper), expected, 0.0001)
+	crew._left[c] = [0.60, 0.65]
+	crew._settle_pieces(u, c)
+	assert_almost_eq(float(u.hopper), expected, 0.0001)

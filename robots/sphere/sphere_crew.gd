@@ -2406,8 +2406,25 @@ const REACH_M: float = 1.1
 const PIECE_GIVEUP_S: float = 6.0
 
 
+## Far simulation removes whole pieces for fractional work. On the first
+## visible step settle the difference once, excluding anything Lumi took
+## since the last write. Clear the ledger before any cargo listeners run.
+func _settle_pieces(u: Dictionary, c: int) -> void:
+	if not _left.has(c):
+		return
+	var owed := maxf(0.0, junk_left(c) - _real_left(c)) * units_per(c)
+	_left.erase(c)
+	if owed > 0.0:
+		u["hopper"] = float(u["hopper"]) + owed
+		u["log"]["junk"] = float(u["log"]["junk"]) + owed
+		_show_hopper(u)
+
+
 func _work_pieces(u: Dictionary, c: int, dt: float) -> void:
-	_left.erase(c)  # the pieces are the account here
+	_settle_pieces(u, c)
+	if float(u["hopper"]) >= _capacity(u):
+		_hopper_full(u)
+		return
 	var b: SphereBot = u["bot"]
 	var pid: int = int(u.get("pid", -1))
 	if pid < 0 or field.piece_alive[pid] == 0 or field.piece_hex[pid] != c:
