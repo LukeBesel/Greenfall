@@ -51,7 +51,7 @@ static func register_upgrade() -> void:
 	var def: Dictionary = {
 		"id": UPGRADE_ID, "name": "Hover Sled", "tab": "patch", "icon": "tread",
 		"desc": "A hover-sled for the long roads between hubs. Each level: faster and steadier. E by the sled to ride.",
-		"stat": STAT, "mode": "add", "amount": 1.0, "unit": "", "base_cost": 2500, "growth": 6.0, "max_level": 3,
+		"stat": STAT, "mode": "add", "amount": 1.0, "unit": "", "first_cost": 10000, "base_cost": 2500, "growth": 6.0, "max_level": 3,
 	}
 	Economy.upgrade_defs[UPGRADE_ID] = def
 	Economy.upgrade_order.append(UPGRADE_ID)

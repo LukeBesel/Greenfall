@@ -412,8 +412,6 @@ func _top(slot: String, broken := false) -> void:
 	_scroll.scroll_horizontal = 0
 	_clear_items()
 	_look.hide()
-	_equip.hide()
-	_pair.hide()
 	for arrow in _fits:
 		arrow.hide()
 	_page_left.hide()
@@ -693,11 +691,8 @@ func _pick(id: String) -> void:
 var _look: Control
 var _choice: Label
 var _options: HBoxContainer
-var _equip: Button
-var _pair: Button
 var _fits: Array[Button] = []
 var _outfit := ""
-var _initial: LineEdit
 
 
 func _build_styles() -> void:
@@ -705,7 +700,7 @@ func _build_styles() -> void:
 	_look.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_at(_look,770,303,446,145)
 	_choice = Inst.text("",20,TEXT,UITheme.face("semibold"))
-	_choice.size = Vector2(289,43)
+	_choice.size = Vector2(442,43)
 	_choice.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_choice.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_choice.clip_text = true
@@ -714,30 +709,9 @@ func _build_styles() -> void:
 	_options.position = Vector2(0,47)
 	_options.add_theme_constant_override("separation",8)
 	_look.add_child(_options)
-	_equip = _button(1068,308,144,36,"",_wear_selection)
-	_pair = _button(1035,403,177,38,tr("Match Lumi"),_match_lumi)
-	_pair.add_theme_stylebox_override("normal",UITheme.box(Color(ICE,0.06),Color(ICE,0.5),1,5,3))
-	_pair.add_theme_color_override("font_color", ICE)
 	for side in [false,true]:
 		var b := _button(990 if not side else 1103,353,109,39,tr("Backward") if side else tr("Forward"),_fit_cap.bind(side))
 		_fits.append(b)
-	_initial = LineEdit.new()
-	_initial.max_length = 1
-	_initial.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_initial.placeholder_text = "–"
-	_initial.add_theme_constant_override("minimum_character_width", 1)
-	_initial.position = Vector2(352,97)
-	_initial.size = Vector2(80,40)
-	_initial.add_theme_font_override("font",UITheme.face("bold"))
-	_initial.add_theme_font_size_override("font_size",21)
-	_initial.add_theme_stylebox_override("normal",UITheme.box(Color(0.12,0.14,0.17,0.82),Color(ICE,0.55),1,6,4))
-	_initial.tooltip_text = tr("Hat initial")
-	_initial.accessibility_name = _initial.tooltip_text
-	_initial.add_theme_stylebox_override("focus",UITheme.box(Color(ICE,0.09),ICE,2,6,4))
-	_initial.select_all_on_focus = true
-	_initial.text_changed.connect(_monogram)
-	_initial.text_submitted.connect(func(_t: String) -> void: _initial.release_focus())
-	_look.add_child(_initial)
 
 
 func _style_track() -> void:
@@ -784,7 +758,7 @@ func _styles(slot: String) -> void:
 		tile.outfit(slot,id,LumiStyle.LOCKED_NAME if locked else caption,locked)
 		if locked:
 			tile.accessibility_description = _locked_hint(slot,id)
-		_cell(tile,_inspect.bind(slot,id),_wear.bind(id))
+		_cell(tile,_inspect.bind(slot,id),_inspect.bind(slot,id))
 		if not focus or id==Glim.worn(slot):
 			focus = tile
 	_pages()
@@ -856,14 +830,13 @@ func _fit_cap(backward: bool) -> void:
 
 
 func _color_pick(slot: String, id: String) -> void:
-	if Glim.wear(slot,id):
-		_applied()
-		_styles(_target)
-		for b in _options.get_children():
-			if b.get_meta("option")==id:
-				_focus_later.call_deferred(b)
+	# The receiver only previews. A purchase or permanent change belongs in the Locker.
+	if not Glim.look_unlocked(slot,id):
+		_where.text = _locked_hint(slot,id)
 		return
-	_where.text = _locked_hint(slot,id)
+	if slot != _target:
+		_styles(slot)
+	_inspect(slot,id)
 
 
 func _locked_hint(slot: String,id: String) -> String:
@@ -885,8 +858,6 @@ func _inspect(kind: String, id: String) -> void:
 	_choice.text = tr(str(item.name)) if item.has("name") else tr("Remove hat")
 	_where.text = ""
 	_where.size.x = 442
-	_pair.hide()
-	_initial.hide()
 	var cap: bool = kind == "hats" and item.get("shape")=="cap"
 	var back := bool(item.get("backward",false))
 	for i in _fits.size():
@@ -911,11 +882,6 @@ func _inspect(kind: String, id: String) -> void:
 					if bool(h.get("backward",false))==back:
 						values.append(h)
 		_colors("hats",values)
-		if available and not id.is_empty():
-			_initial.visible = true
-			_initial.text = Glim.hat_initial()
-			_where.text = tr("Hat initial")
-			_where.size.x = 332
 	else:
 		_colors("",[])
 		_where.text = tr(str(item.get("desc","")))
@@ -925,81 +891,11 @@ func _inspect(kind: String, id: String) -> void:
 		_colors("",[])
 		for button in _fits:
 			button.hide()
-	elif kind=="shells":
-		var linked := _lumi_shell()
-		_pair.visible = not linked.is_empty() and Glim.look_unlocked("shells", linked) and (linked!=Glim.worn("shells") or Glim.worn("glows")!="matched")
-		if _pair.visible:
-			_where.size.x = 252
-			_pair.text = tr("Match Lumi")
-			_pair.tooltip_text = tr(str(Glim.look("shells",linked).name))
-	_equip.visible = available or Glim.for_sale(kind,id)
-	_equip.text = tr("Equipped") if fitted else tr("Equip")
-	if Glim.for_sale(kind,id):
-		_equip.text = tr("Buy")
-	_equip.disabled = fitted or (not available and not GameState.can_afford_all(item.get("unlock",{}).get("cost",{})))
-	_style(_equip,not _equip.disabled)
-	_equip.add_theme_stylebox_override("disabled", StyleBoxEmpty.new())
-	_equip.add_theme_color_override("font_disabled_color", ICE if fitted else SOFT)
+	else:
+		_where.text = tr("Equipped") if fitted else tr("Wear it at the Locker")
 	for b in _list.get_children():
 		b.selected = b.key==id
 		b.playing = Glim.worn(kind)==b.key
 		b.queue_redraw()
 	if _hero.bot:
 		_hero.show_bot(true,false,kind,id)
-
-
-func _monogram(value: String) -> void:
-	Glim.set_hat_initial(value)
-	_initial.text = Glim.hat_initial()
-	_initial.caret_column = _initial.text.length()
-	_applied()
-	for b in _list.get_children():
-		if b.has_method("refresh_avatar"):
-			b.refresh_avatar()
-	if _hero.bot:
-		_hero.show_bot(true,false,"hats",_outfit)
-
-
-func _lumi_shell() -> String:
-	return Glim.paired_shell(str(LumiStyle.current().get("preset", Designs.current())))
-
-
-func _match_lumi() -> void:
-	if not is_open or _target != "shells" or not Glim.can_style():
-		return
-	var id := _lumi_shell()
-	if not id.is_empty() and Glim.wear("shells",id):
-		Glim.wear("glows","matched")
-		_applied()
-		_styles("shells")
-
-
-func _wear_selection() -> void:
-	# The labelled purchase button is the only paid interaction. Selecting
-	# a thumbnail or changing tabs must never charge the player's balance.
-	if Glim.for_sale(_target,_outfit):
-		if Glim.buy_look(_target,_outfit):
-			Glim.wear(_target,_outfit)
-			_applied()
-			_styles(_target)
-		return
-	_wear(_outfit)
-
-
-func _wear(id: String) -> void:
-	if _target.is_empty():
-		return
-	var ok := Glim.equip_design(id) if _target=="designs" else Glim.wear(_target,id)
-	if ok:
-		_applied()
-	_inspect(_target,id)
-
-
-func _applied() -> void:
-	var director := GlimDirector.of(world) if world else null
-	if director:
-		director.refresh()
-	_hero.show_bot(true)
-	if _hero.bot:
-		_hero.bot.celebrate()
-	Audio.play("click",1.13,-6.0)

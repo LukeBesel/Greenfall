@@ -74,6 +74,12 @@ and after resuming a save. No native Mac build or visual confirmation for this p
 
 **After the Mac package · home bearing.** Follow and Command show a cyan house, heading and ground distance beyond 65 m from the first yard. Suppress near home or when the objective points there. Removed the repeated 250 m physical boards from the game. Godot passed 137 tests across waypoint, journey, clarity, onboarding, overlay keys and crew commands. A fresh headless --walk-journey --walk-journey-only=walk --walk-journey-boost reached Garden Row from 1,870 m, saw the home cue and passed the full-chest and straying checks. This scripted driver knows its destination. Check a real player turning back at Wend Bridge and compare Juno after panning, especially near events and narrow HUD layouts. These edits postdate 44d7c690.
 
+### Locker and local work
+
+Juno's receiver previews outfits. Use the Locker for purchases, Match Lumi, hats and initials. Sky, round eyes and Chalk now arrive at levels 5, 8 and 12. Saved style_earned receipts still count. The sled costs 10,000 cubes. A general multi-hex job stops pointing away when Lumi can work nearby. The first lesson, surveyed areas and return trips keep guidance.
+
+271 headless tests passed across 13 scripts, including the 8/10 cleanup case and radio previews. Check this visually on Mac and verify older profiles before marking playtest entries complete.
+
 ## How to verify a shared fix
 
 For each item, identify the affected family, trace the shared implementation and check for separate paths. Preserve intentional differences. Examples of coverage include

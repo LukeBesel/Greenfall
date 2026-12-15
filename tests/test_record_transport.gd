@@ -47,39 +47,30 @@ func test_skip_tracks_wraps_in_shelf_order_and_respects_portability() -> void:
 	assert_eq(Tunes.adjacent(first,-1), "")
 
 
-func test_initial_and_backward_fit_are_available_without_losing_music() -> void:
+func test_hat_previews_keep_the_locker_choice_and_music() -> void:
+	assert_true(Glim.equip_hat("cap_back_red"))
+	assert_true(Glim.set_hat_initial("L"))
+	var song := Radio.playing()
 	_picker._styles("hats")
 	await get_tree().process_frame
 	assert_true(_picker._sleeve.visible)
 	assert_false(_picker._track.text.is_empty())
-	assert_true(_picker._fits.size()==2)
-	_picker.row("cap_cobalt").pressed.emit()
-	await get_tree().process_frame
-	assert_eq(Glim.equipped_hat(),"cap_cobalt")
-	assert_true(_picker._initial.is_visible_in_tree())
-	_picker._initial.text_changed.emit("l")
-	assert_eq(Glim.hat_initial(),"L")
+	_picker.row("cap_back_red").pressed.emit()
+	_picker._fits[0].pressed.emit()
+	_picker._options.get_child(0).pressed.emit()
+	assert_eq(_picker._outfit, "cap_cobalt")
+	assert_eq(_picker._where.text, tr("Wear it at the Locker"))
 	_picker._fits[1].pressed.emit()
 	await get_tree().process_frame
-	assert_eq(Glim.equipped_hat(),"cap_back_cobalt")
+	assert_eq(_picker._outfit, "cap_back_cobalt")
 	assert_eq(_picker._options.get_child_count(),4)
 	for swatch in _picker._options.get_children():
 		assert_false(swatch.get_global_rect().intersects(_picker._fits[0].get_global_rect()))
-		assert_false(swatch.get_global_rect().intersects(_picker._equip.get_global_rect()))
 	_picker._options.get_child(1).pressed.emit()
-	await get_tree().process_frame
+	_picker.row("").pressed.emit()
 	assert_eq(Glim.equipped_hat(),"cap_back_red")
 	assert_eq(Glim.hat_initial(),"L")
-	_picker._fits[0].pressed.emit()
-	await get_tree().process_frame
-	assert_eq(Glim.equipped_hat(),"cap_red")
-	_picker._initial.text_changed.emit("")
-	assert_eq(Glim.hat_initial(),"")
-	_picker._styles("glows")
-	_picker._color_pick("glows","rose")
-	assert_eq(Glim.worn("glows"),"rose")
-	_picker._styles("designs")
-	assert_eq(Glim.equipped_hat(),"cap_red")
+	assert_eq(Radio.playing(),song)
 	assert_true(_picker.is_open)
 	assert_false(get_tree().paused)
 
@@ -115,33 +106,24 @@ func test_shell_glow_and_wing_pages_keep_independent_looks_and_stay_in_the_glass
 	assert_true(_picker.row("clover") != null)
 	assert_true(_picker.row("cherry") != null)
 	assert_null(_picker.row("lantern"))
+	var shell := Glim.worn("shells")
+	var glow := Glim.worn("glows")
+	var before := GameState.get_currency("parts").to_float()
 	_picker.row("cherry").pressed.emit()
-	assert_eq(Glim.worn("shells"),"cherry")
+	assert_eq(_picker._outfit, "cherry")
 	_picker.row("rescue").pressed.emit()
-	assert_eq(Glim.worn("shells"),"cherry")
-	assert_false(_picker._equip.visible)
+	assert_eq(Glim.worn("shells"),shell)
 	assert_false(_picker._where.text.is_empty())
 	_picker._tabs["glows"].pressed.emit()
 	_picker.row("rose").pressed.emit()
-	assert_eq(Glim.worn("glows"),"rose")
+	assert_eq(Glim.worn("glows"),glow)
 	_picker._tabs["designs"].pressed.emit()
 	await get_tree().process_frame
 	assert_not_null(_picker.row("lantern"))
 	assert_null(_picker.row("pearl"))
-	assert_eq(Glim.worn("shells"),"cherry")
-	_picker._tabs["hats"].pressed.emit()
-	_picker.row("cap_cobalt").pressed.emit()
-	await get_tree().process_frame
-	assert_true(_picker._initial.is_visible_in_tree())
-	assert_true(_picker._look.get_global_rect().encloses(_picker._initial.get_global_rect()))
-	assert_false(_picker._where.get_global_rect().intersects(_picker._initial.get_global_rect()))
-	_picker._initial.text_changed.emit("N")
-	assert_true(_picker.is_open)
-	assert_eq(Glim.hat_initial(),"N")
-	assert_eq(Glim.worn("glows"),"rose")
-	_picker.row("").pressed.emit()
-	assert_eq(Glim.equipped_hat(),"")
-	assert_false(_picker._initial.is_visible_in_tree())
+	_picker.row("lantern").pressed.emit()
+	assert_eq(Glim.worn("shells"),shell)
+	assert_eq(GameState.get_currency("parts").to_float(),before)
 
 
 func test_reopening_a_spent_disc_offers_pause_without_a_replay_row() -> void:
@@ -206,7 +188,7 @@ func test_reopening_a_spent_disc_offers_pause_without_a_replay_row() -> void:
 	Settings.music_volume = original_volume.y
 
 
-func test_match_lumi_uses_the_earned_shell_and_factory_lamps_only() -> void:
+func test_lumi_preview_does_not_apply_a_matching_outfit() -> void:
 	GameState.stats["hexes_cleaned"] = 12
 	GameState.flags["skins_unlocked"] = ["aurora","pixel"]
 	assert_true(Designs.select("pixel"))
@@ -216,17 +198,14 @@ func test_match_lumi_uses_the_earned_shell_and_factory_lamps_only() -> void:
 	assert_true(Glim.set_hat_initial("L"))
 	_picker._tabs["shells"].pressed.emit()
 	await get_tree().process_frame
-	assert_true(_picker._pair.visible)
 	assert_eq(_picker.row("moss").name_text,LumiStyle.LOCKED_NAME)
-	assert_false(_picker._pair.get_global_rect().intersects(_picker._where.get_global_rect()))
 	var before := Radio.playing()
-	_picker._pair.pressed.emit()
-	assert_eq(Glim.worn("shells"),"cherry")
-	assert_eq(Glim.worn("glows"),"matched")
+	_picker.row("cherry").pressed.emit()
+	assert_eq(Glim.worn("shells"),"clover")
+	assert_eq(Glim.worn("glows"),"rose")
 	assert_eq(Glim.equipped_hat(),"cap_back_red")
 	assert_eq(Glim.hat_initial(),"L")
 	assert_eq(Radio.playing(),before)
-	assert_false(_picker._pair.visible)
 	assert_true(_picker.is_open)
 
 
@@ -246,12 +225,12 @@ func test_hover_previews_one_finish_and_keeps_the_check_on_the_worn_shell() -> v
 	assert_false(green.playing)
 	green.pressed.emit()
 	assert_true(green.selected)
-	assert_true(green.playing)
+	assert_false(green.playing)
 	assert_false(pearl.selected)
-	assert_false(pearl.playing)
+	assert_true(pearl.playing)
 	var red := _picker.row("cherry")
 	red.grab_focus()
 	assert_true(red.selected)
 	assert_false(green.selected)
-	assert_true(green.playing)
-	assert_eq(Glim.worn("shells"),"clover")
+	assert_false(green.playing)
+	assert_eq(Glim.worn("shells"),"pearl")

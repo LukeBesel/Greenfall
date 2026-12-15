@@ -634,6 +634,19 @@ class GlimLooksEditor extends HBoxContainer:
 			for l: Variant in Glim.looks(slot):
 				row.add_child(_swatch(slot, l as Dictionary))
 
+			if slot == "shells":
+				var pair := Button.new()
+				pair.text = tr("Match Lumi")
+				var shell := Glim.paired_shell(str(LumiStyle.current().get("preset", Designs.current())))
+				pair.disabled = not Glim.look_unlocked("shells", shell)
+				pair.pressed.connect(func() -> void:
+					if not pair.disabled and Glim.can_style() and Glim.wear("shells", shell):
+						Glim.wear("glows", "matched")
+						if director:
+							director.refresh()
+						rebuild())
+				row.add_child(pair)
+
 	func _swatch(slot: String, l: Dictionary) -> Button:
 		var id: String = str(l["id"])
 		var b := Button.new()

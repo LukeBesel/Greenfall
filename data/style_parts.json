@@ -134,7 +134,7 @@
         "id": "round",
         "name": "Round",
         "unlock": {
-          "lumi_level": 3
+          "lumi_level": 8
         }
       },
       {
@@ -400,7 +400,7 @@
       "name": "Chalk",
       "color": "#f2efe8",
       "unlock": {
-        "lumi_level": 5
+        "lumi_level": 12
       }
     },
     {
@@ -428,7 +428,7 @@
       "name": "Sky",
       "color": "#7fb8ff",
       "unlock": {
-        "lumi_level": 2
+        "lumi_level": 5
       }
     },
     {

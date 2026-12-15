@@ -696,7 +696,7 @@ msgstr "ウェンド橋を修理"
 msgid "Use {interact} at the west end of the bridge."
 msgstr "橋の西端で{interact}を押そう。"
 
-#: planet/bellford/bellford.gd:270 story/objectives.gd:3584 ui/list_detail.gd:1053
+#: planet/bellford/bellford.gd:270 story/objectives.gd:3598 ui/list_detail.gd:1053
 #: ui/objective_card.gd:493 ui/objective_card.gd:869
 msgid "Dig up parts, or find them in trash."
 msgstr "パーツを掘り出すか、ゴミの中から見つけよう。"
@@ -2495,7 +2495,7 @@ msgstr "研究中だよ。次のヘックスの片付けを手伝おう。"
 msgid "Reward: %s"
 msgstr "報酬：%s"
 
-#: story/objectives.gd:678 story/objectives.gd:3593
+#: story/objectives.gd:678 story/objectives.gd:3607
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "ロケットは発着場で待っている。リストの一番上がホームだ。"
 
@@ -2547,7 +2547,7 @@ msgid "Haul Bug"
 msgstr "Haul Bug"
 
 #: story/objectives.gd:859 story/objectives.gd:864 story/objectives.gd:882
-#: story/objectives.gd:923 story/objectives.gd:1004 story/objectives.gd:3377
+#: story/objectives.gd:923 story/objectives.gd:1004 story/objectives.gd:3391
 #: story/survey_route.gd:194 systems/glim/glim_guide.gd:194
 msgid "Clean new hexes for Parts."
 msgstr "新しいヘックスを片付けてパーツを手に入れよう。"
@@ -2557,7 +2557,7 @@ msgid "You can build a second Scoopie at the Bot Bay now."
 msgstr "ボットベイでもう1台Scoopieを作れるよ。"
 
 #: story/objectives.gd:880 story/objectives.gd:917 story/objectives.gd:1477
-#: story/objectives.gd:3455 story/survey_route.gd:175 ui/objective_card.gd:402
+#: story/objectives.gd:3469 story/survey_route.gd:175 ui/objective_card.gd:402
 #: ui/objective_card.gd:495
 msgid "Sell bales at the scale for cubes."
 msgstr "はかりでベールを売ってキューブを稼ごう。"
@@ -2566,12 +2566,12 @@ msgstr "はかりでベールを売ってキューブを稼ごう。"
 msgid "Scoopie"
 msgstr "Scoopie"
 
-#: story/objectives.gd:919 story/objectives.gd:998 story/objectives.gd:3366
+#: story/objectives.gd:919 story/objectives.gd:998 story/objectives.gd:3380
 #: systems/glim/glim_guide.gd:176 systems/glim/glim_guide.gd:190
 msgid "Follow the signal and press [%s] to dig."
 msgstr "信号をたどって[%s]で掘ろう。"
 
-#: story/objectives.gd:921 story/objectives.gd:3375 systems/glim/glim_guide.gd:192
+#: story/objectives.gd:921 story/objectives.gd:3389 systems/glim/glim_guide.gd:192
 msgid "Scoop up scrap metal for Parts."
 msgstr "金属くずを集めてパーツを手に入れよう。"
 
@@ -2656,99 +2656,99 @@ msgstr "この基地のまわりのヘックスを きれいにしよう。"
 msgid "Goal complete  ·  %s"
 msgstr "目標達成  ·  %s"
 
-#: story/objectives.gd:2244 story/objectives.gd:3530 story/objectives.gd:3564
+#: story/objectives.gd:2244 story/objectives.gd:3544 story/objectives.gd:3578
 msgid "Too heavy. Buy Lift Strength at the workbench."
 msgstr "重すぎる。作業台でリフト力を買おう。"
 
-#: story/objectives.gd:2821
+#: story/objectives.gd:2835
 msgid "The Windpump has a spare lift coil. Your crew can keep working here."
 msgstr "風力ポンプに予備の浮上コイルがある。ここの作業は仲間に任せてね。"
 
-#: story/objectives.gd:2955
+#: story/objectives.gd:2969
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "ベーラーを取り付けた。収納をいっぱいにして、[%s] を押してベールを作ろう。"
 
-#: story/objectives.gd:2992 story/objectives.gd:3494 tools/walk_opening.gd:1351
+#: story/objectives.gd:3006 story/objectives.gd:3508 tools/walk_opening.gd:1351
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "収納がいっぱい。[%s] を押してベールを作ろう。"
 
-#: story/objectives.gd:3047 systems/glim/glim_guide.gd:148
+#: story/objectives.gd:3061 systems/glim/glim_guide.gd:148
 msgid "Watch your red lamp. Faster flashes mean Parts are close."
 msgstr "赤いランプを見て。点滅が速いほどパーツが近くにあるよ。"
 
-#: story/objectives.gd:3372
+#: story/objectives.gd:3386
 msgid "Scoop metal for Parts while the crew sells bales."
 msgstr "仲間がベールを売る間に、金属を集めてパーツを手に入れよう。"
 
-#: story/objectives.gd:3461
+#: story/objectives.gd:3475
 msgid "Stack another bale or sell at the scale."
 msgstr "もう1個積むか、はかりで売ろう。"
 
-#: story/objectives.gd:3462 ui/settings_panel.gd:918
+#: story/objectives.gd:3476 ui/settings_panel.gd:918
 msgid "Carry your bale to the scale by the bin."
 msgstr "ベールをゴミ箱のそばのはかりへ運ぼう。"
 
-#: story/objectives.gd:3468
+#: story/objectives.gd:3482
 msgid "Walk onto the outpost scale to sell."
 msgstr "前哨基地のはかりに乗って売ろう。"
 
-#: story/objectives.gd:3470 tools/walk_travel.gd:445
+#: story/objectives.gd:3484 tools/walk_travel.gd:445
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "ゴミのかたまりを、この基地のゴミ箱の横のはかりへ運ぼう。"
 
-#: story/objectives.gd:3472
+#: story/objectives.gd:3486
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "ベールをおうちへ運ぼう。はかりは高い煙の下だよ。"
 
-#: story/objectives.gd:3495
+#: story/objectives.gd:3509
 msgid "Your chest is full. Bring it to the bin."
 msgstr "収納がいっぱい。ゴミ箱へ運ぼう。"
 
-#: story/objectives.gd:3541
+#: story/objectives.gd:3555
 msgid "Your chest is full. %s has a bin too."
 msgstr "収納がいっぱいです。%s にもゴミ箱があります。"
 
-#: story/objectives.gd:3545
+#: story/objectives.gd:3559
 msgid "Carry your bale on to %s. It has a scale."
 msgstr "ベールを %s まで運ぼう。はかりがあります。"
 
-#: story/objectives.gd:3549
+#: story/objectives.gd:3563
 msgid "Chest full. Follow the amber marker to this base's bin."
 msgstr "収納がいっぱい。オレンジ色のマーカーをたどって、この基地のゴミ箱へ。"
 
-#: story/objectives.gd:3549
+#: story/objectives.gd:3563
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "収納がいっぱい。おうちへ帰ろう。ゴミ箱は高い煙の下だよ。"
 
-#: story/objectives.gd:3594
+#: story/objectives.gd:3608
 msgid "Follow the amber marker home to the tall smoke."
 msgstr "オレンジ色のマーカーをたどって、煙が高く上がるおうちに帰ろう。"
 
-#: story/objectives.gd:3602
+#: story/objectives.gd:3616
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "ここには拾うものがない。もっとゴミのあるところへ歩こう。"
 
-#: story/objectives.gd:3679
+#: story/objectives.gd:3693
 msgid "Fly to Garden Row"
 msgstr "ガーデン通りへ飛ぼう"
 
-#: story/objectives.gd:3680
+#: story/objectives.gd:3694
 msgid "Take your rocket to Garden Row. The Windpump has a spare lift coil."
 msgstr "ロケットでガーデン通りへ。風力ポンプに予備の浮上コイルがあるよ。"
 
-#: story/objectives.gd:3748 story/objectives.gd:3801 story/waypoint_badge.gd:121
+#: story/objectives.gd:3762 story/objectives.gd:3815 story/waypoint_badge.gd:121
 msgid "%d m"
 msgstr "%d m"
 
-#: story/objectives.gd:3790
+#: story/objectives.gd:3804
 msgid "Halfway, Lumi. Your crew sold a load back home."
 msgstr "半分まで来たね、Lumi。仲間が拠点でひと荷分売ったよ。"
 
-#: story/objectives.gd:3794
+#: story/objectives.gd:3808
 msgid "Halfway, Lumi. I can still hear you."
 msgstr "半分まで来たね、Lumi。まだ声が聞こえるよ。"
 
-#: story/objectives.gd:3800 ui/rocket_picker.gd:178
+#: story/objectives.gd:3814 ui/rocket_picker.gd:178
 msgid "%.1f km"
 msgstr "%.1f km"
 
@@ -2784,7 +2784,7 @@ msgstr "信号 %d%%。WREN の声が届く。"
 msgid "Signal %d%%. WREN is clearer now."
 msgstr "信号 %d%%。WREN の声がはっきりしてきた。"
 
-#: story/story_pause.gd:30 ui/tunes_picker.gd:565
+#: story/story_pause.gd:30 ui/tunes_picker.gd:563
 msgid "Paused"
 msgstr "一時停止"
 
@@ -3140,7 +3140,7 @@ msgid "Unlocks after %d requests"
 msgstr "依頼 %d 件で解放"
 
 #: systems/contracts.gd:602 ui/glim_panel.gd:404 ui/locker_panel.gd:249
-#: ui/tunes_picker.gd:875
+#: ui/tunes_picker.gd:848
 msgid "Locked"
 msgstr "ロック中"
 
@@ -4525,7 +4525,7 @@ msgid "Delete"
 msgstr "削除"
 
 #: tools/title_walk.gd:100 ui/main_menu.gd:404 ui/profile_picker.gd:114
-#: ui/tunes_picker.gd:560
+#: ui/tunes_picker.gd:558
 msgid "Play"
 msgstr "あそぶ"
 
@@ -5243,8 +5243,8 @@ msgstr "統計"
 msgid "Curiosities"
 msgstr "珍品"
 
-#: ui/codex_screen.gd:22 ui/tunes_picker.gd:401 ui/tunes_picker.gd:463
-#: ui/tunes_picker.gd:567
+#: ui/codex_screen.gd:22 ui/tunes_picker.gd:401 ui/tunes_picker.gd:461
+#: ui/tunes_picker.gd:565
 msgid "Collection"
 msgstr "コレクション"
 
@@ -5648,11 +5648,11 @@ msgstr "ベール報酬"
 msgid "NEW DESIGN UNLOCKED"
 msgstr "新しいデザインを解放"
 
-#: ui/design_toast.gd:66
+#: ui/design_toast.gd:66 ui/tunes_picker.gd:895
 msgid "Wear it at the Locker"
 msgstr "ロッカーで着替えよう"
 
-#: ui/disc_row.gd:33 ui/scratched_cd_ui.gd:99 ui/tunes_picker.gd:560
+#: ui/disc_row.gd:33 ui/scratched_cd_ui.gd:99 ui/tunes_picker.gd:558
 msgid "1 PLAY"
 msgstr "残り1回"
 
@@ -5696,7 +5696,7 @@ msgstr "基地のCDプレーヤーを使うか、Junoの音楽機能を取り付
 msgid "Hidden under the trash in %s"
 msgstr "%sのゴミの下に隠れている"
 
-#: ui/extras_cd_list.gd:46 ui/tunes_picker.gd:545
+#: ui/extras_cd_list.gd:46 ui/tunes_picker.gd:543
 msgid "Found on %s"
 msgstr "%sで見つかる"
 
@@ -5728,11 +5728,11 @@ msgstr "再生中：%s（%s）"
 msgid "CD CASE  ·  SCRATCHED, ONE PLAY EACH  ·  %d / %d"
 msgstr "CDケース  ·  傷あり、各1回だけ再生  ·  %d / %d"
 
-#: ui/extras_cd_list.gd:118 ui/tunes_picker.gd:674
+#: ui/extras_cd_list.gd:118 ui/tunes_picker.gd:672
 msgid "Play once: %s"
 msgstr "1回だけ再生：%s"
 
-#: ui/extras_cd_list.gd:125 ui/tunes_picker.gd:565
+#: ui/extras_cd_list.gd:125 ui/tunes_picker.gd:563
 msgid "NOW PLAYING"
 msgstr "再生中"
 
@@ -5977,11 +5977,11 @@ msgid "Design %d / %d"
 msgstr "デザイン %d / %d"
 
 #: ui/glim_panel.gd:404 ui/glim_panel.gd:567 ui/lumi_builder.gd:554
-#: ui/tunes_picker.gd:936
+#: ui/tunes_picker.gd:895
 msgid "Equipped"
 msgstr "装備中"
 
-#: ui/glim_panel.gd:404 ui/tunes_picker.gd:936
+#: ui/glim_panel.gd:404
 msgid "Equip"
 msgstr "装備する"
 
@@ -5989,19 +5989,19 @@ msgstr "装備する"
 msgid "Wear hat"
 msgstr "帽子をかぶる"
 
-#: ui/glim_panel.gd:441 ui/glim_panel.gd:662 ui/tunes_picker.gd:885
+#: ui/glim_panel.gd:441 ui/glim_panel.gd:675 ui/tunes_picker.gd:858
 msgid "Remove hat"
 msgstr "帽子を脱ぐ"
 
-#: ui/glim_panel.gd:483 ui/tunes_picker.gd:722
+#: ui/glim_panel.gd:483 ui/tunes_picker.gd:713
 msgid "Forward"
 msgstr "前向き"
 
-#: ui/glim_panel.gd:483 ui/tunes_picker.gd:722
+#: ui/glim_panel.gd:483 ui/tunes_picker.gd:713
 msgid "Backward"
 msgstr "後ろ向き"
 
-#: ui/glim_panel.gd:495 ui/tunes_picker.gd:873
+#: ui/glim_panel.gd:495 ui/tunes_picker.gd:846
 msgid "Find hats in the rubble."
 msgstr "がれきの中から帽子を探そう。"
 
@@ -6026,7 +6026,7 @@ msgid "Shell"
 msgstr "外装"
 
 #: ui/glim_panel.gd:628 ui/locker_editors.gd:14 ui/locker_editors.gd:15
-#: ui/tunes_picker.gd:340 ui/tunes_picker.gd:898 ui/tunes_picker.gd:904
+#: ui/tunes_picker.gd:340 ui/tunes_picker.gd:869 ui/tunes_picker.gd:875
 msgid "Glow"
 msgstr "発光"
 
@@ -6034,7 +6034,11 @@ msgstr "発光"
 msgid "Top"
 msgstr "頭飾り"
 
-#: ui/glim_panel.gd:653
+#: ui/glim_panel.gd:639
+msgid "Match Lumi"
+msgstr "Lumiとおそろい"
+
+#: ui/glim_panel.gd:666
 msgid "???  %s"
 msgstr "???  %s"
 
@@ -6587,8 +6591,7 @@ msgstr "街区の修復 · 残り%dヘックス"
 msgid "Nothing here yet. Keep playing."
 msgstr "まだ何もありません。プレイを続けよう。"
 
-#: ui/list_detail.gd:422 ui/list_detail.gd:979 ui/tunes_picker.gd:938
-#: ui/upgrade_card.gd:90
+#: ui/list_detail.gd:422 ui/list_detail.gd:979 ui/upgrade_card.gd:90
 msgid "Buy"
 msgstr "買う"
 
@@ -7507,7 +7510,7 @@ msgstr "%sで無傷のCDを見つければ、ずっと聴ける。"
 msgid "Your CD case is full (%d)."
 msgstr "CDケースがいっぱいだ（%d）。"
 
-#: ui/scratched_cd_ui.gd:215 ui/tunes_picker.gd:461 ui/tunes_picker.gd:537
+#: ui/scratched_cd_ui.gd:215 ui/tunes_picker.gd:459 ui/tunes_picker.gd:535
 msgid "A scratched CD breaks after one play."
 msgstr "キズのあるCDは1回再生すると壊れます。"
 
@@ -7515,11 +7518,11 @@ msgstr "キズのあるCDは1回再生すると壊れます。"
 msgid "Leave it here and come back later."
 msgstr "ここに置いて、あとで取りに来よう。"
 
-#: ui/scratched_cd_ui.gd:220 ui/tunes_picker.gd:657
+#: ui/scratched_cd_ui.gd:220 ui/tunes_picker.gd:655
 msgid "Turn up the volume to play this CD."
 msgstr "音量を上げてCDを再生しよう。"
 
-#: ui/scratched_cd_ui.gd:222 ui/tunes_picker.gd:657 ui/tunes_picker.gd:666
+#: ui/scratched_cd_ui.gd:222 ui/tunes_picker.gd:655 ui/tunes_picker.gd:664
 msgid "Wait for the current disc to finish."
 msgstr "再生中のCDが終わるまで待ってね。"
 
@@ -8210,32 +8213,24 @@ msgstr "スキン"
 msgid "Wings"
 msgstr "翼"
 
-#: ui/tunes_picker.gd:402 ui/tunes_picker.gd:463 ui/tunes_picker.gd:567
-#: ui/tunes_picker.gd:594
+#: ui/tunes_picker.gd:402 ui/tunes_picker.gd:461 ui/tunes_picker.gd:565
+#: ui/tunes_picker.gd:592
 msgid "Scratched"
 msgstr "キズあり"
 
-#: ui/tunes_picker.gd:454 ui/tunes_picker.gd:460
+#: ui/tunes_picker.gd:452 ui/tunes_picker.gd:458
 msgid "Find scratched CDs in the rubble. Each has one play left."
 msgstr "がれきの中からキズのあるCDが見つかるよ。1枚につき1回だけ再生できる。"
 
-#: ui/tunes_picker.gd:460 ui/tunes_picker.gd:755
+#: ui/tunes_picker.gd:458 ui/tunes_picker.gd:729
 msgid "Find a CD"
 msgstr "CDを見つけよう"
 
-#: ui/tunes_picker.gd:543
+#: ui/tunes_picker.gd:541
 msgid "Juno can play your collection anywhere."
 msgstr "Junoがどこでもコレクションを再生してくれる。"
 
-#: ui/tunes_picker.gd:718 ui/tunes_picker.gd:933
-msgid "Match Lumi"
-msgstr "Lumiとおそろい"
-
-#: ui/tunes_picker.gd:734 ui/tunes_picker.gd:917
-msgid "Hat initial"
-msgstr "帽子の頭文字"
-
-#: ui/tunes_picker.gd:871
+#: ui/tunes_picker.gd:844
 msgid "Build the Locker at the workbench."
 msgstr "作業台でロッカーを作ろう。"
 
@@ -19695,6 +19690,9 @@ msgstr "Tidewellの30%を片づける"
 #: data/chains/tidewell.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewellを30%に"
+
+#~ msgid "Hat initial"
+#~ msgstr "帽子の頭文字"
 
 #~ msgid "Return here to start building robots automatically."
 #~ msgstr "建造したら、ここに戻ってロボットの自動製造を始めよう。"

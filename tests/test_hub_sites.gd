@@ -226,6 +226,8 @@ func test_sled_upgrade_registers_once_and_tiers_speed_up() -> void:
 	HoverSled.register_upgrade()
 	HoverSled.register_upgrade()
 	assert_eq(Economy.upgrade_order.size(), n + (0 if had else 1))
+	for tier: int in 3:
+		assert_eq(roundi(Economy.upgrade_cost(HoverSled.UPGRADE_ID, tier).to_float()), [10000, 15000, 90000][tier])
 	var saved: Variant = GameState.upgrades.get(HoverSled.UPGRADE_ID)
 	GameState.upgrades[HoverSled.UPGRADE_ID] = 2
 	assert_eq(HoverSled.owned_tier(), 2)

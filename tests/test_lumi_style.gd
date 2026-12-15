@@ -99,7 +99,7 @@ func test_unlock_gating() -> void:
 	GameState.flags["locker_owned"] = true
 	assert_true(LumiStyle.option_unlocked("head", "fin"))
 	assert_true(LumiStyle.option_unlocked("eye_shape", "crescent"))
-	assert_false(LumiStyle.option_unlocked("eye_shape", "round"), "round eyes come with Lumi Level 3")
+	assert_false(LumiStyle.option_unlocked("eye_shape", "round"), "round eyes come with Lumi Level 8")
 	assert_false(LumiStyle.option_unlocked("head", "catears"))
 	assert_false(LumiStyle.swatch_unlocked("violet"))
 	GameState.flags["skins_unlocked"] = ["aurora", "nova"]

@@ -1571,6 +1571,24 @@ func test_full_chest_at_bench_repair_goes_straight_to_bin() -> void:
 	assert_eq(GameState.flags["tutorial_count"], 0)
 
 
+func test_aggregate_cleanup_does_not_pull_lumi_from_a_workable_tile() -> void:
+	var w := _world()
+	var lumi := Lumi.new()
+	w.add_child(lumi)
+	w.patch = lumi
+	w.field = _field([Pace.SIZE_SMALL, Pace.SIZE_SMALL])
+	Glim.set_found()
+	GameState.stats["hexes_cleaned"] = 8
+	var o := _objectives(w, [{"id": "hex10", "type": "stat", "key": "hexes_cleaned", "target": 10}])
+	o.target_hex = 0
+	lumi.position = w.field.hex_center(1)
+	assert_null(o.waypoint_target())
+	assert_null(o.guide_target())
+	lumi.position = Vector3.ZERO
+	assert_eq(o.waypoint_target(), w.field.hex_center(0))
+	assert_eq(o.guide_target(), w.field.hex_center(0))
+
+
 func test_juno_lights_a_stable_sweep_in_the_outline_without_moving_the_sky_beacon() -> void:
 	var w := _world()
 	var lumi := Lumi.new()

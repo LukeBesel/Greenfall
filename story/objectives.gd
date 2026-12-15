@@ -2575,9 +2575,21 @@ func guide_target() -> Variant:
 	var dest: Variant = waypoint_target()
 	if dest is Vector3:
 		return dest
+	if _local_count_work(def):
+		return null
 	if target_hex >= 0 and step_target(def).get("to") == "hex" and world.get("field") is HexField and _hex_ok(target_hex):
 		return _local_sweep.point(world, target_hex)
 	return null
+
+
+## Any tile counts on aggregate cleanup jobs. Don't redirect a player already
+## working beside liftable trash. Named surveys and first lessons keep their cues.
+func _local_count_work(def: Dictionary) -> bool:
+	if def.get("key") != "hexes_cleaned" or target_of(def) <= 1 or def.has("_survey_cell") or def.has("bank"):
+		return false
+	var p := _patch()
+	var f := world.get("field") as HexField
+	return p != null and f != null and Pace.liftable_near(f, p.global_position, EMPTY_R)
 
 
 ## A short gesture within the current outline has no separate turn marker.
@@ -2617,6 +2629,8 @@ func waypoint_target() -> Variant:
 			var leg := _survey_route.leg(world, goal)
 			if not outlined or leg != goal:
 				return leg
+		if _local_count_work(def):
+			return null
 		pos = hex_beam()  # [v9d] a cleaning step always points somewhere: the outlined hex, when far or off screen
 		if pos == null:
 			pos = trash_beam()  # [clarity] nothing to pick up round Lumi and no hex to finish: the nearest place with trash he can take

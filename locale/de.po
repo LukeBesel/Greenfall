@@ -696,7 +696,7 @@ msgstr "Repariere die Wendbrücke"
 msgid "Use {interact} at the west end of the bridge."
 msgstr "Drücke am Westende der Brücke {interact}."
 
-#: planet/bellford/bellford.gd:270 story/objectives.gd:3584 ui/list_detail.gd:1053
+#: planet/bellford/bellford.gd:270 story/objectives.gd:3598 ui/list_detail.gd:1053
 #: ui/objective_card.gd:493 ui/objective_card.gd:869
 msgid "Dig up parts, or find them in trash."
 msgstr "Grab Teile aus oder finde sie im Müll."
@@ -2504,7 +2504,7 @@ msgstr "Die Forschung läuft. Hilf beim Säubern des nächsten Hexfelds."
 msgid "Reward: %s"
 msgstr "Belohnung: %s"
 
-#: story/objectives.gd:678 story/objectives.gd:3593
+#: story/objectives.gd:678 story/objectives.gd:3607
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "Die Rakete wartet auf dem Startplatz. Zuhause steht ganz oben auf ihrer Liste."
 
@@ -2556,7 +2556,7 @@ msgid "Haul Bug"
 msgstr "Haul Bug"
 
 #: story/objectives.gd:859 story/objectives.gd:864 story/objectives.gd:882
-#: story/objectives.gd:923 story/objectives.gd:1004 story/objectives.gd:3377
+#: story/objectives.gd:923 story/objectives.gd:1004 story/objectives.gd:3391
 #: story/survey_route.gd:194 systems/glim/glim_guide.gd:194
 msgid "Clean new hexes for Parts."
 msgstr "Säubere neue Hexfelder für Teile."
@@ -2566,7 +2566,7 @@ msgid "You can build a second Scoopie at the Bot Bay now."
 msgstr "In der Bot-Bucht kannst du jetzt einen zweiten Scoopie bauen."
 
 #: story/objectives.gd:880 story/objectives.gd:917 story/objectives.gd:1477
-#: story/objectives.gd:3455 story/survey_route.gd:175 ui/objective_card.gd:402
+#: story/objectives.gd:3469 story/survey_route.gd:175 ui/objective_card.gd:402
 #: ui/objective_card.gd:495
 msgid "Sell bales at the scale for cubes."
 msgstr "Verkauf Ballen an der Waage für Würfel."
@@ -2575,12 +2575,12 @@ msgstr "Verkauf Ballen an der Waage für Würfel."
 msgid "Scoopie"
 msgstr "Scoopie"
 
-#: story/objectives.gd:919 story/objectives.gd:998 story/objectives.gd:3366
+#: story/objectives.gd:919 story/objectives.gd:998 story/objectives.gd:3380
 #: systems/glim/glim_guide.gd:176 systems/glim/glim_guide.gd:190
 msgid "Follow the signal and press [%s] to dig."
 msgstr "Folge dem Signal und drück [%s] zum Graben."
 
-#: story/objectives.gd:921 story/objectives.gd:3375 systems/glim/glim_guide.gd:192
+#: story/objectives.gd:921 story/objectives.gd:3389 systems/glim/glim_guide.gd:192
 msgid "Scoop up scrap metal for Parts."
 msgstr "Sammle Altmetall für Teile."
 
@@ -2665,99 +2665,99 @@ msgstr "Mach die Hexfelder rund um diese Basis sauber."
 msgid "Goal complete  ·  %s"
 msgstr "Ziel erreicht  ·  %s"
 
-#: story/objectives.gd:2244 story/objectives.gd:3530 story/objectives.gd:3564
+#: story/objectives.gd:2244 story/objectives.gd:3544 story/objectives.gd:3578
 msgid "Too heavy. Buy Lift Strength at the workbench."
 msgstr "Zu schwer. Kauf Hebekraft an der Werkbank."
 
-#: story/objectives.gd:2821
+#: story/objectives.gd:2835
 msgid "The Windpump has a spare lift coil. Your crew can keep working here."
 msgstr "Die Windpumpe hat eine Ersatz-Hubspule. Dein Team kann hier weiterarbeiten."
 
-#: story/objectives.gd:2955
+#: story/objectives.gd:2969
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "Ballenpresse eingebaut. Füll dein Brustfach, dann drück [%s] für einen Ballen."
 
-#: story/objectives.gd:2992 story/objectives.gd:3494 tools/walk_opening.gd:1351
+#: story/objectives.gd:3006 story/objectives.gd:3508 tools/walk_opening.gd:1351
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "Dein Brustfach ist voll. Drück [%s] für einen Ballen."
 
-#: story/objectives.gd:3047 systems/glim/glim_guide.gd:148
+#: story/objectives.gd:3061 systems/glim/glim_guide.gd:148
 msgid "Watch your red lamp. Faster flashes mean Parts are close."
 msgstr "Achte auf dein rotes Licht. Je schneller es blinkt, desto näher sind die Teile."
 
-#: story/objectives.gd:3372
+#: story/objectives.gd:3386
 msgid "Scoop metal for Parts while the crew sells bales."
 msgstr "Sammle Metall für Teile, während dein Team Ballen verkauft."
 
-#: story/objectives.gd:3461
+#: story/objectives.gd:3475
 msgid "Stack another bale or sell at the scale."
 msgstr "Stapel noch einen Ballen oder verkaufe an der Waage."
 
-#: story/objectives.gd:3462 ui/settings_panel.gd:918
+#: story/objectives.gd:3476 ui/settings_panel.gd:918
 msgid "Carry your bale to the scale by the bin."
 msgstr "Trag deinen Ballen zur Waage neben der Tonne."
 
-#: story/objectives.gd:3468
+#: story/objectives.gd:3482
 msgid "Walk onto the outpost scale to sell."
 msgstr "Geh zum Verkaufen auf die Waage am Außenposten."
 
-#: story/objectives.gd:3470 tools/walk_travel.gd:445
+#: story/objectives.gd:3484 tools/walk_travel.gd:445
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "Trag deinen Ballen zur Waage an der Tonne dieser Basis."
 
-#: story/objectives.gd:3472
+#: story/objectives.gd:3486
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "Trag deinen Ballen nach Hause: Die Waage steht unter der hohen Rauchsäule."
 
-#: story/objectives.gd:3495
+#: story/objectives.gd:3509
 msgid "Your chest is full. Bring it to the bin."
 msgstr "Dein Brustfach ist voll. Bring es zur Tonne."
 
-#: story/objectives.gd:3541
+#: story/objectives.gd:3555
 msgid "Your chest is full. %s has a bin too."
 msgstr "Dein Laderaum ist voll. %s hat auch einen Müllcontainer."
 
-#: story/objectives.gd:3545
+#: story/objectives.gd:3559
 msgid "Carry your bale on to %s. It has a scale."
 msgstr "Trag deinen Ballen weiter nach %s. Dort gibt es eine Waage."
 
-#: story/objectives.gd:3549
+#: story/objectives.gd:3563
 msgid "Chest full. Follow the amber marker to this base's bin."
 msgstr "Fach voll. Folge der gelben Markierung zur Tonne dieser Basis."
 
-#: story/objectives.gd:3549
+#: story/objectives.gd:3563
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "Dein Brustfach ist voll. Ab nach Hause: Die Tonne steht unter der hohen Rauchsäule."
 
-#: story/objectives.gd:3594
+#: story/objectives.gd:3608
 msgid "Follow the amber marker home to the tall smoke."
 msgstr "Folge der gelben Markierung nach Hause zur hohen Rauchsäule."
 
-#: story/objectives.gd:3602
+#: story/objectives.gd:3616
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "Hier gibt es nichts aufzuheben. Lauf dorthin, wo mehr Müll liegt."
 
-#: story/objectives.gd:3679
+#: story/objectives.gd:3693
 msgid "Fly to Garden Row"
 msgstr "Zur Gartenzeile fliegen"
 
-#: story/objectives.gd:3680
+#: story/objectives.gd:3694
 msgid "Take your rocket to Garden Row. The Windpump has a spare lift coil."
 msgstr "Flieg mit deiner Rakete zur Gartenzeile. In der Windpumpe steckt eine Ersatz-Hubspule."
 
-#: story/objectives.gd:3748 story/objectives.gd:3801 story/waypoint_badge.gd:121
+#: story/objectives.gd:3762 story/objectives.gd:3815 story/waypoint_badge.gd:121
 msgid "%d m"
 msgstr "%d m"
 
-#: story/objectives.gd:3790
+#: story/objectives.gd:3804
 msgid "Halfway, Lumi. Your crew sold a load back home."
 msgstr "Halbzeit, Lumi. Dein Team hat am Hof eine Ladung verkauft."
 
-#: story/objectives.gd:3794
+#: story/objectives.gd:3808
 msgid "Halfway, Lumi. I can still hear you."
 msgstr "Die Hälfte ist geschafft, Lumi. Ich kann dich noch hören."
 
-#: story/objectives.gd:3800 ui/rocket_picker.gd:178
+#: story/objectives.gd:3814 ui/rocket_picker.gd:178
 msgid "%.1f km"
 msgstr "%.1f km"
 
@@ -2793,7 +2793,7 @@ msgstr "Signal %d%%. WREN erreicht dich."
 msgid "Signal %d%%. WREN is clearer now."
 msgstr "Signal %d%%. WREN ist jetzt klarer."
 
-#: story/story_pause.gd:30 ui/tunes_picker.gd:565
+#: story/story_pause.gd:30 ui/tunes_picker.gd:563
 msgid "Paused"
 msgstr "Pausiert"
 
@@ -3149,7 +3149,7 @@ msgid "Unlocks after %d requests"
 msgstr "Frei nach %d Aufträgen"
 
 #: systems/contracts.gd:602 ui/glim_panel.gd:404 ui/locker_panel.gd:249
-#: ui/tunes_picker.gd:875
+#: ui/tunes_picker.gd:848
 msgid "Locked"
 msgstr "Gesperrt"
 
@@ -4548,7 +4548,7 @@ msgid "Delete"
 msgstr "Löschen"
 
 #: tools/title_walk.gd:100 ui/main_menu.gd:404 ui/profile_picker.gd:114
-#: ui/tunes_picker.gd:560
+#: ui/tunes_picker.gd:558
 msgid "Play"
 msgstr "Spielen"
 
@@ -5268,8 +5268,8 @@ msgstr "Statistik"
 msgid "Curiosities"
 msgstr "Kuriositäten"
 
-#: ui/codex_screen.gd:22 ui/tunes_picker.gd:401 ui/tunes_picker.gd:463
-#: ui/tunes_picker.gd:567
+#: ui/codex_screen.gd:22 ui/tunes_picker.gd:401 ui/tunes_picker.gd:461
+#: ui/tunes_picker.gd:565
 msgid "Collection"
 msgstr "Sammlung"
 
@@ -5675,11 +5675,11 @@ msgstr "Ballenbonus"
 msgid "NEW DESIGN UNLOCKED"
 msgstr "NEUES DESIGN FREIGESCHALTET"
 
-#: ui/design_toast.gd:66
+#: ui/design_toast.gd:66 ui/tunes_picker.gd:895
 msgid "Wear it at the Locker"
 msgstr "Zieh es am Spind an"
 
-#: ui/disc_row.gd:33 ui/scratched_cd_ui.gd:99 ui/tunes_picker.gd:560
+#: ui/disc_row.gd:33 ui/scratched_cd_ui.gd:99 ui/tunes_picker.gd:558
 msgid "1 PLAY"
 msgstr "1× SPIELEN"
 
@@ -5723,7 +5723,7 @@ msgstr "Nutze den CD-Spieler in der Basis oder Junos Musik-Upgrade."
 msgid "Hidden under the trash in %s"
 msgstr "Unter dem Müll versteckt (%s)"
 
-#: ui/extras_cd_list.gd:46 ui/tunes_picker.gd:545
+#: ui/extras_cd_list.gd:46 ui/tunes_picker.gd:543
 msgid "Found on %s"
 msgstr "Zu finden auf %s"
 
@@ -5755,11 +5755,11 @@ msgstr "Läuft gerade: %s von %s"
 msgid "CD CASE  ·  SCRATCHED, ONE PLAY EACH  ·  %d / %d"
 msgstr "CD-HÜLLE  ·  ZERKRATZT, JE EIN MAL  ·  %d / %d"
 
-#: ui/extras_cd_list.gd:118 ui/tunes_picker.gd:674
+#: ui/extras_cd_list.gd:118 ui/tunes_picker.gd:672
 msgid "Play once: %s"
 msgstr "Einmal abspielen: %s"
 
-#: ui/extras_cd_list.gd:125 ui/tunes_picker.gd:565
+#: ui/extras_cd_list.gd:125 ui/tunes_picker.gd:563
 msgid "NOW PLAYING"
 msgstr "LÄUFT GERADE"
 
@@ -6004,11 +6004,11 @@ msgid "Design %d / %d"
 msgstr "Design %d / %d"
 
 #: ui/glim_panel.gd:404 ui/glim_panel.gd:567 ui/lumi_builder.gd:554
-#: ui/tunes_picker.gd:936
+#: ui/tunes_picker.gd:895
 msgid "Equipped"
 msgstr "Ausgerüstet"
 
-#: ui/glim_panel.gd:404 ui/tunes_picker.gd:936
+#: ui/glim_panel.gd:404
 msgid "Equip"
 msgstr "Ausrüsten"
 
@@ -6016,19 +6016,19 @@ msgstr "Ausrüsten"
 msgid "Wear hat"
 msgstr "Hut aufsetzen"
 
-#: ui/glim_panel.gd:441 ui/glim_panel.gd:662 ui/tunes_picker.gd:885
+#: ui/glim_panel.gd:441 ui/glim_panel.gd:675 ui/tunes_picker.gd:858
 msgid "Remove hat"
 msgstr "Hut abnehmen"
 
-#: ui/glim_panel.gd:483 ui/tunes_picker.gd:722
+#: ui/glim_panel.gd:483 ui/tunes_picker.gd:713
 msgid "Forward"
 msgstr "Vorn"
 
-#: ui/glim_panel.gd:483 ui/tunes_picker.gd:722
+#: ui/glim_panel.gd:483 ui/tunes_picker.gd:713
 msgid "Backward"
 msgstr "Hinten"
 
-#: ui/glim_panel.gd:495 ui/tunes_picker.gd:873
+#: ui/glim_panel.gd:495 ui/tunes_picker.gd:846
 msgid "Find hats in the rubble."
 msgstr "Such im Schutt nach Hüten."
 
@@ -6053,7 +6053,7 @@ msgid "Shell"
 msgstr "Gehäuse"
 
 #: ui/glim_panel.gd:628 ui/locker_editors.gd:14 ui/locker_editors.gd:15
-#: ui/tunes_picker.gd:340 ui/tunes_picker.gd:898 ui/tunes_picker.gd:904
+#: ui/tunes_picker.gd:340 ui/tunes_picker.gd:869 ui/tunes_picker.gd:875
 msgid "Glow"
 msgstr "Leuchten"
 
@@ -6061,7 +6061,11 @@ msgstr "Leuchten"
 msgid "Top"
 msgstr "Aufsatz"
 
-#: ui/glim_panel.gd:653
+#: ui/glim_panel.gd:639
+msgid "Match Lumi"
+msgstr "Wie Lumi"
+
+#: ui/glim_panel.gd:666
 msgid "???  %s"
 msgstr "???  %s"
 
@@ -6614,8 +6618,7 @@ msgstr "Blockreparatur · noch %d Hexfelder"
 msgid "Nothing here yet. Keep playing."
 msgstr "Hier ist noch nichts. Spiel weiter."
 
-#: ui/list_detail.gd:422 ui/list_detail.gd:979 ui/tunes_picker.gd:938
-#: ui/upgrade_card.gd:90
+#: ui/list_detail.gd:422 ui/list_detail.gd:979 ui/upgrade_card.gd:90
 msgid "Buy"
 msgstr "Kaufen"
 
@@ -7535,7 +7538,7 @@ msgstr "Finde die heile CD auf %s, um das Lied zu behalten."
 msgid "Your CD case is full (%d)."
 msgstr "Deine CD-Hülle ist voll (%d)."
 
-#: ui/scratched_cd_ui.gd:215 ui/tunes_picker.gd:461 ui/tunes_picker.gd:537
+#: ui/scratched_cd_ui.gd:215 ui/tunes_picker.gd:459 ui/tunes_picker.gd:535
 msgid "A scratched CD breaks after one play."
 msgstr "Eine zerkratzte CD zerbricht nach einmaligem Abspielen."
 
@@ -7543,11 +7546,11 @@ msgstr "Eine zerkratzte CD zerbricht nach einmaligem Abspielen."
 msgid "Leave it here and come back later."
 msgstr "Lass sie hier und komm später wieder."
 
-#: ui/scratched_cd_ui.gd:220 ui/tunes_picker.gd:657
+#: ui/scratched_cd_ui.gd:220 ui/tunes_picker.gd:655
 msgid "Turn up the volume to play this CD."
 msgstr "Stell den Ton lauter, um diese CD abzuspielen."
 
-#: ui/scratched_cd_ui.gd:222 ui/tunes_picker.gd:657 ui/tunes_picker.gd:666
+#: ui/scratched_cd_ui.gd:222 ui/tunes_picker.gd:655 ui/tunes_picker.gd:664
 msgid "Wait for the current disc to finish."
 msgstr "Warte, bis die aktuelle CD zu Ende ist."
 
@@ -8238,32 +8241,24 @@ msgstr "Looks"
 msgid "Wings"
 msgstr "Flügel"
 
-#: ui/tunes_picker.gd:402 ui/tunes_picker.gd:463 ui/tunes_picker.gd:567
-#: ui/tunes_picker.gd:594
+#: ui/tunes_picker.gd:402 ui/tunes_picker.gd:461 ui/tunes_picker.gd:565
+#: ui/tunes_picker.gd:592
 msgid "Scratched"
 msgstr "Zerkratzt"
 
-#: ui/tunes_picker.gd:454 ui/tunes_picker.gd:460
+#: ui/tunes_picker.gd:452 ui/tunes_picker.gd:458
 msgid "Find scratched CDs in the rubble. Each has one play left."
 msgstr "Im Schutt findest du zerkratzte CDs. Jede lässt sich noch einmal abspielen."
 
-#: ui/tunes_picker.gd:460 ui/tunes_picker.gd:755
+#: ui/tunes_picker.gd:458 ui/tunes_picker.gd:729
 msgid "Find a CD"
 msgstr "Finde eine CD"
 
-#: ui/tunes_picker.gd:543
+#: ui/tunes_picker.gd:541
 msgid "Juno can play your collection anywhere."
 msgstr "Juno spielt deine Sammlung überall ab."
 
-#: ui/tunes_picker.gd:718 ui/tunes_picker.gd:933
-msgid "Match Lumi"
-msgstr "Wie Lumi"
-
-#: ui/tunes_picker.gd:734 ui/tunes_picker.gd:917
-msgid "Hat initial"
-msgstr "Initiale auf dem Hut"
-
-#: ui/tunes_picker.gd:871
+#: ui/tunes_picker.gd:844
 msgid "Build the Locker at the workbench."
 msgstr "Bau den Spind an der Werkbank."
 
@@ -19723,6 +19718,9 @@ msgstr "Räum 30% von Tidewell auf"
 #: data/chains/tidewell.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewell auf 30%"
+
+#~ msgid "Hat initial"
+#~ msgstr "Initiale auf dem Hut"
 
 #~ msgid "Return here to start building robots automatically."
 #~ msgstr "Komm danach zurück, um die automatische Roboterproduktion zu starten."
