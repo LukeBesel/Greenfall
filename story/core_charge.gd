@@ -273,10 +273,10 @@ func _play(beat: int) -> void:
 	print("[core] beat %d%%" % beat)
 	match beat:
 		25:
-			# The film already names the milestone and lets WREN confirm the signal.
+			# The film already names the milestone. Signal clarity belongs to the tower tiers (GF-034), so the toast does not mention WREN.
 			var skipped := await _beat_memory()
 			if skipped or not Settings.subtitles_enabled:
-				EventBus.toast.emit(tr("Bloom Core 25%: WREN's signal is clear now."), "story")
+				EventBus.toast.emit(tr("Bloom Core 25%. Lumi's core is a quarter full of green light."), "story")
 		50:
 			await _beat_glow()
 		75:

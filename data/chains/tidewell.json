@@ -5,7 +5,7 @@
      "desc": "The harbour radio is still on. Clear some ground first, then we can find it.",
      "type": "stat", "key": "hexes_cleaned", "target": 3,
      "lines": ["Clear a little ground by the pad, Lumi. Then we listen."]},
-    {"id": "tw_salt", "text": "Sell three bales for Salt", "short": "Sell 3 bales",
+    {"id": "tw_salt", "text": "Incinerate three bales for Salt", "short": "Incinerate 3 bales",
      "desc": "Salt is the money here. The bin on the pans still takes trash and pays in it.",
      "type": "stat", "key": "cubes_cashed", "target": 3,
      "lines": ["They paid in salt here. Old habit of an island people. The bin still counts it."]},

@@ -124,7 +124,7 @@ func test_three_hexes_offer_a_second_scoopie_then_count_an_early_hire() -> void:
 	var price := ob._price_for(ob.chain[1])
 	var saving := ob.current()
 	assert_eq(saving._hire_gap, {"cubes": 96.0})
-	assert_string_contains(saving.desc, tr("Sell bales at the scale for cubes."))
+	assert_string_contains(saving.desc, tr("Incinerate bales at the scale for cubes."))
 	assert_string_contains(saving.desc, L10nFmt.amount("cubes", 96))
 	var hud := HUD.new()
 	hud.process_mode = Node.PROCESS_MODE_DISABLED
@@ -146,7 +146,7 @@ func test_three_hexes_offer_a_second_scoopie_then_count_an_early_hire() -> void:
 	yard.hud = hud
 	var shown := ClarityLog.card_text(yard)
 	assert_string_contains(shown, L10nFmt.amount("cubes", 86))
-	assert_false(shown.contains(tr("Sell bales at the scale for cubes.")))
+	assert_false(shown.contains(tr("Incinerate bales at the scale for cubes.")))
 	var radio := Subtitles.new()
 	radio.process_mode = Node.PROCESS_MODE_DISABLED
 	yard.add_child(radio)
@@ -205,10 +205,10 @@ func test_three_hexes_offer_a_second_scoopie_then_count_an_early_hire() -> void:
 	assert_true(GameState.spend_all(price))
 	yard.fleet.crew.units.append(second)
 	GameState.stats["hexes_cleaned"] = 2
-	assert_eq(ob.current().desc, tr("Sell bales at the scale while your crew cleans."))
+	assert_eq(ob.current().desc, tr("Incinerate bales at the scale while your crew cleans."))
 	assert_eq(ob.current().id, "hex3")
 	yard.fleet.crew.units.append({"type": "haulbug", "role": "haul", "hub": HOME})
-	assert_eq(ob.current().desc, tr("Your crew can clean and sell bales without you."))
+	assert_eq(ob.current().desc, tr("Your crew can clean and burn bales without you."))
 	yard.fleet.crew.units.pop_back()
 	GameState.stats["hexes_cleaned"] = 3
 	ob._catch_up()
@@ -327,7 +327,7 @@ func test_driver_savings_follow_both_wallets_while_the_street_stays_marked() -> 
 	GameState.currencies = {"cubes": BigNum.from_float(289.95), "parts": BigNum.from_float(30)}
 	var saving := ob.current()
 	assert_eq(saving._hire_gap, {"cubes": 111.0, "parts": 10.0})
-	assert_string_contains(saving.desc, tr("Clean new hexes for Parts. Sell bales for cubes."))
+	assert_string_contains(saving.desc, tr("Clean new hexes for Parts. Incinerate bales for cubes."))
 	assert_false(saving.has("_haul_price"), "the lamp waits for sales")
 	var panel: GoalsPanel = add_child_autofree(GoalsPanel.new())
 	panel.process_mode = Node.PROCESS_MODE_DISABLED
@@ -415,7 +415,7 @@ func test_the_optional_hire_is_readable_after_continue_without_stealing_the_clea
 	var offer := ob.current()
 	assert_true(offer.get("_haul_offer", false))
 	assert_true(ObjectiveCard.why_stays(ob, offer))
-	assert_eq(Objectives.texts(offer)[1], tr("A Haul Bug from the Bot Bay can sell your bales too."))
+	assert_eq(Objectives.texts(offer)[1], tr("A Haul Bug from the Bot Bay can carry your bales to be burned too."))
 	assert_eq(ob.step_target(offer).to, "hex")
 	assert_true(ob.step_price().is_empty())
 	assert_eq(ob.value_of(offer), 5.0)
@@ -424,12 +424,12 @@ func test_the_optional_hire_is_readable_after_continue_without_stealing_the_clea
 	var paid := yard.fleet.build_cost("haulbug")
 	GameState.currencies["cubes"] = BigNum.from_float(paid.to_float() - 1.0)
 	assert_false(ob.current().has("_haul_offer"))
-	assert_string_contains(ob.current().desc, tr("Sell bales at the scale while your crew cleans."))
+	assert_string_contains(ob.current().desc, tr("Incinerate bales at the scale while your crew cleans."))
 	assert_eq(ob.current()._hire_gap, {"cubes": 1.0})
 	GameState.currencies["cubes"] = paid
 	yard.fleet.crew.units.append({"type": "haulbug", "role": "haul", "hub": HOME})
 	assert_false(ob.current().has("_haul_offer"))
-	assert_eq(ob.current().desc, tr("Your crew can clean and sell bales without you."))
+	assert_eq(ob.current().desc, tr("Your crew can clean and burn bales without you."))
 	assert_eq(ob.current().id, "hex10")
 
 
@@ -526,7 +526,7 @@ func test_tip_waits_for_free_hands_and_speaks_once_without_changing_the_goal() -
 		var line := guide.tick(0.36, yard)
 		if not line.is_empty():
 			heard.append(line)
-	assert_eq(heard, [tr("A Haul Bug from the Bot Bay can sell your bales too.")])
+	assert_eq(heard, [tr("A Haul Bug from the Bot Bay can carry your bales to be burned too.")])
 	assert_true(GameState.flags.glim_guide.has("hex10/haul"))
 	assert_eq(bar._cur.get("guide"), "hex10/haul")
 	EventBus.robot_built.emit("Crewmate")

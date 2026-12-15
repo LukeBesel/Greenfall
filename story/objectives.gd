@@ -608,7 +608,7 @@ func current() -> Dictionary:
 			# The quote changes, but either robot still completes the saved step.
 			var partner: Dictionary = chain[step].duplicate()
 			partner["_partner"] = "haulbug"
-			partner["desc"] = tr("Add a Haul Bug here to sell the crew’s bales.")
+			partner["desc"] = tr("Add a Haul Bug here to carry the crew’s bales to the incinerator.")
 			return partner
 		if chain[step].get("id") == "research1" and not Research.active_id().is_empty():
 			# The bench now offers to cancel the project. Show its live clock
@@ -747,11 +747,11 @@ func _sale_lesson(def: Dictionary) -> Dictionary:
 		return def
 	var card := def.duplicate()
 	if g.value_of(offer) < g.target_of(offer):
-		card["desc"] = tr("Press {cube} on the check. One Perfect adds %d cubes after %d sales.") % [bonus, sales]
+		card["desc"] = tr("Press {cube} on the check. One Perfect adds %d cubes after %d bales burned.") % [bonus, sales]
 	elif left == 1:
-		card["desc"] = tr("Perfect! {cube} to bale. Sell one more for +%d cubes.") % bonus
+		card["desc"] = tr("Perfect. {cube} to bale. Burn one more for +%d cubes.") % bonus
 	else:
-		card["desc"] = tr("Perfect! {cube} to bale. Finish selling for +%d cubes.") % bonus
+		card["desc"] = tr("Perfect. {cube} to bale. Burn the rest for +%d cubes.") % bonus
 	return card
 
 
@@ -782,7 +782,7 @@ func _first_crew_card(def: Dictionary) -> Dictionary:
 		return def
 	var why := ""
 	if fleet.crew_size("haul") > 0:
-		why = tr("Your crew can clean and sell bales without you.")
+		why = tr("Your crew can clean and burn bales without you.")
 	elif def.get("id") == "hex10":
 		# Keep the cleanup target. The Bay is an option, even if Juno's
 		# one-time line has passed or subtitles were disabled on a reload.
@@ -791,7 +791,7 @@ func _first_crew_card(def: Dictionary) -> Dictionary:
 		if fleet.can_build("haulbug"):
 			var offer := def.duplicate()
 			offer["_haul_offer"] = true
-			offer["desc"] = tr("A Haul Bug from the Bot Bay can sell your bales too.")
+			offer["desc"] = tr("A Haul Bug from the Bot Bay can carry your bales to be burned too.")
 			return offer
 		# Keep the optional driver's quote off the ten-block progress bar.
 		# A manual scan can help with the final Parts before the hire step.
@@ -803,9 +803,9 @@ func _first_crew_card(def: Dictionary) -> Dictionary:
 				and fleet.join_crew("haulbug") != "" and value_of(def) < target_of(def):
 			var bill := {"cubes": cubes.to_float(), "parts": parts.to_float()}
 			if not funded:
-				var tip := tr("Sell bales at the scale while your crew cleans.")
+				var tip := tr("Incinerate bales at the scale while your crew cleans.")
 				if short_parts and HexSalvage.per_hex() > 0:
-					tip = tr("Clean new hexes for Parts. Sell bales for cubes.")
+					tip = tr("Clean new hexes for Parts. Incinerate bales for cubes.")
 				return _hire_gap(def, tr("Haul Bug"), bill, tip)
 			# The optional scanner detour is useful only once the sales are done.
 			var saving := _hire_gap(def, tr("Haul Bug"), bill)
@@ -814,11 +814,11 @@ func _first_crew_card(def: Dictionary) -> Dictionary:
 		if short_parts and HexSalvage.per_hex() > 0:
 			why = tr("Clean new hexes for Parts.")
 		elif not funded:
-			why = tr("Sell bales at the scale while your crew cleans.")
+			why = tr("Incinerate bales at the scale while your crew cleans.")
 		else:
 			return def
 	elif fleet.robot_total() > 1:
-		why = tr("Sell bales at the scale while your crew cleans.")
+		why = tr("Incinerate bales at the scale while your crew cleans.")
 	elif fleet.can_build("scoopie"):
 		var offer := def.duplicate()
 		offer["_scoopie_offer"] = true
@@ -828,7 +828,7 @@ func _first_crew_card(def: Dictionary) -> Dictionary:
 		var bill := {"cubes": fleet.build_cost("scoopie").to_float(), "parts": fleet.build_parts("scoopie").to_float()}
 		var tip := ""
 		if Currencies.missing("cubes", bill.cubes) > 0.0:
-			tip = tr("Sell bales at the scale for cubes.")
+			tip = tr("Incinerate bales at the scale for cubes.")
 		elif HexSalvage.per_hex() > 0:
 			tip = tr("Clean new hexes for Parts.")
 		return _hire_gap(def, tr("Scoopie"), bill, tip)
@@ -855,17 +855,17 @@ func _bay_card(def: Dictionary) -> Dictionary:
 		var pilot := _patch()
 		if pilot and not pilot.carried.is_empty() and (unload or not GameState.can_afford_all({"cubes": cost.get("cubes", 0)})):
 			action = "sell"
-			why = tr("Carry your bale to the scale by the bin.") if pilot.carried.size() == 1 else tr("Sell bales at the scale for cubes.")
+			why = tr("Carry your bale to the scale by the bin.") if pilot.carried.size() == 1 else tr("Incinerate bales at the scale for cubes.")
 		elif funded:
 			return def
 		elif GameState.can_afford_all({"parts": cost.get("parts", 0)}):
-			why = tr("Sell bales at the scale for cubes.")
+			why = tr("Incinerate bales at the scale for cubes.")
 		elif part_signal_available():
 			why = tr("Follow the signal and press [%s] to dig.") % Settings.glyph("interact")
 		elif metal_available():
-			why = tr("Scoop up scrap metal for Parts.") if parts_only_short(cost) else tr("Scoop metal for Parts. Sell bales for cubes.")
+			why = tr("Scoop up scrap metal for Parts.") if parts_only_short(cost) else tr("Scoop metal for Parts. Incinerate bales for cubes.")
 		else:
-			why = tr("Clean new hexes for Parts.") if parts_only_short(cost) else tr("Clean new hexes for Parts. Sell bales for cubes.")
+			why = tr("Clean new hexes for Parts.") if parts_only_short(cost) else tr("Clean new hexes for Parts. Incinerate bales for cubes.")
 	var task := def.duplicate()
 	task["_bay_action"] = action
 	task["desc"] = why
@@ -905,7 +905,7 @@ func _launch_work(id: String) -> Dictionary:
 		var cleaners := fleet.crew_size("clean")
 		if cleaners > 0 and fleet.crew_size("haul") == 0 and fleet.can_build("haulbug") \
 				and fleet.build_parts("haulbug").to_float() <= spare:
-			return {"why": tr("Add a Haul Bug here to sell the crew’s bales."), "bay": "build_haulbug"}
+			return {"why": tr("Add a Haul Bug here to carry the crew’s bales to the incinerator."), "bay": "build_haulbug"}
 		if id == "pct_17" and cleaners == 1 and fleet.can_build("scoopie") \
 				and fleet.build_parts("scoopie").to_float() <= spare:
 			return {"why": tr("A second Scoopie here can clear another hex."), "bay": "build_scoopie"}
@@ -936,7 +936,7 @@ static func _spare_drive_parts(cost: Dictionary) -> float:
 func _drive_work(cost: Dictionary, site: int, fleet: SphereFleet, bay: bool, launch_ready: bool) -> Dictionary:
 	if parts_only_short(cost):
 		return {"why": tr("Clean new hexes for Parts."), "cue": "parts"}
-	var sell := {"why": tr("Sell full bales to pay for the Orbital drive."), "cue": "fund_drive"}
+	var sell := {"why": tr("Incinerate full bales to pay for the Orbital drive."), "cue": "fund_drive"}
 	if site < 0:
 		return sell
 	var bench := site == 0 or FarYard.is_built(site, "bench")
@@ -967,7 +967,7 @@ func _drive_work(cost: Dictionary, site: int, fleet: SphereFleet, bay: bool, lau
 	# even to a player who has chosen to carry every bale by hand.
 	if bay and not by_bench and fleet.crew_size("clean") > 0 and fleet.crew_size("haul") == 0 and fleet.can_build("haulbug") \
 			and fleet.build_cost("haulbug").to_float() <= budget and fleet.build_parts("haulbug").to_float() <= spare:
-		return {"why": tr("Add a Haul Bug here to sell the crew’s bales."), "bay": "build_haulbug"}
+		return {"why": tr("Add a Haul Bug here to carry the crew’s bales to the incinerator."), "bay": "build_haulbug"}
 	if not bench:
 		return sell
 	if launch_ready and LaunchJobs.can_build_board(world):
@@ -1370,8 +1370,8 @@ func _far_step(def: Dictionary) -> Dictionary:
 			if is_instance_valid(scale) and scale.is_visible_in_tree() and scale.is_physics_processing() \
 					and Pace.baler_unlocked() and GameState.can_afford_all({"parts": cost.get("parts", 0)}):
 				if hp.planet == "ochre":
-					return {"text": tr("Sell bales at the scale for %s.") % Currencies.local_unit(hp.planet)}
-				return {"text": tr("Sell bales at the scale for cubes.")}
+					return {"text": tr("Incinerate bales at the scale for %s.") % Currencies.local_unit(hp.planet)}
+				return {"text": tr("Incinerate bales at the scale for cubes.")}
 			return {"text": tr("Save up for %s.") % HubPlan.landmark_name(hp.planet, hp.site)}
 	var need: int = int(st.get("need", 0)) if str(st.get("do", "")) in ["clean", "outposts"] else 0
 	var txt: String = hp.step_text(hp.site, st)
@@ -2848,7 +2848,7 @@ func _on_upgrade_bought(id: String, lv: int) -> void:
 	if id != Pace.UP_BALER or lv < 1 or GameState.flags.get("bale_howto", false):
 		return
 	GameState.flags["bale_howto"] = true
-	# [clarity] One instruction, said once. In the story's order the next card ("Sell 3 bales")
+	# [clarity] One instruction, said once. In the story's order the next card ("Incinerate 3 bales")
 	# says how to press a bale in its why line, so the toast said it a second time in the same
 	# seconds. It still comes when the Baler is bought out of order (the card then says something else).
 	if card_says_bale_key():
@@ -3289,7 +3289,7 @@ func _crew_parts_pick(f: HexField, only_parts: bool) -> String:
 		for bot: Dictionary in fleet.crew.units:
 			if bot["mode"] in ["to_bale", "to_depot"]:
 				if metal_available():
-					return tr("Scoop metal for Parts while the crew sells bales.")
+					return tr("Scoop metal for Parts while the crew burns bales.")
 				break
 	if only_parts and metal_available():
 		return tr("Scoop up scrap metal for Parts.")
@@ -3371,7 +3371,7 @@ func _metal_near() -> bool:
 func _carry_line(yard: FarYard, far: bool) -> String:
 	situation_to = "depot"
 	if Outposts.nearer_player_scale(world, yard):
-		return tr("Walk onto the outpost scale to sell.")
+		return tr("Walk onto the outpost scale to incinerate.")
 	if yard and yard.site() > 0:
 		return tr("Carry your bale to this base's scale by its bin.")
 	if far:
@@ -3676,7 +3676,7 @@ func _walk_beats(def: Dictionary) -> void:
 	if left < whole * 0.5 and Once.take(half):
 		var work := _walk_work()
 		if _walk_start.x >= 0.0 and work.x > _walk_start.x:
-			w.speak(tr("Halfway, Lumi. Your crew sold a load back home."), w.stage())
+			w.speak(tr("Halfway, Lumi. Your crew burned a load back home."), w.stage())
 		elif _walk_start.y >= 0.0 and work.y > _walk_start.y:
 			w.say("walk_half", 1.0, true)
 		else:

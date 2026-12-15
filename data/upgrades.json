@@ -101,7 +101,7 @@
       "name": "Bale Pressure",
       "tab": "patch",
       "icon": "press",
-      "desc": "Bales you press after this upgrade sell for more.",
+      "desc": "Bales you press after this upgrade burn for more cubes.",
       "stat": "cube_value_mult",
       "mode": "mul_pct",
       "amount": 0.12,

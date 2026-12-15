@@ -174,7 +174,7 @@ func next_cue(ob: Objectives) -> Dictionary:
 		if d.get("id") == "base2" and not GameState.can_afford_all({"parts": price.get("parts", 0)}):
 			if said.has("base2/metal") or ob.part_signal_available():
 				return {}
-			return {"id": "base2/save", "text": tr("Save Parts for the Workshop. Your bales will sell for more.")}
+			return {"id": "base2/save", "text": tr("Save Parts for the Workshop. Your bales will burn for more cubes.")}
 		if Objectives.parts_only_short(price):
 			if ob.part_signal_available():
 				return {"id": "parts", "text": tr("Follow the signal and press [%s] to dig.") % Settings.glyph("interact")}
@@ -189,7 +189,7 @@ func next_cue(ob: Objectives) -> Dictionary:
 			var tip := _backlog_tip(ob, price)
 			if not tip.is_empty():
 				return {"id": "fleet/backlog", "hire_role": "haul", "text": tip}
-		return {"id": "earn", "text": tr("Let's sell a few more bales to pay for this.")}
+		return {"id": "earn", "text": tr("A few more bales to burn, and this is paid for.")}
 	return _automatic_task(d, target, ob)
 
 
@@ -261,7 +261,7 @@ func _backlog_tip(ob: Objectives, price: Dictionary) -> String:
 	if fleet.crew_size("clean") == 0 or not fleet.can_build("haulbug") or not CrewTalk.needs_hauler(fleet.crew, hub):
 		return ""
 	if fleet.crew_size("haul") == 0:
-		return tr("Add a Haul Bug here to sell the crew’s bales.")
+		return tr("Add a Haul Bug here to carry the crew’s bales to the incinerator.")
 	return CrewTalk.pile_line(fleet.crew, hub)
 
 
@@ -318,7 +318,7 @@ func _crew_bale_tip(goals: Goals) -> String:
 				continue
 			if not goals.is_done(i) and goal.get("type") == "stat" and goal.get("key") == "cubes_cashed" \
 					and goals.target_of(i) - goals.value_of(i) == 1.0:
-				return tr("Press [%s] to pick up Scoopie's bale. Take it to the scale to reach %d sales!") % [key, int(goals.target_of(i))]
+				return tr("Press [%s] to pick up Scoopie's bale. Take it to the scale to reach %d bales burned.") % [key, int(goals.target_of(i))]
 			break
 	return tr("Scoopie made a bale! Press [%s] beside it and take it to the scale.") % key
 
@@ -475,9 +475,9 @@ func task_cue(d: Dictionary, target: Dictionary, ob: Objectives) -> Dictionary:
 				var bonus := roundi((CradleMode.mod_mult("cube_value_mult", CradleMode.modifiers()) - 1.0) * 100.0)
 				var unit := Currencies.local_unit("ochre")
 				if bonus > 0:
-					cue["text"] = tr("Your tools came along. Sell bales at the scale for %d%% more %s.") % [bonus, unit]
+					cue["text"] = tr("Your tools came along. Incinerate bales at the scale for %d%% more %s.") % [bonus, unit]
 				else:
-					cue["text"] = tr("Your tools came along, Lumi. Sell bales at the scale for %s.") % unit
+					cue["text"] = tr("Your tools came along, Lumi. Incinerate bales at the scale for %s.") % unit
 			else:
 				cue["text"] = tr("Three hexes, Lumi. Let's see where those tracks go.")
 		"shuttle":
@@ -520,12 +520,12 @@ func _trade_tip(ob: Objectives, hp: HubPurpose, next: int, town: String) -> Stri
 	if short <= 0:
 		return ""
 	if fleet.crew_size("haul") > 0:
-		return tr("Press bales for our Haul Bug. Its sales will help fund %s.") % town
+		return tr("Press bales for our Haul Bug. What it burns will help fund %s.") % town
 	if not GameState.flags.get("glim_guide", {}).has("ochre_power/%d" % next):
 		var cost := _haul_cost(ob.world, hp, next, short)
 		if not cost.is_empty():
-			return tr("For %s, a Bot Bay and Haul Bug can sell our bales here.") % Currencies.cost_text(cost)
-	return tr("Bales pay more now! Scoop the marked hex and sell at the scale to fund %s.") % town
+			return tr("For %s, a Bot Bay and Haul Bug can burn our bales here.") % Currencies.cost_text(cost)
+	return tr("Bales make more cubes now. Scoop the marked hex and burn the bales at the scale to fund %s.") % town
 
 
 func _flight_line(planet: String, site: int, town: String) -> String:
@@ -563,7 +563,7 @@ func town_cue(ob: Objectives, d: Dictionary) -> Dictionary:
 		"clean":
 			if int(job["need"]) > 1:
 				if d.has("_visit") and hp.planet == "verdance" and _can_pair_crew(ob.world, hp):
-					return {"id": cue_id, "hire_role": "haul", "text": tr("Add a Haul Bug here to sell the crew’s bales.")}
+					return {"id": cue_id, "hire_role": "haul", "text": tr("Add a Haul Bug here to carry the crew’s bales to the incinerator.")}
 				if town in ["gantry_works", "signal_heights", "fairground"]:
 					var tip := _fleet_tip(ob.world, hp, town)
 					# The recent hires can leave the wallet short. Give the
@@ -590,7 +590,7 @@ func town_cue(ob: Objectives, d: Dictionary) -> Dictionary:
 							if said.has(cue_id) and not said.has("wheel_haul"):
 								var cost := _haul_cost(ob.world, hp, hp.site)
 								if not cost.is_empty():
-									return {"id": "wheel_haul", "text": tr("For %s, a Bot Bay and Haul Bug can sell our bales here.") % Currencies.cost_text(cost)}
+									return {"id": "wheel_haul", "text": tr("For %s, a Bot Bay and Haul Bug can burn our bales here.") % Currencies.cost_text(cost)}
 						line = tr("Clear the hexes around the %s.") % HubPlan.landmark_name(hp.planet, hp.site)
 					_:
 						line = tr("The crew can help us clear the rest of this patch.")
@@ -749,7 +749,7 @@ func _fleet_tip(world: Node, hp: HubPurpose, town: String) -> Dictionary:
 			var yard := FarYard.of(world)
 			if not _paying_load(world, fleet.crew, hub, yard.depot(hp.site) if yard else null, price, true):
 				return {"saving": true}
-		return {"topic": "fleet/backlog", "hire_role": "haul", "text": tr("Add a Haul Bug here to sell the crew’s bales.")}
+		return {"topic": "fleet/backlog", "hire_role": "haul", "text": tr("Add a Haul Bug here to carry the crew’s bales to the incinerator.")}
 	if fleet.count("scoopie") < 2:
 		return {}
 	if town == "gantry_works" and int(HubPlan.peek(hp.site).get("outposts", 0)) == 0:

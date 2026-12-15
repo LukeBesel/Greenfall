@@ -189,6 +189,9 @@ func on_signal_raised(tier_: int) -> void:
 	GameState.flags["wren_awake"] = true
 	if tier_ <= 1:
 		say("wake", 1.0, true)
+		for l: Variant in GameState.flags.get(StoryArc.HELD_KEY, []):  # the beats held while he was silent here
+			speak(str(l), stage(), true)
+		GameState.flags.erase(StoryArc.HELD_KEY)
 	else:
 		say("signal_up", 1.0, true, {}, clampi(tier_ - 2, 0, 2))
 	GameState.flags["wren_backlog"] = []

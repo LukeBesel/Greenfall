@@ -163,7 +163,7 @@ static func level_gains(h: Hub, lv: int) -> Array[String]:
 	var s_new: int = int(round(float(nd.get("bonus", {}).get("sell_mult", 0.0)) * 100.0))
 	var s_old: int = int(round(float(pd.get("bonus", {}).get("sell_mult", 0.0)) * 100.0))
 	if s_new > s_old:
-		out.append(TranslationServer.translate("Bales sell for +%d%% (now +%d%%)") % [s_new, s_old])
+		out.append(TranslationServer.translate("Bales burn for +%d%% cubes (now +%d%%)") % [s_new, s_old])
 	var per: int = int(Economy.robot_cfg.get("crew_cap", {}).get("per_level", 2))
 	if per > 0:
 		out.append(TranslationServer.translate("+%d robot spots in every crew") % per)
@@ -189,7 +189,7 @@ func refresh() -> void:
 	_lv_pips.set_counts(hub.level, max_lv)
 	var cur: Dictionary = hub.level_def(hub.level)
 	var nxt: Dictionary = hub.level_def(hub.level + 1)
-	_now.text = tr("Now: level %d, %s. Bales sell for +%d%%.") % [hub.level, tr(str(cur.get("name", ""))), int(round(hub.sell_mult() * 100.0))]
+	_now.text = tr("Now: level %d, %s. Bales burn for +%d%% cubes.") % [hub.level, tr(str(cur.get("name", ""))), int(round(hub.sell_mult() * 100.0))]
 	if nxt.is_empty():
 		_lv_lbl.text = tr("Base level %d  ·  fully built") % hub.level
 		_name.text = tr(str(cur.get("name", "")))
