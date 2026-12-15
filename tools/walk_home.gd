@@ -478,6 +478,10 @@ static func _part_hex2() -> void:
 		return
 	var c: Array[String] = _card()
 	_check(c[0] == "Clean 3 hexes" and c[3] == "1 / 3", "hex2: the card says Clean 3 hexes, 1 / 3 (%s)" % str(c))
+	for k: int in 24:  # [fold] the outline is picked on a later refresh than the card (a busy runner: -1 at the first look)
+		if ob.target_hex >= 0:
+			break
+		await tree.create_timer(0.25).timeout
 	_check(ob.target_hex >= 0, "hex2: a hex is outlined on the ground (%d)" % ob.target_hex)
 	await _face_target()
 	await _shot("hex2_start")
@@ -699,11 +703,14 @@ static func _part_hex20() -> void:
 
 
 static func _hex_goal(id: String, goal: int) -> void:
+	_toasts.clear()  # [fold] from the step's start: the Scoopies already out may finish a hex while the card comes up
 	GameState.stats["hexes_cleaned"] = float(goal - 2)
 	if not await _goto(id):
 		return
 	var c: Array[String] = _card()
-	_check(c[0] == "Clean %d hexes" % goal and c[3] == "%d / %d" % [goal - 2, goal], "%s: the card says Clean %d hexes, %d / %d (%s)" % [id, goal, goal - 2, goal, str(c)])
+	var now_n: int = int(float(GameState.stats.get("hexes_cleaned", 0.0)))
+	_check(c[0] == "Clean %d hexes" % goal and c[3] == "%d / %d" % [now_n, goal] and (now_n == goal - 2 or (now_n == goal - 1 and _said("robot"))),
+		"%s: the card says Clean %d hexes, %d / %d (or one more, a robot's, said on screen) (%s, %s)" % [id, goal, goal - 2, goal, str(c), str(_toasts.filter(func(t: String) -> bool: return "obot" in t))])
 	var way: Variant = ob.waypoint_target()
 	_check(ob.target_hex >= 0 or way is Vector3, "%s: a hex is outlined (%d) or the beam points to dirty ground (%s)" % [id, ob.target_hex, str(way)])
 	await _face_target()
@@ -713,7 +720,6 @@ static func _hex_goal(id: String, goal: int) -> void:
 		await _wait_step_not(id, 4.0)
 		return
 	var n0: float = float(GameState.stats.get("hexes_cleaned", 0.0))
-	_toasts.clear()
 	var took: int = await _scoop_until(id, func() -> int: return ob.target_hex, func() -> bool: return ob.target_hex >= 0 and ob.hex_fraction() >= 0.5)
 	await _reload(id + " half cleaned")
 	took += await _scoop_until(id, func() -> int: return ob.target_hex, func() -> bool: return float(GameState.stats.get("hexes_cleaned", 0.0)) >= n0 + 1.0)
@@ -990,11 +996,11 @@ static func _part_haul() -> void:
 	_toasts.clear()
 	if not await _goto("haul"):
 		return
-	for k: int in 16:
-		if GameState.flags.get("haul_rig", false):
+	for k: int in 32:  # the step's flag waits out the card's beat after the step before (Objectives._hold)
+		if GameState.flags.get("haul_rig", false) and GameState.flags.get("haul_requested", false):
 			break
 		await tree.create_timer(0.25).timeout
-	_check(GameState.flags.get("haul_requested", false) and GameState.flags.get("haul_rig", false), "haul: the step asks for the plans and they arrive at once (requested %s, plans %s)" % [str(GameState.flags.get("haul_requested", false)), str(GameState.flags.get("haul_rig", false))])
+	_check(GameState.flags.get("haul_requested", false) and GameState.flags.get("haul_rig", false), "haul: the step asks for the plans and they arrive at once (requested %s, plans %s; step %s, sets_flag %s, card hold %.2f)" % [str(GameState.flags.get("haul_requested", false)), str(GameState.flags.get("haul_rig", false)), _step_id(), str(ob.current().get("sets_flag", "-")), float(ob.get("_hold"))])
 	await tree.create_timer(0.6).timeout
 	var c: Array[String] = _card()
 	var pr: Array = ob.progress()
