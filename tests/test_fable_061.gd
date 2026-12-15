@@ -6,6 +6,7 @@ extends GutTest
 const QuestWorld := preload("res://systems/fable/f061/quest_world.gd")
 const QuestSearch := preload("res://tools/fable/f061/quest_search.gd")
 const PlansGuard := preload("res://systems/fable/f061/plans_guard.gd")
+const GroundProbe := preload("res://tools/fable/f061/ground_probe.gd")
 const STUCK_KINDS: Array[String] = ["blank", "stuck", "loop", "back", "reload"]
 const CARD_PATH: Array[String] = ["repair_bench", "dump", "dump", "dump", "buy_chest", "buy_baler", "sell", "sell", "sell", "tower",
 	"juno", "clean", "bot_bay", "scoopie", "clean", "scoopie", "clean", "clean", "haulbug", "base2", "west_bank", "west_bank", "bridge",
@@ -191,3 +192,21 @@ func test_real_load_leaves_the_rocket_spot_open() -> void:
 	o.step = int(GameState.flags["objective_step"])
 	o._journey_steps()
 	assert_false(FarYard.rocket_wanted("verdance", garden))
+
+
+## The world above walks to Garden Row from the home bank. On the globe's own placement (the shore
+## choice and the river side it may flip, which a plain BellfordRiver.carve does not do) that holds.
+func test_garden_row_stands_on_the_home_side_of_the_wend() -> void:
+	var g := GroundProbe.new()
+	g.build(4471)
+	var r := g.report()
+	g.free_all()
+	if wide:
+		print("[F061] ground, seed 4471: %s" % str(r))
+	assert_true(r.shore_chosen, "the shore base was chosen with the river in place")
+	assert_false(r.garden_east_of_river_line, "Garden Row is on the home side of the river's line")
+	assert_true(r.straight_line_dry, "the straight line from the home pad crosses no water")
+	assert_between(float(r.straight_m), 1000.0, 1900.0, "data/journey.json second.from_home_m")
+	assert_gt(float(r.home_to_garden_m), 0.0, "a walk on land from home, no bridge")
+	assert_gt(float(r.east_town_to_garden_m), float(r.home_to_garden_m) + 500.0, "from the east town with no bridge it is much farther")
+	assert_gt(float(r.home_to_east_town_no_bridge_m), 2000.0, "the way round the Wend to the east town is long")
