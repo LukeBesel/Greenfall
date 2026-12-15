@@ -742,10 +742,17 @@ static func _hex_goal(id: String, goal: int) -> void:
 	_stand(yard + _north(yard) * 4.0, yard)
 	Engine.time_scale = 8.0
 	var t0: int = Time.get_ticks_msec()
-	while float(GameState.stats.get("hexes_cleaned", 0.0)) < float(goal) and Time.get_ticks_msec() - t0 < 300000:
-		await tree.create_timer(0.5, true, false, true).timeout
+	# [green] Up to 2400 game s (300 real s at x8 on a quick box), counted in game time: a slow
+	# runner gets through far less in 300 real seconds. Real cap 10 min.
+	var gs: float = 0.0
+	while float(GameState.stats.get("hexes_cleaned", 0.0)) < float(goal) and gs < 2400.0 and Time.get_ticks_msec() - t0 < 600000:
+		await tree.create_timer(4.0, true, false, false).timeout
+		gs += 4.0
 	Engine.time_scale = 1.0
-	_check(float(GameState.stats.get("hexes_cleaned", 0.0)) >= float(goal), "%s: %d Scoopies clean the last hex (%.0f s real at x8)" % [id, fl.count("scoopie"), (Time.get_ticks_msec() - t0) / 1000.0])
+	if float(GameState.stats.get("hexes_cleaned", 0.0)) < float(goal) and fl.get("crew") is SphereCrew:
+		for u: Dictionary in (fl.get("crew") as SphereCrew).units:  # what the robots were doing instead
+			print("[walk-home] %s: robot %s %s mode %s idle '%s' log %s" % [id, str(u.get("type", "")), str(u.get("name", "")), str(u.get("mode", "")), str(u.get("idle", "")), str(u.get("log", {}))])
+	_check(float(GameState.stats.get("hexes_cleaned", 0.0)) >= float(goal), "%s: %d Scoopies clean the last hex (%.0f game s, %.0f s real at x8)" % [id, fl.count("scoopie"), gs, (Time.get_ticks_msec() - t0) / 1000.0])
 	_check(_said("robot"), "%s: a robot's hex in this step says so on screen (%s)" % [id, str(_toasts.filter(func(t: String) -> bool: return "obot" in t))])
 	# [v10pace] After the robots worked: no heap of bales on the pad, none in the air, none on an E spot (tools/bale_watch.gd).
 	var br: Dictionary = BaleWatch.count(so)

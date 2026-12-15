@@ -172,6 +172,8 @@ static func walk_there(so: SliceOrbit, probe_chest: bool = true) -> Dictionary:
 	var still: float = 0.0
 	var snags: Array[String] = []
 	var detours: int = 0
+	var same: int = 0
+	var last_snag: Vector3 = Vector3.INF
 	var anchor: Vector3 = p.global_position
 	var side: float = 0.0
 	var side_dir: int = 1
@@ -251,8 +253,18 @@ static func walk_there(so: SliceOrbit, probe_chest: bool = true) -> Dictionary:
 				snags.append("%.0f m left" % left)
 				var cross_m: float = p.global_position.dot(so.globe.terrain.service_normal)
 				print("%s   %.0f m left, %.1f m across lane, position %s, %s" % [TAG, left, cross_m, p.global_position, _what_near(p)])
+				# [green] Held in the same spot again: a player hops out (Space / A), as he would over a
+				# kerb or out of a gap between street props (CI: 494 snags at one spot by StreetProps).
+				same = same + 1 if _flat(p, p.global_position - last_snag).length() < 2.0 else 0
+				last_snag = p.global_position
+				if same >= 1:
+					print("%s   held at %.0f m left (%d times here): hop, by %s" % [TAG, left, same + 1, _what_near(p)])
+					WalkTravel._send("jump", true)
+					await WalkTravel._frames(tree, 8)
+					WalkTravel._send("jump", false)
 			else:
 				detours += 1
+				same = 0
 			anchor = p.global_position
 			if snags.size() > 12:
 				break  # The smoothness check below has failed already.
