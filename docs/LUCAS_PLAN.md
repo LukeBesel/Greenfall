@@ -214,6 +214,8 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 - GF-082 · `test_gf_builds.gd` `test_locker_unlocks_at_base_level_two_at_every_base`: blocked at base level 1, buildable at 2; another base has none until it builds its own, and far bases have a marked Locker spot (FarYard). Any base's Locker counts as owning one (`test_far_yard.gd`).
 - GF-102 · `test_gf_builds.gd` `test_no_photo_mode_before_blink` and `test_camera_bot.gd`: PhotoMode refuses to open ("locked"), the pause button and key hint stay hidden, until Blink is built; he is listed at base level 2 or after 25 min of play and costs 80 Parts.
 - GF-096 · `test_pace.gd`: a fresh Lumi picks up one piece at a time into a 12-piece chest with a slow scoop (`test_start_is_small_and_slow`); Multi-Lock (+1 per level, 4 levels), Compartment Size and Scoop Speed grow it; Lift Strength steps small, then medium, then large (`test_lift_strength_steps_small_medium_large`), and the start hexes hold only small junk (`test_start_liftable.gd`).
+- GF-009 · `tests/test_gf_world.gd` `test_each_planet_is_tuned_in_data`: all five planets have their own songs (data/songs.json or a song folder named after the planet, no code), money, departure pacing in data/homeward.json, sky file in data/globe_skies/ and bases and looks in data/planets.json; base prices sit in each planet's hub_defaults.
+- GF-078 · `tests/test_gf_world.gd`: no sprinkler in any data file or script; plants come up by themselves (AutoGrow, GF-175), and the only water kit is the self-filling refill tank for robots (data/robots.json water_tank).
 - GF-170 · On game/chatgpt-fold c9c7bc6 (15 Dec), `tools/check_exit.sh` passed all 13 travel and base walks with real input: walk_travel, walk_travel_end, walk_travel_all, walk_travel_back, walk_travel_save, walk_travel_resume, walk_travel_midflight, quit_on_hop, walk_home, walk_stations, walk_planets, walk_planets_all and home_rocket_save. Every hop lands at the right pad, saves and resumes, and every base's stations take a real E press.
 - GF-171 · `tests/test_gf_economy.gd` checks that `Currencies.IDS` holds only cubes and Parts, that fractional wallets (6.91, 9.5, 12.32) display floored and prices (182.4, 7.2) display rounded up with no decimal point anywhere, and that Parts stay a whole balance after two 0.6 credits. The card's saving-up line and the rocket list's landmark gift now use the same whole-number helpers. 7/7 pass with test_money, test_planet_money and test_economy.
 - GF-172 · `test_gf_economy.gd` `test_upgrade_prices_grow_geometrically` checks every multi-level upgrade's price rises at least 10% per level, and Mk V costs 1,200,000 cubes and 300 Parts. The [pace model](PACING.md#estimated-active-minutes-to-leave-verdance) keeps the longest gap between listed purchases or completions at 16½ minutes on the regular route. A human pacing test is still open.
@@ -238,7 +240,7 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 - [ ] [GF-006](reference/lucas_dec11.txt#L10) Target vibe (his two reference images): a warm golden-hour flooded waterfront "Old Town" with rich realistic junk (CRT monitors, boxes, cans), wet asphalt, overgrown brick buildings, soft light beams, and cute chunky robots.
 - [ ] [GF-007](reference/lucas_dec11.txt#L11) Standing art rule: everything new matches the chunky, friendly kit style of the best yard machines and landmarks (same paint palette, hazard stripes, picture signs, soft glow).
 - [ ] [GF-008](reference/lucas_dec11.txt#L12) Every building on every planet looks as good as a Moon Sweepers hub. Flat slabs, white CG turbines and flat green carpets are the rejected example.
-- [ ] [GF-009](reference/lucas_dec11.txt#L13) Everything easy to tune per planet without code: songs, prices, pacing, looks.
+- [x] [GF-009](reference/lucas_dec11.txt#L13) Everything easy to tune per planet without code: songs, prices, pacing, looks.
 - [x] [GF-010](reference/lucas_dec11.txt#L14) Default graphics preset is High.
 
 ### Planets and travel
@@ -352,7 +354,7 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 - [x] [GF-075](reference/lucas_dec11.txt#L94) Baling is an upgrade you unlock, with clear instructions after you get it.
 - [x] [GF-076](reference/lucas_dec11.txt#L95) Tidewell unlocks the Bot Fabricator, a robot that builds robots on its own, so fleets grow into the hundreds.
 - [x] [GF-077](reference/lucas_dec11.txt#L96) Each planet's fleet cap grows with its size.
-- [ ] [GF-078](reference/lucas_dec11.txt#L97) Watering and care are done by robots and refill tanks, never sprinklers.
+- [x] [GF-078](reference/lucas_dec11.txt#L97) Watering and care are done by robots and refill tanks, never sprinklers.
 
 #### Robot look (his robot reference image)
 
