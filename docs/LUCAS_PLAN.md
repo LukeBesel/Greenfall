@@ -139,10 +139,23 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 - GF-119 · `test_music_rules.gd` verifies the quiet interval limits and shuffled tracks. `test_tunes.gd` checks the gaps with the actual director and CD player.
 - GF-120 · `test_music_rules.gd` covers the landing delay, the intro, waiting for WREN and deferred first-disc and radio requests.
 - GF-121 · `test_loading_silences_a_live_song_and_defers_a_new_choice` in `test_music_rules.gd` checks both directions of the loading gate.
+- GF-164 · On the map (M) the card now leads with the planet. Its big "N% clean" uses the HUD's planet number and digits (`SiteManager.planet_fraction` through `HUD.fmt_small_pct`). Under it are "N hexes left" (total minus clean), "X of Y bases clean" and this base's own %, with one row per base below. `test_v5map.gd` `test_live_map_counts_optional_ground_once_and_names_only_a_known_side_stop` checks that the big text equals the HUD's string for `sm.planet_fraction()` (42.85%), 4 hexes left of 7 and 0 of 6 bases. `test_v10ui.gd` `test_progress_card_fits_every_language_and_screen` checks 21.16%, 473 left, 1 of 6 bases, Old Town's 30% and six rows in all 8 locales at 720p. Both pass.
+- GF-165 · In `test_v10ui.gd`, `test_map_drag_through_the_window_turns_the_drawn_globe` presses and drags the mouse through the viewport's GUI onto the map's root. The yaw and the drawn globe's pivot basis both turn, and letting go releases the globe. `test_map_root_mouse_turns_the_globe_and_not_from_the_card` checks that a drag starting on a card does not turn the globe. Both pass.
 - GF-183 · The [earned route](PACING.md#normal-speed-input-walk--december-1112-central) paid for each local workbench, Bot Bay and crew before powering the Windpump, Gantry Crane, Signal Mast, Big Wheel and Tall Stack. In `test_hub_plan.gd`, `test_spotless_before_arrival_still_requires_machines_and_a_robot` checks the same order on already clean land.
 - GF-184 · `test_events.gd` checks that posted jobs start automatically, stay active beyond three old time limits and keep their progress on Continue. `test_launch_jobs.gd` buys the board at Mk IV. The live reward tests in `test_requests_board.gd` passed in the twelve-suite repeat.
+- GF-185 · The map's card shows the planet's clean % in the HUD's digits and how much is left as "N hexes left" plus "X of Y bases clean". The same `test_v5map.gd` and `test_v10ui.gd` checks as GF-164 pass, with left = total - clean (4 of 7; 473 of 600).
+- GF-186 · The 3x Salvage Surge cannot start (`test_events.gd` `test_eligibility_from_context`, `tools/events_check.gd` surge_gone) and the hex-clean gold ring and sparkles are gone (`art/feel_fx.gd` `hex_done`). On 15 Dec the last three gold flashes went too: the robot tier-up ring (`sphere_fleet.gd`), the auto-baler drop ring and the hex level 5 ring. Only the green regrowth ring stays.
 - GF-187 · All six cases in `test_offline_gone.gd` passed. Changing the system clock and loading an old save gave no extra earnings or research. Crews on other planets advance during play.
 - GF-189 · Fresh inland layout and the older stored river cuts pass tests/test_journey.gd. The v5 spawn is dry. See [the native gameplay frame](progress/bellford_native.png).
+- GF-154 · `tests/test_reward_receipts.gd` (12 tests) credits each reward path with a fractional carry already in the wallet and checks its message names the exact whole amount the HUD gained, with the money's name: world events, Lumi levels (line and hotbar plate), Requests claims and capsules, Seed Ark waves, the recycler, base-wake gifts, curiosities and the Perfect Bale card. Silent credits (Bot Bay kit, hex salvage Parts, stipends) show no message.
+- GF-171 · `tests/test_gf_economy.gd` checks that `Currencies.IDS` holds only cubes and Parts, that fractional wallets (6.91, 9.5, 12.32) display floored and prices (182.4, 7.2) display rounded up with no decimal point anywhere, and that Parts stay a whole balance after two 0.6 credits. The card's saving-up line and the rocket list's landmark gift now use the same whole-number helpers. 7/7 pass with test_money, test_planet_money and test_economy.
+- GF-172 · `test_gf_economy.gd` `test_upgrade_prices_grow_geometrically` checks every multi-level upgrade's price rises at least 10% per level, and Mk V costs 1,200,000 cubes and 300 Parts. The [pace model](PACING.md#estimated-active-minutes-to-leave-verdance) keeps the longest gap between listed purchases or completions at 16½ minutes on the regular route. A human pacing test is still open.
+- GF-173 · `test_gf_economy.gd` `test_two_bales_buy_about_one_upgrade`: two first bales (14.22 cubes each at the starter chest) cover the cheapest tool (Carry Stack I, 8) but not a third one (Chest Size, 35). `test_magnet_comes_late_and_is_capped` checks base level 2, Lift Strength and Scoop Size first, 6 levels of 0.6 m and a first price over 20 bales. `test_magnet_sweep.gd` `test_recheck_lift_and_block_access_before_the_next_pull` keeps heavy pieces out of the pull.
+- GF-176 · `tests/test_start_liftable.gd` `test_95_percent_clears_the_rest` removes pieces until the hex flips at 95%, then finds every leftover swept and the hex clean. `test_robots_near_and_far_use_the_rule` and `test_hex_leftovers.gd` `test_bite_over_95_flips` cover robots and far cells. All pass.
+- GF-177 · Fresh `--hex-audit --hex-audit-hubs --hex-audit-quit` on 15 Dec: 33 start-area hexes (50 m), stuck 0, big 0, and every far station's 85 m pad ring clearable at Lift 0 (stations_short=0). Beyond the start area the goal chain asks for Lift Strength I before the first hex (`data/goals.json` lift_1). `test_start_liftable.gd` passes 4/4.
+- GF-153 · Card and goal text: the objective card's labels wrap and `test_v10ui.gd` fits them in every language; the expanded goal rows wrap instead of "…" and every goal reads in at most three lines (`test_reward_receipts.gd` `test_goal_rows_wrap_and_never_cut_in_any_language`). The goal line's count and reward ran up to 16 px past the row in English, German and French (earn_100k); the bar now gives way and `test_expanded_goal_line_fits_the_count_and_reward_in_every_language` passes in 8 locales. Prices round up the same way on the card, bench and prompts (`Currencies.price_units`), and the card's saving-up line uses `Currencies.price_text`. 13/13 pass.
+- GF-174 · `data/events.json` keeps the parachuted `supply_drop` event disabled. `test_events.gd` `test_eligibility_from_context` finds it ineligible early and late ("no crates out of the sky"), and no collectible is sourced from it (`Collection.unfound("supply_drop")` is empty). Parts come from buried finds (`rare_part_signal`, the detector) and salvage. 28/28 pass on 15 Dec.
+- GF-175 · `test_auto_grow.gd` checks that plants come up by themselves on clean ground only, faster beside clean neighbours, up to max fill, with hex levels following without watering. `test_planting_gone.gd` checks that no text asks the player to plant or water and that there is no seed currency or planting goal, robot or step. 6/6 and 6/6 pass on 15 Dec.
 
 ## December 11 checklist · source wording
 
@@ -414,8 +427,8 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 
 - [ ] [GF-151](reference/lucas_dec11.txt#L193) Only one message line on screen at a time, anywhere (subtitles, toasts, rewards, hints), each up long enough for an average reader. Far fewer messages overall.
 - [ ] [GF-152](reference/lucas_dec11.txt#L194) Subtitles at the bottom, readable on any background. Heavy glitch effect only on redacted story text.
-- [ ] [GF-153](reference/lucas_dec11.txt#L195) Card and goal text never cut off, and the same numbers everywhere (HUD, card and bench agree).
-- [ ] [GF-154](reference/lucas_dec11.txt#L196) Every reward message names exactly what you got.
+- [x] [GF-153](reference/lucas_dec11.txt#L195) Card and goal text never cut off, and the same numbers everywhere (HUD, card and bench agree).
+- [x] [GF-154](reference/lucas_dec11.txt#L196) Every reward message names exactly what you got.
 
 #### Machine screens (workbench, Bot Bay, Locker and the rest)
 
@@ -434,8 +447,8 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 
 #### Map and progress
 
-- [ ] [GF-164](reference/lucas_dec11.txt#L209) The map (M) shows planet progress: a big "N% clean", how many sections are left, how many bases are clean, and a row per base.
-- [ ] [GF-165](reference/lucas_dec11.txt#L210) You can turn the map globe with the mouse.
+- [x] [GF-164](reference/lucas_dec11.txt#L209) The map (M) shows planet progress: a big "N% clean", how many sections are left, how many bases are clean, and a row per base.
+- [x] [GF-165](reference/lucas_dec11.txt#L210) You can turn the map globe with the mouse.
 - [ ] [GF-166](reference/lucas_dec11.txt#L211) The HUD always shows the hex % or the base name.
 
 ### Pacing, economy and guidance
@@ -450,16 +463,16 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 
 #### Economy
 
-- [ ] [GF-171](reference/lucas_dec11.txt#L219) Few currencies: Cubes (each planet's own money) and Parts. Always whole numbers, never fractions.
-- [ ] [GF-172](reference/lucas_dec11.txt#L220) Big numbers that grow semi-exponentially like an incremental game; leaving the planet costs hundreds of thousands. Time per step stays about steady because income grows too.
-- [ ] [GF-173](reference/lucas_dec11.txt#L221) After two bales you can afford about one upgrade. Overpowered upgrades are slowed; the magnet comes late, is capped and never pulls what Lumi can't lift.
-- [ ] [GF-174](reference/lucas_dec11.txt#L222) Supplies are only found in the world, never crates out of nowhere.
-- [ ] [GF-175](reference/lucas_dec11.txt#L223) Instead of planting by hand, the planet grows plants on its own as you clean it.
+- [x] [GF-171](reference/lucas_dec11.txt#L219) Few currencies: Cubes (each planet's own money) and Parts. Always whole numbers, never fractions.
+- [x] [GF-172](reference/lucas_dec11.txt#L220) Big numbers that grow semi-exponentially like an incremental game; leaving the planet costs hundreds of thousands. Time per step stays about steady because income grows too.
+- [x] [GF-173](reference/lucas_dec11.txt#L221) After two bales you can afford about one upgrade. Overpowered upgrades are slowed; the magnet comes late, is capped and never pulls what Lumi can't lift.
+- [x] [GF-174](reference/lucas_dec11.txt#L222) Supplies are only found in the world, never crates out of nowhere.
+- [x] [GF-175](reference/lucas_dec11.txt#L223) Instead of planting by hand, the planet grows plants on its own as you clean it.
 
 #### Hexes
 
-- [ ] [GF-176](reference/lucas_dec11.txt#L225) When a hex reaches 95% clean, the rest clears automatically and it counts as clean.
-- [ ] [GF-177](reference/lucas_dec11.txt#L226) Every starting hex can be fully cleaned with the starter scoop.
+- [x] [GF-176](reference/lucas_dec11.txt#L225) When a hex reaches 95% clean, the rest clears automatically and it counts as clean.
+- [x] [GF-177](reference/lucas_dec11.txt#L226) Every starting hex can be fully cleaned with the starter scoop.
 
 #### Guidance
 
@@ -470,11 +483,11 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 - [ ] [GF-182](reference/lucas_dec11.txt#L232) Nothing asks you to save up for, or use, something that isn't unlocked yet.
 - [x] [GF-183](reference/lucas_dec11.txt#L233) Each far base asks you to build its Workbench, Bot Bay and a first robot before it wakes.
 - [x] [GF-184](reference/lucas_dec11.txt#L234) Requests (side jobs) unlock later, start themselves and never expire.
-- [ ] [GF-185](reference/lucas_dec11.txt#L235) The map shows how much of the planet is clean and what's left.
+- [x] [GF-185](reference/lucas_dec11.txt#L235) The map shows how much of the planet is clean and what's left.
 
 ### Never in the game
 
-- [ ] [GF-186](reference/lucas_dec11.txt#L237) Gold rings and the timed "3x" salvage surge.
+- [x] [GF-186](reference/lucas_dec11.txt#L237) Gold rings and the timed "3x" salvage surge.
 - [x] [GF-187](reference/lucas_dec11.txt#L238) Earnings while the game is closed.
 - [ ] [GF-188](reference/lucas_dec11.txt#L239) Busy effects and constant chatter, chirps or beeps.
 - [x] [GF-189](reference/lucas_dec11.txt#L240) A lake in the middle of the start city, or an ocean there.

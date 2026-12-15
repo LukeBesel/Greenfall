@@ -403,7 +403,7 @@ msgstr "POSTO %d  EM RUÍNAS · conserte com %d%% limpo"
 msgid "OUTPOST %d  %s"
 msgstr "POSTO %d  %s"
 
-#: automation/recycler.gd:240
+#: automation/recycler.gd:250
 msgid "GONE FOR GOOD  -%d kg"
 msgstr "SUMIU DE VEZ  -%d kg"
 
@@ -503,7 +503,7 @@ msgstr "OBSERVATÓRIO"
 msgid "E   Telescope: look across the system"
 msgstr "E   Telescópio: observar o sistema"
 
-#: core/currencies.gd:308 robots/fabricator/bot_fabricator.gd:996
+#: core/currencies.gd:320 robots/fabricator/bot_fabricator.gd:996
 msgid "You still need %s."
 msgstr "Você ainda precisa de %s."
 
@@ -685,7 +685,7 @@ msgid "Use {interact} at the west end of the bridge."
 msgstr "Use {interact} na ponta oeste da ponte."
 
 #: planet/bellford/bellford.gd:246 story/objectives.gd:3399 ui/list_detail.gd:1025
-#: ui/objective_card.gd:471 ui/objective_card.gd:834
+#: ui/objective_card.gd:471 ui/objective_card.gd:835
 msgid "Dig up parts, or find them in trash."
 msgstr "Desenterre peças ou ache-as no lixo."
 
@@ -924,7 +924,7 @@ msgstr "Novo"
 msgid "Asleep: %d of %d hexes clean"
 msgstr "Dormindo: %d de %d hexágonos limpos"
 
-#: planet/sites/hub_purpose.gd:537 robots/fabricator/bot_fabricator.gd:965 ui/globe_view.gd:769
+#: planet/sites/hub_purpose.gd:537 robots/fabricator/bot_fabricator.gd:965 ui/globe_view.gd:753
 #: ui/system_map.gd:895
 msgid "%d of %d bases clean"
 msgstr "%d de %d bases limpas"
@@ -949,7 +949,7 @@ msgstr "As %d bases estão de pé. Construa o propulsor no foguete."
 msgid "100% restored"
 msgstr "100% restaurado"
 
-#: planet/sites/hub_purpose.gd:1028 ui/globe_view.gd:761 ui/system_map.gd:901
+#: planet/sites/hub_purpose.gd:1028 ui/globe_view.gd:759 ui/system_map.gd:901
 msgid "%s: %s%% clean"
 msgstr "%s: %s%% limpo"
 
@@ -1127,7 +1127,7 @@ msgstr "Sementes precisam de terra, não de rua nem da plataforma."
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "Seu baú está vazio. Pegue um pouco de lixo primeiro."
 
-#: player/patch.gd:1309 ui/objective_card.gd:762
+#: player/patch.gd:1309 ui/objective_card.gd:763
 msgid "PERFECT BALE  %s"
 msgstr "FARDO PERFEITO  %s"
 
@@ -1293,7 +1293,7 @@ msgstr "Peças insuficientes"
 #. %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
 #: robots/fleet.gd:160 robots/fleet.gd:245 robots/water_net.gd:149
 #: systems/research.gd:261 systems/robot_builder.gd:350 systems/robot_builder.gd:402
-#: ui/bench_bots.gd:356 ui/globe_view.gd:661
+#: ui/bench_bots.gd:356 ui/globe_view.gd:662
 msgid "Not enough %s"
 msgstr "Precisa de mais %s"
 
@@ -2450,7 +2450,7 @@ msgstr "Plante a última semente"
 msgid "Wake %s"
 msgstr "Acorde a base %s"
 
-#: story/objectives.gd:578 ui/bench_lists.gd:11 ui/globe_view.gd:285
+#: story/objectives.gd:578 ui/bench_lists.gd:11 ui/globe_view.gd:286
 #: ui/locker_editors.gd:303 ui/locker_panel.gd:236 ui/upgrades_panel.gd:49
 #: data/camp.json:builds.shuttle.name
 msgid "Rocket"
@@ -2465,7 +2465,7 @@ msgstr "Construa um Haul Bug aqui para vender os fardos da equipe."
 msgid "Research is running. Help clear the next hex."
 msgstr "Pesquisa em andamento. Ajude a limpar o próximo hexágono."
 
-#: story/objectives.gd:636 ui/objective_card.gd:570 ui/objective_card.gd:778
+#: story/objectives.gd:636 ui/objective_card.gd:570 ui/objective_card.gd:779
 msgid "Reward: %s"
 msgstr "Recompensa: %s"
 
@@ -2491,7 +2491,7 @@ msgid "Perfect! {cube} to bale. Finish selling for +%d cubes."
 msgstr "Perfeito! Use {cube} para prensar. Conclua as vendas para ganhar +%d cubos."
 
 #: story/objectives.gd:771 ui/bench_kit.gd:180 ui/objective_card.gd:575
-#: ui/objective_card.gd:1012 ui/upgrade_card.gd:255
+#: ui/objective_card.gd:1013 ui/upgrade_card.gd:255
 msgid "need %s"
 msgstr "faltam %s"
 
@@ -2646,7 +2646,7 @@ msgstr "A bomba de vento tem uma bobina de elevação reserva. Sua equipe pode c
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "Enfardadeira instalada. Encha seu baú e aperte [%s] para fazer um fardo."
 
-#: story/objectives.gd:2843 story/objectives.gd:3323 tools/walk_opening.gd:1332
+#: story/objectives.gd:2843 story/objectives.gd:3323 tools/walk_opening.gd:1337
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "Seu baú está cheio. Aperte [%s] para fazer um fardo."
 
@@ -2787,7 +2787,7 @@ msgstr "Voe até %s para pegar sucata e vender."
 msgid "Next stop, %s. Pick it at the rocket."
 msgstr "Próxima parada, %s. Escolha o destino no foguete."
 
-#: story/treasures.gd:310 tools/walk_treasures.gd:167
+#: story/treasures.gd:310 tools/walk_treasures.gd:180
 msgid "E   Pick up the CD"
 msgstr "E   Pegar o CD"
 
@@ -2935,23 +2935,23 @@ msgstr "Códice: %d novas entradas."
 msgid "Codex entry: %s"
 msgstr "Entrada do Códice: %s"
 
-#: systems/bloom.gd:192
+#: systems/bloom.gd:196
 msgid "Verdance Bloom %d / %d  ·  next: %s"
 msgstr "Florada de Verdance %d / %d  ·  próxima: %s"
 
-#: systems/bloom.gd:194
+#: systems/bloom.gd:198
 msgid "Seed Ark wave %d  ·  %d / %d blooms planet-wide"
 msgstr "Onda da Arca %d  ·  %d / %d flores no planeta"
 
-#: systems/bloom.gd:237
+#: systems/bloom.gd:241
 msgid "Wilderness: %s."
 msgstr "Natureza selvagem: %s."
 
-#: systems/bloom.gd:294
+#: systems/bloom.gd:308
 msgid "Seed Ark wave %d planted across Verdance. The Cradle drops a gift. Next wave: %d blooms."
 msgstr "Onda %d da Arca de Sementes plantada por Verdance. A Cradle solta um presente. Próxima onda: %d flores."
 
-#: systems/bloom.gd:314
+#: systems/bloom.gd:327
 msgid "Verdance Bloom: %s. %s"
 msgstr "Florada de Verdance: %s. %s"
 
@@ -3093,19 +3093,19 @@ msgstr "Recompensa de pedidos: %s. Pinte seus robôs com ela no Armário."
 msgid "Requests reward: %s. Fit it in the Locker."
 msgstr "Recompensa de pedidos: %s. Instale no Armário."
 
-#: systems/contracts.gd:549 systems/contracts.gd:563
+#: systems/contracts.gd:549 systems/contracts.gd:554 systems/contracts.gd:564
 msgid "Requests reward: %s."
 msgstr "Recompensa de pedidos: %s."
 
-#: systems/contracts.gd:571
+#: systems/contracts.gd:572
 msgid "Unknown item"
 msgstr "Item desconhecido"
 
-#: systems/contracts.gd:584
+#: systems/contracts.gd:585
 msgid "Unlocks after %d requests"
 msgstr "Libera após %d pedidos"
 
-#: systems/contracts.gd:585 ui/glim_panel.gd:404 ui/locker_panel.gd:249
+#: systems/contracts.gd:586 ui/glim_panel.gd:404 ui/locker_panel.gd:249
 #: ui/tunes_picker.gd:875
 msgid "Locked"
 msgstr "Bloqueado"
@@ -3209,7 +3209,7 @@ msgstr "a oeste"
 msgid "north-west"
 msgstr "ao noroeste"
 
-#: systems/events.gd:627 systems/lumi_level.gd:249
+#: systems/events.gd:627 systems/lumi_level.gd:252
 msgid "+%d seeds"
 msgstr "+%d sementes"
 
@@ -3560,7 +3560,7 @@ msgstr "E   saudar a Patrulha dos gnomos"
 msgid "Every plinth is full. The Museum is complete: everything Lumi found, kept for whoever comes next."
 msgstr "Todos os pedestais estão ocupados. O Museu está completo: tudo o que Lumi encontrou, guardado para quem vier depois."
 
-#: systems/perf_bench.gd:479 ui/pause_menu.gd:160
+#: systems/perf_bench.gd:484 ui/pause_menu.gd:160
 msgid "F9: speed test"
 msgstr "F9: teste de velocidade"
 
@@ -4437,7 +4437,7 @@ msgstr "Voltar a contratar"
 msgid "The Fabricator charges for each new robot as soon as work starts."
 msgstr "O Fabricador cobra por cada robô assim que a montagem começa."
 
-#: tools/focus_shot.gd:65 tools/title_walk.gd:173 tools/walk_opening.gd:1148
+#: tools/focus_shot.gd:65 tools/title_walk.gd:173 tools/walk_opening.gd:1153
 #: tools/walk_pad.gd:573 ui/main_menu.gd:424 ui/pause_menu.gd:139
 msgid "Quit"
 msgstr "Sair"
@@ -4514,12 +4514,12 @@ msgstr "Voar"
 msgid "Rocket not ready"
 msgstr "Foguete não está pronto"
 
-#: tools/walk_treasures.gd:62 tools/walk_treasures.gd:83 tools/walk_treasures.gd:97
-#: tools/walk_treasures.gd:99 data/treasures.json:planets.verdance.treasures[tin_rocket].name
+#: tools/walk_treasures.gd:62 tools/walk_treasures.gd:94 tools/walk_treasures.gd:110
+#: tools/walk_treasures.gd:112 data/treasures.json:planets.verdance.treasures[tin_rocket].name
 msgid "Tin Rocket"
 msgstr "Foguete de lata"
 
-#: tools/walk_treasures.gd:97
+#: tools/walk_treasures.gd:110
 msgid "Found: %s. Kept in Pause > Keepsakes > Treasures."
 msgstr "Encontrado: %s. Guardado em Pausa > Lembranças > Tesouros."
 
@@ -4619,7 +4619,7 @@ msgstr "SEMEAR UM MUNDO NOVO"
 msgid "The Cradle has to come home first."
 msgstr "Primeiro a Cradle precisa voltar para casa."
 
-#: ui/ark_bridge.gd:248 ui/frontier_rockets.gd:42 ui/globe_view.gd:527
+#: ui/ark_bridge.gd:248 ui/frontier_rockets.gd:42 ui/globe_view.gd:528
 #: ui/rockets_panel.gd:101 ui/system_map.gd:836
 msgid "Launch"
 msgstr "Lançar"
@@ -4791,7 +4791,7 @@ msgstr "Tempo restante para %s"
 msgid "You’ll need %s to refill the reserve."
 msgstr "Após a melhoria, faltarão %s para completar a reserva."
 
-#: ui/bench_bots.gd:686 ui/globe_view.gd:759
+#: ui/bench_bots.gd:686
 msgid "This base"
 msgstr "Esta base"
 
@@ -4944,7 +4944,12 @@ msgstr "Reconstrua a base até o nível %d primeiro."
 msgid "Not yet. Keep playing."
 msgstr "Ainda não. Continue jogando."
 
-#: ui/bench_tiers.gd:127
+#. toast when the Bot Bay is built. %s lists what its kit added, e.g. "+150 cubes  +40 Parts".
+#: ui/bench_tiers.gd:112
+msgid "Starter kit: %s"
+msgstr "Kit inicial: %s"
+
+#: ui/bench_tiers.gd:139
 msgid "%s built. New workbench tab: %s"
 msgstr "Construído: %s. Nova aba da bancada: %s"
 
@@ -5008,7 +5013,7 @@ msgstr "Alcance do jato"
 msgid "Refill"
 msgstr "Reabastecer"
 
-#: ui/builder_panel.gd:21 ui/globe_view.gd:243 ui/hud.gd:665
+#: ui/builder_panel.gd:21 ui/globe_view.gd:244 ui/hud.gd:665
 #: ui/settings_panel.gd:898 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr "Limpar"
@@ -5356,7 +5361,7 @@ msgstr "Fardos trocados"
 msgid "{money} earned"
 msgstr "Ganho em {money}"
 
-#: ui/codex_screen.gd:911 ui/globe_view.gd:253 data/hex_levels.json:levels[3].name
+#: ui/codex_screen.gd:911 ui/globe_view.gd:254 data/hex_levels.json:levels[3].name
 msgid "Growing"
 msgstr "Cultivo"
 
@@ -5978,108 +5983,104 @@ msgstr "Arraste para girar  ·  Roda para zoom"
 msgid "Verdance"
 msgstr "Verdance"
 
-#: ui/globe_view.gd:243 data/codex.json:categories[junk].name data/hex_levels.json:auto_levels[0].name
+#: ui/globe_view.gd:244 data/codex.json:categories[junk].name data/hex_levels.json:auto_levels[0].name
 #: data/hex_levels.json:levels[0].name
 msgid "Trash"
 msgstr "Lixo"
 
-#: ui/globe_view.gd:243
+#: ui/globe_view.gd:244
 msgid "Green"
 msgstr "Verde"
 
-#: ui/globe_view.gd:252
+#: ui/globe_view.gd:253
 msgid "Not cleaned yet"
 msgstr "Ainda não limpo"
 
-#: ui/globe_view.gd:252
+#: ui/globe_view.gd:253
 msgid "Cleaned"
 msgstr "Limpo"
 
-#: ui/globe_view.gd:253
+#: ui/globe_view.gd:254
 msgid "Greening"
 msgstr "Esverdeando"
 
-#: ui/globe_view.gd:253 data/hex_levels.json:levels[2].name
+#: ui/globe_view.gd:254 data/hex_levels.json:levels[2].name
 msgid "Planted"
 msgstr "Plantado"
 
-#: ui/globe_view.gd:254 ui/system_map.gd:778 data/parts.json:rarities[restored].name
+#: ui/globe_view.gd:255 ui/system_map.gd:778 data/parts.json:rarities[restored].name
 msgid "Restored"
 msgstr "Restaurado"
 
-#: ui/globe_view.gd:254
+#: ui/globe_view.gd:255
 msgid "Cities"
 msgstr "Cidades"
 
-#: ui/globe_view.gd:255
+#: ui/globe_view.gd:256
 msgid "Bases"
 msgstr "Bases"
 
-#: ui/globe_view.gd:270 ui/late_menu.gd:22
+#: ui/globe_view.gd:271 ui/late_menu.gd:22
 msgid "Solar system"
 msgstr "Sistema solar"
 
-#: ui/globe_view.gd:285
+#: ui/globe_view.gd:286
 msgid "Travel between bases"
 msgstr "Viajar entre bases"
 
-#: ui/globe_view.gd:305
+#: ui/globe_view.gd:306
 msgid "Drag to turn the planet. Scroll to zoom."
 msgstr "Arraste para girar o planeta. Role para dar zoom."
 
-#: ui/globe_view.gd:305
+#: ui/globe_view.gd:306
 msgid "{@look}  turn the planet     {zoom_out}{zoom_in}  zoom"
 msgstr "{@look}  girar o planeta     {zoom_out}{zoom_in}  zoom"
 
-#: ui/globe_view.gd:310
+#: ui/globe_view.gd:311
 msgid "[k]Drag to spin   ·   Wheel to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_globe}  close"
 msgstr "[k]Arraste para girar   ·   Roda para zoom   ·   [/k][p]{@look}  girar     {zoom_out}{zoom_in}  zoom     {@dpad}  lista de voos     [/p]{open_globe}  fechar"
 
-#: ui/globe_view.gd:317 ui/globe_view.gd:1207
+#: ui/globe_view.gd:318 ui/globe_view.gd:1207
 msgid "Find Lumi"
 msgstr "Achar Lumi"
 
-#: ui/globe_view.gd:524
+#: ui/globe_view.gd:525
 msgid "%d sectors away"
 msgstr "a %d setores"
 
-#: ui/globe_view.gd:695
+#: ui/globe_view.gd:696
 msgid "%s HEXES CLEAN"
 msgstr "%s HEXÁGONOS LIMPOS"
 
-#: ui/globe_view.gd:697
+#: ui/globe_view.gd:698
 msgid "Map made %s ago%s"
 msgstr "Mapa feito há %s%s"
 
-#: ui/globe_view.gd:697
+#: ui/globe_view.gd:698
 msgid "   ·   OUTDATED"
 msgstr "   ·   DESATUALIZADO"
 
-#: ui/globe_view.gd:698
+#: ui/globe_view.gd:699
 msgid "New map      %s"
 msgstr "Mapa novo      %s"
 
-#: ui/globe_view.gd:720
+#: ui/globe_view.gd:721
 msgid "Land %d%% clean  ·  %s %d%% restored"
 msgstr "Solo limpo %d%%  ·  %s restaurado em %d%%"
 
-#: ui/globe_view.gd:754 ui/globe_view.gd:763
+#: ui/globe_view.gd:752
 msgid "%s%% clean"
 msgstr "%s%% limpo"
 
-#: ui/globe_view.gd:755
-msgid "%s of %s hexes"
-msgstr "%s de %s hexágonos"
+#: ui/globe_view.gd:753
+msgid "%s hexes left"
+msgstr "faltam %s hexágonos"
 
-#: ui/globe_view.gd:764 ui/system_map.gd:903
-msgid "%s of %s hexes around the bases"
-msgstr "%s de %s hexágonos ao redor das bases"
-
-#: ui/globe_view.gd:768
+#: ui/globe_view.gd:757
 msgid "How much is clean"
 msgstr "Quanto já está limpo"
 
-#: ui/globe_view.gd:789
+#: ui/globe_view.gd:783
 msgid "%s   %d%% CLEAN"
 msgstr "%s   %d%% LIMPO"
 
@@ -6095,7 +6096,7 @@ msgstr "do planeta recuperado  ·  %s de %s hexágonos de terra"
 msgid "[k]Drag to spin   ·   Wheel to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr "[k]Arraste para girar   ·   Roda para zoom   ·   [/k][p]{@look}  girar     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  fechar"
 
-#: ui/goals_panel.gd:245 ui/list_detail.gd:574 ui/objective_card.gd:762
+#: ui/goals_panel.gd:245 ui/list_detail.gd:574 ui/objective_card.gd:763
 msgid "DONE"
 msgstr "FEITO"
 
@@ -6103,7 +6104,7 @@ msgstr "FEITO"
 msgid "Goal complete  ·  %s%s"
 msgstr "Objetivo concluído  ·  %s%s"
 
-#: ui/goals_panel.gd:305
+#: ui/goals_panel.gd:321
 msgid "+%s seeds"
 msgstr "+%s sementes"
 
@@ -6875,7 +6876,7 @@ msgstr "Compre a enfardadeira"
 msgid "Workshop"
 msgstr "Oficina"
 
-#: ui/objective_card.gd:767
+#: ui/objective_card.gd:768
 msgid "First hex clean!"
 msgstr "Primeiro hexágono limpo!"
 
@@ -7896,6 +7897,10 @@ msgstr "{ui_accept}  confirmar"
 #: ui/system_map.gd:892
 msgid "%d%% clean"
 msgstr "%d%% limpo"
+
+#: ui/system_map.gd:903
+msgid "%s of %s hexes around the bases"
+msgstr "%s de %s hexágonos ao redor das bases"
 
 #: ui/system_map.gd:1003
 msgid "Not discovered yet"
@@ -19615,6 +19620,9 @@ msgstr "Limpe 30% de Tidewell"
 #: data/chains/tidewell.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewell a 30%"
+
+#~ msgid "%s of %s hexes"
+#~ msgstr "%s de %s hexágonos"
 
 #~ msgid "Not enough to repair the bridge yet: %s"
 #~ msgstr "Ainda não dá para consertar a ponte. Custo %s"

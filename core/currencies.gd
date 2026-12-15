@@ -251,6 +251,13 @@ static func local_gain(paid: float) -> float:
 	return have_units(paid)
 
 
+## [GF-154] "+12 cubes" for a cubes payment that was just credited: exactly what the HUD wallet
+## gained (whole units, the HUD's number format, the planet's money), including a whole unit
+## completed by fractional credit from an earlier payment. Call it right after the credit.
+static func gain_text(paid: float) -> String:
+	return L10nFmt.amount(CUBES, local_gain(paid), true)
+
+
 ## Group whole units for a purchase decision. The corner and list badges
 ## keep their compact format. Avoid int conversion on astronomical totals.
 static func exact_text(v: float) -> String:
@@ -266,6 +273,11 @@ static func exact_text(v: float) -> String:
 ## The amount as the player sees it: floored to whole units, then the number format.
 static func have_text(v: float) -> String:
 	return Settings.fmt(BigNum.from_float(have_units(v)))
+
+
+## [GF-171] A price or target as a whole number, rounded up the way the bench lists it.
+static func price_text(v: float) -> String:
+	return Settings.fmt(BigNum.from_float(price_units(v)))
 
 
 ## How much of `id` to show right now. Cubes follow the HUD counter while it is on screen (it

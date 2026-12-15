@@ -203,7 +203,6 @@ func upgrade_tier(type_id: String) -> bool:
 				if bd != null:
 					bd.position.y = BotBadge.top_of(b.visual) + 0.22
 					bd.set_tier(t)
-				Vfx.ring(b.global_position + b.dir * 0.15, 2.2, UITheme.GOLD, 1.0)
 	return true
 
 
