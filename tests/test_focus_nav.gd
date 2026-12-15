@@ -189,6 +189,22 @@ func test_held_dpad_repeats() -> void:
 	assert_eq(_focus(), stop, "let go: it stops")
 
 
+func test_a_dpad_tap_during_a_hitch_steps_once() -> void:
+	# A Text size change rescales every label: one frame can take longer than the first-repeat
+	# delay. A tap released two frames later is still one step.
+	var bs: Array[Button] = _buttons(6)
+	await _frames(2)
+	bs[0].grab_focus()
+	await _frames(1)
+	_pad(JOY_BUTTON_DPAD_DOWN, true)
+	await _frames(1)
+	OS.delay_msec(int(MenuNav.FIRST_REPEAT * 1000.0) + 100)
+	await _frames(1)
+	_pad(JOY_BUTTON_DPAD_DOWN, false)
+	await _frames(3)
+	assert_eq(_focus(), bs[1], "one tap, one step, even across a slow frame")
+
+
 func test_held_step_stops_at_the_end_and_a_press_wraps() -> void:
 	var bs: Array[Button] = _buttons(4)
 	for i: int in bs.size():  # a wrapping list, as the pause menu and the workbench lists are

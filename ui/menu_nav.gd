@@ -28,6 +28,10 @@ var _stick: Dictionary = {}  # device -> Vector2 (left stick)
 var _stick_dir: String = ""
 var _pad_dir: String = ""  # held d-pad direction
 var _next_ms: int = 0
+## The first repeat also waits for a few frames: a press made during a hitch (a Text size change
+## rescales every label) is released before it, so one press never steps twice.
+var _next_frame: int = 0
+const FIRST_REPEAT_FRAMES: int = 4
 var _last_nav: String = ""
 var _last_nav_frame: int = -100
 var _focus: Control = null
@@ -91,6 +95,7 @@ func _input(event: InputEvent) -> void:
 			if jb.pressed:
 				_pad_dir = d
 				_next_ms = Time.get_ticks_msec() + int(FIRST_REPEAT * 1000.0)
+				_next_frame = Engine.get_process_frames() + FIRST_REPEAT_FRAMES
 			elif d == _pad_dir:
 				_pad_dir = ""
 	# Sliders: a sensible step for arrows, d-pad and stick (the default step is often 1/100).
@@ -149,6 +154,7 @@ func _stick_changed(v: Vector2) -> void:
 		return
 	# Godot's ui_up.. take the stick's first push themselves (one step per push): this only repeats.
 	_next_ms = Time.get_ticks_msec() + int(FIRST_REPEAT * 1000.0)
+	_next_frame = Engine.get_process_frames() + FIRST_REPEAT_FRAMES
 
 
 static func _axis_of(action: String, v: Vector2) -> float:
@@ -195,7 +201,7 @@ func _send(action: String) -> void:
 func _process(_delta: float) -> void:
 	# Held stick / d-pad: repeat.
 	var held: String = _stick_dir if _stick_dir != "" else _pad_dir
-	if held != "" and Time.get_ticks_msec() >= _next_ms:
+	if held != "" and Time.get_ticks_msec() >= _next_ms and Engine.get_process_frames() >= _next_frame:
 		var f: Control = menu_focus()
 		if f != null and not (_stick_dir != "" and _in_stick_screen(f)) and not _wraps(f, held):
 			_send(held)
