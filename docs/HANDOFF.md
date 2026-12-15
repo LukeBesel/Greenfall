@@ -3,7 +3,7 @@
 **Game-wide rule for every contributor.** Treat each [playthrough example](ROADMAP.md#mac-playthrough-notes--december-13) as a test case for a wider problem. Find every place the same behavior occurs, fix the shared cause where possible and verify the example plus a different case. Apply this to every feature, screen, input method, base and planet where relevant. Start on Verdance. Record coverage, exceptions and remaining checks in the [handoff](HANDOFF.md#how-to-verify-a-shared-fix).
 
 Current source is on [codex/planet-one](https://github.com/LukeBesel/Greenfall/tree/codex/planet-one).
-The latest private Mac patch [353e86ae](https://github.com/LukeBesel/Greenfall/commit/353e86aea3ab7f153f8b00198887a6bfc728ad53) includes split cleaner dispatch, Juno edge bearings, yard detours, solid machines during construction, bank counts, stranded crew recovery, Juno signal and drag orders, and timed Bot Bay releases.
+The latest private Mac patch [b0c0e0ce](https://github.com/LukeBesel/Greenfall/commit/b0c0e0cec11054469dbd17a29139a626bea0cdb9) includes yard recovery, split cleaner dispatch, Juno edge bearings, yard detours, solid machines during construction, bank counts, stranded crew recovery, Juno signal and drag orders, and timed Bot Bay releases.
 Apply it to the **original eac1c823** app. Keep the resulting copy separate and back up saves before testing. The [Dec 9 notes](HANDOFF_2026-12-09.md)
 are historical. Their branch, update script and integration instructions are obsolete here.
 
@@ -177,6 +177,8 @@ Independently reproduced five F001 failures (9dd4fccd) and two F006 failures (52
 **Walk207 · Mac 353e86ae.** ZIP SHA-256 daee807150f45ba00e26962c499d6124c76c330b66d0b7b17f377fcc922563e0. Verified shell, executable mode, wrong-base rejection, archive integrity and reconstructed pack hash. Linux headless release, fresh Verdance, skipped intro, 2400 frames, no engine errors. Loader ready in 16.148 s with 326 ms peak. Native Mac test outstanding. Mark two separated pairs of hexes, watch the nearby crew split, adjust the count, then save and continue. Confirm the pending order stays visible and any closed crossing remains respected. Resume Verdance restoration visuals and navigation checks.
 
 **Walk208–210 · Pad recovery.** Bound the Base/Puddles material to each town's local repair texture on attach and reload. The central block drains its puddle meshes and reflected water. The three bolted plates on the starting deck lose rust and gain cyan strips. Six headless suites passed 85 tests and 3487 assertions, including landmark clearing. Rendered the actual pad and a sample pool at a fixed angle in Linux OpenGL compatibility with synthetic repair alpha 0 and 1. The first comparison exposed remaining rust around the steel, corrected in the second render. Inspect in live towns with street lighting, at other base levels, and on Mac before signing off. No changes to the cleanup threshold or saves.
+
+**Walk211 · Mac b0c0e0ce.** ZIP SHA-256 c1acd48e134fe4c501beddff2afe9fcc607276f01dcf5d2efb24752318b6983d. Verified executable, shell, wrong-base rejection, ZIP integrity and reconstructed pack. Fresh Verdance ran 2400 frames without intro on Linux release headless, no errors. Loader ready at 15.163 s. Longest build frame 616 ms. Trace the slow build stage before declaring loading smooth. Mac Metal, intro, nearby streets and live cleanup still require testing.
 
 ## How to verify a shared fix
 
