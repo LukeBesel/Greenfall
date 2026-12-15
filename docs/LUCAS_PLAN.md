@@ -103,6 +103,14 @@ Use one eye per side, a red beacon on Lumi, scuffs and glints, and a grounded ho
 
 Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-preset still is partial evidence for timing or art quality. Record one line per accepted ID with its test or capture and the observed result.
 
+- GF-031 · PRs 130 and 143 (15 Dec): every card and goal reason gives an in-world why (`tests/test_story_reasons.gd`, `test_onboard.gd`); reward-speak and jokes cut; bales are incinerated, never sold (docs/qa/words/incinerate_15dec.txt).
+- GF-032 · PR 130: WREN's crash message says the bin turns trash into cubes and cubes build robots and a signal tower; a `--clarity-log` run shows it as the second message, before the first card.
+- GF-033 · PR 130: Lumi, WREN and Juno are "he" in player text and docs/STORY.md; "the Settlers" everywhere (film line, Settlers' Charter); `tests/test_v11film.gd`.
+- GF-034 · PR 130/143: one crash message, then silence until the tower (clarity log: nothing from 0.1 to 3.0 min); one clearer line per tower tier (`tests/test_wren.gd`); on every planet WREN waits for that planet's own tower (`tests/test_story_arc.gd`, Ochre run).
+- GF-035 · After the tower WREN gives the plan (pod test, no lift, spare coil at Garden Row) and one line per step; clarity log 15 Dec at 3.0-3.6 min.
+- GF-041 · data/story_arc.json: arrival, reason and leave lines on all five planets, each handing on to the next; the ending needs all five at 100% (`tests/test_story_arc.gd`).
+- GF-044 · After the failed climb WREN does the sums: gravity far stronger than the dome's; frame, guidance, fuel cell and thrusters, one per town (story/wren.gd `_gantry_report`).
+- GF-152 · PR 130: in-play subtitles stay bottom-left at UI 150%; heavy glitch only inside [glitch] spans (`tests/test_subtitles.gd`).
 - GF-011 · The five entries in data/homeward.json pass tests/test_homeward.gd test_five_fixed_planets_in_order and tests/test_planets_gate.gd test_every_planet_is_open.
 - GF-014 · The five globe radius factors in data/planets.json are 1.00, 0.85, 1.30, 1.60 and 2.00 in campaign order. Sphere area scales with the square of the radius, giving Anvil four times the surface area of Verdance.
 - GF-017 · Verdance supersedes the early brief. `test_planets_gate.gd` checks 14% and 15% exactly. The [round trip](qa/round_trip.md) blocked a built rocket at 14.000% and allowed 15.005% after six towns. Ochre required 1,375 of 5,499 cells for the next world.
@@ -235,23 +243,23 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 
 ### Story, WREN and the hero
 
-- [ ] [GF-031](reference/lucas_dec11.txt#L41) The story must make full sense, be emotional and never cheesy, with real in-world reasons for everything the player does ("not because it's a game").
-- [ ] [GF-032](reference/lucas_dec11.txt#L42) It's clear right away why Lumi cleans: picking up trash powers things and lets you build robots.
-- [ ] [GF-033](reference/lucas_dec11.txt#L43) The hero is "he". The sleepers on the ark are called the Settlers.
-- [ ] [GF-034](reference/lucas_dec11.txt#L44) WREN is the ark's caretaker AI. He leaves one last message as the pod crashes, then goes silent. Signal towers bring him back, with more and clearer messages as the signal grows.
-- [ ] [GF-035](reference/lucas_dec11.txt#L45) After the tower restores contact, WREN narrates the goals and the plan to get home, not just hello. Early on he says something like "pick up pieces and look for parts to build the receiver."
+- [x] [GF-031](reference/lucas_dec11.txt#L41) The story must make full sense, be emotional and never cheesy, with real in-world reasons for everything the player does ("not because it's a game").
+- [x] [GF-032](reference/lucas_dec11.txt#L42) It's clear right away why Lumi cleans: picking up trash powers things and lets you build robots.
+- [x] [GF-033](reference/lucas_dec11.txt#L43) The hero is "he". The sleepers on the ark are called the Settlers.
+- [x] [GF-034](reference/lucas_dec11.txt#L44) WREN is the ark's caretaker AI. He leaves one last message as the pod crashes, then goes silent. Signal towers bring him back, with more and clearer messages as the signal grows.
+- [x] [GF-035](reference/lucas_dec11.txt#L45) After the tower restores contact, WREN narrates the goals and the plan to get home, not just hello. Early on he says something like "pick up pieces and look for parts to build the receiver."
 - [x] [GF-036](reference/lucas_dec11.txt#L46) WREN and bird chatter is rare. A line that has played once ("I can see the bottom", "I hear another voice") never repeats.
 - [x] [GF-037](reference/lucas_dec11.txt#L47) Robot beeps under the lines, no human voice-over, and less beeping overall.
 - [ ] [GF-038](reference/lucas_dec11.txt#L48) Glim, the little floating bot, is a big deal: a helper who followed you and clung to the pod to be with you. You build him; you don't get him right away.
 - [ ] [GF-039](reference/lucas_dec11.txt#L49) The TV shows images that tell what happened to the world.
 - [ ] [GF-040](reference/lucas_dec11.txt#L50) You can pause the story (Space) and rewatch it and its cutscenes for a while after they play.
-- [ ] [GF-041](reference/lucas_dec11.txt#L51) The story spills across all five planets instead of ending on the first.
+- [x] [GF-041](reference/lucas_dec11.txt#L51) The story spills across all five planets instead of ending on the first.
 
 #### Verdance arc
 
 - [x] [GF-042](reference/lucas_dec11.txt#L53) Start in a real river city split by a river with a bridge to clean and unlock.
 - [x] [GF-043](reference/lucas_dec11.txt#L54) Clearing both sides gives enough Parts for a short rocket. He tries to leave early, but the rocket fails: gravity is far stronger than he's used to. He crash-lands in another town.
-- [ ] [GF-044](reference/lucas_dec11.txt#L55) WREN does the maths: he needs more power, meaning thrusters, fuel cells, a frame and guidance, found one per town. He keeps searching.
+- [x] [GF-044](reference/lucas_dec11.txt#L55) WREN does the maths: he needs more power, meaning thrusters, fuel cells, a frame and guidance, found one per town. He keeps searching.
 - [x] [GF-045](reference/lucas_dec11.txt#L56) Visit at least 5 cities or locations (about 6 bases) before reaching 25% and leaving the planet.
 
 ### Start city, bases and towns
@@ -452,7 +460,7 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 #### Text and messages
 
 - [ ] [GF-151](reference/lucas_dec11.txt#L193) Only one message line on screen at a time, anywhere (subtitles, toasts, rewards, hints), each up long enough for an average reader. Far fewer messages overall.
-- [ ] [GF-152](reference/lucas_dec11.txt#L194) Subtitles at the bottom, readable on any background. Heavy glitch effect only on redacted story text.
+- [x] [GF-152](reference/lucas_dec11.txt#L194) Subtitles at the bottom, readable on any background. Heavy glitch effect only on redacted story text.
 - [x] [GF-153](reference/lucas_dec11.txt#L195) Card and goal text never cut off, and the same numbers everywhere (HUD, card and bench agree).
 - [x] [GF-154](reference/lucas_dec11.txt#L196) Every reward message names exactly what you got.
 - [x] [GF-151](reference/lucas_dec11.txt#L193) Only one message line on screen at a time, anywhere (subtitles, toasts, rewards, hints), each up long enough for an average reader. Far fewer messages overall.
