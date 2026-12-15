@@ -5,6 +5,7 @@ extends Node3D
 
 const Badge := preload("res://story/waypoint_badge.gd")
 const NEAR_M: float = 3.0
+const HOME_GOAL_M: float = 24.0  # [home-badge] a goal this close to the first yard counts as "at home"
 const EDGE_INSET: float = Badge.EDGE_INSET
 const ARRIVE_S: float = 0.65
 
@@ -256,7 +257,7 @@ func _process(delta: float) -> void:
 	var metres := OrbitUp.ground_dist(p.global_position, anchor)
 	if OrbitUp.on_globe() and metres > 80.0:
 		pt = bearing_point(p.global_position, anchor)
-	var reserved := Rect2(_home.position - Vector2(68, 22), Vector2(136, 44)) if home_visible() else Rect2()
+	var reserved := home_rect() if _home else Rect2()
 	_badge.track(get_viewport().get_camera_3d(), pt, bench, _alpha * arrive_curve(_arrive / ARRIVE_S), swell, world.get("hud") as HUD, metres if is_lead() and not bench else 0.0, reserved)
 
 
@@ -299,6 +300,16 @@ static func home_direction(here: Vector3, home: Vector3, camera: Basis) -> Vecto
 	return Vector2(toward.dot(forward.cross(up)), -toward.dot(forward)).normalized()
 
 
+## [home-badge] True when the goal spot is in the home yard (within HOME_GOAL_M of its first site).
+static func home_goal(target: Variant, home: Vector3) -> bool:
+	return target is Vector3 and home != Vector3.ZERO and OrbitUp.ground_dist(target as Vector3, home) < HOME_GOAL_M
+
+
+## [home-badge] The home badge's box on screen while it shows (HUD.guide_panels lists it), else empty.
+func home_rect() -> Rect2:
+	return Rect2(_home.position - Vector2(68, 22), Vector2(136, 44)) if home_visible() else Rect2()
+
+
 func home_visible() -> bool:
 	return _home != null and _home.visible
 
@@ -309,7 +320,9 @@ func _track_home(orb: SliceOrbit, here: Vector3, hud: HUD) -> void:
 	if not cam or home == Vector3.ZERO:
 		return
 	var metres := OrbitUp.ground_dist(here, home)
-	if metres < 65.0 or (_target is Vector3 and OrbitUp.ground_dist(_target, home) < 24.0):
+	# [home-badge] Only while the card's goal is at home (codex audit check 3): with no goal, or a goal
+	# elsewhere, it was a second arrow pointing away from the beam (and it showed on every planet).
+	if metres < 65.0 or not home_goal(_target, home):
 		return
 	_home_dir = home_direction(here, home, cam.global_basis)
 	if _home_dir.is_zero_approx():

@@ -416,6 +416,12 @@ func guide_panels() -> Array[Rect2]:
 	for control: Control in controls:
 		if control and control.is_visible_in_tree() and control.modulate.a > 0.02:
 			panels.append(control.get_global_rect())
+	# [home-badge] The home badge (story/waypoint.gd) is a guide panel too, so receipts and cues keep off it.
+	var ob: Variant = world.get("objectives") if world else null
+	if ob is Objectives and is_instance_valid((ob as Objectives).waypoint):
+		var home: Rect2 = (ob as Objectives).waypoint.home_rect()
+		if home.has_area():
+			panels.append(home)
 	return panels
 
 
