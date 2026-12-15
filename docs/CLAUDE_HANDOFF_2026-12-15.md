@@ -17,6 +17,7 @@ What Claude's threads did on December 15, what landed on `game/chatgpt-fold`, an
 - **WREN stays silent on each new planet until that planet's signal tower is built** (PR 143).
 - **Keep all 13 CD artists** (no cut).
 - On pacing, his words: "pacing felt ok I dont think it should be 25 mins. probably like 15 but maybe dont focus on that for now".
+- The hover-sled costs 10,000 cubes and Lumi's early builder parts are earned later (PR 150). Juno's looks are changed at the Locker only; the receiver keeps its music (PR 151). Locked rows in the workbench and Bot Bay read "?" (PR 149).
 - Art: Claude does not design new art. You (ChatGPT) own most visuals. Claude only makes small visual fixes to things you built.
 
 ## What each PR did (all merged into game/chatgpt-fold)
@@ -34,7 +35,7 @@ What Claude's threads did on December 15, what landed on `game/chatgpt-fold`, an
 | 140 | game/crash-fold | Bellford bank goals scale with the Verdance gate (`starter.gate_ref` 0.15); autoplay hops out after 4 snags; `Patch._wedge_watch` lifts Lumi out of a solid after 3 s. No balance change (the `far_hub.keep` change was reverted). PR 134 is reference only. |
 | 141 | game/machines-menus-fold | Machine screens restyled to smoky glass + cyan; the menus work (held PR 65); GF-158 tab locks; Juno one-buy fix. GF-157, 158, 159, 161 signed off. |
 
-The plan check (`python3 tools/check_lucas_plan.py`) passes: 189/189 linked, 121 signed off. Merges had doubled the GF-151..154, 164..166, 094..096 and 160..163 lines; each now appears once, ticked where any branch ticked it.
+The plan check (`python3 tools/check_lucas_plan.py`) passes: 189/189 linked, 123 signed off. Merges had doubled the GF-151..154, 164..166, 094..096 and 160..163 lines; each now appears once, ticked where any branch ticked it.
 
 ## Test state
 
@@ -44,7 +45,7 @@ The plan check (`python3 tools/check_lucas_plan.py`) passes: 189/189 linked, 121
 
 ## Still open (not done by Claude)
 
-- **68 plan items unticked** in LUCAS_PLAN.md. The big ones Claude did not touch because they are art or design: GF-006/007/008 look, GF-046 Mankato-sized town, GF-072/079/091-093 robot and Lumi looks, GF-129-140 greening, water, light, animals, GF-141-150 ship, opening film, loading and title, GF-155/156 the simple upgrade-screen layout.
+- **66 plan items unticked** in LUCAS_PLAN.md. The big ones Claude did not touch because they are art or design: GF-006/007/008 look, GF-046 Mankato-sized town, GF-072/079/091-093 robot and Lumi looks, GF-129-140 greening, water, light, animals, GF-141-150 ship, opening film, loading and title, GF-155/156 the simple upgrade-screen layout.
 - GF-064 first robot around 25 minutes and GF-167-169 pacing: see Lucas's words above; not a focus now.
 - GF-140 rare bird calls. (GF-114 signed off: all 13 artists stay.)
 - q12 night lighting: Lumi's lamp stays at 1.0 day and night (`OrbitLayers._build` stops `OrbitDay`); the world look grade never reaches the sky on the globe.
