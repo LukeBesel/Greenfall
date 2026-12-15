@@ -637,8 +637,8 @@ func _do_pet(p: Patch) -> bool:
 	var reach: float = 150.0 if asked else 15.0
 	var best: Fauna.Animal = null
 	for a: Fauna.Animal in fa.animals:
-		if a.kind == "cat" and a.state != Fauna.St.LEAVE and a.pos.distance_to(p.global_position) < reach:
-			if best == null or a.pos.distance_to(p.global_position) < best.pos.distance_to(p.global_position):
+		if a.kind == "cat" and a.state != Fauna.St.LEAVE and fa._w(a.pos).distance_to(p.global_position) < reach:
+			if best == null or fa._w(a.pos).distance_to(p.global_position) < fa._w(best.pos).distance_to(p.global_position):
 				best = a
 	if best == null:
 		if asked and _now() - _pet_log_t > 120.0:
@@ -648,13 +648,13 @@ func _do_pet(p: Patch) -> bool:
 			for a: Fauna.Animal in fa.animals:
 				if a.kind == "cat":
 					n += 1
-					near = minf(near, a.pos.distance_to(p.global_position))
+					near = minf(near, fa._w(a.pos).distance_to(p.global_position))
 			print("[pet] %.1f min  the card asks for a cat: %d cats, nearest %.0f m" % [_now() / 60.0, n, near])
 		return false
 	_pet_t += _dt
 	_set_task("pet")
-	_go(p, best.pos, 1.0)
-	if best.pos.distance_to(p.global_position) < 1.6 and _cooldown <= 0.0 and p.nearest_loose_cube() == null:
+	_go(p, fa._w(best.pos), 1.0)  # [todo-guide] Fauna is hub-local on the globe
+	if fa._w(best.pos).distance_to(p.global_position) < 1.6 and _cooldown <= 0.0 and p.nearest_loose_cube() == null:
 		_interact = true
 		_cooldown = 1.0
 	return true

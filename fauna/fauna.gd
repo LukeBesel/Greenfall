@@ -321,6 +321,9 @@ func _rp_apply_rest() -> void:
 	var named: Dictionary = adopted_cat()
 	if not named.is_empty() and int(named.get("hub", -1)) == int(world.get("hub_index") if world.get("hub_index") != null else 0):
 		_desired["named_cat"] = {"sp": "cat", "hex": -2, "n": 1}
+	var ch: int = _card_cat_hex()
+	if ch >= 0:
+		_desired["card_cat"] = {"sp": "cat", "hex": ch, "n": 1}
 	var have: Dictionary = {}
 	for a: Animal in animals:
 		have[a.key] = true
@@ -334,6 +337,29 @@ func _rp_apply_rest() -> void:
 	_rp_ctxs = []
 	_rp_fd = {}
 	_rp_plan = []
+
+
+## [guide] While the card says "Pet a stray cat", one stray wanders in near Lumi: on land, on a
+## clean hex 15-40 m off (find_spot puts it out of view). Cats only live on clean city streets: back
+## on Verdance the nearest was 1.8 km off across water and the card stood for 15+ min. Coordinator
+## call, 15 Dec (reversible). -1 when the card asks for no cat or one is already near.
+const CARD_CAT_NEAR := 60.0
+func _card_cat_hex() -> int:
+	var ob: Objectives = world.get("objectives") as Objectives if world else null
+	if ob == null or str(ob.current().get("key", "")) != "cats_petted" or world.field == null:
+		return -1
+	for a: Animal in animals:
+		if a.kind == "cat" and a.key != "card_cat" and a.state != St.LEAVE and a.pos.distance_to(_lumi_pos) < CARD_CAT_NEAR:
+			return -1
+	var f: HexField = world.field
+	var k0: int = _rng.randi() % 12
+	for r: float in [18.0, 28.0, 40.0]:
+		for i: int in 12:
+			var ang: float = TAU * float((k0 + i) % 12) / 12.0
+			var h: int = _hex_at(_lumi_pos + Vector3(cos(ang), 0, sin(ang)) * r)
+			if h >= 0 and not f.is_water(h) and f.is_clean(h):
+				return h
+	return -1
 
 
 var _rp_applying: bool = false
