@@ -54,6 +54,8 @@ func test_goal_titles_fit_goals_card() -> void:
 
 
 func test_upgrades_screen_tab_closes_and_focus_follows_tabs() -> void:
+	var was := GameState.to_dict()
+	GameState.new_game()  # the tab order depends on the game state; earlier suites in a full run left theirs
 	GameState.flags["bench_tabs"] = ["patch", "bots", "build", "research", "contracts"]  # [ui2] all tabs open
 	var scr := UpgradesScreen.new()
 	add_child_autofree(scr)
@@ -89,3 +91,4 @@ func test_upgrades_screen_tab_closes_and_focus_follows_tabs() -> void:
 	scr._input(close)
 	assert_false(scr.is_open, "open_upgrades (Tab) closes the workbench from _input")
 	EventBus.ui_modal_changed.emit(false)
+	GameState.from_dict(was)
