@@ -240,15 +240,35 @@ func _required(type_id: String) -> Dictionary:
 	return bill
 
 
+## The wallet and the order change together. A listener that hears the
+## balance move must find the matching order, never half a price taken or
+## half a refund returned. The caller reports the change with _announce
+## once the order is written.
 func _pay_robot(type_id: String) -> bool:
 	if protected_funds() and not GameState.can_afford_all(_required(type_id)):
 		return false
 	var price := robot_cost(type_id, planet_id)
-	if not GameState.spend_all(price):
+	if not _quietly(GameState.spend_all.bind(price)):
 		return false
 	if planet_id == "verdance":
 		state(planet_id)["paid"] = price
 	return true
+
+
+static func _quietly(change: Callable) -> bool:
+	var before := EventBus.is_blocking_signals()
+	EventBus.set_block_signals(true)
+	var done: Variant = change.call()
+	EventBus.set_block_signals(before)
+	return done != false
+
+
+## The balance signals GameState would have sent for these amounts.
+static func _announce(amounts: Dictionary) -> void:
+	var folded := Currencies.fold(amounts)
+	for id: String in Currencies.IDS:
+		if float(folded.get(id, 0.0)) > 0.0:
+			EventBus.currency_changed.emit(id, GameState.get_currency(id))
 
 
 ## Robot types the player can put in the mix (unlocked by research, in the game's order).
@@ -898,7 +918,8 @@ func tick(delta: float) -> void:
 ## Settle before the Bay refreshes or saves. A previous save may still have
 ## a stranded order, so also check the first tick after Continue.
 func refund_full_order() -> bool:
-	if planet_id != "verdance" or not count_fn.is_valid() or fleet_size() < cap:
+	# The robot being handed over is this order. It is not stranded.
+	if planet_id != "verdance" or _delivering or not count_fn.is_valid() or fleet_size() < cap:
 		return false
 	var st := state(planet_id)
 	var robot := str(st.get("cur", ""))
@@ -914,8 +935,10 @@ func refund_full_order() -> bool:
 	st["t"] = 0.0
 	status = "No room for more robots."  # l10n
 	_sync_model()
-	for id: String in paid:
-		GameState.refund_currency(id, BigNum.from_float(float(paid[id])))
+	_quietly(func() -> void:
+		for id: String in paid:
+			GameState.refund_currency(id, BigNum.from_float(float(paid[id]))))
+	_announce(paid)
 	EventBus.fabricator_order_refunded.emit(robot, paid)
 	return true
 
@@ -923,6 +946,8 @@ func refund_full_order() -> bool:
 ## Continue restores bales before distant drivers have searched for them.
 ## Give a saved order at most one crew step, even in a simulation without a crew clock.
 var _restore_wait_s := 0.0
+## True while spawn_fn hands the finished robot to the crew.
+var _delivering := false
 
 
 func _tick_line(delta: float) -> void:
@@ -975,8 +1000,13 @@ func _tick_line(delta: float) -> void:
 		st["t"] = 0.0
 		_restore_wait_s = INF  # New orders don't need the Continue wait.
 		cur = nt
+		var receipt := robot_cost(nt, planet_id)
+		_announce(receipt)
+		# A listener may have settled the order already (a hire into the last slot).
+		if st.get("cur", "") != nt:
+			return
 		if planet_id == "verdance":
-			EventBus.fabricator_order_paid.emit(nt, st.paid.duplicate())
+			EventBus.fabricator_order_paid.emit(nt, receipt)
 	st["t"] = minf(1.0, float(st["t"]) + delta / build_seconds())
 	status = "Building."  # l10n
 	var settling := cur == "haulbug" and _survey_crew and _restore_wait_s < _survey_crew.far_every
@@ -992,7 +1022,10 @@ func _tick_line(delta: float) -> void:
 		status = "Waiting for delivery."  # l10n
 		return
 	var tier: int = int(GameState.flags.get("tier_" + cur, 0))
-	if not bool(spawn_fn.call(cur, tier)):
+	_delivering = true
+	var shipped := bool(spawn_fn.call(cur, tier))
+	_delivering = false
+	if not shipped:
 		status = "Waiting for delivery."  # l10n
 		return
 	(st["made"] as Dictionary)[cur] = int((st["made"] as Dictionary).get(cur, 0)) + 1
