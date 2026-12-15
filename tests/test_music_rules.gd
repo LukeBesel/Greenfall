@@ -114,6 +114,9 @@ func test_pick_rule_skips_the_intro_song_when_checking_repeats() -> void:
 		var id: String = Tunes.pick_main_rule(pool, [MAIN, "fall_of_lm1"], _rng, func(_x: String) -> float: return 1.0)
 		assert_ne(id, MAIN, "title main theme, then the intro: the game's first song is not the main theme again")
 	assert_eq(Tunes.pick_main_rule([MAIN] as Array[String], [MAIN], _rng, func(_x: String) -> float: return 1.0), "", "only the main theme and it just played: silence")
+	for i: int in 40:
+		assert_eq(Tunes.pick_main_rule([MAIN, "sunbaked"] as Array[String], [MAIN, "sunbaked"], _rng, func(_x: String) -> float: return 1.0), MAIN,
+			"one CD owned and just heard: the main theme comes next, not the CD again")
 
 
 func test_background_shuffle_follows_the_rules() -> void:
