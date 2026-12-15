@@ -253,8 +253,22 @@ const CHIRP_DB: float = -22.0
 
 
 ## [v4calm] Only the first chunk of a spoken line gets a chirp.
-static func beeps_for(speaker: String, first_chunk: bool) -> int:
-	return 1 if speaker in PACED_SPEAKERS and first_chunk else 0
+## [PR 80 sound brief] "One radio start for a sequence": a speaker's next line within
+## EXCHANGE_GAP_S of the start of their last one is the same exchange and gets no chirp.
+static func beeps_for(speaker: String, first_chunk: bool, since_last_s: float = INF) -> int:
+	return 1 if speaker in PACED_SPEAKERS and first_chunk and since_last_s > EXCHANGE_GAP_S else 0
+
+
+const EXCHANGE_GAP_S: float = 12.0
+static var _spoke_at: Dictionary = {}  # speaker -> real second their last line started
+
+
+## Seconds since `speaker` last started a line (INF if never), and marks now.
+static func _note_turn(speaker: String) -> float:
+	var now := Time.get_ticks_msec() * 0.001
+	var since: float = now - float(_spoke_at[speaker]) if _spoke_at.has(speaker) else INF
+	_spoke_at[speaker] = now
+	return since
 
 
 ## Seconds a line (or chunk) stays fully visible.
@@ -954,7 +968,9 @@ func _next() -> void:
 	if not _speech_hidden and not spk.begins_with("toast:"):
 		_duck_line()
 		# One soft chirp per speaker turn. Narration stays silent.
-		_beeps_left = beeps_for(str(_cur["speaker"]), bool(_cur.get("first", true)))
+		var first_chunk := bool(_cur.get("first", true))
+		var since := _note_turn(str(_cur["speaker"])) if first_chunk else INF
+		_beeps_left = beeps_for(str(_cur["speaker"]), first_chunk, since)
 		_beep_t = 0.0
 		_beep_pitch = 1.78 if spk == "glim" else 1.2
 

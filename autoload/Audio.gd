@@ -268,6 +268,23 @@ func film_cue(sound: String, pitch: float, volume_db: float) -> void:
 var _caption_at: Vector3 = Vector3.INF
 
 
+## [v6sound] The same sound never sooner than its min_gap_s (data/sound.json); true (and noted)
+## when it may play now. World sounds count game seconds (they follow the time scale). Interface
+## and reward sounds count real seconds: game_t stands still while the game is paused, so in the
+## pause menu and every pausing screen only the first click, focus tick or refusal buzz used to
+## play and every later one was dropped until play resumed.
+func gap_ok(sound: String, tag: String = "") -> bool:
+	var gap: float = SoundCfg.min_gap(sound, tag)
+	if gap <= 0.0:
+		return true
+	var key: String = sound if tag == "" else tag + ":" + sound
+	var now: float = Time.get_ticks_msec() * 0.001 if SoundCfg.bus_of(sound) in ["UI", "Jingles"] else game_t
+	if now - float(_last_play.get(key, -1000.0)) < gap:
+		return false
+	_last_play[key] = now
+	return true
+
+
 func play(sound: String, pitch: float = 1.0, volume_db: float = 0.0, jitter: float = 0.04, tag: String = "") -> void:
 	var list: Array = _sounds.get(sound, [])
 	if list.is_empty():
@@ -302,13 +319,10 @@ func play(sound: String, pitch: float = 1.0, volume_db: float = 0.0, jitter: flo
 			sound_log.call("dropped", key)
 		return
 	# [v6sound] The same sound never sooner than its min_gap_s (data/sound.json), so nothing stacks.
-	var gap: float = SoundCfg.min_gap(sound, tag)
-	if gap > 0.0:
-		if game_t - float(_last_play.get(key, -1000.0)) < gap:
-			if sound_log:
-				sound_log.call("dropped", key)
-			return
-		_last_play[key] = game_t
+	if not gap_ok(sound, tag):
+		if sound_log:
+			sound_log.call("dropped", key)
+		return
 	# [v9s] Owner, 2026-11-13: "super annoying to hear the same bird chirp so many times over and
 	# over". data/sound.json "variety": at most max_voices of one sound at once, the 2nd..nth play
 	# within a short window comes softer (fast scooping is a patter, not a hammer), a pitch spread
