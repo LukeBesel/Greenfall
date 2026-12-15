@@ -28,3 +28,11 @@ through each other on the bridge (`SphereBot._follow_span` ignores other robots)
 module, `systems/fable/f035/lane_headway.gd`, not wired: the proposed 6-line diff for
 `planet/sphere/sphere_bot.gd` is in the report and waits on Codex. Tests
 `tests/test_fable_035.gd`, 4 pass in about 90 s.
+
+## Added later: F062 (group 7 ID, taken as the lowest free one)
+
+Done on the same branch, no production change. Report `docs/fable/F062.md`. Price model
+`systems/fable/f062/upgrade_gates.gd` (what a first level really needs), repurchase search
+`systems/fable/f062/repurchase_search.gd` (75,000 steps, 0 faults). Open for Codex or Lucas:
+the old-save grant can pass a row's maximum (3-line diff in the report), the shore hint names
+Hover Jets at the broken bridge, and a dry walk round the river exists (matters for F063/F066).
