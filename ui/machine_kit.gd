@@ -3,33 +3,33 @@ extends RefCounted
 ## The look of every machine screen (workbench, Bot Bay, Locker, Fabricator, rocket, telescope,
 ## radio, keepsakes, Glim ...): docs/MACHINE_SCREENS.md.
 ##
-## Owner, 8 Dec: "really redo them to make sense and clean and simple in our own un ai looking
-## designs", with the waterfront board (a worn teal workbench on wet concrete at golden hour) as the
-## mood. So the screens read as painted, used hardware, not as holograms:
-##   - Panels are painted steel in shade: warm charcoal, opaque, a fine grain, a 1 px lighter top
-##     bevel. No glass, no glow, no scanlines, no corner brackets, no status LEDs, no chamfers.
-##   - Each machine has its own paint colour (PAINT), the colour of the machine in the world. It
-##     shows once, as the slanted brush stroke before the machine's name in the header.
-##   - Amber (#ffb342) is the one thing to press next, as in the rest of the game. Red is "no".
-##     Olive green is "done / clean". Cyan stays Lumi's.
-##   - The selected row is a cream painted label with dark ink, like a stencilled plate.
+## Owner, 15 Dec (chose between this kit's painted steel and ChatGPT's HUD): "Use smoky cyan." So
+## every machine screen now wears the HUD's look (ObjectiveCard.frame, ui/rocket_picker.gd):
+##   - Panels are smoky navy glass with a thin cyan hairline and the HUD's cut top-left corner with
+##     its short amber trace. No grain, no warm paint.
+##   - The selected row / tab is a cyan label with dark ink. Headers carry a cyan stroke.
+##   - Amber is the one thing to press next, as in the rest of the game. Red is "no". Olive green
+##     is "done / clean".
 ##   - Type is Barlow (UITheme.face): names in Barlow SemiCondensed SemiBold, body in Regular.
 ##   - Opening is a short fade and a 10 px settle. Nothing moves once it is open.
+## The names below (STEEL, CREAM, paint ...) are kept from the painted look so callers don't change.
 
 # --- Colours -------------------------------------------------------------------------------------
 
-const STEEL := Color(0.105, 0.098, 0.090, 0.95)      # panel: warm charcoal paint in shade
-const STEEL_UP := Color(0.155, 0.146, 0.134, 0.97)   # hovered row / raised field
-const STEEL_DOWN := Color(0.075, 0.07, 0.065, 0.96)  # inset field (lists, tables)
-const SEAM := Color(1.0, 0.96, 0.9, 0.075)           # hairline border
-const BEVEL := Color(1.0, 0.95, 0.86, 0.10)          # the lit top edge of a plate
-const CREAM := Color("#ebe1cc")                      # text, and the selected-row label
-const INK := Color("#1e1b17")                        # text on cream / amber
-const MUTED := Color("#a39a8b")                      # secondary text
-const FAINT := Color("#6d665c")                      # locked, hints
-const AMBER := Color("#ffb342")                      # the one next step / the main button
+const STEEL := Color(0.031, 0.082, 0.129, 0.92)      # panel: the HUD's smoky navy glass (#081521)
+const STEEL_UP := Color(0.075, 0.16, 0.22, 0.94)     # hovered row / raised field
+const STEEL_DOWN := Color(0.02, 0.058, 0.094, 0.94)  # inset field (lists, tables)
+const SEAM := Color(0.475, 0.914, 0.969, 0.22)       # cyan hairline (ObjectiveCard.ICE)
+const BEVEL := Color(0.475, 0.914, 0.969, 0.12)      # the lit top edge of a plate
+const CREAM := Color("#f4fbff")                      # text (ObjectiveCard.PAPER)
+const INK := Color("#06121c")                        # text on cyan / amber
+const MUTED := Color("#b3cdd8")                      # secondary text (ObjectiveCard.SECONDARY)
+const FAINT := Color("#6f8794")                      # locked, hints
+const AMBER := Color("#ffbf57")                      # the one next step / the main button (ObjectiveCard.ACCENT)
 const RED := Color("#d9604c")                        # no / can't
 const OLIVE := Color("#a3b56b")                      # done, owned, clean
+const ICE := Color("#79e9f7")                        # the HUD's cyan: edges, strokes
+const SELECT := ICE                                  # the selected row / tab label (INK on it)
 
 ## The machine paints (the colour of the machine in the world), keyed by screen id.
 const PAINT: Dictionary = {
@@ -51,8 +51,8 @@ const RADIUS: int = 4
 const GAP: int = 12
 
 
-static func paint(id: String) -> Color:
-	return PAINT.get(id, DEFAULT_PAINT)
+static func paint(_id: String) -> Color:
+	return ICE  # [smoky] one cyan stroke for every machine (the per-machine paints were the steel look)
 
 
 # --- Fonts ---------------------------------------------------------------------------------------
@@ -120,11 +120,11 @@ static func fill(bg: Color, radius: int = 3, pad: int = 8, border: Color = Color
 ## A panel of painted steel: plate style plus the grain and the lit top edge behind the content.
 ## Add the content as the panel's next child.
 static func panel(pad: int = 12, bg: Color = STEEL) -> PanelContainer:
+	# [smoky] The HUD's own frame (ObjectiveCard.frame): navy glass, cyan hairline, the cut corner
+	# with its amber trace. `bg` is kept for callers; the glass is the HUD's.
 	var pc := PanelContainer.new()
-	pc.add_theme_stylebox_override("panel", plate(bg, pad))
-	var g := Grain.new()
-	g.inset = float(pad)
-	pc.add_child(g)
+	ObjectiveCard.frame(pc)
+	pc.get_theme_stylebox("panel").set_content_margin_all(pad)
 	return pc
 
 
@@ -183,7 +183,7 @@ static func quiet(b: Button) -> void:
 
 ## A tab or category chip: plain text; the chosen one is a cream label with dark ink.
 static func tab(b: Button, chosen: bool) -> void:
-	var on := fill(CREAM, 3, 8)
+	var on := fill(SELECT, 3, 8)
 	var off := fill(Color(0, 0, 0, 0), 3, 8)
 	var hov := fill(STEEL_UP, 3, 8)
 	b.add_theme_stylebox_override("normal", on if chosen else off)
@@ -201,7 +201,7 @@ static func tab(b: Button, chosen: bool) -> void:
 
 ## List row styles: [normal, hover, selected]. Selected is the cream label (use INK text on it).
 static func row_styles() -> Array[StyleBoxFlat]:
-	return [fill(Color(0, 0, 0, 0), 3, 8), fill(STEEL_UP, 3, 8), fill(CREAM, 3, 8)]
+	return [fill(Color(0, 0, 0, 0), 3, 8), fill(STEEL_UP, 3, 8), fill(SELECT, 3, 8)]
 
 
 ## A small price / state tag ("40", "BUILT", "LOCKED").
@@ -221,7 +221,7 @@ static func backdrop() -> ColorRect:
 	sh.code = """shader_type canvas_item;
 void fragment() {
 	vec2 d = (UV - vec2(0.5, 0.52)) * vec2(1.0, 1.15);
-	COLOR = vec4(0.035, 0.028, 0.02, 0.30 + smoothstep(0.25, 0.85, length(d)) * 0.35);
+	COLOR = vec4(0.012, 0.05, 0.094, 0.30 + smoothstep(0.25, 0.85, length(d)) * 0.30);
 }"""
 	var m := ShaderMaterial.new()
 	m.shader = sh

@@ -475,9 +475,7 @@ func _build_ui() -> void:
 	if _play:
 		_group_gap()
 	if Demo.is_demo():  # [steam]
-		var wl: Button = _menu_button(tr("Wishlist on Steam"), SteamService.open_store_page)
-		wl.name = "Wishlist"
-		buttons.append(wl)
+		buttons.append(_menu_button(tr("Wishlist on Steam"), SteamService.open_store_page))
 	# [a11y] First launch: Settings says what is there for reading and comfort and opens on the
 	# Accessibility tab, so it is set before the opening film (PR 83 review). Later: as before.
 	if not active_played and others.is_empty():

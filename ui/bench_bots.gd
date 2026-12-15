@@ -867,8 +867,8 @@ class Slots extends Control:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 		size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-		_on = MachineKit.fill(MachineKit.CREAM, 4, 0)
-		_on.border_color = Color(1.0, 0.98, 0.92, 0.55)  # a lit top edge on the paint
+		_on = MachineKit.fill(MachineKit.SELECT, 4, 0)
+		_on.border_color = Color(MachineKit.CREAM, 0.55)  # a lit top edge
 		_on.border_width_top = 1
 		_off = MachineKit.fill(MachineKit.STEEL_DOWN, 4, 0, Color(MachineKit.CREAM, 0.32))
 

@@ -1,5 +1,7 @@
 # Machine screens: one look (8 Dec 2026)
 
+> **15 Dec 2026, owner: "Use smoky cyan."** The machine screens now wear the HUD's look: smoky navy glass, cyan hairline and selection, the cut corner with its amber trace (`ObjectiveCard.frame`). `ui/machine_kit.gd` keeps its API; its colours and `panel()` point at the HUD. Where this document says painted steel, cream labels or per-machine paint, read the HUD look.
+
 Every screen you open by walking up to a machine and pressing E: workbench, Bot Bay, Bot
 Fabricator, Locker, rocket, telescope, radio / CD picker, keepsakes, Glim, Requests, documents.
 Code: `ui/machine_kit.gd` (class `MachineKit`). `ui/holo_frame.gd` keeps its function names and

@@ -506,7 +506,7 @@ func _build_colors() -> void:
 		# with a small lock (what opens them shows under the grid).
 		for st: String in ["normal", "hover", "pressed", "focus"]:
 			var lit: bool = st in ["hover", "focus"]
-			var bc: Color = MachineKit.CREAM if on else (Color(MachineKit.CREAM, 0.55) if lit else Color(0, 0, 0, 0.35))
+			var bc: Color = MachineKit.SELECT if on else (Color(MachineKit.SELECT, 0.55) if lit else Color(0, 0, 0, 0.35))
 			var sb: StyleBoxFlat = MachineKit.fill(c if unlocked else MachineKit.STEEL_UP, 3, 0, bc)
 			sb.set_border_width_all(3 if on else (2 if lit else 1))
 			b.add_theme_stylebox_override(st, sb)

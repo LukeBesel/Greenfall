@@ -55,7 +55,7 @@ func _ready() -> void:
 	_level = UITheme.label(tr("Lv 0"), 16, UITheme.MUTED)
 	tvb.add_child(_level)
 	_tag = MachineKit.text(tr("BEST VALUE"), 13, MachineKit.INK, MachineKit.caps_font())
-	_tag.add_theme_stylebox_override("normal", MachineKit.fill(MachineKit.CREAM, 3, 4))
+	_tag.add_theme_stylebox_override("normal", MachineKit.fill(MachineKit.SELECT, 3, 4))
 	_tag.add_theme_constant_override("outline_size", 0)
 	_tag.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	_tag.visible = false
