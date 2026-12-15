@@ -18,6 +18,7 @@ extends Node
 ##   reach      the beam stands where Lumi cannot walk
 ##   late       after a load: the card and its guide took more than LOAD_S to show
 ##   burst      BURST_AT messages started on the message bar inside BURST_WINDOW_S
+##   locked     the card asks to save up for an upgrade or robot that can't be bought yet (GF-182)
 ## --clarity-quit-at-far: the run ends (with its verdict) when Lumi first lands at a far base.
 ## --clarity-strict: the run exits 1 when any fault was written (tools/check_guide.sh).
 ## --clarity-load-quit: a run that loaded a save ends 3 game seconds after the "late" verdict.
@@ -274,6 +275,7 @@ func _process(delta: float) -> void:
 	if not entry.is_empty():
 		_say(entry)
 	var card: String = card_text(world, false)
+	_cadence(card)
 	if card != _last_card:
 		_last_card = card
 		_cards += 1
@@ -452,6 +454,7 @@ func _watch_guide(delta: float) -> void:
 	elif _two_t >= TWO_S and not _two_said:
 		_two_said = true
 		_fault("two", "%d guides at once for %.1f s: %s (card: %s)" % [gs.size(), TWO_S, ", ".join(gs), card_text(world, false)])
+	_locked_check(ob, delta)
 	# two cards at once
 	var cs: PackedStringArray = PackedStringArray() if off else cards(world)
 	_cards_t = _cards_t + delta if cs.size() > 1 else 0.0
@@ -618,10 +621,83 @@ static func beam_text(w: Node) -> String:
 	return "(%.0f, %.0f, %.0f)" % [pos.x, pos.y, pos.z]
 
 
+## [todo-guide] GF-168: "something new every 5-20 minutes, never a stretch over 10-15 minutes with
+## no goal". A new goal is a new card title (progress on the same card is not). The summary names the
+## longest stretch on one title; a stretch over QUIET_S writes a "QUIET" line (a warning, not a fault:
+## the autoplayer is no first-time player, read it with the run's time scale in mind).
+const QUIET_S: float = 15.0 * 60.0
+var _title: String = ""
+var _title_since: float = 0.0
+var _longest_title: float = 0.0
+var _longest_what: String = ""
+var _quiet_said: bool = false
+var _titles: int = 0
+
+
+## [todo-guide] GF-182: "Nothing asks you to save up for, or use, something that isn't unlocked
+## yet." A card that shows a price (the chips, Objectives.step_price) for an upgrade the workbench
+## does not sell yet, or for a robot whose plans are not in, writes FAULT(locked) after LOCKED_S.
+const LOCKED_S: float = 4.0
+var _locked_t: float = 0.0
+var _locked_said: bool = false
+
+
+static func locked_buy(ob: Objectives) -> String:
+	var def: Dictionary = ob.current()
+	if def.is_empty() or ob.step_price().is_empty():
+		return ""
+	var key: String = str(def.get("key", ""))
+	var wf: String = str(def.get("wait_flag", ""))
+	if wf != "" and not GameState.flags.get(wf, false):
+		return ""  # the card says it waits for the plans (its hint), not a price to save for
+	if def.has("_haul_price") and not Research.robot_unlocked("haulbug"):
+		return "Haul Bug (plans not in)"
+	match str(def.get("type", "")):
+		"upgrade":
+			if Economy.upgrade_defs.has(key) and not Economy.is_unlocked(key):
+				return "upgrade %s (not sold yet)" % key
+		"robot":
+			if key != "any" and not Research.robot_unlocked(key):
+				return "robot %s (plans not in)" % key
+	return ""
+
+
+func _locked_check(ob: Objectives, delta: float) -> void:
+	var what: String = locked_buy(ob)
+	_locked_t = _locked_t + delta if what != "" else 0.0
+	if what == "":
+		_locked_said = false
+	elif _locked_t >= LOCKED_S and not _locked_said:
+		_locked_said = true
+		_fault("locked", "the card asks to save for %s (card: %s)" % [what, card_text(world, false)])
+
+
+func _cadence(card: String) -> void:
+	var now: float = _minutes() * 60.0
+	var title: String = card.get_slice(" | ", 0)
+	if title.is_empty():
+		return  # between two steps the card hides for a moment: not a new goal
+	if title != _title:
+		_title = title
+		_title_since = now
+		_titles += 1
+		_quiet_said = false
+		return
+	var held: float = now - _title_since
+	if held > _longest_title:
+		_longest_title = held
+		_longest_what = title
+	if held >= QUIET_S and not _quiet_said:
+		_quiet_said = true
+		_say("QUIET: the card has said \"%s\" for %.0f min" % [title, held / 60.0])
+
+
 func _summary() -> void:
 	if _summed:
 		return
 	_summed = true
+	_say("cadence: %d goals in %.1f min (one every %.1f min), longest on one goal %.1f min (%s)" % [
+		_titles, _minutes(), _minutes() / maxf(float(_titles), 1.0), _longest_title / 60.0, _longest_what])
 	if run_faults > fault_count():
 		_say("route: %d total guide faults across scenes" % run_faults)
 	var fk: Array = _faults.keys()
