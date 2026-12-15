@@ -107,6 +107,13 @@ func _line(kind: String, text: String) -> Control:
 
 
 ## The roll as [kind, text] rows (pure: tests read it). Assets are grouped by author.
+## [todo-qa] Markdown reads as plain words on the roll: a link as its words ("[Poly Haven](https://...)" -> "Poly
+## Haven"), code quotes without their backticks.
+static func _plain(line: String) -> String:
+	var re := RegEx.create_from_string("\\[([^\\]]+)\\]\\([^)]*\\)")
+	return re.sub(line, "$1", true).replace("`", "").strip_edges()
+
+
 static func entries(md_path: String = "res://docs/CREDITS.md") -> Array:
 	var out: Array = [["title", "GREENFALL"], ["sub", TranslationServer.translate("The Cradle is home.")], ["gap", ""]]
 	var by_author: Dictionary = {}
@@ -140,9 +147,9 @@ static func entries(md_path: String = "res://docs/CREDITS.md") -> Array:
 			tail.append(["gap", ""])
 			tail.append(["head", line.substr(3).to_upper()])
 		elif in_tail and line != "":
-			tail.append(["small", line])
+			tail.append(["small", _plain(line)])
 		elif not in_tail and line != "" and not line.begins_with("#") and not line.begins_with("|") and not line.begins_with("Regenerated"):
-			intro.append(line.replace(" (https://polyhaven.com)", "").strip_edges())
+			intro.append(_plain(line.replace(" (https://polyhaven.com)", "")))
 	out.append(["head", TranslationServer.translate("MADE FROM TRASH, WITH CARE")])
 	out.append(["name", TranslationServer.translate("Code, procedural meshes, synthesized music and sound, and writing are original to Greenfall.")])
 	out.append(["name", TranslationServer.translate("Music by Lucas")])  # [tunes]
