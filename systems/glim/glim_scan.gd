@@ -58,9 +58,7 @@ void fragment() {
 
 func _ready() -> void:
 	_ring_mat = ShaderMaterial.new()
-	var sh := Shader.new()
-	sh.code = RING_SHADER
-	_ring_mat.shader = sh
+	_ring_mat.shader = ShaderWarmup.shared_shader(RING_SHADER)  # [stutter] one compile per session, warmed at load
 	_ring = MeshInstance3D.new()
 	var pm := PlaneMesh.new()
 	pm.size = Vector2(2, 2)
@@ -77,9 +75,7 @@ func _ready() -> void:
 	gem.radial_segments = 4
 	gem.rings = 1
 	var mm_mat := ShaderMaterial.new()
-	var msh := Shader.new()
-	msh.code = MARK_SHADER
-	mm_mat.shader = msh
+	mm_mat.shader = ShaderWarmup.shared_shader(MARK_SHADER)
 	gem.material = mm_mat
 	_mm = MultiMesh.new()
 	_mm.transform_format = MultiMesh.TRANSFORM_3D
