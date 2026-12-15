@@ -995,3 +995,26 @@ func test_bridge_keeps_both_ramps_clear_on_a_fresh_field_and_a_partial_save() ->
 			assert_false(bridge.on_deck(f._part_ground(spot.normalized())), "a buried part moves to open ground")
 		saved = {"cells": cells.to_dict(), "field": f.to_dict()}
 	globe._keep_out = old_yard
+
+
+func test_skimmer_lines_avoid_both_bridge_entrances() -> void:
+	GameState.flags[Bellford.FLAG_FIXED] = true
+	for end: int in [crew.crossing.west_end, crew.crossing.east_end]:
+		var water := -1
+		for cell: int in globe.grid.cells_around(end, 3):
+			if globe.cells.state[cell] == 5:
+				water = cell
+				break
+		assert_ne(water, -1)
+		if water == -1:
+			return
+		var boat := crew.spawn("skimmer", 0, water, home)
+		for i: int in 8:
+			boat.hopper = 6.0
+			crew._drop_bale(boat)
+			var box: Dictionary = crew.bales.back()
+			assert_ne(int(box.cell), crew.crossing.west_end)
+			assert_ne(int(box.cell), crew.crossing.east_end)
+			assert_false(crew.crossing.on_deck(box.dir))
+			assert_ne(int(globe.cells.state[box.cell]), 5)
+			assert_true(crew.can_haul(home, box.cell))

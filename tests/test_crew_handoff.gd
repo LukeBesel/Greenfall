@@ -1905,3 +1905,35 @@ func test_bay_follows_the_delivered_worker_through_continue_and_stops_on_transfe
 	report._process(0.51)
 	assert_false(row.activity.visible)
 	assert_eq(row.destination.text, label, "the receipt preserves its original delivery")
+
+
+func test_several_boats_share_spaced_rows_around_a_curved_bank() -> void:
+	_island_hub()
+	var water := grid.cells_around(HOME, 3)[-1]
+	var boats := [crew.spawn("skimmer", 0, water, HOME), crew.spawn("dredger", 0, water, HOME)]
+	var used := {}
+	for i: int in 12:
+		var boat: Dictionary = boats[i % 2]
+		boat["hopper"] = 5.0
+		crew._drop_bale(boat)
+		var box: Dictionary = crew.bales.back()
+		var cell := int(box.cell)
+		used[cell] = true
+		if i < 5:
+			assert_eq(cell, int(crew.bales[0].cell), "fill one line before moving to the next bend")
+		assert_ne(cell, HOME, "keep the dry centre open")
+		assert_ne(int(crew.cells.state[cell]), 5)
+		assert_true(crew.can_haul(HOME, cell))
+		assert_true(crew.hauler_can_reach(box.dir))
+		for j: int in i:
+			var gap := (box.dir as Vector3).distance_to(crew.bales[j].dir) * crew.surface.radius
+			assert_gte(gap, SphereCrew.SHORE_GAP_M - 0.01)
+	assert_gte(used.size(), 3, "follow the curve instead of stacking")
+	var first: Vector3 = crew.bales[0].dir
+	crew.bales.remove_at(0)
+	boats[1]["hopper"] = 5.0
+	crew._drop_bale(boats[1])
+	assert_true(first.is_equal_approx(crew.bales.back().dir), "reuse the empty slot")
+	crew.spawn("haulbug", 0, HOME, HOME)
+	crew.run_far(180.0, 0.5)
+	assert_true(crew.bales.is_empty(), "all twelve loads reach the scale")

@@ -2514,7 +2514,9 @@ func _drop_bale(u: Dictionary) -> void:
 		at = surface.up_at(_approach(surface.ground(at), surface.ground(d), HAUL_CLEAR_M))
 	var drop: int = grid.cell_at(at)
 	var hub: int = int(u["hub"])
-	if cells.state[drop] == 5 or (u["role"] == "skim" and not can_haul(hub, drop)):
+	if u["role"] == "skim":
+		at = _shore_slot(grid.cell_at(d), hub)
+	elif cells.state[drop] == 5:
 		at = _shore_of(drop, hub)
 	bales.append({"id": _bale_seq, "cell": grid.cell_at(at), "dir": at, "value": value, "units": units_in, "claimed": "",
 		"info": SphereBales.bale_info(units_in)})
@@ -2672,6 +2674,66 @@ func can_haul(hub: int, cell: int) -> bool:
 		return false
 	var land := land_cell(cell)
 	return haul_land(hub, land).has(land)
+
+
+## Net loads share slots even when a different boat presses the next bale.
+## Sample the bank normal from neighbouring water cells so the line turns
+## with the shore. The actual bale list is the reservation list, also on load.
+const SHORE_GAP_M := 1.85
+
+
+func _shore_slot(source: int, hub: int) -> Vector3:
+	var anchor := _shore_of(source, hub)
+	var start := grid.cell_at(anchor)
+	var walls := _walls_at(hub) if not _site_obs.is_empty() else swarm
+	var candidates := grid.cells_around(start, 2)
+	var occupied: Array[Vector3] = []
+	for bale: Dictionary in bales:
+		if int(bale["cell"]) in candidates:
+			occupied.append(bale.get("dir", grid.centers[int(bale["cell"])]))
+	# Exhaust the waterfront first. If every spot is occupied, move
+	# inland one bale at a time, keeping the same distance between rows.
+	for row: int in 3:
+		for c: int in candidates:
+			if blocked.has(c) or _no_land_way(c):
+				continue
+			if crossing and (c == crossing.west_end or c == crossing.east_end):
+				continue
+			var land := grid.centers[c]
+			var toward := Vector3.ZERO
+			var width := INF
+			for nb: int in grid.neighbors(c):
+				if cells.state[nb] == 5:
+					toward += grid.centers[nb].slide(land)
+					width = minf(width, grid.distance_m(c, nb))
+			if width == INF:
+				if row == 0:
+					continue
+				width = grid.distance_m(c, grid.neighbors(c)[0])
+				toward = anchor.slide(land)
+			if not can_haul(hub, c):
+				continue
+			if toward.length_squared() < 1e-12:
+				toward = SphereMath.any_perpendicular(land)
+			toward = toward.normalized()
+			var along := land.cross(toward).normalized()
+			for i: int in [0, 1, -1, 2, -2]:
+				var offset := toward * (width * 0.16 - float(row) * SHORE_GAP_M) + along * (float(i) * SHORE_GAP_M)
+				if offset.length() > width * 0.42:
+					continue
+				var slot: Vector3 = SphereMath.advance(land, offset.normalized(), offset.length() / surface.radius)[0]
+				if grid.cell_at(slot) != c or (walls != null and _inside_building(slot, HAUL_CLEAR_M, walls)):
+					continue
+				if crossing and crossing.on_deck(slot):
+					continue
+				var free := true
+				for other: Vector3 in occupied:
+					if slot.distance_to(other) * surface.radius < SHORE_GAP_M - 0.01:
+						free = false
+						break
+				if free:
+					return slot
+	return anchor
 
 
 ## A skimmer needs a shore connected to its own scale. Two neighbouring

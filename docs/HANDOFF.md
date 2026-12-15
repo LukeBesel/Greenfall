@@ -106,6 +106,8 @@ Only a fresh Verdance landing sets wend_local_route. Continue retains the origin
 
 **a8d16185 Mac playtest.** ZIP SHA-256 b808a790b08d9d162c13af99caaeed90f7aa7ffba62fdfc92ec7f67b893eb1b1. Checked archive integrity and installer shell, rejected wrong base, verified reconstructed pack. Linux release headless Verdance boot with --no-intro ran 2,400 frames, 12.901 s to ready and 418 ms longest loading frame. Headless loads meshes on the main thread. Do not infer Metal timing from it. Next check is a native cold start with the intro and the window handoff steps above.
 
+**Shore rows after a8d16185.** Two boats share 1.85 m slots along the local bank, with overflow rows and reuse of collected slots. Require dry cells on the scale network and skip both Bellford ramp cells. Preserve the old connected anchor if every candidate is obstructed or full. GUT crew_handoff, sphere_crew and bellford_crew passed 120 tests and 1,364 assertions including twelve loads on a curved shore with collection and sixteen at the two actual bridge ends. Still check visible alignment with beach art, heavy overflow and native play.
+
 ## How to verify a shared fix
 
 For each item, identify the affected family, trace the shared implementation and check for separate paths. Preserve intentional differences. Examples of coverage include
