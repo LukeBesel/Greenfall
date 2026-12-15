@@ -296,6 +296,11 @@ func _go(u: Dictionary, cell_path: PackedInt32Array) -> void:
 		r["path"] = dirs
 	u["stall_best"] = INF
 	u["stall_t"] = 0.0
+	# [F029] The orbit breaker's clock belongs to the route it measured. Left
+	# running, a dropped job or a switch to the far simulation made the next
+	# route skip its first waypoint after 3 s.
+	u["wp_best"] = INF
+	u["wp_t"] = 0.0
 
 
 # --- [v6crew] Straight runs: string-pulling the hex path ------------------------------------------
@@ -1899,6 +1904,8 @@ func _promote(u: Dictionary) -> void:
 	_show_hopper(u)
 	u["stall_best"] = INF
 	u["stall_t"] = 0.0
+	u["wp_best"] = INF  # [F029] measured by its last body, on another stretch of the route
+	u["wp_t"] = 0.0
 
 
 ## Same looks as a workbench-built robot of this type (see dress_hooks).
@@ -2255,7 +2262,15 @@ const PIECE_GIVEUP_S: float = 6.0
 
 
 func _work_pieces(u: Dictionary, c: int, dt: float) -> void:
-	_left.erase(c)  # the pieces are the account here
+	if _left.has(c):
+		# [F029] Far work removes whole pieces, so the ground runs up to one
+		# piece ahead of what the robot was credited with. Credit that piece
+		# now: the pieces are the account from here on.
+		var ahead: float = (junk_left(c) - _real_left(c)) * units_per(c)
+		_left.erase(c)
+		if ahead > 0.0:
+			u["hopper"] = float(u["hopper"]) + ahead
+			u["log"]["junk"] = float(u["log"]["junk"]) + ahead
 	var b: SphereBot = u["bot"]
 	var pid: int = int(u.get("pid", -1))
 	if pid < 0 or field.piece_alive[pid] == 0 or field.piece_hex[pid] != c:
