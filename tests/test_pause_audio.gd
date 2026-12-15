@@ -104,3 +104,16 @@ func test_story_pause_card_holds_the_world() -> void:
 	assert_true(Audio.is_world_paused())
 	sp.set_paused(false)
 	assert_false(Audio.is_world_paused())
+
+
+## [PR 80 sound brief] Menu sounds keep working while paused: their min gap counts real seconds
+## (game time stands still in the pause menu, so every click after the first was dropped).
+func test_menu_click_gap_counts_real_time_while_paused() -> void:
+	Audio.hold_world("test_gap", true)
+	var t0: float = Audio.game_t
+	assert_true(Audio.gap_ok("click"), "first click")
+	assert_false(Audio.gap_ok("click"), "a second one at once is dropped")
+	OS.delay_msec(150)
+	assert_true(Audio.gap_ok("click"), "a click 0.15 s later plays, game time standing still")
+	assert_eq(Audio.game_t, t0)
+	Audio.hold_world("test_gap", false)

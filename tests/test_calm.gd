@@ -116,3 +116,10 @@ func test_wren_line_never_repeats_after_pool_is_used() -> void:
 	var texts: Array = w._queue.map(func(l: Dictionary) -> String: return str(l["text"]))
 	assert_eq(texts.size(), 2, "each line once, then silence")
 	assert_ne(texts[0], texts[1], "two different lines")
+
+
+## [PR 80 sound brief] One radio chirp per exchange: a second line straight after is not chirped.
+func test_one_chirp_per_exchange() -> void:
+	assert_eq(Subtitles.beeps_for("wren", true, 2.0), 0, "the same exchange")
+	assert_eq(Subtitles.beeps_for("wren", true, Subtitles.EXCHANGE_GAP_S + 1.0), 1, "a new exchange")
+	assert_eq(Subtitles.beeps_for("wren", true), 1, "her first line")
