@@ -14,8 +14,10 @@ extends RefCounted
 ##   robot2  [v10pace] the second robot: the beam on the Bot Bay, E opens its own screen, the click
 ##   shuttle [v10pace] no rocket and no Shuttle build before the step; WREN says why; the marked spot;
 ##           the price; the click; it goes up piece by piece; only then "Fly to the next station"
+##           [fold] first the Wend crossing (the west bank, the bridge repaired with E, both banks),
+##           then "Walk to Garden Row" with the beam on its pad
 ##   base2   short of Parts: the card and the bench say how many; then the price tag click builds it
-##   haul    the plans wait: the card's hint and a bar; the Bots row is locked; they arrive; the click
+##   haul    [fold] the step asks for the plans and they come at once (no wait bar); the Bay row; the click
 ##   tower2  the bench opens on the tower row; the click
 ##   research1  the Research Desk first (the tab is not there yet), then a project by clicks
 ##   base3   the click; the Requests board: the line, the Request Board, the tab, the first offers
@@ -151,7 +153,8 @@ static func _snap() -> Dictionary:
 	return {"step": _step_id(), "card": _card(), "pr": ob.progress(), "hex": ob.target_hex,
 		"frac": ob.hex_fraction() if ob.target_hex >= 0 else -1.0, "row": ob.bench_row(), "way": ob.waypoint_target(),
 		"_cubes": GameState.get_currency("cubes").to_float(), "_parts": GameState.get_currency("parts").to_float(),
-		"_pos": p.global_position if p else Vector3.ZERO, "_hub": GameState.current_hub, "_price": ob._step_price()}
+		"_pos": p.global_position if p else Vector3.ZERO, "_hub": GameState.current_hub, "_price": ob._step_price(),
+		"_played": float(GameState.stats.get("time_played", 0.0)), "_left": Research.remaining() if not Research.active().is_empty() else -1.0}
 
 
 ## Saves and loads the game the way a player does, then checks the step came back the same.
@@ -214,6 +217,7 @@ static func _reload(tag: String, extra: Callable = Callable()) -> bool:
 			menu = cs
 			break
 		await tree.create_timer(0.5).timeout
+	var pre_s: float = (Time.get_ticks_msec() - saved_ms) / 1000.0  # from the look before the save to the title
 	_check(menu != null, "%s: back at the title with Continue (%s)" % [tag, "kill" if kill else "Quit"])
 	if menu == null:
 		return await _fatal(tag)
@@ -235,6 +239,7 @@ static func _reload(tag: String, extra: Callable = Callable()) -> bool:
 	if not await _wait_world():
 		_check(false, "%s: the loaded world has its card and Lumi" % tag)
 		return await _fatal(tag)
+	var up_ms: int = Time.get_ticks_msec()  # the loaded world is up: play time runs from here
 	# [v9a] dev: prove the check both ways. --walk-home-fault=TAG: money the load made up (fails);
 	# --walk-home-earn=TAG: the price earned in play right after the load (a note, passes).
 	var cost_now: float = float(ob._step_price().get("cubes", 0.0))
@@ -292,6 +297,18 @@ static func _reload(tag: String, extra: Callable = Callable()) -> bool:
 	elif saving:
 		print("[walk-home] note: %s: the game paid %.2f in play after the load (save and load agree at %.0f); the card counts it: %s -> %s; paid since the load: %s" % [tag,
 			float(b["_cubes"]) - cubes_loaded, cubes_loaded, str(pa[1]), str(pb[1]), str(_since_load)])
+	# [fold] A running research counts down in play time (Research.now: time_played), which moves
+	# while the card fades in after the load (a 30 s project moves 0.07 a couple of seconds). Right
+	# if it moved by exactly the play time between the two looks, and that play time is no more than
+	# the time since the loaded world came up: the closed game counted nothing.
+	var played: float = float(b["_played"]) - float(a["_played"])
+	var up_s: float = (Time.get_ticks_msec() - up_ms) / 1000.0
+	var timed: bool = float(a["_left"]) >= 0.0 and float(b["_left"]) >= 0.0 and str(a["step"]) == str(b["step"])
+	var ran: bool = timed and played >= 0.0 and played <= (up_s + pre_s) * Engine.time_scale + 0.5 and absf((float(a["_left"]) - float(b["_left"])) - played) <= 0.5
+	if ran and absf(float(pa[0]) - float(pb[0])) > 0.06:
+		print("[walk-home] note: %s: the research ran on %.1f s of play round the save and load (%.1f s before the title, %.1f s since the world came up): %s -> %s" % [tag, played, pre_s, up_s, str(pa), str(pb)])
+	elif timed and not ran:
+		diff.append("research timer %.1f s left -> %.1f s left over %.1f s of play (%.1f s before the title, %.1f s since the world came up)" % [float(a["_left"]), float(b["_left"]), played, pre_s, up_s])
 	elif absf(float(pa[0]) - float(pb[0])) > 0.06 or (float(pa[0]) < 0.0 and str(pa[1]) != str(pb[1])):
 		diff.append("count %s -> %s (cubes %.0f at the snapshot, %.0f in the save, %.0f on load, %.0f compared, %.0f s away)" % [str(pa), str(pb), float(a["_cubes"]), cubes_file, cubes_loaded, float(b["_cubes"]), away])
 	# The outline is picked afresh on load (the most-cleared hex near Lumi): another hex is fine if
@@ -461,6 +478,10 @@ static func _part_hex2() -> void:
 		return
 	var c: Array[String] = _card()
 	_check(c[0] == "Clean 3 hexes" and c[3] == "1 / 3", "hex2: the card says Clean 3 hexes, 1 / 3 (%s)" % str(c))
+	for k: int in 24:  # [fold] the outline is picked on a later refresh than the card (a busy runner: -1 at the first look)
+		if ob.target_hex >= 0:
+			break
+		await tree.create_timer(0.25).timeout
 	_check(ob.target_hex >= 0, "hex2: a hex is outlined on the ground (%d)" % ob.target_hex)
 	await _face_target()
 	await _shot("hex2_start")
@@ -516,8 +537,14 @@ static func _map_look(tag: String) -> Dictionary:
 		"map %s: planetary survey includes all regions once (%d / %d)" % [tag, survey.x, survey.y])
 	var home: Dictionary = rd["rows"][0]
 	var hud_pct: int = int(floor(sm.region_clean(0) * 100.0))
-	_check(str(rd["sub"]).contains(GlobeView._num(home_counts.x)) and str(rd["big"]).contains(str(hud_pct)) and not str(rd["big"]).contains("."),
-		"map %s: the local headline and its count reflect home (%s, %s)" % [tag, str(rd["big"]), str(rd["sub"])])
+	# [fold] The headline keeps the decimals of a small share since the December snapshot (HUD.fmt_area_pct:
+	# 1 of 946 hexes reads "0.1% clean", not "0% clean"): it must be home's share in that format, and
+	# its whole part the HUD's %.
+	var home_txt: String = HUD.fmt_area_pct(float(home_counts.x) / maxf(1.0, float(home_counts.y)))
+	var big_n: String = str(rd["big"]).get_slice("%", 0).trim_prefix("<")
+	_check(str(rd["sub"]).contains(GlobeView._num(home_counts.x)) and str(rd["sub"]).contains(GlobeView._num(home_counts.y))
+		and str(rd["big"]) == TranslationServer.translate("%s%% clean") % home_txt and big_n.is_valid_float() and floori(big_n.to_float() + 1e-6) == hud_pct,
+		"map %s: the local headline and its count reflect home (%s, %s; home %d of %d, HUD %d%%)" % [tag, str(rd["big"]), str(rd["sub"]), home_counts.x, home_counts.y, hud_pct])
 	_check(str(home["kind"]) == "home" and bool(home["here"]) and int(home["pct"]) == hud_pct,
 		"map %s: the home row is where Lumi is and shows the HUD's %d%% (%s)" % [tag, hud_pct, str(home)])
 	var locked: int = 0
@@ -676,11 +703,14 @@ static func _part_hex20() -> void:
 
 
 static func _hex_goal(id: String, goal: int) -> void:
+	_toasts.clear()  # [fold] from the step's start: the Scoopies already out may finish a hex while the card comes up
 	GameState.stats["hexes_cleaned"] = float(goal - 2)
 	if not await _goto(id):
 		return
 	var c: Array[String] = _card()
-	_check(c[0] == "Clean %d hexes" % goal and c[3] == "%d / %d" % [goal - 2, goal], "%s: the card says Clean %d hexes, %d / %d (%s)" % [id, goal, goal - 2, goal, str(c)])
+	var now_n: int = int(float(GameState.stats.get("hexes_cleaned", 0.0)))
+	_check(c[0] == "Clean %d hexes" % goal and c[3] == "%d / %d" % [now_n, goal] and (now_n == goal - 2 or (now_n == goal - 1 and _said("robot"))),
+		"%s: the card says Clean %d hexes, %d / %d (or one more, a robot's, said on screen) (%s, %s)" % [id, goal, goal - 2, goal, str(c), str(_toasts.filter(func(t: String) -> bool: return "obot" in t))])
 	var way: Variant = ob.waypoint_target()
 	_check(ob.target_hex >= 0 or way is Vector3, "%s: a hex is outlined (%d) or the beam points to dirty ground (%s)" % [id, ob.target_hex, str(way)])
 	await _face_target()
@@ -690,7 +720,6 @@ static func _hex_goal(id: String, goal: int) -> void:
 		await _wait_step_not(id, 4.0)
 		return
 	var n0: float = float(GameState.stats.get("hexes_cleaned", 0.0))
-	_toasts.clear()
 	var took: int = await _scoop_until(id, func() -> int: return ob.target_hex, func() -> bool: return ob.target_hex >= 0 and ob.hex_fraction() >= 0.5)
 	await _reload(id + " half cleaned")
 	took += await _scoop_until(id, func() -> int: return ob.target_hex, func() -> bool: return float(GameState.stats.get("hexes_cleaned", 0.0)) >= n0 + 1.0)
@@ -949,38 +978,43 @@ static func _part_base2() -> void:
 	await _reload("base2 just bought", func() -> Dictionary: return {"level": (w.get("hub") as Hub).level})
 
 
-# --- haul: the plans wait, then the click -------------------------------------------------------
+# --- haul: the step asks for the plans, then the click -----------------------------------------
 
+## [fold] Since the December snapshot the Haul Bug step asks WREN for the plans as it starts
+## (data/objectives.json haul sets_flag haul_requested; data/research.json haul_rig "any" holds
+## ["flag", "haul_requested"]): they come at once, with no wait and no "Keep cleaning" bar. The walk
+## starts the step with the plans missing and the flag clear, two minutes after the first robot (the
+## old 7 min timer far off), and holds the step to that.
 static func _part_haul() -> void:
 	var fl: Fleet = w.get("fleet") as Fleet
 	GameState.flags.erase("haul_rig")
+	GameState.flags.erase("haul_requested")
 	Research.done_list().erase("haul_rig")
 	GameState.flags["first_robot_t"] = float(GameState.stats.get("time_played", 0.0)) - 120.0  # 2 min since the Scoopie
 	GameState.stats["hexes_cleaned"] = maxf(float(GameState.stats.get("hexes_cleaned", 0.0)), 10.0)
+	print("[walk-home] note: haul: before the step the plans' own conditions stand at %.2f (1: an 'any' condition such as a bale backlog already holds)" % Research.story_progress("haul_rig", w))
+	_toasts.clear()
 	if not await _goto("haul"):
 		return
+	for k: int in 32:  # the step's flag waits out the card's beat after the step before (Objectives._hold)
+		if GameState.flags.get("haul_rig", false) and GameState.flags.get("haul_requested", false):
+			break
+		await tree.create_timer(0.25).timeout
+	_check(GameState.flags.get("haul_requested", false) and GameState.flags.get("haul_rig", false), "haul: the step asks for the plans and they arrive at once (requested %s, plans %s; step %s, sets_flag %s, card hold %.2f)" % [str(GameState.flags.get("haul_requested", false)), str(GameState.flags.get("haul_rig", false)), _step_id(), str(ob.current().get("sets_flag", "-")), float(ob.get("_hold"))])
 	await tree.create_timer(0.6).timeout
 	var c: Array[String] = _card()
 	var pr: Array = ob.progress()
-	_check(c[1].contains("Keep cleaning") and float(pr[0]) > 0.1 and float(pr[0]) < 0.5, "haul: while the plans come, the card says so with a bar (%s, %s)" % [str(c), str(pr)])
+	_check(c[0] == "Build a Haul Bug" and not (c[1] + c[2]).contains("Keep cleaning") and str(pr[1]).find("%") < 0,
+		"haul: no wait on the card: no plans hint and no plans bar (%s, %s)" % [str(c), str(pr)])
 	await _shot("haul_waiting")
-	await _reload("haul, plans on the way", func() -> Dictionary: return {"plans": GameState.flags.get("haul_rig", false), "t0_s": float(GameState.flags.get("first_robot_t", -1.0))})
+	await _reload("haul, plans in", func() -> Dictionary: return {"plans": GameState.flags.get("haul_rig", false), "asked": GameState.flags.get("haul_requested", false)})
 	fl = w.get("fleet") as Fleet
 	var ld: ListDetail = await _open_bay()  # [v10pace] robots are the Bot Bay's, not a workbench tab
 	if ld == null:
 		return
 	var row: Dictionary = _row(ld, "build_haulbug")
-	_check(str(row.get("state", "")) == "locked", "haul: the Haul Bug row is locked while the plans come (%s)" % str(row.get("state", "")))
+	_check(str(row.get("state", "")) not in ["locked", ""], "haul: the Haul Bug row is open at the Bot Bay (%s)" % str(row.get("state", "")))
 	await _close_bay()
-	# The plans come (7 min after the first robot).
-	_toasts.clear()
-	GameState.flags["first_robot_t"] = float(GameState.stats.get("time_played", 0.0)) - 421.0
-	for k: int in 12:
-		if GameState.flags.get("haul_rig", false):
-			break
-		await tree.create_timer(0.25).timeout
-	_check(GameState.flags.get("haul_rig", false), "haul: the plans arrive")
-	await tree.create_timer(0.5).timeout
 	c = _card()
 	_check(c[1].contains("Bot Bay"), "haul: then the card says Bot Bay (%s)" % str(c))
 	# [beam] Short of its price (the card's chips say 0 / 400): the beam goes out to earn, not to a
@@ -1061,9 +1095,20 @@ static func _part_robot2() -> void:
 	_set_money(100.0, 10.0)
 	await tree.create_timer(0.6).timeout
 	var c: Array[String] = _card()
-	_check(c[0] == "Build a second robot" and c[1].contains("Bot Bay"), "robot2: the card says Build a second robot, at the Bot Bay (%s)" % str(c))
 	var price: Dictionary = ob.step_price()
-	_check(float(price.get("cubes", 0.0)) > 0.0, "robot2: the card shows the robot's price (%s)" % str(price))
+	# [fold] Since the December snapshot the card says how to earn what is short while saving up for
+	# the Bay (Objectives._bay_card: short of Parts and cubes, the dig signal, scrap metal or new
+	# hexes); the Bot Bay itself is the beam's and the funded card's (below).
+	var key: String = Settings.glyph("interact")
+	var earn: Array[String] = [TranslationServer.translate("Follow the signal and press [%s] to dig.") % key,
+		TranslationServer.translate("Scoop metal for Parts. Sell bales for cubes."),
+		TranslationServer.translate("Clean new hexes for Parts. Sell bales for cubes.")]
+	var want_line: String = earn[0] if ob.part_signal_available() else (earn[1] if ob.metal_available() else earn[2])
+	var chip: String = "cubes %s / %s  parts %s / %s" % [Currencies.have_text(GameState.get_currency("cubes").to_float()), Settings.fmt(BigNum.from_float(float(price.get("cubes", 0.0)))),
+		Currencies.have_text(GameState.get_currency("parts").to_float()), Settings.fmt(BigNum.from_float(float(price.get("parts", 0.0))))]
+	_check(c[0] == "Build a second robot" and c[1] == want_line and c[2] == chip,
+		"robot2: short of the price, the card says Build a second robot, how to earn it and the price in hand / needed ('%s', '%s'; %s)" % [want_line, chip, str(c)])
+	_check(float(price.get("cubes", 0.0)) > 100.0 and float(price.get("parts", 0.0)) > 10.0, "robot2: the card shows the robot's price (%s)" % str(price))
 	_check(not _up().is_open and not UpgradesScreen.tab_visible("bots", w), "robot2: the workbench has no Bots tab")
 	await _shot("robot2_start")
 	var ld: ListDetail = await _open_bay()
@@ -1076,6 +1121,9 @@ static func _part_robot2() -> void:
 	_set_money(float(price.get("cubes", 400.0)), float(price.get("parts", 60.0)))
 	await _reload("robot2, price in hand", func() -> Dictionary: return {"robots": (w.get("fleet") as Fleet).robot_total(), "bay": BotBay.built()})
 	fl = w.get("fleet") as Fleet
+	c = _card()
+	_check(c[0] == "Build a second robot" and c[1] == TranslationServer.translate(str(ob.current().get("desc", "-"))) and c[1] not in earn and c[3] == "1 / 2",
+		"robot2: with the price in hand, the card says what the second robot is for, 1 / 2 (%s)" % str(c))
 	_check(_beam_on_bay(), "robot2: the beam stands on the Bot Bay (%s)" % str(ob.waypoint_target()))
 	ld = await _open_bay()
 	if ld == null:
@@ -1117,6 +1165,9 @@ static func _part_shuttle() -> void:
 	if not await _goto("hub_fly_2"):
 		return
 	await tree.create_timer(1.0).timeout
+	if not await _river_crossing():
+		return
+	os_ = OrbitSites.of(w)  # the crossing saved and loaded: a new world
 	var c: Array[String] = _card()
 	_check(c[0] == "Walk to Garden Row" and c[1].contains("Garden Row"), "shuttle: the card says Walk to Garden Row and why (%s)" % str(c))
 	var pad9: Vector3 = os_.sm.pad_xf(ob.plan_site(2)).origin
@@ -1136,6 +1187,130 @@ static func _part_shuttle() -> void:
 	await tree.create_timer(1.0).timeout
 	wt = ob.waypoint_target()
 	_check(_step_id() == "hub_fly_2" and wt is Vector3 and (wt as Vector3).distance_to(os_.sm.pad_xf(ob.plan_site(2)).origin) < 1.0, "shuttle: after a reload the card and the beam still point to Garden Row (%s)" % _step_id())
+
+
+# --- [fold] The river city's crossing before the walk to Garden Row --------------------------------
+
+## [fold] Since the December snapshot the home town is Bellford on the Wend: until the bridge is
+## repaired and both banks are cleared (Bellford.crossing_due()), the walk step's card is the river's
+## own job (Bellford.crossing_task: wend_approach, wend_repair, wend_west / wend_east). Played here:
+## the west-bank card, its count and outline; one block cleaned with the scoop key (the count
+## moves); the rest of the west share by the crew (as hex3's robot report: OrbitCrews.work_cell);
+## the repair card short of Parts and with them, its beam, a save and reload; the bridge repaired
+## with the interact key at its controls; the banks' card; the banks cleared by the crew; then the
+## walk card. Returns false if the walk cannot go on.
+static func _river_crossing() -> bool:
+	var town: Bellford = Bellford.inst
+	_check(Bellford.active() and Bellford.crossing_due() and not Bellford.bridge_fixed(), "river: the walk to Garden Row waits for the Wend crossing (active %s, due %s)" % [str(Bellford.active()), str(Bellford.crossing_due())])
+	if not Bellford.active() or not Bellford.crossing_due():
+		return true
+	_set_money(0.0, 0.0)  # no bench row can pull the beam (Objectives._river_tool), the repair is short
+	await tree.create_timer(Bellford.POLL_S + 0.5).timeout
+	var c: Array[String] = _card()
+	var west: Vector2i = town.totals["west"]
+	var need: int = town._blocks_needed(west.y, town.west_needed())
+	_check(_step_id() == "wend_approach" and c[0] == TranslationServer.translate("Clean the west bank") and c[1] == TranslationServer.translate("Clear blocks near home to reach the bridge controls.") and c[3] == "%d / %d" % [west.x, need],
+		"river: the card says Clean the west bank, near home, %d / %d (%s, %s)" % [west.x, need, _step_id(), str(c)])
+	_check(ob.step_price().is_empty(), "river: cleaning the bank has no price (%s)" % str(ob.step_price()))
+	var wt: Variant = ob.waypoint_target()
+	_check(ob.target_hex >= 0 and town.can_outline(ob.target_hex, false), "river: a west-bank block is outlined (%d, beam %s)" % [ob.target_hex, str(wt)])
+	_check(wt is Vector3 and not Bellford.on_east(wt as Vector3), "river: the beam stays on the west bank (%s)" % str(wt))
+	if west.x >= need:
+		_check(false, "river: (dev) the west bank starts short of its share (%d / %d)" % [west.x, need])
+		return true
+	# One block with the scoop key, as a player does.
+	var have0: int = west.x
+	if ob.target_hex >= 0 and not _quick():
+		var blk: int = ob.target_hex
+		await _face_target()
+		var took: int = await _scoop_until("river", func() -> int: return blk, func() -> bool: return so.globe.field.is_clean(blk))
+		await tree.create_timer(Bellford.POLL_S + 0.5).timeout
+		west = town.totals["west"]
+		c = _card()
+		_check(so.globe.field.is_clean(blk) and west.x > have0 and c[3] == "%d / %d" % [west.x, need], "river: scooping the outlined block counts on the card (%d scoops, %d -> %s)" % [took, have0, c[3]])
+	# The rest of the west share: the crew's reports, block by block.
+	var crews: OrbitCrews = so.get("crews") as OrbitCrews
+	if crews == null or crews.crew == null:
+		_check(false, "river: no robot crew")
+		return false
+	await _crew_clean(town, "west", need)
+	_set_money(0.0, 0.0)  # the crew's blocks paid Parts: short of the repair again
+	await tree.create_timer(Bellford.POLL_S + 0.5).timeout
+	c = _card()
+	var cost: Dictionary = town.cost()
+	_check(_step_id() == "wend_repair" and c[0] == TranslationServer.translate("Repair the Wend Bridge") and c[1] == TranslationServer.translate("Dig up parts, or find them in trash."),
+		"river: the west share done and short of Parts, the card says Repair the Wend Bridge and where Parts come from (%s, %s)" % [_step_id(), str(c)])
+	_set_money(50.0, float(cost.get("parts", 25.0)))
+	await tree.create_timer(Bellford.POLL_S + 0.5).timeout
+	c = _card()
+	var spot: Vector3 = Bellford.repair_spot()
+	wt = ob.waypoint_target()
+	var leg: Vector3 = town._bank_target(p.global_position, spot)
+	_check(c[0] == TranslationServer.translate("Repair the Wend Bridge") and c[1].contains(TranslationServer.translate("Use {interact} at the west end of the bridge.").get_slice("}", 1).strip_edges()),
+		"river: with the Parts, the card says to use the controls at the west end (%s)" % str(c))
+	_check(wt is Vector3 and ((wt as Vector3).distance_to(spot) < 1.0 or (wt as Vector3).distance_to(leg) < 1.0), "river: the beam leads to the bridge controls (%s, controls %s)" % [str(wt), str(spot)])
+	await _shot("river_repair")
+	await _reload("river, bridge to repair", func() -> Dictionary: return {"fixed": Bellford.bridge_fixed(), "west": (Bellford.inst.totals["west"] as Vector2i).x if Bellford.active() else -1, "parts": GameState.get_currency("parts").to_float()})
+	town = Bellford.inst
+	if town == null:
+		_check(false, "river: Bellford after the reload")
+		return false
+	spot = Bellford.repair_spot()
+	# The controls with the interact key.
+	var pad: Vector3 = so.bench_position()
+	var back: Vector3 = pad - spot
+	back = (back - spot.normalized() * back.dot(spot.normalized())).normalized()
+	_stand(spot + back * 1.6, spot)
+	await _frames(6)
+	var pr: String = str(w.call("interact_prompt", p))
+	_check(pr.contains(TranslationServer.translate("E   Repair the Wend Bridge  (%s)").get_slice("(", 0).trim_prefix("E").strip_edges()), "river: the prompt at the controls offers the repair (%s)" % pr)
+	var parts0: float = GameState.get_currency("parts").to_float()
+	_toasts.clear()
+	await _tap("interact")
+	await tree.create_timer(0.8).timeout
+	_check(Bellford.bridge_fixed() and GameState.get_currency("parts").to_float() <= parts0 - float(cost.get("parts", 25.0)) + 0.01, "river: the interact key repairs the bridge and pays its %s Parts (fixed %s, parts %.0f -> %.0f)" % [str(cost.get("parts", 25)), str(Bellford.bridge_fixed()), parts0, GameState.get_currency("parts").to_float()])
+	_check(_said("Wend Bridge open"), "river: a line says the bridge is open (%s)" % str(_toasts))
+	if not Bellford.bridge_fixed():
+		return false
+	await tree.create_timer(Bellford.POLL_S + 0.5).timeout
+	c = _card()
+	_check(Bellford.crossing_due() and _step_id() in ["wend_west", "wend_east"] and c[0] in [TranslationServer.translate("Clean the west bank"), TranslationServer.translate("Clean the east bank")] and c[3].contains(" / "),
+		"river: then the card asks for both banks, with a count (%s, %s)" % [_step_id(), str(c)])
+	# Both banks to their share: the crew's reports; the game itself calls the banks clean.
+	await _crew_clean(town, "west", town._blocks_needed((town.totals["west"] as Vector2i).y, town.bank_goal()))
+	await _crew_clean(town, "east", town._blocks_needed((town.totals["east"] as Vector2i).y, town.bank_goal()))
+	for k: int in 20:
+		if bool(GameState.flags.get(Bellford.FLAG_BANKS, false)):
+			break
+		await tree.create_timer(0.5).timeout
+	_check(bool(GameState.flags.get(Bellford.FLAG_BANKS, false)) and not Bellford.crossing_due() and _said("Rocket parts recovered from both banks"), "river: both banks cleared, the crossing is done (%s)" % str(_toasts))
+	var river_titles: Array[String] = [TranslationServer.translate("Clean the west bank"), TranslationServer.translate("Clean the east bank"), TranslationServer.translate("Repair the Wend Bridge")]
+	for k: int in 40:  # the card redraws on its own refresh (and may flash the river job's DONE first)
+		if _step_id() == "hub_fly_2" and _card()[0] != "" and _card()[0] not in river_titles and _card()[3] != "DONE":
+			break
+		await tree.create_timer(0.25).timeout
+	return true
+
+
+## [fold] The crew's report for dirty blocks of one Wend bank until `need` of them are clean (as
+## hex3's robot: OrbitCrews.work_cell, then the crew's cell_cleaned).
+static func _crew_clean(town: Bellford, bank: String, need: int) -> void:
+	var crews: OrbitCrews = so.get("crews") as OrbitCrews
+	var cs: SphereCells = so.globe.cells
+	var list: PackedInt32Array = town.west_cells if bank == "west" else town.east_cells
+	var n: int = 0
+	for cell: int in list:
+		if (town.totals[bank] as Vector2i).x + n >= need:
+			break
+		if cs.state[cell] == 5 or (cs.flags[cell] & SphereCells.F_HUB) != 0 or not cs.is_dirty(cell):
+			continue
+		crews.work_cell(cell, 0.0)
+		crews.crew.cell_cleaned.emit(cell)
+		n += 1
+		if n % 8 == 0:
+			await _frames(1)
+	town._measure()
+	print("[walk-home] note: river: the crew cleaned %d %s-bank blocks (%s, need %d)" % [n, bank, str(town.totals[bank]), need])
 
 
 # --- tower2 ----------------------------------------------------------------------------------------
