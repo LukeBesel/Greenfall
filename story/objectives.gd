@@ -599,6 +599,20 @@ func current() -> Dictionary:
 		if not local.is_empty():
 			return _far_card(visit, local)
 	if step < chain.size():
+		if chain[step].get("type") == "robot" and world and world.get("fleet") is SphereFleet:
+			var order: Dictionary = (world.fleet as SphereFleet).bay_orders().get(BotBay.HOME, {})
+			if not order.is_empty() and chain[step].get("key") in ["any", order.type]:
+				var waiting: Dictionary = chain[step].duplicate()
+				var model := tr(str(Economy.robots[order.type].name))
+				waiting["_bay_order"] = order.type
+				if order.left > 0.0:
+					waiting["_assembly"] = 1.0 - float(order.left) / SphereFleet.ASSEMBLY_SECONDS
+					waiting["text"] = "%s · %ds" % [model, ceili(float(order.left))]
+					waiting["desc"] = tr("Building for 1 min. Keep cleaning while you wait.")
+				else:
+					waiting["text"] = tr("Release %s") % model
+					waiting["desc"] = tr("%s ready! Return to the Bot Bay to release it.") % model
+				return waiting
 		if chain[step].get("id") == "shuttle" and ShuttleBuild.building and world:
 			var build := world.get_node_or_null("ShuttleBuild") as ShuttleBuild
 			if build:
@@ -2245,6 +2259,8 @@ func depot_tip() -> String:
 
 
 func step_target(def: Dictionary) -> Dictionary:
+	if def.has("_bay_order") and not def.has("_assembly"):
+		return {"to": "bench", "row": ["bots", "build_" + str(def._bay_order)]}
 	if def.has("_assembly"):
 		return {"to": "", "row": []}
 	if _depot_lift(def):
@@ -3190,7 +3206,7 @@ func _step_price() -> Dictionary:
 
 
 func _price_for(def: Dictionary) -> Dictionary:
-	if def.has("_assembly"):
+	if def.has("_assembly") or def.has("_bay_order"):
 		return {}
 	if def.get("bank", "") == "repair" and Bellford.active():
 		return Bellford.inst.cost()

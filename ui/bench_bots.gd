@@ -338,6 +338,30 @@ static func opening_row(fleet: Fleet, requested: Array, first_open: bool = true)
 	return requested
 
 
+static func _assembly_row(item: Dictionary, fleet: SphereFleet, bay: BotBay, rid: String) -> void:
+	var order: Dictionary = fleet.bay_orders().get(bay.key, {})
+	if order.is_empty():
+		item.table.append([_tr("Build time"), _tr("%ds") % int(SphereFleet.ASSEMBLY_SECONDS)])
+		item.act = func() -> bool: return fleet.start_order(bay, rid)
+		return
+	item.price = {}
+	item.reason = ""
+	item.requires = ""
+	var left := ceili(float(order.left))
+	var model := _tr(str(Economy.robots[order.type].name))
+	item.desc = _tr("Building for 1 min. Keep cleaning while you wait.") if left > 0 else _tr("%s ready! Return to the Bot Bay to release it.") % model
+	item.table = [[model, _tr("%ds") % left if left else _tr("Ready")]]
+	if rid == order.type and left == 0:
+		item.state = "ready"
+		item.action = _tr("Release %s") % model if fleet.join_crew(rid) != "" else _tr("Crew full · Refund order")
+		item.act = func() -> bool: return fleet.release_order(bay, rid)
+	else:
+		item.state = "busy"
+		item.tag = _tr("%ds") % left if left else model
+		item.action = ""
+		item.erase("act")
+
+
 static func rows(fleet: Fleet, build_at: Callable) -> Array:
 	var out: Array = []
 	if fleet == null:
@@ -387,6 +411,8 @@ static func rows(fleet: Fleet, build_at: Callable) -> Array:
 			if full and Research.robot_unlocked(rid):
 				# Display the cause directly. A filled job has no price shortfall.
 				item.merge({"state": "busy", "tag": _tr("Full").to_upper(), "desc": why, "requires": "", "action": ""}, true)
+			if fleet is SphereFleet and build_at.is_valid() and build_at.get_object() is BotBay:
+				_assembly_row(item, fleet, build_at.get_object(), rid)
 			out.append(item)
 		# Tiers (only for types you have).
 		if n > 0:

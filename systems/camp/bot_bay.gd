@@ -33,6 +33,7 @@ var screen: UpgradesScreen
 var _anchor: Node3D
 var _shell: MeshInstance3D
 var _pad: MeshInstance3D
+var _order_sign: Label3D
 var _busy_t: float = 0.0
 var _check_t: float = 0.0
 
@@ -224,10 +225,36 @@ func flash_build() -> void:
 	YardArt.set_powered(_pad, true)
 
 
+func _refresh_order_sign() -> void:
+	var fleet := world.get("fleet") as SphereFleet if world else null
+	var order: Dictionary = fleet.bay_orders().get(key, {}) if fleet else {}
+	if order.is_empty():
+		if _order_sign:
+			_order_sign.hide()
+		return
+	if not _order_sign:
+		_order_sign = Label3D.new()
+		_order_sign.name = "Assembly"
+		_order_sign.font_size = 48
+		_order_sign.pixel_size = 0.004
+		_order_sign.outline_size = 12
+		_order_sign.outline_modulate = Color("#092130")
+		_order_sign.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		_order_sign.position.y = 2.97
+		_order_sign.visibility_range_end = 45.0
+		add_child(_order_sign)
+	var model := tr(str(Economy.robots[order.type].name))
+	var seconds := ceili(float(order.left))
+	_order_sign.modulate = Color("#91f5ff") if seconds else Color("#95ffbd")
+	_order_sign.text = "%s · %02d:%02d" % [model, seconds / 60, seconds % 60] if seconds else tr("Release %s") % model
+	_order_sign.show()
+
+
 func _process(delta: float) -> void:
 	_check_t += delta
 	if _check_t >= 0.5:  # the state is the truth (a load, a dev jump): stand when built
 		_check_t = 0.0
+		_refresh_order_sign()
 		if visible != built(key):
 			_show(built(key))
 	if _busy_t > 0.0:

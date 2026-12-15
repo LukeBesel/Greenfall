@@ -367,6 +367,70 @@ func test_the_wave_uses_the_clear_side_of_the_view_without_moving_the_camera() -
 	assert_gt(bay.rollout_direction(lumi).x, 0.5, "a tight view leaves one visible side")
 
 
+func test_paid_bay_waits_for_release_and_survives_continue() -> void:
+	var old := [GameState.flags, GameState.stats, GameState.currencies]
+	GameState.flags = {"bench_tier": 2, "research": {"done": [Research.robot_requirement("scoopie")]}}
+	GameState.stats = {}
+	var crew: SphereCrew = _world().crew
+	var yard := RolloutYard.new()
+	add_child_autofree(yard)
+	var fleet := SphereFleet.new()
+	yard.fleet = fleet
+	fleet.world = yard
+	fleet.crew = crew
+	yard.add_child(fleet)
+	GameState.currencies = {"cubes": fleet.build_cost("scoopie"), "parts": fleet.build_parts("scoopie").add_f(14.0)}
+	var frame := SphereGrid.frame(_g.centers[100])
+	var bay := BotBay.new()
+	yard.add_child(bay)
+	bay.setup(yard)
+	bay.global_transform = Transform3D(frame * Basis(Vector3.UP, -PI * 0.5),
+		crew.focus.global_position + frame * Vector3(8.0, 0.0, 7.6))
+	_home_crew(yard, crew)
+	var button := func() -> Dictionary:
+		for item: Dictionary in BenchBots.rows(fleet, bay.build_point):
+			if item.id == "build_scoopie":
+				return item
+		return {}
+	var start: Dictionary = button.call()
+	assert_true(start.act.call())
+	assert_eq(fleet.count("scoopie"), 0)
+	assert_eq(button.call().state, "busy")
+	assert_false(fleet.start_order(bay, "scoopie"))
+	var objective: Objectives = autofree(Objectives.new())
+	objective.world = yard
+	var steps: Array = Economy.read_json(Objectives.PATH)["objectives"]
+	objective.chain = steps.filter(func(d: Dictionary) -> bool: return d.id == "robot")
+	objective.revealed = true
+	fleet.advance_orders(27.0)
+	bay._refresh_order_sign()
+	assert_true(bay._order_sign.text.ends_with("00:33"))
+	assert_true(objective.current().has("_assembly"))
+	assert_eq(objective.step_price(), {})
+	GameState.flags = JSON.parse_string(JSON.stringify(GameState.flags))
+	fleet.advance_orders(32.0)
+	assert_false(fleet.release_order(bay, "scoopie"))
+	fleet.advance_orders(1.0)
+	fleet.advance_orders(60.0)
+	assert_eq(fleet.count("scoopie"), 0, "waits on the pad")
+	bay._refresh_order_sign()
+	assert_false(bay._order_sign.text.contains("00:"))
+	assert_eq(objective.step_target(objective.current()).row, ["bots", "build_scoopie"])
+	assert_eq(objective.step_price(), {})
+	var ready: Dictionary = button.call()
+	assert_eq(ready.state, "ready")
+	assert_true(ready.act.call())
+	assert_false(ready.act.call())
+	bay._refresh_order_sign()
+	assert_false(bay._order_sign.visible)
+	assert_eq(fleet.count("scoopie"), 1)
+	assert_eq(GameState.get_currency("cubes").to_float(), 0.0)
+	assert_almost_eq(GameState.get_currency("parts").to_float(), 14.0, 0.001)
+	GameState.flags = old[0]
+	GameState.stats = old[1]
+	GameState.currencies = old[2]
+
+
 func test_paid_first_hire_leaves_the_real_bay_and_its_prompt_stays_clear(side: float = use_parameters([-1.0, 1.0])) -> void:
 	var old := [GameState.flags, GameState.stats, GameState.currencies]
 	GameState.flags = {"bench_tier": 2, "research": {"done": [Research.robot_requirement("scoopie")]}}

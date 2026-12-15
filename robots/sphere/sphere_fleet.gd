@@ -55,7 +55,58 @@ func _refresh_stat(stat: String) -> void:
 			(u["bot"] as SphereBot).speed = speed
 
 
+const ASSEMBLY_SECONDS := 60.0
+
+
+# One paid order per physical Bay. Keep it with planet flags so streaming
+# out a yard or closing the Bay screen cannot drop its order.
+func bay_orders() -> Dictionary:
+	return GameState.flags.get("bay_orders_" + PlanetSteps.planet(), {})
+
+
+func start_order(bay: BotBay, rid: String) -> bool:
+	if not crew or bay.world != world or not BotBay.built(bay.key) or not can_build(rid):
+		return false
+	var orders := bay_orders()
+	if orders.has(bay.key):
+		return false
+	var cost := {"parts": build_parts(rid).to_float(), "cubes": build_cost(rid).to_float()}
+	if not GameState.spend_all(cost):
+		return false
+	orders[bay.key] = {"type": rid, "paid": cost, "left": ASSEMBLY_SECONDS}
+	GameState.flags["bay_orders_" + PlanetSteps.planet()] = orders
+	bay.flash_build()
+	EventBus.toast.emit(tr("Building for 1 min. Keep cleaning while you wait."), "reward")
+	return true
+
+
+func advance_orders(delta: float) -> void:
+	for order: Dictionary in bay_orders().values():
+		if order.left <= 0.0:
+			continue
+		order.left = maxf(0.0, float(order.left) - delta)
+		if order.left == 0.0:
+			EventBus.toast.emit(tr("%s ready! Return to the Bot Bay to release it.") % tr(str(Economy.robots[order.type].name)), "story")
+
+
+func release_order(bay: BotBay, rid: String) -> bool:
+	var orders := bay_orders()
+	var order: Dictionary = orders.get(bay.key, {})
+	if not crew or bay.world != world or order.get("type") != rid or order.left > 0.0:
+		return false
+	var role := join_crew(rid)
+	orders.erase(bay.key)
+	# An automatic build or crew reassignment can fill the last slot.
+	if role == "":
+		for id: String in order.paid:
+			GameState.refund_currency(id, BigNum.from_float(float(order.paid[id])))
+		return true
+	return _roll_out(rid, bay.build_point(), role) != null
+
+
 func _process(_delta: float) -> void:
+	if crew:
+		advance_orders(_delta)
 	if not GameState.parts.is_empty():
 		RobotParts.fold_items()  # as the flat Fleet; the [bots] table is the crew's
 
@@ -97,6 +148,10 @@ func build(type_id: String, at: Vector3) -> Robot:
 	var job := join_crew(type_id)
 	GameState.spend("parts", build_parts(type_id))
 	GameState.spend("cubes", build_cost(type_id))
+	return _roll_out(type_id, at, job)
+
+
+func _roll_out(type_id: String, at: Vector3, job: String) -> Robot:
 	var cell: int = crew.grid.cell_at(at) if at != Vector3.ZERO else crew.depot_of(crew.hub_cell)
 	var rname := crew.generated_name(NAMES[randi() % NAMES.size()], randi() % 100, true)
 	# Match the actual Bay that sold this worker. Its cell centre can be
