@@ -6,6 +6,7 @@ extends RefCounted
 ## and the lamp says "close", though the walk there is hundreds of metres.
 ## Here the same formula takes the walking distance: a search over land blocks (water is state 5)
 ## from Lumi's block, bounded by the detector's own range, with straight legs at both ends.
+## Where the straight line is dry the two readings are the same number.
 ##
 ## Nothing here is called by the game. docs/fable/F116.md lists the three lines of wiring.
 
@@ -91,6 +92,9 @@ func walk_to_part(part: int, pos: Vector3, dist: Dictionary) -> float:
 	var here := grid.cell_at_exact(pos)
 	if pc == here or (pc in grid.neighbors(here) and walkable(pc)):
 		return straight
+	# A dry straight line is the walk: block-to-block steps would only overstate it.
+	if dry_line(pos, field.part_pos[part], here):
+		return straight
 	var best := INF
 	var r := grid.radius_m
 	# Reach the part's block, or a land neighbour of it, then a straight last leg.
@@ -101,6 +105,17 @@ func walk_to_part(part: int, pos: Vector3, dist: Dictionary) -> float:
 		if dist.has(e) and walkable(e):
 			best = minf(best, float(dist[e]) + _m(grid.centers[e] * r, field.part_pos[part]))
 	return maxf(best, straight)
+
+
+## Whether the straight line from a to b stays on land (sampled every 2 m).
+func dry_line(a: Vector3, b: Vector3, hint: int) -> bool:
+	var steps := clampi(ceili(a.distance_to(b) * 0.5), 1, 64)
+	var cell := hint
+	for i: int in range(1, steps + 1):
+		cell = grid.walk(a.lerp(b, float(i) / steps).normalized(), cell)
+		if not walkable(cell):
+			return false
+	return true
 
 
 ## The proposed choice and reading: the unfound part with the shortest walk, strength from the walk.
