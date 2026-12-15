@@ -565,6 +565,7 @@ func _draw() -> void:
 			panels.append({"name": "look", "rect": box, "text_w": w})
 			draw_string(_font, box.position + Vector2(8, 19), line, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, UITheme.CREAM)
 
+	_draw_flag_controls()
 	_draw_navigation(cam, surf, crew)
 
 
@@ -580,10 +581,7 @@ func _draw_navigation(cam: Camera3D, surf: SphereSurface, crew: SphereCrew) -> v
 		draw_arc(spot, 10, 0, TAU, 32, Color.CYAN, 2.0, true)
 		for axis: Vector2 in [Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT, Vector2.UP]:
 			draw_line(spot + axis * 6, spot + axis * 14, Color.WHITE, 2.5, true)
-	var objectives := crew.world.get("objectives") as Objectives
-	if not objectives or not objectives.waypoint or objectives.guide_off():
-		return
-	var target: Variant = objectives.waypoint.command_target()
+
 	var avoid: Array[Rect2] = []
 	for panel: Dictionary in panels:
 		avoid.append(panel.rect.grow(14))
@@ -591,8 +589,13 @@ func _draw_navigation(cam: Camera3D, surf: SphereSurface, crew: SphereCrew) -> v
 	if hud:
 		for r: Rect2 in hud.guide_panels():
 			avoid.append(r.grow(14))
+	_draw_flag(cam, surf, here, spot, avoid)
+	var objectives := crew.world.get("objectives") as Objectives
+	if not objectives or not objectives.waypoint or objectives.guide_off():
+		return
+	var target: Variant = objectives.waypoint.command_target()
 	var home := Waypoint.home_site(crew.world.get("orbit") as SliceOrbit)
-	if home != Vector3.ZERO and OrbitUp.ground_dist(here, home) >= 65.0 and (
+	if home != Vector3.ZERO and OrbitUp.ground_dist(here, home) >= Waypoint.HOME_GOAL_M and (
 			not target is Vector3 or OrbitUp.ground_dist(target, home) >= 24.0):
 		var slot := Waypoint.Badge.home_slot(Rect2(Vector2.ZERO, size), avoid)
 		var toward := Waypoint.home_direction(here, home, cam.global_basis)
@@ -735,3 +738,57 @@ func _draw_coverage(cam: Camera3D, surf: SphereSurface) -> void:
 	if not lines.is_empty():
 		draw_multiline(lines, Color(0.0, 0.85, 1.0, 0.17), 6.0, true)
 		draw_multiline(lines, Color(0.36, 0.97, 1.0, 0.89), 1.4, true)
+
+
+const FLAG := Color("#d99bff")
+
+
+func _draw_flag_controls() -> void:
+	var binding := cmd.pin_control(cmd.using_pad)
+	if not binding:
+		return
+	var key := PadGlyphs.event_name(binding) if cmd.using_pad else Settings.event_label(binding)
+	var label := tr("%s  ·  Set waypoint") % key
+	if Waypoint.personal_point() != Vector3.ZERO:
+		if cmd.using_pad:
+			label = tr("%s  ·  Move flag or mark it again to clear") % key
+		else:
+			label = tr("%s  ·  Move waypoint     Shift + %s  ·  Clear") % [key, key]
+	var width := _font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x + 28
+	var box := Rect2(Vector2(size.x - width - 20, size.y - 56), Vector2(width, 34))
+	draw_style_box(_box, box)
+	_text(box.get_center() + Vector2(0,5), label, 15, FLAG, true)
+	panels.append({"name": "flag", "rect": box, "text_w": width - 28})
+
+
+func _draw_flag(cam: Camera3D, surf: SphereSurface, here: Vector3, spot: Variant, avoid: Array[Rect2]) -> void:
+	var point := Waypoint.personal_point()
+	if point == Vector3.ZERO:
+		return
+	var frame := Rect2(Vector2.ZERO, size).grow(-48)
+	var covered := cmd.in_signal(cmd.pin_cell())
+	var projected: Variant = screen_of(cam, surf, point) if covered else null
+	var local := cam.to_local(point)
+	var direction := Vector2(local.x, -local.y)
+	if spot is Vector2 and frame.has_point(spot):
+		var tangent := (point - here).slide(surf.up_at(here))
+		direction = Vector2(tangent.dot(cam.global_basis.x), -tangent.dot(cam.global_basis.y))
+	if direction.is_zero_approx():
+		direction = Vector2.UP
+	var at := route_pin(frame, spot, projected, direction, covered)
+	var edge := projected == null or not frame.has_point(projected)
+	at = Waypoint.Badge.clear_position(at, frame, avoid)
+	if not at.is_finite():
+		return
+	var centre := at - Vector2(0, 15)
+	draw_circle(centre, 13, Waypoint.Badge.INK, true, -1, true)
+	draw_arc(centre, 13, 0, TAU, 32, FLAG, 1.5, true)
+	draw_line(centre + Vector2(-5,-7), centre + Vector2(-5,7), FLAG, 2, true)
+	draw_colored_polygon(PackedVector2Array([centre + Vector2(-5,-7), centre + Vector2(7,-3), centre + Vector2(-5,1)]), FLAG)
+	draw_circle(at, 3, FLAG, true, -1, true)
+	if edge:
+		var tip := direction.normalized()
+		var side := tip.orthogonal() * 5
+		draw_colored_polygon(PackedVector2Array([centre + tip * 16 + side, centre + tip * 24, centre + tip * 16 - side]), FLAG)
+	_text(at + Vector2(0, 21), Waypoint.Badge.distance_text(OrbitUp.ground_dist(here, point)), 15, FLAG, true)
+	avoid.append(Rect2(at - Vector2(55, 54), Vector2(110, 106)))

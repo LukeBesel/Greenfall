@@ -279,3 +279,30 @@ func test_homebound_bearings_share_the_house_unless_a_turn_is_needed() -> void:
 	assert_true(Waypoint.same_heading(179, -179))
 	assert_true(Waypoint.same_heading(-2, 1))
 	assert_false(Waypoint.same_heading(45, 90))
+
+
+func test_convoy_counts_group_by_role_across_north() -> void:
+	var nav := Waypoint.Badge.Navigator.new()
+	add_child_autofree(nav)
+	nav.contacts.assign([Vector2(359, 0.4), Vector2(1, 0.6), Vector2(0, 0.7), Vector2(34, 0.8)])
+	nav.roles.assign(["haul", "haul", "clean", "haul"])
+	var groups := nav.groups()
+	assert_eq(groups.size(), 3)
+	assert_eq(groups[0].n, 2)
+	assert_eq(groups[0].role, "haul")
+	assert_eq(groups[1].n, 1)
+	assert_eq(groups[1].role, "clean")
+	nav.heading = 180.0
+	assert_true(nav.groups().is_empty())
+
+
+func test_personal_pin_round_trip_and_removal() -> void:
+	var old := Waypoint.personal_point()
+	var pin := Vector3(1500.5, -4, 101)
+	Waypoint.set_personal(pin)
+	assert_eq(Waypoint.personal_point(), pin)
+	Waypoint.set_personal(Vector3.INF)
+	assert_eq(Waypoint.personal_point(), pin)
+	Waypoint.set_personal(Vector3.ZERO)
+	assert_eq(Waypoint.personal_point(), Vector3.ZERO)
+	Waypoint.set_personal(old)

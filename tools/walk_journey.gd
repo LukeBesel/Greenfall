@@ -60,6 +60,10 @@ static func run_dev(so: SliceOrbit) -> void:
 		return
 	_ground(so)
 	await _before(so)
+	if DevHooks.has("walk-journey-compass"):
+		await _compass(so)
+		tree.quit(0 if _fails.is_empty() else 1)
+		return
 	var trip := await walk_there(so)
 	if not trip.get("arrived", false):
 		print("%s FAIL %s" % [TAG, "; ".join(_fails)])
@@ -144,7 +148,8 @@ static func _before(so: SliceOrbit) -> void:
 	var pr: Array = ob.progress()
 	_check(str(pr[1]).ends_with("km") and float(pr[0]) < 0.05, "the card counts the way: '%s' (%.2f)" % [pr[1], float(pr[0])])
 	print("%s   the card: '%s' / '%s' / %s" % [TAG, ob.texts(def)[0], ob.texts(def)[1] if ob.texts(def).size() > 1 else "", str(pr)])
-	await _shot(tree, "0_card")
+	if not DevHooks.has("walk-journey-compass"):
+		await _shot(tree, "0_card")
 
 
 ## 3. The walk, W/A/S/D toward the beam. Returns {secs, walked_m, snags}.
@@ -590,7 +595,10 @@ static func _flat(p: Patch, v: Vector3) -> Vector3:
 static func _shot(tree: SceneTree, name: String) -> void:
 	if not DevHooks.has("walk-journey-shots"):
 		return
-	await RenderingServer.frame_post_draw
+	if DevHooks.has("walk-journey-compass"):
+		RenderingServer.force_draw()
+	else:
+		await RenderingServer.frame_post_draw
 	DevHooks.save_viewport("%s_%s.png" % [DevHooks.get_s("walk-journey-shots", "screenshots/journey/j"), name])
 
 
@@ -651,3 +659,38 @@ static func _clip(so: SliceOrbit) -> void:
 		await RenderingServer.frame_post_draw
 		DevHooks.save_viewport("%s_rocket_%04d.png" % [pre, f])
 	print("%s clip: rocket built %s, standing %s" % [TAG, Hub.rocket_built(), os_.rocket_spot.visible])
+
+
+## --walk-journey-compass with --walk-journey stages a turn outside the yard.
+## Add --walk-journey-shots=/absolute/prefix for HUD captures with a renderer.
+static func _compass(so: SliceOrbit) -> void:
+	var tree: SceneTree = so.w.get_tree()
+	var ob: Objectives = so.w.get("objectives")
+	var p: Patch = so.w.get("patch")
+	var home := so.sites.sm.pad_xf(0).origin
+	var pad := so.sites.sm.pad_xf(_site(so)).origin
+	var at := home.normalized().slerp(pad.normalized(), 105.0 / OrbitUp.ground_dist(home, pad))
+	WalkTravel._stand(so, p, at * so.globe.terrain.R, pad)
+	so.cam.snap()
+	await WalkTravel._wait(tree, 2.0)
+	var bar := ob.waypoint._nav
+	_check(so.has_node("NightFerry") and so.has_node("UsbClues") and so.sites.has_node("ScrapBeetles"), "Verdance exploration encounters loaded")
+	var previous_pin := Waypoint.personal_point()
+	Waypoint.set_personal(home + SphereGrid.frame(home).x * 125.0)
+	var headings: Array[float] = []
+	for i: int in 3:
+		if i:
+			so.cam.add_yaw(PI * 0.5)
+			so.cam.snap()
+		for frame: int in 6:
+			await tree.process_frame
+		headings.append(bar.heading)
+		print(TAG, " navigator ", i, " ", bar.get_global_rect(), " ", bar.heading, " ", bar.home, " ", bar.home_angle, " ", bar.destination, " ", bar.route_angle)
+		_check(not bar.personal.is_empty(), "personal flag has a distance")
+		_check(bar.is_visible_in_tree(), "navigator appears during walk")
+		_check(bar.home != "" and bar.destination.contains("Garden Row"), "home and destination visible")
+		var hud: HUD = so.w.get("hud")
+		_check(not bar.get_global_rect().intersects(hud.corner_rect()), "goal stays clear")
+		await _shot(tree, "compass_%d" % i)
+	Waypoint.set_personal(previous_pin)
+	_check(absf(wrapf(headings[2] - headings[0], -180, 180)) > 150, "compass follows the camera through a half turn")

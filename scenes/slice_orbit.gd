@@ -696,6 +696,10 @@ func _build_yard_systems() -> void:
 	BuildBudget.lap("yard:ia")
 	await BuildBudget.check("yard:ia")  # [v5load]
 	w.set("interactables", ia)
+	if sites and sites.sm and sites.sm.planet_id == "verdance":
+		preload("res://planet/sites/scrap_beetles.gd").attach(sites, w.get("patch"))
+		preload("res://systems/usb_clues.gd").attach(self)
+		preload("res://systems/field_relics.gd").attach(self)
 	var ev := WorldEvents.new()  # world events + the cleaning streak (systems/events.gd)
 	ev.name = "WorldEvents"
 	ev.world = w

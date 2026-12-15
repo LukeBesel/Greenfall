@@ -253,7 +253,7 @@ func _process(delta: float) -> void:
 			var panels: Array[Rect2] = []
 			if hud is HUD:
 				panels = hud.guide_panels()
-			var space := Badge.Navigator.slot(get_viewport().get_visible_rect(), panels)
+			var space := Badge.Navigator.slot(get_viewport().get_visible_rect(), panels, personal_point() != Vector3.ZERO)
 			if has and command_target() is Vector3:
 				_track_route(p.global_position, command_target(), hud as HUD)
 			_track_home(orb, p.global_position, hud as HUD)
@@ -504,6 +504,13 @@ func _track_nav(orb: SliceOrbit, here: Vector3, space: Rect2, has: bool, delta: 
 	if _nav.home != "" and _nav.destination != "" and home_goal(_target, home_site(orb)):
 		if same_heading(_nav.home_angle, _nav.route_angle):
 			_nav.destination = ""
+	_nav.personal = ""
+	var pin := personal_point()
+	if pin != Vector3.ZERO:
+		var metres := OrbitUp.ground_dist(here, pin)
+		if metres > NEAR_M:
+			_nav.personal_angle = Badge.Navigator.angle(home_direction(here, pin, cam.global_basis))
+			_nav.personal = Badge.distance_text(metres)
 	_nav.scan(orb.crews.crew if orb.crews else null, here, cam.global_basis, delta)
 	_nav.show()
 	_nav.queue_redraw()
@@ -511,3 +518,24 @@ func _track_nav(orb: SliceOrbit, here: Vector3, space: Rect2, has: bool, delta: 
 
 static func same_heading(a: float, b: float) -> bool:
 	return absf(wrapf(a - b, -180.0, 180.0)) < 6.0
+
+
+## One player pin per planet. Store numbers so save files survive JSON round trips.
+static func set_personal(point: Vector3) -> void:
+	if not point.is_finite():
+		return
+	var key := "map_pin_" + str(Homeward.current_planet())
+	if point == Vector3.ZERO:
+		GameState.flags.erase(key)
+	else:
+		GameState.flags[key] = [point.x, point.y, point.z]
+
+
+static func personal_point() -> Vector3:
+	var data: Variant = GameState.flags.get("map_pin_" + str(Homeward.current_planet()))
+	if data is Array and data.size() == 3:
+		for v: Variant in data:
+			if not (v is float or v is int) or not is_finite(float(v)):
+				return Vector3.ZERO
+		return Vector3(data[0], data[1], data[2])
+	return Vector3.ZERO

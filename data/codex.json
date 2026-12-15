@@ -6,6 +6,7 @@
     {"id": "robots", "name": "Robots", "icon": "bot"},
     {"id": "shards", "name": "Memory Shards", "icon": "book"},
     {"id": "landmarks", "name": "Landmarks", "icon": "map"},
+    {"id": "relics", "name": "Trail Finds", "icon": "map"},
     {"id": "animals", "name": "Animals", "icon": "leaf"},
     {"id": "frontiers", "name": "Frontiers", "icon": "map"},
     {"id": "homeward", "name": "Homeward", "icon": "map"},

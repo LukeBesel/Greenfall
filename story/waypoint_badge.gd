@@ -223,6 +223,8 @@ class Navigator extends Control:
 	var heading := 0.0
 	var destination := ""
 	var home := ""
+	var personal := ""
+	var personal_angle := 0.0
 	var route_angle := 0.0
 	var home_angle := 0.0
 	var contacts: Array[Vector2] = []
@@ -231,16 +233,17 @@ class Navigator extends Control:
 
 	const RANGE_M := 55.0
 
-	static func slot(view: Rect2, avoid: Array[Rect2]) -> Rect2:
+	static func slot(view: Rect2, avoid: Array[Rect2], with_pin := false) -> Rect2:
+		var depth := 106 if with_pin else 84
 		var middle := view.get_center().x
 		var half := minf(310.0, view.size.x * 0.31)
 		var top := view.position.y + 6.0
 		for panel: Rect2 in avoid:
-			if panel.has_area() and panel.end.y > top and panel.position.y < top + 84:
+			if panel.has_area() and panel.end.y > top and panel.position.y < top + depth:
 				half = minf(half, maxf(panel.position.x - middle, middle - panel.end.x) - 8.0)
 		if half < 130 or view.size.y < 92:
 			return Rect2()
-		return Rect2(middle - half, top, half * 2, 84)
+		return Rect2(middle - half, top, half * 2, depth)
 
 	static func angle(direction: Vector2) -> float:
 		return rad_to_deg(atan2(direction.x, -direction.y))
@@ -297,52 +300,92 @@ class Navigator extends Control:
 				var label: String = CARDINALS[degree / 90] if cardinal else str(degree)
 				_text(font, label, x, 37 if cardinal else 35, 18 if cardinal else 13, Color(1, 1, 1, fade))
 		draw_colored_polygon(PackedVector2Array([Vector2(mid-5,0),Vector2(mid+5,0),Vector2(mid,6)]), SKY)
-		var occupied: Array[float] = []
+		_draw_contacts(font)
+		var used: Array[Rect2] = []
+		var icons: Array[float] = []
+		if destination != "":
+			_pin(font, route_angle, destination, "goal", used, icons)
+		if home != "":
+			_pin(font, home_angle, home, "home", used, icons)
+		if personal != "":
+			_pin(font, personal_angle, personal, "pin", used, icons)
+
+	# Keep unlike roles separate even when a convoy shares a heading.
+	func groups() -> Array[Dictionary]:
+		var result: Array[Dictionary] = []
 		for i: int in contacts.size():
 			var a := wrapf(contacts[i].x - heading, -180.0, 180.0)
 			if absf(a) > HALF_ARC:
 				continue
-			var x := bearing_x(a)
-			if destination != "" and absf(x - bearing_x(route_angle)) < 16:
-				continue
-			if home != "" and absf(x - bearing_x(home_angle)) < 16:
-				continue
-			var clear := true
-			for other: float in occupied:
-				if absf(other - x) < 10:
-					clear = false
+			var found := false
+			for group: Dictionary in result:
+				if group.role == roles[i] and absf(group.angle - a) <= 5.0:
+					group.n += 1
+					group.angle += (a - group.angle) / group.n
+					group.distance = minf(group.distance, contacts[i].y)
+					found = true
 					break
-			if clear:
-				var dot := Vector2(x, 17)
-				var tint := BotBadge.role_color(roles[i])
-				draw_circle(dot, 6, DARK, true, -1, true)
-				draw_circle(dot, 4, Color(tint, 1.0 - contacts[i].y * 0.45), true, -1, true)
-				occupied.append(x)
-				if occupied.size() == 10:
-					break
-		var used := Rect2()
-		if destination != "":
-			used = _pin(font, route_angle, destination, false, used)
-		if home != "":
-			_pin(font, home_angle, home, true, used)
+			if not found:
+				result.append({"role": roles[i], "angle": a, "distance": contacts[i].y, "n": 1})
+		result.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.distance < b.distance)
+		return result
 
-	func _pin(font: Font, a: float, label: String, house: bool, used: Rect2) -> Rect2:
-		var tint := SKY if house else AMBER
+	func _draw_contacts(font: Font) -> void:
+		var occupied: Array[float] = []
+		for group: Dictionary in groups():
+			var tint := BotBadge.role_color(group.role)
+			for shift: float in [0.0, 17.0, -17.0, 34.0, -34.0]:
+				var x := bearing_x(group.angle) + shift
+				if x < 10 or x > size.x - 10:
+					continue
+				if destination != "" and absf(x - bearing_x(route_angle)) < 19:
+					continue
+				if home != "" and absf(x - bearing_x(home_angle)) < 19:
+					continue
+				if personal != "" and absf(x - bearing_x(personal_angle)) < 19:
+					continue
+				var clear := true
+				for other: float in occupied:
+					if absf(other - x) < 16:
+						clear = false
+						break
+				if not clear:
+					continue
+				var dot := Vector2(x, 8 if group.n > 1 else 16)
+				draw_circle(dot, 6, DARK, true, -1, true)
+				draw_circle(dot, 4, Color(tint, 1.0 - group.distance * 0.45), true, -1, true)
+				if group.n > 1:
+					_text(font, str(group.n), x, 23, 12, tint)
+				occupied.append(x)
+				break
+			if occupied.size() == 10:
+				break
+
+	func _pin(font: Font, a: float, label: String, kind: String, used: Array[Rect2], icons: Array[float]) -> void:
+		var house := kind == "home"
+		var tint := Color("#d99bff") if kind == "pin" else (SKY if house else AMBER)
 		var mid := size.x * 0.5
 		var x := bearing_x(a)
-		var w := ceilf(font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x) + 20
+		var joined := false
+		for other: float in icons:
+			if absf(other - x) < 21:
+				joined = true
+		if not joined:
+			icons.append(x)
+		var w := ceilf(font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x) + (34 if joined else 20)
 		var box := Rect2(clampf(x - w * 0.5, 0, size.x - w), 41, w, 20)
-		if used.has_area() and used.grow(3).intersects(box):
+		for row: int in 2:
+			var fits := true
+			for other: Rect2 in used:
+				if other.grow(1).intersects(box):
+					fits = false
+					break
+			if fits:
+				break
 			box.position.y += 22
+		used.append(box)
 		var c := Vector2(x, box.position.y + 10)
-		var icon := Vector2(x, 14)
-		var joined := house and destination != "" and absf(x - bearing_x(route_angle)) < 21
-		if joined:
-			icon = Vector2(box.position.x + 10, c.y)
-			box.size.x += 14
-			if box.end.x > size.x:
-				box.position.x -= 14
-				icon.x -= 14
+		var icon := Vector2(box.position.x + 10, c.y) if joined else Vector2(x, 14)
 		draw_rect(box, Color(DARK, 0.86))
 		if not joined:
 			draw_circle(icon, 14, Color(tint, 0.19), true, -1, true)
@@ -352,11 +395,13 @@ class Navigator extends Control:
 			var side := signf(a)
 			var end := Vector2(mid + side * (mid - 2), icon.y)
 			draw_polyline(PackedVector2Array([end+Vector2(-side*4,-5),end,end+Vector2(-side*4,5)]),tint,2,true)
-		if house:
+		if kind == "pin":
+			draw_line(icon + Vector2(-4, -6), icon + Vector2(-4, 7), tint, 2, true)
+			draw_colored_polygon(PackedVector2Array([icon+Vector2(-4,-6),icon+Vector2(7,-3),icon+Vector2(-4,1)]), tint)
+		elif house:
 			draw_polyline(PackedVector2Array([icon+Vector2(-7,0),icon+Vector2(0,-6),icon+Vector2(7,0)]),tint,2,true)
 			draw_polyline(PackedVector2Array([icon+Vector2(-5,0),icon+Vector2(-5,5),icon+Vector2(5,5),icon+Vector2(5,0)]),tint,2,true)
 		else:
 			draw_polyline(PackedVector2Array([icon+Vector2.LEFT*7,icon+Vector2.UP*7,icon+Vector2.RIGHT*7,icon+Vector2.DOWN*7,icon+Vector2.LEFT*7]),tint,2,true)
 			draw_circle(icon,2,Color.WHITE)
 		_text(font,label,box.get_center().x + (7 if joined else 0),c.y+5,14,tint)
-		return box

@@ -122,12 +122,12 @@ msgstr "Mapa"
 msgid "Lens view"
 msgstr "Visão de lente"
 
-#: autoload/Settings.gd:20 systems/codex.gd:141 systems/homeward_director.gd:519
+#: autoload/Settings.gd:20 systems/codex.gd:143 systems/homeward_director.gd:519
 #: ui/codex_screen.gd:18 ui/pause_menu.gd:92
 msgid "Codex"
 msgstr "Códice"
 
-#: autoload/Settings.gd:20 systems/codex.gd:141 systems/tunes.gd:743
+#: autoload/Settings.gd:20 systems/codex.gd:143 systems/tunes.gd:743
 #: ui/extras_panel.gd:283 ui/fabricator_panel.gd:305
 msgid "Pause"
 msgstr "Pausa"
@@ -714,7 +714,7 @@ msgstr "Desenterre peças ou ache-as no lixo."
 msgid "The bridge controls are on your side. The crew can cross once you fix it."
 msgstr "Os controles da ponte estão do seu lado. Depois do conserto, a equipe pode atravessar."
 
-#: planet/bellford/bellford.gd:334 planet/bellford/bellford.gd:461
+#: planet/bellford/bellford.gd:334 planet/bellford/bellford.gd:501
 msgid "Clean the west bank"
 msgstr "Limpe a margem oeste"
 
@@ -742,11 +742,11 @@ msgstr "Atravesse a ponte, Lumi. A equipe pode trazer os fardos de volta."
 msgid "Let your crew handle heavy junk or buy Lift Strength II at the workbench."
 msgstr "Deixe o lixo pesado para a equipe ou compre Força de elevação II na bancada."
 
-#: planet/bellford/bellford.gd:466
+#: planet/bellford/bellford.gd:506
 msgid "E   Repair the Wend Bridge  (%s)"
 msgstr "E   Consertar a Ponte Wend  (%s)"
 
-#: planet/bellford/bellford.gd:488
+#: planet/bellford/bellford.gd:528
 msgid "Wend Bridge open. Your crew can cross now."
 msgstr "Ponte Wend aberta. Sua equipe já pode atravessar."
 
@@ -1014,6 +1014,14 @@ msgstr "Primeiro melhore o foguete"
 #: planet/sites/orbit_sites.gd:434
 msgid "%s site"
 msgstr "Local: %s"
+
+#: planet/sites/scrap_beetles.gd:95
+msgid "Hold %s to toss scrap  ·  %d/2"
+msgstr ""
+
+#: planet/sites/scrap_beetles.gd:116
+msgid "Scrap beetle cleared! +%d parts"
+msgstr ""
 
 #: planet/sites/sphere_water.gd:423
 msgid "The water... I can see the bottom. Lumi, there's something moving down there."
@@ -1496,7 +1504,7 @@ msgstr "Ainda não."
 msgid "Crew shuttle"
 msgstr "Transporte de robôs"
 
-#: robots/fabricator/bot_fabricator.gd:522 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:615
+#: robots/fabricator/bot_fabricator.gd:522 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:689
 #: tools/ui_audit_run.gd:515
 msgid "On my way to work."
 msgstr "A caminho do trabalho."
@@ -1675,7 +1683,7 @@ msgstr "Seus robôs vão trabalhar aqui primeiro."
 msgid "Drag to a work hex."
 msgstr "Arraste até uma área de trabalho."
 
-#: robots/sphere/command_overlay.gd:312 robots/sphere/sphere_command.gd:607
+#: robots/sphere/command_overlay.gd:312 robots/sphere/sphere_command.gd:681
 msgid "This robot is busy."
 msgstr "Este robô está ocupado."
 
@@ -1702,6 +1710,18 @@ msgstr "Pressione %s para enviar o robô mais próximo"
 #: robots/sphere/command_overlay.gd:346
 msgid "%s · Next job"
 msgstr "%s · Próxima tarefa"
+
+#: robots/sphere/command_overlay.gd:751
+msgid "%s  ·  Set waypoint"
+msgstr ""
+
+#: robots/sphere/command_overlay.gd:754
+msgid "%s  ·  Move flag or mark it again to clear"
+msgstr ""
+
+#: robots/sphere/command_overlay.gd:756
+msgid "%s  ·  Move waypoint     Shift + %s  ·  Clear"
+msgstr ""
 
 #: robots/sphere/crew_ride.gd:151 tools/walk_opening_drive.gd:472
 msgid "Pick up a robot here"
@@ -1860,35 +1880,47 @@ msgid_plural "Your robots here cleaned %d hexes and earned %s."
 msgstr[0] "Seus robôs daqui limparam %d hexágono e ganharam %s."
 msgstr[1] "Seus robôs daqui limparam %d hexágonos e ganharam %s."
 
-#: robots/sphere/sphere_command.gd:63
+#: robots/sphere/sphere_command.gd:67
 msgid "Out of signal. Move closer or upgrade the Signal Tower."
 msgstr "Sem sinal. Chegue mais perto ou melhore a torre de sinal."
 
-#: robots/sphere/sphere_command.gd:136
+#: robots/sphere/sphere_command.gd:140
 msgid "Paint a zone first."
 msgstr "Marque uma área primeiro."
 
-#: robots/sphere/sphere_command.gd:141
+#: robots/sphere/sphere_command.gd:145
 msgid "No robots for this job here yet."
 msgstr "Ainda não há robôs para essa tarefa aqui."
 
-#: robots/sphere/sphere_command.gd:146
+#: robots/sphere/sphere_command.gd:150
 msgid "All robots for this job are already assigned."
 msgstr "Todos os robôs dessa tarefa já foram designados."
 
-#: robots/sphere/sphere_command.gd:146
+#: robots/sphere/sphere_command.gd:150
 msgid "At least one robot works a zone. Erase the paint to call none."
 msgstr "A área precisa de pelo menos um robô. Apague a marcação para liberar todos."
 
-#: robots/sphere/sphere_command.gd:619
+#: robots/sphere/sphere_command.gd:464
+msgid "Waypoint cleared."
+msgstr ""
+
+#: robots/sphere/sphere_command.gd:471
+msgid "Point at a block to set a waypoint."
+msgstr ""
+
+#: robots/sphere/sphere_command.gd:480
+msgid "Follow the violet flag on your compass."
+msgstr ""
+
+#: robots/sphere/sphere_command.gd:693
 msgid "Already assigned."
 msgstr "Já recebeu a tarefa."
 
-#: robots/sphere/sphere_command.gd:621
+#: robots/sphere/sphere_command.gd:695
 msgid "Pick a block with work for this robot."
 msgstr "Escolha uma quadra com trabalho para este robô."
 
-#: robots/sphere/sphere_command.gd:623
+#: robots/sphere/sphere_command.gd:697
 msgid "No available robot can reach this block."
 msgstr "Nenhum robô livre consegue chegar aqui."
 
@@ -1936,11 +1968,11 @@ msgstr "E   Consertar a bancada"
 msgid "E   Open the workbench"
 msgstr "E   Abrir a bancada"
 
-#: scenes/slice_orbit.gd:1228
+#: scenes/slice_orbit.gd:1232
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "Melhorias precisam de uma bancada. Volte para a base."
 
-#: scenes/slice_orbit.gd:1328 systems/camp/camp.gd:256
+#: scenes/slice_orbit.gd:1332 systems/camp/camp.gd:256
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "Bancada consertada! Aperte %s nela para comprar melhorias."
 
@@ -3072,36 +3104,36 @@ msgstr "Em algum lugar debaixo do lixo."
 msgid "Found on the planet it belongs to."
 msgstr "Encontrado no planeta ao qual pertence."
 
-#: systems/codex.gd:142
+#: systems/codex.gd:144
 msgid "You found %s! The Codex keeps your discoveries. Open it with %s."
 msgstr "Você encontrou %s! O códice guarda suas descobertas. Abra com %s."
 
-#: systems/codex.gd:237 ui/codex_screen.gd:465
+#: systems/codex.gd:239 ui/codex_screen.gd:465
 msgid "Old Town"
 msgstr "Cidade Velha"
 
-#: systems/codex.gd:241 ui/codex_screen.gd:465
+#: systems/codex.gd:243 ui/codex_screen.gd:465
 msgid "Wilderness bases"
 msgstr "Bases selvagens"
 
-#: systems/codex.gd:241
+#: systems/codex.gd:243
 msgid " · often %s"
 msgstr " · muitas vezes %s"
 
-#: systems/codex.gd:249 systems/codex.gd:250 systems/codex.gd:251
+#: systems/codex.gd:251 systems/codex.gd:252 systems/codex.gd:253
 #: ui/codex_screen.gd:465 data/codex.json:categories[frontiers].name
 msgid "Frontiers"
 msgstr "Fronteiras"
 
-#: systems/codex.gd:251
+#: systems/codex.gd:253
 msgid " · %s"
 msgstr " · %s"
 
-#: systems/codex.gd:253 ui/codex_screen.gd:465
+#: systems/codex.gd:255 ui/codex_screen.gd:465
 msgid "Other worlds"
 msgstr "Outros mundos"
 
-#: systems/codex.gd:254 ui/codex_screen.gd:465
+#: systems/codex.gd:256 ui/codex_screen.gd:465
 msgid "Anywhere"
 msgstr "Em qualquer lugar"
 
@@ -3389,6 +3421,62 @@ msgstr "Era esse o sinal: um esconderijo com uma peça rara. %s"
 #: systems/events.gd:1139
 msgid "The signal faded. The part is still down there; the detector will find it."
 msgstr "O sinal sumiu. A peça continua lá embaixo; o detector vai achar."
+
+#: systems/field_relics.gd:18
+msgid "Night ferry binoculars"
+msgstr ""
+
+#: systems/field_relics.gd:19
+msgid "Look for mint lights about 110 m from Landing Yard on the Garden Row road."
+msgstr ""
+
+#: systems/field_relics.gd:20
+msgid "The pilot watched for falling stars between sailings. Juno fitted the lenses and gained 40 m of signal. Follow the road to the 285 m mark for the pilot’s fare box."
+msgstr ""
+
+#: systems/field_relics.gd:21
+msgid "Last fare box"
+msgstr ""
+
+#: systems/field_relics.gd:22
+msgid "About 285 m from Landing Yard, on the other side of the Garden Row road."
+msgstr ""
+
+#: systems/field_relics.gd:23
+msgid "The last passenger paid with 30 spare Parts. They’re yours now. The pilot left a radio 475 m from Landing Yard, back on the binoculars’ side."
+msgstr ""
+
+#: systems/field_relics.gd:24
+msgid "Fog radio"
+msgstr ""
+
+#: systems/field_relics.gd:25
+msgid "Look beside the Garden Row road about 475 m from Landing Yard."
+msgstr ""
+
+#: systems/field_relics.gd:26
+msgid "One click for open water. Two for home. The ferry’s echo coil now lets Lumi sense Parts from 5 m farther away."
+msgstr ""
+
+#: systems/field_relics.gd:83
+msgid "E   Recover %s"
+msgstr ""
+
+#: systems/field_relics.gd:97
+msgid "Juno fitted the lenses! +40 m of signal. Find the fare box 285 m from home."
+msgstr ""
+
+#: systems/field_relics.gd:98
+msgid "+30 Parts! Look for the fog radio 475 m from home on the Garden Row road."
+msgstr ""
+
+#: systems/field_relics.gd:99
+msgid "Echo coil fitted! +5 m to your Parts scanner. Read Trail Finds in the Codex."
+msgstr ""
+
+#: systems/field_relics.gd:126
+msgid "Follow the mint light to recover the %s."
+msgstr ""
 
 #: systems/homeward.gd:243
 msgid "Wake %d old bases on %s to level %d (%d so far)"
@@ -4090,6 +4178,26 @@ msgstr "Uma música de antes do desastre! Juno toca seus CDs."
 #: systems/tunes.gd:752
 msgid "Replay or switch songs"
 msgstr "Repetir ou trocar de música"
+
+#: systems/usb_clues.gd:112
+msgid "A USB drive! Follow the pink glow for a CD clue."
+msgstr ""
+
+#: systems/usb_clues.gd:147
+msgid "E   Read USB drive"
+msgstr ""
+
+#: systems/usb_clues.gd:159
+msgid "USB clue! Find “%s” at %s."
+msgstr ""
+
+#: systems/usb_clues.gd:161
+msgid "Follow Juno’s pin and clean the block."
+msgstr ""
+
+#: systems/usb_clues.gd:163
+msgid "Your map pin stays put."
+msgstr ""
 
 #: systems/camp/bot_bay.gd:95 ui/hud.gd:915
 msgid "E   open the Bot Bay"
@@ -9505,6 +9613,10 @@ msgstr "Fragmentos de memória"
 #: data/codex.json:categories[landmarks].name
 msgid "Landmarks"
 msgstr "Marcos"
+
+#: data/codex.json:categories[relics].name
+msgid "Trail Finds"
+msgstr ""
 
 #: data/codex.json:categories[animals].name
 msgid "Animals"

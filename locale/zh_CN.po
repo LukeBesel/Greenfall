@@ -122,12 +122,12 @@ msgstr "地图"
 msgid "Lens view"
 msgstr "透镜视图"
 
-#: autoload/Settings.gd:20 systems/codex.gd:141 systems/homeward_director.gd:519
+#: autoload/Settings.gd:20 systems/codex.gd:143 systems/homeward_director.gd:519
 #: ui/codex_screen.gd:18 ui/pause_menu.gd:92
 msgid "Codex"
 msgstr "图鉴"
 
-#: autoload/Settings.gd:20 systems/codex.gd:141 systems/tunes.gd:743
+#: autoload/Settings.gd:20 systems/codex.gd:143 systems/tunes.gd:743
 #: ui/extras_panel.gd:283 ui/fabricator_panel.gd:305
 msgid "Pause"
 msgstr "暂停"
@@ -714,7 +714,7 @@ msgstr "挖出零件，或者在垃圾里找。"
 msgid "The bridge controls are on your side. The crew can cross once you fix it."
 msgstr "桥的控制台在你这边。修好桥，队员们就能过河了。"
 
-#: planet/bellford/bellford.gd:334 planet/bellford/bellford.gd:461
+#: planet/bellford/bellford.gd:334 planet/bellford/bellford.gd:501
 msgid "Clean the west bank"
 msgstr "清理西岸"
 
@@ -742,11 +742,11 @@ msgstr "过桥吧，露米。队员们能把压缩包运回来。"
 msgid "Let your crew handle heavy junk or buy Lift Strength II at the workbench."
 msgstr "把重型垃圾交给队员，或在工作台购买二级起重力。"
 
-#: planet/bellford/bellford.gd:466
+#: planet/bellford/bellford.gd:506
 msgid "E   Repair the Wend Bridge  (%s)"
 msgstr "E   修理Wend 桥（%s）"
 
-#: planet/bellford/bellford.gd:488
+#: planet/bellford/bellford.gd:528
 msgid "Wend Bridge open. Your crew can cross now."
 msgstr "Wend 桥已通行。你的队伍可以过桥了。"
 
@@ -1012,6 +1012,14 @@ msgstr "先升级火箭"
 #: planet/sites/orbit_sites.gd:434
 msgid "%s site"
 msgstr "%s地点"
+
+#: planet/sites/scrap_beetles.gd:95
+msgid "Hold %s to toss scrap  ·  %d/2"
+msgstr ""
+
+#: planet/sites/scrap_beetles.gd:116
+msgid "Scrap beetle cleared! +%d parts"
+msgstr ""
 
 #: planet/sites/sphere_water.gd:423
 msgid "The water... I can see the bottom. Lumi, there's something moving down there."
@@ -1493,7 +1501,7 @@ msgstr "还不行。"
 msgid "Crew shuttle"
 msgstr "机器人班车"
 
-#: robots/fabricator/bot_fabricator.gd:522 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:615
+#: robots/fabricator/bot_fabricator.gd:522 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:689
 #: tools/ui_audit_run.gd:515
 msgid "On my way to work."
 msgstr "正在去干活的路上。"
@@ -1671,7 +1679,7 @@ msgstr "你的机器人会先在这里干活。"
 msgid "Drag to a work hex."
 msgstr "拖到需要工作的地块上。"
 
-#: robots/sphere/command_overlay.gd:312 robots/sphere/sphere_command.gd:607
+#: robots/sphere/command_overlay.gd:312 robots/sphere/sphere_command.gd:681
 msgid "This robot is busy."
 msgstr "这个机器人正忙。"
 
@@ -1698,6 +1706,18 @@ msgstr "按下%s派出最近的机器人"
 #: robots/sphere/command_overlay.gd:346
 msgid "%s · Next job"
 msgstr "%s · 下一项任务"
+
+#: robots/sphere/command_overlay.gd:751
+msgid "%s  ·  Set waypoint"
+msgstr ""
+
+#: robots/sphere/command_overlay.gd:754
+msgid "%s  ·  Move flag or mark it again to clear"
+msgstr ""
+
+#: robots/sphere/command_overlay.gd:756
+msgid "%s  ·  Move waypoint     Shift + %s  ·  Clear"
+msgstr ""
 
 #: robots/sphere/crew_ride.gd:151 tools/walk_opening_drive.gd:472
 msgid "Pick up a robot here"
@@ -1851,35 +1871,47 @@ msgid "Your robots here cleaned %d hex and earned %s."
 msgid_plural "Your robots here cleaned %d hexes and earned %s."
 msgstr[0] "这里的机器人清理了 %d 个六角格，赚了 %s。"
 
-#: robots/sphere/sphere_command.gd:63
+#: robots/sphere/sphere_command.gd:67
 msgid "Out of signal. Move closer or upgrade the Signal Tower."
 msgstr "超出信号范围。靠近一点或升级信号塔。"
 
-#: robots/sphere/sphere_command.gd:136
+#: robots/sphere/sphere_command.gd:140
 msgid "Paint a zone first."
 msgstr "先标记一个区域。"
 
-#: robots/sphere/sphere_command.gd:141
+#: robots/sphere/sphere_command.gd:145
 msgid "No robots for this job here yet."
 msgstr "这里还没有能做这项工作的机器人。"
 
-#: robots/sphere/sphere_command.gd:146
+#: robots/sphere/sphere_command.gd:150
 msgid "All robots for this job are already assigned."
 msgstr "所有能做这项工作的机器人都已分配。"
 
-#: robots/sphere/sphere_command.gd:146
+#: robots/sphere/sphere_command.gd:150
 msgid "At least one robot works a zone. Erase the paint to call none."
 msgstr "每个区域至少需要一个机器人。擦掉标记就能撤回所有机器人。"
 
-#: robots/sphere/sphere_command.gd:619
+#: robots/sphere/sphere_command.gd:464
+msgid "Waypoint cleared."
+msgstr ""
+
+#: robots/sphere/sphere_command.gd:471
+msgid "Point at a block to set a waypoint."
+msgstr ""
+
+#: robots/sphere/sphere_command.gd:480
+msgid "Follow the violet flag on your compass."
+msgstr ""
+
+#: robots/sphere/sphere_command.gd:693
 msgid "Already assigned."
 msgstr "已分配任务。"
 
-#: robots/sphere/sphere_command.gd:621
+#: robots/sphere/sphere_command.gd:695
 msgid "Pick a block with work for this robot."
 msgstr "请为这个机器人选择有活可干的街区。"
 
-#: robots/sphere/sphere_command.gd:623
+#: robots/sphere/sphere_command.gd:697
 msgid "No available robot can reach this block."
 msgstr "空闲的机器人都无法到达这个街区。"
 
@@ -1927,11 +1959,11 @@ msgstr "E   修理工作台"
 msgid "E   Open the workbench"
 msgstr "E   打开工作台"
 
-#: scenes/slice_orbit.gd:1228
+#: scenes/slice_orbit.gd:1232
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "升级需要工作台。回基地去吧。"
 
-#: scenes/slice_orbit.gd:1328 systems/camp/camp.gd:256
+#: scenes/slice_orbit.gd:1332 systems/camp/camp.gd:256
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "工作台修好了！在它旁边按 %s 购买升级。"
 
@@ -3063,36 +3095,36 @@ msgstr "在垃圾下面的某个地方。"
 msgid "Found on the planet it belongs to."
 msgstr "在它所属的星球上找到。"
 
-#: systems/codex.gd:142
+#: systems/codex.gd:144
 msgid "You found %s! The Codex keeps your discoveries. Open it with %s."
 msgstr "你发现了%s！图鉴会记下你的发现。用%s打开图鉴。"
 
-#: systems/codex.gd:237 ui/codex_screen.gd:465
+#: systems/codex.gd:239 ui/codex_screen.gd:465
 msgid "Old Town"
 msgstr "老城区"
 
-#: systems/codex.gd:241 ui/codex_screen.gd:465
+#: systems/codex.gd:243 ui/codex_screen.gd:465
 msgid "Wilderness bases"
 msgstr "荒野基地"
 
-#: systems/codex.gd:241
+#: systems/codex.gd:243
 msgid " · often %s"
 msgstr " · 常见于%s"
 
-#: systems/codex.gd:249 systems/codex.gd:250 systems/codex.gd:251
+#: systems/codex.gd:251 systems/codex.gd:252 systems/codex.gd:253
 #: ui/codex_screen.gd:465 data/codex.json:categories[frontiers].name
 msgid "Frontiers"
 msgstr "边境"
 
-#: systems/codex.gd:251
+#: systems/codex.gd:253
 msgid " · %s"
 msgstr " · %s"
 
-#: systems/codex.gd:253 ui/codex_screen.gd:465
+#: systems/codex.gd:255 ui/codex_screen.gd:465
 msgid "Other worlds"
 msgstr "其他世界"
 
-#: systems/codex.gd:254 ui/codex_screen.gd:465
+#: systems/codex.gd:256 ui/codex_screen.gd:465
 msgid "Anywhere"
 msgstr "任何地方"
 
@@ -3380,6 +3412,62 @@ msgstr "原来是这个信号：一个藏着稀有零件的储藏点。%s"
 #: systems/events.gd:1139
 msgid "The signal faded. The part is still down there; the detector will find it."
 msgstr "信号消失了。零件还在下面；探测器会找到它的。"
+
+#: systems/field_relics.gd:18
+msgid "Night ferry binoculars"
+msgstr ""
+
+#: systems/field_relics.gd:19
+msgid "Look for mint lights about 110 m from Landing Yard on the Garden Row road."
+msgstr ""
+
+#: systems/field_relics.gd:20
+msgid "The pilot watched for falling stars between sailings. Juno fitted the lenses and gained 40 m of signal. Follow the road to the 285 m mark for the pilot’s fare box."
+msgstr ""
+
+#: systems/field_relics.gd:21
+msgid "Last fare box"
+msgstr ""
+
+#: systems/field_relics.gd:22
+msgid "About 285 m from Landing Yard, on the other side of the Garden Row road."
+msgstr ""
+
+#: systems/field_relics.gd:23
+msgid "The last passenger paid with 30 spare Parts. They’re yours now. The pilot left a radio 475 m from Landing Yard, back on the binoculars’ side."
+msgstr ""
+
+#: systems/field_relics.gd:24
+msgid "Fog radio"
+msgstr ""
+
+#: systems/field_relics.gd:25
+msgid "Look beside the Garden Row road about 475 m from Landing Yard."
+msgstr ""
+
+#: systems/field_relics.gd:26
+msgid "One click for open water. Two for home. The ferry’s echo coil now lets Lumi sense Parts from 5 m farther away."
+msgstr ""
+
+#: systems/field_relics.gd:83
+msgid "E   Recover %s"
+msgstr ""
+
+#: systems/field_relics.gd:97
+msgid "Juno fitted the lenses! +40 m of signal. Find the fare box 285 m from home."
+msgstr ""
+
+#: systems/field_relics.gd:98
+msgid "+30 Parts! Look for the fog radio 475 m from home on the Garden Row road."
+msgstr ""
+
+#: systems/field_relics.gd:99
+msgid "Echo coil fitted! +5 m to your Parts scanner. Read Trail Finds in the Codex."
+msgstr ""
+
+#: systems/field_relics.gd:126
+msgid "Follow the mint light to recover the %s."
+msgstr ""
 
 #: systems/homeward.gd:243
 msgid "Wake %d old bases on %s to level %d (%d so far)"
@@ -4067,6 +4155,26 @@ msgstr "这是灾难前的歌！Juno能播放你的光盘。"
 #: systems/tunes.gd:752
 msgid "Replay or switch songs"
 msgstr "重播或切歌"
+
+#: systems/usb_clues.gd:112
+msgid "A USB drive! Follow the pink glow for a CD clue."
+msgstr ""
+
+#: systems/usb_clues.gd:147
+msgid "E   Read USB drive"
+msgstr ""
+
+#: systems/usb_clues.gd:159
+msgid "USB clue! Find “%s” at %s."
+msgstr ""
+
+#: systems/usb_clues.gd:161
+msgid "Follow Juno’s pin and clean the block."
+msgstr ""
+
+#: systems/usb_clues.gd:163
+msgid "Your map pin stays put."
+msgstr ""
 
 #: systems/camp/bot_bay.gd:95 ui/hud.gd:915
 msgid "E   open the Bot Bay"
@@ -9477,6 +9585,10 @@ msgstr "记忆碎片"
 #: data/codex.json:categories[landmarks].name
 msgid "Landmarks"
 msgstr "地标"
+
+#: data/codex.json:categories[relics].name
+msgid "Trail Finds"
+msgstr ""
 
 #: data/codex.json:categories[animals].name
 msgid "Animals"

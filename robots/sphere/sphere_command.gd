@@ -42,11 +42,15 @@ func refresh_signal(delta: float) -> void:
 	var sm := orbit.globe.site_manager
 	var cell := grid.cell_at(surface.up_at(crew.focus.global_position))
 	var tier := SignalTower.tier()
-	var stamp := [cell, tier, sm.built.duplicate(), sm.levels.duplicate()]
+	var lenses := Codex.is_unlocked("relics:lenses")
+	var stamp := [cell, tier, lenses, sm.built.duplicate(), sm.levels.duplicate()]
 	if coverage and _network.grid == grid and stamp == _last_signal:
 		return
 	_last_signal = stamp
 	_network = SignalNetwork.new(grid)
+	if lenses:
+		for i: int in _network.lumi_m.size():
+			_network.lumi_m[i] += 40.0
 	coverage = _network.mask(SignalNetwork.bases_from_sites(sm), grid.centers[cell], tier)
 	signal_edges = coverage.perimeter()
 
@@ -191,6 +195,7 @@ func view_hub() -> int:
 
 func _ready() -> void:
 	Settings.changed.connect(cancel_stroke)
+	Settings.changed.connect(func() -> void: _pin_controls.clear())
 	var cl := CanvasLayer.new()
 	cl.layer = 4  # [v7look] under the HUD (5): the overlay's shade dims the world, never the HUD
 	add_child(cl)
@@ -317,6 +322,7 @@ func _process(_delta: float) -> void:
 	beyond_signal = false
 	if on != _was_command:
 		_was_command = on
+		_pin_controls.clear()
 		_pointer_delta = Vector2.ZERO
 		if on:
 			using_pad = Settings.last_input_pad
@@ -364,7 +370,7 @@ func _over_controls(at: Vector2) -> bool:
 	if overlay == null:
 		return false
 	for panel: Dictionary in overlay.panels:
-		if panel.name in ["card", "hints"] and (panel.rect as Rect2).has_point(at):
+		if panel.name in ["card", "hints", "flag"] and (panel.rect as Rect2).has_point(at):
 			return true
 	return _count_button(at) != 0
 
@@ -425,6 +431,57 @@ func _drag_map(at: Vector2) -> void:
 	cam.pan_command(shift.normalized(), shift.length() * span / (height * 1.2))
 
 
+# Looking for key conflicts involves every action. Do it once per input
+# device until the player rebinds controls or opens Command again.
+var _pin_controls := {}
+
+
+func pin_control(pad: bool) -> InputEvent:
+	if not _pin_controls.has(pad):
+		_pin_controls[pad] = pin_binding(pad)
+	return _pin_controls[pad]
+
+
+## Juno's flag has no effect on worker orders. Leave a rebound control alone.
+static func pin_binding(pad: bool) -> InputEvent:
+	if pad:
+		var up := Settings._joy(JOY_BUTTON_DPAD_UP)
+		return up if Settings.find_conflict("tool_scoop", up).is_empty() else null
+	for key: Key in [KEY_R, KEY_T, KEY_Y, KEY_O, KEY_L]:
+		var ev := Settings._key(key)
+		if Settings.find_conflict("", ev).is_empty():
+			return ev
+	return null
+
+
+func pin_cell() -> int:
+	var p := Waypoint.personal_point()
+	return grid.cell_at(surface.up_at(p)) if grid and surface and p != Vector3.ZERO else -1
+
+
+func _clear_pin() -> void:
+	Waypoint.set_personal(Vector3.ZERO)
+	dispatch_hint = tr("Waypoint cleared.")
+	_hint_left = 2.0
+	Audio.play("focus", 1.2, -10.0)
+
+
+func _set_pin(cell: int) -> void:
+	if not grid or not surface or cell < 0 or cell >= grid.cell_count():
+		_count_refused(tr("Point at a block to set a waypoint."))
+		return
+	if not in_signal(cell):
+		_count_refused(signal_hint())
+		return
+	if pin_cell() == cell:
+		_clear_pin()
+		return
+	Waypoint.set_personal(surface.ground(grid.centers[cell]))
+	dispatch_hint = tr("Follow the violet flag on your compass.")
+	_hint_left = 2.0
+	Audio.play("focus", 1.2, -10.0)
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not input_enabled or not is_active() or not cam.input_enabled:
 		cancel_stroke()
@@ -442,6 +499,23 @@ func _unhandled_input(event: InputEvent) -> void:
 		# Leave Cmd+V, Cmd+C and other shortcuts alone. A modifier can
 		# be a tool binding itself. Always process stroke releases above.
 		if (event.ctrl_pressed or event.meta_pressed or event.alt_pressed) and KeyNames.code_of(event) not in [KEY_CTRL, KEY_META, KEY_ALT]:
+			return
+	if (event is InputEventKey or event is InputEventJoypadButton) and event.pressed:
+		var pad := event is InputEventJoypadButton
+		var key := pin_control(pad)
+		if key and Settings.same_event(event, key):
+			if not cam.camera or not is_inside_tree():
+				return
+			get_viewport().set_input_as_handled()
+			if _map_pressed or _paint != 0 or _pad_paint != 0:
+				return
+			using_pad = pad
+			if event is InputEventKey and event.shift_pressed:
+				_clear_pin()
+				return
+			var aim := _aim_point(cam.get_viewport())
+			if centered() or not _over_controls(aim):
+				_set_pin(pick_cell(cam.camera, aim, surface, grid))
 			return
 	if _map_pressed:
 		if event is InputEventMouseMotion:

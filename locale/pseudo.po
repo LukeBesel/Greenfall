@@ -119,12 +119,12 @@ msgstr "[Màþ ~]"
 msgid "Lens view"
 msgstr "[Ļéñš vîéŵ ~]"
 
-#: autoload/Settings.gd:20 systems/codex.gd:141 systems/homeward_director.gd:519
+#: autoload/Settings.gd:20 systems/codex.gd:143 systems/homeward_director.gd:519
 #: ui/codex_screen.gd:18 ui/pause_menu.gd:92
 msgid "Codex"
 msgstr "[Çôðéx ~]"
 
-#: autoload/Settings.gd:20 systems/codex.gd:141 systems/tunes.gd:743
+#: autoload/Settings.gd:20 systems/codex.gd:143 systems/tunes.gd:743
 #: ui/extras_panel.gd:283 ui/fabricator_panel.gd:305
 msgid "Pause"
 msgstr "[Þàûšé ~]"
@@ -711,7 +711,7 @@ msgstr "[Ðîĝ ûþ þàŕţš, ôŕ ƒîñð ţĥém îñ ţŕàšĥ. ~~~~~~~~
 msgid "The bridge controls are on your side. The crew can cross once you fix it."
 msgstr "[Ţĥé bŕîðĝé çôñţŕôļš àŕé ôñ ýôûŕ šîðé. Ţĥé çŕéŵ çàñ çŕôšš ôñçé ýôû ƒîx îţ. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: planet/bellford/bellford.gd:334 planet/bellford/bellford.gd:461
+#: planet/bellford/bellford.gd:334 planet/bellford/bellford.gd:501
 msgid "Clean the west bank"
 msgstr "[Çļéàñ ţĥé ŵéšţ bàñķ ~~~~]"
 
@@ -739,11 +739,11 @@ msgstr "[Çŕôšš ţĥé bŕîðĝé, Ļûmî. Ýôûŕ çŕéŵ çàñ bŕî�
 msgid "Let your crew handle heavy junk or buy Lift Strength II at the workbench."
 msgstr "[Ļéţ ýôûŕ çŕéŵ ĥàñðļé ĥéàvý ĵûñķ ôŕ bûý Ļîƒţ Šţŕéñĝţĥ ÎÎ àţ ţĥé ŵôŕķbéñçĥ. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: planet/bellford/bellford.gd:466
+#: planet/bellford/bellford.gd:506
 msgid "E   Repair the Wend Bridge  (%s)"
 msgstr "E   [Ŕéþàîŕ ţĥé Ŵéñð Bŕîðĝé  (%s) ~~~~~~~]"
 
-#: planet/bellford/bellford.gd:488
+#: planet/bellford/bellford.gd:528
 msgid "Wend Bridge open. Your crew can cross now."
 msgstr "[Ŵéñð Bŕîðĝé ôþéñ. Ýôûŕ çŕéŵ çàñ çŕôšš ñôŵ. ~~~~~~~~~~~~]"
 
@@ -1011,6 +1011,14 @@ msgstr "[Ûþĝŕàðé ţĥé ŕôçķéţ ƒîŕšţ ~~~~~]"
 #: planet/sites/orbit_sites.gd:434
 msgid "%s site"
 msgstr "[%s šîţé ~]"
+
+#: planet/sites/scrap_beetles.gd:95
+msgid "Hold %s to toss scrap  ·  %d/2"
+msgstr "[Ĥôļð %s ţô ţôšš šçŕàþ  ·  %d/2 ~~~~~~~]"
+
+#: planet/sites/scrap_beetles.gd:116
+msgid "Scrap beetle cleared! +%d parts"
+msgstr "[Šçŕàþ bééţļé çļéàŕéð! +%d þàŕţš ~~~~~~~~]"
 
 #: planet/sites/sphere_water.gd:423
 msgid "The water... I can see the bottom. Lumi, there's something moving down there."
@@ -1493,7 +1501,7 @@ msgstr "[Ñôţ ýéţ. ~]"
 msgid "Crew shuttle"
 msgstr "[Çŕéŵ šĥûţţļé ~]"
 
-#: robots/fabricator/bot_fabricator.gd:522 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:615
+#: robots/fabricator/bot_fabricator.gd:522 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:689
 #: tools/ui_audit_run.gd:515
 msgid "On my way to work."
 msgstr "[Ôñ mý ŵàý ţô ŵôŕķ. ~~~]"
@@ -1672,7 +1680,7 @@ msgstr "[Ýôûŕ ŕôbôţš ŵîļļ ŵôŕķ ĥéŕé ƒîŕšţ. ~~~~~~~~~]"
 msgid "Drag to a work hex."
 msgstr "[Ðŕàĝ ţô à ŵôŕķ ĥéx. ~~~~]"
 
-#: robots/sphere/command_overlay.gd:312 robots/sphere/sphere_command.gd:607
+#: robots/sphere/command_overlay.gd:312 robots/sphere/sphere_command.gd:681
 msgid "This robot is busy."
 msgstr "[Ţĥîš ŕôbôţ îš bûšý. ~~~~]"
 
@@ -1699,6 +1707,18 @@ msgstr "[Çļîçķ %s ţô šéñð ţĥé ñéàŕéšţ ŕôbôţ ~~~~~~~~~]"
 #: robots/sphere/command_overlay.gd:346
 msgid "%s · Next job"
 msgstr "[%s · Ñéxţ ĵôb ~~]"
+
+#: robots/sphere/command_overlay.gd:751
+msgid "%s  ·  Set waypoint"
+msgstr "[%s  ·  Šéţ ŵàýþôîñţ ~~~~]"
+
+#: robots/sphere/command_overlay.gd:754
+msgid "%s  ·  Move flag or mark it again to clear"
+msgstr "[%s  ·  Môvé ƒļàĝ ôŕ màŕķ îţ àĝàîñ ţô çļéàŕ ~~~~~~~~~~~~]"
+
+#: robots/sphere/command_overlay.gd:756
+msgid "%s  ·  Move waypoint     Shift + %s  ·  Clear"
+msgstr "[%s  ·  Môvé ŵàýþôîñţ     Šĥîƒţ + %s  ·  Çļéàŕ ~~~~~~~~~~~~~]"
 
 #: robots/sphere/crew_ride.gd:151 tools/walk_opening_drive.gd:472
 msgid "Pick up a robot here"
@@ -1857,35 +1877,47 @@ msgid_plural "Your robots here cleaned %d hexes and earned %s."
 msgstr[0] "[Ýôûŕ ŕôbôţš ĥéŕé çļéàñéð %d ĥéx àñð éàŕñéð %s. ~~~~~~~~~~~~~]"
 msgstr[1] "[Ýôûŕ ŕôbôţš ĥéŕé çļéàñéð %d ĥéxéš àñð éàŕñéð %s. ~~~~~~~~~~~~~~]"
 
-#: robots/sphere/sphere_command.gd:63
+#: robots/sphere/sphere_command.gd:67
 msgid "Out of signal. Move closer or upgrade the Signal Tower."
 msgstr "[Ôûţ ôƒ šîĝñàļ. Môvé çļôšéŕ ôŕ ûþĝŕàðé ţĥé Šîĝñàļ Ţôŵéŕ. ~~~~~~~~~~~~~~~~]"
 
-#: robots/sphere/sphere_command.gd:136
+#: robots/sphere/sphere_command.gd:140
 msgid "Paint a zone first."
 msgstr "[Þàîñţ à žôñé ƒîŕšţ. ~~~~]"
 
-#: robots/sphere/sphere_command.gd:141
+#: robots/sphere/sphere_command.gd:145
 msgid "No robots for this job here yet."
 msgstr "[Ñô ŕôbôţš ƒôŕ ţĥîš ĵôb ĥéŕé ýéţ. ~~~~~~~~]"
 
-#: robots/sphere/sphere_command.gd:146
+#: robots/sphere/sphere_command.gd:150
 msgid "All robots for this job are already assigned."
 msgstr "[Àļļ ŕôbôţš ƒôŕ ţĥîš ĵôb àŕé àļŕéàðý àššîĝñéð. ~~~~~~~~~~~~~]"
 
-#: robots/sphere/sphere_command.gd:146
+#: robots/sphere/sphere_command.gd:150
 msgid "At least one robot works a zone. Erase the paint to call none."
 msgstr "[Àţ ļéàšţ ôñé ŕôbôţ ŵôŕķš à žôñé. Éŕàšé ţĥé þàîñţ ţô çàļļ ñôñé. ~~~~~~~~~~~~~~~~~~~]"
 
-#: robots/sphere/sphere_command.gd:619
+#: robots/sphere/sphere_command.gd:464
+msgid "Waypoint cleared."
+msgstr "[Ŵàýþôîñţ çļéàŕéð. ~~~]"
+
+#: robots/sphere/sphere_command.gd:471
+msgid "Point at a block to set a waypoint."
+msgstr "[Þôîñţ àţ à bļôçķ ţô šéţ à ŵàýþôîñţ. ~~~~~~~~~]"
+
+#: robots/sphere/sphere_command.gd:480
+msgid "Follow the violet flag on your compass."
+msgstr "[Fôļļôŵ ţĥé vîôļéţ ƒļàĝ ôñ ýôûŕ çômþàšš. ~~~~~~~~~~~]"
+
+#: robots/sphere/sphere_command.gd:693
 msgid "Already assigned."
 msgstr "[Àļŕéàðý àššîĝñéð. ~~~]"
 
-#: robots/sphere/sphere_command.gd:621
+#: robots/sphere/sphere_command.gd:695
 msgid "Pick a block with work for this robot."
 msgstr "[Þîçķ à bļôçķ ŵîţĥ ŵôŕķ ƒôŕ ţĥîš ŕôbôţ. ~~~~~~~~~~]"
 
-#: robots/sphere/sphere_command.gd:623
+#: robots/sphere/sphere_command.gd:697
 msgid "No available robot can reach this block."
 msgstr "[Ñô àvàîļàbļé ŕôbôţ çàñ ŕéàçĥ ţĥîš bļôçķ. ~~~~~~~~~~~]"
 
@@ -1933,11 +1965,11 @@ msgstr "E   [Fîx ţĥé ŵôŕķbéñçĥ ~~~]"
 msgid "E   Open the workbench"
 msgstr "E   [Ôþéñ ţĥé ŵôŕķbéñçĥ ~~~]"
 
-#: scenes/slice_orbit.gd:1228
+#: scenes/slice_orbit.gd:1232
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "[Ûþĝŕàðéš ñééð à ŵôŕķbéñçĥ. Ĥéàð bàçķ ţô ţĥé bàšé. ~~~~~~~~~~~~~~]"
 
-#: scenes/slice_orbit.gd:1328 systems/camp/camp.gd:256
+#: scenes/slice_orbit.gd:1332 systems/camp/camp.gd:256
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "[Ŵôŕķbéñçĥ ƒîxéð! Þŕéšš %s àţ îţ ţô bûý ûþĝŕàðéš. ~~~~~~~~~~~~~~]"
 
@@ -3069,36 +3101,36 @@ msgstr "[Šôméŵĥéŕé ûñðéŕ ţĥé ţŕàšĥ. ~~~~~~]"
 msgid "Found on the planet it belongs to."
 msgstr "[Fôûñð ôñ ţĥé þļàñéţ îţ béļôñĝš ţô. ~~~~~~~~~]"
 
-#: systems/codex.gd:142
+#: systems/codex.gd:144
 msgid "You found %s! The Codex keeps your discoveries. Open it with %s."
 msgstr "[Ýôû ƒôûñð %s! Ţĥé Çôðéx ķééþš ýôûŕ ðîšçôvéŕîéš. Ôþéñ îţ ŵîţĥ %s. ~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/codex.gd:237 ui/codex_screen.gd:465
+#: systems/codex.gd:239 ui/codex_screen.gd:465
 msgid "Old Town"
 msgstr "[Ôļð Ţôŵñ ~]"
 
-#: systems/codex.gd:241 ui/codex_screen.gd:465
+#: systems/codex.gd:243 ui/codex_screen.gd:465
 msgid "Wilderness bases"
 msgstr "[Ŵîļðéŕñéšš bàšéš ~~~]"
 
-#: systems/codex.gd:241
+#: systems/codex.gd:243
 msgid " · often %s"
 msgstr " [· ôƒţéñ %s ~]"
 
-#: systems/codex.gd:249 systems/codex.gd:250 systems/codex.gd:251
+#: systems/codex.gd:251 systems/codex.gd:252 systems/codex.gd:253
 #: ui/codex_screen.gd:465 data/codex.json:categories[frontiers].name
 msgid "Frontiers"
 msgstr "[Fŕôñţîéŕš ~]"
 
-#: systems/codex.gd:251
+#: systems/codex.gd:253
 msgid " · %s"
 msgstr " [· %s]"
 
-#: systems/codex.gd:253 ui/codex_screen.gd:465
+#: systems/codex.gd:255 ui/codex_screen.gd:465
 msgid "Other worlds"
 msgstr "[Ôţĥéŕ ŵôŕļðš ~]"
 
-#: systems/codex.gd:254 ui/codex_screen.gd:465
+#: systems/codex.gd:256 ui/codex_screen.gd:465
 msgid "Anywhere"
 msgstr "[Àñýŵĥéŕé ~]"
 
@@ -3386,6 +3418,62 @@ msgstr "[Ţĥàţ ŵàš ţĥé šîĝñàļ: à šţàšĥ ŵîţĥ à ŕàŕé
 #: systems/events.gd:1139
 msgid "The signal faded. The part is still down there; the detector will find it."
 msgstr "[Ţĥé šîĝñàļ ƒàðéð. Ţĥé þàŕţ îš šţîļļ ðôŵñ ţĥéŕé; ţĥé ðéţéçţôŕ ŵîļļ ƒîñð îţ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: systems/field_relics.gd:18
+msgid "Night ferry binoculars"
+msgstr "[Ñîĝĥţ ƒéŕŕý bîñôçûļàŕš ~~~~~]"
+
+#: systems/field_relics.gd:19
+msgid "Look for mint lights about 110 m from Landing Yard on the Garden Row road."
+msgstr "[Ļôôķ ƒôŕ mîñţ ļîĝĥţš àbôûţ 110 m ƒŕôm Ļàñðîñĝ Ýàŕð ôñ ţĥé Ĝàŕðéñ Ŕôŵ ŕôàð. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: systems/field_relics.gd:20
+msgid "The pilot watched for falling stars between sailings. Juno fitted the lenses and gained 40 m of signal. Follow the road to the 285 m mark for the pilot’s fare box."
+msgstr "[Ţĥé þîļôţ ŵàţçĥéð ƒôŕ ƒàļļîñĝ šţàŕš béţŵééñ šàîļîñĝš. Ĵûñô ƒîţţéð ţĥé ļéñšéš àñð ĝàîñéð 40 m ôƒ šîĝñàļ. Fôļļôŵ ţĥé ŕôàð ţô ţĥé 285 m màŕķ ƒôŕ ţĥé þîļôţ’š ƒàŕé bôx. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: systems/field_relics.gd:21
+msgid "Last fare box"
+msgstr "[Ļàšţ ƒàŕé bôx ~~]"
+
+#: systems/field_relics.gd:22
+msgid "About 285 m from Landing Yard, on the other side of the Garden Row road."
+msgstr "[Àbôûţ 285 m ƒŕôm Ļàñðîñĝ Ýàŕð, ôñ ţĥé ôţĥéŕ šîðé ôƒ ţĥé Ĝàŕðéñ Ŕôŵ ŕôàð. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: systems/field_relics.gd:23
+msgid "The last passenger paid with 30 spare Parts. They’re yours now. The pilot left a radio 475 m from Landing Yard, back on the binoculars’ side."
+msgstr "[Ţĥé ļàšţ þàššéñĝéŕ þàîð ŵîţĥ 30 šþàŕé Þàŕţš. Ţĥéý’ŕé ýôûŕš ñôŵ. Ţĥé þîļôţ ļéƒţ à ŕàðîô 475 m ƒŕôm Ļàñðîñĝ Ýàŕð, bàçķ ôñ ţĥé bîñôçûļàŕš’ šîðé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: systems/field_relics.gd:24
+msgid "Fog radio"
+msgstr "[Fôĝ ŕàðîô ~]"
+
+#: systems/field_relics.gd:25
+msgid "Look beside the Garden Row road about 475 m from Landing Yard."
+msgstr "[Ļôôķ béšîðé ţĥé Ĝàŕðéñ Ŕôŵ ŕôàð àbôûţ 475 m ƒŕôm Ļàñðîñĝ Ýàŕð. ~~~~~~~~~~~~~~~~~~~]"
+
+#: systems/field_relics.gd:26
+msgid "One click for open water. Two for home. The ferry’s echo coil now lets Lumi sense Parts from 5 m farther away."
+msgstr "[Ôñé çļîçķ ƒôŕ ôþéñ ŵàţéŕ. Ţŵô ƒôŕ ĥômé. Ţĥé ƒéŕŕý’š éçĥô çôîļ ñôŵ ļéţš Ļûmî šéñšé Þàŕţš ƒŕôm 5 m ƒàŕţĥéŕ àŵàý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: systems/field_relics.gd:83
+msgid "E   Recover %s"
+msgstr "E   [Ŕéçôvéŕ %s ~]"
+
+#: systems/field_relics.gd:97
+msgid "Juno fitted the lenses! +40 m of signal. Find the fare box 285 m from home."
+msgstr "[Ĵûñô ƒîţţéð ţĥé ļéñšéš! +40 m ôƒ šîĝñàļ. Fîñð ţĥé ƒàŕé bôx 285 m ƒŕôm ĥômé. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: systems/field_relics.gd:98
+msgid "+30 Parts! Look for the fog radio 475 m from home on the Garden Row road."
+msgstr "[+30 Þàŕţš! Ļôôķ ƒôŕ ţĥé ƒôĝ ŕàðîô 475 m ƒŕôm ĥômé ôñ ţĥé Ĝàŕðéñ Ŕôŵ ŕôàð. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: systems/field_relics.gd:99
+msgid "Echo coil fitted! +5 m to your Parts scanner. Read Trail Finds in the Codex."
+msgstr "[Éçĥô çôîļ ƒîţţéð! +5 m ţô ýôûŕ Þàŕţš šçàññéŕ. Ŕéàð Ţŕàîļ Fîñðš îñ ţĥé Çôðéx. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: systems/field_relics.gd:126
+msgid "Follow the mint light to recover the %s."
+msgstr "[Fôļļôŵ ţĥé mîñţ ļîĝĥţ ţô ŕéçôvéŕ ţĥé %s. ~~~~~~~~~~~]"
 
 #: systems/homeward.gd:243
 msgid "Wake %d old bases on %s to level %d (%d so far)"
@@ -4087,6 +4175,26 @@ msgstr "[À šôñĝ ƒŕôm béƒôŕé ţĥé ðîšàšţéŕ! Ĵûñô çà�
 #: systems/tunes.gd:752
 msgid "Replay or switch songs"
 msgstr "[Ŕéþļàý ôŕ šŵîţçĥ šôñĝš ~~~~~]"
+
+#: systems/usb_clues.gd:112
+msgid "A USB drive! Follow the pink glow for a CD clue."
+msgstr "[À ÛŠB ðŕîvé! Fôļļôŵ ţĥé þîñķ ĝļôŵ ƒôŕ à ÇÐ çļûé. ~~~~~~~~~~~~~~]"
+
+#: systems/usb_clues.gd:147
+msgid "E   Read USB drive"
+msgstr "E   [Ŕéàð ÛŠB ðŕîvé ~~]"
+
+#: systems/usb_clues.gd:159
+msgid "USB clue! Find “%s” at %s."
+msgstr "[ÛŠB çļûé! Fîñð “%s” àţ %s. ~~~~~~]"
+
+#: systems/usb_clues.gd:161
+msgid "Follow Juno’s pin and clean the block."
+msgstr "[Fôļļôŵ Ĵûñô’š þîñ àñð çļéàñ ţĥé bļôçķ. ~~~~~~~~~~]"
+
+#: systems/usb_clues.gd:163
+msgid "Your map pin stays put."
+msgstr "[Ýôûŕ màþ þîñ šţàýš þûţ. ~~~~~]"
 
 #: systems/camp/bot_bay.gd:95 ui/hud.gd:915
 msgid "E   open the Bot Bay"
@@ -9502,6 +9610,10 @@ msgstr "[Mémôŕý Šĥàŕðš ~~]"
 #: data/codex.json:categories[landmarks].name
 msgid "Landmarks"
 msgstr "[Ļàñðmàŕķš ~]"
+
+#: data/codex.json:categories[relics].name
+msgid "Trail Finds"
+msgstr "[Ţŕàîļ Fîñðš ~]"
 
 #: data/codex.json:categories[animals].name
 msgid "Animals"

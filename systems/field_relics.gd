@@ -1,0 +1,162 @@
+extends Node3D
+## The night ferry's lost kit. The road gives a direction, numeric clues
+## give distance, and the last few metres take Lumi off the painted lane.
+## Only Codex ownership persists. No quest state or pin is required.
+
+const DISTANCES := [110.0, 285.0, 475.0]
+const OFFSETS := [-14.0, 24.0, -30.0]
+const MINT := Color("#74ffbd")
+var orbit: SliceOrbit
+var registry: Interactables
+var trail: Array[Dictionary] = []
+var poll := 0.0
+var clock := 0.0
+
+
+static func catalog() -> Array[Dictionary]:
+	return [
+		{"id": "lenses", "name": TranslationServer.translate("Night ferry binoculars"),
+		"hint": TranslationServer.translate("Look for mint lights about 110 m from Landing Yard on the Garden Row road."),
+		"desc": TranslationServer.translate("The pilot watched for falling stars between sailings. Juno fitted the lenses and gained 40 m of signal. Follow the road to the 285 m mark for the pilot’s fare box.")},
+		{"id": "fare", "name": TranslationServer.translate("Last fare box"),
+		"hint": TranslationServer.translate("About 285 m from Landing Yard, on the other side of the Garden Row road."),
+		"desc": TranslationServer.translate("The last passenger paid with 30 spare Parts. They’re yours now. The pilot left a radio 475 m from Landing Yard, back on the binoculars’ side.")},
+		{"id": "echo", "name": TranslationServer.translate("Fog radio"),
+		"hint": TranslationServer.translate("Look beside the Garden Row road about 475 m from Landing Yard."),
+		"desc": TranslationServer.translate("One click for open water. Two for home. The ferry’s echo coil now lets Lumi sense Parts from 5 m farther away.")}
+	]
+
+
+static func attach(so: SliceOrbit) -> void:
+	if not so.globe or not so.globe.site_manager or so.globe.site_manager.planet_id != "verdance":
+		return
+	if so.has_node("NightFerry") or not so.w:
+		return
+	var items := so.w.get("interactables") as Interactables
+	if not items:
+		return
+	var node := new()
+	node.name = "NightFerry"
+	node.orbit = so
+	node.registry = items
+	so.add_child(node)
+	node.call_deferred("_plan")
+
+
+static func reward(id: String) -> bool:
+	if not Codex.unlock("relics:" + id):
+		return false
+	if id == "fare":
+		GameState.add_all({"parts": 30})
+	return true
+
+
+static func spot(home: Vector3, axis: Vector3, radius: float, i: int) -> Vector3:
+	var on_lane := home.normalized().rotated(axis, DISTANCES[i] / radius)
+	return (on_lane * radius + axis * OFFSETS[i]).normalized() * radius
+
+
+func _plan() -> void:
+	var g := orbit.globe
+	var sm := g.site_manager
+	if sm.sites.is_empty():
+		return
+	var home := sm.pad_xf(0).origin
+	var terrain := g.terrain
+	var axis := terrain.service_normal if terrain.service_clear_m > 0.0 else SphereGrid.frame(home).x
+	var defs := catalog()
+	for i: int in defs.size():
+		if Codex.is_unlocked("relics:" + str(defs[i].id)):
+			continue
+		var at := spot(home, axis, terrain.R, i)
+		trail.append({"info": defs[i], "i": i, "pos": terrain.ground(at.normalized()), "hinted": false})
+	set_process(not trail.is_empty())
+
+
+func _place(e: Dictionary) -> void:
+	# Wait for nearby town geometry before choosing a clear side of the street.
+	var pos := TargetReach.beacon_point(orbit.w, e.pos)
+	var node := model(e.info.id)
+	add_child(node)
+	node.global_transform = Transform3D(SphereGrid.frame(pos), pos)
+	e.node = node
+	var prompt := tr("E   Recover %s") % str(e.info.name)
+	registry.register(node, 3.0, prompt, _recover.bind(e), func() -> bool: return node.visible)
+
+
+func _recover(e: Dictionary) -> void:
+	if not trail.has(e):
+		return
+	var n: Node3D = e.node
+	trail.erase(e)
+	registry.unregister(n)
+	n.queue_free()
+	if reward(e.info.id):
+		Treasures._sfx("find", 1.0, -6.0, "servo", 1.3, -12.0)
+		var lines := [
+			tr("Juno fitted the lenses! +40 m of signal. Find the fare box 285 m from home."),
+			tr("+30 Parts! Look for the fog radio 475 m from home on the Garden Row road."),
+			tr("Echo coil fitted! +5 m to your Parts scanner. Read Trail Finds in the Codex.")]
+		EventBus.toast.emit(lines[e.i], "story")
+	set_process(not trail.is_empty())
+
+
+func _process(delta: float) -> void:
+	poll -= delta
+	clock += delta
+	if poll > 0.0 or not is_instance_valid(orbit.w):
+		return
+	poll = 0.15
+	var player := orbit.w.get("patch") as Node3D
+	if not player or not orbit.cam or orbit.cam.view != "follow" or orbit.w.get("building"):
+		return
+	for e: Dictionary in trail:
+		var distance := player.global_position.distance_to(e.pos)
+		if distance < 80 and not e.has("node"):
+			_place(e)
+		if not e.has("node"):
+			continue
+		var node: Node3D = e.node
+		distance = player.global_position.distance_to(node.global_position)
+		node.visible = distance < 95
+		if node.visible and not Settings.reduced_motion:
+			node.get_node("Lens").rotation.y = clock * 0.65
+		if distance < 52 and not e.hinted and not orbit.w.call("any_modal_open"):
+			e.hinted = true
+			EventBus.toast.emit(tr("Follow the mint light to recover the %s.") % str(e.info.name), "story")
+
+
+static func model(id: String) -> Node3D:
+	var stand := Node3D.new()
+	var glow := StandardMaterial3D.new()
+	glow.albedo_color = MINT
+	glow.emission_enabled = true
+	glow.emission = MINT
+	glow.emission_energy_multiplier = 2.8
+	var dark := TreasureProps.mat(TreasureProps.GRAPHITE, 0.4, 0.6)
+	var brass := TreasureProps.mat(TreasureProps.BRASS, 0.28, 0.8)
+	TreasureProps._part(stand, TreasureProps._cyl(0.22,0.48,0.72), dark, Vector3.UP * 0.36)
+	TreasureProps._part(stand, TreasureProps._cyl(0.37,0.32,0.09), glow, Vector3.UP * 0.74)
+	TreasureProps._part(stand, TreasureProps._cyl(0.46,0.37,0.08), brass, Vector3.UP * 0.82)
+	var item := Node3D.new()
+	item.name = "Lens"
+	stand.add_child(item)
+	item.position.y = 1.0
+	if id == "lenses":
+		TreasureProps._part(item, TreasureProps._box(Vector3(0.4,0.12,0.25)), brass, Vector3.ZERO)
+		for side: float in [-0.17, 0.17]:
+			TreasureProps._part(item, TreasureProps._cyl(0.145,0.1,0.46), dark, Vector3(side,0,0), Vector3(90,0,0))
+			TreasureProps._part(item, TreasureProps._cyl(0.16,0.16,0.08), brass, Vector3(side,0,0.21), Vector3(90,0,0))
+			TreasureProps._part(item, TreasureProps._cyl(0.115,0.115,0.02), glow, Vector3(side,0,0.25), Vector3(90,0,0))
+	else:
+		var prop := TreasureProps.build("lunch_tin" if id == "fare" else "hand_radio")
+		item.add_child(prop)
+		prop.scale = Vector3.ONE * 1.65
+		prop.position.y = -0.14
+		if id == "fare":
+			TreasureProps._part(item, TreasureProps._box(Vector3(0.18,0.03,0.09)), brass, Vector3(0,0.28,0))
+	var ray := glow.duplicate() as StandardMaterial3D
+	ray.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	ray.albedo_color.a = 0.32
+	TreasureProps._part(stand, TreasureProps._cyl(0.01,0.09,5.0), ray, Vector3.UP * 4.2)
+	return stand

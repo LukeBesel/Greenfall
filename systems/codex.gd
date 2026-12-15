@@ -87,6 +87,8 @@ static func entries() -> Array[Dictionary]:
 	var si: Dictionary = c.get("sightings", {})
 	for sid: String in si:
 		_add("sightings", sid, TranslationServer.translate(str(si[sid].get("name", sid.capitalize()))), si[sid])
+	for relic: Dictionary in preload("res://systems/field_relics.gd").catalog():
+		_add("relics", relic.id, relic.name, relic)
 	return _entries
 
 
