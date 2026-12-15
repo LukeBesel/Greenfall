@@ -855,8 +855,7 @@ func _bay_card(def: Dictionary) -> Dictionary:
 		var pilot := _patch()
 		if pilot and not pilot.carried.is_empty() and (unload or not GameState.can_afford_all({"cubes": cost.get("cubes", 0)})):
 			action = "sell"
-			why = tr("Carry your bale to the scale by the bin.") if pilot.carried.size() == 1 and not bale_lesson_done() \
-				else tr("Sell bales at the scale for cubes.")
+			why = tr("Carry your bale to the scale by the bin.") if pilot.carried.size() == 1 else tr("Sell bales at the scale for cubes.")
 		elif funded:
 			return def
 		elif GameState.can_afford_all({"parts": cost.get("parts", 0)}):
@@ -2958,13 +2957,6 @@ var situation_kind: String = ""
 ## Bales sold before "Carry your bale to the scale by the bin." stops being said at home.
 const BALE_LINE_SALES: float = 3.0
 
-
-## [todo-guide] GF-178: "Carry your bale to the scale" is a lesson for the first few bales. After
-## that a saving card keeps one steady line ("Sell bales at the scale for cubes.") instead of
-## swapping lines every time Lumi lifts and sells a bale (the clarity log saw the card's line
-## change every 6-12 game seconds for whole minutes while saving for Juno and the first robot).
-static func bale_lesson_done() -> bool:
-	return float(GameState.stats.get("cubes_cashed", 0.0)) >= BALE_LINE_SALES
 ## The specific pickup Juno just offered can come after many hand sales.
 ## Only that one trip should interrupt cleanup, even in a pile of bales.
 var offered_bale: JunkCube
@@ -3233,7 +3225,8 @@ func _crew_parts_hint(p: Patch, f: HexField, only_parts: bool) -> String:
 		signal_part = p.detector.target
 		return tr("Follow the signal and press [%s] to dig.") % Settings.glyph("interact")
 	var line := _crew_parts_pick(f, only_parts)
-	if line != _parts_line and not _parts_line.is_empty() and _parts_line_t < PARTS_LINE_HOLD_S:
+	# Only a swap between two instructions waits; a line that no longer applies goes at once.
+	if line != _parts_line and not line.is_empty() and not _parts_line.is_empty() and _parts_line_t < PARTS_LINE_HOLD_S:
 		return _parts_line
 	if line != _parts_line:
 		_parts_line = line
@@ -3243,10 +3236,12 @@ func _crew_parts_hint(p: Patch, f: HexField, only_parts: bool) -> String:
 
 func _crew_parts_pick(f: HexField, only_parts: bool) -> String:
 	var fleet := world.get("fleet") as SphereFleet
-	# Whether a robot is carrying a bale right now flips every few seconds; a crew with a
-	# Haul Bug sells bales the whole time.
-	if fleet and fleet.crew and fleet.crew_size("haul") > 0 and metal_available():
-		return tr("Scoop metal for Parts while the crew sells bales.")
+	if fleet and fleet.crew:
+		for bot: Dictionary in fleet.crew.units:
+			if bot["mode"] in ["to_bale", "to_depot"]:
+				if metal_available():
+					return tr("Scoop metal for Parts while the crew sells bales.")
+				break
 	if only_parts and metal_available():
 		return tr("Scoop up scrap metal for Parts.")
 	if target_hex >= 0 and HexSalvage.per_hex() > 0.0 and not GameState.orbit.get("hexes_paid", {}).has(str(target_hex)) and _hex_ok(target_hex):

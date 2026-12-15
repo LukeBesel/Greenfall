@@ -355,12 +355,18 @@ static func _judge(tag: String, card: String, exp: Dictionary) -> void:
 		var why: String = ""
 		if h < 0 or f.is_clean(h) or f.is_water(h) or f.hex_hub[h] != 0:
 			why = "not a dirty land hex (hex %d)" % h
+		elif (raw as Vector3).distance_to(f.hex_center(h)) > 0.6 and ob.current().has("_survey_cell"):
+			# [todo-guide] A survey step's beam can stand on a leg of the walking route round the river
+			# (Objectives.waypoint_target, _survey_route.leg): inside a dirty hex, not on its centre.
+			print("%s   %s: the beam stands on a survey route leg %.1f m from the hex centre" % [TAG, tag, (raw as Vector3).distance_to(f.hex_center(h))])
 		elif (raw as Vector3).distance_to(f.hex_center(h)) > 0.6:
 			why = "not on a hex's centre (%.1f m off: some other place)" % (raw as Vector3).distance_to(f.hex_center(h))
 		var site: int = int(exp.get("site", hp.site))
 		if why == "" and site >= 0 and site < os_.sm.regions.size() and not os_.sm.regions[site].has(h) and OrbitUp.ground_dist(p.global_position, raw) > 200.0:
 			why = "not at this base (hex %d, %.0f m)" % [h, OrbitUp.ground_dist(p.global_position, raw)]
 		why = why if why != "" else _reach_why(shown)
+		if why != "":  # [todo-guide] where the beam came from
+			why += " [situation '%s' to '%s', step to '%s', outlined hex %d, card %s %s]" % [ob.situation, ob.situation_to, str(ob.step_target(ob.current()).get("to", "")), ob.target_hex, str(ob.current().get("id", "")), str(ob.current().keys())]
 		_check(why == "" and nb <= 1, tag, "trash: beam on a dirty hex %s%s (beams %d)" % [_vstr(raw), (" BAD: " + why) if why != "" else "", nb])
 		return
 	var want: Variant = exp.get("at", null)
@@ -383,6 +389,8 @@ static func _judge(tag: String, card: String, exp: Dictionary) -> void:
 	var near: bool = raw is Vector3 and OrbitUp.ground_dist(p.global_position, raw) <= Waypoint.NEAR_M + 0.5
 	if nb != (0 if near else 1):
 		bad.append("%d beams showing" % nb)
+	if not bad.is_empty():  # [todo-guide] what the card says, to tell a stale rule from a wrong beam
+		bad.append("card: \"%s\" / \"%s\"" % [str(ob.current().get("text", "")), str(ob.current().get("desc", ""))])
 	_check(bad.is_empty(), tag, "%s: %s%s" % [what, _vstr(raw), ("  BAD: " + ", ".join(bad)) if not bad.is_empty() else ""])
 
 
@@ -584,6 +592,16 @@ static func _fly_step(id: String) -> void:
 	for d: Dictionary in ob.chain:
 		if str(d.get("id", "")) == id:
 			def = d
+	if not def.is_empty() and id == "hub_fly_2" and Bellford.crossing_due() and not Hub.rocket_built():
+		# [todo-guide] The river city (planet/bellford): before the walk the card runs the Wend's own
+		# jobs (west bank, the bridge, east bank) in the walk step's place. The first one leads to
+		# trash on the west bank; then the bridge and banks are marked done and the walk is judged.
+		_broke()
+		await _wait(SETTLE_S)
+		if not Bellford.bridge_fixed():
+			await _judge("wend_approach (west bank)", "wend_approach", {"trash": true})
+		GameState.flags[Bellford.FLAG_FIXED] = true
+		GameState.flags[Bellford.FLAG_BANKS] = true
 	if not def.is_empty() and ob.walking(def):
 		_broke()
 		await _wait(SETTLE_S)
@@ -672,7 +690,13 @@ static func _far_chain(card: String, site: int, reload: bool) -> void:
 				_broke()
 				await _judge(tag + " short of the price", card, {"trash": true, "site": site})
 				_rich()
-				await _judge(tag + " with the price", card, {"at": lm.get("pos", null), "what": "landmark", "r": 2.0})
+				if ob.current().get("_supply_upgrade", false):
+					# [todo-guide] The rocket can't keep this base yet: the card says "Upgrade the rocket
+					# first" and its beam goes to a workbench's rocket row, not the landmark.
+					var fb: Variant = ob.field_bench()
+					await _judge(tag + " with the price (upgrade the rocket first)", card, {"at": fb if fb is Vector3 else _bench(), "what": "workbench (upgrade the rocket first)", "r": 3.0})
+				else:
+					await _judge(tag + " with the price", card, {"at": lm.get("pos", null), "what": "landmark", "r": 2.0})
 				hp.wake(site, true)
 				await _wait(1.5)
 			_:
@@ -728,6 +752,12 @@ static func _part_goals() -> void:
 		var d: Dictionary = g.chain[i]
 		var id: String = str(d.get("id", ""))
 		if Homeward.goal_hidden(id):
+			continue
+		if PlanetSteps.planet() == "verdance" and g._route_start >= 0 and i < g._route_start:
+			# [todo-guide] Starter challenges left over when the story ends wait for free play: the card
+			# keeps the route goal (Goals.verdance_card_index), so these never lead the card.
+			print("%s   %s: a starter challenge, the card keeps the route goal: not judged" % [TAG, id])
+			folded += 1
 			continue
 		# The goal's own counter just under its target, so the card shows it (the steps staged before
 		# may have passed it: then the card folds it, which is right, but checks nothing here).
@@ -812,6 +842,10 @@ static func _goal_expect(id: String, typ: String, key: String, d: Dictionary) ->
 				return {"at": so.yard_point(anchor), "what": anchor, "r": 3.0}
 			return {"at": _bench(), "what": "workbench (build the %s)" % anchor, "r": 3.0}
 		"hubs_seen", "hubs_woken":
+			if ob.current().get("_supply_upgrade", false):
+				# [todo-guide] The rocket can't keep another base yet: the card says "Upgrade the rocket
+				# first" (Objectives._far_card) and its beam goes to the bench's rocket row.
+				return {"at": _bench(), "what": "workbench (upgrade the rocket first)", "r": 3.0}
 			return {"at": _rocket(), "what": "rocket", "r": 2.0}
 		"rocket_tier":
 			return {"at": _bench(), "what": "workbench (the rocket's row)", "r": 3.0}
