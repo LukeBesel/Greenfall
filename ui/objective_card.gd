@@ -43,6 +43,8 @@ var _reward_row: HBoxContainer
 var _reward: Dictionary = {}
 var _key_chip: PanelContainer
 var _key_label: Label
+## [keys] The chip's key as the real badge (keyboard cap, mouse, pad button) when it names a key.
+var _key_badge: KeyLabel
 var _hint: KeyLabel  # [keys] the situation line draws its keys as badges
 var _hint_row: HBoxContainer
 var _hint_pic: StepIcons.Picture
@@ -158,7 +160,13 @@ func _ready() -> void:
 	_key_chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_key_label = UITheme.label("", 15, ACCENT)
 	lettering(_key_label, "bold")
-	_key_chip.add_child(_key_label)
+	var kbox := HBoxContainer.new()
+	kbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_key_chip.add_child(kbox)
+	kbox.add_child(_key_label)
+	_key_badge = KeyLabel.make("", 15, ACCENT)
+	_key_badge.visible = false
+	kbox.add_child(_key_badge)
 	_key_chip.visible = false
 	vb.add_child(_key_chip)
 	var prow := HBoxContainer.new()  # the one progress element and its number
@@ -751,6 +759,15 @@ func set_substep(text: String, pr: Array = [-1.0, ""], pic: String = "", key: St
 	text = sk[0]
 	_key_chip.visible = sk[1] != "" and text != ""
 	_key_label.text = sk[1]
+	# [keys] A key the game knows shows as its badge (it follows the device); the amber chip then
+	# steps back so the badge is not boxed twice. Anything else keeps the lettered chip.
+	var keyed: String = KeyText.from_plain("[%s]" % sk[1]) if sk[1] != "" else ""
+	var badge: bool = keyed != "" and KeyText.has_keys(keyed)
+	if badge:
+		_key_badge.set_keyed(keyed)
+	_key_badge.visible = badge
+	_key_label.visible = not badge
+	_key_chip.add_theme_stylebox_override("panel", StyleBoxEmpty.new() if badge else key_style())
 	if text == substep:
 		return
 	substep = text
