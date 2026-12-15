@@ -20,44 +20,44 @@ msgstr "NUEVO TRIPULANTE  ·  %s"
 msgid "Needs Lift %d"
 msgstr "Necesita Fuerza de elevación %d"
 
-#: autoload/Economy.gd:72
+#: autoload/Economy.gd:74
 msgid "Every %s you have."
 msgstr "Cada %s que tienes."
 
-#: autoload/Economy.gd:128
+#: autoload/Economy.gd:130
 msgid "Base (Mk I, before tier and part rarity)"
 msgstr "Base (Mk I, antes de nivel y rareza de piezas)"
 
-#: autoload/Economy.gd:128 ui/bench_lists.gd:11 ui/upgrades_panel.gd:39
+#: autoload/Economy.gd:130 ui/bench_lists.gd:11 ui/upgrades_panel.gd:39
 msgid "Base"
 msgstr "Base"
 
-#: autoload/Economy.gd:136 autoload/Economy.gd:138 ui/bench_lists.gd:86
+#: autoload/Economy.gd:138 autoload/Economy.gd:140 ui/bench_lists.gd:86
 #: ui/upgrade_card.gd:221
 msgid "%s Lv %d"
 msgstr "%s Nv %d"
 
-#: autoload/Economy.gd:184
+#: autoload/Economy.gd:186
 msgid "Chart %s"
 msgstr "Cartografía %s"
 
-#: autoload/Economy.gd:189
+#: autoload/Economy.gd:191
 msgid "Wake a base on %s"
 msgstr "Activa una base en %s"
 
-#: autoload/Economy.gd:238
+#: autoload/Economy.gd:240
 msgid "Needs %s Lv %d"
 msgstr "Necesita %s Nv %d"
 
-#: autoload/Economy.gd:241
+#: autoload/Economy.gd:243
 msgid "Needs research: %s"
 msgstr "Necesita investigación: %s"
 
-#: autoload/Economy.gd:244 systems/research.gd:256
+#: autoload/Economy.gd:246 systems/research.gd:256
 msgid "Needs base level %d"
 msgstr "Requiere base de nivel %d"
 
-#: autoload/Economy.gd:392 data/robots.json:tiers[0].name
+#: autoload/Economy.gd:394 data/robots.json:tiers[0].name
 msgid "Mk I"
 msgstr "Mk I"
 
@@ -1488,7 +1488,7 @@ msgstr "Todavía no."
 msgid "Crew shuttle"
 msgstr "Transporte de robots"
 
-#: robots/fabricator/bot_fabricator.gd:511 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:463
+#: robots/fabricator/bot_fabricator.gd:511 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:477
 #: tools/ui_audit_run.gd:515
 msgid "On my way to work."
 msgstr "Voy de camino al trabajo."
@@ -1836,15 +1836,31 @@ msgid_plural "Your robots here cleaned %d hexes and earned %s."
 msgstr[0] "Tus robots de aquí limpiaron %d hexágono y ganaron %s."
 msgstr[1] "Tus robots de aquí limpiaron %d hexágonos y ganaron %s."
 
-#: robots/sphere/sphere_command.gd:467
+#: robots/sphere/sphere_command.gd:72
+msgid "Paint a zone first."
+msgstr "Primero marca una zona."
+
+#: robots/sphere/sphere_command.gd:77
+msgid "No robots for this job here yet."
+msgstr "Aún no hay robots para esta tarea aquí."
+
+#: robots/sphere/sphere_command.gd:82
+msgid "All robots for this job are already assigned."
+msgstr "Ya asignaste todos los robots para esta tarea."
+
+#: robots/sphere/sphere_command.gd:82
+msgid "At least one robot works a zone. Erase the paint to call none."
+msgstr "La zona necesita al menos un robot. Borra la marca para retirarlos a todos."
+
+#: robots/sphere/sphere_command.gd:481
 msgid "Already assigned."
 msgstr "Ya está asignado."
 
-#: robots/sphere/sphere_command.gd:469
+#: robots/sphere/sphere_command.gd:483
 msgid "Pick a block with work for this robot."
 msgstr "Elige una manzana con trabajo para este robot."
 
-#: robots/sphere/sphere_command.gd:471
+#: robots/sphere/sphere_command.gd:485
 msgid "No available robot can reach this block."
 msgstr "Ningún robot disponible puede llegar aquí."
 
@@ -1876,7 +1892,7 @@ msgstr "Hito: ¡%d hexágonos limpios!"
 msgid "E   Fix the workbench"
 msgstr "E   Arreglar el banco de trabajo"
 
-#: scenes/slice_orbit.gd:598 systems/camp/camp.gd:211 ui/hud.gd:909
+#: scenes/slice_orbit.gd:598 systems/camp/camp.gd:211 ui/hud.gd:915
 msgid "E   Open the workbench"
 msgstr "E   Abrir el banco de trabajo"
 
@@ -2774,7 +2790,7 @@ msgstr "Despierta la base %d de %d"
 msgid "A memory shard lay under the trash."
 msgstr "Había un fragmento de memoria bajo la basura."
 
-#: story/signal_tower.gd:36 ui/hud.gd:533
+#: story/signal_tower.gd:36 ui/hud.gd:539
 msgid "WREN SIGNAL   %d%%"
 msgstr "SEÑAL DE WREN   %d%%"
 
@@ -4034,7 +4050,7 @@ msgstr "¡Una canción de antes del desastre! Juno puede poner tus CD."
 msgid "Replay or switch songs"
 msgstr "Repetir o cambiar de canción"
 
-#: systems/camp/bot_bay.gd:94 ui/hud.gd:899
+#: systems/camp/bot_bay.gd:94 ui/hud.gd:905
 msgid "E   open the Bot Bay"
 msgstr "E   abrir la bahía de robots"
 
@@ -4576,7 +4592,7 @@ msgstr "Cerrar"
 msgid "Build the drive"
 msgstr "Construye el propulsor"
 
-#: tools/walk_map.gd:80 ui/hud.gd:613
+#: tools/walk_map.gd:80 ui/hud.gd:619
 msgid "%s  BASE"
 msgstr "BASE %s"
 
@@ -5111,7 +5127,7 @@ msgstr "Alcance de riego"
 msgid "Refill"
 msgstr "Recarga"
 
-#: ui/builder_panel.gd:21 ui/globe_view.gd:243 ui/hud.gd:665
+#: ui/builder_panel.gd:21 ui/globe_view.gd:243 ui/hud.gd:671
 #: ui/settings_panel.gd:943 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr "Limpiar"
@@ -6334,52 +6350,52 @@ msgstr "Lumi ha llegado al nivel %d%s"
 msgid "OLD TOWN   0%"
 msgstr "CASCO ANTIGUO   0%"
 
-#: ui/hud.gd:606
+#: ui/hud.gd:612
 msgid "HEX  %d%% CLEAN"
 msgstr "HEX  %d%% LIMPIO"
 
-#: ui/hud.gd:654
+#: ui/hud.gd:660
 msgid "CARRYING %d/%d"
 msgstr "CARGA %d/%d"
 
-#: ui/hud.gd:772
+#: ui/hud.gd:778
 msgid "HEX  CLEAN"
 msgstr "HEX  LIMPIO"
 
-#: ui/hud.gd:776
+#: ui/hud.gd:782
 msgid "HEX  %s"
 msgstr "HEX  %s"
 
-#: ui/hud.gd:779
+#: ui/hud.gd:785
 msgid "  SUSTAIN %d%%"
 msgstr "  SOSTENIDO %d%%"
 
-#: ui/hud.gd:781
+#: ui/hud.gd:787
 msgid "  THIRSTY"
 msgstr "  SEDIENTO"
 
 #. %s is the interact key or pad button glyph (E / A).
-#: ui/hud.gd:943
+#: ui/hud.gd:949
 msgid "%s   pick up bale"
 msgstr "%s   coger paca"
 
-#: ui/hud.gd:944
+#: ui/hud.gd:950
 msgid "%s   dig up part"
 msgstr "%s   desenterrar pieza"
 
-#: ui/hud.gd:945
+#: ui/hud.gd:951
 msgid "%s   read memory shard"
 msgstr "%s   leer fragmento de memoria"
 
-#: ui/hud.gd:946
+#: ui/hud.gd:952
 msgid "%s   pick up the seed tin"
 msgstr "%s   coger la lata de semillas"
 
-#: ui/hud.gd:947
+#: ui/hud.gd:953
 msgid "%s   set bale down"
 msgstr "%s   dejar paca"
 
-#: ui/hud.gd:948
+#: ui/hud.gd:954
 msgid "%s   workbench"
 msgstr "%s   banco de trabajo"
 

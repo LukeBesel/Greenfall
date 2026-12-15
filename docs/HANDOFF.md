@@ -114,6 +114,8 @@ Only a fresh Verdance landing sets wend_local_route. Continue retains the origin
 
 **Walk122 · recovered ground** Adopted Claude 8436a0d1. Junk landmarks clear through manual and crew paths. Selected scenery remains. Restored distant yards omit crates and barrels. Seven suites passed 34 tests including stove removal and scenery retention. Revisit the green shoreline at night on Mac to confirm the rendered result.
 
+**Walk123 and 124b · command and routing** Adapted Claude ad7b16e5 and the panel reservation from 5401a7e5. Keep the cyan return bearing during outward trips, suppress it inside 65 m and for overlapping home goals. Juno explains count limits and immediately clears a refusal on a successful change. Haul Bug bonus capacity capped at 2× fork size. 129 crew and progression tests passed, simulated readiness 226.2 and 233.1 min. Another 40 route tests passed. All six translations checked. Still measure early Haul Bug balance, the first hire wait and real playtime on Mac.
+
 ## How to verify a shared fix
 
 For each item, identify the affected family, trace the shared implementation and check for separate paths. Preserve intentional differences. Examples of coverage include

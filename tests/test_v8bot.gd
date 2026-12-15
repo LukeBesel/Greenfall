@@ -694,3 +694,30 @@ func test_command_hints_follow_pad_family_and_live_dispatch_binding() -> void:
 	assert_null(SphereCommand.dispatch_binding(false), "the robot count still owns minus")
 	Settings._set_events("lens_view", original)
 	Settings.glyph_style = style
+
+
+## [audit] - / + in Juno's view never fails silently: with no zone, or nothing to change, it says why.
+func test_count_keys_explain_when_they_cannot_change_anything() -> void:
+	var fixture := _three_and_a_zone()
+	var crew: SphereCrew = fixture[0]
+	var goal: int = fixture[2]
+	var cmd := _painter(crew, goal)
+	assert_false(cmd.zone_here())
+	cmd.change_count(1)
+	assert_string_contains(cmd.dispatch_hint, "Paint a zone first")
+	assert_string_contains(CommandOverlay.hint_lines(cmd)[0], "Paint a zone first")
+	cmd._process(2.1)
+	assert_eq(cmd.dispatch_hint, "", "the hint fades like the dispatch hints")
+	crew.set_zone_cell("clean", goal, true)
+	assert_true(cmd.zone_here())
+	assert_eq(cmd.count_now(), [0, 3], "all three by default")
+	cmd.change_count(1)
+	assert_string_contains(cmd.dispatch_hint, "already assigned", "+ past all says so")
+	assert_eq(cmd.count_now(), [0, 3])
+	cmd.change_count(-1)
+	assert_eq(cmd.dispatch_hint, "", "a change that works shows no refusal")
+	cmd.change_count(-1)
+	assert_eq(cmd.count_now(), [1, 3])
+	cmd.change_count(-1)
+	assert_string_contains(cmd.dispatch_hint, "At least one", "- below one says so")
+	assert_eq(cmd.count_now(), [1, 3])

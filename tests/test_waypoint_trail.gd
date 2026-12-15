@@ -178,3 +178,18 @@ func test_home_tracks_heading_and_yields_to_other_panels() -> void:
 	assert_true(screen.has_point(slot))
 	assert_false(occupied.has_point(slot))
 	assert_false(Waypoint.Badge.home_slot(screen, [screen]).is_finite())
+
+
+func test_home_deduplication_and_panel_reservation() -> void:
+	var yard := Vector3(0, 100, 0)
+	assert_true(Waypoint.home_goal(yard + Vector3(5, 0, 0), yard))
+	assert_false(Waypoint.home_goal(yard.rotated(Vector3.RIGHT, 0.5), yard))
+	assert_false(Waypoint.home_goal(null, yard))
+	var marker := Waypoint.new()
+	marker._home = Control.new()
+	marker._home.position = Vector2(200, 150)
+	assert_eq(marker.home_rect(), Rect2(132, 128, 136, 44))
+	marker._home.hide()
+	assert_false(marker.home_rect().has_area())
+	marker._home.free()
+	marker.free()

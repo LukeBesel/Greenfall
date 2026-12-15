@@ -64,19 +64,33 @@ func count_now() -> Array[int]:
 
 ## [v8bot] One more (+1) or one fewer (-1) robot for the painted zone; never below 1 (erase the
 ## paint to call none), and as many as the crew has is "all".
+## [audit] A press that can change nothing buzzes and says why, instead of doing nothing silently.
 func change_count(step: int) -> void:
-	if crew == null or not zone_here():
+	if crew == null:
+		return
+	if not zone_here():
+		_count_refused(tr("Paint a zone first."))
 		return
 	var ct: Array[int] = count_now()
 	var total: int = ct[1]
 	if total <= 0:
+		_count_refused(tr("No robots for this job here yet."))
 		return
 	var cur: int = total if ct[0] == 0 else ct[0]
 	var nxt: int = clampi(cur + step, 1, total)
 	if cur == nxt:
+		_count_refused(tr("All robots for this job are already assigned.") if step > 0 else tr("At least one robot works a zone. Erase the paint to call none."))
 		return
+	dispatch_hint = ""
+	_hint_left = 0.0
 	crew.set_zone_count(role, 0 if nxt >= total else nxt, view_hub())
 	Audio.play("blip", 1.3 if step > 0 else 1.1, -12.0)
+
+
+func _count_refused(why: String) -> void:
+	dispatch_hint = why
+	_hint_left = 2.0
+	Audio.play("buzz", 1.2, -8.0)
 
 
 ## [v6crew] The jobs the player can paint right now: those he has a robot for (always "clean").

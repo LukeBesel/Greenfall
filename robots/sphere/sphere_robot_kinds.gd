@@ -50,7 +50,7 @@ static func role_of(type_id: String, assigned: String = "") -> String:
 ## [g11] The fastest each type drives on screen. Lumi walks 4.6 m/s; with Mk tiers and Drive Motors
 ## the speed stat of a Haul Bug goes from 3.6 to 14 (Mk IV) and on to 40 m/s, a Scoopie's from 1.6
 ## to 18: a crew racing about, not a calm one. Past its top a robot drives no faster; a Haul Bug
-## carries that much more instead (load_mult), so what an upgrade is worth stays the same.
+## carries that much more instead (load_mult, up to LOAD_CAP).
 const CALM_TOP: Dictionary = {"haulbug": 6.0}
 const CALM_TOP_OTHER: float = 3.4
 
@@ -70,9 +70,15 @@ static func speed(type_id: String, tier: int, levels: Variant = null) -> float:
 	return minf(stat_speed(type_id, tier, levels), top_speed(type_id))
 
 
-## How much more a Haul Bug carries for the speed it has past its top speed (1 below it).
+## [audit] Speed past the top speed turns into load only up to this much: uncapped, a maxed Mk IV
+## carried 73 bales a trip (more than ten Scoopies press) and more haulers were pointless.
+const LOAD_CAP: float = 2.0
+
+
+## How much more a Haul Bug carries for the speed it has past its top speed (1 below it,
+## LOAD_CAP at most).
 static func load_mult(type_id: String, tier: int, levels: Variant = null) -> float:
-	return maxf(1.0, stat_speed(type_id, tier, levels) / top_speed(type_id))
+	return clampf(stat_speed(type_id, tier, levels) / top_speed(type_id), 1.0, LOAD_CAP)
 
 
 ## Both the driver and the Bot Bay use whole fork slots after the road speed cap.

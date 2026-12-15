@@ -323,7 +323,7 @@ func test_visible_pickups_start_at_the_real_cube_even_after_the_display_is_full(
 	var first: MeshInstance3D
 	var top: MeshInstance3D
 	var pairs := {}
-	var load_count := 17
+	var load_count := 16  # [audit] the 2x LOAD_CAP holds this rig at 16 (was 17); still past a full display
 	assert_gte(SphereRobotKinds.bale_limit("haulbug", u.tier), load_count)
 	for id: int in range(1, load_count + 1):
 		var cube := _take_live(u, id)
