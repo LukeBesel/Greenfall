@@ -30,7 +30,7 @@ const RING_PAD: int = 4
 ## cream label with dark ink, locked rows are faint and say what opens them.
 const GOAL: Color = MachineKit.AMBER  # [v3clear] the row the objective card asks for
 const TAG_OK: Color = MachineKit.AMBER
-const SEL_BG: Color = MachineKit.CREAM
+const SEL_BG: Color = MachineKit.SELECT
 const LOCK_GREY: Color = MachineKit.FAINT
 
 var provider: Callable
