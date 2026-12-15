@@ -164,7 +164,7 @@ func _ready() -> void:
 	kbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_key_chip.add_child(kbox)
 	kbox.add_child(_key_label)
-	_key_badge = KeyLabel.make("", 15, ACCENT)
+	_key_badge = KeyLabel.make("", 18, ACCENT)
 	_key_badge.visible = false
 	kbox.add_child(_key_badge)
 	_key_chip.visible = false
