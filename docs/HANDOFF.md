@@ -184,6 +184,8 @@ Independently reproduced five F001 failures (9dd4fccd) and two F006 failures (52
 
 **Walk218 · Mac d7a93ef0.** ZIP SHA-256 cffe41c724efdc82e8c80353bdb436cfdb8670fb656cff637e5cdeeccbdb7481. Verified executable, shell syntax, wrong-base rejection, archive integrity, pack digest and 2400 frames of Linux release headless, no engine errors. Fresh Verdance, skipped intro. Ready in 14.096 s with 210 ms peak vs Walk211 at 15.163 s and 616 ms. Single samples, other peaks varied. Native Metal loading motion, title to intro, sound and Continue remain unverified. Follow up on the landmark compass and walking directions where the Garden Row bearing intersects buildings or water.
 
+**Fable wave two.** F101–160 in docs/FABLE_QUEUE.md are available for isolated work. Prioritize painted order latency, manual release, safe travel, stale routes and plant/water continuity. No assignments are claimed by this note.
+
 ## How to verify a shared fix
 
 For each item, identify the affected family, trace the shared implementation and check for separate paths. Preserve intentional differences. Examples of coverage include

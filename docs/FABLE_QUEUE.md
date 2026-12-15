@@ -4,9 +4,11 @@ Lucas wants only Fable 5 family work for this pass. Use **Fable 5.2** if that is
 
 ## Start here
 
-Read AGENTS.md, docs/TASKS.md, docs/HANDOFF.md and the Mac walkthrough in docs/ROADMAP.md. Fetch LukeBesel/Greenfall branch **codex/planet-one** and record the exact starting SHA. Use its latest head containing 4c3e4c21. Ignore legacy queues, #98, old integration snapshots and PR #129 as starting points. Keep existing work intact. Target Verdance, including returning to it. Never use a player's saves. This list is a set of engineering assignments, not 100 confirmed bugs.
+Read AGENTS.md, docs/TASKS.md, docs/HANDOFF.md and the Mac walkthrough in docs/ROADMAP.md. Fetch LukeBesel/Greenfall branch **codex/planet-one** and record the exact starting SHA. Use its latest head containing 4c3e4c21. Ignore legacy queues, #98, old integration snapshots and PR #129 as starting points. Keep existing work intact. Target Verdance, including returning to it. Never use a player's saves. This list is a set of engineering assignments, not confirmed bugs.
 
-**Highest priority in order** — F001, F011, F021, F031, F041, F051, F061, F071, F081, F091. Start with F001. With verified Fable-only parallel capacity, split the first three among separate workers. Otherwise work serially. One owner per group. Advance down each group as capacity allows. Prefer a complete tested change over starting many. Skip a task already covered by equivalent evidence. If Claude already has a branch, compare its diff against this exact base before taking any code. Never merge an older branch wholesale.
+**Wave two is ready below for new workers (F101–F160).**
+
+**Original wave priority in order** — F001, F011, F021, F031, F041, F051, F061, F071, F081, F091. Start with F001. With verified Fable-only parallel capacity, split the first three among separate workers. Otherwise work serially. One owner per group. Advance down each group as capacity allows. Prefer a complete tested change over starting many. Skip a task already covered by equivalent evidence. If Claude already has a branch, compare its diff against this exact base before taking any code. Never merge an older branch wholesale.
 
 ## Prevent conflicts
 
@@ -148,3 +150,105 @@ Read AGENTS.md, docs/TASKS.md, docs/HANDOFF.md and the Mac walkthrough in docs/R
 - **F098** Compare full scene rebuild and incremental activation after clearing the last block of a town. Detect leftover collision, duplicate interactions and retained nodes through repeated unloads.
 - **F099** Exercise a synthetic Mac-like variable frame cadence during the intro and handoff to movement. Prove event order, one crash sound and one control handoff. Clearly distinguish this from native Mac measurements.
 - **F100** Reproduce cross-branch risks from PRs 140, 143 and 147 against the current branch. Build targeted differential probes for changed story flags, site reach or timing. Provide a minimal compatible patch per verified issue without merging.
+
+## Wave two · F101–F160 · Fable only
+
+Start F106, F101, F146, F158 and F111 first on fresh branches from the latest codex/planet-one. Finish or checkpoint existing claims first. One worker per group, serial within each group. F158 leads its group. Other groups start with their first ID. Compare any nearby F001–100 work before starting and skip equivalent evidence.
+
+All 60 tasks are isolated. Only create new ID-specific files under the four allowed paths above. No edits to existing files in this wave. No shared wiring, merges, builds for distribution or changes to Codex files. For proposed features use isolated prototypes against real state and explicitly identify missing integration. Include executable regression fixtures and exact reproduction commands with base and branch SHA. For each comparison hold seed and input constant and report a counterexample or a measured bound. Send results to Lucas in your own thread. Follow the usage and reporting rules above.
+
+### F101–F105 · Manual Bot Bay and automatic builder
+
+- **F101** Model all simultaneous release, builder purchase and last-slot events with a ready manual order. Prove the paid robot always has a berth.
+- **F102** Replay the 60 second build across pause, map, workshop and landing clocks. Compare 30, 60 and irregular frame sequences at 59.99 s.
+- **F103** Force a departing player to switch yards on the completion tick. Prove only the paying bay can release that serial.
+- **F104** Generate repeated interaction bursts crossing ready and release. Bound accepted activations by unique finished orders even after reopening the panel.
+- **F105** Derive a deadlock-free wake policy when an unattended finished bot occupies the last slot. Compare throughput to unconditional auto-release without changing manual consent.
+
+### F106–F110 · Neighbor cleanup versus explicit orders
+
+- **F106** Reproduce the 20–30 minute remote painted-job wait under STAY_RINGS. Prototype bounded service with mixed and lone crews, report p95 wait and wasted distance.
+- **F107** Inject a new player order one frame after local continuation starts. Distinguish current loads from unstarted claims and bound preemption latency.
+- **F108** Split overlapping painted islands by clearing a connecting tile mid-job. Prove exactly one completion per intended group across reload.
+- **F109** Measure crew clumping on serpentine blocks versus compact areas at equal debris weight. Implement a work-spreading policy and quantify lost hauling time.
+- **F110** Compare one urgent order behind a broken bridge with reachable lower priority work. Require immediate reconsideration after repair without idle loops.
+
+### F111–F115 · Plant and water crews
+
+- **F111** Construct a real planting-to-watering chain where all marked jobs finish. Ensure the second crew does not retain stale work after growth transitions.
+- **F112** Derive a water refill reserve using return distance, terrain and competing pump requests. Measure dry runs and completed beds per cycle.
+- **F113** Simulate a bed being watered during the final cleanup tick and again after streaming. Check growth credit against a serial event oracle.
+- **F114** Prototype joint allocation to a line of dry beds with staggered planting times. Compare wasted revisits and drought time to current behavior.
+- **F115** Replay fully watered islands separated by immature beds. Ensure sleepers wake on actual growth or new orders without scanning every tile each tick.
+
+### F116–F120 · Scanner and active exploration
+
+- **F116** Optimize scan clues using reachable walking distance around obstacles. Compare false hot readings across walls and water against direct distance.
+- **F117** Infer minimum search effort for a child following only stronger readings. Generate examples of local maxima and prove a deterministic escape cue.
+- **F118** Test if rapid scanning across overlapping rare and ordinary signals oscillates. Build target hysteresis with immediate release on pickup or expiry.
+- **F119** Replay the final seconds of a rare signal across pause, pickup and Continue. Check reward, expiry and hint state agree in every ordering.
+- **F120** Generate an optimal personal scanner upgrade path under actual prices. Compare time to next bot with passive cleanup and identify strictly dominated upgrades.
+
+### F121–F125 · Recovery and district accounting
+
+- **F121** Identify seam hexes shared by two yards. Reconcile section, yard and planetary recovery against an independently enumerated union.
+- **F122** Simulate completing a major neighborhood before its restoration triggers load. Prove delayed activation catches up once regardless of visit order.
+- **F123** Check connected wildlife habitat after a narrow restored corridor joins two isolated patches. Prevent single-tile spawning and quantify eligible area.
+- **F124** Build a shoreline restoration oracle separating aquatic trash, dry trash and inaccessible decoration. Measure false green tiles under actual seeds.
+- **F125** Stress section completion when the last heavy piece cannot be lifted by the current crew. Derive a reachable fallback job without granting false credit.
+
+### F126–F130 · Travel and recovery
+
+- **F126** Exhaust launch payment versus interrupted boarding and duplicate destination selection. Prove exactly one charge per successful flight.
+- **F127** Test returning from an unlocked yard with zero money, a full chest and no reachable parts. Search for a guaranteed route home without debug grants.
+- **F128** Generate safe landing offsets when a pod footprint overlaps new machinery or a carried bale. Respect collision and usable exit space.
+- **F129** Permute pod arrival, objective completion and crew income on one tick. Verify hub identity and unlocked return route after resuming.
+- **F130** Compare return-to-Verdance snapshots after repeated short hops. Check prior base upgrades, outstanding jobs and exploration progress for drift.
+
+### F131–F135 · CD collection and playback rights
+
+- **F131** Model a broken disc started then interrupted by travel or another track. Prove pause/resume cannot create a second play or consume twice.
+- **F132** Exercise a broken and intact copy of the same song in both discovery orders. Prevent a consumed copy from locking permanent playback.
+- **F133** Generate a no-repeat shuffle policy for a changing collection with one-use tracks. Prove it never auto-consumes a broken disc without consent.
+- **F134** Replay first-CD discovery while a story line, menu and existing song overlap. Verify one ownership event and a truthful playback status.
+- **F135** Measure time to three distinct playable songs over varied opening routes. Derive the smallest placement change preserving exploration.
+
+### F136–F140 · Paint discovery and earned inventory
+
+- **F136** Construct a stable paint placement sampler independent of streamed chunk order. Compare collectible IDs across opposite traversal and reload.
+- **F137** Prove all starter routes reach an earnable paint without crossing the locked bridge. Exclude placements inside machines and roofs.
+- **F138** Model simultaneous paint discovery and crew clearing of its host cell. Preserve unclaimed collectibles and prevent duplicate ownership.
+- **F139** Check ownership mapping after a worker changes yard or model tier. Ensure individual paint choices survive reorder without bleeding into another unit.
+- **F140** Derive duplicate protection for late paint sets with uneven rarity. Quantify median and tail completion times without forcing early completion.
+
+### F141–F145 · Incinerator and delivery
+
+- **F141** Prototype a bounded powered intake queue for simultaneous manual throws and automatic drops. Prove mass and payout conservation through saturation.
+- **F142** Simulate power interruption during intake, processing and payout. Derive restart semantics that never duplicate a batch or strand the player.
+- **F143** Stress a ricocheting bale crossing the intake volume multiple times. Use swept collision fixtures to separate accepted throws from grazing misses.
+- **F144** Compare queue discipline under large bot convoys and occasional player deliveries. Bound manual wait without starving the oldest hauler.
+- **F145** Find feedback loops between sale-funded upgrades, processing capacity and automatic purchases. Produce stable throughput curves under burst demand.
+
+### F146–F150 · Navigation correctness
+
+- **F146** Build a dry-route oracle from every starter bank edge to the Garden Row service lane. Identify starts where local turns cycle or lead to water.
+- **F147** Compare recommended turn sequences at walking and boosted speeds across the ramp. Detect reversals caused by overshooting successive bends.
+- **F148** Search for routes where a distance decreases while walking into a cul-de-sac. Compute a path-distance alternative with bounded update cost.
+- **F149** Generate homeward paths after leaving the road midway in both directions. Verify the nearest accessible base versus the last active station.
+- **F150** Run cross-section destination matching when a named area straddles the command radius. Verify partial coverage never leaks hidden workers or loses the objective.
+
+### F151–F155 · Save compatibility under combined features
+
+- **F151** Generate legacy profiles containing partially built bays, old hauler capacities and unresolved orders. Compare two migration passes for idempotence.
+- **F152** Model incomplete writes between user identity creation and the intro. Prove a retry cannot overwrite a different occupied slot.
+- **F153** Stress a single resume with a ready robot, spent disc, pending paint and active zone. Minimize any order-dependent discrepancy.
+- **F154** Differentially replay duplicate worker identifiers from imported legacy rosters. Recover orders without cloning balances or cosmetics.
+- **F155** Simulate storage failure during a reward and immediately retry in an isolated directory. Verify the last recoverable checkpoint remains consistent.
+
+### F156–F160 · Long-session reliability
+
+- **F156** Measure node and reference retention after repeated real hub returns with command selection and music active. Attribute monotonically growing owners.
+- **F157** Construct a deterministic reducer for divergent crew simulation traces. Demonstrate shrinking a seeded failure while preserving its first differing event.
+- **F158** Stress asynchronous detour snapshots when a robot is sold, unloaded or reassigned. Prove stale results never steer a replacement.
+- **F159** Quantify worst-case scheduling budgets when completion, discovery and activation happen in the same frame. Prototype bounded deferral preserving event order.
+- **F160** Replay a full active Verdance economy with manual build waits, scarce parts, scanner detours and local-first dispatch combined. Report median and tails to 15% versus 3.5–5 hours, isolating the largest delay.
