@@ -155,6 +155,13 @@ static func crossing(c: int) -> bool:
 	return active() and bridge_fixed() and inst.crossing_cells.has(c)
 
 
+## [flow] The bridge is fixed and the east bank is still short of banks_goal: the crew sends half its
+## cleaners over (SphereCrew._claim_in), so the "Clean both banks" step is not Lumi's alone.
+static func crew_east() -> bool:
+	return active() and bridge_fixed() and not bool(GameState.flags.get(FLAG_BANKS, false)) \
+		and share("east") < float(cfgv("banks_goal", 0.35))
+
+
 ## [flow] An east bank hex while the bridge is still down: no robot can get there.
 static func cut_off(c: int) -> bool:
 	return active() and not bridge_fixed() and inst.east_set.has(c)

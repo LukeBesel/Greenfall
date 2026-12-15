@@ -34,6 +34,27 @@ point), `Bellford.on_east(world_point)`, `Bellford.deck_at(world_point)`, `Bellf
   `--bellford-view=side|high|deck|east` (fixed camera, rendered), `--bellford-clip` (repair and walk
   over, then quit; with `--write-movie`).
 
+## The flow: Bellford to the crash (15 Dec 2026)
+- **Cards** (`data/objectives.json`, flow "bellford"): after base 2, `bank_west` (west bank at
+  `bridge.west_share`), `bridge` (flag `bellford_bridge_fixed`), `banks` (both banks at `banks_goal`),
+  `shuttle` (the short rocket, built on the home pad), `hub_fly_2` ("Launch the rocket", `crash: 2`),
+  `hub_wake_2` (crash lines), `repair` (flag `rocket_repaired`), then the old hops. Card type `bank`
+  reads `Bellford.bank_value` and shows "x% / y%"; the beam goes to the bridge's near end while Lumi
+  is on the wrong bank. Chapters "The bridge" and "Too heavy to leave" (`data/chapters.json`).
+- **The failed rocket** (`story/crash_rocket.gd`, `data/crash_rocket.json`): E at the pad on the crash
+  step calls `OrbitSites.launch_crash()`; `HubHop.crash` sags the flight, coughs the plume, WREN's two
+  air lines, then a hard landing at the second base and the wreck look (`ShipModel.COND_WRECK`).
+  E at the wreck patches it for `repair_cost` once its Parts are found (COND_PATCHED, flag
+  `rocket_repaired`). Fitted pieces show from `rocket_piece_<id>` flags.
+- **Robots** (`robots/sphere/sphere_crew.gd`): leave east-bank hexes alone while the bridge is down
+  (`Bellford.cut_off`); once fixed, routes split at the bridge (`_bridge_split`), the river hexes
+  under the deck count as passable (`Bellford.crossing`) and bots ride the deck (`Bellford.deck_above`).
+- **Old saves**: saves from before 15 Dec that are past base 2 keep the walk to Garden Row
+  (`flags.walk_flow`, `Objectives.walk_flow()`, `walk_flow` overrides in objectives.json); older
+  ones move onto the new chain. Saves with no river count the river steps done; other planets drop them.
+- **Autoplay** (`tools/autoplay.gd`): cleans the bank it needs, repairs the bridge, launches the crash,
+  patches the wreck (state 6), and prints `bellford west/east %` every minute.
+
 ## Not done yet
-Robots and autoplay do not path over the bridge; TargetReach / city-walk audits do not know the
-bridge (east-bank targets count as cut off until it is repaired).
+TargetReach / city-walk audits do not know the bridge (east-bank targets count as cut off until it is
+repaired). Robots' play area (18 rings) does not reach the whole east bank.

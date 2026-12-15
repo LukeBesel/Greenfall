@@ -734,6 +734,15 @@ func claim_dirty(from: int, hub: int, p_rings: int = -1, role: String = "clean",
 
 
 func _claim_in(from: int, hub: int, lim: float, role: String, who: String, zone: Dictionary, avoid: Dictionary = {}) -> int:
+	# [flow] Bridge fixed, the east bank still short of its share: half the cleaners cross the Wend.
+	if role != "skim" and role != "plant" and role != "water" and Bellford.crew_east() and (who.hash() & 1) == 0:
+		var e: int = _claim_scan(from, hub, lim, role, who, zone, avoid, true)
+		if e >= 0:
+			return e
+	return _claim_scan(from, hub, lim, role, who, zone, avoid, false)
+
+
+func _claim_scan(from: int, hub: int, lim: float, role: String, who: String, zone: Dictionary, avoid: Dictionary, east_only: bool) -> int:
 	if zone.is_empty() and grid.distance_m(from, hub) >= lim:
 		from = hub  # outside its region (just built, or ordered away): search from the hub
 	var seen: Dictionary = {from: true}
@@ -744,7 +753,7 @@ func _claim_in(from: int, hub: int, lim: float, role: String, who: String, zone:
 		for c: int in front:
 			steps += 1
 			if (zone.is_empty() or zone.has(c)) and not avoid.has(c) and not _claimed.has(c) and float(_skip.get(c, -1.0)) < _t and wants(role, c) \
-					and (role == "skim" or not Bellford.cut_off(c)):  # [flow] the east bank waits for the bridge
+					and (role == "skim" or not Bellford.cut_off(c)) and (not east_only or Bellford.cell_on(c, "east")):  # [flow] the east bank waits for the bridge
 				_claimed[c] = who
 				return c
 			for k: int in grid.nbr_count[c]:
