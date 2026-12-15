@@ -546,7 +546,7 @@ msgstr ""
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr ""
 
-#: fauna/fauna.gd:2948 ui/subtitles.gd:778
+#: fauna/fauna.gd:2948 ui/subtitles.gd:777
 msgid "New sighting: %s. It's in the Codex now."
 msgstr ""
 
@@ -683,7 +683,7 @@ msgstr ""
 msgid "Use {interact} at the west end of the bridge."
 msgstr ""
 
-#: planet/bellford/bellford.gd:246 story/objectives.gd:3399 ui/list_detail.gd:1025
+#: planet/bellford/bellford.gd:246 story/objectives.gd:3401 ui/list_detail.gd:1025
 #: ui/objective_card.gd:471 ui/objective_card.gd:834
 msgid "Dig up parts, or find them in trash."
 msgstr ""
@@ -1845,7 +1845,7 @@ msgid "Upgrades need a workbench. Head back to the base."
 msgstr ""
 
 #: scenes/slice_orbit.gd:1250 systems/camp/camp.gd:256
-msgid "Workbench fixed! Press %s at it to buy upgrades."
+msgid "Workbench fixed. Press %s at it to build with your cubes."
 msgstr ""
 
 #: scenes/story_preview.gd:156 ui/loading_screen.gd:282
@@ -1869,7 +1869,7 @@ msgid "Your base has grown as far as the demo goes."
 msgstr ""
 
 #: steam/demo_end_screen.gd:52
-msgid "In the full game Lumi builds the base up to level 5, plants whole districts until they thrive, grows them into a bright future city, and flies rockets to dozens of bases across the planet. Your demo progress carries over."
+msgid "In the full game Lumi builds the base up to level 5, wakes the old bases across Verdance, and flies on to four more worlds to bring the Settlers home. Your demo progress carries over."
 msgstr ""
 
 #: steam/demo_end_screen.gd:60 ui/codex_screen.gd:901
@@ -1937,7 +1937,7 @@ msgstr ""
 msgid "Thank you, {name}. We are home."
 msgstr ""
 
-#: story/bloom_finale.gd:237
+#: story/bloom_finale.gd:255
 msgid "The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. Progress shows on the hologram ({open_globe})."
 msgstr ""
 
@@ -1958,7 +1958,7 @@ msgid "Bloom Core  25%"
 msgstr ""
 
 #: story/core_charge.gd:313
-msgid "There. The signal holds now. I can hear you clearly, Lumi."
+msgid "There. Your core is a quarter full, Lumi. I can see your glow from up here."
 msgstr ""
 
 #: story/core_charge.gd:333
@@ -2296,7 +2296,7 @@ msgid "Still no green down there, Lumi."
 msgstr ""
 
 #: story/intro.gd:410
-msgid "Nothing grows in the trash. The people sleep, and we wait."
+msgid "Nothing grows in the trash. The Settlers sleep, and we wait."
 msgstr ""
 
 #: story/intro.gd:411
@@ -2308,7 +2308,7 @@ msgid "Lumi. Come away from the glass."
 msgstr ""
 
 #: story/intro.gd:413
-msgid "The glass is breaking! Take the tray. Get to the pod!"
+msgid "The glass is breaking, Lumi. Take the tray. Go to the pod."
 msgstr ""
 
 #: story/intro.gd:414
@@ -2396,7 +2396,7 @@ msgid "Build the Request Board for jobs while we clean."
 msgstr ""
 
 #: story/objectives.gd:285
-msgid "That junk has parts for a signal tower. I'll guide you [glitch]ho—[/glitch]"
+msgid "The bin turns trash into cubes. Cubes build robots and a signal tower. [glitch]Lu—[/glitch]"
 msgstr ""
 
 #: story/objectives.gd:446
@@ -2460,7 +2460,7 @@ msgstr ""
 msgid "Back to %s"
 msgstr ""
 
-#: story/objectives.gd:642 story/objectives.gd:3408
+#: story/objectives.gd:642 story/objectives.gd:3410
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr ""
 
@@ -2503,7 +2503,7 @@ msgid "Haul Bug"
 msgstr ""
 
 #: story/objectives.gd:815 story/objectives.gd:833 story/objectives.gd:868
-#: story/objectives.gd:938 story/objectives.gd:3221 systems/glim/glim_guide.gd:184
+#: story/objectives.gd:938 story/objectives.gd:3223 systems/glim/glim_guide.gd:184
 msgid "Clean new hexes for Parts."
 msgstr ""
 
@@ -2521,17 +2521,17 @@ msgstr ""
 msgid "Scoopie"
 msgstr ""
 
-#: story/objectives.gd:858 story/objectives.gd:3303 ui/objective_card.gd:469
+#: story/objectives.gd:858 story/objectives.gd:3305 ui/objective_card.gd:469
 #: ui/settings_panel.gd:873
 msgid "Carry your bale to the scale by the bin."
 msgstr ""
 
-#: story/objectives.gd:864 story/objectives.gd:3210 systems/glim/glim_guide.gd:169
+#: story/objectives.gd:864 story/objectives.gd:3212 systems/glim/glim_guide.gd:169
 #: systems/glim/glim_guide.gd:180
 msgid "Follow the signal and press [%s] to dig."
 msgstr ""
 
-#: story/objectives.gd:866 story/objectives.gd:3219 systems/glim/glim_guide.gd:182
+#: story/objectives.gd:866 story/objectives.gd:3221 systems/glim/glim_guide.gd:182
 msgid "Scoop up scrap metal for Parts."
 msgstr ""
 
@@ -2620,7 +2620,7 @@ msgstr ""
 msgid "Goal complete  ·  %s"
 msgstr ""
 
-#: story/objectives.gd:2122 story/objectives.gd:3350 story/objectives.gd:3384
+#: story/objectives.gd:2122 story/objectives.gd:3352 story/objectives.gd:3386
 msgid "Too heavy. Buy Lift Strength at the workbench."
 msgstr ""
 
@@ -2628,83 +2628,83 @@ msgstr ""
 msgid "The Windpump has a spare lift coil. Your crew can keep working here."
 msgstr ""
 
-#: story/objectives.gd:2806
+#: story/objectives.gd:2808
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr ""
 
-#: story/objectives.gd:2843 story/objectives.gd:3323 tools/walk_opening.gd:1332
+#: story/objectives.gd:2845 story/objectives.gd:3325 tools/walk_opening.gd:1337
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr ""
 
-#: story/objectives.gd:2898 systems/glim/glim_guide.gd:141
+#: story/objectives.gd:2900 systems/glim/glim_guide.gd:141
 msgid "Watch your red lamp. Faster flashes mean Parts are close."
 msgstr ""
 
-#: story/objectives.gd:3216
+#: story/objectives.gd:3218
 msgid "Scoop metal for Parts while the crew sells bales."
 msgstr ""
 
-#: story/objectives.gd:3298
+#: story/objectives.gd:3300
 msgid "Walk onto the outpost scale to sell."
 msgstr ""
 
-#: story/objectives.gd:3300 tools/walk_travel.gd:445
+#: story/objectives.gd:3302 tools/walk_travel.gd:445
 msgid "Carry your bale to this base's scale by its bin."
 msgstr ""
 
-#: story/objectives.gd:3302
+#: story/objectives.gd:3304
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr ""
 
-#: story/objectives.gd:3324
+#: story/objectives.gd:3326
 msgid "Your chest is full. Bring it to the bin."
 msgstr ""
 
-#: story/objectives.gd:3361
+#: story/objectives.gd:3363
 msgid "Your chest is full. %s has a bin too."
 msgstr ""
 
-#: story/objectives.gd:3365
+#: story/objectives.gd:3367
 msgid "Carry your bale on to %s. It has a scale."
 msgstr ""
 
-#: story/objectives.gd:3369
+#: story/objectives.gd:3371
 msgid "Chest full. Follow the amber marker to this base's bin."
 msgstr ""
 
-#: story/objectives.gd:3369
+#: story/objectives.gd:3371
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr ""
 
-#: story/objectives.gd:3409
+#: story/objectives.gd:3411
 msgid "Follow the amber marker home to the tall smoke."
 msgstr ""
 
-#: story/objectives.gd:3417
+#: story/objectives.gd:3419
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr ""
 
-#: story/objectives.gd:3494
+#: story/objectives.gd:3496
 msgid "Fly to Garden Row"
 msgstr ""
 
-#: story/objectives.gd:3495
+#: story/objectives.gd:3497
 msgid "Take your rocket to Garden Row. The Windpump has a spare lift coil."
 msgstr ""
 
-#: story/objectives.gd:3561 story/objectives.gd:3614
+#: story/objectives.gd:3563 story/objectives.gd:3616
 msgid "%d m"
 msgstr ""
 
-#: story/objectives.gd:3603
+#: story/objectives.gd:3605
 msgid "Halfway, Lumi. Your crew sold a load back home."
 msgstr ""
 
-#: story/objectives.gd:3607
+#: story/objectives.gd:3609
 msgid "Halfway, Lumi. I can still hear you."
 msgstr ""
 
-#: story/objectives.gd:3613 ui/rocket_picker.gd:177
+#: story/objectives.gd:3615 ui/rocket_picker.gd:177
 msgid "%.1f km"
 msgstr ""
 
@@ -2773,7 +2773,7 @@ msgstr ""
 msgid "Next stop, %s. Pick it at the rocket."
 msgstr ""
 
-#: story/treasures.gd:310 tools/walk_treasures.gd:167
+#: story/treasures.gd:310 tools/walk_treasures.gd:180
 msgid "E   Pick up the CD"
 msgstr ""
 
@@ -2813,95 +2813,95 @@ msgstr ""
 msgid "Buy a bigger chest"
 msgstr ""
 
-#: story/tv_broadcast.gd:20
+#: story/tv_broadcast.gd:21
 msgid "OLD TOWN IN BLOOM: SEED SWAP THIS SATURDAY"
 msgstr ""
 
-#: story/tv_broadcast.gd:21
+#: story/tv_broadcast.gd:22
 msgid "MINING RIGS LAND ON EVERY WORLD"
 msgstr ""
 
-#: story/tv_broadcast.gd:22
+#: story/tv_broadcast.gd:23
 msgid "THE SYSTEM IS STRIP-MINED. THE WASTE STAYS HERE"
 msgstr ""
 
-#: story/tv_broadcast.gd:23
+#: story/tv_broadcast.gd:24
 msgid "EVACUATION: ALL RESIDENTS TO THE CRADLE"
 msgstr ""
 
-#: story/tv_broadcast.gd:24
+#: story/tv_broadcast.gd:25
 msgid "OLD TOWN, TONIGHT. A SIGN ON THE TOWN HALL"
 msgstr ""
 
-#: story/tv_broadcast.gd:25 story/tv_broadcast.gd:200
+#: story/tv_broadcast.gd:26 story/tv_broadcast.gd:213
 msgid "SIGNAL LOST"
 msgstr ""
 
-#: story/tv_broadcast.gd:104
+#: story/tv_broadcast.gd:106
 msgid "CH 4  ·  OLD TOWN NEWS  ·  LAST BROADCAST"
 msgstr ""
 
-#: story/tv_broadcast.gd:118
-msgid "{interact}  [k]/ Esc  [/k]turn it off"
+#: story/tv_broadcast.gd:120
+msgid "[k]Space[/k]{pad:ui_accept}  pause   ·   {kbd:interact}  [k]/ Esc  [/k]{pad:ui_cancel}  turn it off"
 msgstr ""
 
-#: story/tv_broadcast.gd:209
+#: story/tv_broadcast.gd:222
 msgid "LIVE"
 msgstr ""
 
-#: story/tv_broadcast.gd:325
+#: story/tv_broadcast.gd:338
 msgid "BREAKING"
 msgstr ""
 
-#: story/tv_broadcast.gd:353
+#: story/tv_broadcast.gd:366
 msgid "CRADLE"
 msgstr ""
 
-#: story/tv_broadcast.gd:374
+#: story/tv_broadcast.gd:387
 msgid "WE'LL BE BACK"
 msgstr ""
 
-#: story/verdance_ending.gd:45
+#: story/verdance_ending.gd:46
 msgid "Lumi. Put the scoop down a moment. Look up."
 msgstr ""
 
-#: story/verdance_ending.gd:46
+#: story/verdance_ending.gd:47
 msgid "That is me, Lumi. The engines took a long time to mend."
 msgstr ""
 
-#: story/verdance_ending.gd:47
+#: story/verdance_ending.gd:48
 msgid "There is green down there now. Enough to come home to."
 msgstr ""
 
-#: story/verdance_ending.gd:48
+#: story/verdance_ending.gd:49
 msgid "For three hundred years nothing grew. Then you fell."
 msgstr ""
 
-#: story/verdance_ending.gd:49
+#: story/verdance_ending.gd:50
 msgid "The Settlers are waking. They will see what you did."
 msgstr ""
 
-#: story/verdance_ending.gd:50
+#: story/verdance_ending.gd:51
 msgid "Welcome home, Lumi."
 msgstr ""
 
-#: story/verdance_ending.gd:52
+#: story/verdance_ending.gd:53
 msgid "The Cradle is home. You can keep cleaning Verdance for as long as you like."
 msgstr ""
 
-#: story/wren.gd:155
-msgid "Lumi? There you are. Verdance's gravity is stronger than I calculated."
+#: story/wren.gd:159
+msgid "You are down, Lumi. I did the sums again. Verdance's gravity is far stronger than the dome's."
 msgstr ""
 
-#: story/wren.gd:158
-msgid "For orbit we need a stronger frame, guidance, a fuel cell and thrusters. One short hop at a time."
+#: story/wren.gd:162
+msgid "For orbit we need more power: a stronger frame, guidance, a fuel cell and thrusters. Each one is in a different town, and I will find them."
 msgstr ""
 
-#: story/wren.gd:280
+#: story/wren.gd:288
 msgid "I can hear your crew from orbit, Lumi. The yard scale just rang."
 msgstr ""
 
-#: story/wren.gd:289
+#: story/wren.gd:297
 msgid "Remember that first blade of grass, Lumi? Look at your map now [%s]."
 msgstr ""
 
@@ -2909,7 +2909,7 @@ msgstr ""
 msgid "%d achievements unlocked. See them in the Codex ({open_codex})."
 msgstr ""
 
-#: systems/achievements.gd:206 ui/subtitles.gd:776
+#: systems/achievements.gd:206 ui/subtitles.gd:775
 msgid "Achievement: %s. %s"
 msgstr ""
 
@@ -3546,7 +3546,7 @@ msgstr ""
 msgid "Every plinth is full. The Museum is complete: everything Lumi found, kept for whoever comes next."
 msgstr ""
 
-#: systems/perf_bench.gd:479 ui/pause_menu.gd:160
+#: systems/perf_bench.gd:484 ui/pause_menu.gd:160
 msgid "F9: speed test"
 msgstr ""
 
@@ -3975,7 +3975,7 @@ msgid "Trash bin, level %d of %d"
 msgstr ""
 
 #: systems/camp/hub_builds.gd:150
-msgid "WREN reaches you through the signal tower. Each level makes her clearer."
+msgid "WREN reaches you through the signal tower. Each level makes him clearer."
 msgstr ""
 
 #: systems/camp/hub_builds.gd:154
@@ -4111,12 +4111,8 @@ msgstr ""
 msgid "Find the small lantern robot in the trash"
 msgstr ""
 
-#: systems/glim/glim_director.gd:302
-msgid "A small lantern robot wakes in the trash beside you. This is Juno. He lights the way at night."
-msgstr ""
-
-#: systems/glim/glim_director.gd:304
-msgid "Something in the trash blinks at you. This is Juno, a small lantern robot. He lights the way at night."
+#: systems/glim/glim_director.gd:302 systems/glim/glim_director.gd:304
+msgid "Juno, the small lantern robot who held on to your pod, wakes beside you. He lights the way at night."
 msgstr ""
 
 #: systems/glim/glim_director.gd:306
@@ -4224,7 +4220,7 @@ msgid "Pick %s at the rocket. I'm riding inside this time!"
 msgstr ""
 
 #: systems/glim/glim_guide.gd:403
-msgid "Fly to {base}. Wake it to earn {reward}."
+msgid "Fly to {base}. Its old stores open when it wakes: {reward}."
 msgstr ""
 
 #: systems/glim/glim_guide.gd:417
@@ -4300,7 +4296,7 @@ msgid "Fly to %s. The Big Wheel has a fuel cell."
 msgstr ""
 
 #: systems/glim/glim_guide.gd:540
-msgid "Fly to %s for the thrusters. Let's beat gravity!"
+msgid "Fly to %s for the thrusters."
 msgstr ""
 
 #: systems/glim/glim_guide.gd:578
@@ -4423,7 +4419,7 @@ msgstr ""
 msgid "The Fabricator charges for each new robot as soon as work starts."
 msgstr ""
 
-#: tools/focus_shot.gd:65 tools/title_walk.gd:173 tools/walk_opening.gd:1148
+#: tools/focus_shot.gd:65 tools/title_walk.gd:173 tools/walk_opening.gd:1153
 #: tools/walk_pad.gd:573 ui/main_menu.gd:424 ui/pause_menu.gd:139
 msgid "Quit"
 msgstr ""
@@ -4484,7 +4480,7 @@ msgstr ""
 msgid "%s  BASE"
 msgstr ""
 
-#: tools/walk_opening.gd:376 data/objectives.json:objectives[dump3].hint
+#: tools/walk_opening.gd:376
 msgid "Each load here helps pay for the Baler."
 msgstr ""
 
@@ -4500,12 +4496,12 @@ msgstr ""
 msgid "Rocket not ready"
 msgstr ""
 
-#: tools/walk_treasures.gd:62 tools/walk_treasures.gd:83 tools/walk_treasures.gd:97
-#: tools/walk_treasures.gd:99 data/treasures.json:planets.verdance.treasures[tin_rocket].name
+#: tools/walk_treasures.gd:62 tools/walk_treasures.gd:94 tools/walk_treasures.gd:110
+#: tools/walk_treasures.gd:112 data/treasures.json:planets.verdance.treasures[tin_rocket].name
 msgid "Tin Rocket"
 msgstr ""
 
-#: tools/walk_treasures.gd:97
+#: tools/walk_treasures.gd:110
 msgid "Found: %s. Kept in Pause > Keepsakes > Treasures."
 msgstr ""
 
@@ -10301,7 +10297,7 @@ msgid "Far out at sea, something huge comes up for air: a long grey back, a slow
 msgstr ""
 
 #: data/codex.json:homeward.charter.name
-msgid "The Sleepers' Charter"
+msgid "The Settlers' Charter"
 msgstr ""
 
 #: data/codex.json:homeward.charter.hint data/codex.json:homeward.buried_worlds.hint
@@ -12775,7 +12771,7 @@ msgid "Clean 3 hexes"
 msgstr ""
 
 #: data/goals.json:goals[earn_1k].text
-msgid "Earn 1,000 cubes"
+msgid "Make 1,000 cubes"
 msgstr ""
 
 #: data/goals.json:goals[scoopie_1].text
@@ -12783,7 +12779,7 @@ msgid "Build a Scoopie"
 msgstr ""
 
 #: data/goals.json:goals[earn_3k].text
-msgid "Earn 3,000 cubes"
+msgid "Make 3,000 cubes"
 msgstr ""
 
 #: data/goals.json:goals[hex_5].text
@@ -12972,7 +12968,7 @@ msgid "Build 4 robots"
 msgstr ""
 
 #: data/goals.json:goals[earn_10k].text
-msgid "Earn 10,000 cubes"
+msgid "Make 10,000 cubes"
 msgstr ""
 
 #: data/goals.json:goals[shards_2].text
@@ -13008,7 +13004,7 @@ msgid "Clean 25 hexes"
 msgstr ""
 
 #: data/goals.json:goals[earn_50k].text
-msgid "Earn 50,000 cubes"
+msgid "Make 50,000 cubes"
 msgstr ""
 
 #: data/goals.json:goals[hex_28].text
@@ -13052,11 +13048,11 @@ msgid "Build 15 robots"
 msgstr ""
 
 #: data/goals.json:goals[earn_75k].text
-msgid "Earn 75,000 cubes"
+msgid "Make 75,000 cubes"
 msgstr ""
 
 #: data/goals.json:goals[earn_100k].text
-msgid "Earn 100,000 cubes"
+msgid "Make 100,000 cubes"
 msgstr ""
 
 #: data/goals.json:goals[air_1k].text
@@ -13088,7 +13084,7 @@ msgid "Build a Multibot"
 msgstr ""
 
 #: data/goals.json:goals[earn_150k].text
-msgid "Earn 150,000 cubes"
+msgid "Make 150,000 cubes"
 msgstr ""
 
 #: data/goals.json:goals[base2_3].text
@@ -13757,7 +13753,7 @@ msgid "Lumi? It's WREN. I saw your pod go down. I'm keeping the light on for you
 msgstr ""
 
 #: data/objectives.json:brief.lines
-msgid "Fix the old workbench. That junk has parts for a signal tower. I'll guide you [glitch]ho—[/glitch]"
+msgid "Fix the old workbench. The bin turns trash into cubes. Cubes build robots and a signal tower. [glitch]Lu—[/glitch]"
 msgstr ""
 
 #: data/objectives.json:objectives[dump3].text
@@ -13769,7 +13765,11 @@ msgid "Fill the bin"
 msgstr ""
 
 #: data/objectives.json:objectives[dump3].desc
-msgid "Dump trash here to earn cubes for a bigger chest."
+msgid "The bin turns trash into cubes. The bench builds with them."
+msgstr ""
+
+#: data/objectives.json:objectives[dump3].hint
+msgid "Each load brings the Baler closer."
 msgstr ""
 
 #: data/objectives.json:objectives[dump3].lines
@@ -13788,8 +13788,8 @@ msgstr ""
 msgid "Save up for the Baler"
 msgstr ""
 
-#: data/objectives.json:objectives[baler].desc data/story_reasons.json:goal_reasons
-msgid "Empty your chest at the bin to earn cubes."
+#: data/objectives.json:objectives[baler].desc
+msgid "Keep filling the bin. Pressed bales make more cubes."
 msgstr ""
 
 #: data/objectives.json:objectives[baler].lines
@@ -13801,7 +13801,7 @@ msgid "Sell 3 bales"
 msgstr ""
 
 #: data/objectives.json:objectives[power].desc
-msgid "Press {cube} to bale. A check means 50% more."
+msgid "Press {cube} to bale. Bales at the scale power the base."
 msgstr ""
 
 #: data/objectives.json:objectives[power].lines
@@ -13840,8 +13840,8 @@ msgstr ""
 msgid "Clear that patch of ground. I want to see if anything survived."
 msgstr ""
 
-#: data/objectives.json:objectives[bench2].desc data/chains/tidewell.json:objectives[tw_dredger].hint
-msgid "At the workbench, choose Bot Bay in the Build tab."
+#: data/objectives.json:objectives[bench2].desc
+msgid "Workbench, Build tab. A Bot Bay builds robots that clean."
 msgstr ""
 
 #: data/objectives.json:objectives[bench2].lines
@@ -13897,7 +13897,7 @@ msgid "Rebuild the base to level 2"
 msgstr ""
 
 #: data/objectives.json:objectives[base2].desc
-msgid "Workbench, Upgrades tab. The Workshop raises bale prices."
+msgid "Workbench, Upgrades tab. A Workshop gets more from bales."
 msgstr ""
 
 #: data/objectives.json:objectives[base2].lines
@@ -13985,7 +13985,7 @@ msgid "Rebuild the base to level 3"
 msgstr ""
 
 #: data/objectives.json:objectives[base3].desc
-msgid "Workbench, Upgrades tab. Build Landing Yard's Depot."
+msgid "Upgrades tab. A Depot sorts bales for more cubes."
 msgstr ""
 
 #: data/objectives.json:objectives[base3].lines
@@ -16933,7 +16933,7 @@ msgid "There's the yard where you fell, Lumi. Look how far your crew has come."
 msgstr ""
 
 #: data/story_arc.json:planets.verdance.leave
-msgid "I see four more worlds, Lumi. What if there's grass waiting on them too?"
+msgid "The star chart shows four more worlds, Lumi. All of them buried, like this one."
 msgstr ""
 
 #: data/story_arc.json:planets.ochre.reason
@@ -16945,7 +16945,7 @@ msgid "Two suns over Ochre, Lumi. You can fly back to Verdance from this pad any
 msgstr ""
 
 #: data/story_arc.json:planets.ochre.leave
-msgid "Hear that? A radio on Tidewell, still calling for help after all this time."
+msgid "There is a radio on Tidewell, Lumi. After all this time, it is still calling for help."
 msgstr ""
 
 #: data/story_arc.json:planets.tidewell.reason
@@ -16957,7 +16957,7 @@ msgid "Tidewell. Islands and rain, and the harbour radio is still on."
 msgstr ""
 
 #: data/story_arc.json:planets.tidewell.leave
-msgid "The dredger logs say the miners sold Rime's heat. How do you sell heat?"
+msgid "The dredger logs say the miners sold Rime's heat. I did not know heat could be sold."
 msgstr ""
 
 #: data/story_arc.json:planets.rime.reason
@@ -16981,7 +16981,7 @@ msgid "Anvil. Rust from top to bottom, and the office lights are still on."
 msgstr ""
 
 #: data/story_arc.json:planets.anvil.leave
-msgid "That little light I left on for you? You can see it from here."
+msgid "That small light is the Cradle, Lumi. The Settlers sleep under it. I left it on for you."
 msgstr ""
 
 #: data/story_arc.json:cradle.reason
@@ -17093,11 +17093,15 @@ msgid "Every piece you pick up is one less on Verdance."
 msgstr ""
 
 #: data/story_reasons.json:goal_reasons
-msgid "The bin turns trash into cubes."
+msgid "The bin turns trash into cubes, and the bench builds with them."
 msgstr ""
 
 #: data/story_reasons.json:goal_reasons
 msgid "Better tools mean more trash in every trip."
+msgstr ""
+
+#: data/story_reasons.json:goal_reasons
+msgid "A Baler presses trash tight, so it makes more cubes."
 msgstr ""
 
 #: data/story_reasons.json:goal_reasons
@@ -17109,7 +17113,7 @@ msgid "The scale weighs your bale and recycles it into cubes."
 msgstr ""
 
 #: data/story_reasons.json:goal_reasons
-msgid "Big trash holds the most cubes. It takes strong arms."
+msgid "Big trash makes the most cubes. It takes strong arms."
 msgstr ""
 
 #: data/story_reasons.json:goal_reasons
@@ -17189,7 +17193,11 @@ msgid "A little music makes the base feel like home."
 msgstr ""
 
 #: data/story_reasons.json:goal_reasons
-msgid "Your robots work hard. Let them look their best."
+msgid "A painted robot is easy to pick out across a field."
+msgstr ""
+
+#: data/story_reasons.json:goal_reasons
+msgid "A robot built for its ground does its job better."
 msgstr ""
 
 #: data/story_reasons.json:goal_reasons
@@ -18073,7 +18081,7 @@ msgid "Lumi. I hear you. Thin, but I hear you."
 msgstr ""
 
 #: data/wren_lines.json:first_grass
-msgid "Lumi, it's green! Three hundred years at this window, and today I can see grass."
+msgid "Lumi, it is green. Three hundred years at this window, and today I can see grass."
 msgstr ""
 
 #: data/wren_lines.json:signal_up
@@ -19017,11 +19025,11 @@ msgid "...signal... old one..."
 msgstr ""
 
 #: data/wren_lines.json:home_half
-msgid "Picked up something old on the band. An old message. Want to read it?"
+msgid "There is an old message on the band, Lumi. I put it in the Codex for you."
 msgstr ""
 
 #: data/wren_lines.json:home_half
-msgid "Half-way here. Every time this place gets greener, its ghosts start talking. I've got another one for you."
+msgid "Half of this world is green. The greener it gets, the more of its old voices I can hear. One is in the Codex."
 msgstr ""
 
 #: data/wren_lines.json:home_restored
@@ -19033,7 +19041,7 @@ msgid "That's the whole planet breathing again. The Cradle will have seen that f
 msgstr ""
 
 #: data/wren_lines.json:home_restored
-msgid "Another world alive. I logged it for the Cradle: 'Planet restored. Robot insufferably pleased with itself.' Accurate?"
+msgid "Another world alive. I have logged it for the Cradle, with your name beside it."
 msgstr ""
 
 #: data/wren_lines.json:home_rocket
@@ -19053,19 +19061,15 @@ msgid "The last seed is in. I kept the light on for you, Lumi. Come home."
 msgstr ""
 
 #: data/wren_lines.json:world_ice_moon_arrival
-msgid "An ice moon. The miners kept their cold storage out here. Cold keeps things, {name}. Even old secrets."
-msgstr ""
-
-#: data/wren_lines.json:world_ice_moon_arrival
-msgid "Everything froze where they dropped it. Even the junk looks like it's waiting for a refund."
+msgid "An ice moon. The miners took its warm core and left the rest to freeze. Cold keeps things, {name}. Even old secrets."
 msgstr ""
 
 #: data/wren_lines.json:world_ice_moon_memory_1
-msgid "Old ice-haul lists, still in the silo's memory. The miners melted this moon's lakes for coolant and shipped the water off-world. The trash, they left right here."
+msgid "The silo still keeps its haul lists. The miners tapped this moon's warm core and sold the heat. The lakes froze over, and they left their trash on the ice."
 msgstr ""
 
 #: data/wren_lines.json:world_ice_moon_halfway
-msgid "Halfway. The lakes under the ice are filling again. Nobody planned for things coming back."
+msgid "Halfway. The ice over the lakes is thinning. Nobody planned for anything coming back."
 msgstr ""
 
 #: data/wren_lines.json:world_ice_moon_memory_2
@@ -19077,19 +19081,15 @@ msgid "Green under a ringed sky. The miners wrote this moon off as a loss. They 
 msgstr ""
 
 #: data/wren_lines.json:world_desert_world_arrival
-msgid "A desert world. It wasn't always one. The miners pumped its water dry and sold it by the litre."
-msgstr ""
-
-#: data/wren_lines.json:world_desert_world_arrival
-msgid "Sun, sand and one very small robot. I like our odds. Mostly."
+msgid "A desert world. It was not always one. The miners pumped its water dry and sold it by the litre."
 msgstr ""
 
 #: data/wren_lines.json:world_desert_world_memory_1
-msgid "Old survey file, partial: 'Remaining yield negligible. Recommend abandonment in place.' In place. That's their phrase for leaving the mess."
+msgid "An old survey file: 'Remaining yield negligible. Abandon in place.' That was their way of saying they left the mess."
 msgstr ""
 
 #: data/wren_lines.json:world_desert_world_halfway
-msgid "Halfway green, on a planet they filed as 'negligible'. I'm keeping a list of their mistakes. It's getting long."
+msgid "Half of Ochre is green now. The miners filed this world as negligible."
 msgstr ""
 
 #: data/wren_lines.json:world_desert_world_memory_2
@@ -19097,15 +19097,11 @@ msgid "That solar tower powered the pumps. When the water ran out they stopped p
 msgstr ""
 
 #: data/wren_lines.json:world_desert_world_restored
-msgid "Shade, water, flowers in the sand. 'Negligible', they said. I'm framing that word."
+msgid "Flowers in the sand, and shade to sit in. They called this world negligible. They were wrong."
 msgstr ""
 
 #: data/wren_lines.json:world_ocean_world_arrival
 msgid "An ocean world. The miners dredged its sea floor for metals and dumped the tailings along every coast. Mind the edges."
-msgstr ""
-
-#: data/wren_lines.json:world_ocean_world_arrival
-msgid "Salt in the air, salt on the junk. Don't lick anything, {name}."
 msgstr ""
 
 #: data/wren_lines.json:world_ocean_world_memory_1
@@ -19113,11 +19109,11 @@ msgid "I found the dumping schedule. Every tide for forty years. They called it 
 msgstr ""
 
 #: data/wren_lines.json:world_ocean_world_halfway
-msgid "Halfway. The water's clearing. The fish are cautiously reconsidering."
+msgid "Halfway. The water is clearing. The fish are coming back into the shallows."
 msgstr ""
 
 #: data/wren_lines.json:world_ocean_world_memory_2
-msgid "Those surge gates kept the dredging yards dry. When they left, nobody closed them, and the sea took the yards back. Fair."
+msgid "Those surge gates kept the dredging yards dry. When the miners left, nobody closed them, and the sea took the yards back."
 msgstr ""
 
 #: data/wren_lines.json:world_ocean_world_restored
@@ -19152,16 +19148,12 @@ msgstr ""
 msgid "A rust world. This is where the miners broke up their old ships. Pole to pole, and nothing switched off properly."
 msgstr ""
 
-#: data/wren_lines.json:world_rust_world_arrival
-msgid "The air tastes like old pennies. I don't have a tongue. I can still tell."
-msgstr ""
-
 #: data/wren_lines.json:world_rust_world_memory_1
 msgid "The miners' books: the tonnage stripped from every planet in the system, filed here. They kept perfect books on how they ruined everything."
 msgstr ""
 
 #: data/wren_lines.json:world_rust_world_halfway
-msgid "Halfway. Less rust in the wind. I don't have lungs, but I have standards."
+msgid "Halfway. There is less rust in the wind now."
 msgstr ""
 
 #: data/wren_lines.json:world_rust_world_memory_2
@@ -19206,6 +19198,10 @@ msgstr ""
 
 #: data/chains/tidewell.json:objectives[tw_dredger].desc
 msgid "At the Bot Bay, build a Dredger to clear the seabed."
+msgstr ""
+
+#: data/chains/tidewell.json:objectives[tw_dredger].hint
+msgid "At the workbench, choose Bot Bay in the Build tab."
 msgstr ""
 
 #: data/chains/tidewell.json:objectives[tw_dredger].lines
