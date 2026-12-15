@@ -9,6 +9,9 @@ extends VBoxContainer
 ##   Glim      - [buddy] Glim's upgrade tracks (ui/glim_bench.gd), once he's found.
 ##   Rocket    - the rocket stages, once the pad is open.
 ## A section with nothing in it is not shown.
+## [machines2] MachineKit skeleton (docs/MACHINE_SCREENS.md): a header (workbench paint stroke,
+## UPGRADES, one plain line), plain eyebrows over the sections, and every button says what is
+## missing when it can't be pressed (BuildPanel.verb_or_why).
 
 signal card_bought
 
@@ -29,6 +32,7 @@ var _glim: GlimBench  # [buddy]
 func _ready() -> void:
 	add_theme_constant_override("separation", 12)
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	add_child(MachineKit.header(tr("Upgrades"), tr("Make Lumi, the base and its machines better."), "workbench"))
 	_add_card_section(tr("Lumi"), "patch")
 	_glim = GlimBench.new()  # [buddy] Glim's tracks, once he's found
 	_glim.world = world
@@ -36,7 +40,7 @@ func _ready() -> void:
 	_base = VBoxContainer.new()
 	_base.add_theme_constant_override("separation", 10)
 	add_child(_base)
-	_base.add_child(BenchKit.caps(tr("Base")))
+	_base.add_child(MachineKit.eyebrow(tr("Base")))
 	if hub:
 		_hub_panel = HubPanel.new()
 		_hub_panel.hero_only = true
@@ -46,7 +50,7 @@ func _ready() -> void:
 	_tier_list.add_theme_constant_override("separation", 10)
 	_base.add_child(_tier_list)
 	_add_card_section(tr("Machines"), "hub")
-	_rocket_head = BenchKit.caps(tr("Rocket"))
+	_rocket_head = MachineKit.eyebrow(tr("Rocket"))
 	add_child(_rocket_head)
 	_rockets = RocketsPanel.new()
 	_rockets.world = world
@@ -61,7 +65,7 @@ func _add_card_section(title: String, tab: String) -> void:
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 10)
 	add_child(box)
-	box.add_child(BenchKit.caps(title))
+	box.add_child(MachineKit.eyebrow(title))
 	var g := GridContainer.new()
 	g.columns = 2
 	g.add_theme_constant_override("h_separation", 12)
@@ -141,7 +145,7 @@ func refresh() -> void:
 		_tier_list.move_child(row, i)
 		var reason: String = str(e.get("reason", ""))
 		row.show_entry(tr(str(e.get("name", id))), str(e.get("tier", "")), tr(str(e.get("desc", ""))), e.get("cost", {}),
-			tr("Upgrade"), reason, HubBuilds.not_enough(reason))
+			BuildPanel.verb_or_why(tr("Upgrade"), e.get("cost", {}), reason), reason, HubBuilds.not_enough(reason))
 	var rockets_on: bool = UpgradesScreen.tab_visible("rockets", w)
 	_rocket_head.visible = rockets_on
 	_rockets.visible = rockets_on

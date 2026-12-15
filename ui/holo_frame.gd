@@ -5,48 +5,42 @@ extends RefCounted
 ## hologram (chamfers, glow, brackets, ticks, scanlines, LEDs, an unfold): docs/ART_DIRECTION.md
 ## section 7 retired that. The class keeps its name and API for its callers.
 
-const EDGE := Color(0.9, 0.9, 0.87)  # [g7] was cyan: cyan is Lumi's (docs/ART_DIRECTION.md)
-const GLASS_A: float = 0.74
-const GAP: int = 8
-const CUT: int = 12
+## [machines] The look moved to ui/machine_kit.gd (docs/MACHINE_SCREENS.md): painted steel, not
+## glass. These helpers keep their names so every screen built on them changes with it.
+const EDGE := Color("#ebe1cc")  # was the cyan edge; cyan is Lumi's alone (art direction)
+const GLASS_A: float = 0.95
+const GAP: int = 12
+const CUT: int = 4
 
 
-## [g7] The panel of the one instrument look (ui/inst.gd): no cyan edge, no glow, no chamfers.
-static func glass(_alpha: float = GLASS_A, _edge_a: float = 0.55, pad: int = 12, _cut: int = CUT) -> StyleBoxFlat:
-	return Inst.panel(pad)
+## A painted-steel plate (the name is kept from the glass look).
+static func glass(alpha: float = GLASS_A, _edge_a: float = 0.55, pad: int = 12, _cut: int = CUT) -> StyleBoxFlat:
+	return MachineKit.plate(Color(MachineKit.STEEL, maxf(alpha, 0.9)), pad)
 
 
-## A floating module: a panel. Add the content as its next child.
-static func module(pad: int = 12, _alpha: float = GLASS_A) -> PanelContainer:
-	var pc := PanelContainer.new()
-	pc.add_theme_stylebox_override("panel", Inst.panel(pad))
-	return pc
+## A panel: the plate with the grain and the lit top edge behind the content. Add the content as
+## the panel's next child.
+static func module(pad: int = 12, alpha: float = GLASS_A) -> PanelContainer:
+	return MachineKit.panel(pad, Color(MachineKit.STEEL, maxf(alpha, 0.9)))
 
 
-## The mono "techy" font for labels and numbers (Anonymous Pro, with the CJK fallbacks).
+## Numbers and small labels: Barlow SemiCondensed SemiBold (was the mono "techy" font).
 static func mono() -> Font:
-	if _mono == null:
-		var f: Variant = load("res://ui/fonts/AnonymousPro-Bold.ttf") if ResourceLoader.exists("res://ui/fonts/AnonymousPro-Bold.ttf") else null
-		if f is Font:
-			_mono = f
-		else:
-			var sf := SystemFont.new()
-			sf.font_names = PackedStringArray(["Anonymous Pro", "DejaVu Sans Mono", "Liberation Mono", "Consolas", "Menlo", "monospace"])
-			_mono = sf
-	return _mono
-
-
-static var _mono: Font
+	var f: Font = MachineKit.head_font()
+	if f is FontVariation and (f as FontVariation).base_font != null:
+		return (f as FontVariation).base_font
+	return f
 
 
 ## [g7] Numbers use the same face as text (docs/ART_DIRECTION.md): the name stays for callers.
 static func mono_label(text: String, px: int, col: Color) -> Label:
-	return Inst.text(text, px, col, Inst.strong())
+	var l: Label = MachineKit.text(text, px, col, MachineKit.head_font())
+	return l
 
 
-## The screen's name plate.
-static func header_title(name_: String) -> Control:
-	return Inst.header(name_)
+## The machine's name plate (MachineKit.header): the paint stroke, the name, one plain line.
+static func header_title(name_: String, sub: String = "", paint_id: String = "workbench") -> HBoxContainer:
+	return MachineKit.header(name_, sub, paint_id)
 
 
 ## The HUD layers under the frame (CanvasLayer 1..`below`-1) are hidden while it is open, so no
@@ -70,13 +64,9 @@ static func show_hud(layers: Array[CanvasLayer]) -> void:
 	layers.clear()
 
 
-## The full-screen layer behind the modules: a flat, light dim (it also keeps clicks off the
-## world). The world stays in view round the panels; the panels themselves carry the contrast.
+## The full-screen layer behind the panels (MachineKit.backdrop).
 static func vignette() -> ColorRect:
-	var cr := ColorRect.new()
-	cr.set_anchors_preset(Control.PRESET_FULL_RECT)
-	cr.color = Color(0.02, 0.022, 0.025, 0.5)  # the world at half behind an open screen (art review 2)
-	return cr
+	return MachineKit.backdrop()
 
 
 ## Margins for the floating frame: ~80% of the width and height, centred slightly low (a little
@@ -92,11 +82,11 @@ static func fit_margins(mc: MarginContainer, vp: Vector2) -> void:
 	mc.add_theme_constant_override("margin_bottom", bottom)
 
 
-## The screen arrives and leaves with a little weight (ui/inst.gd): no unfold from a line, no
-## colour flash, no scan sweep.
+## Opening: a short fade and a 10 px settle (MachineKit.open_motion), no hologram unfold.
 static func unfold(c: Control) -> void:
-	Inst.arrive(c)
+	MachineKit.open_motion(c)
 
 
+## Closing: a quick fade; `done` runs when it has closed.
 static func fold(c: Control, done: Callable) -> void:
-	Inst.leave(c, done)
+	MachineKit.close_motion(c, done)

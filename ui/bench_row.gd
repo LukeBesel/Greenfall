@@ -1,6 +1,6 @@
 class_name BenchRow
 extends PanelContainer
-## [ui3] One compact holo row for the workbench lists (Build tab buildings, Upgrades tab tiers):
+## [ui3] One compact painted row for the workbench lists (Build tab buildings, Upgrades tab tiers):
 ## name and tier line on the left with one line of description, the cost (green = affordable,
 ## red with what's missing) and one button on the right. Call show_entry() to fill or update it;
 ## nothing is rebuilt when the values haven't changed.
@@ -18,7 +18,7 @@ var _sig: String = ""
 
 func _ready() -> void:
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	add_theme_stylebox_override("panel", BenchKit.holo())
+	add_theme_stylebox_override("panel", MachineKit.fill(MachineKit.STEEL_DOWN, 3, 12, MachineKit.SEAM))
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 14)
 	add_child(row)
@@ -29,10 +29,9 @@ func _ready() -> void:
 	var tr_row := HBoxContainer.new()
 	tr_row.add_theme_constant_override("separation", 10)
 	left.add_child(tr_row)
-	_title = UITheme.label("", 20, Color.WHITE)
-	_title.add_theme_constant_override("outline_size", 0)
+	_title = MachineKit.heading("", 20, MachineKit.CREAM)
 	tr_row.add_child(_title)
-	_sub = UITheme.label("", BenchKit.SMALL_SIZE, BenchKit.HOLO)
+	_sub = MachineKit.text("", BenchKit.SMALL_SIZE, MachineKit.MUTED)
 	_sub.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_sub.clip_text = true
 	_sub.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -51,7 +50,7 @@ func _ready() -> void:
 	_cost = BenchKit.CostRow.new(18, 16)
 	_cost.alignment = BoxContainer.ALIGNMENT_CENTER
 	right.add_child(_cost)
-	_why = UITheme.label("", 13, BenchKit.SHORT)
+	_why = MachineKit.text("", 13, MachineKit.RED)
 	_why.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_why.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_why.custom_minimum_size.x = 150
@@ -78,5 +77,4 @@ func show_entry(title: String, sub: String, desc: String, cost: Dictionary, btn_
 	_btn.disabled = reason != ""
 	_why.text = "" if reason == "" or short_only else reason
 	_why.visible = _why.text != ""
-	var ok: bool = reason == ""
-	add_theme_stylebox_override("panel", BenchKit.holo(Color(BenchKit.OK, 0.65) if ok else Color(BenchKit.HOLO, 0.22), BenchKit.CARD_BG, 0.9 if ok else 0.2, 10, 12))
+	# [machines] One plain painted row; the amber button says it can be done, no glowing frame.
