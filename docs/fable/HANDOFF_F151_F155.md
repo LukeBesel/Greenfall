@@ -10,7 +10,7 @@ command.
 | F152 | 5598f66e | 82 stop points in the new-pilot reset, 0 overwrites | optional: a cut-off first save shows the profile as unreadable |
 | F153 | e4062fa8 | missed "Area clean!" after Continue, reduced to paint alone | superseded, Codex fixed it in 44b77337 |
 | F154 | 78a21223 | shared robot names: no cloned pay; a working robot can lose its junk ring | optional two-line key change in sphere_crew.gd; names repeat off Verdance |
-| F155 | see log | 22 storage-fault runs, checkpoint always whole | none |
+| F155 | 547a990e | 22 storage-fault runs, checkpoint always whole | none |
 
 Run one: `godot --headless --path . -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_fable_15N.gd -gexit`
 (set `F15N_REPORT=1` for the tables). Not run on this branch: the full suite and
