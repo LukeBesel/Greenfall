@@ -391,7 +391,7 @@ msgid "Outpost %d upgrade: %s"
 msgstr ""
 
 #: automation/outposts.gd:514
-msgid "Outpost %d: %s. Bales sell for +%d%% here; robots crossing the pad get a speed charge."
+msgid "Outpost %d: %s. Bales burned here make +%d%% cubes; robots crossing the pad get a speed charge."
 msgstr ""
 
 #: automation/outposts.gd:650
@@ -809,7 +809,7 @@ msgid "landmark"
 msgstr ""
 
 #: planet/sites/hub_plan.gd:355
-msgid "Everything sells for x%s now."
+msgid "Every bale burned makes x%s cubes now."
 msgstr ""
 
 #: planet/sites/hub_plan.gd:406
@@ -2421,7 +2421,7 @@ msgstr ""
 msgid "Build the Homeward rocket"
 msgstr ""
 
-#: story/objectives.gd:493 systems/story_arc.gd:142
+#: story/objectives.gd:493 systems/story_arc.gd:145
 msgid "Return to Landing Yard on Verdance"
 msgstr ""
 
@@ -2446,7 +2446,7 @@ msgstr ""
 
 #: story/objectives.gd:611 story/objectives.gd:908 story/objectives.gd:970
 #: systems/glim/glim_guide.gd:264 systems/glim/glim_guide.gd:566 systems/glim/glim_guide.gd:752
-msgid "Add a Haul Bug here to sell the crew’s bales."
+msgid "Add a Haul Bug here to carry the crew’s bales to the incinerator."
 msgstr ""
 
 #: story/objectives.gd:618
@@ -2467,15 +2467,15 @@ msgid "The rocket waits on the pad. Home is first on its list."
 msgstr ""
 
 #: story/objectives.gd:750
-msgid "Press {cube} on the check. One Perfect adds %d cubes after %d sales."
+msgid "Press {cube} on the check. One Perfect adds %d cubes after %d bales burned."
 msgstr ""
 
 #: story/objectives.gd:752
-msgid "Perfect! {cube} to bale. Sell one more for +%d cubes."
+msgid "Perfect. {cube} to bale. Burn one more for +%d cubes."
 msgstr ""
 
 #: story/objectives.gd:754
-msgid "Perfect! {cube} to bale. Finish selling for +%d cubes."
+msgid "Perfect. {cube} to bale. Burn the rest for +%d cubes."
 msgstr ""
 
 #: story/objectives.gd:771 ui/bench_kit.gd:180 ui/objective_card.gd:585
@@ -2484,20 +2484,20 @@ msgid "need %s"
 msgstr ""
 
 #: story/objectives.gd:785 data/chapters.json:verdance[first_crew].done
-msgid "Your crew can clean and sell bales without you."
+msgid "Your crew can clean and burn bales without you."
 msgstr ""
 
 #: story/objectives.gd:794 data/objectives.json:objectives[haul].desc
-msgid "A Haul Bug from the Bot Bay can sell your bales too."
+msgid "A Haul Bug from the Bot Bay can carry your bales to be burned too."
 msgstr ""
 
 #: story/objectives.gd:806 story/objectives.gd:817 story/objectives.gd:821
-msgid "Sell bales at the scale while your crew cleans."
+msgid "Incinerate bales at the scale while your crew cleans."
 msgstr ""
 
 #: story/objectives.gd:808 story/objectives.gd:868 tools/walk_home.gd:1120
 #: ui/objective_card.gd:397
-msgid "Clean new hexes for Parts. Sell bales for cubes."
+msgid "Clean new hexes for Parts. Incinerate bales for cubes."
 msgstr ""
 
 #: story/objectives.gd:809 story/objectives.gd:811 tools/audit_fabricator.gd:504
@@ -2517,7 +2517,7 @@ msgstr ""
 #: story/objectives.gd:831 story/objectives.gd:858 story/objectives.gd:862
 #: story/objectives.gd:1374 story/survey_route.gd:171 ui/objective_card.gd:398
 #: ui/objective_card.gd:483
-msgid "Sell bales at the scale for cubes."
+msgid "Incinerate bales at the scale for cubes."
 msgstr ""
 
 #: story/objectives.gd:834 data/robots.json:types[scoopie].name
@@ -2539,7 +2539,7 @@ msgid "Scoop up scrap metal for Parts."
 msgstr ""
 
 #: story/objectives.gd:866 tools/walk_home.gd:1119
-msgid "Scoop metal for Parts. Sell bales for cubes."
+msgid "Scoop metal for Parts. Incinerate bales for cubes."
 msgstr ""
 
 #: story/objectives.gd:898
@@ -2563,7 +2563,7 @@ msgid "Press at 90–100% full for a better price."
 msgstr ""
 
 #: story/objectives.gd:939 story/survey_route.gd:171
-msgid "Sell full bales to pay for the Orbital drive."
+msgid "Incinerate full bales to pay for the Orbital drive."
 msgstr ""
 
 #: story/objectives.gd:976
@@ -2583,7 +2583,7 @@ msgid "%s left"
 msgstr ""
 
 #: story/objectives.gd:1373
-msgid "Sell bales at the scale for %s."
+msgid "Incinerate bales at the scale for %s."
 msgstr ""
 
 #: story/objectives.gd:1375 story/objectives.gd:1391
@@ -2644,11 +2644,11 @@ msgid "Watch your red lamp. Faster flashes mean Parts are close."
 msgstr ""
 
 #: story/objectives.gd:3292
-msgid "Scoop metal for Parts while the crew sells bales."
+msgid "Scoop metal for Parts while the crew burns bales."
 msgstr ""
 
 #: story/objectives.gd:3374
-msgid "Walk onto the outpost scale to sell."
+msgid "Walk onto the outpost scale to incinerate."
 msgstr ""
 
 #: story/objectives.gd:3376 tools/walk_travel.gd:452
@@ -2700,7 +2700,7 @@ msgid "%d m"
 msgstr ""
 
 #: story/objectives.gd:3679
-msgid "Halfway, Lumi. Your crew sold a load back home."
+msgid "Halfway, Lumi. Your crew burned a load back home."
 msgstr ""
 
 #: story/objectives.gd:3683
@@ -2768,7 +2768,7 @@ msgid "Space  pause   ·   Esc  skip"
 msgstr ""
 
 #: story/survey_route.gd:187
-msgid "Fly to %s for scrap to sell."
+msgid "Fly to %s for trash to incinerate."
 msgstr ""
 
 #: story/survey_route.gd:188 story/survey_route.gd:193 systems/glim/glim_guide.gd:541
@@ -2900,11 +2900,11 @@ msgstr ""
 msgid "For orbit we need more power: a stronger frame, guidance, a fuel cell and thrusters. Each one is in a different town, and I will find them."
 msgstr ""
 
-#: story/wren.gd:288
+#: story/wren.gd:291
 msgid "I can hear your crew from orbit, Lumi. The yard scale just rang."
 msgstr ""
 
-#: story/wren.gd:297
+#: story/wren.gd:300
 msgid "Remember that first blade of grass, Lumi? Look at your map now [%s]."
 msgstr ""
 
@@ -3812,44 +3812,44 @@ msgstr ""
 msgid "Moonlight"
 msgstr ""
 
-#: systems/story_arc.gd:124
+#: systems/story_arc.gd:127
 msgid "Welcome home."
 msgstr ""
 
-#: systems/story_arc.gd:127
+#: systems/story_arc.gd:130
 msgid "Launch from Landing Yard on Verdance."
 msgstr ""
 
-#: systems/story_arc.gd:128
+#: systems/story_arc.gd:131
 msgid "Plant the last seed at Landing Yard on Verdance."
 msgstr ""
 
-#: systems/story_arc.gd:143
+#: systems/story_arc.gd:146
 msgid "Restore every planet. %s is %d%% clean."
 msgstr ""
 
-#: systems/story_arc.gd:144
+#: systems/story_arc.gd:147
 msgid "Build the Homeward rocket at Landing Yard on Verdance."
 msgstr ""
 
-#: systems/story_arc.gd:164
+#: systems/story_arc.gd:167
 msgid "Earn %s at %d%% on %s."
 msgstr ""
 
-#: systems/story_arc.gd:204 data/goals.json:goals[home_drive_6].text data/chains/tidewell.json:goals[tw_drive_6].text
+#: systems/story_arc.gd:207 data/goals.json:goals[home_drive_6].text data/chains/tidewell.json:goals[tw_drive_6].text
 #: data/chains/tidewell.json:goals[tw_drive_6].short
 msgid "Build the Mk VI drive"
 msgstr ""
 
-#: systems/story_arc.gd:250
+#: systems/story_arc.gd:253
 msgid "All tools ready. Finish restoring Verdance."
 msgstr ""
 
-#: systems/story_arc.gd:262
+#: systems/story_arc.gd:265
 msgid "%s lets you restore up to %d%% here."
 msgstr ""
 
-#: systems/story_arc.gd:263
+#: systems/story_arc.gd:266
 msgid "Your crews can restore up to %d%% here."
 msgstr ""
 
@@ -3970,7 +3970,7 @@ msgid "E   %s (Lv %d): upgrade to %s for %s"
 msgstr ""
 
 #: systems/camp/camp.gd:445
-msgid "Trash bin upgraded: %s. Bales sell for %d%% here."
+msgid "Trash bin upgraded: %s. Bales burned here make %d%% cubes."
 msgstr ""
 
 #: systems/camp/hub_builds.gd:74
@@ -4167,11 +4167,11 @@ msgid "Tap %s. Diamonds mark metal for Parts."
 msgstr ""
 
 #: systems/glim/glim_guide.gd:177
-msgid "Save Parts for the Workshop. Your bales will sell for more."
+msgid "Save Parts for the Workshop. Your bales will burn for more cubes."
 msgstr ""
 
 #: systems/glim/glim_guide.gd:192
-msgid "Let's sell a few more bales to pay for this."
+msgid "A few more bales to burn, and this is paid for."
 msgstr ""
 
 #: systems/glim/glim_guide.gd:308
@@ -4179,7 +4179,7 @@ msgid "Until we hire a Haul Bug, press [%s] by a bale and carry it to the scale.
 msgstr ""
 
 #: systems/glim/glim_guide.gd:321
-msgid "Press [%s] to pick up Scoopie's bale. Take it to the scale to reach %d sales!"
+msgid "Press [%s] to pick up Scoopie's bale. Take it to the scale to reach %d bales burned."
 msgstr ""
 
 #: systems/glim/glim_guide.gd:323
@@ -4263,11 +4263,11 @@ msgid "Let's clear ten hexes. I'll count the crew's, too."
 msgstr ""
 
 #: systems/glim/glim_guide.gd:478
-msgid "Your tools came along. Sell bales at the scale for %d%% more %s."
+msgid "Your tools came along. Incinerate bales at the scale for %d%% more %s."
 msgstr ""
 
 #: systems/glim/glim_guide.gd:480
-msgid "Your tools came along, Lumi. Sell bales at the scale for %s."
+msgid "Your tools came along, Lumi. Incinerate bales at the scale for %s."
 msgstr ""
 
 #: systems/glim/glim_guide.gd:482
@@ -4283,15 +4283,15 @@ msgid "Build our rocket on the marked pad at Garden Row."
 msgstr ""
 
 #: systems/glim/glim_guide.gd:523
-msgid "Press bales for our Haul Bug. Its sales will help fund %s."
+msgid "Press bales for our Haul Bug. What it burns will help fund %s."
 msgstr ""
 
 #: systems/glim/glim_guide.gd:527 systems/glim/glim_guide.gd:593
-msgid "For %s, a Bot Bay and Haul Bug can sell our bales here."
+msgid "For %s, a Bot Bay and Haul Bug can burn our bales here."
 msgstr ""
 
 #: systems/glim/glim_guide.gd:528
-msgid "Bales pay more now! Scoop the marked hex and sell at the scale to fund %s."
+msgid "Bales make more cubes now. Scoop the marked hex and burn the bales at the scale to fund %s."
 msgstr ""
 
 #: systems/glim/glim_guide.gd:536
@@ -5834,7 +5834,7 @@ msgid "FRONTIERS"
 msgstr ""
 
 #: ui/frontier_rockets.gd:40
-msgid "Unexplored  ·  bales sell x%d here"
+msgid "Unexplored  ·  bales make x%d here"
 msgstr ""
 
 #: ui/garden_placer.gd:117
@@ -6123,7 +6123,7 @@ msgid " (have %s)"
 msgstr ""
 
 #: ui/hub_panel.gd:166
-msgid "Bales sell for +%d%% (now +%d%%)"
+msgid "Bales burn for +%d%% cubes (now +%d%%)"
 msgstr ""
 
 #: ui/hub_panel.gd:169
@@ -6147,7 +6147,7 @@ msgid "A launch pad for the rocket"
 msgstr ""
 
 #: ui/hub_panel.gd:192
-msgid "Now: level %d, %s. Bales sell for +%d%%."
+msgid "Now: level %d, %s. Bales burn for +%d%% cubes."
 msgstr ""
 
 #: ui/hub_panel.gd:194
@@ -10502,7 +10502,7 @@ msgid "Trader's Eye"
 msgstr ""
 
 #: data/cradle.json:heirlooms[traders_eye].desc
-msgid "Bales sell for 10% more per level."
+msgid "Bales burn for 10% more cubes per level."
 msgstr ""
 
 #: data/cradle.json:heirlooms[swift_treads].name
@@ -10566,7 +10566,7 @@ msgid "Long Nights"
 msgstr ""
 
 #: data/cradle.json:modifiers[long_nights].desc
-msgid "Nights last twice as long. The night shift pays: bales sell for 10% more."
+msgid "Nights last twice as long. The night shift pays: bales burn for 10% more cubes."
 msgstr ""
 
 #: data/cradle.json:modifiers[rich_salvage].name
@@ -10574,7 +10574,7 @@ msgid "Rich Salvage"
 msgstr ""
 
 #: data/cradle.json:modifiers[rich_salvage].desc
-msgid "The junk here is better stuff: bales sell for 30% more, but the hopper fills 10% sooner."
+msgid "The trash here burns hotter: bales make 30% more cubes, but the hopper fills 10% sooner."
 msgstr ""
 
 #: data/cradle.json:modifiers[thin_soil].name
@@ -10606,7 +10606,7 @@ msgid "Heavy Junk"
 msgstr ""
 
 #: data/cradle.json:modifiers[heavy_junk].desc
-msgid "Dense, heavy scrap: scooping is 10% slower, bales sell for 20% more."
+msgid "Dense, heavy trash: scooping is 10% slower, bales burn for 20% more cubes."
 msgstr ""
 
 #: data/cradle.json:world_types[ice_moon].name
@@ -12860,11 +12860,11 @@ msgid "Make your first bale"
 msgstr ""
 
 #: data/goals.json:goals[cash_1].text
-msgid "Sell a bale at the scale"
+msgid "Burn a bale at the scale"
 msgstr ""
 
 #: data/goals.json:goals[cash_1].short
-msgid "Sell a bale"
+msgid "Incinerate a bale"
 msgstr ""
 
 #: data/goals.json:goals[lift_1].text
@@ -12880,7 +12880,7 @@ msgid "Buy 5 upgrades"
 msgstr ""
 
 #: data/goals.json:goals[cash_10].text
-msgid "Sell 10 bales"
+msgid "Incinerate 10 bales"
 msgstr ""
 
 #: data/goals.json:goals[hex_3].text data/objectives.json:objectives[hex3].text
@@ -13730,7 +13730,7 @@ msgid "An old Settler cleanup base: a pipe frame, a tin roof, a workbench."
 msgstr ""
 
 #: data/hub.json:levels[1].desc
-msgid "Walls, a roll-up door, floodlights. Bales sell for more at a proper scale."
+msgid "Walls, a roll-up door, floodlights. A proper scale burns bales hotter, for more cubes."
 msgstr ""
 
 #: data/hub.json:levels[2].desc
@@ -13910,7 +13910,7 @@ msgid "With a Baler, you can pack each load on the spot, Lumi."
 msgstr ""
 
 #: data/objectives.json:objectives[power].text data/chains/tidewell.json:objectives[tw_salt].short
-msgid "Sell 3 bales"
+msgid "Incinerate 3 bales"
 msgstr ""
 
 #: data/objectives.json:objectives[power].desc
@@ -14002,7 +14002,7 @@ msgid "Keep cleaning. WREN is looking for Haul Bug plans."
 msgstr ""
 
 #: data/objectives.json:objectives[haul].lines
-msgid "Build a Haul Bug. It'll sell bales while we're away."
+msgid "Build a Haul Bug. It carries bales to be burned while we are away."
 msgstr ""
 
 #: data/objectives.json:objectives[base2].text
@@ -14162,7 +14162,7 @@ msgid "Big Skip"
 msgstr ""
 
 #: data/outposts.json:levels[1].desc
-msgid "A bigger skip and a wider, faster scale plate. Bales here sell for 15% more."
+msgid "A bigger skip and a wider, faster scale plate. Bales here burn for 15% more cubes."
 msgstr ""
 
 #: data/outposts.json:levels[2].name
@@ -15547,7 +15547,7 @@ msgid "Auto-Sort"
 msgstr ""
 
 #: data/research.json:nodes[auto_sort].desc
-msgid "A little sorting comb in the intake. Cleaner bales sell for more."
+msgid "A little sorting comb in the intake. Cleaner bales burn for more cubes."
 msgstr ""
 
 #: data/research.json:nodes[field_magnet].name
@@ -18346,7 +18346,7 @@ msgid "Bale Pressure"
 msgstr ""
 
 #: data/upgrades.json:upgrades[compactor_pressure].desc
-msgid "Bales you press after this upgrade sell for more."
+msgid "Bales you press after this upgrade burn for more cubes."
 msgstr ""
 
 #: data/upgrades.json:upgrades[scoop_speed].name
@@ -19574,7 +19574,7 @@ msgid "Clear a little ground by the pad, Lumi. Then we listen."
 msgstr ""
 
 #: data/chains/tidewell.json:objectives[tw_salt].text
-msgid "Sell three bales for Salt"
+msgid "Incinerate three bales for Salt"
 msgstr ""
 
 #: data/chains/tidewell.json:objectives[tw_salt].desc
