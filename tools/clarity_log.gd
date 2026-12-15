@@ -12,7 +12,7 @@ extends Node
 ##   nothing    a card, and nothing in the world to act on for NOTHING_S (no beam, no outlined hex,
 ##              no checklist step, no prompt, no line on the card that says what to do)
 ##   two        two guides drawn at once for TWO_S (two beams, a beam and the amber marker, a beam
-##              and a far base's landmark light)
+##              and a far base's landmark light, a beam and a world event's diamond or edge arrow)
 ##   cards      two cards saying what to do at once (the goal card and a far base's own card)
 ##   mismatch   the beam is not where the card's step sends Lumi for MISMATCH_S (missing, extra, elsewhere)
 ##   reach      the beam stands where Lumi cannot walk
@@ -394,6 +394,10 @@ static func guides(tree: SceneTree, w: Node = null) -> PackedStringArray:
 	for n: Node in tree.get_nodes_in_group("guide_3d"):
 		if n is TutorialMarker and (n as TutorialMarker).shown_alpha() > 0.2:
 			out.append("marker")
+	# [todo-hud] a world event's diamond or edge arrow (ui/event_hud.gd) is a destination too
+	var ev: WorldEvents = w.get("events") as WorldEvents if w else null
+	if ev and is_instance_valid(ev.hud) and ev.hud.marker_kind != "" and ev.hud.marker_alpha > 0.2:
+		out.append("event " + ev.hud.marker_kind)
 	# a far base's gold light over its woken landmark is a beam to the eye (planet/sites/hub_purpose.gd)
 	var os_: OrbitSites = OrbitSites.of(w) if w else null
 	for nm: String in ["_beacon", "_mark"]:  # woken: a gold light; not yet: a mark over the landmark
