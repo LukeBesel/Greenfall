@@ -189,6 +189,17 @@ func scoop_held() -> bool:
 	return _scoop
 
 
+## [flow] A hop, as a player tries when he is wedged on the walk (Patch's hop rescue does the rest).
+var _jump: bool = false
+var _trap_said: Dictionary = {}
+
+
+func jump_pressed() -> bool:
+	var j: bool = _jump
+	_jump = false
+	return j
+
+
 func cube_pressed() -> bool:
 	var c: bool = _cube
 	_cube = false
@@ -1234,9 +1245,21 @@ func _arc(p: Patch) -> bool:
 				_walk_still_t = _now()
 				_walk_snags += 1
 				_walk_path = WalkJourney._plan_path(so4, p, pad4)
+				if _walk_snags % 4 == 3 and not DevHooks.has("no-wedge-hop"):  # still wedged: hop, as a player would (and say where, for the audits; --no-wedge-hop: leave it to Patch._wedge_watch)
+					_jump = true
+					var key: Vector3i = Vector3i(p.global_position.round())
+					if not _trap_said.has(key):
+						_trap_said[key] = true
+						print("[arc] WARN %.1f min  wedged on the walk at %s: hopping out" % [_now() / 60.0, str(p.global_position.snappedf(0.1))])
+				if DevHooks.has("walk-debug"):
+					var inp: Variant = p.get("input")
+					print("[walkdbg] move=%s vel=%s input=%s modal=%s pos=%s path=%d p0=%s d0=%.1f floor=%s shore=%s" % [str(_move.snappedf(0.01)), str(p.velocity.snappedf(0.01)), str(inp.get("enabled")) if inp is Object else "-", str(world.call("any_modal_open")) if world.has_method("any_modal_open") else "-", str(p.global_position.snappedf(0.1)), _walk_path.size(), str(_walk_path[0].snappedf(0.1)) if not _walk_path.is_empty() else "-", _walk_path[0].distance_to(p.global_position) if not _walk_path.is_empty() else -1.0, str(p.is_on_floor()), str(p.get("_shore_t"))])
 				if _walk_snags % 5 == 0:
 					print("[arc] %.1f min  walk snag %d at %.0f m left (%s)" % [_now() / 60.0, _walk_snags, left4, "way round" if not _walk_path.is_empty() else "no way round"])
-			while not _walk_path.is_empty() and _walk_path[0].distance_to(p.global_position) < 0.8:
+			# Along the ground: a path point a metre above or below Lumi (a raised street, the
+			# deck) is reached, though the straight-line distance says 1 m (the bot stood on one
+			# for an hour: _go_raw drops the up part and saw nothing left to walk).
+			while not _walk_path.is_empty() and OrbitUp.ground_dist(p.global_position, _walk_path[0]) < 0.8:
 				_walk_path.pop_front()
 			if not _walk_path.is_empty():
 				_go_raw(p, _walk_path[0], 0.3)

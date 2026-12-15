@@ -342,6 +342,61 @@ func _lift_to(from: Vector3, to: Vector3, why: String) -> void:
 	print("[hop] Lumi was stuck %s at %s: lifted %.1f m to open ground" % [why, str(from.snapped(Vector3.ONE * 0.1)), to.distance_to(from)])
 
 
+## [flow] Wedged on a solid (seen 15 Dec: Lumi caught on the lip of a parked car's collider in the
+## start yard, an hour of autoplay in one place): he has pushed for WEDGE_AFTER_S, turned the stick
+## round (more than 100 degrees: not just leaning on a wall), got nowhere, and his own shape
+## overlaps a static body. The pocket watch above only looks after a hop. Lifts him to open ground.
+const WEDGE_AFTER_S: float = 3.0
+var _wedge_t: float = 0.0
+var _wedge_at: Vector3 = Vector3.ZERO
+var _wedge_dir: Vector3 = Vector3.ZERO
+var _wedge_turned: bool = false
+
+
+func _wedge_watch(delta: float, wish: Vector3) -> void:
+	if sphere_motor == null or world == null or not (world.get("field") is SphereField):
+		return
+	if wish.length() < 0.3 or cine_hold or sphere_motor._perch > 0.0 or global_position.distance_to(_wedge_at) > 0.4:
+		_wedge_t = 0.0
+		_wedge_at = global_position
+		_wedge_dir = Vector3.ZERO
+		_wedge_turned = false
+		return
+	if _wedge_dir == Vector3.ZERO:
+		_wedge_dir = wish.normalized()
+	elif wish.normalized().dot(_wedge_dir) < -0.17:
+		_wedge_turned = true
+	_wedge_t += delta
+	if _wedge_t < WEDGE_AFTER_S or not _wedge_turned:
+		return
+	_wedge_t = 0.0
+	_wedge_turned = false
+	_wedge_dir = Vector3.ZERO
+	var inside: String = _inside_solid()
+	if inside == "":
+		return
+	print("[hop] Lumi was wedged on %s at %s" % [inside, str(global_position.snapped(Vector3.ONE * 0.1))])
+	_rescue(true)
+
+
+## The first static or kinematic body Lumi's own shapes overlap ("" when none).
+func _inside_solid() -> String:
+	var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
+	for c: Node in get_children():
+		if not (c is CollisionShape3D) or (c as CollisionShape3D).disabled or (c as CollisionShape3D).shape == null:
+			continue
+		var q := PhysicsShapeQueryParameters3D.new()
+		q.shape = (c as CollisionShape3D).shape
+		q.transform = (c as CollisionShape3D).global_transform
+		q.exclude = [get_rid()]
+		q.collision_mask = collision_mask
+		for r: Dictionary in space.intersect_shape(q, 8):
+			var o: Object = r.get("collider")
+			if o is StaticBody3D or o is AnimatableBody3D:
+				return str((o as Node).name)
+	return ""
+
+
 ## Standing on the ground (not on a crate, a bale, the sled or in a film) with no walking way out.
 func _is_shut() -> bool:
 	var m: SphereMotor = sphere_motor
@@ -358,7 +413,7 @@ func _junk_node() -> Node:
 	return g.get("junk_view") as Node if g is Object else null
 
 
-func _rescue() -> void:
+func _rescue(wedged: bool = false) -> void:
 	_shut = false
 	_shut_try = 0.0
 	_shut_check = 0.0
@@ -369,7 +424,8 @@ func _rescue() -> void:
 	var soft: Node = _junk_node()
 	var hover: bool = can_hover_water()
 	var from: Vector3 = global_position
-	var to: Vector3 = t.open_spot(from, func(p: Vector3) -> bool: return t.shut_in(p, soft, hover))
+	var stuck := func(p: Vector3) -> bool: return t.shut_in(p, soft, hover) or (wedged and p.distance_to(from) < 3.0)
+	var to: Vector3 = t.open_spot(from, stuck)
 	if to.distance_to(from) < 0.6:
 		return  # nowhere better was found
 	Vfx.burst("puff", from + up() * 0.1, Color(0.78, 0.95, 1.0, 0.6), 1.5)
@@ -783,6 +839,7 @@ func _move(delta: float) -> void:
 		sphere_motor.step(self, wish, delta, boost, jump)
 		_aim_scoop(delta, wish)
 		_pocket_watch(delta, wish.length() > 0.3 or sphere_motor.jump_hold)
+		_wedge_watch(delta, wish)
 	else:
 		var target: Vector3 = wish * speed
 		var hv := Vector3(velocity.x, 0.0, velocity.z)

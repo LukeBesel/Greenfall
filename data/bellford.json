@@ -27,9 +27,10 @@
  },
  "banks_goal": 0.35,
  "starter": {
-  "_doc": "Inland landing, shore v5 and later. Share of the west bank to repair, then share of each bank for the short rocket. The older values above keep existing profiles intact.",
+  "_doc": "Inland landing, shore v5 and later. Share of the west bank to repair, then share of each bank for the short rocket. The older values above keep existing profiles intact. gate_ref: the Verdance departure gate (homeward.json leave.pct) these shares were tuned for; both shares scale with the gate (Bellford.gate_scale).",
   "west_share": 0.01,
-  "banks_goal": 0.02
+  "banks_goal": 0.02,
+  "gate_ref": 0.15
  },
  "east_town": {
   "core_m": 150.0,
