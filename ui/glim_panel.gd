@@ -208,7 +208,7 @@ func _track_row(t: Dictionary) -> Control:
 		b.modulate = Color.WHITE if ok else Color(1, 1, 1, 0.55)
 		b.pressed.connect(func() -> void:
 			if Glim.buy(id):
-				Audio.play("upgrade", 1.1, -4.0)
+				Audio.play("buy", 1.2, -4.0)  # [GF-125] "upgrade" is no sound (it played nothing); the purchase sound, on the Reward sounds slider
 				if director:
 					director.refresh()
 				_rebuild())

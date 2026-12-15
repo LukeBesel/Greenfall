@@ -2,7 +2,7 @@ class_name Wren
 extends Node
 ## WREN: the ark Cradle's AI, whispering to Lumi over a failing relay. Speaks in short subtitled lines.
 ## Her memory returns with restoration (stage 0..2 pick the line pools); every line is shown clean
-## on the one subtitle line (ui/subtitles.gd). Lines never repeat until a pool is exhausted.
+## on the one subtitle line (ui/subtitles.gd). A line she has said never comes back (GF-036).
 
 signal line_started(text: String, stage: int)
 ## [onboard] What actually reaches the subtitles: line_started passes the signal gate first. With no
@@ -222,8 +222,10 @@ func say(trigger: String, chance: float = 1.0, important: bool = false, vars: Di
 		if not (i in used):
 			options.append(i)
 	if options.is_empty():
-		used = []
-		options = range(pool.size())
+		# [GF-036] Owner, 11 Dec: "A line that has played once never repeats." A pool she has said in
+		# full stays quiet (it used to start over: the night line came back every night, a storm
+		# warning every storm). The toast or HUD that goes with a repeating event still shows.
+		return
 	var pick: int = options[randi() % options.size()]
 	used.append(pick)
 	GameState.flags[used_key] = used

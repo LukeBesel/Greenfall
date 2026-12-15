@@ -502,14 +502,14 @@ func use(i: int) -> void:
 			repair(i)
 		else:
 			EventBus.toast.emit(tr("Outpost %d: %s") % [i + 1, why], "info")
-			Audio.play("error", 1.0, -8.0)
+			Audio.play("buzz", 1.0, -8.0)  # [GF-125] "error" is no sound (it played nothing): the refusal buzz
 	elif lv < max_level():
 		var why2: String = upgrade_block(i)
 		if why2 == "":
 			upgrade(i)
 		else:
 			EventBus.toast.emit(tr("Outpost %d upgrade: %s") % [i + 1, why2], "info")
-			Audio.play("error", 1.0, -8.0)
+			Audio.play("buzz", 1.0, -8.0)  # [GF-125] "error" is no sound (it played nothing): the refusal buzz
 	else:
 		EventBus.toast.emit(tr("Outpost %d: %s. Bales sell for +%d%% here; robots crossing the pad get a speed charge.") % [i + 1, tr(str(level_def(lv).get("name", ""))), _bale_percent(lv)], "info")
 

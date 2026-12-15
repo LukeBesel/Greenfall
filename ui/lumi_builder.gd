@@ -666,7 +666,7 @@ func _lock_line(how: String, p: float) -> String:
 
 
 func _locked_feedback(how: String, p: float) -> void:
-	Audio.play("error", 1.0, -6.0)
+	Audio.play("buzz", 1.2, -8.0)  # [GF-125] "error" is no sound: the refusal buzz
 	_info.text = _lock_line(how, p)
 
 
@@ -725,7 +725,7 @@ func _process(delta: float) -> void:
 func _done() -> void:
 	_end_trial()
 	if not LumiStyle.allowed(edit):
-		Audio.play("error", 1.0, -6.0)
+		Audio.play("buzz", 1.2, -8.0)  # [GF-125] "error" is no sound: the refusal buzz
 		_info.text = tr("Part of this look is still locked.")
 		return
 	var changed: bool = not LumiStyle.same(edit, _orig) or not LumiStyle.same(edit, LumiStyle.current())
