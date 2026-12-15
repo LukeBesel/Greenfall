@@ -17,6 +17,9 @@ var _bench_anchor: Variant = null
 var _arrive: float = 0.0
 var _badge: Badge
 var arrow: EdgeArrow
+var _route: Control
+var _route_dir := Vector2.UP
+var _route_label := ""
 var _home: Control
 var _home_dir := Vector2.UP
 var _home_label := ""
@@ -149,6 +152,11 @@ func _ready() -> void:
 	layer.add_child(_badge)
 	arrow = _badge.edge
 	if is_lead():
+		_route = Control.new()
+		_route.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_route.draw.connect(_draw_route)
+		_route.hide()
+		layer.add_child(_route)
 		_home = Control.new()
 		_home.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_home.draw.connect(_draw_home)
@@ -229,8 +237,11 @@ func _process(delta: float) -> void:
 	var has: bool = _settle(delta) and p != null and hud_on and not modal and not yields() and not off
 	var orb: Variant = world.get("orbit") if world else null
 	if _home:
+		_route.hide()
 		_home.hide()
 		if p and hud_on and not modal and not off and orb is SliceOrbit and orb.cam and orb.cam.view == "follow":
+			if has and command_target() is Vector3:
+				_track_route(p.global_position, command_target(), hud as HUD)
 			_track_home(orb, p.global_position, hud as HUD)
 	if orb is SliceOrbit and (orb as SliceOrbit).cam != null and (orb as SliceOrbit).cam.view == "command":
 		has = false  # the map owns guidance at command height
@@ -257,6 +268,11 @@ func _process(delta: float) -> void:
 	var metres := OrbitUp.ground_dist(p.global_position, anchor)
 	if OrbitUp.on_globe() and metres > 80.0:
 		pt = bearing_point(p.global_position, anchor)
+	# The long-range strip owns this bearing. Keep Juno's world beam,
+	# then hand over to the exact interaction pin on approach.
+	if _route and _route.visible:
+		_badge.clear()
+		return
 	var reserved := home_rect() if _home else Rect2()
 	_badge.track(get_viewport().get_camera_3d(), pt, bench, _alpha * arrive_curve(_arrive / ARRIVE_S), swell, world.get("hud") as HUD, metres if is_lead() and not bench else 0.0, reserved)
 
@@ -342,3 +358,31 @@ func _track_home(orb: SliceOrbit, here: Vector3, hud: HUD) -> void:
 
 func _draw_home() -> void:
 	Badge.draw_home(_home, _home.get_theme_default_font(), _home_label, _home_dir)
+
+
+func route_rect() -> Rect2:
+	return Rect2(_route.position - Vector2(68, 22), Vector2(136, 44)) if _route and _route.visible else Rect2()
+
+
+func _track_route(here: Vector3, goal: Vector3, hud: HUD) -> void:
+	var camera := get_viewport().get_camera_3d()
+	var metres := OrbitUp.ground_dist(here, goal)
+	if not camera or metres <= 80.0:
+		return
+	_route_dir = home_direction(here, goal, camera.global_basis)
+	if _route_dir.is_zero_approx():
+		return
+	var avoid: Array[Rect2] = []
+	if hud:
+		avoid = hud.guide_panels()
+	var at := Badge.home_slot(get_viewport().get_visible_rect(), avoid)
+	if not at.is_finite():
+		return
+	_route.position = at
+	_route_label = Badge.distance_text(metres)
+	_route.show()
+	_route.queue_redraw()
+
+
+func _draw_route() -> void:
+	Badge.draw_home(_route, _route.get_theme_default_font(), _route_label, _route_dir, true)

@@ -419,6 +419,9 @@ func guide_panels() -> Array[Rect2]:
 	# [home-badge] The home badge (story/waypoint.gd) is a guide panel too, so receipts and cues keep off it.
 	var ob: Variant = world.get("objectives") if world else null
 	if ob is Objectives and is_instance_valid((ob as Objectives).waypoint):
+		var route: Rect2 = (ob as Objectives).waypoint.route_rect()
+		if route.has_area():
+			panels.append(route)
 		var home: Rect2 = (ob as Objectives).waypoint.home_rect()
 		if home.has_area():
 			panels.append(home)
@@ -491,6 +494,12 @@ func _sample_area(orb: SliceOrbit, delta: float) -> void:
 	var ht := Hitch.t()
 	_base_lines = hp.hud_lines() if site >= 0 else {}
 	if not _base_lines.is_empty():
+		if site == 0 and orb.globe and patch and patch.is_inside_tree() and Bellford.active():
+			var cell := orb.globe.grid.cell_at(patch.global_position.normalized())
+			var bank := Bellford.section_at(orb.globe.grid, cell)
+			if bank != "":
+				var parts := split_line(_base_lines.field)
+				_base_lines.field = parts[0] + " · " + bank.to_upper() + "   " + parts[1]
 		Hitch.mark("hud base lines", ht)
 		return
 	if orb and orb.sites:

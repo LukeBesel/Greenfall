@@ -120,6 +120,8 @@ Only a fresh Verdance landing sets wend_local_route. Continue retains the origin
 
 **Fable 5 only** See [FABLE_QUEUE.md](FABLE_QUEUE.md) for 100 advanced assignments and ownership boundaries. Keep work on independent branches. Codex owns visual changes, onboarding, the Locker for Lumi, Juno and field robots, and integration. No hourly automation.
 
+**Walk127–128 · after 9031a385** Gold bearing with distance for lead goals beyond 80 m, cyan home pointer alongside, precise pin on approach. Landing Yard HUD, globe location and Command card use measured bank names. Juno outlines eligible bank work and restored blocks. 150 tests plus 49 after adding a camera handoff check, overlapping suites. Verify native layouts, physical navigation, section boundaries outside named tasks, zoom, signal and specific-worker controls separately. These remain open.
+
 ## How to verify a shared fix
 
 For each item, identify the affected family, trace the shared implementation and check for separate paths. Preserve intentional differences. Examples of coverage include

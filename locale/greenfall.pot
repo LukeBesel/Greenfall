@@ -675,8 +675,8 @@ msgstr ""
 msgid "LIGHT  WATER  LIFE"
 msgstr ""
 
-#: planet/orbit_layers.gd:281 planet/sites/orbit_sites.gd:427 robots/sphere/command_overlay.gd:180
-#: robots/sphere/command_overlay.gd:261 story/treasures.gd:218 ui/bench_bots.gd:233
+#: planet/orbit_layers.gd:281 planet/sites/orbit_sites.gd:427 robots/sphere/command_overlay.gd:187
+#: robots/sphere/command_overlay.gd:268 story/treasures.gd:218 ui/bench_bots.gd:233
 msgid "Base %d"
 msgstr ""
 
@@ -684,60 +684,68 @@ msgstr ""
 msgid "Press  {open_globe}  to see how much of the planet is clean"
 msgstr ""
 
-#: planet/bellford/bellford.gd:179
+#: planet/bellford/bellford.gd:155
+msgid "West Bank"
+msgstr ""
+
+#: planet/bellford/bellford.gd:157
+msgid "East Bank"
+msgstr ""
+
+#: planet/bellford/bellford.gd:194
 msgid "Rocket parts recovered from both banks."
 msgstr ""
 
-#: planet/bellford/bellford.gd:282
+#: planet/bellford/bellford.gd:297
 msgid "Repair the Wend Bridge"
 msgstr ""
 
-#: planet/bellford/bellford.gd:283
+#: planet/bellford/bellford.gd:298
 msgid "Use {interact} at the west end of the bridge."
 msgstr ""
 
-#: planet/bellford/bellford.gd:283 story/objectives.gd:3598 ui/list_detail.gd:1053
+#: planet/bellford/bellford.gd:298 story/objectives.gd:3598 ui/list_detail.gd:1053
 #: ui/objective_card.gd:494 ui/objective_card.gd:866
 msgid "Dig up parts, or find them in trash."
 msgstr ""
 
-#: planet/bellford/bellford.gd:284
+#: planet/bellford/bellford.gd:299
 msgid "The bridge controls are on your side. The crew can cross once you fix it."
 msgstr ""
 
-#: planet/bellford/bellford.gd:292 planet/bellford/bellford.gd:419
+#: planet/bellford/bellford.gd:307 planet/bellford/bellford.gd:434
 msgid "Clean the west bank"
 msgstr ""
 
-#: planet/bellford/bellford.gd:292
+#: planet/bellford/bellford.gd:307
 msgid "Clean the east bank"
 msgstr ""
 
-#: planet/bellford/bellford.gd:293
+#: planet/bellford/bellford.gd:308
 msgid "Clear blocks with your crew to recover rocket parts."
 msgstr ""
 
-#: planet/bellford/bellford.gd:298
+#: planet/bellford/bellford.gd:313
 msgid "Clear blocks near home to reach the bridge controls."
 msgstr ""
 
-#: planet/bellford/bellford.gd:299
+#: planet/bellford/bellford.gd:314
 msgid "There are rocket parts on both banks. Start on this side of the Wend."
 msgstr ""
 
-#: planet/bellford/bellford.gd:301
+#: planet/bellford/bellford.gd:316
 msgid "Cross the bridge, Lumi. Your crew can bring the bales back."
 msgstr ""
 
-#: planet/bellford/bellford.gd:303 story/objectives.gd:2243 systems/glim/glim_guide.gd:465
+#: planet/bellford/bellford.gd:318 story/objectives.gd:2243 systems/glim/glim_guide.gd:465
 msgid "Let your crew handle heavy junk or buy Lift Strength II at the workbench."
 msgstr ""
 
-#: planet/bellford/bellford.gd:424
+#: planet/bellford/bellford.gd:439
 msgid "E   Repair the Wend Bridge  (%s)"
 msgstr ""
 
-#: planet/bellford/bellford.gd:446
+#: planet/bellford/bellford.gd:461
 msgid "Wend Bridge open. Your crew can cross now."
 msgstr ""
 
@@ -871,7 +879,7 @@ msgstr ""
 msgid "Build on the marked spot: %s (%s)"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:295 robots/sphere/command_overlay.gd:122
+#: planet/sites/hub_purpose.gd:295 robots/sphere/command_overlay.gd:129
 msgid "Build a robot at the Bot Bay"
 msgstr ""
 
@@ -942,7 +950,7 @@ msgid "Asleep: %d of %d hexes clean"
 msgstr ""
 
 #: planet/sites/hub_purpose.gd:537 robots/fabricator/bot_fabricator.gd:1030 ui/bench_bots.gd:652
-#: ui/globe_view.gd:769 ui/system_map.gd:910
+#: ui/globe_view.gd:770 ui/system_map.gd:910
 msgid "%d of %d bases clean"
 msgstr ""
 
@@ -966,7 +974,7 @@ msgstr ""
 msgid "100% restored"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:1028 ui/globe_view.gd:761 ui/system_map.gd:916
+#: planet/sites/hub_purpose.gd:1028 ui/globe_view.gd:762 ui/system_map.gd:916
 msgid "%s: %s%% clean"
 msgstr ""
 
@@ -1557,7 +1565,7 @@ msgstr ""
 msgid "Cleaners"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:17 robots/sphere/command_overlay.gd:264 robots/sphere/crew_talk.gd:71
+#: robots/sphere/command_overlay.gd:17 robots/sphere/command_overlay.gd:271 robots/sphere/crew_talk.gd:71
 #: ui/bench_bots.gd:369 ui/bench_bots.gd:726 ui/coin_flight.gd:155
 #: ui/currency_cluster.gd:325
 msgid "Haulers"
@@ -1595,82 +1603,82 @@ msgstr ""
 msgid "ROBOT COMMAND"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:119
+#: robots/sphere/command_overlay.gd:126
 msgid "No robots here yet."
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:122 story/objectives.gd:619 data/objectives.json:objectives[bench2].text
+#: robots/sphere/command_overlay.gd:129 story/objectives.gd:619 data/objectives.json:objectives[bench2].text
 msgid "Build the Bot Bay"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:126 robots/sphere/command_overlay.gd:268 story/launch_jobs.gd:152
+#: robots/sphere/command_overlay.gd:133 robots/sphere/command_overlay.gd:275 story/launch_jobs.gd:152
 msgid "%d robot"
 msgid_plural "%d robots"
 msgstr[0] ""
 msgstr[1] ""
 
-#: robots/sphere/command_overlay.gd:130 ui/bench_bots.gd:738
+#: robots/sphere/command_overlay.gd:137 ui/bench_bots.gd:738
 msgid "About %d hexes an hour"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:150
+#: robots/sphere/command_overlay.gd:157
 msgid "Bales in transit"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:183 ui/bench_bots.gd:453 ui/bench_bots.gd:484
+#: robots/sphere/command_overlay.gd:190 ui/bench_bots.gd:453 ui/bench_bots.gd:484
 #: ui/bench_bots.gd:677 data/fabricator.json:name
 msgid "Bot Fabricator"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:220
+#: robots/sphere/command_overlay.gd:227
 msgid "Robots here: all %d"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:221
+#: robots/sphere/command_overlay.gd:228
 msgid "Robots here: %d of %d"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:224
+#: robots/sphere/command_overlay.gd:231
 msgid "%d on the way, %d working here"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:227
+#: robots/sphere/command_overlay.gd:234
 msgid "D-pad left / right: how many come"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:228
+#: robots/sphere/command_overlay.gd:235
 msgid "Click - or + (or keys - +): how many come"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:257
+#: robots/sphere/command_overlay.gd:264
 msgid "OTHER BASES"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:269 robots/sphere/crew_talk.gd:100
+#: robots/sphere/command_overlay.gd:276 robots/sphere/crew_talk.gd:100
 msgid "%d working"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:279
+#: robots/sphere/command_overlay.gd:286
 msgid "Your robots will work here first."
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:284 robots/sphere/command_overlay.gd:290
+#: robots/sphere/command_overlay.gd:291 robots/sphere/command_overlay.gd:297
 msgid "Hold %s to paint   Hold %s to erase   %s to go back"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:294
+#: robots/sphere/command_overlay.gd:301
 msgid "Left mouse: paint   Right mouse: erase   %s: back"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:300 robots/sphere/command_overlay.gd:306
+#: robots/sphere/command_overlay.gd:307 robots/sphere/command_overlay.gd:313
 msgid "%s · Send nearest robot"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:304
+#: robots/sphere/command_overlay.gd:311
 msgid "Click %s to send the nearest robot"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:309
+#: robots/sphere/command_overlay.gd:316
 msgid "%s · Next job"
 msgstr ""
 
@@ -1887,7 +1895,7 @@ msgstr ""
 msgid "E   Fix the workbench"
 msgstr ""
 
-#: scenes/slice_orbit.gd:598 systems/camp/camp.gd:211 ui/hud.gd:915
+#: scenes/slice_orbit.gd:598 systems/camp/camp.gd:211 ui/hud.gd:924
 msgid "E   Open the workbench"
 msgstr ""
 
@@ -1960,7 +1968,7 @@ msgstr ""
 msgid "%dh %02dm"
 msgstr ""
 
-#: steam/demo_end_screen.gd:124 ui/globe_view.gd:900 ui/upgrade_card.gd:314
+#: steam/demo_end_screen.gd:124 ui/globe_view.gd:901 ui/upgrade_card.gd:314
 msgid "%d min"
 msgstr ""
 
@@ -2776,7 +2784,7 @@ msgstr ""
 msgid "A memory shard lay under the trash."
 msgstr ""
 
-#: story/signal_tower.gd:36 ui/hud.gd:539
+#: story/signal_tower.gd:36 ui/hud.gd:548
 msgid "WREN SIGNAL   %d%%"
 msgstr ""
 
@@ -4036,7 +4044,7 @@ msgstr ""
 msgid "Replay or switch songs"
 msgstr ""
 
-#: systems/camp/bot_bay.gd:94 ui/hud.gd:905
+#: systems/camp/bot_bay.gd:94 ui/hud.gd:914
 msgid "E   open the Bot Bay"
 msgstr ""
 
@@ -4578,7 +4586,7 @@ msgstr ""
 msgid "Build the drive"
 msgstr ""
 
-#: tools/walk_map.gd:80 ui/hud.gd:619
+#: tools/walk_map.gd:80 ui/hud.gd:628
 msgid "%s  BASE"
 msgstr ""
 
@@ -4884,7 +4892,7 @@ msgstr ""
 msgid "You’ll need %s to refill the reserve."
 msgstr ""
 
-#: ui/bench_bots.gd:724 ui/globe_view.gd:759
+#: ui/bench_bots.gd:724 ui/globe_view.gd:760
 msgid "This base"
 msgstr ""
 
@@ -5113,7 +5121,7 @@ msgstr ""
 msgid "Refill"
 msgstr ""
 
-#: ui/builder_panel.gd:21 ui/globe_view.gd:243 ui/hud.gd:671
+#: ui/builder_panel.gd:21 ui/globe_view.gd:243 ui/hud.gd:680
 #: ui/settings_panel.gd:943 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr ""
@@ -5993,7 +6001,7 @@ msgstr ""
 msgid "Music"
 msgstr ""
 
-#: ui/glim_panel.gd:73 ui/globe_view.gd:1208
+#: ui/glim_panel.gd:73 ui/globe_view.gd:1209
 msgid "%s  close"
 msgstr ""
 
@@ -6141,7 +6149,7 @@ msgstr ""
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_globe}  close"
 msgstr ""
 
-#: ui/globe_view.gd:317 ui/globe_view.gd:1215
+#: ui/globe_view.gd:317 ui/globe_view.gd:1216
 msgid "Find Lumi"
 msgstr ""
 
@@ -6169,7 +6177,7 @@ msgstr ""
 msgid "Land %d%% clean  ·  %s %d%% restored"
 msgstr ""
 
-#: ui/globe_view.gd:754 ui/globe_view.gd:763 ui/system_map.gd:714
+#: ui/globe_view.gd:754 ui/globe_view.gd:764 ui/system_map.gd:714
 msgid "%s%% clean"
 msgstr ""
 
@@ -6177,35 +6185,35 @@ msgstr ""
 msgid "%s of %s hexes"
 msgstr ""
 
-#: ui/globe_view.gd:764 ui/system_map.gd:918
+#: ui/globe_view.gd:765 ui/system_map.gd:918
 msgid "%s of %s hexes around the bases"
 msgstr ""
 
-#: ui/globe_view.gd:768
+#: ui/globe_view.gd:769
 msgid "How much is clean"
 msgstr ""
 
-#: ui/globe_view.gd:789
+#: ui/globe_view.gd:790
 msgid "%s   %d%% CLEAN"
 msgstr ""
 
-#: ui/globe_view.gd:882
+#: ui/globe_view.gd:883
 msgid "of the ground around your bases is clean"
 msgstr ""
 
-#: ui/globe_view.gd:884
+#: ui/globe_view.gd:885
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr ""
 
-#: ui/globe_view.gd:1204
+#: ui/globe_view.gd:1205
 msgid "{@look}  turn the planet     {zoom_out}{zoom_in}  zoom"
 msgstr ""
 
-#: ui/globe_view.gd:1205
+#: ui/globe_view.gd:1206
 msgid "Drag to turn the planet. Scroll to zoom."
 msgstr ""
 
-#: ui/globe_view.gd:1214
+#: ui/globe_view.gd:1215
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr ""
 
@@ -6331,52 +6339,52 @@ msgstr ""
 msgid "OLD TOWN   0%"
 msgstr ""
 
-#: ui/hud.gd:612
+#: ui/hud.gd:621
 msgid "HEX  %d%% CLEAN"
 msgstr ""
 
-#: ui/hud.gd:660
+#: ui/hud.gd:669
 msgid "CARRYING %d/%d"
 msgstr ""
 
-#: ui/hud.gd:778
+#: ui/hud.gd:787
 msgid "HEX  CLEAN"
 msgstr ""
 
-#: ui/hud.gd:782
+#: ui/hud.gd:791
 msgid "HEX  %s"
 msgstr ""
 
-#: ui/hud.gd:785
+#: ui/hud.gd:794
 msgid "  SUSTAIN %d%%"
 msgstr ""
 
-#: ui/hud.gd:787
+#: ui/hud.gd:796
 msgid "  THIRSTY"
 msgstr ""
 
 #. %s is the interact key or pad button glyph (E / A).
-#: ui/hud.gd:949
+#: ui/hud.gd:958
 msgid "%s   pick up bale"
 msgstr ""
 
-#: ui/hud.gd:950
+#: ui/hud.gd:959
 msgid "%s   dig up part"
 msgstr ""
 
-#: ui/hud.gd:951
+#: ui/hud.gd:960
 msgid "%s   read memory shard"
 msgstr ""
 
-#: ui/hud.gd:952
+#: ui/hud.gd:961
 msgid "%s   pick up the seed tin"
 msgstr ""
 
-#: ui/hud.gd:953
+#: ui/hud.gd:962
 msgid "%s   set bale down"
 msgstr ""
 
-#: ui/hud.gd:954
+#: ui/hud.gd:963
 msgid "%s   workbench"
 msgstr ""
 

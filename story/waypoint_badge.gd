@@ -169,14 +169,19 @@ static func home_slot(view: Rect2, avoid: Array[Rect2]) -> Vector2:
 	return Vector2.INF
 
 
-static func draw_home(item: CanvasItem, font: Font, label: String, direction: Vector2) -> void:
-	const CYAN := Color("#66efff")
+static func draw_home(item: CanvasItem, font: Font, label: String, direction: Vector2, route := false) -> void:
+	var tint := GOLD if route else Color("#66efff")
 	item.draw_colored_polygon(PackedVector2Array([Vector2(-65,-10),Vector2(-58,-17),Vector2(65,-17),
 		Vector2(65,10),Vector2(58,17),Vector2(-65,17)]), Color(INK, 0.94))
-	item.draw_polyline(PackedVector2Array([Vector2(-54,0),Vector2(-45,-8),Vector2(-36,0)]), CYAN, 2, true)
-	item.draw_polyline(PackedVector2Array([Vector2(-51,0),Vector2(-51,7),Vector2(-39,7),Vector2(-39,0)]), CYAN, 2, true)
+	if route:
+		item.draw_polyline(PackedVector2Array([Vector2(-55,0),Vector2(-45,-10),Vector2(-35,0),
+			Vector2(-45,10),Vector2(-55,0)]), tint, 2, true)
+		item.draw_circle(Vector2(-45,0), 3, Color.WHITE)
+	else:
+		item.draw_polyline(PackedVector2Array([Vector2(-54,0),Vector2(-45,-8),Vector2(-36,0)]), tint, 2, true)
+		item.draw_polyline(PackedVector2Array([Vector2(-51,0),Vector2(-51,7),Vector2(-39,7),Vector2(-39,0)]), tint, 2, true)
 	item.draw_string(font, Vector2(-34, 6), label, HORIZONTAL_ALIGNMENT_CENTER, 69, 16, Color.WHITE)
 	var c := Vector2(47, 0)
 	var side := direction.orthogonal() * 6
 	item.draw_colored_polygon(PackedVector2Array([c + direction * 10, c - direction * 6 + side,
-		c - direction * 3, c - direction * 6 - side]), CYAN)
+		c - direction * 3, c - direction * 6 - side]), tint)

@@ -676,8 +676,8 @@ msgstr "いっしょに咲こう"
 msgid "LIGHT  WATER  LIFE"
 msgstr "光  水  いのち"
 
-#: planet/orbit_layers.gd:281 planet/sites/orbit_sites.gd:427 robots/sphere/command_overlay.gd:180
-#: robots/sphere/command_overlay.gd:261 story/treasures.gd:218 ui/bench_bots.gd:233
+#: planet/orbit_layers.gd:281 planet/sites/orbit_sites.gd:427 robots/sphere/command_overlay.gd:187
+#: robots/sphere/command_overlay.gd:268 story/treasures.gd:218 ui/bench_bots.gd:233
 msgid "Base %d"
 msgstr "基地 %d"
 
@@ -685,60 +685,68 @@ msgstr "基地 %d"
 msgid "Press  {open_globe}  to see how much of the planet is clean"
 msgstr "{open_globe}  を押すと、星がどれだけきれいか見られるよ"
 
-#: planet/bellford/bellford.gd:179
+#: planet/bellford/bellford.gd:155
+msgid "West Bank"
+msgstr "西岸"
+
+#: planet/bellford/bellford.gd:157
+msgid "East Bank"
+msgstr "東岸"
+
+#: planet/bellford/bellford.gd:194
 msgid "Rocket parts recovered from both banks."
 msgstr "両岸でロケットの部品を回収したよ。"
 
-#: planet/bellford/bellford.gd:282
+#: planet/bellford/bellford.gd:297
 msgid "Repair the Wend Bridge"
 msgstr "ウェンド橋を修理"
 
-#: planet/bellford/bellford.gd:283
+#: planet/bellford/bellford.gd:298
 msgid "Use {interact} at the west end of the bridge."
 msgstr "橋の西端で{interact}を押そう。"
 
-#: planet/bellford/bellford.gd:283 story/objectives.gd:3598 ui/list_detail.gd:1053
+#: planet/bellford/bellford.gd:298 story/objectives.gd:3598 ui/list_detail.gd:1053
 #: ui/objective_card.gd:494 ui/objective_card.gd:866
 msgid "Dig up parts, or find them in trash."
 msgstr "パーツを掘り出すか、ゴミの中から見つけよう。"
 
-#: planet/bellford/bellford.gd:284
+#: planet/bellford/bellford.gd:299
 msgid "The bridge controls are on your side. The crew can cross once you fix it."
 msgstr "橋の操作盤は手前の岸にあるよ。直せば仲間も渡れる。"
 
-#: planet/bellford/bellford.gd:292 planet/bellford/bellford.gd:419
+#: planet/bellford/bellford.gd:307 planet/bellford/bellford.gd:434
 msgid "Clean the west bank"
 msgstr "西岸をきれいにする"
 
-#: planet/bellford/bellford.gd:292
+#: planet/bellford/bellford.gd:307
 msgid "Clean the east bank"
 msgstr "東岸をきれいにする"
 
-#: planet/bellford/bellford.gd:293
+#: planet/bellford/bellford.gd:308
 msgid "Clear blocks with your crew to recover rocket parts."
 msgstr "仲間と街区を片付けてロケットの部品を回収しよう。"
 
-#: planet/bellford/bellford.gd:298
+#: planet/bellford/bellford.gd:313
 msgid "Clear blocks near home to reach the bridge controls."
 msgstr "基地近くの街区を片付けて橋の操作盤にたどり着こう。"
 
-#: planet/bellford/bellford.gd:299
+#: planet/bellford/bellford.gd:314
 msgid "There are rocket parts on both banks. Start on this side of the Wend."
 msgstr "川の両岸にロケットの部品があるよ。まずはウェンド川のこちら側から。"
 
-#: planet/bellford/bellford.gd:301
+#: planet/bellford/bellford.gd:316
 msgid "Cross the bridge, Lumi. Your crew can bring the bales back."
 msgstr "橋を渡って、ルミ。荷物は仲間が運んでくれるよ。"
 
-#: planet/bellford/bellford.gd:303 story/objectives.gd:2243 systems/glim/glim_guide.gd:465
+#: planet/bellford/bellford.gd:318 story/objectives.gd:2243 systems/glim/glim_guide.gd:465
 msgid "Let your crew handle heavy junk or buy Lift Strength II at the workbench."
 msgstr "重いゴミは仲間に任せるか、作業台で持ち上げ力IIを買おう。"
 
-#: planet/bellford/bellford.gd:424
+#: planet/bellford/bellford.gd:439
 msgid "E   Repair the Wend Bridge  (%s)"
 msgstr "E   Wend橋を修理（%s）"
 
-#: planet/bellford/bellford.gd:446
+#: planet/bellford/bellford.gd:461
 msgid "Wend Bridge open. Your crew can cross now."
 msgstr "Wend橋が開通。これで仲間も渡れるよ。"
 
@@ -871,7 +879,7 @@ msgstr "ここの前哨基地を修理：%d / %d"
 msgid "Build on the marked spot: %s (%s)"
 msgstr "しるしの場所に建てよう：%s (%s)"
 
-#: planet/sites/hub_purpose.gd:295 robots/sphere/command_overlay.gd:122
+#: planet/sites/hub_purpose.gd:295 robots/sphere/command_overlay.gd:129
 msgid "Build a robot at the Bot Bay"
 msgstr "ボットベイでロボットを作ろう"
 
@@ -941,7 +949,7 @@ msgid "Asleep: %d of %d hexes clean"
 msgstr "眠っている：%d / %d ヘックスがきれい"
 
 #: planet/sites/hub_purpose.gd:537 robots/fabricator/bot_fabricator.gd:1030 ui/bench_bots.gd:652
-#: ui/globe_view.gd:769 ui/system_map.gd:910
+#: ui/globe_view.gd:770 ui/system_map.gd:910
 msgid "%d of %d bases clean"
 msgstr "%d / %d 基地がきれい"
 
@@ -965,7 +973,7 @@ msgstr "%d つの基地がそろった。ロケットでドライブを建造し
 msgid "100% restored"
 msgstr "再生率100%"
 
-#: planet/sites/hub_purpose.gd:1028 ui/globe_view.gd:761 ui/system_map.gd:916
+#: planet/sites/hub_purpose.gd:1028 ui/globe_view.gd:762 ui/system_map.gd:916
 msgid "%s: %s%% clean"
 msgstr "%s：%s%% きれい"
 
@@ -1559,7 +1567,7 @@ msgstr "次"
 msgid "Cleaners"
 msgstr "清掃係"
 
-#: robots/sphere/command_overlay.gd:17 robots/sphere/command_overlay.gd:264 robots/sphere/crew_talk.gd:71
+#: robots/sphere/command_overlay.gd:17 robots/sphere/command_overlay.gd:271 robots/sphere/crew_talk.gd:71
 #: ui/bench_bots.gd:369 ui/bench_bots.gd:726 ui/coin_flight.gd:155
 #: ui/currency_cluster.gd:325
 msgid "Haulers"
@@ -1597,81 +1605,81 @@ msgstr "先にすくいたい水面をぬろう。"
 msgid "ROBOT COMMAND"
 msgstr "ロボット司令"
 
-#: robots/sphere/command_overlay.gd:119
+#: robots/sphere/command_overlay.gd:126
 msgid "No robots here yet."
 msgstr "ここにはまだロボットがいない。"
 
-#: robots/sphere/command_overlay.gd:122 story/objectives.gd:619 data/objectives.json:objectives[bench2].text
+#: robots/sphere/command_overlay.gd:129 story/objectives.gd:619 data/objectives.json:objectives[bench2].text
 msgid "Build the Bot Bay"
 msgstr "ボットベイを建てる"
 
-#: robots/sphere/command_overlay.gd:126 robots/sphere/command_overlay.gd:268 story/launch_jobs.gd:152
+#: robots/sphere/command_overlay.gd:133 robots/sphere/command_overlay.gd:275 story/launch_jobs.gd:152
 msgid "%d robot"
 msgid_plural "%d robots"
 msgstr[0] "ロボット%d台"
 
-#: robots/sphere/command_overlay.gd:130 ui/bench_bots.gd:738
+#: robots/sphere/command_overlay.gd:137 ui/bench_bots.gd:738
 msgid "About %d hexes an hour"
 msgstr "1時間に約%dヘックス"
 
-#: robots/sphere/command_overlay.gd:150
+#: robots/sphere/command_overlay.gd:157
 msgid "Bales in transit"
 msgstr "運搬中のベール"
 
-#: robots/sphere/command_overlay.gd:183 ui/bench_bots.gd:453 ui/bench_bots.gd:484
+#: robots/sphere/command_overlay.gd:190 ui/bench_bots.gd:453 ui/bench_bots.gd:484
 #: ui/bench_bots.gd:677 data/fabricator.json:name
 msgid "Bot Fabricator"
 msgstr "ボットファブリケーター"
 
-#: robots/sphere/command_overlay.gd:220
+#: robots/sphere/command_overlay.gd:227
 msgid "Robots here: all %d"
 msgstr "ここのロボット：ぜんぶ（%d）"
 
-#: robots/sphere/command_overlay.gd:221
+#: robots/sphere/command_overlay.gd:228
 msgid "Robots here: %d of %d"
 msgstr "ここのロボット：%d / %d"
 
-#: robots/sphere/command_overlay.gd:224
+#: robots/sphere/command_overlay.gd:231
 msgid "%d on the way, %d working here"
 msgstr "%d 向かっている、%d ここで作業中"
 
-#: robots/sphere/command_overlay.gd:227
+#: robots/sphere/command_overlay.gd:234
 msgid "D-pad left / right: how many come"
 msgstr "十字キー左右：来る数"
 
-#: robots/sphere/command_overlay.gd:228
+#: robots/sphere/command_overlay.gd:235
 msgid "Click - or + (or keys - +): how many come"
 msgstr "- か + をクリック（キー - +）：来る数"
 
-#: robots/sphere/command_overlay.gd:257
+#: robots/sphere/command_overlay.gd:264
 msgid "OTHER BASES"
 msgstr "ほかの基地"
 
-#: robots/sphere/command_overlay.gd:269 robots/sphere/crew_talk.gd:100
+#: robots/sphere/command_overlay.gd:276 robots/sphere/crew_talk.gd:100
 msgid "%d working"
 msgstr "%d台が作業中"
 
-#: robots/sphere/command_overlay.gd:279
+#: robots/sphere/command_overlay.gd:286
 msgid "Your robots will work here first."
 msgstr "ロボットはまずここで働くよ。"
 
-#: robots/sphere/command_overlay.gd:284 robots/sphere/command_overlay.gd:290
+#: robots/sphere/command_overlay.gd:291 robots/sphere/command_overlay.gd:297
 msgid "Hold %s to paint   Hold %s to erase   %s to go back"
 msgstr "%s長押しで塗る   %s長押しで消す   %sで戻る"
 
-#: robots/sphere/command_overlay.gd:294
+#: robots/sphere/command_overlay.gd:301
 msgid "Left mouse: paint   Right mouse: erase   %s: back"
 msgstr "左クリック：ぬる   右クリック：消す   %s：もどる"
 
-#: robots/sphere/command_overlay.gd:300 robots/sphere/command_overlay.gd:306
+#: robots/sphere/command_overlay.gd:307 robots/sphere/command_overlay.gd:313
 msgid "%s · Send nearest robot"
 msgstr "%s · 最寄りのロボットを送る"
 
-#: robots/sphere/command_overlay.gd:304
+#: robots/sphere/command_overlay.gd:311
 msgid "Click %s to send the nearest robot"
 msgstr "%sを押し込んで最寄りのロボットを送る"
 
-#: robots/sphere/command_overlay.gd:309
+#: robots/sphere/command_overlay.gd:316
 msgid "%s · Next job"
 msgstr "%s · 次の仕事"
 
@@ -1883,7 +1891,7 @@ msgstr "マイルストーン：きれいなヘックス %d 個！"
 msgid "E   Fix the workbench"
 msgstr "E   作業台を直す"
 
-#: scenes/slice_orbit.gd:598 systems/camp/camp.gd:211 ui/hud.gd:915
+#: scenes/slice_orbit.gd:598 systems/camp/camp.gd:211 ui/hud.gd:924
 msgid "E   Open the workbench"
 msgstr "E   作業台を開く"
 
@@ -1956,7 +1964,7 @@ msgstr "プレイを続ける：最初の地区は基地レベル %d のまま�
 msgid "%dh %02dm"
 msgstr "%d時間%02d分"
 
-#: steam/demo_end_screen.gd:124 ui/globe_view.gd:900 ui/upgrade_card.gd:314
+#: steam/demo_end_screen.gd:124 ui/globe_view.gd:901 ui/upgrade_card.gd:314
 msgid "%d min"
 msgstr "%d 分"
 
@@ -2781,7 +2789,7 @@ msgstr "基地%d/%dを目覚めさせよう"
 msgid "A memory shard lay under the trash."
 msgstr "ゴミの下に、メモリーの破片があった。"
 
-#: story/signal_tower.gd:36 ui/hud.gd:539
+#: story/signal_tower.gd:36 ui/hud.gd:548
 msgid "WREN SIGNAL   %d%%"
 msgstr "WREN 信号   %d%%"
 
@@ -4027,7 +4035,7 @@ msgstr "災害が起きる前の曲だ！JunoがCDを再生してくれるよ。
 msgid "Replay or switch songs"
 msgstr "もう一度聴く・曲を変える"
 
-#: systems/camp/bot_bay.gd:94 ui/hud.gd:905
+#: systems/camp/bot_bay.gd:94 ui/hud.gd:914
 msgid "E   open the Bot Bay"
 msgstr "E   ボットベイを開く"
 
@@ -4569,7 +4577,7 @@ msgstr "閉じる"
 msgid "Build the drive"
 msgstr "ドライブを建造"
 
-#: tools/walk_map.gd:80 ui/hud.gd:619
+#: tools/walk_map.gd:80 ui/hud.gd:628
 msgid "%s  BASE"
 msgstr "%s  基地"
 
@@ -4874,7 +4882,7 @@ msgstr "%sの残り時間"
 msgid "You’ll need %s to refill the reserve."
 msgstr "強化後は備蓄が%s不足します。"
 
-#: ui/bench_bots.gd:724 ui/globe_view.gd:759
+#: ui/bench_bots.gd:724 ui/globe_view.gd:760
 msgid "This base"
 msgstr "この基地"
 
@@ -5103,7 +5111,7 @@ msgstr "散水範囲"
 msgid "Refill"
 msgstr "補給"
 
-#: ui/builder_panel.gd:21 ui/globe_view.gd:243 ui/hud.gd:671
+#: ui/builder_panel.gd:21 ui/globe_view.gd:243 ui/hud.gd:680
 #: ui/settings_panel.gd:943 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr "清掃"
@@ -5983,7 +5991,7 @@ msgstr "ランタンのロボット"
 msgid "Music"
 msgstr "ミュージック"
 
-#: ui/glim_panel.gd:73 ui/globe_view.gd:1208
+#: ui/glim_panel.gd:73 ui/globe_view.gd:1209
 msgid "%s  close"
 msgstr "%s  閉じる"
 
@@ -6131,7 +6139,7 @@ msgstr "基地間を移動"
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_globe}  close"
 msgstr "[k]ドラッグで回転   ·   スクロールでズーム   ·   [/k][p]{@look}  回転     {zoom_out}{zoom_in}  ズーム     {@dpad}  発射リスト     [/p]{open_globe}  閉じる"
 
-#: ui/globe_view.gd:317 ui/globe_view.gd:1215
+#: ui/globe_view.gd:317 ui/globe_view.gd:1216
 msgid "Find Lumi"
 msgstr "Lumi をさがす"
 
@@ -6159,7 +6167,7 @@ msgstr "新しいマップ      %s"
 msgid "Land %d%% clean  ·  %s %d%% restored"
 msgstr "清掃済み %d%%  ·  %sの復元率 %d%%"
 
-#: ui/globe_view.gd:754 ui/globe_view.gd:763 ui/system_map.gd:714
+#: ui/globe_view.gd:754 ui/globe_view.gd:764 ui/system_map.gd:714
 msgid "%s%% clean"
 msgstr "%s%% きれい"
 
@@ -6167,35 +6175,35 @@ msgstr "%s%% きれい"
 msgid "%s of %s hexes"
 msgstr "%s / %s ヘックス"
 
-#: ui/globe_view.gd:764 ui/system_map.gd:918
+#: ui/globe_view.gd:765 ui/system_map.gd:918
 msgid "%s of %s hexes around the bases"
 msgstr "基地のまわり %s / %s ヘックス"
 
-#: ui/globe_view.gd:768
+#: ui/globe_view.gd:769
 msgid "How much is clean"
 msgstr "どれだけきれいになった？"
 
-#: ui/globe_view.gd:789
+#: ui/globe_view.gd:790
 msgid "%s   %d%% CLEAN"
 msgstr "%s   %d%% きれい"
 
-#: ui/globe_view.gd:882
+#: ui/globe_view.gd:883
 msgid "of the ground around your bases is clean"
 msgstr "基地のまわりの地面がきれいになった"
 
-#: ui/globe_view.gd:884
+#: ui/globe_view.gd:885
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "の土地を取り戻した  ·  陸のヘックス %s / %s"
 
-#: ui/globe_view.gd:1204
+#: ui/globe_view.gd:1205
 msgid "{@look}  turn the planet     {zoom_out}{zoom_in}  zoom"
 msgstr "{@look}  星を回す     {zoom_out}{zoom_in}  ズーム"
 
-#: ui/globe_view.gd:1205
+#: ui/globe_view.gd:1206
 msgid "Drag to turn the planet. Scroll to zoom."
 msgstr "ドラッグで星を回す。スクロールでズーム。"
 
-#: ui/globe_view.gd:1214
+#: ui/globe_view.gd:1215
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr "[k]ドラッグで回転   ·   スクロールでズーム   ·   [/k][p]{@look}  回転     {zoom_out}{zoom_in}  ズーム     [/p]{open_globe}  閉じる"
 
@@ -6323,52 +6331,52 @@ msgstr "Lumi がレベル %d になった%s"
 msgid "OLD TOWN   0%"
 msgstr "旧市街   0%"
 
-#: ui/hud.gd:612
+#: ui/hud.gd:621
 msgid "HEX  %d%% CLEAN"
 msgstr "ヘックス  %d%% きれい"
 
-#: ui/hud.gd:660
+#: ui/hud.gd:669
 msgid "CARRYING %d/%d"
 msgstr "運搬中 %d/%d"
 
-#: ui/hud.gd:778
+#: ui/hud.gd:787
 msgid "HEX  CLEAN"
 msgstr "ヘックス  きれい"
 
-#: ui/hud.gd:782
+#: ui/hud.gd:791
 msgid "HEX  %s"
 msgstr "ヘックス  %s"
 
-#: ui/hud.gd:785
+#: ui/hud.gd:794
 msgid "  SUSTAIN %d%%"
 msgstr "  維持 %d%%"
 
-#: ui/hud.gd:787
+#: ui/hud.gd:796
 msgid "  THIRSTY"
 msgstr "  水不足"
 
 #. %s is the interact key or pad button glyph (E / A).
-#: ui/hud.gd:949
+#: ui/hud.gd:958
 msgid "%s   pick up bale"
 msgstr "%s   ベールを持つ"
 
-#: ui/hud.gd:950
+#: ui/hud.gd:959
 msgid "%s   dig up part"
 msgstr "%s   パーツを掘り出す"
 
-#: ui/hud.gd:951
+#: ui/hud.gd:960
 msgid "%s   read memory shard"
 msgstr "%s   メモリーの破片を読む"
 
-#: ui/hud.gd:952
+#: ui/hud.gd:961
 msgid "%s   pick up the seed tin"
 msgstr "%s   種の缶を拾う"
 
-#: ui/hud.gd:953
+#: ui/hud.gd:962
 msgid "%s   set bale down"
 msgstr "%s   ベールを置く"
 
-#: ui/hud.gd:954
+#: ui/hud.gd:963
 msgid "%s   workbench"
 msgstr "%s   作業台"
 

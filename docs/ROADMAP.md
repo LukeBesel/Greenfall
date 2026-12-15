@@ -4,6 +4,13 @@
 
 See [the December 13 checkpoint](HANDOFF.md) for the playable builds and the remaining work. Start with the [Garden Row blocker](HANDOFF.md#start-here--garden-row).
 
+## New opening and customization requests
+
+- Let a new player choose their name before the crash film. Make the choice skippable and preserve existing names and Continue.
+- Show the physical Locker at the landing base and teach how to find it. One place changes player identity, Lumi, Juno and the actual working fleet. Keep the receiver for music. Offer a few starter choices, then discover paints in the world like CDs. Keep earned and equipped items across reloads.
+- Turn the open throw-in box into a futuristic incinerator powered by Lumi’s core. Keep the familiar throw, quick payoff, accessible controls and automatic delivery. Check every upgrade and multiple bases.
+- Continue a game-wide futuristic visual and usability pass after the original walkthrough. Codex owns presentation and integration. See [Fable’s independent engineering queue](FABLE_QUEUE.md).
+
 ## Mac playthrough notes · December 13
 
 Lucas paused his Verdance playthrough because he could not find the way to Garden Row. These are open observations and design requests. When fixes resume, start with navigation and teach each new feature during play.

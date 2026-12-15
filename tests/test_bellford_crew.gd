@@ -1047,3 +1047,12 @@ func test_starter_driver_local_backlog_and_manual_headroom() -> void:
 			assert_gt(sold, 0)
 			assert_gt(crew.bales.size(), 0)
 	GameState.upgrades = upgrades
+
+
+func test_section_names_follow_the_survey_and_stop_at_its_edges() -> void:
+	for cell: int in town.west_cells:
+		assert_eq(town.section_name(cell), tr("West Bank"))
+	for cell: int in town.east_cells:
+		assert_eq(town.section_name(cell), tr("East Bank"))
+	assert_eq(town.section_name(-1), "")
+	assert_eq(town.section_name(globe.planet.hubs[1]), "")

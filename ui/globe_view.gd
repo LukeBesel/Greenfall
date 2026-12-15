@@ -756,7 +756,8 @@ func _refresh_progress() -> void:
 		_bar.value = 100.0 * hok / maxf(hn, 1.0)
 		if _card_title:
 			_card_title.text = str(here.get("name", ""))
-			_card_sub.text = tr("This base")
+			var bank := Bellford.section_at(sphere_grid, int(patch_cell_provider.call())) if sphere_grid and patch_cell_provider.is_valid() else ""
+			_card_sub.text = bank if bank != "" else tr("This base")
 		# The route stays below the headline, even when a side town is selected.
 		_areas_lbl.text = tr("%s: %s%% clean") % [planet_name, planet_pct]
 	else:

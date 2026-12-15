@@ -149,6 +149,21 @@ func _split_banks() -> void:
 	east_cells = PackedInt32Array(el)
 
 
+## Use the measured survey, never the infinite half-plane beyond the river.
+func section_name(cell: int) -> String:
+	if west_cells.has(cell):
+		return tr("West Bank")
+	if east_cells.has(cell):
+		return tr("East Bank")
+	return ""
+
+
+static func section_at(grid: SphereGrid, cell: int) -> String:
+	if cell < 0 or not active() or not inst.inland() or inst.so.globe.grid != grid:
+		return ""
+	return inst.section_name(cell)
+
+
 func can_outline(h: int, east: bool) -> bool:
 	if _ramp_cells.has(h):
 		return false

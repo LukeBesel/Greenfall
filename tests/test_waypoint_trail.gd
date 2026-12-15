@@ -193,3 +193,21 @@ func test_home_deduplication_and_panel_reservation() -> void:
 	assert_false(marker.home_rect().has_area())
 	marker._home.free()
 	marker.free()
+
+
+func test_route_strip_hands_off_at_street_range_and_reserves_home_space() -> void:
+	var w := Waypoint.new()
+	w._lead_cache = 1
+	add_child_autofree(w)
+	var cam := Camera3D.new()
+	add_child_autofree(cam)
+	cam.make_current()
+	var here := Vector3.UP * 1800
+	w._track_route(here, here + Vector3.FORWARD * 47, null)
+	assert_false(w.route_rect().has_area())
+	w._track_route(here, here + Vector3.FORWARD * 1500, null)
+	assert_true(w.route_rect().has_area())
+	assert_eq(w._route_dir, Vector2.UP)
+	var view := get_viewport().get_visible_rect()
+	var home_at := Waypoint.Badge.home_slot(view, [w.route_rect()])
+	assert_false(w.route_rect().intersects(Rect2(home_at - Vector2(68, 22), Vector2(136, 44))))

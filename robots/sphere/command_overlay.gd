@@ -114,6 +114,13 @@ static func card_lines(p_cmd: SphereCommand, available: float = INF) -> Array:
 	var hub: int = p_cmd.view_hub()
 	var sum: Dictionary = CrewTalk.hub_summary(crew, hub)
 	var out: Array = [{"text": TranslationServer.translate("ROBOT COMMAND"), "col": UITheme.MUTED, "size": 14}]
+	if crew.crossing and p_cmd.grid:
+		var cell := p_cmd.hover_cell
+		if cell < 0 and p_cmd.cam and p_cmd.cam.command_focus != Vector3.ZERO:
+			cell = p_cmd.grid.cell_at(p_cmd.cam.command_focus)
+		var section := crew.crossing.town.section_name(cell)
+		if section != "":
+			out[0].text += "   ·   " + section.to_upper()
 	var n: int = int(sum["robots"])
 	if n == 0:
 		out.append({"text": TranslationServer.translate("No robots here yet."), "col": UITheme.CREAM, "size": 20})
@@ -340,6 +347,7 @@ func _draw() -> void:
 	# [v7look] A light shade over the world: from Command height the dusty ground and paper litter
 	# wash out to pale cream, and the painted hexes and robot marks drowned in it.
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.02, 0.03, 0.05, 0.24))
+	_draw_survey(cam, surf, crew)
 	# Painted zones, every job: filled hexes (the job being painted on top and brighter).
 	var drawn: int = 0
 	var order: Array = crew.zones.keys()
@@ -583,3 +591,39 @@ static func _look_rect(point: Vector2, width: float, viewport: Vector2, card: Re
 		else:
 			box.position.y = card.end.y + 8.0
 	return box
+
+
+## Only draw near the command camera. Use the same job ID and membership
+## as the active goal. Finished work gets a quiet mint rim under crew paint.
+func _draw_survey(cam: Camera3D, surf: SphereSurface, crew: SphereCrew) -> void:
+	if not crew.crossing or not is_instance_valid(crew.world) or not cmd.grid:
+		return
+	var ob := crew.world.get("objectives") as Objectives
+	if not ob or ob.guide_off():
+		return
+	var town := crew.crossing.town
+	var task := ob._river_id
+	var east := task == "wend_east"
+	var west := task in ["wend_approach", "wend_west"]
+	var view := Rect2(Vector2.ZERO, size).grow(64.0)
+	var focus := cmd.cam.command_focus
+	if focus == Vector3.ZERO:
+		focus = cam.global_position.normalized()
+	var reach := minf(1.0, (cmd.cam.command_height * 2.5 + 42.0) / surf.radius)
+	var limit := 1.0 - reach * reach * 0.5
+	for bank: PackedInt32Array in [town.west_cells, town.east_cells]:
+		var selected := west if bank == town.west_cells else east
+		for c: int in bank:
+			if cmd.grid.centers[c].dot(focus) < limit:
+				continue
+			var done := not crew.cells.is_dirty(c)
+			if not done and (not selected or town._ramp_cells.has(c)):
+				continue
+			var pt := surf.ground(cmd.grid.centers[c])
+			if cam.is_position_behind(pt) or not view.has_point(cam.unproject_position(pt)):
+				continue
+			var poly := _hex(cam, surf, c)
+			if poly.size() < 3:
+				continue
+			poly.append(poly[0])
+			draw_polyline(poly, Color(0.29, 1.0, 0.66, 0.44) if done else Color(1.0, 0.78, 0.36, 0.64), 1.3, true)
