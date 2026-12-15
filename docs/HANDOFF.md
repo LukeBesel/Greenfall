@@ -3,7 +3,7 @@
 **Game-wide rule for every contributor.** Treat each [playthrough example](ROADMAP.md#mac-playthrough-notes--december-13) as a test case for a wider problem. Find every place the same behavior occurs, fix the shared cause where possible and verify the example plus a different case. Apply this to every feature, screen, input method, base and planet where relevant. Start on Verdance. Record coverage, exceptions and remaining checks in the [handoff](HANDOFF.md#how-to-verify-a-shared-fix).
 
 Current source is on [codex/planet-one](https://github.com/LukeBesel/Greenfall/tree/codex/planet-one).
-The latest private Mac patch [96cf7d7d](https://github.com/LukeBesel/Greenfall/commit/96cf7d7df168428a900fe3f9a2851f1fdac9ea3f) includes 64a79ba7 plus drag-to-pan, click selection, Shift-drag area painting and workbench budget warnings.
+The latest private Mac patch [c68d91c2](https://github.com/LukeBesel/Greenfall/commit/c68d91c2fcf3cf3039e0d23314fd1ab3c6d38b45) includes 96cf7d7d plus timed manual Bay orders, release and F041 bale accounting.
 Apply it to the **original eac1c823** app. Keep the resulting copy separate and back up saves before testing. The [Dec 9 notes](HANDOFF_2026-12-09.md)
 are historical. Their branch, update script and integration instructions are obsolete here.
 
@@ -139,6 +139,8 @@ Only a fresh Verdance landing sets wend_local_route. Continue retains the origin
 **Walk145 · Cleaner review** Tested b5af27b7 in isolation with the current controls and crew tests, 87 passed. The two-ring local sweep fixes early departures. In the branch's staggered two-cleaner example the other painted order finishes in 1,948 seconds instead of 391. Check a split crew or bounded local sweep for a second explicit order, call-count changes, reloading and Wend crossings before adoption. Continue adjacent work when there are no other orders.
 
 **Walk146–149 · Bot Bay and bale accounting** Physical Bay purchases charge once and wait 60 seconds on the active planet. The pad shows the timer. Return and release the order, or refund if another worker filled the slot. One order per Bay. Direct scripted spawns and the Fabricator retain their own rules. Tested the UI callbacks, saving flags at 27 s, rejecting release at 59 s, waiting beyond 60 s, duplicate release and the first objective. Walk148 passed 196 tests. Included F041 from af7cc963, retiring a stale bale before readoption. Its race tests and sphere crew passed 31 tests before moving the fixture under tests. Combined Walk149 passed 183 tests. Check actual Mac Continue and far-yard release, controller focus and onboarding pacing with the new delay.
+
+**Walk150 · Mac patch c68d91c2** ZIP SHA256 72b26ec661d268df7180bb4baa9a43052c0cae51c99a36bfea8e2504d14d75ed. Verified shell syntax, mode, wrong-base rejection, archive integrity and reconstructed pack hash. Fresh Verdance ran 2,400 frames in the Linux headless release engine without errors, skipping intro. Ready in 13.61 s, longest build frame 458 ms. This does not measure Metal. F052 at 78d8eb4a is a newer isolated selection prototype since Walk144. Retest F051 and F052 together before wiring both to Command.
 
 ## How to verify a shared fix
 
