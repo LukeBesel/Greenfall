@@ -165,6 +165,17 @@ godot --headless --path . -- --fresh --orbit --no-intro --save-dir=endfilm01 --w
 | 13 | Locker | Verify real unlocks, saved paint and rotating previews after travel. Check collection completion with new sites. |
 | 14 | Architecture | Keep PlanetCfg and GlobeSpec as authoritative data. Check the source of the project title and remaining literal labels before renaming. |
 
+## Guide checks handoff · December 15 (Claude, PR 131 into game/chatgpt-fold)
+
+Done: the bot repairs the Wend Bridge, leaves every planet and plays Verdance to Anvil; the clarity log has `cadence:`/QUIET (GF-168) and `locked` (GF-182) checks; card after 25% is "Fly to <next>" / next drive; far-base build spot beam; Dredger and cat fixes for the bot; a stray cat wanders in while "Pet a stray cat" is up. Bot time to 25% (8x, game min from arrival): Verdance exit 104 (15%), Ochre 103, Tidewell 40, Rime 40, Anvil 40.
+
+Open, for whoever picks it up:
+- GF-168: single goals that hold 15+ min: Ochre 10% (~23 min stretch, ~43 min to 10%), Rime 10% (19 min), Anvil 50% and "Finish cleaning Anvil". Pacing call for Lucas.
+- GF-179/180: beam audit has 13 left, all "0 beams showing" at build spots and the rocket (arrival title hides the badge); thread "Fix HUD indicators and top bar" owns that.
+- GF-035: WREN no longer repeats the signal line once she is talking; narrating the plan home is not verified.
+- GF-003: needs a first-time player.
+- At a far base the card title swaps with each speech line (brief mode, by design); busy on arrival.
+
 ## Limits
 
 Full first-hour and entire-campaign pacing, Steam exports, mobile and Forward+ are unverified. The final walk stages clean planets to exercise the ending directly. The opening basin is visible on fresh saves. The long-distance water, shadows and debris variety still need work. No new Ledger, Haggle trading system, game-closed simulator or full art replacement was implemented. Translation drafts need native review and older catalog gaps remain.
