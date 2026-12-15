@@ -24,3 +24,40 @@ static func shake_at(node: Node3D, strength: float, from: Variant = null) -> voi
 	var k: float = falloff(cam.global_position.distance_to(pos)) if cam else 1.0
 	if strength * k > 0.004:
 		EventBus.shake_requested.emit(strength * k)
+
+
+# --- [a11y] Reduced motion in one place (ported from game/hud2-motion's ui/calm.gd, 15 Dec) -----
+## Settings > Accessibility > Reduced motion: nothing on screen bobs, loops, sweeps, slides, zooms,
+## pops, shakes or flashes; fades stay. tests/test_reduced_motion.gd holds every screen flash and UI
+## scale/position tween in ui/, story/ and automation/ to a guard (Calm.* or Settings.reduced_motion).
+##   if Calm.still(): return              # skip a pop, slide, sweep or burst
+##   var mt: float = Calm.t(_t)           # a looping animation's clock: 0 (held) when still
+##   offset *= Calm.shake()               # camera shake strength, 0 when still
+##   _flash.color.a = Calm.flash(0.85)    # a screen flash's peak: none when still
+
+## The most a screen flash may brighten a frame under Reduced motion.
+const FLASH_STILL: float = 0.0
+
+
+static func still() -> bool:
+	return Settings.reduced_motion
+
+
+## A looping animation's clock: `time`, or 0 (holds its first pose) when still.
+static func t(time: float) -> float:
+	return 0.0 if still() else time
+
+
+## Camera shake strength 0..1: the Camera shake setting, 0 with Reduced motion.
+static func shake() -> float:
+	return 0.0 if still() else clampf(Settings.shake_intensity, 0.0, 1.0)
+
+
+## The peak alpha of a full-screen flash: `a`, or FLASH_STILL when still.
+static func flash(a: float) -> float:
+	return minf(a, FLASH_STILL) if still() else a
+
+
+## `moving` normally, `held` when still.
+static func pick(moving: Variant, held: Variant) -> Variant:
+	return held if still() else moving
