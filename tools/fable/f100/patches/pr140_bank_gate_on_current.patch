@@ -1,0 +1,80 @@
+diff --git a/data/bellford.json b/data/bellford.json
+index 9bc87284..28c0b79e 100644
+--- a/data/bellford.json
++++ b/data/bellford.json
+@@ -27,12 +27,13 @@
+  },
+  "banks_goal": 0.35,
+  "starter": {
+-  "_doc": "Inland landing, shore v5 and later. Share of the west bank to repair, then share of each bank for the short rocket. The older values above keep existing profiles intact.",
++  "_doc": "Inland landing, shore v5 and later. Share of the west bank to repair, then share of each bank for the short rocket. The older values above keep existing profiles intact. gate_ref: the Verdance departure gate (homeward.json leave.pct) these shares were tuned for; both shares scale with the gate (Bellford.gate_scale).",
+   "west_share": 0.01,
+-  "west_blocks": 100,
++"west_blocks": 100,
+   "west_stage": 10,
+   "east_stage": 3,
+-  "banks_goal": 0.02
++  "banks_goal": 0.02,
++  "gate_ref": 0.15
+  },
+  "east_town": {
+   "core_m": 150.0,
+diff --git a/planet/bellford/bellford.gd b/planet/bellford/bellford.gd
+index 270b07aa..43b0ee6a 100644
+--- a/planet/bellford/bellford.gd
++++ b/planet/bellford/bellford.gd
+@@ -281,7 +281,7 @@ func inland() -> bool:
+ 
+ func bank_goal() -> float:
+ 	var tuning: Dictionary = cfgv("starter", {}) if inland() else {}
+-	return float(tuning.get("banks_goal", cfgv("banks_goal", 0.35)))
++	return float(tuning.get("banks_goal", cfgv("banks_goal", 0.35))) * gate_scale(tuning)
+ 
+ 
+ ## New landings finish the home side before crossing. Existing saves retain
+@@ -299,7 +299,18 @@ func west_needed() -> float:
+ 		var blocks := maxi(_blocks_needed(total, bank_goal()), mini(limit, target))
+ 		return float(blocks) / total
+ 	var tuning: Dictionary = cfgv("starter", {}) if inland() else {}
+-	return float(tuning.get("west_share", bcfg().get("west_share", 0.2)))
++	return float(tuning.get("west_share", bcfg().get("west_share", 0.2))) * gate_scale(tuning)
++
++
++## The bank shares are tuned for Verdance's departure gate at starter.gate_ref (15%). If the gate
++## moves (Lucas has not chosen between 15% and 25%), the banks move with it, so the bridge and the
++## short rocket keep their place in the arc. 1.0 for the older profiles and with no gate.
++static func gate_scale(tuning: Dictionary) -> float:
++	var ref: float = float(tuning.get("gate_ref", 0.0))
++	if ref <= 0.0:
++		return 1.0
++	var gate: float = Homeward.leave_pct(maxi(0, Homeward.planet_index("verdance")))
++	return gate / ref if gate > 0.0 else 1.0
+ 
+ 
+ ## Earlier profiles, atypical maps without a crossing and other planets retain
+diff --git a/tests/test_bank_gate.gd b/tests/test_bank_gate.gd
+new file mode 100644
+index 00000000..ffd419ca
+--- /dev/null
++++ b/tests/test_bank_gate.gd
+@@ -0,0 +1,20 @@
++extends GutTest
++## Bellford's bank shares follow the Verdance departure gate (Bellford.gate_scale, data/bellford.json
++## starter.gate_ref): the bridge and the short rocket keep their place in the arc if the gate moves.
++
++
++func test_no_ref_means_no_scaling() -> void:
++	assert_eq(Bellford.gate_scale({}), 1.0, "older profiles keep their shares")
++
++
++func test_shares_follow_the_gate() -> void:
++	var gate: float = Homeward.leave_pct(Homeward.planet_index("verdance"))
++	assert_gt(gate, 0.0, "Verdance has a departure gate")
++	assert_almost_eq(Bellford.gate_scale({"gate_ref": gate}), 1.0, 0.0001, "tuned at the gate: as tuned")
++	assert_almost_eq(Bellford.gate_scale({"gate_ref": gate * 0.5}), 2.0, 0.0001, "a gate twice as far: banks twice as clean")
++
++
++func test_data_names_its_gate() -> void:
++	var st: Dictionary = BellfordRiver.cfg().get("starter", {})
++	assert_almost_eq(float(st.get("gate_ref", 0.0)), Homeward.leave_pct(Homeward.planet_index("verdance")), 0.0001,
++		"starter shares are tuned at today's gate (scale 1.0 now)")

@@ -1,0 +1,30 @@
+diff --git a/plants/hex_levels.gd b/plants/hex_levels.gd
+index 42850ef7..38c657a7 100644
+--- a/plants/hex_levels.gd
++++ b/plants/hex_levels.gd
+@@ -419,10 +419,24 @@ func _load() -> void:
+ 	if int(d.get("window", 0)) != _window:
+ 		return
+ 	var rings: Dictionary = d.get("rings", {})
++	# Also reads the shared-buffer form (PR 147): a cell names its buffer by index in "ring_bufs".
++	var bufs: Array = d.get("ring_bufs", []) if d.get("ring_bufs") is Array else []
++	var decoded: Dictionary = {}  # buffer index -> bytes, decoded once
+ 	for k: Variant in rings:
+ 		var id: int = int(str(k))
+ 		var e: Array = rings[k]
+-		var b: PackedByteArray = Marshalls.base64_to_raw(str(e[0]))
++		if e.size() < 3:
++			continue
++		var b: PackedByteArray
++		if e[0] is String:  # today's saves: the buffer itself
++			b = Marshalls.base64_to_raw(str(e[0]))
++		else:
++			var bi: int = int(e[0])
++			if bi < 0 or bi >= bufs.size():
++				continue
++			if not decoded.has(bi):
++				decoded[bi] = Marshalls.base64_to_raw(str(bufs[bi]))
++			b = (decoded[bi] as PackedByteArray).duplicate()  # each cell writes its own ring
+ 		if b.size() != _window or not levels.has(id):
+ 			continue
+ 		_ring[id] = b

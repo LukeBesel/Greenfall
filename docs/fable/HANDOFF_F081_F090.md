@@ -25,3 +25,7 @@ Not done or not known:
 - The game's `--target-reach` audit did not finish in 7 minutes headless in the cloud container.
 - The events.gd finding was checked at the field level, not by running the Events node.
 - The real Bellford buildings were not measured for F084; the blocks were test blocks.
+
+## Added 15 Dec, later: F100
+
+| F100 | see log | PRs 140, 143, 147 probed against codex/planet-one aca173e. Three verified issues, each with a tested patch in `tools/fable/f100/patches/`: 147's garden save cannot be read by an older build (reader-first patch); 143's held WREN lines are never released when the signal first rises at tier 2+; 140 conflicts with the staged bridge goals | 2 + 1 pending | Codex: apply or decline each patch. Details in F100.md |
