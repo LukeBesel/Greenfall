@@ -169,6 +169,7 @@ func _build(bench: Node3D) -> void:
 	bits["generator"] = gen
 	YardArt.dress_board(bits)  # the yard helper's models into the flat node layout
 	gen.position = Vector3.ZERO  # dress_board moves it out from under the flat lean-to; here the anchor is the spot
+	_bench_footprint(bench)
 	# [v6yard] The workbench's picture sign (a spanner). Until the lean-to stands it sits on the
 	# bench's pegboard shelf (and slumps with it while the bench is broken); then the one on the
 	# roof's front edge shows instead (_apply swaps them). Look: data/machine_art.json.
@@ -431,3 +432,29 @@ func report() -> String:
 			var meshes: int = n2.find_children("*", "MeshInstance3D", true, false).size() + (1 if n2 is MeshInstance3D else 0)
 			parts.append("%s:%s(%d)" % [k, "on" if n2.is_visible_in_tree() else "off", meshes])
 	return "[yard] " + " ".join(parts)
+
+
+## [todo-qa] GF-061: BenchBody is sized for the plain bench (2.2 x 0.8). The dressed bench is longer,
+## and its pegboard slumps back behind it while the bench is broken, so Lumi rolled through both (art
+## guard walk-throughs at the start yard). One more box, bench high, covers the dressed body and the
+## pegboard in either pose; its front stays at the old box's, so the E spot does not move.
+static func _bench_footprint(bench: Node3D) -> void:
+	if bench == null or not bench.is_inside_tree() or bench.get_child_count() == 0:
+		return
+	var body := bench.get_child(0) as MeshInstance3D
+	var pb := bench.get_node_or_null("BenchBody") as StaticBody3D
+	if body == null or body.mesh == null or pb == null:
+		return
+	var ab: AABB = body.transform * body.mesh.get_aabb()
+	var upper := body.get_node_or_null("Upper") as MeshInstance3D
+	if upper and upper.mesh:
+		var slump := Transform3D(Basis.from_euler(Vector3(-0.32, 0.04, 0.1)), Vector3(0.1, -0.42, -0.2))  # YardArt.bench_state's broken pose
+		for xf: Transform3D in [upper.transform, slump]:
+			ab = ab.merge(body.transform * xf * upper.mesh.get_aabb())
+	var z0: float = ab.position.z
+	var z1: float = minf(ab.end.z, 0.4)
+	if z1 - z0 < 0.1:
+		return
+	var size := Vector3(ab.size.x, 0.95, z1 - z0)
+	var ctr := Vector3(ab.get_center().x, 0.475, (z0 + z1) * 0.5)
+	PropColliders.add_box(pb, bench.global_transform * Transform3D(Basis(), ctr), size)

@@ -31,10 +31,12 @@ func build(c: BaseCharacter) -> void:
 		var r: Rect2 = (bl[_fair] as Dictionary)["rect"]
 		var bt := Batch.new(c.rng.seed + 3)
 		_fairground(c, bt, r)
+		await BuildBudget.check("site:character flush")  # [perf] the fair's geometry and its meshes in separate frames
 		flush(c, bt, "fair")
 		await BuildBudget.check("site:character")
 	var bt2 := Batch.new(c.rng.seed + 5)
 	var pier: bool = _pier(c, bt2)
+	await BuildBudget.check("site:character flush")
 	flush(c, bt2, "pier")
 	print("[base-look] fairground: fair on block %s, pier %s, %d solids" % [str(_fair), "yes" if pier else "no water in reach", c.foot.size()])
 

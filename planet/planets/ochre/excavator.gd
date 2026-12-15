@@ -53,9 +53,18 @@ static func boom_tip(tilt_deg: float) -> Vector3:
 ## Builds into the groups ("always", "ruin", "up", "future": Node3D); returns
 ## {"paint": [MeshInstance3D], "wheels": [Node3D] (spin at the futuristic stage)}.
 static func build(groups: Dictionary, xf: Transform3D, mats: Dictionary, kind: String, seed_v: int) -> Dictionary:
+	var out: Dictionary = {}
+	build_steps(out, groups, xf, mats, kind, seed_v)  # never suspends here: no site build mark on the groups
+	return out
+
+
+## [perf] build() with yields between its parts when the "always" group is a site built in play
+## (OchreSites._pause; the fallen excavator was one 170 ms piece). Fills `out` as build() returns it.
+static func build_steps(out: Dictionary, groups: Dictionary, xf: Transform3D, mats: Dictionary, kind: String, seed_v: int) -> void:
+	var pause_at: Node = groups.get("always") as Node
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_v
-	var out: Dictionary = {"paint": [], "wheels": []}
+	out.merge({"paint": [], "wheels": []}, true)
 	var nodes: Dictionary = {}
 	for g: String in groups:
 		var n := Node3D.new()
@@ -86,6 +95,7 @@ static func build(groups: Dictionary, xf: Transform3D, mats: Dictionary, kind: S
 				base.box(Vector3(x, 1.7, zs) + o, Vector3(3.8, 0.5, 0.5), dark, Basis(Vector3.RIGHT, -a * signf(zs)))
 	base.box(Vector3(0, 3.9, 0), Vector3(12.0, 1.4, 12.0), steel)
 	base.add(OchreProps.kcyl(6.4, 6.8, 1.6, 20), ProcMesh.xf(Vector3(0, 5.4, 0)), steel)
+	await OchreSites._pause(pause_at)
 	# House, roof machinery, cab, walkways.
 	base.box(Vector3(-1.5, 10.6, 0), Vector3(15.0, 9.0, 10.5), paint)
 	base.box(Vector3(-3.0, 16.6, 0), Vector3(8.5, 3.0, 7.5), paint)
@@ -94,6 +104,7 @@ static func build(groups: Dictionary, xf: Transform3D, mats: Dictionary, kind: S
 	base.box(Vector3(6.6, 12.6, 7.42), Vector3(2.8, 1.5, 0.08), mats["glass"])
 	base.box(Vector3(7.0, 13.95, 5.8), Vector3(4.2, 0.18, 3.8), dark)
 	base.box(Vector3(-1.5, 6.3, 5.6), Vector3(16.0, 0.25, 1.4), steel)
+	await OchreSites._pause(pause_at)
 	# Walkways with handrails round the house, a stair down to the crawlers, ducts, stacks, vents.
 	for side: float in [-1.0, 1.0]:
 		base.box(Vector3(-1.5, 15.2, side * 5.95), Vector3(15.6, 0.2, 1.2), steel)
@@ -119,11 +130,13 @@ static func build(groups: Dictionary, xf: Transform3D, mats: Dictionary, kind: S
 		base.box(Vector3(-35.56, 17.6, -2.8 + i * 0.7), Vector3(0.06, 2.4, 0.32), paint if i % 2 == 0 else dark, Basis(Vector3.RIGHT, -0.55))
 	for i: int in 9:
 		base.box(Vector3(-9.0 + i * 1.9, 13.7, -5.3), Vector3(0.12, 4.0, 0.12) if i % 2 == 0 else Vector3(1.0, 0.5, 0.06), dark)
+	await OchreSites._pause(pause_at)
 	# Counterweight boom and its block (behind the house).
 	var cw0 := Vector3(-8.0, 12.5, 0)
 	var cw1 := Vector3(-30.0, 17.0, 0)
 	_truss(base, cw0, cw1, 1.4, paint, steel, 1.0)
 	base.box(cw1 + Vector3(-2.0, -1.5, 0), Vector3(7.0, 6.0, 6.5), mats["concrete"])
+	await OchreSites._pause(pause_at)
 	# Discharge conveyor boom, slung off the back to one side.
 	var dc0 := Vector3(-6.0, 7.5, 5.5)
 	var dc1 := Vector3(-34.0, 4.0, 19.0)
@@ -132,6 +145,7 @@ static func build(groups: Dictionary, xf: Transform3D, mats: Dictionary, kind: S
 	_truss(base, dc0, dc1, 0.9, paint, steel)
 	base.beam(dc0 + Vector3(0, 1.0, 0), dc1 + Vector3(0, 1.0, 0), 0.08, dark)
 	base.box(dc1 + Vector3(0, -1.5, 0), Vector3(2.0, 3.0, 2.0), steel)
+	await OchreSites._pause(pause_at)
 	# Mast (A-frame) over the house.
 	var apex := Vector3(-4.0, 47.0, 0)
 	if kind == "fallen":
@@ -148,6 +162,7 @@ static func build(groups: Dictionary, xf: Transform3D, mats: Dictionary, kind: S
 	for mi: MeshInstance3D in lists:
 		if mi.material_override == paint:
 			(out["paint"] as Array).append(mi)
+	await OchreSites._pause(pause_at)
 	# Booms: slumped (ruined), raised (fixed up) or snapped (fallen).
 	var poses: Array = [["ruin", -8.5], ["up", 9.0]] if kind != "fallen" else [["always", -33.0]]
 	for pz: Array in poses:
@@ -189,6 +204,7 @@ static func build(groups: Dictionary, xf: Transform3D, mats: Dictionary, kind: S
 			_wheel_future(wheel, mats, true)
 		if kind == "fallen":
 			_wheel_future(wheel, mats, false)
+	await OchreSites._pause(pause_at)
 	# Futuristic: wind-catcher tower, roof planters, vines along the raised boom.
 	var fb := OchreProps.Batch.new()
 	var terra: Material = mats["terra"]
@@ -214,7 +230,6 @@ static func build(groups: Dictionary, xf: Transform3D, mats: Dictionary, kind: S
 		for k: int in 3:
 			fb.add(ProcMesh.sphere(0.9, 8, 4), ProcMesh.xf(Vector3(x - 1.4 + k * 1.4, y + 1.1, 4.4), Vector3.ZERO, Vector3(1.0, 0.8, 0.8)), mats["leaf"])
 	fb.flush(nodes["future"], true, 1200.0)
-	return out
 
 
 ## The wheel: two rims, spokes, a hub and the buckets (a few lost while ruined).

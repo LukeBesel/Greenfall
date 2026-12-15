@@ -222,6 +222,7 @@ func _ready() -> void:
 	_pct = UITheme.label("0.0 %", 40, CREAM)
 	b1.add_child(_pct)
 	_pct_sub = UITheme.label("", 13, UITheme.MUTED)
+	_pct_sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # [GF-164] "N hexes left · X of Y bases clean"
 	b1.add_child(_pct_sub)
 	_bar = ProgressBar.new()
 	_bar.show_percentage = false
@@ -625,8 +626,9 @@ func _set_handheld(on: bool) -> void:
 		_world_cam.current = true
 		_dim.visible = false
 		_svc.visible = false
-		_anchor.scale = Vector3.ONE * 0.01
-		create_tween().tween_property(_anchor, "scale", Vector3.ONE * HAND_R, 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		_anchor.scale = Vector3.ONE * (HAND_R if Calm.still() else 0.01)  # [a11y] Reduced motion: no zoom-in pop
+		if not Calm.still():
+			create_tween().tween_property(_anchor, "scale", Vector3.ONE * HAND_R, 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		Audio.play("sparkle", 0.6, -10.0)
 		if world_root.get("hud") != null:
 			world_root.hud.visible = false
@@ -741,46 +743,39 @@ func _refresh_progress() -> void:
 		_place_glyphs()
 	var pr := survey_progress()
 	var areas: Array = pr["rows"]
-	# [v15qa] Play-test: a new player's first look said "0% clean, 1 of 4,955 hexes" after he had
-	# cleaned ten. The card leads with the base Lumi is at (home when he is between bases): its
-	# name, its own %, its own hexes, numbers that move in the first minutes. The planet's
-	# total and the bases done stay, small, under it.
+	# [GF-164] Owner, Dec 11: "a big N% clean, how many sections are left, how many bases are
+	# clean, and a row per base". The card leads with the planet: the HUD's own number in the HUD's
+	# digits (same SiteManager count, so it moves with the first hexes, the [v15qa] worry), the hexes
+	# still to clean and the bases done under it, then the base Lumi is at with its own % (its row
+	# on the list has the gold picture). The line below keeps the notes, the next stop, the signal.
 	var here: Dictionary = pr["local"]
 	var planet_name: String = tr(str(Economy.planet.get("name", "Verdance")))
-	var planet_pct := HUD.fmt_small_pct(float(pr["frac"]) * 100.0)
+	_pct.text = tr("%s%% clean") % HUD.fmt_small_pct(float(pr["frac"]) * 100.0)
+	_pct_sub.text = "%s  ·  %s" % [tr("%s hexes left") % _num(hexes_left(pr)), tr("%d of %d bases clean") % [int(pr["done"]), int(pr["total"])]]
+	_bar.value = float(pr["frac"]) * 100.0
+	if _card_title:
+		_card_title.text = planet_name
+		_card_sub.text = tr("How much is clean")
 	if not here.is_empty():
-		var hn: int = int(here.get("n", 0))
-		var hok: int = int(here.get("ok", 0))
-		_pct.text = tr("%s%% clean") % _area_pct(here)
-		_pct_sub.text = tr("%s of %s hexes") % [_num(hok), _num(hn)]
-		_bar.value = 100.0 * hok / maxf(hn, 1.0)
-		if _card_title:
-			_card_title.text = str(here.get("name", ""))
-			_card_sub.text = tr("This base")
-		# The route stays below the headline, even when a side town is selected.
-		_areas_lbl.text = tr("%s: %s%% clean") % [planet_name, planet_pct]
-	else:
-		_pct.text = tr("%s%% clean") % planet_pct
-		_pct_sub.text = tr("%s of %s hexes around the bases") % [_num(int(pr["ok"])), _num(int(pr["n"]))]
-		_bar.value = float(pr["frac"]) * 100.0
-		if _card_title:
-			_card_title.text = planet_name
-			_card_sub.text = tr("How much is clean")
-		_areas_lbl.text = tr("%d of %d bases clean") % [int(pr["done"]), int(pr["total"])]
+		_pct_sub.text += "\n" + tr("%s: %s%% clean") % [str(here.get("name", "")), _area_pct(here)]
+	_areas_lbl.text = ""
+	var more: Array[String] = []
 	var note := _restoration_note(pr)
 	if not str(pr.destination).is_empty():
-		_areas_lbl.text += "  →  " + str(pr.destination)
+		more.append("→  " + str(pr.destination))
 	elif not note.is_empty():
-		_areas_lbl.text = note
+		_areas_lbl.text = note  # a tool limit says the planet's own story (and has the land % in it)
 	else:
 		var tool := _survey_tool()
 		if not tool.is_empty():
-			_areas_lbl.text += "\n" + tool
+			more.append(tool)
 		else:
 			var signal_text := SignalTower.signal_label()
 			if not signal_text.is_empty():
-				_areas_lbl.text += "   ·   " + signal_text
-	_areas_lbl.visible = true
+				more.append(signal_text)
+	for m: String in more:
+		_areas_lbl.text += ("\n" if not _areas_lbl.text.is_empty() else "") + m
+	_areas_lbl.visible = not _areas_lbl.text.is_empty()
 	_area_rows.visible = true
 	_legend.visible = true
 	_rows.visible = false
@@ -804,6 +799,11 @@ func _refresh_progress() -> void:
 		_area_rows.add_child(_area_row(a))
 
 
+## [GF-164] The hexes still to clean in the planet count (the HUD's): total - clean, never below 0.
+static func hexes_left(pr: Dictionary) -> int:
+	return maxi(0, int(pr.get("n", 0)) - int(pr.get("ok", 0)))
+
+
 ## [v15qa] The area the card leads with: where Lumi is, else home; {} if neither has ground.
 static func here_area(areas: Array) -> Dictionary:
 	var home: Dictionary = {}
@@ -819,8 +819,9 @@ static func here_area(areas: Array) -> Dictionary:
 	return home
 
 
-## [v10ui] What the progress card shows, as text (walks and tests): {pct (the planet's), done, total,
-## big (the card's big number: this base's), here_pct, planet (the small planet line), rows:
+## [v10ui] What the progress card shows, as text (walks and tests): {pct (the planet's whole %), done,
+## total, big (the card's big number: the planet's, in the HUD's digits), sub (hexes left, bases
+## clean, this base's %), left, here_pct, planet / areas (the line under: notes, next stop, signal), rows:
 ## [{name, pct, kind, done, here}]}.
 func read_progress() -> Dictionary:
 	var pr := survey_progress()
@@ -830,7 +831,7 @@ func read_progress() -> Dictionary:
 		rows.append({"name": str(a.get("name", "")), "pct": p, "kind": str(a.get("kind", "")), "done": _area_done(a), "here": bool(a.get("here", false))})
 	var ha: Dictionary = pr["local"]
 	return {"pct": int(pr["pct"]), "done": int(pr["done"]), "total": int(pr["total"]), "big": _pct.text,
-		"here_pct": whole_pct(int(ha.get("ok", 0)), int(ha.get("n", 0))) if not ha.is_empty() else int(pr["pct"]), "here": str(ha.get("name", "")), "planet": _areas_lbl.text, "title": _card_title.text if _card_title else "", "sub": _pct_sub.text, "ok": int(pr["ok"]), "n": int(pr["n"]), "areas": _areas_lbl.text, "rows": rows, "shown_rows": _area_rows.get_child_count()}
+		"here_pct": whole_pct(int(ha.get("ok", 0)), int(ha.get("n", 0))) if not ha.is_empty() else int(pr["pct"]), "here": str(ha.get("name", "")), "planet": _areas_lbl.text, "title": _card_title.text if _card_title else "", "sub": _pct_sub.text, "ok": int(pr["ok"]), "n": int(pr["n"]), "left": hexes_left(pr), "areas": _areas_lbl.text, "rows": rows, "shown_rows": _area_rows.get_child_count()}
 
 
 const AREA_PICS: Dictionary = {"home": "house", "awake": "flag", "asleep": "flag", "locked": "lock"}
@@ -1050,7 +1051,7 @@ func _process(delta: float) -> void:
 	var pc: int = patch_cell_provider.call()
 	if pc >= 0:
 		_marker.position = (sphere_grid.centers[pc] if sphere_grid else planet.grid.centers[pc]) * 1.02  # [orbE]
-		_marker.scale = Vector3.ONE * (1.0 + 0.3 * sin(Time.get_ticks_msec() * 0.008))
+		_marker.scale = Vector3.ONE * (1.0 + 0.3 * sin(Calm.t(Time.get_ticks_msec() * 0.008)))  # [a11y] held when still
 		if sphere_grid:  # [orbE] "you are here": a gold pin standing on Lumi's big hex
 			_here_pin(sphere_grid.centers[pc])
 	if Engine.get_process_frames() % 30 == 0:
@@ -1542,7 +1543,7 @@ func _here_pin(dir: Vector3) -> void:
 	if not _pod_placed and Engine.get_process_frames() % 60 == 0:  # the start site may still be building
 		_place_glyphs()
 	var up: Vector3 = dir.normalized()
-	_pin.position = up * (1.006 + 0.004 * sin(Time.get_ticks_msec() * 0.004))
+	_pin.position = up * (1.006 + 0.004 * sin(Calm.t(Time.get_ticks_msec() * 0.004)))  # [a11y] held when still
 	_declutter(up)
 
 

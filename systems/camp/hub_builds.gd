@@ -147,7 +147,7 @@ static func entry(world: Node, id: String) -> Dictionary:
 			var tiers: Array = SignalTower.cfg().get("tiers", [])
 			var td: Dictionary = tiers[SignalTower.tier()] if SignalTower.tier() < tiers.size() else {}
 			e["name"] = str(td.get("name", "Signal Tower"))
-			e["desc"] = TranslationServer.translate("WREN reaches you through the signal tower. Each level makes her clearer.")
+			e["desc"] = TranslationServer.translate("WREN reaches you through the signal tower. Each level makes him clearer.")
 			e["cost"] = SignalTower.next_cost()
 			e["reason"] = "" if Hub.can_pay(e["cost"]) else TranslationServer.translate("Not enough materials.")
 			if SignalTower.tier() > 0:

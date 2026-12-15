@@ -14,9 +14,12 @@ var _flags: Dictionary
 
 
 func before_all() -> void:
+	# Keep the args as they were BEFORE close-planets: after_all puts these back, and a copy taken
+	# after it left every planet shut for the rest of the run (the late-game card tests then
+	# found no "Restore all five planets" route).
+	_args = DevHooks.args.duplicate()
 	DevHooks.args["close-planets"] = true  # [planets] these checks are the one-planet release's: every planet after Verdance shut
 	_was_enabled = SaveManager.enabled
-	_args = DevHooks.args.duplicate()
 	SaveManager.enabled = false
 	for k: String in ["fresh", "orbit", "no-intro"]:
 		DevHooks.args[k] = "1"

@@ -30,10 +30,12 @@ func build(c: BaseCharacter) -> void:
 	if bl.has(_obs):
 		var bt := Batch.new(c.rng.seed + 23)
 		_observatory(c, bt, (bl[_obs] as Dictionary)["rect"])
+		await BuildBudget.check("site:character flush")  # [perf] geometry and meshes in separate frames
 		flush(c, bt, "observatory")
 		await BuildBudget.check("site:character")
 	var bt2 := Batch.new(c.rng.seed + 31)
 	_roof_masts(c, bt2)
+	await BuildBudget.check("site:character flush")
 	flush(c, bt2, "roofs")
 	print("[base-look] signal_heights: star-chart house on block %s, %d solids" % [str(_obs), c.foot.size()])
 

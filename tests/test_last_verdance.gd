@@ -191,6 +191,9 @@ func test_departure_percentages_keep_their_price_and_follow_the_last_counted_wor
 		_field.cells.set_junk(edge, 1.0)
 		g.load_chain()
 		g.chain = g.chain.filter(func(row: Dictionary) -> bool: return row.id == id)
+		# Goals.planet_pct reads the held HUD % in checks (Homeward.hud_override): hold the
+		# survey's live share, as the HUD would show it now.
+		Homeward.hud_override = _site.planet_fraction()
 		_ob._refresh_route()
 		var task := _ob.current()
 		_ob._set_survey(task)

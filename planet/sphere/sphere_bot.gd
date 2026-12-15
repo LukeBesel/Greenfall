@@ -210,6 +210,7 @@ func step(delta: float) -> void:
 		var adv: Array = SphereMath.advance(dir, heading, moving_speed * delta / surface.radius)
 		dir = adv[0]
 		heading = SphereMath.tangent_dir(adv[1], dir, heading)
+		_keep_out()
 	if working and _target_cell >= 0 and graph:
 		var left: float = float(graph.call("junk_left", _target_cell)) - work_rate * delta
 		if SphereCells.clean_left(left):  # [v2feel] the shared clean rule: the last 5% sweeps away
@@ -242,6 +243,31 @@ func _follow_span(distance: float, delta: float) -> void:
 	_apply_transform(delta)
 	if visual and visual.has_method("animate"):
 		visual.call("animate", moving_speed, working, delta)
+
+
+## A robot never ends a step inside a building's circle. Steering only leans away from walls, and
+## a crowd at a yard (separation from the robots behind, a goal by the wall) could still shove one
+## into the Bot Bay or the bin (walk_stations "no robot stands inside a yard machine", seen on
+## Garden Row on busy CI runners). A goal inside the same circle moves to its edge too, so the
+## robot can still arrive there.
+const KEEP_OUT_M: float = 0.02
+
+
+func _keep_out() -> void:
+	if swarm == null:
+		return
+	for o: Array in swarm.obstacles_near(dir, KEEP_OUT_M):
+		var c: Vector3 = o[0]
+		var r: float = float(o[1]) + KEEP_OUT_M
+		var dm: float = dir.angle_to(c) * surface.radius
+		if dm >= r:
+			continue
+		var away: Vector3 = SphereMath.tangent_dir(dir - c, dir, heading)
+		dir = SphereMath.advance(dir, away, (r - dm) / surface.radius)[0]
+		heading = SphereMath.tangent_dir(heading, dir, away)
+		if has_goal() and goal.angle_to(c) * surface.radius < r:
+			var gaway: Vector3 = SphereMath.tangent_dir(goal - c, goal, away)
+			goal = SphereMath.advance(goal, gaway, (r - goal.angle_to(c) * surface.radius) / surface.radius)[0]
 
 
 func _think_graph() -> void:

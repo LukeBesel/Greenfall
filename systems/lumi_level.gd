@@ -243,7 +243,10 @@ func _grant(lv: int) -> String:
 	var cubes := maxf(0.0, float(plan["cubes"]))
 	if cubes > 0.0:
 		GameState.award_scaled_cubes(cubes)
-		bits.append(L10nFmt.amount("cubes", cubes, true))
+		# [GF-154] Name what the wallet gained, so the line and the hotbar plate match the HUD.
+		var gained := Currencies.local_gain(cubes)
+		bits.append(L10nFmt.amount("cubes", gained, true))
+		cubes = gained
 	if int(plan["seeds"]) > 0:
 		GameState.add_currency("seeds", BigNum.from_float(int(plan["seeds"])))
 		extra.append(tr("+%d seeds") % int(plan["seeds"]))

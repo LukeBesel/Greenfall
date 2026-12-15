@@ -152,8 +152,9 @@ func test_deck_reach_saved_selection_and_glim_music() -> void:
 	yard.add_child(deck._anchor)
 	deck._anchor.position = Vector3(0, 0, 10)
 	yard.patch.position = deck._anchor.position
-	var old_source: Node3D = d.radio_source
-	var old_listener: Node3D = d.listener
+	# An earlier suite's deck or listener may already be freed: keep only live ones to put back.
+	var old_source: Node3D = d.radio_source if is_instance_valid(d.radio_source) else null
+	var old_listener: Node3D = d.listener if is_instance_valid(d.listener) else null
 	d.radio_source = deck
 	d.listener = yard.patch
 	GameState.flags["songs"] = {"found": ["sunbaked", "harbor_lights"], "first_cd": false}

@@ -179,6 +179,15 @@ func open_panel() -> void:
 	_first_focus().call_deferred("grab_focus")  # [v6screens] Basics alone hides the tab row: focus its first row
 
 
+## [a11y] Opens straight on one tab (TABS index) with the full tab row: the title's first-launch
+## Settings goes to Accessibility, so text size, subtitles, sound captions and motion are one press
+## from the first screen, before the opening film (PR 83 review "Settings before the opening").
+func open_panel_at(tab: int) -> void:
+	_set_more(true)
+	_show_tab(clampi(tab, 0, TABS.size() - 1))
+	open_panel()
+
+
 ## [v6screens] Where the focus starts: the tab, or on Basics alone (no tab row) its first row.
 func _first_focus() -> Control:
 	if _more:
@@ -674,6 +683,8 @@ func _build_access(p: VBoxContainer) -> void:
 		Settings.subtitle_size = i)
 	_cycler(p, tr("Subtitle backing"), [tr("None"), tr("Soft"), tr("Solid")], Settings.subtitle_backing, func(i: int) -> void:
 		Settings.subtitle_backing = i, tr("The dark band behind subtitle text."))
+	_toggle(p, tr("Sound captions"), Settings.sound_captions, func(v: bool) -> void: Settings.sound_captions = v,
+		tr("Short notes for sounds that matter, like the locator's ping, with the side they come from."))
 	p.add_child(SubtitleSample.new())
 	_section(p, tr("Colour"))
 	_cycler(p, tr("Colour-blind mode"), ColorblindPalette.MODE_NAMES.map(func(n: String) -> String: return tr(n)), Settings.colorblind_mode, func(i: int) -> void:

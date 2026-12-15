@@ -10,15 +10,15 @@
   "brief": {
     "lines": [
       "Lumi? It's WREN. I saw your pod go down. I'm keeping the light on for you.",
-      "Fix the old workbench. That junk has parts for a signal tower. I'll guide you [glitch]ho—[/glitch]"
+      "Fix the old workbench. The bin turns trash into cubes. Cubes build robots and a signal tower. [glitch]Lu—[/glitch]"
     ]
   },
   "objectives": [
     {
       "id": "dump3",
       "text": "Fill the trash bin 3 times", "short": "Fill the bin",
-      "desc": "Dump trash here to earn cubes for a bigger chest.",
-      "hint": "Each load here helps pay for the Baler.",
+      "desc": "The bin turns trash into cubes. The bench builds with them.",
+      "hint": "Each load brings the Baler closer.",
       "type": "stat",
       "key": "junk_dumps",
       "target": 3,
@@ -40,7 +40,7 @@
     {
       "id": "baler",
       "text": "Save up for the Baler",
-      "desc": "Empty your chest at the bin to earn cubes.",
+      "desc": "Keep filling the bin. Pressed bales make more cubes.",
       "type": "upgrade",
       "key": "baler",
       "target": 1,
@@ -51,7 +51,7 @@
     {
       "id": "power",
       "text": "Sell 3 bales",
-      "desc": "Press {cube} to bale. A check means 50% more.",
+      "desc": "Press {cube} to bale. Bales at the scale power the base.",
       "type": "stat",
       "key": "cubes_cashed",
       "target": 3,
@@ -93,7 +93,7 @@
     {
       "id": "bench2",
       "text": "Build the Bot Bay",
-      "desc": "At the workbench, choose Bot Bay in the Build tab.",
+      "desc": "Workbench, Build tab. A Bot Bay builds robots that clean.",
       "type": "bench",
       "target": 2,
       "lines": [
@@ -161,7 +161,7 @@
     {
       "id": "base2",
       "text": "Rebuild the base to level 2", "short": "Base to level 2",
-      "desc": "Workbench, Upgrades tab. The Workshop raises bale prices.",
+      "desc": "Workbench, Upgrades tab. A Workshop gets more from bales.",
       "type": "hub_level",
       "target": 2,
       "lines": [
@@ -262,7 +262,7 @@
     {
       "id": "base3",
       "text": "Rebuild the base to level 3", "short": "Base to level 3",
-      "desc": "Workbench, Upgrades tab. Build Landing Yard's Depot.",
+      "desc": "Upgrades tab. A Depot sorts bales for more cubes.",
       "type": "hub_level",
       "target": 3,
       "lines": [

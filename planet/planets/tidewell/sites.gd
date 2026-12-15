@@ -39,6 +39,28 @@ static func place(p_site: String, root: Node3D, p_stage: int = 0, p_restoration:
 	return s
 
 
+## [perf] place() for SiteBuilders under a BuildBudget (a hub built as Lumi lands or walks up was
+## one 130-250 ms frame): the same steps with a yield between them. Same site.
+static func build_async(root: Node3D, p_site: String, p_stage: int, p_restoration: float, opts: Dictionary = {}) -> TideSite:
+	var s := TideSite.new()
+	s.name = "TideSite_" + p_site
+	root.add_child(s)
+	s._steps = true
+	await s._make(p_site, int(opts.get("seed", hash(p_site) % 100000)), float(opts.get("water_radius", float(SITES.get(p_site, {}).get("radius", 50.0)))))
+	if not is_instance_valid(s):
+		return null
+	s.set_state(SiteBuilders.tide_stage(p_stage), p_restoration)
+	return s
+
+
+var _steps: bool = false  # [perf] _make yields between its steps (build_async)
+
+
+func _step() -> void:
+	if _steps:
+		await BuildBudget.check("tidewell:site")
+
+
 func _process(_delta: float) -> void:
 	pass
 
@@ -58,34 +80,40 @@ func _make(p_site: String, seed_v: int, water_r: float) -> void:
 		n.name = g.capitalize()
 		add_child(n)
 		_groups[g] = n
+	await _step()
 	match site_id:
 		"hub_raft":
 			islands = []
-			TideProps.raft(self)  # [p_seas] was _site_raft()
+			await TideProps.raft(self)  # [p_seas] was _site_raft()
 		"hub_stilts":
 			islands = [{"c": Vector2(6, 4), "r": 20.0, "h": 2.6, "kind": "isle", "yaw": 0.6, "stretch": 1.4}]
-			_site_stilts()
+			await _site_stilts()
 		"wreck":
 			islands = [{"c": Vector2(-24, 18), "r": 12.0, "h": 0.35, "kind": "bar", "yaw": 1.1, "stretch": 2.0}]
-			_barge(Vector3(0, SEA_Y, 0), 0.7)
+			await _barge(Vector3(0, SEA_Y, 0), 0.7)
 		"dredge_rig":
 			islands = []
 			var a := PropBatch.Batch.new()
 			var m := PropBatch.Batch.new()
 			var f := PropBatch.Batch.new()
-			_rig(0, Vector3(0, SEA_Y, 0), 0.4, a, m, f, _groups["always"])
+			await _rig(0, Vector3(0, SEA_Y, 0), 0.4, a, m, f, _groups["always"])
+			await _step()
 			a.flush(_groups["always"])
+			await _step()
 			m.flush(_groups["mid"])
+			await _step()
 			f.flush(_groups["future"])
 		"reef_garden":
 			islands = [{"c": Vector2(0, 0), "r": 22.0, "h": -0.9, "kind": "reef", "yaw": 0.0, "stretch": 1.3}, {"c": Vector2(18, -14), "r": 8.0, "h": 0.4, "kind": "bar", "yaw": 0.4, "stretch": 1.8}]
-			_site_reef()
+			await _site_reef()
 		"buoy_field":
 			islands = []
 			_site_buoys()
 	if BERTHS.has(site_id):
 		_landing_berth()
+	await _step()
 	_site_water(water_r)
+	await _step()
 	_site_junk(float(SITES.get(site_id, {}).get("radius", 50.0)))
 
 
@@ -547,6 +575,7 @@ func _site_stilts() -> void:
 	for sd: float in [-1.0, 1.0]:
 		TideProps.side_wall(a, deck_c, bs, Vector3(0, deck_y - 0.55, sd * (sz * 0.5 - 0.05)), Vector3(0, 0, sd), sx, 0.5, TideProps.m(self, "timber2"), {"panel": Vector2(2.0, 0.5), "depth": 0.1})
 		TideProps.side_wall(a, deck_c, bs, Vector3(sd * (sx * 0.5 - 0.05), deck_y - 0.55, 0), Vector3(sd, 0, 0), sz, 0.5, TideProps.m(self, "timber2"), {"panel": Vector2(2.0, 0.5), "depth": 0.1})
+	await _step()
 	# Piles with cross bracing under the deck.
 	for px: int in 5:
 		for pz: int in 4:
@@ -559,6 +588,7 @@ func _site_stilts() -> void:
 	for k: int in 6:
 		TideProps.solid_cyl(_groups["always"], deck_c, bs, Vector3(-sx * 0.5 + 0.6 + (k % 3) * (sx - 1.2) / 2.0, -2.5, -sz * 0.5 + 0.6 + (k / 3) * (sz - 1.2)), Vector3(-sx * 0.5 + 0.6 + (k % 3) * (sx - 1.2) / 2.0, deck_y - 1.2, -sz * 0.5 + 0.6 + (k / 3) * (sz - 1.2)), 0.3)
 	TideProps.rail(a, deck_c, bs, [Vector3(-sx * 0.5 + 0.2, deck_y, sz * 0.5 - 0.2), Vector3(-sx * 0.5 + 0.2, deck_y, -sz * 0.5 + 0.2), Vector3(sx * 0.5 - 0.2, deck_y, -sz * 0.5 + 0.2)] as Array[Vector3], 1.0, TideProps.m(self, "ledger"))
+	await _step()
 	# Huts on the deck.
 	TideProps.shack(self, a, grn, fut, deck_c + bs * Vector3(-3.0, deck_y, -1.5), 0.6, Vector3(5.0, 2.7, 3.8), "cream", "teal")
 	TideProps.shack(self, a, grn, fut, deck_c + bs * Vector3(3.6, deck_y, -2.2), 0.6, Vector3(3.4, 2.5, 3.0), "orange", "cream")
@@ -579,6 +609,7 @@ func _site_stilts() -> void:
 	var wz: Vector3 = (w1 - w0).normalized()
 	var wx: Vector3 = Vector3.UP.cross(wz).normalized()
 	TideProps.solid_floor(_groups["always"], (w0 + w1) * 0.5, Basis(wx, wz.cross(wx), wz), Vector3(0, -0.25, 0), Vector3(1.6, 0.4, w0.distance_to(w1)), Vector3.ZERO, PhysLayers.WORLD)
+	await _step()
 	# Beach: rocks (natural), a beached skiff, a net rack, crates, a lamp post.
 	var c: Vector2 = islands[0]["c"]
 	var rock_mat: StandardMaterial3D = AssetLib.pbr_material("dry_ground_rocks", 0.45, Color(0.7, 0.68, 0.62), true)
@@ -610,6 +641,7 @@ func _site_stilts() -> void:
 	lp.y = bed_at(lp.x, lp.z).x
 	KitProps.lamp_post(grn, Transform3D(Basis(), lp), 4.0, "restored", "warm")
 	grn.lights.append({"pos": lp + Vector3(0, 3.8, 0), "color": KitMat.GLOW["warm"], "range": 8.0, "energy": 1.4})
+	await _step()
 	# Ruined: junk banks; restored: mangroves and palms (natural meshes).
 	var heap: Array[Transform3D] = []
 	for k: int in 70:
@@ -635,9 +667,13 @@ func _site_stilts() -> void:
 		if p.y > 0.8:
 			_palm(nat_grn, p, _rng.randf_range(5.0, 8.0), trunk_m, _mat("leaf"))
 			_snag(nat_ruin, p, _mat("driftwood"))
+	await _step()
 	TideProps.flush(self, a, "always")
+	await _step()
 	TideProps.flush(self, ruin, "ruin")
+	await _step()
 	TideProps.flush(self, grn, "green")
+	await _step()
 	TideProps.flush(self, fut, "future")
 	nat.flush(_groups["always"])
 	nat_ruin.flush(_groups["ruin"])
@@ -667,6 +703,7 @@ func _site_reef() -> void:
 		var c2: String = live[(k * 3 + 1) % live.size()]
 		for b: Array in [[ruin, "paint:#e9e3d3", "paint:#d8d0bf"], [grn, c1, c2]]:
 			_coral_head(b[0], p, s, str(b[1]), str(b[2]), k)
+		await _step()  # [perf] 22 heads were one ~280 ms slice
 	# Floating garden rafts round the reef (restored).
 	for k: int in 5:
 		var a: float = TAU * k / 5.0 + 0.3
@@ -678,7 +715,9 @@ func _site_reef() -> void:
 		grn.box("paint:" + TideProps.TIMBER, Vector3(4.6, 0.14, 3.0), t * KitMesh.xf(Vector3(0, 0.5, 0)), 0.04)
 		KitProps.planter(grn, t * KitMesh.xf(Vector3(0, 0.57, -0.5)), 3.2, "restored")
 		KitProps.planter(grn, t * KitMesh.xf(Vector3(0, 0.57, 0.7)), 2.4, "restored")
+	await _step()
 	TideProps.flush(self, ruin, "ruin")
+	await _step()
 	TideProps.flush(self, grn, "green")
 
 

@@ -4,9 +4,8 @@ extends CanvasLayer
 ## and cinematic captions all go through here.
 ## Rules (owner playtest #1: "way too fast", "multiple lines at once", "words glitching"):
 ##   - ONE line on screen at a time, left in play and bottom centre in films.
-##   - Readable text never scrambles while it is up: it fades in with a light glitch (a quick
-##     chromatic flicker and a 1-2 frame scramble that resolves within ~150 ms), then stays clean.
-##   - Story-redacted text glitches HEAVILY, but only the marked spans: wrap them in
+##   - Readable text never glitches: it fades in and stays clean ([g7]: scrambled words read as a bug).
+##   - Story-redacted text glitches HEAVILY (GF-152), but only the marked spans: wrap them in
 ##     [glitch]...[/glitch] (or write [REDACTED] / ████), and the rest of the line stays clean.
 ##   - Each line stays fully visible for duration_for(text) = 55 ms per character + 1.2 s
 ##     (at least 2.5 s; Chinese and Japanese 120 ms per character), then fades, then a short gap
@@ -92,7 +91,8 @@ var _pill: TransmissionPanel
 var _badge: VBoxContainer
 var _mark: TransmissionPanel.SignalMark
 var _tag: Label
-var _label: Label
+var _label: KeyLabel  # [keys] a toast's "{interact}" keys show as badges of the device in use
+var _keys: String = ""  # [keys] the line on screen with its keys as tokens ("" = none)
 var _queue: Array[Dictionary] = []
 var _cur: Dictionary = {}
 var _phase: int = 0  # 0 idle, 1 fade in, 2 hold, 3 fade out, 4 gap, 5 waiting to start
@@ -553,7 +553,7 @@ func _ready() -> void:
 	_tag.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_tag.set_meta(&"a11y_text_fixed", true)  # [a11y] sized here: preset x Text size (font_sizes)
 	_badge.add_child(_tag)
-	_label = UITheme.label("", 19, Color(0.95, 0.94, 0.9))
+	_label = KeyLabel.make("", 19, Color(0.95, 0.94, 0.9))
 	_label.add_theme_font_override("font", UITheme.face("medium"))
 	_label.add_theme_constant_override("line_spacing", -1)
 	_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -671,8 +671,12 @@ func queue_line(text: String, speaker: String = "", guide_id: String = "") -> vo
 		return
 	var cs: PackedStringArray = chunks(text)
 	var items: Array[Dictionary] = []
+	var keyed: String = KeyText.from_plain(text)  # [keys] "press [E]" in a line: the badge, drawn by the label
+	if not KeyText.has_keys(keyed):
+		keyed = ""
 	for i: int in cs.size():
-		items.append({"text": cs[i], "speaker": speaker, "first": i == 0, "last": i == cs.size() - 1, "prio": 3, "t": _clock})
+		items.append({"text": cs[i], "speaker": speaker, "first": i == 0, "last": i == cs.size() - 1, "prio": 3, "t": _clock,
+			"keys": KeyText.piece_of(keyed, cs[i]) if keyed != "" else ""})
 		if not guide_id.is_empty():
 			items[i]["guide"] = guide_id
 	_enqueue(items)
@@ -736,6 +740,10 @@ func queue_toast(text: String, kind: String = "info") -> void:
 	text = tr(text) if text != "" else text
 	if text.strip_edges() == "":
 		return
+	var keyed: String = ""  # [keys] "{interact}" tokens: words here, badges drawn by the line's KeyLabel
+	if KeyText.has_keys(text):
+		keyed = KeyText.tidy(text)
+		text = KeyText.plain(keyed)
 	kind = toast_kind(text, kind)
 	if kind in CUT_KINDS:  # [v4calm] item 49
 		cut_count += 1
@@ -747,11 +755,12 @@ func queue_toast(text: String, kind: String = "info") -> void:
 	for q: Dictionary in _queue:
 		if q.has("key") and str(q["key"]) == key:
 			q["text"] = text  # the newer numbers win; one line instead of several
+			q["keys"] = keyed
 			q["t"] = _clock
 			return
 	# Merge and expire whole notices. Splitting before a merge left old
 	# numbers in the tail, even when the first page had been updated.
-	_enqueue([{"text": text, "speaker": "toast:" + kind, "last": true, "prio": prio, "t": _clock, "key": key}])
+	_enqueue([{"text": text, "speaker": "toast:" + kind, "last": true, "prio": prio, "t": _clock, "key": key, "keys": keyed}])
 	# Too many toasts waiting: the lowest-value, oldest go (story is kept).
 	var n: int = 0
 	for q: Dictionary in _queue:
@@ -921,10 +930,15 @@ func _next() -> void:
 	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if _badge.visible else HORIZONTAL_ALIGNMENT_CENTER
 	_col = sp["col"]
 	_label.add_theme_color_override("font_color", _col)
+	var whole_keys: String = str(_cur.get("keys", ""))
+	if whole_keys != "" and _cur.has("key") and is_start(_cur):
+		_cur["text"] = KeyText.plain(whole_keys)  # [keys] names for the device in use now, not when it queued
 	_paginate_radio(toast and _cur.has("key") and is_start(_cur))
 	var gm: Array = glitch_mask(str(_cur["text"]))
 	_chars = gm[0]
 	_mask = gm[1]
+	# [keys] This page's own keys (a long notice is cut into pages from its words).
+	_keys = KeyText.piece_of(whole_keys, _chars) if whole_keys != "" else ""
 	_choose_lines()
 	_heavy = _mask.has(true)
 	_calm_drawn = false
@@ -1019,25 +1033,28 @@ func _choose_lines() -> void:
 	if not _is_low():
 		# Flow the translation into the radio column. A manual break plus
 		# word wrapping would leave an orphan word on the middle line.
-		_label.text = _chars
+		_put(_chars)
 		_fit_width()
 		return
 	var wrapped: String = wrap_two(_chars)
-	_label.text = wrapped
+	_put(wrapped)
 	_fit_width()
 	if wrapped.length() > _chars.length():  # CJK: a break was inserted, not swapped for a space
 		_mask.insert(wrapped.find("\n"), false)
 	_chars = wrapped
 
 
-## Purposeful glitches. Readable words: a light flicker and scramble on appearance only (~150 ms).
-## Marked spans ([glitch], [REDACTED], █): heavy, continuous scramble.
+## Purposeful glitches (GF-152: "heavy glitch effect only on redacted story text"). Readable words
+## never change: no flicker, jitter or scramble. Marked spans ([glitch], [REDACTED], █) break up
+## heavily and keep breaking up while the line is up (noise_text): each of their characters flips
+## between itself and a block of static. The label keeps the width of its widest flip so the clean
+## words beside the span never shift.
 ## [a11y] Reduced motion: none of it; redacted words show once as a steady block (calm_text).
-func _glitch(_delta: float) -> void:
+func _glitch(delta: float) -> void:
 	if Settings.reduced_motion:
 		if not _calm_drawn:
 			_calm_drawn = true
-			_label.text = calm_text(_chars, _mask)
+			_put(calm_text(_chars, _mask))
 			_label.add_theme_color_override("font_color", _col)
 			offset = Vector2.ZERO
 			_dirty = false
@@ -1046,12 +1063,62 @@ func _glitch(_delta: float) -> void:
 	# "Rocket piece: Se%d Stock" and "so we can 1$/k a0%", and the cyan / magenta flicker, read as
 	# a font bug. It was a 150 ms scramble on every line (toasts share this bar) and a constant
 	# one on [glitch] spans. The markup is still parsed and never reaches the screen.
-	if _label.text != _chars:
-		_label.text = _chars
+	if _heavy:
+		_noise_t -= delta
+		if _noise_t <= 0.0:
+			_noise_t = HEAVY_TICK_S
+			_label.text = noise_text(_chars, _mask, _noise_rng)
+			if _label.autowrap_mode == TextServer.AUTOWRAP_OFF:
+				_label.custom_minimum_size.x = _heavy_width()
+	elif _label.text != _chars and not (_keys != "" and _label.is_keyed()):  # [keys] a keyed line renames its keys itself on a device switch
+		_put(_chars)
 	if offset != Vector2.ZERO or _dirty:
 		offset = Vector2.ZERO
 		_label.add_theme_color_override("font_color", _col)
 		_dirty = false
+
+
+## [GF-152] Seconds between two flips of a redacted span.
+const HEAVY_TICK_S: float = 0.07
+## [GF-152] The static a redacted character breaks into (block elements: one width in any font).
+const HEAVY_NOISE: String = "▒░▓█"
+var _noise_rng := RandomNumberGenerator.new()
+
+
+## [GF-152] One frame of a breaking-up line: every heavy-glitch character is itself or a block of
+## static, at random; every other character (the readable words, spaces, line breaks) is untouched.
+static func noise_text(chars: String, mask: Array, rng: RandomNumberGenerator) -> String:
+	var out: PackedStringArray = chars.split("")
+	for i: int in out.size():
+		if i < mask.size() and bool(mask[i]) and out[i] != " " and out[i] != "\n" and rng.randf() < 0.6:
+			out[i] = HEAVY_NOISE[rng.randi_range(0, HEAVY_NOISE.length() - 1)]
+	return "".join(out)
+
+
+## [GF-152] The widest the line can get while its span flips (each redacted character at its wider
+## form), so the label does not change size under the reader's eyes.
+func _heavy_width() -> float:
+	var font: Font = _label.get_theme_font("font")
+	var px: int = _label.get_theme_font_size("font_size")
+	var widest: float = 0.0
+	for line: String in _chars.split("\n"):
+		widest = maxf(widest, font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x)
+	var extra: float = 0.0
+	var block: float = font.get_string_size("█", HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+	for i: int in _chars.length():
+		if i < _mask.size() and bool(_mask[i]) and _chars[i] != " " and _chars[i] != "\n":
+			extra += maxf(0.0, block - font.get_string_size(_chars[i], HORIZONTAL_ALIGNMENT_LEFT, -1, px).x)
+	return ceilf(widest + extra)
+
+
+## [keys] Puts `s` on the line: the page's keys as badges when `s` is its words (wrapped or not),
+## else plain text (speech, a redacted block).
+func _put(s: String) -> void:
+	var k: String = KeyText.rekey(s, _keys) if _keys != "" else ""
+	if k != "":
+		_label.set_keyed(k)
+	else:
+		_label.text = s
 
 
 ## [a11y] The line with its heavy-glitch characters as a steady block (reduced motion). Pure.
@@ -1087,10 +1154,12 @@ static func radio_width(canvas_w: float) -> float:
 	return minf(RADIO_MAX, maxf(180.0, canvas_w * 0.5 - HudReadable.SAFE - 68.0))
 
 
+## [GF-152] Subtitles stay at the bottom at every size: the tool dock steps aside while a line is up
+## (Hotbar.radio_active), so a wide line on a narrow screen (960 wide, UI 150%) no longer jumps to
+## the top left. Touch screens keep it high: the move stick owns the bottom-left corner there.
 static func radio_origin(view: Vector2, panel: Vector2) -> Vector2:
-	var gap := view.x * 0.5 - Hotbar.LEVEL_W * 0.5 - HudReadable.SAFE - panel.x
 	var y := view.y - HudReadable.SAFE - panel.y
-	if gap < RADIO_GAP - 1.0 or DisplayServer.is_touchscreen_available():
+	if DisplayServer.is_touchscreen_available():
 		y = minf(112.0, y)
 	return Vector2(HudReadable.SAFE, maxf(HudReadable.SAFE, y))
 

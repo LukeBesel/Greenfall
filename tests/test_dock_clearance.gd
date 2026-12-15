@@ -222,7 +222,7 @@ func test_streak_distinguishes_a_saved_bale_from_a_bonus_for_the_next_scoop() ->
 	Settings.hud_mode = mode
 
 
-func test_growth_shower_is_one_timed_line_with_a_clear_view_afterward() -> void:
+func test_growth_shower_is_one_calm_card_with_a_clear_view_afterward() -> void:
 	var saved: int = Settings.hud_mode
 	var previous := AutoGrow.force
 	Settings.hud_mode = Settings.HudMode.MINIMAL
@@ -238,9 +238,11 @@ func test_growth_shower_is_one_timed_line_with_a_clear_view_afterward() -> void:
 	ev._banner_box.visible = true
 	ev._update_banner(0.5)
 	assert_eq(ev._shown_id, "rain_shower")
-	assert_eq(ev._b_time.text, "1:46")
-	assert_true("2" in ev._b_title.text)
-	assert_false(ev._b_hint.visible)
+	# [todo-hud] weather, not a timed boost: no clock, no multiplier, what the rain does in words
+	assert_false(ev._b_time.visible, "no clock running down on a shower")
+	assert_false("×" in ev._b_title.text, "no multiplier in the title")
+	assert_eq(ev._b_title.text, tr("Rain Shower").to_upper())
+	assert_true(ev._b_hint.visible)
 	assert_false(ev._b_prog.visible)
 	ev._update_banner(EventHUD.SHOWER_NOTICE_S)
 	assert_eq(ev._shown_id, "", "the bonus continues without a permanent banner")
@@ -251,6 +253,8 @@ func test_growth_shower_is_one_timed_line_with_a_clear_view_afterward() -> void:
 	ev.events.active = {"id": "robot_hiccup", "name": "Robot Hiccup", "hint": "Help", "progress": "10 m", "left": 70.0}
 	ev._update_banner(12.0)
 	assert_eq(ev._shown_id, "robot_hiccup")
+	assert_eq(ev._b_time.text, "1:10", "a job with a time limit keeps its clock")
+	assert_true(ev._b_time.visible)
 	assert_true(ev._b_hint.visible)
 	assert_true(ev._b_prog.visible)
 	assert_eq(ev._shower_elapsed, 0.0)

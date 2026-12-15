@@ -213,15 +213,15 @@ static func arc_xf(c: Vector3, a0: float) -> Transform3D:
 ## Ground, core apron, edge ring, trash and plants for a hub: the shared dressing, as steps.
 static func _dressing(kit: AnvilEnv, root: Node3D, stage: int, r: float, seed_v: int, keep_r: float = 13.0, trash_n: int = 700) -> Array[Callable]:
 	var out: Array[Callable] = []
-	out.append(func() -> void: AnvilSites.edge_ring(kit, root, 46.0, r, 1500 + seed_v))
-	out.append(func() -> void: AnvilSites.trash(kit, root, 46.0, keep_r, trash_n, r, 500 + seed_v))
+	out.append(func() -> void: await AnvilSites.edge_ring(kit, root, 46.0, r, 1500 + seed_v))
+	out.append(func() -> void: await AnvilSites.trash(kit, root, 46.0, keep_r, trash_n, r, 500 + seed_v))
 	out.append(func() -> void: AnvilSites.ground_cover(kit, root, 46.0, keep_r, r, 600 + seed_v))
 	return out
 
 
 static func _ground(kit: AnvilEnv, root: Node3D, stage: int, seed_v: int, apron: Vector2, apron_at: Vector3 = Vector3(0, 0, -1)) -> void:
 	AnvilSites.ground_patch(kit, root, 48.0, seed_v)
-	AnvilSites._kit_patch(root, apron, stage, seed_v % 50 + 3, apron_at)
+	await AnvilSites._kit_patch(root, apron, stage, seed_v % 50 + 3, apron_at)
 
 
 static func _lamps(b: KitMesh.Builder, at: Array) -> void:
@@ -447,7 +447,7 @@ static func _rolling_mill(kit: AnvilEnv, root: Node3D, stage: int, restoration: 
 	var pal: Dictionary = _pal(AnvilKit.FOUNDRY, v)
 	var steps: Array[Callable] = []
 	steps.append(func() -> void:
-		_ground(kit, root, stage, 111, Vector2(26, 22)))
+		await _ground(kit, root, stage, 111, Vector2(26, 22)))
 	# The mill shed along the north side: the yard's long saw-tooth silhouette.
 	steps.append(func() -> void:
 		var b := _b(stage, 112 + v.seed_v, pal)
@@ -455,6 +455,7 @@ static func _rolling_mill(kit: AnvilEnv, root: Node3D, stage: int, restoration: 
 		saw_shed(b, x(Vector3(-3, 0, -29), Vector3(0, 0, 0)), length, 17.0, 7.5, 10 if v.alt != 1 else 9, [-14.0, 12.0])
 		# Roller table out of the east door to the coil yard.
 		for k: int in 9:
+			await AnvilSites.pause(root)
 			var rx: float = 12.0 + (k % 3 - 1) * 0.0
 			var rz: float = -19.5 + k * 1.1
 			b.add("steel" if not st == "broken" else "rusty", KitMesh.bevel_cylinder(0.22, 4.2, 0.03, 10), Transform3D(Basis(Vector3.FORWARD, PI * 0.5), Vector3(rx - 2.1, 0.95, rz)))
@@ -463,6 +464,7 @@ static func _rolling_mill(kit: AnvilEnv, root: Node3D, stage: int, restoration: 
 		# A short mill stack at the west end and a cooling bed hood.
 		AnvilKit.stack(b, x(Vector3(-40, 0, -18)), 24.0, 1.8, 9 + v.alt)
 		KitProps.pipe_run(b, Transform3D.IDENTITY, PackedVector3Array([Vector3(-38.2, 7.0, -18), Vector3(-36.0, 7.0, -22.0), Vector3(-34.5, 7.0, -24.0)]), 0.55)
+		await AnvilSites.pause(root)
 		node(b, root, "MillShed", pw))
 	# The coil yard: rows of coils on cradles under a portal gantry crane.
 	steps.append(func() -> void:
@@ -471,6 +473,7 @@ static func _rolling_mill(kit: AnvilEnv, root: Node3D, stage: int, restoration: 
 		rng.seed = 113 + v.seed_v
 		var yard := Vector3(26, 0, 2)
 		for row: int in 4:
+			await AnvilSites.pause(root)
 			for k: int in 6:
 				if rng.randf() < (0.3 if st == "broken" else 0.12):
 					continue
@@ -491,16 +494,18 @@ static func _rolling_mill(kit: AnvilEnv, root: Node3D, stage: int, restoration: 
 				_planter_line(b, x(Vector3(-18 + k3 * 7.0, 0, -17.0)), 3.2)
 			_wall_garden(b, x(Vector3(-24, 0.6, -20.35)), 5.0, 4.5)
 			_wall_garden(b, x(Vector3(2, 0.6, -20.35)), 5.0, 4.5)
+		await AnvilSites.pause(root)
 		node(b, root, "CoilYard", pw))
 	steps.append(func() -> void:
-		AnvilKit.building(root, "module_medium", stage, 114, _pal(AnvilKit.HABITAT, v), Vector3(-30, 0, 8), 75.0, 1.1)
-		AnvilKit.building(root, "tank_farm", stage, 115, pal, Vector3(-26, 0, 28), 160.0 + v.alt * 20.0, 1.0)
+		await AnvilKit.building_async(root, "module_medium", stage, 114, _pal(AnvilKit.HABITAT, v), Vector3(-30, 0, 8), 75.0, 1.1)
+		await AnvilKit.building_async(root, "tank_farm", stage, 115, pal, Vector3(-26, 0, 28), 160.0 + v.alt * 20.0, 1.0)
 		if stage >= 3:
-			AnvilKit.building(root, "dome", stage, 116, _pal(AnvilKit.HABITAT, v), Vector3(10, 0, 30), 200.0, 1.0)
+			await AnvilKit.building_async(root, "dome", stage, 116, _pal(AnvilKit.HABITAT, v), Vector3(10, 0, 30), 200.0, 1.0)
 		if stage >= 4:
-			AnvilKit.building(root, "greenhouse", stage, 117, _pal(AnvilKit.HABITAT, v), Vector3(36, 0, 26), -60.0, 0.95)
+			await AnvilKit.building_async(root, "greenhouse", stage, 117, _pal(AnvilKit.HABITAT, v), Vector3(36, 0, 26), -60.0, 0.95)
 		var hb := _b(stage, 118, AnvilKit.LEDGER)
 		AnvilKit.hauler(hb, Transform3D(Basis(Vector3.UP, 0.4 + v.alt), Vector3(-12, 0, 32)))
+		await AnvilSites.pause(root)
 		AnvilKit.node(hb, root, "Hauler", pw))
 	steps.append_array(_dressing(kit, root, stage, r, 11))
 	return steps
@@ -579,7 +584,7 @@ static func _slag_quarry(kit: AnvilEnv, root: Node3D, stage: int, restoration: f
 	var prof: Array = [[9.0, 0.0], [10.5, 0.6], [11.6, top_h * 0.33], [15.2, top_h * 0.36], [16.4, top_h * 0.66], [19.8, top_h * 0.7], [21.2, top_h], [25.5, top_h * 1.02], [29.0, top_h * 0.55], [33.0, 0.4], [34.5, 0.0]]
 	var steps: Array[Callable] = []
 	steps.append(func() -> void:
-		_ground(kit, root, stage, 222, Vector2(24, 20), Vector3(0, 0, 2)))
+		await _ground(kit, root, stage, 222, Vector2(24, 20), Vector3(0, 0, 2)))
 	# The terraced tips.
 	steps.append(func() -> void:
 		var mi := MeshInstance3D.new()
@@ -610,6 +615,7 @@ static func _slag_quarry(kit: AnvilEnv, root: Node3D, stage: int, restoration: f
 		var d: Vector3 = Vector3(top.x - foot.x, 0, top.z - foot.z)
 		var n: int = 7
 		for k: int in n + 1:
+			await AnvilSites.pause(root)
 			var tt: float = float(k) / n
 			var p: Vector3 = foot.lerp(Vector3(top.x, 0, top.z), tt)
 			var hh: float = top_h * tt
@@ -627,6 +633,7 @@ static func _slag_quarry(kit: AnvilEnv, root: Node3D, stage: int, restoration: f
 		b.box("dark_steel", Vector3(2.6, 0.35, dd.length()), Transform3D(basis, (deck_a + deck_b) * 0.5), 0.04)
 		var side2: Vector3 = basis.x
 		for sx2: float in [-0.65, 0.65]:
+			await AnvilSites.pause(root)
 			b.rod("steel", deck_a + side2 * sx2 + Vector3(0, 0.25, 0), deck_b + side2 * sx2 + Vector3(0, 0.25, 0), 0.07, 5)
 		var fw: Vector3 = (Vector3(top.x, 0, top.z) - foot).normalized()
 		var yaw: float = atan2(fw.x, fw.z) + PI * 0.5
@@ -636,6 +643,7 @@ static func _slag_quarry(kit: AnvilEnv, root: Node3D, stage: int, restoration: f
 		var rng := RandomNumberGenerator.new()
 		rng.seed = 224 + v.seed_v
 		for k2: int in 4 + v.alt % 2:
+			await AnvilSites.pause(root)
 			var a2: float = rng.randf_range(-1.6, 1.6)
 			var rr: float = rng.randf_range(4.0, 8.0) if k2 < 2 else rng.randf_range(17.0, 26.0)
 			var pp: Vector3 = c + Vector3(sin(a2) * rr, 0, -cos(a2) * rr) if k2 < 2 else Vector3(rng.randf_range(-36, -18), 0, rng.randf_range(4, 24))
@@ -651,6 +659,7 @@ static func _slag_quarry(kit: AnvilEnv, root: Node3D, stage: int, restoration: f
 		var inc_foot: Vector3 = c + Vector3(sin(a3) * 9.5, 0.2, -cos(a3) * 9.5)
 		var side3: Vector3 = Vector3(inc_top.z - inc_foot.z, 0, -(inc_top.x - inc_foot.x)).normalized()
 		for sx3: float in [-0.7, 0.7]:
+			await AnvilSites.pause(root)
 			b.rod("steel", inc_foot + side3 * sx3 + Vector3(0, 0.3, 0), inc_top + side3 * sx3 + Vector3(0, 0.3, 0), 0.08, 5)
 		var skip_at: Vector3 = inc_foot.lerp(inc_top, 0.35 if st != "broken" else 0.05)
 		b.box("paint:accent" if st != "broken" else "rusty", Vector3(1.8, 1.3, 2.4), Transform3D(Basis.looking_at((inc_top - inc_foot).normalized(), Vector3.UP), skip_at + Vector3(0, 1.0, 0)), 0.08)
@@ -662,24 +671,27 @@ static func _slag_quarry(kit: AnvilEnv, root: Node3D, stage: int, restoration: f
 				var rr4: float = 13.4
 				KitProps.planter(b, Transform3D(Basis(Vector3.UP, -a4), c + Vector3(sin(a4) * rr4, top_h * 0.36 - 0.25, -cos(a4) * rr4)), 3.0, "restored")
 		_clutter_spots(b, [Vector3(18, 0, 14), Vector3(-16, 0, 16), Vector3(24, 0, 22), Vector3(-6, 0, 24)], [Vector3(12, 0, 10), Vector3(-12, 0, 10)])
+		await AnvilSites.pause(root)
 		node(b, root, "Quarry", pw))
 	# The frozen slag tongue down the terrace from the tipped pot; slag heaps at the foot.
 	steps.append(func() -> void:
 		var sb := Batch.new()
 		var a_end: float = deg_to_rad(58.0)
 		for k: int in 5:
+			await AnvilSites.pause(root)
 			var rr: float = 22.0 - k * 3.0
 			var hh: float = top_h * clampf(1.0 - k * 0.25, 0.0, 1.0)
 			sb.add(AnvilProps.slag_mesh(230 + k), Transform3D(Basis(Vector3.UP, a_end) * Basis.from_scale(Vector3(2.0 + k * 0.4, 0.9, 3.4)), c + Vector3(sin(a_end) * rr, hh - 0.6, -cos(a_end) * rr)), kit.slag_mat)
 		for k2: int in 5:
+			await AnvilSites.pause(root)
 			var a2: float = deg_to_rad(110.0 + k2 * 34.0)
 			sb.add(AnvilProps.slag_mesh(240 + k2), Transform3D(Basis(Vector3.UP, a2) * Basis.from_scale(Vector3(4.5, 2.2 + (k2 % 3), 3.5)), Vector3(cos(a2) * 34.0, -0.2, sin(a2) * 30.0 + 6.0)), kit.slag_mat if k2 % 2 == 0 else kit.mat("ridge"))
 		sb.flush(root))
 	steps.append(func() -> void:
-		AnvilKit.building(root, "machine_housing", stage, 225, pal, Vector3(30, 0, 22), -130.0, 1.15)
-		AnvilKit.building(root, "module_small", stage, 226, _pal(AnvilKit.HABITAT, v), Vector3(-30, 0, 20), 60.0 + v.alt * 15.0, 1.1)
+		await AnvilKit.building_async(root, "machine_housing", stage, 225, pal, Vector3(30, 0, 22), -130.0, 1.15)
+		await AnvilKit.building_async(root, "module_small", stage, 226, _pal(AnvilKit.HABITAT, v), Vector3(-30, 0, 20), 60.0 + v.alt * 15.0, 1.1)
 		if stage >= 3:
-			AnvilKit.building(root, "dome", stage, 227, _pal(AnvilKit.HABITAT, v), Vector3(8, 0, 32), 160.0, 1.0)
+			await AnvilKit.building_async(root, "dome", stage, 227, _pal(AnvilKit.HABITAT, v), Vector3(8, 0, 32), 160.0, 1.0)
 		if stage >= 4:
 			AnvilSites.turbine(root, stage, c + Vector3(-sin(0.5) * 23.0, top_h - 0.3, -cos(0.5) * 23.0), 1.5, 5))
 	steps.append_array(_dressing(kit, root, stage, r, 22))
@@ -870,7 +882,7 @@ static func _rail_depot(kit: AnvilEnv, root: Node3D, stage: int, restoration: fl
 	var tracks: Array[float] = [-17.0, -21.5, -26.0, -30.5]
 	var steps: Array[Callable] = []
 	steps.append(func() -> void:
-		_ground(kit, root, stage, 333, Vector2(24, 20), Vector3(0, 0, 1)))
+		await _ground(kit, root, stage, 333, Vector2(24, 20), Vector3(0, 0, 1)))
 	# Sidings: four tracks along the north side, a ladder of points to a lead at the west.
 	steps.append(func() -> void:
 		var b := _b(stage, 334 + v.seed_v, pal)
@@ -878,13 +890,16 @@ static func _rail_depot(kit: AnvilEnv, root: Node3D, stage: int, restoration: fl
 		bb.add(AnvilProps.bevel_box(Vector3(1, 1, 1)), Transform3D(Basis.from_scale(Vector3(80.0, 0.3, 18.0)), Vector3(0, -0.05, -23.75)), kit.mat("gravel"))
 		bb.flush(root)
 		for k: int in tracks.size():
+			await AnvilSites.pause(root)
 			var x0: float = -26.0 + k * 3.5
 			AnvilKit.track(b, Vector3(x0, 0, tracks[k]), Vector3(41, 0, tracks[k]))
 			if k > 0:
 				AnvilKit.track(b, Vector3(x0 - 4.0, 0, tracks[k - 1]), Vector3(x0 + 0.5, 0, tracks[k]))
 		AnvilKit.track(b, Vector3(-42, 0, tracks[0] + 5.0), Vector3(-26.0, 0, tracks[0]))
 		for k2: int in tracks.size():
+			await AnvilSites.pause(root)
 			b.box("hazard", Vector3(0.6, 1.0, 2.2), x(Vector3(41.5, 0.5, tracks[k2])), 0.05)
+		await AnvilSites.pause(root)
 		node(b, root, "Sidings", pw))
 	# Wagons on the sidings: some loaded, some derailed and rusted when ruined, a shunter.
 	steps.append(func() -> void:
@@ -892,6 +907,7 @@ static func _rail_depot(kit: AnvilEnv, root: Node3D, stage: int, restoration: fl
 		var rng := RandomNumberGenerator.new()
 		rng.seed = 335 + v.seed_v
 		for k: int in tracks.size():
+			await AnvilSites.pause(root)
 			var n: int = [3, 4, 2, 4][(k + v.alt) % 4]
 			var start: float = rng.randf_range(-16.0, -4.0) + k * 3.0
 			for q: int in n:
@@ -902,6 +918,7 @@ static func _rail_depot(kit: AnvilEnv, root: Node3D, stage: int, restoration: fl
 				var key: String = "rusty" if st == "broken" and rng.randf() < 0.5 else ("paint:accent" if q % 2 == 0 else "paint:main")
 				wagon(b, x(Vector3(wx, 0.2, tracks[k])), rng.randf() < 0.65, off, key)
 		shunter(b, x(Vector3(-20.0 + v.alt * 2.0, 0.2, tracks[0]), Vector3(0, 0, -6 if st == "broken" else 0)))
+		await AnvilSites.pause(root)
 		node(b, root, "Wagons", pw))
 	# Water tower, sand tower, signal gantry.
 	steps.append(func() -> void:
@@ -916,6 +933,7 @@ static func _rail_depot(kit: AnvilEnv, root: Node3D, stage: int, restoration: fl
 			_planter_line(b, x(Vector3(18, 0, -13.2)), 4.0)
 			KitProps.solar_panel(b, x(Vector3(40, 0, 8), Vector3(0, -90, 0)), Vector2(3.0, 1.8), st, 1.2)
 			KitProps.solar_panel(b, x(Vector3(40, 0, 12), Vector3(0, -90, 0)), Vector2(3.0, 1.8), st, 1.2)
+		await AnvilSites.pause(root)
 		node(b, root, "Depot", pw))
 	# Turntable and roundhouse in the south-west.
 	steps.append(func() -> void:
@@ -926,14 +944,16 @@ static func _rail_depot(kit: AnvilEnv, root: Node3D, stage: int, restoration: fl
 		var dir: Vector3 = -tc.normalized()
 		var side := Vector3(-dir.z, 0, dir.x)
 		for sx: float in [-0.62, 0.62]:
+			await AnvilSites.pause(root)
 			b.rod("steel", tc + dir * 8.4 + side * sx + Vector3(0, 0.2, 0), tc + dir * 12.0 + side * sx + Vector3(0, 0.2, 0), 0.06, 5)
 		if st == "restored":
 			_wall_garden(b, Transform3D(Basis(Vector3.UP, atan2(-tc.z, -tc.x) + PI * 0.5 + PI), tc + (-dir) * 27.7 + Vector3(0, 0, 0)), 6.0, 4.5)
+		await AnvilSites.pause(root)
 		node(b, root, "Roundhouse", pw))
 	steps.append(func() -> void:
-		AnvilKit.building(root, "module_medium", stage, 338, _pal(AnvilKit.HABITAT, v), Vector3(28, 0, 24), -150.0, 1.05)
+		await AnvilKit.building_async(root, "module_medium", stage, 338, _pal(AnvilKit.HABITAT, v), Vector3(28, 0, 24), -150.0, 1.05)
 		if stage >= 3:
-			AnvilKit.building(root, "dome", stage, 339, _pal(AnvilKit.HABITAT, v), Vector3(4, 0, 32), 180.0, 1.0)
+			await AnvilKit.building_async(root, "dome", stage, 339, _pal(AnvilKit.HABITAT, v), Vector3(4, 0, 32), 180.0, 1.0)
 		if stage >= 4:
 			AnvilSites.turbine(root, stage, Vector3(-40, 0, -6), 1.6, 6))
 	steps.append_array(_dressing(kit, root, stage, r, 33))
@@ -1035,18 +1055,21 @@ static func _cooling_towers(kit: AnvilEnv, root: Node3D, stage: int, restoration
 	var pump := Vector3(-4, 0, -17.5)
 	var steps: Array[Callable] = []
 	steps.append(func() -> void:
-		_ground(kit, root, stage, 444, Vector2(24, 20), Vector3(0, 0, 2)))
+		await _ground(kit, root, stage, 444, Vector2(24, 20), Vector3(0, 0, 2)))
 	steps.append(func() -> void:
 		var b := _b(stage, 445 + v.seed_v, pal)
 		for k: int in towers.size():
+			await AnvilSites.pause(root)
 			var tw: Array = towers[k]
 			cooling_tower(b, tw[0], float(tw[1]), float(tw[2]), st == "broken" and k == (v.alt + 1) % towers.size())
+		await AnvilSites.pause(root)
 		node(b, root, "Towers", pw))
 	# Pipes from each tower to the brick pump house, a transformer yard, the switch house.
 	steps.append(func() -> void:
 		var b := _b(stage, 446 + v.seed_v, pal)
 		brick_block(b, Transform3D(Basis(Vector3.UP, 0.0), pump), Vector3(11.0, 7.0, 7.0), {"roof": "gable", "roof_key": "slate", "door": 0.0, "win_rows": [4.4], "win": Vector2(1.4, 2.6), "win_n": 4, "roof_hole": true})
 		for k: int in towers.size():
+			await AnvilSites.pause(root)
 			var tw: Array = towers[k]
 			var tc: Vector3 = tw[0]
 			var rb: float = float(tw[2])
@@ -1060,6 +1083,7 @@ static func _cooling_towers(kit: AnvilEnv, root: Node3D, stage: int, restoration
 		# Transformer yard: plinths, tanks with fins, insulators, a low fence with a gate gap.
 		var ty := Vector3(26, 0, 14)
 		for k2: int in 3:
+			await AnvilSites.pause(root)
 			var p: Vector3 = ty + Vector3(-5.0 + k2 * 5.0, 0, 0)
 			b.box("concrete", Vector3(3.4, 0.5, 2.6), x(p + Vector3(0, 0.25, 0)), 0.05)
 			b.box("paint:main", Vector3(2.4, 2.6, 1.6), x(p + Vector3(0, 1.8, 0)), 0.08)
@@ -1069,6 +1093,7 @@ static func _cooling_towers(kit: AnvilEnv, root: Node3D, stage: int, restoration
 				b.add("paint:accent", KitMesh.lathe(PackedVector3Array([Vector3(0.18, 0, 1), Vector3(0.3, 0.1, 1), Vector3(0.2, 0.3, 1), Vector3(0.3, 0.5, 1), Vector3(0.2, 0.7, 1), Vector3(0.3, 0.9, 1), Vector3(0.06, 1.2, 0)]), 8), x(p + Vector3(-0.7 + q * 0.7, 3.1, 0)))
 			KitProps.cable(b, Transform3D.IDENTITY, p + Vector3(0, 4.3, 0), p + Vector3(5.0, 4.3, 0) if k2 < 2 else pump + Vector3(4.0, 6.0, 0), 0.6, 0.04)
 		for k3: int in 7:
+			await AnvilSites.pause(root)
 			if k3 == 3:
 				continue
 			var fa: Vector3 = ty + Vector3(-9.0 + k3 * 3.0, 0, 4.0)
@@ -1079,14 +1104,15 @@ static func _cooling_towers(kit: AnvilEnv, root: Node3D, stage: int, restoration
 			_wall_garden(b, Transform3D(Basis(), pump + Vector3(-3.4, 0.5, 3.55)), 3.0, 3.2)
 			_wall_garden(b, Transform3D(Basis(), pump + Vector3(3.4, 0.5, 3.55)), 3.0, 3.2)
 			_planter_line(b, x(Vector3(-20, 0, 12), Vector3(0, 30, 0)), 3.6)
+		await AnvilSites.pause(root)
 		node(b, root, "PumpWorks", pw))
 	steps.append(func() -> void:
-		AnvilKit.building(root, "tank_farm", stage, 447, pal, Vector3(-32, 0, 10), 70.0 + v.alt * 30.0, 1.0)
-		AnvilKit.building(root, "module_small", stage, 448, _pal(AnvilKit.HABITAT, v), Vector3(14, 0, 30), 190.0, 1.1)
+		await AnvilKit.building_async(root, "tank_farm", stage, 447, pal, Vector3(-32, 0, 10), 70.0 + v.alt * 30.0, 1.0)
+		await AnvilKit.building_async(root, "module_small", stage, 448, _pal(AnvilKit.HABITAT, v), Vector3(14, 0, 30), 190.0, 1.1)
 		if stage >= 3:
-			AnvilKit.building(root, "dome", stage, 449, _pal(AnvilKit.HABITAT, v), Vector3(-14, 0, 32), 150.0, 1.0)
+			await AnvilKit.building_async(root, "dome", stage, 449, _pal(AnvilKit.HABITAT, v), Vector3(-14, 0, 32), 150.0, 1.0)
 		if stage >= 4:
-			AnvilKit.building(root, "greenhouse", stage, 450, _pal(AnvilKit.HABITAT, v), Vector3(36, 0, -38 + 46), -90.0, 0.95))
+			await AnvilKit.building_async(root, "greenhouse", stage, 450, _pal(AnvilKit.HABITAT, v), Vector3(36, 0, -38 + 46), -90.0, 0.95))
 	steps.append_array(_dressing(kit, root, stage, r, 44))
 	return steps
 
@@ -1203,12 +1229,13 @@ static func _furnace_row(kit: AnvilEnv, root: Node3D, stage: int, restoration: f
 	pal["main"] = "#d8c9a8"  # cream window frames and boards
 	var steps: Array[Callable] = []
 	steps.append(func() -> void:
-		_ground(kit, root, stage, 555, Vector2(26, 22), Vector3(0, 0, 0))
+		await _ground(kit, root, stage, 555, Vector2(26, 22), Vector3(0, 0, 0))
 		# Cobbled street along the north row, a lane along the west row.
 		var cb := _b(stage, 556, pal)
 		cb.box("cobble", Vector3(58.0, 0.12, 6.0), x(Vector3(-2, 0.0, -17.0)), 0.02)
 		cb.box("cobble", Vector3(6.0, 0.12, 30.0), x(Vector3(-17.0, 0.0, 6.0)), 0.02)
 		cb.box("concrete", Vector3(58.0, 0.2, 0.3), x(Vector3(-2, 0.06, -14.0)), 0.02)
+		await AnvilSites.pause(root)
 		node(cb, root, "Street", pw))
 	# The north row: two blocks of houses with an alley between.
 	steps.append(func() -> void:
@@ -1217,6 +1244,7 @@ static func _furnace_row(kit: AnvilEnv, root: Node3D, stage: int, restoration: f
 		rng.seed = 557 + v.seed_v
 		terrace_row(b, x(Vector3(-17.0, 0, -24.0)), 4, 6.0, rng, 2 if v.alt != 2 else 0)
 		terrace_row(b, x(Vector3(13.0, 0, -24.0)), 4 if v.alt != 1 else 3, 6.0, rng, -1 if v.alt != 3 else 1)
+		await AnvilSites.pause(root)
 		node(b, root, "RowNorth", pw))
 	# The west row facing the lane, the canteen on the east side of the square.
 	steps.append(func() -> void:
@@ -1225,12 +1253,14 @@ static func _furnace_row(kit: AnvilEnv, root: Node3D, stage: int, restoration: f
 		rng.seed = 558 + v.seed_v
 		terrace_row(b, x(Vector3(-25.0, 0, 9.0), Vector3(0, 90, 0)), 5 if v.alt != 2 else 4, 6.0, rng, 3)
 		canteen(b, root, x(Vector3(26.0, 0, 2.0), Vector3(0, -90, 0)), "CANTEEN")
+		await AnvilSites.pause(root)
 		node(b, root, "RowWest", pw))
 	# The square: the anvil monument, benches, lamps, a washing line, a tree pit or two.
 	steps.append(func() -> void:
 		var b := _b(stage, 559 + v.seed_v, pal)
 		anvil_monument(b, x(Vector3(13.5, 0, -13.5), Vector3(0, -45, 0)))
 		for k: int in 3:
+			await AnvilSites.pause(root)
 			var bp: Vector3 = [Vector3(17, 0, -9), Vector3(9, 0, -17.8), Vector3(18.5, 0, 11)][k]
 			b.box("paint:accent" if st != "broken" else "rusty", Vector3(2.0, 0.12, 0.6), x(bp + Vector3(0, 0.5, 0), Vector3(0, 45 * k, 0)), 0.03)
 			for sx: float in [-0.8, 0.8]:
@@ -1251,13 +1281,14 @@ static func _furnace_row(kit: AnvilEnv, root: Node3D, stage: int, restoration: f
 			for k3: int in 3:
 				_planter_line(b, x(Vector3(-4.0 + k3 * 8.0, 0, -13.2)), 3.0)
 			_planter_line(b, x(Vector3(19.5, 0, -4.0), Vector3(0, 90, 0)), 3.6)
+		await AnvilSites.pause(root)
 		node(b, root, "Square", pw))
 	steps.append(func() -> void:
-		AnvilKit.building(root, "tank_farm", stage, 560, pal, Vector3(30, 0, -26), -20.0 + v.alt * 25.0, 0.9)
+		await AnvilKit.building_async(root, "tank_farm", stage, 560, pal, Vector3(30, 0, -26), -20.0 + v.alt * 25.0, 0.9)
 		if stage >= 3:
-			AnvilKit.building(root, "dome", stage, 561, _pal(AnvilKit.HABITAT, v), Vector3(6, 0, 32), 200.0, 0.95)
+			await AnvilKit.building_async(root, "dome", stage, 561, _pal(AnvilKit.HABITAT, v), Vector3(6, 0, 32), 200.0, 0.95)
 		if stage >= 4:
-			AnvilKit.building(root, "greenhouse", stage, 562, _pal(AnvilKit.HABITAT, v), Vector3(-12, 0, 32), 180.0, 0.9)
+			await AnvilKit.building_async(root, "greenhouse", stage, 562, _pal(AnvilKit.HABITAT, v), Vector3(-12, 0, 32), 180.0, 0.9)
 		var sb := Batch.new()
 		sb.add(AnvilProps.slag_mesh(563), Transform3D(Basis(Vector3.UP, 0.7) * Basis.from_scale(Vector3(7.0, 3.2, 5.5)), Vector3(36, -0.2, -8)), kit.slag_mat)
 		sb.flush(root))
@@ -1380,13 +1411,14 @@ static func _ore_dock(kit: AnvilEnv, root: Node3D, stage: int, restoration: floa
 	var wet: bool = r > 0.45
 	var steps: Array[Callable] = []
 	steps.append(func() -> void:
-		_ground(kit, root, stage, 666, Vector2(24, 20), Vector3(0, 0, 2)))
+		await _ground(kit, root, stage, 666, Vector2(24, 20), Vector3(0, 0, 2)))
 	# The canal: quay walls with copings and bollards, the bed (silt, or water when restored),
 	# stairs down at both ends.
 	steps.append(func() -> void:
 		var b := _b(stage, 667 + v.seed_v, pal)
 		var len_: float = 88.0
 		for sz: float in [-1.0, 1.0]:
+			await AnvilSites.pause(root)
 			var wz: float = zc + sz * (cw * 0.5 + 0.5)
 			b.box("concrete", Vector3(len_, 1.6, 1.0), x(Vector3(0, 0.8, wz)), 0.04)
 			b.box("concrete", Vector3(len_ + 0.2, 0.25, 1.4), x(Vector3(0, 1.72, wz)), 0.04)
@@ -1396,25 +1428,30 @@ static func _ore_dock(kit: AnvilEnv, root: Node3D, stage: int, restoration: floa
 				b.add("trim:warm", KitMesh.bevel_box(Vector3(len_ - 1.0, 0.04, 0.04), 0.01), x(Vector3(0, 1.7, wz - sz * 0.72)))
 		var wy: float = 1.05 if wet else 0.35
 		b.box("water", Vector3(len_, 0.1, cw + 0.2), x(Vector3(0, wy, zc)), 0.01)
+		await AnvilSites.pause(root)
 		node(b, root, "Canal", pw))
 	# Barges: stranded and listing on the silt when ruined, afloat when restored, one a garden.
 	steps.append(func() -> void:
 		var b := _b(stage, 668 + v.seed_v, pal)
 		var bx: Array = [-24.0, 4.0, 26.0] if v.alt % 2 == 0 else [-16.0, 14.0]
 		for k: int in bx.size():
+			await AnvilSites.pause(root)
 			var fy: float = -0.2 if wet else 0.1
 			var roll: float = 0.0 if wet else [0.12, -0.07, 0.04][k % 3]
 			var key: String = "rusty" if st == "broken" and k % 2 == 0 else "paint:accent"
 			barge(b, Transform3D(Basis(Vector3.RIGHT, roll) * Basis(Vector3.UP, 0.02 * (k - 1)), Vector3(bx[k], fy, zc + (0.8 if k % 2 else -0.8))), st == "restored" and k == 1, key)
+		await AnvilSites.pause(root)
 		node(b, root, "Barges", pw))
 	# The ship loader on the south quay, hoppers along a conveyor, the bucket wheel on its pile.
 	steps.append(func() -> void:
 		var b := _b(stage, 669 + v.seed_v, pal)
 		var lx: float = -6.0 if v.alt != 2 else 12.0
 		for sx: float in [-2.6, 2.6]:
+			await AnvilSites.pause(root)
 			b.box("steel", Vector3(0.2, 0.16, 40.0), x(Vector3(lx + sx, 0.08, -19.0), Vector3(0, 90, 0)), 0.02)
 		ship_loader(b, x(Vector3(lx, 0, -19.0)), 9.0)
 		for k: int in 3:
+			await AnvilSites.pause(root)
 			hopper(b, x(Vector3(16.0 + k * 8.0, 0, -15.5)))
 		AnvilKit.truss(b, Vector3(14.0, 0, -18.5), Vector3(40.0, 0, -18.5), 9.5)
 		AnvilKit.truss(b, Vector3(lx + 3.0, 0, -16.0), Vector3(13.0, 0, -16.0), 6.5)
@@ -1423,21 +1460,24 @@ static func _ore_dock(kit: AnvilEnv, root: Node3D, stage: int, restoration: floa
 		if st == "restored":
 			for k2: int in 3:
 				_planter_line(b, x(Vector3(-30.0 + k2 * 12.0, 0, -22.4)), 4.0)
+		await AnvilSites.pause(root)
 		node(b, root, "Dock", pw))
 	# Ore stockpiles: long ridges under the reclaimer and by the hoppers.
 	steps.append(func() -> void:
 		var sb := Batch.new()
 		var left: float = 1.0 - clampf(r * 0.9, 0.0, 0.7)
 		for k: int in 4:
+			await AnvilSites.pause(root)
 			var p := Vector3(-34.0 + k * 6.5, -0.3, 22.0 + (k % 2) * 1.5)
 			sb.add(AnvilProps.slag_mesh(670 + k), Transform3D(Basis(Vector3.UP, 0.1 * k) * Basis.from_scale(Vector3(5.5, 4.2 * left, 6.0)), p), kit.mat("ore") if k % 2 == 0 else kit.mat("rust"))
 		for k2: int in 2:
+			await AnvilSites.pause(root)
 			sb.add(AnvilProps.slag_mesh(680 + k2), Transform3D(Basis(Vector3.UP, 1.4) * Basis.from_scale(Vector3(4.0, 3.0 * left, 5.0)), Vector3(28.0 + k2 * 7.0, -0.3, 2.0)), kit.mat("rust"))
 		sb.flush(root)
-		AnvilKit.building(root, "machine_housing", stage, 671, pal, Vector3(34, 0, 18), -100.0, 1.1)
-		AnvilKit.building(root, "module_small", stage, 672, _pal(AnvilKit.HABITAT, v), Vector3(-34, 0, -8), 80.0, 1.05)
+		await AnvilKit.building_async(root, "machine_housing", stage, 671, pal, Vector3(34, 0, 18), -100.0, 1.1)
+		await AnvilKit.building_async(root, "module_small", stage, 672, _pal(AnvilKit.HABITAT, v), Vector3(-34, 0, -8), 80.0, 1.05)
 		if stage >= 3:
-			AnvilKit.building(root, "dome", stage, 673, _pal(AnvilKit.HABITAT, v), Vector3(10, 0, 32), 180.0, 1.0)
+			await AnvilKit.building_async(root, "dome", stage, 673, _pal(AnvilKit.HABITAT, v), Vector3(10, 0, 32), 180.0, 1.0)
 		if stage >= 4:
 			AnvilSites.turbine(root, stage, Vector3(38, 0, -40), 1.5, 7))
 	steps.append_array(_dressing(kit, root, stage, r, 66))

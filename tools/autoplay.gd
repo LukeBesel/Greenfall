@@ -342,7 +342,7 @@ func update(delta: float) -> void:
 		_escape_t -= delta
 		_move = _escape_dir
 		return
-	if not (_do_tin(p) or _do_bench(p) or _do_shard(p) or _do_dump(p) or _do_deliver(p) or _do_pickup(p) or _do_dig(p) or _do_pet(p) or _do_garden(p)):
+	if not (_do_tin(p) or _do_bridge(p) or _do_bench(p) or _do_shard(p) or _do_dump(p) or _do_deliver(p) or _do_pickup(p) or _do_dig(p) or _do_pet(p) or _do_garden(p)):
 		_do_clean(p)
 	_watch_stuck(p, delta)
 
@@ -529,6 +529,42 @@ func _do_tin(p: Patch) -> bool:
 	if fs.near_tin(p.global_position) and _cooldown <= 0.0:
 		_interact = true
 		_cooldown = 1.0
+	return true
+
+
+## [todo-guide] The Wend Bridge (planet/bellford): the card's step "Repair the Wend Bridge" waits
+## for E at the bridge's west end. The bot never went there, so every autoplay run (and the guide
+## check, tools/check_guide.sh) stood on that card for the rest of the run. Walk to the controls
+## the beam marks and use them as soon as the west bank is clean and the Parts are there.
+var _bridge_t: float = 0.0
+
+
+func _do_bridge(p: Patch) -> bool:
+	if not Bellford.active() or Bellford.bridge_fixed() or Bellford.inst.bridge == null:
+		return false
+	var ob: Objectives = world.get("objectives") as Objectives
+	if ob == null or str(ob.current().get("id", "")) != "wend_repair":
+		return false
+	var b: Bellford = Bellford.inst
+	if float(b.shares["west"]) < b.west_needed() or not GameState.can_afford_all(b.cost()):
+		return false
+	if _bridge_t > 0.0:
+		_bridge_t -= _dt
+		return false
+	var at: Vector3 = Bellford.repair_spot()
+	if p.global_position.distance_to(at) < 3.0:
+		b.use()
+		_event("bridge", {"fixed": Bellford.bridge_fixed()})
+		if not Bellford.bridge_fixed():
+			_bridge_t = 20.0
+		return true
+	if _task != "bridge":
+		_set_task("bridge")
+	_go(p, at, 2.0)
+	if _task_t > 90.0:
+		print("[Autoplay] %.1f min  could not reach the bridge controls (%.0f m left)" % [_now() / 60.0, p.global_position.distance_to(at)])
+		_bridge_t = 60.0
+		_task_t = 0.0
 	return true
 
 
@@ -1354,6 +1390,9 @@ func _arc(p: Patch) -> bool:
 	var arc_turn: bool = _saving_arc  # the card asks for a hub or a rocket tier (_card_cost -> _arc_cost)
 	var ck: String = _card_key()
 	var want_hub: bool = ck in HUB_KEYS
+	if _optional_hop(os_, d):  # Ochre 10%/25%: the card says "Fly to new bases", a player takes that trip
+		want_hub = true
+		arc_turn = true
 	if os_.rocket_unlocked() and (ck == "rocket_tier" or (want_hub and nf + 2 > RocketTiers.hub_limit())):
 		# The rocket's next tier (it reaches the next hub).
 		if _at_base(p) and RocketTiers.blocker() == "" and RocketTiers.upgrade():
@@ -1405,7 +1444,7 @@ func _arc(p: Patch) -> bool:
 			_stopping = true
 			_stop_run("ending played (one planet)")
 			return true
-	if str(d.get("key", "")) == "planets_landed" and Homeward.drive() >= 5 and SystemMap.launch_blocker(world, 1) != "" and not DevHooks.has("past-exit"):
+	if str(d.get("key", "")) in LAND_KEYS and Homeward.drive() >= 5 and SystemMap.launch_blocker(world, 1) != "" and not DevHooks.has("past-exit"):
 		# [v6pace] The drive is the planet's leave point. If the launch itself stays blocked (the next
 		# planet's reach, the rocket's state), say why and end the pacing run with its report.
 		if _now() - float(_report.get("drive_5_s", _now())) > 120.0:
@@ -1413,7 +1452,7 @@ func _arc(p: Patch) -> bool:
 			_stopping = true
 			_stop_run("drive-built")
 			return true
-	if str(d.get("key", "")) == "planets_landed" and Homeward.drive() >= 5 and SystemMap.launch_blocker(world, 1) == "":
+	if str(d.get("key", "")) in LAND_KEYS and Homeward.drive() >= 5 and SystemMap.launch_blocker(world, 1) == "":
 		_exit_done = true
 		_mark("planet_exit_s")
 		print("[arc] %.1f min  PLANET EXIT: launch onward  %s  earned=%.0f" % [_now() / 60.0, _planet_line(),
@@ -1425,6 +1464,12 @@ func _arc(p: Patch) -> bool:
 			HomewardDirector.launch_planet(world, 1)
 		return true
 	return false
+
+
+## [todo-guide] The goal after the drive is "Fly to another planet" (data/goals.json home_land_1,
+## key planets_visited; it was planets_landed). With only the old key the bot stood on that card for
+## the rest of every run (15+ min QUIET in the clarity log) instead of ending or launching.
+const LAND_KEYS: Array[String] = ["planets_landed", "planets_visited"]
 
 
 func _manage(p: Patch) -> void:
@@ -1955,6 +2000,16 @@ func _arc_cost() -> Dictionary:
 		_saving_arc = true
 		return Hub.far_cost(nf)
 	return {}
+
+
+## [guide] A planet-percent card whose advice is to fly on and wake more bases (Ochre's
+## ochre_power / ochre_exit; HubPurpose._card_says_it hands such a trip to the card). The trip is
+## optional for a player, but without it the bot cleaned 1% -> 10% by hand on one card for 40+ min.
+func _optional_hop(os_: OrbitSites, d: Dictionary) -> bool:
+	if os_.purpose == null or not (str(d.get("id", "")) in ["ochre_power", "ochre_exit"]):
+		return false
+	var pl: String = os_.purpose.planet
+	return not HubPlan.at_limit(pl) and HubPlan.next_site(pl) > 0
 
 
 ## The stats the card's hub steps read (data/objectives.json hub_fly_N, hub_wake_N).

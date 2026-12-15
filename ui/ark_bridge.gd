@@ -153,7 +153,8 @@ func _rebuild(gain: int = 0) -> void:
 		_heir_box.add_child(_heirloom_row(h))
 	var foot := HBoxContainer.new()
 	outer.add_child(foot)
-	var hint := UITheme.label(tr("Enter / A  choose      Esc / B  back"), 12, UITheme.MUTED)
+	var hint := UITheme.label("", 12, UITheme.MUTED)
+	Settings.bind_text(hint, func() -> String: return KeyText.device_words(tr("Enter / A  choose      Esc / B  back")))  # [keys]
 	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	foot.add_child(hint)
 	var back := Button.new()
