@@ -583,7 +583,9 @@ func _style_row(b: Button, it: Dictionary) -> void:
 	# [v3clear] Locked rows keep their name (the tag says what opens them); the goal's row has an
 	# amber tick on its left edge; rows you can't pay yet are a little dimmer.
 	var goal: bool = str(it["id"]) == _goal and not locked and st != "done"
-	nm.text = str(it.get("name", ""))
+	# [GF-156] Owner's reference: a locked row is "?" (the tag beside it says what opens it, and
+	# selecting it still names it in the detail panel).
+	nm.text = "?" if locked else str(it.get("name", ""))
 	_fit_name(nm)  # [v6screens]
 	nm.add_theme_color_override("font_color", ink if on or locked or st != "short" else Color(MachineKit.CREAM, 0.8))
 	var mx: int = int(it.get("max", 0))

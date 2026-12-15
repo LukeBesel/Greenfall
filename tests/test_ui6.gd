@@ -45,7 +45,8 @@ func test_list_detail_rows_categories_and_locked_rows() -> void:
 	ld.set_category("b")
 	assert_eq(ld._rows.size(), 2)
 	var parts: Array = (ld._rows["l0"] as Button).get_meta("parts")
-	assert_eq((parts[1] as Label).text, "Secret", "[v3clear] locked rows keep their name (the detail says what unlocks them)")
+	assert_eq((parts[1] as Label).text, "?", "[GF-156] a locked row is a \"?\" in the list (owner's reference)")
+	assert_eq(ld._d_name.text, "Secret", "selected, the detail still names it and says what unlocks it")
 	assert_false(ld._d_btn.visible, "no action on a locked row")
 	await get_tree().process_frame  # the previous category's controls are queued for deletion
 
