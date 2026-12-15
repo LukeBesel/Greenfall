@@ -108,6 +108,8 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 - GF-017 · Verdance supersedes the early brief. `test_planets_gate.gd` checks 14% and 15% exactly. The [round trip](qa/round_trip.md) blocked a built rocket at 14.000% and allowed 15.005% after six towns. Ochre required 1,375 of 5,499 cells for the next world.
 - GF-018 · `test_remote_progress.gd` checks the actual arrival credit against the map while playing elsewhere. `test_offline_gone.gd` checks old saves and identical state after a clock change. Work away from the active world accrues from play time.
 - GF-019 · The eleven tests for planet money in `test_planet_money.gd` check names, icons and the balance. A [saved round trip](qa/campaign_parts.md) kept Glass and cubes separate and carried the same Parts balance across both worlds.
+- GF-022 · `--walk-planets --walk-planets-all` (158 PASS) plays each planet's own restored beat and keeps Mk VII shut with Anvil clean and the rest at a quarter (system 19%). `--hop-skip --walk-homecoming --save-dir` (PR 126) restores all five, buys Mk VII, plays the reunion and credits, then Continue after credits brings no replay.
+- GF-024 · The Verdance globe log reads 10 hubs, nearest hub mean 1,616 m and minimum 1,105 m apart on an 11.6 km circumference. `--walk-stations=all --hop-skip` takes the rocket to every base and passed all 145 checks.
 - GF-021 · `test_bot_fabricator.gd` checks the arrival supplies and carried upgrade levels for later planets. Crew pickup and travel improvements apply once per worker while local and away. The third planet opens automated construction.
 - GF-023 · `test_story_arc.gd` checks what all five worlds give, WREN’s spoken progress, the full 10 fuel and 10 power requirement, and the separate requirement to finish every restoration before heading home.
 - GF-028 · `test_system_map.gd` checks the initial globe, sequential discovery and hidden destinations, including cycling the selection. `test_planets_gate.gd` checks the full order and return access.
@@ -178,12 +180,12 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 - [x] [GF-019](reference/lucas_dec11.txt#L26) Each planet has its own money: Cubes, Glass, Salt, Ice, Ingots. Parts are shared.
 - [ ] [GF-020](reference/lucas_dec11.txt#L27) You can't 100% a planet until you bring tools from later planets (Deep Drill from Ochre, Tide Pump from Tidewell, Cryo Beacon from Rime, Heat Core from Anvil). Gated areas say what they need, so you come back later with new toys.
 - [x] [GF-021](reference/lucas_dec11.txt#L28) Each later planet unlocks more and speeds things up; Tidewell brings the Bot Fabricator so fleets grow into "tons of bots".
-- [ ] [GF-022](reference/lucas_dec11.txt#L29) Each planet has its own finish moment at 100%. The real ending (the rocket home) plays only when all five are fully clean.
+- [x] [GF-022](reference/lucas_dec11.txt#L29) Each planet has its own finish moment at 100%. The real ending (the rocket home) plays only when all five are fully clean.
 - [x] [GF-023](reference/lucas_dec11.txt#L30) Story reason: across the planets you gather enough fuel and power to make it home.
 
 #### Bases and getting around
 
-- [ ] [GF-024](reference/lucas_dec11.txt#L32) Bases are far apart on the globe, so you need the rocket to travel between them on the same planet.
+- [x] [GF-024](reference/lucas_dec11.txt#L32) Bases are far apart on the globe, so you need the rocket to travel between them on the same planet.
 - [ ] [GF-025](reference/lucas_dec11.txt#L33) Travel: a speed boost, a buyable vehicle later, and the rocket between bases. No vehicle at the start.
 - [ ] [GF-026](reference/lucas_dec11.txt#L34) The ship never flies through buildings (rise straight up, float down), and never flies backwards.
 - [ ] [GF-027](reference/lucas_dec11.txt#L35) Real day and night sides of the planet.
