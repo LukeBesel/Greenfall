@@ -56,7 +56,7 @@ func test_what_fits_before_the_bridge() -> void:
 	var bridge := float(Gates.bridge_cost().get("parts", 0.0))
 	assert_eq(bridge, 25.0)
 	var fits := {}
-	# 2,150 cubes: what a first-driver player holds 20 minutes after the second Scoopie (F013).
+	# 2,150 cubes: an example budget, about 20 minutes of income with a driver (F013).
 	for row: Dictionary in Gates.before_bridge(2150.0, 65.0):
 		fits[row.id] = row.fits
 	for id: String in ["scoop_speed", "multi_lock", "compartment_size", "carry_stack", "compactor_pressure", "lift_strength",
