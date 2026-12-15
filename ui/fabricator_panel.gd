@@ -162,7 +162,7 @@ func refresh() -> void:
 	_now.modulate.a = 1.0 if _now.text != "" else 0.0
 	_bar.dim = not making
 	_bar.queue_redraw()
-	_status.text = tr("Fleet %d / %d") % [fab.fleet_size(), fab.cap]
+	_status.text = tr("Robots %d / %d") % [fab.fleet_size(), fab.cap]
 	var shown: String = cur
 	if shown == "":
 		var nx: Array[String] = fab.upcoming(1)

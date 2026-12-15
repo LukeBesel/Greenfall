@@ -909,8 +909,8 @@ func _show_detail(it: Dictionary) -> void:
 		_d_req.text = tr("REQUIRES   %s") % req
 		_d_req.add_theme_color_override("font_color", MachineKit.RED if st == "short" else MachineKit.MUTED)
 	else:
-		_d_req.text = need  # [v3clear] [v9d] the one blocking need
-		_d_req.add_theme_color_override("font_color", MachineKit.RED)
+		_d_req.text = tr("You can buy this now.") if st == "ready" else need  # [v3clear] [v9d] the one blocking need
+		_d_req.add_theme_color_override("font_color", MachineKit.OLIVE if st == "ready" else MachineKit.RED)
 	var says_why: bool = action != "" and not locked and st == "short" and why != "" and why.length() <= 34
 	_d_req.visible = _d_req.text != "" and not (says_why and why == need)
 	_d_btn.visible = action != "" and not locked

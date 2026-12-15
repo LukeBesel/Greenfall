@@ -16,7 +16,7 @@ const SMALL_SIZE: int = 15
 const BTN_SIZE: int = 19
 const BTN_H: float = 50.0
 const CARD_BG: Color = MachineKit.STEEL_DOWN
-const SHORT: Color = MachineKit.RED
+const SHORT: Color = Color("#ee8f7a")  # [machines] MachineKit.RED, lifted so it reads on the HUD halo too (test_contrast)
 const CYAN: Color = MachineKit.MUTED
 
 
