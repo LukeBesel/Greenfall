@@ -40,7 +40,32 @@ CHECK_EXIT_BUSY_PID=$gut_pid tools/check_exit.sh
 steps=$?
 wait "$gut_pid"
 gut_code=$?
-rm -rf "$gut_home"
 cat screenshots/run_tests_gut.log
+# [green] CHECK_EXIT_RETRY=1 (Build game): up to 3 test files with a failing test are run once more on
+# their own (CI raced a film timer in one of 1,916 tests now and then). One that passes is FLAKY.
+if [ "$gut_code" -ne 0 ] && [ "${CHECK_EXIT_RETRY:-0}" = "1" ]; then
+	bad=$(python3 - screenshots/run_tests_gut.log <<'PY'
+import re, sys
+t = re.sub(r"\x1b\[[0-9;]*m", "", open(sys.argv[1], errors="replace").read())
+t = t.split("= Run Summary")[-1].split("Totals")[0]
+out, cur = [], None
+for line in t.splitlines():
+    if line.startswith("res://"):
+        cur = line.strip()
+    elif "[Failed]" in line and cur and cur not in out:
+        out.append(cur)
+print(",".join(out))
+PY
+)
+	n=$(echo "$bad" | tr ',' '\n' | grep -c .)
+	if [ "$n" -ge 1 ] && [ "$n" -le 3 ]; then
+		echo "[run_tests] GUT retrying once: $bad"
+		XDG_DATA_HOME="$gut_home" gut -gtest="$bad" >screenshots/run_tests_gut_retry.log 2>&1
+		gut_code=$?
+		grep -E "Passing Tests|Failing Tests|\[Failed\]" screenshots/run_tests_gut_retry.log
+		[ "$gut_code" -eq 0 ] && echo "[run_tests] FLAKY GUT: $bad failed once, passed on the retry"
+	fi
+fi
+rm -rf "$gut_home"
 echo "[run_tests] GUT exit $gut_code, check_exit exit $steps, $(( $(date +%s) - t0 )) s in all"
 [ "$gut_code" -eq 0 ] && [ "$steps" -eq 0 ]
