@@ -2502,8 +2502,8 @@ msgid "Your crew can clean and burn bales without you."
 msgstr "Dein Team räumt auf und verbrennt Ballen, auch ohne dich."
 
 #: story/objectives.gd:794 data/objectives.json:objectives[haul].desc
-msgid "A Haul Bug from the Bot Bay can carry your bales to be burned too."
-msgstr "Ein Haul Bug aus der Bot-Bucht kann deine Ballen auch zum Verbrennen bringen."
+msgid "A Haul Bug from the Bot Bay can take your bales to burn."
+msgstr "Ein Haul Bug aus der Bot-Bucht kann deine Ballen zum Verbrennen bringen."
 
 #: story/objectives.gd:806 story/objectives.gd:817 story/objectives.gd:821
 msgid "Incinerate bales at the scale while your crew cleans."
@@ -14191,7 +14191,7 @@ msgid "Keep cleaning. WREN is looking for Haul Bug plans."
 msgstr "Räum weiter auf. WREN sucht nach Plänen für den Haul Bug."
 
 #: data/objectives.json:objectives[haul].lines
-msgid "Build a Haul Bug. It carries bales to be burned while we are away."
+msgid "Build a Haul Bug. It takes bales to burn while we are away."
 msgstr "Bau einen Haul Bug. Er bringt Ballen zum Verbrennen, während wir weg sind."
 
 #: data/objectives.json:objectives[base2].text
@@ -20090,6 +20090,15 @@ msgstr "Räum 30% von Tidewell auf"
 #: data/chains/tidewell.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewell auf 30%"
+
+#~ msgid "A Haul Bug from the Bot Bay can take your bales to burn too."
+#~ msgstr "Ein Haul Bug aus der Bot-Bucht kann deine Ballen auch zum Verbrennen bringen."
+
+#~ msgid "A Haul Bug from the Bot Bay can carry your bales to be burned too."
+#~ msgstr "Ein Haul Bug aus der Bot-Bucht kann deine Ballen auch zum Verbrennen bringen."
+
+#~ msgid "Build a Haul Bug. It carries bales to be burned while we are away."
+#~ msgstr "Bau einen Haul Bug. Er bringt Ballen zum Verbrennen, während wir weg sind."
 
 #~ msgid "Outpost %d: %s. Bales sell for +%d%% here; robots crossing the pad get a speed charge."
 #~ msgstr "Außenposten %d: %s. Ballen bringen hier +%d%%; Roboter über der Plattform bekommen einen Tempo-Schub."

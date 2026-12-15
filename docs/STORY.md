@@ -34,7 +34,7 @@ rocket fails.
 
 | Chapter | Place | What happens | What WREN gives it |
 |---|---|---|---|
-| 1. The crash yard | Bellford, near bank (Landing Yard) | Lumi wakes beside an old cleaning base in a river city the size of a real town. Bin, chest, Baler, signal tower, Glim. | Silent until the tower; then "Lumi. There you are." |
+| 1. The crash yard | Bellford, near bank (Landing Yard) | Lumi wakes beside an old cleaning base in a river city the size of a real town. Bin, chest, Baler, signal tower, Juno (internal key `glim`). | Silent until the tower; then "Lumi. There you are." |
 | 2. The first crew | Bellford, near bank | Bot Bay and the first robots. Street by street through the near bank: houses, a school, the diner, the Parts inside them. | The near bank stops being a ruin and becomes a neighbourhood. |
 | 3. The bridge | The Wend lift bridge | A trash jam has locked the lift bridge for three hundred years. Clear it, repair the lift, lower it. Robots can cross. | "Nobody has crossed this bridge in three hundred years. Go on. I am watching." |
 | 4. The far bank | Bellford, far bank | Wake the far bank's base, build its crew, clean it. Enough Parts for a rocket. | Lumi builds the rocket he thinks will take him home. |
@@ -123,9 +123,9 @@ clean is how the player moves on; coming back to finish it is how the story ends
 
 ## Voice
 
-**WREN** (the Cradle's mind): three hundred years awake, tired, kind, dry, precise. Short whole
+**WREN** (the Cradle's mind, "he"; on every planet silent until that planet's own signal tower): three hundred years awake, tired, kind, dry, precise. Short whole
 sentences, few contractions. Warmth comes from one noticed detail, never from saying warm things.
-She never repeats the card and never explains buttons; she says what a moment means. A little dry
+He never repeats the card and never explains buttons; he says what a moment means. A little dry
 humour when it is true. No exclamation marks.
 
 - Yes: "Lumi. There you are." / "The high score is mine. I had a lot of time." / "Sit by the fire a

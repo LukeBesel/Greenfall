@@ -791,7 +791,7 @@ func _first_crew_card(def: Dictionary) -> Dictionary:
 		if fleet.can_build("haulbug"):
 			var offer := def.duplicate()
 			offer["_haul_offer"] = true
-			offer["desc"] = tr("A Haul Bug from the Bot Bay can carry your bales to be burned too.")
+			offer["desc"] = tr("A Haul Bug from the Bot Bay can take your bales to burn.")
 			return offer
 		# Keep the optional driver's quote off the ten-block progress bar.
 		# A manual scan can help with the final Parts before the hire step.

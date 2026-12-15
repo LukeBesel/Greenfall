@@ -415,7 +415,7 @@ func test_the_optional_hire_is_readable_after_continue_without_stealing_the_clea
 	var offer := ob.current()
 	assert_true(offer.get("_haul_offer", false))
 	assert_true(ObjectiveCard.why_stays(ob, offer))
-	assert_eq(Objectives.texts(offer)[1], tr("A Haul Bug from the Bot Bay can carry your bales to be burned too."))
+	assert_eq(Objectives.texts(offer)[1], tr("A Haul Bug from the Bot Bay can take your bales to burn."))
 	assert_eq(ob.step_target(offer).to, "hex")
 	assert_true(ob.step_price().is_empty())
 	assert_eq(ob.value_of(offer), 5.0)
@@ -526,7 +526,7 @@ func test_tip_waits_for_free_hands_and_speaks_once_without_changing_the_goal() -
 		var line := guide.tick(0.36, yard)
 		if not line.is_empty():
 			heard.append(line)
-	assert_eq(heard, [tr("A Haul Bug from the Bot Bay can carry your bales to be burned too.")])
+	assert_eq(heard, [tr("A Haul Bug from the Bot Bay can take your bales to burn.")])
 	assert_true(GameState.flags.glim_guide.has("hex10/haul"))
 	assert_eq(bar._cur.get("guide"), "hex10/haul")
 	EventBus.robot_built.emit("Crewmate")

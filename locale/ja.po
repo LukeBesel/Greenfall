@@ -2493,8 +2493,8 @@ msgid "Your crew can clean and burn bales without you."
 msgstr "君がいなくても、仲間が掃除してベールを燃やしてくれる。"
 
 #: story/objectives.gd:794 data/objectives.json:objectives[haul].desc
-msgid "A Haul Bug from the Bot Bay can carry your bales to be burned too."
-msgstr "ボットベイで作ったHaul Bugは、君のベールも運んで燃やしてくれるよ。"
+msgid "A Haul Bug from the Bot Bay can take your bales to burn."
+msgstr "ボットベイで作ったHaul Bugは、君のベールを運んで燃やしてくれるよ。"
 
 #: story/objectives.gd:806 story/objectives.gd:817 story/objectives.gd:821
 msgid "Incinerate bales at the scale while your crew cleans."
@@ -14163,7 +14163,7 @@ msgid "Keep cleaning. WREN is looking for Haul Bug plans."
 msgstr "掃除を続けよう。WREN が Haul Bug の設計図を探している。"
 
 #: data/objectives.json:objectives[haul].lines
-msgid "Build a Haul Bug. It carries bales to be burned while we are away."
+msgid "Build a Haul Bug. It takes bales to burn while we are away."
 msgstr "Haul Bugを作ろう。留守のあいだ、ベールを運んで燃やしてくれる。"
 
 #: data/objectives.json:objectives[base2].text
@@ -20062,6 +20062,15 @@ msgstr "Tidewellの30%を片づける"
 #: data/chains/tidewell.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewellを30%に"
+
+#~ msgid "A Haul Bug from the Bot Bay can take your bales to burn too."
+#~ msgstr "ボットベイで作ったHaul Bugは、君のベールも運んで燃やしてくれるよ。"
+
+#~ msgid "A Haul Bug from the Bot Bay can carry your bales to be burned too."
+#~ msgstr "ボットベイで作ったHaul Bugは、君のベールも運んで燃やしてくれるよ。"
+
+#~ msgid "Build a Haul Bug. It carries bales to be burned while we are away."
+#~ msgstr "Haul Bugを作ろう。留守のあいだ、ベールを運んで燃やしてくれる。"
 
 #~ msgid "Outpost %d: %s. Bales sell for +%d%% here; robots crossing the pad get a speed charge."
 #~ msgstr "前哨基地 %d：%s。ここではベールが +%d%% で売れる。パッドを通るロボットはスピードがチャージされる。"

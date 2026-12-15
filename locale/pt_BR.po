@@ -2502,8 +2502,8 @@ msgid "Your crew can clean and burn bales without you."
 msgstr "Sua equipe já pode limpar e queimar fardos sem você."
 
 #: story/objectives.gd:794 data/objectives.json:objectives[haul].desc
-msgid "A Haul Bug from the Bot Bay can carry your bales to be burned too."
-msgstr "Um Haul Bug da Baia de robôs também pode levar seus fardos para queimar."
+msgid "A Haul Bug from the Bot Bay can take your bales to burn."
+msgstr "Um Haul Bug da Baia de robôs pode levar seus fardos para queimar."
 
 #: story/objectives.gd:806 story/objectives.gd:817 story/objectives.gd:821
 msgid "Incinerate bales at the scale while your crew cleans."
@@ -14191,7 +14191,7 @@ msgid "Keep cleaning. WREN is looking for Haul Bug plans."
 msgstr "Continue limpando. A WREN está procurando os planos do Haul Bug."
 
 #: data/objectives.json:objectives[haul].lines
-msgid "Build a Haul Bug. It carries bales to be burned while we are away."
+msgid "Build a Haul Bug. It takes bales to burn while we are away."
 msgstr "Construa um Haul Bug. Ele leva fardos para queimar enquanto estamos fora."
 
 #: data/objectives.json:objectives[base2].text
@@ -20090,6 +20090,15 @@ msgstr "Limpe 30% de Tidewell"
 #: data/chains/tidewell.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewell a 30%"
+
+#~ msgid "A Haul Bug from the Bot Bay can take your bales to burn too."
+#~ msgstr "Um Haul Bug da Baia de robôs também pode levar seus fardos para queimar."
+
+#~ msgid "A Haul Bug from the Bot Bay can carry your bales to be burned too."
+#~ msgstr "Um Haul Bug da Baia de robôs também pode levar seus fardos para queimar."
+
+#~ msgid "Build a Haul Bug. It carries bales to be burned while we are away."
+#~ msgstr "Construa um Haul Bug. Ele leva fardos para queimar enquanto estamos fora."
 
 #~ msgid "Outpost %d: %s. Bales sell for +%d%% here; robots crossing the pad get a speed charge."
 #~ msgstr "Posto avançado %d: %s. Fardos valem +%d%% aqui; robôs que passam pela plataforma ganham um impulso de velocidade."

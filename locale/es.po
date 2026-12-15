@@ -2502,8 +2502,8 @@ msgid "Your crew can clean and burn bales without you."
 msgstr "Tu equipo ya puede limpiar y quemar pacas sin ti."
 
 #: story/objectives.gd:794 data/objectives.json:objectives[haul].desc
-msgid "A Haul Bug from the Bot Bay can carry your bales to be burned too."
-msgstr "Un Haul Bug de la Bahía de robots también puede llevar tus pacas a quemar."
+msgid "A Haul Bug from the Bot Bay can take your bales to burn."
+msgstr "Un Haul Bug de la Bahía de robots puede llevar tus pacas a quemar."
 
 #: story/objectives.gd:806 story/objectives.gd:817 story/objectives.gd:821
 msgid "Incinerate bales at the scale while your crew cleans."
@@ -14191,7 +14191,7 @@ msgid "Keep cleaning. WREN is looking for Haul Bug plans."
 msgstr "Sigue limpiando. WREN está buscando los planos del Haul Bug."
 
 #: data/objectives.json:objectives[haul].lines
-msgid "Build a Haul Bug. It carries bales to be burned while we are away."
+msgid "Build a Haul Bug. It takes bales to burn while we are away."
 msgstr "Construye un Haul Bug. Lleva las pacas a quemar mientras estamos fuera."
 
 #: data/objectives.json:objectives[base2].text
@@ -20090,6 +20090,15 @@ msgstr "Limpia el 30% de Tidewell"
 #: data/chains/tidewell.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewell al 30%"
+
+#~ msgid "A Haul Bug from the Bot Bay can take your bales to burn too."
+#~ msgstr "Un Haul Bug de la Bahía de robots también puede llevar tus pacas a quemar."
+
+#~ msgid "A Haul Bug from the Bot Bay can carry your bales to be burned too."
+#~ msgstr "Un Haul Bug de la Bahía de robots también puede llevar tus pacas a quemar."
+
+#~ msgid "Build a Haul Bug. It carries bales to be burned while we are away."
+#~ msgstr "Construye un Haul Bug. Lleva las pacas a quemar mientras estamos fuera."
 
 #~ msgid "Outpost %d: %s. Bales sell for +%d%% here; robots crossing the pad get a speed charge."
 #~ msgstr "Puesto avanzado %d: %s. Las pacas se venden un +%d%% aquí; los robots que cruzan la plataforma reciben un impulso de velocidad."

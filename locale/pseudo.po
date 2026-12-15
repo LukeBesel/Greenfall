@@ -2499,8 +2499,8 @@ msgid "Your crew can clean and burn bales without you."
 msgstr "[Ýôûŕ çŕéŵ çàñ çļéàñ àñð bûŕñ bàļéš ŵîţĥôûţ ýôû. ~~~~~~~~~~~~~]"
 
 #: story/objectives.gd:794 data/objectives.json:objectives[haul].desc
-msgid "A Haul Bug from the Bot Bay can carry your bales to be burned too."
-msgstr "[À Ĥàûļ Bûĝ ƒŕôm ţĥé Bôţ Bàý çàñ çàŕŕý ýôûŕ bàļéš ţô bé bûŕñéð ţôô. ~~~~~~~~~~~~~~~~~~~~]"
+msgid "A Haul Bug from the Bot Bay can take your bales to burn."
+msgstr "[À Ĥàûļ Bûĝ ƒŕôm ţĥé Bôţ Bàý çàñ ţàķé ýôûŕ bàļéš ţô bûŕñ. ~~~~~~~~~~~~~~~~~]"
 
 #: story/objectives.gd:806 story/objectives.gd:817 story/objectives.gd:821
 msgid "Incinerate bales at the scale while your crew cleans."
@@ -14188,8 +14188,8 @@ msgid "Keep cleaning. WREN is looking for Haul Bug plans."
 msgstr "[Ķééþ çļéàñîñĝ. ŴŔÉÑ îš ļôôķîñĝ ƒôŕ Ĥàûļ Bûĝ þļàñš. ~~~~~~~~~~~~~~~]"
 
 #: data/objectives.json:objectives[haul].lines
-msgid "Build a Haul Bug. It carries bales to be burned while we are away."
-msgstr "[Bûîļð à Ĥàûļ Bûĝ. Îţ çàŕŕîéš bàļéš ţô bé bûŕñéð ŵĥîļé ŵé àŕé àŵàý. ~~~~~~~~~~~~~~~~~~~~]"
+msgid "Build a Haul Bug. It takes bales to burn while we are away."
+msgstr "[Bûîļð à Ĥàûļ Bûĝ. Îţ ţàķéš bàļéš ţô bûŕñ ŵĥîļé ŵé àŕé àŵàý. ~~~~~~~~~~~~~~~~~~]"
 
 #: data/objectives.json:objectives[base2].text
 msgid "Rebuild the base to level 2"

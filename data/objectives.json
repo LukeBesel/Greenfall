@@ -147,7 +147,7 @@
     {
       "id": "haul",
       "text": "Build a Haul Bug",
-      "desc": "A Haul Bug from the Bot Bay can carry your bales to be burned too.",
+      "desc": "A Haul Bug from the Bot Bay can take your bales to burn.",
       "hint": "Keep cleaning. WREN is looking for Haul Bug plans.",
       "sets_flag": "haul_requested",
       "wait_flag": "haul_rig",
@@ -155,7 +155,7 @@
       "key": "haulbug",
       "target": 1,
       "lines": [
-        "Build a Haul Bug. It carries bales to be burned while we are away."
+        "Build a Haul Bug. It takes bales to burn while we are away."
       ]
     },
     {

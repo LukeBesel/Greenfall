@@ -2488,7 +2488,7 @@ msgid "Your crew can clean and burn bales without you."
 msgstr ""
 
 #: story/objectives.gd:794 data/objectives.json:objectives[haul].desc
-msgid "A Haul Bug from the Bot Bay can carry your bales to be burned too."
+msgid "A Haul Bug from the Bot Bay can take your bales to burn."
 msgstr ""
 
 #: story/objectives.gd:806 story/objectives.gd:817 story/objectives.gd:821
@@ -14002,7 +14002,7 @@ msgid "Keep cleaning. WREN is looking for Haul Bug plans."
 msgstr ""
 
 #: data/objectives.json:objectives[haul].lines
-msgid "Build a Haul Bug. It carries bales to be burned while we are away."
+msgid "Build a Haul Bug. It takes bales to burn while we are away."
 msgstr ""
 
 #: data/objectives.json:objectives[base2].text
