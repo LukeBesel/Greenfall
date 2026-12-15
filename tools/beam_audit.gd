@@ -372,6 +372,19 @@ static func _judge(tag: String, card: String, exp: Dictionary) -> void:
 			return
 		var f: SphereField = so.globe.field
 		var h: int = f.hex_at(raw as Vector3)
+		# [green] The robots can finish the beam's hex in the moment before the look (CI, earn_100k):
+		# the beam moves on to the next dirty hex shortly after; give it up to 6 s to do so.
+		for k: int in 12:
+			if h < 0 or not f.is_clean(h):
+				break
+			await _wait(0.5)
+			raw = ob.waypoint_target()
+			shown = ob.waypoint.get("_target")
+			nb = _beams()
+			if raw == null:
+				_check(nb == 0, tag, "trash: no beam (the hex outline shows it; beams showing %d)" % nb)
+				return
+			h = f.hex_at(raw as Vector3)
 		var why: String = ""
 		if h < 0 or f.is_clean(h) or f.is_water(h) or f.hex_hub[h] != 0:
 			why = "not a dirty land hex (hex %d)" % h
