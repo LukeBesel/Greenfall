@@ -52,8 +52,13 @@ func _init() -> void:
 
 
 ## Builds (or rebuilds) the content and its collision.
+var _build_gen: int = 0  # [perf] a newer build() while an older one still waits on its colliders
+
+
 func build() -> void:
 	var t0: int = Time.get_ticks_msec()
+	_build_gen += 1
+	var gen: int = _build_gen
 	is_built = false
 	designed = PackedStringArray()
 	if content:
@@ -71,7 +76,15 @@ func build() -> void:
 			await (made as Node).made  # [v6qa] the site's own signal: dropped cleanly if the town is freed mid-build
 	content = holder
 	if not _has_own_bodies(holder):
-		body = collision_for(holder, self)
+		if BuildBudget.active() and is_inside_tree():
+			var sb: StaticBody3D = await collision_for_async(holder, self)  # [perf] a few shapes a slice (Ochre: 80-180 ms, Anvil: 200-390 ms in one frame)
+			if gen != _build_gen or not is_instance_valid(holder) or not is_inside_tree():
+				if is_instance_valid(sb):
+					sb.queue_free()  # a newer build() took over meanwhile
+				return
+			body = sb
+		else:
+			body = collision_for(holder, self)
 	_default_anchors()
 	build_ms = Time.get_ticks_msec() - t0
 	is_built = true
@@ -200,6 +213,89 @@ static func collision_for(root: Node3D, owner_node: Node3D) -> StaticBody3D:
 		cs.transform = _rel_xf(mi, owner_node, inv)
 		sb.add_child(cs)
 	return sb
+
+
+const CHUNK_FACES: int = 12000  # [perf] triangles per collider shape a slice (collision_for_async)
+
+
+## [perf] collision_for spread over frames under a BuildBudget: the same triangles on the same
+## body (big meshes as several shapes). The body is in the tree from the start (empty until the
+## shapes come).
+static func collision_for_async(root: Node3D, owner_node: Node3D) -> StaticBody3D:
+	var sb := StaticBody3D.new()
+	sb.name = "SiteBody"
+	sb.collision_layer = 1
+	sb.collision_mask = 0
+	owner_node.add_child(sb)
+	var inv: Transform3D = owner_node.global_transform.affine_inverse() if owner_node.is_inside_tree() else Transform3D.IDENTITY
+	for n: Node in root.find_children("*", "MeshInstance3D", true, false):
+		await BuildBudget.check("site:colliders")
+		if not is_instance_valid(n) or not is_instance_valid(sb) or not sb.is_inside_tree():
+			return sb if is_instance_valid(sb) else null
+		var mi: MeshInstance3D = n
+		if mi.mesh == null or not mi.visible:
+			continue
+		var ab: AABB = mi.mesh.get_aabb()
+		if ab.size.y < MIN_COLLIDE_H or mi.has_meta("no_collide"):
+			continue
+		var tris: int = _tri_count(mi.mesh)
+		if tris <= CHUNK_FACES:
+			var shape: Shape3D = mi.mesh.create_trimesh_shape()
+			if shape == null:
+				continue
+			var cs := CollisionShape3D.new()
+			cs.shape = shape
+			cs.transform = _rel_xf(mi, owner_node, inv)
+			sb.add_child(cs)
+			continue
+		# A merged kit batch (Tidewell's reef: ~200k triangles, 120-340 ms as one shape: the mesh
+		# builds a triangle tree before the shape builds its own) becomes several shapes of the same
+		# triangles, read straight from the surface arrays a slice at a time: the same ground.
+		var xf: Transform3D = _rel_xf(mi, owner_node, inv)
+		var am: Mesh = mi.mesh
+		for si: int in am.get_surface_count():
+			if am.surface_get_primitive_type(si) != Mesh.PRIMITIVE_TRIANGLES:
+				continue
+			var arr: Array = am.surface_get_arrays(si)
+			var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+			var ix: PackedInt32Array = arr[Mesh.ARRAY_INDEX] if arr[Mesh.ARRAY_INDEX] != null else PackedInt32Array()
+			var cnt: int = ix.size() if ix.size() > 0 else v.size()
+			cnt -= cnt % 3
+			var at: int = 0
+			while at < cnt:
+				await BuildBudget.check("site:colliders chunk")
+				if not is_instance_valid(sb) or not sb.is_inside_tree():
+					return sb if is_instance_valid(sb) else null
+				var e: int = mini(at + CHUNK_FACES * 3, cnt)
+				var f := PackedVector3Array()
+				if ix.size() > 0:
+					f.resize(e - at)
+					for k: int in range(at, e):
+						f[k - at] = v[ix[k]]
+				else:
+					f = v.slice(at, e)
+				var cp := ConcavePolygonShape3D.new()
+				cp.set_faces(f)
+				var cc := CollisionShape3D.new()
+				cc.shape = cp
+				cc.transform = xf
+				sb.add_child(cc)
+				at = e
+	return sb
+
+
+## Triangles in a mesh's triangle surfaces, from the counts alone (no arrays copied).
+static func _tri_count(m: Mesh) -> int:
+	var am: ArrayMesh = m as ArrayMesh
+	if am == null:
+		return 0
+	var t: int = 0
+	for si: int in am.get_surface_count():
+		if am.surface_get_primitive_type(si) != Mesh.PRIMITIVE_TRIANGLES:
+			continue
+		var ni: int = am.surface_get_array_index_len(si)
+		t += (ni if ni > 0 else am.surface_get_array_len(si)) / 3
+	return t
 
 
 static func _rel_xf(n: Node3D, owner_node: Node3D, inv: Transform3D) -> Transform3D:

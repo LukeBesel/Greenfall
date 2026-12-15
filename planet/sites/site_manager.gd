@@ -209,7 +209,13 @@ func _probe_footprints(i: int, p: SitePrefab) -> int:
 	if not is_instance_valid(p) or not p.is_inside_tree():
 		return 0
 	var hp: int = Hitch.t()
-	var n: int = probe_cells(i, p)
+	var n: int = 0
+	if probe_at_once or BuildBudget.current != null:
+		n = probe_cells(i, p)
+	else:
+		n = await probe_cells_async(i, p)  # [perf] in play: a few ms a physics frame (it was 16-32 ms of one frame)
+		if not is_instance_valid(p) or not p.is_inside_tree():
+			return n
 	Hitch.mark("site probe cells", hp)
 	# [orbE] In play, a few ms a frame: a hub built as Lumi comes near is "constructing" for a
 	# moment instead of freezing the game (the loading screen uses its own budget).
@@ -226,6 +232,40 @@ func _probe_footprints(i: int, p: SitePrefab) -> int:
 	if not moved.is_empty():
 		anchors_fixed.emit(i, p)
 	probed[i] = true  # [orbE] the loading screen waits for the start site's probe
+	return n
+
+
+## [perf] probe_cells a few ms a physics frame, in play (a town built as Lumi walks up). The same
+## cells in the same order; the town is checked to still stand after each wait.
+const PROBE_SLICE_US: int = 4000
+
+
+func probe_cells_async(i: int, p: SitePrefab) -> int:
+	var n: int = 0
+	var ko: YardKeepOut = _keep_out(0)
+	var t0: int = Time.get_ticks_usec()
+	for c: int in sites[i]["cells"]:
+		if Time.get_ticks_usec() - t0 > PROBE_SLICE_US:
+			await get_tree().physics_frame
+			if not is_instance_valid(p) or not p.is_inside_tree() or prefabs[i] != p:
+				return n
+			t0 = Time.get_ticks_usec()
+		var space: PhysicsDirectSpaceState3D = p.get_world_3d().direct_space_state
+		if space == null:
+			return n
+		if not cells.is_dirty(c) and cells.state[c] != 0:
+			continue
+		var dir: Vector3 = grid.centers[c]
+		var f: Basis = SphereGrid.frame(dir)
+		for o: Vector2 in PROBE:
+			var d: Vector3 = (dir + (f.x * o.x + f.z * o.y) / terrain.R).normalized()
+			if ko and ko.blocks(d):
+				continue
+			var g: Vector3 = terrain.ground(d)
+			if _solid_above(space, p, g, d):
+				_clear_cell(c)
+				n += 1
+				break
 	return n
 
 

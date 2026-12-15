@@ -88,7 +88,9 @@ static func build_async(site_root: Node3D, site_id: String, stage: int, restorat
 		step.call()
 		await BuildBudget.check("anvil:" + site_id)
 	_vary(root, site_id, opts)
+	await BuildBudget.check("anvil:kit batch")  # [perf] the two merges in frames of their own
 	KitBatch.merge(root)  # [orbE]
+	await BuildBudget.check("anvil:prop batch")
 	PropBatch.merge(root)
 	root.set_meta("site", site_id)
 	root.set_meta("stage", stage)

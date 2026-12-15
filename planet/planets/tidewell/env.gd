@@ -1117,7 +1117,7 @@ func _build_rigs() -> void:
 ## One jack-up dredging rig at p (local), facing yaw: TideProps.rig ([p_seas] art pass with
 ## colliders and image decals). The batch arguments are kept for callers (left empty).
 func _rig(i: int, p: Vector3, yaw: float, _always: PropBatch.Batch = null, _mid: PropBatch.Batch = null, _fut: PropBatch.Batch = null, _label_parent: Node3D = null) -> void:
-	TideProps.rig(self, p, yaw, 7 + i * 4)
+	await TideProps.rig(self, p, yaw, 7 + i * 4)
 
 
 ## The half-sunk mining barge: a long hull rolled over and settling by the stern, ore hoppers,
@@ -1131,7 +1131,7 @@ func _build_barge() -> void:
 ## The half-sunk ore barge at p (local): see TideProps.barge ([p_seas] art pass; colliders,
 ## decals, two states). The old parent / ruin_parent arguments are kept for callers.
 func _barge(p: Vector3, yaw: float, _parent: Node3D = null, _ruin_parent: Node3D = null) -> void:
-	TideProps.barge(self, p, yaw)
+	await TideProps.barge(self, p, yaw)
 
 
 ## Tops of drowned towers: concrete shafts out of the water with dark window bands, broken

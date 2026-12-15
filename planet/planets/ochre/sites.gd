@@ -63,6 +63,62 @@ static func build(id: String, root: Node3D, stage: int, restoration: float, opts
 	return site
 
 
+## [perf] build() with a yield between its big steps (ground, buildings, scatter) under a BuildBudget
+## (SiteBuilders calls it: a town built as Lumi lands or walks up was one 120-350 ms frame). Same
+## calls in the same order, the same rng: the same site.
+static func build_async(root: Node3D, id: String, stage: int, restoration: float, opts: Dictionary = {}) -> Node3D:
+	var site := Node3D.new()
+	site.name = "OchreSite_" + id
+	root.add_child(site)
+	# [planet-ochre] Per-hub opts (SiteBuilders.site_opts): the hub's data entry picks a variant,
+	# hub 0 is the start yard (its machines stand on VerdanceSite.START_YARD_ANCHORS).
+	var hub: Dictionary = opts.get("hub", {}) if opts.get("hub") is Dictionary else {}
+	var variant: String = str(hub.get("variant", ""))
+	var start: bool = opts.has("hub_index") and int(opts["hub_index"]) == 0
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(id) + stage * 31 + int(opts.get("seed", 0))
+	var st: int = clampi(stage, 1, 5)
+	var r: float = clampf(restoration, 0.0, 1.0)
+	var tmat: ShaderMaterial = terrain_mat(r, st)
+	# Strata and slopes follow the site's own up (a site on a globe is tilted in world space).
+	var frame: Transform3D = root.global_transform if root.is_inside_tree() else root.transform
+	tmat.set_shader_parameter("local_up", frame.basis.y.normalized())
+	tmat.set_shader_parameter("local_origin", frame.origin)
+	_avoid.clear()
+	var lm: Dictionary = {}
+	match id:
+		"hub_base":
+			_ground(site, tmat, 46.0, 0.0, rng)
+			await BuildBudget.check("ochre:site")
+			lm = _hub_base(site, st, r, rng, variant, start)
+			await BuildBudget.check("ochre:site")
+			_scatter(site, 44.0, 17.0, st, r, rng, 1100)
+		"toppled_excavator":
+			_ground(site, tmat, 48.0, 0.0, rng)
+			await BuildBudget.check("ochre:site")
+			if variant == "truck":
+				lm = OchreHubs.truck_stop(site, st, r, rng)
+			else:
+				_toppled(site, st, r, rng)
+				await BuildBudget.check("ochre:site")
+				lm = {"pos": Vector3(9.0, 0, 13.0), "top": Vector3(-6.0, 12.0, 2.0)}
+			await BuildBudget.check("ochre:site")
+			_scatter(site, 46.0, 4.0 if variant != "truck" else 15.0, st, r, rng, 1100)
+		"pit_fragment":
+			_pit(site, tmat, st, r, rng)
+		"oasis":
+			_ground(site, tmat, 40.0, 1.0, rng)
+			await BuildBudget.check("ochre:site")
+			lm = _oasis(site, st, r, rng, variant)
+			await BuildBudget.check("ochre:site")
+			_scatter(site, 38.0, 17.0, st, r, rng, 800)
+		_:
+			push_warning("OchreSites: unknown site %s" % id)
+	if not lm.is_empty():
+		site.set_meta("landmark", lm)  # [planet-ochre] HubPurpose.landmark(): {pos (the wake console), top (the beacon)}
+	return site
+
+
 # --- Materials (static, shared by every site) -------------------------------------------------------
 
 static func _pal(key: String, fb: Color) -> Color:
