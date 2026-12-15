@@ -20,6 +20,8 @@ var _fail: bool = false
 var _pairs: int = 40
 var _out: String = ""
 var _tight: int = 0
+var _trace: bool = false
+var _only: int = 99
 
 
 func _ready() -> void:
@@ -27,6 +29,10 @@ func _ready() -> void:
 	for a: String in OS.get_cmdline_user_args():
 		if a.begins_with("--f031-out="):
 			_out = a.trim_prefix("--f031-out=")
+		if a == "--f031-trace":
+			_trace = true
+		if a.begins_with("--f031-stages="):
+			_only = int(a.trim_prefix("--f031-stages="))
 		if a.begins_with("--f031-pairs="):
 			_pairs = int(a.trim_prefix("--f031-pairs="))
 	_report["base"] = "codex/planet-one"
@@ -38,6 +44,9 @@ func _process(delta: float) -> void:
 	if _wait > 0.0:
 		return
 	_stage += 1
+	if _stage >= _only:
+		_finish()
+		return
 	match _stage:
 		0:
 			_measure("fresh")
@@ -263,7 +272,16 @@ func _drive(kind: String, from: Vector3, path: Array[Vector3], circles: Array) -
 	while bot.has_goal() and ticks < limit:
 		bot.step(DT)
 		ticks += 1
-		clear = minf(clear, SphereObstacles.swept_clearance(prev, bot.dir, sw.obstacles_near(bot.dir, 4.0), surface.radius))
+		var c1: float = SphereObstacles.swept_clearance(prev, bot.dir, sw.obstacles_near(bot.dir, 4.0), surface.radius)
+		if _trace and c1 < bot.body_radius and clear >= bot.body_radius:
+			var dev: float = INF
+			var at: Vector3 = from
+			for wp: Vector3 in path:
+				dev = minf(dev, crew.arc_dist_m(at, wp, bot.dir))
+				at = wp
+			print("[f031-trace] %s first clip at tick %d of ~%d: clear %.2f, %.2f m off the planned line, %.1f m from start, %.1f m to go, speed %.2f, waypoints left %d of %d" % [
+				kind, ticks, limit / 3, c1, dev, from.angle_to(bot.dir) * surface.radius, bot.distance_to_goal(), bot.moving_speed, bot.path.size(), path.size()])
+		clear = minf(clear, c1)
 		prev = bot.dir
 	var arrived: bool = not bot.has_goal()
 	sw.remove(bot)

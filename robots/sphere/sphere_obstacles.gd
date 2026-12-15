@@ -116,10 +116,7 @@ static func _circles_of(xf: Transform3D, ab: AABB, surface: SphereSurface, step_
 	var up: Vector3 = surface.up_at(ctr)
 	# The box's three axes in world space; the two most horizontal span the footprint.
 	var axes: Array[Vector3] = [xf.basis.x * ab.size.x, xf.basis.y * ab.size.y, xf.basis.z * ab.size.z]
-	var vert: int = 0
-	for i: int in 3:
-		if absf(axes[i].normalized().dot(up)) > absf(axes[vert].normalized().dot(up)):
-			vert = i
+	var vert: int = _up_axis(xf, axes, up)
 	if _standing_height(xf, ab, vert, up) < MIN_H:
 		return []
 	var h: Array[Vector3] = []
@@ -146,21 +143,38 @@ static func _circles_of(xf: Transform3D, ab: AABB, surface: SphereSurface, step_
 
 
 ## [f031] How tall a shape stands (m). A machine built in play rises from a flat disc (the
-## Telescope's model starts at scale (1, 0.02, 1)), and the home obstacles are measured on the
-## next frame, once: read then, its 1.6 m drum was 3 cm tall, "a kerb", and the crew drove through
-## the finished telescope until the next reload. A shape squashed along its up axis alone to under
-## a tenth is a model still rising: it counts at its full height.
-const RISING_SQUASH: float = 0.1
+## Telescope's model starts at scale (1, 0.02, 1) and grows for 1.4 s), and the home obstacles
+## are measured on the next frame, once: read then, its 3.2 m drum was under MIN_H, "a kerb",
+## and the crew drove through the finished telescope until the next reload. A shape squashed
+## along its up axis alone to under half is a model still rising: it counts at its full height.
+## (Half: anything 1.8 m or taller is then caught at every frame of its rise.)
+const RISING_SQUASH: float = 0.5
 
 
 static func _standing_height(xf: Transform3D, ab: AABB, vert: int, up: Vector3) -> float:
 	var axis: Vector3 = xf.basis[vert]
-	var tall: float = absf((axis * ab.size[vert]).dot(up))
 	var along: float = axis.length()
 	var across: float = maxf(xf.basis[(vert + 1) % 3].length(), xf.basis[(vert + 2) % 3].length())
-	if along > 1e-6 and along < across * RISING_SQUASH:
-		tall *= across / along
-	return tall
+	if along < across * RISING_SQUASH:
+		return ab.size[vert] * across
+	return absf((axis * ab.size[vert]).dot(up))
+
+
+## Which of a shape's three axes stands up. One squashed flat (a tween's first frame can
+## hold it at exactly 0) has no direction left to compare: it is the one, when the other two lie
+## along the ground.
+static func _up_axis(xf: Transform3D, axes: Array[Vector3], up: Vector3) -> int:
+	for i: int in 3:
+		var j: int = (i + 1) % 3
+		var k: int = (i + 2) % 3
+		var across: float = maxf(xf.basis[j].length(), xf.basis[k].length())
+		if xf.basis[i].length() < across * RISING_SQUASH and absf(xf.basis[j].normalized().dot(up)) < 0.5 and absf(xf.basis[k].normalized().dot(up)) < 0.5:
+			return i
+	var vert: int = 0
+	for i: int in 3:
+		if absf(axes[i].normalized().dot(up)) > absf(axes[vert].normalized().dot(up)):
+			vert = i
+	return vert
 
 
 ## Cells whose centre lies inside any circle (shrunk by `margin_m`, so a cell only half under a
@@ -244,10 +258,7 @@ static func _footprint_of(xf: Transform3D, ab: AABB, surface: SphereSurface, rou
 	var ctr: Vector3 = xf * ab.get_center()
 	var up: Vector3 = surface.up_at(ctr)
 	var axes: Array[Vector3] = [xf.basis.x * ab.size.x, xf.basis.y * ab.size.y, xf.basis.z * ab.size.z]
-	var vert: int = 0
-	for i: int in 3:
-		if absf(axes[i].normalized().dot(up)) > absf(axes[vert].normalized().dot(up)):
-			vert = i
+	var vert: int = _up_axis(xf, axes, up)
 	if _standing_height(xf, ab, vert, up) < MIN_H:
 		return []
 	var h: Array[Vector3] = []
@@ -288,20 +299,39 @@ static func footprint_clearance(p: Vector3, fps: Array, radius: float) -> float:
 ## ([[dir, radius_m], ...]): the arc's distance to each circle's centre less its radius. Negative
 ## when the drive cuts into one. Endpoints alone miss a post standing mid-run.
 static func swept_clearance(a: Vector3, b: Vector3, list: Array, radius: float) -> float:
+	# Scalars, not Vector3 maths: a Vector3 is single precision, and the cross product of the two
+	# ends of a 3 cm step (a robot's move in one tick) loses the plane of the arc.
+	var ax: float = a.x
+	var ay: float = a.y
+	var az: float = a.z
+	var bx: float = b.x
+	var by: float = b.y
+	var bz: float = b.z
+	var nx: float = ay * bz - az * by
+	var ny: float = az * bx - ax * bz
+	var nz: float = ax * by - ay * bx
+	var nl: float = sqrt(nx * nx + ny * ny + nz * nz)
+	var flat: bool = nl < 1e-12
 	var best: float = INF
-	var normal: Vector3 = a.cross(b)
-	var flat: bool = normal.length_squared() < 1e-18
-	if not flat:
-		normal = normal.normalized()
 	for ob: Array in list:
 		var p: Vector3 = ob[0]
-		var d: float
-		if flat or a.cross(p).dot(normal) <= 0.0 or p.cross(b).dot(normal) <= 0.0:
-			d = minf(a.angle_to(p), b.angle_to(p)) * radius
-		else:
-			d = asin(minf(1.0, absf(p.dot(normal)))) * radius
+		var px: float = p.x
+		var py: float = p.y
+		var pz: float = p.z
+		var d: float = minf(_chord_m(ax - px, ay - py, az - pz, radius), _chord_m(bx - px, by - py, bz - pz, radius))
+		if not flat:
+			# Between the two ends (on the arc's side of both end planes): the distance to its plane.
+			var sa: float = (ay * pz - az * py) * nx + (az * px - ax * pz) * ny + (ax * py - ay * px) * nz
+			var sb: float = (py * bz - pz * by) * nx + (pz * bx - px * bz) * ny + (px * by - py * bx) * nz
+			if sa > 0.0 and sb > 0.0:
+				d = minf(d, asin(minf(1.0, absf(px * nx + py * ny + pz * nz) / nl)) * radius)
 		best = minf(best, d - float(ob[1]))
 	return best
+
+
+## Ground metres between two unit directions whose difference is (x, y, z).
+static func _chord_m(x: float, y: float, z: float, radius: float) -> float:
+	return 2.0 * asin(minf(1.0, sqrt(x * x + y * y + z * z) * 0.5)) * radius
 
 
 ## The same for a whole drive: `from`, then each waypoint of `path` in turn.
