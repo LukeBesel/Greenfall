@@ -334,6 +334,8 @@ func _water_mat(alpha: float) -> StandardMaterial3D:
 
 func _collider(parent: Node3D, radius: float, height: float) -> void:
 	var sb := StaticBody3D.new()
+	# Crew routes can be sampled on the first frame of the rise animation.
+	sb.set_disable_scale(true)
 	var cs := CollisionShape3D.new()
 	var sh := CylinderShape3D.new()
 	sh.radius = radius

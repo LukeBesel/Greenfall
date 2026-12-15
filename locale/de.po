@@ -512,7 +512,7 @@ msgstr "Teleskop gebaut. Geh hin und drück {interact}, um über das System zu b
 msgid "OBSERVATORY"
 msgstr "OBSERVATORIUM"
 
-#: automation/telescope.gd:320
+#: automation/telescope.gd:322
 msgid "E   Telescope: look across the system"
 msgstr "E   Teleskop: über das System blicken"
 

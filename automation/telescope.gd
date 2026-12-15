@@ -308,6 +308,8 @@ func _spawn(animate: bool) -> void:
 	_anchor.position = _model.position + Basis(Vector3.UP, _model.rotation.y) * Vector3(0, 0, 2.2)
 	add_child(_anchor)
 	var col := StaticBody3D.new()
+	# Crew routes can be sampled on the first frame of the rise animation.
+	col.set_disable_scale(true)
 	var cs := CollisionShape3D.new()
 	var cyl := CylinderShape3D.new()
 	cyl.radius = 1.75

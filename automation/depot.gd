@@ -263,6 +263,8 @@ func _build_body(l: int) -> void:
 	var size: Vector3 = _build_bin_art(l)  # [yard]
 	var sb := StaticBody3D.new()
 	sb.name = "BinBody"
+	# Crew routes can be sampled on the first frame of the rise animation.
+	sb.set_disable_scale(true)
 	var cs := CollisionShape3D.new()
 	var bs := BoxShape3D.new()
 	bs.size = size

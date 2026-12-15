@@ -109,3 +109,31 @@ func test_yard_site_tells_the_crews_when_its_solids_change() -> void:
 	y._refresh_crew()
 	assert_eq(fake.calls.size(), 1)
 	assert_eq(fake.calls[0], y.prefab)
+
+
+## Sample the actual construction transforms on a tilted site. A refresh
+## during any one frame can define the crew's routes until the next load.
+func test_machine_rise_keeps_full_robot_footprint() -> void:
+	var crew := _crew()
+	var site: SitePrefab = _site(crew)[0]
+	var scope := Telescope.new()
+	site.add_child(scope)
+	scope._spawn(false)
+	var depot := Depot.new()
+	site.add_child(depot)
+	var tank := Node3D.new()
+	site.add_child(tank)
+	var net := WaterNet.new()
+	autofree(net)
+	net._build_tank(tank)
+	for model: Node3D in [scope._model, depot._chute, tank]:
+		var full := SphereObstacles.circles(model, crew.surface)
+		assert_false(full.is_empty(), model.name)
+		for height: float in [0.02, 0.05, 0.24, 0.5, 1.08]:
+			model.scale = Vector3(1.0, height, 1.0)
+			var current := SphereObstacles.circles(model, crew.surface)
+			assert_eq(current.size(), full.size(), "%s at %s" % [model.name, height])
+			for i: int in mini(current.size(), full.size()):
+				assert_true((current[i][0] as Vector3).is_equal_approx(full[i][0]))
+				assert_almost_eq(float(current[i][1]), float(full[i][1]), 0.001)
+		model.scale = Vector3.ONE

@@ -512,7 +512,7 @@ msgstr "望遠鏡が完成した。近づいて {interact} を押すと、星系
 msgid "OBSERVATORY"
 msgstr "天文台"
 
-#: automation/telescope.gd:320
+#: automation/telescope.gd:322
 msgid "E   Telescope: look across the system"
 msgstr "E   望遠鏡：星系を見わたす"
 

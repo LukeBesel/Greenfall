@@ -512,7 +512,7 @@ msgstr "望远镜已建成。走过去按 {interact}，眺望整个星系。"
 msgid "OBSERVATORY"
 msgstr "天文台"
 
-#: automation/telescope.gd:320
+#: automation/telescope.gd:322
 msgid "E   Telescope: look across the system"
 msgstr "E   望远镜：眺望整个星系"
 

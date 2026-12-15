@@ -511,7 +511,7 @@ msgstr ""
 msgid "OBSERVATORY"
 msgstr ""
 
-#: automation/telescope.gd:320
+#: automation/telescope.gd:322
 msgid "E   Telescope: look across the system"
 msgstr ""
 
