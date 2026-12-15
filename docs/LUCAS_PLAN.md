@@ -144,6 +144,7 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 - GF-183 · The [earned route](PACING.md#normal-speed-input-walk--december-1112-central) paid for each local workbench, Bot Bay and crew before powering the Windpump, Gantry Crane, Signal Mast, Big Wheel and Tall Stack. In `test_hub_plan.gd`, `test_spotless_before_arrival_still_requires_machines_and_a_robot` checks the same order on already clean land.
 - GF-184 · `test_events.gd` checks that posted jobs start automatically, stay active beyond three old time limits and keep their progress on Continue. `test_launch_jobs.gd` buys the board at Mk IV. The live reward tests in `test_requests_board.gd` passed in the twelve-suite repeat.
 - GF-185 · The map's card shows the planet's clean % in the HUD's digits and how much is left as "N hexes left" plus "X of Y bases clean". The same `test_v5map.gd` and `test_v10ui.gd` checks as GF-164 pass, with left = total - clean (4 of 7; 473 of 600).
+- GF-186 · The 3x Salvage Surge cannot start (`test_events.gd` `test_eligibility_from_context`, `tools/events_check.gd` surge_gone) and the hex-clean gold ring and sparkles are gone (`art/feel_fx.gd` `hex_done`). On 15 Dec the last three gold flashes went too: the robot tier-up ring (`sphere_fleet.gd`), the auto-baler drop ring and the hex level 5 ring. Only the green regrowth ring stays.
 - GF-187 · All six cases in `test_offline_gone.gd` passed. Changing the system clock and loading an old save gave no extra earnings or research. Crews on other planets advance during play.
 - GF-189 · Fresh inland layout and the older stored river cuts pass tests/test_journey.gd. The v5 spawn is dry. See [the native gameplay frame](progress/bellford_native.png).
 - GF-154 · `tests/test_reward_receipts.gd` (12 tests) credits each reward path with a fractional carry already in the wallet and checks its message names the exact whole amount the HUD gained, with the money's name: world events, Lumi levels (line and hotbar plate), Requests claims and capsules, Seed Ark waves, the recycler, base-wake gifts, curiosities and the Perfect Bale card. Silent credits (Bot Bay kit, hex salvage Parts, stipends) show no message.
@@ -486,7 +487,7 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 
 ### Never in the game
 
-- [ ] [GF-186](reference/lucas_dec11.txt#L237) Gold rings and the timed "3x" salvage surge.
+- [x] [GF-186](reference/lucas_dec11.txt#L237) Gold rings and the timed "3x" salvage surge.
 - [x] [GF-187](reference/lucas_dec11.txt#L238) Earnings while the game is closed.
 - [ ] [GF-188](reference/lucas_dec11.txt#L239) Busy effects and constant chatter, chirps or beeps.
 - [x] [GF-189](reference/lucas_dec11.txt#L240) A lake in the middle of the start city, or an ocean there.

@@ -332,7 +332,8 @@ func _celebrate(hid: int, to: int, reward: Dictionary) -> void:
 	var nm: String = level_name(to)
 	var up: Vector3 = world.field.call("up_at", c) if world.field.has_method("up_at") else Vector3.UP  # [orbB] radial on the globe
 	Vfx.burst("big_sparkle" if to >= 4 else "sparkle", c + up * 0.5, col, 1.0 if to >= 4 else 2.0)
-	Vfx.ring(c, world.field.hex_size * 1.05, Color(col.r, col.g, col.b, 0.85), 0.9)
+	if to < MAX_LEVEL:  # [GF-186] the top level's colour is gold: no gold rings in the game
+		Vfx.ring(c, world.field.hex_size * 1.05, Color(col.r, col.g, col.b, 0.85), 0.9)
 	Vfx.float_text(c + up * 2.0, tr("HEX LV %d  %s") % [to, nm.to_upper()], col, 1.3 if to < 4 else 1.7, 2.2)
 	Audio.play_turn_at("sparkle" if to < 4 else "chime", c, 0.9 + 0.08 * to, -6.0 if to < 4 else -3.0, 16.0, 60.0, "chime")  # [sound] takes its turn with the stingers;  # [v9s] softer far off; [polish] silent past 60 m (a crew levels hexes all over the planet)
 	if to == MAX_LEVEL and Fauna.bird_call_ok(0.0, "bird"):  # [polish] a crew finishing hexes played a trill each time, outside the birds' shared clock
