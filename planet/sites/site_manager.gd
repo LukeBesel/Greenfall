@@ -177,6 +177,12 @@ func prefab(i: int) -> SitePrefab:
 
 
 func _on_built(i: int, p: SitePrefab) -> void:
+	var hb: int = Hitch.t()
+	_on_built_now(i, p)
+	Hitch.mark("site built", hb)
+
+
+func _on_built_now(i: int, p: SitePrefab) -> void:
 	var t0: int = Time.get_ticks_msec()
 	_attach_power(i, p)
 	var t1: int = Time.get_ticks_msec()
@@ -202,7 +208,9 @@ func _probe_footprints(i: int, p: SitePrefab) -> int:
 	await get_tree().physics_frame
 	if not is_instance_valid(p) or not p.is_inside_tree():
 		return 0
+	var hp: int = Hitch.t()
 	var n: int = probe_cells(i, p)
+	Hitch.mark("site probe cells", hp)
 	# [orbE] In play, a few ms a frame: a hub built as Lumi comes near is "constructing" for a
 	# moment instead of freezing the game (the loading screen uses its own budget).
 	SiteReach.play_budget(get_tree(), 0 if probe_at_once else PLAY_BUDGET_US)

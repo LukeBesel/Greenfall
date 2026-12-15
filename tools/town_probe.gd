@@ -1,7 +1,7 @@
 class_name TownProbe
 extends Node
 ## [perf] How smooth a hub town's build is in play, town by town (headless ok):
-##     godot --headless --path . -- --fresh --orbit --no-intro --town-probe [--town-probe-hubs=1,9] [--town-probe-quit]
+##     godot --headless --path . -- --fresh --orbit --no-intro --town-probe [--town-probe-hubs=1,9] [--town-probe-quit] [--town-probe-hitch[=ms]]
 ## After the load, with Lumi standing in the start yard, every listed hub's town is built the way
 ## the game builds it when Lumi walks up (SiteManager.build_hub under a play budget, a few ms of
 ## work a frame), one town at a time, and freed again. Per town it prints a `[town-probe]` line:
@@ -44,6 +44,8 @@ func _run() -> void:
 			if s.is_valid_int() and int(s) > 0 and int(s) < sm.sites.size():
 				_hubs.append(int(s))
 	sm.set_process(false)
+	if DevHooks.has("town-probe-hitch"):  # the long frames' lines, with what ran in them (systems/hitch.gd)
+		Hitch.start(DevHooks.get_f("town-probe-hitch", 40.0) if DevHooks.get_f("town-probe-hitch", 40.0) > 1.0 else 40.0)
 	var worst: float = 0.0
 	var worst_at: String = ""
 	var over33: int = 0
@@ -54,7 +56,9 @@ func _run() -> void:
 			await tree.process_frame
 		var t0: int = Time.get_ticks_usec()
 		var last_cpu: int = BuildBudget.cpu_us()
+		var tb: int = Time.get_ticks_usec()
 		var p: SitePrefab = sm.build_hub(i)
+		var call_ms: float = (Time.get_ticks_usec() - tb) / 1000.0
 		var b: BuildBudget = BuildBudget.current
 		var frames: int = 0
 		var mx: float = 0.0
@@ -63,6 +67,7 @@ func _run() -> void:
 		var cpu_sum: float = 0.0
 		while is_instance_valid(p) and not p.is_built and frames < 6000:
 			await tree.process_frame
+			Hitch.frame("in hub %d's build" % i)
 			var c: int = BuildBudget.cpu_us()
 			var ms: float = (c - last_cpu) / 1000.0
 			last_cpu = c
@@ -77,8 +82,8 @@ func _run() -> void:
 		var nm: String = str(sm.sites[i].get("name", "")) if sm.sites[i] is Dictionary else ""
 		if nm == "" and HubPlan.has_plan(sm.planet_id):
 			nm = str(HubPlan.entry(sm.planet_id, i).get("id", ""))
-		print("[town-probe] hub %d %s: %d frames (%.1f s), longest frame %.0f ms, mean %.1f ms, over 33 ms %d, over 50 ms %d; longest build slice %s" % [
-			i, nm, frames, (Time.get_ticks_usec() - t0) / 1e6, mx, cpu_sum / maxf(1.0, float(frames)), n33, n50, slice])
+		print("[town-probe] hub %d %s: %d frames (%.1f s), longest frame %.0f ms, mean %.1f ms, over 33 ms %d, over 50 ms %d; longest build slice %s; build_hub call %.0f ms" % [
+			i, nm, frames, (Time.get_ticks_usec() - t0) / 1e6, mx, cpu_sum / maxf(1.0, float(frames)), n33, n50, slice, call_ms])
 		if mx > worst:
 			worst = mx
 			worst_at = "hub %d" % i

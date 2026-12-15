@@ -40,6 +40,7 @@ func build(c: BaseCharacter) -> void:
 			var tb: Transform3D = _block_xf(r)
 			var bs: Dictionary = _builders(c.rng.randi() % 9000 + key.x * 31 + key.y * 7)
 			var h: float = r.size.x * 0.5 - 0.6
+			await BuildBudget.check("site:character block")
 			match role:
 				"towers":
 					_towers(c, tb, bs, h)
@@ -48,6 +49,7 @@ func build(c: BaseCharacter) -> void:
 				_:
 					_terraces(c, tb, bs, h)
 			c.keep_off(r.grow(0.2))
+			await BuildBudget.check("site:character commit")  # [perf] the block's geometry and its meshes in separate frames
 			_commit(c, bs, tb, "TankHill")
 			await BuildBudget.check("site:character")
 	print("[base-look] tank_hill: %s, %s" % [str(picks), str(stats)] + " tris %d" % _tris())

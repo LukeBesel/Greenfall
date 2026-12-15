@@ -265,7 +265,7 @@ func _make() -> void:
 
 	BuildBudget.lap("site:city")
 	await BuildBudget.check("site:roads")  # [orbE] behind the loading screen: a few kit buildings per frame
-	_roads()
+	await _roads()
 	BuildBudget.lap("site:roads")
 	await BuildBudget.check("site:kit")
 	await _kit_blocks()
@@ -632,7 +632,9 @@ func _roads() -> void:
 				if not town or Vector2(c, t).length() < _road_r + 6.0 or Vector2(c, t1).length() < _road_r + 6.0:
 					_road_quad(st, axis, c, t, t1, half_w, e)
 				t = t1
+			await BuildBudget.check("site:road strip")  # [perf] a street at a time (the whole grid was 40-50 ms of one play frame)
 	st.generate_tangents()
+	await BuildBudget.check("site:road mesh")
 	var mi := MeshInstance3D.new()
 	mi.name = "Roads"
 	mi.mesh = st.commit()
