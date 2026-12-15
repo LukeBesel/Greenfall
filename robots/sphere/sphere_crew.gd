@@ -1960,7 +1960,12 @@ func _think(u: Dictionary, dt: float) -> void:
 	# Lumi can finish a robot's target while it drives there or sweeps.
 	# Keep its hopper and move on without reporting another completed hex.
 	var job: int = int(u["job"])
-	if job >= 0 and u["role"] in ["clean", "skim"] and not (cells.is_dirty(job) or water_dirty(job)):
+	# [F027] The same for a Plant or Water job whose tile was treated before
+	# the robot got to it (grown by itself, or two stages in one tick): no
+	# drive there, no work reported on ground that needs none.
+	var stale: bool = not (cells.is_dirty(job) or water_dirty(job)) if job >= 0 and u["role"] in ["clean", "skim"] \
+		else job >= 0 and u["role"] in ["plant", "water"] and not wants(str(u["role"]), job)
+	if stale:
 		_left.erase(job)
 		_drop_job(u)
 		u["rescan"] = 0.0
@@ -2226,15 +2231,19 @@ func _work(u: Dictionary, dt: float) -> void:
 		u["work_t"] = float(u["work_t"]) + dt * rate
 		if float(u["work_t"]) < 3.0:
 			return
+		var treated := false  # [F027] report only work that changed the tile
 		if role == "plant" and cells.state[c] == 1:
 			if not spend_seeds or GameState.spend("seeds", BigNum.from_float(1.0)):
 				cells.set_state(c, 2)
 				u["log"]["planted"] = float(u["log"]["planted"]) + 1.0
+				treated = true
 		elif role == "water" and cells.state[c] == 2:
 			cells.set_state(c, 3)
 			u["water"] = maxf(0.0, float(u.get("water", _tank(u))) - WATER_PER_CELL)
 			u["log"]["watered"] = float(u["log"]["watered"]) + 1.0
-		cell_worked.emit(c)
+			treated = true
+		if treated:
+			cell_worked.emit(c)
 		_finish_job(u)
 		return
 	if u["bot"] != null and field != null and field.materialized[c] == 1 and field.hex_clean[c] == 0:
