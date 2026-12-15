@@ -1,0 +1,89 @@
+diff --git a/tools/walk_home.gd b/tools/walk_home.gd
+index 61be4af8..7d95935a 100644
+--- a/tools/walk_home.gd
++++ b/tools/walk_home.gd
+@@ -151,9 +151,18 @@ static func _snap() -> Dictionary:
+ 	return {"step": _step_id(), "card": _card(), "pr": ob.progress(), "hex": ob.target_hex,
+ 		"frac": ob.hex_fraction() if ob.target_hex >= 0 else -1.0, "row": ob.bench_row(), "way": ob.waypoint_target(),
+ 		"_cubes": GameState.get_currency("cubes").to_float(), "_parts": GameState.get_currency("parts").to_float(),
++		"_unearned": _unearned(GameState.get_currency("cubes").to_float(), GameState.stats),
+ 		"_pos": p.global_position if p else Vector3.ZERO, "_hub": GameState.current_hub, "_price": ob._step_price()}
+ 
+ 
++## [F095] Cubes in the wallet that no payment explains: the wallet less stats.cubes_earned_total.
++## Every payment raises both by the same amount whenever it lands, and nothing spends cubes while
++## the walk saves and loads, so this is the same before the save, in the file, on load and when
++## compared, whatever the robots earn meanwhile. A cube the save or the load makes up or loses moves it.
++static func _unearned(cubes: float, stats: Dictionary) -> float:
++	return cubes - BigNum.from_serialized(stats.get("cubes_earned_total", [0.0, 0])).to_float()
++
++
+ ## Saves and loads the game the way a player does, then checks the step came back the same.
+ ## `extra` returns part-specific values to compare too (floats within 5%, keys ending in "_s" within
+ ## 3 minutes, as a clock moves on). Returns false if the world did not come back.
+@@ -221,6 +230,7 @@ static func _reload(tag: String, extra: Callable = Callable()) -> bool:
+ 	var sv: Dictionary = SaveManager.read_dict(SaveManager.slot_path())
+ 	var cubes_file: float = BigNum.from_serialized((sv.get("currencies", {}) as Dictionary).get("cubes", [0.0, 0])).to_float()
+ 	var hexes_file: float = float((sv.get("stats", {}) as Dictionary).get("hexes_cleaned", 0.0))
++	var unearned_file: float = _unearned(cubes_file, sv.get("stats", {}))
+ 	await tree.create_timer(1.5).timeout
+ 	await _click(menu.get("_continue") as Button)
+ 	DevHooks.args.erase("menu")
+@@ -239,8 +249,10 @@ static func _reload(tag: String, extra: Callable = Callable()) -> bool:
+ 	# --walk-home-earn=TAG: the price earned in play right after the load (a note, passes).
+ 	var cost_now: float = float(ob._step_price().get("cubes", 0.0))
+ 	if tag in DevHooks.get_s("walk-home-fault", "").split(","):
+-		GameState.add_currency("cubes", BigNum.from_float(cost_now))
++		# [F095] Written into the wallet, as a load that made money up would: not a payment.
++		GameState.currencies["cubes"] = BigNum.from_float(GameState.get_currency("cubes").to_float() + maxf(cost_now, 1.0))
+ 	var cubes_loaded: float = GameState.get_currency("cubes").to_float()  # [v9a] as the world comes up
++	var unearned_loaded: float = _unearned(cubes_loaded, GameState.stats)
+ 	var hexes_loaded: float = float(GameState.stats.get("hexes_cleaned", 0.0))
+ 	if tag in DevHooks.get_s("walk-home-earn", "").split(","):
+ 		GameState.add_currency("cubes", BigNum.from_float(cost_now))
+@@ -278,21 +290,31 @@ static func _reload(tag: String, extra: Callable = Callable()) -> bool:
+ 	# money the world had at the write and the load gave it back (or a hex was finished while it
+ 	# loaded); money that appears in the load itself is a save fault, so that still fails.
+ 	var pc: float = float((b["_price"] as Dictionary).get("cubes", 0.0))
+-	var kept_money: bool = absf(cubes_loaded - cubes_file) <= 1.0 or hexes_loaded > hexes_file
+-	var earned: bool = pc > 0.0 and float(b["_cubes"]) >= pc and float(a["_cubes"]) < pc and kept_money
++	# [F095] The money is judged by state, not by when a payment landed: the cubes no payment
++	# explains are the same at the snapshot, in the save, on load and now. (The rule before this
++	# compared the two cards and excused differences from four wallet readings; a robot payment of
++	# 6% of the price between the snapshot and the write, or while the world came up, failed an
++	# honest reload, and made-up cubes inside that band, or beside a finished hex, passed.)
++	for m: Array in [["in the save", unearned_file], ["on load", unearned_loaded], ["when compared", float(b["_unearned"])]]:
++		if absf(float(m[1]) - float(a["_unearned"])) > 0.01:
++			diff.append("%+.2f cubes %s that no payment explains (cubes %.0f at the snapshot, %.0f in the save, %.0f on load, %.0f compared)" % [
++				float(m[1]) - float(a["_unearned"]), str(m[0]), float(a["_cubes"]), cubes_file, cubes_loaded, float(b["_cubes"])])
++			break
+ 	var away: float = (Time.get_ticks_msec() - saved_ms) / 1000.0
+-	# [v9a] Saving up: the load gave back the cubes the save held, and the game paid more in play while
+-	# the card faded in (a run: 200 saved, 200 on load, 717 three seconds later, two robot hexes). The
+-	# card counts what he has now.
+-	var saving: bool = pc > 0.0 and absf(cubes_loaded - cubes_file) <= 1.0 and float(b["_cubes"]) > cubes_loaded + 0.5 and float(b["_cubes"]) < pc \
+-		and str(pb[1]) == "%s / %s" % [Currencies.have_text(float(b["_cubes"])), Settings.fmt(BigNum.from_float(pc))]
+-	if earned:
+-		print("[walk-home] note: %s: the price %s was earned in play (cubes %.0f at the snapshot, %.0f in the save, %.0f on load, %.0f now; hexes cleaned %.0f saved, %.0f now): the card shows the step's count %s" % [tag,
+-			str(pa[1]), float(a["_cubes"]), cubes_file, cubes_loaded, float(b["_cubes"]), hexes_file, float(GameState.stats.get("hexes_cleaned", 0.0)), str(pb[1])])
+-	elif saving:
+-		print("[walk-home] note: %s: the game paid %.2f in play after the load (save and load agree at %.0f); the card counts it: %s -> %s; paid since the load: %s" % [tag,
+-			float(b["_cubes"]) - cubes_loaded, cubes_loaded, str(pa[1]), str(pb[1]), str(_since_load)])
+-	elif absf(float(pa[0]) - float(pb[0])) > 0.06 or (float(pa[0]) < 0.0 and str(pa[1]) != str(pb[1])):
++	# A price line ("0 / 900") is the wallet in words, and turns into the step's own count once the
++	# money is there. With the money proven above, a price line needs no comparison with the old
++	# card: it only has to stand on its own wallet (the card counts up behind the HUD, never ahead).
++	var pa_cubes: float = float((a["_price"] as Dictionary).get("cubes", 0.0))
++	var priced_a: bool = pa_cubes > 0.0 and float(a["_cubes"]) < pa_cubes and str(pa[1]).contains(" / %s" % Settings.fmt(BigNum.from_float(pa_cubes)))
++	var priced_b: bool = pc > 0.0 and float(b["_cubes"]) < pc and str(pb[1]).contains(" / %s" % Settings.fmt(BigNum.from_float(pc)))
++	if priced_b:
++		var shown: float = float(pb[0]) * pc
++		if shown > float(b["_cubes"]) + 0.5 or shown < minf(cubes_loaded, float(b["_cubes"])) - 1.0:
++			diff.append("count %s does not stand on the wallet (%.0f on load, %.0f now)" % [str(pb), cubes_loaded, float(b["_cubes"])])
++	if priced_a != priced_b or (priced_a and absf(float(a["_cubes"]) - float(b["_cubes"])) > 0.5):
++		print("[walk-home] note: %s: the game paid %.2f in play between the snapshot and the comparison (cubes %.0f at the snapshot, %.0f in the save, %.0f on load, %.0f now; hexes cleaned %.0f saved, %.0f now): %s -> %s; paid since the load: %s" % [tag,
++			float(b["_cubes"]) - float(a["_cubes"]), float(a["_cubes"]), cubes_file, cubes_loaded, float(b["_cubes"]), hexes_file, hexes_loaded, str(pa[1]), str(pb[1]), str(_since_load)])
++	if not priced_a and not priced_b and (absf(float(pa[0]) - float(pb[0])) > 0.06 or (float(pa[0]) < 0.0 and str(pa[1]) != str(pb[1]))):
+ 		diff.append("count %s -> %s (cubes %.0f at the snapshot, %.0f in the save, %.0f on load, %.0f compared, %.0f s away)" % [str(pa), str(pb), float(a["_cubes"]), cubes_file, cubes_loaded, float(b["_cubes"]), away])
+ 	# The outline is picked afresh on load (the most-cleared hex near Lumi): another hex is fine if
+ 	# the old one kept its progress and the new one is at least as far along.
