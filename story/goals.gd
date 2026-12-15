@@ -223,8 +223,21 @@ static func planet_pct(w: Node) -> float:
 		return 0.0
 	var orb: Variant = w.get("orbit")
 	if orb is SliceOrbit and (orb as SliceOrbit).sites:
-		return (orb as SliceOrbit).sites.planet_fraction()
+		var sites := (orb as SliceOrbit).sites
+		return earned_departure(sites.sm, sites.planet_fraction())
 	return 0.0
+
+
+## A paid departure remains earned if a building replaces clean land.
+## Keep later restoration goals and map statistics tied to live ground.
+static func earned_departure(sm: SiteManager, live: float) -> float:
+	var k := Homeward.current_planet()
+	if not sm or k < 0 or sm.planet_id != str(Homeward.planet_def(k).get("id", "")):
+		return live
+	var need := Homeward.leave_pct(k)
+	if live < need and Homeward.stored_pct(k) >= need - Homeward.SHARE_EPS:
+		return need
+	return live
 
 
 ## [beat] Frontier kind id -> hub index (empty before the planet is built).

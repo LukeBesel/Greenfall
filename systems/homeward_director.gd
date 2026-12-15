@@ -51,6 +51,7 @@ static func attach(slice: Node) -> HomewardDirector:
 	d.world = slice
 	slice.add_child(d)
 	d._setup()
+	d._watch_departure()
 	return d
 
 
@@ -248,7 +249,41 @@ func check_soon() -> void:
 	_t = CHECK_S
 
 
+var _watch: SiteManager
+var _seen_revision := -1
+var _seen_cells := 0
+
+
+func _watch_departure() -> void:
+	var sites := OrbitSites.of(world)
+	if sites and sites.sm and not sites.sm.before_footprints.is_connected(_check_departure):
+		_watch = sites.sm
+		_watch.before_footprints.connect(_check_departure)
+
+
+## Keep the periodic survey for regular progress. Only run an early
+## checkpoint when the live globe first reaches its departure threshold.
+func _check_departure() -> void:
+	if not is_instance_valid(_watch) or not _watch.cells or world.get("launching") == true:
+		return
+	var cells := _watch.cells
+	if _seen_revision == cells.survey_revision and _seen_cells == cells.get_instance_id():
+		return
+	_seen_revision = cells.survey_revision
+	_seen_cells = cells.get_instance_id()
+	var k := Homeward.current_planet()
+	if k < 0 or _watch.planet_id != _pid(k):
+		return
+	var need := Homeward.leave_pct(k)
+	if need <= 0.0 or Homeward.stored_pct(k) >= need - Homeward.SHARE_EPS:
+		return
+	var counts := _watch.live_counts()
+	if counts.y > 0 and counts.x >= ceili(counts.y * need - 1e-9):
+		record_survey(float(counts.x) / counts.y)
+
+
 func _process(delta: float) -> void:
+	_check_departure()
 	_t += delta
 	if _t < CHECK_S:
 		return

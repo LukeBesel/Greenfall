@@ -13,6 +13,7 @@ extends Node3D
 ## Use: var sm := SiteManager.new(); add_child(sm); sm.setup(globe_node, planet_id, sites_array).
 ## sites_array: SphereTerrain.reserve_site results, hub 0 first.
 
+signal before_footprints
 signal site_built(i: int, prefab: SitePrefab)
 ## Some anchors moved out of the prefab's geometry after the first physics frame (re-read them).
 signal anchors_fixed(i: int, prefab: SitePrefab)
@@ -323,6 +324,9 @@ func _clear_footprints(i: int, p: SitePrefab) -> void:
 			small.append_array(c.call("prop_rects"))  # [v3city] parked wrecks and shelters
 	if rects.is_empty():
 		return
+	# Preserve the pre-build survey once, never a transient count midway
+	# through paving a building's footprint.
+	before_footprints.emit()
 	var ko: YardKeepOut = _keep_out(i)
 	if ko:  # [v1yard] the start yard: pieces keep off the buildings one by one; only cells wholly under them go clean
 		ko.add_footprints(rects)

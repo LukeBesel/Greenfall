@@ -37,6 +37,7 @@ var _survey_all := false
 var _funding := false
 var _first_clear_only := false
 var _survey_counts := Vector2i.ZERO
+var _survey_earned := 0.0
 var _survey_at := -100000
 var _survey_route := preload("res://story/survey_route.gd").new()
 var _local_sweep := preload("res://systems/glim/glim_sweep.gd").new()
@@ -1372,7 +1373,13 @@ func progress(expanded: bool = false, def: Dictionary = {}) -> Array:
 		if now - _survey_at >= 250:
 			var sites := OrbitSites.of(world)
 			_survey_counts = sites.sm.live_counts() if sites and sites.sm else Vector2i.ZERO
+			var share := float(_survey_counts.x) / maxi(1, _survey_counts.y)
+			_survey_earned = Goals.earned_departure(sites.sm, share) if sites and sites.sm else share
 			_survey_at = now
+		if _survey_earned >= tgt and _survey_counts.x < ceili(tgt * _survey_counts.y - 1e-9):
+			# An earned gate may outlast its original cells. Do not invent
+			# a live hex count to describe a historical achievement.
+			return [1.0, "%.2f%% / %d%%" % [tgt * 100.0, roundi(tgt * 100.0)]]
 		return survey_progress(_survey_counts, tgt, expanded)
 	var v: float = minf(value_of(def), tgt)
 	if v < tgt and def.get("id") in ["hex3", "hex10"] and def.get("key") == "hexes_cleaned":

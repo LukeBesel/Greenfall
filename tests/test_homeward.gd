@@ -1141,3 +1141,51 @@ func test_verdance_keeps_the_flight_and_full_recovery_separate_across_continue()
 	assert_true(show._queue.is_empty())
 	assert_true(Homeward.store_current(1.0).is_empty())
 	assert_eq(Homeward.picks(), before, "no duplicate pay or extra relic on the starting planet")
+
+
+func test_departure_is_kept_when_a_new_footprint_covers_the_deciding_cell(same_frame = use_parameters([true, false])) -> void:
+	var show := _returning_director()
+	var sm := OrbitSites.of(show.world).sm
+	sm.globe = autofree(OrbitPlanet.new())
+	sm.cells = SphereCells.new(100)
+	sm.built = PackedByteArray([1])
+	for i: int in 100:
+		sm._region_of[i] = 0
+		sm.cells.set_junk(i, 0.0 if i < 14 else 0.8)
+	show._watch_departure()
+	show._process(0.01)
+	assert_eq(Homeward.stored_pct(0), 0.0)
+	sm.cells.set_junk(14, 0.0)
+	if not same_frame:
+		show._process(0.01)
+	sm.before_footprints.emit()
+	sm._clear_cell(14)
+	assert_eq(sm.live_counts(), Vector2i(14, 99))
+	assert_eq(Homeward.stored_pct(0), 0.15)
+	Homeward.hud_override = sm.planet_fraction()
+	CradleMode.profile = CradleMode.from_dict(JSON.parse_string(JSON.stringify(CradleMode.to_dict())))
+	assert_true(Homeward.leave_ready(0))
+	assert_eq(Goals.planet_pct(show.world), 0.15)
+	var objectives: Objectives = autofree(Objectives.new())
+	objectives.world = show.world
+	var gate := {"type": "planet_pct", "id": "exit", "target": 0.15}
+	assert_eq(objectives.progress(true, gate), [1.0, "15.00% / 15%"])
+	gate.target = 0.17
+	assert_eq(objectives.progress(true, gate)[1], "14.14%  ·  14 / 17")
+	assert_lt(sm.planet_fraction(), 0.15)
+	sm.cells.set_junk(15, 0.0)
+	assert_eq(Goals.planet_pct(show.world), 15.0 / 99.0)
+
+
+func test_crew_after_boarding_cannot_open_departure() -> void:
+	var show := _returning_director()
+	var sm := OrbitSites.of(show.world).sm
+	sm.cells = SphereCells.new(1)
+	sm.built = PackedByteArray([1])
+	sm._region_of[0] = 0
+	sm.cells.set_junk(0, 0.0)
+	show.world.launching = true
+	show._watch_departure()
+	show._process(0.01)
+	sm.before_footprints.emit()
+	assert_eq(Homeward.stored_pct(0), 0.0)
