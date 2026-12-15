@@ -914,6 +914,8 @@ func _process(delta: float) -> void:
 		_bank_slots = int(objectives.target_of(def))
 		_bank_done = mini(int(objectives.value_of(def)), _bank_slots)
 	_bank_work = clampf(_shown * _bank_slots - _bank_done, 0.0, 1.0)
+	if bank and def.has("stage"):
+		_bank_segments(int(def.stage))
 	var survey: bool = substep.is_empty() and def.get("type") == "planet_pct"
 	if survey and DEPARTURE_POINTS.has(def.get("id", "")):
 		_departure_segments(def, objectives._survey_counts)
@@ -935,6 +937,19 @@ func _process(delta: float) -> void:
 	_count.visible = _count.text != ""
 	_bar.queue_redraw()
 	_pips.queue_redraw()
+
+
+## Each small stretch lights one segment. The last stretch may be shorter.
+func _bank_segments(stage: int) -> void:
+	if stage <= 1 or _bank_slots <= 0:
+		return
+	var total := _bank_slots
+	var done := _bank_done
+	_bank_slots = ceili(float(total) / stage)
+	_bank_done = floori(float(done) / stage) if done < total else _bank_slots
+	var first := _bank_done * stage
+	var span := mini(stage, total - first)
+	_bank_work = (done - first + _bank_work) / span if span > 0 else 0.0
 
 
 ## The first ten segments include the land cleared before Stack Works.

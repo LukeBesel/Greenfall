@@ -277,3 +277,49 @@ func test_east_town_is_across_the_river() -> void:
 	assert_false(BellfordRiver.west(_g, core))
 	assert_true(BellfordRiver.in_east_town(_g, core))
 	assert_false(BellfordRiver.in_east_town(_g, Vector2.ZERO), "the pad town is not the east town")
+
+
+func test_new_west_route_and_legacy_repair_thresholds() -> void:
+	var saved := GameState.flags
+	var old := Bellford.inst
+	GameState.flags = {"wend_local_route": true}
+	var town: Bellford = autofree(Bellford.new())
+	Bellford.inst = town
+	town.so = autofree(SliceOrbit.new())
+	town.so.globe = autofree(OrbitPlanet.new())
+	town.so.globe.shore_v = 5
+	town.bridge = autofree(BellfordBridge.new())
+	town.west_cells = PackedInt32Array(range(1599))
+	town.east_cells = PackedInt32Array([1599])
+	for count in [10, 24, 25, 50, 75, 99, 100]:
+		town.totals.west = Vector2i(count, 1599)
+		town.shares.west = float(count) / 1599
+		var task := town.crossing_task()
+		if count < 100:
+			assert_eq(task.id, "wend_approach")
+			assert_eq(task.need, 100)
+			assert_eq(task.stage, 10)
+			assert_false(town._can_repair())
+			assert_string_contains(town.prompt(true), "/ 100")
+		else:
+			assert_eq(task.id, "wend_repair")
+	town.totals.west = Vector2i(10, 50)
+	assert_eq(town.west_needed(), 0.2)
+	GameState.flags = {}
+	town.totals.west = Vector2i(16, 1599)
+	town.shares.west = 16.0 / 1599
+	assert_eq(town.crossing_task().id, "wend_repair")
+	GameState.flags = saved
+	Bellford.inst = old
+
+func test_bank_segments_keep_partial_blocks_and_a_short_last_group() -> void:
+	var card := ObjectiveCard.new()
+	add_child_autofree(card)
+	for count in [0, 9, 10, 21, 22]:
+		card._bank_slots = 22
+		card._bank_done = count
+		card._bank_work = 0.5
+		card._bank_segments(10)
+		assert_eq(card._bank_slots, 3)
+		assert_eq(card._bank_done, 3 if count == 22 else floori(count / 10.0))
+		assert_almost_eq(card._bank_work, float({0: 0.05, 9: 0.95, 10: 0.05, 21: 0.75, 22: 0.0}[count]), 0.0001)

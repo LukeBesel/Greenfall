@@ -688,56 +688,56 @@ msgstr "按  {open_globe}  看看星球有多少已经干净"
 msgid "Rocket parts recovered from both banks."
 msgstr "两岸的火箭零件都找到了。"
 
-#: planet/bellford/bellford.gd:269
+#: planet/bellford/bellford.gd:282
 msgid "Repair the Wend Bridge"
 msgstr "修好温德桥"
 
-#: planet/bellford/bellford.gd:270
+#: planet/bellford/bellford.gd:283
 msgid "Use {interact} at the west end of the bridge."
 msgstr "在桥的西端按{interact}。"
 
-#: planet/bellford/bellford.gd:270 story/objectives.gd:3598 ui/list_detail.gd:1053
+#: planet/bellford/bellford.gd:283 story/objectives.gd:3598 ui/list_detail.gd:1053
 #: ui/objective_card.gd:494 ui/objective_card.gd:866
 msgid "Dig up parts, or find them in trash."
 msgstr "挖出零件，或者在垃圾里找。"
 
-#: planet/bellford/bellford.gd:271
+#: planet/bellford/bellford.gd:284
 msgid "The bridge controls are on your side. The crew can cross once you fix it."
 msgstr "桥的控制台在你这边。修好桥，队员们就能过河了。"
 
-#: planet/bellford/bellford.gd:279 planet/bellford/bellford.gd:403
+#: planet/bellford/bellford.gd:292 planet/bellford/bellford.gd:419
 msgid "Clean the west bank"
 msgstr "清理西岸"
 
-#: planet/bellford/bellford.gd:279
+#: planet/bellford/bellford.gd:292
 msgid "Clean the east bank"
 msgstr "清理东岸"
 
-#: planet/bellford/bellford.gd:280
+#: planet/bellford/bellford.gd:293
 msgid "Clear blocks with your crew to recover rocket parts."
 msgstr "和队员一起清理街区，找回火箭零件。"
 
-#: planet/bellford/bellford.gd:282
+#: planet/bellford/bellford.gd:298
 msgid "Clear blocks near home to reach the bridge controls."
 msgstr "清理基地附近的街区，找到桥的控制台。"
 
-#: planet/bellford/bellford.gd:283
+#: planet/bellford/bellford.gd:299
 msgid "There are rocket parts on both banks. Start on this side of the Wend."
 msgstr "两岸都有火箭零件。先从温德河这边找起。"
 
-#: planet/bellford/bellford.gd:285
+#: planet/bellford/bellford.gd:301
 msgid "Cross the bridge, Lumi. Your crew can bring the bales back."
 msgstr "过桥吧，露米。队员们能把压缩包运回来。"
 
-#: planet/bellford/bellford.gd:287 story/objectives.gd:2243 systems/glim/glim_guide.gd:465
+#: planet/bellford/bellford.gd:303 story/objectives.gd:2243 systems/glim/glim_guide.gd:465
 msgid "Let your crew handle heavy junk or buy Lift Strength II at the workbench."
 msgstr "把重型垃圾交给队员，或在工作台购买二级起重力。"
 
-#: planet/bellford/bellford.gd:408
+#: planet/bellford/bellford.gd:424
 msgid "E   Repair the Wend Bridge  (%s)"
 msgstr "E   修理Wend 桥（%s）"
 
-#: planet/bellford/bellford.gd:430
+#: planet/bellford/bellford.gd:446
 msgid "Wend Bridge open. Your crew can cross now."
 msgstr "Wend 桥已通行。你的队伍可以过桥了。"
 
@@ -1854,23 +1854,23 @@ msgstr "走到发射台上的火箭旁，按 [%s] 选择要飞去的地方。"
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "能量电池充能中：%s。火箭升级能让它们充得更快。"
 
-#: scenes/slice_orbit.gd:515 ui/objective_card.gd:801
+#: scenes/slice_orbit.gd:518 ui/objective_card.gd:801
 msgid "Milestone: %d hexes clean!"
 msgstr "里程碑：%d 个六角格已清理！"
 
-#: scenes/slice_orbit.gd:595 systems/camp/camp.gd:210 tools/orbit_roundtrip.gd:569
+#: scenes/slice_orbit.gd:598 systems/camp/camp.gd:210 tools/orbit_roundtrip.gd:569
 msgid "E   Fix the workbench"
 msgstr "E   修理工作台"
 
-#: scenes/slice_orbit.gd:595 systems/camp/camp.gd:211 ui/hud.gd:909
+#: scenes/slice_orbit.gd:598 systems/camp/camp.gd:211 ui/hud.gd:909
 msgid "E   Open the workbench"
 msgstr "E   打开工作台"
 
-#: scenes/slice_orbit.gd:1200
+#: scenes/slice_orbit.gd:1203
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "升级需要工作台。回基地去吧。"
 
-#: scenes/slice_orbit.gd:1300 systems/camp/camp.gd:256
+#: scenes/slice_orbit.gd:1303 systems/camp/camp.gd:256
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "工作台修好了！在它旁边按 %s 购买升级。"
 
@@ -2520,7 +2520,7 @@ msgid "Perfect! {cube} to bale. Finish selling for +%d cubes."
 msgstr "完美！按{cube}打包。完成销售后额外获得%d方块。"
 
 #: story/objectives.gd:819 ui/bench_kit.gd:180 ui/objective_card.gd:601
-#: ui/objective_card.gd:1047 ui/upgrade_card.gd:272
+#: ui/objective_card.gd:1062 ui/upgrade_card.gd:272
 msgid "need %s"
 msgstr "还差%s"
 

@@ -90,6 +90,12 @@ Keep the active direction beyond eight seconds, including radio, toasts, languag
 
 The automated Verdance departure run repaired the bridge after 22 tiles and finished the active route in about 162 simulated minutes. These are fast scripted actions, not a human playtime estimate. Revisit the bridge gate and local crew upgrades before tuning the departure threshold.
 
+### Wend pacing trial for fresh landings
+
+Only a fresh Verdance landing sets wend_local_route. Continue retains the original promise including existing repairs. The seed 4471 route now asks for 100 home-bank blocks with 10-block progress segments, then nine east blocks in groups of three. Smaller banks scale down. The bridge prompt, task, repair check and crew priorities all read west_needed(). The normal west quota is already covered on crossing, avoiding another trip.
+
+113 headless tests passed across Bellford, crews, outposts, guidance and departure. The scripted run bought Lift II after 30, repaired at 100 and paid for Mk V after 226.4 or 234.1 simulated minutes from the opening fixture clock. Both used the same 15% minimum. The second run used crew-only income on the final stretch. These are simulated minutes, not wall time. Test whether the new lead-up is engaging, whether more optional upgrades are needed and whether terrain limits reach on other seeds. The previous Mac patch 060869b5 includes persistent guidance but predates this gate.
+
 ## How to verify a shared fix
 
 For each item, identify the affected family, trace the shared implementation and check for separate paths. Preserve intentional differences. Examples of coverage include

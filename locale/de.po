@@ -688,56 +688,56 @@ msgstr "Drück  {open_globe}  und sieh, wie viel vom Planeten sauber ist"
 msgid "Rocket parts recovered from both banks."
 msgstr "Raketenteile an beiden Ufern geborgen."
 
-#: planet/bellford/bellford.gd:269
+#: planet/bellford/bellford.gd:282
 msgid "Repair the Wend Bridge"
 msgstr "Repariere die Wendbrücke"
 
-#: planet/bellford/bellford.gd:270
+#: planet/bellford/bellford.gd:283
 msgid "Use {interact} at the west end of the bridge."
 msgstr "Drücke am Westende der Brücke {interact}."
 
-#: planet/bellford/bellford.gd:270 story/objectives.gd:3598 ui/list_detail.gd:1053
+#: planet/bellford/bellford.gd:283 story/objectives.gd:3598 ui/list_detail.gd:1053
 #: ui/objective_card.gd:494 ui/objective_card.gd:866
 msgid "Dig up parts, or find them in trash."
 msgstr "Grab Teile aus oder finde sie im Müll."
 
-#: planet/bellford/bellford.gd:271
+#: planet/bellford/bellford.gd:284
 msgid "The bridge controls are on your side. The crew can cross once you fix it."
 msgstr "Die Brückensteuerung ist auf deiner Seite. Nach der Reparatur kann dein Team rüber."
 
-#: planet/bellford/bellford.gd:279 planet/bellford/bellford.gd:403
+#: planet/bellford/bellford.gd:292 planet/bellford/bellford.gd:419
 msgid "Clean the west bank"
 msgstr "Säubere das Westufer"
 
-#: planet/bellford/bellford.gd:279
+#: planet/bellford/bellford.gd:292
 msgid "Clean the east bank"
 msgstr "Säubere das Ostufer"
 
-#: planet/bellford/bellford.gd:280
+#: planet/bellford/bellford.gd:293
 msgid "Clear blocks with your crew to recover rocket parts."
 msgstr "Säubere mit deinem Team Häuserblocks, um Raketenteile zu bergen."
 
-#: planet/bellford/bellford.gd:282
+#: planet/bellford/bellford.gd:298
 msgid "Clear blocks near home to reach the bridge controls."
 msgstr "Säubere die Blocks nahe der Basis, um zur Brückensteuerung zu gelangen."
 
-#: planet/bellford/bellford.gd:283
+#: planet/bellford/bellford.gd:299
 msgid "There are rocket parts on both banks. Start on this side of the Wend."
 msgstr "An beiden Ufern liegen Raketenteile. Fang auf dieser Seite des Wend an."
 
-#: planet/bellford/bellford.gd:285
+#: planet/bellford/bellford.gd:301
 msgid "Cross the bridge, Lumi. Your crew can bring the bales back."
 msgstr "Über die Brücke, Lumi. Dein Team kann die Ballen zurückbringen."
 
-#: planet/bellford/bellford.gd:287 story/objectives.gd:2243 systems/glim/glim_guide.gd:465
+#: planet/bellford/bellford.gd:303 story/objectives.gd:2243 systems/glim/glim_guide.gd:465
 msgid "Let your crew handle heavy junk or buy Lift Strength II at the workbench."
 msgstr "Überlass schweren Müll deinem Team oder kauf Hebekraft II an der Werkbank."
 
-#: planet/bellford/bellford.gd:408
+#: planet/bellford/bellford.gd:424
 msgid "E   Repair the Wend Bridge  (%s)"
 msgstr "E   Wendbrücke reparieren  (%s)"
 
-#: planet/bellford/bellford.gd:430
+#: planet/bellford/bellford.gd:446
 msgid "Wend Bridge open. Your crew can cross now."
 msgstr "Wendbrücke offen. Dein Team kann jetzt rüber."
 
@@ -1863,23 +1863,23 @@ msgstr "Geh zur Rakete auf der Startrampe und drück [%s], um dein Ziel zu wähl
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "Energiezellen laden: %s. Raketen-Upgrades füllen sie schneller."
 
-#: scenes/slice_orbit.gd:515 ui/objective_card.gd:801
+#: scenes/slice_orbit.gd:518 ui/objective_card.gd:801
 msgid "Milestone: %d hexes clean!"
 msgstr "Meilenstein: %d Hexfelder sauber!"
 
-#: scenes/slice_orbit.gd:595 systems/camp/camp.gd:210 tools/orbit_roundtrip.gd:569
+#: scenes/slice_orbit.gd:598 systems/camp/camp.gd:210 tools/orbit_roundtrip.gd:569
 msgid "E   Fix the workbench"
 msgstr "E   Werkbank reparieren"
 
-#: scenes/slice_orbit.gd:595 systems/camp/camp.gd:211 ui/hud.gd:909
+#: scenes/slice_orbit.gd:598 systems/camp/camp.gd:211 ui/hud.gd:909
 msgid "E   Open the workbench"
 msgstr "E   Werkbank öffnen"
 
-#: scenes/slice_orbit.gd:1200
+#: scenes/slice_orbit.gd:1203
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "Upgrades brauchen eine Werkbank. Zurück zur Basis."
 
-#: scenes/slice_orbit.gd:1300 systems/camp/camp.gd:256
+#: scenes/slice_orbit.gd:1303 systems/camp/camp.gd:256
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "Werkbank repariert! Drück dort %s, um Upgrades zu kaufen."
 
@@ -2529,7 +2529,7 @@ msgid "Perfect! {cube} to bale. Finish selling for +%d cubes."
 msgstr "Perfekt! Mit {cube} pressen. Nach dem Verkauf gibt's +%d Würfel."
 
 #: story/objectives.gd:819 ui/bench_kit.gd:180 ui/objective_card.gd:601
-#: ui/objective_card.gd:1047 ui/upgrade_card.gd:272
+#: ui/objective_card.gd:1062 ui/upgrade_card.gd:272
 msgid "need %s"
 msgstr "fehlt %s"
 

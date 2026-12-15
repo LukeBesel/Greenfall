@@ -242,7 +242,20 @@ func bank_goal() -> float:
 	return float(tuning.get("banks_goal", cfgv("banks_goal", 0.35)))
 
 
+## New landings finish the home side before crossing. Existing saves retain
+## the threshold that was promised when their globe was built.
+func local_route() -> bool:
+	return inland() and bool(GameState.flags.get("wend_local_route", false))
+
+
 func west_needed() -> float:
+	var total: int = totals.west.y
+	if local_route() and total > 0:
+		var target := int(cfgv("starter", {}).get("west_blocks", 100))
+		# Scale down on unusually small banks. Avoid a second west trip.
+		var limit := maxi(1, floori(total * 0.2))
+		var blocks := maxi(_blocks_needed(total, bank_goal()), mini(limit, target))
+		return float(blocks) / total
 	var tuning: Dictionary = cfgv("starter", {}) if inland() else {}
 	return float(tuning.get("west_share", bcfg().get("west_share", 0.2)))
 
@@ -278,6 +291,9 @@ func crossing_task() -> Dictionary:
 	var result := {"id": id, "type": "river", "bank": key, "need": need, "have": counts.x,
 		"text": tr("Clean the west bank") if west else tr("Clean the east bank"),
 		"desc": tr("Clear blocks with your crew to recover rocket parts.")}
+	# A permanent total with short sections, never a moving finish line.
+	if local_route():
+		result["stage"] = maxi(1, int(cfgv("starter", {}).get(key + "_stage", 1)))
 	if not bridge_fixed():
 		result.desc = tr("Clear blocks near home to reach the bridge controls.")
 		result.lines = [tr("There are rocket parts on both banks. Start on this side of the Wend.")]

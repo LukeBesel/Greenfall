@@ -55,6 +55,7 @@ func build(p_world: Node3D) -> void:
 		loaded = true
 	elif not DevHooks.has("fresh"):
 		loaded = SaveManager.load_game()
+	var fresh_landing := not loaded
 	var od: Dictionary = OrbitSave.migrate(GameState.orbit) if loaded else {}
 	AssetLib.tracing = DevHooks.has("load-report") or DevHooks.has("record-preload")  # [v5load] blocking model loads, to the end of the build
 	AssetLib.traced.clear()
@@ -87,6 +88,8 @@ func build(p_world: Node3D) -> void:
 	# Older globes may have only wake totals and no individual workshop receipts.
 	if pid == "verdance" and od.is_empty() and not migrate:
 		GameState.flags["verdance_repair_route"] = true
+		if fresh_landing:
+			GameState.flags["wend_local_route"] = true
 	var report: Dictionary = {}
 	var hook := Callable()
 	if migrate:

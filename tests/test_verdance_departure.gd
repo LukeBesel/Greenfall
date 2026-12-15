@@ -259,6 +259,23 @@ func _base() -> bool:
 
 
 func _cross() -> bool:
+	# Exercise each live card, with the same per-job safety bound as other work.
+	for milestone: int in range(30, 100, 10):
+		_river._measure()
+		assert_eq(_river.crossing_task().need, 100)
+		assert_eq(_river.crossing_task().stage, 10)
+		assert_false(_river._can_repair())
+		var reached := func() -> bool:
+			_river._measure()
+			return _river.totals.west.x >= milestone
+		if not _work("west %d" % milestone, {}, reached):
+			return false
+		_mark("west %d" % milestone)
+		if milestone == 30:
+			if not _equipment(["lift_strength"]):
+				return false
+			_mark("Lift Strength II")
+	assert_eq(_river.crossing_task().need, 100)
 	var condition := func() -> bool:
 		_river._measure()
 		return _river.shares.west >= _river.west_needed()
@@ -268,16 +285,13 @@ func _cross() -> bool:
 	var parts := _balance("parts")
 	_river.use()
 	assert_true(Bellford.bridge_fixed())
-	assert_eq(parts - _balance("parts"), float(_river.cost()["parts"]))
+	assert_almost_eq(parts - _balance("parts"), float(_river.cost()["parts"]), 0.000001)
 	var task := _river.crossing_task()
 	assert_eq(task["id"], "wend_east")
 	_mark("Wend repaired")
-	# Mixed land outside the starter patch includes heavy pieces. Buy Lift
-	# Strength II while the home workbench is still close.
-	if not _equipment(["lift_strength"]):
-		return false
-	assert_ne(_river.crossing_task()["desc"], task["desc"], "the heavy-junk hint retires at Lift II")
-	_mark("Lift Strength II")
+	assert_eq(Pace.lift_class(), Pace.SIZE_LARGE)
+	assert_false(task.desc.contains("Lift Strength II"), "the heavy-junk hint retires at Lift II")
+	assert_gte(_river.totals.west.x, 100)
 	_target(_river.east_cells)
 	for bank: String in ["east", "west"]:
 		if bank == "west":
@@ -1051,6 +1065,7 @@ func _drive(active: bool) -> void:
 
 func test_earn_a_flight_from_a_fresh_verdance(active = use_parameters([true, false])) -> void:
 	_play_opening(false, "compactor_pressure")
+	GameState.flags["wend_local_route"] = true
 	_attach_sites()
 	if not _equipment(["lift_strength", "scoop_speed", "carry_stack"]) or not _base():
 		return

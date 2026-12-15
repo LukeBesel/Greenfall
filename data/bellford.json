@@ -29,6 +29,9 @@
  "starter": {
   "_doc": "Inland landing, shore v5 and later. Share of the west bank to repair, then share of each bank for the short rocket. The older values above keep existing profiles intact.",
   "west_share": 0.01,
+  "west_blocks": 100,
+  "west_stage": 10,
+  "east_stage": 3,
   "banks_goal": 0.02
  },
  "east_town": {
