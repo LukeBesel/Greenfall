@@ -63,6 +63,10 @@ var _patches: Dictionary = {}  # painted clean cell -> {cells, area} of its edge
 ## Cells of the patches finished in the tick or prune pass under way. -1: none
 ## is open. Several patches closing together give one area_finished.
 var _area_batch: int = -1
+## Optional choice of unpainted work: (crew, from, hub, lim, role, who) -> a
+## cell it has claimed, or -1 for the ordinary nearest-first search. Unset in
+## the game. Paint, the home survey and Bellford's banks are all tried first.
+var idle_picker: Callable
 var cashed: float = 0.0
 var depots: Dictionary = {}  # hub cell -> depot cell
 ## Exact drop-off points (unit directions) per hub cell, e.g. the Depot's spot on the start pad.
@@ -1096,6 +1100,10 @@ func claim_dirty(from: int, hub: int, p_rings: int = -1, role: String = "clean",
 		if zc >= 0:
 			return zc
 		zone = {}
+	if zone.is_empty() and idle_picker.is_valid():
+		var pick := int(idle_picker.call(self, from, hub, lim, role, who))
+		if pick >= 0:
+			return pick
 	return _claim_in(from, hub, lim, role, who, zone)
 
 
