@@ -152,6 +152,7 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 - GF-173 · `test_gf_economy.gd` `test_two_bales_buy_about_one_upgrade`: two first bales (14.22 cubes each at the starter chest) cover the cheapest tool (Carry Stack I, 8) but not a third one (Chest Size, 35). `test_magnet_comes_late_and_is_capped` checks base level 2, Lift Strength and Scoop Size first, 6 levels of 0.6 m and a first price over 20 bales. `test_magnet_sweep.gd` `test_recheck_lift_and_block_access_before_the_next_pull` keeps heavy pieces out of the pull.
 - GF-176 · `tests/test_start_liftable.gd` `test_95_percent_clears_the_rest` removes pieces until the hex flips at 95%, then finds every leftover swept and the hex clean. `test_robots_near_and_far_use_the_rule` and `test_hex_leftovers.gd` `test_bite_over_95_flips` cover robots and far cells. All pass.
 - GF-177 · Fresh `--hex-audit --hex-audit-hubs --hex-audit-quit` on 15 Dec: 33 start-area hexes (50 m), stuck 0, big 0, and every far station's 85 m pad ring clearable at Lift 0 (stations_short=0). Beyond the start area the goal chain asks for Lift Strength I before the first hex (`data/goals.json` lift_1). `test_start_liftable.gd` passes 4/4.
+- GF-153 · Card and goal text: the objective card's labels wrap and `test_v10ui.gd` fits them in every language; the expanded goal rows wrap instead of "…" and every goal reads in at most three lines (`test_reward_receipts.gd` `test_goal_rows_wrap_and_never_cut_in_any_language`). The goal line's count and reward ran up to 16 px past the row in English, German and French (earn_100k); the bar now gives way and `test_expanded_goal_line_fits_the_count_and_reward_in_every_language` passes in 8 locales. Prices round up the same way on the card, bench and prompts (`Currencies.price_units`), and the card's saving-up line uses `Currencies.price_text`. 13/13 pass.
 
 ## December 11 checklist · source wording
 
@@ -423,7 +424,7 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 
 - [ ] [GF-151](reference/lucas_dec11.txt#L193) Only one message line on screen at a time, anywhere (subtitles, toasts, rewards, hints), each up long enough for an average reader. Far fewer messages overall.
 - [ ] [GF-152](reference/lucas_dec11.txt#L194) Subtitles at the bottom, readable on any background. Heavy glitch effect only on redacted story text.
-- [ ] [GF-153](reference/lucas_dec11.txt#L195) Card and goal text never cut off, and the same numbers everywhere (HUD, card and bench agree).
+- [x] [GF-153](reference/lucas_dec11.txt#L195) Card and goal text never cut off, and the same numbers everywhere (HUD, card and bench agree).
 - [x] [GF-154](reference/lucas_dec11.txt#L196) Every reward message names exactly what you got.
 
 #### Machine screens (workbench, Bot Bay, Locker and the rest)

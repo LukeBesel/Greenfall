@@ -225,3 +225,26 @@ func test_goal_rows_wrap_and_never_cut_in_any_language() -> void:
 			if probe.get_line_count() > 3:
 				bad.append("%s: %s (%d lines)" % [loc, probe.text, probe.get_line_count()])
 	assert_eq(bad, PackedStringArray(), "every goal reads in at most three lines at the row's width")
+
+
+## [GF-153] The expanded goal list draws "count / target" and the reward left of the bar: with the
+## longest numbers and rewards in every language, the bar gives way and nothing runs off the row.
+func test_expanded_goal_line_fits_the_count_and_reward_in_every_language() -> void:
+	var goals: Array = Economy.read_json("res://data/goals.json").get("goals", [])
+	var font: Font = UITheme.font()
+	var bad: PackedStringArray = []
+	for loc: String in LOCALES:
+		TranslationServer.set_locale(loc)
+		for g: Dictionary in goals:
+			var tgt: float = float(g.get("target", 1))
+			var count := "%s / %s" % [GoalsPanel._n(tgt), GoalsPanel._n(tgt)] if tgt > 1.0 else ""
+			var rw: String = GoalsPanel.reward_text(g.get("reward", {}), 1.0)
+			var lw := GoalsPanel.bar_width(GoalsPanel.W, font, count, rw, true)
+			var left: float = GoalsPanel.W - lw - 8.0
+			if count != "":
+				left -= font.get_string_size(count, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x + 12.0
+			left -= font.get_string_size(rw, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
+			if left < 0.0:
+				bad.append("%s %s: %s %s (%.0f px over)" % [loc, g.get("id"), count, rw, -left])
+	TranslationServer.set_locale("en")
+	assert_eq(bad, PackedStringArray(), "count and reward stay on the row")

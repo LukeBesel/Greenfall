@@ -246,7 +246,8 @@ func _draw_line(r: Dictionary) -> void:
 	elif tgt > 1.0:
 		var v: float = minf(_goals.value_of(gi), tgt)
 		txt = "%s / %s" % [_n(floorf(v)), _n(tgt)]
-	var lw: float = 150.0 if expanded else 120.0
+	var rw: String = reward_text(_goals.reward_of(gi), 1.0) if expanded else ""
+	var lw: float = bar_width(w, font, txt, rw, expanded)
 	var x0: float = w - lw
 	line.draw_rect(Rect2(x0, y, lw, 2.0), Color(1, 1, 1, 0.14))
 	line.draw_rect(Rect2(x0, y, lw * (1.0 if fl > 0.0 else f), 2.0), col)
@@ -258,7 +259,6 @@ func _draw_line(r: Dictionary) -> void:
 		line.draw_string(font, Vector2(tx, y + 8.0), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, UITheme.GREEN if fl > 0.0 else UITheme.MUTED)
 		tx -= 12.0
 	if expanded:
-		var rw: String = reward_text(_goals.reward_of(gi), 1.0)
 		if rw != "":
 			var w2: float = font.get_string_size(rw, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
 			line.draw_string_outline(font, Vector2(tx - w2, y + 8.0), rw, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 4, Color(0, 0, 0, 0.4))
@@ -295,6 +295,22 @@ func _celebrate(r: Dictionary) -> void:
 
 
 ## [clarity] Parts too: "Style a robot in the Locker" pays 60 parts and showed "+300 cubes" only.
+## [GF-153] The progress bar gives way so the count and the reward never run past the row's
+## left edge (long rewards in German or French at 720p): full width when there is room, never
+## under BAR_MIN.
+const BAR_MIN: float = 40.0
+
+
+static func bar_width(w: float, font: Font, count: String, reward: String, wide: bool) -> float:
+	var full: float = 150.0 if wide else 120.0
+	var need: float = 8.0
+	if count != "":
+		need += font.get_string_size(count, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x + 12.0
+	if reward != "":
+		need += font.get_string_size(reward, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
+	return clampf(w - need, BAR_MIN, full)
+
+
 static func reward_text(reward: Dictionary, t: float) -> String:
 	var parts: Array[String] = []
 	if float(reward.get("cubes", 0.0)) > 0.0:
