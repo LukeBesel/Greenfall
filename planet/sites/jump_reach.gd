@@ -13,7 +13,8 @@ extends RefCounted
 ## what a hop from the ground below it could not clear.
 ## A TRAP is a spot the generous hop reaches that has no strict way back: reachable by jumping but
 ## not leavable. Small ones on the ground (under POCKET_MAX_M2) are listed and left to the rescue
-## lift (Patch._pocket_watch); one up on something, or a bigger shut-in area, fails the audit. Also listed: the ground a hop adds to walking (a fenced lot is a gate skipped) and
+## lift (Patch._pocket_watch); small ledges up on something (under PERCH_MAX_M2) to the perch
+## watch (Patch._perch_watch); a bigger shut-in area fails the audit. Also listed: the ground a hop adds to walking (a fenced lot is a gate skipped) and
 ## what he can get onto (by collider), so the jump height is chosen knowing what it opens.
 ## Junk heaps are left out (they are walls at any height for Lumi and go as the town is cleaned),
 ## lake cells are closed (no Hover Jets), bales add nothing (the motor's rule above: no stair).
@@ -32,6 +33,9 @@ const MAX_LV: int = 4
 const REACH_MARGIN: float = 0.03
 ## Shut-in ground a hop may reach, up to this size, is a pocket for the rescue lift, not a failure.
 const POCKET_MAX_M2: float = 6.0
+## [todo-qa] A ledge up on something a hop may reach with no hop back, up to this size, is left to
+## the perch watch (Patch._perch_watch keeps him within PERCH_SPAN_M, 6 m, of where he got up).
+const PERCH_MAX_M2: float = 30.0
 enum { WALK, STRICT, GENEROUS }
 
 var space: PhysicsDirectSpaceState3D
@@ -464,9 +468,14 @@ func run(start: Vector2) -> Dictionary:
 	# Small pockets on the ground are left to the rescue lift (Patch._pocket_watch: shut in after a
 	# hop, he is lifted to open ground). A failure is a trap up on something, or a shut-in area big
 	# enough to be a yard (a gate skipped, a lot walled off).
+	# [todo-qa] Up on something, a small ledge is left to the perch watch (Patch._perch_watch: still
+	# trying to move and hop after PERCH_RESCUE_S, he is lifted down to open ground).
 	var bad: Array = []
 	for e: Array in out["traps"]:
-		if float(e[2]) >= 0.45 or int(e[0]) * STEP * STEP > POCKET_MAX_M2:
+		var m2: float = int(e[0]) * STEP * STEP
+		if float(e[2]) >= 0.45 and m2 > PERCH_MAX_M2:
+			bad.append(e)
+		elif float(e[2]) < 0.45 and m2 > POCKET_MAX_M2:
 			bad.append(e)
 	out["bad_traps"] = bad
 	out["ok"] = bad.is_empty()
@@ -557,7 +566,7 @@ static func report(tag: String, r: Dictionary) -> PackedStringArray:
 		for e: Array in tr_.slice(0, 12):
 			s.append("%d cells@(%.1f,%.1f) %.1f m up%s" % [int(e[0]), (e[1] as Vector2).x, (e[1] as Vector2).y, float(e[2]), "" if str(e[3]) == "" else " on " + str(e[3])])
 		var n_bad: int = (r.get("bad_traps", []) as Array).size()
-		var head: String = "walking alone" if which == "walk_traps" else ("HOP TRAPS (%d too big or up on something: FAIL)" % n_bad if n_bad > 0 else "small pockets a hop may reach, the rescue lift is the way out")
+		var head: String = "walking alone" if which == "walk_traps" else ("HOP TRAPS (%d too big: FAIL)" % n_bad if n_bad > 0 else "small pockets and ledges a hop may reach, the rescue lift is the way out")
 		lines.append("%s %s: %d spots with no hop back: %s" % [tag, head, tr_.size(), ", ".join(s)])
 	for d: Array in (r.get("doors", []) as Array).slice(0, 16):
 		var fl: Vector2 = d[1]

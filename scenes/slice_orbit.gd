@@ -305,6 +305,8 @@ func build(p_world: Node3D) -> void:
 		FeelProbe.attach(self)
 	if DevHooks.has("walk-homecoming"):
 		(load("res://tools/walk_homecoming.gd") as GDScript).call("run_dev", self)
+	if DevHooks.has("perch-probe"):  # [todo-qa] the lift down from a hop-trap ledge (tools/perch_probe.gd)
+		(load("res://tools/perch_probe.gd") as GDScript).call("run_dev", self)
 
 
 func _build_patch(fresh: bool) -> void:
