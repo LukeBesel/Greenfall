@@ -214,6 +214,8 @@ Independently reproduced five F001 failures (9dd4fccd) and two F006 failures (52
 
 **Walk243 · Mac d88f581e.** Rendered three staged compass layouts (open, both endpoints off scale, narrow coincident targets). SHA-256 04fdffc500a4c1346fb8bfa6718ab106f6fd57790aa50aa044a3bad271df6643. ZIP, updater syntax, executable mode, wrong pack refusal and reconstructed pack verified. Linux headless launch with intro skipped ran 2400 frames without engine errors. Ready in 13.701 s, longest frame 189 ms. Native Mac and live play route pending.
 
+**Walk246–250 · F146 independent replay.** Reproduced the closed-bridge east-bank failure using Claude's ace0c7ae fixture. Only if the regular land route to the Garden Row lane fails before repair, search from the lane back toward Lumi and remember dry next steps. A 32,000-cell trial missed seven of nine sampled east starts. With the limit removed all 15 west and nine east samples reached the lane dry. 56 tests passed including Bellford, waypoints and the local F146 replay with the expectation changed to arrival. The permanent test walks from 9610 on seed 4471. This covers terrain, not streamed building collisions. A long first search can cost frame time on affected old saves. Native timing remains open.
+
 ## How to verify a shared fix
 
 For each item, identify the affected family, trace the shared implementation and check for separate paths. Preserve intentional differences. Examples of coverage include

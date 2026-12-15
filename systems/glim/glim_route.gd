@@ -296,7 +296,7 @@ func road_turn(at: Vector3, dest: Vector3) -> Vector3:
 		return aim
 	# A crew route excludes entire blocks beside buildings. Lumi can
 	# take the pavement. Avoid wet bends, then probe the actual walls.
-	return Bellford.inst._bank_target(at, aim) if Bellford.active() else _turn(at, aim)
+	return Bellford.inst._bank_target(at, aim, not Bellford.bridge_fixed()) if Bellford.active() else _turn(at, aim)
 
 
 func guide(at: Vector3, dest: Vector3, offset := Vector3.ZERO, bend := Vector3.ZERO) -> Array[Transform3D]:

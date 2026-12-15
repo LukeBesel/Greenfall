@@ -349,7 +349,7 @@ func crossing_task() -> Dictionary:
 ## Farther from the deck the river turns back into both banks. Only find a
 ## land path if the direct line crosses water. Juno, the map and the marker
 ## share the result until Lumi moves a metre or changes destination.
-func _bank_target(pos: Vector3, goal: Vector3) -> Vector3:
+func _bank_target(pos: Vector3, goal: Vector3, allow_detour := false) -> Vector3:
 	if so == null or so.globe == null or so.globe.grid == null or pos.distance_squared_to(goal) <= 20.0 * 20.0:
 		return goal
 	if goal == _bank_goal and pos.distance_squared_to(_bank_from) < 1.0:
@@ -366,7 +366,10 @@ func _bank_target(pos: Vector3, goal: Vector3) -> Vector3:
 	var at := _bank_path.find(here)
 	if at < 0:
 		var land := func(h: int) -> bool: return so.globe.cells.state[h] != 5
-		_bank_path = SpherePath.astar_grid(grid, here, grid.cell_at_exact(goal), land, 800)
+		var end := grid.cell_at_exact(goal)
+		_bank_path = SpherePath.astar_grid(grid, here, end, land, 800)
+		if _bank_path.is_empty() and allow_detour:
+			_bank_path = _river_detour(here, end)
 		at = 0
 	if _bank_path.size() < 2:
 		return goal
@@ -378,6 +381,43 @@ func _bank_target(pos: Vector3, goal: Vector3) -> Vector3:
 			_bank_aim = step
 			break
 	return _bank_aim
+
+
+# A pre-repair save can put Lumi across the Wend from the road.
+# Only pay for this wider search when the local route failed. Keep
+# the dry next step for each visited cell so cutting corners is cheap.
+var _detour_end := -1
+var _detour_next := PackedInt32Array()
+
+
+func _river_detour(here: int, end: int) -> PackedInt32Array:
+	var grid := so.globe.grid
+	var state := so.globe.cells.state
+	var path := PackedInt32Array()
+	if state[here] == 5 or state[end] == 5:
+		return path
+	if _detour_end != end or _detour_next[here] < 0:
+		_detour_end = end
+		_detour_next.resize(grid.cell_count())
+		_detour_next.fill(-1)
+		_detour_next[end] = end
+		var queue := PackedInt32Array([end])
+		var i := 0
+		while i < queue.size() and _detour_next[here] < 0:
+			var at := queue[i]
+			i += 1
+			var base := at * SphereGrid.MAX_N
+			for k: int in grid.nbr_count[at]:
+				var nb := grid.nbr[base + k]
+				if _detour_next[nb] < 0 and state[nb] != 5:
+					_detour_next[nb] = at
+					queue.append(nb)
+	if _detour_next[here] >= 0:
+		path.append(here)
+		while here != end:
+			here = _detour_next[here]
+			path.append(here)
+	return path
 
 
 func _dry_line(pos: Vector3, goal: Vector3, cell: int) -> bool:

@@ -1110,3 +1110,30 @@ func test_stranded_driver_waits_for_repair_without_hiding_home_bales() -> void:
 	crew.run_far(600.0, 0.5)
 	assert_true(crew.units[0].carry.is_empty())
 	assert_almost_eq(crew.cashed, 27.0 * Hub.trade_mult(), 0.001)
+
+
+func test_garden_row_bearing_finds_a_dry_way_from_east_before_repair() -> void:
+	var previous := Bellford.inst
+	var opening := _opening_town()
+	var live := opening.so.globe
+	Bellford.inst = opening
+	GameState.flags[Bellford.FLAG_FIXED] = false
+	var guide := preload("res://systems/glim/glim_route.gd").new()
+	guide.field = SphereField.new(live.grid, live.terrain, live.cells)
+	guide.terrain = live.terrain
+	var pad := live.terrain.ground(live.grid.centers[live._shore_cell])
+	live.terrain.service_road(live.grid.centers[home], pad, 6.0, 34.0)
+	var pos := live.terrain.ground(live.grid.centers[9610])
+	assert_true(Bellford.on_east(pos))
+	var dry := true
+	for i: int in 4000:
+		if live.terrain.on_service_road(pos):
+			break
+		var aim := Waypoint.road_heading(guide, pos, pad, pad)
+		pos = live.terrain.ground(pos.move_toward(aim, 1.0).normalized())
+		if live.cells.state[live.grid.cell_at_exact(pos)] == 5:
+			dry = false
+			break
+	assert_true(dry, "no step into the Wend")
+	assert_true(live.terrain.on_service_road(pos), "arrived on the service lane")
+	Bellford.inst = previous
