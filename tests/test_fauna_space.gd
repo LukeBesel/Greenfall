@@ -284,3 +284,42 @@ func test_walker_stops_in_front_of_a_post() -> void:
 		if fa._step(frog, 1.0, 0.05):
 			break
 	assert_gt(frog.pos.x, 2.0, "an animal inside a prop walks out")
+
+
+## [perf] The beds and calls made on a worker (prepare_frontier_async, behind a build) are the
+## same sounds as the ones made on the spot.
+func test_frontier_sounds_made_on_a_worker_are_the_same() -> void:
+	var direct: Dictionary = {}
+	for id: String in ["wind", "lapping"]:
+		direct[id] = FaunaSounds._synth_loop(id).data
+	var calls: Dictionary = FaunaSounds._synth_frontier()
+	FaunaSounds._loops.erase("wind")
+	FaunaSounds._loops.erase("lapping")
+	await FaunaSounds.prepare_frontier_async(["wind", "lapping"])
+	for id: String in direct:
+		assert_true(FaunaSounds._loops.has(id), id + " registered")
+		assert_eq(FaunaSounds.loop_stream(id).data, direct[id], id + ": same samples")
+	assert_true(Audio.has_sound("ice_creak") and Audio.has_sound("heron"))
+	assert_eq((calls["heron"] as Array).size(), 3)
+
+
+## [perf] An ambience set up behind a build gets its beds' streams a few frames later.
+func test_ambience_beds_filled_after_a_build() -> void:
+	var b := BuildBudget.new()
+	var prev: BuildBudget = BuildBudget.current
+	BuildBudget.current = b
+	b.tree = get_tree()
+	var amb := FaunaAmbience.new()
+	add_child_autofree(amb)
+	amb.setup(["dust_flats"])
+	BuildBudget.current = prev
+	assert_false(amb._beds.is_empty())
+	for i: int in 120:
+		await get_tree().process_frame
+		var all: bool = true
+		for id: String in amb._beds:
+			all = all and (amb._beds[id] as AudioStreamPlayer).stream != null
+		if all:
+			break
+	for id: String in amb._beds:
+		assert_not_null((amb._beds[id] as AudioStreamPlayer).stream, id + " has its stream")

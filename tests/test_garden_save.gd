@@ -301,8 +301,8 @@ func test_background_write_resumes_auto_growth_and_each_cells_own_sample_history
 	assert_eq(first, expected)
 	assert_eq(disk, JSON.parse_string(JSON.stringify(expected)))
 	assert_ne(later.garden, first.garden)
-	assert_ne(later.levels.rings["0"], first.levels.rings["0"])
-	assert_eq(later.levels.rings["1"], first.levels.rings["1"])
+	assert_ne(_ring(later.levels, "0"), _ring(first.levels, "0"))
+	assert_eq(_ring(later.levels, "1"), _ring(first.levels, "1"))
 	GameState.world = {"garden": disk.garden}
 	GameState.orbit = {"hex_levels": disk.levels}
 	var restored := _yard()
@@ -316,3 +316,10 @@ func test_background_write_resumes_auto_growth_and_each_cells_own_sample_history
 	assert_eq(restored.garden.planted_slots().size(), 4)
 	restored.hex_levels._push(0, 100)
 	assert_eq(restored.hex_levels.persist(), later.levels)
+
+
+## A cell's saved ring as [samples, cursor, count]: the samples are shared in ring_bufs, the cell
+## names them by index ([perf] HexLevels.persist).
+func _ring(levels: Dictionary, cell: String) -> Array:
+	var e: Array = levels.rings[cell]
+	return [levels.ring_bufs[int(e[0])], e[1], e[2]]
