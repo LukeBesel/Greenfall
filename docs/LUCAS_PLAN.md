@@ -451,14 +451,10 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 
 #### Text and messages
 
-- [ ] [GF-151](reference/lucas_dec11.txt#L193) Only one message line on screen at a time, anywhere (subtitles, toasts, rewards, hints), each up long enough for an average reader. Far fewer messages overall.
-- [ ] [GF-152](reference/lucas_dec11.txt#L194) Subtitles at the bottom, readable on any background. Heavy glitch effect only on redacted story text.
 - [x] [GF-153](reference/lucas_dec11.txt#L195) Card and goal text never cut off, and the same numbers everywhere (HUD, card and bench agree).
 - [x] [GF-154](reference/lucas_dec11.txt#L196) Every reward message names exactly what you got.
 - [x] [GF-151](reference/lucas_dec11.txt#L193) Only one message line on screen at a time, anywhere (subtitles, toasts, rewards, hints), each up long enough for an average reader. Far fewer messages overall.
 - [x] [GF-152](reference/lucas_dec11.txt#L194) Subtitles at the bottom, readable on any background. Heavy glitch effect only on redacted story text.
-- [ ] [GF-153](reference/lucas_dec11.txt#L195) Card and goal text never cut off, and the same numbers everywhere (HUD, card and bench agree).
-- [ ] [GF-154](reference/lucas_dec11.txt#L196) Every reward message names exactly what you got.
 
 #### Machine screens (workbench, Bot Bay, Locker and the rest)
 
@@ -479,9 +475,6 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 
 - [x] [GF-164](reference/lucas_dec11.txt#L209) The map (M) shows planet progress: a big "N% clean", how many sections are left, how many bases are clean, and a row per base.
 - [x] [GF-165](reference/lucas_dec11.txt#L210) You can turn the map globe with the mouse.
-- [ ] [GF-166](reference/lucas_dec11.txt#L211) The HUD always shows the hex % or the base name.
-- [ ] [GF-164](reference/lucas_dec11.txt#L209) The map (M) shows planet progress: a big "N% clean", how many sections are left, how many bases are clean, and a row per base.
-- [ ] [GF-165](reference/lucas_dec11.txt#L210) You can turn the map globe with the mouse.
 - [x] [GF-166](reference/lucas_dec11.txt#L211) The HUD always shows the hex % or the base name.
 
 ### Pacing, economy and guidance
