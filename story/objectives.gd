@@ -3152,9 +3152,14 @@ func _arc_beam(def: Dictionary, key: String) -> Variant:
 			if st == "outposts":
 				return def.get("_outpost", {}).get("pos", "hex")
 			var bt: Variant = os_.purpose.build_target()
+			if bt is Vector3:
+				return bt
 			# On Continue a paid-up job can be ready before the yard's
 			# physical spot. A nearby dirty block would lead Lumi away.
-			return bt if bt is Vector3 else ""
+			# [guide] But on a prefab planet the yard is only laid out near its
+			# base: cleaning far off for the price, Lumi had no beam and a card
+			# saying "Build on the marked spot" (Ochre, 60+ s). Lead him back.
+			return _far_pad_beam(os_)
 		var lm: Variant = os_.purpose.goal_target("landmark")
 		if lm is Vector3:
 			# [beam] Short of the wake's price the landmark refuses E: go and earn first, as every
@@ -3168,6 +3173,18 @@ func _arc_beam(def: Dictionary, key: String) -> Variant:
 	if not price.is_empty() and not GameState.can_afford_all(price):
 		return "hex"
 	return os_.purpose.goal_target("rocket")
+
+
+## [guide] The pad of the far base Lumi's step belongs to, when he is well away from it (the
+## yard and its marked spots stand only near the base), else "" (no beam: the spot is coming).
+const FAR_PAD_M := 45.0
+func _far_pad_beam(os_: OrbitSites) -> Variant:
+	var p: Patch = _patch()
+	var i: int = os_.purpose.site
+	if p == null or os_.sm == null or i <= 0 or i >= os_.sm.sites.size():
+		return ""
+	var pad: Vector3 = os_.sm.pad_xf(i).origin
+	return pad if OrbitUp.ground_dist(p.global_position, pad) > FAR_PAD_M else ""
 
 
 ## [v6pace] What a step of the planet's arc costs, by the stat it counts: the next far hub's wake

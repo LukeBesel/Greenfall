@@ -1383,6 +1383,9 @@ func _arc(p: Patch) -> bool:
 	var arc_turn: bool = _saving_arc  # the card asks for a hub or a rocket tier (_card_cost -> _arc_cost)
 	var ck: String = _card_key()
 	var want_hub: bool = ck in HUB_KEYS
+	if _optional_hop(os_, d):  # Ochre 10%/25%: the card says "Fly to new bases", a player takes that trip
+		want_hub = true
+		arc_turn = true
 	if os_.rocket_unlocked() and (ck == "rocket_tier" or (want_hub and nf + 2 > RocketTiers.hub_limit())):
 		# The rocket's next tier (it reaches the next hub).
 		if _at_base(p) and RocketTiers.blocker() == "" and RocketTiers.upgrade():
@@ -1984,6 +1987,16 @@ func _arc_cost() -> Dictionary:
 		_saving_arc = true
 		return Hub.far_cost(nf)
 	return {}
+
+
+## [guide] A planet-percent card whose advice is to fly on and wake more bases (Ochre's
+## ochre_power / ochre_exit; HubPurpose._card_says_it hands such a trip to the card). The trip is
+## optional for a player, but without it the bot cleaned 1% -> 10% by hand on one card for 40+ min.
+func _optional_hop(os_: OrbitSites, d: Dictionary) -> bool:
+	if os_.purpose == null or not (str(d.get("id", "")) in ["ochre_power", "ochre_exit"]):
+		return false
+	var pl: String = os_.purpose.planet
+	return not HubPlan.at_limit(pl) and HubPlan.next_site(pl) > 0
 
 
 ## The stats the card's hub steps read (data/objectives.json hub_fly_N, hub_wake_N).
