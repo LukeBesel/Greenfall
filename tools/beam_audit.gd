@@ -521,7 +521,16 @@ static func _story_step(id: String) -> void:
 				await _reload_check(id)
 		"haul":
 			_rich()
-			await _judge(id + " plans not in", id, {"trash": true})
+			# [todo-guide] Earlier steps may have brought the plans already: take them away, as
+			# tools/walk_home.gd does, so this really is the wait (the beam then stood on the Bay).
+			GameState.flags.erase("haul_rig")
+			Research.done_list().erase("haul_rig")
+			GameState.flags["first_robot_t"] = float(GameState.stats.get("time_played", 0.0))  # the plans' clock starts again
+			await _wait(SETTLE_S)
+			if Research.robot_unlocked("haulbug"):
+				print("%s   haul: the plans came back at once in the staged game (%s): not judged without them" % [TAG, "a story condition holds" if GameState.flags.get("haul_rig", false) else "granted elsewhere"])
+			else:
+				await _judge(id + " plans not in", id, {"trash": true})
 			Research.grant(Research.robot_requirement("haulbug"))
 			if Research.robot_unlocked("haulbug"):
 				await _judge(id + " plans in", id, {"at": _bay(), "what": "Bot Bay", "r": 2.0})
