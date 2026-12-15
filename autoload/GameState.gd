@@ -235,6 +235,24 @@ func can_afford_all(cost: Dictionary, mult: float = 1.0) -> bool:
 	return true
 
 
+## For paid orders whose receipt is already staged by the caller. A
+## currency listener may save or place another order immediately. Expose
+## both balance changes together, without muting unrelated events.
+func settle_order(cost: Dictionary, refund: bool = false) -> bool:
+	var folded := Currencies.fold(cost)
+	if not refund and not can_afford_all(folded):
+		return false
+	var changed: Array[String] = []
+	for id: String in Currencies.IDS:
+		var units := float(folded.get(id, 0.0))
+		if units > 0.0:
+			_change_balance(id, BigNum.from_float(units), not refund)
+			changed.append(id)
+	for id: String in changed:
+		EventBus.currency_changed.emit(id, get_currency(id))
+	return true
+
+
 func spend_all(cost: Dictionary, mult: float = 1.0) -> bool:
 	if not can_afford_all(cost, mult):
 		return false

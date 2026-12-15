@@ -183,6 +183,7 @@ static func _return_shop() -> void:
 		var waiting := fleet.crew.bales_waiting(fleet.crew.hub_cell)
 		await WalkOpening._open_bay()
 		await WalkOpening._click_tag("build_haulbug")
+		await WalkOpening._collect_order("haulbug")
 		await WalkOpening._close_bay()
 		WalkOpening._check(fleet.here_hub() == fleet.crew.hub_cell and fleet.crew_size("haul") == 2,
 			"second home hauler bought for %.0f cubes and %.0f Parts, %d bales waiting" % [cubes, parts, waiting])
@@ -477,6 +478,7 @@ static func _hire(fleet: SphereFleet, model: String, role: String) -> void:
 	var record := func(cell: int, job: String) -> void: hires.append([cell, job])
 	fleet.hired_at.connect(record)
 	await _pay(price, model, WalkOpening._click_tag.bind("build_" + model, _site))
+	await WalkOpening._collect_order(model, _site)
 	fleet.hired_at.disconnect(record)
 	WalkOpening._check(hires == [[_local_cell, role]], "the Bay reports the paid job at " + _town)
 	await WalkOpening._close_bay(_site)

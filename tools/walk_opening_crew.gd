@@ -107,7 +107,8 @@ static func _buy_at_bay(fleet: SphereFleet, model: String, offer: Dictionary = {
 		print("%s paid early hire at %.1f game s, %d clean" % [TAG, _now(), int(GameState.stats.get("hexes_cleaned", 0))])
 	else:
 		await WalkOpening._click_tag(row)
-	WalkOpening._check(fleet.count(model) == before + 1, "%s: one click builds exactly one" % model)
+	await WalkOpening._collect_order(model)
+	WalkOpening._check(fleet.count(model) == before + 1, "%s: release builds exactly one" % model)
 	await WalkOpening._close_bay()
 	return WalkOpening._fails.is_empty()
 

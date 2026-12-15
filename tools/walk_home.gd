@@ -999,7 +999,8 @@ static func _part_haul() -> void:
 	_check(str(ld.get("_sel")) == "build_haulbug", "haul: the Bot Bay opens on the Haul Bug (%s)" % str(ld.get("_sel")))
 	await _shot("haul_bay")
 	await _click(_price_tag(ld, "build_haulbug"))
-	_check(fl.count("haulbug") >= 1, "haul: clicking its price tag builds a Haul Bug")
+	await _collect_order("haulbug")
+	_check(fl.count("haulbug") >= 1, "haul: released one Haul Bug")
 	await _close_bay()
 	var moved: bool = await _wait_step_not("haul", 4.0)
 	_check(moved, "haul done: the card moves on (%s)" % _step_id())
@@ -1040,6 +1041,23 @@ static func _open_bay() -> ListDetail:
 	_check(str(bay.screen.get("_tab")) == "bots" and not (bay.screen.get("_tab_buttons") as Array).any(func(b: Button) -> bool: return b.is_visible_in_tree()),
 		"the Bot Bay's screen is the robots list alone, with no tabs")
 	return bay.screen.get("_panel") as ListDetail
+
+
+static func _collect_order(model: String) -> void:
+	var fleet := w.get("fleet") as SphereFleet
+	var order: Dictionary = fleet.bay_orders().get(BotBay.HOME, {})
+	if order.get("type") != model:
+		_check(false, "Bot Bay: no assembly for " + model)
+		return
+	await _close_bay()
+	var speed := Engine.time_scale
+	Engine.time_scale = 8.0
+	await tree.create_timer(float(order.left) + 1.0).timeout
+	Engine.time_scale = speed
+	var ld := await _open_bay()
+	if ld:
+		await _click(_price_tag(ld, "build_" + model))
+	_check(not fleet.bay_orders().has(BotBay.HOME), "released " + model)
 
 
 static func _close_bay() -> void:
@@ -1083,10 +1101,11 @@ static func _part_robot2() -> void:
 	await _shot("robot2_bay")
 	for k: int in 3:
 		await _click(_price_tag(ld, "build_scoopie"))
-		if fl.robot_total() > n0:
+		if (fl as SphereFleet).bay_orders().has(BotBay.HOME):
+			await _collect_order("scoopie")
 			break
 		await tree.create_timer(0.5).timeout
-	_check(fl.robot_total() == n0 + 1, "robot2: clicking the Scoopie's price tag builds the second robot (%d)" % fl.robot_total())
+	_check(fl.robot_total() == n0 + 1, "robot2: released the second robot (%d)" % fl.robot_total())
 	await _close_bay()
 	var moved: bool = await _wait_step_not("robot2", 4.0)
 	_check(moved, "robot2 done: the card moves on (%s)" % _step_id())

@@ -393,7 +393,17 @@ func test_paid_bay_waits_for_release_and_survives_continue() -> void:
 				return item
 		return {}
 	var start: Dictionary = button.call()
+	var receipts := []
+	var on_payment := func(id: String, _balance: BigNum) -> void:
+		receipts.append([id, fleet.bay_orders().has(bay.key), GameState.get_currency("cubes").to_float(), GameState.get_currency("parts").to_float()])
+	EventBus.currency_changed.connect(on_payment)
 	assert_true(start.act.call())
+	EventBus.currency_changed.disconnect(on_payment)
+	assert_eq(receipts.size(), 2)
+	for receipt: Array in receipts:
+		assert_true(receipt[1], "an immediate save sees the order")
+		assert_eq(receipt[2], 0.0)
+		assert_almost_eq(receipt[3], 14.0, 0.001)
 	assert_eq(fleet.count("scoopie"), 0)
 	assert_eq(button.call().state, "busy")
 	assert_false(fleet.start_order(bay, "scoopie"))
@@ -416,6 +426,17 @@ func test_paid_bay_waits_for_release_and_survives_continue() -> void:
 	bay._refresh_order_sign()
 	assert_false(bay._order_sign.text.contains("00:"))
 	assert_eq(objective.step_target(objective.current()).row, ["bots", "build_scoopie"])
+	assert_eq(objective.step_target(objective.current()).pos, bay.stand_point())
+	var remote := BotBay.new()
+	yard.add_child(remote)
+	remote.setup(yard, "4")
+	remote.global_position = bay.global_position + Vector3.RIGHT * 25.0
+	var task := {"site": "4", "bay_order": {"type": "scoopie", "left": 31.0}}
+	var local := objective._far_card({"id": "visit_4"}, task)
+	assert_false(objective.step_target(local).has("pos"))
+	task.bay_order.left = 0.0
+	local = objective._far_card({"id": "visit_4"}, task)
+	assert_eq(objective.step_target(local).pos, remote.stand_point())
 	assert_eq(objective.step_price(), {})
 	var ready: Dictionary = button.call()
 	assert_eq(ready.state, "ready")

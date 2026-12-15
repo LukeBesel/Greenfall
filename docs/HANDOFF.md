@@ -142,6 +142,10 @@ Only a fresh Verdance landing sets wend_local_route. Continue retains the origin
 
 **Walk150 · Mac patch c68d91c2** ZIP SHA256 72b26ec661d268df7180bb4baa9a43052c0cae51c99a36bfea8e2504d14d75ed. Verified shell syntax, mode, wrong-base rejection, archive integrity and reconstructed pack hash. Fresh Verdance ran 2,400 frames in the Linux headless release engine without errors, skipping intro. Ready in 13.61 s, longest build frame 458 ms. This does not measure Metal. F052 at 78d8eb4a is a newer isolated selection prototype since Walk144. Retest F051 and F052 together before wiring both to Command.
 
+**Walk151–161 · Bay pickup and automatic hires.** The first mouse run missed the return beacon. The ready card now targets the issuing Bay's standing point. Keyboard harvesting passed through first release. Mouse rerun reached release but counted seven guide comparisons when a resource hint replaced a station marker. Added a separate card versus pickup trail comparison and kept the eight-check minimum. Linux headless, synthetic input, top-ups, no intro or reload. No pacing or native Mac claim. Six suites passed 219/219 including home and remote card checks.
+
+Independently reproduced five F001 failures (9dd4fccd) and two F006 failures (5209783f). A delivery callback even made 400 robots instead of five in a stress case. Ported the nested-step and handover guards, with a shared staged receipt and wallet update instead of globally blocking events. Before callbacks, both balances and the queue now agree. Full Fable schedule replay plus related suites passed 113/113. Kept the two regression cases from F006 in routine CI to avoid a long replay per run. Final four suites passed 107/107. F051 signal reach still needs integration and play checks.
+
 ## How to verify a shared fix
 
 For each item, identify the affected family, trace the shared implementation and check for separate paths. Preserve intentional differences. Examples of coverage include

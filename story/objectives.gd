@@ -602,17 +602,7 @@ func current() -> Dictionary:
 		if chain[step].get("type") == "robot" and world and world.get("fleet") is SphereFleet:
 			var order: Dictionary = (world.fleet as SphereFleet).bay_orders().get(BotBay.HOME, {})
 			if not order.is_empty() and chain[step].get("key") in ["any", order.type]:
-				var waiting: Dictionary = chain[step].duplicate()
-				var model := tr(str(Economy.robots[order.type].name))
-				waiting["_bay_order"] = order.type
-				if order.left > 0.0:
-					waiting["_assembly"] = 1.0 - float(order.left) / SphereFleet.ASSEMBLY_SECONDS
-					waiting["text"] = "%s · %ds" % [model, ceili(float(order.left))]
-					waiting["desc"] = tr("Building for 1 min. Keep cleaning while you wait.")
-				else:
-					waiting["text"] = tr("Release %s") % model
-					waiting["desc"] = tr("%s ready! Return to the Bot Bay to release it.") % model
-				return waiting
+				return _order_card(chain[step], order, BotBay.HOME)
 		if chain[step].get("id") == "shuttle" and ShuttleBuild.building and world:
 			var build := world.get_node_or_null("ShuttleBuild") as ShuttleBuild
 			if build:
@@ -1424,7 +1414,25 @@ func progress(expanded: bool = false, def: Dictionary = {}) -> Array:
 	return [v / maxf(tgt, 0.0001), ("%d / %d" % [int(v), int(tgt)]) if tgt > 1.0 else ""]
 
 
+func _order_card(def: Dictionary, order: Dictionary, site: String) -> Dictionary:
+	var waiting := def.duplicate()
+	var model := tr(str(Economy.robots[order.type].name))
+	waiting["_bay_order"] = order.type
+	waiting["_bay_site"] = site
+	if order.left > 0.0:
+		waiting["_assembly"] = 1.0 - float(order.left) / SphereFleet.ASSEMBLY_SECONDS
+		waiting["text"] = "%s · %ds" % [model, ceili(float(order.left))]
+		waiting["desc"] = tr("Building for 1 min. Keep cleaning while you wait.")
+	else:
+		waiting["text"] = tr("Release %s") % model
+		waiting["desc"] = tr("%s ready! Return to the Bot Bay to release it.") % model
+	waiting["short"] = waiting["text"]
+	return waiting
+
+
 func _far_card(def: Dictionary, task: Dictionary) -> Dictionary:
+	if task.has("bay_order"):
+		return _order_card(def, task.bay_order, task.site)
 	def["desc"] = task["text"]
 	if task.has("clean_yard"):
 		def["_yard_clean"] = Vector2i(task.have, task.need)
@@ -1512,6 +1520,10 @@ func _far_step(def: Dictionary) -> Dictionary:
 	if st["do"] == "wake" and hp.planet == "verdance" and not hp.needs_supply_upgrade(hp.site):
 		return {"text": txt, "offer": tr("Wake %s") % HubPlan.landmark_name(hp.planet, hp.site)}
 	if st["do"] == "robot" and world.get("fleet") is Fleet:
+		if world.fleet is SphereFleet:
+			var paid: Dictionary = (world.fleet as SphereFleet).bay_orders().get(str(hp.site), {})
+			if not paid.is_empty():
+				return {"bay_order": paid, "site": str(hp.site)}
 		var hire := BenchBots.local_hire_offer(world.get("fleet"), hp.planet)
 		if not hire.is_empty():
 			var order := {"text": txt, "saving": tr("Save up for a local robot."), "price": hire.price}
@@ -1631,8 +1643,7 @@ func _refresh() -> void:
 		_ending_was = def.has("_ending")
 		changed.emit(step)
 	if def.has("_assembly"):
-		# Payment already owns the rocket. The chapter and the boarding
-		# directions should wait for the last piece to reach the pad.
+		# Both rockets and manual hires have paid assembly periods.
 		_set_hex(-1)
 		situation = ""
 		waypoint.set_target(null)
@@ -2260,7 +2271,9 @@ func depot_tip() -> String:
 
 func step_target(def: Dictionary) -> Dictionary:
 	if def.has("_bay_order") and not def.has("_assembly"):
-		return {"to": "bench", "row": ["bots", "build_" + str(def._bay_order)]}
+		var bay := BotBay.of(world, str(def._bay_site))
+		return {"to": "place", "row": ["bots", "build_" + str(def._bay_order)],
+			"pos": bay.stand_point() if bay else null}
 	if def.has("_assembly"):
 		return {"to": "", "row": []}
 	if _depot_lift(def):

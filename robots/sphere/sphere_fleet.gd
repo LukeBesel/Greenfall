@@ -71,10 +71,11 @@ func start_order(bay: BotBay, rid: String) -> bool:
 	if orders.has(bay.key):
 		return false
 	var cost := {"parts": build_parts(rid).to_float(), "cubes": build_cost(rid).to_float()}
-	if not GameState.spend_all(cost):
-		return false
 	orders[bay.key] = {"type": rid, "paid": cost, "left": ASSEMBLY_SECONDS}
 	GameState.flags["bay_orders_" + PlanetSteps.planet()] = orders
+	if not GameState.settle_order(cost):
+		orders.erase(bay.key)
+		return false
 	bay.flash_build()
 	EventBus.toast.emit(tr("Building for 1 min. Keep cleaning while you wait."), "reward")
 	return true
@@ -98,8 +99,7 @@ func release_order(bay: BotBay, rid: String) -> bool:
 	orders.erase(bay.key)
 	# An automatic build or crew reassignment can fill the last slot.
 	if role == "":
-		for id: String in order.paid:
-			GameState.refund_currency(id, BigNum.from_float(float(order.paid[id])))
+		GameState.settle_order(order.paid, true)
 		return true
 	return _roll_out(rid, bay.build_point(), role) != null
 

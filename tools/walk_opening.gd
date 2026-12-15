@@ -695,7 +695,9 @@ static func _robot() -> void:
 	_check(bay.is_open() and str(bay.screen.get("_tab")) == "bots", "robot: interacting at the Bot Bay opens its own screen (%s)" % (str(bay.screen.get("_tab")) if bay.screen else "-"))
 	_check(_sel(_ld()) == "build_scoopie", "robot: on the Scoopie (%s)" % _sel(_ld()))
 	await _click_tag("build_scoopie")
-	_check(fl.robot_total() >= 1, "robot: confirming builds the Scoopie")
+	_check(fl.robot_total() == 0, "robot: paying starts assembly without spawning")
+	await _collect_order("scoopie", -1, true)
+	_check(fl.robot_total() >= 1, "robot: releasing builds the Scoopie")
 	await _secs(1.2)
 	_check(not bay.is_open() and _input_on(), "robot: the screen closes by itself to show the first robot roll out")
 	var os_: OrbitSites = OrbitSites.of(_w)
@@ -1894,6 +1896,35 @@ static func _open_bay(site: int = -1) -> void:
 	_check("Bot Bay" in prompt and prompt.begins_with(Settings.glyph("interact") + " "), "Bot Bay: the prompt names it and the interact button (%s)" % prompt)
 	await _tap("interact")
 	await _secs(0.8)
+
+
+## Let the actual fleet clock finish the paid order. Closing the screen
+## before waiting also catches orders that accidentally tick only in a menu.
+static func _collect_order(model: String, site: int = -1, first: bool = false) -> void:
+	var bay := BotBay.of(_w, str(site) if site >= 0 else BotBay.HOME)
+	var fleet := _w.get("fleet") as SphereFleet
+	var order: Dictionary = fleet.bay_orders().get(bay.key, {})
+	if order.get("type") != model or float(order.get("left", 0)) <= 0:
+		_check(false, "Bot Bay: missing paid order for " + model)
+		return
+	await _close_bay(site)
+	await _secs(1.0)
+	if first:
+		_check(_ob.current().has("_assembly") and _ob.step_price().is_empty(), "robot: progress replaces the price")
+		_check(not _beam_at(bay.stand_point(), 3.0), "robot: no premature return beacon")
+	var before := fleet.count(model)
+	for tick: int in 75:
+		if float(order.left) <= 0.0:
+			break
+		await _secs(1.0)
+	_check(float(order.left) <= 0.0 and fleet.count(model) == before, "Bot Bay: ready and waiting for release")
+	await _secs(1.0)
+	if first:
+		_check(_beam_at(bay.stand_point(), 3.0), "robot: ready beacon returns to the Bay")
+		_guide_check("ready robot pickup")
+	await _open_bay(site)
+	await _click_tag("build_" + model, site)
+	_check(not fleet.bay_orders().has(bay.key), "Bot Bay: release clears the paid order")
 
 
 static func _close_bay(site: int = -1) -> void:

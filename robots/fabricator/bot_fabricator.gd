@@ -240,15 +240,26 @@ func _required(type_id: String) -> Dictionary:
 	return bill
 
 
-func _pay_robot(type_id: String) -> bool:
-	if protected_funds() and not GameState.can_afford_all(_required(type_id)):
+## Stage the receipt and queue together before a wallet listener can
+## save, hire the last worker, or ask for a refund.
+func _pay_robot(nt: String) -> bool:
+	if not GameState.can_afford_all(_required(nt)):
 		return false
-	var price := robot_cost(type_id, planet_id)
-	if not GameState.spend_all(price):
-		return false
+	var price := robot_cost(nt, planet_id)
+	var st := state(planet_id)
+	var q: Array = st.get("queue", [])
 	if planet_id == "verdance":
-		state(planet_id)["paid"] = price
-	return true
+		st["paid"] = price
+	if not q.is_empty() and str(q[0]) == nt:
+		q.pop_front()
+		# The next request can be queued while this one is in assembly.
+		if st.get("requested") == nt:
+			st["paid_request"] = nt
+		st.erase("requested")
+	st["cur"] = nt
+	st["t"] = 0.0
+	_restore_wait_s = INF  # New orders don't need the Continue wait.
+	return GameState.settle_order(price)
 
 
 ## Robot types the player can put in the mix (unlocked by research, in the game's order).
@@ -884,21 +895,32 @@ func _order(st: Dictionary, allowed: Array[String]) -> String:
 	return _mix_order(st, st.made, allowed)
 
 
+var _stepping := false
+var _delivering := false
+
+
 ## Runs the line: start a robot when it can pay (paid up front), finish it after build_s.
+## One step pays for at most one robot and delivers at most one, whatever the wallet holds.
 func tick(delta: float) -> void:
+	# Payment and delivery announce themselves mid-step. A listener that
+	# steps the line again would deliver the order this step still holds.
+	if _stepping:
+		return
+	_stepping = true
 	_survey_left -= delta
 	if _survey_left <= 0.0:
 		_reset_survey()
 		_survey_left = 2.0
 	_tick_line(delta)
 	_sync_model()
+	_stepping = false
 
 
 ## A manual hire can take the last delivery slot while assembly is paused.
 ## Settle before the Bay refreshes or saves. A previous save may still have
 ## a stranded order, so also check the first tick after Continue.
 func refund_full_order() -> bool:
-	if planet_id != "verdance" or not count_fn.is_valid() or fleet_size() < cap:
+	if planet_id != "verdance" or _delivering or not count_fn.is_valid() or fleet_size() < cap:
 		return false
 	var st := state(planet_id)
 	var robot := str(st.get("cur", ""))
@@ -914,8 +936,7 @@ func refund_full_order() -> bool:
 	st["t"] = 0.0
 	status = "No room for more robots."  # l10n
 	_sync_model()
-	for id: String in paid:
-		GameState.refund_currency(id, BigNum.from_float(float(paid[id])))
+	GameState.settle_order(paid, true)
 	EventBus.fabricator_order_refunded.emit(robot, paid)
 	return true
 
@@ -965,18 +986,13 @@ func _tick_line(delta: float) -> void:
 		if not _pay_robot(nt):
 			status = "Waiting for cubes and parts."  # l10n
 			return
-		if not q.is_empty() and str(q[0]) == nt:
-			q.pop_front()
-			# The next request can be queued while this one is in assembly.
-			if st.get("requested") == nt:
-				st["paid_request"] = nt
-			st.erase("requested")
-		st["cur"] = nt
-		st["t"] = 0.0
-		_restore_wait_s = INF  # New orders don't need the Continue wait.
+		if st.get("cur", "") != nt:
+			return  # Already refunded during the balance notification.
 		cur = nt
 		if planet_id == "verdance":
 			EventBus.fabricator_order_paid.emit(nt, st.paid.duplicate())
+			if st.get("cur", "") != nt:
+				return
 	st["t"] = minf(1.0, float(st["t"]) + delta / build_seconds())
 	status = "Building."  # l10n
 	var settling := cur == "haulbug" and _survey_crew and _restore_wait_s < _survey_crew.far_every
@@ -992,7 +1008,11 @@ func _tick_line(delta: float) -> void:
 		status = "Waiting for delivery."  # l10n
 		return
 	var tier: int = int(GameState.flags.get("tier_" + cur, 0))
-	if not bool(spawn_fn.call(cur, tier)):
+	# The incoming robot itself may fill the last slot.
+	_delivering = true
+	var delivered := bool(spawn_fn.call(cur, tier))
+	_delivering = false
+	if not delivered:
 		status = "Waiting for delivery."  # l10n
 		return
 	(st["made"] as Dictionary)[cur] = int((st["made"] as Dictionary).get(cur, 0)) + 1

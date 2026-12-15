@@ -353,6 +353,7 @@ static func _assembly_row(item: Dictionary, fleet: SphereFleet, bay: BotBay, rid
 	item.table = [[model, _tr("%ds") % left if left else _tr("Ready")]]
 	if rid == order.type and left == 0:
 		item.state = "ready"
+		item.tag = _tr("Ready")
 		item.action = _tr("Release %s") % model if fleet.join_crew(rid) != "" else _tr("Crew full · Refund order")
 		item.act = func() -> bool: return fleet.release_order(bay, rid)
 	else:

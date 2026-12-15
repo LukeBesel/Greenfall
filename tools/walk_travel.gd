@@ -618,6 +618,7 @@ static func _build_spot(so: SliceOrbit, site: int, id: String, chain: bool = tru
 		_check(row != null, "the Bot Bay's screen has the Scoopie's row")
 		if row:
 			await _click(tree, (row.get_meta("parts") as Array)[3] as Control)
+			await _release_scoopie(tree, bay, fl as SphereFleet, row)
 			await _wait(tree, 1.0)
 		var now_n: int = int(hp.crew_summary(site).get("robots", 0))
 		_check(now_n == had + 1, "a click builds a Scoopie; it joins this base's own crew (%d -> %d robots here%s)" % [had, now_n, "" if why_not == "" else "; '%s'" % why_not])
@@ -627,6 +628,20 @@ static func _build_spot(so: SliceOrbit, site: int, id: String, chain: bool = tru
 		_check(not bay.is_open() and (p.input as PlayerInput).enabled, "the Bot Bay's screen is shut and Lumi moves again")
 		await _shot(tree, "botbay_robot_%d" % site)
 	_set_money(float(keep[0]), float(keep[1]))
+
+
+static func _release_scoopie(tree: SceneTree, bay: BotBay, fleet: SphereFleet, row: Button) -> void:
+	var order: Dictionary = fleet.bay_orders().get(bay.key, {})
+	if order.get("type") != "scoopie":
+		_check(false, "the local Bay has no paid Scoopie")
+		return
+	var speed := Engine.time_scale
+	Engine.time_scale = 8.0
+	await tree.create_timer(float(order.left) + 1.0).timeout
+	Engine.time_scale = speed
+	await _wait(tree, 0.5)
+	await _click(tree, (row.get_meta("parts") as Array)[3] as Control)
+	_check(not fleet.bay_orders().has(bay.key), "released the local Scoopie")
 
 
 ## The base's "Build a robot at the Bot Bay" step: the card says it, the beam stands in front of
@@ -667,6 +682,7 @@ static func _robot_step(so: SliceOrbit, site: int) -> void:
 		row = (ld.get("_rows") as Dictionary).get("build_scoopie") as Button
 	if row:
 		await _click(tree, (row.get_meta("parts") as Array)[3] as Control)
+		await _release_scoopie(tree, bay, fl as SphereFleet, row)
 		await _wait(tree, 1.0)
 	if bay.is_open():
 		await _tap(tree, "ui_cancel")
