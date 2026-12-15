@@ -8,7 +8,8 @@ const SignalNetwork := preload("res://systems/fable/f056/signal_network.gd")
 const Reach := preload("res://tools/fable/f056/reach_report.gd")
 
 var _grid: SphereGrid          # Verdance, 163,842 cells
-var _dirs: Array[Vector3] = []
+var _dirs: Array[Vector3] = []      # a new game's bases
+var _old_dirs: Array[Vector3] = []  # the layout older saves keep (Garden Row elsewhere)
 var _net: SignalNetwork
 var _mini: SphereGrid          # the same directions on 10,242 cells
 var _mini_net: SignalNetwork
@@ -17,8 +18,8 @@ var _scale: float = 1.0
 
 func before_all() -> void:
 	_grid = SphereGrid.for_freq(GlobeSpec.VERDANCE_FREQ, GlobeSpec.HEX_M)
-	for c: int in Reach.VERDANCE_CELLS:
-		_dirs.append(_grid.centers[c])
+	_dirs = Reach.dirs_of(_grid, Reach.VERDANCE_CELLS)
+	_old_dirs = Reach.dirs_of(_grid, Reach.VERDANCE_CELLS_OLD)
 	_net = SignalNetwork.new(_grid)
 	_mini = SphereGrid.for_hex_size(5, 10.0)
 	_scale = _mini.radius_m / _grid.radius_m
@@ -61,22 +62,37 @@ func _pct(cells: int, grid: SphereGrid) -> String:
 
 # --- The real game state -------------------------------------------------------------------
 
-func test_the_layout_is_the_games_own_and_the_adapter_reads_live_base_state() -> void:
+func _real_globe(new_game: bool, sm: SiteManager) -> OrbitPlanet:
 	var spec: Dictionary = GlobeSpec.of("verdance")
 	var globe: OrbitPlanet = OrbitPlanet.new()
+	# What scenes/slice_orbit.gd sets: a new game gets the current ground, a save keeps its own.
+	globe.shore_v = JourneyGround.VERSION if new_game else 0
+	globe.bellford_v = BellfordRiver.VERSION if new_game else 0
 	add_child_autofree(globe)
-	var placed: Array = []
-	var sm: SiteManager = SiteManager.new()
 	# before_field runs once the survey has placed the bases; nothing after it is needed here.
 	globe.build(int(spec.get("seed", 4471)), spec, -1, {}, {}, PackedInt32Array(), func(p: OrbitPlanet) -> void:
-		for s: Dictionary in p.sites:
-			placed.append(int(s["cell"]))
 		sm.setup(p, "verdance", p.sites))
 	sm.set_process(false)
 	autofree(sm)
-	assert_eq(placed, Array(Reach.VERDANCE_CELLS), "the fixture is the layout a new game builds")
-	assert_eq(globe.grid.cell_count(), _grid.cell_count())
-	if placed.size() != Reach.VERDANCE_CELLS.size():
+	return globe
+
+
+func test_both_layouts_are_the_games_own() -> void:
+	for new_game: bool in [true, false]:
+		var sm: SiteManager = SiteManager.new()
+		var globe: OrbitPlanet = _real_globe(new_game, sm)
+		var placed: Array = []
+		for s: Dictionary in globe.sites:
+			placed.append(int(s["cell"]))
+		assert_eq(placed, Array(Reach.VERDANCE_CELLS if new_game else Reach.VERDANCE_CELLS_OLD), "the fixture is the layout %s builds" % ("a new game" if new_game else "an older save"))
+		assert_eq(globe.grid.cell_count(), _grid.cell_count())
+
+
+func test_the_adapter_reads_live_base_state() -> void:
+	var sm: SiteManager = SiteManager.new()
+	var globe: OrbitPlanet = _real_globe(true, sm)
+	if globe.sites.size() != 10:
+		fail_test("no real globe")
 		return
 	var net := SignalNetwork.new(globe.grid)
 	var fresh: Array[Dictionary] = SignalNetwork.bases_from_sites(sm)
@@ -108,15 +124,26 @@ func test_the_layout_is_the_games_own_and_the_adapter_reads_live_base_state() ->
 # --- Where the ladders come from ----------------------------------------------------------
 
 func test_the_proposed_ranges_are_the_layouts_own_distances() -> void:
-	var cover: float = Reach.covering_radius_m(_grid, _dirs)
-	var hop: float = Reach.longest_needed_hop_m(_grid, _dirs)
-	print("[f056] Verdance: radius %.0f m, farthest cell from its nearest base %.0f m, longest hop needed to join all ten %.0f m" % [_grid.radius_m, cover, hop])
-	assert_almost_eq(cover, 1810.0, 5.0)
-	assert_almost_eq(hop, 2101.0, 5.0)
-	assert_gte(_net.relay_reach_m(5), cover, "top ground reach covers the farthest cell")
-	assert_lt(_net.relay_reach_m(4), cover, "one level lower does not: the last step is earned")
-	assert_gte(2.0 * _net.link_range_m(2), hop, "ten just-restored bases can all link")
-	assert_lt(_net.lumi_reach_m(99), cover, "Lumi's own top reach is below it")
+	var want: Array = [[_dirs, "new game", 1853.7, 2549.4], [_old_dirs, "older saves", 1810.2, 3034.9]]
+	for row: Array in want:
+		var dirs: Array[Vector3] = row[0]
+		var cover: float = Reach.covering_radius_m(_grid, dirs)
+		var hop: float = Reach.longest_needed_hop_m(_grid, dirs)
+		var story: float = 0.0  # the farthest a story step lands from every base restored before it
+		for k: int in range(1, 10):
+			var near: float = INF
+			for j: int in k:
+				near = minf(near, _grid.great_circle_m(dirs[Reach.VERDANCE_STORY[k]], dirs[Reach.VERDANCE_STORY[j]]))
+			story = maxf(story, near)
+		print("[f056] Verdance (%s): radius %.0f m, farthest cell from its nearest base %.0f m, longest hop needed to join all ten %.0f m, farthest story step from earlier bases %.0f m" % [row[1], _grid.radius_m, cover, hop, story])
+		assert_almost_eq(cover, float(row[2]), 2.0)
+		assert_almost_eq(hop, 2101.0, 2.0)
+		assert_almost_eq(story, float(row[3]), 2.0)
+		assert_gte(_net.relay_reach_m(5), cover, "top ground reach covers the farthest cell (%s)" % row[1])
+		assert_lt(_net.relay_reach_m(4), cover, "one level lower does not: the last step is earned")
+		assert_gte(2.0 * _net.link_range_m(2), hop, "ten just-restored bases can all link")
+		assert_gte(_net.link_range_m(1) + _net.link_range_m(2), story, "every story step links the moment it is restored")
+		assert_lt(_net.lumi_reach_m(99), cover, "Lumi's own top reach is below it")
 
 
 # --- Lumi alone ----------------------------------------------------------------------------
@@ -300,42 +327,56 @@ func test_random_campaigns_never_lose_ground() -> void:
 # --- The path to the whole planet -----------------------------------------------------------
 
 func test_the_story_order_grows_step_by_step_to_the_whole_planet() -> void:
-	var restored: Array[int] = []
-	var levels: Dictionary = {0: 1}
-	var last: int = 0
 	var names: Array[String] = []
 	for i: int in 10:
 		names.append(HubPlan.hub_name("verdance", i))
-	for step: int in Reach.VERDANCE_STORY.size():
-		var i: int = Reach.VERDANCE_STORY[step]
-		restored.append(i)
-		if i > 0:
-			levels[i] = 2
-		var bases: Array[Dictionary] = Reach.bases_at(_grid, _dirs, restored, levels)
-		var away: Dictionary = _net.solve(bases)["state"]  # Lumi gone: the bases on their own
-		var here: int = _net.mask(bases, _dirs[i], 0).cell_total()
-		var alone: int = _net.lumi_mask(_dirs[i], 0).cell_total()
-		print("[f056] story %2d %-14s Lumi alone %3d cells | linked bases %6d cells %s | dark with Lumi away: %d" % [step + 1, names[i], alone, here, _pct(here, _grid), _count(away, SignalNetwork.DARK)])
-		assert_gt(here, last, "%s adds ground" % names[i])
-		assert_eq(_count(away, SignalNetwork.DARK), 0, "%s is linked the moment it is restored" % names[i])
-		last = here
-	for level: int in [3, 4, 5]:
-		for i: int in 10:
-			levels[i] = level
-		var total: int = _net.mask(Reach.bases_at(_grid, _dirs, restored, levels)).cell_total()
-		print("[f056] all ten at level %d (%.0f m each): %d cells %s" % [level, _net.relay_reach_m(level), total, _pct(total, _grid)])
-		assert_gt(total, last, "level %d adds ground" % level)
-		last = total
-	assert_eq(last, _grid.cell_count(), "all ten at the top level: every cell of Verdance, with Lumi anywhere or nowhere")
+	for layout: Array in [[_dirs, "new game"], [_old_dirs, "older saves"]]:
+		var dirs: Array[Vector3] = layout[0]
+		var restored: Array[int] = []
+		var levels: Dictionary = {0: 1}
+		var last: int = 0
+		for step: int in Reach.VERDANCE_STORY.size():
+			var i: int = Reach.VERDANCE_STORY[step]
+			restored.append(i)
+			if i > 0:
+				levels[i] = 2
+			var bases: Array[Dictionary] = Reach.bases_at(_grid, dirs, restored, levels)
+			var away: Dictionary = _net.solve(bases)["state"]  # Lumi gone: the bases on their own
+			var here: int = _net.mask(bases, dirs[i], 0).cell_total()
+			var alone: int = _net.lumi_mask(dirs[i], 0).cell_total()
+			print("[f056] %s story %2d %-14s Lumi alone %3d cells | linked bases %6d cells %s | dark with Lumi away: %d" % [layout[1], step + 1, names[i], alone, here, _pct(here, _grid), _count(away, SignalNetwork.DARK)])
+			assert_gt(here, last, "%s adds ground" % names[i])
+			assert_eq(_count(away, SignalNetwork.DARK), 0, "%s is linked the moment it is restored" % names[i])
+			last = here
+		for level: int in [3, 4, 5]:
+			for i: int in 10:
+				levels[i] = level
+			var total: int = _net.mask(Reach.bases_at(_grid, dirs, restored, levels)).cell_total()
+			print("[f056] %s: all ten at level %d (%.0f m each): %d cells %s" % [layout[1], level, _net.relay_reach_m(level), total, _pct(total, _grid)])
+			assert_gt(total, last, "level %d adds ground" % level)
+			last = total
+		assert_eq(last, _grid.cell_count(), "all ten at the top level: every cell of Verdance, with Lumi anywhere or nowhere (%s)" % layout[1])
+	# The earlier top step of 1,850 m covered the older layout only: 1,854 m is needed in a new game.
+	var short := SignalNetwork.new(_grid, [150.0, 450.0, 800.0, 1250.0, 1850.0])
+	var all: Array[int] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+	var top: Dictionary = {}
+	for i: int in 10:
+		top[i] = 5
+	var missed: int = _grid.cell_count() - short.mask(Reach.bases_at(_grid, _dirs, all, top)).cell_total()
+	print("[f056] a top reach of 1,850 m leaves %d cells of a new game's Verdance out of signal for good" % missed)
+	assert_gt(missed, 0)
+	assert_eq(short.mask(Reach.bases_at(_grid, _old_dirs, all, top)).cell_total(), _grid.cell_count())
 
 
 func test_every_restore_order_ends_linked_and_the_fast_mask_matches_brute_force() -> void:
-	var loose: Dictionary = Reach.dark_sets(SignalNetwork.new(_grid, SignalNetwork.PROPOSED_RELAY_M, [1100.0]), _dirs)
-	var proposed: Dictionary = Reach.dark_sets(_net, _dirs)
-	print("[f056] sets of restored bases with a dark base while Lumi is away: link 1,100 m: %d of %d (up to %d dark); proposed 1,550 m: %d of %d (up to %d dark)" % [
-		loose["with_dark"], loose["sets"], loose["most_dark"], proposed["with_dark"], proposed["sets"], proposed["most_dark"]])
-	assert_lt(int(proposed["with_dark"]), int(loose["with_dark"]))
 	var all: Array[int] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
-	assert_eq(_count(_net.solve(Reach.bases_at(_grid, _dirs, all))["state"], SignalNetwork.LIVE), 10, "all ten restored at the wake level: all linked")
+	for layout: Array in [[_dirs, "new game"], [_old_dirs, "older saves"]]:
+		var dirs: Array[Vector3] = layout[0]
+		var loose: Dictionary = Reach.dark_sets(SignalNetwork.new(_grid, SignalNetwork.PROPOSED_RELAY_M, [1100.0]), dirs)
+		var proposed: Dictionary = Reach.dark_sets(_net, dirs)
+		print("[f056] %s: sets of restored bases with a dark base while Lumi is away: link 1,100 m: %d of %d (up to %d dark); proposed 1,550 m: %d of %d (up to %d dark)" % [
+			layout[1], loose["with_dark"], loose["sets"], loose["most_dark"], proposed["with_dark"], proposed["sets"], proposed["most_dark"]])
+		assert_lt(int(proposed["with_dark"]), int(loose["with_dark"]))
+		assert_eq(_count(_net.solve(Reach.bases_at(_grid, dirs, all))["state"], SignalNetwork.LIVE), 10, "all ten restored at the wake level: all linked")
 	var m: SignalMask = _net.mask(Reach.bases_at(_grid, _dirs, [0, 9, 7], {0: 3, 9: 2, 7: 4}), _dirs[9], 1)
 	assert_eq(m.cells(), m.cells_brute(), "the mask on the real grid against every cell tested one by one")

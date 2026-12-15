@@ -28,9 +28,10 @@ extends RefCounted
 
 const SignalMask := preload("res://systems/fable/f051/signal_mask.gd")
 
-## Ground reach in metres by base level 1..5. The top step is the layout's covering radius
-## (1,810 m: the farthest any land or water lies from its nearest base) rounded up.
-const PROPOSED_RELAY_M: Array[float] = [150.0, 450.0, 800.0, 1250.0, 1850.0]
+## Ground reach in metres by base level 1..5. The top step is the layout's covering radius (the
+## farthest any land or water lies from its nearest base: 1,854 m in a new game, 1,810 m on the
+## older layout some saves keep) rounded up.
+const PROPOSED_RELAY_M: Array[float] = [150.0, 450.0, 800.0, 1250.0, 1900.0]
 ## Link range in metres by base level 1..5. Two just-restored bases link at up to 3,100 m.
 const PROPOSED_LINK_M: Array[float] = [1550.0, 1550.0, 1700.0, 1850.0, 2000.0]
 

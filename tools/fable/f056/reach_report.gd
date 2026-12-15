@@ -6,10 +6,19 @@ extends RefCounted
 const SignalNetwork := preload("res://systems/fable/f056/signal_network.gd")
 
 ## Verdance's ten bases as the game places them (seed 4471, 163,842 cells), base 0 first, and the
-## order the story visits them (data/planets.json "order"). The test rebuilds the real globe and
-## fails if the cells differ.
-const VERDANCE_CELLS: Array[int] = [99758, 143620, 77699, 90439, 116386, 58372, 41563, 61247, 105111, 154443]
+## order the story visits them (data/planets.json "order"). Two layouts are in players' hands:
+## a new game (JourneyGround moves Garden Row, base 9, to the shore) and saves from before that.
+## The test rebuilds the real globe both ways and fails if the cells differ.
+const VERDANCE_CELLS: Array[int] = [99758, 143620, 77699, 90439, 116386, 58372, 41563, 61247, 105111, 160941]
+const VERDANCE_CELLS_OLD: Array[int] = [99758, 143620, 77699, 90439, 116386, 58372, 41563, 61247, 105111, 154443]
 const VERDANCE_STORY: Array[int] = [0, 9, 7, 8, 2, 4, 5, 1, 3, 6]
+
+
+static func dirs_of(grid: SphereGrid, cells: Array[int]) -> Array[Vector3]:
+	var out: Array[Vector3] = []
+	for c: int in cells:
+		out.append(grid.centers[c])
+	return out
 
 
 static func bases_at(grid: SphereGrid, dirs: Array[Vector3], restored: Array[int], levels: Dictionary = {}, base_level: int = 2) -> Array[Dictionary]:
