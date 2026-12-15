@@ -25,6 +25,7 @@ signal reporting
 const BellfordRoute := preload("res://robots/sphere/bellford_route.gd")
 var crossing: BellfordRoute
 var _haul_bridge_open := false
+var _yard_drive := preload("res://robots/sphere/yard_drive.gd").new()
 
 const DEMOTE_M: float = 320.0
 const PROMOTE_M: float = 260.0
@@ -148,6 +149,7 @@ func zone_cells() -> Dictionary:
 
 
 func _exit_tree() -> void:
+	_yard_drive.close()
 	if active == self:
 		active = null
 
@@ -347,12 +349,12 @@ func clear_run(a: Vector3, b: Vector3, on: Dictionary, role: String) -> bool:
 	return _clear_of_walls(a, b, len_m)
 
 
-func _clear_of_walls(a: Vector3, b: Vector3, len_m: float, walls: SphereSwarm = null) -> bool:
+func _clear_of_walls(a: Vector3, b: Vector3, len_m: float, walls: SphereSwarm = null, clearance: float = PULL_CLEAR_M) -> bool:
 	if walls == null:
 		walls = swarm
 	var obs: Array = walls.obstacles_near(a.slerp(b, 0.5).normalized(), len_m * 0.5 + 6.0) if walls != null else []
 	for o: Array in obs:  # exact distance from each prop's centre to the run (small kit included)
-		if arc_dist_m(a, b, o[0]) < float(o[1]) + PULL_CLEAR_M:
+		if arc_dist_m(a, b, o[0]) < float(o[1]) + clearance:
 			return false
 	return true
 
@@ -1474,6 +1476,7 @@ func release(c: int) -> void:
 ## The solid shapes of a site (or any building group) under `key`: routes and claims avoid the
 ## cells under them, near robots steer round them. Pass [] to clear.
 func set_obstacles(key: Variant, circles: Array) -> void:
+	_yard_drive.invalidate()
 	_yard_walls.clear()
 	if circles.is_empty():
 		_site_obs.erase(key)
@@ -1839,6 +1842,8 @@ func tick(delta: float) -> void:
 		if _focus_dist(unit_dir(u)) < PROMOTE_M and near_count() < max_near:
 			_promote(u)
 	_enforce_budget()
+	if visuals and is_inside_tree():
+		_yard_drive.update(self)
 
 
 ## Manually advance every robot as a far record (dev and tests: a crew with no frame loop).
@@ -1928,6 +1933,7 @@ static func dress(b: Node3D, type_id: String, tier: int) -> void:
 func _demote(u: Dictionary) -> void:
 	u.erase("brush_from")
 	var b: SphereBot = u["bot"]
+	_yard_drive.forget(b)
 	var keep_cell: int = int((u["rec"] as Dictionary).get("cell", 0))
 	# The visible sweep slows for each pickup. Far work is by cell, so the
 	# temporary lane speed must never become the drive speed between jobs.
@@ -1997,7 +2003,10 @@ func _think(u: Dictionary, dt: float) -> void:
 						u["wp_t"] = 0.0
 					else:
 						u["wp_t"] = float(u.get("wp_t", 0.0)) + dt
-					if (crossing == null or not crossing.ramps.has(b.goal)) and (wd < _pass_m(b.goal) or float(u["wp_t"]) > 3.0):
+					# Closely spaced turns already advance in SphereBot.step.
+					# Applying the hex pass distance too would skip a second bend.
+					var fine := b.goal.angle_to(b.path[0]) * surface.radius < 0.8
+					if (crossing == null or not crossing.ramps.has(b.goal)) and ((not fine and wd < _pass_m(b.goal)) or float(u["wp_t"]) > 3.0):
 						b.goal = b.path.pop_front()  # waypoints are cell centres: pass near, a bot may sit on one
 						u["wp_best"] = INF
 						u["wp_t"] = 0.0

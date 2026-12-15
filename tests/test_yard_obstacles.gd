@@ -137,3 +137,98 @@ func test_machine_rise_keeps_full_robot_footprint() -> void:
 				assert_true((current[i][0] as Vector3).is_equal_approx(full[i][0]))
 				assert_almost_eq(float(current[i][1]), float(full[i][1]), 0.001)
 		model.scale = Vector3.ONE
+
+
+func _drive_case(crew: SphereCrew, kind: String) -> SphereBot:
+	crew.set_process(false)
+	var unit := crew.spawn(kind, 0, 100)
+	if unit.bot == null:
+		crew._promote(unit)
+	var bot: SphereBot = unit.bot
+	bot.set_process(false)
+	var start := bot.dir
+	var heading := SphereMath.any_perpendicular(start)
+	var obstacle: Vector3 = SphereMath.advance(start, heading, 9.0 / crew.surface.radius)[0]
+	var end: Vector3 = SphereMath.advance(start, heading, 18.0 / crew.surface.radius)[0]
+	crew.swarm.obstacles = [[obstacle, 1.3]]
+	bot.heading = heading
+	bot.go_via([end])
+	unit.mode = "go"
+	crew._yard_drive.update(crew)
+	assert_gte(crew._yard_drive._task, 0)
+	return bot
+
+
+func _finish_drive(crew: SphereCrew) -> void:
+	var task: int = crew._yard_drive._task
+	var deadline := Time.get_ticks_msec() + 5000
+	while task >= 0 and not WorkerThreadPool.is_task_completed(task) and Time.get_ticks_msec() < deadline:
+		await get_tree().process_frame
+	crew._yard_drive.update(crew)
+	assert_eq(crew._yard_drive._task, -1)
+
+
+func test_visible_crew_drives_around_a_machine_without_changing_destination() -> void:
+	for kind: String in ["scoopie", "haulbug", "scrap_cutter"]:
+		var crew := _crew()
+		var bot := _drive_case(crew, kind)
+		var end := bot.goal
+		await _finish_drive(crew)
+		assert_false(bot.path.is_empty(), kind)
+		if not bot.path.is_empty():
+			assert_eq(bot.path.back(), end)
+		var separation := INF
+		for frame: int in 1800:
+			if not bot.has_goal():
+				break
+			crew._think(crew.units[0], 1.0 / 60.0)
+			bot.step(1.0 / 60.0)
+			separation = minf(separation, bot.dir.angle_to(crew.swarm.obstacles[0][0]) * crew.surface.radius)
+		assert_gt(separation, 1.3 + bot.body_radius, kind)
+		assert_false(bot.has_goal(), kind)
+		assert_lt(bot.dir.angle_to(end) * crew.surface.radius, 2.6, kind)
+
+
+func test_detour_ignores_old_job_changed_buildings_water_and_moved_robot() -> void:
+	for fault: String in ["job", "build", "water", "moved", "demoted"]:
+		var crew := _crew()
+		var bot := _drive_case(crew, "haulbug")
+		match fault:
+			"job": bot.goal = _g5.centers[300]
+			"build": crew.set_obstacles("new", [[bot.goal, 1.0]])
+			"water": crew.cells.state.fill(5)
+			"moved": bot.dir = _g5.centers[300]
+			"demoted":
+				crew._demote(crew.units[0])
+				await _finish_drive(crew)
+				assert_null(crew.units[0].bot)
+				continue
+		var original := bot.goal
+		await _finish_drive(crew)
+		assert_eq(bot.goal, original, fault)
+		assert_true(bot.path.is_empty(), fault)
+
+
+func test_yard_search_serializes_two_orders_and_releases_work_on_exit() -> void:
+	var crew := _crew()
+	var first := _drive_case(crew, "scoopie")
+	var original_task := crew._yard_drive._task
+	var unit := crew.spawn("haulbug", 0, 100)
+	if not unit.bot:
+		crew._promote(unit)
+	var second: SphereBot = unit.bot
+	second.set_process(false)
+	second.dir = first.goal
+	second.go_via([first.dir])
+	unit.mode = "to_depot"
+	var drive := crew._yard_drive
+	assert_eq(drive._task, original_task)
+	await _finish_drive(crew)
+	assert_false(first.path.is_empty())
+	assert_true(second.path.is_empty())
+	drive.update(crew)
+	assert_eq(drive._owner, second.get_instance_id())
+	assert_gte(drive._task, 0)
+	crew.get_parent().remove_child(crew)
+	assert_eq(drive._task, -1)
+	assert_null(drive._job)
