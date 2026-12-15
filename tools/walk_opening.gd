@@ -729,8 +729,9 @@ static func _spot_test() -> void:
 					continue
 				_stand((near[1] as Vector3) - fwd0 * 8.0, near[1])
 				await _secs(8.0)
-				# [merge] On a busy runner the bales' wake-up pass can come later: up to 12 s more.
-				for k: int in 12:
+				# [merge] On a busy runner the bales' wake-up pass can come later (the ground's collider
+				# streams in round Lumi first): up to 60 s more, checked each second.
+				for k: int in 60:
 					if not is_instance_valid(near[0]) or not bool((near[0] as JunkCube).get("parked")):
 						break
 					await _secs(1.0)
