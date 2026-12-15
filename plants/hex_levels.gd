@@ -380,15 +380,19 @@ func persist() -> Dictionary:
 	for id: int in levels:
 		raw[id] = int(levels[id])
 	var rings: Dictionary = {}
-	# Mature cells often have identical histories. Encode each distinct buffer
-	# once for this save, keeping every cell's cursor and sample count independent.
-	var encoded: Dictionary = {}
+	# Mature cells often have identical histories. Each distinct buffer is written once, in
+	# "ring_bufs", and a cell names it by its index there, keeping its own cursor and sample count.
+	# [perf] The buffer used to be written out in full for every cell (580 characters each: a save
+	# grew by about 0.5 MB of the same "all watered" ring per thousand cleaned cells).
+	var index: Dictionary = {}
+	var bufs: Array[String] = []
 	for id: int in _ring:
 		var samples: PackedByteArray = _ring[id]
-		if not encoded.has(samples):
-			encoded[samples] = Marshalls.raw_to_base64(samples)
-		rings[str(id)] = [encoded[samples], int(_ring_i[id]), int(_ring_n[id])]
-	return {"levels": Marshalls.raw_to_base64(raw), "rings": rings, "window": _window}
+		if not index.has(samples):
+			index[samples] = bufs.size()
+			bufs.append(Marshalls.raw_to_base64(samples))
+		rings[str(id)] = [int(index[samples]), int(_ring_i[id]), int(_ring_n[id])]
+	return {"levels": Marshalls.raw_to_base64(raw), "rings": rings, "ring_bufs": bufs, "window": _window}
 
 
 func _load() -> void:
@@ -420,10 +424,23 @@ func _load() -> void:
 	if int(d.get("window", 0)) != _window:
 		return
 	var rings: Dictionary = d.get("rings", {})
+	var bufs: Array = d.get("ring_bufs", []) if d.get("ring_bufs") is Array else []
+	var decoded: Dictionary = {}  # buffer index -> bytes, decoded once
 	for k: Variant in rings:
 		var id: int = int(str(k))
 		var e: Array = rings[k]
-		var b: PackedByteArray = Marshalls.base64_to_raw(str(e[0]))
+		if e.size() < 3:
+			continue
+		var b: PackedByteArray
+		if e[0] is String:  # saves before ring_bufs: the buffer itself
+			b = Marshalls.base64_to_raw(str(e[0]))
+		else:
+			var bi: int = int(e[0])
+			if bi < 0 or bi >= bufs.size():
+				continue
+			if not decoded.has(bi):
+				decoded[bi] = Marshalls.base64_to_raw(str(bufs[bi]))
+			b = (decoded[bi] as PackedByteArray).duplicate()  # each cell writes its own ring
 		if b.size() != _window or not levels.has(id):
 			continue
 		_ring[id] = b

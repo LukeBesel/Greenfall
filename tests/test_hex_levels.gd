@@ -193,6 +193,58 @@ func test_persist_roundtrip() -> void:
 	assert_almost_eq(hl2.sustain_progress(hid), w.hex_levels.sustain_progress(hid), 0.001, "sustain window restored")
 
 
+## [perf] Cells with the same ring history share one written buffer (ring_bufs); each cell keeps
+## its own cursor and count, and its own ring after loading.
+func test_identical_rings_are_written_once() -> void:
+	var w: FakeWorld = _make()
+	var cells: Array[int] = [10, 11, 12]
+	for hid: int in cells:
+		_clean(w, hid)
+		_plant_all(w, hid, 2, 1000.0)
+	for i: int in 20:
+		w.hex_levels.step(1.0)
+	var d: Dictionary = w.hex_levels.persist()
+	assert_eq((d["ring_bufs"] as Array).size(), 1, "three cells, one history, one buffer")
+	for hid: int in cells:
+		assert_eq(int(d["rings"][str(hid)][0]), 0)
+	assert_lt(JSON.stringify(d["rings"]).length(), 60 * cells.size(), "a cell is its index, cursor and count")
+	GameState.world["hex_levels"] = JSON.parse_string(JSON.stringify(d))  # as a save file brings it back
+	var hl2 := HexLevels.new()
+	hl2.world = w
+	hl2.celebrate = false
+	w.add_child(hl2)
+	hl2.setup()
+	hl2.set_process(false)
+	for hid: int in cells:
+		assert_almost_eq(hl2.sustain_progress(hid), w.hex_levels.sustain_progress(hid), 0.001)
+		assert_almost_eq(hl2.watered_ratio(hid), w.hex_levels.watered_ratio(hid), 0.001)
+	hl2._ring[10][0] = 0
+	assert_ne(hl2._ring[11][0], 0, "a loaded ring is the cell's own")
+
+
+## Saves from before ring_bufs carry each cell's buffer itself.
+func test_old_ring_saves_still_load() -> void:
+	var w: FakeWorld = _make()
+	var hid: int = 10
+	_clean(w, hid)
+	_plant_all(w, hid, 2, 1000.0)
+	for i: int in 25:
+		w.hex_levels.step(1.0)
+	var d: Dictionary = w.hex_levels.persist()
+	var e: Array = d["rings"][str(hid)]
+	d["rings"][str(hid)] = [d["ring_bufs"][int(e[0])], e[1], e[2]]
+	d.erase("ring_bufs")
+	GameState.world["hex_levels"] = JSON.parse_string(JSON.stringify(d))
+	var hl2 := HexLevels.new()
+	hl2.world = w
+	hl2.celebrate = false
+	w.add_child(hl2)
+	hl2.setup()
+	hl2.set_process(false)
+	assert_almost_eq(hl2.sustain_progress(hid), w.hex_levels.sustain_progress(hid), 0.001)
+	assert_almost_eq(hl2.watered_ratio(hid), w.hex_levels.watered_ratio(hid), 0.001)
+
+
 func test_garden_stipend_pays_sustained_and_thriving_hexes() -> void:
 	var hl := HexLevels.new()
 	hl.cfg = Economy.read_json("res://data/hex_levels.json")
