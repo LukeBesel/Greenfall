@@ -190,25 +190,33 @@ func test_bot_bay_screen_is_robots_only() -> void:
 
 func test_base_one_comes_before_the_first_flight() -> void:
 	var ids: Array[String] = _ids()
-	# [journey] Owner, 8 Dec: Lumi walks to Garden Row, and the first rocket is built there, after its
-	# wake; the first flight is the step right after it.
-	var order: Array[String] = ["bench2", "robot", "hex3", "robot2", "hex10", "haul", "base2", "hub_fly_2", "hub_wake_2", "shuttle", "hub_fly_3"]  # [v13goals] no seed or map step  # base 2 before the walk: something new while saving up (critic 12)
+	# [flow] Lucas, 8 Dec: Bellford's near bank, its bridge and both banks come after base 2; the
+	# rocket is built on the home pad from their Parts, and its first flight (the crash at Garden
+	# Row) is the step right after it.
+	var order: Array[String] = ["bench2", "robot", "hex3", "robot2", "hex10", "haul", "base2", "bank_west", "bridge", "banks", "shuttle", "hub_fly_2", "hub_wake_2", "repair", "hub_fly_3"]
 	for i: int in range(1, order.size()):
 		assert_gt(ids.find(order[i]), ids.find(order[i - 1]), "%s comes after %s" % [order[i], order[i - 1]])
 		assert_gt(ids.find(order[i - 1]), -1, order[i - 1])
-	assert_eq(ids.find("hub_fly_3"), ids.find("shuttle") + 1, "the first flight is the step right after the rocket is built")
+	assert_eq(ids.find("hub_fly_2"), ids.find("shuttle") + 1, "the first flight is the step right after the rocket is built")
 	var ch: Array = Economy.read_json("res://data/objectives.json").get("objectives", [])
 	for i: int in ids.find("shuttle"):
 		var key: String = str(ch[i].get("key", ""))
-		assert_false(key == "rocket_tier" or (key == "hubs_seen" and not ch[i].has("walk_to")), "%s: nothing about flying before the rocket is built" % ids[i])
-	var walk: Dictionary = ch[ids.find("hub_fly_2")]
-	assert_eq(int(walk.get("walk_to", 0)), 2, "the way to base 2 is a walk")
-	assert_gte((walk["lines"] as Array).size(), 2, "WREN says why to go, in more than one line")
-	assert_true(bool(walk.get("say_all", false)))
+		assert_false(key == "rocket_tier" or key == "hubs_seen", "%s: nothing about flying before the rocket is built" % ids[i])
+	var fly: Dictionary = ch[ids.find("hub_fly_2")]
+	assert_eq(int(fly.get("crash", 0)), 2, "the first flight comes down at base 2")
+	assert_false(fly.has("walk_to"), "no walk in the river city flow")
 	var sh: Dictionary = ch[ids.find("shuttle")]
 	assert_eq(str(sh["type"]), "build")
-	assert_eq(int(sh.get("far_pad", 0)), 2, "the rocket is built on base 2's pad")
+	assert_false(sh.has("far_pad"), "the rocket is built on the home pad")
 	assert_eq(str(sh["sets_flag"]), str(YardBuilds.def("shuttle")["requires_flag"]), "the step is what asks for the rocket")
+	# A save on the old walk keeps it (Objectives.flow_chain).
+	var walk: Array = Objectives.flow_chain(ch, true, "verdance")
+	var wids: Array = walk.map(func(d: Dictionary) -> String: return str(d["id"]))
+	var wf: Dictionary = walk[wids.find("hub_fly_2")]
+	assert_eq(int(wf.get("walk_to", 0)), 2, "the old way to base 2 is a walk")
+	assert_gte((wf["lines"] as Array).size(), 2, "WREN says why to go, in more than one line")
+	assert_eq(int((walk[wids.find("shuttle")] as Dictionary).get("far_pad", 0)), 2, "the rocket on base 2's pad")
+	assert_eq(wids.find("shuttle"), wids.find("hub_wake_2") + 1, "built after Garden Row's wake")
 
 
 ## [playtest] The card says "Build the rocket"; when it stands on Garden Row's pad, its reveal label and
@@ -224,21 +232,29 @@ func test_shuttle_has_a_real_price_and_is_hidden_until_asked() -> void:
 	assert_gt(float(cost.get("cubes", 0.0)), float(Hub.far_cost(0).get("cubes", 0.0)), "more than waking the next station")
 	assert_gt(float(cost.get("parts", 0.0)), 0.0)
 	YardBuilds.state()["bench"] = true
+	assert_eq(FarYard.rocket_base("verdance"), -1, "[flow] no far pad takes it: it is built at home")
+	assert_false(HubBuilds.listed(null, "shuttle"), "not in the home Build tab before WREN asks")
+	GameState.flags["shuttle_plans"] = true
+	assert_true(HubBuilds.listed(null, "shuttle"), "[flow] once she asks: the home Build tab")
+	assert_false(Hub.rocket_built())
+	YardBuilds.mark_built("shuttle")
+	assert_true(Hub.rocket_built() and Hub.rocket_open(1))
+	var o := Objectives.new()
+	assert_eq(o.value_of({"type": "build", "key": "shuttle"}), 1.0)
+	o.free()
+
+
+## [journey] A save on the old walk (Objectives.walk_flow) still builds it on Garden Row's pad.
+func test_a_save_on_the_walk_builds_at_garden_row() -> void:
+	YardBuilds.state()["bench"] = true
+	GameState.flags["walk_flow"] = true
 	var site: int = FarYard.rocket_base("verdance")
 	assert_eq(site, 9, "Garden Row's pad takes the first rocket")
-	assert_false(HubBuilds.listed(null, "shuttle"), "not in the home Build tab")
 	assert_false(FarYard.rocket_wanted("verdance", site), "no marked spot before WREN asks")
 	GameState.flags["shuttle_plans"] = true
 	assert_false(HubBuilds.listed(null, "shuttle"), "[journey] nor once she asks: it is built at Garden Row")
 	assert_true(FarYard.rocket_wanted("verdance", site), "Garden Row's spot is open")
 	assert_false(FarYard.rocket_wanted("verdance", 7), "only there")
-	assert_false(Hub.rocket_built())
-	YardBuilds.mark_built("shuttle")
-	assert_true(Hub.rocket_built() and Hub.rocket_open(1))
-	assert_false(FarYard.rocket_wanted("verdance", site), "built once")
-	var o := Objectives.new()
-	assert_eq(o.value_of({"type": "build", "key": "shuttle"}), 1.0)
-	o.free()
 
 
 ## [journey] A save from before the walk (shuttle before hub_fly_2) keeps its place by step id.
@@ -248,7 +264,7 @@ func test_saves_from_before_the_walk_keep_their_place() -> void:
 	before.erase("shuttle")
 	before.insert(before.find("hub_fly_2"), "shuttle")
 	assert_eq(now[Objectives.remap_step(before.find("base2"), before, now)], "base2")
-	assert_eq(now[Objectives.remap_step(before.find("shuttle"), before, now)], "hub_fly_2", "saving up for the shuttle at home: now the walk")
+	assert_eq(now[Objectives.remap_step(before.find("shuttle"), before, now)], "shuttle", "[flow] saving up for the rocket at home: still at home")
 	assert_eq(now[Objectives.remap_step(before.find("hub_fly_2"), before, now)], "hub_fly_2")
 	assert_eq(now[Objectives.remap_step(before.find("hub_wake_2"), before, now)], "hub_wake_2", "then the built rocket's step completes itself")
 	assert_eq(now[Objectives.remap_step(before.find("hub_fly_3"), before, now)], "hub_fly_3")

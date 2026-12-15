@@ -405,7 +405,7 @@ msgstr ""
 msgid "Needs the Rocket Cargo research"
 msgstr ""
 
-#: automation/rocket_tiers.gd:62 systems/homeward.gd:705
+#: automation/rocket_tiers.gd:62 systems/homeward.gd:718
 msgid "Not enough %s or parts"
 msgstr ""
 
@@ -638,7 +638,7 @@ msgstr ""
 msgid "LIGHT  WATER  LIFE"
 msgstr ""
 
-#: planet/orbit_layers.gd:185 planet/sites/orbit_sites.gd:309 robots/sphere/command_overlay.gd:195
+#: planet/orbit_layers.gd:185 planet/sites/orbit_sites.gd:326 robots/sphere/command_overlay.gd:195
 #: story/treasures.gd:216
 msgid "Base %d"
 msgstr ""
@@ -647,23 +647,23 @@ msgstr ""
 msgid "Press  {open_globe}  to see how much of the planet is clean"
 msgstr ""
 
-#: planet/bellford/bellford.gd:152
+#: planet/bellford/bellford.gd:262
 msgid "Both banks of Bellford are clean. There should be enough parts for a small rocket now."
 msgstr ""
 
-#: planet/bellford/bellford.gd:195
+#: planet/bellford/bellford.gd:305
 msgid "Wend Bridge: clean this side of town first (%d%% of %d%%)"
 msgstr ""
 
-#: planet/bellford/bellford.gd:196
+#: planet/bellford/bellford.gd:306
 msgid "E   Repair the Wend Bridge  (%s)"
 msgstr ""
 
-#: planet/bellford/bellford.gd:209
+#: planet/bellford/bellford.gd:319
 msgid "Not enough to repair the bridge yet: %s"
 msgstr ""
 
-#: planet/bellford/bellford.gd:221
+#: planet/bellford/bellford.gd:331
 msgid "The Wend Bridge is open. The east bank of Bellford is in reach."
 msgstr ""
 
@@ -683,31 +683,31 @@ msgstr ""
 msgid "Bot Bay"
 msgstr ""
 
-#: planet/sites/far_yard.gd:558
+#: planet/sites/far_yard.gd:562
 msgid "E   Build the rocket here  (%s)"
 msgstr ""
 
-#: planet/sites/far_yard.gd:571
+#: planet/sites/far_yard.gd:575
 msgid "The rocket needs %s."
 msgstr ""
 
-#: planet/sites/far_yard.gd:638 systems/camp/locker_cabinet.gd:45 tools/ui_audit_run.gd:239
+#: planet/sites/far_yard.gd:642 systems/camp/locker_cabinet.gd:45 tools/ui_audit_run.gd:239
 msgid "E   open locker"
 msgstr ""
 
-#: planet/sites/far_yard.gd:640
+#: planet/sites/far_yard.gd:644
 msgid "E   Build here: %s  (%s)"
 msgstr ""
 
-#: planet/sites/far_yard.gd:661
+#: planet/sites/far_yard.gd:665
 msgid "Building it needs %s."
 msgstr ""
 
-#: planet/sites/far_yard.gd:688
+#: planet/sites/far_yard.gd:692
 msgid "Built: %s. It belongs to this base."
 msgstr ""
 
-#: planet/sites/hub_hop.gd:93
+#: planet/sites/hub_hop.gd:98
 msgid "{interact}  skip"
 msgstr ""
 
@@ -882,27 +882,43 @@ msgstr ""
 msgid "Bases awake: %d of %d"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:209 tools/walk_travel.gd:1390
+#: planet/sites/orbit_sites.gd:209 tools/walk_travel.gd:1399
 msgid "Flying costs nothing."
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:247
+#: planet/sites/orbit_sites.gd:249
+msgid "Rocket: %s"
+msgstr ""
+
+#: planet/sites/orbit_sites.gd:249
+msgid "E   Patch the rocket  (%s)"
+msgstr ""
+
+#: planet/sites/orbit_sites.gd:251
+msgid "E   Launch the rocket"
+msgstr ""
+
+#: planet/sites/orbit_sites.gd:252
 msgid "E   Rocket: choose where to fly"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:288
+#: planet/sites/orbit_sites.gd:261
+msgid "The rocket is patched. It will fly low, from town to town."
+msgstr ""
+
+#: planet/sites/orbit_sites.gd:305
 msgid "HOME"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:288
+#: planet/sites/orbit_sites.gd:305
 msgid "NEXT STOP"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:290
+#: planet/sites/orbit_sites.gd:307
 msgid "Upgrade the rocket first"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:308
+#: planet/sites/orbit_sites.gd:325
 msgid "%s site"
 msgstr ""
 
@@ -1765,7 +1781,7 @@ msgstr ""
 msgid "The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. Progress shows on the hologram ({open_globe})."
 msgstr ""
 
-#: story/chapters.gd:123
+#: story/chapters.gd:134
 msgid "Chapter %d · %s"
 msgstr ""
 
@@ -1859,6 +1875,14 @@ msgstr ""
 
 #: story/cradle_answers.gd:96
 msgid "The Cradle is holding orbit. Restore the whole system: the solar map is on the hologram ({open_globe}). Build the Mk V Orbital drive to reach Ochre and Tidewell."
+msgstr ""
+
+#: story/crash_rocket.gd:59
+msgid "Wake Garden Row first. Its sheds hold repair parts."
+msgstr ""
+
+#: story/crash_rocket.gd:61
+msgid "Not enough to patch the rocket yet: %s"
 msgstr ""
 
 #: story/egg_props.gd:187
@@ -2139,91 +2163,91 @@ msgstr ""
 msgid "Lumi— I will find you— I will find—"
 msgstr ""
 
-#: story/objectives.gd:365
+#: story/objectives.gd:441
 msgid "Reward: %s"
 msgstr ""
 
-#: story/objectives.gd:565
+#: story/objectives.gd:653
 msgid "Clean the hexes round this base."
 msgstr ""
 
-#: story/objectives.gd:708
+#: story/objectives.gd:796
 msgid "Goal complete  ·  %s"
 msgstr ""
 
-#: story/objectives.gd:1534
+#: story/objectives.gd:1665
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr ""
 
-#: story/objectives.gd:1571 story/objectives.gd:1862 tools/walk_opening.gd:1092
+#: story/objectives.gd:1702 story/objectives.gd:1999 tools/walk_opening.gd:1097
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr ""
 
-#: story/objectives.gd:1604
+#: story/objectives.gd:1735
 msgid "A robot part is buried nearby. Follow the BURIED PART reading. It beeps when you stand on it."
 msgstr ""
 
-#: story/objectives.gd:1606
+#: story/objectives.gd:1737
 msgid "A robot part is buried nearby. Walk toward it. When it beeps, dig."
 msgstr ""
 
-#: story/objectives.gd:1863
+#: story/objectives.gd:2000
 msgid "Your chest is full. Bring it to the bin."
 msgstr ""
 
-#: story/objectives.gd:1881 story/objectives.gd:1922
+#: story/objectives.gd:2018 story/objectives.gd:2059
 msgid "Too heavy. Buy Lift Strength at the workbench."
 msgstr ""
 
-#: story/objectives.gd:1892
+#: story/objectives.gd:2029
 msgid "Your chest is full. %s has a bin too."
 msgstr ""
 
-#: story/objectives.gd:1896
+#: story/objectives.gd:2033
 msgid "Carry your bale on to %s. It has a scale."
 msgstr ""
 
-#: story/objectives.gd:1900
+#: story/objectives.gd:2037
 msgid "Your chest is full. Follow the beam to this base's bin."
 msgstr ""
 
-#: story/objectives.gd:1900
+#: story/objectives.gd:2037
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr ""
 
-#: story/objectives.gd:1906 tools/walk_travel.gd:410
+#: story/objectives.gd:2043 tools/walk_travel.gd:410
 msgid "Carry your bale to this base's scale by its bin."
 msgstr ""
 
-#: story/objectives.gd:1909
+#: story/objectives.gd:2046
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr ""
 
-#: story/objectives.gd:1915 ui/settings_panel.gd:873
+#: story/objectives.gd:2052 ui/settings_panel.gd:873
 msgid "Carry your bale to the scale by the bin."
 msgstr ""
 
-#: story/objectives.gd:1928 ui/list_detail.gd:939
+#: story/objectives.gd:2065 ui/list_detail.gd:939
 msgid "Dig up parts, or find them in trash."
 msgstr ""
 
-#: story/objectives.gd:1937
+#: story/objectives.gd:2074
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr ""
 
-#: story/objectives.gd:1938
+#: story/objectives.gd:2075
 msgid "Head home: follow the beam to the tall smoke."
 msgstr ""
 
-#: story/objectives.gd:1949
+#: story/objectives.gd:2086
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr ""
 
-#: story/objectives.gd:2036 ui/rocket_picker.gd:153
+#: story/objectives.gd:2173 ui/rocket_picker.gd:153
 msgid "%.1f km"
 msgstr ""
 
-#: story/objectives.gd:2037
+#: story/objectives.gd:2174
 msgid "%d m"
 msgstr ""
 
@@ -2279,7 +2303,7 @@ msgstr ""
 msgid "Space  pause   ·   Esc  skip"
 msgstr ""
 
-#: story/treasures.gd:308 tools/walk_treasures.gd:159
+#: story/treasures.gd:308 tools/walk_treasures.gd:172
 msgid "E   Pick up the CD"
 msgstr ""
 
@@ -2287,7 +2311,7 @@ msgstr ""
 msgid "E   Pick up the %s"
 msgstr ""
 
-#: story/treasures.gd:462 tools/walk_treasures.gd:97
+#: story/treasures.gd:462 tools/walk_treasures.gd:110
 msgid "Found: %s. Kept in Pause > Keepsakes > Treasures."
 msgstr ""
 
@@ -2770,51 +2794,51 @@ msgstr ""
 msgid "Restore another planet to %d%% (best %d%%)"
 msgstr ""
 
-#: systems/homeward.gd:276
+#: systems/homeward.gd:289
 msgid "Clean %d%% of %s (%d%% now)"
 msgstr ""
 
-#: systems/homeward.gd:341
+#: systems/homeward.gd:354
 msgid "Needs %s: found on %s"
 msgstr ""
 
-#: systems/homeward.gd:529
+#: systems/homeward.gd:542
 msgid "New tech: %s. %s"
 msgstr ""
 
-#: systems/homeward.gd:584
+#: systems/homeward.gd:597
 msgid "Needs the %s drive"
 msgstr ""
 
-#: systems/homeward.gd:588
+#: systems/homeward.gd:601
 msgid "No chart yet: restore %s to %d%%"
 msgstr ""
 
-#: systems/homeward.gd:689
+#: systems/homeward.gd:702
 msgid "The Homeward rocket is built"
 msgstr ""
 
-#: systems/homeward.gd:692 systems/museum.gd:122
+#: systems/homeward.gd:705 systems/museum.gd:122
 msgid "The Cradle has to answer first (Cradle Returns)"
 msgstr ""
 
-#: systems/homeward.gd:697
+#: systems/homeward.gd:710
 msgid "Needs full fuel and power. %s"
 msgstr ""
 
-#: systems/homeward.gd:699
+#: systems/homeward.gd:712
 msgid "Needs %d planet relics (%d)"
 msgstr ""
 
-#: systems/homeward.gd:701
+#: systems/homeward.gd:714
 msgid "Restore every planet first (%d%%)"
 msgstr ""
 
-#: systems/homeward.gd:703
+#: systems/homeward.gd:716
 msgid "Build it at Verdance's Cradle Returns"
 msgstr ""
 
-#: systems/homeward.gd:721
+#: systems/homeward.gd:734
 msgid "Rocket drive built: %s."
 msgstr ""
 
@@ -3029,7 +3053,7 @@ msgstr ""
 msgid "Every plinth is full. The Museum is complete: everything Lumi found, kept for whoever comes next."
 msgstr ""
 
-#: systems/perf_bench.gd:479 ui/pause_menu.gd:160
+#: systems/perf_bench.gd:484 ui/pause_menu.gd:160
 msgid "F9: speed test"
 msgstr ""
 
@@ -3598,7 +3622,7 @@ msgstr ""
 msgid "Glim is still scanning. Try again in a moment."
 msgstr ""
 
-#: tools/focus_shot.gd:65 tools/title_walk.gd:173 tools/walk_opening.gd:918
+#: tools/focus_shot.gd:65 tools/title_walk.gd:173 tools/walk_opening.gd:923
 #: tools/walk_pad.gd:573 ui/main_menu.gd:415 ui/pause_menu.gd:139
 msgid "Quit"
 msgstr ""
@@ -3658,12 +3682,12 @@ msgstr ""
 msgid "%s  BASE"
 msgstr ""
 
-#: tools/walk_travel.gd:1326 ui/system_map.gd:870
+#: tools/walk_travel.gd:1335 ui/system_map.gd:870
 msgid "Rocket not ready"
 msgstr ""
 
-#: tools/walk_treasures.gd:62 tools/walk_treasures.gd:83 tools/walk_treasures.gd:97
-#: tools/walk_treasures.gd:99 data/treasures.json:planets.verdance.treasures[tin_rocket].name
+#: tools/walk_treasures.gd:62 tools/walk_treasures.gd:94 tools/walk_treasures.gd:110
+#: tools/walk_treasures.gd:112 data/treasures.json:planets.verdance.treasures[tin_rocket].name
 msgid "Tin Rocket"
 msgstr ""
 
@@ -5110,7 +5134,7 @@ msgstr ""
 msgid "[k]Drag to spin   ·   Wheel to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr ""
 
-#: ui/goals_panel.gd:232 ui/list_detail.gd:547 ui/objective_card.gd:489
+#: ui/goals_panel.gd:232 ui/list_detail.gd:547 ui/objective_card.gd:490
 msgid "DONE"
 msgstr ""
 
@@ -5846,7 +5870,7 @@ msgstr ""
 msgid "%s [color=#%s]by %s[/color]"
 msgstr ""
 
-#: ui/objective_card.gd:522
+#: ui/objective_card.gd:523
 msgid "Parts are buried in the trash. Dig where it beeps."
 msgstr ""
 
@@ -8150,6 +8174,30 @@ msgstr ""
 msgid "Three robots now work on their own."
 msgstr ""
 
+#: data/chapters.json:verdance[wend].title
+msgid "The bridge"
+msgstr ""
+
+#: data/chapters.json:verdance[wend].line
+msgid "The river cut Bellford in two. Time to join it up."
+msgstr ""
+
+#: data/chapters.json:verdance[wend].done
+msgid "Both banks of Bellford are clean."
+msgstr ""
+
+#: data/chapters.json:verdance[too_heavy].title
+msgid "Too heavy to leave"
+msgstr ""
+
+#: data/chapters.json:verdance[too_heavy].line
+msgid "Enough Parts for a rocket. Let us go home, Lumi."
+msgstr ""
+
+#: data/chapters.json:verdance[too_heavy].done
+msgid "The rocket flies again. Low, but it flies."
+msgstr ""
+
 #: data/chapters.json:verdance[coast].title
 msgid "The walk to the coast"
 msgstr ""
@@ -8167,7 +8215,7 @@ msgid "Bases by air"
 msgstr ""
 
 #: data/chapters.json:verdance[by_air].line
-msgid "No more long walks, Lumi. The rocket can carry you now."
+msgid "The rocket can carry you now. The old towns kept the rest."
 msgstr ""
 
 #: data/chapters.json:verdance[by_air].done
@@ -9468,6 +9516,14 @@ msgstr ""
 
 #: data/cradle.json:world_types[rust_world].desc
 msgid "Old industry from pole to pole: rustlands and sprawl."
+msgstr ""
+
+#: data/crash_rocket.json:flight.lines
+msgid "Lumi, you are slowing down."
+msgstr ""
+
+#: data/crash_rocket.json:flight.lines
+msgid "Too heavy. Hold on."
 msgstr ""
 
 #: data/currencies.json:currencies[cubes].name
@@ -12049,6 +12105,10 @@ msgstr ""
 msgid "Your robots can look after Verdance now, Lumi. The next world is open."
 msgstr ""
 
+#: data/homeward.json:planets[verdance].leave.closed.toast
+msgid "Six bases awake, Lumi. Their robots can look after Verdance now."
+msgstr ""
+
 #: data/homeward.json:planets[ochre].name data/planets.json:ochre.name data/telescope.json:planets_default[ochre].name
 msgid "Ochre"
 msgstr ""
@@ -12686,24 +12746,52 @@ msgstr ""
 msgid "The base is too small for more robots. Rebuild it, Lumi."
 msgstr ""
 
-#: data/objectives.json:objectives[hub_fly_2].text data/objectives.json:objectives[hub_fly_2].short
-msgid "Walk to Garden Row"
+#: data/objectives.json:objectives[bank_west].text
+msgid "Clean this side of Bellford"
 msgstr ""
 
-#: data/objectives.json:objectives[hub_fly_2].lines
-msgid "The Cradle still cannot find the way down, Lumi. Our signal is too weak."
+#: data/objectives.json:objectives[bank_west].short
+msgid "Clean the near bank"
 msgstr ""
 
-#: data/objectives.json:objectives[hub_fly_2].lines
-msgid "The nearest old base is Garden Row, down on the coast."
+#: data/objectives.json:objectives[bank_west].desc
+msgid "The Wend splits the town. The bridge needs this bank first."
 msgstr ""
 
-#: data/objectives.json:objectives[hub_fly_2].lines
-msgid "It is a long walk. Your robots will keep this base clean while you are gone."
+#: data/objectives.json:objectives[bank_west].lines
+msgid "Bellford was a river town, Lumi. The Wend runs right through it."
 msgstr ""
 
-#: data/objectives.json:objectives[hub_wake_2].text
-msgid "Wake base 2 of 6"
+#: data/objectives.json:objectives[bank_west].lines
+msgid "The bridge is down. Clean this bank and we can see what it needs."
+msgstr ""
+
+#: data/objectives.json:objectives[bridge].text
+msgid "Repair the Wend Bridge"
+msgstr ""
+
+#: data/objectives.json:objectives[bridge].short
+msgid "Repair the bridge"
+msgstr ""
+
+#: data/objectives.json:objectives[bridge].desc
+msgid "Parts put its middle back. Then robots can cross too."
+msgstr ""
+
+#: data/objectives.json:objectives[bridge].lines
+msgid "The bridge only lost its middle. Parts can put it back."
+msgstr ""
+
+#: data/objectives.json:objectives[banks].text data/objectives.json:objectives[banks].short
+msgid "Clean both banks"
+msgstr ""
+
+#: data/objectives.json:objectives[banks].desc
+msgid "Two clean banks hold enough Parts for a rocket."
+msgstr ""
+
+#: data/objectives.json:objectives[banks].lines
+msgid "Nobody has crossed this bridge in three hundred years. Go on. I am watching."
 msgstr ""
 
 #: data/objectives.json:objectives[shuttle].text
@@ -12711,15 +12799,87 @@ msgid "Build the rocket"
 msgstr ""
 
 #: data/objectives.json:objectives[shuttle].desc
+msgid "Workbench, Build tab. It stands on the home pad."
+msgstr ""
+
+#: data/objectives.json:objectives[shuttle].lines
+msgid "There are enough Parts for a rocket now, Lumi."
+msgstr ""
+
+#: data/objectives.json:objectives[shuttle].lines
+msgid "A small one. One seat, short wings. It should reach the Cradle."
+msgstr ""
+
+#: data/objectives.json:objectives[shuttle].walk_flow.desc
 msgid "A rocket can fly you between the old bases."
 msgstr ""
 
-#: data/objectives.json:objectives[shuttle].lines
+#: data/objectives.json:objectives[shuttle].walk_flow.lines
 msgid "Garden Row still has its launch pad. Someone kept it swept."
 msgstr ""
 
-#: data/objectives.json:objectives[shuttle].lines
+#: data/objectives.json:objectives[shuttle].walk_flow.lines
 msgid "From here, home is a short flight. So is everywhere else."
+msgstr ""
+
+#: data/objectives.json:objectives[hub_fly_2].text data/objectives.json:objectives[hub_fly_2].short
+msgid "Launch the rocket"
+msgstr ""
+
+#: data/objectives.json:objectives[hub_fly_2].lines
+msgid "The Cradle is right above us, Lumi. Take us home."
+msgstr ""
+
+#: data/objectives.json:objectives[hub_fly_2].walk_flow.text data/objectives.json:objectives[hub_fly_2].walk_flow.short
+msgid "Walk to Garden Row"
+msgstr ""
+
+#: data/objectives.json:objectives[hub_fly_2].walk_flow.lines
+msgid "The Cradle still cannot find the way down, Lumi. Our signal is too weak."
+msgstr ""
+
+#: data/objectives.json:objectives[hub_fly_2].walk_flow.lines
+msgid "The nearest old base is Garden Row, down on the coast."
+msgstr ""
+
+#: data/objectives.json:objectives[hub_fly_2].walk_flow.lines
+msgid "It is a long walk. Your robots will keep this base clean while you are gone."
+msgstr ""
+
+#: data/objectives.json:objectives[hub_wake_2].text
+msgid "Wake base 2 of 6"
+msgstr ""
+
+#: data/objectives.json:objectives[hub_wake_2].lines
+msgid "Lumi. Are you in one piece? Good. The rocket is not."
+msgstr ""
+
+#: data/objectives.json:objectives[hub_wake_2].lines
+msgid "I did the sums. Verdance pulls three times harder than the dome did."
+msgstr ""
+
+#: data/objectives.json:objectives[hub_wake_2].lines
+msgid "You learned weight up there, Lumi. So did I."
+msgstr ""
+
+#: data/objectives.json:objectives[repair].text data/objectives.json:objectives[repair].short
+msgid "Repair the rocket"
+msgstr ""
+
+#: data/objectives.json:objectives[repair].desc
+msgid "Garden Row's repair parts patch the hull. It will fly low."
+msgstr ""
+
+#: data/objectives.json:objectives[repair].lines
+msgid "We need bigger thrusters, a power cell, a frame that holds, fuel and a chart."
+msgstr ""
+
+#: data/objectives.json:objectives[repair].lines
+msgid "We can build the thrusters. The old towns kept the rest."
+msgstr ""
+
+#: data/objectives.json:objectives[repair].lines
+msgid "Patch this one first. It can still hop between the towns."
 msgstr ""
 
 #: data/objectives.json:objectives[hub_wake_3].text

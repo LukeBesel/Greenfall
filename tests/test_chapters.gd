@@ -51,7 +51,7 @@ func _goal_ids() -> Array:
 
 func test_every_chapter_starts_at_a_real_step_or_goal() -> void:
 	var l: Array = Chapters.list("verdance")
-	assert_eq(l.size(), 7)
+	assert_eq(l.size(), 8)
 	var story: Array = _story_ids()
 	var goals: Array = _goal_ids()
 	var ids: Dictionary = {}
@@ -74,12 +74,23 @@ func test_chapters_are_in_chain_order() -> void:
 
 func test_the_chapters_of_verdance() -> void:
 	var want: Array = [["The crash yard", "dump3"], ["A voice on the air", "tower"], ["The first crew", "bench2"],
-		["The walk to the coast", "hub_fly_2"], ["Bases by air", "hub_fly_3"], ["A quarter of Verdance", "pct_17"],
-		["Off the ground", "home_drive_5"]]
+		["The bridge", "bank_west"], ["Too heavy to leave", "shuttle"], ["Bases by air", "hub_fly_3"],
+		["A quarter of Verdance", "pct_17"], ["Off the ground", "home_drive_5"]]
 	var l: Array = Chapters.list("verdance")
+	assert_eq(l.size(), want.size())
 	for i: int in want.size():
 		assert_eq(str(l[i]["title"]), str(want[i][0]))
 		assert_eq(str(l[i]["starts_at"]), str(want[i][1]))
+
+
+## [flow] A save already on the old walk to Garden Row keeps its chapter 4.
+func test_a_save_on_the_walk_keeps_its_chapters() -> void:
+	GameState.flags["walk_flow"] = true
+	var l: Array = Chapters.list("verdance")
+	assert_eq(l.size(), 7)
+	assert_eq(str(l[3]["title"]), "The walk to the coast")
+	assert_eq(str(l[3]["starts_at"]), "hub_fly_2")
+	assert_eq(str(l[4]["starts_at"]), "hub_fly_3")
 
 
 func test_lines_are_short_and_plain() -> void:
@@ -105,26 +116,26 @@ func test_a_planet_without_chapters_shows_none() -> void:
 func test_story_steps_find_their_chapter() -> void:
 	var ids: Array = _story_ids()
 	var want: Dictionary = {"dump3": 0, "power": 0, "tower": 1, "glim": 1, "hex": 1, "bench2": 2, "hex3": 2, "base2": 2,
-		"hub_fly_2": 3, "shuttle": 3, "hub_fly_3": 4, "research1": 4, "hub_wake_4": 4}
+		"bank_west": 3, "bridge": 3, "banks": 3, "shuttle": 4, "hub_fly_2": 4, "repair": 4, "hub_fly_3": 5, "research1": 5, "hub_wake_4": 5}
 	for id: String in want:
 		assert_eq(Chapters.of_step(ids.find(id), ids, "verdance"), int(want[id]), "%s is in chapter %d" % [id, int(want[id]) + 1])
 
 
 func test_goals_find_their_chapter() -> void:
-	var want: Dictionary = {"hub_wake_6": 4, "pct_17": 5, "tier_1": 5, "pct_25": 5, "home_drive_5": 6, "late_eggs_30": 6}
+	var want: Dictionary = {"hub_wake_6": 5, "pct_17": 6, "tier_1": 6, "pct_25": 6, "home_drive_5": 7, "late_eggs_30": 7}
 	for id: String in want:
 		assert_eq(Chapters.of_goal(id, [], "verdance"), int(want[id]), "%s is in chapter %d" % [id, int(want[id]) + 1])
 	# A goal off the main path (left over from early on) belongs to the last chapter whose start passed.
-	assert_eq(Chapters.of_goal("scoop_15", [], "verdance"), 4, "an early goal done after the story: Bases by air")
-	assert_eq(Chapters.of_goal("", [], "verdance"), 6, "every goal done: the last chapter")
-	assert_eq(Chapters.of_goal("not_a_goal", [], "verdance"), 4, "an unknown goal: the end of the story")
+	assert_eq(Chapters.of_goal("scoop_15", [], "verdance"), 5, "an early goal done after the story: Bases by air")
+	assert_eq(Chapters.of_goal("", [], "verdance"), 7, "every goal done: the last chapter")
+	assert_eq(Chapters.of_goal("not_a_goal", [], "verdance"), 5, "an unknown goal: the end of the story")
 
 
 func test_label_number_and_title() -> void:
 	assert_eq(Chapters.number(2), 3)
 	assert_eq(Chapters.title(2, "verdance"), "The first crew")
 	assert_eq(Chapters.label(2, "verdance"), "Chapter 3 · The first crew")
-	assert_eq(Chapters.highest(["crash_yard", "coast", "voice"], "verdance"), 3)
+	assert_eq(Chapters.highest(["crash_yard", "wend", "voice"], "verdance"), 3)
 	assert_eq(Chapters.highest([], "verdance"), -1)
 
 
@@ -173,7 +184,7 @@ func _world_node() -> Node:
 
 ## An Objectives as a load makes it (flags already set), then driven by hand.
 func _objectives(w: Node) -> Objectives:
-	for f: String in ["objectives_v2", "objectives_v3", "objectives_v4", "objectives_v5", "objectives_journey", "research_grant_v9", "onboard_brief", "wren_briefed"]:
+	for f: String in ["objectives_v2", "objectives_v3", "objectives_v4", "objectives_v5", "objectives_journey", "objectives_bellford", "research_grant_v9", "onboard_brief", "wren_briefed"]:
 		GameState.flags[f] = true
 	var o := Objectives.new()
 	add_child_autofree(o)
@@ -188,6 +199,8 @@ func _texts(q: Array) -> Array:
 
 
 func test_a_new_chapter_is_one_quiet_moment() -> void:
+	var live: Dictionary = BellfordRiver.live
+	BellfordRiver.live = {"test": true}  # [flow] a globe with the Wend: the near bank is still to clean
 	var w: Node = _world_node()
 	GameState.flags["objective_step"] = _story_ids().find("base2")
 	GameState.flags["signal_tower"] = 1  # WREN can talk
@@ -196,13 +209,13 @@ func test_a_new_chapter_is_one_quiet_moment() -> void:
 	assert_eq(o.chapter_label(), "Chapter 3 · The first crew")
 	assert_eq(GameState.flags.get("chapters_seen", []), ["crash_yard", "voice", "first_crew"], "a load marks the chapters so far as seen")
 	assert_eq(o._chapter_due, -1, "a load plays nothing")
-	o.complete()  # base 2 done: the walk to the coast starts
+	o.complete()  # base 2 done: the bridge chapter starts (Bellford's near bank)
 	var notes: Array = w.get("hud").get("notes")
 	assert_eq(notes.size(), 1, "one notice, no second toast")
 	# [clarity] main line: a step change itself says nothing (the card is the message); a chapter's end is the one notice
 	assert_true(str(notes[0]).ends_with("Three robots now work on their own."), "the finished chapter's done line: %s" % notes[0])
-	assert_eq(o.chapter_label(), "Chapter 4 · The walk to the coast")
-	assert_true("coast" in (GameState.flags["chapters_seen"] as Array))
+	assert_eq(o.chapter_label(), "Chapter 4 · The bridge")
+	assert_true("wend" in (GameState.flags["chapters_seen"] as Array))
 	var wren: Wren = w.get("wren")
 	o._narrate()
 	assert_eq(wren._queue.size(), 0, "nothing while the done tick shows")
@@ -210,8 +223,8 @@ func test_a_new_chapter_is_one_quiet_moment() -> void:
 	o._narrate()
 	var said: Array = _texts(wren._queue)
 	assert_gt(said.size(), 1)
-	assert_eq(said[0], "You've done all you can here for now.", "WREN's chapter line first")
-	assert_eq(said[1], str(_story()[_story_ids().find("hub_fly_2")]["lines"][0]), "then the step's own line")
+	assert_eq(said[0], "The river cut Bellford in two. Time to join it up.", "WREN's chapter line first")
+	assert_eq(said[1], str(_story()[_story_ids().find("bank_west")]["lines"][0]), "then the step's own line")
 	var n: int = said.size()
 	o._narrate()
 	assert_eq(wren._queue.size(), n, "the chapter line is said once")
@@ -220,20 +233,21 @@ func test_a_new_chapter_is_one_quiet_moment() -> void:
 	assert_eq(notes.size(), 1, "no notice inside a chapter")
 	o._hold = 0.0
 	o._narrate()
-	assert_eq(_texts(wren._queue).count("You've done all you can here for now."), 1, "still once")
+	assert_eq(_texts(wren._queue).count("The river cut Bellford in two. Time to join it up."), 1, "still once")
 	await wait_seconds(Objectives.NEXT_DELAY_S + 0.1)
+	BellfordRiver.live = live
 
 
 func test_reloading_a_save_mid_chapter_plays_nothing() -> void:
 	var w: Node = _world_node()
 	GameState.flags["objective_step"] = _story_ids().find("hub_wake_2")
 	GameState.flags["signal_tower"] = 1
-	GameState.flags["chapters_seen"] = ["crash_yard", "voice", "first_crew", "coast"]
+	GameState.flags["chapters_seen"] = ["crash_yard", "voice", "first_crew", "wend", "too_heavy"]
 	var o: Objectives = _objectives(w)
-	assert_eq(o.chapter(), 3)
+	assert_eq(o.chapter(), 4)
 	o._hold = 0.0
 	o._narrate()
-	assert_false(_texts((w.get("wren") as Wren)._queue).has("You've done all you can here for now."), "no chapter line after a load")
+	assert_false(_texts((w.get("wren") as Wren)._queue).has("Enough Parts for a rocket. Let us go home, Lumi."), "no chapter line after a load")
 	# And a moment already played never plays again, even if the card steps back into it.
 	o.step = _story_ids().find("base2")
 	o.complete()
@@ -301,12 +315,12 @@ func test_a_goal_can_start_a_chapter() -> void:
 	var o: Objectives = _objectives(w)
 	o.revealed = true
 	assert_eq(str(o.current().get("id", "")), "hub_wake_6")
-	assert_eq(o.chapter_label(), "Chapter 5 · Bases by air")
+	assert_eq(o.chapter_label(), "Chapter 6 · Bases by air")
 	o.complete()  # base 6 woken: a quarter of Verdance starts
 	var note: String = str(w.get("hud").get("notes")[0])
 	assert_true(note.begins_with("Goal complete") and note.ends_with(". All six bases are awake again."), note)
 	assert_eq(str(o.current().get("id", "")), "pct_17")
-	assert_eq(o.chapter_label(), "Chapter 6 · A quarter of Verdance")
+	assert_eq(o.chapter_label(), "Chapter 7 · A quarter of Verdance")
 	o._hold = 0.0
 	o._narrate()
 	assert_eq(_texts((w.get("wren") as Wren)._queue), ["Six bases, six crews. Now we clean the land between them."])

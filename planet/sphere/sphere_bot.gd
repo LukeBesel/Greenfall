@@ -243,7 +243,11 @@ func _apply_transform(delta: float) -> void:
 	var n: Vector3 = surface.ground_normal(dir)
 	_normal = n if delta <= 0.0 else SphereMath.slerp_safe(_normal, n, SphereMath.damp(8.0, delta))
 	var up_v: Vector3 = SphereMath.slerp_safe(dir, _normal, tilt)
-	global_transform = Transform3D(SphereMath.basis_from_up_fwd(up_v, heading), surface.ground(dir) + dir * hover)
+	var g: Vector3 = surface.ground(dir)
+	var deck: float = Bellford.deck_above(g) if Bellford.inst != null else 0.0  # [flow] over the Wend Bridge: on its deck
+	if deck > 0.0:
+		up_v = dir
+	global_transform = Transform3D(SphereMath.basis_from_up_fwd(up_v, heading), g + dir * (hover + deck))
 
 
 ## Compact state for far-away simulation (SphereCrewSim) or saving.

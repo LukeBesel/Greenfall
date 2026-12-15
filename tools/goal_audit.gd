@@ -26,6 +26,7 @@ const SOURCES: Dictionary = {
 	"lumpy_cubes": "core", "parts_found": "core", "garden_stipend": "core", "hexes_restored": "core", "plants_sprouted": "core",
 	"time_played": "core", "distance_m": "core", "data_earned": "core", "drive_tier": "core",
 	"seeds_unlocked": "closed:planting is gone (owner, 26 Nov)", "glim_repaired": "core", "map_seen": "core",
+	"bellford_bridge_fixed": "core", "rocket_repaired": "core", "bellford_bridge": "core",
 	"shards_found": "shards", "eggs_found": "eggs",
 	"cats_petted": "fauna:cat", "fauna_cat_named": "fauna:cat", "album_shots": "node:PhotoAlbum", "seen_deer": "fauna:deer", "seen_fish": "fauna:fish",
 	"bales_recycled": "build:recycler", "air_filtered": "build:air_scrubber",

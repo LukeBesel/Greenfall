@@ -119,6 +119,18 @@ func _box(size: Vector3, at: Vector3, mat: String, rot: Vector3 = Vector3.ZERO) 
 	return mi
 
 
+## [flow] How far above the ground point `g` (world) the deck's top stands there; 0 off the deck.
+## Robots on their way over the fixed bridge ride on it (SphereBot), not along the river bed.
+func deck_above(g: Vector3) -> float:
+	if not fixed or g.distance_squared_to(global_position) > (length + 10.0) * (length + 10.0):
+		return 0.0
+	var l: Vector3 = global_transform.affine_inverse() * g
+	if l.x < 0.0 or l.x > length or absf(l.z) > width * 0.5:
+		return 0.0
+	var top: Vector3 = global_transform * Vector3(l.x, deck_h(l.x), l.z)
+	return maxf(0.0, (top - g).dot(g.normalized()))
+
+
 ## Deck height at local x (ramps at the ends).
 func deck_h(x: float) -> float:
 	if x < RAMP_M:

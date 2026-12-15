@@ -383,6 +383,7 @@ const STEP_PICS: Dictionary = {
 	"dump3": "bin", "compartment": "chest", "scoop_size": "scoop", "baler": "press", "power": "bale",
 	"tower": "tower", "tower2": "tower", "glim": "lantern", "bench2": "gear", "robot": "bot",
 	"seed": "seed", "haul": "haulbug", "research1": "book", "requests": "check",
+	"bank_west": "hex", "banks": "hex", "bridge": "part", "repair": "rocket",  # [flow] Bellford and the crash
 }
 const KEY_PICS: Dictionary = {
 	"hexes_cleaned": "hex", "junk_scooped": "scoop", "junk_dumps": "bin", "cubes_cashed": "bale",

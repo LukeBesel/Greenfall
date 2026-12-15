@@ -52,6 +52,11 @@ const VEIL := Color(0.66, 0.8, 0.95)
 
 var ship: ShipModel
 var flying: bool = false
+## [flow] The next hop is the first rocket's failed flight (story/crash_rocket.gd): the climb stalls
+## on the way out, it comes down too fast and lands hard, a wreck. Set by OrbitSites.launch_crash.
+var crash: bool = false
+## [flow] Dev/tests: the crash flight's lowest point on the way down and how hard it landed.
+var crash_impact: float = 0.0
 var progress: float = 0.0
 var _focus: Node3D
 var _veil: ColorRect
@@ -241,6 +246,8 @@ func hop_with(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTerra
 	ship.global_transform = b
 	ship.set_lift(0.0)
 	_touch_down(b)
+	if crash:  # [flow] down hard: the hull a wreck, smoke, a moment before Lumi climbs out
+		await _crash_down(b, cam)
 	var step: Vector3 = b * Vector3(4.5, 0, 3.0)
 	var north: Vector3 = -SphereGrid.frame(step.normalized()).z
 	cam.distance = old_dist
@@ -545,6 +552,8 @@ func _leg(dir_a: Vector3, axis: Vector3, a0: float, a1: float, outbound: bool, t
 			alt = maxf(maxf(_req(e), hover), cruise_alt() * (1.0 - smoothstep(0.15, land_k, k)))
 		else:
 			alt = hover * (1.0 - smoothstep(land_k, 1.0, k))  # straight down, easing onto the gear
+		if crash:
+			alt = _crash_alt(alt, k, outbound, land_k, e)
 		var pos: Vector3 = terrain.ground(d) + d * alt
 		if e * span > 8.0 and (outbound or (1.0 - e) * span > 8.0):  # away from the pads: the clearance kept
 			clear_min = minf(clear_min, alt - _under(e))
@@ -559,10 +568,16 @@ func _leg(dir_a: Vector3, axis: Vector3, a0: float, a1: float, outbound: bool, t
 		# the pad the ship turns between how it stands parked and its heading while it hovers.
 		var fly: Basis = nose_along(fwd, d)
 		var turn: float = smoothstep(0.05, RISE_K + 0.05, k) if outbound else 1.0 - smoothstep(land_k, land_k + (1.0 - land_k) * 0.75, k)
-		ship.global_transform = Transform3D(_pad_basis.slerp(fly, turn).orthonormalized() if _pad_basis != Basis() else fly, pos)
+		var bas: Basis = _pad_basis.slerp(fly, turn).orthonormalized() if _pad_basis != Basis() else fly
+		if crash and k > (0.5 if outbound else 0.0):  # [flow] the stall: nose down, rolling on the way in
+			var sway: float = smoothstep(0.5, 1.0, k) if outbound else 1.0 - smoothstep(land_k + (1.0 - land_k) * 0.5, 1.0, k)
+			bas = bas.rotated(bas.x.normalized(), 0.22 * sway).rotated(bas.z.normalized(), 0.16 * sway * sin(t * 5.3))
+		ship.global_transform = Transform3D(bas.orthonormalized(), pos)
 		if turn > 0.99:
 			nose_dot_min = minf(nose_dot_min, ship.global_basis.z.normalized().dot(fwd.normalized()))
 		_fly_look(pos, land_at, k, outbound, land_k)  # [art5] look only: gear, main engines, the ground effects
+		if crash:
+			_crash_look(k, outbound, land_k, cam)
 		_cue("mains", outbound and k >= RISE_K - 0.04, "whoosh", 0.6, -8.0)
 		_cue("gear", k >= (0.12 if outbound else land_k), "servo", 0.9, -13.0)
 		if cam and outbound:  # the view opens out as the ship climbs away from it
@@ -580,6 +595,64 @@ func _leg(dir_a: Vector3, axis: Vector3, a0: float, a1: float, outbound: bool, t
 					await RenderingServer.frame_post_draw
 					DevHooks.save_viewport("%s_%s.png" % [shot_prefix if shot_prefix != "" else DevHooks.get_s("hop-shots", "screenshots/hop"), key])
 		await get_tree().process_frame
+
+
+## [flow] The crash flight's height: the out leg climbs as usual, then the engines lose the fight
+## with Verdance's pull and the climb flattens and sags; the in leg comes in lower, sinks the whole
+## way and drops the last metres onto the pad (no hover). Never under what the town needs (_req)
+## until the pad is close.
+func _crash_alt(alt: float, k: float, outbound: bool, land_k: float, e: float) -> float:
+	if outbound:
+		if k < 0.45:
+			return alt
+		return maxf(_req(e), alt * (1.0 - 0.38 * smoothstep(0.45, 1.0, k)))
+	var top: float = cruise_alt() * 0.62
+	var down: float = top * (1.0 - k * k)  # sinking faster and faster
+	if k < land_k:
+		return maxf(_req(e), minf(alt, down))
+	return minf(alt, down)
+
+
+## [flow] The crash flight's look and sound: the main engines cough and fade on the climb, WREN's
+## two short lines (data/crash_rocket.json flight.lines), a strain in the hull, a shake that grows.
+func _crash_look(k: float, outbound: bool, land_k: float, cam: SphereCam) -> void:
+	var cough: float = 0.55 + 0.45 * absf(sin(k * 41.0) * sin(k * 17.0))
+	if outbound and k > 0.45:
+		ship.plume.power *= lerpf(1.0, cough * 0.6, smoothstep(0.45, 0.8, k))
+	elif not outbound:
+		ship.plume.power = maxf(ship.plume.power, 0.25) * cough
+	var lines: Array = (CrashRocket.cfg().get("flight", {}) as Dictionary).get("lines", [])
+	var w: Variant = get_parent().get("wren") if get_parent() else null
+	if outbound and k >= 0.4 and not _cues.has("crash_line_0"):
+		_cues["crash_line_0"] = true
+		Audio.play("groan", 0.7, -9.0, 0.03, "hop")
+		if w is Wren and lines.size() > 0:
+			(w as Wren).speak(tr(str(lines[0])), (w as Wren).stage(), true)
+	if not outbound and not _cues.has("crash_line_1"):
+		_cues["crash_line_1"] = true
+		Audio.play("groan", 0.55, -7.0, 0.03, "hop")
+		if w is Wren and lines.size() > 1:
+			(w as Wren).speak(tr(str(lines[1])), (w as Wren).stage(), true)
+	if cam and ((outbound and k > 0.5) or not outbound) and int(k * 60.0) % 6 == 0:
+		cam.add_trauma(0.05 if outbound else 0.08)
+	_cue("crash_cough", outbound and k >= 0.6, "thunk", 0.6, -10.0)
+
+
+## [flow] The crash landing: a hard hit (shake, rumble, crunch), the hull becomes the wreck in place
+## (ShipModel.COND_WRECK: bent gear, scorch, smoke), dust on the pad, then a short still beat.
+func _crash_down(xf: Transform3D, cam: SphereCam) -> void:
+	crash_impact = 1.0
+	Audio.play("crunch", 0.75, -2.0, 0.03, "hop")
+	Audio.play("thud", 0.6, -3.0, 0.03, "hop")
+	Audio.play("clunk", 0.7, -6.0, 0.03, "hop")
+	_feel(cam, 0.85, 0.9, 1.0, 0.6)
+	var lk: Array = CrashRocket.look()
+	ship.set_look(ship.tier, lk[0], ShipModel.COND_WRECK)
+	ship.set_airborne(false, 1.4)
+	if fx:
+		fx.mark(xf, 1.6)
+	print("[crash] the rocket came down hard at its pad")
+	await get_tree().create_timer(1.1).timeout
 
 
 ## [launch] What stands along a leg: for samples every PROBE_STEP_M from a0 to a1, the highest
