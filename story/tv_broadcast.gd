@@ -5,7 +5,8 @@ extends Node
 ## each: the green city before, the mining rigs arriving, the system strip-mined and buried in
 ## trash, the evacuation to the Cradle, the empty city ("WE'LL BE BACK"), then static. The picture
 ## renders into a SubViewport that is shown both on the TV's screen and in a close-up overlay with
-## a readable caption. E / Esc closes it; it can be watched again any time.
+## a readable caption. E / Esc (pad B) closes it, Space / pad A pauses it (StoryPause, as in the
+## story films); it can be watched again any time.
 
 signal finished
 
@@ -41,6 +42,7 @@ var _layer: CanvasLayer
 var _caption: Label
 var _old_mat: Material
 var _done: bool = false
+var _pauser: StoryPause  # [GF-040]
 
 
 static func caption(i: int) -> String:
@@ -115,8 +117,10 @@ func _build_overlay(tex: Texture2D) -> void:
 	_caption.custom_minimum_size = Vector2(W * 2.0, 0)
 	_caption.autowrap_mode = TextServer.AUTOWRAP_WORD
 	vb.add_child(_caption)
-	var hint := PromptLabel.new(tr("{interact}  [k]/ Esc  [/k]turn it off"), 13, Color(0.6, 0.58, 0.52))
+	var hint := PromptLabel.new(tr("[k]Space[/k]{pad:ui_accept}  pause   ·   {kbd:interact}  [k]/ Esc  [/k]{pad:ui_cancel}  turn it off"), 13, Color(0.6, 0.58, 0.52))
 	vb.add_child(hint)
+	_pauser = StoryPause.new()
+	add_child(_pauser)
 
 
 func _update_caption() -> void:
@@ -128,6 +132,8 @@ func close() -> void:
 	if _done:
 		return
 	_done = true
+	if _pauser and is_instance_valid(_pauser):
+		_pauser.set_paused(false)
 	if is_instance_valid(screen):
 		screen.material_override = _old_mat
 	_lock(false)
@@ -144,6 +150,13 @@ func _exit_tree() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if _done:
+		return
+	# [GF-040] Space / pad A holds the broadcast (pad A is also "interact": B turns it off there).
+	if _pauser and _t > 0.5 and StoryPause.is_pause_event(event) and (Settings.last_input_pad or not event.is_action_pressed("interact")):
+		get_viewport().set_input_as_handled()
+		_pauser.toggle()
+		return
 	if _t > 0.5 and (event.is_action_pressed("interact") or event.is_action_pressed("ui_cancel")):
 		get_viewport().set_input_as_handled()
 		close()

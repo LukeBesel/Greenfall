@@ -42,7 +42,8 @@ func _run() -> void:
 	var m: Node = await _title()
 
 	# 1. First launch.
-	_check(_names(m) == ["Play", "Settings", "Quit"] or _names(m) == ["Play", "Wishlist on Steam", "Settings", "Quit"], "first launch: one PLAY button, then Settings and Quit (%s)" % str(_names(m)))
+	# [a11y] On a first launch Settings is "SettingsFirst": it opens on the Accessibility tab (test_settings_first.gd).
+	_check(_names(m) == ["Play", "SettingsFirst", "Quit"] or _names(m) == ["Play", "Wishlist on Steam", "SettingsFirst", "Quit"], "first launch: one PLAY button, then Settings (on Accessibility) and Quit (%s)" % str(_names(m)))
 	_check(_focused(m) == m.get("_play") and m.get("_play") != null, "PLAY has the focus (a controller's A starts the game)")
 	_check(not _has_text(m, "New Game"), "no New Game button")
 	await _shot("first_launch")

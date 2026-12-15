@@ -17,6 +17,7 @@ const SALOON_WRECK := 4
 
 var cars: Array[Dictionary] = []
 var _batches: Dictionary = {}
+var _views: Dictionary = {}  # [todo-qa] batch index -> its MultiMeshInstance3D (for the inst_xf copy)
 static var _models: Dictionary = {}
 
 
@@ -46,6 +47,7 @@ func build(parent: Node3D, radius: float) -> void:
 		view.visibility_range_end_margin = 20.0
 		view.set_meta("no_collide", true)
 		parent.add_child(view)
+		_views[i] = view
 	show_repairs(null)
 
 
@@ -53,6 +55,7 @@ func show_repairs(life: TownLife) -> void:
 	if _batches.is_empty():
 		return
 	var counts := [0, 0, 0, 0]
+	var xfs: Array = [[], [], [], []]  # [todo-qa] the CPU copy headless checks read ("inst_xf")
 	var tyres: MultiMesh = _batches[TYRE]
 	for car in cars:
 		var k: int = car.kind
@@ -62,6 +65,7 @@ func show_repairs(life: TownLife) -> void:
 		var tint := Color(car.paint, 1.0 if done else 0.0)
 		body.set_instance_transform(counts[k], pose)
 		body.set_instance_custom_data(counts[k], tint)
+		(xfs[k] as Array).append(pose)
 		counts[k] += 1
 		if not done and car.flats.is_empty():
 			continue
@@ -69,8 +73,12 @@ func show_repairs(life: TownLife) -> void:
 			var flat: float = 0.0 if done else car.flats[i]
 			tyres.set_instance_transform(counts[TYRE], pose * _wheel_pose(k, i, flat))
 			tyres.set_instance_custom_data(counts[TYRE], tint)
+			(xfs[TYRE] as Array).append(pose * _wheel_pose(k, i, flat))
 			counts[TYRE] += 1
 	tyres.visible_instance_count = counts[TYRE]
+	for i: int in _views:
+		if is_instance_valid(_views[i]):
+			(_views[i] as Node).set_meta("inst_xf", xfs[i])
 
 
 static func _wheel_pose(k: int, i: int, flat: float = 0.0) -> Transform3D:

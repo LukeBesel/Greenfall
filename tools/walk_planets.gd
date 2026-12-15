@@ -246,6 +246,33 @@ static func _on_ochre(so: SliceOrbit) -> void:
 	_check(est >= Homeward.stored_pct(0) - 0.0001 and Homeward.planet_clean(0) >= _left_pct - 0.0001,
 		"the map's Verdance %% holds while away (%.3f, cleaned share %.4f, %.4f on leaving)" % [est, Homeward.planet_clean(0), _left_pct])
 	print("%s   Verdance on the map %.3f while on Ochre" % [TAG, est])
+	# [todo-qa] TASKS "Next by impact" #10: progress with the game closed is kept apart from the crew
+	# working on another planet. Quit to the title and Continue on Ochre: Verdance's away count is what
+	# was played (the title screen and the load add nothing), and it grows again with play after
+	# Continue. A wall-clock jump is test_offline_gone's.
+	var a0: float = RemoteProgress.away_s(RemoteProgress.world_record(0))
+	_check(a0 >= 40.0, "Verdance's crew is counting play time while Lumi is on Ochre (%.0f s)" % a0)
+	var played := [0.0]  # simulation seconds (paused, title and loading send none)
+	var on_tick := func(dt: float) -> void: played[0] += dt
+	EventBus.sim_tick.connect(on_tick)
+	var wall0: float = Time.get_ticks_msec() / 1000.0
+	var so2: SliceOrbit = await _reload(so)
+	if so2 == null:
+		EventBus.sim_tick.disconnect(on_tick)
+		return
+	so = so2
+	w = so.w
+	await _close_docs(so)
+	EventBus.sim_tick.disconnect(on_tick)
+	var wall: float = Time.get_ticks_msec() / 1000.0 - wall0
+	var a1: float = RemoteProgress.away_s(RemoteProgress.world_record(0))
+	_check(Homeward.current_planet() == 1 and a1 >= a0 and absf((a1 - a0) - float(played[0])) <= 2.0,
+		"after Continue on Ochre the away count grew by the play time only (+%.1f s for %.1f s played, %.0f s on the clock)" % [a1 - a0, float(played[0]), wall])
+	Engine.time_scale = 4.0
+	await tree.create_timer(10.0 * 4.0, true, false, false).timeout
+	Engine.time_scale = 1.0
+	var a2: float = RemoteProgress.away_s(RemoteProgress.world_record(0))
+	_check(a2 >= a1 + 20.0, "Verdance's crew keeps counting after Continue (%.0f s -> %.0f s)" % [a1, a2])
 	# Fly back: E at the rocket, Other planets, the arrow keys to Verdance, Launch.
 	_film(true)
 	if not await _choose_flight(so, 0):

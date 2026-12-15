@@ -48,6 +48,14 @@ var _rain: ColorRect
 var _shown_id: String = ""
 var _pulse: float = 0.0  # a one-off brighten of the tier on a tier-up
 var _t: float = 0.0
+## [todo-hud] One destination on screen at a time (LUCAS_PLAN "Interface": "Show only the current
+## destination"). The event's diamond and edge arrow fade out while the card's mission badge
+## (story/waypoint.gd) draws, and come back when it is gone. The banner keeps saying what the event
+## is, so nothing is lost; the event is a side job, the card is the lead.
+const YIELD_FADE_PER_S: float = 4.0
+var marker_alpha: float = 0.0
+## Where the marker drew last frame ("" none, "diamond", "edge"), for tools/clarity_log.gd.
+var marker_kind: String = ""
 
 
 func _ready() -> void:
@@ -240,7 +248,7 @@ static func tier_color(tier: int, max_tier: int) -> Color:
 
 
 func flash() -> void:
-	if Settings.reduced_motion:  # [a11y] no full-screen flash
+	if Settings.reduced_motion or not Calm.flash_gate():  # [a11y] no full-screen flash; never 4 in a second
 		return
 	_flash.color.a = 0.85
 	var tw := create_tween()
@@ -278,7 +286,14 @@ func _process(delta: float) -> void:
 	_update_streak(delta)
 	if _banner_box.visible:
 		_place_banner()
+	var want: float = 1.0 if marker_wanted(_banner_box.visible, events.marker_pos() is Vector3, Waypoint.showing().size()) else 0.0
+	marker_alpha = move_toward(marker_alpha, want, delta * YIELD_FADE_PER_S)
 	_marker.queue_redraw()
+
+
+## [todo-hud] The event marker draws only with the banner up, an event place, and no mission badge.
+static func marker_wanted(banner_up: bool, has_place: bool, mission_badges: int) -> bool:
+	return banner_up and has_place and mission_badges == 0
 
 
 func _update_banner(delta: float) -> void:
@@ -318,15 +333,19 @@ func _update_banner(delta: float) -> void:
 		Audio.play("blip", 1.5, -10.0)
 		_b_icon.queue_redraw()
 	_b_title.text = tr(str(a.get("name", ""))).to_upper()
+	# [todo-hud] A shower is weather, not a timed boost (owner, 8 Dec: no timed surges): it says what
+	# the rain does in words, with no multiplier and no clock running down (it read "RAIN · 2.0×
+	# GROWTH 1:52", like the timed surge that was taken out).
 	if shower:
-		_b_title.text = (tr("Rain  ·  %s× growth") % String.num(WorldEvents.RAIN_GROW, 1)).to_upper() if AutoGrow.on() else tr("Every plant is drinking").to_upper()
-	_b_hint.text = "" if shower else tr(str(a.get("hint", "")))
+		_b_title.text = tr("Rain Shower").to_upper()
+	_b_hint.text = (tr("Clean ground greens faster in the rain") if AutoGrow.on() else tr("Every plant is drinking")) if shower else tr(str(a.get("hint", "")))
 	_b_hint.visible = _b_hint.text != ""
 	_b_prog.text = "" if shower else str(a.get("progress", ""))
 	_b_prog.visible = _b_prog.text != ""
 	var left: float = maxf(float(a.get("left", 0.0)), 0.0)
 	@warning_ignore("integer_division")
-	_b_time.text = "%d:%02d" % [int(left) / 60, int(left) % 60]
+	_b_time.text = "" if shower else "%d:%02d" % [int(left) / 60, int(left) % 60]
+	_b_time.visible = _b_time.text != ""
 	_b_time.add_theme_color_override("font_color", UITheme.MUTED if left > 20.0 else Color(1.0, 0.55, 0.35))
 
 
@@ -359,7 +378,8 @@ func _update_streak(delta: float) -> void:
 
 ## Diamond over the event, or an arrow at the screen edge pointing to it.
 func _draw_marker() -> void:
-	if events == null or not _banner_box.visible:
+	marker_kind = ""
+	if events == null or not _banner_box.visible or marker_alpha <= 0.01:
 		return
 	var p: Variant = events.marker_pos()
 	if not (p is Vector3):
@@ -369,6 +389,7 @@ func _draw_marker() -> void:
 		return
 	var w: Node = events.world
 	var col: Color = events.active.get("color", UITheme.GOLD)
+	col.a *= marker_alpha
 	var wp: Vector3 = (p as Vector3) + Vector3(0, 2.2, 0)
 	var vs: Vector2 = _marker.size
 	var behind: bool = cam.is_position_behind(wp)
@@ -384,11 +405,12 @@ func _draw_marker() -> void:
 		var c: Vector2 = sp  # [hudpro] steady (it bobbed)
 		var r: float = 9.0
 		var pts := PackedVector2Array([c + Vector2(0, -r), c + Vector2(r, 0), c + Vector2(0, r), c + Vector2(-r, 0)])
-		_marker.draw_colored_polygon(pts, Color(col, 0.22))
+		_marker.draw_colored_polygon(pts, Color(col, 0.22 * marker_alpha))
 		pts.append(pts[0])
 		_marker.draw_polyline(pts, col, 1.5, true)
 		_marker.draw_circle(c, 2.5, col)
 		_dist_text(c + Vector2(0, r + 17.0), dist)
+		marker_kind = "diamond"
 		return
 	# Off screen: an arrow on the edge of the inset frame, beside the bottom-centre band (it sat on
 	# the hotbar, or under the subtitle line, when the event was behind Lumi).
@@ -406,15 +428,25 @@ func _draw_marker() -> void:
 	var side_x: float = Hotbar.BAND_HALF_W + 30.0
 	if at.y > vs.y - BAND_TOP and absf(at.x - vs.x * 0.5) < side_x:
 		at = Vector2(vs.x * 0.5 + (side_x if dir.x >= 0.0 else -side_x), vs.y - BAND_ARROW_Y)
+	# [todo-hud] Keep the arrow and its distance off the HUD's cards, the radio, the key strip and
+	# the dock, the same way the mission badge does (it sat on the goal card or the cube counter).
+	var hud: Node = w.get("hud") if w else null
+	if hud is HUD:
+		var panels: Array[Rect2] = (hud as HUD).guide_panels()
+		panels.erase(_banner.get_global_rect())  # its own banner is not in the way of itself
+		at = Waypoint.Badge.clear_position(at, area, panels)
+		if not at.is_finite():
+			return
 	var perp := Vector2(-dir.y, dir.x)
 	var tip: Vector2 = at + dir * 12.0
 	var tri := PackedVector2Array([tip, at - dir * 3.0 + perp * 9.0, at - dir * 3.0 - perp * 9.0])
 	var sh := PackedVector2Array()
 	for q: Vector2 in tri:
 		sh.append(q + Vector2(0, 1.5))
-	_marker.draw_colored_polygon(sh, Color(0, 0, 0, 0.4))
-	_marker.draw_colored_polygon(tri, Color(col, 0.9))
+	_marker.draw_colored_polygon(sh, Color(0, 0, 0, 0.4 * marker_alpha))
+	_marker.draw_colored_polygon(tri, Color(col, 0.9 * marker_alpha))
 	_dist_text(at - dir * 24.0 + Vector2(0, 4.0), dist)
+	marker_kind = "edge"
 
 
 ## "12 m" centred on a point, in the HUD's caption size with its halo.
@@ -424,5 +456,5 @@ func _dist_text(at: Vector2, dist: float) -> void:
 	var t: String = "%d m" % int(dist)
 	var w: float = f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
 	var p := Vector2(at.x - w * 0.5, at.y)
-	_marker.draw_string_outline(f, p + Vector2(0, 1), t, HORIZONTAL_ALIGNMENT_LEFT, -1, px, HudReadable.HALO_PX, HudReadable.HALO)
-	_marker.draw_string(f, p, t, HORIZONTAL_ALIGNMENT_LEFT, -1, px, UITheme.CREAM)
+	_marker.draw_string_outline(f, p + Vector2(0, 1), t, HORIZONTAL_ALIGNMENT_LEFT, -1, px, HudReadable.HALO_PX, Color(HudReadable.HALO, HudReadable.HALO.a * marker_alpha))
+	_marker.draw_string(f, p, t, HORIZONTAL_ALIGNMENT_LEFT, -1, px, Color(UITheme.CREAM, marker_alpha))

@@ -190,6 +190,12 @@ func prefab(i: int) -> SitePrefab:
 
 
 func _on_built(i: int, p: SitePrefab) -> void:
+	var hb: int = Hitch.t()
+	_on_built_now(i, p)
+	Hitch.mark("site built", hb)
+
+
+func _on_built_now(i: int, p: SitePrefab) -> void:
 	var t0: int = Time.get_ticks_msec()
 	_attach_power(i, p)
 	var t1: int = Time.get_ticks_msec()
@@ -215,7 +221,15 @@ func _probe_footprints(i: int, p: SitePrefab) -> int:
 	await get_tree().physics_frame
 	if not SiteReach._alive(p) or prefab(i) != p:
 		return 0
-	var n: int = probe_cells(i, p)
+	var hp: int = Hitch.t()
+	var n: int = 0
+	if probe_at_once or BuildBudget.current != null:
+		n = probe_cells(i, p)
+	else:
+		n = await probe_cells_async(i, p)  # [perf] in play: a few ms a physics frame (it was 16-32 ms of one frame)
+		if not is_instance_valid(p) or not p.is_inside_tree():
+			return n
+	Hitch.mark("site probe cells", hp)
 	# [orbE] In play, a few ms a frame: a hub built as Lumi comes near is "constructing" for a
 	# moment instead of freezing the game (the loading screen uses its own budget).
 	SiteReach.play_budget(get_tree(), 0 if probe_at_once else PLAY_BUDGET_US)
@@ -231,11 +245,74 @@ func _probe_footprints(i: int, p: SitePrefab) -> int:
 		print("[sites] hub %d reach fix: %d ms over %d frames" % [i, Time.get_ticks_msec() - tf, SiteReach.frames_yielded - f0])
 	print("[sites] %s hub %d (%s): %d junk cells under its buildings cleared%s" % [planet_id, i, p.site_id, n,
 		"" if moved.is_empty() else ", anchors moved clear: " + ",".join(moved)])
+	_reseat_parts(i, p)
 	probed[i] = true  # [orbE] the loading screen waits for the start site's probe
 	if not moved.is_empty():
 		anchors_fixed.emit(i, p)
 	if walk and walk.terrain == terrain and prefab(i) == p:
 		landing_walk_ready.emit(i, walk)
+	return n
+
+
+## [todo-qa] GF-060: a buried part is placed when its cell is laid, often before the hub's solids
+## stand (Ochre's ground plate lies over the globe ground and arrives with the spread-out build).
+## Once the site's build work is done, a part inside one of its solids moves to the nearest open
+## ground, as _part_ground would have put it; parts laid after that keep out by themselves
+## (SphereField.part_space). Again after each rebuild of the site (a new stage).
+func _reseat_parts(i: int, p: SitePrefab) -> void:
+	var field: Variant = globe.get("field")
+	if not (field is SphereField) or not SiteReach._alive(p) or not p.is_inside_tree():
+		return
+	var t0: int = Time.get_ticks_msec()
+	while BuildBudget.active() and Time.get_ticks_msec() - t0 < 60000:
+		await get_tree().process_frame
+	for k: int in 3:
+		await get_tree().physics_frame
+	if not is_inside_tree() or not SiteReach._alive(p) or prefab(i) != p:
+		return
+	var space: PhysicsDirectSpaceState3D = p.get_world_3d().direct_space_state
+	(field as SphereField).part_space = space
+	var moved: int = (field as SphereField).reseat_parts(sites[i]["cells"], space)
+	if moved > 0:
+		print("[sites] %s hub %d: %d buried parts moved out of its solids" % [planet_id, i, moved])
+	if not p.has_meta("reseat_hooked"):
+		p.set_meta("reseat_hooked", true)
+		p.rebuilt.connect(func() -> void:
+			if is_inside_tree() and SiteReach._alive(p) and prefab(i) == p:
+				_reseat_parts(i, p))
+
+
+## [perf] probe_cells a few ms a physics frame, in play (a town built as Lumi walks up). The same
+## cells in the same order; the town is checked to still stand after each wait.
+const PROBE_SLICE_US: int = 4000
+
+
+func probe_cells_async(i: int, p: SitePrefab) -> int:
+	var n: int = 0
+	var ko: YardKeepOut = _keep_out(0)
+	var t0: int = Time.get_ticks_usec()
+	for c: int in sites[i]["cells"]:
+		if Time.get_ticks_usec() - t0 > PROBE_SLICE_US:
+			await get_tree().physics_frame
+			if not is_instance_valid(p) or not p.is_inside_tree() or prefabs[i] != p:
+				return n
+			t0 = Time.get_ticks_usec()
+		var space: PhysicsDirectSpaceState3D = p.get_world_3d().direct_space_state
+		if space == null:
+			return n
+		if not cells.is_dirty(c) and cells.state[c] != 0:
+			continue
+		var dir: Vector3 = grid.centers[c]
+		var f: Basis = SphereGrid.frame(dir)
+		for o: Vector2 in PROBE:
+			var d: Vector3 = (dir + (f.x * o.x + f.z * o.y) / terrain.R).normalized()
+			if ko and ko.blocks(d):
+				continue
+			var g: Vector3 = terrain.ground(d)
+			if _solid_above(space, p, g, d):
+				_clear_cell(c)
+				n += 1
+				break
 	return n
 
 

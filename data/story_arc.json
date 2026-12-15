@@ -19,7 +19,7 @@
       "answers": "Why is Lumi alone on a dead world? A meteor storm broke the Cradle open and his pod fell.",
       "question": "The star chart shows four more buried worlds. Who buried them all?",
       "arrive": ["There's the yard where you fell, Lumi. Look how far your crew has come."],
-      "leave": ["I see four more worlds, Lumi. What if there's grass waiting on them too?"]
+      "leave": ["The star chart shows four more worlds, Lumi. All of them buried, like this one."]
     },
     "ochre": {
       "gives": {"fuel": 1, "power": 3},
@@ -28,7 +28,7 @@
       "answers": "Miners dug Ochre first. When the digging stopped paying, they left everything where it fell.",
       "question": "A radio on Tidewell is still calling for help. Is anyone there?",
       "arrive": ["Two suns over Ochre, Lumi. You can fly back to Verdance from this pad any time."],
-      "leave": ["Hear that? A radio on Tidewell, still calling for help after all this time."]
+      "leave": ["There is a radio on Tidewell, Lumi. After all this time, it is still calling for help."]
     },
     "tidewell": {
       "gives": {"fuel": 3, "power": 1},
@@ -37,7 +37,7 @@
       "answers": "The people left long ago, but they planted mangroves and asked someone to look after them. They are still alive.",
       "question": "The dredger logs say the miners sold the heat of Rime. How do you sell heat?",
       "arrive": ["Tidewell. Islands and rain, and the harbour radio is still on."],
-      "leave": ["The dredger logs say the miners sold Rime's heat. How do you sell heat?"]
+      "leave": ["The dredger logs say the miners sold Rime's heat. I did not know heat could be sold."]
     },
     "rime": {
       "gives": {"fuel": 3, "power": 1},
@@ -55,7 +55,7 @@
       "answers": "The head office is on Anvil. Nobody works there now: only one old counting robot, still counting.",
       "question": "Will Lumi make it back to WREN aboard the Cradle?",
       "arrive": ["Anvil. Rust from top to bottom, and the office lights are still on."],
-      "leave": ["That little light I left on for you? You can see it from here."]
+      "leave": ["That small light is the Cradle, Lumi. The Settlers sleep under it. I left it on for you."]
     }
   },
   "cradle": {

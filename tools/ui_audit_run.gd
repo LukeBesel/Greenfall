@@ -26,7 +26,7 @@ extends Node
 const SIZES: Array[Vector2i] = [Vector2i(1280, 720), Vector2i(1920, 1080), Vector2i(2560, 1080), Vector2i(1280, 800), Vector2i(1500, 1000)]
 const SCALES: Array[float] = [0.8, 1.0, 1.25, 1.5]
 const LOCALES: Array[String] = ["en", "de", "fr", "es", "pt_BR", "zh_CN", "ja", "pseudo"]
-const SCREENS: Array[String] = ["play", "hud", "card", "prompts", "arrival", "pause", "settings", "workbench", "locker", "survey", "loading", "codex", "rockets", "system", "document", "photo", "glim", "garden", "command", "tbc", "pad"]
+const SCREENS: Array[String] = ["play", "hud", "event", "card", "prompts", "arrival", "pause", "settings", "workbench", "locker", "survey", "loading", "codex", "rockets", "system", "document", "photo", "glim", "garden", "command", "tbc", "pad"]
 const TITLE_SCREENS: Array[String] = ["title", "title_settings", "pad"]
 ## A long line, about the longest chunk the bar shows (Subtitles.MAX_CHARS).
 const LONG_LINE: String = "Bring every cube you scoop to the bench by the pod, and we can fix the old beacon"
@@ -238,8 +238,15 @@ func _play_pass(cfg: String) -> void:
 			goals.expanded = expand
 		var c2: String = cfg + (" goals+" if expand else "")
 		hud.set("prompt_override", "E   " + TranslationServer.translate("E   open locker").substr(4))  # [v9d] a prompt and a line at once
+		(subs.get("_starts") as Array).clear()  # [todo-hud] the opening's lines used the pace budget (phase 5): measure the layout now
 		subs.show_now(tr(LONG_LINE), "wren")
 		await _frames(40)
+		# [todo-hud] The bar paces lines (Subtitles.pace_wait: at most 3 starts in 32 s) and the
+		# opening's own WREN lines can hold this one back: measure it once it is up, not before.
+		for k: int in 600:
+			if subs.pill().visible and subs.pill().modulate.a >= 0.5 and subs.current_text() != "":
+				break
+			await _frames(1)
 		_check_play(c2, hud, cam, patch, subs, goals)
 		subs.clear()
 		hud.set("prompt_override", "")
@@ -261,7 +268,7 @@ func _check_play(cfg: String, hud: Node, cam: SphereCam, patch: Node3D, subs: Su
 	if lr.size.y < 1.0:
 		_report(cfg, "missing", "Lumi", "not on screen")
 	if not subs.pill().visible or subs.pill().modulate.a < 0.5:
-		_report(cfg, "hidden", "subtitle", "the line is not showing")
+		_report(cfg, "hidden", "subtitle", "the line is not showing (phase %s, queue %d, hushed %s, loader %s, visible %s, under %s, text '%s')" % [subs.get("_phase"), (subs.get("_queue") as Array).size(), subs.hushed(), Loader.active, subs.visible, subs.get("_under_screen"), subs.current_text().left(30)])
 	if not view.encloses(pill):
 		_report(cfg, "offscreen", "subtitle", _r(pill))
 	if pill.intersects(lr):
@@ -287,12 +294,43 @@ func _check_play(cfg: String, hud: Node, cam: SphereCam, patch: Node3D, subs: Su
 			_report(cfg, "offplace", "key hints mid-screen", "hints %s view %dx%d" % [_r(kr), roundi(view.size.x), roundi(view.size.y)])
 	if hb and hb.is_visible_in_tree():
 		var ink: Rect2 = hb.get_global_rect().grow_side(SIDE_TOP, -14.0)
-		if pill.intersects(ink) and hb.self_modulate.a > 0.5:
+		# [todo-hud] during a line the dock draws nothing (Hotbar._draw returns while radio_active()):
+		# the line takes its place on purpose (LUCAS_PLAN Interface: hide the XP and Core display)
+		if pill.intersects(ink) and hb.self_modulate.a > 0.5 and not Hotbar.radio_active():
 			_report(cfg, "covers", "subtitle over the hotbar (not dimmed)", "hotbar %s" % _r(ink))
 
 
 static func _r(r: Rect2) -> String:
 	return "%d,%d %dx%d" % [roundi(r.position.x), roundi(r.position.y), roundi(r.size.x), roundi(r.size.y)]
+
+
+# [todo-hud] The top-centre event banner with a long job (name, two-line hint, progress, clock) at
+# every size, scale and language: its text fits, and it never covers the cube counter or the goal
+# stack (ui/event_hud.gd _place_banner).
+func _event_pass(w: Node, hud: HUD) -> void:
+	var ev: WorldEvents = w.get("events") as WorldEvents
+	if ev == null or not is_instance_valid(ev.hud):
+		_report("event", "missing", "event banner", "no WorldEvents HUD")
+		return
+	var was: Dictionary = ev.active
+	var p: Node3D = w.get("patch") as Node3D
+	ev.active = {"id": "robot_hiccup", "name": "Robot Hiccup", "color": UITheme.GOLD, "left": 245.0,
+		"hint": "Walk to the stuck robot and press {interact}", "progress": "Socket-59 the Scoopie  ·  42 m",
+		"pos": p.global_position + Vector3(30, 0, 30) if p else Vector3.ZERO}
+	await _each_size("event", func(cfg: String) -> void:
+		await _frames(30)
+		var box: Control = ev.hud._banner_box
+		if not box.is_visible_in_tree():
+			return  # radio up or HUD hidden: the banner waits, nothing to measure
+		var br: Rect2 = UIAudit.rect_of(ev.hud._banner)
+		for other: Rect2 in [hud.top_left_rect(), hud.corner_rect()]:
+			if other.size.x > 0.0 and br.intersects(other) and minf(br.intersection(other).size.x, br.intersection(other).size.y) >= UIAudit.OVERLAP_MIN:
+				_report(cfg, "overlap", "event banner over a corner card", "banner %s card %s" % [_r(br), _r(other)])
+		if not get_viewport().get_visible_rect().encloses(br):
+			_report(cfg, "offscreen", "event banner", _r(br))
+		print("[ui-audit] event %s banner %s" % [cfg, _r(UIAudit.rect_of(ev.hud._banner))])
+		await _audit(cfg, "event", [ev.hud._banner], false))
+	ev.active = was
 
 
 # --- Screens in the game -----------------------------------------------------------------
@@ -302,6 +340,8 @@ func _screens_pass() -> void:
 	var hud: Node = w.get("hud")
 	if _want("hud") and hud:
 		await _each_size("hud", func(cfg: String) -> void: _audit(cfg, "hud", [hud], false))
+	if _want("event") and hud:
+		await _event_pass(w, hud as HUD)
 	if _want("card") and hud:  # [v9d] the objective card on steps with a count, a price in two currencies, a long reason
 		var ob: Objectives = w.get("objectives") as Objectives
 		var tut: Variant = w.get("tutorial")

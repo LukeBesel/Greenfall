@@ -350,7 +350,9 @@ job_shore() {
 	# [g9] Lumi cannot get into a lake without Hover Jets, from any point of the start town's shores
 	# at any heading, walking, on the boost or wandering along the edge, and no push on the edge is
 	# dead (tools/feel_probe.gd --feel=shore; the full sweep is the same line without step/headings).
-	run shore --fixed-fps 60 -- --fresh --orbit --no-intro --feel=shore --feel-step=6 --feel-headings=8 --feel-push-s=0.4 --feel-r=240 --feel-quit
+	# ~24 min on a 4-core box under load and over 30 on a slow CI runner (killed at 1800 s): its own
+	# limit, and it starts in the first wave (FIRST) so it never sets the run's end.
+	CHECK_EXIT_TIMEOUT=3600 run shore --fixed-fps 60 -- --fresh --orbit --no-intro --feel=shore --feel-step=6 --feel-headings=8 --feel-push-s=0.4 --feel-r=240 --feel-quit
 }
 
 job_guide() {
@@ -430,7 +432,7 @@ job_quit15() {
 # A new step: add `job_NAME() { run NAME -- ...; }` above; nothing else. Every job_ function runs.
 # FIRST lists the long ones (times of 8 Dec, docs/PERFORMANCE.md "Test time"): they start first, so
 # no long walk is left waiting at the end behind short steps. The rest follow in the file's order.
-FIRST="walk_travel walk_opening guide planet_music hex_audit_hubs walk_home walk_screens walk_opening_spots walk_travel_save clock_save old_ledger sound_repeat walk_travel_back"
+FIRST="shore walk_travel walk_opening guide planet_music hex_audit_hubs walk_home walk_screens walk_opening_spots walk_travel_save clock_save old_ledger sound_repeat walk_travel_back"
 ORDER=""
 for n in $FIRST; do
 	declare -F "job_$n" >/dev/null || { echo "[check_exit] FAIL: FIRST names $n, but there is no job_$n (tools/check_exit.sh)"; exit 1; }
@@ -496,6 +498,35 @@ for n in $ORDER; do
 		fail=1
 	fi
 done
+# [green] CHECK_EXIT_RETRY=1 (the Build game workflow): up to 3 failed jobs are played once more, side
+# by side. On a shared CI runner 1-2 of the 48 failed on timing alone, a different one each run
+# (frames of seconds, streaming behind); every one passed alone here. A job that fails again is a
+# failure; one that passes the second time is named FLAKY in the log, its first log kept as
+# check_exit_NAME.first_try.log. More than 3 failures is never retried (something real broke).
+if [ "${CHECK_EXIT_RETRY:-0}" = "1" ] && [ -n "$failed" ] && [ "$(echo $failed | wc -w)" -le 3 ]; then
+	echo "[check_exit] retrying once:$failed"
+	for f in screenshots/check_exit_*.log; do
+		case "$f" in *.first_try.log|*check_exit_job_*|*check_exit_times*) continue ;; esac
+		grep -q -E "FAIL|SCRIPT ERROR" "$f" && cp "$f" "${f%.log}.first_try.log"
+	done
+	for n in $failed; do
+		while [ "$(jobs -rp | wc -l)" -ge "$CHECK_EXIT_JOBS" ]; do sleep 1; done
+		one_job "$n" &
+	done
+	wait
+	again=""
+	fail=0
+	for n in $failed; do
+		c=$(cat "screenshots/check_exit_job_$n.code" 2>/dev/null)
+		if [ "$c" = "0" ]; then
+			echo "[check_exit] FLAKY $n: failed once, passed on the retry (first log: screenshots/check_exit_*.first_try.log)"
+		else
+			again="$again $n"
+			fail=1
+		fi
+	done
+	failed="$again"
+fi
 rm -f screenshots/check_exit_job_*.code screenshots/.check_exit_print.lock
 echo "[check_exit] $(echo $ORDER | wc -w) jobs in $(( $(date +%s) - t_all )) s, $CHECK_EXIT_JOBS at a time; failed:${failed:- none}"
 exit $fail

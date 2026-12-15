@@ -264,6 +264,10 @@ func film_cue(sound: String, pitch: float, volume_db: float) -> void:
 
 ## `tag` names where the sound comes from ("scoop", "lumi", "lights"...): data/sound.json can then
 ## trim, gap or mute "tag:sound" there without touching the same sound elsewhere.
+## [a11y] Where the sound now playing comes from (play_at), for its caption; INF = no place.
+var _caption_at: Vector3 = Vector3.INF
+
+
 func play(sound: String, pitch: float = 1.0, volume_db: float = 0.0, jitter: float = 0.04, tag: String = "") -> void:
 	var list: Array = _sounds.get(sound, [])
 	if list.is_empty():
@@ -329,6 +333,8 @@ func play(sound: String, pitch: float = 1.0, volume_db: float = 0.0, jitter: flo
 	p.volume_db = volume_db + trim
 	p.bus = SoundCfg.bus_of(sound)  # UI sounds and animal calls have their own sliders
 	p.play()
+	if Settings.sound_captions:  # [a11y] a short caption for a sound that matters (ui/sound_captions.gd)
+		SoundCaptions.heard(sound, tag, _caption_at)
 	if sound_log:
 		sound_log.call("played", key, p.bus, p.volume_db, p.stream.get_length() / p.pitch_scale, str(p.stream.get_instance_id()), p.pitch_scale)
 
@@ -374,7 +380,9 @@ func play_at(sound: String, at: Vector3, pitch: float = 1.0, volume_db: float = 
 	var d: float = listener_distance(at)
 	if far_m > 0.0 and d > far_m:
 		return
+	_caption_at = at  # [a11y] the caption names the side it comes from
 	play(sound, pitch, volume_db - 20.0 * log(maxf(d, near_m) / near_m) / log(10.0), jitter, tag)
+	_caption_at = Vector3.INF
 
 
 ## A machine in the world (the bin, the auto baler, the recycler, a conveyor, an outpost): heard

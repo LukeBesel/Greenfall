@@ -103,6 +103,33 @@ func test_tier_two_waits_for_the_tower_and_a_clean_hex_then_costs() -> void:
 	assert_true(BenchTiers.tab_open("bots") and BotBay.built())
 
 
+## [GF-154] "Every reward message names exactly what you got": the Bot Bay's starter kit pays cubes
+## and Parts on top of the build, so the buy shows a receipt with what the wallet gained.
+func test_bot_bay_kit_shows_a_receipt_of_what_it_paid() -> void:
+	GameState.flags["signal_tower"] = 1
+	GameState.stats["hexes_cleaned"] = 1.0
+	var cost: Dictionary = BenchTiers.next_cost()
+	for k: String in cost:
+		GameState.currencies[k] = BigNum.from_float(float(cost[k]))
+	var kit: Dictionary = BenchTiers.def(2).get("grants", {})
+	assert_false(kit.is_empty(), "the Bot Bay brings a kit")
+	var toasts: Array[String] = []
+	var on_toast := func(text: String, _kind: String = "") -> void: toasts.append(text)
+	EventBus.toast.connect(on_toast)
+	var ok := BenchTiers.buy()
+	EventBus.toast.disconnect(on_toast)
+	assert_true(ok)
+	var receipt := ""
+	for t: String in toasts:
+		if t.begins_with("Starter kit:"):
+			receipt = t
+	assert_ne(receipt, "", "the kit has a receipt toast: %s" % [toasts])
+	for k: String in kit:
+		var gained := Currencies.have_units(GameState.get_currency(k).to_float())
+		assert_eq(gained, float(kit[k]), "after paying the price the wallet holds just the kit's %s" % k)
+		assert_string_contains(receipt, L10nFmt.reward(k, int(gained)))
+
+
 func test_old_saves_keep_the_tabs_they_used() -> void:
 	GameState.flags = {"bench_tabs": ["patch", "bots", "research"]}
 	assert_eq(BenchTiers.tier(), 3)

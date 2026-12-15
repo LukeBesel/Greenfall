@@ -67,6 +67,11 @@ func _player_of(sound: String) -> AudioStreamPlayer:
 
 
 func test_sounds_play_on_the_bus_the_data_names() -> void:
+	# An earlier suite's clicks (still "playing" on the dummy driver: max_voices) or one inside its
+	# min gap would drop this one.
+	for pl: AudioStreamPlayer in Audio._players:
+		pl.stop()
+	Audio._last_play.clear()
 	Audio.play("click")
 	assert_eq(str(_player_of("click").bus), "UI", "menu clicks follow the Interface slider")
 	Audio.play("pop")

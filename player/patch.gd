@@ -190,6 +190,8 @@ func apply_jump_cfg(j: Dictionary) -> void:
 ## [v11jump] Take-off: a soft thruster puff under him, a quiet whiff, the model crouches and stretches.
 func _on_hop() -> void:
 	_was_hop = true
+	if _perch_from.is_finite():
+		_perch_hops += 1  # [todo-qa] a hop while up on something counts toward the perch watch
 	model.hop(1.0)
 	var u: Vector3 = up()
 	Vfx.burst("puff", global_position + u * 0.1, Color(0.78, 0.95, 1.0, 0.55), float(_hop_fx.get("puff", 1.0)))
@@ -229,6 +231,7 @@ var rescues: int = 0
 func _pocket_watch(delta: float, trying: bool) -> void:
 	if sphere_motor == null or world == null or not (world.get("field") is SphereField):
 		return
+	_perch_watch(delta, trying)
 	if _shut_check > 0.0:
 		_shut_check -= delta
 		if _shut_check <= 0.0 and not sphere_motor.grounded:
@@ -245,6 +248,88 @@ func _pocket_watch(delta: float, trying: bool) -> void:
 		_shut_try += delta
 	if _shut_try >= RESCUE_AFTER_S and sphere_motor.grounded and _is_shut():
 		_rescue()
+
+
+## [todo-qa] GF-002, the same net up on things. The pocket watch above only looks on the ground,
+## so a hop onto a ledge of a wreck (Ochre's Fallen Wheel, Tidewell's reef garden: --target-reach
+## lists them as hop traps up on something) could leave him with no hop back down, for good. Up on
+## something (not a bale) and kept within PERCH_SPAN_M of where he got up, after PERCH_RESCUE_S of
+## trying to move with at least PERCH_HOPS hops tried, his thrusters lift him to the nearest open
+## ground. Walking along a long wall top or dropping to the ground starts the count again.
+const PERCH_RESCUE_S: float = 10.0
+const PERCH_HOPS: int = 3
+const PERCH_SPAN_M: float = 6.0
+var _perch_from: Vector3 = Vector3.INF
+var _perch_t: float = 0.0
+var _perch_hops: int = 0
+
+
+func _perch_reset() -> void:
+	_perch_from = Vector3.INF
+	_perch_t = 0.0
+	_perch_hops = 0
+
+
+## Up on something the ground ray sees (a ledge, a deck, a wreck), not a bale (motor _perch).
+func _perched_up() -> bool:
+	var m: SphereMotor = sphere_motor
+	return m.grounded and m._perch <= 0.0 and sphere.altitude(global_position) - m.ride_height > 0.45
+
+
+func _perch_watch(delta: float, trying: bool) -> void:
+	if cine_hold or not can_hop():
+		_perch_reset()
+		return
+	if not sphere_motor.grounded:
+		return  # mid-hop: the count goes on
+	if not _perched_up():
+		_perch_reset()
+		return
+	if not _perch_from.is_finite():
+		_perch_from = global_position
+	elif global_position.distance_to(_perch_from) > PERCH_SPAN_M:
+		_perch_reset()  # he is getting somewhere up there
+		_perch_from = global_position
+		return
+	if trying:
+		_perch_t += delta
+	if _perch_t >= PERCH_RESCUE_S and _perch_hops >= PERCH_HOPS:
+		_perch_reset()
+		_perch_rescue()
+
+
+## The lift down from a ledge: to the nearest open ground that leads out, as _rescue, but only to
+## a spot with nothing standing over it (on a site whose own floor rides high over the globe, such
+## as Rime's ice, the globe's ground point lies under that floor: no lift there).
+func _perch_rescue() -> void:
+	var t: TargetReach = TargetReach.for_world(world, true, self)
+	if t == null:
+		return
+	var soft: Node = _junk_node()
+	var hover: bool = can_hover_water()
+	var bad := func(q: Vector3) -> bool: return _covered_over(q) or t.shut_in(q, soft, hover)
+	var from: Vector3 = global_position
+	var to: Vector3 = t.open_spot(from, bad)
+	if to.distance_to(from) < 0.6 or bool(bad.call(to)):
+		return  # nowhere better was found (open_spot falls back to the ground under him)
+	_lift_to(from, to, "up on something")
+
+
+## Something solid over a ground point, higher than a step (a ledge, a floor, a roof).
+func _covered_over(q: Vector3) -> bool:
+	var u: Vector3 = q.normalized()
+	var ray := PhysicsRayQueryParameters3D.create(q + u * 6.0, q + u * 0.46)
+	ray.exclude = [get_rid()]
+	return not get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
+
+
+func _lift_to(from: Vector3, to: Vector3, why: String) -> void:
+	Vfx.burst("puff", from + up() * 0.1, Color(0.78, 0.95, 1.0, 0.6), 1.5)
+	place_on_sphere(to, forward())
+	Vfx.burst("puff", to + up() * 0.1, Color(0.78, 0.95, 1.0, 0.6), 1.5)
+	Audio.play("hop", 0.85, float(_hop_fx.get("hop_db", -9.0)), 0.05, "lumi")
+	rescues += 1
+	print("[hop] Lumi was stuck %s at %s: lifted %.1f m to open ground" % [why, str(from.snapped(Vector3.ONE * 0.1)), to.distance_to(from)])
 
 
 ## Standing on the ground (not on a crate, a bale, the sled or in a film) with no walking way out.

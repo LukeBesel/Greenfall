@@ -193,7 +193,7 @@ func _rebuild() -> Button:
 			if value <= 0.0:
 				continue
 			detail.add_child(CurrencyIcon.new(cur, 19.0))
-			detail.add_child(Inst.text("+" + BigNum.from_float(value).format(), 14, CurrencyIcon.tint(cur).lerp(Color.WHITE, 0.35), UITheme.face("semibold")))
+			detail.add_child(Inst.text("+" + Currencies.have_text(value), 14, CurrencyIcon.tint(cur).lerp(Color.WHITE, 0.35), UITheme.face("semibold")))
 		tv.add_child(detail)
 		if str(e.get("offer", "")) != "":
 			var ol := Inst.text(str(e["offer"]), 14, CREAM)

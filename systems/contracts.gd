@@ -489,7 +489,7 @@ func claim(i: int) -> float:
 	else:
 		paid = WorldEvents.progress_cubes(float(s.get("income_s", 60.0 + 20.0 * int(s.get("tier", 0)))))
 		GameState.award_scaled_cubes(paid)
-		txt = L10nFmt.amount("cubes", paid, true)
+		txt = Currencies.gain_text(paid)  # [GF-154] what the wallet gained
 	GameState.inc_stat("contracts_done")
 	var cd: Array = cfg().get("cooldown_s", [60, 120])
 	arr[i] = wait_slot(rng.randf_range(float(cd[0]), float(cd[1])))
@@ -549,8 +549,9 @@ func _grant_step(t: Dictionary) -> void:
 			EventBus.toast.emit(tr("Requests reward: %s.") % tr(str(RobotBuilder.part(pid).get("name", pid))), "story")
 		"capsule":
 			var cid: String = Collection.roll("capsule", rng.randf())
-			if cid != "":
-				Collection.grant(cid)
+			# [GF-154] The Collection's own toast is reward chatter (never shown): name the capsule here.
+			if cid != "" and Collection.grant(cid, true):
+				EventBus.toast.emit(tr("Requests reward: %s.") % tr(str(Collection.def(cid).get("name", cid))), "story")
 		"part":
 			var ty: int = rng.randi() % maxi(Economy.parts.get("types", [1]).size(), 1)
 			var r: int = int(t.get("rarity", 3))

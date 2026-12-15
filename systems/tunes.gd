@@ -455,7 +455,21 @@ static func discovery_text(id: String) -> String:
 	var hint := TranslationServer.translate("Press %s at the CD player. Juno’s Music upgrade lets you play anywhere.") % key
 	if glim_music():
 		hint = TranslationServer.translate("Press %s to play it anywhere.") % key
-	return toast_text(id) + ". " + hint
+	var blurb := artist_blurb(id)
+	return toast_text(id) + ". " + (blurb + ". " if blurb != "" else "") + hint
+
+
+## [GF-114] The artist's bio cut to its first sentence, for the CD message (the CD player and the
+## Codex Artists page show it whole). Translated first, so it splits in every language.
+static func artist_blurb(id: String) -> String:
+	var bio := TranslationServer.translate(str(artist(str(song(id).get("artist", ""))).get("bio", ""))).strip_edges()
+	if bio == "":
+		return ""
+	for stop: String in [". ", "。", "! ", "? "]:
+		var at := bio.find(stop)
+		if at > 0:
+			bio = bio.substr(0, at)
+	return bio.trim_suffix(".").trim_suffix("。")
 
 
 static func toast_text(id: String) -> String:
@@ -718,6 +732,9 @@ static func find_first_cd() -> bool:
 ## Pause's radio button becomes Juno settings once the companion is built.
 static func first_cd_text(id: String) -> String:
 	var heading := TranslationServer.translate("New CD: %s by %s") % [TranslationServer.translate(title(id)), TranslationServer.translate(artist_name(id))]
+	var blurb := artist_blurb(id)  # [GF-114] who the band were, on the CD message
+	if blurb != "":
+		heading += "\n" + blurb + "."
 	if Settings.last_input_pad:
 		var item := TranslationServer.translate("Juno settings") if glim_built() else TranslationServer.translate("Radio")
 		return heading + "\n" + TranslationServer.translate("Pause") + " > " + item

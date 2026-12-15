@@ -63,6 +63,9 @@ var _saved_unlocked: Dictionary = {}  # cells of a locked biome a save says are 
 var keep_out: Callable
 ## [v9a] func(dir) -> bool: ground where no part may be buried (near the start yard's E spots).
 var part_avoid: Callable
+## [todo-qa] GF-060: the world's physics once a hub site stands (SiteManager._reseat_parts), so a part
+## laid later keeps out of the site's solids too. Same spot either way: open_spot from the same ground.
+var part_space: PhysicsDirectSpaceState3D
 var pile_block: Callable  # [v5look] (cell) -> bool: no junk mounds on this cell (the hinterland's road hexes)
 ## [v8fix] Ground kept clear of junk mounds: [dir (unit), radius m] pairs (an outpost's ruin). A
 ## heap there wedged its colliders in between the ruin's and boxed Lumi in (clear_piles_near).
@@ -236,12 +239,17 @@ var _mz_done := PackedInt32Array()
 
 
 ## Lays cell's pieces for at most budget_us this call. True once the cell is made.
+## [stutter] Another cell half laid (the near ring's fill and the objective card each lay their own
+## cell): this call's budget goes to that one and this cell waits its turn (false). It used to finish
+## the other cell in one go, so the two callers kept finishing each other's cells: a 15-25 ms frame
+## four times a second while Lumi walked past unlaid ground. Same pieces, a few frames later.
 func materialize_step(cell: int, budget_us: int) -> bool:
 	if _mz_cell != cell:
 		if materialized[cell] == 1:
 			return true
 		if _mz_cell >= 0:
-			_mz_run(0)
+			_mz_run(budget_us)
+			return false
 		if not _mz_begin(cell):
 			return true
 	_mz_run(budget_us)
@@ -763,13 +771,35 @@ func _roll_parts(cell: int) -> void:
 ## ground or walled in: it moves to the nearest reachable open ground (TargetReach; no rng drawn,
 ## so the rolls stay as they were).
 func _part_ground(d: Vector3) -> Vector3:
-	var t: TargetReach = TargetReach.for_field(self)
+	var t: TargetReach = TargetReach.for_field(self, part_space)
 	if t == null:
 		return terrain.ground(d)
 	if part_avoid.is_valid():  # [v9a] clear of the yard's E spots
 		var av: Callable = part_avoid
 		return t.open_spot(d, func(g: Vector3) -> bool: return bool(av.call(g.normalized())))
 	return t.open_spot(d)
+
+
+## [todo-qa] GF-060: unfound parts in `cells` that lie inside a collider (space: the loaded
+## site's physics) move to the nearest open ground. Deterministic for a given site, so every load
+## puts them in the same place. Returns how many moved.
+func reseat_parts(cells_: Array, space: PhysicsDirectSpaceState3D) -> int:
+	var t: TargetReach = TargetReach.for_field(self, space)
+	if t == null or space == null:
+		return 0
+	var n: int = 0
+	for c: int in cells_:
+		if materialized[c] == 0:
+			continue
+		for i: int in parts_in(c):
+			if part_found[i] != 0 or t.why(part_pos[i]) != "solid":
+				continue
+			var av: Callable = part_avoid
+			var to: Vector3 = t.open_spot(part_pos[i], (func(g: Vector3) -> bool: return bool(av.call(g.normalized()))) if av.is_valid() else Callable())
+			if t.why(to) == "":
+				part_pos[i] = to
+				n += 1
+	return n
 
 
 ## Nearest unfound part within range (or -1): only the cells around pos are searched.

@@ -9,7 +9,8 @@ extends Node3D
 ##   4. face    close on Lumi, the ark's light on him;
 ##   5. home    high and wide: the ark at rest over the town; the title on a plate; fade to black.
 ## Then the credits roll once and the game carries on (the ark stays over the town, also on later
-## loads: on_world_ready). Esc / B skips to the end. Nothing here names another planet.
+## loads: on_world_ready). Space / A pauses (StoryPause), Esc / B skips to the end. Nothing here
+## names another planet.
 ##
 ## Hook for the travel track: `VerdanceEnding.play(world)` where the "to be continued" card used
 ## to open; `VerdanceEnding.playing` while it owns the screen; `finished` when the game has the
@@ -90,6 +91,8 @@ var _hidden: Array[Array] = []  # [node, was visible, its process mode]
 var _sky: SkyDirector
 var _sky_spin: float = 0.0
 var _sky_frozen: bool = false
+var _pauser: StoryPause  # [GF-040] Space / A holds the film, as in the opening
+var _hint: Label
 
 
 static func seen() -> bool:
@@ -248,6 +251,16 @@ func _build_screen() -> void:
 	_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_layer.add_child(_fade)
+	# [GF-040] The same corner hint and pause card as the opening film and the memories (Cine).
+	var hint := UITheme.label("", 12, Color(1, 1, 1, 0.45))
+	Settings.bind_text(hint, func() -> String: return StoryPause.hint())
+	hint.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	hint.offset_left = -260
+	hint.offset_top = 24
+	_layer.add_child(hint)
+	_hint = hint
+	_pauser = StoryPause.new()
+	add_child(_pauser)
 	# The title plate, lower left, above the bottom bar: graphite, one orange band, stencil caps.
 	var plate := PanelContainer.new()
 	plate.add_theme_stylebox_override("panel", Inst.panel(14))
@@ -365,9 +378,16 @@ func _subs() -> Subtitles:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _restored or _t < 1.0:
+	if _restored:
+		return
+	if StoryPause.is_pause_event(event):
+		get_viewport().set_input_as_handled()
+		_pauser.toggle()
+		return
+	if _t < 1.0:
 		return
 	if StoryPause.is_skip_event(event):
+		_pauser.set_paused(false)
 		_skipped = true
 		get_viewport().set_input_as_handled()
 		_end()
@@ -396,6 +416,8 @@ func _restore() -> void:
 	if _restored:
 		return
 	_restored = true
+	if _pauser and is_instance_valid(_pauser):
+		_pauser.set_paused(false)
 	playing = false
 	BloomFinale.playing = false
 	Subtitles.film_hold(false)
@@ -404,6 +426,7 @@ func _restore() -> void:
 	for r: ColorRect in _bars:
 		r.visible = false
 	_title.visible = false
+	_hint.visible = false
 	for h: Array in _hidden:
 		if is_instance_valid(h[0]):
 			(h[0] as Node).process_mode = h[2]

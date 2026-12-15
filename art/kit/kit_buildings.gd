@@ -101,6 +101,17 @@ class BuildData:
 
 
 ## Cached geometry for a kind/state/seed/palette (paint colours are baked per vertex).
+## [perf] Makes a building's mesh on a worker thread ahead of create() while a town builds in play,
+## where the renderer allows meshes off the main thread (60-130 ms a building here); create() then
+## finds it in KitMesh's cache. Elsewhere it does nothing and create() makes it as before.
+static func prepare_async(kind_: String, state_: String, seed__: int, palette_: Dictionary = {}) -> void:
+	if not BuildBudget.active() or not BuildBudget.threads_ok():
+		return
+	var pal: Dictionary = DEFAULT_PALETTE.duplicate()
+	pal.merge(palette_, true)
+	await BuildBudget.run_mesh_task(func() -> void: mesh_for(kind_, state_, seed__, pal), "kit " + kind_)
+
+
 static func mesh_for(kind_: String, state_: String, seed__: int, palette_: Dictionary = {}) -> BuildData:
 	return KitMesh.cached("bld:%s:%s:%d:%d" % [kind_, state_, seed__, palette_.hash()], func() -> Resource:
 		var b := KitMesh.Builder.new(seed__ * 7919 + KINDS.find(kind_), palette_, state_)

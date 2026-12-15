@@ -97,7 +97,7 @@ func test_first_load_card_and_workbench_point_to_the_same_upgrade() -> void:
 	assert_eq(Objectives.step_why(loads), str(loads.desc))
 	GameState.upgrades["compartment_size"] = 1
 	assert_false(tut.suggests_chest())
-	assert_eq(Objectives.step_why(loads), "Each load here helps pay for the Baler.")
+	assert_eq(Objectives.step_why(loads), "Each load brings the Baler closer.")
 
 
 func _row(id: String) -> Dictionary:

@@ -407,10 +407,10 @@ func _drop_cover() -> void:
 static func lines() -> Dictionary:
 	var out: Dictionary = {
 		"first": [TranslationServer.translate("Still no green down there, Lumi."), "wren"],
-		"wait": [TranslationServer.translate("Nothing grows in the trash. The people sleep, and we wait."), "wren"],
+		"wait": [TranslationServer.translate("Nothing grows in the trash. The Settlers sleep, and we wait."), "wren"],
 		"keep": [TranslationServer.translate("Three hundred years. You kept the last plants alive."), "wren"],
 		"glass": [TranslationServer.translate("Lumi. Come away from the glass."), "wren"],
-		"breach": [TranslationServer.translate("The glass is breaking! Take the tray. Get to the pod!"), "wren"],
+		"breach": [TranslationServer.translate("The glass is breaking, Lumi. Take the tray. Go to the pod."), "wren"],
 		"send": [TranslationServer.translate("I can't keep you safe here. I have to let you go."), "wren"],
 		"engines": [TranslationServer.translate("My engines are gone. I can't come after you."), "wren"],
 		"find": [TranslationServer.translate("Lumi— I will find you— I will find—"), "wren", "tail"],
@@ -2673,7 +2673,8 @@ func _impact_fx() -> void:
 	column.emitting = true
 	var flash := MeshInstance3D.new()
 	flash.mesh = ProcMesh.sphere(1.0, 20, 12)
-	var fm: ShaderMaterial = SpaceStage.glow_mat(Color(1.0, 0.78, 0.5), 1.5, 0.8)
+	var fk: float = Calm.burst_k()  # [a11y] flash limits
+	var fm: ShaderMaterial = SpaceStage.glow_mat(Color(1.0, 0.78, 0.5), 1.5, 0.8 * fk)
 	flash.material_override = fm
 	flash.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(flash)
@@ -2682,7 +2683,7 @@ func _impact_fx() -> void:
 	flash.scale = Vector3.ONE * 0.8
 	var light := OmniLight3D.new()
 	light.light_color = Color(1.0, 0.72, 0.42)
-	light.light_energy = 6.0
+	light.light_energy = 6.0 * fk
 	light.omni_range = 22.0
 	flash.add_child(light)
 	var tw := flash.create_tween().set_parallel(true)

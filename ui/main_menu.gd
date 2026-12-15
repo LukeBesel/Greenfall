@@ -258,9 +258,10 @@ func _build_skyline() -> void:
 
 func _place_camera() -> void:
 	# Slow swing across the front of the robot, keeping the low sun in the background.
-	var a: float = 0.2 + sin(_t * 0.07) * 0.55
+	var mt: float = Calm.t(_t)  # [a11y] Reduced motion: the camera holds its opening frame
+	var a: float = 0.2 + sin(mt * 0.07) * 0.55
 	var r: float = 3.5
-	_cam.position = Vector3(sin(a) * r, 1.15 + sin(_t * 0.21) * 0.08, -cos(a) * r)
+	_cam.position = Vector3(sin(a) * r, 1.15 + sin(mt * 0.21) * 0.08, -cos(a) * r)
 	_cam.look_at(Vector3(0, 0.62, 0), Vector3.UP)
 
 
@@ -272,9 +273,10 @@ func _process(delta: float) -> void:
 	if _cine:
 		_cine.step(delta)  # [pod2] camera and Lumi
 	else:
-		_pivot.position.y = 0.32 + sin(_t * 1.3) * 0.06
-		_pivot.rotation.y = sin(_t * 0.35) * 0.35
-		_pivot.rotation.z = sin(_t * 0.9) * 0.025
+		var mt: float = Calm.t(_t)  # [a11y] Reduced motion: Lumi stands still
+		_pivot.position.y = 0.32 + sin(mt * 1.3) * 0.06
+		_pivot.rotation.y = sin(mt * 0.35) * 0.35
+		_pivot.rotation.z = sin(mt * 0.9) * 0.025
 		_model.look_toward(_cam.global_position)
 		_place_camera()
 	if _intro_ms >= 0 and not _leaving:
@@ -473,11 +475,15 @@ func _build_ui() -> void:
 	if _play:
 		_group_gap()
 	if Demo.is_demo():  # [steam]
-		var wl: Button = _menu_button(tr("Wishlist on Steam"), SteamService.open_store_page)
-		wl.name = "Wishlist"
-		buttons.append(wl)
-	_settings_btn = _menu_button(tr("Settings"), _open_settings)
-	_settings_btn.name = "Settings"
+		buttons.append(_menu_button(tr("Wishlist on Steam"), SteamService.open_store_page))
+	# [a11y] First launch: Settings says what is there for reading and comfort and opens on the
+	# Accessibility tab, so it is set before the opening film (PR 83 review). Later: as before.
+	if not active_played and others.is_empty():
+		_settings_btn = _menu_button(tr("Settings"), _open_settings.bind(SettingsPanel.TABS.find("Accessibility")), tr("Text size, subtitles, motion"))
+		_settings_btn.name = "SettingsFirst"
+	else:
+		_settings_btn = _menu_button(tr("Settings"), _open_settings)
+		_settings_btn.name = "Settings"
 	buttons.append(_settings_btn)
 	# [v1menu] No Credits button (owner, 2026-11-08); the panel stays for --menu=credits.
 	_quit_btn = _menu_button(tr("Quit"), func() -> void: get_tree().quit())
@@ -1048,11 +1054,14 @@ func _on_profiles_closed(changed: bool) -> void:
 	_on_sub_closed(4)
 
 
-func _open_settings() -> void:
+func _open_settings(tab: int = -1) -> void:
 	_main.process_mode = Node.PROCESS_MODE_DISABLED
 	_main.visible = false
 	_scrim.visible = false  # the panel dims the whole screen itself
-	_settings.open_panel()
+	if tab >= 0:
+		_settings.open_panel_at(tab)
+	else:
+		_settings.open_panel()
 
 
 func _open_credits() -> void:

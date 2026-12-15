@@ -144,6 +144,33 @@ static func warm(kind: String, state: String, seed_: int = 1, planet: String = "
 		_pending[key] = _geometry(kind, state, seed_, c)
 
 
+## [perf] warm() and the mesh, for a caller that can wait frames (StreetDressing while a town
+## builds): where meshes may be made on a worker (BuildBudget.threads_ok: a real renderer) the
+## geometry, the mesh and its LODs are made there while the game keeps drawing (they were two
+## frames of 35-40 ms each as Lumi walked up to a town); headless, warm() as before. Same calls on
+## the same data either way, so the landmark is the same.
+static func prepare_async(kind: String, state: String, seed_: int = 1, planet: String = "") -> void:
+	var c: Dictionary = kind_cfg(kind, planet)
+	var key: String = _key(kind, state, seed_, c)
+	if _built.has(key):
+		return
+	if not BuildBudget.active() or not BuildBudget.threads_ok() or _pending.has(key):
+		warm(kind, state, seed_, planet)
+		return
+	var lods: bool = bool(cfg().get("lods", true))
+	var box: Array = []
+	await BuildBudget.run_mesh_task(func() -> void:
+		var g: Array = _geometry(kind, state, seed_, c)
+		var b: KitMesh.Builder = g[0]
+		var d: Data = g[1]
+		d.tris = b.tri_count()
+		d.mesh = b.commit(null, lods)
+		d.lights = b.lights
+		box.append(d), "landmark " + kind)
+	if not _built.has(key) and not box.is_empty():
+		_built[key] = box[0]
+
+
 static func data_for(kind: String, state: String, seed_: int = 1, planet: String = "") -> Data:
 	var c: Dictionary = kind_cfg(kind, planet)
 	var key: String = _key(kind, state, seed_, c)

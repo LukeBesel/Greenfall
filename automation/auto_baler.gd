@@ -84,8 +84,7 @@ func drop_at(pos: Vector3) -> void:
 		Audio.play_machine("clunk", self, 0.6, -3.0)
 		Audio.play_machine("hydraulic", self, 0.7, -8.0)
 		Calm.shake_at(self, 0.3)
-		Vfx.burst("dust", global_position + Vector3(0, 0.2, 0), Color(0.72, 0.66, 0.58, 0.8), 3.0)
-		Vfx.ring(global_position + Vector3(0, 0.05, 0), 2.6, Color(1.0, 0.85, 0.5, 0.8), 0.7))
+		Vfx.burst("dust", global_position + Vector3(0, 0.2, 0), Color(0.72, 0.66, 0.58, 0.8), 3.0))  # [GF-186] no gold ring
 	tw.tween_property(self, "scale", Vector3(1.04, 0.94, 1.04), 0.08)
 	tw.tween_property(self, "scale", Vector3.ONE, 0.25).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 

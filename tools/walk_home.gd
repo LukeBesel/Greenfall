@@ -168,6 +168,12 @@ static func _reload(tag: String, extra: Callable = Callable()) -> bool:
 		if _card()[3] != "DONE":
 			break
 		await tree.create_timer(0.25).timeout
+	# [stack] With the town built in slices (perf PRs 135/139) a step's beam can come a moment after
+	# its card: give it up to 3 s to appear before the save is compared (a step with no beam waits it out).
+	for k: int in 12:
+		if ob.waypoint_target() != null:
+			break
+		await tree.create_timer(0.25).timeout
 	var hub0: int = GameState.current_hub
 	var tower0: bool = w.get_node_or_null("SignalTower") != null
 	var a: Dictionary = _snap()
@@ -525,7 +531,6 @@ static func _map_look(tag: String) -> Dictionary:
 	await tree.create_timer(0.8).timeout
 	var rd: Dictionary = gv.read_progress()
 	var survey := sm.planet_counts()
-	var home_counts := sm.region_counts(0)
 	var rows_ok: bool = true
 	var areas: Array = so.layers.map_areas()
 	for i: int in areas.size():
@@ -537,14 +542,12 @@ static func _map_look(tag: String) -> Dictionary:
 		"map %s: planetary survey includes all regions once (%d / %d)" % [tag, survey.x, survey.y])
 	var home: Dictionary = rd["rows"][0]
 	var hud_pct: int = int(floor(sm.region_clean(0) * 100.0))
-	# [fold] The headline keeps the decimals of a small share since the December snapshot (HUD.fmt_area_pct:
-	# 1 of 946 hexes reads "0.1% clean", not "0% clean"): it must be home's share in that format, and
-	# its whole part the HUD's %.
-	var home_txt: String = HUD.fmt_area_pct(float(home_counts.x) / maxf(1.0, float(home_counts.y)))
-	var big_n: String = str(rd["big"]).get_slice("%", 0).trim_prefix("<")
-	_check(str(rd["sub"]).contains(GlobeView._num(home_counts.x)) and str(rd["sub"]).contains(GlobeView._num(home_counts.y))
-		and str(rd["big"]) == TranslationServer.translate("%s%% clean") % home_txt and big_n.is_valid_float() and floori(big_n.to_float() + 1e-6) == hud_pct,
-		"map %s: the local headline and its count reflect home (%s, %s; home %d of %d, HUD %d%%)" % [tag, str(rd["big"]), str(rd["sub"]), home_counts.x, home_counts.y, hud_pct])
+	# [GF-164] The big number is the HUD's planet % (same count, same digits); under it the hexes
+	# left, the bases clean and home's own %.
+	var home_line := gv.tr("%s: %s%% clean") % [str(areas[0]["name"]), GlobeView._area_pct(areas[0])]
+	_check(str(rd["big"]) == gv.tr("%s%% clean") % HUD.fmt_small_pct(sm.planet_fraction() * 100.0) and int(rd["left"]) == survey.y - survey.x
+			and str(rd["sub"]).contains(GlobeView._num(survey.y - survey.x)) and str(rd["sub"]).contains(home_line),
+		"map %s: the headline is the HUD's planet %%, then the hexes left and home's own %% (%s, %s)" % [tag, str(rd["big"]), str(rd["sub"])])
 	_check(str(home["kind"]) == "home" and bool(home["here"]) and int(home["pct"]) == hud_pct,
 		"map %s: the home row is where Lumi is and shows the HUD's %d%% (%s)" % [tag, hud_pct, str(home)])
 	var locked: int = 0
@@ -667,9 +670,14 @@ static func _part_green() -> void:
 	_stand(yard + _north(yard) * 4.0, yard)
 	Engine.time_scale = 8.0
 	var t0: int = Time.get_ticks_msec()
-	while Time.get_ticks_msec() - t0 < 40000 and (float(GameState.stats.get("plants_sprouted", 0.0)) <= sprouted0 or hl.count_at_least(2) <= lv0):
-		await tree.create_timer(0.5, true, false, true).timeout
+	# [green] Up to 320 game s (40 s at x8 on a quick box), counted in game time: a busy runner gets
+	# through far less game time in 40 real seconds (no plant had come up yet). Real cap 4 min.
+	var gs: float = 0.0
+	while gs < 320.0 and Time.get_ticks_msec() - t0 < 240000 and (float(GameState.stats.get("plants_sprouted", 0.0)) <= sprouted0 or hl.count_at_least(2) <= lv0):
+		await tree.create_timer(4.0, true, false, false).timeout
+		gs += 4.0
 	Engine.time_scale = 1.0
+	print("[walk-home] green: waited %.0f game s (%.0f real s)" % [gs, (Time.get_ticks_msec() - t0) / 1000.0])
 	var grown: int = g.planted_slots().size()
 	_check(float(GameState.stats.get("plants_sprouted", 0.0)) > sprouted0 and grown > 0, "green: plants come up by themselves on clean ground (%d growing, +%d)" % [grown, int(float(GameState.stats.get("plants_sprouted", 0.0)) - sprouted0)])
 	_check(hl.count_at_least(2) > lv0, "green: a clean hex turns Grassy by itself (%d -> %d at level 2+)" % [lv0, hl.count_at_least(2)])
@@ -734,10 +742,17 @@ static func _hex_goal(id: String, goal: int) -> void:
 	_stand(yard + _north(yard) * 4.0, yard)
 	Engine.time_scale = 8.0
 	var t0: int = Time.get_ticks_msec()
-	while float(GameState.stats.get("hexes_cleaned", 0.0)) < float(goal) and Time.get_ticks_msec() - t0 < 300000:
-		await tree.create_timer(0.5, true, false, true).timeout
+	# [green] Up to 2400 game s (300 real s at x8 on a quick box), counted in game time: a slow
+	# runner gets through far less in 300 real seconds. Real cap 10 min.
+	var gs: float = 0.0
+	while float(GameState.stats.get("hexes_cleaned", 0.0)) < float(goal) and gs < 2400.0 and Time.get_ticks_msec() - t0 < 600000:
+		await tree.create_timer(4.0, true, false, false).timeout
+		gs += 4.0
 	Engine.time_scale = 1.0
-	_check(float(GameState.stats.get("hexes_cleaned", 0.0)) >= float(goal), "%s: %d Scoopies clean the last hex (%.0f s real at x8)" % [id, fl.count("scoopie"), (Time.get_ticks_msec() - t0) / 1000.0])
+	if float(GameState.stats.get("hexes_cleaned", 0.0)) < float(goal) and fl.get("crew") is SphereCrew:
+		for u: Dictionary in (fl.get("crew") as SphereCrew).units:  # what the robots were doing instead
+			print("[walk-home] %s: robot %s %s mode %s idle '%s' log %s" % [id, str(u.get("type", "")), str(u.get("name", "")), str(u.get("mode", "")), str(u.get("idle", "")), str(u.get("log", {}))])
+	_check(float(GameState.stats.get("hexes_cleaned", 0.0)) >= float(goal), "%s: %d Scoopies clean the last hex (%.0f game s, %.0f s real at x8)" % [id, fl.count("scoopie"), gs, (Time.get_ticks_msec() - t0) / 1000.0])
 	_check(_said("robot"), "%s: a robot's hex in this step says so on screen (%s)" % [id, str(_toasts.filter(func(t: String) -> bool: return "obot" in t))])
 	# [v10pace] After the robots worked: no heap of bales on the pad, none in the air, none on an E spot (tools/bale_watch.gd).
 	var br: Dictionary = BaleWatch.count(so)

@@ -218,7 +218,7 @@ func _track_row(t: Dictionary) -> Control:
 				return
 			if Glim.buy(id):
 				_bought_ms = Time.get_ticks_msec()
-				Audio.play("upgrade", 1.1, -4.0)
+				Audio.play("buy", 1.2, -4.0)  # [GF-125] "upgrade" is no sound (it played nothing); the purchase sound, on the Reward sounds slider
 				if director:
 					director.refresh()
 				_rebuild())
