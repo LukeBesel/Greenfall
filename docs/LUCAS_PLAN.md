@@ -147,6 +147,14 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 - GF-110 · `test_tunes.gd` test_intact_cds_only_on_their_home_planet; every song's found_on matches its artist's home in data/songs.json (checked 15 Dec). The message names the home planet once that planet is open in the release.
 - GF-111 · data/songs.json scratched.per_planet [5, 10] with a 2.5% chance; ui/scratched_cd_ui.gd labels it "SCRATCHED CD · 1 PLAY" with Play now / Keep for later / Leave it. `test_scratched_cds.gd` (13 tests) and `test_tunes.gd` test_scratched_cd_plays_once_then_breaks.
 - GF-112 · ui/tunes_picker.gd: Random songs, a pick from the list, and Off. `test_tunes_picker.gd` and `test_tunes.gd` test_director_background_gaps_and_cd_player.
+- GF-145 · The target hex's outline (`story/objective_hex.gd`) is a thin glowing line on the ground that breathes at 0.35 Hz and holds still under Reduced motion. `test_interface_items.gd` `test_target_outline_pulses_softly` keeps it under 1 Hz; `test_onboard.gd` checks the line sits on the hex border. 15 Dec.
+- GF-148 · `test_fauna.gd` `test_sightings_and_queued_notices_wait_for_the_whole_opening` holds "New sighting" and other notices until the film ends; `walk_opening` PASS on 15 Dec.
+- GF-151 · One message line: toasts, rewards and hints share the subtitle bar's queue with reading time and pacing (`ui/subtitles.gd`); the dock steps aside while a line shows. `tools/clarity_log.gd` faults two screen messages at once (`lines`, `HUD.messages_shown`): a 45-minute autoplay on 15 Dec found none on screen (floating in-world "+122" text over the thing it is about is counted as world feedback). `test_subtitles.gd` 12, `test_subtitle_place.gd` 10 pass.
+- GF-152 · The bar sits at the bottom with a soft or solid backing (Accessibility > Subtitle backing); the letter scramble is gone and only [REDACTED] spans glitch (`test_subtitles.gd` `test_glitch_spans_stay_balanced_and_marked`, steady under Reduced motion).
+- GF-160 · `test_interface_items.gd` `test_pause_has_no_save_button_and_quit_saves`: no Save button, Quit saves first, Photo mode, Codex and Keepsakes stay.
+- GF-162 · `test_interface_items.gd` `test_settings_simple_and_high_by_default`: Settings opens on the simple page with no header and High quality on a first run. Quality changes apply from the one row on that page.
+- GF-163 · `--menu --ui-audit` on 15 Dec: every title screen and Settings tab at all sizes, scales and languages, plus the pad pass, 0 issues. In game, `--ui-audit` play, hud, event, card and prompts: 0 issues.
+- GF-166 · When neither the hex % nor the base name is on screen, the base card stays up (`ui/hud.gd`, GF-166 note). `tools/clarity_log.gd` faults ten seconds without a place line (`where`); a 45-minute autoplay through the Wend bridge on 15 Dec had none. `test_interface_items.gd` `test_hud_keeps_a_place_line`.
 - GF-113 · `test_tunes_picker.gd` and `test_secret_cds.gd` check portable play after the Music upgrade. The same player opens through Juno settings. Unfound masters stay locked.
 - GF-115 · Radio picks replace the background shuffle (tunes_director _wants_hush); the jukebox hushes the Music and Songs buses until its waltz ends or Lumi walks 12 m off. `test_eggs2.gd` test_jukebox_hushes_music_until_lumi_walks_away, test_jukebox_end_restores_music.
 - GF-116 · `test_music_rules.gd` covers a new song without a catalog entry, per-planet and moment restrictions, weight, level, missing files and failed decoding. The local [audio guide](../audio/songs/README.md) lists the formats.
@@ -428,7 +436,7 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 
 #### Guide marks
 
-- [ ] [GF-145](reference/lucas_dec11.txt#L184) Hex outlines look like glowing lasers on the floor; the target hex pulses softly.
+- [x] [GF-145](reference/lucas_dec11.txt#L184) Hex outlines look like glowing lasers on the floor; the target hex pulses softly.
 
 ### Opening, menus and screens
 
@@ -437,7 +445,7 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 
 - [ ] [GF-146](reference/lucas_dec11.txt#L187) The opening looks like a legit, professional animation of something bad happening, with no visual issues: peace on the ark, the storm and the pod thrown clear, the long fall, Lumi waking.
 - [ ] [GF-147](reference/lucas_dec11.txt#L188) During the fall the whole planet looks covered in trash.
-- [ ] [GF-148](reference/lucas_dec11.txt#L189) No pop-ups (like "New sighting") during the opening.
+- [x] [GF-148](reference/lucas_dec11.txt#L189) No pop-ups (like "New sighting") during the opening.
 - [ ] [GF-149](reference/lucas_dec11.txt#L190) A clean, good-looking loading screen with a real loading bar and continuous animation (Lumi scooping junk along the bar). He found the current opening and loading screen not up to par.
 - [ ] [GF-150](reference/lucas_dec11.txt#L191) Title screen: Lumi with normal eyes; the camera starts high over the junk, drifts past the smoking pod and glides down to Lumi cleaning.
 
@@ -447,6 +455,10 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 - [ ] [GF-152](reference/lucas_dec11.txt#L194) Subtitles at the bottom, readable on any background. Heavy glitch effect only on redacted story text.
 - [x] [GF-153](reference/lucas_dec11.txt#L195) Card and goal text never cut off, and the same numbers everywhere (HUD, card and bench agree).
 - [x] [GF-154](reference/lucas_dec11.txt#L196) Every reward message names exactly what you got.
+- [x] [GF-151](reference/lucas_dec11.txt#L193) Only one message line on screen at a time, anywhere (subtitles, toasts, rewards, hints), each up long enough for an average reader. Far fewer messages overall.
+- [x] [GF-152](reference/lucas_dec11.txt#L194) Subtitles at the bottom, readable on any background. Heavy glitch effect only on redacted story text.
+- [ ] [GF-153](reference/lucas_dec11.txt#L195) Card and goal text never cut off, and the same numbers everywhere (HUD, card and bench agree).
+- [ ] [GF-154](reference/lucas_dec11.txt#L196) Every reward message names exactly what you got.
 
 #### Machine screens (workbench, Bot Bay, Locker and the rest)
 
@@ -458,16 +470,19 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 
 #### Menus and settings
 
-- [ ] [GF-160](reference/lucas_dec11.txt#L204) No Save button in pause: saving is automatic, and Quit saves and returns to the title. Fewer buttons, but Photo mode, Codex and Keepsakes stay.
+- [x] [GF-160](reference/lucas_dec11.txt#L204) No Save button in pause: saving is automatic, and Quit saves and returns to the title. Fewer buttons, but Photo mode, Codex and Keepsakes stay.
 - [ ] [GF-161](reference/lucas_dec11.txt#L205) No Credits button. No New Game button when there are profiles.
-- [ ] [GF-162](reference/lucas_dec11.txt#L206) Simplified settings, no "Basic" header, a fast quality change, High by default.
-- [ ] [GF-163](reference/lucas_dec11.txt#L207) Menu text always fits its buttons on any screen size (like his MacBook).
+- [x] [GF-162](reference/lucas_dec11.txt#L206) Simplified settings, no "Basic" header, a fast quality change, High by default.
+- [x] [GF-163](reference/lucas_dec11.txt#L207) Menu text always fits its buttons on any screen size (like his MacBook).
 
 #### Map and progress
 
 - [x] [GF-164](reference/lucas_dec11.txt#L209) The map (M) shows planet progress: a big "N% clean", how many sections are left, how many bases are clean, and a row per base.
 - [x] [GF-165](reference/lucas_dec11.txt#L210) You can turn the map globe with the mouse.
 - [ ] [GF-166](reference/lucas_dec11.txt#L211) The HUD always shows the hex % or the base name.
+- [ ] [GF-164](reference/lucas_dec11.txt#L209) The map (M) shows planet progress: a big "N% clean", how many sections are left, how many bases are clean, and a row per base.
+- [ ] [GF-165](reference/lucas_dec11.txt#L210) You can turn the map globe with the mouse.
+- [x] [GF-166](reference/lucas_dec11.txt#L211) The HUD always shows the hex % or the base name.
 
 ### Pacing, economy and guidance
 

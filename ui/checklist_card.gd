@@ -13,6 +13,8 @@ var _cap: Label
 var _steps: Control
 var _badge: Control
 var _key_chip: PanelContainer
+## [keys] The chip's key as its real badge (keyboard cap, mouse, pad button), following the device.
+var _key_badge: KeyLabel
 var _key: Label
 var _picture: String = "star"
 var _text: RichTextLabel
@@ -83,7 +85,13 @@ func _ready() -> void:
 	_key_chip.add_theme_stylebox_override("panel", ObjectiveCard.key_style())
 	_key = UITheme.label("", 15, ObjectiveCard.ACCENT)
 	ObjectiveCard.lettering(_key, "bold")
-	_key_chip.add_child(_key)
+	var kbox := HBoxContainer.new()
+	kbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_key_chip.add_child(kbox)
+	kbox.add_child(_key)
+	_key_badge = KeyLabel.make("", 18, ObjectiveCard.ACCENT)
+	_key_badge.visible = false
+	kbox.add_child(_key_badge)
 	command.add_child(_key_chip)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
@@ -134,6 +142,14 @@ func _show(text: String, slide: bool, in_tutorial: bool) -> void:
 	var parts := ObjectiveCard.split_key(_strip_bb(text), key)
 	_key.text = parts[1]
 	_key_chip.visible = _key.text != ""
+	# [keys] A known key shows as its badge; the amber chip box steps back (not boxed twice).
+	var keyed: String = KeyText.from_plain("[%s]" % _key.text) if _key.text != "" else ""
+	var badge: bool = keyed != "" and KeyText.has_keys(keyed)
+	if badge:
+		_key_badge.set_keyed(keyed)
+	_key_badge.visible = badge
+	_key.visible = not badge
+	_key_chip.add_theme_stylebox_override("panel", StyleBoxEmpty.new() if badge else ObjectiveCard.key_style())
 	_text.text = parts[0] if _key_chip.visible else text
 	_picture = tutorial.picture() if in_tutorial else "star"
 	_badge.queue_redraw()

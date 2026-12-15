@@ -12,13 +12,15 @@ extends Node
 ##   nothing    a card, and nothing in the world to act on for NOTHING_S (no beam, no outlined hex,
 ##              no checklist step, no prompt, no line on the card that says what to do)
 ##   two        two guides drawn at once for TWO_S (two beams, a beam and the amber marker, a beam
-##              and a far base's landmark light)
+##              and a far base's landmark light, a beam and a world event's diamond or edge arrow)
 ##   cards      two cards saying what to do at once (the goal card and a far base's own card)
 ##   mismatch   the beam is not where the card's step sends Lumi for MISMATCH_S (missing, extra, elsewhere)
 ##   reach      the beam stands where Lumi cannot walk
 ##   late       after a load: the card and its guide took more than LOAD_S to show
 ##   burst      BURST_AT messages started on the message bar inside BURST_WINDOW_S
 ##   locked     the card asks to save up for an upgrade or robot that can't be bought yet (GF-182)
+##   lines      two messages readable at once for TWO_S (GF-151: bar, notification rows, dock strip, nudge, floating reward text)
+##   where      neither the hex % nor the base name on screen for WHERE_S (GF-166; not during a line)
 ## --clarity-quit-at-far: the run ends (with its verdict) when Lumi first lands at a far base.
 ## --clarity-strict: the run exits 1 when any fault was written (tools/check_guide.sh).
 ## --clarity-load-quit: a run that loaded a save ends 3 game seconds after the "late" verdict.
@@ -68,6 +70,12 @@ var _bar_starts: int = 0
 var _cradle_starts := 0
 var _last_guides: String = "-"
 var _two_t: float = 0.0
+var _where_t: float = 0.0
+var _lines_t: float = 0.0
+var _lines_said: bool = false
+var _where_said: bool = false
+## [todo-hud] how long the HUD may go without the hex % or the base name (GF-166) before a "where" fault
+const WHERE_S: float = 10.0
 var _cards_t: float = 0.0
 var _cards_said: bool = false
 var _two_said: bool = false
@@ -396,6 +404,10 @@ static func guides(tree: SceneTree, w: Node = null) -> PackedStringArray:
 	for n: Node in tree.get_nodes_in_group("guide_3d"):
 		if n is TutorialMarker and (n as TutorialMarker).shown_alpha() > 0.2:
 			out.append("marker")
+	# [todo-hud] a world event's diamond or edge arrow (ui/event_hud.gd) is a destination too
+	var ev: WorldEvents = w.get("events") as WorldEvents if w else null
+	if ev and is_instance_valid(ev.hud) and ev.hud.marker_kind != "" and ev.hud.marker_alpha > 0.2:
+		out.append("event " + ev.hud.marker_kind)
 	# a far base's gold light over its woken landmark is a beam to the eye (planet/sites/hub_purpose.gd)
 	var os_: OrbitSites = OrbitSites.of(w) if w else null
 	for nm: String in ["_beacon", "_mark"]:  # woken: a gold light; not yet: a mark over the landmark
@@ -455,6 +467,24 @@ func _watch_guide(delta: float) -> void:
 		_two_said = true
 		_fault("two", "%d guides at once for %.1f s: %s (card: %s)" % [gs.size(), TWO_S, ", ".join(gs), card_text(world, false)])
 	_locked_check(ob, delta)
+	# [todo-hud] GF-166: the hex % or the base name on screen (not during a radio line, a title or a screen)
+	var hud: HUD = world.get("hud") as HUD
+	var where: String = hud.where_shown() if hud else "?"
+	var quiet: bool = off or Hotbar.radio_active() or (Subtitles.current != null and is_instance_valid(Subtitles.current) and Subtitles.current.current_text() != "")
+	_where_t = _where_t + delta if where == "" and not quiet else 0.0
+	if _where_t < WHERE_S:
+		_where_said = false
+	elif not _where_said:
+		_where_said = true
+		_fault("where", "neither the hex %% nor the base name on screen for %d s (card: %s) [%s]" % [int(WHERE_S), card_text(world, false), hud.where_debug() if hud else ""])
+	# [todo-hud] GF-151: one message line at a time
+	var ms: PackedStringArray = hud.messages_shown() if hud and not off else PackedStringArray()
+	_lines_t = _lines_t + delta if ms.size() > 1 else 0.0
+	if ms.size() <= 1:
+		_lines_said = false
+	elif _lines_t >= TWO_S and not _lines_said:
+		_lines_said = true
+		_fault("lines", "%d messages at once for %.1f s: %s" % [ms.size(), TWO_S, " | ".join(ms)])
 	# two cards at once
 	var cs: PackedStringArray = PackedStringArray() if off else cards(world)
 	_cards_t = _cards_t + delta if cs.size() > 1 else 0.0

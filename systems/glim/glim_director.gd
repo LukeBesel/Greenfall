@@ -297,13 +297,12 @@ func find_now(reason: String = "junk") -> void:
 		GameState.inc_stat("glim_found")
 		print("[glim] repaired (no pod in this world)")
 		return
-	var key: String = Settings.glyph("glim_scan")
 	if reason == "dusk":
 		EventBus.toast.emit(tr("Juno, the small lantern robot who held on to your pod, wakes beside you. He lights the way at night."), "story")
 	else:
 		EventBus.toast.emit(tr("Juno, the small lantern robot who held on to your pod, wakes beside you. He lights the way at night."), "story")
 	get_tree().create_timer(4.0).timeout.connect(func() -> void:
-		EventBus.toast.emit(tr("Tap %s: Juno shows the trash you missed. Hold %s: his upgrades.") % [key, key], "tip"))
+		EventBus.toast.emit(KeyText.fill(tr("Tap %s: Juno shows the trash you missed. Hold %s: his upgrades."), ["glim_scan", "glim_scan"]), "tip"))  # [keys]
 	GameState.inc_stat("glim_found")
 	print("[glim] found (%s) at %.1f min played" % [reason, float(GameState.stats.get("time_played", 0.0)) / 60.0])
 

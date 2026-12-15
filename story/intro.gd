@@ -2673,7 +2673,8 @@ func _impact_fx() -> void:
 	column.emitting = true
 	var flash := MeshInstance3D.new()
 	flash.mesh = ProcMesh.sphere(1.0, 20, 12)
-	var fm: ShaderMaterial = SpaceStage.glow_mat(Color(1.0, 0.78, 0.5), 1.5, 0.8)
+	var fk: float = Calm.burst_k()  # [a11y] flash limits
+	var fm: ShaderMaterial = SpaceStage.glow_mat(Color(1.0, 0.78, 0.5), 1.5, 0.8 * fk)
 	flash.material_override = fm
 	flash.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(flash)
@@ -2682,7 +2683,7 @@ func _impact_fx() -> void:
 	flash.scale = Vector3.ONE * 0.8
 	var light := OmniLight3D.new()
 	light.light_color = Color(1.0, 0.72, 0.42)
-	light.light_energy = 6.0
+	light.light_energy = 6.0 * fk
 	light.omni_range = 22.0
 	flash.add_child(light)
 	var tw := flash.create_tween().set_parallel(true)
