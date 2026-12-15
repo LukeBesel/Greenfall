@@ -9,7 +9,7 @@ merged. One report per ID in this folder. F036 to F040 belong to another worker.
 | F032 | 0b47d1f1 | `bellford_route.gd`: `crosses()`, `distance_m()`, `bank_of()` for land past the bank lists | One line in `sphere_crew.gd` `route()`: `crossing.east.has(to)` becomes `crossing.bank_of(to) == 1` |
 | F033 | 5ea49241 | nothing | Obstacle ledger `systems/fable/f033/obstacle_ledger.gd`; `set_obstacles` diff in F033.md |
 | F034 | 0dd73e11 | nothing | Safe exit `systems/fable/f034/safe_exit.gd` to replace `_free_spot`; diff in F034.md |
-| F035 | this commit | nothing (new points are never a goal yet) | One line in `sphere_crew.gd` `_go()`: `crossing.lanes[...]` becomes `crossing.road(...)` |
+| F035 | 5988fe0 | nothing (new points are never a goal yet) | One line in `sphere_crew.gd` `_go()`: `crossing.lanes[...]` becomes `crossing.road(...)` |
 
 Order to integrate: F031 obstacle fix is already live on the branch. Then the two one-line
 changes (F032, F035), each checked against the bridge tests. Then F034, F033, and the F031
