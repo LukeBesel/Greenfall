@@ -775,6 +775,7 @@ func test_map_shows_the_tool_for_current_return_work_and_retires_it_after_paymen
 	Homeward.hud_override = 6570.0 / 8726.0
 	for id: String in ["deep_drill", "tide_pump", "heat_core", "cryo_beacon"]:
 		Homeward.techs().append(id)
+		Homeward.hud_override = 6570.0 / 8726.0
 		var yard := _arrival(Homeward.hud_override)
 		var g := yard.goals
 		var i := g.current()[0]
@@ -789,6 +790,7 @@ func test_map_shows_the_tool_for_current_return_work_and_retires_it_after_paymen
 		survey.destination = ""
 		g.quiet = true
 		(yard.orbit.sites.sm as ReturnSurvey).fraction = g.target_of(i)
+		Homeward.hud_override = g.target_of(i)  # [todo-qa] Goals.planet_pct reads the held HUD % first (main line merge)
 		assert_eq(g.check(), i)
 		map._refresh_progress()
 		assert_false(map.read_progress().planet.contains(hint), "restore the signal after the survey")
