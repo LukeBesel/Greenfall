@@ -1218,7 +1218,7 @@ func _arc(p: Patch) -> bool:
 				_walk_still_t = _now()
 				_walk_snags += 1
 				_walk_path = WalkJourney._plan_path(so4, p, pad4)
-				if _walk_snags % 4 == 3:  # still wedged: hop, as a player would (and say where, for the audits)
+				if _walk_snags % 4 == 3 and not DevHooks.has("no-wedge-hop"):  # still wedged: hop, as a player would (and say where, for the audits; --no-wedge-hop: leave it to Patch._wedge_watch)
 					_jump = true
 					var key: Vector3i = Vector3i(p.global_position.round())
 					if not _trap_said.has(key):
