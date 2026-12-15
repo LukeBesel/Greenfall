@@ -1003,3 +1003,67 @@ func test_command_teaches_the_keys_for_trackpad_and_keyboard_aim() -> void:
 	Settings._set_events("cube", original)
 	cmd.using_pad = true
 	assert_eq(CommandOverlay.hint_lines(cmd, true)[1], CommandOverlay.hint_lines(cmd, false)[1])
+
+
+class SignalWorld extends Node:
+	var orbit: SliceOrbit
+
+
+func test_juno_signal_follows_lumi_tower_and_restored_sites_not_zoom() -> void:
+	var scene := _world()
+	var crew: SphereCrew = scene.crew
+	var world := SignalWorld.new()
+	add_child_autofree(world)
+	crew.world = world
+	world.orbit = autofree(SliceOrbit.new())
+	world.orbit.globe = autofree(OrbitPlanet.new())
+	var sm: SiteManager = autofree(SiteManager.new())
+	world.orbit.globe.site_manager = sm
+	sm.grid = _g
+	var far := _g.cell_at(-_g.centers[100])
+	sm.sites = [{"cell": 100}, {"cell": far}]
+	sm.built = PackedByteArray([1, 0])
+	sm.levels = PackedInt32Array([1, 1])
+	var cmd: SphereCommand = autofree(SphereCommand.new())
+	cmd.grid = _g
+	cmd.crew = crew
+	cmd.surface = scene.surface
+	cmd.cam = autofree(SphereCam.new())
+	var previous := GameState.flags
+	GameState.flags = {"signal_tower": 1}
+	cmd.refresh_signal(0.3)
+	assert_true(cmd.in_signal(100))
+	assert_false(cmd.in_signal(far))
+	assert_gt(cmd.signal_edges.size(), 0)
+	cmd.cam.view = "command"
+	cmd.cam.zoom_by(100.0)
+	assert_eq(cmd.cam.command_height, 1600.0)
+	cmd.cam.command_focus = _g.centers[far]
+	cmd.refresh_signal(0.3)
+	assert_false(cmd.focus_in_signal())
+	var unit := {"bot": null, "rec": {"dir": _g.centers[far]}}
+	assert_false(cmd.worker_visible(unit))
+	cmd._brush(far, 1)
+	assert_false(crew.zones.get("clean", {}).has(far))
+	assert_true(cmd.order_nearest(far).is_empty())
+	assert_eq(cmd.dispatch_hint, cmd.signal_hint())
+	var sample := -1
+	for c: int in _g.cell_count():
+		if _g.great_circle_m(_g.centers[100], _g.centers[c]) > 210.0 and _g.great_circle_m(_g.centers[100], _g.centers[c]) < 300.0:
+			sample = c
+			break
+	assert_false(cmd.in_signal(sample))
+	GameState.flags.signal_tower = 3
+	cmd.refresh_signal(0.3)
+	assert_true(cmd.in_signal(sample))
+	sm.built[1] = 1
+	cmd.refresh_signal(0.3)
+	assert_true(cmd.in_signal(far))
+	assert_true(cmd.focus_in_signal())
+	assert_true(cmd.worker_visible(unit))
+	sm.built[1] = 0
+	scene.lumi.global_position = scene.surface.ground(_g.centers[far])
+	cmd.refresh_signal(0.3)
+	assert_true(cmd.in_signal(far))
+	assert_true(cmd.in_signal(100))
+	GameState.flags = previous

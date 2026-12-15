@@ -57,7 +57,7 @@ var min_distance: float = 3.5
 var max_distance: float = 26.0
 var command_height: float = 70.0
 var min_command: float = 30.0
-var max_command: float = 400.0
+var max_command: float = 1600.0  # Survey farther without increasing Juno’s signal.
 var command_tilt: float = 0.35  # radians off straight down, top of screen = frame forward
 var fov: float = 70.0
 var collide_mask: int = 1

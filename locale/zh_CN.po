@@ -676,8 +676,8 @@ msgstr "一起绽放"
 msgid "LIGHT  WATER  LIFE"
 msgstr "光  水  生命"
 
-#: planet/orbit_layers.gd:281 planet/sites/orbit_sites.gd:427 robots/sphere/command_overlay.gd:187
-#: robots/sphere/command_overlay.gd:268 story/treasures.gd:218 ui/bench_bots.gd:233
+#: planet/orbit_layers.gd:281 planet/sites/orbit_sites.gd:427 robots/sphere/command_overlay.gd:190
+#: robots/sphere/command_overlay.gd:271 story/treasures.gd:218 ui/bench_bots.gd:233
 msgid "Base %d"
 msgstr "基地 %d"
 
@@ -879,7 +879,7 @@ msgstr "修好这里的前哨站：%d / %d"
 msgid "Build on the marked spot: %s (%s)"
 msgstr "在标记的位置建造：%s (%s)"
 
-#: planet/sites/hub_purpose.gd:295 robots/sphere/command_overlay.gd:129
+#: planet/sites/hub_purpose.gd:295 robots/sphere/command_overlay.gd:132
 msgid "Build a robot at the Bot Bay"
 msgstr "在机器人舱建造一台机器人"
 
@@ -1493,7 +1493,7 @@ msgstr "还不行。"
 msgid "Crew shuttle"
 msgstr "机器人班车"
 
-#: robots/fabricator/bot_fabricator.gd:522 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:524
+#: robots/fabricator/bot_fabricator.gd:522 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:595
 #: tools/ui_audit_run.gd:515
 msgid "On my way to work."
 msgstr "正在去干活的路上。"
@@ -1567,7 +1567,7 @@ msgstr "下一级"
 msgid "Cleaners"
 msgstr "清洁队"
 
-#: robots/sphere/command_overlay.gd:17 robots/sphere/command_overlay.gd:271 robots/sphere/crew_talk.gd:71
+#: robots/sphere/command_overlay.gd:17 robots/sphere/command_overlay.gd:274 robots/sphere/crew_talk.gd:71
 #: ui/bench_bots.gd:394 ui/bench_bots.gd:753 ui/coin_flight.gd:155
 #: ui/currency_cluster.gd:325
 msgid "Haulers"
@@ -1601,89 +1601,93 @@ msgstr "涂出要浇水的地方。"
 msgid "Paint the water to skim first."
 msgstr "涂出要先打捞的水面。"
 
-#: robots/sphere/command_overlay.gd:116
+#: robots/sphere/command_overlay.gd:115
 msgid "ROBOT COMMAND"
 msgstr "机器人指挥"
 
-#: robots/sphere/command_overlay.gd:126
+#: robots/sphere/command_overlay.gd:124 systems/events.gd:1133
+msgid "Signal %d%%"
+msgstr "信号 %d%%"
+
+#: robots/sphere/command_overlay.gd:129
 msgid "No robots here yet."
 msgstr "这里还没有机器人。"
 
-#: robots/sphere/command_overlay.gd:129 story/objectives.gd:623 data/objectives.json:objectives[bench2].text
+#: robots/sphere/command_overlay.gd:132 story/objectives.gd:623 data/objectives.json:objectives[bench2].text
 msgid "Build the Bot Bay"
 msgstr "建造机器人舱"
 
-#: robots/sphere/command_overlay.gd:133 robots/sphere/command_overlay.gd:275 story/launch_jobs.gd:152
+#: robots/sphere/command_overlay.gd:136 robots/sphere/command_overlay.gd:278 story/launch_jobs.gd:152
 msgid "%d robot"
 msgid_plural "%d robots"
 msgstr[0] "%d 台机器人"
 
-#: robots/sphere/command_overlay.gd:137 ui/bench_bots.gd:765
+#: robots/sphere/command_overlay.gd:140 ui/bench_bots.gd:765
 msgid "About %d hexes an hour"
 msgstr "每小时约 %d 个六角格"
 
-#: robots/sphere/command_overlay.gd:157
+#: robots/sphere/command_overlay.gd:160
 msgid "Bales in transit"
 msgstr "运送中的捆包"
 
-#: robots/sphere/command_overlay.gd:190 ui/bench_bots.gd:480 ui/bench_bots.gd:511
+#: robots/sphere/command_overlay.gd:193 ui/bench_bots.gd:480 ui/bench_bots.gd:511
 #: ui/bench_bots.gd:704 data/fabricator.json:name
 msgid "Bot Fabricator"
 msgstr "机器人制造机"
 
-#: robots/sphere/command_overlay.gd:227
+#: robots/sphere/command_overlay.gd:230
 msgid "Robots here: all %d"
 msgstr "这里的机器人：全部 %d"
 
-#: robots/sphere/command_overlay.gd:228
+#: robots/sphere/command_overlay.gd:231
 msgid "Robots here: %d of %d"
 msgstr "这里的机器人：%d / %d"
 
-#: robots/sphere/command_overlay.gd:231
+#: robots/sphere/command_overlay.gd:234
 msgid "%d on the way, %d working here"
 msgstr "%d 正在路上，%d 在这里工作"
 
-#: robots/sphere/command_overlay.gd:234
+#: robots/sphere/command_overlay.gd:237
 msgid "D-pad left / right: how many come"
 msgstr "十字键左 / 右：来几个"
 
-#: robots/sphere/command_overlay.gd:235
+#: robots/sphere/command_overlay.gd:238
 msgid "Click - or + (or keys - +): how many come"
 msgstr "点击 - 或 +（或按键 - +）：来几个"
 
-#: robots/sphere/command_overlay.gd:264
+#: robots/sphere/command_overlay.gd:267
 msgid "OTHER BASES"
 msgstr "其他基地"
 
-#: robots/sphere/command_overlay.gd:276 robots/sphere/crew_talk.gd:100
+#: robots/sphere/command_overlay.gd:279 robots/sphere/crew_talk.gd:100
 msgid "%d working"
 msgstr "%d 台在工作"
 
-#: robots/sphere/command_overlay.gd:286
+#: robots/sphere/command_overlay.gd:289
 msgid "Your robots will work here first."
 msgstr "你的机器人会先在这里干活。"
 
-#: robots/sphere/command_overlay.gd:291 robots/sphere/command_overlay.gd:297
+#: robots/sphere/command_overlay.gd:296 robots/sphere/command_overlay.gd:302
 msgid "Hold %s to paint   Hold %s to erase   %s to go back"
 msgstr "按住%s涂抹   按住%s擦除   按%s返回"
 
-#: robots/sphere/command_overlay.gd:301
+#: robots/sphere/command_overlay.gd:306
 msgid "Left mouse: paint   Right mouse: erase   %s: back"
 msgstr "鼠标左键：涂   鼠标右键：擦除   %s：返回"
 
-#: robots/sphere/command_overlay.gd:305
+#: robots/sphere/command_overlay.gd:310
 msgid "Drag to pan · Shift-drag to paint"
 msgstr "拖动平移 · 按住 Shift 拖动标记"
 
-#: robots/sphere/command_overlay.gd:308 robots/sphere/command_overlay.gd:314
+#: robots/sphere/command_overlay.gd:313 robots/sphere/command_overlay.gd:319
 msgid "%s · Send nearest robot"
 msgstr "%s · 派出最近的机器人"
 
-#: robots/sphere/command_overlay.gd:312
+#: robots/sphere/command_overlay.gd:317
 msgid "Click %s to send the nearest robot"
 msgstr "按下%s派出最近的机器人"
 
-#: robots/sphere/command_overlay.gd:317
+#: robots/sphere/command_overlay.gd:322
 msgid "%s · Next job"
 msgstr "%s · 下一项任务"
 
@@ -1839,31 +1843,35 @@ msgid "Your robots here cleaned %d hex and earned %s."
 msgid_plural "Your robots here cleaned %d hexes and earned %s."
 msgstr[0] "这里的机器人清理了 %d 个六角格，赚了 %s。"
 
-#: robots/sphere/sphere_command.gd:80
+#: robots/sphere/sphere_command.gd:63
+msgid "Out of signal. Move closer or upgrade the Signal Tower."
+msgstr "超出信号范围。靠近一点或升级信号塔。"
+
+#: robots/sphere/sphere_command.gd:135
 msgid "Paint a zone first."
 msgstr "先标记一个区域。"
 
-#: robots/sphere/sphere_command.gd:85
+#: robots/sphere/sphere_command.gd:140
 msgid "No robots for this job here yet."
 msgstr "这里还没有能做这项工作的机器人。"
 
-#: robots/sphere/sphere_command.gd:90
+#: robots/sphere/sphere_command.gd:145
 msgid "All robots for this job are already assigned."
 msgstr "所有能做这项工作的机器人都已分配。"
 
-#: robots/sphere/sphere_command.gd:90
+#: robots/sphere/sphere_command.gd:145
 msgid "At least one robot works a zone. Erase the paint to call none."
 msgstr "每个区域至少需要一个机器人。擦掉标记就能撤回所有机器人。"
 
-#: robots/sphere/sphere_command.gd:528
+#: robots/sphere/sphere_command.gd:599
 msgid "Already assigned."
 msgstr "已分配任务。"
 
-#: robots/sphere/sphere_command.gd:530
+#: robots/sphere/sphere_command.gd:601
 msgid "Pick a block with work for this robot."
 msgstr "请为这个机器人选择有活可干的街区。"
 
-#: robots/sphere/sphere_command.gd:532
+#: robots/sphere/sphere_command.gd:603
 msgid "No available robot can reach this block."
 msgstr "空闲的机器人都无法到达这个街区。"
 
@@ -3356,10 +3364,6 @@ msgstr "咔嚓！%s已加入你的收藏。%s"
 #: systems/events.gd:1078
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "咔嚓！又一张漂亮的%s照片。%s"
-
-#: systems/events.gd:1133
-msgid "Signal %d%%"
-msgstr "信号 %d%%"
 
 #: systems/events.gd:1137
 msgid "That was the signal: a stash with a rare part inside. %s"

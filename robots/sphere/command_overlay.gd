@@ -112,7 +112,6 @@ static func back_key(pad: bool) -> String:
 static func card_lines(p_cmd: SphereCommand, available: float = INF) -> Array:
 	var crew: SphereCrew = p_cmd.crew
 	var hub: int = p_cmd.view_hub()
-	var sum: Dictionary = CrewTalk.hub_summary(crew, hub)
 	var out: Array = [{"text": TranslationServer.translate("ROBOT COMMAND"), "col": UITheme.MUTED, "size": 14}]
 	if crew.crossing and p_cmd.grid:
 		var cell := p_cmd.hover_cell
@@ -121,6 +120,10 @@ static func card_lines(p_cmd: SphereCommand, available: float = INF) -> Array:
 		var section := crew.crossing.town.section_name(cell)
 		if section != "":
 			out[0].text += "   ·   " + section.to_upper()
+	if not p_cmd.focus_in_signal():
+		out.append({"text": TranslationServer.translate("Signal %d%%") % 0, "col": Color.CYAN, "size": 16})
+		return out
+	var sum: Dictionary = CrewTalk.hub_summary(crew, hub)
 	var n: int = int(sum["robots"])
 	if n == 0:
 		out.append({"text": TranslationServer.translate("No robots here yet."), "col": UITheme.CREAM, "size": 20})
@@ -284,6 +287,8 @@ static func hint_lines(p_cmd: SphereCommand, mac: bool = OS.get_name() == "macOS
 	# The zone can survive Continue or disappear in a single erase.
 	if p_cmd.zone_here():
 		what = TranslationServer.translate("Your robots will work here first.")
+	if p_cmd.beyond_signal or not p_cmd.focus_in_signal():
+		what = p_cmd.signal_hint()
 	if not p_cmd.dispatch_hint.is_empty():
 		what = p_cmd.dispatch_hint
 	var how: String
@@ -348,6 +353,7 @@ func _draw() -> void:
 	# [v7look] A light shade over the world: from Command height the dusty ground and paper litter
 	# wash out to pale cream, and the painted hexes and robot marks drowned in it.
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.02, 0.03, 0.05, 0.24))
+	_draw_coverage(cam, surf)
 	_draw_survey(cam, surf, crew)
 	# Painted zones, every job: filled hexes (the job being painted on top and brighter).
 	var drawn: int = 0
@@ -359,6 +365,8 @@ func _draw() -> void:
 		var zc: Color = ROLE_COL.get(str(r), Color.WHITE)
 		var sel: bool = str(r) == cmd.role
 		for c: int in zone:
+			if not cmd.in_signal(c):
+				continue
 			if r == "clean" and crew.zone_cell_done("clean", c):
 				continue
 			if drawn > 900:
@@ -389,6 +397,8 @@ func _draw() -> void:
 	# Bales waiting for a Haul Bug: small squares.
 	var nb: int = 0
 	for b: Dictionary in crew.bales:
+		if not cmd.in_signal(int(b["cell"])):
+			continue
 		if nb > 250:
 			break
 		var bd: Vector3 = b.get("dir", cmd.grid.centers[int(b["cell"])])
@@ -400,6 +410,8 @@ func _draw() -> void:
 	# Robots: 0 working, 1 resting, 2 needs help / stuck.
 	var pts: Array = []
 	for u: Dictionary in crew.robots():
+		if not cmd.worker_visible(u):
+			continue
 		var p: Vector3 = (u["bot"] as SphereBot).global_position if u["bot"] != null else surf.ground(crew.unit_dir(u))
 		var sp: Variant = screen_of(cam, surf, p + surf.up_at(p) * 0.8)
 		if sp == null:
@@ -615,7 +627,7 @@ func _draw_survey(cam: Camera3D, surf: SphereSurface, crew: SphereCrew) -> void:
 	for bank: PackedInt32Array in [town.west_cells, town.east_cells]:
 		var selected := west if bank == town.west_cells else east
 		for c: int in bank:
-			if cmd.grid.centers[c].dot(focus) < limit:
+			if cmd.grid.centers[c].dot(focus) < limit or not cmd.in_signal(c):
 				continue
 			var done := not crew.cells.is_dirty(c)
 			if not done and (not selected or town._ramp_cells.has(c)):
@@ -628,3 +640,23 @@ func _draw_survey(cam: Camera3D, surf: SphereSurface, crew: SphereCrew) -> void:
 				continue
 			poly.append(poly[0])
 			draw_polyline(poly, Color(0.29, 1.0, 0.66, 0.44) if done else Color(1.0, 0.78, 0.36, 0.64), 1.3, true)
+
+
+## Cyan rim stays behind pins and arrows. Home and story guidance work anywhere.
+func _draw_coverage(cam: Camera3D, surf: SphereSurface) -> void:
+	if not cmd.coverage:
+		return
+	var edges := cmd.signal_edges
+	var lines := PackedVector2Array()
+	var bounds := Rect2(Vector2.ZERO, size).grow(6)
+	for i: int in range(0, edges.size(), 2):
+		var a: Variant = screen_of(cam, surf, surf.center + edges[i] * surf.radius)
+		if a == null:
+			continue
+		var b: Variant = screen_of(cam, surf, surf.center + edges[i + 1] * surf.radius)
+		if b != null and (bounds.has_point(a) or bounds.has_point(b) or bounds.intersects(Rect2(a, b - a).abs().grow(1))):
+			lines.append(a)
+			lines.append(b)
+	if not lines.is_empty():
+		draw_multiline(lines, Color(0.0, 0.85, 1.0, 0.17), 6.0, true)
+		draw_multiline(lines, Color(0.36, 0.97, 1.0, 0.89), 1.4, true)

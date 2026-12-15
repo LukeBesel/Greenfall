@@ -17,6 +17,52 @@ signal cell_picked(cell: int)
 const ROLES: Array[String] = ["clean", "plant", "water", "skim"]
 const COMMAND_KEYS := [KEY_TAB, KEY_MINUS, KEY_KP_SUBTRACT, KEY_EQUAL, KEY_PLUS, KEY_KP_ADD, KEY_ESCAPE]
 
+const SignalNetwork := preload("res://systems/fable/f056/signal_network.gd")
+const SignalMask := preload("res://systems/fable/f051/signal_mask.gd")
+var coverage: SignalMask
+var signal_edges := PackedVector3Array()
+var _network: SignalNetwork
+var _last_signal: Array = []
+var _relay_wait := 0.0
+var beyond_signal := false
+
+
+func refresh_signal(delta: float) -> void:
+	_relay_wait -= delta
+	if _relay_wait > 0.0:
+		return
+	_relay_wait = 0.25
+	if not grid or not crew or not is_instance_valid(crew.focus) or not is_instance_valid(crew.world):
+		coverage = null
+		return
+	var orbit := crew.world.get("orbit") as SliceOrbit
+	if not orbit or not orbit.globe or not orbit.globe.site_manager:
+		coverage = null
+		return
+	var sm := orbit.globe.site_manager
+	var cell := grid.cell_at(surface.up_at(crew.focus.global_position))
+	var tier := SignalTower.tier()
+	var stamp := [cell, tier, sm.built.duplicate(), sm.levels.duplicate()]
+	if coverage and _network.grid == grid and stamp == _last_signal:
+		return
+	_last_signal = stamp
+	_network = SignalNetwork.new(grid)
+	coverage = _network.mask(SignalNetwork.bases_from_sites(sm), grid.centers[cell], tier)
+	signal_edges = coverage.perimeter()
+
+
+func in_signal(cell: int) -> bool:
+	return cell >= 0 and (coverage == null or coverage.covers(cell))
+
+
+func worker_visible(unit: Dictionary) -> bool:
+	return coverage == null or in_signal(grid.cell_at(crew.unit_dir(unit)))
+
+
+func signal_hint() -> String:
+	return tr("Out of signal. Move closer or upgrade the Signal Tower.")
+
+
 var cam: SphereCam
 var surface: SphereSurface
 var grid: SphereGrid
@@ -58,8 +104,17 @@ var hover_unit: Dictionary = {}
 ## closest ones". With a zone painted for the job, the card shows "Robots here: − N +": click the
 ## buttons, press - / +, or D-pad left / right. N closest robots of the job come (SphereCrew
 ## zone_count / _assign_zones); "all" is the default.
+func focus_in_signal() -> bool:
+	return coverage == null or cam == null or cam.command_focus == Vector3.ZERO or in_signal(grid.cell_at(cam.command_focus))
+
+
 func zone_here() -> bool:
-	return crew != null and not crew.zone_for(role, view_hub()).is_empty()
+	if crew == null or not focus_in_signal():
+		return false
+	for cell: int in crew.zone_for(role, view_hub()):
+		if in_signal(cell):
+			return true
+	return false
 
 
 ## [v8bot] [count shown, robots of the job here]: count 0 = all.
@@ -253,6 +308,11 @@ func _process(_delta: float) -> void:
 		_hint_left -= _delta
 		if not on or _hint_left <= 0.0:
 			dispatch_hint = ""
+	if on:
+		refresh_signal(_delta)
+	else:
+		_relay_wait = 0.0
+	beyond_signal = false
 	if on != _was_command:
 		_was_command = on
 		_pointer_delta = Vector2.ZERO
@@ -287,6 +347,9 @@ func _process(_delta: float) -> void:
 		hover_unit = {}
 		return
 	hover_cell = pick_cell(cam.camera, at, surface, grid)
+	if hover_cell >= 0 and not in_signal(hover_cell):
+		beyond_signal = true
+		hover_cell = -1
 	var paint: int = _pad_paint if using_pad else _paint
 	if paint != 0:
 		_brush(hover_cell, paint)
@@ -317,6 +380,9 @@ func _count_button(at: Vector2) -> int:
 func _brush(cell: int, paint: int) -> void:
 	if cell < 0 or crew == null or paint == 0:
 		return
+	if not in_signal(cell):
+		_count_refused(signal_hint())
+		return
 	if paint > 0 and not (crew.zones.get(role, {}) as Dictionary).has(cell):
 		painted_now += 1
 	dispatch_hint = ""
@@ -337,7 +403,8 @@ func _key_stroke(event: InputEventKey, action: String) -> void:
 		_paint_key = KeyNames.code_of(event)
 		_paint = 1 if action == "scoop" else -1
 		_brush(cell, _paint)
-		cell_picked.emit(cell)
+		if in_signal(cell):
+			cell_picked.emit(cell)
 
 
 func _drag_map(at: Vector2) -> void:
@@ -382,7 +449,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			cancel_stroke()
 			if select and cell >= 0:
 				_brush(cell, 1)
-				cell_picked.emit(cell)
+				if in_signal(cell):
+					cell_picked.emit(cell)
 			get_viewport().set_input_as_handled()
 			return
 		if event is InputEventMouseButton or event is InputEventJoypadButton or (event is InputEventJoypadMotion and absf(event.axis_value) > 0.4) or event is InputEventKey:
@@ -431,7 +499,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				return
 			var cell := pick_cell(cam.camera, point, surface, grid)
 			_dispatch(cell)
-			if cell >= 0:
+			if in_signal(cell):
 				cell_picked.emit(cell)
 		return
 	if event is InputEventJoypadButton:  # [v3qa] A paint, X erase, Y next role
@@ -509,7 +577,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_brush(c, _paint)
 		elif mb.button_index == MOUSE_BUTTON_MIDDLE:
 			_dispatch(c)
-		if c >= 0:
+		if in_signal(c):
 			cell_picked.emit(c)
 	elif event.is_action_pressed("interact"):
 		cancel_stroke()
@@ -518,6 +586,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## Reuse the instruction line so orders never queue over story dialogue.
 func _dispatch(cell: int) -> void:
+	if cell >= 0 and not in_signal(cell):
+		_count_refused(signal_hint())
+		return
 	var worker := order_nearest(cell)
 	_hint_left = 2.0
 	if not worker.is_empty():
@@ -539,7 +610,7 @@ func _dispatch(cell: int) -> void:
 func order_nearest(cell: int) -> Dictionary:
 	if crew == null or grid == null or cell < 0 or cell >= grid.cell_count():
 		return {}
-	if not crew.wants(role, cell) or crew._claimed.has(cell):
+	if not in_signal(cell) or not crew.wants(role, cell) or crew._claimed.has(cell):
 		return {}
 	var hub := crew.nearest_hub(grid.centers[cell])
 	if crew.crossing and crew.crossing.includes(cell):
@@ -553,6 +624,8 @@ func order_nearest(cell: int) -> Dictionary:
 	var target := {cell: true}
 	for u: Dictionary in crew.hub_robots(hub):
 		if str(u["role"]) != role or str(u["mode"]) not in ["go", "work", "idle"]:
+			continue
+		if not worker_visible(u):
 			continue
 		if crew.zone_dist_m(u, target, false) >= best_d:
 			continue
@@ -572,6 +645,8 @@ func _unit_near(at: Vector2, px: float) -> Dictionary:
 	var best: Dictionary = {}
 	var bd: float = px
 	for u: Dictionary in crew.robots():
+		if not worker_visible(u):
+			continue
 		var p: Vector3 = surface.ground(crew.unit_dir(u))
 		var sp: Variant = CommandOverlay.screen_of(cam.camera, surface, p + surface.up_at(p) * 0.8)
 		if sp == null:
