@@ -154,6 +154,11 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 - GF-067 · Skimmer Plans (the only way to the water robot, `Research.robot_requirement`) need the Haul Bug's plans first and come 35 min after the first robot with 6 clean hexes, or at base level 3; the Haul Bug comes after 7 min. `test_v4bots.gd` and `test_gf_economy.gd` `test_water_robot_comes_late`.
 - GF-087 · `test_v10pace.gd`: no design unlocks or is announced before a Locker stands, whatever was done (500 robots, 500 cats petted), and the first robot brings no look; `test_glim.gd`/`test_glim_hat_finds.gd`: no Juno customization without the Locker. A Lucky Clover takes over 20 robot-hours on average.
 - GF-089 · `test_lumi_style.gd` `test_locked_design_is_a_silhouette` and locked targets read "???" in the Locker (`test_locker_interface.gd`), Juno's editor (`test_glim_designs.gd`) and her hat grid (`test_glim_art.gd`).
+- GF-054 · `test_gf_builds.gd` `test_bin_upgrades_in_lucas_order`: the bin's five levels are Dented Bin, Scrap Skip, Weigh Skip, Compactor and Shredder (data/trash_bin.json), each paying more than the last.
+- GF-063 · `test_v10pace.gd` `test_bot_bay_is_a_build_not_a_bench_upgrade`: the Bot Bay is a one-time build in the Build tab, not a workbench upgrade, and robots are its own screen, never a workbench tab (`test_bench_tiers.gd`). Robot looks are edited at the Locker (`LockerCabinet`).
+- GF-081 · `test_gf_builds.gd` `test_locker_is_a_yard_build_bought_with_parts_and_opened_with_e`: a one-time yard build costing 600 cubes and 120 Parts, opened with "E open locker" at the cabinet; no Locker tab on the workbench.
+- GF-082 · `test_gf_builds.gd` `test_locker_unlocks_at_base_level_two_at_every_base`: blocked at base level 1, buildable at 2; another base has none until it builds its own, and far bases have a marked Locker spot (FarYard). Any base's Locker counts as owning one (`test_far_yard.gd`).
+- GF-102 · `test_gf_builds.gd` `test_no_photo_mode_before_blink` and `test_camera_bot.gd`: PhotoMode refuses to open ("locked"), the pause button and key hint stay hidden, until Blink is built; he is listed at base level 2 or after 25 min of play and costs 80 Parts.
 - GF-170 · On game/chatgpt-fold c9c7bc6 (15 Dec), `tools/check_exit.sh` passed all 13 travel and base walks with real input: walk_travel, walk_travel_end, walk_travel_all, walk_travel_back, walk_travel_save, walk_travel_resume, walk_travel_midflight, quit_on_hop, walk_home, walk_stations, walk_planets, walk_planets_all and home_rocket_save. Every hop lands at the right pad, saves and resumes, and every base's stations take a real E press.
 - GF-171 · `tests/test_gf_economy.gd` checks that `Currencies.IDS` holds only cubes and Parts, that fractional wallets (6.91, 9.5, 12.32) display floored and prices (182.4, 7.2) display rounded up with no decimal point anywhere, and that Parts stay a whole balance after two 0.6 credits. The card's saving-up line and the rocket list's landmark gift now use the same whole-number helpers. 7/7 pass with test_money, test_planet_money and test_economy.
 - GF-172 · `test_gf_economy.gd` `test_upgrade_prices_grow_geometrically` checks every multi-level upgrade's price rises at least 10% per level, and Mk V costs 1,200,000 cubes and 300 Parts. The [pace model](PACING.md#estimated-active-minutes-to-leave-verdance) keeps the longest gap between listed purchases or completions at 16½ minutes on the regular route. A human pacing test is still open.
@@ -251,7 +256,7 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 
 - [ ] [GF-052](reference/lucas_dec11.txt#L66) The landing pad is clean and flat. At first it holds only the pod, a broken workbench and the trash bin, close together, with a clearly defined bin area. Lumi plays a short repair animation on the bench first.
 - [x] [GF-053](reference/lucas_dec11.txt#L67) Nothing appears on its own: everything else is a build you buy. One-time builds drop off the build list once built. Buying a machine makes it visibly appear with a build effect and a pointer.
-- [ ] [GF-054](reference/lucas_dec11.txt#L68) The trash bin upgrades: Dented Bin, Scrap Skip, Weigh Skip, Compactor, Shredder.
+- [x] [GF-054](reference/lucas_dec11.txt#L68) The trash bin upgrades: Dented Bin, Scrap Skip, Weigh Skip, Compactor, Shredder.
 - [ ] [GF-055](reference/lucas_dec11.txt#L69) The radio (a CD player) is built later, away from the workbench, and its prompt names it. The telescope sits away from spawn and its view doesn't glitch.
 - [ ] [GF-056](reference/lucas_dec11.txt#L70) Yard things are spaced about 3 m apart. No starting fences.
 
@@ -269,7 +274,7 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 #### Building robots
 
 - [ ] [GF-062](reference/lucas_dec11.txt#L79) Every station (base) has a full, correct setup you build, ending with robot workers you start yourself.
-- [ ] [GF-063](reference/lucas_dec11.txt#L80) The Bot Bay is its own machine, separate from the workbench like the tool bench, with its own screen. Robots are built there; their looks are designed at the Locker.
+- [x] [GF-063](reference/lucas_dec11.txt#L80) The Bot Bay is its own machine, separate from the workbench like the tool bench, with its own screen. Robots are built there; their looks are designed at the Locker.
 - [ ] [GF-064](reference/lucas_dec11.txt#L81) The first robot comes at about 25 minutes of play, not 45.
 - [x] [GF-065](reference/lucas_dec11.txt#L82) The Scoopie comes first, and you have just him for a while before the Haul Bug (hauler).
 - [x] [GF-066](reference/lucas_dec11.txt#L83) You have several robots and passive income well before you reach a new base.
@@ -302,8 +307,8 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 
 #### The Locker
 
-- [ ] [GF-081](reference/lucas_dec11.txt#L103) The Locker is a physical build in the yard, bought with Parts, that you open with E. It is not a workbench tab.
-- [ ] [GF-082](reference/lucas_dec11.txt#L104) It unlocks with the base (base level 2), and every base can build its own.
+- [x] [GF-081](reference/lucas_dec11.txt#L103) The Locker is a physical build in the yard, bought with Parts, that you open with E. It is not a workbench tab.
+- [x] [GF-082](reference/lucas_dec11.txt#L104) It unlocks with the base (base level 2), and every base can build its own.
 - [ ] [GF-083](reference/lucas_dec11.txt#L105) All cosmetics live at the Locker and nowhere else: Lumi, Glim, the robots and the rockets.
 - [ ] [GF-084](reference/lucas_dec11.txt#L106) It combines cosmetics and the character builder, with a selector for which robot you're editing.
 - [x] [GF-085](reference/lucas_dec11.txt#L107) Robot looks are designed per robot type or job, and every robot of that type wears it, including new ones (for example, all planting robots green).
@@ -335,7 +340,7 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 
 #### Photo mode
 
-- [ ] [GF-102](reference/lucas_dec11.txt#L128) Photo mode comes with a camera-robot build (Blink), unlocked early-ish but needing a good amount of Parts. No photo mode before it.
+- [x] [GF-102](reference/lucas_dec11.txt#L128) Photo mode comes with a camera-robot build (Blink), unlocked early-ish but needing a good amount of Parts. No photo mode before it.
 
 ### Collectibles, CDs, music and sound
 
