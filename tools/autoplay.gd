@@ -628,26 +628,40 @@ func _do_shard(p: Patch) -> bool:
 
 
 var _pet_t: float = 0.0
+var _pet_log_t: float = -999.0
 
 
 ## [wild] Pet a stray cat once (the "Pet a stray cat" goal), like a person would when one is near.
 func _do_pet(p: Patch) -> bool:
-	if float(GameState.stats.get("cats_petted", 0.0)) >= 1.0 or _pet_t > 30.0 or not p.carried.is_empty():
+	# [todo-guide] While the card asks for it ("Pet a stray cat"), look further and keep at it: on a
+	# return to Verdance the bot sat 15+ min on that card (no cat within 15 m, 30 s cap).
+	var asked: bool = _card_key() == "cats_petted"
+	if float(GameState.stats.get("cats_petted", 0.0)) >= 1.0 or (_pet_t > 30.0 and not asked) or not p.carried.is_empty():
 		return false
 	var fa: Fauna = world.get("fauna") as Fauna
 	if fa == null:
 		return false
+	var reach: float = 150.0 if asked else 15.0
 	var best: Fauna.Animal = null
 	for a: Fauna.Animal in fa.animals:
-		if a.kind == "cat" and a.state != Fauna.St.LEAVE and a.pos.distance_to(p.global_position) < 15.0:
-			if best == null or a.pos.distance_to(p.global_position) < best.pos.distance_to(p.global_position):
+		if a.kind == "cat" and a.state != Fauna.St.LEAVE and fa._w(a.pos).distance_to(p.global_position) < reach:
+			if best == null or fa._w(a.pos).distance_to(p.global_position) < fa._w(best.pos).distance_to(p.global_position):
 				best = a
 	if best == null:
+		if asked and _now() - _pet_log_t > 120.0:
+			_pet_log_t = _now()
+			var n: int = 0
+			var near: float = INF
+			for a: Fauna.Animal in fa.animals:
+				if a.kind == "cat":
+					n += 1
+					near = minf(near, fa._w(a.pos).distance_to(p.global_position))
+			print("[pet] %.1f min  the card asks for a cat: %d cats, nearest %.0f m" % [_now() / 60.0, n, near])
 		return false
 	_pet_t += _dt
 	_set_task("pet")
-	_go(p, best.pos, 1.0)
-	if best.pos.distance_to(p.global_position) < 1.6 and _cooldown <= 0.0 and p.nearest_loose_cube() == null:
+	_go(p, fa._w(best.pos), 1.0)  # [todo-guide] Fauna is hub-local on the globe
+	if fa._w(best.pos).distance_to(p.global_position) < 1.6 and _cooldown <= 0.0 and p.nearest_loose_cube() == null:
 		_interact = true
 		_cooldown = 1.0
 	return true
@@ -1168,6 +1182,8 @@ func _planet_line() -> String:
 var _hop_state: int = 0  # 0 home, 1 flying out, 2 at the far hub, 3 flying back, [journey] 4 walking out, 5 at the far hub saving for the rocket
 var _hop_t: float = 0.0
 var _exit_done: bool = false
+var _exit_t: float = 0.0
+var _exit_from: int = -1  # [todo-guide] the planet the bot launched off; landing on another reopens the arc
 var _hop_to: int = -1
 var _walk_path: Array[Vector3] = []  # [journey] a way round, as WalkJourney finds one when the bot snags
 var _walk_best: float = INF
@@ -1187,6 +1203,10 @@ func _far_restored(os_: OrbitSites) -> int:
 ## Returns true while the bot should stand still (in flight, or looking round the far hub).
 func _arc(p: Patch) -> bool:
 	var os_: OrbitSites = OrbitSites.of(world)
+	if _exit_done and Homeward.current_planet() != _exit_from:
+		_exit_done = false  # [todo-guide] landed on the next planet: its own route plays on
+	elif _exit_done and _exit_from > 0 and _now() - _exit_t > 60.0 and not bool(world.get("launching")):
+		_exit_done = false  # the lift-off refused (OrbitSites.launch_planet): walk to the rocket, try again
 	if os_ == null or os_.sm == null or _exit_done:
 		return _exit_done
 	if os_.hop.flying or bool(world.get("launching")):
@@ -1444,16 +1464,25 @@ func _arc(p: Patch) -> bool:
 			_stopping = true
 			_stop_run("ending played (one planet)")
 			return true
-	if str(d.get("key", "")) in LAND_KEYS and Homeward.drive() >= 5 and SystemMap.launch_blocker(world, 1) != "" and not DevHooks.has("past-exit"):
+	var nk: int = maxi(1, Homeward.current_planet() + 1)  # [todo-guide] Ochre's card says "Fly to Tidewell"
+	if str(d.get("key", "")) in LAND_KEYS and Homeward.drive() >= 5 and SystemMap.launch_blocker(world, nk) != "" and not DevHooks.has("past-exit"):
 		# [v6pace] The drive is the planet's leave point. If the launch itself stays blocked (the next
 		# planet's reach, the rocket's state), say why and end the pacing run with its report.
 		if _now() - float(_report.get("drive_5_s", _now())) > 120.0:
-			print("[arc] %.1f min  launch blocked after the drive: %s" % [_now() / 60.0, SystemMap.launch_blocker(world, 1)])
+			print("[arc] %.1f min  launch blocked after the drive: %s" % [_now() / 60.0, SystemMap.launch_blocker(world, nk)])
 			_stopping = true
 			_stop_run("drive-built")
 			return true
-	if str(d.get("key", "")) in LAND_KEYS and Homeward.drive() >= 5 and SystemMap.launch_blocker(world, 1) == "":
+	if str(d.get("key", "")) in LAND_KEYS and Homeward.drive() >= 5 and nk < Homeward.planets().size() and SystemMap.launch_blocker(world, nk) == "":
+		if nk > 1 and DevHooks.has("past-exit"):  # a player boards at the rocket (the card's beam): go there first
+			var rs: Variant = os_.purpose.goal_target("rocket") if os_.purpose else null
+			if rs is Vector3 and p.global_position.distance_to(rs) > 4.0 and _task_t < 90.0:
+				_set_task("to_rocket")
+				_go(p, rs, 2.0)
+				return true
 		_exit_done = true
+		_exit_t = _now()
+		_exit_from = Homeward.current_planet()
 		_mark("planet_exit_s")
 		print("[arc] %.1f min  PLANET EXIT: launch onward  %s  earned=%.0f" % [_now() / 60.0, _planet_line(),
 			BigNum.from_serialized(GameState.stats.get("cubes_earned_total", [0.0, 0])).to_float()])
@@ -1461,7 +1490,7 @@ func _arc(p: Patch) -> bool:
 			_stopping = true
 			_stop_run("planet-exit")
 		else:
-			HomewardDirector.launch_planet(world, 1)
+			HomewardDirector.launch_planet(world, nk)
 		return true
 	return false
 
@@ -2199,6 +2228,12 @@ func _next_robot() -> String:
 	# Nearly all land junk gone: no more cleaners or haulers (the lake still wants a Skimmer).
 	var late: bool = _land_left_frac() < 0.12
 	var saving: bool = not _hub_need().is_empty() and not _hub_mats_short()
+	# [todo-guide] The card names a robot (Tidewell's "Build a Dredger"): that one first. The bot
+	# only knew Verdance's types and sat on the card for 15+ min, spending on others.
+	var ob_r: Objectives = world.get("objectives") as Objectives
+	var card_r: Dictionary = ob_r.current() if ob_r else {}
+	if str(card_r.get("type", "")) == "robot" and not (str(card_r.get("key", "")) in ["", "any"]):
+		order.append(str(card_r["key"]))
 	if AutoplayCampaign.frontier_kid(world) == "sunken_city" and _lake_dirty() and fleet.count("skimmer") < 14:
 		order.append("skimmer")  # [beat] the flooded city is skimmed, not scooped
 	if seeds_on and _drips() < maxi(1, gardens):

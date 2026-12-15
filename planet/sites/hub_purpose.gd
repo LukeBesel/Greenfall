@@ -712,6 +712,10 @@ func _card_says_it() -> bool:
 	var def: Dictionary = ob.current()
 	if def.has("_ending") or str(def.get("key", "")) in ["hubs_woken", "hubs_seen"]:
 		return true
+	# [guide] After the planet's 25% the card says "Fly to <next planet>" (or the drive for it).
+	# An optional town's own panel beside it was two cards at once (FAULT cards, Ochre).
+	if str(def.get("id", "")) in ["next_planet", "next_drive", "planet_keep"]:
+		return true
 	# On Ochre this trip is optional while the survey fills. Juno names
 	# the next reward and the objective keeps the flight advice available.
 	if def.get("id") in ["ochre_power", "ochre_exit"] and HubPlan.woken(site) and not HubPlan.at_limit(planet):
