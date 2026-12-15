@@ -16,6 +16,7 @@ extends Node3D
 ## cells (1 seed each); water (Drip) waters planted cells; skim (Skimmer) waits for lake junk.
 
 signal cell_cleaned(cell: int)
+signal area_finished(count: int)
 signal cell_worked(cell: int)
 signal bale_cashed(value: float)
 signal hub_bale_cashed(hub: int, value: float)
@@ -55,6 +56,7 @@ var units: Array[Dictionary] = []
 var bales: Array[Dictionary] = []  # {id, cell, value, claimed}
 ## Painted Command zones: role -> {cell: true}. Empty = the whole hub region.
 var zones: Dictionary = {}
+var _pending_area: Dictionary = {}  # Only real work should trigger a completion cue.
 var cashed: float = 0.0
 var depots: Dictionary = {}  # hub cell -> depot cell
 ## Exact drop-off points (unit directions) per hub cell, e.g. the Depot's spot on the start pad.
@@ -1533,18 +1535,108 @@ func set_zone_cell(role: String, cell: int, on: bool) -> void:
 	if not zones.has(role):
 		zones[role] = {}
 	if on:
+		if role == "clean" and cells != null and cells.is_dirty(cell):
+			_pending_area[cell] = true
+			for u: Dictionary in units:
+				if u.has("sweep_near") and nearest_hub(grid.centers[cell]) == int(u.hub):
+					u.erase("sweep_near")
 		(zones[role] as Dictionary)[cell] = true
 		if not _paint_added.has(role):
 			_paint_added[role] = {}
 		_paint_added[role][cell] = true
 	else:
 		(zones[role] as Dictionary).erase(cell)
+		if role == "clean":
+			_pending_area.erase(cell)
+
+
+## [zones-clear] Is painted cell `c` finished for `role`? Past its stage, not merely "no work yet":
+## a water zone painted on ground still being planted (or a plant zone on junk) keeps its paint
+## until that ground reaches the role's step and the robot has done it.
+func zone_cell_done(role: String, c: int) -> bool:
+	var s: int = cells.state[c]
+	match role:
+		"plant":
+			return s >= 2 or (s == 1 and cells.has_flag(c, SphereCells.F_SITE))  # lakes (5) are never planted
+		"water":
+			return s >= 3 or cells.has_flag(c, SphereCells.F_SITE)
+		"skim":
+			return not water_dirty(c)
+	return not cells.is_dirty(c)
+
+
+## Keep clean connectors in the order until its last edge-connected
+## neighbour finishes. The overlay can show their restored borders meanwhile.
+func _completed_patch(seed: int, z: Dictionary, seen: Dictionary) -> int:
+	if seen.has(seed) or not z.has(seed):
+		return 0
+	var patch: Array[int] = [seed]
+	seen[seed] = true
+	var done := true
+	var i := 0
+	while i < patch.size():
+		var cell := patch[i]
+		i += 1
+		if not zone_cell_done("clean", cell):
+			done = false
+		for nb: int in grid.neighbors(cell):
+			if z.has(nb) and not seen.has(nb):
+				seen[nb] = true
+				patch.append(nb)
+	if not done:
+		return 0
+	var worked := false
+	for cell: int in patch:
+		if _pending_area.erase(cell):
+			worked = true
+		z.erase(cell)
+		if _paint_added.has("clean"):
+			_paint_added["clean"].erase(cell)
+	if not worked:
+		return patch.size()
+	for u: Dictionary in units:
+		if u.role == "clean" and (int(u.job) in patch or (int(u.job) < 0 and unit_cell(u) in patch)):
+			u["sweep_near"] = true
+	_zone_hub.clear()
+	_assign_dirty = true
+	area_finished.emit(patch.size())
+	return patch.size()
+
+
+## [zones-clear] Drops finished cells from every painted zone and clears a zone once it is empty, so
+## Plant/Water robots (zone_strict) go back to work around their hub instead of sitting "zone done".
+## Returns how many cells were dropped. Runs about once a second from tick().
+func prune_zones() -> int:
+	if cells == null:
+		return 0
+	var dropped := 0
+	for role: String in zones.keys():
+		var z: Dictionary = zones[role]
+		var seen := {}
+		for c: int in z.keys():
+			if role == "clean" and c >= 0 and c < cells.state.size():
+				if not seen.has(c) and zone_cell_done(role, c):
+					dropped += _completed_patch(c, z, seen)
+				continue
+			if c >= 0 and c < cells.state.size() and zone_cell_done(role, c):
+				z.erase(c)
+				if _paint_added.has(role):
+					(_paint_added[role] as Dictionary).erase(c)
+				dropped += 1
+		if z.is_empty():
+			clear_zone(role)
+	if dropped > 0:
+		_zone_hub.clear()
+		_assign_dirty = true
+	return dropped
 
 
 func clear_zone(role: String) -> void:
 	_zone_hub.clear()  # [v6crew]
 	_assign_dirty = true  # [v8bot]
 	zones.erase(role)
+	if role == "clean":
+		_pending_area.clear()
 	_paint_added.erase(role)
 
 
@@ -1626,6 +1718,8 @@ func _assign_zones() -> void:
 		was[u["name"]] = is_called(u)
 		u["called"] = false
 		var r: String = str(u["role"])
+		if r == "clean" and u.has("sweep_near"):
+			continue
 		if not zones.has(r) or (zones[r] as Dictionary).is_empty():
 			continue
 		var k: String = "%s|%d" % [r, int(u["hub"])]
@@ -1711,6 +1805,7 @@ func tick(delta: float) -> void:
 		for u: Dictionary in units:
 			if not short_haul.has(int(u["hub"])):
 				short_haul[int(u["hub"])] = CrewTalk.needs_hauler(self, int(u["hub"]))
+		prune_zones()  # [zones-clear] finished paint drops out; an empty zone clears
 	if _assign_dirty and _t >= _assign_t:  # [v8bot]
 		_assign_t = _t + ASSIGN_EVERY_S
 		_assign_zones()
@@ -1947,7 +2042,17 @@ func _find_job(u: Dictionary) -> bool:
 	if role == "plant" and spend_seeds and not GameState.can_afford("seeds", BigNum.from_float(1.0)):
 		u["idle"] = "out of seeds"
 		return false
-	var c: int = claim_dirty(here, int(u["hub"]), rings, role, str(u["name"]), is_called(u))  # [v8bot] only called robots take the zone first
+	var c := -1
+	if role == "clean" and u.has("sweep_near"):
+		var nearby := {}
+		for nb: int in grid.cells_around(here, 2):
+			nearby[nb] = true
+		c = _claim_in(here, int(u.hub), region_m(), role, str(u.name), nearby, zone_for(role, int(u.hub)))
+		if c < 0:
+			u.erase("sweep_near")
+			_assign_dirty = true
+	if c < 0:
+		c = claim_dirty(here, int(u["hub"]), rings, role, str(u["name"]), is_called(u))
 	if c < 0:
 		if role in ["clean", "skim"] and float(u["hopper"]) > 0.0:
 			_drop_bale(u)  # nothing left: bale what it has so the haulers can take it
@@ -2411,6 +2516,10 @@ func _cell_done(u: Dictionary) -> void:
 
 
 func _finish_job(u: Dictionary) -> void:
+	if u.role == "clean" and zones.has("clean") and zones["clean"].has(int(u.job)):
+		_completed_patch(int(u.job), zones["clean"], {})
+		if zones["clean"].is_empty():
+			clear_zone("clean")
 	u.erase("brush_from")
 	release(int(u["job"]))
 	u["job"] = -1
@@ -3223,6 +3332,7 @@ func from_dict(d: Dictionary) -> void:
 			else:
 				e[str(k)] = float(hld[h][k])
 	zones.clear()  # [v3qa]
+	_pending_area.clear()
 	_zone_hub.clear()  # [v6crew]
 	_paint_added.clear()
 	zone_n.clear()  # [v8bot]
@@ -3235,5 +3345,9 @@ func from_dict(d: Dictionary) -> void:
 	for r: Variant in zd:
 		var z: Dictionary = {}
 		for c: Variant in zd[r]:
+			if cells != null and (int(c) < 0 or int(c) >= cells.state.size()):
+				continue
 			z[int(c)] = true
+			if str(r) == "clean" and cells != null and cells.is_dirty(int(c)):
+				_pending_area[int(c)] = true
 		zones[str(r)] = z

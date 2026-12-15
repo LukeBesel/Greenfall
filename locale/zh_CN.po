@@ -750,6 +750,10 @@ msgstr "自上次到访%s以来"
 msgid "Your robot cleaned a hex: %d / %d"
 msgstr "你的机器人清理了一个六角格：%d / %d"
 
+#: planet/orbit/orbit_crews.gd:300
+msgid "Area clean! Mark a new spot in Robot Command or let your crew keep going."
+msgstr "区域已清理！在机器人指挥界面标记新地点，或让小队继续工作。"
+
 #: planet/sites/far_yard.gd:125 ui/bench_bots.gd:482 ui/bench_bots.gd:484
 #: ui/objective_card.gd:483 ui/objective_card.gd:488 ui/objective_card.gd:503
 #: ui/objective_card.gd:518 data/workbench.json:tiers[0].name

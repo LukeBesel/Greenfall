@@ -296,6 +296,12 @@ func build_crew(so: Node) -> SphereCrew:
 	crew = SphereCrewDev.install(g, so.get("w"), patch, so.get("cam"), Callable(g, "write_cell"))
 	# Robot-cleaned hexes go through the player's flow (bonus, stats, milestones, hex levels via
 	# EventBus.hex_cleaned), quietly when Lumi can't see them.
+	crew.area_finished.connect(func(_count: int) -> void:
+		var line := tr("Area clean! Mark a new spot in Robot Command or let your crew keep going.")
+		if Glim.is_found():
+			Subtitles.say(line, "glim")
+		else:
+			EventBus.toast.emit(line, "story"))
 	crew.cell_cleaned.connect(func(c: int) -> void:
 		var lumi: Node3D = (so.get("w") as Node).get("patch")
 		var near: bool = lumi != null and lumi.global_position.distance_to((g.get("field") as SphereField).hex_center(c)) < 60.0

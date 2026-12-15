@@ -350,6 +350,8 @@ func _draw() -> void:
 		var zc: Color = ROLE_COL.get(str(r), Color.WHITE)
 		var sel: bool = str(r) == cmd.role
 		for c: int in zone:
+			if r == "clean" and crew.zone_cell_done("clean", c):
+				continue
 			if drawn > 900:
 				break
 			var poly: PackedVector2Array = _hex(cam, surf, c)

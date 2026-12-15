@@ -110,6 +110,8 @@ Only a fresh Verdance landing sets wend_local_route. Continue retains the origin
 
 **Audit integration after 41bc00c7.** Reviewed and adapted e7cd524c (yard obstacles) and e3bcbf17 (fauna). Added the replacement Telescope outside the prefab and a connected minimum of seven clean land cells, excluding yards and water. Species thresholds still apply. This is a local habitat rule, not a named district completion check. Six GUT scripts passed 70 tests and 1,529 assertions. The qa/codex-audit probe with the actual telescope spawned on a fresh Verdance run found both Fabricator and telescope solids inside steering obstacles without reload. Neither blocked the whole hex. Check actual route clearance, wildlife timing and performance on Mac.
 
+**Walk121 · Juno orders** Adapted Claude 3206ddc9. Plant and water orders release at their own stage. Each connected clean patch clears independently, announces once for actual work and sends its cleaner to adjacent work before normal dispatch. Six suites passed 175 tests with 2,336 assertions including stale replays and two disconnected patches. All six locale checks passed. Check the audible and visible cue on Mac, especially during other dialogue.
+
 ## How to verify a shared fix
 
 For each item, identify the affected family, trace the shared implementation and check for separate paths. Preserve intentional differences. Examples of coverage include

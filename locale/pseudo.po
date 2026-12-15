@@ -747,6 +747,10 @@ msgstr "[Šîñçé ýôûŕ ļàšţ vîšîţ ţô %s ~~~~~~]"
 msgid "Your robot cleaned a hex: %d / %d"
 msgstr "[Ýôûŕ ŕôbôţ çļéàñéð à ĥéx: %d / %d ~~~~~~~~~]"
 
+#: planet/orbit/orbit_crews.gd:300
+msgid "Area clean! Mark a new spot in Robot Command or let your crew keep going."
+msgstr "[Àŕéà çļéàñ! Màŕķ à ñéŵ šþôţ îñ Ŕôbôţ Çômmàñð ôŕ ļéţ ýôûŕ çŕéŵ ķééþ ĝôîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
 #: planet/sites/far_yard.gd:125 ui/bench_bots.gd:482 ui/bench_bots.gd:484
 #: ui/objective_card.gd:483 ui/objective_card.gd:488 ui/objective_card.gd:503
 #: ui/objective_card.gd:518 data/workbench.json:tiers[0].name
