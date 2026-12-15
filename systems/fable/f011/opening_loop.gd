@@ -22,7 +22,7 @@ const BillGuard := preload("res://systems/fable/f011/bill_guard.gd")
 const HOME := 100
 const STAGES: Array[String] = ["chest", "baler", "power", "tower", "juno", "bay", "hire", "hired"]
 ## Sources that may raise a balance. "setup" is the new game itself.
-const CREDIT_SOURCES: Array[String] = ["setup", "scoop", "dump", "sale", "story", "tick", "build", "buy", "dig"]
+const CREDIT_SOURCES: Array[String] = ["setup", "scoop", "dump", "sale", "story", "tick", "build", "buy", "dig", "haul"]
 
 var world: SliceWorld
 var field: SphereField
