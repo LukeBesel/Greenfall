@@ -9,6 +9,10 @@ var west_end: int
 var east_end: int
 var lanes: Dictionary = {}  # destination bank's end cell -> [entry, exit] unit directions
 var ramps: Dictionary = {}
+## [f035] destination bank's end cell -> [gate, entry, exit, run-out]. The gate lines a robot up with
+## its own lane before the stretch it drives without looking; the run-out carries it clear of the
+## railing ends and of the other lane's gate before it turns. `lanes` keeps its two deck points.
+var roads: Dictionary = {}
 var _radius: float
 var _deck_dir: Vector3
 var _deck_range_sq: float
@@ -48,8 +52,35 @@ func _init(grid: SphereGrid, home: int, site: Bellford) -> void:
 	for lane: Array in lanes.values():
 		for point: Vector3 in lane:
 			ramps[point] = true
+	_lay_roads(span, side.length())
 	var over: Array = lanes[east_end]
 	_deck_m = (grid.centers[west_end].angle_to(over[0]) + (over[0] as Vector3).angle_to(over[1]) + (over[1] as Vector3).angle_to(grid.centers[east_end])) * _radius
+
+
+## [f035] Measured with opposing streams on the real bridge (docs/fable/F035.md): 10 m back, 2.2 m
+## out to the robot's own side and a 6 m run-out gave no railing clips in 384 trips.
+const GATE_BACK_M: float = 10.0
+const GATE_SIDE_M: float = 2.2
+const RUN_OUT_M: float = 6.0
+
+
+func _lay_roads(span: BellfordBridge, lane_m: float) -> void:
+	var gate_w := span.to_global(Vector3(-GATE_BACK_M, 0.0, GATE_SIDE_M)).normalized()
+	var gate_e := span.to_global(Vector3(span.length + GATE_BACK_M, 0.0, -GATE_SIDE_M)).normalized()
+	var out_e := span.to_global(Vector3(span.length + RUN_OUT_M, 0.0, lane_m)).normalized()
+	var out_w := span.to_global(Vector3(-RUN_OUT_M, 0.0, -lane_m)).normalized()
+	roads[east_end] = [gate_w, lanes[east_end][0], lanes[east_end][1], out_e]
+	roads[west_end] = [gate_e, lanes[west_end][0], lanes[west_end][1], out_w]
+	# A robot must reach these exactly, like the deck points: pull_path stops at them and the
+	# crew's "close enough" rule skips them.
+	for point: Vector3 in [gate_w, gate_e, out_e, out_w]:
+		ramps[point] = true
+
+
+## The whole crossing towards `end_cell`'s bank, in driving order. A cell that is not a bridge
+## end has none.
+func road(end_cell: int) -> Array:
+	return roads.get(end_cell, [])
 
 
 func crosses(a: int, b: int) -> bool:
