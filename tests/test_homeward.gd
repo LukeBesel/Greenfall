@@ -994,6 +994,12 @@ func test_the_sprout_phrase_takes_the_last_blocks_reward_turn() -> void:
 	Homeward.state()["pct"] = {"verdance": 1.0}
 	Homeward.mark_beat(Homeward.GREEN_LOG)
 	var previous := [Audio.music_enabled, Settings.music_volume, Audio._turn_wait, Audio._turn_free_s, Audio._sting_last]
+	# An earlier suite can leave a song playing; while one plays the score's stingers stay quiet.
+	var deck: Node = Tunes.director()
+	var song: Dictionary = deck._slot[deck._main] if deck and not deck._slot.is_empty() else {}
+	var song_target: Variant = song.get("target", 0.0)
+	if not song.is_empty():
+		song["target"] = 0.0
 	Audio.music_enabled = true
 	Settings.music_volume = 0.8
 	Audio._turn_wait = {}
@@ -1009,6 +1015,8 @@ func test_the_sprout_phrase_takes_the_last_blocks_reward_turn() -> void:
 	Audio._turn_wait = previous[2]
 	Audio._turn_free_s = previous[3]
 	Audio._sting_last = previous[4]
+	if not song.is_empty():
+		song["target"] = song_target
 
 
 func test_verdance_keeps_the_flight_and_full_recovery_separate_across_continue() -> void:

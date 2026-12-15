@@ -814,7 +814,10 @@ static func pick_main_rule(pool: Array[String], recent: Array, rng: RandomNumber
 	var main_ok: bool = main in pool and last != main
 	if main_ok and (others.is_empty() or rng.randf() < share):
 		return main
-	return _weighted(others, recent, rng, w)
+	# Among the other songs the main theme is not one of the recent ones: the title's theme heard on
+	# Continue must not push the song just heard out of the "not again" window (walk_radio).
+	var recent_others: Array = recent.filter(func(x: Variant) -> bool: return str(x) != main)
+	return _weighted(others, recent_others, rng, w)
 
 
 ## The last song heard before now, skipping cinematic songs (the intro's score).
