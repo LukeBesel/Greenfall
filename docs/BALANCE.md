@@ -44,9 +44,8 @@ levels) and slower late, which is where the rocket tiers and the drive take over
 
 A woken far base keeps cleaning its own region while Lumi is at another hub
 (`planet/sites/base_keepers.gd`, `data/hub.json` `far_hub.keep`):
-cells per minute = `cells_per_min` (1.4) + `per_level` (0.5) x (base level - 1) + `per_robot` (0.2) x
-robots left there (15 Dec: was 2.0 / 0.3; the 15% gate came at 99 bot min, about 3.3 h of play,
-now about 117, near 4 h). Cells go centre-first, so on the next visit the town is visibly cleaner and the
+cells per minute = `cells_per_min` (4) + `per_level` (1) x (base level - 1) + `per_robot` (0.5) x
+robots left there. Cells go centre-first, so on the next visit the town is visibly cleaner and the
 arrival line says how much. The planet % on the HUD counts the land of every hub region (the ten
 towns' regions, about 8,000 land cells on Verdance: `far_hub.pct_over` "all_regions"), so it only
 ever goes up; the whole-globe share (open land between towns, the far hinterland) stays in
