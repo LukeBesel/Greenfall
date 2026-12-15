@@ -326,6 +326,8 @@ func drain() -> String:
 	var h := holders()
 	if int(h["paid"]) != 1:
 		return "never sold %s" % str(h)
+	if origin == "none":  # the caller made its own bale and checks its price
+		return ""
 	var price: float = (scale_paid + crew_paid)[0]
 	var raw := CREW_VALUE if origin == "crew" else LUMI_VALUE
 	var fair: Array[float] = [raw * yard.depot.sell_factor()]
