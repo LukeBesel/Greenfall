@@ -4,7 +4,7 @@ extends GutTest
 ##   - the goal card never cuts a line: every step's text, in every language, wraps and fits,
 ##   - a balance reads the same on the HUD, the card and the panels (one formatter, rounded down),
 ##   - a new install starts on High; a saved choice is kept,
-##   - the map's progress card: whole-number %, areas done, one row per base area.
+##   - the map's progress card: whole-number base %, precise planet %, one row per base area.
 
 const LOCALES: Array[String] = ["en", "de", "fr", "es", "pt_BR", "zh_CN", "ja", "pseudo"]
 ## The smallest logical screen: 720 px tall at the largest interface scale (150%).
@@ -181,7 +181,7 @@ func test_hud_and_card_show_the_same_cubes() -> void:
 	add_child_autofree(hud)
 	var chip := ObjectiveCard.CostChip.new("cubes")
 	add_child_autofree(chip)
-	for v: float in [0.4, 3.5, 12.0, 23.6, 23.4, 79.6, 150.2]:
+	for v: float in [0.4, 0.99999, 3.5, 12.0, 23.6, 23.4, 79.6, 79.99999, 80.0, 150.2]:
 		GameState.currencies["cubes"] = BigNum.from_float(v)
 		for f: int in 80:
 			hud._process(0.1)
@@ -192,6 +192,28 @@ func test_hud_and_card_show_the_same_cubes() -> void:
 		assert_eq(have, want, "card at %.1f" % v)
 		assert_eq(Currencies.have("cubes"), hud._count.text, "bench and panels at %.1f" % v)
 		assert_false(hud._count.text.contains("."), "whole cubes")
+
+
+func test_drive_chip_shows_the_exact_gap_when_compact_amounts_match() -> void:
+	var hud := CurrencyCluster.new()
+	add_child_autofree(hud)
+	var card := ObjectiveCard.new()
+	add_child_autofree(card)
+	var price := float(Homeward.drive_def(5).cost.cubes)
+	var due := Settings.fmt(BigNum.from_float(price))
+	card._price = {"cubes": price}
+	card._chips.visible = true
+	for balance: float in [price - 1234.5, price - 0.01, price]:
+		GameState.currencies["cubes"] = BigNum.from_float(balance)
+		hud._process(1.0)
+		assert_eq(hud._count.text, due, "the corner rounds both balances to the drive price")
+		card._fill_chips()
+		var chip := card._chips.get_child(0) as ObjectiveCard.CostChip
+		var expected := "%s / %s" % [due, due]
+		if balance < price:
+			expected = tr("need %s") % Currencies.exact_text(ceilf(price - balance))
+		assert_eq(chip._l.text, expected)
+		assert_string_contains(card.read()[2], "cubes " + expected)
 
 
 func test_card_follows_the_hud_while_coins_fly() -> void:
@@ -298,6 +320,8 @@ func test_progress_numbers_are_whole_and_add_up() -> void:
 
 func test_progress_card_fits_every_language_and_screen() -> void:
 	var names: Array[String] = ["Old Town", "Harbour Town", "Mill Town", "Verdance Base", "Station", "Greenhouse"]
+	var old_tower: Variant = GameState.flags.get("signal_tower")
+	GameState.flags["signal_tower"] = 4
 	for loc: String in LOCALES:
 		TranslationServer.set_locale(loc)
 		var g := GlobeView.new()
@@ -312,13 +336,15 @@ func test_progress_card_fits_every_language_and_screen() -> void:
 		await get_tree().process_frame
 		await get_tree().process_frame
 		var rd: Dictionary = g.read_progress()
+		assert_string_contains(rd["planet"], SignalTower.signal_label(), "the map shows the current WREN signal")
 		assert_eq(int(rd["shown_rows"]), 6, "%s: six rows, the locked ones too" % loc)
-		# [v15qa] the card leads with the base Lumi is at; the planet's whole % stands under it, small
-		assert_true(str(rd["big"]).contains(str(int(rd["here_pct"]))), "%s: the big number is this base's whole %%: %s" % [loc, rd["big"]])
-		assert_false(str(rd["big"]).contains("."), "%s: no decimals: %s" % [loc, rd["big"]])
-		assert_true(str(rd["planet"]).contains(str(int(rd["pct"]))), "%s: the planet's whole %% is on the card: %s" % [loc, rd["planet"]])
-		assert_false(str(rd["planet"]).contains("."), "%s: no decimals there either: %s" % [loc, rd["planet"]])
-		assert_ne(str(rd["title"]), "", "%s: the card names the base" % loc)
+		# [GF-164] The big number is the planet's, in the HUD's digits; this base's whole % is on the
+		# line under it, beside the hexes left and the bases done.
+		assert_string_contains(rd["big"], "21.16%", "%s: 127 of 600 blocks, the HUD's digits: %s" % [loc, rd["big"]])
+		assert_string_contains(rd["sub"], TranslationServer.translate("%s: %s%% clean") % [areas[0]["name"], str(int(rd["here_pct"]))], "%s: this base's whole %% under it" % loc)
+		assert_string_contains(rd["sub"], TranslationServer.translate("%s hexes left") % "473", "%s: 600 - 127 hexes left" % loc)
+		assert_string_contains(rd["sub"], TranslationServer.translate("%d of %d bases clean") % [1, 6], "%s: the bases done" % loc)
+		assert_ne(str(rd["title"]), "", "%s: the card names the planet" % loc)
 		assert_false(g._resurvey.visible, "%s: no paid re-survey" % loc)
 		var card: Control = g._left_card
 		var sz: Vector2 = card.get_combined_minimum_size()
@@ -330,6 +356,10 @@ func test_progress_card_fits_every_language_and_screen() -> void:
 				assert_eq(lb.get_visible_line_count(), lb.get_line_count(), "%s: '%s' shows in full" % [loc, lb.text])
 				assert_ne(lb.text_overrun_behavior, TextServer.OVERRUN_TRIM_ELLIPSIS, "%s: '%s' is never cut" % [loc, lb.text])
 		g._root.visible = false
+	if old_tower == null:
+		GameState.flags.erase("signal_tower")
+	else:
+		GameState.flags["signal_tower"] = old_tower
 
 
 # --- Critic 14: the card's picture is the thing the step points at ------------------------------
@@ -490,6 +520,70 @@ func test_map_root_mouse_turns_the_globe_and_not_from_the_card() -> void:
 	g.is_open = false
 
 
+## A mouse event as the OS sends it, headless: Input keeps the button state (the map lets go when
+## Input says the button is up) and the viewport's GUI gets the event (no window to dispatch it).
+func _mouse(ev: InputEvent) -> void:
+	Input.parse_input_event(ev)
+	Input.flush_buffered_events()
+	get_viewport().push_input(ev, true)
+
+
+## [GF-165] The same drag sent through the viewport's input (as a real mouse would): the GUI hands
+## it to the map's root, not a card, and the drawn globe turns (the pivot's basis, not only the number).
+func test_map_drag_through_the_window_turns_the_drawn_globe() -> void:
+	var g := GlobeView.new()
+	g.areas_fn = func() -> Array: return _areas()
+	g.planet = PlanetData.new()
+	add_child_autofree(g)
+	var gut_layer := get_tree().root.find_child("GutLayer", true, false) as CanvasLayer
+	if gut_layer:  # GUT's own output panel (layer 128) lies over the window: out of the way meanwhile
+		gut_layer.visible = false
+	g._root.visible = true
+	g.is_open = true
+	g._refresh_text()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var at: Vector2 = Vector2(g._root.size.x * 0.75, g._root.size.y * 0.7)
+	assert_false(g._on_ui(at), "the spot is on the globe, off the cards")
+	var b0: Basis = g._pivot.basis
+	var y0: float = g._yaw
+	var press := InputEventMouseButton.new()
+	press.button_index = MOUSE_BUTTON_LEFT
+	press.pressed = true
+	press.button_mask = MOUSE_BUTTON_MASK_LEFT
+	press.position = at
+	press.global_position = at
+	var hv := InputEventMouseMotion.new()
+	hv.position = at
+	hv.global_position = at
+	_mouse(hv)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var hc: Control = get_viewport().gui_get_hovered_control()
+	assert_true(hc != null and (hc == g._root or g._root.is_ancestor_of(hc)), "the pointer is over the map, not a card")
+	_mouse(press)
+	await get_tree().process_frame
+	assert_true(g._drag, "the press on the globe takes hold of it")
+	for i: int in 4:
+		var mv := InputEventMouseMotion.new()
+		mv.position = at + Vector2(20.0 * (i + 1), 0)
+		mv.global_position = mv.position
+		mv.relative = Vector2(20, 0)
+		mv.button_mask = MOUSE_BUTTON_MASK_LEFT
+		_mouse(mv)
+		await get_tree().process_frame
+	assert_gt(g._yaw, y0 + 0.01, "the drag turned the globe")
+	assert_false(g._pivot.basis.is_equal_approx(b0), "and the drawn globe turned with it")
+	var up := press.duplicate() as InputEventMouseButton
+	up.pressed = false
+	up.button_mask = 0
+	_mouse(up)
+	assert_false(g._drag, "letting go lets go")
+	g.is_open = false
+	if gut_layer:
+		gut_layer.visible = true
+
+
 # --- the map's globe names only what the list names ---------------------------------------------
 
 ## The map's list shows a base Lumi has not found as a locked "?". The globe must not write that
@@ -525,3 +619,14 @@ func test_the_chest_meter_shows_whole_units() -> void:
 	assert_eq(Hotbar.chest_text(12.0, 12.0), "12 / 12")
 	assert_eq(Hotbar.chest_text(0.3 * 40.0, 17.0), "12 / 17", "float residue does not drop a unit")
 	assert_false(Hotbar.chest_text(7.4, 12.0).contains("."), "no fraction of a piece of trash")
+
+
+func test_chest_counter_crosses_the_limit_with_the_last_reserved_piece() -> void:
+	for cap: float in [12.0, 45.36, 50.76, 137.4]:
+		for gap: float in [0.4, 0.00001, 0.0, -0.01, -2.5]:
+			var chest := Compartment.new()
+			chest.add("metal", cap - 1.0)
+			chest.reserve(1.0 - gap)
+			var meter := Hotbar.chest_text(chest.reserved_fill(), cap).split(" / ")
+			assert_eq(int(meter[1]), roundi(cap))
+			assert_eq(int(meter[0]) < int(meter[1]), chest.can_accept(cap), "capacity %s gap %s" % [cap, gap])

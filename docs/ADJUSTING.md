@@ -10,6 +10,7 @@ Everything about a planet's hubs is in `data/planets.json`, under the planet's i
 |---|---|
 | How many hubs are the main path (the rest are extras) | `hub_defaults.main_path` |
 | Hexes to clean at a far hub before its landmark can be woken | `hub_defaults.clean_hexes`, or that hub's own `chain` |
+| First cleanup before building the crew | `hub_defaults.clean_before_crew`. Split the first cleanup at this many hexes, then finish the original total after the first robot. Omit to keep the full cleanup first. |
 | Outposts to repair first | `hub_defaults.outposts`, or `{"do": "outposts", "count": N}` in a hub's `chain` |
 | When a woken hub rises to level 3, 4, 5 (share of its region clean) | `hub_defaults.level_at` |
 | A hub's name, the picker's "why go" line, its arrival line | `hubs[].name`, `desc`, `hint` |
@@ -238,41 +239,44 @@ green, to look at an early stage. Test: `tests/test_flora_kit.gd`.
 
 ## Pacing, prices and gates (v6pace)
 
-Measure after a change: `flock /tmp/gf-autoplay.lock godot --headless --path . -- --fresh --orbit --autoplay --time-scale=8 --quit-after=2700`
-prints a `[card]` line per objective step and an `[arc]` line per hub, rocket tier and the exit
-(bot minutes; a person takes about twice as long). Tests that pin these numbers: `tests/test_v6pace.gd`.
-Then `python3 tools/cadence.py screenshots/autoplay_report.json run.log` for the arc, cubes per minute,
-reward gaps and card waits; targets and the last measured run are in `docs/BALANCE.md`.
+After a change, `flock /tmp/gf-autoplay.lock godot --headless --path . -- --fresh --orbit --autoplay --time-scale=8 --quit-after=2700`
+prints a `[card]` line per objective step and an `[arc]` line per hub, rocket tier and exit.
+Use `python3 tools/cadence.py screenshots/autoplay_report.json run.log` for the arc, cubes per minute,
+reward gaps and card waits. These times describe automated play. See [PACING](PACING.md) for the
+current targets, shorter GUT checks and timing a fresh player run.
 
 | What | File and key | Now | Effect |
 |---|---|---|---|
-| When the rocket appears | `data/hub.json` `rocket.level`, `rocket.build`; the build's price in `data/camp.json` `builds.shuttle.cost` | level 1, build `shuttle`: 2,000 cubes, 100 Parts | No rocket stands on the pad until the player builds the Shuttle (workbench, Build tab). It is listed when the story step `shuttle` starts (`data/objectives.json`: WREN says why to fly on). The first big save of the game: raise it and the first flight comes later. |
-| What comes before the first flight | `data/objectives.json` steps between `seed` and `hub_fly_2` | a second robot, the Haul Bug, 10 clean hexes, the map, base level 2, the Shuttle | Move, add or drop lines. Measured (autoplay, 17 Nov): first robot 10 bot minutes, base level 2 at 29, shuttle at 44 with a 3,000 price (now 2,000); about twice that for a person. |
+| When the rocket appears | `data/camp.json` `builds.shuttle.cost` and `data/planets.json` Garden Row `gift` | 2,000 cubes, 100 Parts | Waking Garden Row pays for the first rocket at its marked pad. Keep the gift large enough for the launch. |
+| What comes before the first flight | `data/objectives.json` steps through `shuttle` | Two Scoopies, 10 clean hexes, a Haul Bug, home base level 2 and Garden Row awake | Lumi walks to Garden Row and builds a rocket there. Home crews should be selling bales during the walk. |
 | When the Haul Bug's plans arrive | `data/research.json` `story_unlocks[haul_rig].when` | 7 min after the first robot, 4 clean hexes | It must come before the Shuttle step so cubes come in by themselves at base 1. |
 | Single far-hub prices | `data/hub.json` `far_hub.cost_override` (step number as the key, e.g. `"2": {"cubes": 8000}`) | hub 6 (`"4"`): 200K cubes, 60 Parts | Replaces one step of the curve without moving the others. |
-| The whole planet's speed | `data/hub.json` `far_hub.pace` | 2.0 | Every sale pays 1/pace: 1.25 makes each cube step about 25% longer, 0.8 about 20% shorter. The first knob to turn after a playtest. |
-| Woken bases clean while Lumi is away | `data/hub.json` `far_hub.keep` | 4 cells/min + 1 per base level above 1 + 0.5 per robot there | The main lever on the planet % at the leave point. `home: true` lets the start hub do it too. |
+| The whole planet's speed | `data/hub.json` `far_hub.pace` | 3.2 | Every sale pays 1/pace before regional bonuses. Test buying a second upgrade and saving for a robot after a change. |
+| Woken bases clean while Lumi is away | `data/hub.json` `far_hub.keep` | Default 2 cells/min + 0.5 per base level above 1 + 0.3 per robot | Verdance has its own rates below. Set `home` to true to include the starting hub. |
 | What the planet % counts | `data/hub.json` `far_hub.pct_over` | `all_regions` | `all_regions`: every hub region's land (only goes up). `built_regions`: only the woken hubs' regions (drops at each wake). |
 | Far hub price curve | `data/hub.json` `far_hub.cost_base`, `far_hub.cost_growth` | 600 cubes x 4.0 per hub (Parts 30 x 1.4) | Price of hub n = base x growth^n, rounded to two digits: 600, 2.4K, 9.6K, 38K (then hub 6 by override). One number moves the whole ladder. |
 | Income per restored hub | `data/hub.json` `far_hub.sell_growth` | 3.5 | Every sale (scale, robot bales, trash bin) is multiplied by this for each far hub restored. Raise it and hubs come faster; lower it and each hub takes longer. |
 | Level of a restored far hub | `data/hub.json` `far_hub.level` | 2 | What a woken hub counts as. |
-| Per-planet overrides | `data/homeward.json` `planets[k].far_hub` | none | Any `far_hub` key, for that planet only. |
+| Verdance's extra cleanup while away | `data/homeward.json` `planets[0].far_hub.keep` | 1.4 cells/min + 0.5 per base level above 1 + 0.6 per robot | A level 2 remote yard with two robots clears 3.1 cells/min in addition to crew work. Check other planets separately. |
 | How many hubs a rocket tier reaches | `data/rockets.json` `tiers[].hubs` | Mk I 3, Mk II 5, Mk III all | Hubs kept restored, the start hub included. |
 | Rocket tier prices | `data/rockets.json` `tiers[].cost` | Mk II 8K, Mk III 100K, Mk IV 2.5M | Mk IV (warp) is not needed to leave. |
-| When Lumi may leave a planet | `data/homeward.json` `planets[k].leave.hubs`, `.hub_level`, `.pct_opens` | Verdance: 6 hubs at level 2, `pct_opens` false | Opens the system map and the drive. Not tied to the planet's clean %. With `pct_opens` false the drive's `requires_planet_pct` (the Bloom Core %) no longer opens it too, so the story order can't invert. |
-| What WREN says then | `data/homeward.json` `planets[k].leave.toast` | "Six stations awake, Lumi. Their robots can look after Verdance now." | Said once, before the exit lines in `data/story_reasons.json` `exit.system_open`. |
-| The drive that leaves Verdance | `data/homeward.json` `drive[0].cost` | 500K cubes, 300 Parts | The biggest price of the planet. |
-| Base level prices (start hub) | `data/hub.json` `levels[].cost` | 1,500 / 9,000 / 60,000 / 250,000 (Parts 150 / 350 / 140 / 60) | Level 2 and 3 are story steps. 4 and 5 are optional, but they lift income a lot: cheap ones made the last hub and the drive come within minutes. |
+| When Lumi may leave a planet | `data/homeward.json` `planets[k].leave.pct`, `drive[].requires_planet_pct` | Verdance 15%, Ochre through Rime 25% | Check the goals, map and exit dialogue together. Aim for six working yards over 3½–5 active hours on Verdance. |
+| What WREN says then | `data/homeward.json` `planets[k].leave.toast` | "Your robots can look after Verdance now, Lumi. The next world is open." | Said once before the exit lines. |
+| The drive that leaves Verdance | `data/homeward.json` `drive[0].cost` | 1,200,000 cubes, 300 Parts | Run `tests/test_launch_affordability.gd` after a change. |
+| Cold and heat protection | `data/upgrades.json` `heater` and `air_conditioner` | `chart_levels` sets the planet and its optional first `wake` requirement for each level. Resistance rises to 65%, then 100%. | `travels` keeps the best level across visits. Change the base cost and growth to tune local prices. Run `tests/test_climate_upgrades.gd`. |
+| Base level prices (start hub) | `data/hub.json` `levels[].cost` | 1,500 / 9,000 / 60,000 / 150,000 (Parts 80 / 350 / 140 / 60) | Upgrading before launch costs drive savings but also increases sale income. |
 | Order of the card's steps | `data/objectives.json` (story), then `data/goals.json` `goals` in file order | | The card shows the first unfinished one. Move a line to move the step. |
 | A goal's own "why" line | `data/goals.json` goal `desc` | only on "Fly to another planet" | Shown instead of "Reward: ...". The hub, wake and rocket steps carry none: their why is in `data/story_reasons.json` (card and WREN). |
-| The first robot's price | `data/robots.json` `scoopie.cost`, `.parts` | 220 cubes, 40 Parts (each next one x1.35 cubes, x1.2 Parts) | The Bot Bay's kit covers the Parts (below), so the first robot never waits on lucky salvage. Cubes come in at only 25-60 a minute at that point, so every 100 cubes here is 2-4 bot minutes on the first robot. |
-| The Bot Bay and its robot kit | `data/workbench.json` `tiers[1].cost`, `.grants` (the machine: `data/camp.json` `builds.bot_bay`) | 300 cubes, 45 Parts, after 1 clean hex; brings 40 Parts | The Bot Bay is a machine of its own (Build tab, `systems/camp/bot_bay.gd`), kept in the workbench tier list for its price and conditions. `grants`: currencies a tier brings with it. |
-| Early Parts prices | `data/camp.json` `builds.glim/generator/lamps.cost.parts`, `data/workbench.json` `tiers[1].cost.parts` | Glim 25, generator 15, lamps 25, Bot Bay 45 | At 5-20 these were always already covered. With finds paying half (below) the Bot Bay and the Haul Bug wait a little on Parts, and base level 2 (150 Parts) is mostly a Parts save. |
+| First choice after baling | `data/upgrades.json` `first_cost` | Carry Stack I 8 cubes, Bale Pressure I 10 | A first-level price leaves later prices on the original curve. Each level rounds up, including bulk purchases. In `data/goals.json` keep `bale_1` ahead of `baler_1` so the first sales matter before their rewards arrive. |
+| Allowance for a final scoop | `data/patch.json` `cube.overfill_grace`, `cube.overfill_grace_max` | 9% of capacity up to 1.53 units | Protects one final bite at Chest Size I. Only a 90–100% fill earns the perfect bonus. Keep the first allowance at least as large as the last bite from `SphereField.bite`. |
+| The first robot's price | `data/robots.json` `scoopie.cost`, `.parts`, `cost_growth`, `parts_growth` | 150 cubes, 30 Parts | Each additional Scoopie costs 1.35× as many cubes and 1.2× as many Parts. Round both prices up after scaling. |
+| The Bot Bay and its robot kit | `data/workbench.json` `tiers[1].cost`, `.grants` | 180 cubes, 35 Parts after Signal Tower I and one clean hex | The first Bot Bay grants 150 cubes and 40 Parts once. Keep the kit large enough for the first Scoopie even if building the Bay empties the wallet. |
+| Early Parts prices | `data/camp.json` `builds.glim/generator/lamps.cost.parts`, `data/workbench.json` `tiers[1].cost.parts` | Juno 25, generator 15, lamps 25, Bot Bay 35 | Run `tests/test_opening_pace.gd` to compare the direct route with buying the generator before the first Scoopie. |
 | What a buried find pays | `data/parts.json` `rarities[].parts` | 5 / 12 / 30 / 75 / 200 (was 10 / 25 / 60 / 150 / 450) | The main early source of Parts (the detector's digs). Raise them and Parts stop mattering again. |
 | How fast robot bales are sold | `data/robots.json` `haulbug.stats.carry`, `.speed` | 6 bales a trip, 3.6 m/s | One Haul Bug should keep up with about three Scoopies: they clean 150-250 m out, so a trip is long. `--bale-watch` prints `base 1: N waiting` every 30 s. |
 | Length of the day | `data/solar_system.json` `globe_day` (a planet's own `globe_day` block overrides keys) | turn 36 min, day speed 0.7, night speed 1.9, start 0.32 | A full cycle is turn x (0.52 / day speed + 0.48 / night speed) = 35.8 min: 26.7 day, 9.1 night. First dusk (0.76 - start) x turn / day speed = 22.6 min after landing. `night_lift_found` (0.85): how bright nights stay once Glim is found. |
 | How rare looks are | `data/designs.json` `unlock` targets; `data/robot_parts.json` `salvage.clover_one_in` | Bolt 600 bales or 15 robots; clover 1 in 120 finds | Nothing unlocks or drops before a Locker stands (`LockerCabinet.owned()`). |
-| Hexes to clean at a station before its wake | `data/planets.json` `verdance.hub_defaults.clean_hexes` (a hub's own `chain` wins) | 4 (Gantry Works: 4 and an outpost) | Measured by the bot doing each chain: about 4-11 bot minutes a station. |
+| Hexes to clean at a station before its wake | `data/planets.json` `verdance.hub_defaults.clean_hexes`, `clean_before_crew` | Clean 1, build the bench, Bot Bay and robot, then reach 4 total | Each local clear counts once, even when a save already has 4. Gantry Works also needs its outpost. |
 | Goal rewards | `data/goals.json` goal `reward` | | Paid when the step completes. |
 
 ## How Lumi moves (v6feel)
@@ -408,11 +412,6 @@ After changing `height_m`, rerun `godot --headless --path . -- --fresh --orbit -
 ## The start area round base 1 (v8hex)
 `data/start_area.json` controls the start area round Verdance's Landing Yard. `radius_m` (50) is how far from the yard centre hexes hold only junk Lumi lifts with the starter scoop and no big thing stands (no wreck, drum, barrel, crate stack or landfill debris); `junk_look` is the list of words in prop names the audit treats as junk-looking. `leftover_from` (0.8) is how cleaned a hex must be before leftover pieces that are hidden (under or inside something) or out of reach stop counting and the hex clears; `heal_from` (0.9) is how cleaned a saved start-area hex must be to heal once on load; `greenhouse_half` is the First Seed greenhouse's junk-free ground (half x, z in metres).
 Check a change with `godot --headless --path . -- --fresh --orbit --no-intro --hex-audit --hex-audit-quit` (exit 1 lists stuck hexes and big things; add `--seed=N` for other seeds, `--hex-audit-hubs` for the other hubs, `--hex-audit-all` for every hex). Test: `tests/test_hex_leftovers.gd`.
-
-## Seed of the Week on or off (v6screens)
-
-`data/weekly.json` `"enabled"` is the one switch. It is `false`: the mode does not work on the round world yet (the week's seed is ignored and a resumed run has no robots), so its Keepsakes tab, its two Garden Mode decorations and its two achievements in the Codex are hidden, and Pause shows no Keepsakes button until a radio, an album or a nursery exists.
-Set it to `true` to bring all of it back. To look at it while it is off, run with `--extras=weekly` or `--weekly`. Test: `tests/test_extras.gd` (`test_weekly_off_hides_every_way_in`).
 
 ## Which planets are open in this release (v7play)
 

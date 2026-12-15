@@ -90,3 +90,13 @@ func test_every_planet_sky_file_names_real_uniforms() -> void:
 		assert_false(sky.is_empty(), "data/globe_skies/%s.json parses" % id)
 		for k: String in sky.get("shader", {}):
 			assert_true(names.has(k.trim_suffix("_clean")), "%s: %s is a sky uniform" % [id, k])
+
+
+func test_verdance_reuses_the_bank_texture_between_visits() -> void:
+	_setup(0.249)
+	_sd._load_planet_sky("verdance")
+	var tex := _sd.sky_shader.get_shader_parameter("cloud_noise") as ImageTexture
+	assert_not_null(tex)
+	assert_eq(tex.get_size(), Vector2(256, 256))
+	assert_same(tex, SkyDirector._bank_texture())
+	assert_eq(tex.get_format(), Image.FORMAT_RG8)

@@ -136,6 +136,11 @@ job_walk_opening() {
 	run walk_opening -- --fresh --orbit --intro --walk-opening --save-dir=check_exit_open_$$
 }
 
+job_bale_spots() {
+	# A nearby bale remains reachable beside the bench and the Bay.
+	run bale_spots -- --fresh --orbit --no-intro --hop-skip --bale-spots=3 --save-dir=check_exit_bales_$$
+}
+
 job_walk_opening_spots() {
 	# [v9a] Two spots where the opening walk stopped, played alone with real keys: pressed against the
 	# lake's edge by the bin in every key direction Lumi moves or the way is all lake (he froze there),
@@ -401,6 +406,23 @@ job_home_rocket_save() {
 		grep "^\[home-rocket\] FAIL" screenshots/check_exit_home_rocket.log | head -10
 		fail=1
 	fi
+}
+
+job_walk_machines() {
+	# [machines2] Every machine screen with real keys and pad buttons (tools/walk_machines.gd): E opens it,
+	# the HUD hides, W is ignored, up/down/RB/LB, one buy per double press, a refusal says why, Esc /
+	# Tab / B close it, 20 quick opens leave nothing behind, a Quit and Continue keeps what was bought.
+	run walk_machines -- --fresh --orbit --no-intro --walk-machines --save-dir=check_exit_machines_$$
+}
+
+job_walk_menus_title() {
+	# [menus] The title, settings (every tab and row) and the pause menu with keys, d-pad, stick and
+	# mouse at three window sizes and two interface scales (tools/walk_menus.gd).
+	run walk_menus_title -- --menu --walk-menus --save-dir=check_exit_menus_$$
+}
+
+job_walk_menus_game() {
+	run walk_menus_game -- --fresh --orbit --no-intro --walk-menus --save-dir=check_exit_menusg_$$
 }
 
 job_quit15() {

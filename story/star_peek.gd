@@ -65,7 +65,7 @@ func start() -> void:
 		cam.environment = e
 	add_child(cam)
 	cam.global_position = eye
-	cam.look_at(target, Vector3.UP)
+	cam.look_at(target, scope.global_basis.y if scope else Vector3.UP)
 	_show_head(false)  # we are at the eyepiece: the tube itself must not fill the view
 	if world and world.get("hud") != null and world.hud:
 		world.hud.visible = false  # an uncluttered eyepiece
@@ -76,9 +76,7 @@ func start() -> void:
 	rect.set_anchors_preset(Control.PRESET_FULL_RECT)
 	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	mask = ShaderMaterial.new()
-	var sh := Shader.new()
-	sh.code = MASK_SHADER
-	mask.shader = sh
+	mask.shader = ShaderWarmup.shared_shader(MASK_SHADER)  # [stutter] one compile per session, warmed at load
 	rect.material = mask
 	_layer.add_child(rect)
 	cam.current = true
@@ -101,7 +99,8 @@ func eyepiece() -> Vector3:
 	if scope == null:
 		return Vector3(0, 1.4, 0)
 	var head: Node3D = scope.get_node_or_null("Anim")
-	return (head.global_position if head else scope.global_position + Vector3(0, 1.22, 0)) + Vector3(0, 0.12, 0)
+	var up := scope.global_basis.y.normalized()
+	return (head.global_position if head else scope.global_position + up * 1.22) + up * 0.12
 
 
 func close() -> void:

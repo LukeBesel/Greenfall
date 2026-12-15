@@ -80,8 +80,8 @@ func _process(delta: float) -> void:
 func _clear(i: int, n: int) -> int:
 	var sm: SiteManager = sites.sm
 	var so: SliceOrbit = sites.so
-	var crews: Variant = so.get("crews")
-	var field: Variant = so.globe.field if so.globe else null
+	var crews: OrbitCrews = so.crews
+	var field: SphereField = so.globe.field if so.globe else null
 	if crews == null or field == null:
 		return 0
 	var reg: PackedInt32Array = sm.regions[i]
@@ -94,12 +94,17 @@ func _clear(i: int, n: int) -> int:
 		var cell: int = reg[k]
 		looked += 1
 		k += 1
-		if sm.cells.state[cell] == 5 or sm.cells.has_flag(cell, SphereCells.F_HUB) or (field as SphereField).hex_hub[cell] != 0:
+		if sm.cells.state[cell] == 5 or sm.cells.has_flag(cell, SphereCells.F_HUB) or field.hex_hub[cell] != 0:
 			continue
-		if not sm.cells.is_dirty(cell):
+		# Leave a robot its remaining pieces, even if it is still on the way.
+		if not sm.cells.is_dirty(cell) or (crews.crew != null and crews.crew.is_claimed(cell)):
 			continue
-		(crews as Object).call("work_cell", cell, 0.0)
-		so.on_hex_clean(cell, true)
+		crews.work_cell(cell, 0.0)
+		var report := {}
+		if crews.crew != null:
+			report = crews.crew._hub_log(int(sm.sites[i]["cell"]))
+			report["kept"] = int(report.get("kept", 0)) + 1
+		so.on_hex_clean(cell, true, report)
 		done += 1
 	_cursor[i] = k
 	cleared += done

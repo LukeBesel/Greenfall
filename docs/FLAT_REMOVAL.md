@@ -157,7 +157,7 @@ crashes at quit with heap corruption; both happen on main too and are v6qa's.)
   round cloud names into `test_save_tree.gd`, the save tree, the frontier species rules); 7 new
   (`test_flat_import.gd`, `test_no_mode_switch_is_left`). The save round trip gained 34 `shared_*`
   checks on the globe and kept the scene-free ones; it dropped the flat-geometry checks (frontier
-  district trips, the Cradle second-world trip, Seed of the Week, the flat district snapshot's hex
+  district trips, the Cradle second-world trip, the flat district snapshot's hex
   and station counts, which the orbit trip checks per cell).
 
 ## Leftovers kept on purpose
@@ -172,6 +172,5 @@ crashes at quit with heap corruption; both happen on main too and are v6qa's.)
 | `planet/sphere/sphere_walker.gd`, `planet/sphere/sphere_demo.*` (`--sphere-demo`) | SphereWalker is the SphereMotor test harness (`tests/test_sphere_move.gd`); the grid demo is round, not flat. |
 | `core/save_orbit_migrate.gd`, `tests/fixtures/flat_v4_oldtown.save`, `GameState.world` / `districts` / `planet_state` | The one-way flat -> round migration. |
 | `SaveManager.old_flat_root()` / `old_flat_profile_dir()`, Steam Cloud's flat names | The import above, and old flat cloud saves still sync down for it. |
-| Seed of the Week (WeeklyChallenge, WeeklyRun) | Hidden (v6screens): `data/weekly.json` `"enabled": false` removes its Keepsakes tab, decorations and achievements, and `start()` refuses (docs/ADJUSTING.md). On the globe the week's seed is ignored and a resumed run has no robots; make it round, then set the flag true. |
 | Frontier goals in `data/goals.json` (`storm_*`, `heater_1`, `thaw_*`, `greenhouse_1`, `drain_*`, `visit_*` frontiers, `*_base*`, `*_grow*`, `frontiers_growing`, `cradle_*`) | Nothing on the globe raises their stats or flags now (the live frontier districts are gone; `tests/test_beat.gd` lists the stats in `RETIRED_FRONTIER_STATS`). Data is v6pace's: drop or replace them there. |
 | `tools/pad_audit.gd`, `tools/scene_stats.gd` and other dev tools that still read flat fields | Dev only; they read with `get()` and skip what is missing. |

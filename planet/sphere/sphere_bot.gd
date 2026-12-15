@@ -18,6 +18,8 @@ extends Node3D
 signal arrived
 signal cell_done(cell: int)
 
+const BellfordRoute := preload("res://robots/sphere/bellford_route.gd")
+var crossing: BellfordRoute
 var surface: SphereSurface
 var swarm: SphereSwarm
 var graph: Object
@@ -112,6 +114,12 @@ func step(delta: float) -> void:
 		return
 	if graph and not has_goal() and not working:
 		_think_graph()
+	# A bale Lumi left on the bridge can be the last point before the exit.
+	if crossing != null and (crossing.ramps.has(goal) or crossing.on_deck(goal)):
+		var distance := dir.angle_to(goal) * surface.radius
+		if distance < 8.0 or crossing.on_deck(dir):
+			_follow_span(distance, delta)
+			return
 	var desired: Vector3 = heading
 	var spd: float = 0.0
 	if has_goal():
@@ -219,6 +227,24 @@ func step(delta: float) -> void:
 		visual.call("animate", moving_speed, working, delta)
 
 
+## Stay in the assigned lane through the narrow crossing. Normal avoidance and corner
+## smoothing resume on the far ramp. A large frame can reach the next point, never skip it.
+func _follow_span(distance: float, delta: float) -> void:
+	if distance > 0.001:
+		heading = SphereMath.heading_to(dir, goal, heading)
+	moving_speed = speed
+	if distance <= speed * delta:
+		dir = goal
+		goal = path.pop_front() if not path.is_empty() else Vector3.ZERO
+	else:
+		dir = SphereMath.advance(dir, heading, speed * delta / surface.radius)[0]
+	heading = SphereMath.tangent_dir(heading, dir)
+	_desired_s = heading
+	_apply_transform(delta)
+	if visual and visual.has_method("animate"):
+		visual.call("animate", moving_speed, working, delta)
+
+
 ## A robot never ends a step inside a building's circle. Steering only leans away from walls, and
 ## a crowd at a yard (separation from the robots behind, a goal by the wall) could still shove one
 ## into the Bot Bay or the bin (walk_stations "no robot stands inside a yard machine", seen on
@@ -266,6 +292,10 @@ func _on_arrived() -> void:
 
 
 func _apply_transform(delta: float) -> void:
+	if crossing != null and crossing.on_deck(dir):
+		_normal = dir
+		global_transform = Transform3D(SphereMath.basis_from_up_fwd(dir, heading), crossing.ground(dir) + dir * hover)
+		return
 	var n: Vector3 = surface.ground_normal(dir)
 	_normal = n if delta <= 0.0 else SphereMath.slerp_safe(_normal, n, SphereMath.damp(8.0, delta))
 	var up_v: Vector3 = SphereMath.slerp_safe(dir, _normal, tilt)

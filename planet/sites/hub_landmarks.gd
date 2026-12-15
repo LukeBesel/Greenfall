@@ -144,6 +144,33 @@ static func warm(kind: String, state: String, seed_: int = 1, planet: String = "
 		_pending[key] = _geometry(kind, state, seed_, c)
 
 
+## [perf] warm() and the mesh, for a caller that can wait frames (StreetDressing while a town
+## builds): where meshes may be made on a worker (BuildBudget.threads_ok: a real renderer) the
+## geometry, the mesh and its LODs are made there while the game keeps drawing (they were two
+## frames of 35-40 ms each as Lumi walked up to a town); headless, warm() as before. Same calls on
+## the same data either way, so the landmark is the same.
+static func prepare_async(kind: String, state: String, seed_: int = 1, planet: String = "") -> void:
+	var c: Dictionary = kind_cfg(kind, planet)
+	var key: String = _key(kind, state, seed_, c)
+	if _built.has(key):
+		return
+	if not BuildBudget.active() or not BuildBudget.threads_ok() or _pending.has(key):
+		warm(kind, state, seed_, planet)
+		return
+	var lods: bool = bool(cfg().get("lods", true))
+	var box: Array = []
+	await BuildBudget.run_mesh_task(func() -> void:
+		var g: Array = _geometry(kind, state, seed_, c)
+		var b: KitMesh.Builder = g[0]
+		var d: Data = g[1]
+		d.tris = b.tri_count()
+		d.mesh = b.commit(null, lods)
+		d.lights = b.lights
+		box.append(d), "landmark " + kind)
+	if not _built.has(key) and not box.is_empty():
+		_built[key] = box[0]
+
+
 static func data_for(kind: String, state: String, seed_: int = 1, planet: String = "") -> Data:
 	var c: Dictionary = kind_cfg(kind, planet)
 	var key: String = _key(kind, state, seed_, c)
@@ -338,6 +365,7 @@ static func _water_tower(b: KitMesh.Builder, d: Data, state: String, c: Dictiona
 	d.solids.append([Vector3(0, 0.65, 1.7), Vector3(1.0, 1.3, 3.6)])
 	d.solids.append([Vector3(0, 0.3, 2.7), Vector3(2.3, 0.6, 1.5)])
 	KitProps.ladder(b, _yaw(PI) * _x(Vector3(0, 0, s1 + 0.15)), h - 0.2)
+	d.solids.append([Vector3(0, (h + 0.6) * 0.5, -(s1 + 0.3)), Vector3(0.55, h + 0.6, 0.12)])  # [todo-qa] the ladder's rails (art guard walk-through)
 	for sx: float in [-1.0, 1.0]:
 		b.box("paint:frame", Vector3(0.5, 0.18, 0.4), _x(Vector3(sx * 1.3, h - 0.42, s1 + 0.5), Vector3(25, 0, 0)), 0.05)
 		b.box("trim:warm", Vector3(0.4, 0.04, 0.3), _x(Vector3(sx * 1.3, h - 0.53, s1 + 0.55), Vector3(25, 0, 0)), 0.012)
@@ -1080,7 +1108,7 @@ static func _old_bus(b: KitMesh.Builder, d: Data, state: String, c: Dictionary) 
 	mid[2] = wear
 	b.add("paint:main", mid, bt * _x(Vector3(0, (y0 + y1) * 0.5, 0)))
 	# The window band and the accent stripe run right round; both sit a touch proud of the shell.
-	var bands: Array = [["dark_steel", 1.76, 2.56, 0.012], ["glass", 1.82, 2.5, 0.024], ["paint:accent", 1.46, 1.62, 0.014]]
+	var bands: Array = [["dark_steel", 1.76, 2.56, 0.012], ["paint:#193748", 1.82, 2.5, 0.024], ["paint:#396074", 2.35, 2.5, 0.03], ["paint:accent", 1.46, 1.62, 0.014]]
 	for sx: float in [-1.0, 1.0]:
 		var et: Transform3D = bt * _x(Vector3(sx * xs, 0, 0), Vector3(0, sx * 90.0, 0))
 		b.add("paint:main", KitMesh.lathe(prof, 16, 180.0), et)
@@ -1095,7 +1123,7 @@ static func _old_bus(b: KitMesh.Builder, d: Data, state: String, c: Dictionary) 
 		b.box(str(bd[0]), Vector3(xs * 2.0, float(bd[2]) - float(bd[1]), (rad + float(bd[3])) * 2.0), bt * _x(Vector3(0, (float(bd[1]) + float(bd[2])) * 0.5, 0)), 0.006)
 	for k: int in 4:  # window posts
 		var px: float = -xs + 0.1 + k * 1.3
-		b.box("paint:main", Vector3(0.14, 0.86, rad * 2.0 + 0.06), bt * _x(Vector3(px, 2.16, 0)), 0.02)
+		b.box("paint:main", Vector3(0.14, 0.86, rad * 2.0 + 0.08), bt * _x(Vector3(px, 2.16, 0)), 0.02)
 		if broken and k % 2 == 1:
 			b.box("rusty", Vector3(1.1, 0.66, 0.05), bt * _x(Vector3(px + 0.65, 2.16, rad + 0.03), Vector3(0, 0, 3)), 0.02)
 	# The roof unit: cooling for the cabin.
@@ -1108,7 +1136,7 @@ static func _old_bus(b: KitMesh.Builder, d: Data, state: String, c: Dictionary) 
 	b.box("dark_steel", Vector3(1.26, 1.6, 0.1), bt * _x(Vector3(dx, 1.76, rad + 0.0)), 0.02)
 	var dt: Transform3D = bt * _x(Vector3(dx + slide, 1.76, rad + (0.09 if broken else 0.03)))
 	b.box("paint:main", Vector3(1.26, 1.6, 0.1), dt, 0.04)
-	b.box("glass", Vector3(0.98, 0.68, 0.1), dt * _x(Vector3(0, 0.4, 0.012)), 0.03)
+	b.box("paint:#193748", Vector3(0.98, 0.68, 0.1), dt * _x(Vector3(0, 0.4, 0.012)), 0.03)
 	b.box("paint:accent", Vector3(1.26, 0.16, 0.1), dt * _x(Vector3(0, -0.22, 0.008)), 0.02)
 	b.box("paint:frame", Vector3(3.1, 0.1, 0.1), bt * _x(Vector3(dx - 0.8, 2.7, rad + 0.01)), 0.02)
 	b.box("trim:cool", Vector3(0.5, 0.05, 0.02), bt * _x(Vector3(dx, 2.7, rad + 0.065)), 0.008)   # door state
@@ -1126,7 +1154,7 @@ static func _old_bus(b: KitMesh.Builder, d: Data, state: String, c: Dictionary) 
 		b.box("paint:frame", Vector3(0.14, 0.2, 1.9), st * _x(Vector3(sx, 2.72, 0.0), Vector3(-5, 0, 0)), 0.04)
 	b.box("paint:main", Vector3(3.8, 0.12, 2.1), st * _x(Vector3(0, 2.87, 0.0), Vector3(-5, 0, 0)), 0.05)
 	if not broken:
-		b.box("glass", Vector3(2.5, 1.5, 0.05), st * _x(Vector3(0, 1.5, -0.7)), 0.02)
+		b.box("glasshouse", Vector3(2.5, 1.5, 0.05), st * _x(Vector3(0, 1.5, -0.7)), 0.02)
 	b.box("paint:main", Vector3(2.4, 0.1, 0.5), st * _x(Vector3(0, 0.62, -0.3)), 0.03)
 	for sx: float in [-0.9, 0.9]:
 		b.box("paint:frame", Vector3(0.1, 0.44, 0.4), st * _x(Vector3(sx, 0.38, -0.3)), 0.02)

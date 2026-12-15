@@ -3,10 +3,9 @@ extends CanvasLayer
 ## [intro2] The one subtitle line for the whole game: WREN, story narration
 ## and cinematic captions all go through here.
 ## Rules (owner playtest #1: "way too fast", "multiple lines at once", "words glitching"):
-##   - ONE line on screen at a time, bottom centre, on a soft dark pill with a shadow.
-##   - Readable text never scrambles while it is up: it fades in with a light glitch (a quick
-##     chromatic flicker and a 1-2 frame scramble that resolves within ~150 ms), then stays clean.
-##   - Story-redacted text glitches HEAVILY, but only the marked spans: wrap them in
+##   - ONE line on screen at a time, left in play and bottom centre in films.
+##   - Readable text never glitches: it fades in and stays clean ([g7]: scrambled words read as a bug).
+##   - Story-redacted text glitches HEAVILY (GF-152), but only the marked spans: wrap them in
 ##     [glitch]...[/glitch] (or write [REDACTED] / ████), and the rest of the line stays clean.
 ##   - Each line stays fully visible for duration_for(text) = 55 ms per character + 1.2 s
 ##     (at least 2.5 s; Chinese and Japanese 120 ms per character), then fades, then a short gap
@@ -19,9 +18,12 @@ extends CanvasLayer
 ## flicker, jitter or scramble; redacted words show as a steady block.
 ## Lines queue; show_now() replaces whatever is up (cinematics that own their pacing).
 ## While the HUD is hidden (cinematics, letterbox) the line drops into the bottom letterbox bar and
-## draws above the cinematic overlays; during play it sits just above the hotbar.
+## draws above the cinematic overlays; during play it stays clear of the tool dock.
 
 signal line_done(speaker: String)
+
+const TransmissionPanel = preload("res://ui/transmission_panel.gd")
+const SIGNAL_GAP := 28
 
 const MS_PER_CHAR: float = 0.055
 const BASE_S: float = 1.2
@@ -40,7 +42,7 @@ const LINE_CHARS_CJK: int = 16
 const SIZE_PRESETS: Array = [[12, 16], [12, 19], [15, 25], [18, 31]]
 ## [a11y] Backing band opacity per Settings.SubtitleBacking. Soft keeps CREAM text at 4.5:1 or more
 ## even over a white sky (tests/test_contrast.gd); none leans on a heavier outline instead.
-const BACKING_ALPHA: Array[float] = [0.0, 0.68, 0.92]
+const BACKING_ALPHA: Array[float] = [0.0, 0.83, 0.96]
 const MAX_QUEUE: int = 8
 ## [onboard2] Owner: "I can't read two lines at once." This bar is THE message line: speech
 ## (WREN, intro) and every toast (rewards, sightings, goals, unlocks, hints, achievements,
@@ -51,13 +53,17 @@ const MAX_QUEUE: int = 8
 ## that waited too long are dropped; speech and story are never dropped.
 const TOAST_MAX_QUEUE: int = 6
 const STALE_S: Dictionary = {1: 45.0, 0: 20.0, -1: 12.0}  # [v4calm] was {0: 25, -1: 40}; [guide] a hint or "goal done" line held back 45 s by the pace is stale too
+const INFO_STYLE := {"prio": 0, "col": Color(0.95, 0.94, 0.9)}
 const TOAST_KINDS: Dictionary = {
 	"story": {"prio": 2, "col": Color(1.0, 0.86, 0.6)},
 	"goal": {"prio": 1, "col": Color(0.7, 0.93, 1.0)},
 	"level": {"prio": 1, "col": Color(0.72, 1.0, 0.85)},
 	"hint": {"prio": 1, "col": Color(0.78, 1.0, 0.78)},
 	"achievement": {"prio": 1, "col": Color(1.0, 0.82, 0.45)},
-	"info": {"prio": 0, "col": Color(0.95, 0.94, 0.9)},
+	"info": INFO_STYLE,
+	"crew_sale": INFO_STYLE,
+	"crew_parts": INFO_STYLE,
+	"crew_clean": INFO_STYLE,
 	"low": {"prio": -1, "col": Color(0.88, 0.88, 0.85)},
 	"reward": {"prio": -1, "col": Color(0.88, 0.88, 0.85)},  # [v4calm] cut (CUT_KINDS)
 	"tip": {"prio": 1, "col": Color(0.78, 1.0, 0.78)},  # [v4calm] same as hint
@@ -65,7 +71,8 @@ const TOAST_KINDS: Dictionary = {
 
 const SPEAKERS: Dictionary = {
 	"": {"tag": "", "tag_col": Color(1, 1, 1), "col": Color(0.95, 0.94, 0.9)},
-	"wren": {"tag": "WREN", "tag_col": Color(0.5, 0.86, 1.0), "col": Color(0.93, 0.96, 1.0)},
+	"wren": {"tag": "WREN", "tag_col": TransmissionPanel.SIGNAL, "col": Color(0.93, 0.96, 1.0)},
+	"glim": {"tag": "Juno", "tag_col": Color("#8af3ce"), "col": Color("#ecfff6")},
 }
 
 ## The live instance (the game world's). Story code without a reference uses Subtitles.say().
@@ -80,18 +87,20 @@ var shown_log: Array[Dictionary] = []
 var _root: Control
 var _hush_s: float = 0.0  # [v7look] hush()
 var _mc: MarginContainer
-var _pill: PanelContainer
+var _pill: TransmissionPanel
+var _badge: VBoxContainer
+var _mark: TransmissionPanel.SignalMark
 var _tag: Label
-var _label: Label
+var _label: KeyLabel  # [keys] a toast's "{interact}" keys show as badges of the device in use
+var _keys: String = ""  # [keys] the line on screen with its keys as tokens ("" = none)
 var _queue: Array[Dictionary] = []
 var _cur: Dictionary = {}
-var _phase: int = 0  # 0 idle, 1 fade in, 2 hold, 3 fade out, 4 gap
+var _phase: int = 0  # 0 idle, 1 fade in, 2 hold, 3 fade out, 4 gap, 5 waiting to start
 var _pt: float = 0.0
 var _hold: float = 0.0
 var _beeps_left: int = 0  # [main] robot beep-talk under spoken lines (no human voice-over)
 var _beep_t: float = 0.0
 var _beep_pitch: float = 1.0
-var _low: float = -1.0
 var _chars: String = ""
 var _mask: Array = []
 var _heavy: bool = false
@@ -119,7 +128,7 @@ static var cut_count: int = 0
 ## [g8film] While a story film that plays in the live world owns the bar (story/verdance_ending.gd),
 ## toasts are kept and shown when it is over: an achievement line sat in the film's subtitle place.
 static var film_holds_toasts: bool = false
-var _held_toasts: Array = []
+var _held_toasts: Array[Dictionary] = []
 
 
 ## A film takes the bar (true) or gives it back (false). Taking it also lifts off the toasts that are
@@ -132,23 +141,35 @@ static func film_hold(on: bool) -> void:
 	var keep: Array[Dictionary] = []
 	for q: Dictionary in bar._queue:
 		if str(q.get("speaker", "")).begins_with("toast:"):
-			bar._held_toasts.append([str(q["text"]), str(q["speaker"]).trim_prefix("toast:")])
+			bar._held_toasts.append(q)
 		else:
 			keep.append(q)
-	bar._queue = keep
 	if str(bar._cur.get("speaker", "")).begins_with("toast:") and bar._phase in [1, 2, 3]:
-		bar._held_toasts.push_front([str(bar._cur["text"]), str(bar._cur["speaker"]).trim_prefix("toast:")])
+		# A fading page has already had its full reading time. Resume an
+		# interrupted page as part of the same turn, even at the pace cap.
+		if bar._phase != 3:
+			var resume := bar._cur.duplicate()
+			if is_start(resume):
+				resume["key"] = str(resume.get("key", "")) + "#0"
+			bar._held_toasts.push_front(resume)
 		bar.show_now("")
+	# show_now also clears pending speech. Put dialogue back afterwards.
+	bar._queue = keep
 
 
 ## Shows the toasts a film held back (called every frame; nothing to do while one plays).
 func _flush_held_toasts() -> void:
 	if film_holds_toasts or _held_toasts.is_empty():
 		return
-	var held: Array = _held_toasts.duplicate()
+	var held := _held_toasts.duplicate()
 	_held_toasts.clear()
-	for h: Array in held:
-		queue_toast(str(h[0]), str(h[1]))
+	for h: Dictionary in held:
+		if h.has("notice"):
+			_enqueue([h])  # preserve the page, its final flag and its pacing key
+		else:
+			queue_toast(str(h["text"]), str(h["speaker"]).trim_prefix("toast:"))
+	if not _queue.is_empty() and _phase in [0, 5]:
+		_next()
 
 
 ## [v4calm] True when a toast is cut (never shown). Same kind mapping as queue_toast.
@@ -168,8 +189,9 @@ const HINT_KINDS: Array[String] = ["hint", "tip"]
 const PACE_WINDOW_S: float = 32.0  # the log counts 30 s of play time; the bar's clock rests while a title hushes it
 const PACE_MAX: int = 3
 const HINT_GAP_S: float = 20.0
-const PACED_SPEAKERS: Array[String] = ["wren"]
-var starts_total: int = 0      # messages that started on the bar (the clarity log's burst count reads it)
+const PACED_SPEAKERS: Array[String] = ["wren", "glim"]
+var starts_total: int = 0      # gameplay messages that took a radio slot
+var cradle_starts := 0         # the title and each new line in the timed conversation
 var _starts: Array[float] = []  # the bar's clock at each start inside the window
 var _last_hint: float = -1000.0
 
@@ -193,7 +215,7 @@ static func later_part(key: String) -> bool:
 	return at >= 0 and at < key.length() - 1 and key.substr(at + 1).is_valid_int()
 
 
-## [guide] True when `q` is held to the pace (a toast or WREN in play; never the film's lines).
+## [guide] In play, toasts and both speakers share the same pace.
 static func is_paced(q: Dictionary) -> bool:
 	var spk: String = str(q.get("speaker", ""))
 	return spk.begins_with("toast:") or spk in PACED_SPEAKERS
@@ -226,13 +248,27 @@ func _next_is_toast() -> bool:
 	return not _queue.is_empty() and int(_queue[0].get("prio", 3)) < 3
 
 
-## [v4calm] Owner item 50: the soft chirp under a WREN line (dB).
+## [v4calm] Owner item 50: the soft chirp under a speaker's line (dB).
 const CHIRP_DB: float = -22.0
 
 
-## [v4calm] Beeps under a spoken chunk: one soft chirp on the first chunk of a WREN line, else none.
-static func beeps_for(speaker: String, first_chunk: bool) -> int:
-	return 1 if speaker == "wren" and first_chunk else 0
+## [v4calm] Only the first chunk of a spoken line gets a chirp.
+## [PR 80 sound brief] "One radio start for a sequence": a speaker's next line within
+## EXCHANGE_GAP_S of the start of their last one is the same exchange and gets no chirp.
+static func beeps_for(speaker: String, first_chunk: bool, since_last_s: float = INF) -> int:
+	return 1 if speaker in PACED_SPEAKERS and first_chunk and since_last_s > EXCHANGE_GAP_S else 0
+
+
+const EXCHANGE_GAP_S: float = 12.0
+static var _spoke_at: Dictionary = {}  # speaker -> real second their last line started
+
+
+## Seconds since `speaker` last started a line (INF if never), and marks now.
+static func _note_turn(speaker: String) -> float:
+	var now := Time.get_ticks_msec() * 0.001
+	var since: float = now - float(_spoke_at[speaker]) if _spoke_at.has(speaker) else INF
+	_spoke_at[speaker] = now
+	return since
 
 
 ## Seconds a line (or chunk) stays fully visible.
@@ -284,8 +320,8 @@ static func font_sizes() -> Array[int]:
 static func backing_style(level: int) -> StyleBoxFlat:
 	var a: float = BACKING_ALPHA[clampi(level, 0, BACKING_ALPHA.size() - 1)]
 	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.02, 0.025, 0.035, a)
-	sb.set_corner_radius_all(18)
+	sb.bg_color = Color(TransmissionPanel.INK, a)
+	sb.set_corner_radius_all(4)
 	sb.content_margin_left = 22
 	sb.content_margin_right = 22
 	sb.content_margin_top = 7
@@ -509,20 +545,31 @@ func _ready() -> void:
 	_mc = MarginContainer.new()  # [v6screens] placed by _place() every frame (keeps off Lumi and the goal card)
 	_mc.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(_mc)
-	_pill = PanelContainer.new()
+	_pill = TransmissionPanel.new()
 	_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_mc.add_child(_pill)
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
+	row.add_theme_constant_override("separation", SIGNAL_GAP)
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_pill.add_child(row)
-	_tag = UITheme.label("", 12, Color(0.5, 0.86, 1.0))
+	_badge = VBoxContainer.new()
+	_badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_badge.add_theme_constant_override("separation", 2)
+	row.add_child(_badge)
+	_pill.configure(backing_style(Settings.subtitle_backing).bg_color, _badge, SIGNAL_GAP)
+	_mark = TransmissionPanel.SignalMark.new()
+	_badge.add_child(_mark)
+	_tag = UITheme.label("", 12, TransmissionPanel.SIGNAL)
+	_tag.add_theme_font_override("font", UITheme.face("bold", 2))
+	_tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_tag.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_tag.set_meta(&"a11y_text_fixed", true)  # [a11y] sized here: preset x Text size (font_sizes)
-	row.add_child(_tag)
-	_label = UITheme.label("", 19, Color(0.95, 0.94, 0.9))
-	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_badge.add_child(_tag)
+	_label = KeyLabel.make("", 19, Color(0.95, 0.94, 0.9))
+	_label.add_theme_font_override("font", UITheme.face("medium"))
+	_label.add_theme_constant_override("line_spacing", -1)
 	_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_label.set_meta(&"a11y_text_fixed", true)
 	row.add_child(_label)
@@ -533,10 +580,8 @@ func _ready() -> void:
 
 
 ## Subtitle settings: on/off, size (x Text size), the backing band.
-## [g7] True while a screen that stops the game is open (the pause menu, Glim's panel, the Locker,
-## Keepsakes, the radio list): a WREN line or a toast frozen mid-sentence showed beside or behind
-## it. The bar hides for that time; the line is where it was when the screen closes. Screens that
-## keep the game running (the map, the rocket list) keep the bar: lines are spoken over them.
+## Pause the bar under a paused screen and under Juno's live radio. The
+## map and rocket list continue to show story lines as usual.
 var _under_screen: bool = false
 
 
@@ -547,16 +592,43 @@ func _hidden_by_frame() -> bool:
 
 
 func _on_modal(open: bool) -> void:
+	if open and _live_radio():
+		_check_under_screen(true)  # hold even a pending chirp on this frame
+		return
 	_check_under_screen.call_deferred(open)  # the screen pauses the tree in the same call that tells us
+
+
+func _live_radio() -> bool:
+	var picker := world.get_node_or_null("TunesPicker") as TunesPicker if world else null
+	return picker != null and picker.is_open
 
 
 func _check_under_screen(open: bool) -> void:
 	var was: bool = _under_screen
-	_under_screen = open and is_inside_tree() and get_tree().paused
+	_under_screen = is_inside_tree() and ((open and get_tree().paused) or _live_radio())
 	if _under_screen:
 		visible = false
 	elif was:
 		visible = true  # only what this hid comes back: the workbench hides this layer itself (HoloFrame.hide_hud)
+		_duck_line()
+
+
+## The live player suspends this queue. It cannot advance until the player
+## closes, so a requested song must not wait on it. Any audible duck still
+## runs to completion in Audio.voice_busy().
+func blocks_music() -> bool:
+	return is_busy() and not (_under_screen and _live_radio())
+
+
+## The text clock freezes under the player. The audio clock keeps running.
+## On return, cover just the remaining line without restarting its chirp.
+func _duck_line() -> void:
+	if _under_screen or _speech_hidden or _cur.is_empty() or str(_cur.get("speaker", "")).begins_with("toast:"):
+		return
+	match _phase:
+		1: Audio.duck(_hold + 2.0 * FADE_S - _pt)
+		2: Audio.duck(_hold + FADE_S - _pt)
+		3: Audio.duck(FADE_S - _pt)
 
 
 func _apply_settings() -> void:
@@ -566,21 +638,23 @@ func _apply_settings() -> void:
 	var sz: Array[int] = font_sizes()
 	_tag.add_theme_font_size_override("font_size", sz[0])
 	_label.add_theme_font_size_override("font_size", sz[1])
-	_pill.add_theme_stylebox_override("panel", backing_style(Settings.subtitle_backing))
+	_pill.tint(backing_style(Settings.subtitle_backing).bg_color, _pill.accent)
 	style_text(_label, Settings.subtitle_backing)
 	style_text(_tag, Settings.subtitle_backing)
 	_fit_width()
 
 
-## [a11y] A line still too wide for the screen (huge text at a big interface scale) wraps inside
-## 86% of the screen width instead of running off it.
+## Fit the label within the current radio column or the cinematic safe area.
 func _fit_width() -> void:
 	if _label == null or _root == null:
 		return
 	var view_w: float = _root.get_rect().size.x
 	if view_w <= 0.0:
 		return
-	var room: float = view_w * 0.86 - 44.0 - (_tag.get_combined_minimum_size().x + 12.0 if _tag.visible else 0.0)
+	var width := view_w * 0.86 if _is_low() else radio_width(view_w)
+	var room: float = width - _pill.get_theme_stylebox("panel").get_minimum_size().x
+	if _badge.visible:
+		room -= _badge.get_combined_minimum_size().x + SIGNAL_GAP
 	_label.autowrap_mode = TextServer.AUTOWRAP_OFF
 	_label.custom_minimum_size.x = 0.0
 	if _label.get_minimum_size().x > room and room > 80.0:
@@ -588,15 +662,37 @@ func _fit_width() -> void:
 		_label.custom_minimum_size.x = room
 
 
+## Directions are ephemeral. Juno waits for a free slot and checks the
+## live objective again instead of queuing instructions behind radio scenes.
+func guide_ready() -> bool:
+	if Loader.active or not Settings.subtitles_enabled or not visible or _under_screen or film_holds_toasts:
+		return false
+	if _phase != 0 or not _queue.is_empty() or not _held_toasts.is_empty() or hushed() or _is_low():
+		return false
+	return pace_wait({"speaker": "glim"}, _starts, _last_hint, _clock) <= 0.0
+
+
+## A voluntary flight hint needs two free starts. The warning in the
+## middle of the climb must be able to follow immediately.
+func room_for_warning() -> bool:
+	return _starts.size() < PACE_MAX - 1 or _clock - _starts[-(PACE_MAX - 1)] >= PACE_WINDOW_S
+
+
 ## Queue a line. Long lines become several one-line chunks shown back to back.
-func queue_line(text: String, speaker: String = "") -> void:
+func queue_line(text: String, speaker: String = "", guide_id: String = "") -> void:
 	text = tr(text) if text != "" else text  # [l10n] raw data lines (formatted ones arrive translated)
 	if text.strip_edges() == "":
 		return
 	var cs: PackedStringArray = chunks(text)
 	var items: Array[Dictionary] = []
+	var keyed: String = KeyText.from_plain(text)  # [keys] "press [E]" in a line: the badge, drawn by the label
+	if not KeyText.has_keys(keyed):
+		keyed = ""
 	for i: int in cs.size():
-		items.append({"text": cs[i], "speaker": speaker, "first": i == 0, "last": i == cs.size() - 1, "prio": 3, "t": _clock})
+		items.append({"text": cs[i], "speaker": speaker, "first": i == 0, "last": i == cs.size() - 1, "prio": 3, "t": _clock,
+			"keys": KeyText.piece_of(keyed, cs[i]) if keyed != "" else ""})
+		if not guide_id.is_empty():
+			items[i]["guide"] = guide_id
 	_enqueue(items)
 	var speech: int = 0
 	for q: Dictionary in _queue:
@@ -625,32 +721,60 @@ func queue_line(text: String, speaker: String = "") -> void:
 		_next()
 
 
+## Attach a receipt to this speech's last page. Additional wrapping
+## copies it onto the new last page. A scene that clears the message
+## discards the receipt too, even if the same speaker talks next.
+func on_read(speaker: String, receipt: Callable) -> bool:
+	if _phase in [1, 2, 3] and _cur.get("speaker") == speaker and _cur.get("last", true):
+		_cur["receipt"] = receipt
+		return true
+	for page: Dictionary in _queue:
+		if page.get("speaker") == speaker and page.get("last", true):
+			page["receipt"] = receipt
+			return true
+	return false
+
+
+## A purchase can finish Juno's task while the bench hides the bar.
+## Match the cue across translated pages, leaving other dialogue in order.
+func dismiss_guide(id: String) -> void:
+	if id.is_empty():
+		return
+	_queue = _queue.filter(func(q: Dictionary) -> bool: return q.get("guide", "") != id)
+	if _cur.get("guide", "") == id:
+		_beeps_left = 0
+		_next()
+
+
 ## [onboard2] A toast on the message line (see TOAST_KINDS).
 func queue_toast(text: String, kind: String = "info") -> void:
 	if film_holds_toasts:  # [g8film] the ending film has the bar: the toast waits for its end
-		_held_toasts.append([text, kind])
+		_held_toasts.append({"text": text, "speaker": "toast:" + kind})
 		return
 	text = tr(text) if text != "" else text
 	if text.strip_edges() == "":
 		return
+	var keyed: String = ""  # [keys] "{interact}" tokens: words here, badges drawn by the line's KeyLabel
+	if KeyText.has_keys(text):
+		keyed = KeyText.tidy(text)
+		text = KeyText.plain(keyed)
 	kind = toast_kind(text, kind)
 	if kind in CUT_KINDS:  # [v4calm] item 49
 		cut_count += 1
 		return
 	var prio: int = int((TOAST_KINDS[kind] as Dictionary)["prio"])
-	if current_text() == text or (_phase == 4 and str(_cur.get("text", "")) == text):
+	if _phase in [1, 2, 3, 4] and str(_cur.get("notice", _cur.get("text", ""))) == text:
 		return  # the same line is up right now
 	var key: String = merge_key(text)
 	for q: Dictionary in _queue:
 		if q.has("key") and str(q["key"]) == key:
 			q["text"] = text  # the newer numbers win; one line instead of several
+			q["keys"] = keyed
 			q["t"] = _clock
 			return
-	var cs: PackedStringArray = chunks(text)
-	var items: Array[Dictionary] = []
-	for i: int in cs.size():
-		items.append({"text": cs[i], "speaker": "toast:" + kind, "last": i == cs.size() - 1, "prio": prio, "t": _clock, "key": key if i == 0 else key + "#%d" % i})
-	_enqueue(items)
+	# Merge and expire whole notices. Splitting before a merge left old
+	# numbers in the tail, even when the first page had been updated.
+	_enqueue([{"text": text, "speaker": "toast:" + kind, "last": true, "prio": prio, "t": _clock, "key": key, "keys": keyed}])
 	# Too many toasts waiting: the lowest-value, oldest go (story is kept).
 	var n: int = 0
 	for q: Dictionary in _queue:
@@ -659,7 +783,7 @@ func queue_toast(text: String, kind: String = "info") -> void:
 		var worst: int = -1
 		for k: int in _queue.size():
 			var pk: int = int(_queue[k]["prio"])
-			if pk < 2 and (worst < 0 or pk < int(_queue[worst]["prio"])):
+			if pk < 2 and is_start(_queue[k]) and (worst < 0 or pk < int(_queue[worst]["prio"])):
 				worst = k
 		if worst < 0:
 			break
@@ -689,6 +813,10 @@ static func merge_key(text: String) -> String:
 func _enqueue(items: Array[Dictionary]) -> void:
 	if items.is_empty():
 		return
+	# A film can own its dialogue timing. Boarding hides the HUD too, but
+	# must not turn an earlier radio message into a cinematic cue.
+	if visible and not _under_screen and _is_low() and int(items[0]["prio"]) >= 3:
+		items[0]["film_cue"] = true
 	var prio: int = int(items[0]["prio"])
 	var at: int = _queue.size()
 	for k: int in _queue.size():
@@ -757,6 +885,16 @@ func current_text() -> String:
 	return str(_cur.get("text", "")) if _phase in [1, 2, 3] else ""
 
 
+func has_continuation() -> bool:
+	return _phase == 4 and not _speech_hidden and not _queue.is_empty() and gap_after(str(_cur.get("speaker","")), _next_is_toast()) == GAP_S
+
+
+func _waiting_for_slot(head: Dictionary) -> bool:
+	if head.get("film_cue", false) and _is_low():
+		return false
+	return pace_wait(head, _starts, _last_hint, _clock) > 0.0
+
+
 func _next() -> void:
 	if _queue.is_empty():
 		_phase = 0
@@ -764,18 +902,26 @@ func _next() -> void:
 		_pill.visible = false
 		return
 	var head: Dictionary = _queue[0]
-	if int(head.get("prio", 3)) < 2 and STALE_S.has(int(head["prio"])) and _clock - float(head.get("t", _clock)) > float(STALE_S[int(head["prio"])]):
+	if is_start(head) and int(head.get("prio", 3)) < 2 and STALE_S.has(int(head["prio"])) and _clock - float(head.get("t", _clock)) > float(STALE_S[int(head["prio"])]):
 		_queue.pop_front()
 		_next()  # waited too long; it no longer matters
 		return
-	if not _is_low() and pace_wait(head, _starts, _last_hint, _clock) > 0.0:  # [guide] one new thing at a time
+	# A purchase can queue lines synchronously while the Bot Bay hides both layers.
+	# Only a visible bar over a hidden HUD gets the cinematic timing.
+	if Loader.active or not visible or _under_screen or _waiting_for_slot(head):
 		_phase = 5
 		_cur = {}
 		_pill.visible = false
 		return
 	_cur = _queue.pop_front()
 	var spk: String = str(_cur["speaker"])
-	if is_start(_cur) and is_paced(_cur):
+	# The Cradle's eight scripted lines wait for one another in
+	# _advance_transmission. They do not spend the player's radio slots.
+	# A held gameplay message and the failed climb warning still count.
+	var transmission := CradleAnswers.playing and _is_low() and bool(_cur.get("film_cue", false))
+	if transmission and is_start(_cur):
+		cradle_starts += 1
+	elif is_start(_cur) and is_paced(_cur):
 		starts_total += 1
 		_starts.append(_clock)
 		while not _starts.is_empty() and _clock - _starts[0] > PACE_WINDOW_S:
@@ -788,17 +934,28 @@ func _next() -> void:
 	_tag.text = tr(str(sp["tag"])) if str(sp["tag"]) != "" else ""
 	_tag.visible = _tag.text != ""
 	_tag.add_theme_color_override("font_color", sp["tag_col"])
+	var toast := spk.begins_with("toast:")
+	var light: Color = NotifyStack.accent(spk.substr(6)) if toast else sp["tag_col"]
+	_badge.visible = _tag.visible or toast
+	if _badge.visible:
+		var symbol := NotifyStack.icon_for(str(_cur["text"]), spk.substr(6)) if toast else ""
+		_mark.show_mark("bot" if spk == "glim" else symbol, light)
+	_pill.tint(_pill.ink, light)
+	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if _badge.visible else HORIZONTAL_ALIGNMENT_CENTER
 	_col = sp["col"]
 	_label.add_theme_color_override("font_color", _col)
-	_lumi_t = 0.0  # [hud2] Lumi's feet measured now, not up to LUMI_EVERY_S ago (another screen size)
-	_measure_feet(_root.get_rect(), 0.0)
+	var whole_keys: String = str(_cur.get("keys", ""))
+	if whole_keys != "" and _cur.has("key") and is_start(_cur):
+		_cur["text"] = KeyText.plain(whole_keys)  # [keys] names for the device in use now, not when it queued
+	_paginate_radio(toast and _cur.has("key") and is_start(_cur))
 	var gm: Array = glitch_mask(str(_cur["text"]))
 	_chars = gm[0]
 	_mask = gm[1]
+	# [keys] This page's own keys (a long notice is cut into pages from its words).
+	_keys = KeyText.piece_of(whole_keys, _chars) if whole_keys != "" else ""
 	_choose_lines()
 	_heavy = _mask.has(true)
 	_calm_drawn = false
-	_bottom_y = -1.0  # [a11y] a new line fades in where it belongs (no glide across the prompt from the last spot)
 	_app_t = 0.0
 	_noise_t = 0.0
 	_hold = duration_for(_chars)
@@ -809,49 +966,111 @@ func _next() -> void:
 	_pill.visible = not _speech_hidden
 	_pill.modulate.a = 0.0
 	if not _speech_hidden and not spk.begins_with("toast:"):
-		Audio.duck(_hold + FADE_S * 2.0)  # [sound] music dips under the line
-		# [v4calm] owner item 50: no beep-talk. One soft chirp at the start of a WREN line, none for narration
-		_beeps_left = beeps_for(str(_cur["speaker"]), bool(_cur.get("first", true)))
+		_duck_line()
+		# One soft chirp per speaker turn. Narration stays silent.
+		var first_chunk := bool(_cur.get("first", true))
+		var since := _note_turn(str(_cur["speaker"])) if first_chunk else INF
+		_beeps_left = beeps_for(str(_cur["speaker"]), first_chunk, since)
 		_beep_t = 0.0
-		_beep_pitch = 1.2
+		_beep_pitch = 1.78 if spk == "glim" else 1.2
 
 
-## [a11y] Two balanced lines past LINE_CHARS; one line instead when the taller pill would not fit
-## between Lumi's feet and the HUD in play (never covering her or the prompt wins over line length).
+## Large type can turn a single caption into a wall of text on a handheld.
+## Use the fitted font and translated speaker name to page it before display.
+func _paginate_radio(new_notice: bool) -> void:
+	var text := str(_cur["text"])
+	var items := PackedStringArray([text])
+	if new_notice:
+		_cur["notice"] = text
+		items = chunks(text)
+	var view := _root.size
+	if not _is_low() and view.x > 0.0 and view.y > 0.0:
+		var room := radio_width(view.x) - _pill.get_theme_stylebox("panel").get_minimum_size().x
+		if _badge.visible:
+			room -= _badge.get_combined_minimum_size().x + SIGNAL_GAP
+		var limit := maxf(90.0, minf(view.y - 292.0, view.y * 0.30) - 20.0)
+		var face := _label.get_theme_font("font")
+		var px := _label.get_theme_font_size("font_size")
+		var width := maxf(room - 2.0, 80.0)
+		if new_notice and str(_cur["speaker"]).begins_with("toast:crew_") and text.contains("  ·  "):
+			items = _report_pages(text, face, px, width, limit)
+		var flags := TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND | TextServer.BREAK_ADAPTIVE
+		var i := 0
+		while i < items.size():
+			var line := plain(items[i])
+			var measured := face.get_multiline_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, width, px, -1, flags)
+			if measured.y <= limit or line.length() < 10:
+				i += 1
+				continue
+			var parts := _balance(_split_long(items[i], line.length() - 1))
+			items.remove_at(i)
+			for j: int in range(parts.size() - 1, -1, -1):
+				items.insert(i, parts[j])
+	for j: int in range(items.size() - 1, 0, -1):
+		var more := _cur.duplicate()
+		more["text"] = items[j]
+		more["first"] = false
+		if more.has("key"):
+			more["key"] = str(more["key"]) + "#%d" % j
+		_queue.push_front(more)
+		_cur["last"] = false
+	_cur["text"] = items[0]
+
+
+## A crew receipt is one message. Wrap between complete amounts so
+## "94 cleared" stays together even at the end of the first line.
+static func _report_pages(text: String, face: Font, px: int, width: float, height: float) -> PackedStringArray:
+	var pages := PackedStringArray()
+	var page := ""
+	var row := ""
+	var flags := TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND | TextServer.BREAK_ADAPTIVE
+	# Let a translated heading and its totals share a hold when they fit.
+	for field: String in text.split("  ·  ", false):
+		if page.is_empty():
+			page = field
+			row = field
+			continue
+		var next_row := row + " · " + field
+		var fits := face.get_string_size(next_row, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x <= width
+		var candidate := page + (" · " if fits else "\n") + field
+		if face.get_multiline_string_size(candidate, HORIZONTAL_ALIGNMENT_LEFT, width, px, -1, flags).y > height:
+			pages.append(page)
+			page = field
+			row = field
+		else:
+			page = candidate
+			row = next_row if fits else field
+	pages.append(page)
+	return pages
+
+
+## Flow radio messages in their column and balance centred cinematic captions.
 func _choose_lines() -> void:
+	if not _is_low():
+		# Flow the translation into the radio column. A manual break plus
+		# word wrapping would leave an orphan word on the middle line.
+		_put(_chars)
+		_fit_width()
+		return
 	var wrapped: String = wrap_two(_chars)
-	_label.text = wrapped
+	_put(wrapped)
 	_fit_width()
-	if wrapped != _chars and not _is_low() and not _fits_play():
-		_label.text = _chars
-		_fit_width()
-		if _label.autowrap_mode == TextServer.AUTOWRAP_OFF and _fits_play():
-			return  # one line it is (_chars and _mask stay as they are)
-		_label.text = wrapped
-		_fit_width()
 	if wrapped.length() > _chars.length():  # CJK: a break was inserted, not swapped for a space
 		_mask.insert(wrapped.find("\n"), false)
 	_chars = wrapped
 
 
-## [a11y] Whether the pill as it is now fits above the HUD without reaching Lumi's feet.
-func _fits_play() -> bool:
-	var view: Rect2 = _root.get_rect()
-	if view.size.y <= 0.0:
-		return true
-	var h: float = _mc.get_combined_minimum_size().y
-	var feet: float = _feet_y if _feet_y >= 0.0 else view.size.y * FEET_FALLBACK
-	return minf(view.size.y - PLAY_BOTTOM, _prompt_top() - 6.0) - h >= feet + FEET_GAP
-
-
-## Purposeful glitches. Readable words: a light flicker and scramble on appearance only (~150 ms).
-## Marked spans ([glitch], [REDACTED], █): heavy, continuous scramble.
+## Purposeful glitches (GF-152: "heavy glitch effect only on redacted story text"). Readable words
+## never change: no flicker, jitter or scramble. Marked spans ([glitch], [REDACTED], █) break up
+## heavily and keep breaking up while the line is up (noise_text): each of their characters flips
+## between itself and a block of static. The label keeps the width of its widest flip so the clean
+## words beside the span never shift.
 ## [a11y] Reduced motion: none of it; redacted words show once as a steady block (calm_text).
-func _glitch(_delta: float) -> void:
+func _glitch(delta: float) -> void:
 	if Settings.reduced_motion:
 		if not _calm_drawn:
 			_calm_drawn = true
-			_label.text = calm_text(_chars, _mask)
+			_put(calm_text(_chars, _mask))
 			_label.add_theme_color_override("font_color", _col)
 			offset = Vector2.ZERO
 			_dirty = false
@@ -860,12 +1079,62 @@ func _glitch(_delta: float) -> void:
 	# "Rocket piece: Se%d Stock" and "so we can 1$/k a0%", and the cyan / magenta flicker, read as
 	# a font bug. It was a 150 ms scramble on every line (toasts share this bar) and a constant
 	# one on [glitch] spans. The markup is still parsed and never reaches the screen.
-	if _label.text != _chars:
-		_label.text = _chars
+	if _heavy:
+		_noise_t -= delta
+		if _noise_t <= 0.0:
+			_noise_t = HEAVY_TICK_S
+			_label.text = noise_text(_chars, _mask, _noise_rng)
+			if _label.autowrap_mode == TextServer.AUTOWRAP_OFF:
+				_label.custom_minimum_size.x = _heavy_width()
+	elif _label.text != _chars and not (_keys != "" and _label.is_keyed()):  # [keys] a keyed line renames its keys itself on a device switch
+		_put(_chars)
 	if offset != Vector2.ZERO or _dirty:
 		offset = Vector2.ZERO
 		_label.add_theme_color_override("font_color", _col)
 		_dirty = false
+
+
+## [GF-152] Seconds between two flips of a redacted span.
+const HEAVY_TICK_S: float = 0.07
+## [GF-152] The static a redacted character breaks into (block elements: one width in any font).
+const HEAVY_NOISE: String = "▒░▓█"
+var _noise_rng := RandomNumberGenerator.new()
+
+
+## [GF-152] One frame of a breaking-up line: every heavy-glitch character is itself or a block of
+## static, at random; every other character (the readable words, spaces, line breaks) is untouched.
+static func noise_text(chars: String, mask: Array, rng: RandomNumberGenerator) -> String:
+	var out: PackedStringArray = chars.split("")
+	for i: int in out.size():
+		if i < mask.size() and bool(mask[i]) and out[i] != " " and out[i] != "\n" and rng.randf() < 0.6:
+			out[i] = HEAVY_NOISE[rng.randi_range(0, HEAVY_NOISE.length() - 1)]
+	return "".join(out)
+
+
+## [GF-152] The widest the line can get while its span flips (each redacted character at its wider
+## form), so the label does not change size under the reader's eyes.
+func _heavy_width() -> float:
+	var font: Font = _label.get_theme_font("font")
+	var px: int = _label.get_theme_font_size("font_size")
+	var widest: float = 0.0
+	for line: String in _chars.split("\n"):
+		widest = maxf(widest, font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x)
+	var extra: float = 0.0
+	var block: float = font.get_string_size("█", HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+	for i: int in _chars.length():
+		if i < _mask.size() and bool(_mask[i]) and _chars[i] != " " and _chars[i] != "\n":
+			extra += maxf(0.0, block - font.get_string_size(_chars[i], HORIZONTAL_ALIGNMENT_LEFT, -1, px).x)
+	return ceilf(widest + extra)
+
+
+## [keys] Puts `s` on the line: the page's keys as badges when `s` is its words (wrapped or not),
+## else plain text (speech, a redacted block).
+func _put(s: String) -> void:
+	var k: String = KeyText.rekey(s, _keys) if _keys != "" else ""
+	if k != "":
+		_label.set_keyed(k)
+	else:
+		_label.text = s
 
 
 ## [a11y] The line with its heavy-glitch characters as a steady block (reduced motion). Pure.
@@ -885,115 +1154,68 @@ func _log_shown() -> void:
 
 
 # --- [v6screens] Placement in play -------------------------------------------------------
-# Owner: the line sat across Lumi's lower body. In play the pill sits in the band between Lumi's
-# feet (her meshes projected to the screen, LumiScreen) and the bottom HUD: just above the prompt
-# line and the hotbar when there is room (PLAY_BOTTOM), else lower, right under her feet, over
-# the hotbar, which dims while the line covers it (hud.gd reads cover_rect()). It also moves left
-# of the goal card when a tall goal stack reaches down beside it. Checked at 1280x720, 1920x1080,
-# 2560x1080 and 1280x800, interface scale 0.8 to 1.5: `--ui-audit` (tools/ui_audit_run.gd).
-
-## Pill bottom above the screen bottom when there is room: just clear of the hotbar's ink (its
-## level number); it rises above the prompt line while one shows.
-const PLAY_BOTTOM: float = 148.0
-## The lowest the pill goes (over the hotbar) and the gap kept under Lumi's feet.
-const MIN_BOTTOM: float = 10.0
-const FEET_GAP: float = 14.0
-## Lumi's feet when she cannot be measured, as a share of the screen height.
-const FEET_FALLBACK: float = 0.68
-const LUMI_EVERY_S: float = 0.1
-
-var _feet_y: float = -1.0
-var _lumi_t: float = 0.0
-var _bottom_y: float = -1.0
-var _shift_x: float = 0.0
-var _cover := Rect2()
+# Radio traffic has its own left channel. Keep a horizontal gutter from
+# the tool dock, or move to the clear space below currency on small screens.
+const RADIO_GAP := 36.0
+const RADIO_MAX := 450.0
+const RADIO_MIN := 338.0
+var _layout_width := -1.0
+var _cinema := false
 
 
-## The pill's rect while it covers part of the bottom HUD in play (empty otherwise).
-func cover_rect() -> Rect2:
-	return _cover
+static func radio_width(canvas_w: float) -> float:
+	var lane := canvas_w * 0.5 - Hotbar.LEVEL_W * 0.5 - HudReadable.SAFE - RADIO_GAP
+	if lane >= RADIO_MIN:
+		return minf(RADIO_MAX, lane)
+	return minf(RADIO_MAX, maxf(180.0, canvas_w * 0.5 - HudReadable.SAFE - 68.0))
 
 
-func _measure_feet(view: Rect2, delta: float) -> void:
-	_lumi_t -= delta
-	if _lumi_t > 0.0 and _feet_y >= 0.0:
-		return
-	_lumi_t = LUMI_EVERY_S
-	var patch: Node3D = world.get("patch") as Node3D if world else null
-	var r: Rect2 = LumiScreen.rect(patch, get_viewport().get_camera_3d()) if patch else Rect2()
-	var feet: float = r.end.y if r.size.y > 1.0 else view.size.y * FEET_FALLBACK
-	_feet_y = feet if _feet_y < 0.0 or delta <= 0.0 else feet
+## [GF-152] Subtitles stay at the bottom at every size: the tool dock steps aside while a line is up
+## (Hotbar.radio_active), so a wide line on a narrow screen (960 wide, UI 150%) no longer jumps to
+## the top left. Touch screens keep it high: the move stick owns the bottom-left corner there.
+static func radio_origin(view: Vector2, panel: Vector2) -> Vector2:
+	var y := view.y - HudReadable.SAFE - panel.y
+	if DisplayServer.is_touchscreen_available():
+		y = minf(112.0, y)
+	return Vector2(HudReadable.SAFE, maxf(HudReadable.SAFE, y))
 
 
-## The goal stack's rect (top right), or empty.
-func _goal_rect() -> Rect2:
-	var hud: Node = world.get("hud") if world else null
-	if hud and hud.has_method("corner_rect"):  # [v7look] the goal stack and the base card under it
-		return hud.call("corner_rect")
-	var g: Control = hud.get("goals") as Control if hud else null
-	if g == null or not g.is_visible_in_tree():
-		return Rect2()
-	return g.get_global_rect()
-
-
-## Top of the HUD's prompt / context line while one shows (canvas y), else INF.
-func _prompt_top() -> float:
-	var hud: Node = world.get("hud") if world else null
-	if hud == null:
-		return INF
-	var top: float = INF
-	for k: String in ["_prompt"]:  # the context line fades out under a line by itself (hud.gd)
-		var l: Label = hud.get(k) as Label
-		if l and l.is_visible_in_tree() and l.text.strip_edges() != "" and l.modulate.a > 0.05:
-			var t0: float = l.get_global_rect().position.y
-			if hud.has_method("prompt_lift_px"):  # [v9d] where the prompt sits unlifted (it rises over this bar)
-				t0 += float(hud.call("prompt_lift_px"))
-			top = minf(top, t0)
-	if hud.has_method("hints_top"):  # [v7look] the key-hint pill, lifted over the hotbar on narrow screens
-		top = minf(top, float(hud.call("hints_top")))
-	return top
-
-
-## Where the pill's bottom edge goes in play (canvas y) and how far it shifts left.
-func play_spot(view: Rect2, pill_size: Vector2) -> Vector2:
-	return spot_for(view, pill_size, _feet_y, _prompt_top(), _goal_rect())
-
-
-## The placement rule (pure, tested): bottom edge y and left shift of the pill, given Lumi's feet
-## (canvas y), the prompt line's top (INF when none) and the goal stack's rect (empty when none).
-static func spot_for(view: Rect2, pill_size: Vector2, feet_y: float, prompt_top: float, goal: Rect2) -> Vector2:
-	var h: float = view.size.y
-	var want: float = minf(h - PLAY_BOTTOM, prompt_top - 6.0)
-	var top_min: float = feet_y + FEET_GAP
-	if want - pill_size.y < top_min:
-		want = minf(top_min + pill_size.y, h - MIN_BOTTOM)  # no room above the HUD: under her feet
-	var shift: float = 0.0
-	if goal.size.y > 0.0 and goal.end.y + 8.0 > want - pill_size.y:
-		var right: float = view.size.x * 0.5 + pill_size.x * 0.5
-		if right > goal.position.x - 12.0:
-			shift = maxf(goal.position.x - 12.0 - right, 12.0 - (view.size.x * 0.5 - pill_size.x * 0.5))
-	return Vector2(shift, want)
-
-
-func _place(delta: float) -> void:
+func _place(_delta: float) -> void:
 	var view: Rect2 = _root.get_rect()
 	if view.size.y <= 0.0:
 		return
-	_measure_feet(view, delta)
+	var cinema := _is_low()
+	if _layout_width != view.size.x or cinema != _cinema:
+		_layout_width = view.size.x
+		_cinema = cinema
+		_fit_width()
 	var sz: Vector2 = _mc.get_combined_minimum_size()
 	_mc.size = sz
-	var spot: Vector2 = play_spot(view, sz)
-	var bottom: float = lerpf(spot.y, view.size.y - 16.0, _low)
-	var shift: float = lerpf(spot.x, 0.0, _low)
-	if _bottom_y < 0.0 or delta <= 0.0 or not _pill.visible:
-		_bottom_y = bottom
-		_shift_x = shift
-	else:  # glide, never jump
-		_bottom_y = lerpf(_bottom_y, bottom, clampf(delta * 10.0, 0.0, 1.0))
-		_shift_x = lerpf(_shift_x, shift, clampf(delta * 10.0, 0.0, 1.0))
-	_mc.position = Vector2(roundf(view.size.x * 0.5 - sz.x * 0.5 + _shift_x), roundf(_bottom_y - sz.y))
-	var over_hud: bool = _low < 0.5 and _pill.visible and _bottom_y > minf(view.size.y - PLAY_BOTTOM, _prompt_top() - 6.0) + 2.0
-	_cover = Rect2(_mc.position, sz) if over_hud else Rect2()
+	if cinema:
+		_mc.position = Vector2((view.size.x - sz.x) * 0.5, view.size.y - 16.0 - sz.y).round()
+	else:
+		var receiver := radio_origin(view.size, sz)
+		var hud := world.get("hud") as HUD if world else null
+		if hud and hud.now_playing.is_visible_in_tree():
+			receiver = message_with_music(view.size,receiver,sz,hud.now_playing.get_global_rect())
+		_mc.position = receiver.round()
+
+
+## During speech the dock is hidden. Use its space to put the transmission
+## on the same baseline as the music player instead of stacking two panels.
+static func message_with_music(view: Vector2, origin: Vector2, panel: Vector2, deck: Rect2) -> Vector2:
+	var middle := Vector2((view.x - panel.x)*0.5, view.y - HudReadable.SAFE - panel.y)
+	if middle.x < deck.end.x+16:
+		middle.x = deck.end.x+16
+	if middle.x+panel.x <= view.x-HudReadable.SAFE and middle.y >= view.y-152.0 and deck.end.y >= view.y-40:
+		return middle
+	return avoid_player(origin,panel,deck)
+
+
+static func avoid_player(origin: Vector2, panel: Vector2, deck: Rect2) -> Vector2:
+	if Rect2(origin,panel).intersects(deck.grow(10.0)):
+		origin.y = maxf(HudReadable.SAFE,deck.position.y-panel.y-12.0)
+	return origin
 
 
 func _is_low() -> bool:
@@ -1004,14 +1226,16 @@ func _is_low() -> bool:
 
 
 func _process(delta: float) -> void:
+	# The city starts processing during warm-up, before the loader fades.
+	# Keep the first line and its reading time for the visible game.
+	if Loader.active or _under_screen or not visible:
+		return
 	_flush_held_toasts()
 	if not is_equal_approx(Settings.text_factor(), _factor_applied):  # [a11y] interface scale changed under Text size
 		_factor_applied = Settings.text_factor()
 		_apply_settings()
-	# Placement: inside the bottom letterbox bar during cinematics, above the hotbar in play.
-	var low: float = 1.0 if _is_low() else 0.0
-	_low = low if _low < 0.0 else move_toward(_low, low, delta * 4.0)
-	layer = 45 if low > 0.5 else 6
+	# Never slide through the tool dock when switching in and out of a film.
+	layer = 45 if _is_low() else 6
 	_place(delta)
 	# [v7look] A big moment has the screen (a base's arrival title): the bar fades out and the line
 	# waits where it is, then comes back and plays on (hush()).
@@ -1021,7 +1245,7 @@ func _process(delta: float) -> void:
 		return
 	_clock += delta
 	if _phase == 5:  # [guide] holding the next message back for the pace
-		if _queue.is_empty() or _is_low() or pace_wait(_queue[0], _starts, _last_hint, _clock) <= 0.0:
+		if _queue.is_empty() or not _waiting_for_slot(_queue[0]):
 			_next()
 		return
 	if _phase == 0:
@@ -1053,7 +1277,10 @@ func _process(delta: float) -> void:
 			if _pt >= FADE_S:
 				_pill.modulate.a = 0.0
 				if bool(_cur.get("last", true)):
+					var receipt: Callable = _cur.get("receipt", Callable())
 					line_done.emit(str(_cur["speaker"]))
+					if receipt.is_valid():
+						receipt.call()
 				_phase = 4
 				_pt = 0.0
 		4:

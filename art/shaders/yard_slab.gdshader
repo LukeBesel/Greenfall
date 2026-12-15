@@ -96,7 +96,7 @@ void fragment() {
 	float oil = smoothstep(0.62, 0.78, fbm(w * 0.45 + 13.0 + seed));
 	float core = smoothstep(0.7, 0.82, fbm(w * 0.45 + 13.0 + seed) + noise(w * 3.0) * 0.05);
 	alb *= 1.0 - oil * 0.45 - core * 0.25;
-	float scuff = smoothstep(0.35, 0.0, abs(fract(w.x * 0.9 + noise(w * 0.3) * 0.6) - 0.5)) * smoothstep(0.5, 0.75, noise(vec2(w.x * 0.3, w.y * 2.5)));
+	float scuff = (1.0 - smoothstep(0.0, 0.35, abs(fract(w.x * 0.9 + noise(w * 0.3) * 0.6) - 0.5))) * smoothstep(0.5, 0.75, noise(vec2(w.x * 0.3, w.y * 2.5)));
 	alb *= 1.0 - scuff * 0.12 * (1.0 - asphalt);
 	// Wind-blown dust collects toward the fence.
 	vec3 dust = vec3(0.47, 0.42, 0.35);
@@ -120,11 +120,19 @@ void fragment() {
 	float rough = mix(arm.g * 1.05, 0.7, pa * is_paint);
 	rough = mix(rough, 0.95, clamp(dm, 0.0, 1.0));
 	rough = mix(rough, 0.35, core * 0.8);
-	ALBEDO = alb * 1.22;  // lighter, sun-bleached concrete
-	ROUGHNESS = clamp(rough, 0.05, 1.0);
+	// Water collects along slab joints and in depressions. Reuse breakup at
+	// three scales, keeping drifts dry and painted directions legible.
+	float basin = big + 0.09 * joint + 0.06 * (chip - 0.5);
+	float film = smoothstep(0.43, 0.70, basin) * (1.0 - clamp(dm, 0.0, 1.0));
+	float pool = smoothstep(0.63, 0.69, basin) * film;
+	rough = mix(rough, 0.32, film);
+	rough = mix(rough, 0.24, pool);
+	ALBEDO = alb * 1.22 * (1.0 - 0.24 * film);
+	SPECULAR = mix(0.32, 0.42, pool);
+	ROUGHNESS = clamp(rough, 0.24, 1.0);
 	AO = arm.r;
 	NORMAL_MAP = mix(nrm, vec3(0.5, 0.5, 1.0), clamp(pa * is_paint * 0.6 + dm * 0.7, 0.0, 1.0));
-	NORMAL_MAP_DEPTH = 1.0;
+	NORMAL_MAP_DEPTH = mix(0.36, 0.04, max(film * 0.72, pool)) * (1.0 - 0.6 * smoothstep(0.01, 0.055, length(fwidth(w))));
 	if (glow > 0.0) {
 		float strip = smoothstep(0.035, 0.01, abs(max(abs(w.x), abs(w.y)) - (half_size - 0.95)));  // a hairline
 		float pulse = 0.75 + 0.25 * sin(TIME * 1.6 - length(w) * 0.6);

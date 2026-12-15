@@ -71,6 +71,121 @@ func test_survey_card_shows_the_hud_planet_percent() -> void:
 		assert_ne(str(head[1]), str(flat[1]), "the line under it names the HUD's meaning")
 	assert_eq(HUD.fmt_small_pct(0.261), "0.261")
 	assert_eq(HUD.fmt_small_pct(0.0), "0.0000")
+	assert_eq(HUD.fmt_small_pct(0.01), "0.010")
+	assert_eq(HUD.fmt_small_pct(15.0), "15.00")
+	assert_eq(HUD.fmt_small_pct(100.0), "100.00")
+
+
+func test_survey_map_and_goal_card_agree_one_cell_before_the_gate() -> void:
+	var g: GlobeView = autofree(GlobeView.new())
+	for counts: Vector2i in [Vector2i(437, 8726), Vector2i(1310, 8734), Vector2i(15, 100), Vector2i(29, 100), Vector2i(100, 100)]:
+		g.planet_fraction_fn = func() -> float: return float(counts.x) / counts.y
+		var shown := str(g.headline(0, 0)[0]).trim_suffix(" %")
+		var card := str(Objectives.survey_progress(counts, 1.0, false)[1])
+		assert_eq(shown, card.get_slice("%", 0))
+		if counts.x == 1310:
+			assert_eq(shown, "14.99")
+
+
+func test_live_map_counts_optional_ground_once_and_names_only_a_known_side_stop() -> void:
+	var saved := GameState.orbit
+	var cfg: Dictionary = Hub._hub_cfg()["far_hub"]
+	var old_over: Variant = cfg.get("pct_over", "built_regions")
+	GameState.orbit = {"schema": 1}
+	cfg["pct_over"] = "all_regions"
+	var layers: OrbitLayers = autofree(OrbitLayers.new())
+	layers.so = autofree(SliceOrbit.new())
+	layers.so.globe = autofree(OrbitPlanet.new())
+	layers.so.sites = autofree(OrbitSites.new())
+	layers.so.sites.purpose = autofree(HubPurpose.new())
+	var sm: SiteManager = autofree(SiteManager.new())
+	layers.so.globe.site_manager = sm
+	layers.so.sites.sm = sm
+	layers.so.sites.purpose.sm = sm
+	sm.cells = SphereCells.new(9)
+	sm.sites.resize(10)
+	sm.built.resize(10)
+	sm.built[0] = 1
+	sm.regions.resize(10)
+	sm.regions[0] = PackedInt32Array([0, 1, 2, 3])
+	sm.regions[9] = PackedInt32Array([3, 4])  # 3 overlaps the home region.
+	sm.regions[5] = PackedInt32Array([5, 6, 7, 8])
+	sm._region_of = {0: 0, 1: 0, 2: 0, 3: 0, 4: 9, 5: 5, 6: 5, 7: 5, 8: 5}
+	sm.cells.flags[7] = SphereCells.F_HUB
+	sm.cells.set_state(8, 5)
+	for i: int in [3, 4, 5]:
+		sm.cells.set_junk(i, 0.0)
+	var g := GlobeView.new()
+	g.areas_fn = layers.map_areas
+	g.survey_fn = layers.map_survey
+	g.planet = PlanetData.new()
+	add_child_autofree(g)
+	sm.nearest = 5
+	g._refresh_text()
+	var rd := g.read_progress()
+	assert_eq(rd.shown_rows, 6)
+	assert_eq(rd.rows[1].name, "?")
+	assert_eq(rd.done, 0, "a clean locked region is not yet a completed base")
+	assert_eq(rd.here, "", "an unvisited nearest stop does not reveal its name")
+	assert_eq(rd.ok, 3)
+	assert_eq(rd.n, 7)
+	assert_eq(rd.pct, 42, "three of seven, even though the main rows sum to three of six")
+	assert_string_contains(rd.big, "42.85%", "without a named yard the headline shows the planet")
+	# [GF-164/GF-185] The big number is the HUD's own: SiteManager.planet_fraction in the HUD's digits.
+	assert_eq(rd.big, g.tr("%s%% clean") % HUD.fmt_small_pct(sm.planet_fraction() * 100.0), "the map's big % is the HUD's planet %")
+	assert_eq(rd.left, 4, "seven hexes count, three are clean: four left")
+	assert_string_contains(rd.sub, g.tr("%s hexes left") % "4")
+	assert_string_contains(rd.sub, g.tr("%d of %d bases clean") % [0, 6])
+	HubPlan.state(5)["seen"] = true
+	sm.nearest = 0
+	layers.so.sites.purpose.site = 5
+	g._refresh_text()
+	rd = g.read_progress()
+	assert_string_contains(rd.sub, g.tr("%s: %s%% clean") % [HubPlan.hub_name("verdance", 5), "50"], "the current side stop takes priority under the planet")
+	assert_eq(rd.here_pct, 50)
+	assert_string_contains(rd.big, "42.85%", "the big number stays the planet's at a base")
+	sm.cells.set_junk(6, 0.0)
+	HubPlan.state(9)["seen"] = true
+	g._refresh_text()
+	rd = g.read_progress()
+	assert_eq(rd.here_pct, 100)
+	assert_eq(rd.ok, 4)
+	assert_eq(rd.n, 7)
+	assert_eq(rd.done, 1, "only the visited clean main row earns its tick")
+	var profile := CradleMode.profile
+	CradleMode.profile = CradleMode.default_profile()
+	for entry: Dictionary in HubPlan.entries("verdance"):
+		if HubPlan.is_main("verdance", entry.site) and entry.site != 0:
+			HubPlan.state(entry.site)["woken"] = true
+	assert_eq(g.survey_progress().total, 6, "the first flight still has six bases")
+	CradleMode.worlds().append({"index": 1, "planet": "ochre"})
+	g._refresh_text()
+	rd = g.read_progress()
+	assert_eq(rd.total, 10)
+	assert_eq(rd.done, 2, "one main yard and the current side town are clean")
+	assert_eq(rd.shown_rows, 6, "the extra towns do not extend the card")
+	assert_eq(rd.here_pct, 100)
+	assert_eq(rd.ok, 4, "the local headline does not count the same ground twice")
+	assert_eq(rd.n, 7)
+	for entry: Dictionary in HubPlan.entries("verdance"):
+		if not HubPlan.is_main("verdance", entry.site):
+			HubPlan.state(entry.site)["woken"] = true
+	layers.so.sites.purpose.site = 0
+	rd = g.survey_progress()
+	assert_eq(rd.total, 10)
+	assert_eq(rd.done, 2, "the clean side town still counts from Home and empty regions do not")
+	cfg["pct_over"] = "built_regions"
+	g._refresh_text()
+	rd = g.read_progress()
+	assert_eq(rd.ok, 1)
+	assert_eq(rd.n, 4)
+	assert_eq(rd.done, 0, "legacy unbuilt ground cannot earn a completion tick")
+	assert_false(rd.rows[1].done)
+	CradleMode.profile = profile
+	cfg["pct_over"] = old_over
+	GameState.orbit = saved
+	# Replacing the area rows calls queue_free on the old controls.
+	await get_tree().process_frame
 
 
 func test_a_world_has_one_system_map() -> void:

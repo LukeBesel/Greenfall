@@ -136,6 +136,7 @@ static func build(v: RobotVisual) -> void:
 			dark = v._gloss(Color(0.1, 0.1, 0.11), 0.3, 0.6, 0.4)
 			plates = dark
 			blade = Mats.metal("chrome")
+	v.theme_paint(paint, pale)
 	var gear: Material = v._worn(Color(0.36, 0.34, 0.31), 0.3, 0.8, 0.8) if lk == "salvage" else Mats.metal("steel")
 	var mats: Dictionary = {"paint": paint, "pale": pale, "dark": dark, "plates": plates, "blade": blade, "gear": gear}
 	var b: Dictionary = {}
@@ -281,6 +282,10 @@ static func build(v: RobotVisual) -> void:
 	var bb: Dictionary = {}
 	_add(bb, "paint", RobotVisual._rbox(Vector3(0.12, 0.16, 0.42), 0.04, 1), Vector3(0, 0.03, -0.16), Vector3(10.6, 0, 0))
 	_add(bb, "paint", RobotVisual._rbox(Vector3(0.12, 0.14, 0.36), 0.04, 1), Vector3(0, 0.03, -0.46), Vector3(-12.0, 0, 0))
+	# Two contrasting bands keep the elbow legible against Anvil's rusty floor.
+	for dz: float in [-0.095, -0.02]:
+		var offset := Basis(Vector3.RIGHT, deg_to_rad(-12.0)) * Vector3(0, 0, dz)
+		_add(bb, "dark", ProcMesh.box(Vector3(0.124, 0.145, 0.031)), Vector3(0, 0.03, -0.46) + offset, Vector3(-12.0, 0, 0))
 	_add(bb, "dark", _cyl(0.036, 0.036, 0.18, 10), ELBOW, Vector3(0, 0, 90))
 	_add(bb, "dark", ProcMesh.box(Vector3(0.05, 0.06, 0.06)), BOOM_EAR + Vector3(0, 0.025, 0))
 	_add(bb, "dark", ProcMesh.box(Vector3(0.05, 0.06, 0.06)), STICK_FOOT + Vector3(0, -0.03, 0))
@@ -304,13 +309,16 @@ static func build(v: RobotVisual) -> void:
 	var bent: bool = lk == "salvage"
 	var guard := v._node(stick, SAW_AT, Vector3(18, -6, 16) if bent else Vector3.ZERO)
 	var gmat: Material = mats["patch"] if bent else paint
-	v._mi(guard, _guard_mesh(0.06, SAW_R + 0.025, 0.055), gmat, Vector3(0, -0.02, 0) if bent else Vector3.ZERO, Vector3.ZERO, Vector3(1, 0.82, 1.08) if bent else Vector3.ONE)
+	v._mi(guard, _guard_mesh(0.06, SAW_R + 0.025, 0.076), gmat, Vector3(0, -0.02, 0) if bent else Vector3.ZERO, Vector3.ZERO, Vector3(1, 0.82, 1.08) if bent else Vector3.ONE)
 
 	var saw := v._node(stick, SAW_AT)
 	var wb2: Dictionary = {}
 	_add(wb2, "blade", _cyl(SAW_R, SAW_R, 0.008, 16), Vector3.ZERO, Vector3(0, 0, 90))
 	_add(wb2, "dark", _cyl(0.05, 0.05, 0.03, 10), Vector3.ZERO, Vector3(0, 0, 90))
-	_add(wb2, "dark", ProcMesh.box(Vector3(0.012, 0.012, SAW_R * 1.5)), Vector3.ZERO)
+	# Uneven spacing gives the wheel a visible index as it winds up and coasts.
+	for a: float in [0.0, 0.34, 0.68, PI]:
+		_add(wb2, "dark", ProcMesh.box(Vector3(0.014, 0.064, 0.029)), Vector3(0, cos(a), sin(a)) * 0.128, Vector3(rad_to_deg(a), 0, 0))
+	_add(wb2, "blade", _cyl(0.022, 0.022, 0.038, 6), Vector3.ZERO, Vector3(0, 0, 90))
 	_flush(v, saw, wb2, mats)
 
 	# Rams: barrel from the foot, rod from the ear; aimed every frame.
@@ -453,7 +461,8 @@ static func animate(v: RobotVisual, speed: float, working: bool, delta: float) -
 	var spin: float = move_toward(float(sc["spin"]), target, dt * (14.0 if target > 0.0 else 6.0))
 	sc["spin"] = spin
 	var saw: Node3D = sc["saw"]
-	saw.rotation.x = fmod(saw.rotation.x + (spin + 14.0 * blip) * dt, TAU)
+	var turn := (spin + 14.0 * blip) * dt
+	saw.rotation.x = fmod(saw.rotation.x + turn * (0.24 if Settings.reduced_motion else 1.0), TAU)
 	# Sparks off the cut: only while the blade is at speed and down.
 	var cutting: bool = working and spin > 16.0 and work > 0.95
 	var xf: Transform3D = turret.transform * boom.transform * stick.transform
@@ -463,11 +472,15 @@ static func animate(v: RobotVisual, speed: float, working: bool, delta: float) -
 	hot.visible = cutting
 	if cutting:
 		hot.position = cut
-		var k: float = 0.8 + 0.2 * sin(t * 23.0)
+		var k: float = 0.9 if Settings.reduced_motion else 0.8 + 0.2 * sin(t * 23.0)
 		hot.scale = Vector3.ONE * k
-	var emit: float = float(sc["emit"]) + (dt if cutting else 0.0)
+	var emit: float = float(sc["emit"]) + dt if cutting and not Settings.reduced_motion else 0.0
 	var sparks: Array = sc["sparks"]
 	for s: MeshInstance3D in sparks:
+		if Settings.reduced_motion:
+			s.visible = false
+			s.set_meta("life", 0.0)
+			continue
 		var life: float = float(s.get_meta("life"))
 		if life <= 0.0:
 			if emit >= 0.08:

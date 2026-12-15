@@ -119,3 +119,63 @@ func test_site_prefabs_build_local() -> void:
 				var c: Vector3 = root.to_local(gi.global_transform * aabb.get_center())
 				r = maxf(r, Vector2(c.x, c.z).length())
 			assert_lt(r, 60.0, "%s stays within its patch" % id)
+
+
+func _workyard(holder: Node3D, stage: int, _restoration: float) -> void:
+	for i: int in 5:
+		var mesh := BoxMesh.new()
+		mesh.size = Vector3(2 + i, 2, 2)
+		var mi := MeshInstance3D.new()
+		mi.mesh = mesh
+		mi.position = Vector3(i * 10, 1, 0)
+		if stage > 1:
+			match i:
+				0:  # The office moves but keeps its geometry.
+					mi.position.z = 7.0
+					mi.rotation.y = 0.8
+					if stage == 3:
+						mesh.subdivide_width = 1  # same bounds, different faces
+				1: mesh.size.x = 5.5  # the workbench widens
+				2: mi.visible = false
+				3: mi.set_meta("no_collide", true)
+				4: mesh.size.y = 0.2
+		holder.add_child(mi)
+
+
+func test_ochre_reuses_only_exact_shapes_for_one_yard_update() -> void:
+	var p := SitePrefab.new()
+	p.planet_id = "ochre"
+	p.builder = _workyard
+	add_child_autofree(p)
+	p.build()
+	assert_eq(p.body.get_child_count(), 5)
+	var office: Shape3D = p.body.get_child(0).shape
+	var bench: WeakRef = weakref(p.body.get_child(1).shape)
+	watch_signals(p)
+	p.set_stage(2)
+	assert_signal_emit_count(p, "rebuilt", 1)
+	assert_true(p.is_built)
+	assert_eq(p.body.get_child_count(), 2, "invisible, excluded and low meshes leave no stale colliders")
+	assert_same(p.body.get_child(0).shape, office, "identical local triangles retain their cooked shape")
+	assert_null(bench.get_ref(), "the previous workbench is released with the old yard")
+	for i: int in 2:
+		var cs: CollisionShape3D = p.body.get_child(i)
+		var mi: MeshInstance3D = p.content.get_child(i)
+		assert_true(cs.global_transform.is_equal_approx(mi.global_transform))
+		assert_eq((cs.shape as ConcavePolygonShape3D).get_faces(), mi.mesh.get_faces(),
+			"the live collision matches the rebuilt geometry")
+	await get_tree().physics_frame
+	var space := p.get_world_3d().direct_space_state
+	for at: Vector3 in [Vector3(0, 3, 0), Vector3(0, 3, 7), Vector3(12.5, 3, 0)]:
+		var ray := PhysicsRayQueryParameters3D.create(at, at + Vector3.DOWN * 5.0, 1)
+		assert_eq(space.intersect_ray(ray).get("collider"), null if at.x == 0 and at.z == 0 else p.body,
+			"the old route clears and both new footprints stop a ground ray")
+	p.set_stage(3)
+	assert_not_same(p.body.get_child(0).shape, office, "bounds alone cannot identify an unchanged mesh")
+	var other := SitePrefab.new()
+	other.planet_id = "ochre"
+	other.builder = _workyard
+	other.stage = 2
+	add_child_autofree(other)
+	other.build()
+	assert_not_same(other.body.get_child(0).shape, office, "a later world owns its own collision")

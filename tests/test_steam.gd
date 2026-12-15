@@ -98,10 +98,12 @@ func test_achievement_unlock_is_mirrored_and_stored() -> void:
 
 
 func test_existing_unlocks_sync_on_load() -> void:
-	GameState.flags["achievements"] = {"hex_1": 1.0, "cube_1": 2.0}
+	GameState.flags["achievements"] = {"hex_1": 1.0, "cube_1": 2.0, "extras_weekly_1": 3.0}
 	SteamService.attach(_fake, false)
 	assert_true(_fake.achievements.has("HEX_1"))
 	assert_true(_fake.achievements.has("CUBE_1"))
+	assert_false(_fake.achievements.has("EXTRAS_WEEKLY_1"))
+	assert_eq(Achievements.unlocked_map().get("extras_weekly_1"), 3.0)
 
 
 func test_stats_mapping() -> void:

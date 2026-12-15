@@ -6,6 +6,7 @@ extends PanelContainer
 
 signal bought(id: String, count: int)
 
+var compact := false  # One column in the Build detail pane.
 var upgrade_id: String
 var is_best_value: bool = false
 
@@ -34,7 +35,7 @@ func _init(id: String) -> void:
 
 
 func _ready() -> void:
-	custom_minimum_size = Vector2(330, 0)
+	custom_minimum_size = Vector2(0 if compact else 330, 0)
 	clip_contents = true
 	var def: Dictionary = Economy.upgrade_defs[upgrade_id]
 	var vb := VBoxContainer.new()
@@ -43,7 +44,7 @@ func _ready() -> void:
 	var top := HBoxContainer.new()
 	top.add_theme_constant_override("separation", 10)
 	vb.add_child(top)
-	_icon = UIIcon.new(str(def.get("icon", "cube")), 40, BenchKit.HOLO)  # [ui2] smaller, holo
+	_icon = UIIcon.new(str(def.get("icon", "cube")), 40, MachineKit.MUTED)  # [machines] quiet ink
 	top.add_child(_icon)
 	var tvb := VBoxContainer.new()
 	tvb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -53,15 +54,15 @@ func _ready() -> void:
 	tvb.add_child(_name)
 	_level = UITheme.label(tr("Lv 0"), 16, UITheme.MUTED)
 	tvb.add_child(_level)
-	_tag = UITheme.label(tr("BEST VALUE"), 13, Color(0.15, 0.1, 0.05))
-	_tag.add_theme_stylebox_override("normal", UITheme.box(UITheme.GOLD, Color(0, 0, 0, 0), 0, 8, 4))
+	_tag = MachineKit.text(tr("BEST VALUE"), 13, MachineKit.INK, MachineKit.caps_font())
+	_tag.add_theme_stylebox_override("normal", MachineKit.fill(MachineKit.SELECT, 3, 4))
 	_tag.add_theme_constant_override("outline_size", 0)
 	_tag.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	_tag.visible = false
 	_tag.mouse_filter = Control.MOUSE_FILTER_STOP  # [focus] hover it to read what it means
 	_tag.tooltip_text = tr("The most gain for the cubes it costs.")
 	top.add_child(_tag)
-	_desc = UITheme.label(tr(str(def.get("desc", ""))), 15, UITheme.MUTED)
+	_desc = UITheme.label("", 15, UITheme.MUTED)
 	_desc.autowrap_mode = TextServer.AUTOWRAP_WORD
 	vb.add_child(_desc)
 	_change = UITheme.label("", 19, UITheme.GREEN)
@@ -69,7 +70,7 @@ func _ready() -> void:
 	var cost_row := HBoxContainer.new()
 	vb.add_child(cost_row)
 	cost_row.add_child(CurrencyIcon.new("cubes", 22.0))  # [ui2] the same cube glyph everywhere
-	_cost = UITheme.label("", 19, BenchKit.OK)
+	_cost = MachineKit.text("", 19, MachineKit.AMBER, MachineKit.head_font())
 	cost_row.add_child(_cost)
 	var sp := Control.new()
 	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -85,13 +86,24 @@ func _ready() -> void:
 	btns.add_theme_constant_override("separation", 8)
 	vb.add_child(btns)
 	_btn1 = _make_btn(tr("Buy"), 1, btns)
+	_btn1.clip_text = true  # [machines2] "Need 1.2K more cubes." stays inside the card
+	_btn1.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_btn10 = _make_btn("x10", 10, btns)
 	_btnmax = _make_btn(tr("Max"), 0, btns)
+	MachineKit.quiet(_btnmax)  # [machines2] one amber verb per card: Buy; Max is the quiet second
 	_btn10.visible = false  # [ui2] Buy and Max are enough
 	_breakdown = UITheme.label("", 13, UITheme.MUTED)
 	_breakdown.autowrap_mode = TextServer.AUTOWRAP_WORD
 	_breakdown.visible = false
 	vb.add_child(_breakdown)
+	if compact:
+		for label: Label in [_name, _change, _breakdown, _desc, _eta]:
+			label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_eta.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_eta.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		sp.visible = false
+		_name.add_theme_font_size_override("font_size", 17)
+		_change.add_theme_font_size_override("font_size", 16)
 	# Overlays for the buy flourish.
 	_flash = ColorRect.new()
 	_flash.color = Color(1, 1, 0.8, 0)
@@ -185,6 +197,7 @@ func refresh() -> void:
 	var unit: String = tr(str(def.get("unit", "")))
 	var before: float = Economy.stat_with_upgrade_level(upgrade_id, lv)
 	var after: float = Economy.stat_with_upgrade_level(upgrade_id, lv + 1)
+	_desc.text = BenchLists.upgrade_description(upgrade_id, before if maxed else after)
 	if not unlocked and def.has("requires_station") and not Stations.built_in_state(str(def["requires_station"])):
 		_change.text = tr("Build the %s first (Build tab)") % tr(str(Economy.read_json("res://data/stations.json").get(str(def["requires_station"]), {}).get("name", def["requires_station"])))  # [camp]
 		_change.add_theme_color_override("font_color", UITheme.MUTED)
@@ -198,40 +211,50 @@ func refresh() -> void:
 		_change.add_theme_color_override("font_color", UITheme.MUTED)
 	elif maxed:
 		_change.text = tr("%s%s  (max)") % [_fmt(before), unit]
-		_change.add_theme_color_override("font_color", UITheme.GOLD)
+		_change.add_theme_color_override("font_color", MachineKit.OLIVE)
 	elif str(def["stat"]) in ["auto_compactor", "baler_unlocked", "signal_finder"]:  # [pace] on/off unlocks
 		_change.text = tr("Off  →  On")
-		_change.add_theme_color_override("font_color", UITheme.GREEN)
+		_change.add_theme_color_override("font_color", MachineKit.CREAM)
 	else:
 		_change.text = "%s%s  →  %s%s" % [_fmt(before), unit, _fmt(after), unit]
-		_change.add_theme_color_override("font_color", UITheme.GREEN)
+		_change.add_theme_color_override("font_color", MachineKit.CREAM)
 	var money: BigNum = GameState.get_currency("cubes")
 	var cost: BigNum = Economy.upgrade_cost(upgrade_id)
-	_cost.text = tr("MAX") if maxed else Settings.fmt(cost)
-	var ratio: float = 1.0 if maxed else clampf(money.ratio_to(cost), 0.0, 1.0)
-	_bar.value = ratio
-	_affordable = unlocked and not maxed and ratio >= 1.0
-	_cost.add_theme_color_override("font_color", BenchKit.OK if _affordable or maxed else (BenchKit.SHORT if ratio < 1.0 else UITheme.MUTED))  # [ui2] green = affordable, red = short; [ui4] muted = locked
+	_cost.text = tr("MAX") if maxed else Currencies.exact_text(cost.to_float())
+	var enough := money.gte(cost)
+	_bar.value = 1.0 if maxed or enough else clampf(money.ratio_to(cost), 0.0, 1.0)
+	_affordable = unlocked and not maxed and enough
+	_cost.add_theme_color_override("font_color", MachineKit.AMBER if _affordable else (MachineKit.OLIVE if maxed else MachineKit.MUTED))  # [machines] amber = you can pay, muted = not yet
 	var can10: int = Economy.max_affordable(upgrade_id)
 	_btn1.disabled = not _affordable
+	var why: String = ListDetail.need_text({"cubes": cost.to_float()}) if unlocked and not maxed and not _affordable else ""
+	_btn1.text = why if why != "" else tr("Buy")  # [machines2] the button says what is missing
 	_btn10.disabled = not unlocked or maxed or can10 < 2
 	_btn10.text = "x%d" % mini(10, maxi(can10, 2)) if can10 >= 2 else "x10"
 	_btnmax.disabled = not unlocked or maxed or can10 < 1
 	_btnmax.text = tr("Max (%d)") % can10 if can10 > 1 else tr("Max")
 	# [focus] What each button does, or why it can't (a dim button always says why).
-	var why: String = ""
+	why = ""
 	if not unlocked:
 		why = Economy.lock_reason(upgrade_id)
 	elif maxed:
 		why = tr("Already at the top level.")
 	elif not _affordable:
 		why = ListDetail.need_text({"cubes": cost.to_float()})
-	_tip(_btn1, why if _btn1.disabled else TipPanel.text(tr("Buy one level"), _change.text, Currencies.cost_text({"cubes": cost.to_float()})))
-	_tip(_btnmax, why if _btnmax.disabled else tr("Buy every level your cubes can pay for."))
-	if _affordable or maxed or not unlocked or ratio >= 1.0:  # [ui4] locked: the lock line says why; never a negative "need"
+	_tip(_btn1, why if _btn1.disabled else TipPanel.text(tr("Buy one level"), _change.text,
+			Currencies.cost_text({"cubes": cost.to_float()}, 1.0, true)))
+	# The Bale stations panel offers Max alongside Buy. Show exactly what
+	# Max will take in the currency of the planet the station belongs to.
+	if _btnmax.disabled:
+		_tip(_btnmax, why)
+	else:
+		var bill := Economy.cost_for_n(upgrade_id, can10)
+		_tip(_btnmax, TipPanel.text(_btnmax.text, "", Currencies.cost_text({"cubes": bill.to_float()}, 1.0, true)))
+	if enough or maxed or not unlocked:  # Locked cards already say why.
 		_eta.text = ""
 	else:
-		var rate: float = GameState.income_rate()
+		# Estimate the wait from paid deliveries, excluding the starter kit and Lumi's sales.
+		var rate := GameState.crew_sale_rate()
 		var need: float = cost.sub(money).to_float()
 		var need_txt: String = Currencies.missing_text("cubes", cost.to_float())  # [v14qa] the price as shown minus the balance as shown (49.6 of 55: "need 6", not 5)
 		_eta.text = (tr("need %s · ~%s") % [need_txt, _fmt_time(need / rate)]) if rate > 0.01 else tr("need %s") % need_txt  # [ui2] the missing amount
@@ -240,10 +263,10 @@ func refresh() -> void:
 	for b: Dictionary in Economy.stat_breakdown(def["stat"]):
 		lines.append("%s %s" % [b["source"], tr(str(b["text"]))])
 	_breakdown.text = tr("Where it comes from:  %s") % "  ·  ".join(lines)
-	# [ui2] Holo card: a green glowing frame when you can buy it, a quiet one when you can't.
-	add_theme_stylebox_override("panel", BenchKit.holo(Color(BenchKit.OK, 0.7) if _affordable else Color(BenchKit.HOLO, 0.2), BenchKit.CARD_BG, 0.9 if _affordable else 0.2, 10, 12))
-	modulate = Color(1, 1, 1, 0.55) if not unlocked else (Color.WHITE if _affordable or maxed else Color(0.82, 0.84, 0.86))
-	_bar.modulate = BenchKit.OK if _affordable else BenchKit.HOLO
+	# [machines] A plain painted card: the amber price says you can buy it, no glowing frame.
+	add_theme_stylebox_override("panel", MachineKit.fill(MachineKit.STEEL_DOWN, 3, 12, MachineKit.SEAM))
+	modulate = Color(1, 1, 1, 0.55) if not unlocked else Color.WHITE
+	_bar.modulate = MachineKit.AMBER if _affordable else MachineKit.MUTED
 
 
 static func _tip(b: Control, t: String) -> void:

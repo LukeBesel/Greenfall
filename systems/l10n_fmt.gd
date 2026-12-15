@@ -38,11 +38,13 @@ static func has_count(currency: String) -> bool:
 ## "<amount> <currency>" for a big formatted amount ("1.2K cubes", "1 seed"); `plus` prefixes "+".
 ## [money] Legacy ids are converted to the currency they pay now. [planets-money] Cubes are counted
 ## in planet `planet`'s money ("" = the current planet): "12 glass", "1 ingot".
-static func amount(currency: String, value: float, plus: bool = false, planet: String = "") -> String:
+static func amount(currency: String, value: float, plus: bool = false, planet: String = "", exact: bool = false) -> String:
 	var c: String = Currencies.canonical(currency)
 	if c != currency:
 		value *= Currencies.rate(currency)
-	var txt: String = Settings.fmt(BigNum.from_float(value))
+	if Currencies.is_currency(c):
+		value = Currencies.have_units(value)
+	var txt: String = Currencies.exact_text(value) if exact else Settings.fmt(BigNum.from_float(value))
 	var n: int = int(clampf(round(value), 0.0, 1.0e9))
 	var out: String
 	match c:

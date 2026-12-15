@@ -42,6 +42,27 @@ func test_fresh_game_is_tier_one_with_only_upgrades_and_build() -> void:
 		assert_false(UpgradesScreen.tab_visible(tab), "%s is shut on a fresh bench" % tab)
 
 
+## [GF-158] Owner (11 Dec): "Locked tabs show a lock and can't be opened."
+func test_shut_tabs_show_a_lock_and_do_not_open() -> void:
+	var scr := UpgradesScreen.new()
+	add_child_autofree(scr)
+	var by_id: Dictionary = {}
+	for i: int in UpgradesScreen.TABS.size():
+		by_id[str(UpgradesScreen.TABS[i]["id"])] = scr._tab_buttons[i]
+	var rb: Button = by_id["research"]
+	assert_true(rb.visible, "the shut Research tab is on the row")
+	assert_true(rb.disabled, "and cannot be pressed")
+	var lk: Control = rb.get_node_or_null("Lock") as Control
+	assert_true(lk != null and lk.visible, "it shows a lock")
+	assert_string_contains(rb.tooltip_text, UpgradesScreen.tab_lock_reason("research"))
+	assert_false((by_id["bots"] as Button).visible, "the Bot Bay's robots never sit on the workbench row")
+	assert_false((by_id["patch"] as Button).disabled, "Upgrades is open")
+	GameState.flags["bench_tier"] = 3
+	scr._style_tabs()
+	assert_false(rb.disabled, "a bench tier opens it")
+	assert_false(lk.visible, "and the lock goes")
+
+
 func test_earning_cubes_alone_opens_no_tab() -> void:
 	assert_eq(BenchTiers.tier(), 1)  # the save's tier is fixed now
 	GameState.stats["cubes_earned_total"] = BigNum.from_float(1.0e6).serialize()
@@ -82,6 +103,33 @@ func test_tier_two_waits_for_the_tower_and_a_clean_hex_then_costs() -> void:
 	assert_true(BenchTiers.tab_open("bots") and BotBay.built())
 
 
+## [GF-154] "Every reward message names exactly what you got": the Bot Bay's starter kit pays cubes
+## and Parts on top of the build, so the buy shows a receipt with what the wallet gained.
+func test_bot_bay_kit_shows_a_receipt_of_what_it_paid() -> void:
+	GameState.flags["signal_tower"] = 1
+	GameState.stats["hexes_cleaned"] = 1.0
+	var cost: Dictionary = BenchTiers.next_cost()
+	for k: String in cost:
+		GameState.currencies[k] = BigNum.from_float(float(cost[k]))
+	var kit: Dictionary = BenchTiers.def(2).get("grants", {})
+	assert_false(kit.is_empty(), "the Bot Bay brings a kit")
+	var toasts: Array[String] = []
+	var on_toast := func(text: String, _kind: String = "") -> void: toasts.append(text)
+	EventBus.toast.connect(on_toast)
+	var ok := BenchTiers.buy()
+	EventBus.toast.disconnect(on_toast)
+	assert_true(ok)
+	var receipt := ""
+	for t: String in toasts:
+		if t.begins_with("Starter kit:"):
+			receipt = t
+	assert_ne(receipt, "", "the kit has a receipt toast: %s" % [toasts])
+	for k: String in kit:
+		var gained := Currencies.have_units(GameState.get_currency(k).to_float())
+		assert_eq(gained, float(kit[k]), "after paying the price the wallet holds just the kit's %s" % k)
+		assert_string_contains(receipt, L10nFmt.reward(k, int(gained)))
+
+
 func test_old_saves_keep_the_tabs_they_used() -> void:
 	GameState.flags = {"bench_tabs": ["patch", "bots", "research"]}
 	assert_eq(BenchTiers.tier(), 3)
@@ -104,6 +152,99 @@ func test_upgrade_rows_keep_a_fixed_order_whatever_you_can_pay() -> void:
 			continue
 		assert_gt(i, last, "%s keeps its place" % id)
 		last = i
+
+
+class Yard extends Node:
+	var patch: Patch
+	var objectives: Objectives
+	var fleet: SphereFleet
+
+
+func test_optional_tools_quote_the_actual_shortfall_without_reserving_money(job: String = use_parameters(["bench2", "robot"])) -> void:
+	var yard: Yard = autofree(Yard.new())
+	yard.fleet = autofree(SphereFleet.new())
+	var ob: Objectives = autofree(Objectives.new())
+	yard.objectives = ob
+	ob.world = yard
+	ob.revealed = true
+	var steps: Array = Economy.read_json(Objectives.PATH)["objectives"]
+	ob.chain = steps.filter(func(d: Dictionary) -> bool: return d.id == job)
+	var planet := PlanetCfg.current
+	PlanetCfg.current = "verdance"
+	GameState.flags = {"bench_tier": 2 if job == "robot" else 1, "signal_tower": 1}
+	GameState.stats["hexes_cleaned"] = 1
+	if job == "robot":
+		Research.grant("salvage_logic")
+	GameState.upgrades[Pace.UP_BALER] = 1
+	GameState.currencies["parts"] = BigNum.from_float(68)
+	var bill := ob.step_price()
+	var speed := Economy.upgrade_cost("scoop_speed").to_float()
+	var safe := float(bill.cubes) + speed
+	var row := func(id: String) -> Dictionary:
+		var rows := BenchLists.upgrades(yard)
+		return rows[_ids(rows).find(id)]
+	var original: String = BenchLists._upgrade_item("scoop_speed", "lumi").desc
+	GameState.currencies["cubes"] = BigNum.from_float(safe)
+	assert_eq(row.call("scoop_speed").desc, original, "enough for both")
+	GameState.currencies["cubes"] = BigNum.from_float(safe - 4.821)
+	var offer: Dictionary = row.call("scoop_speed")
+	assert_string_contains(offer.desc, Currencies.local_amount(5))
+	assert_string_contains(offer.desc, "Scoopie" if job == "robot" else "Bot Bay")
+	assert_eq(row.call("carry_stack").desc, BenchLists._upgrade_item("carry_stack", "lumi").desc, "the cheaper tool is safe")
+	assert_true(offer.act.call(), "the player can choose the upgrade")
+	assert_almost_eq(GameState.get_currency("cubes").to_float(), float(bill.cubes) - 4.821, 0.001)
+	assert_eq(ob.current().get("_bay_action"), "save")
+	assert_eq(row.call("scoop_speed").desc, original, "no more warnings while already saving")
+	PlanetCfg.current = planet
+
+
+func test_chest_size_keeps_the_same_load_on_both_sides_of_the_purchase() -> void:
+	var yard: Yard = autofree(Yard.new())
+	yard.patch = autofree(Patch.new())
+	var before := yard.patch.capacity()
+	var chest := yard.patch.compartment
+	var offer := func() -> Dictionary:
+		var rows := BenchLists.upgrades(yard)
+		return rows[_ids(rows).find("compartment_size")]
+	var preview := func() -> Array: return ListDetail.squeeze_table(offer.call().table)
+	var after := Economy.stat_with_upgrade_level("compartment_size", 1)
+	assert_eq(preview.call()[1], Hotbar.chest_text(0, before))
+	chest.fill = before - 1.0
+	chest.pending = 1.0
+	assert_eq(preview.call()[1], Hotbar.chest_text(before, before))
+	assert_eq(preview.call()[2], Hotbar.chest_text(before, after))
+	GameState.currencies.cubes = Economy.upgrade_cost("compartment_size")
+	assert_true(offer.call().act.call())
+	assert_eq(preview.call()[1], Hotbar.chest_text(before, yard.patch.capacity()))
+	assert_eq(chest.reserved_fill(), before)
+	GameState.upgrades.compartment_size = Economy.upgrade_max("compartment_size")
+	assert_eq(preview.call()[2], "", "no imaginary next capacity at maximum")
+
+
+func test_chest_size_describes_the_current_way_to_unload() -> void:
+	var card := UpgradeCard.new("compartment_size")
+	add_child_autofree(card)
+	assert_true(Pace.dump_allowed())
+	assert_string_contains(card._desc.text, "bin")
+	assert_eq(BenchLists._upgrade_item("compartment_size", "lumi").desc, card._desc.text)
+	GameState.upgrades[Pace.UP_BALER] = 1
+	card.refresh()
+	assert_false(Pace.dump_allowed())
+	assert_string_contains(card._desc.text, "press bales")
+	assert_eq(BenchLists._upgrade_item("compartment_size", "lumi").desc, card._desc.text)
+
+
+func test_scoop_size_previews_the_next_lock_count_and_stops_at_the_maximum() -> void:
+	var card := UpgradeCard.new(Pace.UP_SCOOP_SIZE)
+	add_child_autofree(card)
+	var maximum := Economy.upgrade_max(Pace.UP_SCOOP_SIZE)
+	for level: int in maximum + 1:
+		GameState.upgrades[Pace.UP_SCOOP_SIZE] = level
+		card.refresh()
+		var row := BenchLists._upgrade_item(Pace.UP_SCOOP_SIZE, "lumi")
+		var locks := roundi(Economy.stat_with_upgrade_level(Pace.UP_SCOOP_SIZE, mini(level + 1, maximum)))
+		assert_string_contains(row.desc, "%d grabs" % locks)
+		assert_eq(card._desc.text, row.desc)
 
 
 func test_the_baler_is_listed_from_the_start() -> void:
@@ -139,3 +280,31 @@ func test_bench_objective_reads_the_tier() -> void:
 	GameState.flags["bench_tier"] = 2
 	assert_eq(o.value_of({"type": "bench", "target": 2}), 2.0)
 	o.free()
+
+
+func test_bay_shows_the_first_robot_kit_separately_from_its_purchase_price() -> void:
+	GameState.flags["signal_tower"] = 1
+	GameState.stats["hexes_cleaned"] = 1.0
+	var panel := ListDetail.new()
+	panel.provider = func() -> Array: return BenchLists.builds(null)
+	panel.categories = BenchLists.BUILD_CATS
+	panel.size = Vector2(940, 520)
+	add_child_autofree(panel)
+	panel.refresh(true)
+	assert_true(panel.select_id("bot_bay"))
+	await get_tree().process_frame
+	assert_eq(panel._d_table.get_child_count(), 2)
+	var kit := panel._d_table.get_child(1) as HBoxContainer
+	assert_not_null(kit)
+	if not kit:
+		return
+	assert_eq(kit.accessibility_name, L10nFmt.rewards(BenchTiers.def(2).grants))
+	assert_eq(kit.get_child_count(), 4)
+	assert_eq(kit.get_child(0).currency, "cubes")
+	assert_eq(kit.get_child(1).text, "+150")
+	assert_eq(kit.get_child(2).currency, "parts")
+	assert_eq(kit.get_child(3).text, "+40")
+	assert_lt(kit.get_combined_minimum_size().x, 180.0)
+	assert_true(panel._d_cost.visible)
+	assert_eq(panel._d_cost.get_child(1).text, "180")
+	assert_eq(panel._d_cost.get_child(4).text, "35")

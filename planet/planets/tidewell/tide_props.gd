@@ -75,7 +75,9 @@ static func flush(env: Node, b: KitMesh.Builder, group: String) -> MeshInstance3
 			ol.omni_range = float(ld.get("range", 6.0))
 			ol.light_energy = float(ld.get("energy", 1.2))
 			ol.shadow_enabled = false
-			ol.position = (env as Node3D).to_local(ld["pos"]) if (env as Node3D).is_inside_tree() else ld["pos"]
+			# Kit lamp positions and meshes share the site frame, even
+			# when a streamed base has already joined the tree.
+			ol.position = ld["pos"]
 			_g(env, group).add_child(ol)
 	if group in ["always", "mid"]:
 		var mats: Dictionary = env.get("_mats")
@@ -146,6 +148,7 @@ static func barge(env: Node, p: Vector3, yaw: float) -> void:
 		# Hull number + emblem near the bow (image decals).
 		decal(a, o, bs, Vector3(sd * (W * 0.5 + 0.08), 4.9, 17.0), Vector3(sd, 0, 0), 2.4, 2.4, "num_03")
 		decal(a, o, bs, Vector3(sd * (W * 0.5 + 0.08), 4.6, -2.0), Vector3(sd, 0, 0), 2.2, 2.2, "logo")
+	await step(env)
 	# Hoppers: coamings with hazard caps, ore heaps, hatch lids (some slid off and tilted).
 	for k: int in 4:
 		var hz: float = -11.0 + k * 7.6
@@ -190,6 +193,7 @@ static func barge(env: Node, p: Vector3, yaw: float) -> void:
 	box(a, o, bs, b1 + ax * 0.6 + up * 0.2, Vector3(2.0, 1.6, 1.6), m(env, "ledger"), Vector3(0, rad_to_deg(atan2(ax.x, ax.z)), 0))
 	pipe(a, o, bs, tb + Vector3(1.2, 1.6, 0), b0.lerp(b1, 0.55) - up * 0.3, 0.16, m(env, "steel"), 10)  # luffing ram
 	pipe(a, o, bs, tb + Vector3(1.2, 1.6, 0), b0.lerp(b1, 0.28) - up * 0.3, 0.26, m(env, "ledger"), 10)
+	await step(env)
 	# Wheelhouse aft: two tiers, a window band, bridge wings, a funnel with the emblem, a mast.
 	var wz: float = -19.5
 	var wy: float = deck.call(wz)
@@ -237,6 +241,7 @@ static func barge(env: Node, p: Vector3, yaw: float) -> void:
 	# A lost container alongside, half drowned.
 	var ct := Vector3(W * 0.5 + 3.2, 1.6, -5.0)
 	container(a, o, bs, ct, Vector3(2.5, 2.6, 6.1), m(env, "orange"), Vector3(18, 12, -24))
+	await step(env)
 	# Deck clutter: drums, crates, rope coils (always), debris and toppled bits (ruin).
 	var pts: Array[Transform3D] = []
 	for k: int in 12:
@@ -262,6 +267,7 @@ static func barge(env: Node, p: Vector3, yaw: float) -> void:
 	for k: int in 6:
 		var dz: float = rng.randf_range(-16.0, 18.0)
 		box(ruin, o, bs, Vector3(rng.randf_range(-4.5, 4.5), deck.call(dz) + 0.15, dz), Vector3(rng.randf_range(0.8, 2.0), 0.12, rng.randf_range(0.5, 1.4)), m(env, "steel"), Vector3(rng.randf_range(-15, 15), rng.randf() * 360.0, rng.randf_range(-15, 15)))
+	await step(env)
 	# Restored: planters in the hoppers, solar on the wheelhouse, string lights mast -> bow.
 	for k: int in 4:
 		var hz: float = -11.0 + k * 7.6
@@ -288,9 +294,13 @@ static func barge(env: Node, p: Vector3, yaw: float) -> void:
 	box(fut, o, bs, Vector3(0, wy + 3.1, wz + 0.2), Vector3(11.4, 6.4, 6.8), m(env, "white"))
 	for sd: float in [-1.0, 1.0]:
 		box(fut, o, bs, Vector3(sd * W * 0.51, D + 0.32, -6.0), Vector3(0.05, 0.05, 36.0), m(env, "lamp_cool"), Vector3.ZERO, 0.01)
+	await step(env)
 	flush(env, a, "always")
+	await step(env)
 	flush(env, ruin, "ruin")
+	await step(env)
 	flush(env, grn, "green")
+	await step(env)
 	flush(env, fut, "future")
 	# Colliders: the hull in four tilted slices, the wheelhouse, the container, the boom turret.
 	for k: int in 4:
@@ -339,6 +349,7 @@ static func rig(env: Node, p: Vector3, yaw: float, number: int = 7) -> void:
 		decal(a, o, bs, Vector3(sd * (hx + 0.05), dy + 1.9, -4.0), Vector3(sd, 0, 0), 2.4, 2.4, "logo")
 		decal(a, o, bs, Vector3(sd * (hx + 0.05), dy + 1.9, 4.0), Vector3(sd, 0, 0), 2.2, 2.2, "num_%02d" % clampi(number, 1, 6))
 	rail(a, o, bs, [Vector3(-hx + 0.3, top, -hz + 0.3), Vector3(hx - 0.3, top, -hz + 0.3), Vector3(hx - 0.3, top, hz - 0.3), Vector3(-hx + 0.3, top, hz - 0.3), Vector3(-hx + 0.3, top, -hz + 3.0)] as Array[Vector3], 1.1, m(env, "ledger"))
+	await step(env)
 	# Legs: triangular lattice towers with K-bracing, red/white tips, jack houses at the deck.
 	for lx: float in [-1.0, 1.0]:
 		for lz: float in [-1.0, 1.0]:
@@ -350,6 +361,7 @@ static func rig(env: Node, p: Vector3, yaw: float, number: int = 7) -> void:
 			vent(a, o, bs, lc + Vector3(0, top + 1.8, 2.25 * lz), 1.4, 0.9, Vector3(0, 0, lz), m(env, "steel"), m(env, "dark"))
 			solid_cyl(always, o, bs, lc + Vector3(0, -3.0, 0), lc + Vector3(0, dy, 0), 1.7)
 			box(ruin, o, bs, lc + Vector3(0, TidewellEnv.SEA_Y + 0.02, 0), Vector3(5.0, 0.04, 5.0), m(env, "dark"), Vector3(0, rng.randf() * 90.0, 0), 0.01)
+	await step(env)
 	# Crew quarters: three stacked tiers with window rows, doors, AC boxes, dish and antenna.
 	var qc := Vector3(-hx + 6.5, top, -hz + 5.5)
 	var tiers: Array = [[Vector3(10.0, 3.0, 8.0), "cream"], [Vector3(9.0, 2.8, 7.0), "orange"], [Vector3(7.0, 2.6, 5.6), "cream"]]
@@ -381,6 +393,7 @@ static func rig(env: Node, p: Vector3, yaw: float, number: int = 7) -> void:
 	helipad(always, o + bs * (hc + Vector3(0, 0.06, 0)), 7.2)
 	for k: int in 3:
 		truss(a, o, bs, hc + Vector3(4.2, -0.5, -3.0 + k * 3.0), hc + Vector3(9.2, -ty + 0.5, -2.0 + k * 2.0), 0.6, 0.6, m(env, "ledger"), 0.12)
+	await step(env)
 	# Derrick on its drill floor.
 	var dc := Vector3(hx - 6.5, top, hz - 5.0)
 	box(a, o, bs, dc + Vector3(0, 1.4, 0), Vector3(7.0, 2.8, 7.0), m(env, "ledger"))
@@ -399,6 +412,7 @@ static func rig(env: Node, p: Vector3, yaw: float, number: int = 7) -> void:
 	truss(a, o, bs, bt0, bt1, 1.2, 1.0, m(env, "ledger"), 0.12, 0.45)
 	pipe(a, o, bs, bt1, bt1 + Vector3(0, -9.0, 0), 0.02, m(env, "dark"), 4)
 	box(a, o, bs, bt1 + Vector3(0, -9.4, 0), Vector3(0.6, 0.8, 0.4), m(env, "ledger"))
+	await step(env)
 	# Bucket ladder: lattice boom off the bow end down into the sea, a bucket chain, tumbler.
 	var la := Vector3(hx + 0.5, dy + 2.4, 1.5)
 	var lb := Vector3(hx + 17.0, -3.0, 2.5)
@@ -412,6 +426,7 @@ static func rig(env: Node, p: Vector3, yaw: float, number: int = 7) -> void:
 			continue
 		box(a, o, bs, bp, Vector3(1.6, 0.9, 1.3), m(env, "ledger"), Vector3(-rad_to_deg(asin(lax.y)), rad_to_deg(atan2(lax.x, lax.z)), 0), 0.12)
 	solid_cyl(always, o, bs, la.lerp(lb, 0.45), lb, 1.6)
+	await step(env)
 	# Pipe rack, tanks, containers along the deck.
 	for k: int in 3:
 		flanged_pipe(a, o, bs, Vector3(-4.0, top + 0.7 + k * 0.5, 4.0 + k * 0.6), Vector3(8.0, top + 0.7 + k * 0.5, 4.0 + k * 0.6), 0.22, m(env, ["teal", "red", "steel"][k]), m(env, "steel"), 3.0)
@@ -446,6 +461,7 @@ static func rig(env: Node, p: Vector3, yaw: float, number: int = 7) -> void:
 		sy += 2.4
 		flight += 1
 	solid_cyl(always, o, bs, st0 + Vector3(0, -2.0, 0), st0 + Vector3(0, top - st0.y, 0), 1.9)
+	await step(env)
 	# Lamps (lit when restored) round the deck edge, tyres as fenders on the landing.
 	for k: int in 6:
 		var lp := Vector3(-hx + 2.0 + k * 5.2, top + 1.15, hz - 0.3)
@@ -455,11 +471,16 @@ static func rig(env: Node, p: Vector3, yaw: float, number: int = 7) -> void:
 	box(fut, o, bs, Vector3(0, top - 0.05, 0), Vector3(hx * 2.0 + 0.1, 0.06, hz * 2.0 + 0.1), m(env, "lamp_cool"), Vector3.ZERO, 0.01)
 	for k: int in 4:
 		box(fut, o, bs, Vector3(-1.0 + (k % 2) * 6.4, top + 5.3, 8.6 + (k / 2) * 0.1), Vector3(5.6, 0.08, 2.2), m(env, "solar"), Vector3(-8, 0, 0))
+	await step(env)
 	# Ruin: drifting debris under the legs, a toppled container on the deck.
 	container(ruin, o, bs, Vector3(-9.0, top + 1.0, 6.0), Vector3(6.0, 2.5, 2.4), m(env, "teal"), Vector3(0, 40, 86), 0.3)
+	await step(env)
 	flush(env, a, "always")
+	await step(env)
 	flush(env, grn, "green")
+	await step(env)
 	flush(env, fut, "future")
+	await step(env)
 	flush(env, ruin, "ruin")
 
 
@@ -527,7 +548,7 @@ static func shack(env: Node, a: KitMesh.Builder, grn: KitMesh.Builder, fut: KitM
 ## A rectangular timber platform module centred at local c (size sx x sz, deck top at y): plank
 ## boards in two tones over a bevelled rim beam, steel corner plates, orange pontoon floats along
 ## the long sides (with the algae waterline), cleats. Adds a WORLD-layer deck collider.
-static func platform(env: Node, a: KitMesh.Builder, o: Vector3, bs: Basis, c: Vector3, sx: float, sz: float, y: float) -> void:
+static func platform(env: Node, a: KitMesh.Builder, o: Vector3, bs: Basis, c: Vector3, sx: float, sz: float, y: float, landing: bool = false) -> void:
 	var rng: RandomNumberGenerator = env.get("_rng")
 	var x: float = -sx * 0.5 + 0.3
 	var i: int = 0
@@ -541,23 +562,29 @@ static func platform(env: Node, a: KitMesh.Builder, o: Vector3, bs: Basis, c: Ve
 		x += w
 		i += 1
 	box(a, o, bs, c + Vector3(0, y - 0.3, 0), Vector3(sx - 0.4, 0.3, sz - 0.4), m(env, "dark"), Vector3.ZERO, 0.05)
+	# The Mk V nose gear stands directly over the centre float. Sink
+	# its 85 cm steel collars below the boards on the three landing pads.
+	var float_y := y - 0.9 if landing else TidewellEnv.SEA_Y + 0.15
 	for sd: float in [-1.0, 1.0]:
 		side_wall(a, o, bs, c + Vector3(0, y - 0.45, sd * (sz * 0.5 - 0.05)), Vector3(0, 0, sd), sx, 0.5, m(env, "timber2"), {"panel": Vector2(2.0, 0.5), "depth": 0.1})
 		side_wall(a, o, bs, c + Vector3(sd * (sx * 0.5 - 0.05), y - 0.45, 0), Vector3(sd, 0, 0), sz, 0.5, m(env, "timber2"), {"panel": Vector2(2.0, 0.5), "depth": 0.1})
 		var n: int = maxi(2, int(sx / 4.5))
 		for k: int in n:
 			var px: float = -sx * 0.5 + 1.6 + k * (sx - 3.2) / maxf(1.0, n - 1)
-			pipe(a, o, bs, c + Vector3(px, TidewellEnv.SEA_Y + 0.15, sd * (sz * 0.5 - 1.6) - 1.4), c + Vector3(px, TidewellEnv.SEA_Y + 0.15, sd * (sz * 0.5 - 1.6) + 1.4), 0.75, m(env, "orange"), 16)
-			pipe(a, o, bs, c + Vector3(px, TidewellEnv.SEA_Y + 0.15, sd * (sz * 0.5 - 1.6) - 1.48), c + Vector3(px, TidewellEnv.SEA_Y + 0.15, sd * (sz * 0.5 - 1.6) - 1.36), 0.85, m(env, "steel"), 16)
-			pipe(a, o, bs, c + Vector3(px, TidewellEnv.SEA_Y + 0.15, sd * (sz * 0.5 - 1.6) + 1.36), c + Vector3(px, TidewellEnv.SEA_Y + 0.15, sd * (sz * 0.5 - 1.6) + 1.48), 0.85, m(env, "steel"), 16)
+			var centre := c + Vector3(px, float_y, sd * (sz * 0.5 - 1.6))
+			pipe(a, o, bs, centre + Vector3.FORWARD * 1.4, centre + Vector3.BACK * 1.4, 0.75, m(env, "orange"), 16)
+			pipe(a, o, bs, centre + Vector3.FORWARD * 1.48, centre + Vector3.FORWARD * 1.36, 0.85, m(env, "steel"), 16)
+			pipe(a, o, bs, centre + Vector3.BACK * 1.36, centre + Vector3.BACK * 1.48, 0.85, m(env, "steel"), 16)
 		for k: int in 3:
+			if landing and sd > 0.0 and k == 1:
+				continue  # leave the middle of the exit clear
 			var cx: float = -sx * 0.3 + k * sx * 0.3
 			box(a, o, bs, c + Vector3(cx, y + 0.1, sd * (sz * 0.5 - 0.15)), Vector3(0.6, 0.12, 0.2), m(env, "steel"), Vector3.ZERO, 0.03)
 	for cx: float in [-1.0, 1.0]:
 		for cz: float in [-1.0, 1.0]:
 			box(a, o, bs, c + Vector3(cx * (sx * 0.5 - 0.35), y + 0.01, cz * (sz * 0.5 - 0.35)), Vector3(0.8, 0.04, 0.8), m(env, "steel"), Vector3.ZERO, 0.015)
 			# old tyre fenders hang off the corners
-	solid_box(_g(env, "always"), o, bs, c + Vector3(0, y - 0.6, 0), Vector3(sx, 1.2, sz), Vector3.ZERO, PhysLayers.WORLD)
+	solid_floor(_g(env, "always"), o, bs, c + Vector3(0, y - 0.6, 0), Vector3(sx, 1.2, sz), Vector3.ZERO, PhysLayers.WORLD)
 
 
 ## The anchored raft base: three timber platform modules joined by gangways (workshop, store and
@@ -587,13 +614,14 @@ static func raft(env: Node) -> void:
 		if env.get("_decks") is Array:
 			var wc: Vector3 = o + bs * (md[0] as Vector3)
 			(env.get("_decks") as Array).append(Vector3(wc.x, wc.z, maxf(md[1], md[2]) * 0.62 + 1.0))
+		await step(env)
 	# Gangways between the modules (with hand rails).
 	for g: Array in [[Vector3(10.0, 0, -3.0), Vector3(11.0, 0, -3.0)], [Vector3(-10.0, 0, 3.0), Vector3(-10.5, 0, 3.0)]]:
 		var gc: Vector3 = ((g[0] as Vector3) + (g[1] as Vector3)) * 0.5
 		box(a, o, bs, gc + Vector3(0, y - 0.05, 0), Vector3(2.4, 0.16, 2.2), m(env, "timber2"))
 		for sd: float in [-1.0, 1.0]:
 			rail(a, o, bs, [gc + Vector3(-1.2, y, sd * 1.05), gc + Vector3(1.2, y, sd * 1.05)] as Array[Vector3], 0.95, m(env, "ledger"), 0.035)
-		solid_box(always, o, bs, gc + Vector3(0, y - 0.6, 0), Vector3(2.6, 1.2, 2.2), Vector3.ZERO, PhysLayers.WORLD)  # [orbD] a floor: Lumi crossed into the sea here
+		solid_floor(always, o, bs, gc + Vector3(0, y - 0.6, 0), Vector3(2.6, 1.2, 2.2), Vector3.ZERO, PhysLayers.WORLD)  # [orbD] a floor: Lumi crossed into the sea here
 	# [orbD] The boardwalk to the annex: planks on stringers, Ledger rails both sides, floats under it.
 	var bw_a: Vector3 = Vector3(ANNEX_GAP_X, 0, 7.0)
 	var bw_len: float = (ANNEX[0] as Vector3).z - float(ANNEX[2]) * 0.5 - 7.0 + 0.4
@@ -606,17 +634,19 @@ static func raft(env: Node) -> void:
 		box(a, o, bs, bw_c + Vector3(sd * 1.0, y - 0.22, 0), Vector3(0.18, 0.2, bw_len), m(env, "timber2"))
 		rail(a, o, bs, [bw_a + Vector3(sd * 1.25, y, -0.2), bw_a + Vector3(sd * 1.25, y, bw_len - 0.2)] as Array[Vector3], 0.95, m(env, "ledger"), 0.035)
 	pipe(a, o, bs, bw_c + Vector3(-1.3, TidewellEnv.SEA_Y + 0.15, 0), bw_c + Vector3(1.3, TidewellEnv.SEA_Y + 0.15, 0), 0.6, m(env, "orange"), 14)
-	solid_box(always, o, bs, bw_c + Vector3(0, y - 0.6, 0), Vector3(2.6, 1.2, bw_len), Vector3.ZERO, PhysLayers.WORLD)
+	solid_floor(always, o, bs, bw_c + Vector3(0, y - 0.6, 0), Vector3(2.6, 1.2, bw_len), Vector3.ZERO, PhysLayers.WORLD)
 	# Slipway off the small module into the sea (Lumi and bots can get up here).
 	var sp := Vector3(-14.0, 0, 9.5)
 	box(a, o, bs, sp + Vector3(0, (y + TidewellEnv.SEA_Y - 0.3) * 0.5, 1.6), Vector3(3.2, 0.2, 4.2), m(env, "steel"), Vector3(-12, 0, 0))
 	for k: int in 8:
 		box(a, o, bs, sp + Vector3(0, y - 0.05 - k * 0.11, 0.0 + k * 0.48), Vector3(3.0, 0.06, 0.08), m(env, "hazard"), Vector3(-12, 0, 0), 0.01)
-	solid_box(always, o, bs, sp + Vector3(0, (y + TidewellEnv.SEA_Y - 0.3) * 0.5 - 0.2, 1.6), Vector3(3.2, 0.4, 4.4), Vector3(-12, 0, 0), PhysLayers.WORLD)
+	solid_floor(always, o, bs, sp + Vector3(0, (y + TidewellEnv.SEA_Y - 0.3) * 0.5 - 0.2, 1.6), Vector3(3.2, 0.4, 4.4), Vector3(-12, 0, 0), PhysLayers.WORLD)
+	await step(env)
 	# Shacks: workshop and store on the main module, a hut on the crane module.
 	shack(env, a, grn, fut, o + bs * Vector3(-4.5, y, -2.5), 0.3, Vector3(6.4, 3.0, 4.6), "cream", "teal")
 	shack(env, a, grn, fut, o + bs * Vector3(4.6, y, -3.2), 0.3 - 0.06, Vector3(4.2, 2.7, 3.6), "teal", "cream")
 	shack(env, a, grn, fut, o + bs * Vector3(-14.0, y, 0.6), 0.3 + PI * 0.5, Vector3(3.4, 2.5, 3.0), "orange", "cream")
+	await step(env)
 	# Crane + fuel tank on the east module.
 	var cc := Vector3(17.0, y, -8.0)
 	pipe(a, o, bs, cc, cc + Vector3(0, 3.5, 0), 0.6, m(env, "ledger"), 16)
@@ -673,8 +703,13 @@ static func raft(env: Node) -> void:
 		var ang: float = 2.4 + k * 2.2
 		var bp := Vector3(cos(ang) * 30.0, TidewellEnv.SEA_Y - 0.3, sin(ang) * 30.0)
 		bpts.append(Transform3D(Basis(Vector3.UP, ang), bp))
-		pipe(a, Vector3.ZERO, Basis(), Vector3(cos(ang) * 13.0, y + 0.2, sin(ang) * 10.0), bp + Vector3(0, 0.8, 0), 0.03, m(env, "rope_line"), 5)
+		# Take the northern line from the new berth, clear of the ship.
+		var bollard := Vector3(cos(ang) * 13.0, y + 0.2, sin(ang) * 10.0)
+		if k == 1:
+			bollard = bs * Vector3(1.5, y + 0.1, -20.85)
+		pipe(a, Vector3.ZERO, Basis(), bollard, bp + Vector3(0, 0.8, 0), 0.03, m(env, "rope_line"), 5)
 	env.call("_scatter_models", ["ocean_buoy"], bpts, always, 300.0)
+	await step(env)
 	# Ruin: junk heaps on the decks, a collapsed net pile, scattered sheet metal.
 	var heap: Array[Transform3D] = []
 	for k: int in 46:
@@ -685,6 +720,7 @@ static func raft(env: Node) -> void:
 	env.call("_scatter_models", ["Barrel_01", "old_tyre", "trashbag", "wooden_crate_02", "plastic_jerrycan", "metal_trash_can", "cardboard_box_01", "lifebuoy"], heap, _g(env, "ruin"), 200.0)
 	for k: int in 7:
 		box(ruin, o, bs, Vector3(rng.randf_range(-9, 9), y + 0.1, rng.randf_range(-6, 6)), Vector3(rng.randf_range(1.0, 2.2), 0.06, rng.randf_range(0.6, 1.2)), m(env, ["red", "steel", "teal"][k % 3]), Vector3(rng.randf_range(-8, 8), rng.randf() * 360.0, rng.randf_range(-8, 8)), 0.02)
+	await step(env)
 	# Restored: planter boxes with greens, solar on the store roof, bunting.
 	for k: int in 5:
 		var pp := Vector3(-8.0 + k * 4.0, y, 5.6)
@@ -707,10 +743,21 @@ static func raft(env: Node) -> void:
 		var ang: float = TAU * k / 3.0
 		pipe(fut, o, bs, Vector3(cos(ang) * 8.0, y, sin(ang) * 5.5), Vector3(cos(ang) * 8.0, y + 6.5, sin(ang) * 5.5), 0.12, m(env, "white"), 10)
 	add_mesh(fut, m(env, "white"), env.call("_blob_slab", 12, 0.12, 1.0, 3), Transform3D(bs * Basis.from_euler(Vector3(4, 30, 0) * (PI / 180.0)) * Basis.from_scale(Vector3(10.0, 0.08, 7.5)), o + bs * Vector3(0, y + 6.6, 0)))
+	await step(env)
 	flush(env, a, "always")
+	await step(env)
 	flush(env, ruin, "ruin")
+	await step(env)
 	flush(env, grn, "green")
+	await step(env)
 	flush(env, fut, "future")
+
+
+## [perf] A yield between a site's build steps when it builds under a BuildBudget (TideSite
+## build_async); nothing otherwise.
+static func step(env: Node) -> void:
+	if env.has_method("_step"):
+		await env.call("_step")
 
 
 # === Seas building helpers (on top of KitMesh / KitProps; the kit has no hulls, trusses or
@@ -843,6 +890,14 @@ static func solid_box(parent: Node3D, o: Vector3, bs: Basis, pos: Vector3, size:
 	body.add_child(cs)
 	body.transform = Transform3D(bs * Basis.from_euler(rot * (PI / 180.0)), o + bs * pos)
 	parent.add_child(body)
+	return body
+
+
+## [tidewell-reach] A walkable floor (deck, gangway, boardwalk, slipway): a solid_box in
+## TargetReach.DECK_GROUP, so reach checks stand on its top instead of reading it as a wall.
+static func solid_floor(parent: Node3D, o: Vector3, bs: Basis, pos: Vector3, size: Vector3, rot: Vector3 = Vector3.ZERO, layer: int = PhysLayers.WORLD) -> StaticBody3D:
+	var body := solid_box(parent, o, bs, pos, size, rot, layer)
+	body.add_to_group(TargetReach.DECK_GROUP)
 	return body
 
 

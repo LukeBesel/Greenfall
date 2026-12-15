@@ -11,20 +11,22 @@ static var playing: bool = false
 
 # l10n:begin
 const LINES: Array[Array] = [
-	["Lumi. Look up. That star isn't moving like a star.", 4.0],
-	["CRADLE:  BEACON RECEIVED.  GREEN DETECTED ON VERDANCE.  SEED-KEEPER LM-1 LOCATED.", 5.5],
-	["CRADLE:  LANDING DENIED.  SYSTEM SURVEY: FIVE WORLDS.  ONE ALIVE.  SLEEPERS REMAIN UNDER.", 6.0],
-	["It's the charter. The Settlers sleep in the Cradle's lower decks, and it won't wake them into a dying system.", 6.0],
-	["And it is dying. Long ago, miners dug every world out here hollow and left the trash behind. Verdance was only the first.", 6.5],
-	["So we fix all of it. Ochre, Tidewell, Rime, Anvil. One planet at a time.", 5.0],
-	["Then we build a rocket big enough to reach the Cradle, and we carry the last seed up ourselves.", 5.5],
-	["CRADLE:  ACKNOWLEDGED.  HOLDING ORBIT.  WE WILL WAIT FOR YOU, SMALL ROBOT.", 5.0],
+	["Lumi. Look up. That star is not moving like a star.", 4.0],
+	["CRADLE: LM-1, we see your beacon. Verdance is green.", 5.5],
+	["CRADLE: Landing denied. Only one world shows life.", 6.0],
+	["The charter says all five must live before the Settlers wake.", 6.0],
+	["The miners left us five scrap heaps. Look what grew here.", 6.5],
+	["Ochre, Tidewell, Rime, Anvil. One world at a time.", 5.0],
+	["Then we build a rocket and fly the last seed home.", 5.5],
+	["CRADLE: Holding orbit. We'll wait for you, little robot.", 5.0],
 ]
 # l10n:end
 
 var world: Node
 
 var _mine: bool = false  # this node set `playing`
+var _next_line := -1  # the opening title comes before WREN
+var _remaining := 0.0
 
 
 func mark_playing() -> void:
@@ -51,8 +53,24 @@ func play() -> void:
 	c.begin()
 	c.fade_to(1.0, 0.5)
 	await get_tree().create_timer(0.55).timeout
-	var st: SpaceStage = c.open_stage()
-	st.show_set("space")
+	await _show_system(c)
+	Homeward.state()["answered"] = true
+	GameState.flags["cradle_answered"] = true
+	Homeward.mirror_stats()
+	Homeward.save()
+	await c.end()
+	playing = false
+	EventBus.toast.emit(_next_step(), "story")
+	Codex.unlock("homeward:charter")
+	Codex.unlock("homeward:buried_worlds")
+	queue_free()
+
+
+func _show_system(c: Cine) -> void:
+	# Skip during the opening fade still earns the records without building a hidden shot.
+	if c.skipped:
+		return
+	var st: SpaceStage = c.open_stage(true)
 	st.set_planet_green(0.75)
 	var ark: CradleShip = st.ark
 	ark.rotation = Vector3(0, -PI * 0.5, 0)
@@ -62,38 +80,50 @@ func play() -> void:
 	var pl: Array[MeshInstance3D] = SystemProps.add_planets(st, Vector3.ZERO, Homeward.state()["pct"])
 	st.shot(Vector3(34, 10, 58), Vector3(-10, -6, 0), Vector3(20, 6, 44), Vector3(0, -2, 0), 14.0, 44.0, 40.0)
 	c.fade_to(0.0, 1.5)
-	c.caption(tr("Cradle Returns  ·  the ark answers"))
-	var name_s: String = str(GameState.flags.get("patch_name", "Lumi"))
-	var t: float = 0.0
-	var next_line: float = 0.5
-	var li: int = 0
-	var total: float = 0.5
-	for l: Array in LINES:
-		total += float(l[1])
 	var panned: bool = false
-	while t < total and not c.skipped:
-		if get_tree().paused:
-			await get_tree().process_frame
-			continue
-		t += get_process_delta_time()
-		HomewardDirector.shot_tick(get_process_delta_time())
-		if t >= next_line and li < LINES.size():
-			c.wren(tr(str(LINES[li][0])).format({"name": name_s}), 2)
-			if li == 2:
-				c.caption("")
-			next_line += float(LINES[li][1])
-			li += 1
-		if li >= 5 and not panned and not pl.is_empty():
+	while not c.skipped:
+		var dt := 0.0 if get_tree().paused else get_process_delta_time()
+		if _advance_transmission(c, dt):
+			break
+		HomewardDirector.shot_tick(dt)
+		if _next_line >= 5 and not panned and not pl.is_empty():
 			panned = true  # the rest of the system: four dusty worlds far off
 			st.shot(Vector3(20, 6, 44), Vector3(0, -2, 0), Vector3(6, 14, 30), pl[1].position, 9.0, 40.0, 30.0)
 		await get_tree().process_frame
-	Homeward.state()["answered"] = true
-	GameState.flags["cradle_answered"] = true
-	Homeward.mirror_stats()
-	Homeward.save()
-	await c.end()
-	playing = false
-	EventBus.toast.emit(tr("The Cradle is holding orbit. Restore the whole system: the solar map is on the hologram ({open_globe}). Build the Mk V Orbital drive to reach Ochre and Tidewell."), "story")
-	Codex.unlock("homeward:charter")
-	Codex.unlock("homeward:buried_worlds")
-	queue_free()
+
+
+## Give each shot its minimum time and let the bar finish every translated
+## page before sending the next line. This includes the last line before Cine.end.
+func _advance_transmission(c: Cine, dt: float) -> bool:
+	if c.skipped:
+		return true
+	if dt <= 0.0:
+		return false
+	if _next_line < 0:
+		c.caption(tr("Cradle Returns  ·  the ark answers") if Settings.subtitles_enabled else "")
+		_next_line = 0
+		_remaining = 0.5
+		return c.skipped
+	_remaining -= dt
+	if _remaining > 0.0:
+		return false
+	if Settings.subtitles_enabled and is_instance_valid(Subtitles.current) and Subtitles.current.is_busy():
+		return false
+	if _next_line == LINES.size():
+		return true
+	var line: Array = LINES[_next_line]
+	if Settings.subtitles_enabled:
+		c.wren(tr(str(line[0])).format({"name": GameState.flags.get("patch_name", "Lumi")}), 2)
+	else:
+		# WREN speaks in chirps. Keep the sound without queuing invisible pages.
+		Audio.play("blip", 1.0, Subtitles.CHIRP_DB)
+	_remaining = float(line[1])
+	_next_line += 1
+	return false
+
+
+## The beacon can light after Lumi has already flown to another planet.
+func _next_step() -> String:
+	if Homeward.drive() >= 5:
+		return tr("The Cradle is holding orbit. Check the solar map ({open_globe}) to see which worlds still need you.")
+	return tr("The Cradle is holding orbit. The solar map is on the hologram ({open_globe}). Build the Mk V Orbital drive to reach Ochre and Tidewell.")

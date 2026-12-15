@@ -4,7 +4,7 @@ extends Node3D
 ## build a signal before it can talk to us again"). After her one last message in the crash she is
 ## silent until the broken mast in the yard is rebuilt (E). Each tier raises the relay signal
 ## (25/50/75/100%), which makes WREN clearer (Wren.stage) and releases the lines she couldn't send
-## (Wren backlog). Tier lives in GameState.flags["signal_tower"] (global: one relay network).
+## (Wren backlog). A standing local mast can use the best relay in the campaign.
 ## Old saves get the tier matching the signal they had (restoration stages).
 
 const PATH: String = "res://data/signal_tower.json"
@@ -26,7 +26,14 @@ static func cfg() -> Dictionary:
 
 
 static func tier() -> int:
-	return int(GameState.flags.get("signal_tower", 0))
+	var local := int(GameState.flags.get("signal_tower", 0))
+	if local == 0 or not CradleMode.profile.has("wren_relay") or Homeward.current_planet() < 0:
+		return local
+	return maxi(local, int(CradleMode.profile["wren_relay"]))
+
+
+static func signal_label() -> String:
+	return TranslationServer.translate("WREN SIGNAL   %d%%") % signal_pct() if tier() > 0 else ""
 
 
 static func max_tier() -> int:
@@ -91,7 +98,8 @@ func _ready() -> void:
 	_show_built()  # [camp2] nothing stands here until the first tier is built in the Hub tab
 	var it: Variant = world.get("interactables") if world else null
 	if it is Interactables:
-		(it as Interactables).register(self, 2.2, _prompt, _use, func() -> bool: return tier() >= 1 and tier() < max_tier())  # [camp2] E boosts a standing tower
+		(it as Interactables).register(self, 2.2, _prompt, _use,
+			func() -> bool: return tier() >= 1 and tier() < max_tier(), next_cost)
 
 
 ## [camp2] The tower is a Hub build (systems/camp/hub_builds.gd): hidden, with no collision,
@@ -103,12 +111,12 @@ func _show_built() -> void:
 
 
 func _prompt() -> String:
-	var g: String = Settings.glyph("interact")
+	# HUD replaces the field prompt's E prefix with the current binding.
 	var c: String = Currencies.cost_text(next_cost())
 	# TRANSLATORS: %s = interact key, then the cost ("50 cubes").
 	if tier() == 0:
-		return tr("%s   rebuild the signal tower  ·  %s") % [g, c]
-	return tr("%s   boost the signal tower  ·  %s") % [g, c]
+		return tr("%s   rebuild the signal tower  ·  %s") % ["E", c]
+	return tr("%s   boost the signal tower  ·  %s") % ["E", c]
 
 
 func _use() -> void:

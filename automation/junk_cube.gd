@@ -4,6 +4,11 @@ extends RigidBody3D
 
 static var _mesh: ArrayMesh
 static var _strap_mesh: ArrayMesh
+static var _band_mat: StandardMaterial3D
+
+## Pressed loose bales and restored cargo share the same palette. The save
+## records the top three swatches, and only names the dominant material.
+const SCRAP := ["metal", "plastic", "glass", "rubber", "electronics", "paper"]
 
 var value: BigNum = BigNum.zero()
 var info: Dictionary = {}
@@ -33,6 +38,46 @@ static func create(p_value: BigNum, p_info: Dictionary) -> JunkCube:
 	return c
 
 
+static func pressed_material(contents: Dictionary, pattern: float) -> ShaderMaterial:
+	var mat := ShaderMaterial.new()
+	mat.shader = preload("res://art/shaders/cube.gdshader")
+	var cols: Array = contents.get("colors", [])
+	var dom := str(contents.get("dominant", ""))
+	var jt: Dictionary = Economy.junk_types.get(dom, {})
+	var base: Color = cols[0] if not cols.is_empty() else Color.html(str(jt.get("cube_color", "#8c857f")))
+	mat.set_shader_parameter("color_a", base)
+	mat.set_shader_parameter("color_b", cols[1] if cols.size() > 1 else base.darkened(0.2))
+	mat.set_shader_parameter("color_c", cols[2] if cols.size() > 2 else base.lightened(0.15))
+	var kinds := Vector3(SCRAP.find(dom), -1, -1)
+	for i: int in range(1 if kinds.x >= 0.0 else 0, mini(cols.size(), 3)):
+		var swatch: Color = cols[i]
+		for j: int in SCRAP.size():
+			var cfg: Dictionary = Economy.junk_types.get(SCRAP[j], {})
+			if cfg.has("cube_color") and Color.html(str(cfg.cube_color)).to_rgba32() == swatch.to_rgba32():
+				kinds[i] = j
+				break
+	mat.set_shader_parameter("kinds", kinds)
+	mat.set_shader_parameter("mix_b", 0.0 if contents.get("pure", false) else 0.35)
+	mat.set_shader_parameter("mix_c", 0.0 if contents.get("pure", false) else 0.18)
+	mat.set_shader_parameter("perfect", 1.0 if contents.get("perfect", false) else 0.0)
+	if jt.has("flecks"):
+		mat.set_shader_parameter("fleck", Color.html(str(jt["flecks"])))
+	mat.set_shader_parameter("seed", pattern)
+	mat.set_shader_parameter("detail_nrm", AssetLib.tex("rubble", "nor_gl"))
+	return mat
+
+
+static func strap_material() -> StandardMaterial3D:
+	if _band_mat == null:
+		_band_mat = StandardMaterial3D.new()
+		_band_mat.vertex_color_use_as_albedo = true
+		_band_mat.vertex_color_is_srgb = true
+		_band_mat.metallic = 0.36
+		_band_mat.metallic_specular = 0.34
+		_band_mat.roughness = 0.56
+	return _band_mat
+
+
 func _ready() -> void:
 	add_to_group("junk_cube")
 	collision_layer = 4
@@ -49,36 +94,19 @@ func _ready() -> void:
 		_mesh = bale_mesh()  # [world2] chunky pressed block (was a smooth rounded box)
 	_visual = MeshInstance3D.new()
 	_visual.mesh = _mesh
-	_mat = ShaderMaterial.new()
-	_mat.shader = preload("res://art/shaders/cube.gdshader")
-	var cols: Array = info.get("colors", [])
-	var c0: Color = cols[0] if cols.size() > 0 else Color(0.55, 0.52, 0.5)
-	_mat.set_shader_parameter("color_a", c0)
-	_mat.set_shader_parameter("color_b", cols[1] if cols.size() > 1 else c0.darkened(0.2))
-	_mat.set_shader_parameter("color_c", cols[2] if cols.size() > 2 else c0.lightened(0.15))
-	_mat.set_shader_parameter("mix_b", 0.0 if info.get("pure", false) else 0.35)
-	_mat.set_shader_parameter("mix_c", 0.0 if info.get("pure", false) else 0.18)
-	_mat.set_shader_parameter("perfect", 1.0 if info.get("perfect", false) else 0.0)
-	# [world2] Labels in the dominant junk's accent colour; bare-metal glints only where metal went in.
-	var dom: String = str(info.get("dominant", ""))
-	var jt: Dictionary = Economy.junk_types.get(dom, {})
-	if jt.has("flecks"):
-		_mat.set_shader_parameter("fleck", Color.html(str(jt["flecks"])))
-	_mat.set_shader_parameter("metal_share", 0.35 if dom == "metal" else (0.18 if dom == "electronics" else 0.08))
-	_mat.set_shader_parameter("seed", randf() * 100.0)
-	_mat.set_shader_parameter("detail_nrm", AssetLib.tex("rubble", "nor_gl"))
+	_mat = pressed_material(info, randf() * 100.0)
 	_visual.material_override = _mat
 	_visual.scale = Vector3.ONE * size
 	if info.get("lumpy", false):
 		_visual.scale = Vector3(size * 1.08, size * 0.9, size * 1.02)
 		_visual.rotation_degrees = Vector3(0, 7, 0)  # [world2] no pitch/roll: a tilted mesh poked through the floor
 	add_child(_visual)
-	# Two steel strapping bands with crimp seals.
+	# Folded steel bands with crimp seals.
 	if _strap_mesh == null:
 		_strap_mesh = strap_mesh()
 	var straps := MeshInstance3D.new()
 	straps.mesh = _strap_mesh
-	straps.material_override = Mats.metal("dark_steel")
+	straps.material_override = strap_material()
 	_visual.add_child(straps)
 	_shape = CollisionShape3D.new()
 	var box := BoxShape3D.new()
@@ -236,83 +264,74 @@ static func free_spot(space: PhysicsDirectSpaceState3D, from: Vector3, fwd: Vect
 	return Vector3(from.x, from.y, from.z)
 
 
-## [world2] A pressed bale: a unit block whose faces bulge a little between the straps (pillowed by
-## the press), with crushed lumps along it and pinched in under each strap, so the silhouette reads
-## as a chunky compacted cube, not a smooth box. Displacement is radial and position-hashed, so the
-## faces meet without cracks. Unit size; JunkCube scales it.
+## Unit block. Keep the folds in face space so the contents stay put as
+## the bale turns or squashes. The eight steps land on all three straps.
 static func bale_mesh() -> ArrayMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var n: int = 10
-	var faces: Array = [[Vector3.RIGHT, Vector3.UP, Vector3.BACK], [Vector3.LEFT, Vector3.UP, Vector3.FORWARD],
-		[Vector3.UP, Vector3.BACK, Vector3.RIGHT], [Vector3.DOWN, Vector3.FORWARD, Vector3.RIGHT],
-		[Vector3.BACK, Vector3.UP, Vector3.LEFT], [Vector3.FORWARD, Vector3.UP, Vector3.RIGHT]]
-	for f: Array in faces:
-		var nrm: Vector3 = f[0]
-		var u: Vector3 = f[1]
-		var v: Vector3 = f[2]
-		if u.cross(v).dot(nrm) < 0.0:
-			v = -v
-		var grid: Array = []
-		for j: int in n + 1:
-			var row: Array = []
-			for i: int in n + 1:
-				var p: Vector3 = nrm * 0.5 + u * (float(j) / n - 0.5) + v * (float(i) / n - 0.5)
-				row.append(_bale_point(p))
-			grid.append(row)
-		for j: int in n:
-			for i: int in n:
-				var a: Vector3 = grid[j][i]
-				var b: Vector3 = grid[j][i + 1]
-				var c: Vector3 = grid[j + 1][i + 1]
-				var d: Vector3 = grid[j + 1][i]
-				for q: Vector3 in [a, b, c, a, c, d]:  # clockwise from outside: Godot's front faces
-					st.add_vertex(q)
+	const N := 8
+	var normals := [Vector3.RIGHT, Vector3.LEFT, Vector3.UP, Vector3.DOWN, Vector3.BACK, Vector3.FORWARD]
+	for face: int in normals.size():
+		var normal: Vector3 = normals[face]
+		var v := Vector3.UP if normal.y == 0.0 else Vector3.BACK
+		var u := normal.cross(v)
+		for j: int in N + 1:
+			for i: int in N + 1:
+				var uv := Vector2(i, j) / float(N)
+				var p := normal * 0.5 + u * (uv.x - 0.5) + v * (uv.y - 0.5)
+				st.set_uv(uv)
+				st.set_uv2(Vector2(face, 0))
+				st.add_vertex(_bale_point(p))
+				if i > 0 and j > 0:
+					var c := face * (N + 1) * (N + 1) + j * (N + 1) + i
+					for idx: int in [c - N - 2, c - N - 1, c, c - N - 2, c, c - 1]:
+						st.add_index(idx)
 	st.generate_normals()
+	st.generate_tangents()
 	return st.commit()
 
 
 static func _bale_point(p: Vector3) -> Vector3:
-	# Pillow: zero on the edges, up to ~3% out in the middle of each face (bottom stays flat).
-	var bx: float = cos(p.x * PI)
-	var by: float = cos(p.y * PI)
-	var bz: float = cos(p.z * PI)
-	var out := Vector3(signf(p.x) * by * bz * (1.0 if absf(p.x) > 0.499 else 0.0),
-		signf(p.y) * bx * bz * (1.0 if p.y > 0.499 else 0.0),
-		signf(p.z) * bx * by * (1.0 if absf(p.z) > 0.499 else 0.0)) * 0.03
-	# Pinched under the straps (they cinch at x = -0.3, 0, 0.3 and z = -0.25, 0.25).
-	var pinch: float = 0.0
-	for sx: float in [-0.3, 0.0, 0.3]:
-		pinch = maxf(pinch, 1.0 - smoothstep(0.0, 0.07, absf(p.x - sx)))
-	for sz: float in [-0.25, 0.25]:
-		pinch = maxf(pinch, (1.0 - smoothstep(0.0, 0.07, absf(p.z - sz))) * (1.0 if absf(p.x) < 0.499 else 0.0))
-	out *= 1.0 - pinch * 0.9
-	# Crushed lumps (hash of the position: identical where faces meet), kept off the bottom.
-	var h: float = fmod(absf(sin(p.dot(Vector3(12.9898, 78.233, 37.719))) * 43758.5453), 1.0)
-	var lump: float = (h - 0.5) * 0.022 * (0.0 if p.y < -0.499 else 1.0)
-	var edge: float = minf(minf(0.5 - absf(p.x), 0.5 - absf(p.y)), 0.5 - absf(p.z))
-	lump *= 1.0 - pinch
-	return p + out + p.normalized() * lump * (0.4 if edge < 0.01 else 1.0)
+	# Slightly crushed corners, compressed directly below the bands.
+	var core := p.clampf(-0.444, 0.444)
+	var roll := (p - core).normalized()
+	var free := smoothstep(0.0, 0.1, minf(absf(absf(p.x) - 0.25), absf(p.z)))
+	var dent := fposmod(sin(p.dot(Vector3(12.9898, 78.233, 37.719))) * 43758.5453, 1.0)
+	var relief := (0.003 + 0.016 * (dent - 0.22)) * free if p.y > -0.499 else 0.0
+	return core + roll * (0.056 + relief)
 
 
-## [world2] Steel strapping: three bands around the sides and top/bottom (x), two crossing them (z),
-## standing proud of the block, with crimp seals on the front. Unit size.
+## Each galvanised band folds over the compressed corners. A narrow worn
+## edge and two crimps in the copper seal still share one draw.
 static func strap_mesh() -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var parts: Array = []
-	var w: float = 0.055
-	var t: float = 0.02
-	var o: float = 0.515
-	for x: float in [-0.3, 0.0, 0.3]:
-		parts.append(ProcMesh.part(ProcMesh.box(Vector3(w, 1.04, t)), ProcMesh.xf(Vector3(x, 0, o))))
-		parts.append(ProcMesh.part(ProcMesh.box(Vector3(w, 1.04, t)), ProcMesh.xf(Vector3(x, 0, -o))))
-		parts.append(ProcMesh.part(ProcMesh.box(Vector3(w, t, 1.04)), ProcMesh.xf(Vector3(x, o, 0))))
-		parts.append(ProcMesh.part(ProcMesh.box(Vector3(w, t, 1.04)), ProcMesh.xf(Vector3(x, -o, 0))))
-		parts.append(ProcMesh.part(ProcMesh.box(Vector3(w + 0.03, 0.06, 0.03)), ProcMesh.xf(Vector3(x, 0.18, o + 0.008))))
-	for z: float in [-0.25, 0.25]:
-		parts.append(ProcMesh.part(ProcMesh.box(Vector3(t, 1.04, w)), ProcMesh.xf(Vector3(o + 0.004, 0, z))))
-		parts.append(ProcMesh.part(ProcMesh.box(Vector3(t, 1.04, w)), ProcMesh.xf(Vector3(-o - 0.004, 0, z))))
-		parts.append(ProcMesh.part(ProcMesh.box(Vector3(1.05, t, w)), ProcMesh.xf(Vector3(0, o + 0.012, z))))
-		parts.append(ProcMesh.part(ProcMesh.box(Vector3(1.05, t, w)), ProcMesh.xf(Vector3(0, -o - 0.004, z))))
+	for band: int in 3:
+		var crosswise := band == 2
+		var axis := Basis(Vector3.UP, PI * 0.5) if crosswise else Basis.IDENTITY
+		var x := 0.0 if crosswise else (-0.25 if band == 0 else 0.25)
+		var radius := Vector2(0.5225 if crosswise else 0.511, 0.511)
+		var rim := [Vector2(-1, -0.92), Vector2(-0.92, -1), Vector2(0.92, -1), Vector2(1, -0.92),
+			Vector2(1, 0.92), Vector2(0.92, 1), Vector2(-0.92, 1), Vector2(-1, 0.92)]
+		var edge := [Vector2(-0.024, -0.026), Vector2(-0.024, -0.005), Vector2(-0.018, 0),
+			Vector2(0.018, 0), Vector2(0.024, -0.005), Vector2(0.024, -0.026)]
+		var tones := ["3e4441", "919282", "495b5f", "868a7c", "343d3a"]
+		for i: int in rim.size():
+			for k: int in edge.size() - 1:
+				for idx: int in [0, 1, 3, 0, 3, 2]:
+					var e: Vector2 = edge[k + (idx & 1)]
+					var r: Vector2 = rim[(i + (idx >> 1)) % rim.size()] * (radius + Vector2.ONE * e.y)
+					st.set_color(Color(tones[k]))
+					st.add_vertex(axis * Vector3(x + e.x, r.x, r.y))
+		for side: float in [-1.0, 1.0]:
+			var seal := Vector3(x, [0.21, -0.12, 0.05][band] * side, 0.505 * side)
+			parts.append(ProcMesh.part(ProcMesh.box(Vector3(0.08, 0.113, 0.016)), Transform3D(axis, axis * seal), Color("c78a48")))
+			for offset: float in [-0.028, 0.028]:
+				var crimp := seal + Vector3(0, offset, 0.007 * side)
+				parts.append(ProcMesh.part(ProcMesh.box(Vector3(0.084, 0.013, 0.005)), Transform3D(axis, axis * crimp), Color("78472c")))
+	st.generate_normals()
+	parts.append({"mesh": st.commit(), "keep_colors": true})
 	return ProcMesh.merge(parts)
 
 
@@ -343,20 +362,32 @@ func set_carried(on: bool) -> void:
 
 
 func to_dict() -> Dictionary:
-	var cols: Array = []
-	for c: Color in info.get("colors", []):
-		cols.append(c.to_html())
-	return {
+	var data := saved_info(info)
+	data.merge({
 		"value": value.serialize(),
+		# An unpaid crew delivery can be saved loose or anywhere on the belt.
+		# Keep its receipt attribution. Pickup claims belong to the current run.
+		"crew_delivery": has_meta("crew_delivery"),
 		"pos": [global_position.x, global_position.y, global_position.z],
 		"rot": [rotation.x, rotation.y, rotation.z],
-		"pure": info.get("pure", false), "perfect": info.get("perfect", false),
-		"lumpy": info.get("lumpy", false), "fill": info.get("fill", 1.0), "colors": cols,
-		"dominant": str(info.get("dominant", "")), "volume": float(info.get("volume", 0.0)),
+	})
+	return data
+
+
+## A bale can change carriers before it is sold or recycled. Its grade,
+## composition and size travel together even without a physical cube.
+static func saved_info(source: Dictionary) -> Dictionary:
+	var cols: Array = []
+	for c: Color in source.get("colors", []):
+		cols.append(c.to_html())
+	return {
+		"pure": source.get("pure", false), "perfect": source.get("perfect", false),
+		"lumpy": source.get("lumpy", false), "fill": source.get("fill", 1.0), "colors": cols,
+		"dominant": str(source.get("dominant", "")), "volume": float(source.get("volume", 0.0)),
 	}
 
 
-static func from_dict(d: Dictionary) -> JunkCube:
+static func restored_info(d: Dictionary) -> Dictionary:
 	var cols: Array[Color] = []
 	for h: Variant in d.get("colors", []):
 		cols.append(Color.html(str(h)))
@@ -368,4 +399,11 @@ static func from_dict(d: Dictionary) -> JunkCube:
 	# Only when saved: pre-fix saves fall back to fill * 12 in the recycler (0.0 would pay nothing).
 	if d.has("volume") and float(d["volume"]) > 0.0:
 		info_d["volume"] = float(d["volume"])
-	return JunkCube.create(BigNum.from_serialized(d.get("value", [0.0, 0])), info_d)
+	return info_d
+
+
+static func from_dict(d: Dictionary) -> JunkCube:
+	var cube := JunkCube.create(BigNum.from_serialized(d.get("value", [0.0, 0])), restored_info(d))
+	if d.get("crew_delivery",false) == true:
+		cube.set_meta("crew_delivery",true)
+	return cube

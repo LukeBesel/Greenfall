@@ -1,13 +1,13 @@
 {
-  "_doc": "[buddy] Glim, the little lantern bot that follows Lumi (systems/glim/). Tracks are bought tier by tier; tier n costs tracks.<id>.tiers[n-1].cost (cubes / parts / seeds only). Values per tier are absolute (index 0 = before any upgrade). Looks: shells, glows and tops; 'unlock' is {cost}, {glim_tier: total tiers}, {hexes: N} or empty (free).",
-  "name": "Glim",
+  "_doc": "Juno, the little lantern bot that follows Lumi (systems/glim/). Tracks are bought tier by tier. Values are absolute, starting at tier 0. Looks require a Locker. Targets count manual scans, first-clean hexes or total Juno upgrade tiers. Some paints and antennae have a one-time price. Flight designs are earned through play. Hats can only be found in debris.",
+  "name": "Juno",
   "found": {
-    "_doc": "[v4calm] Unused in play: Glim now clings to the crashed pod until the workbench build Repair Glim (data/camp.json builds.glim). These only feed Glim.ready_to_find.",
+    "_doc": "[v4calm] Unused in play: Juno now clings to the crashed pod until the workbench build Repair Juno (data/camp.json builds.glim). These only feed Juno.ready_to_find.",
     "min_time_s": 300,
     "min_pieces": 25
   },
   "clock": {
-    "_doc": "Clock speed (planet/sky_director.gd) while Glim is still lost: longer days, quicker nights. After he is found the clock is normal.",
+    "_doc": "Clock speed (planet/sky_director.gd) while Juno is still lost: longer days, quicker nights. After he is found the clock is normal.",
     "day_before": 0.6,
     "night_before": 1.5
   },
@@ -40,7 +40,7 @@
       "id": "auto",
       "name": "Auto-Scan",
       "icon": "auto",
-      "desc": "Glim scans by himself every few seconds.",
+      "desc": "Juno scans by himself every few seconds.",
       "requires": {"scan": 1},
       "values": [{"every": 0.0}, {"every": 20.0}, {"every": 12.0}, {"every": 7.0}],
       "tiers": [
@@ -65,7 +65,7 @@
       "id": "music",
       "name": "Music",
       "icon": "music",
-      "desc": "Glim dances along to your songs and shows their notes.",
+      "desc": "Play your collected CDs anywhere. Juno dances to the beat.",
       "requires": {"light": 1},
       "values": [{"on": 0.0}, {"on": 1.0}],
       "tiers": [
@@ -73,25 +73,71 @@
       ]
     }
   ],
+  "designs": [
+    {"id": "lantern", "name": "Lantern", "desc": "A smooth flight profile with no wings.", "unlock": {}},
+    {"id": "bumble", "name": "Bumble", "desc": "Two pairs of little wings buzz when Juno scans.", "unlock": {"scans": 100}},
+    {"id": "leafwing", "name": "Leafwing", "desc": "Broad leaves unfold from brass hinges.", "unlock": {"hexes": 400}},
+    {"id": "manta", "name": "Manta", "desc": "Swept fins ripple as Juno banks into a turn.", "unlock": {"glim_tier": 12}},
+    {"id": "sunbird", "name": "Sunbird", "desc": "Three bright flight feathers fan out on each side.", "unlock": {"hexes": 2500}},
+    {"id": "moon_moth", "name": "Moon Moth", "desc": "The spots on Juno's wings match the lantern glow.", "unlock": {"hexes": 12000}}
+  ],
+  "hat_finds": {
+    "_doc": "First-clean hexes since the last find, after repairing Juno and building a Locker. The first casual find opens a whole family of colors. The chance rises after the soft limit. The final eligible hex guarantees a missing family.",
+    "first_families": ["cap", "beanie", "bucket"],
+    "first": {"minimum": 4, "chance": 0.02, "soft": 25, "guarantee": 50},
+    "later": {"minimum": 200, "chance": 0.0015, "soft": 700, "guarantee": 1200}
+  },
+  "hats": [
+    {"id": "cap_cobalt", "shape": "cap", "color": "#3484cb", "name": "Blue Baseball Cap"},
+    {"id": "cap_red", "shape": "cap", "color": "#e34e44", "name": "Red Baseball Cap"},
+    {"id": "cap_mint", "shape": "cap", "color": "#41c49a", "name": "Mint Baseball Cap"},
+    {"id": "cap_yellow", "shape": "cap", "color": "#ffc54b", "name": "Yellow Baseball Cap"},
+    {"id": "cap_back_cobalt", "shape": "cap", "backward": true, "color": "#3484cb", "name": "Blue Backwards Cap"},
+    {"id": "cap_back_red", "shape": "cap", "backward": true, "color": "#e34e44", "name": "Red Backwards Cap"},
+    {"id": "cap_back_mint", "shape": "cap", "backward": true, "color": "#41c49a", "name": "Mint Backwards Cap"},
+    {"id": "cap_back_yellow", "shape": "cap", "backward": true, "color": "#ffc54b", "name": "Yellow Backwards Cap"},
+    {"id": "beanie_cobalt", "shape": "beanie", "color": "#3484cb", "name": "Blue Pom-Pom Beanie"},
+    {"id": "beanie_red", "shape": "beanie", "color": "#e34e44", "name": "Red Pom-Pom Beanie"},
+    {"id": "beanie_mint", "shape": "beanie", "color": "#41c49a", "name": "Mint Pom-Pom Beanie"},
+    {"id": "beanie_yellow", "shape": "beanie", "color": "#ffc54b", "name": "Yellow Pom-Pom Beanie"},
+    {"id": "bucket_cobalt", "shape": "bucket", "color": "#3484cb", "name": "Blue Bucket Hat"},
+    {"id": "bucket_red", "shape": "bucket", "color": "#e34e44", "name": "Red Bucket Hat"},
+    {"id": "bucket_mint", "shape": "bucket", "color": "#41c49a", "name": "Mint Bucket Hat"},
+    {"id": "bucket_yellow", "shape": "bucket", "color": "#ffc54b", "name": "Yellow Bucket Hat"},
+    {"id": "cherry_bucket", "name": "Cherry Fisher"},
+    {"id": "manta_plush", "name": "Manta Plush"},
+    {"id": "windup", "name": "Wind-Up Whirligig"},
+    {"id": "baker", "name": "Bun Baker"},
+    {"id": "conductor", "name": "Little Conductor"},
+    {"id": "sleepy_fox", "name": "Sleepy Fox"}
+  ],
   "shells": [
-    {"id": "pearl", "name": "Pearl", "color": "#ebe7de"},
-    {"id": "sunset", "name": "Sunset", "color": "#f0a25a", "unlock": {"cost": {"cubes": 150}}},
-    {"id": "moss", "name": "Moss", "color": "#8a9a5b", "unlock": {"hexes": 6}},
-    {"id": "graphite", "name": "Graphite", "color": "#3d3f46", "unlock": {"cost": {"parts": 25}}},
-    {"id": "blossom", "name": "Blossom", "color": "#e8a9b8", "unlock": {"glim_tier": 6}}
+    {"id": "pearl", "name": "Pearl", "color": "#e8ebef", "shape": "pearl", "pair": "aurora", "inlay": "#99adbf", "light": "#00defd"},
+    {"id": "marigold", "name": "Marigold", "color": "#ffab12", "shape": "marigold", "pair": "bolt", "inlay": "#4f4741", "light": "#ff9c13"},
+    {"id": "clover", "name": "Clover", "color": "#7c9e36", "shape": "clover", "pair": "sprout", "inlay": "#34542e", "light": "#acff28", "unlock": {"hexes": 2, "design": "sprout"}},
+    {"id": "cherry", "name": "Cherry", "color": "#db2137", "shape": "cherry", "pair": "pixel", "inlay": "#fff6e7", "light": "#ff265b", "unlock": {"hexes": 5, "design": "pixel"}},
+    {"id": "amethyst", "name": "Amethyst", "color": "#493d64", "shape": "amethyst", "pair": "nova", "inlay": "#28263f", "light": "#d848ff"},
+    {"id": "rescue", "name": "Rescue", "color": "#f4eee1", "shape": "rescue", "pair": "patch", "inlay": "#ee690c", "light": "#ff8720", "unlock": {"hexes": 12, "design": "patch"}},
+    {"id": "seafoam", "name": "Seafoam", "color": "#6dceb8", "shape": "seafoam", "inlay": "#fff2d5", "light": "#00ffd8"},
+    {"id": "carbon", "name": "Carbon", "color": "#161e29", "light": "#01e3fd"},
+    {"id": "sunset", "name": "Sunset", "color": "#f0a25a", "unlock": {"hexes": 120, "cost": {"cubes": 150}}},
+    {"id": "moss", "name": "Moss", "color": "#8a9a5b", "unlock": {"hexes": 300}},
+    {"id": "graphite", "name": "Graphite", "color": "#3d3f46", "unlock": {"glim_tier": 5, "cost": {"parts": 25}}},
+    {"id": "blossom", "name": "Blossom", "color": "#e8a9b8", "unlock": {"glim_tier": 9}}
   ],
   "glows": [
+    {"id": "matched", "name": "Match shell", "color": "#21e7ff"},
     {"id": "cyan", "name": "Cyan", "color": "#4de0ff"},
-    {"id": "ember", "name": "Ember", "color": "#ffb04a", "unlock": {"glim_tier": 1}},
-    {"id": "leaf", "name": "Leaf", "color": "#7dff6a", "unlock": {"hexes": 10}},
-    {"id": "violet", "name": "Violet", "color": "#b98cff", "unlock": {"cost": {"parts": 40}}},
-    {"id": "rose", "name": "Rose", "color": "#ff7aa8", "unlock": {"glim_tier": 8}}
+    {"id": "ember", "name": "Ember", "color": "#ffb04a", "unlock": {"glim_tier": 6}},
+    {"id": "leaf", "name": "Leaf", "color": "#7dff6a", "unlock": {"hexes": 1500}},
+    {"id": "violet", "name": "Violet", "color": "#b98cff", "unlock": {"hexes": 500, "cost": {"parts": 40}}},
+    {"id": "rose", "name": "Rose", "color": "#ff7aa8", "unlock": {"glim_tier": 11}}
   ],
   "tops": [
     {"id": "none", "name": "Nothing"},
     {"id": "antenna", "name": "Antenna"},
-    {"id": "sprout", "name": "Sprout", "unlock": {"hexes": 4}},
-    {"id": "beanie", "name": "Little Beanie", "unlock": {"cost": {"cubes": 400}}},
+    {"id": "sprout", "name": "Sprout", "unlock": {"hexes": 100}},
+    {"id": "beanie", "name": "Little Beanie", "unlock": {"scans": 50, "cost": {"cubes": 400}}},
     {"id": "halo", "name": "Halo", "unlock": {"glim_tier": 10}}
   ]
 }

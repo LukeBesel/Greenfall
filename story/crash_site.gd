@@ -294,3 +294,43 @@ func _process(delta: float) -> void:
 			Vfx.burst("spark", at + Vector3(0, -0.1, 0), Color(1.0, 0.86, 0.6), 0.5)
 		if is_inside_tree() and randf() < 0.4 and Audio.has_sound("zap"):
 			Audio.play("zap", randf_range(1.2, 1.6), -24.0)
+
+
+## The first radio link lets WREN test the pod from the Cradle. The damaged
+## coil spools up, vents, then cuts out. Keep the hatch and collision fixed.
+func test_lift() -> void:
+	if not is_inside_tree() or not is_instance_valid(pod) or not is_visible_in_tree():
+		return
+	var tw := create_tween()
+	tw.tween_interval(1.2)
+	tw.tween_callback(_prime_lift)
+	tw.tween_interval(1.5)
+	tw.tween_callback(_vent_lift)
+
+
+func _prime_lift() -> void:
+	if not is_instance_valid(pod) or not is_visible_in_tree():
+		return
+	Audio.play_machine("roar", pod, 1.65, -16.0)
+	var lamp := OmniLight3D.new()
+	lamp.name = "LiftTest"
+	lamp.light_color = FxPalette.LUMI
+	lamp.light_energy = 0.0
+	lamp.omni_range = 3.0
+	lamp.position = Vector3(0, 0.55, 0)
+	pod.add_child(lamp)
+	var tw := lamp.create_tween()
+	tw.tween_property(lamp, "light_energy", 1.5 if Settings.reduced_motion else 4.0, 1.15)
+	tw.tween_property(lamp, "light_energy", 0.0, 0.35)
+	tw.tween_callback(lamp.queue_free)
+
+
+func _vent_lift() -> void:
+	if not is_instance_valid(pod) or not is_visible_in_tree():
+		return
+	Audio.play_machine("zap", pod, 0.65, -12.0)
+	if Settings.reduced_motion:
+		return
+	Vfx.burst("spark", EscapePod.spark(pod), FxPalette.MARK, 0.85)
+	for x: float in [-1.0, 1.0]:
+		Vfx.burst("steam", pod.global_transform * Vector3(x, 0.5, 0), Color(0.85, 0.95, 1.0, 0.8), 0.85)

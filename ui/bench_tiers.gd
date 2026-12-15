@@ -103,6 +103,15 @@ static func can_buy(w: Node = null) -> bool:
 	return not next_def().is_empty() and block_reason(w) == "" and GameState.can_afford_all(next_cost())
 
 
+## The receipt for a tier's one-time kit ("Starter kit: +150 cubes  +40 Parts"), or "".
+static func kit_text(gr: Dictionary) -> String:
+	var got := L10nFmt.rewards(gr)
+	if got == "":
+		return ""
+	# TRANSLATORS: toast when the Bot Bay is built. %s lists what its kit added, e.g. "+150 cubes  +40 Parts".
+	return TranslationServer.translate("Starter kit: %s") % got
+
+
 ## Buys the next tier: pays, opens its tabs, says which. False when it can't.
 static func buy(w: Node = null) -> bool:
 	if not can_buy(w) or not GameState.spend_all(next_cost()):
@@ -112,10 +121,13 @@ static func buy(w: Node = null) -> bool:
 	GameState.inc_stat("bench_tiers")
 	for rid: Variant in def(t).get("grants_research", []):  # the Bot Bay brings Salvage Logic: robots right away
 		Research.grant(str(rid))
-	var gr: Variant = def(t).get("grants", {})  # [v6pace] the Bot Bay's robot kit: Parts for the first Scoopie
+	var gr: Variant = def(t).get("grants", {})  # The Bot Bay's one-time kit contributes to the first Scoopie.
 	if gr is Dictionary:
 		for cid: Variant in gr:
 			GameState.add_currency(str(cid), BigNum.from_float(float(gr[cid])))
+		var receipt := kit_text(gr)
+		if receipt != "":  # [GF-154] a receipt for the kit, like every other payout
+			EventBus.toast.emit(receipt, "goal")
 	if str(def(t).get("build", "")) != "":  # [v10pace] a machine of its own (the Bot Bay): it shows up in the yard
 		YardBuilds.events.built.emit(str(def(t)["build"]))
 		return true

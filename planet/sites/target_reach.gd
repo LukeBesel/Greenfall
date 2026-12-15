@@ -104,13 +104,16 @@ func _solid(d: Vector3, soft: Node = null) -> bool:
 		_q.shape = box
 		_q.collision_mask = PhysLayers.SOLID
 	var g: Vector3 = terrain.ground(d)
+	var deck: Variant = _deck_top(d, g)
+	if deck is Vector3:
+		g = deck  # [tidewell-reach] Lumi stands on a walkable deck here (a raft, a jetty): probe above it
 	_q.transform = Transform3D(SphereGrid.frame(d), g + d * PROBE_Y)
 	for hit: Dictionary in space.intersect_shape(_q, 8):
 		var co: Object = hit.get("collider")
 		if co is Node:
 			if ignore and (ignore == co or ignore.is_ancestor_of(co as Node)):
 				continue
-			if (co as Node).is_in_group("ground"):
+			if (co as Node).is_in_group("ground") or (co as Node).is_in_group(DECK_GROUP):
 				continue
 			if soft != null:  # [v11jump] junk goes as he cleans: heaps, loose big pieces
 				if co is CollisionObject3D and ((co as CollisionObject3D).collision_layer & PhysLayers.MOUND) != 0:
@@ -119,6 +122,27 @@ func _solid(d: Vector3, soft: Node = null) -> bool:
 					continue
 		return true
 	return false
+
+
+## [tidewell-reach] Colliders in this group are floors Lumi walks on above the globe's ground
+## (Tidewell's raft decks, gangways, jetties). The probe stands on their top, not inside them:
+## before, every E spot on the North Quay raft read "solid" (owner GF-057 follow-up, Dec 15).
+const DECK_GROUP: StringName = &"deck"
+## How far above the globe's ground a deck's top can be and still count (the raft stands 0.75 m
+## above sea level; its slipway and gangways lead up to it).
+const DECK_MAX_M: float = 2.5
+
+
+## The top of a walkable deck over ground point g at direction d, or null.
+func _deck_top(d: Vector3, g: Vector3) -> Variant:
+	var rq := PhysicsRayQueryParameters3D.create(g + d * DECK_MAX_M, g - d * 0.3, PhysLayers.SOLID)
+	var hit: Dictionary = space.intersect_ray(rq)
+	if hit.is_empty():
+		return null
+	var co: Object = hit.get("collider")
+	if co is Node and (co as Node).is_in_group(DECK_GROUP) and (hit["normal"] as Vector3).dot(d) > 0.8:
+		return hit["position"]
+	return null
 
 
 ## Whether free ground from d leads out to ESCAPE_M from it (a walk on a STEP_M grid in d's

@@ -94,6 +94,8 @@ func _dev_open() -> void:
 			RobotBuilder.add_part(id)
 		if not ("livery_neon" in Contracts.owned()):
 			Contracts.owned().append("livery_neon")
+		if not Designs.is_unlocked("sprout"):
+			Designs.unlocked().append("sprout")
 		RobotDesign.set_part(fl, "scoopie", "mobility", "treads")
 		RobotDesign.set_part(fl, "scoopie", "topper", "top_hat")
 		RobotDesign.set_field(fl, "scoopie", "glow", "mint")

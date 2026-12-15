@@ -12,9 +12,10 @@ extends Node3D
 ## derived from hex levels and the hub level, so old saves keep what they had earned.
 ##
 ## A group is one light (or a few bits that share a hex): {at, hex, node, mats, lights, tilt, on}.
-## mats are neon-shader materials (their `power` uniform), lights are Light3Ds (shown when on),
+## mats use a shared `power` uniform, lights are Light3Ds (shown when on),
 ## node (optional) gets `tilt` while dead and swings back to its home transform when powered.
 
+const StreetLantern := preload("res://planet/street_lantern.gd")
 const SUSTAINED: int = 4
 const HUB_LEVEL: int = 3
 const HUB_RADIUS: float = 30.0
@@ -44,7 +45,7 @@ func add_bulbs(list: Array) -> void:
 		if not by.has(h):
 			by[h] = []
 		(by[h] as Array).append(it)
-	var mesh: Mesh = ProcMesh.sphere(0.055, 10, 6)
+	var mesh: Mesh = StreetLantern.panes()
 	for h: int in by:
 		var items: Array = by[h]
 		var mm := MultiMesh.new()
@@ -58,10 +59,8 @@ func add_bulbs(list: Array) -> void:
 			mm.set_instance_color(i, items[i][1])
 			c += (items[i][0] as Transform3D).origin
 		var m := ShaderMaterial.new()
-		m.shader = preload("res://art/shaders/neon.gdshader")
+		m.shader = preload("res://art/shaders/street_glass.gdshader")
 		m.set_shader_parameter("energy", 3.0)
-		m.set_shader_parameter("twinkle", 1.0)
-		m.set_shader_parameter("instance_seed", true)
 		m.set_shader_parameter("power", 0.0)
 		var mmi := MultiMeshInstance3D.new()
 		mmi.name = "LampHeads%d" % h
@@ -95,16 +94,18 @@ func add_bulbs(list: Array) -> void:
 		pmi.visibility_range_end_margin = StreetDressing.VIS_MARGIN
 		add_child(pmi)
 		_pool_mats.append(pmat)
+		_last_sheen = -1.0
 		add_groups([{"at": c / float(items.size()), "hex": h, "mats": [m, pmat], "lights": [], "lamps": spots}])
 
 
 const POOL_R: float = 9.0   # metres across (the art-light track's night: a lamp reaches 8-10 m)
-const POOL_Y: float = 0.07  # over the pavement and the road
+const POOL_Y: float = 0.037  # 7 mm above the asphalt, below flattened packets and cans
 ## Real lights for the nearest working lamps, by quality (Low .. Ultra): the perf track's budget for
 ## street lamps (all tracks together 16 on High, 4 on Low; engine limits, not yet measured on a Mac).
 const OMNIS_Q: Array[int] = [2, 6, 12, 12]
 const OMNI_ENERGY: float = 2.4
 var _pool_mats: Array[ShaderMaterial] = []
+var _last_sheen: float = -1.0
 var _omnis: Array[OmniLight3D] = []
 var _omni_t: float = 0.0
 var _sky: Variant = null
@@ -130,7 +131,7 @@ func _night() -> float:
 		_sky_looked = true
 		var found: Array[Node] = get_tree().root.find_children("*", "SkyDirector", true, false) if is_inside_tree() else []
 		_sky = found[0] if not found.is_empty() else null
-	if _sky is SkyDirector and is_instance_valid(_sky):
+	if is_instance_valid(_sky) and _sky is SkyDirector:
 		return 1.0 - smoothstep(0.15, 0.6, (_sky as SkyDirector).daylight)
 	return 1.0
 
@@ -141,8 +142,15 @@ func _process(delta: float) -> void:
 	if _pool_mats.is_empty():
 		return
 	var night: float = _night()
-	for m: ShaderMaterial in _pool_mats:
-		m.set_shader_parameter("night", night)
+	# At sunset the second sun can still register full daylight. Let the reflection
+	# appear with the shop windows while real lights continue to follow daylight.
+	var sheen := night
+	if is_instance_valid(_sky) and _sky is SkyDirector:
+		sheen = maxf(night, TownLife.dusk((_sky as SkyDirector).time_of_day) * 0.64)
+	if sheen != _last_sheen:
+		_last_sheen = sheen
+		for m: ShaderMaterial in _pool_mats:
+			m.set_shader_parameter("night", sheen)
 	var omnis: int = OMNIS_Q[clampi(Settings.quality, 0, 3)]
 	_omni_t -= delta
 	var cam: Camera3D = get_viewport().get_camera_3d() if is_inside_tree() else null

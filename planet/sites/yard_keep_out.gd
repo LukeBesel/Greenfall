@@ -82,6 +82,8 @@ func near_e_point(dir: Vector3) -> bool:
 		if absf(lp.y) < 400.0 and maxf(absf(lp.x), absf(lp.z)) < PAD_HALF_M + FAR_PART_CLEAR_M:
 			return true
 	var q: Vector2 = local(dir)
+	if _in_clear_box(q):  # No dig prompt under a bridge ramp or greenhouse bed.
+		return true
 	if q.length() > PAD_HALF_M + part_clear(ROCKET_REACH_M) + 6.0:
 		return false
 	for e: Vector3 in e_points:
@@ -133,6 +135,10 @@ func blocks_local(q: Vector2) -> bool:
 	for d: Vector3 in discs:
 		if q.distance_squared_to(Vector2(d.x, d.y)) < d.z * d.z:
 			return true
+	return _in_clear_box(q)
+
+
+func _in_clear_box(q: Vector2) -> bool:
 	for bx: Array in boxes:  # [v8hex]
 		var dq: Vector2 = q - (bx[0] as Vector2)
 		var hb: Vector2 = bx[3]

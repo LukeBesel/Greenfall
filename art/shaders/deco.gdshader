@@ -55,8 +55,12 @@ void fragment() {
 	float rough = 0.85;
 	float metal = 0.0;
 	if (cls > 0.75) {
-		// Canvas: weave, bleached toward grey-cream, dusty top.
-		float weave = 0.92 + 0.08 * sin(v_world.x * 300.0 + v_world.z * 300.0) * sin(v_world.y * 300.0);
+		// The 2 cm weave resolves only in a close inspection. Leave the
+		// broad fabric colour when one pixel covers more than a thread.
+		vec2 thread = vec2(v_world.x + v_world.z, v_world.y) * 300.0;
+		vec2 footprint = fwidth(thread);
+		float detail = 1.0 - smoothstep(1.0, 3.0, max(footprint.x, footprint.y));
+		float weave = 0.92 + 0.08 * detail * sin(thread.x) * sin(thread.y);
 		col = mix(col, vec3(dot(col, vec3(0.33))) * 1.1 + 0.03, 0.18 + big * 0.12) * weave;
 		col = mix(col, dirt, max(v_wn.y, 0.0) * 0.18 * gl);
 		BACKLIGHT = col * 0.45;

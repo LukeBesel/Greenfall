@@ -76,6 +76,12 @@ static func set_bench_ok(on: bool) -> void:
 ## already use them (the radio was always on the bench; a nursery with caretakers in it).
 static func migrate() -> void:
 	var st: Dictionary = YardBuilds.state()
+	# CradleMode grants the working bench before the globe selects its own
+	# landing yard. Earlier visits saved a broken one there even after migration.
+	if GameState.flat_world is Dictionary and GameState.current_hub == 0 and Homeward.current_planet() > 0:
+		var kit: Variant = GameState.flat_world.get("camp")
+		if kit is Dictionary and is_same(kit.get("bench"), true):
+			st["bench"] = true
 	if st.has("migrated"):
 		return
 	st["migrated"] = true
@@ -247,7 +253,7 @@ func repair_bench() -> void:
 		if p_in is PlayerInput:
 			(p_in as PlayerInput).enabled = true
 		GameState.inc_stat("bench_repaired")
-		EventBus.toast.emit(tr("Workbench fixed! Press %s at it to buy upgrades.") % Settings.glyph("interact"), "info"))  # [v3clear] the key glyph
+		EventBus.toast.emit(KeyText.fill(tr("Workbench fixed. Press %s at it to build with your cubes."), ["interact"]), "info"))  # [v3clear] the key glyph
 
 
 ## Instant repair (autoplay, tests).
@@ -380,7 +386,9 @@ func _on_built(id: String) -> void:
 	var so2: Node = world.get("orbit")
 	if so2:  # [orbB] the globe: the build's own anchor on the start site
 		at = so2.call("yard_point", id)
-	MachineReveal.reveal(world, tr(str(YardBuilds.def(id).get("name", id))), at)
+	# The Bay already has a reveal and the next task points at it. A queued
+	# build toast can outlive the walk there and cover the first hire.
+	MachineReveal.reveal(world, tr(str(YardBuilds.def(id).get("name", id))), at, id != "bot_bay")
 
 
 
@@ -434,7 +442,7 @@ func bin_prompt() -> String:
 func use_bin() -> void:
 	if TrashBin.upgrade(hub_level()):
 		Audio.play("buy", 0.9, -2.0)
-		EventBus.toast.emit(tr("Trash bin upgraded: %s. Bales sell for %d%% here.") % [tr(TrashBin.name_of()), int(round(TrashBin.value_mult() * 100.0))], "info")
+		EventBus.toast.emit(tr("Trash bin upgraded: %s. Bales burned here make %d%% cubes.") % [tr(TrashBin.name_of()), int(round(TrashBin.value_mult() * 100.0))], "info")
 	else:
 		Audio.play("buzz", 1.2, -8.0)
 		var why: String = TrashBin.block_reason(hub_level())

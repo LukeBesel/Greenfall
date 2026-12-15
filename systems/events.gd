@@ -127,7 +127,7 @@ static func scaled_cubes(rate: float, earned: float, secs: float, frac: float, m
 
 static func progress_cubes(secs: float) -> float:
 	var rw: Dictionary = cfg().get("reward", {})
-	var earned: float = BigNum.from_serialized(GameState.stats.get("cubes_earned_total", [0.0, 0])).to_float()
+	var earned := GameState.production_earnings()
 	return round(scaled_cubes(GameState.income_rate(), earned, secs, float(rw.get("earned_frac", 0.004)) * secs / 90.0, float(rw.get("min_cubes", 40))))
 
 
@@ -341,10 +341,13 @@ func start(id: String, force: bool = false) -> bool:
 		arg = compass_label((active["pos"] as Vector3) - world.patch.global_position)
 	if id == "robot_hiccup":
 		arg = str(active.get("robot_name", "A robot"))
-	var toast: String = Tutorial.glyphs(tr(str(d.get("toast", d.get("name", id)))))  # [v9d]
-	EventBus.toast.emit(toast % arg if "%s" in toast else toast, "story")
-	Audio.play("blip", 1.25, -4.0)
-	Audio.play("chime", 1.5, -8.0)
+	# A passing shower has no action to take. Its timed growth bonus
+	# already appears on the HUD, leaving the radio free for WREN.
+	if id != "rain_shower":
+		var toast: String = Tutorial.glyphs(tr(str(d.get("toast", d.get("name", id)))))
+		EventBus.toast.emit(toast % arg if "%s" in toast else toast, "story")
+		Audio.play("blip", 1.25, -4.0)
+		Audio.play("chime", 1.5, -8.0)
 	if world.get("wren") != null:
 		world.wren.say("event_" + id, 1.0, true, {"robot": str(active.get("robot_name", "")), "animal": str(active.get("animal_name", ""))})
 	GameState.inc_stat("ev_events_started")
@@ -532,14 +535,25 @@ func _update_active(delta: float) -> void:
 func on_patch_take(_pid: int, vol: float) -> void:
 	_bale_vol += vol
 	var up: int = streak.add_scoop()
+	# A request can open mid-sweep. Credit a held tier on the first
+	# pickup after posting, even when a full streak cannot climb higher.
+	var tier := streak.tier()
+	if tier > 0:
+		Contracts.note_peak("streak", tier)
 	if up > 0:
 		_on_streak_up(up)
 
 
+## Close one load without breaking a live streak. Loose scrap goes to
+## the bin at its posted rate and cannot lend its peak to a future bale.
+func finish_load() -> float:
+	_bale_vol = 0.0
+	return streak.take_bale_peak()
+
+
 ## Bale bonus: best streak tier while filling. Returns the new info.
 func apply_bale_bonus(info: Dictionary) -> Dictionary:
-	var sb: float = streak.take_bale_peak()
-	_bale_vol = 0.0
+	var sb := finish_load()
 	var mult: float = 1.0 + sb
 	if mult <= 1.0001:
 		return info
@@ -555,7 +569,6 @@ func _on_cube_made(info: Dictionary) -> void:
 
 
 func _on_streak_up(tier: int) -> void:
-	Contracts.note_peak("streak", tier)
 	streak_tier_up.emit(tier)
 	# [sound] Heard only when this streak reaches a step it has not reached yet, a step higher in
 	# pitch each time. A streak that sags a tier and is scooped back up (every few seconds in a
@@ -602,8 +615,8 @@ func _pay(rw: Dictionary, at: Vector3, source: String) -> String:
 	var bits: Array[String] = []
 	if rw.has("income_s"):
 		var c: float = progress_cubes(float(rw["income_s"]))
-		GameState.add_currency("cubes", BigNum.from_float(c))
-		bits.append(Currencies.local_amount(c, "", true))  # [planets-money] "+120 glass"
+		GameState.award_scaled_cubes(c)
+		bits.append(Currencies.gain_text(c))  # [planets-money] "+120 glass"; [GF-154] what the wallet gained
 	if rw.has("parts"):  # [money] bolts/materials are Parts now
 		var b: int = _range_i(rw["parts"])
 		GameState.add_currency("parts", BigNum.from_float(b))
@@ -797,15 +810,16 @@ func _start_rain(_d: Dictionary, _force: bool) -> bool:
 	var rain: Node3D = EventProps.rain()
 	add_child(rain)
 	_keep(rain)
-	rain.global_position = world.patch.global_position
+	EventProps.place_rain(rain, world.patch.global_position)
 	active["rain"] = rain
 	active["pos"] = null
 	active["watered"] = 0
 	# Puddles on open ground around Patch.
 	var pp: Vector3 = world.patch.global_position
 	var puddles: Array = []
+	var frame := rain.global_basis
 	for k: int in 9:
-		var p: Vector3 = pp + Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)).normalized() * rng.randf_range(2.5, 14.0)
+		var p: Vector3 = pp + frame * Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)).normalized() * rng.randf_range(2.5, 14.0)
 		if world.field.layout and world.field.layout.surface_at(p.x, p.z) == CityLayout.Surface.BUILDING:
 			continue
 		var pd: MeshInstance3D = EventProps.puddle(rng.randf_range(0.5, 1.3))
@@ -826,7 +840,7 @@ const RAIN_GROW: float = 2.0
 func _update_rain(_delta: float) -> void:
 	var rain: Node3D = active.get("rain")
 	if is_instance_valid(rain):
-		rain.global_position = world.patch.global_position
+		EventProps.place_rain(rain, world.patch.global_position)
 	for pd: Variant in active.get("puddles", []):
 		if is_instance_valid(pd):
 			var m: StandardMaterial3D = (pd as MeshInstance3D).material_override
@@ -835,7 +849,6 @@ func _update_rain(_delta: float) -> void:
 		var ga: Garden = world.get("garden") as Garden
 		if ga:
 			ga.rain_mult = RAIN_GROW
-		active["progress"] = tr("The green comes up faster in the rain")
 	elif _tick_t > 1.0:
 		_tick_t = 0.0
 		var g: Garden = world.get("garden") as Garden
@@ -844,8 +857,6 @@ func _update_rain(_delta: float) -> void:
 				if g.slot_species[s] >= 0 and g.slot_water[s] < 30.0:
 					g.water(s, 30.0 - g.slot_water[s])
 					active["watered"] = int(active["watered"]) + 1
-	if not AutoGrow.on():
-		active["progress"] = tr("Every plant is drinking")
 	if float(active["left"]) <= 0.0:
 		# Puddles linger and dry slowly after the rain.
 		for pd: Variant in active.get("puddles", []):
@@ -1064,7 +1075,7 @@ func _photo() -> void:
 	rw.erase("trinket_chance")
 	var got: String = _pay(rw, an.global_position, "wildlife_visit")
 	_animal_leave(an)
-	_finish(true, (tr("Snap! The %s is in your Collection. %s") if first else tr("Snap! Another lovely shot of the %s. %s")) % [str(active.get("animal_name", "visitor")), got])
+	_finish(true, (tr("Got it. The %s is in your Collection. %s") if first else tr("Another good photo of the %s. %s")) % [str(active.get("animal_name", "visitor")), got])
 
 
 # --- Rare part signal --------------------------------------------------------------------------

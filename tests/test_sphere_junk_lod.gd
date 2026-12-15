@@ -31,8 +31,8 @@ func before_all() -> void:
 
 
 func after_all() -> void:
-	_view.queue_free()
-	_cam.queue_free()
+	_view.free()
+	_cam.free()
 
 
 func _alive_count() -> int:
@@ -73,6 +73,12 @@ func test_camera_move_flips_and_hide() -> void:
 	_view.hide_piece(pid)
 	assert_eq(_view._where[pid], 0)
 	assert_eq(_view.counts().x + _view.counts().y, before.x + before.y - 1)
+	var near := _cam.global_position
+	for eye: Vector3 in [near + near.normalized() * (_view.near_radius + JunkLod.HYSTERESIS), near]:
+		_view.update_bands(eye)
+		assert_gt(int(_view.stats["flips"]), 0)
+		assert_eq(_view._where[pid], 0, "the hidden piece stays gone when both buffers are reused")
+		assert_eq(_view.counts().x + _view.counts().y, _alive_count())
 
 
 func test_ring_leaves() -> void:

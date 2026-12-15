@@ -77,6 +77,51 @@ func test_one_line_at_a_time() -> void:
 	assert_false(s.is_busy())
 
 
+func test_arrival_radio_waits_for_the_loading_screen_to_clear() -> void:
+	var bar: Subtitles = add_child_autofree(Subtitles.new())
+	bar.set_process(false)
+	var previous := Loader.active
+	Loader.active = true
+	assert_false(bar.guide_ready())
+	bar.queue_line("The bridge is open.", "wren")
+	bar._process(10.0)
+	assert_eq(bar.starts_total, 0)
+	assert_true(bar.current_text().is_empty())
+	Loader.active = false
+	bar._process(0.1)
+	assert_eq(bar.current_text(), "The bridge is open.")
+	assert_eq(bar.starts_total, 1)
+	Loader.active = previous
+
+
+func test_only_reading_the_final_page_confirms_a_report() -> void:
+	var bar: Subtitles = add_child_autofree(Subtitles.new())
+	bar.set_process(false)
+	var read := []
+	var report := "Every window from the pier to the hill is glowing again. ".repeat(3).strip_edges()
+	bar.show_line(report)
+	assert_true(bar.on_read("wren", func() -> void: read.append("interrupted")))
+	assert_false(bar.on_read("glim", func() -> void: read.append("wrong speaker")))
+	bar.clear()
+	bar.show_line("Lumi!")
+	bar.show_line(report)
+	for tick: int in 400:
+		if bar.current_text() != "Lumi!" and not bar.current_text().is_empty():
+			break
+		bar._process(0.2)
+	assert_true(read.is_empty(), "a different WREN line cannot finish the interrupted report")
+	assert_false(bar._queue.is_empty(), "the report has more pages")
+	assert_true(bar.on_read("wren", func() -> void: read.append("finished")))
+	for tick: int in 400:
+		if not bar.is_busy("wren"):
+			break
+		if not read.is_empty():
+			fail_test("receipt before the end of the last page")
+			break
+		bar._process(0.2)
+	assert_eq(read, ["finished"])
+
+
 ## [intro3] The crash ends with WREN's one brief (data/objectives.json), last words breaking up.
 func test_intro_ends_with_the_brief() -> void:
 	var lines: Dictionary = Intro.lines()
@@ -148,3 +193,25 @@ func test_size_presets() -> void:
 	Settings.subtitle_size = s0
 	Settings.text_scale = t0
 	Settings.ui_scale = u0
+
+
+## [GF-152] Heavy glitch only on redacted text: the marked span breaks up, the readable words never
+## change, and every frame of it is as wide as the label allows for.
+func test_heavy_glitch_only_inside_marked_spans() -> void:
+	var gm: Array = Subtitles.glitch_mask("I will guide you [glitch]ho—[/glitch]")
+	var chars: String = gm[0]
+	var mask: Array = gm[1]
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7
+	var broke: bool = false
+	for k: int in 40:
+		var f: String = Subtitles.noise_text(chars, mask, rng)
+		assert_eq(f.length(), chars.length(), "one character for one character")
+		assert_eq(f.substr(0, 17), "I will guide you ", "the readable words never scramble")
+		for i: int in range(17, f.length()):
+			assert_true(f[i] == chars[i] or Subtitles.HEAVY_NOISE.contains(f[i]), "a redacted letter is itself or static")
+		if f != chars:
+			broke = true
+	assert_true(broke, "the redacted span does break up")
+	var clean: Array = Subtitles.glitch_mask("Nothing grows in the trash. The Settlers sleep, and we wait.")
+	assert_eq(Subtitles.noise_text(clean[0], clean[1], rng), clean[0], "a line with no marked span is never touched")

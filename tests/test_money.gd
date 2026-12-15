@@ -36,8 +36,9 @@ func test_exactly_three_currencies() -> void:  # [v13goals] two now: seeds went 
 	assert_eq(ids, ["cubes", "parts"])
 	for k: String in (Currencies.cfg()["legacy"] as Dictionary):
 		assert_true(Currencies.canonical(k) in Currencies.IDS, "%s maps onto one of the three" % k)
-	GameState.new_game()
-	assert_eq(GameState.currencies.keys().size(), 2, "a new game starts with the two")
+	var fresh = autofree(preload("res://autoload/GameState.gd").new())
+	fresh.new_game()
+	assert_eq(fresh.currencies.keys().size(), 2, "a new game starts with the two")
 
 
 func test_legacy_alias_adds_and_reads_at_rate() -> void:
@@ -107,8 +108,12 @@ func test_migrate_v1_save_to_three_currencies() -> void:
 	assert_eq(int(m["flags"]["builder"]["fragments"]), 0)
 	assert_eq(str(m["flags"]["contracts"]["slots"][0]["state"]), "wait", "the retired events contract is cleared")
 	assert_eq(int(m["flags"]["contracts"]["done_total"]), 3, "finished contracts count toward the Requests track")
-	GameState.from_dict(m)
-	assert_almost_eq(_f("parts"), parts, 0.01)
+	# The migrated profile owns legacy lift levels. Keep them out of
+	# the live pilot so later pickup and guidance tests start fresh.
+	var migrated = autofree(preload("res://autoload/GameState.gd").new())
+	migrated.from_dict(m)
+	GameState.flags = migrated.flags
+	assert_almost_eq(migrated.get_currency("parts").to_float(), parts, 0.01)
 	assert_almost_eq(Composter.hopper(), 0.0, 0.01)
 
 

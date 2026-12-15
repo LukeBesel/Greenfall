@@ -54,7 +54,10 @@ func test_goal_titles_fit_goals_card() -> void:
 
 
 func test_upgrades_screen_tab_closes_and_focus_follows_tabs() -> void:
+	var was := GameState.to_dict()
+	GameState.new_game()  # the tab order depends on the game state; earlier suites in a full run left theirs
 	GameState.flags["bench_tabs"] = ["patch", "bots", "build", "research", "contracts"]  # [ui2] all tabs open
+	GameState.flags["bench_tier"] = BenchTiers.max_tier()  # and the bench tier that opens them (an earlier suite can leave tier 1 in the flags)
 	var scr := UpgradesScreen.new()
 	add_child_autofree(scr)
 	scr._set_tab("patch")
@@ -69,11 +72,9 @@ func test_upgrades_screen_tab_closes_and_focus_follows_tabs() -> void:
 	if owner_:
 		assert_false(owner_.is_queued_for_deletion())
 		assert_true(scr._grid.is_ancestor_of(owner_) or scr._list_host.is_ancestor_of(owner_), "focus is inside the research panel")  # [ui7] list tabs float in _list_host
-	# Active tab lit ([ui2] holo), the others quiet.
-	# [g7] The open tab is bright and the others muted (the look itself is ui/inst.gd).
-	assert_eq(scr._tab_buttons[3].get_theme_color("font_color"), Inst.tab_ink(true))
-	assert_eq(scr._tab_buttons[0].get_theme_color("font_color"), Inst.tab_ink(false))
-	assert_ne(Inst.tab_ink(true), Inst.tab_ink(false), "the open tab reads differently from the others")
+	# Active tab is the cream label with dark ink ([machines] docs/MACHINE_SCREENS.md), the others quiet.
+	assert_eq(scr._tab_buttons[3].get_theme_color("font_color"), MachineKit.INK)
+	assert_eq(scr._tab_buttons[0].get_theme_color("font_color"), MachineKit.MUTED)
 	# RB from Build goes to the next tab on screen (Research), per TABS order ([v10pace] Bots is the Bot Bay's own screen).
 	scr._tab = "build"
 	var ev := InputEventAction.new()
@@ -89,3 +90,4 @@ func test_upgrades_screen_tab_closes_and_focus_follows_tabs() -> void:
 	scr._input(close)
 	assert_false(scr.is_open, "open_upgrades (Tab) closes the workbench from _input")
 	EventBus.ui_modal_changed.emit(false)
+	GameState.from_dict(was)

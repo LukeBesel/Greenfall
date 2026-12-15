@@ -20,6 +20,9 @@ signal chunk_ready(chunk: int, lod: int)
 
 enum { VIEW = 1, BODY = 2 }
 
+const LANDING_CENTRE := &"landing_pad"
+const LANDING_CLEAR_M := 24.0
+
 var grid: SphereGrid
 var terrain: SphereTerrain
 var cells: SphereCells
@@ -36,6 +39,11 @@ var near_m: float = 70.0
 var hysteresis_m: float = 40.0
 var max_jobs: int = 4
 var apply_per_frame: int = 2
+## [stutter] A frame applies a second (third) finished chunk only while the ones before it took
+## less than this: an LOD-0 chunk with its collision is 5-15 ms on the main thread, and two of them
+## landing together made a 25-30 ms frame. The first chunk always applies, so nothing waits longer
+## than a frame or two; the chunks, their order and their collision are the same.
+var apply_budget_us: int = 6000
 var update_every: float = 0.15
 var outlines: bool = false:
 	set(v):
@@ -90,7 +98,12 @@ static func default_material(p_cells: SphereCells) -> ShaderMaterial:
 	m.set_shader_parameter("state_tex", p_cells.texture)
 	m.set_shader_parameter("state_w", SphereCells.TEX_W)
 	# [v7planet] The ground's textures and colour per planet: data/planets.json look.ground (PlanetCfg).
-	var lg: Dictionary = PlanetCfg.look(PlanetCfg.current_or("verdance")).get("ground", {})
+	var planet_id: String = PlanetCfg.current_or("verdance")
+	var town_paving := PlanetCfg.uses_towns(planet_id)
+	m.set_shader_parameter("town_paving", town_paving)
+	if town_paving:
+		m.set_shader_parameter("tex_paving", AssetLib.tex("worn_asphalt", "diff"))
+	var lg: Dictionary = PlanetCfg.look(planet_id).get("ground", {})
 	for slot: Array in [["tex_dirt", "dirt_tex", "dry_ground_rocks"], ["tex_rubble", "rubble_tex", "rubble"], ["tex_clean", "clean_tex", "dirty_concrete"], ["tex_grass", "grass_tex", "sparse_grass"]]:
 		var tx: Texture2D = AssetLib.tex(str(lg.get(slot[1], slot[2])), "diff")
 		m.set_shader_parameter(slot[0], tx if tx else AssetLib.tex(str(slot[2]), "diff"))
@@ -131,6 +144,42 @@ func loaded_lod(chunk: int) -> int:
 
 func has_collision(chunk: int) -> bool:
 	return _chunks.has(chunk) and (_chunks[chunk] as Dictionary)["body"] != null
+
+
+## The pilot needs ground detail here before the approach becomes visible.
+## No active pad while taking off or after handing the ring back to Lumi.
+func landing_cells() -> PackedInt32Array:
+	if _centres.has(LANDING_CENTRE):
+		var cc: Dictionary = _centres[LANDING_CENTRE]
+		if cc.has("ring"):
+			return cc["ring"]
+	return PackedInt32Array()
+
+
+## Keep a solid floor under the actual pad and the walk out of the ship.
+## The camera and pilot can still be hundreds of metres out on approach.
+## Let normal streaming serve the workers and keep rendering the transition.
+## Only detail away from the pad is optional when the visual budget expires.
+func settle_landing(pad: Vector3, visual_ms: int) -> void:
+	var deadline := Time.get_ticks_msec() + visual_ms
+	set_centre(LANDING_CENTRE, pad, BODY, minf(LANDING_CLEAR_M, near_m))
+	_update_wants()
+	var floor_chunks := grid.chunks_within(pad, minf(LANDING_CLEAR_M, collide_m))
+	while true:
+		if can_process():
+			var ready := true
+			for c: int in floor_chunks:
+				if not has_collision(c):
+					ready = false
+					break
+			if ready and Time.get_ticks_msec() < deadline:
+				for c: int in _want:
+					if int(_want[c]) == 0 and loaded_lod(c) != 0:
+						ready = false
+						break
+			if ready:
+				return
+		await get_tree().process_frame
 
 
 ## Rebuild chunks (e.g. after a site was reserved, or water changed).
@@ -213,7 +262,7 @@ func _process(delta: float) -> void:
 		_update_wants()
 		Hitch.mark("chunk wants (near ring)", h)
 	h = Hitch.t()
-	_pump(apply_per_frame)
+	_pump(apply_per_frame, apply_budget_us)
 	Hitch.mark("chunk apply", h)
 	if _rebuild_shell_later and _jobs.is_empty():
 		_rebuild_shell_later = false
@@ -275,16 +324,25 @@ func desired() -> Dictionary:
 	return want
 
 
-func _wants_collision(c: int) -> bool:
-	for key: Variant in _centres:
-		var cc: Dictionary = _centres[key]
-		var p: Vector3 = cc["pos"]
-		if terrain.altitude(p) > collide_m * 2.0:
-			continue
-		var d: float = (grid.chunk_center[c].angle_to(p.normalized()) - grid.chunk_radius[c]) * terrain.R  # [orbB] chunk_center
+func _wants_collision(c: int, dirs: Array[Vector3]) -> bool:
+	for pd: Vector3 in dirs:
+		var d: float = (grid.chunk_center[c].angle_to(pd) - grid.chunk_radius[c]) * terrain.R  # [orbB] chunk_center
 		if d < collide_m + hysteresis_m * 0.5:
 			return true
 	return false
+
+
+## [stutter] The centres low enough to want collision under them, as unit directions. The altitude
+## is a terrain sample: once per centre for a whole wants pass, not once per centre per chunk (the
+## pass asked it for every wanted chunk: up to 10 ms in one frame).
+func _collision_dirs() -> Array[Vector3]:
+	var out: Array[Vector3] = []
+	for key: Variant in _centres:
+		var p: Vector3 = (_centres[key] as Dictionary)["pos"]
+		if terrain.altitude(p) > collide_m * 2.0:
+			continue
+		out.append(p.normalized())
+	return out
 
 
 func _update_wants() -> void:
@@ -297,9 +355,16 @@ func _update_wants() -> void:
 	for c: int in _pending.keys():
 		if not want.has(c):
 			_pending.erase(c)
+	var dirs: Array[Vector3] = _collision_dirs()
 	for c: int in want:
 		var l: int = want[c]
-		var coll: bool = _wants_collision(c)
+		var coll: bool = _wants_collision(c, dirs)
+		# On slow frames every poll can run before the previous job is
+		# applied. Re-queuing that same upgrade would discard it forever.
+		if _jobs.has(c):
+			var job: SphereChunkJob = _jobs[c]["job"]
+			if job.lod == l and job.want_collision == coll:
+				continue
 		if _chunks.has(c):
 			var ch: Dictionary = _chunks[c]
 			if int(ch["lod"]) != l or (coll and ch["body"] == null):
@@ -317,11 +382,13 @@ func _queue(c: int, l: int) -> void:
 	_pending[c] = l
 
 
-func _pump(max_apply: int) -> void:
+## budget_us [stutter]: in play, no further apply once the frame's applies took this long (0: none).
+func _pump(max_apply: int, budget_us: int = 0) -> void:
 	# Apply finished jobs.
 	var applied: int = 0
+	var t0: int = Time.get_ticks_usec()
 	for c: int in _jobs.keys():
-		if applied >= max_apply:
+		if applied >= max_apply or (budget_us > 0 and applied > 0 and Time.get_ticks_usec() - t0 >= budget_us):
 			break
 		var j: Dictionary = _jobs[c]
 		var task: int = j["task"]
@@ -336,6 +403,8 @@ func _pump(max_apply: int) -> void:
 	if _pending.is_empty() or _jobs.size() >= max_jobs:
 		return
 	var vd: Vector3 = grid.centers[_view_cell]
+	if _centres.has(LANDING_CENTRE):
+		vd = (_centres[LANDING_CENTRE]["pos"] as Vector3).normalized()
 	var order: Array = _pending.keys()
 	order.sort_custom(func(a: int, b: int) -> bool: return grid.chunk_center[a].dot(vd) > grid.chunk_center[b].dot(vd))  # [orbB]
 	for c: int in order:
@@ -358,7 +427,7 @@ func _start(c: int, l: int) -> void:
 	job.terrain = terrain
 	job.state = cells.state  # copy-on-write snapshot
 	job.warp = _warp
-	job.want_collision = l == 0 and _wants_collision(c)
+	job.want_collision = l == 0 and _wants_collision(c, _collision_dirs())
 	job.want_outlines = outlines and l == 0
 	var task: int = WorkerThreadPool.add_task(job.run, false, "sphere chunk")
 	_jobs[c] = {"job": job, "task": task, "stamp": _stamp}

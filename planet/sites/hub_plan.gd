@@ -160,13 +160,13 @@ static func chain(planet: String, site: int) -> Array:
 	if e.is_empty() or is_home(planet, site):
 		return []
 	var out: Array = []
+	var df: Dictionary = defaults(planet)
 	var own: Variant = e.get("chain", null)
 	if own is Array:
 		for s: Variant in own:
 			if s is Dictionary and str((s as Dictionary).get("do", "")) in ["clean", "outposts", "build", "robot"]:
 				out.append(s)
 	else:
-		var df: Dictionary = defaults(planet)
 		if int(df.get("clean_hexes", 8)) > 0:
 			out.append({"do": "clean", "hexes": int(df.get("clean_hexes", 8))})
 		var bl: Variant = df.get("build", [])  # [v10base] the base's own machines to build before the wake (FarYard ids)
@@ -177,6 +177,15 @@ static func chain(planet: String, site: int) -> Array:
 			out.append({"do": "robot", "count": int(df.get("robots", 0))})
 		if int(df.get("outposts", 0)) > 0:
 			out.append({"do": "outposts", "count": int(df.get("outposts", 0))})
+	# Get the local crew working early, including in custom chains like Gantry Works.
+	# The second target still counts every hex cleaned since arrival.
+	var early: int = int(df.get("clean_before_crew", 0))
+	if early > 0 and not out.is_empty() and out[0]["do"] == "clean" and early < int(out[0].get("hexes", 8)):
+		for i: int in range(1, out.size()):
+			if out[i]["do"] == "robot":
+				out.insert(i + 1, out[0])
+				out[0] = {"do": "clean", "hexes": early}
+				break
 	out.append({"do": "wake"})
 	return out
 
@@ -214,6 +223,27 @@ static func seen(site: int) -> bool:
 	return bool(peek(site).get("seen", false))
 
 
+## Named Verdance jobs require their own landmark. Visiting an optional
+## town cannot substitute for the Windpump, the crane or a later stop.
+## Return -1 for legacy saves with only aggregate totals.
+static func story_progress(job: Dictionary) -> int:
+	var sid := str(job.get("id", ""))
+	if not (sid.begins_with("hub_fly_") or sid.begins_with("hub_wake_")) or PlanetSteps.planet() != "verdance":
+		return -1
+	if not GameState.orbit.get("hub_plan") is Dictionary:
+		return -1
+	var order := int(sid.get_slice("_", 2))
+	var visit := sid.begins_with("hub_fly_")
+	var recorded := false
+	for e: Dictionary in entries("verdance"):
+		var i := int(e["site"])
+		if i > 0 and (woken(i) or (visit and seen(i))):
+			recorded = true
+			if int(e["order"]) == order:
+				return order - 1
+	return maxi(0, order - 2) if recorded else -1
+
+
 ## Far hubs woken on this planet.
 static func woken_count(planet: String) -> int:
 	var n: int = 0
@@ -231,6 +261,18 @@ static func restored_main(planet: String) -> int:
 		if is_main(planet, s) and (is_home(planet, s) or woken(s)):
 			n += 1
 	return n
+
+
+## Keep the first six repairs as the flight goal. Once Lumi returns or
+## wakes a side town, count the whole network without changing story gates.
+static func awake_progress(planet: String) -> Vector2i:
+	var main := Vector2i(restored_main(planet), main_total(planet))
+	if planet != "verdance" or main.x < main.y:
+		return main
+	var awake := 1 + woken_count(planet)
+	if awake > main.y or Homeward.world_of(1) >= 0:
+		return Vector2i(awake, entries(planet).size())
+	return main
 
 
 ## The next hub on the path that is not woken yet (-1: all are).
@@ -310,11 +352,23 @@ static func trade_line() -> String:
 	var v: float = pow(float((cfg as Dictionary).get("sell_growth", 1.0)), float(woken_count(active_planet))) if cfg is Dictionary else 1.0
 	if v > 1.001:
 		var t: String = ("%.2f" % v).rstrip("0").rstrip(".") if v < 10.0 else "%d" % int(round(v))  # [v7play] x43, not x42.88
-		return TranslationServer.translate("Everything sells for x%s now.") % t
+		return TranslationServer.translate("Every bale burned makes x%s cubes now.") % t
 	return ""
 
 
 # --- The wake's rewards --------------------------------------------------------------------------
+
+## The ship carries the fittings earned at each workshop. Read the original
+## rocket_piece_* receipts too, so old saves gain the same visible repairs.
+static func rocket_fittings(flags: Dictionary) -> PackedStringArray:
+	var fitted := PackedStringArray()
+	for e: Dictionary in entries("verdance"):
+		var piece: Dictionary = e.get("piece", {})
+		for id: String in piece.get("fit", []):
+			if flags.get("rocket_piece_" + str(piece["id"]), false) or id in flags.get("ship_fittings", []):
+				fitted.append(id)
+	return fitted
+
 
 ## [calm] What a wake gave, as ONE line for the message bar ("Rocket piece: Seed Stock · +30 Seeds").
 ## Sentences lose their full stop so the parts read as a list. "" when it gave nothing.
@@ -339,6 +393,9 @@ static func wake(planet: String, site: int) -> Array[String]:
 	var piece: Variant = e.get("piece", null)
 	if piece is Dictionary and str((piece as Dictionary).get("id", "")) != "":
 		GameState.flags["rocket_piece_" + str(piece["id"])] = true
+		if "plates" in piece.get("fit", []):
+			GameState.flags.erase("rocket_frame_bent")
+			GameState.flags.erase("wren_gantry")
 		GameState.flags["rocket_pieces"] = int(GameState.flags.get("rocket_pieces", 0)) + 1
 		var pl: String = str(piece.get("line", ""))  # [missions] the piece's own found line (WREN), in place of the plain one
 		if pl != "":
@@ -370,7 +427,7 @@ static func grant(gift: Dictionary) -> Array[String]:
 		GameState.add_all(pay)
 		if pay.has("cubes"):
 			# TRANSLATORS: a gift of the planet's money: {amount} is a number, {money} the money by name (Cubes, Glass, Salt, Ice, Ingots).
-			out.append(TranslationServer.translate("+{amount} {money}").format({"amount": BigNum.from_float(float(pay["cubes"])).format(), "money": Currencies.local_name()}))  # [planets-money]
+			out.append(TranslationServer.translate("+{amount} {money}").format({"amount": Currencies.have_text(Currencies.local_gain(float(pay["cubes"]))), "money": Currencies.local_name()}))  # [planets-money]
 		if pay.has("parts"):
 			out.append(TranslationServer.translate("+%d Parts") % int(pay["parts"]))
 		if pay.has("seeds"):
@@ -380,7 +437,7 @@ static func grant(gift: Dictionary) -> Array[String]:
 		Research.grant(rid)
 		out.append(TranslationServer.translate("New: %s") % TranslationServer.translate(str(Research.def(rid).get("name", rid))))
 	var did: String = str(gift.get("design", ""))
-	if did != "" and not Designs.def(did).is_empty() and not Designs.is_unlocked(did):
+	if did != "" and LockerCabinet.owned() and not Designs.def(did).is_empty() and not Designs.is_unlocked(did):
 		Designs.unlocked().append(did)
 		out.append(TranslationServer.translate("New Lumi design: %s") % TranslationServer.translate(str(Designs.def(did).get("name", did))))
 	var fl: String = str(gift.get("flag", ""))

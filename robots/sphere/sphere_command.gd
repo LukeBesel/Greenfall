@@ -49,8 +49,9 @@ func zone_here() -> bool:
 
 ## [v8bot] [count shown, robots of the job here]: count 0 = all.
 func count_now() -> Array[int]:
-	var total: int = int(crew.zone_crew(role, view_hub())["total"]) if crew != null else 0
-	var n: int = crew.zone_count(role) if crew != null else 0
+	var hub := view_hub()
+	var total: int = int(crew.zone_crew(role, hub)["total"]) if crew != null else 0
+	var n: int = crew.zone_count(role, hub) if crew != null else 0
 	return [0 if n <= 0 or n >= total else n, total]
 
 
@@ -65,7 +66,9 @@ func change_count(step: int) -> void:
 		return
 	var cur: int = total if ct[0] == 0 else ct[0]
 	var nxt: int = clampi(cur + step, 1, total)
-	crew.set_zone_count(role, 0 if nxt >= total else nxt)
+	if cur == nxt:
+		return
+	crew.set_zone_count(role, 0 if nxt >= total else nxt, view_hub())
 	Audio.play("blip", 1.3 if step > 0 else 1.1, -12.0)
 
 
@@ -86,6 +89,8 @@ func roles() -> Array[String]:
 func next_role() -> void:
 	var rs: Array[String] = roles()
 	role = rs[(rs.find(role) + 1) % rs.size()]
+	cancel_stroke()
+	painted_now = 0
 
 
 ## [v6crew] The hub this view is over (the one nearest the camera's focus).
@@ -160,25 +165,34 @@ func is_active() -> bool:
 	return cam != null and cam.view == "command"
 
 
+## A menu can take the release event or pause the tree entirely.
+## Cancel both strokes on entry so closing it cannot keep painting.
+func cancel_stroke() -> void:
+	_paint = 0
+	_pad_paint = 0
+
+
 func _process(_delta: float) -> void:
 	var on: bool = is_active()
 	if on != _was_command:
 		_was_command = on
 		if streamer:
 			streamer.outlines = on
-		_paint = 0
-		_pad_paint = 0
+		cancel_stroke()
 		painted_now = 0
 		if not roles().has(role):
 			role = "clean"
 		if lumi_input:
-			lumi_input.enabled = not on
+			lumi_input.enabled = not on and (cam == null or cam.input_enabled)
 		if not on and cam:
 			cam.recenter_command()
-	if on and input_enabled and InputMap.has_action("move_left"):
+	var ready_to_paint := on and input_enabled and cam.input_enabled
+	if ready_to_paint and InputMap.has_action("move_left"):
 		cam.pan_command(Input.get_vector("move_left", "move_right", "move_forward", "move_back"), _delta)
-	if not on or cam.camera == null:
+	if not ready_to_paint or cam.camera == null:
+		cancel_stroke()
 		hover_cell = -1
+		hover_unit = {}
 		return
 	var vp: Viewport = cam.get_viewport()
 	if vp == null:
@@ -186,23 +200,44 @@ func _process(_delta: float) -> void:
 	var at: Vector2 = vp.get_visible_rect().size * 0.5 if using_pad else vp.get_mouse_position()  # [v3qa]
 	hover_cell = pick_cell(cam.camera, at, surface, grid)
 	var paint: int = _pad_paint if using_pad else _paint
-	if paint != 0 and hover_cell >= 0 and crew:
-		if paint > 0 and not (crew.zones.get(role, {}) as Dictionary).has(hover_cell):
-			painted_now += 1
-		crew.set_zone_cell(role, hover_cell, paint > 0)
+	if paint != 0 and (using_pad or _count_button(at) == 0):
+		_brush(hover_cell, paint)
 	hover_unit = _unit_near(at, 26.0) if crew != null and paint == 0 else {}
 
 
+func _count_button(at: Vector2) -> int:
+	if overlay != null and not overlay.buttons.is_empty() and zone_here():
+		for k: String in overlay.buttons:
+			if (overlay.buttons[k] as Rect2).grow(4.0).has_point(at):
+				return -1 if k == "minus" else 1
+	return 0
+
+
+## A tap can begin and end between frames. Apply the first cell at
+## button-down, then let the normal frame loop extend a held stroke.
+func _brush(cell: int, paint: int) -> void:
+	if cell < 0 or crew == null or paint == 0:
+		return
+	if paint > 0 and not (crew.zones.get(role, {}) as Dictionary).has(cell):
+		painted_now += 1
+	crew.set_zone_cell(role, cell, paint > 0)
+
+
 func _unhandled_input(event: InputEvent) -> void:
-	if not input_enabled or not is_active():
+	if not input_enabled or not is_active() or not cam.input_enabled:
+		cancel_stroke()
 		return
 	if event is InputEventJoypadButton or (event is InputEventJoypadMotion and absf((event as InputEventJoypadMotion).axis_value) > 0.4):
 		using_pad = true  # [v3qa]
+		_paint = 0
 	elif event is InputEventMouseMotion and (event as InputEventMouseMotion).relative.length() > 2.0 or event is InputEventMouseButton:
 		using_pad = false
 		_pad_paint = 0
 	if event is InputEventJoypadButton:  # [v3qa] A paint, X erase, Y next role
 		var jb: InputEventJoypadButton = event
+		# Y and Tab also open the workbench in Follow. A also interacts.
+		if jb.button_index in [JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_RIGHT, JOY_BUTTON_A, JOY_BUTTON_X, JOY_BUTTON_Y] and is_inside_tree():
+			get_viewport().set_input_as_handled()
 		match jb.button_index:
 			JOY_BUTTON_DPAD_LEFT:  # [v8bot] how many robots come
 				if jb.pressed:
@@ -217,18 +252,19 @@ func _unhandled_input(event: InputEvent) -> void:
 			JOY_BUTTON_Y:
 				if jb.pressed:
 					next_role()
+		if jb.pressed and jb.button_index in [JOY_BUTTON_A, JOY_BUTTON_X] and crew and cam.camera:
+			var center := cam.get_viewport().get_visible_rect().size * 0.5
+			_brush(pick_cell(cam.camera, center, surface, grid), _pad_paint)
 		return
-	if event is InputEventMouseButton and overlay != null and zone_here():  # [v8bot] the card's - / + buttons
-		var bm: InputEventMouseButton = event
-		if bm.button_index == MOUSE_BUTTON_LEFT:
-			for k: String in overlay.buttons:
-				if (overlay.buttons[k] as Rect2).grow(4.0).has_point(bm.position):
-					if bm.pressed:
-						change_count(-1 if k == "minus" else 1)
-					get_viewport().set_input_as_handled()
-					return
 	if event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo:  # [v8bot]
 		var kc: Key = (event as InputEventKey).keycode
+		if kc == KEY_NONE:
+			kc = (event as InputEventKey).physical_keycode
+		if kc == KEY_TAB:
+			if is_inside_tree():
+				get_viewport().set_input_as_handled()
+			next_role()
+			return
 		if kc in [KEY_MINUS, KEY_KP_SUBTRACT]:
 			change_count(-1)
 			return
@@ -237,37 +273,67 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 	if event is InputEventMouseButton:
 		var mb: InputEventMouseButton = event
+		if mb.button_index not in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT, MOUSE_BUTTON_MIDDLE]:
+			return  # Wheel events belong to the camera.
+		if is_inside_tree():
+			get_viewport().set_input_as_handled()
+		if not mb.pressed:
+			if (mb.button_index == MOUSE_BUTTON_LEFT and _paint == 1) or (mb.button_index == MOUSE_BUTTON_RIGHT and _paint == -1):
+				_paint = 0  # Also end a drag released over a count button.
+			return
+		var step := _count_button(mb.position)
+		if step != 0:
+			if mb.button_index == MOUSE_BUTTON_LEFT:
+				change_count(step)
+			return
+		if not cam.camera:
+			return
 		var c: int = pick_cell(cam.camera, mb.position, surface, grid)
 		if mb.button_index == MOUSE_BUTTON_LEFT:
-			_paint = 1 if mb.pressed else 0
+			_paint = 1
+			_brush(c, _paint)
 		elif mb.button_index == MOUSE_BUTTON_RIGHT:
-			_paint = -1 if mb.pressed else 0
-		elif mb.button_index == MOUSE_BUTTON_MIDDLE and mb.pressed and c >= 0:
+			_paint = -1
+			_brush(c, _paint)
+		elif mb.button_index == MOUSE_BUTTON_MIDDLE and c >= 0:
 			order_nearest(c)
-		if mb.pressed and c >= 0:
+		if c >= 0:
 			cell_picked.emit(c)
-	elif event is InputEventKey and (event as InputEventKey).pressed and (event as InputEventKey).keycode == KEY_TAB:
-		next_role()
 	elif event.is_action_pressed("interact"):
 		cam.recenter_command()
 
 
-## Send the nearest robot of the selected role to `cell`. Returns its unit ({} if none).
+## A middle click redirects one free worker at the destination yard.
+## Share the zone travel metric. Straight-line proximity across a river
+## can point at a longer road, or a crew that cannot reach this bank.
 func order_nearest(cell: int) -> Dictionary:
-	if crew == null:
+	if crew == null or grid == null or cell < 0 or cell >= grid.cell_count():
+		return {}
+	if not crew.wants(role, cell) or crew._claimed.has(cell):
+		return {}
+	var hub := crew.nearest_hub(grid.centers[cell])
+	if crew.crossing and crew.crossing.includes(cell):
+		hub = crew.hub_cell
+	if not crew._local_cell(hub, cell, crew.region_m() + 60.0, crew._survey_for(hub) if role == "clean" else {}):
+		return {}
+	if role == "clean" and not crew.can_haul(hub, cell):
 		return {}
 	var best: Dictionary = {}
-	var best_d: float = INF
-	var at: Vector3 = grid.centers[cell]
-	for u: Dictionary in crew.robots():
-		if str(u["role"]) != role:
+	var best_d := SphereCrew.NO_ZONE_ROUTE_M
+	var target := {cell: true}
+	for u: Dictionary in crew.hub_robots(hub):
+		if str(u["role"]) != role or str(u["mode"]) not in ["go", "work", "idle"]:
 			continue
-		var dd: float = crew.unit_dir(u).angle_to(at)
-		if dd < best_d:
-			best_d = dd
+		if crew.zone_dist_m(u, target, false) >= best_d:
+			continue
+		var d := crew.zone_dist_m(u, target)
+		if d < best_d:
+			best_d = d
 			best = u
 	if not best.is_empty():
 		crew.order(best, cell)
+		if int(best["job"]) != cell:
+			return {}
 	return best
 
 

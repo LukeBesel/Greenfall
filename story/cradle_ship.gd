@@ -557,18 +557,22 @@ func _build_fittings() -> void:
 ## Six drop pods docked under the keel, hanging from clamps (the intro's pod is slot 2).
 func _build_pods() -> void:
 	var dark := _paint(GRAPHITE, 0.4, 0.5)
+	# Each slot only hides its model on release. The moving pod is built independently.
+	# Drop the repair kit's node links before copying the fixed meshes and paint.
+	var rack := EscapePod.build()
+	for key: StringName in rack.get_meta_list():
+		rack.remove_meta(key)
+	for n: String in ["Scorch", "Spill", "PodLight"]:
+		var c := rack.get_node_or_null(n)
+		if c:
+			c.free()
+	rack.position = Vector3(0, -EscapePod.HEIGHT * 0.5, 0)
+	rack.rotation.y = PI * 0.5  # doors face the ship's side
 	for k: int in 6:
 		var holder := Node3D.new()
 		holder.position = Vector3(0, POD_Y, POD_Z0 + k * POD_DZ)
 		add_child(holder)
-		var pod: Node3D = EscapePod.build()
-		pod.position = Vector3(0, -EscapePod.HEIGHT * 0.5, 0)
-		pod.rotation.y = PI * 0.5  # doors face the ship's side
-		for n: String in ["Scorch", "Spill", "PodLight"]:
-			var c: Node = pod.get_node_or_null(n)
-			if c:
-				c.queue_free()
-		holder.add_child(pod)
+		holder.add_child(rack if k == 0 else rack.duplicate(0))
 		_add(ProcMesh.cyl(0.3, 0.42, 0.5, 10), dark, Vector3(0, EscapePod.HEIGHT * 0.5 + 0.2, 0), Vector3.ZERO, Vector3.ONE, holder)
 		_pods.append(holder)
 

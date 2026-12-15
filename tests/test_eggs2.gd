@@ -232,6 +232,40 @@ func test_telescope_move_keeps_other_eggs_in_place() -> void:
 			assert_eq(a[i]["pos"], b[i]["pos"], "%s stays put" % a[i]["id"])
 
 
+func test_globe_vending_leaves_the_road_without_rerolling_other_finds() -> void:
+	var grid := SphereGrid.for_hex_size(4, 10.0)
+	var terrain := SphereTerrain.new(grid)
+	var pad := terrain.reserve_site(0, 80.0)
+	var f := SphereField.new(grid, terrain, SphereCells.new(grid.cell_count()))
+	var town := VerdanceSite.new()
+	add_child_autofree(town)
+	town.layout = CityLayout.new()
+	var eggs := EasterEggs.new()
+	add_child_autofree(eggs)
+	eggs.global_transform = terrain.site_transform(pad)
+	eggs.frame_cells = pad.cells
+	var road := Vector3(18, 0, 0)
+	var plan: Array[Dictionary] = [
+		{"id": "vending", "pos": road, "hex": f.hex_at(eggs.to_global(road)), "yaw": 0.0},
+		{"id": "duck", "pos": Vector3(18, 0, 12), "yaw": 0.3}]
+	var before := plan.duplicate(true)
+	GameState.flags["egg_vending"] = true
+	f.keep_out = func(_dir: Vector3) -> bool: return true
+	eggs._move_road_vending(town, f, plan, [])
+	assert_eq(plan, before, "keep a find if every nearby spot is blocked")
+	f.keep_out = Callable()
+	eggs._move_road_vending(town, f, plan, [])
+	var spot: Vector3 = plan[0].pos
+	assert_eq(town.layout.surface_at(spot.x, spot.z), CityLayout.Surface.SIDEWALK)
+	assert_lt(spot.distance_to(road), 9.1)
+	assert_eq(plan[0].hex, f.hex_at(eggs.to_global(spot)))
+	assert_eq(TargetReach.for_field(f).reach(eggs.to_global(spot)), "")
+	assert_true(EasterEggs.is_found(plan[0].id))
+	assert_eq(plan[1], before[1])
+	eggs._move_road_vending(town, f, plan, [])
+	assert_eq(plan[0].pos, spot, "leave a machine already on the pavement in place")
+
+
 func test_tv_broadcast_tells_the_story() -> void:
 	assert_between(TvBroadcast.FRAMES.size(), 5, 7)
 	var caps: Array[String] = []
@@ -255,3 +289,22 @@ func test_tv_broadcast_plays_through_and_can_close() -> void:
 	await wait_process_frames(2)
 	b.close()
 	assert_true(done[0])
+
+
+func test_tv_broadcast_pauses_on_space_and_close_resumes() -> void:
+	# [GF-040] Space holds the broadcast with the story films' pause card; turning it off lets go.
+	var b := TvBroadcast.new()
+	add_child_autofree(b)
+	b.start()
+	b._process(1.0)
+	var space := InputEventKey.new()
+	space.keycode = KEY_SPACE
+	space.pressed = true
+	b._unhandled_input(space)
+	assert_true(b._pauser.paused, "Space pauses")
+	assert_eq(Engine.time_scale, 0.0, "the broadcast's clock stands still")
+	b._unhandled_input(space)
+	assert_false(b._pauser.paused, "Space again resumes")
+	b._unhandled_input(space)
+	b.close()
+	assert_eq(Engine.time_scale, 1.0, "turning it off never leaves the game paused")

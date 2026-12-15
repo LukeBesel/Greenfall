@@ -14,7 +14,21 @@ extends Node3D
 ## read in, takes them over only when the movement input changes or stops, so a held key never bends
 ## his path.
 
+## A scripted chase uses the same horizon and wall sweeps as a walk. Its
+## target owns the heading until control returns to the pilot, even if a
+## pause menu re-enables ordinary input in the middle of the shot.
+class ChaseFocus extends Node3D:
+	## Ease out the chase lag as a landing passes the view back to the pilot.
+	var settle := 0.0
+
+
 var target: Node3D
+## The workbench's pegboard is taller than its walk collider. The arm
+## can look right through its shelf while Lumi is behind the bench.
+var bench_board: Node3D
+## During a climb-out the pilot is visible in the cockpit while the
+## controllable body already stands on the pad. Offset only the view.
+var follow_focus_offset := Vector3.ZERO
 ## [v11jump] The share of a hop's height the camera does not follow.
 const HOP_KEEP_OUT: float = 0.8
 var surface: SphereSurface
@@ -27,8 +41,8 @@ var input_enabled: bool = true
 ## looking along the camera frame, level on the local up.
 var lens_view: bool = false
 var _near0: float = -1.0
-var pitch: float = -0.32
-var distance: float = 6.2
+var pitch: float = -0.34
+var distance: float = 8.6
 var min_distance: float = 3.5
 var max_distance: float = 26.0
 var command_height: float = 70.0
@@ -159,6 +173,11 @@ var cost_us: int = 0
 var dbg: Array = []
 var _sweep_q: PhysicsShapeQueryParameters3D
 var _sweep_ball: SphereShape3D
+## Only the active follow view skips this layer. A post in the way
+## still lights the yard, casts its shadow and stops a walking pilot.
+const POST_LAYER := 20
+var _masked_posts: Dictionary = {}
+var _post_bodies: Array[RID] = []
 
 
 func _ready() -> void:
@@ -166,6 +185,7 @@ func _ready() -> void:
 	camera.fov = _setting("fov", fov)
 	camera.near = 0.05
 	camera.far = 20000.0
+	camera.set_cull_mask_value(POST_LAYER, false)
 	add_child(camera)
 	camera.current = true
 	process_physics_priority = -1  # [lumicam] _physics_process before Lumi reads `frame`
@@ -217,12 +237,13 @@ func snap() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not input_enabled:
+	if not input_enabled or target is ChaseFocus:
 		return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var m: InputEventMouseMotion = event
 		var inv: float = -1.0 if _setting("invert_y", false) else 1.0
-		_look_pending += SphereInput.mouse_look(m, inv) * float(_setting("mouse_sensitivity", 0.003))  # [input] screen pixels: one turn in a window, full screen, any UI scale
+		var invx: float = -1.0 if _setting("invert_x", false) else 1.0  # [menus] Invert look X
+		_look_pending += SphereInput.mouse_look(m, inv, invx) * float(_setting("mouse_sensitivity", 0.003))  # [input] screen pixels: one turn in a window, full screen, any UI scale
 		_looked()
 	elif event is InputEventPanGesture:  # [g9] two fingers on a trackpad
 		var pg: InputEventPanGesture = event
@@ -382,14 +403,87 @@ func _physics_process(_delta: float) -> void:
 
 func update_camera(delta: float) -> void:
 	if target == null or camera == null:
+		_restore_posts(_masked_posts.keys())
 		return
 	var t0: int = Time.get_ticks_usec()
+	var model := target.get("model") as PatchModel if "model" in target else null
+	var follow := input_enabled and camera.current and view == "follow" and not lens_view \
+		and _mode_t <= 0.05 and model != null and model.is_visible_in_tree()
+	_post_bodies.clear()
+	if follow:
+		for body: StaticBody3D in get_tree().get_nodes_in_group(&"yard_post_body"):
+			if body.get_viewport() == get_viewport() and body.is_visible_in_tree():
+				_post_bodies.append(body.get_rid())
 	_update_camera(delta)
+	if follow:
+		_clear_sight(model, delta)
+	elif not _masked_posts.is_empty():
+		_restore_posts(_masked_posts.keys())
 	cost_us = Time.get_ticks_usec() - t0
+
+
+func _exit_tree() -> void:
+	_restore_posts(_masked_posts.keys())
+
+
+func _restore_posts(posts: Array, delta: float = 0.0) -> void:
+	for post in posts:
+		if is_instance_valid(post):
+			var state: Dictionary = _masked_posts[post]
+			state.hold -= delta
+			if delta > 0.0 and state.hold > 0.0:
+				continue
+			post.layers = state.layers
+		_masked_posts.erase(post)
+
+
+## A thin prop shouldn't shorten or pitch the arm. Instead, let only
+## the upright kit mesh pass out of view when it crosses the pilot or
+## his working hand. No physics queries or changes to its power state.
+func _clear_sight(model: PatchModel, delta: float) -> void:
+	var eye := camera.global_position
+	var frame_inv := view_frame().transposed()
+	var pilot := frame_inv * (target.global_position + frame.y * 0.78 - eye)
+	var pulling := model._beam_target is Vector3
+	var pickup := frame_inv * ((model._beam_target as Vector3) - eye) if pulling else pilot
+	var left := _masked_posts.keys()
+	for post: MeshInstance3D in get_tree().get_nodes_in_group(&"yard_sight_post"):
+		if not post.is_visible_in_tree() or post.get_viewport() != get_viewport():
+			continue
+		var foot := frame_inv * (post.global_position - eye)
+		if foot.z >= -0.05 or foot.z <= pilot.z:
+			continue
+		var masked := _masked_posts.has(post)
+		if not _post_crosses(foot, post.get_aabb().end.y, pilot, pickup, masked):
+			continue
+		if masked:
+			left.erase(post)
+		else:
+			_masked_posts[post] = {"layers": post.layers, "hold": 0.0}
+			post.layers = 1 << (POST_LAYER - 1)
+		# Keep that same post out across the small gap between pulls,
+		# even as each piece leaves the ground and enters the hopper.
+		if pulling:
+			_masked_posts[post].hold = 0.2
+	_restore_posts(left, delta)
+
+
+## In the camera's level surface frame, project the two sight lines
+## onto the plane through the post. The lens can already see over a
+## short sign. A little extra clearance on release avoids edge chatter.
+static func _post_crosses(foot: Vector3, height: float, pilot: Vector3, pickup: Vector3, masked: bool) -> bool:
+	var t := foot.z / pilot.z
+	var a := pilot * t
+	var b := pickup * (foot.z / pickup.z) if pickup.z < foot.z else a
+	var w := clampf((foot.x - a.x) / (b.x - a.x), 0.0, 1.0) if absf(a.x - b.x) > 0.001 else 0.0
+	var at := a.lerp(b, w) - foot
+	var margin := 0.14 + 0.48 * t + (0.12 if masked else 0.0)
+	return absf(at.x) < margin and at.y + margin > 0.0 and at.y - margin < height
 
 
 func _update_camera(delta: float) -> void:
 	var tp: Vector3 = target.global_position
+	var chasing := target is ChaseFocus
 	if view != "command":
 		command_focus = Vector3.ZERO  # [orbC]
 	elif command_focus != Vector3.ZERO:
@@ -404,7 +498,9 @@ func _update_camera(delta: float) -> void:
 	# Look input.
 	_manual_t = maxf(0.0, _manual_t - delta)
 	_since_look = minf(_since_look + delta, 1000.0)
-	if input_enabled:
+	if chasing:
+		_look_pending = Vector2.ZERO  # no smoothed mouse motion left from boarding
+	if input_enabled and not chasing:
 		var look: Vector2 = Input.get_vector("look_left", "look_right", "look_up", "look_down") if InputMap.has_action("look_left") else Vector2.ZERO
 		if look != Vector2.ZERO:
 			_looked()
@@ -416,8 +512,9 @@ func _update_camera(delta: float) -> void:
 		_look_v = _look_v.lerp(look, SphereMath.damp(16.0, delta)) if delta > 0.0 else look
 		if _look_v.length_squared() < 1e-6:
 			_look_v = Vector2.ZERO
-		add_yaw(-_look_v.x * 2.6 * delta * ss)
-		look_yaw += -_look_v.x * 2.6 * delta * ss
+		var invx: float = -1.0 if _setting("invert_x", false) else 1.0  # [menus] Invert look X
+		add_yaw(-_look_v.x * invx * 2.6 * delta * ss)
+		look_yaw += -_look_v.x * invx * 2.6 * delta * ss
 		pitch -= _look_v.y * 1.8 * delta * ss * inv
 	else:
 		_look_v = Vector2.ZERO
@@ -475,6 +572,8 @@ func _update_camera(delta: float) -> void:
 	vf = view_frame()
 	# Focus: smoothed in world space; tangent lag is bounded so a boost never loses Lumi.
 	var want: Vector3 = tp + u * 1.1
+	if view == "follow" and not lens_view:
+		want += follow_focus_offset
 	# [v11jump] A hop is Lumi's, not the view's: the camera leaves out most of the rise, so jumping
 	# again and again does not bob the picture (queasy for children).
 	if view != "command" and target.has_method("hop_lift"):
@@ -488,8 +587,11 @@ func _update_camera(delta: float) -> void:
 		var gap_up: Vector3 = u * gap.dot(u)
 		_focus += (gap - gap_up) * SphereMath.damp(14.0, delta) + gap_up * SphereMath.damp(7.0, delta)
 		var lag: Vector3 = want - _focus
-		if lag.length() > 2.5:
-			_focus = want - lag.normalized() * 2.5
+		# The ship can descend tens of metres per second. The walk's
+		# allowance of 2.5 m would push its gear off the bottom edge.
+		var max_lag := 0.65 * (1.0 - (target as ChaseFocus).settle) if chasing else 2.5
+		if lag.length_squared() > max_lag * max_lag:
+			_focus = want - lag.normalized() * max_lag
 	# [lumicam] The look point's lead, from his speed over the ground, split along the view.
 	var lead_to := Vector3.ZERO
 	if motor and view == "follow" and not lens_view:
@@ -527,6 +629,8 @@ func _update_camera(delta: float) -> void:
 					tilt_to = pitch - pt
 				if dt_ >= minf(want_d, TILT_BELOW_M + 0.6):
 					break
+		if not chasing and follow_focus_offset == Vector3.ZERO:
+			tilt_to = maxf(tilt_to, _bench_tilt(vf, want_d, motor.hv if motor else Vector3.ZERO))
 		# [g9] Eased toward it, and never faster than TILT_IN_RATE / TILT_OUT_RATE.
 		var tilt_new: float = lerpf(_tilt, tilt_to, SphereMath.damp(5.0 if tilt_to > _tilt else 1.5, delta))
 		_tilt = move_toward(_tilt, tilt_new, (TILT_IN_RATE if tilt_to > _tilt else TILT_OUT_RATE) * delta)
@@ -619,6 +723,51 @@ func _update_camera(delta: float) -> void:
 	camera.fov = lerpf(camera.fov, base_fov + BOOST_LENS * _boost_fx - 8.0 * e, SphereMath.damp(6.0, delta)) if delta > 0.0 else base_fov
 
 
+## Project the shelf onto the horizontal sight line. Ease the clearance
+## across its ends, so a step at the corner cannot repeatedly pull the
+## view up and down. The normal wall sweeps still check the lifted arm.
+func _bench_tilt(vf: Basis, reach: float, velocity := Vector3.ZERO) -> float:
+	if not is_instance_valid(bench_board) or not bench_board.is_inside_tree():
+		return 0.0
+	var board := bench_board.global_transform
+	if board.origin.distance_squared_to(_focus) > 81.0 or not bench_board.is_visible_in_tree():
+		return 0.0
+	# Shelf centre and half width in YardArt.bench_upper's local space.
+	var shelf := board * Vector3(0, 1.84, -0.32) - _focus
+	var across := board.basis.x.dot(vf.x)
+	if absf(across) < 0.16:
+		return 0.0
+	var tilt := _shelf_angle(shelf, board.basis.x, across, vf, reach)
+	# The arm takes nearly half a second to rise. At a walk Lumi can pass
+	# the end post before the damped focus even reaches it. Look ahead
+	# along the back of the bench only. Walking up to it to buy something
+	# or stepping out of its shadow should never tip the camera.
+	var along := velocity.dot(board.basis.x)
+	var relative := board.origin - target.global_position
+	var toward := relative.dot(board.basis.x)
+	if absf(along) < 0.15 or along * toward <= 0.0 or relative.dot(board.basis.z) < 0.43:
+		return tilt
+	var early := clampf(along * 0.28, -1.20, 1.20)
+	var advance := board.basis.x * clampf(early, minf(0.0, toward), maxf(0.0, toward))
+	var lag := SphereMath.tangent(target.global_position - _focus, vf.y)
+	var next := _shelf_angle(shelf - lag - advance, board.basis.x, across, vf, reach)
+	return maxf(tilt, next)
+
+
+func _shelf_angle(shelf: Vector3, axis: Vector3, across: float, vf: Basis, reach: float) -> float:
+	var x := clampf(-shelf.dot(vf.x) / across, -1.06, 1.06)
+	var rim := shelf + axis * x
+	var depth := rim.dot(vf.z)
+	var end := minf(7.2, reach * cos(pitch))
+	var weight := smoothstep(0.16, 0.6, absf(across)) * smoothstep(-0.02, 0.38, depth)
+	weight *= 1.0 - smoothstep(end - 0.7, end, depth)
+	weight *= 1.0 - smoothstep(0.08, 0.66, absf(rim.dot(vf.x)))
+	# See over the raised shelf lip to the middle of the pilot, a little
+	# below the camera's normal focus. A high view already clears it.
+	var angle := atan2(rim.dot(vf.y) + 0.52, maxf(0.12, depth - 0.15))
+	return weight * clampf(minf(angle, 1.1) + pitch, 0.0, 0.84)
+
+
 ## [lumicam] A critically damped spring (the usual smooth-damp) carries `lead` toward `to`: it eases
 ## out, eases in and never passes it.
 func _lead_spring(to: Vector3, delta: float) -> void:
@@ -669,7 +818,14 @@ func _collide(from: Vector3, dir: Vector3, length: float, props: bool = false) -
 		q.collision_mask = prop_mask
 		q.transform = Transform3D(Basis(), from + dir * PROP_NEAR)
 		q.motion = dir * (d - PROP_NEAR)
+		# The angled bin post can hit the centre and one side sweep
+		# together, looking like a wall. Omit only the post we clear
+		# visually. A van or shelter behind it still shortens the arm.
+		if not _post_bodies.is_empty():
+			q.exclude = _post_bodies
 		r = space.cast_motion(q)
+		if not _post_bodies.is_empty():
+			q.exclude = []
 		if r.size() >= 2 and r[0] < 1.0:
 			d = maxf(0.6, PROP_NEAR + (d - PROP_NEAR) * r[0] - 0.1)
 	return d

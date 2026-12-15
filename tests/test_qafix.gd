@@ -38,11 +38,52 @@ func test_level_reward_names_parts_once() -> void:
 		if w.begins_with("part"):
 			hits += 1
 	assert_eq(hits, 1, "one Parts amount in '%s'" % text)
+	assert_eq(lv.last_reward.parts, GameState.get_currency("parts").to_float())
+	assert_eq(lv.last_reward.extra, "")
+
+
+func test_level_receipt_matches_the_scaled_credit_and_resets_on_the_next_signal() -> void:
+	var lv := LumiLevel.new()
+	add_child_autofree(lv)
+	assert_true(lv.last_reward.is_empty())
+	GameState.flags.lumi = {"level": 9, "xp": 0, "total": LumiLevel.total_to(9)}
+	GameState.stats.cubes_earned_total = [3.0, 6]
+	var first := Collection.unfound("lumi_level")[0]
+	var keepsake := tr(str(Collection.def(first).name))
+	var receipts := []
+	lv.leveled.connect(func(level: int, text: String) -> void:
+		receipts.append([level, text, lv.last_reward]))
+	lv.add("dev", LumiLevel.need(9) + LumiLevel.need(10))
+	assert_eq(receipts.size(), 2)
+	var paid: Dictionary = receipts[0][2]
+	assert_eq(receipts[0][0], 10)
+	assert_gt(paid.cubes, 1000.0, "the saved production total raises the reward")
+	assert_eq(paid.parts, GameState.get_currency("parts").to_float())
+	assert_eq(paid.extra, keepsake)
+	assert_eq(receipts[0][1], "  ".join([L10nFmt.amount("cubes", paid.cubes, true), keepsake,
+		L10nFmt.amount("parts", paid.parts, true)]))
+	assert_eq(receipts[1][0], 11)
+	assert_eq(receipts[1][1], L10nFmt.amount("cubes", lv.last_reward.cubes, true))
+	assert_eq(lv.last_reward.parts, 0.0)
+	assert_eq(lv.last_reward.extra, "")
+	assert_almost_eq(GameState.get_currency("cubes").to_float(), paid.cubes + lv.last_reward.cubes, 0.00001)
+
+
+func test_level_receipt_includes_parts_in_place_of_a_collected_keepsake() -> void:
+	var lv := LumiLevel.new()
+	add_child_autofree(lv)
+	GameState.flags.trinkets = Collection.unfound("lumi_level")
+	var plan := LumiLevel.reward_plan(10, 0.0, 0.0, false)
+	var expected := RobotParts.value(plan.part_rarity) + float(plan.bonus_parts) + float(LumiLevel.cfg().reward.trinket_parts)
+	lv._grant(10)
+	assert_eq(lv.last_reward.extra, "")
+	assert_eq(lv.last_reward.parts, expected)
+	assert_eq(GameState.get_currency("parts").to_float(), expected)
 
 
 # #14: the Glim discovery line used to end in "He'll…"; the message line splits it into chunks.
 func test_long_toast_is_never_cut() -> void:
-	var t: String = "Something in the trash blinks at you. This is Glim, a small lantern robot. He lights the way at night."
+	var t: String = "Juno, the small lantern robot who held on to your pod, wakes beside you. He lights the way at night."
 	var parts: PackedStringArray = Subtitles.chunks(t)
 	var joined: String = " ".join(parts)
 	assert_true(joined.contains("lights the way at night"), "the whole line is shown: %s" % [parts])
@@ -68,7 +109,7 @@ func test_title_song_tag_has_room_for_its_text() -> void:
 func test_keepsakes_tabs_wait_for_their_builds() -> void:
 	assert_false(ExtrasPanel.tab_open("radio"), "no CD player on a fresh yard")
 	assert_false(ExtrasPanel.tab_open("nursery"), "no nursery at the start")
-	assert_false(ExtrasPanel.tab_open("weekly"), "[v6screens] the Seed of the Week is off (data/weekly.json enabled)")
+	assert_false(ExtrasPanel.tab_open("treasures"), "no treasures until the first find")
 	assert_eq(ExtrasPanel.open_tabs().size(), 1 if ExtrasPanel.tab_open("album") else 0)
 	YardBuilds.mark_built("radio")
 	assert_true(ExtrasPanel.tab_open("radio"), "the CD player tab comes with the build")
@@ -79,12 +120,10 @@ func test_water_barrel_waits_for_waterers() -> void:
 	assert_false(WaterNet.barrel_wanted(null))
 
 
-# #36: the trail chevrons blend normally (additive washed out to white on pale ground).
-func test_waypoint_trail_is_not_additive() -> void:
-	var w := Waypoint.new()
-	add_child_autofree(w)
-	assert_false((w._mat_trail.shader as Shader).code.contains("blend_add"))
-	assert_true((w._mat_trail.shader as Shader).code.contains("blend_mix"))
+# #36: the locator keeps its contrast on pale ground and against sky.
+func test_waypoint_badge_uses_amber_on_ink() -> void:
+	assert_eq(Waypoint.Badge.GOLD, FxPalette.MARK)
+	assert_gt(Waypoint.Badge.GOLD.get_luminance() - Waypoint.Badge.INK.get_luminance(), 0.5)
 
 
 # world3 via main: egg machines are dead on landing (no lit screen, tube, LED or glow light) and

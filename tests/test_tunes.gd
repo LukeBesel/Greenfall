@@ -33,10 +33,7 @@ func after_each() -> void:
 
 ## [main] The shipped data lends Ochre's three songs to Verdance until Verdance has more of its own
 ## (owner playtest). These tests check the CD rules as designed, so they put the songs back as Ochre
-## CDs; test_verdance_borrows_ochre_songs_for_now checks the loan itself. [v10snd] The shipped data
-## also plays every song at random "for now" (shuffle_all) and makes Clean Sweep and Morning Shift
-## CDs to find; the designed rules (only owned songs in the shuffle, three start songs) are the
-## shuffle_all = false mode, so these tests switch it off and give the two songs back.
+## CDs. Most tests use three start songs to exercise a larger initial shuffle.
 const LOANED: Array[String] = ["sunbaked", "strip_mine_shuffle", "dune_caravan"]
 
 
@@ -48,7 +45,6 @@ func _undo_verdance_loan() -> void:
 			s["unlock"] = "cd"
 		if str(s.get("id", "")) in ["clean_sweep", "morning_shift"]:
 			s["unlock"] = "start"
-	c["shuffle_all"] = false
 	var v: Dictionary = (c.get("planets", {}) as Dictionary).get("verdance", {})
 	v["songs"] = []
 	v.erase("main_share")
@@ -57,12 +53,14 @@ func _undo_verdance_loan() -> void:
 func test_verdance_borrows_ochre_songs_for_now() -> void:
 	Tunes.reload()
 	_all_files()
-	assert_true(bool(Tunes.cfg().get("shuffle_all", false)), "[v10snd] shipped: every song may come up at random after the first CD")
+	for id: String in ["clean_sweep", "morning_shift"] + LOANED:
+		assert_does_not_have(Tunes.shuffle_pool(), id)
+		Tunes.grant(id, true)
 	var seen: Dictionary = {}
 	for i: int in 3000:
 		seen[Tunes.pick_next("verdance", "explore", 0.0, [], _rng)] = true
 	for id: String in ["clean_sweep", "morning_shift", "greenfall_main"] + LOANED:
-		assert_true(seen.has(id), "%s plays on Verdance once the first CD is found" % id)
+		assert_true(seen.has(id), "%s plays on Verdance once owned" % id)
 
 
 func _all_files() -> void:
@@ -76,10 +74,12 @@ func test_library_matches_the_prompt_list() -> void:
 	for g: Dictionary in (d as Dictionary)["groups"]:
 		for t: Array in g["tracks"]:
 			titles.append(str(t[0]))
+	# These local compositions were added after the prompt catalogue.
+	titles.append_array(["Harbor Lights", "Pocket Orbit"])
 	assert_eq(Tunes.songs().size(), titles.size(), "one entry per planned song")
 	var ids: Dictionary = {}
 	for s: Dictionary in Tunes.songs():
-		assert_has(titles, str(s["title"]), "title as in the prompt doc")
+		assert_has(titles, str(s["title"]), "a planned song or one of the two original bonuses")
 		assert_false(ids.has(s["id"]), "unique id")
 		ids[s["id"]] = true
 		assert_false(Tunes.artist(str(s["artist"])).is_empty(), "%s has an artist" % s["id"])
@@ -208,6 +208,11 @@ func test_intact_cds_only_on_their_home_planet() -> void:
 			assert_gt(Treasures.cd_site(planet, id), -1, "%s left in %s's rubble" % [id, planet])
 			Tunes.grant(id, true)
 		assert_true(Tunes.cds_left(planet).is_empty(), "all of %s's CDs found there" % planet)
+	assert_false(Tunes.is_found("harbor_lights"), "never in the rubble or a treasure cache")
+	assert_false(Tunes.is_found("pocket_orbit"))
+	GameState.flags["jukebox_encore"] = true
+	GameState.flags["egg_lost_cat"] = true
+	Tunes.collect_secret_cds(true)
 	assert_eq(Tunes.found().size(), Tunes.songs().size(), "every song unlocked for good")
 
 
@@ -396,3 +401,13 @@ func test_director_background_gaps_and_cd_player() -> void:
 	assert_eq(d.current(), "", "off: back to the quiet between songs")
 	assert_gt(d.gap_left, 0.0)
 	d.set_context("none")
+
+
+## [GF-114] The CD message says who the artist are: the first sentence of their bio.
+func test_cd_message_carries_the_artist_blurb() -> void:
+	var blurb := Tunes.artist_blurb("sunbaked")
+	assert_true(blurb.begins_with("The hardest-working band"), blurb)
+	assert_false(blurb.contains(". "), "one sentence")
+	assert_string_contains(Tunes.discovery_text("sunbaked"), blurb)
+	assert_string_contains(Tunes.first_cd_text("sunbaked"), blurb)
+	assert_eq(Tunes.artist_blurb("no_such_song"), "")

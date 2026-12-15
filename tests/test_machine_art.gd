@@ -74,6 +74,57 @@ func test_baler_keeps_its_moving_parts() -> void:
 	assert_lt(_surfaces(b), 20, "baler draw calls")
 
 
+func test_builder_upgrades_install_one_gripper_per_level() -> void:
+	var m := FabricatorModel.new()
+	add_child_autofree(m)
+	var bay := m.get_node("Bay")
+	assert_true(m.get_node("BuilderHead").get_meta("kit_powered"))
+	assert_false(m.is_processing())
+	assert_eq(bay.find_children("Arm*", "MeshInstance3D", false, false).size(), 1)
+	m.set_level(2)
+	assert_eq(bay.find_children("Arm*", "MeshInstance3D", false, false).size(), 2)
+	m.set_building(true)
+	m.set_level(3)
+	m.set_level(3)
+	assert_eq(bay.find_children("Arm*", "MeshInstance3D", false, false).size(), 3)
+	assert_eq(bay.get_node("Arm1/Upper").mesh, bay.get_node("Arm3/Upper").mesh)
+	assert_true(bay.get_node("Arm3/Upper/Fore").get_meta("kit_powered"))
+	assert_lt(_tris(m), TRI_BUDGET_MACHINE)
+	assert_lt(_surfaces(m), 45, "builder and three arms")
+	m.set_level(1)
+	assert_eq(bay.find_children("Arm*", "MeshInstance3D", false, false).size(), 1)
+
+
+func test_builder_grippers_touch_chassis_and_stop_when_paused() -> void:
+	var m := FabricatorModel.new()
+	m.set_level(3)
+	m.set_building(true)
+	add_child_autofree(m)
+	var chassis := m.get_node("Bay/Chassis") as Node3D
+	var head := m.get_node("BuilderHead") as Node3D
+	assert_true(chassis.visible)
+	assert_true(m.is_processing())
+	for i: int in 3:
+		var fore := m.get_node("Bay/Arm%d/Upper/Fore" % (i + 1)) as Node3D
+		var contact := fposmod(0.5 - i / 3.0, 1.0) * FabricatorModel.CYCLE
+		m._pose(contact)
+		var target: Vector3 = chassis.to_global(FabricatorModel.SEAMS[i])
+		assert_lt(fore.to_global(Vector3.UP * FabricatorModel.FORE).distance_to(target), 0.001, "weld at the seam")
+		m._pose(contact + 0.5 * FabricatorModel.CYCLE)
+		assert_gt(fore.to_global(Vector3.UP * FabricatorModel.FORE).y, target.y + 0.2, "lift clear")
+	m._process(0.1)
+	var pose := head.basis
+	m.set_building(false)
+	assert_false(m.is_processing())
+	assert_false(chassis.visible)
+	assert_false(m.get_node("Bay").get_meta("kit_powered"))
+	m._process(0.1)
+	assert_eq(head.basis, pose)
+	m.set_building(true)
+	m._process(0.1)
+	assert_ne(head.basis, pose)
+
+
 func test_belt_drive_builds_within_budget() -> void:
 	var c := Conveyor.new()
 	add_child_autofree(c)
@@ -190,3 +241,31 @@ func test_recycler_keeps_its_moving_parts() -> void:
 func test_every_verdance_hub_has_a_kit_landmark() -> void:
 	for e: Dictionary in HubPlan.entries("verdance"):
 		assert_true(HubLandmarks.has(HubPlan.landmark_kind("verdance", int(e["site"]))), str(e["id"]))
+
+
+func test_paid_build_keeps_its_parts_during_pause_and_on_a_fresh_table() -> void:
+	var m := FabricatorModel.new()
+	m.set_assembly(0.12, true)
+	add_child_autofree(m)
+	assert_true(m._chassis.visible)
+	assert_false(m._housing.visible)
+	assert_false(m._visor.visible)
+	m._pose(FabricatorModel.CYCLE * 0.5)
+	var tip := (m.get_node("Bay/Arm1/Upper/Fore") as Node3D).to_global(Vector3.UP * FabricatorModel.FORE)
+	assert_almost_eq(tip.y, FabricatorModel.PAD.y + 0.345, 0.001)
+	m.set_assembly(0.45, true)
+	assert_true(m._housing.visible)
+	assert_false(m._visor.visible)
+	m.set_assembly(0.45, false)
+	assert_true(m._chassis.is_visible_in_tree())
+	assert_true(m._housing.is_visible_in_tree())
+	assert_false(m.is_processing())
+	assert_false(m._bay.get_meta("kit_powered"))
+	m.set_assembly(0.82, true)
+	assert_true(m._visor.is_visible_in_tree())
+	assert_true(m._visor.get_meta("kit_powered"))
+	m.set_assembly(1.0, false)
+	assert_true(m._visor.is_visible_in_tree(), "waiting to deliver")
+	assert_false(m.is_processing())
+	m.set_assembly(-1.0, false)
+	assert_false(m._chassis.visible)

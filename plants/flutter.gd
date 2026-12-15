@@ -102,14 +102,10 @@ func setup(p_world: Node, globe: OrbitPlanet) -> void:
 	grid = globe.grid
 	terrain = globe.terrain
 	var bm := ShaderMaterial.new()
-	var bs := Shader.new()
-	bs.code = BUTTERFLY
-	bm.shader = bs
+	bm.shader = ShaderWarmup.shared_shader(BUTTERFLY)  # [stutter] one compile per session, warmed at load
 	_bfly = _mmi("Butterflies", _wing_mesh(), bm)
 	_fmat = ShaderMaterial.new()
-	var fs := Shader.new()
-	fs.code = FIREFLY
-	_fmat.shader = fs
+	_fmat.shader = ShaderWarmup.shared_shader(FIREFLY)
 	var q := QuadMesh.new()
 	q.size = Vector2(0.16, 0.16)
 	_ffly = _mmi("Fireflies", q, _fmat)
@@ -183,6 +179,43 @@ func plan(centre: int) -> Array:
 			out.append([Transform3D(SphereGrid.frame(d), terrain.ground(d)), COLORS[int(_h(c, k + 40) * (COLORS.size() - 0.001))],
 				Color(_h(c, k + 7), _h(c, k + 11), _h(c, k + 17), 0.0)])
 	return out
+
+
+## When Verdance reaches 10%, butterflies rise past Juno. Take the local
+## up and heading once, so the insects stay in the world if Lumi turns.
+func rise_past(shoulder: Transform3D) -> void:
+	if Settings.reduced_motion or not _bfly or not _ffly:
+		return
+	var dark := _night >= 0.5
+	var source := _ffly if dark else _bfly
+	var mat: Material = _fmat.duplicate() as Material if dark else _bfly.material_override
+	var flock := _mmi("FirstFlock", source.multimesh.mesh, mat)
+	var mm := flock.multimesh
+	var n := mini(mm.instance_count, 6 if dark else 4)
+	for i: int in n:
+		mm.set_instance_color(i, COLORS[i % COLORS.size()])
+		# Spread the fireflies' pulses evenly so they never all go dark.
+		var phase := float(i) / float(n)
+		mm.set_instance_custom_data(i, Color(phase / 3.0 if dark else phase, 0.5, 0.0, 0.0))
+	var tw := flock.create_tween()
+	tw.tween_method(func(t: float) -> void:
+		if Settings.reduced_motion or Subtitles.film_holds_toasts:
+			flock.queue_free()
+			return
+		var strength := smoothstep(0.0, 0.13, t) * (1.0 - smoothstep(0.66, 1.0, t))
+		var lift := -0.92 + 2.65 * sin(t * PI * 0.5)
+		flock.global_transform = shoulder.translated_local(Vector3(0.0, lift, -5.5 * t * t))
+		# Fan out over the yard. Only the wings shrink into the distance.
+		var span := 0.68 + 2.15 * smoothstep(0.03, 0.75, t)
+		var wings := Basis.IDENTITY.scaled(Vector3.ONE * (1.0 if dark else maxf(0.01, 1.24 * strength)))
+		for i: int in n:
+			var x := (2.0 * i + 1.0 - n) / n
+			mm.set_instance_transform(i, Transform3D(wings, Vector3(span * x, 0.15 * (i % 3), -0.22 * i)))
+		mm.visible_instance_count = n
+		if dark:
+			(mat as ShaderMaterial).set_shader_parameter("amount", strength)
+	, 0.0, 1.0, 2.8)
+	tw.tween_callback(flock.queue_free)
 
 
 func _process(delta: float) -> void:

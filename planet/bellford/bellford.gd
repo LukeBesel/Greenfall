@@ -17,6 +17,7 @@ extends Node
 ## --bellford-at=bridge|east|west puts Lumi there once the world is up.
 
 const POLL_S: float = 2.0
+const EXIT_RADIUS: float = GlobeSpec.HEX_M
 const FLAG_FIXED: String = "bellford_bridge_fixed"
 const FLAG_BANKS: String = "bellford_banks_clean"
 
@@ -27,9 +28,15 @@ var geo: Dictionary = {}
 var bridge: BellfordBridge
 var west_cells := PackedInt32Array()
 var east_cells := PackedInt32Array()
+var _ramp_cells: Dictionary = {}
 var shares: Dictionary = {"west": 0.0, "east": 0.0}
+var totals := {"west": Vector2i.ZERO, "east": Vector2i.ZERO}
 var _t: float = 0.0
 var _registered: bool = false
+var _bank_from := Vector3.ZERO
+var _bank_goal := Vector3.ZERO
+var _bank_aim := Vector3.ZERO
+var _bank_path := PackedInt32Array()
 
 
 static func attach(p_so: SliceOrbit) -> Bellford:
@@ -54,7 +61,7 @@ func _ready() -> void:
 	if DevHooks.has("bellford-at"):
 		_dev_place.call_deferred()
 	if DevHooks.has("bellford-report"):
-		report()
+		report.call_deferred()
 	if DevHooks.has("bellford-view"):
 		_dev_view.call_deferred()
 	if DevHooks.has("bellford-clip"):
@@ -116,10 +123,21 @@ func _split_banks() -> void:
 	var reach: float = maxf(r, BellfordRiver.east_core(geo).length() + float(ec.get("houses_r_m", 230.0)))
 	var wl: Array[int] = []
 	var el: Array[int] = []
+	var axis: Vector2 = geo["N"]
+	var span: Dictionary = geo["bridge"]
+	# Include a full block outside the arrow's range. Otherwise following a
+	# marked block to its nearest pieces switches the guide back to the arrow.
+	var clearance := GlobeSpec.HEX_M + maxf(EXIT_RADIUS, float(bcfg().get("width_m", 7.0)) * 0.5)
+	_ramp_cells.clear()
 	for c: int in g.grid.cells_within(geo["c0"], reach):
 		if g.cells.state[c] == 5 or (g.cells.flags[c] & SphereCells.F_HUB) != 0:
 			continue
 		var sp: Vector2 = BellfordRiver.to_site(geo, g.grid.centers[c])
+		# The first block at each end can straddle the deck. Point Lumi
+		# at open ground while still counting every clear on either bank.
+		var nearest := axis * clampf(sp.dot(axis), float(span.a), float(span.b))
+		if sp.distance_to(nearest) < clearance:
+			_ramp_cells[c] = true
 		var near: bool = sp.length() <= r
 		if BellfordRiver.west(geo, sp):
 			if near:
@@ -130,7 +148,13 @@ func _split_banks() -> void:
 	east_cells = PackedInt32Array(el)
 
 
-func _share_of(list: PackedInt32Array) -> float:
+func can_outline(h: int, east: bool) -> bool:
+	if _ramp_cells.has(h):
+		return false
+	return east_cells.has(h) if east else west_cells.has(h)
+
+
+func _measure_bank(key: String, list: PackedInt32Array) -> void:
 	var cs: SphereCells = so.globe.cells
 	var n: int = 0
 	var ok: int = 0
@@ -140,16 +164,17 @@ func _share_of(list: PackedInt32Array) -> float:
 		n += 1
 		if not cs.is_dirty(c):
 			ok += 1
-	return float(ok) / maxf(1.0, float(n))
+	totals[key] = Vector2i(ok, n)
+	shares[key] = float(ok) / maxf(1.0, float(n))
 
 
 func _measure() -> void:
-	shares["west"] = _share_of(west_cells)
-	shares["east"] = _share_of(east_cells)
-	var goal: float = float(cfgv("banks_goal", 0.35))
-	if not bool(GameState.flags.get(FLAG_BANKS, false)) and float(shares["west"]) >= goal and float(shares["east"]) >= goal:
+	_measure_bank("west", west_cells)
+	_measure_bank("east", east_cells)
+	var goal: float = bank_goal()
+	if not bool(GameState.flags.get(FLAG_BANKS, false)) and (not inland() or bridge_fixed()) and float(shares["west"]) >= goal and float(shares["east"]) >= goal:
 		GameState.flags[FLAG_BANKS] = true
-		EventBus.toast.emit(tr("Both banks of Bellford are clean. There should be enough parts for a small rocket now."), "info")
+		EventBus.toast.emit(tr("Rocket parts recovered from both banks."), "info")
 		print("[bellford] both banks clean (west %.0f%%, east %.0f%%)" % [float(shares["west"]) * 100.0, float(shares["east"]) * 100.0])
 
 
@@ -176,7 +201,7 @@ func _register() -> void:
 	var ia: Variant = so.w.get("interactables")
 	if not (ia is Interactables) or bridge == null:
 		return
-	(ia as Interactables).register(bridge.repair_anchor, 3.2, prompt, use, func() -> bool: return not bridge_fixed())
+	(ia as Interactables).register(bridge.repair_anchor, 3.2, prompt.bind(true), use, func() -> bool: return not bridge_fixed(), cost)
 	_registered = true
 
 
@@ -184,15 +209,189 @@ func cost() -> Dictionary:
 	return bcfg().get("cost", {"parts": 25})
 
 
+func inland() -> bool:
+	return so != null and so.globe != null and so.globe.shore_v >= 5
+
+
+func bank_goal() -> float:
+	var tuning: Dictionary = cfgv("starter", {}) if inland() else {}
+	return float(tuning.get("banks_goal", cfgv("banks_goal", 0.35))) * gate_scale(tuning)
+
+
 func west_needed() -> float:
-	return float(bcfg().get("west_share", 0.2))
+	var tuning: Dictionary = cfgv("starter", {}) if inland() else {}
+	return float(tuning.get("west_share", bcfg().get("west_share", 0.2))) * gate_scale(tuning)
 
 
-func prompt() -> String:
+## The bank shares are tuned for Verdance's departure gate at starter.gate_ref (15%). If the gate
+## moves (Lucas has not chosen between 15% and 25%), the banks move with it, so the bridge and the
+## short rocket keep their place in the arc. 1.0 for the older profiles and with no gate.
+static func gate_scale(tuning: Dictionary) -> float:
+	var ref: float = float(tuning.get("gate_ref", 0.0))
+	if ref <= 0.0:
+		return 1.0
+	var gate: float = Homeward.leave_pct(maxi(0, Homeward.planet_index("verdance")))
+	return gate / ref if gate > 0.0 else 1.0
+
+
+## Earlier profiles, atypical maps without a crossing and other planets retain
+## their original route. Neither a mature profile nor an old rocket loses access.
+static func crossing_due() -> bool:
+	if not active() or not inst.inland() or inst.bridge == null or inst.east_cells.is_empty() or inst.west_cells.is_empty():
+		return false
+	return not (bridge_fixed() and bool(GameState.flags.get(FLAG_BANKS, false)))
+
+
+func _blocks_needed(total: int, threshold: float) -> int:
+	return maxi(1, ceili(total * threshold - 0.00001))
+
+
+## Keep the saved journey step stable. Completing each local job advances this
+## display directly, without replaying unrelated rewards or shifting old saves.
+func crossing_task() -> Dictionary:
+	if not crossing_due():
+		return {}
+	if not bridge_fixed() and shares.west >= west_needed():
+		return {"id": "wend_repair", "type": "river", "bank": "repair",
+			"text": tr("Repair the Wend Bridge"),
+			"desc": tr("Use {interact} at the west end of the bridge.") if GameState.can_afford_all(cost()) else tr("Dig up parts, or find them in trash."),
+			"lines": [tr("The bridge controls are on your side. The crew can cross once you fix it.")]}
+	var west: bool = not bridge_fixed() or shares.east >= bank_goal()
+	var key: String = "west" if west else "east"
+	var threshold: float = west_needed() if not bridge_fixed() else bank_goal()
+	var counts: Vector2i = totals[key]
+	var need := _blocks_needed(counts.y, threshold)
+	var id := "wend_approach" if not bridge_fixed() else "wend_" + key
+	var result := {"id": id, "type": "river", "bank": key, "need": need, "have": counts.x,
+		"text": tr("Clean the west bank") if west else tr("Clean the east bank"),
+		"desc": tr("Clear blocks with your crew to recover rocket parts.")}
+	if not bridge_fixed():
+		result.desc = tr("Clear blocks near home to reach the bridge controls.")
+		result.lines = [tr("There are rocket parts on both banks. Start on this side of the Wend.")]
+	elif not west:
+		result.lines = [tr("Cross the bridge, Lumi. Your crew can bring the bales back.")]
+		if Pace.lift_class() < Pace.SIZE_LARGE:
+			result.desc = tr("Let your crew handle heavy junk or buy Lift Strength II at the workbench.")
+	return result
+
+
+## Farther from the deck the river turns back into both banks. Only find a
+## land path if the direct line crosses water. Juno, the map and the marker
+## share the result until Lumi moves a metre or changes destination.
+func _bank_target(pos: Vector3, goal: Vector3) -> Vector3:
+	if so == null or so.globe == null or so.globe.grid == null or pos.distance_squared_to(goal) <= 20.0 * 20.0:
+		return goal
+	if goal == _bank_goal and pos.distance_squared_to(_bank_from) < 1.0:
+		return _bank_aim
+	if goal != _bank_goal:
+		_bank_path.clear()
+	_bank_from = pos
+	_bank_goal = goal
+	_bank_aim = goal
+	var grid := so.globe.grid
+	var here := grid.cell_at_exact(pos)
+	if _dry_line(pos, goal, here):
+		return goal
+	var at := _bank_path.find(here)
+	if at < 0:
+		var land := func(h: int) -> bool: return so.globe.cells.state[h] != 5
+		_bank_path = SpherePath.astar_grid(grid, here, grid.cell_at_exact(goal), land, 800)
+		at = 0
+	if _bank_path.size() < 2:
+		return goal
+	# Look ahead across several blocks, so the beam turns at the bend
+	# instead of zigzagging at each hex edge.
+	for i: int in range(mini(at + 6, _bank_path.size() - 1), at - 1, -1):
+		var step := so.globe.terrain.ground(grid.centers[_bank_path[i]])
+		if _dry_line(pos, step, here):
+			_bank_aim = step
+			break
+	return _bank_aim
+
+
+func _dry_line(pos: Vector3, goal: Vector3, cell: int) -> bool:
+	var grid := so.globe.grid
+	var state := so.globe.cells.state
+	# Keep a metre to either side clear so Lumi can turn without
+	# clipping the corner of a water hex between successive samples.
+	var side := pos.cross(goal).normalized()
+	var steps := clampi(ceili(pos.distance_to(goal) * 0.5), 1, 320)
+	for i: int in range(1, steps + 1):
+		var p := pos.lerp(goal, float(i) / steps)
+		cell = grid.walk(p.normalized(), cell)
+		if state[cell] == 5 or state[grid.walk((p + side).normalized(), cell)] == 5 or state[grid.walk((p - side).normalized(), cell)] == 5:
+			return false
+	return true
+
+
+## Surveys and hand deliveries keep their own destination. Only the
+## approach, crossing and dry bends along the way belong to Bellford.
+static func bank_leg(world: Node, goal: Vector3) -> Vector3:
+	if not active() or not bridge_fixed() or not inst.bridge or not inst.so or inst.so != world.get("orbit"):
+		return goal
+	var at := (world.get("patch") as Patch).global_position
+	var east := on_east(goal)
+	if on_east(at) != east or deck_at(at):
+		var hop := inst.crossing_target({"bank": "east" if east else "west"}, at)
+		return hop.get("pos", goal)
+	return inst._bank_target(at, goal)
+
+
+## Avoid sending the beam straight across the river. On the wrong bank it
+## meets Lumi at the near end, then leads him along the repaired deck.
+func crossing_target(task: Dictionary, pos: Vector3) -> Dictionary:
+	var bank: String = task.get("bank", "")
+	var spot := repair_spot()
+	if bank == "repair":
+		if GameState.can_afford_all(cost()):
+			return {"to": "place", "pos": _bank_target(pos, spot), "row": []}
+		bank = "west"
+	var east := bank == "east"
+	var district := BellfordRiver.to_site(geo, pos)
+	if bridge_fixed():
+		var span: Dictionary = geo["bridge"]
+		var normal: Vector2 = geo["N"]
+		var exit_end := float(span.b if east else span.a)
+		var at_exit := district.distance_to(normal * exit_end) < EXIT_RADIUS
+		var on_deck := deck_at(pos)
+		if on_east(pos) != east or on_deck or at_exit:
+			var direction := 1.0 if east else -1.0
+			if not on_deck and not at_exit:
+				# The repair controls stand outside the rail but only six
+				# metres from the ramp. Line up on dry land before crossing.
+				var entry := float(span.a if east else span.b)
+				var lateral := district - normal * district.dot(normal)
+				var along := (district.dot(normal) - entry) * direction
+				if along < -8.0 or lateral.length() > bridge.width * 0.5 - 1.5:
+					var approach := normal * (entry - direction * 3.0)
+					# Already beside the rail, back out along it before turning.
+					if along > 1.0 and lateral.length() > bridge.width * 0.5 and lateral.length() < bridge.width * 2.0:
+						approach += lateral
+					return {"to": "place", "pos": _bank_target(pos, world_at(approach)), "row": []}
+			# Walk off the ramp before outlining the first block. This keeps
+			# the trail from alternating between the deck and the same junk.
+			var runout := EXIT_RADIUS + 2.0 * GlobeSpec.HEX_M
+			var finish := world_at(normal * (exit_end + runout * direction))
+			return {"to": "place", "pos": finish, "row": []}
+	if not east and district.length() > float(cfgv("city_r_m", 430.0)) - 15.0:
+		return {"to": "place", "pos": world_at(Vector2.ZERO), "row": []}
+	if east and not BellfordRiver.in_east_town(geo, district):
+		return {"to": "place", "pos": world_at(BellfordRiver.east_core(geo)), "row": []}
+	return {"to": "hex", "row": []}
+
+
+
+func prompt(at_controls: bool = false) -> String:
 	if bridge_fixed():
 		return ""
 	if float(shares["west"]) < west_needed():
-		return tr("Wend Bridge: clean this side of town first (%d%% of %d%%)") % [int(float(shares["west"]) * 100.0), int(round(west_needed() * 100.0))]
+		var counts: Vector2i = totals["west"]
+		# A read-only prompt needs the prefix to hide the action key.
+		var progress := "%s  %d / %d" % [tr("Clean the west bank"), counts.x, _blocks_needed(counts.y, west_needed())]
+		return "~ " + progress if at_controls else progress
+	if not GameState.can_afford_all(cost()):
+		var missing := Currencies.need_text(cost(), true)
+		return "~ " + missing if at_controls else missing
 	return tr("E   Repair the Wend Bridge  (%s)") % Outposts.cost_text(cost())
 
 
@@ -200,13 +399,10 @@ func use() -> void:
 	if bridge_fixed():
 		return
 	_measure()
-	if float(shares["west"]) < west_needed():
+	# The field already shows the live count or shortage. A queued copy
+	# can play after the crew finishes the work or the bridge opens.
+	if float(shares["west"]) < west_needed() or not GameState.can_afford_all(cost()):
 		Audio.play("blip", 0.7, -6.0)
-		EventBus.toast.emit(prompt(), "info")
-		return
-	if not GameState.can_afford_all(cost()):
-		Audio.play("blip", 0.7, -6.0)
-		EventBus.toast.emit(tr("Not enough to repair the bridge yet: %s") % Outposts.cost_text(cost()), "info")
 		return
 	GameState.spend_all(cost())
 	_fix(false)
@@ -218,16 +414,18 @@ func _fix(instant: bool) -> void:
 	bridge.set_fixed(true, not instant)
 	if not instant:
 		Audio.play("clunk", 0.9, -4.0)
-		EventBus.toast.emit(tr("The Wend Bridge is open. The east bank of Bellford is in reach."), "info")
+		EventBus.toast.emit(tr("Wend Bridge open. Your crew can cross now."), "info")
 	print("[bellford] bridge repaired")
 
 
 # --- Dev ---------------------------------------------------------------------------------------------
 
 func report() -> void:
+	if so.sites and so.sites.sm:
+		print("[bellford] planet clean and eligible cells ", so.sites.sm.planet_counts())
 	var br: Dictionary = geo.get("bridge", {})
 	print("[bellford] river: %d hexes, t %.0f..%.0f m, middle %.0f m from the pad, half width %.0f m" % [int(geo.get("cells", 0)), float(geo.get("t0", 0.0)), float(geo.get("t1", 0.0)), float(geo.get("D", 0.0)), float(geo.get("hw", 0.0))])
-	print("[bellford] banks: west %d hexes %.1f%% clean, east %d hexes %.1f%% clean (goal %.0f%%)" % [west_cells.size(), float(shares["west"]) * 100.0, east_cells.size(), float(shares["east"]) * 100.0, float(cfgv("banks_goal", 0.35)) * 100.0])
+	print("[bellford] banks: west %d hexes %.1f%% clean, east %d hexes %.1f%% clean (goal %.0f%%)" % [west_cells.size(), float(shares["west"]) * 100.0, east_cells.size(), float(shares["east"]) * 100.0, bank_goal() * 100.0])
 	print("[bellford] bridge: n %.1f..%.1f (water %.1f..%.1f), %s, repair spot %s" % [float(br.get("a", 0.0)), float(br.get("b", 0.0)), float(br.get("water_a", 0.0)), float(br.get("water_b", 0.0)), "fixed" if bridge_fixed() else "broken", str(repair_spot().snapped(Vector3.ONE * 0.1))])
 
 

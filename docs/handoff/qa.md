@@ -37,10 +37,7 @@ the batch branch without this branch, and the integrator says they are fixed on 
 - `--settle-log`, `--site-reach-hubs=N` on the audits: what the flood met; fewer hubs.
 
 ## Open, in order of value
-1. **V21: the workbench takes E from a bale lying in reach** (`Patch._bench_first` in `player/patch.gd`). The
-   feel track (G9) was fixing E priority. When that lands: run `--bale-spots=3`; if it passes, add
-   `job_bale_spots() { run bale_spots -- --fresh --orbit --no-intro --hop-skip --bale-spots=3 --save-dir=check_exit_bales_$$; }`
-   to `tools/check_exit.sh`.
+1. **V21 resolved December 12.** The [18 station checks](../QA_VERDANCE.md) now run in `tools/check_exit.sh --only=bale_spots`. Keep the marked Bay and workbench usable with a pile at the controls. A step toward a bale should still allow pickup.
 2. **V23: two small walk-through props, not changed, waiting for the integrator's ruling:** the pod's open
    hatch door (a slab 0.5 m up at site (-1.5, 9.0), `story/escape_pod.gd` `_build_door`, the film track's
    model) and the broken workbench's slumped pegboard (1.1 m up at (-9.0, 7.5), `YardArt.bench_state` in

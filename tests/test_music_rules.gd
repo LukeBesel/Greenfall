@@ -6,7 +6,15 @@ extends GutTest
 const Director := preload("res://audio/tunes_director.gd")
 const MAIN: String = "greenfall_main"
 
+class LoadingDirector extends Director:
+	var loading := false
+
+	func _loading() -> bool:
+		return loading
+
+
 var _flags: Dictionary
+var _stats: Dictionary
 var _opened: bool
 var _rng := RandomNumberGenerator.new()
 
@@ -15,8 +23,9 @@ func before_each() -> void:
 	Audio._duck_until_us = 0  # [main] no spoken line left over from an earlier test (a song waits for lines)
 	Audio._duck = 0.0
 	_flags = GameState.flags.duplicate(true)
+	_stats = GameState.stats.duplicate(true)
 	_opened = Tunes._title_opened
-	GameState.flags = {"songs": {"found": [], "first_cd": true}}  # [v10snd] the first CD is found unless a test says not
+	GameState.flags = {"songs": {"found": ["sunbaked"], "first_cd": true}}
 	Tunes.file_override = {}
 	for s: Dictionary in Tunes.songs():
 		Tunes.file_override[str(s["id"])] = true
@@ -24,7 +33,11 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	Audio.hold_world("music_test", false)
+	Audio._duck_until_us = 0
+	Audio._duck = 0.0
 	GameState.flags = _flags
+	GameState.stats = _stats
 	Tunes._title_opened = _opened
 	Tunes.file_override = {}
 
@@ -69,6 +82,7 @@ func test_setup_title_puts_main_first_once_per_launch() -> void:
 		pass_test("no director in this run")
 		return
 	assert_eq(d.get("menu_first"), MAIN, "first title of the launch: main theme first")
+	assert_eq(d.get("menu_pool"), [MAIN] as Array[String], "a new profile only hears the main theme")
 	Tunes.setup_title({})
 	assert_eq(d.get("menu_first"), "", "back to the title later: the usual mix")
 	Tunes.set_context("none")
@@ -100,9 +114,14 @@ func test_pick_rule_skips_the_intro_song_when_checking_repeats() -> void:
 		var id: String = Tunes.pick_main_rule(pool, [MAIN, "fall_of_lm1"], _rng, func(_x: String) -> float: return 1.0)
 		assert_ne(id, MAIN, "title main theme, then the intro: the game's first song is not the main theme again")
 	assert_eq(Tunes.pick_main_rule([MAIN] as Array[String], [MAIN], _rng, func(_x: String) -> float: return 1.0), "", "only the main theme and it just played: silence")
+	for i: int in 40:
+		assert_eq(Tunes.pick_main_rule([MAIN, "sunbaked"] as Array[String], [MAIN, "sunbaked"], _rng, func(_x: String) -> float: return 1.0), MAIN,
+			"one CD owned and just heard: the main theme comes next, not the CD again")
 
 
 func test_background_shuffle_follows_the_rules() -> void:
+	for id: String in ["clean_sweep", "morning_shift", "dune_caravan", "strip_mine_shuffle"]:
+		Tunes.grant(id, true)
 	var recent: Array = []
 	var count: Dictionary = {}
 	for i: int in 300:
@@ -119,7 +138,8 @@ func test_background_shuffle_follows_the_rules() -> void:
 
 func test_longer_gaps_between_songs() -> void:
 	var gap: Array = Tunes.cfg().get("gap_s", [])
-	assert_gte(float(gap[0]), 60.0, "at least a minute of quiet between songs")
+	assert_eq(float(gap[0]), 180.0)
+	assert_eq(float(gap[1]), 450.0)
 	var d: Node = _director()
 	for i: int in 20:
 		d._start_gap(false)
@@ -154,19 +174,33 @@ func test_quiet_minutes_after_the_pod_lands() -> void:
 	assert_eq(Tunes.first_cd_id(), "sunbaked")
 	assert_eq(d.current(), "sunbaked", "the first CD's song plays at once")
 	assert_true(Tunes.first_cd_found() and Tunes.is_found("sunbaked") and Tunes.radio_open())
+	assert_false(Glim.is_found())
+	assert_true(Tunes.can_play_anywhere("sunbaked"), "the first song plays without Juno or a CD player")
 	assert_false(Tunes.find_first_cd(), "once")
-	assert_string_contains(Tunes.first_cd_text("sunbaked"), "Sunbaked")
-	assert_string_contains(Tunes.first_cd_text("sunbaked"), Settings.glyph("open_radio"))
-	assert_string_contains(Tunes.first_cd_text("sunbaked"), "Glim")
+	# A controller walk can run immediately before this suite. The first
+	# disc predates Juno, so Pause still calls this entry Radio.
+	var previous_pad := Settings.last_input_pad
+	Settings.last_input_pad = false
+	var keyboard := Tunes.first_cd_text("sunbaked")
+	assert_string_contains(keyboard, "Sunbaked")
+	assert_string_contains(keyboard, Settings.glyph("open_radio"))
+	assert_string_contains(keyboard, "Juno")
+	Settings.last_input_pad = true
+	var pad := Tunes.first_cd_text("sunbaked")
+	assert_string_contains(pad, "Sunbaked")
+	assert_true(pad.ends_with("\nPause > Radio"))
+	Settings.last_input_pad = previous_pad
 	var saved: String = JSON.stringify(GameState.flags)
 	GameState.flags = JSON.parse_string(saved)
 	assert_true(Tunes.first_cd_found(), "survives a save")
-	# After it: every song with a file may come up, found or not ("for now").
+	# After it, the automatic playlist and radio only know owned songs.
 	var seen: Dictionary = {}
 	for i: int in 600:
 		seen[Tunes.pick_next("verdance", "explore", 0.0, [], _rng)] = true
-	assert_true(seen.has("clean_sweep") and seen.has("morning_shift") and seen.has("dune_caravan"), "songs not found yet play at random")
-	assert_false(Tunes.is_found("clean_sweep"), "but the radio lists only found songs")
+	assert_true(seen.has(MAIN) and seen.has("sunbaked"))
+	for id: String in seen:
+		assert_has(Tunes.found(), id, "unearned tracks never play")
+	assert_false(Tunes.is_found("clean_sweep"))
 	assert_true(Tunes.cds_left("verdance").has("clean_sweep"), "the others are CDs to find")
 	# The radio: Stop holds the silence; a pick plays; back to random.
 	d.set_radio(Tunes.OFF)
@@ -285,6 +319,7 @@ func test_each_planet_has_its_own_playlist_and_rules() -> void:
 	pc["songs"] = ["verdance_night"]
 	pc["gap_s"] = [300, 400]
 	pc["main_share"] = 0.0
+	Tunes.grant("snowplow", true)
 	assert_true(Tunes.fits("verdance_night", "rime", "night", 0.0), "listed on Rime by hand")
 	assert_false(Tunes.fits("verdance_night", "ochre", "night", 0.0))
 	var d: Node = _director()
@@ -352,8 +387,13 @@ func test_story_moment_song_plays_once_then_quiet() -> void:
 	assert_false(d.play_moment("launch"), "no song marked for the launch: the synth score keeps it")
 	_add({"id": "t_moment", "unlock": "cd", "found_on": "verdance", "moments": ["launch"], "file": "clean_sweep.mp3"})
 	Tunes._files["t_moment"] = Tunes.path("clean_sweep")
+	Subtitles.film_hold(true)
+	d.gap_left = 0.0
+	d.tick(0.1)
+	assert_eq(d.current(), "", "the background shuffle waits for the flight")
 	assert_true(d.play_moment("launch"))
 	d.tick(0.1)
+	Subtitles.film_hold(false)
 	assert_eq(d.current(), "t_moment")
 	d._slot[d._main]["t"] = float(d._slot[d._main]["len"])
 	d.tick(0.1)
@@ -361,6 +401,92 @@ func test_story_moment_song_plays_once_then_quiet() -> void:
 	assert_gte(d.gap_left, float(Tunes.cfg()["gap_s"][0]) - 1.0, "and the usual long quiet follows")
 	d.set_context("none")
 	Tunes.reload()
+
+
+func test_a_radio_pick_yields_to_homecoming_even_when_wren_is_already_speaking() -> void:
+	var d := _director()
+	d.set_context("play")
+	d.set_radio("sunbaked")
+	d.tick(2.0)
+	assert_eq(d.current(), "sunbaked")
+	var previous := Audio.get_music_mood()
+	Audio._duck = 1.0
+	Audio.set_music_mood("homecoming")
+	d.tick(2.1)
+	assert_eq(d.current(), "")
+	assert_false(d._wants_hush(), "the ending score gets the music bus")
+	Audio.set_music_mood(previous)
+	Audio._duck = 0.0
+	d.tick(0.1)
+	assert_eq(d.current(), "sunbaked", "the player keeps the same choice after the credits")
+	d.set_context("none")
+
+
+func test_first_disc_and_radio_wait_for_the_last_line() -> void:
+	var d := _director()
+	d.set_context("play")
+	Audio.duck(5.0)  # WREN has started even before the mix has moved
+	assert_true(d.play_now("sunbaked"))
+	d.tick(0.5)
+	assert_eq(d.current(), "")
+	Audio._duck_until_us = 0
+	d.tick(0.1)
+	assert_eq(d.current(), "sunbaked")
+	Tunes.grant("clean_sweep", true)
+	Audio._duck = 1.0
+	d.set_radio("clean_sweep")
+	d.tick(0.5)
+	assert_eq(d.current(), "")
+	Audio._duck = 0.0
+	d.tick(0.1)
+	assert_eq(d.current(), "clean_sweep")
+	d.set_context("none")
+
+
+func test_paused_world_holds_songs_and_waits_to_start_a_scratched_disc() -> void:
+	var d := _director()
+	d.set_context("play")
+	d.set_radio("sunbaked")
+	d.tick(1.0)
+	var player: AudioStreamPlayer = d._p[d._main]
+	Audio.hold_world("music_test", true)
+	d.tick(8.0)
+	assert_true(player.stream_paused)
+	assert_almost_eq(float(d.position()), 1.0, 0.01)
+	assert_true(Tunes.hold("dune_caravan"))
+	assert_true(d.play_once("dune_caravan"))
+	d.tick(0.1)
+	assert_false(d._crackle.playing)
+	assert_eq(d.current(), "sunbaked")
+	assert_has(Tunes.held(), "dune_caravan", "waiting for the world to resume costs nothing")
+	Audio.hold_world("music_test", false)
+	d.tick(0.1)
+	assert_eq(d.current(), "dune_caravan")
+	assert_does_not_have(Tunes.held(), "dune_caravan", "saving during the song cannot give back a listen")
+	d.set_context("none")
+
+
+func test_loading_silences_a_live_song_and_defers_a_new_choice() -> void:
+	var d := LoadingDirector.new()
+	d.manual = true
+	add_child_autofree(d)
+	d.set_context("play")
+	d.set_radio("sunbaked")
+	d.tick(1.0)
+	assert_eq(d.current(), "sunbaked")
+	d.loading = true
+	d.tick(0.01)
+	assert_eq(d.current(), "")
+	for p: AudioStreamPlayer in d._p:
+		assert_false(p.playing)
+	Tunes.grant("clean_sweep", true)
+	d.set_radio("clean_sweep")
+	d.tick(0.1)
+	assert_eq(d.current(), "")
+	d.loading = false
+	d.tick(0.1)
+	assert_eq(d.current(), "clean_sweep")
+	d.set_context("none")
 
 
 func test_no_song_starts_over_a_spoken_line() -> void:

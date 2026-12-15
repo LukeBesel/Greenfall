@@ -16,6 +16,7 @@ var budget: int = 600           # [orbB] pieces shown/hidden per frame when the 
 const PUMP_US: int = 2500       # [v5load] and at most this much time a frame
 var _hidden_xf := Transform3D(Basis(Vector3.ZERO, Vector3.ZERO, Vector3.ZERO), Vector3.ZERO)
 var _mound_mesh_res: ArrayMesh
+var _rubble: Array[StandardMaterial3D] = []
 var _cell_mounds: Dictionary = {}  # [orbB] cell -> Array of [MeshInstance3D, StaticBody3D, Vector4]
 var _cell_props: Dictionary = {}   # [orbB] cell -> Node3D (its landmark)
 # [orbB] JunkLOD on the globe (planet/junk_lod.gd's scheme, for a growing piece set): per model a
@@ -27,6 +28,7 @@ var _g_model: Array[String] = []
 var _g_look: Array[String] = []    # [art3] group -> look id ("" = the model's own scan), JunkLooks
 var _g_drop := PackedFloat32Array()  # [art3] group -> how far a lying piece of it is drawn lower (scale-1 metres)
 var _g_flat := PackedByteArray()   # [art3] group -> 1: a lying piece is drawn flat on its base
+var _sacks: Dictionary = {}       # group -> near bounds, same seat in both bands
 var _g_heavy := PackedByteArray()
 var _g_mm: Array[MultiMesh] = []   # 2 per group: [near, far]
 var _g_mmi: Array[MultiMeshInstance3D] = []
@@ -34,6 +36,9 @@ var _g_pids: Array[PackedInt32Array] = []
 var _where := PackedByteArray()    # pid -> 0 hidden, 1 near, 2 far
 var _slot := PackedInt32Array()    # pid -> index in its buffer
 var _grp := PackedInt32Array()     # pid -> group
+var _street_lift := PackedFloat32Array()  # cached visual offset in metres, INF until first draw
+var _streets: Dictionary = {}      # cell -> flat town and built walkways
+var _reseat: Array[int] = []       # visible cells that predated a streamed town
 var _band: Dictionary = {}         # shown cell -> 2 heavy band, 1 near, 0 far
 var _shown_cells: Dictionary = {}  # cell -> true once its pieces are in buffers
 var _queue: Array = []             # pending [cell, show?]
@@ -127,6 +132,8 @@ func _group_for(model: String, vol: float, look: String = "") -> int:
 		var bm := BoxMesh.new()
 		bm.size = Vector3(0.4, 0.4, 0.4)
 		near_mesh = bm
+	if model == "trashbag" and has and JunkLooks.enabled():
+		_sacks[g] = near_mesh.get_aabb()
 	var heavy: bool = JunkLod._tris(near_mesh) > JunkLod.HEAVY_TRIS if has and kit_mesh == null else false
 	_g_heavy.append(1 if heavy else 0)
 	var far_mesh: Mesh = near_mesh  # until _process builds the light one (JunkLod.far_mesh is slow)
@@ -158,10 +165,67 @@ func _grow_pid_arrays() -> void:
 		_where.resize(n)
 		_slot.resize(n)
 		_grp.resize(n)
+		_street_lift.resize(n)
 		_vol0.resize(n)
 		_worn.resize(n)
 		for pid: int in range(old, n):
 			_grp[pid] = -1
+
+
+## Streets sit 20–30 mm above the flat terrain. Use the same surface as the
+## loose paper on the sound parts of the road. Keep just a snapshot of
+## the street grid so a streamed town can leave without dangling references.
+func town_built(_index: int, prefab: SitePrefab) -> void:
+	if not prefab.content or not prefab.site.has("cells"):
+		return
+	for child: Node in prefab.content.get_children():
+		var town := child as VerdanceSite
+		if town == null or town.layout == null:
+			continue
+		var street := SphereLitter.street_grid(town)
+		var ids: PackedInt32Array = prefab.site["cells"]
+		_set_street(ids, street, true)
+		town.tree_exiting.connect(_set_street.bind(ids, street, false), CONNECT_ONE_SHOT)
+
+
+func _set_street(ids: PackedInt32Array, street: Dictionary, adding: bool) -> void:
+	for c: int in ids:
+		if adding:
+			_streets[c] = street
+		elif is_same(_streets.get(c), street):
+			_streets.erase(c)
+		else:
+			continue  # a replacement town is already on this pad
+		if _shown_cells.has(c):
+			_reseat.append(c)
+
+
+## The field buries loose pieces by 20 mm and the piece shaders sink them
+## another 12 mm. A bottle on its side could disappear under the asphalt.
+## Seat the fitted look in the pad's frame. Retain a sliver of overlap even
+## for a thin keyboard. Never raise a heap, floater or a piece on a slope.
+func _street_offset(pid: int, g: int, xf: Transform3D) -> float:
+	var c := sfield.piece_hex[pid]
+	if sfield.hex_water[c] != 0 or sfield.piece_embed[pid] > 0.0:
+		return 0.0
+	var street: Dictionary = _streets[c]
+	var local: Transform3D = street["inv"] * xf
+	var radius: float = street["radius"]
+	# The final road quads break into holes and then give way to the slope.
+	var solid := maxf(0.0, radius - 16.0)
+	if local.origin.length_squared() > solid * solid:
+		return 0.0
+	var h := SphereLitter._street(local.origin, radius, street["blocks"]).x
+	if h <= 0.0:
+		return 0.0
+	var drawn: AABB = local * _g_mm[g * 2].mesh.get_aabb()
+	# Scanned LODs can drop a support point (35 mm on the TV's feet).
+	# Fitted kits hold their silhouette much closer across both bands.
+	var overlap := clampf(drawn.size.y * 0.1, 0.002, 0.018)
+	if _g_look[g] == "":
+		overlap = clampf(drawn.size.y * 0.15, 0.002, 0.046)
+	var sink := 0.012 if JunkLooks.enabled() else 0.0
+	return clampf(h + sink - overlap - drawn.position.y, 0.0, 0.12)
 
 
 ## [art3] Where a piece is DRAWN: its own transform, except a lying piece of a kit look, which is
@@ -177,6 +241,14 @@ func _xf(pid: int) -> Transform3D:
 			xf.basis = xf.basis * Basis(Vector3.RIGHT, -PI * 0.5)
 		if _g_drop[g] != 0.0:
 			xf.origin -= xf.origin.normalized() * (_g_drop[g] * xf.basis.x.length())
+	if _sacks.has(g) and sfield.piece_pose[pid] == 0:
+		xf = JunkLooks.sack_pose(xf, _sacks[g])
+	var lift := _street_lift[pid]
+	if lift == INF:
+		lift = _street_offset(pid, g, xf)
+		_street_lift[pid] = lift
+	if lift > 0.0:
+		xf.origin += xf.origin.normalized() * lift
 	var k: float = _draw_scale(pid)
 	return xf if k == 1.0 else _scaled_on_ground(xf, g, k, false)
 
@@ -406,7 +478,7 @@ func rebuild_async(near: PackedInt32Array) -> void:
 					JunkLooks.look_mesh(look, 1)
 				await BuildBudget.check("junk looks")
 		AssetLib.tracing = was_tracing
-	while not _queue.is_empty():
+	while not _queue.is_empty() or not _reseat.is_empty():
 		_pump(40)
 		await BuildBudget.check("junk pieces")
 	while not _far_todo.is_empty():
@@ -424,11 +496,20 @@ func _build_far(g: int) -> void:
 
 ## budget_us > 0 [v5load]: also stop once this call has used that much time (play: 2.5 ms a frame).
 func _pump(max_pieces: int, budget_us: int = 0) -> void:
-	if _queue.is_empty():
+	if _queue.is_empty() and _reseat.is_empty():
 		return
 	var t0: int = Time.get_ticks_usec()
 	_grow_pid_arrays()
 	var done: int = 0
+	while not _reseat.is_empty() and done < max_pieces:
+		if budget_us > 0 and Time.get_ticks_usec() - t0 > budget_us:
+			break
+		var cell: int = _reseat.pop_back()
+		if not _shown_cells.has(cell):
+			continue
+		for pid: int in sfield.pieces_in(cell):
+			_reseat_piece(pid)
+			done += 1
 	var cam: Camera3D = get_viewport().get_camera_3d() if is_inside_tree() else null
 	while not _queue.is_empty() and done < max_pieces:
 		if budget_us > 0 and Time.get_ticks_usec() - t0 > budget_us:
@@ -442,14 +523,26 @@ func _pump(max_pieces: int, budget_us: int = 0) -> void:
 			_ensure_extras(c)  # [orbB] heaps and wrecks of the near ring (made once, kept)
 			var band: int = _band_for(c, cam.global_position, 0) if cam else 2
 			_band[c] = band
+			var lift := INF if _streets.has(c) else 0.0
+			# Count collected slots too. A partially swept street must keep
+			# the same models when streamed back in or loaded from a save.
+			var stride: Dictionary = JunkLooks.data().get("street_stride", {}) if sfield.biome_set.is_empty() else {}
+			var offsets := {}
 			var k: int = -1
 			for pid: int in sfield.pieces_in(c):
 				k += 1
+				var model: String = sfield.piece_model[pid]
+				var key := c * 4096 + k
+				var offset := 0.0
+				if stride.has(model):
+					key = c * 4096
+					offset = offsets.get(model, 0.0)
+					offsets[model] = offset + float(stride[model])
 				if sfield.piece_alive[pid] == 0:
 					continue
 				if _grp[pid] < 0:
-					var model: String = sfield.piece_model[pid]
-					_grp[pid] = _group_for(model, sfield.piece_vol[pid], JunkLooks.pick(model, c * 4096 + k))
+					_grp[pid] = _group_for(model, sfield.piece_vol[pid], JunkLooks.pick(model, key, offset))
+				_street_lift[pid] = lift
 				_append(pid, _want(_grp[pid], band))
 				done += 1
 		else:
@@ -545,6 +638,8 @@ func piece_mesh(pid: int) -> Mesh:
 	var g: int = _grp[pid] if pid < _grp.size() else -1
 	if g >= 0 and _g_look[g] != "":  # [art3] the piece flies off as what it was drawn as
 		return JunkLooks.look_mesh(_g_look[g], 0)
+	if g >= 0 and (JunkLooks.FINISHES.has(m) or _street_lift[pid] > 0.0) and JunkLooks.enabled():
+		return _g_mm[g * 2].mesh  # keep the painted scan and its shader's exact seat during pickup
 	return AssetLib.model_mesh(m) if m != "" and AssetLib.has_mesh(m) else BoxMesh.new()
 
 
@@ -573,6 +668,14 @@ func move_piece(pid: int, pos: Vector3) -> void:
 	var xf: Transform3D = sfield.piece_xf[pid]
 	xf.origin = pos
 	sfield.piece_xf[pid] = xf
+	CleanTrail.piece_moved(sfield, sfield.piece_hex[pid])
+	_reseat_piece(pid)
+
+
+func _reseat_piece(pid: int) -> void:
+	if pid >= _where.size() or _where[pid] == 0:
+		return
+	_street_lift[pid] = INF if _streets.has(sfield.piece_hex[pid]) else 0.0
 	_set_xf(pid)
 
 
@@ -606,7 +709,7 @@ func piles_changed(id: int) -> void:
 	if sfield == null:
 		return
 	for pid: int in sfield.pieces_in(id):
-		_set_xf(pid)
+		_reseat_piece(pid)
 	_update_mounds(id)
 	if _cell_props.has(id) and not sfield._cell_landmark.has(id):  # its wreck went too
 		var n: Node = _cell_props[id]
@@ -623,13 +726,21 @@ func _ensure_extras(c: int) -> void:
 		for pile: Vector4 in sfield.hex_piles[c]:
 			if _mound_mesh_res == null:
 				_mound_mesh_res = FieldView._mound_mesh()
-				_mound_mesh_res.surface_set_material(0, AssetLib.pbr_material("rubble", 0.9, Color(0.42, 0.38, 0.36), true))
+				# Reuse the same maps. Different grades of broken masonry keep
+				# neighbouring heaps from repeating the exact same stones.
+				for tint: Color in [Color("938275"), Color("7d807c"), Color("976e53")]:
+					var grade := float(_rubble.size())
+					var rubble := AssetLib.pbr_material("rubble", 0.98 + 0.22 * grade, tint, true)
+					rubble.uv1_offset = Vector3(0.39, 0.66, 0.28) * grade
+					_rubble.append(rubble)
+				_mound_mesh_res.surface_set_material(0, _rubble[0])
 			var root := Node3D.new()
 			root.name = "Mound%d" % c
 			add_child(root)
 			root.global_transform = sfield.pile_transform(c, pile)
 			var mi := MeshInstance3D.new()
 			mi.mesh = _mound_mesh_res
+			mi.material_override = _rubble[hash([c, pile.x, pile.y]) % _rubble.size()]
 			mi.position = Vector3(0, -0.02, 0)
 			root.add_child(mi)
 			var body: StaticBody3D = MoundColliders.make(root, Vector4(0, 0, pile.z, pile.w))

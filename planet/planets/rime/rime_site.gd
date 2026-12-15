@@ -68,6 +68,30 @@ static func place(p_site: String, root: Node3D, p_stage: int = 0, p_restoration:
 	return s
 
 
+## [perf] place() for SiteBuilders under a BuildBudget (a hub town built as Lumi lands or walks up
+## was one 130-150 ms frame): the same steps with a yield between them. Same site.
+static func build_async(root: Node3D, p_site: String, p_stage: int, p_restoration: float, opts: Dictionary = {}) -> RimeHubSite:
+	var s := RimeHubSite.new()
+	s.name = "RimeSite_" + p_site
+	var hub: Variant = opts.get("hub", {})
+	s.variant = int((hub as Dictionary).get("variant", opts.get("variant", 0))) if hub is Dictionary else int(opts.get("variant", 0))
+	root.add_child(s)
+	s._steps = true
+	await s._make(p_site, int(opts.get("seed", hash(p_site) % 100000)), float(opts.get("radius", float(SITES.get(p_site, {}).get("radius", 44.0)))))
+	if not is_instance_valid(s):
+		return null
+	s.set_state(SiteBuilders.tide_stage(p_stage), p_restoration)
+	return s
+
+
+var _steps: bool = false  # [perf] _make yields between its steps (build_async)
+
+
+func _step() -> void:
+	if _steps:
+		await BuildBudget.check("rime:site")
+
+
 func _process(_delta: float) -> void:
 	pass
 
@@ -95,9 +119,13 @@ func _make(p_site: String, seed_v: int, r: float) -> void:
 		_camp_anchors()
 	elif RimeBases.has(site_id):
 		RimeBases.plan(self)
+	await _step()
 	_ground()
+	await _step()
 	_pad_dressing()
+	await _step()
 	_ice_rocks()
+	await _step()
 	match site_id:
 		"hub_camp":
 			_site_camp()
@@ -109,7 +137,8 @@ func _make(p_site: String, seed_v: int, r: float) -> void:
 			_site_springs()
 		_:
 			if RimeBases.has(site_id):
-				RimeBases.build(self)
+				await RimeBases.build(self)
+	await _step()
 	for g: String in _ice_b:
 		(_ice_b[g] as PropBatch.Batch).flush(_groups[g])
 
@@ -210,6 +239,9 @@ func _ground() -> void:
 	var cs := CollisionShape3D.new()
 	cs.shape = mesh.create_trimesh_shape()
 	body.add_child(cs)
+	# [todo-qa] Terrain, not a building: robots' obstacle circles skip it (boxed, this 88 m shell
+	# laid 900 circles over the base and Haul Bugs idled "inside" it), and reach probes treat it as floor.
+	body.add_to_group("ground")
 	_groups["always"].add_child(body)
 
 

@@ -63,6 +63,83 @@ func test_build_site_has_anchors_collision_and_restyles() -> void:
 	assert_eq(p.content, content, "Rime re-dresses in place (RimeHubSite.set_state)")
 
 
+func test_tallstack_recovers_only_positions_buried_in_the_plinth() -> void:
+	assert_true(AnvilSites.inside_tower_base(Vector3(4.5, 0, -4.8)), "old exit inside the plinth")
+	assert_true(AnvilSites.inside_tower_base(Vector3(6, 0, 3.6)), "old scale inside the plinth")
+	assert_false(AnvilSites.inside_tower_base(Vector3(10, 0, 0)), "walking beside the tower")
+	assert_false(AnvilSites.inside_tower_base(Vector3(9, 0, 8)), "past an angled face")
+	assert_false(AnvilSites.inside_tower_base(Vector3(7, 3, 0)), "standing on its roof")
+
+
+func test_tallstack_lands_and_works_beside_the_tower() -> void:
+	await _check_anvil_yard(9, "foundry_tower")
+
+
+func test_the_pour_lands_and_works_clear_of_the_furnace() -> void:
+	await _check_anvil_yard(7, "lava_forge")
+
+
+func _check_anvil_yard(hub: int, prefab: String) -> void:
+	var root := Node3D.new()
+	add_child_autofree(root)
+	var grid := SphereGrid.new()
+	grid.radius_m = 3681.0
+	var terrain := SphereTerrain.new(grid)
+	terrain.set_noise(0.0, 1.0, 0.0, 1.0)
+	var up := Vector3(0.3, 0.8, 0.2).normalized()
+	var xf := Transform3D(SphereGrid.frame(up), up * terrain.R)
+	var sm := SiteManager.new()
+	autofree(sm)
+	sm.planet_id = "anvil"
+	sm.prefabs.resize(10)
+	for i: int in 10:
+		sm.sites.append({"transform": xf})
+	var before := sm.pad_xf(hub)
+	var p := PlanetEnvs.build_site(root, {"planet": "anvil", "hub_index": hub, "transform": xf}, 1, 0.0)
+	if not p.is_built:
+		await p.rebuilt
+	sm.prefabs[hub] = p
+	assert_eq(p.site_id, prefab)
+	var purpose := HubPurpose.new()
+	autofree(purpose)
+	purpose.sm = sm
+	for level: int in [1, 5]:
+		if level > 1:
+			p.set_state(level, 1.0)
+			if not p.is_built:
+				await p.rebuilt
+		await get_tree().physics_frame
+		var pad := sm.pad_xf(hub)
+		assert_true(pad.is_equal_approx(before), "the in-flight destination agrees with the built pad")
+		var foot: Vector3 = p.to_local(purpose.landmark(hub)["pos"])
+		var approach: Vector3 = foot.direction_to(p.to_local(pad.origin))
+		assert_true(SiteReach.free_at(p, terrain, foot + approach * 1.5))
+		var space := p.get_world_3d().direct_space_state
+		var deck := space.intersect_ray(PhysicsRayQueryParameters3D.create(pad.origin + up, pad.origin - up))
+		assert_false(deck.is_empty(), "the landing gear sits on solid concrete")
+		if not deck.is_empty():
+			assert_lt((deck.position as Vector3).distance_to(pad.origin), 0.02)
+		var probes: Array[Vector3] = [Vector3.ZERO, Vector3(4.5, 0, 3)]
+		for half: float in [2.0, 5.0]:
+			for sign_x: float in [-1.0, 1.0]:
+				for sign_z: float in [-1.0, 1.0]:
+					probes.append(Vector3(sign_x * half, 0, sign_z * half))
+		for offset: Vector3 in probes:
+			var at := pad * offset
+			var ray := PhysicsRayQueryParameters3D.create(at + up * 150.0, at + up * 0.15)
+			assert_true(space.intersect_ray(ray).is_empty(), "clear through the full stack height at %s" % offset)
+			if absf(offset.z) < 5.0:
+				assert_true(SiteReach.free_at(p, terrain, p.to_local(at)))
+		var lay := await FarYard.prefab_layout(p, terrain)
+		assert_false(lay.is_empty())
+		assert_true(lay["far"].is_empty(), FarYard.layout_text(lay))
+		for id: String in FarYard.LAYOUT_KEYS:
+			var at: Vector3 = (lay[id] as Transform3D).origin
+			assert_lt(at.distance_to(p.yard_frame.origin), 12.1, id)
+			if hub == 9:
+				assert_false(AnvilSites.inside_tower_base(at), id)
+
+
 func test_verdance_ruin_block_footprints() -> void:
 	var root := Node3D.new()
 	add_child_autofree(root)
@@ -313,3 +390,27 @@ func test_detour_goes_round_buildings_along_the_streets() -> void:
 	assert_true(SiteManager._clear(Vector2.ZERO, Vector2(vl.x, vl.z), grown), "the leg to the waypoint is clear")
 	# A clear line goes straight.
 	assert_eq(sm.detour(from, from + (from - to) * 0.01), from + (from - to) * 0.01)
+
+
+func test_rebuilt_town_cannot_inherit_the_last_landing_probe() -> void:
+	var sm := SiteManager.new()
+	add_child_autofree(sm)
+	sm.set_process(false)
+	var home := SitePrefab.new()
+	var old := SitePrefab.new()
+	var replacement := SitePrefab.new()
+	for town in [home, old, replacement]:
+		sm.add_child(town)
+	sm.cells = SphereCells.new(1)
+	sm.prefabs = [home, old]
+	sm.probed = {0: true, 1: true}
+	sm.free_hub(0)
+	sm.free_hub(1)
+	assert_true(sm.probed.has(0), "the permanent home yard stays ready")
+	assert_eq(sm.prefab(0), home)
+	assert_false(sm.probed.has(1))
+	sm.prefabs[1] = replacement
+	# A deferred probe can start on the frame the previous town leaves.
+	assert_eq(await sm._probe_footprints(1, old), 0)
+	assert_false(sm.probed.has(1), "an outdated probe must not mark the new yard ready")
+	assert_eq(sm.prefab(1), replacement)

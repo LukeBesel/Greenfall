@@ -2,13 +2,16 @@ class_name LockerEditors
 extends RefCounted
 ## [ui7] The Locker's Bots and Rocket sections, both in the workbench's list + detail pattern
 ## (ui/list_detail.gd), with a turning 3D preview in the detail panel.
-##   Bots:   pick a robot type (chips on top); its design (systems/robot_design.gd): Builder parts,
-##           paint (fleet liveries) and glow. Every robot of the type wears it, new ones too.
+##   Bots:   pick a robot type, then a Lumi look, Builder parts, fleet livery and glow.
+##           Every robot of the type wears it, new ones too.
 ##   Rocket: the ship's hull paint, trim and engine glow (systems/ship_style.gd).
-## Locked looks are hidden; only what you own or can buy now is listed.
+## Unrecovered looks show only ??? and their goal. They have no preview or action.
+
+const Studio := preload("res://ui/locker_studio.gd")
+const WardrobeList := preload("res://ui/locker_list.gd")
 
 # l10n:begin
-const BOT_CATS: Array = [["parts", "Parts"], ["paint", "Paint"], ["glow", "Glow"]]
+const BOT_CATS: Array = [["theme", "Look"], ["parts", "Parts"], ["paint", "Paint"], ["glow", "Glow"]]
 const SHIP_CATS: Array = [["paints", "Paint"], ["trims", "Trim"], ["glows", "Glow"]]
 # l10n:end
 
@@ -32,67 +35,143 @@ class BotEditor extends VBoxContainer:
 	var world: Node
 	var fleet: Fleet
 	var _type: String = ""
-	var _chips: HBoxContainer
+	var _chips: HFlowContainer
 	var _ld: ListDetail
 	var modules: bool = false  # [ui7] floating glass modules (ui/holo_frame.gd)
 
 	func _ready() -> void:
-		add_theme_constant_override("separation", HoloFrame.GAP if modules else 8)
+		add_theme_constant_override("separation", MachineKit.GAP if modules else 8)
 		size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		size_flags_vertical = Control.SIZE_EXPAND_FILL
 		if fleet == null and world:
 			fleet = world.get("fleet") as Fleet
-		var types: Array[String] = LockerEditors.bot_types(fleet)
-		_type = types[0] if not types.is_empty() else ""
-		_chips = HBoxContainer.new()
-		_chips.add_theme_constant_override("separation", 6)
+		_chips = HFlowContainer.new()
+		_chips.add_theme_constant_override("h_separation", 4)
+		_chips.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		# [machines] Which robot: a slim row of tabs, the same cream label as the Locker's tabs.
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 12)
+		var lead: Label = MachineKit.eyebrow(TranslationServer.translate("Robot"))
+		lead.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(lead)
+		row.add_child(_chips)
 		if modules:
-			var cm: PanelContainer = HoloFrame.module(6)
+			var cm: PanelContainer = MachineKit.panel(6)
 			add_child(cm)
-			cm.add_child(_chips)
+			cm.add_child(row)
+			cm.visible = LockerEditors.bot_types(fleet).size() > 1  # [machines] one robot type: the list says whose it is
 		else:
-			add_child(_chips)
-		for rid: String in types:
-			var b := Button.new()
-			b.text = TranslationServer.translate(str(Economy.robots[rid].get("name", rid)))
-			b.custom_minimum_size = Vector2(110, 36)
-			b.set_meta("type", rid)
-			b.pressed.connect(func() -> void: set_type(rid))
-			_chips.add_child(b)
-		_ld = ListDetail.new()
+			add_child(row)
+		_ld = WardrobeList.new()
 		_ld.world = world
 		_ld.modules = modules
 		_ld.categories = LockerEditors.BOT_CATS
 		_ld.provider = func() -> Array: return LockerEditors.bot_rows(fleet, _type)
-		_ld.counter = func() -> String: return TranslationServer.translate("Every %s wears this") % TranslationServer.translate(str(Economy.robots.get(_type, {}).get("name", _type))) if _type != "" else ""
+		_ld.counter = _job_caption
+		refresh_types()
 		add_child(_ld)
+
+	func _job_caption() -> String:
+		if _type == "":
+			return ""
+		var label := tr(str(Economy.robots[_type].get("name", _type)))
+		var mark := Economy.tier_name(fleet.tier_of(_type) if fleet else 0)
+		return mark + "   ·   " + tr("Every %s wears this") % label
+
+	func refresh_types() -> void:
+		var types := LockerEditors.bot_types(fleet)
+		for child: Node in _chips.get_children():
+			_chips.remove_child(child)
+			child.queue_free()
+		if not _type in types:
+			_type = types[0] if not types.is_empty() else ""
+		for rid: String in types:
+			var b := Button.new()
+			b.text = TranslationServer.translate(str(Economy.robots[rid].get("name", rid)))
+			b.custom_minimum_size = Vector2(84, 32)
+			b.add_theme_font_size_override("font_size", 16)
+			b.set_meta("type", rid)
+			b.pressed.connect(func() -> void: set_type(rid))
+			_chips.add_child(b)
 		_style_chips()
+		_ld.select_id("theme_" + RobotDesign.theme_for(_type))
 
 	func set_type(rid: String) -> void:
-		if rid == _type:
+		if rid == _type or rid not in LockerEditors.bot_types(fleet):
 			return
 		_type = rid
 		Audio.play("click", 1.1, -8.0)
 		_style_chips()
+		_ld._sel = ""
 		_ld.refresh(true)
 
 	func _style_chips() -> void:
 		for b: Node in _chips.get_children():
 			var on: bool = str(b.get_meta("type")) == _type
-			BenchKit.style_action(b as Button, ListDetail.TAG_OK if on else BenchKit.HOLO)
+			MachineKit.tab(b as Button, on)
 
 	func first_button() -> Button:
 		return _ld.first_button() if _ld else null
 
 
-static func _bot_preview(type_id: String, parts: Dictionary, tier: int) -> Control:
-	var pv := ModelPreview.new(Vector2i(300, 170))
-	pv.frame(3.0, 0.6)
+static func _bot_preview(type_id: String, parts: Dictionary, tier: int, change: Dictionary = {}) -> Control:
+	var pv := Studio.new()
+	var model := Node3D.new()
+	model.rotation.y = PI - 0.55  # a three-quarter front view even when the turntable is off
+	pv.set_model(model)
 	var v := RobotVisual.new()
-	pv.set_model(v)
-	v.build(type_id, str(Economy.robot_tiers[clampi(tier, 0, Economy.robot_tiers.size() - 1)].get("look", "salvage")))
+	pv.robot = v
+	v._lod_t = INF  # display stand only, no ground probes or far mesh in the studio
+	model.add_child(v)
+	var look: String = str(Economy.robot_tiers[clampi(tier, 0, Economy.robot_tiers.size() - 1)].get("look", "salvage"))
+	v.build(type_id, look, str(change.get("theme", "@worn")))
 	RobotKit.fit(v, parts, str(Economy.robots.get(type_id, {}).get("role", "clean")))
+	RobotDesign.apply_glow(v, str(change.get("glow", RobotDesign.of(type_id).get("glow", ""))))
+	var lid: String = str(change.get("livery", RobotDesign.livery_for(type_id)))
+	if lid != "":
+		var livery := Liveries.build(lid)
+		if livery:
+			model.add_child(livery)
+	var top := BotBadge.top_of(model)
+	pv.stage(maxf(2.7, top * 2.1), top * 0.43, 1.05, 0.4)
 	return pv
+
+
+static func _locked_look(cat: String, id: String, goal: String) -> Dictionary:
+	var hint := _tr("Build the Locker in the Build tab, then open it in the yard.")
+	var label := ""
+	var progress := 0.0
+	if LockerCabinet.owned():
+		hint = Designs.unlock_text(goal)
+		label = Designs.progress_text(goal)
+		progress = Designs.progress(goal)
+	return {"id": cat + "_" + id, "cat": cat, "name": LumiStyle.LOCKED_NAME, "state": "locked", "requires": hint,
+		"progress": progress, "progress_label": label}
+
+
+static func _owned_look(fleet: Fleet, type_id: String, tier: int, cat: String, id: String, title: String, worn: bool, desc: String = "") -> Dictionary:
+	var slot := "livery" if cat == "paint" else cat
+	var change := {}
+	change[slot] = id
+	var item := {"id": cat + "_" + id, "cat": cat, "icon": "star", "name": title, "desc": desc,
+		"state": "busy" if worn else "ready", "tag": _tr("WORN") if worn else _tr("OWNED"),
+		"price": {}, "wearable": true, "purchase_sound": false,
+		"custom_id": "%s_%d_%s_%s" % [type_id, tier, cat, id],
+		"custom": func(_w: Node) -> Control: return LockerEditors._bot_preview(type_id, RobotDesign.parts(type_id), tier, change)}
+	if cat == "theme" and PatchModel.VARIANTS.has(id):
+		var palette: Dictionary = PatchModel.VARIANTS[id]
+		item["swatch"] = [palette["paint"], palette["accent"], palette["glow"]]
+	elif cat == "glow" and id != "":
+		item["swatch"] = [RobotDesign.glow_color(id)]
+	if not worn:
+		item["action"] = _tr("Wear it")
+		item["act"] = func() -> bool:
+			if not LockerCabinet.owned():
+				return false
+			if slot == "theme":
+				return RobotDesign.set_theme(fleet, type_id, id)
+			return RobotDesign.set_field(fleet, type_id, slot, id)
+	return item
 
 
 static func bot_rows(fleet: Fleet, type_id: String) -> Array:
@@ -101,11 +180,19 @@ static func bot_rows(fleet: Fleet, type_id: String) -> Array:
 		return out
 	var tier: int = fleet.tier_of(type_id) if fleet else 0
 	var cur: Dictionary = RobotDesign.parts(type_id)
+	var theme := RobotDesign.theme_for(type_id)
+	out.append(_owned_look(fleet, type_id, tier, "theme", "", _tr("Stock"), theme == ""))
+	for id: String in Designs.ids():
+		if not RobotDesign.theme_unlocked(id):
+			out.append(_locked_look("theme", id, id))
+			continue
+		var design := Designs.def(id)
+		out.append(_owned_look(fleet, type_id, tier, "theme", id, _tr(str(design["name"])), id == theme, _tr(str(design["tagline"]))))
 	# Parts: what you own, plus what you can unlock now (cost only); locked ones stay hidden.
 	for slot: String in RobotBuilder.SLOTS:
 		for p: Dictionary in RobotBuilder.parts_for_slot(slot):
 			var id: String = str(p["id"])
-			if not RobotBuilder.fits(id, type_id):
+			if not LockerCabinet.owned() or not RobotBuilder.fits(id, type_id):
 				continue
 			var owned: bool = RobotBuilder.count(id) > 0
 			var why: String = "" if owned else RobotBuilder.get_block_reason(id)
@@ -119,6 +206,7 @@ static func bot_rows(fleet: Fleet, type_id: String) -> Array:
 			cand[slot] = id
 			var it: Dictionary = {"id": "part_" + id, "cat": "parts", "icon": "star", "name": "%s: %s" % [RobotBuilder.slot_name(slot), _tr(str(p.get("name", id)))],
 				"desc": _tr(str(p.get("desc", ""))), "price": price, "table": [], "requires": "",
+				"custom_id": "%s_%d_part_%s_%d" % [type_id, tier, id, cur.hash()], "wearable": owned, "purchase_sound": not owned,
 				"custom": func(_w: Node) -> Control: return LockerEditors._bot_preview(type_id, cand, tier)}
 			if worn:
 				it["state"] = "ready"
@@ -140,15 +228,13 @@ static func bot_rows(fleet: Fleet, type_id: String) -> Array:
 	var paints: Array = [["", _tr("Plain"), ""]]
 	for l: Dictionary in Contracts.shop():
 		if str(l.get("id", "")) in Contracts.owned():
-			paints.append([str(l["id"]), _tr(str(l.get("name", ""))), _tr(str(l.get("desc", "")))])
+			paints.append([str(l["id"]), _tr(str(l.get("name", ""))), _tr(str(l.get("desc", ""))), Color.html(str(l.get("color", "#dfdfdf")))])
 	for pnt: Array in paints:
 		var lid: String = str(pnt[0])
-		out.append({"id": "paint_" + lid, "cat": "paint", "icon": "star", "name": str(pnt[1]), "desc": str(pnt[2]),
-			"state": "ready", "tag": _tr("WORN") if lid == cur_l else "", "price": {}, "table": [],
-			"action": "" if lid == cur_l else _tr("Wear it"),
-			"act": func() -> bool:
-				RobotDesign.set_field(fleet, type_id, "livery", lid)
-				return true})
+		var paint := _owned_look(fleet, type_id, tier, "paint", lid, str(pnt[1]), lid == cur_l, str(pnt[2]))
+		if pnt.size() > 3:
+			paint["swatch"] = [pnt[3]]
+		out.append(paint)
 	# Glow: the light strips' colour.
 	var cur_g: String = str(RobotDesign.of(type_id).get("glow", ""))
 	var glows: Array = [["", _tr("Stock")]]
@@ -156,29 +242,32 @@ static func bot_rows(fleet: Fleet, type_id: String) -> Array:
 		glows.append([str(g[0]), _tr(str(g[1]))])
 	for g: Array in glows:
 		var gid: String = str(g[0])
-		out.append({"id": "glow_" + gid, "cat": "glow", "icon": "star", "name": str(g[1]), "desc": "",
-			"state": "ready", "tag": _tr("WORN") if gid == cur_g else "", "price": {}, "table": [],
-			"action": "" if gid == cur_g else _tr("Wear it"),
-			"act": func() -> bool:
-				RobotDesign.set_field(fleet, type_id, "glow", gid)
-				return true})
+		if gid != "" and gid != cur_g and not RobotDesign.theme_unlocked(RobotDesign.GLOW_THEMES[gid]):
+			out.append(_locked_look("glow", gid, RobotDesign.GLOW_THEMES[gid]))
+		else:
+			out.append(_owned_look(fleet, type_id, tier, "glow", gid, str(g[1]), gid == cur_g))
 	return out
 
 
 # --- Rocket ---------------------------------------------------------------------------------
 
 static func _ship_preview(slot: String, id: String) -> Control:
-	var pv := ModelPreview.new(Vector2i(300, 170))
-	pv.frame(9.0, 1.2)
-	pv.spin = 0.3
-	# Build the preview with the candidate look, then put the worn one back.
-	var before: Variant = ShipStyle.st().get(ShipStyle.KEY[slot], null)
+	var pv := Studio.new()
+	# ShipModel reads the current finish while it builds. Give it a temporary copy
+	# so browsing a paint never mutates the saved dictionary or the actual ship.
+	var before: Variant = GameState.flags.get("ship_style")
+	GameState.flags["ship_style"] = before.duplicate(true) if before is Dictionary else {}
 	ShipStyle.st()[ShipStyle.KEY[slot]] = id
-	pv.set_model(ShipModel.for_display())
-	if before == null:
-		ShipStyle.st().erase(ShipStyle.KEY[slot])
+	var tier := ShipTiers.look()
+	var ship := ShipModel.for_display(tier)
+	if before != null:
+		GameState.flags["ship_style"] = before
 	else:
-		ShipStyle.st()[ShipStyle.KEY[slot]] = before
+		GameState.flags.erase("ship_style")
+	ship.rotation.y = 2.54 if slot == "glows" else -0.66
+	pv.set_model(ship)
+	var span := ShipModel.extent(tier).y
+	pv.stage(2.99 * span, 1.12, span * 1.14, 0.26)
 	return pv
 
 
@@ -193,8 +282,9 @@ static func ship_rows(world: Node) -> Array:
 			var worn: bool = ShipStyle.worn(slot) == id
 			var price: Dictionary = ShipStyle.price(slot, id)
 			out.append({"id": "%s_%s" % [slot, id], "cat": slot, "icon": "star", "name": _tr(str(it.get("name", id))), "desc": "",
-				"state": "ready" if unl or GameState.can_afford_all(price) else "short", "tag": _tr("WORN") if worn else (_tr("OWNED") if unl else ""),
+				"state": "busy" if worn else ("ready" if unl or GameState.can_afford_all(price) else "short"), "tag": _tr("WORN") if worn else (_tr("OWNED") if unl else ""),
 				"price": price, "table": [], "action": "" if worn else (_tr("Wear it") if unl else _tr("Unlock and wear")),
+				"wearable": unl, "purchase_sound": not unl, "swatch": [Color.html(str(it["color"]))],
 				"custom": func(_w: Node) -> Control: return LockerEditors._ship_preview(slot, id),
 				"act": func() -> bool:
 					if not unl and not ShipStyle.buy(slot, id):
@@ -214,12 +304,12 @@ class ShipEditor extends VBoxContainer:
 	func _ready() -> void:
 		size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		size_flags_vertical = Control.SIZE_EXPAND_FILL
-		_ld = ListDetail.new()
+		_ld = WardrobeList.new()
 		_ld.world = world
 		_ld.modules = modules
 		_ld.categories = LockerEditors.SHIP_CATS
 		_ld.provider = func() -> Array: return LockerEditors.ship_rows(world)
-		_ld.counter = func() -> String: return TranslationServer.translate("Ship looks: the tiers keep their shape")
+		_ld.counter = func() -> String: return ShipTiers.mark(ShipTiers.look()) + "   ·   " + tr("Rocket")
 		add_child(_ld)
 
 	func first_button() -> Button:

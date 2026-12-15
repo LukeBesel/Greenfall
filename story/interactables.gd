@@ -8,8 +8,10 @@ var _items: Array[Dictionary] = []
 
 
 ## Registers an interactable (prompt: String or Callable -> String). Returns the entry so the caller can tweak/remove it later.
-func register(anchor: Node3D, radius: float, prompt_: Variant, on_use: Callable, enabled: Callable = Callable()) -> Dictionary:
+func register(anchor: Node3D, radius: float, prompt_: Variant, on_use: Callable, enabled: Callable = Callable(), price: Callable = Callable()) -> Dictionary:
 	var e: Dictionary = {"node": anchor, "r": radius, "prompt": prompt_, "use": on_use, "enabled": enabled}
+	if price.is_valid():
+		e.price = price
 	_items.append(e)
 	return e
 
@@ -58,10 +60,15 @@ func nearest(pos: Vector3) -> Dictionary:
 	return best
 
 
-func prompt(pos: Vector3) -> String:
+## Keep the price tied to this exact interaction. A nearby station can take
+## focus from a build spot between physics ticks.
+func prompt(pos: Vector3, bill: Dictionary = {}) -> String:
+	bill.clear()
 	var e: Dictionary = nearest(pos)
 	if e.is_empty():
 		return ""
+	if e.has("price"):
+		bill.merge(e.price.call())
 	var p: Variant = e["prompt"]
 	return str((p as Callable).call()) if p is Callable else str(p)
 

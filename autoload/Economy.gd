@@ -159,8 +159,53 @@ func is_maxed(id: String) -> bool:
 	return m >= 0 and GameState.level_of(id) >= m
 
 
+## Fraction of incoming heat or cold blocked by the fitted equipment.
+func resistance(id: String, level: int = -1) -> float:
+	var lv: int = GameState.level_of(id) if level < 0 else level
+	if lv <= 0:
+		return 0.0
+	var tiers: Array = upgrade_defs.get(id, {}).get("chart_levels", [])
+	if tiers.is_empty():
+		return 0.0
+	return clampf(float(tiers[mini(lv, tiers.size()) - 1].get("resistance", 0.0)), 0.0, 1.0)
+
+
+## Each level of travel gear opens from its destination's chart, before buying the
+## drive. Already visited worlds remain eligible on older saves with partial charts.
+func _chart_lock(u: Dictionary, level: int) -> String:
+	var gates: Array = u["chart_levels"]
+	if level >= gates.size():
+		return ""
+	var gate: Dictionary = gates[level]
+	var k: int = Homeward.planet_index(str(gate["planet"]))
+	var wi: int = Homeward.world_of(k)
+	if k < 1 or not Homeward.planet_open(k) or (
+			wi < 0 and Homeward.current_planet() < k and not Homeward.charted(k, Homeward.pct_list())):
+		return tr("Chart %s") % Homeward.planet_name(k)
+	if gate.get("wake", false):
+		var stats: Dictionary = GameState.stats if k == Homeward.current_planet() else (
+				CradleMode.worlds()[wi].get("stats", {}) if wi >= 0 else {})
+		if int(stats.get("hubs_woken", 0)) < 1:
+			return tr("Wake a base on %s") % Homeward.planet_name(k)
+	return ""
+
+
+## The workbench counter and Buy Max can include only levels open on this route.
+func available_levels(id: String) -> int:
+	var u: Dictionary = upgrade_defs[id]
+	var cap: int = upgrade_max(id)
+	if not u.has("chart_levels"):
+		return cap
+	var lv: int = GameState.level_of(id)
+	while lv < cap and _chart_lock(u, lv) == "":
+		lv += 1
+	return lv
+
+
 func is_unlocked(id: String) -> bool:
 	var u: Dictionary = upgrade_defs[id]
+	if u.has("chart_levels") and _chart_lock(u, GameState.level_of(id)) != "":
+		return false
 	# [camp] Machine upgrades (Belt Drive, Baler Hydraulics, Recycler Yield) need their machine
 	# built first: they used to sell with nothing in the yard to show for it.
 	var sid: String = str(upgrade_defs[id].get("requires_station", ""))
@@ -183,6 +228,10 @@ func is_unlocked(id: String) -> bool:
 ## [pace] Why an upgrade is locked, for the workbench ("" when unlocked).
 func lock_reason(id: String) -> String:
 	var u: Dictionary = upgrade_defs[id]
+	if u.has("chart_levels"):
+		var why: String = _chart_lock(u, GameState.level_of(id))
+		if why != "":
+			return why
 	var req: Dictionary = u.get("requires", {})
 	for rid: String in req:
 		if GameState.level_of(rid) < int(req[rid]) and upgrade_defs.has(rid):
@@ -204,31 +253,30 @@ static func cost_at(base_cost: float, growth: float, level: int) -> BigNum:
 func upgrade_cost(id: String, level: int = -1) -> BigNum:
 	var u: Dictionary = upgrade_defs[id]
 	var lv: int = level if level >= 0 else GameState.level_of(id)
-	return cost_at(float(u["base_cost"]), float(u["growth"]), lv)
+	var raw := BigNum.from_float(float(u["first_cost"])) if lv == 0 and u.has("first_cost") \
+		else cost_at(float(u["base_cost"]), float(u["growth"]), lv)
+	return raw if raw.exponent >= 15 else BigNum.from_float(Currencies.price_units(raw.to_float()))
 
 
-## Total cost of buying n levels starting from the current level (geometric series).
+## Charge exactly the displayed whole price for each level, also in bulk.
 func cost_for_n(id: String, n: int) -> BigNum:
-	var u: Dictionary = upgrade_defs[id]
 	var lv: int = GameState.level_of(id)
-	var g: float = float(u["growth"])
-	var first: BigNum = cost_at(float(u["base_cost"]), g, lv)
-	if is_equal_approx(g, 1.0):
-		return first.mul_f(n)
-	return first.mul_f((pow(g, n) - 1.0) / (g - 1.0))
+	var total := BigNum.zero()
+	for i: int in n:
+		total = total.add(upgrade_cost(id, lv + i))
+	return total
 
 
 ## How many levels the player can buy right now, respecting max level.
 func max_affordable(id: String, budget: BigNum = null) -> int:
 	var money: BigNum = budget if budget != null else GameState.get_currency("cubes")
-	var u: Dictionary = upgrade_defs[id]
-	var m: int = upgrade_max(id)
+	var m: int = available_levels(id)
 	var room: int = 1000 if m < 0 else m - GameState.level_of(id)
 	var n: int = 0
 	var spent: BigNum = BigNum.zero()
 	var lv: int = GameState.level_of(id)
 	while n < room:
-		var c: BigNum = cost_at(float(u["base_cost"]), float(u["growth"]), lv + n)
+		var c: BigNum = upgrade_cost(id, lv + n)
 		if not money.gte(spent.add(c)):
 			break
 		spent = spent.add(c)
@@ -256,12 +304,21 @@ func buy_upgrade(id: String, n: int = 1) -> int:
 
 ## Stat value if this upgrade were at `level` (others unchanged). For before/after display.
 func stat_with_upgrade_level(id: String, level: int) -> float:
+	if upgrade_defs[id].has("chart_levels"):
+		return resistance(id, level) * 100.0
 	var lv: Dictionary = GameState.upgrades.duplicate()
 	lv[id] = level
 	return stat(upgrade_defs[id]["stat"], lv)
 
 
 # --- Cubes --------------------------------------------------------------------
+
+## Last volume that earns full price. A single bite can land just past the
+## Perfect band. The volume cap keeps that margin small on a large chest.
+func overfill_limit(capacity: float, perfect_max: float) -> float:
+	var grace := minf(capacity * float(cube_rules.get("overfill_grace", 0.0)), float(cube_rules.get("overfill_grace_max", 0.0)))
+	return capacity * perfect_max + grace + 0.0001
+
 
 ## contents: type_id -> volume. Returns {value: BigNum, pure: bool, perfect: bool, lumpy: bool,
 ## dominant: type_id, colors: Array[Color], volume: float}.
@@ -286,12 +343,15 @@ func evaluate_cube(contents: Dictionary, capacity: float, value_mult: float = -1
 	var pure: bool = types_present == 1
 	var lumpy: bool = fill > float(band[1]) + 0.0001
 	var perfect: bool = not lumpy and fill >= float(band[0])
-	var mult: float = value_mult if value_mult >= 0.0 else stat("cube_value_mult")
+	var base_mult: float = value_mult if value_mult >= 0.0 else stat("cube_value_mult")
+	var mult := base_mult
 	if pure:
 		mult *= float(cube_rules.get("pure_mult", 2.0))
 	if perfect:
 		mult *= float(cube_rules.get("perfect_mult", 1.5))
-	if lumpy:
+	# A little over still counts as Lumpy for the collection.
+	var penalized := lumpy and vol > overfill_limit(capacity, float(band[1]))
+	if penalized:
 		mult *= float(cube_rules.get("lumpy_mult", 0.8))
 	var colors: Array[Color] = []
 	var sorted_types: Array = contents.keys()
@@ -301,6 +361,7 @@ func evaluate_cube(contents: Dictionary, capacity: float, value_mult: float = -1
 			colors.append(Color.html(str(junk_types.get(t, {}).get("cube_color", "#888888"))))
 	return {
 		"value": BigNum.from_float(base_value * mult),
+		"press_mult": mult / base_mult if base_mult > 0.0 else 1.0, "penalized": penalized,
 		"pure": pure, "perfect": perfect, "lumpy": lumpy,
 		"dominant": dominant, "colors": colors, "volume": vol, "fill": fill,
 	}
@@ -320,8 +381,8 @@ func part_type(idx: int) -> Dictionary:
 const _TIER_STATS: Array[String] = ["speed", "scoop_rate", "capacity", "efficiency"]  # [health] no per-call array
 
 
-func robot_stat(type_id: String, stat_id: String, tier: int = 0, rarity_bonus: float = 0.0) -> float:
-	var v: float = stat(type_id + "." + stat_id)
+func robot_stat(type_id: String, stat_id: String, tier: int = 0, rarity_bonus: float = 0.0, levels: Variant = null) -> float:
+	var v: float = stat(type_id + "." + stat_id, levels)
 	if stat_id in _TIER_STATS:
 		v *= float(robot_tiers[clampi(tier, 0, robot_tiers.size() - 1)].get("mult", 1.0)) if not robot_tiers.is_empty() else 1.0
 	return v * (1.0 + rarity_bonus)

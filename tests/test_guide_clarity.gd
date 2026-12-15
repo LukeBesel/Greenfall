@@ -32,15 +32,23 @@ class Hud extends Node:
 
 class World extends Node:
 	var goals: Goals
+	var hub: Hub
+	var fleet: SphereFleet
+	var events: WorldEvents
 	var hud: Node
 	var wren: Wren
 	var objectives: Objectives
 	var tutorial: Tutorial
 	var patch: Node3D
+	var depot: Node3D
 	var field: HexField
+	var hex_levels: HexLevels
+	var district_name := ""
 	var modal: bool = false
 	func any_modal_open() -> bool:
 		return modal
+	func salvage_materials(_type_id: String, _vol: float) -> void:
+		pass
 
 
 ## A flat field of three hexes in a row, 20 m apart, with one piece each.
@@ -55,8 +63,6 @@ class Field extends HexField:
 		for i: int in centers.size():
 			out.append(i)
 		return out
-	func is_water(_id: int) -> bool:
-		return false
 	func pieces_within(pos: Vector3, r: float) -> PackedInt32Array:
 		var out := PackedInt32Array()
 		for pid: int in piece_pos.size():
@@ -106,6 +112,57 @@ func _texts(q: Array) -> Array:
 	return q.map(func(l: Dictionary) -> String: return str(l["text"]))
 
 
+class CrashCard extends Objectives:
+	func _ready() -> void:
+		set_process(false)
+
+	func _brief_after(_delay: float, heard := 0) -> void:
+		_play_brief(heard)
+
+
+func test_crash_radio_resumes_only_the_unheard_lines_and_leaves_repair_to_the_checklist() -> void:
+	var old_world := GameState.world
+	var old_bar := Subtitles.current
+	GameState.world = {}
+	var bar := Subtitles.new()
+	add_child_autofree(bar)
+	bar.set_process(false)
+	for played: int in [0, 1, 2]:
+		GameState.flags = {}
+		Camp.set_bench_ok(false)
+		var w := _world()
+		w.wren = Wren.new()
+		w.add_child(w.wren)
+		var intro: Intro = autofree(Intro.new())
+		for i: int in played:
+			intro._say("brief_%d" % i)
+		bar.clear()  # A skip clears the film's subtitles.
+		var card := CrashCard.new()
+		card.world = w
+		card.brief_lines = Intro.brief_lines()
+		w.add_child(card)
+		card._after_intro(intro)
+		assert_eq(w.wren.queued(), 2 - played, "heard %d lines in the film" % played)
+		if played < 2:
+			var heard: Array[String] = []
+			w.wren.line_out.connect(func(text: String, _st: int) -> void: heard.append(text))
+			if played == 0:
+				w.wren._process(0.1)
+				assert_eq(heard, [card.brief_lines[0]])
+			Camp.set_bench_ok(true)
+			GameState.flags["tutorial_step"] = 1
+			w.wren._process(8.0)
+			assert_eq(heard.size(), 2 - played)
+			assert_false("workbench" in heard.back())
+			assert_string_contains(heard.back(), "signal tower")
+			assert_string_contains(heard.back(), "[glitch]")
+		assert_true(card.revealed, "start the card without waiting for its 30 s fallback")
+		assert_true(GameState.flags.get("onboard_brief", false))
+		assert_eq(w.wren.queued(), 0)
+	GameState.world = old_world
+	Subtitles.current = old_bar
+
+
 # --- A1: the tower is one ordered sequence -----------------------------------------------------------
 
 func test_tower_moment_is_wake_then_brief_then_the_step_line() -> void:
@@ -116,7 +173,7 @@ func test_tower_moment_is_wake_then_brief_then_the_step_line() -> void:
 	GameState.flags["wren_backlog"] = ["Old news one.", "Old news two.", "Old news three."]
 	var o: Objectives = _objectives(w, [
 		{"id": "tower", "text": "Build the signal tower", "type": "tower", "target": 1, "lines": ["never said"]},
-		{"id": "glim", "text": "Repair Glim", "type": "flag", "key": "clarity_glim", "target": 1, "lines": ["Patch him up."]}])
+		{"id": "glim", "text": "Repair Juno", "type": "flag", "key": "clarity_glim", "target": 1, "lines": ["Patch him up."]}])
 	o.wren_brief = ["Brief one.", "Brief two."]
 	GameState.flags["signal_tower"] = 1
 	w.wren.on_signal_raised(1)
@@ -130,6 +187,9 @@ func test_tower_moment_is_wake_then_brief_then_the_step_line() -> void:
 	o._narrate()
 	assert_eq(_texts(w.wren._queue), [wake, "Brief one.", "Brief two.", "Patch him up."], "wake, the two-line brief, then the next step's line, each once")
 	assert_eq((w.hud as Hud).said.size(), 0, "the card says the step is done: no toast repeats its title")
+	assert_false(w.wren._stale(w.wren._queue.back()))
+	GameState.flags["clarity_glim"] = true
+	assert_true(w.wren._stale(w.wren._queue.back()), "the repair beats the card refresh while the briefing plays")
 
 
 func test_wren_does_not_ask_for_what_cannot_be_done_yet() -> void:
@@ -188,7 +248,7 @@ func test_baler_howto_is_said_once_by_the_card() -> void:
 	var w: World = _world()
 	var o: Objectives = _objectives(w, [
 		{"id": "baler", "text": "Save up for the Baler", "desc": "x", "type": "upgrade", "key": "baler", "target": 1},
-		{"id": "power", "text": "Sell 3 bales", "desc": "Press {cube} for a bale.", "type": "stat", "key": "cubes_cashed", "target": 3}])
+		{"id": "power", "text": "Incinerate 3 bales", "desc": "Press {cube} for a bale.", "type": "stat", "key": "cubes_cashed", "target": 3}])
 	o._on_upgrade_bought(Pace.UP_BALER, 1)
 	assert_eq(toasts, [], "the next card's why line says how to press a bale: no toast says it again")
 	assert_true(GameState.flags.get("bale_howto", false))
@@ -202,9 +262,83 @@ func test_baler_howto_is_said_once_by_the_card() -> void:
 			assert_true("{cube}" in str(def.get("desc", "")), "data: the step after the Baler names the bale key")
 
 
+func test_task_completion_only_keeps_the_result_and_progress_flash() -> void:
+	var o: Objectives = _objectives(_world(), [{"id": "power", "text": "Incinerate 3 bales", "desc": "Reach the bin.", "type": "stat", "key": "cubes_cashed", "target": 3}])
+	for bonus: int in [0, 40]:
+		var card := ObjectiveCard.new()
+		add_child_autofree(card)
+		card.set_process(false)
+		card.bind(o)
+		card.modulate.a = 1.0
+		o.press_bonus = bonus
+		card._hint_now = "Carry your bale to the scale by the bin."
+		card._process(0.01)
+		var step_title := card._title.text
+		var step_icon := card._pic.kind
+		card._hint_row.visible = true
+		card._why.visible = true
+		card._chips.visible = true
+		card._key_chip.visible = true
+		card._on_completed(0)
+		card._process(0.01)
+		assert_eq(card._title.text, step_title)
+		assert_eq(card._pic.kind, Currencies.local_icon() if bonus else step_icon)
+		assert_eq(card._count.text, tr("PERFECT BALE  %s") % Currencies.local_amount(40, "", true) if bonus else tr("DONE"))  # [GF-154] names its money
+		assert_true(card._count.visible)
+		assert_eq(card._hint_now, "")
+		assert_eq(card._hint.text, "")
+		assert_false(card._hint_row.visible or card._why.visible or card._chips.visible or card._key_chip.visible)
+
+
+func test_early_poll_shows_payments_during_card_fade_without_repeating_actions() -> void:
+	for kind: String in ["power", "hex", "baler"]:
+		var o := _objectives(_world(), [{"id": kind, "text": "Objective", "type": "stat", "key": "cubes_cashed", "target": 3}])
+		var card := ObjectiveCard.new()
+		add_child_autofree(card)
+		card.set_process(false)
+		card.bind(o)
+		card.modulate.a = 0.2
+		if kind == "power":
+			o.press_bonus = 40
+		elif kind == "hex":
+			o.first_clear_paid = BigNum.from_float(121)
+		o.completed.emit(0)
+		assert_eq(card._busy, kind != "baler", "skip an unread task only when no receipt is due")
+		if kind != "baler":
+			var amount := "+40" if kind == "power" else "+121"
+			assert_string_contains(card._count.text, amount)
+			assert_eq(card._pic.kind, Currencies.local_icon())
+			assert_false(card._key_chip.visible or card._chips.visible)
+			card.refresh(true)
+			assert_string_contains(card._count.text, amount)
+
+
+func test_first_clean_names_the_real_payment_once_on_the_same_card() -> void:
+	for shown: String in ["hex", "hex3"]:
+		for reward: int in [0, 137]:
+			var o := _objectives(_world(), [{"id": shown, "text": "Clean the glowing hex", "type": "stat", "key": "hexes_cleaned", "target": 1}])
+			var card := ObjectiveCard.new()
+			add_child_autofree(card)
+			card.set_process(false)
+			card.bind(o)
+			card.modulate.a = 1.0
+			o.first_clear_paid = BigNum.from_float(reward)
+			var balance := GameState.get_currency("cubes").to_float()
+			o.complete()
+			if shown == "hex" and reward > 0:
+				assert_eq(card._title.text, tr("First hex clean!"))
+				assert_eq(card._pic.kind, Currencies.local_icon())
+				assert_eq(card._count.text, "+137 " + Currencies.local_unit())
+			else:
+				assert_eq(card._count.text, tr("DONE"))
+			assert_null(o.first_clear_paid)
+			assert_eq(GameState.get_currency("cubes").to_float(), balance, "receipt never pays twice")
+			assert_false(card._hint_row.visible or card._chips.visible or card._key_chip.visible)
+
+
 func test_why_line_waits_while_a_menu_is_open() -> void:
 	var w: World = _world()
-	var o: Objectives = _objectives(w, [{"id": "power", "text": "Sell 3 bales", "desc": "Press {cube} for a bale.", "type": "stat", "key": "cubes_cashed", "target": 3}])
+	var o: Objectives = _objectives(w, [{"id": "power", "text": "Incinerate 3 bales", "desc": "Press {cube} for a bale.", "type": "stat", "key": "cubes_cashed", "target": 3}])
 	var card := ObjectiveCard.new()
 	add_child_autofree(card)
 	card.set_process(false)
@@ -328,7 +462,7 @@ func _tick(o: Objectives, seconds: float) -> void:
 
 func test_nudge_after_a_still_minute_and_not_again_soon() -> void:
 	var w: World = _world()
-	var o: Objectives = _objectives(w, [{"id": "power", "text": "Sell 3 bales", "desc": "Press {cube} for a bale.", "type": "stat", "key": "cubes_cashed", "target": 3}])
+	var o: Objectives = _objectives(w, [{"id": "power", "text": "Incinerate 3 bales", "desc": "Press {cube} for a bale.", "type": "stat", "key": "cubes_cashed", "target": 3}])
 	watch_signals(o)
 	_tick(o, Objectives.NUDGE_S - 2.0)
 	assert_eq(o.nudges, 0, "not before %d s" % int(Objectives.NUDGE_S))
@@ -343,7 +477,7 @@ func test_nudge_after_a_still_minute_and_not_again_soon() -> void:
 
 func test_nudge_resets_on_work_and_waits_in_menus() -> void:
 	var w: World = _world()
-	var o: Objectives = _objectives(w, [{"id": "power", "text": "Sell 3 bales", "desc": "d", "type": "stat", "key": "cubes_cashed", "target": 3}])
+	var o: Objectives = _objectives(w, [{"id": "power", "text": "Incinerate 3 bales", "desc": "d", "type": "stat", "key": "cubes_cashed", "target": 3}])
 	_tick(o, Objectives.NUDGE_S - 5.0)
 	GameState.stats["junk_scooped"] = 3.0  # Lumi picked something up
 	_tick(o, Objectives.NUDGE_S - 5.0)
@@ -361,7 +495,7 @@ func test_nudge_resets_on_work_and_waits_in_menus() -> void:
 
 func test_nudge_unfolds_the_why_and_swells_the_beam() -> void:
 	var w: World = _world()
-	var o: Objectives = _objectives(w, [{"id": "power", "text": "Sell 3 bales", "desc": "Press {cube} for a bale.", "type": "stat", "key": "cubes_cashed", "target": 3}])
+	var o: Objectives = _objectives(w, [{"id": "power", "text": "Incinerate 3 bales", "desc": "Press {cube} for a bale.", "type": "stat", "key": "cubes_cashed", "target": 3}])
 	o.waypoint = Waypoint.new()
 	add_child_autofree(o.waypoint)
 	o.waypoint.set_process(false)
@@ -401,6 +535,36 @@ func test_card_says_how_to_get_parts_when_only_parts_are_short() -> void:
 
 # --- D ------------------------------------------------------------------------------------------------
 
+func test_baler_before_first_dump_retires_both_bin_lessons_on_load() -> void:
+	var saved: Dictionary = GameState.upgrades
+	GameState.upgrades = {}
+	var w := _world()
+	GameState.flags["tutorial_step"] = 2
+	GameState.stats["junk_scooped"] = 15.0
+	var t := Tutorial.new()
+	t.world = w
+	w.add_child(t)
+	t._process(0.25)
+	assert_eq(t.step_id(), "dump", "loose loads still go to the bin")
+	w.goals.absorb()
+	assert_eq(w.goals.chain[w.goals.current()[0]]["id"], "dump_1")
+	t.free()
+
+	# A save with the press already fitted, even without any lifetime counters.
+	GameState.upgrades[Pace.UP_BALER] = 1
+	var loaded := Tutorial.new()
+	loaded.world = w
+	w.add_child(loaded)
+	loaded._process(0.25)
+	assert_eq(loaded.step_id(), "upgrade")
+	loaded._process(0.25)
+	assert_true(loaded.done())
+	w.goals.absorb()
+	assert_eq(w.goals.chain[w.goals.current()[0]]["id"], "upgrade_1")
+	assert_false(GameState.stats.has("junk_dumps"))
+	GameState.upgrades = saved
+
+
 func test_checklist_count_survives_a_reload() -> void:
 	var w: World = _world()
 	GameState.flags["tutorial_step"] = 1  # "Pick up trash: 0 / 8"
@@ -438,6 +602,1243 @@ class Lumi extends Patch:
 		pass
 
 
+func test_first_bay_and_hire_follow_a_stack_to_the_scale_after_an_optional_purchase(job: String = use_parameters(["bench2", "robot", "robot2"])) -> void:
+	var w := _world()
+	var lumi := Lumi.new()
+	w.add_child(lumi)
+	w.patch = lumi
+	w.depot = Node3D.new()
+	w.add_child(w.depot)
+	w.depot.position = Vector3.RIGHT * 12
+	w.fleet = autofree(SphereFleet.new())
+	var planet := PlanetCfg.current
+	PlanetCfg.current = "verdance"
+	Glim.set_found()
+	GameState.stats = {"hexes_cleaned": 1, "cubes_cashed": 8}
+	GameState.flags["signal_tower"] = 1
+	GameState.flags["bench_tier"] = 1 if job == "bench2" else 2
+	if job in ["robot", "robot2"]:
+		Research.grant("salvage_logic")
+	if job == "robot2":
+		var fleet := w.fleet as SphereFleet
+		fleet.crew = autofree(SphereCrew.new())
+		fleet.crew.units.append({"type": "scoopie", "role": "clean", "hub": 17})
+		GameState.stats["hexes_cleaned"] = 3
+	var chain: Array = Economy.read_json(Objectives.PATH)["objectives"]
+	var ob := _objectives(w, chain.filter(func(d: Dictionary) -> bool: return d.id == job))
+	var price := ob.step_price()
+	assert_gt(float(price.get("cubes", 0)), 0.0)
+	GameState.currencies["parts"] = BigNum.from_float(68)
+	GameState.currencies["cubes"] = BigNum.from_float(float(price.cubes) - 4.821)
+	var row := ob.bench_row()
+	assert_eq(ob.step_target(ob.current()).to, "hex")
+	assert_eq(Objectives.texts(ob.current())[1], tr("Incinerate bales at the scale for cubes."))
+	lumi.carried.append(autofree(JunkCube.new()))
+	assert_eq(Objectives.texts(ob.current())[1], tr("Carry your bale to the scale by the bin."))
+	lumi.carried.append(autofree(JunkCube.new()))
+	assert_eq(ob.current().get("_bay_action"), "sell")
+	assert_true(ObjectiveCard.why_stays(ob, ob.current()))
+	assert_eq(ob.guide_target(), w.depot.global_position)
+	assert_eq(ob.bench_row(), row)
+	assert_eq(ob.step_price(), price, "unpaid cargo does not count as cash")
+	lumi.carried.clear()
+	assert_eq(ob.step_target(ob.current()).to, "hex", "putting the stack down does not pay")
+	GameState.currencies["cubes"] = BigNum.from_float(float(price.cubes) + 4.551)
+	assert_false(ob.current().has("_bay_action"))
+	assert_eq(ob.step_target(ob.current()).to, "bench", "after the sale, return to the build or hire")
+	assert_eq(ob.bench_row(), row)
+	GameState.currencies["parts"] = BigNum.zero()
+	lumi.carried.append(autofree(JunkCube.new()))
+	assert_eq(ob.current().get("_bay_action"), "save", "more cube sales cannot pay the Parts bill")
+	PlanetCfg.current = planet
+
+
+class HireYard extends World:
+	var interactables := Interactables.new()
+
+	func try_interact(p: Patch) -> void:
+		interactables.try_use(p.global_position)
+
+
+class HireBay extends BotBay:
+	var opened := false
+
+	func open() -> void:
+		opened = true
+
+
+class HireVisitor extends Lumi:
+	func place_top_cube() -> void:
+		carried.pop_back() # Exercise input priority without animating the drop.
+
+
+func test_funded_first_scoopie_waits_for_empty_hands_before_marking_the_bay() -> void:
+	var planet := PlanetCfg.current
+	PlanetCfg.current = "verdance"
+	Glim.set_found()
+	Research.grant("salvage_logic")
+	GameState.flags["bench_tier"] = 2
+	GameState.stats["cubes_cashed"] = 8 # The ordinary scale lesson has ended.
+	var w := HireYard.new()
+	add_child_autofree(w)
+	w.add_child(w.interactables)
+	w.fleet = autofree(SphereFleet.new())
+	w.depot = Node3D.new()
+	w.add_child(w.depot)
+	w.depot.position = Vector3.LEFT * 12
+	var bay := HireBay.new()
+	w.add_child(bay)
+	bay.setup(w)
+	var lumi := HireVisitor.new()
+	w.add_child(lumi)
+	lumi.world = w
+	w.patch = lumi
+	lumi.position = bay.stand_point()
+	lumi.detector = autofree(PartDetector.new())
+	var controls := FeelProbe.FeelInput.new()
+	lumi.input = controls
+	var chain: Array = Economy.read_json(Objectives.PATH)["objectives"]
+	var ob := _objectives(w, chain.filter(func(d: Dictionary) -> bool: return d.id == "robot"))
+	var price := ob.step_price()
+	GameState.currencies = {"cubes": BigNum.from_float(price.cubes), "parts": BigNum.from_float(price.parts)}
+	var row := ob.bench_row()
+	lumi.carried.append(autofree(JunkCube.new()))
+	lumi.carried.append(autofree(JunkCube.new()))
+	assert_eq(ob.guide_target(), w.depot.global_position)
+	assert_eq(ob.bench_row(), row)
+	assert_eq(ob.step_price(), price)
+	controls.interact = true
+	lumi._handle_interact()
+	assert_false(bay.opened, "the button places a bale instead of opening the Bay")
+	assert_eq(lumi.carried.size(), 1)
+	assert_eq(Objectives.texts(ob.current())[1], tr("Carry your bale to the scale by the bin."))
+	assert_eq(ob.guide_target(), w.depot.global_position)
+	lumi.carried.clear()
+	assert_eq(ob.guide_target(), bay.stand_point())
+	assert_false(ob.current().has("_bay_action"))
+	controls.interact = true
+	lumi._handle_interact()
+	assert_true(bay.opened, "the same button can now open the marked Bay")
+	PlanetCfg.current = planet
+
+
+func test_workshop_only_suggests_salvage_that_can_actually_pay_parts() -> void:
+	var w := _world()
+	var lumi := Lumi.new()
+	w.add_child(lumi)
+	w.patch = lumi
+	w.hub = autofree(Hub.new())
+	w.hub.data = Economy.read_json("res://data/hub.json")
+	w.fleet = autofree(SphereFleet.new())
+	w.fleet.crew = autofree(SphereCrew.new())
+	w.fleet.crew.units.append({"mode": "to_depot", "role": "haul"})
+	var f := _field([Pace.SIZE_SMALL])
+	f.piece_type.append(Economy.junk_ids.find("metal"))
+	w.field = f
+	lumi.position = f.centers[0]
+	var o := _objectives(w, [{"id": "base2", "text": "Workshop", "type": "hub_level", "target": 2}])
+	GameState.currencies["parts"] = BigNum.zero()
+	GameState.currencies["cubes"] = BigNum.zero()
+	assert_string_contains(o.situation_hint(), "metal", "the crew sells bales, Lumi can salvage Parts")
+	w.fleet.crew.units[0]["mode"] = "idle"
+	assert_eq(o.situation_hint(), "")
+	GameState.currencies["cubes"] = BigNum.from_float(o.step_price()["cubes"])
+	assert_eq(o.situation_hint(), tr("Scoop up scrap metal for Parts."), "no credit for an idle hauler")
+	GameState.currencies["cubes"] = BigNum.zero()
+	w.fleet.crew.units[0]["mode"] = "to_bale"
+	f.locked[0] = true
+	assert_eq(o.situation_hint(), "")
+	f.locked.clear()
+	var rate: float = w.hub.data["materials"]["metal"]["per_unit"]
+	w.hub.data["materials"]["metal"]["per_unit"] = 0.0
+	assert_eq(o.situation_hint(), "")
+	w.hub.data["materials"]["metal"]["per_unit"] = rate
+	f.piece_alive[0] = 0
+	assert_eq(o.situation_hint(), "")
+	var det: PartDetector = autofree(PartDetector.new())
+	lumi.detector = det
+	det.patch = lumi
+	det.field = f
+	det.target = 0
+	det.strength = 0.9
+	f.part_found.append(0)
+	f.part_pos.append(lumi.position + Vector3.RIGHT * 4.0)
+	assert_eq(o.situation_hint(), "", "quiet detector during the checklist")
+	GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
+	det.strength = 0.49
+	assert_eq(o.situation_hint(), "", "no instruction for an invisible weak signal")
+	det.strength = 0.5
+	assert_string_contains(o.situation_hint(), Settings.glyph("interact"))
+	assert_eq(o.signal_part, 0)
+	lumi.prompt = "dig"
+	assert_eq(o.situation_hint(), "", "the prompt is already offering that action")
+	lumi.prompt = "pick_up"
+	assert_eq(o.situation_hint(), "", "the interaction button would pick up a bale")
+	assert_eq(o.signal_part, -1)
+	lumi.prompt = ""
+	f.part_found[0] = 1
+	assert_eq(o.situation_hint(), "", "no repeat dig after claiming a part")
+	f.part_found[0] = 0
+	GameState.currencies["parts"] = BigNum.from_float(o.step_price()["parts"])
+	GameState.currencies["cubes"] = BigNum.from_float(o.step_price()["cubes"])
+	assert_eq(o.situation_hint(), "")
+	assert_eq(o.signal_part, -1)
+	assert_eq(o.step_target(o.current())["to"], "bench")
+
+
+func _check_scan_bindings(juno: GlimDirector, o: Objectives) -> void:
+	var old_pad := Settings.last_input_pad
+	var old := InputMap.action_get_events("glim_scan")
+	var mouse := InputEventMouseButton.new()
+	mouse.button_index = MOUSE_BUTTON_MIDDLE
+	var trigger := InputEventJoypadMotion.new()
+	trigger.axis = JOY_AXIS_TRIGGER_LEFT
+	trigger.axis_value = 1.0
+	InputMap.action_erase_events("glim_scan")
+	assert_ne(juno.guide.next_cue(o).get("id", ""), "base2/metal", "never ask to tap an unbound control")
+	InputMap.action_add_event("glim_scan", mouse)
+	InputMap.action_add_event("glim_scan", trigger)
+	for pad: bool in [false, true]:
+		Settings.last_input_pad = pad
+		var button := PadGlyphs.event_name(trigger) if pad else Settings.event_label(mouse)
+		var tip := juno.guide.next_cue(o)
+		assert_eq(tip.get("id"), "base2/metal")
+		assert_string_contains(tip.get("text", ""), button)
+	InputMap.action_erase_events("glim_scan")
+	for ev: InputEvent in old:
+		InputMap.action_add_event("glim_scan", ev)
+	Settings.last_input_pad = old_pad
+
+
+class LandingFleet extends SphereFleet:
+	func here_hub() -> int:
+		return crew.hub_cell
+
+
+func test_manual_scan_marks_only_liftable_metal_while_saving_for_parts(job: String = use_parameters(["base2", "bench2", "haul", "hex10", "wend_repair"])) -> void:
+	var w := _world()
+	var lumi := Lumi.new()
+	w.add_child(lumi)
+	w.patch = lumi
+	w.hub = autofree(Hub.new())
+	w.hub.data = Economy.read_json("res://data/hub.json")
+	var f := _field([Pace.SIZE_SMALL, Pace.SIZE_LARGE, Pace.SIZE_SMALL, Pace.SIZE_SMALL])
+	f.centers[0] = Vector3.ZERO
+	f.axial_to_id[Vector2i.ZERO] = 0
+	f.hex_pieces[0] = PackedInt32Array([0, 1, 2])
+	f.hex_pieces[1].clear()
+	f.hex_pieces[2].clear()
+	var metal := Economy.junk_ids.find("metal")
+	for pid: int in 4:
+		f.piece_type.append(Economy.junk_ids.find("paper") if pid == 2 else metal)
+		if pid < 3:
+			f.piece_pos[pid] = Vector3.RIGHT * (pid + 1)
+			f.piece_hex[pid] = 0
+	w.field = f
+	var old := [GameState.upgrades, PlanetCfg.current]
+	GameState.upgrades = {}
+	PlanetCfg.current = "verdance"
+	GameState.currencies["parts"] = BigNum.zero()
+	GameState.currencies["cubes"] = BigNum.zero()
+	GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
+	GameState.flags["glim_guide"] = {"hello": true, "scan": true, "base2/save": true}
+	Glim.set_found()
+	GameState.flags["signal_tower"] = 1
+	var steps: Array = Economy.read_json(Objectives.PATH)["objectives"]
+	var o := _objectives(w, steps.filter(func(d: Dictionary) -> bool: return d.id == job))
+	w.objectives = o
+	var previous := Bellford.inst
+	if job in ["haul", "hex10"]:
+		GameState.flags["bench_tier"] = 2
+		Research.grant("salvage_logic")
+		w.fleet = autofree(LandingFleet.new())
+		w.fleet.crew = autofree(SphereCrew.new())
+		w.fleet.crew.hub_cell = 17
+		if job == "hex10":
+			GameState.stats["hexes_cleaned"] = 5
+			for i: int in 2:
+				w.fleet.crew.units.append({"hub": 17, "type": "scoopie", "role": "clean"})
+		assert_eq(o.parts_metal(), -1, "WREN has yet to send plans")
+		Research.unlock_story("haul_rig")
+	elif job == "bench2":
+		GameState.flags["bench_tier"] = 1
+		assert_eq(o.parts_metal(), -1, "still requires the first clean block")
+		GameState.stats["hexes_cleaned"] = 1
+	if job == "wend_repair":
+		var town: Bellford = autofree(Bellford.new())
+		Bellford.inst = town
+		town.geo = BellfordRiver.frame(Vector3.UP, 1840.0)
+		o.chain = [{"id": job, "type": "river", "bank": "repair"}]
+		GameState.currencies.parts = BigNum.from_float(town.cost().parts - 1)
+		assert_eq(o.situation_hint(), tr("Scoop up scrap metal for Parts."))
+	elif job == "hex10":
+		GameState.currencies.parts = BigNum.from_float(39)
+		assert_eq(o.parts_metal(), -1, "the optional hire still needs cubes")
+		GameState.currencies.cubes = BigNum.from_float(400)
+		assert_true(o.step_price().is_empty(), "the cleanup counter stays visible")
+		assert_true(o.current().has("_haul_price"))
+	elif job != "base2":
+		assert_eq(o.parts_metal(), -1, "the early purchases still need cubes")
+		var price := o.step_price()
+		assert_true(price.has("cubes") and price.has("parts"))
+		GameState.currencies["cubes"] = BigNum.from_float(price.get("cubes", 0))
+		GameState.currencies["parts"] = BigNum.from_float(34 if job == "bench2" else 27)
+		assert_true(Objectives.parts_only_short(o.step_price()))
+	var juno := GlimDirector.new()
+	juno.name = "GlimDirector"
+	juno.world = w
+	juno.bot = autofree(GlimBot.new())
+	juno.scan = GlimScan.new()
+	juno.scan.field = f
+	juno.scan.world = w
+	w.add_child(juno)
+	w.add_child(juno.scan)
+	juno.set_process(false)
+	juno.scan.set_process(false)
+	var half := lumi.capacity() * 0.5
+	lumi.compartment.add("paper", half)
+	lumi.compartment.reserve(half)
+	assert_false(juno.parts_scan_ready(o), "incoming pieces already fill the chest")
+	assert_ne(juno.guide.next_cue(o).get("id", ""), "base2/metal")
+	assert_eq(juno.do_scan(), 3)
+	assert_eq(juno.scan._metal.count(1), 0)
+	for frame: int in 100:
+		juno.scan._process(0.1)
+		if not juno.scan.active():
+			break
+	juno._cooldown = 0.0
+	lumi.compartment.pending = 0.0
+	assert_true(juno.parts_scan_ready(o), "a half-full chest can still pick up metal")
+	_check_scan_bindings(juno, o)
+	var cue := juno.guide.next_cue(o)
+	assert_eq(cue.get("id"), "base2/metal", "a general saving tip does not preempt the active option")
+	assert_string_contains(cue.get("text", ""), Settings.glyph("glim_scan"))
+	GameState.flags["glim_guide"]["base2/metal"] = true
+	assert_ne(juno.guide.next_cue(o).get("id", ""), "base2/metal", "one introduction is enough")
+	if job == "base2":
+		assert_true(juno.guide.next_cue(o).is_empty())
+	GameState.flags["glim_guide"].erase("base2/metal")
+	assert_eq(o.step_target(o.current()).to, "hex")
+	juno._cooldown = 1.0
+	assert_false(juno.parts_scan_ready(o))
+	juno._cooldown = 0.0
+	f.locked[0] = true
+	assert_false(juno.parts_scan_ready(o), "metal in a different block is outside the first scanner")
+	f.locked.clear()
+	f.piece_alive[0] = 0
+	assert_false(juno.parts_scan_ready(o), "the only metal left here is too large")
+	f.piece_alive[0] = 1
+	var detector: PartDetector = autofree(PartDetector.new())
+	detector.patch = lumi
+	detector.field = f
+	lumi.detector = detector
+	detector.target = 0
+	detector.strength = 0.9
+	f.part_found.append(0)
+	f.part_pos.append(Vector3.RIGHT)
+	assert_false(juno.parts_scan_ready(o), "a buried part takes precedence")
+	GameState.flags["signal_explained"] = true
+	if job == "base2":
+		assert_true(juno.guide.next_cue(o).is_empty(), "leave the lamp and dig prompt clear")
+	else:
+		assert_string_contains(juno.guide.next_cue(o).get("text", ""), "dig")
+	lumi.prompt = "pick_up"
+	assert_false(juno.parts_scan_ready(o), "a bale on top of buried Parts does not override this")
+	lumi.prompt = ""
+	f.part_found[0] = 1
+	assert_true(juno.parts_scan_ready(o))
+	var before := GameState.get_currency("parts").to_float()
+	assert_eq(juno.do_scan(), 3)
+	assert_eq(juno.scan._metal, PackedByteArray([1, 0, 0]))
+	assert_eq(juno.scan.last_big, 1)
+	for tick: int in 10:
+		juno.scan._process(0.1)
+	assert_eq(juno.scan._mm.visible_instance_count, 4, "one diamond plus the heavy and ordinary chevrons")
+	f.piece_alive[0] = 0
+	juno.scan._process(0.1)
+	assert_eq(juno.scan._mm.visible_instance_count, 2, "both halves leave with the collected piece")
+	f.piece_alive[0] = 1
+	assert_eq(juno.do_scan(false), 3)
+	assert_eq(juno.scan._metal.count(1), 0, "an automatic scan keeps ordinary marks")
+	assert_eq(GameState.get_currency("parts").to_float(), before, "only scooping the piece earns Parts")
+	GameState.currencies["parts"] = w.fleet.build_parts("haulbug") if job == "hex10" else BigNum.from_float(o.step_price().parts)
+	assert_eq(juno.do_scan(), 3)
+	assert_eq(juno.scan._metal.count(1), 0, "stop as soon as the Parts are covered")
+	Bellford.inst = previous
+	GameState.upgrades = old[0]
+	PlanetCfg.current = old[1]
+
+
+func test_workshop_scan_keeps_the_piece_budget_in_a_dense_block() -> void:
+	var size := GlimScan.MAX_MARKERS + 1
+	var sizes := []
+	sizes.resize(size)
+	sizes.fill(Pace.SIZE_SMALL)
+	var f := _field(sizes)
+	f.hex_pieces[0] = PackedInt32Array(range(size))
+	f.piece_pos.fill(Vector3.RIGHT)
+	f.piece_type.resize(size)
+	f.piece_type.fill(0)
+	f.piece_type[-1] = 1
+	var scan := GlimScan.new()
+	scan.field = f
+	add_child_autofree(scan)
+	var block: Array[int] = [0]
+	assert_false(scan.can_mark_metal(block, 1), "never suggest metal beyond the marker budget")
+	f.piece_alive[0] = 0
+	assert_true(scan.can_mark_metal(block, 1), "a pickup makes room for the final piece")
+	f.piece_type.fill(1)
+	assert_eq(scan.pulse(Vector3.ZERO, block, 1), GlimScan.MAX_MARKERS)
+	for tick: int in 5:
+		scan._process(0.1)
+	assert_eq(scan._mm.visible_instance_count, GlimScan.MAX_MARKERS * 2, "both halves of every diamond fit")
+
+
+func test_detector_bearing_is_relative_to_the_camera_and_local_ground() -> void:
+	assert_eq(HUD.part_bearing(Vector3.FORWARD, Vector3.UP, Vector3.RIGHT), Vector2.UP)
+	assert_eq(HUD.part_bearing(Vector3.BACK, Vector3.UP, Vector3.RIGHT), Vector2.DOWN)
+	assert_eq(HUD.part_bearing(Vector3.BACK, Vector3.UP, Vector3.BACK), Vector2.RIGHT)
+	assert_eq(HUD.part_bearing(Vector3.LEFT, Vector3.DOWN, Vector3.RIGHT), Vector2.LEFT)
+	assert_eq(HUD.part_bearing(Vector3.UP, Vector3.RIGHT, Vector3.BACK), Vector2.DOWN)
+	assert_eq(HUD.part_bearing(Vector3.UP, Vector3.UP, Vector3.RIGHT), Vector2.ZERO)
+
+
+func test_each_base_name_appears_once_even_when_the_minimal_hud_fades() -> void:
+	var w := _world()
+	w.field = _field([1])
+	w.field.hex_hub[0] = 1
+	var lumi := Lumi.new()
+	w.add_child(lumi)
+	lumi._focus_hex = 0
+	var hud := HUD.new()
+	hud.process_mode = Node.PROCESS_MODE_DISABLED
+	hud.patch = lumi
+	w.add_child(hud)
+	hud.world = w
+	var entries := HubPlan.entries("verdance")
+	for i: int in HubPlan.main_total("verdance"):
+		w.district_name = HubPlan.hub_name("verdance", int(entries[i]["site"]))
+		var here := w.district_name.to_upper()
+		hud._set_row(hud._field_label, hud._field_value, tr("%s   %d%% CLEAN") % [here, 2])
+		hud._district_card.visible = true
+		hud._district_card.modulate.a = 1.0
+		for minimal: bool in [false, true]:
+			hud._update_context(1.0, minimal)
+			assert_eq(hud._context.text, "", "%s is already shown in the corner" % here)
+		hud._district_card.modulate.a = 0.0
+		hud._update_context(1.0, true)
+		assert_eq(hud._context.text, tr("%s  BASE") % here)
+		assert_gt(hud._context.modulate.a, 0.1)
+	hud._district_card.modulate.a = 1.0
+	hud._field_label.text = "VERDANCE"
+	assert_ne(hud._ground_line(), "", "a planet alone cannot identify the base")
+	w.field.hex_hub[0] = 0
+	assert_eq(hud._ground_line(), tr("HEX  %d%% CLEAN") % 0, "keep the working hex readout")
+
+
+func test_cleaning_and_regrowth_share_the_dock_and_yield_to_a_part_signal() -> void:
+	var was := AutoGrow.force
+	AutoGrow.force = 1
+	var w := _world()
+	w.field = _field([1])
+	w.field.hex_left[0] = 0.25
+	w.hex_levels = autofree(HexLevels.new())
+	w.hex_levels.cfg = Economy.read_json("res://data/hex_levels.json")
+	var lumi := Lumi.new()
+	w.add_child(lumi)
+	lumi._focus_hex = 0
+	var hud := HUD.new()
+	hud.process_mode = Node.PROCESS_MODE_DISABLED
+	hud.patch = lumi
+	w.add_child(hud)
+	hud.world = w
+	hud._update_context(1.0, false)
+	assert_eq(hud.hotbar.ground_status, tr("HEX  %d%% CLEAN") % 75)
+	w.field.hex_left[0] = 1.0
+	hud._update_context(1.0, true)
+	assert_eq(hud.hotbar.ground_status, tr("HEX  %d%% CLEAN") % 0)
+	assert_false(hud.hotbar.ground_clean)
+	assert_eq(hud._context.text, "", "no second text above the dock")
+	w.field.hex_clean[0] = 1
+	w.hex_levels.levels[0] = 3
+	w.hex_levels._ring_n[0] = 12
+	hud._update_context(1.0, true)
+	assert_eq(hud.hotbar.ground_status, tr("Blooming"))
+	assert_true(hud.hotbar.ground_clean)
+	assert_eq(hud._short_level(0), tr("HEX  %s") % tr("Blooming").to_upper())
+	hud._signal_text = "Part"
+	hud._signal_strength = 1.0
+	hud._update_context(1.0, false)
+	assert_eq(hud._context.text, "Part")
+	assert_eq(hud.hotbar.ground_status, "")
+	AutoGrow.force = was
+
+
+func test_a_passive_part_yields_to_salvage_but_a_needed_or_identified_part_stays() -> void:
+	var upgrades := GameState.upgrades
+	var was := AutoGrow.force
+	AutoGrow.force = 1
+	GameState.upgrades = {}
+	GameState.currencies["parts"] = BigNum.zero()
+	GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
+	var w := _world()
+	w.field = _field([1])
+	w.field.hex_left[0] = 0.75
+	var lumi := Lumi.new()
+	w.add_child(lumi)
+	lumi._focus_hex = 0
+	var det := PartDetector.new()
+	det.process_mode = Node.PROCESS_MODE_DISABLED
+	det.patch = lumi
+	det.field = w.field
+	lumi.add_child(det)
+	lumi.detector = det
+	w.field.part_pos.append(Vector3.RIGHT * (0.385 * det.range_m()))
+	w.field.part_found.append(0)
+	w.field.part_rarity.append(0)
+	var hud := HUD.new()
+	hud.process_mode = Node.PROCESS_MODE_DISABLED
+	hud.patch = lumi
+	w.add_child(hud)
+	hud.world = w
+	var card := hud.goals.objective
+	card.objectives = _objectives(w, [])
+	card._price = {"cubes": 80.0}
+	det.readout_changed.connect(hud._on_signal)
+	det._process(0.25)
+	var lead := tr("BURIED PART  ·  SIGNAL %d%%") % 61
+	hud._update_context(0.5, true)
+	assert_eq(hud._context.text, lead)
+	assert_eq(hud._context.get_theme_color("font_color"), Hotbar.CYAN)
+	lumi.compartment.reserve(3.0)
+	hud._update_context(0.5, true)
+	assert_eq(hud.hotbar.ground_status, tr("HEX  %d%% CLEAN") % 25, "keep cleaning progress while scooping")
+	lumi.compartment.add("metal", 3.0)
+	w.field.hex_hub[0] = 1
+	w.district_name = "Landing Yard"
+	hud._district_card.visible = false
+	hud._update_context(0.5, true)
+	assert_eq(hud._context.text, "", "keep the bin run clear of both the signal and the base name")
+	assert_true(PartDetector.strong_signal(lumi), "the lamp and detector keep working")
+	hud._update_context(0.5, false)
+	assert_eq(hud._context.text, lead, "the full HUD keeps the reading")
+	card._price = {"cubes": 80.0, "parts": 2.0}
+	hud._update_context(0.5, true)
+	assert_eq(hud._context.text, lead)
+	assert_eq(hud._context.get_theme_color("font_color"), UITheme.GOLD)
+	GameState.currencies["parts"] = BigNum.from_float(2.0)
+	hud._update_context(0.5, true)
+	assert_eq(hud._context.text, "", "only cubes are missing now")
+	GameState.upgrades = {"baler": 1}
+	hud._update_context(0.5, true)
+	assert_eq(hud._context.text, lead, "a partial load after the Baler needn't hide finds")
+	lumi._scoop_busy = 0.3
+	hud._update_context(0.1, true)
+	assert_eq(hud._context.text, "")
+	card.objectives.signal_part = 0
+	hud._update_context(0.1, true)
+	assert_eq(hud._context.text, lead, "a live direction still shows its target")
+	card.objectives.signal_part = -1
+	lumi._scoop_busy = 0.0
+	lumi._cubing = 0.2
+	hud._update_context(0.1, true)
+	assert_eq(hud._context.text, "", "keep the press clear")
+	lumi._cubing = 0.0
+	lumi.prompt = "pick_up"
+	hud._update_context(0.1, true)
+	assert_eq(hud._context.text, "", "the next button press picks up a bale")
+	lumi.prompt = ""
+	lumi._scoop_busy = 0.3
+	w.field.part_pos[0] = Vector3.RIGHT * 3.5
+	det._process(0.1)
+	hud._update_context(0.1, true)
+	assert_string_contains(hud._context.text, "3.5 m")
+	assert_true(hud._finder.visible)
+	assert_eq(hud._find_ink, UITheme.rarity_color(0))
+	assert_gt(hud._context.get_theme_color("font_color").get_luminance(), UITheme.rarity_color(0).get_luminance())
+	assert_almost_eq(hud._find_fill, det.strength, 0.005)
+	hud._on_signal("", Color.WHITE, 0.0)
+	hud._update_context(0.25, true)
+	assert_false(hud._finder.visible, "ground names never inherit the detector")
+	GameState.upgrades = upgrades
+	AutoGrow.force = was
+
+
+func test_720p_part_readout_shares_space_with_radio_and_only_guides_a_persistent_signal() -> void:
+	var view := SubViewport.new()
+	view.size = Vector2i(1280, 720)
+	add_child_autofree(view)
+	var camera := Camera3D.new()
+	view.add_child(camera)
+	camera.make_current()
+	var lumi := Lumi.new()
+	view.add_child(lumi)
+	var det := PartDetector.new()
+	det.patch = lumi
+	det.field = HexField.new()
+	det.field.part_pos.append(Vector3.RIGHT * 4.0)
+	det.field.part_found.append(0)
+	det.field.part_rarity.append(0)
+	det.process_mode = Node.PROCESS_MODE_DISABLED
+	lumi.add_child(det)
+	lumi.detector = det
+	GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
+	var hud := HUD.new()
+	hud.process_mode = Node.PROCESS_MODE_DISABLED
+	hud.patch = lumi
+	view.add_child(hud)
+	var ob: Objectives = autofree(Objectives.new())
+	hud.goals.objective.objectives = ob
+	ob.signal_part = 0
+	var speech := Subtitles.new()
+	speech.process_mode = Node.PROCESS_MODE_DISABLED
+	view.add_child(speech)
+	await get_tree().process_frame
+	det.readout_changed.connect(hud._on_signal)
+	det._process(0.25)
+	assert_true(PartDetector.strong_signal(lumi))
+	# The occupied regions in the 720p play view, with both WREN and music.
+	speech._phase = 2
+	speech._cur = {"text": "Watch your red lamp."}
+	var bubble := speech.pill()
+	bubble.visible = true
+	bubble.modulate.a = 1.0
+	var canvas := Vector2(view.size)
+	bubble.size = Vector2(Subtitles.radio_width(canvas.x), 72)
+	hud.now_playing.visible = true
+	var deck := preload("res://ui/now_playing.gd").placement(canvas)
+	hud.now_playing.size = deck.size
+	hud.now_playing.global_position = deck.position
+	bubble.global_position = Subtitles.message_with_music(canvas, Subtitles.radio_origin(canvas, bubble.size), bubble.size, deck)
+	hud._update_context(4.5, true)
+	assert_false(hud._context.get_global_rect().intersects(bubble.get_global_rect()))
+	assert_gt(hud._context.modulate.a, 0.9, "the explanation and the actual signal can be seen together")
+	assert_eq(hud._bearing, Vector2.ZERO)
+	# The same signal was competing with the time-sensitive Perfect cue
+	# in the first sale. The lamp stays real and the bearing clock waits.
+	var upgrades := GameState.upgrades
+	GameState.upgrades = {"baler": 1}
+	lumi.input = PlayerInput.new()
+	lumi.compartment.add("metal", lumi.capacity() * 0.94)
+	hud.hotbar.set_hopper(lumi.compartment.fill, lumi.capacity())
+	hud.hotbar._perfect_age = 0.0
+	hud._refresh_prompt()
+	hud.hotbar._process(0.016)
+	assert_true(hud.hotbar.press_on_screen())
+	hud._update_context(0.55, true)
+	assert_eq(hud._context.modulate.a, 0.0)
+	assert_eq(hud._tracking_s, 4.5)
+	assert_true(PartDetector.strong_signal(lumi))
+	# The key and check borrow the interaction line while the radio hides the dock.
+	hud._refresh_prompt()
+	hud.hotbar._process(0.016)
+	var prompt := hud.hotbar.press_prompt
+	assert_eq(prompt.text, "")
+	assert_true(hud.hotbar.press_on_screen())
+	var bounds := prompt.get_global_rect()
+	assert_false(bounds.intersects(bubble.get_global_rect()))
+	assert_has(hud.guide_panels(), bounds, "keep sale receipts and mission badges off the timed press")
+	var frame := Rect2(Vector2.ZERO, canvas).grow(-Waypoint.EDGE_INSET)
+	var badge := Waypoint.Badge.clear_position(bounds.get_center(), frame, hud.guide_panels())
+	assert_true(badge.is_finite())
+	assert_false(bounds.grow(Waypoint.EDGE_INSET).has_point(badge))
+	hud.now_playing.global_position = bounds.get_center() - deck.size * 0.5
+	hud.hotbar._process(0.016)
+	assert_false(prompt.press_painter.is_valid(), "keep the timed key clear of the music controls")
+	hud.now_playing.global_position = deck.position
+	hud.hotbar._process(0.016)
+	assert_true(hud.hotbar.press_on_screen())
+	for kind: String in [tr("E   Open the workbench"), "dig"]:
+		lumi.prompt = kind
+		hud._refresh_prompt()
+		hud.hotbar._process(0.016)
+		assert_false(prompt.press_painter.is_valid(), "the interaction takes priority")
+		assert_eq(prompt.text, hud._prompt_text(kind))
+		assert_has(hud.guide_panels(), prompt.get_global_rect())
+		hud.hotbar._process(1.1)
+		assert_false(hud.hotbar.press_on_screen())
+	lumi.prompt = ""
+	hud._refresh_prompt()
+	hud.hotbar._process(0.016)
+	assert_true(hud.hotbar.press_on_screen(), "the same load still has visible cue time left")
+	hud.hotbar._process(1.01)
+	assert_false(hud.hotbar.press_on_screen(), "one visible second is enough")
+	lumi.compartment.take_all()
+	hud.hotbar.set_hopper(0, lumi.capacity())
+	hud.hotbar._process(0.016)
+	assert_false(hud.guide_panels().has(prompt.get_global_rect()), "a free prompt line releases its space")
+	hud._update_context(0.6, true)
+	assert_gt(hud._context.modulate.a, 0.9)
+	assert_eq(hud._bearing, Vector2.RIGHT)
+	GameState.upgrades = upgrades
+	det.field.part_pos[0] = Vector3.RIGHT
+	hud._update_context(0.2, true)
+	assert_eq(hud._bearing, Vector2.ZERO, "the dig prompt takes over")
+	hud._prompt.text = "Dig"
+	hud._update_context(0.2, true)
+	assert_eq(hud._context.modulate.a, 0.0, "just one action cue during dialogue")
+	hud._prompt.text = ""
+	det.field.part_pos[0] = Vector3.RIGHT * 4.0
+	ob.signal_part = -1
+	hud._update_context(6.0, true)
+	assert_eq(hud._bearing, Vector2.ZERO, "no directed dig once the bill is covered")
+	bubble.global_position = hud._context.global_position
+	hud._update_context(0.1, true)
+	assert_eq(hud._context.modulate.a, 0.0, "no signal over wider subtitles")
+	bubble.visible = false
+	hud.now_playing.global_position = hud._context.global_position
+	hud._update_context(0.1, true)
+	assert_eq(hud._context.modulate.a, 0.0, "no signal over a raised music control")
+
+
+func test_local_and_field_salvage_each_count_once_towards_streak() -> void:
+	var w := _world()
+	w.events = autofree(WorldEvents.new())
+	w.events.streak = Streak.new()
+	var lumi := Lumi.new()
+	lumi.world = w
+	w.add_child(lumi)
+	lumi._reserve_piece(0.5)
+	lumi._reserve_piece(1.0, 42)
+	assert_eq(lumi.compartment.pending, 1.5)
+	assert_eq(w.events.streak.points, 2.0)
+
+
+func test_quay_save_marks_the_piece_swept_only_when_it_reaches_the_chest() -> void:
+	const Quay = preload("res://planet/sites/quay_salvage.gd")
+	var swept := {}
+	for id: int in range(1, Quay.SCRAPS.size()):
+		swept[str(id)] = true
+	GameState.flags[Quay.SWEPT] = swept
+	var w := World.new()
+	add_child_autofree(w)
+	var deck := Quay.new()
+	w.add_child(deck)
+	assert_true(deck.is_in_group("local_salvage"))
+	var lumi := Patch.new()
+	lumi.world = w
+	w.add_child(lumi)
+	lumi.set_physics_process(false)
+	var row: Array = Quay.SCRAPS[0]
+	lumi.position = Vector3(row[1], 0.0, row[2] + Patch.SCOOP_AHEAD + 0.2)
+	assert_true(lumi._take_local_salvage())
+	assert_false(deck.is_in_group("local_salvage"), "a cleared deck leaves the targeting path")
+	var volume := lumi.compartment.pending
+	assert_gt(volume, 0.0)
+	assert_false(lumi._take_local_salvage(), "a second beam cannot take the same piece")
+	assert_eq(lumi.to_dict()["compartment"]["fill"], 0.0)
+	assert_false(swept.has("0"), "reloading mid-flight puts the piece back on the deck")
+	await get_tree().create_timer(0.6, false).timeout
+	assert_eq(lumi.to_dict()["compartment"]["fill"], volume)
+	assert_true(swept.has("0"), "a saved chestful cannot also respawn on the deck")
+	var restored := Quay.new()
+	w.add_child(restored)
+	assert_false(restored.is_in_group("local_salvage"), "a cleared deck stays out on Continue")
+
+
+func test_quay_pickups_before_bench_repair_count_towards_checklist() -> void:
+	var w := _world()
+	var t := Tutorial.new()
+	t.world = w
+	w.add_child(t)
+	for i: int in 3:
+		EventBus.junk_scooped.emit("metal", Vector3.ZERO)
+	assert_eq(t.step_id(), "repair")
+	t._advance()
+	assert_eq(t.step_progress()[1], "3 / 8")
+	assert_eq(GameState.flags["tutorial_count"], 3)
+	for i: int in 5:
+		EventBus.junk_scooped.emit("metal", Vector3.ZERO)
+	assert_eq(t.step_id(), "dump")
+
+
+func test_full_chest_at_bench_repair_goes_straight_to_bin() -> void:
+	var w := _world()
+	var lumi := Lumi.new()
+	w.add_child(lumi)
+	w.patch = lumi
+	lumi.compartment.fill = lumi.capacity()
+	var t := Tutorial.new()
+	t.world = w
+	w.add_child(t)
+	t._advance()
+	assert_eq(t.step_id(), "dump")
+	assert_eq(GameState.flags["tutorial_count"], 0)
+
+
+func test_juno_lights_a_stable_sweep_in_the_outline_without_moving_the_sky_beacon() -> void:
+	var w := _world()
+	var lumi := Lumi.new()
+	w.add_child(lumi)
+	w.patch = lumi
+	var f := _field([Pace.SIZE_SMALL, Pace.SIZE_SMALL])
+	w.field = f
+	f.piece_pos[0] = Vector3(16.0, 0.2, -0.3)
+	f.piece_pos[1] = Vector3(12.0, 0.0, 0.0)  # closer, but it belongs to another block
+	for pos: Vector3 in [Vector3(16.0, 0.4, 0.3), Vector3(22.0, 0.1, 0.0), Vector3(16.0, 0.2, 2.0)]:
+		f.hex_pieces[0].append(f.piece_pos.size())
+		f.piece_pos.append(pos)
+		f.piece_hex.append(0)
+		f.piece_alive.append(1)
+		f.piece_size.append(Pace.SIZE_SMALL)
+		f.piece_vol.append(1.0)
+	Glim.set_found()
+	var o := _objectives(w, [{"id": "hex", "type": "stat", "key": "hexes_cleaned", "target": 1}])
+	o.target_hex = 0
+	assert_eq(o.guide_target(), f.hex_center(0), "from afar Juno keeps the mission's location")
+	lumi.position = Vector3.RIGHT * 10.0
+	assert_null(o.waypoint_target(), "a local gesture never creates a mission beacon on loose trash")
+	var sweep := Vector3.RIGHT * 16.0
+	assert_eq(o.guide_target(), sweep, "point at ground between two pieces, away from the empty centre")
+	f.piece_alive[0] = 0
+	lumi.position = Vector3.RIGHT * 25.0
+	lumi.rotate_y(PI)
+	assert_eq(o.guide_target(), sweep, "turning and removing one piece keep the gesture steady")
+	f.piece_alive[2] = 0
+	assert_eq(o.guide_target(), Vector3.RIGHT * 22.0, "work here is done, choose the next patch")
+	f.piece_alive[3] = 0
+	assert_eq(o.guide_target(), Vector3(16.0, 0.0, 2.0), "the last piece is still easy to find")
+	f.piece_alive[4] = 0
+	assert_null(o.guide_target(), "nothing to shine at before the field announces the clear")
+	assert_null(o.waypoint_target())
+
+
+class SweepYard extends Node3D:
+	var field: SphereField
+	var patch: Node3D
+
+
+func test_juno_sweep_stays_on_liftable_open_ground_inside_the_actual_cell() -> void:
+	var yard := SweepYard.new()
+	add_child_autofree(yard)
+	yard.patch = Node3D.new()
+	yard.add_child(yard.patch)
+	var grid := SphereGrid.for_hex_size(3, 10.0)
+	var terrain := SphereTerrain.new(grid)
+	terrain.reserve_site(0, 10.0, 1.0)
+	var f := SphereField.new(grid, terrain, SphereCells.new(grid.cell_count()))
+	yard.field = f
+	var centre := f.hex_center(0)
+	var east := SphereGrid.frame(centre).x
+	yard.patch.position = centre - east * 3.0
+	for pos: Vector3 in [centre, centre - east * 3.0, centre + east * 4.0, f.hex_center(1)]:
+		var pid := f._add_piece(0, pos.normalized(), Basis.IDENTITY, 0.35, 0, "", 0, 0.5, 1.0, 0.0)
+		f.hex_pieces[0].append(pid)
+	f.piece_size[1] = Pace.SIZE_LARGE
+	var wall := StaticBody3D.new()
+	var shape := CollisionShape3D.new()
+	shape.shape = BoxShape3D.new()
+	wall.add_child(shape)
+	yard.add_child(wall)
+	wall.position = centre + centre.normalized() * TargetReach.PROBE_Y
+	await get_tree().physics_frame
+	var upgrades := GameState.upgrades
+	GameState.upgrades = {}
+	var sweep := preload("res://systems/glim/glim_sweep.gd").new()
+	var aim: Variant = sweep.point(yard, 0)
+	assert_true(aim is Vector3)
+	if aim is Vector3:
+		assert_eq(f.hex_at_exact(aim), 0)
+		assert_lt(aim.distance_to(terrain.ground(f.piece_pos[2])), 0.05, "open ground, below the liftable piece")
+	f.piece_alive[2] = 0
+	assert_null(sweep.point(yard, 0), "no gesture at a wall, a heavy object, or scrap dragged over the line")
+	GameState.upgrades = upgrades
+
+
+func test_pressing_in_the_field_keeps_juno_and_the_marker_on_the_block() -> void:
+	var saved := GameState.upgrades
+	var heavy_at := Pace.heavy_at
+	GameState.upgrades = {}
+	Pace.heavy_at = 0
+	var w := _world()
+	w.depot = Node3D.new()
+	w.add_child(w.depot)
+	w.depot.position = Vector3.LEFT * 235.0
+	var lumi := Lumi.new()
+	w.add_child(lumi)
+	w.patch = lumi
+	w.field = _field([Pace.SIZE_SMALL])
+	Glim.set_found()
+	var o := _objectives(w, [{"id": "hex10", "type": "stat", "key": "hexes_cleaned", "target": 10}])
+	o.target_hex = 0
+	o._was_full = true
+	lumi.compartment.fill = lumi.capacity()
+	assert_true(o.is_lost())
+	o.situation = o.situation_hint()
+	assert_eq(o.situation_to, "bin")
+	assert_eq(o.guide_target(), w.depot.global_position, "loose trash still goes to the bin")
+	GameState.upgrades[Pace.UP_BALER] = 1
+	o.situation = o.situation_hint()
+	assert_string_contains(o.situation, Settings.glyph("cube"))
+	assert_false(o.needs_home())
+	assert_eq(o.waypoint_target(), w.field.hex_center(0))
+	assert_eq(o.guide_target(), w.field.hex_center(0))
+	lumi.compartment.fill = 0.0
+	lumi.carried.append(autofree(JunkCube.new()))
+	o.situation = o.situation_hint()
+	assert_true(o.needs_home())
+	assert_eq(o.guide_target(), w.depot.global_position, "a bale in hand still goes to the scale")
+	Pace.heavy_at = heavy_at
+	GameState.upgrades = saved
+
+
+class ScaleWorld extends World:
+	var outposts: Outposts
+	var orbit: SliceOrbit
+
+
+class GantryYard extends FarYard:
+	func site() -> int:
+		return 7
+	func bin_point() -> Variant:
+		return depot(7).bin_world()
+
+
+func _open_scale(parent: Node, lumi: Patch) -> Depot:
+	var pad := Depot.new()
+	pad.bare = true
+	pad.patch = lumi
+	parent.add_child(pad)
+	return pad
+
+
+func test_a_bale_can_go_to_the_nearby_paid_scale_but_loose_trash_cannot(site: int = use_parameters([0, 7])) -> void:
+	var saved := GameState.upgrades
+	var heavy_at := Pace.heavy_at
+	GameState.upgrades = {}
+	Pace.heavy_at = 0
+	Glim.set_found()
+	GameState.stats["cubes_cashed"] = 8
+	var w: ScaleWorld = add_child_autofree(ScaleWorld.new())
+	var lumi := Lumi.new()
+	w.add_child(lumi)
+	w.patch = lumi
+	lumi.position = Vector3.RIGHT * 150
+	var center := _open_scale(w, lumi)
+	w.depot = center
+	if site > 0:
+		w.orbit = autofree(SliceOrbit.new())
+		w.orbit.sites = OrbitSites.new()
+		w.orbit.sites.process_mode = Node.PROCESS_MODE_DISABLED
+		w.add_child(w.orbit.sites)
+		var yard := GantryYard.new()
+		yard.name = "FarYard"
+		yard._depots[site] = center
+		w.orbit.sites.add_child(yard)
+		# A stale home pad must not win the comparison in another town.
+		w.depot = _open_scale(w, lumi)
+		w.depot.position = lumi.position
+	w.outposts = Outposts.new()
+	w.outposts.hub_index = site
+	w.add_child(w.outposts)
+	var post := Outpost.new()
+	w.outposts.add_child(post)
+	w.outposts.items.append(post)
+	post.position = Vector3.RIGHT * 158
+	post.level = 1
+	post.scale_depot = _open_scale(post, lumi)
+	post.scale_depot.position = Outpost.PAD
+	var o := _objectives(w, [{"id": "hex10", "type": "stat", "key": "hexes_cleaned", "target": 10}])
+	lumi.carried.append(autofree(JunkCube.new()))
+	o.situation = o.situation_hint()
+	assert_eq(o.situation, tr("Walk onto the outpost scale to incinerate."))
+	assert_eq(o.waypoint_target(), post.scale_depot.global_position)
+	assert_eq(o.guide_target(), post.scale_depot.global_position)
+	post.busy = true
+	assert_eq(o.waypoint_target(), center.global_position, "closed during repair")
+	post.busy = false
+	post.level = 0
+	assert_eq(o.waypoint_target(), center.global_position, "unpaid ruin")
+	post.level = 1
+	post.hide()
+	assert_eq(o.waypoint_target(), center.global_position, "inactive town")
+	post.show()
+	post.scale_depot.set_physics_process(false)
+	assert_eq(o.waypoint_target(), center.global_position, "no sales while parked")
+	post.scale_depot.set_physics_process(true)
+	w.outposts.hub_index += 1
+	assert_eq(o.waypoint_target(), center.global_position, "do not borrow a pad on a hub change")
+	w.outposts.hub_index = site
+	lumi.position = Vector3.RIGHT * 10
+	assert_eq(o.waypoint_target(), center.global_position, "the yard is closer")
+	lumi.position = Vector3.RIGHT * 150
+	lumi.carried.clear()
+	lumi.compartment.fill = lumi.capacity()
+	o._was_full = true
+	o.situation = o.situation_hint()
+	assert_eq(o.situation_to, "bin")
+	assert_eq(o.guide_target(), center.bin_world(), "a field scale only accepts bales")
+	if site == 0:
+		# A nearer point across the Wend would still require the bridge.
+		var previous := Bellford.inst
+		var town: Bellford = autofree(Bellford.new())
+		Bellford.inst = town
+		town.geo = BellfordRiver.frame(Vector3.UP, 1840.0)
+		town.geo.merge({"T": Vector2.DOWN, "N": Vector2.RIGHT, "D": 200.0, "A": 0.0, "L": 1.0})
+		center.position = Vector3.UP * 1840.0
+		lumi.position = BellfordRiver.to_dir(town.geo, Vector2(170, 100)) * 1840.0
+		lumi.carried.append(autofree(JunkCube.new()))
+		post.position = BellfordRiver.to_dir(town.geo, Vector2(230, 100)) * 1840.0
+		assert_null(Outposts.nearer_player_scale(w, null))
+		post.position = BellfordRiver.to_dir(town.geo, Vector2(150, 100)) * 1840.0
+		assert_eq(Outposts.nearer_player_scale(w, null), post.scale_depot)
+		Bellford.inst = previous
+	Pace.heavy_at = heavy_at
+	GameState.upgrades = saved
+
+
+class DepotWorld extends World:
+	func bench_pos() -> Vector3:
+		return Vector3(4, 0, 3)
+
+
+func test_leaving_for_the_first_glowing_hex_defers_only_the_incidental_bench_label() -> void:
+	var mode := Settings.hud_mode
+	Settings.hud_mode = Settings.HudMode.MINIMAL
+	var w: DepotWorld = add_child_autofree(DepotWorld.new())
+	var lumi := Lumi.new()
+	w.add_child(lumi)
+	w.patch = lumi
+	w.objectives = _objectives(w, [{"id": "hex"}, {"id": "bench2"}])
+	w.objectives.target_hex = 0
+	var hud := HUD.new()
+	hud.process_mode = Node.PROCESS_MODE_DISABLED
+	hud.patch = lumi
+	w.add_child(hud)
+	hud.world = w
+	var radio := Subtitles.new()
+	radio.process_mode = Node.PROCESS_MODE_DISABLED
+	w.add_child(radio)
+	radio._phase = 2
+	radio._cur = {"text": "Follow my light!", "speaker": "glim"}
+	radio.pill().visible = true
+	radio.pill().modulate.a = 1.0
+	radio._root.modulate.a = 1.0
+	assert_true(Hotbar.radio_active())
+	lumi.prompt = tr("E   Open the workbench")
+	# The earned controller walk rounding the back of the pegboard.
+	lumi.position = w.bench_pos() + Vector3(0.112, 0.0, -0.961)
+	var outward := Vector3(-0.135, 0.0, -0.032) * 30.0
+	lumi.sphere_motor = SphereMotor.new()
+	lumi.sphere_motor.hv = -outward
+	hud._refresh_prompt()
+	var label := hud._prompt as WorldPrompt
+	label._process(0.2)
+	assert_eq(label._alpha, 1.0, "show the key on approach")
+	lumi.sphere_motor.hv = outward
+	hud._refresh_prompt()
+	assert_eq(hud._prompt.text, "")
+	label._process(0.2)
+	assert_eq(label._alpha, 0.0, "gone within six frames at 30 fps")
+	assert_eq(lumi.prompt, tr("E   Open the workbench"), "interaction stays live")
+	hud.prompt_override = "dig"
+	assert_eq(hud._prompt.text, hud._prompt_text("dig"))
+	hud.prompt_override = ""
+	for speed: Vector3 in [Vector3.ZERO, -outward, Vector3.UP]:
+		lumi.sphere_motor.hv = speed
+		hud._refresh_prompt()
+		assert_eq(hud._prompt.text, hud._prompt_text(lumi.prompt), "available on approach or at rest")
+	lumi.sphere_motor.hv = outward
+	w.objectives.situation_to = "bench"
+	hud._refresh_prompt()
+	assert_ne(hud._prompt.text, "", "keep an explicit upgrade direction")
+	w.objectives.situation_to = ""
+	w.objectives.step = 1
+	hud._refresh_prompt()
+	assert_ne(hud._prompt.text, "", "a different objective with a stale outline")
+	w.objectives.step = 0
+	radio.pill().visible = false
+	hud._refresh_prompt()
+	assert_ne(hud._prompt.text, "", "return the label as soon as the radio clears")
+	radio.pill().visible = true
+	for other: int in [Settings.HudMode.FULL, Settings.HudMode.HIDDEN]:
+		Settings.hud_mode = other
+		hud._refresh_prompt()
+		assert_ne(hud._prompt.text, "", "retain the workbench in Full and prompts-only modes")
+	Settings.hud_mode = mode
+
+
+class DepotCrew extends SphereFleet:
+	func crew_size(role: String) -> int:
+		return 3 if role == "clean" else 1
+
+
+func test_ochre_points_to_an_affordable_lift_only_while_every_nearby_block_is_too_heavy() -> void:
+	var saved := [GameState.world, GameState.upgrades, PlanetCfg.current, Pace.heavy_at, Pace.heavy_need]
+	GameState.world = {}
+	GameState.upgrades = {}
+	PlanetCfg.current = "ochre"
+	Camp.set_bench_ok(true)
+	Glim.set_found()
+	var w: DepotWorld = add_child_autofree(DepotWorld.new())
+	var lumi := Lumi.new()
+	w.add_child(lumi)
+	w.patch = lumi
+	w.field = _field([Pace.SIZE_LARGE, Pace.SIZE_LARGE, Pace.SIZE_LARGE])
+	w.fleet = autofree(DepotCrew.new())
+	w.fleet.world = w
+	var bench: UpgradesScreen = autofree(UpgradesScreen.new())
+	bench.fleet = w.fleet
+	var o := _objectives(w, PlanetSteps.objectives([], "ochre"))
+	w.objectives = o
+	var guide := GlimDirector.GuideVoice.new()
+	GameState.currencies["cubes"] = BigNum.from_float(4000.0)
+	assert_eq(o.current().id, "ochre_depot")
+	assert_eq(o.bench_row(), [], "do not suggest a tool before looking at the ground")
+	for level: int in [0, 1]:
+		GameState.upgrades[Pace.UP_LIFT] = level
+		o._set_hex(o._pick_hex(true))
+		assert_eq(o.target_hex, -1)
+		var cost := Economy.cost_for_n(Pace.UP_LIFT, 2 - level).to_float()
+		GameState.currencies["cubes"] = BigNum.from_float(cost - 1.0)
+		assert_eq(bench.objective_row(), [], "one Glass short of the whole upgrade")
+		GameState.currencies["cubes"] = BigNum.from_float(cost)
+		assert_eq(bench.objective_row(), ["patch", Pace.UP_LIFT])
+		assert_eq(o.guide_target(), w.bench_pos())
+		var cue := guide.next_cue(o)
+		assert_eq(cue.id, "ochre_depot", "only one line for the job")
+		assert_string_contains(cue.text, "crew")
+		assert_string_contains(cue.text, "Lift Strength II")
+		assert_eq(GameState.get_currency("cubes").to_float(), cost)
+		assert_eq(GameState.level_of(Pace.UP_LIFT), level)
+		Pace.heavy_at = Time.get_ticks_msec()
+		Pace.heavy_need = 2
+		assert_eq(o.situation_hint(), cue.text, "the heavy alert still gives the crew option")
+		o._was_full = true
+		lumi.compartment.fill = lumi.capacity()
+		o.situation_hint()
+		assert_eq(o.situation_to, "bin")
+		lumi.compartment.fill = 0.0
+		o.situation_hint()
+	w.field.piece_size[0] = Pace.SIZE_SMALL
+	o._set_hex(o._pick_hex(true))
+	assert_eq(o.target_hex, 0, "the crew freed a block Lumi can finish")
+	assert_eq(o.bench_row(), [])
+	w.field.piece_size[0] = Pace.SIZE_LARGE
+	GameState.upgrades[Pace.UP_LIFT] = 2
+	o._set_hex(o._pick_hex(true))
+	assert_eq(o.target_hex, 0)
+	assert_eq(o.bench_row(), [])
+	assert_eq(o.situation_hint(), "", "a heavy pulse cannot outlast the purchase")
+	GameState.world = saved[0]
+	GameState.upgrades = saved[1]
+	PlanetCfg.current = saved[2]
+	Pace.heavy_at = saved[3]
+	Pace.heavy_need = saved[4]
+
+
+class RocketBuilder extends Objectives:
+	var pad := Vector3(0, 0, 1780)
+
+	func far_pad_point(_def: Dictionary) -> Variant:
+		return pad
+
+	func walk_point(_def: Dictionary) -> Variant:
+		return pad
+
+
+func test_brushing_heavy_scrap_keeps_the_long_walk_and_funded_rocket_on_course() -> void:
+	var saved := [GameState.upgrades, GameState.orbit, PlanetCfg.current, Pace.heavy_at, Pace.heavy_need]
+	PlanetCfg.current = "verdance"
+	GameState.orbit = {}
+	GameState.upgrades = {"lift_strength": 1, "baler": 1}
+	Glim.set_found()
+	var w: DepotWorld = add_child_autofree(DepotWorld.new())
+	w.patch = Lumi.new()
+	w.add_child(w.patch)
+	var o: RocketBuilder = autofree(RocketBuilder.new())
+	o.world = w
+	o.revealed = true
+	for d: Dictionary in Economy.read_json(Objectives.PATH)["objectives"]:
+		if d.id in ["hub_fly_2", "shuttle"]:
+			o.chain.append(d)
+	var price: Dictionary = YardBuilds.def("shuttle").cost
+	for key: String in price:
+		GameState.currencies[key] = BigNum.from_float(float(price[key]))
+	Pace.heavy_at = Time.get_ticks_msec()
+	Pace.heavy_need = 2
+	assert_true(o.walking(o.current()))
+	o.situation = o.situation_hint()
+	assert_eq(o.guide_target(), o.pad, "a tyre on the roadside does not send Lumi home")
+	(w.patch as Lumi).carried.append(autofree(JunkCube.new()))
+	o.situation = o.situation_hint()
+	assert_string_contains(o.situation, "Garden Row")
+	assert_eq(o.guide_target(), o.pad)
+	(w.patch as Lumi).carried.clear()
+	o.step = 1
+	o.situation = o.situation_hint()
+	assert_eq(o.guide_target(), o.pad, "keep the launch budget for the rocket")
+	GameState.upgrades = saved[0]
+	GameState.orbit = saved[1]
+	PlanetCfg.current = saved[2]
+	Pace.heavy_at = saved[3]
+	Pace.heavy_need = saved[4]
+
+
+func test_earned_coil_keeps_its_destination_after_lumi_walks_home() -> void:
+	var saved := [PlanetCfg.current, GameState.orbit, GameState.world, JunkCube.planet_radius]
+	PlanetCfg.current = "verdance"
+	GameState.orbit = {}
+	GameState.world = {}
+	JunkCube.planet_radius = 0.0
+	var w := _world()
+	w.patch = Lumi.new()
+	w.add_child(w.patch)
+	var o: RocketBuilder = autofree(RocketBuilder.new())
+	o.world = w
+	o.revealed = true
+	var rocket := {"id": "shuttle", "type": "build", "key": "shuttle", "target": 1, "far_pad": 2}
+	o.chain = [rocket]
+	assert_eq(ObjectiveCard.picture_of(rocket), "rocket")
+	GameState.currencies["cubes"] = BigNum.zero()
+	GameState.currencies["parts"] = BigNum.zero()
+	assert_false(str(o.progress(false, rocket)[1]).contains("Garden Row"), "save up first")
+	for k: String in YardBuilds.def("shuttle").cost:
+		GameState.currencies[k] = BigNum.from_float(float(YardBuilds.def("shuttle").cost[k]))
+	assert_eq(o.progress(false, rocket), [-1.0, "Garden Row  ·  1.8 km"])
+	w.patch.position = Vector3(0, 0, 1774)
+	assert_eq(o.progress(true, rocket)[1], "Garden Row  ·  6 m")
+	w.patch.position = o.pad
+	assert_eq(o.progress(false, rocket)[1], "Garden Row", "no zero distance under the prompt")
+	PlanetCfg.current = saved[0]
+	GameState.orbit = saved[1]
+	GameState.world = saved[2]
+	JunkCube.planet_radius = saved[3]
+
+
+class ReadyFlight extends Objectives:
+	func step_target(_def: Dictionary) -> Dictionary:
+		return {"to": "place", "pos": Vector3(11, 0, 0)}
+
+
+func test_recent_heavy_piece_does_not_steer_a_ready_flight_back_to_the_bench() -> void:
+	var saved := [GameState.upgrades, Pace.heavy_at, Pace.heavy_need, PlanetCfg.current]
+	PlanetCfg.current = "ochre"
+	GameState.upgrades = {}
+	Pace.heavy_at = Time.get_ticks_msec()
+	Pace.heavy_need = 2
+	Glim.set_found()
+	var w: DepotWorld = add_child_autofree(DepotWorld.new())
+	w.patch = Lumi.new()
+	w.add_child(w.patch)
+	var o: ReadyFlight = autofree(ReadyFlight.new())
+	o.world = w
+	o.revealed = true
+	o.chain = PlanetSteps.objectives([], "ochre")
+	o.step = 1
+	assert_eq(o.current().id, "hub_fly_2")
+	o.situation = o.situation_hint()
+	assert_eq(o.situation_to, "")
+	assert_eq(o.guide_target(), Vector3(11, 0, 0))
+	o.step = 0
+	o.situation = o.situation_hint()
+	assert_eq(o.situation_to, "bench", "ordinary pickup advice still works on a cleaning task")
+	GameState.upgrades = saved[0]
+	Pace.heavy_at = saved[1]
+	Pace.heavy_need = saved[2]
+	PlanetCfg.current = saved[3]
+
+
 func test_hex_step_bar_is_the_hex_being_finished() -> void:
 	var w: World = _world()
 	var f: Field = _field([Pace.SIZE_SMALL, Pace.SIZE_SMALL, Pace.SIZE_SMALL])
@@ -453,6 +1854,46 @@ func test_hex_step_bar_is_the_hex_being_finished() -> void:
 	assert_eq(str(o.progress()[1]), "75%", "any clean hex finishes the step, so the bar follows the one nearest to done")
 	lumi._focus_hex = 0
 	assert_eq(str(o.progress()[1]), "25%")
+
+
+func test_partial_cleanup_moves_the_first_crew_bar_without_awarding_a_block() -> void:
+	var w := _world()
+	var f := _field([Pace.SIZE_SMALL, Pace.SIZE_SMALL])
+	w.field = f
+	f.clean_threshold = 1.0
+	f.hex_left[0] = 0.75
+	f.hex_left[1] = 0.25
+	var lumi := Lumi.new()
+	w.patch = lumi
+	w.add_child(lumi)
+	lumi._focus_hex = 1
+	var o := _objectives(w, [])
+	o.target_hex = 0
+	for goal: int in [3, 10]:
+		var d := {"id": "hex%d" % goal, "key": "hexes_cleaned", "type": "stat", "target": goal}
+		o.chain = [d]
+		GameState.stats.hexes_cleaned = goal - 1
+		f.hex_clean[1] = 0
+		assert_eq(o.progress(false, d), [(goal - 0.25) / goal, "%d / %d" % [goal - 1, goal]])
+		assert_eq(o.value_of(d), float(goal - 1))
+		var hud := ObjectiveCard.new()
+		w.add_child(hud)
+		hud.bind(o)
+		hud._process(0.3)
+		assert_eq(hud._bank_slots, goal)
+		assert_eq(hud._bank_done, goal - 1)
+		assert_almost_eq(hud._bank_work, 0.75, 0.001)
+		assert_true(hud._bar.visible and not hud._pips.visible)
+		assert_eq(hud._count.text, "%d / %d" % [goal - 1, goal])
+		hud.set_substep("Press", [0.5, "1 / 2"])
+		hud._process(0.3)
+		assert_eq(hud._bank_slots, 0)
+		assert_true(hud._pips.visible)
+		hud.set_substep("")
+		f.hex_clean[1] = 1
+		assert_eq(o.progress(false, d)[0], (goal - 0.75) / goal, "never reuse a finished block")
+		GameState.stats.hexes_cleaned = goal
+		assert_eq(o.progress(false, d), [1.0, "%d / %d" % [goal, goal]])
 
 
 func test_reward_text_shows_parts() -> void:
@@ -474,6 +1915,26 @@ func test_no_step_line_is_needed_before_the_tower() -> void:
 
 # --- The clarity log's flags ---------------------------------------------------------------------------
 
+class QuietAudit extends ClarityLog:
+	func _say(_s: String) -> void:
+		pass
+
+
+func test_flying_and_returning_keeps_the_departure_audit() -> void:
+	var prior := ClarityLog.run_faults
+	var departure := QuietAudit.new()
+	departure._fault("burst", "at the chart")
+	assert_eq(departure.fault_count(), 1)
+	departure.free()
+	var landed := QuietAudit.new()
+	assert_eq(landed.fault_count(), 0)
+	assert_eq(ClarityLog.run_faults, prior + 1)
+	landed._fault("late", "on landing")
+	assert_eq(ClarityLog.run_faults, prior + 2)
+	landed.free()
+	ClarityLog.run_faults = prior
+
+
 func test_clarity_log_knows_when_nothing_points() -> void:
 	var w: World = _world()
 	var f: Field = _field([Pace.SIZE_SMALL])
@@ -491,3 +1952,54 @@ func test_clarity_log_knows_when_nothing_points() -> void:
 	f.piece_pos[0] = Vector3(3, 0, 0)
 	assert_false(ClarityLog.nothing_points(w, "none", ""), "trash in reach: picking up here needs no pointer")
 	assert_eq(ClarityLog.STUCK_S, 60.0)
+
+
+func test_shore_tutorial_chooses_dry_salvage_over_closer_floating_junk() -> void:
+	var field := _field([0, 0])
+	field.hex_water = PackedByteArray([1, 0])
+	field.piece_pos[0] = Vector3.RIGHT * 2.0
+	field.piece_pos[1] = Vector3.RIGHT * 5.0
+	var tutorial: Tutorial = autofree(Tutorial.new())
+	assert_eq(tutorial._pickup_target(field, Vector3.ZERO).get("pos"), field.piece_pos[1])
+	field.hex_water[1] = 1
+	assert_true(tutorial._pickup_target(field, Vector3.ZERO).is_empty())
+
+
+func test_dig_gauge_tracks_the_find_and_clears_after_one_payment() -> void:
+	var w := _world()
+	w.field = _field([1])
+	var lumi := Lumi.new()
+	w.add_child(lumi)
+	var det := PartDetector.new()
+	det.process_mode = Node.PROCESS_MODE_DISABLED
+	det.patch = lumi
+	det.field = w.field
+	lumi.add_child(det)
+	lumi.detector = det
+	w.field.part_pos.append(Vector3.RIGHT * 0.7)
+	w.field.part_found.append(0)
+	w.field.part_rarity.append(0)
+	det.target = 0
+	det.identified = true
+	det.strength = 0.95
+	var claims := []
+	var collect := func(id: int) -> void: claims.append(id)
+	watch_signals(det)
+	det.dig(collect)
+	var total := det.digging
+	var anim := det._dig_tween
+	anim.pause()
+	anim.custom_step(total * 0.5)
+	assert_almost_eq(det.dig_progress(), 0.5, 0.01)
+	assert_eq(claims, [])
+	assert_eq(w.field.part_found[0], 0)
+	det.dig(collect)
+	assert_same(det._dig_tween, anim)
+	anim.custom_step(total)
+	assert_eq(claims, [0])
+	assert_eq(w.field.part_found[0], 1)
+	assert_eq(det.dig_progress(), 0.0)
+	assert_eq(det.target, -1)
+	assert_false(det.identified)
+	assert_eq(det.strength, 0.0)
+	assert_signal_emitted_with_parameters(det, "readout_changed", ["", Color.WHITE, 0.0])

@@ -67,6 +67,11 @@ func _player_of(sound: String) -> AudioStreamPlayer:
 
 
 func test_sounds_play_on_the_bus_the_data_names() -> void:
+	# An earlier suite's clicks (still "playing" on the dummy driver: max_voices) or one inside its
+	# min gap would drop this one.
+	for pl: AudioStreamPlayer in Audio._players:
+		pl.stop()
+	Audio._last_play.clear()
 	Audio.play("click")
 	assert_eq(str(_player_of("click").bus), "UI", "menu clicks follow the Interface slider")
 	Audio.play("pop")
@@ -192,4 +197,6 @@ func test_title_focus_sound_follows_the_interface_slider() -> void:
 	assert_eq(SoundCfg.bus_of("focus"), "UI", "moving over a title button is an Interface sound")
 	for f: String in ["main_menu", "profile_picker", "world_picker"]:
 		var code: String = FileAccess.get_file_as_string("res://ui/%s.gd" % f)
-		assert_true(code.contains("Audio.play(\"focus\""), "%s plays it on focus" % f)
+		# [menus] the title's own pages play it through UISfx, which is on the UI bus too
+		assert_true(code.contains("Audio.play(\"focus\"") or code.contains("UISfx.play(&\"focus\""), "%s plays it on focus" % f)
+	assert_eq(UISfx.BUS, "UI", "UISfx plays on the Interface bus")

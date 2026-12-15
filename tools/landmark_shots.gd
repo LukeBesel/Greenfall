@@ -80,7 +80,6 @@ func _run() -> void:
 	var sm: Object = so.sites.sm
 	var hp: Object = so.sites.purpose
 	var reach: Script = load("res://planet/sites/target_reach.gd")
-	var skyd: Script = load("res://planet/sky_director.gd")
 	if site > 0:
 		_hooks.get("args")["hop-skip"] = "1"
 		var ok: Variant = await so.sites.hop_to(site)
@@ -136,7 +135,7 @@ func _run() -> void:
 				var tv: PackedStringArray = tm.split(":")
 				if sky:
 					sky.time_of_day = float(tv[1])
-					sky.spin = skyd.call("spin_for_local_time", float(tv[1]), patch.global_position)
+					sky.spin = sky.call("phase_for", float(tv[1]), patch.global_position)
 					sky.frozen = true
 				await _wall(settle)
 				if _hooks.call("has", "no-hud") and hp.call("title_node") != null:  # the arrival title

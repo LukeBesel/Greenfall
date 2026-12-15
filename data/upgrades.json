@@ -1,12 +1,13 @@
 {
-  "_doc": "Lumi upgrades. Effect per level: mode add => stat += amount*level; mode mul_pct => stat *= (1 + amount*level). cost = base_cost * growth^level. max_level -1 = unlimited. requires: other upgrade levels; requires_research / min_base_level: research node / base level ([pace]).",
+  "_doc": "Lumi upgrades. Effect per level: mode add => stat += amount*level; mode mul_pct => stat *= (1 + amount*level). cost = base_cost * growth^level. Optional first_cost replaces only the first purchase price. max_level -1 = unlimited. requires: other upgrade levels; requires_research / min_base_level: research node / base level ([pace]).",
   "upgrades": [
     {
       "id": "baler",
+      "travels": true,
       "name": "Baler",
       "tab": "patch",
       "icon": "press",
-      "desc": "A press inside your chest. A tight bale wastes nothing, so it makes far more cubes than loose trash.",
+      "desc": "Make bales anywhere. Press when the check appears for a 50% bonus at the scale.",
       "stat": "baler_unlocked",
       "mode": "add",
       "amount": 1.0,
@@ -17,10 +18,11 @@
     },
     {
       "id": "lift_strength",
+      "travels": true,
       "name": "Lift Strength",
       "tab": "patch",
       "icon": "stack",
-      "desc": "Lift heavier trash. Level 1: cans and crates. Level 2: tyres, TVs and fridges.",
+      "desc": "Level 1 lifts jerrycans and crates. Level 2 adds tyres, TVs and fridges.",
       "stat": "lift_class",
       "mode": "add",
       "amount": 1.0,
@@ -31,6 +33,7 @@
     },
     {
       "id": "compartment_size",
+      "travels": true,
       "name": "Chest Size",
       "tab": "patch",
       "icon": "box",
@@ -45,10 +48,11 @@
     },
     {
       "id": "scoop_width",
+      "travels": true,
       "name": "Scoop Width",
       "tab": "patch",
       "icon": "scoop",
-      "desc": "A wider sweep.",
+      "desc": "A wider sweep. More trash in one pass.",
       "stat": "scoop_width",
       "mode": "add",
       "amount": 0.2,
@@ -59,6 +63,7 @@
     },
     {
       "id": "tread_speed",
+      "travels": true,
       "name": "Tread Speed",
       "tab": "patch",
       "icon": "tread",
@@ -73,14 +78,16 @@
     },
     {
       "id": "carry_stack",
+      "travels": true,
       "name": "Carry Stack",
       "tab": "patch",
       "icon": "stack",
-      "desc": "Carry one more bale.",
+      "desc": "Carry one more bale to the scale per trip.",
       "stat": "carry_stack",
       "mode": "add",
       "amount": 1.0,
       "unit": "",
+      "first_cost": 8,
       "base_cost": 120,
       "growth": 1.9,
       "max_level": 9,
@@ -90,14 +97,16 @@
     },
     {
       "id": "compactor_pressure",
+      "travels": true,
       "name": "Bale Pressure",
       "tab": "patch",
       "icon": "press",
-      "desc": "Press harder. A denser bale makes more cubes.",
+      "desc": "Bales you press after this upgrade burn for more cubes.",
       "stat": "cube_value_mult",
       "mode": "mul_pct",
       "amount": 0.12,
       "unit": "x",
+      "first_cost": 10,
       "base_cost": 150,
       "growth": 1.65,
       "max_level": 30,
@@ -107,6 +116,7 @@
     },
     {
       "id": "scoop_speed",
+      "travels": true,
       "name": "Scoop Speed",
       "tab": "patch",
       "icon": "speed",
@@ -121,6 +131,7 @@
     },
     {
       "id": "auto_compactor",
+      "travels": true,
       "name": "Auto Bale",
       "tab": "patch",
       "icon": "auto",
@@ -140,15 +151,17 @@
     },
     {
       "id": "magnet_arm",
+      "travels": true,
       "name": "Magnet Arm",
       "tab": "patch",
       "icon": "magnet",
-      "desc": "While you pick up trash, a few loose pieces nearby drift to you. Never heavy ones.",
+      "desc": "While you scoop, nearby loose pieces you can lift drift toward you.",
       "stat": "magnet_radius",
       "mode": "add",
       "amount": 0.6,
       "unit": " m",
       "base_cost": 1500,
+      "first_cost": 750,
       "growth": 1.9,
       "max_level": 6,
       "requires": {
@@ -159,6 +172,7 @@
     },
     {
       "id": "detector_range",
+      "travels": true,
       "name": "Detector Coil",
       "tab": "patch",
       "icon": "magnet",
@@ -218,6 +232,7 @@
     },
     {
       "id": "laser_reach",
+      "travels": true,
       "name": "Scoop Reach",
       "tab": "patch",
       "icon": "beam",
@@ -235,6 +250,7 @@
     },
     {
       "id": "multi_lock",
+      "travels": true,
       "name": "Scoop Size",
       "tab": "patch",
       "icon": "scoop",
@@ -249,6 +265,7 @@
     },
     {
       "id": "signal_finder",
+      "travels": true,
       "name": "Signal Finder",
       "tab": "patch",
       "icon": "magnet",
@@ -266,6 +283,7 @@
     },
     {
       "id": "hover_jets",
+      "travels": true,
       "name": "Hover Jets",
       "tab": "patch",
       "icon": "tread",
@@ -281,6 +299,38 @@
         "tread_speed": 1
       },
       "min_base_level": 2
+    },
+    {
+      "id": "air_conditioner",
+      "name": "Air Conditioner",
+      "tab": "patch",
+      "icon": "fan",
+      "desc": "Reduces heat buildup on hot worlds. The second level stops it completely.",
+      "stat": "air_conditioner",
+      "mode": "add",
+      "amount": 1.0,
+      "unit": "%",
+      "base_cost": 800,
+      "growth": 4.0,
+      "max_level": 2,
+      "travels": true,
+      "chart_levels": [{"planet": "ochre", "resistance": 0.65}, {"planet": "anvil", "resistance": 1.0}]
+    },
+    {
+      "id": "heater",
+      "name": "Heater",
+      "tab": "patch",
+      "icon": "heater",
+      "desc": "Slows cooling on icy worlds. The second level protects Lumi from the cold completely.",
+      "stat": "heater",
+      "mode": "add",
+      "amount": 1.0,
+      "unit": "%",
+      "base_cost": 1200,
+      "growth": 3.0,
+      "max_level": 2,
+      "travels": true,
+      "chart_levels": [{"planet": "rime", "resistance": 0.65}, {"planet": "rime", "wake": true, "resistance": 1.0}]
     }
   ]
 }

@@ -104,6 +104,7 @@ var _coyote: float = 0.0
 var _hop_from: float = 0.0   # analytic altitude at take-off
 var _perch: float = 0.0      # [v11jump] extra ride height while he rests on a body the ground ray does not see (a bale)
 var _wall_q: PhysicsShapeQueryParameters3D
+var _retry_floor := false
 
 
 func _init(p_surface: SphereSurface = null) -> void:
@@ -122,12 +123,59 @@ func place(body: CharacterBody3D, pos: Vector3, facing: Vector3) -> void:
 	_last_up = u
 	hv = Vector3.ZERO
 	vv = 0.0
+	altitude = ride_height
+	ground_normal = u
 	grounded = true
 	hopping = false
+	_climb = 0.0
+	_climb_t = 0.0
+	_jump_lock = 0.0
 	_perch = 0.0
 	_buffer = 0.0
+	body.velocity = Vector3.ZERO
 	body.up_direction = u
 	body.global_basis = SphereMath.basis_from_up_fwd(u, fwd)
+	# A rocket hands control back immediately. Continue can place Lumi before
+	# the far hub exists, so check once more before the first playable tick.
+	_retry_floor = flat_slide and use_ray and (ray_mask & PhysLayers.WORLD) != 0 and not _stand_on_floor(body, u)
+
+
+## A berth can cover the analytic terrain. Match the site's floor limit only
+## at placement. The normal hover ray stays short while walking under cover.
+func _stand_on_floor(body: CharacterBody3D, u: Vector3) -> bool:
+	if not body.is_inside_tree():
+		return false
+	var space := body.get_world_3d().direct_space_state
+	if space == null:
+		return false
+	var foot := surface.ground(u)
+	var ray := PhysicsRayQueryParameters3D.create(foot + u * SiteReach.FLOOR_UP_M, foot, PhysLayers.WORLD, [body.get_rid()])
+	var hit := space.intersect_ray(ray)
+	if hit.is_empty() or not hit["collider"] is StaticBody3D or (hit["normal"] as Vector3).dot(u) < cos(max_slope):
+		return false
+	var lift := ((hit["position"] as Vector3) - foot).dot(u)
+	if lift <= 0.002:
+		return false
+	var target := foot + u * (lift + ride_height)
+	for child: Node in body.get_children():
+		var cs := child as CollisionShape3D
+		if cs == null or cs.disabled or cs.shape == null:
+			continue
+		var probe := PhysicsShapeQueryParameters3D.new()
+		probe.shape = cs.shape
+		probe.collision_mask = body.collision_mask
+		probe.exclude = [body.get_rid()]
+		probe.transform = cs.global_transform.translated(target - body.global_position)
+		if not space.intersect_shape(probe, 1).is_empty():
+			return false  # no room to stand here
+		if lift > ray_top:
+			# If he already fits below a high slab it is a roof, not a floor.
+			probe.transform = cs.global_transform
+			if not space.intersect_shape(probe, 8).any(func(h: Dictionary) -> bool: return h["rid"] == hit["rid"]):
+				return false
+	body.global_position = target
+	ground_normal = hit["normal"]
+	return true
 
 
 func face(body: Node3D, facing: Vector3) -> void:
@@ -159,6 +207,9 @@ func sample_ground(body: CharacterBody3D, u: Vector3) -> Array:
 
 
 func step(body: CharacterBody3D, wish: Vector3, delta: float, boost: bool = false, jump: bool = false) -> void:
+	if _retry_floor:
+		_retry_floor = false
+		_stand_on_floor(body, up(body))
 	var p0: Vector3 = body.global_position
 	var u: Vector3 = surface.up_at(p0)
 	if _last_up == Vector3.ZERO:
@@ -191,9 +242,18 @@ func step(body: CharacterBody3D, wish: Vector3, delta: float, boost: bool = fals
 				hv += dd * gravity * steep * delta
 			else:
 				target *= 1.0 - 0.35 * steep
-	var rate: float = accel if target.length() > hv.length() else decel
-	if ease_b > 0.01 and target.length() > hv.length():
-		rate = maxf(accel * 0.6, (top - speed) / maxf(boost_ramp, 0.01))
+	var accelerating := target.length_squared() > hv.length_squared()
+	var rate: float = accel if accelerating else decel
+	if ease_b > 0.0 and accelerating:
+		# Keep the normal launch and braking response until we reach walking
+		# speed in the requested direction. The gentler ramp is for extra speed.
+		var walk := w * (speed * speed_mult)
+		if hv.dot(walk) < walk.length_squared():
+			rate = accel if walk.length_squared() > hv.length_squared() else decel
+		elif ease_b > 0.01:
+			rate = accel * 0.6
+		if ease_b > 0.01:
+			rate = maxf(rate, (top - speed) / maxf(boost_ramp, 0.01))
 	if not grounded:
 		rate *= air_control
 	if ease_rate > 0.0:  # [g9]
@@ -310,7 +370,10 @@ func step(body: CharacterBody3D, wish: Vector3, delta: float, boost: bool = fals
 	elif real.length() < hv.length() - 0.01 and body.get_slide_collision_count() > 0:
 		hv = SphereMath.tangent(SphereMath.transport_vec(hv, u, u1), u1).limit_length(real.length())
 	var hs: float = hv.length()
-	if hs > 0.3:
+	# Close to a pile, even a full stick with three bales can move slower
+	# than 0.3 m/s. Let deliberate steering turn the scoop at that pace.
+	# Once the stick is released, ignore the usual small residual drift.
+	if hs > 0.3 or (w.length_squared() > 0.01 and hs > top * 0.1):
 		var hd: Vector3 = hv / hs
 		var f: Vector3 = SphereMath.tangent_dir(SphereMath.transport_vec(fwd, u, u1), u1, fwd)
 		var hd1: Vector3 = SphereMath.tangent_dir(SphereMath.transport_vec(hd, u, u1), u1, f)

@@ -1,0 +1,240 @@
+Greenfall: every idea Lucas has asked for
+Dec 11, 2026 · @Lucas
+Everything Lucas has asked to see in Greenfall, from his playtest notes (Nov 2026) through his project messages (Dec 2026), grouped by area. Where he changed his mind, only his latest version is listed.
+Overall feel and quality
+• A polished, professional sci-fi game about cleaning up planets, with the cosy "moon sweeper" loop, that never looks or sounds AI-made.
+• No bugs and no glitches. Every goal works, nothing can leave you stuck (a stuck seed or a hex stuck at 94% "ruins the whole game").
+• Simple enough for a young kid to understand and play, addictive, and guided the whole way, with a real story behind everything you do.
+• Original: inspired by Moon Sweepers and Potato Please, never a copy (the map view in particular must be our own style).
+• Grounded, realistic look with atmosphere first, dry gentle humour, calm mood.
+• Target vibe (his two reference images): a warm golden-hour flooded waterfront "Old Town" with rich realistic junk (CRT monitors, boxes, cans), wet asphalt, overgrown brick buildings, soft light beams, and cute chunky robots.
+• Standing art rule: everything new matches the chunky, friendly kit style of the best yard machines and landmarks (same paint palette, hazard stripes, picture signs, soft glow).
+• Every building on every planet looks as good as a Moon Sweepers hub. Flat slabs, white CG turbines and flat green carpets are the rejected example.
+• Everything easy to tune per planet without code: songs, prices, pacing, looks.
+• Default graphics preset is High.
+Planets and travel
+Five planets
+• Five worlds in order: Verdance, Ochre, Tidewell, Rime, Anvil. Not one planet only.
+• Each is a real, round planet you can walk all the way around. The curve is subtle: nearly flat near you, gently curved at the horizon, no tiny-planet bending.
+• Planets are big, so you never set foot on most hexes: your robots clean those.
+• Planets grow as you go: Ochre a little smaller than Verdance, then Tidewell, Rime and Anvil larger, with Anvil about 4x Verdance's area.
+• Each planet has its own theme, landmarks, bases, ground and junk, and every base and city looks good and distinct. Tidewell is an ocean world you hover over; Anvil is red and fiery.
+• Same two suns on every planet, sized by distance; detailed planet globes from afar.
+Moving on
+• The next planet unlocks at about 25% clean, not 100%.
+• Robots keep cleaning the planets you leave behind, but only while the game is running. Nothing progresses while the game is closed.
+• Each planet has its own money: Cubes, Glass, Salt, Ice, Ingots. Parts are shared.
+• You can't 100% a planet until you bring tools from later planets (Deep Drill from Ochre, Tide Pump from Tidewell, Cryo Beacon from Rime, Heat Core from Anvil). Gated areas say what they need, so you come back later with new toys.
+• Each later planet unlocks more and speeds things up; Tidewell brings the Bot Fabricator so fleets grow into "tons of bots".
+• Each planet has its own finish moment at 100%. The real ending (the rocket home) plays only when all five are fully clean.
+• Story reason: across the planets you gather enough fuel and power to make it home.
+Bases and getting around
+• Bases are far apart on the globe, so you need the rocket to travel between them on the same planet.
+• Travel: a speed boost, a buyable vehicle later, and the rocket between bases. No vehicle at the start.
+• The ship never flies through buildings (rise straight up, float down), and never flies backwards.
+• Real day and night sides of the planet.
+System map
+• Planets unlock in order; undiscovered ones are hidden or a silhouette, with no "unvisited" label.
+• Clean map: no names or text over the planets, one small info panel, nothing overlapping.
+• Travel controls are not in the map: they appear only when you press E at the rocket.
+Story, WREN and the hero
+• The story must make full sense, be emotional and never cheesy, with real in-world reasons for everything the player does ("not because it's a game").
+• It's clear right away why Lumi cleans: picking up trash powers things and lets you build robots.
+• The hero is "he". The sleepers on the ark are called the Settlers.
+• WREN is the ark's caretaker AI. He leaves one last message as the pod crashes, then goes silent. Signal towers bring him back, with more and clearer messages as the signal grows.
+• After the tower restores contact, WREN narrates the goals and the plan to get home, not just hello. Early on he says something like "pick up pieces and look for parts to build the receiver."
+• WREN and bird chatter is rare. A line that has played once ("I can see the bottom", "I hear another voice") never repeats.
+• Robot beeps under the lines, no human voice-over, and less beeping overall.
+• Glim, the little floating bot, is a big deal: a helper who followed you and clung to the pod to be with you. You build him; you don't get him right away.
+• The TV shows images that tell what happened to the world.
+• You can pause the story (Space) and rewatch it and its cutscenes for a while after they play.
+• The story spills across all five planets instead of ending on the first.
+Verdance arc
+• Start in a real river city split by a river with a bridge to clean and unlock.
+• Clearing both sides gives enough Parts for a short rocket. He tries to leave early, but the rocket fails: gravity is far stronger than he's used to. He crash-lands in another town.
+• WREN does the maths: he needs more power, meaning thrusters, fuel cells, a frame and guidance, found one per town. He keeps searching.
+• Visit at least 5 cities or locations (about 6 bases) before reaching 25% and leaving the planet.
+Start city, bases and towns
+The start city
+• A real, Mankato-sized town, not "4 buildings": big buildings in the centre, smaller buildings, and houses on the outskirts you have to walk through town to find. It feels lived-in and whole (streets, blocks, districts, signs, parked junk), never enclosed.
+• A river splits the town in two, with a bridge you clean and repair to reach the other side. Some water nearby is fine, but no ocean and no lake in the middle of the city, and you don't spawn right by water.
+• The whole world starts trashed: no clean spots or empty streets visible from spawn, junk right up to the edge of the landing pad, and lots of it close to the pod.
+• Starting hexes hold no large items you can't lift (no fridges, no big barrels).
+• Nothing works when you land: no lit lamps, neon, string lights or powered signs. Everything comes back on only when you fix it, build it or restore the area.
+• The crashed pod is a landmark: it leans, smokes and sparks until repaired, looks great at each repair stage, has a proper interior, and its very tall smoke plume shows the way home from far away. Its hitbox works.
+The yard
+• The landing pad is clean and flat. At first it holds only the pod, a broken workbench and the trash bin, close together, with a clearly defined bin area. Lumi plays a short repair animation on the bench first.
+• Nothing appears on its own: everything else is a build you buy. One-time builds drop off the build list once built. Buying a machine makes it visibly appear with a build effect and a pointer.
+• The trash bin upgrades: Dented Bin, Scrap Skip, Weigh Skip, Compactor, Shredder.
+• The radio (a CD player) is built later, away from the workbench, and its prompt names it. The telescope sits away from spawn and its view doesn't glitch.
+• Yard things are spaced about 3 m apart. No starting fences.
+Every base
+• Junk surrounds every base right up to the landing spot.
+• Every base has marked spots to build its own Workbench, Locker and Bot Bay, plus a bin and scale ready on landing.
+• Each base's landmark is clearly marked while it sleeps, and "wakes" when you clean around it.
+• Every target is reachable: nothing leads you under a building you can't get to.
+• Hitboxes on every prop: you can't walk through fences, props or junk heaps, or stand inside a pile to vacuum it.
+Robots and automation
+Building robots
+• Every station (base) has a full, correct setup you build, ending with robot workers you start yourself.
+• The Bot Bay is its own machine, separate from the workbench like the tool bench, with its own screen. Robots are built there; their looks are designed at the Locker.
+• The first robot comes at about 25 minutes of play, not 45.
+• The Scoopie comes first, and you have just him for a while before the Haul Bug (hauler).
+• You have several robots and passive income well before you reach a new base.
+• The water robot unlocks much later than it used to.
+Fully working robots
+• Robots work on their own. A new Scoopie just goes and cleans; nothing asks you to paint a hex or tell it where to go.
+• Haul Bugs also pick up and carry the bales you make yourself.
+• The Command view painter is optional, but it really works: you choose how many robots to call, and the nearest ones come.
+• Robots keep working at other bases and on other planets while you play elsewhere (but not while the game is closed).
+• Robots are full of life: cute and chunky, with idle quirks, expressions and a hello.
+• Each later planet has its own robots suited to it.
+Automation and scale
+• Auto-cubing and automation come much later in the game, not at the start.
+• Baling is an upgrade you unlock, with clear instructions after you get it.
+• Tidewell unlocks the Bot Fabricator, a robot that builds robots on its own, so fleets grow into the hundreds.
+• Each planet's fleet cap grows with its size.
+• Watering and care are done by robots and refill tanks, never sprinklers.
+Robot look (his robot reference image)
+• Chunky round heads, a big dark visor with glowing crescent eyes, weathered paint, a hover base with a warm glow.
+• Colour-coded roles: explorer, industrial, eco, cheerful, tech, support.
+Locker, cosmetics and Glim
+The Locker
+• The Locker is a physical build in the yard, bought with Parts, that you open with E. It is not a workbench tab.
+• It unlocks with the base (base level 2), and every base can build its own.
+• All cosmetics live at the Locker and nowhere else: Lumi, Glim, the robots and the rockets.
+• It combines cosmetics and the character builder, with a selector for which robot you're editing.
+• Robot looks are designed per robot type or job, and every robot of that type wears it, including new ones (for example, all planting robots green).
+• Character builder: colours, eyes, head piece, held item, companion, glow colour and laser colour.
+Unlocking looks
+• Cosmetics are super rare. Nothing is given, dropped or unlocked before you have a Locker.
+• Cosmetic parts unlock throughout the whole game, on long targets.
+• Locked designs are hidden as a dark silhouette or "???".
+• Unlockable colourways for Lumi: Bolt, Sprout, Pixel, Nova, Patch.
+Lumi
+• One clean glowing eye per side, never doubled or overlapping, and no half-closed look.
+• The red antenna beacon always stays on his head.
+• The main character model matches the concept art closely, down to scuffs, speckles and glints.
+• A jump.
+• Hovering over water needs an upgrade.
+• Picking up starts small (a few pieces at a time) and grows with upgrades; big items need a lift-strength upgrade.
+• A carried bale sits clearly outside his body and never clips.
+Glim, the light buddy
+• A light robot that follows Lumi. He is a build you earn, not there from the start.
+• His hex scanner highlights the pieces left in your hex.
+• He has upgrades and cosmetics, and nights are a little brighter with him.
+• Later, a Glim "Music" upgrade lets you play any song you've found, anywhere.
+Photo mode
+• Photo mode comes with a camera-robot build (Blink), unlocked early-ish but needing a good amount of Parts. No photo mode before it.
+Collectibles, CDs, music and sound
+Collectibles
+• Keep the silly curiosities (squeaky ducks, gnomes and the rest) exactly as they are.
+• Add serious collectibles alongside them, kept for later.
+• Finds go into a Codex collection page, not a display at the base.
+• Near the end of Verdance you build one Museum, left behind for whoever comes after. It shows every collectible, with empty plinths for missing ones. Filling it is the 100% goal.
+CDs and songs
+• You start with only the main theme playing on the title and The Fall of LM-1 in the intro. No song plays after the landing until you find your first CD.
+• The first CD, Sunbaked, is in the rubble close to the start. Finding it plays the song, and from then on you can play Sunbaked whenever you want.
+• More songs unlock from CDs found in the rubble, each with a readable "New song" message telling you it can now be played at will (through Glim / the radio).
+• An intact CD is found on its song's home planet and unlocks that song for good. Its artist is shown as being from that planet.
+• Broken (scratched) CDs, about 5-10 per planet and rare, hold songs from other planets. Each plays once as a sneak peek (Play now or Keep), then breaks, and is clearly labelled as one listen.
+• The radio is a CD player with a Random mode, and it also lets you pick a song.
+• Later, Glim's "Music" upgrade downloads your CDs so you can play any found song anywhere.
+• Every song has a funny in-world artist with a short bio, from a recurring cast of about 6-8 artists, shown on the CD message, in the radio and on a Codex Artists page. The game never mentions Suno; the credits say "Music by Lucas".
+• The radio and the jukebox stop the background music and play only their own song.
+• New MP3s can be dropped in by song name, and which planet, when, how often and how loud are set in data, not code.
+• He wants fun, upbeat songs for now, and more songs per planet so Verdance doesn't get boring.
+Music rules
+• Main theme first when the game opens; it is the most common song, but never back to back.
+• Songs come like Minecraft: a song, then a quiet stretch with only the world's sounds (now about 3-7.5 minutes, since he wanted a bit more music).
+• No song for a good while after the crash landing, and a song never starts over WREN or a story line.
+• No music during loading.
+Sound
+• Professional, natural and restrained: "just enough but not too much", lively but peaceful. Nothing AI-techy or beepy.
+• Birds and other calls are rare, varied and never the same chirp over and over.
+• No rattling wind, no constant wind or wave noise, and the cat must not sound like a helicopter.
+• Reward and upgrade sounds are quiet, with their own volume slider.
+• Throwing trash in the bin has a visual and a sound so it doesn't just vanish.
+• Pausing pauses every game sound.
+• Sound effects stay satisfying.
+World visuals
+Greening
+• The planet visibly greens as you clean it: grass, flowers, trees and all that.
+• Plants push through leftover junk, vines climb brick, flower planters appear.
+• The green regrowth ring on a cleaned hex can stay.
+Junk and buildings
+• Rich, realistic junk like his Old Town reference, and much more of it, like the old flat world.
+• Bales sit on the ground, look solid (not see-through or blue) and never clip.
+• No odd white floor, no flickering or glitching building faces, and a clean water-to-land edge.
+Sky, day and night
+• Long days: the sun doesn't go down fast, a new game lands in the morning, and nights are bright enough to play (Rime's too).
+• Real day and night sides of the planet; warm golden-hour light like his references.
+Water
+• Water that actually looks like water, with beautiful shores and sea.
+Wildlife
+• Animals come back to cleaned land.
+• Animals (cats, deer, fish, birds) look real and cute, and you can feed the birds and pet the cats.
+• Bird flapping and calls are rare and don't glitch.
+Ship, ark and pod
+• An original spaceship design that gets cooler with each tier, not just bigger.
+• The rocket design itself was called bad: it needs a proper redesign.
+• The ark is redesigned in the Seedglider style; the pod matches the ship, and its door and animations look good without glitches.
+• The crash pod's smoke looks good, and Lumi's animation of getting into the rocket looks good.
+Guide marks
+• Hex outlines look like glowing lasers on the floor; the target hex pulses softly.
+Opening, menus and screens
+Opening film and loading
+• The opening looks like a legit, professional animation of something bad happening, with no visual issues: peace on the ark, the storm and the pod thrown clear, the long fall, Lumi waking.
+• During the fall the whole planet looks covered in trash.
+• No pop-ups (like "New sighting") during the opening.
+• A clean, good-looking loading screen with a real loading bar and continuous animation (Lumi scooping junk along the bar). He found the current opening and loading screen not up to par.
+• Title screen: Lumi with normal eyes; the camera starts high over the junk, drifts past the smoking pod and glides down to Lumi cleaning.
+Text and messages
+• Only one message line on screen at a time, anywhere (subtitles, toasts, rewards, hints), each up long enough for an average reader. Far fewer messages overall.
+• Subtitles at the bottom, readable on any background. Heavy glitch effect only on redacted story text.
+• Card and goal text never cut off, and the same numbers everywhere (HUD, card and bench agree).
+• Every reward message names exactly what you got.
+Machine screens (workbench, Bot Bay, Locker and the rest)
+• Clean, simple and in our own un-AI look, small and futuristic, not full screen.
+• Upgrade screens as simple as his reference: a plain one-line list (icon, name, level pips, price, "?" for locked rows) and one detail panel with a big Install button. 3-4 tabs at most.
+• Clicking an upgrade shows its details; only the price button buys. Upgrades stay in a fixed order.
+• Tabs: Upgrades (everything with tiers) and Build (one-time buildings). Tabs unlock by upgrading the workbench itself. Locked tabs show a lock and can't be opened.
+• It's very clear what you can and can't afford. Currency icons look cool. No Trade tab.
+Menus and settings
+• No Save button in pause: saving is automatic, and Quit saves and returns to the title. Fewer buttons, but Photo mode, Codex and Keepsakes stay.
+• No Credits button. No New Game button when there are profiles.
+• Simplified settings, no "Basic" header, a fast quality change, High by default.
+• Menu text always fits its buttons on any screen size (like his MacBook).
+Map and progress
+• The map (M) shows planet progress: a big "N% clean", how many sections are left, how many bases are clean, and a row per base.
+• You can turn the map globe with the mouse.
+• The HUD always shows the hex % or the base name.
+Pacing, economy and guidance
+Pacing
+• Verdance from the start to 25% clean takes about 5-6 hours of play.
+• Something new every 5-20 minutes, never a stretch over 10-15 minutes with no goal. A bit grindy, but upgrades keep speeding you up.
+• The start isn't slow (less walking between trash and the bin), but you don't rush off either: no rocket appears early, you build the shuttle yourself and know why you're leaving.
+• Fast travel and bases all make sense and work.
+Economy
+• Few currencies: Cubes (each planet's own money) and Parts. Always whole numbers, never fractions.
+• Big numbers that grow semi-exponentially like an incremental game; leaving the planet costs hundreds of thousands. Time per step stays about steady because income grows too.
+• After two bales you can afford about one upgrade. Overpowered upgrades are slowed; the magnet comes late, is capped and never pulls what Lumi can't lift.
+• Supplies are only found in the world, never crates out of nowhere.
+• Instead of planting by hand, the planet grows plants on its own as you clean it.
+Hexes
+• When a hex reaches 95% clean, the rest clears automatically and it counts as clean.
+• Every starting hex can be fully cleaned with the starter scoop.
+Guidance
+• Goals and story walk you through simply without overdoing it: one goal card at a time, clear words ("Clean a hex", not "this hex").
+• The mission marker (a beam to the sky with a ring) shows only when there's a mission and leads to the place you need to be. It never points at loose pieces or parts, and every target is reachable.
+• Every objective has a trail or waypoint, and the trail always matches what the card says.
+• If something is hard to find, an indicator points to it after a while.
+• Nothing asks you to save up for, or use, something that isn't unlocked yet.
+• Each far base asks you to build its Workbench, Bot Bay and a first robot before it wakes.
+• Requests (side jobs) unlock later, start themselves and never expire.
+• The map shows how much of the planet is clean and what's left.
+Never in the game
+• Gold rings and the timed "3x" salvage surge.
+• Earnings while the game is closed.
+• Busy effects and constant chatter, chirps or beeps.
+• A lake in the middle of the start city, or an ocean there.

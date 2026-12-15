@@ -106,6 +106,7 @@ func read_profile_choice() -> int:
 
 ## [worlds2] Switch to save profile n (1..3) and remember it. The caller reloads the Cradle profile.
 func set_profile(n: int) -> void:
+	finish_write()  # publish the outgoing profile's checkpoint before switching folders
 	profile_slot = clampi(n, 1, PROFILES)
 	DirAccess.make_dir_recursive_absolute(save_dir())
 	if (DevHooks.has("fresh") or DevHooks.has("nosave")) and dev_dir == "":
@@ -118,6 +119,7 @@ func set_profile(n: int) -> void:
 
 ## [worlds2] Erase every save of profile n (its worlds and profile.save), locally and in the cloud.
 func delete_profile(n: int) -> void:
+	finish_write()
 	var dir: String = profile_dir(n)
 	if not DirAccess.dir_exists_absolute(dir):
 		return
@@ -225,6 +227,7 @@ func _process(delta: float) -> void:
 var _write_task: int = -1
 var _write_box: Array = [false]
 var _write_path: String = ""
+var _write_parts: Dictionary = {}
 
 
 ## Waits for a background autosave's file (if any) and announces it. Safe to call any time.
@@ -233,9 +236,20 @@ func finish_write() -> void:
 		return
 	WorkerThreadPool.wait_for_task_completion(_write_task)
 	_write_task = -1
+	var parts := _write_parts
+	_write_parts = {}
 	if bool(_write_box[0]):
-		SteamService.on_saved(_write_path)  # [steam] Steam Cloud upload (no-op without Steam)
-		EventBus.game_saved.emit()
+		_saved(_write_path, parts)
+
+
+func _saved(path: String, parts: Dictionary) -> void:
+	if not parts.is_empty() and path == slot_path():
+		# Publish only a completed checkpoint. A surviving world receipt
+		# can repair a missed profile write on the next load.
+		CradleMode.profile[CradleMode.CampaignParts.KEY] = parts
+		CradleMode.save_profile()
+	SteamService.on_saved(path)
+	EventBus.game_saved.emit()
 
 
 func _exit_tree() -> void:
@@ -297,20 +311,21 @@ func save_game(gather: bool = true, background: bool = false) -> bool:
 		if in_flight():
 			return false
 		get_tree().call_group("persist", "persist_save")
+	var d: Dictionary = GameState.to_dict()
+	var path: String = slot_path()
+	var parts := CradleMode.CampaignParts.stamp(d)
 	if background:
-		var d: Dictionary = GameState.to_dict()
-		var path: String = slot_path()
 		var box: Array = [false]
 		_write_box = box
 		_write_path = path
+		_write_parts = parts
 		_write_task = WorkerThreadPool.add_task(func() -> void: box[0] = SaveManager.write_dict(path, d), false, "autosave")
 		Hitch.mark("autosave gather", h)
 		return true
-	var ok: bool = write_dict(slot_path(), GameState.to_dict())
+	var ok: bool = write_dict(path, d)
 	Hitch.mark("save", h)
 	if ok:
-		SteamService.on_saved(slot_path())  # [steam] Steam Cloud upload (no-op without Steam)
-		EventBus.game_saved.emit()
+		_saved(path, parts)
 	return ok
 
 
@@ -345,6 +360,7 @@ func load_game() -> bool:
 			DirAccess.copy_absolute(path, newer)
 		push_warning("[save] %s is from a newer version (%d > %d): a copy stays as %s" % [path, int(d["version"]), GameState.SAVE_VERSION, newer.get_file()])
 	GameState.from_dict(migrate(d))
+	CradleMode.CampaignParts.restore(d)
 	Pace.sync_flags()  # [pace]
 	EventBus.game_loaded.emit()
 	return true
@@ -362,6 +378,7 @@ func delete_save(s: int = -1) -> void:
 	if FileAccess.file_exists(path):
 		DirAccess.remove_absolute(path)
 		SteamService.on_deleted(path)  # [steam]
+	SaveThumb.remove_for(path)  # [menus] its picture on the Profiles page (systems/save_thumb.gd)
 
 
 ## The save written before the current one stays next to it as <name>.bak: what load_game and the
@@ -401,14 +418,28 @@ static func write_dict(path: String, d: Dictionary) -> bool:
 ## read: the .tmp of a save cut off between its two renames, then the save before it (.bak).
 ## {} when there is no save at `path` at all (a .bak alone is an erased game's leftover, not a save).
 static func read_save(path: String) -> Dictionary:
-	var has_main: bool = FileAccess.file_exists(path)
-	if not has_main and not FileAccess.file_exists(path + ".tmp"):
+	return _read_copy(path, false)
+
+
+## Preview a world using load_game's fallback order and type checks. A preview
+## must never move a file, rewrite an old schema or switch the active profile.
+static func read_world(path: String) -> Dictionary:
+	return _read_copy(path, true)
+
+
+static func _read_copy(path: String, world: bool) -> Dictionary:
+	if not FileAccess.file_exists(path) and not FileAccess.file_exists(path + ".tmp"):
 		return {}
-	var d: Dictionary = read_dict(path) if has_main else {}
-	for ext: String in [".tmp", BACKUP_EXT]:
-		if d.is_empty() and FileAccess.file_exists(path + ext):
-			d = read_dict(path + ext)
-	return d
+	for ext: String in ["", ".tmp", BACKUP_EXT]:
+		if not FileAccess.file_exists(path + ext):
+			continue
+		var d := read_dict(path + ext)
+		if d.is_empty() or (world and not well_formed(d)):
+			continue
+		if world:
+			mend(d)
+		return d
+	return {}
 
 
 static func read_dict(path: String) -> Dictionary:

@@ -12,9 +12,13 @@ const PATH: String = "res://data/bloom.json"
 const CHECK_S: float = 2.0
 
 static var _cfg: Dictionary = {}
+## [GF-154] What the Seed Ark paid since its last notice ({currency: amount}), so the notice names
+## the gift instead of "drops a gift".
+static var ark_paid: Dictionary = {}
 
 var world: Node
 var _t: float = 0.0
+var _wave_notice := false
 var _finale_pending: bool = false
 
 
@@ -109,11 +113,12 @@ static func check(m: Dictionary, held_finale: bool = false) -> Array[String]:
 	return out
 
 
-static func _pay(reward: Dictionary, mult: float) -> String:
+static func _pay(reward: Dictionary, mult: float, paid: Dictionary = {}) -> String:
 	var bits: Array[String] = []
 	for k: String in reward:
 		var amt: float = round(float(reward[k]) * mult)
 		GameState.add_currency(k, BigNum.from_float(amt))
+		paid[k] = float(paid.get(k, 0.0)) + amt
 		bits.append(L10nFmt.amount(k, amt, true))  # [i18n2]
 	return "  ".join(bits)
 
@@ -171,7 +176,7 @@ static func ark_step() -> int:
 		st["start"] = float(st["start"]) + ark_target(w)
 		st["wave"] = w + 1
 		var a: Dictionary = cfg().get("seed_ark", {})
-		_pay(a.get("reward", {}), pow(float(a.get("reward_growth", 1.35)), w))
+		_pay(a.get("reward", {}), pow(float(a.get("reward_growth", 1.35)), w), ark_paid)
 		GameState.inc_stat("ark_waves")
 		n += 1
 	return n
@@ -227,6 +232,11 @@ func _visit_biome() -> void:
 		return
 	seen.append(b)
 	GameState.flags["biomes_visited"] = seen
+	# The planet's ground cover also runs under its buildings. Keep the
+	# discovery, but leave the greeting at a named landing yard to WREN.
+	var k := Homeward.current_planet()
+	if k > 0 and not StoryArc.arrive_lines(k).is_empty():
+		return
 	var nm: String = tr(str(Economy.biome_set(b).get("name", b.capitalize())))
 	EventBus.toast.emit(tr("Wilderness: %s.") % nm, "story")
 	if world.get("wren") != null:
@@ -272,13 +282,33 @@ func _process(delta: float) -> void:
 	var got: Array[String] = check(measure_now(), Homeward.finale_closed())
 	for id: String in got:
 		_celebrate(id)
-	var waves: int = ark_step()
-	if waves > 0:
-		var w: int = int(ark_state()["wave"])
-		EventBus.toast.emit(tr("Seed Ark wave %d planted across Verdance. The Cradle drops a gift. Next wave: %d blooms.") % [w, ark_target(w)], "story")
-		Audio.play("fanfare", 1.1, -8.0)
-		if world and world.get("wren") != null:
-			world.wren.say("ark_wave", 1.0, true)
+	_report_waves()
+
+
+## The crew keeps planting during the Cradle's answer. Pay every wave
+## now, but let the broadcast finish before announcing the latest total.
+func _report_waves() -> void:
+	var waves := ark_step()
+	if CradleAnswers.playing:
+		_wave_notice = _wave_notice or waves > 0
+		return
+	if waves == 0 and not _wave_notice:
+		return
+	EventBus.toast.emit(ark_notice(), "story")
+	Audio.play("fanfare", 1.1, -8.0)
+	if not _wave_notice and world and world.get("wren") != null:
+		world.wren.say("ark_wave", 1.0, true)
+	_wave_notice = false
+
+
+## [GF-154] The Seed Ark's notice, naming every gift paid since the last one ("+5.3K cubes"), then
+## clearing the tally.
+static func ark_notice() -> String:
+	var w: int = int(ark_state()["wave"])
+	var text := TranslationServer.translate("Seed Ark wave %d planted across Verdance. The Cradle drops a gift. Next wave: %d blooms.") % [w, ark_target(w)]
+	var gift := _reward_text(ark_paid)
+	ark_paid = {}
+	return text + ("  " + gift if gift != "" else "")
 
 
 func _celebrate(id: String) -> void:
@@ -286,15 +316,23 @@ func _celebrate(id: String) -> void:
 	for m: Dictionary in milestones():
 		if str(m["id"]) == id:
 			ms = m
-	EventBus.toast.emit(tr("Verdance Bloom: %s. %s") % [tr(str(ms.get("name", id))), tr(str(ms.get("desc", "")))], "story")
-	EventBus.toast.emit(_reward_text(ms.get("reward", {})), "hint")
-	Audio.play("fanfare", 0.9, -4.0)
+	var finale := bool(ms.get("finale", false))
+	var title := tr(str(ms.get("name", id)))
+	var reward := _reward_text(ms.get("reward", {}))
+	if finale:
+		# The answer tells us why the ship must stay in orbit. Give the
+		# reward a single line and let the film have the radio and music.
+		EventBus.toast.emit(title + "  ·  " + reward, "story")
+	else:
+		EventBus.toast.emit(tr("Verdance Bloom: %s. %s") % [title, tr(str(ms.get("desc", "")))], "story")
+		EventBus.toast.emit(reward, "hint")
+		Audio.play("fanfare", 0.9, -4.0)
 	if world and world.get("patch") != null:
 		var bp: Vector3 = (world.patch as Node3D).global_position
 		Vfx.burst("big_sparkle", bp + OrbitUp.up(bp) * 1.5, Color(0.8, 1.0, 0.6))  # [orbB] local up
-	if world and world.get("wren") != null:
+	if not finale and world and world.get("wren") != null:
 		world.wren.say("bloom_milestone", 1.0, true)
-	if bool(ms.get("finale", false)) and not Homeward.ends_here():
+	if finale and not Homeward.ends_here():
 		play_finale()
 
 

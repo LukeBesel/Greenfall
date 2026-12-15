@@ -12,13 +12,14 @@
     "petals": ["#faf5e6", "#ffdb4d", "#f59ec7", "#a899f2", "#ff994d"]
    },
    "town": {
-    "_doc": "Each city block rates the cells in and round it. swept_at: clean share for stage 1 (first windows glow at dusk). awake_at: clean share for stage 2 (street lamps on). planted_cells: planted cells (hex level 2+) that, with the block awake, make stage 3 (neon, string lights, shop windows). lit_windows: share of windows lit at dusk per stage 0..3 (4 numbers). lamps_at_stage / signs_at_stage: the stage that turns street lamps / signs and string lights on. ease_s: seconds a block's colour and windows take to follow a change.",
+    "_doc": "Each city block rates the cells in and round it. swept_at: clean share for stage 1 (first windows glow at dusk). awake_at: clean share for stage 2 (street lamps on). planted_cells: planted cells (hex level 2+) that, with the block awake, make stage 3 (neon, string lights, shop windows). lit_windows: share of windows lit at dusk per stage 0..3 (4 numbers). lamps_at_stage / signs_at_stage: the stage that turns street lamps / signs and string lights on. A fully cleared block repairs its buildings and paving over repair_s seconds. Its colour and lamps change over ease_s seconds.",
     "swept_at": 0.55,
     "awake_at": 0.9,
     "planted_cells": 1,
     "lit_windows": [0.0, 0.07, 0.22, 0.5],
     "lamps_at_stage": 2,
     "signs_at_stage": 3,
+    "repair_s": 2.4,
     "ease_s": 7.0
    },
    "flutter": {
@@ -152,6 +153,11 @@
    }
   },
   "verdance": {
+   "ground": {
+    "_doc": "After a block clears, the first patches fill during the next few seconds. These values shape only the first visual growth phase. Its end time, hex levels, paid work and the later meadow stages stay the same.",
+    "shoot_s": 3.5,
+    "shoot_share": 0.8
+   },
    "flora": {
     "_doc": "Verdance's bases (data/planets.json verdance.hubs ids).",
     "hubs": {

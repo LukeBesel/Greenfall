@@ -80,13 +80,13 @@ static func _jb(b: JoyButton) -> InputEvent:
 ## y. `relative` is measured on the stretched 1280x720 canvas: full screen at 1440p halved the turn
 ## for the same hand movement and a 150% interface scale cut it by a third. A motion made in code
 ## with only `relative` set still counts.
-static func mouse_look(m: InputEventMouseMotion, inv: float) -> Vector2:
+static func mouse_look(m: InputEventMouseMotion, inv: float, invx: float = 1.0) -> Vector2:
 	var d: Vector2 = m.screen_relative
 	if d == Vector2.ZERO:
 		d = m.relative
 	else:
 		d /= maxf(DisplayServer.screen_get_scale(), 1.0)
-	return Vector2(d.x, d.y * inv)
+	return Vector2(d.x * invx, d.y * inv)  # [menus] invx: Invert look X
 
 
 func _init() -> void:
@@ -229,13 +229,19 @@ func _usable_now() -> bool:
 
 func _sample_move() -> void:
 	var f: int = Engine.get_physics_frames()
-	var dt: float = 1.0 / Engine.physics_ticks_per_second if _move_frame < 0 else float(maxi(f - _move_frame, 1)) / Engine.physics_ticks_per_second
+	var dt: float = 1.0 / Engine.physics_ticks_per_second if _move_frame < 0 else float(f - _move_frame) / Engine.physics_ticks_per_second
 	_move_frame = f
 	var raw: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_back", 0.0)
 	_move_v = _stick.feed(raw, dt) if enabled else Vector2.ZERO
 
 
 # --- what play reads ----------------------------------------------------------------------------
+
+## The last flight frame and the first controllable frame can share one physics tick.
+## Read the stick again without advancing the scoop or interact latches.
+func sample_touchdown() -> void:
+	_sample_move()
+
 
 func get_world_move(cam_yaw: float) -> Vector3:
 	if not enabled:

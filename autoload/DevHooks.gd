@@ -4,6 +4,7 @@ extends Node
 ## Flags:
 ##   --fresh            ignore and don't write the save file
 ##   --nosave           don't write saves (but load if present)
+##   --shot-after-load  count shot delay in gameplay seconds from the end of loading, exit after last shot
 ##   --shot=PATH        save a viewport PNG (res:// or relative to project) after --shot-delay seconds
 ##   --shots=N          take N screenshots spaced by --shot-every seconds (suffix _0, _1, ...)
 ##   --quit-after=S     quit after S seconds (game time)
@@ -47,6 +48,8 @@ extends Node
 ##   --pad-audit        [deck] open every screen pad-only and check focus reachability + B to close
 ##   --scene-stats[=S]  [deck] print a geometry census (tools/scene_stats.gd) after S s (headless ok)
 ##   --tex-census[=S]   [mem] print a texture and memory census (tools/tex_census.gd) after S s (rendered for VRAM)
+##   --cpu-census[=S]   [frame-cpu] main-thread CPU per frame by script, S s after load (tools/cpu_census.gd,
+##                      headless ok; --cpu-census-quit quits when done)
 ##   --objective=N --objective-clean=F --near-part --hints-full --requests-unlocked --detector-on --signal-tower=N  [onboard] story objectives (shots)
 ##   --tab=contracts    with --open=upgrades: the Requests board and its reward track [money] (--contracts-sample fills it)
 ##   [hud] --lumi-level=N start at Lumi Level N; --lumi-xp=N grant N XP; --lumi-levelup=S level up S s after start
@@ -59,6 +62,8 @@ extends Node
 ##                      --tab=builder [--builder-robot=N --builder-slot=ID --builder-opt=N] focuses a part
 ##   [ui2] --locker opens the workbench Locker before hub level 3 (--tab=locker; cosmetics/builder/trade map to locker/bots)
 ##   [vqa2] --no-junk-lod keeps all junk on its near mesh (A/B perf); --lod-debug prints junk LOD flips
+##   [stutter] --shader-watch: shaders first seen in play, pipeline compile counters, material copies
+##             (systems/shader_watch.gd); --shader-watch-record[=PATH] adds every key seen to data/shader_warm.json
 ##   --frontier=ID      [biomes] start in a frontier district (dust_flats, frozen_port, sunken_city, cradle_returns);
 ##                      --frontiers-open lets the rocket fly there without the unlocks; --storm[=S] sandstorm after S s
 ##                      (--storm-hold keeps it blowing); --thaw-all; --frontier-heaters=N; --frontier-greenhouses=N;
@@ -77,6 +82,7 @@ extends Node
 var args: Dictionary = {}
 var _elapsed: float = 0.0
 var _shots_taken: int = 0
+var _play_seconds: float = 0.0
 var _perf_t: float = 0.0
 var _start_ms: int = Time.get_ticks_msec()
 ## [v7look] Flags that make a run leave user://settings.cfg alone (Settings.no_write).
@@ -118,6 +124,10 @@ func _ready() -> void:
 			var base_hz: int = int(ProjectSettings.get_setting("physics/common/physics_ticks_per_second", 120))
 			Engine.physics_ticks_per_second = int(ceil(base_hz * Engine.time_scale / 4.0))
 			Engine.max_physics_steps_per_frame = maxi(Engine.max_physics_steps_per_frame, 8 * int(ceil(Engine.time_scale / 4.0)))
+	if has("shader-watch"):  # [stutter] shaders first seen in play (systems/shader_watch.gd)
+		var sw := ShaderWatch.new()
+		sw.name = "ShaderWatch"
+		add_child(sw)
 	if has("l10n-audit"):  # [l10n] untranslated on-screen text (tools/l10n_audit.gd), use with --locale=pseudo
 		var au := L10nAudit.new()
 		au.name = "L10nAudit"
@@ -126,8 +136,12 @@ func _ready() -> void:
 		add_child(load("res://tools/quality_switch_probe.gd").new())
 	if has("pause-audio-probe"):  # [v8pause] what still sounds in the pause menu (tools/pause_audio_probe.gd)
 		add_child(load("res://tools/pause_audio_probe.gd").new())
+	if has("cpu-census"):  # [frame-cpu] main-thread CPU per frame by script (tools/cpu_census.gd)
+		add_child(load("res://tools/cpu_census.gd").new())
 	if has("pad-audit"):  # [deck] controller-only screen audit (tools/pad_audit.gd)
 		add_child(PadAudit.new())
+	if has("walk-menus"):  # [menus] title / pause / Settings walked with real keys, mouse and pad (tools/walk_menus.gd)
+		add_child(load("res://tools/walk_menus.gd").new())
 	if has("no-hud"):  # [steam] store/trailer shots without HUD, toasts and subtitles
 		add_child(load("res://steam/store_shots.gd").new())
 	if has("demo-end"):  # [steam] open the end-of-demo screen after S seconds (screenshots)
@@ -187,8 +201,16 @@ func _process(delta: float) -> void:
 		var count: int = int(get_f("shots", 1.0))
 		var delay: float = get_f("shot-delay", 2.0)
 		var every: float = get_f("shot-every", 1.0)
-		if _shots_taken < count and _elapsed >= delay + every * _shots_taken:
+		var after_load := has("shot-after-load")
+		if after_load and not Loader.busy() and not get_tree().paused:
+			var scene := get_tree().current_scene
+			if scene and scene.get("patch") != null and not scene.get("building"):
+				_play_seconds += delta
+		var clock := _play_seconds if after_load else _elapsed
+		if _shots_taken < count and clock >= delay + every * _shots_taken and (not after_load or clock > 0.0):
 			_take_shot(count)
+			if after_load and _shots_taken == count:
+				get_tree().quit()
 	if has("perf"):
 		# Wall clock too: on software rendering the clamped delta never adds up to 3 s.
 		_perf_t = maxf(_perf_t + delta, _elapsed - _perf_wall)
@@ -218,6 +240,8 @@ func _process(delta: float) -> void:
 		print("[DevHooks] quitting after %.1fs" % _elapsed)
 		if has("report"):
 			print("[report] cubes=%s stats=%s parts=%d" % [GameState.get_currency("cubes").format(), JSON.stringify(GameState.stats), GameState.parts.size()])
+		if has_node("ShaderWatch"):  # [stutter]
+			(get_node("ShaderWatch") as ShaderWatch).report()
 		if has_node("L10nAudit"):  # [l10n]
 			(get_node("L10nAudit") as L10nAudit).report()
 		get_tree().quit()

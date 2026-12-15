@@ -12,6 +12,30 @@ class StubWorld:
 	var intro: Intro
 
 
+class FirstShot:
+	extends Cine
+	var titles := 0
+
+	func fade_to(_a: float, _dur: float) -> void:
+		pass
+
+	func caption(_t: String) -> void:
+		titles += 1
+		skipped = true  # stop on the opening frame, before the dialogue
+
+
+class LongReply:
+	extends Cine
+	var sent: Array[String] = []
+	var overlap := false
+
+	func wren(t: String, stage_n: int = 2) -> void:
+		overlap = overlap or Subtitles.current.is_busy()
+		sent.append(t)
+		# A translation that takes several pages even for a short cue.
+		super.wren((t + " ").repeat(3).strip_edges(), stage_n)
+
+
 func test_wren_is_the_only_voice_and_says_the_whole_chain() -> void:
 	var lines: Dictionary = Intro.lines()
 	var all: String = ""
@@ -21,8 +45,8 @@ func test_wren_is_the_only_voice_and_says_the_whole_chain() -> void:
 		assert_lt(str(l[0]).length(), 115, "%s: one short line" % key)
 		all += " " + str(l[0]).to_lower()
 	assert_lte(lines.size(), 10, "few lines: the pictures carry it")
-	# Who sleeps and why, what Lumi keeps, why she lets go, why she cannot follow, the first job.
-	for need: String in ["green", "trash", "people sleep", "last plants", "glass", "tray", "pod", "let you go", "engines", "find you", "workbench", "signal tower"]:
+	# Who sleeps and why, what Lumi keeps, why he lets go, why he cannot follow, the first job.
+	for need: String in ["green", "trash", "settlers sleep", "last plants", "glass", "tray", "pod", "let you go", "engines", "find you", "workbench", "signal tower"]:
 		assert_true(all.contains(need), "the film says: %s" % need)
 	for gone: String in ["ledger", "hull breach", "came apart", "for days", "little seed-keeper"]:
 		assert_false(all.contains(gone), "not in the film any more: %s" % gone)
@@ -86,9 +110,101 @@ func test_the_ark_can_be_broken_and_go_dark() -> void:
 	assert_lt(ark.pod_world(0).y, ark.global_position.y - 6.0, "the pods hang under the keel")
 
 
+func test_cradle_answer_opens_only_the_exterior_and_respects_skip_during_fade() -> void:
+	var answer := CradleAnswers.new()
+	var c := FirstShot.new()
+	add_child_autofree(answer)
+	add_child_autofree(c)
+	var disabled := get_viewport().disable_3d
+	c.skipped = true
+	await answer._show_system(c)
+	assert_null(c.stage)
+	assert_eq(c.titles, 0)
+	assert_eq(get_viewport().disable_3d, disabled)
+	var profile := CradleMode.profile
+	CradleMode.profile = CradleMode.default_profile()
+	c.skipped = false
+	await answer._show_system(c)
+	CradleMode.profile = profile
+	var st := c.stage
+	assert_eq(c.titles, 1)
+	assert_true(get_viewport().disable_3d)
+	assert_true(st.ark.is_visible_in_tree() and st.planet.is_visible_in_tree())
+	assert_eq(st.cam.global_position, Vector3(34, 10, 58))
+	assert_eq(st.root_of("space").find_children("Planet_*", "MeshInstance3D", false, false).size(), 4)
+	assert_null(st.root_of("vault"), "no cold plant model loads behind the fade")
+	assert_null(st.root_of("garden"))
+	assert_null(st.pod)
+	c.close_stage()
+	assert_false(get_viewport().disable_3d)
+	get_viewport().disable_3d = disabled
+
+
+func test_cradle_cues_follow_the_bar_even_with_long_translations(
+		mode: String = use_parameters(["read", "skip", "hidden"])) -> void:
+	var old := Settings.subtitles_enabled
+	var previous := Subtitles.current
+	Settings.subtitles_enabled = mode != "hidden"
+	var was_playing := CradleAnswers.playing
+	CradleAnswers.playing = true
+	Subtitles.force_low(true)
+	var bar := Subtitles.new()
+	add_child_autofree(bar)
+	bar.set_process(false)
+	var answer: CradleAnswers = autofree(CradleAnswers.new())
+	var film: LongReply = autofree(LongReply.new())
+	film.world = self
+	film._cap = autofree(Label.new())
+	var finished: Array[String] = []
+	bar.line_done.connect(func(speaker: String) -> void: finished.append(speaker))
+	var time := 0.0
+	var done := false
+	for frame: int in 2400:
+		done = answer._advance_transmission(film, 0.25)
+		if done:
+			break
+		if mode == "skip" and film.sent.size() == CradleAnswers.LINES.size():
+			assert_true(bar.is_busy("wren"), "the last reply still owns the screen")
+			assert_false(answer._advance_transmission(film, 0.0), "pause holds the final reply")
+			film.skipped = true
+			done = answer._advance_transmission(film, 0.0)
+			break
+		time += 0.25
+		bar._process(0.25)
+	assert_true(done, mode)
+	assert_false(film.overlap, "the next cue waits through every page of the previous one")
+	if mode == "hidden":
+		var duration := 0.5
+		for line: Array in CradleAnswers.LINES:
+			duration += float(line[1])
+		assert_almost_eq(time, duration, 0.25)
+		assert_true(bar.shown_log.is_empty(), "the bar never schedules an invisible page")
+		assert_false(bar.is_busy())
+	else:
+		assert_eq(film.sent.size(), CradleAnswers.LINES.size())
+		if mode == "read":
+			assert_eq(finished.count("wren"), CradleAnswers.LINES.size())
+			assert_false(bar.is_busy(), "no dialogue left for the play HUD")
+		else:
+			assert_true(film.skipped, "skip hands control straight to Cine.end")
+	# Skip fires when the last reply is queued, possibly during the gap
+	# after the previous one. Only pages that began reading are starts.
+	var expected := 0 if mode == "hidden" else 1 + CradleAnswers.LINES.size()
+	if mode == "skip" and bar.current_text().is_empty():
+		expected -= 1
+	assert_eq(bar.cradle_starts, expected, "each visible cue counts once")
+	assert_eq(bar.starts_total, 0, "the scripted conversation leaves gameplay radio slots open")
+	CradleAnswers.playing = was_playing
+	Subtitles.force_low(false)
+	Subtitles.current = previous
+	Settings.subtitles_enabled = old
+
+
 func test_the_vault_is_a_room_with_plants() -> void:
 	var st := SpaceStage.new()
 	add_child_autofree(st)
+	assert_not_null(st.pod, "the opening still follows the escape pod")
+	assert_not_null(st.root_of("garden"), "the memory set is still available")
 	st.show_set("vault")
 	var root: Node3D = st.root_of("vault")
 	assert_not_null(root.get_node_or_null("Glass"), "under the dome's glass")

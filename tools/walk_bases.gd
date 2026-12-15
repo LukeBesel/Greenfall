@@ -26,6 +26,118 @@ const MAIN: Array[int] = [9, 7, 8, 2, 4]
 static var _t0: int = 0
 
 
+## --walk-travel --walk-travel-returns on a copy of a --walk-journey save.
+## Start with the Garden Row rocket and the station-two gear and crews.
+## Exercise normal returns, one diversion, an emergency supply trip and a
+## second trip with a skip while covered, then Continue at the damaged hull.
+static func returns(so: SliceOrbit) -> void:
+	var sites := so.sites
+	var hp := sites.purpose
+	var tree := so.get_tree()
+	var start := sites.rocket_site()
+	var ready := SaveManager.dev_dir != "" and Hub.rocket_built() and HubPlan.woken(9) and not HubPlan.seen(7) and start in [0, 9]
+	WalkTravel._check(ready and not DevHooks.has("hop-skip"), "start from a scratch journey save before the first climb")
+	if not ready or DevHooks.has("hop-skip"):
+		return
+	var crew := _crew(so)
+	# The walking fixture may start after the home crew step. Ensure
+	# there is work to track on both sides of the first return.
+	for site: int in [0, 9]:
+		var cell: int = int(so.globe.sites[site]["cell"])
+		if crew.hub_robots(cell).is_empty():
+			crew.spawn("scoopie", 0, crew.depot_of(cell), cell)
+	# Journey builds the rocket without shopping for gear. Test the same
+	# equipment as the station-two walk, then empty the purse for takeoff.
+	if GameState.upgrades.is_empty():
+		WalkTravel._apply_state(WalkTravel.S2)
+	var staff := _staff(so)
+	var gear := GameState.upgrades.duplicate(true)
+	var capacity := (so.w.get("patch") as Patch).capacity()
+	WalkTravel._check(staff.size() >= 2 and not gear.is_empty(), "loaded crews and equipment: %s, %s" % [staff, gear])
+	var visits := int(GameState.stats.get("hubs_seen", 0))
+	WalkTravel._set_money(0.0, 0.0)
+	var arrivals: Array[int] = []
+	sites.hop.hopped.connect(func(i: int) -> void:
+		var name := HubPlan.hub_name(hp.planet, i)
+		var title := hp.title_node()
+		var head := title.get_child(0) as Label if title else null
+		WalkTravel._check(head != null and head.text == name.to_upper(), "%s: title on touchdown" % name)
+		WalkTravel._check(sites.rocket_spot.visible and sites.rocket_spot.global_position.distance_to(sites.sm.pad_xf(i).origin) < 0.5,
+			"%s: the rocket interaction moved with the pilot" % name)
+		WalkTravel._check((sites.hop._out_tw != null) != sites.hop._skipped, "%s: the pilot climbs out unless skipped" % name)
+		WalkTravel._check(not so.globe.streamer._centres.has(SphereStreamer.LANDING_CENTRE), "%s: the pilot owns the ground ring" % name)
+		arrivals.append(i))
+	var route: Array[int] = [9 - start, start, 7, 9, 7, 9, 7]
+	for n: int in route.size():
+		var dest := route[n]
+		var place := HubPlan.hub_name(hp.planet, dest)
+		await _fly(so, dest, place, n == 5)
+		if sites.rocket_site() != dest:
+			return
+		SaveManager.finish_write()
+		var data := SaveManager.read_save(SaveManager.slot_path())
+		WalkTravel._check(int(data.get("orbit", {}).get("rocket_site", -1)) == dest, "%s: the touchdown is already on disk" % place)
+		WalkTravel._check(sites.hop._divert == (n == 2) and is_finite(sites.hop.clear_min), "%s: the diversion occurs only once" % place)
+		WalkTravel._check(sites.hop.parked() != null and (sites.hop.parked().condition == ShipModel.COND_WRECK) == (n >= 2),
+			"%s: the hull keeps its condition" % place)
+		await WalkTravel._wait(tree, 2.0)
+		var ob := so.w.get("objectives") as Objectives
+		var id := str(ob.current().get("id", ""))
+		WalkTravel._check(id == ("hub_fly_3" if n < 2 else "hub_wake_3"), "%s: mission %s" % [place, id])
+		WalkTravel._check(_staff(so) == staff and GameState.upgrades == gear and is_equal_approx((so.w.get("patch") as Patch).capacity(), capacity),
+			"%s: crews, upgrades and chest capacity intact" % place)
+	WalkTravel._check(arrivals == route and int(GameState.stats.get("hubs_seen", 0)) == visits + 1, "each touchdown registered once and only Gantry was a new town")
+	var restored := await _reload(so, 7, "after the emergency round trip")
+	if restored:
+		WalkTravel._check(_staff(restored) == staff and GameState.upgrades == gear and is_equal_approx((restored.w.get("patch") as Patch).capacity(), capacity),
+			"Continue keeps the same workers at each base and the same gear")
+		WalkTravel._check(restored.sites.hop.parked() != null and restored.sites.hop.parked().condition == ShipModel.COND_WRECK,
+			"Continue keeps the damaged hull")
+
+
+static func watch_cover(so: SliceOrbit, dest: int, skip_covered: bool) -> void:
+	var tree := so.get_tree()
+	var hop := so.sites.hop
+	var from := so.sites.rocket_site()
+	hop.approaching.connect(func() -> void:
+		var pad := so.sites.sm.pad_xf(dest).origin
+		var safe := true
+		for c: int in so.globe.grid.chunks_within(pad, SphereStreamer.LANDING_CLEAR_M):
+			safe = safe and so.globe.streamer.has_collision(c)
+		WalkTravel._check(safe and hop._veil and hop._veil.color.a >= 1.0, "solid ground before revealing the destination")
+		WalkTravel._check(SaveManager.in_flight() and not SaveManager.save_game(), "a save under cover is blocked")
+		var save := SaveManager.read_save(SaveManager.slot_path())
+		WalkTravel._check(int(save.get("orbit", {}).get("rocket_site", -1)) == from, "the last checkpoint still has the departure pad"),
+		CONNECT_ONE_SHOT)
+	var last := Time.get_ticks_msec()
+	var deadline := last + 120000
+	var covered_ms := 0
+	var longest := 0
+	var frames := 0
+	var tapped := false
+	while hop.flying and last < deadline:
+		await tree.process_frame
+		var now := Time.get_ticks_msec()
+		if hop._veil and hop._veil.color.a >= 1.0:
+			frames += 1
+			covered_ms += now - last
+			longest = maxi(longest, now - last)
+			if skip_covered and not tapped and hop._destination_title:
+				tapped = true
+				await WalkTravel._tap(tree, "interact")
+		last = now
+	print("%s   cover %d -> %d: %d frames, %d ms, longest %d ms" % [TAG, from, dest, frames, covered_ms, longest])
+	WalkTravel._check(not hop.flying and hop._skipped == skip_covered and tapped == skip_covered, "only the deliberate skip at the destination caption cuts the approach")
+
+
+static func _staff(so: SliceOrbit) -> Array[String]:
+	var list: Array[String] = []
+	for bot: Dictionary in _crew(so).units:
+		list.append("%s/%s/%s" % [bot.hub, bot.type, bot.name])
+	list.sort()
+	return list
+
+
 static func run(so: SliceOrbit) -> void:
 	_t0 = Time.get_ticks_msec()
 	var w: Node = so.w
@@ -226,6 +338,13 @@ static func _far_bench_row(so: SliceOrbit, site: int, what: String) -> void:
 		if has:
 			break
 		print("%s   all: at %s E at the workbench, try %d: open %s, no '%s' row yet" % [TAG, HubPlan.hub_name(so.sites.sm.planet_id, site), attempt + 1, str(up != null and up.is_open), what])
+	if not (up != null and up.is_open and has):  # what was there instead, for the log
+		var seen: PackedStringArray = []
+		if up and up.is_open:
+			for n: Node in up.find_children("*", "", true, false):
+				if (n is Label or n is Button) and (n as Control).is_visible_in_tree() and str(n.get("text")) != "":
+					seen.append(str(n.get("text")).left(30))
+		print("%s   all: bench open %s, prompt '%s', shown: %s" % [TAG, str(up != null and up.is_open), (w.get("interactables") as Interactables).prompt(p.global_position) if w.get("interactables") else "?", ", ".join(seen.slice(0, 40))])
 	WalkTravel._check(up != null and up.is_open and has, "at %s the card '%s' points at this base's workbench: E opens it, and it has the %s" % [HubPlan.hub_name(so.sites.sm.planet_id, site), card, what])
 	await WalkTravel._shot(tree, "far_bench_%d" % site)
 	if up and up.is_open:
@@ -247,11 +366,11 @@ static func _money_for_next(so: SliceOrbit) -> void:
 
 
 ## E at the rocket, Fly by the base's row, the flight; checks the purse is the same purse after.
-static func _fly(so: SliceOrbit, to_site: int, what: String) -> void:
+static func _fly(so: SliceOrbit, to_site: int, what: String, skip_covered: bool = false) -> void:
 	var os_: OrbitSites = so.sites
 	print("%s   all: flight %s (from site %d)" % [TAG, what, os_.rocket_site()])
 	var first: bool = not HubPlan.seen(to_site) and not HubPlan.is_home(os_.sm.planet_id, to_site)
-	await WalkTravel._fly_by_click(so, to_site, first and HubPlan.is_main(os_.sm.planet_id, to_site))
+	await WalkTravel._fly_by_click(so, to_site, first and HubPlan.is_main(os_.sm.planet_id, to_site), skip_covered)
 	WalkTravel._check(os_.sm.nearest == to_site and os_.rocket_site() == to_site, "%s: landed (at site %d, rocket at %d)" % [what, os_.sm.nearest, os_.rocket_site()])
 
 
@@ -471,6 +590,8 @@ static func _quit_mid_flight(so: SliceOrbit, to_site: int) -> SliceOrbit:
 	await WalkTravel._click(tree, b)
 	await WalkTravel._frames(tree, 3)
 	WalkTravel._check(os_.hop.flying, "quit in flight: the ship lifts off")
+	# Lumi climbs aboard and the engines spool on the pad first (HubHop._spool); the leg starts after.
+	WalkTravel._check(await WalkTravel._airborne(tree, os_.hop), "quit in flight: the ship leaves the pad (progress %.3f)" % os_.hop.progress)
 	# The flight stops with the game: under the pause menu the ship does not fly on, and the key
 	# that closes the menu does not skip the flight.
 	await WalkTravel._wait(tree, 0.6)

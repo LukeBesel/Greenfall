@@ -17,11 +17,18 @@ const PALETTE: Dictionary = {
 	"awn_red": "#a8432e", "awn_cream": "#e4d6b4", "awn_teal": "#2f6b6e", "awn_ochre": "#c4913a", "awn_green": "#4f6b3a",
 	"fruit_a": "#c4562a", "fruit_b": "#d8ac3a", "fruit_c": "#6f8e38", "flower_a": "#d0566e", "flower_b": "#efe2c2",
 	"flower_c": "#e0a23a", "clock": "#ebe2c9", "dome": "#52765f", "main": "cream", "accent": "#2f6b6e", "pole": "#2d3a34",
+	"moss": "#3d5a2a", "olive": "#5c7a3a", "straw": "#b58439", "russet": "#874829",
+	"earth": "#463b2d", "brass": "#b6884e",
 }
 const BUNTING: PackedStringArray = ["paint:awn_red", "paint:awn_cream", "paint:awn_teal", "paint:awn_ochre"]
+enum Habit { UPRIGHT, PEAR, SWEPT }
+enum Wood { TRUNK, BOUGH, TIP, ELBOW, TWIG }
+const ELBOW := Vector3(1.65, 0.52, 0.0)
+const BLOSSOM := 7
 
-## [MeshInstance3D, lo, hi, fixed state]
+## [MeshInstance3D, lo, hi, fixed state, index of the foliage surface]
 var _parts: Array = []
+var _staged: Array = []  # [todo-qa] [CollisionShape3D, from level, to level]: solids of one group only
 
 
 class Batch:
@@ -39,6 +46,9 @@ class Batch:
 
 
 func set_state(_c: BaseCharacter, state: String, level: int) -> void:
+	for sd: Array in _staged:
+		if is_instance_valid(sd[0]):
+			(sd[0] as CollisionShape3D).set_deferred("disabled", level < int(sd[1]) or level > int(sd[2]))
 	for p: Array in _parts:
 		var mi: MeshInstance3D = p[0]
 		if not is_instance_valid(mi):
@@ -46,6 +56,16 @@ func set_state(_c: BaseCharacter, state: String, level: int) -> void:
 		mi.visible = level >= int(p[1]) and level <= int(p[2])
 		var fixed: String = p[3]
 		KitMat.apply(mi, fixed if fixed != "" else state, level >= 2)
+		if p[4] >= 0:
+			mi.set_surface_override_material(p[4], FloraKit.material())
+
+
+## [todo-qa] A solid box that stands only while its group (GROUPS) is shown.
+func staged(c: BaseCharacter, group: String, at: Vector3, size: Vector3, yaw: float = 0.0) -> void:
+	var gd: Array = GROUPS.get(group, [1, 5, ""])
+	var cs: CollisionShape3D = c.staged_solid(at, size, yaw)
+	cs.disabled = c.level < int(gd[0]) or c.level > int(gd[1])
+	_staged.append([cs, gd[0], gd[1]])
 
 
 ## Commits a batch's groups under c.
@@ -57,7 +77,10 @@ func flush(c: BaseCharacter, bt: Batch, label: String = "") -> void:
 		var gd: Array = GROUPS.get(gname, [1, 5, ""])
 		var mi: MeshInstance3D = c.add_kit(b, Transform3D.IDENTITY, gd[2] if str(gd[2]) != "" else "")
 		mi.name = "%s_%s" % [label, gname] if label != "" else gname
-		_parts.append([mi, gd[0], gd[1], gd[2]])
+		var leaves := (mi.mesh as ArrayMesh).surface_find_by_name("leaves" if gname == "alive" else "foliage")
+		if leaves >= 0:
+			mi.set_surface_override_material(leaves, FloraKit.material())
+		_parts.append([mi, gd[0], gd[1], gd[2], leaves])
 	bt.builders.clear()
 
 
@@ -71,59 +94,304 @@ static func _yaw(y: float) -> Basis:
 
 # --- Pieces ------------------------------------------------------------------------------------
 
-## A street tree in an iron grate: trunk and bare branches always, a leafy crown from level 2.
+## The same atlas as the canopy has bark in tile 6. Supply stationary wood
+## weights and unwrap the lathe around that strip. A trunk on the kit's
+## paint surface picked up the lantern posts' exposed metal and rust.
+static func _bark(kind: int) -> Array:
+	return KitMesh._prim("avenue_bark:%d" % kind, func() -> Array:
+		var profile := PackedVector3Array([Vector3.RIGHT, Vector3(0.58 if kind == Wood.BOUGH else 0.0, 1, 0)])
+		var sides := 5
+		if kind == Wood.TRUNK:
+			sides = 8
+			profile = PackedVector3Array([Vector3.ZERO, Vector3(0.27, 0, 0), Vector3(0.18, 0.056, 0),
+				Vector3(0.146, 0.21, 0), Vector3(0.13, 0.42, 0), Vector3(0.14, 0.5, 0),
+				Vector3(0.09, 0.62, 0), Vector3(0, 0.64, 0)])
+		elif kind == Wood.ELBOW:
+			sides = 3
+			profile = PackedVector3Array([Vector3.RIGHT, Vector3(0.56, ELBOW.y, 0), Vector3.UP])
+		elif kind == Wood.TWIG:
+			sides = 3
+		var shape := KitMesh.lathe(profile, sides).duplicate()
+		var verts: PackedVector3Array = shape[0]
+		var col: PackedColorArray = shape[2]
+		var uv: PackedVector2Array = shape[3]
+		for i: int in verts.size():
+			var p := verts[i]
+			var radius := maxf(0.05, Vector2(p.x, p.z).length())
+			var s := uv[i].x / (TAU * radius)
+			var h := p.y
+			if kind == Wood.TRUNK:
+				# Fluted roots and a gentle crook. Keep the offsets smaller than
+				# the stem radius so every branch still starts inside the trunk.
+				var flare := 1.0 + 0.21 * cos(s * TAU * 3.0) * (1.0 - smoothstep(0.0, 0.18, h))
+				verts[i] = Vector3(p.x * flare + 0.061 * sin(h * 10.0), h, p.z * flare - 0.036 * sin(h * 14.0))
+				# Mirror the bark strip at actual rings. One pass up a 5 m
+				# trunk stretched its fine furrows into long vertical stripes.
+				s += sin(h * 12.0) * 0.05
+				h = 1.0 - absf(fposmod(h / 0.21, 2.0) - 1.0)
+			elif kind == Wood.ELBOW and is_equal_approx(h, ELBOW.y):
+				verts[i].x += ELBOW.x
+			uv[i] = Vector2(0.593 + s * 0.064, 0.49 - 0.225 * h)
+			col[i] = Color(0.0, col[i].g * (0.93 + 0.07 * sin(s * TAU * 3.0)), 0.5, 0.0)
+		shape[0] = verts
+		shape[2] = col
+		shape[3] = uv
+		return shape)
+
+
+## Use the same bend for the bark and the twig that grows out of it.
+static func _limb(b: KitMesh.Builder, a: Vector3, tip: Vector3, radius: float, kind: int, sd: float = -1.0) -> Vector3:
+	var d := tip - a
+	var xf := KitMesh.look_y(a, d).scaled_local(Vector3(radius, d.length(), radius))
+	b.add("foliage", _bark(kind), xf, sd, 0.43)
+	return xf * ELBOW if kind == Wood.ELBOW else tip
+
+
+## A pair of spreading fern fronds from tile 4, rooted at y = 0.
+static func _fronds() -> Array:
+	return KitMesh._prim("avenue_fronds", func() -> Array:
+		var v := PackedVector3Array()
+		var n := PackedVector3Array()
+		var col := PackedColorArray()
+		var uv := PackedVector2Array()
+		for sign_: float in [-1.0, 1.0]:
+			var axis := Vector3(0.4 * sign_, 0.84 + 0.16 * sign_, 0.72)
+			var across := Vector3(0.73, 0.0, -0.4 * sign_)
+			for q: Vector2 in [Vector2.ZERO, Vector2.RIGHT, Vector2.ONE, Vector2.DOWN]:
+				v.append(axis * q.y + across * (q.x - 0.5))
+				n.append((Vector3.UP + Vector3(0.38 * sign_, 0, -0.44)).normalized())
+				col.append(Color(0.015 * q.y, 0.26 + 0.61 * q.y, 0.5, 0.5))
+				uv.append(Vector2(0.005 + q.x * 0.24, 0.495 - q.y * 0.24))
+		return [v, n, col, uv, PackedInt32Array([0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7])])
+
+
+## A few wind-bent sprays cling to the shelter side of a crown. They are
+## part of the existing trunk surface, under the full canopy after repair.
+static func _spray(b: KitMesh.Builder, t: Transform3D, tip: Vector3, stem: Vector3, lift: float, green: bool) -> void:
+	var size := 0.78 + 0.10 * sin(tip.x * 3.0 + tip.z * 2.0)
+	var xf := KitMesh.look_y(tip - stem * 0.18, stem + Vector3.UP * lift)
+	# Shorter pear trees branch over the footpath. Reserve two metres even
+	# when a drooping outer card points straight down in a gust.
+	size = minf(size, (xf.origin.y - 2.08) / 1.58)
+	if size <= 0.12:
+		return
+	xf.basis *= _yaw(2.8 * sin(tip.y * 1.35 + tip.x - tip.z * 2.1))
+	xf = xf.scaled_local(Vector3(size, size * 0.91, size))
+	b.add("foliage", _crown(5 if green else 6), t * xf, 0.44 + lift, 1.0)
+
+
+## Each branch ends in a loose spray of atlas leaves, as on the town's
+## naturally regrown street trees. Offset the planes, arch them outwards
+## and puff the normals so there are no hard planes of shade under a crown.
+static func _crown(variant: int) -> Array:
+	return KitMesh._prim("street_crown:%d" % variant, func() -> Array:
+		var v := PackedVector3Array()
+		var n := PackedVector3Array()
+		var col := PackedColorArray()
+		var uv := PackedVector2Array()
+		var idx := PackedInt32Array()
+		var sparse := variant == 5 or variant == 6
+		for j: int in (6 if variant == 4 else (3 if sparse else 4)):
+			var a := j * (1.72 if sparse else 2.39996) + variant * 1.49
+			var out := Vector3(cos(a), 0, sin(a))
+			var side := Vector3.UP.cross(out)
+			var center := out * 0.31 + Vector3.UP * (0.26 + 0.2 * sin(a * 2.31))
+			var rise := (Vector3.UP + out * (0.72 + 0.82 * cos(a))).normalized()
+			var tile := Vector2(3, 0) if (variant + j) % 3 == 0 else Vector2.ZERO
+			var width := 1.26
+			var height := 1.42
+			var shade := 0.48
+			if variant == BLOSSOM and j != 2:
+				tile = Vector2(2, 3)  # pale blossom among whole sprays of green
+			elif sparse:
+				# A dark inner cluster against the bough, a brighter side spray,
+				# then a fine birch tip with daylight between its leaves. The
+				# birch tile's twig starts at the bottom, the others at centre.
+				var oak := 0 if variant == 5 else 1
+				tile = Vector2(1, 0) if j == 2 else Vector2(0 if j == oak else 3, 0)
+				var pitch := 1.13 if j == 0 else (1.87 if j == 1 else 0.69)
+				rise = (out + Vector3.UP * pitch).normalized()
+				center = rise * (0.62 if j == 2 else 0.11) + Vector3.UP * (j * 0.08)
+				width = 1.21 + 0.09 * j
+				height = 1.32
+				shade = 0.32 + 0.22 * j
+			elif variant == 4:
+				# Tall shoots among lower, outward-arching sprays on the boxes.
+				var reach := 0.56 + 0.42 * sin(a * 1.7)
+				rise = (Vector3.UP * (1.16 - reach) + out * reach).normalized()
+				center = rise * 0.46 + out * 0.18 - Vector3.UP * 0.05
+				height = 1.28 + 0.35 * cos(a * 2.3)
+				shade = 0.57 - 0.32 * reach
+			for q: Vector2 in [Vector2.ZERO, Vector2.RIGHT, Vector2.ONE, Vector2.DOWN]:
+				var p := center + side * (q.x - 0.5) * width + rise * (q.y - 0.5) * height
+				if sparse or variant == 4:
+					# Curl the two outside corners away from the diagonal so
+					# the branch never reads as a thin strip viewed edge on.
+					var roll := absf(q.x - q.y) - (0.5 if sparse and j == 2 else 0.0)
+					p += side.cross(rise) * (0.31 * roll)
+				v.append(p)
+				n.append((p + Vector3.UP * 0.49 + out * 0.5).normalized())
+				var sway := (0.028 if sparse or variant == 4 else 0.11) * q.y
+				col.append(Color(sway, lerpf(shade, 0.96, q.y * (0.35 if sparse else 1.0)), 0.5, 0.5))
+				uv.append((tile + Vector2(0.012 + q.x * 0.976, 0.988 - q.y * 0.976)) * 0.25)
+			for i: int in [0, 1, 2, 0, 2, 3]:
+				idx.append(j * 4 + i)
+		return [v, n, col, uv, idx])
+
+
+## Planters and baskets share the live canopy's single atlas surface.
+static func _shrub(b: KitMesh.Builder, t: Transform3D, r: float) -> void:
+	var xf := Transform3D(_yaw(b.rng.randf() * TAU).scaled(Vector3(1.23, 1.04, 1.23) * r), Vector3.UP * r * 0.52)
+	b.add("leaves", _crown(4), t * xf, -1.0, 0.87)
+
+
+## A street tree in an iron grate, with a full leafy crown from level 2.
 func tree(c: BaseCharacter, bt: Batch, p: Vector2, h: float = 7.0) -> void:
 	var b: KitMesh.Builder = bt.g("all")
 	var t := Transform3D(_yaw(c.rng.randf() * TAU), Vector3(p.x, 0, p.y))
-	# grate and soil
+	# The grate's continuous folded lip and radial slats share one surface.
+	var rim := PackedVector3Array([Vector3(0.75, 0, 0), Vector3(0.75, 0.04, 0), Vector3(0.73, 0.06, 1), Vector3(0.66, 0.06, 1), Vector3(0.65, 0.04, 0), Vector3(0.65, 0, 0)])
+	var square := t * Transform3D(_yaw(PI * 0.25).scaled(Vector3(sqrt(2.0), 1, sqrt(2.0))), Vector3.ZERO)
+	b.add("dark_steel", KitMesh.lathe(rim, 4), square)
+	b.add("paint:earth", KitMesh.lathe(PackedVector3Array([Vector3(0.66, 0.04, 0), Vector3(0, 0.04, 0)]), 4), square)
 	for k: int in 4:
-		var a: float = PI * 0.5 * k
-		b.box("dark_steel", Vector3(1.5, 0.06, 0.1), t * Transform3D(_yaw(a), Vector3(0, 0.03, 0)) * _x(Vector3(0, 0, 0.7)), 0.01)
-	b.box("dirt", Vector3(1.32, 0.04, 1.32), t * _x(Vector3(0, 0.02, 0)), 0.01)
-	var trunk := PackedVector3Array([Vector3(0, 0, 0), Vector3(0.22, 0, 1), Vector3(0.17, 0.4, 0), Vector3(0.13, h * 0.5, 0), Vector3(0.09, h * 0.62, 0), Vector3(0, h * 0.64, 0)])
-	b.add("paint:bark", KitMesh.lathe(trunk, 8), t)
+		var xf := t * Transform3D(_yaw(PI * 0.5 * k), Vector3.ZERO)
+		for sign_: float in [-1.0, 1.0]:
+			b.rod("dark_steel", xf * Vector3(sign_ * 0.23, 0.04, 0.66), xf * Vector3(sign_ * 0.116, 0.04, 0.28), 0.027, 4)
+	# Mix narrow upright trees, old spreading pears and a few swept
+	# crowns. Pick the habit by position without advancing the layout RNG.
+	var habit := posmod(roundi(p.x + p.y * 2.13), 3)
+	var upright := habit == Habit.UPRIGHT
+	var pear := habit == Habit.PEAR
+	var spread := 0.62 if upright else (1.13 if pear else 0.94)
+	var rise := 1.24 if upright else (0.74 if pear else 1.0)
+	var growth := Vector3(spread, rise, spread)
+	var wind := sin(p.x * 0.51 + p.y * 1.16)
+	var sweep := Vector3(0.88, 0, 0.31) if habit == Habit.SWEPT else Vector3.ZERO
+	var axis := Vector3(0.044 * wind, 1, 0.026 * cos(p.y)) + sweep * 0.105
+	var trunk_h := h * (1.12 if upright else (0.9 if pear else 1.0))
+	b.add("foliage", _bark(Wood.TRUNK), t * Transform3D(Basis(Vector3.RIGHT, axis * trunk_h, Vector3.BACK), Vector3.ZERO))
+	# Fronds rooted in the damp side of the grate. Six atlas quads in place
+	# of 108 triangles of moss stones pay for the crook and branch forks.
+	for i: int in 3:
+		var a: float = 1.9 + i * 1.13
+		var base := Vector3(cos(a), 0, sin(a)) * 0.29 + Vector3.UP * 0.04
+		var skirt := _yaw(PI * 0.5 - a).scaled_local(Vector3(0.27, 0.22 + i * 0.071, 0.23))
+		b.add("foliage", _fronds(), t * Transform3D(skirt, base), 0.42 + i * 0.19)
 	var tips: Array[Vector3] = []
 	var nb: int = 5
 	for k: int in nb:
 		var a: float = TAU * k / nb + c.rng.randf_range(-0.3, 0.3)
-		var y0: float = h * c.rng.randf_range(0.42, 0.6)
-		var dir := Vector3(cos(a), c.rng.randf_range(0.9, 1.4), sin(a)).normalized()
+		var y0: float = trunk_h * c.rng.randf_range(0.42, 0.6)
+		var dir := Vector3(cos(a) + wind * 0.18, c.rng.randf_range(0.54, 1.76), sin(a)).normalized() * growth + sweep * 0.29
 		var l: float = h * c.rng.randf_range(0.3, 0.42)
-		var p0 := Vector3(0, y0, 0)
+		var p0 := axis * y0
 		var p1: Vector3 = p0 + dir * l
-		b.rod("paint:bark", t * p0, t * p1, 0.07, 6)
+		var side := Vector3(-dir.z, 0, dir.x)
+		var bend: float = sin(a * 3.1 + p.x * 0.53 + p.y)
+		var fork := p0.lerp(p1, 0.54 + 0.07 * bend) + l * (side * bend * 0.31 - Vector3.UP * (0.1 + 0.06 * bend))
+		if pear:
+			fork.y += 0.17 * l
+		_limb(b, t * p0, t * fork, 0.103, Wood.BOUGH)
+		_limb(b, t * fork, t * p1, 0.064, Wood.TIP, 0.27)
+		if k % 2 == 0:
+			_spray(b, t, fork, (fork - p0).normalized(), 0.14 * bend, true)
+		if bend > -0.3:
+			_spray(b, t, p1, (p1 - fork).normalized(), 0.17 * wind, true)
 		for j: int in 2:
-			var a2: float = a + (0.6 if j == 0 else -0.6)
-			var d2 := Vector3(cos(a2), c.rng.randf_range(0.8, 1.6), sin(a2)).normalized()
-			var q0: Vector3 = p0.lerp(p1, 0.6)
-			var q1: Vector3 = q0 + d2 * l * 0.55
-			b.rod("paint:bark", t * q0, t * q1, 0.035, 5)
+			var a2: float = a + (0.87 if j == 0 else -0.58) + 0.29 * bend
+			var d2 := Vector3(cos(a2), c.rng.randf_range(0.51, 1.65), sin(a2)).normalized() * growth + sweep * 0.34
+			var q0 := fork.lerp(p1, 0.29 * j)
+			var q1: Vector3 = q0 + d2 * l * (0.56 + 0.14 * bend)
+			var twig := _limb(b, t * q0, t * q1, 0.051, Wood.ELBOW)
+			var spur := t.basis * (dir + Vector3.UP * bend + side * 0.54) * 0.39
+			_limb(b, twig, twig + spur, 0.021, Wood.TWIG, 0.63)
+			if bend > -0.42 or j == 1:
+				_spray(b, t, q1, d2.normalized(), 0.27 * bend, j == 0 or bend > 0.53)
 			tips.append(q1)
 		tips.append(p1)
-	# the crown: many small clumps round the branch ends and the top, not one lollipop
+	# Follow the new forks, with blossom concentrated at the outer tips.
 	var g: KitMesh.Builder = bt.g("alive")
+	var shape := Vector3(0.72, 1.08, 0.72) if upright else Vector3(1.0, 0.8, 1.0)
 	for k: int in tips.size():
 		var q: Vector3 = tips[k]
 		for j: int in 2:
-			var o := Vector3(c.rng.randf_range(-0.6, 0.6), c.rng.randf_range(-0.7, 0.2), c.rng.randf_range(-0.6, 0.6))
-			g.add("leaves", KitMesh.pebble(c.rng.randi() % 4), t * Transform3D(Basis(Vector3.UP, c.rng.randf() * TAU).scaled(Vector3(1.0, 0.8, 1.0) * c.rng.randf_range(0.95, 1.3)), q + o), -1.0, 0.5)
+			var o := Vector3(c.rng.randf_range(-0.46, 0.46), c.rng.randf_range(-0.47, 0.08), c.rng.randf_range(-0.46, 0.46))
+			var variant := c.rng.randi() % 4
+			if pear and j == 1 and k % 3 != 2:
+				variant = BLOSSOM
+			var turn := _yaw(c.rng.randf() * TAU).scaled(shape * c.rng.randf_range(0.95, 1.3))
+			g.add("leaves", _crown(variant), t * Transform3D(turn, q + o * shape), -1.0, 0.5)
 	for j: int in 4:
 		var a: float = TAU * j / 4.0
-		g.add("leaves", KitMesh.pebble(j), t * Transform3D(Basis(Vector3.UP, a).scaled(Vector3(1.35, 1.0, 1.35)), Vector3(cos(a) * 0.8, h * 0.74 + (j % 2) * 0.5, sin(a) * 0.8)), -1.0, 0.5)
+		var center := axis * (trunk_h * 0.74) + sweep * 0.38
+		center += Vector3(cos(a) * 0.8, (j % 2) * 0.5, sin(a) * 0.8) * growth
+		g.add("leaves", _crown(j), t * Transform3D(_yaw(a).scaled(shape * 1.32), center), -1.0, 0.5)
 	c.solid(Vector3(p.x, 0, p.y), Vector3(0.6, 3.0, 0.6))
+
+
+## Five cupped petals, visible from both the path and the raised camera.
+static func _petals() -> Array:
+	return KitMesh._prim("avenue_petals", func() -> Array:
+		var v := PackedVector3Array()
+		var n := PackedVector3Array()
+		var col := PackedColorArray()
+		var uv := PackedVector2Array()
+		var idx := PackedInt32Array()
+		for face: float in [1.0, -1.0]:
+			var center := v.size()
+			v.append(Vector3.ZERO)
+			n.append(Vector3.UP * face)
+			for j: int in 5:
+				var a := TAU * j / 5.0
+				var axis := Vector3(cos(a), 0, sin(a))
+				var side := Vector3.UP.cross(axis) * 0.029 * face
+				var mid := axis * 0.044 + Vector3.UP * 0.007
+				var tip := axis * 0.074 + Vector3.UP * (0.024 + 0.008 * sin(a * 2.0))
+				var k := v.size()
+				v.append_array([mid + side, tip, mid - side])
+				for i: int in 3:
+					n.append((Vector3.UP - axis * 0.32).normalized() * face)
+				idx.append_array([center, k, k + 1, center, k + 1, k + 2])
+		col.resize(v.size())
+		col.fill(Color(0, 1, 0.5, 1))
+		uv.resize(v.size())
+		return [v, n, col, uv, idx])
+
+
+## Keep the old flower positions and colour stream. Stem, petals and
+## centre all fit in the same paint batch as the rest of the market.
+static func _flower(b: KitMesh.Builder, t: Transform3D, root: Vector3, head: Vector3, key: String, yaw: float) -> void:
+	var d := head - root
+	var stem := KitMesh._prim("avenue_stem", func() -> Array:
+		return KitMesh.lathe(PackedVector3Array([Vector3(0.009, 0, 0), Vector3(0.006, 1, 0)]), 3))
+	b.add("paint:olive", stem, t * KitMesh.look_y(root, d).scaled_local(Vector3(1, d.length(), 1)), 0.56)
+	var pose := t * Transform3D(_yaw(yaw) * Basis(Vector3.RIGHT, 0.72 + 0.35 * cos(yaw)), head)
+	b.add(key, _petals(), pose)
+	var center := KitMesh._prim("avenue_pollen", func() -> Array:
+		return KitMesh.lathe(PackedVector3Array([Vector3(0.021, 0.001, 0), Vector3(0, 0.018, 0)]), 5))
+	b.add("paint:fruit_b", center, pose, 0.48)
 
 
 ## A timber planter (len along the local x): dead stalks at level 1, shrubs from 2, flowers from 4.
 func planter(c: BaseCharacter, bt: Batch, p: Vector2, yaw: float, length: float = 2.4) -> void:
 	var t := Transform3D(_yaw(yaw), Vector3(p.x, 0, p.y))
 	var b: KitMesh.Builder = bt.g("all")
-	b.box("paint:wood", Vector3(length, 0.55, 0.8), t * _x(Vector3(0, 0.275, 0)), 0.04, 2)
-	for k: int in 3:
-		b.box("paint:bark", Vector3(length + 0.02, 0.05, 0.82), t * _x(Vector3(0, 0.12 + k * 0.17, 0)), 0.01)
+	# Two side bands leave room for four timber rails framing the recessed
+	# bed. The old top and the soil shared a plane at 0.55 m.
+	b.box("paint:wood", Vector3(length, 0.51, 0.8), t * _x(Vector3(0, 0.255, 0)), 0.018)
+	for k: int in 2:
+		b.box("paint:bark", Vector3(length + 0.02, 0.05, 0.82), t * _x(Vector3(0, 0.14 + k * 0.18, 0)), 0.01)
+	var rim_seed := b.rng.randf()  # keep the wear sequence of the old third band
+	var side := KitMesh.bevel_box(Vector3(length, 0.1, 0.075), 0.009)
+	var end := KitMesh.bevel_box(Vector3(0.075, 0.1, 0.66), 0.009)
+	for s: float in [-1.0, 1.0]:
+		b.add("paint:wood", side, t * _x(Vector3(0, 0.55, s * 0.365)), rim_seed)
+		b.add("paint:wood", end, t * _x(Vector3(s * (length * 0.5 - 0.035), 0.55, 0)), rim_seed)
 	for sx: float in [-1.0, 1.0]:
 		for sz: float in [-1.0, 1.0]:
 			b.box("paint:iron", Vector3(0.1, 0.62, 0.1), t * _x(Vector3(sx * (length * 0.5 - 0.02), 0.31, sz * 0.38)), 0.02)
-	b.box("dirt", Vector3(length - 0.12, 0.04, 0.66), t * _x(Vector3(0, 0.53, 0)), 0.01)
+	b.add("paint:earth", KitMesh.quad(Vector2(length - 0.12, 0.67)), t * _x(Vector3(0, 0.55, 0), Vector3(-90, 0, 0)))
 	var d: KitMesh.Builder = bt.g("broken")
 	var n: int = int(length / 0.3)
 	for k: int in n:
@@ -135,13 +403,13 @@ func planter(c: BaseCharacter, bt: Batch, p: Vector2, yaw: float, length: float 
 	var nbush: int = maxi(2, int(length / 0.55))
 	for k: int in nbush:
 		var x: float = -length * 0.5 + (k + 0.5) * length / nbush
-		KitProps.bush(g, t * _x(Vector3(x, 0.5, c.rng.randf_range(-0.1, 0.1))), c.rng.randf_range(0.26, 0.36))
+		_shrub(g, t * _x(Vector3(x, 0.5, c.rng.randf_range(-0.1, 0.1))), c.rng.randf_range(0.26, 0.36))
 	var f: KitMesh.Builder = bt.g("bloom")
 	var fk: String = ["paint:flower_a", "paint:flower_b", "paint:flower_c"][c.rng.randi() % 3]
 	for k: int in int(length * 6):
 		var q := Vector3(c.rng.randf_range(-length * 0.45, length * 0.45), c.rng.randf_range(0.82, 1.02), c.rng.randf_range(-0.28, 0.28))
 		var key: String = fk if c.rng.randf() < 0.7 else "paint:flower_b"
-		f.add(key, KitMesh.pebble(k % 4), t * Transform3D(Basis().scaled(Vector3.ONE * 0.085), q), -1.0, 0.0)
+		_flower(f, t, Vector3(q.x * 0.91, 0.545, q.z * 0.5), q, key, k * 2.4)
 	c.solid(Vector3(p.x, 0, p.y), Vector3(length, 0.6, 0.8), yaw)
 
 
@@ -150,28 +418,45 @@ func planter(c: BaseCharacter, bt: Batch, p: Vector2, yaw: float, length: float 
 func lantern(c: BaseCharacter, bt: Batch, p: Vector2, h: float = 6.0, yaw: float = 0.0) -> Vector3:
 	var t := Transform3D(_yaw(yaw), Vector3(p.x, 0, p.y))
 	var b: KitMesh.Builder = bt.g("all")
-	var post := PackedVector3Array([Vector3(0, 0, 0), Vector3(0.2, 0, 1), Vector3(0.2, 0.45, 1), Vector3(0.13, 0.6, 0), Vector3(0.1, 1.2, 1), Vector3(0.075, 1.3, 0), Vector3(0.06, h - 0.9, 0), Vector3(0.09, h - 0.8, 1), Vector3(0, h - 0.78, 0)])
+	var post := PackedVector3Array([Vector3(0, 0, 0), Vector3(0.218, 0, 1), Vector3(0.218, 0.13, 1), Vector3(0.179, 0.18, 0), Vector3(0.16, 0.63, 1), Vector3(0.11, 0.83, 0), Vector3(0.096, 1.3, 0), Vector3(0.079, h - 1.11, 0), Vector3(0.13, h - 0.98, 1), Vector3(0.19, h - 0.87, 0)])
 	b.add("paint:iron", KitMesh.lathe(post, 10), t)
-	# lantern: glass box, cap, finial
-	b.box("paint:iron", Vector3(0.36, 0.06, 0.36), t * _x(Vector3(0, h - 0.78, 0)), 0.01)
-	b.box("trim:warm", Vector3(0.26, 0.5, 0.26), t * _x(Vector3(0, h - 0.47, 0)), 0.01)
-	for sx: float in [-1.0, 1.0]:
-		for sz: float in [-1.0, 1.0]:
-			b.box("paint:iron", Vector3(0.035, 0.56, 0.035), t * _x(Vector3(sx * 0.14, h - 0.47, sz * 0.14)), 0.005)
-	var cap := PackedVector3Array([Vector3(0, h - 0.2, 0), Vector3(0.27, h - 0.2, 1), Vector3(0.05, h + 0.06, 0), Vector3(0.03, h + 0.2, 1), Vector3(0, h + 0.22, 0)])
-	b.add("paint:iron", KitMesh.lathe(cap, 8), t)
+	# A flared six-pane lantern, brass bands, a rolled lip and finial.
+	# The panes share the original powered surface through every level.
+	var foot := PackedVector3Array([Vector3(0.12, -0.95, 0), Vector3(0.25, -0.86, 1), Vector3(0.25, -0.8, 1), Vector3(0.17, -0.8, 0)])
+	var panes := PackedVector3Array([Vector3(0.18, -0.83, 0), Vector3(0.278, -0.19, 0)])
+	var cap := PackedVector3Array([Vector3(0, -0.21, 0), Vector3(0.35, -0.21, 1), Vector3(0.35, -0.15, 1), Vector3(0.25, -0.09, 0), Vector3(0.17, 0.045, 0), Vector3(0.05, 0.095, 1), Vector3(0.05, 0.19, 0), Vector3(0, 0.19, 0)])
+	var head := t * _x(Vector3(0, h, 0))
+	b.add("paint:brass", KitMesh.lathe(foot, 6), head)
+	# The trim shader adds a white core. Tint the frosted panes amber so the
+	# tall basket lamps still read warm against the sky when the base powers up.
+	b.add("trim:#e35108", KitMesh.lathe(panes, 6), head)
+	for i: int in 6:
+		var rail := head * Transform3D(_yaw(i * TAU / 6.0), Vector3.ZERO)
+		b.rod("paint:iron", rail * Vector3(0.179, -0.83, 0), rail * Vector3(0.28, -0.19, 0), 0.024, 4)
+	b.add("paint:iron", KitMesh.lathe(cap, 6), head)
+	var finial := PackedVector3Array([Vector3(0.038, 0.13, 0), Vector3(0.076, 0.2, 1), Vector3(0, 0.326, 0)])
+	b.add("paint:brass", KitMesh.lathe(finial, 8), head)
+	var band := PackedVector3Array([Vector3(0.09, 0, 0), Vector3(0.132, 0.026, 1), Vector3(0.132, 0.092, 1), Vector3(0.088, 0.115, 0)])
+	for y: float in [1.19, h - 1.56]:
+		b.add("paint:brass", KitMesh.lathe(band, 8), t * _x(Vector3(0, y, 0)))
 	# arm with the basket and the bunting hook
 	var arm_y: float = h - 1.5
-	b.rod("paint:iron", t * Vector3(0, arm_y, 0), t * Vector3(0.75, arm_y, 0), 0.03, 6)
-	b.rod("paint:iron", t * Vector3(0, arm_y - 0.35, 0), t * Vector3(0.5, arm_y, 0), 0.02, 5)
-	b.rod("dark_steel", t * Vector3(0.7, arm_y, 0), t * Vector3(0.7, arm_y - 0.4, 0), 0.008, 4)
+	b.rod("paint:iron", t * Vector3(0, arm_y, 0), t * Vector3(0.79, arm_y, 0), 0.039, 6)
+	var brace := PackedVector3Array()
+	for i: int in 5:
+		var a := i * PI / 8.0
+		brace.append(Vector3(0.05 + 0.49 * (1.0 - cos(a)), arm_y - 0.46 * (1.0 - sin(a)), 0.0))
+	b.add("paint:iron", KitMesh.sweep(brace, 0.029, 5), t)
+	for sign_: float in [-1.0, 1.0]:
+		b.rod("dark_steel", t * Vector3(0.7, arm_y, 0), t * Vector3(0.7 + sign_ * 0.193, arm_y - 0.45, 0), 0.015, 4)
 	var bowl := PackedVector3Array([Vector3(0, arm_y - 0.75, 0), Vector3(0.22, arm_y - 0.68, 1), Vector3(0.3, arm_y - 0.42, 1), Vector3(0, arm_y - 0.4, 0)])
 	b.add("dark_steel", KitMesh.lathe(bowl, 8), t * _x(Vector3(0.7, 0, 0)))
-	KitProps.bush(bt.g("alive"), t * _x(Vector3(0.7, arm_y - 0.62, 0)), 0.3)
+	_shrub(bt.g("alive"), t * _x(Vector3(0.7, arm_y - 0.62, 0)), 0.3)
 	var f: KitMesh.Builder = bt.g("bloom")
 	for k: int in 9:
 		var a: float = TAU * k / 9.0
-		f.add("paint:flower_a" if k % 3 else "paint:flower_c", KitMesh.pebble(k % 4), t * Transform3D(Basis().scaled(Vector3.ONE * 0.08), Vector3(0.7 + cos(a) * 0.26, arm_y - 0.42 + (k % 2) * 0.12, sin(a) * 0.26)), -1.0, 0.0)
+		var bloom := Vector3(0.7 + cos(a) * 0.28, arm_y - 0.32 + (k % 2) * 0.12, sin(a) * 0.28)
+		_flower(f, t, Vector3(0.7, arm_y - 0.45, 0), bloom, "paint:flower_a" if k % 3 else "paint:flower_c", PI * 0.5 - a)
 	c.solid(Vector3(p.x, 0, p.y), Vector3(0.45, 3.0, 0.45))
 	return t * Vector3(0, h - 1.05, 0)
 
@@ -225,9 +510,9 @@ func bunting(c: BaseCharacter, bt: Batch, a: Vector3, b: Vector3, sag: float = 0
 		var w: KitMesh.Builder = bt.g(grp)
 		for k: int in seg:
 			if grp == "broken" and k == seg - 1 and l > 8.0:
-				w.rod("dark_steel", pts[k], pts[k] + Vector3(0, -2.2, 0.3), 0.012, 4)  # snapped: the end hangs
+				w.rod("dark_steel", pts[k], pts[k] + Vector3(0, -2.2, 0.3), 0.024, 4)  # snapped: the end hangs
 				break
-			w.rod("dark_steel", pts[k], pts[k + 1], 0.012, 4)
+			w.rod("dark_steel", pts[k], pts[k + 1], 0.024, 4)
 		for k: int in nflags:
 			var f: float = (k + 0.5) / nflags
 			if grp == "broken" and (c.rng.randf() < 0.45 or f > 1.0 - 1.0 / seg):
@@ -286,6 +571,9 @@ func stall(c: BaseCharacter, bt: Batch, p: Vector2, yaw: float, stripes: Array =
 	for k: int in 2:
 		KitProps.crate(gd, t * _x(Vector3((k - 0.5) * 1.2, 0, -d * 0.5 + 0.4), Vector3(0, c.rng.randf_range(-15, 15), 0)), Vector3(0.6, 0.45, 0.5), "paint:wood")
 	KitProps.crate(bt.g("broken"), t * _x(Vector3(w * 0.5 + 0.4, 0.25, d * 0.5 + 0.2), Vector3(0, 30, 80)), Vector3(0.55, 0.4, 0.5), "paint:wood")
+	# [todo-qa] GF-061: the tipped crate beside a level-1 stall was walked through (art guard).
+	var crate: Vector3 = t * Vector3(w * 0.5 + 0.4, 0.0, d * 0.5 + 0.2)
+	staged(c, "broken", crate, Vector3(0.7, 0.6, 0.7), yaw + deg_to_rad(30.0))
 	c.solid(Vector3(p.x, 0, p.y), Vector3(w + 0.2, 2.4, d + 0.2), yaw)
 
 
@@ -312,12 +600,16 @@ func flower_cart(c: BaseCharacter, bt: Batch, p: Vector2, yaw: float) -> void:
 		else:
 			d.add("steel", pail, t * _x(q))
 		g.add("steel", pail, t * _x(q))
-		KitProps.bush(g, t * _x(q + Vector3(0, 0.26, 0)), 0.2)
+		_shrub(g, t * _x(q + Vector3(0, 0.26, 0)), 0.2)
 		var fk: String = ["paint:flower_a", "paint:flower_b", "paint:flower_c"][k % 3]
 		for j: int in 5:
 			var a: float = TAU * j / 5.0
-			f.add(fk, KitMesh.pebble(j % 4), t * Transform3D(Basis().scaled(Vector3.ONE * 0.075), q + Vector3(cos(a) * 0.13, 0.52 + (j % 2) * 0.06, sin(a) * 0.13)), -1.0, 0.0)
+			var head := q + Vector3(cos(a) * 0.13, 0.52 + (j % 2) * 0.06, sin(a) * 0.13)
+			_flower(f, t, q + Vector3.UP * 0.26, head, fk, PI * 0.5 - a)
 	c.solid(Vector3(p.x, 0, p.y), Vector3(2.0, 1.0, 1.4), yaw)
+	# [todo-qa] GF-061: the handles reach 0.7 m past the box (art guard walk-through at the home
+	# square). Not a foot: the layout round the cart stays as it was.
+	c.staged_solid(t * Vector3(-1.35, 0, 0), Vector3(0.8, 0.95, 0.9), yaw)
 
 
 ## A street clock on a fluted cast-iron post, two faces along the local z.

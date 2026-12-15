@@ -1,0 +1,64 @@
+shader_type spatial;
+// Just the 24-triangle bottles and dented cans in SphereLitter. Their
+// pattern follows the original mesh even when it rolls onto its side.
+uniform sampler2D atlas : source_color, filter_linear_mipmap;
+uniform bool bottle = false;
+uniform vec3 bounds = vec3(0.0, 0.12, 0.03); // bottom, top and lying radius
+uniform float fade_to = 50.0;
+
+varying vec3 local;
+varying vec3 paint;
+varying float contact;
+varying float haze;
+
+void vertex() {
+	vec3 origin = MODEL_MATRIX[3].xyz;
+	vec3 axis = MODEL_MATRIX[0].xyz;
+	axis *= inversesqrt(max(dot(axis, axis), 0.0001));
+	// Rotation is stable through both partial cleanups and streaming.
+	float key = fract(dot(axis, vec3(4.63, 8.21, 3.31)));
+	paint = bottle ? vec3(0.055, 0.26, 0.41) : vec3(0.54, 0.105, 0.056);
+	if (key < 0.28) {
+		paint = vec3(0.065, 0.275, 0.23);
+	} else if (key > 0.83) {
+		paint = vec3(0.49, 0.31, 0.10);
+	}
+	local = VERTEX;
+	local.y = (VERTEX.y - bounds.x) / max(0.01, bounds.y - bounds.x);
+	float metres = distance(origin, CAMERA_POSITION_WORLD);
+	float d = metres / fade_to;
+	// At a few pixels across, a bottle's rim or a tin's label can fill
+	// a whole pixel. Settle into matte paint before the existing LOD.
+	float radius = bounds.z * length(MODEL_MATRIX[0].xyz);
+	float pixels = radius * VIEWPORT_SIZE.y * abs(PROJECTION_MATRIX[1].y) / max(metres, 0.01);
+	float tiny = (1.0 - smoothstep(1.8, 5.4, pixels)) * smoothstep(7.0, 14.0, metres);
+	haze = max(smoothstep(0.25, 0.82, d), 0.86 * tiny);
+	// Compare both axes, so a rolled can stays rolled on a sloping bank.
+	bool upright = abs(dot(MODEL_MATRIX[1].xyz, origin)) > abs(dot(MODEL_MATRIX[2].xyz, origin));
+	float floor_z = upright ? bounds.x : bounds.z;
+	contact = upright ? VERTEX.y - bounds.x : bounds.z - VERTEX.z;
+	// Keep the bottom planted as a subpixel item disappears.
+	vec3 pivot = upright ? vec3(0.0, floor_z, 0.0) : vec3(0.0, 0.0, floor_z);
+	VERTEX = mix(VERTEX, pivot, smoothstep(0.53 + 0.24 * key, 0.91, d));
+}
+
+void fragment() {
+	vec3 baked = texture(atlas, UV).rgb;
+	float aa = clamp(fwidth(local.y) * 0.5, 0.01, 0.4);
+	float seam = 1.0 - smoothstep(0.064 - aa, 0.064 + aa, abs(local.y + local.x * 2.8 - 0.43));
+	float panel = 1.0 - smoothstep(0.16 - aa, 0.16 + aa, abs(local.y - 0.44));
+	float rim = smoothstep(0.38 - aa, 0.38 + aa, abs(local.y - 0.5));
+	vec3 label = mix(paint, vec3(0.73, 0.675, 0.53), seam);
+	vec3 col = mix(label, vec3(0.46, 0.45, 0.405), rim);
+	if (bottle) {
+		col = mix(vec3(0.29, 0.39, 0.41), label, panel);
+		col = mix(col, paint, smoothstep(0.91 - aa, 0.91 + aa, local.y));
+	}
+	float seat = smoothstep(0.0, 0.062, contact);
+	col = mix(col, baked, 0.34) * (0.38 + 0.62 * seat);
+	ALBEDO = mix(col, vec3(0.16, 0.14, 0.115), haze * 0.85);
+	ROUGHNESS = mix(bottle ? 0.36 : 0.43, 0.94, haze);
+	SPECULAR = mix(0.37, 0.08, haze) * (0.3 + 0.7 * seat);
+	METALLIC = bottle ? 0.0 : (0.15 + 0.45 * rim) * (1.0 - haze) * seat;
+	AO = 0.46 + seat * 0.54;
+}

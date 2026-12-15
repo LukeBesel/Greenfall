@@ -11,25 +11,24 @@ The picture covers the whole 21 x 21 m pad (x east = right, z south = down), abo
 Layers, each a named step (ToggleOps toggle-studio 04, "build in layers"):
   alloy deck panels at three scales (3.3 m panels with real gaps in the mesh, 1.65 m scored
   plates, fastener rows and tie-down cups), an anti-slip coat worn through where feet and wheels
-  go, painted landing marks worn by use, tyre and skid marks, engine scorch with heat tint, oil,
+  go, patched bitumen and chipped bay paint, tyre and skid marks, engine scorch with heat tint, oil,
   dust drifted against the kerb, the grated cable tray and the painted kerb beam round the edge.
 The mesh that carries it: build_pad.py. Layout numbers are shared with it (PAD below).
 """
 import math
 import os
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-GENERIC = os.environ.get("PAD_VARIANT", "start") == "generic"  # [art4b] far bases: no landing ring, number, bin bay or bench bay
+GENERIC = os.environ.get("PAD_VARIANT", "start") == "generic"  # [art4b] far bases: no bin bay or bench bay
 N = 1024 if GENERIC else 2048
 PRE = "quay_" if GENERIC else "pad_"
 PAD = {"size": 21.0, "kerb_in": 10.2, "tray_in": 9.9, "pitch": 3.3, "gap": 0.05,
-	"circle": (0.0, -6.5), "circle_r": 3.0, "ramp_half": 2.5}
+	"ramp_half": 2.5}
 S = PAD["size"]
 PPM = N / S
 SS = 2  # supersample for vector shapes
-FONT = os.path.join(HERE, "..", "..", "..", "ui", "fonts", "AnonymousPro-Bold.ttf")
 
 xs = (np.arange(N, dtype=np.float32) + 0.5) / N * S - S / 2
 X, Z = np.meshgrid(xs, xs)
@@ -81,21 +80,8 @@ class Canvas:
 		rr = r * PPM * SS
 		self.d.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], fill=v)
 
-	def ring(self, x, z, r, w, v=255):
-		cx, cy = self.px(x, z)
-		ro = (r + w / 2) * PPM * SS
-		self.d.ellipse([cx - ro, cy - ro, cx + ro, cy + ro], outline=v, width=max(1, int(round(w * PPM * SS))))
-
 	def rect(self, x0, z0, x1, z1, v=255):
 		self.d.rectangle([self.px(x0, z0), self.px(x1, z1)], fill=v)
-
-	def poly(self, pts, v=255):
-		self.d.polygon([self.px(*p) for p in pts], fill=v)
-
-	def text(self, s, x, z, h, v=255):
-		f = ImageFont.truetype(FONT, int(h * PPM * SS * 1.25))
-		cx, cy = self.px(x, z)
-		self.d.text((cx, cy), s, font=f, fill=v, anchor="mm")
 
 	def get(self):
 		return np.asarray(self.im.resize((N, N), Image.LANCZOS), dtype=np.float32) / 255.0
@@ -310,27 +296,17 @@ low = fbm(5, 4, 777)  # where the slabs dip
 kd = PAD["kerb_in"] - EDGE  # metres in from the kerb's inner face
 wet = low * 0.9 + (1.0 - sm(0.0, 0.5, gap_d)) * 0.06 + (1.0 - sm(0.0, 1.6, kd)) * 0.1 + crack_soft * 0.25 - pfresh * 0.06
 wet = np.where(EDGE < PAD["kerb_in"], wet, 0.0)
+if not GENERIC:
+	# Shallow run-off across the open apron. Vary the waterline at gravel scale.
+	wet += deck * (0.052 + 0.10 * (n_fine - 0.5) + 0.05 * (n_speck - 0.5))
 puddle = sm(0.585, 0.6, wet) * (1.0 - plate) * (1.0 - ramp)
-damp = sm(0.44, 0.6, wet) * (1.0 - ramp)
-cx0, cz0 = PAD["circle"]
-RC = np.hypot(X - cx0, Z - cz0)
-TH = np.arctan2(Z - cz0, X - cx0)
-dry = (1.0 - sm(1.2, 3.4, RC)) * (0.0 if GENERIC else 1.0)  # the engine bakes the ring dry
-puddle *= 1.0 - dry
-damp *= 1.0 - dry * 0.8
+damp = sm(0.44 if GENERIC else 0.33, 0.6, wet) * (1.0 - ramp)
 
 # ---------------------------------------------------------------- painted marks, worn by use
-c = Canvas()  # white: the landing ring, its ticks, the pad number, the bars that count down to it
-c.ring(cx0, cz0, PAD["circle_r"], 0.2)
-for k in range(4):
-	a = k * math.pi / 2
-	c.line([(cx0 + math.cos(a) * 2.35, cz0 + math.sin(a) * 2.35), (cx0 + math.cos(a) * 2.9, cz0 + math.sin(a) * 2.9)], 0.14)
-c.ring(cx0, cz0, 0.5, 0.09)
-c.text("01", 5.3, -3.55, 1.25)
-for k in range(5):
-	z = 4.6 - k * 1.45
-	c.rect(-0.55 + k * 0.06, z - 0.11, 0.55 - k * 0.06, z + 0.11)
-for (bx, bz, w, d) in [(-7.9, 7.5, 3.9, 3.1)]:  # corner brackets of the bench bay
+# Keep the landing apron clear. Only fixed machinery and the quay edge carry safety paint.
+c = Canvas()
+if not GENERIC:  # corner brackets of the bench bay
+	bx, bz, w, d = -7.9, 7.5, 3.9, 3.1
 	for sx in (-1, 1):
 		for sz in (-1, 1):
 			px_, pz_ = bx + sx * w / 2, bz + sz * d / 2
@@ -338,42 +314,19 @@ for (bx, bz, w, d) in [(-7.9, 7.5, 3.9, 3.1)]:  # corner brackets of the bench b
 			c.line([(px_, pz_), (px_, pz_ - sz * 0.7)], 0.09)
 white = c.get() * deck
 
-c = Canvas()  # yellow: the three touchdown feet, arrows into the bin bay
-for k in range(3):
-	a = -math.pi / 2 + k * 2 * math.pi / 3
-	c.ring(cx0 + math.cos(a) * 1.75, cz0 + math.sin(a) * 1.75, 0.34, 0.08)
-yellow = c.get() * deck
-
-# [art-bases] The two arrows into the bin bay are old floor paint, not a guide: two thirds the size
-# they were (they were larger than the guide's own markers beside them), the dull hazard yellow of
-# the kerb, and worn about half away (their own layer: the touchdown rings keep their paint).
-c = Canvas()
-for az in (0.3, 2.0):
-	c.poly([(-4.75, az - 0.21), (-5.25, az), (-4.75, az + 0.21), (-4.75, az + 0.08), (-4.15, az + 0.08), (-4.15, az - 0.08), (-4.75, az - 0.08)])
-arrows = c.get() * deck
-
 c = Canvas()  # hazard bands: the bin bay on three sides, and the quay's edge all the way round
-BAY = (-9.9, -3.5, -5.7, 4.2)
-bw = 0.24
-c.rect(BAY[0], BAY[1], BAY[2], BAY[1] + bw)
-c.rect(BAY[0], BAY[3] - bw, BAY[2], BAY[3])
-c.rect(BAY[2] - bw, BAY[1], BAY[2], BAY[3])
+if not GENERIC:
+	BAY = (-9.9, -3.5, -5.7, 4.2)
+	bw = 0.24
+	c.rect(BAY[0], BAY[1], BAY[2], BAY[1] + bw)
+	c.rect(BAY[0], BAY[3] - bw, BAY[2], BAY[3])
+	c.rect(BAY[2] - bw, BAY[1], BAY[2], BAY[3])
 e0, e1 = 9.42, 9.72
 c.rect(-e1, -e1, e1, -e0)
 c.rect(-e1, e0, e1, e1)
 c.rect(-e1, -e1, -e0, e1)
 c.rect(e0, -e1, e1, e1)
 c.rect(-PAD["ramp_half"], -e1 - 0.02, PAD["ramp_half"], -e0 + 0.02, 0)  # open at the way out
-if GENERIC:
-	c = Canvas()
-	c.rect(-e1, -e1, e1, -e0)
-	c.rect(-e1, e0, e1, e1)
-	c.rect(-e1, -e1, -e0, e1)
-	c.rect(e0, -e1, e1, e1)
-	c.rect(-PAD["ramp_half"], -e1 - 0.02, PAD["ramp_half"], -e0 + 0.02, 0)
-	white *= 0.0
-	yellow *= 0.0
-	arrows *= 0.0
 hazard = c.get() * deck
 stripe = (np.mod((X + Z) * 2.2, 1.0) < 0.5).astype(np.float32)
 
@@ -382,19 +335,11 @@ mark_wear = np.clip(traffic * 1.1 + (n_mid - 0.5) * 1.0 + (n_fine - 0.5) * 0.7 +
 mark_keep = (1.0 - sm(0.36, 0.58, mark_wear * 0.8 + (vnoise(160, 160, 515) - 0.5) * 0.45 + 0.08)) * (1.0 - scratch) * (1.0 - gap) * (1.0 - patch) * (1.0 - plate)
 mark_keep *= 0.7 + 0.3 * n_speck  # paint sits on the high grains only
 white *= mark_keep
-yellow *= mark_keep
-arrows *= mark_keep * sm(0.3, 0.62, n_mid * 0.6 + n_fine * 0.4 + 0.12)
 hazard *= mark_keep * (0.75 + 0.25 * n_mid)
 
 # ---------------------------------------------------------------- scorch, oil, rust, dirt and moss
-ang = np.interp((TH + math.pi) / (2 * math.pi) * 96.0, np.arange(97), np.r_[np.random.default_rng(5).random(96), 0.0]).astype(np.float32)
-ang2 = np.interp((TH + math.pi) / (2 * math.pi) * 31.0, np.arange(32), np.r_[np.random.default_rng(6).random(31), 0.0]).astype(np.float32)
-radial = 0.35 + 0.65 * (0.6 * ang + 0.4 * ang2)
-soot = sm(0.3, 1.3, RC) * (1.0 - sm(1.6, 4.3 * (0.6 + 0.5 * radial), RC)) * (0.45 + 0.55 * n_mid) * radial
-soot = np.clip(soot * 1.2, 0, 1) * deck * (0.0 if GENERIC else 1.0)
 pod_soot = (1.0 - sm(0.8, 3.4, np.hypot(X - 0.0, Z - 9.8))) * (0.3 + 0.7 * n_mid) * 0.7
-soot = np.maximum(soot, pod_soot * (EDGE < PAD["kerb_in"]) * (0.0 if GENERIC else 1.0))
-bleach = (1.0 - sm(0.0, 1.0, RC)) * (0.0 if GENERIC else 0.6)  # heat-bleached concrete right under the engine
+soot = pod_soot * (EDGE < PAD["kerb_in"]) * (0.0 if GENERIC else 1.0)
 
 c = Canvas()
 for (ox, oz, r) in [(-6.3, 6.4, 0.38), (-6.0, 6.9, 0.2), (-6.2, 1.0, 0.33), (-5.9, -2.2, 0.26), (6.4, 6.6, 0.3), (1.1, -5.9, 0.24), (-0.8, -7.4, 0.2), (3.1, 1.2, 0.17)]:
@@ -418,7 +363,6 @@ dirt += ramp * 0.3 * (0.5 + n_mid)
 dirt -= traffic * 0.3 + tyres * 0.35
 dirt = np.clip(dirt * (0.75 + 0.5 * n_fine), 0, 1) * (1.0 - pfresh * 0.4)
 moss = np.clip(dirt * 1.6 - 0.55, 0, 1) * sm(0.4, 0.6, vnoise(30, 30, 404)) * (1.0 - sm(0.2, 0.5, traffic))
-moss *= 1.0 - dry
 
 # ---------------------------------------------------------------- albedo
 def col(r, g, b):
@@ -438,10 +382,17 @@ conc = conc * (1.0 - agg * 0.35) + col(0.36, 0.345, 0.32) * agg * 0.35
 conc = conc * (1.0 - 0.14 * sm(0.3, 0.8, traffic)[..., None]) + 0.03 * sm(0.3, 0.8, traffic)[..., None]  # polished by feet
 alb = conc
 alb = lay(alb, col(0.27, 0.265, 0.25) * (0.9 + 0.2 * n_fine[..., None]), patch * 0.85)
-alb = lay(alb, alb * 0.8 + 0.2 * col(0.45, 0.44, 0.41), bleach * deck)
+if not GENERIC:
+	# Crumbled bitumen repairs, with loose aggregate on the ragged edges.
+	# Keep tyre paths legible and stay off the plates and iron hardware.
+	crust = n_mid * 0.57 + n_big * 0.24 + n_fine * 0.19 + 0.10 * (n_speck - 0.5)
+	crust += 0.17 * crack_soft + 0.10 * drift + 0.08 * patch
+	asphalt = sm(0.485, 0.56, crust) * deck * (1.0 - gap)
+	grit = sm(0.70, 0.95, n_speck) * (0.45 + n_fine)
+	tar = col(0.092, 0.105, 0.12) * (0.7 + 0.6 * n_fine[..., None])
+	alb = lay(alb, tar + col(0.16, 0.14, 0.115) * grit[..., None], asphalt)
+	del tar, crust
 alb = lay(alb, col(0.66, 0.65, 0.6) * (0.85 + 0.3 * n_fine[..., None]), white * 0.92)
-alb = lay(alb, col(0.74, 0.52, 0.09) * (0.85 + 0.3 * n_fine[..., None]), yellow * 0.92)
-alb = lay(alb, col(0.56, 0.45, 0.14) * (0.85 + 0.3 * n_fine[..., None]), arrows * 0.8)
 haz_col = np.where(stripe[..., None] > 0.5, col(0.74, 0.52, 0.09), col(0.11, 0.11, 0.115))
 alb = lay(alb, haz_col * (0.85 + 0.3 * n_fine[..., None]), hazard * 0.92)
 
@@ -500,8 +451,10 @@ alb = np.maximum(alb, 0.07)  # nothing on the quay is pure black: night frames c
 # ---------------------------------------------------------------- height -> normal, occlusion, roughness, metal
 h = np.zeros((N, N), np.float32)
 h += (n_speck - 0.5) * 0.0016 + (n_fine - 0.5) * 0.003
-h += (white + yellow + arrows + hazard) * 0.0005
+h += (white + hazard) * 0.0005
 h += patch * 0.002
+if not GENERIC:
+	h += asphalt * (0.003 + 0.004 * grit + 0.002 * (n_speck - 0.5))
 h -= seam * 0.004
 h -= crack * 0.01 + crack_soft * 0.003
 h -= cup * 0.024
@@ -540,7 +493,7 @@ def lay1(base, v, mask):
 
 rough = 0.8 + 0.12 * (n_fine - 0.5) + 0.1 * (n_speck - 0.5) - 0.12 * sm(0.3, 0.8, traffic)
 metal = np.zeros((N, N), np.float32)
-rough = lay1(rough, 0.7, np.clip(white + yellow + arrows + hazard, 0, 1))
+rough = lay1(rough, 0.7, np.clip(white + hazard, 0, 1))
 rough = lay1(rough, 0.55 + 0.25 * rust_n[..., 0], np.clip(plate + tray, 0, 1))
 metal = lay1(metal, 0.75 * (1.0 - rust_n[..., 0]), np.clip(plate + tray * (1.0 - slot), 0, 1))
 rough = lay1(rough, 0.5, ramp)
@@ -551,7 +504,7 @@ rough = lay1(rough, 0.22, oil * 0.8)
 rough = lay1(rough, 0.95, np.clip(dirt * 1.1, 0, 1))
 rough = lay1(rough, 0.98, moss)
 metal = lay1(metal, 0.0, np.clip(dirt * 1.3 + moss, 0, 1))
-rough = lay1(rough, 0.34 + 0.2 * (n_fine - 0.5), damp * (1.0 - moss * 0.5))  # damp: a dull sheen
+rough = lay1(rough, (0.34 if GENERIC else 0.23) + 0.2 * (n_fine - 0.5), damp * (1.0 - moss * 0.5))  # damp: a dull sheen
 rough = lay1(rough, 0.04, puddle)  # standing water: a mirror
 metal = lay1(metal, 0.0, puddle)
 rough = lay1(rough, 0.9, np.clip(gap + slot + cup, 0, 1) * (1.0 - puddle))

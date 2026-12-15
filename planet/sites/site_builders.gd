@@ -124,6 +124,7 @@ static func configure(p: SitePrefab, opts: Dictionary = {}) -> bool:
 	p.kind = str(d.get("kind", "hub"))
 	p.size_m = float(d.get("size_m", 90.0))
 	p.clear_core_m = float(d.get("clear_core_m", 12.0))
+	p.yard_frame = SitePrefab.yard_for(d)
 	var sid: String = p.site_id
 	match "towns" if PlanetCfg.uses_towns(p.planet_id) else "prefab":  # [v7planet] site_kit
 		"towns":

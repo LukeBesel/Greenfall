@@ -121,6 +121,12 @@ func test_seed_finds_locked_until_tin_then_rate_limited() -> void:
 ## [v2guide] Owner playtest 2 #33: one card. With a story objective on the card, a checklist step
 ## replaces the card's text; it never shows as a second "NEXT STEP" card.
 func test_one_card_substep_replaces_the_objective_text() -> void:
+	# Exercise both sides of the price threshold. Earlier campaign tests
+	# can leave a wallet large enough to buy the Baler outright.
+	var old_upgrades := GameState.upgrades
+	var old_wallet := GameState.currencies
+	GameState.upgrades = {"compartment_size": 1}
+	GameState.currencies = {}
 	var ob := Objectives.new()
 	ob.chain = [{"id": "baler", "text": "Save up for the Baler", "desc": "Bales sell for more.", "type": "upgrade", "key": "baler", "target": 1}]
 	ob.revealed = true
@@ -136,4 +142,14 @@ func test_one_card_substep_replaces_the_objective_text() -> void:
 	panel.set_checklist("")
 	panel.objective._set_texts(ob.current())
 	assert_eq(panel.objective._title.text, "Save up for the Baler", "the objective comes back")
+	GameState.currencies["cubes"] = Economy.upgrade_cost("baler")
+	panel.set_checklist("Empty your chest into the trash bin")
+	panel.objective._set_texts(ob.current())
+	assert_eq(panel.objective._title.text, "Empty your chest into the trash bin")
+	panel.set_checklist("")
+	panel.objective._set_texts(ob.current())
+	assert_eq(panel.objective._title.text, tr("Buy the Baler"), "the funded objective comes back")
+	assert_false(panel.checklist.visible)
+	GameState.currencies = old_wallet
+	GameState.upgrades = old_upgrades
 	ob.free()

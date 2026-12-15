@@ -54,7 +54,8 @@ static func entries() -> Array[Dictionary]:
 		_add("robots", id, TranslationServer.translate(str(Economy.robots[id].get("name", id))), c.get("robots", {}).get(id, {}))
 	for s: Dictionary in Economy.read_json("res://data/shards.json").get("shards", []):
 		var e: Dictionary = (c.get("shards", {}).get(str(s["id"]), {}) as Dictionary).duplicate()
-		e["hint"] = TranslationServer.translate("Somewhere under the trash.")
+		var base: Dictionary = ShardSystem.hub_info(s)  # [shards] each base's own note: say which base
+		e["hint"] = TranslationServer.translate("%s: somewhere under the trash.") % TranslationServer.translate(str(base["name"])) if not base.is_empty() else TranslationServer.translate("Somewhere under the trash.")
 		_add("shards", str(s["id"]), TranslationServer.translate(str(s.get("title", s["id"]))), e)
 	var seen: Dictionary = {}
 	var lms: Array = Economy.landmarks.duplicate()
@@ -222,6 +223,13 @@ static func egg_where(e: Dictionary) -> String:
 		return TranslationServer.translate("Wilderness bases") + (TranslationServer.translate(" · often %s") % TranslationServer.translate(str(bs.get("name", b.capitalize()))) if b != "" else "")
 	if str(e.get("where", "")) == "frontier":  # [late]
 		var fb: String = str(e.get("biome", ""))
+		var loc: Dictionary = EggPropsLate.frontier_sites().get(fb, {})
+		if not GameState.orbit.is_empty() and not loc.is_empty():
+			var pid := str(loc["planet"])
+			var k := Homeward.planet_index(pid)
+			if k > 0 and not Homeward.discovered(k) and not kept_curiosity(str(e["id"])):
+				return TranslationServer.translate("Frontiers") + " · ? ? ?"
+			return TranslationServer.translate("Frontiers") + " · " + Homeward.planet_name(k) + " · " + HubPlan.hub_name(pid, int(loc["site"]))
 		return TranslationServer.translate("Frontiers") + TranslationServer.translate(" · %s") % TranslationServer.translate(str(Economy.biome_set(fb).get("name", fb.capitalize().replace("_", " "))))
 	if str(e.get("where", "")) == "new_world":  # [late]
 		return TranslationServer.translate("Other worlds")
@@ -239,13 +247,13 @@ static func curiosities() -> Array[Dictionary]:
 		var bits: Array[String] = []
 		var rew: Dictionary = e.get("reward", {})
 		for k: String in rew:
-			bits.append(L10nFmt.reward(k, int(rew[k])))  # [i18n2]
+			bits.append(L10nFmt.amount(k, float(rew[k]), true))  # [i18n2] [GF-154] as the find's receipt said it
 		var parts: int = int(e.get("parts", 1))
 		out.append({
-			"id": id, "name": TranslationServer.translate(str(e.get("name", id))), "found": EasterEggs.is_found(id),
+			"id": id, "name": TranslationServer.translate(str(e.get("name", id))), "found": kept_curiosity(id),
 			"hint": TranslationServer.translate(str(e.get("hint", "Keep exploring."))), "lore": TranslationServer.translate(str(e.get("lore", ""))), "toast": TranslationServer.translate(str(e.get("toast", ""))),
 			"where": egg_where(e), "reward": "  ".join(bits), "parts": parts,
-			"parts_seen": (GameState.flags.get("egg_%s_parts" % id, []) as Array).size() if parts > 1 else 0,
+			"parts_seen": kept_parts(id).size() if parts > 1 else 0,
 		})
 	return out
 
@@ -253,12 +261,32 @@ static func curiosities() -> Array[Dictionary]:
 ## [one planet] A curiosity that lies on a planet this release has not opened (data/eggs.json
 ## "where", data/homeward.json closed.hide_egg_where). Left out of the page and its counts.
 static func egg_hidden(e: Dictionary) -> bool:
+	if OnePlanet.on() and not GameState.orbit.is_empty() and e.get("where") == "frontier":
+		var loc: Dictionary = EggPropsLate.frontier_sites().get(str(e.get("biome", "")), {})
+		return OnePlanet.planet_closed(str(loc.get("planet", "")))
 	return OnePlanet.hidden("hide_egg_where", str(e.get("where", "")))
+
+
+static func kept_parts(id: String) -> Array:
+	var parts := EggCollect.parts(id)
+	if id == "gnomes":
+		for part: Variant in GameState.flags.get("museum_gnomes", []):
+			if int(part) not in parts:
+				parts.append(int(part))
+	return parts
+
+
+static func kept_curiosity(id: String) -> bool:
+	return EasterEggs.is_found(id) or id in GameState.flags.get("museum_eggs", [])
+
+
+static func curiosities_total() -> int:
+	return egg_defs().filter(func(e: Dictionary) -> bool: return not egg_hidden(e)).size()
 
 
 static func curiosities_found() -> int:
 	var n: int = 0
 	for e: Dictionary in egg_defs():
-		if not egg_hidden(e) and EasterEggs.is_found(str(e["id"])):
+		if not egg_hidden(e) and kept_curiosity(str(e["id"])):
 			n += 1
 	return n

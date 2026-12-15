@@ -25,11 +25,40 @@ extends RefCounted
 ## what they were, and the walk goes on from there (so the step can still be finished). Dev: the
 ## --fresh / --objective arguments are dropped before the first Continue (a restart has none), and
 ## --intro stays only while a windowed start would replay it. --walk-opening-no-reload skips this.
-## Not yet run to the end (drafts, not in check_exit):
+## Optional variants (not in check_exit):
 ## --walk-opening-full: no top-ups and no reloads: every price is earned by scooping, baling,
 ##   selling and digging; prints the game minutes each step took.
 ## --walk-opening-pad: the same walk on a controller (joypad events through the input map, buys by
 ##   A on the bench's focused row, Y closes).
+## --walk-opening-crew: continue through two cleaners and the first automatic sale.
+## --walk-opening-assist: with --walk-opening-crew, keep scooping alongside the first two workers.
+## --walk-opening-early-haul: add to the fresh full crew + assist route to act on
+##   Juno's optional Bot Bay tip. Without this flag the walk waits for ten blocks.
+## --walk-opening-haul-tools: add to that early hire to buy Scoop Size I and
+##   Chest Size II at the workbench after the driver's first sale.
+## --walk-opening-garden: continue that full run's save through the Workshop, Wend
+##   Bridge, a paid Garden Row crew and the Windpump. Requires --walk-opening-full.
+##   Full walks fail on blocked routes and never place Lumi at a failed target.
+## --walk-opening-gantry: continue that Windpump save through the first rocket,
+##   failed climb, local crew, outpost and permanent repair at Gantry Works.
+## --walk-opening-route=4, 5 or 6: continue the previous wake save through
+##   Signal Heights, Fairground or Stack Works, respectively.
+## --walk-opening-sale-tool=carry_stack or compactor_pressure visits
+##   the bench after two paid bales in an earned run.
+## --walk-opening-direct: buy Chest Size immediately after the first unload.
+##   Earn every purchase at the normal price. The default walk keeps testing
+##   recovery after an early detour into Scoop Speed.
+## --walk-opening-rhythm: let go of Scoop 220 ms after the visible Press
+##   prompt. Set --walk-opening-reaction-ms=320 to try a slower input.
+## --walk-opening-drive: continue from Stack Works to the live departure
+##   target, buy Mk V and fly to Ochre and back with normal controls.
+## --walk-opening-drive=pickup: fly from Tank Hill to pick up an idle robot
+##   and take it back to work on the paid ten-town save.
+## --walk-opening-command[=resume]: direct the nearest cleaner at a staffed Stack Works.
+## --walk-opening-requests: from the funded Stack Works save before launch,
+##   buy the board, work a posted job and collect its reward at the bench.
+## --walk-opening-crew-only: start on a fresh save at the Bot Bay objective with its
+##   price in hand. Only the setup and later purchase budgets are staged.
 
 const TAG: String = "[walk-opening]"
 
@@ -48,8 +77,14 @@ static var _full: bool = false
 static var _pad: bool = false
 static var _reloads: bool = true
 static var _ts: float = 1.0
-static var _step_f: int = 0  # physics frame the current step started on
+static var _step_start_s: float = 0.0
 static var _times: Array[String] = []
+static var _rhythm := false
+static var _reaction_ms := 220.0
+static var _answered := false
+static var _reading := ""
+static var _grades := {"made": 0, "answered": 0, "hit": 0, "perfect": 0, "pure": 0, "lumpy": 0, "penalized": 0}
+static var _face_value := 0.0
 
 
 static func run_dev(so: SliceOrbit) -> void:
@@ -57,8 +92,10 @@ static func run_dev(so: SliceOrbit) -> void:
 		_next_so = so
 		return
 	_active = true
-	_full = DevHooks.has("walk-opening-full")
+	_full = DevHooks.has("walk-opening-full") or DevHooks.has("walk-opening-direct")
 	_pad = DevHooks.has("walk-opening-pad")
+	_rhythm = DevHooks.has("walk-opening-rhythm")
+	EventBus.cube_made.connect(_measure_press)
 	_reloads = not (_full or _pad or DevHooks.has("walk-opening-no-reload"))
 	_ts = maxf(Engine.time_scale, 1.0)
 	_tree = so.w.get_tree()
@@ -67,11 +104,84 @@ static func run_dev(so: SliceOrbit) -> void:
 		print("%s FAIL: no Lumi / objectives" % TAG)
 		_tree.quit(1)
 		return
-	print("%s mode: %s" % [TAG, "full grind" if _full else ("controller" if _pad else ("reloads" if _reloads else "plain"))])
+	var mode := "full grind" if _full else ("reloads" if _reloads else "plain")
+	if _pad:
+		mode += " with controller"
+	if DevHooks.has("walk-opening-direct"):
+		mode += ", Chest Size first"
+	if _rhythm:
+		_reaction_ms = clampf(DevHooks.get_f("walk-opening-reaction-ms", 220.0), 0.0, 1500.0)
+		mode += ", following visible press cues at %.0f ms" % _reaction_ms
+	if DevHooks.has("walk-opening-crew-only"):
+		mode = "staged bay"
+	var gantry := DevHooks.has("walk-opening-gantry")
+	var onward := DevHooks.has("walk-opening-route")
+	var drive := DevHooks.has("walk-opening-drive")
+	var requests := DevHooks.has("walk-opening-requests")
+	var painter := DevHooks.has("walk-opening-command")
+	var onward_walk := painter or requests or drive or onward or gantry or DevHooks.has("walk-opening-garden")
+	var early_assist := DevHooks.has("walk-opening-assist") and DevHooks.has("walk-opening-early-haul")
+	if DevHooks.has("walk-opening-early-partner") and not early_assist:
+		_check(false, "the partner walk needs --walk-opening-assist and --walk-opening-early-haul")
+		_finish()
+		return
+	if DevHooks.has("walk-opening-haul-tools") and not early_assist:
+		_check(false, "the tool comparison needs --walk-opening-assist and --walk-opening-early-haul")
+		_finish()
+		return
+	if early_assist:
+		if not (_full and DevHooks.has("fresh") and DevHooks.has("walk-opening-crew")
+				and PlanetCfg.current == "verdance" and Settings.subtitles_enabled) or onward_walk \
+				or DevHooks.has("walk-opening-crew-only") or DevHooks.has("walk-opening-spot"):
+			_check(false, "active early hire needs fresh Verdance, subtitles, --walk-opening-full --walk-opening-crew and no staged or continuation route")
+			_finish()
+			return
+		mode += ", acting on Juno's early Haul Bug tip"
+	if painter:
+		mode = "paint a working district at Stack Works"
+	elif requests:
+		mode = "earned Stack Works save to first request claim"
+	elif drive:
+		mode = "earned Stack Works save to Ochre and back"
+		var drive_mode := DevHooks.get_s("walk-opening-drive", "")
+		if drive_mode == "shuttle":
+			mode = "paid build and first Crew shuttle dispatch"
+		elif drive_mode == "pickup":
+			mode = "Tank Hill pickup and passenger flight"
+		elif drive_mode in ["return", "yard", "next", "survey"]:
+			mode = "Verdance return survey and optional town"
+	elif onward:
+		mode = "earned save to the next main base"
+	elif gantry:
+		mode = "earned Windpump save to Gantry Works"
+	elif DevHooks.has("walk-opening-garden"):
+		mode = "earned crew save to Garden Row"
+	print("%s mode: %s" % [TAG, mode])
 	EventBus.toast.connect(func(t: String, _k: String) -> void: _toasts.append(t))
+	if onward_walk:
+		if _full and not DevHooks.has("walk-opening-crew-only"):
+			if painter:
+				await load("res://tools/walk_opening_command.gd").run()
+			elif requests:
+				await load("res://tools/walk_opening_requests.gd").run()
+			elif drive:
+				await load("res://tools/walk_opening_drive.gd").run()
+			elif onward:
+				await load("res://tools/walk_opening_route.gd").run(int(DevHooks.get_f("walk-opening-route", 4.0)))
+			else:
+				await load("res://tools/walk_opening_garden.gd").run(3 if gantry else 2)
+		else:
+			_check(false, "Town visits need --walk-opening-full and an earned crew save")
+		_finish()
+		return
 	if DevHooks.has("walk-opening-spot"):
 		_reach = TargetReach.for_world(_w)
 		await _spot_test()
+		return
+	if DevHooks.has("walk-opening-crew-only"):
+		_reloads = false
+		await load("res://tools/walk_opening_crew.gd").from_bay()
+		_finish()
 		return
 	await _intro()
 	await _brief_reload()
@@ -90,8 +200,26 @@ static func run_dev(so: SliceOrbit) -> void:
 	await _hex()
 	await _bench2()
 	await _robot()
-	_release_all()
+	if DevHooks.has("walk-opening-crew") and _fails.is_empty():
+		await load("res://tools/walk_opening_crew.gd").after_first()
+		if _full and _fails.is_empty():
+			_check(SaveManager.save_game(), "saved the earned crew for --walk-opening-garden")
 	_check(_guide_checks >= 8, "the beam and trail were checked against the card %d times" % _guide_checks)  # [v10guide]
+	_finish()
+
+
+static func _finish() -> void:
+	_release_all()
+	if DevHooks.has("clarity-strict") and DevHooks.has("clarity-log"):
+		# This walk owns the exit code, so a completed route must still
+		# fail when the HUD audit found a broken or overcrowded instruction.
+		var audit := _w.get_node_or_null("ClarityLog") as ClarityLog if is_instance_valid(_w) else null
+		_check(audit != null and ClarityLog.run_faults == 0, "guide audit across all scenes, %d faults" % ClarityLog.run_faults)
+	EventBus.cube_made.disconnect(_measure_press)
+	if _grades.made > 0:
+		print("%s grades %s, face value %.1f, first Perfect achievement %s" % [TAG, _grades, _face_value, Achievements.is_unlocked("perfect_1")])
+		if _rhythm:
+			_check(_grades.answered > 0 and _grades.hit == _grades.answered, "rhythm: every answered cue earned a Perfect (%d/%d)" % [_grades.hit, _grades.answered])
 	if _full:
 		print("%s game minutes per step: %s" % [TAG, ", ".join(_times)])
 	print("%s %s" % [TAG, "PASS" if _fails.is_empty() else "FAIL: " + "; ".join(_fails)])
@@ -134,13 +262,37 @@ static func _intro() -> void:
 	_check(pm == null or not bool(pm.get("is_open")), "intro: the Esc that skipped did not also open the pause menu")
 
 
-## The first-minutes strip (M map, V lens, G goals): the keys it shows are the bound keys and do
-## what it says.
+## Check the hold shown on every controller, including pads without a touchpad.
+static func _toggle_goals() -> void:
+	if not _pad:
+		await _tap("toggle_goals")
+		return
+	_send(PadHold.SHORT_ACTION, true)
+	await _secs(PadHold.HOLD_S + 0.25)
+	_send(PadHold.SHORT_ACTION, false)
+	await _frames(6)
+
+
+## Test the bindings on the device that actually moves Lumi.
 static func _key_strip() -> void:
+	if _pad:
+		await _tap("boost")  # wake the controller with the stick centred
+		_check(Settings.last_input_pad, "controller input switches the prompts")
 	for it: Array in KeyHints.SHORT:
-		var ev: InputEvent = _event(str(it[0]))
-		var key: String = OS.get_keycode_string((ev as InputEventKey).physical_keycode) if ev is InputEventKey else ""
-		_check(key != "" and Settings.glyph(str(it[0])) == key, "key strip: '%s %s' is the bound key (%s)" % [Settings.glyph(str(it[0])), str(it[1]), key])
+		var action := str(it[0])
+		var hold := _pad and action == PadHold.LONG_ACTION
+		var ev := _event(PadHold.SHORT_ACTION if hold else action)
+		var key := ""
+		if _pad and ev != null:
+			key = PadGlyphs.event_name(ev)
+			var expected := PadGlyphs.badge(ev)
+			if hold:
+				key = TranslationServer.translate("hold %s") % key
+				expected["hold"] = true
+			_check(PromptGlyph.spec_for(action, true) == expected, "pad: %s badge matches its button" % it[1])
+		elif ev is InputEventKey:
+			key = OS.get_keycode_string((ev as InputEventKey).physical_keycode)
+		_check(key != "" and Settings.glyph(action) == key, "key strip: '%s %s' matches the binding (%s)" % [Settings.glyph(action), str(it[1]), key])
 	var cam: Node = _p.get("sphere_cam")
 	if cam and "lens_view" in cam:
 		var was: bool = bool(cam.get("lens_view"))
@@ -149,26 +301,27 @@ static func _key_strip() -> void:
 			var vp: Viewport = _p.get_viewport()
 			print("%s debug V: focus %s, paused %s, modal %s, ts %.2f, view %s, input %s, scene %s" % [TAG, str(vp.gui_get_focus_owner()), str(_tree.paused),
 				str(_w.call("any_modal_open")), Engine.time_scale, str(cam.get("view")), str(Input.is_action_pressed("lens_view")), str(_tree.current_scene)])
-		_check(bool(cam.get("lens_view")) != was, "key strip: V switches the lens view")
+		_check(bool(cam.get("lens_view")) != was, "key strip: %s switches the lens view" % Settings.glyph("lens_view"))
 		await _tap("lens_view")
 	var hud: Node = _w.get("hud")
 	var gp: GoalsPanel = hud.get("goals") as GoalsPanel if hud else null
 	if gp:
 		var ex: bool = gp.expanded
-		await _tap("toggle_goals")
-		_check(gp.expanded != ex, "key strip: G opens the goal list")
-		await _tap("toggle_goals")
+		await _toggle_goals()
+		_check(gp.expanded != ex, "key strip: %s opens the goal list" % Settings.glyph("toggle_goals"))
+		await _toggle_goals()
+		_check(gp.expanded == ex, "key strip: the second input restores the goal list")
 	var sv: Variant = _so.layers.get("survey") if _so.layers else null
 	if sv is Object:
 		await _tap("open_globe")
 		await _secs(0.5)
-		_check(bool((sv as Object).get("is_open")), "key strip: M opens the map")
+		_check(bool((sv as Object).get("is_open")), "key strip: %s opens the map" % Settings.glyph("open_globe"))
 		await _tap("open_globe")
 		await _secs(1.0)
-		if bool((sv as Object).get("is_open")):
+		if not _pad and bool((sv as Object).get("is_open")):
 			await _key_tap(KEY_ESCAPE)
 			await _secs(1.0)
-		_check(not bool((sv as Object).get("is_open")) and _input_on(), "key strip: M (or Esc) closes the map and Lumi moves again")
+		_check(not bool((sv as Object).get("is_open")) and _input_on(), "key strip: map closes and Lumi moves again")
 
 
 ## The restart checklist: fix the bench (E), pick up 8 pieces (hold LMB), the bin, buy an upgrade.
@@ -186,13 +339,13 @@ static func _checklist() -> void:
 	_check(pr.begins_with(Settings.glyph("interact") + " "), "checklist 1: at the bench the prompt names %s (%s)" % [Settings.glyph("interact"), pr])
 	await _tap("interact")
 	await _wait(func() -> bool: return tut.step_id() != "repair", 30.0)
-	_check(Camp.bench_ok() and tut.step_id() == "scoop", "checklist 1: E fixed the bench")
+	_check(Camp.bench_ok() and tut.step_id() == "scoop", "checklist 1: the repair input fixed the bench")
 	_check(Settings.glyph("scoop") in tut.current_text(), "checklist 2: the card says hold %s (%s)" % [Settings.glyph("scoop"), tut.current_text()])
 	await _secs(0.6)
 	_check(not _beam_at(_w.call("bench_pos")), "checklist 2: the beam left the bench (the card is about the junk now)")
 	await _scoop_load(1.0, 60.0)
 	await _wait(func() -> bool: return tut.step_id() != "scoop", 5.0)
-	_check(tut.step_id() == "dump", "checklist 2: picking up 8 pieces with LMB held done")
+	_check(tut.step_id() == "dump", "checklist 2: holding Scoop collected eight pieces")
 	await _reload("checklist 3, a full chest")
 	tut = _w.get("tutorial") as Tutorial
 	await _secs(0.6)
@@ -200,14 +353,27 @@ static func _checklist() -> void:
 	var d0: int = int(GameState.stats.get("junk_dumps", 0))
 	await _to_bin()
 	_check(int(GameState.stats.get("junk_dumps", 0)) > d0 and tut.step_id() == "upgrade", "checklist 3: walking into the bin emptied the chest")
-	# "Buy an upgrade": the first load pays less than any upgrade costs, so earn (the card's dump3
-	# step is up meanwhile), then buy at the bench.
-	print("%s note: checklist 4 'buy an upgrade' waits for the cubes of a few loads (the card: %s)" % [TAG, _card()])
+	if d0 == 0 and GameState.level_of("compartment_size") == 0:
+		var price := Economy.upgrade_cost("compartment_size")
+		_check(GameState.get_currency("cubes").gte(price), "checklist 4: the first load covers Chest Size")
+	if DevHooks.has("walk-opening-direct"):
+		_check(tut.current_text() == TranslationServer.translate("Buy a bigger chest"), "checklist 4: the first load suggests Chest Size")
+		await _open_bench()
+		_check(_sel(_ld()) == "compartment_size", "checklist 4: the first bench visit selects Chest Size")
+		await _click_tag("compartment_size")
+		await _close_bench()
+		await _secs(0.6)
+		_check(tut.done() and GameState.level_of("compartment_size") == 1, "checklist 4: the first unload bought Chest Size")
+		_check(GameState.level_of("scoop_speed") == 0, "no extra purchase before the Baler")
+		print("%s first upgrade: %d dumps, %.1f game seconds, %d cubes left" % [
+			TAG, int(GameState.stats.get("junk_dumps", 0)), float(GameState.stats.get("time_played", 0.0)), _wallet("cubes")])
 
 
 static func _dump3() -> void:
 	if not await _on_step("dump3"):
 		return
+	if DevHooks.has("walk-opening-direct"):
+		_check(_card(true) == TranslationServer.translate("Each load brings the Baler closer."), "dump3: the next loads pay for the Baler")
 	_check(_card().contains("3") and _progress_label() != "", "dump3: the card counts the loads (%s %s)" % [_card(), _progress_label()])
 	for k: int in 4:
 		if _ob.current().get("id", "") != "dump3":
@@ -225,6 +391,10 @@ static func _dump3() -> void:
 
 ## "Buy a bigger chest": first the stuck case (spend the cubes on something else), then the buy.
 static func _compartment() -> void:
+	if DevHooks.has("walk-opening-direct"):
+		await _wait(func() -> bool: return _ob.step > _index("compartment"), 10.0)
+		_check(_ob.step > _index("compartment"), "early Chest Size counts when the third load arrives")
+		return
 	if not await _on_step("compartment"):
 		return
 	var tut: Tutorial = _w.get("tutorial") as Tutorial
@@ -233,7 +403,7 @@ static func _compartment() -> void:
 	await _earn(maxf(Economy.upgrade_cost("scoop_speed").to_float(), 1.0), false)
 	await _open_bench()
 	var ld: ListDetail = _ld()
-	_check(ld != null and _sel(ld) == "compartment_size", "compartment: E at the bench opens on Chest Size (sel %s)" % (_sel(ld) if ld else "-"))
+	_check(ld != null and _sel(ld) == "compartment_size", "compartment: interacting at the bench opens on Chest Size (sel %s)" % (_sel(ld) if ld else "-"))
 	await _click_tag("scoop_speed")
 	_check(GameState.level_of("scoop_speed") == 1, "stuck test: Scoop Speed bought instead (cubes spent)")
 	await _close_bench()
@@ -242,29 +412,47 @@ static func _compartment() -> void:
 	await _secs(0.6)
 	var have: float = GameState.get_currency("cubes").to_float()
 	if have < cost:
-		_check(str(_ob.step_target(_ob.current()).get("to", "")) == "hex" and _ob.situation.contains("cubes"),
-			"stuck test: short of the price, the card says how many cubes and points out to the trash (%s)" % _ob.situation)
+		# The third dump can happen while passing the bin on the way to
+		# another load. A full chest takes priority until this one is sold.
+		var full := _p.compartment.fill >= _p.capacity() * 0.98
+		if full:
+			_check(_ob.situation_to == "bin" and _beam_at(Objectives.bin_point(_w)),
+				"stuck test: the full chest points to the bin while the price stays visible (%s)" % _ob.situation)
+		else:
+			_check_chest_price()
 		_check(_progress_label().contains("/"), "compartment: saving up shows cubes / price (%s)" % _progress_label())
 		await _open_bench()
 		ld = _ld()
 		_toasts.clear()
+		var balance := GameState.get_currency("cubes").to_float()
+		var shortage := Currencies.amount_text("cubes", Currencies.missing("cubes", cost))
 		await _click_tag("compartment_size")
-		_check(GameState.level_of("compartment_size") == 0 and str(ld.get("_d_req").text).contains("Need"),
-			"stuck test: clicking a price you can't pay buys nothing and says what is missing (%s)" % str(ld.get("_d_req").text))
+		var reason := str(ld.get("_d_req").text)
+		_check(GameState.level_of("compartment_size") == 0 and is_equal_approx(GameState.get_currency("cubes").to_float(), balance)
+			and reason.contains(shortage), "stuck test: the refused purchase keeps the wallet and shows the shortfall (%s)" % reason)
 		await _close_bench()
 		var c0: float = GameState.get_currency("cubes").to_float()
 		await _scoop_load(1.0, 60.0)
 		await _to_bin()
 		_check(GameState.get_currency("cubes").to_float() > c0, "stuck test: the bin still pays, so the price can be earned again")
+		if full and GameState.get_currency("cubes").to_float() < cost:
+			await _wait(func() -> bool: return _ob.situation_price, 2.0)
+			_check_chest_price()
 	await _earn(cost, false)
 	_check(str(_ob.step_target(_ob.current()).get("to", "")) == "bench", "compartment: with the cubes, the beam goes to the bench")
 	await _reload("compartment, price in hand")
 	await _open_bench()
 	await _click_tag("compartment_size")
-	_check(GameState.level_of("compartment_size") >= 1, "compartment: a click on the price square buys Chest Size")
+	_check(GameState.level_of("compartment_size") >= 1, "compartment: the price button buys Chest Size")
 	await _close_bench()
 	await _reload("compartment, just bought")
 	await _done("compartment")
+
+
+static func _check_chest_price() -> void:
+	var missing := Currencies.missing_text("cubes", Economy.upgrade_cost("compartment_size").to_float())
+	_check(str(_ob.step_target(_ob.current()).get("to", "")) == "hex" and _ob.situation_price and _ob.situation.contains(missing),
+		"stuck test: short of the price, the card says how many cubes and points out to the trash (%s)" % _ob.situation)
 
 
 static func _baler() -> void:
@@ -277,7 +465,7 @@ static func _baler() -> void:
 	_check(_sel(_ld()) == "baler", "baler: the bench opens on the Baler")
 	_toasts.clear()
 	await _click_tag("baler")
-	_check(Pace.baler_unlocked(), "baler: bought by a click")
+	_check(Pace.baler_unlocked(), "baler: confirmed the purchase")
 	# [clarity] One instruction, said once: the next card's why line says how to press a bale (the
 	# toast said it a second time in the same seconds). It must still be on the card when the
 	# bench closes, however long the player stayed in the menu.
@@ -318,7 +506,44 @@ static func _power() -> void:
 		if int(GameState.stats.get("cubes_cashed", 0)) >= 3:
 			break
 		await _make_and_sell_bale("power, %d bale%s sold, one carried" % [int(GameState.stats.get("cubes_cashed", 0)), "" if int(GameState.stats.get("cubes_cashed", 0)) == 1 else "s"] if k == 1 else "", k == 0)
+		if _full and DevHooks.has("walk-opening-sale-tool") and int(GameState.stats.get("cubes_cashed", 0)) == 2:
+			await _sale_tool()
 	await _done("power")
+	if _rhythm:
+		var earned := int(_grades.perfect) > 0
+		var receipts: Array = GameState.flags.get("goals_done", [])
+		_check(receipts.count("perfect_1") == int(earned) and (_ob.press_bonus > 0) == earned,
+			"power: the third sale recognizes an earned Perfect once (+%d)" % _ob.press_bonus)
+
+
+static func _sale_tool() -> void:
+	var id := str(DevHooks.args["walk-opening-sale-tool"])
+	var offers := Objectives.sale_tools(_ob.current())
+	_check(offers.has(id), "two paid bales can cover %s, wallet %d" % [id, _wallet("cubes")])
+	if not offers.has(id):
+		return
+	var gp := _w.hud.goals as GoalsPanel
+	var tip := gp.objective._why
+	var visible_offer := func() -> bool:
+		return not gp.expanded and tip.is_visible_in_tree() and tip.text.contains(TranslationServer.translate("Optional bench upgrades"))
+	await _wait(visible_offer, 8.0)
+	_check(visible_offer.call(), "the compact card offers a choice before opening Goals")
+	await _toggle_goals()
+	await _frames(3)
+	_check(gp.expanded and gp.objective._why.visible and gp.objective._why.text.contains(TranslationServer.translate(str(Economy.upgrade_defs[id].name))),
+		"expanded Goals has the optional tool and the sale is still the job")
+	await _toggle_goals()
+	await _open_bench()
+	_check(_sel(_ld()) == offers[0], "the first affordable tool has focus")
+	var before := GameState.get_currency("cubes").to_float()
+	var price := Economy.upgrade_cost(id).to_float()
+	await _click_tag(id)
+	await _close_bench()
+	_check(GameState.level_of(id) == 1 and is_equal_approx(GameState.get_currency("cubes").to_float(), before - price),
+		"%s spent %.0f cubes, %.2f left" % [id, price, GameState.get_currency("cubes").to_float()])
+	_check(_ob.current().get("id") == "power" and Objectives.sale_tools(_ob.current()).is_empty()
+		and _ob.step_target(_ob.current()).to == "hex" and int(GameState.stats.cubes_cashed) == 2,
+		"the purchase keeps the street marked and the third sale open")
 
 
 static func _tower() -> void:
@@ -330,7 +555,7 @@ static func _tower() -> void:
 	var scr: UpgradesScreen = _w.get("upgrades") as UpgradesScreen
 	_check(str(scr.get("_tab")) == "build" and _sel(_ld()) == "signal_tower", "tower: the bench opens on Build, Signal Tower (%s %s)" % [str(scr.get("_tab")), _sel(_ld())])
 	await _click_tag("signal_tower")
-	_check(SignalTower.tier() >= 1, "tower: a click builds the signal tower")
+	_check(SignalTower.tier() >= 1, "tower: confirming builds the signal tower")
 	await _close_bench()
 	await _done("tower")
 
@@ -341,12 +566,12 @@ static func _glim() -> void:
 	var cost: Dictionary = YardBuilds.def("glim").get("cost", {})
 	await _dig_part()
 	if not GameState.can_afford_all(cost):
-		_check(_ob.situation != "" and (_ob.situation.contains("cubes") or _ob.situation.contains("parts")),
+		_check(_ob.situation != "" and (_ob.situation_price or _ob.situation_kind == "part"),
 			"glim: short of the price, the card says what is missing (%s)" % _ob.situation)
 		await _reload("glim, saving up")
 	await _earn_parts(cost)
 	await _open_bench()
-	_check(_sel(_ld()) == "glim", "glim: the bench opens on Repair Glim (%s)" % _sel(_ld()))
+	_check(_sel(_ld()) == "glim", "glim: the bench opens on Repair Juno (%s)" % _sel(_ld()))
 	await _click_tag("glim")
 	await _close_bench()
 	if _reloads:
@@ -354,19 +579,19 @@ static func _glim() -> void:
 		if not bool(GameState.flags.get("glim_repaired", false)):
 			await _reload("glim, mid-repair")
 		else:
-			print("%s note: the Glim repair is instant (no mid-repair state to save)" % TAG)
-	Engine.time_scale = maxf(4.0, _ts)
+			print("%s note: the Juno repair is instant (no mid-repair state to save)" % TAG)
+	Engine.time_scale = _ts if _full else maxf(4.0, _ts)
 	await _wait(func() -> bool: return bool(GameState.flags.get("glim_repaired", false)) and _input_on(), 60.0)
 	Engine.time_scale = _ts
-	_check(bool(GameState.flags.get("glim_repaired", false)), "glim: built by a click; the repair plays and he is up")
+	_check(bool(GameState.flags.get("glim_repaired", false)), "glim: confirmed the repair and Juno took off")
 	await _done("glim")
 
 
 static func _hex() -> void:
 	if not await _on_step("hex"):
 		return
-	# The Bot Bay is locked until a hex is clean, and says so.
-	await _earn_parts(BenchTiers.next_cost())
+	# Check the lock before earning. Selling the bales needed for this
+	# purchase can itself clear a hex. _bench2 earns the price after that.
 	var why: String = BenchTiers.block_reason(_w)
 	_check(why.contains("hex"), "bench2 before a clean hex: the Bot Bay says 'Clean 1 hex first' (%s)" % why)
 	await _secs(0.6)
@@ -384,8 +609,8 @@ static func _hex() -> void:
 			mid = true
 			await _reload("hex, %d%% clean" % int(f.removed_fraction(h) * 100.0))
 			f = _w.get("field") as HexField
-			_check(_ob.target_hex == h, "hex: after the reload the same hex is outlined (%d, was %d)" % [_ob.target_hex, h])
-		if _p.compartment.fill >= _p.capacity() * 0.9:
+			_check(_ob.target_hex == h, "hex: the same hex stays outlined mid-clean (%d, was %d)" % [_ob.target_hex, h])
+		if _answered or _p.compartment.fill >= _p.capacity() * 0.9:
 			await _tap("cube")  # a bale, left behind
 			await _secs(2.0)
 		var pid: int = _liftable(f, h)
@@ -400,7 +625,7 @@ static func _hex() -> void:
 	for q: int in f.hex_pieces[h]:
 		if f.piece_alive[q] == 1:
 			left.append("%s %s" % [_yard(f.piece_pos[q]).split(" =")[0], "liftable" if Pace.can_lift(f, q) else "too big"])
-	_check(int(GameState.stats.get("hexes_cleaned", 0)) >= 1, "hex: holding LMB on the outlined hex's junk cleans it (%d%%%s)" % [int(f.removed_fraction(h) * 100.0), "" if int(GameState.stats.get("hexes_cleaned", 0)) >= 1 else "; left: " + ", ".join(left.slice(0, 8))])
+	_check(int(GameState.stats.get("hexes_cleaned", 0)) >= 1, "hex: holding Scoop on the outlined hex's junk cleans it (%d%%%s)" % [int(f.removed_fraction(h) * 100.0), "" if int(GameState.stats.get("hexes_cleaned", 0)) >= 1 else "; left: " + ", ".join(left.slice(0, 8))])
 	await _done("hex")
 
 
@@ -417,10 +642,15 @@ static func _bench2() -> void:
 	await _open_bench()
 	var scr: UpgradesScreen = _w.get("upgrades") as UpgradesScreen
 	_check(str(scr.get("_tab")) == "build" and _sel(_ld()) == "bot_bay", "bench2: the bench opens on the Bot Bay in the Build tab (%s / %s)" % [str(scr.get("_tab")), _sel(_ld())])
-	var parts0: float = GameState.get_currency("parts").to_float()
+	var balances := {"parts": GameState.get_currency("parts").to_float(), "cubes": GameState.get_currency("cubes").to_float()}
 	await _click_tag("bot_bay")
-	_check(BenchTiers.tier() >= 2 and BotBay.built(), "bench2: a click builds the Bot Bay")
-	_check(GameState.get_currency("parts").to_float() >= parts0 - float(BenchTiers.def(2)["cost"]["parts"]) + 39.0, "bench2: the robot kit's 40 Parts are paid")
+	_check(BenchTiers.tier() >= 2 and BotBay.built(), "bench2: confirming builds the Bot Bay")
+	var kit := BenchTiers.def(2)
+	for id: String in balances:
+		var net := float(kit["grants"][id]) - float(kit["cost"][id])
+		_check(GameState.get_currency(id).to_float() + 0.001 >= float(balances[id]) + net,
+			"bench2: paid kit of %d %s" % [int(kit["grants"][id]), id])
+	_check((_w.get("fleet") as Fleet).can_build("scoopie"), "bench2: the first hire is affordable immediately")
 	_check(not UpgradesScreen.tab_visible("bots", _w), "bench2: the workbench has no Bots tab")
 	await _close_bench()
 	await _secs(1.0)
@@ -441,12 +671,12 @@ static func _robot() -> void:
 	await _reload("robot, the Bot Bay built")
 	bay = BotBay.of(_w)
 	fl = _w.get("fleet") as Fleet  # the reload built a new world
-	_check(bay != null and bay.visible, "robot: the Bot Bay still stands after the reload")
+	_check(bay != null and bay.visible, "robot: the Bot Bay stands before the first hire")
 	await _open_bay()
-	_check(bay.is_open() and str(bay.screen.get("_tab")) == "bots", "robot: E at the Bot Bay opens its own screen (%s)" % (str(bay.screen.get("_tab")) if bay.screen else "-"))
+	_check(bay.is_open() and str(bay.screen.get("_tab")) == "bots", "robot: interacting at the Bot Bay opens its own screen (%s)" % (str(bay.screen.get("_tab")) if bay.screen else "-"))
 	_check(_sel(_ld()) == "build_scoopie", "robot: on the Scoopie (%s)" % _sel(_ld()))
 	await _click_tag("build_scoopie")
-	_check(fl.robot_total() >= 1, "robot: a click builds the Scoopie")
+	_check(fl.robot_total() >= 1, "robot: confirming builds the Scoopie")
 	await _secs(1.2)
 	_check(not bay.is_open() and _input_on(), "robot: the screen closes by itself to show the first robot roll out")
 	var os_: OrbitSites = OrbitSites.of(_w)
@@ -1049,7 +1279,7 @@ static func _on_step(id: String) -> bool:
 		else:
 			print("%s note: %s was done before its turn (skipped)" % [TAG, id])
 		return false
-	_step_f = Engine.get_physics_frames()
+	_step_start_s = float(GameState.stats.get("time_played", 0.0))
 	await _secs(0.5)
 	var tgt: Dictionary = _ob.step_target(_ob.current())
 	var marked: bool = _ob.waypoint_target() is Vector3 or _ob.target_hex >= 0
@@ -1061,11 +1291,21 @@ static func _on_step(id: String) -> bool:
 static func _done(id: String) -> void:
 	await _wait(func() -> bool: return _ob.step > _index(id), 10.0)
 	_check(_ob.step > _index(id), "%s: complete, the card moves on" % id)
-	var mins: float = float(Engine.get_physics_frames() - _step_f) / float(Engine.physics_ticks_per_second) / 60.0
+	# Use the crew-unlock clock. Loading frames and pauses add no play time.
+	var played := float(GameState.stats.get("time_played", 0.0))
+	var mins := (played - _step_start_s) / 60.0
 	_times.append("%s %.1f" % [id, mins])
 	if _full:
-		print("%s time: %s took %.1f game min (%.1f min in all)" % [TAG, id, mins, float(Engine.get_physics_frames()) / float(Engine.physics_ticks_per_second) / 60.0])
+		print("%s time: %s took %.1f game min (%.1f min in all)" % [TAG, id, mins, played / 60.0])
+		var stats := GameState.stats
+		print("%s ledger: %s | %d cubes, %d Parts | %d dumps, %d bales (%d perfect, %d overfull), %d sold, %d clean" % [
+			TAG, id, _wallet("cubes"), _wallet("parts"), int(stats.get("junk_dumps", 0)), int(stats.get("cubes_made", 0)),
+			int(stats.get("perfect_cubes", 0)), int(stats.get("lumpy_cubes", 0)), int(stats.get("cubes_cashed", 0)), int(stats.get("hexes_cleaned", 0))])
 	await _secs(1.8)
+
+
+static func _wallet(id: String) -> int:
+	return floori(GameState.get_currency(id).to_float() + 0.0001)
 
 
 static func _index(id: String) -> int:
@@ -1153,11 +1393,64 @@ static func _progress_label() -> String:
 
 # --- Earning ---------------------------------------------------------------------------------
 
+static func _measure_press(info: Dictionary) -> void:
+	_grades.made += 1
+	for key: String in ["perfect", "pure", "lumpy", "penalized"]:
+		if info.get(key, false):
+			_grades[key] += 1
+	_face_value += info.value.to_float()
+	if _answered:
+		_grades.answered += 1
+		if info.perfect:
+			_grades.hit += 1
+		else:
+			print("%s missed press: %s. Press at %.3f s, fill %.6f" % [TAG, _reading, _gt(), info.fill])
+	_answered = false
+
+
+## A check hidden by radio or a cutscene is not an instruction the player
+## could follow. Nothing in the field or the economy is changed by this test.
+static func _cue_visible() -> bool:
+	if not _rhythm or _answered:
+		return false
+	var hud := _w.get("hud") as HUD
+	var bar := hud.hotbar if hud else null
+	return bar != null and bar.press_on_screen()
+
+
+## Steering is sampled every three ticks. At 4× that can add 100 ms
+## to the simulated response. Watch the visible prompt each tick while
+## keeping movement, grade checks and the full reaction delay unchanged.
+static func _watch_scoop(frames: int) -> bool:
+	if not _rhythm:
+		await _frames(frames)
+		return false
+	for frame: int in frames:
+		await _tree.physics_frame
+		if _cue_visible():
+			await _answer_cue()
+			return true
+	return false
+
+
+static func _answer_cue() -> void:
+	_answered = true
+	var bar := (_w.get("hud") as HUD).hotbar
+	_reading = "at %.3f s, gauge %.6f, actual %.6f, pending %.6f, next %.3f, held %s" % [
+		_gt(), bar._hopper, _p.compartment.reserved_ratio(_p.capacity()), _p.compartment.pending, _p._scoop_timer, _p.input.scoop_held()]
+	if _p.input.scoop_held() and _p.compartment.can_accept(_p.capacity()) and _p._scoop_timer < Hotbar.PRESS_LEAD_S:
+		print("%s late cue: %s" % [TAG, _reading])
+	await _secs(_reaction_ms * 0.001)
+	_reading += ", after reaction %.6f" % _p.compartment.reserved_ratio(_p.capacity())
+	_hold_action("scoop", false)
+
 ## Real loads (or bales) until `cubes`; past two real rounds it's a dev top-up (said in the log).
 static func _earn(cubes: float, _bales: bool) -> void:
 	var rounds: int = 0
 	while GameState.get_currency("cubes").to_float() < cubes and (rounds < 2 or (_full and rounds < 60)):
 		rounds += 1
+		if _full:
+			print("%s earning %d, round %d, wallet %d, parts %d" % [TAG, int(Currencies.price_units(cubes)), rounds, _wallet("cubes"), _wallet("parts")])
 		if Pace.baler_unlocked():
 			await _make_and_sell_bale()
 		else:
@@ -1166,6 +1459,8 @@ static func _earn(cubes: float, _bales: bool) -> void:
 	var have: float = GameState.get_currency("cubes").to_float()
 	if have < cubes and _full:
 		_check(false, "full grind: %.0f cubes not earned in %d rounds" % [cubes, rounds])
+		_tree.quit(1)
+		return
 	if have < cubes:
 		print("%s note: top-up %.0f cubes (saving up)" % [TAG, cubes - have])
 		GameState.add_currency("cubes", BigNum.from_float(ceilf(cubes - have)))
@@ -1178,9 +1473,13 @@ static func _earn_parts(cost: Dictionary) -> void:
 		tries += 1
 		if not await _dig_part(150.0):
 			await _make_and_sell_bale()
+		if not _fails.is_empty():
+			return
 		need = float(Currencies.fold(cost).get("parts", 0.0)) - GameState.get_currency("parts").to_float()
 	if need > 0.0 and _full:
 		_check(false, "full grind: %.0f Parts still missing" % need)
+		_tree.quit(1)
+		return
 	if need > 0.0:
 		print("%s note: top-up %.0f parts (salvage and digging)" % [TAG, need])
 		GameState.add_currency("parts", BigNum.from_float(ceilf(need)))
@@ -1198,17 +1497,44 @@ static func _dig_part(range_m: float = 60.0) -> bool:
 		print("%s note: no buried part within %.0f m to dig" % [TAG, range_m])
 		return false
 	var at: Vector3 = f.part_pos[i]
-	await _walk_to(func() -> Vector3: return at, func() -> bool: return det.can_dig(), "a buried part", 0.8)
+	var from := _p.global_position
+	for attempt: int in 5:
+		await _walk_to(func() -> Vector3: return at, func() -> bool: return det.can_dig(), "a buried part", 0.8)
+		await _secs(0.3)
+		if not det.can_dig():
+			continue
+		if _p.carried.is_empty() and (_p.nearest_loose_cube() == null or _p._bench_first()):
+			break
+		# E on a bale above a detector signal picks up the bale. Move it
+		# aside with the normal controls or repeated E just puts it back.
+		if _p.carried.is_empty():
+			await _tap("interact")
+		if not _p.carried.is_empty():
+			var back := _flat(from - at).normalized()
+			if back.is_zero_approx():
+				back = _p.forward()
+			var aside := at + back * 5.5
+			await _walk_to(func() -> Vector3: return aside, func() -> bool: return _flat(_p.global_position - at).length() > 4.5, "clear the detector signal", 0.6)
+			await _tap("drop")
+			print("%s moved a loose bale off the detector signal" % TAG)
+	if not det.can_dig() or not _p.carried.is_empty():
+		_check(false, "parts: no dig prompt at the detector signal (%s)" % _p.prompt)
+		return true
+	var found := int(GameState.stats.get("parts_found", 0))
 	var parts0: float = GameState.get_currency("parts").to_float()
 	await _tap("interact")
-	await _wait(func() -> bool: return GameState.get_currency("parts").to_float() > parts0, 10.0)
-	_check(GameState.get_currency("parts").to_float() > parts0, "parts: E on the detector's spot digs a part up (+%.0f)" % (GameState.get_currency("parts").to_float() - parts0))
+	# The crew may earn a Part during the dig. Wait for the find itself
+	# so the next E cannot run while this part is still underground.
+	await _wait(func() -> bool: return int(GameState.stats.get("parts_found", 0)) > found, 10.0)
+	var gain := GameState.get_currency("parts").to_float() - parts0
+	_check(int(GameState.stats.get("parts_found", 0)) == found + 1 and gain > 0.0, "parts: interacting on the detector's spot digs a part up (+%.0f)" % gain)
 	return true
 
 
 static func _make_and_sell_bale(reload_label: String = "", on_part: bool = false) -> void:
 	await _scoop_load(0.95, 60.0)
-	await _wait(func() -> bool: return _p.compartment.pending <= 0.0, 3.0)  # the last pieces fly in
+	if not _answered:
+		await _wait(func() -> bool: return _p.compartment.pending <= 0.0, 3.0)  # the last pieces fly in
 	# [v10base] A bale pressed while standing on a buried part: the prompt says "pick up", and E dug
 	# the part instead (seen as "bale: E picks it up" failing in one run of three, wherever the
 	# chest happened to fill within the detector's dig range).
@@ -1225,7 +1551,7 @@ static func _make_and_sell_bale(reload_label: String = "", on_part: bool = false
 	var before: Array[Node] = _tree.get_nodes_in_group("junk_cube")
 	await _tap("cube")
 	await _wait(func() -> bool: return int(GameState.stats.get("cubes_made", 0)) > made0, 6.0)
-	_check(int(GameState.stats.get("cubes_made", 0)) > made0, "bale: RMB presses a bale")
+	_check(int(GameState.stats.get("cubes_made", 0)) > made0, "bale: the press makes a bale")
 	# [main] The bale leaves the press some frames after the count moves; a fixed second was too
 	# short on a slow runner (CI: "bale none m away"). Wait for the new bale itself.
 	# Cube nodes can be reused, so "a node not there before" can miss it: the loose cube nearest
@@ -1264,7 +1590,7 @@ static func _make_and_sell_bale(reload_label: String = "", on_part: bool = false
 	if dig_too:
 		await _secs(2.0)  # a dig takes 1.3 s to pay
 		_check(not _p.carried.is_empty() and GameState.get_currency("parts").to_float() <= parts_b,
-			"bale on a buried part: E does what the prompt says, it picks the bale up (carrying %d, parts %+.0f)" % [_p.carried.size(), GameState.get_currency("parts").to_float() - parts_b])
+			"bale on a buried part: using the displayed action picks the bale up (carrying %d, parts %+.0f)" % [_p.carried.size(), GameState.get_currency("parts").to_float() - parts_b])
 	if not price.is_empty() and not GameState.can_afford_all(price):
 		await _secs(0.6)
 		_check(_card_costs().contains(" / "), "%s: carrying a bale while saving up, the card keeps the price (%s)" % [str(_ob.current().get("id", "")), _card_costs()])
@@ -1273,7 +1599,7 @@ static func _make_and_sell_bale(reload_label: String = "", on_part: bool = false
 			str(det.can_dig()) if det else "-", str(det.digging) if det else "-", str(_p.get("_cubing")), str(_input_on()), str((_p.input as PlayerInput)._fresh()) if _p.input is PlayerInput else "-",
 			str(_w.call("near_bench")), str(_p.nearest_loose_cube() == bale), str(bale.carried) if bale else "-", str(bale.claimed) if bale else "-", str(bale.parked) if bale else "-", str(bale.freeze) if bale else "-",
 			GameState.get_currency("parts").to_float() - parts_b])
-	_check(not _p.carried.is_empty(), "bale: E picks it up (bale %s m away)" % ("%.1f" % _flat(bale.global_position - _p.global_position).length() if bale else "none"))
+	_check(not _p.carried.is_empty(), "bale: the use button picks it up (bale %s m away)" % ("%.1f" % _flat(bale.global_position - _p.global_position).length() if bale else "none"))
 	if reload_label != "" and not _p.carried.is_empty():
 		await _reload(reload_label)
 		if _p.carried.is_empty():  # (a FAIL in _reload already) pick the bale up again if it lies about
@@ -1297,22 +1623,50 @@ static func _make_and_sell_bale(reload_label: String = "", on_part: bool = false
 static func _scoop_load(frac: float, max_s: float) -> void:
 	var f: HexField = _w.get("field") as HexField
 	var t0: float = _gt()
-	while _p.compartment.fill < _p.capacity() * frac * 0.98 and _gt() - t0 < max_s:
+	while _p.compartment.reserved_fill() < _p.capacity() * frac * 0.98 and _gt() - t0 < max_s:
+		if _answered:
+			break
 		var pid: int = _liftable(f, -1)
 		if pid < 0:
 			_check(false, "nothing liftable near Lumi")
 			return
 		await _scoop_piece(f, pid)
-	_check(_p.compartment.fill >= _p.capacity() * frac * 0.9, "scoop: LMB held on the junk fills the chest (%.1f / %.1f, Lumi at %s)" % [_p.compartment.fill, _p.capacity(), _yard(_p.global_position)])
+	if _answered:
+		_check(_p.compartment.reserved_fill() >= _p.capacity() * frac * 0.9, "scoop: cue committed the incoming load")
+		return
+	await _wait(func() -> bool: return _p.compartment.pending <= 0.0, 3.0)
+	_check(_p.compartment.fill >= _p.capacity() * frac * 0.9, "scoop: holding over the junk fills the chest (%.1f / %.1f, Lumi at %s)" % [_p.compartment.fill, _p.capacity(), _yard(_p.global_position)])
 
 
 static var _unstick: bool = false
 static var _unstick_to: Vector3
 
 
+static func _town_route() -> bool:
+	# The bridge controls and the Garden Row bench have the same tight
+	# corners as later towns. Use the full body clearance on the way there.
+	return _full and (DevHooks.has("walk-opening-garden")
+		or DevHooks.has("walk-opening-gantry") or DevHooks.has("walk-opening-route")
+		or DevHooks.has("walk-opening-drive") or DevHooks.has("walk-opening-requests") or DevHooks.has("walk-opening-command"))
+
+
 static func _scoop_piece(f: HexField, pid: int) -> void:
 	var at: Vector3 = f.piece_pos[pid]
-	await _walk_to(func() -> Vector3: return at, func() -> bool: return _p.global_position.distance_to(at) < 1.3, "a piece", 1.0, 8.0, true)
+	# A marked block can be behind a row of shops. Give the route around
+	# them time to finish before backing out and trying another piece.
+	var timeout := 8.0
+	if _town_route() or (_full and DevHooks.has("walk-opening-assist")):
+		timeout += minf(15.0, _flat(at - _p.global_position).length() * 0.6)
+	# Stop chasing the last target as soon as nearby pieces have filled
+	# the chest. The next move is pressing, even across a pile of bales.
+	var close_or_full := func() -> bool:
+		return _p.global_position.distance_to(at) < 1.3 or not _p.compartment.can_accept(_p.capacity())
+	await _walk_to(func() -> Vector3: return at, close_or_full, "a piece", 1.0, timeout, true)
+	if _answered:
+		return
+	if _cue_visible():
+		await _answer_cue()
+		return
 	if _unstick:  # wedged (the lakeside by the bin bay): go back the way he came, as a player turns round
 		_unstick = false
 		var c: Vector3 = _unstick_to
@@ -1321,7 +1675,8 @@ static func _scoop_piece(f: HexField, pid: int) -> void:
 	_hold_action("scoop", true)
 	var t0: float = _gt()
 	while f.piece_alive[pid] == 1 and _gt() - t0 < 3.0 and _p.compartment.can_accept(_p.capacity()):
-		await _frames(3)
+		if await _watch_scoop(3):
+			return
 	_hold_action("scoop", false)
 	if f.piece_alive[pid] == 1 and _p.compartment.can_accept(_p.capacity()):
 		_skip[pid] = true  # bitten or out of reach: the next one
@@ -1356,26 +1711,35 @@ static func _liftable(f: HexField, h: int) -> int:
 	var cand: Array = []
 	var pool: PackedInt32Array = f.hex_pieces[h] if h >= 0 else f.pieces_within(_p.global_position, 30.0)
 	for pid: int in pool:
-		if f.piece_alive[pid] != 1 or _skip.has(pid) or f.locked.has(f.piece_hex[pid]) or not Pace.can_lift(f, pid):
+		if f.piece_alive[pid] != 1 or _skip.has(pid) or f.locked.has(f.piece_hex[pid]):
 			continue
-		if f.is_water(f.piece_hex[pid]) or bool(_p.call("_water_at", f.piece_pos[pid])):  # floating junk: for later (the lake by the bin)
-			continue
-		if _reach and _reach.why_ground(f.piece_pos[pid].normalized()) == "water":  # in the lake's water though its hex is land (by the bin bay)
-			continue
-		if _across_water(f.piece_pos[pid]):  # the lakeside strip west of the bin bay: only through the shore corner
-			continue
-		cand.append([f.piece_pos[pid].distance_to(_p.global_position), pid])
+		cand.append([f.piece_pos[pid].distance_squared_to(_p.global_position), pid])
 	cand.sort_custom(func(x: Array, y: Array) -> bool: return float(x[0]) < float(y[0]))
 	var space: PhysicsDirectSpaceState3D = _p.get_world_3d().direct_space_state
 	var u: Vector3 = _p.global_position.normalized()
-	for i: int in mini(cand.size(), 12):
-		var pid: int = int(cand[i][1])
+	# Sample the shoreline only until the nearest visible piece is found.
+	# Checking every metre to every piece within 30 m can take seconds per scoop.
+	var first := -1
+	var tried := 0
+	for candidate: Array in cand:
+		var pid: int = int(candidate[1])
+		if not Pace.can_lift(f, pid) or f.is_water(f.piece_hex[pid]) or _p._water_at(f.piece_pos[pid]):
+			continue
+		if _reach and _reach.why_ground(f.piece_pos[pid].normalized()) == "water":
+			continue
+		if _across_water(f.piece_pos[pid]):
+			continue
+		if first < 0:
+			first = pid
 		var q := PhysicsRayQueryParameters3D.create(_p.global_position + u * 0.6, f.piece_pos[pid] + u * 0.4, _p.collision_mask)
 		q.exclude = [_p.get_rid()]
 		var hit: Dictionary = space.intersect_ray(q)
 		if hit.is_empty() or hit["collider"] is JunkCube:
 			return pid
-	return int(cand[0][1]) if not cand.is_empty() else -1
+		tried += 1
+		if tried == 12:
+			break
+	return first
 
 
 ## Walks to where the beam points for "empty your chest" (the bin's body) until the chest empties
@@ -1411,11 +1775,22 @@ static func _to_bin() -> void:
 
 # --- The workbench ----------------------------------------------------------------------------
 
+## A loose bale can still take priority within bench range. Walk until
+## Lumi's own prompt offers the bench, or dig up a part in the way first.
+static func _bench_action() -> bool:
+	if not bool(_w.call("near_bench")) or _p.prompt.is_empty():
+		return false
+	var camp := _w.get("camp") as Camp
+	return _p.prompt == "dig" or _p.prompt == (camp.bench_prompt() if camp else _w.call("interact_prompt", _p))
+
+
 static func _open_bench() -> void:
 	var scr: UpgradesScreen = _w.get("upgrades") as UpgradesScreen
 	if scr.is_open:
 		return
-	await _walk_to(func() -> Vector3: return _w.call("bench_pos"), func() -> bool: return bool(_w.call("near_bench")), "the bench")
+	for i: int in _p.carried.size():
+		await _tap("drop")
+	await _walk_to(func() -> Vector3: return _w.call("bench_pos"), _bench_action, "the bench")
 	if not Camp.bench_ok():  # only on a dev jump (--objective): the checklist fixes it in a real game
 		await _tap("interact")
 		var camp: Node = _w.get("camp")
@@ -1427,15 +1802,17 @@ static func _open_bench() -> void:
 		var parts0: float = GameState.get_currency("parts").to_float()
 		await _tap("interact")
 		await _wait(func() -> bool: return GameState.get_currency("parts").to_float() > parts0, 6.0)
-		_check(GameState.get_currency("parts").to_float() > parts0, "bench: E dug the part up")
+		_check(GameState.get_currency("parts").to_float() > parts0, "bench: using the detector dug the part up")
 		await _secs(0.5)
 	_toasts.clear()
 	var fl0: int = _float_idx()
+	var before_use := _p.prompt
 	await _tap("interact")
 	await _secs(0.8)  # the hologram unfolds
 	if not scr.is_open:
 		var ia: Interactables = _w.get("interactables") as Interactables
 		var ne: Dictionary = ia.nearest(_p.global_position) if ia else {}
+		print("%s debug E: player prompt '%s' -> '%s'" % [TAG, before_use, _p.prompt])
 		print("%s debug E: toasts %s floats %s ia %s at %s bench %s" % [TAG, str(_toasts), str(_floats_since(fl0)), str((ne.get("node") as Node).name) if not ne.is_empty() else "-", _yard(_p.global_position), _yard(_w.call("bench_pos"))])
 		print("%s debug bench prompt '%s' near %s modal %s input %s fresh %s cubing %s carried %d dig %s pm %s" % [TAG, str(_w.call("interact_prompt", _p)), str(_w.call("near_bench")), str(_w.call("any_modal_open")),
 			str(_input_on()), str((_p.input as PlayerInput)._fresh()), str(_p.get("_cubing")), _p.carried.size(), str((_p.get("detector") as PartDetector).can_dig()), str(bool((_w.get("pause_menu") as Object).get("is_open")))])
@@ -1443,7 +1820,7 @@ static func _open_bench() -> void:
 		await _tap("interact")
 		await _secs(0.8)
 		print("%s debug second E: open %s" % [TAG, str(scr.is_open)])
-	_check(scr.is_open, "bench: E at the bench opens the workbench")
+	_check(scr.is_open, "bench: interacting at the bench opens the workbench")
 
 
 ## [g4pad] The prompt line as the HUD shows it: the world's prompts are written "E   ..." and
@@ -1463,28 +1840,29 @@ static func _close_bench() -> void:
 	_check(not scr.is_open and _input_on(), "bench: %s closes it and Lumi moves again" % Settings.glyph("open_upgrades"))
 
 
-static func _ld() -> ListDetail:
+static func _ld(site: int = -1) -> ListDetail:
 	var scr: UpgradesScreen = _w.get("upgrades") as UpgradesScreen
-	var bay: BotBay = BotBay.of(_w)
+	var bay: BotBay = BotBay.of(_w, str(site)) if site >= 0 else BotBay.of(_w)
 	if bay and bay.is_open():  # [v10pace] the Bot Bay's own screen
 		scr = bay.screen
 	return scr.get("_panel") as ListDetail if scr else null
 
 
 ## [v10pace] Walks to the Bot Bay and presses E: its own screen opens.
-static func _open_bay() -> void:
-	var bay: BotBay = BotBay.of(_w)
+static func _open_bay(site: int = -1) -> void:
+	var bay: BotBay = BotBay.of(_w, str(site)) if site >= 0 else BotBay.of(_w)
 	if bay == null or bay.is_open():
 		return
 	await _walk_to(func() -> Vector3: return bay.stand_point(), func() -> bool: return _p.global_position.distance_to(bay.stand_point()) < 1.6, "the Bot Bay", 1.2)
 	await _secs(0.4)
-	_check("Bot Bay" in str(_w.call("interact_prompt", _p)), "Bot Bay: the prompt names it (%s)" % str(_w.call("interact_prompt", _p)))
+	var prompt := _shown_prompt()
+	_check("Bot Bay" in prompt and prompt.begins_with(Settings.glyph("interact") + " "), "Bot Bay: the prompt names it and the interact button (%s)" % prompt)
 	await _tap("interact")
 	await _secs(0.8)
 
 
-static func _close_bay() -> void:
-	var bay: BotBay = BotBay.of(_w)
+static func _close_bay(site: int = -1) -> void:
+	var bay: BotBay = BotBay.of(_w, str(site)) if site >= 0 else BotBay.of(_w)
 	if bay == null or not bay.is_open():
 		return
 	await _tap("open_upgrades")
@@ -1497,9 +1875,12 @@ static func _sel(ld: ListDetail) -> String:
 
 
 ## Clicks the price square of row `id` (the tab must show it).
-static func _click_tag(id: String) -> void:
-	var ld: ListDetail = _ld()
-	var row: Button = (ld.get("_rows") as Dictionary).get(id) as Button if ld else null
+static func _click_tag(id: String, site: int = -1) -> void:
+	var ld: ListDetail = _ld(site)
+	if ld == null:
+		_check(false, "bench: no open list to buy %s" % id)
+		return
+	var row: Button = (ld.get("_rows") as Dictionary).get(id) as Button
 	if row == null:
 		ld.select_id(id)  # its category: a player clicks the category chip; the row then shows
 		await _frames(3)
@@ -1546,24 +1927,27 @@ static func _click(c: Control) -> void:
 	if c == null or not c.is_visible_in_tree():
 		_check(false, "click: the control is not on screen")
 		return
-	var pos: Vector2 = c.get_screen_transform() * (c.size * 0.5)
+	# Input.parse_input_event wants window pixels. With canvas_items
+	# stretch, the canvas position alone can miss a price tag entirely.
+	var vp := c.get_viewport()
+	var lp := c.get_global_transform_with_canvas() * (c.size * 0.5)
+	var pos := vp.get_final_transform() * lp
 	var mm := InputEventMouseMotion.new()
 	mm.position = pos
 	mm.global_position = pos
 	Input.parse_input_event(mm)
+	Input.flush_buffered_events()
 	await _frames(2)
-	var vp: Viewport = c.get_viewport()
 	# A headless run has no window (size 0), so the window-to-viewport mapping drops mouse events
 	# before the GUI sees them; then the same events go straight into the viewport, in its own
 	# coordinates (the GUI's real picking, gui_input and button press from there on). The pointer
 	# is aimed again until it is over the control: the bench's hologram may still be unfolding.
-	var local: bool = vp.gui_get_hovered_control() == null
-	var lp: Vector2 = Vector2.ZERO
+	var local: bool = DisplayServer.get_name() == "headless"
 	var hov: Control = null
 	var t0: float = _gt()
 	while true:
-		pos = c.get_screen_transform() * (c.size * 0.5)
 		lp = c.get_global_transform_with_canvas() * (c.size * 0.5)
+		pos = vp.get_final_transform() * lp
 		if local:
 			var lm := InputEventMouseMotion.new()
 			lm.position = lp
@@ -1574,15 +1958,15 @@ static func _click(c: Control) -> void:
 			gm.position = pos
 			gm.global_position = pos
 			Input.parse_input_event(gm)
+			Input.flush_buffered_events()
 		await _frames(2)
 		hov = vp.gui_get_hovered_control()
 		if (hov != null and (hov == c or c.is_ancestor_of(hov))) or _gt() - t0 > 3.0:
 			break
 		await _frames(4)
-		if hov == null and not local:
-			local = true
 	if hov == null or not (hov == c or c.is_ancestor_of(hov)):
-		_check(false, "click: the pointer over %s lands on %s (something covers it)" % [c.name, str(hov)])
+		_check(false, "click: pointer aimed at %s at %s in window %s hit %s" % [c.name, pos, vp.get_window().position, str(hov)])
+		return
 	for down: bool in [true, false]:
 		var mb := InputEventMouseButton.new()
 		mb.button_index = MOUSE_BUTTON_LEFT
@@ -1617,9 +2001,39 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 	var from_pos: Vector3 = _p.global_position
 	var path: Array[Vector3] = []
 	var plans: int = 0
+	# Each local plan covers about 15 m ahead. A trip back across the
+	# whole town can encounter more than four rows of yard furniture.
+	var max_plans := maxi(4, ceili(_flat(to.call() - from_pos).length() / 12.0)) if _full else 4
+	var hop_until := 0.0
+	var jump_key := _event("jump")
+	var shared_hop := jump_key != null and InputMap.event_is_action(jump_key, "interact")
+	var avoid_bales := false
+	var dt := 3.0 * _tick_s()
+	var town_route := _town_route()
+	var boarding := town_route and what == "the rocket boarding ramp"
+	# Start from open ground at a landmark. Waiting for a collision can
+	# walk the driver into a fenced service lane at Crane Court, where
+	# even the first step of a full-width path is already obstructed.
+	if boarding and _flat(to.call() - from_pos).length() > 20.0:
+		path = _plan_path(to.call(), true)
+		print("%s street approach to ramp, %d points" % [TAG, path.size()])
+	var corner := Vector3.INF
 	_trail.clear()
 	var trail_t: float = 0.0
 	while not bool(arrived.call()):
+		# A Bloom Core film can play midway through a scoop. It owns the
+		# controls, so it isn't time spent trying to get around an obstacle.
+		if _full and not _input_on():
+			_release_all()
+			var held := _gt()
+			# Leave time for every translated line of the Cradle film.
+			await _wait(_input_on, 150.0 if CradleAnswers.playing else 45.0)
+			if not _input_on():
+				_check(false, "walk: controls never returned on the way to %s" % what)
+				_tree.quit(1)
+				return
+			t0 += _gt() - held
+			print("%s controls returned after %.1f game s" % [TAG, _gt() - held])
 		if _gt() - t0 > max_s:
 			var at: Vector3 = to.call()
 			if _flat(_p.global_position - from_pos).length() < 0.5:  # [v9a] never left the spot: why (keys still held)
@@ -1634,6 +2048,10 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 				_unstick_to = from_pos
 				return
 			_stuck_report(what, at)
+			if _full:
+				_check(false, "walk: stuck trying to reach %s in %.0f s with the keys (%.1f m left)" % [what, max_s, _flat(at - _p.global_position).length()])
+				_tree.quit(1)
+				return
 			_check(false, "walk: could not get to %s in %.0f s with the keys (%.1f m left, stuck at %s, target %s; put there)" % [what, max_s, _flat(at - _p.global_position).length(), _yard(_p.global_position), _yard(at)])
 			_stand(at - _flat(at - _p.global_position).normalized() * maxf(stop_m, 1.0), at)
 			await _frames(4)
@@ -1643,19 +2061,34 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 		# over a 0.5 m map of what stands at knee to chest height, his body's width clear). Pushing
 		# straight on and stepping aside left and right paced him along a knee-high salvage prop for
 		# 40 s south of the bin bay (CI: "could not get to the scale").
-		if tries > plans and plans < 4:
-			plans = tries
-			path = _plan_path(tgt)
+		# The fenced lots at Crane Court can extend beyond a local scan.
+		# Follow the street round the whole lot. When pressed into a corner,
+		# let a sidestep move us clear before spending another attempt.
+		if tries > plans and plans < max_plans and path.is_empty() and (corner == Vector3.INF or corner.distance_to(_p.global_position) > 2.0):
+			plans += 1
+			var whole_lot := boarding or (town_route and not scoop and plans > 1)
+			# A picks up a nearby bale instead of jumping over it. Plan
+			# around the same solid bales that stopped the controller walk.
+			avoid_bales = _full and shared_hop and _p.nearest_loose_cube() != null
+			path = _plan_path(tgt, whole_lot, avoid_bales)
+			corner = _p.global_position if whole_lot and path.is_empty() else Vector3.INF
 			print("%s note: %s: blocked at %s, a way round %d points long" % [TAG, what, _yard(_p.global_position).split(" =")[0], path.size()])
-		while not path.is_empty() and _flat(path[0] - _p.global_position).length() < 0.7:
+		# At 4x with Tread Speed II, three frames cover 1.10 m. Steering
+		# that far at each 1 m corner cuts through a wall or overshoots it.
+		var precise := (town_route or avoid_bales) and not path.is_empty()
+		var frames := 1 if precise else 3
+		dt = frames * _tick_s()
+		while not path.is_empty() and _flat(path[0] - _p.global_position).length() < (0.32 if precise else 0.7):
 			path.pop_front()
+			side = 0.0
 			still = 0.0  # going round is progress
 		if not path.is_empty():
 			tgt = path[0]
 		# Blocked a while (a wall of the bin's bay, a crate): go round by the open yard first, as a
 		# player would: a point 4 m from the target on the yard-centre side, then the target.
-		elif tries >= 3 and plans >= 4 and detour == Vector3.ZERO:
-			var c: Vector3 = (_so.globe.sites[0]["transform"] as Transform3D).origin
+		elif tries >= 3 and plans >= max_plans and detour == Vector3.ZERO:
+			var yard := _so.sites.rocket_site() if town_route else 0
+			var c: Vector3 = (_so.globe.sites[yard]["transform"] as Transform3D).origin
 			detour = tgt + _flat(c - tgt).normalized() * 4.0
 		if detour != Vector3.ZERO and path.is_empty():
 			if _flat(detour - _p.global_position).length() < 0.8:
@@ -1671,7 +2104,10 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 		# out from the straight line (a ray 1.6 m ahead at knee and chest height).
 		var dir: Vector3 = _steer(d.normalized(), minf(d.length(), 1.6), side_dir)
 		if side > 0.0 and path.is_empty():  # still wedged: commit to the other side for a moment
-			side -= 0.05
+			side -= dt
+			# A long sidestep lasts longer than the stuck timer. Give the
+			# forward stick a chance before turning sideways again.
+			still = 0.0
 			dir = _steer(dir.rotated(_p.global_position.normalized(), PI * 0.5 * side_dir), 1.2, side_dir)
 		var x: float = dir.dot(fr.x)
 		var z: float = dir.dot(fr.z)
@@ -1681,8 +2117,14 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 		_hold_action("move_back", z > n * 0.4)
 		_hold_action("move_forward", z < -n * 0.4)
 		_hold_action("scoop", scoop and d.length() < 3.0)
-		await _frames(3)
-		trail_t += 0.05
+		if _full:
+			_hold_action("jump", _gt() < hop_until)
+		if scoop:
+			if await _watch_scoop(frames):
+				break
+		else:
+			await _frames(frames)
+		trail_t += dt
 		if trail_t >= 1.0:
 			trail_t = 0.0
 			_trail.append(_yard(_p.global_position).split(" =")[0].trim_prefix("yard "))
@@ -1692,8 +2134,35 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 			best_d = dist
 			still = 0.0
 		else:
-			still += 0.05
+			still += dt
 		last = _p.global_position
+		if _full and still > 0.6 and _gt() > hop_until + 0.6 and _p.can_hop():
+			# A cleaner can leave a rigid bale on an already planned path.
+			for hit: KinematicCollision3D in _p.sphere_motor.hits:
+				if hit.get_collider() is JunkCube:
+					# With shared A, Use wins. Let the normal side-step and
+					# path planner go around rather than lifting or dropping a
+					# bale, digging, or opening a station with a jump attempt.
+					if shared_hop and _p.has_use_target():
+						break
+					hop_until = _gt() + 0.4
+					still = 0.0
+					print("%s hop over a loose bale on the way to %s" % [TAG, what])
+					break
+		if still > 2.0 and not path.is_empty():
+			# At the Fairground bench, planning from the same corner kept
+			# choosing the same blocked first step. Move clear before retrying.
+			if town_route and not scoop:
+				corner = _p.global_position
+				var contacts: PackedStringArray = []
+				for hit: KinematicCollision3D in _p.sphere_motor.hits:
+					var obstacle := hit.get_collider() as Node
+					if obstacle and absf(hit.get_normal().dot(corner.normalized())) < 0.8:
+						contacts.append(str(obstacle.get_path()))
+				print("%s stalled turn toward %s at %s, next %.2f m away, side contacts %s" % [
+					TAG, what, _yard(corner), _flat(path[0] - corner).length(), contacts])
+			path.clear()
+			side = 0.0
 		if still > 1.0 and side <= 0.0:
 			tries += 1
 			side = minf(0.6 + 0.3 * tries, 1.5)  # a bit longer each time (capped), alternating sides
@@ -1709,7 +2178,7 @@ static var _steer_log: bool = false
 ## [v9a] A way round from Lumi toward `target` over a 0.5 m map (31 m across) of what stands from
 ## knee to chest height, his body's width clear, on land: waypoints (each 1 m or so) to the free
 ## cell nearest the target. Empty if none gets nearer than he is.
-static func _plan_path(target: Vector3) -> Array[Vector3]:
+static func _plan_path(target: Vector3, whole_lot := false, avoid_bales := false) -> Array[Vector3]:
 	var out: Array[Vector3] = []
 	var space: PhysicsDirectSpaceState3D = _p.get_world_3d().direct_space_state
 	var u: Vector3 = _p.global_position.normalized()
@@ -1718,26 +2187,21 @@ static func _plan_path(target: Vector3) -> Array[Vector3]:
 	var box := BoxShape3D.new()
 	box.size = Vector3(0.9, 0.5, 0.9)  # his width; from 0.3 m (steps he walks over) to 0.8 m
 	q.shape = box
+	var height := 0.55
+	if _town_route() or avoid_bales:
+		# Match the player's cylinder and allow for keyboard cornering.
+		var body := CylinderShape3D.new()
+		body.radius = Patch.BODY_R + 0.15
+		body.height = 0.95
+		height = 0.25 + body.height * 0.5
+		q.shape = body
 	q.collision_mask = _p.collision_mask
 	q.exclude = [_p.get_rid()]
-	const N: int = 31  # cells each side
-	var w: int = 2 * N + 1
+	var reach := clampi(ceili(_flat(target - _p.global_position).length() * 2.0) + 16, 48, 100) if whole_lot else 31
+	var w: int = 2 * reach + 1
 	var at: Callable = func(i: int) -> Vector3:
-		return _p.global_position + fr.x * ((i % w - N) * 0.5) + fr.z * ((i / w - N) * 0.5)
-	var free := PackedByteArray()
-	free.resize(w * w)
-	for i: int in w * w:
-		var c: Vector3 = at.call(i)
-		var ok: bool = not bool(_p.call("_water_at", c)) and not (_reach and _reach.why_ground(c.normalized()) == "water")
-		if ok:
-			q.transform = Transform3D(fr, _so.globe.terrain.ground(c.normalized()) + u * 0.55)
-			for hit: Dictionary in space.intersect_shape(q, 4):
-				if not (hit.get("collider") is JunkCube):
-					ok = false
-					break
-		free[i] = 1 if ok else 0
-	var start: int = N * w + N
-	free[start] = 1
+		return _p.global_position + fr.x * ((i % w - reach) * 0.5) + fr.z * ((i / w - reach) * 0.5)
+	var start: int = reach * w + reach
 	var prev := PackedInt32Array()
 	prev.resize(w * w)
 	prev.fill(-2)
@@ -1745,6 +2209,10 @@ static func _plan_path(target: Vector3) -> Array[Vector3]:
 	var queue: Array[int] = [start]
 	var best: int = start
 	var best_d: float = _flat(target - _p.global_position).length()
+	var steps := [Vector2i.RIGHT, Vector2i.LEFT, Vector2i.DOWN, Vector2i.UP]
+	# Between two bales every cardinal step may touch one. Allow a
+	# diagonal first step to back out, then follow the usual grid.
+	var exits := steps + [Vector2i(1, 1), Vector2i(1, -1), Vector2i(-1, 1), Vector2i(-1, -1)]
 	var head: int = 0
 	while head < queue.size():
 		var i: int = queue[head]
@@ -1757,13 +2225,27 @@ static func _plan_path(target: Vector3) -> Array[Vector3]:
 			break
 		var x: int = i % w
 		var z: int = i / w
-		for o: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+		for o: Vector2i in (exits if avoid_bales and i == start else steps):
 			var nx: int = x + o.x
 			var nz: int = z + o.y
 			if nx < 0 or nz < 0 or nx >= w or nz >= w:
 				continue
 			var j: int = nz * w + nx
-			if free[j] == 1 and prev[j] == -2:
+			if prev[j] != -2:
+				continue
+			# Query only the reachable frontier, once per cell. A blocked
+			# neighbour cannot become free during this synchronous search.
+			prev[j] = -3
+			var c: Vector3 = at.call(j)
+			if bool(_p.call("_water_at", c)) or (_reach and _reach.why_ground(c.normalized()) == "water"):
+				continue
+			q.transform = Transform3D(fr, _so.globe.terrain.ground(c.normalized()) + u * height)
+			var clear := true
+			for hit: Dictionary in space.intersect_shape(q, 4):
+				if avoid_bales or not (hit.get("collider") is JunkCube):
+					clear = false
+					break
+			if clear:
 				prev[j] = i
 				queue.append(j)
 	if best == start:
@@ -1773,9 +2255,11 @@ static func _plan_path(target: Vector3) -> Array[Vector3]:
 	while k != -1:
 		cells.push_front(k)
 		k = prev[k]
-	for n: int in range(2, cells.size(), 2):
+	# A shortcut across the first corner can walk straight back into a bale.
+	var stride := 1 if avoid_bales else 2
+	for n: int in range(stride, cells.size(), stride):
 		out.append(at.call(cells[n]))
-	if (cells.size() - 1) % 2 == 1:
+	if (cells.size() - 1) % stride != 0:
 		out.append(at.call(cells[-1]))
 	return out
 
@@ -1948,12 +2432,18 @@ static func _wait(cond: Callable, secs: float) -> void:
 ## Game seconds waited by physics frames (a slow or busy machine runs the same game time; a
 ## wall-clock wait gave it fewer frames, and the walk lost a CI run that way).
 static func _secs(s: float) -> void:
-	await _frames(maxi(1, int(ceil(s * float(Engine.physics_ticks_per_second)))))
+	await _frames(maxi(1, int(ceil(s / _tick_s()))))
+
+
+## Full runs can fast-forward simulation. The fixed scale also keeps the
+## intro's pause/resume test advancing while the cinematic itself is paused.
+static func _tick_s() -> float:
+	return (_ts if _full else 1.0) / float(Engine.physics_ticks_per_second)
 
 
 ## Game seconds since start (physics frames).
 static func _gt() -> float:
-	return float(Engine.get_physics_frames()) / float(Engine.physics_ticks_per_second)
+	return float(Engine.get_physics_frames()) * _tick_s()
 
 
 static func _frames(n: int) -> void:

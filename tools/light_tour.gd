@@ -135,10 +135,10 @@ static func run(so: SliceOrbit) -> void:
 				await DevHooks.wait_wall_for(wait * 2.0)  # a Bloom Core memory may start now: it is skipped below
 			var first: bool = true
 			for t: Array in times:
-				var lt: float = float(t[1]) if float(t[1]) >= 0.0 else local_time_for(str(t[0]), patch.global_position)
+				var lt: float = float(t[1]) if float(t[1]) >= 0.0 else local_time_for(str(t[0]), sky.sky_frame.transposed() * patch.global_position if sky else patch.global_position)
 				if sky:
 					sky.time_of_day = lt
-					sky.spin = SkyDirector.spin_for_local_time(lt, patch.global_position)
+					sky.spin = sky.phase_for(lt, patch.global_position)
 					sky.frozen = true
 				await DevHooks.wait_wall_for(wait * (3.0 if first else 1.0))
 				if first and act == "map":
@@ -274,10 +274,10 @@ static func _base_view(so: SliceOrbit, site: int, dir: String, times: Array, wai
 		if cv and not cv._todo.is_empty():
 			print("[light-tour] %s: %d cells still unwritten at the shot" % [tag, cv._todo.size()])
 		for t: Array in times:
-			var lt: float = float(t[1]) if float(t[1]) >= 0.0 else local_time_for(str(t[0]), patch.global_position)
+			var lt: float = float(t[1]) if float(t[1]) >= 0.0 else local_time_for(str(t[0]), sky.sky_frame.transposed() * patch.global_position if sky else patch.global_position)
 			if sky:
 				sky.time_of_day = lt
-				sky.spin = SkyDirector.spin_for_local_time(lt, patch.global_position)
+				sky.spin = sky.phase_for(lt, patch.global_position)
 				sky.frozen = true
 			await DevHooks.wait_wall_for(wait * 2.0)
 			while _skip_films(so.get_tree().root):

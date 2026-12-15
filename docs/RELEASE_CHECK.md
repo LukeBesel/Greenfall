@@ -165,13 +165,13 @@ Every menu path a Verdance player can reach, checked in code and in the `--ui-au
 | Pause: Garden Mode | opens at base level 5 (`data/decor.json`), runs per hub on the globe | ok |
 | Pause: Ark Bridge | shown only after the Cradle finale or "The Cradle Answers" (needs other planets and the Mk VII). Never on Verdance. Its "Seed a new world" is Cradle Mode, retired on the globe | hidden already, never reachable in this release |
 | Pause: Solar system | from the Mk V gate on. Ochre to Anvil now say "Coming in a future update" | ok (after the gate) |
-| Keepsakes | CD Player, Album, Nursery: each only once built. Seed of the Week hidden by data/weekly.json | ok |
+| Keepsakes | Check Treasures, the CD Player, Album and Nursery as each becomes available. Reject unknown tabs. | ok |
 | Codex | Codex, Achievements, Stats, Curiosities, Collection, Artists | 17 achievements could only be earned on other planets or after the ending (land on another planet, restore planets, relics, Mk VI, Homecoming, Ark Bridge, seed new worlds, Heirlooms, Seed Ark waves). **Hidden** while the next planet is closed (`closed.hide_achievements`) |
 | Telescope (yard build, base 4 or research) | shows the system; "watch a crew on another world" has nothing to watch in this release | hint fixed (F7). Should fix: the 6,000-cube Telescope has little to do on Verdance. Owner: let it watch the far Verdance stations' crews, or hide the build until another planet is open |
 | Rocket picker (E at the rocket) | stations, home, and "To other planets" (the system map in travel mode) | ok; other planets say "Coming in a future update" |
 | Goal chain after the drive | "Fly to another planet" was the next card: impossible with Ochre closed. Later goals: restore planets, Mk VI, Mk VII, the last seed, launch home | **hidden** while the next planet is closed (`closed.hide_goals`). The chain carries on with Verdance goals (perfect bale, shards, research, plants, hexes...) |
 
-The flag, like Seed of the Week's: `data/homeward.json` planets[k] `"open": false` plus a `closed`
+In `data/homeward.json`, use planets[k] `"open": false` plus a `closed`
 block (docs/ADJUSTING.md, "Which planets are open in this release").
 
 ## 4. After Verdance

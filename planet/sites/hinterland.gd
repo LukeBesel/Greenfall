@@ -39,6 +39,10 @@ const ARCH: Array = [
 	["works", 15.0, 12.0, 3, "factory"],
 ]
 const PROPS: Array[String] = ["car", "pole", "tank", "fence", "shed", "picket", "track", "barrier"]
+const Parked := preload("res://planet/street_vehicles.gd")
+const WRECK_PAINT := Color("7a3b3000")  # alpha zero keeps the rust on the saloon
+## Keep the original clearance for slope samples and seeded neighbour choices.
+const CAR_CLEARANCE := Vector2(2.0, 4.4)
 const VARIANTS: int = 4  # looks per archetype (palette, shopfront, roof clutter, roof colour)
 const K_SHED: int = -5
 const K_PICKET: int = -6
@@ -134,7 +138,9 @@ func _build_archetypes() -> void:
 		_mm_near.append(_mmi("Near_" + str(a[0]), near_g.mesh(), mat, true, true))
 		_mm_far.append(_mmi("Far_" + str(a[0]), body.mesh(), mat, false, true))
 	for p: String in PROPS:
-		_mm_props.append(_mmi("Prop_" + p, _track_mesh() if p == "track" else _prop_mesh(p), null, not p in ["fence", "picket", "track"]))
+		var prop := _mmi("Prop_" + p, _track_mesh() if p == "track" else _prop_mesh(p), null, not p in ["fence", "picket", "track"])
+		prop.multimesh.use_custom_data = p == "car"
+		_mm_props.append(prop)
 
 
 ## [v5look] A pitched roof over a proxy body (ridge along X): two tiled slopes with an overhang,
@@ -237,15 +243,10 @@ func _mmi(nm: String, mesh: Mesh, mat: Material, shadow: bool, colors: bool = fa
 
 
 func _prop_mesh(p: String) -> Mesh:
+	if p == "car":
+		return Parked._model(Parked.SALOON_WRECK)
 	var b := KitMesh.Builder.new(77, {}, "broken")
 	match p:
-		"car":
-			b.box("paint:#7a3b30", Vector3(1.78, 0.62, 4.2), KitMesh.xf(Vector3(0, 0.6, 0)), 0.09)
-			b.box("paint:#7a3b30", Vector3(1.6, 0.5, 2.0), KitMesh.xf(Vector3(0, 1.15, -0.15)), 0.08)
-			b.box("glass", Vector3(1.62, 0.36, 1.8), KitMesh.xf(Vector3(0, 1.17, -0.15)), 0.02)
-			for sx: float in [-0.78, 0.78]:
-				for sz: float in [-1.35, 1.35]:
-					b.cyl("paint:#141416", 0.32, 0.22, KitMesh.xf(Vector3(sx - 0.11 * signf(sx), 0.32, sz), Vector3(0, 0, 90)), 0.05, 12)
 		"pole":
 			b.cyl("paint:#4a3a2a", 0.13, 8.5, KitMesh.xf(Vector3.ZERO), 0.02, 8)
 			b.box("paint:#4a3a2a", Vector3(1.9, 0.14, 0.14), KitMesh.xf(Vector3(0, 7.9, 0)), 0.02)
@@ -335,6 +336,13 @@ func _candidate(c: int) -> Array:
 	var v: Variant = _cand.get(c)
 	if v == null:
 		v = _decide_alone(c)
+		# Cross streets can meet the lane, but keep sheds, fences and
+		# dead-end barriers out of it before registering any collision.
+		if terrain.service_clear_m > 0.0:
+			for item: Array in v:
+				if int(item[0]) != K_TRACK and terrain.on_service_road((item[1] as Transform3D).origin, (item[2] as Vector2).length() * 0.5):
+					v = (v as Array).filter(func(entry: Array) -> bool: return int(entry[0]) == K_TRACK)
+					break
 		_cand[c] = v
 	return v
 
@@ -537,7 +545,7 @@ func _decide_alone(c: int) -> Array:
 		var bz: Vector3 = to_road.rotated(up, (_hash01(c, 13) - 0.5) * 0.16)
 		bz = (bz - up * bz.dot(up)).normalized()
 		b = Basis(up.cross(bz).normalized(), up, bz)
-	var size := Vector2(2.0, 4.4)
+	var size := CAR_CLEARANCE
 	if kind >= 0:
 		size = Vector2(float(ARCH[kind][1]), float(ARCH[kind][2]))
 	elif kind == -3:
@@ -585,7 +593,7 @@ func _yard(c: int, b: Basis, d2: Vector3, size: Vector2, out: Array) -> void:
 	if _hash01(c, 23) < 0.5:
 		out.append([K_PICKET, _beside(b, d2, -side * (hw - 2.6) if shed else 0.0, -(hd + 3.0), 0.0, 0.12), Vector2(6.0, 0.3), 0])
 	if _hash01(c, 24) < 0.3:
-		out.append([-1, _beside(b, d2, -side * (hw + 1.7), 0.8, (_hash01(c, 25) - 0.5) * 0.5), Vector2(2.0, 4.4), 0])
+		out.append([-1, _beside(b, d2, -side * (hw + 1.7), 0.8, (_hash01(c, 25) - 0.5) * 0.5), CAR_CLEARANCE, 0])
 
 
 # --- Streaming ------------------------------------------------------------------------------
@@ -751,6 +759,8 @@ func _fill(mi: MultiMeshInstance3D, xfs: Array) -> void:
 			mm.set_instance_color(i, xfs[i][1])
 		else:
 			mm.set_instance_transform(i, xfs[i])
+			if mm.use_custom_data:
+				mm.set_instance_custom_data(i, WRECK_PAINT)
 
 
 ## Box colliders for the buildings, tanks and cars near Lumi (one body, shapes reused).
@@ -771,9 +781,11 @@ func _colliders(pos: Vector3) -> void:
 			if k == K_TRACK:
 				continue
 			var sz: Vector2 = e[2]
+			if k == -1:
+				sz = Vector2(Parked.WIDTH[0] + 0.2, Parked.LENGTH[0] + 0.2)
 			if k == K_PICKET and sz.x < sz.y:
 				sz = Vector2(sz.y, sz.x)
-			var h: float = 0.8 if k == K_BARRIER else 4.6 if k == -3 else (1.6 if k == -1 else (8.5 if k == -2 else (1.9 if k == -4 else (2.5 if k == K_SHED else (1.05 if k == K_PICKET else float(ARCH[k][3]) * 3.0 * (float((e[4] as Vector3).y) if e.size() > 4 else 1.0) + (4.0 if k <= 1 or k == 3 else 1.0))))))
+			var h: float = 0.8 if k == K_BARRIER else 4.6 if k == -3 else (Parked.HEIGHT[0] if k == -1 else (8.5 if k == -2 else (1.9 if k == -4 else (2.5 if k == K_SHED else (1.05 if k == K_PICKET else float(ARCH[k][3]) * 3.0 * (float((e[4] as Vector3).y) if e.size() > 4 else 1.0) + (4.0 if k <= 1 or k == 3 else 1.0))))))
 			var cs := CollisionShape3D.new()
 			var box := BoxShape3D.new()
 			box.size = Vector3(sz.x, h + 2.6, sz.y)

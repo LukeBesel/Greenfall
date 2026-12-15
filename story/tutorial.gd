@@ -99,10 +99,20 @@ func step_id() -> String:
 	return "" if done() else str(STEPS[step]["id"])
 
 
+## Recommend the next story purchase without blocking another choice.
+func suggests_chest() -> bool:
+	return step_id() == "upgrade" and GameState.level_of("compartment_size") == 0 \
+		and GameState.can_afford("cubes", Economy.upgrade_cost("compartment_size"))
+
+
 ## Step text with key glyphs (BBCode colour), no counter.
 func current_text() -> String:
 	if done():
 		return ""
+	if step_id() == "scoop" and not Settings.hold_to_scoop:
+		return glyphs_bb(tr("Tap to start or stop scooping  {scoop}"))
+	if suggests_chest():
+		return tr("Buy a bigger chest")
 	return glyphs_bb(tr(str(STEPS[step]["text"])))
 
 
@@ -124,10 +134,17 @@ func _process(delta: float) -> void:
 	if STEPS[step]["id"] == "repair" and Camp.bench_ok() and not _camp_repairing():
 		_advance()
 		return
-	elif STEPS[step]["id"] == "dump" and int(GameState.stats.get("junk_dumps", 0)) > 0:
+	elif step_id() == "scoop" and _chest_full():
+		# Older saves may have a full chest but no recorded checklist pickups.
 		_advance()
 		return
-	elif STEPS[step]["id"] == "upgrade" and GameState.level_of("compartment_size") + GameState.level_of("scoop_width") + GameState.stats.get("upgrades_bought", 0) > 0:
+	elif step_id() == "dump" and (int(GameState.stats.get("junk_dumps", 0)) > 0 or not Pace.dump_allowed()):
+		# An early Baler closes the loose bin, even on a save with no deposits.
+		_advance()
+		return
+	elif step_id() == "upgrade" and (GameState.stats.get("upgrades_bought", 0) > 0
+			or GameState.level_of("compartment_size") > 0 or GameState.level_of("scoop_width") > 0
+			or GameState.level_of(Pace.UP_BALER) > 0):
 		_advance()
 		return
 	_target_t -= delta
@@ -155,20 +172,46 @@ func target() -> Dictionary:
 	var f: HexField = world.field
 	match str(STEPS[step]["id"]):
 		"scoop":
-			var pid: int = f.nearest_alive(at)
-			if pid >= 0:
-				return {"pos": f.piece_pos[pid], "kind": "piece"}
+			return _pickup_target(f, at)
 		"repair":
 			return {"pos": world.call("bench_pos"), "kind": "bench"}  # [orbB] the globe's bench anchor too
 		"dump":
 			if p.compartment.is_empty():
-				var pid2: int = f.nearest_alive(at)
-				return {} if pid2 < 0 else {"pos": f.piece_pos[pid2], "kind": "piece"}
+				return _pickup_target(f, at)
 			var bin: Variant = Objectives.bin_point(world)  # [v2guide] the bin's body, not the scale plate
 			if bin is Vector3:
 				return {"pos": bin, "kind": "pad"}
 		"upgrade":
 			return {"pos": world.call("bench_pos"), "kind": "bench"}  # [orbB]
+	return {}
+
+
+## The nearest live field piece can be floating in the basin. Prefer the
+## quay's own salvage, then an unlocked, liftable piece on open ground.
+func _pickup_target(f: HexField, at: Vector3) -> Dictionary:
+	if is_inside_tree():
+		var quay := get_tree().get_first_node_in_group("local_salvage")
+		if quay and quay.has_method("nearest_on_deck"):
+			var on_deck: Variant = quay.nearest_on_deck(at)
+			if on_deck is Vector3:
+				return {"pos": on_deck, "kind": "piece"}
+	if f == null:
+		return {}
+	var reach := TargetReach.for_field(f)
+	var lift := Pace.lift_class()
+	for radius: float in [12.0, 36.0]:
+		var best := -1
+		var distance := INF
+		for pid: int in f.pieces_within(at, radius):
+			var d := at.distance_squared_to(f.piece_pos[pid])
+			if d >= distance or f.is_water(f.piece_hex[pid]) or not Pace.can_lift(f, pid, lift):
+				continue
+			if reach and not reach.is_free(f.piece_pos[pid]):
+				continue
+			best = pid
+			distance = d
+		if best >= 0:
+			return {"pos": f.piece_pos[best], "kind": "piece"}
 	return {}
 
 
@@ -209,10 +252,22 @@ func _progress(id: String) -> void:
 	_advance()
 
 
+func _chest_full() -> bool:
+	var p := world.get("patch") as Patch if world else null
+	return p != null and p.compartment.fill >= p.capacity()
+
+
 func _advance() -> void:
 	step += 1
 	_count = 0
-	GameState.flags["tutorial_count"] = 0
+	if step_id() == "scoop":
+		# Credit any salvage collected on the way to the broken bench. Skip
+		# directly to unloading without announcing a step already completed.
+		_count = int(GameState.stats.get("junk_scooped", 0))
+		if _count >= int(STEPS[step]["goal"]) or _chest_full():
+			step += 1
+			_count = 0
+	GameState.flags["tutorial_count"] = _count
 	_target_t = 0.0
 	GameState.flags["tutorial_step"] = step
 	if DevHooks.has("autoplay"):  # pacing log

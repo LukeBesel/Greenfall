@@ -66,6 +66,7 @@ static func build(v: RobotVisual) -> void:
 	var lit: bool = v.look in ["modern", "hover"]
 	var sage: Material = v._hero(SAGE[v.look], 11.0, lk, 0.0, 0.38, -0.02)
 	var cream: Material = v._hero(CREAM[v.look], 3.0, lk, 0.0, 0.36)
+	v.theme_paint(sage, cream)
 	var trim: ShaderMaterial = v._hero(Color(0.16, 0.17, 0.19), 7.0, lk, 0.35, 0.42, 0.05)
 	var dark: ShaderMaterial = v._hero(Color(0.1, 0.105, 0.115), 5.0, lk, 0.85, 0.3, 0.1)
 	for dm: ShaderMaterial in [trim, dark]:

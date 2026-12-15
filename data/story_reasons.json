@@ -3,36 +3,43 @@
   "goal_reasons": {
     "default": "Every clean hex turns green.",
     "by_id": {
-      "home_land_1": "You can fly on now. The rest of Verdance can wait.",
+      "home_drive_5": "At the rocket, choose Other planets to fit the Orbital drive.",
+      "home_land_1": "Choose Ochre on the system map. Your robots stay at work.",
+      "rocket_tier_2": "Fit Mk II Glide at the workbench to supply Signal Heights.",
+      "rocket_tier_3": "Fit Mk III Halo at the workbench to supply Stack Works.",
+      "base_4": "Use this workbench to add solar panels to Landing Yard.",
+      "base_5": "Finish Landing Yard's wind turbine at this workbench.",
+      "tier_1": "Bot Bay, Models. One upgrade helps every robot of that type.",
       "rocket": "Other old bases are waiting to be woken up.",
-      "hub_fly_2": "Garden Row grew the Settlers' food. Some may still be growing.",
-      "hub_fly_3": "The rocket's skin is too thin for space. Gantry Works made hulls.",
-      "hub_fly_4": "Nobody knows where to fly. Signal Heights kept the star chart.",
-      "hub_fly_5": "A long flight needs lasting power. The Fairground has a cell.",
-      "hub_fly_6": "The rocket's tanks are empty. Stack Works still has fuel.",
-      "hub_wake_3": "Wake the Gantry Crane: its hull plates shield the rocket.",
-      "hub_wake_4": "Wake the Signal Mast: it holds the star chart.",
-      "hub_wake_5": "Wake the Big Wheel: its power cell lasts the long flight.",
-      "hub_wake_6": "Wake the Tall Stack. Its tanks still hold fuel for the rocket.",
+      "hub_fly_2": "Wake the Windpump at Garden Row for a spare lift coil.",
+      "hub_fly_3": "Choose Gantry Works at the rocket. Try for orbit on the way.",
+      "hub_fly_4": "Signal Heights kept a star chart for the rocket's guidance system.",
+      "hub_fly_5": "The Big Wheel at the Fairground runs on a single fuel cell.",
+      "hub_fly_6": "Stack Works has bigger thrusters for the climb to orbit.",
+      "hub_wake_3": "Wake the Gantry Crane to rebuild the frame with fresh hull plates.",
+      "hub_wake_4": "Wake the Signal Mast to fit the guidance system.",
+      "hub_wake_5": "Wake the Big Wheel to recover its fuel cell.",
+      "hub_wake_6": "Wake the Tall Stack to fit the thrusters and fill the tanks.",
       "pct_17": "The more ground is clean, the more the crews can keep clean without you.",
       "pct_21": "Green is spreading between the towns. The Cradle can see it from up here.",
-      "pct_25": "A quarter clean, and Verdance can look after itself. Then we fly on.",
+      "pct_25": "At 15%, your crews can manage here while we fly to Ochre.",
       "base2_3": "A strong second base keeps its side of Verdance clean.",
       "base2_4": "A strong second base keeps its side of Verdance clean."
     },
     "by_prefix": {
+      "verdance_return_": "Clear marked hexes with your crews. Fly on whenever you like.",
       "hub_fly_": "Other old bases are waiting to be woken up.",
       "hub_wake_": "A woken base keeps cleaning, and makes the signal stronger.",
-      "rocket_tier_": "A bigger rocket can fly to more bases."
+      "rocket_tier_": "A bigger rocket can carry supplies to more bases."
     },
     "by_kind": {
       "stat:junk_scooped": "Every piece you pick up is one less on Verdance.",
-      "stat:junk_dumps": "The bin turns trash into cubes.",
+      "stat:junk_dumps": "The bin turns trash into cubes, and the bench builds with them.",
       "stat:upgrades_bought": "Better tools mean more trash in every trip.",
-      "upgrade:baler": "A tight bale wastes nothing, so it makes more cubes.",
+      "upgrade:baler": "A Baler presses trash tight, so it makes more cubes.",
       "stat:cubes_made": "Pressed trash recycles better than loose trash.",
       "stat:cubes_cashed": "The scale weighs your bale and recycles it into cubes.",
-      "upgrade:lift_strength": "Big trash holds the most cubes. It takes strong arms.",
+      "upgrade:lift_strength": "Big trash makes the most cubes. It takes strong arms.",
       "stat:hexes_cleaned": "Clean ground turns green by itself.",
       "stat:perfect_cubes": "A perfect bale has no gaps, so nothing is lost.",
       "upgrade:compartment_size": "A bigger chest means fewer walks to the bin.",
@@ -46,14 +53,14 @@
       "zone:": "Robots clean where you point.",
       "robot:haulbug": "Robot bales pile up. A Haul Bug carries them to the scale.",
       "stat:robot_bales": "Your robots turn trash into cubes while you do other things.",
-      "stat:robots_built": "More robots, more clean ground. They carry on when you fly on.",
+      "stat:robots_built": "More robots, more clean ground, even while you are away.",
       "hex_level:2": "Green ground gives green light for your Bloom Core.",
       "stat:bales_recycled": "The Recycler turns bales into parts for robots.",
       "hex_level:3": "The more ground round it is clean, the faster it greens.",
       "robot:skimmer": "Trash floats on the lakes too. A Skimmer nets it.",
       "stat:radio_plays": "A little music makes the base feel like home.",
-      "stat:builder_parts_fitted": "Your robots work hard. Let them look their best.",
-      "stat:builder_full_custom": "Your robots work hard. Let them look their best.",
+      "stat:builder_parts_fitted": "A painted robot is easy to pick out across a field.",
+      "stat:builder_full_custom": "A robot built for its ground does its job better.",
       "robot:multibot": "One robot that cleans or carries, wherever the crew is short.",
       "tier:any": "A Mk II robot does the same job faster.",
       "research:pollinator_survey": "Bees carry pollen. With bees, clean ground greens faster.",
@@ -79,8 +86,7 @@
   },
   "exit": {
     "drive_built": [
-      "The rocket can leave now. Verdance isn't finished, and that's all right.",
-      "Some of its trash needs tools the Settlers left on other worlds. We'll bring them back."
+      "Ochre's Deep Drill can reach the landfill buried under Verdance."
     ]
   }
 }

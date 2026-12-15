@@ -7,26 +7,27 @@ extends PanelContainer
 ##   progress  ONE element: pips for a small count ("2 / 3"), else a bar with its number
 ##   costs     while the step's price is short: an icon chip per currency, "240 / 600", filling as
 ##             you earn, green when met (no "Need 600 more cubes..." sentence)
-##   hint      the one thing blocking the step (full chest, carry the bale, too heavy, lost), held
-##             at least HINT_HOLD_S so it never flips between two messages
+##   hint      the one thing blocking the step. Directions hold briefly. A completed action clears.
 ##   why       the reason, small: shown for WHY_S at the start of a step, then folded away; the
 ##             goals key (toggle_goals) unfolds it with the full title
 ## A finished objective ticks green for a beat, then the next one slides in.
-## [chapters] Above the title, small: the part of the journey ("Chapter 3 · The first crew",
-## story/chapters.gd). A new chapter's label fades in slowly after its first step shows.
+## [chapters] Expanded goals show the chapter above the title.
 
 const W: float = 300.0
-const PIC: float = 56.0
-## [guide] Amber is "your next step" (docs/ART_DIRECTION.md section 4: the goal card's mark; cyan is
-## Lumi's only): the picture, the pips and the bar were cyan, and so was the card's border.
-const ACCENT := Color("#ffb342")
+const PIC: float = 48.0
+const ACCENT := Color("#ffbf57")
+const ICE := Color("#79e9f7")
+const PAPER := Color("#f4fbff")
+const SECONDARY := Color("#b3cdd8")
 const WHY := Color(0.78, 0.8, 0.79)
 const HINT := Color(1.0, 0.82, 0.45)  # [v3clear] a situation hint (amber)
 const WHY_S: float = 8.0
-const CHAPTER := Color(0.55, 0.9, 1.0, 0.72)  # [chapters] the accent, quieter
+const CHAPTER := ICE  # [chapters] the accent, quieter
 const CHAPTER_FADE_S: float = 1.6
 const HINT_HOLD_S: float = 3.5
 const PIPS_MAX: int = 8
+## The saved goal IDs predate the current departure thresholds.
+const DEPARTURE_POINTS := {"pct_17": Vector2i(0, 10), "pct_21": Vector2i(10, 13), "pct_25": Vector2i(13, 15)}
 
 var objectives: Objectives
 var _cap: Label
@@ -35,10 +36,16 @@ var _chapter_locale: String = ""
 var _pic: StepIcons.Picture
 var _count: Label
 var _title: Label
-var _why: Label
+var _why: KeyLabel  # [keys] "[E]" in the reason shows as the key's badge
+## [keys] How many characters of _why show (-1 all): the reward line under it is drawn as a row.
+var _why_cut: int = -1
+var _reward_row: HBoxContainer
+var _reward: Dictionary = {}
 var _key_chip: PanelContainer
 var _key_label: Label
-var _hint: Label
+## [keys] The chip's key as the real badge (keyboard cap, mouse, pad button) when it names a key.
+var _key_badge: KeyLabel
+var _hint: KeyLabel  # [keys] the situation line draws its keys as badges
 var _hint_row: HBoxContainer
 var _hint_pic: StepIcons.Picture
 var _bar: Control
@@ -52,9 +59,13 @@ var _busy: bool = false
 var _index: int = -1
 var _step_t: float = 0.0
 var _hint_now: String = ""
+var _parts_hint: bool = false
 var _hint_t: float = 0.0
 var _hint_clear_t: float = 0.0
 var _price: Dictionary = {}
+var _bank_slots: int = 0
+var _bank_done: int = 0
+var _bank_work := 0.0
 var _pip_n: int = 0
 var _pip_have: int = 0
 var _plabel: String = ""  # the progress number, also while chips stand in for it
@@ -66,16 +77,58 @@ var substep_progress: Array = [-1.0, ""]
 var substep_pic: String = ""
 
 
+## The active instruction and location read as two halves of one instrument.
+## Keep each panel independent so the location can still fade in minimal mode.
+static func frame(panel: PanelContainer, location: bool = false) -> void:
+	var pad := StyleBoxEmpty.new()
+	pad.content_margin_left = 14 if location else 12
+	pad.content_margin_right = 14 if location else 12
+	pad.content_margin_top = 4 if location else 7
+	pad.content_margin_bottom = 6 if location else 7
+	panel.add_theme_stylebox_override("panel", pad)
+	panel.draw.connect(func() -> void:
+		var w := panel.size.x
+		var h := panel.size.y
+		if w < 16.0 or h < 16.0:
+			return
+		var cut := 0.0 if location else 11.0
+		var end := 11.0 if location else 0.0
+		var path := PackedVector2Array([Vector2(cut, 0), Vector2(w, 0), Vector2(w, h - end),
+				Vector2(w - end, h), Vector2(0, h), Vector2(0, cut)])
+		path.remove_at(5 if location else 3)  # remove the duplicate vertex at the square corner
+		var ink := Color("#091926de") if location else Color("#081521eb")
+		panel.draw_colored_polygon(path, ink)
+		path.append(path[0])
+		panel.draw_polyline(path, Color(ICE, 0.32), 1.0, true)
+		if location:
+			panel.draw_polyline(PackedVector2Array([Vector2(w - 34, h), Vector2(w - end, h),
+					Vector2(w, h - end)]), ICE, 2.0, true)
+		else:
+			panel.draw_polyline(PackedVector2Array([Vector2(0, 25), Vector2(0, cut),
+					Vector2(cut, 0), Vector2(52, 0)]), ACCENT, 2.0, true))
+
+
+static func lettering(label: Label, weight: String = "semibold", tracking: int = 0) -> void:
+	label.add_theme_font_override("font", UITheme.face(weight, tracking))
+	label.add_theme_constant_override("line_spacing", 0)
+	label.add_theme_constant_override("shadow_outline_size", 0)
+	label.add_theme_color_override("font_shadow_color", Color.TRANSPARENT)
+
+
+static func key_style() -> StyleBoxFlat:
+	var kb := UITheme.box(Color("#493824"), ACCENT, 1, 3, 0)
+	kb.content_margin_left = 7
+	kb.content_margin_right = 7
+	kb.content_margin_top = 2
+	kb.content_margin_bottom = 2
+	return kb
+
+
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	custom_minimum_size = Vector2(W, 0)
 	size_flags_horizontal = Control.SIZE_SHRINK_END
-	var sb := UITheme.box(Color(0.025, 0.035, 0.045, 0.72), UITheme.RUST, 1, 12, 0)  # [guide] a hairline border, no colour
-	sb.content_margin_left = 12
-	sb.content_margin_right = 12
-	sb.content_margin_top = 10
-	sb.content_margin_bottom = 10
-	add_theme_stylebox_override("panel", sb)
+	frame(self)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -83,32 +136,37 @@ func _ready() -> void:
 	_pic = StepIcons.Picture.new("star", PIC, ACCENT)
 	row.add_child(_pic)
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 3)
+	vb.add_theme_constant_override("separation", 1)
 	vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	vb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(vb)
 	var tw: float = W - 24.0 - PIC - 10.0
 	_chapter = UITheme.label("", 12, CHAPTER)  # [chapters]
+	lettering(_chapter, "semibold", 1)
 	_chapter.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_chapter.custom_minimum_size = Vector2(tw, 0)
 	_chapter.visible = false
 	vb.add_child(_chapter)
-	_title = UITheme.label("", 20, UITheme.CREAM)
+	_title = UITheme.label("", 20, PAPER)
+	lettering(_title, "cond_semibold")
 	_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_title.custom_minimum_size = Vector2(tw, 0)
 	# [v10ui] Never cut with "…" (owner: "press E at the what?"): the title wraps and the card grows.
 	vb.add_child(_title)
 	_key_chip = PanelContainer.new()  # [guide] the key of a checklist line, as a chip under the title
-	var kb := UITheme.box(Color(0, 0, 0, 0.35), Color(ACCENT, 0.9), 1, 5, 0)
-	kb.content_margin_left = 8
-	kb.content_margin_right = 8
-	kb.content_margin_top = 1
-	kb.content_margin_bottom = 1
-	_key_chip.add_theme_stylebox_override("panel", kb)
+	_key_chip.add_theme_stylebox_override("panel", key_style())
 	_key_chip.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	_key_chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_key_label = UITheme.label("", 15, ACCENT)
-	_key_chip.add_child(_key_label)
+	lettering(_key_label, "bold")
+	var kbox := HBoxContainer.new()
+	kbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_key_chip.add_child(kbox)
+	kbox.add_child(_key_label)
+	_key_badge = KeyLabel.make("", 18, ACCENT)
+	_key_badge.visible = false
+	kbox.add_child(_key_badge)
 	_key_chip.visible = false
 	vb.add_child(_key_chip)
 	var prow := HBoxContainer.new()  # the one progress element and its number
@@ -129,6 +187,7 @@ func _ready() -> void:
 	_pips.visible = false
 	prow.add_child(_pips)
 	_count = UITheme.label("", 14, UITheme.CREAM)
+	_count.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	prow.add_child(_count)
 	_chips = HFlowContainer.new()  # the step's price, one chip per currency
 	_chips.add_theme_constant_override("h_separation", 8)
@@ -136,12 +195,13 @@ func _ready() -> void:
 	_chips.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_chips.visible = false
 	vb.add_child(_chips)
-	_hint = UITheme.label("", 14, HINT)  # [v6story] the situation line
+	_hint = KeyLabel.make("", 14, HINT)  # [v6story] the situation line
+	lettering(_hint, "semibold")
 	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_hint.custom_minimum_size = Vector2(tw, 0)
 	_hint.visible = false
 	_hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_hint.custom_minimum_size.x = tw - 24.0
+	_hint.custom_minimum_size.x = tw - 26.0
 	_hint_row = HBoxContainer.new()  # [v9d] a small picture by the hint (lock = too heavy, chest, bale...)
 	_hint_row.add_theme_constant_override("separation", 6)
 	_hint_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -149,10 +209,17 @@ func _ready() -> void:
 	_hint_row.add_child(_hint_pic)
 	_hint_row.add_child(_hint)
 	vb.add_child(_hint_row)
-	_why = UITheme.label("", 13, WHY)
+	_why = KeyLabel.make("", 14, WHY)
+	lettering(_why, "semibold")
 	_why.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_why.visible_characters_behavior = TextServer.VC_CHARS_BEFORE_SHAPING
 	_why.custom_minimum_size = Vector2(tw, 0)
 	vb.add_child(_why)
+	_reward_row = HBoxContainer.new()
+	_reward_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_reward_row.add_theme_constant_override("separation", 4)
+	_reward_row.visible = false
+	vb.add_child(_reward_row)
 	_cap = _why  # (the old "OBJECTIVE" caption is gone: the picture says it)
 	visible = false
 	modulate.a = 0.0
@@ -167,6 +234,9 @@ func bind(o: Objectives) -> void:
 
 
 ## Shows the current objective (fading it in), or fades the card out when there is none.
+var _displayed_step: String = ""
+
+
 func refresh(animate: bool) -> void:
 	if objectives == null or _busy:
 		return
@@ -180,17 +250,18 @@ func refresh(animate: bool) -> void:
 				if _index < 0:
 					visible = false)
 		return
-	if objectives.position() == _index and visible:  # [v1guide] goal steps keep step: use the timeline position
+	if objectives.position() == _index and visible and str(def.get("id", "")) == _displayed_step:  # [v1guide] goal steps keep step: use the timeline position
 		return
+	_displayed_step = str(def.get("id", ""))
 	_index = objectives.position()
 	_flash = 0.0
 	_step_t = 0.0
 	_hint_now = ""
 	_hint_t = 0.0
-	_title.add_theme_color_override("font_color", UITheme.CREAM)
+	_title.add_theme_color_override("font_color", PAPER)
 	_set_texts(def)
 	_set_chapter(animate)
-	_shown = maxf(0.0, float(objectives.progress()[0]))
+	_shown = maxf(0.0, float(objectives.progress(false, def)[0]))
 	visible = true
 	if animate:
 		modulate.a = 0.0
@@ -239,6 +310,14 @@ const MET_S: float = 1.5
 ## here, not a reason, so it does not fold away. (Rendered on arrival at Garden Row: "Wake base 2 of
 ## 6", two price chips, and nothing on screen said what to do first.)
 static func why_stays(ob: Objectives, def: Dictionary) -> bool:
+	if def.has("_hire_gap") or def.has("_scoopie_offer") or def.has("far_pad"):
+		return true
+	if def.has("_tool_trip"):
+		return true  # The rocket tab and destination are the whole route.
+	if def.has("_launch_work") or def.has("_partner") or def.has("_haul_offer") or def.get("id") in ["bench2", "robot"]:
+		return true
+	if def.get("id") == "robot2" and def.has("_bay_action"):
+		return true
 	if ob == null or str(def.get("key", "")) != "hubs_woken":
 		return false
 	return not (ob.call("_far_step", def) as Dictionary).is_empty()
@@ -250,7 +329,7 @@ func _set_chapter(animate: bool) -> void:
 	var t: String = objectives.chapter_label() if objectives else ""
 	var was: String = _chapter.text
 	_chapter.text = t
-	_chapter.visible = t != ""
+	_chapter.visible = t != "" and expanded() and not Hotbar.radio_active()
 	if animate and t != "" and was != "" and t != was:
 		_chapter.modulate.a = 0.0
 		create_tween().set_ignore_time_scale(true).tween_property(_chapter, "modulate:a", 1.0, CHAPTER_FADE_S).set_delay(0.5)
@@ -279,7 +358,7 @@ static func title_of(def: Dictionary, full: bool = false) -> String:
 ## in one instruction, a long language) drops to a smaller size so it still reads at a glance.
 const TITLE_PX: int = 20
 const TITLE_SMALL_PX: int = 16
-const TITLE_LINES: int = 3
+const TITLE_LINES: int = 2
 
 
 func set_title(t: String) -> void:
@@ -304,8 +383,45 @@ func _fit_title() -> void:
 		_title.add_theme_font_size_override("font_size", TITLE_SMALL_PX)
 
 
-func _set_texts(def: Dictionary) -> void:
+## The big workbench bills can take several minutes. Only name a scale
+## while this yard can actually take a bale. Parts have their own prompt.
+func _yard_sale_hint() -> String:
+	if not Pace.baler_unlocked() or Currencies.missing("cubes", float(_price.get("cubes", 0))) <= 0.0:
+		return ""
+	var yard := FarYard.of(objectives.world)
+	var site := yard.site() if yard else -1
+	var scale := yard.depot(site) if site > 0 else null
+	if not is_instance_valid(scale) or not scale.is_visible_in_tree() or not scale.is_physics_processing():
+		return ""
+	if Currencies.missing("parts", float(_price.get("parts", 0))) > 0.0 and HexSalvage.per_hex() > 0.0:
+		return tr("Clean new hexes for Parts. Incinerate bales for cubes.")
+	return tr("Incinerate bales at the scale for cubes.")
+
+
+## The first crew can reach the bridge controls while Lumi is saving for
+## the Workshop. Read the same measured blocks as the controls themselves.
+func _bridge_preview() -> String:
+	if not Bellford.active() or Bellford.bridge_fixed() or Hub.rocket_built():
+		return ""
+	var town := Bellford.inst
+	if not objectives or not objectives.world or town.so != objectives.world.get("orbit"):
+		return ""
+	var sites := OrbitSites.of(objectives.world)
+	if sites and sites.rocket_unlocked():
+		return ""
+	var crossing := town.crossing_task()
+	match crossing.get("id"):
+		"wend_approach":
+			return tr("Next · Wend Bridge (%d / %d west bank blocks)") % [crossing.have, crossing.need]
+		"wend_repair":
+			return tr("Next · Wend Bridge repair (%s)") % Outposts.cost_text(town.cost())
+	return ""
+
+
+func _set_texts(def: Dictionary, quoted: Variant = null) -> void:
+	var brief := Hotbar.radio_active()
 	var raw: String = objectives.situation if objectives else ""
+	var was_saving := not _price.is_empty()
 	_price = {}
 	if substep != "":  # [v2guide]
 		# [v9b] A one-off instruction (water the seed) is the one thing on the card: the step's own
@@ -314,43 +430,210 @@ func _set_texts(def: Dictionary) -> void:
 			raw = ""
 		set_title(substep)
 		_pic.set_kind(substep_pic if substep_pic != "" else picture_of(def))
-		_why.text = raw
+		_set_why(raw)
 		_why.add_theme_color_override("font_color", HINT)
-		_why.visible = raw != ""
+		_why.visible = not brief and expanded() and raw != ""
 		_hint.visible = false
 		_hint_row.visible = false
 		_chips.visible = false
 		return
 	_why.add_theme_color_override("font_color", WHY)
 	var t: Array[String] = Objectives.texts(def)
-	var big: bool = expanded()
-	set_title(title_of(def, big))
-	_pic.set_kind(picture_of(def))
-	if t[1] != _why.text and _why.text != "" and _step_t >= WHY_S:
+	var big: bool = not brief and expanded()
+	# Use the same quote for the chips and the opening instruction. Earning
+	# the last cube changes the action without advancing the story step.
+	var pr: Dictionary = quoted if quoted is Dictionary else (objectives.step_price(def) if objectives else {})
+	if not pr.is_empty() and not GameState.can_afford_all(pr):
+		var fp: Dictionary = Currencies.fold(pr)
+		for cid: String in Currencies.IDS:
+			if float(fp.get(cid, 0.0)) > 0.0:
+				_price[cid] = float(fp[cid])
+	var title := title_of(def, big)
+	var selling_here := false
+	var purchase_quote := false
+	var ready_to_buy: bool = not pr.is_empty() and _price.is_empty() and def.get("id") in ["baler", "tower", "glim"]
+	var offer := str(def.get("_yard_offer", "")) if not big and not pr.is_empty() and _price.is_empty() else ""
+	if not big and def.has("far_pad") and not pr.is_empty() and _price.is_empty():
+		offer = tr("Launch pad")
+	if not offer.is_empty():
+		# Keep the action and its actual charge together. Goals retains
+		# the full instruction about the marked spot or local robot.
+		t[1] = offer + "  ·  " + Currencies.cost_text(pr, 1.0, true)
+	elif def.get("id") == "power":
+		var tools := Objectives.sale_tools(def)
+		if not tools.is_empty():
+			# Share the existing eight-second instruction. No new toast or marker.
+			if big:
+				var options := PackedStringArray()
+				for id: String in tools:
+					options.append(tr(str(Economy.upgrade_defs[id].name)))
+				t[1] += "\n" + tr("Workbench") + "  ·  " + " / ".join(options)
+			else:
+				t[1] += "\n" + tr("Optional bench upgrades")
+	elif ready_to_buy and def.get("id") == "baler":
+		title = tr("Buy the Baler")
+		t[1] = tr("Workbench") + "  ·  " + tr("Upgrades")
+	elif not big and def.get("id") in ["tower", "glim"] and not _price.is_empty() and Pace.baler_unlocked():
+		var pilot := objectives._patch()
+		if pilot and not pilot.carried.is_empty():
+			t[1] = tr("Carry your bale to the scale by the bin.")
+		elif Currencies.missing("parts", float(_price.get("parts", 0))) > 0.0:
+			t[1] = tr("Dig up parts, or find them in trash.")
+		else:
+			t[1] = tr("Incinerate bales at the scale for cubes.")
+	elif def.get("id") in ["base2", "wend_repair"] and not pr.is_empty() and _price.is_empty():
+		# Both are one payment. Retain the actual cost when the last
+		# sale arrives, even on a long walk to the breaker. Let the
+		# direction fold away and the radio temporarily take the line.
+		if def.id == "base2" and not big:
+			title = tr("Build %s") % tr("Workshop")
+			t[1] = tr("Workbench") + "  ·  " + tr("Upgrades")
+		purchase_quote = true
+		offer = tr("Cost")
+		t[1] += "\n" + offer + "  ·  " + Currencies.cost_text(pr, 1.0, true)
+		if was_saving:
+			_step_t = 0.0
+	elif big and def.get("id") == "base2" and not _price.is_empty():
+		var preview := _bridge_preview()
+		if not preview.is_empty():
+			t[1] += "\n" + preview
+	elif def.get("id") in ["base_4", "rocket_tier_3", "base_5"] and def.has("_goal") and PlanetSteps.planet() == "verdance":
+		if not big and not _price.is_empty():
+			t[1] = _yard_sale_hint()
+			selling_here = not t[1].is_empty()
+		elif not big and not pr.is_empty():
+			# A funded route upgrade used to show the reward where the
+			# player had just been reading the price. Keep the two separate.
+			purchase_quote = true
+			offer = tr("Workbench")
+			var directions := t[1].get_slice("\n", 0) + "\n" if t[1].contains("\n") else ""
+			t[1] = directions + offer + "  ·  " + Currencies.cost_text(pr, 1.0, true)
+			if was_saving:
+				_step_t = 0.0  # Crew income can finish the bill during a transmission.
+	# A survey upgrade is optional. Keep the marker on cleanup and
+	# the survey reward in Goals. Give its row to the offer in play.
+	var job: Dictionary = def.get("_launch_work", {})
+	if not big and not _price.is_empty() and job.has("price") and job.has("why"):
+		# Keep just the active bill on screen while saving for the drive.
+		t[1] = Objectives.glyphs(job.why)
+	elif not big and not brief and pr.is_empty() and job.has("upgrade_cost"):
+		pr = job.upgrade_cost
+		offer = tr("Cost")
+		t[1] = job.why + "\n" + offer + "  ·  " + Currencies.cost_text(pr, 1.0, true)
+	# Speech folds the price row. Keep the action on the marked spot
+	# instead of reverting to the name of the town for those seconds.
+	if brief and def.has("_yard_offer") and not offer.is_empty():
+		set_title(offer)
+		_pic.set_kind(picture_of(def))
+	elif brief and def.has("_yard_clean"):
+		# Keep the action legible during the landing report without a second line.
+		set_title(t[1])
+		_pic.set_kind("hex")
+	elif brief and def.get("_bay_action") == "unlock":
+		set_title(t[1])
+		_pic.set_kind("tower" if SignalTower.tier() == 0 else "hex")
+	else:
+		set_title(title)
+		_pic.set_kind(picture_of(def))
+	# A sale can change the number on every trip. Unfold the instruction
+	# only if the action changes, e.g. from selling to gathering Parts.
+	var same_tip := def.has("_hire_gap") and t[1].get_slice("\n", 0) == _why.text.get_slice("\n", 0)
+	if not same_tip and t[1] != _why.text and _why.text != "" and (_step_t >= WHY_S or ready_to_buy or def.get("id") == "power"):
 		_step_t = 0.0  # [clarity] the why changed under a folded card (a far base's next step, plans that arrived): show it
-	_why.text = t[1]
-	_why.visible = _why.text != "" and (big or _step_t < WHY_S or why_stays(objectives, def))
-	# The price of the step, when it is short: chips (the sentence it used to say is dropped).
-	if objectives and objectives.has_method("step_price"):
-		var pr: Dictionary = objectives.step_price()
-		if not pr.is_empty() and not GameState.can_afford_all(pr):
-			var fp: Dictionary = Currencies.fold(pr)
-			for cid: String in Currencies.IDS:
-				if float(fp.get(cid, 0.0)) > 0.0:
-					_price[cid] = float(fp[cid])
-			if raw == ListDetail.short_text(pr) or objectives.situation_price:
-				raw = ""
-	_hint.text = _hint_now
-	_hint.visible = _hint.text != ""
+	if not offer.is_empty():
+		_set_why(t[1], pr, offer)
+	elif def.has("_hire_gap"):
+		_set_why(t[1], def._hire_gap, def._hire_name, true)
+	else:
+		_set_why(t[1], def.get("reward", {}) if def.has("_goal") else {})
+	# A live instruction takes priority over the explanation. Expanded goals
+	# can show both, so the player can always look up the reason for a step.
+	var explain := _hint_now == "" and (selling_here or purchase_quote or _step_t < WHY_S or why_stays(objectives, def))
+	var show_why := not brief and _why.text != "" and (big or explain)
+	_reward_row.visible = show_why and _why_cut >= 0
+	var quote_only := (def.has("_hire_gap") or purchase_quote) and _reward_row.visible and _step_t >= WHY_S and not big
+	_why.visible = show_why and _why_cut != 0 and not quote_only
+	_hint.set_keyed(KeyText.from_plain(_hint_now))  # [keys] the words stay _hint.text
+	_hint.visible = not brief and _hint.text != ""
 	_hint_row.visible = _hint.visible
-	var hk: String = objectives.situation_kind if objectives and "situation_kind" in objectives else ""
-	_hint_pic.visible = hk != ""
-	if hk != "":
-		_hint_pic.set_kind(hk)
 
 
-## The hint keeps one message at least HINT_HOLD_S, and goes away only once it has been gone a moment.
-func _hold_hint(raw: String, delta: float) -> void:
+## Keep the full text for read() and for languages that need more space.
+## The same slot shows a reward, a funded yard price or a hire shortfall.
+func _set_why(text: String, amounts: Dictionary = {}, action: String = "", shortfall: bool = false) -> void:
+	if text == _why.text and amounts == _reward:
+		return
+	_reward = amounts
+	_why_cut = -1
+	_put_why(text)
+	_reward_row.visible = false
+	for child in _reward_row.get_children():
+		child.free()
+	if amounts.is_empty():
+		return
+	for id: String in amounts:
+		if id not in Currencies.IDS:
+			return
+	var prefix := tr("Reward")
+	var line: String
+	if action.is_empty():
+		line = tr("Reward: %s") % GoalsPanel.reward_text(amounts, 1.0)
+	elif not shortfall:
+		prefix = action
+		line = action + "  ·  " + Currencies.cost_text(amounts, 1.0, true)
+	else:
+		var need := tr("need %s")
+		if not need.ends_with("%s"):
+			return
+		prefix = action + "  ·  " + need.trim_suffix("%s").strip_edges()
+		line = action + "  ·  " + need % Currencies.cost_text(amounts, 1.0, true)
+	if text != line and not text.ends_with("\n" + line):
+		return
+	var caption := UITheme.label(prefix, 14, WHY)
+	lettering(caption)
+	_reward_row.add_child(caption)
+	for id: String in Currencies.IDS:
+		var amount := roundf(float(amounts.get(id, 0)))
+		if amount > 0.0:
+			_reward_row.add_child(CurrencyIcon.new(id, 16.0))
+			var number := "+" + Currencies.have_text(amount) if action.is_empty() else Currencies.exact_text(amount)
+			var value := UITheme.label(number, 14, CurrencyIcon.tint(id))
+			lettering(value, "bold")
+			_reward_row.add_child(value)
+	if _reward_row.get_combined_minimum_size().x <= _why.custom_minimum_size.x:
+		_why_cut = maxi(0, text.length() - line.length() - 1)
+		_put_why(text)
+
+
+## [keys] The reason line: its keys as badges when all of it shows; cut short (a reward row
+## under it), plain words with the cut.
+func _put_why(text: String) -> void:
+	var keyed: String = KeyText.from_plain(text) if _why_cut < 0 else ""
+	if keyed != "" and KeyText.has_keys(keyed):
+		_why.set_keyed(keyed)
+	else:
+		_why.text = text
+		_why.visible_characters = _why_cut
+
+
+## The objective samples every quarter second. A press or sale can finish
+## in the meantime. Only retire the hint if Lumi has taken that action.
+func _load_done(kind: String) -> bool:
+	if kind not in ["chest", "bale"]:
+		return false
+	var pilot := objectives._patch()
+	if not pilot:
+		return false
+	if kind == "bale":
+		return pilot.carried.is_empty()
+	return pilot._cubing > 0.0 or pilot.compartment.fill <= 0.0
+
+
+func _hold_hint(raw: String, delta: float, kind: String) -> void:
+	if raw != "" and _load_done(kind):
+		raw = ""
+	if _hint_now != "" and _hint_pic.visible and _load_done(_hint_pic.kind):
+		_hint_now = ""
 	_hint_t += delta
 	if raw == _hint_now:
 		_hint_clear_t = 0.0
@@ -363,6 +646,10 @@ func _hold_hint(raw: String, delta: float) -> void:
 		return
 	if _hint_now == "" or _hint_t >= HINT_HOLD_S:
 		_hint_now = raw
+		# Keep the icon with this hint until the held line clears too.
+		_hint_pic.visible = not kind.is_empty()
+		if _hint_pic.visible:
+			_hint_pic.set_kind(kind)
 		_hint_t = 0.0
 		_hint_clear_t = 0.0
 
@@ -373,7 +660,7 @@ func read() -> Array[String]:
 	if _chips.visible:
 		var cs: PackedStringArray = []
 		for k: String in _price:
-			cs.append("%s %s / %s" % [k, Currencies.have_text(minf(Currencies.shown(k), float(_price[k]))), Settings.fmt(BigNum.from_float(float(_price[k])))])
+			cs.append("%s %s" % [k, CostChip.amount_line(Currencies.shown(k), float(_price[k]))])
 		hint = (hint + "  " if hint != "" else "") + "  ".join(cs)
 	return [_title.text, _why.text, hint, _count.text if _count.text != "" else _plabel]
 
@@ -382,7 +669,7 @@ func read() -> Array[String]:
 const STEP_PICS: Dictionary = {
 	"dump3": "bin", "compartment": "chest", "scoop_size": "scoop", "baler": "press", "power": "bale",
 	"tower": "tower", "tower2": "tower", "glim": "lantern", "bench2": "gear", "robot": "bot",
-	"seed": "seed", "haul": "haulbug", "research1": "book", "requests": "check",
+	"shuttle": "rocket", "return_yard": "rocket", "seed": "seed", "haul": "haulbug", "research1": "book", "requests": "check",
 }
 const KEY_PICS: Dictionary = {
 	"hexes_cleaned": "hex", "junk_scooped": "scoop", "junk_dumps": "bin", "cubes_cashed": "bale",
@@ -402,7 +689,7 @@ const UPGRADE_PICS: Dictionary = {"compartment_size": "chest", "baler": "press",
 static func picture_of(def: Dictionary) -> String:
 	var id: String = str(def.get("id", ""))
 	var typ: String = str(def.get("type", "stat"))
-	var key: String = str(def.get("key", ""))
+	var key: String = str(def.get("_partner", def.get("key", "")))
 	if STEP_PICS.has(id):
 		return str(STEP_PICS[id])
 	if id.begins_with("hub_fly") or id.begins_with("rocket_tier"):
@@ -414,6 +701,8 @@ static func picture_of(def: Dictionary) -> String:
 	if id.begins_with("hex") and not def.has("_goal"):
 		return "hex"
 	match typ:
+		"river":
+			return "bridge" if def.get("bank") == "repair" else "hex"
 		"upgrade":
 			return str(UPGRADE_PICS.get(key, "gear"))
 		"robot":
@@ -470,6 +759,15 @@ func set_substep(text: String, pr: Array = [-1.0, ""], pic: String = "", key: St
 	text = sk[0]
 	_key_chip.visible = sk[1] != "" and text != ""
 	_key_label.text = sk[1]
+	# [keys] A key the game knows shows as its badge (it follows the device); the amber chip then
+	# steps back so the badge is not boxed twice. Anything else keeps the lettered chip.
+	var keyed: String = KeyText.from_plain("[%s]" % sk[1]) if sk[1] != "" else ""
+	var badge: bool = keyed != "" and KeyText.has_keys(keyed)
+	if badge:
+		_key_badge.set_keyed(keyed)
+	_key_badge.visible = badge
+	_key_label.visible = not badge
+	_key_chip.add_theme_stylebox_override("panel", StyleBoxEmpty.new() if badge else key_style())
 	if text == substep:
 		return
 	substep = text
@@ -479,14 +777,48 @@ func set_substep(text: String, pr: Array = [-1.0, ""], pic: String = "", key: St
 
 
 func _on_completed(_i: int) -> void:
-	if visible and _step_t < MET_S and modulate.a < 0.99:  # [guide] done before it was ever read: move on quietly
+	var bonus := objectives.press_bonus if objectives else 0
+	var paid := objectives.first_clear_paid if objectives else null
+	var first_paid := _displayed_step == "hex" and paid != null and paid.to_float() > 0.0
+	# A pending payment can arrive on the first poll after Continue.
+	# Let the card finish fading in with its receipt. Unread, unpaid
+	# objectives can still advance quietly.
+	if bonus == 0 and not first_paid and visible and _step_t < MET_S and modulate.a < 0.99:
 		_index = -1
 		visible = false
 		refresh(true)
 		return
 	_busy = true
 	_title.add_theme_color_override("font_color", UITheme.GREEN)
-	_count.text = tr("DONE")
+	# [GF-154] The bonus names its money ("+40 cubes"), as the HUD wallet counts it.
+	_count.text = (tr("PERFECT BALE  %s") % Currencies.local_amount(bonus, "", true)) if bonus > 0 else tr("DONE")
+	if first_paid or bonus > 0:
+		# Put the payment in the existing picture slot for this flash.
+		_pic.set_kind(Currencies.local_icon())
+	if first_paid:
+		set_title(tr("First hex clean!"))
+		_count.text = Currencies.local_amount(paid.to_float(), "", true)  # [GF-154] "+1 cube" / "+21 cubes"
+	# The last action already landed. Keep the green title, progress
+	# flash and reward together without telling Lumi to do it again.
+	_key_chip.visible = false
+	_why.visible = false
+	_reward_row.visible = false
+	# Confirm the goal's exact payment even when a nearby sale or a radio
+	# line displaced its preview. A hidden or narrow card leaves the toast.
+	if objectives and objectives.survey_payment.get("id") == _displayed_step and substep.is_empty() and is_visible_in_tree():
+		var receipt := objectives.survey_payment
+		var line := tr("Reward: %s") % GoalsPanel.reward_text(receipt.reward, 1.0)
+		_set_why(line, receipt.reward)
+		_reward_row.visible = _why_cut == 0
+		receipt.shown = _reward_row.visible
+		if receipt.shown and not receipt.get("chapter", "").is_empty():
+			set_title(receipt.chapter)
+	_hint_now = ""
+	_hint.text = ""
+	_hint.visible = false
+	_hint_row.visible = false
+	_chips.visible = false
+	_price = {}
 	_count.visible = true
 	var tw := create_tween().set_ignore_time_scale(true)
 	tw.tween_method(func(t: float) -> void:
@@ -503,46 +835,123 @@ func _on_completed(_i: int) -> void:
 
 
 func _process(delta: float) -> void:
-	if visible:
-		_fit_title()
-	if not visible or _busy or objectives == null:
+	if not visible:
+		return
+	_fit_title()
+	var brief := Hotbar.radio_active()
+	_chapter.visible = not brief and expanded() and _chapter.text != ""
+	# The completion tick and fade can overlap a fresh transmission too.
+	if brief:
+		_why.visible = false
+		if not _busy:
+			_reward_row.visible = false
+		_hint.visible = false
+		_hint_row.visible = false
+	if _busy or objectives == null:
 		return
 	var def: Dictionary = objectives.current()
 	if def.is_empty():
 		return
-	if not _menu_open():
-		_step_t += delta
 	if TranslationServer.get_locale() != _chapter_locale:  # [chapters] the language changed
 		_set_chapter(false)
 	var raw: String = objectives.situation
 	if objectives.situation_price:  # [v9d] a price is shown as cost chips, never as a sentence
 		raw = ""
 	raw = one_direction(def, raw, str(objectives.situation_kind))
-	if raw == "" and parts_short(objectives.step_price() if objectives.has_method("step_price") else {}):
-		raw = tr("Parts are buried in the trash. Dig where it beeps.")  # [guide] "parts 95 / 150" and nothing said where parts come from
-	_hold_hint(raw if substep == "" else "", delta)
-	_set_texts(def)  # the why can change (a wait flag), and the language
-	var pr: Array = objectives.progress() if substep == "" else substep_progress  # [v2guide]
+	# A context-specific Parts hint can be deliberately empty when no live
+	# signal or salvage is available. Let the price chips stand on their own.
+	var showing_parts := objectives.situation_kind == "part"
+	var price := objectives.step_price(def) if substep.is_empty() else {}
+	if raw == "" and not showing_parts and not def.has("_bay_action") and not def.has("_tool_trip") and parts_short(price):
+		raw = tr("Dig up parts, or find them in trash.")
+		showing_parts = true
+	# Don't hold a stale signal over the dig prompt or a paid-up step.
+	if _parts_hint and (raw.is_empty() or not showing_parts):
+		_hint_now = ""
+	_parts_hint = showing_parts
+	if brief or substep != "":
+		# Resolve the live action again when the transmission or tutorial ends.
+		# Hidden prompts must not run out their hold time or return stale.
+		_hint_now = ""
+		_hint_clear_t = 0.0
+	else:
+		_hold_hint(raw, delta, "part" if showing_parts else objectives.situation_kind)
+		if (_hint_now == "" or expanded()) and not _menu_open():
+			_step_t += delta
+	_set_texts(def, price)  # the why can change (a wait flag), and the language
+	var detail := not brief and expanded()
+	var pr: Array = objectives.progress(detail, def) if substep == "" else substep_progress  # [v2guide]
+	if substep.is_empty() and def.get("id") == "base2" and not price.is_empty() and _price.is_empty():
+		# 1 / 2 means the base level, not how many Workshops remain.
+		pr = [-1.0, ""]
 	_progress = float(pr[0])
 	var label: String = str(pr[1])
 	_plabel = label
 	_shown = lerpf(_shown, maxf(_progress, 0.0), clampf(delta * 6.0, 0.0, 1.0))
-	# Costs as chips while the price is short: they ARE the progress then (no second bar).
+	# Costs replace the bar for purchases. A survey's optional job can
+	# change while its land target stays the same.
 	_chips.visible = not _price.is_empty()
 	if _chips.visible:
 		_fill_chips()
 	# A small count is pips ("2 / 3" as two lit of three); else a bar and its number.
 	_pip_n = 0
+	var bank: bool = substep.is_empty() and def.get("type") == "river"
+	_bank_slots = int(def.get("need", 0)) if bank else 0
+	_bank_done = int(def.get("have", 0)) if bank else 0
+	if substep.is_empty() and def.has("_yard_clean"):
+		# The count tracks complete blocks. Show the scoop in progress
+		# inside the next slot even on short jobs that normally use pips.
+		bank = true
+		_bank_slots = def._yard_clean.y
+		_bank_done = def._yard_clean.x
+	elif substep.is_empty() and def.get("id") in ["hex3", "hex10"] and def.get("key") == "hexes_cleaned":
+		# The first cleanup counters also include progress on the current
+		# block. Ordinary pips would hide every scoop until the clear.
+		bank = true
+		_bank_slots = int(objectives.target_of(def))
+		_bank_done = mini(int(objectives.value_of(def)), _bank_slots)
+	_bank_work = clampf(_shown * _bank_slots - _bank_done, 0.0, 1.0)
+	var survey: bool = substep.is_empty() and def.get("type") == "planet_pct"
+	if survey and DEPARTURE_POINTS.has(def.get("id", "")):
+		_departure_segments(def, objectives._survey_counts)
 	var m: PackedStringArray = label.split(" / ")
-	if not _chips.visible and m.size() == 2 and m[0].is_valid_int() and m[1].is_valid_int() and int(m[1]) <= PIPS_MAX and int(m[1]) > 1:
+	if not bank and not _chips.visible and m.size() == 2 and m[0].is_valid_int() and m[1].is_valid_int() and int(m[1]) <= PIPS_MAX and int(m[1]) > 1:
 		_pip_n = int(m[1])
 		_pip_have = int(m[0])
 	_pips.visible = _pip_n > 0
-	_bar.visible = not _chips.visible and _pip_n == 0 and _progress >= 0.0
-	_count.text = "" if _chips.visible else label
+	# Keep the edge of the bar still as the number of digits changes.
+	_count.custom_minimum_size.x = (162.0 if detail else 108.0) if survey else 0.0
+	var show_progress: bool = not _chips.visible or survey
+	# A funded repair is a single button press. Leave the space to its
+	# price. Retain the clearance meter until the sign can be used.
+	if not detail and def.has("_outpost") and def.has("_yard_offer"):
+		show_progress = false
+	# A single action with nothing to count needs no empty track.
+	_bar.visible = show_progress and _pip_n == 0 and _progress >= 0.0 and (_progress > 0.0 or label != "")
+	_count.text = label if show_progress else ""
 	_count.visible = _count.text != ""
 	_bar.queue_redraw()
 	_pips.queue_redraw()
+
+
+## The first ten segments include the land cleared before Stack Works.
+## Use the same counts as the label. Consecutive points may take different
+## numbers of hexes, even on the same save.
+func _departure_segments(def: Dictionary, counts: Vector2i) -> void:
+	var span: Vector2i = DEPARTURE_POINTS[def.id]
+	var start := span.x
+	var end := span.y
+	if counts.y <= 0 or not is_equal_approx(float(def.get("target", 0.0)), end / 100.0):
+		return
+	var percent := floori(counts.x * 100.0 / counts.y)
+	if percent < start:
+		return  # Keep the continuous bar for older saves below this stage.
+	_bank_slots = end - start
+	_bank_done = mini(percent, end) - start
+	if percent < end:
+		var first := ceili(percent * counts.y / 100.0)
+		var next := ceili((percent + 1) * counts.y / 100.0)
+		_bank_work = float(counts.x - first) / (next - first)
 
 
 func _fill_chips() -> void:
@@ -559,20 +968,38 @@ func _fill_chips() -> void:
 
 
 func _draw_pips() -> void:
-	var h: float = _pips.size.y
-	var r: float = minf(h * 0.36, 6.0)
-	var gap: float = r * 2.0 + 6.0
+	var lit := ACCENT.lerp(UITheme.GREEN, _flash)
 	for i: int in _pip_n:
-		var c := Vector2(r + 1.0 + float(i) * gap, h * 0.5)
-		if i < _pip_have or _flash > 0.0:
-			_pips.draw_circle(c, r, ACCENT.lerp(UITheme.GREEN, _flash if _flash > 0.0 else 0.0))
-		else:
-			_pips.draw_arc(c, r - 0.5, 0.0, TAU, 16, Color(1, 1, 1, 0.45), 1.5, true)
+		var col := lit if i < _pip_have or _flash > 0.0 else Color(ICE, 0.25)
+		_pips.draw_rect(Rect2(17 * i, _pips.size.y * 0.5 - 2, 14, 4), col)
+
+
+## The expanded survey count can leave only 48 pixels for ten segments.
+## Keep three pixels of fill per segment, then fall back to a continuous bar.
+func _segment_gap(width: float) -> float:
+	if _bank_slots <= 0:
+		return 0.0
+	if width >= 5.0 * _bank_slots:
+		return 2.0
+	if _displayed_step == "pct_17" and width >= 4.0 * _bank_slots:
+		return 1.0
+	return 0.0
 
 
 func _draw_bar() -> void:
 	var w: float = _bar.size.x
 	var y: float = _bar.size.y * 0.5 - 3.0
+	# Amber marks completed blocks or percentage points. The active one glows cyan.
+	var gap := _segment_gap(w)
+	if gap > 0.0 and _flash <= 0.0:
+		var stride := (w + gap) / _bank_slots
+		for i: int in _bank_slots:
+			var rect := Rect2(i * stride, y, stride - gap, 6.0)
+			_bar.draw_rect(rect, ACCENT if i < _bank_done else Color(ICE, 0.17))
+			if i == _bank_done and _bank_work > 0.0:
+				rect.size.x *= _bank_work
+				_bar.draw_rect(rect, ICE)
+		return
 	_bar.draw_rect(Rect2(0, y, w, 6.0), Color(1, 1, 1, 0.16))
 	_bar.draw_rect(Rect2(0, y, w * clampf(_shown if _flash <= 0.0 else 1.0, 0.0, 1.0), 6.0), ACCENT.lerp(UITheme.GREEN, _flash))
 
@@ -606,9 +1033,20 @@ class CostChip extends HBoxContainer:
 			_line.draw_rect(Rect2(0, 0, _line.size.x * f, 3), UITheme.GREEN if f >= 1.0 else HINT))
 		vb.add_child(_line)
 
+	## One cube short of the drive can read "1.2M / 1.2M". Show the
+	## exact gap only when the compact numbers hide it.
+	static func amount_line(have: float, price: float) -> String:
+		var held := Currencies.have_text(minf(have, price))
+		var due := Settings.fmt(BigNum.from_float(Currencies.price_units(price)))  # [GF-153] rounded up, as the bench lists it
+		if held == due and have < price:
+			var gap := Currencies.price_units(price) - Currencies.have_units(have)
+			if gap > 0.0:
+				return TranslationServer.translate("need %s") % Currencies.exact_text(gap)
+		return "%s / %s" % [held, due]
+
 	func set_need(n: float) -> void:
 		need = n
 		var have: float = Currencies.shown(currency)  # [v10ui] the HUD's number, floored the same way
-		_l.text = "%s / %s" % [Currencies.have_text(minf(have, need)), Settings.fmt(BigNum.from_float(need))]
+		_l.text = amount_line(have, need)
 		_l.add_theme_color_override("font_color", UITheme.GREEN if have >= need else HINT)
 		_line.queue_redraw()

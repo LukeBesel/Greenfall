@@ -78,6 +78,8 @@ static func attach(p_sites: OrbitSites) -> FarYard:
 	y.sm = p_sites.sm
 	y.planet = p_sites.sm.planet_id if p_sites.sm else "verdance"
 	p_sites.add_child(y)
+	if y.planet == "rime":
+		y.sm.landing_walk_ready.connect(y._on_landing_walk_ready)
 	return y
 
 
@@ -138,6 +140,8 @@ static func rocket_base(planet_id: String) -> int:
 
 ## [journey] Whether base i's rocket spot is open: the story asks for the rocket, none stands yet.
 static func rocket_wanted(planet_id: String, i: int) -> bool:
+	if planet_id == "verdance" and Bellford.crossing_due():
+		return false
 	return i > 0 and i == rocket_base(planet_id) and bool(GameState.flags.get("shuttle_plans", false)) and not Hub.rocket_built()
 
 
@@ -232,20 +236,23 @@ static func spot_r(id: String) -> float:
 ## A far base's yard on a prefab planet, site-local: {depot, bin, bench, locker, bot_bay:
 ## Transform3D (y on the prefab's floor or the ground), moved, far: PackedStringArray}. Walkable
 ## ground is SiteReach's audit of the prefab's colliders (the same walk --site-reach checks).
-## A coroutine (the audit yields in play); {} if the site went away meanwhile.
-static func prefab_layout(p: SitePrefab, terrain: SphereTerrain) -> Dictionary:
-	if p == null or not p.is_inside_tree() or terrain == null:
+## A coroutine. Discard both searches if the prefab was removed or rebuilt.
+static func prefab_layout(p: SitePrefab, terrain: SphereTerrain, walk: SiteReach.LandingWalk = null) -> Dictionary:
+	if not SiteReach._alive(p) or not SiteReach._alive(p.content) or terrain == null:
 		return {}
-	var r: Dictionary = await SiteReach.audit(p, terrain)
-	if r.is_empty() or not SiteReach._alive(p):
+	var content := p.content
+	var r: Dictionary = walk.grid_for(p, terrain) if walk else {}
+	if r.is_empty():
+		r = await SiteReach.audit(p, terrain)
+	if r.is_empty() or not SiteReach._same_build(p, content):
 		return {}
 	var others: Array = []  # the prefab's other machines (door, a builder's own anchors) keep their room
 	for nm: String in p.anchor_names():
 		if not (nm in ["depot", "bench", "rocket_pad"]):
 			others.append([p.anchor_local(nm).origin, SiteReach.foot(nm)])
 	var lay: Dictionary = await pick_spots(p.anchor_local("depot"), p.anchor_local("bench"), p.anchor_local("rocket_pad"),
-		others, r["state"], int(r["n"]), maxf(p.clear_core_m, 9.0))
-	if not SiteReach._alive(p):
+		others, r["state"], int(r["n"]), maxf(p.clear_core_m, 9.0), p, content)
+	if lay.is_empty() or not SiteReach._same_build(p, content):
 		return {}
 	for k: String in LAYOUT_KEYS:
 		var xf: Transform3D = lay[k]
@@ -280,14 +287,16 @@ static func floor_y(p: SitePrefab, terrain: SphereTerrain, local: Vector3) -> fl
 ## and SiteReach.audit's walk grid (state: 3 = free and reached from the landing spot). Each
 ## starts at its anchor (the Locker beside the bench, the Bot Bay beside the depot, away from its
 ## bin) and moves, if it has to, ring by ring to the nearest spot that is
-##   - within `core` m of the site's centre (the clear core; else up to PAST_CORE_M past it, "far"),
+##   - within `core` m of the yard's centre (the clear core; else up to PAST_CORE_M past it, "far"),
 ##   - on reachable ground under its whole footprint, its E point (where Lumi stands) too,
 ##   - a walking lane (SiteReach.LANE_M) clear of the rocket, the landing spot and every machine,
 ##   - not cutting Lumi's walk off from any machine reached before it stood there.
-## A moved machine faces the site's centre. Returns {depot, bin, bench, locker, bot_bay: Transform3D,
+## A moved machine faces the yard's centre. Returns {depot, bin, bench, locker, bot_bay: Transform3D,
 ## moved, far: PackedStringArray}. A coroutine (yields on SiteReach's frame budget).
 static func pick_spots(dep: Transform3D, bench: Transform3D, pad: Transform3D, others: Array,
-		state: PackedByteArray, n: int, core: float) -> Dictionary:
+		state: PackedByteArray, n: int, core: float, site: SitePrefab = null, content: Node3D = null) -> Dictionary:
+	var in_world := site != null
+	var centre: Vector3 = site.yard_frame.origin if in_world else Vector3.ZERO
 	var land: Vector3 = pad * Vector3(4.5, 0, 3.0)
 	var reach_at := func(l: Vector3) -> bool:
 		var ix: int = int(round((l.x + SiteReach.HALF_M) / SiteReach.STEP))
@@ -318,11 +327,14 @@ static func pick_spots(dep: Transform3D, bench: Transform3D, pad: Transform3D, o
 				for k: int in k_n:
 					if SiteReach._due():
 						await SiteReach._pause("far yard")
+						if in_world and not SiteReach._same_build(site, content):
+							return {}
 					var c: Vector3 = pref.origin + Vector3(cos(TAU * k / k_n), 0, sin(TAU * k / k_n)) * rr
-					if Vector2(c.x, c.z).length() > lim:
+					var offset := Vector2(c.x - centre.x, c.z - centre.z)
+					if offset.length() > lim:
 						continue
-					var b: Basis = pref.basis if rr == 0.0 or Vector2(c.x, c.z).length() < 1.0 \
-						else Basis(Vector3.UP, atan2(-c.x, -c.z))
+					var b: Basis = pref.basis if rr == 0.0 or offset.length() < 1.0 \
+						else Basis(Vector3.UP, atan2(-offset.x, -offset.y))
 					var discs: Array = _spot_discs(id, Transform3D(b, c), reach_at, placed)
 					if discs.is_empty():
 						continue
@@ -404,23 +416,37 @@ func _process(delta: float) -> void:
 	if _t < POLL_S:
 		return
 	_t = 0.0
-	var i: int = _here()
-	if i <= 0 or _roots.has(i) or sites.hop.flying:
+	if not sites.hop.flying:
+		prepare_landing(_here())
+
+
+## Do not retain the walk. If the pilot is elsewhere or still in flight,
+## the usual poll will audit the current site when they get there.
+func _on_landing_walk_ready(i: int, walk: SiteReach.LandingWalk) -> void:
+	if sites.hop and not sites.hop.flying and i == _here():
+		prepare_landing(i, walk)
+
+
+## A walk-in and a flight use the same yard. On town pads the layout
+## is fixed, so the bin, saved machines and lights can stand under cover
+## before the camera arrives. Prefabs still need their anchor audit.
+func prepare_landing(i: int, walk: SiteReach.LandingWalk = null) -> void:
+	if i <= 0 or _roots.has(i):
 		return
 	var towns: bool = PlanetCfg.uses_towns(planet)
 	if towns and HubPlan.entry(planet, i).is_empty():
 		return
-	if not towns and HubPlan.is_home(planet, i):
+	if not towns and (sites.hop.flying or HubPlan.is_home(planet, i)):
 		return  # a prefab planet whose hubs[] names another home: its yard is the slice's
 	var p: SitePrefab = sm.prefab(i)
 	if p == null or not p.is_built or so.w.get("interactables") == null:
 		return
 	if not towns and not bool(sm.probed.get(i, false)):
 		return  # SiteManager's footprint probe and anchor fix still running: the anchors may move
-	_make(i)
+	_make(i, walk)
 
 
-func _make(i: int) -> void:
+func _make(i: int, walk: SiteReach.LandingWalk = null) -> void:
 	var root := Node3D.new()
 	root.name = "FarYard_%d" % i
 	add_child(root)
@@ -433,7 +459,7 @@ func _make(i: int) -> void:
 	for id: String in ORDER:
 		at[id] = Transform3D(Basis(Vector3.UP, float((SPOTS[id] as Array)[1])), (SPOTS[id] as Array)[0])
 	if not PlanetCfg.uses_towns(planet):
-		var lay: Dictionary = await prefab_layout(sm.prefab(i), so.globe.terrain)
+		var lay: Dictionary = await prefab_layout(sm.prefab(i), so.globe.terrain, walk)
 		if not is_instance_valid(root) or lay.is_empty():
 			print("[faryard] base %d (%s): no layout (the site went away while it was audited)" % [i, planet])
 			if is_instance_valid(root):
@@ -491,7 +517,8 @@ func _make(i: int) -> void:
 		ia.register(e, float(sp[4]),
 			func() -> String: return _prompt(i, id),
 			func() -> void: _use(i, id),
-			func() -> bool: return is_instance_valid(e) and e.is_inside_tree() and not sites.hop.flying and (id == "locker" or not FarYard.is_built(i, id)))
+			func() -> bool: return is_instance_valid(e) and e.is_inside_tree() and not sites.hop.flying and (id == "locker" or not FarYard.is_built(i, id)),
+			func() -> Dictionary: return {} if FarYard.is_built(i, id) else FarYard.cost(planet, id))
 		_stand(i, id, holder)
 	_block(i)
 	if i == FarYard.rocket_base(planet):
@@ -530,6 +557,11 @@ func _block(i: int) -> void:
 	if crew == null or root == null or crew.surface == null:
 		return
 	crew.set_obstacles("faryard%d" % i, SphereObstacles.circles(root, crew.surface))
+	# [todo-qa] Haul Bugs unload at the scale where it stands: a prefab planet's layout moves the
+	# depot off the fixed spot the crew is set up with (site-local 5, 3: 8 m off on two Tidewell bases).
+	var dep: Depot = _depots.get(i) as Depot
+	if dep and dep.is_inside_tree():
+		crew.depot_points[int(sm.sites[i]["cell"])] = crew.surface.up_at(dep.global_position)
 
 
 ## [art-bases] The deck-edge lenses of base i's pad (OutpostPad.power_pad): on once its workbench is awake.
@@ -557,7 +589,8 @@ func _rocket_spot(i: int, root: Node3D, ia: Interactables) -> void:
 	ia.register(e, ROCKET_REACH,
 		func() -> String: return tr("E   Build the rocket here  (%s)") % Currencies.cost_text(YardBuilds.def("shuttle").get("cost", {})),
 		func() -> void: build_rocket(i),
-		func() -> bool: return is_instance_valid(e) and e.is_inside_tree() and not sites.hop.flying and FarYard.rocket_wanted(planet, i))
+		func() -> bool: return is_instance_valid(e) and e.is_inside_tree() and not sites.hop.flying and FarYard.rocket_wanted(planet, i),
+		func() -> Dictionary: return YardBuilds.def("shuttle").get("cost", {}))
 
 
 ## [journey] Pays for the first rocket and raises it on base i's pad (ShuttleBuild, through the
@@ -709,7 +742,7 @@ func _dev_look(i: int) -> void:
 		if sky is SkyDirector and p:
 			var t: float = DevHooks.get_f("faryard-look-time", 0.5)
 			(sky as SkyDirector).time_of_day = t
-			(sky as SkyDirector).spin = SkyDirector.spin_for_local_time(t, pad.origin)
+			(sky as SkyDirector).spin = (sky as SkyDirector).phase_for(t, pad.origin)
 			(sky as SkyDirector).frozen = true
 		await DevHooks.wait_wall_for(3.0)
 	var looks: Array = [["rocket", pad * Vector3(4.5, 0, 3.0), pad.origin],

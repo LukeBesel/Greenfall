@@ -1,13 +1,17 @@
 class_name CodexScreen
 extends CanvasLayer
-## Codex (K / pause menu): four tabs.
+## Codex (K / pause menu).
 ##   Codex        entries for junk, plants, robots, memory shards and landmarks you have found
 ##   Achievements every achievement with progress
 ##   Stats        lifetime stats
 ##   Curiosities  every easter egg: a silhouette and a hint until found, then its story
+##   Collection   keepsakes, trinkets and Museum progress
+##   Artists      music and credits
 ## Slate glass panel, amber accent; tabs switch with Q/E or the shoulder buttons; tweens in/out.
 
 signal closed
+
+const OrbitEmblem := preload("res://ui/orbit_emblem.gd")
 
 # l10n:begin
 const TABS: Array[Dictionary] = [
@@ -43,6 +47,7 @@ var _c_quote: Label
 var _c_reward: Label
 # Codex tab detail pane.
 var _d_icon: ResearchIcons.IconView
+var _d_mark: OrbitEmblem
 var _d_cat: Label
 var _d_name: Label
 var _d_desc: Label
@@ -182,10 +187,11 @@ func open_screen(tab: String = "") -> void:
 		_tween.kill()
 	_root.modulate.a = 0.0
 	_panel.pivot_offset = _panel.size * 0.5
-	_panel.scale = Vector2(0.97, 0.97)
+	_panel.scale = Vector2.ONE if Calm.still() else Vector2(0.97, 0.97)  # [a11y] Reduced motion: a fade, no zoom
 	_tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	_tween.tween_property(_root, "modulate:a", 1.0, 0.18)
-	_tween.tween_property(_panel, "scale", Vector2.ONE, 0.22)
+	if not Calm.still():
+		_tween.tween_property(_panel, "scale", Vector2.ONE, 0.22)
 
 
 func close_screen() -> void:
@@ -199,7 +205,8 @@ func close_screen() -> void:
 	_panel.pivot_offset = _panel.size * 0.5
 	_tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
 	_tween.tween_property(_root, "modulate:a", 0.0, 0.14)
-	_tween.tween_property(_panel, "scale", Vector2(0.97, 0.97), 0.14)
+	if not Calm.still():  # [a11y] Reduced motion: a fade, no zoom
+		_tween.tween_property(_panel, "scale", Vector2(0.97, 0.97), 0.14)
 	_tween.chain().tween_callback(func() -> void:
 		if not is_open:
 			_root.visible = false)
@@ -237,8 +244,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _build_tab() -> void:
 	for c: Node in _body.get_children():
-		_body.remove_child(c)
-		c.queue_free()
+		# A tab can change before the next frame. Discard its controls and
+		# deferred focus requests together, including a whole collection grid.
+		c.free()
 	for id: String in _tab_buttons:
 		var b: Button = _tab_buttons[id]
 		var on: bool = id == _tab
@@ -247,9 +255,9 @@ func _build_tab() -> void:
 	# [ui5] One counter, for the tab you're on (four on one line wrapped and restated the tabs).
 	match _tab:
 		"curiosities":
-			_summary.text = tr("%d / %d curiosities") % [Codex.curiosities_found(), Codex.egg_defs().size()]
+			_summary.text = tr("%d / %d curiosities") % [Codex.curiosities_found(), Codex.curiosities_total()]
 		"collection":
-			_summary.text = tr("%d / %d collectibles") % [Collection.count(), Collection.total()]
+			_summary.text = tr("%d / %d complete") % [Museum.filled(), Museum.exhibits().size()]
 		"achievements":
 			_summary.text = tr("%d / %d achievements") % [Achievements.shown_unlocked_count(), Achievements.shown_defs().size()]
 		"codex":
@@ -271,7 +279,16 @@ func _build_tab() -> void:
 		"artists":
 			first = CodexArtists.build(_body)  # [tunes]
 	if first:
-		first.call_deferred("grab_focus")
+		_focus_first = first
+		_focus_tab.call_deferred()
+
+
+var _focus_first: Control
+
+
+func _focus_tab() -> void:
+	if is_open and is_instance_valid(_focus_first) and _focus_first.is_visible_in_tree():
+		_focus_first.grab_focus()
 
 
 func _scroll() -> ScrollContainer:
@@ -331,6 +348,11 @@ func _build_codex() -> Control:
 	det.add_child(_scroll_wrap(dv))  # [v6screens] scrolls on a short screen
 	_d_icon = ResearchIcons.IconView.new("book", 72, UITheme.GOLD)
 	dv.add_child(_d_icon)
+	_d_mark = OrbitEmblem.new()
+	_d_mark.keepsake = true
+	_d_mark.custom_minimum_size = Vector2(0, 72)
+	_d_mark.visible = false
+	dv.add_child(_d_mark)
 	_d_cat = UITheme.label("", 12, UITheme.MUTED)
 	dv.add_child(_d_cat)
 	_d_name = UITheme.label("", 24, Color.WHITE)
@@ -373,6 +395,12 @@ func _show_entry(e: Dictionary) -> void:
 	for cat: Dictionary in Codex.categories():
 		if cat["id"] == e["cat"]:
 			icon = str(cat.get("icon", "book"))
+	var log_id := str(e.get("id", "")) if got and e["cat"] == "homeward" else ""
+	_d_mark.visible = log_id == Homeward.ORBIT_LOG or log_id == Homeward.GREEN_LOG
+	_d_icon.visible = not _d_mark.visible
+	if _d_mark.visible:
+		_d_mark.restored = log_id == Homeward.GREEN_LOG
+		_d_mark.queue_redraw()
 	_d_icon.kind = icon if got else "lock"
 	_d_icon.color = col if got else UITheme.MUTED
 	_d_icon.queue_redraw()
@@ -387,6 +415,10 @@ func _show_entry(e: Dictionary) -> void:
 		var extra: String = ""
 		if e["cat"] == "junk":
 			extra = tr("\n\nCleared so far: %s") % _kg(Codex.junk_kg(str(e["id"])))
+		elif e["cat"] == "homeward" and str(e["id"]).ends_with("_arrive"):
+			var k := Homeward.planet_index(str(e["id"]).trim_suffix("_arrive"))
+			if k > 0:
+				extra = "\n\n" + WorldBanner.planet_notes(k)
 		_d_desc.text = tr(str(e["desc"])) + extra
 	else:
 		_d_desc.text = "Hint: " + tr(str(e["hint"]))
@@ -450,6 +482,7 @@ func _build_curiosities() -> Control:
 	_c_icon = UITheme.label("?", 64, UITheme.MUTED)
 	dv.add_child(_c_icon)
 	_c_where = UITheme.label("", 12, CURIO_COLOR)
+	_c_where.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	dv.add_child(_c_where)
 	_c_name = UITheme.label("", 24, Color.WHITE)
 	_c_name.autowrap_mode = TextServer.AUTOWRAP_WORD
@@ -508,7 +541,7 @@ func _show_curio(c: Dictionary) -> void:
 		_c_quote.text = "\u201c%s\u201d" % tr(str(c["toast"])) if str(c["toast"]) != "" else ""
 		_c_reward.text = tr("Found  ·  %s") % tr(str(c["reward"]))
 	else:
-		_c_text.text = "Hint: " + tr(str(c["hint"]))
+		_c_text.text = tr("Hint: %s") % tr(str(c["hint"]))
 		_c_quote.text = (tr("Parts found: %d / %d") % [int(c["parts_seen"]), int(c["parts"])]) if int(c["parts"]) > 1 else ""
 		_c_reward.text = tr("Reward: a small surprise")
 	_c_text.add_theme_color_override("font_color", UITheme.CREAM if got else UITheme.MUTED)
@@ -532,13 +565,14 @@ func _build_collection() -> Control:
 	head.add_theme_constant_override("separation", 8)
 	list.add_child(head)
 	head.add_child(ResearchIcons.IconView.new("star", 26, COLLECT_COLOR))
-	head.add_child(UITheme.label(tr("COLLECTION"), 15, COLLECT_COLOR))
-	head.add_child(UITheme.label(tr("%d / %d found") % [Collection.count(), Collection.total()], 13, UITheme.MUTED))
+	head.add_child(UITheme.label(tr("Museum").to_upper(), 15, COLLECT_COLOR))
+	head.add_child(UITheme.label(tr("%d / %d complete") % [Museum.filled(), Museum.exhibits().size()], 13, UITheme.MUTED))
 	var bar := ProgressBar.new()
 	bar.show_percentage = false
-	bar.max_value = maxf(Collection.total(), 1)
-	bar.value = Collection.count()
-	bar.custom_minimum_size = Vector2(160, 6)
+	bar.max_value = maxf(Museum.exhibits().size(), 1)
+	bar.value = Museum.filled()
+	bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bar.custom_minimum_size = Vector2(48, 6)
 	bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	head.add_child(bar)
 	var first: Control = _build_museum_list(list)  # [eggs2] Lumi's collection (every collectible, all planets)
@@ -585,6 +619,7 @@ func _build_collection() -> Control:
 	_c_icon = UITheme.label("?", 64, UITheme.MUTED)
 	dv.add_child(_c_icon)
 	_c_where = UITheme.label("", 12, COLLECT_COLOR)
+	_c_where.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	dv.add_child(_c_where)
 	_c_name = UITheme.label("", 24, Color.WHITE)
 	_c_name.autowrap_mode = TextServer.AUTOWRAP_WORD
@@ -598,7 +633,7 @@ func _build_collection() -> Control:
 	_c_reward.custom_minimum_size = Vector2(280, 0)
 	dv.add_child(_c_reward)
 	if not Museum.exhibits().is_empty():  # [eggs2]
-		_show_exhibit(Museum.exhibits()[0])
+		_show_exhibit(first.get_meta("exhibit") if first and first.has_meta("exhibit") else Museum.exhibits()[0])
 	else:
 		if pick.is_empty() and not Collection.defs().is_empty():
 			pick = Collection.defs()[0]
@@ -614,30 +649,37 @@ func _build_museum_list(list: VBoxContainer) -> Control:
 	# open is not listed (it was a "? ? ?" row nobody could ever fill), and the count is of what
 	# is listed.
 	var xs: Array = []
-	var filled: int = 0
 	for x0: Dictionary in Museum.exhibits():
 		var k: int = Homeward.planet_index(str(x0.get("planet", "")))
 		if k >= 0 and not Homeward.planet_open(k):
 			continue
 		xs.append(x0)
-		if Museum.is_full(x0):
-			filled += 1
 	if xs.is_empty():
 		return null
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 8)
 	list.add_child(head)
-	head.add_child(UITheme.label(tr("LUMI'S COLLECTION"), 15, COLLECT_COLOR))
-	head.add_child(UITheme.label(tr("%d / %d complete") % [filled, xs.size()], 13, UITheme.MUTED))
+	head.add_child(UITheme.label(tr("Treasures").to_upper(), 15, COLLECT_COLOR))
+	var treasures := xs.filter(func(x: Dictionary) -> bool: return x.get("kind") == "treasure")
+	var found := treasures.filter(func(x: Dictionary) -> bool: return Museum.is_full(x)).size()
+	head.add_child(UITheme.label(tr("%d / %d found") % [found, treasures.size()], 13, UITheme.MUTED))
 	var flow := HFlowContainer.new()
 	flow.add_theme_constant_override("h_separation", 8)
 	flow.add_theme_constant_override("v_separation", 8)
 	list.add_child(flow)
 	var first: Control = null
-	for x: Dictionary in xs:
+	var other := xs.filter(func(e: Dictionary) -> bool: return e.get("kind") != "treasure")
+	for x: Dictionary in treasures + other:
+		if not other.is_empty() and x == other[0]:
+			list.add_child(UITheme.label(tr("LUMI'S COLLECTION"), 15, COLLECT_COLOR))
+			flow = HFlowContainer.new()
+			flow.add_theme_constant_override("h_separation", 8)
+			flow.add_theme_constant_override("v_separation", 8)
+			list.add_child(flow)
 		var p: Vector2i = Museum.progress(x)
 		var got: bool = p.x > 0
 		var b := Button.new()
+		b.set_meta("exhibit", x)
 		b.custom_minimum_size = Vector2(236, 48)
 		b.clip_text = true
 		var col: Color = Color.html(str(x.get("color", ""))) if str(x.get("color", "")) != "" else COLLECT_COLOR
@@ -652,8 +694,14 @@ func _build_museum_list(list: VBoxContainer) -> Control:
 		b.add_child(hb)
 		hb.add_child(CollectIcon.new(str(x.get("shape", "dot")), got, col, 34.0))
 		var name_: String = tr(str(x["name"])) if got else "? ? ?"
+		if not got and x.get("kind") == "treasure":
+			var where := str(x["planet"])
+			if where == "verdance" or Homeward.discovered(Homeward.planet_index(where)):
+				name_ = "?   " + TreasureShelf.base_label(where, int(x["site"]), str(x["id"]))
 		var cnt: String = ("  %d / %d" % [p.x, p.y]) if p.y > 1 else ("  ✓" if got else "")
 		var l: Label = UITheme.label(name_ + cnt, 14, UITheme.CREAM if got else Color(UITheme.MUTED, 0.8))
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		hb.add_child(l)
@@ -666,7 +714,7 @@ func _build_museum_list(list: VBoxContainer) -> Control:
 		flow.add_child(b)
 		if first == null:
 			first = b
-	list.add_child(UITheme.label(tr("TRINKETS AND CURIOS"), 13, UITheme.MUTED))
+	list.add_child(UITheme.label(tr("TRINKETS AND CURIOS") + "   %d / %d" % [Collection.count(), Collection.total()], 13, UITheme.MUTED))
 	return first
 
 
@@ -683,12 +731,19 @@ func _show_exhibit(x: Dictionary) -> void:  # [eggs2]
 	_c_where.text = (tr("EVERY PLANET") if planet == "all" else tr(planet.capitalize()).to_upper()) + ("   ·   %d / %d" % [p.x, p.y] if p.y > 1 else "")
 	_c_name.text = tr(str(x["name"])) if got else tr("Not found yet")
 	if p.x >= p.y:
-		_c_text.text = tr("In Lumi's collection. It has a plinth in the Museum.") if Museum.built() or not OnePlanet.on() else tr("In Lumi's collection.")
+		_c_text.text = tr(str(x["note"])) if x.has("note") else tr("In Lumi's collection.")
 	else:
 		_c_text.text = tr("Hint: %s") % tr(Museum.hint(x)) if Museum.hint(x) != "" else ""
+	if planet != "all" and planet != "verdance" and not got and not Homeward.discovered(Homeward.planet_index(planet)):
+		_c_where.text = "? ? ?"
+		_c_text.text = tr("Keep exploring.")
+	elif x.get("kind") == "treasure":
+		_c_where.text += "   ·   " + TreasureShelf.base_label(planet, int(x["site"]), str(x["id"]))
 	_c_text.add_theme_color_override("font_color", UITheme.CREAM if got else UITheme.MUTED)
-	# [one planet] The Museum stands at Cradle Returns, which this release does not reach: no promise of it.
-	_c_reward.text = tr("The Museum: built") if Museum.built() else ("" if OnePlanet.on() else tr("The Museum is built at Cradle Returns, near the end of the journey."))
+	if Museum.built() or GameState.flags.get("museum_established", false):
+		_c_reward.text = tr("The Museum: built") + "   ·   " + tr("Landing Yard")
+	else:
+		_c_reward.text = "" if OnePlanet.on() else tr("Build the Museum at Landing Yard when Verdance is ready for departure.")
 
 
 func _show_trinket(t: Dictionary) -> void:
@@ -853,7 +908,7 @@ func _build_stats() -> Control:
 		[UITheme.MUTED, tr("Lumpy bales"), _int(st.get("lumpy_cubes", 0))],
 		[UITheme.GOLD, tr("Bales cashed in"), _int(st.get("cubes_cashed", 0))],
 		# TRANSLATORS: a stat line; {money} is the planet's money by name (Cubes, Glass, Salt, Ice, Ingots).
-		[UITheme.GOLD, tr("{money} earned").format({"money": Currencies.local_name()}), Settings.fmt(BigNum.from_serialized(st.get("cubes_earned_total", [0.0, 0])))],  # [planets-money]
+		[UITheme.GOLD, tr("{money} earned").format({"money": Currencies.local_name()}), Currencies.have_text(BigNum.from_serialized(st.get("cubes_earned_total", [0.0, 0])).to_float())],  # [planets-money]
 	])
 	_stat_card(grid, tr("Growing"), "", [
 		[UITheme.GREEN, tr("Plants grown") if AutoGrow.on() else tr("Seeds planted"), _int(st.get("plants_sprouted" if AutoGrow.on() else "plants_planted", 0))],  # [v13goals]
@@ -871,10 +926,12 @@ func _build_stats() -> Control:
 		[Color(0.83, 0.61, 1.0), tr("Codex entries"), "%d / %d" % [Codex.count(), Codex.total()]],
 		[UITheme.MUTED, tr("Time played"), _time(float(st.get("time_played", 0.0)))],
 	])
+	var projects := Research.shown_counts()
 	_stat_card(grid, tr("Progress"), "", [
 		[UITheme.GOLD, tr("Upgrades bought"), _int(st.get("upgrades_bought", 0))],
 		[Color(0.45, 0.8, 1.0), tr("Field notes logged"), _int(st.get("data_earned", 0))],
-		[Color(0.45, 0.8, 1.0), tr("Research done"), "%d / %d" % [Research.finished_count() if not OnePlanet.on() else Research.shown_done(), Research.shown_ids().size()]],
+		[Color(0.45, 0.8, 1.0), tr("Projects known"), "%d / %d" % [projects.x, projects.y]],
+		[Color(0.45, 0.8, 1.0), tr("Paid projects finished"), _int(Research.finished_count())],
 		[UITheme.GOLD, tr("Achievements"), "%d / %d" % [Achievements.shown_unlocked_count(), Achievements.shown_defs().size()]],
 		[UITheme.CREAM, tr("Best base level"), str(Achievements.best_hub_level())],
 	])

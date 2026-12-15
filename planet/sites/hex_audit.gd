@@ -6,6 +6,8 @@ extends Node
 ## data/start_area.json "radius_m"), and with --hex-audit-hubs every other hub pad's too, it
 ## lays the hex's pieces, then pretends Lumi takes every piece the starter tools can take
 ## (HexLeftovers.why: Lift Strength 0, reachable dry ground, not under or inside a collider).
+## --hex-audit-lift=0|1|2 tests larger junk beyond the small-only starter area without masking
+## a misplaced heavy piece in a starter hex.
 ## A land hex is STUCK when what is left then is over the clear threshold's 5% (it would lean on
 ## the leftover rule, SphereField.leftover_from, or never clear). Lake hexes are listed (they wait
 ## for Hover Jets) but don't fail. It also lists big things in the start area
@@ -165,7 +167,8 @@ func report() -> Array:
 	# [v9c] Far stations: judged with the Lift a player has there (--hex-audit-lift=L, default the
 	# game's own), not the start area's Lift 0 rule, and each pad must have the station's count of
 	# finishable land hexes (HubPlan chain "clean") within --hex-audit-hub-r m (default 100).
-	var far_lift: int = int(DevHooks.get_f("hex-audit-lift", float(Pace.lift_class())))
+	var far_lift := clampi(int(DevHooks.get_f("hex-audit-lift", float(Pace.lift_class()))), Pace.SIZE_SMALL, Pace.SIZE_LARGE)
+	var outer_lift := clampi(int(DevHooks.get_f("hex-audit-lift", 0)), Pace.SIZE_SMALL, Pace.SIZE_LARGE)
 	var hub_r: float = DevHooks.get_f("hex-audit-hub-r", 100.0)
 	var short: int = 0
 	for hi: int in hubs:
@@ -193,11 +196,11 @@ func report() -> Array:
 				for pid: int in mv[1]:
 					g.junk_view.hide_piece(pid)
 			var tidy: StartJunkTidy = so.get_node_or_null("StartJunkTidy") as StartJunkTidy
-			if tidy and hi == 0 and not DevHooks.has("hex-audit-raw"):  # as the start area's tidy does once a cell is laid
+			if tidy and tidy.covers(c) and not DevHooks.has("hex-audit-raw"):  # StartJunkTidy._on_laid
 				tidy.tidy_cell(c)
 			var lake: bool = f.hex_water[c] == 1
 			n_hex += 1
-			var r: Dictionary = audit_hex(hl, c, hi == 0, inv)
+			var r: Dictionary = audit_hex(hl, c, hi == 0, inv, outer_lift)
 			var lp: Vector3 = inv * g.terrain.ground(g.grid.centers[c])
 			var ok: bool = float(r["after"]) <= 1.0 - f.clean_threshold + 0.0005
 			if lake:
@@ -209,7 +212,8 @@ func report() -> Array:
 				for k: String in r["why"]:
 					why.append("%s %.1f%%" % [k, 100.0 * float(r["why"][k]) / maxf(f.hex_total[c], 0.001)])
 				var tag: String = " LAKE" if lake else ("" if ok else " STUCK")
-				if not ok and not lake and 1.0 - float(r["after"]) >= f.leftover_from:
+				var needs_lift: bool = not f.small_only.has(c) and r["why"].has("big")
+				if not ok and not lake and not needs_lift and 1.0 - float(r["after"]) >= f.leftover_from:
 					tag += " (the leftover rule would sweep it)"
 				lines.append("[hexaudit] hub%d hex %d at (%.0f, %.0f) d=%.0fm: pieces %d, takeable %d, now %.1f%%, left after %.1f%% (needs <= %.0f%%)%s %s" % [
 					hi, c, lp.x, lp.z, Vector2(lp.x, lp.z).length(), r["pieces"], r["take"], 100.0 * f.removed_fraction(c), 100.0 * float(r["after"]),
@@ -303,8 +307,9 @@ static func far_hub(hl: HexLeftovers, g: OrbitPlanet, f: SphereField, hi: int, c
 
 
 ## What Lumi with the starter tools can take of hex c, and what would be left (a fraction of its total).
-func audit_hex(hl: HexLeftovers, c: int, phys: bool, inv: Transform3D) -> Dictionary:
+func audit_hex(hl: HexLeftovers, c: int, phys: bool, inv: Transform3D, outer_lift: int = Pace.SIZE_SMALL) -> Dictionary:
 	var f: SphereField = hl.field
+	var lift := Pace.SIZE_SMALL if f.small_only.has(c) else outer_lift
 	var why: Dictionary = {}
 	var take: int = 0
 	var n: int = 0
@@ -318,7 +323,7 @@ func audit_hex(hl: HexLeftovers, c: int, phys: bool, inv: Transform3D) -> Dictio
 		n += 1
 		alive_vol += f.piece_vol[pid]
 		hl.last_hit = ""
-		var k: String = hl.why(pid, true, phys)
+		var k: String = hl.why(pid, true, phys, lift)
 		if k == "":
 			take += 1
 			continue

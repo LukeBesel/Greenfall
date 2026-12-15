@@ -79,3 +79,158 @@ func test_state_texture_carries_lake_murk() -> void:
 	_cells.junk[c] = 0.8
 	_cells.refresh_all()
 	assert_almost_eq(_cells.image.get_pixel(c % SphereCells.TEX_W, c / SphereCells.TEX_W).r, 0.8, 0.01, "a lake cell's junk is in the red channel")
+
+
+func _water_life(river: Dictionary = {}) -> WaterLife:
+	var sw := _water()
+	sw.cells = SphereCells.new(_grid.cell_count())
+	for c: int in _lake:
+		sw.cells.state[c] = 5
+		sw.cells.junk[c] = 0.65
+	var globe := OrbitPlanet.new()
+	autofree(globe)
+	globe.bellford = river
+	var life := WaterLife.new()
+	sw.add_child(life)
+	life.setup(sw, globe)
+	for c: int in _lake:
+		life.add_cell(c)
+	return life
+
+
+func test_a_sweep_opens_only_the_reeds_rooted_on_that_bank() -> void:
+	var life := _water_life()
+	var count := life.piece_counts()
+	assert_gt(count[0], 0)
+	assert_eq(count[1], 0)
+	assert_gt(life._banks.size(), 1)
+	var bank: int = life._banks.keys()[0]
+	life.cells.set_junk(bank, 0.2)
+	life._process(3.0)
+	assert_eq(life.piece_counts(), count)
+	life.cells.set_junk(bank, 0.0)
+	life._process(0.8)
+	var shoots: int = 0
+	for c: int in _lake:
+		for pc: WaterLife.Piece in life._cell[c]:
+			if pc.bank == bank:
+				shoots += 1
+				assert_eq(pc.kind, WaterLife.REED)
+				assert_between(pc.p, 0.1, 0.9, "sprouting while Lumi is passing")
+			elif pc.thr < 0.0:
+				assert_eq(pc.p, 0.0, "the opposite edge and the lilies wait")
+	life._process(2.0)
+	assert_gt(shoots, 0)
+	assert_eq(life.piece_counts(), PackedInt32Array([count[0], shoots, 0]))
+	assert_eq(life.water.fish_count(), 0)
+	assert_true(life._active.is_empty())
+
+
+func test_reeds_survive_streaming_and_water_cleanup_keeps_the_second_reward() -> void:
+	var life := _water_life()
+	var bank: int = life._banks.keys()[0]
+	var layers := life._top.duplicate()
+	life.cells.set_junk(bank, 0.0)
+	life._process(2.0)
+	var count := life.piece_counts()
+	for c: int in _lake:
+		life.remove_cell(c)
+	assert_true(life._banks.is_empty())
+	life.cells.set_flag(bank, SphereCells.F_VISITED)
+	assert_true(life._active.is_empty(), "no stale water cells to animate")
+	for c: int in _lake:
+		life.add_cell(c)
+	assert_eq(life._top, layers, "same slots on return")
+	assert_eq(life.piece_counts(), count, "a cleared bank returns fully grown")
+	for c: int in _lake:
+		life.cells.set_junk(c, 0.0)
+	life._process(7.0)
+	assert_eq(life.piece_counts()[0], 0, "floating debris is gone now")
+	assert_gt(life.piece_counts()[1], count[1], "lilies and the rest of the shore return")
+	assert_eq(life.get_child_count(), WaterLife.KIND_COUNT, "no extra batches")
+	assert_lte(life._mm[WaterLife.REED].mesh.get_faces().size(), 40 * 3, "room for the extra west bank reeds")
+
+
+func test_the_site_border_can_grow_but_the_station_yard_stays_bare() -> void:
+	var life := _water_life()
+	var bank: int = life._banks.keys()[0]
+	var yard: int = life._banks.keys()[1]
+	for c: int in _lake:
+		life.remove_cell(c)
+	life.cells.set_flag(bank, SphereCells.F_SITE)
+	life.cells.set_flag(yard, SphereCells.F_SITE)
+	life.cells.set_flag(yard, SphereCells.F_HUB)
+	life.cells.set_junk(bank, 0.0)
+	life.cells.set_junk(yard, 0.0)
+	for c: int in _lake:
+		life.add_cell(c)
+	assert_true(life._banks.has(bank))
+	assert_false(life._banks.has(yard))
+	assert_gt(life.piece_counts()[1], 0)
+
+
+func test_bridge_filters_only_reeds_under_the_span() -> void:
+	var lake := _water_life()
+	var root: Vector3 = Vector3.ZERO
+	for c: int in _lake:
+		for pc: WaterLife.Piece in lake._cell[c]:
+			if pc.kind == WaterLife.REED:
+				root = pc.xf.origin
+				break
+	assert_ne(root, Vector3.ZERO)
+	var river := BellfordRiver.frame(root.normalized(), _terrain.R)
+	river.merge({"N": Vector2.RIGHT, "T": Vector2.DOWN, "bridge": {"a": -10.0, "b": 10.0}})
+	var bridge := _water_life(river)
+	assert_lt(bridge._top[WaterLife.REED], lake._top[WaterLife.REED])
+	assert_gt(bridge._top[WaterLife.REED], 0)
+	for k: int in WaterLife.KIND_COUNT:
+		if k != WaterLife.REED:
+			assert_eq(bridge._top[k], lake._top[k], "keeping the span clear leaves floating pieces in place")
+
+
+func test_a_settled_river_is_visible_on_the_first_frame_of_continue() -> void:
+	var globe: OrbitPlanet = autofree(OrbitPlanet.new())
+	globe.grid = _grid
+	globe.terrain = _terrain
+	var st: SphereStreamer = autofree(SphereStreamer.new())
+	globe.streamer = st
+	var first := PackedInt32Array([_lake[0], _lake[1], _lake[2]])
+	var saved := _cells.to_dict()
+	for after_load: bool in [false, true]:
+		globe.cells = SphereCells.new(_grid.cell_count()) if after_load else _cells
+		if after_load:
+			assert_true(globe.cells.apply_dict(saved))
+		# The landing finishes before the water and its signal listener exist.
+		st._near = first
+		var sw := SphereWater.new()
+		add_child(sw)
+		sw.setup_globe(globe)
+		var life := sw.get_node("WaterLife") as WaterLife
+		assert_eq(sw.count(), 3, "first frame on the bank")
+		assert_eq(life.count(), 3, "floating trash arrives with its water")
+		for c: int in first:
+			assert_true(sw._cell.has(c))
+		st.near_changed.emit(PackedInt32Array([_lake[3]]), PackedInt32Array([_lake[0]]))
+		assert_eq(sw.count(), 3, "moving one cell streams one replacement")
+		assert_true(sw._cell.has(_lake[3]))
+		assert_false(sw._cell.has(_lake[0]))
+		assert_eq(life.count(), 3)
+		sw.free()
+
+
+func test_loaded_water_follows_quality_without_rebuilding_the_lake() -> void:
+	var sw := _water()
+	var old_quality: int = Settings.quality
+	sw._apply_quality(Settings.Quality.HIGH)
+	sw._build(_lake[0])
+	var tile := sw._cell[_lake[0]] as MeshInstance3D
+	var material := tile.material_override as ShaderMaterial
+	for preset: int in [Settings.Quality.ULTRA, Settings.Quality.MEDIUM, Settings.Quality.LOW, Settings.Quality.HIGH]:
+		Settings.quality = preset
+		sw.sync_sky()
+		var path := "mirror_water" if preset >= Settings.Quality.HIGH else "sphere_water"
+		assert_eq(material.shader.resource_path, "res://planet/sites/" + path + ".gdshader")
+		assert_eq(material.get_shader_parameter("ripple_far"), SphereWater.RIPPLE_FAR[preset])
+		assert_same(tile, sw._cell[_lake[0]])
+		assert_same(material, tile.material_override)
+	Settings.quality = old_quality

@@ -6,7 +6,7 @@ extends Node
 ## beds and walled in by its posts (5-9% of the hex it stands on, on every seed tried), and a
 ## few inside or under street furniture (benches, bins, parked wrecks: up to 3.5%). So:
 ##   - the greenhouse's ground is kept clear of junk (YardKeepOut.add_clear_box) once it stands,
-##   - every start-area cell (SphereField.small_only) moves its pieces off any collider they lie
+##   - every start-area cell and its immediate neighbours move pieces off any collider they lie
 ##     under or inside (SphereField.relocate_blocked with HexLeftovers.covered), when its pieces
 ##     are laid and again once the yard has stood up, one cell a frame,
 ##   - the leftover rule (SphereField.leftover_check = HexLeftovers.findable) clears a hex 80%
@@ -18,6 +18,7 @@ var so: SliceOrbit
 var hl: HexLeftovers
 var _q: Array[int] = []
 var _queued: Dictionary = {}
+var _coverage: Dictionary = {}
 var _ready_to_run: bool = false
 var tidied: int = 0  # pieces moved off colliders (for checks)
 var worst_ms: float = 0.0  # the longest tidy_cell (one cell's collider tests)
@@ -45,15 +46,37 @@ func start(fs: FirstSeed) -> void:
 		var gx: Transform3D = fs.global_transform * Transform3D(Basis.IDENTITY, FirstSeed.GREENHOUSE_POS)
 		var half: Vector2 = StartArea.greenhouse_half()
 		ko.add_clear_box(Transform3D(gx.basis.orthonormalized(), gx.origin), half)
-	f.after_lay = func(c: int) -> void:
-		if f.small_only.has(c):
-			_queue(c)
-	for c: int in f.small_only:
+	# A closure capturing f here keeps the field, its grid and the planet
+	# state texture alive after the world is unloaded. Bind the node instead.
+	_coverage = coverage(f)
+	f.after_lay = _on_laid
+	for c: int in _coverage:
 		if f.materialized[c] == 1:
 			_queue(c)
 	_ready_to_run = true
 	if DevHooks.has("hex-audit"):
 		print("[hexheal] tidy started: %d cells queued" % _q.size())
+
+
+## The yard furniture crosses the 50 m boundary. An outer cell can own
+## bottles inside that boundary even though its centre lies beyond it.
+## Include just the adjoining ring without changing the actual Lift rule.
+static func coverage(f: SphereField) -> Dictionary:
+	var cells := f.small_only.duplicate()
+	for c: int in f.small_only:
+		for near: int in f.grid.neighbors(c):
+			if f.hex_water[near] == 0 and f.hex_hub[near] == 0:
+				cells[near] = true
+	return cells
+
+
+func covers(c: int) -> bool:
+	return _coverage.has(c)
+
+
+func _on_laid(c: int) -> void:
+	if covers(c):
+		_queue(c)
 
 
 func _queue(c: int) -> void:

@@ -10,7 +10,7 @@ extends Node3D
 ## moment (chime, whoosh, a little shake, Wren's line) and stocks it.
 
 const BELOW_LAND: float = 0.25  # [v1world] was 0.12: the chunk bank (sphere_chunk_job._wetness) crosses this inside the cell
-const RIPPLE_FAR: Array[float] = [60.0, 250.0, 400.0, 400.0]  # [v5load] metres, Low .. Ultra (sphere_water.gdshader)
+const RIPPLE_FAR: Array[float] = [100.0, 250.0, 400.0, 400.0]  # [v5load] metres, Low .. Ultra (sphere_water.gdshader)
 const FISH_PER_CELL: int = 3
 const FISH_SPREAD: float = 5.0  # jump starts within this far of the cell centre (10 m cells)
 
@@ -18,6 +18,7 @@ var grid: SphereGrid
 var terrain: SphereTerrain
 var cells: SphereCells
 var _mat: ShaderMaterial
+var _quality: int = -1
 var _cell: Dictionary = {}  # cell -> MeshInstance3D
 var world: Node  # the slice (its wren speaks the lake line)
 var _fish: Array[Dictionary] = []  # {node, cell, lake, speed, phase, a, b, splashed}; a/b in the lake's frame
@@ -30,18 +31,14 @@ func setup_globe(g: Node) -> void:
 	terrain = g.get("terrain")
 	cells = g.get("cells")
 	_mat = ShaderMaterial.new()
-	_mat.shader = preload("res://planet/sites/sphere_water.gdshader")
-	# [v5load] A cheaper far path on Low and Medium; --water-ripple-far=M overrides (A/B: 100000 = every wave everywhere).
-	_mat.set_shader_parameter("ripple_far", DevHooks.get_f("water-ripple-far", RIPPLE_FAR[clampi(Settings.quality, 0, 3)]))
+	_apply_quality(Settings.quality)
 	globe_ref = g  # [v4world] its streamer's ground materials get the sky too (far water)
 	var st: SphereStreamer = g.get("streamer")
 	if st:
 		st.near_changed.connect(_on_near)
-		var near: Array[int] = []
-		for c: int in cells.n:
-			if cells.has_flag(c, SphereCells.F_NEAR):
-				near.append(c)
-		_on_near(PackedInt32Array(near), PackedInt32Array())
+		# The streamer may have settled before a landing or Continue. New
+		# rings arrive by signal, but the current one is already available.
+		_on_near(st.near_cells(), PackedInt32Array())
 	cells.cell_changed.connect(func(c: int) -> void:
 		if _cell.has(c):
 			_tint(c))
@@ -179,9 +176,23 @@ func _sky_tick(delta: float) -> void:
 	sync_sky()
 
 
+## The two lower presets never request a screen or depth copy. All cells
+## share one material, so an automatic step down also updates a settled lake.
+func _apply_quality(preset: int) -> void:
+	_quality = clampi(preset, 0, RIPPLE_FAR.size() - 1)
+	var surface: Shader = preload("res://planet/sites/sphere_water.gdshader")
+	if _quality >= Settings.Quality.HIGH:
+		surface = preload("res://planet/sites/mirror_water.gdshader")
+	if _mat.shader != surface:
+		_mat.shader = surface
+	_mat.set_shader_parameter("ripple_far", DevHooks.get_f("water-ripple-far", RIPPLE_FAR[_quality]))
+
+
 func sync_sky() -> void:
 	if not is_inside_tree():
 		return
+	if _quality >= 0 and _quality != Settings.quality:
+		_apply_quality(Settings.quality)
 	var env: Environment = get_viewport().world_3d.environment if get_viewport() and get_viewport().world_3d else null
 	var sm: ShaderMaterial = env.sky.sky_material as ShaderMaterial if env and env.sky else null
 	var mats: Array[ShaderMaterial] = [_mat]
@@ -194,11 +205,39 @@ func sync_sky() -> void:
 					streamer_mats.append(m)
 	mats.append_array(streamer_mats)
 	var p: Dictionary = sky_params(sm, get_viewport().get_camera_3d())
+	_sync_streets(p)
 	for m: ShaderMaterial in mats:
 		if m == null:
 			continue
 		for k2: String in p:
 			m.set_shader_parameter(k2, p[k2])
+
+
+## Reuse the river's five-Hz sky update for the registered street surfaces.
+## Three vectors per material, independent of road length or slab count.
+static func _sync_streets(p: Dictionary) -> void:
+	if p.is_empty():
+		return
+	var hor: Vector3 = p["sky_hor"]
+	var zen: Vector3 = p["sky_zen"]
+	var sun: Vector3 = p["sun_dir"]
+	var horizon := Color(hor.x, hor.y, hor.z, p["sky_low"])
+	var zenith := Color(zen.x, zen.y, zen.z, p["sky_day"])
+	var direction := Vector4(sun.x, sun.y, sun.z, p["sun_vis"])
+	var surfaces := OutpostPad.loaded_decks()
+	# Glazing uses the same sky as the pavement across all repair states.
+	if BuildingDetail._mat:
+		surfaces.append(BuildingDetail._mat)
+	surfaces.append_array(TownOutskirts.loaded_materials())
+	for road: ShaderMaterial in CleanTrail.extra_mats:
+		if road.shader and road.shader.resource_path == TownRoad.SHADER:
+			if road.has_meta("has_roofs"):
+				road.set_shader_parameter("mirror_roofs", Settings.quality >= Settings.Quality.HIGH)
+			surfaces.append(road)
+	for surface: ShaderMaterial in surfaces:
+		surface.set_shader_parameter("pavement_horizon", horizon)
+		surface.set_shader_parameter("pavement_zenith", zenith)
+		surface.set_shader_parameter("pavement_sun", direction)
 
 
 var streamer_mats: Array[ShaderMaterial] = []
@@ -233,6 +272,12 @@ static func sky_params(sm: ShaderMaterial, cam: Camera3D) -> Dictionary:
 	var low1: float = (1.0 - smoothstep(0.0, 0.35, absf(s1e))) * smoothstep(-0.2, 0.0, s1e) * day
 	zen = zen.lerp(Color(zen.r * 0.62 + 0.05, zen.g * 0.66 + 0.04, zen.b * 0.78 + 0.04), low1 * 0.75)
 	hor = hor.lerp(_c(gv.call("dusk", Color(1.0, 0.52, 0.26))).lerp(Color(1.0, 0.86, 0.7), 0.55), low1 * 0.6)
+	# The harbour's sheltered horizon warms below a cool blue cloud bank.
+	# The same cover that veils the disc also dims its glint on the ground.
+	var clear: float = (1.0 - float(gv.call("storm", 0.0))) * (1.0 - float(gv.call("rain", 0.0)))
+	var harbour: float = float(gv.call("harbour_sky", 0.0)) * clear * low1
+	hor = hor.lerp(Color(1.0, 0.63, 0.49), 0.35 * harbour)
+	zen = zen.lerp(Color(0.22, 0.33, 0.62), 0.38 * harbour)
 	out["sky_low"] = low1
 	out["sky_zen"] = Vector3(zen.r, zen.g, zen.b)
 	out["sky_hor"] = Vector3(hor.r, hor.g, hor.b)
@@ -243,7 +288,7 @@ static func sky_params(sm: ShaderMaterial, cam: Camera3D) -> Dictionary:
 	out["moon_dir"] = md.normalized()
 	out["moon_vis"] = smoothstep(-0.02, 0.1, md.normalized().dot(up)) * (1.0 - day)
 	out["sun_dir"] = s1.normalized()
-	out["sun_vis"] = smoothstep(-0.03, 0.12, s1.normalized().dot(up))
+	out["sun_vis"] = smoothstep(-0.03, 0.12, s1.normalized().dot(up)) * clear
 	var warm: float = 1.0 - smoothstep(0.05, 0.4, s1.normalized().dot(up))  # low sun: a warmer glint
 	out["sun_col"] = Vector3(1.0, 0.95, 0.85).lerp(Vector3(1.0, 0.62, 0.32), warm)
 	return out
@@ -372,7 +417,7 @@ func _on_clean(hid: int, _pos: Vector3, _bonus: BigNum) -> void:
 		Audio.play("whoosh", 0.4, -10.0)
 	var wren: Variant = world.get("wren") if world else null
 	if wren is Wren and Once.take("wren_lake_clear"):  # [v4calm] item 45: once per save, not per lake hex
-		(wren as Wren).line_started.emit(tr("The water... I can see the bottom. Lumi, there's something moving down there."), 1)
+		(wren as Wren).line_started.emit(tr("Clear to the bottom. Lumi, something is moving down there."), 1)
 	if not _fish.any(func(f: Dictionary) -> bool: return int(f["cell"]) == hid):
 		_stock_fish(hid)
 

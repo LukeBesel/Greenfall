@@ -9,8 +9,10 @@ var patch: Node3D
 var field: HexField
 var target: int = -1
 var strength: float = 0.0  # 0..1 signal strength
+var identified: bool = false  # close enough to show rarity and distance
 var digging: float = 0.0
 
+var _dig_tween: Tween
 var _cfg: Dictionary
 var _beep_timer: float = 0.0
 var _sound_t: float = 0.0  # [v2feel] time to the next audible beep
@@ -41,6 +43,7 @@ func _process(delta: float) -> void:
 		(model as PatchModel).set_beacon(_flash)
 	if digging > 0.0:
 		return
+	identified = false
 	if not active():  # [onboard] quiet during the restart checklist: one new thing at a time
 		target = -1
 		strength = 0.0
@@ -71,8 +74,9 @@ func _process(delta: float) -> void:
 	_sound_t = maxf(0.0, _sound_t - delta)
 	var rar: Dictionary = Economy.rarity(field.part_rarity[target])
 	var text: String = ""
-	var col := Color(1, 0.3, 0.25)
-	if d < 4.0:
+	var col := Color(0.55, 0.9, 1.0)
+	identified = d < 4.0
+	if identified:
 		# [onboard] "BURIED PART" says what the signal is (it read "SIGNAL 62%", unexplained).
 		text = tr("BURIED PART  %s  ·  %.1f m") % [tr(str(rar.get("name", "?"))).to_upper(), d]
 		col = UITheme.rarity_color(field.part_rarity[target])
@@ -91,10 +95,27 @@ static func active() -> bool:
 	return int(GameState.flags.get("tutorial_step", 0)) >= Tutorial.STEPS.size() or DevHooks.has("detector-on")
 
 
+## A reading worth calling out in the default HUD. Carrying or reaching
+## for a bale takes priority over digging on the same interaction button.
+static func strong_signal(p: Patch) -> bool:
+	if p == null or not p.carried.is_empty() or p.prompt == "pick_up" or not active():
+		return false
+	var det := p.detector
+	return det != null and det.field != null and det.strength >= 0.5 and det.digging <= 0.0 \
+		and det.target >= 0 and det.target < det.field.part_found.size() and det.field.part_found[det.target] == 0
+
+
 func can_dig() -> bool:
 	if target < 0 or digging > 0.0:
 		return false
 	return field.part_distance(target, patch.global_position) <= float(_cfg.get("dig_range", 1.4))  # [orbB]
+
+
+## The same clock drives the readout, the three taps and the actual find.
+func dig_progress() -> float:
+	if digging <= 0.0 or not _dig_tween or not _dig_tween.is_valid():
+		return 0.0
+	return clampf(_dig_tween.get_total_elapsed_time() / digging, 0.0, 1.0)
 
 
 ## Starts digging; calls back on_found(part_index) when done.
@@ -106,15 +127,19 @@ func dig(on_found: Callable) -> void:
 	var p: Vector3 = field.part_pos[idx]
 	Audio.play("dig", 1.0, -6.0)
 	var tw := create_tween()
+	_dig_tween = tw
 	for k: int in 3:
 		tw.tween_callback(func() -> void:
 			Vfx.burst("soil", p + Vector3(0, 0.05, 0), Color(0.42, 0.34, 0.27))
 			Audio.play("dig", randf_range(0.9, 1.1), -9.0)
-			if patch.model.has_method("shudder"):
+			if patch.model and patch.model.has_method("shudder"):
 				patch.model.shudder(0.15))
 		tw.tween_interval(digging / 3.0)
 	tw.tween_callback(func() -> void:
 		digging = 0.0
 		field.part_found[idx] = 1
 		target = -1
+		strength = 0.0
+		identified = false
+		readout_changed.emit("", Color.WHITE, 0.0)
 		on_found.call(idx))

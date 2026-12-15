@@ -1,5 +1,9 @@
 # Balance
 
+**December 12 update.** The current Verdance goal is 15% after 3½–5 hours of active play. Use the [latest timing runs](PACING.md#december-12-departure-and-return) and [Gantry Works builder costs](PACING.md#optional-bot-fabricator-at-gantry-works) for new tuning. The older simulations below used different unlocks and price assumptions. Human pacing still needs a timed playtest.
+
+## Historical simulations
+
 > **Read first.** Every time below is **bot time**: the autoplay bot (`tools/autoplay.gd`) playing at
 > `--time-scale=8`. A person is assumed to take **about twice as long** (reading, looking around,
 > getting lost, choosing). That factor is a guess, **not measured** with a real player. If the first

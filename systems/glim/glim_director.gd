@@ -16,23 +16,28 @@ extends Node
 ##   --glim-repair[=S]      [v4calm] the Repair Glim build is bought S game seconds in (default 4)
 ##   (--glim-cam frames the broken Glim on the pod while he isn't repaired)
 
+signal guide_spoke(text: String)
+
+const GuideVoice := preload("res://systems/glim/glim_guide.gd")
 const HOLD_OPEN_S: float = 0.45
 ## [v4calm] Owner item 43: Glim is a little helper bot who followed Lumi and clung to the pod in the
 ## fall. Until he's repaired (the workbench Build entry "Repair Glim", data/camp.json builds.glim)
 ## he hangs on the crashed pod, dark (STUCK_NAME, a broken GlimBot on the pod). Buying the repair
 ## sets flags.glim_repaired (the objective) and flags.glim_repair_pending; the moment itself plays
-## once no menu is open: sparks, he flickers awake, a happy chirp, WREN's line, and he floats over
+## once no menu is open: sparks, he flickers awake, a happy chirp, and he floats over
 ## to Lumi and follows from then on. He is no longer found in the junk or at dusk.
 const STUCK_NAME: String = "GlimStuck"
 const STUCK_GROUP: String = "glim_stuck"
 ## Pod-local: on the shell just right of the door (the door faces -Z), at chest height.
 const STUCK_POS := Vector3(0.80, 1.22, -0.47)
 const BUILD_ID: String = "glim"
+const HatArt := preload("res://systems/glim/glim_hats.gd")
 
 var world: Node
 var bot: GlimBot
 var scan: GlimScan
 var panel: GlimPanel
+var guide := GuideVoice.new()
 var _cooldown: float = 0.0
 var _auto_t: float = 0.0
 var _hold: float = -1.0
@@ -61,6 +66,7 @@ static func of(slice: Node) -> GlimDirector:
 func _setup() -> void:
 	Glim.st()  # normalise the saved state
 	_dev_hooks()
+	Glim.remember_designs()  # include the progress of saves from before wing designs
 	scan = GlimScan.new()
 	scan.name = "GlimScan"
 	scan.field = world.get("field") as HexField
@@ -73,6 +79,12 @@ func _setup() -> void:
 	panel.director = self
 	world.add_child(panel)
 	EventBus.junk_scooped.connect(_on_scooped)
+	EventBus.hex_cleaned.connect(_on_cleaned)
+	var goals := world.get("goals") as Goals
+	if goals:
+		goals.completed.connect(_on_goal)
+	Glim.hat_events.changed.connect(refresh)
+	Glim.hat_events.found_nearby.connect(_show_hat_find)
 	YardBuilds.events.built.connect(_on_yard_built)  # [v4calm]
 	if Glim.is_found():  # [v4calm] saves from before the repair build: he's already with Lumi
 		GameState.flags["glim_repaired"] = true
@@ -123,11 +135,11 @@ func _register_cosmetics() -> void:
 ## capture a freed director after a district change).
 static func register_cosmetics() -> void:
 	CosmeticTargets.register("glim", {
-		"name": "Glim",
+		"name": "Juno",
 		"order": 20,
 		"editor": GlimDirector.make_looks_editor,
-		"unlocked": Glim.is_found,
-		"hint": "Repair Glim at the workbench",  # [v4calm]
+		"unlocked": Glim.can_style,
+		"hint": "Repair Juno at the workbench",  # [v4calm]
 	})
 
 
@@ -149,7 +161,9 @@ func _spawn(reveal: bool) -> void:
 	refresh()
 	if patch:
 		bot.snap_to_target()
-	if reveal and patch:
+		preload("res://systems/glim/glim_spill.gd").new().setup(self)
+		preload("res://systems/glim/glim_projection.gd").new().setup(self)
+	if reveal and patch and not Settings.reduced_motion:
 		# Pops out of the junk just ahead of Lumi, then floats up to his shoulder.
 		var from: Vector3 = patch.global_position + (patch.global_basis * Vector3(0, 0.3, -1.1))
 		bot.global_position = from
@@ -193,6 +207,9 @@ func stuck_bot() -> GlimBot:
 
 
 func _on_yard_built(id: String) -> void:
+	if id == "locker":
+		Glim.remember_designs()
+		return
 	if id != BUILD_ID or Glim.is_found():
 		return
 	GameState.flags["glim_repaired"] = true
@@ -201,12 +218,13 @@ func _on_yard_built(id: String) -> void:
 
 
 ## [v4calm] The repair moment: short and special. Sparks on the pod, he flickers awake, a happy
-## chirp, one WREN line, then he floats over to Lumi's shoulder and the lantern is his.
+## chirp, then he floats over to Lumi's shoulder and introduces himself when the radio clears.
 func play_repair() -> void:
 	if _moment or Glim.is_found():
 		return
 	_moment = true
-	GameState.flags.erase("glim_repair_pending")
+	# A save during the sparks must resume the repair on Continue.
+	GameState.flags["glim_repair_pending"] = true
 	GameState.flags["glim_repaired"] = true
 	var stuck: GlimBot = stuck_bot()
 	var patch: Node3D = world.get("patch") as Node3D
@@ -239,33 +257,26 @@ func play_repair() -> void:
 	var rot: Basis = stuck.global_basis
 	stuck.queue_free()
 	Glim.set_found(true)
+	GameState.flags.erase("glim_repair_pending")
 	_spawn(false)
 	bot.target = null
 	bot.global_position = at
 	bot.global_basis = rot
 	bot.scanning = 1.0
-	var w: Variant = world.get("wren")
-	var line: String = tr("That's Glim. He held on to your pod the whole way down.")
-	if w is Wren and (w as Wren).awake():
-		(w as Wren).speak(line, (w as Wren).stage())
-	else:
-		EventBus.toast.emit(tr("Glim is awake. He held on to the pod the whole way down."), "story")
+	GameState.flags["glim_hello"] = true
 	# He floats up and over to Lumi's shoulder, then follows as usual.
 	var glide := bot.create_tween()
 	var from: Vector3 = at
 	glide.tween_method(func(k: float) -> void:
 		if bot and is_instance_valid(patch):
 			var dest: Vector3 = patch.global_position + patch.global_basis.orthonormalized() * GlimBot.FOLLOW_OFFSET
-			var arc: Vector3 = OrbitUp.up(dest) * sin(k * PI) * 1.2
+			var arc := Vector3.ZERO if Settings.reduced_motion else OrbitUp.up(dest) * sin(k * PI) * 1.2
 			bot.global_position = from.lerp(dest, k * k * (3.0 - 2.0 * k)) + arc, 0.0, 1.0, 1.6)
 	await glide.finished
 	if bot:
 		bot.target = patch
 	_moment = false
 	GameState.inc_stat("glim_found")
-	var key: String = Settings.glyph("glim_scan")
-	get_tree().create_timer(6.0).timeout.connect(func() -> void:
-		EventBus.toast.emit(tr("Tap %s: Glim shows the trash you missed. Hold %s: his upgrades.") % [key, key], "hint"))
 	print("[glim] repaired at %.1f min played" % (float(GameState.stats.get("time_played", 0.0)) / 60.0))
 
 
@@ -281,15 +292,17 @@ func find_now(reason: String = "junk") -> void:
 		n.queue_free()
 	_spawn(true)
 	if reason == "repair":
+		GameState.flags.erase("glim_repair_pending")
+		GameState.flags["glim_hello"] = true
+		GameState.inc_stat("glim_found")
 		print("[glim] repaired (no pod in this world)")
 		return
-	var key: String = Settings.glyph("glim_scan")
 	if reason == "dusk":
-		EventBus.toast.emit(tr("A small lantern robot wakes in the trash beside you. This is Glim. He lights the way at night."), "story")
+		EventBus.toast.emit(tr("Juno, the small lantern robot who held on to your pod, wakes beside you. He lights the way at night."), "story")
 	else:
-		EventBus.toast.emit(tr("Something in the trash blinks at you. This is Glim, a small lantern robot. He lights the way at night."), "story")
+		EventBus.toast.emit(tr("Juno, the small lantern robot who held on to your pod, wakes beside you. He lights the way at night."), "story")
 	get_tree().create_timer(4.0).timeout.connect(func() -> void:
-		EventBus.toast.emit(tr("Tap %s: Glim shows the trash you missed. Hold %s: his upgrades.") % [key, key], "tip"))
+		EventBus.toast.emit(KeyText.fill(tr("Tap %s: Juno shows the trash you missed. Hold %s: his upgrades."), ["glim_scan", "glim_scan"]), "tip"))  # [keys]
 	GameState.inc_stat("glim_found")
 	print("[glim] found (%s) at %.1f min played" % [reason, float(GameState.stats.get("time_played", 0.0)) / 60.0])
 
@@ -302,6 +315,68 @@ func _on_scooped(_type_id: String, _pos: Vector3) -> void:
 	GameState.stats["glim_pieces"] = float(scooped)
 	_pieces = 0
 	# [v4calm] item 43: no more finding him in the junk; the workbench repair brings him back
+
+
+func _on_cleaned(_id: int, centre: Vector3, _bonus: BigNum) -> void:
+	if bot == null:
+		return
+	Glim.remember_designs()
+	if bot.global_position.distance_squared_to(centre) < 24.0 * 24.0:
+		bot.celebrate()
+
+
+## The first tenth is a planet-wide accomplishment, even if the last
+## block was a crew's work on the far side. Quiet goals fold on Continue.
+var _first_flock := false
+
+
+func _on_goal(i: int) -> void:
+	var goals := world.get("goals") as Goals
+	if not goals.quiet and goals.chain[i].id == "pct_17" and Homeward.first_repair_route():
+		_first_flock = true
+
+
+func _welcome_flock() -> void:
+	if _blocked() or Loader.active or Subtitles.film_holds_toasts or SaveManager.in_flight() or not bot.is_visible_in_tree():
+		return
+	_first_flock = false
+	bot.celebrate(1.6)
+	var life := world.get_node_or_null("Flutter") as Flutter
+	if life:
+		life.rise_past(bot.global_transform.orthonormalized())
+
+
+## A real miniature rises out of the cleared patch and Juno stows it. The
+## ownership change already happened, so travel never strands a pickup.
+func _show_hat_find(id: String, center: Vector3) -> void:
+	if not is_instance_valid(bot) or not bot.is_inside_tree():
+		return
+	var prop := HatArt.prop(id)
+	world.add_child(prop)
+	var up := bot.global_basis.y.normalized()
+	var camera := bot.get_viewport().get_camera_3d()
+	var forward := camera.global_position - bot.global_position if camera else -bot.global_basis.z
+	var scale := prop.scale.x
+	var basis := SphereMath.basis_from_up_fwd(up, forward).scaled(Vector3.ONE * scale)
+	var spot := center + up * 1.25
+	var nearby := center.distance_squared_to(bot.global_position) < 18.0 * 18.0
+	var seen := nearby and (not camera or camera.is_position_in_frustum(spot))
+	var tween := prop.create_tween()
+	if Settings.reduced_motion or not seen:
+		prop.global_transform = Transform3D(basis, bot.global_position + up * 0.62)
+		tween.tween_interval(1.8)
+	else:
+		prop.global_transform = Transform3D(basis, center + up * 0.25)
+		tween.tween_property(prop, "global_position", spot, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		tween.tween_interval(0.4)
+		tween.tween_method(func(t: float) -> void:
+			if not is_instance_valid(bot):
+				return
+			var arc := spot.lerp(bot.global_position, t) + up * (4.0 * t * (1.0 - t))
+			var size := 1.0 - smoothstep(0.68, 1.0, t) * 0.98
+			prop.global_transform = Transform3D(basis.scaled(Vector3.ONE * size), arc)
+		, 0.0, 1.0, 0.9).set_trans(Tween.TRANS_SINE)
+	tween.tween_callback(prop.queue_free)
 
 
 func _blocked() -> bool:
@@ -325,6 +400,17 @@ static func scan_hexes(f: HexField, pos: Vector3, ring: int) -> Array[int]:
 	return hexes
 
 
+func parts_scan_ready(ob: Objectives) -> bool:
+	if _cooldown > 0.0 or _moment or not bot or not scan or not scan.field or scan.active() or _blocked():
+		return false
+	var metal := ob.parts_metal()
+	if metal < 0 or world.get("bot") != null:
+		return false
+	var patch := world.get("patch") as Patch
+	var ring := int(Glim.value("scan", "ring", 0.0))
+	return scan.can_mark_metal(scan_hexes(scan.field, patch.global_position, ring), metal)
+
+
 ## Pulse the scanner over Lumi's hex (and the rings around it at higher tiers).
 func do_scan(manual: bool = true) -> int:
 	if bot == null or scan == null or scan.field == null:
@@ -335,7 +421,14 @@ func do_scan(manual: bool = true) -> int:
 	var f: HexField = scan.field
 	var ring: int = int(Glim.value("scan", "ring", 0.0))
 	var hexes: Array[int] = scan_hexes(f, patch.global_position, ring)
-	var n: int = scan.pulse(patch.global_position, hexes)
+	var metal := -1
+	if manual:
+		var ob := world.get("objectives") as Objectives
+		if Contracts.metal_request_active():
+			metal = Economy.junk_ids.find("metal")
+		elif ob:
+			metal = ob.parts_metal()
+	var n: int = scan.pulse(patch.global_position, hexes, metal)
 	bot.scanning = 1.0
 	_cooldown = Glim.value("scan", "cooldown", 8.0)
 	Audio.play("whoosh", 1.9, -14.0 if manual else -20.0)
@@ -343,11 +436,20 @@ func do_scan(manual: bool = true) -> int:
 		print("[glim] scan: %d hexes, %d pieces marked (%d too big), ring %d" % [hexes.size(), n, scan.last_big, ring])
 	if manual:
 		GameState.inc_stat("glim_scans")
+		Glim.remember_designs()
 		if n == 0:
 			Vfx.float_text(bot.global_position + OrbitUp.up(bot.global_position) * 0.45, tr("Nothing left here."), Color(0.6, 0.95, 1.0), 0.8, 0.8)
 		elif scan.last_big > 0 and scan.last_big == n:
 			Vfx.float_text(bot.global_position + OrbitUp.up(bot.global_position) * 0.45, tr("Only big pieces left"), Color(1.0, 0.7, 0.35), 0.8, 0.8)
 	return n
+
+
+func _guide_tick(delta: float) -> void:
+	if not is_instance_valid(bot) or _moment or (panel and panel.is_open) or (scan and scan.active()):
+		return
+	var line := guide.tick(delta, world)
+	if line != "":
+		guide_spoke.emit(line)
 
 
 func _process(delta: float) -> void:
@@ -357,6 +459,9 @@ func _process(delta: float) -> void:
 		return
 	if bot == null:
 		_spawn(false)
+	if _first_flock:
+		_welcome_flock()
+	_guide_tick(delta)
 	_input_poll(delta)
 	# Auto-Scan: pings on his own while there's junk left in Lumi's hex.
 	var every: float = Glim.value("auto", "every", 0.0)
@@ -406,7 +511,7 @@ func _input_poll(delta: float) -> void:
 			do_scan(true)
 		elif _hold >= 0.0 and _cooldown > 0.0:
 			Audio.play("buzz", 1.6, -16.0)
-			Refuse.say(tr("Glim is still scanning. Try again in a moment."))  # [v9d] say why
+			Refuse.say(tr("Juno is still scanning. Try again in a moment."))  # [v9d] say why
 		_hold = -1.0
 
 
@@ -423,6 +528,10 @@ func _tick_repair() -> void:
 			_on_yard_built(BUILD_ID)
 	if not GameState.flags.get("glim_ready", false) and SignalTower.tier() >= 1:
 		GameState.flags["glim_ready"] = true
+	# Older saves made during the sparks may have paid for the repair
+	# and cleared the pending bit before the companion actually appeared.
+	if GameState.flags.get("glim_repaired", false) and not Glim.is_found():
+		GameState.flags["glim_repair_pending"] = true
 	if GameState.flags.get("glim_repair_pending", false) and not _blocked():
 		play_repair()
 
@@ -450,7 +559,7 @@ func _magnet(dt: float) -> void:
 	var max_vol: float = Glim.value("magnet", "max_vol", 0.4)
 	var me: Vector3 = patch.global_position
 	for pid: int in f.pieces_within(me, r):
-		if f.visual_vol(pid) > max_vol:  # [orbB] by how big it looks (the globe's ledger volume is scaled)
+		if f.visual_vol(pid) > max_vol or not Pace.can_lift(f, pid):
 			continue
 		var to_me: Vector3 = me - f.piece_pos[pid]
 		if OrbitUp.on_globe():  # [orbB] along the ground
@@ -504,7 +613,7 @@ func _cam_stuck() -> void:
 			state["p0"] = p0
 			state["up"] = up
 			state["eye"] = p0 + (face * 1.0 + up * 0.25 + side * 0.45).normalized() * dist
-			print("[glim] glim-cam on the broken Glim at %s" % str(p0))
+			print("[glim] glim-cam on the broken Juno at %s" % str(p0))
 			var own := Camera3D.new()  # our own camera: the rig keeps driving its own
 			own.name = "GlimShotCam"
 			world.add_child(own)

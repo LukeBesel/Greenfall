@@ -7,6 +7,13 @@ const HOLD_S: float = 9.0
 
 
 static func show_world(world: Node, w: Dictionary) -> WorldBanner:
+	# A new campaign world sets up while the loader still has the flight
+	# receipt. Leave the approach clear and use the pad's one arrival title.
+	var k := Homeward.current_planet()
+	if k > 0 and Loader.active and not Loader.flight_destination.is_empty():
+		var sites := OrbitSites.of(world)
+		if sites and sites.purpose and sites.purpose.queue_planet_title(k, Loader.first_orbit):
+			return null
 	var b := WorldBanner.new()
 	b.name = "WorldBanner"
 	world.add_child(b)
@@ -61,7 +68,14 @@ func _build(w: Dictionary) -> void:
 		row.add_child(d)
 	var kit := UITheme.label(kit_text(k), HudReadable.PX_BODY, UITheme.CREAM)  # [hudpro] green is for clean ground and plants
 	kit.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	kit.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(kit)
+	var training := crew_text()
+	if k > 0 and not training.is_empty():
+		var carried := UITheme.label(training, HudReadable.PX_BODY, UITheme.GOLD)
+		carried.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		carried.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		vb.add_child(carried)
 	root.modulate.a = 1.0 if DevHooks.has("banner-hold") else 0.0  # shots: already up
 	var tw := create_tween()
 	tw.tween_interval(1.0)
@@ -74,10 +88,27 @@ func _build(w: Dictionary) -> void:
 		EventBus.toast.emit(tr("Lumi's pod is down on %s. A new world, ruined and waiting. Grow something.") % str(w.get("name", "")), "story")
 
 
+## Levels already installed, grouped by the robot that benefits. The Bot
+## Bay shows how many each individual upgrade contributed.
+static func crew_text() -> String:
+	var carried: Dictionary = GameState.flags.get("arrival_crew_levels", {})
+	var totals := {}
+	for id: String in carried:
+		var bot := str(Economy.upgrade_defs.get(id, {}).get("robot", ""))
+		if Economy.robots.has(bot):
+			totals[bot] = int(totals.get(bot, 0)) + int(carried[id])
+	if totals.is_empty():
+		return ""
+	var bits: Array[String] = [TranslationServer.translate("Levels from earlier crews")]
+	for bot: String in totals:
+		bits.append("%s +%d" % [TranslationServer.translate(str(Economy.robots[bot]["name"])), int(totals[bot])])
+	return "   ·   ".join(bits)
+
+
 ## [planets] The kit Lumi lands with: a campaign planet's arrival kit (data/homeward.json "arrival":
 ## the planet's own money, Parts, the robots waiting, research known), else the Seed Mission's
 ## Heirloom kit.
-static func kit_text(k: int) -> String:
+static func kit_text(k: int, compact: bool = false) -> String:
 	if k <= 0:
 		return ArkBridge._kit_text(CradleMode.start_kit(CradleMode.profile.get("heirlooms", {})))
 	var a: Dictionary = Homeward.arrival_kit(k)
@@ -89,8 +120,31 @@ static func kit_text(k: int) -> String:
 	var bots: Array = a.get("robots", [])
 	if not bots.is_empty():
 		bits.append(TranslationServer.translate("robots waiting: %d") % bots.size())
+	if compact and not bits.is_empty():
+		return "   ·   ".join(bits)
 	if int(a.get("research_tier", 0)) > 0:
 		bits.append(TranslationServer.translate("research tier %d known") % int(a["research_tier"]))
 	if bits.is_empty():
 		return TranslationServer.translate("Starting kit: just Lumi. Heirlooms add to it.")
 	return TranslationServer.translate("Starting kit: %s") % ", ".join(bits)
+
+
+## Reread the full briefing with this planet's memo, including after
+## skipping the approach. The kit is descriptive and never granted here.
+static func planet_notes(k: int) -> String:
+	var d := Homeward.planet_def(k)
+	var lines: Array[String] = [TranslationServer.translate("PLANET %d OF %d") % [k + 1, Homeward.planets().size()] + "  ·  " + Homeward.planet_name(k)]
+	var tool := StoryArc.local_tool_goal(k)
+	if not tool.is_empty():
+		lines.append(tool)
+	var facts: Array[Dictionary] = [WorldGen.world_type(str(d["type"]))]
+	for id: String in d.get("mods", []):
+		facts.append(WorldGen.modifier(id))
+	for item: Dictionary in facts:
+		lines.append("%s  ·  %s" % [TranslationServer.translate(str(item["name"])), TranslationServer.translate(str(item["desc"]))])
+	lines.append(kit_text(k))
+	if k == Homeward.current_planet():
+		var training := crew_text()
+		if not training.is_empty():
+			lines.append(training)
+	return "\n\n".join(lines)

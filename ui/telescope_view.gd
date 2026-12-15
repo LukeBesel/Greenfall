@@ -13,10 +13,11 @@ extends CanvasLayer
 signal closed
 
 const SOLAR_PATH: String = "res://data/solar_system.json"
-const LINE := Color(0.78, 0.92, 1.0, 0.55)
+const LINE := Color(0.92, 0.88, 0.8, 0.5)  # [machines] cream pencil, not a cyan hologram
 
 var world: Node
 var is_open: bool = false
+var _hidden_hud: Array[CanvasLayer] = []  # [machines3] every HUD layer under the eyepiece
 var mode: String = "system"
 var entries: Array[Dictionary] = []
 var picked: int = -1
@@ -38,7 +39,7 @@ var _title: Label
 var _left: Label
 var _right: Label
 var _hint: Label
-var _bar: HBoxContainer
+var _bar: HFlowContainer
 var _care_btn: Button
 var _first: Control
 var _t: float = 0.0
@@ -77,6 +78,7 @@ func open_view(pick: int = -1) -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if world and world.get("hud") != null:
 		world.hud.visible = false
+	_hidden_hud = HoloFrame.hide_hud(get_tree(), layer)  # [machines3] the streak line and toasts too
 	EventBus.ui_modal_changed.emit(true)
 	if Codex.unlock("sightings:first_light"):
 		EventBus.toast.emit(tr("Codex: First Light"), "info")
@@ -105,6 +107,7 @@ func close_view() -> void:
 	get_tree().paused = false
 	if world and world.get("hud") != null:
 		world.hud.visible = true
+	HoloFrame.show_hud(_hidden_hud)
 	EventBus.ui_modal_changed.emit(false)
 	closed.emit()
 
@@ -181,7 +184,7 @@ func _gather() -> void:
 			entries.append({"id": nm, "name": str(w.get("name", "?")), "orbit_au": last + 0.9, "color": pc[0], "world": {}, "visited": false, "here": false})
 			hit = entries.size() - 1
 		entries[hit]["world"] = w
-		entries[hit]["here"] = int(w.get("index", -1)) == CradleMode.current_index() and w != RemoteProgress.sample.get("world", {})
+		entries[hit]["here"] = RemoteProgress.is_current_world(w)
 		entries[hit]["visited"] = visited.has(w)
 
 
@@ -237,31 +240,40 @@ func _build() -> void:
 	var col := VBoxContainer.new()
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	margin.add_child(col)
-	_title = UITheme.label("", 15, Color(0.86, 0.95, 1.0, 0.9))
-	col.add_child(_title)
+	# [machines] The telescope's blue-grey enamel in the header; plain cream readouts.
+	var head: HBoxContainer = MachineKit.header(" ", tr("Look at the worlds you have visited."), "telescope")
+	head.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_child(head)
+	_title = head.find_children("*", "Label", true, false)[0] as Label
+	var gap := Control.new()
+	gap.custom_minimum_size = Vector2(0, 10)
+	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_child(gap)
 	var top := HBoxContainer.new()
 	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	top.add_theme_constant_override("separation", 24)
 	col.add_child(top)
-	_left = UITheme.label("", 14, Color(0.82, 0.92, 0.98, 0.85))
-	top.add_child(_left)
-	var sp := Control.new()
-	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	sp.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	top.add_child(sp)
-	_right = UITheme.label("", 14, Color(0.82, 0.92, 0.98, 0.85))
+	_left = MachineKit.text("", 15, MachineKit.CREAM, MachineKit.head_font())
+	_right = MachineKit.text("", 15, MachineKit.CREAM, MachineKit.head_font())
 	_right.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	top.add_child(_right)
+	for label: Label in [_left, _right]:
+		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		top.add_child(label)
 	var fill := Control.new()
 	fill.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.add_child(fill)
-	_hint = UITheme.label("", 13, UITheme.MUTED)
+	_hint = MachineKit.text("", 15, MachineKit.MUTED)
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD
 	col.add_child(_hint)
-	_bar = HBoxContainer.new()
-	_bar.alignment = BoxContainer.ALIGNMENT_CENTER
-	_bar.add_theme_constant_override("separation", 10)
+	# At 720p with a large interface the five worlds and Close need
+	# two rows. Keep the readings above them within the lens margins.
+	_bar = HFlowContainer.new()
+	_bar.alignment = FlowContainer.ALIGNMENT_CENTER
+	_bar.add_theme_constant_override("h_separation", 10)
+	_bar.add_theme_constant_override("v_separation", 8)
 	col.add_child(_bar)
 
 
@@ -270,8 +282,14 @@ func _button(text: String, cb: Callable, w: float = 150.0) -> Button:
 	b.text = text
 	b.custom_minimum_size = Vector2(w, 40)
 	b.focus_mode = Control.FOCUS_ALL
+	MachineKit.quiet(b)
 	b.pressed.connect(cb)
 	_bar.add_child(b)
+	# Left and right follow the same order across a wrap as on one row.
+	if b.get_index() > 0:
+		var previous := _bar.get_child(b.get_index() - 1) as Button
+		previous.focus_neighbor_right = previous.get_path_to(b)
+		b.focus_neighbor_left = b.get_path_to(previous)
 	return b
 
 
@@ -280,6 +298,7 @@ func _clear_scene() -> void:
 		if n != _env and n != _cam and n != _sun_a and n != _sun_b:
 			n.queue_free()
 	for b: Node in _bar.get_children():
+		_bar.remove_child(b)
 		b.queue_free()
 	_planet_nodes.clear()
 	_orrery = null
@@ -411,7 +430,7 @@ func _build_orrery() -> void:
 		n.add_child(l)
 	var ring_mat := StandardMaterial3D.new()
 	ring_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	ring_mat.albedo_color = Color(0.7, 0.85, 1.0, 0.16)
+	ring_mat.albedo_color = Color(0.92, 0.88, 0.8, 0.14)
 	ring_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	for i: int in entries.size():
 		var en: Dictionary = entries[i]
@@ -440,7 +459,7 @@ func _build_orrery() -> void:
 		lab.pixel_size = 0.03
 		lab.outline_size = 0
 		lab.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		lab.modulate = Color(0.85, 0.93, 1.0, 0.85 if bool(en["visited"]) or bool(en["here"]) else 0.4)
+		lab.modulate = Color(0.92, 0.88, 0.8, 0.85 if bool(en["visited"]) or bool(en["here"]) else 0.4)
 		lab.position = Vector3(0, pr + 1.4, 0)
 		p.add_child(lab)
 		if bool(en["here"]):
@@ -451,7 +470,7 @@ func _build_orrery() -> void:
 		_planet_nodes.append(p)
 	_sel_ring = MeshInstance3D.new()
 	_sel_ring.mesh = ProcMesh.torus(2.0, 2.1, 48, 3)
-	_sel_ring.material_override = _glow_mat(Color(0.6, 0.9, 1.0), 1.6)
+	_sel_ring.material_override = _glow_mat(Color(0.92, 0.88, 0.8), 1.2)
 	_orrery.add_child(_sel_ring)
 	_sel_ring.visible = false
 
@@ -481,10 +500,9 @@ func _select(i: int) -> void:
 	if bool(en["visited"]):
 		var snap: Dictionary = RemoteProgress.snapshot(w)
 		if bool(snap.get("globe", false)):  # [away] a round planet: its planet % now, as the system map shows it
-			var pc: float = float(snap.get("share", 0.0)) + RemoteProgress.estimate_gain(w)
-			_right.text = tr("%s\nPlanet %d%% clean · %d robots\nLast visit %s") % [tr(str(en["name"])), int(floor(pc * 100.0 + 0.0001)), (snap.get("robots", []) as Array).size(), ago_text(float(snap.get("saved_unix", 0.0)))]
+			_right.text = _globe_info(en, snap)
 		else:
-			_right.text = tr("%s\nDistrict %d%% clean · %d robots\nLast visit %s") % [tr(str(en["name"])), int(round(float(snap.get("share", 0.0)) * 100.0)), (snap.get("robots", []) as Array).size(), ago_text(float(snap.get("saved_unix", 0.0)))]
+			_right.text = _crew_info(en, snap, float(snap.get("share", 0.0)), false)
 	elif bool(en["here"]):
 		_right.text = tr("%s\nYou are here.") % tr(str(en["name"]))
 	else:
@@ -563,7 +581,6 @@ func _show_remote(i: int) -> void:
 	district = RemoteDistrict.new()
 	_vp.add_child(district)
 	district.setup(snap, w)
-	district.boost = RemoteProgress.care_cfg().get("boost_mult", 2.0) if RemoteProgress.boost_left(w) > 0.0 else 1.0
 	var pal: Dictionary = district.palette
 	var e: Environment = _env.environment
 	var sky := Sky.new()
@@ -652,6 +669,44 @@ func _cycle_look(d: int) -> void:
 	Audio.play("click", 1.2, -12.0)
 
 
+## Both zoom levels must respect the same technology ceiling and whole
+## cell projection as the system map. Round down even just below 100%.
+static func _globe_info(en: Dictionary, snap: Dictionary, detailed: bool = false) -> String:
+	var w: Dictionary = en["world"]
+	var k := Homeward.planet_index(str(en.get("id", "")))
+	var campaign := k >= 0 and Homeward.world_of(k) >= 0
+	var share := Homeward.clean_share(k) if campaign else minf(1.0, float(snap.get("share", 0.0)) + RemoteProgress.estimate_gain(w))
+	var projected: bool = Homeward.projected(k) if campaign else RemoteProgress.estimate_gain(w) > 0.0
+	# Crews keep clearing land while restoration waits for a tool. The
+	# survey can still be an estimate after the credit is already earned.
+	if campaign and share < 1.0 and share >= Homeward.cap_for(k) - Homeward.SHARE_EPS:
+		var tool := Homeward.blocking_tech(k)
+		if not tool.is_empty():
+			var land_projected := k != Homeward.current_planet() and RemoteProgress.estimate_gain(w) > 0.0
+			var info := _crew_info(en, snap, Homeward.planet_clean(k), detailed, land_projected)
+			var credit := TranslationServer.translate("%s restored") % (_percent_number(share, detailed, projected) + "%")
+			var hint := StoryArc.verdance_trip_hint(share) if k == 0 else StoryArc.tool_goal(tool)
+			return "%s\n%s\n%s" % [info, credit, hint]
+	return _crew_info(en, snap, share, detailed, projected)
+
+
+static func _percent_number(share: float, detailed: bool, projected: bool) -> String:
+	var pct := "%.2f" % (floorf(share * 10000.0 + 1e-8) / 100.0) if detailed else str(floori(share * 100.0 + 1e-8))
+	return "~" + pct if projected else pct
+
+
+## The telescope draws a sample of the saved crew. Its animation cannot
+## tell us how many workers are active across the planet.
+static func _crew_info(en: Dictionary, snap: Dictionary, share: float, detailed: bool, projected: bool = false) -> String:
+	var title: String = TranslationServer.translate(str(en["name"]))
+	var ago := ago_text(float(snap.get("saved_unix", 0.0)))
+	var robots := (snap.get("robots", []) as Array).size()
+	var line: String = TranslationServer.translate("%s\nPlanet %d%% clean · %d robots\nLast visit %s")
+	if not snap.get("globe", false):
+		line = TranslationServer.translate("%s\nDistrict %d%% clean · %d robots\nLast visit %s")
+	return line.replace("%d%%", "%s%%") % [title, _percent_number(share, detailed, projected), robots, ago]
+
+
 func _refresh_remote() -> void:
 	if district == null:
 		return
@@ -659,13 +714,12 @@ func _refresh_remote() -> void:
 	var w: Dictionary = en["world"]
 	var snap: Dictionary = district.snap
 	var pend: Dictionary = RemoteProgress.pending(snap, w)
+	district.show_pending(pend)
 	var cubes: float = float(pend["cubes"]) + float(pend["waiting_value"])
 	if bool(snap.get("globe", false)):  # [away] a round planet: the planet % it will show when Lumi lands
-		_left.text = tr("PLANET     %s\nCLEAN      %.2f%%\nROBOTS     %d active of %d\nLAST VISIT %s") % [tr(str(en["name"])), (float(snap.get("share", 0.0)) + float(pend.get("gain", 0.0))) * 100.0,
-			district.active_bots(), district.bots.size(), ago_text(float(snap.get("saved_unix", 0.0)))]
+		_left.text = _globe_info(en, snap, true)
 	else:
-		_left.text = tr("PLANET     %s\nDISTRICT   %.2f%% clean\nROBOTS     %d active of %d\nLAST VISIT %s") % [tr(str(en["name"])), district.district_share() * 100.0,
-			district.active_bots(), district.bots.size(), ago_text(float(snap.get("saved_unix", 0.0)))]
+		_left.text = _crew_info(en, snap, district.district_share(), true)
 	var bl: float = RemoteProgress.boost_left(w)
 	var boost_line: String = (tr("\nCARE PACKAGE  %d:%02d left") % [int(bl / 60.0), int(bl) % 60]) if bl > 0.0 else ""
 	# TRANSLATORS: the first %s is an amount of that planet's money with its word ("320 cubes", "320 glass"); the second an optional line.
@@ -686,7 +740,8 @@ func _on_care() -> void:
 	if RemoteProgress.send_care(w):
 		Audio.play("buy", 1.1, -4.0)
 		var c: Dictionary = RemoteProgress.care_cfg()
-		_hint.text = tr("Care package away. The crew on %s works at double speed for %d minutes.") % [tr(str(entries[picked]["name"])), int(float(c.get("boost_s", 300.0)) / 60.0)]
+		_hint.text = tr("Care package sent to %s. Up to %s× speed for %d minutes.") % [
+			tr(str(entries[picked]["name"])), str(c.get("boost_mult", 2.0)), int(float(c.get("boost_s", 300.0)) / 60.0)]
 		if district:
 			var pod := MeshInstance3D.new()
 			pod.mesh = ProcMesh.capsule(0.35, 1.0)
@@ -782,22 +837,11 @@ func _draw_reticle() -> void:
 	var r: float = s.y * (0.12 if mode == "remote" else 0.0)
 	if r <= 0.0:
 		return
-	_reticle.draw_arc(c, r, 0.0, TAU, 96, Color(col.r, col.g, col.b, 0.35), 1.2, true)
+	# [machines] A plain sight: a faint circle and four short marks (no tick ring, no scale bar).
+	_reticle.draw_arc(c, r, 0.0, TAU, 96, Color(col.r, col.g, col.b, 0.3), 1.0, true)
 	for k: int in 4:
 		var d: Vector2 = Vector2.RIGHT.rotated(k * PI * 0.5)
-		_reticle.draw_line(c + d * (r + 6.0), c + d * (r + 26.0), col, 1.2, true)
-		_reticle.draw_line(c + d * 6.0, c + d * 16.0, Color(col.r, col.g, col.b, 0.4), 1.0, true)
-	for k: int in 36:
-		var a: float = k * TAU / 36.0
-		var d2: Vector2 = Vector2.RIGHT.rotated(a)
-		var l: float = 6.0 if k % 3 == 0 else 3.0
-		_reticle.draw_line(c + d2 * (r - l), c + d2 * r, Color(col.r, col.g, col.b, 0.3), 1.0, true)
-	# Range marks: a short scale bar bottom-right of the reticle.
-	var y: float = c.y + r + 40.0
-	_reticle.draw_line(Vector2(c.x - 40.0, y), Vector2(c.x + 40.0, y), Color(col.r, col.g, col.b, 0.35), 1.0, true)
-	for k: int in 5:
-		var x: float = c.x - 40.0 + k * 20.0
-		_reticle.draw_line(Vector2(x, y - 3.0), Vector2(x, y + 3.0), Color(col.r, col.g, col.b, 0.35), 1.0, true)
+		_reticle.draw_line(c + d * (r + 6.0), c + d * (r + 20.0), col, 1.0, true)
 
 
 func _on_view_input(ev: InputEvent) -> void:
@@ -811,6 +855,12 @@ func _on_view_input(ev: InputEvent) -> void:
 			_dist = minf(_dist + 4.0, _dist_range().y)  # [camp]
 	elif ev is InputEventMouseMotion and _drag:
 		_yaw -= (ev as InputEventMouseMotion).relative.x * 0.005
+
+
+func _input(event: InputEvent) -> void:
+	if is_open and MachineKit.tab_closes(event):  # [machines3] Tab closes it, as it closes the workbench
+		close_view()
+		get_viewport().set_input_as_handled()
 
 
 func _unhandled_input(ev: InputEvent) -> void:

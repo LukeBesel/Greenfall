@@ -66,7 +66,7 @@ func test_nothing_of_it_is_built() -> void:
 		assert_false(text.contains("welcome_backs") or text.contains("offline"), "no achievement counts away time: %s" % str(a.get("id", "")))
 
 
-## Game code may read the system clock for a date to show, a file name, the week's seed or "which
+## Game code may read the system clock for a date to show, a file name or "which
 ## file is newer"; never to work out how long the game was closed. Every file that reads it is
 ## listed here with why; a new reader fails this test until someone has looked at it.
 const CLOCK_READERS: Dictionary = {
@@ -77,7 +77,6 @@ const CLOCK_READERS: Dictionary = {
 	"res://systems/achievements.gd": "the date an achievement was unlocked (shown in the Codex)",
 	"res://systems/extras/album.gd": "the date on a photo",
 	"res://systems/extras/nursery.gd": "the date a robot retired",
-	"res://systems/extras/weekly.gd": "Seed of the Week: the calendar week picks the seed (off on the round world)",
 	"res://systems/remote_progress.gd": "the screenshot sample's 'last visit' stamp",
 	"res://ui/main_menu.gd": "'last played' on the title screen",
 	"res://ui/photo_mode.gd": "a photo's file name",

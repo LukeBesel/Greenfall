@@ -57,8 +57,8 @@ func _make_row() -> Dictionary:
 	add_child(wrap_)
 	var title := UITheme.label("", 14, UITheme.CREAM)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	title.clip_text = true
+	# [GF-153] Goal text is never cut: a long goal (German, French) wraps onto a second line.
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	title.custom_minimum_size = Vector2(W, 0)
 	wrap_.add_child(title)
 	var line := Control.new()
@@ -85,7 +85,9 @@ func set_checklist(text: String) -> void:
 ## step (or a one-off hint) replaces the card's text instead of showing as a second card; before the
 ## objectives show (the first minute) the checklist card carries it alone.
 func _route_sub() -> void:
-	if _objective_running() and objective.visible:
+	if _sub.is_empty() and objective.substep.is_empty() and not checklist.visible:
+		return
+	if objective.visible and _objective_running():
 		if checklist.visible:
 			checklist.visible = false
 			checklist.modulate.a = 0.0
@@ -151,15 +153,24 @@ func _process(delta: float) -> void:
 		if ob is Objectives:
 			objective.bind(ob as Objectives)
 	_route_sub()  # [v2guide]
+	# The story owns the live card, in both compact and expanded views.
+	# Polling three hidden rows here walked every surveyed cell several
+	# times per frame once the land milestones entered the queue.
+	if _timeline():
+		_head.visible = false
+		for row: Dictionary in _rows:
+			(row["wrap"] as Control).visible = false
+		return
 	var total: int = _goals.chain.size()
 	var done: int = _goals.done_count()
-	var show_n: int = 3 if expanded else 1
-	_head.visible = expanded and not _timeline()
+	var details := expanded and not Hotbar.radio_active()
+	var show_n: int = 3 if details else (0 if _checklist_running() or _objective_running() else 1)
+	_head.visible = details
 	_head.text = ("G O A L S    %d / %d" % [done, total]) if done < total else "A L L   G O A L S   D O N E"
 	var sig: String = ""
 	for k: int in _rows.size():
 		var r: Dictionary = _rows[k]
-		(r["wrap"] as Control).visible = k < show_n and int(r["goal"]) >= 0 and (expanded or not (_checklist_running() or _objective_running())) and not _timeline()
+		(r["wrap"] as Control).visible = k < show_n and int(r["goal"]) >= 0
 		if r["busy"]:
 			continue
 		var gi: int = r["goal"]
@@ -168,8 +179,11 @@ func _process(delta: float) -> void:
 			if nxt != gi:
 				_assign(r, nxt, gi >= 0)
 			continue
-		r["shown"] = lerpf(float(r["shown"]), _goals.progress(gi), clampf(delta * 6.0, 0.0, 1.0))
-		sig += "%d:%.3f," % [gi, _goals.progress(gi)]
+		if k >= show_n:
+			continue
+		var progress := _goals.progress(gi)
+		r["shown"] = lerpf(float(r["shown"]), progress, clampf(delta * 6.0, 0.0, 1.0))
+		sig += "%d:%.3f," % [gi, progress]
 		(r["line"] as Control).queue_redraw()
 	# Minimal: dim after a few seconds without progress.
 	if sig != _last_sig:
@@ -226,11 +240,14 @@ func _draw_line(r: Dictionary) -> void:
 	var col: Color = CYAN.lerp(UITheme.GREEN, fl)
 	var font: Font = UITheme.font()
 	var tgt: float = _goals.target_of(gi)
-	var v: float = minf(_goals.value_of(gi), tgt)
-	var txt: String = ("%s / %s" % [_n(floorf(v)), _n(tgt)]) if tgt > 1.0 else ""
+	var txt := ""
 	if fl > 0.0:
 		txt = tr("DONE")
-	var lw: float = 150.0 if expanded else 120.0
+	elif tgt > 1.0:
+		var v: float = minf(_goals.value_of(gi), tgt)
+		txt = "%s / %s" % [_n(floorf(v)), _n(tgt)]
+	var rw: String = reward_text(_goals.reward_of(gi), 1.0) if expanded else ""
+	var lw: float = bar_width(w, font, txt, rw, expanded)
 	var x0: float = w - lw
 	line.draw_rect(Rect2(x0, y, lw, 2.0), Color(1, 1, 1, 0.14))
 	line.draw_rect(Rect2(x0, y, lw * (1.0 if fl > 0.0 else f), 2.0), col)
@@ -242,7 +259,6 @@ func _draw_line(r: Dictionary) -> void:
 		line.draw_string(font, Vector2(tx, y + 8.0), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, UITheme.GREEN if fl > 0.0 else UITheme.MUTED)
 		tx -= 12.0
 	if expanded:
-		var rw: String = reward_text(_goals.reward_of(gi), 1.0)
 		if rw != "":
 			var w2: float = font.get_string_size(rw, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
 			line.draw_string_outline(font, Vector2(tx - w2, y + 8.0), rw, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 4, Color(0, 0, 0, 0.4))
@@ -279,6 +295,22 @@ func _celebrate(r: Dictionary) -> void:
 
 
 ## [clarity] Parts too: "Style a robot in the Locker" pays 60 parts and showed "+300 cubes" only.
+## [GF-153] The progress bar gives way so the count and the reward never run past the row's
+## left edge (long rewards in German or French at 720p): full width when there is room, never
+## under BAR_MIN.
+const BAR_MIN: float = 40.0
+
+
+static func bar_width(w: float, font: Font, count: String, reward: String, wide: bool) -> float:
+	var full: float = 150.0 if wide else 120.0
+	var need: float = 8.0
+	if count != "":
+		need += font.get_string_size(count, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x + 12.0
+	if reward != "":
+		need += font.get_string_size(reward, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
+	return clampf(w - need, BAR_MIN, full)
+
+
 static func reward_text(reward: Dictionary, t: float) -> String:
 	var parts: Array[String] = []
 	if float(reward.get("cubes", 0.0)) > 0.0:

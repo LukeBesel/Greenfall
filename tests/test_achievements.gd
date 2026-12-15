@@ -49,6 +49,19 @@ func test_nothing_unlocked_on_a_fresh_game() -> void:
 	assert_eq(Achievements.unlocked_count(), 0)
 
 
+func test_retired_unlocks_stay_in_the_save_without_completing_overachiever() -> void:
+	var history := {"extras_weekly_1": 1.0, "extras_weekly_4": 2.0}
+	for a: Dictionary in Achievements.defs():
+		if str(a["id"]) != "ach_25":
+			history[a["id"]] = 3.0
+		if history.size() == 26:
+			break
+	GameState.flags["achievements"] = history
+	assert_eq(Achievements.unlocked_count(), 24)
+	assert_false(Achievements.check_all().has("ach_25"))
+	assert_eq(Achievements.unlocked_map().get("extras_weekly_4"), 2.0)
+
+
 func test_stat_achievements_unlock_and_progress() -> void:
 	GameState.stats["hexes_cleaned"] = 1
 	var got: Array[String] = Achievements.check_all(5.0)

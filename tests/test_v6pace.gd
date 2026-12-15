@@ -42,9 +42,11 @@ func test_rocket_is_built_by_the_player() -> void:
 	GameState.flags = {"objective_step": ch.size()}
 	GameState.orbit = {}
 	assert_false(Hub.rocket_open(1), "no story step puts a rocket on the pad")
+	assert_false(UpgradesScreen.tab_visible("rockets"), "the bench waits for the ship")
 	assert_ne(Hub.rocket_lock_text(1), "")
 	YardBuilds.mark_built("shuttle")
 	assert_true(Hub.rocket_open(1), "the Shuttle build does")
+	assert_true(UpgradesScreen.tab_visible("rockets"), "the completed ship opens the rocket section")
 	assert_eq(Hub.rocket_lock_text(1), "")
 	GameState.flags = {}
 	GameState.orbit = {"rocket_owned": true}
@@ -92,10 +94,10 @@ func test_rocket_tiers_reach_more_hubs() -> void:
 	assert_eq(float(RocketTiers.def(3)["cost"]["cubes"]), MK3)
 
 
-## [planets] Since 8 Dec the way off each planet is its own clean share (the HUD %, 25%), not its stations.
+## [planets] Since 8 Dec the way off each planet is its own clean share (the HUD %), not its stations.
 func test_leave_gate_is_the_planets_clean_share() -> void:
 	assert_eq(Homeward.leave_hubs(0), Vector2i.ZERO, "six stations alone no longer open the way")
-	assert_almost_eq(Homeward.leave_pct(0), 0.25, 0.0001)
+	assert_almost_eq(Homeward.leave_pct(0), 0.15, 0.0001)
 	var d5: Dictionary = Homeward.drive_def(5)
 	assert_eq(float(d5["cost"]["cubes"]), DRIVE, "the drive is the biggest number of the arc")
 	assert_gt(DRIVE, FAR[FAR.size() - 1])
@@ -113,7 +115,7 @@ func test_goal_chain_leads_to_the_exit() -> void:
 	for id: String in ["shards_1", "pet_cat", "extras_radio", "builder_1"]:
 		assert_gt(_goal_index(id), land, "%s is not on the way out" % id)
 	var ch: Array = Economy.read_json("res://data/goals.json").get("goals", [])
-	assert_string_contains(Objectives.goal_reason(ch[land]), "You can fly on now")
+	assert_string_contains(Objectives.goal_reason(ch[land]), "Ochre")
 
 
 func test_hub_steps_sit_between_the_base_steps() -> void:
@@ -130,8 +132,6 @@ func test_hub_steps_sit_between_the_base_steps() -> void:
 		assert_lt(_goal_index(late[i]), _goal_index("home_drive_5"))
 		if i > 0:
 			assert_gt(_goal_index(late[i]), _goal_index(late[i - 1]), "%s comes after %s" % [late[i], late[i - 1]])
-	var tabs: Dictionary = Economy.read_json("res://data/workbench.json").get("tabs", {})
-	assert_true(str(tabs.get("rockets", "")).contains("hubs_woken"), "the bench's Rocket section opens with the first woken station")
 
 
 ## The hub, wake and rocket steps take their why line from data/story_reasons.json: a desc of their
@@ -245,9 +245,9 @@ func test_bot_bay_brings_the_first_robots_parts() -> void:
 	assert_lte(float((bay["cost"] as Dictionary)["cubes"]), 1000.0, "the Bot Bay is a short save in the first half hour")
 
 
-## [planets] Verdance opens the way on 25% of the planet clean (the owner, 8 Dec), not its six stations.
-func test_verdance_leaves_on_a_quarter_clean() -> void:
-	assert_almost_eq(Homeward.leave_pct(0), 0.25, 0.0001)
+## [planets] Verdance opens the way on 15% of the planet clean, not its six stations.
+func test_verdance_opens_at_fifteen_percent() -> void:
+	assert_almost_eq(Homeward.leave_pct(0), 0.15, 0.0001)
 	assert_eq(Homeward.leave_hubs(0), Vector2i.ZERO)
 
 

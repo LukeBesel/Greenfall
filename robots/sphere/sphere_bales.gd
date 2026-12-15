@@ -6,7 +6,7 @@ extends Node3D
 ## Bugs fetch it (the cube goes) and carry their load on their back (a strapped bale mesh).
 ## When Lumi picks a crew bale up (or the Depot claims it), it is his: the record is dropped and
 ## the cube lives on as a normal loose cube. Records only, far away, so hundreds stay cheap.
-## [v4bots] Owner item 52: bales Lumi makes (loose cubes resting on the ground near him) join the
+## [v4bots] Owner item 52: bales Lumi makes (loose cubes resting on the ground) join the
 ## crew's bales once a Haul Bug works here, so haulers fetch his bales too (not ones on a feeder
 ## pad, a scale's pad, an outpost's pad or right by the Depot: he is cashing those himself).
 
@@ -16,6 +16,7 @@ const MAX_CUBES: int = 60
 const ADOPT_REST_S: float = 3.0  # [v4bots] a loose bale lies still this long before haulers take it
 const ADOPT_DEPOT_M: float = 6.0
 const CARGO_SHOWN: int = 8
+const UNLOAD_GAP_S := 0.045
 ## [v14qa] A bale left lying by the Depot but not on its scale: nobody sold it (the scale takes only
 ## what is on it) and the haulers left it to Lumi for ever, so bales put down by the bin piled up on
 ## the home pad (17 by the bin at 91 bot minutes, travel helper's soak). After this long still it is
@@ -26,6 +27,8 @@ var crew: SphereCrew
 var _cubes: Dictionary = {}  # bale id -> JunkCube
 var _t: float = 0.0
 var _rest: Dictionary = {}  # [v4bots] loose cube instance id -> seconds lying still
+var _first_load: Array[JunkCube] = []
+var _loose_count := -1
 static var _cargo_mesh: ArrayMesh
 static var _strap: ArrayMesh
 
@@ -50,44 +53,52 @@ func _process(delta: float) -> void:
 
 ## Spawns cubes for near bales, retires far ones, and hands over the ones Lumi or a Depot took.
 func sync() -> void:
+	_loose_count = -1
+	_first_load.clear()
 	if crew == null:
 		return
 	var fd: Vector3 = crew.surface.up_at(crew.focus.global_position) if crew.focus != null and is_instance_valid(crew.focus) else Vector3.ZERO
 	var live: Dictionary = {}
+	var crowded := fd != Vector3.ZERO and crew.bales.size() > MAX_CUBES
+	var close: Array[Array] = []
 	for b: Dictionary in crew.bales:
-		live[int(b["id"])] = b
+		var id := int(b["id"])
+		live[id] = b
+		# A dispatch claim only reserves a trip. The bale stays on the
+		# street and available to Lumi until it is actually on the forks.
+		if crowded and not _cubes.has(id):
+			var d: Vector3 = b.get("dir", crew.grid.centers[int(b["cell"])])
+			var distance := fd.angle_to(d) * crew.surface.radius
+			if distance <= GlobeSpec.HEX_M:
+				close.append([distance, id, d])
 	# Cubes first: taken by Lumi / a Depot, moved, freed, or too far.
 	for id: int in _cubes.keys():
-		var c: JunkCube = _cubes[id]
 		var b: Dictionary = live.get(id, {})
-		if not is_instance_valid(c):
+		if not still_owned(id):
 			_cubes.erase(id)
 			if not b.is_empty():
-				crew.bales.erase(b)  # gone with whoever took it
+				crew.bale_taken(b)
 			continue
-		if c.carried or c.claimed or c.get_parent() != self:
-			_cubes.erase(id)  # Lumi's (or the Depot's) now
-			if not b.is_empty():
-				crew.bales.erase(b)
-			continue
+		var c: JunkCube = _cubes[id]
 		if b.is_empty():  # a hauler took it
 			_cubes.erase(id)
 			c.queue_free()
 			continue
 		var d: Vector3 = crew.surface.up_at(c.global_position)
 		if fd != Vector3.ZERO and fd.angle_to(d) * crew.surface.radius > FAR_M:
-			b["dir"] = d
-			b["cell"] = crew.grid.cell_at(d)
-			_cubes.erase(id)
-			c.queue_free()
+			_retire(id, b, d)
 		elif (b["dir"] as Vector3).angle_to(d) * crew.surface.radius > 1.0:
 			b["dir"] = d  # nudged (Lumi bumped it): the record follows
 			b["cell"] = crew.grid.cell_at(d)
 	if fd == Vector3.ZERO:
 		return
+	if not close.is_empty():
+		_show_at_hand(fd, live, close)
 	for b: Dictionary in crew.bales:
+		if _cubes.size() >= MAX_CUBES:
+			break
 		var id: int = int(b["id"])
-		if _cubes.has(id) or _cubes.size() >= MAX_CUBES or str(b.get("claimed", "")) != "":
+		if _cubes.has(id):
 			continue
 		var d: Vector3 = b.get("dir", crew.grid.centers[int(b["cell"])])
 		if fd.angle_to(d) * crew.surface.radius > NEAR_M:
@@ -95,65 +106,140 @@ func sync() -> void:
 		_cubes[id] = _spawn_cube(b, d)
 
 
+func _retire(id: int, bale: Dictionary, d: Vector3) -> void:
+	bale["dir"] = d
+	bale["cell"] = crew.grid.cell_at(d)
+	_cubes[id].queue_free()
+	_cubes.erase(id)
+
+
+## On a busy bank the oldest sixty bales can all be on another street.
+## Give Lumi's own block first use of the same bodies. Keep the nearest
+## five metres intact and only swap a bale at least twice as far away.
+func _show_at_hand(fd: Vector3, live: Dictionary, close: Array[Array]) -> void:
+	var far: Array[Array] = []
+	if _cubes.size() + close.size() > MAX_CUBES:
+		for id: int in _cubes:
+			var c: JunkCube = _cubes[id]
+			if str(live[id].get("claimed", "")) != "" or bool(c.get_meta("reserved", false)):
+				continue
+			if c.linear_velocity.length() > 0.25:  # still rolling
+				continue
+			var d := crew.surface.up_at(c.global_position)
+			var distance := fd.angle_to(d) * crew.surface.radius
+			if distance > 0.5 * GlobeSpec.HEX_M:
+				far.append([distance, id, d])
+		if far.is_empty() and _cubes.size() >= MAX_CUBES:
+			return
+		far.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
+		close.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
+	for entry: Array in close:
+		if _cubes.size() >= MAX_CUBES:
+			if far.is_empty() or float(far.back()[0]) <= 2.0 * float(entry[0]):
+				break
+			var old: Array = far.pop_back()
+			_retire(old[1], live[old[1]], old[2])
+		_cubes[entry[1]] = _spawn_cube(live[entry[1]], entry[2])
+
+
 func _spawn_cube(b: Dictionary, d: Vector3) -> JunkCube:
 	var c := JunkCube.create(BigNum.from_float(float(b.get("raw", b["value"]))),  # [v4bots] raw: an adopted bale of Lumi's
 			b.get("info", bale_info(float(b.get("units", 10.0)))))
 	add_child(c)
 	var up: Vector3 = d
-	var p: Vector3 = crew.surface.ground(d) + up * (c.size * 0.5 + 0.04)
+	# Records store latitude and longitude. At the Wend the walking surface
+	# is the repaired deck, several metres above the riverbed.
+	var ground: Vector3 = crew.crossing.ground(d) if crew.crossing != null and crew.crossing.on_deck(d) else crew.surface.ground(d)
+	var p: Vector3 = ground + up * (c.size * 0.5 + 0.04)
 	c.global_transform = Transform3D(SphereMath.basis_from_up_fwd(up, SphereMath.any_perpendicular(up)), p)
 	return c
 
 
-## A hauler arrived for bale `b`: the cube (if any) goes.
-func take(id: int) -> void:
+## A record outside the visible area belongs to the crew. A physical bale may have
+## gone to Lumi, a belt or the scale between visual updates, even in this frame.
+func still_owned(id: int) -> bool:
+	if not _cubes.has(id):
+		return true
+	var c: Variant = _cubes[id]
+	return is_instance_valid(c) and not c.is_queued_for_deletion() and not c.carried and not c.claimed and c.get_parent() == self
+
+
+## Only the first carrier can take the bale. Mark the cube before deferred deletion.
+func take(id: int) -> bool:
+	if not still_owned(id):
+		_cubes.erase(id)
+		return false
 	var c: JunkCube = _cubes.get(id)
 	_cubes.erase(id)
-	if c != null and is_instance_valid(c) and not c.carried:
+	if c != null:
+		c.claimed = true
 		c.queue_free()
+	return true
 
 
 func cube_of(id: int) -> JunkCube:
-	var c: JunkCube = _cubes.get(id)
-	return c if c != null and is_instance_valid(c) else null
+	var c: Variant = _cubes.get(id)
+	return c if is_instance_valid(c) else null
 
 
-## The load on a Haul Bug's back (n bales, stacked), or none.
-static func dress_cargo(bot: SphereBot, n: int) -> void:
+## Only the worker that actually secured the bale can start the lift.
+## The physical cube is already claimed and queued for deletion.
+static func collect(bot: SphereBot, n: int, cube: JunkCube, info: Dictionary) -> void:
+	if not bot:
+		return
+	var rv := bot.visual as RobotVisual
+	if rv:
+		rv._seat_bale()
+	var source: MeshInstance3D = cube._visual if cube else null
+	var appearance: Material = source.material_override if source else _cargo_material(info)
+	var holder := dress_cargo(bot, n, {}, appearance)
+	if rv:
+		rv.lift_bale(holder, source)
+
+
+## Reuse every seated bale and strap. Beyond the visible limit the top
+## pair represents the newest pickup. The actual load stays in the crew.
+static func dress_cargo(bot: SphereBot, count: int, manual: Dictionary = {}, appearance: Material = null) -> Node3D:
 	if bot == null:
-		return
+		return null
 	var holder: Node3D = bot.get_node_or_null("Cargo") as Node3D
-	if n <= 0:
+	if count <= 0:
 		if holder:
-			holder.queue_free()
-		return
+			holder.free()
+		return null
 	if holder == null:
+		var last := bot.get_node_or_null("Delivery")
+		if last:
+			last.free()  # keep even rapid pickups inside the display budget
 		holder = Node3D.new()
 		holder.name = "Cargo"
 		bot.add_child(holder)
 		var rv: RobotVisual = bot.visual as RobotVisual
 		holder.position = (rv.hopper_point if rv else Vector3(0, 0.6, 0)) + Vector3(0, 0.12, 0)
-	n = mini(n, CARGO_SHOWN)  # [g11] a big load (SphereRobotKinds.load_mult) shows as a full back, not a tower
-	if holder.get_child_count() == n * 2:  # a bale and its strap each
-		return
-	for ch: Node in holder.get_children():
-		ch.queue_free()
+	var n := mini(count, CARGO_SHOWN)
+	var before := holder.get_child_count() >> 1
+	if before == n:
+		if appearance:
+			(holder.get_child(-2) as MeshInstance3D).material_override = appearance
+		return holder
+	while holder.get_child_count() > n * 2:
+		holder.get_child(-1).free()
+	if before > 0 and (before == 1 or n == 1):
+		for i: int in 2:  # centre a lone bale, make room beside it for the second
+			(holder.get_child(i) as Node3D).position.x = 0.0 if n == 1 else -0.2
+	if before > n:
+		return holder
 	if _cargo_mesh == null:
 		_cargo_mesh = JunkCube.bale_mesh()
 		_strap = JunkCube.strap_mesh()
-	var mat := ShaderMaterial.new()
-	mat.shader = preload("res://art/shaders/cube.gdshader")
-	var info: Dictionary = bale_info(10.0)
-	mat.set_shader_parameter("color_a", info["colors"][0])
-	mat.set_shader_parameter("color_b", info["colors"][1])
-	mat.set_shader_parameter("color_c", info["colors"][2])
-	mat.set_shader_parameter("mix_b", 0.35)
-	mat.set_shader_parameter("mix_c", 0.18)
-	mat.set_shader_parameter("detail_nrm", AssetLib.tex("rubble", "nor_gl"))
-	for k: int in n:
+	# Keep the same random draw per stack change as the original display.
+	var fallback := bale_info(10.0)
+	var mat: Material = appearance if appearance else _cargo_material(fallback)
+	for k: int in range(before, n):
 		var mi := MeshInstance3D.new()
 		mi.mesh = _cargo_mesh
-		mi.material_override = mat
+		var key := str(count - 1 if k == n - 1 else k)
+		mi.material_override = _cargo_material(JunkCube.restored_info(manual[key])) if manual.has(key) else mat
 		mi.scale = Vector3.ONE * 0.38
 		# [v10pace] two stacks side by side (a Haul Bug carries up to 6 and more with Longer Forks)
 		mi.position = Vector3((float(k % 2) - 0.5) * 0.4 if n > 1 else 0.0, 0.2 + floorf(k / 2.0) * 0.38, 0)
@@ -161,11 +247,90 @@ static func dress_cargo(bot: SphereBot, n: int) -> void:
 		holder.add_child(mi)
 		var st := MeshInstance3D.new()
 		st.mesh = _strap
-		st.material_override = Mats.metal("dark_steel")
+		st.material_override = JunkCube.strap_material()
 		st.scale = mi.scale
 		st.position = mi.position
 		st.rotation = mi.rotation
 		holder.add_child(st)
+	return holder
+
+
+static func _cargo_material(info: Dictionary) -> ShaderMaterial:
+	# Only a visual seed, so restoring cargo does not advance the simulation RNG.
+	return JunkCube.pressed_material(info, float(hash(info.get("colors", [])) % 10000) * 0.01)
+
+
+## Direct scale sales already own the money. Send the existing display
+## meshes into the chute, top first. No physical cubes or delayed payment.
+static func release_to_scale(bot: SphereBot, depot: Depot) -> void:
+	if not bot or not depot or Settings.reduced_motion or not depot.is_visible_in_tree():
+		return
+	var rv := bot.visual as RobotVisual
+	var holder := bot.get_node_or_null("Cargo") as Node3D
+	if not rv or rv._is_far or not holder or not holder.is_visible_in_tree():
+		return
+	var mouth := holder.to_local(depot.mouth_world())
+	if mouth.length_squared() > 12.0 * 12.0:
+		return
+	var up := (holder.global_basis.inverse() * depot.global_basis.y).normalized()
+	var starts: Array[Vector3] = []
+	for i: int in range(0, holder.get_child_count(), 2):
+		starts.append((holder.get_child(i) as Node3D).position)
+	rv.release_bale()
+	holder.name = "Delivery"
+	holder.top_level = true  # the empty driver can leave immediately
+	var seconds := clampf(0.3 + 0.04 * mouth.length(), 0.38, 0.68)
+	var total := seconds + (starts.size() - 1) * UNLOAD_GAP_S
+	var tw := holder.create_tween()
+	tw.tween_method(_into_chute.bind(holder, starts, mouth, up, seconds), 0.0, total, total)
+	tw.tween_callback(holder.queue_free)
+
+
+static func _into_chute(time: float, holder: Node3D, starts: Array[Vector3], mouth: Vector3, up: Vector3, seconds: float) -> void:
+	if Settings.reduced_motion:
+		holder.queue_free()
+		return
+	for k: int in starts.size():
+		var t := clampf((time - (starts.size() - k - 1) * UNLOAD_GAP_S) / seconds, 0.0, 1.0)
+		var p := smoothstep(0.0, 0.82, t)
+		var pos := starts[k].lerp(mouth, p) + up * (3.0 * p * (1.0 - p) - 0.55 * smoothstep(0.82, 1.0, t))
+		for j: int in 2:
+			var part := holder.get_child(2 * k + j) as Node3D
+			part.position = pos
+			part.visible = t < 1.0
+
+
+static func _available(c: JunkCube) -> bool:
+	return is_instance_valid(c) and not c.carried and not c.claimed and not c.is_queued_for_deletion() \
+		and not c.get_meta("reserved", false) and c.linear_velocity.length() <= 0.25
+
+
+## Preview the first driver's reachable work without starting the adoption
+## timer or taking any bales. Recheck paths at the usual 0.3 s sync or when
+## the pile changes size. A pickup or sale cancels eligibility immediately.
+func loose_at_home(enough: int = 0) -> int:
+	if not is_instance_valid(crew.world) or not is_instance_valid(crew.focus) or not crew.grid or not crew.surface:
+		return 0
+	var root := crew.world.get("_cubes_root") as Node
+	if not root or root.get_child_count() == 0:
+		return 0
+	if _loose_count != root.get_child_count():
+		_loose_count = root.get_child_count()
+		_first_load.clear()
+		var depot := crew.world.get("depot") as Node3D
+		for child: Node in root.get_children():
+			var c := child as JunkCube
+			if not _available(c) or not keep_for_haulers(c, depot):
+				continue
+			if crew.can_pick_up_bale(crew.hub_cell, crew.grid.cell_at(crew.surface.up_at(c.global_position))):
+				_first_load.append(c)
+	var waiting := 0
+	for c: JunkCube in _first_load:
+		if is_instance_valid(c) and c.get_parent() == root and _available(c):
+			waiting += 1
+			if waiting == enough:
+				break
+	return waiting
 
 
 ## [v4bots] Lumi's resting loose bales become crew bales (records + cubes under this node) while
@@ -180,20 +345,34 @@ func adopt_loose(dt: float) -> int:
 	var fd: Vector3 = crew.surface.up_at(crew.focus.global_position)
 	var depot: Node3D = crew.world.get("depot") as Node3D
 	var seen: Dictionary = {}
+	var opening := {}
 	var n: int = 0
 	for ch: Node in root.get_children():
 		var c: JunkCube = ch as JunkCube
-		if c == null or c.carried or c.claimed or c.is_queued_for_deletion() or bool(c.get_meta("reserved", false)):
+		if not _available(c):
 			continue
 		var key: int = c.get_instance_id()
-		if c.linear_velocity.length() > 0.25:
-			continue  # still rolling: the clock starts again
 		seen[key] = true
-		_rest[key] = float(_rest.get(key, 0.0)) + dt
-		if float(_rest[key]) < ADOPT_REST_S:  # [v14qa] not capped by MAX_CUBES: the cube is already there
+		var before := float(_rest.get(key, 0.0))
+		var rest := before + dt
+		_rest[key] = rest
+		if rest < ADOPT_REST_S:  # [v14qa] not capped by MAX_CUBES: the cube is already there
 			continue
 		var d: Vector3 = crew.surface.up_at(c.global_position)
-		if fd.angle_to(d) * crew.surface.radius > NEAR_M or not keep_for_haulers(c, depot, float(_rest[key])):
+		# The first block at Garden Row can be farther from the Bay than
+		# the visible bales. Its crew still works there. Recheck distant
+		# leftovers once per rest interval, including after a later hire.
+		var distant := fd.angle_to(d) * crew.surface.radius > NEAR_M
+		if distant and floori(before / ADOPT_REST_S) == floori(rest / ADOPT_REST_S):
+			continue
+		var hub := crew.nearest_hub(d)
+		if distant:
+			if not opening.has(hub):
+				opening[hub] = hub == crew.nearest_hub(fd) and _first_load_nearby(hub)
+			if opening[hub]:
+				continue
+		var scale: Node3D = depot if hub == crew.hub_cell else crew._yard_scale(hub)
+		if not keep_for_haulers(c, scale, rest):
 			continue
 		if not _a_hauler_can_fetch(d):
 			continue  # [g11] no Haul Bug of this base will ever come for it: it stays Lumi's
@@ -204,6 +383,20 @@ func adopt_loose(dt: float) -> int:
 		if not seen.has(k):
 			_rest.erase(k)
 	return n
+
+
+## Let a new pair finish its first nearby handoff before a long trip.
+## A second bale, the first sale, or leaving the yard ends this priority.
+func _first_load_nearby(hub: int) -> bool:
+	var working := false
+	for u: Dictionary in crew.units:
+		if u["hub"] != hub:
+			continue
+		if u["log"]["hauled"] > 0 or u["log"]["bales"] > 1:
+			return false
+		if u["role"] == "clean" and u["mode"] in ["hello", "go", "work"] and crew._focus_dist(crew.unit_dir(u)) <= NEAR_M:
+			working = true
+	return working
 
 
 ## False for a bale Lumi is cashing or feeding himself (a pad, or right by the Depot).
@@ -237,29 +430,33 @@ func adopt(c: JunkCube) -> int:
 	return id
 
 
-## [g11] True when some Haul Bug would fetch a bale lying at `d`: one of a base in whose reach it
+## A cleaning Multibot offers to carry Lumi's bales only between sweeps.
+## Until it runs out of cleaning jobs, loose cubes still belong to Lumi.
+static func _available_to_haul(u: Dictionary) -> bool:
+	return u["role"] == "haul" or (u["type"] == "multibot" and u["role"] == "clean"
+		and u["mode"] == "idle" and u["idle"] == "zone clean")
+
+
+## [g11] True when some hauler would fetch a bale lying at `d`: one of a base in whose reach it
 ## lies (SphereCrew._find_haul's rule), on land joined to that base's scale. A Haul Bug anywhere
 ## used to be enough: with two at home, every bale Lumi put down at a far base became the crew's
 ## and lay there for good (108 at two far bases by bot minute 38 of a soak, 240 by minute 100),
 ## and so did a bale pressed on a far shore of a lake.
 func _a_hauler_can_fetch(d: Vector3) -> bool:
 	var cell: int = crew.grid.cell_at(d)
-	var reach: float = crew.region_m() + 60.0
 	var tried: Dictionary = {}
 	for u: Dictionary in crew.units:
-		if str(u.get("role", "")) != "haul" or tried.has(int(u["hub"])):
+		if not _available_to_haul(u) or tried.has(int(u["hub"])):
 			continue
 		var hub: int = int(u["hub"])
 		tried[hub] = true
-		if crew.hubs.size() > 1 and crew.grid.distance_m(cell, hub) > reach:
-			continue
-		if crew.haul_land(hub).has(crew.land_cell(cell)):
+		if crew.can_haul(hub, cell):
 			return true
 	return false
 
 
 func _has_hauler() -> bool:
 	for u: Dictionary in crew.units:
-		if str(u.get("role", "")) == "haul":
+		if _available_to_haul(u):
 			return true
 	return false

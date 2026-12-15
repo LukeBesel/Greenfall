@@ -102,4 +102,4 @@ func test_rime_ice_patch_faces_up() -> void:
 		var g: Vector3 = (v[idx[t + 2]] - v[idx[t]]).cross(v[idx[t + 1]] - v[idx[t]])
 		if g.y > 0.0:
 			up += 1
-	assert_gt(up, idx.size() / 3 * 0.95, "ice front faces point up (visible from above)")
+	assert_gt(float(up), idx.size() / 3.0 * 0.95, "ice front faces point up (visible from above)")

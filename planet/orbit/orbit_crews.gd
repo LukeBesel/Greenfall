@@ -151,6 +151,7 @@ func cleaned_by_bots() -> int:
 ## for --orbit-bots only.
 
 var crew: SphereCrew
+var local_hop: HubHop
 
 # --- [v6crew] Looking at a robot; what a hub's crew did while Lumi was away ---------------------
 ## Lumi stands this close to a robot: its line shows as the prompt (what it does, or why it can't).
@@ -179,29 +180,90 @@ func robot_prompt(pos: Vector3) -> String:
 	return "~ " + CrewTalk.look_text(crew, best) if not best.is_empty() else ""
 
 
-## Once a second: time each hub's crew has worked unwatched, and the one note on Lumi's return.
+## Cells ordered outside a robot's home district still belong to its own crew.
+func work_log(cell: int) -> Dictionary:
+	for u: Dictionary in crew.robots():
+		if int(u["job"]) == cell:
+			return crew._hub_log(int(u["hub"]))
+	return crew._hub_log(crew.nearest_hub(crew.grid.centers[cell]))
+
+
+## The Clean reward is credited on the next garden sample. Attribute it
+## to the shift that did the work, only if the report is still unread.
+func record_clean_level(cell: int, levels: HexLevels) -> void:
+	if not crew or not levels:
+		return
+	var key := str(cell)
+	for h: int in crew.hub_log:
+		var report: Dictionary = crew.hub_log[h]
+		if report.has("pending_clean") and report["pending_clean"].erase(key):
+			if report["pending_clean"].is_empty():
+				report.erase("pending_clean")
+			var reward: Dictionary = levels.level_def(1).get("reward", {})
+			report["bonus"] = float(report.get("bonus", 0.0)) + float(reward.get("cubes", 0.0))
+			return
+
+
+## Capture the badge before reading clears the shift. The display language
+## and the abbreviated amount should never decide which currency it was.
+func announce_return(hub: int, yard: String = "") -> void:
+	if crew == null or not crew.hub_log.has(hub):
+		return
+	var report := crew._hub_log(hub)
+	var kind := "crew_clean"
+	if float(report.get("cubes", 0.0)) + float(report.get("bonus", 0.0)) >= 1.0:
+		kind = "crew_sale"
+	elif int(report.get("parts", 0)) > 0:
+		kind = "crew_parts"
+	var text := take_return_report(hub, false, yard)
+	if not text.is_empty():
+		EventBus.toast.emit(text, kind)
+
+
+## Reading the log clears the report. Rewards were credited at work time.
+## A local flight has its own title even after a short trip. Walks and
+## interplanetary flights only report long shifts. Name the yard on a
+## return from orbit since its shift can predate the trip by hours.
+func take_return_report(hub: int, landed: bool = true, yard: String = "") -> String:
+	if crew == null or not crew.hub_log.has(hub):
+		return ""
+	var log := crew._hub_log(hub)
+	var line := ""
+	if landed:
+		line = CrewTalk.return_line(log)
+	elif float(log["t"]) >= AWAY_S and _away_quiet <= 0.0:
+		if not yard.is_empty() or log.has("kept") or int(log.get("parts", 0)) > 0:
+			line = CrewTalk.return_line(log)
+			if not yard.is_empty() and not line.is_empty():
+				line = (tr("Since your last visit to %s") % yard) + "  ·  " + line
+		else:
+			line = CrewTalk.away_text(int(log["cells"]), float(log["cubes"]) + float(log.get("bonus", 0.0)))
+	for key: String in ["cells", "cubes", "bales", "t"]:
+		log[key] = 0.0
+	for key: String in ["kept", "bonus", "parts", "pending_clean"]:
+		log.erase(key)
+	return line
+
+
+## Once a second: time each hub's crew has worked unwatched. During a
+## descent Lumi enters HERE_M before touchdown, so leave its log for the title.
 func _away_tick(dt: float) -> void:
 	if crew == null or crew.focus == null or not is_instance_valid(crew.focus):
 		return
 	_away_quiet = maxf(0.0, _away_quiet - dt)
 	var at: Vector3 = crew.surface.up_at(crew.focus.global_position)
-	var seen: Dictionary = {}
+	var flying := is_instance_valid(local_hop) and local_hop.flying
 	for u: Dictionary in crew.robots():
-		var h: int = int(u["hub"])
-		if seen.has(h):
-			continue
-		seen[h] = true
+		crew._hub_log(int(u["hub"]))
+	for h: int in crew.hub_log:  # includes unstaffed yards with a working keeper
+		if h < 0 or h >= crew.grid.cell_count():
+			continue  # a log from a previous layout can outlive its crew
 		var log: Dictionary = crew._hub_log(h)
 		var m: float = at.angle_to(crew.grid.centers[h]) * crew.surface.radius
 		if m > GONE_M:
 			log["t"] = float(log["t"]) + dt
-		elif m < HERE_M:
-			if float(log["t"]) >= AWAY_S and _away_quiet <= 0.0:
-				var text: String = CrewTalk.away_text(int(log["cells"]), float(log["cubes"]))
-				if text != "":
-					EventBus.toast.emit(text, "info")
-			for k: String in ["cells", "cubes", "bales", "t"]:
-				log[k] = 0.0
+		elif m < HERE_M and not flying:
+			announce_return(h)
 
 
 ## [v9b] "Clean N hexes" counts the robots' hexes too: while such a step is on the card, a robot's
@@ -224,6 +286,8 @@ func _robot_hex_note(w: Node) -> void:
 ## Builds the crew into the slice (`so` = SliceOrbit, after Patch and the camera exist).
 func build_crew(so: Node) -> SphereCrew:
 	var g: Object = so.get("globe")
+	var sites := so.get("sites") as OrbitSites
+	local_hop = sites.hop if sites else null
 	var patch: Node3D = (so.get("w") as Node).get("patch")
 	crew = SphereCrewDev.install(g, so.get("w"), patch, so.get("cam"), Callable(g, "write_cell"))
 	# Robot-cleaned hexes go through the player's flow (bonus, stats, milestones, hex levels via
@@ -232,7 +296,7 @@ func build_crew(so: Node) -> SphereCrew:
 		var lumi: Node3D = (so.get("w") as Node).get("patch")
 		var near: bool = lumi != null and lumi.global_position.distance_to((g.get("field") as SphereField).hex_center(c)) < 60.0
 		if so.has_method("on_hex_clean"):
-			so.call("on_hex_clean", c, not near)
+			so.call("on_hex_clean", c, not near, work_log(c))
 			_robot_hex_note(so.get("w") as Node)  # [v9b]
 		else:
 			var f: SphereField = g.get("field")
@@ -262,6 +326,10 @@ func _watch_sites(g: Object) -> void:
 	var add: Callable = func(i: int, p: SitePrefab) -> void:
 		if p == null or crew == null:
 			return
+		if sm.is_inside_tree() and BuildBudget.current == null:  # [perf] in play: a frame of its own, after the town's last build frame (12-18 ms)
+			await sm.get_tree().process_frame
+			if not is_instance_valid(p) or not p.is_inside_tree() or crew == null or sm.prefabs[i] != p:
+				return
 		var circ: Array = SphereObstacles.circles(p, crew.surface)
 		crew.set_obstacles("site%d" % i, circ)
 		if not p.rebuilt.is_connected(_on_site_rebuilt.bind(i, p)):
@@ -297,7 +365,7 @@ func restore_crew(_so: Node, od: Dictionary) -> void:
 ## its grid (RemoteProgress.snapshot_from_save, SphereWork.estimate): the HUD planet %'s counts
 ## (SiteManager.planet_counts) and, per hub that has robots, its crew region (the cells catch_up
 ## works) as [land junk units, lake junk units, dirty cells that count for the planet %, their units,
-## SphereWork.clean_steps (the units at which each tenth of those turns clean)].
+## legacy ten-point samples, whole-cell budget runs].
 func region_summary(sm: SiteManager) -> Dictionary:
 	if crew == null or globe == null:
 		return {}
@@ -311,27 +379,40 @@ func region_summary(sm: SiteManager) -> Dictionary:
 		if hubs.has(str(h)) or h < 0:
 			continue
 		var reg: Array = _region_lists(h)
-		var list: PackedInt32Array = reg[0]
-		var dirty: int = 0
-		var du: float = 0.0
-		for c: int in list:
-			if cells.is_dirty(c) and counts.call(c):
-				dirty += 1
-				du += cells.junk[c] * SphereWork.UNITS_PER_CELL
-		hubs[str(h)] = [snappedf(SphereWork.units_left(cells, list), 0.01), snappedf(SphereWork.units_left(cells, reg[1]), 0.01), dirty,
-			snappedf(du, 0.01), SphereWork.clean_steps(cells, list, counts)]
+		var land := SphereWork.land_summary(cells, reg[0], counts)
+		hubs[str(h)] = [snappedf(land["land_units"], 0.01), snappedf(SphereWork.units_left(cells, reg[1]), 0.01),
+			land["dirty"], snappedf(land["dirty_units"], 0.01), land["steps"], land["runs"]]
 	return {"pct": [pc.x, pc.y], "hubs": hubs}
 
 
-## A hub's crew region as [land cells, lake cells] (SphereWork.region / region_water), kept: the
-## grid and the lakes never change, and a save asks every minute.
+## While Lumi is on another planet, a woken Verdance yard can finish the
+## same land its keepers tend when Lumi is elsewhere on this planet.
+## The home crew has its own river routes. Lake jobs keep their old range.
+func _land_rings(h: int) -> int:
+	var sm := globe.site_manager
+	if h != crew.hub_cell and sm and sm.planet_id == "verdance" and crew.rings < SiteManager.REGION_RINGS:
+		for i: int in range(1, sm.sites.size()):
+			if int(sm.sites[i]["cell"]) == h and HubPlan.woken(i):
+				return SiteManager.REGION_RINGS
+	return crew.rings
+
+
+## Cache one pair of lists per yard. A worker can be hired and saved
+## before the landmark wakes, so recheck the range when using the pair.
 var _regions: Dictionary = {}
 
 
 func _region_lists(h: int) -> Array:
-	if not _regions.has(h):
-		_regions[h] = [SphereWork.region(globe.grid, globe.cells, h, crew.rings), SphereWork.region_water(globe.grid, globe.cells, h, crew.rings)]
-	return _regions[h]
+	var rings := _land_rings(h)
+	if not _regions.has(h) or _regions[h][2] != rings:
+		_regions[h] = [SphereWork.region(globe.grid, globe.cells, h, rings),
+			SphereWork.region_water(globe.grid, globe.cells, h, crew.rings), rings]
+	var land: PackedInt32Array = _regions[h][0]
+	if crew.crossing != null and h == crew.hub_cell:
+		land = crew.crossing.region(land)
+	# The saved estimate and the actual landing use the same connected land.
+	# haul_land refreshes on a bridge repair. Skimmers still get every lake.
+	return [crew.filter_land(h, land), _regions[h][1]]
 
 
 ## This planet's crews catch up on `play_s` seconds of PLAY they worked while Lumi was on another
@@ -344,11 +425,18 @@ func catch_up(play_s: float, pace: float = 1.0) -> Dictionary:
 		var h: int = int(u["hub"])
 		if not by_hub.has(h):
 			by_hub[h] = []
-		(by_hub[h] as Array).append({"type": u["type"], "tier": u["tier"]})
+		(by_hub[h] as Array).append({"type": u["type"], "tier": u["tier"], "role": u["role"]})
 	var hubs: Array = []
 	for h: int in by_hub:
-		hubs.append({"cell": h, "robots": by_hub[h]})
+		hubs.append({"cell": h, "robots": by_hub[h], "rings": crew.rings, "land_cells": _region_lists(h)[0]})
 	var res: Dictionary = SphereWork.catch_up(g.get("grid"), g.get("cells"), g.get("field"), hubs, play_s, crew.planet_id, pace)
+	var world: Node = get_parent()
+	var levels: HexLevels = world.get("hex_levels") as HexLevels if world else null
+	if levels != null:
+		levels.track_away(res["cleaned_land"])
+	var shards: ShardSystem = world.get("shards") as ShardSystem if world else null
+	if shards and not res["cleaned_land"].is_empty():
+		shards.reveal_clean()
 	_away_quiet = 60.0  # [v6crew] the arrival note covers it: no second "while you were away"
 	var jv: Object = g.get("junk_view")
 	if jv != null:
@@ -356,7 +444,7 @@ func catch_up(play_s: float, pace: float = 1.0) -> Dictionary:
 			jv.call("hide_piece", pid)
 		if jv.has_method("refresh_hex"):
 			for h: Dictionary in res["hubs"]:
-				for c: int in SphereWork.region(g.grid, g.cells, int(h["hub"]), crew.rings):
+				for c: int in _region_lists(int(h["hub"]))[0]:
 					if g.field.materialized[c] == 1:
 						jv.call("refresh_hex", c)
 	return res

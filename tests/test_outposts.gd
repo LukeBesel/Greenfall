@@ -71,6 +71,54 @@ func _clean_hex(w: FakeWorld, i: int) -> void:
 		w.field.remove_piece(pid)
 
 
+func test_leaving_during_a_hub_switch_releases_only_its_own_work() -> void:
+	# Continue at an outlying town starts these systems over several frames.
+	# The player can leave before either placement pass has finished.
+	var grid := SphereGrid.for_hex_size(3)
+	for key: String in ["Outposts", "EasterEggs"]:
+		for replace: bool in [false, true]:
+			var w := FakeWorld.new()
+			add_child(w)
+			var field := SphereField.new(grid, SphereTerrain.new(grid), SphereCells.new(grid.cell_count()))
+			w.field = field
+			var frame := HubFrame.new()
+			w.add_child(frame)
+			frame.set_process(false)
+			frame.so = SliceOrbit.new()
+			w.add_child(frame.so)
+			frame.so.globe = OrbitPlanet.new()
+			w.add_child(frame.so.globe)
+			frame.so.globe.set_process(false)
+			frame.so.globe.sites.append({"transform": Transform3D(Basis(), Vector3.UP * grid.radius_m)})
+			frame.host(key, func(host: HubFrame, hub: int) -> Node:
+				var n: Node = Outposts.new() if key == "Outposts" else EasterEggs.new()
+				n.world = w
+				n.hub_index = hub
+				n.frame_cells = PackedInt32Array(range(grid.cell_count()))
+				host.add_child(n)
+				n.setup()
+				return n)
+			var busy := BuildBudget.busy
+			frame._set_hub_spread(0)
+			var active := BuildBudget.current
+			active._slice_us = 1  # force a yield at the first placement check
+			active.play_slice_us = 1
+			await get_tree().process_frame
+			var host := frame.node(key)
+			assert_not_null(host)
+			if key == "Outposts":
+				assert_true((host as Outposts).building, "the outpost scan is still in progress")
+			else:
+				assert_eq(BuildBudget.busy, busy + 1, "the egg planner has an outstanding job")
+			var next := BuildBudget.begin(get_tree()) if replace else null
+			w.free()
+			await get_tree().process_frame  # a static scan can resume after its owner has gone
+			assert_eq(BuildBudget.current, next, "unloading %s preserves the next scene's budget" % key)
+			assert_eq(BuildBudget.busy, busy, "the next loader can leave idle after unloading %s" % key)
+			if BuildBudget.current:
+				BuildBudget.end()
+
+
 func test_plan_is_deterministic_and_on_the_frontier() -> void:
 	for seed_v: int in [4471, 5480, 7498, 9000]:
 		for wild: bool in [false, true]:
@@ -138,6 +186,131 @@ func test_upgrades_bigger_skip_then_recharge_pad() -> void:
 	assert_eq(op.upgrade_block(0), "Fully upgraded.")
 	assert_false(op.upgrade(0, false))
 	assert_eq(int(GameState.stats.get("outpost_pads", 0)), 1)
+
+
+func test_upgrade_prompt_keeps_the_price_bale_rate_and_action_at_720p() -> void:
+	var w := _world()
+	var posts := w.outposts
+	var prompt := WorldPrompt.make(HudReadable.PX_TITLE)
+	prompt.theme = HudReadable.theme()
+	add_child_autofree(prompt)
+	prompt.set_process(false)
+	prompt.max_w = 1280.0 - 2.0 * HudReadable.SAFE
+	var locale := TranslationServer.get_locale()
+	var pad := Settings.last_input_pad
+	var widest := 0.0
+	for code: String in Settings.SYSTEM_LOCALES:
+		TranslationServer.set_locale(code)
+		CJKFallback.apply(code)
+		for level: int in [1, 2]:
+			posts._set_level(0, level)
+			var cost := posts.upgrade_cost(0)
+			for funded: bool in [false, true]:
+				GameState.currencies = {}
+				if funded:
+					for k: String in cost:
+						GameState.currencies[k] = BigNum.from_float(float(cost[k]))
+				var bill := {}
+				var line := w.interactables.prompt(posts.items[0].anchor.global_position, bill)
+				assert_eq(bill, cost)
+				assert_eq(line, posts.prompt(0))
+				var shown := WorldPrompt.parse(line, bill)
+				assert_has(shown.parts, ["price", "cubes", Currencies.exact_text(cost.cubes)], code)
+				assert_has(shown.parts, ["price", "parts", Currencies.exact_text(cost.parts)], code)
+				assert_eq(shown.parts[0], ["glyph", "interact"], code)
+				assert_eq(shown.dim, not funded, code)
+				assert_string_contains(line, Outposts.cost_text(cost))
+				assert_string_contains(line, tr("Bales +%d%%") % 15)
+				if level == 2:
+					assert_string_contains(line, "→ +20%")
+				for device: bool in [false, true]:
+					Settings.last_input_pad = device
+					var layout := prompt.measure(line, bill)
+					widest = maxf(widest, float(layout.w))
+					assert_eq(layout.lines, 1, line)
+					assert_lte(float(layout.w), prompt.max_w, code)
+	TranslationServer.set_locale(locale)
+	CJKFallback.apply(locale)
+	Settings.last_input_pad = pad
+	print("[outpost] widest 720p prompt %.1f / %.1f" % [widest, prompt.max_w])
+
+
+func test_field_price_keeps_exact_pairs_and_leaves_the_original_action_readable() -> void:
+	var prompt := WorldPrompt.make(HudReadable.PX_TITLE)
+	add_child_autofree(prompt)
+	prompt.set_process(false)
+	prompt.max_w = WorldPrompt.MIN_COLUMN
+	var cost := {"cubes": 12345, "parts": 25}
+	var line := tr("E   Build the rocket here  (%s)") % Currencies.cost_text(cost)
+	prompt.text = line
+	prompt.bill = cost
+	prompt._process(0.3)
+	assert_eq(prompt.text, line)
+	assert_string_contains(prompt.accessibility_name, Currencies.cost_text(cost, 1.0, true))
+	assert_gt(prompt.line_count(), 1)
+	assert_lte(prompt.content_width(), prompt.max_w)
+	var prices := []
+	for row: Array in prompt._lay.lines:
+		for item: Array in row:
+			if item[0] == "price":
+				prices.append(item[1])
+	assert_eq(prices, [["price", "cubes", Currencies.exact_text(12345)], ["price", "parts", "25"]])
+	cost.clear()
+	prompt._process(0.3)
+	assert_true(prompt.accessibility_name.is_empty())
+	assert_eq(prompt.shown.parts, WorldPrompt.parse(line).parts, "moving away removes the purchase even with unchanged text")
+	var bridge := {"parts": 25}
+	var repair := tr("E   Repair the Wend Bridge  (%s)") % Currencies.cost_text(bridge)
+	assert_eq(WorldPrompt.parse(repair, bridge).parts[-1], ["price", "parts", "25"])
+	assert_eq(WorldPrompt.parse("E   25 / 60", bridge), WorldPrompt.parse("E   25 / 60"))
+
+
+func test_signal_tower_field_price_matches_each_upgrade_on_pad_and_rebound_keyboard() -> void:
+	var flags := GameState.flags
+	var profile := CradleMode.profile
+	var pad := Settings.last_input_pad
+	var bindings := InputMap.action_get_events("interact")
+	GameState.flags = {"signal_tower": 1}
+	CradleMode.profile = {}
+	InputMap.action_erase_events("interact")
+	InputMap.action_add_event("interact", Settings._key(KEY_F))
+	InputMap.action_add_event("interact", Settings._joy(JOY_BUTTON_A))
+	var yard := FakeWorld.new()
+	add_child_autofree(yard)
+	yard.interactables = Interactables.new()
+	yard.add_child(yard.interactables)
+	var tower := SignalTower.new()
+	tower.world = yard
+	yard.add_child(tower)
+	var hud := HUD.new()
+	hud.process_mode = Node.PROCESS_MODE_DISABLED
+	add_child_autofree(hud)
+	var bill := {}
+	for tier: int in range(1, SignalTower.max_tier()):
+		var cost: Dictionary = SignalTower.cfg().tiers[tier].cost
+		for device: bool in [true, false]:
+			Settings.last_input_pad = device
+			var line := hud._prompt_text(yard.interactables.prompt(tower.global_position, bill))
+			assert_string_starts_with(line, Settings.glyph("interact") + "  ")
+			assert_eq(bill, cost)
+			var shown := WorldPrompt.parse(line, bill)
+			assert_has(shown.parts, ["glyph", "interact"])
+			for id: String in Currencies.IDS:
+				assert_has(shown.parts, ["price", id, Currencies.exact_text(cost[id])])
+		for id: String in Currencies.IDS:
+			GameState.currencies[id] = BigNum.from_float(cost[id])
+		assert_true(yard.interactables.try_use(tower.global_position))
+		assert_eq(SignalTower.tier(), tier + 1)
+		for id: String in Currencies.IDS:
+			assert_true(GameState.get_currency(id).is_zero())
+	assert_eq(yard.interactables.prompt(tower.global_position, bill), "")
+	assert_true(bill.is_empty(), "the last upgrade retires both prices")
+	InputMap.action_erase_events("interact")
+	for event: InputEvent in bindings:
+		InputMap.action_add_event("interact", event)
+	Settings.last_input_pad = pad
+	CradleMode.profile = profile
+	GameState.flags = flags
 
 
 func test_haulers_deliver_to_the_nearest_working_scale() -> void:

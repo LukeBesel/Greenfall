@@ -71,8 +71,7 @@ func _sign(title: String, dark: Material) -> void:
 
 
 ## Shows the figures that have been collected.
-func refresh() -> void:
-	var have: Array = EggCollect.parts(egg_id)
+func refresh(have: Array = EggCollect.parts(egg_id)) -> void:
 	var n: int = 0
 	for i: int in figures.size():
 		var on: bool = i in have
@@ -102,8 +101,8 @@ func salute(look_at_pos: Vector3) -> void:
 		var g: Node3D = figures[i]
 		if not g.visible:
 			continue
-		var to: Vector3 = look_at_pos - g.global_position if is_inside_tree() else Vector3(0, 0, 1)
-		var want: float = atan2(to.x, to.z) - global_rotation.y if is_inside_tree() else 0.0
+		var to: Vector3 = to_local(look_at_pos) - g.position if is_inside_tree() else Vector3(0, 0, 1)
+		var want: float = atan2(to.x, to.z)
 		var tw := g.create_tween()
 		tw.tween_interval(0.15 * i)
 		tw.tween_property(g, "rotation:y", want, 1.2).set_trans(Tween.TRANS_SINE)

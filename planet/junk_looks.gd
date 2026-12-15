@@ -7,9 +7,10 @@ extends RefCounted
 ##   build_junk.py: CRT monitor, open PC case, keyboard, boxes, a crate of parts, ...; and
 ##   junk_kit_b.glb, the colony's own hardware: power cell, hull plate, drone, ...) for a share
 ##   of its pieces, fitted into the model's own box so it sits where the model sat;
-## - every piece, scan or kit, is drawn with art/shaders/junk_piece.gdshader: aged colour, dirt
-##   climbing from the ground, a damp band and contact darkening at its base (junk_far.gdshader
-##   in the far band).
+## - scans and imported kits use junk_piece.gdshader for aged colour, dirt and
+##   contact darkening, with junk_far.gdshader for distant vertex colours.
+## - built-up finds such as the radio and returns sack keep their shared
+##   salvage_models.gdshader, including the contents, as one draw per band.
 ## A look id is "" (the model itself) or "<model>#<k>" (the model's k-th kit variant).
 
 const DATA: String = "res://data/junk_looks.json"
@@ -20,6 +21,22 @@ const KITS: Array[String] = ["junk_kit", "junk_kit_b"]
 const KIT_DIR: String = "res://art/models/junk/"
 const PIECE_SHADER: String = "res://art/shaders/junk_piece.gdshader"
 const FAR_SHADER: String = "res://art/shaders/junk_far.gdshader"
+const QuayProps := preload("res://art/quay_props.gd")
+const Salvage := preload("res://art/salvage_models.gd")
+# Shared by both distance bands. A finish is selected by the actual mesh,
+# so a battery substituted for a food tin never gets a paper food label.
+enum Finish { ORIGINAL, SACK, TARP, DRINK, TIN, PET, CARTON, CRATE, MONITOR, TOWER, PARCEL }
+const FINISHES := {
+	"trashbag": Finish.SACK, "tarp_heap": Finish.TARP,
+	"can_crushed": Finish.DRINK, "can_rusted": Finish.TIN, "bottle_pet": Finish.PET,
+	"box_open": Finish.CARTON, "box_crushed": Finish.CARTON, "crate_parts": Finish.CRATE,
+	"crt_monitor": Finish.MONITOR, "pc_case": Finish.TOWER, "cardboard_box_01": Finish.PARCEL,
+}
+const INKS := {
+	"can_rusted": Color("aa3826"), "lubricant_spray": Color("395967"),
+	"bleach_bottle": Color("2f617f"), "multi_cleaner_bottle": Color("377c76"),
+	"all_purpose_cleaner": Color("9c6138"), "plastic_bottle_gallon": Color("4a728e"),
+}
 
 static var _data: Dictionary = {}
 static var _loaded: bool = false
@@ -46,18 +63,18 @@ static func enabled() -> bool:
 	return not data().is_empty()
 
 
-## The kit variants of a model: Array of {mesh, share, rot?, scale?, flat?}.
+## The kit variants of a model: Array of {mesh, share, rot?, scale?, flat?, pivot?}.
 static func variants(model: String) -> Array:
 	return (data().get("looks", {}) as Dictionary).get(model, [])
 
 
 ## The look of one piece: `key` is any number that stays the same for the piece from run to run
 ## (the view uses cell * 4096 + its index in the cell).
-static func pick(model: String, key: int) -> String:
+static func pick(model: String, key: int, offset: float = 0.0) -> String:
 	var vs: Array = variants(model)
 	if vs.is_empty():
 		return ""
-	var r: float = float(hash([model, key, 9173]) % 100000) / 100000.0
+	var r := fposmod(float(hash([model, key, 9173]) % 100000) / 100000.0 + offset, 1.0)
 	for k: int in vs.size():
 		r -= float((vs[k] as Dictionary).get("share", 0.0))
 		if r < 0.0:
@@ -93,6 +110,8 @@ static func all_looks() -> PackedStringArray:
 
 
 static func kit_mesh(name: String, lod: int) -> Mesh:
+	if Salvage.has_item(name):
+		return Salvage.new().mesh(name, 1 - lod)
 	if _kit.is_empty():
 		for kit: String in KITS:
 			var path: String = KIT_DIR + kit + ".glb"
@@ -124,8 +143,8 @@ static func fetch() -> void:
 
 
 ## A kit variant fitted into its host model's box: turned (rot, degrees), scaled to fit (times
-## `scale`), its base on the host's base and centred where the host is centred, so the piece's own
-## transform and seat hold. lod 0 near, 1 far.
+## `scale`), its base on the host's base and centred on the host or its pickup
+## pivot, so the piece's own transform and seat hold. lod 0 near, 1 far.
 static func look_mesh(look: String, lod: int) -> Mesh:
 	var key: String = "%s|%d" % [look, lod]
 	if _fit.has(key):
@@ -148,7 +167,9 @@ static func look_mesh(look: String, lod: int) -> Mesh:
 	s *= minf(1.0, cap)
 	var xf := Transform3D(b.scaled(Vector3.ONE * s), Vector3.ZERO)
 	var fb: AABB = xf * src0.get_aabb()
-	var hc: Vector3 = hb.get_center()
+	# The wine scan's origin is the first bottle, 302 mm off centre. A
+	# compact replacement there would sit entirely outside its aim cue.
+	var hc: Vector3 = Vector3.ZERO if sp.get("pivot", false) else hb.get_center()
 	var fc: Vector3 = fb.get_center()
 	xf.origin = Vector3(hc.x - fc.x, hb.position.y - fb.position.y, hc.z - fc.z)
 	_fit_box[look] = xf * src0.get_aabb()
@@ -172,7 +193,11 @@ static func look_mesh(look: String, lod: int) -> Mesh:
 		arr[Mesh.ARRAY_TANGENT] = tg
 	var out := ArrayMesh.new()
 	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
-	out.surface_set_material(0, _kit_material(look, _fit_box[look], lod == 1, kit_of(str(sp.get("mesh", "")))))
+	var piece: String = sp["mesh"]
+	if Salvage.has_item(piece):
+		out.surface_set_material(0, src.surface_get_material(0))
+	else:
+		out.surface_set_material(0, _kit_material(look, _fit_box[look], lod == 1, kit_of(piece)))
 	_fit[key] = out
 	return out
 
@@ -196,6 +221,20 @@ static func lie_drop(look: String) -> float:
 	if is_flat(look):
 		return hb.size.z * 0.5 + hb.position.y  # back on its base: lying seat minus upright seat
 	return maxf(0.0, (hb.size.z - look_aabb(look, "").size.z) * 0.5)
+
+
+## A loose sack slumps, a tightly packed one stands tall and narrow. Its
+## existing scale jitter supplies the variation, independent of load order,
+## LOD and how many bites have already been taken. Never enlarge the mesh.
+static func sack_pose(xf: Transform3D, box: AABB) -> Transform3D:
+	var bottom := box.get_center()
+	bottom.y = box.position.y
+	var seat := xf * bottom
+	var fullness := fposmod(xf.basis.x.length() * 19.7, 1.0)
+	xf.basis.y *= lerpf(0.54, 1.0, fullness)
+	xf.basis.z *= lerpf(1.0, 0.78, fullness)
+	xf.origin = seat - xf.basis * bottom
+	return xf
 
 
 static func _tone(model: String) -> Dictionary:
@@ -247,7 +286,12 @@ static func _kit_material(look: String, box: AABB, far: bool = false, kit: Strin
 	if _mats.has(key):
 		return _mats[key]
 	var m := ShaderMaterial.new()
-	m.shader = _shader(false)
+	var item := look.trim_prefix("item:") if look.begins_with("item:") else ""
+	if not far and QuayProps.PROFILES.has(item):
+		m.shader = QuayProps.SHADER
+		m.set_shader_parameter("profile", QuayProps.PROFILES[item])
+	else:
+		m.shader = _shader(false)
 	m.set_shader_parameter("albedo_tex", load("%s%s_albedo.png" % [KIT_DIR, kit]))
 	m.set_shader_parameter("orm_tex", load("%s%s_orm.png" % [KIT_DIR, kit]))
 	m.set_shader_parameter("normal_tex", load("%s%s_normal.png" % [KIT_DIR, kit]))
@@ -257,6 +301,10 @@ static func _kit_material(look: String, box: AABB, far: bool = false, kit: Strin
 	if look != "":
 		_apply_tone(m, _kit_tone(kit), box)
 		var sp: Dictionary = spec(look)
+		if item == "":
+			m.set_shader_parameter("finish", FINISHES.get(sp.get("mesh", ""), Finish.ORIGINAL))
+			if INKS.has(host(look)):
+				m.set_shader_parameter("ink", INKS[host(look)])
 		if sp.has("val"):
 			m.set_shader_parameter("val", float(sp["val"]))
 		if sp.has("tint"):
@@ -278,6 +326,7 @@ static func piece_material(src: Material, model: String, box: AABB) -> Material:
 		return _mats[key]
 	var m := ShaderMaterial.new()
 	m.shader = _shader(false)
+	m.set_shader_parameter("finish", FINISHES.get(model, Finish.ORIGINAL))
 	if bm.albedo_texture:
 		m.set_shader_parameter("albedo_tex", bm.albedo_texture)
 	m.set_shader_parameter("albedo", bm.albedo_color)
@@ -350,8 +399,11 @@ static func far(mesh: Mesh, model: String) -> Mesh:
 	return dressed(mesh, model)
 
 
-## A kit piece as it is (no host model): the litter carpet's small items.
+## Standalone kit pieces. The landing deck uses LOD 0 and the litter carpet
+## uses LOD 1. Host-fitted field pickups use look_mesh and keep their budget.
 static func kit_item(name: String, lod: int) -> Mesh:
+	if Salvage.has_item(name):
+		return Salvage.new().mesh(name, 2 if lod == 0 else 0)
 	var key: String = "item:%s|%d" % [name, lod]
 	if _fit.has(key):
 		return _fit[key]
@@ -359,7 +411,10 @@ static func kit_item(name: String, lod: int) -> Mesh:
 	var out: Mesh = src
 	if src != null:
 		out = ArrayMesh.new()
-		(out as ArrayMesh).add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, src.surface_get_arrays(0))
+		var arrays := src.surface_get_arrays(0)
+		if lod == 0 and QuayProps.PROFILES.has(name):
+			QuayProps.dress(name, arrays)
+		(out as ArrayMesh).add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 		var m: ShaderMaterial = _kit_material("item:" + name, src.get_aabb(), lod == 1, kit_of(name))
 		_apply_tone(m, _kit_tone(kit_of(name)), src.get_aabb())
 		out.surface_set_material(0, m)

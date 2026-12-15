@@ -135,3 +135,16 @@ func o_def(id: String) -> Dictionary:
 		if str(d["id"]) == id:
 			return d
 	return {}
+
+
+func test_unbuilt_legacy_shuttle_plans_wait_for_the_garden_wake() -> void:
+	var before := _now.duplicate()
+	before.erase("shuttle")
+	before.insert(before.find("hub_fly_2"), "shuttle")
+	GameState.flags = {"objective_step": before.find("shuttle"), "shuttle_plans": true}
+	var o: Objectives = autofree(Objectives.new())
+	o.chain = Economy.read_json(Objectives.PATH)["objectives"]
+	o.step = int(GameState.flags["objective_step"])
+	o._journey_steps()
+	assert_eq(_id(o.step), "hub_fly_2")
+	assert_false(GameState.flags.has("shuttle_plans"))

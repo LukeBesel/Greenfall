@@ -52,6 +52,7 @@ var tier: int = 1
 ## [pieces] Fitted pieces (ids from PIECES) and the hull's condition (COND_*); set them with set_look().
 var pieces: PackedStringArray = PackedStringArray()
 var condition: int = COND_SOUND
+var _paint_stamp: int = 0
 var plume: RocketPlume
 ## The canopy hinge (opens for boarding); kept under the old name for callers.
 var hatch: Node3D
@@ -60,8 +61,11 @@ var lift: float = 0.0
 var heat: float = 0.0
 ## The belly lamp that lights the ground under the ship (off for display models).
 var ground_lights: bool = true
+var _main_jets: Array[RocketPlume] = []
 var _boosters: Array[RocketPlume] = []
+var _boost_power := 1.0
 var _fans: Array[RocketPlume] = []
+var _right_thrust := 1.0
 var _legs: Array[Node3D] = []
 var _feet: Array[Node3D] = []
 var _bells: Array[Node3D] = []
@@ -94,6 +98,8 @@ var _squat_shown: float = 0.0
 var _wake: float = 0.0
 var _glow_col: Color = GLOW
 var _piece_nodes: Dictionary = {}  # id -> Node3D holding that piece's meshes
+var _guide_dish: Node3D
+var _cell_power := 0.0
 var _leg_bias: Dictionary = {}  # leg pivot -> extra fold (a wreck's collapsed gear)
 var _canopy_bias: Vector3 = Vector3.ZERO  # a wreck's canopy, popped and skewed
 
@@ -141,10 +147,29 @@ static func extent(t: int) -> Vector2:
 static func for_display(t: int = -1, engines: float = 0.0) -> ShipModel:
 	var m := ShipModel.new()
 	m.ground_lights = false
-	m.build(ShipTiers.look() if t < 1 else t)
+	m.refit(ShipTiers.look() if t < 1 else t, engines > 0.0)
 	m.set_legs(0.0 if engines > 0.0 else 1.0)
 	m.plume.power = engines
 	return m
+
+
+## Settle the display model once for the transfer camera. The sky canvas
+## draws long trails from these engines, outside the 3D portrait's bounds.
+func pose_for_transfer() -> Array[RocketPlume]:
+	process_mode = Node.PROCESS_MODE_DISABLED
+	set_preflight(1.0)
+	set_airborne(true)
+	_process(0.25)
+	for trail: MeshInstance3D in _banners:
+		trail.visible = false
+	var engines: Array[RocketPlume] = [plume]
+	engines.append_array(_main_jets)
+	engines.append_array(_boosters)
+	for jet: RocketPlume in engines:
+		jet.visible = false
+	for fan: RocketPlume in _fans:
+		fan.visible = false
+	return engines
 
 
 ## Turns `n` so a ship parented to it flies nose first along `dir` (the ship's nose is +Z).
@@ -162,7 +187,9 @@ func build(p_tier: int) -> void:
 	_load()
 	for c: Node in get_children():
 		c.free()
+	_main_jets.clear()
 	_boosters.clear()
+	_boost_power = 1.0
 	_fans.clear()
 	_legs.clear()
 	_feet.clear()
@@ -220,6 +247,8 @@ func build(p_tier: int) -> void:
 	_build_engines(want)
 	_build_tier_extras()
 	_piece_nodes.clear()
+	_guide_dish = null
+	_cell_power = 0.0
 	_leg_bias.clear()
 	_canopy_bias = Vector3.ZERO
 	if condition != COND_SOUND or not pieces.is_empty():
@@ -255,6 +284,7 @@ func build(p_tier: int) -> void:
 ## working craft (chipped edges, grime from the ground up, soot by the nozzles); later marks are
 ## cleaner and glossier, their line lights brighter, and Mk VII gets champagne-gold fittings.
 func _make_mats() -> void:
+	_paint_stamp = ShipStyle.st().hash()
 	_mats.clear()
 	var t: int = tier
 	var u: float = float(t - 1) / 6.0                      # 0 at Mk I .. 1 at Mk VII
@@ -434,8 +464,10 @@ func _build_engines(want: PackedStringArray) -> void:
 		add_child(rp)
 		if plume == null:
 			plume = rp
-		else:
+		elif part in ["eng_c", "eng_tip"]:
 			_boosters.append(rp)
+		else:
+			_main_jets.append(rp)
 	for f: Dictionary in _pts.get("fans", []):
 		var fp: Array = f["pos"]
 		for sx: float in [1.0, -1.0]:
@@ -529,7 +561,7 @@ func _strip(a: Vector3, b: Vector3, w: float, mat: Material) -> MeshInstance3D:
 	return mi
 
 
-## Thin banners of light streaming from the Mk VII's wingtips and fins.
+## Thin trails of light from the Mk VII's wingtip and outboard engines.
 func _build_banners() -> void:
 	var g := Gradient.new()
 	g.set_color(0, Color(0.55, 1.0, 0.7, 0.9))
@@ -545,23 +577,38 @@ func _build_banners() -> void:
 	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	m.albedo_texture = tex
-	m.albedo_color = Color(1.4, 1.4, 1.4, 0.8)
-	for sx: float in [1.0, -1.0]:
-		for k: int in 2:
-			var q := QuadMesh.new()
-			q.size = Vector2(3.6 + k * 1.2, 0.09)
-			var mi := MeshInstance3D.new()
-			mi.mesh = q
-			mi.material_override = m
-			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			var root: Vector3 = Vector3(sx * (5.4 - k * 3.0), 0.95 - k * 0.1, -3.3 - k * 0.2)
-			# The quad's +X end is the banner's root; it streams back along -Z.
-			mi.position = root + Vector3(0, 0, -q.size.x * 0.5)
-			mi.rotation = Vector3(0, PI * 0.5, 0)
-			mi.set_meta("y", mi.position.y)
-			mi.set_meta("ph", sx * 1.3 + k)
-			add_child(mi)
-			_banners.append(mi)
+	m.albedo_color = Color(1.4, 1.4, 1.4, 0.0)
+	for nozzle: Dictionary in _pts.get("nozzles", []):
+		if nozzle["part"] not in ["eng_tip", "eng_c"]:
+			continue
+		var p: Array = nozzle["pos"]
+		var q := QuadMesh.new()
+		q.size = Vector2(3.6 if nozzle["part"] == "eng_tip" else 4.8, 0.09)
+		var mi := MeshInstance3D.new()
+		mi.mesh = q
+		mi.material_override = m
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mi.visible = false
+		# The opaque end meets the plume and moves with the suspension.
+		mi.position = Vector3(p[0], p[1], float(p[2]) - q.size.x * 0.5)
+		mi.rotation = Vector3(0, PI * 0.5, 0)
+		add_child(mi)
+		_banners.append(mi)
+
+
+## The grounded wreck shows the damage. The coil can still make a short
+## emergency hop for supplies. Only the Gantry Crane adds a permanent frame.
+## A rebuild drops the parked solid, which OrbitSites refits after this call.
+func refit(p_tier: int, for_flight: bool = false) -> void:
+	var fitted := HubPlan.rocket_fittings(GameState.flags)
+	var state := COND_SOUND
+	if "plates" in fitted:
+		state = COND_PATCHED if p_tier == 1 else COND_SOUND
+	elif GameState.flags.get("rocket_frame_bent", false):
+		state = COND_PATCHED if for_flight else COND_WRECK
+	if plume == null or tier != p_tier or condition != state or pieces != fitted or _paint_stamp != ShipStyle.st().hash():
+		set_look(p_tier, fitted, state)
+		set_lift(0.0)
 
 
 ## [pieces] Sets the tier, the fitted pieces and the condition together and rebuilds.
@@ -581,6 +628,18 @@ func piece_node(id: String) -> Node3D:
 ## 0..1 extra brightness on the glow parts (charging before take-off).
 func set_charge(c: float) -> void:
 	_charge = c
+
+
+## Signal Heights finds a bearing as Lumi boards. Fairground's cell comes
+## up to power behind it and holds a steady light until the gear takes weight.
+func set_preflight(k: float) -> void:
+	if _guide_dish:
+		var turn := 0.0
+		if not Settings.reduced_motion and k > 0.0 and k < 0.68:
+			turn = sin(TAU * smoothstep(0.0, 0.68, k)) * 0.86
+		_guide_dish.rotation.y = turn
+	if _piece_nodes.has("cell"):
+		_cell_power = smoothstep(0.24, 0.78, k)
 
 
 ## 1 = gear down (standing), 0 = folded against the hull.
@@ -603,9 +662,27 @@ func set_canopy(k: float) -> void:
 		hatch.rotation = Vector3(-k * 0.95, 0.0, 0.0) + _canopy_bias
 
 
-## 0..1: VTOL lift engines.
-func set_lift(k: float) -> void:
+## 0..1: VTOL lift. On the first failed ascent the right fan loses
+## thrust, on the same side as the bent wing on the grounded wreck.
+func set_lift(k: float, right_thrust: float = 1.0) -> void:
 	lift = k
+	_right_thrust = right_thrust
+
+
+## The extra wing engines, including the pair fitted at Stack Works,
+## can light separately from the central engines on an orbital climb.
+func set_boosters(power: float = 1.0, length: float = 1.0) -> void:
+	_boost_power = power
+	for jet: RocketPlume in _boosters:
+		if not is_equal_approx(jet.scale.y, length):
+			jet.scale.y = length  # the plume extends down local -Y from the bell
+
+
+func right_fan() -> Vector3:
+	for fan: RocketPlume in _fans:
+		if fan.position.x > 0.0:
+			return fan.position
+	return Vector3(1.8, 1.0, -0.4)
 
 
 ## [art5] Whether the ship is off the ground. Leaving it, the gear unloads and hangs; coming back
@@ -664,6 +741,9 @@ func _process(delta: float) -> void:
 	var pulse: float = lerpf(0.45, 1.0, _wake) + _charge * (1.0 + 0.6 * sin(_t * (8.0 + 20.0 * _charge)))
 	for m: StandardMaterial3D in _glow_mats:
 		m.emission_energy_multiplier = float(m.get_meta("base")) * pulse
+	if _cell_power > 0.0:
+		var window := _mats["cellglow"] as StandardMaterial3D
+		window.emission_energy_multiplier = lerpf(window.emission_energy_multiplier, 4.4, _cell_power)
 	# Metal heats fast and cools slowly: the bells glow before the plume shows and long after it stops.
 	var hot: float = maxf(run, _charge * 0.5)
 	heat = move_toward(heat, hot, delta * (5.0 if hot > heat else 0.16))
@@ -672,11 +752,14 @@ func _process(delta: float) -> void:
 		_land.emission_energy_multiplier = lerpf(0.5, 9.0, _wake)
 	if _belly:
 		_belly.light_energy = lerpf(1.0, 2.6, _wake)
+	for jet: RocketPlume in _main_jets:
+		jet.power = pw
+	var thrust := pw * _boost_power
 	for bp: RocketPlume in _boosters:
-		bp.power = pw
+		bp.power = thrust
 	var spin: float = (1.2 if tier >= 4 else 0.4) + lift * 34.0 + _charge * 6.0
 	for r: Node3D in _rotors:
-		r.rotate_y(delta * spin)
+		r.rotate_y(delta * spin * (_right_thrust if r.position.x > 0.0 else 1.0))
 	# Bells on their gimbals: they swing down to help the lift engines, and tremble under thrust.
 	if not _bells.is_empty() and (run > 0.001 or absf(_bells[0].rotation.x) > 0.0005):
 		var tilt: float = -0.3 * lift * (1.0 - pw)
@@ -697,8 +780,14 @@ func _process(delta: float) -> void:
 		_vault.emission_energy_multiplier = 1.4 + 0.8 * sin(_t * 1.6)
 	for fp: RocketPlume in _fans:
 		fp.power = clampf((lift - 0.2) / 0.8, 0.0, 1.0)  # the nozzles glow before the jets show
-	for i: int in _banners.size():
-		var b: MeshInstance3D = _banners[i]
-		var ph: float = float(b.get_meta("ph"))
-		b.position.y = float(b.get_meta("y")) + sin(_t * 1.7 + ph) * 0.04
-		b.rotation.z = sin(_t * 1.3 + ph) * 0.08
+		if fp.position.x > 0.0:
+			fp.power *= _right_thrust
+	if not _banners.is_empty():
+		# Forward thrust fades before the vertical descent. Lift alone
+		# must never leave streaks hanging in the air over a parked pad.
+		var alpha := 0.0 if Settings.reduced_motion else 0.65 * smoothstep(0.1, 1.0, thrust)
+		var trail := _banners[0].material_override as StandardMaterial3D
+		if not is_equal_approx(trail.albedo_color.a, alpha):
+			trail.albedo_color.a = alpha
+			for b: MeshInstance3D in _banners:
+				b.visible = alpha > 0.001

@@ -11,8 +11,13 @@ extends Node3D
 ## visor with two eyes and a glow ring that lights the ground. The Skimmer is still procedural.
 ## Faces -Z.
 
+const WorkerTheme := preload("res://robots/worker_theme.gd")
+const WorkerLoad := preload("res://robots/worker_load.gd")
+
 var type_id: String = "scoopie"
 var look: String = "salvage"
+var theme_id: String = ""
+var _theme: Dictionary = {}
 
 var hover: bool = false
 ## Skimmers float on pontoons: the robot holds its height instead of falling (and bobs).
@@ -48,6 +53,7 @@ var _t: float = 0.0
 var _idle_t: float = 0.0
 var _fill_node: Node3D
 var _fill: float = 1.0
+var _salvage: WorkerLoad
 var _blink_phase: float = 0.0
 var _seed: float = 0.0
 ## [planets] Body script of a later planet's robot (PlanetRobots.body), null for Verdance's crew.
@@ -63,9 +69,18 @@ const LIME := Color(1.0, 0.66, 0.2)
 const MINT := Color(1.0, 0.78, 0.42)
 
 
-func build(p_type: String, p_look: String) -> void:
+## The Locker can preview another unlocked design without writing to the save. A normal
+## build always reads the current job, including promotions, fabrications and Mk upgrades.
+func build(p_type: String, p_look: String, preview_theme: String = "@worn") -> void:
+	_seat_bale()
+	var stored := _salvage.fill if _salvage and type_id == p_type else 0.0
+	_salvage = null
 	type_id = p_type
 	look = p_look
+	theme_id = RobotDesign.theme_for(type_id)
+	if preview_theme != "@worn" and RobotDesign.theme_unlocked(preview_theme):
+		theme_id = preview_theme
+	_theme = PatchModel.VARIANTS.get(theme_id, {})
 	hover = look == "hover"
 	floats = type_id == "skimmer" or PlanetRobots.floats(type_id)
 	_kind = PlanetRobots.body(type_id)  # [planets] a later planet's own robot, or the Keeper
@@ -122,7 +137,26 @@ func build(p_type: String, p_look: String) -> void:
 			var ks: Vector3 = km.get_aabb().size * km.global_basis.get_scale() if km.is_inside_tree() else km.get_aabb().size * km.scale
 			if maxf(ks.x, maxf(ks.y, ks.z)) < 0.25:
 				km.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	if not _theme.is_empty() and _eye != null and has_meta("face_w"):
+		var helmet := _eye.get_parent() as Node3D
+		var width := float(get_meta("face_w"))
+		var shell := helmet.get_child(0) as MeshInstance3D
+		var ears := helmet.get_node_or_null("EarGuards") as MeshInstance3D
+		if ears != null:
+			WorkerTheme.fit(ears, theme_id, width, shell.scale.y if shell else 0.8 * width)
 	_build_beam()
+	if stored > 0.0:
+		set_hopper(stored)
+
+
+## Called for real crew inventory changes. No extra geometry is built for
+## an empty machine, a hauler, or a robot in the Locker.
+func set_hopper(fraction: float, source: Variant = null) -> void:
+	if not _salvage:
+		if fraction <= 0.0 or type_id not in WorkerLoad.FIT or _body == null:
+			return
+		_salvage = WorkerLoad.new(self)
+	_salvage.sync(self, fraction, source)
 
 
 ## Job accessories that set planters, waterers and multibots apart from cleaners.
@@ -266,6 +300,17 @@ func _glass() -> StandardMaterial3D:
 
 # --- Material helpers ------------------------------------------------------------------
 
+## Called by the procedural bodies before their coloured far proxy is baked. Each body
+## passes its own two painted materials so shared steel, rubber and glass stay untouched.
+func theme_paint(shell: Material, panels: Material, hull: Material = null) -> void:
+	if _theme.is_empty():
+		return
+	WorkerTheme.paint(shell, _theme["paint"], _theme)
+	WorkerTheme.paint(panels, WorkerTheme.panels(_theme), _theme)
+	if hull != null and hull != shell:
+		WorkerTheme.paint(hull, _theme["paint"], _theme)
+
+
 func _worn(c: Color, cov: float, rust: float, grime: float = 0.4, fade: float = 0.15) -> ShaderMaterial:
 	var m: ShaderMaterial = Mats.worn_paint(c, cov, rust, _seed + randf() * 5.0, grime)
 	m.set_shader_parameter("fade", fade)
@@ -285,7 +330,7 @@ func _gloss(c: Color, rough: float = 0.22, metal: float = 0.05, coat: float = 0.
 
 
 func _glow(c: Color, energy: float = 2.5) -> StandardMaterial3D:
-	var m: StandardMaterial3D = Mats.lamp(c, energy)
+	var m: StandardMaterial3D = Mats.lamp(_theme.get("glow", c), energy)
 	_glow_mats.append(m)
 	m.set_meta("base", energy)
 	return m
@@ -431,6 +476,7 @@ const WORKERS_PATH := "res://art/models/robots/workers.glb"
 const HERO_PAINT := preload("res://art/shaders/hero_paint.gdshader")
 const WORKER_FAR := preload("res://art/shaders/worker_far.gdshader")
 const WORKER_WHEEL := preload("res://art/shaders/worker_wheel.gdshader")
+const WORKER_TOOL := preload("res://robots/worker_tool.gdshader")
 ## Beyond this many metres from the camera a worker is one mesh (a few hundred triangles, one
 ## draw) and its part animation rests.
 const FAR_M: float = 34.0
@@ -450,10 +496,10 @@ const WORKER_LOOKS := {
 ## booms, bucket, fork and clamps (Multibot's muted violet), else a deeper role colour.
 ## Seedling, Drip and Multibot are Scoopie bodies in their own paint (by type id, else the base).
 const WORKER_PAINT := {
-	"scoopie": {"salvage": [Color(0.74, 0.56, 0.2), Color(0.74, 0.7, 0.6)], "restored": [Color(0.93, 0.68, 0.13), Color(0.86, 0.83, 0.74)],
+	"scoopie": {"salvage": [Color(0.84, 0.65, 0.19), Color(0.74, 0.7, 0.6)], "restored": [Color(0.93, 0.68, 0.13), Color(0.86, 0.83, 0.74)],
 		"modern": [Color(0.98, 0.72, 0.14), Color(0.92, 0.91, 0.88)], "hover": [Color(1.0, 0.76, 0.2), Color(0.95, 0.94, 0.92)],
 		"eye": Color(1.0, 0.74, 0.28), "ring": Color(1.0, 0.7, 0.3)},
-	"haulbug": {"salvage": [Color(0.74, 0.36, 0.15), Color(0.73, 0.69, 0.61)], "restored": [Color(0.92, 0.4, 0.12), Color(0.86, 0.83, 0.76)],
+	"haulbug": {"salvage": [Color(0.8, 0.33, 0.12), Color(0.73, 0.69, 0.61)], "restored": [Color(0.92, 0.4, 0.12), Color(0.86, 0.83, 0.76)],
 		"modern": [Color(0.97, 0.43, 0.15), Color(0.92, 0.91, 0.88)], "hover": [Color(1.0, 0.47, 0.18), Color(0.95, 0.94, 0.92)],
 		"eye": Color(1.0, 0.55, 0.2), "ring": Color(1.0, 0.58, 0.26)},
 	"seedling": {"salvage": [Color(0.4, 0.5, 0.25), Color(0.74, 0.7, 0.6)], "restored": [Color(0.4, 0.6, 0.27), Color(0.86, 0.83, 0.74)],
@@ -553,6 +599,17 @@ var _whip: float = 0.0
 var _whip_v: float = 0.0
 var _load: int = 0
 var _load_seen: int = -1
+const FORK_LIFT_S := 0.16
+const BALE_FLIGHT_S := 0.88
+const FORK_REACH_S := 0.21
+const FORK_SEAT := Vector3(0, -0.025, -1.16)
+var _reach_left := 0.0
+var _reach_from := Transform3D.IDENTITY
+var _reach_side := 0.0
+var _lift_time: float = -1.0
+var _lift_bale: Node3D
+var _lift_strap: Node3D
+var _lift_rest := Transform3D.IDENTITY
 var _clamp: float = CLAMP_OPEN
 var _clamp_v: float = 0.0
 var _clamp_kick: float = 0.0
@@ -570,6 +627,7 @@ const MOOD_WAIT: int = 2
 var attend := Vector3.ZERO
 var mood: int = MOOD_READY
 var pace: float = 1.0
+var salute: float = 0.0       # 0..1 during the Bay's hello, before the first job
 var _rest: float = 0.0         # 0 awake .. 1 settled
 var _plain_pitch: float = 0.0
 var _happy_t: float = 0.0     # [faces] > 0: the family face shows happy eyes (PlanetRobots.feel)
@@ -665,8 +723,22 @@ func _hero(c: Color, seed_: float, lk: Dictionary, metal: float = 0.0, rough: fl
 	m.set_shader_parameter("rim_strength", 0.06)
 	m.set_shader_parameter("fade", 0.3 if look == "salvage" else 0.05)
 	m.set_shader_parameter("sun_dir", _sun_dir)
+	if type_id in ["scoopie", "haulbug"]:
+		# Keep the job colour broad across a worn shell, with light catching the lip of each cover.
+		m.set_shader_parameter("stain", 0.42)
+		m.set_shader_parameter("rim_strength", 0.13)
 	_paint_mats.append(m)
 	return m
+
+
+func _tool_finish(c: Color, lk: Dictionary) -> ShaderMaterial:
+	var mat := ShaderMaterial.new()
+	mat.shader = WORKER_TOOL
+	mat.set_shader_parameter("hauler", type_id == "haulbug")
+	mat.set_shader_parameter("paint_color", c)
+	mat.set_shader_parameter("wear", float(lk["rust"]))
+	mat.set_shader_parameter("seed", _seed)
+	return mat
 
 
 ## A glb part as a MeshInstance3D under `parent`, at `pos`, with this robot's materials on its
@@ -709,7 +781,13 @@ func _build_worker(base_type: String) -> void:
 	var role: Color = cols[0]
 	var second: Color = cols[1]
 	var worked_c: Color = paint.get("worked", role.darkened(0.06))
-	if settler_livery():
+	if not _theme.is_empty():
+		role = _theme["paint"]
+		second = WorkerTheme.panels(_theme)
+		worked_c = role.lerp(_theme["accent"], 0.28).darkened(0.06)
+		glow = _theme["glow"]
+		eye_c = glow
+	elif settler_livery():
 		# shell and head in Settler white, the kind's own colour on the band plates and the tool
 		var band: Color = paint.get("worked", cols[0])
 		role = SETTLER_SHELL[look]
@@ -718,7 +796,6 @@ func _build_worker(base_type: String) -> void:
 	_mats = {
 		"paint": _hero(role, 3.0, lk, 0.0, 0.36),
 		"accent": _hero(second, 11.0, lk, 0.0, 0.38, -0.02),
-		"bucket": _hero(worked_c.darkened(0.06), 17.0, lk, 0.1, 0.4, -0.08),
 		"trim": _hero(Color(0.16, 0.17, 0.19), 7.0, lk, 0.35, 0.42, 0.05),
 		"dark": _hero(Color(0.1, 0.105, 0.115), 5.0, lk, 0.85, 0.3, 0.1),
 		"steel": Mats.metal("steel"),
@@ -727,8 +804,13 @@ func _build_worker(base_type: String) -> void:
 		"lamp": _lamp_mat,
 		"glow": _glow(glow, 2.6),
 	}
-	var worked: ShaderMaterial = _hero(worked_c, 13.0, lk, 0.0, 0.4, -0.04)
-	(_mats["bucket"] as ShaderMaterial).set_shader_parameter("edge_wear", 1.0)
+	theme_paint(_mats["paint"], _mats["accent"])
+	var worked: ShaderMaterial = _tool_finish(worked_c, lk) if type_id == "haulbug" else _hero(worked_c, 13.0, lk, 0.0, 0.4, -0.04)
+	if type_id == "scoopie":
+		_mats["bucket"] = _tool_finish(worked_c, lk)
+	elif base_type == "scoopie":
+		_mats["bucket"] = _hero(worked_c.darkened(0.06), 17.0, lk, 0.1, 0.4, -0.08)
+		(_mats["bucket"] as ShaderMaterial).set_shader_parameter("edge_wear", 1.0)
 	# The mechanics chip to dark steel, not to the shell's warm primer, and rust less.
 	for key: String in ["trim", "dark"]:
 		var dm: ShaderMaterial = _mats[key]
@@ -782,7 +864,9 @@ func _build_worker(base_type: String) -> void:
 	# the ear discs and the ear rings are merged to one mesh each, the shell and discs get vertex
 	# colours (soft occlusion, no edges) for the hero paint, all cached with the glb parts.
 	var sc: bool = base_type == "scoopie"
-	var hw: float = 0.52 if sc else 0.5
+	# The loader stands tall over its short wheelbase. The hauler peers out over a low, wide cab.
+	var hw: float = 0.52 if sc else 0.56
+	var squash: float = 0.8 if sc else 0.64
 	_head = _node(_body, a["head"])
 	var neck := MeshInstance3D.new()
 	if not _wparts.has("r3_neck"):
@@ -797,9 +881,11 @@ func _build_worker(base_type: String) -> void:
 	neck.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_head.add_child(neck)
 	_near.append(neck)
-	var head_at := Vector3(0, 0.175, -0.01) if sc else Vector3(0, 0.2, -0.02)
-	var face: Node3D = PlanetRobots.face(self, _head, head_at, hw, _hero(role, 29.0, lk, 0.0, 0.34, 0.02), _mats["trim"], eye_c,
-		{"antenna": false, "squash": 0.8, "energy": float(lk["eye"])})
+	var head_at := Vector3(0, 0.175, -0.01) if sc else Vector3(0, 0.17, -0.02)
+	var helmet := _hero(role, 29.0, lk, float(_theme.get("metal", 0.0)), 0.34, 0.02)
+	helmet.set_shader_parameter("moss", float(_theme.get("moss", 0.0)))
+	var face: Node3D = PlanetRobots.face(self, _head, head_at, hw, helmet, _mats["trim"], eye_c,
+		{"antenna": false, "squash": squash, "energy": float(lk["eye"])})
 	_head = face.get_parent()
 	var vcol := func(m: Mesh, key: String) -> Mesh:
 		if not _wparts.has(key):
@@ -860,18 +946,20 @@ func _build_worker(base_type: String) -> void:
 	for fn: Node in face.find_children("*", "MeshInstance3D", true, false):
 		if fn != shell_fm:
 			(fn as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var top: Vector3 = head_at + Vector3(0, hw * 0.8 * 0.5, 0)
+	var top: Vector3 = head_at + Vector3(0, hw * squash * 0.5, 0)
 	if sc:
 		# The old whip antenna with its amber beacon, up on the new crown.
 		_antenna = _node(_head, top + Vector3(0.11, -0.035, 0.05))
-		_antenna.scale = Vector3.ONE * 1.6
+		_antenna.scale = Vector3(2.1, 1.75, 2.1) if type_id == "scoopie" else Vector3.ONE * 1.6
 		_wpart(_antenna, pre + "antenna", Vector3.ZERO, false)
 		_wpart(_antenna, pre + "beacon", Vector3.ZERO, false).set_surface_override_material(0, _beacon_mat)
 		_mats["accent"] = worked
 		_arm = _node(_body, a["boom"])
 		_wpart(_arm, pre + "boom")
 		_bucket = _node(_arm, (a["bucket"] as Vector3) - (a["boom"] as Vector3))
-		_wpart(_bucket, pre + "bucket")
+		var shovel: MeshInstance3D = _wpart(_bucket, pre + "bucket")
+		if type_id == "scoopie":
+			shovel.extra_cull_margin = 0.1  # the tool shader flares the cutting edge by 9 cm per side
 		for s: float in [-1.0, 1.0]:
 			var foot: Vector3 = (a["ram_foot"] as Vector3) * Vector3(s, 1, 1)
 			var ear: Vector3 = ((a["ram_ear"] as Vector3) - (a["boom"] as Vector3)) * Vector3(s, 1, 1)
@@ -890,17 +978,17 @@ func _build_worker(base_type: String) -> void:
 		for s: float in [-1.0, 1.0]:
 			# Two feelers up on the crown of the new head.
 			var f := _node(_head, top + Vector3(s * 0.12, -0.03, 0.03))
-			f.scale = Vector3(s * 1.5, 1.5, 1.5)
+			f.scale = Vector3(s * 2.0, 1.25, 1.7)
 			_wpart(f, pre + "feeler", Vector3.ZERO, false)
 			if s > 0.0:
 				_wpart(f, pre + "beacon", Vector3.ZERO, false).set_surface_override_material(0, _beacon_mat)
 			_feelers.append(f)
 		_mats["accent"] = worked
 		_arm = _node(_body, a["fork"])
-		_wpart(_arm, pre + "fork")
+		_wpart(_arm, pre + "fork").scale = Vector3(1.08, 1, 1.1)
 		for s: float in [-1.0, 1.0]:
 			var c := _node(_body, (a["hinge"] as Vector3) * Vector3(s, 1, 1))
-			_wpart(c, pre + ("clamp_r" if s > 0.0 else "clamp_l"))
+			_wpart(c, pre + ("clamp_r" if s > 0.0 else "clamp_l")).scale = Vector3(1, 1.12, 1.16)
 			c.set_meta("side", s)
 			c.rotation.z = CLAMP_OPEN * s
 			_clamps.append(c)
@@ -970,6 +1058,110 @@ func _build_worker(base_type: String) -> void:
 ## which animate() counts; previews and tests call this.
 func set_load(n: int) -> void:
 	_load = maxi(n, 0)
+
+
+## The real load belongs to SphereBales. Animate only its last pair of visual meshes, keeping
+## the supplied orientation, size and final stack position. Never create another bale here.
+func _seat_bale() -> void:
+	if is_instance_valid(_lift_bale):
+		_lift_bale.transform = _lift_rest
+	if is_instance_valid(_lift_strap):
+		_lift_strap.transform = _lift_rest
+	release_bale()
+
+
+## A scale may receive the load while the last bale is still in motion.
+## Leave the current pose for the chute animation.
+func release_bale() -> void:
+	_lift_bale = null
+	_lift_strap = null
+	_lift_time = -1.0
+	_reach_left = 0.0
+
+
+## A successful pickup is distinct from loading a saved stack. Even at
+## the visible cap the latest bale can travel into the top slot.
+func lift_bale(cargo: Node3D, source: MeshInstance3D = null) -> void:
+	if Settings.reduced_motion or _is_far or _clamps.is_empty():
+		return
+	_load = cargo.get_child_count() >> 1
+	_load_seen = _load
+	_lift_bale = cargo.get_child(-2) as Node3D
+	_lift_strap = cargo.get_child(-1) as Node3D
+	_lift_rest = _lift_bale.transform
+	_lift_time = 0.0
+	_pitch_v -= 0.35  # the weight first goes onto the nose
+	# Don't draw a long pull across the yard if a physics body got nudged
+	# away or the drive recovered from a blocked street.
+	if source and source.global_position.distance_squared_to(global_position) < 4.0 * 4.0:
+		_reach_from = source.global_transform
+		_reach_side = -0.85 if cargo.to_local(_reach_from.origin).x < 0.0 else 0.85
+		_reach_left = FORK_REACH_S
+		_lift_bale.global_transform = _reach_from
+		_lift_strap.transform = _lift_bale.transform
+
+
+func _bed_impulse(loading: bool) -> void:
+	_sq_v += -0.55 if loading else 0.4
+	# Positive pitch lowers the back of a machine facing -Z.
+	_pitch_v += 0.62 if loading else -0.38
+	_clamp_kick = 0.31
+
+
+func _haul_load(cargo: Node3D, delta: float) -> void:
+	if cargo != null:
+		_load = cargo.get_child_count() >> 1
+	elif get_parent() is SphereBot:
+		_load = 0
+	if _load != _load_seen:
+		_seat_bale()
+		# The first frame after streaming in or restoring a save already has a seated load.
+		if _load_seen >= 0:
+			if _load > _load_seen and cargo != null and not Settings.reduced_motion:
+				lift_bale(cargo)
+			else:
+				_bed_impulse(_load > _load_seen)
+		_load_seen = _load
+	if _lift_time < 0.0:
+		return
+	if Settings.reduced_motion or not is_instance_valid(_lift_bale) or not is_instance_valid(_lift_strap):
+		_seat_bale()
+		return
+	if _reach_left > 0.0:
+		# The world-space reach needs this frame's suspension pose.
+		return
+	_lift_time += delta
+	if _lift_time >= FORK_LIFT_S + BALE_FLIGHT_S:
+		_seat_bale()
+		_bed_impulse(true)
+		return
+	# In deck space the tips are 23 cm below the bed. The fork snaps up, then the bale clears
+	# the low cab and falls into its own slot. Keep the arc low as the stack gets taller.
+	var lift: float = smoothstep(0.0, FORK_LIFT_S, _lift_time)
+	var u: float = maxf(0.0, (_lift_time - FORK_LIFT_S) / BALE_FLIGHT_S)
+	var arc: float = 4.0 * u * (1.0 - u)
+	var start := FORK_SEAT + Vector3.UP * (0.14 * lift)
+	var target: Vector3 = _lift_rest.origin
+	var pos: Vector3 = start.lerp(target, smoothstep(0.0, 1.0, u))
+	pos.y = lerpf(start.y, target.y, u) + arc * (1.25 - 0.3 * target.y)
+	var turn := Basis(Vector3.RIGHT, 0.25 * arc)
+	_lift_bale.transform = Transform3D(turn * _lift_rest.basis, pos)
+	_lift_strap.transform = _lift_bale.transform
+
+
+## A hauler already turning towards its next job must still pick
+## up from the old world point. Lead side loads around the cab.
+func _reach_bale(cargo: Node3D, delta: float) -> void:
+	_reach_left = maxf(0.0, _reach_left - delta)
+	var t := 1.0 - smoothstep(0.0, FORK_REACH_S, _reach_left)
+	var from := cargo.global_transform.affine_inverse() * _reach_from
+	var pose := from.interpolate_with(Transform3D(_lift_rest.basis, FORK_SEAT), t)
+	var arc := 4.0 * t * (1.0 - t)
+	var behind := smoothstep(-0.7, 0.3, from.origin.z)
+	pose.origin.x += arc * behind * _reach_side
+	pose.origin.y += arc * (0.22 + 0.42 * behind)
+	_lift_bale.transform = pose
+	_lift_strap.transform = pose
 
 
 ## The rams between the tub and the booms: each barrel looks at its boom ear, each rod back.
@@ -1044,26 +1236,31 @@ const SCOOP_S: float = 2.7
 
 func _animate_worker(speed: float, working: bool, delta: float) -> void:
 	var dt: float = minf(delta, 0.05)
-	for w: Node3D in _wheels:
-		w.rotation.x -= speed * delta / float(w.get_meta("r", 0.12))
 	# Level of detail: far away the single mesh shows and the springs rest.
 	_lod_t -= delta
 	if _lod_t <= 0.0:
 		_lod_t = 0.4 + fmod(_seed, 0.2)
 		_slow_tick()
 	if _is_far:
+		if _lift_time >= 0.0:
+			_seat_bale()
+		_load_seen = -1
+		_fwd_prev = Vector3.ZERO
 		_spd_prev = speed
 		return
 	# What the body feels: acceleration along its way and its turn rate.
 	_acc = lerpf(_acc, clampf((speed - _spd_prev) / maxf(delta, 0.001), -8.0, 8.0), clampf(delta * 9.0, 0.0, 1.0))
 	_spd_prev = speed
+	var rate: float = 0.0
 	if is_inside_tree():
 		var f: Vector3 = -global_basis.z
-		var rate: float = 0.0
 		if _fwd_prev != Vector3.ZERO and delta > 0.0001:
 			rate = clampf(_fwd_prev.signed_angle_to(f, global_basis.y.normalized()) / delta, -5.0, 5.0)
 		_fwd_prev = f
 		_turn = lerpf(_turn, rate, clampf(delta * 7.0, 0.0, 1.0))
+	# The outside tyres cover more ground. On the spot the two sides counter-rotate.
+	for w: Node3D in _wheels:
+		w.rotation.x -= (speed + rate * w.position.x) * delta / float(w.get_meta("r", 0.12))
 	# The Haul Bug's load: the crew's Cargo node (two meshes a bale) sits on the bed and rides the body.
 	var cargo: Node3D = null
 	if not _clamps.is_empty():
@@ -1071,23 +1268,15 @@ func _animate_worker(speed: float, working: bool, delta: float) -> void:
 		cargo = par.get_node_or_null("Cargo") as Node3D if par != null else null
 		if cargo != null and cargo.is_queued_for_deletion():
 			cargo = null
-		if cargo != null:
-			_load = cargo.get_child_count() / 2
-		elif par is SphereBot:
-			_load = 0
-		if _load != _load_seen:
-			if _load_seen >= 0:
-				# A bale lands: the bed drops under it and bounces; taken off, it springs up. The
-				# clamps let go for a moment either way.
-				_sq_v += -0.55 if _load > _load_seen else 0.4
-				_pitch_v += -0.5 if _load > _load_seen else 0.3
-				_clamp_kick = 0.5
-			_load_seen = _load
-	var heavy: float = 1.0 + 0.2 * minf(float(_load), 8.0)
+		_haul_load(cargo, delta)
+	var seated := float(_load - 1 if _lift_time >= 0.0 else _load)
+	if _salvage and _salvage.pile.visible and not Settings.reduced_motion:
+		seated += 2.4 * _salvage.fill
+	var heavy: float = 1.0 + 0.2 * minf(seated, 8.0)
 	_rest = move_toward(_rest, 1.0 if mood == MOOD_REST and speed < 0.15 and not working else 0.0, delta * (0.5 if mood == MOOD_REST else 2.5))
 	_worker_quirk(speed, working, delta)
 	var qk: float = _qk_u
-	var sag: float = -0.0065 * minf(float(_load), 8.0) - 0.014 * _rest
+	var sag: float = -0.0065 * minf(seated, 8.0) - 0.014 * _rest
 	# Road: small knocks through the suspension while it rolls (the worn Mk I rattles more).
 	_bump_t -= delta * minf(speed, 3.5)
 	if _bump_t <= 0.0 and speed > 0.2 and not hover:
@@ -1099,7 +1288,12 @@ func _animate_worker(speed: float, working: bool, delta: float) -> void:
 	var arm_to: float = 0.0
 	var curl_to: float = 0.06
 	var lunge: float = 0.0
+	var loader: bool = type_id == "scoopie" and not Settings.reduced_motion
+	var lifting: bool = _lift_time >= 0.0
+	var fork_lift: float = _qk_env(_lift_time, 0.0, FORK_LIFT_S, 0.22, 0.43) if lifting else 0.0
 	if _bucket != null:
+		# If a sweep finished the hex, let that last scoop clear the cab.
+		working = working or (_salvage != null and _salvage.lifting())
 		if working:
 			if not _was_working:
 				_cycle = 0.0
@@ -1113,6 +1307,11 @@ func _animate_worker(speed: float, working: bool, delta: float) -> void:
 					lunge = lerpf(float(from[3]), float(key[3]), u)
 					break
 				from = key
+			if loader:
+				# Push into the cut and compress the front springs as the bucket curls up.
+				var bite: float = _qk_env(_cycle, 0.14, 0.29, 0.34, 0.52)
+				sag -= 0.016 * bite
+				lunge -= 0.035 * bite
 			# The load leaves the bucket: the body rocks back and the suspension takes it.
 			if _cycle > 0.62 and not _dumped:
 				_dumped = true
@@ -1125,8 +1324,15 @@ func _animate_worker(speed: float, working: bool, delta: float) -> void:
 			_dumped = false
 			# Under way the bucket is carried a hand off the ground, tipped back.
 			var carry: float = clampf(speed * 0.6, 0.0, 1.0)
-			arm_to = lerpf(0.0, 0.16, carry) + sin(_t * 0.8 + _seed) * 0.008
+			arm_to = lerpf(0.0, 0.23 if loader else 0.16, carry) + sin(_t * 0.8 + _seed) * 0.008
 			curl_to = lerpf(0.06, 0.42, carry)
+			if loader:
+				# Let the scoop trail the chassis through a stop, then ease back to travel height.
+				arm_to -= clampf(_acc * 0.012 + _sq_v * 0.26, -0.08, 0.08) * carry
+				curl_to -= _pitch * 0.8
+				# Tip the empty scoop in greeting as the machine turns to Lumi.
+				arm_to += 0.46 * salute
+				curl_to += 0.32 * salute
 			if qk >= 0.0:
 				# [quirks] Lift the bucket a little and shake the last grit out of it.
 				arm_to += 0.32 * _qk_env(qk, 0.0, 0.2, 0.72, 0.95)
@@ -1134,17 +1340,20 @@ func _animate_worker(speed: float, working: bool, delta: float) -> void:
 	elif _arm != null:
 		# Haul Bug: the fork rides a little up under way and works up and down when it loads.
 		arm_to = (0.045 + 0.04 * sin(_t * 3.0)) if working else (0.03 if speed > 0.3 else 0.0)
+		if lifting:
+			arm_to = 0.15 * fork_lift
 		if qk >= 0.0:
 			arm_to += 0.11 * _qk_env(qk, 0.0, 0.22, 0.7, 0.9)  # [quirks] forks up for a look
 	_was_working = working
 	# Springs. Suspension (softer and slower under load), pitch from acceleration, roll from turns.
 	_sq_v += (-(170.0 / heavy) * (_sq - sag) - (10.0 / sqrt(heavy)) * _sq_v) * dt
 	_sq = clampf(_sq + _sq_v * dt, -0.09, 0.05)
-	var pitch_to: float = clampf(_acc * 0.013, -0.085, 0.085) + lunge
-	_pitch_v += ((pitch_to - _pitch) * 95.0 - _pitch_v * 7.5) * dt
+	var inertia: float = 1.0 if Settings.reduced_motion else sqrt(heavy)
+	var pitch_to: float = clampf(_acc * 0.013, -0.085, 0.085) + lunge + 0.065 * (inertia - 1.0)
+	_pitch_v += ((pitch_to - _pitch) * 95.0 / inertia - _pitch_v * 7.5) * dt
 	_pitch = clampf(_pitch + _pitch_v * dt, -0.16, 0.16)
-	var roll_to: float = clampf(-_turn * speed * 0.016, -0.07, 0.07)
-	_roll_v += ((roll_to - _roll) * 85.0 - _roll_v * 8.0) * dt
+	var roll_to: float = clampf(-_turn * speed * 0.016 * inertia, -0.085, 0.085)
+	_roll_v += ((roll_to - _roll) * 85.0 / inertia - _roll_v * 8.0) * dt
 	_roll = clampf(_roll + _roll_v * dt, -0.12, 0.12)
 	var bob: float = sin(_t * 2.2 + _seed) * 0.03 if hover else 0.0
 	_body.position = Vector3(0, _sq + bob, lunge * 0.5)
@@ -1153,6 +1362,8 @@ func _animate_worker(speed: float, working: bool, delta: float) -> void:
 		_roll + (sin(_t * 1.3 + _seed) * 0.02 if hover else 0.0))
 	if cargo != null:
 		cargo.transform = transform * _body.transform * Transform3D(Basis.IDENTITY, _bed_at + Vector3(0, 0.005, 0))
+		if _reach_left > 0.0:
+			_reach_bale(cargo, delta)
 	# Booms and bucket: springs chase the keys, so the throw overshoots and the bucket follows through.
 	if _bucket != null:
 		_arm_v += ((arm_to - _arm_a) * 130.0 - _arm_v * 13.0) * dt
@@ -1166,11 +1377,12 @@ func _animate_worker(speed: float, working: bool, delta: float) -> void:
 	elif _arm != null:
 		_arm_v += ((arm_to - _arm_a) * 120.0 - _arm_v * 11.0) * dt
 		_arm_a = clampf(_arm_a + _arm_v * dt, -0.02, 0.16)
-		_arm.position.y = float((HB["fork"] as Vector3).y) + _arm_a
+		_arm.position.y = (HB["fork"] as Vector3).y + _arm_a
+		_arm.rotation.x = fork_lift * 0.19
 	# Clamps: open wide when empty, shut on a load; they let go and take hold again when it changes.
 	if not _clamps.is_empty():
 		_clamp_kick = maxf(0.0, _clamp_kick - delta)
-		var c_to: float = CLAMP_OPEN if _load <= 0 else (CLAMP_OPEN * 0.6 if _clamp_kick > 0.2 else CLAMP_SHUT)
+		var c_to: float = CLAMP_OPEN if _load <= 0 or lifting else (CLAMP_OPEN * 0.6 if _clamp_kick > 0.2 else CLAMP_SHUT)
 		if qk >= 0.0:
 			# [quirks] Two taps of the clamps, as if testing them.
 			var tap: float = _qk_env(qk, 0.3, 0.36, 0.4, 0.46) + _qk_env(qk, 0.48, 0.54, 0.58, 0.64)
@@ -1180,7 +1392,7 @@ func _animate_worker(speed: float, working: bool, delta: float) -> void:
 		for c: Node3D in _clamps:
 			c.rotation.z = _clamp * float(c.get_meta("side", 1.0))
 		if _meter != null:
-			var want: float = clampf(float(_load) / float(HAUL_FULL), 0.0, 1.0)
+			var want: float = clampf(seated / float(HAUL_FULL), 0.0, 1.0)
 			_meter.visible = want > 0.0
 			_meter.scale.x = lerpf(_meter.scale.x, maxf(want, 0.001), clampf(delta * 6.0, 0.0, 1.0))
 	# Head: watches the work (down at the dig, up after the throw), leads a turn, glances about.
@@ -1207,6 +1419,9 @@ func _animate_worker(speed: float, working: bool, delta: float) -> void:
 		var duck: float = smoothstep(0.3, 0.9, _arm_a) if _bucket != null else 0.0
 		if working and _bucket != null:
 			pit_to += lerpf(-0.42, 0.3, smoothstep(0.3, 1.6, _arm_a)) - 0.12 * duck
+		elif lifting:
+			# Look down to fetch, then follow the bale up and over the cab.
+			pit_to += lerpf(-0.32, 0.28, smoothstep(0.1, 0.4, _lift_time)) * (1.0 - smoothstep(0.5, 0.85, _lift_time))
 		elif working:
 			pit_to -= 0.2
 		if qk >= 0.0:
@@ -1219,16 +1434,21 @@ func _animate_worker(speed: float, working: bool, delta: float) -> void:
 		_head_yaw = clampf(_head_yaw + _head_yaw_v * dt, -1.0, 1.0)
 		_head_pitch_v += ((pit_to - _head_pitch) * 60.0 - _head_pitch_v * 8.0) * dt
 		_head_pitch = clampf(_head_pitch + _head_pitch_v * dt, -0.6, 0.5)
-		_head.rotation = Vector3(_head_pitch, _head_yaw, -_roll * 0.6)
+		_head.rotation = Vector3(_head_pitch, _head_yaw, -_roll * 0.6 + 0.12 * salute)
 		if _bucket != null:
 			_head.position = (SC["head"] as Vector3) + Vector3(0, -0.15, 0.07) * duck
 	# Antenna and feelers whip against the motion.
 	_whip_v += ((-_acc * 0.035 - _sq_v * 0.5 - _whip) * 90.0 - _whip_v * 4.5) * dt
 	_whip = clampf(_whip + _whip_v * dt, -0.6, 0.6)
 	if _antenna != null:
-		_antenna.rotation = Vector3(_whip + cos(_t * 5.3) * 0.02, 0, _roll * 2.0 + sin(_t * 7.0) * 0.02 * minf(speed, 1.5))
+		# Fold the tall whip under the passing bucket, then let it stand up again.
+		var fold: float = smoothstep(0.4, 1.2, _arm_a) * 1.15 if loader else 0.0
+		_antenna.rotation = Vector3(fold + _whip + cos(_t * 5.3) * 0.02, 0, _roll * 2.0 + sin(_t * 7.0) * 0.02 * minf(speed, 1.5))
 	for i: int in _feelers.size():
-		_feelers[i].rotation = Vector3(_whip * 0.9 + sin(_t * 1.7 + i * 1.3 + _seed) * 0.05, 0, (_roll * 2.0 + sin(_t * 1.1 + i * 2.0) * 0.04) * _feelers[i].scale.x)
+		var spread: float = _qk_env(_lift_time, 0.0, 0.16, 0.55, 0.86) * 0.35 if lifting else 0.0
+		var side: float = -1.0 if i == 0 else 1.0
+		var sweep: float = sin(_t * 1.1 + i * 2.0) * 0.06 - spread
+		_feelers[i].rotation = Vector3(_whip * 0.9 + sin(_t * 1.7 + i * 1.3 + _seed) * 0.05, 0, _roll * 2.0 + side * sweep)
 	# Lights: eyes blink and brighten at work; the ring breathes; the status light tells the job.
 	if _eye != null and _eye_mat != null:
 		var cyc: float = fmod(_t + _blink_phase, 4.2)
@@ -1567,6 +1787,8 @@ func animate(speed: float, working: bool, delta: float) -> void:
 	_t += delta
 	if _worker and _body != null:
 		_animate_worker(speed, working, delta)
+		if _salvage:
+			_salvage.step(self, delta)
 		_animate_kit_bits(delta)
 		if has_meta("face_eyes"):  # [faces] the family face's eyes show how it feels
 			PlanetRobots.feel(self, working, delta)

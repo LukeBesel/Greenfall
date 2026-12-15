@@ -109,6 +109,13 @@ static func site_kit(id: String) -> String:
 	return str(defaults().get("site_kit", "towns"))
 
 
+## [GF-057] Junk right up to every far base's landing pad on a prefab planet (the entry's
+## "far_pad_junk"; towns planets always do it through their start yard keep-out). Off, the far
+## pads clear every cell within 60 m (Ochre: its raised ground disc would bury pieces).
+static func far_pad_junk(id: String) -> bool:
+	return has(id) and bool((all()[id] as Dictionary).get("far_pad_junk", false))
+
+
 static func uses_towns(id: String) -> bool:
 	return site_kit(id) == "towns"
 
@@ -166,12 +173,12 @@ static func problems(id: String) -> Array[String]:
 		out.append("%s: no site prefabs (site_kit '%s')" % [id, kit])
 	var hubs_n: int = int(GlobeSpec.of(id)["hub_count"])
 	var hs: Variant = own.get("hubs", [])
+	var sites_seen: Dictionary = {}
 	if kit == "towns" and (not (hs is Array) or (hs as Array).is_empty()):
 		out.append("%s: a towns planet needs hubs[] (names, towns, landmarks)" % id)
 	if hs is Array and not (hs as Array).is_empty():
 		var homes: int = 0
 		var orders: Dictionary = {}
-		var sites_seen: Dictionary = {}
 		for h: Variant in hs:
 			if not (h is Dictionary):
 				continue
@@ -207,6 +214,12 @@ static func problems(id: String) -> Array[String]:
 		var hd0: Dictionary = (e.get("hub_defaults", {}) as Dictionary) if e.get("hub_defaults") is Dictionary else {}
 		if int(hd0.get("main_path", 1)) > (hs as Array).size():
 			out.append("%s: hub_defaults.main_path %d is more than its %d hubs" % [id, int(hd0.get("main_path", 1)), (hs as Array).size()])
+	# Every campaign site needs a name and a row in the rocket picker,
+	# including optional sites beyond the main path. Dev globes may be sparse.
+	if not is_dev(id):
+		for site: int in hubs_n:
+			if not sites_seen.has(site):
+				out.append("%s: site %d has no planned hub in hubs[]" % [id, site])
 	# Sound: a theme the built-in score knows, from the planet's block or "_default".
 	var th: String = SoundCfg.theme_of(id)
 	if not PLANET_THEMES.IDS.has(th):

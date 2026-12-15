@@ -1,7 +1,9 @@
 class_name StoryArc
 extends RefCounted
-## [v7arc] The whole-game story spine (docs/STORY_ARC.md): home needs FUEL (to fly the Cradle home)
-## and POWER (to wake the Settlers). Every planet in data/homeward.json's order has a story block in
+
+## Story beats held until the planet's signal tower stands (GameState.flags, so per planet and saved).
+const HELD_KEY := "wren_held"
+## The Homeward rocket needs fuel and drive power. Every planet in data/homeward.json's order has a story block in
 ## data/story_arc.json: what it gives toward home, its one-line reason to go, its open question,
 ## and WREN's lines on arrival and on leaving. Read generically: no planet-specific code.
 ##
@@ -56,7 +58,7 @@ static func exit_beat(k: int) -> String:
 ## True once planet k's exit beat has played (its fuel and power are in the meters), or the
 ## planet is fully restored (older saves from before the meters: 100% is past its way onward).
 static func given(k: int) -> bool:
-	return Homeward.beat_done(exit_beat(k)) or Homeward.restored(k)
+	return Homeward.beat_done(exit_beat(k)) or (Homeward.restored(k) and (k != 0 or Homeward.repair_blocker() == ""))
 
 
 ## Fuel and power gathered from the planets whose exit beat is done (pure on `done_ids`).
@@ -118,8 +120,150 @@ static func gives_text(k: int) -> String:
 	return TranslationServer.translate(str(home().get(key, ""))).format({"fuel": g.x, "power": g.y})
 
 
+## The gift is earned at the travel gate, well before the cleanup is complete.
+## Use the same persisted record as the drive lock, including on old saves.
+static func route_hint() -> String:
+	if Homeward.done():
+		return TranslationServer.translate("Welcome home.")
+	if Homeward.drive() >= 7:
+		if GameState.flags.get("home_last_seed", false):
+			return TranslationServer.translate("Launch from Landing Yard on Verdance.")
+		return TranslationServer.translate("Plant the last seed at Landing Yard on Verdance.")
+	if not full():
+		return TranslationServer.translate(str(home().get("why", "")))
+	var next_world: int = -1
+	for k: int in Homeward.planets().size():
+		if not Homeward.restored(k) and (next_world < 0 or Homeward.stored_pct(k) < Homeward.stored_pct(next_world)):
+			next_world = k
+	if next_world >= 0:
+		var share := Homeward.stored_pct(next_world)
+		# The last tool can lift Verdance's ceiling while Lumi is away.
+		# Match the map's survey until landing records the restoration.
+		if next_world == 0 and Homeward.current_planet() > 0:
+			share = Homeward.clean_share(0)
+			if share >= 1.0:
+				return TranslationServer.translate("Return to Landing Yard on Verdance")
+		return TranslationServer.translate("Restore every planet. %s is %d%% clean.") % [Homeward.planet_name(next_world), floori(share * 100.0)]
+	return TranslationServer.translate("Build the Homeward rocket at Landing Yard on Verdance.")
+
+
 static func reason(k: int) -> String:
 	return TranslationServer.translate(str(block(k).get("reason", "")))
+
+
+## The chart alone isn't a return trip. Keep the first departure's reason
+## until Lumi has landed on Ochre and can actually fly back.
+static func can_revisit_verdance() -> bool:
+	return not OnePlanet.on() and Homeward.drive() >= 5 and Homeward.drive() < 7 \
+			and Homeward.world_of(1) >= 0 and not Homeward.restored(0) and not Homeward.done()
+
+
+## Shared by both maps so a limit always points to the same trip and target.
+static func tool_goal(id: String) -> String:
+	var tool := Homeward.tech_def(id)
+	if tool.is_empty():
+		return ""
+	var source := Homeward.planet_index(str(tool.planet))
+	return TranslationServer.translate("Earn %s at %d%% on %s.") % [
+		Homeward.tech_name(id), roundi(float(tool.at) * 100.0), Homeward.planet_name(source)]
+
+
+## The Heat Core caps Verdance at 90%, but Rime charts the way to
+## Anvil. Point to the next trip in flight order while that route is
+## locked. An older profile can already have visited the tool's source.
+static func verdance_trip(share: float = -1.0) -> Dictionary:
+	var cap := Homeward.cap_for(0)
+	if cap >= 1.0 or Homeward.restored(0):
+		return {}
+	# A recorded limit needs no extra snapshot of a parked crew.
+	if Homeward.stored_pct(0) < cap - Homeward.SHARE_EPS:
+		if share < 0.0:
+			share = Homeward.clean_share(0)
+		if share < cap - Homeward.SHARE_EPS:
+			return {}
+	var tool := Homeward.blocking_tech(0)
+	var source := Homeward.planet_index(str(Homeward.tech_def(tool).get("planet", "")))
+	if source <= 0:
+		return {}
+	if Homeward.world_of(source) < 0:
+		for pair: Array in Homeward.planet_def(0).get("needs_tech", []):
+			var id := str(pair[0])
+			if Homeward.has_tech(id) or Homeward.tech_closed(id):
+				continue
+			var k := Homeward.planet_index(str(Homeward.tech_def(id).get("planet", "")))
+			if k > 0 and k < source:
+				source = k
+				tool = id
+	var needs_drive := Homeward.drive() == 5 and int(Homeward.planet_def(source).get("nav", 0)) == 6 \
+		and Homeward.world_of(source) < 0
+	if needs_drive:
+		# An older save can have the Tide Pump without the survey that
+		# unlocks Mk VI. Point back to that survey before quoting the drive.
+		var drive := Homeward.drive_def(6)
+		var survey: Array = drive.get("requires_planet_pct", [])
+		var why := Homeward.progress_blocker(drive)
+		if survey.size() >= 2 and not why.is_empty():
+			return {"source": int(survey[0]), "tool": "", "title": why, "needs_drive": false}
+	var title: String = TranslationServer.translate("Build the Mk VI drive") if needs_drive else tool_goal(tool)
+	return {"source": source, "tool": tool, "title": title, "needs_drive": needs_drive}
+
+
+## The objective has a separate rocket path. Give the maps its destination too.
+static func verdance_trip_hint(share: float = -1.0) -> String:
+	var trip := verdance_trip(share)
+	if trip.is_empty():
+		return ""
+	return "%s  ·  %s" % [trip.title, Homeward.planet_name(trip.source)] if trip.needs_drive else trip.title
+
+
+## Keep the reason for the trip on the destination's maps and memo.
+## A parked crew can reach a limit. Only a real unlock retires the hint.
+static func local_tool_goal(k: int) -> String:
+	if k <= 0 or k >= Homeward.planets().size() or OnePlanet.on():
+		return ""
+	if not Homeward.planet_open(k) or Homeward.restored(k):
+		return ""
+	var source := str(Homeward.planet_def(k).id)
+	for i: int in k:
+		if Homeward.world_of(i) < 0 or Homeward.restored(i):
+			continue
+		if i == 0:
+			var trip := verdance_trip()
+			if trip.get("source", -1) == k:
+				return trip.title
+			continue
+		var tool := Homeward.blocking_tech(i)
+		if tool.is_empty() or Homeward.tech_def(tool).get("planet", "") != source:
+			continue
+		# Once the limit is on record, the memo and local map do not
+		# need to load another world's crew snapshot.
+		var limit := Homeward.cap_for(i) - Homeward.SHARE_EPS
+		if Homeward.stored_pct(i) >= limit or Homeward.clean_share(i) >= limit:
+			return tool_goal(tool)
+	return ""
+
+
+## A later tool can already be in the hold when an earlier limit lifts.
+## Read the real ceiling, including a jump straight from 90% to 100%.
+static func verdance_return_hint() -> String:
+	if not can_revisit_verdance():
+		return ""
+	var cap := Homeward.cap_for(0)
+	if cap >= 1.0:
+		return TranslationServer.translate("All tools ready. Finish restoring Verdance.")
+	var share := Homeward.clean_share(0)
+	if share >= cap - Homeward.SHARE_EPS:
+		return verdance_trip_hint(share)
+	var opened := ""
+	var previous := 0.0
+	for pair: Array in Homeward.planet_def(0).get("needs_tech", []):
+		var limit := float(pair[1])
+		if limit < cap and limit > previous and Homeward.has_tech(str(pair[0])):
+			opened = str(pair[0])
+			previous = limit
+	if opened != "":
+		return TranslationServer.translate("%s lets you restore up to %d%% here.") % [Homeward.tech_name(opened), roundi(cap * 100.0)]
+	return TranslationServer.translate("Your crews can restore up to %d%% here.") % roundi(cap * 100.0)
 
 
 ## The reason to fly on from planet k, said once at its exit beat: the next planet's reason
@@ -145,12 +289,31 @@ static func arrive_lines(k: int) -> Array[String]:
 	return _lines(k, "arrive")
 
 
+## Play the first departure line during the last cleanup stretch. If the
+## radio is busy until launch, keep that line in the exit scene.
+static func preview_leave(k: int, wr: Wren) -> void:
+	if not wr or not wr.awake() or Homeward.ends_here() or Homeward.current_planet() != k:
+		return
+	var key := exit_beat(k) + "_preview"
+	if Homeward.beat_done(key) or Homeward.beat_done(exit_beat(k)) or Homeward.leave_ready(k):
+		return
+	var lines := _lines(k, "leave")
+	if not lines.is_empty():
+		wr.speak(lines[0], wr.stage(), false,
+			func() -> bool: return Homeward.current_planet() == k and not Homeward.leave_ready(k) \
+				and not Homeward.beat_done(key) and not Homeward.beat_done(exit_beat(k)),
+			func() -> void: Homeward.mark_beat(key))
+
+
 ## Everything WREN says at planet k's exit beat after the planet's leave toast, in order:
 ## the home line (with the meters after this planet's gift), the planet's leave lines, and the
 ## reason to fly on. `m` = the meters to report.
 static func exit_lines(k: int, m: Vector2i) -> Array[String]:
 	var out: Array[String] = [home_line(m)]
-	out.append_array(_lines(k, "leave"))
+	var leave := _lines(k, "leave")
+	if not leave.is_empty() and Homeward.beat_done(exit_beat(k) + "_preview"):
+		leave.pop_front()
+	out.append_array(leave)
 	var nl: String = next_line(k)
 	if nl != "":
 		out.append(nl)
@@ -162,8 +325,8 @@ static func exit_lines(k: int, m: Vector2i) -> Array[String]:
 static func leave_open(k: int) -> bool:
 	if k < 0:
 		return false
-	if Homeward.leave_pct(k) > 0.0:  # [planets] the planet's clean share (the HUD %) alone
-		return Homeward.leave_ready(k)
+	if Homeward.leave_pct(k) > 0.0:
+		return Homeward.departure_blocker(k) == ""
 	if k == Homeward.current_planet():
 		var lh: Vector2i = Homeward.leave_hubs(k)
 		if lh.x > 0:  # [v7play] a planet with a station gate leaves by it alone: at 50% Bloom Core with
@@ -179,6 +342,15 @@ static func leave_open(k: int) -> bool:
 static func speak(w: Node, lines: Array[String]) -> int:
 	var wv: Variant = w.get("wren") if w else null
 	var wr: Wren = wv as Wren if wv is Wren else null
+	if wr != null and not wr.awake():
+		# Lucas (15 Dec): WREN is silent on every planet until its own signal tower stands. Story
+		# beats that come before it are held and said, in order, right after his first line there.
+		var held: Array = GameState.flags.get(HELD_KEY, [])
+		for l: String in lines:
+			if not (l in held):
+				held.append(l)
+		GameState.flags[HELD_KEY] = held
+		return lines.size()
 	for l: String in lines:
 		if wr != null:
 			wr.speak(l, wr.stage(), true)

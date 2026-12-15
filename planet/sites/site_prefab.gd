@@ -27,6 +27,8 @@ var stage: int = 1
 var restoration: float = 0.0
 var size_m: float = 90.0
 var clear_core_m: float = 12.0
+## Site-local frame of the clear work area. A landmark can fill the site centre.
+var yard_frame: Transform3D = Transform3D.IDENTITY
 ## The globe site this stands on (SphereTerrain.reserve_site), {} in a preview.
 var site: Dictionary = {}
 ## Builds the content under the given parent: func(parent: Node3D, stage: int, restoration: float) -> Node3D.
@@ -51,11 +53,25 @@ func _init() -> void:
 	add_child(anchors_root)
 
 
+var _build_gen: int = 0  # [perf] a newer build() while an older one still waits on its colliders
+
+
 ## Builds (or rebuilds) the content and its collision.
 func build() -> void:
 	var t0: int = Time.get_ticks_msec()
+	_build_gen += 1
+	var gen: int = _build_gen
 	is_built = false
 	designed = PackedStringArray()
+	# Ochre rebuilds its entire yard on each level. Keep cooked geometry for
+	# just this swap, including buildings that move but keep the same mesh.
+	var previous: Dictionary = {}
+	if planet_id == "ochre" and body:
+		for child: Node in body.get_children():
+			var cs := child as CollisionShape3D
+			if cs and cs.shape is ConcavePolygonShape3D:
+				var shape := cs.shape as ConcavePolygonShape3D
+				previous[shape.get_faces()] = shape
 	if content:
 		content.free()
 		content = null
@@ -71,7 +87,15 @@ func build() -> void:
 			await (made as Node).made  # [v6qa] the site's own signal: dropped cleanly if the town is freed mid-build
 	content = holder
 	if not _has_own_bodies(holder):
-		body = collision_for(holder, self)
+		if BuildBudget.active() and is_inside_tree():
+			var sb: StaticBody3D = await collision_for_async(holder, self, previous)  # [perf] a few shapes a slice (Ochre: 80-180 ms, Anvil: 200-390 ms in one frame)
+			if gen != _build_gen or not is_instance_valid(holder) or not is_inside_tree():
+				if is_instance_valid(sb):
+					sb.queue_free()  # a newer build() took over meanwhile
+				return
+			body = sb
+		else:
+			body = collision_for(holder, self, previous)
 	_default_anchors()
 	build_ms = Time.get_ticks_msec() - t0
 	is_built = true
@@ -143,6 +167,17 @@ func anchor_names() -> PackedStringArray:
 	return out
 
 
+static func yard_for(definition: Dictionary) -> Transform3D:
+	var spec: Dictionary = definition.get("yard_frame", {})
+	if spec.is_empty():
+		return Transform3D.IDENTITY
+	return Transform3D(Basis(Vector3.UP, deg_to_rad(float(spec["yaw_deg"]))), Vector3(spec["x"], 0.0, spec["z"]))
+
+
+static func default_pad(core_m: float) -> Vector3:
+	return Vector3(0, 0, -maxf(core_m, 9.0) * 0.65)
+
+
 ## Fills the standard anchors a builder did not set, inside the clear core: the depot east of
 ## the centre, the bench west, the pod door south and the rocket pad north.
 func _default_anchors() -> void:
@@ -151,7 +186,7 @@ func _default_anchors() -> void:
 		"depot": [Vector3(r * 0.5, 0, r * 0.3), -PI * 0.5],
 		"bench": [Vector3(-r * 0.5, 0, r * 0.3), PI * 0.5],
 		"door": [Vector3(0, 0, r * 0.7), 0.0],
-		"rocket_pad": [Vector3(0, 0, -r * 0.65), 0.0],
+		"rocket_pad": [default_pad(r), 0.0],
 	}
 	if content:  # a builder's own anchors win: func anchors() -> {name: [Vector3, yaw]}
 		for c: Node in content.get_children():
@@ -167,7 +202,7 @@ func _default_anchors() -> void:
 				set_anchor(nm, e[0], e[1])
 	for nm: String in defaults:
 		if anchor(nm) == null:
-			set_anchor(nm, defaults[nm][0], defaults[nm][1])
+			set_anchor(nm, yard_frame * (defaults[nm][0] as Vector3), defaults[nm][1] + yard_frame.basis.get_euler().y)
 
 
 # --- Collision --------------------------------------------------------------------------------
@@ -178,7 +213,7 @@ static func _has_own_bodies(n: Node) -> bool:
 
 ## One StaticBody3D under `owner_node` with a trimesh shape per solid mesh of `root` (in the
 ## owner's space). MultiMeshes (junk, plants, litter) get none.
-static func collision_for(root: Node3D, owner_node: Node3D) -> StaticBody3D:
+static func collision_for(root: Node3D, owner_node: Node3D, previous: Dictionary = {}) -> StaticBody3D:
 	var sb := StaticBody3D.new()
 	sb.name = "SiteBody"
 	sb.collision_layer = 1
@@ -192,7 +227,11 @@ static func collision_for(root: Node3D, owner_node: Node3D) -> StaticBody3D:
 		var ab: AABB = mi.mesh.get_aabb()
 		if ab.size.y < MIN_COLLIDE_H or mi.has_meta("no_collide"):
 			continue
-		var shape: Shape3D = mi.mesh.create_trimesh_shape()
+		# Match the complete local triangle list, including winding. Names,
+		# bounds and even stage labels can coincide across different layouts.
+		var shape: Shape3D = previous.get(mi.mesh.get_faces()) if not previous.is_empty() else null
+		if shape == null:
+			shape = mi.mesh.create_trimesh_shape()
 		if shape == null:
 			continue
 		var cs := CollisionShape3D.new()
@@ -200,6 +239,92 @@ static func collision_for(root: Node3D, owner_node: Node3D) -> StaticBody3D:
 		cs.transform = _rel_xf(mi, owner_node, inv)
 		sb.add_child(cs)
 	return sb
+
+
+const CHUNK_FACES: int = 12000  # [perf] triangles per collider shape a slice (collision_for_async)
+
+
+## [perf] collision_for spread over frames under a BuildBudget: the same triangles on the same
+## body (big meshes as several shapes). The body is in the tree from the start (empty until the
+## shapes come).
+static func collision_for_async(root: Node3D, owner_node: Node3D, previous: Dictionary = {}) -> StaticBody3D:
+	var sb := StaticBody3D.new()
+	sb.name = "SiteBody"
+	sb.collision_layer = 1
+	sb.collision_mask = 0
+	owner_node.add_child(sb)
+	var inv: Transform3D = owner_node.global_transform.affine_inverse() if owner_node.is_inside_tree() else Transform3D.IDENTITY
+	for n: Node in root.find_children("*", "MeshInstance3D", true, false):
+		await BuildBudget.check("site:colliders")
+		if not is_instance_valid(n) or not is_instance_valid(sb) or not sb.is_inside_tree():
+			return sb if is_instance_valid(sb) else null
+		var mi: MeshInstance3D = n
+		if mi.mesh == null or not mi.visible:
+			continue
+		var ab: AABB = mi.mesh.get_aabb()
+		if ab.size.y < MIN_COLLIDE_H or mi.has_meta("no_collide"):
+			continue
+		var tris: int = _tri_count(mi.mesh)
+		if tris <= CHUNK_FACES:
+			# Ochre's rebuild on a new level keeps the shapes of meshes that did not change (collision_for).
+			var shape: Shape3D = previous.get(mi.mesh.get_faces()) if not previous.is_empty() else null
+			if shape == null:
+				shape = mi.mesh.create_trimesh_shape()
+			if shape == null:
+				continue
+			var cs := CollisionShape3D.new()
+			cs.shape = shape
+			cs.transform = _rel_xf(mi, owner_node, inv)
+			sb.add_child(cs)
+			continue
+		# A merged kit batch (Tidewell's reef: ~200k triangles, 120-340 ms as one shape: the mesh
+		# builds a triangle tree before the shape builds its own) becomes several shapes of the same
+		# triangles, read straight from the surface arrays a slice at a time: the same ground.
+		var xf: Transform3D = _rel_xf(mi, owner_node, inv)
+		var am: Mesh = mi.mesh
+		for si: int in am.get_surface_count():
+			if am.surface_get_primitive_type(si) != Mesh.PRIMITIVE_TRIANGLES:
+				continue
+			var arr: Array = am.surface_get_arrays(si)
+			var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+			var ix: PackedInt32Array = arr[Mesh.ARRAY_INDEX] if arr[Mesh.ARRAY_INDEX] != null else PackedInt32Array()
+			var cnt: int = ix.size() if ix.size() > 0 else v.size()
+			cnt -= cnt % 3
+			var at: int = 0
+			while at < cnt:
+				await BuildBudget.check("site:colliders chunk")
+				if not is_instance_valid(sb) or not sb.is_inside_tree():
+					return sb if is_instance_valid(sb) else null
+				var e: int = mini(at + CHUNK_FACES * 3, cnt)
+				var f := PackedVector3Array()
+				if ix.size() > 0:
+					f.resize(e - at)
+					for k: int in range(at, e):
+						f[k - at] = v[ix[k]]
+				else:
+					f = v.slice(at, e)
+				var cp := ConcavePolygonShape3D.new()
+				cp.set_faces(f)
+				var cc := CollisionShape3D.new()
+				cc.shape = cp
+				cc.transform = xf
+				sb.add_child(cc)
+				at = e
+	return sb
+
+
+## Triangles in a mesh's triangle surfaces, from the counts alone (no arrays copied).
+static func _tri_count(m: Mesh) -> int:
+	var am: ArrayMesh = m as ArrayMesh
+	if am == null:
+		return 0
+	var t: int = 0
+	for si: int in am.get_surface_count():
+		if am.surface_get_primitive_type(si) != Mesh.PRIMITIVE_TRIANGLES:
+			continue
+		var ni: int = am.surface_get_array_index_len(si)
+		t += (ni if ni > 0 else am.surface_get_array_len(si)) / 3
+	return t
 
 
 static func _rel_xf(n: Node3D, owner_node: Node3D, inv: Transform3D) -> Transform3D:

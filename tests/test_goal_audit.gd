@@ -17,6 +17,15 @@ func test_audit_catches_a_dead_goal() -> void:
 	assert_eq(GoalAudit.goal_problem({"id": "x", "type": "stat", "key": "hexes_cleaned", "target": 3}, null, closed), "")
 
 
+func test_flight_targets_require_reachable_distinct_planets() -> void:
+	var closed := GoalAudit.closed_keys()
+	var target := {"type": "stat", "key": "planets_visited", "target": 2}
+	if Homeward.planet_open(1):
+		assert_eq(GoalAudit.goal_problem(target, null, closed), "")
+	target["target"] = Homeward.planets().size() + 1
+	assert_ne(GoalAudit.goal_problem(target, null, closed), "")
+
+
 func test_every_card_step_has_a_picture() -> void:
 	var kinds: Dictionary = {}
 	for o: Dictionary in Economy.read_json("res://data/objectives.json").get("objectives", []):

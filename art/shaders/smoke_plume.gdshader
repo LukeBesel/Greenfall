@@ -15,7 +15,7 @@ uniform vec4 top_color : source_color = vec4(0.74, 0.74, 0.73, 1.0);
 uniform vec4 glow_color : source_color = vec4(1.0, 0.55, 0.3, 1.0);
 uniform float opacity = 0.62;
 uniform float lean = 38.0;          // metres of drift at the top
-uniform float near_fade = 6.0;      // fades out close to the camera (no wall of smoke on the pad)
+uniform float near_fade = 13.0;     // local particles carry the smoke on the pad, the column marks home at range
 uniform float bulge = 0.55;         // how far the billows push the wall out (share of the radius)
 
 varying float h;

@@ -67,6 +67,7 @@ var _once_said: Dictionary = {}  # "tag:sound" -> group, for sounds that play on
 var _turn_event: String = ""  # the event that has the turn now (or had it last)
 var _sting_last: Dictionary = {}  # sting name -> real second it last played
 var _tunes_hush: bool = false  # [tunes] a song (or the quiet between songs) owns the music
+var _loading_music_muted := false
 ## [v6sound] Game seconds (follows the time scale): the per-sound gap gate and the sound log.
 var game_t: float = 0.0
 var _last_play: Dictionary = {}  # sound -> game_t of its last play
@@ -191,7 +192,7 @@ func apply_volumes() -> void:
 	_set_bus_level(AudioServer.get_bus_index("SFX"), Settings.sfx_volume, SoundCfg.bus_trim_db("SFX"))
 	_set_bus_level(AudioServer.get_bus_index("UI"), Settings.ui_volume, SoundCfg.bus_trim_db("UI"))
 	_set_bus_level(AudioServer.get_bus_index("Jingles"), Settings.jingle_volume, SoundCfg.bus_trim_db("Jingles"))
-	var music_level: float = Settings.music_volume * (1.0 - _hush)
+	var music_level: float = 0.0 if _loading_music_muted else Settings.music_volume * (1.0 - _hush)
 	var music_duck_db: float = SoundCfg.duck("music_db", DUCK_MUSIC_DB) * _duck
 	for bus_name: String in ["Music", "Songs"]:
 		_set_bus_level(AudioServer.get_bus_index(bus_name), music_level, SoundCfg.bus_trim_db(bus_name) + music_duck_db)
@@ -217,6 +218,14 @@ func duck(seconds: float) -> void:
 
 func get_duck() -> float:
 	return _duck
+
+
+## A duck is scheduled before its gain starts moving. Also wait for the
+## speech queue between consecutive lines, without treating toasts as speech.
+func voice_busy() -> bool:
+	if _duck > 0.01 or Time.get_ticks_usec() < _duck_until_us:
+		return true
+	return is_instance_valid(Subtitles.current) and Subtitles.current.blocks_music()
 
 
 ## [eggs2] Fades all background music out (over HUSH_FADE_S) until every owner has called
@@ -248,14 +257,40 @@ func step_hush(dt: float) -> void:
 
 # --- Playback -----------------------------------------------------------------
 
+## A cue timed to a shot, on the same bus and slider as its usual sound.
+func film_cue(sound: String, pitch: float, volume_db: float) -> void:
+	play(sound, pitch, volume_db, 0.04, "film")
+
+
 ## `tag` names where the sound comes from ("scoop", "lumi", "lights"...): data/sound.json can then
 ## trim, gap or mute "tag:sound" there without touching the same sound elsewhere.
+## [a11y] Where the sound now playing comes from (play_at), for its caption; INF = no place.
+var _caption_at: Vector3 = Vector3.INF
+
+
+## [v6sound] The same sound never sooner than its min_gap_s (data/sound.json); true (and noted)
+## when it may play now. World sounds count game seconds (they follow the time scale). Interface
+## and reward sounds count real seconds: game_t stands still while the game is paused, so in the
+## pause menu and every pausing screen only the first click, focus tick or refusal buzz used to
+## play and every later one was dropped until play resumed.
+func gap_ok(sound: String, tag: String = "") -> bool:
+	var gap: float = SoundCfg.min_gap(sound, tag)
+	if gap <= 0.0:
+		return true
+	var key: String = sound if tag == "" else tag + ":" + sound
+	var now: float = Time.get_ticks_msec() * 0.001 if SoundCfg.bus_of(sound) in ["UI", "Jingles"] else game_t
+	if now - float(_last_play.get(key, -1000.0)) < gap:
+		return false
+	_last_play[key] = now
+	return true
+
+
 func play(sound: String, pitch: float = 1.0, volume_db: float = 0.0, jitter: float = 0.04, tag: String = "") -> void:
 	var list: Array = _sounds.get(sound, [])
 	if list.is_empty():
 		return
 	var key: String = sound if tag == "" else tag + ":" + sound
-	if film_quiet_now() and film_holds(sound):
+	if tag != "film" and film_quiet_now() and film_holds(sound):
 		if sound_log:
 			sound_log.call("dropped", key)
 		return
@@ -284,13 +319,10 @@ func play(sound: String, pitch: float = 1.0, volume_db: float = 0.0, jitter: flo
 			sound_log.call("dropped", key)
 		return
 	# [v6sound] The same sound never sooner than its min_gap_s (data/sound.json), so nothing stacks.
-	var gap: float = SoundCfg.min_gap(sound, tag)
-	if gap > 0.0:
-		if game_t - float(_last_play.get(key, -1000.0)) < gap:
-			if sound_log:
-				sound_log.call("dropped", key)
-			return
-		_last_play[key] = game_t
+	if not gap_ok(sound, tag):
+		if sound_log:
+			sound_log.call("dropped", key)
+		return
 	# [v9s] Owner, 2026-11-13: "super annoying to hear the same bird chirp so many times over and
 	# over". data/sound.json "variety": at most max_voices of one sound at once, the 2nd..nth play
 	# within a short window comes softer (fast scooping is a patter, not a hammer), a pitch spread
@@ -315,6 +347,8 @@ func play(sound: String, pitch: float = 1.0, volume_db: float = 0.0, jitter: flo
 	p.volume_db = volume_db + trim
 	p.bus = SoundCfg.bus_of(sound)  # UI sounds and animal calls have their own sliders
 	p.play()
+	if Settings.sound_captions:  # [a11y] a short caption for a sound that matters (ui/sound_captions.gd)
+		SoundCaptions.heard(sound, tag, _caption_at)
 	if sound_log:
 		sound_log.call("played", key, p.bus, p.volume_db, p.stream.get_length() / p.pitch_scale, str(p.stream.get_instance_id()), p.pitch_scale)
 
@@ -360,7 +394,9 @@ func play_at(sound: String, at: Vector3, pitch: float = 1.0, volume_db: float = 
 	var d: float = listener_distance(at)
 	if far_m > 0.0 and d > far_m:
 		return
+	_caption_at = at  # [a11y] the caption names the side it comes from
 	play(sound, pitch, volume_db - 20.0 * log(maxf(d, near_m) / near_m) / log(10.0), jitter, tag)
+	_caption_at = Vector3.INF
 
 
 ## A machine in the world (the bin, the auto baler, the recycler, a conveyor, an outpost): heard
@@ -652,10 +688,6 @@ func get_music_intensity() -> float:
 func music_sting(sting_name: String) -> void:
 	if is_music_hushed() or (_tunes_hush and Tunes.now_playing() != ""):
 		return
-	if film_quiet_now() and not (SoundCfg._d("film_quiet").get("stings_ok", []) as Array).has(sting_name):
-		if sound_log:
-			sound_log.call("dropped", "sting:" + sting_name)
-		return
 	var what: Dictionary = {"sting": sting_name}
 	if sound_log:
 		what["from"] = sound_log.call("_caller")
@@ -698,19 +730,24 @@ func play_turn_at(sound: String, at: Vector3, pitch: float = 1.0, volume_db: flo
 	play_turn(sound, pitch, volume_db - 20.0 * log(maxf(d, near_m) / near_m) / log(10.0), event)
 
 
-## The ending film is on screen (story/verdance_ending.gd). The world keeps running behind it on
-## purpose (the robots work on), so a milestone's fanfare, a goal's chime, a hotbar slot's sparkle
-## or the beep of a CD turning up would sound over WREN's last lines. While it plays, the reward
-## sounds are not played (data/sound.json film_quiet: every sound on its `buses`, plus `sounds`),
-## nor any stinger but the film's own (`stings_ok`). Their toasts wait too (Subtitles.film_hold)
-## and are shown after the film. WREN's blips, the world's ambience and work sounds stay.
+## Crews keep working during flights and memories. While HubHop or Cine
+## reserves the subtitle bar, keep their reward sounds out of the scene
+## too. WREN's blips, the engines and the world's ambience stay.
 func film_quiet_now() -> bool:
-	return VerdanceEnding.playing
+	return VerdanceEnding.playing or Subtitles.film_holds_toasts
 
 
 func film_holds(sound: String) -> bool:
 	var q: Dictionary = SoundCfg._d("film_quiet")
 	return (q.get("buses", []) as Array).has(SoundCfg.bus_of(sound)) or (q.get("sounds", []) as Array).has(sound)
+
+
+func _film_holds_turn(what: Dictionary) -> bool:
+	if not film_quiet_now():
+		return false
+	if what.has("sting"):
+		return not (SoundCfg._d("film_quiet").get("stings_ok", []) as Array).has(what["sting"])
+	return film_holds(str(what.get("sound", "")))
 
 
 ## One musical event at a time. Stingers and turn-taking rewards ask here; what is asked is kept
@@ -726,7 +763,7 @@ func film_holds(sound: String) -> bool:
 ## fanfare and the wake's stinger inside eight seconds.
 const TURN_COLLECT_S: float = 0.12
 func _turn_ask(event: String, now_s: float, what: Dictionary) -> bool:
-	if now_s - float(_sting_last.get(event, -100.0)) < SoundCfg.sting_gap(event):
+	if _film_holds_turn(what) or now_s - float(_sting_last.get(event, -100.0)) < SoundCfg.sting_gap(event):
 		return false
 	var rank: Array = SoundCfg._d("sting_turns").get("rank", [])
 	# While an event has its turn, only a bigger moment waits for the turn's end. A smaller or equal
@@ -766,6 +803,10 @@ func play_turn_now(sound: String, pitch: float = 1.0, volume_db: float = 0.0) ->
 ## The event to play now ({} when none): the waiting one, once the collect moment is over and the
 ## last event's turn has ended.
 func _turn_due(now_s: float) -> Dictionary:
+	# A reward queued just before boarding must not play over lift-off
+	# or take the arrival cue's turn when a short flight is skipped.
+	if not _turn_wait.is_empty() and _film_holds_turn(_turn_wait):
+		_turn_wait = {}
 	if _turn_wait.is_empty() or now_s < float(_turn_wait["asked_s"]) + TURN_COLLECT_S or now_s < _turn_free_s:
 		return {}
 	var out: Dictionary = _turn_wait
@@ -798,6 +839,13 @@ func _turn_play(now_s: float) -> void:
 
 func _process(delta: float) -> void:
 	_sync_world_pause()  # [v8pause]
+	var loading := Loader.busy()
+	if _loading_music_muted != loading:
+		_loading_music_muted = loading
+		apply_volumes()  # silence both the synth's existing tails and the CD player
+	if _world_paused:
+		_music_last_us = Time.get_ticks_usec()
+		return
 	_turn_play(Time.get_ticks_msec() * 0.001)
 	game_t += delta
 	if not _music:
@@ -807,7 +855,7 @@ func _process(delta: float) -> void:
 	var dt: float = (now - _music_last_us) / 1000000.0
 	_music_last_us = now
 	step_hush(dt)  # [eggs2]
-	_music.set("enabled", music_enabled and not _tunes_hush)  # [tunes]
+	_music.set("enabled", music_enabled and not _tunes_hush and not loading)  # [tunes]
 	_music.call("update", dt)
 	if _music_lpf:
 		_music_lpf.cutoff_hz = float(_music.get("lpf_cutoff"))
@@ -826,9 +874,8 @@ func _process(delta: float) -> void:
 ## tree is not paused) paused no sound at all. Now, while the tree is paused or a hold is set
 ## (hold_world), every playing player on a world bus (anything but PAUSE_KEEP_BUSES) anywhere in
 ## the tree is stream-paused, and resumes where it was on unpause. Players that start while paused
-## (menu feedback) play. Music and songs keep their own design (they play on in the pause menu;
-## a paused cinematic holds its song, TunesDirector.set_paused).
-const PAUSE_KEEP_BUSES: Array[String] = ["UI", "Music", "Songs"]
+## (menu feedback) play. Music and songs hold their playhead, too.
+const PAUSE_KEEP_BUSES: Array[String] = ["UI"]
 var _world_holds: Dictionary = {}  # owner id -> true
 ## [v11film] True while the opening film is watched again: the game is stopped (tree paused) so
 ## nothing in the world can change, but the film's own sounds must play.
@@ -866,7 +913,7 @@ func _sync_world_pause() -> void:
 	if want:
 		_held.clear()
 		for p: Node in world_players(get_tree().root):
-			if bool(p.get("playing")):
+			if bool(p.get("playing")) and not bool(p.get("stream_paused")):
 				p.set("stream_paused", true)
 				_held.append(weakref(p))
 	else:
@@ -877,7 +924,7 @@ func _sync_world_pause() -> void:
 		_held.clear()
 
 
-## Every AudioStreamPlayer / 2D / 3D under `root` on a world bus (not UI, music or songs).
+## Every AudioStreamPlayer / 2D / 3D under `root` on a world bus (all except UI).
 static func world_players(root: Node) -> Array[Node]:
 	var out: Array[Node] = []
 	var stack: Array[Node] = [root]
@@ -1504,6 +1551,7 @@ func _generate_all() -> void:
 	_generate_work_cues()
 	FindSounds.register(self)  # [finds] find, find_rare, cd_case, shelf_set (audio/find_sounds.gd)
 	preload("res://audio/crew_synth.gd").register(self)  # each robot kind's own work sounds
+	UISfx.register(self)  # [menus] the menus' own quiet sounds (audio/ui_sfx.gd), listed as ui_<kind>
 	# Focus: moving over a button on the title, the profiles and the world list. The same takes
 	# as the blip under a name of its own, so data/sound.json bus_of can put it on the Interface
 	# bus: as "blip" it followed the Sound effects slider.

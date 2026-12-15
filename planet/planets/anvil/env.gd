@@ -122,6 +122,10 @@ static func prepare_view(view: FieldView, _kind: Dictionary = {}) -> void:
 
 
 static func apply(p_world: Node, p_field: HexField, p_kind: Dictionary) -> void:
+	# The sphere has its own dust, smog and daylight. Keep the flat pit
+	# and its district camera range out of the globe's approach.
+	if p_field is SphereField:
+		return
 	var env := AnvilEnv.new()
 	env.name = "AnvilEnv"
 	env.world = p_world

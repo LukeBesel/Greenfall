@@ -48,8 +48,8 @@ func _ready() -> void:
 	SaveManager.enabled = false
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	if SaveManager.has_save() and not DevHooks.has("menu-nosave"):  # [v7look] dev: the title as on a first launch
-		_save = SaveManager.read_save(SaveManager.slot_path())
+	if not DevHooks.has("menu-nosave"):  # [v7look] dev: the title as on a first launch
+		_save = CradleMode.read_continue_save()
 	if DevHooks.has("menu-long-save"):  # [v8ui] the longest Continue line (ui audit, title shots)
 		_save = long_save()
 	Tunes.setup_title(_save)  # [tunes] a random song (the synth score if there are no files)
@@ -83,10 +83,15 @@ func _build_stage() -> void:
 	env.glow_bloom = 0.05
 	env.glow_hdr_threshold = 1.1
 	env.fog_enabled = true
-	env.fog_mode = Environment.FOG_MODE_EXPONENTIAL
+	# Blend the far edge of the title set into the sky during the flyover.
+	# Keep the entire pod and Lumi clear, even on the low preset.
+	env.fog_mode = Environment.FOG_MODE_DEPTH
+	env.fog_depth_begin = 4.0
+	env.fog_depth_end = 33.0
+	env.fog_depth_curve = 1.5
 	env.fog_light_color = Color(0.95, 0.66, 0.46)
 	env.fog_sun_scatter = 0.35
-	env.fog_sky_affect = 0.25
+	env.fog_sky_affect = 1.0
 	env.volumetric_fog_density = 0.004
 	env.volumetric_fog_albedo = Color(0.95, 0.8, 0.68)
 	env.volumetric_fog_anisotropy = 0.6
@@ -96,6 +101,7 @@ func _build_stage() -> void:
 	we.environment = env
 	add_child(we)
 	Settings.apply_render_quality(env, get_viewport())
+	env.fog_density = 1.0
 	env.ambient_light_energy *= 0.8
 
 	# Low golden sun behind the robot (in view: warm rim and a glowing horizon), plus a cool fill
@@ -252,9 +258,10 @@ func _build_skyline() -> void:
 
 func _place_camera() -> void:
 	# Slow swing across the front of the robot, keeping the low sun in the background.
-	var a: float = 0.2 + sin(_t * 0.07) * 0.55
+	var mt: float = Calm.t(_t)  # [a11y] Reduced motion: the camera holds its opening frame
+	var a: float = 0.2 + sin(mt * 0.07) * 0.55
 	var r: float = 3.5
-	_cam.position = Vector3(sin(a) * r, 1.15 + sin(_t * 0.21) * 0.08, -cos(a) * r)
+	_cam.position = Vector3(sin(a) * r, 1.15 + sin(mt * 0.21) * 0.08, -cos(a) * r)
 	_cam.look_at(Vector3(0, 0.62, 0), Vector3.UP)
 
 
@@ -266,20 +273,68 @@ func _process(delta: float) -> void:
 	if _cine:
 		_cine.step(delta)  # [pod2] camera and Lumi
 	else:
-		_pivot.position.y = 0.32 + sin(_t * 1.3) * 0.06
-		_pivot.rotation.y = sin(_t * 0.35) * 0.35
-		_pivot.rotation.z = sin(_t * 0.9) * 0.025
+		var mt: float = Calm.t(_t)  # [a11y] Reduced motion: Lumi stands still
+		_pivot.position.y = 0.32 + sin(mt * 1.3) * 0.06
+		_pivot.rotation.y = sin(mt * 0.35) * 0.35
+		_pivot.rotation.z = sin(mt * 0.9) * 0.025
 		_model.look_toward(_cam.global_position)
 		_place_camera()
 	if _intro_ms >= 0 and not _leaving:
 		var s: float = (Time.get_ticks_msec() - _intro_ms) / 1000.0
 		_fade.color.a = 1.0 - smoothstep(0.0, 1.1, s)
-		_main.modulate.a = smoothstep(0.35, 1.15, s)
-		if s > 1.2:
+		_main.modulate.a = smoothstep(0.3, 0.6, s)
+		_step_entrance(s)
+		if s > _enter_end:
 			_intro_ms = -1
+			_end_entrance()
+	if _plate:
+		_plate.step(_focused_item(), delta, Settings.reduced_motion)
 
 
 # --- UI -------------------------------------------------------------------------------
+# [menus] The title's look (docs/ART_DIRECTION.md "Interface"): a flat graphite band on the left
+# holds the wordmark, the menu as a typographic list and a footer (input hints, version line).
+# Only the focused item gets a faint graphite plate with a slim amber marker, and the plate
+# glides from item to item (hovering an item focuses it, so there is only ever one). No
+# gradients, no glow, no scale juice. The wordmark and the items come in with a short stagger
+# as the intro fade ends (a plain fade with Settings.reduced_motion).
+
+const SCRIM := Color(0.026, 0.03, 0.034, 0.64)
+const PLATE := Color(0.1, 0.105, 0.11, 0.66)
+const WORD_INK := Color(0.96, 0.94, 0.89)
+const ITEM_INK := Color(0.84, 0.84, 0.81)
+const ITEM_INK_ON := Color(1.0, 0.98, 0.94)
+const SUB_INK := Color(0.66, 0.67, 0.65)
+const SUB_INK_ON := Color(0.79, 0.79, 0.76)
+const MARKER_W: float = 3.0
+## Sizes for a tall screen down to the shortest (interface scale 1.5 on 720p: 480 canvas px);
+## _fit_title takes the first whose layout fits the screen's height.
+##   ml/mt/mb margins, word/track the wordmark, rule its baseline to the rule, tagap the rule to
+##   the tagline's caps, tag the tagline, item/prim/sub the list's sizes (prim: Continue / Play),
+##   pad a row's air above the caps and under the last baseline, group the gap between the
+##   profiles and the rest, gap the least room above the list, foot the gap above the footer,
+##   band the scrim past the column.
+const DENSITY: Array[Dictionary] = [
+	{"ml": 84, "mt": 60, "mb": 30, "word": 66, "track": 6, "rule": 16, "tagap": 14, "tag": 17, "item": 24, "prim": 28, "sub": 15, "pad": 14, "group": 12, "gap": 24, "foot": 22, "band": 60, "tagline": true, "version": true, "hints": true},
+	{"ml": 68, "mt": 42, "mb": 22, "word": 58, "track": 5, "rule": 14, "tagap": 12, "tag": 16, "item": 22, "prim": 25, "sub": 14, "pad": 11, "group": 10, "gap": 16, "foot": 16, "band": 50, "tagline": true, "version": true, "hints": true},
+	{"ml": 48, "mt": 26, "mb": 14, "word": 46, "track": 4, "rule": 10, "tagap": 9, "tag": 15, "item": 20, "prim": 23, "sub": 13, "pad": 8, "group": 6, "gap": 10, "foot": 10, "band": 40, "tagline": true, "version": false, "hints": true},
+	{"ml": 36, "mt": 14, "mb": 10, "word": 40, "track": 3, "rule": 8, "tagap": 6, "tag": 14, "item": 18, "prim": 21, "sub": 12, "pad": 5, "group": 4, "gap": 6, "foot": 6, "band": 30, "tagline": false, "version": false, "hints": false},
+]
+## Barlow's cap height (em): rows are spaced from the caps, not from the line box.
+const CAP_EM: float = 0.7
+
+var _scrim: ColorRect
+var _col: VBoxContainer
+var _plate: FocusPlate
+var _items: Array[Button] = []
+var _settings_btn: Button
+var _quit_btn: Button
+var _density: int = 0
+var _quiet_focus: bool = false  # the focus moved by code or by the mouse: no blip
+## The entrance: [control, start s, slide px, kind] (kind "rule" draws in from the left).
+var _enter: Array = []
+var _enter_end: float = 1.6
+
 
 func _build_ui() -> void:
 	var layer := CanvasLayer.new()
@@ -289,64 +344,72 @@ func _build_ui() -> void:
 	_ui.theme = UITheme.get_theme()
 	layer.add_child(_ui)
 
-	# Soft dark wash on the left so the menu reads over the bright sky.
-	var wash := TextureRect.new()
-	var g := Gradient.new()
-	g.set_color(0, Color(0.03, 0.03, 0.05, 0.72))
-	g.set_color(1, Color(0.03, 0.03, 0.05, 0.0))
-	g.add_point(0.45, Color(0.03, 0.03, 0.05, 0.45))
-	var gt := GradientTexture2D.new()
-	gt.gradient = g
-	gt.fill_from = Vector2(0, 0)
-	gt.fill_to = Vector2(1, 0)
-	wash.texture = gt
-	wash.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	wash.stretch_mode = TextureRect.STRETCH_SCALE
-	wash.set_anchors_preset(Control.PRESET_LEFT_WIDE)
-	wash.anchor_right = 0.62
-	wash.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_ui.add_child(wash)
+	# A flat graphite band on the left so the menu reads over the bright sky, a hairline at its edge.
+	_scrim = ColorRect.new()
+	_scrim.color = SCRIM
+	_scrim.set_anchors_preset(Control.PRESET_LEFT_WIDE)
+	_scrim.offset_right = 560.0
+	_scrim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_ui.add_child(_scrim)
+	var edge := ColorRect.new()
+	edge.color = UITheme.RUST
+	edge.set_anchors_preset(Control.PRESET_RIGHT_WIDE)
+	edge.offset_left = -1.0
+	edge.offset_right = 0.0
+	edge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_scrim.add_child(edge)
 
 	_main = MarginContainer.new()
 	_main.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_main.add_theme_constant_override("margin_left", 84)
-	_main.add_theme_constant_override("margin_top", 70)
-	_main.add_theme_constant_override("margin_bottom", 48)
 	_ui.add_child(_main)
-	var col := VBoxContainer.new()
-	col.add_theme_constant_override("separation", 0)
-	col.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	_main.add_child(col)
+	_col = VBoxContainer.new()
+	_col.add_theme_constant_override("separation", 0)
+	_col.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	_col.theme = _band_theme()
+	_main.add_child(_col)
 
-	var title := UITheme.label("GREENFALL", 92, Color(1.0, 0.95, 0.86))
-	title.add_theme_font_override("font", _title_font())
-	title.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.35))
-	title.add_theme_constant_override("shadow_offset_y", 4)
-	title.add_theme_constant_override("shadow_offset_x", 0)
-	col.add_child(title)
+	# The wordmark: Barlow SemiBold, measured tracking, a hairline rule and the quiet tagline.
+	var title := UITheme.label("GREENFALL", 66, WORD_INK)
+	title.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
+	title.add_theme_constant_override("shadow_outline_size", 0)
+	_col.add_child(title)
 	_fit_refs["title"] = title  # [v6screens]
-	var bar := ColorRect.new()
-	bar.color = UITheme.GOLD
-	bar.custom_minimum_size = Vector2(96, 3)
-	bar.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	col.add_child(bar)
-	var gap := Control.new()
-	gap.custom_minimum_size = Vector2(0, 12)
-	col.add_child(gap)
-	var tagline: Label = UITheme.label(tr("One small robot. One very big cleanup."), 20, Color(0.92, 0.88, 0.8))
-	col.add_child(tagline)
+	var rule_gap := Control.new()
+	_col.add_child(rule_gap)
+	_fit_refs["rule_gap"] = rule_gap
+	var rule := ColorRect.new()
+	rule.color = Color(WORD_INK, 0.3)
+	rule.custom_minimum_size = Vector2(0, 1)
+	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_col.add_child(rule)
+	_fit_refs["rule"] = rule
+	var tag_gap := Control.new()
+	_col.add_child(tag_gap)
+	_fit_refs["tag_gap"] = tag_gap
+	var tagline: Label = UITheme.label(tr("One small robot. One very big cleanup."), 17, Color(0.8, 0.8, 0.77))
+	tagline.add_theme_font_override("font", UITheme.face("regular"))
+	_col.add_child(tagline)
 	_fit_refs["tagline"] = tagline  # [v6screens]
 	if Demo.is_demo():  # [steam]
-		col.add_child(UITheme.label(tr("DEMO  ·  the first district"), 15, UITheme.GOLD))
+		var demo: Label = UITheme.label(tr("DEMO  ·  the first district").to_upper(), 13, Color(0.8, 0.8, 0.77))
+		demo.add_theme_font_override("font", UITheme.face("semibold", 2))
+		_col.add_child(demo)
+		_fit_refs["demo"] = demo
 	var spacer := Control.new()
 	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	col.add_child(spacer)
+	_col.add_child(spacer)
+	_fit_refs["spacer"] = spacer
 
+	# The list. Its rows reach SUB_PAD_L past the column on the left, so the plate hangs out
+	# and the items' text lines up with the wordmark.
+	var wrap := MarginContainer.new()
+	wrap.add_theme_constant_override("margin_left", -int(SUB_PAD_L))
+	_col.add_child(wrap)
+	_plate = FocusPlate.new()
+	wrap.add_child(_plate)
 	_menu_box = VBoxContainer.new()
-	_menu_box.add_theme_constant_override("separation", 10)
-	_menu_box.custom_minimum_size = Vector2(340, 0)
-	_menu_box.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	col.add_child(_menu_box)
+	_menu_box.add_theme_constant_override("separation", 0)
+	wrap.add_child(_menu_box)
 	var buttons: Array[Button] = []
 	if DevHooks.has("sample-worlds"):  # [worlds2] shots: a profile with some history
 		WorldPicker.dev_sample(int(DevHooks.get_f("sample-worlds", 4.0)))
@@ -362,7 +425,8 @@ func _build_ui() -> void:
 	# Profiles page, each behind its own confirm step (ui/profile_picker.gd).
 	var active: int = SaveManager.profile_slot
 	var others: Array[int] = []
-	var free_slot: int = active if _save.is_empty() else 0
+	var active_played := not _save.is_empty() or (_played(active) and not DevHooks.has("menu-nosave"))
+	var free_slot: int = 0 if active_played else active
 	for n: int in range(1, SaveManager.PROFILES + 1):
 		if n == active:
 			continue
@@ -372,15 +436,17 @@ func _build_ui() -> void:
 		else:
 			others.append(n)
 	var pname: String = ProfileSlots.display_name(CradleMode.profile, active)
-	if not _save.is_empty():
-		var subs: Array[String] = _save_summary_variants()
-		if not others.is_empty():  # several players: say whose this one is
+	if active_played:
+		var subs: Array[String] = [pname]
+		if not _save.is_empty():
+			subs = _save_summary_variants()
+		if not others.is_empty() and not _save.is_empty():  # several players: say whose this one is
 			var named: Array[String] = []
 			for v: String in subs:
 				named.append(pname + "  ·  " + v)
 			named.append(pname)
 			subs = named
-		_continue = _menu_button(tr("Continue"), _on_continue, subs)
+		_continue = _menu_button(tr("Continue"), _on_continue, subs, true)
 		_continue.name = "Continue"
 		_profile_btns[active] = _continue
 		buttons.append(_continue)
@@ -391,12 +457,9 @@ func _build_ui() -> void:
 		ob.name = "Profile%d" % n
 		_profile_btns[n] = ob
 		buttons.append(ob)
-	if _save.is_empty() and others.is_empty():  # first launch: one big button
-		_play = _menu_button(tr("Play"), _play_profile.bind(active))
+	if not active_played and others.is_empty():  # first launch: one big button
+		_play = _menu_button(tr("Play"), _play_profile.bind(active), "", true)
 		_play.name = "Play"
-		_play.add_theme_font_size_override("font_size", 30)
-		_play.set_meta("tall", true)
-		_play.custom_minimum_size.y = 76
 		_profile_btns[active] = _play
 		buttons.append(_play)
 	else:
@@ -404,25 +467,47 @@ func _build_ui() -> void:
 			_new_profile = _menu_button(tr("New profile"), _play_profile.bind(free_slot))
 			_new_profile.name = "NewProfile"
 			buttons.append(_new_profile)
+		_group_gap()
 		_profiles_btn = _menu_button(tr("Profiles"), _open_profiles, tr("Rename, start over, delete"))
 		_profiles_btn.name = "Profiles"
 		buttons.append(_profiles_btn)
 	_first_btn = buttons[0]
+	if _play:
+		_group_gap()
 	if Demo.is_demo():  # [steam]
 		buttons.append(_menu_button(tr("Wishlist on Steam"), SteamService.open_store_page))
-	buttons.append(_menu_button(tr("Settings"), _open_settings))
+	# [a11y] First launch: Settings says what is there for reading and comfort and opens on the
+	# Accessibility tab, so it is set before the opening film (PR 83 review). Later: as before.
+	if not active_played and others.is_empty():
+		_settings_btn = _menu_button(tr("Settings"), _open_settings.bind(SettingsPanel.TABS.find("Accessibility")), tr("Text size, subtitles, motion"))
+		_settings_btn.name = "SettingsFirst"
+	else:
+		_settings_btn = _menu_button(tr("Settings"), _open_settings)
+		_settings_btn.name = "Settings"
+	buttons.append(_settings_btn)
 	# [v1menu] No Credits button (owner, 2026-11-08); the panel stays for --menu=credits.
-	buttons.append(_menu_button(tr("Quit"), func() -> void: get_tree().quit()))
-	_all_buttons = buttons
+	_quit_btn = _menu_button(tr("Quit"), func() -> void: get_tree().quit())
+	_quit_btn.name = "Quit"
+	buttons.append(_quit_btn)
 	_chain_focus(buttons)
-	var spacer2 := Control.new()
-	spacer2.custom_minimum_size = Vector2(0, 26)
-	col.add_child(spacer2)
-	_fit_refs["spacer2"] = spacer2  # [v6screens]
+
+	# Footer: what the keys / buttons do (follows keyboard or pad), and the version line.
+	var foot_gap := Control.new()
+	_col.add_child(foot_gap)
+	_fit_refs["foot_gap"] = foot_gap
+	var footer := HBoxContainer.new()
+	footer.add_theme_constant_override("separation", 16)
+	footer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_col.add_child(footer)
+	_fit_refs["footer"] = footer
+	var hints := PromptLabel.new(tr("{ui_accept}  select     {ui_cancel}  back"), 13, Color(0.74, 0.75, 0.73))
+	hints.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	footer.add_child(hints)
+	_fit_refs["hints"] = hints
 	var ver: String = str(ProjectSettings.get_setting("application/config/version", ""))
-	var ver_l: Label = UITheme.label(("v" + ver + "   ·   " if ver != "" else "") + tr("Made with Godot"), 12, Color(1, 1, 1, 0.4))
-	ver_l.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN  # [v8ui] its rect is its text, not the column (the song tag sits beside it)
-	col.add_child(ver_l)
+	var ver_l: Label = UITheme.label(("v" + ver + "  ·  " if ver != "" else "") + tr("Made with Godot"), 12, Color(0.7, 0.71, 0.69, 0.75))
+	ver_l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	footer.add_child(ver_l)
 	_fit_refs["version"] = ver_l  # [v6screens]
 
 	var song_tag := TitleSongTag.new()
@@ -446,7 +531,8 @@ func _build_ui() -> void:
 	_ui.add_child(_fade)
 	_main.modulate.a = 0.0
 	_intro_ms = Time.get_ticks_msec()
-	buttons[0].call_deferred("grab_focus")
+	_plan_entrance()
+	_focus_quiet.call_deferred(buttons[0])
 	# --menu=settings / --menu=credits / --menu=confirm open a sub-screen (screenshots).
 	match DevHooks.get_s("menu", ""):
 		"settings":
@@ -463,6 +549,27 @@ func _build_ui() -> void:
 			_dev_open_worlds.call_deferred()
 
 
+## Text on the band needs no dark halo (the band gives the contrast): crisp type, the rest of
+## the theme as everywhere (lookups fall through to _ui's theme).
+static func _band_theme() -> Theme:
+	var t := Theme.new()
+	t.set_constant("shadow_outline_size", "Label", 0)
+	t.set_constant("shadow_offset_y", "Label", 0)
+	t.set_color("font_shadow_color", "Label", Color(0, 0, 0, 0))
+	return t
+
+
+## A little air between the profiles and the rest of the list (not a button: the walks and the
+## focus chain only see buttons).
+func _group_gap() -> void:
+	if _menu_box.get_child_count() == 0 or _menu_box.get_child(-1).has_meta("group_gap"):
+		return
+	var g := Control.new()
+	g.set_meta("group_gap", true)
+	g.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_menu_box.add_child(g)
+
+
 ## Deferred from _build_ui (--menu=confirm) as a method: the active profile's Start over question.
 func _dev_start_over() -> void:
 	_open_profiles()
@@ -477,24 +584,17 @@ func _dev_open_worlds() -> void:
 
 ## Deferred from _build_ui (--menu=round-new / round-continue) as a method: the engine drops it if this node is freed first (tests/test_deferred_calls.gd).
 func _dev_start() -> void:
-	if DevHooks.get_s("menu", "") == "round-new" or not SaveManager.has_save():
+	if DevHooks.get_s("menu", "") == "round-new" or not _played(SaveManager.profile_slot):
 		_start_new()
 	else:
-		_go(true)
+		_on_continue()
 
 
-func _title_font() -> FontVariation:
-	var f := FontVariation.new()
-	f.base_font = ThemeDB.fallback_font
-	f.variation_embolden = 0.55
-	f.spacing_glyph = 10
-	return f
+# --- Fit to the screen -------------------------------------------------------------------
+# [v6screens] A short screen (interface scale 1.25 / 1.5) or a long list (a row per played
+# profile) gets the tighter sizes of DENSITY, so Quit and the footer stay on screen
+# (tools/ui_audit.gd, tools/title_walk.gd). The song tag hides when it would run into the band.
 
-
-## A big left-aligned menu entry with an amber edge on hover. Optional second line underneath.
-## [v6screens] A short screen (interface scale 1.25 / 1.5) gets a compact title: smaller logo and
-## margins, slimmer buttons, no tagline on the shortest, so Quit and the version line stay on screen
-## (tools/ui_audit.gd). The song tag hides when it would run into the menu.
 var _fit_refs: Dictionary = {}
 
 
@@ -502,80 +602,129 @@ func _fit_title() -> void:
 	if _ui == null or _menu_box == null or _fit_refs.is_empty():
 		return
 	var h: float = _ui.size.y
-	var compact: bool = h < 680.0
-	# [v10ui] With a button per played profile the list can be taller than the room under the
-	# title: then the small-screen sizes are used on a normal screen too.
-	var rows_h: float = -10.0
-	for c: Node in _menu_box.get_children():
-		if c is Button:
-			rows_h += (76.0 if bool((c as Button).get_meta("tall", false)) else 56.0) + 10.0
-	var crowded: bool = not compact and rows_h > h - 350.0
-	compact = compact or crowded
-	var tiny: bool = h < 560.0
-	_main.add_theme_constant_override("margin_top", 70 if not compact else (22 if tiny else 36))
-	_main.add_theme_constant_override("margin_bottom", 48 if not compact else 16)
-	(_fit_refs["title"] as Label).add_theme_font_size_override("font_size", 92 if not compact else (54 if tiny else 68))
-	(_fit_refs["tagline"] as Control).visible = not tiny and not crowded
-	(_fit_refs["spacer2"] as Control).custom_minimum_size.y = 26.0 if not compact else 6.0
-	(_fit_refs["version"] as Control).visible = not tiny
-	_menu_box.add_theme_constant_override("separation", 10 if not compact else 6)
-	for c: Node in _menu_box.get_children():
-		if c is Button:
-			var tall: bool = bool((c as Button).get_meta("tall", false))
-			(c as Button).custom_minimum_size.y = (76.0 if tall else 56.0) if not compact else (62.0 if tall else 44.0)
-	_fit_rows(h, tiny)
-	_fit_subs()
+	for i: int in DENSITY.size():
+		_apply_density(i)
+		if _main.get_combined_minimum_size().y <= h + 0.5:
+			break
+	_fit_band()
 	_fit_song()
 
 
-## [g7] With three played profiles at the largest interface scale on a 720p screen the list was
-## taller than the screen even at the small sizes: SETTINGS was cut and QUIT fell off the bottom,
-## out of reach of the mouse. The other profiles and NEW PROFILE are all on the Profiles page too,
-## so they step back (last first) until the list fits; CONTINUE, PROFILES, SETTINGS and QUIT stay.
-## `--menu --title-walk` plays this case (tools/title_walk.gd, step 3b).
-var _all_buttons: Array[Button] = []
-var _rows_shown: int = -1
+func _apply_density(i: int) -> void:
+	_density = i
+	var d: Dictionary = DENSITY[i]
+	_main.add_theme_constant_override("margin_left", int(d["ml"]))
+	_main.add_theme_constant_override("margin_top", int(d["mt"]))
+	_main.add_theme_constant_override("margin_bottom", int(d["mb"]))
+	var title: Label = _fit_refs["title"]
+	var wf: Font = _word_font(int(d["track"]))
+	var ws: int = int(d["word"])
+	title.add_theme_font_override("font", wf)
+	title.add_theme_font_size_override("font_size", ws)
+	# The label's box ends under the descenders; the rule sits a measured step under the baseline.
+	(_fit_refs["rule_gap"] as Control).custom_minimum_size.y = maxf(0.0, float(d["rule"]) - wf.get_descent(ws))
+	var tagline: Label = _fit_refs["tagline"]
+	tagline.visible = bool(d["tagline"])
+	var ts: int = int(d["tag"])
+	tagline.add_theme_font_size_override("font_size", ts)
+	var tl := TextLine.new()
+	tl.add_string(tagline.text, tagline.get_theme_font("font"), ts)
+	(_fit_refs["tag_gap"] as Control).custom_minimum_size.y = maxf(0.0, float(d["tagap"]) - (tl.get_line_ascent() - CAP_EM * ts)) if tagline.visible else 0.0
+	(_fit_refs["spacer"] as Control).custom_minimum_size.y = float(d["gap"])
+	for c: Node in _menu_box.get_children():
+		if c.has_meta("group_gap"):
+			(c as Control).custom_minimum_size.y = float(d["group"])
+	for b: Button in _items:
+		_size_item(b, d)
+	(_fit_refs["foot_gap"] as Control).custom_minimum_size.y = float(d["foot"])
+	var footer: Control = _fit_refs["footer"]
+	(_fit_refs["hints"] as Control).visible = bool(d["hints"])
+	(_fit_refs["version"] as Control).visible = bool(d["version"])
+	footer.visible = bool(d["hints"]) or bool(d["version"])
+	(_fit_refs["foot_gap"] as Control).visible = footer.visible
+	_fit_subs()
 
 
-func _fit_rows(h: float, tiny: bool) -> void:
-	var extra: Array[Button] = []
-	for n: int in _profile_btns:
-		var b: Button = _profile_btns[n]
-		if is_instance_valid(b) and b != _continue and b != _play:
-			extra.append(b)
-	if _new_profile != null:
-		extra.append(_new_profile)
-	for b: Button in extra:
-		b.visible = true
-	var head: float = (22.0 if tiny else 36.0) + (72.0 if tiny else 90.0) + 3.0 + 12.0 + 6.0 + 16.0
-	while not extra.is_empty() and head + _menu_box.get_combined_minimum_size().y > h:
-		var b: Button = extra.pop_back()
-		if b.has_focus() and _first_btn:
-			_first_btn.grab_focus()
-		b.visible = false
-	var shown: Array[Button] = []
-	for b: Button in _all_buttons:
-		if is_instance_valid(b) and b.visible:
-			shown.append(b)
-	if _rows_shown != shown.size():
-		_rows_shown = shown.size()
-		_chain_focus(shown)
+## A row's layout from its fonts: `pad` of air above the name's caps and under the last
+## baseline, the second line a measured step under the name. The button centres its text in
+## the content box, which is never shorter than the font's full height (the CJK fallbacks make
+## that taller than Barlow's own), so the margins are worked out from both.
+func _size_item(b: Button, d: Dictionary) -> void:
+	var fs: int = int(d["prim"]) if bool(b.get_meta("primary", false)) else int(d["item"])
+	b.add_theme_font_size_override("font_size", fs)
+	var font: Font = b.get_theme_font("font")
+	var pad: float = float(d["pad"])
+	var tl := TextLine.new()
+	tl.add_string(b.text, font, fs)
+	var asc: float = tl.get_line_ascent()
+	var desc: float = tl.get_line_descent()
+	var fh: float = maxf(font.get_height(fs), asc + desc)
+	var mt: float = maxf(0.0, pad + CAP_EM * fs - asc - (fh - asc - desc) * 0.5)
+	var base: float = mt + (fh - asc - desc) * 0.5 + asc  # the name's baseline
+	var hh: float = base + pad
+	var l: Label = b.get_meta("sub_label") as Label if b.has_meta("sub_label") else null
+	if l != null:
+		var ss: int = int(d["sub"])
+		l.add_theme_font_size_override("font_size", ss)
+		var sf: Font = l.get_theme_font("font")
+		var sl := TextLine.new()
+		sl.add_string(l.text, sf, ss)
+		var sub_base: float = base + 0.4 * fs + CAP_EM * ss
+		var top: float = sub_base - sl.get_line_ascent()
+		var bottom: float = top + maxf(sf.get_height(ss), sl.get_size().y)
+		hh = maxf(sub_base + pad, bottom)
+		l.offset_top = top
+		l.offset_bottom = bottom
+	hh = ceilf(hh)
+	var sb: StyleBoxEmpty = b.get_meta("sb")
+	sb.content_margin_left = SUB_PAD_L
+	sb.content_margin_right = SUB_PAD_R
+	sb.content_margin_top = mt
+	sb.content_margin_bottom = maxf(0.0, hh - mt - fh)
+	b.custom_minimum_size.y = hh
+	b.update_minimum_size()
+
+
+## The wordmark's face: Barlow SemiBold with the given tracking and no fallbacks (the CJK ones
+## would make its line box a third taller and push the rule away from the letters).
+static var _word_fonts: Dictionary = {}
+
+
+static func _word_font(track: int) -> Font:
+	if not _word_fonts.has(track):
+		var src: Font = load(str(UITheme.FACES["semibold"])) as Font
+		var f: Font = src
+		if src is FontFile:
+			f = (src as FontFile).duplicate() as FontFile
+			(f as FontFile).fallbacks = []
+		var v := FontVariation.new()
+		v.base_font = f
+		v.spacing_glyph = track
+		_word_fonts[track] = v
+	return _word_fonts[track]
+
+
+## The band behind the column: as wide as the column plus some air.
+func _fit_band() -> void:
+	var d: Dictionary = DENSITY[_density]
+	_scrim.offset_right = roundf(float(d["ml"]) + _col.get_combined_minimum_size().x + float(d["band"]))
 
 
 ## [v8ui] Owner item 76: the Continue line ("Verdance · 51m · 1.75K cubes · 8 Nov 19:30") ran out of
 ## the fixed 340 px button: the line is a free child Label of the Button, so nothing sized the
-## button to it. Now every menu button gets as wide as its widest second line needs, up to
-## SUB_MAX_FRAC of the screen (at most SUB_MAX_W); a line that still doesn't fit drops its tail
-## parts (the clock, then the date) and only as the last resort is cut with an ellipsis.
-const BTN_W: float = 340.0
+## button to it. Now a second line may be as wide as the column the wordmark sets (the rows,
+## the rule and the plate then share one right edge; at least BTN_W, at most SUB_MAX_W); a line
+## that doesn't fit drops its tail parts (the clock, then the date) and only as the last resort
+## is cut with an ellipsis.
+const BTN_W: float = 240.0
 const SUB_MAX_W: float = 560.0
-const SUB_MAX_FRAC: float = 0.5
-const SUB_PAD_L: float = 22.0
-const SUB_PAD_R: float = 20.0
+const SUB_PAD_L: float = 20.0
+const SUB_PAD_R: float = 16.0
 
 
 func _fit_subs() -> void:
-	var max_w: float = clampf(_ui.size.x * SUB_MAX_FRAC, BTN_W, SUB_MAX_W)
+	var word_w: float = (_fit_refs["title"] as Control).get_combined_minimum_size().x
+	var max_w: float = clampf(word_w + SUB_PAD_L, BTN_W, SUB_MAX_W)
 	var picks: Array = []
 	var need_w: float = BTN_W
 	for c: Node in _menu_box.get_children():
@@ -614,61 +763,85 @@ static func long_save() -> Dictionary:
 
 
 func _fit_song() -> void:
-	var song: Control = _fit_refs.get("song") as Control
+	var song: TitleSongTag = _fit_refs.get("song") as TitleSongTag
 	if song == null or _ui == null or song.get_child_count() == 0:
 		return
-	var hb: Control = song.get_child(0) as Control
-	var ver: Control = _fit_refs.get("version") as Control
-	var menu_right: float = 84.0 + maxf(_menu_box.get_combined_minimum_size().x, ver.get_combined_minimum_size().x if ver != null and ver.visible else 0.0) + 24.0
-	var fits: bool = _ui.size.x - 36.0 - hb.get_combined_minimum_size().x > menu_right
+	var d: Dictionary = DENSITY[_density]
+	song.place(float(d["mb"]) + 6.0, float(d["mb"]))  # its foot on the footer's line
+	var fits: bool = _ui.size.x - (float(d["mb"]) + 6.0) - song.plate_width() > _scrim.offset_right + 24.0
+	fits = fits and _list_open()  # not peeking out from under Settings or the Profiles page
 	if song.visible != fits:
 		song.visible = fits
 
 
-## `sub` is the second line, or a list of versions of it from longest to shortest (_fit_subs).
-func _menu_button(text: String, cb: Callable, sub: Variant = "") -> Button:
+# --- The list ---------------------------------------------------------------------------
+
+## A list item: its name, and an optional second line in a smaller, quieter face. `sub` is the
+## line, or a list of versions of it from longest to shortest (_fit_subs). `primary`: Continue /
+## Play, a size up and a weight heavier.
+func _menu_button(text: String, cb: Callable, sub: Variant = "", primary: bool = false) -> Button:
 	var subs: Array = sub if sub is Array else ([sub] if str(sub) != "" else [])
-	sub = str(subs[0]) if not subs.is_empty() else ""
 	var b := Button.new()
-	b.text = text.to_upper()
+	b.text = text
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	b.custom_minimum_size = Vector2(340, 56 if sub == "" else 76)
-	b.set_meta("tall", sub != "")  # [v6screens] _fit_title
-	b.add_theme_font_size_override("font_size", 21)
-	var pad_l: int = 22
-	var normal: StyleBoxFlat = UITheme.box(Color(0.05, 0.055, 0.06, 0.55), Color(1, 1, 1, 0.1), 1, 3, 12)
-	var hover: StyleBoxFlat = UITheme.box(Color(0.1, 0.09, 0.07, 0.8), UITheme.GOLD, 1, 3, 12)
-	hover.border_width_left = 4
-	var pressed: StyleBoxFlat = hover.duplicate()
-	pressed.bg_color = Color(0.22, 0.15, 0.06, 0.9)
-	for sb: StyleBoxFlat in [normal, hover, pressed]:
-		sb.content_margin_left = pad_l
-		if sub != "":
-			sb.content_margin_bottom = 30
-	b.add_theme_stylebox_override("normal", normal)
-	b.add_theme_stylebox_override("hover", hover)
-	b.add_theme_stylebox_override("focus", hover)
-	b.add_theme_stylebox_override("pressed", pressed)
-	b.add_theme_stylebox_override("hover_pressed", pressed)
-	b.add_theme_color_override("font_focus_color", UITheme.GOLD)
-	if sub != "":
-		var l := UITheme.label(sub, 13, Color(0.8, 0.8, 0.76))
-		l.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-		l.offset_left = pad_l
-		l.offset_top = -32
-		l.offset_bottom = -12
+	b.focus_mode = Control.FOCUS_ALL
+	b.set_meta("primary", primary)
+	b.set_meta("own_focus_ring", true)  # the focus plate under the list draws it (UIAudit)
+	b.add_theme_font_override("font", UITheme.face("semibold" if primary else "medium"))
+	var sb := StyleBoxEmpty.new()  # margins per density (_size_item)
+	b.set_meta("sb", sb)
+	for st: String in ["normal", "hover", "pressed", "hover_pressed", "focus", "disabled"]:
+		b.add_theme_stylebox_override(st, sb)
+	b.add_theme_color_override("font_color", ITEM_INK)
+	b.add_theme_color_override("font_hover_color", ITEM_INK_ON)
+	b.add_theme_color_override("font_focus_color", ITEM_INK_ON)
+	b.add_theme_color_override("font_pressed_color", UITheme.GOLD)
+	b.add_theme_color_override("font_hover_pressed_color", UITheme.GOLD)
+	if not subs.is_empty():
+		var l := UITheme.label(str(subs[0]), 15, SUB_INK)
+		l.add_theme_font_override("font", UITheme.face("regular"))
+		l.set_anchors_preset(Control.PRESET_TOP_WIDE)  # offsets from the top (_size_item)
+		l.offset_left = SUB_PAD_L
 		l.offset_right = -SUB_PAD_R  # [v8ui] never past the button's right edge
 		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.add_child(l)
 		b.set_meta("sub_label", l)
 		b.set_meta("sub_variants", subs)
 	b.pressed.connect(func() -> void:
-		Audio.play("click", 1.0, -4.0)
+		UISfx.play(&"confirm")  # [menus] the interface's own quiet sounds (audio/ui_sfx.gd)
 		cb.call())
-	b.focus_entered.connect(func() -> void: Audio.play("focus", 1.6, -18.0, 0.0))
-	UITheme.juice(b, 1.03)
+	b.mouse_entered.connect(func() -> void:  # hover is focus: one highlighted item, mouse or pad
+		if not _leaving and b.is_visible_in_tree() and not b.has_focus() and _main.process_mode != Node.PROCESS_MODE_DISABLED:
+			_focus_quiet(b))
+	b.focus_entered.connect(_on_item_focus.bind(b, true))
+	b.focus_exited.connect(_on_item_focus.bind(b, false))
 	_menu_box.add_child(b)
+	_items.append(b)
 	return b
+
+
+func _on_item_focus(b: Button, on: bool) -> void:
+	if b.has_meta("sub_label"):
+		(b.get_meta("sub_label") as Label).add_theme_color_override("font_color", SUB_INK_ON if on else SUB_INK)
+	if on and not _quiet_focus and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		UISfx.play(&"focus")  # the d-pad / arrows moved it ([menus] a click's focus: its confirm only)
+
+
+## Moves the focus without the blip (start, back from a sub-screen, mouse hover).
+func _focus_quiet(b: Control) -> void:
+	if b == null or not is_instance_valid(b) or not b.is_inside_tree():
+		return
+	_quiet_focus = true
+	b.grab_focus()
+	_quiet_focus = false
+
+
+## The list item that has the focus, or null.
+func _focused_item() -> Button:
+	if _main == null or not _main.is_visible_in_tree():
+		return null
+	var f: Control = get_viewport().gui_get_focus_owner()
+	return f as Button if f != null and f.get_parent() == _menu_box else null
 
 
 func _chain_focus(list: Array[Button]) -> void:
@@ -678,6 +851,92 @@ func _chain_focus(list: Array[Button]) -> void:
 		b.focus_neighbor_bottom = b.get_path_to(list[wrapi(i + 1, 0, list.size())])
 		b.focus_neighbor_left = b.get_path_to(b)
 		b.focus_neighbor_right = b.get_path_to(b)
+
+
+## The faint graphite plate and slim amber marker under the focused item. It glides to the next
+## item (an ease-out, no overshoot; a jump with reduced motion) and fades when the focus leaves
+## the list.
+class FocusPlate extends Control:
+	var _cur := Rect2()
+	var _a: float = 0.0
+
+	func _init() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func step(b: Button, delta: float, snap: bool) -> void:
+		var want: float = 0.0
+		if b != null:
+			var r := Rect2(b.position, b.size)  # the list sits at this control's origin
+			want = b.modulate.a
+			if _a <= 0.01 or snap:
+				_cur = r
+			else:
+				var k: float = 1.0 - exp(-delta * 20.0)
+				_cur = Rect2(_cur.position.lerp(r.position, k), _cur.size.lerp(r.size, k))
+				if _cur.position.distance_to(r.position) < 0.25 and absf(_cur.size.y - r.size.y) < 0.25:
+					_cur = r
+		var a: float = want if (snap or want > _a) else move_toward(_a, want, delta * 6.0)
+		if a != _a or b != null:
+			_a = a
+			queue_redraw()
+
+	func _draw() -> void:
+		if _a <= 0.01:
+			return
+		draw_rect(_cur, Color(PLATE, PLATE.a * _a))
+		draw_rect(Rect2(_cur.position, Vector2(MARKER_W, _cur.size.y)), Color(UITheme.GOLD, _a))
+
+
+# --- Entrance ---------------------------------------------------------------------------
+
+## Who comes in when: the wordmark, its rule drawing in, the tagline, then each item with a
+## short stagger, then the footer. Wall clock (as the intro fade): the first frames can be slow.
+func _plan_entrance() -> void:
+	var calm: bool = Settings.reduced_motion
+	_enter.clear()
+	if DevHooks.has("ui-audit"):
+		return  # the layout audit samples the screen right after the scene's long first frame: no entrance
+	var at: float = 0.5  # (the black intro fade is mostly gone by then: it ends at 1.1 s)
+	_enter.append([_fit_refs["title"], at, 0.0, "fade"])
+	_enter.append([_fit_refs["rule"], at + 0.12, 0.0, "fade" if calm else "rule"])
+	_enter.append([_fit_refs["tagline"], at + 0.22, 0.0, "fade"])
+	if _fit_refs.has("demo"):
+		_enter.append([_fit_refs["demo"], at + 0.26, 0.0, "fade"])
+	at += 0.3
+	for b: Button in _items:
+		_enter.append([b, at, 0.0 if calm else -14.0, "slide"])
+		at += 0.0 if calm else 0.045
+	_enter.append([_fit_refs["footer"], at + 0.12, 0.0, "fade"])
+	_enter_end = at + 0.12 + ENTER_S + 0.05
+	_step_entrance(0.0)
+
+
+const ENTER_S: float = 0.34
+
+
+func _step_entrance(s: float) -> void:
+	for e: Array in _enter:
+		var c: Control = e[0]
+		if not is_instance_valid(c):
+			continue
+		var k: float = clampf((s - float(e[1])) / ENTER_S, 0.0, 1.0)
+		var t: float = 1.0 - pow(1.0 - k, 3.0)  # ease out, no overshoot
+		c.modulate.a = t
+		match str(e[3]):
+			"slide":
+				c.position.x = float(e[2]) * (1.0 - t)  # (rows sit at x 0 in their box)
+			"rule":
+				c.scale.x = maxf(t, 0.001)
+
+
+func _end_entrance() -> void:
+	for e: Array in _enter:
+		var c: Control = e[0]
+		if is_instance_valid(c):
+			c.modulate.a = 1.0
+			c.scale = Vector2.ONE
+	_enter.clear()
+	_menu_box.queue_sort()  # the rows back on the box's own places
 
 
 func _save_summary() -> String:
@@ -720,6 +979,9 @@ func _save_summary_variants() -> Array[String]:
 # --- Actions --------------------------------------------------------------------------
 
 func _on_continue() -> void:
+	if _save.is_empty():
+		_open_profiles()
+		return
 	_go(true)
 
 
@@ -732,7 +994,7 @@ static func _played(n: int) -> bool:
 	if not DirAccess.dir_exists_absolute(dir):  # never played: no folder yet (listing it logs an error)
 		return false
 	for nm: String in DirAccess.get_files_at(dir):
-		if nm.begins_with("slot_") and nm.ends_with(".save"):
+		if nm.begins_with("slot_") and (nm.ends_with(".save") or nm.ends_with(".save.tmp")):
 			return true
 	return false
 
@@ -740,12 +1002,12 @@ static func _played(n: int) -> bool:
 ## [v10ui] A profile's button on the title: continue it, or start a new game in it if it is empty
 ## (the opening film plays as for any new game). Other profiles are never touched.
 func _play_profile(n: int) -> void:
-	if (n == SaveManager.profile_slot and _save.is_empty()) or (n != SaveManager.profile_slot and not _played(n)):
+	if not _played(n):
 		_picker._use(n)
-		ProfilePicker.start_new_game()
-		_go(true)
+		if ProfilePicker.start_new_game():
+			_go(true)
 	elif n == SaveManager.profile_slot:
-		_go(true)
+		_on_continue()
 	else:
 		if (ProfileSlots.read_profile(n).get("worlds", []) as Array).size() > 1:
 			_open_profiles()  # the world list shows over the Profiles page
@@ -753,10 +1015,8 @@ func _play_profile(n: int) -> void:
 
 
 func _start_new() -> void:
-	CradleMode.reset_all()  # [late] New Game erases every Cradle Mode world and the Heirlooms too
-	SaveManager.delete_save()
-	GameState.new_game()
-	_go(true)
+	if ProfilePicker.start_new_game():
+		_go(true)
 
 
 ## Fades out and loads the game. slice.gd loads the save if one exists (and no --fresh).
@@ -794,32 +1054,45 @@ func _on_profiles_closed(changed: bool) -> void:
 	_on_sub_closed(4)
 
 
-func _open_settings() -> void:
+func _open_settings(tab: int = -1) -> void:
 	_main.process_mode = Node.PROCESS_MODE_DISABLED
 	_main.visible = false
-	_settings.open_panel()
+	_scrim.visible = false  # the panel dims the whole screen itself
+	if tab >= 0:
+		_settings.open_panel_at(tab)
+	else:
+		_settings.open_panel()
 
 
 func _open_credits() -> void:
 	_main.process_mode = Node.PROCESS_MODE_DISABLED
 	_main.visible = false
+	_scrim.visible = false
 	_credits.visible = true
 	_credits.modulate.a = 0.0
 	create_tween().tween_property(_credits, "modulate:a", 1.0, 0.2)
 	(_credits.get_meta("back") as Button).call_deferred("grab_focus")
 
 
-## Back from a sub-screen (1 = credits, 2 = settings, 4 = profiles): refocus the right button.
+## Back from a sub-screen (1 = credits, 2 = settings, 4 = profiles): refocus the item that opened it.
 func _on_sub_closed(which: int) -> void:
 	_credits.visible = false
 	_main.process_mode = Node.PROCESS_MODE_INHERIT
 	_main.visible = true
-	var target: Button = _profiles_btn if which == 4 and _profiles_btn else _first_btn  # [worlds2]
-	for c: Node in _menu_box.get_children():
-		var b: Button = c as Button
-		if b and ((which == 1 and b.text == tr("Credits").to_upper()) or (which == 2 and b.text == tr("Settings").to_upper())):
-			target = b
-	target.grab_focus()
+	_scrim.visible = true
+	var target: Button = _first_btn
+	if which == 2 and _settings_btn:
+		target = _settings_btn
+	elif which == 4 and _profiles_btn:  # [worlds2]
+		target = _profiles_btn
+	_focus_quiet(target)
+
+
+## Is the list itself up (no sub-screen over it)?
+func _list_open() -> bool:
+	return _main != null and _main.visible and _main.process_mode != Node.PROCESS_MODE_DISABLED \
+		and not (_credits != null and _credits.visible) and not (_settings != null and _settings.is_open) \
+		and not (_picker != null and _picker.visible)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -827,7 +1100,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("ui_cancel"):
 		if _credits.visible:
+			UISfx.play(&"back")  # [menus]
 			_on_sub_closed(1)
+			get_viewport().set_input_as_handled()
+		elif _list_open() and _quit_btn != null and not _quit_btn.has_focus():
+			# [menus] Back on the title's own list goes to Quit (it never quits by itself).
+			UISfx.play(&"back")
+			_focus_quiet(_quit_btn)
 			get_viewport().set_input_as_handled()
 
 
@@ -861,8 +1140,10 @@ func _build_credits() -> void:
 	back.text = tr("Back")
 	back.custom_minimum_size = Vector2(150, 44)
 	back.size_flags_horizontal = Control.SIZE_SHRINK_END
-	back.pressed.connect(_on_sub_closed.bind(1))
-	UITheme.juice(back)
+	back.pressed.connect(func() -> void:
+		UISfx.play(&"back")  # [menus]
+		_on_sub_closed(1))
+	UITheme.juice(back, 1.02)
 	vb.add_child(back)
 	_credits.set_meta("back", back)
 

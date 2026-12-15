@@ -7,6 +7,7 @@ extends RefCounted
 ## weeds) while broken, green (leaves, crops) from repaired, bloom (blossom, fruit, flowers) when
 ## restored.
 
+const Town := preload("res://planet/sites/character/town_look.gd")
 const TIMBER: String = "paint:#6b4c34"
 const TIMBER_DARK: String = "paint:#4a3526"
 const BRICK: String = "paint:#7a3c2c"
@@ -37,7 +38,7 @@ static func garden_leaves(state: String) -> Material:
 	return m
 
 
-## KitMat.apply, then the garden leaf material on every "leaves" surface.
+## Clipped hedges and beds stay opaque. The orchard shares the street trees' cutout atlas.
 static func apply(mi: MeshInstance3D, state: String, powered: bool) -> void:
 	KitMat.apply(mi, state, powered)
 	var am: ArrayMesh = mi.mesh as ArrayMesh
@@ -46,6 +47,8 @@ static func apply(mi: MeshInstance3D, state: String, powered: bool) -> void:
 	for i: int in am.get_surface_count():
 		if am.surface_get_name(i) == "leaves":
 			mi.set_surface_override_material(i, garden_leaves(state))
+		elif am.surface_get_name(i) == "foliage":
+			mi.set_surface_override_material(i, FloraKit.material_near_fade())
 
 
 static func x(pos: Vector3, rot_deg: Vector3 = Vector3.ZERO) -> Transform3D:
@@ -207,6 +210,7 @@ static func fruit_tree(wood: KitMesh.Builder, green: KitMesh.Builder, bloom: Kit
 	var top := Vector3(0, 1.5 * s, 0)
 	wood.rod(BARK, t * Vector3.ZERO, t * top, 0.13 * s, 6)
 	var tips: Array[Vector3] = []
+	var twigs: Array[Vector3] = []
 	for k: int in 5:
 		var a: float = TAU * k / 5.0 + rng.randf() * 0.6
 		var tip: Vector3 = top + Vector3(cos(a) * 1.2 * s, rng.randf_range(0.9, 1.7) * s, sin(a) * 1.2 * s)
@@ -214,10 +218,24 @@ static func fruit_tree(wood: KitMesh.Builder, green: KitMesh.Builder, bloom: Kit
 		var tw: Vector3 = tip + Vector3(cos(a + 0.8) * 0.5 * s, 0.5 * s, sin(a + 0.8) * 0.5 * s)
 		wood.rod(BARK, t * tip, t * tw, 0.03 * s, 4)
 		tips.append(tip)
+		twigs.append(tw)
 	if green:
+		# Dark inner leaves, broad sprays at the forks and lighter, smaller shoots at
+		# the ends. Keep the old four bushes' three size and eight phase/turn draws
+		# so later trees and fruit still land in the same places after Continue.
+		for k: int in tips.size():
+			var phase := green.rng.randf()
+			var turn := Basis(Vector3.UP, phase * TAU)
+			var fork := turn.scaled(Vector3(1.34, 1.02, 1.34) * s)
+			green.add("foliage", Town._crown(k % 4), t * Transform3D(fork, tips[k]), phase, 0.86)
+			var shoot := turn.rotated(Vector3.UP, 1.75).scaled(Vector3(0.93, 0.76, 0.93) * s)
+			green.add("foliage", Town._crown((k + 1) % 4), t * Transform3D(shoot, twigs[k]), 1.0 - phase, 0.42)
 		for k: int in 3:
-			KitProps.bush(green, t * x(tips[k * 2 % tips.size()] - Vector3(0, 0.6 * s, 0)), rng.randf_range(0.85, 1.05) * s)
-		KitProps.bush(green, t * x(top + Vector3(0, 0.9 * s, 0)), 1.1 * s)
+			var size := rng.randf_range(0.85, 1.05) * s
+			var phase := green.rng.randf()
+			var center := top.lerp(tips[k * 2], 0.36) + Vector3.UP * (0.82 + 0.15 * k) * s
+			var spread := Basis(Vector3.UP, phase * TAU).scaled(Vector3(1.26, 1.12, 1.26) * size)
+			green.add("foliage", Town._crown(k), t * Transform3D(spread, center), phase)
 	if bloom:
 		for k: int in 9:
 			var tip2: Vector3 = tips[k % tips.size()]

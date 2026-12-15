@@ -8,6 +8,10 @@ extends RefCounted
 ## they belong to this base, unload at this base's scale, stand in no machine, and within the watch
 ## time clean this base's hexes and sell bales here.
 ## Run: godot --headless --path . -- --fresh --orbit --no-intro --hop-skip --walk-stations[=9,7,...]
+##      [--station-diversion] exercises Garden Row to Gantry Works with no skips.
+##   --walk-stations=flight continues a scratch --walk-journey save. First
+##   run checks Gantry through the picker, second run checks Continue and
+##   the return trip. Add --hop-skip to exercise the same save on a skip.
 ##      [--walk-stations-watch=S game seconds per base, 150] [--time-scale=4]
 ## `[walk-stations]` lines, exit 1 on a failure. Default bases: Garden Row and Gantry Works; =all
 ## plays every far base of the planet.
@@ -25,6 +29,17 @@ static func _run(so: SliceOrbit) -> void:
 	var w: Node = so.w
 	var tree: SceneTree = w.get_tree()
 	await _wait(tree, 4.0)
+	if DevHooks.get_s("walk-stations", "") == "flight":
+		await Loader.wait_done()
+		await _flight(so)
+		# The test checks the first frame back in control, while the parked
+		# ship is still playing Lumi's climb-out. Release the world cleanly.
+		SaveManager.finish_write()
+		tree.unload_current_scene()
+		for frame: int in 3:
+			await tree.process_frame
+		_end(tree)
+		return
 	var crew: SphereCrew = so.crews.crew if so.crews else null
 	var fl: SphereFleet = w.get("fleet") as SphereFleet
 	var fy: FarYard = FarYard.of(w)
@@ -45,7 +60,15 @@ static func _run(so: SliceOrbit) -> void:
 	else:
 		for s: String in want.split(","):
 			list.append(int(s))
+	if DevHooks.has("station-diversion"):
+		_check(planet == "verdance" and list == [9, 7] and not DevHooks.has("hop-skip"),
+			"diversion requires the full Garden Row to Gantry Works route")
+		if not _fails.is_empty():
+			_end(tree)
+			return
 	var watch_s: float = DevHooks.get_f("walk-stations-watch", 150.0)
+	if DevHooks.has("fresh") and not Hub.rocket_built():
+		WalkBellford.stage_route()
 	# Base 1's crew is full: its robots must not take the far bases' crew spots.
 	var cap: int = fl.crew_cap()
 	for k: int in cap:
@@ -56,6 +79,70 @@ static func _run(so: SliceOrbit) -> void:
 	_end(tree)
 
 
+static func _flight(so: SliceOrbit) -> void:
+	var os_ := so.sites
+	var hop := os_.hop
+	var pilot := so.w.get("patch") as Patch
+	var tree := so.w.get_tree()
+	hop.approaching.connect(func() -> void:
+		var command := InputEventAction.new()
+		command.action = &"open_command"
+		command.pressed = true
+		so.unhandled_input(command)
+		_check(so.cam.view == "follow", "Command cannot steal the camera during the flight"))
+	var launch := FarYard.rocket_base("verdance")
+	var gantry := 7
+	_check(SaveManager.dev_dir != "" and Hub.rocket_built() and HubPlan.woken(launch),
+		"starting from a saved Garden Row with the ship built")
+	if not _fails.is_empty():
+		return
+	os_._sync_rocket()
+	if HubPlan.seen(gantry):
+		_check(os_.rocket_site() == gantry and bool(GameState.flags.get("rocket_frame_bent")), "Continue keeps Gantry and the damaged frame")
+		_check(os_.hop.parked() != null and os_.hop.parked().condition == ShipModel.COND_WRECK, "the wreck is visible after Continue")
+		_check(not HubHop.first_diversion("verdance", launch, gantry), "the diversion is not repeated")
+		for dest: int in [launch, gantry]:
+			var ok: bool = await os_.hop_to(dest)
+			_check(ok and not hop._divert and os_.rocket_site() == dest, "emergency return to %d" % dest)
+			_check(hop.parked() != null and hop.parked().condition == ShipModel.COND_WRECK, "hopping does not repair the hull")
+	else:
+		if os_.rocket_site() != launch:
+			_check(await os_.hop_to(launch), "return to the Garden Row pad")
+			await _game_wait(tree, 2.0)
+		_check(HubHop.first_diversion("verdance", launch, gantry), "first attempt eligible")
+		os_._sync_rocket()
+		os_.open_rocket()
+		await tree.process_frame
+		var fly := WalkTravel._fly_button(os_.picker, HubPlan.hub_name("verdance", gantry))
+		_check(fly != null and not fly.disabled, "Gantry Works is available in the rocket's actual list")
+		if fly == null or fly.disabled:
+			os_.picker.close()
+			return
+		fly.pressed.emit()
+		_check(hop.flying and SaveManager.in_flight(), "the departure protects the ground save")
+		_check(not SaveManager.save_game(), "focus loss in flight cannot save Lumi in the sky")
+		var prior := SaveManager.read_save(SaveManager.slot_path())
+		_check(int(prior.get("orbit", {}).get("rocket_site", -1)) == launch and not prior.get("flags", {}).get("rocket_frame_bent", false),
+			"until touchdown the disk still holds the undamaged ship at Garden Row")
+		for frame: int in 1800:
+			if not hop.flying:
+				break
+			await tree.process_frame
+		_check(hop._divert and hop._skipped == DevHooks.has("hop-skip"), "the intended diversion path played")
+		if not hop._skipped:
+			_check(hop.nose_dot_min > 0.9 and hop.clear_min >= 0.0 and is_finite(hop.clear_min),
+				"heading %.3f, least clearance %.2f m" % [hop.nose_dot_min, hop.clear_min])
+	SaveManager.finish_write()  # Inspect the checkpoint without requesting another save.
+	var data := SaveManager.read_save(SaveManager.slot_path())
+	var orbit: Dictionary = data.get("orbit", {})
+	var base: Dictionary = orbit.get("hub_plan", {}).get(str(gantry), {})
+	_check(int(orbit.get("rocket_site", -1)) == gantry and bool(base.get("seen", false)) and bool(data.get("flags", {}).get("rocket_frame_bent", false)),
+		"the same disk checkpoint holds the visit, parked ship and damage")
+	_check(not hop.flying and so.cam.target == pilot and pilot.visible and pilot.can_process() and pilot.input.enabled,
+		"Lumi has the camera and controls")
+	_check(pilot.global_position.distance_to(os_.sm.pad_xf(gantry).origin) < 12.0, "Lumi stands beside the wreck")
+
+
 static func _base(so: SliceOrbit, site: int, watch_s: float) -> void:
 	var w: Node = so.w
 	var tree: SceneTree = w.get_tree()
@@ -64,7 +151,20 @@ static func _base(so: SliceOrbit, site: int, watch_s: float) -> void:
 	var fy: FarYard = FarYard.of(w)
 	var hp: HubPurpose = so.sites.purpose
 	var nm: String = HubPlan.hub_name(fy.planet, site)
+	# This fixture bypasses the initial walk and funds local machines. Wake
+	# Garden Row after its crew check to enable the first orbital attempt.
+	var test_flight := DevHooks.has("station-diversion") and site == 7
+	if test_flight:
+		_check(fy.site() == 9, "departing Garden Row")
+		HubPlan.wake(fy.planet, 9)
+		_check(HubHop.first_diversion(fy.planet, 9, site), "Garden Row starts its first attempt at orbit")
 	var ok: bool = await so.sites.hop_to(site)
+	if test_flight:
+		var hop := so.sites.hop
+		_check(hop._divert and not hop._skipped, "the full diversion played")
+		_check(hop.nose_dot_min > 0.9 and hop.clear_min >= 0.0 and is_finite(hop.clear_min),
+			"ship flew nose first, clearance %.1f m" % hop.clear_min)
+		_check(so.cam.target == w.patch and w.patch.visible and w.patch.can_process(), "camera and controls returned to Lumi")
 	var t: float = 0.0
 	while fy.site() != site and t < 40.0:
 		await _wait(tree, 0.5)
@@ -73,10 +173,30 @@ static func _base(so: SliceOrbit, site: int, watch_s: float) -> void:
 	if fy.site() != site:
 		return
 	var hub: int = int(so.sites.sm.sites[site]["cell"])
+	# [todo-qa] A prefab planet's yard is laid out after the landing (FarYard.prefab_layout audits the
+	# base's colliders over several frames), so the bin comes a moment later; a player can't build
+	# before it stands either. Wait for it, as on Verdance's fixed town pads it is there at once.
+	var t_yard: float = 0.0
+	while (fy.depot(site) == null or not (fy.bin_point() is Vector3)) and t_yard < 40.0:
+		await _wait(tree, 0.5)
+		t_yard += 0.5
+	if t_yard > 0.0:
+		print("%s %s: the yard stood %.1f s after the landing" % [TAG, nm, t_yard])
 	var dep: Depot = fy.depot(site)
 	_check(dep != null and dep.is_inside_tree() and fy.bin_point() is Vector3, "%s: the bin and scale stand ready" % nm)
+	# Clear the starter hex before paying for the machines. Only work done
+	# after the crew is deployed is counted by the observers below.
+	var diversion: bool = DevHooks.has("station-diversion")
+	var first: Dictionary = hp.current_step(site)
+	if str(first.get("do", "")) == "clean":
+		WalkTravel._clean_cells(so.sites, site, int(first["need"]) - int(first["have"]))
+	if diversion:
+		_check(int(first.get("need", 0)) == 1 and hp.cleaned_here(site) == 1,
+			"%s: one clean hex opens the yard" % nm)
 	# The three machines, each for its price.
 	for id: String in FarYard.ORDER:
+		if diversion and id != "locker":
+			_check(hp.current_step(site).get("id", "") == id, "%s: the next build is %s" % [nm, id])
 		var c: Dictionary = FarYard.cost(fy.planet, id)
 		_set_money(float(c.get("cubes", 0)), float(c.get("parts", 0)))
 		var built: bool = fy.build(site, id)
@@ -84,10 +204,17 @@ static func _base(so: SliceOrbit, site: int, watch_s: float) -> void:
 			"%s: the %s is built on its spot for its price (%s)" % [nm, FarYard.title(id), Currencies.cost_text(c)])
 	await _wait(tree, 1.0)
 	var bay: BotBay = BotBay.of(w, str(site))
+	var t_bay: float = 0.0
+	while (bay == null or not bay.is_visible_in_tree()) and t_bay < 40.0:  # [todo-qa] a stage rebuild lays the prefab yard out again
+		await _wait(tree, 0.5)
+		t_bay += 0.5
+		bay = BotBay.of(w, str(site))
 	_check(bay != null and bay.is_visible_in_tree(), "%s: the Bot Bay stands" % nm)
 	_check(Research.robot_unlocked("scoopie"), "%s: the Bot Bay brings the Scoopie's plans" % nm)
 	if bay == null:
 		return
+	if diversion:
+		_check(hp.current_step(site).get("do", "") == "robot", "%s: build the first local robot" % nm)
 	# Robots built here although base 1's crew is full.
 	var had: int = int(hp.crew_summary(site).get("robots", 0))
 	var made: Array[Dictionary] = []
@@ -110,18 +237,26 @@ static func _base(so: SliceOrbit, site: int, watch_s: float) -> void:
 			here += 1
 	_check(here == made.size() and int(hp.crew_summary(site).get("robots", 0)) == had + made.size(),
 		"%s: the %d robots belong to this base (%d here before, %d now)" % [nm, made.size(), had, int(hp.crew_summary(site).get("robots", 0))])
+	if diversion:
+		var step: Dictionary = hp.current_step(site)
+		_check(step.get("do", "") == "clean" and step.get("have") == 1 and step.get("need") == 4,
+			"%s: the first hex counts toward the crew's four" % nm)
 	# Haulers unload at this base's scale.
 	var drop_m: float = crew.surface.ground(crew.drop_dir(hub)).distance_to(dep.global_position)
 	_check(drop_m < 6.0, "%s: Haul Bugs unload at this base's scale (%.1f m from it)" % [nm, drop_m])
 	# Work: hexes worked in this base's region, bales sold, nobody inside a machine.
 	var worked: Dictionary = {}
+	# OrbitCrews clears each nearby hub's away log once a second. Observe
+	# actual sale events, filtering out crews left working at other bases.
 	var cashed: Array[float] = [0.0]
+	var on_cash: Callable = func(sale_hub: int, value: float) -> void:
+		if sale_hub == hub:
+			cashed[0] += value
+	crew.hub_bale_cashed.connect(on_cash)
 	var on_cell: Callable = func(c: int) -> void:
 		if crew.nearest_hub(crew.grid.centers[c]) == hub:
 			worked[c] = true
-	var on_cash: Callable = func(v: float) -> void: cashed[0] += v
 	crew.cell_worked.connect(on_cell)
-	crew.bale_cashed.connect(on_cash)
 	var inside: int = 0
 	var idle_all: int = 0
 	var ticks: int = 0
@@ -137,12 +272,19 @@ static func _base(so: SliceOrbit, site: int, watch_s: float) -> void:
 			if absf(lp.x) < 11.0 and absf(lp.z) < 11.0 and crew._inside_building(crew.unit_dir(u), 0.0):
 				inside += 1
 				print("%s %s: %s %s (%s) is inside something at site-local (%.1f, %.1f)" % [TAG, nm, str(u["type"]), str(u["name"]), str(u["mode"]), lp.x, lp.z])
+				if DevHooks.has("walk-stations-why"):  # [todo-qa] which obstacle circle holds the robot
+					var inv0: Transform3D = (so.sites.sm.sites[site]["transform"] as Transform3D).affine_inverse()
+					for key: Variant in crew._site_obs:
+						for ob: Array in crew._site_obs[key]:
+							if crew.unit_dir(u).angle_to(ob[0]) * crew.surface.radius < float(ob[1]):
+								var oc: Vector3 = inv0 * crew.surface.ground(ob[0])
+								print("%s   in %s circle at (%.1f, %.1f) r %.1f; spawned at bay %s" % [TAG, str(key), oc.x, oc.z, float(ob[1]), str(inv0 * bay.build_point())])
 			if str(u["mode"]) != "idle":
 				busy += 1
 		if busy == 0:
 			idle_all += 1
 	crew.cell_worked.disconnect(on_cell)
-	crew.bale_cashed.disconnect(on_cash)
+	crew.hub_bale_cashed.disconnect(on_cash)
 	var sm: Dictionary = hp.crew_summary(site)
 	print("%s %s: %d hexes worked, %.0f cubes from bales, %d bales waiting, robots idle together in %d of %d looks; %s" % [TAG, nm, worked.size(), cashed[0],
 		int(sm.get("bales_waiting", 0)), idle_all, ticks, ", ".join(made.map(func(u: Dictionary) -> String: return "%s %s%s" % [str(u["type"]), str(u["mode"]), (" (" + str(u.get("idle", "")) + ")") if str(u.get("idle", "")) != "" else ""]))])
@@ -150,6 +292,12 @@ static func _base(so: SliceOrbit, site: int, watch_s: float) -> void:
 	_check(cashed[0] > 0.0, "%s: their bales are sold at this base (%.0f cubes)" % [nm, cashed[0]])
 	_check(inside == 0, "%s: no robot stands inside a yard machine (%d looks)" % [nm, inside])
 	_check(idle_all * 2 < ticks, "%s: the crew is at work most of the time (all idle in %d of %d looks)" % [nm, idle_all, ticks])
+	if diversion:
+		var remaining: Dictionary = hp.current_step(site)
+		if remaining.get("do", "") == "clean":
+			WalkTravel._clean_cells(so.sites, site, int(remaining["need"]) - int(remaining["have"]))
+		var next: String = "wake" if site == 9 else "outposts"
+		_check(hp.current_step(site).get("do", "") == next, "%s: the next step is %s" % [nm, next])
 
 
 static func _end(tree: SceneTree) -> void:

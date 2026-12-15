@@ -105,6 +105,7 @@ static func put_sign(k: YardArt.Kit, id: String, pos: Vector3, rot: Vector3 = Ve
 ## The sign of machine `id` on its own post (origin on the ground, sign centre at `height`).
 static func sign_post(id: String, height: float = 2.6) -> YardArt.Kit:
 	var k := YardArt.Kit.new()
+	k.sign_post = true
 	var d: Dictionary = sign_def(id)
 	var r: float = float(d.get("size", SIGN_BASE)) * 0.5
 	k.cyl(0.2, 0.1, Vector3(0, 0.05, 0), YardArt.DARK, Vector3.ZERO, 0.025, 8)

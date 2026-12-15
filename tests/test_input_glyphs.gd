@@ -8,7 +8,7 @@ var _saved: Dictionary = {}
 
 
 func before_each() -> void:
-	for k: String in ["glyph_style", "last_input_pad", "last_pad_device"]:
+	for k: String in ["glyph_style", "last_input_pad", "last_pad_device", "hold_to_scoop"]:
 		_saved[k] = Settings.get(k)
 	Settings.glyph_style = PadGlyphs.Style.XBOX
 	Settings.last_input_pad = false
@@ -243,7 +243,7 @@ func test_prompt_fades_and_holds_its_width() -> void:
 	var w := WorldPrompt.make(16)
 	w.size = Vector2(600, 24)
 	add_child_autofree(w)
-	await wait_frames(1)
+	await wait_process_frames(1)
 	w.set_process(false)
 	w.text = "E   Repair outpost · 40 cubes"
 	w._process(0.02)
@@ -274,10 +274,28 @@ func test_prompt_fades_and_holds_its_width() -> void:
 
 # --- Key strip ------------------------------------------------------------------------------
 
+func test_scoop_checklist_names_the_selected_control_and_binding() -> void:
+	var tutorial := Tutorial.new()
+	autofree(tutorial)
+	tutorial.step = 1
+	assert_eq(tutorial.step_id(), "scoop")
+	var card := ObjectiveCard.new()
+	add_child_autofree(card)
+	for pad: bool in [true, false]:
+		Settings.last_input_pad = pad
+		for hold: bool in [false, true]:
+			Settings.hold_to_scoop = hold
+			var text := tutorial.current_text()
+			card.set_substep(ChecklistCard._strip_bb(text), tutorial.step_progress(), tutorial.picture(), ObjectiveCard.key_of(text))
+			assert_eq(card._key_label.text, Settings.glyph("scoop"))
+			assert_true(card._key_chip.visible)
+			assert_eq(card.substep, "Pick up trash: hold" if hold else "Tap to start or stop scooping")
+
+
 func test_key_strip_per_device() -> void:
 	var k := KeyHints.new(KeyHints.Mode.PAUSE)
 	add_child_autofree(k)
-	await wait_frames(1)
+	await wait_process_frames(1)
 	var glyphs: Array = _glyph_actions(k)
 	assert_true("tool_plant" in glyphs, "keyboard: the three tool keys")
 	Settings.last_input_pad = true
@@ -287,6 +305,7 @@ func test_key_strip_per_device() -> void:
 	assert_true("@dpad" in glyphs, "pad: one D-pad for the tools")
 	Settings.last_input_pad = false
 	Settings.input_device_changed.emit(false)
+	await wait_process_frames(2)  # the previous device's rows have been queued for deletion
 
 
 func _glyph_actions(k: KeyHints) -> Array:
@@ -299,10 +318,62 @@ func _glyph_actions(k: KeyHints) -> Array:
 	return out
 
 
+func _strip_label(k: KeyHints, action: String) -> Label:
+	for row: Node in k._flow.get_children():
+		for glyph: PromptGlyph in row.find_children("*", "PromptGlyph", true, false):
+			if glyph.action == action:
+				return row.get_child(1) as Label
+	return null
+
+
+func test_hold_goals_is_visible_before_the_button_is_down() -> void:
+	var strip := KeyHints.new()
+	add_child_autofree(strip)
+	strip.set_process(false)
+	var pause_strip := KeyHints.new(KeyHints.Mode.PAUSE)
+	add_child_autofree(pause_strip)
+	assert_eq(_strip_label(strip, PadHold.LONG_ACTION).text, tr("goals"))
+	Settings.last_input_pad = true
+	Settings.input_device_changed.emit(true)
+	for panel: KeyHints in [strip, pause_strip]:
+		var nameplate := _strip_label(panel, PadHold.LONG_ACTION)
+		assert_true(nameplate.visible)
+		assert_string_contains(nameplate.text, tr("goals"))
+		assert_string_contains(nameplate.text, tr("Hold").to_lower())
+		assert_eq(_strip_label(panel, PadHold.SHORT_ACTION).text, tr("map"))
+	for width: float in [853.0, 960.0, 1280.0]:
+		strip.cap_w = width * 0.5 - Hotbar.BAND_HALF_W - HudReadable.SAFE - 8.0
+		await wait_process_frames(3)
+		assert_eq(strip.item_count(), 3)
+		assert_lte(strip.get_combined_minimum_size().x, strip.cap_w + 8.0, str(width))
+		var nameplate := _strip_label(strip, PadHold.LONG_ACTION)
+		assert_eq(nameplate.visible, width >= 1280.0)
+		var badge := nameplate.get_parent().get_child(0).get_child(0) as PromptGlyph
+		assert_true(badge._spec.get("hold", false), "the hold track stays on the compact icon")
+		PadHold.report(PadHold.LONG_ACTION, 0.6)
+		badge._process(0.0)
+		assert_almost_eq(badge.fill, 0.6, 0.001)
+		PadHold.report(PadHold.LONG_ACTION, 0.0)
+	var language := TranslationServer.get_locale()
+	for code: String in ["de", "es", "fr", "pt_BR", "ja", "zh_CN"]:
+		TranslationServer.set_locale(code)
+		strip._on_settings()
+		await wait_process_frames(2)
+		var nameplate := _strip_label(strip, PadHold.LONG_ACTION)
+		assert_true(nameplate.visible, code)
+		assert_string_contains(nameplate.text, tr("Hold").to_lower(), code)
+		assert_lte(strip.get_combined_minimum_size().x, strip.cap_w + 8.0, code)
+	TranslationServer.set_locale(language)
+	Settings.last_input_pad = false
+	Settings.input_device_changed.emit(false)
+	assert_eq(_strip_label(strip, PadHold.LONG_ACTION).text, tr("goals"))
+	await wait_process_frames(2)
+
+
 func test_prompt_label_fades_in_when_it_gets_text() -> void:
 	var l := PromptLabel.new("", 13)
 	add_child_autofree(l)
-	await wait_frames(1)
+	await wait_process_frames(1)
 	l.set_template("{interact}  close")
 	assert_lt(l.modulate.a, 0.5, "a hint that appears fades in")
 	await wait_seconds(0.3)

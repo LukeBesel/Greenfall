@@ -1,16 +1,17 @@
 class_name ExtrasPanel
 extends CanvasLayer
-## [extras] Keepsakes: the radio, the photo album, the robot nursery and the Seed of the Week in
-## one small panel (Pause > Keepsakes; the base radio opens it on the Radio tab).
+## [extras] Treasures, the CD player, the album and the nursery share the Keepsakes panel.
+## Pause opens the last tab and the base radio opens the CD player.
 ## Pad: LB / RB switch tabs, the d-pad moves focus, A presses, left / right moves the album's
 ## before/after slider, B (or Esc) closes.
 
-const TABS: Array[String] = ["treasures", "radio", "album", "nursery", "weekly"]
-const TAB_NAMES: Dictionary = {"treasures": "Treasures", "radio": "CD Player", "album": "Album", "nursery": "Nursery", "weekly": "Seed of the Week"}  # l10n
+const TABS: Array[String] = ["treasures", "radio", "album", "nursery"]
+const TAB_NAMES: Dictionary = {"treasures": "Treasures", "radio": "CD Player", "album": "Album", "nursery": "Nursery"}  # l10n
 const VIEW_SIZE := Vector2(560, 315)
 
 var world: Node
 var is_open: bool = false
+var _hidden_hud: Array[CanvasLayer] = []  # [machines3] the HUD layers this screen hides while open
 var tab: String = "treasures"
 var _root: Control
 var _tab_btns: Dictionary = {}
@@ -25,9 +26,7 @@ var _tex_cache: Dictionary = {}
 var _confirm: String = ""
 
 
-## [qafix] QA #22: a tab shows only once its thing exists (owner: "the radio is built later at
-## the hub", "there is no nursery at the start"). [v6screens] The Seed of the Week shows only
-## when data/weekly.json "enabled" is true (it does not work on the round world yet).
+## A tab becomes available when its feature or collection exists.
 static func tab_open(t: String) -> bool:
 	match t:
 		"treasures":  # [treasures] from the first find (the one in the open at Landing Yard says where it is kept)
@@ -38,9 +37,7 @@ static func tab_open(t: String) -> bool:
 			return CameraBot.available() or not PhotoAlbum.districts().is_empty()
 		"nursery":
 			return YardBuilds.built("nursery") or Nursery.count() > 0
-		"weekly":
-			return WeeklyChallenge.enabled() or WeeklyChallenge.active  # [v6screens] data/weekly.json "enabled"
-	return true
+	return false
 
 
 static func open_tabs() -> Array[String]:
@@ -103,7 +100,10 @@ func _ready() -> void:
 
 
 func open_panel(p_tab: String = "") -> void:
-	if p_tab in TABS:
+	# Pause passes an empty tab. A stale deep link must never open an unrelated tab.
+	if not p_tab.is_empty():
+		if p_tab not in TABS:
+			return
 		tab = p_tab
 	var tabs: Array[String] = open_tabs()  # [qafix]
 	if tabs.is_empty():  # [v6screens] nothing to show yet (Pause hides the button too)
@@ -114,6 +114,7 @@ func open_panel(p_tab: String = "") -> void:
 		(_tab_btns[k] as Button).visible = k in tabs
 	if not is_open:
 		is_open = true
+		_hidden_hud = HoloFrame.hide_hud(get_tree(), layer)  # [machines3] no HUD over this screen
 		_root.visible = true
 		_root.modulate.a = 0.0
 		create_tween().tween_property(_root, "modulate:a", 1.0, 0.15)
@@ -128,6 +129,7 @@ func close_panel() -> void:
 	if not is_open:
 		return
 	is_open = false
+	HoloFrame.show_hud(_hidden_hud)
 	_root.visible = false
 	_tex_cache.clear()
 	get_tree().paused = false
@@ -137,6 +139,8 @@ func close_panel() -> void:
 
 
 func _set_tab(t: String) -> void:
+	if t not in TABS:
+		return
 	tab = t
 	_confirm = ""
 	for k: String in _tab_btns:
@@ -159,7 +163,6 @@ func _rebuild() -> void:
 		"radio": _build_radio()
 		"album": _build_album()
 		"nursery": _build_nursery()
-		"weekly": _build_weekly()
 	if _first:
 		_first.call_deferred("grab_focus")
 
@@ -373,48 +376,10 @@ func _build_nursery() -> void:
 			_first = b
 
 
-# --- Seed of the Week --------------------------------------------------------------------
-
-func _build_weekly() -> void:
-	var w: Vector2i = WeeklyChallenge.iso_week(WeeklyChallenge.now())
-	var tw: Dictionary = WeeklyChallenge.twist()
-	var wr: Dictionary = WeeklyChallenge.week_rec()
-	var left: VBoxContainer = _col(520, tr("WEEK %d, %d") % [w.y, w.x])
-	left.add_child(UITheme.label(tr("Seed of the Week"), 26, Color.WHITE))
-	left.add_child(_wrap(tr("The same seed and twist for everyone this week. Clean %d hexes as fast as you can. It has its own save, so your world is untouched.") % WeeklyChallenge.goal_hexes(), 14, UITheme.MUTED))
-	left.add_child(UITheme.stat_row(UITheme.GOLD, tr("Twist: %s") % tr(str(tw.get("name", ""))), ""))
-	left.add_child(_wrap(tr(str(tw.get("desc", ""))), 13, UITheme.MUTED))
-	left.add_child(UITheme.stat_row(UITheme.CREAM, tr("Seed"), str(WeeklyChallenge.current_seed())))
-	left.add_child(UITheme.stat_row(UITheme.CREAM, tr("Best time"), WeeklyChallenge.clock_text(float(wr["best_time"])) if float(wr.get("best_time", 0.0)) > 0.0 else "--"))
-	left.add_child(UITheme.stat_row(UITheme.CREAM, tr("Best score"), str(int(wr.get("best_score", 0))) if int(wr.get("best_score", 0)) > 0 else "--"))
-	if WeeklyChallenge.active:
-		var home: Button = _btn(left, tr("Return home"), func() -> void:
-			close_panel()
-			WeeklyChallenge.leave(get_tree()))
-		UITheme.orange_button(home)
-		_btn(left, tr("Restart this week's run"), func() -> void:
-			close_panel()
-			WeeklyChallenge.restart(get_tree()))
-	else:
-		var go: Button = _btn(left, tr("Resume this week's run") if WeeklyChallenge.has_run() else tr("Start the challenge"), func() -> void:
-			close_panel()
-			WeeklyChallenge.start(get_tree()))
-		UITheme.orange_button(go)
-	var right: VBoxContainer = _col(0, tr("PAINT CHIPS  ·  %d") % WeeklyChallenge.chip_count())
-	right.add_child(_wrap(tr("Finish a week's challenge for its paint chip. Chips unlock the weekly decorations in Garden Mode and paint them."), 13, UITheme.MUTED))
-	var grid := GridContainer.new()
-	grid.columns = 6
-	grid.add_theme_constant_override("h_separation", 8)
-	grid.add_theme_constant_override("v_separation", 8)
-	right.add_child(grid)
-	for c: Variant in WeeklyChallenge.chips():
-		var chip := Panel.new()
-		chip.custom_minimum_size = Vector2(44, 56)
-		chip.tooltip_text = str((c as Dictionary).get("week", ""))
-		chip.add_theme_stylebox_override("panel", UITheme.box(Color.html(str((c as Dictionary).get("color", "#e8a33d"))), Color(1, 1, 1, 0.5), 1, 4, 0))
-		grid.add_child(chip)
-	if WeeklyChallenge.chips().is_empty():
-		right.add_child(_wrap(tr("No chips yet."), 14, UITheme.MUTED))
+func _input(event: InputEvent) -> void:
+	if is_open and MachineKit.tab_closes(event):  # [machines3] Tab closes it, as it closes the workbench
+		close_panel()
+		get_viewport().set_input_as_handled()
 
 
 func _unhandled_input(event: InputEvent) -> void:

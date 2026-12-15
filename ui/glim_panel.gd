@@ -1,17 +1,18 @@
 class_name GlimPanel
 extends CanvasLayer
-## [buddy] Glim's panel (hold glim_scan): his four upgrade tracks on the left (cubes / parts /
-## seeds), his looks on the right (GlimLooksEditor, also hosted by the Locker when
-## CosmeticTargets exists). Pauses the game while open; Esc / B / glim_scan closes.
+## Juno's upgrade tracks. Settings return to the live game and use the same player as N.
+## Pauses the game while open. Esc / B / glim_scan closes.
 
 var world: Node
 var director: GlimDirector
 var is_open: bool = false
+var _bought_ms: int = -100000  # [machines3] the last Juno buy (one buy per press)
+var _hidden_hud: Array[CanvasLayer] = []  # [machines3] the HUD layers this screen hides while open
 var _root: Control
 var _tracks: VBoxContainer
-var _looks: GlimLooksEditor
-var _money: Label
+var _balances: Dictionary[String, Label] = {}
 var _first: Control
+var _gear: Button
 
 
 func _ready() -> void:
@@ -29,7 +30,7 @@ func _ready() -> void:
 	cc.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_root.add_child(cc)
 	var pc := PanelContainer.new()
-	pc.custom_minimum_size = Vector2(860, 0)
+	pc.custom_minimum_size = Vector2(580, 0)
 	pc.add_theme_stylebox_override("panel", Inst.panel(20))
 	cc.add_child(pc)
 	var vb := VBoxContainer.new()
@@ -37,19 +38,21 @@ func _ready() -> void:
 	pc.add_child(vb)
 	var head := HBoxContainer.new()
 	vb.add_child(head)
-	var title: Label = Inst.text(tr("GLIM"), 22, Inst.CREAM, Inst.stencil())
+	var title: Label = Inst.text(tr("JUNO"), 22, Inst.CREAM, Inst.stencil())
 	head.add_child(title)
 	var sub: Label = UITheme.label("  " + tr("lantern robot"), 14, UITheme.MUTED)
 	sub.size_flags_vertical = Control.SIZE_SHRINK_END
 	sub.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(sub)
-	_money = UITheme.label("", 16, UITheme.CREAM)
-	head.add_child(_money)
-	var body := HBoxContainer.new()
-	body.add_theme_constant_override("separation", 18)
-	vb.add_child(body)
+	for cur: String in Currencies.IDS:
+		head.add_child(CurrencyIcon.new(cur, 22.0))
+		var balance := UITheme.label("", 16, UITheme.CREAM)
+		balance.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		head.add_child(balance)
+		_balances[cur] = balance
 	_tracks = VBoxContainer.new()
 	_tracks.add_theme_constant_override("separation", 8)
+	_tracks.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_tracks.custom_minimum_size = Vector2(470, 0)
 	# [v6screens] The upgrade list scrolls on a short screen (UI scale 1.25 / 1.5) instead of
 	# running off the bottom (tools/ui_audit.gd).
@@ -57,26 +60,21 @@ func _ready() -> void:
 	_track_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_track_scroll.follow_focus = true
 	_track_scroll.add_child(_tracks)
-	body.add_child(_track_scroll)
+	vb.add_child(_track_scroll)
 	_panel_box = pc
 	_root.resized.connect(_fit)
-	var sep := ColorRect.new()
-	sep.color = Color(1, 1, 1, 0.07)
-	sep.custom_minimum_size = Vector2(1, 0)
-	body.add_child(sep)
-	_looks = GlimLooksEditor.new()
-	_looks.director = director
-	_looks.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_looks.visible = false  # [ui7] all cosmetics live at the Locker (yard build); it hosts GlimLooksEditor
-	body.add_child(_looks)
-	var to_locker: Label = UITheme.label(tr("Change Glim's looks at the Locker in the yard."), 15, UITheme.MUTED)
-	to_locker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	to_locker.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	body.add_child(to_locker)
+	var foot := HBoxContainer.new()
+	vb.add_child(foot)
+	_gear = Button.new()
+	_gear.text = tr("Juno settings")
+	_gear.pressed.connect(_open_settings)
+	_gear.custom_minimum_size = Vector2(160, 39)
+	foot.add_child(_gear)
 	var hint: Label = UITheme.label("", 13, UITheme.MUTED)
+	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	Settings.bind_text(hint, func() -> String: return tr("%s  close") % Settings.glyph("pause"))
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	vb.add_child(hint)
+	foot.add_child(hint)
 	_root.visible = false
 
 
@@ -88,7 +86,7 @@ func _fit() -> void:  # [v6screens]
 	var vs: Vector2 = _root.size
 	if vs.y <= 0.0:
 		return
-	_panel_box.custom_minimum_size.x = minf(860.0, vs.x - 24.0)
+	_panel_box.custom_minimum_size.x = minf(580.0, vs.x - 24.0)
 	var want: float = _tracks.get_combined_minimum_size().y
 	_track_scroll.custom_minimum_size = Vector2(_tracks.custom_minimum_size.x, minf(want, maxf(160.0, vs.y - 190.0)))
 
@@ -97,7 +95,7 @@ func open_panel() -> void:
 	if is_open:
 		return
 	is_open = true
-	_looks.director = director
+	_hidden_hud = HoloFrame.hide_hud(get_tree(), layer)  # [machines3] no HUD over this screen
 	_rebuild()
 	_root.visible = true
 	_root.modulate.a = 0.0
@@ -112,6 +110,7 @@ func close_panel() -> void:
 	if not is_open:
 		return
 	is_open = false
+	HoloFrame.show_hud(_hidden_hud)
 	_root.visible = false
 	get_tree().paused = false
 	EventBus.ui_modal_changed.emit(false)
@@ -120,25 +119,33 @@ func close_panel() -> void:
 
 
 func _rebuild() -> void:
+	# Don't send a controller to a dead end before Juno is found or outside a live game.
+	_gear.visible = _settings_player() != null
+	_gear.focus_mode = Control.FOCUS_ALL if _gear.visible else Control.FOCUS_NONE
 	for c: Node in _tracks.get_children():
 		_tracks.remove_child(c)
 		c.queue_free()
 	_first = null
-	var bits: Array[String] = []
+	# The panel pauses the HUD. Read the spendable balance even during a sale count-up.
 	for cur: String in Currencies.IDS:
-		bits.append(Currencies.have_amount_text(cur))  # [v10ui] a balance rounds down (it rounded up here)
-	_money.text = "   ".join(bits)
+		_balances[cur].text = Currencies.have_amount_text(cur, true)
 	_tracks.add_child(UITheme.label(tr("UPGRADES"), 15, UITheme.MUTED))
 	for t: Variant in Glim.tracks():
 		_tracks.add_child(_track_row(t as Dictionary))
-	_looks.rebuild()
 	# [hud2] The focus starts on the first thing that can be bought; with nothing to buy yet (a fresh
 	# game), on the first row: every locked button says why in its tip (TipPanel), so the d-pad
 	# stops on each (MenuNav) and a pad player reads every reason, as the mouse does by pointing.
-	if _first == null:
-		for c: Node in _tracks.find_children("*", "Button", true, false):
-			_first = c as Button
-			break
+	# Godot's spatial search can skip the last row when it's clipped by the scroll.
+	# Keep the order stable on short screens and on the first frame after a purchase.
+	var stops := _tracks.find_children("Buy_*", "Button", true, false)
+	if _gear.visible:
+		stops.append(_gear)
+	for i: int in stops.size():
+		var button := stops[i] as Button
+		button.focus_neighbor_top = button.get_path_to(stops[i - 1]) if i > 0 else NodePath(".")
+		button.focus_neighbor_bottom = button.get_path_to(stops[i + 1]) if i + 1 < stops.size() else NodePath(".")
+	if _first == null and not stops.is_empty():
+		_first = stops[0] as Button
 	if _first:
 		_first.call_deferred("grab_focus")
 	_fit.call_deferred()
@@ -146,6 +153,7 @@ func _rebuild() -> void:
 
 func _track_row(t: Dictionary) -> Control:
 	var id: String = str(t["id"])
+	var track_name := tr(str(t.get("name", id)))
 	var pc := PanelContainer.new()
 	pc.add_theme_stylebox_override("panel", UITheme.box(Color(1, 1, 1, 0.035), Color(1, 1, 1, 0.06), 1, 8, 10))
 	var hb := HBoxContainer.new()
@@ -157,7 +165,7 @@ func _track_row(t: Dictionary) -> Control:
 	hb.add_child(info)
 	var top := HBoxContainer.new()
 	info.add_child(top)
-	top.add_child(UITheme.label(tr(str(t.get("name", id))), 18, Color.WHITE))
+	top.add_child(UITheme.label(track_name, 18, Color.WHITE))
 	var pips := Label.new()
 	var tier: int = Glim.tier(id)
 	var mx: int = Glim.max_tier(id)
@@ -173,6 +181,7 @@ func _track_row(t: Dictionary) -> Control:
 	b.custom_minimum_size = Vector2(150, 44)
 	b.name = "Buy_" + id
 	var why: String = Glim.block_reason(id)
+	var price_text := ""
 	if why == "Maxed":
 		b.text = tr("Maxed")
 		b.disabled = true
@@ -187,13 +196,29 @@ func _track_row(t: Dictionary) -> Control:
 		b.disabled = true
 	else:
 		var cost: Dictionary = Glim.next_cost(id)
-		b.text = Currencies.cost_text(cost)
+		var price := BenchKit.CostRow.new(20, 14)
+		price.set_cost(cost)
+		price.alignment = BoxContainer.ALIGNMENT_CENTER
+		price.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED
+		b.add_child(price)
+		price.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		# A Button doesn't include its children when measuring larger accessibility text.
+		price.minimum_size_changed.connect(func() -> void:
+			b.custom_minimum_size.x = maxf(150.0, price.get_combined_minimum_size().x + 12.0))
+		price_text = Currencies.cost_text(cost, 1.0, true)
+		b.accessibility_name = "%s, %s" % [track_name, price_text]
 		var ok: bool = GameState.can_afford_all(cost)
 		b.disabled = not ok
 		b.modulate = Color.WHITE if ok else Color(1, 1, 1, 0.55)
 		b.pressed.connect(func() -> void:
+			# [machines3] Enter / A pressed twice fast bought two levels: the rebuilt list put the
+			# focus on the new buy button before the second press came. A second buy this soon is
+			# the same press (ListDetail.REACT_MS).
+			if Time.get_ticks_msec() - _bought_ms < ListDetail.REACT_MS:
+				return
 			if Glim.buy(id):
-				Audio.play("upgrade", 1.1, -4.0)
+				_bought_ms = Time.get_ticks_msec()
+				Audio.play("buy", 1.2, -4.0)  # [GF-125] "upgrade" is no sound (it played nothing); the purchase sound, on the Reward sounds slider
 				if director:
 					director.refresh()
 				_rebuild())
@@ -201,51 +226,435 @@ func _track_row(t: Dictionary) -> Control:
 			_first = b
 	# [hud2] A button that can't be pressed says why (the tip's last line, in soft red), so it is a
 	# stop for the d-pad too (MenuNav skips only disabled buttons with nothing to say).
-	if b.disabled:
-		var reason: String = tr("Maxed") if why == "Maxed" else GlimBench.reason_text(id)
-		b.tooltip_text = TipPanel.text(tr(str(t.get("name", id))), "", reason if reason != "" else b.text)
+	var reason: String = GlimBench.reason_text(id) if b.disabled else ""
+	b.tooltip_text = TipPanel.text(track_name, price_text, reason)
 	hb.add_child(b)
 	return pc
+
+
+func _settings_player() -> TunesPicker:
+	if not Glim.is_found() or not is_instance_valid(world):
+		return null
+	return world.get_node_or_null("TunesPicker") as TunesPicker
+
+
+func _open_settings() -> void:
+	if not is_open:
+		return
+	var player := _settings_player()
+	if player:
+		close_panel()
+		player.open.call_deferred()
+
+
+func _input(event: InputEvent) -> void:
+	if is_open and MachineKit.tab_closes(event):  # [machines3] Tab closes it, as it closes the workbench
+		close_panel()
+		get_viewport().set_input_as_handled()
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_open:
 		return
-	if event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel") or event.is_action_pressed("glim_scan"):
+	if event.is_action_pressed(TunesPicker.ACTION):
+		_open_settings()
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel") or event.is_action_pressed("glim_scan"):
 		close_panel()
 		get_viewport().set_input_as_handled()
 
 
-## [buddy] Glim's looks (shell colour, glow colour, top). Locked looks show only "???" and how to
-## unlock them; cost unlocks are bought here. A standalone Control: the Glim panel embeds it and
-## the Locker can host it through CosmeticTargets.
-class GlimLooksEditor extends VBoxContainer:
-	const SLOT_NAMES: Dictionary = {"shells": "Shell", "glows": "Glow", "tops": "Top"}
+## The Locker previews earned designs on its own Glim. Only Equip updates
+## the live companion. Locked designs never reach the preview model.
+class GlimLooksEditor extends HBoxContainer:
+	const Studio := preload("res://ui/glim_studio.gd")
 	var director: GlimDirector
+	var _index := 0
+	var _preview: GlimBot
+	var _unknown: Label
+	var _title: Label
+	var _detail: Label
+	var _counter: Label
+	var _equip: Button
+	var _next: Button
+	var _swatches: VBoxContainer
+	var _studio: Studio
+	var _hat_choice := ""
+	var _families := Glim.hat_families()
+	var _hat_cells: Dictionary = {}
+	var _tones: Dictionary = {}
+	var _tone_row: HBoxContainer
+	var _tone_name: Label
+	var _direction_row: HBoxContainer
+	var _direction_buttons: Array[Button] = []
+	var _hat_wear: Button
+	var _hat_remove: Button
+	var _hat_count: Label
+	var _hint: Label
+	var _monogram: HBoxContainer
+	var _initial: LineEdit
+	var _apply_letter: Button
 
 	func _ready() -> void:
-		add_theme_constant_override("separation", 10)
-		if get_child_count() == 0:
-			rebuild()
+		if not Glim.can_style():
+			return
+		Glim.remember_designs()
+		add_theme_constant_override("separation", 22)
+		var left := VBoxContainer.new()
+		left.add_theme_constant_override("separation", 6)
+		left.custom_minimum_size.x = 288
+		left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		left.size_flags_stretch_ratio = 0.82
+		add_child(left)
+		var head := HBoxContainer.new()
+		left.add_child(head)
+		var back := _arrow("<", tr("Previous design"), -1)
+		head.add_child(back)
+		_title = BenchKit.title("")
+		_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		head.add_child(_title)
+		_next = _arrow(">", tr("Next design"), 1)
+		head.add_child(_next)
+		var well := PanelContainer.new()
+		well.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+		well.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		left.add_child(well)
+		_studio = Studio.new(Vector2i(244, 171))
+		well.add_child(_studio)
+		_unknown = UITheme.label("???", 46, UITheme.MUTED)
+		_unknown.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_unknown.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		_unknown.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		well.add_child(_unknown)
+		_preview = GlimBot.new()
+		_studio.present(_preview)
+		var info := HBoxContainer.new()
+		left.add_child(info)
+		_counter = BenchKit.caps("")
+		_counter.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		info.add_child(_counter)
+		_make_initial(info)
+		_detail = BenchKit.body("", UITheme.CREAM, 16)
+		_detail.custom_minimum_size.y = 42
+		left.add_child(_detail)
+		_equip = BenchKit.big_button()
+		_equip.name = "EquipDesign"
+		_equip.custom_minimum_size.y = 42
+		_equip.pressed.connect(_wear_design)
+		left.add_child(_equip)
+		var right := VBoxContainer.new()
+		right.custom_minimum_size.x = 324
+		right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		right.add_theme_constant_override("separation", 8)
+		add_child(right)
+		_hat_choice = Glim.equipped_hat()
+		_make_hats(right)
+		_swatches = VBoxContainer.new()
+		_swatches.add_theme_constant_override("separation", 5)
+		right.add_child(_swatches)
+		for i: int in Glim.designs().size():
+			if Glim.designs()[i]["id"] == Glim.equipped_design():
+				_index = i
+		rebuild()
+
+	func _make_initial(info: HBoxContainer) -> void:
+		_monogram = HBoxContainer.new()
+		_monogram.add_theme_constant_override("separation", 6)
+		info.add_child(_monogram)
+		_monogram.add_child(UITheme.label(tr("Initial"), 15, UITheme.CREAM))
+		_initial = LineEdit.new()
+		_initial.name = "HatInitial"
+		_initial.max_length = 1
+		_initial.custom_minimum_size = Vector2(52, 36)
+		_initial.alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_initial.select_all_on_focus = true
+		_initial.text = Glim.hat_initial()
+		_initial.text_changed.connect(_try_initial)
+		_initial.text_submitted.connect(func(_text: String) -> void: _save_initial())
+		_monogram.add_child(_initial)
+		_apply_letter = Button.new()
+		_apply_letter.text = tr("Apply")
+		_apply_letter.disabled = true
+		Inst.secondary(_apply_letter)
+		_apply_letter.pressed.connect(_save_initial)
+		_monogram.add_child(_apply_letter)
+
+	func _try_initial(value: String) -> void:
+		var clean := Glim.clean_initial(value)
+		var invalid := clean == "" and not value.strip_edges().is_empty()
+		_apply_letter.disabled = invalid or clean == Glim.hat_initial()
+		_preview.preview_initial(Glim.hat_initial() if invalid else clean)
+
+	func _save_initial() -> void:
+		if _apply_letter.disabled or not Glim.set_hat_initial(_initial.text):
+			return
+		_initial.text = Glim.hat_initial()
+		_try_initial(_initial.text)
+		_preview.celebrate()
+		Audio.play("click", 1.3, -6.0)
+		_initial.grab_focus()
+
+	func _arrow(symbol: String, tip: String, step: int) -> Button:
+		var b := Button.new()
+		b.text = symbol
+		b.tooltip_text = tip
+		b.custom_minimum_size = Vector2(44, 40)
+		Inst.secondary(b)
+		b.pressed.connect(func() -> void:
+			_index = posmod(_index + step, Glim.designs().size())
+			Audio.play("click", 1.1, -8.0)
+			_show_design())
+		return b
+
+	func _show_design() -> void:
+		var d: Dictionary = Glim.designs()[_index]
+		var id := str(d["id"])
+		var current := Glim.equipped_design() == id
+		var unlocked := Glim.design_unlocked(id)
+		_title.text = tr(str(d["name"])) if unlocked else "???"
+		_counter.text = tr("Design %d / %d") % [_index + 1, Glim.designs().size()]
+		_detail.text = tr(str(d["desc"])) if unlocked else Glim.design_hint(id)
+		_detail.modulate = Color.WHITE if unlocked else UITheme.GOLD
+		_equip.text = tr("Equipped") if current else (tr("Equip") if unlocked else tr("Locked"))
+		_equip.disabled = current or not unlocked
+		_equip.tooltip_text = "" if unlocked else Glim.design_hint(id)
+		_unknown.visible = not unlocked
+		_preview.visible = unlocked
+		_monogram.visible = unlocked and not _hat_choice.is_empty()
+		if unlocked:
+			_preview.preview_design(id)
+			_studio.reset_view()
+		_preview.set_process(unlocked)
+
+	func _wear_design() -> void:
+		if not Glim.equip_design(str(Glim.designs()[_index]["id"])):
+			return
+		if director:
+			director.refresh()
+		Audio.play("click", 1.3, -6.0)
+		if _equip.has_focus():
+			_next.grab_focus()
+		_show_design()
+		_preview.celebrate()
+
+	func _make_hats(right: VBoxContainer) -> void:
+		var bar := HBoxContainer.new()
+		right.add_child(bar)
+		_hat_count = UITheme.label("", 18, UITheme.CREAM)
+		_hat_count.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		bar.add_child(_hat_count)
+		_hat_wear = Button.new()
+		_hat_wear.name = "WearHat"
+		_hat_wear.text = tr("Wear hat")
+		_hat_wear.custom_minimum_size = Vector2(102, 38)
+		UITheme.orange_button(_hat_wear)
+		_hat_wear.pressed.connect(_change_hat.bind(false))
+		bar.add_child(_hat_wear)
+		_hat_remove = Button.new()
+		_hat_remove.name = "RemoveHat"
+		_hat_remove.text = tr("Remove hat")
+		_hat_remove.custom_minimum_size = Vector2(108, 38)
+		Inst.secondary(_hat_remove)
+		_hat_remove.pressed.connect(_change_hat.bind(true))
+		bar.add_child(_hat_remove)
+		var grid := GridContainer.new()
+		grid.columns = 3
+		grid.add_theme_constant_override("h_separation", 5)
+		grid.add_theme_constant_override("v_separation", 5)
+		right.add_child(grid)
+		for shape: String in _families:
+			var b := Button.new()
+			b.name = "HatSlot" + str(_hat_cells.size())
+			b.clip_text = true
+			b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			b.custom_minimum_size = Vector2(0, 39)
+			b.add_theme_font_override("font", UITheme.face("semibold"))
+			b.add_theme_font_size_override("font_size", 14)
+			b.pressed.connect(_try_family.bind(shape))
+			grid.add_child(b)
+			_hat_cells[shape] = b
+		_tone_row = HBoxContainer.new()
+		_tone_row.add_theme_constant_override("separation", 7)
+		right.add_child(_tone_row)
+		for item: Dictionary in Glim.hats():
+			if not item.has("color"):
+				continue
+			var id := str(item["id"])
+			var b := Button.new()
+			b.name = "HatTone" + str(_tones.size())
+			b.custom_minimum_size = Vector2(38, 38)
+			b.pressed.connect(_try_hat.bind(id))
+			_tone_row.add_child(b)
+			_tones[id] = b
+		_tone_name = UITheme.label("", 15, UITheme.CREAM)
+		_tone_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_tone_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_tone_row.add_child(_tone_name)
+		_direction_row = HBoxContainer.new()
+		_direction_row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_tone_row.add_child(_direction_row)
+		for title: String in [tr("Forward"), tr("Backward")]:
+			var b := Button.new()
+			b.text = title
+			b.custom_minimum_size.y = 38
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			b.toggle_mode = true
+			b.pressed.connect(_face_cap.bind(not _direction_buttons.is_empty()))
+			Inst.secondary(b)
+			b.add_theme_stylebox_override("pressed", UITheme.box(Color("#493e30"), UITheme.GOLD, 2, 5, 4))
+			b.add_theme_color_override("font_pressed_color", UITheme.GOLD)
+			_direction_row.add_child(b)
+			_direction_buttons.append(b)
+		_hint = UITheme.label(tr("Find hats in the rubble."), 14, UITheme.MUTED)
+		right.add_child(_hint)
+		right.add_child(HSeparator.new())
+
+	func _family_name(shape: String) -> String:
+		match shape:
+			"cap": return tr("Baseball Cap")
+			"beanie": return tr("Pom-Pom Beanie")
+			"bucket": return tr("Bucket Hat")
+			_: return tr(str(Glim.look("hats", shape)["name"]))
+
+	func _face_cap(backward: bool) -> void:
+		var current := Glim.look("hats", _hat_choice)
+		if current.get("shape") != "cap":
+			return
+		for id: String in _families["cap"]:
+			var item := Glim.look("hats", id)
+			if item["color"] == current["color"] and item.get("backward", false) == backward:
+				_try_hat(id)
+				break
+
+	func _show_tones() -> void:
+		_tone_row.visible = _tones.has(_hat_choice)
+		if not _tone_row.visible:
+			return
+		var item := Glim.look("hats", _hat_choice)
+		var variants: Array = _families[item["shape"]]
+		var back := bool(item.get("backward", false))
+		_direction_row.visible = item["shape"] == "cap"
+		_tone_name.visible = not _direction_row.visible
+		_direction_buttons[0].set_pressed_no_signal(not back)
+		_direction_buttons[1].set_pressed_no_signal(back)
+		_tone_name.text = tr(str(item["name"]))
+		for id: String in _tones:
+			var b: Button = _tones[id]
+			var dye := Glim.look("hats", id)
+			b.visible = id in variants and dye.get("backward", false) == back
+			if not b.visible:
+				continue
+			var color := Color.html(str(dye["color"]))
+			var chosen := id == _hat_choice
+			b.tooltip_text = tr(str(dye["name"]))
+			b.text = "•" if chosen else ""
+			b.add_theme_color_override("font_color", Inst.INK)
+			b.add_theme_stylebox_override("normal", UITheme.box(color, UITheme.CREAM if chosen else Inst.INK, 3 if chosen else 1, 19, 1))
+			b.add_theme_stylebox_override("hover", UITheme.box(color, UITheme.GOLD, 2, 19, 1))
+			b.add_theme_stylebox_override("focus", UITheme.box(Color.TRANSPARENT, UITheme.GOLD, 2, 19, 0))
+
+	func _show_hats() -> void:
+		if not Glim.hat_owned(_hat_choice):
+			_hat_choice = Glim.equipped_hat()
+		var found := 0
+		var worn := Glim.equipped_hat()
+		for shape: String in _hat_cells:
+			var variants: Array = _families[shape]
+			var b: Button = _hat_cells[shape]
+			var owned := Glim.hat_owned(variants.front())
+			b.disabled = not owned
+			b.text = _family_name(shape) if owned else "???"
+			b.tooltip_text = b.text if owned else _hint.text
+			if not owned:
+				continue
+			found += 1
+			var chosen := _hat_choice in variants
+			var base := Color("#493e30") if chosen else Color("#30383f")
+			var trim := UITheme.GOLD if chosen else Color("#4d555f")
+			b.add_theme_stylebox_override("normal", UITheme.box(base, trim, 2 if chosen else 1, 5, 4))
+			b.add_theme_stylebox_override("hover", UITheme.box(base.lightened(0.12), UITheme.GOLD, 1, 5, 4))
+			b.add_theme_stylebox_override("focus", UITheme.box(Color.TRANSPARENT, UITheme.CREAM, 2, 5, 0))
+			b.add_theme_color_override("font_color", UITheme.GOLD if chosen else UITheme.CREAM)
+			if worn in variants:
+				b.text = "• " + b.text
+				b.tooltip_text += "   " + tr("Equipped")
+		_show_tones()
+		_hat_count.text = tr("Hats") + "   %d / %d" % [found, _hat_cells.size()]
+		_hint.visible = found == 0
+		_hat_wear.visible = _hat_choice != "" and _hat_choice != worn
+		_hat_remove.visible = worn != ""
+		_monogram.visible = _preview.visible and not _hat_choice.is_empty()
+		_preview.preview_hat(_hat_choice)
+		_studio.reset_view()
+
+	func _try_family(shape: String) -> void:
+		var variants: Array = _families[shape]
+		var worn := Glim.equipped_hat()
+		if _hat_choice in variants or worn in variants:
+			_try_hat(worn)
+		else:
+			_try_hat(variants.front())
+
+	func _try_hat(id: String) -> void:
+		if not Glim.can_style() or not Glim.hat_owned(id):
+			return
+		_hat_choice = id
+		if not _preview.visible:
+			_show_equipped_design()
+		_show_hats()
+		Audio.play("click", 1.1, -8.0)
+
+	func _show_equipped_design() -> void:
+		for i: int in Glim.designs().size():
+			if str(Glim.designs()[i]["id"]) == Glim.equipped_design():
+				_index = i
+				break
+		_show_design()
+
+	func _change_hat(remove: bool) -> void:
+		var last := Glim.equipped_hat() if remove else _hat_choice
+		if not Glim.equip_hat("" if remove else _hat_choice):
+			return
+		# Wearing a preview also keeps its visible monogram. Removing the
+		# hat discards unconfirmed edits without erasing the saved initial.
+		if not remove and not _apply_letter.disabled:
+			Glim.set_hat_initial(_initial.text)
+		_initial.text = Glim.hat_initial()
+		_try_initial(_initial.text)
+		_hat_choice = Glim.equipped_hat()
+		if not _preview.visible:
+			_show_equipped_design()
+		var shape := str(Glim.look("hats", last).get("shape", last))
+		if _hat_cells.has(shape):
+			(_hat_cells[shape] as Button).grab_focus()
+		rebuild()
+		_preview.celebrate()
+		Audio.play("click", 1.3, -6.0)
 
 	func rebuild() -> void:
-		for c: Node in get_children():
-			remove_child(c)
+		_show_design()
+		_show_hats()
+		for c: Node in _swatches.get_children():
+			_swatches.remove_child(c)
 			c.queue_free()
-		add_child(UITheme.label(TranslationServer.translate("LOOKS"), 15, UITheme.MUTED))
 		for slot: String in Glim.SLOTS:
-			add_child(UITheme.label(TranslationServer.translate(str(SLOT_NAMES[slot])), 14, UITheme.CREAM))
+			var names := {"shells": tr("Shell"), "glows": tr("Glow"), "tops": tr("Top")}
+			_swatches.add_child(UITheme.label(names[slot], 16, UITheme.CREAM))
 			var row := HFlowContainer.new()
 			row.add_theme_constant_override("h_separation", 6)
 			row.add_theme_constant_override("v_separation", 6)
-			add_child(row)
+			_swatches.add_child(row)
 			for l: Variant in Glim.looks(slot):
 				row.add_child(_swatch(slot, l as Dictionary))
 
 	func _swatch(slot: String, l: Dictionary) -> Button:
 		var id: String = str(l["id"])
 		var b := Button.new()
-		b.custom_minimum_size = Vector2(0, 40)
+		b.name = slot + "_" + id
+		b.custom_minimum_size = Vector2(0, 38)
 		var open: bool = Glim.look_unlocked(slot, id)
 		var worn: bool = Glim.worn(slot) == id
 		var u: Dictionary = l.get("unlock", {})
@@ -256,7 +665,7 @@ class GlimLooksEditor extends VBoxContainer:
 		if open:
 			b.text = TranslationServer.translate(str(l.get("name", id)))
 			b.tooltip_text = b.text
-		elif u.has("cost"):
+		elif Glim.for_sale(slot, id):
 			b.text = TranslationServer.translate("???  %s") % Currencies.cost_text(u["cost"])
 			b.tooltip_text = hint_text
 			b.disabled = not GameState.can_afford_all(u["cost"])
@@ -264,18 +673,39 @@ class GlimLooksEditor extends VBoxContainer:
 			b.text = "???"
 			b.tooltip_text = hint_text
 			b.disabled = true
+		if slot == "tops" and Glim.equipped_hat() != "":
+			b.disabled = true
+			b.tooltip_text = tr("Remove hat")
 		var col: Color = Color.html(str(l.get("color", "#2a3036"))) if open and l.has("color") else Color(0.16, 0.18, 0.2)
+		if open and slot == "glows":
+			col = Glim.light_for(Glim.worn("shells"), id)
 		var border: Color = UITheme.GOLD if worn else Color(1, 1, 1, 0.12)
-		b.add_theme_stylebox_override("normal", UITheme.box(col.darkened(0.25) if open else col, border, 2 if worn else 1, 6, 10))
-		b.add_theme_stylebox_override("hover", UITheme.box(col.darkened(0.1) if open else col.lightened(0.1), UITheme.GOLD, 1, 6, 10))
+		b.add_theme_stylebox_override("normal", UITheme.box(col, border, 2 if worn else 1, 6, 10))
+		b.add_theme_stylebox_override("hover", UITheme.box(col.lightened(0.08), UITheme.GOLD, 1, 6, 10))
 		b.add_theme_stylebox_override("focus", UITheme.box(Color(0, 0, 0, 0), UITheme.GOLD, 2, 6, 10))
-		b.add_theme_color_override("font_color", Color.WHITE if open else UITheme.MUTED)
+		var ink := Inst.INK if col.srgb_to_linear().get_luminance() > 0.22 else Color.WHITE
+		for state: String in ["font_color", "font_focus_color", "font_hover_color"]:
+			b.add_theme_color_override(state, ink if open else UITheme.MUTED)
 		b.pressed.connect(func() -> void:
+			if b.disabled or not Glim.can_style():
+				return
 			if not Glim.look_unlocked(slot, id) and not Glim.buy_look(slot, id):
 				return
-			Glim.wear(slot, id)
+			if not Glim.wear(slot, id):
+				return
+			if slot == "tops":
+				_hat_choice = ""
 			Audio.play("click", 1.3, -6.0)
 			if director:
 				director.refresh()
-			rebuild())
+			var refocus := b.has_focus()
+			rebuild()
+			if refocus:
+				var replacement := _swatches.find_child(slot + "_" + id, true, false) as Button
+				if replacement:
+					_focus_if_visible.call_deferred(replacement))
 		return b
+
+	func _focus_if_visible(b: Button) -> void:
+		if is_instance_valid(b) and b.is_visible_in_tree():
+			b.grab_focus()

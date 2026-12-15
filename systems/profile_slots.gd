@@ -39,6 +39,13 @@ static func summary_from(prof: Dictionary, save: Dictionary, n: int) -> Dictiona
 	for k: String in ["cubes", "seeds"]:
 		out[k] = BigNum.from_serialized(money[k]).to_float() if money.has(k) else 0.0
 	out["parts"] = BigNum.from_serialized(money["parts"]).to_float() if money.has("parts") else float((save.get("parts", []) as Array).size())
+	if not ws.is_empty() and ws[cur] is Dictionary and CradleMode.CampaignParts.campaign(ws[cur]):
+		var wallet := CradleMode.CampaignParts.receipt(prof)
+		var checkpoint := CradleMode.CampaignParts.receipt(save)
+		if int(checkpoint.get("rev", 0)) > int(wallet.get("rev", 0)):
+			wallet = checkpoint
+		if not wallet.is_empty():
+			out["parts"] = BigNum.from_serialized(wallet["amount"]).to_float()
 	out["saved_unix"] = maxf(float(save.get("saved_unix", 0.0)), float(prof.get("saved_unix", 0.0)))
 	return out
 
@@ -63,7 +70,10 @@ static func profile_file(n: int) -> String:
 static func read_profile(n: int) -> Dictionary:
 	if n == SaveManager.profile_slot and not CradleMode.profile.is_empty() and (FileAccess.file_exists(profile_file(n)) or not CradleMode.persist):
 		return CradleMode.profile
-	return SaveManager.read_save(profile_file(n))
+	# Apply the same world selection as Continue before reading a parked
+	# world's money or play time. A missing profile must still look empty.
+	var saved := SaveManager.read_save(profile_file(n))
+	return CradleMode.from_dict(saved) if not saved.is_empty() else {}
 
 
 static func summary(n: int) -> Dictionary:
@@ -76,8 +86,14 @@ static func summary(n: int) -> Dictionary:
 		var cur: int = clampi(int(prof.get("current", 0)), 0, ws.size() - 1)
 		slot = int((ws[cur] as Dictionary).get("slot", 0))
 	var sp: String = SaveManager.profile_dir(n).path_join("slot_%d.save" % slot)
-	var save: Dictionary = SaveManager.read_save(sp)  # the older copy if the newest file is damaged: never "empty" over a game that can still load
-	return summary_from(prof, save, n)
+	var save := SaveManager.read_world(sp)
+	var card := summary_from(prof, save, n)
+	# An unreadable slot with no profile file must never offer an unconfirmed
+	# Play action over files that may still be recoverable.
+	if save.is_empty() and (FileAccess.file_exists(sp) or FileAccess.file_exists(sp + ".tmp")):
+		card["empty"] = false
+		card["unreadable"] = true
+	return card
 
 
 ## Renames profile n (written to its profile.save; it syncs to the cloud like any save).
@@ -100,6 +116,41 @@ static func rename(n: int, new_name: String) -> bool:
 	if ok:
 		SteamService.on_saved(profile_file(n))
 	return ok
+
+
+## When a profile was last played, in local time, for the Profiles page: "Today, 19:30",
+## "Yesterday, 08:05", "28 Nov, 19:30", "28 Nov 2025" (a year ago or more, or a clock set back);
+## "" without a stamp. Reads the clock for the date shown only (see tests/test_offline_gone.gd).
+static func played_on(saved_unix: float) -> String:
+	if saved_unix <= 0.0:
+		return ""
+	var bias_s: int = int(Time.get_time_zone_from_system().get("bias", 0)) * 60
+	return played_on_at(saved_unix, Time.get_unix_time_from_system(), bias_s)
+
+
+## played_on with the clock and the time zone (seconds east of UTC) passed in (pure).
+static func played_on_at(saved_unix: float, now_unix: float, bias_s: int) -> String:
+	if saved_unix <= 0.0:
+		return ""
+	var d: Dictionary = Time.get_datetime_dict_from_unix_time(int(saved_unix) + bias_s)
+	var n: Dictionary = Time.get_datetime_dict_from_unix_time(int(now_unix) + bias_s)
+	var day_saved: int = floori((saved_unix + bias_s) / 86400.0)
+	var day_now: int = floori((now_unix + bias_s) / 86400.0)
+	var clock: String = "%02d:%02d" % [int(d["hour"]), int(d["minute"])]
+	if day_saved == day_now:
+		# TRANSLATORS: Profiles page, last played: "Today, 19:30".
+		return TranslationServer.translate("Today, %s") % clock
+	if day_saved == day_now - 1:
+		# TRANSLATORS: Profiles page, last played: "Yesterday, 19:30".
+		return TranslationServer.translate("Yesterday, %s") % clock
+	var months: Array[String] = [TranslationServer.translate("Jan"), TranslationServer.translate("Feb"), TranslationServer.translate("Mar"),
+		TranslationServer.translate("Apr"), TranslationServer.translate("May"), TranslationServer.translate("Jun"), TranslationServer.translate("Jul"),
+		TranslationServer.translate("Aug"), TranslationServer.translate("Sep"), TranslationServer.translate("Oct"), TranslationServer.translate("Nov"),
+		TranslationServer.translate("Dec")]
+	var mon: String = months[clampi(int(d["month"]) - 1, 0, 11)]
+	if int(d["year"]) == int(n["year"]) and day_saved < day_now:
+		return "%d %s, %s" % [int(d["day"]), mon, clock]
+	return "%d %s %d" % [int(d["day"]), mon, int(d["year"])]
 
 
 ## "2:05 h" style play time (pure).

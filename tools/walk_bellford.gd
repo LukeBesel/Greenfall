@@ -16,21 +16,32 @@ static var _fails: Array[String] = []
 
 
 static func run_dev(so: SliceOrbit) -> void:
+	# This fixture starts after the Workshop. Set the flags before Objectives
+	# can queue the opening radio call during the initial city build.
+	GameState.flags["onboard_brief"] = true
+	GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
 	var tree: SceneTree = so.w.get_tree()
 	await tree.create_timer(DevHooks.get_f("walk-bellford", 6.0)).timeout
 	var w: Node = so.w
-	for k: int in 240:
-		if not bool(w.get("building")) and w.get("patch") != null and Bellford.active():
-			break
-		await tree.create_timer(0.5).timeout
-	GameState.flags["onboard_brief"] = true
-	GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
+	# Loading advances by frames. A fast simulation can use up the old
+	# game-time timeout before the player even starts processing input.
+	if bool(w.get("building")):
+		await w.built
+	await Loader.wait_done()
+	if bool(w.get("building")) or w.get("objectives") == null:
+		_check(false, "the start city finished loading")
+		_end(tree)
+		return
 	var bf: Bellford = Bellford.inst
 	var p: Patch = w.get("patch")
 	_check(bf != null, "the start city has its river (Bellford active)")
 	if bf == null or p == null:
 		_end(tree)
 		return
+	var ob := w.get("objectives") as Objectives
+	WalkTravel._set_story(ob, "hub_fly_2")
+	_check(ob.current().get("id") == "wend_approach", "the first task is on the landing side")
+	_check(ob.progress()[1] == "0 / 16", "fresh profile asks for sixteen local cells")
 	var g: Dictionary = bf.geo
 	var br: Dictionary = g.get("bridge", {})
 	var N: Vector2 = g["N"]
@@ -48,36 +59,84 @@ static func run_dev(so: SliceOrbit) -> void:
 	var spot: Vector3 = Bellford.repair_spot()
 	p.place_on_sphere(spot + spot.normalized() * 0.4, east_end - spot)
 	await tree.create_timer(0.6).timeout
-	var pr: String = bf.prompt()
-	_check(pr.contains("%"), "the repair spot asks for a cleaner west bank first ('%s')" % pr)
+	var pr: String = p.prompt
+	_check(pr.contains(str(ob.current()["text"])) and pr.contains(str(ob.progress()[1])),
+		"the bridge shows the same west bank task and block count as the card ('%s')" % pr)
 	await WalkTravel._tap(tree, "interact")
 	_check(not Bellford.bridge_fixed(), "E before the west bank is clean leaves the bridge broken")
 	# 4. Repair with real E.
-	(BellfordRiver.cfg()["bridge"] as Dictionary)["west_share"] = 0.0
+	clear_for_test(bf, "west", bf.west_needed())
+	_check(ob.current().get("id") == "wend_repair", "working the near bank points to the repair")
+	_check(ob.step_price() == bf.cost(), "card and bridge charge the same Parts")
 	var cost: Dictionary = bf.cost()
-	GameState.add_all(cost)
-	GameState.add_all(cost)
-	var before: Dictionary = {}
-	for k: String in cost:
-		before[k] = GameState.get_currency(k).to_float()
+	var short := float(cost.parts) - 1.0
+	GameState.currencies["parts"] = BigNum.from_float(short)
+	EventBus.currency_changed.emit("parts", GameState.get_currency("parts"))
 	await tree.create_timer(0.6).timeout
-	_check(str(p.prompt).contains("Repair") or bf.prompt().contains("Repair"), "the repair spot offers the repair ('%s')" % bf.prompt())
+	_check(p.prompt == "~ " + Currencies.need_text(cost, true), "the field shows only the missing Part")
+	_check(ob.step_target(ob.current()).to == "hex", "one Part short sends Lumi back to salvage")
+	await WalkTravel._tap(tree, "interact")
+	_check(not Bellford.bridge_fixed() and is_equal_approx(GameState.get_currency("parts").to_float(), short),
+		"a short payment keeps the Parts and the bridge stays closed")
+	GameState.add_currency("parts", BigNum.from_float(1.0))
+	var target := ob.step_target(ob.current())
+	_check(target.to == "place" and target.pos.is_equal_approx(spot), "the last Part points to the breaker")
+	await tree.create_timer(0.6).timeout
+	_check(p.prompt == bf.prompt() and not p.prompt.is_empty() and not p.prompt.begins_with("~ "), "the funded controls offer Interact")
 	await WalkTravel._tap(tree, "interact")
 	await tree.create_timer(0.5).timeout
 	_check(Bellford.bridge_fixed(), "E at the repair spot repairs the bridge")
-	for k: String in cost:
-		_check(GameState.get_currency(k).to_float() < float(before[k]) - 0.5, "the repair took its %s" % k)
-	# 5. Over and back.
-	p.place_on_sphere(west_end + west_end.normalized() * 0.4, east_end - west_end)
+	_check(ob.current().get("id") == "wend_east", "east cleanup follows the repair")
+	_check(is_zero_approx(GameState.get_currency("parts").to_float()), "the repair took exactly its Parts")
+	# 5. Walk from the actual controls, outside the rail. Follow the
+	# mission's approach and exit points in both directions.
 	await tree.create_timer(2.2).timeout
-	await _walk_to(tree, p, east_end, 22.0)
-	_check(Bellford.on_east(p.global_position), "fixed bridge: Lumi walks over to the east bank (%.1f m from the far end)" % p.global_position.distance_to(east_end))
-	await _walk_to(tree, p, west_end, 22.0)
-	_check(not Bellford.on_east(p.global_position), "fixed bridge: Lumi walks back to the west bank")
+	await _follow_bridge(tree, p, ob, "east")
+	clear_for_test(bf, "east", bf.bank_goal())
+	_check(ob.current().get("id") == "wend_west", "the remaining work is on the west bank")
+	await _follow_bridge(tree, p, ob, "west")
+	clear_for_test(bf, "west", bf.bank_goal())
+	_check(not Bellford.crossing_due() and ob.current().get("id") == "hub_fly_2", "both banks lead to the Garden Row walk")
 	# 6. Saved.
 	var d: Dictionary = GameState.to_dict()
 	_check(bool((d.get("flags", {}) as Dictionary).get(Bellford.FLAG_FIXED, false)), "the bridge flag is in the save")
 	_end(tree)
+
+
+## Stage only cleanup totals in an isolated test. The repair price, the
+## mission logic and the crossing remain live. Production never calls this.
+static func clear_for_test(bf: Bellford, bank: String, threshold: float) -> void:
+	var cells: SphereCells = bf.so.globe.cells
+	var counts: Vector2i = bf.totals[bank]
+	var left := ceili(threshold * counts.y) - counts.x
+	var pool: PackedInt32Array = bf.west_cells if bank == "west" else bf.east_cells
+	for c: int in pool:
+		if left <= 0:
+			break
+		if cells.is_dirty(c) and not cells.has_flag(c, SphereCells.F_HUB):
+			cells.set_junk(c, 0.0)
+			left -= 1
+	bf._measure()
+
+
+static func stage_route() -> void:
+	if not Bellford.crossing_due():
+		return
+	var town := Bellford.inst
+	clear_for_test(town, "west", town.bank_goal())
+	if not Bellford.bridge_fixed():
+		town._fix(true)
+	clear_for_test(town, "east", town.bank_goal())
+
+
+static func _follow_bridge(tree: SceneTree, p: Patch, ob: Objectives, bank: String) -> void:
+	for leg in 3:
+		var guide := ob.step_target(ob.current())
+		if guide.to != "place":
+			break
+		await _walk_to(tree, p, guide.pos, 32.0)
+	_check(Bellford.on_east(p.global_position) == (bank == "east") and not Bellford.deck_at(p.global_position)
+		and ob.step_target(ob.current()).to == "hex", "the guide leads across to a block on the %s bank" % bank)
 
 
 static func _walk_to(tree: SceneTree, p: Patch, to: Vector3, secs: float) -> void:

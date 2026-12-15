@@ -24,6 +24,7 @@ varying vec3 tint;
 varying float rnd;
 varying float dry;
 varying float patchy;
+varying float root;
 
 const vec3 W1 = vec3(0.62, 0.21, 0.76);
 const vec3 W2 = vec3(-0.48, 0.55, 0.68);
@@ -37,6 +38,39 @@ void vertex() {
 	vec3 origin = MODEL_MATRIX[3].xyz;
 	vec3 up = normalize(origin);
 	float sc = length(MODEL_MATRIX[1].xyz);
+	// The two grass tiles in build_flora.py stand on wide straight edges.
+	// Pull their feet together and below the soil on uneven ground. Keep
+	// separate tips and round the normals out from the centre of the tuft.
+	root = 0.0;
+	int tile = int(UV.x * 4.0) + int(UV.y * 4.0) * 4;
+	if (tile == 5 || tile == 15) {
+		vec3 radial = VERTEX - origin;
+		radial -= up * dot(radial, up);
+		root = 1.0 - step(0.01, vc.r);
+		float rim = smoothstep(0.55, 0.89, length(radial) / max(length(MODEL_MATRIX[0].xyz), 0.001));
+		VERTEX -= radial * mix(0.07 + 0.30 * rim, 0.69, root) + up * root * min(0.064, sc * 0.17);
+		VERTEX += up * (((vc.b - 0.5) * 0.19 + rim * 0.12) * sc * (1.0 - root));
+		NORMAL = normalize(NORMAL + radial * 0.43);
+	} else if (tile == 4) {
+		// The fern's six tips sat edge-on at walking height. Roll each
+		// leaf and vary its pitch with its direction in the prevailing wind.
+		// Fronds in street grates use sway weights below 0.02.
+		if (vc.r > 0.08) {
+			float tip = step(0.3, vc.r);
+			float pitch = dot(NORMAL - up * dot(NORMAL, up), W1);
+			float rise = 0.22 * tip + (0.31 + 0.52 * tip) * pitch + (vc.b - 0.5) * 0.06;
+			float roll = (UV.x - 0.125) * (0.46 + 0.64 * rnd);
+			VERTEX += up * sc * (rise + roll);
+			UV.y -= 0.034 * (1.0 - tip);
+			root = 0.42 * (1.0 - tip);
+		} else if (vc.g > 0.4 && vc.r < 0.01) {
+			root = 0.85;
+		}
+	} else if (tile == 12) {
+		// The weed's two overlapping rosettes surround a pair of stems.
+		// Keep the lower leaves dark and let the upper leaves catch light.
+		root = mix(0.87, 0.56, step(0.01, vc.r));
+	}
 	vec3 wd = normalize(W1 - up * dot(W1, up));
 	vec3 cross_w = cross(up, wd);
 	// gust bands, 100-200 m apart, rolling downwind; a slower swell bends their front
@@ -105,11 +139,16 @@ void fragment() {
 	float ll = dot(col, vec3(0.3, 0.55, 0.15));
 	col = mix(col, mix(vec3(ll), col, 0.55) * vec3(0.95, 1.0, 1.14), lf * (1.0 - white));
 	col *= mix(mix(0.5, 0.36, leaf), 1.0, vc.g);
+	// Self-shade the roots across the whole clump, including the shaded
+	// side where the light function wraps sun through the blades.
+	float foot = smoothstep(0.27, 1.0, root);
+	col *= 1.0 - 0.36 * foot;
+	AO = 1.0 - 0.45 * foot;
 	// leaves are painted at their true (dark) reflectance; the game's ground is graded brighter
 	// petals are paper-white at most: at 0.92 a blossom crown glowed under the moon
 	ALBEDO = min(col * mix(mix(gain, leaf_gain, leaf), 0.72, white) * lush, vec3(0.7));
 	ROUGHNESS = mix(0.9, 0.62, leaf);
-	SPECULAR = mix(0.1, 0.28, leaf);
+	SPECULAR = mix(0.1, 0.28, leaf) * (1.0 - 0.59 * foot);
 }
 
 void light() {

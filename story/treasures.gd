@@ -132,7 +132,7 @@ static func cds(pid: String) -> Array[Dictionary]:
 	var i: int = 0
 	for s: Dictionary in Tunes.songs():
 		var sid: String = str(s["id"])
-		if str(s.get("unlock", "cd")) != "cd" or Tunes.found_on(sid) != pid or sid == first or not Tunes.has_file(sid):
+		if s.has("secret") or str(s.get("unlock", "cd")) != "cd" or Tunes.found_on(sid) != pid or sid == first or not Tunes.has_file(sid):
 			continue
 		out.append({"id": "cd:" + sid, "cd": sid, "kind": "cd", "reveal": "clean", "site": int(sites[i]),
 			"name": Tunes.title(sid)})
@@ -166,6 +166,8 @@ static func is_kept(id: String) -> bool:
 
 func setup() -> void:
 	planet = _planet_id()
+	if planet == "verdance" and hub_index == 0 and world and (Museum.built() or DevHooks.has("museum-built")):
+		Museum.attach.call_deferred(world)
 	var here: Array[Dictionary] = []  # every find of this base, kept or not: the plan must not move
 	for d: Dictionary in list(planet) + cds(planet):
 		if int(d.get("site", -1)) == hub_index:
@@ -310,6 +312,8 @@ func _prompt(e: Dictionary) -> String:
 
 
 func _shown(e: Dictionary) -> bool:
+	if e["def"].has("cd") and not Tunes.first_cd_found():
+		return false
 	if str(e["def"].get("reveal", "open")) != "clean":
 		return true
 	var f: HexField = world.field
@@ -459,7 +463,7 @@ func _kept(e: Dictionary) -> void:
 	print("[treasures] kept %s (%d / %d on %s)" % [id, found_on(planet), total_on(planet), planet])
 	if not Audio.has_sound("find"):
 		Audio.play("chime", 0.9, -10.0)
-	EventBus.toast.emit(tr("Found: %s. Kept in Pause > Keepsakes > Treasures.") % tr(str(d.get("name", id))), "story")
+	EventBus.toast.emit(tr("New for your Collection: %s. See it in the Codex ({open_codex}).") % tr(str(d.get("name", id))), "story")
 	if set_done(planet):
 		_open_set_letter.call_deferred()
 
@@ -470,7 +474,7 @@ func _kept_cd(song_id: String) -> void:
 	print("[treasures] CD kept: %s" % song_id)
 	if not Audio.has_sound("cd_case"):
 		Audio.play("chime", 1.05, -10.0)
-	EventBus.toast.emit(tr("New CD: %s. Press %s to play it any time.") % [tr(Tunes.title(song_id)), Settings.glyph(TunesPicker.ACTION)], "story")
+	EventBus.toast.emit(Tunes.discovery_text(song_id), "story")
 
 
 ## One sound, or the older one where this build does not have it yet.

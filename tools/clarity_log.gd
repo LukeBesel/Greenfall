@@ -12,12 +12,15 @@ extends Node
 ##   nothing    a card, and nothing in the world to act on for NOTHING_S (no beam, no outlined hex,
 ##              no checklist step, no prompt, no line on the card that says what to do)
 ##   two        two guides drawn at once for TWO_S (two beams, a beam and the amber marker, a beam
-##              and a far base's landmark light)
+##              and a far base's landmark light, a beam and a world event's diamond or edge arrow)
 ##   cards      two cards saying what to do at once (the goal card and a far base's own card)
 ##   mismatch   the beam is not where the card's step sends Lumi for MISMATCH_S (missing, extra, elsewhere)
 ##   reach      the beam stands where Lumi cannot walk
 ##   late       after a load: the card and its guide took more than LOAD_S to show
 ##   burst      BURST_AT messages started on the message bar inside BURST_WINDOW_S
+##   locked     the card asks to save up for an upgrade or robot that can't be bought yet (GF-182)
+##   lines      two messages readable at once for TWO_S (GF-151: bar, notification rows, dock strip, nudge, floating reward text)
+##   where      neither the hex % nor the base name on screen for WHERE_S (GF-166; not during a line)
 ## --clarity-quit-at-far: the run ends (with its verdict) when Lumi first lands at a far base.
 ## --clarity-strict: the run exits 1 when any fault was written (tools/check_guide.sh).
 ## --clarity-load-quit: a run that loaded a save ends 3 game seconds after the "late" verdict.
@@ -29,6 +32,8 @@ var world: Node
 var _t: float = 0.0
 var _last_card: String = ""
 var _last_prompt: String = ""
+var _last_departure := ""
+var _departure_s := -1.0
 var _empty_since: float = -1.0
 var _worst_empty: float = 0.0
 var _cards: int = 0
@@ -57,10 +62,20 @@ const MISMATCH_S: float = 4.0
 const MISMATCH_M: float = 10.0  # the beam stands on open ground by its place (TargetReach.beacon_point)
 const LOAD_S: float = 3.0
 const REACH_EVERY_S: float = 5.0
+# Each Continue or flight installs a fresh local log. Strict runs
+# have a single process, so a landing must not erase earlier faults.
+static var run_faults: int = 0
 var _faults: Dictionary = {}  # kind -> count
 var _bar_starts: int = 0
+var _cradle_starts := 0
 var _last_guides: String = "-"
 var _two_t: float = 0.0
+var _where_t: float = 0.0
+var _lines_t: float = 0.0
+var _lines_said: bool = false
+var _where_said: bool = false
+## [todo-hud] how long the HUD may go without the hex % or the base name (GF-166) before a "where" fault
+const WHERE_S: float = 10.0
 var _cards_t: float = 0.0
 var _cards_said: bool = false
 var _two_said: bool = false
@@ -171,6 +186,40 @@ func _say(s: String) -> void:
 	print("[clarity] %5.1f min  %s" % [_minutes(), s.replace("\n", " / ")])
 
 
+## Opt-in playtest splits. Keep the card ID stable while numbers change.
+## Compare Lumi's own pickups with crew production. Sales at the depot
+## can include robot deliveries. A long interval is for review, never a fault.
+func departure_sample() -> String:
+	if Homeward.current_planet() != 0 or Homeward.world_of(1) >= 0 or OnePlanet.on():
+		return ""
+	var ob := world.get("objectives") as Objectives if world else null
+	var task := str(ob.current().get("id", "-")) if ob else "-"
+	var installed := Homeward.drive() >= 5
+	var funded := not installed and Homeward.cost_ok(Homeward.drive_def(5).cost)
+	var phase := "saving"
+	if installed:
+		if world and world.get("launching") == true:
+			phase = "boarding"
+		else:
+			phase = "installed" if not SystemMap.launch_blocker(world, 1).is_empty() else "launchable"
+	elif funded:
+		phase = "funded" if not Homeward.drive_blocker(Homeward.at_home_site(world)).is_empty() else "buyable"
+	var split := "task=%s bases=%d repairs=%d survey=%d drive=%s" % [task,
+		HubPlan.restored_main("verdance"), int(Homeward.repair_blocker().is_empty()),
+		int(Homeward.leave_ready(0)), phase]
+	var now := float(GameState.stats.get("time_played", 0.0))
+	if split == _last_departure and now >= _departure_s and now - _departure_s < 60.0:
+		return ""
+	_departure_s = now
+	_last_departure = split
+	var sites := OrbitSites.of(world)
+	var blocks := sites.sm.live_counts() if sites and sites.sm else Vector2i.ZERO
+	var activity := "walked=%.0f sales=%d robots=%d scoops=%d crew_bales=%d" % [
+		float(GameState.stats.get("distance_m", 0.0)), int(GameState.stats.get("cubes_cashed", 0)),
+		int(GameState.stats.get("robots_built", 0)), int(GameState.stats.get("junk_scooped", 0)),
+		int(GameState.stats.get("robot_bales", 0))]
+	return "departure t=%.1f %s %s blocks=%d/%d cubes=%.0f parts=%.0f" % [now, split, activity, blocks.x, blocks.y,
+		GameState.get_currency("cubes").to_float(), GameState.get_currency("parts").to_float()]
 var _bar_clock: float = 0.0
 
 
@@ -190,25 +239,30 @@ func _process(delta: float) -> void:
 	# when the game asks for it: the bar paces them, and what the player sees is what counts.
 	var sb: Subtitles = Subtitles.current
 	if sb != null and is_instance_valid(sb):
+		if _cradle_starts < sb.cradle_starts:
+			_cradle_starts = sb.cradle_starts
+			_say("Cradle %d (%s): %s" % [_cradle_starts, sb._cur.get("speaker", ""), sb.current_text()])
 		while _bar_starts < sb.starts_total:
 			_bar_starts += 1
+			if _bar_starts == sb.starts_total:
+				_say("bar %d (%s): %s" % [_bar_starts, sb._cur.get("speaker", ""), sb.current_text()])
 			_message()
 	if DevHooks.has("clarity-quit-at-far") and not _summed:  # New Game to the first far base, then the verdict
 		var os_: OrbitSites = OrbitSites.of(world)
 		if os_ and os_.purpose and os_.purpose.site > 0:
 			_say("arrived at a far base (site %d): the run ends here" % os_.purpose.site)
 			_summary()
-			get_tree().quit(1 if DevHooks.has("clarity-strict") and fault_count() > 0 else 0)
+			get_tree().quit(1 if DevHooks.has("clarity-strict") and run_faults > 0 else 0)
 			return
 	if _load_done and DevHooks.has("clarity-load-quit") and not _summed:
 		_load_quit_t += delta
 		if _load_quit_t >= 3.0:
 			_summary()
-			get_tree().quit(1 if DevHooks.has("clarity-strict") and fault_count() > 0 else 0)
+			get_tree().quit(1 if DevHooks.has("clarity-strict") and run_faults > 0 else 0)
 			return
 	if _quit_at > 0.0 and float(DevHooks.get("_elapsed")) >= _quit_at and not _summed:
 		_summary()
-		if DevHooks.has("clarity-strict") and fault_count() > 0:
+		if DevHooks.has("clarity-strict") and run_faults > 0:
 			get_tree().quit(1)
 			return
 	if not _nudge_hooked and world.get("objectives") is Objectives:
@@ -221,15 +275,20 @@ func _process(delta: float) -> void:
 		var ob: Variant = world.get("objectives")
 		if ob is Objectives:
 			_obj_hooked = true
+			# Wait for the card to confirm whether it took the survey receipt.
 			(ob as Objectives).completed.connect(func(_i: int) -> void:
 				if (ob as Objectives).last_notice != "":
 					_toasts += 1
-					_say("toast(goal): " + (ob as Objectives).last_notice))
+					_say("toast(goal): " + (ob as Objectives).last_notice), CONNECT_DEFERRED)
 	_t -= delta / maxf(Engine.time_scale, 0.001)
 	if _t > 0.0:
 		return
 	_t = POLL_S
+	var entry := departure_sample()
+	if not entry.is_empty():
+		_say(entry)
 	var card: String = card_text(world, false)
+	_cadence(card)
 	if card != _last_card:
 		_last_card = card
 		_cards += 1
@@ -285,7 +344,7 @@ func _bar_toast() -> void:
 	if s == null or not is_instance_valid(s):
 		return
 	var cur: Dictionary = s.get("_cur")
-	var text: String = str(cur.get("text", "")) if str(cur.get("speaker", "")).begins_with("toast:") else ""
+	var text: String = str(cur.get("notice", cur.get("text", ""))) if str(cur.get("speaker", "")).begins_with("toast:") else ""
 	if text == _last_bar:
 		return
 	_last_bar = text
@@ -329,6 +388,7 @@ func _lost_check(now: float, card: String, beam: String, prompt: String) -> void
 
 
 func _fault(kind: String, text: String) -> void:
+	run_faults += 1
 	_faults[kind] = int(_faults.get(kind, 0)) + 1
 	_say("FAULT(%s): %s" % [kind, text])
 
@@ -344,11 +404,15 @@ func fault_count() -> int:
 ## TutorialMarker. (The outlined hex is the ground the card's step is about, not a pointer.)
 static func guides(tree: SceneTree, w: Node = null) -> PackedStringArray:
 	var out: PackedStringArray = []
-	for wp: Waypoint in Waypoint.showing():
-		out.append("beam + trail" if wp.trail_shown() else "beam")
+	for _wp: Waypoint in Waypoint.showing():
+		out.append("beam")
 	for n: Node in tree.get_nodes_in_group("guide_3d"):
 		if n is TutorialMarker and (n as TutorialMarker).shown_alpha() > 0.2:
 			out.append("marker")
+	# [todo-hud] a world event's diamond or edge arrow (ui/event_hud.gd) is a destination too
+	var ev: WorldEvents = w.get("events") as WorldEvents if w else null
+	if ev and is_instance_valid(ev.hud) and ev.hud.marker_kind != "" and ev.hud.marker_alpha > 0.2:
+		out.append("event " + ev.hud.marker_kind)
 	# a far base's gold light over its woken landmark is a beam to the eye (planet/sites/hub_purpose.gd)
 	var os_: OrbitSites = OrbitSites.of(w) if w else null
 	for nm: String in ["_beacon", "_mark"]:  # woken: a gold light; not yet: a mark over the landmark
@@ -375,6 +439,10 @@ static func cards(w: Node) -> PackedStringArray:
 ## Command view (the beam is hidden there on purpose).
 func _guide_off() -> bool:
 	var hud: Variant = world.get("hud")
+	# A landing title hides both the job card and Waypoint while the
+	# wallet's layer remains visible. Judge the target once they return.
+	if hud is HUD and (hud as HUD).all_held():
+		return true
 	if hud is CanvasLayer and not (hud as CanvasLayer).visible:
 		return true
 	if world.has_method("any_modal_open") and bool(world.call("any_modal_open")):
@@ -403,6 +471,25 @@ func _watch_guide(delta: float) -> void:
 	elif _two_t >= TWO_S and not _two_said:
 		_two_said = true
 		_fault("two", "%d guides at once for %.1f s: %s (card: %s)" % [gs.size(), TWO_S, ", ".join(gs), card_text(world, false)])
+	_locked_check(ob, delta)
+	# [todo-hud] GF-166: the hex % or the base name on screen (not during a radio line, a title or a screen)
+	var hud: HUD = world.get("hud") as HUD
+	var where: String = hud.where_shown() if hud else "?"
+	var quiet: bool = off or Hotbar.radio_active() or (Subtitles.current != null and is_instance_valid(Subtitles.current) and Subtitles.current.current_text() != "")
+	_where_t = _where_t + delta if where == "" and not quiet else 0.0
+	if _where_t < WHERE_S:
+		_where_said = false
+	elif not _where_said:
+		_where_said = true
+		_fault("where", "neither the hex %% nor the base name on screen for %d s (card: %s) [%s]" % [int(WHERE_S), card_text(world, false), hud.where_debug() if hud else ""])
+	# [todo-hud] GF-151: one message line at a time
+	var ms: PackedStringArray = hud.messages_shown() if hud and not off else PackedStringArray()
+	_lines_t = _lines_t + delta if ms.size() > 1 else 0.0
+	if ms.size() <= 1:
+		_lines_said = false
+	elif _lines_t >= TWO_S and not _lines_said:
+		_lines_said = true
+		_fault("lines", "%d messages at once for %.1f s: %s" % [ms.size(), TWO_S, " | ".join(ms)])
 	# two cards at once
 	var cs: PackedStringArray = PackedStringArray() if off else cards(world)
 	_cards_t = _cards_t + delta if cs.size() > 1 else 0.0
@@ -502,6 +589,9 @@ static func card_text(w: Node, with_count: bool = true) -> String:
 		parts.append(rd[0])
 		if wl and wl.visible and wl.text != "":
 			parts.append(wl.text)
+		elif oc._reward_row.visible and rd[1] != "":
+			# A compact price or payment can outlive the directions above it.
+			parts.append(rd[1].rsplit("\n", true, 1)[-1])
 		if rd[2] != "":
 			parts.append("> " + rd[2])
 		if with_count and rd[3] != "":
@@ -566,10 +656,85 @@ static func beam_text(w: Node) -> String:
 	return "(%.0f, %.0f, %.0f)" % [pos.x, pos.y, pos.z]
 
 
+## [todo-guide] GF-168: "something new every 5-20 minutes, never a stretch over 10-15 minutes with
+## no goal". A new goal is a new card title (progress on the same card is not). The summary names the
+## longest stretch on one title; a stretch over QUIET_S writes a "QUIET" line (a warning, not a fault:
+## the autoplayer is no first-time player, read it with the run's time scale in mind).
+const QUIET_S: float = 15.0 * 60.0
+var _title: String = ""
+var _title_since: float = 0.0
+var _longest_title: float = 0.0
+var _longest_what: String = ""
+var _quiet_said: bool = false
+var _titles: int = 0
+
+
+## [todo-guide] GF-182: "Nothing asks you to save up for, or use, something that isn't unlocked
+## yet." A card that shows a price (the chips, Objectives.step_price) for an upgrade the workbench
+## does not sell yet, or for a robot whose plans are not in, writes FAULT(locked) after LOCKED_S.
+const LOCKED_S: float = 4.0
+var _locked_t: float = 0.0
+var _locked_said: bool = false
+
+
+static func locked_buy(ob: Objectives) -> String:
+	var def: Dictionary = ob.current()
+	if def.is_empty() or ob.step_price().is_empty():
+		return ""
+	var key: String = str(def.get("key", ""))
+	var wf: String = str(def.get("wait_flag", ""))
+	if wf != "" and not GameState.flags.get(wf, false):
+		return ""  # the card says it waits for the plans (its hint), not a price to save for
+	if def.has("_haul_price") and not Research.robot_unlocked("haulbug"):
+		return "Haul Bug (plans not in)"
+	match str(def.get("type", "")):
+		"upgrade":
+			if Economy.upgrade_defs.has(key) and not Economy.is_unlocked(key):
+				return "upgrade %s (not sold yet)" % key
+		"robot":
+			if key != "any" and not Research.robot_unlocked(key):
+				return "robot %s (plans not in)" % key
+	return ""
+
+
+func _locked_check(ob: Objectives, delta: float) -> void:
+	var what: String = locked_buy(ob)
+	_locked_t = _locked_t + delta if what != "" else 0.0
+	if what == "":
+		_locked_said = false
+	elif _locked_t >= LOCKED_S and not _locked_said:
+		_locked_said = true
+		_fault("locked", "the card asks to save for %s (card: %s)" % [what, card_text(world, false)])
+
+
+func _cadence(card: String) -> void:
+	var now: float = _minutes() * 60.0
+	var title: String = card.get_slice(" | ", 0)
+	if title.is_empty():
+		return  # between two steps the card hides for a moment: not a new goal
+	if title != _title:
+		_title = title
+		_title_since = now
+		_titles += 1
+		_quiet_said = false
+		return
+	var held: float = now - _title_since
+	if held > _longest_title:
+		_longest_title = held
+		_longest_what = title
+	if held >= QUIET_S and not _quiet_said:
+		_quiet_said = true
+		_say("QUIET: the card has said \"%s\" for %.0f min" % [title, held / 60.0])
+
+
 func _summary() -> void:
 	if _summed:
 		return
 	_summed = true
+	_say("cadence: %d goals in %.1f min (one every %.1f min), longest on one goal %.1f min (%s)" % [
+		_titles, _minutes(), _minutes() / maxf(float(_titles), 1.0), _longest_title / 60.0, _longest_what])
+	if run_faults > fault_count():
+		_say("route: %d total guide faults across scenes" % run_faults)
 	var fk: Array = _faults.keys()
 	fk.sort()
 	var fl: PackedStringArray = []

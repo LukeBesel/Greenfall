@@ -3,25 +3,21 @@ extends GutTest
 ## says why Lumi picks up junk (#18), the bale how-to names the key (#21).
 
 
-func test_beam_and_ring_follow_the_local_up() -> void:
-	for up: Vector3 in [Vector3(0.7, 0.16, -0.68).normalized(), Vector3.UP, Vector3(0, -1, 0), Vector3.FORWARD]:
-		var b: Basis = Waypoint._up_basis(up)
-		assert_almost_eq(b.y.dot(up), 1.0, 0.001, "ring lies flat on the local ground")
-		assert_gt(b.determinant(), 0.0, "not mirrored")
+func test_the_badge_stands_above_the_bench() -> void:
+	assert_gt(Waypoint.Badge.LIFT_M, 2.0)
+	assert_lt(Waypoint.Badge.LIFT_M, 4.0)
 
 
-func test_beam_is_a_tall_sky_beam() -> void:
-	var w := Waypoint.new()
-	add_child_autofree(w)
-	assert_gte(Waypoint.BEAM_H, 40.0)
-	assert_almost_eq(((w._beam.mesh as QuadMesh).size.y), Waypoint.BEAM_H, 0.01)
-	assert_gt(Waypoint.RING_R, 1.5, "a ring you can see around the target")
+func test_tutorial_and_objectives_share_the_same_locator() -> void:
+	assert_eq(TutorialMarker.Badge, Waypoint.Badge)
+	assert_eq(TutorialMarker.HEIGHTS["bench"], Waypoint.Badge.LIFT_M)
 
 
 func test_brief_says_why() -> void:
 	var lines: Array = Intro.brief_lines()
 	var all: String = " ".join(lines).to_lower()
-	assert_true((all.contains("junk") or all.contains("trash")) and all.contains("parts") and all.contains("signal tower"), "pick up junk, find parts, build the tower")
+	# [GF-032] The brief names the chain: trash into cubes at the bin, cubes into robots and the tower.
+	assert_true((all.contains("junk") or all.contains("trash")) and all.contains("cubes") and all.contains("signal tower"), "trash into cubes, cubes build the tower")
 	assert_true(all.contains("[glitch]"), "WREN still breaks up")
 
 

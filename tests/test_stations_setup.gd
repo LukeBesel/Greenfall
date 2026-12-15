@@ -112,7 +112,7 @@ func test_an_unbuilt_locker_is_not_a_wall() -> void:
 	var lk := LockerCabinet.new()
 	w.add_child(lk)
 	lk.setup(w)
-	await wait_frames(2)
+	await wait_physics_frames(2)
 	var shapes: Array[Node] = lk.find_children("*", "CollisionShape3D", true, false)
 	assert_gt(shapes.size(), 0, "the Locker has a collider")
 	if not LockerCabinet.is_built():
@@ -120,7 +120,7 @@ func test_an_unbuilt_locker_is_not_a_wall() -> void:
 		for c: Node in shapes:
 			assert_true((c as CollisionShape3D).disabled, "not built: nothing to walk into")
 	lk._show(true)
-	await wait_frames(2)
+	await wait_physics_frames(2)
 	for c: Node in shapes:
 		assert_false((c as CollisionShape3D).disabled, "built: it is solid")
 	GameState.world = had

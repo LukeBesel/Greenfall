@@ -35,9 +35,6 @@ const MAX_LOOKS: int = 5
 const VERSION: int = 1
 const COLOR_SLOTS: Array[String] = ["paint", "trim", "accent", "side", "eyes", "glow", "hover", "laser"]
 const PART_SLOTS: Array[String] = ["pattern", "eye_shape", "head", "chest", "shoulders", "held", "companion"]
-## Native (PatchModel) eye looks; any other shape is drawn by the overlay (art/shaders/lumi_eyes).
-const NATIVE_EYES: Array[String] = ["crescent", "happy"]
-const OVERLAY_SHAPES: Dictionary = {"round": 1, "bar": 2, "heart": 3}
 ## Owner: locked designs and parts are never shown, only "???" and a hint of how to unlock them.
 const LOCKED_NAME: String = "???"
 
@@ -352,20 +349,52 @@ static func key_of(slot: String, id: String) -> String:
 	return id if slot == "" else "%s:%s" % [slot, id]
 
 
+## Remember non-purchase awards before the source counters reset on another
+## world. A design brings its own parts and paid items keep their own receipts.
+static func remember_earned() -> void:
+	if dev_all or not LockerCabinet.owned():
+		return
+	var earned: Array = GameState.flags.get("style_earned", [])
+	for slot: String in PART_SLOTS + ["swatch"]:
+		var choices := swatches() if slot == "swatch" else options(slot)
+		for item: Dictionary in choices:
+			var unlock: Dictionary = item.get("unlock", {})
+			if unlock.is_empty() or unlock.has("design") or unlock.has("cost"):
+				continue
+			var key := key_of(slot, str(item["id"]))
+			if key in earned:
+				continue
+			# Remember a discovery even if the second goal is completed on another world.
+			for c: Dictionary in unlock.get("all", []):
+				Designs.remember_condition(c)
+			if unlock_met(unlock, key):
+				earned.append(key)
+	GameState.flags["style_earned"] = earned
+
+
 static func unlock_met(u: Dictionary, key: String = "") -> bool:
 	if u.is_empty() or dev_all:
 		return true
+	if key != "" and key in GameState.flags.get("style_earned", []):
+		return true
 	if u.has("design"):
 		return Designs.is_unlocked(str(u["design"]))
+	if u.has("cost"):
+		return key != "" and key in bought()
+	if not LockerCabinet.owned():
+		return false
 	if u.has("lumi_level"):
 		return LumiLevel.level() >= int(u["lumi_level"])
 	if u.has("achievement"):
 		return Achievements.is_unlocked(str(u["achievement"]))
+	if u.has("all"):
+		for c: Dictionary in u["all"]:
+			if Designs.cond_value(c) < float(c.get("target", 1.0)):
+				return false
+		return not u["all"].is_empty()
 	if u.has("cond"):
 		var c: Dictionary = u["cond"]
 		return Designs.cond_value(c) >= float(c.get("target", 1.0)) - 0.000001
-	if u.has("cost"):
-		return key != "" and key in bought()
 	return false
 
 
@@ -379,6 +408,11 @@ static func unlock_progress(u: Dictionary, key: String = "") -> float:
 		return clampf(float(LumiLevel.level()) / maxf(float(u["lumi_level"]), 1.0), 0.0, 1.0)
 	if u.has("achievement"):
 		return Achievements.progress(str(u["achievement"]))
+	if u.has("all"):
+		var sum := 0.0
+		for c: Dictionary in u["all"]:
+			sum += clampf(Designs.cond_value(c) / maxf(float(c.get("target", 1.0)), 0.0001), 0.0, 1.0)
+		return sum / maxi(1, u["all"].size())
 	if u.has("cond"):
 		var c: Dictionary = u["cond"]
 		return clampf(Designs.cond_value(c) / maxf(float(c.get("target", 1.0)), 0.0001), 0.0, 1.0)
@@ -396,14 +430,13 @@ static func unlock_text(u: Dictionary) -> String:
 	if u.is_empty():
 		return ""
 	if u.has("design"):
-		var dn: String = TranslationServer.translate(str(Designs.def(str(u["design"])).get("name", u["design"])))
-		return TranslationServer.translate("Unlock the %s design") % dn
+		return Designs.unlock_text(str(u["design"]))  # don't reveal a locked design by name
 	if u.has("lumi_level"):
 		return TranslationServer.translate("Reach Lumi Level %d") % int(u["lumi_level"])
 	if u.has("achievement"):
 		var an: String = TranslationServer.translate(str(Achievements.def(str(u["achievement"])).get("name", u["achievement"])))
 		return TranslationServer.translate("Achievement: %s") % an
-	if u.has("cond"):
+	if u.has("cond") or u.has("all"):
 		return TranslationServer.translate(str(u.get("text", "")))
 	if u.has("cost"):
 		return TranslationServer.translate("Buy for %s") % Currencies.cost_text(u["cost"])
@@ -427,6 +460,8 @@ static func advanced_unlocked() -> bool:
 
 ## Pay a cost unlock once. `slot` = "swatch", a part slot, or "" for the advanced picker.
 static func buy(slot: String, id: String) -> bool:
+	if not LockerCabinet.owned():
+		return false
 	var u: Dictionary
 	if slot == "":
 		u = (data().get("advanced", {}) as Dictionary).get("unlock", {})
@@ -546,6 +581,7 @@ static func variant_dict(style: Dictionary, base: Dictionary = {}) -> Dictionary
 	v["metal"] = float(s["metal"])
 	v["moss"] = 0.6 if s["pattern"] == "moss" else 0.0
 	v["stripes"] = 1.0 if s["pattern"] == "stripes" else 0.0
+	v["eyes"] = s["eye_shape"]  # one visor pass for every shape, including custom looks
 	v["happy"] = 1.0 if s["eye_shape"] == "happy" else 0.5
 	var ic: String = str(s["chest"])
 	v["icon"] = ic if ic in ["recycle", "leaf", "cross"] else "recycle"

@@ -1,18 +1,19 @@
 class_name EdgeArrow
 extends Control
-## [onboard2] A filled arrowhead on the screen edge pointing at an off-screen waypoint
-## (story/waypoint.gd). No text: the owner wants clean views.
-## [guide] It was 18 design px long (about 8 px on a 960x540 screen): with the rocket behind the
-## camera it was the only thing pointing and nobody saw it. Now about 40 design px (30 px at
-## 960x540), the guide's colour with a soft dark rim, and one slow swell when it appears; then still.
+## The same amber diamond as the world marker with a slim direction cue.
+## Its footprint leaves room for the HUD when the goal is off screen.
 
-var color := Color(0.74, 0.48, 1.0)
+var color := FxPalette.GUIDE:
+	set(value):
+		if value != color:
+			color = value
+			queue_redraw()
 const SIZE: float = 24.0        ## centre to tip
 const BACK: float = 16.0        ## centre to the back edge
 const HALF_W: float = 17.0
 const RIM: float = 3.0
 const PULSE_S: float = 1.2      ## the swell on appearing (real seconds)
-const PULSE_GROW: float = 0.3
+const PULSE_GROW: float = 0.12
 
 var _appear_ms: int = -1000000
 var _was_visible: bool = false
@@ -29,11 +30,12 @@ func place(at: Vector2, angle: float, alpha: float) -> void:
 		_appear_ms = Time.get_ticks_msec()
 	_was_visible = true
 	position = at
-	rotation = angle
+	if not is_equal_approx(rotation, angle):
+		rotation = angle
+		queue_redraw()
 	modulate.a = alpha
 	var k: float = swell((Time.get_ticks_msec() - _appear_ms) / 1000.0, Settings.reduced_motion)
 	scale = Vector2.ONE * (1.0 + PULSE_GROW * k)
-	queue_redraw()
 
 
 func _process(_delta: float) -> void:
@@ -48,19 +50,29 @@ static func swell(since_s: float, calm: bool = false) -> float:
 	return sin(PI * since_s / PULSE_S)
 
 
-## The arrowhead's outline, pointing along +X, grown by `grow` px (the rim).
+## A chevron pointing along +X. The hollow space points at the goal diamond.
 static func outline(grow: float = 0.0) -> PackedVector2Array:
 	return PackedVector2Array([
-		Vector2(SIZE + grow * 1.6, 0),
-		Vector2(-BACK - grow, -HALF_W - grow * 1.3),
-		Vector2(-BACK * 0.45 - grow * 0.4, 0),  # a notch: an arrowhead, not a triangle
-		Vector2(-BACK - grow, HALF_W + grow * 1.3)])
+		Vector2(SIZE - 2.0 + grow * 1.3, 0),
+		Vector2(5.0 - grow, -HALF_W + 1.0 - grow),
+		Vector2(14.5 - grow * 1.2, 0),
+		Vector2(5.0 - grow, HALF_W - 1.0 + grow)])
 
 
 func _draw() -> void:
-	for half: Array in [[0, 1, 2], [0, 2, 3]]:  # two triangles: the notched shape is not convex
-		var rim: PackedVector2Array = outline(RIM)
-		draw_colored_polygon(PackedVector2Array([rim[half[0]], rim[half[1]], rim[half[2]]]), Color(0, 0, 0, 0.4))
-	for half: Array in [[0, 1, 2], [0, 2, 3]]:
-		var o: PackedVector2Array = outline()
-		draw_colored_polygon(PackedVector2Array([o[half[0]], o[half[1]], o[half[2]]]), color)
+	var ink := Color("#0b2029")
+	var light := Color("#fff5d5")
+	var arrow := outline()
+	var gleam := PackedVector2Array([arrow[1], arrow[0], arrow[3]])
+	draw_polyline(gleam, Color(color, 0.13), 7.0, true)
+	draw_colored_polygon(outline(1.35), Color(ink, 0.92))
+	draw_colored_polygon(arrow, color)
+	draw_polyline(gleam, light, 1.35, true)
+	# The needle turns. The goal retains the upright diamond on the card.
+	draw_set_transform(Vector2(-5, 0), -rotation)
+	var gem := PackedVector2Array([Vector2(-10, 0), Vector2(0, -10),
+		Vector2(10, 0), Vector2(0, 10), Vector2(-10, 0)])
+	draw_colored_polygon(gem.slice(0, 4), Color(ink, 0.42))
+	draw_polyline(gem, Color(ink, 0.76), 4.8, true)
+	draw_polyline(gem, color, 2.8, true)
+	draw_polyline(gem, light, 1.15, true)

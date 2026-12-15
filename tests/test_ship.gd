@@ -114,6 +114,33 @@ func test_ark_keeps_its_api() -> void:
 	assert_gt(ark.dome_world().y, 5.0)
 
 
+func test_docked_pods_share_fixed_meshes_and_release_one_at_a_time() -> void:
+	var ark := CradleShip.new()
+	add_child_autofree(ark)
+	var first := ark._pods[0].get_child(0)
+	var body := (first.get_node("Body") as MeshInstance3D).mesh
+	var paint := body.surface_get_material(0) as ShaderMaterial
+	ark.release_pod(2)
+	assert_eq(ark._pods.size(), 6)
+	for i: int in ark._pods.size():
+		var pod := ark._pods[i].get_child(0) as Node3D
+		assert_same((pod.get_node("Body") as MeshInstance3D).mesh, body)
+		assert_eq(pod.visible, i != 2)
+		assert_false(pod.has_meta("kit") or pod.has_meta("paints"))
+		assert_null(pod.get_node_or_null("Spill"))
+		assert_true(ark.pod_xform(i).origin.distance_to(ark.pod_world(i)) < 2.0)
+	ark.release_pod(2, false)
+	assert_true((ark._pods[2].get_child(0) as Node3D).visible)
+
+	var loose := EscapePod.build()
+	add_child_autofree(loose)
+	var live := (loose.get_node("Body") as MeshInstance3D).mesh.surface_get_material(0) as ShaderMaterial
+	assert_not_same(live, paint)
+	EscapePod.set_condition(loose, 0)
+	assert_almost_eq(float(live.get_shader_parameter("heat")), 0.9, 0.001)
+	assert_almost_eq(float(paint.get_shader_parameter("heat")), 0.06, 0.001, "the other pods stay clean")
+
+
 func test_no_floating_3d_text() -> void:
 	# [ship2] Owner: no text over 3D. The pad (and its level 4 hologram) carry no Label3D captions.
 	for holo: bool in [false, true]:

@@ -50,12 +50,58 @@ func test_baler_is_an_upgrade() -> void:
 	assert_false(Pace.dump_allowed(), "after the Baler, junk goes into bales")
 
 
-func test_dump_pays_less_than_a_bale() -> void:
-	var contents: Dictionary = {"metal": 5.0, "plastic": 5.0}
-	var loose: float = Pace.dump_value(contents)
-	var bale: float = Economy.evaluate_cube(contents, 10.0, 1.0)["value"].to_float()
-	assert_gt(loose, 0.0)
-	assert_lt(loose, bale, "baling is worth unlocking")
+func test_perfect_bonus_compares_the_same_mixed_load_at_the_starting_scale() -> void:
+	var saved_world := GameState.world
+	GameState.world = {}
+	var depot := autofree(Depot.new()) as Depot
+	var contents := {"metal": 8.0, "plastic": 8.0}
+	GameState.upgrades = {"compartment_size": 1}
+	var loose := Pace.dump_value(contents)  # already includes local trade
+	GameState.upgrades[Pace.UP_BALER] = 1
+	var perfect := Economy.evaluate_cube(contents, Economy.stat("capacity"))
+	GameState.upgrades.compartment_size = 2
+	var ordinary := Economy.evaluate_cube(contents, Economy.stat("capacity"))
+	var payout: float = perfect.value.to_float() * depot.sell_factor()
+	var regular: float = ordinary.value.to_float() * depot.sell_factor()
+	assert_true(perfect.perfect)
+	assert_false(ordinary.perfect)
+	assert_almost_eq(payout, regular * 1.5, 0.0001, "the check adds half a regular bale")
+	assert_gt(payout, loose)
+	assert_gt(Currencies.have_units(payout), Currencies.have_units(regular))
+	GameState.world = saved_world
+
+
+func _sell_loose() -> float:
+	var paid: float = Pace.dump_value({"paper": 2.0})
+	GameState.add_currency("cubes", BigNum.from_float(paid))
+	return Pace._finish_dump(paid)
+
+
+func test_first_dump_covers_only_the_guided_chest_shortfall() -> void:
+	GameState.flags = {"tutorial_step": 2}
+	GameState.stats = {}
+	GameState.add_currency("cubes", BigNum.from_float(6.25))
+	var price: BigNum = Economy.upgrade_cost("compartment_size")
+	assert_almost_eq(_sell_loose(), price.to_float() - 6.25, 0.0001)
+	assert_true(GameState.can_afford("cubes", price))
+	assert_eq(GameState.stats["junk_dumps"], 1.0)
+	assert_true(GameState.spend("cubes", price))
+	var saved: Dictionary = GameState.to_dict()
+	GameState.stats = saved["stats"]
+	assert_almost_eq(_sell_loose(), Pace.dump_value({"paper": 2.0}), 0.0001)
+	assert_false(GameState.can_afford("cubes", price), "the second dump is an ordinary sale")
+
+
+func test_first_dump_never_adds_to_an_affordable_chest_or_a_finished_checklist() -> void:
+	var ordinary: float = Pace.dump_value({"paper": 2.0})
+	GameState.flags = {"tutorial_step": 2}
+	GameState.stats = {}
+	GameState.add_currency("cubes", Economy.upgrade_cost("compartment_size"))
+	assert_almost_eq(_sell_loose(), ordinary, 0.0001)
+	GameState.currencies["cubes"] = BigNum.zero()
+	GameState.stats = {}
+	GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
+	assert_almost_eq(_sell_loose(), ordinary, 0.0001)
 
 
 func test_start_is_small_and_slow() -> void:
@@ -71,10 +117,10 @@ func test_start_is_small_and_slow() -> void:
 
 
 func test_only_one_upgrade_after_two_early_bales() -> void:
-	# Two bales from a just-unlocked Baler (chest ~15, mixed, Perfect) buy about one upgrade.
+	# The starting scale pays the local trade rate on the bale's raw value.
 	GameState.upgrades = {"compartment_size": 1, Pace.UP_BALER: 1, Pace.UP_LIFT: 1}
 	var bale: float = Economy.evaluate_cube({"metal": 7.0, "plastic": 7.0}, 15.0, 1.0)["value"].to_float()
-	var budget: float = bale * 2.0
+	var budget: float = bale * Hub.trade_mult() * 2.0
 	var costs: Array[float] = []
 	for id: String in Economy.upgrade_order:
 		if Economy.upgrade_defs[id].get("tab", "") == "patch" and Economy.is_unlocked(id) and not Economy.is_maxed(id):
@@ -87,7 +133,7 @@ func test_only_one_upgrade_after_two_early_bales() -> void:
 			break
 		spent += c
 		n += 1
-	assert_lte(n, 1, "two bales (%.0f cubes) buy at most one upgrade, cheapest %s" % [budget, str(costs.slice(0, 3))])
+	assert_eq(n, 1, "two bales (%.0f cubes) buy one upgrade, cheapest %s" % [budget, str(costs.slice(0, 3))])
 
 
 func test_automation_waits_for_the_base() -> void:

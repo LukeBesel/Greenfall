@@ -45,8 +45,43 @@ func test_list_detail_rows_categories_and_locked_rows() -> void:
 	ld.set_category("b")
 	assert_eq(ld._rows.size(), 2)
 	var parts: Array = (ld._rows["l0"] as Button).get_meta("parts")
-	assert_eq((parts[1] as Label).text, "Secret", "[v3clear] locked rows keep their name (the detail says what unlocks them)")
+	assert_eq((parts[1] as Label).text, "?", "[GF-156] a locked row is a \"?\" in the list (owner's reference)")
+	assert_eq(ld._d_name.text, "Secret", "selected, the detail still names it and says what unlocks it")
 	assert_false(ld._d_btn.visible, "no action on a locked row")
+	await get_tree().process_frame  # the previous category's controls are queued for deletion
+
+
+func test_two_currency_rocket_row_recovers_gaps_on_a_wider_display() -> void:
+	var ld := ListDetail.new()
+	ld.modules = true
+	ld.categories = [["a", "Rocket"]]
+	var data: Array = _rows(1, 0)
+	data[0]["name"] = "[Mķ ÎÎ Ĝļîðé ~]"
+	data[0]["price"] = {"cubes": 1200000.0, "parts": 300.0}
+	ld.provider = func() -> Array: return data
+	add_child_autofree(ld)
+	var button: Button = ld._rows["r0"]
+	var parts: Array = button.get_meta("parts")
+	var row: HBoxContainer = button.get_child(0)
+	var nm: Label = parts[1]
+	var pips: Control = parts[2]
+	var tag: Control = parts[3]
+	# Give the real list item exactly 65 px for its name with the original
+	# 10 px gaps, as reported by the 720p, 125% layout audit.
+	button.reparent(self)
+	var occupied := (parts[0] as Control).get_combined_minimum_size().x + pips.get_combined_minimum_size().x + tag.get_combined_minimum_size().x
+	for extra: float in [0.0, 190.0, 0.0]:
+		button.size.x = occupied + 65.0 + 30.0 + 18.0 + extra
+		await wait_process_frames(4)
+		var text_w := nm.get_theme_font("font").get_string_size(nm.text, HORIZONTAL_ALIGNMENT_LEFT, -1, nm.get_theme_font_size("font_size")).x
+		assert_lte(text_w, nm.size.x)
+		assert_gte(nm.get_theme_font_size("font_size"), ListDetail.NAME_MIN_PX)
+		assert_eq(row.get_theme_constant("separation"), 4 if extra == 0.0 else 10)
+		assert_lte(nm.position.x + nm.size.x, pips.position.x)
+		assert_lte(pips.position.x + pips.size.x, tag.position.x)
+		assert_lte(tag.position.x + tag.size.x, row.size.x)
+		assert_gte(tag.size.x, 78.0)
+	button.queue_free()
 
 
 func test_upgrades_show_few_rows_per_category() -> void:
@@ -134,12 +169,14 @@ func test_owned_type_not_masked() -> void:
 ## it survives a save.
 func test_type_design_reaches_new_bots_and_saves() -> void:
 	Research.grant("salvage_logic")
+	YardBuilds.mark_built("locker")
+	GameState.flags["skins_unlocked"] = ["aurora", "sprout"]
 	var f := Fleet.new()
 	add_child_autofree(f)
 	var a: Robot = f.spawn("scoopie", 0, Vector3.ZERO, 0.0, "Old-01")
 	RobotBuilder.add_part("treads")
 	assert_eq(RobotDesign.set_part(f, "scoopie", "mobility", "treads"), "")
-	RobotDesign.set_field(f, "scoopie", "glow", "mint")
+	assert_true(RobotDesign.set_field(f, "scoopie", "glow", "mint"))
 	assert_eq(str(a.build.get("mobility", "")), "treads", "an existing scoopie wears it")
 	var b: Robot = f.spawn("scoopie", 0, Vector3(2, 0, 0), 0.0, "New-02")
 	assert_eq(str(b.build.get("mobility", "")), "treads", "a newly built scoopie picks up its type's design")
@@ -153,9 +190,11 @@ func test_type_design_reaches_new_bots_and_saves() -> void:
 	GameState.from_dict(saved)
 	assert_eq(str(RobotDesign.parts("scoopie").get("mobility", "")), "treads", "the design survives save / load")
 	assert_eq(str(RobotDesign.of("scoopie").get("glow", "")), "mint")
+	await get_tree().process_frame  # let the old rigs from the two wardrobe changes leave the tree
 
 
 func test_ship_style_unlocks_and_wear() -> void:
+	GameState.flags["locker_owned"] = true
 	var paints: Array = ShipStyle.items("paints")
 	assert_eq(paints.size(), 6)
 	assert_eq(ShipStyle.items("trims").size(), 3)

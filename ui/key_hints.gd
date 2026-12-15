@@ -90,12 +90,11 @@ func _ready() -> void:
 
 
 func _on_device(_pad: bool) -> void:
-	_pick_compact()
-	if _signature() != _sig:
-		_rebuild()
+	_on_settings()
 
 
 func _on_settings() -> void:
+	_pick_compact()
 	if _signature() != _sig:
 		_rebuild()
 
@@ -148,7 +147,12 @@ func _glyph_actions(action: String) -> Array[String]:
 
 
 func _name_of(it: Array) -> String:
-	return tr("tools") if str(it[0]) == "tool_scoop" else tr(str(it[1]))
+	var label := tr("tools") if str(it[0]) == "tool_scoop" else tr(str(it[1]))
+	# Map and Goals share one button on a pad. Make the distinction
+	# legible before the player presses it, including in the pause menu.
+	if it[0] == PadHold.LONG_ACTION and Settings.last_input_pad:
+		return "%s (%s)" % [label, tr("Hold").to_lower()]
+	return label
 
 
 func _level() -> Array:
@@ -178,6 +182,8 @@ func _rebuild() -> void:
 			caps.add_child(PromptGlyph.new(a, glyph_px(lv)))  # [prompts] the one badge style (cream caps)
 		row.add_child(caps)
 		var l: Label = UITheme.label(_name_of(it), int(lv[1]) if bool(lv[3]) else NAME_PX, NAME_COLOR)
+		if compact == 1:
+			l.add_theme_font_override("font", UITheme.face("cond_semibold"))
 		l.visible = bool(lv[3])
 		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(l)
@@ -189,6 +195,8 @@ func _rebuild() -> void:
 ## [v7look] The widest row of each compact level, measured with the theme font (for _pick_compact).
 func row_width(level: int) -> float:
 	var f: Font = get_theme_default_font() if is_inside_tree() else ThemeDB.fallback_font
+	if level == 1:
+		f = UITheme.face("cond_semibold")
 	var lv: Array = COMPACT[level]
 	var w: float = 0.0
 	var items: Array = _items()
@@ -221,7 +229,8 @@ func _fit() -> void:
 	var rows: Array[Node] = _flow.get_children().filter(func(c: Node) -> bool: return not c.is_queued_for_deletion())
 	for c: Node in rows:
 		w += (c as Control).get_combined_minimum_size().x
-	w += 12.0 * maxf(0.0, rows.size() - 1) + 2.0
+	var spacing := float(COMPACT[compact][2]) if mode == Mode.HUD else 12.0
+	w += spacing * maxf(0.0, rows.size() - 1) + 2.0
 	if mode == Mode.HUD:  # [v7look] one row, never wrapped
 		_flow.add_theme_constant_override("h_separation", int(COMPACT[compact][2]))
 		_flow.custom_minimum_size.x = w + 2.0
@@ -269,7 +278,7 @@ func _process(delta: float) -> void:
 	if _sig_t <= 0.0:
 		_sig_t = 0.5
 		if _signature() != _sig:
-			_rebuild()
+			_on_settings()
 	if mode == Mode.PAUSE:
 		return
 	if get_tree().paused:  # [ui5] the pause menu has its own legend: never both on screen

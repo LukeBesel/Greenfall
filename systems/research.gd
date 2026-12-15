@@ -11,6 +11,7 @@ extends Node
 
 const PATH: String = "res://data/research.json"
 const CURRENCY: String = "cubes"  # [money] research costs cubes (was Data) plus real time
+const NOTE_REWARDS := {"plants_bloomed": "plant_bloomed", "shards_found": "shard_read", "robot_bales": "robot_bale"}
 
 static var _cfg: Dictionary = {}
 static var _defs: Dictionary = {}
@@ -24,6 +25,7 @@ static var now_override: float = -1.0
 
 var world: Node
 var _tick: float = 0.0
+var _local_stats: Dictionary
 var _seen: Dictionary = {}  # stat id -> last value, for "work happened" deltas
 var _garden_applied: int = -1
 
@@ -82,13 +84,19 @@ static func shown_ids() -> Array[String]:
 	return out
 
 
-## Finished projects among the listed ones.
-static func shown_done() -> int:
+## Known and available projects use the same tree. Arrival kits grant
+## listed projects, while WREN's robot plans are outside the tree.
+static func shown_counts() -> Vector2i:
+	var listed := shown_ids()
 	var n: int = 0
-	for id: String in shown_ids():
+	for id: String in listed:
 		if has(id):
 			n += 1
-	return n
+	return Vector2i(n, listed.size())
+
+
+static func shown_done() -> int:
+	return shown_counts().x
 
 
 static func def(id: String) -> Dictionary:
@@ -271,43 +279,53 @@ static func _activate(id: String, at: float) -> void:
 	state()["active"] = {"id": id, "start": at, "dur": duration(id)}
 
 
-## Cancels a running or queued node with a full refund; queued nodes that depended on it go too.
+## Preview the selected project first, then every dependent refund in queue order.
+## Read the save directly so opening a preview never creates research state.
+static func cancellation_plan(id: String) -> Dictionary:
+	var saved: Variant = GameState.flags.get("research")
+	if id.is_empty() or not (saved is Dictionary):
+		return {}
+	var running := str(saved.get("active", {}).get("id", ""))
+	var waiting: Array = saved.get("queue", [])
+	if id != running and id not in waiting:
+		return {}
+	var removed: Array[String] = [id]
+	var refund := roundi(cost(id).to_float())
+	# A prerequisite can only be completed, running or earlier in this queue.
+	# Keeping the survivors in order also catches indirect dependencies.
+	var kept: Array[String] = []
+	if running != id and not running.is_empty():
+		kept.append(running)
+	for project: String in waiting:
+		if project == id:
+			continue
+		var valid := true
+		for prerequisite: String in requires(project):
+			if not has(prerequisite) and prerequisite not in kept:
+				valid = false
+				break
+		if valid:
+			kept.append(project)
+		else:
+			removed.append(project)
+			refund += roundi(cost(project).to_float())
+	return {"ids": removed, "refund": refund}
+
+
 static func cancel(id: String, t: float = -1.0) -> bool:
+	var plan := cancellation_plan(id)
+	if plan.is_empty():
+		return false
 	var at: float = now() if t < 0.0 else t
-	var removed: Array[String] = []
 	if is_active(id):
 		state()["active"] = {}
-		removed.append(id)
-	elif is_queued(id):
-		queue().erase(id)
-		removed.append(id)
-	else:
-		return false
-	# Cascade: drop queued nodes whose prerequisites are no longer pending or done.
-	var changed: bool = true
-	while changed:
-		changed = false
-		for q: String in queue().duplicate():
-			if not _prereqs_before(q):
-				queue().erase(q)
-				removed.append(q)
-				changed = true
-	for r: String in removed:
-		GameState.add_currency(CURRENCY, cost(r))
+	# Retire every cancelled project before the first balance signal.
+	for r: String in plan.ids:
+		queue().erase(r)
+	for r: String in plan.ids:
+		GameState.refund_currency(CURRENCY, cost(r))
 	if active().is_empty():
 		_start_next(at)
-	return true
-
-
-## Prereqs are done, active, or earlier in the queue than `id`.
-static func _prereqs_before(id: String) -> bool:
-	var pos: int = queue_position(id)
-	for r: String in requires(id):
-		if has(r) or is_active(r):
-			continue
-		var rp: int = queue_position(r)
-		if rp < 0 or (pos >= 0 and rp > pos):
-			return false
 	return true
 
 
@@ -317,7 +335,7 @@ static func _start_next(at: float) -> void:
 		if prereqs_met(nxt):
 			_activate(nxt, at)
 			return
-		GameState.add_currency(CURRENCY, cost(nxt))  # shouldn't happen; refund to be safe
+		GameState.refund_currency(CURRENCY, cost(nxt))  # a missing prerequisite in an old queue
 
 
 static func progress(id: String = "", t: float = -1.0) -> float:
@@ -382,6 +400,10 @@ static func grant(id: String) -> void:
 	if exists(id) and not has(id):
 		done_list().append(id)
 		_mods_size = -1
+		# Garden Row can give Wild Mint while the desk is working on
+		# it. Unlock first so cancelling the fee keeps its dependants.
+		if is_active(id) or is_queued(id):
+			cancel(id)
 
 
 ## Research projects the player finished (the Codex's count, the research achievements): grants
@@ -466,7 +488,13 @@ const STAT_NAMES: Dictionary = {
 ## Human lines for a node's effects ("+20% scoop width", "Unlocks Seedling").
 static func effect_lines(id: String) -> Array[String]:
 	var out: Array[String] = []
-	for e: Dictionary in def(id).get("effects", []):
+	var project := def(id)
+	# Keep the old frontier IDs for saves and prerequisites. The globe
+	# counts these studies without opening a destination or fitting gear.
+	if bool(project.get("study_only", false)):
+		out.append(TranslationServer.translate("Counts as one research project"))
+		return out
+	for e: Dictionary in project.get("effects", []):
 		if e.has("stat"):
 			var sid: String = str(e["stat"])
 			var who: String = ""
@@ -483,7 +511,7 @@ static func effect_lines(id: String) -> Array[String]:
 		elif e.has("unlock_plant"):
 			out.append(TranslationServer.translate("Unlocks %s seeds") % str(e["unlock_plant"]).capitalize())
 		elif e.has("flag"):
-			out.append(TranslationServer.translate("Unlocks: %s") % TranslationServer.translate(str(def(id).get("name", id))))
+			out.append(TranslationServer.translate("Unlocks: %s") % TranslationServer.translate(str(project.get("name", id))))
 	return out
 
 
@@ -520,9 +548,21 @@ static func story_ids() -> Array[String]:
 	return _story
 
 
-## One story condition: the workbench.json ones, plus since_first_robot and owned.
+## Conditions for designs delivered through the story.
 static func story_cond(c: Array, w: Node = null) -> bool:
 	match str(c[0]):
+		"yard_backlog":
+			# Two working cleaners can fill the yard before the usual radio
+			# timer. Count the same reachable, unclaimed bales as the Bot Bay.
+			if not is_instance_valid(w) or PlanetCfg.current_or("verdance") != "verdance" \
+					or GameState.stats.get("hexes_cleaned", 0) < int(c[1]) or not BotBay.built():
+				return false
+			var fleet := w.get("fleet") as SphereFleet
+			if not fleet or not fleet.crew or fleet.here_hub() != fleet.crew.hub_cell \
+					or fleet.crew_size("clean") < int(c[2]) or fleet.crew_size("haul") > 0:
+				return false
+			var need := CrewTalk.PILE_NO_HAULER
+			return fleet.crew.first_driver_waiting(fleet.crew.hub_cell, need) >= need
 		"since_first_robot":
 			if not GameState.flags.has("first_robot_t"):
 				return false
@@ -650,9 +690,36 @@ func _ready() -> void:
 	# after 12 world loads a robot's hex paid its field notes 12 times, 1,200 cubes instead of 100).
 	EventBus.hex_cleaned.connect(_on_hex_cleaned)
 	EventBus.hex_restored.connect(_on_hex_restored)
-	for k: String in ["plants_bloomed", "shards_found", "robot_bales"]:
-		_seen[k] = float(GameState.stats.get(k, 0.0))
+	add_to_group("persist")
+	_local_stats = GameState.stats
+	# Older saves can already have both the grant and a hidden paid job.
+	for id: Variant in [active_id()] + queue():
+		if id is String and exists(id) and has(id):
+			cancel(id)
+	# The locker can bring in shards read on another planet before this
+	# node is created. Only local work still waiting on the next tick pays.
+	var pending: Variant = state().get("pending_notes", {})
+	for k: String in NOTE_REWARDS:
+		var total := float(_local_stats.get(k, 0.0))
+		var owed: Variant = pending.get(k) if pending is Dictionary else null
+		_seen[k] = total - clampf(float(owed), 0.0, total) if SaveManager._number(owed) else total
 	EventBus.research_completed.connect(_on_completed)
+
+
+## Snapshot the gaps without paying while paused or advancing a project.
+## Repeated saves before the next tick replace the same pending counts.
+func persist_save() -> void:
+	if not is_same(_local_stats, GameState.stats):
+		return
+	var owed := {}
+	for k: String in NOTE_REWARDS:
+		var count := float(_local_stats.get(k, 0.0)) - float(_seen[k])
+		if count > 0.0:
+			owed[k] = count
+	if owed.is_empty():
+		state().erase("pending_notes")
+	else:
+		state()["pending_notes"] = owed
 
 
 func _on_hex_cleaned(_h: int, _p: Vector3, _b: BigNum) -> void:
@@ -665,7 +732,7 @@ func _on_hex_restored(_h: int) -> void:
 
 func _process(delta: float) -> void:
 	_tick += delta
-	if _tick < 0.5:
+	if _tick < 0.5 or not is_same(_local_stats, GameState.stats):
 		return
 	_tick = 0.0
 	update()
@@ -674,13 +741,16 @@ func _process(delta: float) -> void:
 	# This node runs while the game is paused (for the workbench), but field notes for work done in
 	# play (a robot's bale, a bloom, a shard) are paid in play: a bale made just before a pause pays
 	# once the game goes on, never while it stands still (owner item 110).
-	var rewards: Dictionary = {} if get_tree().paused else {"plants_bloomed": "plant_bloomed", "shards_found": "shard_read", "robot_bales": "robot_bale"}
-	for k: String in rewards:
-		var v: float = float(GameState.stats.get(k, 0.0))
-		var d: float = v - float(_seen.get(k, v))
-		_seen[k] = v
-		if d > 0.0:
-			award_data(d * reward(rewards[k]))
+	if not get_tree().paused and not Loader.active:
+		state().erase("pending_notes")
+		for k: String in NOTE_REWARDS:
+			var v := float(_local_stats.get(k, 0.0))
+			var d := v - float(_seen[k])
+			_seen[k] = v
+			if d > 0.0:
+				var notes := award_data(d * reward(NOTE_REWARDS[k]))
+				if k == "robot_bales" and notes > 0.0:
+					EventBus.crew_bale_bonus.emit(notes * note_cubes())
 	if world and "garden" in world and world.get("garden") != null and _garden_applied != done_list().size():
 		_garden_applied = done_list().size()
 		apply_garden(world.get("garden"))
@@ -688,6 +758,13 @@ func _process(delta: float) -> void:
 
 ## [v4bots] One message for a story unlock: WREN says it, or (while she is silent) a toast.
 func _announce_story(id: String) -> void:
+	# An arrival kit and its base level can supply several plans at once.
+	# Keep them on the Bay build list. Leave the landing channel to WREN.
+	if Loader.active and not Loader.flight_destination.is_empty() and GameState.flags.has("arrival_crew_levels"):
+		for effect: Dictionary in def(id).get("effects", []):
+			var model := str(effect.get("unlock_robot", ""))
+			if model in Economy.robot_order and PlanetRobots.allowed_here(model) and robot_unlocked(model):
+				return
 	Audio.play("chime", 1.2, -3.0)
 	var line: String = tr(str(def(id).get("line", "")))
 	var w: Variant = world.get("wren") if world != null and is_instance_valid(world) else null

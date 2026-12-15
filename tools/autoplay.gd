@@ -15,6 +15,8 @@ extends InputSource
 ##   godot --headless --path . -- --fresh --autoplay --time-scale=8 --quit-after=950
 ## Research and the rocket's cells run on the play clock (stats.time_played), so a time-scaled run
 ## sees them at the same pace a player would.
+## [q02] --autoplay-spend=plan|free|useful adds Q02's purchasing-power meters (report key "q02");
+## free / useful play a player who spends freely (tools/claude/q02_spend.gd, docs/qa/claude/q02.md).
 
 const BENCH_POS := Vector3(-3.6, 0, 2.2)
 const BENCH_STAND := Vector3(-1.4, 0, 2.2)
@@ -84,6 +86,9 @@ var _skip_shard: Dictionary = {}
 var _shard_t: Dictionary = {}
 var _stopping: bool = false
 var _start_t: float = 0.0
+## [q02] --autoplay-spend: Q02's meters, and with free / useful a player who spends freely
+## (tools/claude/q02_spend.gd). null without the flag: the bot plays as before.
+var _q02: RefCounted = null
 
 
 func _init(p_world: Node) -> void:
@@ -92,6 +97,8 @@ func _init(p_world: Node) -> void:
 	pw.world = p_world
 	p_world.add_child.call_deferred(pw)
 	_start_t = float(GameState.stats.get("time_played", 0.0))
+	if DevHooks.has("autoplay-spend"):  # [q02]
+		_q02 = (load("res://tools/claude/q02_spend.gd") as GDScript).new(self)
 	_hook(EventBus.cube_made, func(_i: Dictionary) -> void: _mark("first_cube_s"))
 	_hook(EventBus.cube_cashed, func(_v: BigNum, _p: Vector3) -> void:
 		_mark("first_cashin_s")
@@ -180,6 +187,17 @@ func get_world_move(_cam_yaw: float) -> Vector3:
 
 func scoop_held() -> bool:
 	return _scoop
+
+
+## [flow] A hop, as a player tries when he is wedged on the walk (Patch's hop rescue does the rest).
+var _jump: bool = false
+var _trap_said: Dictionary = {}
+
+
+func jump_pressed() -> bool:
+	var j: bool = _jump
+	_jump = false
+	return j
 
 
 func cube_pressed() -> bool:
@@ -335,7 +353,7 @@ func update(delta: float) -> void:
 		_escape_t -= delta
 		_move = _escape_dir
 		return
-	if not (_do_tin(p) or _do_bench(p) or _do_shard(p) or _do_dump(p) or _do_deliver(p) or _do_pickup(p) or _do_dig(p) or _do_pet(p) or _do_garden(p)):
+	if not (_do_tin(p) or _do_bridge(p) or _do_bench(p) or _do_shard(p) or _do_dump(p) or _do_deliver(p) or _do_pickup(p) or _do_dig(p) or _do_pet(p) or _do_garden(p)):
 		_do_clean(p)
 	_watch_stuck(p, delta)
 
@@ -525,6 +543,42 @@ func _do_tin(p: Patch) -> bool:
 	return true
 
 
+## [todo-guide] The Wend Bridge (planet/bellford): the card's step "Repair the Wend Bridge" waits
+## for E at the bridge's west end. The bot never went there, so every autoplay run (and the guide
+## check, tools/check_guide.sh) stood on that card for the rest of the run. Walk to the controls
+## the beam marks and use them as soon as the west bank is clean and the Parts are there.
+var _bridge_t: float = 0.0
+
+
+func _do_bridge(p: Patch) -> bool:
+	if not Bellford.active() or Bellford.bridge_fixed() or Bellford.inst.bridge == null:
+		return false
+	var ob: Objectives = world.get("objectives") as Objectives
+	if ob == null or str(ob.current().get("id", "")) != "wend_repair":
+		return false
+	var b: Bellford = Bellford.inst
+	if float(b.shares["west"]) < b.west_needed() or not GameState.can_afford_all(b.cost()):
+		return false
+	if _bridge_t > 0.0:
+		_bridge_t -= _dt
+		return false
+	var at: Vector3 = Bellford.repair_spot()
+	if p.global_position.distance_to(at) < 3.0:
+		b.use()
+		_event("bridge", {"fixed": Bellford.bridge_fixed()})
+		if not Bellford.bridge_fixed():
+			_bridge_t = 20.0
+		return true
+	if _task != "bridge":
+		_set_task("bridge")
+	_go(p, at, 2.0)
+	if _task_t > 90.0:
+		print("[Autoplay] %.1f min  could not reach the bridge controls (%.0f m left)" % [_now() / 60.0, p.global_position.distance_to(at)])
+		_bridge_t = 60.0
+		_task_t = 0.0
+	return true
+
+
 func _do_bench(p: Patch) -> bool:
 	if not _bench_trip or _bench_unreachable():
 		return false
@@ -585,26 +639,40 @@ func _do_shard(p: Patch) -> bool:
 
 
 var _pet_t: float = 0.0
+var _pet_log_t: float = -999.0
 
 
 ## [wild] Pet a stray cat once (the "Pet a stray cat" goal), like a person would when one is near.
 func _do_pet(p: Patch) -> bool:
-	if float(GameState.stats.get("cats_petted", 0.0)) >= 1.0 or _pet_t > 30.0 or not p.carried.is_empty():
+	# [todo-guide] While the card asks for it ("Pet a stray cat"), look further and keep at it: on a
+	# return to Verdance the bot sat 15+ min on that card (no cat within 15 m, 30 s cap).
+	var asked: bool = _card_key() == "cats_petted"
+	if float(GameState.stats.get("cats_petted", 0.0)) >= 1.0 or (_pet_t > 30.0 and not asked) or not p.carried.is_empty():
 		return false
 	var fa: Fauna = world.get("fauna") as Fauna
 	if fa == null:
 		return false
+	var reach: float = 150.0 if asked else 15.0
 	var best: Fauna.Animal = null
 	for a: Fauna.Animal in fa.animals:
-		if a.kind == "cat" and a.state != Fauna.St.LEAVE and a.pos.distance_to(p.global_position) < 15.0:
-			if best == null or a.pos.distance_to(p.global_position) < best.pos.distance_to(p.global_position):
+		if a.kind == "cat" and a.state != Fauna.St.LEAVE and fa._w(a.pos).distance_to(p.global_position) < reach:
+			if best == null or fa._w(a.pos).distance_to(p.global_position) < fa._w(best.pos).distance_to(p.global_position):
 				best = a
 	if best == null:
+		if asked and _now() - _pet_log_t > 120.0:
+			_pet_log_t = _now()
+			var n: int = 0
+			var near: float = INF
+			for a: Fauna.Animal in fa.animals:
+				if a.kind == "cat":
+					n += 1
+					near = minf(near, fa._w(a.pos).distance_to(p.global_position))
+			print("[pet] %.1f min  the card asks for a cat: %d cats, nearest %.0f m" % [_now() / 60.0, n, near])
 		return false
 	_pet_t += _dt
 	_set_task("pet")
-	_go(p, best.pos, 1.0)
-	if best.pos.distance_to(p.global_position) < 1.6 and _cooldown <= 0.0 and p.nearest_loose_cube() == null:
+	_go(p, fa._w(best.pos), 1.0)  # [todo-guide] Fauna is hub-local on the globe
+	if fa._w(best.pos).distance_to(p.global_position) < 1.6 and _cooldown <= 0.0 and p.nearest_loose_cube() == null:
 		_interact = true
 		_cooldown = 1.0
 	return true
@@ -1125,6 +1193,8 @@ func _planet_line() -> String:
 var _hop_state: int = 0  # 0 home, 1 flying out, 2 at the far hub, 3 flying back, [journey] 4 walking out, 5 at the far hub saving for the rocket
 var _hop_t: float = 0.0
 var _exit_done: bool = false
+var _exit_t: float = 0.0
+var _exit_from: int = -1  # [todo-guide] the planet the bot launched off; landing on another reopens the arc
 var _hop_to: int = -1
 var _walk_path: Array[Vector3] = []  # [journey] a way round, as WalkJourney finds one when the bot snags
 var _walk_best: float = INF
@@ -1144,6 +1214,10 @@ func _far_restored(os_: OrbitSites) -> int:
 ## Returns true while the bot should stand still (in flight, or looking round the far hub).
 func _arc(p: Patch) -> bool:
 	var os_: OrbitSites = OrbitSites.of(world)
+	if _exit_done and Homeward.current_planet() != _exit_from:
+		_exit_done = false  # [todo-guide] landed on the next planet: its own route plays on
+	elif _exit_done and _exit_from > 0 and _now() - _exit_t > 60.0 and not bool(world.get("launching")):
+		_exit_done = false  # the lift-off refused (OrbitSites.launch_planet): walk to the rocket, try again
 	if os_ == null or os_.sm == null or _exit_done:
 		return _exit_done
 	if os_.hop.flying or bool(world.get("launching")):
@@ -1171,9 +1245,21 @@ func _arc(p: Patch) -> bool:
 				_walk_still_t = _now()
 				_walk_snags += 1
 				_walk_path = WalkJourney._plan_path(so4, p, pad4)
+				if _walk_snags % 4 == 3 and not DevHooks.has("no-wedge-hop"):  # still wedged: hop, as a player would (and say where, for the audits; --no-wedge-hop: leave it to Patch._wedge_watch)
+					_jump = true
+					var key: Vector3i = Vector3i(p.global_position.round())
+					if not _trap_said.has(key):
+						_trap_said[key] = true
+						print("[arc] WARN %.1f min  wedged on the walk at %s: hopping out" % [_now() / 60.0, str(p.global_position.snappedf(0.1))])
+				if DevHooks.has("walk-debug"):
+					var inp: Variant = p.get("input")
+					print("[walkdbg] move=%s vel=%s input=%s modal=%s pos=%s path=%d p0=%s d0=%.1f floor=%s shore=%s" % [str(_move.snappedf(0.01)), str(p.velocity.snappedf(0.01)), str(inp.get("enabled")) if inp is Object else "-", str(world.call("any_modal_open")) if world.has_method("any_modal_open") else "-", str(p.global_position.snappedf(0.1)), _walk_path.size(), str(_walk_path[0].snappedf(0.1)) if not _walk_path.is_empty() else "-", _walk_path[0].distance_to(p.global_position) if not _walk_path.is_empty() else -1.0, str(p.is_on_floor()), str(p.get("_shore_t"))])
 				if _walk_snags % 5 == 0:
 					print("[arc] %.1f min  walk snag %d at %.0f m left (%s)" % [_now() / 60.0, _walk_snags, left4, "way round" if not _walk_path.is_empty() else "no way round"])
-			while not _walk_path.is_empty() and _walk_path[0].distance_to(p.global_position) < 0.8:
+			# Along the ground: a path point a metre above or below Lumi (a raised street, the
+			# deck) is reached, though the straight-line distance says 1 m (the bot stood on one
+			# for an hour: _go_raw drops the up part and saw nothing left to walk).
+			while not _walk_path.is_empty() and OrbitUp.ground_dist(p.global_position, _walk_path[0]) < 0.8:
 				_walk_path.pop_front()
 			if not _walk_path.is_empty():
 				_go_raw(p, _walk_path[0], 0.3)
@@ -1347,6 +1433,9 @@ func _arc(p: Patch) -> bool:
 	var arc_turn: bool = _saving_arc  # the card asks for a hub or a rocket tier (_card_cost -> _arc_cost)
 	var ck: String = _card_key()
 	var want_hub: bool = ck in HUB_KEYS
+	if _optional_hop(os_, d):  # Ochre 10%/25%: the card says "Fly to new bases", a player takes that trip
+		want_hub = true
+		arc_turn = true
 	if os_.rocket_unlocked() and (ck == "rocket_tier" or (want_hub and nf + 2 > RocketTiers.hub_limit())):
 		# The rocket's next tier (it reaches the next hub).
 		if _at_base(p) and RocketTiers.blocker() == "" and RocketTiers.upgrade():
@@ -1398,16 +1487,25 @@ func _arc(p: Patch) -> bool:
 			_stopping = true
 			_stop_run("ending played (one planet)")
 			return true
-	if str(d.get("key", "")) == "planets_landed" and Homeward.drive() >= 5 and SystemMap.launch_blocker(world, 1) != "" and not DevHooks.has("past-exit"):
+	var nk: int = maxi(1, Homeward.current_planet() + 1)  # [todo-guide] Ochre's card says "Fly to Tidewell"
+	if str(d.get("key", "")) in LAND_KEYS and Homeward.drive() >= 5 and SystemMap.launch_blocker(world, nk) != "" and not DevHooks.has("past-exit"):
 		# [v6pace] The drive is the planet's leave point. If the launch itself stays blocked (the next
 		# planet's reach, the rocket's state), say why and end the pacing run with its report.
 		if _now() - float(_report.get("drive_5_s", _now())) > 120.0:
-			print("[arc] %.1f min  launch blocked after the drive: %s" % [_now() / 60.0, SystemMap.launch_blocker(world, 1)])
+			print("[arc] %.1f min  launch blocked after the drive: %s" % [_now() / 60.0, SystemMap.launch_blocker(world, nk)])
 			_stopping = true
 			_stop_run("drive-built")
 			return true
-	if str(d.get("key", "")) == "planets_landed" and Homeward.drive() >= 5 and SystemMap.launch_blocker(world, 1) == "":
+	if str(d.get("key", "")) in LAND_KEYS and Homeward.drive() >= 5 and nk < Homeward.planets().size() and SystemMap.launch_blocker(world, nk) == "":
+		if nk > 1 and DevHooks.has("past-exit"):  # a player boards at the rocket (the card's beam): go there first
+			var rs: Variant = os_.purpose.goal_target("rocket") if os_.purpose else null
+			if rs is Vector3 and p.global_position.distance_to(rs) > 4.0 and _task_t < 90.0:
+				_set_task("to_rocket")
+				_go(p, rs, 2.0)
+				return true
 		_exit_done = true
+		_exit_t = _now()
+		_exit_from = Homeward.current_planet()
 		_mark("planet_exit_s")
 		print("[arc] %.1f min  PLANET EXIT: launch onward  %s  earned=%.0f" % [_now() / 60.0, _planet_line(),
 			BigNum.from_serialized(GameState.stats.get("cubes_earned_total", [0.0, 0])).to_float()])
@@ -1415,13 +1513,21 @@ func _arc(p: Patch) -> bool:
 			_stopping = true
 			_stop_run("planet-exit")
 		else:
-			HomewardDirector.launch_planet(world, 1)
+			HomewardDirector.launch_planet(world, nk)
 		return true
 	return false
 
 
+## [todo-guide] The goal after the drive is "Fly to another planet" (data/goals.json home_land_1,
+## key planets_visited; it was planets_landed). With only the old key the bot stood on that card for
+## the rest of every run (15+ min QUIET in the clarity log) instead of ending or launching.
+const LAND_KEYS: Array[String] = ["planets_landed", "planets_visited"]
+
+
 func _manage(p: Patch) -> void:
 	_log_card()
+	if _q02:
+		_q02.tick()  # [q02]
 	_paint_zones()
 	_campaign(p)
 	if world.get("hub") != null and int(world.hub.level) != _hub_level_seen:
@@ -1527,6 +1633,8 @@ func _shopping_list() -> Dictionary:
 				out["trip"] = true
 	if _pace_upgrade() != "":
 		out["trip"] = true  # [pace]
+	if _q02 and _q02.free and _q02.any_affordable():
+		out["trip"] = true  # [q02] a free spender walks back for anything he can pay for
 	var up: String = _best_upgrade(float(out["reserve"]), float(out.get("hub_save", 0.0)) <= 0.0)
 	if up != "" and (_goal_upgrade() != "" or Economy.upgrade_cost(up).to_float() * 3.0 < cubes):
 		out["trip"] = true
@@ -1535,6 +1643,8 @@ func _shopping_list() -> Dictionary:
 
 func _shop(want: Dictionary) -> void:
 	var fleet: Fleet = world.fleet
+	if _q02 and _q02.free:
+		_q02.free_pass()  # [q02] the cheapest affordable thing first, until nothing is affordable
 	# 0) [onboard] The Signal Tower: the first tier right away (WREN), later tiers with the base level.
 	var tower: SignalTower = world.get_node_or_null("SignalTower") as SignalTower
 	if tower and SignalTower.tier() < mini(SignalTower.max_tier(), maxi(1, int(GameState.world.get("hub_level", 1)))) \
@@ -1594,16 +1704,19 @@ func _shop(want: Dictionary) -> void:
 			if gd:
 				gd.refresh()
 			_event("glim_" + gid, {"tier": Glim.tier(gid)})
-	# 2d) [orbC] The Bot Fabricator (3rd planet on): built as soon as it is paid for; until then
-	# ordinary robot builds wait (it builds them cheaper), and the upgrade loop saves for it.
+	# Keep the current yard's bill covered before buying Verdance's optional builder.
+	# Later worlds can wait for their cheaper automatic hires.
 	var fab_wait: bool = false
 	if HubBuilds.listed(world, "bot_fabricator") and not BotFabricator.built(world):
-		if str(HubBuilds.entry(world, "bot_fabricator")["reason"]) == "" and HubBuilds.build(world, "bot_fabricator"):
+		var pid := BotFabricator.planet_of(world)
+		var bill := BotFabricator.cost(pid)
+		var spare := pid != "verdance" or _card_spare(float(bill.cubes), float(bill.parts))
+		if spare and str(HubBuilds.entry(world, "bot_fabricator")["reason"]) == "" and HubBuilds.build(world, "bot_fabricator"):
 			_event("build", {"id": "bot_fabricator"})
 			_mark("fabricator_s")
 			_progress()
 		else:
-			fab_wait = true
+			fab_wait = pid != "verdance"
 	_fabricator_mix(world)
 	# 3) Robots ([ui2] Parts + cubes; keep the next base level's Parts unless the robot can't wait).
 	var robot: String = str(want.get("robot", "")) if fleet != null and BenchTiers.tab_open("bots") else ""  # [orbB] no Fleet on the globe yet (orbC)  # [v1guide] the Bots tab is open
@@ -1682,10 +1795,10 @@ func _shop(want: Dictionary) -> void:
 	if not BenchTiers.next_def().is_empty() and BenchTiers.block_reason(world) == "":
 		reserve = maxf(reserve, float(BenchTiers.next_cost().get("cubes", 0.0)))  # [v1guide] a person saves for the next bench tier
 	if HubBuilds.listed(world, "bot_fabricator") and not BotFabricator.built(world):
-		reserve = maxf(reserve, float(BotFabricator.cost().get("cubes", 0)))  # [orbC] a person saves for the Fabricator
+		reserve = maxf(reserve, float(BotFabricator.cost(BotFabricator.planet_of(world)).get("cubes", 0)))  # [orbC] a person saves for the Fabricator
 	var fab_now: BotFabricator = BotFabricator.of(world)
 	if fab_now != null and fab_now.fleet_size() < fab_now.cap_now():
-		reserve = maxf(reserve, float(BotFabricator.robot_cost("scoopie")["cubes"]))  # [orbC] keep the line running
+		reserve = maxf(reserve, float(BotFabricator.robot_cost("scoopie", fab_now.planet_id)["cubes"]))  # [orbC] keep the line running
 	guard = 0
 	while guard < 20:
 		guard += 1
@@ -1714,9 +1827,14 @@ func _shop(want: Dictionary) -> void:
 
 ## [orbC] The Fabricator's mix: cleaners and haulers, plus planters and waterers once researched
 ## (Thriving hexes are half of a planet's restoration).
-func _fabricator_mix(world: Node) -> void:
+static func _fabricator_mix(world: Node) -> void:
 	var fab: BotFabricator = BotFabricator.of(world)
 	if fab == null:
+		return
+	if fab.planet_id == "verdance":
+		# Start the paid line with the player's saved recipe and reserve.
+		if fab.paused():
+			fab.set_paused(false)
 		return
 	var want: Dictionary = {"scoopie": 3, "haulbug": 1}
 	var ok: Array[String] = BotFabricator.types()
@@ -1936,6 +2054,16 @@ func _arc_cost() -> Dictionary:
 	return {}
 
 
+## [guide] A planet-percent card whose advice is to fly on and wake more bases (Ochre's
+## ochre_power / ochre_exit; HubPurpose._card_says_it hands such a trip to the card). The trip is
+## optional for a player, but without it the bot cleaned 1% -> 10% by hand on one card for 40+ min.
+func _optional_hop(os_: OrbitSites, d: Dictionary) -> bool:
+	if os_.purpose == null or not (str(d.get("id", "")) in ["ochre_power", "ochre_exit"]):
+		return false
+	var pl: String = os_.purpose.planet
+	return not HubPlan.at_limit(pl) and HubPlan.next_site(pl) > 0
+
+
 ## The stats the card's hub steps read (data/objectives.json hub_fly_N, hub_wake_N).
 const HUB_KEYS: Array[String] = ["hubs_seen", "hubs_woken"]
 
@@ -2123,6 +2251,12 @@ func _next_robot() -> String:
 	# Nearly all land junk gone: no more cleaners or haulers (the lake still wants a Skimmer).
 	var late: bool = _land_left_frac() < 0.12
 	var saving: bool = not _hub_need().is_empty() and not _hub_mats_short()
+	# [todo-guide] The card names a robot (Tidewell's "Build a Dredger"): that one first. The bot
+	# only knew Verdance's types and sat on the card for 15+ min, spending on others.
+	var ob_r: Objectives = world.get("objectives") as Objectives
+	var card_r: Dictionary = ob_r.current() if ob_r else {}
+	if str(card_r.get("type", "")) == "robot" and not (str(card_r.get("key", "")) in ["", "any"]):
+		order.append(str(card_r["key"]))
 	if AutoplayCampaign.frontier_kid(world) == "sunken_city" and _lake_dirty() and fleet.count("skimmer") < 14:
 		order.append("skimmer")  # [beat] the flooded city is skimmed, not scooped
 	if seeds_on and _drips() < maxi(1, gardens):
@@ -2478,6 +2612,8 @@ func write_report() -> void:
 	_report["ignored_pieces"] = _ignore_piece.size()
 	_report["campaign_min"] = AutoplayCampaign.timeline_min()  # [beat] milestones across stages
 	_report["district"] = str(world.get("district_name"))
+	if _q02:
+		_report["q02"] = _q02.report()  # [q02]
 	var path: String = ProjectSettings.globalize_path("res://screenshots/autoplay_report.json")
 	if DevHooks.get_s("save-dir", "") != "":  # [orbC] parallel staged runs keep their own report
 		path = path.replace(".json", "_%s.json" % DevHooks.get_s("save-dir", "").validate_filename())

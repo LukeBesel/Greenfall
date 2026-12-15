@@ -16,15 +16,38 @@ const STEP_M: float = 3.0
 ## [[dir, radius_m], ...] for the solid shapes under `root` (a SitePrefab), in world space.
 static func circles(root: Node3D, surface: SphereSurface) -> Array:
 	var out: Array = []
+	var yard := root as SitePrefab
+	# [todo-qa] Every prefab planet's SiteBody is cut at robot height, not only Ochre's: its
+	# trimeshes are whole batched meshes (a kit's railings, crates and pad dressing in one), and a
+	# box round one tiled the whole 21 m pad with circles. Idle Haul Bugs then stood "inside" the
+	# pad at Tidewell, Rime and Anvil bases (--walk-stations=all), and routes kept off the yard.
+	var cut_all: bool = yard != null and yard.planet_id != "" and yard.planet_id != "verdance"
+	var sliced: StaticBody3D = yard.body if cut_all else null
+	var to_root: Transform3D = root.global_transform.affine_inverse() if root.is_inside_tree() else Transform3D.IDENTITY
+	var walls: Dictionary = {}
 	for b: Node in root.find_children("*", "StaticBody3D", true, false):
+		if b.is_in_group("ground"):  # [todo-qa] a base's own terrain (Rime's drifts) is walked on, not round
+			continue
 		for c: Node in (b as Node).get_children():
 			var cs: CollisionShape3D = c as CollisionShape3D
 			if cs == null or cs.shape == null or cs.disabled:
+				continue
+			if b == sliced and cs.shape is ConcavePolygonShape3D:
+				# SiteBody is at the prefab origin. Cut in its local upright frame,
+				# even for the digger's tilted bucket wheel.
+				_wall_tiles(cs.transform * (cs.shape as ConcavePolygonShape3D).get_faces(), walls)
+				continue
+			if cut_all and cs.shape is ConcavePolygonShape3D and cs.is_inside_tree():
+				# A builder's own trimesh is cut the same way: boxed, one big mesh tiles the yard.
+				_wall_tiles((to_root * cs.global_transform) * (cs.shape as ConcavePolygonShape3D).get_faces(), walls)
 				continue
 			var ab: AABB = _shape_aabb(cs.shape)
 			if ab.size == Vector3.ZERO:
 				continue
 			out.append_array(_circles_of(cs.global_transform, ab, surface))
+	for tile: Vector2i in walls:
+		var pt := Vector3(tile.x, 0.0, tile.y) * TILE_M
+		out.append([surface.up_at(root.to_global(pt)), TILE_M * 0.8])
 	# Only the site's own ground: shapes far off the pad (sky props, beacons) are not buildings.
 	var half: float = float(root.get("size_m")) * 0.75 if root.get("size_m") != null else 80.0
 	var at: Vector3 = surface.up_at(root.global_position)
@@ -33,6 +56,34 @@ static func circles(root: Node3D, surface: SphereSurface) -> Array:
 		if at.angle_to(ob[0]) * surface.radius <= half and float(ob[1]) <= half:
 			kept.append(ob)
 	return kept
+
+
+## Ochre batches the silo, railings and crates across the yard into one mesh.
+## The sand alone undulates by a metre. A box around either seals the street.
+## Find the edges at robot height once per build, sharing tiles across meshes.
+const TILE_M: float = 1.25
+
+
+static func _wall_tiles(faces: PackedVector3Array, walls: Dictionary) -> void:
+	for i: int in range(0, faces.size(), 3):
+		var a: Vector3 = faces[i]
+		var b: Vector3 = faces[i + 1]
+		var c: Vector3 = faces[i + 2]
+		# Put the vertex on the opposite side of the cut in a.
+		if (a.y >= MIN_H) == (b.y >= MIN_H):
+			if (a.y >= MIN_H) == (c.y >= MIN_H):
+				continue
+			a = c
+			c = faces[i]
+		elif (a.y >= MIN_H) == (c.y >= MIN_H):
+			a = b
+			b = faces[i]
+		var from := a.lerp(b, (MIN_H - a.y) / (b.y - a.y))
+		var to := a.lerp(c, (MIN_H - a.y) / (c.y - a.y))
+		var steps := maxi(1, ceili(from.distance_to(to) / TILE_M))
+		for j: int in steps + 1:
+			var p := from.lerp(to, float(j) / steps)
+			walls[Vector2i(roundi(p.x / TILE_M), roundi(p.z / TILE_M))] = true
 
 
 static func _shape_aabb(sh: Shape3D) -> AABB:

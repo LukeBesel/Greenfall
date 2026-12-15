@@ -12,6 +12,7 @@ var world: Node
 var _t: float = 0.0
 ## Ignore toasts for unlocks found on the first check after loading (old saves catching up).
 var _first: bool = true
+var _landing_notice: bool = false
 
 
 static func defs() -> Array:
@@ -20,20 +21,14 @@ static func defs() -> Array:
 	return _defs
 
 
-## [v6screens] The ones a player is shown: without the Seed of the Week pair while it is off
-## (data/weekly.json "enabled"). The full list stays for saves and Steam.
-## [v7play] Also without the ones that need a planet this release has not opened yet
-## (data/homeward.json closed.hide_achievements, while the next planet is closed).
+## The Codex omits achievements for planets this release has not opened yet.
 static func shown_defs() -> Array:
-	var weekly: bool = WeeklyChallenge.enabled()
 	var hide: Array = (Homeward.closed_cfg().get("hide_achievements", []) as Array).duplicate() if Homeward.next_closed() else []
 	hide.append_array(Homeward.later_cfg().get("achievements", []))  # [planets] nothing on the round world completes these yet
-	if weekly and hide.is_empty():
+	if hide.is_empty():
 		return defs()
 	var out: Array = []
 	for a: Dictionary in defs():
-		if not weekly and str((a.get("cond", {}) as Dictionary).get("key", "")) == "weekly_chips":
-			continue
 		if str(a.get("id", "")) in hide:
 			continue
 		out.append(a)
@@ -69,7 +64,14 @@ static func is_unlocked(id: String) -> bool:
 
 
 static func unlocked_count() -> int:
-	return unlocked_map().size()
+	# Keep historical timestamps in saves. Only current achievements count
+	# towards the "unlock N" target.
+	var unlocked := unlocked_map()
+	var count := 0
+	for a: Dictionary in defs():
+		if unlocked.has(a["id"]):
+			count += 1
+	return count
 
 
 static func best_hub_level() -> int:
@@ -87,7 +89,15 @@ static func value_of(cond: Dictionary) -> float:
 	match str(cond.get("type", "")):
 		"stat":
 			var v: Variant = GameState.stats.get(key, 0.0)
-			return float(v) if (v is float or v is int) else 0.0
+			# Older crews could fly straight back before the first landing
+			# reached the slot. A named arrival memo proves a touchdown.
+			var count: float = float(v) if (v is float or v is int) else 0.0
+			if key == "planets_landed" and count < 1.0:
+				var beats: Array = CradleMode.profile.get("homeward", {}).get("beats", [])
+				for k: int in range(1, Homeward.planets().size()):
+					if "%s_arrive" % Homeward.planet_def(k)["id"] in beats:
+						return 1.0
+			return count
 		"junk_kg":
 			return Codex.junk_kg(key if key != "" else "*")
 		"cubes_earned":
@@ -127,6 +137,24 @@ static func met(a: Dictionary) -> bool:
 	return value_of(c) >= float(c.get("target", 1.0)) - 0.000001
 
 
+static func _award(a: Dictionary, stamp: float) -> bool:
+	if a.is_empty() or is_unlocked(a["id"]) or not met(a):
+		return false
+	unlocked_map()[a["id"]] = stamp
+	EventBus.achievement_unlocked.emit(a["id"])
+	return true
+
+
+## Commit this one unlock with the touchdown save. An immediate return
+## can archive the achievement before either the next poll or WREN's cue.
+func record_landing() -> void:
+	if Homeward.current_planet() <= 0:
+		return
+	GameState.inc_stat("planets_landed")
+	if _award(def("home_landed"), Time.get_unix_time_from_system()):
+		_landing_notice = true
+
+
 ## Unlocks every achievement whose condition is now met. Returns the new ids.
 static func check_all(now_unix: float = -1.0) -> Array[String]:
 	var out: Array[String] = []
@@ -134,12 +162,8 @@ static func check_all(now_unix: float = -1.0) -> Array[String]:
 	# Two passes so the "unlock N achievements" meta achievement can trigger in the same check.
 	for _pass: int in 2:
 		for a: Dictionary in defs():
-			var id: String = str(a["id"])
-			if is_unlocked(id) or not met(a):
-				continue
-			unlocked_map()[id] = t
-			out.append(id)
-			EventBus.achievement_unlocked.emit(id)
+			if _award(a, t):
+				out.append(a["id"])
 	return out
 
 
@@ -165,6 +189,9 @@ func _process(delta: float) -> void:
 	_t = 0.0
 	var found: Array[String] = Codex.scan(world)
 	var got: Array[String] = check_all()
+	if _landing_notice:
+		got.append("home_landed")
+		_landing_notice = false
 	Designs.check_unlocks(_first)  # [skins] Lumi's unlockable designs (quiet on the first check after loading)
 	if _first:
 		_first = false

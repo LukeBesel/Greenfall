@@ -96,9 +96,10 @@ func test_serialization_round_trip() -> void:
 
 
 func test_unlock_gating() -> void:
+	GameState.flags["locker_owned"] = true
 	assert_true(LumiStyle.option_unlocked("head", "fin"))
 	assert_true(LumiStyle.option_unlocked("eye_shape", "crescent"))
-	assert_false(LumiStyle.option_unlocked("eye_shape", "round"), "round eyes come with Lumi Level 3")
+	assert_false(LumiStyle.option_unlocked("eye_shape", "round"), "round eyes come with Lumi Level 15 (Lucas, 15 Dec: earned later)")
 	assert_false(LumiStyle.option_unlocked("head", "catears"))
 	assert_false(LumiStyle.swatch_unlocked("violet"))
 	GameState.flags["skins_unlocked"] = ["aurora", "nova"]
@@ -106,7 +107,9 @@ func test_unlock_gating() -> void:
 	assert_true(LumiStyle.swatch_unlocked("violet"), "and their colours")
 	# Condition (Requests) and achievement unlocks.
 	assert_false(LumiStyle.option_unlocked("companion", "firefly"))
-	GameState.stats["contracts_done"] = 3
+	GameState.stats["contracts_done"] = 9
+	assert_false(LumiStyle.option_unlocked("companion", "firefly"), "the firefly takes 10 Requests (Lucas, 15 Dec: earned later)")
+	GameState.stats["contracts_done"] = 10
 	assert_true(LumiStyle.option_unlocked("companion", "firefly"))
 	assert_false(LumiStyle.option_unlocked("head", "halo"))
 	Achievements.unlocked_map()["restored_1"] = 1.0
@@ -184,8 +187,9 @@ func test_custom_style_on_a_model() -> void:
 	m.set_meta("lumi_style", s)
 	add_child_autofree(m)
 	assert_not_null(m.get_node_or_null("LumiStyleRig"))
-	assert_not_null(m._face_mat.next_pass, "heart eyes overlay")
-	assert_lt(float(m._face_mat.get_shader_parameter("eye_radius")), 0.0, "native eyes hidden")
+	assert_null(m._face_mat.next_pass, "heart eyes use the single visor pass")
+	assert_eq(int(m._face_mat.get_shader_parameter("eye_shape")), PatchModel.EYE_SHAPES.find("heart"))
+	assert_gt(float(m._face_mat.get_shader_parameter("eye_radius")), 0.0, "native eyes stay visible")
 	for n: String in ["lumi_halo", "lumi_medkit", "lumi_drone"]:
 		assert_eq(m.find_children(n, "", true, false).size(), 1, n)
 	assert_true(LumiStyle._close(LumiStyle.laser_of(m), Color("#ff5480"), 0.002))
@@ -252,7 +256,7 @@ func test_saved_looks() -> void:
 func test_builder_opens_and_wears() -> void:
 	GameState.flags["skins_unlocked"] = ["aurora", "pixel"]
 	var b: LumiBuilder = LumiBuilder.open(null, self)
-	await wait_frames(2)
+	await wait_physics_frames(2)
 	for slot: String in b._order:
 		b._select(slot, false)
 	b._select("head", false)
@@ -262,7 +266,7 @@ func test_builder_opens_and_wears() -> void:
 	b._process(0.2)
 	var want: Dictionary = b.edit.duplicate(true)
 	b._done()
-	await wait_frames(1)
+	await wait_physics_frames(1)
 	assert_true(LumiStyle.same(LumiStyle.current(), want))
 
 
@@ -274,7 +278,7 @@ func test_builder_embeds_as_a_control() -> void:
 	add_child_autofree(box)
 	var b := LumiBuilder.new()
 	box.add_child(b)
-	await wait_frames(2)
+	await wait_physics_frames(2)
 	assert_false(b.standalone)
 	b._set_value("head", "wings")
 	b._process(0.2)

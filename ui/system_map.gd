@@ -20,6 +20,7 @@ signal closed
 
 const HOLO := Color(0.9, 0.9, 0.87)  # [g7] was teal  # [v2map] seed-keeper teal, as the survey map
 const GOLD := Color(1.0, 0.78, 0.36)
+const OrbitEmblem := preload("res://ui/orbit_emblem.gd")
 const AU_UNITS: float = 8.0
 const FOV: float = 42.0
 const NEAR: float = 0.05
@@ -52,6 +53,7 @@ var travel: bool = false
 ## [v2map] Travel mode, the planet Lumi is on: back to the rocket's hub list (set by the picker).
 var on_here: Callable = Callable()
 var selected: int = 0
+var _rocket_choice := -1  # explicit selection for this world, independent of the survey map
 var _root: Control
 var _svc: SubViewportContainer
 var _vp: SubViewport
@@ -69,7 +71,8 @@ var _marker: MeshInstance3D
 var _ship: ShipModel  # [ship] Lumi's ship at its current tier
 var _cards: Control
 var _panel: PanelContainer
-var _first: Control
+var _first: Button
+var _accept_hint: PromptLabel
 var _fade: ColorRect
 var _fly_from: int = -1
 var _fly_to: int = -1
@@ -123,12 +126,11 @@ func open_map(from_planet: bool = false, p_travel: bool = false) -> void:
 	is_open = true
 	travel = p_travel  # [v2map]
 	selected = clampi(Homeward.current_planet(), 0, Homeward.planets().size() - 1)
-	# [v9c] From the rocket, the card's "Build the drive" step: the next planet comes up selected,
-	# so its drive row (the Build button) shows at once. On Verdance itself the panel had no drive
-	# row and nothing said to pick another planet.
-	var nk: int = selected + 1
-	if travel and nk < Homeward.planets().size() and Homeward.discovered(nk) and int(Homeward.planet_def(nk).get("nav", 0)) > Homeward.drive():
-		selected = nk
+	# Closing via a panel button can leave a zoom behind. Start from
+	# overview every time, so the first A still zooms before confirming.
+	_zoom_planet = -1
+	if travel and not OnePlanet.on() and not HomewardDirector.home_ready(world):
+		selected = _rocket_destination(selected)
 	get_viewport().disable_3d = true  # the district behind is fully covered: don't render it
 	_build()
 	_root.visible = true
@@ -156,6 +158,34 @@ func open_map(from_planet: bool = false, p_travel: bool = false) -> void:
 		world.hud.visible = false
 	Codex.unlock("homeward:binary_suns")
 	Audio.play("whoosh", 0.7, -8.0)
+
+
+func _rocket_destination(here: int) -> int:
+	if _rocket_choice >= 0 and Homeward.discovered(_rocket_choice):
+		return _rocket_choice
+	# Follow the tool named on Verdance's objective card. The Mk VI
+	# purchase lives on its destination even before we can launch.
+	if here == 0 and StoryArc.can_revisit_verdance():
+		var trip := StoryArc.verdance_trip()
+		if not trip.is_empty():
+			var port := int(trip.source)
+			# A telescope sighting alone cannot unlock the drive purchase.
+			var build := bool(trip.needs_drive) and Homeward.charted(port, Homeward.pct_list())
+			if Homeward.planet_open(port) and Homeward.discovered(port) \
+					and (build or launch_blocker(world, port).is_empty()):
+				return port
+	# Keep the next drive's Build button in reach before it is installed.
+	var onward := here + 1
+	if Homeward.discovered(onward) and int(Homeward.planet_def(onward).get("nav", 0)) > Homeward.drive():
+		return onward
+	# A telescope sighting can put Tidewell on the map before it has a
+	# chart. Offer the first route both ways until a second flight is real.
+	if here <= 1 and launch_blocker(world, 1 - here).is_empty():
+		for k: int in range(2, Homeward.planets().size()):
+			if launch_blocker(world, k).is_empty():
+				return here
+		return 1 - here
+	return here
 
 
 func close_map(keep_paused: bool = false) -> void:
@@ -275,6 +305,7 @@ func _teardown() -> void:
 	_svc = null
 	_vp = null
 	_first = null
+	_accept_hint = null
 	_panel = null
 
 
@@ -621,11 +652,13 @@ func _frame(to: Transform3D, off: Vector2, dur: float) -> void:
 
 func _zoom_to(k: int) -> void:
 	_zoom_planet = k
+	_sync_accept_hint()
 	_frame(_planet_frame(k, _zoom_dist(k)), _zoom_off(), 1.3)
 
 
 func _unzoom() -> void:
 	_zoom_planet = -1
+	_sync_accept_hint()
 	_frame(_ov_xf, _ov_off, 1.0)
 
 
@@ -653,22 +686,15 @@ func _bar(v: float, col: Color) -> ProgressBar:
 	b.show_percentage = false
 	b.custom_minimum_size = Vector2(0, 5)
 	b.max_value = 1.0
+	b.step = 0.0  # Keep the first few clears and the final missing hex in the meter.
 	b.value = v
 	b.add_theme_stylebox_override("fill", UITheme.box(col, Color(0, 0, 0, 0), 0, 3, 0))
 	b.add_theme_stylebox_override("background", UITheme.box(Color(HOLO, 0.12), Color(0, 0, 0, 0), 0, 3, 0))
 	return b
 
 
-func _button(b: Button) -> void:
-	b.add_theme_stylebox_override("normal", UITheme.box(Color(HOLO, 0.12), Color(HOLO, 0.5), 1, 2, 8))
-	b.add_theme_stylebox_override("hover", UITheme.box(Color(HOLO, 0.26), Color(HOLO, 0.9), 1, 2, 8))
-	b.add_theme_stylebox_override("pressed", UITheme.box(Color(HOLO, 0.4), HOLO, 1, 2, 8))
-	b.add_theme_stylebox_override("focus", UITheme.box(Color(HOLO, 0.26), Color.WHITE, 1, 2, 8))
-	b.add_theme_stylebox_override("disabled", UITheme.box(Color(HOLO, 0.04), Color(HOLO, 0.15), 1, 2, 8))
-	b.add_theme_color_override("font_color", HOLO.lerp(Color.WHITE, 0.6))
-	b.add_theme_color_override("font_hover_color", Color.WHITE)
-	b.add_theme_color_override("font_focus_color", Color.WHITE)
-	b.add_theme_color_override("font_disabled_color", Color(HOLO, 0.4))
+func _button(b: Button, accent := ObjectiveCard.ICE) -> void:
+	RocketPicker.style_flight_button(b, accent)
 	b.clip_text = true
 
 
@@ -679,22 +705,64 @@ func _wrap(text: String, size: int, col: Color) -> Label:
 	return l
 
 
+## A local hop carries the stack. At an interplanetary departure the
+## current slot keeps Lumi's chest, any reserved pickup and the stack.
+func _cargo_note() -> String:
+	if not travel or _locked or not world:
+		return ""
+	var pilot := world.get("patch") as Patch
+	if not pilot or (pilot.carried.is_empty() and pilot.compartment.reserved_fill() <= 0.0):
+		return ""
+	var origin := Homeward.current_planet()
+	if origin < 0:
+		return ""
+	# TRANSLATORS: %s is the planet being left.
+	return tr("Your load stays on %s. Parts travel with you.") % Homeward.planet_name(origin)
+
+
+## An earned keepsake on Verdance, even when looking back from another
+## planet. Projected crew work and the next flight price are not awards.
+func _planet_heading(k: int) -> Control:
+	var title := UITheme.label(Homeward.planet_name(k).to_upper(), 20, ObjectiveCard.PAPER)
+	title.add_theme_font_override("font", UITheme.face("semibold"))
+	if k != 0 or OnePlanet.on():
+		return title
+	var renewed := Homeward.restored(0) and Homeward.beat_done(Homeward.GREEN_SHOWN)
+	if not renewed and not Homeward.beat_done(Homeward.ORBIT_LOG):
+		return title
+	var heading := HBoxContainer.new()
+	heading.add_theme_constant_override("separation", 8)
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	heading.add_child(title)
+	var mark := OrbitEmblem.new()
+	mark.name = "VerdanceEmblem"
+	mark.keepsake = true
+	mark.restored = renewed
+	mark.custom_minimum_size = Vector2(124, 24)
+	heading.add_child(mark)
+	return heading
+
+
 ## The selected planet: what it is, where it stands, the one thing to do there, and a one-line
 ## system summary. The only text on the map.
 func _info_panel() -> PanelContainer:
 	var k: int = selected
 	var d: Dictionary = Homeward.planet_def(k)
 	var pc := PanelContainer.new()
-	pc.add_theme_stylebox_override("panel", Inst.panel(14))
+	ObjectiveCard.frame(pc)
+	pc.get_theme_stylebox("panel").set_content_margin_all(14)
 	pc.custom_minimum_size = Vector2(PANEL_W, 0)
 	var b := VBoxContainer.new()
-	b.add_theme_constant_override("separation", 7)
+	# Keep the drive quote and planet controls in frame at 150% UI scale.
+	var height := get_viewport().get_visible_rect().size.y if is_inside_tree() else 720.0
+	b.add_theme_constant_override("separation", 2 if height < 550.0 else 7)
 	pc.add_child(b)
 	var t: Dictionary = WorldGen.world_type(str(d.get("type", "")))
 	b.add_child(UITheme.label(tr("%s  ·  %.2f AU") % [tr(str(t.get("name", "Home world"))), SolarSystem.orbit_au(_pid_of(k))], 11, Color(HOLO, 0.7)))
-	b.add_child(UITheme.label(Homeward.planet_name(k).to_upper(), 20, HOLO.lerp(Color.WHITE, 0.5)))
+	b.add_child(_planet_heading(k))
 	var here: bool = k == Homeward.current_planet()
 	var why: String = launch_blocker(world, k)
+	var cargo_note := _cargo_note() if why.is_empty() and not here else ""
 	var status: String
 	var status_col: Color = UITheme.MUTED
 	if _locked:
@@ -703,15 +771,24 @@ func _info_panel() -> PanelContainer:
 	elif here:
 		status = tr("Lumi is here")
 		status_col = GOLD
+	elif not cargo_note.is_empty():
+		status = cargo_note
+		status_col = GOLD
 	elif Homeward.restored(k):
 		status = tr("Restored")
 		status_col = UITheme.GREEN
 	elif why == "":
-		status = tr("Ready to launch")
+		# Fitting Mk V can put Launch in focus before Lumi leaves this map.
+		# Explain the return trip here, after any blocker or cargo warning.
+		status = tr("You can fly straight back to Verdance.") if _first_trip(k) else tr("Ready to launch")
 		status_col = UITheme.GREEN
 	else:
 		status = why
 	b.add_child(_wrap(status, 13, status_col))
+	if Homeward.discovered(k) and Homeward.planet_open(k):
+		var forecast := preload("res://systems/thermal_control.gd").forecast(_pid_of(k))
+		if forecast != "":
+			b.add_child(_wrap(forecast, 13, HOLO))
 	var p: float = Homeward.clean_share(k)  # [away] the HUD's planet %, with the crews' away work
 	if (here or p > 0.0 or Homeward.world_of(k) >= 0) and not OnePlanet.on():
 		var row := HBoxContainer.new()
@@ -720,9 +797,12 @@ func _info_panel() -> PanelContainer:
 		bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(bar)
-		# [v13goals] Verdance's bar is Lumi's Bloom Core (Homeward.measure_current), not the cleaned
-		# ground the survey map counts: say so, so the two numbers never share a word.
-		var pct_t: String = (tr("Bloom Core %d%%") if k == 0 else "%d%%") % int(floor(p * 100.0 + 0.0001))
+		# Share the survey's precision. The first Ochre job clears only 3 of 5,499.
+		var pct_t := HUD.fmt_small_pct(p * 100.0) + "%"
+		if Homeward.projected(k):
+			pct_t = "~" + pct_t
+		if not Homeward.blocking_tech(k).is_empty() and p >= Homeward.cap_for(k) - Homeward.SHARE_EPS and p < 1.0:
+			pct_t = tr("%s restored") % pct_t
 		row.add_child(UITheme.label(pct_t, 13, Color.WHITE))
 		b.add_child(row)
 	var one: bool = OnePlanet.on()  # [g7] nothing about the trip home or other planets on the card
@@ -774,8 +854,30 @@ func _info_panel() -> PanelContainer:
 	if Homeward.picks() > 0:
 		foot += "  ·  " + tr("%d Heirloom picks") % Homeward.picks()
 	b.add_child(_wrap(foot, 11, UITheme.MUTED))
-	b.add_child(_wrap(tr("Left/Right planet  ·  A zoom  ·  B back"), 10, Color(HOLO, 0.55)))
+	if not _locked:
+		b.add_child(_controls())
 	return pc
+
+
+## Keep each key with its label as longer translations wrap.
+func _controls() -> HFlowContainer:
+	var row := HFlowContainer.new()
+	row.add_theme_constant_override("h_separation", 10)
+	row.add_theme_constant_override("v_separation", 2)
+	var ink := Color(HOLO, 0.8)
+	if Homeward.discovered(1):
+		row.add_child(PromptLabel.new(tr("{ui_left}{ui_right}  planet"), 12, ink))
+	_accept_hint = PromptLabel.new("", 12, ink)
+	_sync_accept_hint()
+	row.add_child(_accept_hint)
+	row.add_child(PromptLabel.new(tr("{ui_cancel}  back"), 12, ink))
+	return row
+
+
+func _sync_accept_hint() -> void:
+	if is_instance_valid(_accept_hint):
+		_accept_hint.visible = _zoom_planet < 0 or not _first.disabled
+		_accept_hint.set_template(tr("{ui_accept}  zoom") if _zoom_planet < 0 else tr("{ui_accept}  confirm"))
 
 
 ## [g7] What is left to do on this planet, from what the map (M) already counts: how much is
@@ -786,12 +888,27 @@ func _left_to_do(b: VBoxContainer) -> void:
 	var gv: GlobeView = (layers as Object).get("survey") as GlobeView if layers is Object else null
 	if gv == null or not gv.areas_fn.is_valid():
 		return
-	var pr: Dictionary = GlobeView.progress_of(gv.areas_fn.call())
+	var pr := gv.survey_progress()
 	b.add_child(UITheme.label(tr("%d%% clean") % int(pr["pct"]), 22, Color.WHITE))
 	var bar := _bar(float(pr["frac"]), UITheme.GREEN)
 	b.add_child(bar)
-	b.add_child(_wrap(tr("%d of %d bases clean") % [int(pr["done"]), int(pr["total"])], 13, HOLO))
+	var status := tr("%d of %d bases clean") % [int(pr["done"]), int(pr["total"])]
+	if not str(pr.destination).is_empty():
+		status = tr("Next stop, %s. Pick it at the rocket.") % str(pr.destination)
+	# On arrival the last unfinished yard is still counted as incomplete.
+	# Keep its name visible until the final street is clear.
+	elif pr.done >= pr.total - 1 and pr.pct < 100 and not pr.local.is_empty() and pr.local.ok < pr.local.n:
+		status = tr("%s: %s%% clean") % [pr.local.name, GlobeView._area_pct(pr.local)]
+	b.add_child(_wrap(status, 13, HOLO))
 	b.add_child(_wrap(tr("%s of %s hexes around the bases") % [GlobeView._num(int(pr["ok"])), GlobeView._num(int(pr["n"]))], 12, UITheme.MUTED))
+
+
+func _first_trip(k: int) -> bool:
+	return travel and k == 1 and Homeward.current_planet() == 0 and Homeward.world_of(1) < 0
+
+
+func _show_drill(k: int) -> bool:
+	return _first_trip(k) and Homeward.planet_open(k) and Homeward.unlocked(k) and not Homeward.has_tech("deep_drill")
 
 
 ## [v7arc] The selected planet's part in the trip home (data/story_arc.json): what it gives toward
@@ -800,7 +917,22 @@ func _arc_rows(b: VBoxContainer, k: int, here: bool) -> void:
 	if not Homeward.discovered(k) or StoryArc.block(k).is_empty():
 		return
 	b.add_child(_wrap(StoryArc.gives_text(k), 12, UITheme.GREEN if StoryArc.given(k) else GOLD))
-	if not here and not StoryArc.given(k) and StoryArc.reason(k) != "":
+	# Older completed worlds can predate tools. Match the local map:
+	# keep the earned credit without advertising the same cleanup again.
+	if Homeward.restored(k):
+		return
+	var tech: String = Homeward.blocking_tech(k)
+	# The flight briefing already covers the solar mirrors. Leave the
+	# reason to come back beside Launch, including after Continue.
+	if _show_drill(k):
+		b.add_child(_wrap(" ".join(HomewardDirector.exit_lines("drive_built")), 12, HOLO))
+		return
+	var trip := StoryArc.verdance_return_hint() if k == 0 else StoryArc.local_tool_goal(k)
+	if trip != "":
+		b.add_child(_wrap(trip, 12, HOLO))
+	elif tech != "" and Homeward.clean_share(k) >= Homeward.cap_for(k) - Homeward.SHARE_EPS:
+		b.add_child(_wrap(StoryArc.tool_goal(tech), 12, GOLD))
+	elif not here and not StoryArc.given(k) and StoryArc.reason(k) != "":
 		b.add_child(_wrap(StoryArc.reason(k), 12, HOLO.lerp(Color.WHITE, 0.35)))
 
 
@@ -819,7 +951,7 @@ func _home_meter(b: VBoxContainer) -> void:
 		bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(bar)
 	b.add_child(row)
-	b.add_child(_wrap(tr(str(StoryArc.home().get("why", ""))), 11, Color(HOLO, 0.7)))
+	b.add_child(_wrap(StoryArc.route_hint(), 12, HOLO))
 
 
 ## The interplanetary drive, shown only where it matters: the selected planet needs a better drive,
@@ -839,17 +971,26 @@ func _drive_row(b: VBoxContainer, k: int) -> void:
 		needs = true
 	if not needs and not home:
 		return
-	b.add_child(_wrap("%s  ·  %s" % [tr(str(nd["name"])), Homeward.cost_text(nd.get("cost", {}))], 12, GOLD))
+	b.add_child(_wrap(tr(str(nd["name"])), 13, GOLD))
+	var cost: Dictionary = nd.get("cost", {})
+	if not cost.is_empty():
+		b.add_child(BenchKit.flight_price(cost))
 	var why: String = Homeward.drive_blocker(Homeward.at_home_site(world))
 	var bb := Button.new()
 	bb.custom_minimum_size = Vector2(0, 34)
 	bb.text = tr("Build the drive") if why == "" else why
 	bb.disabled = why != "" or _locked
-	_button(bb)
+	# On the newly charted destination, Launch is still locked. Give
+	# the next press after zoom to the purchase, then rebuild on Launch.
+	if _first and _first.disabled and not bb.disabled:
+		_first = bb
+	_button(bb, GOLD)
+	bb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	bb.clip_text = false
 	bb.pressed.connect(func() -> void:
 		if Homeward.buy_drive(Homeward.at_home_site(world)):
 			Audio.play("buy", 1.0, -4.0)
-			HomewardDirector.on_drive_built(world)
+			HomewardDirector.on_drive_built(world, _show_drill(k))
 			_rebuild_cards())
 	b.add_child(bb)
 
@@ -862,7 +1003,7 @@ static func launch_blocker(w: Node, k: int) -> String:
 		return TranslationServer.translate("Not discovered yet")
 	if not Homeward.planet_open(k):  # [v7play] not built for this release yet (data/homeward.json "open")
 		return TranslationServer.translate(str(Homeward.closed_cfg().get("map_line", "Not ready yet")))
-	var r: String = Homeward.reach_blocker(k, Homeward.drive(), Homeward.pct_list())
+	var r: String = Homeward.flight_blocker(k)
 	if r != "":
 		return r
 	if w != null and w.has_method("rocket_status"):
@@ -874,6 +1015,8 @@ static func launch_blocker(w: Node, k: int) -> String:
 func _select(k: int, zoom: bool = false) -> void:
 	if k < 0 or k >= _planets.size() or not Homeward.discovered(k):
 		return
+	if travel and not _locked:
+		_rocket_choice = k
 	if k != selected:
 		selected = k
 		_rebuild_cards()
@@ -946,7 +1089,7 @@ func _process(delta: float) -> void:
 		_cam.frustum_offset = _off_from.lerp(_off_to, e)
 	else:
 		# Overview: a slow drift so the starfield shells slide past each other.
-		var drift := Transform3D(Basis(Vector3.UP, sin(_t * 0.07) * 0.08), Vector3.ZERO) * _ov_xf
+		var drift := Transform3D(Basis(Vector3.UP, sin(Calm.t(_t) * 0.07) * 0.08), Vector3.ZERO) * _ov_xf  # [a11y] still: no drift
 		_cam.global_transform = _cam.global_transform.interpolate_with(drift, clampf(delta * 0.8, 0.0, 1.0))
 		_cam.frustum_offset = _ov_off
 	# Restoration can change while the map is open: retint the globes, don't rebuild.
@@ -963,8 +1106,9 @@ func _process(delta: float) -> void:
 				g.set_restoration(pc)
 	if _ship and not (_fly_t >= 0.0 and _fly_from >= 0 and _fly_to >= 0):  # [ship] parked by the current planet
 		var hk: int = clampi(Homeward.current_planet(), 0, _planets.size() - 1)
-		_ship.position = _planet_pos(hk) + Vector3(cos(_t * 0.25), 0.35, sin(_t * 0.25)) * 1.7
-		ShipModel.face_along(_ship, Vector3(-sin(_t * 0.25), 0, cos(_t * 0.25)))
+		var st: float = Calm.t(_t)  # [a11y] Reduced motion: the parked ship holds its place
+		_ship.position = _planet_pos(hk) + Vector3(cos(st * 0.25), 0.35, sin(st * 0.25)) * 1.7
+		ShipModel.face_along(_ship, Vector3(-sin(st * 0.25), 0, cos(st * 0.25)))
 	# Interplanetary flight marker.
 	if _fly_t >= 0.0 and _fly_from >= 0 and _fly_to >= 0:
 		_fly_t = minf(1.0, _fly_t + delta / _fly_dur)

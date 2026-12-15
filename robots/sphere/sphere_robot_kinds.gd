@@ -28,9 +28,23 @@ static func profile(type_id: String) -> Dictionary:
 	return PROFILES.get(type_id, PROFILES["scoopie"])
 
 
-static func role_of(type_id: String) -> String:
+## Older saves did not store the job chosen at the Bot Bay. An empty Multibot
+## returning from the scale still has a delivery in its log.
+static func saved_role(r: Dictionary) -> String:
+	var assigned := str(r.get("role", ""))
+	if assigned == "" and r.get("type", "") == "multibot":
+		var loaded := r.get("carry", []) is Array and not (r.get("carry", []) as Array).is_empty()
+		var history: Dictionary = r.get("log", {})
+		if loaded or (float(history.get("hauled", 0.0)) > 0.0 and float(history.get("junk", 0.0)) == 0.0):
+			assigned = "haul"
+	return role_of(str(r.get("type", "")), assigned)
+
+
+static func role_of(type_id: String, assigned: String = "") -> String:
 	var r: String = str(Economy.robots.get(type_id, {}).get("role", "clean"))
-	return "clean" if r == "any" else r
+	if r == "any":
+		return "haul" if assigned == "haul" else "clean"
+	return r
 
 
 ## [g11] The fastest each type drives on screen. Lumi walks 4.6 m/s; with Mk tiers and Drive Motors
@@ -46,19 +60,26 @@ static func top_speed(type_id: String) -> float:
 
 
 ## The speed stat as upgraded (data/robots.json, tiers and research included).
-static func stat_speed(type_id: String, tier: int) -> float:
-	var v: float = Economy.robot_stat(type_id, "speed", tier)
+static func stat_speed(type_id: String, tier: int, levels: Variant = null) -> float:
+	var v: float = Economy.robot_stat(type_id, "speed", tier, 0.0, levels)
 	return v if v > 0.0 else 1.6
 
 
 ## Ground speed in m/s: the type's speed stat for the tier, up to its calm top speed.
-static func speed(type_id: String, tier: int) -> float:
-	return minf(stat_speed(type_id, tier), top_speed(type_id))
+static func speed(type_id: String, tier: int, levels: Variant = null) -> float:
+	return minf(stat_speed(type_id, tier, levels), top_speed(type_id))
 
 
 ## How much more a Haul Bug carries for the speed it has past its top speed (1 below it).
-static func load_mult(type_id: String, tier: int) -> float:
-	return maxf(1.0, stat_speed(type_id, tier) / top_speed(type_id))
+static func load_mult(type_id: String, tier: int, levels: Variant = null) -> float:
+	return maxf(1.0, stat_speed(type_id, tier, levels) / top_speed(type_id))
+
+
+## Both the driver and the Bot Bay use whole fork slots after the road speed cap.
+## The Bay can quote the next level without applying an upgrade to the live fleet.
+static func bale_limit(type_id: String, tier: int, levels: Variant = null) -> int:
+	var fork := Economy.robot_stat(type_id, "carry", tier, 0.0, levels)
+	return maxi(1, int(fork * load_mult(type_id, tier, levels)))
 
 
 ## Sets a SphereBot up to move like `type_id`.

@@ -2,7 +2,7 @@ class_name EasterEggs
 extends Node3D
 ## Small original secrets spread through the districts (data/eggs.json). Each district gets a
 ## deterministic set of eggs at deterministic spots (seeded by the district's field seed).
-## Found eggs give a toast, a small reward, a WREN line, flags["egg_<id>"] and stats.eggs_found;
+## Found eggs give a toast, a small reward, flags["egg_<id>"] and stats.eggs_found;
 ## they stay in the world afterwards as little landmarks you can still poke.
 
 var world: Node
@@ -81,15 +81,25 @@ func setup() -> void:
 
 var hub_index: int = 0  # the hub whose eggs these are (set by the frame host)
 var frame_cells := PackedInt32Array()  # that hub's region
+var _placing_eggs: bool = false
+
+
+func globe_eggs(data: Dictionary, planet: String, field_seed: int) -> Array[String]:
+	var ids := district_eggs(order, defs, hub_index, field_seed + hub_index * 977, int(data.get("per_district", 9)),
+		hub_index != 0, "", int(data.get("wild_per_district", 4)))
+	# Append only, so the seeded positions of the other curiosities stay put.
+	var frontier := EggPropsLate.globe_frontier(planet, hub_index)
+	ids.append_array(EggPropsLate.frontier_eggs(order, defs, frontier))
+	return ids
 
 
 func _setup_globe(data: Dictionary) -> void:
 	# [v5load] Behind the loading screen this plans and spawns across frames (the caller waits with
 	# BuildBudget.idle()); without a budget it runs in one go, as before.
+	_placing_eggs = true
 	BuildBudget.busy += 1
 	var f: SphereField = world.field
-	var ids: Array[String] = district_eggs(order, defs, hub_index, f.seed_value + hub_index * 977, int(data.get("per_district", 9)),
-		hub_index != 0, "", int(data.get("wild_per_district", 4)))
+	var ids := globe_eggs(data, PlanetCfg.current_or(), f.seed_value)
 	await BuildBudget.check("eggs:pick")
 	var avoid: Array[Vector3] = [Vector3.ZERO]
 	var so: Node = world.get("orbit")
@@ -99,23 +109,107 @@ func _setup_globe(data: Dictionary) -> void:
 	for s: Dictionary in Outposts.plan_cells(self, f, frame_cells, {}, hub_index):  # keep off the outpost slabs
 		avoid.append(s["pos"] as Vector3)
 	await BuildBudget.check("eggs:outposts")
-	var plan: Array[Dictionary] = plan_spots_cells(self, f, frame_cells, ids, defs, avoid, f.seed_value + 9091 + hub_index * 31)
+	var plan: Array[Dictionary] = await plan_spots_cells_async(self, f, frame_cells, ids, defs, avoid, f.seed_value + 9091 + hub_index * 31)  # [perf] an egg a slice
+	if "vending" in ids and PlanetCfg.current_or() == "verdance" and so is SliceOrbit:
+		var globe := (so as SliceOrbit).globe
+		var site: SitePrefab = globe.site_manager.prefab(hub_index) if globe and globe.site_manager else null
+		if site and site.content:
+			for town in site.content.get_children():
+				if town is VerdanceSite:
+					_move_road_vending(town, f, plan, avoid)
+					break
 	for p: Dictionary in plan:
 		await BuildBudget.check("eggs:spawn")
 		_spawn(p)
-	BuildBudget.busy -= 1
+	_finish_placement()
 	print("[eggs] hub %d: %d eggs, %d props placed" % [hub_index, ids.size(), placed.size()])
 	if _jukebox_node:
 		StorySfx.prewarm_music_box()
+	if "stars" in ids:
+		_build_stars()
 	_migrate_collected()
 	EventBus.junk_scooped.connect(_on_scooped)
 	EventBus.hex_cleaned.connect(func(_h: int, _p: Vector3, _b: BigNum) -> void: _refresh_visibility())
 	_refresh_visibility()
 
 
+## The hub frame shares the town's coordinates. Move only a machine on
+## asphalt, after the last random draw, so every other find stays put.
+func _move_road_vending(town: VerdanceSite, f: SphereField, plan: Array[Dictionary], avoid: Array[Vector3]) -> void:
+	var layout := town.layout
+	for egg in plan:
+		if egg.id != "vending":
+			continue
+		var p: Vector3 = egg.pos
+		var at := Vector2(p.x, p.z)
+		if at.length() > town.town_r or layout.surface_at(p.x, p.z) != CityLayout.Surface.ROAD:
+			continue
+		var used: Array[Vector3] = avoid.duplicate()
+		for other in plan:
+			if other.id != egg.id:
+				used.append(other.pos)
+		for lm: Dictionary in f.landmarks:
+			used.append(to_local(lm.pos))
+		var reach := TargetReach.for_field(f, get_world_3d().direct_space_state)
+		for ring: int in range(1, 7):
+			for k: int in 16:
+				var toward := Vector2.RIGHT.rotated(TAU * k / 16.0)
+				var q := at + toward * (1.5 * ring)
+				var key := layout.block_key_at(q.x, q.y)
+				if not layout.blocks.has(key) or q.length() < 15.0 or q.length() > town.town_r:
+					continue
+				# Leave the cabinet's full footprint on the inside of the kerb.
+				var offset := (q - Vector2(key) * CityLayout.PITCH).abs()
+				if maxf(offset.x, offset.y) > (CityLayout.PITCH - CityLayout.ROAD_W) * 0.5 - 1.0:
+					continue
+				if layout.surface_at(q.x, q.y) not in [CityLayout.Surface.SIDEWALK, CityLayout.Surface.LOT]:
+					continue
+				if town._lane_blocks(q, 0.8) or (town.furniture and not town.furniture._clear_of(q, 1.5)):
+					continue
+				if used.any(func(u: Vector3) -> bool: return q.distance_to(Vector2(u.x, u.z)) < 5.0):
+					continue
+				var wp := f.terrain.ground(to_global(Vector3(q.x, 0, q.y)).normalized())
+				var hid := f.hex_at(wp)
+				if hid not in frame_cells or f.hex_hub[hid] != 0 or f.ground_height(hid, wp) > 0.05:
+					continue
+				if f.keep_out.is_valid() and f.keep_out.call(wp.normalized()):
+					continue
+				# Face the street, leaving a reachable spot in front for Lumi and the can.
+				var front := wp - global_basis * Vector3(toward.x, 0, toward.y) * 1.5
+				if not reach.is_free(wp) or not reach.escapes(front):
+					continue
+				egg.pos = to_local(wp)
+				egg.hex = hid
+				egg.yaw = atan2(-toward.x, -toward.y)
+				return
+
+
 ## plan_spots for a globe hub region, in `frame`'s local metres (+Y up): open, clean-able land away
 ## from the yard, wrecks, heaps, water and each other. Deterministic per hub.
 static func plan_spots_cells(frame: Node3D, f: SphereField, cells: PackedInt32Array, ids: Array[String], all_defs: Dictionary, avoid: Array[Vector3], seed_v: int) -> Array[Dictionary]:
+	var st: Dictionary = _spots_begin(frame, f, cells, avoid, seed_v)
+	if st.is_empty():
+		return []
+	for egg_id: String in ids:
+		_spots_egg(st, frame, f, egg_id, all_defs)
+	return st["out"]
+
+
+## [perf] plan_spots_cells over frames under a budget (a hub switch in play: the whole plan was
+## 40-45 ms of one frame), one egg a slice. The same calls in the same order: the same spots.
+static func plan_spots_cells_async(frame: Node3D, f: SphereField, cells: PackedInt32Array, ids: Array[String], all_defs: Dictionary, avoid: Array[Vector3], seed_v: int) -> Array[Dictionary]:
+	var st: Dictionary = _spots_begin(frame, f, cells, avoid, seed_v)
+	if st.is_empty():
+		return []
+	for egg_id: String in ids:
+		await BuildBudget.check("eggs:plan")
+		if not is_instance_valid(frame) or not frame.is_inside_tree():
+			return st["out"]
+		_spots_egg(st, frame, f, egg_id, all_defs)
+	return st["out"]
+
+
+static func _spots_begin(frame: Node3D, f: SphereField, cells: PackedInt32Array, avoid: Array[Vector3], seed_v: int) -> Dictionary:
 	var r := RandomNumberGenerator.new()
 	r.seed = seed_v
 	var used: Array[Vector3] = avoid.duplicate()
@@ -125,47 +219,54 @@ static func plan_spots_cells(frame: Node3D, f: SphereField, cells: PackedInt32Ar
 		if f.hex_hub[c] == 0 and not f.is_water(c):
 			hexes.append(c)
 	if hexes.is_empty():
-		return out
+		return {}
 	var lms: Array[Vector3] = []
 	for lm: Dictionary in f.landmarks:
 		lms.append(frame.to_local(lm["pos"]))
-	for egg_id: String in ids:
-		var d: Dictionary = all_defs[egg_id]
-		var n_parts: int = int(d.get("parts", 1))
-		var has_final: bool = d.has("final")
-		var min_r: float = maxf(15.0, float(d.get("min_spawn_dist", 0.0)))
-		for part: int in n_parts + (1 if has_final else 0):
-			var best := Vector3.INF
-			var best_hex: int = -1
-			for attempt: int in 120:
-				var hid: int = hexes[r.randi() % hexes.size()]
-				var c: Vector3 = frame.to_local(f.hex_center(hid))
-				var p: Vector3 = c + Vector3(r.randf_range(-1, 1), 0, r.randf_range(-1, 1)) * f.hex_size * 0.6
-				var wp: Vector3 = f.terrain.ground(frame.to_global(p).normalized())
-				if f.hex_at(wp) != hid or Vector2(p.x, p.z).length() < min_r or f.ground_height(hid, wp) > 0.05:
-					continue
-				if f.keep_out.is_valid() and bool(f.keep_out.call(wp.normalized())):
-					continue  # [v3city] not inside a town building or a parked wreck
-				var min_d: float = 9.0 if attempt < 70 else 5.0
-				var clash: bool = false
-				for u: Vector3 in used + lms:
-					if Vector2(u.x - p.x, u.z - p.z).length() < min_d:
-						clash = true
-						break
-				if clash:
-					continue
-				var tr_: TargetReach = TargetReach.for_field(f)  # [v4world] #55: reachable (not walled in, steep or wet)
-				if tr_ and tr_.reach(wp) != "":
-					continue
-				best = frame.to_local(wp)
-				best_hex = hid
-				break
-			if best == Vector3.INF:
+	return {"r": r, "used": used, "out": out, "hexes": hexes, "lms": lms}
+
+
+static func _spots_egg(st: Dictionary, frame: Node3D, f: SphereField, egg_id: String, all_defs: Dictionary) -> void:
+	var r: RandomNumberGenerator = st["r"]
+	var used: Array[Vector3] = st["used"]
+	var out: Array[Dictionary] = st["out"]
+	var hexes: Array[int] = st["hexes"]
+	var lms: Array[Vector3] = st["lms"]
+	var d: Dictionary = all_defs[egg_id]
+	var n_parts: int = int(d.get("parts", 1))
+	var has_final: bool = d.has("final")
+	var min_r: float = maxf(15.0, float(d.get("min_spawn_dist", 0.0)))
+	for part: int in n_parts + (1 if has_final else 0):
+		var best := Vector3.INF
+		var best_hex: int = -1
+		for attempt: int in 120:
+			var hid: int = hexes[r.randi() % hexes.size()]
+			var c: Vector3 = frame.to_local(f.hex_center(hid))
+			var p: Vector3 = c + Vector3(r.randf_range(-1, 1), 0, r.randf_range(-1, 1)) * f.hex_size * 0.6
+			var wp: Vector3 = f.terrain.ground(frame.to_global(p).normalized())
+			if f.hex_at(wp) != hid or Vector2(p.x, p.z).length() < min_r or f.ground_height(hid, wp) > 0.05:
 				continue
-			used.append(best)
-			var yaw: float = atan2(-best.x, -best.z) + r.randf_range(-0.35, 0.35)  # facing back toward the hub
-			out.append({"id": egg_id, "part": part, "final": has_final and part == n_parts, "pos": best, "yaw": yaw, "hex": best_hex})
-	return out
+			if f.keep_out.is_valid() and bool(f.keep_out.call(wp.normalized())):
+				continue  # [v3city] not inside a town building or a parked wreck
+			var min_d: float = 9.0 if attempt < 70 else 5.0
+			var clash: bool = false
+			for u: Vector3 in used + lms:
+				if Vector2(u.x - p.x, u.z - p.z).length() < min_d:
+					clash = true
+					break
+			if clash:
+				continue
+			var tr_: TargetReach = TargetReach.for_field(f)  # [v4world] #55: reachable (not walled in, steep or wet)
+			if tr_ and tr_.reach(wp) != "":
+				continue
+			best = frame.to_local(wp)
+			best_hex = hid
+			break
+		if best == Vector3.INF:
+			continue
+		used.append(best)
+		var yaw: float = atan2(-best.x, -best.z) + r.randf_range(-0.35, 0.35)  # facing back toward the hub
+		out.append({"id": egg_id, "part": part, "final": has_final and part == n_parts, "pos": best, "yaw": yaw, "hex": best_hex})
 
 
 # --- Placement (pure, deterministic) -------------------------------------------------
@@ -396,7 +497,7 @@ func _spawn(p: Dictionary) -> void:
 	if bool(d.get("collect", false)) and EggCollect.has_part(str(p["id"]), int(p["part"])):  # [eggs2] already brought home
 		node.visible = false
 	if kind == "telescope":  # [eggs2] the tube points at the Wren
-		var to: Vector3 = STAR_POS - node.global_position
+		var to: Vector3 = STAR_POS - node.position
 		node.rotation.y = atan2(-to.z, to.x)
 		var head: Node3D = node.get_node_or_null("Anim")
 		if head:
@@ -526,7 +627,7 @@ func _build_stars() -> void:
 	_stars.add_child(mmi)
 	# High in the north-east sky over Old Town.
 	_stars.position = STAR_POS
-	_stars.look_at_from_position(_stars.position, Vector3.ZERO, Vector3.UP)
+	_stars.basis = Basis.looking_at(-STAR_POS, Vector3.UP)  # the local sky turns with the globe
 	_stars.rotate_object_local(Vector3.UP, PI)
 
 
@@ -770,8 +871,32 @@ func _use(e: Dictionary) -> void:
 		Audio.play("buzz", 1.3, -8.0)
 		_wobble(e["node"], 0.04)
 		return
+	# Nearby work can wake the machine. Only an intentional second
+	# thump shakes the stuck disc free, even while the waltz plays.
+	var encore := kind == "jukebox" and is_found(id) and not Tunes.secret_earned("harbor_lights")
+	if encore:
+		GameState.flags["jukebox_encore"] = true
+	var first_pet := kind == "cat_shell" and not is_found(id)
+	if first_pet and not EggCollect.is_complete(id, int(d.get("parts", 3))):
+		return
+	var new_disc := first_pet and not Tunes.secret_earned("pocket_orbit")
 	_effect(e)
 	found(id)
+	if encore:
+		_reveal_cd(e["node"], "harbor_lights", 1.1)
+	elif new_disc:
+		_reveal_cd(e["node"], "pocket_orbit", 0.45)
+
+
+func _reveal_cd(prop: Node3D, song: String, height: float) -> void:
+	if not Tunes.first_cd_found() or not Tunes.has_file(song) or Tunes.is_found(song):
+		return
+	# The discovery is already saved. A skip, trip or save during the
+	# animation cannot lose the CD or credit it a second time.
+	Tunes.collect_secret_cds()
+	var patch := world.get("patch") as Node3D if world else null
+	if patch:
+		CdFinds.reveal_bonus(prop, patch, height)
 
 
 ## The fun part: each egg's little reaction (also replayed after it has been found).
@@ -787,7 +912,12 @@ func _effect(e: Dictionary) -> void:
 			Vfx.float_text(top, tr("QUACK!"), Color(1.0, 0.9, 0.3), 1.3, 1.2)
 			EventBus.toast.emit(_duck_hint(), "hint")
 		"jukebox":
-			_play_jukebox()
+			# Still wake the machine and count the curiosity during opening
+			# dialogue. Its waltz waits for Sunbaked and a quiet moment.
+			if Tunes.first_cd_found() and not Audio.voice_busy() and not Loader.busy():
+				_play_jukebox()
+			else:
+				Audio.play("clunk", 1.4, -10.0)
 		"mural":
 			Vfx.burst("sparkle", n.global_position + Vector3(0, 1.6, 0.4), Color(1.0, 0.8, 0.5), 1.5)
 		"gnome":
@@ -802,7 +932,7 @@ func _effect(e: Dictionary) -> void:
 		"arcade":
 			Audio.play("arcade", 1.0, -4.0)
 			_flash(n.get_node_or_null("Screen"), Color(0.4, 1.0, 0.7), 3.0)
-			Vfx.float_text(top + OrbitUp.up(top) * 0.6, tr("NEW CHALLENGER!"), Color(0.5, 1.0, 0.7), 1.2, 1.0)
+			Vfx.float_text(top + OrbitUp.up(top) * 0.6, tr("NEW CHALLENGER"), Color(0.5, 1.0, 0.7), 1.2, 1.0)
 			get_tree().create_timer(2.2, false).timeout.connect(func() -> void:
 				Audio.play("arcade", 0.6, -6.0)
 				Vfx.float_text(top + OrbitUp.up(top) * 0.6, tr("GAME OVER  ·  SCORE 12"), Color(1.0, 0.6, 0.4), 1.1, 1.0))
@@ -992,12 +1122,20 @@ func _stop_jukebox(fade: bool = true) -> void:
 ## [eggs2] Called each tick with Lumi's position: walking JUKEBOX_LEAVE_M away ends the waltz.
 func update_jukebox(patch_pos: Vector3) -> void:
 	if _jukebox_on and _jukebox_node:
-		var d: float = Vector2(_jukebox_node.global_position.x - patch_pos.x, _jukebox_node.global_position.z - patch_pos.z).length()
+		var d: float = OrbitUp.ground_dist(_jukebox_node.global_position, patch_pos)
 		if d > JUKEBOX_LEAVE_M:
 			_stop_jukebox(true)
 
 
+func _finish_placement() -> void:
+	if _placing_eggs:
+		_placing_eggs = false
+		BuildBudget.busy -= 1
+
+
 func _exit_tree() -> void:
+	# Leaving during a spawn must not keep the next loader waiting at idle().
+	_finish_placement()
 	Audio.unhush_music("jukebox")  # [eggs2] never leave the score hushed after a district change
 
 
@@ -1049,7 +1187,7 @@ func _tune_tv(e: Dictionary) -> void:
 
 ## [eggs2] The middle of the constellation (bird and letters), in world space.
 func star_center() -> Vector3:
-	return _stars.to_global(Vector3(6.0, 9.7, 0.0)) if _stars else STAR_POS
+	return _stars.to_global(Vector3(6.0, 9.7, 0.0)) if _stars else to_global(STAR_POS)
 
 
 ## [eggs2] Tilts the tube onto the Wren, then looks through the eyepiece.
@@ -1059,7 +1197,7 @@ func _peek_stars(e: Dictionary) -> void:
 	var n: Node3D = e["node"]
 	var head: Node3D = n.get_node_or_null("Anim")
 	var aim: Vector3 = star_center()
-	var to: Vector3 = aim - n.global_position
+	var to: Vector3 = to_local(aim) - n.position
 	var elev: float = atan2(to.y, Vector2(to.x, to.z).length())
 	var peek := StarPeek.new()
 	peek.world = world
@@ -1167,15 +1305,20 @@ func found(id: String) -> void:
 	var bits: Array[String] = []
 	for k: String in rew:
 		GameState.add_currency(k, BigNum.from_float(float(rew[k])))
-		bits.append(L10nFmt.reward(k, int(rew[k])))  # [i18n2]
+		bits.append(L10nFmt.amount(k, float(rew[k]), true))  # [i18n2] [GF-154] the HUD's number format ("+1.1K cubes")
 	var pos: Vector3 = world.patch.global_position + OrbitUp.up(world.patch.global_position) * 1.8 if world and world.patch else Vector3.ZERO
 	Vfx.burst("confetti", pos, Color.WHITE, 0.5)
 	Audio.play("sparkle", 1.0, -4.0)
 	Audio.play("chime", 1.2, -8.0)
-	EventBus.toast.emit(tr(str(d.get("toast", ""))), "story")
-	EventBus.toast.emit(tr("Curiosity found: %s  (%d / %d)   %s") % [tr(str(d.get("name", id))), found_count(), defs.size(), "  ".join(bits)], "hint")
+	# Walk-by finds play their own little scene. Give one receipt below radio priority,
+	# even before the first hire when the HUD suppresses hints.
+	var nearby: bool = d.get("trigger", "") == "near"
+	if not nearby:
+		EventBus.toast.emit(tr(str(d.get("toast", ""))), "story")
+	var receipt := tr("Curiosity found: %s  (%d / %d)   %s") % [tr(str(d.get("name", id))), found_count(), defs.size(), "  ".join(bits)]
+	EventBus.toast.emit(receipt, "goal" if nearby else "hint")
 	EventBus.easter_egg_found.emit(id)
-	if world and world.get("wren") != null:
+	if not nearby and world and world.get("wren") != null:
 		var w: Wren = world.wren
 		get_tree().create_timer(2.5, false).timeout.connect(func() -> void:
 			if w.lines.has("egg_" + id):

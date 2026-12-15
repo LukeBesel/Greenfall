@@ -364,14 +364,18 @@ static func _first_seed_check(tree: SceneTree, s: Node, so: SliceOrbit, check: C
 		if n2 is SeedFinds:
 			sf = n2
 	check.call("orbit_seed_finds", true, sf != null and sf.chance_for("paper") > 0.0)
-	# Memory shards: placed in the start hub's region; one surfaces when its cell is clean, on the
-	# ground; E reads it in the document view and it counts as found.
+	# Memory shards: placed in the start hub's region, a base's own (data/shards.json "hub") in that
+	# base's region; one surfaces when its cell is clean, on the ground; E reads it in the document
+	# view and it counts as found.
 	var sh: ShardSystem = s.get("shards") as ShardSystem
-	var region0: PackedInt32Array = g.grid.cells_around(g.start_cell(), SiteManager.REGION_RINGS)
+	var regions: Dictionary = {}  # site -> its region's cells
 	var placed_ok: bool = sh != null and sh._placed.size() == sh.docs.size() and sh.docs.size() > 0
 	if placed_ok:
 		for hid: int in sh._placed:
-			placed_ok = placed_ok and region0.has(hid)
+			var sid: int = int(sh.site_of.get(hid, 0))
+			if not regions.has(sid):
+				regions[sid] = g.grid.cells_around(int(g.sites[sid]["cell"]), SiteManager.REGION_RINGS)
+			placed_ok = placed_ok and (regions[sid] as PackedInt32Array).has(hid)
 	check.call("orbit_shards_placed", true, placed_ok)
 	if sh and placed_ok:
 		var first: int = -1
@@ -411,14 +415,14 @@ static func run(rt: Node, check: Callable) -> void:
 		return
 	var g: OrbitPlanet = so.globe
 	var p: Patch = s1.get("patch")
-	# The start view: the crashed pod stays behind the follow camera, and nothing big sits between
-	# the camera and Lumi (orbE's render had the camera inside the pod).
+	# The camera faces the first repair. The wreck can be visible beyond
+	# Lumi but must leave the entire sightline to Lumi clear.
 	var cam3: Camera3D = so.cam.camera
 	var site: Node3D = s1.get_meta("orbit_pod", null) as Node3D
 	if site and cam3:
 		var to_pod: Vector3 = site.global_position - cam3.global_position
-		var fwd3: Vector3 = -cam3.global_basis.z
-		check.call("orbit_pod_out_of_view", true, to_pod.normalized().dot(fwd3) < cos(deg_to_rad(cam3.fov * 0.8)))
+		var sight := Geometry3D.get_closest_point_to_segment(site.global_position, cam3.global_position, p.global_position)
+		check.call("orbit_pod_clear_of_lumi", true, sight.distance_to(site.global_position) > 3.0)
 		check.call("orbit_camera_clear_of_pod", true, to_pod.length() > 3.0)
 	var blockers: Array = []
 	if cam3:

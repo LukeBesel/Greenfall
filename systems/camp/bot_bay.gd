@@ -90,10 +90,11 @@ func setup(p_world: Node, p_key: String = HOME) -> void:
 	world.add_child(_anchor)
 	reseat()
 	if world.get("interactables") != null:
-		(world.interactables as Interactables).register(_anchor, REACH,
+		var entry := (world.interactables as Interactables).register(_anchor, REACH,
 			func() -> String: return tr("E   open the Bot Bay"),
 			func() -> void: open(),
 			func() -> bool: return visible)
+		entry["bay"] = true
 	_show(built(key))
 	events.built.connect(_on_built)  # methods: the static signals drop them when we're freed
 	YardBuilds.events.built.connect(_on_yard_built)
@@ -127,6 +128,28 @@ func reseat() -> void:
 func build_point() -> Vector3:
 	var at: Vector3 = global_transform * Vector3(0, 0, 0.5)
 	return at + OrbitUp.up(at) * 0.25
+
+
+## Leave the open mouth toward the clear side of Lumi. The first Scoopie
+## has only 1.6 seconds of driving before it turns and lifts its scoop.
+func rollout_direction(lumi: Node3D) -> Vector3:
+	var pos := to_local(lumi.global_position) if is_instance_valid(lumi) else Vector3.ZERO
+	var side := -1.0 if pos.x > 0.0 else 1.0
+	# From a step back in the middle, either side is clear. Take the one
+	# that puts the wave farther from Lumi's silhouette in the current view.
+	if pos.z > 2.5 and absf(pos.x) < 0.5:
+		var cam := get_viewport().get_camera_3d()
+		if cam:
+			var right := cam.global_basis.x
+			var gap := (stand_point() - lumi.global_position).dot(right)
+			side = 1.0 if gap * global_basis.x.dot(right) > 0.0 else -1.0
+			# The wall can shorten the camera arm at the door. Check both
+			# expected head positions before sending the wave out of frame.
+			var head := stand_point() + global_basis.y * 0.65
+			var wing := global_basis.x * (1.25 * side)
+			if not cam.is_position_in_frustum(head + wing) and cam.is_position_in_frustum(head - wing):
+				side = -side
+	return global_basis * Vector3(0.6 * side, 0.0, 0.8)
 
 
 ## Where Lumi stands to use it (the E spot, the card's beam): in front of the bay mouth.

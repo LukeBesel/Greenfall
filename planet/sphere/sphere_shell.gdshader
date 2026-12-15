@@ -23,22 +23,6 @@ varying vec3 wnrm;
 varying float wsh;   // [water] water share, blended across the hexes meeting at each corner
 varying vec2 wdn;    // [water] (sum of share * dirt, sum of share) over those hexes
 
-// Junk-covered ground per biome (PlanetData.BIOMES order).
-const vec3 BIOME[12] = vec3[12](
-	vec3(0.60, 0.30, 0.15),  // rustlands
-	vec3(0.42, 0.39, 0.40),  // sprawl
-	vec3(0.52, 0.28, 0.55),  // neon_coast
-	vec3(0.42, 0.40, 0.20),  // fungal_marsh
-	vec3(0.84, 0.64, 0.36),  // dust_dunes
-	vec3(0.86, 0.90, 0.97),  // frostcap
-	vec3(0.36, 0.30, 0.46),  // old_capital
-	vec3(0.20, 0.30, 0.36),  // lake
-	vec3(0.76, 0.60, 0.42),  // dust_flats
-	vec3(0.70, 0.80, 0.90),  // frozen_port
-	vec3(0.28, 0.44, 0.46),  // sunken_city
-	vec3(0.56, 0.60, 0.38)   // cradle_landing
-);
-
 void vertex() {
 	int idx = int(UV2.x + 0.5);
 	ivec2 px = ivec2(idx % shell_w, idx / shell_w);
@@ -94,6 +78,22 @@ void fragment() {
 	float n = dot(tri(tex_noise, wpos * 0.004, w), vec3(0.333));
 	float n2 = dot(tri(tex_noise, wpos * 0.017, w), vec3(0.333));
 
+	// Keep the lookup tables local. GLES retains global array names on each shader compile.
+	// Junk-covered ground per biome (PlanetData.BIOMES order).
+	const vec3 BIOME[12] = vec3[12](
+		vec3(0.60, 0.30, 0.15),  // rustlands
+		vec3(0.42, 0.39, 0.40),  // sprawl
+		vec3(0.52, 0.28, 0.55),  // neon_coast
+		vec3(0.42, 0.40, 0.20),  // fungal_marsh
+		vec3(0.84, 0.64, 0.36),  // dust_dunes
+		vec3(0.86, 0.90, 0.97),  // frostcap
+		vec3(0.36, 0.30, 0.46),  // old_capital
+		vec3(0.20, 0.30, 0.36),  // lake
+		vec3(0.76, 0.60, 0.42),  // dust_flats
+		vec3(0.70, 0.80, 0.90),  // frozen_port
+		vec3(0.28, 0.44, 0.46),  // sunken_city
+		vec3(0.56, 0.60, 0.38)   // cradle_landing
+	);
 	vec3 base = BIOME[bi];
 	vec3 dirt = base * (0.92 + 0.25 * (n - 0.45));
 	// [v1world] Trashed ground reads as trash from orbit and on the intro fall: a mottle of dark bags,

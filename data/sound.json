@@ -90,6 +90,7 @@
  "min_gap_s": {
   "_default": 0.04,
   "click": 0.06,
+  "focus": 0.12,
   "scoop:clink": 0.07,
   "scoop:servo": 1.6,
   "scoop:sparkle": 4.0,

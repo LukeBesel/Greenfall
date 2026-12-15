@@ -22,6 +22,35 @@ func test_the_kit_has_every_mesh_the_code_names() -> void:
 		assert_eq(m.get_surface_count(), 1, nm + ": one surface, one draw")
 
 
+func test_root_shading_is_confined_to_the_ground_plant_atlas_tiles() -> void:
+	var owners := {4: ["fern"], 5: ["grass_a", "grass_lod"], 15: ["grass_b"], 12: ["weed"]}
+	var seen := {}
+	for nm: String in FloraKit.meshes():
+		var arr := FloraKit.mesh(nm).surface_get_arrays(0)
+		var uv: PackedVector2Array = arr[Mesh.ARRAY_TEX_UV]
+		var pos: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+		var colours: PackedColorArray = arr[Mesh.ARRAY_COLOR]
+		for i: int in uv.size():
+			var tile := int(uv[i].x * 4.0) + 4 * int(uv[i].y * 4.0)
+			if not owners.has(tile):
+				continue
+			seen[nm] = true
+			assert_true(nm in owners[tile], nm)
+			if tile == 4:
+				# The fern's fixed root, moving bend and tip have different
+				# wind weights. The shared shader rolls the latter two.
+				if uv[i].y > 0.45:
+					assert_lt(colours[i].r, 0.01)
+					assert_gt(colours[i].g, 0.4)
+				elif uv[i].y > 0.3:
+					assert_between(colours[i].r, 0.08, 0.29)
+				else:
+					assert_gt(colours[i].r, 0.3)
+			elif tile != 12:
+				assert_eq(colours[i].r < 0.01, pos[i].y < 0.01, "only grass roots stay still")
+	assert_eq(seen.size(), 5)
+
+
 func test_far_twins_are_much_lighter_and_saplings_have_none() -> void:
 	for sp: int in FloraKit.TREES.size():
 		assert_eq(FloraKit.tree(sp, 0, true), FloraKit.tree(sp, 0, false), "a sapling is its own far mesh")

@@ -130,7 +130,7 @@ static func local_color(planet: String = "") -> Color:
 	return Color.html(str(local_def(planet).get("color", "#f4ecd8")))
 
 
-## True where the money is Verdance's Cubes (the HUD keeps its cream-and-gold cube there).
+## True where the money is Verdance's Cubes (blue glass on the HUD).
 static func local_is_cubes(planet: String = "") -> bool:
 	return local_money(planet) == CUBES
 
@@ -208,14 +208,14 @@ static func fold(d: Dictionary) -> Dictionary:
 
 
 ## Short cost line in the three currencies, fixed order, consistent glyphs: "1.2K cubes · 40 parts".
-static func cost_text(cost: Dictionary, mult: float = 1.0) -> String:
+static func cost_text(cost: Dictionary, mult: float = 1.0, exact: bool = false) -> String:
 	var f: Dictionary = fold(cost)
 	var bits: Array[String] = []
 	for id: String in IDS:
 		var v: float = float(f.get(id, 0.0)) * mult
 		if v <= 0.0:
 			continue
-		bits.append(amount_text(id, v))
+		bits.append(L10nFmt.amount(id, price_units(v), false, "", exact))
 	return "  ·  ".join(bits)
 
 
@@ -229,9 +229,55 @@ static var _hud_shown: float = 0.0
 static var _hud_frame: int = -10
 
 
+## Correct only floating-point noise at a whole-unit boundary. The wallet
+## comparison uses the same tolerance. A genuine shortfall stays short.
+static func snap_amount(v: float, scale: float = 0.0) -> float:
+	var nearest := roundf(v)
+	return nearest if absf(v - nearest) <= maxf(absf(v), scale) * BigNum.COMPARE_EPS else v
+
+
+static func have_units(v: float) -> float:
+	return floorf(snap_amount(maxf(v, 0.0)))
+
+
+## Capture immediately after a sale or clean, including any whole unit
+## completed by fractional credit from an earlier payment.
+static func local_gain(paid: float) -> float:
+	var balance := GameState.get_currency(CUBES).to_float()
+	if balance < 1.0e15:
+		# Undoing a large payment retains the precision of the larger number.
+		var before := snap_amount(balance - paid, balance)
+		return have_units(balance) - have_units(before)
+	return have_units(paid)
+
+
+## [GF-154] "+12 cubes" for a cubes payment that was just credited: exactly what the HUD wallet
+## gained (whole units, the HUD's number format, the planet's money), including a whole unit
+## completed by fractional credit from an earlier payment. Call it right after the credit.
+static func gain_text(paid: float) -> String:
+	return L10nFmt.amount(CUBES, local_gain(paid), true)
+
+
+## Group whole units for a purchase decision. The corner and list badges
+## keep their compact format. Avoid int conversion on astronomical totals.
+static func exact_text(v: float) -> String:
+	var units := have_units(v)
+	if units >= 1.0e15:
+		return Settings.fmt(BigNum.from_float(units))
+	var digits := str(int(units))
+	for i: int in range(digits.length() - 3, 0, -3):
+		digits = digits.insert(i, "\u00a0")  # Nonbreaking space in the workbench fonts.
+	return digits
+
+
 ## The amount as the player sees it: floored to whole units, then the number format.
 static func have_text(v: float) -> String:
-	return Settings.fmt(BigNum.from_float(floorf(maxf(v, 0.0) + 0.0001)))
+	return Settings.fmt(BigNum.from_float(have_units(v)))
+
+
+## [GF-171] A price or target as a whole number, rounded up the way the bench lists it.
+static func price_text(v: float) -> String:
+	return Settings.fmt(BigNum.from_float(price_units(v)))
 
 
 ## How much of `id` to show right now. Cubes follow the HUD counter while it is on screen (it
@@ -253,10 +299,26 @@ static func have(id: String) -> String:
 	return have_text(shown(id))
 
 
+## A scaled price is payable in whole units. Ignore roundoff near an integer.
+static func price_units(v: float) -> float:
+	return ceilf(snap_amount(v))
+
+
 ## [v10ui] How many more are needed for a price of `need`: the price (rounded up, as it is shown)
 ## minus the balance as it is shown (rounded down). 49.6 cubes and a price of 55: "49", "need 6".
 static func missing(id: String, need: float) -> float:
-	return maxf(0.0, ceilf(need - 0.0001) - floorf(maxf(GameState.get_currency(id).to_float(), 0.0) + 0.0001))
+	return maxf(0.0, price_units(need) - have_units(GameState.get_currency(id).to_float()))
+
+
+## First outstanding balance, in the same order as the price row.
+static func need_text(price: Dictionary, exact: bool = false) -> String:
+	var cost := fold(price)
+	for cid: String in IDS:
+		var need: float = float(cost.get(cid, 0.0))
+		var left := missing(cid, need)
+		if left > 0.0:
+			return TranslationServer.translate("You still need %s.") % L10nFmt.amount(cid, left, false, "", exact)
+	return ""
 
 
 static func missing_text(id: String, need: float) -> String:
@@ -264,13 +326,15 @@ static func missing_text(id: String, need: float) -> String:
 
 
 ## "23 cubes": what the player has, with its unit.
-static func have_amount_text(id: String) -> String:
-	return L10nFmt.amount(id, floorf(maxf(shown(id), 0.0) + 0.0001))
+## A paused shop can spend the full payment before its last cube lands.
+static func have_amount_text(id: String, spendable: bool = false) -> String:
+	var balance := GameState.get_currency(id).to_float() if spendable else shown(id)
+	return L10nFmt.amount(id, have_units(balance))
 
 
 ## "1.2K cubes" / "40 parts" / "3 seeds" (whole units, rounded up so a cost is never under-read).
 static func amount_text(id: String, v: float) -> String:
-	return L10nFmt.amount(id, ceilf(v - 0.0001))
+	return L10nFmt.amount(id, price_units(v))
 
 
 ## Save migration: folds a serialized currencies dict ({id: [mantissa, exp]}) into the three.

@@ -72,20 +72,22 @@ static func snapshot(m: Mesh) -> void:
 	_surf[m.get_rid().get_id()] = list
 
 
-## Main thread: snapshot every mesh of a model's file (it must be loaded or loading).
-static func snapshot_model(id: String) -> void:
+## Main thread: snapshot every mesh of a model. Keep the returned scene
+## until its reader is done so load() will return the same mesh RIDs.
+static func snapshot_model(id: String) -> PackedScene:
 	if _meshes.has(id):
 		snapshot(_meshes[id])
-		return
+		return null
 	var ps: PackedScene = load(MODEL_DIR % [id, id])
 	if ps == null:
-		return
+		return null
 	var root: Node = ps.instantiate()
 	var found: Array = []
 	_collect(root, Transform3D.IDENTITY, found)
 	for f: Dictionary in found:
 		snapshot((f["mi"] as MeshInstance3D).mesh)
 	root.free()
+	return ps
 
 
 ## A mesh just built from `surfaces` (one arrays Array per surface, no LODs): later readers get

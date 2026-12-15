@@ -82,6 +82,39 @@ func test_lamp_head_and_wear_states() -> void:
 	assert_eq(YardArt.state_for(0.05), "restored")
 
 
+func test_bin_bay_keeps_its_own_lens_and_switches_with_the_bench() -> void:
+	var bay := YardSite.bin_bay(Vector3(-8, 0, 2), Vector3(-8, 0, -1.3))
+	add_child_autofree(bay)
+	var post := bay.get_node("BayLamp/Post") as MeshInstance3D
+	var light := bay.get_node("BayLamp/BayLight") as SpotLight3D
+	var mesh := post.mesh as ArrayMesh
+	var trim := mesh.surface_find_by_name("trim")
+	var paint := mesh.surface_find_by_name("paint")
+	assert_same(post.get_surface_override_material(paint), CityView.StreetLantern.enamel())
+	var cold := post.get_surface_override_material(trim) as ShaderMaterial
+	assert_eq(cold.shader.resource_path, LightAudit.LAMP_GLASS)
+	assert_almost_eq(float(cold.get_shader_parameter("drum_center")), YardArt.LAMP_HEAD_Y + 0.01, 0.001)
+	assert_eq(LightAudit._mat_glow(cold, mesh), "")
+	assert_false(light.visible)
+	YardSite.bay_power(bay, true)
+	var live := post.get_surface_override_material(trim) as ShaderMaterial
+	assert_ne(LightAudit._mat_glow(live, mesh), "")
+	assert_true(light.visible)
+	var other := YardArt.street_lamp().mi()
+	add_child_autofree(other)
+	var lens := (other.mesh as ArrayMesh).surface_find_by_name("trim")
+	assert_same(other.get_surface_override_material(lens), cold, "other lamp remains off")
+	YardArt.set_wear(post, 0.72)
+	assert_ne(post.get_surface_override_material(paint), CityView.StreetLantern.enamel())
+	assert_same(post.get_surface_override_material(trim), cold, "a broken lens stays dark")
+	YardArt.set_wear(post, 0.15)
+	assert_same(post.get_surface_override_material(trim), live)
+	YardSite.bay_power(bay, false)
+	assert_same(post.mesh, mesh, "no new surface or mesh on a power change")
+	assert_same(post.get_surface_override_material(trim), cold)
+	assert_false(light.visible)
+
+
 func _tris(m: Mesh) -> int:
 	var t: int = 0
 	for s: int in m.get_surface_count():
@@ -146,6 +179,16 @@ func test_far_base_quay_shares_the_mesh_and_stays_dark() -> void:
 	var b: MeshInstance3D = far.get_node("CleanPad")
 	assert_eq(a.mesh, b.mesh, "one mesh for every base")
 	assert_ne(OutpostPad.deck_material("start"), OutpostPad.deck_material("generic"), "its own maps: no landing ring or bin bay on a far base")
+	var deck := -1
+	for s: int in a.mesh.get_surface_count():
+		if a.get_surface_override_material(s) is ShaderMaterial:
+			deck = s
+	assert_gte(deck, 0, "the concrete surface has its own material")
+	if deck >= 0:
+		var here := a.get_surface_override_material(deck) as ShaderMaterial
+		var away := b.get_surface_override_material(deck) as ShaderMaterial
+		assert_true(here.get_shader_parameter("patched_apron"), "the bitumen repairs use filtered gravel")
+		assert_false(away.get_shader_parameter("patched_apron"), "leave the far base concrete alone")
 	assert_true(b.has_meta("no_collide"))
 	OutpostPad.set_powered(get_tree(), true)
 	assert_true(bool(a.get_meta("pad_powered")), "the start yard's generator lights the start pad")

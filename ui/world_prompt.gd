@@ -30,9 +30,14 @@ const MIN_COLUMN: float = 160.0
 
 var px: int = 16
 var color: Color = UITheme.CREAM
-## What is drawn now: {"parts": [["glyph", action] | ["text", s]], "dim": bool, "reason": String, "id": String}.
+## What is drawn now: {"parts": [["glyph", action] | ["text", s] | ["price", currency, digits]], "dim": bool, "reason": String, "id": String}.
 var shown: Dictionary = {}
+## A short timing window borrows this line while a transmission hides
+## the normal gauge. Its deadline cannot wait for a label fade.
+var press_painter: Callable
 var _alpha: float = 0.0
+var bill := {}
+var _target_bill := {}
 var _target: String = ""
 var _target_id: String = ""
 var _hold_w: float = 0.0
@@ -49,7 +54,7 @@ var max_w: float = 0.0:
 			_relayout()
 ## [hud2] What is shown, laid out (lay_out()): {"lines": [[item, ...], ...], "w": widest line incl.
 ## the indent, "indent": x of lines after the first}; item = [kind, payload, x, w] with kind
-## "glyph" (payload: part index), "text" or "reason" (payload: the words).
+## "glyph" (part index), "price" (currency and amount), "text" or "reason" (words).
 var _lay: Dictionary = {"lines": [], "w": 0.0, "indent": 0.0}
 var _laid_limit: float = -1.0
 
@@ -63,6 +68,7 @@ static func make(p_px: int = 16, p_color: Color = UITheme.CREAM) -> WorldPrompt:
 
 func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	clip_text = true  # the Label's own letters take no width; the drawn prompt sets it
 	add_theme_font_size_override("font_size", px)
 	for c: String in ["font_color", "font_shadow_color", "font_outline_color"]:
@@ -130,8 +136,8 @@ func avail_w() -> float:
 
 ## [hud2] How `t` would lay out here, as this prompt draws it: {"w": widest line, "lines": n}
 ## (tools/ui_audit_run.gd checks the landmark prompts with it in every language).
-func measure(t: String) -> Dictionary:
-	var p: Dictionary = parse(t)
+func measure(t: String, cost: Dictionary = {}) -> Dictionary:
+	var p: Dictionary = parse(t, cost)
 	var specs: Array = []
 	for part: Array in p["parts"]:
 		specs.append(PromptGlyph.spec_for(str(part[1]), Settings.last_input_pad) if part[0] == "glyph" else null)
@@ -150,6 +156,10 @@ static func lay_out(parts: Array, reason: String, specs: Array, f: Font, p_px: i
 		if p[0] == "glyph":
 			var spec: Dictionary = specs[i] if i < specs.size() and specs[i] is Dictionary else PromptGlyph.spec_for(str(p[1]), Settings.last_input_pad)
 			items.append(["glyph", i, PromptGlyph.badge_w(spec, p_px), GAP, p_px, ""])
+		elif p[0] == "price":
+			# One fixed item, so the currency can never wrap away from the number.
+			var width := float(p_px) + 12.0 + _w(f, p[2], p_px)
+			items.append(["price", p, width, GAP, p_px, ""])
 		else:
 			_words_into(items, "text", str(p[1]), f, p_px)
 	if reason != "":
@@ -168,7 +178,7 @@ static func lay_out(parts: Array, reason: String, specs: Array, f: Font, p_px: i
 		var gap: float = float(it[3]) if not cur.is_empty() else 0.0
 		var w: float = float(it[2])
 		if not cur.is_empty() and start + x + gap + w > limit + 0.5:
-			if start + w > limit + 0.5 and it[0] != "glyph":
+			if start + w > limit + 0.5 and it[0] in ["text", "reason"]:
 				# A word wider than a whole line: what fits goes on this line, the rest on the next.
 				var head: String = _fit_chars(str(it[1]), f, int(it[4]), limit - start - x - gap)
 				if head != "":
@@ -180,7 +190,7 @@ static func lay_out(parts: Array, reason: String, specs: Array, f: Font, p_px: i
 			cur = []
 			x = 0.0
 			continue
-		if cur.is_empty() and start + w > limit + 0.5 and it[0] != "glyph":
+		if cur.is_empty() and start + w > limit + 0.5 and it[0] in ["text", "reason"]:
 			var head2: String = _fit_chars(str(it[1]), f, int(it[4]), limit - start)
 			if head2 != "" and head2.length() < str(it[1]).length():
 				_put(cur, it, head2, start, f)
@@ -192,7 +202,7 @@ static func lay_out(parts: Array, reason: String, specs: Array, f: Font, p_px: i
 				items[k] = [it[0], rest, _w(f, rest, int(it[4])), 0.0, it[4], ""]
 				continue
 		# Joins the word before it when both are words of one part (one string, drawn as one).
-		if not cur.is_empty() and gap < GAP and it[0] != "glyph" and (cur[-1] as Array)[0] == it[0]:
+		if not cur.is_empty() and gap < GAP and it[0] in ["text", "reason"] and (cur[-1] as Array)[0] == it[0]:
 			var last: Array = cur[-1]
 			last[1] = str(last[1]) + str(it[5]) + str(it[1])
 			last[3] = _w(f, str(last[1]), int(it[4]))
@@ -254,7 +264,7 @@ static func lead_key(t: String) -> String:
 
 ## Splits a prompt into parts, a dim flag and a reason; "id" names the prompt without its numbers
 ## (a cost or a % ticking is the same prompt).
-static func parse(t: String) -> Dictionary:
+static func parse(t: String, cost: Dictionary = {}) -> Dictionary:
 	var out: Dictionary = {"parts": [], "dim": false, "reason": "", "id": ""}
 	var s: String = t.strip_edges()
 	if s == "":
@@ -286,7 +296,45 @@ static func parse(t: String) -> Dictionary:
 		id += ("{%s}" % p[1]) if p[0] == "glyph" else str(p[1])
 	var re := RegEx.create_from_string("[0-9]+")
 	out["id"] = re.sub(id, "#", true) + ("!" if out["dim"] else "")
+	if not cost.is_empty() and lk != "":
+		out.parts = _priced(clean, cost)
 	return out
+
+
+## Keep the original localized label for input and accessibility. Replace
+## only the full quote from this action. Never infer costs from numbers in
+## directions, upgrade benefits or unrelated text.
+static func _priced(parts: Array, cost: Dictionary) -> Array:
+	var quote := Currencies.cost_text(cost)
+	if quote.is_empty():
+		return parts
+	for i: int in parts.size():
+		if parts[i][0] != "text":
+			continue
+		var line := str(parts[i][1])
+		var at := line.rfind(quote)
+		if at < 0:
+			continue
+		var left := line.left(at).strip_edges()
+		var right := line.substr(at + quote.length()).strip_edges()
+		for pair: String in ["()", "（）"]:
+			if left.ends_with(pair[0]) and right.begins_with(pair[1]):
+				left = left.trim_suffix(pair[0]).strip_edges()
+				right = right.trim_prefix(pair[1]).strip_edges()
+		var out := parts.slice(0, i)
+		left = left.trim_suffix("·").strip_edges()
+		if left != "":
+			out.append(["text", left])
+		var amounts := Currencies.fold(cost)
+		for key: String in Currencies.IDS:
+			var n := Currencies.price_units(float(amounts.get(key, 0.0)))
+			if n > 0.0:
+				out.append(["price", key, Currencies.exact_text(n)])
+		if right != "":
+			out.append(["text", right])
+		out.append_array(parts.slice(i + 1))
+		return out
+	return parts
 
 
 ## Prompts whose key only explains why not yet (matched in the player's language).
@@ -321,9 +369,12 @@ func _process(delta: float) -> void:
 		if DevHooks.has("hud-pad") and Settings.last_input_pad and not _dev_pad_told:
 			_dev_pad_told = true  # --hud-pad sets the flag only (ui/hotbar.gd): tell every prompt
 			Settings.input_device_changed.emit(true)
-	if t != _target:
+	if t != _target or bill != _target_bill:
 		_target = t
-		var p: Dictionary = parse(t)
+		_target_bill = bill.duplicate()
+		var p: Dictionary = parse(t, _target_bill)
+		var quote := Currencies.cost_text(_target_bill) if not _target_bill.is_empty() else ""
+		accessibility_name = t.replace(quote, Currencies.cost_text(_target_bill, 1.0, true)) if quote != "" else ""
 		_target_id = str(p["id"])
 		if _target_id != "" and _target_id == str(shown.get("id", "")):
 			_show(p)  # the same prompt: swap in place
@@ -354,7 +405,7 @@ func _swap() -> void:
 	_box_w = 0.0
 	custom_minimum_size.x = 0.0
 	if _target_id != "":
-		_show(parse(_target))
+		_show(parse(_target, _target_bill))
 	else:
 		shown = {}
 		_specs = []
@@ -387,6 +438,8 @@ func _spec(i: int) -> Dictionary:
 
 
 func _draw() -> void:
+	if press_painter.is_valid() and press_painter.call(self):
+		return
 	if _alpha <= 0.0 or shown.is_empty():
 		return
 	var f: Font = _font()
@@ -412,6 +465,17 @@ func _draw() -> void:
 				var bh: float = float(PromptGlyph.badge_h(dpx))
 				var r := Rect2(Vector2(x, roundf(cap_mid - bh * 0.5)), Vector2(float(it[3]), bh))
 				PromptGlyph.draw_badge(self, r, spec, Color(UITheme.CREAM, _alpha), PromptGlyph.inner_px(dpx), dim)
+			elif it[0] == "price":
+				var item: Array = it[1]
+				var height := float(dpx) + 5.0
+				var box_rect := Rect2(x, roundf(cap_mid - height * 0.5), float(it[3]), height)
+				var ink := Color(0.02, 0.055, 0.075, 0.92 * _alpha)
+				var rim := Color(CurrencyIcon.tint(item[1]), 0.5 * _alpha)
+				draw_rect(box_rect, ink)
+				draw_line(box_rect.position, Vector2(box_rect.end.x, box_rect.position.y), rim)
+				var center := Vector2(x + 3.0 + dpx * 0.5, box_rect.get_center().y)
+				CurrencyIcon.draw_token(self, item[1], center, dpx * 0.5, Color(CurrencyIcon.tint(item[1]), _alpha))
+				draw_string(f, Vector2(x + dpx + 7.0, base), item[2], HORIZONTAL_ALIGNMENT_LEFT, -1, dpx, Color(color, _alpha))
 			else:
 				var s: String = str(it[1])
 				var fpx: int = int(it[4])

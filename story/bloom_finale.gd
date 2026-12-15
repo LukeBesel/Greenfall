@@ -17,8 +17,8 @@ static var wrapping_up: bool = false
 const LINES: Array[Array] = [
 	["Lumi. Look up.", 3.5],
 	["CRADLE:  SIX BASES HEARD.  GREEN FOUND ON VERDANCE.  COMING DOWN.", 5.5],
-	["It waited a long time for green to come back. You cleaned the ground, and it did.", 6.0],
-	["CRADLE:  WELCOME HOME, VERDANCE.", 5.0],
+	["For three hundred years I looked down and saw grey. Look at it now.", 6.0],
+	["Opening the doors. They are stiff, but they open.", 5.0],
 	["The Settlers can come home now.", 4.5],
 	["Thank you, {name}. We are home.", 5.0],
 ]
@@ -39,6 +39,10 @@ var _prev_cam: Camera3D
 var _ark: CradleShip
 var _beam: MeshInstance3D
 var _restored: bool = false
+## [GF-040] Space / A pauses (StoryPause), Esc / B skips to the end, as in every other story film.
+var _pauser: StoryPause
+var _hint: Label
+var _skipped: bool = false
 
 
 func _total_time() -> float:
@@ -129,6 +133,14 @@ func play() -> void:
 		r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_letterbox.add_child(r)
 		_bars.append(r)
+	_hint = UITheme.label("", 12, Color(1, 1, 1, 0.45))
+	Settings.bind_text(_hint, func() -> String: return StoryPause.hint())
+	_hint.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	_hint.offset_left = -260
+	_hint.offset_top = 24
+	_letterbox.add_child(_hint)
+	_pauser = StoryPause.new()
+	add_child(_pauser)
 	if world.get("music") != null:
 		world.music.set_cinematic(true)
 	if world.get("hud"):  # [orbD] the globe slice may run without these
@@ -172,7 +184,7 @@ func play() -> void:
 		for i: int in 2:
 			await get_tree().physics_frame
 		_yaw0 = _best_yaw(c)
-	while t < total:
+	while t < total and not _skipped:
 		if get_tree().paused:  # [beat] the pause menu holds the scene
 			await get_tree().process_frame
 			continue
@@ -218,6 +230,12 @@ func play() -> void:
 			if waved and line_i <= BEAM_AT + 2:
 				model.holding = fmod(t, 0.8) < 0.4
 		await get_tree().process_frame
+	if _skipped:  # [GF-040] straight to the end: the ark at rest over the town, no lines left
+		desc.kill()
+		_ark.global_position = park
+		_ark.thrust = 0.3
+		if is_instance_valid(Subtitles.current):
+			Subtitles.current.clear()
 	_restore()
 	GameState.flags["bloom_finale_seen"] = true  # [beat] only once it has played through
 	GameState.flags["cradle_park"] = [c.x, c.y, c.z]  # [end] where the ark stays (CoreCharge parks it there on later loads)
@@ -234,7 +252,7 @@ func play() -> void:
 		await roll.finished
 		print("[finale] credits done; the game goes on")
 	if not ends:  # [end] where the game ends the end card follows (ui/to_be_continued.gd): no toast
-		EventBus.toast.emit(tr("The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. Progress shows on the hologram ({open_globe})."), "story")
+		EventBus.toast.emit(tr("The Cradle is home. Every bloom on Verdance now counts toward the next Seed Ark wave. See it on the map ({open_globe})."), "story")
 	wrapping_up = false
 	await get_tree().create_timer(1.0).timeout
 	queue_free()
@@ -245,6 +263,10 @@ func _restore() -> void:
 		return
 	_restored = true
 	playing = false
+	if _pauser and is_instance_valid(_pauser):
+		_pauser.set_paused(false)
+	if _hint and is_instance_valid(_hint):
+		_hint.visible = false
 	_set_bars(0.0)
 	var model: PatchModel = world.patch.get("model") as PatchModel
 	if model:
@@ -265,6 +287,18 @@ func _restore() -> void:
 		(world.patch.input as PlayerInput).enabled = true
 	if world.get("music") != null:
 		world.music.set_cinematic(false)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not playing or _restored or _pauser == null:
+		return
+	if StoryPause.is_pause_event(event):
+		get_viewport().set_input_as_handled()
+		_pauser.toggle()
+	elif StoryPause.is_skip_event(event):
+		get_viewport().set_input_as_handled()
+		_pauser.set_paused(false)
+		_skipped = true
 
 
 func _exit_tree() -> void:

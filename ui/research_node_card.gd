@@ -70,6 +70,8 @@ func _process(delta: float) -> void:
 func pop() -> void:
 	_flash = 0.7
 	_burst(accent, 18)
+	if Calm.still():  # [a11y] Reduced motion: no pop
+		return
 	var tw := create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	scale = Vector2(0.9, 0.9)
 	tw.tween_property(self, "scale", Vector2(1.06, 1.06), 0.22)
@@ -80,6 +82,8 @@ func pop() -> void:
 func celebrate() -> void:
 	_flash = 1.0
 	_burst(Color(0.75, 1.0, 0.7), 34)
+	if Calm.still():  # [a11y] Reduced motion: no bounce
+		return
 	var tw := create_tween().set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 	scale = Vector2(1.18, 1.18)
 	tw.tween_property(self, "scale", Vector2.ONE, 0.7)
@@ -87,6 +91,8 @@ func celebrate() -> void:
 
 ## Can't do that: a little head-shake.
 func shake() -> void:
+	if Calm.still():  # [a11y] Reduced motion: no head-shake
+		return
 	var x0: float = position.x
 	var tw := create_tween()
 	for k: int in 4:
@@ -124,7 +130,7 @@ func _draw() -> void:
 			name_col = UITheme.CREAM
 			icon_col = accent
 		"active":
-			var pulse: float = 0.6 + 0.4 * sin(_glow_t * 4.0)
+			var pulse: float = 0.6 + 0.4 * sin(Calm.t(_glow_t) * 4.0)  # [a11y] steady when still
 			bg = Color(0.14, 0.12, 0.08, 0.97)
 			border = Color(UITheme.GOLD, 0.6 + 0.4 * pulse)
 			name_col = Color.WHITE

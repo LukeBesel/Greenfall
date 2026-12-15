@@ -25,6 +25,9 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	# Re-equipping a slot detaches and queues the old rig for deletion.
+	# Let Godot dispose it before GUT checks for surviving nodes.
+	await get_tree().process_frame
 	GameState.flags = _flags
 	GameState.stats = _stats
 	GameState.currencies = _cur

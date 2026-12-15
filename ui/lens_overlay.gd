@@ -1,10 +1,12 @@
 class_name LensOverlay
 extends CanvasLayer
-## First-person lens view dressing: vignette/grain shader, corner brackets, reticle and a small
+## First-person lens view dressing: soft vignette, corner brackets, reticle and a small
 ## diegetic readout (zoom, iris, hopper, signal). Shown only while the camera is in lens view.
 
 var cam: Node  # CameraRig, or SphereCam on the globe [orbE] (anything with `lens_view`)
 var patch: Patch
+var hud: HUD
+var block_reading_fn: Callable
 var _root: Control
 var _readout: Label
 var _signal: Label
@@ -26,17 +28,19 @@ func _ready() -> void:
 	fx.material = m
 	_root.add_child(fx)
 	_root.draw.connect(_draw_frame)
-	_readout = UITheme.label("", 13, Color(0.85, 0.95, 0.85, 0.85))
+	_readout = UITheme.label("", 13, Color("#d7f7ff"))
+	_readout.theme = HudReadable.theme()
 	_readout.position = Vector2(60, 50)
 	_root.add_child(_readout)
-	_signal = UITheme.label("", 14, Color(1, 0.35, 0.3))
+	_signal = UITheme.label("", 14, CurrencyCluster.gain_color(Currencies.PARTS))
+	_signal.theme = HudReadable.theme()
 	_root.add_child(_signal)
 	_root.visible = false
 
 
 func _draw_frame() -> void:
 	var s: Vector2 = _root.size
-	var col := Color(0.85, 0.95, 0.85, 0.55)
+	var col := Color(0.82, 0.96, 1.0, 0.65)
 	var m: float = 40.0
 	var l: float = 34.0
 	for corner: Vector2 in [Vector2(m, m), Vector2(s.x - m, m), Vector2(m, s.y - m), Vector2(s.x - m, s.y - m)]:
@@ -57,12 +61,79 @@ func _process(delta: float) -> void:
 	if not on or patch == null:
 		return
 	_root.queue_redraw()
-	var fill: float = patch.compartment.ratio(patch.capacity()) * 100.0
+	var fill: float = patch.compartment.reserved_ratio(patch.capacity()) * 100.0
 	_readout.text = tr("LM-1  OPTICAL   %s\nIRIS  f/%.1f      CHEST  %d%%\n%s") % [
 		tr("REC") if fmod(_t, 1.2) < 0.7 else "   ",
 		lerpf(8.0, 2.0, patch.model._iris_now if "_iris_now" in patch.model else 0.5), int(fill),
-		tr("BALE READY") if patch.compartment.ratio(patch.capacity()) >= 0.9 else ""]
+		tr("BALE READY") if fill >= 90.0 and Pace.baler_unlocked() else _block_line()]
 	_signal.text = ""
 	if patch.detector and patch.detector.target >= 0:
 		_signal.text = tr("◢ BURIED PART %d%%") % int(patch.detector.strength * 100.0)
-	_signal.position = Vector2(_root.size.x * 0.5 - 50.0, _root.size.y * 0.5 + 44.0)
+	_signal.reset_size()
+	var panels: Array[Rect2] = hud.guide_panels() if is_instance_valid(hud) else []
+	var origin := readout_origin(_root.size, _readout.get_combined_minimum_size(), panels)
+	_readout.visible = origin.is_finite()
+	if _readout.visible:
+		_readout.position = origin
+	_signal.visible = not _signal.text.is_empty()
+	if _signal.visible:
+		if _readout.visible:
+			panels.append(Rect2(origin, _readout.get_combined_minimum_size()))
+		var signal_at := signal_origin(_root.size, _signal.size, panels)
+		_signal.visible = signal_at.is_finite()
+		if _signal.visible:
+			_signal.position = signal_at
+
+
+## The carry count can occupy the lower slot at 150% scale.
+static func signal_origin(view: Vector2, extent: Vector2, panels: Array[Rect2]) -> Vector2:
+	var center := view * 0.5
+	for y: float in [center.y + 44.0, center.y - 44.0 - extent.y]:
+		var at := Vector2(center.x - extent.x * 0.5, y).round()
+		if _clear(Rect2(at, extent), panels):
+			return at
+	return Vector2.INF
+
+
+static func _clear(area: Rect2, panels: Array[Rect2]) -> bool:
+	for panel: Rect2 in panels:
+		if panel.has_area() and panel.grow(8.0).intersects(area):
+			return false
+	return true
+
+
+## The radio can move up beside the wallet on short screens. Keep all
+## three lines together, or give that space back until speech ends.
+static func readout_origin(view: Vector2, extent: Vector2, panels: Array[Rect2]) -> Vector2:
+	var wallet := panels[0] if not panels.is_empty() else Rect2()
+	var start := Vector2(60, maxf(50.0, wallet.end.y + 8.0))
+	for at: Vector2 in [start, Vector2(maxf(80.0, wallet.end.x + 8.0), 24)]:
+		var area := Rect2(at.ceil(), extent)
+		if area.end.x > view.x - 40.0 or area.end.y > view.y * 0.5 - 40.0:
+			continue
+		if _clear(area, panels):
+			return area.position
+	return Vector2.INF
+
+
+func _block_line() -> String:
+	if not block_reading_fn.is_valid():
+		return ""
+	var reading: Dictionary = block_reading_fn.call(patch.global_position)
+	var counts: Vector2i = reading.get("counts", Vector2i.ZERO)
+	if counts.y <= 0:
+		return ""
+	var left := counts.y - counts.x
+	if left == 0:
+		return tr("Block repaired")
+	if left == 1:
+		if not reading.has("offset"):
+			return tr("Block repair · 1 hex left")
+		var offset: Vector2 = reading.offset
+		var metres := roundi(offset.length())
+		if metres == 0:
+			return tr("Last hex · Here")
+		if absf(offset.x) > absf(offset.y):
+			return (tr("Last hex · %d m right") if offset.x > 0 else tr("Last hex · %d m left")) % metres
+		return (tr("Last hex · %d m ahead") if offset.y > 0 else tr("Last hex · %d m behind")) % metres
+	return tr("Block repair · %d hexes left") % left

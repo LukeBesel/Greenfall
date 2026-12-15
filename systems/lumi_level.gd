@@ -15,13 +15,17 @@ signal leveled(level: int, reward_text: String)
 
 const PATH: String = "res://data/lumi_level.json"
 const POLL_S: float = 1.0
+const GROWTH_XP := {"plants_planted": "planted", "plants_bloomed": "bloomed"}
 
 static var _cfg: Dictionary = {}
 
 var world: Node
+## A fresh receipt for each leveled signal. The HUD can draw the amounts
+## without parsing the translated summary or recalculating a reward.
+var last_reward: Dictionary = {}
 var _poll: float = 0.0
-var _seen_planted: float = -1.0
-var _seen_bloomed: float = -1.0
+var _local_stats: Dictionary
+var _seen: Dictionary[String, int] = {}
 var _dev_levelup_done: bool = false
 var _start_ms: int = 0
 var _granting: bool = false
@@ -127,7 +131,17 @@ static func progress() -> float:
 
 func _ready() -> void:
 	_start_ms = Time.get_ticks_msec()
-	state()
+	add_to_group("persist")
+	_local_stats = GameState.stats
+	# Counts already in a legacy save earned their XP in that session.
+	# Only a recorded gap belongs to the first poll after Continue.
+	var pending: Variant = state().get("pending_growth", {})
+	for key: String in GROWTH_XP:
+		var total := int(_local_stats.get(key, 0))
+		var owed: Variant = pending.get(key) if pending is Dictionary else null
+		_seen[key] = total
+		if SaveManager._number(owed) and owed > 0 and owed <= total and owed == int(owed):
+			_seen[key] -= int(owed)
 	if DevHooks.has("lumi-level"):
 		var st: Dictionary = state()
 		st["level"] = maxi(1, int(DevHooks.get_f("lumi-level", 1.0)))
@@ -172,16 +186,32 @@ func _process(delta: float) -> void:
 			add("dev", need(int(st.get("level", 1))) - int(st.get("xp", 0)))
 
 
-## Planting and blooms have no signal; count their stat deltas.
+## Growth can finish between XP polls. Saving captures that work without
+## granting a level during pause or while a different world is loading.
+func persist_save() -> void:
+	if not is_same(_local_stats, GameState.stats):
+		return
+	var pending := {}
+	for key: String in GROWTH_XP:
+		var delta := int(_local_stats.get(key, 0)) - _seen[key]
+		if delta > 0:
+			pending[key] = delta
+	if pending.is_empty():
+		state().erase("pending_growth")
+	else:
+		state()["pending_growth"] = pending
+
+
 func _poll_stats() -> void:
-	var p: float = float(GameState.stats.get("plants_planted", 0.0))
-	var b: float = float(GameState.stats.get("plants_bloomed", 0.0))
-	if _seen_planted >= 0.0 and p > _seen_planted:
-		add("planted", xp_for("planted") * int(p - _seen_planted))
-	if _seen_bloomed >= 0.0 and b > _seen_bloomed:
-		add("bloomed", xp_for("bloomed") * int(b - _seen_bloomed))
-	_seen_planted = p
-	_seen_bloomed = b
+	if not is_same(_local_stats, GameState.stats):
+		return
+	state().erase("pending_growth")
+	for key: String in GROWTH_XP:
+		var total := int(_local_stats.get(key, 0))
+		var delta := total - _seen[key]
+		_seen[key] = total
+		if delta > 0:
+			add(GROWTH_XP[key], xp_for(GROWTH_XP[key]) * delta)
 
 
 ## Grants XP from a source (amount defaults to the source's table value).
@@ -209,31 +239,36 @@ func _grant(lv: int) -> String:
 	var income: float = maxf(WorldEvents.progress_cubes(float(rw.get("cube_secs", 30))), 0.0)
 	var plan: Dictionary = reward_plan(lv, income, earned, seeds_on)
 	var bits: Array[String] = []
-	var cubes: float = float(plan["cubes"])
+	var extra: Array[String] = []
+	var cubes := maxf(0.0, float(plan["cubes"]))
 	if cubes > 0.0:
-		GameState.add_currency("cubes", BigNum.from_float(cubes))
-		bits.append(L10nFmt.amount("cubes", cubes, true))
+		GameState.award_scaled_cubes(cubes)
+		# [GF-154] Name what the wallet gained, so the line and the hotbar plate match the HUD.
+		var gained := Currencies.local_gain(cubes)
+		bits.append(L10nFmt.amount("cubes", gained, true))
+		cubes = gained
 	if int(plan["seeds"]) > 0:
 		GameState.add_currency("seeds", BigNum.from_float(int(plan["seeds"])))
-		bits.append(tr("+%d seeds") % int(plan["seeds"]))
+		extra.append(tr("+%d seeds") % int(plan["seeds"]))
 	var parts_paid: float = 0.0  # [qafix] QA #20: every Parts gain shows as one "+N parts"
 	if int(plan["parts"]) > 0:
 		var types: Array = Economy.parts.get("types", [])
 		var t: int = randi() % maxi(types.size(), 1)
 		var r: int = int(plan["part_rarity"])
-		RobotParts.salvage(t, r)  # [ui2] a robot part pays Parts
-		parts_paid += RobotParts.value(r)
+		parts_paid += RobotParts.salvage(t, r)
 	var bonus: int = int(plan["bonus_parts"])
 	if bool(plan["trinket"]):
 		var left: Array[String] = Collection.unfound("lumi_level")  # in order: L10, L20, ...
 		var tid: String = left[0] if not left.is_empty() else ""
 		if tid != "" and Collection.grant(tid, true):
-			bits.append(tr(str(Collection.def(tid).get("name", tid))))
+			extra.append(tr(str(Collection.def(tid).get("name", tid))))
 		else:
 			bonus += int(rw.get("trinket_parts", 15))
 	if bonus > 0:
 		GameState.add_currency("parts", BigNum.from_float(bonus))
 		parts_paid += bonus
+	last_reward = {"cubes": cubes, "parts": parts_paid, "extra": "  ".join(extra)}
+	bits.append_array(extra)
 	if parts_paid > 0.0:
 		bits.append(L10nFmt.amount("parts", parts_paid, true))
 	return "  ".join(bits)

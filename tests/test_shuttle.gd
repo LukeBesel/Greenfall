@@ -89,6 +89,38 @@ func test_engines_heat_and_cool() -> void:
 	assert_almost_eq(m.heat, 0.0, 0.001, "and they are cold ten seconds later")
 
 
+func test_homeward_trails_follow_forward_thrust_and_end_before_touchdown() -> void:
+	var m := _ship(7)
+	var reduced := Settings.reduced_motion
+	Settings.reduced_motion = false
+	assert_eq(m._banners.size(), 4)
+	m.set_lift(1.0)
+	m._process(0.05)
+	for b: MeshInstance3D in m._banners:
+		assert_false(b.visible, "no streaks during a vertical lift")
+	m.set_airborne(true)
+	m.plume.power = 1.0
+	m._process(0.05)
+	for b: MeshInstance3D in m._banners:
+		assert_true(b.visible)
+		var root := b.transform * Vector3(-0.5 * (b.mesh as QuadMesh).size.x, 0, 0)
+		assert_true(m._boosters.any(func(p: RocketPlume) -> bool: return root.distance_to(p.position) < 0.001),
+			"trail begins at an engine bell")
+	var light := m._banners[0].material_override as StandardMaterial3D
+	var full := light.albedo_color.a
+	m.plume.power = 0.5
+	m._process(0.05)
+	assert_between(light.albedo_color.a, 0.01, full - 0.01)
+	m.plume.power = 0.0
+	m._process(0.05)
+	assert_false(m._banners[0].visible, "the tail vanishes on approach")
+	Settings.reduced_motion = true
+	m.plume.power = 1.0
+	m._process(0.05)
+	Settings.reduced_motion = reduced
+	assert_false(m._banners[0].visible, "no trails in reduced motion")
+
+
 func test_display_ship_has_no_ground_lamp() -> void:
 	var d: ShipModel = ShipModel.for_display(1)
 	add_child_autofree(d)

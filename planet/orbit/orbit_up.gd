@@ -22,9 +22,9 @@ static func up(p: Vector3) -> Vector3:
 ## Distance along the ground (the flat game's x/z distance).
 static func ground_dist(a: Vector3, b: Vector3) -> float:
 	if on_globe():
-		var d: Vector3 = b - a
-		var u: Vector3 = a.normalized()
-		return (d - u * d.dot(u)).length()
+		# The tangent projection shrinks long walks and reports zero at the
+		# far pole. A base on the opposite hemisphere is never "at home".
+		return a.angle_to(b) * JunkCube.planet_radius
 	return Vector2(b.x - a.x, b.z - a.z).length()
 
 

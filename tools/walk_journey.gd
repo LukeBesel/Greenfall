@@ -4,7 +4,7 @@ extends RefCounted
 ## the second base not fly. That's where you first build the rocket. Of course you can fly to base 1
 ## after that"). Headless: `godot --headless --path . -- --fresh --orbit --no-intro --walk-journey
 ## --save-dir=walk_journey` ([walk-journey] lines, exit 1 on a failure):
-##  1. The ground: no lake within data/journey.json home.dry_m of the start pad, water further out;
+##  1. The ground: inland yard with the Wend beyond the first blocks;
 ##     Garden Row's pad on the sea shore; the straight line home -> Garden Row dry.
 ##  2. The card on "Walk to Garden Row": no rocket stands at home, the workbench does not list one,
 ##     the beam stands on Garden Row's pad, the card counts the distance down.
@@ -20,7 +20,9 @@ extends RefCounted
 ##     rocket's list flies home with a click.
 ## --walk-journey-shots=/abs/prefix (a rendered run): frames along the way and at the reveal.
 ## --walk-journey-only=walk: stop after the arrival. --walk-journey-scale=S: Engine.time_scale while
-## walking (default 3; 1 for a rendered run).
+## walking (default 3; 1 for a rendered run). --walk-journey-direct ignores the visible
+## lane and steers only at the beam (also useful for a wander off the marked road).
+## --walk-journey-boost holds the mapped boost on the open service road and checks ground speed.
 
 const TAG: String = "[walk-journey]"
 
@@ -33,15 +35,19 @@ static func run_dev(so: SliceOrbit) -> void:
 		WalkTravel._reborn = so
 		return
 	_live = true
+	# Stage the tutorial before the city can queue the opening radio call.
+	GameState.flags["onboard_brief"] = true
+	GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
 	var tree: SceneTree = so.w.get_tree()
 	await tree.create_timer(DevHooks.get_f("walk-journey", 6.0)).timeout
 	var w: Node = so.w
-	for k: int in 240:
-		if not bool(w.get("building")) and w.get("objectives") != null and so.sites != null and so.sites.purpose != null:
-			break
-		await tree.create_timer(0.5).timeout
-	GameState.flags["onboard_brief"] = true
-	GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
+	if bool(w.get("building")):
+		await w.built
+	await Loader.wait_done()
+	if bool(w.get("building")) or w.get("objectives") == null or so.sites == null or so.sites.purpose == null:
+		_check(false, "the start city and its objectives finished loading")
+		tree.quit(1)
+		return
 	var tut: Tutorial = w.get("tutorial") as Tutorial
 	if tut:
 		tut.step = Tutorial.STEPS.size()
@@ -53,7 +59,11 @@ static func run_dev(so: SliceOrbit) -> void:
 		return
 	_ground(so)
 	await _before(so)
-	await walk_there(so)
+	var trip := await walk_there(so)
+	if not trip.get("arrived", false):
+		print("%s FAIL %s" % [TAG, "; ".join(_fails)])
+		tree.quit(1)
+		return
 	await _strayed(so)
 	if not DevHooks.get_s("walk-journey-only", "").contains("walk"):
 		var site: int = _site(so)
@@ -80,11 +90,17 @@ static func _ground(so: SliceOrbit) -> void:
 	var dry_m: float = float((cfg.get("home", {}) as Dictionary).get("dry_m", 235.0))
 	_check(g.shore_v == JourneyGround.VERSION, "a new game has the journey ground (shore %d)" % g.shore_v)
 	var near_w: float = INF
+	var river: PackedInt32Array = g.bellford.get("carved", PackedInt32Array())
 	for c: int in grid.cells_within(grid.centers[home], dry_m + 200.0, home):
-		# [merge] Bellford's river Wend runs through the start city by design (Lucas, 8 Dec): no lake.
-		if g.cells.state[c] == OrbitPlanet.WATER and not BellfordRiver.carved.has(c):
+		# The river belongs in town. Check the remaining coast separately.
+		if g.cells.state[c] == OrbitPlanet.WATER and not river.has(c):
 			near_w = minf(near_w, grid.distance_m(c, home))
-	_check(near_w >= dry_m - 10.0 and near_w < dry_m + 200.0, "no lake in the start town: the nearest water is %.0f m from the pad, and there is some within %.0f m" % [near_w, dry_m + 200.0])
+	_check(near_w >= dry_m, "no lake or ocean at the landing, nearest coast %.0f m" % near_w)
+	if g.bellford_v > 0:
+		var wend_m: float = INF
+		for c: int in river:
+			wend_m = minf(wend_m, grid.distance_m(c, home))
+		_check(wend_m >= 150.0 and wend_m < dry_m, "Wend crosses the town %.0f m from home" % wend_m)
 	var site: int = _site(so)
 	var sc: int = int(g.sites[site]["cell"]) if site > 0 and site < g.sites.size() else -1
 	_check(sc >= 0, "Garden Row has a site (%d)" % site)
@@ -111,6 +127,7 @@ static func _before(so: SliceOrbit) -> void:
 	YardBuilds.state()["bench"] = true
 	GameState.flags["map_seen"] = true
 	GameState.flags["signal_tower"] = maxi(SignalTower.tier(), 1)  # WREN is on the air long before this step
+	WalkBellford.stage_route()  # walk-bellford covers the repair and both banks
 	WalkTravel._set_story(ob, "hub_fly_2")
 	await WalkTravel._wait(tree, 2.0)
 	var def: Dictionary = ob.current()
@@ -130,7 +147,7 @@ static func _before(so: SliceOrbit) -> void:
 
 
 ## 3. The walk, W/A/S/D toward the beam. Returns {secs, walked_m, snags}.
-static func walk_there(so: SliceOrbit) -> Dictionary:
+static func walk_there(so: SliceOrbit, probe_chest: bool = true) -> Dictionary:
 	var w: Node = so.w
 	var tree: SceneTree = w.get_tree()
 	var ob: Objectives = w.get("objectives") as Objectives
@@ -144,6 +161,11 @@ static func walk_there(so: SliceOrbit) -> Dictionary:
 	var t0: int = Time.get_ticks_msec()
 	var gt: float = 0.0
 	var walked: float = 0.0
+	var use_boost := DevHooks.has("walk-journey-boost")
+	var boosted_s := 0.0
+	var boosted_m := 0.0
+	var boards := so.globe.get_node_or_null("CoastMileposts") as SliceOrbit.CoastMileposts
+	var seen_boards := {}
 	var last: Vector3 = p.global_position
 	var start_m: float = OrbitUp.ground_dist(p.global_position, pad)
 	var best: float = start_m
@@ -164,6 +186,8 @@ static func walk_there(so: SliceOrbit) -> Dictionary:
 	var slow_why: Dictionary = {}
 	print("%s   walking: %.0f m to Garden Row as the crow flies" % [TAG, start_m])
 	while hp_site(os_) != site:
+		if boards and boards.visible and boards.global_position.distance_to(p.global_position) < 25.0:
+			seen_boards[boards._index] = boards._letters[1].text
 		var dt: float = 3.0 / float(Engine.physics_ticks_per_second) * scale
 		gt += dt
 		if gt > 1500.0:
@@ -175,10 +199,20 @@ static func walk_there(so: SliceOrbit) -> Dictionary:
 			tgt_v = pad
 		var tgt: Vector3 = tgt_v
 		var beam: Vector3 = tgt
+		var boosting := false
 		while not path.is_empty() and _flat(p, path[0] - p.global_position).length() < 0.7:
 			path.pop_front()
 		if not path.is_empty():
 			tgt = path[0]
+		elif so.globe.terrain.service_clear_m > 0.0 and not DevHooks.has("walk-journey-direct") and best > 24.0:
+			# Aim down the centre of the visible lane, as a player can. At 1.9 km
+			# keyboard quantisation alone can drift a whole block off the road.
+			var lane: Vector3 = so.globe.terrain.service_normal
+			var centre: Vector3 = p.global_position.slide(lane)
+			var along: Vector3 = lane.cross(centre).normalized()
+			if along.dot(beam - p.global_position) > 0.0:
+				tgt = centre + along * 9.0
+				boosting = use_boost and side <= 0.0 and so.globe.terrain.on_service_road(p.global_position)
 		if beam.distance_to(pad) > 30.0:
 			back += 1
 			if back == 1:
@@ -188,9 +222,17 @@ static func walk_there(so: SliceOrbit) -> Dictionary:
 		if side > 0.0 and path.is_empty():
 			side -= dt
 			dir = _steer(p, dir.rotated(p.global_position.normalized(), PI * 0.5 * side_dir), 1.2, side_dir)
+		if use_boost:
+			boosting = boosting and dir.is_equal_approx(d.normalized())  # Slow down to steer around obstacles.
+			_hold("boost", boosting)
 		_keys(p, dir)
+		var step_start := p.global_position
 		await WalkTravel._frames(tree, 3)
 		var stepm: float = _flat(p, p.global_position - last).length()
+		if boosting and Input.is_action_pressed("boost") and p.sphere_motor.boost_t > 0.0:
+			# Only count motion under input, excluding drift during the staged full-chest stop.
+			boosted_s += dt
+			boosted_m += _flat(p, p.global_position - step_start).length()
 		if stepm < 0.5 * 4.6 * dt:
 			slow_t += dt
 			slow_why[_what_near(p)] = float(slow_why.get(_what_near(p), 0.0)) + dt
@@ -209,6 +251,8 @@ static func walk_there(so: SliceOrbit) -> Dictionary:
 			# judges those. (On a busy runner the detours alone took the count past 12.)
 			if _flat(p, p.global_position - anchor).length() < 1.5:
 				snags.append("%.0f m left" % left)
+				var cross_m: float = p.global_position.dot(so.globe.terrain.service_normal)
+				print("%s   %.0f m left, %.1f m across lane, position %s, %s" % [TAG, left, cross_m, p.global_position, _what_near(p)])
 				# [green] Held in the same spot again: a player hops out (Space / A), as he would over a
 				# kerb or out of a gap between street props (CI: 494 snags at one spot by StreetProps).
 				same = same + 1 if _flat(p, p.global_position - last_snag).length() < 2.0 else 0
@@ -222,6 +266,8 @@ static func walk_there(so: SliceOrbit) -> Dictionary:
 				detours += 1
 				same = 0
 			anchor = p.global_position
+			if snags.size() > 12:
+				break  # The smoothness check below has failed already.
 			# As a player does: look at the ground round him and take the way round (a gate, the
 			# end of a fence), toward the beam.
 			path = _plan_path(so, p, beam)
@@ -239,11 +285,18 @@ static func walk_there(so: SliceOrbit) -> Dictionary:
 		if not shots.is_empty() and left < start_m * shots[0]:
 			shots.pop_front()
 			await _shot(tree, "1_walk_%d" % int(left))
-		if not chest_checked and left < start_m * 0.6:  # a full chest on the way: the beam holds
+		if probe_chest and not chest_checked and left < start_m * 0.6:  # the earned walk leaves inventory alone
 			chest_checked = true
 			await _full_chest(so, pad)
 	Engine.time_scale = old_scale
 	_release()
+	if use_boost:
+		if so.globe.terrain.service_clear_m > 0.0:
+			_check(not seen_boards.is_empty(), "road boards on approach: %s" % str(seen_boards.values()))
+		var mean_speed := boosted_m / boosted_s if boosted_s > 0.0 else 0.0
+		var walk_speed := p.stat("move_speed") * p.sphere_motor.speed_mult
+		_check(mean_speed > walk_speed, "boosted %.1f of %.1f travel s, %.0f m at %.2f m/s vs %.2f m/s walking" % [boosted_s, gt, boosted_m, mean_speed, walk_speed])
+		_check(not Input.is_action_pressed("boost"), "boost released at the end of the walk")
 	var real_s: float = (Time.get_ticks_msec() - t0) / 1000.0
 	print("%s   arrived: %.0f game s (%.1f min), walked %.0f m for %.0f m as the crow flies, %d snags %s, %d detours (real %.0f s)" % [TAG, gt, gt / 60.0, walked, start_m, snags.size(), str(snags.slice(0, 12)), detours, real_s])
 	var whys: Array = slow_why.keys()
@@ -252,14 +305,20 @@ static func walk_there(so: SliceOrbit) -> Dictionary:
 	_check(snags.size() <= 12, "the walk is smooth: %d snags (no progress for 3 s)" % snags.size())
 	_check(walked < start_m * 1.35, "the beam's way is a straight one: walked %.0f m for %.0f m" % [walked, start_m])
 	_check(Once.done("walk_half_2") and Once.done("walk_sea_2"), "WREN spoke on the walk: halfway and the sea (once each)")
-	# 4. The arrival.
-	await WalkTravel._wait(tree, 2.0)
+	if hp_site(os_) != site:
+		_check(false, "stalled %.0f m short of Garden Row" % OrbitUp.ground_dist(p.global_position, pad))
+		return {"arrived": false, "secs": gt, "walked_m": walked, "snags": snags.size()}
+	# The title tween uses game time. Two wall seconds at 4× would let
+	# the entire arrival play and disappear before the check.
+	await tree.create_timer(2.0).timeout
 	var hp: HubPurpose = os_.purpose
 	_check(int(GameState.stats.get("hubs_seen", 0)) >= 1 and str(ob.current().get("id", "")) == "hub_wake_2",
 		"arrived on foot: hubs_seen %d, the card says '%s'" % [int(GameState.stats.get("hubs_seen", 0)), ob.texts(ob.current())[0]])
-	_check(hp.title_node() != null and hp.title_reason != "", "the arrival title with why we came ('%s')" % hp.title_reason)
+	var title := hp.title_node()
+	_check(title != null and title.is_visible_in_tree() and title.modulate.a > 0.9 and hp.title_reason != "",
+		"the arrival title with why we came ('%s')" % hp.title_reason)
 	await _shot(tree, "2_arrival")
-	return {"secs": gt, "walked_m": walked, "snags": snags.size()}
+	return {"arrived": true, "secs": gt, "walked_m": walked, "snags": snags.size()}
 
 
 ## 4b. [playtest] Out past Garden Row's edge (its systems asleep, its bin out of reach) before any rocket, on
@@ -285,10 +344,12 @@ static func _strayed(so: SliceOrbit) -> void:
 	await WalkTravel._wait(tree, 1.0)
 	var wt: Variant = ob.waypoint_target()
 	var line: String = ob.situation_hint(0.2)
+	var return_label := Objectives.dist_text(OrbitUp.ground_dist(p.global_position, pad.origin))
+	_check(ob.progress()[1] == return_label, "the return card counts down to Garden Row (%s)" % return_label)
 	_check(so.sites.purpose.site < 0, "out past Garden Row's edge: its systems sleep (site %d)" % so.sites.purpose.site)
 	_check(wt is Vector3 and (wt as Vector3).distance_to(pad.origin) < 30.0 and not line.contains("Head home"),
-		"past Garden Row's edge on '%s': the beam stays on Garden Row (%s m off), the card says '%s'" % [ob.texts(ob.current())[0],
-			str(int((wt as Vector3).distance_to(pad.origin))) if wt is Vector3 else "no beam", line])
+		"past Garden Row's edge on '%s': the beam stays on Garden Row (%s m off), the card reads %s" % [ob.texts(ob.current())[0],
+			str(int((wt as Vector3).distance_to(pad.origin))) if wt is Vector3 else "no beam", return_label])
 	p.global_position = back
 	for k: int in 240:
 		if so.sites.purpose.site == site:
@@ -336,6 +397,7 @@ static func _rocket(so: SliceOrbit, site: int) -> void:
 	_check(spot is Vector3, "Garden Row's pad has the rocket's marked spot")
 	if not (spot is Vector3):
 		return
+	_check(BenchLists._rocket(w).is_empty(), "no flight or Mk II offer before the first hull")
 	var cost: Dictionary = YardBuilds.def("shuttle").get("cost", {})
 	WalkTravel._set_money(float(cost.get("cubes", 0)) * 0.5, 0.0)
 	await WalkTravel._wait(tree, 1.6)
@@ -354,14 +416,18 @@ static func _rocket(so: SliceOrbit, site: int) -> void:
 	await WalkTravel._tap(tree, "interact")
 	await WalkTravel._frames(tree, 4)
 	_check(Hub.rocket_built() and int(GameState.orbit.get("rocket_site", -1)) == site, "E builds it: the rocket stands on Garden Row's pad (rocket_site %s)" % str(GameState.orbit.get("rocket_site", -1)))
-	await WalkTravel._wait(tree, ShuttleBuild.BUILD_S + 3.0)
+	await WalkTravel._wait(tree, 1.0)
+	_check(ob.current().has("_assembly") and ob.waypoint_target() == null and ob.step_price().is_empty() and BenchLists._rocket(w).is_empty(),
+		"the paid assembly shows progress without another bill, waypoint or refit")
+	await WalkTravel._wait(tree, ShuttleBuild.BUILD_S + 2.0)
 	_check(os_.rocket_spot.visible and os_.rocket_spot.global_position.distance_to(pad.origin) < 1.0, "the rocket stands on Garden Row's pad")
 	await _shot(tree, "4_rocket_built")
 	for k: int in 20:
 		if str(ob.current().get("id", "")) != "shuttle":
 			break
 		await WalkTravel._wait(tree, 0.5)
-	_check(str(ob.current().get("id", "")).begins_with("hub_fly_") or str(ob.current().get("key", "")) in ["hubs_seen", "hub_level"] or str(ob.current().get("id", "")) != "shuttle", "the card moves on: '%s'" % ob.texts(ob.current())[0])
+	_check(ob.current().get("id") == "hub_fly_3" and ob.waypoint_target() is Vector3 and not BenchLists._rocket(w).is_empty(),
+		"the card names the first flight, with a destination and the refit now available: '%s'" % ob.texts(ob.current())[0])
 	var dests: Array = os_.destinations()
 	_check(not dests.is_empty() and bool((dests[0] as Dictionary).get("home", false)), "the rocket's list starts with home")
 	# Quit and Continue here: the rocket, the base and the moved pad all come back.
@@ -406,7 +472,7 @@ static func _hold(action: String, on: bool) -> void:
 
 
 static func _release() -> void:
-	for a: String in ["move_right", "move_left", "move_back", "move_forward"]:
+	for a: String in ["move_right", "move_left", "move_back", "move_forward", "boost"]:
 		_hold(a, false)
 
 
@@ -510,9 +576,11 @@ static func _what_near(p: Patch) -> String:
 	q.exclude = [p.get_rid()]
 	q.transform = Transform3D(Basis(), p.global_position + p.global_position.normalized() * 0.6)
 	var names: Array[String] = []
-	for hit: Dictionary in space.intersect_shape(q, 6):
+	for hit: Dictionary in space.intersect_shape(q, 30):
 		var c: Object = hit.get("collider")
-		names.append(str((c as Node).get_path()).get_file() if c is Node else "?")
+		var desc: String = str((c as Node).get_path()) if c is Node else "?"
+		if not desc.ends_with("/Collision") and not names.has(desc):
+			names.append(desc)
 	if bool(p.call("_water_at", p.global_position + p.global_basis.z * -1.5)):
 		names.append("water")
 	return ", ".join(names) if not names.is_empty() else "nothing solid"
@@ -553,6 +621,7 @@ static func _clip(so: SliceOrbit) -> void:
 	var hud: Variant = w.get("hud")
 	GameState.flags["signal_tower"] = maxi(SignalTower.tier(), 1)
 	YardBuilds.state()["bench"] = true
+	WalkBellford.stage_route()  # walk-bellford covers the repair and both banks
 	WalkTravel._set_story(ob, "hub_fly_2")
 	var site: int = _site(so)
 	var pad: Vector3 = os_.sm.pad_xf(site).origin

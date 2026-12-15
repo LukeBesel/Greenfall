@@ -176,3 +176,32 @@ func test_hud_mode_setting_persists() -> void:
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(Settings.settings_path))
 	Settings.settings_path = path
 	assert_true(InputMap.has_action("toggle_goals"), "goal tracker toggle is bound")
+
+
+func test_first_clean_blocks_count_in_the_hud_and_map_before_one_percent() -> void:
+	assert_eq(HUD.fmt_area_pct(0.0), "0")
+	assert_eq(HUD.fmt_area_pct(1.0 / 971.0), "0.1")
+	assert_eq(GlobeView._area_pct({"ok": 4, "n": 971}), "0.41")
+	assert_eq(HUD.fmt_area_pct(1.0 / 20000.0), "<0.01")
+	assert_eq(HUD.fmt_area_pct(0.0349), "3.4")
+	assert_eq(HUD.fmt_area_pct(0.29), "29")
+	assert_eq(HUD.fmt_area_pct(0.99999), "99")
+	assert_eq(HUD.fmt_area_pct(1.0), "100")
+
+
+func test_live_parts_chip_translates_without_another_payment() -> void:
+	var locale := TranslationServer.get_locale()
+	TranslationServer.set_locale("fr")
+	var wallet := CurrencyCluster.new()
+	add_child_autofree(wallet)
+	wallet.set_process(false)
+	wallet._chip("parts", "125", 7.0)
+	var chip: Dictionary = wallet._chip_map.parts
+	var first := str(chip.label.text)
+	TranslationServer.set_locale("de")
+	await wait_process_frames(2)
+	assert_ne(str(chip.label.text), first)
+	assert_eq(str(chip.label.text), Currencies.short_name("parts") + "  125")
+	assert_eq(chip.delta, 7.0)
+	assert_eq(chip.left, CurrencyCluster.CHIP_LIFE)
+	TranslationServer.set_locale(locale)

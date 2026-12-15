@@ -154,6 +154,34 @@ func test_jump_and_land() -> void:
 	assert_almost_eq(surf.altitude(w.global_position), 0.0, 0.05, "back on the hover spring")
 
 
+func _first_second(lumi: Patch, approach: Vector3, boost_ticks: int) -> float:
+	var motor := lumi.sphere_motor
+	motor.place(lumi, Vector3.UP * 1840.0, Vector3.FORWARD)
+	motor.boost_t = 0.0
+	motor.hv = approach * motor.speed
+	for frame: int in 60:
+		motor.step(lumi, Vector3.FORWARD, DT, frame < boost_ticks)
+	return -lumi.global_position.z
+
+
+func test_short_boost_does_not_cost_ground_from_rest_or_out_of_a_turn() -> void:
+	var lumi := Patch.new()
+	lumi.enable_sphere(SphereSurface.new(1840.0), null)
+	add_child_autofree(lumi)
+	lumi.set_physics_process(false)
+	for level: int in [0, 2, 20]:
+		var motor := lumi.sphere_motor
+		motor.speed = Economy.stat("move_speed", {"tread_speed": level})
+		for approach: Vector3 in [Vector3.ZERO, Vector3.FORWARD, Vector3.RIGHT, Vector3.BACK]:
+			var walking := _first_second(lumi, approach, 0)
+			for ticks: int in [6, 12, 24, 60]:
+				var boosted := _first_second(lumi, approach, ticks)
+				assert_gte(boosted, walking - 0.005, "Treads %d, %s, boost for %d ticks" % [level, approach, ticks])
+		for frame: int in 120:
+			motor.step(lumi, Vector3.FORWARD.slide(lumi.up()).normalized(), DT, true)
+		assert_almost_eq(motor.hv.length(), motor.speed * motor.boost_mult, 0.05, "same sustained speed")
+
+
 func test_boost_ramps_up() -> void:
 	var root: Node3D = _planet(1840.0)
 	var surf := SphereSurface.new(1840.0)

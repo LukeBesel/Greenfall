@@ -23,6 +23,40 @@ var _detail := FastNoiseLite.new()
 var sites: Array[Dictionary] = []
 var _next_site: int = 1
 
+## A single finite service lane on the short arc between two towns. The road surface
+## and layout tests share the same planes. A zero width leaves older worlds untouched.
+var service_normal := Vector3.ZERO
+var service_mid := Vector3.ZERO
+var service_limit: float = 1.0
+var service_clear_m: float = 0.0
+
+
+func service_road(a: Vector3, b: Vector3, clearance: float, inset: float) -> void:
+	service_clear_m = 0.0
+	var half: float = a.angle_to(b) * 0.5 - inset / R
+	if clearance <= 0.0 or half <= 0.0 or a.cross(b).is_zero_approx():
+		return
+	service_normal = a.cross(b).normalized()
+	service_mid = (a.normalized() + b.normalized()).normalized()
+	service_limit = cos(half)
+	service_clear_m = clearance
+
+
+## True if a solid's footprint would obstruct the lane. Call before placing
+## buildings and wrecks so we never leave an invisible wall or erase earned junk.
+func on_service_road(point: Vector3, radius_m: float = 0.0) -> bool:
+	if service_clear_m <= 0.0:
+		return false
+	var d: Vector3 = point.normalized()
+	return absf(d.dot(service_normal)) * R < service_clear_m + radius_m and d.dot(service_mid) >= service_limit - radius_m / R
+
+
+func bind_service_road(mat: ShaderMaterial) -> void:
+	if mat == null or service_clear_m <= 0.0:
+		return
+	mat.set_shader_parameter("service_lane", Vector4(service_normal.x, service_normal.y, service_normal.z, R))
+	mat.set_shader_parameter("service_span", Vector4(service_mid.x, service_mid.y, service_mid.z, service_limit))
+
 
 func _init(p_grid: SphereGrid, p_seed: int = 4471) -> void:
 	grid = p_grid
