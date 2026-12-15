@@ -28,6 +28,7 @@ var _stations: Dictionary = {}  # id -> Node3D
 var _fabricator: FabricatorModel
 var _pod: Node3D
 var _poll: float = 0.0
+var _solid_sig: String = ""  # [yard-obstacles] last solid_signature() the crew was told about
 var _bench_sign: Node3D  # [v6yard]
 var _roof_sign: Node3D
 const SIGN_ON_BENCH := Vector3(-0.35, 1.84, -0.32)   # in the bench's "Upper": on the pegboard's top shelf
@@ -305,6 +306,26 @@ func _apply() -> void:
 	for id: String in _stations:
 		_show(_stations[id], Stations.built_in_state(id))
 	_show(_fabricator, BotFabricator.built(world))
+	var sig: String = solid_signature()
+	if sig != _solid_sig:
+		_solid_sig = sig
+		_refresh_crew.call_deferred()  # [yard-obstacles] after queue_free'd stand-ins are gone
+
+
+## [yard-obstacles] Which yard models stand (and so collide) right now. A change means the robots'
+## obstacle circles for the home site are stale: a newly built Fabricator, telescope, lamp or radio
+## must be routed round at once, not only after a reload.
+func solid_signature() -> String:
+	var out := PackedStringArray()
+	for n: Variant in [_composter, _radio, _nursery, _telescope, _fabricator] + _extra_lamps + _stations.values():
+		out.append("%d:%s" % [(n as Node3D).get_instance_id(), (n as Node3D).visible] if is_instance_valid(n) else "-")
+	return ",".join(out)
+
+
+func _refresh_crew() -> void:
+	var oc: Node = world.get_node_or_null("Crews") if is_instance_valid(world) else null
+	if oc != null and oc.has_method("refresh_site"):
+		oc.call("refresh_site", prefab)
 
 
 ## When orbB attaches a yard system with its own model (the real Telescope, the intro's pod and
