@@ -3,7 +3,7 @@
 **Game-wide rule for every contributor.** Treat each [playthrough example](ROADMAP.md#mac-playthrough-notes--december-13) as a test case for a wider problem. Find every place the same behavior occurs, fix the shared cause where possible and verify the example plus a different case. Apply this to every feature, screen, input method, base and planet where relevant. Start on Verdance. Record coverage, exceptions and remaining checks in the [handoff](HANDOFF.md#how-to-verify-a-shared-fix).
 
 Development resumed after the Mac walkthrough. The current source is on
-The private update [3a9f190f](https://github.com/LukeBesel/Greenfall/commit/3a9f190ff877c00119516365d2b7a5033949ebc7) includes the revised west bank and persistent goal hints. ZIP integrity, patch reconstruction and Linux release headless Verdance boot passed. Native Mac loading and controller play remain unverified.
+The latest private Mac update [2b6674bc](https://github.com/LukeBesel/Greenfall/commit/2b6674bc83809fefccb3871cc28df5cf4e784616) includes the west bank, persistent goal hints, Juno introduction, CD guidance and Keepsakes. ZIP integrity, patch reconstruction and Linux release headless Verdance boot passed. Native Mac loading and controller play remain unverified.
 The verified private patch [b3b816c8](https://github.com/LukeBesel/Greenfall/commit/b3b816c830f2550338f2e5074148f93d4d1be367) predates the site reach and Mac loading budget changes.
 It includes the navigation, loading, settings, crew art and music changes below.
 Apply it to the **original eac1c823** app. Keep the resulting copy separate and back up saves before testing. The [Dec 9 notes](HANDOFF_2026-12-09.md)
@@ -99,6 +99,8 @@ Only a fresh Verdance landing sets wend_local_route. Continue retains the origin
 **After 3a9f190f · Juno and CDs.** On the first disc, teach its origin and the replay and track controls. Pause shows Radio until Juno joins, then Juno. Repair and world finds use the queued introduction with the live shortcut. Damaged pickups warn before playback and keep the safe default. The Locker owns cosmetics. Eight GUT scripts passed 159 tests and 4,949 assertions. Check small Mac screens, remapping during discovery and a real controller before signing off.
 
 **Keepsakes after a0fcede8.** Use the initial site transform for consistent planet shots. Detect uniform old frames without rewriting player files. Compare only two usable captures. Show the surviving shot, Photo mode path and empty state if needed. Rapid panel changes no longer focus detached controls. GUT extras and photo_mode passed 18 tests and 369 assertions without engine errors. Still check actual Metal readback after a new landing, travel and save reload. Missing historical frames cannot be recreated from already cleared land.
+
+**Patch test and next step.** Greenfall-Mac-eac1c823-to-2b6674bc.zip SHA-256 decc618cd7bde5edd30a2abdf9179f3ccfbe69590458a3bf7e9d38da67addfc5. Fresh release pack with --no-intro ran 2,400 frames, loaded in 12.131 s with a 419 ms longest loading frame on Linux headless. Profile outposts and first rendered frames on native Mac before claiming a smooth start. For Codex onboarding start with systems/achievements.gd early tower suppression and ui/codex_screen.gd open_screen. Keep bulk retroactive discoveries quiet and teach one actual find, then verify returning to the same task.
 
 ## How to verify a shared fix
 
