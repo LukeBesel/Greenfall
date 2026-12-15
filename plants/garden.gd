@@ -61,6 +61,9 @@ var _sow_at := 0
 var _sow_dt := 0.0
 ## Water a self-sown plant holds: it never gets thirsty.
 const AUTO_WATER: float = 1.0e6
+## [GF-037] Less beeping: a freshly cleaned patch sprouted a plant by Lumi about every second, each
+## with its own pop (35 a minute on green ground). One sprout pop per this many seconds at most.
+const SPROUT_POP_GAP_S: float = 8.0
 
 
 func setup(sliced: bool = false) -> void:
@@ -483,7 +486,7 @@ func _process(delta: float) -> void:
 					_update_inst(s)
 					changed_hexes[slot_hex[s]] = true
 					var near: bool = not auto or _near_lumi(slot_pos[s])  # [v13goals] no pops from all over the planet
-					if slot_stage[s] == 1 and near:
+					if slot_stage[s] == 1 and near and BeepGate.take("sprout_pop", SPROUT_POP_GAP_S):
 						Audio.play("pop", 1.4, -16.0)
 					if slot_stage[s] == 4:
 						if not auto:
