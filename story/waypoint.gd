@@ -20,6 +20,10 @@ var arrow: EdgeArrow
 var _route: Control
 var _route_dir := Vector2.UP
 var _route_label := ""
+var _route_size := Badge.COMPACT
+var _title_point := Vector3.INF
+var _route_title := ""
+var _title_until := 0
 var _home: Control
 var _home_dir := Vector2.UP
 var _home_label := ""
@@ -361,7 +365,7 @@ func _draw_home() -> void:
 
 
 func route_rect() -> Rect2:
-	return Rect2(_route.position - Vector2(68, 22), Vector2(136, 44)) if _route and _route.visible else Rect2()
+	return Rect2(_route.position - _route_size * 0.5, _route_size) if _route and _route.visible else Rect2()
 
 
 const WalkRoute := preload("res://systems/glim/glim_route.gd")
@@ -407,6 +411,27 @@ static func road_heading(route: WalkRoute, here: Vector3, pad: Vector3, goal: Ve
 	return marks[0].origin if not marks.is_empty() else bend
 
 
+## Use the mission's localized name only when the marker actually
+## targets its pad. A delivery can take priority during the same walk.
+func _destination_name(goal: Vector3) -> String:
+	if not world:
+		return ""
+	var point: Vector3 = _raw if _raw is Vector3 else goal
+	var now := Time.get_ticks_msec()
+	if point == _title_point and now < _title_until:
+		return _route_title
+	_title_point = point
+	_title_until = now + 450
+	_route_title = ""
+	var ob := world.get("objectives") as Objectives
+	if ob and ob.waypoint == self:
+		var task := ob.current()
+		var pad: Variant = ob.walk_point(task)
+		if pad is Vector3 and point.distance_to(pad) < 0.3:
+			_route_title = ob.walk_name(task)
+	return _route_title
+
+
 func _track_route(here: Vector3, goal: Vector3, hud: HUD) -> void:
 	var camera := get_viewport().get_camera_3d()
 	var metres := OrbitUp.ground_dist(here, goal)
@@ -421,6 +446,8 @@ func _track_route(here: Vector3, goal: Vector3, hud: HUD) -> void:
 	var at := Badge.home_slot(get_viewport().get_visible_rect(), avoid)
 	if not at.is_finite():
 		return
+	var title := _destination_name(goal)
+	_route_size = Badge.route_size(at, get_viewport().get_visible_rect(), avoid, _route.get_theme_default_font(), title)
 	_route.position = at
 	_route_label = Badge.distance_text(metres)
 	_route.show()
@@ -428,4 +455,4 @@ func _track_route(here: Vector3, goal: Vector3, hud: HUD) -> void:
 
 
 func _draw_route() -> void:
-	Badge.draw_home(_route, _route.get_theme_default_font(), _route_label, _route_dir, true)
+	Badge.draw_home(_route, _route.get_theme_default_font(), _route_label, _route_dir, true, _route_title if _route_size == Badge.NAMED else "")

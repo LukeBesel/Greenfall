@@ -169,19 +169,44 @@ static func home_slot(view: Rect2, avoid: Array[Rect2]) -> Vector2:
 	return Vector2.INF
 
 
-static func draw_home(item: CanvasItem, font: Font, label: String, direction: Vector2, route := false) -> void:
+const COMPACT := Vector2(136, 44)
+const NAMED := Vector2(288, 44)
+
+
+## Expand in place. A new event must never push a clear bearing off screen.
+static func route_size(at: Vector2, view: Rect2, avoid: Array[Rect2], font: Font, title: String) -> Vector2:
+	if title.is_empty() or font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x > 134:
+		return COMPACT
+	var box := Rect2(at - NAMED * 0.5, NAMED)
+	if not view.encloses(box):
+		return COMPACT
+	for panel: Rect2 in avoid:
+		if panel.has_area() and box.intersects(panel):
+			return COMPACT
+	return NAMED
+
+
+static func draw_home(item: CanvasItem, font: Font, label: String, direction: Vector2, route := false, title := "") -> void:
 	var tint := GOLD if route else Color("#66efff")
-	item.draw_colored_polygon(PackedVector2Array([Vector2(-65,-10),Vector2(-58,-17),Vector2(65,-17),
-		Vector2(65,10),Vector2(58,17),Vector2(-65,17)]), Color(INK, 0.94))
+	var span := (COMPACT.x if title.is_empty() else NAMED.x) * 0.5 - 3.0
+	var rim := PackedVector2Array([Vector2(-span,-10),Vector2(7-span,-17),Vector2(span,-17),
+		Vector2(span,10),Vector2(span-7,17),Vector2(-span,17),Vector2(-span,-10)])
+	item.draw_colored_polygon(rim.slice(0, 6), Color(INK, 0.94))
+	item.draw_polyline(rim, Color(tint, 0.4), 1.0, true)
+	item.draw_line(rim[1], rim[1] + Vector2(27,0), tint, 2.0, true)
 	if route:
-		item.draw_polyline(PackedVector2Array([Vector2(-55,0),Vector2(-45,-10),Vector2(-35,0),
-			Vector2(-45,10),Vector2(-55,0)]), tint, 2, true)
-		item.draw_circle(Vector2(-45,0), 3, Color.WHITE)
+		var badge := Vector2(20-span,0)
+		item.draw_polyline(PackedVector2Array([badge+Vector2.LEFT*10,badge+Vector2.UP*10,badge+Vector2.RIGHT*10,
+			badge+Vector2.DOWN*10,badge+Vector2.LEFT*10]), tint, 2, true)
+		item.draw_circle(badge, 3, Color.WHITE)
 	else:
 		item.draw_polyline(PackedVector2Array([Vector2(-54,0),Vector2(-45,-8),Vector2(-36,0)]), tint, 2, true)
 		item.draw_polyline(PackedVector2Array([Vector2(-51,0),Vector2(-51,7),Vector2(-39,7),Vector2(-39,0)]), tint, 2, true)
-	item.draw_string(font, Vector2(-34, 6), label, HORIZONTAL_ALIGNMENT_CENTER, 69, 16, Color.WHITE)
-	var c := Vector2(47, 0)
+	if not title.is_empty():
+		item.draw_string(font, Vector2(38-span,6), title, HORIZONTAL_ALIGNMENT_LEFT, 134, 16, Color.WHITE)
+		item.draw_line(Vector2(span-103,-9), Vector2(span-103,9), Color(tint,0.55), 1.0)
+	item.draw_string(font, Vector2(span-99, 6), label, HORIZONTAL_ALIGNMENT_CENTER, 69, 16, Color.WHITE if title.is_empty() else tint)
+	var c := Vector2(span-18, 0)
 	var side := direction.orthogonal() * 6
 	item.draw_colored_polygon(PackedVector2Array([c + direction * 10, c - direction * 6 + side,
 		c - direction * 3, c - direction * 6 - side]), tint)

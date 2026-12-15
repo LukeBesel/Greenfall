@@ -211,3 +211,19 @@ func test_route_strip_hands_off_at_street_range_and_reserves_home_space() -> voi
 	var view := get_viewport().get_visible_rect()
 	var home_at := Waypoint.Badge.home_slot(view, [w.route_rect()])
 	assert_false(w.route_rect().intersects(Rect2(home_at - Vector2(68, 22), Vector2(136, 44))))
+
+
+func test_named_bearing_reserves_both_edges_and_keeps_distance_in_tight_spaces() -> void:
+	var font := ThemeDB.fallback_font
+	var view := Rect2(0, 0, 1280, 720)
+	var occupied: Array[Rect2] = [Rect2(0,0,190,80), Rect2(920,12,340,164), Rect2(10,550,520,130)]
+	var at := Waypoint.Badge.home_slot(view, occupied)
+	var size := Waypoint.Badge.route_size(at, view, occupied, font, "Garden Row")
+	assert_eq(size, Waypoint.Badge.NAMED)
+	var reserved := Rect2(at - size * 0.5, size)
+	var home := Waypoint.Badge.home_slot(view, [reserved])
+	assert_false(reserved.intersects(Rect2(home - Vector2(68, 22), Vector2(136, 44))))
+	occupied.append(Rect2(at + Vector2(80,-12), Vector2(240,72)))
+	assert_eq(Waypoint.Badge.route_size(at, view, occupied, font, "Garden Row"), Waypoint.Badge.COMPACT)
+	assert_eq(Waypoint.Badge.route_size(at, view, [], font, "Far too long for a single translated destination"), Waypoint.Badge.COMPACT)
+	assert_eq(Waypoint.Badge.route_size(Vector2(75,40), view, [], font, "Garden Row"), Waypoint.Badge.COMPACT)

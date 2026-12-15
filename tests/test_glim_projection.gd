@@ -19,6 +19,9 @@ class Mission extends Objectives:
 	func walk_point(_def: Dictionary) -> Variant:
 		return walk
 
+	func walk_name(_def: Dictionary) -> String:
+		return "Garden Row"
+
 	func guide_target() -> Variant:
 		return spot
 
@@ -611,6 +614,7 @@ func test_top_bearing_and_command_take_junos_first_safe_step_past_a_wall() -> vo
 	wall.add_child(shape)
 	await get_tree().physics_frame
 	guide._process(0.1)
+	assert_eq(marker._destination_name(pad), "Garden Row")
 	var aim := marker.walk_heading(at, pad)
 	assert_false(guide._marks.is_empty())
 	if not guide._marks.is_empty():
@@ -619,4 +623,5 @@ func test_top_bearing_and_command_take_junos_first_safe_step_past_a_wall() -> vo
 	assert_eq(marker._raw, pad, "the final destination still owns the distance")
 	var sale := ground.ground(Vector3.LEFT)
 	marker._raw = sale
+	assert_eq(marker._destination_name(sale), "", "do not label the scale Garden Row")
 	assert_eq(marker.walk_heading(at, sale), sale, "a delivery interrupts road guidance immediately")

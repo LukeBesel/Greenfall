@@ -196,6 +196,8 @@ Independently reproduced five F001 failures (9dd4fccd) and two F006 failures (52
 
 **Walk227 · Mac 7366fc47.** Cumulative patch from eac1c823. SHA-256 60338e75e9795d0d0932757e2c1fcd4ae6747656007dd06aa98342bf54655dd5. Verified executable mode, updater syntax, wrong pack rejection, ZIP and rebuilt pack digest. Fresh Verdance in Linux release headless with intro skipped, 2400 frames, no engine errors, ready in 14.086 s, longest frame 214 ms. Mac graphics and real play remain open. Next visual pass should identify the destination on the top bearing when space allows and keep its compact fallback around other HUD panels.
 
+**Walk228–230 · Destination names.** Follow mode now names the active walk only on its actual destination. Long names or occupied screen space keep the compact strip. The route reserves the entire expanded rectangle for home, radio and other cues. 98 tests in waypoint trail, guide clarity, projection and overlay keys. 97 in overlapping projection, trail and guide tests including an interruption for delivery. Rendered actual badge code over an isolated Godot yard fixture, on Linux OpenGL with sample names and distances. Native Mac movement, language coverage and a full landmark compass remain open.
+
 ## How to verify a shared fix
 
 For each item, identify the affected family, trace the shared implementation and check for separate paths. Preserve intentional differences. Examples of coverage include
