@@ -308,7 +308,8 @@ static func _machine(id: String) -> void:
 		return
 	var layers: Array[CanvasLayer] = _layers_of_screen(ui0)
 	var hud: CanvasLayer = WalkHome.w.get("hud") as CanvasLayer
-	if id in SMALL:
+	var pk: TunesPicker = WalkHome.w.find_child("TunesPicker", true, false) as TunesPicker
+	if id in SMALL or (pk != null and pk.is_open):  # the CD player can open Juno's receiver (radio)
 		print("%s note: %s is a small card by design: the HUD may show beside it" % [TAG, id])
 	else:
 		_check(hud == null or not hud.visible, "%s: the HUD is hidden under it" % id)
