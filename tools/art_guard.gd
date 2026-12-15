@@ -320,7 +320,7 @@ static func _mesh_collider_audit(so: SliceOrbit, frame: Transform3D) -> Dictiona
 			for k: Vector2i in grp:
 				mn = mn.min(Vector2(k))
 				mx = mx.max(Vector2(k) + Vector2.ONE)
-			leaks.append({"key": _key(n), "at": [snappedf((mn.x + mx.x) * 0.5, 0.1), snappedf((mn.y + mx.y) * 0.5, 0.1)], "size": [mx.x - mn.x, 0.0, mx.y - mn.y], "cells": grp.size()})
+			leaks.append({"key": _key(n), "at": [snappedf((mn.x + mx.x) * 0.5, 0.1), snappedf((mn.y + mx.y) * 0.5, 0.1)], "size": [mx.x - mn.x, 0.0, mx.y - mn.y], "cells": grp.size(), "what": (str(n.get_parent().get("kind")) + " local %s" % str(((n as Node3D).global_transform.affine_inverse() * (frame * (bad[grp[0]] as Vector3))).snapped(Vector3.ONE * 0.1))) if n.get_parent() and n.get_parent().get("kind") != null else ""})
 	if "invisible" in fault:
 		_plant_wall(so, frame, vis, ground)
 	# Invisible walls: solid shapes in the band with nothing visible along their outline.
@@ -378,7 +378,7 @@ static func _mesh_collider_audit(so: SliceOrbit, frame: Transform3D) -> Dictiona
 		radius, geo, props.size(), merged.size(), shapes.size(), census["yard"]["count"], census["town"]["count"], vis.size()])
 	print("[artguard] walk-through spots %d, invisible walls %d, default-white surfaces %d" % [leaks.size(), walls.size(), nwhite])
 	for l: Dictionary in leaks:
-		print("[artguard]   walk-through: %s at site (%.1f, %.1f) size %s" % [l["key"], l["at"][0], l["at"][1], str(l["size"])])
+		print("[artguard]   walk-through: %s at site (%.1f, %.1f) size %s%s" % [l["key"], l["at"][0], l["at"][1], str(l["size"]), (" (" + str(l["what"]) + ")") if str(l.get("what", "")) != "" else ""])
 	for l: Dictionary in walls:
 		print("[artguard]   invisible wall: %s at site (%.1f, %.1f) size %s, %.0f%% of its outline seen" % [l["key"], l["at"][0], l["at"][1], str(l["size"]), float(l["seen"]) * 100.0])
 	return r

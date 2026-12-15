@@ -338,6 +338,7 @@ static func _water_tower(b: KitMesh.Builder, d: Data, state: String, c: Dictiona
 	d.solids.append([Vector3(0, 0.65, 1.7), Vector3(1.0, 1.3, 3.6)])
 	d.solids.append([Vector3(0, 0.3, 2.7), Vector3(2.3, 0.6, 1.5)])
 	KitProps.ladder(b, _yaw(PI) * _x(Vector3(0, 0, s1 + 0.15)), h - 0.2)
+	d.solids.append([Vector3(0, (h + 0.6) * 0.5, -(s1 + 0.3)), Vector3(0.55, h + 0.6, 0.12)])  # [todo-qa] the ladder's rails (art guard walk-through)
 	for sx: float in [-1.0, 1.0]:
 		b.box("paint:frame", Vector3(0.5, 0.18, 0.4), _x(Vector3(sx * 1.3, h - 0.42, s1 + 0.5), Vector3(25, 0, 0)), 0.05)
 		b.box("trim:warm", Vector3(0.4, 0.04, 0.3), _x(Vector3(sx * 1.3, h - 0.53, s1 + 0.55), Vector3(25, 0, 0)), 0.012)
