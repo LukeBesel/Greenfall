@@ -105,7 +105,7 @@ msgstr "工具：种植"
 msgid "Tool: water"
 msgstr "工具：浇水"
 
-#: autoload/Settings.gd:19 ui/objective_card.gd:487 ui/objective_card.gd:502
+#: autoload/Settings.gd:19 ui/objective_card.gd:488 ui/objective_card.gd:503
 #: ui/upgrades_screen.gd:13
 msgid "Upgrades"
 msgstr "升级"
@@ -697,7 +697,7 @@ msgid "Use {interact} at the west end of the bridge."
 msgstr "在桥的西端按{interact}。"
 
 #: planet/bellford/bellford.gd:270 story/objectives.gd:3598 ui/list_detail.gd:1053
-#: ui/objective_card.gd:493 ui/objective_card.gd:869
+#: ui/objective_card.gd:494 ui/objective_card.gd:866
 msgid "Dig up parts, or find them in trash."
 msgstr "挖出零件，或者在垃圾里找。"
 
@@ -750,8 +750,8 @@ msgid "Your robot cleaned a hex: %d / %d"
 msgstr "你的机器人清理了一个六角格：%d / %d"
 
 #: planet/sites/far_yard.gd:125 ui/bench_bots.gd:482 ui/bench_bots.gd:484
-#: ui/objective_card.gd:482 ui/objective_card.gd:487 ui/objective_card.gd:502
-#: ui/objective_card.gd:520 data/workbench.json:tiers[0].name
+#: ui/objective_card.gd:483 ui/objective_card.gd:488 ui/objective_card.gd:503
+#: ui/objective_card.gd:518 data/workbench.json:tiers[0].name
 msgid "Workbench"
 msgstr "工作台"
 
@@ -1138,7 +1138,7 @@ msgstr "种子要种在泥土里，不能种在路上或平台上。"
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "你的胸舱是空的。先去捡些垃圾。"
 
-#: player/patch.gd:1309 ui/objective_card.gd:797
+#: player/patch.gd:1309 ui/objective_card.gd:796
 msgid "PERFECT BALE  %s"
 msgstr "完美捆包  %s"
 
@@ -1854,7 +1854,7 @@ msgstr "走到发射台上的火箭旁，按 [%s] 选择要飞去的地方。"
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "能量电池充能中：%s。火箭升级能让它们充得更快。"
 
-#: scenes/slice_orbit.gd:515 ui/objective_card.gd:802
+#: scenes/slice_orbit.gd:515 ui/objective_card.gd:801
 msgid "Milestone: %d hexes clean!"
 msgstr "里程碑：%d 个六角格已清理！"
 
@@ -2491,7 +2491,7 @@ msgstr "在这里建造 Haul Bug，卖掉队友的捆包。"
 msgid "Research is running. Help clear the next hex."
 msgstr "研究正在进行。去帮忙清理下一个六角格吧。"
 
-#: story/objectives.gd:672 ui/objective_card.gd:597 ui/objective_card.gd:813
+#: story/objectives.gd:672 ui/objective_card.gd:596 ui/objective_card.gd:812
 msgid "Reward: %s"
 msgstr "奖励：%s"
 
@@ -2519,8 +2519,8 @@ msgstr "完美！按{cube}打包。再卖一捆，额外获得%d方块。"
 msgid "Perfect! {cube} to bale. Finish selling for +%d cubes."
 msgstr "完美！按{cube}打包。完成销售后额外获得%d方块。"
 
-#: story/objectives.gd:819 ui/bench_kit.gd:180 ui/objective_card.gd:602
-#: ui/objective_card.gd:1050 ui/upgrade_card.gd:272
+#: story/objectives.gd:819 ui/bench_kit.gd:180 ui/objective_card.gd:601
+#: ui/objective_card.gd:1047 ui/upgrade_card.gd:272
 msgid "need %s"
 msgstr "还差%s"
 
@@ -2537,7 +2537,7 @@ msgstr "在机器人舱造的 Haul Bug 也能卖掉你压的捆包。"
 msgid "Sell bales at the scale while your crew cleans."
 msgstr "趁队伍清理时，到秤上卖掉捆包。"
 
-#: story/objectives.gd:856 story/objectives.gd:923 ui/objective_card.gd:401
+#: story/objectives.gd:856 story/objectives.gd:923 ui/objective_card.gd:403
 msgid "Clean new hexes for Parts. Sell bales for cubes."
 msgstr "清理新的六角格获取零件，卖掉捆包赚取方块。"
 
@@ -2557,8 +2557,8 @@ msgid "You can build a second Scoopie at the Bot Bay now."
 msgstr "现在可以到机器人舱再造一台Scoopie了。"
 
 #: story/objectives.gd:880 story/objectives.gd:917 story/objectives.gd:1477
-#: story/objectives.gd:3469 story/survey_route.gd:175 ui/objective_card.gd:402
-#: ui/objective_card.gd:495
+#: story/objectives.gd:3469 story/survey_route.gd:175 ui/objective_card.gd:404
+#: ui/objective_card.gd:496
 msgid "Sell bales at the scale for cubes."
 msgstr "在秤上卖掉捆包，赚取方块。"
 
@@ -2639,7 +2639,7 @@ msgstr "攒够材料修理前哨站。"
 msgid "Repair outpost"
 msgstr "修复前哨站"
 
-#: story/objectives.gd:1496 ui/objective_card.gd:501 ui/telescope_panel.gd:46
+#: story/objectives.gd:1496 ui/objective_card.gd:502 ui/telescope_panel.gd:46
 #: ui/yard_builds_panel.gd:126
 msgid "Build %s"
 msgstr "建造%s"
@@ -4555,7 +4555,7 @@ msgstr "%s  基地"
 msgid "Each load here helps pay for the Baler."
 msgstr "每倒一箱垃圾，就能攒下一笔买打包机的钱。"
 
-#: tools/walk_opening.gd:547 ui/objective_card.gd:484
+#: tools/walk_opening.gd:547 ui/objective_card.gd:485
 msgid "Optional bench upgrades"
 msgstr "可在工作台选购升级"
 
@@ -4757,7 +4757,7 @@ msgstr "型号"
 #: ui/bench_lists.gd:197 ui/bench_lists.gd:209 ui/bench_lists.gd:231
 #: ui/bench_lists.gd:252 ui/bench_lists.gd:270 ui/bench_lists.gd:343
 #: ui/bench_lists.gd:403 ui/list_detail.gd:992 ui/objective_card.gd:504
-#: ui/objective_card.gd:534 ui/objective_card.gd:538
+#: ui/objective_card.gd:532 ui/objective_card.gd:536
 msgid "Cost"
 msgstr "费用"
 
@@ -4929,7 +4929,7 @@ msgstr "升级工作台"
 msgid "Upgrade the rocket"
 msgstr "升级火箭"
 
-#: ui/bench_lists.gd:277 ui/objective_card.gd:461
+#: ui/bench_lists.gd:277 ui/objective_card.gd:462
 msgid "Launch pad"
 msgstr "发射台"
 
@@ -4949,7 +4949,7 @@ msgstr "购买后，要组装%s还需攒够%s。"
 msgid "Enough for the table, %s and reserve."
 msgstr "资金足够购买装配台和%s，还能留足储备。"
 
-#: ui/bench_lists.gd:352 ui/objective_card.gd:594
+#: ui/bench_lists.gd:352 ui/objective_card.gd:593
 msgid "Reward"
 msgstr "奖励"
 
@@ -6164,7 +6164,7 @@ msgstr "拖动可以转动星球。滚动可以缩放。"
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr "[k]拖动旋转   ·   滚动缩放   ·   [/k][p]{@look}  旋转     {zoom_out}{zoom_in}  缩放     [/p]{open_globe}  关闭"
 
-#: ui/goals_panel.gd:264 ui/list_detail.gd:585 ui/objective_card.gd:797
+#: ui/goals_panel.gd:264 ui/list_detail.gd:585 ui/objective_card.gd:796
 msgid "DONE"
 msgstr "完成"
 
@@ -6931,23 +6931,23 @@ msgstr "%s [color=#%s]作者：%s[/color]"
 msgid "Optional 9/10 · Carry one bale to the scale. Direct Haul Bug sales don’t count."
 msgstr "可选 9/10 · 再搬一捆到秤上。Haul Bug 直接售出的不计入进度。"
 
-#: ui/objective_card.gd:419
+#: ui/objective_card.gd:421
 msgid "Next · Wend Bridge (%d / %d west bank blocks)"
 msgstr "接下来 · 温德桥（西岸街区 %d / %d）"
 
-#: ui/objective_card.gd:421
+#: ui/objective_card.gd:423
 msgid "Next · Wend Bridge repair (%s)"
 msgstr "接下来 · 修理温德桥（%s）"
 
-#: ui/objective_card.gd:486 data/goals.json:goals[baler_1].text
+#: ui/objective_card.gd:487 data/goals.json:goals[baler_1].text
 msgid "Buy the Baler"
 msgstr "购买打包机"
 
-#: ui/objective_card.gd:501 data/hub.json:levels[1].name
+#: ui/objective_card.gd:502 data/hub.json:levels[1].name
 msgid "Workshop"
 msgstr "车间"
 
-#: ui/objective_card.gd:802
+#: ui/objective_card.gd:801
 msgid "First hex clean!"
 msgstr "首个六边格已清理！"
 

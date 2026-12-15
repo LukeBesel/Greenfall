@@ -105,7 +105,7 @@ msgstr "Herramienta: plantar"
 msgid "Tool: water"
 msgstr "Herramienta: regar"
 
-#: autoload/Settings.gd:19 ui/objective_card.gd:487 ui/objective_card.gd:502
+#: autoload/Settings.gd:19 ui/objective_card.gd:488 ui/objective_card.gd:503
 #: ui/upgrades_screen.gd:13
 msgid "Upgrades"
 msgstr "Mejoras"
@@ -697,7 +697,7 @@ msgid "Use {interact} at the west end of the bridge."
 msgstr "Pulsa {interact} en el extremo oeste del puente."
 
 #: planet/bellford/bellford.gd:270 story/objectives.gd:3598 ui/list_detail.gd:1053
-#: ui/objective_card.gd:493 ui/objective_card.gd:869
+#: ui/objective_card.gd:494 ui/objective_card.gd:866
 msgid "Dig up parts, or find them in trash."
 msgstr "Desentierra piezas o encuéntralas en la basura."
 
@@ -750,8 +750,8 @@ msgid "Your robot cleaned a hex: %d / %d"
 msgstr "Tu robot limpió un hexágono: %d / %d"
 
 #: planet/sites/far_yard.gd:125 ui/bench_bots.gd:482 ui/bench_bots.gd:484
-#: ui/objective_card.gd:482 ui/objective_card.gd:487 ui/objective_card.gd:502
-#: ui/objective_card.gd:520 data/workbench.json:tiers[0].name
+#: ui/objective_card.gd:483 ui/objective_card.gd:488 ui/objective_card.gd:503
+#: ui/objective_card.gd:518 data/workbench.json:tiers[0].name
 msgid "Workbench"
 msgstr "Banco de trabajo"
 
@@ -1140,7 +1140,7 @@ msgstr "Las semillas necesitan tierra, no carretera ni plataforma."
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "Tu cofre está vacío. Recoge antes algo de basura."
 
-#: player/patch.gd:1309 ui/objective_card.gd:797
+#: player/patch.gd:1309 ui/objective_card.gd:796
 msgid "PERFECT BALE  %s"
 msgstr "PACA PERFECTA  %s"
 
@@ -1863,7 +1863,7 @@ msgstr "Camina hasta el cohete en la plataforma de lanzamiento y pulsa [%s] para
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "Celdas de energía recargando: %s. Las mejoras del cohete las recargan más rápido."
 
-#: scenes/slice_orbit.gd:515 ui/objective_card.gd:802
+#: scenes/slice_orbit.gd:515 ui/objective_card.gd:801
 msgid "Milestone: %d hexes clean!"
 msgstr "Hito: ¡%d hexágonos limpios!"
 
@@ -2500,7 +2500,7 @@ msgstr "Construye aquí un Haul Bug para vender los fardos del equipo."
 msgid "Research is running. Help clear the next hex."
 msgstr "Investigación en curso. Ayuda a limpiar el siguiente hexágono."
 
-#: story/objectives.gd:672 ui/objective_card.gd:597 ui/objective_card.gd:813
+#: story/objectives.gd:672 ui/objective_card.gd:596 ui/objective_card.gd:812
 msgid "Reward: %s"
 msgstr "Recompensa: %s"
 
@@ -2528,8 +2528,8 @@ msgstr "¡Perfecto! Usa {cube} para prensar. Vende una más para ganar +%d cubos
 msgid "Perfect! {cube} to bale. Finish selling for +%d cubes."
 msgstr "¡Perfecto! Usa {cube} para prensar. Termina las ventas y gana +%d cubos."
 
-#: story/objectives.gd:819 ui/bench_kit.gd:180 ui/objective_card.gd:602
-#: ui/objective_card.gd:1050 ui/upgrade_card.gd:272
+#: story/objectives.gd:819 ui/bench_kit.gd:180 ui/objective_card.gd:601
+#: ui/objective_card.gd:1047 ui/upgrade_card.gd:272
 msgid "need %s"
 msgstr "faltan %s"
 
@@ -2546,7 +2546,7 @@ msgstr "Un Haul Bug de la Bahía de robots también puede vender tus fardos."
 msgid "Sell bales at the scale while your crew cleans."
 msgstr "Vende fardos en la báscula mientras tu equipo limpia."
 
-#: story/objectives.gd:856 story/objectives.gd:923 ui/objective_card.gd:401
+#: story/objectives.gd:856 story/objectives.gd:923 ui/objective_card.gd:403
 msgid "Clean new hexes for Parts. Sell bales for cubes."
 msgstr "Limpia nuevos hexágonos para conseguir piezas y vende fardos para ganar cubos."
 
@@ -2566,8 +2566,8 @@ msgid "You can build a second Scoopie at the Bot Bay now."
 msgstr "Ya puedes construir un segundo Scoopie en la Bahía de robots."
 
 #: story/objectives.gd:880 story/objectives.gd:917 story/objectives.gd:1477
-#: story/objectives.gd:3469 story/survey_route.gd:175 ui/objective_card.gd:402
-#: ui/objective_card.gd:495
+#: story/objectives.gd:3469 story/survey_route.gd:175 ui/objective_card.gd:404
+#: ui/objective_card.gd:496
 msgid "Sell bales at the scale for cubes."
 msgstr "Vende fardos en la báscula para ganar cubos."
 
@@ -2648,7 +2648,7 @@ msgstr "Ahorra para reparar el puesto avanzado."
 msgid "Repair outpost"
 msgstr "Repara el puesto"
 
-#: story/objectives.gd:1496 ui/objective_card.gd:501 ui/telescope_panel.gd:46
+#: story/objectives.gd:1496 ui/objective_card.gd:502 ui/telescope_panel.gd:46
 #: ui/yard_builds_panel.gd:126
 msgid "Build %s"
 msgstr "Construir: %s"
@@ -4578,7 +4578,7 @@ msgstr "BASE %s"
 msgid "Each load here helps pay for the Baler."
 msgstr "Cada carga te acerca a la empacadora."
 
-#: tools/walk_opening.gd:547 ui/objective_card.gd:484
+#: tools/walk_opening.gd:547 ui/objective_card.gd:485
 msgid "Optional bench upgrades"
 msgstr "Taller · Mejoras opcionales"
 
@@ -4780,7 +4780,7 @@ msgstr "Modelo"
 #: ui/bench_lists.gd:197 ui/bench_lists.gd:209 ui/bench_lists.gd:231
 #: ui/bench_lists.gd:252 ui/bench_lists.gd:270 ui/bench_lists.gd:343
 #: ui/bench_lists.gd:403 ui/list_detail.gd:992 ui/objective_card.gd:504
-#: ui/objective_card.gd:534 ui/objective_card.gd:538
+#: ui/objective_card.gd:532 ui/objective_card.gd:536
 msgid "Cost"
 msgstr "Coste"
 
@@ -4953,7 +4953,7 @@ msgstr "Mejorar el banco de trabajo"
 msgid "Upgrade the rocket"
 msgstr "Mejorar el cohete"
 
-#: ui/bench_lists.gd:277 ui/objective_card.gd:461
+#: ui/bench_lists.gd:277 ui/objective_card.gd:462
 msgid "Launch pad"
 msgstr "Plataforma de lanzamiento"
 
@@ -4973,7 +4973,7 @@ msgstr "Para fabricar a %s, ahorra %s más tras la compra."
 msgid "Enough for the table, %s and reserve."
 msgstr "Alcanza para la mesa, %s y la reserva."
 
-#: ui/bench_lists.gd:352 ui/objective_card.gd:594
+#: ui/bench_lists.gd:352 ui/objective_card.gd:593
 msgid "Reward"
 msgstr "Recompensa"
 
@@ -6191,7 +6191,7 @@ msgstr "Arrastra para girar el planeta. Desplaza para acercar."
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr "[k]Arrastra para girar   ·   Desplaza para hacer zoom   ·   [/k][p]{@look}  girar     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  cerrar"
 
-#: ui/goals_panel.gd:264 ui/list_detail.gd:585 ui/objective_card.gd:797
+#: ui/goals_panel.gd:264 ui/list_detail.gd:585 ui/objective_card.gd:796
 msgid "DONE"
 msgstr "HECHO"
 
@@ -6958,23 +6958,23 @@ msgstr "%s [color=#%s]de %s[/color]"
 msgid "Optional 9/10 · Carry one bale to the scale. Direct Haul Bug sales don’t count."
 msgstr "Opcional 9/10 · Lleva un fardo a la báscula. Las ventas directas de Haul Bug no cuentan."
 
-#: ui/objective_card.gd:419
+#: ui/objective_card.gd:421
 msgid "Next · Wend Bridge (%d / %d west bank blocks)"
 msgstr "Después · Puente del Wend (%d / %d zonas de la orilla oeste)"
 
-#: ui/objective_card.gd:421
+#: ui/objective_card.gd:423
 msgid "Next · Wend Bridge repair (%s)"
 msgstr "Después · Reparar el puente del Wend (%s)"
 
-#: ui/objective_card.gd:486 data/goals.json:goals[baler_1].text
+#: ui/objective_card.gd:487 data/goals.json:goals[baler_1].text
 msgid "Buy the Baler"
 msgstr "Compra la empacadora"
 
-#: ui/objective_card.gd:501 data/hub.json:levels[1].name
+#: ui/objective_card.gd:502 data/hub.json:levels[1].name
 msgid "Workshop"
 msgstr "Taller"
 
-#: ui/objective_card.gd:802
+#: ui/objective_card.gd:801
 msgid "First hex clean!"
 msgstr "¡Primer hexágono limpio!"
 

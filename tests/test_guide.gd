@@ -206,7 +206,7 @@ func test_the_edge_arrow_swells_once_and_then_stays_still() -> void:
 func test_only_a_far_bases_step_line_stays_on_the_card() -> void:
 	assert_false(ObjectiveCard.why_stays(null, {"key": "hubs_woken"}))
 	var ob := Objectives.new()
-	assert_false(ObjectiveCard.why_stays(ob, {"key": "cubes_cashed", "desc": "a reason"}), "a reason folds away as before")
+	assert_true(ObjectiveCard.why_stays(ob, {"key": "cubes_cashed", "desc": "a reason"}), "the player can always reread the active instruction")
 	assert_false(ObjectiveCard.why_stays(ob, {"key": "hubs_woken"}), "not at a far base: nothing to keep")
 	ob.free()
 

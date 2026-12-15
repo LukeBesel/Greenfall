@@ -8,8 +8,8 @@ extends PanelContainer
 ##   costs     while the step's price is short: an icon chip per currency, "240 / 600", filling as
 ##             you earn, green when met (no "Need 600 more cubes..." sentence)
 ##   hint      the one thing blocking the step. Directions hold briefly. A completed action clears.
-##   why       the reason, small: shown for WHY_S at the start of a step, then folded away; the
-##             goals key (toggle_goals) unfolds it with the full title
+##   why       keep the instruction until a more specific hint takes its place.
+##             Expanded goals show both with the full title.
 ## A finished objective ticks green for a beat, then the next one slides in.
 ## [chapters] Expanded goals show the chapter above the title.
 
@@ -272,7 +272,7 @@ func refresh(animate: bool) -> void:
 	create_tween().set_ignore_time_scale(true).tween_property(self, "modulate:a", 1.0, 0.45)
 
 
-## [clarity] The calm nudge: the why line comes back for another WHY_S (it folded away for good).
+## A nudge resets the current reading interval.
 func unfold_why() -> void:
 	_step_t = 0.0
 
@@ -309,11 +309,13 @@ static func parts_short(price: Dictionary) -> bool:
 const MET_S: float = 1.5
 
 
-## [guide] At a far base that is not awake yet, the card's second line is that base's own step
+## [guide] Keep authored directions as well as dynamic prompts. A far base has its own step
 ## ("Clean hexes round this base. Then wake its Windpump.", Objectives._far_step): it is what to do
 ## here, not a reason, so it does not fold away. (Rendered on arrival at Garden Row: "Wake base 2 of
 ## 6", two price chips, and nothing on screen said what to do first.)
 static func why_stays(ob: Objectives, def: Dictionary) -> bool:
+	if not str(def.get("desc", "")).is_empty():
+		return true
 	if def.has("_hire_gap") or def.has("_scoopie_offer") or def.has("far_pad"):
 		return true
 	if def.has("_tool_trip"):
@@ -454,7 +456,6 @@ func _set_texts(def: Dictionary, quoted: Variant = null) -> void:
 				_price[cid] = float(fp[cid])
 	var title := title_of(def, big)
 	var selling_here: bool = def.get("_bay_action") == "sell"
-	var purchase_quote := false
 	var ready_to_buy: bool = not pr.is_empty() and _price.is_empty() and def.get("id") in ["baler", "tower", "glim"]
 	var offer := str(def.get("_yard_offer", "")) if not big and not pr.is_empty() and _price.is_empty() else ""
 	if not big and def.has("far_pad") and not pr.is_empty() and _price.is_empty():
@@ -474,7 +475,7 @@ func _set_texts(def: Dictionary, quoted: Variant = null) -> void:
 			t[1] = ""
 			_hint_now = ""
 		elif not tools.is_empty():
-			# Share the existing eight-second instruction. No new toast or marker.
+			# Share the existing instruction. No new toast or marker.
 			if big:
 				var options := PackedStringArray()
 				for id: String in tools:
@@ -500,7 +501,6 @@ func _set_texts(def: Dictionary, quoted: Variant = null) -> void:
 		if def.id == "base2" and not big:
 			title = tr("Build %s") % tr("Workshop")
 			t[1] = tr("Workbench") + "  ·  " + tr("Upgrades")
-		purchase_quote = true
 		offer = tr("Cost")
 		t[1] += "\n" + offer + "  ·  " + Currencies.cost_text(pr, 1.0, true)
 		if was_saving:
@@ -512,11 +512,9 @@ func _set_texts(def: Dictionary, quoted: Variant = null) -> void:
 	elif def.get("id") in ["base_4", "rocket_tier_3", "base_5"] and def.has("_goal") and PlanetSteps.planet() == "verdance":
 		if not big and not _price.is_empty():
 			t[1] = _yard_sale_hint()
-			selling_here = not t[1].is_empty()
 		elif not big and not pr.is_empty():
 			# A funded route upgrade used to show the reward where the
 			# player had just been reading the price. Keep the two separate.
-			purchase_quote = true
 			offer = tr("Workbench")
 			var directions := t[1].get_slice("\n", 0) + "\n" if t[1].contains("\n") else ""
 			t[1] = directions + offer + "  ·  " + Currencies.cost_text(pr, 1.0, true)
@@ -552,11 +550,11 @@ func _set_texts(def: Dictionary, quoted: Variant = null) -> void:
 	else:
 		set_title(title)
 		_pic.set_kind(picture_of(def))
-	# A sale can change the number on every trip. Unfold the instruction
+	# A sale can change the number on every trip. Restart reading time
 	# only if the action changes, e.g. from selling to gathering Parts.
 	var same_tip := def.has("_hire_gap") and t[1].get_slice("\n", 0) == _why.text.get_slice("\n", 0)
 	if not same_tip and t[1] != _why.text and _why.text != "" and (_step_t >= WHY_S or ready_to_buy or def.get("id") == "power"):
-		_step_t = 0.0  # [clarity] the why changed under a folded card (a far base's next step, plans that arrived): show it
+		_step_t = 0.0  # [clarity] a new action can arrive without a change of goal
 	if not offer.is_empty():
 		_set_why(t[1], pr, offer)
 	elif def.has("_hire_gap"):
@@ -565,13 +563,14 @@ func _set_texts(def: Dictionary, quoted: Variant = null) -> void:
 		_set_why(t[1], def.get("reward", {}) if def.has("_goal") else {})
 	# A live instruction takes priority over the explanation. Expanded goals
 	# can show both, so the player can always look up the reason for a step.
-	var explain := _hint_now == "" and (selling_here or purchase_quote or _step_t < WHY_S or why_stays(objectives, def))
-	var show_why := not brief and _why.text != "" and (big or explain)
-	_reward_row.visible = show_why and _why.visible_characters >= 0
-	var quote_only := (def.has("_hire_gap") or purchase_quote) and _reward_row.visible and _step_t >= WHY_S and not big
-	_why.visible = show_why and _why.visible_characters != 0 and not quote_only
+	# Radio can hide optional detail, but never the one actionable line.
+	# Yard and unlock cards already move their action into the title during speech.
+	var in_title: bool = brief and (def.has("_yard_clean") or def.get("_bay_action") == "unlock" or (def.has("_yard_offer") and not offer.is_empty()))
+	var show_why: bool = not in_title and _why.text != "" and (big or _hint_now == "")
+	_reward_row.visible = show_why and _why.visible_characters >= 0 and not brief
+	_why.visible = show_why and _why.visible_characters != 0
 	_hint.text = _hint_now
-	_hint.visible = not brief and _hint.text != ""
+	_hint.visible = _hint.text != "" and not in_title
 	_hint_row.visible = _hint.visible
 
 
@@ -844,10 +843,8 @@ func _process(delta: float) -> void:
 	var brief := Hotbar.radio_active()
 	_chapter.visible = not brief and expanded() and _chapter.text != ""
 	# The completion tick and fade can overlap a fresh transmission too.
-	if brief:
+	if brief and _busy:
 		_why.visible = false
-		if not _busy:
-			_reward_row.visible = false
 		_hint.visible = false
 		_hint_row.visible = false
 	if _busy or objectives == null:
@@ -875,14 +872,14 @@ func _process(delta: float) -> void:
 	# The purchase card already carries this local delivery instruction.
 	# Don't hold a second copy as a hint when the stack changes size.
 	var same_delivery: bool = def.get("_bay_action") == "sell" and objectives.situation_kind == "bale" and raw == def.get("desc")
-	if brief or substep != "" or same_delivery:
-		# Resolve the live action again when the transmission or tutorial ends.
+	if substep != "" or same_delivery:
+		# Resolve the live action again when the substep or duplicate hint ends.
 		# Hidden prompts must not run out their hold time or return stale.
 		_hint_now = ""
 		_hint_clear_t = 0.0
 	else:
 		_hold_hint(raw, delta, "part" if showing_parts else objectives.situation_kind)
-		if (_hint_now == "" or expanded()) and not _menu_open():
+		if not brief and (_hint_now == "" or expanded()) and not _menu_open():
 			_step_t += delta
 	_set_texts(def, price)  # the why can change (a wait flag), and the language
 	var detail := not brief and expanded()

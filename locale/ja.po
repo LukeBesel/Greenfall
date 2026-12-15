@@ -105,7 +105,7 @@ msgstr "ツール：植える"
 msgid "Tool: water"
 msgstr "ツール：水やり"
 
-#: autoload/Settings.gd:19 ui/objective_card.gd:487 ui/objective_card.gd:502
+#: autoload/Settings.gd:19 ui/objective_card.gd:488 ui/objective_card.gd:503
 #: ui/upgrades_screen.gd:13
 msgid "Upgrades"
 msgstr "アップグレード"
@@ -697,7 +697,7 @@ msgid "Use {interact} at the west end of the bridge."
 msgstr "橋の西端で{interact}を押そう。"
 
 #: planet/bellford/bellford.gd:270 story/objectives.gd:3598 ui/list_detail.gd:1053
-#: ui/objective_card.gd:493 ui/objective_card.gd:869
+#: ui/objective_card.gd:494 ui/objective_card.gd:866
 msgid "Dig up parts, or find them in trash."
 msgstr "パーツを掘り出すか、ゴミの中から見つけよう。"
 
@@ -750,8 +750,8 @@ msgid "Your robot cleaned a hex: %d / %d"
 msgstr "ロボットがヘックスを1つきれいにした：%d / %d"
 
 #: planet/sites/far_yard.gd:125 ui/bench_bots.gd:482 ui/bench_bots.gd:484
-#: ui/objective_card.gd:482 ui/objective_card.gd:487 ui/objective_card.gd:502
-#: ui/objective_card.gd:520 data/workbench.json:tiers[0].name
+#: ui/objective_card.gd:483 ui/objective_card.gd:488 ui/objective_card.gd:503
+#: ui/objective_card.gd:518 data/workbench.json:tiers[0].name
 msgid "Workbench"
 msgstr "作業台"
 
@@ -1138,7 +1138,7 @@ msgstr "種は土に植えよう。道路や台の上はだめ。"
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "収納が空っぽ。まずゴミを拾おう。"
 
-#: player/patch.gd:1309 ui/objective_card.gd:797
+#: player/patch.gd:1309 ui/objective_card.gd:796
 msgid "PERFECT BALE  %s"
 msgstr "パーフェクトベール  %s"
 
@@ -1854,7 +1854,7 @@ msgstr "発射台のロケットまで歩いて、[%s]を押して行き先を�
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "エネルギーセル充電中：%s。ロケットのアップグレードで充電が速くなる。"
 
-#: scenes/slice_orbit.gd:515 ui/objective_card.gd:802
+#: scenes/slice_orbit.gd:515 ui/objective_card.gd:801
 msgid "Milestone: %d hexes clean!"
 msgstr "マイルストーン：きれいなヘックス %d 個！"
 
@@ -2491,7 +2491,7 @@ msgstr "ここでHaul Bugを作って仲間のベールを売ろう。"
 msgid "Research is running. Help clear the next hex."
 msgstr "研究中だよ。次のヘックスの片付けを手伝おう。"
 
-#: story/objectives.gd:672 ui/objective_card.gd:597 ui/objective_card.gd:813
+#: story/objectives.gd:672 ui/objective_card.gd:596 ui/objective_card.gd:812
 msgid "Reward: %s"
 msgstr "報酬：%s"
 
@@ -2519,8 +2519,8 @@ msgstr "パーフェクト！{cube}で圧縮。あと1個売れば+%dキュー�
 msgid "Perfect! {cube} to bale. Finish selling for +%d cubes."
 msgstr "パーフェクト！{cube}で圧縮。売り終えたら+%dキューブ。"
 
-#: story/objectives.gd:819 ui/bench_kit.gd:180 ui/objective_card.gd:602
-#: ui/objective_card.gd:1050 ui/upgrade_card.gd:272
+#: story/objectives.gd:819 ui/bench_kit.gd:180 ui/objective_card.gd:601
+#: ui/objective_card.gd:1047 ui/upgrade_card.gd:272
 msgid "need %s"
 msgstr "あと%s"
 
@@ -2537,7 +2537,7 @@ msgstr "ボットベイで作ったHaul Bugは、君のベールも売ってく�
 msgid "Sell bales at the scale while your crew cleans."
 msgstr "仲間が片付けている間に、はかりでベールを売ろう。"
 
-#: story/objectives.gd:856 story/objectives.gd:923 ui/objective_card.gd:401
+#: story/objectives.gd:856 story/objectives.gd:923 ui/objective_card.gd:403
 msgid "Clean new hexes for Parts. Sell bales for cubes."
 msgstr "新しいヘックスを片付けてパーツを、ベールを売ってキューブを手に入れよう。"
 
@@ -2557,8 +2557,8 @@ msgid "You can build a second Scoopie at the Bot Bay now."
 msgstr "ボットベイでもう1台Scoopieを作れるよ。"
 
 #: story/objectives.gd:880 story/objectives.gd:917 story/objectives.gd:1477
-#: story/objectives.gd:3469 story/survey_route.gd:175 ui/objective_card.gd:402
-#: ui/objective_card.gd:495
+#: story/objectives.gd:3469 story/survey_route.gd:175 ui/objective_card.gd:404
+#: ui/objective_card.gd:496
 msgid "Sell bales at the scale for cubes."
 msgstr "はかりでベールを売ってキューブを稼ごう。"
 
@@ -2639,7 +2639,7 @@ msgstr "前哨基地の修理に必要な資材を貯めよう。"
 msgid "Repair outpost"
 msgstr "前哨基地を修理"
 
-#: story/objectives.gd:1496 ui/objective_card.gd:501 ui/telescope_panel.gd:46
+#: story/objectives.gd:1496 ui/objective_card.gd:502 ui/telescope_panel.gd:46
 #: ui/yard_builds_panel.gd:126
 msgid "Build %s"
 msgstr "%s を建てる"
@@ -4555,7 +4555,7 @@ msgstr "%s  基地"
 msgid "Each load here helps pay for the Baler."
 msgstr "ここにごみを運んで、ベーラーの費用を貯めよう。"
 
-#: tools/walk_opening.gd:547 ui/objective_card.gd:484
+#: tools/walk_opening.gd:547 ui/objective_card.gd:485
 msgid "Optional bench upgrades"
 msgstr "作業台で追加強化も可能"
 
@@ -4757,7 +4757,7 @@ msgstr "モデル"
 #: ui/bench_lists.gd:197 ui/bench_lists.gd:209 ui/bench_lists.gd:231
 #: ui/bench_lists.gd:252 ui/bench_lists.gd:270 ui/bench_lists.gd:343
 #: ui/bench_lists.gd:403 ui/list_detail.gd:992 ui/objective_card.gd:504
-#: ui/objective_card.gd:534 ui/objective_card.gd:538
+#: ui/objective_card.gd:532 ui/objective_card.gd:536
 msgid "Cost"
 msgstr "コスト"
 
@@ -4929,7 +4929,7 @@ msgstr "作業台をアップグレード"
 msgid "Upgrade the rocket"
 msgstr "ロケットをアップグレード"
 
-#: ui/bench_lists.gd:277 ui/objective_card.gd:461
+#: ui/bench_lists.gd:277 ui/objective_card.gd:462
 msgid "Launch pad"
 msgstr "発射台"
 
@@ -4949,7 +4949,7 @@ msgstr "購入後、%sを造るにはあと%s必要だよ。"
 msgid "Enough for the table, %s and reserve."
 msgstr "作業台と%sの費用を払っても予備資金が残ります。"
 
-#: ui/bench_lists.gd:352 ui/objective_card.gd:594
+#: ui/bench_lists.gd:352 ui/objective_card.gd:593
 msgid "Reward"
 msgstr "報酬"
 
@@ -6164,7 +6164,7 @@ msgstr "ドラッグで星を回す。スクロールでズーム。"
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr "[k]ドラッグで回転   ·   スクロールでズーム   ·   [/k][p]{@look}  回転     {zoom_out}{zoom_in}  ズーム     [/p]{open_globe}  閉じる"
 
-#: ui/goals_panel.gd:264 ui/list_detail.gd:585 ui/objective_card.gd:797
+#: ui/goals_panel.gd:264 ui/list_detail.gd:585 ui/objective_card.gd:796
 msgid "DONE"
 msgstr "完了"
 
@@ -6931,23 +6931,23 @@ msgstr "%s [color=#%s]作者：%s[/color]"
 msgid "Optional 9/10 · Carry one bale to the scale. Direct Haul Bug sales don’t count."
 msgstr "任意 9/10 · ベールをあと1個はかりへ。Haul Bug の直接販売は対象外です。"
 
-#: ui/objective_card.gd:419
+#: ui/objective_card.gd:421
 msgid "Next · Wend Bridge (%d / %d west bank blocks)"
 msgstr "次はウェンド橋（西岸の区画 %d / %d）"
 
-#: ui/objective_card.gd:421
+#: ui/objective_card.gd:423
 msgid "Next · Wend Bridge repair (%s)"
 msgstr "次はウェンド橋の修理（%s）"
 
-#: ui/objective_card.gd:486 data/goals.json:goals[baler_1].text
+#: ui/objective_card.gd:487 data/goals.json:goals[baler_1].text
 msgid "Buy the Baler"
 msgstr "ベーラーを買う"
 
-#: ui/objective_card.gd:501 data/hub.json:levels[1].name
+#: ui/objective_card.gd:502 data/hub.json:levels[1].name
 msgid "Workshop"
 msgstr "作業場"
 
-#: ui/objective_card.gd:802
+#: ui/objective_card.gd:801
 msgid "First hex clean!"
 msgstr "最初のヘックスを清掃！"
 

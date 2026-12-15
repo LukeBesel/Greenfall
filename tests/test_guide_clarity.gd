@@ -399,7 +399,7 @@ func test_why_line_waits_while_a_menu_is_open() -> void:
 	assert_true(card._why.visible, "bought at the bench: the why line is still there when the menu closes")
 	w.modal = false
 	card._process(ObjectiveCard.WHY_S + 1.0)
-	assert_false(card._why.visible, "then it folds away as before")
+	assert_true(card._why.visible, "keep the direction after closing the menu")
 
 
 # --- A3: one "chest is full" text ---------------------------------------------------------------------
@@ -544,7 +544,7 @@ func test_nudge_resets_on_work_and_waits_in_menus() -> void:
 	assert_eq(o.nudges, 1)
 
 
-func test_nudge_unfolds_the_why_and_swells_the_beam() -> void:
+func test_nudge_keeps_the_why_and_swells_the_beam() -> void:
 	var w: World = _world()
 	var o: Objectives = _objectives(w, [{"id": "power", "text": "Sell 3 bales", "desc": "Press {cube} for a bale.", "type": "stat", "key": "cubes_cashed", "target": 3}])
 	o.waypoint = Waypoint.new()
@@ -555,10 +555,10 @@ func test_nudge_unfolds_the_why_and_swells_the_beam() -> void:
 	card.set_process(false)
 	card.bind(o)
 	card._process(ObjectiveCard.WHY_S + 1.0)
-	assert_false(card._why.visible, "the why folded away")
+	assert_true(card._why.visible, "keep the instruction before a nudge")
 	_tick(o, Objectives.NUDGE_S + 1.0)
 	card._process(0.1)
-	assert_true(card._why.visible, "the nudge brings it back")
+	assert_true(card._why.visible, "the nudge leaves it in place")
 	assert_eq(o.waypoint.pulses, 1, "and the beam swells once")
 	assert_eq((w.hud as Hud).said.size(), 0, "no toast")
 

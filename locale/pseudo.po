@@ -102,7 +102,7 @@ msgstr "[Ţôôļ: þļàñţ ~]"
 msgid "Tool: water"
 msgstr "[Ţôôļ: ŵàţéŕ ~]"
 
-#: autoload/Settings.gd:19 ui/objective_card.gd:487 ui/objective_card.gd:502
+#: autoload/Settings.gd:19 ui/objective_card.gd:488 ui/objective_card.gd:503
 #: ui/upgrades_screen.gd:13
 msgid "Upgrades"
 msgstr "[Ûþĝŕàðéš ~]"
@@ -694,7 +694,7 @@ msgid "Use {interact} at the west end of the bridge."
 msgstr "[Ûšé {interact} àţ ţĥé ŵéšţ éñð ôƒ ţĥé bŕîðĝé. ~~~~~~~~~~~~~]"
 
 #: planet/bellford/bellford.gd:270 story/objectives.gd:3598 ui/list_detail.gd:1053
-#: ui/objective_card.gd:493 ui/objective_card.gd:869
+#: ui/objective_card.gd:494 ui/objective_card.gd:866
 msgid "Dig up parts, or find them in trash."
 msgstr "[Ðîĝ ûþ þàŕţš, ôŕ ƒîñð ţĥém îñ ţŕàšĥ. ~~~~~~~~~~]"
 
@@ -747,8 +747,8 @@ msgid "Your robot cleaned a hex: %d / %d"
 msgstr "[Ýôûŕ ŕôbôţ çļéàñéð à ĥéx: %d / %d ~~~~~~~~~]"
 
 #: planet/sites/far_yard.gd:125 ui/bench_bots.gd:482 ui/bench_bots.gd:484
-#: ui/objective_card.gd:482 ui/objective_card.gd:487 ui/objective_card.gd:502
-#: ui/objective_card.gd:520 data/workbench.json:tiers[0].name
+#: ui/objective_card.gd:483 ui/objective_card.gd:488 ui/objective_card.gd:503
+#: ui/objective_card.gd:518 data/workbench.json:tiers[0].name
 msgid "Workbench"
 msgstr "[Ŵôŕķbéñçĥ ~]"
 
@@ -1137,7 +1137,7 @@ msgstr "[Šééðš ñééð šôîļ, ñôţ ŕôàð ôŕ ţĥé þàð. ~~~~~
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "[Ýôûŕ çĥéšţ îš émþţý. Þîçķ ûþ šômé ţŕàšĥ ƒîŕšţ. ~~~~~~~~~~~~~]"
 
-#: player/patch.gd:1309 ui/objective_card.gd:797
+#: player/patch.gd:1309 ui/objective_card.gd:796
 msgid "PERFECT BALE  %s"
 msgstr "[ÞÉŔFÉÇŢ BÀĻÉ  %s ~~~]"
 
@@ -1860,7 +1860,7 @@ msgstr "[Ŵàļķ ţô ţĥé ŕôçķéţ ôñ ţĥé ļàûñçĥ þàð àñ�
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "[Éñéŕĝý çéļļš ŕéçĥàŕĝîñĝ: %s. Ŕôçķéţ ûþĝŕàðéš ŕéƒîļļ ţĥém ƒàšţéŕ. ~~~~~~~~~~~~~~~~~~~]"
 
-#: scenes/slice_orbit.gd:515 ui/objective_card.gd:802
+#: scenes/slice_orbit.gd:515 ui/objective_card.gd:801
 msgid "Milestone: %d hexes clean!"
 msgstr "[Mîļéšţôñé: %d ĥéxéš çļéàñ! ~~~~~~]"
 
@@ -2497,7 +2497,7 @@ msgstr "[Àðð à Ĥàûļ Bûĝ ĥéŕé ţô šéļļ ţĥé çŕéŵ’š b�
 msgid "Research is running. Help clear the next hex."
 msgstr "[Ŕéšéàŕçĥ îš ŕûññîñĝ. Ĥéļþ çļéàŕ ţĥé ñéxţ ĥéx. ~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:672 ui/objective_card.gd:597 ui/objective_card.gd:813
+#: story/objectives.gd:672 ui/objective_card.gd:596 ui/objective_card.gd:812
 msgid "Reward: %s"
 msgstr "[Ŕéŵàŕð: %s ~]"
 
@@ -2525,8 +2525,8 @@ msgstr "[Þéŕƒéçţ! {cube} ţô bàļé. Šéļļ ôñé môŕé ƒôŕ +%d
 msgid "Perfect! {cube} to bale. Finish selling for +%d cubes."
 msgstr "[Þéŕƒéçţ! {cube} ţô bàļé. Fîñîšĥ šéļļîñĝ ƒôŕ +%d çûbéš. ~~~~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:819 ui/bench_kit.gd:180 ui/objective_card.gd:602
-#: ui/objective_card.gd:1050 ui/upgrade_card.gd:272
+#: story/objectives.gd:819 ui/bench_kit.gd:180 ui/objective_card.gd:601
+#: ui/objective_card.gd:1047 ui/upgrade_card.gd:272
 msgid "need %s"
 msgstr "[ñééð %s ~]"
 
@@ -2543,7 +2543,7 @@ msgstr "[À Ĥàûļ Bûĝ ƒŕôm ţĥé Bôţ Bàý çàñ šéļļ ýôûŕ b
 msgid "Sell bales at the scale while your crew cleans."
 msgstr "[Šéļļ bàļéš àţ ţĥé šçàļé ŵĥîļé ýôûŕ çŕéŵ çļéàñš. ~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:856 story/objectives.gd:923 ui/objective_card.gd:401
+#: story/objectives.gd:856 story/objectives.gd:923 ui/objective_card.gd:403
 msgid "Clean new hexes for Parts. Sell bales for cubes."
 msgstr "[Çļéàñ ñéŵ ĥéxéš ƒôŕ Þàŕţš. Šéļļ bàļéš ƒôŕ çûbéš. ~~~~~~~~~~~~~~]"
 
@@ -2563,8 +2563,8 @@ msgid "You can build a second Scoopie at the Bot Bay now."
 msgstr "[Ýôû çàñ bûîļð à šéçôñð Šçôôþîé àţ ţĥé Bôţ Bàý ñôŵ. ~~~~~~~~~~~~~~~]"
 
 #: story/objectives.gd:880 story/objectives.gd:917 story/objectives.gd:1477
-#: story/objectives.gd:3469 story/survey_route.gd:175 ui/objective_card.gd:402
-#: ui/objective_card.gd:495
+#: story/objectives.gd:3469 story/survey_route.gd:175 ui/objective_card.gd:404
+#: ui/objective_card.gd:496
 msgid "Sell bales at the scale for cubes."
 msgstr "[Šéļļ bàļéš àţ ţĥé šçàļé ƒôŕ çûbéš. ~~~~~~~~~]"
 
@@ -2645,7 +2645,7 @@ msgstr "[Šàvé ûþ ţô ŕéþàîŕ ţĥé ôûţþôšţ. ~~~~~~~]"
 msgid "Repair outpost"
 msgstr "[Ŕéþàîŕ ôûţþôšţ ~~]"
 
-#: story/objectives.gd:1496 ui/objective_card.gd:501 ui/telescope_panel.gd:46
+#: story/objectives.gd:1496 ui/objective_card.gd:502 ui/telescope_panel.gd:46
 #: ui/yard_builds_panel.gd:126
 msgid "Build %s"
 msgstr "[Bûîļð %s ~]"
@@ -4575,7 +4575,7 @@ msgstr "[%s  BÀŠÉ ~]"
 msgid "Each load here helps pay for the Baler."
 msgstr "[Éàçĥ ļôàð ĥéŕé ĥéļþš þàý ƒôŕ ţĥé Bàļéŕ. ~~~~~~~~~~~]"
 
-#: tools/walk_opening.gd:547 ui/objective_card.gd:484
+#: tools/walk_opening.gd:547 ui/objective_card.gd:485
 msgid "Optional bench upgrades"
 msgstr "[Ôþţîôñàļ béñçĥ ûþĝŕàðéš ~~~~~]"
 
@@ -4777,7 +4777,7 @@ msgstr "[Môðéļ ~]"
 #: ui/bench_lists.gd:197 ui/bench_lists.gd:209 ui/bench_lists.gd:231
 #: ui/bench_lists.gd:252 ui/bench_lists.gd:270 ui/bench_lists.gd:343
 #: ui/bench_lists.gd:403 ui/list_detail.gd:992 ui/objective_card.gd:504
-#: ui/objective_card.gd:534 ui/objective_card.gd:538
+#: ui/objective_card.gd:532 ui/objective_card.gd:536
 msgid "Cost"
 msgstr "[Çôšţ ~]"
 
@@ -4950,7 +4950,7 @@ msgstr "[Ûþĝŕàðé ţĥé ŵôŕķbéñçĥ ~~~~]"
 msgid "Upgrade the rocket"
 msgstr "[Ûþĝŕàðé ţĥé ŕôçķéţ ~~~]"
 
-#: ui/bench_lists.gd:277 ui/objective_card.gd:461
+#: ui/bench_lists.gd:277 ui/objective_card.gd:462
 msgid "Launch pad"
 msgstr "[Ļàûñçĥ þàð ~]"
 
@@ -4970,7 +4970,7 @@ msgstr "[Fôŕ %s, šàvé %s môŕé àƒţéŕ þûŕçĥàšé. ~~~~~~~~~~]"
 msgid "Enough for the table, %s and reserve."
 msgstr "[Éñôûĝĥ ƒôŕ ţĥé ţàbļé, %s àñð ŕéšéŕvé. ~~~~~~~~~~]"
 
-#: ui/bench_lists.gd:352 ui/objective_card.gd:594
+#: ui/bench_lists.gd:352 ui/objective_card.gd:593
 msgid "Reward"
 msgstr "[Ŕéŵàŕð ~]"
 
@@ -6188,7 +6188,7 @@ msgstr "[Ðŕàĝ ţô ţûŕñ ţĥé þļàñéţ. Šçŕôļļ ţô žôôm. 
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr "[[k]Ðŕàĝ ţô šþîñ   ·   Šçŕôļļ ţô žôôm   ·   [/k][p]{@look}  šþîñ     {zoom_out}{zoom_in}  žôôm     [/p]{open_globe}  çļôšé ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/goals_panel.gd:264 ui/list_detail.gd:585 ui/objective_card.gd:797
+#: ui/goals_panel.gd:264 ui/list_detail.gd:585 ui/objective_card.gd:796
 msgid "DONE"
 msgstr "[ÐÔÑÉ ~]"
 
@@ -6955,23 +6955,23 @@ msgstr "[%s [color=#%s]bý %s[/color] ~~~~~~]"
 msgid "Optional 9/10 · Carry one bale to the scale. Direct Haul Bug sales don’t count."
 msgstr "[Ôþţîôñàļ 9/10 · Çàŕŕý ôñé bàļé ţô ţĥé šçàļé. Ðîŕéçţ Ĥàûļ Bûĝ šàļéš ðôñ’ţ çôûñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/objective_card.gd:419
+#: ui/objective_card.gd:421
 msgid "Next · Wend Bridge (%d / %d west bank blocks)"
 msgstr "[Ñéxţ · Ŵéñð Bŕîðĝé (%d / %d ŵéšţ bàñķ bļôçķš) ~~~~~~~~~~~~~]"
 
-#: ui/objective_card.gd:421
+#: ui/objective_card.gd:423
 msgid "Next · Wend Bridge repair (%s)"
 msgstr "[Ñéxţ · Ŵéñð Bŕîðĝé ŕéþàîŕ (%s) ~~~~~~~]"
 
-#: ui/objective_card.gd:486 data/goals.json:goals[baler_1].text
+#: ui/objective_card.gd:487 data/goals.json:goals[baler_1].text
 msgid "Buy the Baler"
 msgstr "[Bûý ţĥé Bàļéŕ ~~]"
 
-#: ui/objective_card.gd:501 data/hub.json:levels[1].name
+#: ui/objective_card.gd:502 data/hub.json:levels[1].name
 msgid "Workshop"
 msgstr "[Ŵôŕķšĥôþ ~]"
 
-#: ui/objective_card.gd:802
+#: ui/objective_card.gd:801
 msgid "First hex clean!"
 msgstr "[Fîŕšţ ĥéx çļéàñ! ~~~]"
 

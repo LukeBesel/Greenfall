@@ -586,7 +586,7 @@ static func card_text(w: Node, with_count: bool = true) -> String:
 		var wl: Label = oc.get("_why")
 		parts.append(rd[0])
 		if wl and wl.visible and wl.text != "":
-			parts.append(wl.text)
+			parts.append(wl.text.left(wl.visible_characters) if wl.visible_characters >= 0 and not oc._reward_row.visible else wl.text)
 		elif oc._reward_row.visible and rd[1] != "":
 			# A compact price or payment can outlive the directions above it.
 			parts.append(rd[1].rsplit("\n", true, 1)[-1])

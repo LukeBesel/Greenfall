@@ -84,6 +84,12 @@ Juno's receiver previews outfits. Use the Locker for purchases, Match Lumi, hats
 
 Read [Claude review and coordination](CLAUDE_REVIEW.md) before combining any branches. Site placement and Mac loading changes passed 27 reach and hub tests and 36 loader, outpost and threading tests. Native Metal frame timing and first-use shader stalls still need measurement.
 
+### Persistent goal text
+
+Keep the active direction beyond eight seconds, including radio, toasts, language changes and sales. A more specific action temporarily replaces the general line. The clarity log omits hidden price suffixes. 392 tests in 13 scripts passed with 8,116 assertions. Check HUD crowding on a small Mac during a transmission, an arrival and an objective change.
+
+The automated Verdance departure run repaired the bridge after 22 tiles and finished the active route in about 162 simulated minutes. These are fast scripted actions, not a human playtime estimate. Revisit the bridge gate and local crew upgrades before tuning the departure threshold.
+
 ## How to verify a shared fix
 
 For each item, identify the affected family, trace the shared implementation and check for separate paths. Preserve intentional differences. Examples of coverage include

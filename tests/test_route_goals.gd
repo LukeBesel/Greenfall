@@ -493,7 +493,7 @@ func test_saving_in_a_restored_yard_then_returning_to_its_bench(
 	assert_eq(paid.pos, _card.field_bench())
 	assert_ne(paid.pos, _yard.bench_pos())
 	view._process(ObjectiveCard.WHY_S + 1.0)
-	assert_false(view._why.visible, "the funded instruction folds normally")
+	assert_true(view._why.visible, "keep the funded workbench directions")
 	assert_true(quote.visible, "the workbench price stays available")
 	var original := TranslationServer.get_locale()
 	for lang: String in ["de", "es", "fr", "ja", "pt_BR", "zh_CN"]:
@@ -543,7 +543,7 @@ func test_yard_savings_leave_priority_to_deliveries_parts_and_radio() -> void:
 	_card.situation = ""
 	GameState.currencies.parts = BigNum.from_float(cost.parts)
 	view._process(ObjectiveCard.WHY_S + 1.0)
-	assert_false(view._why.visible or view._hint.visible)
+	assert_true(view._why.visible and not view._hint.visible, "the paid instruction replaces the expired signal even during radio")
 	assert_false(view._reward_row.visible)
 	Subtitles.current = old
 	view._process(0.1)
