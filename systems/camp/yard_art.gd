@@ -1234,149 +1234,121 @@ static func generator() -> Kit:
 
 # --- The trash bin (automation/depot.gd) ------------------------------------------------------------
 
-## The bin's body for a level: {root: Node3D, size: Vector3 (collider), mouth_y, ram (Node3D or
-## null), fill: [pos, scale] for the junk heap}. L1 a dented, rusty wheelie bin with its lid
-## flopped open; L2 a fresh green skip; L3 ribs, rail and an amber beacon; L4 a compactor frame
-## and ram; L5 a clean white smart shell with a thin cyan seam.
+## Each chamber has its own luminous lining. A nearby payout starts the
+## power surge as the bale lifts, peaking as it crosses the mouth.
+class CoreChamber extends Node3D:
+	var mouth_y: float
+	var plasma := StandardMaterial3D.new()
+	var surge: Tween
+
+	func _ready() -> void:
+		if not EventBus.cube_cashed.is_connected(_intake):
+			EventBus.cube_cashed.connect(_intake)
+
+	func _exit_tree() -> void:
+		if EventBus.cube_cashed.is_connected(_intake):
+			EventBus.cube_cashed.disconnect(_intake)
+
+	func _intake(_value: BigNum, at: Vector3) -> void:
+		if not is_visible_in_tree() or to_global(Vector3.UP * mouth_y).distance_squared_to(at) > 0.09:
+			return
+		if surge and surge.is_valid():
+			surge.kill()
+		if Settings.reduced_motion:
+			plasma.emission_energy_multiplier = 1.4
+			return
+		surge = create_tween()
+		surge.tween_property(plasma, "emission_energy_multiplier", 3.3, 0.42).set_trans(Tween.TRANS_SINE)
+		surge.tween_property(plasma, "emission_energy_multiplier", 1.4, 0.38).set_trans(Tween.TRANS_SINE)
+
+
+## An open four-wall induction furnace, with the original mouth and body
+## dimensions. Keep the legacy rubble insert below the ceramic hearth.
 static func bin_body(l: int) -> Dictionary:
-	if l <= 1:
-		return _wheelie()
-	return _skip(l)
-
-
-static func _wheelie() -> Dictionary:
-	# [art4] An old steel tipping bin on castors: dented, chipped dark green paint, a welded patch,
-	# its lid thrown back; and the tech bolted on later: a sensor pod on a bracket with its cable
-	# (dark: nothing is lit until the yard has power).
+	var root := CoreChamber.new()
+	root.name = "CoreIncinerator"
+	var small := l <= 1
+	var w := 0.96 if small else 2.6
+	var d := 1.02 if small else 1.6
+	var h := 1.25 if small else 1.45
+	root.mouth_y = 1.43 if small else 1.65
+	var shell := CREAM if l >= 5 else Color("#388687")
+	var steel := Color("#263748")
 	var k := Kit.new()
-	var col: Color = ENAMEL_D  # [art-bases] the dented bin found at landing is old-town street furniture
-	var patch := Color(0.6, 0.6, 0.56)
-	var w: float = 0.86
-	var d: float = 0.92
-	k.box(Vector3(w * 0.86, 0.06, d * 0.86), Vector3(0, 0.2, 0), GUNMETAL, Vector3.ZERO, 0.012)  # chassis
-	for i: int in 3:  # the hopper flares toward the top
-		var f: float = 0.88 + 0.06 * i
-		k.box(Vector3(w * f, 0.33, d * f), Vector3(0, 0.39 + i * 0.3, 0), col, Vector3.ZERO, 0.02)
-	for s: float in [-1.0, 1.0]:  # pressed ribs on the sides, stiffeners front and back
-		for z: float in [-0.25, 0.0, 0.25]:
-			k.box(Vector3(0.03, 0.8, 0.07), Vector3(s * (w * 0.5 + 0.005), 0.66, z), col.darkened(0.12), Vector3(0, 0, -s * 3.0), 0.01)
-		for x: float in [-0.24, 0.24]:
-			k.box(Vector3(0.07, 0.8, 0.03), Vector3(x, 0.66, s * (d * 0.5 + 0.005)), col.darkened(0.12), Vector3(s * 3.0, 0, 0), 0.01)
-	k.box(Vector3(w + 0.1, 0.05, d + 0.1), Vector3(0, 1.15, 0), GUNMETAL, Vector3.ZERO, 0.012)  # rolled rim, worn bare
-	k.hazard(Vector3(w + 0.06, 0.08, 0.02), Vector3(0, 1.07, d * 0.5 + 0.045))
-	k.box(Vector3(0.36, 0.28, 0.05), Vector3(0.15, 0.6, d * 0.5 - 0.005), col.darkened(0.3), Vector3(-9, 11, 7), 0.02)  # the dent
-	k.box(Vector3(0.3, 0.24, 0.012), Vector3(-0.2, 0.74, d * 0.5 + 0.02), patch, Vector3(3, 0, -4), 0.003)  # welded patch
-	k.bolts4(Vector3(-0.2, 0.74, d * 0.5 + 0.028), Vector3(0.12, 0, 0), Vector3(0, 0.09, 0), Vector3.BACK, GUNMETAL, 0.012)
-	k.decal("label_scrap", Vector2(0.46, 0.115), Vector3(0.06, 0.4, d * 0.5 * 0.9 + 0.006))
-	# Lid thrown back over its hinge bar.
-	k.pipe(Vector3(-w * 0.46, 1.19, -d * 0.5 - 0.05), Vector3(w * 0.46, 1.19, -d * 0.5 - 0.05), 0.022, GUNMETAL, false)
-	k.push(ProcMesh.xf(Vector3(0, 1.19, -d * 0.5 - 0.06), Vector3(-116, 0, 4)))
-	k.box(Vector3(w + 0.1, 0.025, d + 0.04), Vector3(0, 0, d * 0.5 + 0.03), col.lightened(0.03), Vector3.ZERO, 0.008)
-	for x: float in [-0.25, 0.25]:
-		k.box(Vector3(0.06, 0.03, d * 0.8), Vector3(x, 0.025, d * 0.5 + 0.03), col.darkened(0.12), Vector3.ZERO, 0.008)
-	k.box(Vector3(0.24, 0.03, 0.05), Vector3(0, 0.03, d + 0.02), STEEL, Vector3.ZERO, 0.008)  # lid handle
-	k.pop()
-	# Tow bar and four castors.
+	var light := Kit.new()
+	var heat := Kit.new()
+	var amber := Color("#ff9939")
+	var cyan := Color("#43ecff")
+	k.box(Vector3(w - 0.07, 0.24, d - 0.08), Vector3(0, 0.15, 0), steel, Vector3.ZERO, 0.055)
+	k.box(Vector3(w - 0.12, 0.15, d - 0.12), Vector3(0, 0.58, 0), RUBBER)
+	# Heat coils seen through the opening, recessed below the intake.
+	for i: int in 7:
+		var x := (i - 3) * (w - 0.36) / 7.0
+		k.box(Vector3((w - 0.36) / 8.0, 0.045, d - 0.33), Vector3(x, 0.685, 0), GUNMETAL)
+		heat.box(Vector3(0.03, 0.024, d - 0.38), Vector3(x, 0.714, 0), amber)
 	for s: float in [-1.0, 1.0]:
-		k.pipe(Vector3(s * 0.2, 0.2, d * 0.42), Vector3(s * 0.2, 0.5, d * 0.5 + 0.16), 0.018, GUNMETAL, false)
-	k.pipe(Vector3(-0.2, 0.5, d * 0.5 + 0.16), Vector3(0.2, 0.5, d * 0.5 + 0.16), 0.02, STEEL, false)
-	for x: float in [-w * 0.36, w * 0.36]:
-		for z: float in [-d * 0.36, d * 0.36]:
-			k.box(Vector3(0.07, 0.07, 0.1), Vector3(x, 0.14, z), GUNMETAL, Vector3.ZERO, 0.01)
-			k.cyl(0.085, 0.05, Vector3(x, 0.085, z), RUBBER, Vector3(0, 0, 90), 0.015, 12)
-			k.cyl(0.035, 0.06, Vector3(x, 0.085, z), STEEL, Vector3(0, 0, 90), 0.008, 8)
-	# The sensor pod: a later fit on a bracket at the rim, its cable tied down the side.
-	k.box(Vector3(0.04, 0.34, 0.04), Vector3(w * 0.5 + 0.04, 1.3, d * 0.3), GUNMETAL, Vector3.ZERO, 0.008)
-	k.box(Vector3(0.15, 0.11, 0.13), Vector3(w * 0.5 + 0.0, 1.5, d * 0.3), CREAM, Vector3(0, 0, 12), 0.025)
-	k.box(Vector3(0.012, 0.07, 0.09), Vector3(w * 0.5 - 0.075, 1.485, d * 0.3), DARK, Vector3(0, 0, 12), 0.004, "glass")
-	k.glow_box(Vector3(0.02, 0.02, 0.02), Vector3(w * 0.5 + 0.03, 1.565, d * 0.3 + 0.03), MINT)
-	k.cable([Vector3(w * 0.5 + 0.06, 1.44, d * 0.3), Vector3(w * 0.5 + 0.07, 1.0, d * 0.22), Vector3(w * 0.5 + 0.03, 0.5, d * 0.1), Vector3(w * 0.42, 0.24, 0.0)], 0.012)
-	# Junk that missed: a crushed can and a bag at the foot.
-	k.cyl(0.04, 0.06, Vector3(0.5, 0.03, 0.62), RED.darkened(0.15), Vector3(90, 30, 0), 0.01, 8)
-	k.box(Vector3(0.26, 0.22, 0.24), Vector3(-0.6, 0.11, 0.44), DARK.lightened(0.05), Vector3(0, 20, 8), 0.08)
-	var root := Node3D.new()
-	root.name = "Wheelie"
-	root.rotation = Vector3(0.0, 0.18, deg_to_rad(-2.0))  # a little crooked
-	root.add_child(k.mi(0.72, "Body"))
-	return {"root": root, "size": Vector3(w + 0.1, 1.25, d + 0.1), "mouth_y": 1.43, "ram": null,
-		"fill": [Vector3(0, 1.12, 0), Vector3(0.4, 0.3, 0.42)]}
-
-
-static func _skip(l: int) -> Dictionary:
-	var smart: bool = l >= 5
-	var body_col: Color = CREAM if smart else TEAL  # [art-bases] Settler livery (was a green skip)
-	var trim: Color = TEAL if smart else YELLOW
-	var k := Kit.new()
-	var w: float = 2.6
-	var d: float = 1.6
-	var h: float = 1.25
-	for z: float in [-0.5, 0.5]:  # skids
-		k.box(Vector3(w * 0.84, 0.1, 0.16), Vector3(0, 0.05, z), DARK)
-	k.box(Vector3(w * 0.8, 0.1, d - 0.04), Vector3(0, 0.13, 0), body_col.darkened(0.25))
-	# Stepped trapezoid front and back walls, sloped ends.
-	for i: int in 3:
-		var bw: float = w * (0.86 + 0.07 * i)
-		var y: float = 0.15 + h / 3.0 * (i + 0.5)
-		for s: float in [-1.0, 1.0]:
-			k.box(Vector3(bw, h / 3.0 + 0.02, 0.08), Vector3(0, y, s * d * 0.5), body_col, Vector3.ZERO, 0.025)
-	for s: float in [-1.0, 1.0]:
-		k.box(Vector3(0.08, h * 1.06, d), Vector3(s * w * 0.45, h * 0.5 + 0.12, 0), body_col.darkened(0.08), Vector3(0, 0, -s * 12.0), 0.03)
-		k.hazard(Vector3(0.1, 0.2, d + 0.02), Vector3(s * (w * 0.45 + 0.13), h * 0.98, 0), Vector3(0, 0, -s * 12.0), trim)
-		for z: float in [-0.5, 0.5]:  # lifting lugs
-			k.cyl(0.08, 0.1, Vector3(s * (w * 0.5 + 0.02), h * 0.7, z), GUNMETAL, Vector3(0, 0, 90), 0.02, 10)
-			k.cyl(0.035, 0.18, Vector3(s * (w * 0.5 + 0.04), h * 0.7, z), STEEL, Vector3(0, 0, 90), 0.008, 8)
-	var rib_sides: Array = [1.0, -1.0] if l >= 3 else [1.0]
-	for s: float in rib_sides:
-		for x: float in [-0.9, 0.0, 0.9]:
-			k.box(Vector3(0.1, h, 0.08), Vector3(x, h * 0.5 + 0.15, s * (d * 0.5 + 0.05)), body_col.darkened(0.12), Vector3.ZERO, 0.025)
-	for s: float in [-1.0, 1.0]:
-		k.box(Vector3(w + 0.1, 0.1, 0.14), Vector3(0, h + 0.17, s * (d * 0.5 + 0.03)), trim if l >= 3 else body_col.darkened(0.18), Vector3.ZERO, 0.03)
-	for x: float in [-1.15, -0.45, 0.45, 1.15]:
-		k.bolt(Vector3(x, h + 0.17, d * 0.5 + 0.1), Vector3.BACK)
-	k.decal("label_scrap", Vector2(0.7, 0.18), Vector3(-0.45, h * 0.66, d * 0.5 + 0.045))
-	k.decal("warn", Vector2(0.26, 0.26), Vector3(0.45, h * 0.66, d * 0.5 + 0.045))
-	k.decal("num_0%d" % mini(l, 6), Vector2(0.22, 0.22), Vector3(-0.45, h * 0.36, d * 0.5 + 0.045))
-	var top: float = h
-	if l == 3 or l == 4:
-		k.cyl(0.09, 0.08, Vector3(w * 0.5 - 0.15, h + 0.26, d * 0.5 - 0.1), DARK, Vector3.ZERO, 0.02, 12)
-		k.glow_cyl(0.07, 0.12, Vector3(w * 0.5 - 0.15, h + 0.36, d * 0.5 - 0.1), AMBER, Vector3.ZERO, 12)
-		k.cyl(0.075, 0.03, Vector3(w * 0.5 - 0.15, h + 0.435, d * 0.5 - 0.1), DARK, Vector3.ZERO, 0.01, 12)
-	var ram_node: Node3D = null
+		var z := s * (d * 0.5 - 0.07)
+		var x := s * (w * 0.5 - 0.07)
+		k.box(Vector3(w - 0.12, h - 0.32, 0.12), Vector3(0, h * 0.5 + 0.06, z), shell, Vector3.ZERO, 0.032)
+		k.box(Vector3(0.12, h - 0.32, d - 0.19), Vector3(x, h * 0.5 + 0.06, 0), steel, Vector3.ZERO, 0.028)
+		k.box(Vector3(w, 0.13, 0.15), Vector3(0, h - 0.07, z), GUNMETAL, Vector3.ZERO, 0.035)
+		k.box(Vector3(0.15, 0.13, d - 0.25), Vector3(x, h - 0.07, 0), GUNMETAL, Vector3.ZERO, 0.035)
+		light.box(Vector3(w - 0.22, 0.022, 0.045), Vector3(0, h, z), cyan)
+		light.box(Vector3(0.045, 0.022, d - 0.31), Vector3(x, h, 0), cyan)
+		heat.box(Vector3(w - 0.31, 0.042, 0.014), Vector3(0, h - 0.2, z - s * 0.062), amber)
+		for side: float in [-1.0, 1.0]:
+			k.box(Vector3(0.17, h - 0.16, 0.17), Vector3(x, h * 0.5, side * (d * 0.5 - 0.09)), steel, Vector3.ZERO, 0.04)
+			k.box(Vector3(0.18, 0.2, 0.18), Vector3(x, h - 0.14, side * (d * 0.5 - 0.09)), ORANGE, Vector3.ZERO, 0.035)
+		for j: int in 5:
+			k.box(Vector3(0.08, 0.047, d * 0.48), Vector3(x + s * 0.047, 0.38 + j * 0.095, 0), GUNMETAL, Vector3.ZERO, 0.013)
+		if not small:
+			k.box(Vector3(0.72, 0.72, 0.09), Vector3(s * 0.72, 0.74, d * 0.5), CREAM, Vector3.ZERO, 0.04)
+			k.hazard(Vector3(0.55, 0.09, 0.018), Vector3(s * 0.72, 0.51, d * 0.5 + 0.05))
+			for j: int in mini(5, l):
+				light.box(Vector3(0.058, 0.24, 0.025), Vector3(s * (0.49 + j * 0.11), 0.85, d * 0.5 + 0.05), cyan)
+		# Ceramic corners, service bolts and paired power feeds.
+		k.box(Vector3(0.11, h - 0.52, 0.048), Vector3(x, h * 0.5, d * 0.5), ORANGE if small else CREAM, Vector3.ZERO, 0.016)
+		for height: float in [0.33, h - 0.33]:
+			k.bolt(Vector3(x, height, d * 0.5 + 0.025), Vector3.BACK, GUNMETAL, 0.024)
+		k.box(Vector3(0.14, 0.12, d - 0.38), Vector3(x, h - 0.32, 0), ORANGE, Vector3.ZERO, 0.024)
+		light.box(Vector3(0.024, 0.03, d - 0.5), Vector3(s * w * 0.5, h - 0.32, 0), cyan)
+	# The front socket echoes the luminous square on Lumi's back.
+	var port := Vector3(0, 0.71, d * 0.5)
+	k.box(Vector3(0.48, 0.48, 0.095), port, steel, Vector3(0, 0, 45), 0.042)
+	k.cyl(0.22, 0.073, port + Vector3.BACK * 0.05, GUNMETAL, Vector3(90,0,0), 0.01, 24)
+	light.cyl(0.17, 0.025, port + Vector3.BACK * 0.09, cyan, Vector3(90,0,0), 0.006, 24)
+	k.cyl(0.13, 0.025, port + Vector3.BACK * 0.11, RUBBER, Vector3(90,0,0), 0.005, 24)
+	light.box(Vector3(0.12, 0.12, 0.025), port + Vector3.BACK * 0.13, cyan, Vector3(0,0,45), 0.012)
+	var ram: Node3D
 	if l >= 4:
-		var col_c: Color = CREAM if smart else TEAL_D
 		for s: float in [-1.0, 1.0]:
-			var x: float = s * (w * 0.5 + 0.12)
-			k.box(Vector3(0.36, 0.08, 0.36), Vector3(x, 0.04, -0.1), GUNMETAL)
-			k.box(Vector3(0.17, 2.5, 0.22), Vector3(x, 1.25, -0.1), col_c)
-			k.hazard(Vector3(0.18, 0.5, 0.23), Vector3(x, 0.45, -0.1), Vector3.ZERO, trim)
-			k.bolts4(Vector3(x, 0.08, -0.1), Vector3(0.13, 0, 0), Vector3(0, 0, 0.13), Vector3.UP)
-		k.box(Vector3(w + 0.5, 0.24, 0.3), Vector3(0, 2.5, -0.1), col_c)
-		k.box(Vector3(w + 0.3, 0.06, 0.32), Vector3(0, 2.62, -0.1), trim)
-		k.cyl(0.12, 0.5, Vector3(0, 2.15, -0.1), GUNMETAL, Vector3.ZERO, 0.03, 14)
-		k.pipe(Vector3(0.16, 2.35, -0.1), Vector3(0.16, 2.0, -0.1), 0.02, RUBBER, false)
-		var rk := Kit.new()
-		rk.box(Vector3(w * 0.7, 0.12, d * 0.6), Vector3.ZERO, Color(0.85, 0.87, 0.88) if smart else YELLOW, Vector3.ZERO, 0.035)
-		rk.hazard(Vector3(w * 0.7 + 0.01, 0.05, 0.05), Vector3(0, 0, d * 0.3), Vector3.ZERO, trim)
-		rk.cyl(0.05, 0.8, Vector3(0, 0.42, 0), STEEL, Vector3.ZERO, 0.01, 12)
-		rk.bolts4(Vector3(0, 0.06, 0), Vector3(w * 0.3, 0, 0), Vector3(0, 0, d * 0.24), Vector3.UP)
-		ram_node = rk.mi(0.1 if smart else 0.3, "Ram")
-		ram_node.position = Vector3(0, 1.95, -0.1)
-		top = 2.6
-	if smart:
-		k.glow_box(Vector3(w + 0.02, 0.03, 0.02), Vector3(0, h - 0.14, d * 0.5 + 0.1), CYAN)
-		k.box(Vector3(0.44, 0.3, 0.06), Vector3(0.45, h * 0.32, d * 0.5 + 0.06), DARK)
-		k.glow_box(Vector3(0.36, 0.22, 0.02), Vector3(0.45, h * 0.32, d * 0.5 + 0.095), CYAN)
-		k.cyl(0.1, 0.08, Vector3(0, 2.7, -0.1), CREAM, Vector3.ZERO, 0.03, 14)
-		k.glow_cyl(0.06, 0.04, Vector3(0, 2.76, -0.1), CYAN, Vector3.ZERO, 12)
-	var root := Node3D.new()
-	root.name = "Skip"
-	var body: MeshInstance3D = k.mi(0.05 if smart else (0.32 if l == 2 else 0.2), "Body")
-	root.add_child(body)
-	if ram_node:
-		root.add_child(ram_node)
-	set_powered(root, true)
-	return {"root": root, "size": Vector3(w, top + 0.2 if l >= 4 else h + 0.2, d), "mouth_y": h + 0.4, "ram": ram_node,
-		"fill": [Vector3(0, h * 0.55, 0), Vector3(1.15, 0.5, 0.7)]}
+			k.cyl(0.085, 1.4, Vector3(s * 1.15, 2.04, -0.48), STEEL)
+		k.box(Vector3(w, 0.22, 0.34), Vector3(0, 2.65, -0.48), shell, Vector3.ZERO, 0.048)
+		light.box(Vector3(1.84, 0.045, 0.02), Vector3(0, 2.65, -0.305), cyan)
+		var piston := Kit.new()
+		piston.box(Vector3(2.0, 0.15, 0.42), Vector3(0, 0, -0.48), GUNMETAL)
+		piston.cyl(0.12, 0.7, Vector3(0, 0.36, -0.48), STEEL)
+		ram = piston.mi(0.1, "Ram")
+		ram.position.y = 1.95
+		root.add_child(ram)
+	root.add_child(k.mi(0.14, "Body"))
+	var coils := light.mi(0.0, "Induction")
+	root.plasma.albedo_color = Color("#008aaf")
+	root.plasma.emission_enabled = true
+	root.plasma.emission = Color(0.06, 0.65, 1.0)
+	root.plasma.emission_energy_multiplier = 1.4
+	coils.material_override = root.plasma
+	root.add_child(coils)
+	var hearth := heat.mi(0.0, "Hearth")
+	var fire := StandardMaterial3D.new()
+	fire.albedo_color = Color("#fb5813")
+	fire.emission_enabled = true
+	fire.emission = Color(1.0, 0.21, 0.015)
+	fire.emission_energy_multiplier = 1.65
+	hearth.material_override = fire
+	root.add_child(hearth)
+	return {"root": root, "size": Vector3(w, 2.8 if l >= 4 else h, d), "mouth_y": root.mouth_y, "ram": ram,
+		"fill": [Vector3(0, 0.36, 0), Vector3(0.19, 0.1, 0.19)]}
 
 
 ## A guidance mark, independent of the scale's power. Draw the glow with the stripe

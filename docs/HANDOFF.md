@@ -122,6 +122,8 @@ Only a fresh Verdance landing sets wend_local_route. Continue retains the origin
 
 **Walk127–128 · after 9031a385** Gold bearing with distance for lead goals beyond 80 m, cyan home pointer alongside, precise pin on approach. Landing Yard HUD, globe location and Command card use measured bank names. Juno outlines eligible bank work and restored blocks. 150 tests plus 49 after adding a camera handoff check, overlapping suites. Verify native layouts, physical navigation, section boundaries outside named tasks, zoom, signal and specific-worker controls separately. These remain open.
 
+**Walk129–132 · Core Incinerator** Five tiers keep the existing mouth, collision dimensions, scale and payouts. A local delivery charges the emissive rim without consuming energy or changing saves. The animated energy boost respects reduced motion. 66 tests passed including repeated deliveries and locality. Inspected Godot Vulkan renders for tiers 1, 2 and 5, corrected tint and emission. Check in-yard throw timing, outpost variants and native Mac lighting separately.
+
 ## How to verify a shared fix
 
 For each item, identify the affected family, trace the shared implementation and check for separate paths. Preserve intentional differences. Examples of coverage include

@@ -17936,44 +17936,44 @@ msgid "Rose gold"
 msgstr "Oro rosa"
 
 #: data/trash_bin.json:levels[0].name
-msgid "Dented Bin"
-msgstr "Cubo abollado"
+msgid "Core Incinerator"
+msgstr "Incinerador de núcleo"
 
 #: data/trash_bin.json:levels[0].desc
-msgid "A dented bin on a rusty weigh plate. The recycler under it turns trash into building blocks."
-msgstr "Un cubo abollado sobre una báscula oxidada. La recicladora de debajo convierte la basura en bloques de construcción."
+msgid "Lumi powers the coils. Toss in a bale to make cubes."
+msgstr "Lumi alimenta las bobinas. Echa una bala para conseguir cubos."
 
 #: data/trash_bin.json:levels[1].name
-msgid "Scrap Skip"
-msgstr "Contenedor de chatarra"
+msgid "Twin Incinerator"
+msgstr "Incinerador doble"
 
 #: data/trash_bin.json:levels[1].desc
-msgid "A proper steel skip. Bales go in faster and weigh in a little heavier."
-msgstr "Un contenedor de acero de verdad. Las pacas entran más rápido y pesan un poco más."
+msgid "Two coils burn bales faster and make more cubes."
+msgstr "Dos bobinas queman más rápido y producen más cubos."
 
 #: data/trash_bin.json:levels[2].name
-msgid "Weigh Skip"
-msgstr "Contenedor báscula"
+msgid "Plasma Incinerator"
+msgstr "Incinerador de plasma"
 
 #: data/trash_bin.json:levels[2].desc
-msgid "A ribbed skip on a better scale. Bales make more cubes."
-msgstr "Un contenedor acanalado sobre una báscula mejor. Las pacas dan más cubos."
+msgid "A hotter chamber gets more cubes from each bale."
+msgstr "Más calor produce más cubos por bala."
 
 #: data/trash_bin.json:levels[3].name
-msgid "Compactor"
-msgstr "Compactadora"
+msgid "Core Press"
+msgstr "Prensa de núcleo"
 
 #: data/trash_bin.json:levels[3].desc
-msgid "A hydraulic ram presses every bale flat before it is weighed."
-msgstr "Un pistón hidráulico aplasta cada paca antes de pesarla."
+msgid "The press packs each bale tight before it burns."
+msgstr "La prensa compacta cada bala antes de quemarla."
 
 #: data/trash_bin.json:levels[4].name
-msgid "Shredder"
-msgstr "Trituradora"
+msgid "Fusion Incinerator"
+msgstr "Incinerador de fusión"
 
 #: data/trash_bin.json:levels[4].desc
-msgid "A shredder with twin rotors. It makes the most cubes from every bale."
-msgstr "Una trituradora con dos rotores. Saca el máximo de cubos de cada paca."
+msgid "A fusion core turns each bale into the most cubes."
+msgstr "El núcleo de fusión produce el máximo de cubos por bala."
 
 #: data/treasures.json:planets.verdance.set.title
 msgid "To whoever finds my things"
@@ -19757,6 +19757,36 @@ msgstr "Limpia el 30% de Tidewell"
 #: data/chains/tidewell.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewell al 30%"
+
+#~ msgid "Dented Bin"
+#~ msgstr "Cubo abollado"
+
+#~ msgid "A dented bin on a rusty weigh plate. The recycler under it turns trash into building blocks."
+#~ msgstr "Un cubo abollado sobre una báscula oxidada. La recicladora de debajo convierte la basura en bloques de construcción."
+
+#~ msgid "Scrap Skip"
+#~ msgstr "Contenedor de chatarra"
+
+#~ msgid "A proper steel skip. Bales go in faster and weigh in a little heavier."
+#~ msgstr "Un contenedor de acero de verdad. Las pacas entran más rápido y pesan un poco más."
+
+#~ msgid "Weigh Skip"
+#~ msgstr "Contenedor báscula"
+
+#~ msgid "A ribbed skip on a better scale. Bales make more cubes."
+#~ msgstr "Un contenedor acanalado sobre una báscula mejor. Las pacas dan más cubos."
+
+#~ msgid "Compactor"
+#~ msgstr "Compactadora"
+
+#~ msgid "A hydraulic ram presses every bale flat before it is weighed."
+#~ msgstr "Un pistón hidráulico aplasta cada paca antes de pesarla."
+
+#~ msgid "Shredder"
+#~ msgstr "Trituradora"
+
+#~ msgid "A shredder with twin rotors. It makes the most cubes from every bale."
+#~ msgstr "Una trituradora con dos rotores. Saca el máximo de cubos de cada paca."
 
 #~ msgid "Replay anywhere"
 #~ msgstr "Escúchala donde quieras"

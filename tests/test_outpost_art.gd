@@ -208,3 +208,27 @@ func test_lantern_shaft_follows_the_lamp() -> void:
 	assert_false(shaft.visible)
 	assert_true(shaft.has_meta("no_collide"))
 	assert_eq(shaft.cast_shadow, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
+
+
+func test_core_power_is_local_and_respects_reduced_motion() -> void:
+	var previous := Settings.reduced_motion
+	var a: YardArt.CoreChamber = YardArt.bin_body(1).root
+	var b: YardArt.CoreChamber = YardArt.bin_body(5).root
+	add_child_autofree(a)
+	add_child_autofree(b)
+	b.position.x = 9
+	Settings.reduced_motion = false
+	a._intake(BigNum.zero(), b.to_global(Vector3.UP * b.mouth_y))
+	assert_null(a.surge)
+	var spot := a.to_global(Vector3.UP * a.mouth_y)
+	a._intake(BigNum.zero(), spot)
+	var first := a.surge
+	assert_true(first.is_valid())
+	a._intake(BigNum.zero(), spot)
+	assert_false(first.is_valid())
+	assert_ne(a.plasma, b.plasma)
+	Settings.reduced_motion = true
+	a._intake(BigNum.zero(), spot)
+	assert_false(a.surge.is_valid())
+	assert_almost_eq(a.plasma.emission_energy_multiplier, 1.4, 0.001)
+	Settings.reduced_motion = previous
