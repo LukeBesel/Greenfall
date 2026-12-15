@@ -215,12 +215,23 @@ func inland() -> bool:
 
 func bank_goal() -> float:
 	var tuning: Dictionary = cfgv("starter", {}) if inland() else {}
-	return float(tuning.get("banks_goal", cfgv("banks_goal", 0.35)))
+	return float(tuning.get("banks_goal", cfgv("banks_goal", 0.35))) * gate_scale(tuning)
 
 
 func west_needed() -> float:
 	var tuning: Dictionary = cfgv("starter", {}) if inland() else {}
-	return float(tuning.get("west_share", bcfg().get("west_share", 0.2)))
+	return float(tuning.get("west_share", bcfg().get("west_share", 0.2))) * gate_scale(tuning)
+
+
+## The bank shares are tuned for Verdance's departure gate at starter.gate_ref (15%). If the gate
+## moves (Lucas has not chosen between 15% and 25%), the banks move with it, so the bridge and the
+## short rocket keep their place in the arc. 1.0 for the older profiles and with no gate.
+static func gate_scale(tuning: Dictionary) -> float:
+	var ref: float = float(tuning.get("gate_ref", 0.0))
+	if ref <= 0.0:
+		return 1.0
+	var gate: float = Homeward.leave_pct(maxi(0, Homeward.planet_index("verdance")))
+	return gate / ref if gate > 0.0 else 1.0
 
 
 ## Earlier profiles, atypical maps without a crossing and other planets retain
