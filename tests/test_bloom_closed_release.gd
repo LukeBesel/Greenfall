@@ -92,6 +92,8 @@ func test_an_old_save_with_the_milestone_plays_no_off_planet_film() -> void:
 	var t0: int = Time.get_ticks_msec()
 	while cc is CoreCharge and bool((cc as CoreCharge).get("_busy")) and Time.get_ticks_msec() - t0 < 120000:
 		await get_tree().process_frame
+	if cc is CoreCharge:
+		CoreCharge.store((cc as CoreCharge).measure())  # reach now what the greening earned (it is checked every few s)
 	for b: int in CoreCharge.owed():
 		CoreCharge.mark_played(b)
 	if cc is CoreCharge:
