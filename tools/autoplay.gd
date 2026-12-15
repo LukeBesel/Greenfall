@@ -621,21 +621,35 @@ func _do_shard(p: Patch) -> bool:
 
 
 var _pet_t: float = 0.0
+var _pet_log_t: float = -999.0
 
 
 ## [wild] Pet a stray cat once (the "Pet a stray cat" goal), like a person would when one is near.
 func _do_pet(p: Patch) -> bool:
-	if float(GameState.stats.get("cats_petted", 0.0)) >= 1.0 or _pet_t > 30.0 or not p.carried.is_empty():
+	# [todo-guide] While the card asks for it ("Pet a stray cat"), look further and keep at it: on a
+	# return to Verdance the bot sat 15+ min on that card (no cat within 15 m, 30 s cap).
+	var asked: bool = _card_key() == "cats_petted"
+	if float(GameState.stats.get("cats_petted", 0.0)) >= 1.0 or (_pet_t > 30.0 and not asked) or not p.carried.is_empty():
 		return false
 	var fa: Fauna = world.get("fauna") as Fauna
 	if fa == null:
 		return false
+	var reach: float = 150.0 if asked else 15.0
 	var best: Fauna.Animal = null
 	for a: Fauna.Animal in fa.animals:
-		if a.kind == "cat" and a.state != Fauna.St.LEAVE and a.pos.distance_to(p.global_position) < 15.0:
+		if a.kind == "cat" and a.state != Fauna.St.LEAVE and a.pos.distance_to(p.global_position) < reach:
 			if best == null or a.pos.distance_to(p.global_position) < best.pos.distance_to(p.global_position):
 				best = a
 	if best == null:
+		if asked and _now() - _pet_log_t > 120.0:
+			_pet_log_t = _now()
+			var n: int = 0
+			var near: float = INF
+			for a: Fauna.Animal in fa.animals:
+				if a.kind == "cat":
+					n += 1
+					near = minf(near, a.pos.distance_to(p.global_position))
+			print("[pet] %.1f min  the card asks for a cat: %d cats, nearest %.0f m" % [_now() / 60.0, n, near])
 		return false
 	_pet_t += _dt
 	_set_task("pet")
