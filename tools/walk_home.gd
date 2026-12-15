@@ -168,6 +168,12 @@ static func _reload(tag: String, extra: Callable = Callable()) -> bool:
 		if _card()[3] != "DONE":
 			break
 		await tree.create_timer(0.25).timeout
+	# [stack] With the town built in slices (perf PRs 135/139) a step's beam can come a moment after
+	# its card: give it up to 3 s to appear before the save is compared (a step with no beam waits it out).
+	for k: int in 12:
+		if ob.waypoint_target() != null:
+			break
+		await tree.create_timer(0.25).timeout
 	var hub0: int = GameState.current_hub
 	var tower0: bool = w.get_node_or_null("SignalTower") != null
 	var a: Dictionary = _snap()
