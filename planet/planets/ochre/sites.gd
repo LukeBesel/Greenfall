@@ -609,6 +609,7 @@ static func _hub_base(site: Node3D, stage: int, _restore: float, _rng: RandomNum
 				_avoid.append([Vector2(19.0, -12.0), 7.0])
 				lm = {"pos": Vector3(17.0, 0, -6.0), "top": Vector3(19.0, 19.5, -12.0)}
 	_avoid.append([Vector2(2.0, -7.0), 7.0])
+	await _pause(site)
 	# Yard clutter: crate stacks, barrels, lamp posts, a hazard barrier line.
 	var crates: Array = [Vector3(-11.0, 0, 8.5), Vector3(9.0, 0, 9.0)] if not start else [Vector3(-14.5, 0, 12.5), Vector3(13.5, 0, 13.0)]
 	KitProps.crate_stack(b, KitMesh.xf(crates[0], Vector3(0, 20, 0)), 5, st)
@@ -720,7 +721,7 @@ static func _toppled(site: Node3D, stage: int, _restore: float, _rng: RandomNumb
 	var xf := Transform3D(Basis(Vector3.UP, 0.3) * Basis.from_scale(Vector3.ONE * 0.9), Vector3(-6.0, -0.3, 2.0))
 	_avoid.append([Vector2(-6.0, 2.0), 16.0])
 	await _pause(site)
-	OchreExcavator.build({"always": site, "future": fut}, xf, machine_mats(stage), "fallen", 31)
+	await OchreExcavator.build_steps({}, {"always": site, "future": fut}, xf, machine_mats(stage), "fallen", 31)
 	for n: Node in site.find_children("WheelFuture", "Node3D", true, false):
 		await _pause(site)
 		(n as Node3D).visible = stage >= 4
