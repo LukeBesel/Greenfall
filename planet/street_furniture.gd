@@ -279,6 +279,8 @@ func _bus_stop(p: Vector2, o: Vector2) -> void:
 	b.box("paint:#8f8672", Vector3(0.26, 0.36, 0.05), pole * KitMesh.xf(Vector3(0, 1.5, 0.05)), 0.01)
 	_collide(xf * Transform3D(Basis(), Vector3(0, 0, -d * 0.5 + 0.1)), Vector3(w, h, 0.25))
 	_collide(xf * Transform3D(Basis(), Vector3(w * 0.5 - 0.1, 0, 0)), Vector3(0.25, h, d))
+	# [todo-qa] GF-061: the glass end had no collider (the art guard's walk-through at every stop).
+	_collide(xf * Transform3D(Basis(), Vector3(-w * 0.5 + 0.04, 0, 0)), Vector3(0.12, h, d))
 	_collide(pole, Vector3(0.15, 2.7, 0.15))
 	var gx: Vector2 = Vector2(cos(-yaw), sin(-yaw))
 	prop_rects.append(_rect_of(p, Vector2(w + 0.4, d + 0.4), yaw))
