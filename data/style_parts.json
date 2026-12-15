@@ -133,9 +133,7 @@
       {
         "id": "round",
         "name": "Round",
-        "unlock": {
-          "lumi_level": 3
-        }
+        "unlock": {"lumi_level": 15}
       },
       {
         "id": "happy",
@@ -184,14 +182,7 @@
           "acc_antenna"
         ],
         "build": "antenna",
-        "unlock": {
-          "cond": {
-            "type": "hub_level",
-            "target": 2,
-            "unit": "base level"
-          },
-          "text": "Upgrade a base to level 2"
-        }
+        "unlock": {"cond": {"type": "hub_level", "target": 4, "unit": "base level"}, "text": "Upgrade a base to level 4"}
       },
       {
         "id": "sprout",
@@ -364,15 +355,7 @@
           "acc_firefly"
         ],
         "build": "firefly",
-        "unlock": {
-          "cond": {
-            "type": "stat",
-            "key": "contracts_done",
-            "target": 3,
-            "unit": "requests"
-          },
-          "text": "Finish 3 Requests"
-        }
+        "unlock": {"cond": {"type": "stat", "key": "contracts_done", "target": 10, "unit": "requests"}, "text": "Finish 10 Requests"}
       },
       {
         "id": "drone",
@@ -399,9 +382,7 @@
       "id": "white",
       "name": "Chalk",
       "color": "#f2efe8",
-      "unlock": {
-        "lumi_level": 5
-      }
+      "unlock": {"lumi_level": 20}
     },
     {
       "id": "graphite",
@@ -427,22 +408,13 @@
       "id": "sky",
       "name": "Sky",
       "color": "#7fb8ff",
-      "unlock": {
-        "lumi_level": 2
-      }
+      "unlock": {"lumi_level": 12}
     },
     {
       "id": "mint",
       "name": "Mint",
       "color": "#6fe3b0",
-      "unlock": {
-        "cond": {
-          "type": "hub_level",
-          "target": 3,
-          "unit": "base level"
-        },
-        "text": "Upgrade a base to level 3"
-      }
+      "unlock": {"cond": {"type": "hub_level", "target": 5, "unit": "base level"}, "text": "Upgrade a base to level 5"}
     },
     {
       "id": "hazard",
@@ -608,29 +580,13 @@
       "id": "royal",
       "name": "Royal blue",
       "color": "#3d63ff",
-      "unlock": {
-        "cond": {
-          "type": "stat",
-          "key": "contracts_done",
-          "target": 5,
-          "unit": "requests"
-        },
-        "text": "Finish 5 Requests"
-      }
+      "unlock": {"cond": {"type": "stat", "key": "contracts_done", "target": 10, "unit": "requests"}, "text": "Finish 10 Requests"}
     },
     {
       "id": "lilac",
       "name": "Lilac",
       "color": "#c9a6ff",
-      "unlock": {
-        "cond": {
-          "type": "stat",
-          "key": "contracts_done",
-          "target": 15,
-          "unit": "requests"
-        },
-        "text": "Finish 15 Requests"
-      }
+      "unlock": {"cond": {"type": "stat", "key": "contracts_done", "target": 25, "unit": "requests"}, "text": "Finish 25 Requests"}
     },
     {
       "id": "gold",

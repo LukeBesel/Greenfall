@@ -218,6 +218,8 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 - GF-009 · `tests/test_gf_world.gd` `test_each_planet_is_tuned_in_data`: all five planets have their own songs (data/songs.json or a song folder named after the planet, no code), money, departure pacing in data/homeward.json, sky file in data/globe_skies/ and bases and looks in data/planets.json; base prices sit in each planet's hub_defaults.
 - GF-078 · `tests/test_gf_world.gd`: no sprinkler in any data file or script; plants come up by themselves (AutoGrow, GF-175), and the only water kit is the self-filling refill tank for robots (data/robots.json water_tank).
 - GF-013 · `tests/test_gf_world.gd` `test_planets_are_mostly_robot_ground`: every planet has over 100,000 hexes of 10 m (Verdance 10·128²+2 = 163,842; Ochre, the smallest, about 0.85² of that), and even the full 85 m station ring around every base is under 5% of them. The rest is crew ground: on a 20-minute idle check the Verdance crew went from 1,326 to 2,682 clean blocks (docs/PACING.md).
+- GF-025 · Boost (Shift / LS, `boost_mult` 4 in data/patch.json), the rocket between bases (GF-170 walks) and the hover-sled. Lucas, 15 Dec: the sled "should probably be more like 10000": it now costs 10,000 cubes (then 60,000 and 360,000 for tiers 2-3), and none stands at the start (`test_gf_world.gd` `test_hover_sled_is_a_later_buy`; the parked sled shows only once bought).
+- GF-088 · Lucas, 15 Dec: "more should be earned later". Lumi's early builder unlocks moved later in data/style_parts.json: round eyes Lumi Level 15 (was 3), Sky 12 (was 2), White 20 (was 5), antenna base level 4 (was 2), Mint base level 5 (was 3), firefly and Royal 10 Requests (were 3 and 5), Lilac 25 (was 15). `test_gf_builds.gd` `test_lumi_parts_are_earned_late`: only the default look's 9 pieces are free, and nothing else opens at the Locker's base level, before Lumi Level 10 or before 10 Requests; the six designs start at 15 robots or 600 bales (data/designs.json).
 - GF-170 · On game/chatgpt-fold c9c7bc6 (15 Dec), `tools/check_exit.sh` passed all 13 travel and base walks with real input: walk_travel, walk_travel_end, walk_travel_all, walk_travel_back, walk_travel_save, walk_travel_resume, walk_travel_midflight, quit_on_hop, walk_home, walk_stations, walk_planets, walk_planets_all and home_rocket_save. Every hop lands at the right pad, saves and resumes, and every base's stations take a real E press.
 - GF-171 · `tests/test_gf_economy.gd` checks that `Currencies.IDS` holds only cubes and Parts, that fractional wallets (6.91, 9.5, 12.32) display floored and prices (182.4, 7.2) display rounded up with no decimal point anywhere, and that Parts stay a whole balance after two 0.6 credits. The card's saving-up line and the rocket list's landmark gift now use the same whole-number helpers. 7/7 pass with test_money, test_planet_money and test_economy.
 - GF-172 · `test_gf_economy.gd` `test_upgrade_prices_grow_geometrically` checks every multi-level upgrade's price rises at least 10% per level, and Mk V costs 1,200,000 cubes and 300 Parts. The [pace model](PACING.md#estimated-active-minutes-to-leave-verdance) keeps the longest gap between listed purchases or completions at 16½ minutes on the regular route. A human pacing test is still open.
@@ -270,7 +272,7 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 #### Bases and getting around
 
 - [x] [GF-024](reference/lucas_dec11.txt#L32) Bases are far apart on the globe, so you need the rocket to travel between them on the same planet.
-- [ ] [GF-025](reference/lucas_dec11.txt#L33) Travel: a speed boost, a buyable vehicle later, and the rocket between bases. No vehicle at the start.
+- [x] [GF-025](reference/lucas_dec11.txt#L33) Travel: a speed boost, a buyable vehicle later, and the rocket between bases. No vehicle at the start.
 - [x] [GF-026](reference/lucas_dec11.txt#L34) The ship never flies through buildings (rise straight up, float down), and never flies backwards.
 - [ ] [GF-027](reference/lucas_dec11.txt#L35) Real day and night sides of the planet.
 
@@ -378,7 +380,7 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 #### Unlocking looks
 
 - [x] [GF-087](reference/lucas_dec11.txt#L110) Cosmetics are super rare. Nothing is given, dropped or unlocked before you have a Locker.
-- [ ] [GF-088](reference/lucas_dec11.txt#L111) Cosmetic parts unlock throughout the whole game, on long targets.
+- [x] [GF-088](reference/lucas_dec11.txt#L111) Cosmetic parts unlock throughout the whole game, on long targets.
 - [x] [GF-089](reference/lucas_dec11.txt#L112) Locked designs are hidden as a dark silhouette or "???".
 - [x] [GF-090](reference/lucas_dec11.txt#L113) Unlockable colourways for Lumi: Bolt, Sprout, Pixel, Nova, Patch.
 

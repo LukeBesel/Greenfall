@@ -694,7 +694,7 @@ msgid "Use {interact} at the west end of the bridge."
 msgstr "橋の西端で{interact}を押そう。"
 
 #: planet/bellford/bellford.gd:257 story/objectives.gd:3512 tools/walk_home.gd:1256
-#: ui/list_detail.gd:1141 ui/objective_card.gd:481 ui/objective_card.gd:866
+#: ui/list_detail.gd:1143 ui/objective_card.gd:481 ui/objective_card.gd:866
 msgid "Dig up parts, or find them in trash."
 msgstr "パーツを掘り出すか、ゴミの中から見つけよう。"
 
@@ -1523,7 +1523,7 @@ msgid "Full"
 msgstr "フル"
 
 #: robots/fabricator/bot_fabricator.gd:961 robots/fabricator/bot_fabricator.gd:967 robots/fabricator/bot_fabricator.gd:984
-#: ui/list_detail.gd:624 ui/profile_picker.gd:204
+#: ui/list_detail.gd:626 ui/profile_picker.gd:204
 msgid "ACTIVE"
 msgstr "進行中"
 
@@ -1541,7 +1541,7 @@ msgstr "積立中"
 
 #: robots/fabricator/bot_fabricator.gd:984 tools/audit_fabricator.gd:326 ui/bench_bots.gd:456
 #: ui/bench_bots.gd:622 ui/bench_bots.gd:659 ui/bench_lists.gd:89
-#: ui/bench_lists.gd:213 ui/list_detail.gd:1070 ui/rockets_panel.gd:135
+#: ui/bench_lists.gd:213 ui/list_detail.gd:1072 ui/rockets_panel.gd:135
 #: ui/stations_panel.gd:137 ui/tunes_picker.gd:196
 msgid "Next"
 msgstr "次"
@@ -4255,7 +4255,7 @@ msgstr "%sはこっちだよ。[%s]を長押しで加速！"
 msgid "More towns need supplies. Let's upgrade the rocket at the workbench."
 msgstr "ほかの街にも物資が必要だね。作業台でロケットを強化しよう。"
 
-#: systems/glim/glim_guide.gd:353 ui/list_detail.gd:984
+#: systems/glim/glim_guide.gd:353 ui/list_detail.gd:986
 msgid "Scoop Size II grabs up to three pieces at once."
 msgstr "スコップサイズIIなら一度に最大3個拾えるよ。"
 
@@ -4758,7 +4758,7 @@ msgstr "モデル"
 #: ui/bench_bots.gd:365 ui/bench_bots.gd:406 ui/bench_lists.gd:89
 #: ui/bench_lists.gd:214 ui/bench_lists.gd:226 ui/bench_lists.gd:248
 #: ui/bench_lists.gd:269 ui/bench_lists.gd:287 ui/bench_lists.gd:329
-#: ui/bench_lists.gd:378 ui/list_detail.gd:239 ui/list_detail.gd:1071
+#: ui/bench_lists.gd:378 ui/list_detail.gd:239 ui/list_detail.gd:1073
 #: ui/objective_card.gd:492 ui/objective_card.gd:521
 msgid "Cost"
 msgstr "コスト"
@@ -4795,8 +4795,8 @@ msgstr "引き継いだレベル"
 
 #: ui/bench_bots.gd:459 ui/bench_lists.gd:88 ui/bench_lists.gd:210
 #: ui/bench_lists.gd:226 ui/bench_lists.gd:248 ui/bench_lists.gd:269
-#: ui/bench_lists.gd:287 ui/hotbar.gd:377 ui/list_detail.gd:933
-#: ui/list_detail.gd:1068
+#: ui/bench_lists.gd:287 ui/hotbar.gd:377 ui/list_detail.gd:935
+#: ui/list_detail.gd:1070
 msgid "Level"
 msgstr "レベル"
 
@@ -4822,7 +4822,7 @@ msgid "Off"
 msgstr "オフ"
 
 #: ui/bench_bots.gd:648 ui/bench_lists.gd:88 ui/bench_lists.gd:211
-#: ui/list_detail.gd:1069
+#: ui/list_detail.gd:1071
 msgid "Now"
 msgstr "現在"
 
@@ -6193,7 +6193,7 @@ msgstr "の土地を取り戻した  ·  陸のヘックス %s / %s"
 msgid "[k]Drag to spin   ·   Wheel to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr "[k]ドラッグで回転   ·   ホイールでズーム   ·   [/k][p]{@look}  回転     {zoom_out}{zoom_in}  ズーム     [/p]{open_globe}  閉じる"
 
-#: ui/goals_panel.gd:245 ui/list_detail.gd:622 ui/objective_card.gd:794
+#: ui/goals_panel.gd:245 ui/list_detail.gd:624 ui/objective_card.gd:794
 msgid "DONE"
 msgstr "完了"
 
@@ -6620,44 +6620,44 @@ msgstr "街区の修復 · 残り%dヘックス"
 msgid "Nothing here yet. Keep playing."
 msgstr "まだ何もありません。プレイを続けよう。"
 
-#: ui/list_detail.gd:486 ui/list_detail.gd:606 ui/list_detail.gd:1058
+#: ui/list_detail.gd:486 ui/list_detail.gd:608 ui/list_detail.gd:1060
 #: ui/tunes_picker.gd:938 ui/upgrade_card.gd:88 ui/upgrade_card.gd:231
 msgid "Buy"
 msgstr "買う"
 
-#: ui/list_detail.gd:610 ui/list_detail.gd:620 ui/list_detail.gd:980
+#: ui/list_detail.gd:612 ui/list_detail.gd:622 ui/list_detail.gd:982
 msgid "LOCKED"
 msgstr "未解放"
 
-#: ui/list_detail.gd:620
+#: ui/list_detail.gd:622
 msgid "LOCKED.  To unlock: %s"
 msgstr "ロック中。  解放するには：%s"
 
-#: ui/list_detail.gd:643
+#: ui/list_detail.gd:645
 msgid "FREE"
 msgstr "無料"
 
-#: ui/list_detail.gd:978 ui/list_detail.gd:1035
+#: ui/list_detail.gd:980 ui/list_detail.gd:1037
 msgid "Locked. Keep playing to unlock it."
 msgstr "ロック中。プレイを続けると解放されるよ。"
 
-#: ui/list_detail.gd:987
+#: ui/list_detail.gd:989
 msgid "REQUIRES   %s"
 msgstr "必要条件   %s"
 
-#: ui/list_detail.gd:995
+#: ui/list_detail.gd:997
 msgid "You can buy this now."
 msgstr "いま買えるよ。"
 
-#: ui/list_detail.gd:1035
+#: ui/list_detail.gd:1037
 msgid "To unlock: %s"
 msgstr "解放するには：%s"
 
-#: ui/list_detail.gd:1141
+#: ui/list_detail.gd:1143
 msgid "Pick up trash to earn more."
 msgstr "ゴミを拾ってもっと稼ごう。"
 
-#: ui/list_detail.gd:1144
+#: ui/list_detail.gd:1146
 msgid "You still need %s. %s"
 msgstr "あと%sが必要だよ。%s"
 
@@ -18218,8 +18218,8 @@ msgid "base level"
 msgstr "基地レベル"
 
 #: data/style_parts.json:options.head[antenna].unlock.text
-msgid "Upgrade a base to level 2"
-msgstr "基地をレベル2に強化"
+msgid "Upgrade a base to level 4"
+msgstr "基地をレベル4に強化"
 
 #: data/style_parts.json:options.head[sprout].name
 msgid "Sprout leaf"
@@ -18277,9 +18277,9 @@ msgstr "チョウ"
 msgid "requests"
 msgstr "件の依頼"
 
-#: data/style_parts.json:options.companion[firefly].unlock.text
-msgid "Finish 3 Requests"
-msgstr "依頼を3件達成する"
+#: data/style_parts.json:options.companion[firefly].unlock.text data/style_parts.json:swatches[royal].unlock.text
+msgid "Finish 10 Requests"
+msgstr "依頼を10件達成する"
 
 #: data/style_parts.json:options.companion[drone].name
 msgid "Tiny drone"
@@ -18302,8 +18302,8 @@ msgid "Sky"
 msgstr "スカイ"
 
 #: data/style_parts.json:swatches[mint].unlock.text
-msgid "Upgrade a base to level 3"
-msgstr "基地をレベル3に強化"
+msgid "Upgrade a base to level 5"
+msgstr "基地をレベル5に強化"
 
 #: data/style_parts.json:swatches[hazard].name
 msgid "Hazard yellow"
@@ -18373,17 +18373,13 @@ msgstr "コレクションの小物を12個見つける"
 msgid "Royal blue"
 msgstr "ロイヤルブルー"
 
-#: data/style_parts.json:swatches[royal].unlock.text
-msgid "Finish 5 Requests"
-msgstr "依頼を5件達成する"
-
 #: data/style_parts.json:swatches[lilac].name
 msgid "Lilac"
 msgstr "ライラック"
 
 #: data/style_parts.json:swatches[lilac].unlock.text
-msgid "Finish 15 Requests"
-msgstr "依頼を15件達成する"
+msgid "Finish 25 Requests"
+msgstr "依頼を25件達成する"
 
 #: data/style_parts.json:swatches[gold].name
 msgid "Gold"
@@ -20207,6 +20203,21 @@ msgstr "Tidewellの30%を片づける"
 #: data/chains/tidewell.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewellを30%に"
+
+#~ msgid "Upgrade a base to level 2"
+#~ msgstr "基地をレベル2に強化"
+
+#~ msgid "Finish 3 Requests"
+#~ msgstr "依頼を3件達成する"
+
+#~ msgid "Upgrade a base to level 3"
+#~ msgstr "基地をレベル3に強化"
+
+#~ msgid "Finish 5 Requests"
+#~ msgstr "依頼を5件達成する"
+
+#~ msgid "Finish 15 Requests"
+#~ msgstr "依頼を15件達成する"
 
 #~ msgid "Outpost %d: %s. Bales sell for +%d%% here; robots crossing the pad get a speed charge."
 #~ msgstr "前哨基地 %d：%s。ここではベールが +%d%% で売れる。パッドを通るロボットはスピードがチャージされる。"
