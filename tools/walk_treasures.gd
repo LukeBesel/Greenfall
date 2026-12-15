@@ -6,7 +6,8 @@ extends RefCounted
 ##   1. Landing Yard's treasure (the tin rocket) has a saved spot near the pad, on ground Lumi can
 ##      reach, under the trash: hidden, and nothing to pick up standing on it;
 ##   2. its hex comes clean: it shows; walking up with the move keys brings the glint and the
-##      "Pick up" prompt; E lifts it in, it is kept, the one line says where, it is gone from the ground;
+##      "Pick up" prompt; E lifts it in, it is kept, the one line says where (the Codex, whose
+##      Collection tab lists it), it is gone from the ground;
 ##   3. Pause > Keepsakes (clicks) opens on the Treasures tab with its card;
 ##   4. quit and Continue: still kept, not lying there again, the spot the same;
 ##   5. Sunbaked by the pad then a hop to Garden Row. Its hidden CD lies under the trash. With E the song is
@@ -107,8 +108,28 @@ static func run_dev(p_so: SliceOrbit) -> void:
 	await tree.create_timer(Treasures.LIFT_S + 0.8).timeout
 	_check(Treasures.is_found("tin_rocket"), "E keeps it")
 	_check(not is_instance_valid(n), "it is gone from the ground")
-	var line: String = TranslationServer.translate("Found: %s. Kept in Pause > Keepsakes > Treasures.") % TranslationServer.translate("Tin Rocket")
+	# [fold] The integration snapshot announces a find as new for the Collection, in the Codex
+	# (story/treasures.gd _kept); the HUD puts the player's Codex key in place of {open_codex}.
+	var line: String = TranslationServer.translate("New for your Collection: %s. See it in the Codex ({open_codex}).") % TranslationServer.translate("Tin Rocket")
 	_check(line in _toasts and _toasts.size() <= 2, "one line says where it is kept (%s)" % str(_toasts))
+	var shown: String = Objectives.glyphs(line)
+	_check(not shown.contains("{") and shown.contains("[%s]" % Settings.glyph("open_codex")), "on screen the line names the Codex key ('%s')" % shown)
+	# The Codex the line names (its key, then a click on Collection) lists the tin rocket as found.
+	var cx: CodexScreen = WalkHome.w.get("codex") as CodexScreen
+	await WalkHome._tap("open_codex")
+	await WalkHome._pframes(6)
+	_check(cx != null and cx.is_open, "the Codex key opens the Codex")
+	if cx and cx.is_open:
+		await WalkHome._click(cx._tab_buttons.get("collection") as Button)
+		await WalkHome._pframes(6)
+		var listed: bool = false
+		for b: Node in cx.find_children("*", "Button", true, false):
+			if b.has_meta("exhibit") and str((b.get_meta("exhibit") as Dictionary).get("id", "")) == "tin_rocket":
+				listed = Museum.progress(b.get_meta("exhibit")).x > 0 and (b as Button).is_visible_in_tree()
+		_check(listed, "its Collection tab lists the tin rocket as found")
+		await WalkHome._tap("open_codex")
+		await WalkHome._pframes(6)
+		_check(not cx.is_open, "the Codex key closes it again")
 	_check(_prompt() == "" or not _prompt().contains(TranslationServer.translate("Tin Rocket")), "no prompt is left")
 	_check(tr_.placed.is_empty() or tr_.placed.all(func(x: Dictionary) -> bool: return x["id"] != "tin_rocket"), "the base no longer lists it")
 
@@ -198,6 +219,7 @@ static func run_dev(p_so: SliceOrbit) -> void:
 		return _done()
 	await tree.create_timer(2.0).timeout
 	_check(Tunes.is_found(song), "after Continue the CD stays found")
+	_check((await _entry(str(cd["id"]), 6)).is_empty(), "after Continue the CD is not lying there again")
 	_done()
 
 

@@ -1875,6 +1875,11 @@ func _pick_hex(check_depot: bool = false) -> int:
 			h = -1
 	else:
 		h = -1
+	if h < 0 and _resume_hex != -1:  # [load] the hex the save outlined, laid first
+		var r: int = _resume_pick(f, at)
+		if r == -2:
+			return -1
+		h = r
 	if h < 0:
 		if _hex_ok(fh):
 			h = fh
@@ -1916,6 +1921,29 @@ func _pick_hex(check_depot: bool = false) -> int:
 		_west_scale = _scale_on_return(at, f.hex_size * 6.0)
 		h = int(_west_scale.get("hex", h))
 	return h
+
+
+var _resume_hex: int = -2  # [load] the outlined hex the save holds for this step (-2: not read yet)
+
+
+## [load] After Continue only the ground right round Lumi is laid; the rest is laid a cell at a
+## time as the card looks for a hex. At a far base whose near junk is all too heavy, the hex the
+## card outlined before the save (and its beam) took half a minute to come back. Lay that one
+## first and keep it while it is still one to finish. -2 while it is being laid, else the hex or -1.
+func _resume_pick(f: HexField, at: Vector3) -> int:
+	if _resume_hex == -2:
+		var r: Variant = GameState.flags.get("objective_hex", [])
+		_resume_hex = int(r[1]) if r is Array and (r as Array).size() == 2 and str(r[0]) == str(current().get("id", "")) else -1
+	var hid: int = _resume_hex
+	if hid < 0 or hid >= f.hex_count() or not f.hexes_near(at, 6).has(hid):
+		_resume_hex = -1
+		return -1
+	var mz: Variant = f.get("materialized")
+	if mz is PackedByteArray and (mz as PackedByteArray)[hid] == 0 and f.has_method("materialize_step") \
+			and not bool(f.call("materialize_step", hid, 2500)):
+		return -2
+	_resume_hex = -1
+	return hid if _hex_ok(hid) else -1
 
 
 ## [v9d] How far the cleaning steps look for a hex Lumi can finish when the near rings are clean.
@@ -2038,6 +2066,8 @@ static func nearest_trash_hex(f: HexField, at: Vector3, rings: int, survey: Site
 
 
 func _set_hex(h: int) -> void:
+	if h >= 0 and h != target_hex:  # [load] Continue outlines it again (_resume_pick)
+		GameState.flags["objective_hex"] = [str(current().get("id", "")), h]
 	target_hex = h
 	if not _west_scale.is_empty() and h != _west_scale.hex:
 		_west_scale = {}
