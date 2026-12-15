@@ -627,12 +627,12 @@ func _crash_look(k: float, outbound: bool, land_k: float, cam: SphereCam) -> voi
 		_cues["crash_line_0"] = true
 		Audio.play("groan", 0.7, -9.0, 0.03, "hop")
 		if w is Wren and lines.size() > 0:
-			(w as Wren).speak(tr(str(lines[0])), (w as Wren).stage(), true)
+			(w as Wren).speak_now(tr(str(lines[0])), (w as Wren).stage())
 	if not outbound and not _cues.has("crash_line_1"):
 		_cues["crash_line_1"] = true
 		Audio.play("groan", 0.55, -7.0, 0.03, "hop")
 		if w is Wren and lines.size() > 1:
-			(w as Wren).speak(tr(str(lines[1])), (w as Wren).stage(), true)
+			(w as Wren).speak_now(tr(str(lines[1])), (w as Wren).stage())
 	if cam and ((outbound and k > 0.5) or not outbound) and int(k * 60.0) % 6 == 0:
 		cam.add_trauma(0.05 if outbound else 0.08)
 	_cue("crash_cough", outbound and k >= 0.6, "thunk", 0.6, -10.0)

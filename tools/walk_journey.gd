@@ -40,6 +40,12 @@ static func run_dev(so: SliceOrbit) -> void:
 		if not bool(w.get("building")) and w.get("objectives") != null and so.sites != null and so.sites.purpose != null:
 			break
 		await tree.create_timer(0.5).timeout
+	# [flow] 15 Dec: new games go Bellford -> bridge -> crash (story/crash_rocket.gd); the walk to
+	# Garden Row is kept for saves made on it (Objectives.walk_flow). Play it as such a save.
+	GameState.flags["walk_flow"] = true
+	var ob0: Objectives = w.get("objectives") as Objectives
+	var raw: Array = PlanetSteps.objectives(Economy.read_json(Objectives.PATH).get("objectives", []))
+	ob0.chain = Objectives.flow_chain(raw, true, PlanetSteps.planet())
 	GameState.flags["onboard_brief"] = true
 	GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
 	var tut: Tutorial = w.get("tutorial") as Tutorial

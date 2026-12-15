@@ -251,6 +251,9 @@ static func flow_chain(src: Array, walk: bool, planet_id: String) -> Array:
 		if walk and def.get("walk_flow") is Dictionary:
 			def = def.duplicate(true)
 			def.merge(def["walk_flow"] as Dictionary, true)
+			for k: Variant in def.get("_drop", []):  # fields the walk never had (the launch's desc)
+				def.erase(k)
+			def.erase("_drop")
 			def.erase("crash")
 			def.erase("walk_flow")
 		elif not walk and planet_id != "verdance" and def.has("crash"):

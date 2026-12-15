@@ -639,7 +639,7 @@ msgstr "一起绽放"
 msgid "LIGHT  WATER  LIFE"
 msgstr "光  水  生命"
 
-#: planet/orbit_layers.gd:185 planet/sites/orbit_sites.gd:326 robots/sphere/command_overlay.gd:195
+#: planet/orbit_layers.gd:185 planet/sites/orbit_sites.gd:328 robots/sphere/command_overlay.gd:195
 #: story/treasures.gd:216
 msgid "Base %d"
 msgstr "基地 %d"
@@ -648,23 +648,23 @@ msgstr "基地 %d"
 msgid "Press  {open_globe}  to see how much of the planet is clean"
 msgstr "按  {open_globe}  看看星球有多少已经干净"
 
-#: planet/bellford/bellford.gd:262
+#: planet/bellford/bellford.gd:269
 msgid "Both banks of Bellford are clean. There should be enough parts for a small rocket now."
 msgstr "Bellford 两岸都干净了。现在应该有足够的零件造一枚小火箭了。"
 
-#: planet/bellford/bellford.gd:305
+#: planet/bellford/bellford.gd:312
 msgid "Wend Bridge: clean this side of town first (%d%% of %d%%)"
 msgstr "Wend 桥：先把城这一边清理干净（%d%% / %d%%）"
 
-#: planet/bellford/bellford.gd:306
+#: planet/bellford/bellford.gd:313
 msgid "E   Repair the Wend Bridge  (%s)"
 msgstr "E   修复 Wend 桥  （%s）"
 
-#: planet/bellford/bellford.gd:319
+#: planet/bellford/bellford.gd:326
 msgid "Not enough to repair the bridge yet: %s"
 msgstr "还不够修桥：%s"
 
-#: planet/bellford/bellford.gd:331
+#: planet/bellford/bellford.gd:338
 msgid "The Wend Bridge is open. The east bank of Bellford is in reach."
 msgstr "Wend 桥通了。Bellford 的东岸可以去了。"
 
@@ -874,51 +874,51 @@ msgstr "%d 个基地都立起来了。到火箭那里造推进器吧。"
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
-#: planet/sites/orbit_sites.gd:179
+#: planet/sites/orbit_sites.gd:181
 msgid "The rocket is in flight."
 msgstr "火箭正在飞行。"
 
-#: planet/sites/orbit_sites.gd:209
+#: planet/sites/orbit_sites.gd:211
 msgid "Bases awake: %d of %d"
 msgstr "已醒来的基地：%d / %d"
 
-#: planet/sites/orbit_sites.gd:209 tools/walk_travel.gd:1399
+#: planet/sites/orbit_sites.gd:211 tools/walk_travel.gd:1399
 msgid "Flying costs nothing."
 msgstr "飞行不花钱。"
 
-#: planet/sites/orbit_sites.gd:249
+#: planet/sites/orbit_sites.gd:251
 msgid "Rocket: %s"
 msgstr "火箭：%s"
 
-#: planet/sites/orbit_sites.gd:249
+#: planet/sites/orbit_sites.gd:251
 msgid "E   Patch the rocket  (%s)"
 msgstr "E   修补火箭  （%s）"
 
-#: planet/sites/orbit_sites.gd:251
+#: planet/sites/orbit_sites.gd:253
 msgid "E   Launch the rocket"
 msgstr "E   发射火箭"
 
-#: planet/sites/orbit_sites.gd:252
+#: planet/sites/orbit_sites.gd:254
 msgid "E   Rocket: choose where to fly"
 msgstr "E   火箭：选择飞往哪里"
 
-#: planet/sites/orbit_sites.gd:261
+#: planet/sites/orbit_sites.gd:263
 msgid "The rocket is patched. It will fly low, from town to town."
 msgstr "火箭修补好了。它能低飞，从一个镇到另一个镇。"
 
-#: planet/sites/orbit_sites.gd:305
+#: planet/sites/orbit_sites.gd:307
 msgid "HOME"
 msgstr "家"
 
-#: planet/sites/orbit_sites.gd:305
+#: planet/sites/orbit_sites.gd:307
 msgid "NEXT STOP"
 msgstr "下一站"
 
-#: planet/sites/orbit_sites.gd:307
+#: planet/sites/orbit_sites.gd:309
 msgid "Upgrade the rocket first"
 msgstr "先升级火箭"
 
-#: planet/sites/orbit_sites.gd:325
+#: planet/sites/orbit_sites.gd:327
 msgid "%s site"
 msgstr "%s地点"
 
@@ -2171,91 +2171,91 @@ msgstr "我的引擎坏了。我没法去追你。"
 msgid "Lumi— I will find you— I will find—"
 msgstr "Lumi—我会找到你—我会找—"
 
-#: story/objectives.gd:441
+#: story/objectives.gd:444
 msgid "Reward: %s"
 msgstr "奖励：%s"
 
-#: story/objectives.gd:653
+#: story/objectives.gd:656
 msgid "Clean the hexes round this base."
 msgstr "清理这个基地周围的六角格。"
 
-#: story/objectives.gd:796
+#: story/objectives.gd:799
 msgid "Goal complete  ·  %s"
 msgstr "目标完成  ·  %s"
 
-#: story/objectives.gd:1665
+#: story/objectives.gd:1668
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "打包机装好了。装满胸舱，然后按 [%s] 压一个捆包。"
 
-#: story/objectives.gd:1702 story/objectives.gd:1999 tools/walk_opening.gd:1097
+#: story/objectives.gd:1705 story/objectives.gd:2002 tools/walk_opening.gd:1097
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "你的胸舱满了。按 [%s] 压一个捆包。"
 
-#: story/objectives.gd:1735
+#: story/objectives.gd:1738
 msgid "A robot part is buried nearby. Follow the BURIED PART reading. It beeps when you stand on it."
 msgstr "附近埋着一个机器人零件。跟着“埋藏零件”的读数走。站到它上面时会响。"
 
-#: story/objectives.gd:1737
+#: story/objectives.gd:1740
 msgid "A robot part is buried nearby. Walk toward it. When it beeps, dig."
 msgstr "附近埋着一个机器人零件。朝它走。响了就挖。"
 
-#: story/objectives.gd:2000
+#: story/objectives.gd:2003
 msgid "Your chest is full. Bring it to the bin."
 msgstr "你的胸舱满了。带到垃圾桶去。"
 
-#: story/objectives.gd:2018 story/objectives.gd:2059
+#: story/objectives.gd:2021 story/objectives.gd:2062
 msgid "Too heavy. Buy Lift Strength at the workbench."
 msgstr "太重了。去工作台购买举升力。"
 
-#: story/objectives.gd:2029
+#: story/objectives.gd:2032
 msgid "Your chest is full. %s has a bin too."
 msgstr "你的储物舱满了。%s 也有垃圾箱。"
 
-#: story/objectives.gd:2033
+#: story/objectives.gd:2036
 msgid "Carry your bale on to %s. It has a scale."
 msgstr "把草捆带到 %s。那里有秤。"
 
-#: story/objectives.gd:2037
+#: story/objectives.gd:2040
 msgid "Your chest is full. Follow the beam to this base's bin."
 msgstr "你的储物舱满了。跟着光束去这个基地的垃圾桶。"
 
-#: story/objectives.gd:2037
+#: story/objectives.gd:2040
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "你的胸舱满了。回家吧：垃圾桶就在高高的烟柱下面。"
 
-#: story/objectives.gd:2043 tools/walk_travel.gd:410
+#: story/objectives.gd:2046 tools/walk_travel.gd:410
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "把垃圾块搬到这个基地垃圾桶旁的秤上。"
 
-#: story/objectives.gd:2046
+#: story/objectives.gd:2049
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "把捆包搬回家：秤就在高高的烟柱下面。"
 
-#: story/objectives.gd:2052 ui/settings_panel.gd:873
+#: story/objectives.gd:2055 ui/settings_panel.gd:873
 msgid "Carry your bale to the scale by the bin."
 msgstr "把捆包搬到垃圾桶旁边的秤上。"
 
-#: story/objectives.gd:2065 ui/list_detail.gd:939
+#: story/objectives.gd:2068 ui/list_detail.gd:939
 msgid "Dig up parts, or find them in trash."
 msgstr "挖出零件，或者在垃圾里找。"
 
-#: story/objectives.gd:2074
+#: story/objectives.gd:2077
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "火箭停在发射台上。目的地列表的第一项就是家。"
 
-#: story/objectives.gd:2075
+#: story/objectives.gd:2078
 msgid "Head home: follow the beam to the tall smoke."
 msgstr "回家吧：跟着光柱走到高高的烟柱那里。"
 
-#: story/objectives.gd:2086
+#: story/objectives.gd:2089
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "这里没有东西可捡。走到垃圾更多的地方去。"
 
-#: story/objectives.gd:2173 ui/rocket_picker.gd:153
+#: story/objectives.gd:2176 ui/rocket_picker.gd:153
 msgid "%.1f km"
 msgstr "%.1f 公里"
 
-#: story/objectives.gd:2174
+#: story/objectives.gd:2177
 msgid "%d m"
 msgstr "%d 米"
 
@@ -3671,6 +3671,14 @@ msgstr "设置"
 #: tools/ui_audit_run.gd:375 ui/locker_panel.gd:86 ui/telescope_view.gd:379
 msgid "Close"
 msgstr "关闭"
+
+#: tools/walk_crash.gd:81 data/objectives.json:objectives[hub_fly_2].text data/objectives.json:objectives[hub_fly_2].short
+msgid "Launch the rocket"
+msgstr "发射火箭"
+
+#: tools/walk_crash.gd:136
+msgid "Patch the rocket"
+msgstr ""
 
 #: tools/walk_map.gd:80 ui/hud.gd:531
 msgid "%s  BASE"
@@ -12982,9 +12990,9 @@ msgstr "花园街的发射台还在。有人一直把它扫得干干净净。"
 msgid "From here, home is a short flight. So is everywhere else."
 msgstr "从这里回家，只是一小段飞行。去别处也一样。"
 
-#: data/objectives.json:objectives[hub_fly_2].text data/objectives.json:objectives[hub_fly_2].short
-msgid "Launch the rocket"
-msgstr "发射火箭"
+#: data/objectives.json:objectives[hub_fly_2].desc
+msgid "Up to the Cradle. WREN says the rocket will make it."
+msgstr "飞上 Cradle号。WREN说火箭能到。"
 
 #: data/objectives.json:objectives[hub_fly_2].lines
 msgid "The Cradle is right above us, Lumi. Take us home."

@@ -639,7 +639,7 @@ msgstr "いっしょに咲こう"
 msgid "LIGHT  WATER  LIFE"
 msgstr "光  水  いのち"
 
-#: planet/orbit_layers.gd:185 planet/sites/orbit_sites.gd:326 robots/sphere/command_overlay.gd:195
+#: planet/orbit_layers.gd:185 planet/sites/orbit_sites.gd:328 robots/sphere/command_overlay.gd:195
 #: story/treasures.gd:216
 msgid "Base %d"
 msgstr "基地 %d"
@@ -648,23 +648,23 @@ msgstr "基地 %d"
 msgid "Press  {open_globe}  to see how much of the planet is clean"
 msgstr "{open_globe}  を押すと、星がどれだけきれいか見られるよ"
 
-#: planet/bellford/bellford.gd:262
+#: planet/bellford/bellford.gd:269
 msgid "Both banks of Bellford are clean. There should be enough parts for a small rocket now."
 msgstr "Bellford の両岸がきれいになった。小さなロケットを作れるだけのパーツがあるはずだ。"
 
-#: planet/bellford/bellford.gd:305
+#: planet/bellford/bellford.gd:312
 msgid "Wend Bridge: clean this side of town first (%d%% of %d%%)"
 msgstr "Wend 橋：まず町のこちら側をきれいにしよう（%d%% / %d%%）"
 
-#: planet/bellford/bellford.gd:306
+#: planet/bellford/bellford.gd:313
 msgid "E   Repair the Wend Bridge  (%s)"
 msgstr "E   Wend 橋を直す  （%s）"
 
-#: planet/bellford/bellford.gd:319
+#: planet/bellford/bellford.gd:326
 msgid "Not enough to repair the bridge yet: %s"
 msgstr "橋を直すにはまだ足りない：%s"
 
-#: planet/bellford/bellford.gd:331
+#: planet/bellford/bellford.gd:338
 msgid "The Wend Bridge is open. The east bank of Bellford is in reach."
 msgstr "Wend 橋が開いた。Bellford の東岸に行けるようになった。"
 
@@ -874,51 +874,51 @@ msgstr "%d つの基地がそろった。ロケットでドライブを建造し
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
-#: planet/sites/orbit_sites.gd:179
+#: planet/sites/orbit_sites.gd:181
 msgid "The rocket is in flight."
 msgstr "ロケットは飛行中。"
 
-#: planet/sites/orbit_sites.gd:209
+#: planet/sites/orbit_sites.gd:211
 msgid "Bases awake: %d of %d"
 msgstr "目を覚ました基地：%d / %d"
 
-#: planet/sites/orbit_sites.gd:209 tools/walk_travel.gd:1399
+#: planet/sites/orbit_sites.gd:211 tools/walk_travel.gd:1399
 msgid "Flying costs nothing."
 msgstr "飛ぶのにお金はかからない。"
 
-#: planet/sites/orbit_sites.gd:249
+#: planet/sites/orbit_sites.gd:251
 msgid "Rocket: %s"
 msgstr "ロケット：%s"
 
-#: planet/sites/orbit_sites.gd:249
+#: planet/sites/orbit_sites.gd:251
 msgid "E   Patch the rocket  (%s)"
 msgstr "E   ロケットを継ぎはぎする  （%s）"
 
-#: planet/sites/orbit_sites.gd:251
+#: planet/sites/orbit_sites.gd:253
 msgid "E   Launch the rocket"
 msgstr "E   ロケットを打ち上げる"
 
-#: planet/sites/orbit_sites.gd:252
+#: planet/sites/orbit_sites.gd:254
 msgid "E   Rocket: choose where to fly"
 msgstr "E   ロケット：行き先を選ぶ"
 
-#: planet/sites/orbit_sites.gd:261
+#: planet/sites/orbit_sites.gd:263
 msgid "The rocket is patched. It will fly low, from town to town."
 msgstr "ロケットを継ぎはぎした。低くなら、町から町へ飛べる。"
 
-#: planet/sites/orbit_sites.gd:305
+#: planet/sites/orbit_sites.gd:307
 msgid "HOME"
 msgstr "ホーム"
 
-#: planet/sites/orbit_sites.gd:305
+#: planet/sites/orbit_sites.gd:307
 msgid "NEXT STOP"
 msgstr "次の目的地"
 
-#: planet/sites/orbit_sites.gd:307
+#: planet/sites/orbit_sites.gd:309
 msgid "Upgrade the rocket first"
 msgstr "先にロケットを強化"
 
-#: planet/sites/orbit_sites.gd:325
+#: planet/sites/orbit_sites.gd:327
 msgid "%s site"
 msgstr "%sの地点"
 
@@ -2171,91 +2171,91 @@ msgstr "エンジンがやられた。追いかけられない。"
 msgid "Lumi— I will find you— I will find—"
 msgstr "Lumi— 必ず見つける— 必ず見つ—"
 
-#: story/objectives.gd:441
+#: story/objectives.gd:444
 msgid "Reward: %s"
 msgstr "報酬：%s"
 
-#: story/objectives.gd:653
+#: story/objectives.gd:656
 msgid "Clean the hexes round this base."
 msgstr "この基地のまわりのヘックスを きれいにしよう。"
 
-#: story/objectives.gd:796
+#: story/objectives.gd:799
 msgid "Goal complete  ·  %s"
 msgstr "目標達成  ·  %s"
 
-#: story/objectives.gd:1665
+#: story/objectives.gd:1668
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "ベーラーを取り付けた。胸をいっぱいにして、[%s] を押してベールを作ろう。"
 
-#: story/objectives.gd:1702 story/objectives.gd:1999 tools/walk_opening.gd:1097
+#: story/objectives.gd:1705 story/objectives.gd:2002 tools/walk_opening.gd:1097
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "胸がいっぱい。[%s] を押してベールを作ろう。"
 
-#: story/objectives.gd:1735
+#: story/objectives.gd:1738
 msgid "A robot part is buried nearby. Follow the BURIED PART reading. It beeps when you stand on it."
 msgstr "近くにロボットのパーツが埋まっている。「埋もれたパーツ」の表示を追おう。真上に立つとピッと鳴るよ。"
 
-#: story/objectives.gd:1737
+#: story/objectives.gd:1740
 msgid "A robot part is buried nearby. Walk toward it. When it beeps, dig."
 msgstr "近くにロボットのパーツが埋まっている。そっちへ歩こう。ピッと鳴ったら掘ろう。"
 
-#: story/objectives.gd:2000
+#: story/objectives.gd:2003
 msgid "Your chest is full. Bring it to the bin."
 msgstr "胸がいっぱい。ゴミ箱へ運ぼう。"
 
-#: story/objectives.gd:2018 story/objectives.gd:2059
+#: story/objectives.gd:2021 story/objectives.gd:2062
 msgid "Too heavy. Buy Lift Strength at the workbench."
 msgstr "重すぎる。作業台でリフト力を買おう。"
 
-#: story/objectives.gd:2029
+#: story/objectives.gd:2032
 msgid "Your chest is full. %s has a bin too."
 msgstr "チェストがいっぱいです。%s にもゴミ箱があります。"
 
-#: story/objectives.gd:2033
+#: story/objectives.gd:2036
 msgid "Carry your bale on to %s. It has a scale."
 msgstr "ベールを %s まで運ぼう。はかりがあります。"
 
-#: story/objectives.gd:2037
+#: story/objectives.gd:2040
 msgid "Your chest is full. Follow the beam to this base's bin."
 msgstr "むねのタンクがいっぱい。ビームをたどって、この基地のゴミ箱へ。"
 
-#: story/objectives.gd:2037
+#: story/objectives.gd:2040
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "胸がいっぱい。おうちへ帰ろう。ゴミ箱は高い煙の下だよ。"
 
-#: story/objectives.gd:2043 tools/walk_travel.gd:410
+#: story/objectives.gd:2046 tools/walk_travel.gd:410
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "ゴミのかたまりを、この基地のゴミ箱の横のはかりへ運ぼう。"
 
-#: story/objectives.gd:2046
+#: story/objectives.gd:2049
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "ベールをおうちへ運ぼう。はかりは高い煙の下だよ。"
 
-#: story/objectives.gd:2052 ui/settings_panel.gd:873
+#: story/objectives.gd:2055 ui/settings_panel.gd:873
 msgid "Carry your bale to the scale by the bin."
 msgstr "ベールをゴミ箱のそばのはかりへ運ぼう。"
 
-#: story/objectives.gd:2065 ui/list_detail.gd:939
+#: story/objectives.gd:2068 ui/list_detail.gd:939
 msgid "Dig up parts, or find them in trash."
 msgstr "パーツを掘り出すか、ゴミの中から見つけよう。"
 
-#: story/objectives.gd:2074
+#: story/objectives.gd:2077
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "ロケットは発着場で待っている。リストの一番上がホームだ。"
 
-#: story/objectives.gd:2075
+#: story/objectives.gd:2078
 msgid "Head home: follow the beam to the tall smoke."
 msgstr "おうちへ帰ろう。光の柱を追って高い煙のところへ。"
 
-#: story/objectives.gd:2086
+#: story/objectives.gd:2089
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "ここには拾うものがない。もっとゴミのあるところへ歩こう。"
 
-#: story/objectives.gd:2173 ui/rocket_picker.gd:153
+#: story/objectives.gd:2176 ui/rocket_picker.gd:153
 msgid "%.1f km"
 msgstr "%.1f km"
 
-#: story/objectives.gd:2174
+#: story/objectives.gd:2177
 msgid "%d m"
 msgstr "%d m"
 
@@ -3671,6 +3671,14 @@ msgstr "設定"
 #: tools/ui_audit_run.gd:375 ui/locker_panel.gd:86 ui/telescope_view.gd:379
 msgid "Close"
 msgstr "閉じる"
+
+#: tools/walk_crash.gd:81 data/objectives.json:objectives[hub_fly_2].text data/objectives.json:objectives[hub_fly_2].short
+msgid "Launch the rocket"
+msgstr "ロケットを打ち上げよう"
+
+#: tools/walk_crash.gd:136
+msgid "Patch the rocket"
+msgstr ""
 
 #: tools/walk_map.gd:80 ui/hud.gd:531
 msgid "%s  BASE"
@@ -12982,9 +12990,9 @@ msgstr "ガーデン通りにはまだ発射台があります。誰かがずっ
 msgid "From here, home is a short flight. So is everywhere else."
 msgstr "ここからなら、家までひとっ飛びです。ほかのどこへでも。"
 
-#: data/objectives.json:objectives[hub_fly_2].text data/objectives.json:objectives[hub_fly_2].short
-msgid "Launch the rocket"
-msgstr "ロケットを打ち上げよう"
+#: data/objectives.json:objectives[hub_fly_2].desc
+msgid "Up to the Cradle. WREN says the rocket will make it."
+msgstr "Cradle号まで上がります。WRENはロケットが届くと言っています。"
 
 #: data/objectives.json:objectives[hub_fly_2].lines
 msgid "The Cradle is right above us, Lumi. Take us home."

@@ -639,7 +639,7 @@ msgstr "GEMEINSAM ERBLÜHEN"
 msgid "LIGHT  WATER  LIFE"
 msgstr "LICHT  WASSER  LEBEN"
 
-#: planet/orbit_layers.gd:185 planet/sites/orbit_sites.gd:326 robots/sphere/command_overlay.gd:195
+#: planet/orbit_layers.gd:185 planet/sites/orbit_sites.gd:328 robots/sphere/command_overlay.gd:195
 #: story/treasures.gd:216
 msgid "Base %d"
 msgstr "Basis %d"
@@ -648,23 +648,23 @@ msgstr "Basis %d"
 msgid "Press  {open_globe}  to see how much of the planet is clean"
 msgstr "Drück  {open_globe}  und sieh, wie viel vom Planeten sauber ist"
 
-#: planet/bellford/bellford.gd:262
+#: planet/bellford/bellford.gd:269
 msgid "Both banks of Bellford are clean. There should be enough parts for a small rocket now."
 msgstr "Beide Ufer von Bellford sind sauber. Jetzt sollten genug Teile für eine kleine Rakete da sein."
 
-#: planet/bellford/bellford.gd:305
+#: planet/bellford/bellford.gd:312
 msgid "Wend Bridge: clean this side of town first (%d%% of %d%%)"
 msgstr "Wend-Brücke: Mach erst diese Seite der Stadt sauber (%d%% von %d%%)"
 
-#: planet/bellford/bellford.gd:306
+#: planet/bellford/bellford.gd:313
 msgid "E   Repair the Wend Bridge  (%s)"
 msgstr "E   Repariere die Wend-Brücke  (%s)"
 
-#: planet/bellford/bellford.gd:319
+#: planet/bellford/bellford.gd:326
 msgid "Not enough to repair the bridge yet: %s"
 msgstr "Noch nicht genug für die Brücke: %s"
 
-#: planet/bellford/bellford.gd:331
+#: planet/bellford/bellford.gd:338
 msgid "The Wend Bridge is open. The east bank of Bellford is in reach."
 msgstr "Die Wend-Brücke ist offen. Das Ostufer von Bellford ist erreichbar."
 
@@ -875,51 +875,51 @@ msgstr "Alle %d Basen stehen. Bau den Antrieb an der Rakete."
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
-#: planet/sites/orbit_sites.gd:179
+#: planet/sites/orbit_sites.gd:181
 msgid "The rocket is in flight."
 msgstr "Die Rakete ist unterwegs."
 
-#: planet/sites/orbit_sites.gd:209
+#: planet/sites/orbit_sites.gd:211
 msgid "Bases awake: %d of %d"
 msgstr "Wache Basen: %d von %d"
 
-#: planet/sites/orbit_sites.gd:209 tools/walk_travel.gd:1399
+#: planet/sites/orbit_sites.gd:211 tools/walk_travel.gd:1399
 msgid "Flying costs nothing."
 msgstr "Fliegen kostet nichts."
 
-#: planet/sites/orbit_sites.gd:249
+#: planet/sites/orbit_sites.gd:251
 msgid "Rocket: %s"
 msgstr "Rakete: %s"
 
-#: planet/sites/orbit_sites.gd:249
+#: planet/sites/orbit_sites.gd:251
 msgid "E   Patch the rocket  (%s)"
 msgstr "E   Flick die Rakete  (%s)"
 
-#: planet/sites/orbit_sites.gd:251
+#: planet/sites/orbit_sites.gd:253
 msgid "E   Launch the rocket"
 msgstr "E   Starte die Rakete"
 
-#: planet/sites/orbit_sites.gd:252
+#: planet/sites/orbit_sites.gd:254
 msgid "E   Rocket: choose where to fly"
 msgstr "E   Rakete: Flugziel wählen"
 
-#: planet/sites/orbit_sites.gd:261
+#: planet/sites/orbit_sites.gd:263
 msgid "The rocket is patched. It will fly low, from town to town."
 msgstr "Die Rakete ist geflickt. Sie fliegt tief, von Stadt zu Stadt."
 
-#: planet/sites/orbit_sites.gd:305
+#: planet/sites/orbit_sites.gd:307
 msgid "HOME"
 msgstr "ZUHAUSE"
 
-#: planet/sites/orbit_sites.gd:305
+#: planet/sites/orbit_sites.gd:307
 msgid "NEXT STOP"
 msgstr "NÄCHSTER HALT"
 
-#: planet/sites/orbit_sites.gd:307
+#: planet/sites/orbit_sites.gd:309
 msgid "Upgrade the rocket first"
 msgstr "Erst die Rakete aufrüsten"
 
-#: planet/sites/orbit_sites.gd:325
+#: planet/sites/orbit_sites.gd:327
 msgid "%s site"
 msgstr "Ort: %s"
 
@@ -2177,91 +2177,91 @@ msgstr "Meine Triebwerke sind aus. Ich kann dir nicht folgen."
 msgid "Lumi— I will find you— I will find—"
 msgstr "Lumi— ich finde dich— ich finde—"
 
-#: story/objectives.gd:441
+#: story/objectives.gd:444
 msgid "Reward: %s"
 msgstr "Belohnung: %s"
 
-#: story/objectives.gd:653
+#: story/objectives.gd:656
 msgid "Clean the hexes round this base."
 msgstr "Mach die Hexfelder rund um diese Basis sauber."
 
-#: story/objectives.gd:796
+#: story/objectives.gd:799
 msgid "Goal complete  ·  %s"
 msgstr "Ziel erreicht  ·  %s"
 
-#: story/objectives.gd:1665
+#: story/objectives.gd:1668
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "Ballenpresse eingebaut. Füll dein Brustfach, dann drück [%s] für einen Ballen."
 
-#: story/objectives.gd:1702 story/objectives.gd:1999 tools/walk_opening.gd:1097
+#: story/objectives.gd:1705 story/objectives.gd:2002 tools/walk_opening.gd:1097
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "Dein Brustfach ist voll. Drück [%s] für einen Ballen."
 
-#: story/objectives.gd:1735
+#: story/objectives.gd:1738
 msgid "A robot part is buried nearby. Follow the BURIED PART reading. It beeps when you stand on it."
 msgstr "In der Nähe ist ein Roboterteil vergraben. Folge der Anzeige VERGRABENES TEIL. Es piept, wenn du darauf stehst."
 
-#: story/objectives.gd:1737
+#: story/objectives.gd:1740
 msgid "A robot part is buried nearby. Walk toward it. When it beeps, dig."
 msgstr "In der Nähe ist ein Roboterteil vergraben. Geh darauf zu. Wenn es piept, grab."
 
-#: story/objectives.gd:2000
+#: story/objectives.gd:2003
 msgid "Your chest is full. Bring it to the bin."
 msgstr "Dein Brustfach ist voll. Bring es zur Tonne."
 
-#: story/objectives.gd:2018 story/objectives.gd:2059
+#: story/objectives.gd:2021 story/objectives.gd:2062
 msgid "Too heavy. Buy Lift Strength at the workbench."
 msgstr "Zu schwer. Kauf Hebekraft an der Werkbank."
 
-#: story/objectives.gd:2029
+#: story/objectives.gd:2032
 msgid "Your chest is full. %s has a bin too."
 msgstr "Dein Laderaum ist voll. %s hat auch einen Müllcontainer."
 
-#: story/objectives.gd:2033
+#: story/objectives.gd:2036
 msgid "Carry your bale on to %s. It has a scale."
 msgstr "Trag deinen Ballen weiter nach %s. Dort gibt es eine Waage."
 
-#: story/objectives.gd:2037
+#: story/objectives.gd:2040
 msgid "Your chest is full. Follow the beam to this base's bin."
 msgstr "Dein Fach ist voll. Folge dem Strahl zur Tonne dieser Basis."
 
-#: story/objectives.gd:2037
+#: story/objectives.gd:2040
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "Dein Brustfach ist voll. Ab nach Hause: Die Tonne steht unter der hohen Rauchsäule."
 
-#: story/objectives.gd:2043 tools/walk_travel.gd:410
+#: story/objectives.gd:2046 tools/walk_travel.gd:410
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "Trag deinen Ballen zur Waage an der Tonne dieser Basis."
 
-#: story/objectives.gd:2046
+#: story/objectives.gd:2049
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "Trag deinen Ballen nach Hause: Die Waage steht unter der hohen Rauchsäule."
 
-#: story/objectives.gd:2052 ui/settings_panel.gd:873
+#: story/objectives.gd:2055 ui/settings_panel.gd:873
 msgid "Carry your bale to the scale by the bin."
 msgstr "Trag deinen Ballen zur Waage neben der Tonne."
 
-#: story/objectives.gd:2065 ui/list_detail.gd:939
+#: story/objectives.gd:2068 ui/list_detail.gd:939
 msgid "Dig up parts, or find them in trash."
 msgstr "Grab Teile aus oder finde sie im Müll."
 
-#: story/objectives.gd:2074
+#: story/objectives.gd:2077
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "Die Rakete wartet auf dem Startplatz. Zuhause steht ganz oben auf ihrer Liste."
 
-#: story/objectives.gd:2075
+#: story/objectives.gd:2078
 msgid "Head home: follow the beam to the tall smoke."
 msgstr "Ab nach Hause: Folge dem Lichtstrahl zur hohen Rauchsäule."
 
-#: story/objectives.gd:2086
+#: story/objectives.gd:2089
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "Hier gibt es nichts aufzuheben. Lauf dorthin, wo mehr Müll liegt."
 
-#: story/objectives.gd:2173 ui/rocket_picker.gd:153
+#: story/objectives.gd:2176 ui/rocket_picker.gd:153
 msgid "%.1f km"
 msgstr "%.1f km"
 
-#: story/objectives.gd:2174
+#: story/objectives.gd:2177
 msgid "%d m"
 msgstr "%d m"
 
@@ -3691,6 +3691,14 @@ msgstr "Einstellungen"
 #: tools/ui_audit_run.gd:375 ui/locker_panel.gd:86 ui/telescope_view.gd:379
 msgid "Close"
 msgstr "Schließen"
+
+#: tools/walk_crash.gd:81 data/objectives.json:objectives[hub_fly_2].text data/objectives.json:objectives[hub_fly_2].short
+msgid "Launch the rocket"
+msgstr "Starte die Rakete"
+
+#: tools/walk_crash.gd:136
+msgid "Patch the rocket"
+msgstr ""
 
 #: tools/walk_map.gd:80 ui/hud.gd:531
 msgid "%s  BASE"
@@ -13007,9 +13015,9 @@ msgstr "Die Gartenzeile hat noch ihre Startrampe. Jemand hat sie immer gefegt."
 msgid "From here, home is a short flight. So is everywhere else."
 msgstr "Von hier ist dein Zuhause nur einen kurzen Flug entfernt. Alles andere auch."
 
-#: data/objectives.json:objectives[hub_fly_2].text data/objectives.json:objectives[hub_fly_2].short
-msgid "Launch the rocket"
-msgstr "Starte die Rakete"
+#: data/objectives.json:objectives[hub_fly_2].desc
+msgid "Up to the Cradle. WREN says the rocket will make it."
+msgstr "Hinauf zur Cradle. WREN sagt, die Rakete schafft es."
 
 #: data/objectives.json:objectives[hub_fly_2].lines
 msgid "The Cradle is right above us, Lumi. Take us home."

@@ -237,6 +237,7 @@
       "id": "hub_fly_2",
       "text": "Launch the rocket",
       "short": "Launch the rocket",
+      "desc": "Up to the Cradle. WREN says the rocket will make it.",
       "type": "stat",
       "key": "hubs_seen",
       "target": 1,
@@ -246,6 +247,7 @@
       ],
       "crash": 2,
       "walk_flow": {
+        "_drop": ["desc"],
         "text": "Walk to Garden Row",
         "short": "Walk to Garden Row",
         "walk_to": 2,
