@@ -157,6 +157,10 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 - GF-148 · `test_fauna.gd` `test_sightings_and_queued_notices_wait_for_the_whole_opening` holds "New sighting" and other notices until the film ends; `walk_opening` PASS on 15 Dec.
 - GF-151 · One message line: toasts, rewards and hints share the subtitle bar's queue with reading time and pacing (`ui/subtitles.gd`); the dock steps aside while a line shows. `tools/clarity_log.gd` faults two screen messages at once (`lines`, `HUD.messages_shown`): a 45-minute autoplay on 15 Dec found none on screen (floating in-world "+122" text over the thing it is about is counted as world feedback). `test_subtitles.gd` 12, `test_subtitle_place.gd` 10 pass.
 - GF-152 · The bar sits at the bottom with a soft or solid backing (Accessibility > Subtitle backing); the letter scramble is gone and only [REDACTED] spans glitch (`test_subtitles.gd` `test_glitch_spans_stay_balanced_and_marked`, steady under Reduced motion).
+- GF-157 · The workbench lists are ui/list_detail.gd: a click or the d-pad selects a row and fills the detail panel; only the amber price button buys (`--walk-machines`: a row click buys nothing, Enter twice fast buys one level; PASS 15 Dec on PR 141). `test_bench_tiers.gd` `test_upgrade_rows_keep_a_fixed_order_whatever_you_can_pay`, `test_buying_keeps_the_row_in_place`.
+- GF-158 · Tabs are Upgrades and Build, then Research and Requests from workbench tiers (data/workbench.json); robots are the Bot Bay's own screen. A shut tab shows a lock, can't be pressed and its tooltip says what opens it: `test_bench_tiers.gd` `test_shut_tabs_show_a_lock_and_do_not_open` (PR 141).
+- GF-159 · Price tags and the detail's cost row show the currency icon and whole numbers, amber when you can pay, soft red with what is missing when you can't (`BenchKit.CostRow`, ListDetail need_text; `test_contrast.gd`). No Trade tab: "trade" is only an old alias (UpgradesScreen.TAB_ALIASES). PR 141.
+- GF-161 · `test_interface_items.gd` `test_title_has_no_credits_button`; title_walk checks a first launch shows one PLAY and no New Game, and with a profile CONTINUE, NEW PROFILE and PROFILES (PASS 15 Dec on PR 141).
 - GF-160 · `test_interface_items.gd` `test_pause_has_no_save_button_and_quit_saves`: no Save button, Quit saves first, Photo mode, Codex and Keepsakes stay.
 - GF-162 · `test_interface_items.gd` `test_settings_simple_and_high_by_default`: Settings opens on the simple page with no header and High quality on a first run. Quality changes apply from the one row on that page.
 - GF-163 · `--menu --ui-audit` on 15 Dec: every title screen and Settings tab at all sizes, scales and languages, plus the pad pass, 0 issues. In game, `--ui-audit` play, hud, event, card and prompts: 0 issues.
@@ -485,16 +489,16 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 
 #### Machine screens (workbench, Bot Bay, Locker and the rest)
 
-- [ ] [GF-155](reference/lucas_dec11.txt#L198) Clean, simple and in our own un-AI look, small and futuristic, not full screen.
-- [ ] [GF-156](reference/lucas_dec11.txt#L199) Upgrade screens as simple as his reference: a plain one-line list (icon, name, level pips, price, "?" for locked rows) and one detail panel with a big Install button. 3-4 tabs at most.
-- [ ] [GF-157](reference/lucas_dec11.txt#L200) Clicking an upgrade shows its details; only the price button buys. Upgrades stay in a fixed order.
-- [ ] [GF-158](reference/lucas_dec11.txt#L201) Tabs: Upgrades (everything with tiers) and Build (one-time buildings). Tabs unlock by upgrading the workbench itself. Locked tabs show a lock and can't be opened.
-- [ ] [GF-159](reference/lucas_dec11.txt#L202) It's very clear what you can and can't afford. Currency icons look cool. No Trade tab.
+- [ ] [GF-155](reference/lucas_dec11.txt#L198) Clean, simple and in our own un-AI look, small and futuristic, not full screen. _(15 Dec, PR 141: machine screens float at about 80% of the screen in the HUD's smoky glass + cyan look Lucas chose; his sign-off on the look is still open)_
+- [ ] [GF-156](reference/lucas_dec11.txt#L199) Upgrade screens as simple as his reference: a plain one-line list (icon, name, level pips, price, "?" for locked rows) and one detail panel with a big Install button. 3-4 tabs at most. _(15 Dec, PR 141: one-line rows with name, pips and price and one detail panel with a big amber button, 4 tabs; still open: locked rows show a lock and keep their name, not "?")_
+- [x] [GF-157](reference/lucas_dec11.txt#L200) Clicking an upgrade shows its details; only the price button buys. Upgrades stay in a fixed order.
+- [x] [GF-158](reference/lucas_dec11.txt#L201) Tabs: Upgrades (everything with tiers) and Build (one-time buildings). Tabs unlock by upgrading the workbench itself. Locked tabs show a lock and can't be opened.
+- [x] [GF-159](reference/lucas_dec11.txt#L202) It's very clear what you can and can't afford. Currency icons look cool. No Trade tab.
 
 #### Menus and settings
 
 - [x] [GF-160](reference/lucas_dec11.txt#L204) No Save button in pause: saving is automatic, and Quit saves and returns to the title. Fewer buttons, but Photo mode, Codex and Keepsakes stay.
-- [ ] [GF-161](reference/lucas_dec11.txt#L205) No Credits button. No New Game button when there are profiles.
+- [x] [GF-161](reference/lucas_dec11.txt#L205) No Credits button. No New Game button when there are profiles.
 - [x] [GF-162](reference/lucas_dec11.txt#L206) Simplified settings, no "Basic" header, a fast quality change, High by default.
 - [x] [GF-163](reference/lucas_dec11.txt#L207) Menu text always fits its buttons on any screen size (like his MacBook).
 - [ ] [GF-160](reference/lucas_dec11.txt#L204) No Save button in pause: saving is automatic, and Quit saves and returns to the title. Fewer buttons, but Photo mode, Codex and Keepsakes stay.
