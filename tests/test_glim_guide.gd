@@ -207,6 +207,7 @@ func test_wake_up_has_a_distinct_speaker_and_one_chirp_then_lights_the_way() -> 
 	assert_false(bar.is_busy("wren"))
 	assert_eq(bar._tag.text, tr("Juno"))
 	assert_string_contains(bar.current_text(), "Lumi")
+	assert_string_contains(bar.current_text(), Tunes.receiver_control())
 	assert_eq(Subtitles.beeps_for("glim", true), 1)
 	assert_eq(Subtitles.beeps_for("glim", false), 0)
 	assert_eq(card.guide_target(), card.target.pos)
@@ -1865,7 +1866,7 @@ func test_first_cd_waits_for_speech_then_shows_the_live_replay_controls() -> voi
 	world.wren._process(0.3)
 	assert_eq(world.wren.queued(), 0)
 	Glim.set_found()
-	assert_true(Tunes.first_cd_text("sunbaked").ends_with("\nPause > Juno settings"))
+	assert_true(Tunes.first_cd_text("sunbaked").ends_with("\nPause > Juno"))
 	Settings.last_input_pad = old_pad
 
 

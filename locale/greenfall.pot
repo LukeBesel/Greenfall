@@ -126,7 +126,7 @@ msgstr ""
 msgid "Codex"
 msgstr ""
 
-#: autoload/Settings.gd:20 systems/tunes.gd:748 ui/fabricator_panel.gd:305
+#: autoload/Settings.gd:20 systems/tunes.gd:743 ui/fabricator_panel.gd:305
 msgid "Pause"
 msgstr ""
 
@@ -3969,7 +3969,7 @@ msgstr ""
 msgid "Press %s to play it anywhere."
 msgstr ""
 
-#: systems/tunes.gd:463 systems/tunes.gd:743
+#: systems/tunes.gd:463 systems/tunes.gd:749
 msgid "New CD: %s by %s"
 msgstr ""
 
@@ -3985,24 +3985,30 @@ msgstr ""
 msgid "by %s, from %s"
 msgstr ""
 
-#: systems/tunes.gd:745
-msgid "New CD found – playing now!"
+#: systems/tunes.gd:742 systems/glim/glim.gd:23 ui/bench_lists.gd:11
+#: ui/glim_bench.gd:13 ui/locker_panel.gd:230 ui/pause_menu.gd:258
+#: ui/tunes_picker.gd:326
+msgid "Juno"
 msgstr ""
 
-#: systems/tunes.gd:745
-msgid "%s by %s"
-msgstr ""
-
-#: systems/tunes.gd:747 ui/glim_panel.gd:67 ui/pause_menu.gd:258
-msgid "Juno settings"
-msgstr ""
-
-#: systems/tunes.gd:747 ui/key_names.gd:15
+#: systems/tunes.gd:742 ui/key_names.gd:15
 msgid "Radio"
 msgstr ""
 
-#: systems/tunes.gd:749
-msgid "Replay anywhere with %s. Juno’s Music upgrade carries other CDs."
+#: systems/tunes.gd:751
+msgid "New CD found – playing now!"
+msgstr ""
+
+#: systems/tunes.gd:751
+msgid "%s by %s"
+msgstr ""
+
+#: systems/tunes.gd:752
+msgid "A song from before the disaster! Juno can play your CDs."
+msgstr ""
+
+#: systems/tunes.gd:752
+msgid "Replay or switch songs"
 msgstr ""
 
 #: systems/camp/bot_bay.gd:94 ui/hud.gd:899
@@ -4157,11 +4163,6 @@ msgstr ""
 msgid "Scan %d times with Juno"
 msgstr ""
 
-#: systems/glim/glim.gd:23 ui/bench_lists.gd:11 ui/glim_bench.gd:13
-#: ui/locker_panel.gd:230 ui/tunes_picker.gd:326
-msgid "Juno"
-msgstr ""
-
 #: systems/glim/glim.gd:23
 msgid "Find the small lantern robot in the trash"
 msgstr ""
@@ -4174,24 +4175,20 @@ msgstr ""
 msgid "Something in the trash blinks at you. This is Juno, a small lantern robot. He lights the way at night."
 msgstr ""
 
-#: systems/glim/glim_director.gd:306
-msgid "Tap %s: Juno shows the trash you missed. Hold %s: his upgrades."
-msgstr ""
-
-#: systems/glim/glim_director.gd:442
+#: systems/glim/glim_director.gd:441
 msgid "Nothing left here."
 msgstr ""
 
-#: systems/glim/glim_director.gd:444
+#: systems/glim/glim_director.gd:443
 msgid "Only big pieces left"
 msgstr ""
 
-#: systems/glim/glim_director.gd:515
+#: systems/glim/glim_director.gd:514
 msgid "Juno is still scanning. Try again in a moment."
 msgstr ""
 
 #: systems/glim/glim_guide.gd:105
-msgid "Lumi! I held on all the way down. Follow my light!"
+msgid "Lumi! Follow my light. For music, open %s."
 msgstr ""
 
 #: systems/glim/glim_guide.gd:122
@@ -5958,6 +5955,10 @@ msgstr ""
 msgid "lantern robot"
 msgstr ""
 
+#: ui/glim_panel.gd:67 data/glim.json:tracks[music].name
+msgid "Music"
+msgstr ""
+
 #: ui/glim_panel.gd:73 ui/globe_view.gd:1208
 msgid "%s  close"
 msgstr ""
@@ -7511,6 +7512,10 @@ msgstr ""
 
 #: ui/scratched_cd_ui.gd:214
 msgid "Your CD case is full (%d)."
+msgstr ""
+
+#: ui/scratched_cd_ui.gd:215
+msgid "Juno: I can play this just once. Listen now?"
 msgstr ""
 
 #: ui/scratched_cd_ui.gd:215 ui/tunes_picker.gd:459 ui/tunes_picker.gd:535
@@ -12611,10 +12616,6 @@ msgstr ""
 
 #: data/glim.json:tracks[magnet].desc
 msgid "Small pieces slide toward Lumi."
-msgstr ""
-
-#: data/glim.json:tracks[music].name
-msgid "Music"
 msgstr ""
 
 #: data/glim.json:tracks[music].desc

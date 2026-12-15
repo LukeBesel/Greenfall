@@ -361,7 +361,9 @@ func test_pickup_panel_displays_the_disc_and_focuses_the_choice_that_keeps_it() 
 	var panel := ScratchedCdUI.new()
 	add_child_autofree(panel)
 	CdFinds.pending()[KEY] = {"hex": 4, "scratched": true}
+	Glim.set_found()
 	panel.ask(ID)
+	assert_string_contains(panel._ask_text.text, "just once")
 	await get_tree().process_frame
 	await get_tree().process_frame
 	assert_true(panel._keep.has_focus())
@@ -384,6 +386,7 @@ func test_pickup_panel_displays_the_disc_and_focuses_the_choice_that_keeps_it() 
 	await get_tree().process_frame
 	assert_true(panel._leave.has_focus())
 	assert_true(panel._play.disabled)
+	assert_eq(panel._ask_text.text, "A scratched CD breaks after one play.")
 	assert_true(panel._keep.disabled)
 	assert_false(panel._keep.visible)
 	assert_false(panel._case_hint.text.is_empty())

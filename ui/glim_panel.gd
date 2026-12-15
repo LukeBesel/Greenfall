@@ -64,7 +64,7 @@ func _ready() -> void:
 	var foot := HBoxContainer.new()
 	vb.add_child(foot)
 	_gear = Button.new()
-	_gear.text = tr("Juno settings")
+	_gear.text = tr("Music")
 	_gear.pressed.connect(_open_settings)
 	_gear.custom_minimum_size = Vector2(160, 39)
 	foot.add_child(_gear)

@@ -102,7 +102,7 @@ func _on_hire(hub: int, role: String, fleet: SphereFleet, yard: int, wanted: Str
 func next_cue(ob: Objectives) -> Dictionary:
 	var said: Dictionary = GameState.flags.get("glim_guide", {})
 	if GameState.flags.get("glim_hello", false) and not said.has("hello"):
-		return {"id": "hello", "text": tr("Lumi! I held on all the way down. Follow my light!")}
+		return {"id": "hello", "text": tr("Lumi! Follow my light. For music, open %s.") % Tunes.receiver_control()}
 	var d := ob.current()
 	if d.is_empty() or (not d.has("_ending") and ob.value_of(d) >= ob.target_of(d)):
 		return {}

@@ -737,16 +737,19 @@ static func first_cd_playing(id: String, deck: Node = director()) -> bool:
 		and not deck.paused and not deck.listening_paused and deck.on_air()
 
 
-## Pause's radio button becomes Juno settings once the companion is built.
+static func receiver_control() -> String:
+	if Settings.last_input_pad:
+		var item := TranslationServer.translate("Juno") if glim_built() else TranslationServer.translate("Radio")
+		return TranslationServer.translate("Pause") + " > " + item
+	return Settings.glyph("open_radio")
+
+
 static func first_cd_text(id: String, deck: Node = director()) -> String:
 	var credits := [TranslationServer.translate(title(id)), TranslationServer.translate(artist_name(id))]
 	var heading := TranslationServer.translate("New CD: %s by %s") % credits
 	if first_cd_playing(id, deck):
 		heading = TranslationServer.translate("New CD found – playing now!") + "\n" + TranslationServer.translate("%s by %s") % credits
-	if Settings.last_input_pad:
-		var item := TranslationServer.translate("Juno settings") if glim_built() else TranslationServer.translate("Radio")
-		return heading + "\n" + TranslationServer.translate("Pause") + " > " + item
-	return heading + "\n" + TranslationServer.translate("Replay anywhere with %s. Juno’s Music upgrade carries other CDs.") % Settings.glyph("open_radio")
+	return heading + "\n" + TranslationServer.translate("A song from before the disaster! Juno can play your CDs.") + "\n" + TranslationServer.translate("Replay or switch songs") + ("\n" if Settings.last_input_pad else "  ") + receiver_control()
 
 
 ## A save made before the first-CD rule: one that has been played (a clean hex, or the songs it

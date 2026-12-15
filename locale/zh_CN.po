@@ -127,7 +127,7 @@ msgstr "透镜视图"
 msgid "Codex"
 msgstr "图鉴"
 
-#: autoload/Settings.gd:20 systems/tunes.gd:748 ui/fabricator_panel.gd:305
+#: autoload/Settings.gd:20 systems/tunes.gd:743 ui/fabricator_panel.gd:305
 msgid "Pause"
 msgstr "暂停"
 
@@ -3960,7 +3960,7 @@ msgstr "在CD播放器旁按 %s。给 Juno 升级“音乐”后，在哪儿都�
 msgid "Press %s to play it anywhere."
 msgstr "按 %s，随时随地听这首歌。"
 
-#: systems/tunes.gd:463 systems/tunes.gd:743
+#: systems/tunes.gd:463 systems/tunes.gd:749
 msgid "New CD: %s by %s"
 msgstr "新CD：%s，演奏：%s"
 
@@ -3976,25 +3976,31 @@ msgstr "演奏：%s"
 msgid "by %s, from %s"
 msgstr "演奏：%s，来自%s"
 
-#: systems/tunes.gd:745
-msgid "New CD found – playing now!"
-msgstr "发现新 CD，正在播放！"
+#: systems/tunes.gd:742 systems/glim/glim.gd:23 ui/bench_lists.gd:11
+#: ui/glim_bench.gd:13 ui/locker_panel.gd:230 ui/pause_menu.gd:258
+#: ui/tunes_picker.gd:326
+msgid "Juno"
+msgstr "Juno"
 
-#: systems/tunes.gd:745
-msgid "%s by %s"
-msgstr "%s（%s）"
-
-#: systems/tunes.gd:747 ui/glim_panel.gd:67 ui/pause_menu.gd:258
-msgid "Juno settings"
-msgstr "Juno设置"
-
-#: systems/tunes.gd:747 ui/key_names.gd:15
+#: systems/tunes.gd:742 ui/key_names.gd:15
 msgid "Radio"
 msgstr "收音机"
 
-#: systems/tunes.gd:749
-msgid "Replay anywhere with %s. Juno’s Music upgrade carries other CDs."
-msgstr "按 %s 随时随地重听。升级“音乐”后，Juno 还能带上其他CD。"
+#: systems/tunes.gd:751
+msgid "New CD found – playing now!"
+msgstr "发现新 CD，正在播放！"
+
+#: systems/tunes.gd:751
+msgid "%s by %s"
+msgstr "%s（%s）"
+
+#: systems/tunes.gd:752
+msgid "A song from before the disaster! Juno can play your CDs."
+msgstr "这是灾难前的歌！Juno能播放你的光盘。"
+
+#: systems/tunes.gd:752
+msgid "Replay or switch songs"
+msgstr "重播或切歌"
 
 #: systems/camp/bot_bay.gd:94 ui/hud.gd:899
 msgid "E   open the Bot Bay"
@@ -4148,11 +4154,6 @@ msgstr "清理 %d 个六角格"
 msgid "Scan %d times with Juno"
 msgstr "用 Juno 扫描 %d 次"
 
-#: systems/glim/glim.gd:23 ui/bench_lists.gd:11 ui/glim_bench.gd:13
-#: ui/locker_panel.gd:230 ui/tunes_picker.gd:326
-msgid "Juno"
-msgstr "Juno"
-
 #: systems/glim/glim.gd:23
 msgid "Find the small lantern robot in the trash"
 msgstr "在垃圾里找到那个小灯笼机器人"
@@ -4165,25 +4166,21 @@ msgstr "你身旁的垃圾里，一个小灯笼机器人醒了。这是 Juno。�
 msgid "Something in the trash blinks at you. This is Juno, a small lantern robot. He lights the way at night."
 msgstr "垃圾里有什么在朝你眨眼。这是 Juno，一个小灯笼机器人。夜里他会为你照路。"
 
-#: systems/glim/glim_director.gd:306
-msgid "Tap %s: Juno shows the trash you missed. Hold %s: his upgrades."
-msgstr "轻按 %s：Juno 会指出你漏掉的垃圾。长按 %s：他的升级。"
-
-#: systems/glim/glim_director.gd:442
+#: systems/glim/glim_director.gd:441
 msgid "Nothing left here."
 msgstr "这里没有剩下的了。"
 
-#: systems/glim/glim_director.gd:444
+#: systems/glim/glim_director.gd:443
 msgid "Only big pieces left"
 msgstr "只剩大件了"
 
-#: systems/glim/glim_director.gd:515
+#: systems/glim/glim_director.gd:514
 msgid "Juno is still scanning. Try again in a moment."
 msgstr "Juno 还在扫描。稍后再试。"
 
 #: systems/glim/glim_guide.gd:105
-msgid "Lumi! I held on all the way down. Follow my light!"
-msgstr "Lumi！我一路抓紧，没掉下来。跟着我的光走吧！"
+msgid "Lumi! Follow my light. For music, open %s."
+msgstr "Lumi！跟着我的光走。想听音乐就打开 %s。"
 
 #: systems/glim/glim_guide.gd:122
 msgid "I'll lead you to the scale. Bring that bale!"
@@ -5948,6 +5945,10 @@ msgstr "JUNO"
 msgid "lantern robot"
 msgstr "灯笼机器人"
 
+#: ui/glim_panel.gd:67 data/glim.json:tracks[music].name
+msgid "Music"
+msgstr "音乐"
+
 #: ui/glim_panel.gd:73 ui/globe_view.gd:1208
 msgid "%s  close"
 msgstr "%s  关闭"
@@ -7509,6 +7510,10 @@ msgstr "在%s找到完好的CD就能永久保留。"
 #: ui/scratched_cd_ui.gd:214
 msgid "Your CD case is full (%d)."
 msgstr "你的CD盒满了（%d）。"
+
+#: ui/scratched_cd_ui.gd:215
+msgid "Juno: I can play this just once. Listen now?"
+msgstr "Juno：我只能播放一次。现在听吗？"
 
 #: ui/scratched_cd_ui.gd:215 ui/tunes_picker.gd:459 ui/tunes_picker.gd:535
 msgid "A scratched CD breaks after one play."
@@ -12689,10 +12694,6 @@ msgstr "小小牵引"
 #: data/glim.json:tracks[magnet].desc
 msgid "Small pieces slide toward Lumi."
 msgstr "小块垃圾会滑向 Lumi。"
-
-#: data/glim.json:tracks[music].name
-msgid "Music"
-msgstr "音乐"
 
 #: data/glim.json:tracks[music].desc
 msgid "Play your collected CDs anywhere. Juno dances to the beat."
@@ -19690,6 +19691,21 @@ msgstr "清理Tidewell的 30%"
 #: data/chains/tidewell.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewell达 30%"
+
+#~ msgid "Replay anywhere"
+#~ msgstr "随时随地重听"
+
+#~ msgid "Juno settings"
+#~ msgstr "Juno设置"
+
+#~ msgid "Replay anywhere with %s. Juno’s Music upgrade carries other CDs."
+#~ msgstr "按 %s 随时随地重听。升级“音乐”后，Juno 还能带上其他CD。"
+
+#~ msgid "Tap %s: Juno shows the trash you missed. Hold %s: his upgrades."
+#~ msgstr "轻按 %s：Juno 会指出你漏掉的垃圾。长按 %s：他的升级。"
+
+#~ msgid "Lumi! I held on all the way down. Follow my light!"
+#~ msgstr "Lumi！我一路抓紧，没掉下来。跟着我的光走吧！"
 
 #~ msgid "Hat initial"
 #~ msgstr "帽子上的首字母"

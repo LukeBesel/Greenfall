@@ -346,7 +346,7 @@ func _reveal_card() -> void:
 	root.modulate.a = 0.0
 	var tw: Tween = layer.create_tween()
 	tw.tween_property(root, "modulate:a", 1.0, 0.3)
-	tw.tween_interval(6.0)
+	tw.tween_interval(8.0)
 	tw.tween_property(root, "modulate:a", 0.0, 0.8)
 	tw.tween_callback(layer.queue_free)
 

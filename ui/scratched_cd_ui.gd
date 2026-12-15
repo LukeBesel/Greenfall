@@ -212,7 +212,7 @@ func ask(id: String) -> void:
 	var d := Tunes.director()
 	var busy := d != null and bool(d.call("scratch_busy"))
 	_case_hint.text = tr("Your CD case is full (%d).") % Tunes.case_size() if full else ""
-	_ask_text.text = tr("A scratched CD breaks after one play.")
+	_ask_text.text = tr("Juno: I can play this just once. Listen now?") if Tunes.glim_built() and not busy and not Tunes.scratch_muted() else tr("A scratched CD breaks after one play.")
 	_ask_hint.text = tr("Leave it here and come back later.") if full else hint_text(id)
 	_play.accessibility_description = ask_text(id)
 	_play.disabled = Tunes.scratch_muted() or busy

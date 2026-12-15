@@ -127,7 +127,7 @@ msgstr "Linsenansicht"
 msgid "Codex"
 msgstr "Kodex"
 
-#: autoload/Settings.gd:20 systems/tunes.gd:748 ui/fabricator_panel.gd:305
+#: autoload/Settings.gd:20 systems/tunes.gd:743 ui/fabricator_panel.gd:305
 msgid "Pause"
 msgstr "Pause"
 
@@ -3983,7 +3983,7 @@ msgstr "Drücke %s am CD-Player. Mit Junos Musik-Upgrade kannst du überall Musi
 msgid "Press %s to play it anywhere."
 msgstr "Drücke %s, um den Titel überall abzuspielen."
 
-#: systems/tunes.gd:463 systems/tunes.gd:743
+#: systems/tunes.gd:463 systems/tunes.gd:749
 msgid "New CD: %s by %s"
 msgstr "Neue CD: %s von %s"
 
@@ -3999,25 +3999,31 @@ msgstr "von %s"
 msgid "by %s, from %s"
 msgstr "von %s, aus %s"
 
-#: systems/tunes.gd:745
-msgid "New CD found – playing now!"
-msgstr "Neue CD gefunden – läuft jetzt!"
+#: systems/tunes.gd:742 systems/glim/glim.gd:23 ui/bench_lists.gd:11
+#: ui/glim_bench.gd:13 ui/locker_panel.gd:230 ui/pause_menu.gd:258
+#: ui/tunes_picker.gd:326
+msgid "Juno"
+msgstr "Juno"
 
-#: systems/tunes.gd:745
-msgid "%s by %s"
-msgstr "%s von %s"
-
-#: systems/tunes.gd:747 ui/glim_panel.gd:67 ui/pause_menu.gd:258
-msgid "Juno settings"
-msgstr "Juno-Einstellungen"
-
-#: systems/tunes.gd:747 ui/key_names.gd:15
+#: systems/tunes.gd:742 ui/key_names.gd:15
 msgid "Radio"
 msgstr "Radio"
 
-#: systems/tunes.gd:749
-msgid "Replay anywhere with %s. Juno’s Music upgrade carries other CDs."
-msgstr "Mit %s überall wieder abspielen. Mit dem Musik-Upgrade trägt Juno weitere CDs."
+#: systems/tunes.gd:751
+msgid "New CD found – playing now!"
+msgstr "Neue CD gefunden – läuft jetzt!"
+
+#: systems/tunes.gd:751
+msgid "%s by %s"
+msgstr "%s von %s"
+
+#: systems/tunes.gd:752
+msgid "A song from before the disaster! Juno can play your CDs."
+msgstr "Ein Lied von vor der Katastrophe! Juno kann deine CDs abspielen."
+
+#: systems/tunes.gd:752
+msgid "Replay or switch songs"
+msgstr "Nochmal hören oder Titel wechseln"
 
 #: systems/camp/bot_bay.gd:94 ui/hud.gd:899
 msgid "E   open the Bot Bay"
@@ -4171,11 +4177,6 @@ msgstr "Räum %d Hexfelder"
 msgid "Scan %d times with Juno"
 msgstr "Scanne %d Mal mit Juno"
 
-#: systems/glim/glim.gd:23 ui/bench_lists.gd:11 ui/glim_bench.gd:13
-#: ui/locker_panel.gd:230 ui/tunes_picker.gd:326
-msgid "Juno"
-msgstr "Juno"
-
 #: systems/glim/glim.gd:23
 msgid "Find the small lantern robot in the trash"
 msgstr "Finde den kleinen Laternenroboter im Müll"
@@ -4188,25 +4189,21 @@ msgstr "Ein kleiner Laternenroboter wacht neben dir im Müll auf. Das ist Juno. 
 msgid "Something in the trash blinks at you. This is Juno, a small lantern robot. He lights the way at night."
 msgstr "Etwas im Müll blinkt dich an. Das ist Juno, ein kleiner Laternenroboter. Er leuchtet dir nachts den Weg."
 
-#: systems/glim/glim_director.gd:306
-msgid "Tap %s: Juno shows the trash you missed. Hold %s: his upgrades."
-msgstr "Tippe %s: Juno zeigt den Müll, den du übersehen hast. Halte %s: seine Upgrades."
-
-#: systems/glim/glim_director.gd:442
+#: systems/glim/glim_director.gd:441
 msgid "Nothing left here."
 msgstr "Hier ist nichts mehr."
 
-#: systems/glim/glim_director.gd:444
+#: systems/glim/glim_director.gd:443
 msgid "Only big pieces left"
 msgstr "Nur noch große Teile übrig"
 
-#: systems/glim/glim_director.gd:515
+#: systems/glim/glim_director.gd:514
 msgid "Juno is still scanning. Try again in a moment."
 msgstr "Juno scannt noch. Versuch es gleich noch mal."
 
 #: systems/glim/glim_guide.gd:105
-msgid "Lumi! I held on all the way down. Follow my light!"
-msgstr "Lumi! Ich hab mich den ganzen Sturz über festgehalten. Folge meinem Licht!"
+msgid "Lumi! Follow my light. For music, open %s."
+msgstr "Lumi! Folge meinem Licht. Musik findest du über %s."
 
 #: systems/glim/glim_guide.gd:122
 msgid "I'll lead you to the scale. Bring that bale!"
@@ -5975,6 +5972,10 @@ msgstr "JUNO"
 msgid "lantern robot"
 msgstr "Laternenroboter"
 
+#: ui/glim_panel.gd:67 data/glim.json:tracks[music].name
+msgid "Music"
+msgstr "Musik"
+
 #: ui/glim_panel.gd:73 ui/globe_view.gd:1208
 msgid "%s  close"
 msgstr "%s  schließen"
@@ -7537,6 +7538,10 @@ msgstr "Finde die heile CD auf %s, um das Lied zu behalten."
 #: ui/scratched_cd_ui.gd:214
 msgid "Your CD case is full (%d)."
 msgstr "Deine CD-Hülle ist voll (%d)."
+
+#: ui/scratched_cd_ui.gd:215
+msgid "Juno: I can play this just once. Listen now?"
+msgstr "Juno: Das geht nur einmal. Jetzt anhören?"
 
 #: ui/scratched_cd_ui.gd:215 ui/tunes_picker.gd:459 ui/tunes_picker.gd:535
 msgid "A scratched CD breaks after one play."
@@ -12717,10 +12722,6 @@ msgstr "Ordnungszug"
 #: data/glim.json:tracks[magnet].desc
 msgid "Small pieces slide toward Lumi."
 msgstr "Kleine Stücke rutschen zu Lumi."
-
-#: data/glim.json:tracks[music].name
-msgid "Music"
-msgstr "Musik"
 
 #: data/glim.json:tracks[music].desc
 msgid "Play your collected CDs anywhere. Juno dances to the beat."
@@ -19718,6 +19719,21 @@ msgstr "Räum 30% von Tidewell auf"
 #: data/chains/tidewell.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewell auf 30%"
+
+#~ msgid "Replay anywhere"
+#~ msgstr "Überall erneut abspielen"
+
+#~ msgid "Juno settings"
+#~ msgstr "Juno-Einstellungen"
+
+#~ msgid "Replay anywhere with %s. Juno’s Music upgrade carries other CDs."
+#~ msgstr "Mit %s überall wieder abspielen. Mit dem Musik-Upgrade trägt Juno weitere CDs."
+
+#~ msgid "Tap %s: Juno shows the trash you missed. Hold %s: his upgrades."
+#~ msgstr "Tippe %s: Juno zeigt den Müll, den du übersehen hast. Halte %s: seine Upgrades."
+
+#~ msgid "Lumi! I held on all the way down. Follow my light!"
+#~ msgstr "Lumi! Ich hab mich den ganzen Sturz über festgehalten. Folge meinem Licht!"
 
 #~ msgid "Hat initial"
 #~ msgstr "Initiale auf dem Hut"

@@ -3,7 +3,7 @@
 **Game-wide rule for every contributor.** Treat each [playthrough example](ROADMAP.md#mac-playthrough-notes--december-13) as a test case for a wider problem. Find every place the same behavior occurs, fix the shared cause where possible and verify the example plus a different case. Apply this to every feature, screen, input method, base and planet where relevant. Start on Verdance. Record coverage, exceptions and remaining checks in the [handoff](HANDOFF.md#how-to-verify-a-shared-fix).
 
 Development resumed after the Mac walkthrough. The current source is on
-[LukeBesel/Greenfall · codex/planet-one](https://github.com/LukeBesel/Greenfall/tree/codex/planet-one).
+The private update [3a9f190f](https://github.com/LukeBesel/Greenfall/commit/3a9f190ff877c00119516365d2b7a5033949ebc7) includes the revised west bank and persistent goal hints. ZIP integrity, patch reconstruction and Linux release headless Verdance boot passed. Native Mac loading and controller play remain unverified.
 The verified private patch [b3b816c8](https://github.com/LukeBesel/Greenfall/commit/b3b816c830f2550338f2e5074148f93d4d1be367) predates the site reach and Mac loading budget changes.
 It includes the navigation, loading, settings, crew art and music changes below.
 Apply it to the **original eac1c823** app. Keep the resulting copy separate and back up saves before testing. The [Dec 9 notes](HANDOFF_2026-12-09.md)
@@ -95,6 +95,8 @@ The automated Verdance departure run repaired the bridge after 22 tiles and fini
 Only a fresh Verdance landing sets wend_local_route. Continue retains the original promise including existing repairs. The seed 4471 route now asks for 100 home-bank blocks with 10-block progress segments, then nine east blocks in groups of three. Smaller banks scale down. The bridge prompt, task, repair check and crew priorities all read west_needed(). The normal west quota is already covered on crossing, avoiding another trip.
 
 113 headless tests passed across Bellford, crews, outposts, guidance and departure. The scripted run bought Lift II after 30, repaired at 100 and paid for Mk V after 226.4 or 234.1 simulated minutes from the opening fixture clock. Both used the same 15% minimum. The second run used crew-only income on the final stretch. These are simulated minutes, not wall time. Test whether the new lead-up is engaging, whether more optional upgrades are needed and whether terrain limits reach on other seeds. The previous Mac patch 060869b5 includes persistent guidance but predates this gate.
+
+**After 3a9f190f · Juno and CDs.** On the first disc, teach its origin and the replay and track controls. Pause shows Radio until Juno joins, then Juno. Repair and world finds use the queued introduction with the live shortcut. Damaged pickups warn before playback and keep the safe default. The Locker owns cosmetics. Eight GUT scripts passed 159 tests and 4,949 assertions. Check small Mac screens, remapping during discovery and a real controller before signing off.
 
 ## How to verify a shared fix
 

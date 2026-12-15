@@ -255,7 +255,7 @@ func open_menu() -> void:
 	var rb: Button = _menu.find_child("RadioBtn", true, false) as Button  # [v10snd]
 	if rb:
 		rb.visible = Tunes.radio_open() or Tunes.glim_built()
-		rb.text = PromptGlyph.shortcut(tr("Juno settings")+"  [%s]" if Tunes.glim_built() else tr("Radio  [%s]"), TunesPicker.ACTION)
+		rb.text = PromptGlyph.shortcut(tr("Juno")+"  [%s]" if Tunes.glim_built() else tr("Radio  [%s]"), TunesPicker.ACTION)
 	var kb: Button = _menu.find_child("KeepsakesBtn", true, false) as Button  # [v6screens]
 	if kb:
 		kb.visible = not ExtrasPanel.open_tabs().is_empty()
