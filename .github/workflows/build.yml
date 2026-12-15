@@ -57,7 +57,11 @@ jobs:
           for f in screenshots/check_exit_*.log; do
             grep -q -E "FAIL|SCRIPT ERROR" "$f" || continue
             echo "::group::$f"
-            grep -v -E "^(WARNING|ERROR): .*(leaked|still in use)" "$f" | tail -n 250
+            grep -v -E "^(WARNING|ERROR): .*(leaked|still in use)" "$f" > /tmp/check.log
+            echo "--- each FAIL with the 40 lines before it"
+            grep -n -B40 -E " FAIL |SCRIPT ERROR" /tmp/check.log | head -n 400
+            echo "--- the last 120 lines"
+            tail -n 120 /tmp/check.log
             echo "::endgroup::"
           done
       - uses: actions/upload-artifact@v4
