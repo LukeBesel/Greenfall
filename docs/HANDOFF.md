@@ -104,6 +104,8 @@ Only a fresh Verdance landing sets wend_local_route. Continue retains the origin
 
 **Codex onboarding after 2b6674bc.** One new non-landmark find from live scans teaches the book with keyboard or Pause > Codex. Leave catch-up quiet. Preserve the pending entry across reload and explicit tab opens. Focus the named entry on a normal visit. GUT achievements, subtitles and overlay_keys passed 33 tests and 902 assertions including a headless Verdance glass discovery, open and close actions, assignment continuity and movement re-enable. Six localization checks passed. The separate one_planet suite still has two retired story checks pending. Check native pad focus and the timing of first cleanup against spoken guidance.
 
+**Movement and camera after 8355bcdc.** Clear pending mouse and controller turns, yaw prediction and duplicate gesture state at control handoff. Window and app focus loss or suspension release held actions even when paused. Return settles captured motion. GUT input_feel, input_glyphs, camera_bot, sphere_lens and overlay_keys passed 53 tests and 1,024 assertions. Native Mac check remains open. Hold W while orbiting the bench, switch apps with a menu open, release W outside, then return and close the menu. Verify no drift, stored turn or lost next click with smoothing both on and off. Check quick turns during uninterrupted play separately.
+
 ## How to verify a shared fix
 
 For each item, identify the affected family, trace the shared implementation and check for separate paths. Preserve intentional differences. Examples of coverage include

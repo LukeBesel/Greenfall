@@ -113,3 +113,54 @@ func test_focus_back_does_not_swing_the_camera_or_lose_a_click() -> void:
 	assert_gt(int(r["dropped"]), 0)
 	assert_true(bool(r["click_kept"]), "the click is kept")
 	assert_gt(int(r["cam_after"]), 0, "and the mouse looks again after settle_s")
+
+
+func test_look_motion_belongs_to_one_view_and_one_window() -> void:
+	var cam := SphereCam.new()
+	autofree(cam)
+	cam._look_pending = Vector2.ONE
+	cam.view = "follow"
+	cam.input_enabled = true
+	assert_eq(cam._look_pending, Vector2.ONE, "ordinary updates keep real input")
+	for change: String in ["menu", "command", "lens", "window", "app", "pause"]:
+		cam._look_pending = Vector2.ONE
+		cam._look_v = Vector2.ONE
+		cam._yaw_acc = 0.25
+		cam._yaw_rate = 4.0
+		cam._gesture_twice(Vector2.ONE)
+		match change:
+			"menu":
+				cam.input_enabled = false
+				cam.input_enabled = true
+			"command": cam.view = "command"
+			"lens": cam.lens_view = true
+			"window": cam.notification(Node.NOTIFICATION_WM_WINDOW_FOCUS_OUT)
+			"app": cam.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+			"pause": cam.notification(Node.NOTIFICATION_APPLICATION_PAUSED)
+		assert_eq(cam._look_pending, Vector2.ZERO, change)
+		assert_eq(cam._look_v, Vector2.ZERO, change)
+		assert_eq(cam._yaw_acc, 0.0, change)
+		assert_eq(cam._yaw_rate, 0.0, change)
+		assert_false(cam._gesture_twice(Vector2.ONE), change)
+		cam.view = "follow"
+		cam.lens_view = false
+
+
+func test_paused_window_focus_changes_clear_held_actions_and_settle_on_return() -> void:
+	var guard := InputGuard.instance()
+	var paused := get_tree().paused
+	get_tree().paused = true
+	for pair: Array in [[Node.NOTIFICATION_WM_WINDOW_FOCUS_OUT, Node.NOTIFICATION_WM_WINDOW_FOCUS_IN],
+			[Node.NOTIFICATION_APPLICATION_PAUSED, Node.NOTIFICATION_APPLICATION_RESUMED]]:
+		var epoch := InputGuard.focus_epoch
+		Input.action_press("move_forward")
+		Input.action_press("look_right")
+		guard.notification(pair[0])
+		assert_gt(InputGuard.focus_epoch, epoch)
+		assert_false(Input.is_action_pressed("move_forward"))
+		assert_false(Input.is_action_pressed("look_right"))
+		guard._settle_frames = 0
+		guard._settle_until_ms = 0
+		guard.notification(pair[1])
+		assert_true(guard.settling())
+	get_tree().paused = paused

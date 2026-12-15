@@ -35,11 +35,21 @@ var surface: SphereSurface
 var frame := Basis()
 var view: String = "follow":
 	set(v):
+		if view != v:
+			_clear_look()
 		view = v
-var input_enabled: bool = true
+var input_enabled: bool = true:
+	set(v):
+		if not v:
+			_clear_look()
+		input_enabled = v
 ## [orbE] First-person lens view (the flat CameraRig's, for LensOverlay): the eye at Lumi's lens,
 ## looking along the camera frame, level on the local up.
-var lens_view: bool = false
+var lens_view: bool = false:
+	set(v):
+		if lens_view != v:
+			_clear_look()
+		lens_view = v
 var _near0: float = -1.0
 var pitch: float = -0.34
 var distance: float = 8.6
@@ -238,6 +248,21 @@ func snap() -> void:
 	_auto_rate = 0.0
 	_follow_w = 0.0
 	update_camera(0.0)
+
+
+## Motion belongs to the view that received it. A paused menu may open
+## and close without a single camera tick in between.
+func _clear_look() -> void:
+	_yaw_acc = 0.0
+	_yaw_rate = 0.0
+	_gesture_frame = -1
+	_look_pending = Vector2.ZERO
+	_look_v = Vector2.ZERO
+
+
+func _notification(what: int) -> void:
+	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED]:
+		_clear_look()
 
 
 func _unhandled_input(event: InputEvent) -> void:
