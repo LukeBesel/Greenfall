@@ -251,6 +251,13 @@ static func local_gain(paid: float) -> float:
 	return have_units(paid)
 
 
+## [GF-154] "+12 cubes" for a cubes payment that was just credited: exactly what the HUD wallet
+## gained (whole units, the HUD's number format, the planet's money), including a whole unit
+## completed by fractional credit from an earlier payment. Call it right after the credit.
+static func gain_text(paid: float) -> String:
+	return L10nFmt.amount(CUBES, local_gain(paid), true)
+
+
 ## Group whole units for a purchase decision. The corner and list badges
 ## keep their compact format. Avoid int conversion on astronomical totals.
 static func exact_text(v: float) -> String:

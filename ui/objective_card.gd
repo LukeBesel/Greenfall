@@ -759,13 +759,14 @@ func _on_completed(_i: int) -> void:
 		return
 	_busy = true
 	_title.add_theme_color_override("font_color", UITheme.GREEN)
-	_count.text = (tr("PERFECT BALE  %s") % ("+%d" % bonus)) if bonus > 0 else tr("DONE")
+	# [GF-154] The bonus names its money ("+40 cubes"), as the HUD wallet counts it.
+	_count.text = (tr("PERFECT BALE  %s") % Currencies.local_amount(bonus, "", true)) if bonus > 0 else tr("DONE")
 	if first_paid or bonus > 0:
 		# Put the payment in the existing picture slot for this flash.
 		_pic.set_kind(Currencies.local_icon())
 	if first_paid:
 		set_title(tr("First hex clean!"))
-		_count.text = "+%s %s" % [Settings.fmt(paid), Currencies.local_unit()]
+		_count.text = Currencies.local_amount(paid.to_float(), "", true)  # [GF-154] "+1 cube" / "+21 cubes"
 	# The last action already landed. Keep the green title, progress
 	# flash and reward together without telling Lumi to do it again.
 	_key_chip.visible = false
@@ -1005,7 +1006,7 @@ class CostChip extends HBoxContainer:
 	## exact gap only when the compact numbers hide it.
 	static func amount_line(have: float, price: float) -> String:
 		var held := Currencies.have_text(minf(have, price))
-		var due := Settings.fmt(BigNum.from_float(price))
+		var due := Settings.fmt(BigNum.from_float(Currencies.price_units(price)))  # [GF-153] rounded up, as the bench lists it
 		if held == due and have < price:
 			var gap := Currencies.price_units(price) - Currencies.have_units(have)
 			if gap > 0.0:

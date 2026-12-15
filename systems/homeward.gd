@@ -913,7 +913,7 @@ static func _pay_drive(tier: int, cost: Dictionary) -> bool:
 static func cost_text(cost: Dictionary) -> String:
 	var bits: Array[String] = []
 	for k: String in cost:
-		bits.append(L10nFmt.amount(k, float(cost[k]), false))
+		bits.append(Currencies.amount_text(k, float(cost[k])))  # [GF-153] rounded up like the bench and the card
 	return "  ".join(bits)
 
 
