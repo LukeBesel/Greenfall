@@ -785,7 +785,7 @@ msgstr "E   在这里建造火箭（%s）"
 msgid "The rocket needs %s."
 msgstr "火箭需要 %s。"
 
-#: planet/sites/far_yard.gd:666 systems/camp/locker_cabinet.gd:45 tools/ui_audit_run.gd:240
+#: planet/sites/far_yard.gd:666 systems/camp/locker_cabinet.gd:52 tools/ui_audit_run.gd:240
 msgid "E   open locker"
 msgstr "E   打开储物柜"
 
@@ -1883,23 +1883,27 @@ msgstr "走到发射台上的火箭旁，按 [%s] 选择要飞去的地方。"
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "能量电池充能中：%s。火箭升级能让它们充得更快。"
 
-#: scenes/slice_orbit.gd:518 ui/objective_card.gd:801
+#: scenes/slice_orbit.gd:503
+msgid "Found %s paint! Try it at the Locker by the workbench."
+msgstr "找到了%s涂料！去工作台旁的衣柜试试吧。"
+
+#: scenes/slice_orbit.gd:525 ui/objective_card.gd:801
 msgid "Milestone: %d hexes clean!"
 msgstr "里程碑：%d 个六角格已清理！"
 
-#: scenes/slice_orbit.gd:598 systems/camp/camp.gd:210 tools/orbit_roundtrip.gd:569
+#: scenes/slice_orbit.gd:605 systems/camp/camp.gd:210 tools/orbit_roundtrip.gd:569
 msgid "E   Fix the workbench"
 msgstr "E   修理工作台"
 
-#: scenes/slice_orbit.gd:598 systems/camp/camp.gd:211 ui/hud.gd:924
+#: scenes/slice_orbit.gd:605 systems/camp/camp.gd:211 ui/hud.gd:924
 msgid "E   Open the workbench"
 msgstr "E   打开工作台"
 
-#: scenes/slice_orbit.gd:1207
+#: scenes/slice_orbit.gd:1215
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "升级需要工作台。回基地去吧。"
 
-#: scenes/slice_orbit.gd:1307 systems/camp/camp.gd:256
+#: scenes/slice_orbit.gd:1315 systems/camp/camp.gd:256
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "工作台修好了！在它旁边按 %s 购买升级。"
 
@@ -4079,6 +4083,10 @@ msgstr "博物馆"
 msgid "A hall with a plinth for everything Lumi found, for whoever comes next."
 msgstr "一座大厅，为卢米找到的每件东西都设了展台，留给后来的人。"
 
+#: systems/camp/locker_cabinet.gd:85 ui/locker_panel.gd:74
+msgid "LOCKER"
+msgstr "储物柜"
+
 #: systems/camp/yard_builds.gd:96
 msgid "Repair the workbench first."
 msgstr "先修好工作台。"
@@ -4463,8 +4471,8 @@ msgstr "加入队列"
 
 #: tools/audit_fabricator.gd:240 tools/title_walk.gd:95 tools/title_walk.gd:104
 #: tools/walk_opening_drive.gd:1028 tools/walk_pad_title.gd:115 ui/bench_lists.gd:430
-#: ui/fabricator_panel.gd:456 ui/lumi_builder.gd:198 ui/profile_picker.gd:274
-#: ui/profile_picker.gd:291 ui/settings_panel.gd:216
+#: ui/fabricator_panel.gd:456 ui/lumi_builder.gd:198 ui/profile_picker.gd:259
+#: ui/profile_picker.gd:303 ui/profile_picker.gd:320 ui/settings_panel.gd:216
 msgid "Cancel"
 msgstr "取消"
 
@@ -4550,21 +4558,21 @@ msgstr "重命名"
 
 #: tools/title_walk.gd:90 tools/title_walk.gd:92 tools/title_walk.gd:97
 #: tools/title_walk.gd:98 tools/walk_pad_title.gd:107 tools/walk_pad_title.gd:122
-#: tools/walk_pad_title.gd:125 ui/profile_picker.gd:122 ui/profile_picker.gd:255
+#: tools/walk_pad_title.gd:125 ui/profile_picker.gd:122 ui/profile_picker.gd:284
 msgid "Delete"
 msgstr "删除"
 
 #: tools/title_walk.gd:100 ui/main_menu.gd:404 ui/profile_picker.gd:114
-#: ui/tunes_picker.gd:558
+#: ui/profile_picker.gd:259 ui/tunes_picker.gd:558
 msgid "Play"
 msgstr "开始游戏"
 
-#: tools/title_walk.gd:107 ui/profile_picker.gd:234
+#: tools/title_walk.gd:107 ui/profile_picker.gd:231
 msgid "Erase and start"
 msgstr "删除并开始"
 
 #: tools/title_walk.gd:173 tools/walk_pad_title.gd:78 ui/main_menu.gd:422
-#: ui/main_menu.gd:830 ui/pause_menu.gd:135
+#: ui/main_menu.gd:829 ui/pause_menu.gd:135
 msgid "Settings"
 msgstr "设置"
 
@@ -5645,7 +5653,7 @@ msgstr "用垃圾，用心制作"
 msgid "Code, procedural meshes, synthesized music and sound, and writing are original to Greenfall."
 msgstr "代码、程序化网格、合成音乐和音效以及文字均为 Greenfall 原创。"
 
-#: ui/credits_roll.gd:148 ui/main_menu.gd:885
+#: ui/credits_roll.gd:148 ui/main_menu.gd:884
 msgid "Music by Lucas"
 msgstr "音乐：Lucas"
 
@@ -6436,7 +6444,7 @@ msgstr "按住"
 msgid "Confirm"
 msgstr "确认"
 
-#: ui/key_names.gd:14 ui/main_menu.gd:871 ui/profile_picker.gd:50
+#: ui/key_names.gd:14 ui/main_menu.gd:870 ui/profile_picker.gd:50
 #: ui/settings_panel.gd:216 ui/world_picker.gd:53
 msgid "Back"
 msgstr "返回"
@@ -6744,10 +6752,6 @@ msgstr "解锁并穿上"
 msgid "Plain"
 msgstr "纯色"
 
-#: ui/locker_panel.gd:74
-msgid "LOCKER"
-msgstr "储物柜"
-
 #: ui/locker_panel.gd:186
 msgid "The Locker"
 msgstr "储物柜"
@@ -6944,15 +6948,15 @@ msgstr "11月"
 msgid "Dec"
 msgstr "12月"
 
-#: ui/main_menu.gd:830
+#: ui/main_menu.gd:829
 msgid "Credits"
 msgstr "制作人员"
 
-#: ui/main_menu.gd:856
+#: ui/main_menu.gd:855
 msgid "CREDITS"
 msgstr "制作人员"
 
-#: ui/main_menu.gd:884
+#: ui/main_menu.gd:883
 msgid ""
 "[b][color=#%s]GREENFALL[/color][/b]\n"
 "Code, procedural meshes, synthesized audio and writing are original to Greenfall.\n"
@@ -6962,11 +6966,11 @@ msgstr ""
 "代码、程序化网格、合成音频和文字均为 Greenfall 原创。\n"
 "\n"
 
-#: ui/main_menu.gd:888
+#: ui/main_menu.gd:887
 msgid "Third-party assets: CC0, Poly Haven (polyhaven.com)."
 msgstr "第三方资源：CC0，Poly Haven（polyhaven.com）。"
 
-#: ui/main_menu.gd:906
+#: ui/main_menu.gd:905
 msgid "%s [color=#%s]by %s[/color]"
 msgstr "%s [color=#%s]作者：%s[/color]"
 
@@ -7303,27 +7307,35 @@ msgstr "复苏 %d%%"
 msgid "%s seeds"
 msgstr "%s 颗种子"
 
-#: ui/profile_picker.gd:232
+#: ui/profile_picker.gd:229
 msgid "START OVER IN %s?"
 msgstr "要在 %s 中重新开始吗？"
 
-#: ui/profile_picker.gd:233
+#: ui/profile_picker.gd:230
 msgid "Everything in this profile will be erased. The other profiles stay as they are."
 msgstr "此存档中的所有内容都将被清除。其他存档保持不变。"
 
-#: ui/profile_picker.gd:253
+#: ui/profile_picker.gd:238
+msgid "Choose your name"
+msgstr "选择你的名字"
+
+#: ui/profile_picker.gd:245
+msgid "Couldn’t save your name. Try again."
+msgstr "无法保存名字，请重试。"
+
+#: ui/profile_picker.gd:282
 msgid "DELETE %s?"
 msgstr "要删除 %s 吗？"
 
-#: ui/profile_picker.gd:254
+#: ui/profile_picker.gd:283
 msgid "This profile's progress will be erased. This can't be undone."
 msgstr "此存档的进度将被清除。此操作无法撤销。"
 
-#: ui/profile_picker.gd:260
+#: ui/profile_picker.gd:289
 msgid "RENAME PROFILE"
 msgstr "重命名存档"
 
-#: ui/profile_picker.gd:274
+#: ui/profile_picker.gd:303
 msgid "Save"
 msgstr "保存"
 

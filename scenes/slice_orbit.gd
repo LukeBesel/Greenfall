@@ -495,7 +495,14 @@ func on_hex_clean(hid: int, quiet: bool = false, report: Dictionary = {}) -> voi
 				var pending: Dictionary = report.get("pending_clean", {})
 				pending[str(hid)] = true
 				report["pending_clean"] = pending
-		GlimHatFinds.on_clean(hid, center, quiet)
+		var hat := GlimHatFinds.on_clean(hid, center, quiet)
+		if hat.is_empty() and not quiet:
+			var paint := LumiStyle.find_paint()
+			if paint != "":
+				var tint := LumiStyle.swatch(paint)
+				EventBus.toast.emit(tr("Found %s paint! Try it at the Locker by the workbench.") % tr(str(tint.name)), "reward")
+				if not Settings.reduced_motion:
+					Vfx.burst("sparkle", center, LumiStyle.swatch_color(tint), 1.0)
 	EventBus.field_progress_changed.emit(field.cleaned_count, field.junk_hex_count)
 	if patch and not quiet:  # [orbC]
 		patch.model.set_happy(1.0)
@@ -1002,6 +1009,7 @@ static func pod_body(pod: Node3D) -> StaticBody3D:
 ## built state in the hub's dict, and the bin's reach is the start site's "bin" anchor. The
 ## yard models on the anchors are orbD's / yard's; Camp shows and hides what exists.
 func _attach_camp() -> void:
+	LockerCabinet.provision_landing_yard(str(globe.spec.get("id", "")))
 	var sp0: SitePrefab = globe.site_manager.prefab(0) if globe.site_manager else null  # [orbD] the yard's models on the anchors
 	if sp0:
 		var ys: YardSite = YardSite.build(w, sp0, bench)

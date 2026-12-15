@@ -147,3 +147,36 @@ func test_yard_keeps_off_the_crash_site() -> void:
 		for z: Array in keep:
 			var c: Vector3 = z[0]
 			assert_gt(Vector2(p.x - c.x, p.z - c.z).length(), r + float(z[1]), "%s clear of the crash site at (%.1f, %.1f)" % [k, c.x, c.z])
+
+
+func test_landing_locker_is_ready_once_without_charging_or_unlocking_the_fleet() -> void:
+	LockerCabinet.provision_landing_yard("ochre")
+	assert_false(LockerCabinet.is_built())
+	LockerCabinet.provision_landing_yard("verdance")
+	assert_true(LockerCabinet.is_built())
+	assert_true(LockerCabinet.owned())
+	assert_false(YardBuilds.built("bot_bay"))
+	assert_false(YardBuilds.build("locker", 5))
+	var saved := GameState.world.duplicate(true)
+	LockerCabinet.provision_landing_yard("verdance")
+	assert_eq(GameState.world, saved)
+	assert_true(GameState.currencies.is_empty())
+	for id: String in ["pearl", "graphite", "slate", "cyan", "orange"]:
+		assert_true(LumiStyle.swatch_unlocked(id))
+	assert_false(LumiStyle.swatch_unlocked("white"))
+
+
+func test_exploration_paints_skip_owned_colours_and_cannot_charge_again() -> void:
+	LockerCabinet.provision_landing_yard("verdance")
+	GameState.flags.style_bought = ["swatch:copper"]
+	GameState.currencies["parts"] = BigNum.from_float(500)
+	var found: Array[String] = []
+	for i: int in 52:
+		var paint := LumiStyle.find_paint()
+		if paint != "":
+			found.append(paint)
+			assert_true(LumiStyle.swatch_unlocked(paint))
+			assert_false(LumiStyle.buy("swatch", paint))
+	assert_eq(found, ["midnight", "rosegold"])
+	assert_eq(GameState.currencies["parts"].to_float(), 500.0)
+	assert_false(LumiStyle.swatch_unlocked("white"))

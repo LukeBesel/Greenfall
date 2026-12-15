@@ -785,7 +785,7 @@ msgstr "E   ここでロケットを作る（%s）"
 msgid "The rocket needs %s."
 msgstr "ロケットには %s が必要です。"
 
-#: planet/sites/far_yard.gd:666 systems/camp/locker_cabinet.gd:45 tools/ui_audit_run.gd:240
+#: planet/sites/far_yard.gd:666 systems/camp/locker_cabinet.gd:52 tools/ui_audit_run.gd:240
 msgid "E   open locker"
 msgstr "E   ロッカーを開く"
 
@@ -1883,23 +1883,27 @@ msgstr "発射台のロケットまで歩いて、[%s]を押して行き先を�
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "エネルギーセル充電中：%s。ロケットのアップグレードで充電が速くなる。"
 
-#: scenes/slice_orbit.gd:518 ui/objective_card.gd:801
+#: scenes/slice_orbit.gd:503
+msgid "Found %s paint! Try it at the Locker by the workbench."
+msgstr "%sの塗料を発見！作業台のそばのロッカーで試そう。"
+
+#: scenes/slice_orbit.gd:525 ui/objective_card.gd:801
 msgid "Milestone: %d hexes clean!"
 msgstr "マイルストーン：きれいなヘックス %d 個！"
 
-#: scenes/slice_orbit.gd:598 systems/camp/camp.gd:210 tools/orbit_roundtrip.gd:569
+#: scenes/slice_orbit.gd:605 systems/camp/camp.gd:210 tools/orbit_roundtrip.gd:569
 msgid "E   Fix the workbench"
 msgstr "E   作業台を直す"
 
-#: scenes/slice_orbit.gd:598 systems/camp/camp.gd:211 ui/hud.gd:924
+#: scenes/slice_orbit.gd:605 systems/camp/camp.gd:211 ui/hud.gd:924
 msgid "E   Open the workbench"
 msgstr "E   作業台を開く"
 
-#: scenes/slice_orbit.gd:1207
+#: scenes/slice_orbit.gd:1215
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "アップグレードには作業台が必要。基地に戻ろう。"
 
-#: scenes/slice_orbit.gd:1307 systems/camp/camp.gd:256
+#: scenes/slice_orbit.gd:1315 systems/camp/camp.gd:256
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "作業台が直った！そばで %s を押してアップグレードを買おう。"
 
@@ -4079,6 +4083,10 @@ msgstr "博物館"
 msgid "A hall with a plinth for everything Lumi found, for whoever comes next."
 msgstr "ルミが見つけたすべてを台座に飾るホール。次に来る誰かのために。"
 
+#: systems/camp/locker_cabinet.gd:85 ui/locker_panel.gd:74
+msgid "LOCKER"
+msgstr "ロッカー"
+
 #: systems/camp/yard_builds.gd:96
 msgid "Repair the workbench first."
 msgstr "まず作業台を修理しよう。"
@@ -4463,8 +4471,8 @@ msgstr "予約する"
 
 #: tools/audit_fabricator.gd:240 tools/title_walk.gd:95 tools/title_walk.gd:104
 #: tools/walk_opening_drive.gd:1028 tools/walk_pad_title.gd:115 ui/bench_lists.gd:430
-#: ui/fabricator_panel.gd:456 ui/lumi_builder.gd:198 ui/profile_picker.gd:274
-#: ui/profile_picker.gd:291 ui/settings_panel.gd:216
+#: ui/fabricator_panel.gd:456 ui/lumi_builder.gd:198 ui/profile_picker.gd:259
+#: ui/profile_picker.gd:303 ui/profile_picker.gd:320 ui/settings_panel.gd:216
 msgid "Cancel"
 msgstr "キャンセル"
 
@@ -4550,21 +4558,21 @@ msgstr "名前変更"
 
 #: tools/title_walk.gd:90 tools/title_walk.gd:92 tools/title_walk.gd:97
 #: tools/title_walk.gd:98 tools/walk_pad_title.gd:107 tools/walk_pad_title.gd:122
-#: tools/walk_pad_title.gd:125 ui/profile_picker.gd:122 ui/profile_picker.gd:255
+#: tools/walk_pad_title.gd:125 ui/profile_picker.gd:122 ui/profile_picker.gd:284
 msgid "Delete"
 msgstr "削除"
 
 #: tools/title_walk.gd:100 ui/main_menu.gd:404 ui/profile_picker.gd:114
-#: ui/tunes_picker.gd:558
+#: ui/profile_picker.gd:259 ui/tunes_picker.gd:558
 msgid "Play"
 msgstr "あそぶ"
 
-#: tools/title_walk.gd:107 ui/profile_picker.gd:234
+#: tools/title_walk.gd:107 ui/profile_picker.gd:231
 msgid "Erase and start"
 msgstr "消去して始める"
 
 #: tools/title_walk.gd:173 tools/walk_pad_title.gd:78 ui/main_menu.gd:422
-#: ui/main_menu.gd:830 ui/pause_menu.gd:135
+#: ui/main_menu.gd:829 ui/pause_menu.gd:135
 msgid "Settings"
 msgstr "設定"
 
@@ -5645,7 +5653,7 @@ msgstr "ゴミから、ていねいに作りました"
 msgid "Code, procedural meshes, synthesized music and sound, and writing are original to Greenfall."
 msgstr "コード、プロシージャルメッシュ、合成した音楽と効果音、テキストは Greenfall のオリジナルです。"
 
-#: ui/credits_roll.gd:148 ui/main_menu.gd:885
+#: ui/credits_roll.gd:148 ui/main_menu.gd:884
 msgid "Music by Lucas"
 msgstr "音楽：Lucas"
 
@@ -6436,7 +6444,7 @@ msgstr "長押し"
 msgid "Confirm"
 msgstr "決定"
 
-#: ui/key_names.gd:14 ui/main_menu.gd:871 ui/profile_picker.gd:50
+#: ui/key_names.gd:14 ui/main_menu.gd:870 ui/profile_picker.gd:50
 #: ui/settings_panel.gd:216 ui/world_picker.gd:53
 msgid "Back"
 msgstr "戻る"
@@ -6744,10 +6752,6 @@ msgstr "解放して着る"
 msgid "Plain"
 msgstr "無地"
 
-#: ui/locker_panel.gd:74
-msgid "LOCKER"
-msgstr "ロッカー"
-
 #: ui/locker_panel.gd:186
 msgid "The Locker"
 msgstr "ロッカー"
@@ -6944,15 +6948,15 @@ msgstr "11月"
 msgid "Dec"
 msgstr "12月"
 
-#: ui/main_menu.gd:830
+#: ui/main_menu.gd:829
 msgid "Credits"
 msgstr "クレジット"
 
-#: ui/main_menu.gd:856
+#: ui/main_menu.gd:855
 msgid "CREDITS"
 msgstr "クレジット"
 
-#: ui/main_menu.gd:884
+#: ui/main_menu.gd:883
 msgid ""
 "[b][color=#%s]GREENFALL[/color][/b]\n"
 "Code, procedural meshes, synthesized audio and writing are original to Greenfall.\n"
@@ -6962,11 +6966,11 @@ msgstr ""
 "コード、プロシージャルメッシュ、合成オーディオ、テキストは Greenfall のオリジナルです。\n"
 "\n"
 
-#: ui/main_menu.gd:888
+#: ui/main_menu.gd:887
 msgid "Third-party assets: CC0, Poly Haven (polyhaven.com)."
 msgstr "サードパーティ素材：CC0、Poly Haven（polyhaven.com）。"
 
-#: ui/main_menu.gd:906
+#: ui/main_menu.gd:905
 msgid "%s [color=#%s]by %s[/color]"
 msgstr "%s [color=#%s]作者：%s[/color]"
 
@@ -7303,27 +7307,35 @@ msgstr "ブルーム %d%%"
 msgid "%s seeds"
 msgstr "種 %s 個"
 
-#: ui/profile_picker.gd:232
+#: ui/profile_picker.gd:229
 msgid "START OVER IN %s?"
 msgstr "%s でやり直す？"
 
-#: ui/profile_picker.gd:233
+#: ui/profile_picker.gd:230
 msgid "Everything in this profile will be erased. The other profiles stay as they are."
 msgstr "このプロフィールのすべてが消去される。ほかのプロフィールはそのまま。"
 
-#: ui/profile_picker.gd:253
+#: ui/profile_picker.gd:238
+msgid "Choose your name"
+msgstr "名前を決めよう"
+
+#: ui/profile_picker.gd:245
+msgid "Couldn’t save your name. Try again."
+msgstr "名前を保存できませんでした。もう一度お試しください。"
+
+#: ui/profile_picker.gd:282
 msgid "DELETE %s?"
 msgstr "%s を削除する？"
 
-#: ui/profile_picker.gd:254
+#: ui/profile_picker.gd:283
 msgid "This profile's progress will be erased. This can't be undone."
 msgstr "このプロフィールの進行状況が消去される。元に戻せない。"
 
-#: ui/profile_picker.gd:260
+#: ui/profile_picker.gd:289
 msgid "RENAME PROFILE"
 msgstr "プロフィール名を変更"
 
-#: ui/profile_picker.gd:274
+#: ui/profile_picker.gd:303
 msgid "Save"
 msgstr "保存"
 

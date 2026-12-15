@@ -1,10 +1,7 @@
 class_name LockerCabinet
 extends Node3D
-## [ui6] The Locker as a real build (owner: "The Locker is an actual locker build you unlock with
-## parts"): a tall steel cabinet in the yard, bought once from the workbench Build tab
-## (data/camp.json builds.locker, data/builds.json). Walk up and press E to open the character
-## builder: Lumi's look, Glim's looks and the robots' styles (ui/locker_panel.gd). Nothing in the
-## yard and no way in before it's built.
+## The landing pod brings one Locker to Verdance. Distant yards still
+## build their own. The same cabinet edits Lumi, Juno and the working crew.
 
 const REACH: float = 2.2
 const POS := Vector3(-6.4, 0.0, 4.6)
@@ -28,6 +25,16 @@ static func owned() -> bool:
 		GameState.flags["locker_owned"] = true
 		return true
 	return false
+
+
+## Install before the yard registers its obstacles or builds a workbench
+## catalog. Continue from a pre-Locker save receives the same starter kit.
+static func provision_landing_yard(planet: String) -> void:
+	if planet != "verdance":
+		return
+	if not is_built():
+		YardBuilds.mark_built("locker")
+	GameState.flags["locker_owned"] = true
 
 
 func setup(p_world: Node) -> void:
@@ -72,6 +79,19 @@ func _build_mesh() -> void:
 	var m: MeshInstance3D = YardArt.locker().mi(0.12, "LockerBody")
 	add_child(m)
 	YardArt.set_powered(m, true)
+	# A physical illuminated sign, occluded by walls like the cabinet itself.
+	var sign := Label3D.new()
+	sign.name = "LockerSign"
+	sign.text = tr("LOCKER")
+	sign.font_size = 50
+	sign.pixel_size = 0.004
+	sign.outline_size = 12
+	sign.outline_modulate = Color("#102432")
+	sign.modulate = Color("#90faff")
+	sign.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+	sign.position.y = 2.48
+	sign.visibility_range_end = 32.0
+	add_child(sign)
 	YardArt.solid(self, Vector3(1.3, 2.2, 0.75), Vector3(0, 1.1, 0), "LockerSolid")
 
 

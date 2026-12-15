@@ -458,6 +458,29 @@ static func advanced_unlocked() -> bool:
 	return unlock_met(a.get("unlock", {}), str(a.get("id", "advanced_picker")))
 
 
+## Called only on a first clear near Lumi. Give a physical discovery
+## priority over a purchase, and never offer the same paint twice.
+static func find_paint() -> String:
+	if dev_all or not LockerCabinet.owned():
+		return ""
+	var steps := [3, 14, 40]
+	var count := int(GameState.flags.get("paint_search", 0))
+	if count >= steps.back():
+		return ""
+	count += 1
+	GameState.flags["paint_search"] = count
+	if count not in steps:
+		return ""
+	for id: String in ["copper", "midnight", "rosegold"]:
+		if swatch_unlocked(id):
+			continue
+		var earned: Array = GameState.flags.get("style_earned", [])
+		earned.append(key_of("swatch", id))
+		GameState.flags["style_earned"] = earned
+		return id
+	return ""
+
+
 ## Pay a cost unlock once. `slot` = "swatch", a part slot, or "" for the advanced picker.
 static func buy(slot: String, id: String) -> bool:
 	if not LockerCabinet.owned():
@@ -470,7 +493,7 @@ static func buy(slot: String, id: String) -> bool:
 	else:
 		u = option(slot, id).get("unlock", {})
 	var key: String = key_of(slot, id)
-	if not u.has("cost") or key in bought():
+	if not u.has("cost") or key in bought() or key in GameState.flags.get("style_earned", []):
 		return false
 	if not GameState.spend_all(u["cost"]):
 		return false

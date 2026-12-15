@@ -753,9 +753,8 @@ static func _played(n: int) -> bool:
 ## (the opening film plays as for any new game). Other profiles are never touched.
 func _play_profile(n: int) -> void:
 	if not _played(n):
-		_picker._use(n)
-		if ProfilePicker.start_new_game():
-			_go(true)
+		_open_profiles()
+		_picker._new(n, true)
 	elif n == SaveManager.profile_slot:
 		_on_continue()
 	else:

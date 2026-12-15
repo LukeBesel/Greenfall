@@ -508,3 +508,25 @@ func test_cloud_names_keep_profiles_apart() -> void:
 	assert_true(fake.files.has("p1_slot_0.save"))
 	assert_eq(cloud.adopt_legacy("p1_"), 0, "once")
 	fake.free()
+
+
+func test_pilot_name_waits_for_confirmation_and_survives_reload() -> void:
+	var picker := ProfilePicker.new()
+	add_child_autofree(picker)
+	picker.open_picker()
+	var before := SaveManager.profile_slot
+	picker._new(2, true)
+	assert_eq(SaveManager.profile_slot, before)
+	var entry := picker._dialog.find_child("PilotName", true, false) as LineEdit
+	assert_not_null(entry)
+	entry.text = "   Sol  "
+	var starts := [0]
+	picker.go.connect(func() -> void: starts[0] += 1)
+	entry.text_submitted.emit(entry.text)
+	entry.text_submitted.emit(entry.text)
+	assert_eq(starts[0], 1)
+	assert_eq(SaveManager.profile_slot, 2)
+	CradleMode.reload_for_profile()
+	assert_eq(CradleMode.profile.get("name"), "Sol")
+	assert_true(ProfilePicker.start_new_game("  "))
+	assert_eq(CradleMode.profile.get("name"), "Sol")

@@ -737,9 +737,12 @@ static func _fresh_profile() -> Dictionary:
 
 
 ## Title screen New Game: every world is erased and the profile starts over.
-static func reset_all() -> bool:
+static func reset_all(pilot_name: String = "") -> bool:
 	SaveManager.finish_write()
 	var fresh := _fresh_profile()
+	var clean := ProfileSlots.clean_name(pilot_name)
+	if clean != "":
+		fresh["name"] = clean
 	if persist:
 		var path := profile_path()
 		DirAccess.make_dir_recursive_absolute(path.get_base_dir())

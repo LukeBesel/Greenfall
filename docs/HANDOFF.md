@@ -124,6 +124,8 @@ Only a fresh Verdance landing sets wend_local_route. Continue retains the origin
 
 **Walk129–132 · Core Incinerator** Five tiers keep the existing mouth, collision dimensions, scale and payouts. A local delivery charges the emissive rim without consuming energy or changing saves. The animated energy boost respects reduced motion. 66 tests passed including repeated deliveries and locality. Inspected Godot Vulkan renders for tiers 1, 2 and 5, corrected tint and emission. Check in-yard throw timing, outpost variants and native Mac lighting separately.
 
+**Walk133–135 · pilot and Locker** New profiles can choose a name before launch. Verdance main bases include the labeled Locker free, including on existing saves. Five starter paints plus three local cleanup discoveries, skipping owned colors and avoiding hat drops. Walk135 passed 136 tests in ten scripts. POT current at 4,736 strings. Check the intro transition and wardrobe visibility in a native Mac run.
+
 ## How to verify a shared fix
 
 For each item, identify the affected family, trace the shared implementation and check for separate paths. Preserve intentional differences. Examples of coverage include

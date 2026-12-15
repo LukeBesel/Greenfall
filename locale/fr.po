@@ -785,7 +785,7 @@ msgstr "E   Construire la fusée ici  (%s)"
 msgid "The rocket needs %s."
 msgstr "La fusée demande %s."
 
-#: planet/sites/far_yard.gd:666 systems/camp/locker_cabinet.gd:45 tools/ui_audit_run.gd:240
+#: planet/sites/far_yard.gd:666 systems/camp/locker_cabinet.gd:52 tools/ui_audit_run.gd:240
 msgid "E   open locker"
 msgstr "E   ouvrir le casier"
 
@@ -1892,23 +1892,27 @@ msgstr "Va jusqu'à la fusée sur l'aire de lancement et appuie sur [%s] pour ch
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "Cellules d'énergie en recharge : %s. Les améliorations de fusée les remplissent plus vite."
 
-#: scenes/slice_orbit.gd:518 ui/objective_card.gd:801
+#: scenes/slice_orbit.gd:503
+msgid "Found %s paint! Try it at the Locker by the workbench."
+msgstr "Peinture %s trouvée ! Essaie-la au casier près de l’établi."
+
+#: scenes/slice_orbit.gd:525 ui/objective_card.gd:801
 msgid "Milestone: %d hexes clean!"
 msgstr "Étape : %d hexagones propres !"
 
-#: scenes/slice_orbit.gd:598 systems/camp/camp.gd:210 tools/orbit_roundtrip.gd:569
+#: scenes/slice_orbit.gd:605 systems/camp/camp.gd:210 tools/orbit_roundtrip.gd:569
 msgid "E   Fix the workbench"
 msgstr "E   Réparer l'établi"
 
-#: scenes/slice_orbit.gd:598 systems/camp/camp.gd:211 ui/hud.gd:924
+#: scenes/slice_orbit.gd:605 systems/camp/camp.gd:211 ui/hud.gd:924
 msgid "E   Open the workbench"
 msgstr "E   Ouvrir l'établi"
 
-#: scenes/slice_orbit.gd:1207
+#: scenes/slice_orbit.gd:1215
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "Les améliorations demandent un établi. Retourne à la base."
 
-#: scenes/slice_orbit.gd:1307 systems/camp/camp.gd:256
+#: scenes/slice_orbit.gd:1315 systems/camp/camp.gd:256
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "Établi réparé ! Appuie sur %s devant lui pour acheter des améliorations."
 
@@ -4102,6 +4106,10 @@ msgstr "Musée"
 msgid "A hall with a plinth for everything Lumi found, for whoever comes next."
 msgstr "Une salle avec un socle pour chaque trouvaille de Lumi, pour ceux qui viendront après."
 
+#: systems/camp/locker_cabinet.gd:85 ui/locker_panel.gd:74
+msgid "LOCKER"
+msgstr "CASIER"
+
 #: systems/camp/yard_builds.gd:96
 msgid "Repair the workbench first."
 msgstr "Réparez d'abord l'établi."
@@ -4486,8 +4494,8 @@ msgstr "Mettre en file"
 
 #: tools/audit_fabricator.gd:240 tools/title_walk.gd:95 tools/title_walk.gd:104
 #: tools/walk_opening_drive.gd:1028 tools/walk_pad_title.gd:115 ui/bench_lists.gd:430
-#: ui/fabricator_panel.gd:456 ui/lumi_builder.gd:198 ui/profile_picker.gd:274
-#: ui/profile_picker.gd:291 ui/settings_panel.gd:216
+#: ui/fabricator_panel.gd:456 ui/lumi_builder.gd:198 ui/profile_picker.gd:259
+#: ui/profile_picker.gd:303 ui/profile_picker.gd:320 ui/settings_panel.gd:216
 msgid "Cancel"
 msgstr "Annuler"
 
@@ -4573,21 +4581,21 @@ msgstr "Renommer"
 
 #: tools/title_walk.gd:90 tools/title_walk.gd:92 tools/title_walk.gd:97
 #: tools/title_walk.gd:98 tools/walk_pad_title.gd:107 tools/walk_pad_title.gd:122
-#: tools/walk_pad_title.gd:125 ui/profile_picker.gd:122 ui/profile_picker.gd:255
+#: tools/walk_pad_title.gd:125 ui/profile_picker.gd:122 ui/profile_picker.gd:284
 msgid "Delete"
 msgstr "Supprimer"
 
 #: tools/title_walk.gd:100 ui/main_menu.gd:404 ui/profile_picker.gd:114
-#: ui/tunes_picker.gd:558
+#: ui/profile_picker.gd:259 ui/tunes_picker.gd:558
 msgid "Play"
 msgstr "Jouer"
 
-#: tools/title_walk.gd:107 ui/profile_picker.gd:234
+#: tools/title_walk.gd:107 ui/profile_picker.gd:231
 msgid "Erase and start"
 msgstr "Effacer et commencer"
 
 #: tools/title_walk.gd:173 tools/walk_pad_title.gd:78 ui/main_menu.gd:422
-#: ui/main_menu.gd:830 ui/pause_menu.gd:135
+#: ui/main_menu.gd:829 ui/pause_menu.gd:135
 msgid "Settings"
 msgstr "Paramètres"
 
@@ -5672,7 +5680,7 @@ msgstr "FAIT DE DÉCHETS, AVEC SOIN"
 msgid "Code, procedural meshes, synthesized music and sound, and writing are original to Greenfall."
 msgstr "Le code, les maillages procéduraux, la musique et les sons synthétisés et les textes sont des créations originales de Greenfall."
 
-#: ui/credits_roll.gd:148 ui/main_menu.gd:885
+#: ui/credits_roll.gd:148 ui/main_menu.gd:884
 msgid "Music by Lucas"
 msgstr "Musique de Lucas"
 
@@ -6463,7 +6471,7 @@ msgstr "Maintenir"
 msgid "Confirm"
 msgstr "Confirmer"
 
-#: ui/key_names.gd:14 ui/main_menu.gd:871 ui/profile_picker.gd:50
+#: ui/key_names.gd:14 ui/main_menu.gd:870 ui/profile_picker.gd:50
 #: ui/settings_panel.gd:216 ui/world_picker.gd:53
 msgid "Back"
 msgstr "Retour"
@@ -6771,10 +6779,6 @@ msgstr "Débloquer et porter"
 msgid "Plain"
 msgstr "Uni"
 
-#: ui/locker_panel.gd:74
-msgid "LOCKER"
-msgstr "CASIER"
-
 #: ui/locker_panel.gd:186
 msgid "The Locker"
 msgstr "Le Casier"
@@ -6971,15 +6975,15 @@ msgstr "nov."
 msgid "Dec"
 msgstr "déc."
 
-#: ui/main_menu.gd:830
+#: ui/main_menu.gd:829
 msgid "Credits"
 msgstr "Crédits"
 
-#: ui/main_menu.gd:856
+#: ui/main_menu.gd:855
 msgid "CREDITS"
 msgstr "CRÉDITS"
 
-#: ui/main_menu.gd:884
+#: ui/main_menu.gd:883
 msgid ""
 "[b][color=#%s]GREENFALL[/color][/b]\n"
 "Code, procedural meshes, synthesized audio and writing are original to Greenfall.\n"
@@ -6989,11 +6993,11 @@ msgstr ""
 "Le code, les maillages procéduraux, l'audio synthétisé et les textes sont des créations originales de Greenfall.\n"
 "\n"
 
-#: ui/main_menu.gd:888
+#: ui/main_menu.gd:887
 msgid "Third-party assets: CC0, Poly Haven (polyhaven.com)."
 msgstr "Ressources tierces : CC0, Poly Haven (polyhaven.com)."
 
-#: ui/main_menu.gd:906
+#: ui/main_menu.gd:905
 msgid "%s [color=#%s]by %s[/color]"
 msgstr "%s [color=#%s]par %s[/color]"
 
@@ -7331,27 +7335,35 @@ msgstr "Floraison %d%%"
 msgid "%s seeds"
 msgstr "%s graines"
 
-#: ui/profile_picker.gd:232
+#: ui/profile_picker.gd:229
 msgid "START OVER IN %s?"
 msgstr "RECOMMENCER DANS %s ?"
 
-#: ui/profile_picker.gd:233
+#: ui/profile_picker.gd:230
 msgid "Everything in this profile will be erased. The other profiles stay as they are."
 msgstr "Tout ce que contient ce profil sera effacé. Les autres profils restent tels quels."
 
-#: ui/profile_picker.gd:253
+#: ui/profile_picker.gd:238
+msgid "Choose your name"
+msgstr "Choisis ton nom"
+
+#: ui/profile_picker.gd:245
+msgid "Couldn’t save your name. Try again."
+msgstr "Impossible de sauvegarder ton nom. Réessaie."
+
+#: ui/profile_picker.gd:282
 msgid "DELETE %s?"
 msgstr "SUPPRIMER %s ?"
 
-#: ui/profile_picker.gd:254
+#: ui/profile_picker.gd:283
 msgid "This profile's progress will be erased. This can't be undone."
 msgstr "La progression de ce profil sera effacée. Impossible d'annuler."
 
-#: ui/profile_picker.gd:260
+#: ui/profile_picker.gd:289
 msgid "RENAME PROFILE"
 msgstr "RENOMMER LE PROFIL"
 
-#: ui/profile_picker.gd:274
+#: ui/profile_picker.gd:303
 msgid "Save"
 msgstr "Enregistrer"
 

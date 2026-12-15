@@ -222,10 +222,7 @@ func _continue_world(i: int) -> void:
 
 
 func _new(n: int, empty: bool) -> void:
-	var start := func() -> void:
-		_use(n)
-		if start_new_game():
-			go.emit()
+	var start := _ask_name.bind(n)
 	if empty:
 		start.call()
 		return
@@ -234,9 +231,41 @@ func _new(n: int, empty: bool) -> void:
 		tr("Erase and start"), start, Vector2i(n - 1, 1))
 
 
-## A fresh campaign in the current profile (it keeps its name).
-static func start_new_game() -> bool:
-	if not CradleMode.reset_all():
+## No slot changes until the player commits. Empty input keeps the existing
+## name or the automatic profile label. Continue bypasses this dialog.
+func _ask_name(n: int) -> void:
+	_close_dialog()
+	var box := _dialog_box(tr("Choose your name"))
+	var entry := LineEdit.new()
+	entry.name = "PilotName"
+	entry.placeholder_text = ProfileSlots.summary(n)["name"]
+	entry.max_length = ProfileSlots.NAME_MAX
+	entry.custom_minimum_size = Vector2(380, 48)
+	box.add_child(entry)
+	var error := UITheme.label(tr("Couldn’t save your name. Try again."), 15, UITheme.GOLD)
+	error.hide()
+	box.add_child(error)
+	var prompt := _dialog
+	var launch := func() -> void:
+		if _dialog != prompt:
+			return
+		_use(n)
+		if not start_new_game(entry.text):
+			error.show()
+			entry.grab_focus()
+			return
+		_close_dialog()
+		go.emit()
+	var buttons := _dialog_buttons(box, tr("Cancel"), tr("Play"), launch, Vector2i(n - 1, 0))
+	entry.text_submitted.connect(func(_name: String) -> void: launch.call())
+	entry.focus_neighbor_bottom = entry.get_path_to(buttons[1])
+	for button: Button in buttons:
+		button.focus_neighbor_top = button.get_path_to(entry)
+	entry.call_deferred("grab_focus")
+
+
+static func start_new_game(pilot_name: String = "") -> bool:
+	if not CradleMode.reset_all(pilot_name):
 		return false
 	GameState.new_game()
 	return true
