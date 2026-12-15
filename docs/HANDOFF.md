@@ -220,6 +220,8 @@ Independently reproduced five F001 failures (9dd4fccd) and two F006 failures (52
 
 **Walk254 · Mac candidate 6720c048.** Greenfall-Mac-eac1c823-to-6720c048.zip SHA-256 a7750cf197aed654de333e676ddd82e8909dbde6e0fd87cda9b90d74b94aa016. Checked archive, script syntax, incorrect pack rejection and full reconstruction from the original. Linux headless release pack ran 2,400 frames without logged errors on a fresh Verdance start with intro skipped. Loader reported 13.283 s, longest frame 245 ms in build. Native app signing, Mac frame pacing and a player-led route check are open.
 
+**Walk255–256 · Source after Mac patch.** Addressed the early text coverage failure. 28 new messages per language, 4,774 of 4,774 present in all six catalogs. Steam mock, localization and formatting checks passed 29/29, 505 assertions. The private 6720c048 patch predates these translations and falls back to English for new strings.
+
 ## How to verify a shared fix
 
 For each item, identify the affected family, trace the shared implementation and check for separate paths. Preserve intentional differences. Examples of coverage include

@@ -1015,11 +1015,11 @@ msgstr "%sの地点"
 
 #: planet/sites/scrap_beetles.gd:95
 msgid "Hold %s to toss scrap  ·  %d/2"
-msgstr ""
+msgstr "%s長押しでゴミを投げる  ·  %d/2"
 
 #: planet/sites/scrap_beetles.gd:116
 msgid "Scrap beetle cleared! +%d parts"
-msgstr ""
+msgstr "ゴミ虫を退治！ パーツ +%d"
 
 #: planet/sites/sphere_water.gd:423
 msgid "The water... I can see the bottom. Lumi, there's something moving down there."
@@ -1709,15 +1709,15 @@ msgstr "%s · 次の仕事"
 
 #: robots/sphere/command_overlay.gd:751
 msgid "%s  ·  Set waypoint"
-msgstr ""
+msgstr "%s  ·  目印を置く"
 
 #: robots/sphere/command_overlay.gd:754
 msgid "%s  ·  Move flag or mark it again to clear"
-msgstr ""
+msgstr "%s  ·  旗を移動。同じ場所でもう一度押すと消える"
 
 #: robots/sphere/command_overlay.gd:756
 msgid "%s  ·  Move waypoint     Shift + %s  ·  Clear"
-msgstr ""
+msgstr "%s  ·  目印を移動     Shift + %s  ·  消す"
 
 #: robots/sphere/crew_ride.gd:151 tools/walk_opening_drive.gd:472
 msgid "Pick up a robot here"
@@ -1893,15 +1893,15 @@ msgstr "エリアには最低１台必要だよ。全員を外すには塗った
 
 #: robots/sphere/sphere_command.gd:464
 msgid "Waypoint cleared."
-msgstr ""
+msgstr "目印を消したよ。"
 
 #: robots/sphere/sphere_command.gd:471
 msgid "Point at a block to set a waypoint."
-msgstr ""
+msgstr "目印を置きたい区画を選んでね。"
 
 #: robots/sphere/sphere_command.gd:480
 msgid "Follow the violet flag on your compass."
-msgstr ""
+msgstr "方位計の紫の旗を目指そう。"
 
 #: robots/sphere/sphere_command.gd:693
 msgid "Already assigned."
@@ -3415,59 +3415,59 @@ msgstr "シグナルが消えた。パーツはまだ下にある。探知機が
 
 #: systems/field_relics.gd:18
 msgid "Night ferry binoculars"
-msgstr ""
+msgstr "夜の連絡船の双眼鏡"
 
 #: systems/field_relics.gd:19
 msgid "Look for mint lights about 110 m from Landing Yard on the Garden Row road."
-msgstr ""
+msgstr "着陸ヤードからガーデン通りへの道を約110 m進み、薄緑の光を探そう。"
 
 #: systems/field_relics.gd:20
 msgid "The pilot watched for falling stars between sailings. Juno fitted the lenses and gained 40 m of signal. Follow the road to the 285 m mark for the pilot’s fare box."
-msgstr ""
+msgstr "船長は船を出す合間に流れ星を探していた。Junoがレンズを取り付けて、信号の範囲が40 m広がったよ。道を進んで285 m地点で船長の料金箱を探そう。"
 
 #: systems/field_relics.gd:21
 msgid "Last fare box"
-msgstr ""
+msgstr "最後の料金箱"
 
 #: systems/field_relics.gd:22
 msgid "About 285 m from Landing Yard, on the other side of the Garden Row road."
-msgstr ""
+msgstr "着陸ヤードから約285 m。ガーデン通りへの道の反対側だよ。"
 
 #: systems/field_relics.gd:23
 msgid "The last passenger paid with 30 spare Parts. They’re yours now. The pilot left a radio 475 m from Landing Yard, back on the binoculars’ side."
-msgstr ""
+msgstr "最後のお客さんが予備のパーツ30個で払ったんだ。今は君のものだよ。着陸ヤードから475 m、双眼鏡と同じ側に船長が無線機を残しているよ。"
 
 #: systems/field_relics.gd:24
 msgid "Fog radio"
-msgstr ""
+msgstr "霧の無線機"
 
 #: systems/field_relics.gd:25
 msgid "Look beside the Garden Row road about 475 m from Landing Yard."
-msgstr ""
+msgstr "着陸ヤードから約475 m、ガーデン通りへの道のそばを探そう。"
 
 #: systems/field_relics.gd:26
 msgid "One click for open water. Two for home. The ferry’s echo coil now lets Lumi sense Parts from 5 m farther away."
-msgstr ""
+msgstr "合図が1回なら沖へ。2回なら家へ。船のエコーコイルでLumiは今までより5 m遠くのパーツを探せるよ。"
 
 #: systems/field_relics.gd:83
 msgid "E   Recover %s"
-msgstr ""
+msgstr "E   %sを回収"
 
 #: systems/field_relics.gd:97
 msgid "Juno fitted the lenses! +40 m of signal. Find the fare box 285 m from home."
-msgstr ""
+msgstr "Junoがレンズを取り付けた！ 信号の範囲 +40 m。基地から285 m先で料金箱を探そう。"
 
 #: systems/field_relics.gd:98
 msgid "+30 Parts! Look for the fog radio 475 m from home on the Garden Row road."
-msgstr ""
+msgstr "パーツ +30！ 基地からガーデン通りへの道を475 m進み、霧の無線機を探そう。"
 
 #: systems/field_relics.gd:99
 msgid "Echo coil fitted! +5 m to your Parts scanner. Read Trail Finds in the Codex."
-msgstr ""
+msgstr "エコーコイルを取り付けた！ パーツ探知の範囲 +5 m。図鑑の「道で見つけた物」を読もう。"
 
 #: systems/field_relics.gd:126
 msgid "Follow the mint light to recover the %s."
-msgstr ""
+msgstr "薄緑の光を追って%sを回収しよう。"
 
 #: systems/homeward.gd:243
 msgid "Wake %d old bases on %s to level %d (%d so far)"
@@ -4158,23 +4158,23 @@ msgstr "もう一度聴く・曲を変える"
 
 #: systems/usb_clues.gd:112
 msgid "A USB drive! Follow the pink glow for a CD clue."
-msgstr ""
+msgstr "USBメモリだ！ ピンクの光を追ってCDの手がかりを探そう。"
 
 #: systems/usb_clues.gd:147
 msgid "E   Read USB drive"
-msgstr ""
+msgstr "E   USBメモリを読む"
 
 #: systems/usb_clues.gd:159
 msgid "USB clue! Find “%s” at %s."
-msgstr ""
+msgstr "USBの手がかり！「%s」を%sで探そう。"
 
 #: systems/usb_clues.gd:161
 msgid "Follow Juno’s pin and clean the block."
-msgstr ""
+msgstr "Junoの目印に向かって区画を掃除しよう。"
 
 #: systems/usb_clues.gd:163
 msgid "Your map pin stays put."
-msgstr ""
+msgstr "君の地図の目印はそのままだよ。"
 
 #: systems/camp/bot_bay.gd:95 ui/hud.gd:915
 msgid "E   open the Bot Bay"
@@ -9588,7 +9588,7 @@ msgstr "ランドマーク"
 
 #: data/codex.json:categories[relics].name
 msgid "Trail Finds"
-msgstr ""
+msgstr "道で見つけた物"
 
 #: data/codex.json:categories[animals].name
 msgid "Animals"

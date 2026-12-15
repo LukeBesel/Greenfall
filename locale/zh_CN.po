@@ -1015,11 +1015,11 @@ msgstr "%s地点"
 
 #: planet/sites/scrap_beetles.gd:95
 msgid "Hold %s to toss scrap  ·  %d/2"
-msgstr ""
+msgstr "按住 %s 扔垃圾  ·  %d/2"
 
 #: planet/sites/scrap_beetles.gd:116
 msgid "Scrap beetle cleared! +%d parts"
-msgstr ""
+msgstr "赶走了垃圾甲虫！零件 +%d"
 
 #: planet/sites/sphere_water.gd:423
 msgid "The water... I can see the bottom. Lumi, there's something moving down there."
@@ -1709,15 +1709,15 @@ msgstr "%s · 下一项任务"
 
 #: robots/sphere/command_overlay.gd:751
 msgid "%s  ·  Set waypoint"
-msgstr ""
+msgstr "%s  ·  设置路标"
 
 #: robots/sphere/command_overlay.gd:754
 msgid "%s  ·  Move flag or mark it again to clear"
-msgstr ""
+msgstr "%s  ·  移动旗子，在原地再按一次即可清除"
 
 #: robots/sphere/command_overlay.gd:756
 msgid "%s  ·  Move waypoint     Shift + %s  ·  Clear"
-msgstr ""
+msgstr "%s  ·  移动路标     Shift + %s  ·  清除"
 
 #: robots/sphere/crew_ride.gd:151 tools/walk_opening_drive.gd:472
 msgid "Pick up a robot here"
@@ -1893,15 +1893,15 @@ msgstr "每个区域至少需要一个机器人。擦掉标记就能撤回所有
 
 #: robots/sphere/sphere_command.gd:464
 msgid "Waypoint cleared."
-msgstr ""
+msgstr "路标已清除。"
 
 #: robots/sphere/sphere_command.gd:471
 msgid "Point at a block to set a waypoint."
-msgstr ""
+msgstr "指向一个地块来设置路标。"
 
 #: robots/sphere/sphere_command.gd:480
 msgid "Follow the violet flag on your compass."
-msgstr ""
+msgstr "跟着指南针上的紫色旗子走。"
 
 #: robots/sphere/sphere_command.gd:693
 msgid "Already assigned."
@@ -3415,59 +3415,59 @@ msgstr "信号消失了。零件还在下面；探测器会找到它的。"
 
 #: systems/field_relics.gd:18
 msgid "Night ferry binoculars"
-msgstr ""
+msgstr "夜班渡船的望远镜"
 
 #: systems/field_relics.gd:19
 msgid "Look for mint lights about 110 m from Landing Yard on the Garden Row road."
-msgstr ""
+msgstr "从降落场沿着去花园街的路走约110米，找找浅绿色的光。"
 
 #: systems/field_relics.gd:20
 msgid "The pilot watched for falling stars between sailings. Juno fitted the lenses and gained 40 m of signal. Follow the road to the 285 m mark for the pilot’s fare box."
-msgstr ""
+msgstr "船长在两次出航之间会看流星。Juno装上镜片后，信号范围增加了40米。沿路走到285米处，找找船长的收款箱。"
 
 #: systems/field_relics.gd:21
 msgid "Last fare box"
-msgstr ""
+msgstr "最后的收款箱"
 
 #: systems/field_relics.gd:22
 msgid "About 285 m from Landing Yard, on the other side of the Garden Row road."
-msgstr ""
+msgstr "离降落场约285米，在通往花园街的路的另一边。"
 
 #: systems/field_relics.gd:23
 msgid "The last passenger paid with 30 spare Parts. They’re yours now. The pilot left a radio 475 m from Landing Yard, back on the binoculars’ side."
-msgstr ""
+msgstr "最后一位乘客用30个备用零件付了船费。现在它们归你啦。船长把无线电放在离降落场475米的地方，和望远镜在路的同一边。"
 
 #: systems/field_relics.gd:24
 msgid "Fog radio"
-msgstr ""
+msgstr "雾中无线电"
 
 #: systems/field_relics.gd:25
 msgid "Look beside the Garden Row road about 475 m from Landing Yard."
-msgstr ""
+msgstr "在去花园街的路边找找，离降落场约475米。"
 
 #: systems/field_relics.gd:26
 msgid "One click for open water. Two for home. The ferry’s echo coil now lets Lumi sense Parts from 5 m farther away."
-msgstr ""
+msgstr "响一下就出海，响两下就回家。有了渡船的回声线圈，Lumi探测零件的范围增加了5米。"
 
 #: systems/field_relics.gd:83
 msgid "E   Recover %s"
-msgstr ""
+msgstr "E   回收%s"
 
 #: systems/field_relics.gd:97
 msgid "Juno fitted the lenses! +40 m of signal. Find the fare box 285 m from home."
-msgstr ""
+msgstr "Juno装上了镜片！信号范围 +40米。去离基地285米的地方找收款箱。"
 
 #: systems/field_relics.gd:98
 msgid "+30 Parts! Look for the fog radio 475 m from home on the Garden Row road."
-msgstr ""
+msgstr "零件 +30！沿着去花园街的路走到离基地475米处，找找雾中无线电。"
 
 #: systems/field_relics.gd:99
 msgid "Echo coil fitted! +5 m to your Parts scanner. Read Trail Finds in the Codex."
-msgstr ""
+msgstr "回声线圈已装好！零件扫描范围 +5米。打开图鉴看看「沿途发现」。"
 
 #: systems/field_relics.gd:126
 msgid "Follow the mint light to recover the %s."
-msgstr ""
+msgstr "跟着浅绿色的光走，回收%s。"
 
 #: systems/homeward.gd:243
 msgid "Wake %d old bases on %s to level %d (%d so far)"
@@ -4158,23 +4158,23 @@ msgstr "重播或切歌"
 
 #: systems/usb_clues.gd:112
 msgid "A USB drive! Follow the pink glow for a CD clue."
-msgstr ""
+msgstr "发现了U盘！跟着粉色的光去找光盘线索。"
 
 #: systems/usb_clues.gd:147
 msgid "E   Read USB drive"
-msgstr ""
+msgstr "E   读取U盘"
 
 #: systems/usb_clues.gd:159
 msgid "USB clue! Find “%s” at %s."
-msgstr ""
+msgstr "U盘线索！去找「%s」，地点是%s。"
 
 #: systems/usb_clues.gd:161
 msgid "Follow Juno’s pin and clean the block."
-msgstr ""
+msgstr "跟着Juno的标记走，清理那个地块。"
 
 #: systems/usb_clues.gd:163
 msgid "Your map pin stays put."
-msgstr ""
+msgstr "你的地图路标不会移动。"
 
 #: systems/camp/bot_bay.gd:95 ui/hud.gd:915
 msgid "E   open the Bot Bay"
@@ -9588,7 +9588,7 @@ msgstr "地标"
 
 #: data/codex.json:categories[relics].name
 msgid "Trail Finds"
-msgstr ""
+msgstr "沿途发现"
 
 #: data/codex.json:categories[animals].name
 msgid "Animals"

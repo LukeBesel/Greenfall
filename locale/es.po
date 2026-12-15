@@ -1017,11 +1017,11 @@ msgstr "Lugar: %s"
 
 #: planet/sites/scrap_beetles.gd:95
 msgid "Hold %s to toss scrap  ·  %d/2"
-msgstr ""
+msgstr "Mantén pulsado %s para lanzar chatarra  ·  %d/2"
 
 #: planet/sites/scrap_beetles.gd:116
 msgid "Scrap beetle cleared! +%d parts"
-msgstr ""
+msgstr "¡Escarabajo de chatarra eliminado! +%d piezas"
 
 #: planet/sites/sphere_water.gd:423
 msgid "The water... I can see the bottom. Lumi, there's something moving down there."
@@ -1713,15 +1713,15 @@ msgstr "%s · Siguiente tarea"
 
 #: robots/sphere/command_overlay.gd:751
 msgid "%s  ·  Set waypoint"
-msgstr ""
+msgstr "%s  ·  Marcar destino"
 
 #: robots/sphere/command_overlay.gd:754
 msgid "%s  ·  Move flag or mark it again to clear"
-msgstr ""
+msgstr "%s  ·  Mueve la bandera o vuelve a marcarla para quitarla"
 
 #: robots/sphere/command_overlay.gd:756
 msgid "%s  ·  Move waypoint     Shift + %s  ·  Clear"
-msgstr ""
+msgstr "%s  ·  Mover destino     Shift + %s  ·  Borrar"
 
 #: robots/sphere/crew_ride.gd:151 tools/walk_opening_drive.gd:472
 msgid "Pick up a robot here"
@@ -1902,15 +1902,15 @@ msgstr "La zona necesita al menos un robot. Borra la marca para retirarlos a tod
 
 #: robots/sphere/sphere_command.gd:464
 msgid "Waypoint cleared."
-msgstr ""
+msgstr "Destino borrado."
 
 #: robots/sphere/sphere_command.gd:471
 msgid "Point at a block to set a waypoint."
-msgstr ""
+msgstr "Apunta a una manzana para marcar un destino."
 
 #: robots/sphere/sphere_command.gd:480
 msgid "Follow the violet flag on your compass."
-msgstr ""
+msgstr "Sigue la bandera violeta de la brújula."
 
 #: robots/sphere/sphere_command.gd:693
 msgid "Already assigned."
@@ -3424,59 +3424,59 @@ msgstr "La señal se apagó. La pieza sigue ahí abajo; el detector la encontrar
 
 #: systems/field_relics.gd:18
 msgid "Night ferry binoculars"
-msgstr ""
+msgstr "Prismáticos del ferri nocturno"
 
 #: systems/field_relics.gd:19
 msgid "Look for mint lights about 110 m from Landing Yard on the Garden Row road."
-msgstr ""
+msgstr "Busca luces de color verde menta a unos 110 m del Patio de aterrizaje, camino de la Calle de los Jardines."
 
 #: systems/field_relics.gd:20
 msgid "The pilot watched for falling stars between sailings. Juno fitted the lenses and gained 40 m of signal. Follow the road to the 285 m mark for the pilot’s fare box."
-msgstr ""
+msgstr "Entre viajes, el piloto buscaba estrellas fugaces. Juno instaló las lentes y ganó 40 m de alcance de señal. Sigue el camino hasta la marca de 285 m para encontrar la caja de cobro del piloto."
 
 #: systems/field_relics.gd:21
 msgid "Last fare box"
-msgstr ""
+msgstr "Última caja de cobro"
 
 #: systems/field_relics.gd:22
 msgid "About 285 m from Landing Yard, on the other side of the Garden Row road."
-msgstr ""
+msgstr "A unos 285 m del Patio de aterrizaje, al otro lado del camino a la Calle de los Jardines."
 
 #: systems/field_relics.gd:23
 msgid "The last passenger paid with 30 spare Parts. They’re yours now. The pilot left a radio 475 m from Landing Yard, back on the binoculars’ side."
-msgstr ""
+msgstr "El último pasajero pagó con 30 piezas de repuesto. Ahora son tuyas. El piloto dejó una radio a 475 m del Patio de aterrizaje, del mismo lado que los prismáticos."
 
 #: systems/field_relics.gd:24
 msgid "Fog radio"
-msgstr ""
+msgstr "Radio de niebla"
 
 #: systems/field_relics.gd:25
 msgid "Look beside the Garden Row road about 475 m from Landing Yard."
-msgstr ""
+msgstr "Busca junto al camino a la Calle de los Jardines, a unos 475 m del Patio de aterrizaje."
 
 #: systems/field_relics.gd:26
 msgid "One click for open water. Two for home. The ferry’s echo coil now lets Lumi sense Parts from 5 m farther away."
-msgstr ""
+msgstr "Un clic para salir a mar abierto. Dos para volver a la base. Con la bobina de eco del ferri, Lumi detecta piezas desde 5 m más lejos."
 
 #: systems/field_relics.gd:83
 msgid "E   Recover %s"
-msgstr ""
+msgstr "E   Recuperar %s"
 
 #: systems/field_relics.gd:97
 msgid "Juno fitted the lenses! +40 m of signal. Find the fare box 285 m from home."
-msgstr ""
+msgstr "¡Juno instaló las lentes! +40 m de alcance de señal. Busca la caja de cobro a 285 m de la base."
 
 #: systems/field_relics.gd:98
 msgid "+30 Parts! Look for the fog radio 475 m from home on the Garden Row road."
-msgstr ""
+msgstr "¡+30 piezas! Busca la radio de niebla a 475 m de la base, camino de la Calle de los Jardines."
 
 #: systems/field_relics.gd:99
 msgid "Echo coil fitted! +5 m to your Parts scanner. Read Trail Finds in the Codex."
-msgstr ""
+msgstr "¡Bobina de eco instalada! +5 m de alcance del escáner de piezas. Lee «Hallazgos del camino» en el Códice."
 
 #: systems/field_relics.gd:126
 msgid "Follow the mint light to recover the %s."
-msgstr ""
+msgstr "Sigue la luz verde menta para recuperar este objeto: %s."
 
 #: systems/homeward.gd:243
 msgid "Wake %d old bases on %s to level %d (%d so far)"
@@ -4181,23 +4181,23 @@ msgstr "Repetir o cambiar de canción"
 
 #: systems/usb_clues.gd:112
 msgid "A USB drive! Follow the pink glow for a CD clue."
-msgstr ""
+msgstr "¡Una memoria USB! Sigue el brillo rosa para encontrar una pista sobre un CD."
 
 #: systems/usb_clues.gd:147
 msgid "E   Read USB drive"
-msgstr ""
+msgstr "E   Leer memoria USB"
 
 #: systems/usb_clues.gd:159
 msgid "USB clue! Find “%s” at %s."
-msgstr ""
+msgstr "¡Pista de la memoria USB! Busca «%s» en %s."
 
 #: systems/usb_clues.gd:161
 msgid "Follow Juno’s pin and clean the block."
-msgstr ""
+msgstr "Sigue el marcador de Juno y limpia la manzana."
 
 #: systems/usb_clues.gd:163
 msgid "Your map pin stays put."
-msgstr ""
+msgstr "Tu marcador del mapa sigue en su sitio."
 
 #: systems/camp/bot_bay.gd:95 ui/hud.gd:915
 msgid "E   open the Bot Bay"
@@ -9616,7 +9616,7 @@ msgstr "Monumentos"
 
 #: data/codex.json:categories[relics].name
 msgid "Trail Finds"
-msgstr ""
+msgstr "Hallazgos del camino"
 
 #: data/codex.json:categories[animals].name
 msgid "Animals"
