@@ -50,3 +50,18 @@ func test_each_planet_is_tuned_in_data() -> void:
 			assert_gt(Homeward.leave_pct(k) + float(Homeward.leave_hubs(k).y), 0.0, "%s has its departure pacing in homeward.json" % id)
 		assert_true(FileAccess.file_exists("res://data/globe_skies/%s.json" % id), "%s has its own sky file" % id)
 		assert_true(looks.get(id) is Dictionary and not (looks[id] as Dictionary).get("hubs", []).is_empty(), "%s has its bases and looks in planets.json" % id)
+
+
+## [GF-013] "Planets are big, so you never set foot on most hexes: your robots clean those."
+## Hexes stay 10 m across and every planet has at least Verdance's 10·128²+2 cells; even counting the
+## whole station ring (85 m) around every base as ground Lumi walks, that is under 5% of a planet.
+func test_planets_are_mostly_robot_ground() -> void:
+	var ring_m: float = float(Economy.read_json("res://data/start_area.json").get("station_radius_m", 85.0))
+	for id: String in ["verdance", "ochre", "tidewell", "rime", "anvil"]:
+		var spec: Dictionary = GlobeSpec.of(id)
+		var cells: int = GlobeSpec.cells_for(int(spec["frequency"]))
+		var hubs: int = (Economy.read_json("res://data/planets.json")[id]["hubs"] as Array).size()
+		var cell_area: float = GlobeSpec.HEX_M * GlobeSpec.HEX_M * sqrt(3.0) * 0.5
+		var walked: float = hubs * PI * ring_m * ring_m / cell_area
+		assert_gt(cells, 50000, "%s is big (%d hexes)" % [id, cells])
+		assert_lt(walked / cells, 0.05, "%s: the base rings are %.1f%% of its hexes" % [id, 100.0 * walked / cells])
