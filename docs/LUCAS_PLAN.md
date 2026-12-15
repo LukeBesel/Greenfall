@@ -110,6 +110,8 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 - GF-019 · The eleven tests for planet money in `test_planet_money.gd` check names, icons and the balance. A [saved round trip](qa/campaign_parts.md) kept Glass and cubes separate and carried the same Parts balance across both worlds.
 - GF-022 · `--walk-planets --walk-planets-all` (158 PASS) plays each planet's own restored beat and keeps Mk VII shut with Anvil clean and the rest at a quarter (system 19%). `--hop-skip --walk-homecoming --save-dir` (PR 126) restores all five, buys Mk VII, plays the reunion and credits, then Continue after credits brings no replay.
 - GF-024 · The Verdance globe log reads 10 hubs, nearest hub mean 1,616 m and minimum 1,105 m apart on an 11.6 km circumference. `--walk-stations=all --hop-skip` takes the rocket to every base and passed all 145 checks.
+- GF-094 · `tests/test_jump.gd` (23/23): Space or A hops (rebindable), a held hop reaches the set height and lands once, a tap is a small hop, coyote and early-press hops work, and Lumi cannot hop a fence, the workbench or a 0.9 m top. Every hop trap left on the five planets was walked off or lifted in a `--perch-probe` run (PR 126).
+- GF-020 · `tests/test_homeward.gd` (37/37): test_later_planet_tech_caps_and_unlocks caps Verdance at 68% until the Deep Drill and every planet below 100% until all four tools are found, granted once and kept in a save. test_verdance_maps_follow_the_rocket_to_rime_before_anvil_at_ninety_percent checks that the map, system map and goal card name the missing tool and the planet it comes from.
 - GF-021 · `test_bot_fabricator.gd` checks the arrival supplies and carried upgrade levels for later planets. Crew pickup and travel improvements apply once per worker while local and away. The third planet opens automated construction.
 - GF-023 · `test_story_arc.gd` checks what all five worlds give, WREN’s spoken progress, the full 10 fuel and 10 power requirement, and the separate requirement to finish every restoration before heading home.
 - GF-028 · `test_system_map.gd` checks the initial globe, sequential discovery and hidden destinations, including cycling the selection. `test_planets_gate.gd` checks the full order and return access.
@@ -178,7 +180,7 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 - [x] [GF-017](reference/lucas_dec11.txt#L24) The next planet unlocks at about 25% clean, not 100%.
 - [x] [GF-018](reference/lucas_dec11.txt#L25) Robots keep cleaning the planets you leave behind, but only while the game is running. Nothing progresses while the game is closed.
 - [x] [GF-019](reference/lucas_dec11.txt#L26) Each planet has its own money: Cubes, Glass, Salt, Ice, Ingots. Parts are shared.
-- [ ] [GF-020](reference/lucas_dec11.txt#L27) You can't 100% a planet until you bring tools from later planets (Deep Drill from Ochre, Tide Pump from Tidewell, Cryo Beacon from Rime, Heat Core from Anvil). Gated areas say what they need, so you come back later with new toys.
+- [x] [GF-020](reference/lucas_dec11.txt#L27) You can't 100% a planet until you bring tools from later planets (Deep Drill from Ochre, Tide Pump from Tidewell, Cryo Beacon from Rime, Heat Core from Anvil). Gated areas say what they need, so you come back later with new toys.
 - [x] [GF-021](reference/lucas_dec11.txt#L28) Each later planet unlocks more and speeds things up; Tidewell brings the Bot Fabricator so fleets grow into "tons of bots".
 - [x] [GF-022](reference/lucas_dec11.txt#L29) Each planet has its own finish moment at 100%. The real ending (the rocket home) plays only when all five are fully clean.
 - [x] [GF-023](reference/lucas_dec11.txt#L30) Story reason: across the planets you gather enough fuel and power to make it home.
@@ -303,7 +305,7 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 - [ ] [GF-091](reference/lucas_dec11.txt#L115) One clean glowing eye per side, never doubled or overlapping, and no half-closed look.
 - [ ] [GF-092](reference/lucas_dec11.txt#L116) The red antenna beacon always stays on his head.
 - [ ] [GF-093](reference/lucas_dec11.txt#L117) The main character model matches the concept art closely, down to scuffs, speckles and glints.
-- [ ] [GF-094](reference/lucas_dec11.txt#L118) A jump.
+- [x] [GF-094](reference/lucas_dec11.txt#L118) A jump.
 - [ ] [GF-095](reference/lucas_dec11.txt#L119) Hovering over water needs an upgrade.
 - [ ] [GF-096](reference/lucas_dec11.txt#L120) Picking up starts small (a few pieces at a time) and grows with upgrades; big items need a lift-strength upgrade.
 - [ ] [GF-097](reference/lucas_dec11.txt#L121) A carried bale sits clearly outside his body and never clips.
