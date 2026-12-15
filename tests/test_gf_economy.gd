@@ -98,3 +98,21 @@ func test_magnet_comes_late_and_is_capped() -> void:
 	assert_gte(Economy.upgrade_cost("magnet_arm", 0).to_float(), 20.0 * _first_bale(), "costs many early bales")
 	GameState.upgrades = {"baler": 1}
 	assert_false(Economy.is_unlocked("magnet_arm") and Economy.lock_reason("magnet_arm") == "", "not on sale at the start")
+
+
+## [GF-067] "The water robot unlocks much later than it used to": the Skimmer's plans come after the
+## Haul Bug's, at least half an hour after the first robot (the Haul Bug: 7 min), unless the base is
+## already at level 3.
+func test_water_robot_comes_late() -> void:
+	var def: Dictionary = {}
+	for d: Dictionary in Economy.read_json("res://data/research.json").get("story_unlocks", []):
+		if str(d.get("id", "")) == "skimmer_rig":
+			def = d
+	assert_false(def.is_empty(), "Skimmer Plans exist")
+	assert_true("haul_rig" in def.get("requires", []), "after the Haul Bug's plans")
+	var wait := 0.0
+	for c: Variant in def.get("when", []):
+		if str(c[0]) == "since_first_robot":
+			wait = float(c[1])
+	assert_gte(wait, 1800.0, "at least 30 min after the first robot")
+	assert_eq(Research.robot_requirement("skimmer"), "skimmer_rig", "no other way to the water robot")
