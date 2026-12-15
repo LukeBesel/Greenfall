@@ -231,12 +231,41 @@ func _probe_footprints(i: int, p: SitePrefab) -> int:
 		print("[sites] hub %d reach fix: %d ms over %d frames" % [i, Time.get_ticks_msec() - tf, SiteReach.frames_yielded - f0])
 	print("[sites] %s hub %d (%s): %d junk cells under its buildings cleared%s" % [planet_id, i, p.site_id, n,
 		"" if moved.is_empty() else ", anchors moved clear: " + ",".join(moved)])
+	_reseat_parts(i, p)
 	probed[i] = true  # [orbE] the loading screen waits for the start site's probe
 	if not moved.is_empty():
 		anchors_fixed.emit(i, p)
 	if walk and walk.terrain == terrain and prefab(i) == p:
 		landing_walk_ready.emit(i, walk)
 	return n
+
+
+## [todo-qa] GF-060: a buried part is placed when its cell is laid, often before the hub's solids
+## stand (Ochre's ground plate lies over the globe ground and arrives with the spread-out build).
+## Once the site's build work is done, a part inside one of its solids moves to the nearest open
+## ground, as _part_ground would have put it; parts laid after that keep out by themselves
+## (SphereField.part_space). Again after each rebuild of the site (a new stage).
+func _reseat_parts(i: int, p: SitePrefab) -> void:
+	var field: Variant = globe.get("field")
+	if not (field is SphereField) or not SiteReach._alive(p) or not p.is_inside_tree():
+		return
+	var t0: int = Time.get_ticks_msec()
+	while BuildBudget.active() and Time.get_ticks_msec() - t0 < 60000:
+		await get_tree().process_frame
+	for k: int in 3:
+		await get_tree().physics_frame
+	if not is_inside_tree() or not SiteReach._alive(p) or prefab(i) != p:
+		return
+	var space: PhysicsDirectSpaceState3D = p.get_world_3d().direct_space_state
+	(field as SphereField).part_space = space
+	var moved: int = (field as SphereField).reseat_parts(sites[i]["cells"], space)
+	if moved > 0:
+		print("[sites] %s hub %d: %d buried parts moved out of its solids" % [planet_id, i, moved])
+	if not p.has_meta("reseat_hooked"):
+		p.set_meta("reseat_hooked", true)
+		p.rebuilt.connect(func() -> void:
+			if is_inside_tree() and SiteReach._alive(p) and prefab(i) == p:
+				_reseat_parts(i, p))
 
 
 func probe_cells(i: int, p: SitePrefab) -> int:
