@@ -1056,3 +1056,55 @@ func test_section_names_follow_the_survey_and_stop_at_its_edges() -> void:
 		assert_eq(town.section_name(cell), tr("East Bank"))
 	assert_eq(town.section_name(-1), "")
 	assert_eq(town.section_name(globe.planet.hubs[1]), "")
+
+
+func test_bank_progress_follows_far_work_without_triggering_story() -> void:
+	var previous := Bellford.inst
+	Bellford.inst = town
+	var old_totals := town.totals.duplicate()
+	var old_shares := town.shares.duplicate()
+	town._measure_bank("east", town.east_cells)
+	town._measure_bank("west", town.west_cells)
+	var before := Bellford.progress_at(globe.grid, target)
+	assert_eq(before.get("name"), tr("East Bank"))
+	assert_eq(before.get("n"), town.totals.east.y)
+	assert_eq(before.get("ok"), town.totals.east.y - 1)
+	var west := town.section_progress(town.west_cells[0])
+	assert_eq(west.get("name"), tr("West Bank"))
+	assert_eq(west.get("n"), town.totals.west.y)
+	globe.cells.junk[target] = 0.0
+	town._measure_bank("east", town.east_cells)
+	assert_eq(Bellford.progress_at(globe.grid, target).get("frac"), 1.0)
+	assert_eq(town.section_progress(town.west_cells[0]), west)
+	assert_eq(Bellford.progress_at(globe.grid, globe.planet.hubs[1]), {})
+	assert_eq(Bellford.progress_at(null, target), {})
+	assert_false(GameState.flags.has(Bellford.FLAG_BANKS))
+	town.totals = old_totals
+	town.shares = old_shares
+	Bellford.inst = previous
+
+
+## F036. A save can strand a loaded driver on the wrong bank. It must
+## preserve cargo without suppressing reachable work for the home crew.
+func test_stranded_driver_waits_for_repair_without_hiding_home_bales() -> void:
+	var lost := crew.spawn("haulbug", 0, target, home)
+	lost.carry = [7.0]
+	crew.spawn("haulbug", 0, home, home)
+	var west: Array[int] = []
+	for c: int in town.west_cells:
+		if _dry(c):
+			west.append(c)
+	west.sort_custom(func(a: int, b: int) -> bool: return globe.grid.distance_m(a, home) < globe.grid.distance_m(b, home))
+	for i: int in 2:
+		var cell := west[20 + i * 7]
+		crew.bales.append({"id": i + 1, "cell": cell, "dir": globe.grid.centers[cell], "value": 10.0, "units": 1.0, "claimed": ""})
+	crew.from_dict(JSON.parse_string(JSON.stringify(crew.to_dict())))
+	crew.run_far(150.0, 0.5)
+	assert_true(crew.bales.is_empty())
+	assert_true(crew._skip.is_empty())
+	assert_eq(crew.units[0].carry, [7.0])
+	assert_almost_eq(crew.cashed, 20.0 * Hub.trade_mult(), 0.001)
+	GameState.flags[Bellford.FLAG_FIXED] = true
+	crew.run_far(600.0, 0.5)
+	assert_true(crew.units[0].carry.is_empty())
+	assert_almost_eq(crew.cashed, 27.0 * Hub.trade_mult(), 0.001)

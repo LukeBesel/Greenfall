@@ -748,16 +748,21 @@ func _refresh_progress() -> void:
 	var here: Dictionary = pr["local"]
 	var planet_name: String = tr(str(Economy.planet.get("name", "Verdance")))
 	var planet_pct := HUD.fmt_small_pct(float(pr["frac"]) * 100.0)
+	_areas_lbl.tooltip_text = tr("%s of %s hexes around the bases") % [_num(int(pr["ok"])), _num(int(pr["n"]))]
+	_areas_lbl.mouse_filter = Control.MOUSE_FILTER_PASS
 	if not here.is_empty():
-		var hn: int = int(here.get("n", 0))
-		var hok: int = int(here.get("ok", 0))
-		_pct.text = tr("%s%% clean") % _area_pct(here)
+		var bank := {}
+		if here.get("kind", "") == "home" and sphere_grid and patch_cell_provider.is_valid():
+			bank = Bellford.progress_at(sphere_grid, int(patch_cell_provider.call()))
+		var local := here if bank.is_empty() else bank
+		var hn: int = int(local.get("n", 0))
+		var hok: int = int(local.get("ok", 0))
+		_pct.text = tr("%s%% clean") % _area_pct(local)
 		_pct_sub.text = tr("%s of %s hexes") % [_num(hok), _num(hn)]
 		_bar.value = 100.0 * hok / maxf(hn, 1.0)
 		if _card_title:
 			_card_title.text = str(here.get("name", ""))
-			var bank := Bellford.section_at(sphere_grid, int(patch_cell_provider.call())) if sphere_grid and patch_cell_provider.is_valid() else ""
-			_card_sub.text = bank if bank != "" else tr("This base")
+			_card_sub.text = str(bank.name) if not bank.is_empty() else tr("This base")
 		# The route stays below the headline, even when a side town is selected.
 		_areas_lbl.text = tr("%s: %s%% clean") % [planet_name, planet_pct]
 	else:

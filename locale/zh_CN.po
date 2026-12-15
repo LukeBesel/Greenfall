@@ -676,8 +676,8 @@ msgstr "一起绽放"
 msgid "LIGHT  WATER  LIFE"
 msgstr "光  水  生命"
 
-#: planet/orbit_layers.gd:281 planet/sites/orbit_sites.gd:427 robots/sphere/command_overlay.gd:206
-#: robots/sphere/command_overlay.gd:287 story/treasures.gd:218 ui/bench_bots.gd:233
+#: planet/orbit_layers.gd:281 planet/sites/orbit_sites.gd:427 robots/sphere/command_overlay.gd:207
+#: robots/sphere/command_overlay.gd:288 story/treasures.gd:218 ui/bench_bots.gd:233
 msgid "Base %d"
 msgstr "基地 %d"
 
@@ -685,68 +685,68 @@ msgstr "基地 %d"
 msgid "Press  {open_globe}  to see how much of the planet is clean"
 msgstr "按  {open_globe}  看看星球有多少已经干净"
 
-#: planet/bellford/bellford.gd:155
+#: planet/bellford/bellford.gd:167
 msgid "West Bank"
 msgstr "西岸"
 
-#: planet/bellford/bellford.gd:157
+#: planet/bellford/bellford.gd:168
 msgid "East Bank"
 msgstr "东岸"
 
-#: planet/bellford/bellford.gd:194
+#: planet/bellford/bellford.gd:221
 msgid "Rocket parts recovered from both banks."
 msgstr "两岸的火箭零件都找到了。"
 
-#: planet/bellford/bellford.gd:297
+#: planet/bellford/bellford.gd:324
 msgid "Repair the Wend Bridge"
 msgstr "修好温德桥"
 
-#: planet/bellford/bellford.gd:298
+#: planet/bellford/bellford.gd:325
 msgid "Use {interact} at the west end of the bridge."
 msgstr "在桥的西端按{interact}。"
 
-#: planet/bellford/bellford.gd:298 story/objectives.gd:3627 ui/list_detail.gd:1053
+#: planet/bellford/bellford.gd:325 story/objectives.gd:3627 ui/list_detail.gd:1053
 #: ui/objective_card.gd:494 ui/objective_card.gd:866
 msgid "Dig up parts, or find them in trash."
 msgstr "挖出零件，或者在垃圾里找。"
 
-#: planet/bellford/bellford.gd:299
+#: planet/bellford/bellford.gd:326
 msgid "The bridge controls are on your side. The crew can cross once you fix it."
 msgstr "桥的控制台在你这边。修好桥，队员们就能过河了。"
 
-#: planet/bellford/bellford.gd:307 planet/bellford/bellford.gd:434
+#: planet/bellford/bellford.gd:334 planet/bellford/bellford.gd:461
 msgid "Clean the west bank"
 msgstr "清理西岸"
 
-#: planet/bellford/bellford.gd:307
+#: planet/bellford/bellford.gd:334
 msgid "Clean the east bank"
 msgstr "清理东岸"
 
-#: planet/bellford/bellford.gd:308
+#: planet/bellford/bellford.gd:335
 msgid "Clear blocks with your crew to recover rocket parts."
 msgstr "和队员一起清理街区，找回火箭零件。"
 
-#: planet/bellford/bellford.gd:313
+#: planet/bellford/bellford.gd:340
 msgid "Clear blocks near home to reach the bridge controls."
 msgstr "清理基地附近的街区，找到桥的控制台。"
 
-#: planet/bellford/bellford.gd:314
+#: planet/bellford/bellford.gd:341
 msgid "There are rocket parts on both banks. Start on this side of the Wend."
 msgstr "两岸都有火箭零件。先从温德河这边找起。"
 
-#: planet/bellford/bellford.gd:316
+#: planet/bellford/bellford.gd:343
 msgid "Cross the bridge, Lumi. Your crew can bring the bales back."
 msgstr "过桥吧，露米。队员们能把压缩包运回来。"
 
-#: planet/bellford/bellford.gd:318 story/objectives.gd:2268 systems/glim/glim_guide.gd:465
+#: planet/bellford/bellford.gd:345 story/objectives.gd:2268 systems/glim/glim_guide.gd:465
 msgid "Let your crew handle heavy junk or buy Lift Strength II at the workbench."
 msgstr "把重型垃圾交给队员，或在工作台购买二级起重力。"
 
-#: planet/bellford/bellford.gd:439
+#: planet/bellford/bellford.gd:466
 msgid "E   Repair the Wend Bridge  (%s)"
 msgstr "E   修理Wend 桥（%s）"
 
-#: planet/bellford/bellford.gd:461
+#: planet/bellford/bellford.gd:488
 msgid "Wend Bridge open. Your crew can cross now."
 msgstr "Wend 桥已通行。你的队伍可以过桥了。"
 
@@ -879,7 +879,7 @@ msgstr "修好这里的前哨站：%d / %d"
 msgid "Build on the marked spot: %s (%s)"
 msgstr "在标记的位置建造：%s (%s)"
 
-#: planet/sites/hub_purpose.gd:295 robots/sphere/command_overlay.gd:148
+#: planet/sites/hub_purpose.gd:295 robots/sphere/command_overlay.gd:149
 msgid "Build a robot at the Bot Bay"
 msgstr "在机器人舱建造一台机器人"
 
@@ -949,7 +949,7 @@ msgid "Asleep: %d of %d hexes clean"
 msgstr "沉睡中：%d / %d 个六角格已清理"
 
 #: planet/sites/hub_purpose.gd:537 robots/fabricator/bot_fabricator.gd:1050 ui/bench_bots.gd:679
-#: ui/globe_view.gd:770 ui/system_map.gd:910
+#: ui/globe_view.gd:775 ui/system_map.gd:910
 msgid "%d of %d bases clean"
 msgstr "%d / %d 座基地已干净"
 
@@ -957,7 +957,7 @@ msgstr "%d / %d 座基地已干净"
 msgid "%s   BASES %d/%d"
 msgstr "%s   基地 %d/%d"
 
-#: planet/sites/hub_purpose.gd:542
+#: planet/sites/hub_purpose.gd:542 ui/hud.gd:503
 msgid "%s   %s%% CLEAN"
 msgstr "%s   已清理 %s%%"
 
@@ -973,7 +973,7 @@ msgstr "%d 个基地都立起来了。到火箭那里造推进器吧。"
 msgid "100% restored"
 msgstr "已修复100%"
 
-#: planet/sites/hub_purpose.gd:1028 ui/globe_view.gd:762 ui/system_map.gd:916
+#: planet/sites/hub_purpose.gd:1028 ui/globe_view.gd:767 ui/system_map.gd:916
 msgid "%s: %s%% clean"
 msgstr "%s：%s%% 干净"
 
@@ -1567,7 +1567,7 @@ msgstr "下一级"
 msgid "Cleaners"
 msgstr "清洁队"
 
-#: robots/sphere/command_overlay.gd:17 robots/sphere/command_overlay.gd:290 robots/sphere/crew_talk.gd:71
+#: robots/sphere/command_overlay.gd:17 robots/sphere/command_overlay.gd:291 robots/sphere/crew_talk.gd:71
 #: ui/bench_bots.gd:394 ui/bench_bots.gd:753 ui/coin_flight.gd:155
 #: ui/currency_cluster.gd:325
 msgid "Haulers"
@@ -1605,97 +1605,97 @@ msgstr "涂出要先打捞的水面。"
 msgid "ROBOT COMMAND"
 msgstr "机器人指挥"
 
-#: robots/sphere/command_overlay.gd:140 systems/events.gd:1133
+#: robots/sphere/command_overlay.gd:141 systems/events.gd:1133
 msgid "Signal %d%%"
 msgstr "信号 %d%%"
 
-#: robots/sphere/command_overlay.gd:145
+#: robots/sphere/command_overlay.gd:146
 msgid "No robots here yet."
 msgstr "这里还没有机器人。"
 
-#: robots/sphere/command_overlay.gd:148 story/objectives.gd:623 data/objectives.json:objectives[bench2].text
+#: robots/sphere/command_overlay.gd:149 story/objectives.gd:623 data/objectives.json:objectives[bench2].text
 msgid "Build the Bot Bay"
 msgstr "建造机器人舱"
 
-#: robots/sphere/command_overlay.gd:152 robots/sphere/command_overlay.gd:294 story/launch_jobs.gd:152
+#: robots/sphere/command_overlay.gd:153 robots/sphere/command_overlay.gd:295 story/launch_jobs.gd:152
 msgid "%d robot"
 msgid_plural "%d robots"
 msgstr[0] "%d 台机器人"
 
-#: robots/sphere/command_overlay.gd:156 ui/bench_bots.gd:765
+#: robots/sphere/command_overlay.gd:157 ui/bench_bots.gd:765
 msgid "About %d hexes an hour"
 msgstr "每小时约 %d 个六角格"
 
-#: robots/sphere/command_overlay.gd:176
+#: robots/sphere/command_overlay.gd:177
 msgid "Bales in transit"
 msgstr "运送中的捆包"
 
-#: robots/sphere/command_overlay.gd:209 ui/bench_bots.gd:480 ui/bench_bots.gd:511
+#: robots/sphere/command_overlay.gd:210 ui/bench_bots.gd:480 ui/bench_bots.gd:511
 #: ui/bench_bots.gd:704 data/fabricator.json:name
 msgid "Bot Fabricator"
 msgstr "机器人制造机"
 
-#: robots/sphere/command_overlay.gd:246
+#: robots/sphere/command_overlay.gd:247
 msgid "Robots here: all %d"
 msgstr "这里的机器人：全部 %d"
 
-#: robots/sphere/command_overlay.gd:247
+#: robots/sphere/command_overlay.gd:248
 msgid "Robots here: %d of %d"
 msgstr "这里的机器人：%d / %d"
 
-#: robots/sphere/command_overlay.gd:250
+#: robots/sphere/command_overlay.gd:251
 msgid "%d on the way, %d working here"
 msgstr "%d 正在路上，%d 在这里工作"
 
-#: robots/sphere/command_overlay.gd:253
+#: robots/sphere/command_overlay.gd:254
 msgid "D-pad left / right: how many come"
 msgstr "十字键左 / 右：来几个"
 
-#: robots/sphere/command_overlay.gd:254
+#: robots/sphere/command_overlay.gd:255
 msgid "Click - or + (or keys - +): how many come"
 msgstr "点击 - 或 +（或按键 - +）：来几个"
 
-#: robots/sphere/command_overlay.gd:283
+#: robots/sphere/command_overlay.gd:284
 msgid "OTHER BASES"
 msgstr "其他基地"
 
-#: robots/sphere/command_overlay.gd:295 robots/sphere/crew_talk.gd:100
+#: robots/sphere/command_overlay.gd:296 robots/sphere/crew_talk.gd:100
 msgid "%d working"
 msgstr "%d 台在工作"
 
-#: robots/sphere/command_overlay.gd:305
+#: robots/sphere/command_overlay.gd:306
 msgid "Your robots will work here first."
 msgstr "你的机器人会先在这里干活。"
 
-#: robots/sphere/command_overlay.gd:309 robots/sphere/command_overlay.gd:560
+#: robots/sphere/command_overlay.gd:310 robots/sphere/command_overlay.gd:561
 msgid "Drag to a work hex."
 msgstr "拖到需要工作的地块上。"
 
-#: robots/sphere/command_overlay.gd:311 robots/sphere/sphere_command.gd:607
+#: robots/sphere/command_overlay.gd:312 robots/sphere/sphere_command.gd:607
 msgid "This robot is busy."
 msgstr "这个机器人正忙。"
 
-#: robots/sphere/command_overlay.gd:319 robots/sphere/command_overlay.gd:325
+#: robots/sphere/command_overlay.gd:320 robots/sphere/command_overlay.gd:326
 msgid "Hold %s to paint   Hold %s to erase   %s to go back"
 msgstr "按住%s涂抹   按住%s擦除   按%s返回"
 
-#: robots/sphere/command_overlay.gd:329
+#: robots/sphere/command_overlay.gd:330
 msgid "Left mouse: paint   Right mouse: erase   %s: back"
 msgstr "鼠标左键：涂   鼠标右键：擦除   %s：返回"
 
-#: robots/sphere/command_overlay.gd:333
+#: robots/sphere/command_overlay.gd:334
 msgid "Drag to pan · Shift-drag to paint"
 msgstr "拖动平移 · 按住 Shift 拖动标记"
 
-#: robots/sphere/command_overlay.gd:336 robots/sphere/command_overlay.gd:342
+#: robots/sphere/command_overlay.gd:337 robots/sphere/command_overlay.gd:343
 msgid "%s · Send nearest robot"
 msgstr "%s · 派出最近的机器人"
 
-#: robots/sphere/command_overlay.gd:340
+#: robots/sphere/command_overlay.gd:341
 msgid "Click %s to send the nearest robot"
 msgstr "按下%s派出最近的机器人"
 
-#: robots/sphere/command_overlay.gd:345
+#: robots/sphere/command_overlay.gd:346
 msgid "%s · Next job"
 msgstr "%s · 下一项任务"
 
@@ -1923,7 +1923,7 @@ msgstr "里程碑：%d 个六角格已清理！"
 msgid "E   Fix the workbench"
 msgstr "E   修理工作台"
 
-#: scenes/slice_orbit.gd:605 systems/camp/camp.gd:211 ui/hud.gd:924
+#: scenes/slice_orbit.gd:605 systems/camp/camp.gd:211 ui/hud.gd:925
 msgid "E   Open the workbench"
 msgstr "E   打开工作台"
 
@@ -1996,7 +1996,7 @@ msgstr "继续游戏：第一个街区仍然开放，基地等级 %d。"
 msgid "%dh %02dm"
 msgstr "%d时%02d分"
 
-#: steam/demo_end_screen.gd:124 ui/globe_view.gd:901 ui/upgrade_card.gd:314
+#: steam/demo_end_screen.gd:124 ui/globe_view.gd:906 ui/upgrade_card.gd:314
 msgid "%d min"
 msgstr "%d 分钟"
 
@@ -2826,7 +2826,7 @@ msgstr "唤醒第 %d 座基地(共 %d 座)"
 msgid "A memory shard lay under the trash."
 msgstr "垃圾下面有一块记忆碎片。"
 
-#: story/signal_tower.gd:36 ui/hud.gd:548
+#: story/signal_tower.gd:36 ui/hud.gd:549
 msgid "WREN SIGNAL   %d%%"
 msgstr "WREN 信号   %d%%"
 
@@ -4068,7 +4068,7 @@ msgstr "这是灾难前的歌！Juno能播放你的光盘。"
 msgid "Replay or switch songs"
 msgstr "重播或切歌"
 
-#: systems/camp/bot_bay.gd:95 ui/hud.gd:914
+#: systems/camp/bot_bay.gd:95 ui/hud.gd:915
 msgid "E   open the Bot Bay"
 msgstr "E   打开机器人舱"
 
@@ -4614,7 +4614,7 @@ msgstr "关闭"
 msgid "Build the drive"
 msgstr "建造推进器"
 
-#: tools/walk_map.gd:80 ui/hud.gd:628
+#: tools/walk_map.gd:80 ui/hud.gd:629
 msgid "%s  BASE"
 msgstr "%s  基地"
 
@@ -4931,7 +4931,7 @@ msgstr "%s 剩余时间"
 msgid "You’ll need %s to refill the reserve."
 msgstr "升级后储备金还差 %s。"
 
-#: ui/bench_bots.gd:751 ui/globe_view.gd:760
+#: ui/bench_bots.gd:751 ui/globe_view.gd:765
 msgid "This base"
 msgstr "这个基地"
 
@@ -5160,7 +5160,7 @@ msgstr "喷洒范围"
 msgid "Refill"
 msgstr "补水"
 
-#: ui/builder_panel.gd:21 ui/globe_view.gd:243 ui/hud.gd:680
+#: ui/builder_panel.gd:21 ui/globe_view.gd:243 ui/hud.gd:681
 #: ui/settings_panel.gd:943 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr "清理"
@@ -6040,7 +6040,7 @@ msgstr "灯笼机器人"
 msgid "Music"
 msgstr "音乐"
 
-#: ui/glim_panel.gd:73 ui/globe_view.gd:1209
+#: ui/glim_panel.gd:73 ui/globe_view.gd:1214
 msgid "%s  close"
 msgstr "%s  关闭"
 
@@ -6188,7 +6188,7 @@ msgstr "在基地间旅行"
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_globe}  close"
 msgstr "[k]拖动旋转   ·   滚动缩放   ·   [/k][p]{@look}  旋转     {zoom_out}{zoom_in}  缩放     {@dpad}  发射列表     [/p]{open_globe}  关闭"
 
-#: ui/globe_view.gd:317 ui/globe_view.gd:1216
+#: ui/globe_view.gd:317 ui/globe_view.gd:1221
 msgid "Find Lumi"
 msgstr "找到 Lumi"
 
@@ -6216,43 +6216,43 @@ msgstr "新地图      %s"
 msgid "Land %d%% clean  ·  %s %d%% restored"
 msgstr "地表已清理 %d%%  ·  %s已修复 %d%%"
 
-#: ui/globe_view.gd:754 ui/globe_view.gd:764 ui/system_map.gd:714
-msgid "%s%% clean"
-msgstr "%s%% 干净"
-
-#: ui/globe_view.gd:755
-msgid "%s of %s hexes"
-msgstr "%s / %s 个六角格"
-
-#: ui/globe_view.gd:765 ui/system_map.gd:918
+#: ui/globe_view.gd:751 ui/globe_view.gd:770 ui/system_map.gd:918
 msgid "%s of %s hexes around the bases"
 msgstr "基地周围 %s / %s 个六角格"
 
-#: ui/globe_view.gd:769
+#: ui/globe_view.gd:760 ui/globe_view.gd:769 ui/system_map.gd:714
+msgid "%s%% clean"
+msgstr "%s%% 干净"
+
+#: ui/globe_view.gd:761
+msgid "%s of %s hexes"
+msgstr "%s / %s 个六角格"
+
+#: ui/globe_view.gd:774
 msgid "How much is clean"
 msgstr "已经干净了多少"
 
-#: ui/globe_view.gd:790
+#: ui/globe_view.gd:795
 msgid "%s   %d%% CLEAN"
 msgstr "%s   已清理 %d%%"
 
-#: ui/globe_view.gd:883
+#: ui/globe_view.gd:888
 msgid "of the ground around your bases is clean"
 msgstr "基地周围的土地已清理干净"
 
-#: ui/globe_view.gd:885
+#: ui/globe_view.gd:890
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "的星球已收复  ·  %s / %s 个陆地六角格"
 
-#: ui/globe_view.gd:1205
+#: ui/globe_view.gd:1210
 msgid "{@look}  turn the planet     {zoom_out}{zoom_in}  zoom"
 msgstr "{@look}  转动星球     {zoom_out}{zoom_in}  缩放"
 
-#: ui/globe_view.gd:1206
+#: ui/globe_view.gd:1211
 msgid "Drag to turn the planet. Scroll to zoom."
 msgstr "拖动可以转动星球。滚动可以缩放。"
 
-#: ui/globe_view.gd:1215
+#: ui/globe_view.gd:1220
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr "[k]拖动旋转   ·   滚动缩放   ·   [/k][p]{@look}  旋转     {zoom_out}{zoom_in}  缩放     [/p]{open_globe}  关闭"
 
@@ -6380,52 +6380,52 @@ msgstr "Lumi 达到了 %d 级%s"
 msgid "OLD TOWN   0%"
 msgstr "老城区   0%"
 
-#: ui/hud.gd:621
+#: ui/hud.gd:622
 msgid "HEX  %d%% CLEAN"
 msgstr "六角格  已清理 %d%%"
 
-#: ui/hud.gd:669
+#: ui/hud.gd:670
 msgid "CARRYING %d/%d"
 msgstr "携带 %d/%d"
 
-#: ui/hud.gd:787
+#: ui/hud.gd:788
 msgid "HEX  CLEAN"
 msgstr "六角格  已清理"
 
-#: ui/hud.gd:791
+#: ui/hud.gd:792
 msgid "HEX  %s"
 msgstr "六角格  %s"
 
-#: ui/hud.gd:794
+#: ui/hud.gd:795
 msgid "  SUSTAIN %d%%"
 msgstr "  稳定 %d%%"
 
-#: ui/hud.gd:796
+#: ui/hud.gd:797
 msgid "  THIRSTY"
 msgstr "  缺水"
 
 #. %s is the interact key or pad button glyph (E / A).
-#: ui/hud.gd:958
+#: ui/hud.gd:959
 msgid "%s   pick up bale"
 msgstr "%s   拿起捆包"
 
-#: ui/hud.gd:959
+#: ui/hud.gd:960
 msgid "%s   dig up part"
 msgstr "%s   挖出零件"
 
-#: ui/hud.gd:960
+#: ui/hud.gd:961
 msgid "%s   read memory shard"
 msgstr "%s   阅读记忆碎片"
 
-#: ui/hud.gd:961
+#: ui/hud.gd:962
 msgid "%s   pick up the seed tin"
 msgstr "%s   拿起种子罐"
 
-#: ui/hud.gd:962
+#: ui/hud.gd:963
 msgid "%s   set bale down"
 msgstr "%s   放下捆包"
 
-#: ui/hud.gd:963
+#: ui/hud.gd:964
 msgid "%s   workbench"
 msgstr "%s   工作台"
 

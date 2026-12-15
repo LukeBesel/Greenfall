@@ -496,10 +496,11 @@ func _sample_area(orb: SliceOrbit, delta: float) -> void:
 	if not _base_lines.is_empty():
 		if site == 0 and orb.globe and patch and patch.is_inside_tree() and Bellford.active():
 			var cell := orb.globe.grid.cell_at(patch.global_position.normalized())
-			var bank := Bellford.section_at(orb.globe.grid, cell)
-			if bank != "":
+			var bank := Bellford.progress_at(orb.globe.grid, cell)
+			if not bank.is_empty():
 				var parts := split_line(_base_lines.field)
-				_base_lines.field = parts[0] + " · " + bank.to_upper() + "   " + parts[1]
+				_base_lines.frac = bank.frac
+				_base_lines.field = tr("%s   %s%% CLEAN") % [parts[0] + " · " + str(bank.name).to_upper(), fmt_area_pct(bank.frac)]
 		Hitch.mark("hud base lines", ht)
 		return
 	if orb and orb.sites:

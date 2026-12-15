@@ -2033,6 +2033,11 @@ func _find_job(u: Dictionary) -> bool:
 	_first_jobs.erase(u.slot)
 	var role: String = u["role"]
 	var here: int = unit_cell(u)
+	# Failed routes hide a job from the whole crew. A home robot stranded
+	# across the broken bridge must wait with its load before trying any.
+	if crossing and role != "skim" and int(u["hub"]) == hub_cell and crossing.cut_off(land_cell(here)):
+		u["idle"] = "no path"
+		return false
 	if role == "haul":
 		if u["type"] == "multibot" and float(u["hopper"]) > 0.0:
 			_drop_bale(u)  # a partial load from its previous job

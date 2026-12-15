@@ -133,9 +133,10 @@ static func card_lines(p_cmd: SphereCommand, available: float = INF) -> Array:
 		var cell := p_cmd.hover_cell
 		if cell < 0 and p_cmd.cam and p_cmd.cam.command_focus != Vector3.ZERO:
 			cell = p_cmd.grid.cell_at(p_cmd.cam.command_focus)
-		var section := crew.crossing.town.section_name(cell)
-		if section != "":
-			out[0].text += "   ·   " + section.to_upper()
+		if p_cmd.in_signal(cell) and p_cmd.focus_in_signal():
+			var bank: Dictionary = crew.crossing.town.section_progress(cell)
+			if not bank.is_empty():
+				out.append({"text": "%s   %d / %d" % [str(bank.name).to_upper(), bank.ok, bank.n], "col": UITheme.MUTED, "size": 14})
 	if not p_cmd.focus_in_signal():
 		out.append({"text": TranslationServer.translate("Signal %d%%") % 0, "col": Color.CYAN, "size": 16})
 		return out

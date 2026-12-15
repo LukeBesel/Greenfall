@@ -150,12 +150,39 @@ func _split_banks() -> void:
 
 
 ## Use the measured survey, never the infinite half-plane beyond the river.
-func section_name(cell: int) -> String:
+func _bank_key(cell: int) -> String:
 	if west_cells.has(cell):
-		return tr("West Bank")
+		return "west"
 	if east_cells.has(cell):
-		return tr("East Bank")
+		return "east"
 	return ""
+
+
+func section_name(cell: int) -> String:
+	return _bank_label(_bank_key(cell))
+
+
+func _bank_label(key: String) -> String:
+	match key:
+		"west": return tr("West Bank")
+		"east": return tr("East Bank")
+	return ""
+
+
+## Read the crossing objective's cached survey. Opening a map must never
+## advance the story or substitute the base radius for a bank boundary.
+func section_progress(cell: int) -> Dictionary:
+	var key := _bank_key(cell)
+	var counts: Vector2i = totals.get(key, Vector2i.ZERO)
+	if counts.y <= 0:
+		return {}
+	return {"name": _bank_label(key), "ok": counts.x, "n": counts.y, "frac": float(counts.x) / counts.y}
+
+
+static func progress_at(grid: SphereGrid, cell: int) -> Dictionary:
+	if cell < 0 or not active() or not inst.inland() or inst.so.globe.grid != grid:
+		return {}
+	return inst.section_progress(cell)
 
 
 static func section_at(grid: SphereGrid, cell: int) -> String:
