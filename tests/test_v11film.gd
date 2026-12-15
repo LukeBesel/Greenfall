@@ -45,8 +45,8 @@ func test_wren_is_the_only_voice_and_says_the_whole_chain() -> void:
 		assert_lt(str(l[0]).length(), 115, "%s: one short line" % key)
 		all += " " + str(l[0]).to_lower()
 	assert_lte(lines.size(), 10, "few lines: the pictures carry it")
-	# Who sleeps and why, what Lumi keeps, why she lets go, why she cannot follow, the first job.
-	for need: String in ["green", "trash", "people sleep", "last plants", "glass", "tray", "pod", "let you go", "engines", "find you", "workbench", "signal tower"]:
+	# Who sleeps and why, what Lumi keeps, why he lets go, why he cannot follow, the first job.
+	for need: String in ["green", "trash", "settlers sleep", "last plants", "glass", "tray", "pod", "let you go", "engines", "find you", "workbench", "signal tower"]:
 		assert_true(all.contains(need), "the film says: %s" % need)
 	for gone: String in ["ledger", "hull breach", "came apart", "for days", "little seed-keeper"]:
 		assert_false(all.contains(gone), "not in the film any more: %s" % gone)
