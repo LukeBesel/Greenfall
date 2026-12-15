@@ -2,10 +2,8 @@
 
 **Game-wide rule for every contributor.** Treat each [playthrough example](ROADMAP.md#mac-playthrough-notes--december-13) as a test case for a wider problem. Find every place the same behavior occurs, fix the shared cause where possible and verify the example plus a different case. Apply this to every feature, screen, input method, base and planet where relevant. Start on Verdance. Record coverage, exceptions and remaining checks in the [handoff](HANDOFF.md#how-to-verify-a-shared-fix).
 
-Development resumed after the Mac walkthrough. The current source is on
-The latest private Mac update [2b6674bc](https://github.com/LukeBesel/Greenfall/commit/2b6674bc83809fefccb3871cc28df5cf4e784616) includes the west bank, persistent goal hints, Juno introduction, CD guidance and Keepsakes. ZIP integrity, patch reconstruction and Linux release headless Verdance boot passed. Native Mac loading and controller play remain unverified.
-The verified private patch [b3b816c8](https://github.com/LukeBesel/Greenfall/commit/b3b816c830f2550338f2e5074148f93d4d1be367) predates the site reach and Mac loading budget changes.
-It includes the navigation, loading, settings, crew art and music changes below.
+Current source is on [codex/planet-one](https://github.com/LukeBesel/Greenfall/tree/codex/planet-one).
+The latest private Mac patch [a8d16185](https://github.com/LukeBesel/Greenfall/commit/a8d1618579e033216e1a06d3d8cb25f2e8517728) includes camera and focus changes, Codex discovery, the west bank, persistent goals, Juno, CD guidance and Keepsakes.
 Apply it to the **original eac1c823** app. Keep the resulting copy separate and back up saves before testing. The [Dec 9 notes](HANDOFF_2026-12-09.md)
 are historical. Their branch, update script and integration instructions are obsolete here.
 
@@ -100,11 +98,13 @@ Only a fresh Verdance landing sets wend_local_route. Continue retains the origin
 
 **Keepsakes after a0fcede8.** Use the initial site transform for consistent planet shots. Detect uniform old frames without rewriting player files. Compare only two usable captures. Show the surviving shot, Photo mode path and empty state if needed. Rapid panel changes no longer focus detached controls. GUT extras and photo_mode passed 18 tests and 369 assertions without engine errors. Still check actual Metal readback after a new landing, travel and save reload. Missing historical frames cannot be recreated from already cleared land.
 
-**Patch test and next step.** Greenfall-Mac-eac1c823-to-2b6674bc.zip SHA-256 decc618cd7bde5edd30a2abdf9179f3ccfbe69590458a3bf7e9d38da67addfc5. Fresh release pack with --no-intro ran 2,400 frames, loaded in 12.131 s with a 419 ms longest loading frame on Linux headless. Profile outposts and first rendered frames on native Mac before claiming a smooth start. For Codex onboarding start with systems/achievements.gd early tower suppression and ui/codex_screen.gd open_screen. Keep bulk retroactive discoveries quiet and teach one actual find, then verify returning to the same task.
+**Earlier patch test.** Greenfall-Mac-eac1c823-to-2b6674bc.zip SHA-256 decc618cd7bde5edd30a2abdf9179f3ccfbe69590458a3bf7e9d38da67addfc5. Fresh release pack with --no-intro ran 2,400 frames, loaded in 12.131 s with a 419 ms longest loading frame on Linux headless. Profile outposts and first rendered frames on native Mac before claiming a smooth start.
 
 **Codex onboarding after 2b6674bc.** One new non-landmark find from live scans teaches the book with keyboard or Pause > Codex. Leave catch-up quiet. Preserve the pending entry across reload and explicit tab opens. Focus the named entry on a normal visit. GUT achievements, subtitles and overlay_keys passed 33 tests and 902 assertions including a headless Verdance glass discovery, open and close actions, assignment continuity and movement re-enable. Six localization checks passed. The separate one_planet suite still has two retired story checks pending. Check native pad focus and the timing of first cleanup against spoken guidance.
 
 **Movement and camera after 8355bcdc.** Clear pending mouse and controller turns, yaw prediction and duplicate gesture state at control handoff. Window and app focus loss or suspension release held actions even when paused. Return settles captured motion. GUT input_feel, input_glyphs, camera_bot, sphere_lens and overlay_keys passed 53 tests and 1,024 assertions. Native Mac check remains open. Hold W while orbiting the bench, switch apps with a menu open, release W outside, then return and close the menu. Verify no drift, stored turn or lost next click with smoothing both on and off. Check quick turns during uninterrupted play separately.
+
+**a8d16185 Mac playtest.** ZIP SHA-256 b808a790b08d9d162c13af99caaeed90f7aa7ffba62fdfc92ec7f67b893eb1b1. Checked archive integrity and installer shell, rejected wrong base, verified reconstructed pack. Linux release headless Verdance boot with --no-intro ran 2,400 frames, 12.901 s to ready and 418 ms longest loading frame. Headless loads meshes on the main thread. Do not infer Metal timing from it. Next check is a native cold start with the intro and the window handoff steps above.
 
 ## How to verify a shared fix
 
