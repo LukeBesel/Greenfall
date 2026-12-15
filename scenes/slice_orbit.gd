@@ -213,6 +213,7 @@ func build(p_world: Node3D) -> void:
 		w.add_child(la)
 		la.setup(w, globe, LifeCfg.planet_id)  # its bed: data/sound.json planets.<id>.ambience.life
 		BuildBudget.lap("orbit verdure")
+		await BuildBudget.check("orbit verdure")
 	var lumi_level := LumiLevel.new()
 	lumi_level.name = "LumiLevel"
 	lumi_level.world = w
@@ -222,6 +223,8 @@ func build(p_world: Node3D) -> void:
 	var rain_bed := RainBed.new()  # the sound of a shower; silent without a Rainfall node (audio/rain_bed.gd)
 	w.add_child(rain_bed)
 	rain_bed.setup(w)
+	if BuildBudget.active():
+		await BuildBudget.pause("orbit before hud")
 	if not (DevHooks.has("orbit-nohud") or DevHooks.has("no-hud")):
 		var hud := HUD.new()
 		hud.patch = w.get("patch")
@@ -236,6 +239,7 @@ func build(p_world: Node3D) -> void:
 	await BuildBudget.check("orbit hud")  # [orbE]
 	_build_upgrades()
 	BuildBudget.lap("orbit upgrades")
+	await BuildBudget.check("orbit upgrades")
 	w.call("_setup_research_codex")  # slice.gd's own: Research, Achievements, the Codex (UI + data)
 	BuildBudget.lap("orbit codex")
 	await BuildBudget.check("orbit codex")  # [orbE]
@@ -261,6 +265,8 @@ func build(p_world: Node3D) -> void:
 		(w.get("patch") as Patch).restore_cargo(OrbitMigrate.lumi_cargo())
 	globe.stats["site_patch_hud_ms"] = Time.get_ticks_msec() - tq
 	tq = Time.get_ticks_msec()
+	if BuildBudget.active():
+		await BuildBudget.pause("orbit before layers")
 	layers = OrbitLayers.attach(self)  # [orbE] sky + day/night, Glim, future layer, survey, system map, photo mode
 	globe.stats["layers_ms"] = Time.get_ticks_msec() - tq
 	BuildBudget.lap("orbit layers")
@@ -883,7 +889,13 @@ func _build_hub_frame() -> void:
 		f.add_child(op)
 		op.setup()
 		return op)
-	await BuildBudget.check("hub frame:outposts")  # [v5load]
+	# The egg planner uses the same outpost survey. Starting it while
+	# the async survey is yielding runs a second, synchronous scan.
+	var op0: Node = hub_frame.node("Outposts")
+	while BuildBudget.active() and is_instance_valid(op0) and op0.get("building") == true:
+		await BuildBudget.pause("hub frame:outposts")
+	if BuildBudget.active():
+		await BuildBudget.pause("hub frame:outposts ready")
 	hub_frame.host("EasterEggs", func(f: HubFrame, hub: int) -> Node:  # each hub's easter eggs and collectibles
 		var eg := EasterEggs.new()
 		eg.name = "EasterEggs"
@@ -893,6 +905,10 @@ func _build_hub_frame() -> void:
 		eg.frame_cells = f.region()
 		eg.setup()
 		return eg)
+	# Keep the last egg placements, treasure scan and yard UI off one frame.
+	await BuildBudget.idle()
+	if BuildBudget.active():
+		await BuildBudget.pause("hub frame:eggs ready")
 	hub_frame.host("Treasures", func(f: HubFrame, hub: int) -> Node:  # [treasures] this base's hidden keepsake
 		var tr_ := Treasures.new()
 		tr_.name = "Treasures"
@@ -902,11 +918,8 @@ func _build_hub_frame() -> void:
 		tr_.frame_cells = f.region()
 		tr_.setup()
 		return tr_)
-	await BuildBudget.idle()  # [v5load] the eggs plan and spawn across frames
-	var op0: Node = hub_frame.node("Outposts")
-	while BuildBudget.current != null and is_instance_valid(op0) and op0.get("building") == true:  # [v6qa] the outposts too
-		await BuildBudget.pause("hub frame:outposts")
-	await BuildBudget.check("hub frame:eggs")  # [v5load]
+	await BuildBudget.idle()
+	await BuildBudget.check("hub frame:treasures")
 	w.set("fauna", hub_frame.node("Fauna") as Fauna)
 	hub_frame.host("Decor", func(f: HubFrame, hub: int) -> Node:  # Garden Mode's decorations at this hub
 		var dc := Decor.new()

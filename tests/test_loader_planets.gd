@@ -274,3 +274,21 @@ func test_heavy_mac_frame_does_not_starve_the_next_loading_update() -> void:
 	await BuildBudget.pause("first frame")
 	assert_eq(budget._slice_us, 1000)
 	BuildBudget.end()
+
+
+func _spend_shared_slice(budget: BuildBudget) -> void:
+	await BuildBudget.pause("first builder")
+	# Model a long operation deterministically, without sleeping.
+	budget._since -= 50000
+
+
+func test_builders_waking_together_share_the_frame_budget() -> void:
+	var budget := BuildBudget.begin_play(get_tree(), 24000)
+	_spend_shared_slice(budget)
+	await BuildBudget.pause("second builder")
+	assert_eq(budget.frames, 1)
+	assert_true(BuildBudget.due(), "the second builder must yield before starting another expensive job")
+	await BuildBudget.check("next frame")
+	assert_eq(budget.frames, 2)
+	assert_eq(budget._slice_us, 24000)
+	BuildBudget.end()

@@ -180,6 +180,8 @@ Independently reproduced five F001 failures (9dd4fccd) and two F006 failures (52
 
 **Walk211 · Mac b0c0e0ce.** ZIP SHA-256 c1acd48e134fe4c501beddff2afe9fcc607276f01dcf5d2efb24752318b6983d. Verified executable, shell, wrong-base rejection, ZIP integrity and reconstructed pack. Fresh Verdance ran 2400 frames without intro on Linux release headless, no errors. Loader ready at 15.163 s. Longest build frame 616 ms. Trace the slow build stage before declaring loading smooth. Mac Metal, intro, nearby streets and live cleanup still require testing.
 
+**Walk212–217 · New Game timing.** Linux headless, fresh Verdance, 60 fps cap, no intro. Temporary timestamps caught outposts, Easter eggs and yard UI sharing one 713 ms frame. Fauna audio was waiting. Outposts now finish before the cached survey is used by the egg planner, the first ruin respects the build budget, and we yield between placement, treasure, HUD and layers. Only one work allowance per process frame, measured from the last yield. The same seed retained all three outpost locations, 12 eggs, 19 props, tin rocket at 100280, first CD at 99759 and 12643 pieces. Source timing samples 22.397 s peak 713 ms with baseline trace, 20.479 s peak 340 ms after staging, 18.722 s peak 266 ms final without trace. Not benchmark averages. Walk217 passed 83 tests including concurrent budget and mid-switch cancellation. Translation references regenerated. Test cold launch and Continue on Metal.
+
 ## How to verify a shared fix
 
 For each item, identify the affected family, trace the shared implementation and check for separate paths. Preserve intentional differences. Examples of coverage include

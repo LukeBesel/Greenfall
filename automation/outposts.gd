@@ -60,8 +60,7 @@ func setup() -> void:
 	_apply_dev_levels(lv)
 	building = true  # [v6qa] in a hub switch (a play budget) one outpost a slice; without a budget all at once, as before
 	for i: int in spots.size():
-		if i > 0:
-			await BuildBudget.check("outposts:ruin")
+		await BuildBudget.check("outposts:ruin")
 		var o := Outpost.new()
 		add_child(o)
 		if _globe:  # [orbB] frame-local, standing on the ground's own up

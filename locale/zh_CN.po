@@ -328,91 +328,91 @@ msgstr "前哨 %d  ·  运行中"
 msgid "RECHARGE"
 msgstr "充能"
 
-#: automation/outposts.gd:373 automation/outposts.gd:387
+#: automation/outposts.gd:372 automation/outposts.gd:386
 msgid "No outpost."
 msgstr "没有前哨站。"
 
-#: automation/outposts.gd:375
+#: automation/outposts.gd:374
 msgid "Already repaired."
 msgstr "已经修好了。"
 
-#: automation/outposts.gd:379
+#: automation/outposts.gd:378
 msgid "Clear the trash around it first (%d%% of %d%%)."
 msgstr "先清理它周围的垃圾（%d%% / %d%%）。"
 
 #. %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
-#: automation/outposts.gd:381 automation/outposts.gd:396 automation/stations.gd:135
+#: automation/outposts.gd:380 automation/outposts.gd:395 automation/stations.gd:135
 #: systems/museum.gd:136 systems/camp/hub_builds.gd:73 ui/glim_bench.gd:44
 #: ui/refuse.gd:12
 msgid "Not enough %s or parts."
 msgstr "%s或零件不足。"
 
-#: automation/outposts.gd:390
+#: automation/outposts.gd:389
 msgid "Repair it first."
 msgstr "请先修复。"
 
-#: automation/outposts.gd:392 automation/trash_bin.gd:82 ui/bench_bots.gd:702
+#: automation/outposts.gd:391 automation/trash_bin.gd:82 ui/bench_bots.gd:702
 #: ui/bench_tiers.gd:83
 msgid "Fully upgraded."
 msgstr "已满级。"
 
-#: automation/outposts.gd:415
+#: automation/outposts.gd:414
 msgid "Outpost %d repaired: a new scale for your Haul Bugs."
 msgstr "前哨站 %d 已修复：Haul Bug 有了新秤。"
 
-#: automation/outposts.gd:417
+#: automation/outposts.gd:416
 msgid "Outpost %d repaired: a new scale for your bales."
 msgstr "前哨站 %d 修好了：一台给捆包用的新秤。"
 
-#: automation/outposts.gd:418
+#: automation/outposts.gd:417
 msgid "OUTPOST ONLINE"
 msgstr "前哨站上线"
 
-#: automation/outposts.gd:440
+#: automation/outposts.gd:439
 msgid "Outpost %d upgraded: %s. %s"
 msgstr "前哨站 %d 已升级：%s。%s"
 
-#: automation/outposts.gd:480 ui/world_prompt.gd:342
+#: automation/outposts.gd:479 ui/world_prompt.gd:342
 msgid "E   Ruined outpost · clear its hex first (%d%% / %d%%)"
 msgstr "E   前哨废墟 · 先清理它所在的六角格（%d%% / %d%%）"
 
-#: automation/outposts.gd:481
+#: automation/outposts.gd:480
 msgid "E   Repair outpost · %s%s"
 msgstr "E   修复前哨站 · %s%s"
 
-#: automation/outposts.gd:481 automation/outposts.gd:494 ui/world_prompt.gd:272
+#: automation/outposts.gd:480 automation/outposts.gd:493 ui/world_prompt.gd:272
 msgid "  (need more)"
 msgstr "  （还不够）"
 
-#: automation/outposts.gd:483
+#: automation/outposts.gd:482
 msgid "E   Outpost %d · %s · bales +%d%%"
 msgstr "E   前哨站 %d · %s · 捆包 +%d%%"
 
-#: automation/outposts.gd:491
+#: automation/outposts.gd:490
 msgid "Bales +%d%%"
 msgstr "捆包 +%d%%"
 
-#: automation/outposts.gd:494
+#: automation/outposts.gd:493
 msgid "E   Upgrade outpost: %s · %s%s"
 msgstr "E   升级前哨站：%s · %s%s"
 
-#: automation/outposts.gd:504
+#: automation/outposts.gd:503
 msgid "Outpost %d: %s"
 msgstr "前哨站 %d：%s"
 
-#: automation/outposts.gd:511
+#: automation/outposts.gd:510
 msgid "Outpost %d upgrade: %s"
 msgstr "前哨站 %d 升级：%s"
 
-#: automation/outposts.gd:514
+#: automation/outposts.gd:513
 msgid "Outpost %d: %s. Bales sell for +%d%% here; robots crossing the pad get a speed charge."
 msgstr "前哨站 %d：%s。在这里捆包售价 +%d%%；经过平台的机器人会获得加速。"
 
-#: automation/outposts.gd:650
+#: automation/outposts.gd:649
 msgid "OUTPOST %d  RUINED · repair at %d%% clear"
 msgstr "前哨 %d  废墟 · 清洁度 %d%% 时可修复"
 
-#: automation/outposts.gd:651
+#: automation/outposts.gd:650
 msgid "OUTPOST %d  %s"
 msgstr "前哨 %d  %s"
 
@@ -1911,27 +1911,27 @@ msgstr "走到发射台上的火箭旁，按 [%s] 选择要飞去的地方。"
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "能量电池充能中：%s。火箭升级能让它们充得更快。"
 
-#: scenes/slice_orbit.gd:503
+#: scenes/slice_orbit.gd:509
 msgid "Found %s paint! Try it at the Locker by the workbench."
 msgstr "找到了%s涂料！去工作台旁的衣柜试试吧。"
 
-#: scenes/slice_orbit.gd:525 ui/objective_card.gd:801
+#: scenes/slice_orbit.gd:531 ui/objective_card.gd:801
 msgid "Milestone: %d hexes clean!"
 msgstr "里程碑：%d 个六角格已清理！"
 
-#: scenes/slice_orbit.gd:605 systems/camp/camp.gd:210 tools/orbit_roundtrip.gd:569
+#: scenes/slice_orbit.gd:611 systems/camp/camp.gd:210 tools/orbit_roundtrip.gd:569
 msgid "E   Fix the workbench"
 msgstr "E   修理工作台"
 
-#: scenes/slice_orbit.gd:605 systems/camp/camp.gd:211 ui/hud.gd:925
+#: scenes/slice_orbit.gd:611 systems/camp/camp.gd:211 ui/hud.gd:925
 msgid "E   Open the workbench"
 msgstr "E   打开工作台"
 
-#: scenes/slice_orbit.gd:1215
+#: scenes/slice_orbit.gd:1228
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "升级需要工作台。回基地去吧。"
 
-#: scenes/slice_orbit.gd:1315 systems/camp/camp.gd:256
+#: scenes/slice_orbit.gd:1328 systems/camp/camp.gd:256
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "工作台修好了！在它旁边按 %s 购买升级。"
 

@@ -33,6 +33,8 @@ static func loading_slice_us(frame_us: int, mac: bool) -> int:
 
 var tree: SceneTree
 var frames: int = 0
+var _resumed_frame: int = -1
+var _last_yield_us: int = 0
 ## Longest stretch of work between two yields, and where it ended (for the load report).
 var longest_us: int = 0
 var longest_at: String = ""
@@ -104,15 +106,23 @@ static func pause(at: String = "") -> void:
 		return
 	b._note(at)
 	last_at = at
-	var t0: int = Time.get_ticks_usec()
+	# Estimate renderer cost from the final yield. An earlier waiter can
+	# also spend hundreds of milliseconds waiting for other builders.
+	b._last_yield_us = Time.get_ticks_usec()
 	await b.tree.process_frame
+	# Several builders can resume from the same signal. Only the first one
+	# starts the clock. Later continuations spend what remains of this slice.
+	var frame := Engine.get_process_frames()
+	if current != b or b._resumed_frame == frame:
+		return
+	b._resumed_frame = frame
 	b.frames += 1
 	b._since = Time.get_ticks_usec()
 	_lap_us = b._since
 	if lap_on:
 		_since_cpu = cpu_us()
 		_lap_cpu = _since_cpu
-	var f: int = b._since - t0
+	var f: int = b._since - b._last_yield_us
 	if lap_on:
 		var key: String = at.get_slice(" ", 0)
 		var row: Array = _by_label.get(key, [0, 0])
