@@ -2899,9 +2899,27 @@ func _bale_index(id: int) -> int:
 ##   instead of driving in a bunch to the same pile).
 const SPREAD_M: float = 14.0
 const SPREAD_COST_M: float = 25.0
+## [F026] A loaded driver does not go for a bale when its scale lies on the
+## way there: it sells first and fetches that bale with empty forks. "On the
+## way" is a route past the scale no longer than the direct one by this share
+## (at least one pile's width). Piles on opposite sides of a yard then stop
+## pulling one load back and forth. A driver standing at its scale keeps the
+## old choice. A negative value restores the old rule everywhere.
+var sell_on_way: float = 0.15
+## [F026] With empty forks, each further bale waiting in the same hex is worth
+## this many metres of drive (up to a full load). A full pile then wins over
+## a slightly nearer single bale, and the near pile cannot starve the far one.
+## 0 restores nearest first.
+var pile_pull_m: float = 14.0
+## [F026] The oldest bale a yard's drivers may take is passed over by at most
+## this many empty departures; the next one starts there (0: never). Away from
+## Bellford's bridge, whose two banks keep their own rotation (_east_trip).
+## The count is not saved: Continue starts it again.
+var age_loads: int = 2
+var _oldest_wait := {}  # hub -> [bale id, empty departures that left it lying]
 
 
-func _haul_score(u: Dictionary, here: int, bale: Dictionary, aboard: int, taken: Array[Vector3]) -> float:
+func _haul_score(u: Dictionary, here: int, bale: Dictionary, aboard: int, taken: Array[Vector3], pile: int = 1) -> float:
 	var bc: int = int(bale["cell"])
 	# A visible driver can be a full street away from its cell centre.
 	# Far records still follow their cell-centre route.
@@ -2921,10 +2939,15 @@ func _haul_score(u: Dictionary, here: int, bale: Dictionary, aboard: int, taken:
 			# No driving required. Take this before a zero-detour pickup
 			# farther along the road, still respecting the other drivers.
 			s -= ARRIVE_M
-		elif road:
-			s += crossing.distance_m(bc, bd, hub, home) - crossing.distance_m(here, me, hub, home)
 		else:
-			s = s + bd.angle_to(home) * surface.radius - me.angle_to(home) * surface.radius
+			var reach := s
+			var back: float = crossing.distance_m(bc, bd, hub, home) if road else bd.angle_to(home) * surface.radius
+			var to_scale: float = crossing.distance_m(here, me, hub, home) if road else me.angle_to(home) * surface.radius
+			s += back - to_scale
+			if sell_on_way >= 0.0 and reach > SPREAD_M and to_scale > SPREAD_M and to_scale + back - reach <= maxf(SPREAD_M, sell_on_way * reach):
+				return INF  # [F026] the scale is on the way: sell this load first
+	elif pile > 1:
+		s -= pile_pull_m * float(pile - 1)
 	for t: Vector3 in taken:
 		if t.angle_to(bd) * surface.radius < SPREAD_M:
 			s += SPREAD_COST_M
@@ -2989,12 +3012,16 @@ func _find_haul(u: Dictionary, here: int) -> bool:
 		var bank_count := Vector2i.ZERO
 		var oldest_street := -1
 		var before_best := -1
+		var oldest_free := -1  # [F026]
 		var taken: Array[Vector3] = []  # [v6crew] bales other Haul Bugs are going for
+		var piles := {}  # [F026] hex -> free bales lying there
 		for o: Dictionary in bales:
 			if str(o["claimed"]) != "" and str(o["claimed"]) != str(u["name"]):
 				if east_due and crossing.east.has(int(o["cell"])):
 					east_due = false
 				taken.append(o.get("dir", grid.centers[int(o["cell"])]))
+			elif carry.is_empty() and pile_pull_m > 0.0 and str(o["claimed"]) == "":
+				piles[int(o["cell"])] = int(piles.get(int(o["cell"]), 0)) + 1
 		for i: int in bales.size():
 			if str(bales[i]["claimed"]) != "":
 				continue
@@ -3016,7 +3043,9 @@ func _find_haul(u: Dictionary, here: int) -> bool:
 				east_piles[bc] = pile
 				if pile.y == cap and (oldest_east < 0 or pile.x < oldest_east):
 					oldest_east = pile.x
-			var d: float = _haul_score(u, here, bales[i], carry.size(), taken)
+			var d: float = _haul_score(u, here, bales[i], carry.size(), taken, mini(cap, int(piles.get(bc, 1))))
+			if d < INF and oldest_free < 0:
+				oldest_free = i
 			if d < best_d:
 				best_d = d
 				best = i
@@ -3038,6 +3067,18 @@ func _find_haul(u: Dictionary, here: int) -> bool:
 			best = oldest_east
 		elif trip == EastTrip.OLDER_STREET and before_best >= 0:
 			best = before_best
+		elif carry.is_empty() and age_loads > 0 and best >= 0 and not (crossing != null and int(u["hub"]) == hub_cell):
+			var waited: Array = _oldest_wait.get(int(u["hub"]), [-1, 0])
+			if int(waited[0]) != int(bales[oldest_free]["id"]):
+				waited = [int(bales[oldest_free]["id"]), 0]
+			if int(bales[best]["cell"]) == int(bales[oldest_free]["cell"]):
+				waited = [-1, 0]
+			else:
+				waited[1] = int(waited[1]) + 1
+				if int(waited[1]) > age_loads:
+					best = oldest_free
+					waited = [-1, 0]
+			_oldest_wait[int(u["hub"])] = waited
 	if best >= 0:
 		bales[best]["claimed"] = u["name"]
 		u["bale"] = int(bales[best]["id"])
