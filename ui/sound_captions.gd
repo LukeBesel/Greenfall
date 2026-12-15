@@ -19,6 +19,7 @@ const NEAR_M: float = 30.0
 
 ## sound -> [caption (tr), gap s, placed only]. "placed only": captioned only when it comes from a
 ## place in the world (a machine's clunk is a machine; the same clunk in a menu is not).
+# l10n:begin
 const CAPTIONS: Dictionary = {
 	"detector": ["locator ping", 2.0, false],
 	"bench_on": ["workbench hums awake", 4.0, false],
@@ -42,6 +43,7 @@ const CAPTIONS: Dictionary = {
 	"steam": ["machine working", 12.0, true],
 	"crunch": ["machine working", 12.0, true],
 }
+# l10n:end
 
 static var _node: SoundCaptions
 ## caption -> last time shown (s).
@@ -89,8 +91,8 @@ static func side_of(cam: Transform3D, at: Vector3) -> String:
 	if flat.length() < 2.0:
 		return ""
 	if absf(flat.x) > absf(flat.y) * 0.7:
-		return "right" if flat.x > 0.0 else "left"
-	return "behind" if flat.y > 0.0 else "ahead"
+		return "right" if flat.x > 0.0 else "left"  # l10n
+	return "behind" if flat.y > 0.0 else "ahead"  # l10n
 
 
 static func show_caption(text: String) -> void:
