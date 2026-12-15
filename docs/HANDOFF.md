@@ -3,7 +3,7 @@
 **Game-wide rule for every contributor.** Treat each [playthrough example](ROADMAP.md#mac-playthrough-notes--december-13) as a test case for a wider problem. Find every place the same behavior occurs, fix the shared cause where possible and verify the example plus a different case. Apply this to every feature, screen, input method, base and planet where relevant. Start on Verdance. Record coverage, exceptions and remaining checks in the [handoff](HANDOFF.md#how-to-verify-a-shared-fix).
 
 Current source is on [codex/planet-one](https://github.com/LukeBesel/Greenfall/tree/codex/planet-one).
-The latest private Mac patch [d7761946](https://github.com/LukeBesel/Greenfall/commit/d776194600b251397ed5364d653f0803e312193c) includes background yard detours, solid machines during construction, bank counts, stranded crew recovery, Juno signal and drag orders, and timed Bot Bay releases.
+The latest private Mac patch [7c41a7d5](https://github.com/LukeBesel/Greenfall/commit/7c41a7d5257bf76e47fe59d5d6678c39768912ba) includes Juno edge bearings, yard detours, solid machines during construction, bank counts, stranded crew recovery, Juno signal and drag orders, and timed Bot Bay releases.
 Apply it to the **original eac1c823** app. Keep the resulting copy separate and back up saves before testing. The [Dec 9 notes](HANDOFF_2026-12-09.md)
 are historical. Their branch, update script and integration instructions are obsolete here.
 
@@ -169,6 +169,8 @@ Independently reproduced five F001 failures (9dd4fccd) and two F006 failures (52
 **Walk195 · Mac d7761946.** Cumulative ZIP SHA-256 41ab6b8d805b7ae599ffa65df499d3adf4bb53726d3b11baededf84a911f861e. Verified shell, executable bit, wrong base refusal, rebuilt pack, archive and 2,400 frames of Linux headless Godot 4.7.2 release with fresh Verdance and intro skipped. No engine errors, loader ready in 13.982 s, 276 ms longest frame. Native Metal, crowd behavior and manual walkthrough still open. Next stress the live Bot Bay to depot lane with simultaneous haulers and mid-trip changes, then resume navigation and restoration checks.
 
 **Walk196–199 · Juno bearings and busy yards.** Two short chevrons from Lumi give the initial bearing to an active goal in Command. Exact pins require signal even at maximum zoom. An out-of-range target uses an edge arrow and ground distance. This is a bearing, not street pathfinding. Walk199 passed 187 headless tests with 3216 assertions including offset map origins and a tower upgrade. Walk198 passed 152 tests with 3827 assertions. Four haulers delivered all 12 differently valued loads around a synthetic circular machine after a mid-trip JSON crew reload at 60, 30 and 15 simulated FPS. Minimum clearance 0.573 m, no duplicate payouts. Verify on Mac from the first yard to Garden Row with a panned map, obstacle edges, and real traffic.
+
+**Walk200 · Mac 7c41a7d5.** ZIP SHA-256 0a91f58d87883e568957d80f16a1896f2dfef3e75b1eced9b7b191535559281c. Verified archive integrity, mode, shell, wrong-base rejection and reconstructed pack digest. Linux Godot 4.7.2 release ran 2400 frames of fresh Verdance headless without intro, no engine errors. Loader ready in 15.241 s, longest frame 327 ms during build. Mac Metal and hands-on checks remain open. Next compare a split crew with a bounded sweep for F021 before integrating, so a second marked area never sits unattended for half an hour.
 
 ## How to verify a shared fix
 
