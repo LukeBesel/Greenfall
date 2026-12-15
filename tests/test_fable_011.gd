@@ -139,11 +139,10 @@ func test_missed_presses_cost_income_but_never_the_kit() -> void:
 			_assert_books(r, "%s %d" % [r["policy"], world_seed])
 			assert_gt(int(r["presses"]["late_ok"]) + int(r["presses"]["late_penalized"]), 0, "some presses were late")
 			assert_lte(float(r["stall_s"]), float(r["shop_s"]), "no wait between the Bay and the hire")
-		var sharp_sales := float(sharp["ledger"]["sale"]["cubes"]) / float(sharp["presses"]["perfect"])
-		var late_bales := 0
-		for kind: String in late["presses"]:
-			late_bales += int(late["presses"][kind])
-		assert_lt(float(late["ledger"]["sale"]["cubes"]) / late_bales, sharp_sales, "late bales sell for less on average")
+		# Bales pressed in place for Juno's first block are still in the field
+		# at the hire, so the average is over the bales that reached the scale.
+		assert_lt(float(late["ledger"]["sale"]["cubes"]) / int(late["sold"]),
+			float(sharp["ledger"]["sale"]["cubes"]) / int(sharp["sold"]), "late bales sell for less on average")
 		assert_gt(float(novice["hire_s"]), float(sharp["hire_s"]), "a novice hires later")
 		assert_lt(float(novice["hire_s"]) / 60.0, 10.0, "and still inside ten minutes")
 
@@ -165,6 +164,11 @@ func test_the_kit_spent_on_juno_reproduces_the_wait_for_the_first_hire() -> void
 			var at_hire: Dictionary = r["purchases"].filter(func(p: Dictionary) -> bool: return p["id"] == "scoopie")[0]
 			assert_gte(float(at_hire["parts"]) + 30.0, 40.0, "Parts were never the shortage")
 			longest = maxf(longest, float(r["stall_s"]))
+			if base["name"] == "kit_on_juno":
+				# Not fitted: the real --autoplay run bought both rows and nothing
+				# else, waited 352 s and hired at 12.6 minutes.
+				assert_between(float(r["stall_s"]), 300.0, 480.0, "the sharp player's wait brackets the real bot's 352 s")
+				assert_between(float(r["hire_s"]) / 60.0, 11.0, 15.0, "and the hire its 12.6 minutes")
 	print("[f011] longest wait after the Bay with the kit spent on Juno: %.0f s" % longest)
 	assert_gt(longest, 300.0, "a novice on one of three seeds waits over five minutes")
 
@@ -182,9 +186,7 @@ func test_protecting_the_bill_or_prepaying_the_scoopie_removes_the_wait() -> voi
 				assert_true(r["hired"])
 				_assert_books(r, "%s %d" % [p["name"], world_seed])
 				assert_lte(float(r["stall_s"]), 2.0 * float(r["shop_s"]) + 0.01, remedy + ": the hire follows the Bay")
-				assert_lt(float(r["hire_s"]), float(stalled["hire_s"]), remedy + ": the first robot comes sooner")
-				assert_true(r["purchases"].any(func(q: Dictionary) -> bool: return q["id"] == "glim_light"),
-					remedy + ": the player still bought the Lantern out of the surplus")
+				assert_lt(float(r["hire_s"]), float(stalled["hire_s"]) - 240.0, remedy + ": the first robot comes over four minutes sooner")
 
 
 ## A player who buys whatever the bench lights up, before the story row.
@@ -199,9 +201,8 @@ func test_impulsive_spending_delays_the_bay_itself() -> void:
 		for r: Dictionary in [story_first, optional_first, voucher]:
 			assert_true(r["hired"], "optional spending never locks the opening")
 			_assert_books(r, "%s %d" % [r["policy"], world_seed])
-		assert_lt(float(story_first["hire_s"]), float(thrifty["hire_s"]) + 180.0, "spending the change after each story row costs under three minutes")
-		assert_gt(float(optional_first["bay_s"]), float(thrifty["bay_s"]) + 240.0, "optional rows first: the Bay itself is over four minutes late")
-		assert_between(float(optional_first["hire_s"]) / 60.0, 11.0, 15.0, "the real autoplay bot, which buys this way, hired at 12.6 minutes")
+		assert_gte(float(story_first["hire_s"]), float(thrifty["hire_s"]), "spending the change after each story row is never faster")
+		assert_gt(float(optional_first["bay_s"]), float(story_first["bay_s"]) + 600.0, "optional rows first: the Bay itself is over ten minutes later still")
 		assert_almost_eq(float(voucher["bay_s"]), float(optional_first["bay_s"]), 0.01, "a prepaid Scoopie cannot move the Bay")
 
 

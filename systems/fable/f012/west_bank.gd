@@ -183,10 +183,7 @@ func attach_bellford() -> void:
 	_sm.nearest = 0
 	_yard.site = 0
 	_focus.global_position = grid.centers[crew.hubs[0]] * grid.radius_m
-	_cells = _sm.regions[0].slice(1)
-	_pieces = PackedInt32Array()
-	_next_cell = 0
-	_next_piece = 0
+	_work_cells(_sm.regions[0].slice(1))
 	world.objectives.revealed = true
 
 
@@ -254,10 +251,6 @@ func _lumi_works() -> bool:
 	return not bill.is_empty() and Currencies.missing("parts", float(bill["cost"].get("parts", 0.0))) > 0.0
 
 
-func _can_work() -> bool:
-	return _next_cell < _cells.size() or _next_piece < _pieces.size()
-
-
 # --- time and steps -------------------------------------------------------------
 
 func _advance(seconds: float) -> void:
@@ -303,6 +296,13 @@ func _check_steps() -> void:
 func _walk_s() -> float:
 	if _yard != null and fleet.count("haulbug") > 0:
 		return 5.0
+	return super()
+
+
+## Nor does he lift them onto the scale himself.
+func _sale_handling_s() -> float:
+	if _yard != null and fleet.count("haulbug") > 0:
+		return 0.0
 	return super()
 
 

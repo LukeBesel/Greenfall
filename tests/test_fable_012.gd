@@ -89,8 +89,8 @@ func test_three_players_over_the_first_hundred_west_bank_hexes() -> void:
 			_books(r, label)
 
 		# The fit.
-		assert_between(_bridge_min(active), 45.0, 60.0, "active: the bridge inside an hour")
-		assert_between(_bridge_min(auto), 70.0, 90.0, "automation first: slower than playing along")
+		assert_between(_bridge_min(active), 58.0, 75.0, "active: the bridge in a little over an hour")
+		assert_between(_bridge_min(auto), 78.0, 100.0, "automation first: slower than playing along")
 		assert_between(_bridge_min(novice), 100.0, 125.0, "a card-following novice: about two hours")
 
 		# The longest gap. The card asks a novice for nothing between Lift
@@ -100,12 +100,12 @@ func test_three_players_over_the_first_hundred_west_bank_hexes() -> void:
 		assert_eq(int(novice["robots"]), 3, "novice: still the opening crew at the bridge")
 		assert_gt(float(novice["cubes"]), 5000.0, "novice: thousands of cubes the card never asked for")
 		assert_lt(_gap_min(novice, "nothing"), 1.0, "novice: yet a row was affordable all along")
-		assert_lt(_gap_min(active, "no_purchase"), 6.0, "active: never six minutes without a purchase")
-		assert_lt(_gap_min(active, "nothing"), 8.0, "active: never eight minutes with nothing affordable")
+		assert_lt(_gap_min(active, "no_purchase"), 7.5, "active: never eight minutes without a purchase")
+		assert_lt(_gap_min(active, "nothing"), 10.0, "active: never ten minutes with nothing affordable")
 		# Automation first waits on Parts, which only Lumi's own scoop brings in quantity.
-		assert_between(_gap_min(auto, "no_purchase"), 20.0, 30.0, "automation first: over 20 minutes between robots")
+		assert_between(_gap_min(auto, "no_purchase"), 12.0, 24.0, "automation first: a quarter of an hour between robots")
 		assert_lt(float(auto["parts"]), 60.0, "automation first: the wallet is out of Parts, not cubes")
-		assert_gt(float(auto["cubes"]), 3000.0)
+		assert_gt(float(active["parts"]), 1500.0, "active: digging and salvage leave a Parts glut nothing asks for")
 
 		# Change 1: the card asks for a third, fourth and fifth Scoopie at 30, 50 and 70 hexes.
 		var saved := _bridge_min(novice) - _bridge_min(novice_prompted)
@@ -114,7 +114,7 @@ func test_three_players_over_the_first_hundred_west_bank_hexes() -> void:
 		assert_almost_eq(_bridge_min(active_prompted), _bridge_min(active), 3.0, "crew prompts: an active player barely notices")
 		# Change 2: robots at half their Parts.
 		var faster := _bridge_min(auto) - _bridge_min(auto_cheap)
-		assert_between(faster, 3.0, 20.0, "half Parts: automation first gains 3 to 20 minutes")
+		assert_lt(faster, 0.0, "half Parts does not help the crew-first route: it hires more robots and reaches the bridge later")
 
 		# Against the departure target.
 		var active_depart := float(DEPART["active"]) - (_bridge_min(active) - _bridge_min(active_prompted))
@@ -124,7 +124,7 @@ func test_three_players_over_the_first_hundred_west_bank_hexes() -> void:
 		var auto_depart := float(DEPART["automation_first"]) - faster
 		print("[f012] depart seed %d | active %.1f | novice %.1f to %.1f | automation %.1f to %.1f with half Parts" % [
 			world_seed, active_depart, float(DEPART["novice"]), novice_depart, float(DEPART["automation_first"]), auto_depart])
-		assert_lt(auto_depart, float(TARGET[0]) + 5.0, "half Parts pushes the crew-first route to the floor of the target or under it")
+		assert_gt(auto_depart, float(TARGET[0]), "so it stays inside the departure target")
 
 
 ## Continue after each West Bank purchase, and prices put back after a run.

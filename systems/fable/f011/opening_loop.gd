@@ -22,7 +22,7 @@ const BillGuard := preload("res://systems/fable/f011/bill_guard.gd")
 const HOME := 100
 const STAGES: Array[String] = ["chest", "baler", "power", "tower", "juno", "bay", "hire", "hired"]
 ## Sources that may raise a balance. "setup" is the new game itself.
-const CREDIT_SOURCES: Array[String] = ["setup", "scoop", "dump", "sale", "story", "tick", "build", "buy"]
+const CREDIT_SOURCES: Array[String] = ["setup", "scoop", "dump", "sale", "story", "tick", "build", "buy", "dig"]
 
 var world: SliceWorld
 var field: SphereField
@@ -52,11 +52,14 @@ var _saved: Dictionary
 var _restore: Dictionary
 var _owned: Array[Object] = []
 var _cells := PackedInt32Array()
-var _pieces := PackedInt32Array()
-var _next_cell := 0
-var _next_piece := 0
 var _here := HOME
 var _carried: Array[Dictionary] = []
+var finds := 0
+var sold := 0
+var digs := 0
+var _left: Array[Dictionary] = []
+var _left_cell := HOME
+var _left_at := Vector3.ZERO
 var _source := "setup"
 var _balance := {"cubes": 0.0, "parts": 0.0}
 var _stage_t: Dictionary = {}
@@ -78,6 +81,23 @@ static func policy(overrides: Dictionary = {}) -> Dictionary:
 		## Share of Lumi's move_speed used on the way to the yard and back.
 		"walk": 1.0,
 		"shop_s": 5.0,
+		## Press Juno's first block in place and carry only afterwards.
+		"press_in_place": true,
+		## Buried robot parts. "never"; "pinged": dig one when the detector
+		## sounds where Lumi works (parts.json detector.range); "hunt": also
+		## walk up to 150 m for one while the story bill is short of Parts,
+		## as tools/walk_opening.gd does.
+		"dig": "hunt",
+		## Seconds before the first scoop: the walk to the broken workbench
+		## and its repair, which the fixture starts after (the real walk
+		## buys Chest Size 29.9 s in, this loop's first load takes 9.7 s).
+		"intro_s": 20.0,
+		## Handling the rules do not time: stepping between pieces and
+		## aiming (per load), and lifting a bale onto the scale (per sale).
+		## Both are FITTED to the 320 ms real walk, not derived, and checked
+		## against the 900 ms walk (docs/fable/F011.md, "Model error").
+		"handle_s": 2.0,
+		"sale_s": 4.0,
 		## thrifty: story purchases only. perks: Carry Stack and Bale
 		## Pressure. juno: her Lantern and Scanner. impulsive: any row the
 		## bench shows as ready.
@@ -241,6 +261,7 @@ func run(p: Dictionary) -> Dictionary:
 	Camp.set_bench_ok(true)
 	world.tutorial._process(0.0)
 	_note("start")
+	_advance(float(_policy["intro_s"]))
 	var guard := 0
 	while stage() != "hired" and now() < float(_policy["limit_s"]) and guard < 5000:
 		guard += 1
@@ -260,7 +281,8 @@ func report() -> Dictionary:
 		"bay_s": bay, "hire_s": hire, "stall_s": hire - bay if bay >= 0.0 and hire >= 0.0 else -1.0,
 		"loads": loads, "trips": trips, "presses": presses.duplicate(),
 		"walk_s": walk_s, "work_s": work_s, "wait_s": wait_s, "shop_s": shop_s,
-		"cubes": _wallet("cubes"), "parts": _wallet("parts"),
+		"cubes": _wallet("cubes"), "parts": _wallet("parts"), "left_in_field": _left.size(),
+		"finds": finds, "digs": digs, "sold": sold,
 		"start": start.duplicate(), "lowest": lowest.duplicate(), "ledger": ledger.duplicate(true),
 		"bad_credits": bad_credits.duplicate(), "purchases": purchases.duplicate(true),
 		"clean": int(GameState.stats["hexes_cleaned"]),
@@ -296,7 +318,7 @@ func _on_currency(id: String, amount: BigNum) -> void:
 
 func _note(what: String) -> void:
 	events.append({"t": now(), "what": what, "cubes": _wallet("cubes"), "parts": _wallet("parts"),
-		"loads": loads, "clean": int(GameState.stats["hexes_cleaned"])})
+		"loads": loads, "clean": int(GameState.stats["hexes_cleaned"]), "walk": walk_s, "work": work_s})
 
 
 func _mark_stage(done: String) -> void:
@@ -346,22 +368,84 @@ func _check_steps() -> void:
 
 # --- field work ---------------------------------------------------------------
 
+var _at := Vector3.ZERO
+const RING := 6
+var _ring := 0
+var _order := PackedInt32Array()
+var _ordered := false
+var _next := 0
+var _block := -1
+
+
+## The next piece Lumi takes. Before Juno marks a block he works outward
+## from the pad, nearest junk first, whatever hex it lies in (the real walk
+## spreads its first loads over the hexes round the yard). For "clean one
+## block" he stays on the block the card outlines: the hex he has cleaned
+## most (Objectives picks the focus hex the same way).
+func _pick() -> int:
+	if not _ordered:
+		_ordered = true
+		_at = _drop_point()
+		_ring = 0
+		_order.clear()
+		_next = 0
+		var pad := _at
+		var cells: Array = Array(_cells)
+		cells.sort_custom(func(x: int, y: int) -> bool:
+			return field.hex_center(x).distance_squared_to(pad) < field.hex_center(y).distance_squared_to(pad))
+		_cells = PackedInt32Array(cells)
+	if _policy["press_in_place"] and stage() == "bay" and int(GameState.stats["hexes_cleaned"]) < 1:
+		if _block < 0:
+			var best := -1.0
+			for cell: int in _cells:
+				if not field.is_clean(cell) and field.removed_fraction(cell) > best:
+					best = field.removed_fraction(cell)
+					_block = cell
+		if _block >= 0:
+			for pid: int in field.hex_pieces[_block]:
+				if field.piece_alive[pid] != 0 and Pace.can_lift(field, pid):
+					return pid
+	while true:
+		while _next < _order.size():
+			var pid := _order[_next]
+			if field.piece_alive[pid] != 0 and Pace.can_lift(field, pid):
+				return pid
+			_next += 1
+		if _ring >= _cells.size():
+			return -1
+		# The next six hexes outward (a ring round the pad at the start),
+		# their pieces taken nearest the bin first.
+		var rows: Array = []
+		for cell: int in _cells.slice(_ring, _ring + RING):
+			for pid: int in field.materialize(cell):
+				rows.append([field.piece_pos[pid].distance_squared_to(_drop_point()), pid])
+		_ring += RING
+		rows.sort()
+		for row: Array in rows:
+			_order.append(row[1])
+	return -1
+
+
+## Points the scoop at another list of hexes (F012 moves on to the West Bank).
+func _work_cells(cells: PackedInt32Array) -> void:
+	_cells = cells
+	_ordered = false
+	_block = -2
+
+
+func _can_work() -> bool:
+	return not _ordered or _next < _order.size() or _ring < _cells.size()
+
+
 ## One bite, as Patch._take_piece makes it. False when the starter area is
 ## empty.
 func _scoop() -> bool:
 	while true:
-		if _next_piece >= _pieces.size():
-			if _next_cell >= _cells.size():
-				return false
-			_here = _cells[_next_cell]
-			_pieces = field.materialize(_here)
-			_next_cell += 1
-			_next_piece = 0
-			continue
-		var pid := _pieces[_next_piece]
-		if field.piece_alive[pid] == 0 or not Pace.can_lift(field, pid):
-			_next_piece += 1
-			continue
+		var pid := _pick()
+		if pid < 0:
+			return false
+		_here = field.piece_hex[pid]
+		_at = field.piece_pos[pid]
 		var cell := field.piece_hex[pid]
 		var kind: String = Economy.junk_ids[field.piece_type[pid]]
 		var volume := field.bite(pid)
@@ -372,12 +456,65 @@ func _scoop() -> bool:
 			world.orbit.on_hex_clean(cell, true)
 		player.compartment.reserve(volume)
 		player.compartment.add(kind, volume)
+		_maybe_part(kind)
 		world.salvage_materials(kind, volume)
 		GameState.add_junk_removed(kind, volume)
 		EventBus.junk_scooped.emit(kind, Vector3.ZERO)
 		world.tutorial._progress("scoop")
 		return true
 	return false
+
+
+## Patch._maybe_salvage_part: electronics (and rarely metal) sometimes
+## hold a usable robot part. The rolls come from the policy's generator.
+func _maybe_part(kind: String) -> void:
+	var chance := float(Economy.robot_cfg.get("part_drop", {}).get(kind, 0.0))
+	if _rng.randf() >= chance:
+		return
+	var rarities: Array = Economy.parts.get("rarities", [])
+	var roll := _rng.randf() * 100.0
+	var rarity := 0
+	var acc := 0.0
+	for i: int in rarities.size():
+		acc += float(rarities[i]["weight"])
+		if roll <= acc:
+			rarity = i
+			break
+	var type := _rng.randi() % (Economy.parts.get("types", [1]) as Array).size()
+	RobotParts.salvage(type, rarity)
+	finds += 1
+	_note("find")
+
+
+## Walks to the nearest buried part in reach and digs it up, as
+## PartDetector.dig and Patch._on_part_found do. False when none is near.
+func _dig() -> bool:
+	var how := str(_policy["dig"])
+	if how == "never":
+		return false
+	var cfg: Dictionary = Economy.parts.get("detector", {})
+	var reach := float(cfg.get("range", 16.0))
+	if how == "hunt":
+		var bill := _story_bill()
+		if bill.is_empty() or Currencies.missing("parts", float(bill["cost"].get("parts", 0.0))) <= 0.0:
+			return false
+		reach = 150.0
+	var at := _at if _ordered else _drop_point()
+	var idx := field.nearest_part(at, reach)
+	if idx < 0 or field.part_found[idx] != 0:
+		return false
+	var seconds := 2.0 * field.part_distance(idx, at) / maxf(player.stat("move_speed") * float(_policy["walk"]), 0.1) \
+		+ float(cfg.get("dig_time", 1.3))
+	walk_s += seconds
+	_advance(seconds)
+	_source = "dig"
+	field.part_found[idx] = 1
+	GameState.inc_stat("parts_found")
+	RobotParts.salvage(field.part_type[idx], field.part_rarity[idx])
+	digs += 1
+	_note("dig")
+	_check_steps()
+	return true
 
 
 func _reaction_s() -> float:
@@ -436,7 +573,7 @@ func _fill() -> bool:
 			how = "early"
 			break
 	loads += 1
-	var seconds := ceilf(float(pulses) / player.stat("pickup_count")) * period
+	var seconds := ceilf(float(pulses) / player.stat("pickup_count")) * period + float(_policy["handle_s"])
 	work_s += seconds
 	wait_s += extra_wait
 	if baler:
@@ -463,15 +600,50 @@ func _fill() -> bool:
 	return true
 
 
+## The walk between where Lumi last worked and the bin and scale. Both
+## stand at the yard's edge, about yard (-8, 2) on the start pad (the spot
+## tools/walk_opening.gd reports), not at the pad's centre.
 func _walk_s() -> float:
-	var metres := maxf(grid.centers[_here].distance_to(grid.centers[HOME]), 8.0)
+	var metres := maxf(_at.distance_to(_drop_point()), 2.0)
 	return metres / maxf(player.stat("move_speed") * float(_policy["walk"]), 0.1)
+
+
+const YARD_DROP := Vector2(-8.0, 2.0)
+
+func _drop_point() -> Vector3:
+	var pad := field.hex_center(HOME)
+	var frame := SphereGrid.frame(grid.centers[HOME])
+	return pad + frame.x * YARD_DROP.x + frame.z * YARD_DROP.y
 
 
 ## Out to the junk, as many loads as Lumi can carry, and back to the yard
 ## where the chest is emptied or the bales are weighed.
 func _field_trip() -> bool:
-	var out := _walk_s()
+	_dig()
+	# Juno's first marked block is pressed where Lumi stands, as the card
+	# asks: the bales wait there and nothing is carried until it is clean.
+	if _policy["press_in_place"] and stage() == "bay" and int(GameState.stats["hexes_cleaned"]) < 1:
+		if not _fill():
+			return false
+		_left.append_array(_carried)
+		_left_cell = _here
+		_left_at = _at
+		_carried.clear()
+		_check_steps()
+		return true
+	if not _left.is_empty():
+		# Fetch what was left there, a stack at a time.
+		var cell := _at
+		_at = _left_at
+		while _carried.size() < maxi(1, player.carry_cap()) and not _left.is_empty():
+			_carried.append(_left.pop_back())
+		var fetch := 2.0 * _walk_s()
+		_at = cell
+		trips += 1
+		walk_s += fetch
+		_advance(fetch)
+		_sell_carried()
+		return true
 	if not Pace.baler_unlocked():
 		if not _fill():
 			return false
@@ -481,13 +653,27 @@ func _field_trip() -> bool:
 				if _carried.is_empty():
 					return false
 				break
-	var back := _walk_s()
+	var there_and_back := 2.0 * _walk_s()
 	trips += 1
-	walk_s += out + back
-	_advance(out + back)
+	walk_s += there_and_back
+	_advance(there_and_back)
 	if Pace.dump_allowed() and not player.compartment.is_empty():
 		_source = "dump"
 		Pace.dump_compartment(player, Vector3.ZERO)
+	_sell_carried()
+	return true
+
+
+func _sale_handling_s() -> float:
+	return float(_policy["sale_s"])
+
+
+func _sell_carried() -> void:
+	if not _carried.is_empty():
+		var handling := _sale_handling_s() * _carried.size()
+		sold += _carried.size()
+		work_s += handling
+		_advance(handling)
 	for info: Dictionary in _carried:
 		_source = "sale"
 		# The fixture has no intake animation to dispose of the bale.
@@ -497,7 +683,6 @@ func _field_trip() -> bool:
 	_carried.clear()
 	_check_steps()
 	world.tutorial._process(0.0)
-	return true
 
 
 # --- the yard -----------------------------------------------------------------
@@ -506,7 +691,7 @@ func _field_trip() -> bool:
 func _story_bill() -> Dictionary:
 	match stage():
 		"chest":
-			return _upgrade_bill("compartment_size", int(GameState.stats["junk_dumps"]) >= 1)
+			return _upgrade_bill("compartment_size", int(GameState.stats.get("junk_dumps", 0)) >= 1)
 		"baler":
 			return _upgrade_bill("baler", true)
 		"tower":
