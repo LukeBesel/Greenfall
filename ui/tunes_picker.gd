@@ -15,6 +15,9 @@ const W := 1240.0
 const H := 682.0
 const START := 743.0
 const PAGES := ["shells","hats","glows","designs"]
+## Owner, 15 Dec: Juno's looks are changed in the Locker only ("Locker only. more should be earned
+## later"). The receiver keeps its music; its four outfit pages stay built but never show.
+const OUTFITS_HERE := false
 
 var world: Node
 var is_open := false
@@ -339,11 +342,11 @@ func open() -> void:
 	_tabs["hats"].text = tr("Hats")
 	_tabs["glows"].text = tr("Glow")
 	for b: Button in _tabs.values():
-		b.visible = Tunes.glim_built()
+		b.visible = OUTFITS_HERE and Tunes.glim_built()
 	_active = Tunes.now_playing()
 	_last_paused = false
 	_root.visible = true
-	if Tunes.glim_built() and not Tunes.radio_open():
+	if OUTFITS_HERE and Tunes.glim_built() and not Tunes.radio_open():
 		_styles("shells")
 	else:
 		var deck := Tunes.director()
@@ -760,7 +763,7 @@ func _style_track() -> void:
 
 
 func _styles(slot: String) -> void:
-	if not is_open or not Tunes.glim_built() or slot not in PAGES:
+	if not OUTFITS_HERE or not is_open or not Tunes.glim_built() or slot not in PAGES:
 		return
 	_top(slot)
 	_look.show()
