@@ -75,36 +75,80 @@ static func _reached(state: PackedByteArray, n: int, discs: Array, start: Vector
 		for d: Array in discs:
 			out.append(true)  # no landing information: don't block placement
 		return out
+	# [perf] Which discs each cell's reach counts for (a disc's edge is reached when a reached cell
+	# lies within its radius + EDGE_M), so the fill stops as soon as every disc is reached: the
+	# answer is the same (reached cells only grow), and a fill that reaches them all early skips the
+	# rest of the site. A placement search ran one fill per candidate spot: 1.7-2.5 s of a far
+	# planet's load in 100-300 ms pieces. Neighbours unrolled (the fill made an array per cell).
+	var want := PackedInt64Array()
+	want.resize(n * n)
+	var left: int = 0
+	var nd: int = mini(discs.size(), 62)
+	for i: int in nd:
+		var dp: Vector3 = discs[i][0]
+		var lim: float = float(discs[i][1]) + EDGE_M
+		var r: int = int(ceil(lim / STEP))
+		var bit: int = 1 << i
+		var any: bool = false
+		for dz: int in range(-r, r + 1):
+			for dx: int in range(-r, r + 1):
+				if Vector2(dx, dz).length() * STEP > lim:
+					continue
+				var j2: int = to_i.call(dp.x + dx * STEP, dp.z + dz * STEP)
+				if j2 >= 0:
+					want[j2] |= bit
+					any = true
+		if any:
+			left |= bit
+	var has: int = left
 	var seen := PackedByteArray()
 	seen.resize(n * n)
 	var stack := PackedInt32Array([s0])
 	seen[s0] = 1
-	while not stack.is_empty():
+	left &= ~want[s0]
+	var nn: int = n * n
+	while not stack.is_empty() and (left != 0 or discs.size() > nd):
 		var c: int = stack[stack.size() - 1]
 		stack.resize(stack.size() - 1)
 		var cx: int = c % n
-		var cz: int = floori(float(c) / n)
-		for dd: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
-			var nx: int = cx + dd.x
-			var nz: int = cz + dd.y
-			if nx < 0 or nz < 0 or nx >= n or nz >= n:
-				continue
-			var j: int = nz * n + nx
+		for k: int in 4:
+			var j: int
+			if k == 0:
+				if cx + 1 >= n:
+					continue
+				j = c + 1
+			elif k == 1:
+				if cx == 0:
+					continue
+				j = c - 1
+			elif k == 2:
+				j = c + n
+				if j >= nn:
+					continue
+			else:
+				j = c - n
+				if j < 0:
+					continue
 			if seen[j] == 1 or state[j] != 3 or mask[j] == 1:
 				continue
 			seen[j] = 1
+			left &= ~want[j]
 			stack.append(j)
-	for d: Array in discs:
-		var dp: Vector3 = d[0]
-		var lim: float = float(d[1]) + EDGE_M
+	for i: int in discs.size():
+		if i < nd:
+			var bit2: int = 1 << i
+			out.append((has & bit2) != 0 and (left & bit2) == 0)  # a seen cell carried its bit (none in the grid: never)
+			continue
+		var dp: Vector3 = discs[i][0]
+		var lim: float = float(discs[i][1]) + EDGE_M
 		var ok: bool = false
 		var r: int = int(ceil(lim / STEP))
 		for dz: int in range(-r, r + 1):
 			for dx: int in range(-r, r + 1):
 				if Vector2(dx, dz).length() * STEP > lim:
 					continue
-				var j2: int = to_i.call(dp.x + dx * STEP, dp.z + dz * STEP)
-				if j2 >= 0 and seen[j2] == 1:
+				var j3: int = to_i.call(dp.x + dx * STEP, dp.z + dz * STEP)
+				if j3 >= 0 and seen[j3] == 1:
 					ok = true
 					break
 			if ok:
@@ -219,7 +263,7 @@ static func audit(p: SitePrefab, terrain: SphereTerrain, only: Node = null, land
 		var stack := PackedInt32Array([s0])
 		seen[s0] = 1
 		while not stack.is_empty():
-			if (reach & 63) == 0 and _due():  # [orbE] hand frames back (loading screen or gameplay budget)
+			if (reach & 7) == 0 and _due():  # [orbE] hand frames back (loading screen or gameplay budget); [perf] every 8 cells: 64 were 80-130 ms (a cell is up to 5 physics queries)
 				await _pause("site audit")
 				if not _same_build(p, content) or not _alive(own):
 					return {}

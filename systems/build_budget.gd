@@ -19,6 +19,17 @@ static var current: BuildBudget = null
 ## time; on a GPU a frame costs a few ms and the slice stays at SLICE_US.
 const SLICE_US: int = 45000
 const MAX_SLICE_US: int = 400000
+# A shader compilation stall on Metal must not grant another 400 ms of
+# uninterrupted work. Leave room for the animated progress display.
+const MAC_SLICE_US: int = 24000
+const MAC_MAX_SLICE_US: int = 48000
+
+
+static func loading_slice_us(frame_us: int, mac: bool) -> int:
+	if mac:
+		return clampi(frame_us * 2, MAC_SLICE_US, MAC_MAX_SLICE_US)
+	return clampi(frame_us * 2, SLICE_US, MAX_SLICE_US)
+
 
 var tree: SceneTree
 var frames: int = 0
@@ -26,7 +37,7 @@ var frames: int = 0
 var longest_us: int = 0
 var longest_at: String = ""
 var _since: int = 0
-var _slice_us: int = SLICE_US
+var _slice_us: int = loading_slice_us(0, OS.get_name() == "macOS")
 var _frame_us: int = 0  # smoothed cost of one yielded frame
 var _from: float = 0.0
 var _to: float = 0.0
@@ -111,7 +122,7 @@ static func pause(at: String = "") -> void:
 	if f > 500000 and DevHooks.has("load-report"):
 		print("[budget] a %.0f ms frame after %s" % [f / 1000.0, at])
 	b._frame_us = f if b._frame_us == 0 else int(lerpf(b._frame_us, f, 0.3))
-	b._slice_us = clampi(b._frame_us * 2, SLICE_US, MAX_SLICE_US)
+	b._slice_us = loading_slice_us(b._frame_us, OS.get_name() == "macOS")
 	if b.play_slice_us > 0:
 		b._slice_us = b.play_slice_us  # [v3city] in play: a fixed few ms a frame
 

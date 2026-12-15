@@ -4,7 +4,7 @@
 
 Development resumed after the Mac walkthrough. The current source is on
 [LukeBesel/Greenfall · codex/planet-one](https://github.com/LukeBesel/Greenfall/tree/codex/planet-one).
-The latest private Mac update targets [44d7c690](https://github.com/LukeBesel/Greenfall/commit/44d7c690b32263c3a212d26f6b825bfb4f56887c).
+The verified private patch [b3b816c8](https://github.com/LukeBesel/Greenfall/commit/b3b816c830f2550338f2e5074148f93d4d1be367) predates the site reach and Mac loading budget changes.
 It includes the navigation, loading, settings, crew art and music changes below.
 Apply it to the **original eac1c823** app. Keep the resulting copy separate and back up saves before testing. The [Dec 9 notes](HANDOFF_2026-12-09.md)
 are historical. Their branch, update script and integration instructions are obsolete here.
@@ -79,6 +79,10 @@ and after resuming a save. No native Mac build or visual confirmation for this p
 Juno's receiver previews outfits. Use the Locker for purchases, Match Lumi, hats and initials. Sky, round eyes and Chalk now arrive at levels 5, 8 and 12. Saved style_earned receipts still count. The sled costs 10,000 cubes. A general multi-hex job stops pointing away when Lumi can work nearby. The first lesson, surveyed areas and return trips keep guidance.
 
 271 headless tests passed across 13 scripts, including the 8/10 cleanup case and radio previews. Check this visually on Mac and verify older profiles before marking playtest entries complete.
+
+### Integration status and next checks
+
+Read [Claude review and coordination](CLAUDE_REVIEW.md) before combining any branches. Site placement and Mac loading changes passed 27 reach and hub tests and 36 loader, outpost and threading tests. Native Metal frame timing and first-use shader stalls still need measurement.
 
 ## How to verify a shared fix
 

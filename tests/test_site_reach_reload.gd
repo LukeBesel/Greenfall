@@ -188,3 +188,31 @@ func test_mirrored_rime_yard_reuses_the_same_walk_once_at_landing() -> void:
 	assert_true(walk.grid_for(p, terrain).is_empty(), "an additional body needs the whole-site audit")
 	p.queue_free()
 	assert_true(walk.grid_for(p, terrain).is_empty())
+
+
+func test_machine_reach_handles_shared_edges_barriers_and_more_than_62_discs() -> void:
+	var n := 33
+	var state := PackedByteArray()
+	state.resize(n * n)
+	state.fill(3)
+	# A solid wall separates two otherwise open courtyards.
+	for z in n:
+		state[z * n + 16] = 0
+	var start := Vector3(-60, 0, -54)
+	var near := Vector3(-57, 0, -54)
+	var far := Vector3(-49, 0, -54)
+	var discs := [[start, 1.0], [near, 0.6], [far, 0.6], [Vector3.ZERO, 1.0]]
+	assert_eq(SiteReach._reached(state, n, discs, start), [true, true, false, false])
+	while discs.size() < 62:
+		discs.append([near, 0.6])
+	discs.append([near, 0.6])
+	discs.append([far, 0.6])
+	var blocked := SiteReach._reached(state, n, discs, start)
+	assert_eq(blocked.count(true), 61)
+	assert_true(blocked[62])
+	assert_false(blocked[63])
+	state[16 * n + 16] = 3
+	var connected := SiteReach._reached(state, n, discs, start)
+	assert_true(connected[2])
+	assert_true(connected[63])
+	assert_false(connected[3])

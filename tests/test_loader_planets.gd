@@ -263,3 +263,14 @@ func test_measured_worker_group_finishes_only_its_own_progress_span() -> void:
 	assert_false(done.has(false))
 	assert_almost_eq(budget.progress(), 0.40, 0.001)
 	assert_false(BuildBudget._groups.has(group))
+
+
+func test_heavy_mac_frame_does_not_starve_the_next_loading_update() -> void:
+	assert_eq(BuildBudget.loading_slice_us(0, true), 24000)
+	assert_eq(BuildBudget.loading_slice_us(16000, true), 32000)
+	assert_eq(BuildBudget.loading_slice_us(316000, true), 48000)
+	assert_eq(BuildBudget.loading_slice_us(316000, false), BuildBudget.MAX_SLICE_US)
+	var budget := BuildBudget.begin_play(get_tree(), 1000)
+	await BuildBudget.pause("first frame")
+	assert_eq(budget._slice_us, 1000)
+	BuildBudget.end()
