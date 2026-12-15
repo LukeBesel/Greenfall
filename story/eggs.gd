@@ -1275,7 +1275,7 @@ func found(id: String) -> void:
 	var bits: Array[String] = []
 	for k: String in rew:
 		GameState.add_currency(k, BigNum.from_float(float(rew[k])))
-		bits.append(L10nFmt.reward(k, int(rew[k])))  # [i18n2]
+		bits.append(L10nFmt.amount(k, float(rew[k]), true))  # [i18n2] [GF-154] the HUD's number format ("+1.1K cubes")
 	var pos: Vector3 = world.patch.global_position + OrbitUp.up(world.patch.global_position) * 1.8 if world and world.patch else Vector3.ZERO
 	Vfx.burst("confetti", pos, Color.WHITE, 0.5)
 	Audio.play("sparkle", 1.0, -4.0)

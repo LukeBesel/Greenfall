@@ -57,8 +57,8 @@ func _make_row() -> Dictionary:
 	add_child(wrap_)
 	var title := UITheme.label("", 14, UITheme.CREAM)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	title.clip_text = true
+	# [GF-153] Goal text is never cut: a long goal (German, French) wraps onto a second line.
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	title.custom_minimum_size = Vector2(W, 0)
 	wrap_.add_child(title)
 	var line := Control.new()

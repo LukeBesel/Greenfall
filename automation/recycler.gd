@@ -125,6 +125,16 @@ func recycle(cube: JunkCube) -> Dictionary:
 	return {"parts": parts, "cubes": cubes, "kg": kg}
 
 
+## [GF-154] What one recycled bale paid, as the HUD wallet counts it: ["+14 parts", "+3 cubes"]
+## (the cubes "" when the bale paid no whole cube). `parts_before` is the whole Parts held before
+## the bale; `cubes_paid` the cubes credited. Call it right after recycle(). Whole units completed
+## by earlier fractional credit are included. Each shows in its own money's colour.
+static func receipt_text(parts_before: float, cubes_paid: float) -> PackedStringArray:
+	var received := Currencies.have_units(GameState.get_currency("parts").to_float()) - parts_before
+	var cubes := Currencies.local_gain(cubes_paid) if cubes_paid > 0.0 else 0.0
+	return PackedStringArray([L10nFmt.amount("parts", received, true), Currencies.local_amount(cubes, "", true) if cubes > 0.0 else ""])
+
+
 func build_in() -> void:
 	var final: Vector3 = position
 	position = final + Vector3(0, 12.0, 0)
@@ -228,15 +238,15 @@ func _finish() -> void:
 	_cur = null
 	var before := Currencies.have_units(GameState.get_currency("parts").to_float())
 	var got: Dictionary = recycle(c)
+	var txt := receipt_text(before, (got["cubes"] as BigNum).to_float())
 	Audio.play_machine("steam", self, 0.9, -4.0)
 	Audio.play_machine("clunk", self, 0.7, -6.0)
 	var window: Vector3 = to_global(Vector3(-2.15, 0.62, -0.3))
 	Vfx.burst("steam", to_global(Vector3(-1.55, 3.55, -0.3)), Color(0.95, 0.95, 0.97, 0.6), 1.0)
 	Vfx.burst("sparkle", window, Color(1.0, 0.55, 0.15), 1.0)
-	# Include whole Parts just completed by earlier fractional salvage.
-	var received := Currencies.have_units(GameState.get_currency("parts").to_float()) - before
-	var txt: String = L10nFmt.amount("parts", received, true)
-	Vfx.float_text(throat_world() + Vector3(0, 0.8, 0), txt, CurrencyCluster.gain_color("parts"), 0.7, 1.2)
+	Vfx.float_text(throat_world() + Vector3(0, 0.8, 0), txt[0], CurrencyCluster.gain_color("parts"), 0.7, 1.2)
+	if txt[1] != "":  # [GF-154] the bale's cubes are named too
+		Vfx.float_text(throat_world() + Vector3(0, 1.7, 0), txt[1], CurrencyCluster.gain_color(), 0.6, 1.3)
 	Vfx.float_text(throat_world() + Vector3(0, 1.25, 0), tr("GONE FOR GOOD  -%d kg") % int(got["kg"]), Color(0.7, 1.0, 0.7), 0.55, 1.4)
 	_pop_ingot()
 

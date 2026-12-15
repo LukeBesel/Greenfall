@@ -246,7 +246,7 @@ static func curiosities() -> Array[Dictionary]:
 		var bits: Array[String] = []
 		var rew: Dictionary = e.get("reward", {})
 		for k: String in rew:
-			bits.append(L10nFmt.reward(k, int(rew[k])))  # [i18n2]
+			bits.append(L10nFmt.amount(k, float(rew[k]), true))  # [i18n2] [GF-154] as the find's receipt said it
 		var parts: int = int(e.get("parts", 1))
 		out.append({
 			"id": id, "name": TranslationServer.translate(str(e.get("name", id))), "found": kept_curiosity(id),
