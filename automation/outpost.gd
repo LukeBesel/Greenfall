@@ -44,7 +44,7 @@ func setup(p_index: int, p_level: int, p_world: Node) -> void:
 	anchor.position = KIOSK + Vector3(0, 0, 1.4)
 	add_child(anchor)
 	if level <= 0:
-		_build_ruin()
+		await _build_ruin()  # [perf] in a hub switch (a play budget) over a few frames; at once without one
 	else:
 		_build_fixed(level, 0)
 		_make_scale()
@@ -376,6 +376,7 @@ func _build_ruin() -> void:
 	var fl := EggProps.mesh(ProcMesh.sphere(0.07, 10, 5), _fault_mat, KIOSK + Vector3(0.55, 1.72, -0.82))
 	_ruin.add_child(fl)
 	_ruin.add_child(EggProps.mesh(ProcMesh.box(Vector3(0.2, 0.12, 0.08)), frame_mat, KIOSK + Vector3(0.55, 1.62, -0.86), Vector3(-11, 0, 3)))
+	await BuildBudget.check("outpost:ruin sign")  # [perf] one ruin was 40-50 ms of one play frame
 	# Broken sign: one post snapped, the board hanging off the other.
 	var post_mat: ShaderMaterial = Mats.worn_paint(Color(0.3, 0.45, 0.48), 0.3, 0.9, 64.0 + index, 0.8)
 	_ruin.add_child(EggProps.mesh(ProcMesh.cyl(0.05, 0.05, 2.3, 8), post_mat, SIGN + Vector3(-0.8, 1.15, 0), Vector3(0, 0, 4)))
@@ -408,6 +409,7 @@ func _build_ruin() -> void:
 	tarp.position = Vector3(-2.2, 0, -2.4)
 	tarp.rotation.y = 0.4
 	_ruin.add_child(tarp)
+	await BuildBudget.check("outpost:ruin heap")
 	_model(_ruin, "old_tyre", KIOSK + Vector3(-1.6, 0.0, 1.6), 30.0, 0.25, Vector3(0, 0, 0))
 	_model(_ruin, "old_tyre", KIOSK + Vector3(-1.5, 0.22, 1.55), 75.0, 0.25, Vector3(6, 0, 4))
 	_model(_ruin, "Barrel_01", Vector3(-1.6, 0.3, 2.6), 0.0, 0.9, Vector3(90, 40, 0))
@@ -416,11 +418,14 @@ func _build_ruin() -> void:
 	_model(_ruin, "cardboard_box_01", PAD + Vector3(0.2, 0.1, 0.9), 33.0, 0.4, Vector3(0, 0, 12))
 	_model(_ruin, "plastic_crate_01", KIOSK + Vector3(1.4, 0.0, 1.6), 64.0, 0.35, Vector3(0, 0, 0))
 	_model(_ruin, "rusted_wheel_rim_01", Vector3(1.2, 0.05, -1.0), 10.0, 0.12)
+	await BuildBudget.check("outpost:ruin conform")
 	_conform(_ruin)  # [v3qa]
+	await BuildBudget.check("outpost:ruin colliders")
 	PropColliders.fit(PropColliders.body(_ruin, "Props"), _ruin)  # [world2] the wreck is solid
 	# [perf] The wreck never moves until it is repaired: its 30 loose meshes (23 casting shadows)
 	# draw as one mesh per material (after the colliders are made from the pieces). Three outposts
 	# stand round every base from a new game on: 90 meshes, about 250 draws a frame with shadows. _clear_ruin takes the batch apart again first.
+	await BuildBudget.check("outpost:ruin batch")
 	PropBatch.merge(_ruin)
 
 
