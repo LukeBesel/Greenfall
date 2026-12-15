@@ -408,6 +408,16 @@ job_walk_machines() {
 	run walk_machines -- --fresh --orbit --no-intro --walk-machines --save-dir=check_exit_machines_$$
 }
 
+job_walk_menus_title() {
+	# [menus] The title, settings (every tab and row) and the pause menu with keys, d-pad, stick and
+	# mouse at three window sizes and two interface scales (tools/walk_menus.gd).
+	run walk_menus_title -- --menu --walk-menus --save-dir=check_exit_menus_$$
+}
+
+job_walk_menus_game() {
+	run walk_menus_game -- --fresh --orbit --no-intro --walk-menus --save-dir=check_exit_menusg_$$
+}
+
 job_quit15() {
 	run quit15 -- --fresh --quit-after=15
 }

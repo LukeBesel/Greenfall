@@ -26,6 +26,10 @@ var _btn_pad: MarginContainer  # the list's side margins: a gutter for the scrol
 var _scroll: ScrollContainer
 var _hints: KeyHints
 var _fit_sig: String = ""
+var _status: Label
+## [menus] Ticks (ms) of the last save this session, -1 before the first; see _saved_text().
+var _saved_ms: int = -1
+var _status_t: float = 0.0
 
 ## [hud2] The menu keeps this far from the top and bottom of the screen; a screen too short for it
 ## (UI scale 1.5 with every late-game entry) packs the buttons tighter, then scrolls the list.
@@ -63,10 +67,16 @@ func _ready() -> void:
 	outer.add_theme_constant_override("separation", 10)
 	panel.add_child(outer)
 	_vb = outer
-	var title := UITheme.label(tr("PAUSED"), 28, BenchKit.HOLO)  # [ui2]
+	var title := UITheme.label(tr("Paused"), 28, UITheme.CREAM)  # [menus] set in Barlow SemiBold, not shouted
+	title.add_theme_font_override("font", UITheme.face("semibold"))
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	outer.add_child(title)
 	_title = title
+	# [menus] One quiet line: the profile, the time played and how long ago the game was saved.
+	_status = UITheme.label("", 14, UITheme.MUTED)
+	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	outer.add_child(_status)
 	var gap := Control.new()
 	gap.custom_minimum_size = Vector2(0, 4)
 	outer.add_child(gap)
@@ -174,7 +184,10 @@ func _ready() -> void:
 		_settings_btn.grab_focus())
 	_root.add_child(_settings)
 	_root.visible = false
-	get_viewport().size_changed.connect(_refit)  # [hud2] a new window size or UI scale while it is open
+	get_viewport().size_changed.connect(_refit)
+	EventBus.game_saved.connect(_on_saved)  # [menus] "Saved N min ago"
+	if SaveManager.has_save():
+		_saved_ms = Time.get_ticks_msec()  # loaded from it: everything up to now is on disk  # [hud2] a new window size or UI scale while it is open
 	if DevHooks.get_s("open", "") == "pause":  # dev (shots): --open=pause opens it just before --shot
 		_dev_open.call_deferred()
 
@@ -263,8 +276,40 @@ func open_menu() -> void:
 		fb.visible = Intro.rewatch_offered(get_parent())
 	LateMenu.refresh(self)  # [late] show Garden Mode / Ark Bridge once they are open
 	_link_focus()
+	_refresh_status()
 	_fit()
+	UISfx.play(&"open")  # [menus]
 	_first.call_deferred("grab_focus")
+
+
+## [menus] "Profile 1  ·  2h 05m  ·  Saved 1 min ago". The save's age counts from the last save
+## this session (or from the load: what was loaded is what is on disk); never the system clock
+## (tests/test_offline_gone.gd). Before a new game's first save the line leaves it out.
+func _refresh_status() -> void:
+	if _status == null:
+		return
+	var parts: Array[String] = []
+	var n: int = SaveManager.profile_slot
+	parts.append(ProfileSlots.display_name(ProfileSlots.read_profile(n), n))
+	var secs: int = int(float(GameState.stats.get("time_played", 0.0)))
+	@warning_ignore("integer_division")
+	parts.append(tr("%dh %02dm") % [secs / 3600, (secs / 60) % 60] if secs >= 3600 else tr("%dm") % maxi(1, secs / 60))
+	var saved: String = _saved_text()
+	if saved != "":
+		parts.append(saved)
+	_status.text = "  ·  ".join(parts)
+
+
+func _on_saved() -> void:
+	_saved_ms = Time.get_ticks_msec()
+
+
+func _saved_text() -> String:
+	if _saved_ms == -1:
+		return ""
+	@warning_ignore("integer_division")
+	var mins: int = (Time.get_ticks_msec() - _saved_ms) / 60000
+	return tr("Saved just now") if mins < 1 else tr("Saved %d min ago") % mins
 
 
 func _refit() -> void:
@@ -274,9 +319,13 @@ func _refit() -> void:
 
 ## [hud2] Checked each frame while open: a new window size or UI scale, an entry shown or hidden,
 ## or the key strip rebuilt (another device, another language) fits the menu again.
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if not is_open or _panel == null:
 		return
+	_status_t += delta
+	if _status_t >= 5.0:  # [menus] the autosave runs while paused too
+		_status_t = 0.0
+		_refresh_status()
 	if _sig() != _fit_sig:
 		_fit()
 
@@ -364,6 +413,7 @@ func close_menu() -> void:
 	_root.visible = false
 	get_tree().paused = false
 	Settings.save_settings()
+	UISfx.play(&"close")  # [menus]
 	EventBus.ui_modal_changed.emit(false)
 	closed.emit()
 

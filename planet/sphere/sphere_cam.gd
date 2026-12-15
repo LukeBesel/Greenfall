@@ -222,7 +222,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var m: InputEventMouseMotion = event
 		var inv: float = -1.0 if _setting("invert_y", false) else 1.0
-		_look_pending += SphereInput.mouse_look(m, inv) * float(_setting("mouse_sensitivity", 0.003))  # [input] screen pixels: one turn in a window, full screen, any UI scale
+		var invx: float = -1.0 if _setting("invert_x", false) else 1.0  # [menus] Invert look X
+		_look_pending += SphereInput.mouse_look(m, inv, invx) * float(_setting("mouse_sensitivity", 0.003))  # [input] screen pixels: one turn in a window, full screen, any UI scale
 		_looked()
 	elif event is InputEventPanGesture:  # [g9] two fingers on a trackpad
 		var pg: InputEventPanGesture = event
@@ -416,8 +417,9 @@ func _update_camera(delta: float) -> void:
 		_look_v = _look_v.lerp(look, SphereMath.damp(16.0, delta)) if delta > 0.0 else look
 		if _look_v.length_squared() < 1e-6:
 			_look_v = Vector2.ZERO
-		add_yaw(-_look_v.x * 2.6 * delta * ss)
-		look_yaw += -_look_v.x * 2.6 * delta * ss
+		var invx: float = -1.0 if _setting("invert_x", false) else 1.0  # [menus] Invert look X
+		add_yaw(-_look_v.x * invx * 2.6 * delta * ss)
+		look_yaw += -_look_v.x * invx * 2.6 * delta * ss
 		pitch -= _look_v.y * 1.8 * delta * ss * inv
 	else:
 		_look_v = Vector2.ZERO
