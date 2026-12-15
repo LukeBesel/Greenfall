@@ -137,7 +137,7 @@ func _make(p_site: String, seed_v: int, r: float) -> void:
 			_site_springs()
 		_:
 			if RimeBases.has(site_id):
-				RimeBases.build(self)
+				await RimeBases.build(self)
 	await _step()
 	for g: String in _ice_b:
 		(_ice_b[g] as PropBatch.Batch).flush(_groups[g])

@@ -131,10 +131,15 @@ static func build(s: RimeHubSite) -> void:
 			_depot(s, a, r, g, f)
 		"hub_relay":
 			_relay(s, a, r, g, f)
+	await TideProps.step(s)  # [perf] yields when the site builds in play (RimeHubSite._step)
 	_yard(s, a, r, g, f)
+	await TideProps.step(s)
 	TideProps.flush(s, a, "always")
+	await TideProps.step(s)
 	TideProps.flush(s, r, "ruin")
+	await TideProps.step(s)
 	TideProps.flush(s, g, "green")
+	await TideProps.step(s)
 	TideProps.flush(s, f, "future")
 
 

@@ -40,7 +40,7 @@ static func build(id: String, root: Node3D, stage: int, restoration: float, opts
 	match id:
 		"hub_base":
 			_ground(site, tmat, 46.0, 0.0, rng)
-			lm = _hub_base(site, st, r, rng, variant, start)
+			_hub_base(site, st, r, rng, variant, start, lm)
 			_scatter(site, 44.0, 17.0, st, r, rng, 1100)
 		"toppled_excavator":
 			_ground(site, tmat, 48.0, 0.0, rng)
@@ -54,7 +54,7 @@ static func build(id: String, root: Node3D, stage: int, restoration: float, opts
 			_pit(site, tmat, st, r, rng)
 		"oasis":
 			_ground(site, tmat, 40.0, 1.0, rng)
-			lm = _oasis(site, st, r, rng, variant)
+			_oasis(site, st, r, rng, variant, lm)
 			_scatter(site, 38.0, 17.0, st, r, rng, 800)
 		_:
 			push_warning("OchreSites: unknown site %s" % id)
@@ -70,6 +70,7 @@ static func build_async(root: Node3D, id: String, stage: int, restoration: float
 	var site := Node3D.new()
 	site.name = "OchreSite_" + id
 	root.add_child(site)
+	site.set_meta("_steps", true)  # [perf] the pieces' own _pause() points yield too
 	# [planet-ochre] Per-hub opts (SiteBuilders.site_opts): the hub's data entry picks a variant,
 	# hub 0 is the start yard (its machines stand on VerdanceSite.START_YARD_ANCHORS).
 	var hub: Dictionary = opts.get("hub", {}) if opts.get("hub") is Dictionary else {}
@@ -90,7 +91,7 @@ static func build_async(root: Node3D, id: String, stage: int, restoration: float
 		"hub_base":
 			_ground(site, tmat, 46.0, 0.0, rng)
 			await BuildBudget.check("ochre:site")
-			lm = _hub_base(site, st, r, rng, variant, start)
+			await _hub_base(site, st, r, rng, variant, start, lm)
 			await BuildBudget.check("ochre:site")
 			_scatter(site, 44.0, 17.0, st, r, rng, 1100)
 		"toppled_excavator":
@@ -99,7 +100,7 @@ static func build_async(root: Node3D, id: String, stage: int, restoration: float
 			if variant == "truck":
 				lm = OchreHubs.truck_stop(site, st, r, rng)
 			else:
-				_toppled(site, st, r, rng)
+				await _toppled(site, st, r, rng)
 				await BuildBudget.check("ochre:site")
 				lm = {"pos": Vector3(9.0, 0, 13.0), "top": Vector3(-6.0, 12.0, 2.0)}
 			await BuildBudget.check("ochre:site")
@@ -109,17 +110,29 @@ static func build_async(root: Node3D, id: String, stage: int, restoration: float
 		"oasis":
 			_ground(site, tmat, 40.0, 1.0, rng)
 			await BuildBudget.check("ochre:site")
-			lm = _oasis(site, st, r, rng, variant)
+			await _oasis(site, st, r, rng, variant, lm)
 			await BuildBudget.check("ochre:site")
 			_scatter(site, 38.0, 17.0, st, r, rng, 800)
 		_:
 			push_warning("OchreSites: unknown site %s" % id)
+	if is_instance_valid(site):
+		site.remove_meta("_steps")
 	if not lm.is_empty():
 		site.set_meta("landmark", lm)  # [planet-ochre] HubPurpose.landmark(): {pos (the wake console), top (the beacon)}
 	return site
 
 
 # --- Materials (static, shared by every site) -------------------------------------------------------
+
+## [perf] A yield inside a site's own pieces while it builds in play (build_async marks the site);
+## nothing when build() makes it at once.
+static func _pause(site: Node) -> void:
+	if site != null and site.has_meta("_steps"):
+		var tree: SceneTree = Engine.get_main_loop() as SceneTree
+		await BuildBudget.check("ochre:site piece")
+		if not is_instance_valid(site) and tree:
+			await tree.create_timer(1.0e9, false).timeout  # the town was freed mid-build: this build never goes on
+
 
 static func _pal(key: String, fb: Color) -> Color:
 	var a: Variant = (PlanetEnvs.entry("ochre").get("palette", {}) as Dictionary).get(key, [])
@@ -565,13 +578,14 @@ static func greenhouse(b: KitMesh.Builder, t: Transform3D, stage: int, site: Nod
 ## and fuel/water tank farm arrive as Hub builds from stage 2 (owner: minimal start yard).
 ## Broken: rust, missing plates, debris, no light. Repaired: patched and lit. Restored: fresh
 ## paint, planters, solar panels, painted floor lines.
-static func _hub_base(site: Node3D, stage: int, _restore: float, _rng: RandomNumberGenerator, variant: String = "", start: bool = false) -> Dictionary:
+static func _hub_base(site: Node3D, stage: int, _restore: float, _rng: RandomNumberGenerator, variant: String = "", start: bool = false, out: Dictionary = {}) -> void:
 	# [planet-ochre] The start yard (hub 0) keeps the middle free for the yard's own machines
 	# (VerdanceSite.START_YARD_ANCHORS, |x|, |z| < 11 m, and the lane north |x| < 2.5 m): the silo
 	# turns its gallery away, the trucks and crates stand round the edge. Other depots are the
 	# hero's: the silo (default), the mirror field ("mirrors"), the wind pump ("bench") or the
 	# smelter stack ("slag").
 	var st: String = kit_state(stage)
+	await _pause(site)
 	_plates(site, Vector2(30.0, 24.0), Vector3(0, 0, 0), 0.0, stage, 41)
 	var b := KitMesh.Builder.new(4100 + stage, KIT_PALETTE, st)
 	var lm: Dictionary = {}
@@ -601,12 +615,14 @@ static func _hub_base(site: Node3D, stage: int, _restore: float, _rng: RandomNum
 	KitProps.crate_stack(b, KitMesh.xf(crates[1], Vector3(0, -15, 0)), 3, st)
 	var bz: float = -9.5 if not start else -13.5
 	for k: int in 5:
+		await _pause(site)
 		KitProps.barrel(b, KitMesh.xf(Vector3(-13.5 + k * 0.75, 0, bz)), "paint:barrel", stage <= 1 and k % 2 == 1)
 	if not start:  # the start yard has its own corner lamps (lamps_0..3)
 		for p: Vector3 in [Vector3(-14.5, 0, 11.5), Vector3(14.5, 0, -11.0), Vector3(14.0, 0, 11.5)]:
 			KitProps.lamp_post(b, KitMesh.xf(p), 4.5, st)
 	var hz: float = 12.6 if not start else 14.2
 	for k: int in 6:
+		await _pause(site)
 		b.box("hazard", Vector3(1.6, 0.8, 0.35), KitMesh.xf(Vector3(-6.0 + k * 1.9, 0.4, hz), Vector3(0, 0, (8.0 if stage <= 1 and k % 3 == 0 else 0.0))))
 	if stage <= 1 and not start:
 		KitProps.debris(b, KitMesh.xf(Vector3(0, 0, 0)), 13.0, 40)
@@ -619,15 +635,19 @@ static func _hub_base(site: Node3D, stage: int, _restore: float, _rng: RandomNum
 		if not start:
 			b.decal("arrow", Vector2(1.6, 1.6), KitMesh.xf(Vector3(0, 0.07, 0), Vector3(-90, 0, 0)))
 			b.decal("chevrons", Vector2(3.0, 0.8), KitMesh.xf(Vector3(0, 0.07, 6.0), Vector3(-90, 0, 0)))
+	await _pause(site)
 	_kit_commit(site, b, stage, "Depot")
 	# Haul trucks (the detailed Ochre truck). The start yard parks them outside the yard.
 	var t1 := Transform3D(Basis(Vector3.UP, 0.4), Vector3(3.0, 0.0, -3.0)) if not start else Transform3D(Basis(Vector3.UP, 1.75), Vector3(-19.0, 0.0, 1.0))
 	var t2 := Transform3D(Basis(Vector3.UP, 2.1), Vector3(-5.0, 0.0, 3.0)) if not start else Transform3D(Basis(Vector3.UP, 2.6), Vector3(-16.0, 0.0, -19.0))
 	var tb := OchreProps.Batch.new()
+	await _pause(site)
 	OchreSites.truck(tb, t1, _paint(stage), stage <= 1)
 	if stage <= 3:
 		OchreSites.truck(tb, t2 * (Transform3D(Basis(Vector3.FORWARD, deg_to_rad(-75.0)), Vector3(0, 2.6, 0)) if stage <= 1 else Transform3D()), _paint(stage), stage <= 1)
+	await _pause(site)
 	tb.flush(site, true, 700.0)
+	await _pause(site)
 	OchreExcavator.truck_detail(site, t1, kit_state(stage), 1)
 	if stage <= 3 and stage >= 2:
 		OchreExcavator.truck_detail(site, t2, kit_state(stage), 2)
@@ -638,7 +658,7 @@ static func _hub_base(site: Node3D, stage: int, _restore: float, _rng: RandomNum
 		if variant == "" or start:
 			_kb(site, "machine_housing", Vector3(8.0, 0, -19.0) if not start else Vector3(4.0, 0, -24.0), 0.0, stage, 53)
 		_kb(site, "tank_farm", Vector3(-21.0, 0, 15.0) if not start else Vector3(-24.0, 0, 18.0), 70.0, stage, 54)
-	return lm
+	out.merge(lm, true)
 
 
 ## A haul truck (chassis, ribbed dump bed, cab, rails, ladder, stacks, treaded wheels with rims).
@@ -699,12 +719,15 @@ static func _toppled(site: Node3D, stage: int, _restore: float, _rng: RandomNumb
 	site.add_child(fut)
 	var xf := Transform3D(Basis(Vector3.UP, 0.3) * Basis.from_scale(Vector3.ONE * 0.9), Vector3(-6.0, -0.3, 2.0))
 	_avoid.append([Vector2(-6.0, 2.0), 16.0])
+	await _pause(site)
 	OchreExcavator.build({"always": site, "future": fut}, xf, machine_mats(stage), "fallen", 31)
 	for n: Node in site.find_children("WheelFuture", "Node3D", true, false):
+		await _pause(site)
 		(n as Node3D).visible = stage >= 4
 	# Ground scars: dark gouges where the boom slid.
 	var g := OchreProps.Batch.new()
 	for k: int in 3:
+		await _pause(site)
 		g.box(Vector3(10.0 + k * 3.0, 0.02, 10.0 + k * 1.5), Vector3(14.0, 0.06, 1.6), mat("dark"), Basis(Vector3.UP, 0.2))
 	g.flush(site, false, 300.0)
 	# Kit dressing: a cordon round the wreck, salvage clutter, a salvage hut and lamps once
@@ -712,12 +735,14 @@ static func _toppled(site: Node3D, stage: int, _restore: float, _rng: RandomNumb
 	var st: String = kit_state(stage)
 	var b := KitMesh.Builder.new(3100 + stage, KIT_PALETTE, st)
 	for k: int in 18:
+		await _pause(site)
 		var a: float = TAU * k / 18.0
 		var p := Vector3(cos(a) * 34.0, 0, sin(a) * 30.0)
 		var tilt: float = (_rng.randf_range(-35.0, 35.0) if stage <= 1 and k % 3 == 0 else 0.0)
 		b.box("hazard", Vector3(1.8, 0.75, 0.3), KitMesh.xf(p + Vector3(0, 0.38, 0), Vector3(tilt, -rad_to_deg(a) + 90.0, 0)))
 	KitProps.crate_stack(b, KitMesh.xf(Vector3(18.0, 0, -14.0), Vector3(0, 30, 0)), 5, st)
 	for k: int in 4:
+		await _pause(site)
 		KitProps.barrel(b, KitMesh.xf(Vector3(20.0 + k * 0.8, 0, -10.5)), "paint:barrel", stage <= 1 and k % 2 == 0)
 	if stage <= 1:
 		KitProps.debris(b, KitMesh.xf(Vector3(4.0, 0, 6.0)), 18.0, 50)
@@ -728,6 +753,7 @@ static func _toppled(site: Node3D, stage: int, _restore: float, _rng: RandomNumb
 	if stage >= 4:
 		for k: int in 5:
 			KitProps.planter(b, KitMesh.xf(Vector3(-14.0 + k * 3.0, 0, 22.0), Vector3(0, 10, 0)), 2.2, st)
+	await _pause(site)
 	_kit_commit(site, b, stage, "Cordon")
 
 
@@ -883,7 +909,7 @@ static func _pit(site: Node3D, tmat: ShaderMaterial, stage: int, restore: float,
 
 ## The oasis: a spring pool ringed with flat stones, terraced garden beds stepping up round it,
 ## shade sails. Ruined: a salt-crusted sludge pan, palm stumps, scrap in the beds.
-static func _oasis(site: Node3D, stage: int, restore: float, rng: RandomNumberGenerator, variant: String = "") -> Dictionary:
+static func _oasis(site: Node3D, stage: int, restore: float, rng: RandomNumberGenerator, variant: String = "", out: Dictionary = {}) -> void:
 	var b := OchreProps.Batch.new()
 	var pond := MeshInstance3D.new()
 	var disc := CylinderMesh.new()
@@ -901,10 +927,12 @@ static func _oasis(site: Node3D, stage: int, restore: float, rng: RandomNumberGe
 	var okb := KitMesh.Builder.new(6100 + stage, KIT_PALETTE, ost)
 	# Rim stones and three low terrace rings of bevelled block walls (garden beds when restored).
 	for i: int in 44:
+		await _pause(site)
 		var a: float = TAU * i / 44.0 + rng.randf_range(-0.03, 0.03)
 		var s: float = rng.randf_range(0.6, 1.1)
 		b.add(OchreProps.boulder(7), Transform3D(Basis(Vector3.UP, a) * Basis.from_scale(Vector3(s * 1.3, s * 0.5, s)), Vector3(cos(a) * 11.4, -0.1, sin(a) * 11.4)), mat("concrete"))
 	for k: int in 3:
+		await _pause(site)
 		var r0: float = 15.0 + k * 5.5
 		var segs: int = 40
 		for i: int in segs:
@@ -917,12 +945,14 @@ static func _oasis(site: Node3D, stage: int, restore: float, rng: RandomNumberGe
 	# Palms: stumps while ruined, a ring of date palms once restored.
 	var palms: Array = []
 	for i: int in 4:
+		await _pause(site)
 		var a: float = TAU * i / 4.0 + 0.4 + rng.randf_range(-0.15, 0.15)
 		var p := Vector3(cos(a) * 13.2, 0, sin(a) * 13.2)
 		if restore < 0.15 or stage <= 1:
 			b.add(OchreProps.kcyl(0.2, 0.3, rng.randf_range(0.6, 2.6), 7), ProcMesh.xf(p + Vector3(0, 0.6, 0), Vector3(rng.randf_range(-12, 12), 0, rng.randf_range(-12, 12))), mat("dark"))
 		else:
 			palms.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU) * Basis.from_scale(Vector3.ONE * rng.randf_range(0.9, 1.25)), p))
+	await _pause(site)
 	_mm(site, OchreProps.palm(3), palms, 400.0, true)
 	if stage >= 2:
 		for k: int in 3:
@@ -935,6 +965,7 @@ static func _oasis(site: Node3D, stage: int, restore: float, rng: RandomNumberGe
 			site.add_child(mi)
 			for cc: Vector3 in corners:
 				b.beam(Vector3(cc.x, 0, cc.z), cc, 0.12, mat("steel"))
+	await _pause(site)
 	b.flush(site, true, 600.0)
 	# Kit dressing: the spring's pump house and header tank (Hub builds, stage 2+), pipes out to
 	# the beds and planters when restored, lamps; scrap barrels in the dry pan while ruined.
@@ -962,5 +993,6 @@ static func _oasis(site: Node3D, stage: int, restore: float, rng: RandomNumberGe
 		KitProps.debris(okb, KitMesh.xf(Vector3(0, 0.05, 0)), 9.0, 22)
 		for k: int in 3:
 			KitProps.barrel(okb, KitMesh.xf(Vector3(-4.0 + k * 3.0, 0.05, 2.0 - k)), "paint:barrel", true)
+	await _pause(site)
 	_kit_commit(site, okb, stage, "OasisKit")
-	return lm
+	out.merge(lm, true)
