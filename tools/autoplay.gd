@@ -1434,7 +1434,7 @@ func _arc(p: Patch) -> bool:
 			_stopping = true
 			_stop_run("ending played (one planet)")
 			return true
-	if str(d.get("key", "")) == "planets_landed" and Homeward.drive() >= 5 and SystemMap.launch_blocker(world, 1) != "" and not DevHooks.has("past-exit"):
+	if str(d.get("key", "")) in LAND_KEYS and Homeward.drive() >= 5 and SystemMap.launch_blocker(world, 1) != "" and not DevHooks.has("past-exit"):
 		# [v6pace] The drive is the planet's leave point. If the launch itself stays blocked (the next
 		# planet's reach, the rocket's state), say why and end the pacing run with its report.
 		if _now() - float(_report.get("drive_5_s", _now())) > 120.0:
@@ -1442,7 +1442,7 @@ func _arc(p: Patch) -> bool:
 			_stopping = true
 			_stop_run("drive-built")
 			return true
-	if str(d.get("key", "")) == "planets_landed" and Homeward.drive() >= 5 and SystemMap.launch_blocker(world, 1) == "":
+	if str(d.get("key", "")) in LAND_KEYS and Homeward.drive() >= 5 and SystemMap.launch_blocker(world, 1) == "":
 		_exit_done = true
 		_mark("planet_exit_s")
 		print("[arc] %.1f min  PLANET EXIT: launch onward  %s  earned=%.0f" % [_now() / 60.0, _planet_line(),
@@ -1454,6 +1454,12 @@ func _arc(p: Patch) -> bool:
 			HomewardDirector.launch_planet(world, 1)
 		return true
 	return false
+
+
+## [todo-guide] The goal after the drive is "Fly to another planet" (data/goals.json home_land_1,
+## key planets_visited; it was planets_landed). With only the old key the bot stood on that card for
+## the rest of every run (15+ min QUIET in the clarity log) instead of ending or launching.
+const LAND_KEYS: Array[String] = ["planets_landed", "planets_visited"]
 
 
 func _manage(p: Patch) -> void:
