@@ -169,3 +169,37 @@ func after_all() -> void:
 	# Unlock chimes may still be playing; stop them so their playbacks don't outlive the run.
 	for p: AudioStreamPlayer in Audio._players:
 		p.stop()
+
+
+func test_codex_opens_the_announced_find_once_even_after_a_save() -> void:
+	var prior := Settings.last_input_pad
+	Settings.last_input_pad = false
+	GameState.stats["junk_removed"] = {"glass": 2}
+	var found := Codex.scan()
+	var lesson := Codex.introduce(found)
+	var title := tr(str(Codex.entry("junk:glass")["name"]))
+	assert_string_contains(lesson, title)
+	assert_string_contains(lesson, Settings.glyph("open_codex"))
+	assert_false(Subtitles.cut(lesson, "story"))
+	GameState.flags = JSON.parse_string(JSON.stringify(GameState.flags))
+	var screen := CodexScreen.new()
+	add_child_autofree(screen)
+	screen.open_screen("stats")
+	assert_eq(screen._tab, "stats")
+	assert_eq(GameState.flags["codex_lesson"], "junk:glass")
+	screen.close_screen()
+	screen.open_screen()
+	assert_eq(screen._tab, "codex")
+	assert_eq(screen._d_name.text, title)
+	await get_tree().process_frame
+	assert_true(screen._focus_first.has_focus())
+	screen.close_screen()
+	assert_eq(GameState.flags["codex_lesson"], "")
+	assert_eq(Codex.introduce(found), "")
+	screen.open_screen()
+	assert_eq(screen._d_name.text, title)
+	screen.close_screen()
+	GameState.flags.erase("codex_lesson")
+	Settings.last_input_pad = true
+	assert_string_contains(Codex.introduce(found), "Pause > Codex")
+	Settings.last_input_pad = prior

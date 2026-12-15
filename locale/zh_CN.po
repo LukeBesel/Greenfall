@@ -122,13 +122,13 @@ msgstr "地图"
 msgid "Lens view"
 msgstr "透镜视图"
 
-#: autoload/Settings.gd:20 systems/homeward_director.gd:484 ui/codex_screen.gd:18
-#: ui/pause_menu.gd:92
+#: autoload/Settings.gd:20 systems/codex.gd:141 systems/homeward_director.gd:484
+#: ui/codex_screen.gd:18 ui/pause_menu.gd:92
 msgid "Codex"
 msgstr "图鉴"
 
-#: autoload/Settings.gd:20 systems/tunes.gd:743 ui/extras_panel.gd:283
-#: ui/fabricator_panel.gd:305
+#: autoload/Settings.gd:20 systems/codex.gd:141 systems/tunes.gd:743
+#: ui/extras_panel.gd:283 ui/fabricator_panel.gd:305
 msgid "Pause"
 msgstr "暂停"
 
@@ -1899,7 +1899,7 @@ msgstr "你的基地已经成长到试玩版的极限。"
 msgid "In the full game Lumi builds the base up to level 5, plants whole districts until they thrive, grows them into a bright future city, and flies rockets to dozens of bases across the planet. Your demo progress carries over."
 msgstr "在完整版中，Lumi 会把基地建到 5 级，种满整片街区直到繁茂，让它们成长为明亮的未来城市，还会乘火箭飞往星球上的数十座基地。你的试玩进度会被保留。"
 
-#: steam/demo_end_screen.gd:60 ui/codex_screen.gd:901
+#: steam/demo_end_screen.gd:60 ui/codex_screen.gd:911
 msgid "Hexes cleaned"
 msgstr "已清理六角格"
 
@@ -1908,11 +1908,11 @@ msgid "Bales made"
 msgstr "已制作捆包"
 
 #: steam/demo_end_screen.gd:62 tools/audit_fabricator.gd:349 tools/audit_fabricator.gd:482
-#: ui/bench_bots.gd:447 ui/codex_screen.gd:917
+#: ui/bench_bots.gd:447 ui/codex_screen.gd:927
 msgid "Robots built"
 msgstr "已建造机器人"
 
-#: steam/demo_end_screen.gd:63 ui/codex_screen.gd:925
+#: steam/demo_end_screen.gd:63 ui/codex_screen.gd:935
 msgid "Time played"
 msgstr "游戏时长"
 
@@ -1932,7 +1932,7 @@ msgstr "标题画面"
 msgid "Keep playing: the first district stays open, at base level %d."
 msgstr "继续游戏：第一个街区仍然开放，基地等级 %d。"
 
-#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:997 ui/main_menu.gd:696
+#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1007 ui/main_menu.gd:696
 msgid "%dh %02dm"
 msgstr "%d时%02d分"
 
@@ -2419,7 +2419,7 @@ msgid "Try %s at the Bot Bay. It speeds up every Scoopie."
 msgstr "去机器人舱试试“%s”吧。所有Scoopie都会提速。"
 
 #: story/launch_jobs.gd:217 systems/research.gd:421 ui/bench_bots.gd:663
-#: ui/bench_lists.gd:318 ui/codex_screen.gd:1001
+#: ui/bench_lists.gd:318 ui/codex_screen.gd:1011
 msgid "%ds"
 msgstr "%d秒"
 
@@ -2954,19 +2954,19 @@ msgstr "Lumi，我在轨道上都能听见你的队伍干活。刚才基地的�
 msgid "Remember that first blade of grass, Lumi? Look at your map now [%s]."
 msgstr "Lumi，还记得最初那棵小草吗？快看看现在的地图 [%s]。"
 
-#: systems/achievements.gd:199
+#: systems/achievements.gd:204
 msgid "%d achievements unlocked. See them in the Codex ({open_codex})."
 msgstr "已解锁 %d 个成就。在图鉴（{open_codex}）里查看。"
 
-#: systems/achievements.gd:206 ui/subtitles.gd:782
+#: systems/achievements.gd:211 ui/subtitles.gd:782
 msgid "Achievement: %s. %s"
 msgstr "成就：%s。%s"
 
-#: systems/achievements.gd:213
+#: systems/achievements.gd:218
 msgid "Codex: %d new entries."
 msgstr "图鉴：%d 条新条目。"
 
-#: systems/achievements.gd:216
+#: systems/achievements.gd:221
 msgid "Codex entry: %s"
 msgstr "图鉴条目：%s"
 
@@ -2998,32 +2998,36 @@ msgstr "在垃圾下面的某个地方。"
 msgid "Found on the planet it belongs to."
 msgstr "在它所属的星球上找到。"
 
-#: systems/codex.gd:218 ui/codex_screen.gd:455
+#: systems/codex.gd:142
+msgid "You found %s! The Codex keeps your discoveries. Open it with %s."
+msgstr "你发现了%s！图鉴会记下你的发现。用%s打开图鉴。"
+
+#: systems/codex.gd:237 ui/codex_screen.gd:465
 msgid "Old Town"
 msgstr "老城区"
 
-#: systems/codex.gd:222 ui/codex_screen.gd:455
+#: systems/codex.gd:241 ui/codex_screen.gd:465
 msgid "Wilderness bases"
 msgstr "荒野基地"
 
-#: systems/codex.gd:222
+#: systems/codex.gd:241
 msgid " · often %s"
 msgstr " · 常见于%s"
 
-#: systems/codex.gd:230 systems/codex.gd:231 systems/codex.gd:232
-#: ui/codex_screen.gd:455 data/codex.json:categories[frontiers].name
+#: systems/codex.gd:249 systems/codex.gd:250 systems/codex.gd:251
+#: ui/codex_screen.gd:465 data/codex.json:categories[frontiers].name
 msgid "Frontiers"
 msgstr "边境"
 
-#: systems/codex.gd:232
+#: systems/codex.gd:251
 msgid " · %s"
 msgstr " · %s"
 
-#: systems/codex.gd:234 ui/codex_screen.gd:455
+#: systems/codex.gd:253 ui/codex_screen.gd:465
 msgid "Other worlds"
 msgstr "其他世界"
 
-#: systems/codex.gd:235 ui/codex_screen.gd:455
+#: systems/codex.gd:254 ui/codex_screen.gd:465
 msgid "Anywhere"
 msgstr "任何地方"
 
@@ -3568,8 +3572,8 @@ msgstr "归来博物馆"
 msgid "everything Lumi found, kept for whoever comes next"
 msgstr "Lumi 找到的一切，为后来的人保存"
 
-#: systems/museum.gd:295 systems/museum.gd:380 ui/codex_screen.gd:258
-#: ui/codex_screen.gd:567
+#: systems/museum.gd:295 systems/museum.gd:380 ui/codex_screen.gd:261
+#: ui/codex_screen.gd:577
 msgid "%d / %d complete"
 msgstr "%d / %d 已完成"
 
@@ -4039,7 +4043,7 @@ msgstr "等级 %d / %d"
 msgid "%d of %d built"
 msgstr "已建 %d / %d"
 
-#: systems/camp/hub_builds.gd:179 ui/codex_screen.gd:566
+#: systems/camp/hub_builds.gd:179 ui/codex_screen.gd:576
 msgid "Museum"
 msgstr "博物馆"
 
@@ -4498,7 +4502,7 @@ msgstr "退出"
 msgid "Upgrade"
 msgstr "升级"
 
-#: tools/rewatch_check.gd:216 ui/codex_screen.gd:98 ui/pause_menu.gd:100
+#: tools/rewatch_check.gd:216 ui/codex_screen.gd:99 ui/pause_menu.gd:100
 msgid "Watch the opening again"
 msgstr "再看一遍开头"
 
@@ -4714,7 +4718,7 @@ msgid "Models"
 msgstr "型号"
 
 #: ui/bench_bots.gd:13 ui/bench_bots.gd:406 ui/bench_bots.gd:678
-#: ui/codex_screen.gd:916 ui/locker_panel.gd:235 ui/upgrades_screen.gd:15
+#: ui/codex_screen.gd:926 ui/locker_panel.gd:235 ui/upgrades_screen.gd:15
 #: data/codex.json:categories[robots].name
 msgid "Robots"
 msgstr "机器人"
@@ -5229,7 +5233,7 @@ msgstr "在%s的垃圾下面找到他们的一张CD。"
 msgid "Your CDs (%d / %d): %s"
 msgstr "你的CD（%d / %d）：%s"
 
-#: ui/codex_screen.gd:19 ui/codex_screen.gd:933
+#: ui/codex_screen.gd:19 ui/codex_screen.gd:943
 msgid "Achievements"
 msgstr "成就"
 
@@ -5250,36 +5254,36 @@ msgstr "收藏"
 msgid "Artists"
 msgstr "艺术家"
 
-#: ui/codex_screen.gd:86
+#: ui/codex_screen.gd:87
 msgid "CODEX"
 msgstr "图鉴"
 
-#: ui/codex_screen.gd:110
+#: ui/codex_screen.gd:111
 msgid "Go back to your pod to watch it."
 msgstr "回到你的逃生舱旁边才能看。"
 
-#: ui/codex_screen.gd:114 ui/upgrades_screen.gd:192
+#: ui/codex_screen.gd:115 ui/upgrades_screen.gd:192
 msgid "Close  [%s]"
 msgstr "关闭  [%s]"
 
-#: ui/codex_screen.gd:256
+#: ui/codex_screen.gd:259
 msgid "%d / %d curiosities"
 msgstr "奇物 %d / %d"
 
-#: ui/codex_screen.gd:260
+#: ui/codex_screen.gd:263
 msgid "%d / %d achievements"
 msgstr "成就 %d / %d"
 
-#: ui/codex_screen.gd:262
+#: ui/codex_screen.gd:265
 msgid "%d / %d entries"
 msgstr "条目 %d / %d"
 
-#: ui/codex_screen.gd:411 ui/codex_screen.gd:536 ui/codex_screen.gd:730
-#: ui/codex_screen.gd:753 ui/treasure_shelf.gd:90
+#: ui/codex_screen.gd:421 ui/codex_screen.gd:546 ui/codex_screen.gd:740
+#: ui/codex_screen.gd:763 ui/treasure_shelf.gd:90
 msgid "Not found yet"
 msgstr "尚未发现"
 
-#: ui/codex_screen.gd:415
+#: ui/codex_screen.gd:425
 msgid ""
 "\n"
 "\n"
@@ -5289,224 +5293,224 @@ msgstr ""
 "\n"
 "已清理：%s"
 
-#: ui/codex_screen.gd:444
+#: ui/codex_screen.gd:454
 msgid "CURIOSITIES"
 msgstr "奇物"
 
-#: ui/codex_screen.gd:445 ui/codex_screen.gd:663
+#: ui/codex_screen.gd:455 ui/codex_screen.gd:673
 msgid "%d / %d found"
 msgstr "已找到 %d / %d"
 
-#: ui/codex_screen.gd:540
+#: ui/codex_screen.gd:550
 msgid "Found  ·  %s"
 msgstr "已找到  ·  %s"
 
-#: ui/codex_screen.gd:542 ui/codex_screen.gd:734
+#: ui/codex_screen.gd:552 ui/codex_screen.gd:744
 msgid "Hint: %s"
 msgstr "提示：%s"
 
-#: ui/codex_screen.gd:543
+#: ui/codex_screen.gd:553
 msgid "Parts found: %d / %d"
 msgstr "已找到零件：%d / %d"
 
-#: ui/codex_screen.gd:544
+#: ui/codex_screen.gd:554
 msgid "Reward: a small surprise"
 msgstr "奖励：一个小惊喜"
 
-#: ui/codex_screen.gd:660 ui/extras_panel.gd:9
+#: ui/codex_screen.gd:670 ui/extras_panel.gd:9
 msgid "Treasures"
 msgstr "宝物"
 
-#: ui/codex_screen.gd:672
+#: ui/codex_screen.gd:682
 msgid "LUMI'S COLLECTION"
 msgstr "Lumi 的收藏"
 
-#: ui/codex_screen.gd:715
+#: ui/codex_screen.gd:725
 msgid "TRINKETS AND CURIOS"
 msgstr "小玩意与珍奇"
 
-#: ui/codex_screen.gd:729
+#: ui/codex_screen.gd:739
 msgid "EVERY PLANET"
 msgstr "所有星球"
 
-#: ui/codex_screen.gd:732
+#: ui/codex_screen.gd:742
 msgid "In Lumi's collection."
 msgstr "在Lumi 的收藏里。"
 
-#: ui/codex_screen.gd:737
+#: ui/codex_screen.gd:747
 msgid "Keep exploring."
 msgstr "继续探索。"
 
-#: ui/codex_screen.gd:742
+#: ui/codex_screen.gd:752
 msgid "The Museum: built"
 msgstr "博物馆：已建成"
 
-#: ui/codex_screen.gd:742 data/planets.json:verdance.hubs[landing_yard].name
+#: ui/codex_screen.gd:752 data/planets.json:verdance.hubs[landing_yard].name
 msgid "Landing Yard"
 msgstr "降落场"
 
-#: ui/codex_screen.gd:744
+#: ui/codex_screen.gd:754
 msgid "Build the Museum at Landing Yard when Verdance is ready for departure."
 msgstr "达到离开Verdance的条件后，在降落场建造博物馆。"
 
-#: ui/codex_screen.gd:756
+#: ui/codex_screen.gd:766
 msgid "In your collection"
 msgstr "已收藏"
 
-#: ui/codex_screen.gd:761
+#: ui/codex_screen.gd:771
 msgid "Hint: a shy visitor comes to Lush and Thriving hexes. Bring a camera."
 msgstr "提示：一位害羞的访客会来到繁茂的六角格。带上相机。"
 
-#: ui/codex_screen.gd:762
+#: ui/codex_screen.gd:772
 msgid "Hint: animals come back as the ground heals. Photograph them in photo mode ({photo_mode})."
 msgstr "提示：大地恢复后，动物就会回来。用拍照模式（{photo_mode}）给它们拍照吧。"
 
-#: ui/codex_screen.gd:763
+#: ui/codex_screen.gd:773
 msgid "Hint: finish %d requests (Requests tab at the workbench)."
 msgstr "提示：完成 %d 个委托（工作台的委托标签页）。"
 
-#: ui/codex_screen.gd:764
+#: ui/codex_screen.gd:774
 msgid "Hint: Curio Capsules, on the Requests reward track at the workbench."
 msgstr "提示：奇物胶囊在工作台委托的奖励轨道上。"
 
-#: ui/codex_screen.gd:765
+#: ui/codex_screen.gd:775
 msgid "Hint: keep scooping without stopping until the streak meter is full."
 msgstr "提示：不停地铲，直到连击条满。"
 
-#: ui/codex_screen.gd:766
+#: ui/codex_screen.gd:776
 msgid "Hint: turns up during %s."
 msgstr "提示：在%s期间出现。"
 
-#: ui/codex_screen.gd:847
+#: ui/codex_screen.gd:857
 msgid "Unlocked  ·  %s"
 msgstr "已解锁  ·  %s"
 
-#: ui/codex_screen.gd:898
+#: ui/codex_screen.gd:908
 msgid "Total"
 msgstr "总计"
 
-#: ui/codex_screen.gd:899
+#: ui/codex_screen.gd:909
 msgid "Trash removed"
 msgstr "清除的垃圾"
 
-#: ui/codex_screen.gd:899
+#: ui/codex_screen.gd:909
 msgid "by type"
 msgstr "按种类"
 
-#: ui/codex_screen.gd:900 data/research.json:branches[cleaning].name
+#: ui/codex_screen.gd:910 data/research.json:branches[cleaning].name
 msgid "Cleaning"
 msgstr "清理"
 
-#: ui/codex_screen.gd:902
+#: ui/codex_screen.gd:912
 msgid "Hexes restored"
 msgstr "恢复的六角格"
 
-#: ui/codex_screen.gd:903
+#: ui/codex_screen.gd:913
 msgid "Bales pressed"
 msgstr "压制的捆包"
 
-#: ui/codex_screen.gd:904
+#: ui/codex_screen.gd:914
 msgid "Pure bales"
 msgstr "纯净捆包"
 
-#: ui/codex_screen.gd:905
+#: ui/codex_screen.gd:915
 msgid "Perfect bales"
 msgstr "完美捆包"
 
-#: ui/codex_screen.gd:906
+#: ui/codex_screen.gd:916
 msgid "Lumpy bales"
 msgstr "不平整捆包"
 
-#: ui/codex_screen.gd:907
+#: ui/codex_screen.gd:917
 msgid "Bales cashed in"
 msgstr "兑现的捆包"
 
 #. a stat line; {money} is the planet's money by name (Cubes, Glass, Salt, Ice, Ingots).
-#: ui/codex_screen.gd:909
+#: ui/codex_screen.gd:919
 msgid "{money} earned"
 msgstr "赚到的{money}"
 
-#: ui/codex_screen.gd:911 ui/globe_view.gd:253 data/hex_levels.json:levels[3].name
+#: ui/codex_screen.gd:921 ui/globe_view.gd:253 data/hex_levels.json:levels[3].name
 msgid "Growing"
 msgstr "种植"
 
-#: ui/codex_screen.gd:912
+#: ui/codex_screen.gd:922
 msgid "Plants grown"
 msgstr "长出的植物"
 
-#: ui/codex_screen.gd:912
+#: ui/codex_screen.gd:922
 msgid "Seeds planted"
 msgstr "播下的种子"
 
-#: ui/codex_screen.gd:913
+#: ui/codex_screen.gd:923
 msgid "Plants bloomed"
 msgstr "开花的植物"
 
-#: ui/codex_screen.gd:914
+#: ui/codex_screen.gd:924
 msgid "Air filtered"
 msgstr "过滤的空气"
 
-#: ui/codex_screen.gd:918
+#: ui/codex_screen.gd:928
 msgid "Bales by robots"
 msgstr "机器人打的捆包"
 
-#: ui/codex_screen.gd:919
+#: ui/codex_screen.gd:929
 msgid "Parts dug up"
 msgstr "挖出的零件"
 
-#: ui/codex_screen.gd:921
+#: ui/codex_screen.gd:931
 msgid "Exploring"
 msgstr "探索"
 
-#: ui/codex_screen.gd:922
+#: ui/codex_screen.gd:932
 msgid "Distance rolled"
 msgstr "行驶距离"
 
-#: ui/codex_screen.gd:923
+#: ui/codex_screen.gd:933
 msgid "Memory shards read"
 msgstr "读过的记忆碎片"
 
-#: ui/codex_screen.gd:924
+#: ui/codex_screen.gd:934
 msgid "Codex entries"
 msgstr "图鉴条目"
 
-#: ui/codex_screen.gd:928
+#: ui/codex_screen.gd:938
 msgid "Progress"
 msgstr "进度"
 
-#: ui/codex_screen.gd:929
+#: ui/codex_screen.gd:939
 msgid "Upgrades bought"
 msgstr "购买的升级"
 
-#: ui/codex_screen.gd:930
+#: ui/codex_screen.gd:940
 msgid "Field notes logged"
 msgstr "已记录的野外笔记"
 
-#: ui/codex_screen.gd:931
+#: ui/codex_screen.gd:941
 msgid "Projects known"
 msgstr "已掌握的项目"
 
-#: ui/codex_screen.gd:932
+#: ui/codex_screen.gd:942
 msgid "Paid projects finished"
 msgstr "自费完成的研究"
 
-#: ui/codex_screen.gd:934
+#: ui/codex_screen.gd:944
 msgid "Best base level"
 msgstr "最高基地等级"
 
-#: ui/codex_screen.gd:985
+#: ui/codex_screen.gd:995
 msgid "%s kg"
 msgstr "%s 千克"
 
-#: ui/codex_screen.gd:986
+#: ui/codex_screen.gd:996
 msgid "%.1f kg"
 msgstr "%.1f 千克"
 
-#: ui/codex_screen.gd:990
+#: ui/codex_screen.gd:1000
 msgid "%.2f km"
 msgstr "%.2f 公里"
 
-#: ui/codex_screen.gd:1000
+#: ui/codex_screen.gd:1010
 msgid "%dm %02ds"
 msgstr "%d分%02d秒"
 

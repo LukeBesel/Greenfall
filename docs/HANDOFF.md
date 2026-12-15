@@ -102,6 +102,8 @@ Only a fresh Verdance landing sets wend_local_route. Continue retains the origin
 
 **Patch test and next step.** Greenfall-Mac-eac1c823-to-2b6674bc.zip SHA-256 decc618cd7bde5edd30a2abdf9179f3ccfbe69590458a3bf7e9d38da67addfc5. Fresh release pack with --no-intro ran 2,400 frames, loaded in 12.131 s with a 419 ms longest loading frame on Linux headless. Profile outposts and first rendered frames on native Mac before claiming a smooth start. For Codex onboarding start with systems/achievements.gd early tower suppression and ui/codex_screen.gd open_screen. Keep bulk retroactive discoveries quiet and teach one actual find, then verify returning to the same task.
 
+**Codex onboarding after 2b6674bc.** One new non-landmark find from live scans teaches the book with keyboard or Pause > Codex. Leave catch-up quiet. Preserve the pending entry across reload and explicit tab opens. Focus the named entry on a normal visit. GUT achievements, subtitles and overlay_keys passed 33 tests and 902 assertions including a headless Verdance glass discovery, open and close actions, assignment continuity and movement re-enable. Six localization checks passed. The separate one_planet suite still has two retired story checks pending. Check native pad focus and the timing of first cleanup against spoken guidance.
+
 ## How to verify a shared fix
 
 For each item, identify the affected family, trace the shared implementation and check for separate paths. Preserve intentional differences. Examples of coverage include

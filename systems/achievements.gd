@@ -193,6 +193,11 @@ func _process(delta: float) -> void:
 		got.append("home_landed")
 		_landing_notice = false
 	Designs.check_unlocks(_first)  # [skins] Lumi's unlockable designs (quiet on the first check after loading)
+	if not _first and not found.is_empty():
+		var lesson := Codex.introduce(found)
+		if lesson != "":
+			EventBus.toast.emit(lesson, "story")
+			found.clear()
 	if _first:
 		_first = false
 		if got.size() > 3:

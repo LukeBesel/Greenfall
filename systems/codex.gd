@@ -124,6 +124,25 @@ static func unlock(key: String) -> bool:
 	return true
 
 
+## Keep one real, visible find until the player opens the book. Never point
+## at an incidental spawn landmark or an entry hidden by the current campaign.
+static func introduce(found: Array[String]) -> String:
+	if GameState.flags.has("codex_lesson"):
+		return ""
+	for key: String in found:
+		if key.begins_with("landmarks:") or not is_unlocked(key) or OnePlanet.codex_hidden(key):
+			continue
+		var item := entry(key)
+		if item.is_empty():
+			continue
+		GameState.flags["codex_lesson"] = key
+		var control := Settings.glyph("open_codex")
+		if Settings.last_input_pad:
+			control = TranslationServer.translate("Pause") + " > " + TranslationServer.translate("Codex")
+		return TranslationServer.translate("You found %s! The Codex keeps your discoveries. Open it with %s.") % [TranslationServer.translate(item["name"]), control]
+	return ""
+
+
 ## Entries found, of the ones listed ([one planet] a hidden one an old save holds is not counted).
 static func count(cat: String = "*") -> int:
 	var n: int = 0

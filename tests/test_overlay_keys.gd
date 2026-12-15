@@ -235,3 +235,31 @@ func test_receiver_shows_one_juno_and_restores_only_its_own_follower() -> void:
 	guide.bot.show()
 	GameState.flags = flags
 	await get_tree().process_frame  # The receiver replaces disc rows with queue_free().
+
+
+func test_first_cleanup_returns_to_the_same_assignment_after_reading_the_find() -> void:
+	await _close_all()
+	var book := _world.get("codex") as CodexScreen
+	var logbook := _world.get("achievements") as Achievements
+	var objectives := _world.get("objectives") as Objectives
+	objectives._reveal()  # Skip the opening radio delay in this no-intro fixture.
+	logbook._process(1.1)  # settle catch-up entries first
+	var seen: Array[String] = []
+	var capture := func(line: String, _kind: String) -> void:
+		if "The Codex keeps" in line:
+			seen.append(line)
+	EventBus.toast.connect(capture)
+	GameState.add_junk_removed("glass", 1.0)
+	logbook._process(1.1)
+	EventBus.toast.disconnect(capture)
+	assert_eq(seen.size(), 1)
+	assert_eq(GameState.flags.get("codex_lesson", ""), "junk:glass")
+	var goal := str(objectives.current().get("id", ""))
+	assert_ne(goal, "")
+	await _tap("open_codex")
+	assert_true(book.is_open)
+	assert_eq(book._d_name.text, tr(str(Codex.entry("junk:glass")["name"])))
+	await _tap("open_codex")
+	assert_false(book.is_open)
+	assert_eq(str(objectives.current().get("id", "")), goal)
+	assert_true((_world.get("patch") as Patch).input.enabled)

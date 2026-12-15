@@ -35,6 +35,7 @@ var _root: Control
 var _panel: PanelContainer
 var _body: Control
 var _tab: String = "codex"
+var _last_entry := ""
 var _tab_buttons: Dictionary = {}
 var _summary: Label
 var _tween: Tween
@@ -178,6 +179,8 @@ func open_screen(tab: String = "") -> void:
 		_tab = tab
 	is_open = true
 	Codex.scan(null)
+	if tab == "" and str(GameState.flags.get("codex_lesson", "")) != "":
+		_tab = "codex"
 	_root.visible = true
 	_build_tab()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -316,6 +319,9 @@ func _build_codex() -> Control:
 	list.add_theme_constant_override("separation", 10)
 	sc.add_child(list)
 	var first: Control = null
+	var chosen: Dictionary = {}
+	var pending := str(GameState.flags.get("codex_lesson", ""))
+	var wanted := pending if pending != "" else _last_entry
 	for cat: Dictionary in Codex.categories():
 		var cid: String = str(cat["id"])
 		var col: Color = CAT_COLORS.get(cid, UITheme.GOLD)
@@ -334,8 +340,9 @@ func _build_codex() -> Control:
 				continue
 			var b := _entry_button(e, col)
 			flow.add_child(b)
-			if first == null:
+			if first == null or (e["key"] == wanted and Codex.is_unlocked(wanted)):
 				first = b
+				chosen = e
 	# Detail pane.
 	var det := PanelContainer.new()
 	det.add_theme_stylebox_override("panel", _glass(14, 20))
@@ -360,8 +367,10 @@ func _build_codex() -> Control:
 	_d_desc.autowrap_mode = TextServer.AUTOWRAP_WORD
 	_d_desc.custom_minimum_size = Vector2(280, 0)
 	dv.add_child(_d_desc)
-	if not Codex.shown().is_empty():
-		_show_entry(Codex.shown()[0])
+	if not chosen.is_empty():
+		_show_entry(chosen)
+		if pending != "":
+			GameState.flags["codex_lesson"] = ""
 	return first
 
 
@@ -387,6 +396,7 @@ func _entry_button(e: Dictionary, col: Color) -> Button:
 
 
 func _show_entry(e: Dictionary) -> void:
+	_last_entry = str(e["key"])
 	var got: bool = Codex.is_unlocked(str(e["key"]))
 	var col: Color = CAT_COLORS.get(str(e["cat"]), UITheme.GOLD)
 	var icon: String = "book"
