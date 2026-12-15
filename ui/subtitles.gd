@@ -1129,10 +1129,12 @@ static func radio_width(canvas_w: float) -> float:
 	return minf(RADIO_MAX, maxf(180.0, canvas_w * 0.5 - HudReadable.SAFE - 68.0))
 
 
+## [GF-152] Subtitles stay at the bottom at every size: the tool dock steps aside while a line is up
+## (Hotbar.radio_active), so a wide line on a narrow screen (960 wide, UI 150%) no longer jumps to
+## the top left. Touch screens keep it high: the move stick owns the bottom-left corner there.
 static func radio_origin(view: Vector2, panel: Vector2) -> Vector2:
-	var gap := view.x * 0.5 - Hotbar.LEVEL_W * 0.5 - HudReadable.SAFE - panel.x
 	var y := view.y - HudReadable.SAFE - panel.y
-	if gap < RADIO_GAP - 1.0 or DisplayServer.is_touchscreen_available():
+	if DisplayServer.is_touchscreen_available():
 		y = minf(112.0, y)
 	return Vector2(HudReadable.SAFE, maxf(HudReadable.SAFE, y))
 
