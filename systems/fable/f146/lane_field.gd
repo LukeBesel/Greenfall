@@ -108,3 +108,14 @@ func heading(pos: Vector3, pad: Vector3) -> Vector3:
 		var hop := town.crossing_target({"bank": a.bank}, pos)
 		return hop.get("pos", pad)
 	return a.pos
+
+
+## Lucas, 15 Dec 2026: with the bridge down the arrow points at the bridge, not at the long walk
+## round the river. From the far bank that is the dry line-up at the bridge's near end (the repair
+## controls stand at the west end). Returns Vector3.INF when this rule does not apply.
+func bridge_first(pos: Vector3) -> Vector3:
+	if Bellford.bridge_fixed() or not Bellford.on_east(pos):
+		return Vector3.INF
+	var span: Dictionary = town.geo["bridge"]
+	var normal: Vector2 = town.geo["N"]
+	return town._bank_target(pos, town.world_at(normal * (float(span.b) + 3.0)))

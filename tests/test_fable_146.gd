@@ -127,3 +127,31 @@ func test_lane_field_rebuilds_only_when_the_bridge_changes() -> void:
 	var round_m := field.metres(fx.ground(east[0]))
 	field.refresh(true)
 	assert_lt(field.metres(fx.ground(east[0])), round_m, "the deck shortens the east bank's walk")
+
+
+## Lucas's call (15 Dec 2026): bridge down, the arrow points at the bridge.
+func test_bridge_down_east_bank_starts_are_led_dry_to_the_bridge_end() -> void:
+	fx.open_bridge(false)
+	var field := LaneField.new(fx.globe, fx.town, fx.home)
+	var follower := Follower.new(fx.globe, fx.pad)
+	var span: Dictionary = fx.town.geo["bridge"]
+	var end := fx.town.world_at((fx.town.geo["N"] as Vector2) * (float(span.b) + 3.0))
+	var east: PackedInt32Array = fx.bank_edges().east
+	var heading := func(here: Vector3) -> Vector3: return field.bridge_first(here)
+	var led := 0
+	var oracle := Oracle.new(fx.globe, fx.town, fx.home)
+	oracle.solve(false)
+	for i: int in range(0, east.size(), 6):
+		if oracle.metres(east[i]) == INF:
+			continue  # a river island: no dry way to anywhere
+		var start := fx.ground(east[i])
+		assert_ne(field.bridge_first(start), Vector3.INF)
+		var got: Dictionary = follower.walk(start, heading, 1500.0)
+		assert_eq(got.end, "stall", "cell %d stops at the aim, not at water (%s)" % [east[i], got.end])
+		assert_lt((got.at as Vector3).distance_to(end), 1.5, "cell %d ends at the bridge's east end" % east[i])
+		led += 1
+	assert_gt(led, 10)
+	var west: PackedInt32Array = fx.bank_edges().west
+	assert_eq(field.bridge_first(fx.ground(west[0])), Vector3.INF, "the west bank keeps the game's bearing")
+	fx.open_bridge(true)
+	assert_eq(field.bridge_first(fx.ground(east[0])), Vector3.INF, "and so does an open bridge")
