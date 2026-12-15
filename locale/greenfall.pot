@@ -1874,7 +1874,7 @@ msgstr ""
 msgid "In the full game Lumi builds the base up to level 5, wakes the old bases across Verdance, and flies on to four more worlds to bring the Settlers home. Your demo progress carries over."
 msgstr ""
 
-#: steam/demo_end_screen.gd:60 ui/codex_screen.gd:917
+#: steam/demo_end_screen.gd:60 ui/codex_screen.gd:921
 msgid "Hexes cleaned"
 msgstr ""
 
@@ -1883,11 +1883,11 @@ msgid "Bales made"
 msgstr ""
 
 #: steam/demo_end_screen.gd:62 tools/audit_fabricator.gd:326 tools/audit_fabricator.gd:449
-#: ui/bench_bots.gd:435 ui/codex_screen.gd:933
+#: ui/bench_bots.gd:435 ui/codex_screen.gd:937
 msgid "Robots built"
 msgstr ""
 
-#: steam/demo_end_screen.gd:63 ui/codex_screen.gd:941
+#: steam/demo_end_screen.gd:63 ui/codex_screen.gd:945
 msgid "Time played"
 msgstr ""
 
@@ -1907,7 +1907,7 @@ msgstr ""
 msgid "Keep playing: the first district stays open, at base level %d."
 msgstr ""
 
-#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1013 ui/main_menu.gd:705
+#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1017 ui/main_menu.gd:705
 msgid "%dh %02dm"
 msgstr ""
 
@@ -1939,7 +1939,7 @@ msgstr ""
 msgid "Thank you, {name}. We are home."
 msgstr ""
 
-#: story/bloom_finale.gd:255
+#: story/bloom_finale.gd:288
 msgid "The Cradle is home. Every bloom on Verdance now counts toward the next Seed Ark wave. See it on the map ({open_globe})."
 msgstr ""
 
@@ -2204,6 +2204,18 @@ msgstr ""
 msgid "Every curiosity on the list is found."
 msgstr ""
 
+#: story/film_rewatch.gd:16
+msgid "The garden deck (a memory)"
+msgstr ""
+
+#: story/film_rewatch.gd:18
+msgid "The Cradle comes home"
+msgstr ""
+
+#: story/film_rewatch.gd:20
+msgid "The Cradle over Verdance"
+msgstr ""
+
 #: story/first_seed.gd:16
 msgid "Wait. Hold it up to the light."
 msgstr ""
@@ -2385,7 +2397,7 @@ msgid "Try %s at the Bot Bay. It speeds up every Scoopie."
 msgstr ""
 
 #: story/launch_jobs.gd:208 systems/research.gd:421 ui/bench_bots.gd:625
-#: ui/codex_screen.gd:1017
+#: ui/codex_screen.gd:1021
 msgid "%ds"
 msgstr ""
 
@@ -2956,11 +2968,11 @@ msgstr ""
 msgid "Found on the planet it belongs to."
 msgstr ""
 
-#: systems/codex.gd:219 ui/codex_screen.gd:471
+#: systems/codex.gd:219 ui/codex_screen.gd:475
 msgid "Old Town"
 msgstr ""
 
-#: systems/codex.gd:223 ui/codex_screen.gd:471
+#: systems/codex.gd:223 ui/codex_screen.gd:475
 msgid "Wilderness bases"
 msgstr ""
 
@@ -2969,7 +2981,7 @@ msgid " · often %s"
 msgstr ""
 
 #: systems/codex.gd:231 systems/codex.gd:232 systems/codex.gd:233
-#: ui/codex_screen.gd:471 data/codex.json:categories[frontiers].name
+#: ui/codex_screen.gd:475 data/codex.json:categories[frontiers].name
 msgid "Frontiers"
 msgstr ""
 
@@ -2977,11 +2989,11 @@ msgstr ""
 msgid " · %s"
 msgstr ""
 
-#: systems/codex.gd:235 ui/codex_screen.gd:471
+#: systems/codex.gd:235 ui/codex_screen.gd:475
 msgid "Other worlds"
 msgstr ""
 
-#: systems/codex.gd:236 ui/codex_screen.gd:471
+#: systems/codex.gd:236 ui/codex_screen.gd:475
 msgid "Anywhere"
 msgstr ""
 
@@ -3540,8 +3552,8 @@ msgstr ""
 msgid "everything Lumi found, kept for whoever comes next"
 msgstr ""
 
-#: systems/museum.gd:295 systems/museum.gd:380 ui/codex_screen.gd:274
-#: ui/codex_screen.gd:583
+#: systems/museum.gd:295 systems/museum.gd:380 ui/codex_screen.gd:278
+#: ui/codex_screen.gd:587
 msgid "%d / %d complete"
 msgstr ""
 
@@ -3993,7 +4005,7 @@ msgstr ""
 msgid "%d of %d built"
 msgstr ""
 
-#: systems/camp/hub_builds.gd:179 ui/codex_screen.gd:582
+#: systems/camp/hub_builds.gd:179 ui/codex_screen.gd:586
 msgid "Museum"
 msgstr ""
 
@@ -4648,7 +4660,7 @@ msgid "Models"
 msgstr ""
 
 #: ui/bench_bots.gd:13 ui/bench_bots.gd:394 ui/bench_bots.gd:640
-#: ui/codex_screen.gd:932 ui/locker_panel.gd:235 ui/upgrades_screen.gd:15
+#: ui/codex_screen.gd:936 ui/locker_panel.gd:235 ui/upgrades_screen.gd:15
 #: data/codex.json:categories[robots].name
 msgid "Robots"
 msgstr ""
@@ -5149,7 +5161,7 @@ msgstr ""
 msgid "Your CDs (%d / %d): %s"
 msgstr ""
 
-#: ui/codex_screen.gd:19 ui/codex_screen.gd:949
+#: ui/codex_screen.gd:19 ui/codex_screen.gd:953
 msgid "Achievements"
 msgstr ""
 
@@ -5178,256 +5190,256 @@ msgstr ""
 msgid "Go back to your pod to watch it."
 msgstr ""
 
-#: ui/codex_screen.gd:116
-msgid "Watch the memory again"
+#: ui/codex_screen.gd:118
+msgid "Watch a film again"
 msgstr ""
 
-#: ui/codex_screen.gd:128 ui/upgrades_screen.gd:192
+#: ui/codex_screen.gd:132 ui/upgrades_screen.gd:192
 msgid "Close  [%s]"
 msgstr ""
 
-#: ui/codex_screen.gd:272
+#: ui/codex_screen.gd:276
 msgid "%d / %d curiosities"
 msgstr ""
 
-#: ui/codex_screen.gd:276
+#: ui/codex_screen.gd:280
 msgid "%d / %d achievements"
 msgstr ""
 
-#: ui/codex_screen.gd:278
+#: ui/codex_screen.gd:282
 msgid "%d / %d entries"
 msgstr ""
 
-#: ui/codex_screen.gd:427 ui/codex_screen.gd:552 ui/codex_screen.gd:746
-#: ui/codex_screen.gd:769 ui/treasure_shelf.gd:90
+#: ui/codex_screen.gd:431 ui/codex_screen.gd:556 ui/codex_screen.gd:750
+#: ui/codex_screen.gd:773 ui/treasure_shelf.gd:90
 msgid "Not found yet"
 msgstr ""
 
-#: ui/codex_screen.gd:431
+#: ui/codex_screen.gd:435
 msgid ""
 "\n"
 "\n"
 "Cleared so far: %s"
 msgstr ""
 
-#: ui/codex_screen.gd:460
+#: ui/codex_screen.gd:464
 msgid "CURIOSITIES"
 msgstr ""
 
-#: ui/codex_screen.gd:461 ui/codex_screen.gd:679
+#: ui/codex_screen.gd:465 ui/codex_screen.gd:683
 msgid "%d / %d found"
 msgstr ""
 
-#: ui/codex_screen.gd:556
+#: ui/codex_screen.gd:560
 msgid "Found  ·  %s"
 msgstr ""
 
-#: ui/codex_screen.gd:558 ui/codex_screen.gd:750
+#: ui/codex_screen.gd:562 ui/codex_screen.gd:754
 msgid "Hint: %s"
 msgstr ""
 
-#: ui/codex_screen.gd:559
+#: ui/codex_screen.gd:563
 msgid "Parts found: %d / %d"
 msgstr ""
 
-#: ui/codex_screen.gd:560
+#: ui/codex_screen.gd:564
 msgid "Reward: a small surprise"
 msgstr ""
 
-#: ui/codex_screen.gd:676 ui/extras_panel.gd:9
+#: ui/codex_screen.gd:680 ui/extras_panel.gd:9
 msgid "Treasures"
 msgstr ""
 
-#: ui/codex_screen.gd:688
+#: ui/codex_screen.gd:692
 msgid "LUMI'S COLLECTION"
 msgstr ""
 
-#: ui/codex_screen.gd:731
+#: ui/codex_screen.gd:735
 msgid "TRINKETS AND CURIOS"
 msgstr ""
 
-#: ui/codex_screen.gd:745
+#: ui/codex_screen.gd:749
 msgid "EVERY PLANET"
 msgstr ""
 
-#: ui/codex_screen.gd:748
+#: ui/codex_screen.gd:752
 msgid "In Lumi's collection."
 msgstr ""
 
-#: ui/codex_screen.gd:753
+#: ui/codex_screen.gd:757
 msgid "Keep exploring."
 msgstr ""
 
-#: ui/codex_screen.gd:758
+#: ui/codex_screen.gd:762
 msgid "The Museum: built"
 msgstr ""
 
-#: ui/codex_screen.gd:758 data/planets.json:verdance.hubs[landing_yard].name
+#: ui/codex_screen.gd:762 data/planets.json:verdance.hubs[landing_yard].name
 msgid "Landing Yard"
 msgstr ""
 
-#: ui/codex_screen.gd:760
+#: ui/codex_screen.gd:764
 msgid "Build the Museum at Landing Yard when Verdance is ready for departure."
 msgstr ""
 
-#: ui/codex_screen.gd:772
+#: ui/codex_screen.gd:776
 msgid "In your collection"
 msgstr ""
 
-#: ui/codex_screen.gd:777
+#: ui/codex_screen.gd:781
 msgid "Hint: a shy visitor comes to Lush and Thriving hexes. Bring a camera."
 msgstr ""
 
-#: ui/codex_screen.gd:778
+#: ui/codex_screen.gd:782
 msgid "Hint: animals come back as the ground heals. Photograph them in photo mode ({photo_mode})."
 msgstr ""
 
-#: ui/codex_screen.gd:779
+#: ui/codex_screen.gd:783
 msgid "Hint: finish %d requests (Requests tab at the workbench)."
 msgstr ""
 
-#: ui/codex_screen.gd:780
+#: ui/codex_screen.gd:784
 msgid "Hint: Curio Capsules, on the Requests reward track at the workbench."
 msgstr ""
 
-#: ui/codex_screen.gd:781
+#: ui/codex_screen.gd:785
 msgid "Hint: keep scooping without stopping until the streak meter is full."
 msgstr ""
 
-#: ui/codex_screen.gd:782
+#: ui/codex_screen.gd:786
 msgid "Hint: turns up during %s."
 msgstr ""
 
-#: ui/codex_screen.gd:863
+#: ui/codex_screen.gd:867
 msgid "Unlocked  ·  %s"
 msgstr ""
 
-#: ui/codex_screen.gd:914
+#: ui/codex_screen.gd:918
 msgid "Total"
 msgstr ""
 
-#: ui/codex_screen.gd:915
+#: ui/codex_screen.gd:919
 msgid "Trash removed"
 msgstr ""
 
-#: ui/codex_screen.gd:915
+#: ui/codex_screen.gd:919
 msgid "by type"
 msgstr ""
 
-#: ui/codex_screen.gd:916 data/research.json:branches[cleaning].name
+#: ui/codex_screen.gd:920 data/research.json:branches[cleaning].name
 msgid "Cleaning"
 msgstr ""
 
-#: ui/codex_screen.gd:918
+#: ui/codex_screen.gd:922
 msgid "Hexes restored"
 msgstr ""
 
-#: ui/codex_screen.gd:919
+#: ui/codex_screen.gd:923
 msgid "Bales pressed"
 msgstr ""
 
-#: ui/codex_screen.gd:920
+#: ui/codex_screen.gd:924
 msgid "Pure bales"
 msgstr ""
 
-#: ui/codex_screen.gd:921
+#: ui/codex_screen.gd:925
 msgid "Perfect bales"
 msgstr ""
 
-#: ui/codex_screen.gd:922
+#: ui/codex_screen.gd:926
 msgid "Lumpy bales"
 msgstr ""
 
-#: ui/codex_screen.gd:923
+#: ui/codex_screen.gd:927
 msgid "Bales cashed in"
 msgstr ""
 
 #. a stat line; {money} is the planet's money by name (Cubes, Glass, Salt, Ice, Ingots).
-#: ui/codex_screen.gd:925
+#: ui/codex_screen.gd:929
 msgid "{money} earned"
 msgstr ""
 
-#: ui/codex_screen.gd:927 ui/globe_view.gd:254 data/hex_levels.json:levels[3].name
+#: ui/codex_screen.gd:931 ui/globe_view.gd:254 data/hex_levels.json:levels[3].name
 msgid "Growing"
 msgstr ""
 
-#: ui/codex_screen.gd:928
+#: ui/codex_screen.gd:932
 msgid "Plants grown"
 msgstr ""
 
-#: ui/codex_screen.gd:928
+#: ui/codex_screen.gd:932
 msgid "Seeds planted"
 msgstr ""
 
-#: ui/codex_screen.gd:929
+#: ui/codex_screen.gd:933
 msgid "Plants bloomed"
 msgstr ""
 
-#: ui/codex_screen.gd:930
+#: ui/codex_screen.gd:934
 msgid "Air filtered"
 msgstr ""
 
-#: ui/codex_screen.gd:934
+#: ui/codex_screen.gd:938
 msgid "Bales by robots"
 msgstr ""
 
-#: ui/codex_screen.gd:935
+#: ui/codex_screen.gd:939
 msgid "Parts dug up"
 msgstr ""
 
-#: ui/codex_screen.gd:937
+#: ui/codex_screen.gd:941
 msgid "Exploring"
 msgstr ""
 
-#: ui/codex_screen.gd:938
+#: ui/codex_screen.gd:942
 msgid "Distance rolled"
 msgstr ""
 
-#: ui/codex_screen.gd:939
+#: ui/codex_screen.gd:943
 msgid "Memory shards read"
 msgstr ""
 
-#: ui/codex_screen.gd:940
+#: ui/codex_screen.gd:944
 msgid "Codex entries"
 msgstr ""
 
-#: ui/codex_screen.gd:944
+#: ui/codex_screen.gd:948
 msgid "Progress"
 msgstr ""
 
-#: ui/codex_screen.gd:945
+#: ui/codex_screen.gd:949
 msgid "Upgrades bought"
 msgstr ""
 
-#: ui/codex_screen.gd:946
+#: ui/codex_screen.gd:950
 msgid "Field notes logged"
 msgstr ""
 
-#: ui/codex_screen.gd:947
+#: ui/codex_screen.gd:951
 msgid "Projects known"
 msgstr ""
 
-#: ui/codex_screen.gd:948
+#: ui/codex_screen.gd:952
 msgid "Paid projects finished"
 msgstr ""
 
-#: ui/codex_screen.gd:950
+#: ui/codex_screen.gd:954
 msgid "Best base level"
 msgstr ""
 
-#: ui/codex_screen.gd:1001
+#: ui/codex_screen.gd:1005
 msgid "%s kg"
 msgstr ""
 
-#: ui/codex_screen.gd:1002
+#: ui/codex_screen.gd:1006
 msgid "%.1f kg"
 msgstr ""
 
-#: ui/codex_screen.gd:1006
+#: ui/codex_screen.gd:1010
 msgid "%.2f km"
 msgstr ""
 
-#: ui/codex_screen.gd:1016
+#: ui/codex_screen.gd:1020
 msgid "%dm %02ds"
 msgstr ""
 

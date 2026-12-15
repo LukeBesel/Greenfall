@@ -41,7 +41,7 @@ Juno is the name Lucas chose for Lumi’s companion. Follow the [latest Juno, mu
 Done: GF-031–035, 041, 044 and 152 (signed off in LUCAS_PLAN's verification log). Lucas's calls on 15 Dec: the trash is incinerated for cubes, never sold; WREN is silent on every planet until that planet's own signal tower and then says what he held back. PR 143 also brings the held story PRs 47, 48, 63, 64 and 67 (296 rewrites, WREN's line per base in story/place_lines.gd, ten Settler notes); all 4,773 strings are translated in six languages.
 
 Not done:
-- GF-040: Space / pad A pauses the opening, the Verdance ending, the ark finale, the TV broadcast and the Bloom Core films. The opening and the Bloom Core memory (Codex, "Watch the memory again") can be rewatched; the ending, the finale and the failed launch cannot yet (each changes the world, so a rewatch needs a stand-in like the opening's).
+- GF-040: Space / pad A pauses the opening, the Verdance ending, the ark finale, the TV broadcast and the Bloom Core films. The opening has its own rewatch; the Codex "Watch a film again" menu (story/film_rewatch.gd) lists the Bloom Core memory, the Verdance ending and the ark finale once each has played, and a rewatch writes nothing to the save (no flag, credits or toast; the parked ark goes back where it was). The failed first launch is not offered: it is part of a real rocket flight and would need a stand-in flight.
 - Garden Row's wake shows three toasts and two cards in 6 s (docs/qa/STORY_PLAY_ORDER.md).
 - Watch the held arrival lines in a real Verdance-to-Ochre flight (`--walk-planets`).
 - The incinerator itself (issue #125): the scale and bin still look like before; only the words changed.

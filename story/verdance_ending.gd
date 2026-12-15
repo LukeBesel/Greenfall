@@ -93,6 +93,7 @@ var _sky_spin: float = 0.0
 var _sky_frozen: bool = false
 var _pauser: StoryPause  # [GF-040] Space / A holds the film, as in the opening
 var _hint: Label
+var rewatching: bool = false  # GF-040: a Codex rewatch (writes nothing)
 
 
 static func seen() -> bool:
@@ -106,6 +107,20 @@ static func play(w: Node) -> VerdanceEnding:
 	var e := VerdanceEnding.new()
 	e.name = "VerdanceEnding"
 	e.world = w
+	w.add_child(e)
+	return e
+
+
+## GF-040: watch the ending again (Codex) once it has played. The same film at Lumi's spot, but
+## it writes nothing: no flag, no credits, no toast, and the ark goes back where the first
+## showing left it.
+static func rewatch(w: Node) -> VerdanceEnding:
+	if not seen() or playing or w == null or other_story_busy(w):
+		return null
+	var e := VerdanceEnding.new()
+	e.name = "VerdanceEnding"
+	e.world = w
+	e.rewatching = true
 	w.add_child(e)
 	return e
 
@@ -398,6 +413,16 @@ func _end() -> void:
 		return
 	_fade.color.a = 1.0  # the hour goes back under black
 	_restore()
+	if rewatching:
+		var at: Variant = GameState.flags.get(FLAG_AT, null)
+		if at is Array and (at as Array).size() == 3:
+			park_ark(world, Vector3(float(at[0]), float(at[1]), float(at[2])))
+		print("[ending] rewatch done")
+		create_tween().tween_property(_fade, "color:a", 0.0, 1.2)
+		finished.emit()
+		await get_tree().create_timer(1.4).timeout
+		queue_free()
+		return
 	GameState.flags[FLAG] = true
 	GameState.flags[FLAG_AT] = [_c.x, _c.y, _c.z]
 	print("[ending] done%s" % (" (skipped)" if _skipped else ""))

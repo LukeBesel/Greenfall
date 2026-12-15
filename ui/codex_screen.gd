@@ -110,19 +110,23 @@ func _ready() -> void:
 				Subtitles.say(tr("Go back to your pod to watch it.")))
 	header.add_child(story)
 	_story_btn = story
-	# GF-040: the Bloom Core memory can be watched again once it has played.
-	if CoreCharge.memory_seen():
-		var mem := Button.new()
-		mem.text = tr("Watch the memory again")
+	# GF-040: the later films can be watched again once they have played: one menu, so the header
+	# keeps its room. A rewatch writes nothing to the save (story/film_rewatch.gd).
+	var films: Array[Dictionary] = FilmRewatch.available()
+	if not films.is_empty():
+		var mem := MenuButton.new()
+		mem.text = tr("Watch a film again")
 		mem.custom_minimum_size = Vector2(120, 44)
-		mem.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		mem.flat = false
 		mem.focus_mode = Control.FOCUS_NONE
-		mem.pressed.connect(func() -> void:
+		var pm: PopupMenu = mem.get_popup()
+		for k: int in films.size():
+			pm.add_item(str(films[k]["label"]), k)
+		pm.id_pressed.connect(func(id: int) -> void:
 			close_screen()
 			var w: Node = get_tree().current_scene
-			var cc: Variant = w.get("core_charge") if w else null
-			if cc is CoreCharge:
-				get_tree().create_timer(0.25).timeout.connect((cc as CoreCharge).replay_memory))
+			var fid: String = str(films[id]["id"])
+			get_tree().create_timer(0.25).timeout.connect(func() -> void: FilmRewatch.play(fid, w)))
 		header.add_child(mem)
 	var close := Button.new()
 	Settings.bind_text(close, func() -> String: return tr("Close  [%s]") % Settings.glyph("open_codex" if not Settings.last_input_pad else "ui_cancel"))  # [deck]

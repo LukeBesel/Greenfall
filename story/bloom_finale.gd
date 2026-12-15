@@ -43,6 +43,26 @@ var _restored: bool = false
 var _pauser: StoryPause
 var _hint: Label
 var _skipped: bool = false
+var rewatching: bool = false  # GF-040: a Codex rewatch (writes nothing)
+var _keep_park: Variant = null  # the parked ark's transform before a rewatch
+
+
+## GF-040: the finale was played through in this save (cradle_park is only written by it).
+static func seen() -> bool:
+	return GameState.flags.get("cradle_park") is Array
+
+
+## GF-040: watch the finale again (Codex). The same film at Lumi's spot; it writes nothing (no
+## flag, credits or toast) and the ark goes back where it was parked.
+static func rewatch(w: Node) -> BloomFinale:
+	if not seen() or playing or w == null or VerdanceEnding.other_story_busy(w) or VerdanceEnding.playing:
+		return null
+	var f := BloomFinale.new()
+	f.world = w
+	f.rewatching = true
+	w.add_child(f)
+	f.play()
+	return f
 
 
 func _total_time() -> float:
@@ -158,6 +178,8 @@ func play() -> void:
 	# The ark: from high in the sky down to its parking spot over the district.
 	var old: Node = world.get_node_or_null("CradleParked")
 	if old:
+		if rewatching and old is Node3D:
+			_keep_park = (old as Node3D).global_transform
 		old.free()
 	_ark = park_ark(world, c)
 	var park: Vector3 = _ark.global_position
@@ -237,6 +259,17 @@ func play() -> void:
 		if is_instance_valid(Subtitles.current):
 			Subtitles.current.clear()
 	_restore()
+	if rewatching:
+		if _keep_park is Transform3D:
+			_ark.global_transform = _keep_park
+			_ark.thrust = 0.3
+		else:
+			_ark.queue_free()
+		print("[finale] rewatch done")
+		wrapping_up = false
+		await get_tree().create_timer(1.0).timeout
+		queue_free()
+		return
 	GameState.flags["bloom_finale_seen"] = true  # [beat] only once it has played through
 	GameState.flags["cradle_park"] = [c.x, c.y, c.z]  # [end] where the ark stays (CoreCharge parks it there on later loads)
 	var ends: bool = Homeward.ends_here()

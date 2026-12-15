@@ -93,3 +93,64 @@ func test_bloom_finale_pauses_and_skips() -> void:
 	var roll: Node = _world.find_child("*Credits*", true, false)
 	if roll:
 		roll.queue_free()
+
+## GF-040: once played, the ending and the finale can be watched again from the Codex; a rewatch
+## writes none of the film's own flags, shows no toast and leaves the parked ark where it was.
+func test_rewatch_ending_and_finale_write_nothing() -> void:
+	await get_tree().create_timer(2.5).timeout  # the finale above rolls its credits 1.5 s after it ends
+	for n: Node in _rolls():
+		n.free()
+	get_tree().paused = false  # the finale test above left its credits roll paused over the game
+	await get_tree().create_timer(1.0).timeout
+	var c: Vector3 = (_world.get("patch") as Node3D).global_position
+	GameState.flags[VerdanceEnding.FLAG] = true
+	GameState.flags[VerdanceEnding.FLAG_AT] = [c.x, c.y, c.z]
+	GameState.flags["cradle_park"] = [c.x, c.y, c.z]
+	GameState.flags["credits_seen"] = true
+	var ids: Array = FilmRewatch.available().map(func(d: Dictionary) -> String: return str(d["id"]))
+	assert_true("ending" in ids and "finale" in ids, str(ids))
+	var keys: Array[String] = [VerdanceEnding.FLAG, VerdanceEnding.FLAG_AT, "credits_seen", "bloom_finale_seen", "cradle_park"]
+	var before: Dictionary = {}
+	for k: String in keys:
+		before[k] = GameState.flags.get(k, null)
+	var toasts: Array = []
+	var cb := func(t: String, _kind: String) -> void: toasts.append(t)
+	EventBus.toast.connect(cb)
+	assert_true(FilmRewatch.play("ending", _world))
+	var e: VerdanceEnding = _world.get_node_or_null("VerdanceEnding") as VerdanceEnding
+	assert_not_null(e)
+	assert_true(e.rewatching)
+	await get_tree().create_timer(1.5).timeout  # the film takes no skip in its first second
+	e._unhandled_input(_esc())
+	await get_tree().create_timer(2.0).timeout
+	assert_false(VerdanceEnding.playing)
+	var park: Node3D = _world.get_node_or_null("CradleParked") as Node3D
+	assert_not_null(park, "the ark is parked again")
+	assert_true(FilmRewatch.play("finale", _world))
+	for k: int in 40:
+		await get_tree().process_frame
+	var f: BloomFinale = null
+	for n: Node in _world.get_children():
+		if n is BloomFinale:
+			f = n
+	assert_not_null(f)
+	f._unhandled_input(_esc())
+	await get_tree().create_timer(2.0).timeout
+	assert_false(BloomFinale.playing)
+	EventBus.toast.disconnect(cb)
+	for k: String in keys:
+		assert_eq(GameState.flags.get(k, null), before[k], "a rewatch leaves %s alone" % k)
+	assert_false(tr(VerdanceEnding.AFTER_TOAST) in toasts, "no after-film toast")
+	assert_eq(_rolls().size(), 0, "no credits on a rewatch")
+	assert_not_null(_world.get_node_or_null("CradleParked"), "the parked ark stays")
+
+
+func _rolls() -> Array[Node]:
+	var out: Array[Node] = []
+	var stack: Array[Node] = [get_tree().root]
+	while not stack.is_empty():
+		var n: Node = stack.pop_back()
+		if n is CreditsRoll:
+			out.append(n)
+		stack.append_array(n.get_children())
+	return out
