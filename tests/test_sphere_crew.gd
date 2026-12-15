@@ -294,6 +294,40 @@ func test_command_pick_returns_the_cell_under_the_cursor() -> void:
 	assert_eq(SphereCommand.ray_dir(o, d, surface), Vector3.ZERO, "looking at the sky picks nothing")
 
 
+func test_distant_scoopie_counts_final_piece_but_excludes_lumi_and_swept_crumbs() -> void:
+	var w: Dictionary = _world()
+	var crew: SphereCrew = w["crew"]
+	var field := SphereField.new(_g5, _t5, crew.cells, 7)
+	crew.field = field
+	var c: int = _g5.cells_around(100, 1)[3]
+	field.materialize(c)
+	var pieces := field.pieces_in(c)
+	field.hex_total[c] = 1.0
+	field.hex_left[c] = 1.0
+	field.clean_threshold = 0.95
+	for i: int in pieces.size():
+		field.piece_vol[pieces[i]] = 0.03 / (pieces.size() - 3)
+	field.piece_vol[pieces[0]] = 0.03
+	field.piece_vol[pieces[1]] = 0.10
+	field.piece_vol[pieces[2]] = 0.84
+	crew.max_near = 0
+	var u: Dictionary = crew.spawn("scoopie", 0, c)
+	u["job"] = c
+	u["mode"] = "work"
+	var units: float = crew.units_per(c)
+	crew._work(u, 1.0)
+	assert_eq(field.piece_alive[pieces[0]], 0)
+	field.remove_piece(pieces[1])  # Lumi takes a piece during the job.
+	for tick: int in 2000:
+		if field.hex_clean[c] == 1:
+			break
+		crew._work(u, 0.1)
+	assert_eq(field.hex_clean[c], 1)
+	assert_almost_eq(float(u["log"]["junk"]), 0.87 * units, 0.001)
+	crew._work(u, 0.1)
+	assert_almost_eq(float(u["log"]["junk"]), 0.87 * units, 0.001)
+
+
 func test_materialized_cell_takes_a_full_cell_of_work() -> void:
 	# Pieces are removed whole; the crew's work target keeps the account, so a cell's worth of
 	# junk goes into the hopper before the cell is clean (big pieces must not lose junk).

@@ -204,6 +204,8 @@ Independently reproduced five F001 failures (9dd4fccd) and two F006 failures (52
 
 **Walk234 · Mac 1f0f59f3.** SHA-256 fa1ca95d3ab9fbe1404e97ce39c7308119e7bac53ab8c5d552cff77c799409c3. Verified archive, executable, shell syntax, wrong app rejection and expected reconstructed pack. Linux headless release passed 2400 frames with no engine errors, fresh start and intro skipped. Ready in 14.197 s, longest frame 188 ms. Native Mac and the complete in-game route remain open. Follow the next walkthrough in ROADMAP.md.
 
+**Walk235–236 · F113 final pickup.** The final physical piece can finish a distant job before its fractional work catches up. Subtract only uncollected swept scraps from the outstanding balance. The Fable replay and adjacent suites passed 44 tests. Five water hexes, two Skimmers, 99 units available. Always near 95.58, always distant 89.46 → 95.93, switching every three seconds 91.41 → 98.05. Pickup order and timing still differ. The latter produced eight loads instead of seven. Keep native shore handoff checks open. Five crew suites passed 152 tests including the new distant Scoopie fixture with a 10% manual pickup, 3% swept scraps and exactly 87% credited once. No save schema changes.
+
 ## How to verify a shared fix
 
 For each item, identify the affected family, trace the shared implementation and check for separate paths. Preserve intentional differences. Examples of coverage include

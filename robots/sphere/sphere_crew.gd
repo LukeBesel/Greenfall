@@ -1453,10 +1453,21 @@ func junk_left(c: int) -> float:
 ## Robots work in small steps; a materialized cell loses whole pieces, so the work target is the
 ## account (the pieces follow it, a piece ahead or behind) - otherwise a step smaller than one
 ## piece would never add up, and a big piece would lose junk nobody baled.
-func work_cell(c: int, left: float) -> void:
+## Return the fraction swept for free on a final physical pickup, or
+## -1 for ongoing work and distant cells without individual pieces.
+func work_cell(c: int, left: float) -> float:
 	_touched[c] = true
 	var was_dirty: bool = cells.is_dirty(c) or water_dirty(c)
+	var physical := field != null and field.materialized[c] == 1 and field.hex_clean[c] == 0
+	var before := field.hex_left[c] if physical else 0.0
 	var gone: PackedInt32Array = SphereWork.write_cell(cells, field, c, left)
+	var swept := -1.0
+	if physical and field.hex_clean[c] == 1 and field.hex_total[c] > 0.0:
+		# reduce_to lists the pieces actually collected. sweep_cell also
+		# hides the last crumbs, which do not belong in the hopper.
+		for pid: int in gone:
+			before -= field.piece_vol[pid]
+		swept = maxf(0.0, before / field.hex_total[c])
 	if left > SphereCells.CLEAN_LEFT and (cells.is_dirty(c) or water_dirty(c)):  # [v2feel]
 		_left[c] = [left, _real_left(c)]
 	else:
@@ -1469,6 +1480,7 @@ func work_cell(c: int, left: float) -> void:
 	cell_worked.emit(c)
 	if was_dirty and not (cells.is_dirty(c) or water_dirty(c)):
 		cell_cleaned.emit(c)
+	return swept
 
 
 func is_claimed(c: int) -> bool:
@@ -2388,7 +2400,11 @@ func _work(u: Dictionary, dt: float) -> void:
 	var upc: float = units_per(c)
 	var have: float = junk_left(c) * upc
 	var take: float = minf(have, CrewRate.unit_rate(str(u["type"]), int(u["tier"])) * dt)
-	work_cell(c, (have - take) / upc)
+	var swept := work_cell(c, (have - take) / upc)
+	if swept >= 0.0:
+		# A large final piece can finish the hex ahead of the fractional
+		# clock. Credit it once before retiring the claim.
+		take = maxf(0.0, have - swept * upc)
 	u["hopper"] = float(u["hopper"]) + take
 	_show_hopper(u)
 	u["log"]["junk"] = float(u["log"]["junk"]) + take
