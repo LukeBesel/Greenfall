@@ -227,3 +227,55 @@ func test_named_bearing_reserves_both_edges_and_keeps_distance_in_tight_spaces()
 	assert_eq(Waypoint.Badge.route_size(at, view, occupied, font, "Garden Row"), Waypoint.Badge.COMPACT)
 	assert_eq(Waypoint.Badge.route_size(at, view, [], font, "Far too long for a single translated destination"), Waypoint.Badge.COMPACT)
 	assert_eq(Waypoint.Badge.route_size(Vector2(75,40), view, [], font, "Garden Row"), Waypoint.Badge.COMPACT)
+
+
+func test_navigator_preserves_center_and_wraps_home_and_robot_bearings() -> void:
+	var nav := Waypoint.Badge.Navigator.new()
+	add_child_autofree(nav)
+	var view := Rect2(0, 0, 1280, 720)
+	var goal := Rect2(926, 8, 330, 112)
+	var slot := nav.slot(view, [goal])
+	assert_true(slot.has_area())
+	assert_false(slot.intersects(goal))
+	assert_eq(slot.get_center().x, 640.0)
+	assert_false(nav.slot(view, [Rect2(530, 20, 220, 100)]).has_area())
+	nav.size = slot.size
+	assert_eq(nav.bearing_x(0), nav.size.x / 2)
+	assert_eq(nav.bearing_x(-170), 16.0)
+	assert_eq(nav.bearing_x(170), nav.size.x - 16)
+	assert_almost_eq(nav.angle(Vector2.RIGHT), 90.0, 0.001)
+	assert_almost_eq(nav.angle(Vector2.LEFT), -90.0, 0.001)
+	var here := Vector3.BACK * 1000
+	var north := -SphereGrid.frame(here).z
+	var camera := SphereGrid.frame(here)
+	for yaw: float in [-179.0, -1.0, 0.0, 1.0, 179.0]:
+		var basis := camera.rotated(here.normalized(), deg_to_rad(-yaw))
+		var heading := -nav.angle(Waypoint.home_direction(here, north, basis))
+		assert_almost_eq(heading, yaw, 0.001)
+		var target := north.rotated(here.normalized(), deg_to_rad(1))
+		var relative := nav.angle(Waypoint.home_direction(here, target, basis))
+		assert_almost_eq(wrapf(heading + relative, -180, 180), -1.0, 0.001)
+
+
+func test_navigator_samples_nearby_crew_using_command_roles() -> void:
+	var nav := Waypoint.Badge.Navigator.new()
+	var crew := SphereCrew.new()
+	add_child_autofree(nav)
+	add_child_autofree(crew)
+	var here := Vector3.BACK * 1000
+	for offset: int in [30, -40, 90]:
+		var d := (here + Vector3.RIGHT * offset).normalized()
+		crew.units.append({"bot": null, "rec": {"dir": d}, "role": "clean" if offset > 0 else "haul"})
+	nav.scan(crew, here, SphereGrid.frame(here), 0.1)
+	assert_eq(nav.roles, ["clean", "haul"] as Array[String])
+	assert_almost_eq(nav.contacts[0].x, 90.0, 0.01)
+	assert_almost_eq(nav.contacts[1].x, -90.0, 0.01)
+	crew.units.clear()
+	nav.scan(crew, here, SphereGrid.frame(here), 0.2)
+	assert_true(nav.contacts.is_empty())
+
+
+func test_homebound_bearings_share_the_house_unless_a_turn_is_needed() -> void:
+	assert_true(Waypoint.same_heading(179, -179))
+	assert_true(Waypoint.same_heading(-2, 1))
+	assert_false(Waypoint.same_heading(45, 90))

@@ -210,6 +210,8 @@ Independently reproduced five F001 failures (9dd4fccd) and two F006 failures (52
 
 **Walk238 · F153 review.** Fable e4062fa8 correctly identified the missed completion between Lumi's last pickup and the zone poll. Saving every pending mark as proposed would replay announcements when loading old dirty orders onto already clean ground. Store only finished pending cells in the optional finished_area list, restricted to restored clean orders. 101 zone, crew and handoff tests passed including a JSON round trip, two reloads before the poll, one after and legacy absence. Verify the actual HUD line in play. Source after Mac 3a3af71e.
 
+**Walk239–242 · Navigator.** Top compass uses local SphereGrid north, 5° ticks, 15° or 30° labels, amber objective and cyan house outside the first yard (24 m). Share the house for matching homebound targets, keep distinct detour headings. Contacts reuse BotBadge colors within 55 m, capped at ten separated visible dots. Tight layouts yield to compact guidance. Rendered the actual control over a staged pad with example bearings, not a live trip. 83 waypoint, guidance and lens tests passed including heading wrap, role filtering and panel clearance. Verify off-scale arrows, bright skies and turns at Wend Bridge in Mac play.
+
 ## How to verify a shared fix
 
 For each item, identify the affected family, trace the shared implementation and check for separate paths. Preserve intentional differences. Examples of coverage include

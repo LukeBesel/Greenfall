@@ -210,3 +210,153 @@ static func draw_home(item: CanvasItem, font: Font, label: String, direction: Ve
 	var side := direction.orthogonal() * 6
 	item.draw_colored_polygon(PackedVector2Array([c + direction * 10, c - direction * 6 + side,
 		c - direction * 3, c - direction * 6 - side]), tint)
+
+
+## The heading tape lives on the HUD layer. Its midpoint is always the camera,
+## even when the goal card leaves more room on the left than on the right.
+class Navigator extends Control:
+	const HALF_ARC := 75.0
+	const SKY := Color("#66efff")
+	const AMBER := FxPalette.GUIDE
+	const DARK := Color("#04121d")
+	const CARDINALS := ["N", "E", "S", "W"]
+	var heading := 0.0
+	var destination := ""
+	var home := ""
+	var route_angle := 0.0
+	var home_angle := 0.0
+	var contacts: Array[Vector2] = []
+	var roles: Array[String] = []
+	var refresh := 0.0
+
+	const RANGE_M := 55.0
+
+	static func slot(view: Rect2, avoid: Array[Rect2]) -> Rect2:
+		var middle := view.get_center().x
+		var half := minf(310.0, view.size.x * 0.31)
+		var top := view.position.y + 6.0
+		for panel: Rect2 in avoid:
+			if panel.has_area() and panel.end.y > top and panel.position.y < top + 84:
+				half = minf(half, maxf(panel.position.x - middle, middle - panel.end.x) - 8.0)
+		if half < 130 or view.size.y < 92:
+			return Rect2()
+		return Rect2(middle - half, top, half * 2, 84)
+
+	static func angle(direction: Vector2) -> float:
+		return rad_to_deg(atan2(direction.x, -direction.y))
+
+	func scan(crew: SphereCrew, here: Vector3, camera: Basis, delta: float) -> void:
+		refresh -= delta
+		if refresh > 0.0:
+			return
+		refresh = 0.1
+		contacts.clear()
+		roles.clear()
+		if not crew:
+			return
+		var up := here.normalized()
+		var limit := RANGE_M / maxf(here.length(), 1.0)
+		for unit: Dictionary in crew.robots():
+			var d := crew.unit_dir(unit)
+			if up.distance_squared_to(d) > limit * limit:
+				continue
+			var dir := Waypoint.home_direction(here, d, camera)
+			if not dir.is_zero_approx():
+				contacts.append(Vector2(heading + angle(dir), up.distance_to(d) / limit))
+				roles.append(unit.role)
+
+	func _text(font: Font, s: String, x: float, y: float, px: int, tint: Color) -> void:
+		var origin := Vector2(roundf(x - font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x * 0.5), y)
+		draw_string_outline(font, origin, s, HORIZONTAL_ALIGNMENT_LEFT, -1, px, 4, Color(DARK, tint.a * 0.87))
+		draw_string(font, origin, s, HORIZONTAL_ALIGNMENT_LEFT, -1, px, tint)
+
+	func bearing_x(a: float) -> float:
+		var mid := size.x * 0.5
+		return mid + clampf(a / HALF_ARC, -1, 1) * (mid - 16)
+
+	func _draw() -> void:
+		var font := get_theme_default_font()
+		var mid := size.x * 0.5
+		var scale_x := (mid - 16.0) / HALF_ARC
+		var spacing := 15 if size.x >= 450 else 30
+		var start := floori((heading - HALF_ARC) / 5.0)
+		for k: int in range(start, start + 32):
+			var delta_deg := k * 5.0 - heading
+			var fade := smoothstep(0.0, 18.0, HALF_ARC - absf(delta_deg))
+			if fade <= 0.0:
+				continue
+			var degree := posmod(k * 5, 360)
+			var x := mid + delta_deg * scale_x
+			var major := degree % spacing == 0
+			var cardinal := degree % 90 == 0
+			var p := Vector2(x, 17)
+			var tip := p - Vector2(0, 11 if major else 5)
+			draw_line(p, tip, Color(DARK, 0.76 * fade), 4, true)
+			draw_line(p, tip, Color(1, 1, 1, fade * (1.0 if major else 0.72)), 2 if major else 1.3, true)
+			if major:
+				var label: String = CARDINALS[degree / 90] if cardinal else str(degree)
+				_text(font, label, x, 37 if cardinal else 35, 18 if cardinal else 13, Color(1, 1, 1, fade))
+		draw_colored_polygon(PackedVector2Array([Vector2(mid-5,0),Vector2(mid+5,0),Vector2(mid,6)]), SKY)
+		var occupied: Array[float] = []
+		for i: int in contacts.size():
+			var a := wrapf(contacts[i].x - heading, -180.0, 180.0)
+			if absf(a) > HALF_ARC:
+				continue
+			var x := bearing_x(a)
+			if destination != "" and absf(x - bearing_x(route_angle)) < 16:
+				continue
+			if home != "" and absf(x - bearing_x(home_angle)) < 16:
+				continue
+			var clear := true
+			for other: float in occupied:
+				if absf(other - x) < 10:
+					clear = false
+					break
+			if clear:
+				var dot := Vector2(x, 17)
+				var tint := BotBadge.role_color(roles[i])
+				draw_circle(dot, 6, DARK, true, -1, true)
+				draw_circle(dot, 4, Color(tint, 1.0 - contacts[i].y * 0.45), true, -1, true)
+				occupied.append(x)
+				if occupied.size() == 10:
+					break
+		var used := Rect2()
+		if destination != "":
+			used = _pin(font, route_angle, destination, false, used)
+		if home != "":
+			_pin(font, home_angle, home, true, used)
+
+	func _pin(font: Font, a: float, label: String, house: bool, used: Rect2) -> Rect2:
+		var tint := SKY if house else AMBER
+		var mid := size.x * 0.5
+		var x := bearing_x(a)
+		var w := ceilf(font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x) + 20
+		var box := Rect2(clampf(x - w * 0.5, 0, size.x - w), 41, w, 20)
+		if used.has_area() and used.grow(3).intersects(box):
+			box.position.y += 22
+		var c := Vector2(x, box.position.y + 10)
+		var icon := Vector2(x, 14)
+		var joined := house and destination != "" and absf(x - bearing_x(route_angle)) < 21
+		if joined:
+			icon = Vector2(box.position.x + 10, c.y)
+			box.size.x += 14
+			if box.end.x > size.x:
+				box.position.x -= 14
+				icon.x -= 14
+		draw_rect(box, Color(DARK, 0.86))
+		if not joined:
+			draw_circle(icon, 14, Color(tint, 0.19), true, -1, true)
+			draw_circle(icon, 10, DARK, true, -1, true)
+			draw_line(Vector2(x-5,box.position.y),Vector2(x+5,box.position.y),tint,1.5)
+		if absf(a) > HALF_ARC:
+			var side := signf(a)
+			var end := Vector2(mid + side * (mid - 2), icon.y)
+			draw_polyline(PackedVector2Array([end+Vector2(-side*4,-5),end,end+Vector2(-side*4,5)]),tint,2,true)
+		if house:
+			draw_polyline(PackedVector2Array([icon+Vector2(-7,0),icon+Vector2(0,-6),icon+Vector2(7,0)]),tint,2,true)
+			draw_polyline(PackedVector2Array([icon+Vector2(-5,0),icon+Vector2(-5,5),icon+Vector2(5,5),icon+Vector2(5,0)]),tint,2,true)
+		else:
+			draw_polyline(PackedVector2Array([icon+Vector2.LEFT*7,icon+Vector2.UP*7,icon+Vector2.RIGHT*7,icon+Vector2.DOWN*7,icon+Vector2.LEFT*7]),tint,2,true)
+			draw_circle(icon,2,Color.WHITE)
+		_text(font,label,box.get_center().x + (7 if joined else 0),c.y+5,14,tint)
+		return box

@@ -24,6 +24,7 @@ var _route_size := Badge.COMPACT
 var _title_point := Vector3.INF
 var _route_title := ""
 var _title_until := 0
+var _nav: Badge.Navigator
 var _home: Control
 var _home_dir := Vector2.UP
 var _home_label := ""
@@ -156,6 +157,10 @@ func _ready() -> void:
 	layer.add_child(_badge)
 	arrow = _badge.edge
 	if is_lead():
+		_nav = Badge.Navigator.new()
+		_nav.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_nav.hide()
+		layer.add_child(_nav)
 		_route = Control.new()
 		_route.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_route.draw.connect(_draw_route)
@@ -241,12 +246,19 @@ func _process(delta: float) -> void:
 	var has: bool = _settle(delta) and p != null and hud_on and not modal and not yields() and not off
 	var orb: Variant = world.get("orbit") if world else null
 	if _home:
+		_nav.hide()
 		_route.hide()
 		_home.hide()
 		if p and hud_on and not modal and not off and orb is SliceOrbit and orb.cam and orb.cam.view == "follow":
+			var panels: Array[Rect2] = []
+			if hud is HUD:
+				panels = hud.guide_panels()
+			var space := Badge.Navigator.slot(get_viewport().get_visible_rect(), panels)
 			if has and command_target() is Vector3:
 				_track_route(p.global_position, command_target(), hud as HUD)
 			_track_home(orb, p.global_position, hud as HUD)
+			if space.has_area():
+				_track_nav(orb, p.global_position, space, has, delta)
 	if orb is SliceOrbit and (orb as SliceOrbit).cam != null and (orb as SliceOrbit).cam.view == "command":
 		has = false  # the map owns guidance at command height
 	if has:
@@ -327,6 +339,8 @@ static func home_goal(target: Variant, home: Vector3) -> bool:
 
 ## [home-badge] The home badge's box on screen while it shows (HUD.guide_panels lists it), else empty.
 func home_rect() -> Rect2:
+	if _nav and _nav.visible:
+		return Rect2()
 	return Rect2(_home.position - Vector2(68, 22), Vector2(136, 44)) if home_visible() else Rect2()
 
 
@@ -340,9 +354,8 @@ func _track_home(orb: SliceOrbit, here: Vector3, hud: HUD) -> void:
 	if not cam or home == Vector3.ZERO:
 		return
 	var metres := OrbitUp.ground_dist(here, home)
-	# A route to the yard already has a destination marker. Keep home
-	# available away from base when following another destination.
-	if metres < 65.0 or home_goal(_target, home):
+	# Hide inside the home yard. The compass handles shared bearings.
+	if metres < HOME_GOAL_M:
 		return
 	_home_dir = home_direction(here, home, cam.global_basis)
 	if _home_dir.is_zero_approx():
@@ -361,10 +374,14 @@ func _track_home(orb: SliceOrbit, here: Vector3, hud: HUD) -> void:
 
 
 func _draw_home() -> void:
+	if _nav.visible:
+		return
 	Badge.draw_home(_home, _home.get_theme_default_font(), _home_label, _home_dir)
 
 
 func route_rect() -> Rect2:
+	if _nav and _nav.visible:
+		return _nav.get_global_rect()
 	return Rect2(_route.position - _route_size * 0.5, _route_size) if _route and _route.visible else Rect2()
 
 
@@ -455,4 +472,42 @@ func _track_route(here: Vector3, goal: Vector3, hud: HUD) -> void:
 
 
 func _draw_route() -> void:
+	if _nav.visible:
+		return
 	Badge.draw_home(_route, _route.get_theme_default_font(), _route_label, _route_dir, true, _route_title if _route_size == Badge.NAMED else "")
+
+
+func _track_nav(orb: SliceOrbit, here: Vector3, space: Rect2, has: bool, delta: float) -> void:
+	var cam := get_viewport().get_camera_3d()
+	if not cam:
+		return
+	_nav.position = space.position
+	_nav.size = space.size
+	var north := -SphereGrid.frame(here).z
+	_nav.heading = -Badge.Navigator.angle(home_direction(here, north, cam.global_basis))
+	_nav.home = _home_label if _home.visible else ""
+	_nav.home_angle = Badge.Navigator.angle(_home_dir)
+	_nav.destination = ""
+	if _route.visible:
+		_nav.route_angle = Badge.Navigator.angle(_route_dir)
+		_nav.destination = _route_label
+		if _route_title != "" and _route_size == Badge.NAMED:
+			_nav.destination = _route_title + "  " + _route_label
+	elif has and command_target() is Vector3:
+		var goal: Vector3 = command_target()
+		var distance := OrbitUp.ground_dist(here, goal)
+		if distance > NEAR_M and distance <= 80.0:
+			_nav.route_angle = Badge.Navigator.angle(home_direction(here, goal, cam.global_basis))
+			_nav.destination = Badge.distance_text(distance)
+	# One house for a homebound goal on the same bearing. Keep separate
+	# turn guidance when the next crossing leads away from the yard.
+	if _nav.home != "" and _nav.destination != "" and home_goal(_target, home_site(orb)):
+		if same_heading(_nav.home_angle, _nav.route_angle):
+			_nav.destination = ""
+	_nav.scan(orb.crews.crew if orb.crews else null, here, cam.global_basis, delta)
+	_nav.show()
+	_nav.queue_redraw()
+
+
+static func same_heading(a: float, b: float) -> bool:
+	return absf(wrapf(a - b, -180.0, 180.0)) < 6.0
