@@ -148,6 +148,10 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 - GF-187 · All six cases in `test_offline_gone.gd` passed. Changing the system clock and loading an old save gave no extra earnings or research. Crews on other planets advance during play.
 - GF-189 · Fresh inland layout and the older stored river cuts pass tests/test_journey.gd. The v5 spawn is dry. See [the native gameplay frame](progress/bellford_native.png).
 - GF-154 · `tests/test_reward_receipts.gd` (12 tests) credits each reward path with a fractional carry already in the wallet and checks its message names the exact whole amount the HUD gained, with the money's name: world events, Lumi levels (line and hotbar plate), Requests claims and capsules, Seed Ark waves, the recycler, base-wake gifts, curiosities and the Perfect Bale card. Silent credits (Bot Bay kit, hex salvage Parts, stipends) show no message.
+- GF-010 · `Settings.quality` starts on High; `test_v10ui.gd` `test_new_install_starts_on_high` and `test_gf_menus.gd` `test_high_is_the_first_run_preset` pick High for Apple M1/M2, Intel UHD 620 and a GTX 1050 Ti. Only hardware that cannot run it (software GPU, Compatibility renderer, Steam Deck) starts on Low.
+- GF-160 · `test_gf_menus.gd` `test_pause_has_no_save_button_and_quit_saves` builds the pause menu: no Save button; Resume, Codex, Photo mode, Keepsakes, Settings and Quit stay, and Quit saves before it goes to the title.
+- GF-161 · `test_gf_menus.gd` `test_title_buttons_have_no_credits_and_no_new_game` builds the title's buttons: Settings and Quit, no Credits and no New Game (starting over is per profile, `test_v10ui.gd`).
+- GF-162 · `test_gf_menus.gd`: Settings opens on one short page with Quality on it and no lone BASICS header; a quality click changes the setting at once and applies 0.45 s after the last click. High is the first-run preset (GF-010).
 - GF-170 · On game/chatgpt-fold c9c7bc6 (15 Dec), `tools/check_exit.sh` passed all 13 travel and base walks with real input: walk_travel, walk_travel_end, walk_travel_all, walk_travel_back, walk_travel_save, walk_travel_resume, walk_travel_midflight, quit_on_hop, walk_home, walk_stations, walk_planets, walk_planets_all and home_rocket_save. Every hop lands at the right pad, saves and resumes, and every base's stations take a real E press.
 - GF-171 · `tests/test_gf_economy.gd` checks that `Currencies.IDS` holds only cubes and Parts, that fractional wallets (6.91, 9.5, 12.32) display floored and prices (182.4, 7.2) display rounded up with no decimal point anywhere, and that Parts stay a whole balance after two 0.6 credits. The card's saving-up line and the rocket list's landmark gift now use the same whole-number helpers. 7/7 pass with test_money, test_planet_money and test_economy.
 - GF-172 · `test_gf_economy.gd` `test_upgrade_prices_grow_geometrically` checks every multi-level upgrade's price rises at least 10% per level, and Mk V costs 1,200,000 cubes and 300 Parts. The [pace model](PACING.md#estimated-active-minutes-to-leave-verdance) keeps the longest gap between listed purchases or completions at 16½ minutes on the regular route. A human pacing test is still open.
@@ -171,7 +175,7 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 - [ ] [GF-007](reference/lucas_dec11.txt#L11) Standing art rule: everything new matches the chunky, friendly kit style of the best yard machines and landmarks (same paint palette, hazard stripes, picture signs, soft glow).
 - [ ] [GF-008](reference/lucas_dec11.txt#L12) Every building on every planet looks as good as a Moon Sweepers hub. Flat slabs, white CG turbines and flat green carpets are the rejected example.
 - [ ] [GF-009](reference/lucas_dec11.txt#L13) Everything easy to tune per planet without code: songs, prices, pacing, looks.
-- [ ] [GF-010](reference/lucas_dec11.txt#L14) Default graphics preset is High.
+- [x] [GF-010](reference/lucas_dec11.txt#L14) Default graphics preset is High.
 
 ### Planets and travel
 
@@ -441,9 +445,9 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 
 #### Menus and settings
 
-- [ ] [GF-160](reference/lucas_dec11.txt#L204) No Save button in pause: saving is automatic, and Quit saves and returns to the title. Fewer buttons, but Photo mode, Codex and Keepsakes stay.
-- [ ] [GF-161](reference/lucas_dec11.txt#L205) No Credits button. No New Game button when there are profiles.
-- [ ] [GF-162](reference/lucas_dec11.txt#L206) Simplified settings, no "Basic" header, a fast quality change, High by default.
+- [x] [GF-160](reference/lucas_dec11.txt#L204) No Save button in pause: saving is automatic, and Quit saves and returns to the title. Fewer buttons, but Photo mode, Codex and Keepsakes stay.
+- [x] [GF-161](reference/lucas_dec11.txt#L205) No Credits button. No New Game button when there are profiles.
+- [x] [GF-162](reference/lucas_dec11.txt#L206) Simplified settings, no "Basic" header, a fast quality change, High by default.
 - [ ] [GF-163](reference/lucas_dec11.txt#L207) Menu text always fits its buttons on any screen size (like his MacBook).
 
 #### Map and progress
