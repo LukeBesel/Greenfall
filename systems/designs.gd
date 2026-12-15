@@ -80,13 +80,38 @@ static func set_looks_only(on: bool) -> void:
 # --- Unlocks ----------------------------------------------------------------------------------
 
 ## Current value of one unlock condition (achievement condition types + fleet_tier).
-static func cond_value(c: Dictionary) -> float:
+static func _local_value(c: Dictionary) -> float:
 	if str(c.get("type", "")) == "fleet_tier":
 		var best: int = 0
 		for rid: String in Economy.robot_order:
 			best = maxi(best, int(GameState.flags.get("tier_" + rid, 0)))
 		return float(best)
 	return Achievements.value_of(c)
+
+
+static func cond_key(c: Dictionary) -> String:
+	return "%s:%s" % [c.get("type", ""), c.get("key", "")]
+
+
+## The best progress seen on any planet. Summing local counters would double
+## count the same work each time a world was revisited.
+static func cond_value(c: Dictionary) -> float:
+	var best: Dictionary = GameState.flags.get("design_best", {})
+	return maxf(_local_value(c), float(best.get(cond_key(c), 0)))
+
+
+static func remember_condition(c: Dictionary) -> void:
+	var best: Dictionary = GameState.flags.get("design_best", {})
+	var value := int(cond_value(c))
+	if value > 0:
+		best[cond_key(c)] = value
+		GameState.flags["design_best"] = best
+
+
+static func remember_progress() -> void:
+	for id: String in ids():
+		for c: Dictionary in conds(id):
+			remember_condition(c)
 
 
 static func conds(id: String) -> Array:
@@ -134,7 +159,7 @@ static func progress_text(id: String) -> String:
 		return ""
 	var unit: String = str(best_c.get("unit", ""))
 	if unit == "Mk":
-		return TranslationServer.translate("Most robots: %s") % Economy.tier_name(int(cond_value(best_c)))
+		return TranslationServer.translate("Best robot tier %s") % Economy.tier_name(int(cond_value(best_c)))
 	return "%d / %d %s" % [int(cond_value(best_c)), int(best_c.get("target", 1)), TranslationServer.translate(unit)]
 
 
@@ -145,6 +170,7 @@ static func check_unlocks(quiet: bool = false) -> Array[String]:
 	_dev_tick()
 	if not LockerCabinet.owned():  # [v10pace] no look before there is a Locker to wear it at
 		return out
+	LumiStyle.remember_earned()
 	var have: Array = unlocked()
 	for id: String in ids():
 		if id in have or not met(id):
@@ -153,7 +179,6 @@ static func check_unlocks(quiet: bool = false) -> Array[String]:
 		out.append(id)
 		if not quiet:
 			pending_toasts.append(id)
-			EventBus.toast.emit(TranslationServer.translate("New look unlocked: %s. Try it on at the Locker.") % TranslationServer.translate(str(def(id).get("name", id))), "reward")  # [v4calm] cut
 	if not out.is_empty() and not quiet:
 		DesignToast.show_next()
 	return out

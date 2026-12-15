@@ -10,9 +10,11 @@ extends VBoxContainer
 ##   id, cat (category id), icon (kind), icon_set ("ui" UIIcon | "hud" HudIcons | "research"),
 ##   name, desc, lv, max (pips; max 0 = none), price ({cubes/parts/seeds}),
 ##   state: "ready" | "short" | "locked" | "done" | "busy",
-##   table: [[label, value], ...], requires: "" or text, action: button text, act: Callable() -> bool,
+##   table: [[label, value, optional reward amounts], ...], requires: "" or text, action: button text, act: Callable() -> bool,
 ##   purchase_sound: optional false when the successful action supplies its own sound,
+##   wearable: optional true for an owned look that needs no purchase,
 ##   custom: optional Callable(world) -> Control shown in the detail panel instead of the table.
+##   custom_id: optional cache key for previews shared by several types of robot.
 ## `categories`: [[id, name], ...] in tab order. `counter`: Callable() -> String for the corner.
 
 signal acted(id: String)
@@ -55,6 +57,7 @@ var _d_line: HBoxContainer  # [v9d] now -> next
 var _d_line_sig: String = ""
 var _d_custom: Control
 var _d_custom_id: String = ""
+var _refund_id := ""
 var _d_req: Label
 var _d_btn: Button
 var _d_cost: BenchKit.CostRow
@@ -257,7 +260,6 @@ func refresh(force: bool = false) -> void:
 	if force or csig != str(get_meta("csig", "")):
 		set_meta("csig", csig)
 		_rebuild_cats(cats_here)
-	_counter.text = str(counter.call()) if counter.is_valid() else ""
 	var rows: Array = _cat_items()
 	var ids: Array[String] = []
 	for it: Dictionary in rows:
@@ -312,9 +314,17 @@ func set_category(cid: String) -> void:
 	_sel = ""
 	Audio.play("click", 1.15, -9.0)
 	refresh(true)
-	var f: Button = first_button()
-	if f:
-		f.grab_focus.call_deferred()
+	_focus_current.call_deferred()
+
+
+## The next tab or a refresh can detach all of today's rows before layout.
+## Resolve focus on the live selection, and never focus a page that closed.
+func _focus_current() -> void:
+	if not is_inside_tree() or not is_visible_in_tree():
+		return
+	var b := first_button()
+	if is_instance_valid(b) and b.is_visible_in_tree() and not b.disabled and b.focus_mode != Control.FOCUS_NONE:
+		b.grab_focus()
 
 
 ## [v1guide] Shows row `id` (its category, selected). False when it isn't listed.
@@ -381,7 +391,10 @@ func _rebuild_rows(rows: Array) -> void:
 		hb.set_anchors_preset(Control.PRESET_FULL_RECT)
 		hb.offset_left = 10
 		hb.offset_right = -8
-		hb.add_theme_constant_override("separation", 10)
+		# On small displays two prices and the level meter can leave less
+		# than 70 px for the rocket's name. Tighten only the three gaps,
+		# keeping the price target, meter and minimum type size intact.
+		hb.resized.connect(_space_row.bind(hb))
 		hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.add_child(hb)
 		var icon_box := CenterContainer.new()
@@ -412,7 +425,10 @@ func _rebuild_rows(rows: Array) -> void:
 			if mb and mb.button_index == MOUSE_BUTTON_LEFT and not mb.pressed:
 				tag.accept_event()
 				_select(id)
-				_do(id))
+				# Inspecting a paid timer must never cancel the queue.
+				# The action button and controller still act on the selection.
+				if not _find(id).has("refund_tip"):
+					_do(id))
 		hb.add_child(tag)
 		var tl := HBoxContainer.new()
 		tl.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -433,15 +449,24 @@ func _rebuild_rows(rows: Array) -> void:
 			b.focus_neighbor_bottom = b.get_path_to(bl[i + 1])
 		b.focus_neighbor_left = b.get_path()
 		b.focus_neighbor_right = b.get_path()
+	# A passive report below the buttons shares the list's scroll area.
+	if not rows.is_empty() and rows[0].get("footer") is Callable:
+		_list.add_child(rows[0].footer.call())
 	_d_btn.focus_mode = Control.FOCUS_NONE  # A on a row acts; the big button is for the mouse
 	if had_focus:
-		var f: Button = first_button()
-		if f:
-			f.grab_focus.call_deferred()
+		_focus_current.call_deferred()
 
 
 static func _icon(kind: String, set_: String, px: float, col: Color) -> Control:
 	match set_:
+		"picture":
+			var pic := TextureRect.new()
+			pic.texture = ItemPicture.texture(kind)
+			pic.custom_minimum_size = Vector2(px, px)
+			pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			return pic
 		"ui":
 			return UIIcon.new(kind, px, col)
 		"research":
@@ -487,6 +512,7 @@ func _style_row(b: Button, it: Dictionary) -> void:
 	var st: String = str(it.get("state", "ready"))
 	var locked: bool = st == "locked"
 	var on: bool = str(it["id"]) == _sel
+	var factory: bool = it.get("cat", "") == "fabricator"
 	var ikey: String = "%s|%s|%s|%s" % [it.get("icon", ""), it.get("icon_set", "hud"), str(locked), str(on)]
 	if str(b.get_meta("icon_key")) != ikey:
 		b.set_meta("icon_key", ikey)
@@ -494,7 +520,7 @@ func _style_row(b: Button, it: Dictionary) -> void:
 			icon_box.remove_child(c)
 			c.queue_free()
 		if not locked:
-			var ic: Control = _icon(str(it.get("icon", "cube")), str(it.get("icon_set", "hud")), 22.0, Inst.row_ink(on))
+			var ic: Control = _icon(str(it.get("icon", "cube")), str(it.get("icon_set", "hud")), 22.0, ObjectiveCard.ICE if factory and not on else Inst.row_ink(on))
 			ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			icon_box.add_child(ic)
 	# [v3clear] Locked rows keep their name (the detail says what unlocks them); the goal's row is cyan;
@@ -502,7 +528,7 @@ func _style_row(b: Button, it: Dictionary) -> void:
 	var goal: bool = str(it["id"]) == _goal and not locked and st != "done"
 	nm.text = ("▸ " if goal else "") + str(it.get("name", ""))
 	_fit_name(nm)  # [v6screens]
-	nm.add_theme_color_override("font_color", Inst.row_ink(true) if on else (Inst.DIM if locked else (UITheme.CREAM if st == "ready" or goal else Inst.MUTED)))
+	nm.add_theme_color_override("font_color", Inst.row_ink(true) if on else (Inst.DIM if locked else (UITheme.CREAM if st == "ready" or goal or (factory and st == "busy" and it.has("custom")) else Inst.MUTED)))
 	var mx: int = int(it.get("max", 0))
 	pips.visible = mx > 0 and not locked  # [g7] every upgrade row shows its level the same way (it was dots, on short ladders only)
 	if not pips.meter:
@@ -514,6 +540,7 @@ func _style_row(b: Button, it: Dictionary) -> void:
 		pips.queue_redraw()
 	# Price tag: orange when you can pay, dim red when short, grey LOCKED / DONE.
 	var tsig: String = "%s|%s|%s|%s|%d" % [st, JSON.stringify(it.get("price", {})), str(on), str(it.get("requires", "")) if locked else "", int(b.size.x / 16.0) if locked else 0]  # a locked row's reason depends on the row's width
+	tsig += "|" + str(it.get("tag", ""))  # WORN can change while the price stays the same
 	if str(tag.get_meta("sig", "")) != tsig:
 		tag.set_meta("sig", tsig)
 		for c: Node in tl.get_children():
@@ -559,9 +586,9 @@ func _style_row(b: Button, it: Dictionary) -> void:
 					if v <= 0.0 or shown >= 2:
 						continue
 					shown += 1
-					var ic := CurrencyIcon.new(cid, 14.0, fg)
+					var ic := CurrencyIcon.new(cid, 14.0)
 					tl.add_child(ic)
-					tl.add_child(_tag_label(Settings.fmt(BigNum.from_float(ceilf(v))), fg))
+					tl.add_child(_tag_label(Settings.fmt(BigNum.from_float(Currencies.price_units(v))), fg))
 				if shown == 0 and not price.has("_"):
 					tl.add_child(_tag_label(tr("FREE"), fg))
 		tag.add_theme_stylebox_override("panel", Inst.box(bg, Color(0, 0, 0, 0), 0, 4))
@@ -644,6 +671,10 @@ func _do(id: String) -> void:
 		return
 	_did_id = id
 	_did_ms = Time.get_ticks_msec()
+	# Interactive details can take focus without purchasing anything.
+	if id == _sel and _d_custom and _d_custom.has_method("focus_controls"):
+		_d_custom.call("focus_controls", _rows[id])
+		return
 	var act: Variant = it.get("act")
 	if str(it.get("state", "")) != "ready" or not (act is Callable) or not (act as Callable).is_valid():
 		Audio.play("buzz", 1.2, -10.0)
@@ -651,7 +682,9 @@ func _do(id: String) -> void:
 		Refuse.say(why if why != "" else (ListDetail.short_text(it.get("price", {})) if it.get("price") is Dictionary else ""))
 		return
 	if bool((act as Callable).call()):
-		if bool(it.get("purchase_sound", true)):
+		if it.get("setting", false):
+			Audio.play("click", 1.15, -9.0)
+		elif bool(it.get("purchase_sound", true)):
 			Audio.play("buy", 1.0, -3.0)
 			Audio.play("confirm", 1.05, -7.0)
 		acted.emit(id)
@@ -712,6 +745,12 @@ func picture_shown() -> bool:
 	return _d_pic != null and _d_pic.visible
 
 
+static func _space_row(row: HBoxContainer) -> void:
+	var gap := clampi(4 + int((row.size.x - 320.0) / 6.0), 4, 10)
+	if row.get_theme_constant("separation") != gap:
+		row.add_theme_constant_override("separation", gap)
+
+
 ## [v6screens] A row name that does not fit its width steps down from 19 px to 14 px before the
 ## ellipsis cuts it (long names in German, French and Portuguese on a narrow screen).
 const NAME_PX: int = 19
@@ -730,6 +769,16 @@ static func _fit_name(nm: Label) -> void:
 
 
 func _show_detail(it: Dictionary) -> void:
+	# A planet-wide machine has its own counter instead of this yard's staffing.
+	_counter.text = str(it.counter) if it.has("counter") else (str(counter.call()) if counter.is_valid() else "")
+	# The selected paid project already has a timer or queue number.
+	# Give refunds and dependent projects priority over the lab totals.
+	var preview := it.has("refund_tip")
+	_counter.visible = not (modules and preview)
+	_d_eyebrow.visible = not preview
+	if preview and _refund_id != it.id:
+		(_detail.get_parent() as ScrollContainer).scroll_vertical = 0
+	_refund_id = it.id if preview else ""
 	_detail_hide.visible = not it.is_empty()
 	if it.is_empty():
 		return
@@ -743,6 +792,7 @@ func _show_detail(it: Dictionary) -> void:
 	_d_name.text = str(it.get("name", ""))  # [v3clear] locked items keep their name
 	_d_desc.text = "" if locked else str(it.get("desc", ""))
 	_d_desc.visible = _d_desc.text != ""
+	_d_desc.add_theme_color_override("font_color", it.get("desc_color", UITheme.MUTED))
 	var ikey: String = "%s|%s|%s" % [it.get("icon", ""), it.get("icon_set", "hud"), str(locked)]
 	if ikey != _d_icon_key:
 		_d_icon_key = ikey
@@ -765,7 +815,7 @@ func _show_detail(it: Dictionary) -> void:
 	_fit_picture.call_deferred()  # after the rest of the pane is filled in below
 	# A custom detail body (e.g. the launch pad) replaces the table.
 	var cf: Variant = it.get("custom")
-	var cid: String = str(it["id"]) if cf is Callable else ""
+	var cid: String = str(it.get("custom_id", it["id"])) if cf is Callable else ""
 	if cid != _d_custom_id:
 		_d_custom_id = cid
 		if _d_custom and is_instance_valid(_d_custom):
@@ -777,6 +827,16 @@ func _show_detail(it: Dictionary) -> void:
 			if _d_custom:
 				_detail.add_child(_d_custom)
 				_detail.move_child(_d_custom, _d_table.get_index() + 1)
+				if _d_custom.has_signal("refresh_requested"):
+					_d_custom.connect("refresh_requested", refresh)
+	elif _d_custom is StationsPanel:
+		(_d_custom as StationsPanel).refresh(_rows.get(_sel))
+	elif _d_custom is FabricatorPanel.Priority:
+		(_d_custom as FabricatorPanel.Priority).refresh(_rows.get(_sel))
+	elif _d_custom is FabricatorPanel:
+		# Refresh the open controls with their badge and next order.
+		# Preserve the focused button when a sale changes the line.
+		(_d_custom as FabricatorPanel).refresh(_rows.get(_sel))
 	var rows_in: Array = it.get("table", [])
 	var squeezed: Array = squeeze_table(rows_in)  # [v9d] level to the eyebrow, cost to the chips, now/next to one line
 	if str(squeezed[0]) != "":
@@ -799,19 +859,45 @@ func _show_detail(it: Dictionary) -> void:
 			if modules:
 				k.add_theme_font_override("font", HoloFrame.mono())
 			_d_table.add_child(k)
+			if row.size() == 3 and row[2] is Dictionary:
+				var amounts := Currencies.fold(row[2])
+				var reward := HBoxContainer.new()
+				reward.accessibility_name = str(row[1])
+				reward.tooltip_text = str(row[1])
+				reward.add_theme_constant_override("separation", 6)
+				for id: String in Currencies.IDS:
+					var n := roundi(float(amounts.get(id, 0)))
+					if n > 0:
+						reward.add_child(CurrencyIcon.new(id, 18.0))
+						var gain := UITheme.label("+" + Currencies.exact_text(n), 17, BenchKit.OK)
+						gain.add_theme_constant_override("outline_size", 0)
+						reward.add_child(gain)
+				_d_table.add_child(reward)
+				continue
 			var v: Label = UITheme.label(str(row[1]), 17, Color.WHITE)
 			v.add_theme_constant_override("outline_size", 0)
 			v.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			v.custom_minimum_size.x = 120
+			v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			_d_table.add_child(v)
 	_d_table.visible = _d_table.get_child_count() > 0 and not locked
 	var req: String = str(it.get("requires", ""))
 	if locked:
 		_d_req.text = (tr("LOCKED.  To unlock: %s") % req) if req != "" else tr("Locked. Keep playing to unlock it.")  # [v3clear]
 		_d_req.add_theme_color_override("font_color", Inst.MUTED)
+	elif st == "done" and it.id == Pace.UP_LIFT and _goal == Pace.UP_SCOOP_SIZE:
+		# The bridge approach shares one spoken cue across both tools. Keep
+		# Lift selected and explain the next highlighted row without a new popup.
+		_d_req.text = tr("Scoop Size II grabs up to three pieces at once.")
+		_d_req.add_theme_color_override("font_color", GOAL)
 	elif req != "":
 		_d_req.text = tr("REQUIRES   %s") % req
 		_d_req.add_theme_color_override("font_color", Inst.MUTED if st == "short" else UITheme.MUTED)
+	elif st == "ready" and it.has("spend_warning"):
+		_d_req.text = it.spend_warning
+		_d_req.add_theme_color_override("font_color", UITheme.GOLD)
+	elif st == "ready" and (it.get("wearable", false) or it.get("setting", false)) and it.get("price", {}).is_empty():
+		_d_req.text = ""
 	else:
 		_d_req.text = tr("You can buy this now.") if st == "ready" else (need_text(it.get("price", {})) if st == "short" else "")  # [v3clear] [v9d] the one blocking need
 		_d_req.add_theme_color_override("font_color", BenchKit.OK if st == "ready" else Inst.MUTED)
@@ -823,7 +909,7 @@ func _show_detail(it: Dictionary) -> void:
 	var why: String = "" if st == "ready" else block_reason(it)  # [focus] a dim button says why
 	if _d_btn.tooltip_text != why:
 		_d_btn.tooltip_text = why
-	_d_cost.visible = _d_btn.visible and st in ["ready", "short"]
+	_d_cost.visible = _d_btn.visible and st in ["ready", "short"] and not (it.get("setting", false) and it.get("price", {}).is_empty())
 	if _d_cost.visible:
 		_d_cost.set_cost(it.get("price", {}), " ")
 
@@ -845,6 +931,8 @@ static func block_reason(it: Dictionary) -> String:
 
 ## [focus] The price square's tooltip: the action, then the name (or what is missing), then the price.
 static func tag_tip(it: Dictionary) -> String:
+	if it.has("refund_tip"):
+		return str(it.refund_tip)
 	var st: String = str(it.get("state", "ready"))
 	if not (st in ["ready", "short", "locked"]):
 		return ""
@@ -853,11 +941,13 @@ static func tag_tip(it: Dictionary) -> String:
 		return TipPanel.text(nm, block_reason(it))
 	var act: String = str(it.get("action", ""))
 	var price: Dictionary = it.get("price", {}) if it.get("price") is Dictionary else {}
-	var cost: String = Currencies.cost_text(price)
+	var cost: String = Currencies.cost_text(price, 1.0, true)
 	if st == "short":
 		return TipPanel.text(act if act != "" else nm, block_reason(it), cost)
 	if cost == "" and act == "":
 		return ""  # an owned / worn row: nothing to buy
+	if it.has("spend_warning"):
+		return TipPanel.text(act, nm, cost + "\n" + str(it.spend_warning))
 	return TipPanel.text(act if act != "" else TranslationServer.translate("Buy"), nm, cost)
 
 
@@ -916,30 +1006,26 @@ func _set_line(now: String, next: String, icon: String, icon_set: String) -> voi
 		_d_line.add_child(b)
 
 
-## [v9d] The one thing missing, short: "Need 50 more parts." (the chips show the rest).
+## The first shortage, with its counted unit. The chips show the rest.
 static func need_text(price: Dictionary) -> String:
-	for cid: String in Currencies.IDS:
-		var need: float = float(Currencies.fold(price).get(cid, 0.0))
-		var have: float = GameState.get_currency(cid).to_float()
-		if need > have + 0.001:
-			return TranslationServer.translate("Need %s.") % (TranslationServer.translate("%s more %s") % [Currencies.missing_text(cid, need), Currencies.display_name(cid).to_lower()])
-	return ""
+	return Currencies.need_text(price)
 
 
-## [v3clear] "Need 40 more cubes. Pick up trash to earn them." for a price you can't pay yet.
+## The full shortage plus one practical way to earn the first missing item.
 static func short_text(price: Dictionary) -> String:
 	var miss: PackedStringArray = []
 	var how: String = ""
+	var cost := Currencies.fold(price)
 	for cid: String in Currencies.IDS:
-		var need: float = float(Currencies.fold(price).get(cid, 0.0))
-		var have: float = GameState.get_currency(cid).to_float()
-		if need > have + 0.001:
-			miss.append(TranslationServer.translate("%s more %s") % [Currencies.missing_text(cid, need), Currencies.display_name(cid).to_lower()])
+		var need: float = float(cost.get(cid, 0.0))
+		var left := Currencies.missing(cid, need)
+		if left > 0.0:
+			miss.append(Currencies.amount_text(cid, left))
 			if how == "":
-				how = TranslationServer.translate("Pick up trash to earn them.") if cid == "cubes" else TranslationServer.translate("Dig up parts, or find them in trash.")
+				how = TranslationServer.translate("Pick up trash to earn more.") if cid == "cubes" else TranslationServer.translate("Dig up parts, or find them in trash.")
 	if miss.is_empty():
 		return ""
-	return TranslationServer.translate("Need %s. %s") % [", ".join(miss), how]  # [v5text] no English "and"
+	return TranslationServer.translate("You still need %s. %s") % [", ".join(miss), how]
 
 
 ## [v3clear] The id of the workbench row the objective card's current step asks for ("" for none).

@@ -27,6 +27,13 @@ var image: Image
 var texture: ImageTexture
 var _dirty: bool = false
 var _dirty_count: int = 0
+var _saved_junk := OrbitSave.PackedField.new()
+var _saved_state := OrbitSave.PackedField.new()
+var _saved_level := OrbitSave.PackedField.new()
+var _saved_flags := OrbitSave.PackedField.new()
+## Changes only when land can enter or leave the survey, cross its cleanup
+## threshold or be replaced in bulk. Independent of texture uploads.
+var survey_revision := 0
 
 signal cell_changed(cell: int)
 signal green_changed(cell: int)  # [v6life] only the far shell and the verdure layer listen
@@ -59,6 +66,7 @@ static func from_planet(p: PlanetData) -> SphereCells:
 
 
 func refresh_all() -> void:
+	survey_revision += 1
 	_write_all()  # [orbE]
 	texture.update(image)
 	_dirty = false
@@ -85,14 +93,20 @@ func _write(i: int) -> void:
 
 
 func set_junk(i: int, left: float) -> void:
+	var before := _survey_class(i)
 	junk[i] = clampf(left, 0.0, 1.0)
 	if junk[i] <= 0.0 and state[i] == 0:
 		state[i] = 1  # JUNK -> CLEAN
+	if _survey_class(i) != before:
+		survey_revision += 1
 	_touch(i)
 
 
 func set_state(i: int, st: int) -> void:
+	var before := _survey_class(i)
 	state[i] = st
+	if _survey_class(i) != before:
+		survey_revision += 1
 	_touch(i)
 
 
@@ -114,7 +128,10 @@ func set_green(i: int, g: int) -> void:
 
 
 func set_flag(i: int, f: int, on: bool = true) -> void:
+	var before := _survey_class(i)
 	flags[i] = (flags[i] | f) if on else (flags[i] & ~f)
+	if _survey_class(i) != before:
+		survey_revision += 1
 	_touch(i)
 
 
@@ -124,7 +141,9 @@ func has_flag(i: int, f: int) -> bool:
 
 ## [v2feel] THE "this cell is clean" rule (owner item 36): 95% cleared counts as clean and the
 ## rest sweeps away. Lumi, robots, saves and loads all test junk left against this.
-const CLEAN_LEFT: float = 0.05
+## Exact float32 representation of 0.05. Comparing the packed junk fraction
+## to the double literal would leave a cell at exactly 95% marked dirty.
+const CLEAN_LEFT: float = 0.05000000074505806
 
 
 static func clean_left(left: float) -> bool:
@@ -133,6 +152,12 @@ static func clean_left(left: float) -> bool:
 
 func is_dirty(i: int) -> bool:
 	return state[i] == 0 and junk[i] > CLEAN_LEFT
+
+
+func _survey_class(i: int) -> int:
+	if state[i] == 5 or flags[i] & F_HUB:
+		return -1
+	return 0 if is_dirty(i) else 1
 
 
 func _touch(i: int) -> void:
@@ -165,8 +190,8 @@ func clean_fraction() -> float:
 
 
 func to_dict() -> Dictionary:
-	return {"n": n, "junk": Marshalls.raw_to_base64(junk.to_byte_array()), "state": Marshalls.raw_to_base64(state),
-		"level": Marshalls.raw_to_base64(level), "flags": Marshalls.raw_to_base64(flags)}
+	return {"n": n, "junk": _saved_junk.encode(junk.to_byte_array()), "state": _saved_state.encode(state),
+		"level": _saved_level.encode(level), "flags": _saved_flags.encode(flags)}
 
 
 func apply_dict(d: Dictionary) -> bool:

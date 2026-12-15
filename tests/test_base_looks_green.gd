@@ -59,6 +59,38 @@ func test_garden_row_opens_blocks_into_gardens() -> void:
 	assert_gt(float(st.get("trees", 0)), 6.0, "fruit trees")
 
 
+func test_orchard_sprays_share_one_atlas_and_preserve_the_next_tree() -> void:
+	const Garden := preload("res://planet/sites/character/green_kit.gd")
+	var wood := KitMesh.Builder.new(53)
+	var green := KitMesh.Builder.new(54)
+	var bloom := KitMesh.Builder.new(55)
+	var bare := KitMesh.Builder.new(53)
+	var draws := RandomNumberGenerator.new()
+	draws.seed = 54
+	for k: int in 2:
+		var t := Garden.x(Vector3(k * 6, 0, 0))
+		Garden.fruit_tree(wood, green, bloom, t, 1.2)
+		Garden.fruit_tree(bare, null, null, t, 1.2)
+		# Old canopy: three radii in the wood builder, four turns and four
+		# material seeds in the green builder. Fruit took nine xyz offsets.
+		for i: int in 3 + 9 * 3:
+			bare.rng.randf()
+		for i: int in 8:
+			draws.randf()
+		assert_eq(wood.rng.state, bare.rng.state)
+		assert_eq(green.rng.state, draws.state)
+	assert_eq(green.surface_count(), 1)
+	assert_lte(green.tri_count(), 2 * 360, "within the four original bushes per tree")
+	assert_false(wood.surf.has("foliage"))
+	assert_gt(bloom.tri_count(), 0)
+	var mi := MeshInstance3D.new()
+	autofree(mi)
+	mi.mesh = green.commit()
+	Garden.apply(mi, "restored", true)
+	assert_eq(mi.get_surface_override_material(0), FloraKit.material_near_fade())
+	assert_gt(mi.mesh.get_aabb().position.y, 2.0, "the lowest foliage clears the path")
+
+
 func test_state_changes_plants() -> void:
 	var vs: VerdanceSite = await _site(9, 1)
 	var c: BaseCharacter = vs.character

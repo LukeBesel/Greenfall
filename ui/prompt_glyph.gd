@@ -302,15 +302,16 @@ static func draw_badge(ci: CanvasItem, rect: Rect2, spec: Dictionary, tint: Colo
 				var tip: Vector2 = c + dir * (rr - 1.0)
 				var side := Vector2(-dir.y, dir.x) * 2.5
 				ci.draw_colored_polygon(PackedVector2Array([tip, tip - dir * 3.5 + side, tip - dir * 3.5 - side]), ink)
-	if hold:  # a long press: a faint track, filled in amber as it is held
+	if hold:  # Keep the long press distinct even on the icons-only key strip.
+		var track := Color(AMBER, 0.55 * a)
 		if round_shape:
 			var tr_r: float = h * 0.5 + 1.5
-			ci.draw_arc(c, tr_r, 0.0, TAU, 48, Color(tint, 0.22 * a), 1.5, true)
+			ci.draw_arc(c, tr_r, 0.0, TAU, 48, track, 1.5, true)
 			if progress > 0.0:
 				ci.draw_arc(c, tr_r, -PI * 0.5, -PI * 0.5 + TAU * progress, maxi(4, int(48 * progress)), AMBER, 2.0, true)
 		else:
 			var y2: float = rect.end.y + 2.5
-			ci.draw_line(Vector2(rect.position.x + 2.0, y2), Vector2(rect.end.x - 2.0, y2), Color(tint, 0.22 * a), 2.0)
+			ci.draw_line(Vector2(rect.position.x + 2.0, y2), Vector2(rect.end.x - 2.0, y2), track, 2.0)
 			if progress > 0.0:
 				ci.draw_line(Vector2(rect.position.x + 2.0, y2), Vector2(lerpf(rect.position.x + 2.0, rect.end.x - 2.0, progress), y2), AMBER, 2.0)
 	elif progress > 0.0 and round_shape:

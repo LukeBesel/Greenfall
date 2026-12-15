@@ -57,6 +57,8 @@ var _float: Node3D
 var _head: Node3D
 var _face_mat: ShaderMaterial
 var _ring_mat: StandardMaterial3D
+var _plume: MeshInstance3D
+var _plume_mat: ShaderMaterial
 var _arm_l: Node3D
 var _arm_r: Node3D
 var _claws: Array[Node3D] = []
@@ -72,8 +74,13 @@ var _icon: Label3D
 var _icon_color := Color.WHITE
 ## Pickup feedback: hopper pop (fill bar + chest icon) and a quick eye flash.
 var _hopper_pulse: float = 0.0
+var _pickup_glow: float = 0.0
 var _eye_flash: float = 0.0
 var _hatch: Node3D
+var _hatch_screen: ShaderMaterial
+var _vent: ShaderMaterial
+var _hatch_open := 0.0
+var _fill_band := Vector2(0.9, 1.0)
 
 var _t: float = 0.0
 var _scoop_t: float = 0.0
@@ -89,6 +96,8 @@ var _look := Vector2.ZERO
 var _look_target := Vector2.ZERO
 var _head_yaw: float = 0.0
 var _head_yaw_target: float = 0.0
+var _focus_pitch: float = 0.0
+var _drive: float = 0.0
 var _blink_timer: float = 2.5
 var _blink: float = 0.0
 ## Blink phase time (s): < 0 idle (or the gap before a double blink), 0..BLINK_LEN blinking.
@@ -118,7 +127,7 @@ const ACC_FIT := {
 const SLOT_DEFAULTS := {"head": "head", "visor": "visor", "ears": "ears", "finger": "finger", "finger_tip": "finger_tip"}
 ## Per-part colours a variant may override (defaults are Aurora's, sampled from the concept).
 const COLOR_DEFAULTS := {"dark": Color(0.114, 0.125, 0.141), "fin": Color(0.12, 0.3, 0.35), "claw": Color(0.6, 0.58, 0.555), "cable": Color(0.06, 0.062, 0.068)}
-const ARM_REST := Vector3(-0.15, -0.6, 0.3)  # [a1] hanging at his sides, a little out (the sheet's front view)
+const ARM_REST := Vector3(-0.15, -0.6, 0.38)  # [a1] hanging at his sides, a little out (the sheet's front view)
 ## [hero v2] The concept's arms and claws are chunkier than the modelled ones: scale the whole arm
 ## from the shoulder socket, and the claws again on top (fingers spread a little wider).
 const ARM_SCALE := 0.9
@@ -140,6 +149,12 @@ var air: bool = false
 ## [v6feel] Carrying bales: both arms up under the load (set by Patch).
 var carrying: bool = false
 var _carry: float = 0.0
+var _catch_load: float = 0.0
+var _unload_age := 1.0
+var _unload_weight := 0.0
+var _unload := 0.0
+var _thrust: float = 0.0
+var _motor: SphereMotor
 ## Holding up the survey hologram (right claw raised, palm up).
 var holding: bool = false
 var _hold: float = 0.0
@@ -168,6 +183,7 @@ func _ready() -> void:
 	if not VARIANTS.has(variant):
 		variant = "aurora"
 	_build()
+	EventBus.ui_modal_changed.connect(_refresh_press_mode)
 	if DevHooks.has("beam-demo"):
 		beam_at(Vector3(0.45, 0.25, -0.9))
 
@@ -348,8 +364,13 @@ func _build() -> void:
 	_paint_mats.clear()
 	_ring_mat = _lamp(glow, RING_E)
 	var screen := Mats.glass(Color(0.02, 0.03, 0.04, 1.0), 0.08)
+	_hatch_screen = ShaderMaterial.new()
+	_hatch_screen.shader = preload("res://player/lumi_hatch.gdshader")
 	var cover: float = float(v.get("coverage", 0.9))
 	var lamp_c: Color = v.get("lamp", accent_c)
+	_vent = ShaderMaterial.new()
+	_vent.shader = preload("res://player/lumi_vent.gdshader")
+	_vent.set_shader_parameter("lamp", lamp_c)
 	_mats = {
 		# [a1] Satin, not glazed: a thin worn lacquer (0.3) over paint with a soft highlight (the
 		# concept's shell has broad dull highlights; the old 0.75 coat read as porcelain).
@@ -370,7 +391,7 @@ func _build() -> void:
 		"plate": _paint(shell_color(v["paint"] as Color).lightened(0.05), 17.0, cover, 0.2, 0.38, 0.25),
 		"fin": _paint(_col(v, "fin"), 19.0, 0.97, 0.9, 0.28),  # concept: dark teal-grey stalk
 		"claw": _paint(_col(v, "claw"), 23.0, 0.85, 0.3, 0.34),  # [hero v2] light worn-grey finger armour (concept)
-		"paddle": _paint(v.get("paddle", accent_c), 29.0, 0.97, 0.1, 0.3, 0.6),
+		"paddle": _paint(v.get("paddle", accent_c), 29.0, 0.97, 0.1, 0.41, 0.32),
 		"paddle_edge": _lamp((v.get("paddle", accent_c) as Color).lightened(0.1), 0.9),
 		"latch": _lamp(accent_c, 1.0),  # saturated orange (sampled #F16B03)
 		"cable": _paint(_col(v, "cable"), 31.0, 1.0, 0.0, 0.55),
@@ -380,9 +401,29 @@ func _build() -> void:
 		"moss": _moss_mat(),
 		"wing": _wing_mat(glow),
 		"screen": screen,
+		"hatch_screen": _hatch_screen,
+		"vent": _vent,
 		"thruster": _ring_mat,
 		"thruster_core": _lamp(glow.lightened(0.1), 1.35),  # the lit lower disc is the brightest thing on him (concept)
 	}
+	# Keep the crown pale against the street. The atlas puts the heaviest wear on seams and the
+	# lower rim. Leave the shader's dragged scuffs and warm primer there, with fewer isolated flecks
+	# that would sparkle as the helmet turns at play distance. The Locker still owns the actual paint.
+	var shell: ShaderMaterial = _mats["paint"]
+	shell.set_shader_parameter("stain", 0.27)
+	shell.set_shader_parameter("dust", 0.28)
+	shell.set_shader_parameter("specks", 0.54)
+	shell.set_shader_parameter("edge_wear", 0.78)
+	shell.set_shader_parameter("tex_scale", 1.96)
+	shell.set_shader_parameter("rim_strength", 0.18)
+	shell.set_shader_parameter("clearcoat", 0.38)
+	# Thin polished lips on the ear drums, wrist joints and lower cowling catch the sky as he banks.
+	for key: String in ["side", "dark", "trim"]:
+		var housing: ShaderMaterial = _mats[key]
+		housing.set_shader_parameter("rim_strength", 0.21)
+		housing.set_shader_parameter("clearcoat", 0.18)
+		housing.set_shader_parameter("metallic_bare", 0.54)
+		housing.set_shader_parameter("specks", 0.5)
 	# [a1] The orange band and vents are painted steel that gets knocked: chipped along every edge
 	# (review 2, A1.1: "a flat untextured strip").
 	(_mats["accent"] as ShaderMaterial).set_shader_parameter("edge_wear", 1.0)
@@ -393,7 +434,7 @@ func _build() -> void:
 	(_mats["paddle"] as ShaderMaterial).set_shader_parameter("specks", 0.35)
 	(_mats["paddle"] as ShaderMaterial).set_shader_parameter("dust", 0.0)
 	_face_mat = ShaderMaterial.new()
-	_face_mat.shader = preload("res://art/shaders/bot_face.gdshader")
+	_face_mat.shader = preload("res://player/lumi_visor.gdshader")
 	_face_mat.set_shader_parameter("eye_color", glow)
 	for m: ShaderMaterial in _paint_mats:
 		m.set_shader_parameter("grime", float(v.get("grime", 0.6)))
@@ -416,7 +457,7 @@ func _build() -> void:
 	# a thin stroke, the two centres 0.36 of the head's width apart.
 	_face_mat.set_shader_parameter("half_width", 0.3)
 	_face_mat.set_shader_parameter("half_height", 0.19)
-	_face_mat.set_shader_parameter("eye_radius", 0.53)
+	_face_mat.set_shader_parameter("eye_radius", 0.55)
 	_face_mat.set_shader_parameter("ring_inner", 0.7)
 	_face_mat.set_shader_parameter("eye_spacing", 0.71)
 	_face_mat.set_shader_parameter("eye_shape", maxi(EYE_SHAPES.find(str(v.get("eyes", "crescent"))), 0))
@@ -430,6 +471,7 @@ func _build() -> void:
 	# screen with orange lights, cyan collar strip) on a dark hover bowl with a thruster ring.
 	_part(_float, "body")
 	_part(_float, "thruster")
+	_make_plume(glow)
 	var hover_light := OmniLight3D.new()
 	hover_light.light_color = glow
 	# [a1] The one light he carries for the ground (art direction 5 "Night": the start town is dark
@@ -443,6 +485,8 @@ func _build() -> void:
 	hover_light.shadow_enabled = false
 	hover_light.light_cull_mask = 0xFFFFF & ~(1 << 18)  # [fauna2] not on animals (FaunaRig.LAYER): no cyan cats
 	_float.add_child(hover_light)
+	_idl_hover = hover_light
+	_idl_hover_e = hover_light.light_energy
 	# [a1] He carries ONE light, the hover lamp above (perf track's light budget: on Low and on the
 	# Compatibility fallback a mesh is lit by at most 8 omnis, and the yard has its own). The two
 	# helper lights that lit only his own meshes are gone: the paint's rim and the scene's light
@@ -474,7 +518,8 @@ func _build() -> void:
 	_hatch = Node3D.new()
 	_hatch.position = _pivot("hatch")
 	_float.add_child(_hatch)
-	_part(_hatch, "hatch")
+	_part(_hatch, "hatch", Vector3.ZERO, {"screen": "hatch_screen"})
+	open_hatch(_hatch_open)
 
 	# --- Arms with three-finger claws.
 	_arm_l = _build_arm(-1.0)
@@ -484,8 +529,11 @@ func _build() -> void:
 	# curved antenna with an orange fin.
 	_head = Node3D.new()
 	_head.position = _pivot("head")
+	# Keep the turnaround's wide helmet, even foreshortened from above.
+	# Ears, visor, fin and add-ons follow this pivot together.
+	_head.scale = Vector3(1.078, 0.985, 1.0)
 	_float.add_child(_head)
-	_part(_head, _slot(v, "head"))
+	_part(_head, _slot(v, "head"), Vector3.ZERO, {"lamp_accent": "vent"})
 	_part(_head, _slot(v, "ears"), _pivot(_slot(v, "ears")) - _pivot("head"), SIDE_REMAP)
 	_part(_head, _slot(v, "visor"), _pivot(_slot(v, "visor")) - _pivot("head"))
 	_make_anchors()
@@ -514,6 +562,7 @@ func _build() -> void:
 	_beam.visible = false
 	add_child(_beam)
 	LumiStyle.after_build(self)  # [style] eyes, side modules, hover ring, extra add-ons, laser colour
+	_sync_fill()
 
 
 # --- Design add-ons -----------------------------------------------------------------------------
@@ -561,6 +610,8 @@ func _build_accessories(v: Dictionary) -> void:
 				var hp: MeshInstance3D = _part(hp_parent, a, _pivot(a) - head_p + acc_fit(a) + hp_off)
 				hp.scale = (ACC_FIT.get(a, {}) as Dictionary).get("scale", Vector3.ONE)
 				if a == "antenna":
+					# The amber paddle needs a broad edge when viewed end-on.
+					hp.scale.x *= 1.28
 					_antenna = hp
 					_antenna_rest = hp.transform
 				if a == "acc_pixel":
@@ -795,33 +846,45 @@ var _air_arm_v: float = 0.0
 
 
 func _weight(delta: float) -> void:
-	var dt: float = minf(delta, 0.05)
-	_bob_v += (-190.0 * _bob - 11.0 * _bob_v) * dt
-	_bob = clampf(_bob + _bob_v * dt, -0.07, 0.05)
-	_nod_v += ((-_lean.x * 0.8 - _bob * 2.5 - _nod) * 70.0 - _nod_v * 8.0) * dt
-	_nod = clampf(_nod + _nod_v * dt, -0.3, 0.3)
-	_arm_v += ((minf(_speed_ratio, 1.6) * 0.5 - _arm_lag) * 55.0 - _arm_v * 5.5) * dt
-	_arm_lag = clampf(_arm_lag + _arm_v * dt, -0.5, 0.8)
 	if is_inside_tree():
 		var f: Vector3 = -global_basis.z
 		var up: Vector3 = global_basis.y.normalized()
 		var gp: Vector3 = global_position
-		if _pos_prev != Vector3.ZERO and delta > 0.0001:
-			_vy = lerpf(_vy, clampf((gp - _pos_prev).dot(up) / delta, -12.0, 12.0), clampf(delta * 20.0, 0.0, 1.0))
+		# Physics can advance zero or several ticks per frame. Use its radial
+		# speed on a globe, with a displacement fallback for films and flat ground.
+		var rise := 0.0
+		if _motor:
+			rise = _motor.vv
+		elif _pos_prev != Vector3.ZERO and delta > 0.0001 and gp.distance_squared_to(_pos_prev) < 4.0:
+			rise = (gp - _pos_prev).dot(up) / delta
+		_vy = lerpf(_vy, clampf(rise, -12.0, 12.0), 1.0 - exp(-delta * 20.0))
 		_pos_prev = gp
 		var rate: float = 0.0
 		if _fwd_prev != Vector3.ZERO and delta > 0.0001:
 			rate = clampf(_fwd_prev.signed_angle_to(f, up) / delta, -6.0, 6.0)
 		_fwd_prev = f
 		_turn = lerpf(_turn, rate, clampf(delta * 7.0, 0.0, 1.0))
-	var arm_to: float = clampf(-_vy * 0.16, -0.7, 1.0) if air else 0.0
-	_air_arm_v += ((arm_to - _air_arm) * 160.0 - _air_arm_v * 14.0) * dt
-	_air_arm = clampf(_air_arm + _air_arm_v * dt, -1.0, 1.2)
-	# The fin: pushed back by speed and by every upward shove, forward by a drop; lightly damped.
-	var fin_to := Vector2(clampf(minf(_speed_ratio, 1.6) * 0.14 + _vy * 0.05 - _bob_v * 0.35 - _lean_v.x * 0.08, -0.3, 0.38), clampf(-_turn * 0.05 - _lean_v.y * 0.08, -0.3, 0.3))
-	_fin_v += ((fin_to - _fin) * 420.0 - _fin_v * 7.5) * dt
-	_fin += _fin_v * dt
-	_fin = Vector2(clampf(_fin.x, -0.4, 0.5), clampf(_fin.y, -0.4, 0.4))  # the mount turns with it: small angles only
+	var arm_to: float = clampf(-_vy * 0.16, -0.7, 1.0) if air and not Settings.reduced_motion else 0.0
+	# Run the heavy body, then the lighter joints, on the same small time step.
+	# A 30 Hz landing used to damp nearly the entire impulse on the first frame.
+	var elapsed := minf(delta, 0.075)
+	var steps := maxi(1, ceili(elapsed * 120.0 - 0.0001))
+	var dt := elapsed / steps
+	for i: int in steps:
+		_bob_v += (-190.0 * _bob - 11.0 * _bob_v) * dt
+		_bob = clampf(_bob + _bob_v * dt, -0.07, 0.05)
+		_nod_v += ((-_lean.x * 0.8 - _bob * 2.5 - _nod) * 70.0 - _nod_v * 8.0) * dt
+		_nod = clampf(_nod + _nod_v * dt, -0.3, 0.3)
+		_arm_v += ((minf(_speed_ratio, 1.6) * 0.5 - _arm_lag) * 55.0 - _arm_v * 5.5) * dt
+		_arm_lag = clampf(_arm_lag + _arm_v * dt, -0.5, 0.8)
+		_air_arm_v += ((arm_to - _air_arm) * 160.0 - _air_arm_v * 14.0) * dt
+		_air_arm = clampf(_air_arm + _air_arm_v * dt, -1.0, 1.2)
+		var fin_to := Vector2(clampf(minf(_speed_ratio, 1.6) * 0.14 + _vy * 0.05 - _bob_v * 0.35 - _lean_v.x * 0.08, -0.3, 0.38), clampf(-_turn * 0.05 - _lean_v.y * 0.08, -0.3, 0.3))
+		if Settings.reduced_motion:
+			fin_to *= 0.3
+		_fin_v += ((fin_to - _fin) * 420.0 - _fin_v * 10.5) * dt
+		_fin += _fin_v * dt
+		_fin = _fin.clamp(Vector2(-0.4, -0.4), Vector2(0.5, 0.4))
 	if _fin_pivot and is_instance_valid(_fin_pivot):
 		_fin_pivot.rotation = Vector3(_fin.x, 0.0, _fin.y)
 	# Idle: a look to one side every few seconds (never while he looks at something).
@@ -838,50 +901,94 @@ func _process(delta: float) -> void:
 	_t += delta
 	_weight(delta)
 	# Hover bob (smaller under way) on the body spring, and ring pulse.
-	_float.position.y = 0.04 + sin(_t * 2.4) * lerpf(0.022, 0.01, clampf(_speed_ratio, 0.0, 1.0)) + _bob - _dip - _crouch_amt * 0.05
+	var calm := Settings.reduced_motion or sleeping
+	var lift_wave := 0.0 if calm else sin(_t * 2.4) * lerpf(0.022, 0.01, clampf(_speed_ratio, 0.0, 1.0))
+	_float.position.y = 0.04 + lift_wave + _bob - _dip - _crouch_amt * 0.05
 	_dip = maxf(0.0, _dip - delta * 0.4)
-	_ring_mat.emission_energy_multiplier = (RING_E + sin(_t * 9.0) * 0.12) * core_glow + _flash * 2.0
-	if _mats.has("glow"):
-		(_mats["glow"] as StandardMaterial3D).emission_energy_multiplier = GLOW_E * core_glow
-	if _mats.has("glow_soft"):
-		(_mats["glow_soft"] as StandardMaterial3D).emission_energy_multiplier = GLOW_SOFT_E * core_glow
+	_catch_load = 0.0 if calm else _catch_load * exp(-delta * 7.5)
+	_unload_age = 1.0 if calm else minf(1.0, _unload_age + delta)
+	_unload = _unload_weight * smoothstep(0.0, 0.09, _unload_age) * (1.0 - smoothstep(0.09, 0.42, _unload_age))
+	_thrust = 0.0 if calm else maxf(_catch_load, _thrust * exp(-delta * 7.0))
+	# The rim stays saturated. The recessed emitter and its reflection take the extra power.
+	var drive: float = 0.0 if Settings.reduced_motion or sleeping else _drive
+	var ripple: float = 0.0 if Settings.reduced_motion else sin(_t * 2.4 + PI * 0.5) * 0.08
+	_ring_mat.emission_energy_multiplier = (RING_E + ripple + drive * 0.18 + _thrust * 0.36) * core_glow + _flash * 2.0
 	_flash = maxf(0.0, _flash - delta * 2.0)
 	# Arms: rest, the scoop's reach / grab / pull, carrying, the map, petting, a hop ([scoop] _update_arms).
 	var pet_e: float = _update_arms(delta)
 	_update_ground(delta)
+	(_mats["thruster_core"] as StandardMaterial3D).emission_energy_multiplier = (1.35 + 0.48 * drive + 0.4 * _pickup_glow + 0.8 * _thrust) * core_glow
+	(_mats["glow"] as StandardMaterial3D).emission_energy_multiplier = (GLOW_E + 0.55 * _pickup_glow) * core_glow
+	(_mats["glow_soft"] as StandardMaterial3D).emission_energy_multiplier = (GLOW_SOFT_E + 0.32 * _pickup_glow) * core_glow
+	var power := core_glow * (1.0 - _sleep_amt)
+	var flash_load := maxf(_pickup_glow, _unload * 0.7)
+	_hatch_screen.set_shader_parameter("pulse", flash_load)
+	_hatch_screen.set_shader_parameter("power", power)
+	_vent.set_shader_parameter("action", Vector4(flash_load, 0.0 if calm else _press, 0.0 if calm else _hatch_open, power))
 	_update_beam(delta)
 	_update_hopper(delta)
 	_update_accessories(delta)
 	# [v11jump] The hop: a short crouch, a stretch while he is in the air, a squash and one soft
 	# rebound on landing (a damped spring; about 0.3 s to rest).
 	_crouch_t = maxf(0.0, _crouch_t - delta)
-	_sq_to = -0.5 if _crouch_t > 0.0 else (0.55 if air else 0.0)
+	var flight := clampf(_vy / 7.0, -1.0, 1.0) if air and not calm else 0.0
+	_sq_to = -0.5 if _crouch_t > 0.0 else (0.28 + 0.36 * absf(flight) if air and not calm else 0.0)
 	# [lumi-motion] A held crouch (crouch(k), e.g. boarding): eased in, let go when the caller stops asking.
 	_crouch_age += delta
 	_crouch_amt = move_toward(_crouch_amt, _crouch_want if _crouch_age < 0.15 else 0.0, delta * 4.0)
 	if _crouch_amt > 0.0 and not air:
 		_sq_to = minf(_sq_to, -0.75 * _crouch_amt)
-	var sdt: float = minf(delta, 1.0 / 30.0)
-	_sq_v += ((_sq_to - _sq) * 520.0 - _sq_v * 26.0) * sdt
-	_sq = clampf(_sq + _sq_v * sdt, -1.2, 1.2)
+	var elapsed := minf(delta, 0.075)
+	var steps := maxi(1, ceili(elapsed * 120.0 - 0.0001))
+	var sdt := elapsed / steps
+	for i: int in steps:
+		_sq_v += ((_sq_to - _sq) * 520.0 - _sq_v * 26.0) * sdt
+		_sq = clampf(_sq + _sq_v * sdt, -1.2, 1.2)
 	var sq_y: float = 1.0 + _sq * 0.16
 	var sq_xz: float = 1.0 / sqrt(maxf(sq_y, 0.5))
 	# Press: the body compresses slightly while baling.
 	var sq_s: float = clampf(_bob * 1.5, -0.09, 0.07)  # [art2] squash on the way down, stretch on the rebound
 	# [main] The hop's squash and stretch (sq_xz, sq_y) and the art session's body spring together.
 	_root.scale = Vector3((1.0 + _press * 0.04 - sq_s * 0.5) * sq_xz, (1.0 - _press * 0.06 + sq_s) * sq_y, (1.0 + _press * 0.04 - sq_s * 0.5) * sq_xz)
-	if _shudder > 0.0:
-		_shudder -= delta
-		_root.position = Vector3(randf_range(-1, 1), 0, randf_range(-1, 1)) * 0.01
+	if _shudder > 0.0 and not calm:
+		_shudder = maxf(0.0, _shudder - delta)
+		_root.position = Vector3(sin(_t * 55.0), 0, sin(_t * 41.0)) * (0.008 * smoothstep(0.0, 0.08, _shudder))
 	else:
+		_shudder = 0.0
 		_root.position = Vector3.ZERO
-	_float.rotation = Vector3(_lean.x - _crouch_amt * 0.1 - clampf(_vy * 0.022, -0.12, 0.12) * (1.0 if air else 0.0), 0, _lean.y + clampf(_turn * 0.05 * minf(0.4 + _speed_ratio, 1.4), -0.22, 0.22))  # [art2] banks into a turn; [a1] noses up into a hop, down out of it
-	# Head look and face.
-	_head_yaw = lerp_angle(_head_yaw, _head_yaw_target + _glance, delta * 4.0)
+	# Lumi faces -Z. Positive pitch lifts his nose on takeoff, negative pitch
+	# leads his gaze back down to the landing spot.
+	var bank := clampf(_turn * 0.05 * minf(0.4 + _speed_ratio, 1.4), -0.22, 0.22)
+	_float.rotation = Vector3(_lean.x - _crouch_amt * 0.1 + flight * 0.16, 0, _lean.y + bank * (0.25 if calm else 1.0))
+	# Follow the actual piece with the eyes, then tip the helmet down after it. The tiny lift as the
+	# chest catches it is visible even from behind. Work in Lumi's frame on every side of the globe.
+	var focus: bool = _beam_target != null and not (Settings.reduced_motion or sleeping or holding)
+	var yaw: float = _head_yaw_target + _glance
+	var pitch: float = 0.0
+	var eyes: Vector2 = _look_target
+	if focus:
+		var aim: Vector3 = to_local(_beam_target as Vector3) - lens_point
+		var flat: float = maxf(Vector2(aim.x, aim.z).length(), 0.2)
+		yaw = clampf(atan2(-aim.x, maxf(0.25, -aim.z)) * 0.55, -0.48, 0.48)
+		pitch = clampf(atan2(aim.y, flat) * 0.48, -0.24, 0.14)
+		eyes = Vector2(-yaw * 1.2, pitch * 2.5)
+	elif not calm and carrying and not holding:
+		# Follow the bale's arc before it seats, then glance up through the rebound.
+		var follow := sin(_carry * PI)
+		pitch = 0.19 * follow - 0.08 * _catch_load
+		eyes.y = 0.55 * follow + 0.25 * _catch_load
+	if not calm and not focus and not holding:
+		# Brace for the ram, glance back as the hatch swings out, then
+		# follow a departing bale with a little nod towards the floor.
+		pitch += -0.17 * _press + 0.18 * _hatch_open - 0.16 * _unload
+		yaw += 0.44 * _hatch_open
+		eyes += Vector2(-0.54 * _hatch_open, -0.45 * _press - 0.5 * _unload)
+	_head_yaw = lerp_angle(_head_yaw, yaw, 1.0 - exp(-delta * (8.0 if focus else 4.0)))
+	_focus_pitch = lerpf(_focus_pitch, pitch, 1.0 - exp(-delta * 10.0))
 	_head.rotation.y = _head_yaw + clampf(_turn * 0.085, -0.32, 0.32)  # [art2] the head leads the turn
-	_head.rotation.x = _nod
+	_head.rotation.x = _nod + _focus_pitch + 0.09 * _pickup_glow
 	_head.rotation.z = sin(_t * 0.7) * 0.03 + (0.08 if _happy > 0.8 else 0.0) + pet_e * 0.2  # [fauna2] head tilt while petting
-	_look = _look.lerp(_look_target, minf(1.0, delta * 6.0))  # [v7play] clamped: long frames overshot
+	_look = _look.lerp(eyes, 1.0 - exp(-delta * (16.0 if focus else 6.0)))
 	_happy = lerpf(_happy, _happy_target, minf(1.0, delta * 4.0))  # [v7play]
 	_iris_now = _happy
 	# [hero] Crisp blinks (owner: "closing slowly"): ~70 ms close, a short hold, ~110 ms open, and
@@ -912,27 +1019,37 @@ func _process(delta: float) -> void:
 	# 0.9 (the title) used to rest at 0.75 here, which drew the arc over the disc: "eyes messed up".
 	# The shader shuts the C before the arc opens, so the ~0.17 s move between them is clean too.
 	_face_happy = move_toward(_face_happy, 1.0 if _happy_target >= HAPPY_ARCS_FROM else 0.0, delta * 6.0)
-	_face_mat.set_shader_parameter("happy", maxf(_face_happy, _happy_bias * (1.0 - minf(_eye_flash * 2.0, 1.0))))
+	_face_mat.set_shader_parameter("happy", maxf(_face_happy, _happy_bias))  # pickup flashes brighten an eye without flattening it
 	# [v2feel] Asleep: cleanly shut (0.9 left a squashed sliver); [hero] eased shut / open (sleep_e).
-	_face_mat.set_shader_parameter("blink", maxf(_blink, sleep_e))
+	var effort := 0.0 if calm else 0.42 * _press
+	_face_mat.set_shader_parameter("blink", maxf(effort, maxf(_blink, sleep_e)))
+	var smile := maxf(maxf(_face_happy, _happy_bias), maxf(_unload, _pickup_glow))
+	_face_mat.set_shader_parameter("smile", smile * (1.0 - sleep_e))
 	_eye_flash = maxf(0.0, _eye_flash - delta * 6.0)
 	# [v2feel] Awake eyes stay fully lit on a low core (the intro's wake read as half-closed at 0.9);
 	# the core and ring still show the battery.
 	_face_mat.set_shader_parameter("energy", lerpf(maxf(4.0 * core_glow, EYE_MIN_ENERGY) + _flash * 2.0 + _eye_flash * 3.0, 1.2 * minf(core_glow, 1.0), sleep_e))
 	_apply_idle(delta)  # [idle] idle life on top of the pose above (player/lumi_idle.gd)
+	_clear_street()
 
 
 func set_motion(speed: float, speed_ratio: float, local_accel: Vector2, delta: float) -> void:
+	if get_parent() is Patch:
+		_motor = (get_parent() as Patch).sphere_motor
 	# [v6feel] The run lean stops growing past twice walking speed: a boost leaned him 30 degrees.
 	# [a1] A run tilts him 8 degrees (was under 5: from the play camera he slid along upright).
 	var target := Vector2(clampf(-local_accel.y * 0.02, -0.24, 0.24) - minf(speed_ratio, 2.0) * 0.14, clampf(local_accel.x * 0.014, -0.18, 0.18))
+	if Settings.reduced_motion:
+		target *= 0.35
 	# [art2] On a spring: a little overshoot when he sets off, a rock back when he stops.
 	var dt: float = minf(delta, 0.05)
 	_lean_v += ((target - _lean) * 110.0 - _lean_v * 12.0) * dt
 	_lean += _lean_v * dt
 	_lean = Vector2(clampf(_lean.x, -0.42, 0.34), clampf(_lean.y, -0.28, 0.28))
 	_speed_ratio = speed_ratio
-	_ring_mat.emission_energy_multiplier += speed * 0.1
+	# Physics can run several ticks between rendered frames. Ease toward a bounded request here
+	# and apply it once in _process so the emitter responds identically at low and high frame rates.
+	_drive = lerpf(_drive, clampf(speed / 7.0, 0.0, 1.0), 1.0 - exp(-delta * 7.0))
 
 
 ## Lock the claw's tractor beam onto a world position (null releases it). `big` widens it.
@@ -1001,6 +1118,7 @@ var _ground: Node3D
 var _shade_mat: StandardMaterial3D
 var _pool_mat: StandardMaterial3D
 static var _disc_tex: GradientTexture2D
+static var _pool_tex: GradientTexture2D
 const GROUND_Y := 0.035
 func _make_ground() -> void:
 	if _disc_tex == null:
@@ -1014,6 +1132,14 @@ func _make_ground() -> void:
 		_disc_tex.fill_to = Vector2(1.0, 0.5)
 		_disc_tex.width = 64
 		_disc_tex.height = 64
+		# A tight cyan-white reflection directly beneath the emitter, with a much softer skirt.
+		# Keep the broader contact shadow on its own gradient. Both still use the two existing planes.
+		var pool_gradient := Gradient.new()
+		pool_gradient.offsets = PackedFloat32Array([0.0, 0.09, 0.22, 0.5, 1.0])
+		pool_gradient.colors = PackedColorArray([Color.WHITE, Color(1, 1, 1, 0.84),
+			Color(1, 1, 1, 0.36), Color(1, 1, 1, 0.12), Color(1, 1, 1, 0)])
+		_pool_tex = _disc_tex.duplicate() as GradientTexture2D
+		_pool_tex.gradient = pool_gradient
 	_ground = Node3D.new()
 	_ground.name = "ground"
 	_ground.position = Vector3(0, GROUND_Y, 0)
@@ -1030,7 +1156,7 @@ func _make_ground() -> void:
 	_pool_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	_pool_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	_pool_mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-	_pool_mat.albedo_texture = _disc_tex
+	_pool_mat.albedo_texture = _pool_tex
 	_pool_mat.render_priority = -1
 	for spec: Array in [["shade", _shade_mat, 1.25], ["pool", _pool_mat, 1.9]]:
 		var mi := MeshInstance3D.new()
@@ -1060,16 +1186,22 @@ func _update_ground(delta: float) -> void:
 	if body is CollisionObject3D:
 		q.exclude = [(body as CollisionObject3D).get_rid()]
 	var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(q)
-	var d_to: float = 0.0
-	var n_to := Vector3.UP
-	if not hit.is_empty():
-		d_to = (global_position - (hit["position"] as Vector3)).dot(up)
-		n_to = (global_basis.inverse() * (hit["normal"] as Vector3)).normalized()
-	# a step in the floor is taken quickly, never popped
-	_floor_d = lerpf(_floor_d, d_to, clampf(delta * 30.0, 0.0, 1.0))
-	_floor_n = _floor_n.lerp(n_to, clampf(delta * 12.0, 0.0, 1.0)).normalized()
-	_ground.position = Vector3(0, GROUND_Y - _floor_d, 0)
-	if absf(_floor_n.y) < 0.999:
+	var normal := up
+	_floor_d = 0.0
+	if not hit.is_empty() and (hit["normal"] as Vector3).dot(up) > 0.4:
+		_floor_d = (global_position - (hit["position"] as Vector3)).dot(up)
+		normal = hit["normal"]
+	elif _motor:
+		# Some cells use only the analytic surface. Its altitude was sampled at
+		# the start of the physics step, so include that step's radial travel.
+		_floor_d = maxf(0.0, _motor.altitude + _motor.vv * get_physics_process_delta_time())
+		if _motor.ground_normal.dot(up) > 0.4:
+			normal = _motor.ground_normal
+	# Follow the contact point exactly, even in fast descents. Smoothing the
+	# relative height lifts the shadow off the road on takeoff and buries it on landing.
+	_floor_n = (global_basis.inverse() * normal).normalized()
+	_ground.position = Vector3(0, GROUND_Y / maxf(0.5, _floor_n.y) - _floor_d, 0)
+	if _floor_n.distance_squared_to(Vector3.UP) > 0.00000001:
 		_ground.basis = Basis(Quaternion(Vector3.UP, _floor_n))
 	else:
 		_ground.basis = Basis.IDENTITY
@@ -1077,10 +1209,62 @@ func _update_ground(delta: float) -> void:
 	var k: float = 1.0 / (1.0 + maxf(0.0, h - 0.3) * 1.6)
 	var glow: Color = _ring_mat.emission
 	var e: float = clampf(_ring_mat.emission_energy_multiplier / RING_E, 0.4, 2.2) * (0.0 if sleeping else 1.0)
-	_pool_mat.albedo_color = Color(glow.r * 0.3 * e * k, glow.g * 0.3 * e * k, glow.b * 0.3 * e * k, 1.0)
+	# The chest lamp faces away from the play camera. Echo a landing pickup in
+	# the existing pool of light. Ease successive scoops into one sustained glow.
+	var pulse: float = 0.0 if Settings.reduced_motion or sleeping else _hopper_pulse
+	var rate: float = 24.0 if pulse > _pickup_glow else 6.0
+	_pickup_glow = lerpf(_pickup_glow, pulse, 1.0 - exp(-rate * delta))
+	var intensity: float = minf(0.96, (0.6 + 0.38 * _pickup_glow + 0.21 * _thrust) * e) * k
+	_pool_mat.albedo_color = Color(glow.r * intensity, glow.g * intensity, glow.b * intensity, 1.0)
 	_shade_mat.albedo_color.a = 0.5 * k
 	(_ground.get_child(0) as Node3D).scale = Vector3.ONE * 1.25 * (1.0 + maxf(0.0, h - 0.3) * 0.5)
-	(_ground.get_child(1) as Node3D).scale = Vector3.ONE * 1.9 * (1.0 + maxf(0.0, h - 0.3) * 0.8)
+	(_ground.get_child(1) as Node3D).scale = Vector3.ONE * (1.9 + _thrust * 0.5) * (1.0 + maxf(0.0, h - 0.3) * 0.8)
+
+
+## One open, shadowless surface runs down from the recessed emitter.
+## The light itself and the pool on the road are still the existing pair.
+func _make_plume(glow: Color) -> void:
+	var plume := CylinderMesh.new()
+	plume.top_radius = 0.135
+	plume.bottom_radius = 0.056
+	plume.height = 1.0
+	plume.radial_segments = 20
+	plume.rings = 0
+	plume.cap_top = false
+	plume.cap_bottom = false
+	_plume_mat = ShaderMaterial.new()
+	_plume_mat.shader = preload("res://player/lumi_plume.gdshader")
+	_plume_mat.set_shader_parameter("jet", glow)
+	_plume = _mi(_float, plume, _plume_mat, Vector3(0.0, 0.09, 0.0))
+	_plume.name = "Thrust"
+	_plume.scale.y = 0.1
+	_plume.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+## The lower shell and thruster are round in plan. Project their support radii
+## onto the actual street normal after every pose (including crouch and idle).
+## Only lift the art, leaving the player's collision shape and jump untouched.
+func _clear_street() -> void:
+	var xf := _root.transform * _float.transform
+	var n := xf.basis.transposed() * _floor_n
+	var radial := Vector2(n.x, n.z).length()
+	# Dimensions from aurora.glb in the floating body's local space.
+	var underside := minf(0.113 * n.y - 0.171 * radial, 0.143 * n.y - 0.27 * radial)
+	var gap := xf.origin.dot(_floor_n) + _floor_d * _floor_n.y + underside
+	if gap < 0.062:
+		var up := maxf(0.4, _root.transform.basis.y.dot(_floor_n))
+		var lift := minf(0.28, (0.062 - gap) / up)
+		_float.position.y += lift
+		gap += lift * up
+	# Shorten the light against a slope. The cone starts 27 mm above the
+	# emitter's lowest point, so this leaves a little clearance at its tip.
+	_plume.visible = gap > 0.01 and not sleeping and not has_meta("lumi_silhouette")
+	if _plume.visible:
+		var power := clampf(_ring_mat.emission_energy_multiplier / RING_E, 0.0, 1.65)
+		var length := minf((gap + 0.015) / maxf(0.5, n.y), 0.134 + 0.088 * power + 0.059 * _thrust)
+		_plume.scale.y = length
+		_plume.position.y = 0.14 - 0.5 * length
+		_plume_mat.set_shader_parameter("jet", Color(_ring_mat.emission, power))
 
 
 func _make_beacon() -> void:
@@ -1090,11 +1274,12 @@ func _make_beacon() -> void:
 	_head.add_child(b)
 	_anchors["beacon"] = b
 	_beacon_mat = StandardMaterial3D.new()
-	_beacon_mat.albedo_color = Color(0.25, 0.02, 0.02)
+	_beacon_mat.albedo_color = Color(0.55, 0.015, 0.008)
+	_beacon_mat.roughness = 0.24
 	_beacon_mat.emission_enabled = true
 	_beacon_mat.emission = Color(1.0, 0.08, 0.05)
 	_beacon = MeshInstance3D.new()
-	_beacon.mesh = ProcMesh.sphere(0.014, 10, 5)
+	_beacon.mesh = ProcMesh.sphere(0.017, 12, 6)
 	_beacon.material_override = _beacon_mat
 	_beacon.layers = 1 | HERO_LAYER
 	_beacon.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -1111,7 +1296,7 @@ func _make_beacon() -> void:
 func set_beacon(amount: float) -> void:
 	_beacon_amt = amount
 	if _beacon_mat:
-		_beacon_mat.emission_energy_multiplier = 0.15 + amount * 6.0
+		_beacon_mat.emission_energy_multiplier = 0.85 + amount * 5.3  # keep the red lens visible between signals
 		_beacon_light.light_energy = amount * 1.6
 		_beacon_light.visible = amount > 0.02  # [a1] a light only while the detector signals
 
@@ -1449,6 +1634,18 @@ func _update_arms(delta: float) -> float:
 			w_r = 9.0  # back to rest, a little past it, and settle
 			z_r = 0.45
 			z_b = 0.45
+	if (_press > 0.0 or _hatch_open > 0.0) and not (on or holding or carrying or Settings.reduced_motion or sleeping):
+		# Elbows out, claws closed for the squeeze. Spring open at the
+		# shoulders as the bale clears the rear door.
+		var brace := smoothstep(0.0, 1.0, _press) * (1.0 - _hatch_open)
+		var load_pose := Vector4(-0.55, 0.12, 0.71, -0.05)
+		var open_pose := Vector4(0.09, -0.12, 0.96, -0.39)
+		to_r = rest_r.lerp(load_pose, brace).lerp(open_pose, _hatch_open)
+		to_l = rest_l.lerp(load_pose, brace).lerp(open_pose, _hatch_open)
+		cr = lerpf(0.2 - 0.18 * brace, 0.86, _hatch_open)
+		cl = cr
+		w_r = 17.0
+		body_to.x = 0.10 * brace - 0.055 * _hatch_open
 	var r: Array = _spring4(_pose_r, _pose_rv, to_r - rest_r, w_r, z_r, dt)
 	_pose_r = r[0]
 	_pose_rv = r[1]
@@ -1480,12 +1677,23 @@ func _update_arms(delta: float) -> float:
 		var ce: float = _carry * _carry * (3.0 - 2.0 * _carry)
 		var up_r: float = ce * (1.0 - _scoop_amt)
 		var up_l: float = ce * (1.0 - _scoop_amt * 0.7)
-		_arm_r.rotation.x = lerpf(_arm_r.rotation.x, -2.7 + sin(_t * 2.4) * 0.03 + _cw.x, up_r)
-		_arm_l.rotation.x = lerpf(_arm_l.rotation.x, -2.7 + sin(_t * 2.4 + 0.6) * 0.03 + _cw.x, up_l)
-		_arm_r.rotation.z = lerpf(_arm_r.rotation.z, 0.22 + _cw.y, up_r)
-		_arm_l.rotation.z = lerpf(_arm_l.rotation.z, -0.22 + _cw.y, up_l)
-		elbow_r.rotation.x = lerpf(elbow_r.rotation.x, 0.0, up_r)  # straight arms under the load
-		elbow_l.rotation.x = lerpf(elbow_l.rotation.x, 0.0, up_l)
+		# The tray centre is eight centimetres in front of the head.
+		# Swing the palms into its plane, letting the elbows give on impact.
+		var spread := 0.58 + 0.095 * _catch_load
+		_arm_r.rotation.x = lerpf(_arm_r.rotation.x, -2.77 + sin(_t * 2.4) * 0.03 + _cw.x, up_r)
+		_arm_l.rotation.x = lerpf(_arm_l.rotation.x, -2.77 + sin(_t * 2.4 + 0.6) * 0.03 + _cw.x, up_l)
+		_arm_r.rotation.y = lerpf(_arm_r.rotation.y, 0.42, up_r)
+		_arm_l.rotation.y = lerpf(_arm_l.rotation.y, -0.42, up_l)
+		_arm_r.rotation.z = lerpf(_arm_r.rotation.z, spread + _cw.y, up_r)
+		_arm_l.rotation.z = lerpf(_arm_l.rotation.z, -spread + _cw.y, up_l)
+		var brace_elbow := -1.94 + 0.3 * _catch_load
+		elbow_r.rotation.x = lerpf(elbow_r.rotation.x, brace_elbow, up_r)
+		elbow_l.rotation.x = lerpf(elbow_l.rotation.x, brace_elbow, up_l)
+	if _unload > 0.0 and not holding:
+		# Keep the gesture to the sides. A station can be right in front.
+		var spread := _unload * (1.0 - _scoop_amt) * 0.32
+		_arm_r.rotation.z += spread
+		_arm_l.rotation.z -= spread
 	_hold = move_toward(_hold, 1.0 if holding else 0.0, delta * 3.0)
 	if _hold > 0.0:
 		var e: float = _hold * _hold * (3.0 - 2.0 * _hold)
@@ -1513,6 +1721,8 @@ func _update_arms(delta: float) -> float:
 	for f: Node3D in _claws:
 		var dir: Vector2 = f.get_meta("dir")
 		var open: float = _claw_r.x if float(f.get_meta("side", 1.0)) > 0.0 else _claw_l.x
+		open = lerpf(open, 0.42 - 0.29 * _catch_load, _carry * (1.0 - _scoop_amt))
+		open = lerpf(open, 0.95, _unload * (1.0 - _scoop_amt))
 		open = lerpf(open, 0.9, _hold)
 		open = lerpf(open, 0.55 + 0.15 * sin(_t * 5.5), pet_e)
 		f.rotation = Vector3(-dir.y, dir.x, 0) * open * 0.6
@@ -1565,16 +1775,38 @@ func _carry_motion(dt: float) -> void:
 func set_fill(ratio: float, band: Array) -> void:
 	if _fill_bar == null:
 		return
-	_fill_bar.scale.x = clampf(ratio, 0.01, 1.1)
-	_fill_ratio = ratio  # [scoop] a full chest: the arm rests tucked in instead of searching
-	var m: StandardMaterial3D = _fill_bar.material_override
+	# Multiple pieces can land from one pulse. Avoid resending the same
+	# uniforms for each of them, but keep the little bump on impact.
+	var limits := Vector2(float(band[0]), float(band[1]))
+	if ratio != _fill_ratio or limits != _fill_band:
+		_fill_ratio = ratio
+		_fill_band = limits
+		_sync_fill()
 	hopper_pulse(0.3)
-	if ratio > float(band[1]) + 0.0001:
-		m.emission = Color(1.0, 0.3, 0.25)
-	elif ratio >= float(band[0]):
-		m.emission = Color(1.0, 0.8, 0.3)
-	else:
-		m.emission = VARIANTS[variant]["glow"]
+
+
+## Switching Auto Bale at the bench can change the cue without a new pickup.
+func _refresh_press_mode(open: bool) -> void:
+	if not open and _fill_ratio >= _fill_band.x:
+		_sync_fill()
+
+
+## Both sides of the hopper show the same reading. Rebuilding a Locker look keeps the contents.
+func _sync_fill() -> void:
+	_fill_bar.scale.x = clampf(_fill_ratio, 0.01, 1.1)
+	var m: StandardMaterial3D = _fill_bar.material_override
+	var ink := LumiStyle.glow_of_model(self)
+	if _fill_ratio > _fill_band.y + 0.0001:
+		var cap := Economy.stat("capacity")
+		if _fill_ratio * cap > Economy.overfill_limit(cap, _fill_band.y):
+			ink = Color(1.0, 0.3, 0.25)
+	elif _fill_ratio >= _fill_band.x and not Pace.automatic_press():
+		ink = Color(1.0, 0.8, 0.3)
+	m.emission = ink
+	_hatch_screen.set_shader_parameter("gauge_color", m.emission)
+	_hatch_screen.set_shader_parameter("fill", clampf(_fill_ratio, 0.0, 1.0))
+	_vent.set_shader_parameter("gauge_color", m.emission)
+	_vent.set_shader_parameter("fill", clampf(_fill_ratio, 0.0, 1.0))
 
 
 ## [film-weight] The opening film's antenna whip (story/intro.gd, the landing on Verdance): the
@@ -1591,7 +1823,33 @@ func shudder(duration: float = 0.3) -> void:
 
 
 func squash(amount: float) -> void:
+	if Settings.reduced_motion:
+		return
 	_bob_v -= clampf(absf(amount), 0.0, 0.6) * 1.1  # [art2] a push down into the body spring (was a linear dip)
+
+
+## The tray has actually caught the bale. Both arms give under the weight and the
+## hover motor kicks once to compensate. Several catches in a tick share the stroke.
+func bale_seated(size: float) -> void:
+	if Settings.reduced_motion or sleeping:
+		return
+	var heft := smoothstep(0.18, 0.9, size)
+	_catch_load = maxf(_catch_load, lerpf(0.55, 1.0, heft))
+	_bob_v = maxf(-1.25, _bob_v - 0.86 * _catch_load)
+	_nod_v = maxf(-2.1, _nod_v - 1.4 * _catch_load)
+	_cw_v.x = minf(1.7, _cw_v.x + _catch_load)
+	_fin_v.x = maxf(-6.0, _fin_v.x - 3.2 * _catch_load)
+
+
+## A real handoff lightens the hopper or tray. A fast conveyor can take
+## several cubes during a stroke. Only the first starts a recoil.
+func load_released(size: float) -> void:
+	if Settings.reduced_motion or sleeping or _unload_age < 0.42:
+		return
+	_unload_age = 0.0
+	_unload_weight = lerpf(0.6, 1.0, smoothstep(0.18, 0.9, size))
+	_bob_v = minf(0.92, _bob_v + 0.68 * _unload_weight)
+	_fin_v.x = minf(5.0, _fin_v.x + 2.8 * _unload_weight)
 
 
 ## [lumi-motion] A held crouch, k 0..1, that the caller drives every frame (the rockets' boarding): the
@@ -1607,17 +1865,23 @@ func crouch(k: float) -> void:
 
 ## [v11jump] Take-off: a two-frame crouch, the thruster ring flares, then he stretches while `air`.
 func hop(amount: float = 1.0) -> void:
+	air = true
+	if Settings.reduced_motion:
+		return
+	_thrust = clampf(amount, 0.0, 1.0)
 	_crouch_t = 0.07
 	_sq_v -= 10.0 * amount
 	_fin_v.x -= 5.0 * amount   # the fin dips with the crouch, then whips back as he goes up
 	_flash = maxf(_flash, 0.5 * amount)
-	air = true
 
 
 ## [v11jump] Landing (k 0..1 by how hard): squash, then the spring settles him.
 func land(k: float = 1.0) -> void:
 	air = false
 	_crouch_t = 0.0
+	if Settings.reduced_motion:
+		return
+	_thrust = maxf(_thrust, 0.7 * clampf(k, 0.0, 1.0))
 	_sq_v -= lerpf(26.0, 46.0, clampf(k, 0.0, 1.0))
 	_dip = clampf(_dip + 0.03 * k, 0.0, 0.05)
 	# [a1] The landing goes through him: the head dips after the body, the arms drop and swing, the fin whips.
@@ -1689,8 +1953,9 @@ func press(t: float) -> void:
 
 
 func open_hatch(t: float) -> void:
+	_hatch_open = clampf(t, 0.0, 1.0)
 	if _hatch:
-		_hatch.rotation.x = -clampf(t, 0.0, 1.0) * 1.3
+		_hatch.rotation.x = -_hatch_open * 1.3
 
 
 # --- [idle] Idle life ---------------------------------------------------------------------------
@@ -1712,7 +1977,7 @@ var _idl_wake_t: float = -1.0
 var _idl_wake_k: float = 0.0
 var _idl_pool: float = 1.0
 var _idl_pool_c := Color.BLACK
-var _idl_hover: OmniLight3D   # the hover lamp (_build), found on first use
+var _idl_hover: OmniLight3D
 var _idl_hover_e: float = 0.0
 
 
@@ -1866,16 +2131,11 @@ func _apply_idle(delta: float) -> void:
 func _idle_pool(delta: float) -> void:
 	if _pool_mat == null:
 		return
-	if _idl_hover == null or not is_instance_valid(_idl_hover):
-		_idl_hover = null
-		for ch: Node in _float.get_children():
-			if ch is OmniLight3D and (ch as OmniLight3D).light_cull_mask != HERO_LAYER:  # not his key / fill
-				_idl_hover = ch
-				_idl_hover_e = _idl_hover.light_energy
-				break
-	if _idl_hover:
-		var lamp: float = lerpf(1.0, 0.45, _idl_now[Idl.DROWSY] * idle_amount())
-		_idl_hover.light_energy = _idl_hover_e * lamp * lerpf(0.4, 1.0, _idl_pool)
+	# Live hover-colour edits in the Locker recolour the ring without rebuilding the model.
+	if _idl_hover.light_color != _ring_mat.emission:
+		_idl_hover.light_color = _ring_mat.emission
+	var lamp: float = lerpf(1.0, 0.45, _idl_now[Idl.DROWSY] * idle_amount())
+	_idl_hover.light_energy = _idl_hover_e * lamp * lerpf(0.4, 1.0, _idl_pool) * (1.0 + 0.22 * _thrust)
 	var c: Color = _pool_mat.albedo_color
 	if sleeping:
 		if idle_amount() <= 0.0 and _idl_pool >= 1.0:

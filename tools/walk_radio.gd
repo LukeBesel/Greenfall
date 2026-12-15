@@ -70,7 +70,7 @@ static func run_dev(p_so: SliceOrbit) -> void:
 		EventBus.hex_cleaned.emit(hid, WalkHome.w.field.hex_center(hid), BigNum.new(0.0))
 		await tree.create_timer(2.0).timeout
 		_check(Tunes.first_cd_found() and Tunes.now_playing() == song, "its hex comes clean with Lumi %.0f m away: the CD flies to him and Sunbaked plays ('%s')" % [far, Tunes.now_playing()])
-		_check(cdf0.get_node_or_null("FirstCdCard") != null and "Glim" in cdf0.first_card_text, "and the card shows")
+		_check(cdf0.get_node_or_null("FirstCdCard") != null and "Juno" in cdf0.first_card_text, "and the card shows")
 		_check(not (await _disc(1)).is_finite() and not CdFinds.pending().keys().any(func(k: Variant) -> bool: return str(k).begins_with(CdFinds.FIRST_KEY)), "no CD is left behind")
 		return _done()
 
@@ -134,8 +134,8 @@ static func run_dev(p_so: SliceOrbit) -> void:
 	var cdf: Node = WalkHome.w.find_child("CdFinds", true, false)
 	var said: String = str(cdf.get("first_card_text"))
 	var card: Node = cdf.get_node_or_null("FirstCdCard")
-	_check(card != null and said != "" and key in said and TranslationServer.translate(Tunes.title(song)) in said and "Glim" in said,
-		"a card with a CD picture names the song, the radio key %s and Glim: \"%s\"" % [key, said])
+	_check(card != null and said != "" and key in said and TranslationServer.translate(Tunes.title(song)) in said and "Juno" in said,
+		"a card with a CD picture names the song, the radio key %s and Juno: \"%s\"" % [key, said])
 	_check(not (await _disc(1)).is_finite(), "the CD is gone from the ground")
 
 	# 4. The radio: stop, play again.

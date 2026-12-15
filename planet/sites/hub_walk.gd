@@ -6,10 +6,10 @@ extends RefCounted
 ##   town     the town built with the landmark the data names (StreetDressing.landmark_info kind)
 ##   reach    the landmark's foot can be reached on foot (TargetReach.reach, colliders loaded)
 ##   asleep   the card shows the hub's first step, and the landmark's prompt says it is asleep
-##   prompt   with the chain done (hexes cleaned by data, outposts counted) and the price given,
+##   prompt   with the chain done (hexes, machines, crew, outposts) and the price given,
 ##            Lumi standing on open ground by the landmark gets the wake prompt from Interactables
 ##   wake     using it (the real Interactables path) wakes the hub: flag hub_woken_<site>, the
-##            rocket piece flag, the data's gift (cubes / parts / seeds / research / design)
+##            rocket piece flag, the data's gift (cubes / parts / research / design)
 ##   bench    the field bench stands on the ground by the pad, the beacon is lit, the HUD counts it
 ##   errors   no engine or script error was logged while at the hub
 ## --hub-walk-hubs=N stops after the first N hubs.
@@ -81,6 +81,8 @@ static func run_dev(hp: HubPurpose) -> void:
 	if not DevHooks.has("rocket-tier"):
 		DevHooks.args["rocket-tier"] = str(RocketTiers.max_tier())
 	await tree.create_timer(DevHooks.get_f("hub-walkthrough", 3.0)).timeout
+	if DevHooks.has("fresh") and not Hub.rocket_built():
+		WalkBellford.stage_route()
 	var errs := ErrCount.new()
 	OS.add_logger(errs)
 	var fw := FrameWatch.new()
@@ -238,7 +240,7 @@ static func _visit(hp: HubPurpose, e: Dictionary, errs: ErrCount, fw: FrameWatch
 	var gift: Dictionary = e.get("gift", {}) if e.get("gift", {}) is Dictionary else {}
 	var after: Dictionary = _stock()
 	var got: PackedStringArray = []
-	for c: String in ["cubes", "parts", "seeds"]:
+	for c: String in ["cubes", "parts"]:
 		var want: float = float(gift.get(c, 0.0)) - float(cost.get(c, 0.0))
 		var d: float = float(after[c]) - float(before[c])
 		if absf(d - want) > maxf(1.0, absf(want) * 0.001):
@@ -250,7 +252,7 @@ static func _visit(hp: HubPurpose, e: Dictionary, errs: ErrCount, fw: FrameWatch
 			bad.append("reward: research %s not given" % gift["research"])
 		else:
 			got.append("research " + str(gift["research"]))
-	if str(gift.get("design", "")) != "":
+	if str(gift.get("design", "")) != "" and LockerCabinet.owned():
 		if not Designs.is_unlocked(str(gift["design"])):
 			bad.append("reward: design %s not unlocked" % gift["design"])
 		else:
@@ -295,17 +297,25 @@ static func _built_kind(hp: HubPurpose, i: int) -> String:
 	return ""
 
 
-## Does hub i's chain by data: cleans the hexes it asks for, counts its outposts as repaired.
+## Stage the prerequisites for the live wake check. Every clean step counts from arrival.
 static func _fill_chain(hp: HubPurpose, i: int) -> void:
 	var need: int = 0
+	var yard: FarYard = FarYard.of(hp.so.w)
+	var crew: SphereCrew = hp.so.crews.crew if hp.so.crews else null
+	var hub: int = int(hp.sm.sites[i]["cell"])
 	for s: Dictionary in HubPlan.chain(hp.planet, i):
 		match str(s["do"]):
 			"clean":
-				need += int(s.get("hexes", 8))
+				need = maxi(need, int(s.get("hexes", 8)))
 			"outposts":
 				HubPlan.state(i)["outposts"] = int(s.get("count", 1))
-			"build":  # [v10base] the base's own machine, as bought on its spot
-				FarYard.mark_built(i, str(s.get("id", "bench")))
+			"build":
+				if yard:
+					yard.build(i, str(s.get("id", "bench")), true)
+			"robot":
+				if crew:
+					for k: int in maxi(0, int(s.get("count", 1)) - crew.hub_robots(hub).size()):
+						crew.spawn("scoopie", 0, crew.depot_of(hub), hub)
 	need -= hp.cleaned_here(i)
 	for c: int in hp.sm.regions[i]:
 		if need <= 0:
@@ -318,7 +328,7 @@ static func _fill_chain(hp: HubPurpose, i: int) -> void:
 
 static func _stock() -> Dictionary:
 	var out: Dictionary = {}
-	for c: String in ["cubes", "parts", "seeds"]:
+	for c: String in ["cubes", "parts"]:
 		out[c] = GameState.get_currency(c).to_float()
 	return out
 

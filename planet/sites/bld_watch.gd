@@ -98,7 +98,7 @@ static func zfight_report(root: Node) -> int:
 	var area: float = 0.0
 	var meshes: int = 0
 	var worst: Array = []
-	var city_mats: Array = [BuildingDetail.material(), TownOutskirts.material()]
+	var city_mats: Array = [BuildingDetail.material()] + TownOutskirts.loaded_materials()
 	for n: Node in root.find_children("*", "MeshInstance3D", true, false):
 		var mi: MeshInstance3D = n
 		if mi.mesh == null:

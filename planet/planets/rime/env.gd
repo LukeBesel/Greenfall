@@ -137,6 +137,10 @@ static func dress_view(view: FieldView) -> void:
 
 ## Once the scene is built: adds the RimeEnv node to the world and builds everything.
 static func apply(p_world: Node, p_field: HexField, p_kind: Dictionary) -> void:
+	# Globe Rime already has a ringed giant, aurora and snowfall. The
+	# district sky would replace the live sphere sky with a fixed horizon.
+	if p_field is SphereField:
+		return
 	var old: Node = p_world.get_node_or_null("RimeEnv")
 	if old:
 		old.free()

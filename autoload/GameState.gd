@@ -5,6 +5,9 @@ extends Node
 const SIM_HZ: float = 10.0
 const SAVE_VERSION: int = 7  # v7: planting dropped (seeds -> cubes, planting robots -> Scoopies; owner item 117); v6: away / offline earnings dropped, research and rocket cells on the play clock (item 110); [money] v2: three currencies (cubes, parts, seeds); [pace] v3: Baler / Lift Strength upgrades; [ui2] v4: robot part items -> Parts; v5: the Ledger dropped (item 105)
 const RATE_WINDOW_S: float = 60.0
+const RATE_TICKS := int(RATE_WINDOW_S * SIM_HZ)
+
+enum Credit { INCOME, AWAY_INCOME, SCALED_REWARD, REFUND, CREW_SALE }
 
 var currencies: Dictionary = {}  # id -> BigNum
 var upgrades: Dictionary = {}  # id -> int level
@@ -34,8 +37,10 @@ var created_unix: float = 0.0
 var saved_unix: float = 0.0
 
 var _sim_accum: float = 0.0
-## Recent income events (time, value float) for the per-second rate display.
+## Local production determines request prices. Only sales made by workers
+## feed the automatic rate beside the wallet. Both use the same clock.
 var _income_log: Array[Vector2] = []
+var _crew_sales: Array[Vector2] = []
 var _clock: float = 0.0
 
 
@@ -63,6 +68,7 @@ func new_game() -> void:
 	created_unix = Time.get_unix_time_from_system()
 	saved_unix = 0.0
 	_income_log.clear()
+	_crew_sales.clear()
 
 
 var _loader: Node = null
@@ -101,20 +107,63 @@ func get_currency(id: String) -> BigNum:
 
 
 func add_currency(id: String, amount: BigNum) -> void:
+	_credit_currency(id, amount, Credit.INCOME)
+
+
+## One payment, whether a Haul Bug sold directly or used the belt.
+func add_crew_sale(amount: BigNum) -> void:
+	_credit_currency("cubes", amount, Credit.CREW_SALE)
+
+
+## A landing receipt can cover many hours of crew production. Count all
+## that work toward earnings without compressing it into one local sale.
+func add_away_cubes(value: float) -> void:
+	if value > 0.0:
+		_credit_currency("cubes", BigNum.from_float(value), Credit.AWAY_INCOME)
+
+
+## Requests, events and levels pay a multiple of income. They count in
+## earned totals, but paying one must not increase the next one's price.
+func award_scaled_cubes(value: float) -> void:
+	if value > 0.0:
+		_credit_currency("cubes", BigNum.from_float(value), Credit.SCALED_REWARD)
+
+
+## Older saves have no breakdown. Preserve the existing earnings floor
+## until the first scaled award separates production from lifetime income.
+func production_earnings() -> float:
+	return BigNum.from_serialized(stats.get("cubes_produced_total", stats.get("cubes_earned_total"))).to_float()
+
+
+## Return a payment to the wallet without reporting the same money as
+## fresh income in the Codex, achievement totals or the recent rate.
+func refund_currency(id: String, amount: BigNum) -> void:
+	if amount.mantissa > 0.0:
+		_credit_currency(id, amount, Credit.REFUND)
+
+
+func _credit_currency(id: String, amount: BigNum, kind: Credit) -> void:
 	if not Currencies.is_currency(id) and Currencies.is_legacy(id):  # [money]
 		var per: float = float(Currencies.resolve(id, 1.0)[1])
 		if per <= 0.0:
 			return
-		add_currency(Currencies.canonical(id), amount.mul_f(per))
+		_credit_currency(Currencies.canonical(id), amount.mul_f(per), kind)
 		return
-	currencies[id] = get_currency(id).add(amount)
-	if currencies[id].mantissa < 0.0:  # [beat] currencies never go negative
-		currencies[id] = BigNum.zero()
-	_keep_whole(id)
-	if id == "cubes" and amount.mantissa > 0.0:
+	_change_balance(id, amount, false)
+	if kind != Credit.REFUND and id == "cubes" and amount.mantissa > 0.0:
 		var total: BigNum = BigNum.from_serialized(stats.get("cubes_earned_total", [0.0, 0]))
 		stats["cubes_earned_total"] = total.add(amount).serialize()
-		_income_log.append(Vector2(_clock, amount.to_float()))
+		if kind == Credit.SCALED_REWARD:
+			if not stats.has("cubes_produced_total"):
+				stats.cubes_produced_total = total.serialize()
+		elif stats.has("cubes_produced_total"):
+			var produced := BigNum.from_serialized(stats.cubes_produced_total)
+			stats.cubes_produced_total = produced.add(amount).serialize()
+		if kind == Credit.INCOME or kind == Credit.CREW_SALE:
+			var tick := _income_tick()
+			_record_income(_income_log, tick, amount.to_float())
+			if kind == Credit.CREW_SALE:
+				_record_income(_crew_sales, tick, amount.to_float())
 	EventBus.currency_changed.emit(id, currencies[id])
 
 
@@ -129,12 +178,26 @@ func spend(id: String, amount: BigNum) -> bool:
 		return spend(Currencies.canonical(id), amount.mul_f(float(Currencies.resolve(id, 1.0)[1])))
 	if not can_afford(id, amount):
 		return false
-	currencies[id] = get_currency(id).sub(amount)
-	if currencies[id].mantissa < 0.0:  # [beat] near-equal amounts pass gte(): never leave a tiny negative
-		currencies[id] = BigNum.zero()
-	_keep_whole(id)
+	_change_balance(id, amount, true)
 	EventBus.currency_changed.emit(id, currencies[id])
 	return true
+
+
+## Keep ordinary unit prices exact through subtraction. Subtracting the
+## normalized mantissas of two large totals can turn the last unit into
+## 0.99999999. Retain BigNum arithmetic beyond whole-number precision.
+func _change_balance(id: String, amount: BigNum, debit: bool) -> void:
+	var balance := get_currency(id)
+	if balance.exponent >= 15 or amount.exponent >= 15:
+		var next := balance.sub(amount) if debit else balance.add(amount)
+		currencies[id] = BigNum.zero() if next.mantissa < 0.0 else next
+		return
+	var delta := Currencies.snap_amount(amount.to_float()) * (-1.0 if debit else 1.0)
+	if id in WHOLE:
+		_keep_whole(id, delta)
+		return
+	var total := Currencies.snap_amount(balance.to_float()) + delta
+	currencies[id] = BigNum.from_float(maxf(Currencies.snap_amount(total), 0.0))
 
 
 ## [v10pace] Owner: "How can i have a fraction of seeds." Seeds and Parts are whole things, but
@@ -144,19 +207,23 @@ func spend(id: String, amount: BigNum) -> bool:
 const WHOLE: Array[String] = ["parts"]
 
 
-func _keep_whole(id: String) -> void:
+func _keep_whole(id: String, delta: float = 0.0) -> void:
 	if not (id in WHOLE):
 		return
 	var b: BigNum = currencies[id]
-	if b.exponent >= 12:  # past what a float holds exactly: nothing to show after the point
+	if b.exponent >= 15:
 		return
 	if not (flags.get("whole_carry") is Dictionary):
 		flags["whole_carry"] = {}
 	var carry: Dictionary = flags["whole_carry"]
-	var v: float = b.to_float() + float(carry.get(id, 0.0))
-	var whole: float = floorf(v + 1e-6)
-	carry[id] = clampf(v - whole, 0.0, 0.999999)
-	currencies[id] = BigNum.from_float(whole)
+	# A small fraction stays independent of the whole balance, including
+	# when a large payment or a save/load leaves that fraction untouched.
+	var v := Currencies.snap_amount(b.to_float())
+	var whole := floorf(v) + floorf(delta)
+	var pending := (v - floorf(v)) + (delta - floorf(delta)) + float(carry.get(id, 0.0))
+	var completed := Currencies.have_units(pending)
+	carry[id] = maxf(pending - completed, 0.0)
+	currencies[id] = BigNum.from_float(maxf(whole + completed, 0.0))
 
 
 ## [money] Cost dictionaries ({"cubes": 1500, "parts": 40}, legacy keys folded): affordable / pay.
@@ -185,18 +252,113 @@ func add_all(reward: Dictionary, mult: float = 1.0) -> void:
 			add_currency(id, BigNum.from_float(float(f[id]) * mult))
 
 
+func _income_tick() -> int:
+	return roundi(_clock * SIM_HZ)
+
+
+func _trim_income(samples: Array[Vector2], tick: int) -> void:
+	var cutoff := tick - RATE_TICKS
+	while not samples.is_empty() and samples[0].x < cutoff:
+		samples.pop_front()
+
+
+## A farm can deliver many bales within one 10 Hz tick. Combine them
+## without losing a small payment when the sum exceeds Vector2 precision.
+func _record_income(samples: Array[Vector2], tick: int, value: float) -> void:
+	_trim_income(samples, tick)
+	var sample := Vector2(tick, value)
+	if not sample.is_finite() or value <= 0.0:
+		return
+	while not samples.is_empty() and samples[-1].x == sample.x:
+		var prior: Vector2 = samples.pop_back()
+		value += prior.y
+	sample.y = value
+	samples.append(sample)
+	if sample.y != value:
+		samples.append(Vector2(tick, value - sample.y))
+
+
 ## Average income per second over the recent window (cash-ins are bursty).
 func income_rate() -> float:
-	var cutoff: float = _clock - RATE_WINDOW_S
-	while not _income_log.is_empty() and _income_log[0].x < cutoff:
-		_income_log.pop_front()
-	if _income_log.is_empty():
+	return _rate(_income_log)
+
+
+func crew_sale_rate() -> float:
+	return _rate(_crew_sales)
+
+
+func _rate(samples: Array[Vector2]) -> float:
+	var tick := _income_tick()
+	_trim_income(samples, tick)
+	if samples.is_empty():
 		return 0.0
 	var total: float = 0.0
-	for e: Vector2 in _income_log:
+	for e: Vector2 in samples:
 		total += e.y
-	var span: float = clampf(_clock - _income_log[0].x, 10.0, RATE_WINDOW_S)
+	var span := clampf((tick - samples[0].x) / SIM_HZ, 10.0, RATE_WINDOW_S)
 	return total / span
+
+
+## At most one age and amount per tick. Moving to another planet or
+## closing the game freezes this world's window until it is active again.
+func _save_income(samples: Array[Vector2]) -> Array:
+	var tick := _income_tick()
+	_trim_income(samples, tick)
+	var out := []
+	for entry: Vector2 in samples:
+		var age := tick - int(entry.x)
+		if not out.is_empty() and out[-2] == age:
+			out[-1] += entry.y
+		else:
+			out.append(age)
+			out.append(entry.y)
+	return out
+
+
+## This is a quote history only. Loading it never credits the wallet.
+## Older saves and incomplete histories start with the lifetime floor.
+func _load_income(d: Dictionary) -> void:
+	if stats.has("cubes_produced_total"):
+		var p: Variant = stats.cubes_produced_total
+		var earned := BigNum.from_serialized(stats.get("cubes_earned_total")).to_float()
+		if not p is Array or p.size() != 2 or not SaveManager._number(p[0]) or not SaveManager._number(p[1]) \
+				or p[0] < 0.0 or production_earnings() > earned * 1.000001:
+			stats.erase("cubes_produced_total")
+	_load_samples(_income_log, d.get("income_ticks"))
+	_load_samples(_crew_sales, d.get("crew_sale_ticks"))
+	# Every worker sale must be part of the same tick's total. Discard only
+	# the optional HUD history if a damaged save says otherwise.
+	if not _crew_sales.is_empty():
+		var totals := _save_income(_income_log)
+		var crew := _save_income(_crew_sales)
+		var j := 0
+		for i: int in range(0, crew.size(), 2):
+			while j < totals.size() and totals[j] > crew[i]:
+				j += 2
+			if j >= totals.size() or totals[j] != crew[i] or crew[i + 1] > totals[j + 1] * 1.000001:
+				_crew_sales.clear()
+				break
+
+
+func _load_samples(samples: Array[Vector2], raw: Variant) -> void:
+	samples.clear()
+	if not raw is Array or raw.size() > 2 * (RATE_TICKS + 1) or raw.size() % 2 != 0:
+		return
+	var previous := RATE_TICKS + 1
+	var total := 0.0
+	for i: int in range(0, raw.size(), 2):
+		var age: Variant = raw[i]
+		var value: Variant = raw[i + 1]
+		if not SaveManager._number(age) or age < 0 or age >= previous or age != int(age) \
+				or not SaveManager._number(value) or value <= 0.0:
+			return
+		previous = int(age)
+		total += float(value)
+	if not is_finite(total) or total > production_earnings() * 1.000001:
+		return
+	var tick := _income_tick()
+	for i: int in range(0, raw.size(), 2):
+		_record_income(samples, tick - int(raw[i]), float(raw[i + 1]))
 
 
 # --- Stats --------------------------------------------------------------------
@@ -255,6 +417,8 @@ func to_dict() -> Dictionary:
 		"created_unix": created_unix,
 		"saved_unix": saved_unix,
 		"currencies": cur,
+		"income_ticks": _save_income(_income_log),
+		"crew_sale_ticks": _save_income(_crew_sales),
 		"upgrades": upgrades.duplicate(true),
 		"stats": stats.duplicate(true),
 		"flags": flags.duplicate(true),
@@ -283,6 +447,7 @@ func from_dict(d: Dictionary) -> void:
 	var st: Dictionary = d.get("stats", {})
 	for k: String in st:
 		stats[k] = st[k]
+	_load_income(d)
 	flags = (d.get("flags", {}) as Dictionary).duplicate(true)
 	world = (d.get("world", {}) as Dictionary).duplicate(true)
 	parts = (d.get("parts", []) as Array).duplicate(true)

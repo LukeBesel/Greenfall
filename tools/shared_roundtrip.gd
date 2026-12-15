@@ -83,11 +83,12 @@ static func setup(s: Node, check: Callable) -> void:
 		RobotBuilder.add_part(id, 2)
 	RobotBuilder.add_fragments(3)
 	RobotBuilder.save_preset("clean", {"mobility": "treads", "head": "big_eye", "topper": "top_hat"})
+	GameState.flags["locker_owned"] = true
+	Designs.unlocked().append_array(["bolt", "nova"])
 	var fl: Variant = s.get("fleet")
 	if fl is Fleet:
-		RobotDesign.set_field(fl as Fleet, "scoopie", "glow", "amber")  # [ui7]
+		check.call("shared_worker_glow", true, RobotDesign.set_field(fl as Fleet, "scoopie", "glow", "amber"))
 	# [skins] Two designs unlocked, Nova worn, bonuses off.
-	Designs.unlocked().append_array(["bolt", "nova"])
 	Designs.select("nova")
 	Designs.set_looks_only(true)
 	# [style] A custom look on Nova's bonus, a saved look, a bought swatch.
@@ -246,6 +247,10 @@ static func _homeward_roundtrip(check: Callable) -> void:
 	(hs["pct"] as Dictionary)["verdance"] = 1.0
 	(hs["pct"] as Dictionary)["ochre"] = 1.0
 	(hs["pct"] as Dictionary)["tidewell"] = 0.62
+	# The percentages above bypass the normal progress event. Give this
+	# profile the same technology it would have earned before the save.
+	Homeward.grant_techs(1)
+	Homeward.grant_techs(2)
 	hs["relics"] = ["ochre_glass"]
 	hs["beats"] = ["ochre_arrive", "ochre_half", "ochre_restored"]
 	hs["seen"] = ["rime"]  # [sysmap2] spotted by the telescope
@@ -255,6 +260,7 @@ static func _homeward_roundtrip(check: Callable) -> void:
 	CradleMode.profile = {}
 	CradleMode.load_profile()
 	check.call("home_profile_roundtrip", str(JSON.parse_string(before)), str(JSON.parse_string(JSON.stringify(CradleMode.to_dict()))))
+	check.call("home_earned_tools", ["deep_drill", "tide_pump"], Homeward.techs())
 	check.call("home_answered", true, Homeward.answered())
 	check.call("home_drive", 6, Homeward.drive())
 	check.call("home_picks", 2, Homeward.picks())

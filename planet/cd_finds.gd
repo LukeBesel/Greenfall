@@ -32,6 +32,7 @@ const OFFSET := Vector3(-0.9, 0.04, 1.1)
 var world: Node
 var rng := RandomNumberGenerator.new()
 var _discs: Dictionary = {}  # song id -> Node3D
+var _offered: Dictionary = {}  # a scratched disc asks once per approach
 var _t: float = 0.0
 var _spin: float = 0.0
 var _first_t: float = 0.0
@@ -88,7 +89,7 @@ static func candidates(planet: String, hub: int) -> Array[String]:
 
 ## One cleaned hex: maybe a CD (returns its id, or ""). Pure apart from the saved pity counter.
 static func roll(planet: String, hub: int, r: float, pick: float) -> String:
-	if float(GameState.stats.get("hexes_cleaned", 0.0)) < float(tuning().get("min_hexes", 4)):
+	if not Tunes.first_cd_found() or float(GameState.stats.get("hexes_cleaned", 0.0)) < float(tuning().get("min_hexes", 4)):
 		return ""
 	var cand: Array[String] = candidates(planet, hub)
 	if cand.is_empty():
@@ -102,7 +103,11 @@ static func roll(planet: String, hub: int, r: float, pick: float) -> String:
 
 
 static func take(id: String) -> bool:
+	if not Tunes.first_cd_found():
+		return false
 	pending().erase(id)
+	if Tunes.is_secret(id):
+		return false
 	return Tunes.grant(id)
 
 
@@ -122,7 +127,7 @@ static func scratch_left(planet: String, r: float = 0.5) -> int:
 static func roll_scratched(planet: String, hub: int, r: float, pick: float) -> String:
 	var c: Dictionary = Tunes.scratch_cfg()
 	var st: Dictionary = Tunes.st()
-	if float(GameState.stats.get("hexes_cleaned", 0.0)) < float(c.get("min_hexes", 12)):
+	if not Tunes.first_cd_found() or float(GameState.stats.get("hexes_cleaned", 0.0)) < float(c.get("min_hexes", 12)):
 		return ""
 	var cool: int = int(st.get("scratch_cool", 0))
 	if cool > 0:
@@ -164,12 +169,13 @@ func on_hex_cleaned(hid: int) -> void:
 
 
 func _restore() -> void:
-	if world == null or world.get("field") == null:
+	if not Tunes.first_cd_found() or world == null or world.get("field") == null:
 		return
 	var planet: String = SolarSystem.current_id()
 	for id: Variant in pending().keys():
 		var p: Dictionary = pending()[id]
-		if Tunes.is_found(str(id).trim_prefix("s:")):
+		var song := str(id).trim_prefix("s:")
+		if Tunes.is_found(song) or Tunes.is_secret(song):
 			pending().erase(id)
 			continue
 		if int(p.get("hub", -1)) == GameState.current_hub and str(p.get("planet", "")) == planet:
@@ -265,14 +271,40 @@ func _take_first(id: String) -> void:
 	tw.tween_callback(land)
 
 
-## The first CD's card: a CD picture and one line, top centre, for about ten seconds.
+## The first CD's card: a sleeve, song credit and replay controls.
+const AlbumArt := preload("res://ui/album_art.gd")
 var first_card_text: String = ""
+var _waiting_card: CanvasLayer
+
+
+## This card has its own layer. The subtitle bar can look empty while the
+## player is reading it, so defer new speech without interrupting a live line.
+static func reading_first_card(slice: Node) -> bool:
+	var music := slice.get("music") as Node if slice else null
+	var card := music.get_node_or_null("CdFinds/FirstCdCard") as CanvasLayer if is_instance_valid(music) else null
+	return card != null and card.visible
+
+
 func _show_card(text: String) -> void:
+	_restore()  # CDs lying in old saves wait until Sunbaked has joined the collection.
 	first_card_text = text
 	var layer := CanvasLayer.new()
 	layer.name = "FirstCdCard"
 	layer.layer = 24
+	layer.hide()
 	add_child(layer)
+	_waiting_card = layer
+	_reveal_card()
+
+
+func _reveal_card() -> void:
+	# Let speech already on the bar finish. WREN's next line waits for
+	# the visible card, so never wait for her own queue here.
+	if is_instance_valid(Subtitles.current) and Subtitles.current.is_busy():
+		return
+	var layer := _waiting_card
+	_waiting_card = null
+	layer.show()
 	var root := Control.new()
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -289,26 +321,28 @@ func _show_card(text: String) -> void:
 	hb.add_theme_constant_override("separation", 14)
 	hb.mouse_filter = Control.MOUSE_FILTER_IGNORE  # the card never takes a click meant for the world or a panel
 	pc.add_child(hb)
-	var pic := Control.new()
-	pic.custom_minimum_size = Vector2(52, 52)
-	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	pic.draw.connect(func() -> void:
-		var c := Vector2(26, 26)
-		pic.draw_circle(c, 25.0, Color(0.86, 0.9, 0.95))
-		pic.draw_arc(c, 19.0, -1.2, 0.2, 16, Color(0.6, 0.85, 1.0), 6.0)
-		pic.draw_arc(c, 19.0, 1.9, 3.3, 16, Color(1.0, 0.8, 0.6), 6.0)
-		pic.draw_circle(c, 9.0, Color(0.95, 0.62, 0.22))
-		pic.draw_circle(c, 3.5, Color(0.05, 0.055, 0.065)))
+	var pic := AlbumArt.photo()
+	pic.texture = AlbumArt.sleeve(Tunes.first_cd_id())
+	pic.custom_minimum_size = Vector2(68,68)
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	pic.visible = pic.texture != null
 	hb.add_child(pic)
-	var lab: Label = UITheme.label(text, 18, UITheme.CREAM)
+	var lab: Label = UITheme.label(first_card_text, 18, UITheme.CREAM)
+	Settings.bind_text(lab, func() -> String:
+		first_card_text = Tunes.first_cd_text(Tunes.first_cd_id())
+		return first_card_text)
 	lab.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	lab.custom_minimum_size = Vector2(430, 0)
+	var room := get_viewport().get_visible_rect().size.x
+	lab.custom_minimum_size = Vector2(clampf(room - 780.0,230.0,420.0), 0)
+	if room < 1100.0:
+		pc.offset_top = 185.0
 	lab.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	hb.add_child(lab)
 	root.modulate.a = 0.0
 	var tw: Tween = layer.create_tween()
 	tw.tween_property(root, "modulate:a", 1.0, 0.3)
-	tw.tween_interval(10.0)
+	tw.tween_interval(6.0)
 	tw.tween_property(root, "modulate:a", 0.0, 0.8)
 	tw.tween_callback(layer.queue_free)
 
@@ -406,15 +440,36 @@ func _process(delta: float) -> void:
 	var d: Node = Tunes.director()
 	if d and d.get("listener") == null:
 		d.set("listener", patch)
+	if film or (world.has_method("any_modal_open") and world.any_modal_open()):
+		return  # A scratched-disc decision must not open over Juno's settings.
+	if _waiting_card:
+		_reveal_card()
 	for id: String in _discs.keys():
 		var n: Node3D = _discs[id]
+		var distance := n.global_position.distance_to(patch.global_position)
+		if id.begins_with("s:"):
+			var song_id := id.trim_prefix("s:")
+			# The saved spot belongs to the disc until it enters the case or
+			# actually starts. "Leave it" just waits for another approach.
+			if not pending().has(id) or Tunes.is_found(song_id):
+				pending().erase(id)
+				_offered.erase(id)
+				_discs.erase(id)
+				n.queue_free()
+			elif distance >= PICK_R + 0.3:
+				_offered.erase(id)
+			elif distance < PICK_R and not _offered.has(id):
+				_offered[id] = true
+				_take_scratched(song_id)
+				return  # never replace the open choice with a neighbouring find
+			continue
 		var first: bool = id.begins_with(FIRST_KEY)
 		if first:  # a sparkle now and then
 			_first_t += 0.12
 			if _first_t > 2.5 and _first_guide_free():
 				_first_t = 0.0
 				Vfx.burst("sparkle", n.to_global(Vector3(0, FIRST_DISC_UP, 0)), Color(0.86, 0.93, 1.0), 0.5)
-		if n.global_position.distance_to(patch.global_position) < (FIRST_PICK_R if first else PICK_R):
+		if distance < (FIRST_PICK_R if first else PICK_R):
 			_discs.erase(id)
 			Vfx.burst("sparkle", n.global_position + Vector3(0, 0.4, 0), Color(0.8, 0.95, 1.0), 0.8)
 			if first:
@@ -422,16 +477,10 @@ func _process(delta: float) -> void:
 				_take_first(id)
 				continue
 			n.queue_free()
-			if id.begins_with("s:"):
-				_take_scratched(id.trim_prefix("s:"))
-			else:
-				take(id)
+			take(id)
 
 
 func _take_scratched(song_id: String) -> void:
-	pending().erase("s:" + song_id)
-	if Tunes.is_found(song_id):
-		return
 	var ui: Node = world.get_node_or_null("ScratchedCdUI") if world else null
 	if ui and ui.has_method("ask"):
 		ui.call("ask", song_id)
@@ -547,6 +596,28 @@ void fragment() {
 }
 """
 	return _ray
+
+
+## A bonus disc slips out of the curiosity and arcs into Lumi's chest.
+## Visual only. Its saved source flag survives even without the audio file.
+static func reveal_bonus(prop: Node3D, patch: Node3D, height: float) -> void:
+	var up := OrbitUp.up(prop.global_position)
+	var origin := prop.global_position + up * height
+	Audio.play("cd_case" if Audio.has_sound("cd_case") else "find_rare", 1.0, -6.0)
+	Vfx.burst("sparkle", origin, Color(0.8, 0.95, 1.0), 0.7)
+	if Settings.reduced_motion:
+		return
+	var cd := build_cd()
+	prop.add_child(cd)
+	cd.global_position = origin
+	var tw := cd.create_tween()
+	tw.tween_method(func(t: float) -> void:
+		if not is_instance_valid(patch):
+			return
+		cd.global_position = origin.lerp(patch.global_position + up * 0.9, t) + up * sin(PI * t) * 1.2
+		cd.rotation = Vector3(0.7, TAU * t, 0.25)
+		cd.scale = Vector3.ONE * (1.0 - 0.85 * smoothstep(0.65, 1.0, t)), 0.0, 1.0, 0.8).set_trans(Tween.TRANS_SINE)
+	tw.tween_callback(cd.queue_free)
 
 
 ## A CD in a cracked jewel case, lying half out of it in the dirt. Scratched: a duller, greyer

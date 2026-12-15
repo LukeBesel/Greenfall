@@ -9,6 +9,9 @@ const DECEL: float = 22.0
 const TURN_RATE: float = 9.0
 const GRAVITY: float = 20.0
 const PICKUP_RANGE: float = 1.9
+## A manually released bale is still kinematic for 0.2 s. Its landing
+## transform lets a checkpoint put it down without disturbing the lift.
+const DROP_POSE := &"manual_drop_pose"
 const CUBE_TIME: float = 1.7
 ## Pieces at least this big get the heavy pickup animation.
 const BIG_PIECE_VOL: float = 1.5
@@ -19,6 +22,7 @@ var input: InputSource
 var world: Node  # the slice scene: field, view, collect_piece(), depot
 var cam_yaw_provider: Callable = func() -> float: return 0.0
 
+var thermal := preload("res://systems/thermal_control.gd").new()
 var compartment := Compartment.new()
 var carried: Array[JunkCube] = []
 var model: PatchModel
@@ -26,14 +30,17 @@ var detector: PartDetector
 var pickup_fx: PickupFx
 
 var _scoop_timer: float = 0.0
+var _incoming: Dictionary = {}  # timer ID -> [type, volume] already removed from the field
+var _held_bites: Array[int] = []
+var _magnet_arm := Pace.MagnetArm.new()
 var _scoop_combo: int = 0
 var _combo_timer: float = 0.0
 var _cubing: float = 0.0
 var _cube_spawned: bool = false
+var _ejected_bale: JunkCube
 var _crunched: bool = false
 var _sweep_timer: float = 0.0
-var _buzz_cooldown: float = 0.0
-var _was_in_band: bool = false
+var _full_feedback_sent := false
 var _prev_vel := Vector3.ZERO
 var _moving: bool = false
 var _idle_time: float = 0.0
@@ -53,6 +60,7 @@ var _distance_accum: float = 0.0
 var _dust_timer: float = 0.0
 var _focus_hex: int = -1
 var prompt: String = ""
+var prompt_bill := {}
 enum Tool { SCOOP, PLANT, WATER }
 var tool: int = Tool.SCOOP
 ## [orbit] Set by enable_sphere() when Lumi walks a round planet (planet/orbit/): radial gravity
@@ -92,6 +100,7 @@ func _ready() -> void:
 	model = PatchModel.new()
 	model.name = "Model"
 	add_child(model)
+	EventBus.upgrade_bought.connect(_refresh_chest_size)
 	detector = PartDetector.new()
 	detector.name = "Detector"
 	detector.patch = self
@@ -292,8 +301,10 @@ func can_hop() -> bool:
 ## something to use: a prompt on screen, a bale in hand to put down, or anything _handle_interact
 ## would act on this frame (a bale in reach, a buried part), even before the prompt shows it.
 func _use_takes_press() -> bool:
-	if not input.interact_pressed():
-		return false
+	return input.interact_pressed() and has_use_target()
+
+
+func has_use_target() -> bool:
 	if prompt != "" or not carried.is_empty():
 		return true
 	if nearest_loose_cube() != null and carried.size() < carry_cap():
@@ -326,6 +337,7 @@ func _fit_shape() -> void:
 ## [orbit] Puts Lumi on the planet's ground under `pos`, facing `fwd`.
 func place_on_sphere(pos: Vector3, fwd: Vector3) -> void:
 	sphere_motor.place(self, pos, fwd)
+	_break_trail()
 	if model:
 		model.air = false  # [v11jump] moved in the middle of a hop
 	_prev_vel = Vector3.ZERO
@@ -337,6 +349,17 @@ func stat(id: String) -> float:
 
 func capacity() -> float:
 	return stat("capacity")
+
+
+func _refresh_chest_size(id: String, _level: int) -> void:
+	if id == "compartment_size":
+		_show_chest(capacity())
+
+
+## The ram takes all pieces in flight. Show that same load on Lumi even
+## during radio calls, when the instrument panel gives way to subtitles.
+func _show_chest(cap: float) -> void:
+	model.set_fill(compartment.reserved_ratio(cap), Economy.cube_rules.get("perfect_band", [0.9, 1.0]))
 
 
 func carry_cap() -> int:
@@ -351,7 +374,6 @@ func _physics_process(delta: float) -> void:
 	# body_test_motion at every launch of a soak.
 	if not can_process():
 		return
-	_buzz_cooldown = maxf(0.0, _buzz_cooldown - delta)
 	_combo_timer -= delta
 	if _combo_timer <= 0.0:
 		_scoop_combo = 0
@@ -397,10 +419,7 @@ func _water_at(p: Vector3) -> bool:
 ## nearest turn (up to 85 degrees either way) that stays on land, slowed by how far it turns, so
 ## he slides along the shore. ZERO when every way ahead is water.
 func shore_clamp(wish: Vector3, probe_m: float) -> Vector3:
-	var out: Vector3 = shore_clamp_at(global_position, up(), wish, probe_m, _water_at) if shore_old else shore_way(_shore, global_position, up(), wish, probe_m, _water_at)
-	if not out.is_equal_approx(wish):
-		_shore_hint()
-	return out
+	return shore_clamp_at(global_position, up(), wish, probe_m, _water_at) if shore_old else shore_way(_shore, global_position, up(), wish, probe_m, _water_at)
 
 
 ## [lake] shore_clamp_at for a held key: `state` (an empty Dictionary to start; clear() it when the
@@ -576,17 +595,34 @@ static func shore_settle(from: Vector3, to: Vector3, hv: Vector3, u: Vector3, wa
 	return [pos, Vector3.ZERO, 0]
 
 
-## Once per save: why he stopped, and the fix.
-func _shore_hint() -> void:
+## Let a glancing slide along the coast pass without spending the one
+## Hover Jets lesson. Count contact once per tick, even on a put-back.
+var _shore_push_s := 0.0
+
+
+func _shore_hint(pressing: bool, delta: float) -> void:
+	if not pressing:
+		_shore_push_s = 0.0
+		return
+	_shore_push_s += delta
+	if _shore_push_s < 0.4:
+		return
 	if GameState.flags.get("shore_hint", false) or stat("hover_water") >= 1.0:
 		return
 	GameState.flags["shore_hint"] = true
 	EventBus.toast.emit(tr("Lumi can't swim. Hover Jets at the workbench let him float over lakes."), "info")
 
 
+## The rear hatch can finish closing while the drive and front scoop work.
+## Pending cargo can hold the ram longer, so use the actual ejection.
+func _ram_released() -> bool:
+	return _cubing <= 0.0 or _cube_spawned
+
+
 func _move(delta: float) -> void:
 	var wish: Vector3 = Vector3.ZERO
-	if _cubing <= 0.0:
+	var released := _ram_released()
+	if released:
 		if sphere_motor:  # [orbit] stick is camera-local (x right, z back): read it in the camera's surface frame
 			var mv: Vector3 = input.get_world_move(0.0)
 			if input.get("world_space") == true:  # [orbB] the autoplay bot steers in world space
@@ -600,14 +636,14 @@ func _move(delta: float) -> void:
 	# (scoop_work): a plain walk with the scoop held outran it and left two thirds of a lane behind.
 	_scoop_busy = maxf(0.0, _scoop_busy - delta)
 	var scoop_k: float = 1.0
-	if input.scoop_held() and wish.length() > 0.1:
+	if input.scoop_held() and wish.length() > 0.1 and _scoop_ready() and (tool != Tool.SCOOP or compartment.can_accept(capacity())):
 		scoop_k = scoop_work if _scoop_busy > 0.0 else scoop_walk
 		# Trash right under the scoop's mouth (he is about to pass it): he creeps till it is in. In a
 		# thick patch the scoop_work pace alone still outran the scoop (12 of 33 pieces of a lane left).
 		_scoop_look -= delta
 		if _scoop_look <= 0.0:
 			_scoop_look = 0.1
-			_scoop_near = tool == Tool.SCOOP and world != null and world.get("field") != null and compartment.can_accept(capacity()) \
+			_scoop_near = tool == Tool.SCOOP and world != null and world.get("field") != null \
 				and Pace.find_scoop_target(world.field, scoop_origin(), forward(), SCOOP_NEAR_M, stat("scoop_width"), Pace.lift_class()) >= 0
 		if _scoop_near:
 			scoop_k = minf(scoop_k, scoop_crawl)
@@ -636,7 +672,11 @@ func _move(delta: float) -> void:
 	speed *= 1.0 - 0.03 * carried.size()
 	if sphere_motor:
 		sphere_motor.speed = speed
-		var boost: bool = _cubing <= 0.0 and input.has_method("boost_held") and bool(input.call("boost_held"))
+		var boost: bool = released and not cine_hold and input.has_method("boost_held") and bool(input.call("boost_held"))
+		if not cine_hold and input.get("enabled") != false:
+			var pushing := boost and wish.length_squared() > 0.01
+			var ready := thermal.tick(delta, world, global_position, here, pushing, _scoop_busy > 0.0 or _cubing > 0.0)
+			boost = boost and ready
 		# [v11jump] The hop: Space / A. Held = the full hop, a tap = a small one.
 		sphere_motor.can_jump = can_hop()
 		if input.get("enabled") == false:
@@ -676,10 +716,10 @@ func _move(delta: float) -> void:
 		if sphere_motor:
 			sphere_motor.hv = r[1]
 		velocity = up() * velocity.dot(up()) + (r[1] as Vector3)
-		_shore_hint()
 		put_back = true
 		if shore_trace_on:
 			shore_stats[["stopped", "slid", "hopped"][int(r[2])]] += 1
+	_shore_hint(shore and raw.length_squared() > 0.0001 and (put_back or not raw.is_equal_approx(wish)), delta)
 	if shore_trace_on and shore and raw.length() > 0.01:
 		_shore_trace_line(raw, wish, from, put_back, motor_to, motor_hv)
 	# Nudge cubes we bump into.
@@ -732,8 +772,8 @@ func _aim_scoop(delta: float, wish: Vector3) -> void:
 		return
 	var turned: float = float(sphere_cam.get("look_yaw"))
 	sphere_cam.set("look_yaw", 0.0)
-	var aiming: bool = tool == Tool.SCOOP and input.scoop_held() and wish.length() < 0.05 and _cubing <= 0.0 \
-		and sphere_motor.grounded and sphere_motor.hv.length() < 0.5 and not cine_hold and input.get("world_space") != true
+	var aiming: bool = tool == Tool.SCOOP and input.scoop_held() and wish.length() < 0.05 and _scoop_ready() \
+		and sphere_motor.grounded and sphere_motor.hv.length() < 0.5 and input.get("world_space") != true
 	if not aiming:
 		_aim_left = 0.0
 		return
@@ -805,6 +845,10 @@ func _handle_tools(delta: float) -> void:
 	if at_water_refill():
 		if water < _water_cap:
 			water = minf(_water_cap, water + delta * 8.0)
+	elif water < _water_cap and world and not cine_hold and input.get("enabled") != false:
+		var local_sky := world.get("sky_director") as SkyDirector
+		if local_sky and local_sky.rain > 0.0:
+			water = minf(_water_cap, water + delta * local_sky.rain * 0.8)
 	if world == null or world.get("garden") == null or _cubing > 0.0:
 		return
 	var g: Garden = world.garden
@@ -876,13 +920,36 @@ func forward() -> Vector3:
 	return -global_transform.basis.z
 
 
+## The front scoop is free as soon as the bale clears the rear hatch.
+func _scoop_ready() -> bool:
+	return not cine_hold and _ram_released()
+
+
 func _handle_scoop(delta: float) -> void:
-	if world == null or _cubing > 0.0:
+	if world == null or not _scoop_ready():
+		_break_trail()
 		return
+	var cap := capacity()
+	var has_room := compartment.can_accept(cap)
+	if has_room:
+		_full_feedback_sent = false
 	var holding: bool = input.scoop_held()
-	if not holding:
+	if not holding or not has_room:
 		_scoop_timer = 0.0
-		_trail_from = Vector3.ZERO
+		_break_trail()
+		if not has_room:
+			_scoop_busy = 0.0
+			# A fast new load can land while the old hatch is still closing.
+			# Retry on the first free tick, even after a release or Continue.
+			if _auto_bale_full_load():
+				return
+			# One full-chest cue after the last piece lands.
+			if holding and compartment.pending <= 0.0 and not _full_feedback_sent:
+				_full_feedback_sent = true
+				Audio.play("buzz", 1.0, -8.0, 0.04, "chest")
+				model.shudder(0.12)
+				rumble(0.35, 0.0, 0.12)
+				EventBus.compartment_changed.emit(compartment.fill, cap)
 		return
 	model.set_scooping(true)
 	_trail_step(delta)
@@ -894,37 +961,37 @@ func _handle_scoop(delta: float) -> void:
 			Vfx.burst("dust", scoop_origin() + forward() * 0.9, Color(0.62, 0.58, 0.52, 0.35), 0.3)
 			if randf() < 0.35:
 				Audio.play("whoosh", randf_range(1.4, 1.8), -18.0, 0.04, "sweep")  # [v6sound]
-	var cap: float = capacity()
-	if not compartment.can_accept(cap):
-		if _buzz_cooldown <= 0.0:
-			_buzz_cooldown = 0.8
-			Audio.play("buzz", 1.0, -8.0, 0.04, "chest")  # [sound] tagged: once per full chest, at the clink's level (data/sound.json "chest:buzz")
-			model.shudder(0.12)
-			rumble(0.35, 0.0, 0.12)  # [v6feel] chest full
-			EventBus.compartment_changed.emit(compartment.fill, cap)  # HUD shakes the meter
-		return
 	# Magnet arm: pull nearby junk toward the scoop.
 	var mag: float = stat("magnet_radius")
 	if mag > 0.0:
-		if sphere:  # [orbit] pull along the ground (local up)
-			var field: HexField = world.field
-			for pid: int in field.pieces_within(scoop_origin(), stat("scoop_reach") + mag):
-				var to_me: Vector3 = _tangent(scoop_origin() - field.piece_pos[pid])
-				if to_me.length() > 0.4:
-					world.view.move_piece(pid, field.piece_pos[pid] + to_me.normalized() * minf(2.5 * delta, to_me.length()))
-		else:
-			Pace.magnet_step(self, world.field, world.view, scoop_origin(), stat("scoop_reach") + mag, delta)  # [pace] capped, smooth, liftable only
-	_scoop_timer -= delta
+		var limit := 2 + int(round(mag / 0.6))
+		_magnet_arm.step(world.field, world.view, scoop_origin(), stat("scoop_reach") + mag,
+			delta, limit, Pace.lift_class(), velocity, sphere_motor != null and sphere_motor.boost_t > 0.0)
+	# Carry only the fraction of a tick that ran past the last deadline.
+	# Rounding every interval up to a whole tick made Scoop Speed 12–14
+	# identical at 120 Hz. A fresh hold or an empty sweep starts on time.
+	var late := 0.0
 	if _scoop_timer > 0.0:
-		return
+		_scoop_timer -= delta
+		if _scoop_timer > 0.000001:
+			return
+		late = maxf(0.0, -_scoop_timer)
+		_scoop_timer = 0.0
 	# Multi-Lock: one laser per piece, several pieces per pulse once upgraded.
 	var locks: int = maxi(1, int(round(stat("pickup_count"))))
 	var took: int = 0
+	var band: Array = Economy.cube_rules.get("perfect_band", [0.9, 1.0])
+	var before := compartment.reserved_fill()
+	var manual := Pace.baler_unlocked() and not Pace.automatic_press()
+	var lift := Pace.lift_class()
 	for k: int in locks:
-		if k > 0 and not compartment.can_accept(cap):
+		if k > 0 and (not compartment.can_accept(cap) or (manual and compartment.entered_band(before,cap,band))):
 			break
 		var pid: int = Pace.find_scoop_target(world.field, scoop_origin(), forward(), stat("scoop_reach"), stat("scoop_width"), Pace.lift_class())  # [pace] Lift Strength
 		if pid < 0:
+			if _take_local_salvage():
+				took += 1
+				continue
 			if k == 0 and not Pace.press_hint(self, world.field):  # [orbC] stuck with a part-full chest: say "press"
 				Pace.heavy_hint(self, world.field, scoop_origin(), forward(), stat("scoop_reach"), stat("scoop_width"))  # [pace]
 			break
@@ -932,10 +999,26 @@ func _handle_scoop(delta: float) -> void:
 		_take_piece(pid)
 		took += 1
 		for e: int in extra:
-			if world.field.piece_alive[e] == 1 and compartment.can_accept(cap):
+			if not compartment.can_accept(cap) or (manual and compartment.entered_band(before,cap,band)):
+				break
+			if world.field.piece_alive[e] == 1 and Pace.can_lift(world.field,e,lift):
 				_take_piece(e)
 	if took > 0:
-		_scoop_timer = 1.0 / maxf(stat("scoop_rate"), 0.5)
+		_show_chest(cap)
+		var period := 1.0 / maxf(stat("scoop_rate"), 0.5)
+		# Long hitches never bank extra scoops.
+		_scoop_timer = period - late if late < period else period
+		# Match the checkmark as soon as the bite is reserved. Its flight
+		# can take 0.52 s, nearly the whole time available to react.
+		if manual and compartment.entered_band(before, cap, band):
+			model.flash()
+			model.hopper_pulse(0.8)
+			if Settings.last_input_pad:
+				rumble(0.16, 0.0, 0.07)
+			Audio.play("ding", 1.0, -6.0, 0.04, "band")  # muted by default, the bale itself rewards
+			# Releasing and pressing again skips the delay. Automation never waits.
+			if compartment.can_accept(cap):
+				_scoop_timer = maxf(_scoop_timer, float(Economy.cube_rules.get("perfect_window_s", 0.55)))
 		_scoop_busy = _scoop_timer + 0.2  # [g9] he works the trash in reach before he moves on
 
 
@@ -947,22 +1030,34 @@ func _handle_scoop(delta: float) -> void:
 const TRAIL_AHEAD_M: float = 0.3
 var _trail_from := Vector3.ZERO
 var _trail_look: float = 0.0
-var _trail_clear: bool = false
+var _trail_blocker := -1
 var trail_m: float = 0.0  # (for checks) metres of strip laid
 var trail_on: bool = true  # (for checks) false = no strip, to time it against
 
 
+func _break_trail() -> void:
+	_trail_from = Vector3.ZERO
+	_trail_blocker = -1
+	_trail_look = 0.0
+
+
 func _trail_step(delta: float) -> void:
-	var field: Variant = world.get("field") if world else null
-	if sphere_motor == null or not sphere_motor.grounded or not (field is SphereField) or not compartment.can_accept(capacity()):
-		_trail_from = Vector3.ZERO
+	var field: SphereField = world.get("field") as SphereField if world else null
+	if sphere_motor == null or not sphere_motor.grounded or field == null or not compartment.can_accept(capacity()):
+		_break_trail()
 		return
 	_trail_look -= delta
 	if _trail_look <= 0.0:
 		_trail_look = 0.1
-		_trail_clear = (field as SphereField).find_scoop_target_sized(scoop_origin(), forward(), SCOOP_NEAR_M, stat("scoop_width"), 99) < 0
-	if not _trail_clear:
-		return  # the strip waits where it is; once the mouth is clear it is laid up to him in one piece
+		var previous := _trail_blocker
+		_trail_blocker = field.find_scoop_target_sized(scoop_origin(), forward(), SCOOP_NEAR_M, stat("scoop_width"), 99)
+		# When a piece actually lifts, paint through to the new position.
+		# Turning or walking past an intact piece must leave the gap dirty.
+		if previous >= 0 and previous != _trail_blocker:
+			if previous >= field.piece_alive.size() or field.piece_alive[previous] != 0:
+				_trail_from = Vector3.ZERO
+	if _trail_blocker >= 0:
+		return
 	var at: Vector3 = scoop_origin() + forward() * TRAIL_AHEAD_M
 	if _trail_from == Vector3.ZERO:
 		_trail_from = at
@@ -976,6 +1071,27 @@ func _trail_step(delta: float) -> void:
 	_trail_from = at
 
 
+## A site's loose salvage sits outside the hex ledger. Give it the same
+## pulse, inventory reservation, flight and arrival events as field junk.
+func _take_local_salvage() -> bool:
+	var source := get_tree().get_first_node_in_group("local_salvage")
+	if source == null:
+		return false
+	var scrap: Dictionary = source.take_near(scoop_origin(), forward(), stat("scoop_reach"), stat("scoop_width"))
+	if scrap.is_empty():
+		return false
+	_reserve_piece(scrap["volume"])
+	_fly_piece(scrap["type"], scrap["volume"], scrap["mesh"], scrap["xf"], scrap["on_arrival"])
+	return true
+
+
+## Quay salvage has no field ID, but earns the same streak credit per pickup.
+func _reserve_piece(vol: float, pid: int = -1) -> void:
+	compartment.reserve(vol)
+	if world.get("events") != null:
+		world.events.on_patch_take(pid, vol)
+
+
 func _take_piece(pid: int) -> void:
 	var field: HexField = world.field
 	var type_id: String = Economy.junk_ids[field.piece_type[pid]]
@@ -986,14 +1102,16 @@ func _take_piece(pid: int) -> void:
 		whole = bool(field.call("is_whole_take", pid, vol))
 	var start_xf: Transform3D = world.view.piece_transform(pid)
 	var mesh: Mesh = world.view.piece_mesh(pid)
-	var color: Color = Color.html(str(Economy.junk_types[type_id].get("cube_color", "#888888")))
-	compartment.reserve(vol)
-	if world.get("events") != null:
-		world.events.on_patch_take(pid, vol)  # [events] streak
+	_reserve_piece(vol, pid)
 	if whole:
 		world.collect_piece(pid)
 	elif world.has_method("piece_bitten"):  # [orbB] the piece stays; its cell's junk goes down
 		world.call("piece_bitten", pid)
+	_fly_piece(type_id, vol, mesh, start_xf)
+
+
+func _fly_piece(type_id: String, vol: float, mesh: Mesh, start_xf: Transform3D, on_arrival: Callable = Callable()) -> void:
+	var color: Color = Color.html(str(Economy.junk_types[type_id].get("cube_color", "#888888")))
 	# Tractor beam show (pooled, see PickupFx): lock-on reticle, twin lasers, lift with arcs,
 	# compress to light and stream into the chest hopper. Big pieces get a heavier, slower take.
 	var big: bool = vol >= BIG_PIECE_VOL
@@ -1005,15 +1123,60 @@ func _take_piece(pid: int) -> void:
 	model.scoop_take(clampf(vol / BIG_PIECE_VOL, 0.0, 1.0), dur)
 	pickup_fx.launch(mesh, start_xf, dur, big, color)
 	# Arrival is timer-driven so a cut-short animation can never leave volume stuck as pending.
-	get_tree().create_timer(dur, false).timeout.connect(func() -> void:
-		if is_instance_valid(self):
-			_piece_arrived(type_id, vol, color))
+	if on_arrival.is_null():
+		_queue_field_bite(type_id, vol, dur)
+	else:
+		# Quay salvage stays on the saved deck until its callback marks it swept.
+		get_tree().create_timer(dur, false).timeout.connect(_piece_arrived.bind(type_id, vol, on_arrival))
 
 
-func _piece_arrived(type_id: String, vol: float, color: Color) -> void:
+func _queue_field_bite(type_id: String, vol: float, delay: float) -> void:
+	var timer := get_tree().create_timer(delay, false)
+	var ticket := timer.get_instance_id()
+	_incoming[ticket] = [type_id, vol]
+	timer.timeout.connect(_deliver_field_bite.bind(ticket))
+
+
+func _deliver_field_bite(ticket: int) -> void:
+	if not _incoming.has(ticket):
+		return  # an older timer on a player whose cargo has been restored
+	if Loader.active or process_mode == PROCESS_MODE_DISABLED:
+		# SceneTreeTimer keeps running during takeoff and Quit. Rolling
+		# salvage here would pay the departing pilot and roll again on
+		# return. Keep the reservation until this pilot can step off.
+		_held_bites.append(ticket)
+		if Loader.active and not Loader.done.is_connected(_deliver_held_bites):
+			Loader.done.connect(_deliver_held_bites, CONNECT_ONE_SHOT)
+		return
+	if get_tree().paused:  # the loader finished with a menu up
+		get_tree().create_timer(0.0, false).timeout.connect(_deliver_field_bite.bind(ticket))
+		return
+	var bite: Array = _incoming[ticket]
+	_incoming.erase(ticket)
+	_piece_arrived(bite[0], bite[1], Callable())
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_ENABLED and not _held_bites.is_empty():
+		# HubHop re-enables Lumi just before placing him on the ramp.
+		_deliver_held_bites.call_deferred()
+
+
+func _deliver_held_bites() -> void:
+	if process_mode == PROCESS_MODE_DISABLED:
+		return
+	var due := _held_bites
+	_held_bites = []
+	for ticket: int in due:
+		_deliver_field_bite(ticket)
+
+
+func _piece_arrived(type_id: String, vol: float, on_arrival: Callable) -> void:
 	compartment.add(type_id, vol)
+	if on_arrival.is_valid():
+		on_arrival.call()
 	_maybe_salvage_part(type_id)
-	world.salvage_materials(type_id, vol)
+	_salvage_materials(type_id, vol)
 	GameState.add_junk_removed(type_id, vol)
 	_scoop_combo = mini(_scoop_combo + 1, 10)
 	_combo_timer = 0.7
@@ -1022,15 +1185,9 @@ func _piece_arrived(type_id: String, vol: float, color: Color) -> void:
 	var cap: float = capacity()
 	EventBus.junk_scooped.emit(type_id, global_position)
 	EventBus.compartment_changed.emit(compartment.fill, cap)
-	var band: Array = Economy.cube_rules.get("perfect_band", [0.9, 1.0])
-	model.set_fill(compartment.ratio(cap), band)
-	var in_band: bool = compartment.in_perfect_band(cap, band)
-	if in_band and not _was_in_band:
-		Audio.play("ding", 1.0, -6.0, 0.04, "band")  # [polish] tagged: data/sound.json sound_db "band:ding" mutes it (the bale's own ding rewards)
-		model.flash()
-	_was_in_band = in_band
-	if stat("auto_compactor") >= 1.0 and Pace.baler_unlocked() and not compartment.can_accept(cap) and _cubing <= 0.0:  # [pace]
-		start_cube()
+	_show_chest(cap)
+	if not compartment.can_accept(cap):
+		_auto_bale_full_load()
 
 
 # --- Cubing -------------------------------------------------------------------
@@ -1038,7 +1195,20 @@ func _piece_arrived(type_id: String, vol: float, color: Color) -> void:
 var _empty_bale_ms: int = -100000
 
 
+## Called only with a full or fully reserved load. Auto Bale owns it even
+## while the ram is returning. Never queue a tap or press an empty chest.
+func _auto_bale_full_load() -> bool:
+	if not Pace.baler_unlocked() or not Pace.automatic_press():
+		return false
+	if _cubing <= 0.0 and compartment.fill > 0.0 and not cine_hold and input.get("enabled") != false:
+		start_cube()
+	return true
+
+
 func _handle_cubing(delta: float) -> void:
+	# Consume even a latched tap while the ram is busy. It belongs to this
+	# frame, never to the next load after a film, a menu or the hatch closing.
+	var pressed := input.cube_pressed()
 	if _cubing > 0.0:
 		_cubing -= delta
 		var t: float = 1.0 - _cubing / CUBE_TIME  # 0..1 through the cycle
@@ -1051,31 +1221,75 @@ func _handle_cubing(delta: float) -> void:
 			FeelFx.bale_press(self)  # [first] squash/stretch, thunk, small shake
 			rumble(0.5, 0.7, 0.25)  # [v6feel] was pad 0 always, also for the autoplay bot
 		if not _cube_spawned and t >= 0.68:
+			# The longest pickup takes 0.52 s, before ejection at 1.16 s.
+			# A slow frame can still run physics before the arrival timers.
+			if compartment.pending > 0.0:
+				_cubing = CUBE_TIME * 0.32
+				return
 			_cube_spawned = true
 			_spawn_cube()
 		if _cubing <= 0.0:
+			_ejected_bale = null
 			model.press(0.0)
 			model.open_hatch(0.0)
 		return
-	if input.cube_pressed():
+	if pressed and not cine_hold and input.get("enabled") != false:
 		if not Pace.baler_unlocked():  # [pace] the bale press is an upgrade
 			Pace.baler_hint(self)
 			return
-		if compartment.is_empty() or compartment.pending > 0.0:
-			if compartment.is_empty():
-				Audio.play("buzz", 1.2, -10.0)
-				if Time.get_ticks_msec() - _empty_bale_ms > 2500:  # [v9d] the bale key on an empty chest said nothing
-					_empty_bale_ms = Time.get_ticks_msec()
-					EventBus.toast.emit(tr("Your chest is empty. Pick up some trash first."), "info")
+		if compartment.reserved_fill() <= 0.0001:
+			if _take_sorted_batch():
+				start_cube()
+				return
+			Audio.play("buzz", 1.2, -10.0)
+			if Time.get_ticks_msec() - _empty_bale_ms > 2500:  # [v9d] the bale key on an empty chest said nothing
+				_empty_bale_ms = Time.get_ticks_msec()
+				EventBus.toast.emit(tr("Your chest is empty. Pick up some trash first."), "info")
 			return
 		start_cube()
 
 
+## The Request Board adds a precision option without slowing ordinary sweeps.
+## With an empty chest, the first lock selects a material. A single pulse can
+## use the remaining locks on that material only. Normal flight, weight and
+## payment rules still apply, including to partial bites of a heavy piece.
+func _take_sorted_batch() -> bool:
+	if tool != Tool.SCOOP or not world or not BenchTiers.tab_open("contracts"):
+		return false
+	var field := world.get("field") as HexField
+	if not field or not world.get("view"):
+		return false
+	var origin := scoop_origin()
+	var aim := forward()
+	var reach := stat("scoop_reach")
+	var width := stat("scoop_width")
+	var lift := Pace.lift_class()
+	var material := -1
+	var cap := capacity()
+	var juno := GlimDirector.of(world)
+	for k: int in maxi(1, roundi(stat("pickup_count"))):
+		if not compartment.can_accept(cap):
+			break
+		var pid := Pace.find_scoop_target(field, origin, aim, reach, width, lift, material)
+		if pid < 0:
+			break
+		if k == 0 and juno and juno.scan and juno.scan.field == field:
+			pid = juno.scan.marked_sort_target(pid, origin, aim, reach, width, lift)
+		material = field.piece_type[pid]
+		_take_piece(pid)
+	if material >= 0:
+		_show_chest(cap)
+	return material >= 0
+
+
 func start_cube() -> void:
-	if compartment.is_empty() or not Pace.baler_unlocked():  # [pace]
+	# Commit on the actual press, before another scoop pulse can spoil the
+	# indicated fill. No queued input can fire on a later load or after travel.
+	if _cubing > 0.0 or compartment.reserved_fill() <= 0.0001 or not Pace.baler_unlocked():
 		return
 	_cubing = CUBE_TIME
 	_cube_spawned = false
+	_ejected_bale = null
 	_crunched = false
 	model.shudder(CUBE_TIME * 0.45)
 	Audio.play("hydraulic", 1.0, -4.0)
@@ -1084,17 +1298,40 @@ func start_cube() -> void:
 		Vfx.burst("steam", to_global(vp), Color(0.92, 0.92, 0.9, 0.5), 0.6)
 
 
+## A press makes cargo. The +amount belongs to the sale at the scale.
+## Show the work that changed this bale's value in one compact line.
+func press_grade(info: Dictionary) -> String:
+	var streak := float(info.get("streak_bonus", 0.0))
+	var factor := float(info.get("press_mult", 1.0)) * (1.0 + streak)
+	var number := "×" + String.num(factor, 3)
+	var grade := number
+	if info.get("perfect", false):
+		grade = tr("PERFECT BALE  %s") % number
+	elif info.get("penalized", false):
+		grade = tr("OVERSTUFFED  %s") % number
+	if info.get("pure", false):
+		return tr("PURE  %s") % grade
+	if grade != number:
+		return grade
+	if streak > 0.0:
+		return tr("STREAK") + "  " + number
+	return tr("BALE READY")
+
+
 func _spawn_cube() -> void:
 	var cap: float = capacity()
 	var contents: Dictionary = compartment.take_all()
+	_scoop_timer = 0.0  # the Perfect window belonged to the ejected load
+	_break_trail()
 	var info: Dictionary = Economy.evaluate_cube(contents, cap)
 	if world.get("events") != null:
 		info = world.events.apply_bale_bonus(info)  # [events] streak tier
-	_was_in_band = false
 	model.set_fill(0.0, [0.9, 1.0])
 	EventBus.compartment_changed.emit(0.0, cap)
 	var cube: JunkCube = JunkCube.create(info["value"], info)
 	world.add_cube(cube)
+	_ejected_bale = cube
+	_full_feedback_sent = false
 	cube.global_position = to_global(model.back_hatch_point + Vector3(0, 0.05, 0.3))
 	cube.global_basis = global_basis.orthonormalized()
 	# Pushed out by the ram: slides off the lip and drops with weight.
@@ -1102,54 +1339,129 @@ func _spawn_cube() -> void:
 	cube.angular_velocity = global_transform.basis.x * -1.2
 	Audio.play("clunk", 1.0, -4.0)
 	GameState.inc_stat("cubes_made")
-	var label: String = "+" + Settings.fmt(info["value"])
-	var color: Color = Color(0.92, 0.94, 0.9)
+	var color := Color(0.92, 0.94, 0.9)
 	if info["perfect"]:
 		GameState.inc_stat("perfect_cubes")
-		label = tr("PERFECT BALE  %s") % label
 		color = Color(1.0, 0.82, 0.4)
-		Audio.play("ding", 0.9, -8.0)
+		var pitch := 1.18 if info["pure"] else 0.98
+		Audio.play("ding", pitch + float(info.get("streak_bonus", 0.0)), -8.0, 0.0)
 		model.set_happy(1.0)
 	elif info["lumpy"]:
 		GameState.inc_stat("lumpy_cubes")
-		label = tr("OVERSTUFFED  %s") % label
-		color = Color(0.8, 0.78, 0.82)
+		if info["penalized"]:
+			color = Color(0.8, 0.78, 0.82)
 	if info["pure"]:
 		GameState.inc_stat("pure_cubes")
-		label = tr("PURE  %s") % label
-	if float(info.get("streak_bonus", 0.0)) > 0.0:
-		label += tr("  (streak +%d%%)") % int(round(float(info["streak_bonus"]) * 100.0))
-	Vfx.float_text(global_position + up() * 1.9, label, color, 0.45, 0.7)
+		if not info["perfect"] and not info["penalized"]:
+			color = FxPalette.work_of(model)
+	Vfx.float_text(global_position + up() * 1.9, press_grade(info), color, 0.45, 0.7)
 	EventBus.cube_made.emit(info)
 	get_tree().create_timer(1.5).timeout.connect(func() -> void: if is_instance_valid(model): model.set_happy(0.5))
 
 
 # --- Carrying -----------------------------------------------------------------
 
-## [v9a] Goal audit: with a bale lying by the bench, E picked it up, the next E put it down, and
-## the bench never opened. At the bench with empty hands E (and its prompt) is the bench's.
-func _bench_first() -> bool:
-	return carried.is_empty() and world != null and world.has_method("near_bench") and bool(world.call("near_bench"))
+## Workbench reach is wider than bale reach. Never reserve that whole
+## circle for the menu. Face the console to use it, or step over to the
+## bale and turn away. Compare in the local ground plane, even off-world.
+func _bench_first(bale: JunkCube = null) -> bool:
+	if not carried.is_empty() or not world or not world.has_method("near_bench") or not world.call("near_bench"):
+		return false
+	if not world.has_method("bench_pos") or _cubing > 0.0:
+		return true
+	if bale == null:
+		bale = nearest_loose_cube()
+	if not bale:
+		return true
+	var at: Vector3 = world.call("bench_pos")
+	var bench := (at - global_position).slide(up())
+	var load_dir := (bale.global_position - global_position).slide(up())
+	var heading := forward().slide(up()).normalized()
+	var facing := heading.dot(bench.normalized())
+	if facing < 0.0 or load_dir.length() < 0.55:
+		return false
+	# A loose bale behind Lumi on the walk back to the console shouldn't
+	# steal the button. Turning to it, or stepping onto it, still picks it up.
+	var bale_facing := heading.dot(load_dir.normalized())
+	if facing > 0.65 and (bench.length() <= 1.25 or bale_facing < -0.5):
+		return true
+	var bonus := 0.25
+	return bench.length() - facing * bonus <= load_dir.length() - maxf(0.0, bale_facing) * bonus
+
+
+## A pile at the next hire should not keep turning E into pick up / put
+## down. Only the centre of the pad takes precedence, a little wider if
+## Juno led us here. The rim stays within pickup range even of a bale
+## sitting exactly on the console. Test the same live entry as try_use.
+func _at_bay_controls() -> bool:
+	if not world or not carried.is_empty():
+		return false
+	var ia := world.get("interactables") as Interactables
+	if not ia:
+		return false
+	var item := ia.nearest(global_position)
+	if not item.get("bay", false):
+		return false
+	var at := (item["node"] as Node3D).global_position
+	var gap := (at - global_position).slide(up()).length()
+	if gap <= 1.0:
+		return true
+	var ob := world.get("objectives") as Objectives
+	if gap >= PICKUP_RANGE - 0.25 or not ob:
+		return false
+	if ob.waypoint and ob.waypoint.points_to(at):
+		return true
+	# Both optional hires leave the beam on the street while the card
+	# invites Lumi back to this console.
+	var task := ob.current()
+	return task.has("_scoopie_offer") or task.has("_haul_offer")
+
+
+## Input and Juno share one choice, including when a bale is under the bench.
+func pickup_target() -> JunkCube:
+	if carried.size() >= carry_cap():
+		return null
+	if _cubing > 0.0:
+		# Only the bale that just came out may interrupt the closing hatch.
+		if _cube_spawned and is_instance_valid(_ejected_bale) and _pickup_score(_ejected_bale) < PICKUP_RANGE and not _bench_first(_ejected_bale):
+			return _ejected_bale
+		return null
+	var loose := nearest_loose_cube()
+	return null if loose and (_bench_first(loose) or _at_bay_controls()) else loose
 
 
 func _handle_interact() -> void:
 	if _cubing > 0.0:
+		if input.interact_pressed():
+			var fresh := pickup_target()
+			if fresh:
+				pick_up(fresh)
 		return
 	if input.interact_pressed():
 		# [v9a] The same order as the prompt (_update_hints): a bale in reach first, then the buried
 		# part. A bale pressed over a buried part showed "pick up" and E dug the part instead (the
 		# opening walk: "bale: E picks it up").
-		var c: JunkCube = nearest_loose_cube()
-		if c and carried.size() < carry_cap() and not _bench_first():
+		var c := pickup_target()
+		if c:
 			pick_up(c)
 		elif detector.can_dig() and carried.is_empty():
 			detector.dig(_on_part_found)
-		elif not carried.is_empty():
+		elif not carried.is_empty() and OrbitSites.boarding_prompt(world, global_position).is_empty():
 			place_top_cube()
 		elif world and world.has_method("try_interact"):
 			world.try_interact(self)
 	elif input.drop_pressed() and not carried.is_empty():
 		place_top_cube()
+
+
+## Only Lumi's own scrap shows a gear over the chest. Worker pickups
+## use the same salvage rules elsewhere and can pay while Lumi is idle.
+func _salvage_materials(type_id: String, vol: float) -> void:
+	var before := Currencies.have_units(GameState.get_currency("parts").to_float())
+	world.salvage_materials(type_id, vol)
+	var earned := Currencies.have_units(GameState.get_currency("parts").to_float()) - before
+	if earned > 0.0:
+		FeelFx.parts_paid(self, earned)
 
 
 ## Electronics (and rarely metal) junk sometimes yields a usable robot part.
@@ -1167,7 +1479,8 @@ func _maybe_salvage_part(type_id: String) -> void:
 			r = i
 			break
 	var t: int = randi() % Economy.parts.get("types", [1]).size()
-	RobotParts.salvage(t, r)  # [ui2] salvaged robot parts pay Parts
+	var paid := RobotParts.salvage(t, r)
+	FeelFx.parts_paid(self, paid)
 	var rd: Dictionary = Economy.rarity(r)
 	EventBus.toast.emit(tr("Found: %s") % L10nFmt.part_label(tr(str(rd.get("name", ""))), tr(str(Economy.part_type(t).get("name", "part")))) + "  " + RobotParts.gain_text(r), "reward")  # [v4calm] cut  [i18n2] [ui2]
 	Audio.play("ding", 1.3, -10.0)
@@ -1178,23 +1491,13 @@ func _on_part_found(idx: int) -> void:
 	var t: int = f.part_type[idx]
 	var r: int = f.part_rarity[idx]
 	GameState.inc_stat("parts_found")
-	RobotParts.salvage(t, r)  # [ui2] pays Parts at the rarity's value
+	var paid := RobotParts.salvage(t, r)
 	var rar: Dictionary = Economy.rarity(r)
 	var pt: Dictionary = Economy.part_type(t)
 	var col: Color = UITheme.rarity_color(r)
 	var pos: Vector3 = f.part_pos[idx]
-	# The part surfaces: a dirty little prop pops up and glints in its rarity color.
-	var mi := MeshInstance3D.new()
-	mi.mesh = AssetLib.model_mesh(str(pt.get("model", "metal_toolbox")))
-	get_tree().current_scene.add_child(mi)
-	var pu: Vector3 = up()  # [v6feel] local up: on the globe the part rose along world +Y, sideways out of the ground
-	mi.global_basis = global_basis.orthonormalized()
-	mi.global_position = pos - pu * 0.3
-	var tw := mi.create_tween()
-	tw.tween_property(mi, "global_position", pos + pu * 0.6, 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tw.tween_interval(0.8)
-	tw.tween_property(mi, "global_position", to_global(model.chest_point), 0.35)
-	tw.tween_callback(mi.queue_free)
+	FeelFx.parts_paid(self, paid, AssetLib.model_mesh(str(pt.get("model", "metal_toolbox"))), pos)
+	var pu: Vector3 = up()
 	Vfx.burst("sparkle", pos + pu * 0.6, col, 0.7)
 	Audio.play("ding", 1.0 if r < 3 else 0.8, -6.0)
 	if r >= 3:
@@ -1203,17 +1506,21 @@ func _on_part_found(idx: int) -> void:
 	EventBus.toast.emit(tr("Found: %s") % L10nFmt.part_label(tr(str(rar.get("name", ""))), tr(str(pt.get("name", "part")))) + "  " + RobotParts.gain_text(r), "reward")  # [v4calm] cut  [i18n2] [qafix] QA #20: name the Parts it paid
 
 
+func _pickup_score(c: JunkCube) -> float:
+	if c.carried or c.claimed or c.is_queued_for_deletion():
+		return INF
+	var d := c.global_position - global_position
+	d -= up() * d.dot(up()) * 0.5
+	# Prefer cubes in front.
+	return d.length() - maxf(0.0, d.normalized().dot(forward())) * 0.4
+
+
 func nearest_loose_cube() -> JunkCube:
 	var best: JunkCube = null
 	var best_d: float = PICKUP_RANGE
 	for n: Node in get_tree().get_nodes_in_group("junk_cube"):
 		var c: JunkCube = n
-		if c.carried or c.claimed:
-			continue
-		var d: Vector3 = c.global_position - global_position
-		d -= up() * d.dot(up()) * 0.5
-		# Prefer cubes in front.
-		var score: float = d.length() - maxf(0.0, d.normalized().dot(forward())) * 0.4
+		var score := _pickup_score(c)
 		if score < best_d:
 			best_d = score
 			best = c
@@ -1221,6 +1528,10 @@ func nearest_loose_cube() -> JunkCube:
 
 
 func pick_up(c: JunkCube) -> void:
+	# Lumi owns the delivery from here, even if he puts it back on the belt.
+	# Continue also brings older carried bales through this pickup.
+	if c.has_meta("crew_delivery"):
+		c.remove_meta("crew_delivery")
 	c.set_carried(true)
 	c.reparent(_stack_root, true)
 	carried.append(c)
@@ -1262,6 +1573,7 @@ func pop_carried_cube() -> JunkCube:
 	if carried.is_empty():
 		return null
 	var c: JunkCube = carried.pop_back()
+	model.load_released(c.size)
 	# Hand it back to the world's Cubes node so it persists (Depot/stations reparent it again).
 	var root: Node = world.get_node_or_null("Cubes") if world else null
 	c.reparent(root if root else get_tree().current_scene, true)
@@ -1300,7 +1612,6 @@ func place_top_cube() -> void:
 		Audio.play("thud", 1.0, -6.0)
 		rumble(0.15, 0.3, 0.08)  # [v6feel]
 		c.squish(0.18))
-	model.squash(0.2)
 
 
 ## [orbit] place_top_cube on a round planet: everything along the local up.
@@ -1320,6 +1631,7 @@ func _place_cube_sphere(c: JunkCube) -> void:
 	var dest: Vector3 = base + u * (c.size * 0.5 + 0.02)
 	var start: Vector3 = c.global_position
 	var rest_basis: Basis = global_basis.orthonormalized()
+	c.set_meta(DROP_POSE, Transform3D(rest_basis, dest))
 	var tw := c.create_tween()
 	tw.tween_method(func(t: float) -> void:
 		var top: Vector3 = (start + dest) * 0.5 + u * 0.6
@@ -1327,12 +1639,12 @@ func _place_cube_sphere(c: JunkCube) -> void:
 		, 0.0, 1.0, 0.2)
 	tw.tween_callback(func() -> void:
 		c.global_basis = rest_basis
+		c.remove_meta(DROP_POSE)
 		c.set_carried(false)
 		c.linear_velocity = Vector3.ZERO
 		Audio.play("thud", 1.0, -6.0)
 		rumble(0.15, 0.3, 0.08)  # [v6feel]
 		c.squish(0.18))
-	model.squash(0.2)
 
 
 # [v7look] The carry rig: a chunky lift tray under the stack (gunmetal, a hazard-yellow lip) held by a
@@ -1410,7 +1722,10 @@ func _update_carry_rig(delta: float) -> void:
 
 ## [v6feel] The stack's base rides Lumi's floating body (bob, lean, squash), a fixed gap over his head.
 func _seat_stack() -> void:
-	_stack_root.transform = CarryPoint.frame(model, self) * Transform3D(Basis.IDENTITY, CarryPoint.of(model, self))
+	# The spring compresses the robot. Keep its motion at the seat, but
+	# never pass the squash through to the rigid bodies on the tray.
+	var seat := CarryPoint.frame(model, self)
+	_stack_root.transform = Transform3D(seat.basis.orthonormalized(), seat * CarryPoint.of(model, self))
 
 
 func _update_stack(delta: float) -> void:
@@ -1438,6 +1753,7 @@ func _update_stack(delta: float) -> void:
 			var t: float = float(l[1]) / LIFT_TIME
 			if t >= 1.0:
 				_lifts.erase(id)
+				model.bale_seated(c.size)
 				c.set_meta("stack_yaw", float(l[3]))
 				yaw = float(l[3])
 			else:
@@ -1456,21 +1772,24 @@ func _update_stack(delta: float) -> void:
 # --- Hints / idle ---------------------------------------------------------------
 
 func _update_hints(delta: float) -> void:
+	prompt_bill.clear()
 	if cine_hold:  # [v9intro]
 		prompt = ""
 		_idle_time = 0.0
 		return
 	prompt = ""
 	var look: Variant = null
-	var near_cube: JunkCube = nearest_loose_cube()
-	if near_cube and carried.size() < carry_cap() and not _bench_first():
+	var near_cube: JunkCube = pickup_target()
+	if near_cube:
 		prompt = "pick_up"
 		look = near_cube.global_position
 	elif not carried.is_empty():
-		var depot: Node3D = world.depot if world else null
-		if depot:
-			look = depot.global_position
-			prompt = "place" if not (depot as Depot).pad_contains(global_position) else ""
+		prompt = OrbitSites.boarding_prompt(world, global_position)
+		if prompt.is_empty():
+			var depot: Node3D = world.depot if world else null
+			if depot:
+				look = depot.global_position
+				prompt = "place" if not (depot as Depot).pad_contains(global_position) else ""
 	elif world and world.field:
 		var pid: int = world.field.find_scoop_target(scoop_origin(), forward(), stat("scoop_reach") + 2.0, stat("scoop_width") + 1.5)
 		if pid >= 0:
@@ -1479,8 +1798,8 @@ func _update_hints(delta: float) -> void:
 		prompt = "dig"
 	if world and world.has_method("interact_prompt") and prompt == "":
 		prompt = world.interact_prompt(self)
-	if _cubing > 0.0:  # [v9a] E waits out the press (_handle_interact): offer nothing meanwhile. With the
-		prompt = ""  # auto-compactor the prompt said "Repair outpost" while E did nothing (travel walk).
+	if _cubing > 0.0 and near_cube == null:
+		prompt = ""
 	model.look_toward(look)
 	_update_aim()
 	# Idle: he settles, looks about, now and then fidgets; much later he dozes off (player/lumi_idle.gd).
@@ -1500,17 +1819,29 @@ func _update_hints(delta: float) -> void:
 			world.view.set_focus_hex(h if h >= 0 and world.field.hex_hub[h] == 0 else -1)
 
 
-## [v6feel] The dim reticle on the piece the next scoop pulse would take (none while the chest is
-## full, while pressing, with a bale in hand to put down first, or with another tool out).
+## The ring marks the next scoop pulse. As in _handle_scoop, a field
+## piece takes priority over the loose salvage on the landing deck.
 func _update_aim() -> void:
-	var pid: int = -1
-	if world and world.get("field") != null and world.get("view") != null and tool == Tool.SCOOP and _cubing <= 0.0 and compartment.can_accept(capacity()):
-		pid = Pace.find_scoop_target(world.field, scoop_origin(), forward(), stat("scoop_reach"), stat("scoop_width"), Pace.lift_class())
-	if pid < 0:
-		pickup_fx.aim = null
+	pickup_fx.aim = null
+	if not world or tool != Tool.SCOOP or not _scoop_ready() or not compartment.can_accept(capacity()):
 		return
-	var xf: Transform3D = world.view.piece_transform(pid)
-	var mesh: Mesh = world.view.piece_mesh(pid)
+	var source: Object = world.get("view")
+	if not source or world.get("field") == null:
+		return
+	var origin := scoop_origin()
+	var dir := forward()
+	var reach := stat("scoop_reach")
+	var width := stat("scoop_width")
+	var pid := Pace.find_scoop_target(world.field, origin, dir, reach, width, Pace.lift_class())
+	if pid < 0:
+		source = get_tree().get_first_node_in_group(&"local_salvage")
+		if not source:
+			return
+		pid = source.scoop_target(origin, dir, reach, width)
+		if pid < 0:
+			return
+	var xf: Transform3D = source.piece_transform(pid)
+	var mesh: Mesh = source.piece_mesh(pid)
 	var sc: Vector3 = xf.basis.get_scale()
 	pickup_fx.aim = xf.origin
 	pickup_fx.aim_radius = clampf(mesh.get_aabb().size.length() * 0.5 * maxf(sc.x, maxf(sc.y, sc.z)), 0.06, 0.6) if mesh else 0.15
@@ -1535,12 +1866,22 @@ func to_dict() -> Dictionary:
 	var c: Array = []
 	for cube: JunkCube in carried:
 		c.append(cube.to_dict())
-	return {
+	var cargo := {
 		"pos": [global_position.x, global_position.y, global_position.z],
 		"yaw": rotation.y,
 		"compartment": compartment.to_dict(),
 		"carried": c,
 	}
+	# The field lost these bites already. Keep each one separate because
+	# each arrival earns its own XP and salvage. Saving never pays it.
+	if not _incoming.is_empty():
+		cargo["incoming"] = _incoming.values().duplicate(true)
+	# The price bonus belongs to this load. The live combo clock,
+	# chimes, and contract awards are never restarted by Continue.
+	var events := world.get("events") as WorldEvents if world else null
+	if events and events.streak and events.streak.bale_peak > 0 and (compartment.fill > 0.0 or not _incoming.is_empty()):
+		cargo["bale_peak"] = events.streak.bale_peak
+	return cargo
 
 
 func from_dict(d: Dictionary) -> void:
@@ -1550,11 +1891,28 @@ func from_dict(d: Dictionary) -> void:
 	restore_cargo(d)
 
 
-## Portable cargo (compartment + carried stack): {"compartment": {...}, "carried": [cube dicts]}.
-## Also used when Patch arrives by rocket with the cargo he took off with.
+## Cargo stays with the planet that supplied it. A local hop carries it,
+## while a return from orbit restores this planet's stack and chest.
 func restore_cargo(d: Dictionary) -> void:
+	_incoming.clear()
+	_held_bites.clear()
 	compartment.from_dict(d.get("compartment", {}))
-	model.set_fill(compartment.ratio(capacity()), Economy.cube_rules.get("perfect_band", [0.9, 1.0]))
+	if d.get("incoming") is Array:
+		for bite: Variant in d["incoming"]:
+			if not bite is Array or bite.size() != 2 or not bite[0] is String or not Economy.junk_types.has(bite[0]):
+				continue
+			if not (bite[1] is int or bite[1] is float) or not is_finite(bite[1]) or bite[1] <= 0.0:
+				continue
+			# The scoop streak was credited at take. Only the ordinary
+			# arrival remains, on the first unpaused frame after loading.
+			compartment.reserve(bite[1])
+			_queue_field_bite(bite[0], bite[1], 0.0)
+	var events := world.get("events") as WorldEvents if world else null
+	if events and events.streak:
+		var peak: Variant = d.get("bale_peak", 0)
+		var valid := (peak is int or peak is float) and is_finite(peak) and compartment.reserved_fill() > 0.0
+		events.streak.bale_peak = clampi(int(peak), 0, events.streak.max_tier) if valid else 0
+	_show_chest(capacity())
 	EventBus.compartment_changed.emit(compartment.fill, capacity())
 	for cd: Dictionary in d.get("carried", []):
 		var cube: JunkCube = JunkCube.from_dict(cd)

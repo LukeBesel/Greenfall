@@ -72,6 +72,7 @@ static func build(v: RobotVisual) -> void:
 			body = v._gloss(Color(0.63, 0.2, 0.15), 0.2, 0.1, 0.9)
 			pale = v._gloss(Color(0.84, 0.82, 0.77), 0.22, 0.05, 0.8)
 			trim = v._gloss(Color(0.06, 0.065, 0.075), 0.15, 0.3, 1.0)
+	v.theme_paint(body, pale)
 	var mech := StandardMaterial3D.new()   # wheels and running gear: vertex-coloured dark metal
 	mech.vertex_color_use_as_albedo = true
 	mech.metallic = 0.55
@@ -176,6 +177,8 @@ static func build(v: RobotVisual) -> void:
 		fr.append(_p(ProcMesh.box(Vector3(0.04, 0.04, 0.04)), Vector3(0.16 * s7, 0.09, -0.165)))    # ram ears
 		# Joint ribs where the wings meet the centre: dark strips down the face, following its curve.
 		fr.append_array(_arc_strip(Vector3(s7 * WING_X, 0, 0), 0.028, 0.036, Transform3D.IDENTITY))
+		# Depth markers stay with the folded wings. Their caps share the heater draw.
+		fr.append(ProcMesh.part(_cy(0.013, 0.017, 0.2, 6), _marker(s7, 0.216)))
 	fr.append(_p(_cy(0.024, 0.024, 0.5, 8), Vector3(0, 0.0, -0.166), Vector3(0, 0, 90)))  # back tube
 	fr.append(_p(_cy(0.02, 0.02, 0.5, 8), Vector3(0, 0, -0.02), Vector3(0, 0, 90)))       # pivot shaft
 	v._mi(blade, ProcMesh.merge(fr), trim, Vector3.ZERO)
@@ -192,6 +195,7 @@ static func build(v: RobotVisual) -> void:
 	var hp: Array = [_p(_cy(0.016, 0.016, WING_X * 2.0, 8), edge_c, Vector3(0, 0, 90))]
 	for s9: float in [-1.0, 1.0]:
 		hp.append(ProcMesh.part(_cy(0.016, 0.016, WING_W, 8), _wing_xf(s9) * ProcMesh.xf(edge_c + Vector3(s9 * (WING_X + WING_W * 0.5), 0, 0), Vector3(0, 0, 90))))
+		hp.append(ProcMesh.part(_cy(0.024, 0.021, 0.05, 8), _marker(s9, 0.314)))
 	v._mi(blade, ProcMesh.merge(hp), heat, Vector3.ZERO)
 	# Frost chips knocked off the blade while it works (hidden at rest).
 	var ice := StandardMaterial3D.new()
@@ -199,9 +203,13 @@ static func build(v: RobotVisual) -> void:
 	ice.roughness = 0.6
 	ice.metallic = 0.0
 	var chips: Array[Node3D] = []
+	var fragments := ProcMesh.merge([
+		_p(ProcMesh.box(Vector3(0.047, 0.023, 0.029)), Vector3.ZERO, Vector3(8, -16, 21)),
+		_p(ProcMesh.box(Vector3(0.022, 0.014, 0.022)), Vector3(-0.036, 0.02, 0.01), Vector3(-6, 12, 8)),
+	])
 	for cp: Vector3 in [Vector3(-0.33, -0.1, -0.36), Vector3(0.06, -0.07, -0.33), Vector3(0.38, -0.11, -0.37)]:
 		var f := v._floater(blade, cp, 0.025)
-		v._mi(f, ProcMesh.box(Vector3(0.024, 0.014, 0.02)), ice, Vector3.ZERO, Vector3(20, randf() * 90.0, 30))
+		v._mi(f, fragments, ice, Vector3.ZERO, Vector3(20, randf() * 90.0, 30))
 		f.scale = Vector3.ONE * 0.001
 		f.visible = false
 		chips.append(f)
@@ -238,6 +246,10 @@ static func _wing_xf(s: float) -> Transform3D:
 	return Transform3D(Basis(Vector3.UP, deg_to_rad(s * WING_DEG)), h) * Transform3D(Basis.IDENTITY, -h)
 
 
+static func _marker(s: float, y: float) -> Transform3D:
+	return _wing_xf(s) * ProcMesh.xf(Vector3(s * (WING_X + WING_W + 0.008), y, -0.245))
+
+
 ## Slats of width `w` along the blade's arc at `at` (blade space), concave to the front.
 static func _arc_strip(at: Vector3, w: float, thick: float, xf: Transform3D, n: int = 6) -> Array:
 	var parts: Array = []
@@ -266,6 +278,8 @@ static func _blade_pale_mesh() -> ArrayMesh:
 		var w: Transform3D = _wing_xf(s)
 		parts.append(ProcMesh.part(ProcMesh.box(Vector3(WING_W, 0.026, 0.055)), w * ProcMesh.xf(top + Vector3(s * (WING_X + WING_W * 0.5), 0, 0), Vector3(-15, 0, 0))))
 		parts.append(ProcMesh.part(ProcMesh.box(Vector3(0.022, 0.3, 0.1)), w * ProcMesh.xf(Vector3(s * (WING_X + WING_W + 0.008), 0.0, -0.245))))
+		for y: float in [0.206, 0.257]:
+			parts.append(ProcMesh.part(_cy(0.018, 0.018, 0.022, 6), _marker(s, y)))
 	return ProcMesh.merge(parts)
 
 
@@ -469,7 +483,7 @@ static func animate(v: RobotVisual, speed: float, working: bool, delta: float) -
 		v._head.rotation.z = rz0 + sin(qt * TAU * 9.0) * 0.07 * head_sh
 	_head_bias(v, -0.2 * _env(u, 0.56, 0.7, 0.86, 1.0) * q.y, 0.0, delta)
 	var heat: StandardMaterial3D = v.get_meta("fp_heat")
-	heat.emission_energy_multiplier = 0.55 * e * (0.93 + 0.07 * sin(t * 1.1))
+	heat.emission_energy_multiplier = 0.9 * e * (1.0 if Settings.reduced_motion else 0.93 + 0.07 * sin(t * 1.1))
 	heat.albedo_color = Color(0.2, 0.18, 0.17).lerp(Color(0.36, 0.19, 0.12), e)
 	var chips: Array = v.get_meta("fp_chips")
 	for i: int in chips.size():
@@ -478,6 +492,7 @@ static func animate(v: RobotVisual, speed: float, working: bool, delta: float) -
 			f.set_meta("base0", f.get_meta("base"))
 		var base: Vector3 = f.get_meta("base0")
 		var qs: float = 0.0
+		var spray: float = 0.0
 		if u >= 0.0:
 			# Shaken loose off the top lip one after another; they drop to the ice ahead of the
 			# blade, lie there a moment and are gone.
@@ -486,10 +501,16 @@ static func animate(v: RobotVisual, speed: float, working: bool, delta: float) -
 			var floor_y: float = -0.2 - (HOVER_LIFT if v.hover else 0.0)
 			base = Vector3(base.x * 0.85, maxf(0.17 - 3.6 * tau * tau, floor_y), -0.3 - 0.2 * minf(tau, 0.4))
 			qs = smoothstep(ur - 0.07, ur, u) * (1.0 - smoothstep(0.86, 1.0, u)) * q.y * 2.0
+		elif e > 0.03 and not Settings.reduced_motion:
+			# The curved blade flings ice up and out to either side in staggered arcs.
+			var flight := fposmod(t * 1.4 + float(i) / 3.0, 1.0)
+			base = Vector3(base.x * (1.0 + 0.3 * flight), -0.11 + 0.72 * flight * (1.0 - flight), base.z - 0.14 * flight)
+			spray = e * smoothstep(0.0, 0.08, flight) * (1.0 - smoothstep(0.72, 1.0, flight))
 		f.set_meta("base", base)
-		f.visible = e > 0.03 or qs > 0.01
-		f.scale = Vector3.ONE * maxf(maxf(e, qs), 0.001)
-		f.rotate_object_local(Vector3(0.3, 1, 0.2).normalized(), delta * (0.9 + 5.0 * qs))
+		f.visible = (spray > 0.03 or qs > 0.01) and not Settings.reduced_motion
+		f.scale = Vector3.ONE * maxf(maxf(spray, qs), 0.001)
+		if f.visible:
+			f.rotate_object_local(Vector3(0.3, 1, 0.2).normalized(), delta * (0.9 + 5.0 * maxf(qs, spray)))
 	if v.has_meta("fp_treads"):
 		var d: float = _lug_pitch()
 		var o: float = fposmod(float(v.get_meta("fp_tread_o", 0.0)) + speed * delta, d)

@@ -2,26 +2,38 @@ class_name Museum
 extends Node3D
 ## [eggs2] Lumi's collection and the Museum (data/museum.json). Every collectible in the game is an
 ## exhibit: picked-up gnomes, Biscuit's shell, the time capsule, the last broadcast, the memory
-## shards, trinkets, curiosities and the planet relics. The Codex Collection page lists them; the
-## Museum, a late build Lumi leaves behind at Verdance's Cradle Returns (once the Cradle has
-## answered), shows each on a plinth, a ghost of it on the plinths still empty. Filling every
+## shards, trinkets, curiosities, planet relics and personal keepsakes. The Codex lists the
+## collection anywhere. One hall at Landing Yard holds a plinth for each entry. Filling every
 ## plinth is the 100% goal: flags.museum_complete, the "museum_complete" achievement and a small
 ## moment (the gnomes salute). Other planets plug in by adding exhibits (kind relic / flag / egg).
 
 const PATH: String = "res://data/museum.json"
 const PLINTH_GAP: float = 1.75
+const COLUMNS := 8
+const ROW_GAP := 3.0
 
 static var _cfg: Dictionary = {}
+static var _shard_total: int = -1
 
 var world: Node
 var plinths: Dictionary = {}  # exhibit id -> Node3D (the plinth)
 var gnome_bed: EggDisplay
 var _site: Node3D  # the plot sign before it is built
+var _refresh_in := 0.0
+var _count: Label3D
+var _roof: Node3D
+var _interior: AABB
 
 
 static func cfg() -> Dictionary:
 	if _cfg.is_empty():
 		_cfg = Economy.read_json(PATH)
+		# A single source of names, hints and models for the find and its plinth.
+		for planet: String in Treasures.planets():
+			for d: Dictionary in Treasures.list(planet):
+				_cfg["exhibits"].append({"id": str(d["id"]), "kind": "treasure",
+					"planet": planet, "name": d["name"], "hint": d["hint"], "note": d["note"],
+					"site": int(d["site"]), "prop": d["kind"], "shape": "box", "color": "#ffb342"})
 	return _cfg
 
 
@@ -49,26 +61,22 @@ static func cost() -> Dictionary:
 static func progress(x: Dictionary) -> Vector2i:
 	var ref: String = str(x.get("ref", ""))
 	match str(x.get("kind", "")):
+		"treasure":
+			return Vector2i(1 if Treasures.is_found(str(x["id"])) else 0, 1)
 		"egg":
-			return Vector2i(1 if EasterEggs.is_found(ref) else 0, 1)
+			return Vector2i(1 if Codex.kept_curiosity(ref) else 0, 1)
 		"egg_parts":
 			var total: int = 1
 			for e: Dictionary in Codex.egg_defs():
 				if str(e["id"]) == ref:
 					total = int(e.get("parts", 1))
-			return Vector2i(mini(EggCollect.count(ref), total), total)
+			return Vector2i(mini(Codex.kept_parts(ref).size(), total), total)
 		"eggs":
-			var n: int = 0
-			var t: int = 0
-			for e: Dictionary in Codex.egg_defs():
-				if str(e.get("where", "")) == "new_world":
-					continue
-				t += 1
-				n += 1 if EasterEggs.is_found(str(e["id"])) else 0
-			return Vector2i(n, t)
+			return Vector2i(Codex.curiosities_found(), Codex.curiosities_total())
 		"shards":
-			var all: Array = Economy.read_json("res://data/shards.json").get("shards", [])
-			return Vector2i(mini((GameState.flags.get("shards_found", []) as Array).size(), all.size()), all.size())
+			if _shard_total < 0:
+				_shard_total = (Economy.read_json("res://data/shards.json").get("shards", []) as Array).size()
+			return Vector2i(mini((GameState.flags.get("shards_found", []) as Array).size(), _shard_total), _shard_total)
 		"trinkets":
 			return Vector2i(Collection.count(), Collection.total())
 		"relic":
@@ -106,9 +114,13 @@ static func built() -> bool:
 	return bool(GameState.flags.get("museum_built", false))
 
 
-## The Museum's site: Verdance's Cradle Returns (the Homeward launch base), once the Cradle has answered.
+## The hall is optional. Offer it when the six towns can keep working without
+## Lumi. Saves from the original campaign retain their unlock on return.
 static func unlocked() -> bool:
-	return Homeward.answered() or DevHooks.has("museum")
+	if built() or Homeward.answered() or DevHooks.has("museum") or DevHooks.has("museum-built"):
+		return true
+	return Homeward.current_planet() == 0 and Homeward.leave_ready(0) \
+		and HubPlan.restored_main("verdance") >= HubPlan.main_total("verdance")
 
 
 static func site_here(w: Node) -> bool:
@@ -119,9 +131,9 @@ static func site_here(w: Node) -> bool:
 
 static func blocker() -> String:
 	if not unlocked():
-		return TranslationServer.translate("The Cradle has to answer first (Cradle Returns)")
+		return TranslationServer.translate("Wake all six bases and reach Verdance's departure goal.")
 	if not GameState.can_afford_all(cost()):
-		return TranslationServer.translate("Not enough %s, parts or seeds") % Currencies.local_unit()  # [planets-money]
+		return TranslationServer.translate("Not enough %s or parts.") % Currencies.local_unit()
 	return ""
 
 
@@ -151,7 +163,11 @@ static func dev_sample() -> void:
 # --- In the world -----------------------------------------------------------------------
 
 static func attach(w: Node) -> Museum:
-	if not site_here(w) or not unlocked():
+	if w == null or not unlocked():
+		return null
+	if w.has_node("Museum"):
+		return w.get_node("Museum") as Museum
+	if not site_here(w) and not (built() and Homeward.current_planet() == 0):
 		return null
 	var m := Museum.new()
 	m.name = "Museum"
@@ -164,14 +180,23 @@ static func attach(w: Node) -> Museum:
 func _pos() -> Vector3:
 	var p: Array = cfg().get("pos", [-15.0, 4.0])
 	var v := Vector3(float(p[0]), 0.0, float(p[1]))
-	if world and world.get("field") != null and world.field and world.field.layout:
+	if world and world.get("field") != null and not world.field is SphereField and world.field.layout:
 		v.y = clampf(world.field.layout.height_at(v.x, v.z), 0.0, 0.3)
 	return v
 
 
 func _setup() -> void:
-	global_position = _pos()
-	rotation.y = deg_to_rad(float(cfg().get("yaw_deg", 0.0)))
+	var orbit := world.get("orbit") as SliceOrbit
+	if orbit:
+		# Use the same tangent frame as the bench and telescope. The hall
+		# stays at hub zero through walks and rocket trips between towns.
+		var slot := orbit.yard_slot("museum", _pos())
+		global_transform = (slot[0] as Node3D).global_transform * (slot[1] as Transform3D)
+	else:
+		global_position = _pos()
+	rotate_object_local(Vector3.UP, deg_to_rad(float(cfg().get("yaw_deg", 0.0))))
+	if DevHooks.has("museum-sample"):
+		dev_sample()
 	if DevHooks.has("museum-built"):
 		GameState.flags["museum_built"] = true
 	if built():
@@ -216,9 +241,8 @@ func _try_build() -> void:
 
 ## [camp2] Pays and builds the hall (the Hub tab's build list calls this). False if blocked.
 func build_from_hub() -> bool:
-	if blocker() != "" or built():
+	if built() or not site_here(world) or blocker() != "" or not GameState.spend_all(cost()):
 		return false
-	GameState.spend_all(cost())
 	GameState.flags["museum_built"] = true
 	GameState.inc_stat("museum_built")
 	if _site:
@@ -232,7 +256,13 @@ func build_from_hub() -> bool:
 	return true
 
 
-## The hall: an open pavilion (floor, back and side walls, a roof on slim columns), two rows of plinths.
+## The gap between the middle plinths leaves a path from the doors to every row.
+static func plinth_pos(index: int, depth: float) -> Vector3:
+	var col := index % COLUMNS
+	var x := (col - (COLUMNS - 1) * 0.5) * PLINTH_GAP
+	return Vector3(x + signf(x) * 0.6, 0.25, -depth + 1.6 + (index / COLUMNS) * ROW_GAP)
+
+
 func _build_hall(animate: bool) -> void:
 	var hall := Node3D.new()
 	hall.name = "Hall"
@@ -243,34 +273,35 @@ func _build_hall(animate: bool) -> void:
 	var trim := StandardMaterial3D.new()
 	trim.albedo_color = Color(0.32, 0.5, 0.36)
 	trim.roughness = 0.6
-	var w: float = 14.0
-	var d: float = 9.0
+	var xs := exhibits()
+	var w: float = 17.5
+	var d: float = maxf(9.0, ceilf(xs.size() / float(COLUMNS)) * ROW_GAP + 1.0)
+	_keep_floor_clear(w, d)
+	_interior = AABB(Vector3(-w * 0.5 - 0.8, -2, -d - 0.8), Vector3(w + 1.6, 8, d + 3.3))
 	hall.add_child(EggProps.mesh(ProcMesh.box(Vector3(w + 0.6, 0.25, d + 0.6)), stone, Vector3(0, 0.12, -d * 0.5)))
 	hall.add_child(EggProps.mesh(ProcMesh.box(Vector3(w, 3.2, 0.3)), stone, Vector3(0, 1.85, -d + 0.15)))
 	for s: float in [-1.0, 1.0]:
 		hall.add_child(EggProps.mesh(ProcMesh.box(Vector3(0.3, 3.2, d * 0.6)), stone, Vector3(s * (w * 0.5 - 0.15), 1.85, -d + d * 0.3)))
 		hall.add_child(EggProps.mesh(ProcMesh.cyl(0.14, 0.16, 3.2, 12), stone, Vector3(s * (w * 0.5 - 0.3), 1.85, -0.3)))
-	hall.add_child(EggProps.mesh(ProcMesh.box(Vector3(w + 0.8, 0.22, d + 0.8)), stone, Vector3(0, 3.55, -d * 0.5)))
-	hall.add_child(EggProps.mesh(ProcMesh.box(Vector3(w + 0.82, 0.08, d + 0.82)), trim, Vector3(0, 3.42, -d * 0.5)))
+	_roof = Node3D.new()
+	_roof.name = "Roof"
+	hall.add_child(_roof)
+	_roof.add_child(EggProps.mesh(ProcMesh.box(Vector3(w + 0.8, 0.22, d + 0.8)), stone, Vector3(0, 3.55, -d * 0.5)))
+	_roof.add_child(EggProps.mesh(ProcMesh.box(Vector3(w + 0.82, 0.08, d + 0.82)), trim, Vector3(0, 3.42, -d * 0.5)))
+	_roof.add_child(YardArt.museum_roof(w, d).mi(0.12, "Skylights"))
 	var sign_y: float = 3.1
 	hall.add_child(EggProps.label(tr("THE MUSEUM OF COMING BACK"), 54, Color(0.25, 0.4, 0.3), Vector3(-3.0, sign_y, -0.12)))
 	hall.add_child(EggProps.label(tr("everything Lumi found, kept for whoever comes next"), 26, Color(0.35, 0.38, 0.35), Vector3(-3.0, sign_y - 0.22, -0.12)))
+	_count = EggProps.label(tr("%d / %d complete") % [filled(), xs.size()], 32, Color(0.25, 0.4, 0.3), Vector3(3.0, sign_y, -0.12))
+	hall.add_child(_count)
 	var lamp: OmniLight3D = EggProps.glow(Color(1.0, 0.9, 0.75), 1.4, 12.0, Vector3(0, 3.0, -d * 0.5))
 	hall.add_child(lamp)
 	EggProps.collider(hall, Vector3(w, 3.2, 0.3), Vector3(0, 1.6, -d + 0.15))
 	for s: float in [-1.0, 1.0]:
 		EggProps.collider(hall, Vector3(0.3, 3.2, d * 0.6), Vector3(s * (w * 0.5 - 0.15), 1.6, -d + d * 0.3))
-	# Plinths: back row along the wall, front row in the middle.
-	var xs: Array = exhibits()
-	var per_row: int = int(ceil(xs.size() / 2.0))
 	for i: int in xs.size():
-		var row: int = i / per_row
-		var col: int = i % per_row
-		var n_in_row: int = per_row if row == 0 else xs.size() - per_row
-		var x: float = (col - (n_in_row - 1) * 0.5) * PLINTH_GAP
-		var z: float = -d + 1.6 if row == 0 else -d * 0.42
 		var p: Node3D = _plinth(xs[i])
-		p.position = Vector3(x, 0.25, z)
+		p.position = plinth_pos(i, d)
 		hall.add_child(p)
 		plinths[str(xs[i]["id"])] = p
 	YardArt.kitify(hall)  # [yard] bevelled kit parts and shaders for the hall and plinths
@@ -281,13 +312,74 @@ func _build_hall(animate: bool) -> void:
 		hall.scale = Vector3(1, 0.02, 1)
 		var tw := hall.create_tween()
 		tw.tween_property(hall, "scale", Vector3.ONE, 1.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		Vfx.burst("confetti", global_position + Vector3(0, 3.0, 0), Color.WHITE)
+		Vfx.burst("confetti", to_global(Vector3(0, 3.0, 0)), Color.WHITE)
 	if check_complete():
 		_complete_moment.call_deferred()
+	_register_salute()
+
+
+## Reserve the floor only once the hall exists. The yard's normal cleanup
+## moves remaining trash clear of the new walls, including on old saves.
+func _keep_floor_clear(w: float, d: float) -> void:
+	var orbit := world.get("orbit") as SliceOrbit if world else null
+	if not orbit or not orbit.globe:
+		return
+	var clear := orbit.globe.yard_keep_out()
+	if not clear:
+		return
+	clear.add_clear_box(global_transform.translated_local(Vector3(0, 0, -d * 0.5)), Vector2(w, d) * 0.5 + Vector2.ONE)
+	var f := orbit.globe.field
+	if f and f.after_lay.is_valid():
+		for c: int in f.small_only:
+			if f.materialized[c] == 1 and not f.is_clean(c):
+				f.after_lay.call(c)
+
+
+func _register_salute() -> void:
 	if world and world.get("interactables") != null and gnome_bed:
 		world.interactables.register(gnome_bed, 1.8, tr("E   salute the Gnome Patrol"), func() -> void:
 			gnome_bed.salute(world.patch.global_position if world.patch else gnome_bed.global_position + Vector3(0, 0, 2)),
-			func() -> bool: return EggCollect.count("gnomes") >= gnome_bed.total)
+			func() -> bool: return Codex.kept_parts("gnomes").size() >= gnome_bed.total)
+
+
+func _process(delta: float) -> void:
+	if _roof and world:
+		var player := world.get("patch") as Node3D
+		if player:
+			_roof.visible = not _interior.has_point(to_local(player.global_position))
+	_refresh_in -= delta
+	if _refresh_in > 0.0 or plinths.is_empty():
+		return
+	_refresh_in = 1.0
+	_refresh_exhibits()
+
+
+## Finds made after construction replace their own plinth, without rebuilding
+## the whole hall or charging again. The close-up and progress use the same data.
+func _refresh_exhibits() -> void:
+	var changed := false
+	for x: Dictionary in exhibits():
+		var id := str(x["id"])
+		var old := plinths.get(id) as Node3D
+		if old == null or old.get_meta("progress") == progress(x):
+			continue
+		var is_gnomes := id == "gnomes"
+		if is_gnomes and world and world.get("interactables") != null:
+			world.interactables.unregister(gnome_bed)
+		var replacement := _plinth(x)
+		replacement.position = old.position
+		var hall := old.get_parent()
+		old.free()
+		hall.add_child(replacement)
+		YardArt.kitify(replacement)
+		plinths[id] = replacement
+		if is_gnomes:
+			_register_salute()
+		changed = true
+	if changed:
+		_count.text = tr("%d / %d complete") % [filled(), exhibits().size()]
+		if check_complete():
+			_complete_moment.call_deferred()
 
 
 static func _ghost_mat() -> StandardMaterial3D:
@@ -326,6 +418,7 @@ func _plinth(x: Dictionary) -> Node3D:
 	var p := Node3D.new()
 	p.name = "Plinth_" + str(x["id"])
 	var prog: Vector2i = progress(x)
+	p.set_meta("progress", prog)
 	var full: bool = prog.x >= prog.y
 	var stone := StandardMaterial3D.new()
 	stone.albedo_color = Color(0.95, 0.94, 0.9) if prog.x > 0 else Color(0.7, 0.72, 0.74)
@@ -349,6 +442,7 @@ func _plinth(x: Dictionary) -> Node3D:
 	if kind == "egg_parts" and str(x.get("prop", "")) != "":
 		var prop: String = str(x["prop"])
 		gnome_bed = EggDisplay.make(str(x.get("ref", "")), prog.y, "", func(i: int) -> Node3D: return EggProps.build(prop, i), 0.24, 0.6)
+		gnome_bed.refresh(Codex.kept_parts(str(x["ref"])))
 		_strip_colliders(gnome_bed)
 		top.add_child(gnome_bed)
 		# Ghosts stand in the slots still empty.
@@ -359,6 +453,8 @@ func _plinth(x: Dictionary) -> Node3D:
 				g.position = gnome_bed.figures[i].position
 				g.scale = gnome_bed.figures[i].scale
 				gnome_bed.add_child(g)
+		return p
+	if prog.x == 0:
 		return p
 	var piece: Node3D = _piece(x, prog)
 	if piece:
@@ -372,7 +468,7 @@ func _piece(x: Dictionary, prog: Vector2i) -> Node3D:
 	var n := Node3D.new()
 	var prop: String = str(x.get("prop", ""))
 	if prop != "":
-		var m: Node3D = EggProps.build(prop, 0)
+		var m: Node3D = TreasureProps.build(prop) if x.get("kind") == "treasure" else EggProps.build(prop, 0)
 		_strip_colliders(m)
 		n.add_child(m)
 		var aabb: AABB = _aabb(m)
@@ -398,8 +494,7 @@ func _piece(x: Dictionary, prog: Vector2i) -> Node3D:
 			n.add_child(EggProps.mesh(ProcMesh.cyl(0.05, 0.1, 0.18, 8), Mats.metal("brass"), Vector3(0, 0.09, 0)))
 		_:
 			# A tray of tokens, one per find (shards: glowing slivers; trinkets/curiosities: little boxes).
-			var total: int = mini(prog.y, 24)
-			var shown: int = int(round(float(prog.x) / maxf(prog.y, 1) * total))
+			var total := prog.y
 			var shard: bool = str(x.get("shape", "")) == "shard"
 			var lit := StandardMaterial3D.new()
 			lit.albedo_color = Color(0.7, 0.95, 1.0) if shard else Color(0.95, 0.8, 0.45)
@@ -407,13 +502,15 @@ func _piece(x: Dictionary, prog: Vector2i) -> Node3D:
 			lit.emission = Color(0.5, 0.9, 1.0)
 			lit.emission_energy_multiplier = 0.8
 			n.add_child(EggProps.mesh(ProcMesh.box(Vector3(0.95, 0.04, 0.85)), Mats.metal("dark_steel"), Vector3(0, 0.02, 0)))
-			var cols: int = 6
-			for i: int in total:
-				var px: float = (i % cols - (cols - 1) * 0.5) * 0.14
-				var pz: float = (i / cols - 1.5) * 0.18
-				var mesh_: Mesh = ProcMesh.box(Vector3(0.04, 0.16, 0.02)) if shard else ProcMesh.box(Vector3(0.09, 0.07, 0.09))
-				var mi: MeshInstance3D = EggProps.mesh(mesh_, lit if i < shown else _ghost_mat(), Vector3(px, 0.1 if shard else 0.075, pz), Vector3(0, 20.0 * (i % 3), 8.0 if shard else 0.0))
-				n.add_child(mi)
+			# The tray fits the entire set. Every pickup adds a visible token.
+			var cols := maxi(1, ceili(sqrt(float(total))))
+			var rows := ceili(float(total) / cols)
+			var pitch := minf(0.16, 0.8 / cols)
+			var token := ProcMesh.box(Vector3(0.04, 0.16, 0.02)) if shard else ProcMesh.box(Vector3(pitch * 0.65, 0.07, pitch * 0.65))
+			for i: int in mini(prog.x, total):
+				var px := (i % cols - (cols - 1) * 0.5) * pitch
+				var pz := (i / cols - (rows - 1) * 0.5) * pitch
+				n.add_child(EggProps.mesh(token, lit, Vector3(px, 0.1 if shard else 0.075, pz), Vector3(0, 20.0 * (i % 3), 8.0 if shard else 0.0)))
 	return n
 
 
@@ -446,7 +543,7 @@ static func _rel_xf(root: Node3D, n: Node3D) -> Transform3D:
 func _complete_moment() -> void:
 	Achievements.check_all()
 	EventBus.toast.emit(tr("Every plinth is full. The Museum is complete: everything Lumi found, kept for whoever comes next."), "story")
-	Vfx.burst("confetti", global_position + Vector3(0, 3.0, -4.0), Color.WHITE)
+	Vfx.burst("confetti", to_global(Vector3(0, 3.0, -4.0)), Color.WHITE)
 	Audio.play("chime", 1.0, -4.0)
 	if gnome_bed:
 		get_tree().create_timer(1.0, false).timeout.connect(func() -> void:
@@ -461,8 +558,15 @@ func _dev_spawn() -> void:
 		return
 	var fwd: Vector3 = global_transform.basis.z
 	var p: Vector3 = global_position + fwd * DevHooks.get_f("museum-dist", 3.5) + global_transform.basis.x * DevHooks.get_f("museum-side", 0.0)
-	world.patch.global_position = Vector3(p.x, global_position.y + 0.3, p.z)
-	world.patch.rotation.y = atan2(fwd.x, fwd.z)
-	world.cam.yaw = world.patch.rotation.y + DevHooks.get_f("museum-yaw", 0.0)
-	world.cam.snap()
+	var orbit := world.get("orbit") as SliceOrbit
+	if orbit:
+		var face := (-fwd).rotated(global_basis.y, DevHooks.get_f("museum-yaw", 0.0))
+		world.patch.place_on_sphere(p + global_basis.y * 0.3, face)
+		if orbit.cam:
+			orbit.cam.reset_frame(face)
+	else:
+		world.patch.global_position = Vector3(p.x, global_position.y + 0.3, p.z)
+		world.patch.rotation.y = atan2(fwd.x, fwd.z)
+		world.cam.yaw = world.patch.rotation.y + DevHooks.get_f("museum-yaw", 0.0)
+		world.cam.snap()
 	print("[museum] Lumi at the Museum (%s), %d / %d exhibits full" % [str(global_position), filled(), exhibits().size()])

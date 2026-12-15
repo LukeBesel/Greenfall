@@ -8,20 +8,70 @@ extends RefCounted
 
 static var _held: Array[Resource] = []
 static var _paths: PackedStringArray = []
+static var _serial: PackedStringArray = []
 
 
-static func model_ids() -> PackedStringArray:
+## On software Vulkan the loading screen can stall for good when many
+## scene imports compete with renderer readbacks. Keep the mesh worker,
+## but feed it from files opened one at a time on the main thread.
+static func _serial_imports(driver: String, adapter_type: int, adapter: String) -> bool:
+	if driver != "vulkan":
+		return false
+	var name := adapter.to_lower()
+	return adapter_type == RenderingDevice.DEVICE_TYPE_CPU or "llvmpipe" in name or "lavapipe" in name or "swiftshader" in name
+
+
+static func _queue(path: String, serial: bool) -> void:
+	if ResourceLoader.has_cached(path) or not ResourceLoader.exists(path):
+		return
+	if serial:
+		if not _serial.has(path):
+			_serial.append(path)
+	elif ResourceLoader.load_threaded_request(path, "", false) == OK:
+		_paths.append(path)
+
+
+static func _open_serial() -> void:
+	for path: String in _serial:
+		var r: Resource = load(path)
+		if r:
+			_held.append(r)
+		await BuildBudget.check("preload file")
+	_serial.clear()
+
+
+static func _junk_ids() -> PackedStringArray:
 	var ids := PackedStringArray()
 	for tid: Variant in Economy.junk_types:
 		for m: Variant in (Economy.junk_types[tid] as Dictionary).get("models", []):
 			var id: String = str((m as Dictionary).get("id", "")) if m is Dictionary else str(m)
 			if id != "" and not ids.has(id):
 				ids.append(id)
+	return ids
+
+
+static func model_ids() -> PackedStringArray:
+	var ids := _junk_ids()
 	for d: Variant in Economy.landmarks_for(""):
 		var id2: String = str((d as Dictionary).get("id", "")) if d is Dictionary else ""
 		if id2 != "" and not ids.has(id2):
 			ids.append(id2)
 	return ids
+
+
+## The title has already built the litter meshes. Their PackedScenes may
+## be gone, but a mesh or its LOD needs nothing else from the file. A
+## named part, garden variant or city kit still needs the original scene.
+static func _cached_junk(entries: Array) -> Dictionary:
+	var cached: Dictionary = {}
+	for id: String in _junk_ids():
+		if AssetLib._meshes.get(id) is Mesh:
+			cached[id] = true
+	for entry: Variant in entries:
+		var spec := str(entry)
+		if spec.begins_with("part:"):
+			cached.erase(spec.substr(5).get_slice("::", 0))
+	return cached
 
 
 ## [v5load] Models the rest of the build loads one by one on the main thread (street props, the
@@ -52,6 +102,7 @@ static func warm() -> void:
 	if not BuildBudget.active() or DevHooks.has("orbit-no-preload") or DevHooks.has("record-preload"):
 		return
 	var was: bool = AssetLib.tracing
+	await _open_serial()
 	for tp: String in _paths.duplicate():  # the build's textures: wait for them, then hold them
 		if not tp.contains("/textures/"):
 			continue
@@ -112,11 +163,14 @@ static var _snapped: Dictionary = {}
 static func snapshot(id: String) -> void:
 	if _snapped.has(id) or not AssetLib.has_model(id):
 		return
-	_snapped[id] = true
+	_snapped[id] = null
 	var path: String = AssetLib.MODEL_DIR % [id, id]
 	while BuildBudget.active() and _paths.has(path) and ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 		await BuildBudget.pause("preload " + id)
-	AssetLib.snapshot_model(id)
+	# A biome landmark may be absent from the initial preload list.
+	# Keep its scene beside the surface copies until done(). Otherwise
+	# the worker reopens the file and waits for fresh renderer readbacks.
+	_snapped[id] = AssetLib.snapshot_model(id)
 	await BuildBudget.check("preload snapshot")
 
 
@@ -128,19 +182,25 @@ static func done() -> void:
 
 static func start() -> int:
 	_paths.clear()
+	_serial.clear()
 	if DevHooks.has("orbit-no-preload"):  # A/B for load timing
 		return 0
 	if not BuildBudget.threads_ok():  # [v12load] headless: loader threads must not make meshes beside the build's
 		return 0
+	var serial := _serial_imports(
+		RenderingServer.get_current_rendering_driver_name(),
+		RenderingServer.get_video_adapter_type(),
+		RenderingServer.get_video_adapter_name()
+	)
 	var ids: PackedStringArray = PackedStringArray()
-	for e: Variant in listed():  # [v5load] the build's own models first: they are needed first
+	var entries := listed()
+	var cached := _cached_junk(entries)
+	for e: Variant in entries:  # [v5load] the build's own models first: they are needed first
 		var lid: String = str(e)
 		if lid.begins_with("lite:"):
 			lid = lid.substr(5).get_slice("@", 0)
 		if lid.begins_with("tex:"):  # a texture the build loads: its path
-			var tp: String = lid.substr(4)
-			if not ResourceLoader.has_cached(tp) and ResourceLoader.exists(tp) and ResourceLoader.load_threaded_request(tp, "", false) == OK:
-				_paths.append(tp)
+			_queue(lid.substr(4), serial)
 			continue
 		if lid.begins_with("part:"):
 			lid = lid.substr(5).get_slice("::", 0)
@@ -150,18 +210,15 @@ static func start() -> int:
 		if not ids.has(jid):
 			ids.append(jid)
 	for id: String in ids:
-		if not AssetLib.has_model(id):
+		if cached.has(id) or not AssetLib.has_model(id):
 			continue
-		var path: String = AssetLib.MODEL_DIR % [id, id]
-		if ResourceLoader.has_cached(path) or not ResourceLoader.exists(path):
-			continue
-		if ResourceLoader.load_threaded_request(path, "", false) == OK:
-			_paths.append(path)
-	return _paths.size()
+		_queue(AssetLib.MODEL_DIR % [id, id], serial)
+	return _paths.size() + _serial.size()
 
 
 ## Wait for the requests (normally long done) and hold the results.
 static func finish() -> void:
+	await _open_serial()  # recording or an abbreviated build can skip warm()
 	for path: String in _paths:
 		while BuildBudget.active() and ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 			await BuildBudget.pause("preload wait")  # [v5load] never block a frame on a slow disk

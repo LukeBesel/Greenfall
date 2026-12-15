@@ -113,11 +113,22 @@ static func spacer(h: float = 0.0, expand: bool = false) -> Control:
 	return c
 
 
-## Cost in the three currencies with their icons: [cube] 1.2K  [part] 40. Amounts the player
-## can't afford yet turn red. set_cost({}) shows `free_text`.
+## The rocket pad and system map quote the same exact amounts as the bench.
+static func flight_price(cost: Dictionary) -> CostRow:
+	var row := CostRow.new(20, 14)
+	row.set_cost(cost)
+	row.mouse_filter = Control.MOUSE_FILTER_PASS
+	row.tooltip_text = Currencies.cost_text(cost, 1.0, true)
+	row.accessibility_name = row.tooltip_text
+	return row
+
+
+## Exact price in the local currency and Parts with their icons. Amounts the player
+## can't afford yet are muted. set_cost({}) shows `free_text`.
 class CostRow extends HBoxContainer:
 	var px: float = 22.0
 	var font_size: int = 20
+	var settled := false  # Past payments remain legible even after the wallet runs low.
 	var show_missing: bool = false  # [g7] "35 need 35" said it twice; the line above the button says "Need 35 more cubes."
 	var _sig: String = ""
 
@@ -127,14 +138,21 @@ class CostRow extends HBoxContainer:
 		add_theme_constant_override("separation", 6)
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
-	func set_cost(cost: Dictionary, free_text: String = "") -> void:
+	## A protected reserve raises the wallet threshold without raising the price.
+	func set_cost(cost: Dictionary, free_text: String = "", required: Dictionary = {}) -> void:
 		var f: Dictionary = Currencies.fold(cost)
+		var thresholds := f if required.is_empty() else Currencies.fold(required)
+		var funded := {}
 		var bits: Array[String] = []
 		for id: String in Currencies.IDS:
 			var v: float = float(f.get(id, 0.0))
 			if v > 0.0:
-				var have: float = GameState.get_currency(id).to_float()
-				bits.append("%s=%s:%s" % [id, str(v), "ok" if have >= v else str(floorf(have))])
+				var due := float(thresholds.get(id, v))
+				funded[id] = settled or GameState.can_afford(id, BigNum.from_float(due))
+				var state := "ok" if funded[id] else "short"
+				if not funded[id] and show_missing:
+					state = str(Currencies.missing(id, due))
+				bits.append("%s=%s:%s" % [id, str(v), state])
 		var sig: String = ",".join(bits) + "|" + free_text
 		if sig == _sig:
 			return
@@ -152,14 +170,14 @@ class CostRow extends HBoxContainer:
 				gap.custom_minimum_size = Vector2(10, 0)
 				add_child(gap)
 			any = true
-			var ok: bool = GameState.can_afford(id, BigNum.from_float(v))
-			add_child(CurrencyIcon.new(id, px, CurrencyIcon.tint(id) if ok else BenchKit.SHORT))
-			var l: Label = UITheme.label(Settings.fmt(BigNum.from_float(ceilf(v - 0.0001))), font_size, BenchKit.OK if ok else BenchKit.SHORT)
+			var ok: bool = funded[id]
+			add_child(CurrencyIcon.new(id, px))
+			var l: Label = UITheme.label(Currencies.exact_text(Currencies.price_units(v)), font_size, BenchKit.OK if ok else BenchKit.SHORT)
 			l.add_theme_constant_override("outline_size", 0)
 			l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			add_child(l)
 			if not ok and show_missing:  # [ui2] say what's missing, not just "red"
-				var ml: Label = UITheme.label(TranslationServer.translate("need %s") % Currencies.missing_text(id, v), maxi(font_size - 4, 12), Color(BenchKit.SHORT, 0.85))
+				var ml: Label = UITheme.label(TranslationServer.translate("need %s") % Currencies.missing_text(id, float(thresholds.get(id, v))), maxi(font_size - 4, 12), Color(BenchKit.SHORT, 0.85))
 				ml.add_theme_constant_override("outline_size", 0)
 				ml.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 				add_child(ml)

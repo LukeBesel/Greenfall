@@ -48,14 +48,50 @@ const PROFILES: Dictionary = {
 
 var _detail := BuildingDetail.new()
 var _lay := CityLayout.new(1, 1.0)  # only for its perimeter-building generator
-static var _mat: ShaderMaterial
+static var _materials: Dictionary[int, ShaderMaterial] = {}
+var _roof_cells: Dictionary[MeshInstance3D, PackedInt32Array] = {}
+var _roof_revision := -1
+
+# Each 72 m mesh spans up to four independently repaired 36 m streets.
+class StreetTile:
+	var walls: MeshInstance3D
+	var trim: MeshInstance3D
+	var streets: Dictionary[int, PackedInt32Array] = {}
+	var repairs := 0
 
 
-static func material() -> ShaderMaterial:
-	if _mat == null:
-		_mat = BuildingDetail.material().duplicate()
-		_mat.set_shader_parameter("local_space", true)
-	return _mat
+var _repair_tiles: Array[StreetTile] = []
+
+
+## Share at most 16 masks across all towns. An instance uniform on the
+## city shader reserves global shader storage even for ordinary buildings.
+static func material(mask: int = 0) -> ShaderMaterial:
+	mask &= 15
+	if _materials.is_empty():
+		var base: ShaderMaterial = BuildingDetail.material().duplicate()
+		base.set_shader_parameter("local_space", true)
+		base.set_shader_parameter("life_on", 0.0)
+		base.set_shader_parameter("life_tex", null)
+		base.set_shader_parameter("street_repairs", 0)
+		_materials[0] = base
+	if not _materials.has(mask):
+		# Inherit the current sky and night lighting on the first use.
+		var variant_mat: ShaderMaterial = _materials[0].duplicate()
+		variant_mat.set_shader_parameter("street_repairs", mask)
+		_materials[mask] = variant_mat
+	return _materials[mask]
+
+
+static func loaded_materials() -> Array:
+	return _materials.values()
+
+
+static func set_lighting(light: Vector3, night: float) -> void:
+	if _materials.is_empty():
+		material()
+	for m: ShaderMaterial in _materials.values():
+		m.set_shader_parameter("life_flat", light)
+		m.set_shader_parameter("life_night", night)
 
 
 # --- Site metres on the sphere ----------------------------------------------------------------
@@ -91,6 +127,57 @@ func _frame(x: float, z: float) -> Transform3D:
 
 func _wet(x: float, z: float) -> bool:
 	return cells.state[grid.cell_at(_dir(x, z))] == 5
+
+
+## Invert _dir so each hex centre belongs to one block even
+## across the Wend, where a projection onto the landing pad would drift.
+func _street_cells(key: Vector2i) -> PackedInt32Array:
+	var land := PackedInt32Array()
+	var inv := site_xf.basis.inverse()
+	var p := Vector2(key) * CityLayout.PITCH
+	var radius := CityLayout.PITCH * sqrt(0.5)
+	for c: int in grid.cells_within(_dir(p.x, p.y), radius):
+		var d := inv * grid.centers[c]
+		var local := Vector2(d.x, d.z).normalized() * (R * d.angle_to(Vector3.UP))
+		if Vector2i((local / CityLayout.PITCH).round()) == key:
+			land.append(c)
+	return land
+
+
+func _show_damage(street: PackedInt32Array) -> bool:
+	var has_land := false
+	for c: int in street:
+		if cells.state[c] == 5 or cells.flags[c] & SphereCells.F_HUB:
+			continue
+		has_land = true
+		if cells.is_dirty(c):
+			return true
+	return not has_land
+
+
+func _repair_streets(tile: StreetTile) -> void:
+	var mask := 0
+	for lane: int in tile.streets:
+		if not _show_damage(tile.streets[lane]):
+			mask |= 1 << lane
+	if mask == tile.repairs:
+		return
+	tile.repairs = mask
+	tile.walls.material_override = material(mask)
+	if tile.trim:
+		tile.trim.material_override = tile.walls.material_override
+
+
+## A whole save can replace the survey without individual cell signals.
+## Partial scoops and ordinary frames do not require another pass.
+func _process(_delta: float) -> void:
+	if not cells or _roof_revision == cells.survey_revision:
+		return
+	_roof_revision = cells.survey_revision
+	for tile: StreetTile in _repair_tiles:
+		_repair_streets(tile)
+	for cap: MeshInstance3D in _roof_cells:
+		cap.visible = _show_damage(_roof_cells[cap])
 
 
 # --- Build ------------------------------------------------------------------------------------
@@ -132,12 +219,18 @@ func build() -> void:
 					bd["ruined"] = rng.randf() < 0.2
 					bd["style"] = "factory" if rng.randf() < float(pf["factory"][ni]) else "apartments"
 			blds = CityLayout.drop_overlaps(blds)  # [v8bld] after the numbers are drawn
+			# Preserve the sampled footprints and street plan. The southern
+			# waterfront is the old port, with roofs low enough to see the sky.
+			if kind == "start" and c.y > 0.0 and absf(c.x) < c.y * 1.3:
+				for bd: Dictionary in blds:
+					bd["floors"] = mini(int(bd["floors"]), 3 + posmod(7 * bx + 5 * bz, 4))
 			var tk := Vector2i(floori((c.x + TILE_M * 0.5) / TILE_M), floori((c.y + TILE_M * 0.5) / TILE_M))
 			if not tiles.has(tk):
 				tiles[tk] = []
 			(tiles[tk] as Array).append_array(blds)
 	if kind == "start" and not BellfordRiver.live.is_empty():
 		_east_town(tiles, rng)  # [bellford]
+		plan_ward(tiles, BellfordRiver.live)
 	stats = {"tiles": 0, "buildings": 0, "skipped_wet": 0, "skipped_slope": 0, "lots": lots, "tallest": 0}
 	var cleared: Dictionary = {}
 	for tk: Vector2i in tiles:
@@ -197,6 +290,69 @@ func _east_town(tiles: Dictionary, rng: RandomNumberGenerator) -> void:
 	print("[bellford] east bank town: %d buildings round %s" % [made, str(core.snapped(Vector2.ONE))])
 
 
+## The east bank spans the outskirts ring and its own main street. Step up
+## from warehouses to the old centre after both plans have been sampled.
+## Use the original lot seeds so footprints, gaps and streets stay put.
+static func plan_ward(tiles: Dictionary, g: Dictionary) -> void:
+	var core := BellfordRiver.east_core(g)
+	var core_r := float(BellfordRiver.cfg().get("east_town", {}).get("core_r_m", 105.0))
+	var normal: Vector2 = g["N"]
+	var quay := Vector2(-signf(normal.x), 0) if absf(normal.x) >= absf(normal.y) else Vector2(0, -signf(normal.y))
+	var frontage := (CityLayout.PITCH - CityLayout.ROAD_W) * 0.5 - CityLayout.WALK_W
+	var clock: Dictionary = {}
+	var closest := CityLayout.PITCH * 1.25
+	for buildings: Array in tiles.values():
+		for house: Dictionary in buildings:
+			var r: Rect2 = house.rect
+			var p := r.get_center()
+			var dc := p.distance_to(core)
+			var block := (p / CityLayout.PITCH).round() * CityLayout.PITCH
+			# Beyond the main street, leave the small detached houses alone.
+			if block.length() > R_OUT and block.distance_to(core) >= core_r:
+				continue
+			var from_river := BellfordRiver.side_of(g, p)
+			if from_river <= 0.0:
+				continue
+			var key := int(house.seed)
+			if from_river < 80.0:
+				house.floors = 1 + key % 3
+			elif from_river < 114.0:
+				house.floors = 2 + key % 4
+			elif dc < core_r:
+				var crest := 1.0 - smoothstep(core_r * 0.16, core_r * 0.62, dc)
+				house.floors = 2 + key % 5 + roundi(4.0 * crest)
+			else:
+				continue
+			house.river = true
+			house.wharf = from_river < 90.0
+			if dc < CityLayout.PITCH * 1.65:
+				house.civic = true  # Keep the approach to the clock clear of tall aerials.
+			if house.floors > 7:
+				house.style = "apartments"
+			if dc < closest and not house.ruined and minf(r.size.x, r.size.y) >= 9.0:
+				clock = house
+				closest = dc
+			if from_river < 114.0 and not house.ruined and (key >> 3) % 5 < 2:
+				house.gable = true
+				house.floors = mini(house.floors, 4)
+				if (key >> 5) % 2 == 0:
+					house.style = "apartments"
+			# At the exposed end of a block the loft opens towards the wharf,
+			# leaving the original door, trim and shops on the street side.
+			var reach := (p - block).dot(quay) + absf(r.size.dot(quay)) * 0.5
+			if house.wharf and not house.ruined and reach >= frontage - 0.04 and house.floors <= 4:
+				if house.has("gable") or (key >> 2) % 4 == 0:
+					house.gable = true
+					house.loft = quay
+	# The clock stands on one broad, intact parcel nearest the centre.
+	if not clock.is_empty():
+		clock.clock = true
+		clock.floors = 8
+		clock.style = "apartments"
+		clock.erase("gable")
+		clock.erase("loft")
+
+
 ## A tower block: one tower (podium plus setbacks via the proxy's tiers) on the side facing the
 ## hub, a low building or two behind it.
 func _tower_block(rect: Rect2, c: Vector2, rng: RandomNumberGenerator, tf: Array = [14, 30]) -> Array:
@@ -243,12 +399,21 @@ func _warehouse(rect: Rect2, c: Vector2, rng: RandomNumberGenerator) -> Array:
 		"style": "factory", "seed": rng.randi(), "ruined": rng.randf() < 0.25}]
 
 
+## A floor-grid snap on shallow ground could add nearly a whole storey
+## below the front door. Bed the uphill edge at most 35 cm into the bank.
+static func house_base(lo: float, hi: float) -> float:
+	return maxf(hi - 0.35, (lo + hi) * 0.5 + 0.04)
+
+
 func _build_tile(tk: Vector2i, blds: Array, cleared: Dictionary) -> void:
 	var tc := Vector2(tk) * TILE_M
 	var fr: Transform3D = _frame(tc.x, tc.y)
 	var inv: Transform3D = fr.affine_inverse()
 	var body := BuildingDetail.Geo.new()
 	var det := BuildingDetail.Geo.new()
+	var damage := BuildingDetail.Geo.new()
+	var blocks := {}
+	var broken_top := false
 	var sb := StaticBody3D.new()
 	sb.name = "Body"
 	var node := Node3D.new()  # [v6qa] in the tree from the start (a build left mid-way leaves no orphans)
@@ -260,6 +425,9 @@ func _build_tile(tk: Vector2i, blds: Array, cleared: Dictionary) -> void:
 	for bd: Dictionary in blds:
 		await BuildBudget.check("town:outskirts building")  # [v6qa] a tile was one 15-30 ms step
 		var r: Rect2 = bd["rect"]  # site metres
+		var middle: Vector2 = r.get_center()
+		if terrain.on_service_road(_dir(middle.x, middle.y), r.size.length() * 0.5):
+			continue
 		# On the lake, or too steep: no building.
 		var pts: Array[Vector2] = [r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y), r.get_center()]
 		var wet: bool = false
@@ -290,22 +458,48 @@ func _build_tile(tk: Vector2i, blds: Array, cleared: Dictionary) -> void:
 		var base: float = ceilf((hi - 0.4) / BuildingDetail.FLOOR_H) * BuildingDetail.FLOOR_H
 		var lbd: Dictionary = bd.duplicate()
 		lbd["rect"] = lr
+		var house: bool = kind == "suburb" and int(bd["floors"]) <= 2 and not bd.get("river", false)
+		if house:
+			base = house_base(lo, hi)
+			lbd["grounded_house"] = true
 		var v0: int = body.v.size()
 		var d0: int = det.v.size()
+		var r0 := damage.v.size()
+		_detail.roof_damage = damage
 		_detail.proxy_building(lbd, body, det)
-		for i: int in range(v0, body.v.size()):
-			body.v[i].y += base
-		for i2: int in range(d0, det.v.size()):
-			det.v[i2].y += base
+		_detail.roof_damage = null
+		var block := Vector2i((middle / CityLayout.PITCH).round())
+		if not blocks.has(block):
+			blocks[block] = false
+		if damage.v.size() > r0:
+			blocks[block] = true
+			broken_top = broken_top or bool(bd.get("ruined", false))
+		if base != 0.0:
+			for i: int in range(v0, body.v.size()):
+				body.v[i].y += base
+			for i2: int in range(d0, det.v.size()):
+				det.v[i2].y += base
+			for i3: int in range(r0, damage.v.size()):
+				damage.v[i3].y += base
+		# HubHop samples the box from above. Include every new ridge, finial
+		# and aerial, even when the roof detail is beyond its draw distance.
+		var top: float = base + float(bd["floors"]) * BuildingDetail.FLOOR_H
+		if bd.get("river", false):
+			for v: int in range(v0, body.v.size()):
+				top = maxf(top, body.v[v].y)
+			for d: int in range(d0, det.v.size()):
+				top = maxf(top, det.v[d].y)
+			for j: int in range(r0, damage.v.size()):
+				top = maxf(top, damage.v[j].y)
 		# The plinth: weathered concrete from below the low side up to the base.
-		body.mat(BuildingDetail.K_PLAIN, Color(0.56, 0.54, 0.5), BuildingDetail.T_CONCRETE)
+		var stone := Color(0.39, 0.38, 0.36) if house else Color(0.56, 0.54, 0.5)
+		body.mat(BuildingDetail.K_PLAIN, stone, BuildingDetail.T_CONCRETE, BuildingDetail.F_HOUSE if house else 0)
 		# [v8bld] Neighbours' plinths overlap by 0.6 m: each one's top sits a trim step higher than
 		# the last one's, so the overlapping tops never share a plane (they z-fought).
 		# Its sides stand out a step further too.
 		var ptop: float = base + 0.05 + BuildingDetail.TRIM_STEP * float(placed % 8)
 		var pout: float = 0.3 + BuildingDetail.TRIM_STEP * float(placed % 8)
 		body.abox(Vector3(lr.position.x - pout, lo - 1.2, lr.position.y - pout), Vector3(lr.size.x + pout * 2.0, ptop - lo + 1.2, lr.size.y + pout * 2.0))
-		var top: float = base + float(bd["floors"]) * BuildingDetail.FLOOR_H
 		var cs := CollisionShape3D.new()
 		var box := BoxShape3D.new()
 		box.size = Vector3(lr.size.x + 0.6, top - lo + 1.2, lr.size.y + 0.6)
@@ -329,6 +523,17 @@ func _build_tile(tk: Vector2i, blds: Array, cleared: Dictionary) -> void:
 	mi.material_override = material()
 	mi.set_meta("no_collide", true)
 	node.add_child(mi)
+	var tile := StreetTile.new()
+	tile.walls = mi
+	var street := PackedInt32Array()
+	for key: Vector2i in blocks:
+		var land := _street_cells(key)
+		# Local block centres lie at -36 or 0 on each axis. Split
+		# on the roads, in the same order as building_city.gdshader.
+		var quadrant := (key - tk * 2 + Vector2i.ONE).clampi(0, 1)
+		tile.streets[quadrant.x + 2 * quadrant.y] = land
+		if blocks[key]:
+			street.append_array(land)
 	if not det.empty():
 		var dm := MeshInstance3D.new()
 		dm.name = "Detail"
@@ -339,12 +544,31 @@ func _build_tile(tk: Vector2i, blds: Array, cleared: Dictionary) -> void:
 		dm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		dm.set_meta("no_collide", true)
 		node.add_child(dm)
+		tile.trim = dm
+	_repair_tiles.append(tile)
+	_repair_streets(tile)
+	if not damage.empty():
+		# Keep the skyline at its original range. On intact roofs only
+		# the loose debris changes, at the same distance as other details.
+		var cap := MeshInstance3D.new()
+		cap.name = "RoofDamage"
+		cap.mesh = damage.mesh()
+		cap.material_override = material()
+		if not broken_top:
+			cap.visibility_range_end = DETAIL_RANGE
+			cap.visibility_range_end_margin = 20.0
+			cap.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		cap.set_meta("no_collide", true)
+		_roof_cells[cap] = street
+		cap.visible = _show_damage(street)
+		node.add_child(cap)
 	node.move_child(sb, -1)  # [v6qa] (the body last, as before)
 
 
 # --- Waterfront ---------------------------------------------------------------------------------
 
 const WATERFRONT_R: float = 300.0
+const Wharf := preload("res://planet/sites/wharf_timber.gd")
 
 ## [art3] An old harbour's edge (art/concept/world_target.jpg): along every lake shore round the
 ## town, weathered timber pilings stand in the shallows, some still carrying a bent iron railing
@@ -373,42 +597,37 @@ func _build_waterfront() -> void:
 			var count: int = rng.randi_range(1, 3) if roll < 0.75 else 0
 			var jetty: bool = roll > 0.9 and half > 4.0
 			var rail: bool = roll < 0.22
-			var prev := Vector3.INF
+			var prev := Transform3D.IDENTITY
 			var prev_top: float = 0.0
 			for k: int in count:
 				var out_m: float = rng.randf_range(1.6, minf(3.6, half - 0.6))
 				var along_m: float = (float(k) - float(count - 1) * 0.5) * 2.1 + rng.randf_range(-0.4, 0.4)
 				var top_m: float = rng.randf_range(0.5, 1.7)
-				var p: Vector3 = _piling(g, inv, cd, to_land * (half - out_m) + side * along_m, top_m, rng, wood)
+				var p := _piling(g, inv, cd, to_land * (half - out_m) + side * along_m, top_m, rng, wood)
 				n_p += 1
-				if rail and prev != Vector3.INF:
-					# A bent iron handrail between two posts, one end let go.
-					g.mat(BuildingDetail.K_METAL, Color(0.24, 0.2, 0.17), 0, BuildingDetail.F_RUST)
-					var up: Vector3 = (inv.basis * cd).normalized()
-					g.rod(prev + up * (prev_top - 0.12), p + up * (top_m - 0.12 - rng.randf_range(0.0, 0.5)), 0.035)
-					g.rod(prev + up * (prev_top * 0.5), p + up * (top_m * 0.5 - rng.randf_range(0.0, 0.35)), 0.03)
+				if rail and k > 0:
+					Wharf.rails(g, prev, p, prev_top, top_m, rng.randf_range(0.0, 0.5), rng.randf_range(0.0, 0.35))
 				prev = p
 				prev_top = top_m
 			if jetty:
 				# What is left of a jetty: pairs of piles walking out over the water, a few planks.
-				var up2: Vector3 = (inv.basis * cd).normalized()
-				var last := [Vector3.INF, Vector3.INF]
+				var last: Array[Transform3D] = []
 				for j: int in rng.randi_range(2, 4):
 					var out_j: float = 2.0 + float(j) * 2.4
 					if out_j > half * 2.0 - 1.0:
 						break
+					var row: Array[Transform3D] = []
+					var intact := 0
 					for sgn: int in 2:
-						var q: Vector3 = _piling(g, inv, cd, to_land * (half - out_j) + side * (0.9 if sgn == 0 else -0.9), 0.95, rng, wood)
+						var q := _piling(g, inv, cd, to_land * (half - out_j) + side * (0.9 if sgn == 0 else -0.9), 0.95, rng, wood)
+						row.append(q)
 						n_p += 1
-						if last[sgn] != Vector3.INF and rng.randf() < 0.7:
-							g.mat(BuildingDetail.K_FLAT, wood.lightened(0.12))
-							g.rod(last[sgn] + up2 * 0.85, q + up2 * 0.85, 0.07)
-						last[sgn] = q
-					if rng.randf() < 0.6 and last[0] != Vector3.INF and last[1] != Vector3.INF:
-						g.mat(BuildingDetail.K_FLAT, Color(0.3, 0.25, 0.19))
-						for pl: int in rng.randi_range(1, 3):
-							var off: Vector3 = (inv.basis * to_land).normalized() * (float(pl) * 0.32)
-							g.rod((last[0] as Vector3) + up2 * 0.95 + off, (last[1] as Vector3) + up2 * 0.95 + off, 0.06)
+						if not last.is_empty() and rng.randf() < 0.7:
+							Wharf.joist(g, last[sgn], q)
+							intact += 1
+					if rng.randf() < 0.6:
+						Wharf.planks(g, row, last, intact == 2, rng.randi_range(1, 3))
+					last = row
 	stats["pilings"] = n_p
 	if g.empty():
 		return
@@ -424,18 +643,16 @@ func _build_waterfront() -> void:
 
 
 ## One leaning timber pile at tangent offset `off` (world metres) from the lake cell centre `cd`,
-## from under the water to top_m above it. Returns its foot at the waterline (site-local).
-func _piling(g: BuildingDetail.Geo, inv: Transform3D, cd: Vector3, off: Vector3, top_m: float, rng: RandomNumberGenerator, wood: Color) -> Vector3:
+## from under the water to top_m above it. Fittings follow the pile's own
+## axis from its foot at the waterline, including on a leaning post.
+func _piling(g: BuildingDetail.Geo, inv: Transform3D, cd: Vector3, off: Vector3, top_m: float, rng: RandomNumberGenerator, wood: Color) -> Transform3D:
 	var d: Vector3 = (cd * R + off).normalized()
 	var water: Vector3 = d * (R + terrain.height(d) - SphereWater.BELOW_LAND)
 	var up: Vector3 = (inv.basis * d).normalized()
 	var foot: Vector3 = inv * water
 	var lean: Vector3 = Vector3(rng.randf_range(-0.12, 0.12), 0.0, rng.randf_range(-0.12, 0.12))
 	var b := Basis(Quaternion(Vector3.UP, (up + lean).normalized()))
-	var r: float = rng.randf_range(0.11, 0.17)
-	g.mat(BuildingDetail.K_FLAT, wood.lightened(rng.randf_range(0.0, 0.18)))
-	g.cyl(Transform3D(b, foot + b.y * (top_m - 1.2) * 0.5), r * 0.9, r, top_m + 1.2, 7)
-	# The tide line: a dark, weedy band at the water.
-	g.mat(BuildingDetail.K_FLAT, Color(0.1, 0.12, 0.07))
-	g.cyl(Transform3D(b, foot + b.y * 0.12), r * 1.08, r * 1.12, 0.3, 7, false)
-	return foot
+	var r: float = rng.randf_range(0.136, 0.194)
+	var post := Transform3D(b, foot)
+	Wharf.post(g, post, top_m, r, wood.lightened(rng.randf_range(0.0, 0.18)))
+	return post

@@ -3,11 +3,26 @@ extends GutTest
 ## hex, rests when it has nothing to do and wakes for company, looks about when it needs the
 ## player, and keeps its eyes on the job at work. The same name gives the same temper.
 
+var _reduced: bool
+var _flags: Dictionary
 
-func _bot(robot_name: String = "Pip", type_id: String = "scoopie", look: String = "salvage") -> Array:
+
+func before_each() -> void:
+	_reduced = Settings.reduced_motion
+	Settings.reduced_motion = false
+	_flags = GameState.flags
+	GameState.flags = {}
+
+
+func after_each() -> void:
+	Settings.reduced_motion = _reduced
+	GameState.flags = _flags
+
+
+func _bot(robot_name: String = "Pip", type_id: String = "scoopie", look: String = "salvage", design: String = "@worn") -> Array:
 	var v := RobotVisual.new()
 	add_child_autofree(v)
-	v.build(type_id, look)
+	v.build(type_id, look, design)
 	var l := BotLife.new()
 	add_child_autofree(l)
 	l.set_temper(robot_name)
@@ -95,22 +110,110 @@ func test_a_finished_hex_and_a_hello_are_one_nod_each() -> void:
 	assert_eq(nods, 0, "no second hello inside %d s" % int(BotLife.HELLO_GAP_S))
 
 
+func test_bay_turn_has_one_greeting_and_the_tool_is_ready_by_departure() -> void:
+	var designs := ["aurora", "bolt", "sprout", "pixel", "nova", "patch"]
+	GameState.flags = {"locker_owned": true, "skins_unlocked": designs.duplicate()}
+	var lumi := Vector3(1.7, 0.6, -1.9)
+	for design: String in [""] + designs:
+		var pair: Array = _bot("Pip", "scoopie", "salvage", design)
+		var v: RobotVisual = pair[0]
+		var life: BotLife = pair[1]
+		assert_eq(v.theme_id, design)
+		life.unit = {"work_t": 0.0, "log": {"hauled": 0}}
+		var nods := 0
+		for i: int in int(SphereCrew.HELLO_S * 20):
+			life.unit.work_t = i * 0.05
+			var old: float = v._head_pitch_v
+			life.tick(v, 0.05, CrewTalk.HELLO, 0.0, v.global_position, lumi, 0.0, 0.0)
+			if v._head_pitch_v < old - 1.0:
+				nods += 1
+			v.animate(0.0, false, 0.05)
+			if i == 30:
+				assert_eq(v.attend, Vector3.ZERO, "watch the rollout")
+				assert_lt(v._arm_a, 0.03)
+			if i == 47:
+				assert_eq(v.attend, lumi, "look at Lumi during the turn")
+				assert_lt(v._head_yaw, -0.4)
+				assert_gt(v._arm_a, 0.38, "the empty bucket tips up")
+				assert_eq(PlanetRobots.expression(v), "happy", design)
+		assert_eq(nods, 1, design)
+		assert_eq(v.salute, 0.0)
+		assert_lt(absf(v._arm_a), 0.03, "ready on time")
+		_run(v, life, 0.2, CrewTalk.IDLE, lumi, 0.0, 0.0, 0.0)
+		assert_eq(v._happy_t, 0.0, "no repeat as the job is assigned")
+		_run(v, life, 0.2, CrewTalk.WORK, lumi)
+		assert_eq(v.attend, Vector3.ZERO)
+
+
+func test_one_quiet_nod_per_local_drop_and_no_replay_on_return() -> void:
+	var pair: Array = _bot("Rollo", "haulbug")
+	var v: RobotVisual = pair[0]
+	var life: BotLife = pair[1]
+	var lumi := Vector3(0.0, 0.5, -2.0)
+	life.unit = {"log": {"hauled": 27}}
+	life.tick(v, 0.05, CrewTalk.CARRY, 1.0, v.global_position, lumi, 0.0, 0.0)
+	assert_eq(v._head_pitch_v, 0.0, "a restored total is history")
+	life.unit.log.hauled = 36
+	life.tick(v, 0.05, CrewTalk.IDLE, 0.0, v.global_position, lumi, 0.0, 0.0)
+	assert_between(v._head_pitch_v, -2.0, -1.0, "one half nod for nine bales, even parked beside Lumi")
+	var once := v._head_pitch_v
+	life.tick(v, 0.05, CrewTalk.IDLE, 0.0, v.global_position, lumi, 0.0, 0.0)
+	assert_eq(v._head_pitch_v, once)
+	v.animate(0.0, false, 0.05)
+	assert_eq(PlanetRobots.expression(v), "happy")
+	_run(v, life, 3.5, CrewTalk.IDLE, lumi, 0.0, 0.0, 0.0)
+	assert_eq(v._happy_t, 0.0, "no extra parked hello while waiting on a bale")
+	life.unit.log.hauled = 37
+	once = v._head_pitch_v
+	life.tick(v, 0.05, CrewTalk.IDLE, 0.0, v.global_position, Vector3.ZERO, 0.0, 0.0)
+	life.tick(v, 0.05, CrewTalk.MOVE, 1.0, v.global_position, lumi, 0.0, 0.0)
+	assert_eq(v._head_pitch_v, once, "an unseen drop is never replayed")
+
+
+func test_reduced_motion_greeting_and_delivery_are_face_only() -> void:
+	Settings.reduced_motion = true
+	for kind: String in ["scoopie", "haulbug"]:
+		var pair: Array = _bot("Pip", kind)
+		var v: RobotVisual = pair[0]
+		var life: BotLife = pair[1]
+		life.unit = {"work_t": 2.3, "log": {"hauled": 0}}
+		var state: int = CrewTalk.HELLO
+		if kind == "haulbug":
+			life.tick(v, 0.05, CrewTalk.CARRY, 1.0, v.global_position, Vector3.ZERO, 0.0, 0.0)
+			life.unit.log.hauled = 1
+			state = CrewTalk.IDLE
+		life.tick(v, 0.05, state, 0.0, v.global_position, Vector3(1.0, 0.5, -2.0), 0.0, 0.0)
+		assert_eq(v.salute, 0.0)
+		assert_eq([v._head_pitch_v, v._sq_v, v._whip_v], [0.0, 0.0, 0.0])
+		if state == CrewTalk.HELLO:
+			assert_eq(v.attend, Vector3.ZERO)
+		v.animate(0.0, false, 0.05)
+		assert_eq(PlanetRobots.expression(v), "happy")
+
+
+# Compare each posture between blinks. Either single frame can catch a blink,
+# including the second blink near the start of a cycle.
+func _lid_height(v: RobotVisual, l: BotLife) -> float:
+	var height := 0.0
+	for i: int in 10:
+		_run(v, l, 0.05, CrewTalk.IDLE, Vector3.ZERO)
+		height = maxf(height, v._eye.scale.y)
+	return height
+
+
 func test_rest_comes_with_time_and_lumi_wakes_it() -> void:
 	var p: Array = _bot()
 	var v: RobotVisual = p[0]
 	var l: BotLife = p[1]
-	_run(v, l, 5.0, CrewTalk.IDLE, Vector3.ZERO)
+	v._blink_phase = 3.45  # a blink at the five-second mark
+	_run(v, l, 4.5, CrewTalk.IDLE, Vector3.ZERO)
+	var open_lid := _lid_height(v, l)
 	assert_eq(v.mood, RobotVisual.MOOD_READY, "not at once")
-	var open_lid: float = v._eye.scale.y
+	assert_gt(open_lid, 0.9, "awake between blinks")
 	_run(v, l, 50.0, CrewTalk.IDLE, Vector3.ZERO)
 	assert_eq(v.mood, RobotVisual.MOOD_REST)
 	assert_gt(v._rest, 0.9, "settled")
-	# Sample the lid between blinks.
-	var lid: float = 0.0
-	for i: int in 80:
-		l.tick(v, 0.05, CrewTalk.IDLE, 0.0, v.global_position, Vector3.ZERO, 0.0, 0.0)
-		v.animate(0.0, false, 0.05)
-		lid = maxf(lid, v._eye.scale.y)
+	var lid := _lid_height(v, l)
 	assert_lt(lid, open_lid * 0.6, "lids half shut (%.2f against %.2f)" % [lid, open_lid])
 	assert_lt(v._head_pitch, -0.1, "head down")
 	_run(v, l, 1.0, CrewTalk.IDLE, v.global_position + Vector3(0.0, 0.5, -3.0))

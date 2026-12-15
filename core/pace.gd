@@ -37,6 +37,27 @@ static func baler_unlocked() -> bool:
 	return Economy.stat("baler_unlocked") >= 0.5
 
 
+## A fitted press is always available. Switching to hand pressing restores
+## the Perfect cue and pause without removing or rebuying the upgrade.
+const HAND_PRESS := "hand_press"
+
+
+static func automatic_press() -> bool:
+	return Economy.stat("auto_compactor") >= 1.0 and not CradleMode.profile.get(HAND_PRESS, false)
+
+
+static func set_automatic_press(enabled: bool) -> bool:
+	if GameState.level_of("auto_compactor") < 1 or enabled == automatic_press():
+		return false
+	# One choice for Lumi across every campaign planet, independent of
+	# the age of a returning slot.
+	CradleMode.profile[HAND_PRESS] = not enabled
+	if CradleMode.persist and not CradleMode.save_profile():
+		CradleMode.profile[HAND_PRESS] = enabled
+		return false
+	return true
+
+
 ## Largest size class Lumi can lift right now.
 static func lift_class() -> int:
 	return clampi(int(round(Economy.stat("lift_class"))), SIZE_SMALL, SIZE_LARGE)
@@ -111,11 +132,11 @@ static func can_lift(field: Object, pid: int, max_size: int = -1) -> bool:
 
 
 ## HexField.find_scoop_target, skipping pieces heavier than `max_size`. Same zone and scoring.
-static func find_scoop_target(field: HexField, origin: Vector3, forward: Vector3, reach: float, width: float, max_size: int) -> int:
-	if max_size >= SIZE_LARGE:
+static func find_scoop_target(field: HexField, origin: Vector3, forward: Vector3, reach: float, width: float, max_size: int, material: int = -1) -> int:
+	if material < 0 and max_size >= SIZE_LARGE:
 		return field.find_scoop_target(origin, forward, reach, width)
 	if field is SphereField:  # [orbB] globe: pieces live per cell, "up" is radial
-		return (field as SphereField).find_scoop_target_sized(origin, forward, reach, width, max_size)
+		return (field as SphereField).find_scoop_target_sized(origin, forward, reach, width, max_size, material)
 	var fwd: Vector3 = Vector3(forward.x, 0.0, forward.z).normalized()
 	var right: Vector3 = Vector3(fwd.z, 0.0, -fwd.x)
 	var best: int = -1
@@ -129,7 +150,7 @@ static func find_scoop_target(field: HexField, origin: Vector3, forward: Vector3
 		if field.locked.has(hid):
 			continue
 		for pid: int in field.hex_pieces[hid]:
-			if field.piece_alive[pid] == 0:
+			if field.piece_alive[pid] == 0 or (material >= 0 and field.piece_type[pid] != material):
 				continue
 			var d: Vector3 = field.piece_pos[pid] - origin
 			var z: float = d.dot(fwd)
@@ -303,6 +324,25 @@ static func dump_allowed() -> bool:
 	return bool(_dump_cfg.get("after_baler", false))
 
 
+## The restart checklist sends Lumi straight to the bench after his first unload.
+## Count the sale before paying any shortfall so a saved profile cannot repeat it.
+static func _finish_dump(paid: float) -> float:
+	GameState.inc_stat("junk_dumps")
+	if GameState.stats["junk_dumps"] != 1.0 or Homeward.current_planet() != 0:
+		return paid
+	if int(GameState.flags.get("tutorial_step", 0)) >= Tutorial.STEPS.size() or int(GameState.stats.get("upgrades_bought", 0)) > 0:
+		return paid
+	if GameState.level_of("compartment_size") > 0:
+		return paid
+	var price: BigNum = Economy.upgrade_cost("compartment_size")
+	var balance: BigNum = GameState.get_currency("cubes")
+	if balance.gte(price):
+		return paid
+	var shortfall: BigNum = price.sub(balance)
+	GameState.add_currency("cubes", shortfall)
+	return paid + shortfall.to_float()
+
+
 ## Empties Lumi's chest into `into` (a TrashBin with deposit(volume), else pays dump_value) and
 ## shows the payout at `at`. Returns cubes paid (0 if nothing happened).
 static func dump_compartment(patch: Node3D, at: Vector3, into: Object = null) -> float:
@@ -311,30 +351,23 @@ static func dump_compartment(patch: Node3D, at: Vector3, into: Object = null) ->
 		return 0.0
 	var vol: float = comp.fill
 	var contents: Dictionary = comp.take_all()
+	if patch is Patch and patch.world:
+		var events := patch.world.get("events") as WorldEvents
+		if events and events.streak:
+			events.finish_load()
 	var paid: float = 0.0
 	if into != null and into.has_method("deposit"):
 		paid = float(into.call("deposit", vol))  # camp's TrashBin pays (its tier rate) and returns it
 	else:
 		paid = dump_value(contents)
 		GameState.add_currency("cubes", BigNum.from_float(paid))
-	GameState.inc_stat("junk_dumps")
+	paid = _finish_dump(paid)
 	var cap: float = float(patch.call("capacity"))
 	EventBus.compartment_changed.emit(0.0, cap)
 	var model: Node = patch.get("model")
 	if model and model.has_method("set_fill"):
 		model.call("set_fill", 0.0, [0.9, 1.0])
-	# [v1guide] Owner 2026-11-08 #19: the toss needs a glint and a sound you always hear, and the
-	# cubes should visibly tick into the counter (not just vanish).
-	var up: Vector3 = OrbitUp.up(at)
-	Audio.play("bin_spill", 1.0, -7.0)
-	if paid > 0.0:
-		Audio.play("coin", 1.15, -5.0, 0.0)
-	# [fx] One clean moment: the load lands (dust), the sound, the pay as a pale number and the coins
-	# ticking into the counter. (It also threw 22 gold sparkles and a gold ring.)
-	Vfx.burst("dust", at, FxPalette.dust(0.5), 0.8)
-	if paid > 0.0:
-		Vfx.float_text(at + up * 0.6, Currencies.local_amount(paid, "", true), FxPalette.PAY, 0.6, 1.0)
-		CoinFlight.fly(at, paid)
+	FeelFx.loose_sold(patch as Patch, at, contents, paid)
 	return paid
 
 
@@ -356,7 +389,7 @@ static func bin_refused_hint(patch: Node3D, bin_pos: Vector3) -> void:
 
 ## Per-frame check from the depot (and anything else Lumi can empty into): dumps when Lumi is
 ## within `radius` of `pos` with junk in his chest and dumping is allowed.
-static func try_dump(patch: Node3D, pos: Vector3, radius: float, into: Object = null) -> float:
+static func try_dump(patch: Node3D, pos: Vector3, radius: float, into: Object = null, mouth: Vector3 = Vector3.INF) -> float:
 	if patch == null or not dump_allowed():
 		return 0.0
 	var d: Vector3 = patch.global_position - pos
@@ -366,7 +399,8 @@ static func try_dump(patch: Node3D, pos: Vector3, radius: float, into: Object = 
 		d.y = 0.0
 	if d.length() > radius:
 		return 0.0
-	return dump_compartment(patch, pos + OrbitUp.up(pos) * 0.8, into)  # [v1guide] the bin's mouth on the globe too
+	# The approach radius is measured from the scale or bin body. The load lands in the chute.
+	return dump_compartment(patch, mouth if mouth.is_finite() else pos + OrbitUp.up(pos) * 0.8, into)
 
 
 ## The nearest trash bin node (camp's TrashBin, group "trash_bin") or null.
@@ -409,43 +443,70 @@ static func grant_early_unlocks() -> void:
 
 # --- Magnet Arm ----------------------------------------------------------------------------
 
-static var _mag_pids: PackedInt32Array = PackedInt32Array()
-static var _mag_pick_t: float = 0.0
+## The pull list belongs to one arm. A new world can reuse piece numbers
+## after travel, and a lock or scoop can change between two target scans.
+class MagnetArm extends RefCounted:
+	var _ids := PackedInt32Array()
+	var _reacquire := 0.0
+	var _field_id := 0
 
-
-## Magnet Arm, tamed: pulls at most a few loose surface pieces at a time (never pieces inside a
-## heap, never pieces Lumi can't lift), easing them in so nothing jitters against the pile.
-static func magnet_step(patch: Node3D, field: HexField, view: Object, origin: Vector3, radius: float, delta: float) -> void:
-	_mag_pick_t -= delta
-	if _mag_pick_t <= 0.0:
-		_mag_pick_t = 0.35
-		var cap: int = 2 + int(Economy.stat("magnet_radius") / 0.6)  # about one more piece per Magnet Arm level
-		var cands: Array = []
-		var embed: PackedFloat32Array = field.get("piece_embed") if field.get("piece_embed") is PackedFloat32Array else PackedFloat32Array()
-		for pid: int in field.pieces_within(origin, radius):
-			if pid < embed.size() and embed[pid] > 0.0:
-				continue  # part of a heap: stays put, the scoop digs it out
-			if not can_lift(field, pid):
+	func step(field: HexField, view: Object, origin: Vector3, radius: float, delta: float,
+			limit: int, lift: int, velocity: Vector3 = Vector3.ZERO, boosting: bool = false) -> void:
+		if radius <= 0.0 or delta <= 0.0 or limit < 1:
+			return
+		_reacquire -= delta
+		if _reacquire <= 0.0 or _field_id != field.get_instance_id():
+			_field_id = field.get_instance_id()
+			_reacquire = 0.35
+			var nearest: Array = []
+			for pid: int in field.pieces_within(origin, radius):
+				if _loose(field,pid,lift):
+					nearest.append([field.piece_pos[pid].distance_squared_to(origin),pid])
+			nearest.sort_custom(func(a: Array,b: Array) -> bool: return a[0]<b[0])
+			_ids.clear()
+			for i in mini(limit,nearest.size()):
+				_ids.append(nearest[i][1])
+		var sphere := field as SphereField
+		for i in mini(limit,_ids.size()):
+			var pid := _ids[i]
+			if not _loose(field,pid,lift):
 				continue
-			cands.append([field.piece_pos[pid].distance_squared_to(origin), pid])
-		cands.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) < float(b[0]))
-		_mag_pids = PackedInt32Array()
-		for i: int in mini(cap, cands.size()):
-			_mag_pids.append(int(cands[i][1]))
-	for pid: int in _mag_pids:
-		if pid >= field.piece_alive.size() or field.piece_alive[pid] == 0:
-			continue
-		var to_me: Vector3 = origin - field.piece_pos[pid]
-		if JunkCube.planet_radius > 0.0:  # [orbB] round planet: along the ground
-			var u: Vector3 = field.piece_pos[pid].normalized()
-			to_me -= u * to_me.dot(u)
-		else:
-			to_me.y = 0.0
-		var dist: float = to_me.length()
-		if dist > 0.5:
-			# Ease in: fast far away, gentle at the end (no snapping into the scoop).
-			var step: float = minf(clampf(dist * 1.6, 0.4, 2.2) * delta, dist - 0.45)
-			view.call("move_piece", pid, field.piece_pos[pid] + to_me / dist * step)
+			var at := field.piece_pos[pid]
+			var toward := origin - at
+			if toward.length_squared() > radius*radius:
+				continue
+			var normal := at.normalized() if sphere else Vector3.UP
+			toward = toward.slide(normal)
+			var dist := toward.length()
+			# The scoop reaches only 0.30 m behind its mouth. A loose piece
+			# settling farther back can occupy a pull slot indefinitely.
+			if dist <= 0.25:
+				continue
+			# Faster treads can outrun the arm even while scooping. Give
+			# trailing pieces room to catch up during an ordinary sweep.
+			# A travel boost keeps the normal pull speed.
+			var receding_speed := maxf(0.0, velocity.dot(toward) / dist)
+			var pull_limit := 2.2 if boosting else maxf(2.2, receding_speed * 1.5)
+			var amount := minf(clampf(dist * 1.6 + receding_speed, 0.4, pull_limit) * delta, dist - 0.20)
+			var dest := at + toward * (amount / dist)
+			if sphere:
+				dest = dest.normalized() * at.length()
+				# Moving scrap never transfers its cleanup credit to a new
+				# block. Keep it inside its own border, or let it return.
+				var owner := field.piece_hex[pid]
+				if sphere.hex_at_exact(dest) != owner:
+					if sphere.hex_at_exact(at) == owner or (dest - at).dot(sphere.grid.centers[owner]) <= 0.0:
+						continue
+			view.call("move_piece",pid,dest)
+
+	static func _loose(field: HexField,pid: int,lift: int) -> bool:
+		if pid < 0 or pid >= field.piece_alive.size() or field.piece_alive[pid] == 0:
+			return false
+		if pid < field.piece_embed.size() and field.piece_embed[pid] > 0.0:
+			return false
+		if field is SphereField and pid < field.piece_hex.size() and (field as SphereField).locked.has(field.piece_hex[pid]):
+			return false
+		return Pace.can_lift(field,pid,lift)
 
 
 # --- Unlock flags (for flag-gated events, requests and goals) ------------------------------

@@ -6,8 +6,8 @@ extends Node3D
 ##   bottles, a slick of dirty foam) that bob and wander very slowly. Each piece has its own share
 ##   of the cell's junk, so a cell being cleaned thins out; a piece whose share is gone sinks and
 ##   fades over SINK_S. Far pieces drop out first (the shader shrinks them past their range).
-## - Clean shallow cells by the shore of a lake: clumps of reeds at the bank that sway a little and
-##   a few lily pads, some with a pale flower; they grow in over GROW_S when the cell comes clean.
+## - A cleared bank sprouts reeds along its own waterline, even before the water crew arrives.
+##   Clearing the lake grows any remaining reeds, lily pads and flowers over GROW_S.
 ##   The ocean (a water body of OCEAN_CELLS or more) gets dark rocks with a lighter wet top in its
 ##   shallows instead (rocks are there clean or not: they are stone, not life).
 ## Drawn as one MultiMesh per kind (8 draws in all), no shadows. Placement is seeded from the cell
@@ -18,6 +18,7 @@ enum { DRUM, CRATE, BOTTLES, FOAM, REED, PAD, FLOWER, ROCK }
 const KIND_COUNT: int = 8
 const SINK_S: float = 2.0
 const GROW_S: float = 3.0
+const BANK_GROW_S: float = 1.55  # a sweep on foot: visible before Lumi walks past
 const OCEAN_CELLS: int = SphereWater.SEA_CELLS  # a body this big or more is the ocean (round the start: lakes up to ~5100 cells, the sea by Garden Row ~13700)
 const DEBRIS_RANGE: Array[float] = [66.0, 50.0, 36.0]  # metres a cell's 1st, 2nd, 3rd piece shows to
 const LIFE_RANGE: float = 64.0
@@ -37,6 +38,7 @@ class Piece:
 	var range_m: float = 60.0
 	var amp: float = 1.0  # bob (junk) or sway (plants)
 	var thr: float = -1.0  # junk: shows while the cell's junk is over this; -1: a plant (shows when clean); -2: always
+	var bank: int = -1  # the land cell at the foot of a reed
 	var p: float = 0.0  # presence now, 0..1 (past either end: waiting its turn to sink or grow)
 
 var grid: SphereGrid
@@ -47,6 +49,9 @@ var _mm: Array[MultiMesh] = []
 var _free: Array = []  # per kind: Array of free slots
 var _top := PackedInt32Array()  # per kind: slots handed out so far
 var _cell: Dictionary = {}  # cell -> Array of Piece
+var _banks: Dictionary = {}  # land cell -> nearby water cells with reeds on that edge
+var _river: Dictionary = {}
+var _span: Rect2  # deck and piers in river coordinates, including room for swaying leaf tips
 var _active: Dictionary = {}  # cell -> true while some piece is sinking or growing
 var _done := PackedInt32Array()
 var _body: Dictionary = {}  # water cell -> true (ocean) / false (lake)
@@ -63,6 +68,11 @@ func setup(w: SphereWater, g: Node) -> void:
 	grid = w.grid
 	terrain = w.terrain
 	cells = w.cells
+	if g is OrbitPlanet and g.bellford.has("bridge"):
+		_river = g.bellford
+		var br: Dictionary = _river["bridge"]
+		var hw: float = float(BellfordRiver.cfg()["bridge"]["width_m"]) * 0.5
+		_span = Rect2(float(br["a"]), -hw, float(br["b"]) - float(br["a"]), hw * 2.0).grow(1.35)
 	_build_kit()
 	_on = true
 	var st: SphereStreamer = g.get("streamer")
@@ -119,6 +129,10 @@ func remove_cell(c: int) -> void:
 		mm.set_instance_transform(pc.slot, Transform3D(Basis.from_scale(Vector3.ZERO), pc.xf.origin))
 		mm.set_instance_custom_data(pc.slot, Color(0, 0, 0, 0))
 		(_free[pc.kind] as Array).append(pc.slot)
+		if pc.bank >= 0 and _banks.has(pc.bank):
+			_banks[pc.bank].erase(c)
+			if _banks[pc.bank].is_empty():
+				_banks.erase(pc.bank)
 	_cell.erase(c)
 	_active.erase(c)
 
@@ -126,10 +140,15 @@ func remove_cell(c: int) -> void:
 func _on_changed(c: int) -> void:
 	if _cell.has(c):
 		_active[c] = true
+	elif _banks.has(c):
+		for lake: int in _banks[c]:
+			_active[lake] = true
 
 
 func _target(pc: Piece, c: int) -> float:
 	if pc.thr < -1.5:
+		return 1.0
+	if pc.bank >= 0 and not cells.is_dirty(pc.bank):
 		return 1.0
 	if pc.thr < 0.0:
 		return 1.0 if SphereCells.clean_left(cells.junk[c]) else 0.0
@@ -148,11 +167,13 @@ func _process(delta: float) -> void:
 				continue
 			# Not all at once: each piece waits a moment of its own (presence past 0..1 is a wait;
 			# the shaders clamp it), and the plants wait for the junk to go under first.
-			if pc.p == 0.0 and tgt == 1.0 and pc.thr < 0.0:
+			var bank_growth: bool = pc.bank >= 0 and tgt == 1.0 and not cells.is_dirty(pc.bank)
+			if pc.p == 0.0 and tgt == 1.0 and pc.thr < 0.0 and not bank_growth:
 				pc.p = -(0.35 + 0.45 * pc.ph)
 			elif pc.p == 1.0 and tgt == 0.0:
 				pc.p = 1.0 + 0.35 * pc.ph
-			var step: float = delta / (GROW_S if pc.thr < 0.0 else SINK_S)
+			var duration: float = GROW_S if pc.thr < 0.0 else SINK_S
+			var step: float = delta / (BANK_GROW_S if bank_growth else duration)
 			pc.p = move_toward(pc.p, tgt, step)
 			_mm[pc.kind].set_instance_custom_data(pc.slot, Color(pc.p, pc.ph, pc.range_m / 100.0, pc.amp))
 			moving = moving or pc.p != tgt
@@ -217,22 +238,17 @@ func add_cell(c: int) -> void:
 		var b0: Vector3 = corners[(k + 1) % corners.size()].normalized()
 		for d: Vector3 in [a0, (a0 + b0).normalized()]:
 			rim.append(inv * (d * (terrain.R + terrain.height(d) - SphereWater.BELOW_LAND)))
-	# Edges that face land: [a, b (local, on the surface), may grow (not a site's yard)].
+	# SphereGrid corner k lies between neighbours k and k+1. Pair each
+	# land cell with its exact shared edge, including distorted pentagons.
 	var banks: Array = []
-	for o: int in grid.neighbors(c):
+	for k: int in corners.size():
+		var o: int = grid.nbr[c * SphereGrid.MAX_N + k]
 		if cells.state[o] == 5:
 			continue
-		var od: Vector3 = inv.basis * (grid.centers[o] - dir)
-		var best: int = 0
-		var bd: float = -INF
-		for k: int in corners.size():
-			var m: Vector3 = rim[k * 2 + 1]
-			var s: float = Vector2(m.x, m.z).dot(Vector2(od.x, od.z))
-			if s > bd:
-				bd = s
-				best = k
-		var yard: bool = cells.has_flag(o, SphereCells.F_SITE) or cells.has_flag(o, SphereCells.F_HUB)
-		banks.append([rim[best * 2], rim[(best * 2 + 2) % rim.size()], not yard])
+		# F_SITE extends into the playable blocks around the west ramp.
+		# Only the cleared station yard (F_HUB) must stay bare next to a lake.
+		var yard: bool = cells.has_flag(o, SphereCells.F_HUB)
+		banks.append([rim[k * 2 - 2], rim[k * 2], -1 if yard else o])
 	var ocean: bool = _is_ocean(c)
 	var shallow: bool = not banks.is_empty()
 	if not shallow:
@@ -247,6 +263,10 @@ func add_cell(c: int) -> void:
 		_place_reeds(pcs, xf, rim, banks)
 		_place_pads(pcs, xf, rim, banks)
 	for pc: Piece in pcs:
+		if pc.bank >= 0:
+			if not _banks.has(pc.bank):
+				_banks[pc.bank] = {}
+			_banks[pc.bank][c] = true
 		pc.p = _target(pc, c)  # as it is now: only a change later sinks or grows
 		pc.slot = _take(pc.kind)
 		_write(pc)
@@ -322,10 +342,11 @@ func _place_reeds(pcs: Array, xf: Transform3D, rim: PackedVector3Array, banks: A
 			var yaw: float = _rng.randf() * TAU
 			var ph: float = _rng.randf()
 			var tone: float = _rng.randf()
-			if not bool(bk[2]):
+			if int(bk[2]) < 0:
 				continue  # a yard's edge: keep it clear
 			var pc := Piece.new()
 			pc.kind = REED
+			pc.bank = bk[2]
 			pc.ph = ph
 			pc.range_m = LIFE_RANGE
 			pc.amp = 1.0
@@ -333,6 +354,10 @@ func _place_reeds(pcs: Array, xf: Transform3D, rim: PackedVector3Array, banks: A
 			# Stems from the bed (or the mud just above the waterline: then the foot is in the ground).
 			var b := Basis(Vector3.UP, yaw) * Basis.from_scale(Vector3(s * 0.9, s, s * 0.9))
 			pc.xf = xf * Transform3D(b, Vector3(q.x, _surf_y(rim, q) - BED + 0.03, q.y))
+			if not _river.is_empty():
+				var site := BellfordRiver.to_site(_river, pc.xf.origin)
+				if _span.has_point(Vector2(site.dot(_river["N"]), site.dot(_river["T"]))):
+					continue  # keep the repaired deck clear even while the span is broken
 			pcs.append(pc)
 
 
@@ -393,7 +418,7 @@ func _place_rocks(pcs: Array, xf: Transform3D, rim: PackedVector3Array, banks: A
 			var sy: float = 0.55 + 0.6 * _rng.randf()
 			var yaw: float = _rng.randf() * TAU
 			var tone: float = _rng.randf()
-			if not bool(bk[2]):
+			if int(bk[2]) < 0 or cells.has_flag(int(bk[2]), SphereCells.F_SITE):
 				continue
 			var e: Vector3 = la.lerp(lb, t)
 			var q := Vector2(e.x, e.z) + Vector2(-e.x, -e.z).normalized() * off
@@ -729,41 +754,50 @@ static func _foam_mesh() -> Mesh:
 	return st.commit()
 
 
-## A clump of reeds: twelve curved blades and two cattails, about 1 m (scaled per clump). 56 triangles.
+## Nine splayed leaves and a cattail. 39 triangles per stand (previously 56).
 static func _reed_mesh() -> Mesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 5113
-	var foot := Color(0.14, 0.2, 0.09)
-	var midc := Color(0.27, 0.36, 0.15)
-	var tip := Color(0.47, 0.5, 0.26)
-	for i: int in 12:  # broad enough to read from across the water (thin ones vanish at play resolution)
-		var a: float = TAU * i / 12.0 + rng.randf() * 0.5
-		var at := Vector3(cos(a), 0, sin(a)) * rng.randf_range(0.04, 0.2)
-		var lean: Vector3 = (at.normalized() * rng.randf_range(0.12, 0.32)) + Vector3(rng.randf_range(-0.05, 0.05), 0, rng.randf_range(-0.05, 0.05))
-		var hh: float = rng.randf_range(0.62, 1.05)
-		var side: Vector3 = Vector3.UP.cross(lean).normalized() * rng.randf_range(0.026, 0.04)
-		var m: Vector3 = at + lean * 0.3 + Vector3(0, hh * 0.55, 0)
-		var t: Vector3 = at + lean + Vector3(0, hh, 0)
-		var face: Vector3 = lean.normalized()
-		_tri(st, at - side, at + side, m + side * 0.7, foot, foot, midc, face)
-		_tri(st, at - side, m + side * 0.7, m - side * 0.7, foot, midc, midc, face)
-		_tri(st, m - side * 0.7, m + side * 0.7, t, midc, midc, tip, face)
-	for i: int in 2:
-		var a: float = 1.3 + i * 2.6
-		var at := Vector3(cos(a), 0, sin(a)) * 0.05
-		var top := at + Vector3(cos(a) * 0.08, rng.randf_range(0.95, 1.12), sin(a) * 0.08)
-		var side := Vector3(-sin(a), 0, cos(a)) * 0.008
-		var stem := Color(0.3, 0.37, 0.18)
-		_quad(st, at - side, at + side, top + side, top - side, stem, Vector3(cos(a), 0, sin(a)))
-		var head := Color(0.33, 0.21, 0.11)
-		var hb: Vector3 = top - Vector3(0, 0.2, 0)
-		var hr: float = 0.022
-		for k: int in 4:
-			var d0 := Vector3(cos(k * PI * 0.5), 0, sin(k * PI * 0.5)) * hr
-			var d1 := Vector3(cos((k + 1) * PI * 0.5), 0, sin((k + 1) * PI * 0.5)) * hr
-			_quad(st, hb + d0, hb + d1, top - Vector3(0, 0.03, 0) + d1, top - Vector3(0, 0.03, 0) + d0, head, d0 + d1)
+	# Green inner leaves stand tall, older leaves bow out over the mud.
+	# Alpha sets the wet sheen. The feet are damp, the tips papery.
+	var foot := Color(0.032, 0.052, 0.027, 0.42)
+	for i: int in 9:
+		var a: float = TAU * i / 9.0 + rng.randf() * 0.42
+		var out := Vector3(cos(a), 0.0, sin(a))
+		var side := Vector3.UP.cross(out) * rng.randf_range(0.044, 0.066)
+		var droop := rng.randf_range(0.74, 1.0) if i % 2 == 0 else rng.randf_range(0.0, 0.48)
+		var age := rng.randf_range(0.0, 0.4) + 0.5 * droop
+		var midc := Color(0.038, 0.17, 0.075, 0.18).lerp(Color(0.19, 0.24, 0.047, 0.14), age)
+		var tip := Color(0.21, 0.41, 0.092, 0.09).lerp(Color(0.52, 0.34, 0.094, 0.04), age)
+		var at := out * (0.05 + 0.12 * droop)
+		var reach := rng.randf_range(0.14, 0.24) + 0.42 * droop
+		var h := rng.randf_range(0.91, 1.11) - 0.32 * droop
+		var m := at + out * (reach * 0.33) + Vector3.UP * (0.61 + 0.06 * droop)
+		var t := at + out * reach + Vector3.UP * h + side * rng.randf_range(-1.5, 1.5)
+		_tri(st, at - side, at + side, m + side * 0.77, foot, foot, midc, out)
+		_tri(st, at - side, m + side * 0.77, m - side * 0.77, foot, midc, midc, out)
+		_tri(st, m - side * 0.77, m + side * 0.77, t, midc, midc, tip, out)
+	# Cross the stem so the seed head stays attached when seen edge-on from the bridge.
+	var base := Vector3(0.097, 0.99, 0.125)
+	var top := base + Vector3(0.022, 0.205, 0.024)
+	var stem := Color(0.24, 0.29, 0.075, 0.12)
+	for axis: Vector3 in [Vector3.RIGHT, Vector3.BACK]:
+		var side := axis * 0.017
+		_quad(st, -side, side, base + side, base - side, stem, axis.cross(Vector3.UP))
+	var seed := Color(0.15, 0.05, 0.021, 0.04)
+	var gold := Color(0.44, 0.22, 0.055, 0.04)
+	var ring: Array[Vector3] = []
+	for k: int in 3:
+		ring.append(Vector3(cos(k * TAU / 3.0), 0.0, sin(k * TAU / 3.0)) * 0.035)
+	for k: int in 3:
+		var r0 := ring[k]
+		var r1 := ring[(k + 1) % 3]
+		_tri(st, base + r0, base + r1, top + r1, seed, seed, gold, r0 + r1)
+		_tri(st, base + r0, top + r1, top + r0, seed, gold, gold, r0 + r1)
+	_tri(st, base + ring[0], base + ring[1], base + ring[2], seed, seed, seed, Vector3.DOWN)
+	_tri(st, top + ring[0], top + ring[1], top + ring[2], gold, gold, gold, Vector3.UP)
 	return st.commit()
 
 

@@ -5,6 +5,7 @@ extends GutTest
 class FakeWorld:
 	extends Node
 	var field: HexField
+	var intro: Intro
 	var hub_index: int = 0
 
 var _flags: Dictionary
@@ -189,6 +190,30 @@ func test_custom_data_packs_head_and_coat() -> void:
 	assert_almost_eq(pitch, 0.9, 0.02)
 	assert_eq(int(floor(c.a / 2.0)), 3)
 	assert_almost_eq(fposmod(c.a, 2.0), 0.4, 0.001)
+
+
+func test_sightings_and_queued_notices_wait_for_the_whole_opening() -> void:
+	var w := FakeWorld.new()
+	add_child_autofree(w)
+	w.intro = Intro.new()
+	w.add_child(w.intro)
+	var fa := Fauna.new()
+	fa.world = w
+	w.add_child(fa)
+	fa.set_process(false)
+	fa._toast_q.append("test sighting")
+	watch_signals(EventBus)
+	for phase: String in ["_waiting", "running", "ending"]:
+		w.intro.set(phase, true)
+		fa._sightings_tick(1.0)
+		assert_lte(fa._sight_t, 0.0, "no scans using the film camera")
+		assert_eq(fa._toast_q.size(), 1, "keep the notice through " + phase)
+		assert_signal_not_emitted(EventBus, "toast")
+		w.intro.set(phase, false)
+	fa._sightings_tick(0.05)
+	fa._sightings_tick(0.05)
+	assert_true(fa._toast_q.is_empty())
+	assert_signal_emit_count(EventBus, "toast", 1)
 
 
 func test_sightings_photos_and_adoption_persist_in_flags() -> void:

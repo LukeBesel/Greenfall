@@ -4,6 +4,7 @@ var _cur: Dictionary
 var _flags: Dictionary
 var _stats: Dictionary
 var _ups: Dictionary
+var _income: Array[Vector2]
 
 
 class FakeGarden extends Node:
@@ -15,6 +16,8 @@ func before_each() -> void:
 	_flags = GameState.flags.duplicate(true)
 	_stats = GameState.stats.duplicate(true)
 	_ups = GameState.upgrades.duplicate()
+	_income = GameState._income_log
+	GameState._income_log = []
 	GameState.flags = {}
 	GameState.currencies = {}
 	GameState.upgrades = {}
@@ -26,6 +29,7 @@ func after_each() -> void:
 	GameState.flags = _flags
 	GameState.stats = _stats
 	GameState.upgrades = _ups
+	GameState._income_log = _income
 	Research.now_override = -1.0
 
 
@@ -53,6 +57,87 @@ func test_tree_data_is_consistent() -> void:
 		for r: String in Research.requires(id):
 			assert_true(Research.exists(r), "%s requires known %s" % [id, r])
 			assert_lt(int(Research.def(r)["tier"]), int(d["tier"]), "%s requires an earlier tier" % id)
+
+
+func test_optional_studies_count_toward_milestones_and_keep_their_prerequisites() -> void:
+	for id: String in ["dune_charts", "thermal_lance", "heat_pumps", "dune_fences", "cold_hardy_seeds", "ark_beacon"]:
+		assert_eq(Research.effect_lines(id), [tr("Counts as one research project")] as Array[String])
+		assert_string_contains(str(Research.def(id).desc), "Optional study")
+	GameState.stats = {"research_done": 9}
+	Research.grant("evergreens")
+	assert_eq(Research.finished_count(), 9, "a grant gives no project credit")
+	assert_eq(Research.status("cold_hardy_seeds"), "locked")
+	var cost := Research.cost("dune_fences")
+	GameState.add_currency(Research.CURRENCY, cost)
+	assert_true(Research.start("dune_fences"))
+	assert_eq(_data(), 0.0)
+	assert_eq(Research.finished_count(), 9)
+	assert_eq(Research.update(Research.now() + Research.duration("dune_fences") + 1.0), ["dune_fences"] as Array[String])
+	assert_eq(Research.finished_count(), 10)
+	assert_eq(Research.status("cold_hardy_seeds"), "available")
+	assert_true(Research.update(5000.0).is_empty())
+	assert_eq(Research.finished_count(), 10)
+
+
+func test_pump_works_keeps_both_skimmer_bonuses() -> void:
+	var speed := Economy.robot_stat("skimmer", "speed")
+	var rate := CrewRate.unit_rate("skimmer", 0)
+	Research.grant("pump_works")
+	assert_almost_eq(Economy.robot_stat("skimmer", "speed"), speed * 1.2, 0.00001)
+	assert_almost_eq(CrewRate.unit_rate("skimmer", 0), rate * 1.2, 0.00001)
+	assert_false(tr("Counts as one research project") in Research.effect_lines("pump_works"))
+
+
+func test_arrival_plans_count_on_the_tree_but_not_for_the_paid_project_award() -> void:
+	var expected_left := [37, 24, 24, 19, 14]
+	for k: int in Homeward.planets().size():
+		GameState.flags = {}
+		GameState.stats = {}
+		if k == 0:
+			Research.grant("salvage_logic")
+			Research.grant("wild_mint")
+		else:
+			Homeward.apply_kit({"research_tier": Homeward.arrival_kit(k).research_tier})
+		for id: String in Research.story_ids():
+			Research.unlock_story(id)
+		var count := Research.shown_counts()
+		assert_eq(count.y - count.x, expected_left[k], Homeward.planet_name(k))
+		assert_string_ends_with(BenchLists.research_counter(), "%d / %d" % [count.x, count.y])
+		assert_eq(Research.finished_count(), 0)
+		assert_false(Achievements.met(Achievements.def("research_all")))
+	for id: String in Research.ids():
+		Research.grant(id)
+	var total := Research.shown_ids().size()
+	assert_string_ends_with(BenchLists.research_counter(), "%d / %d" % [total, total])
+	assert_eq(Research.finished_count(), 0)
+
+
+func test_verdance_can_earn_thirty_projects_without_optional_studies_or_later_tools() -> void:
+	var prior_world := GameState.world
+	GameState.world = {"hub_level": 5}
+	GameState.stats = {}
+	Research.grant("salvage_logic")
+	Research.grant("wild_mint")
+	var target := Achievements.def("research_all")
+	var projects: Array[String] = []
+	var budget := 0.0
+	for id: String in Research.ids():
+		var d := Research.def(id)
+		if Research.has(id) or d.has("requires_tech") or d.get("study_only", false):
+			continue
+		projects.append(id)
+		budget += float(d.cost)
+	projects.sort_custom(func(a: String, b: String) -> bool: return Research.def(a).tier < Research.def(b).tier)
+	GameState.currencies[Research.CURRENCY] = BigNum.from_float(budget)
+	for id: String in projects:
+		assert_false(Achievements.met(target))
+		assert_true(Research.start(id), id)
+		Research.now_override += Research.duration(id) + 1.0
+		assert_eq(Research.update(Research.now()), [id] as Array[String])
+	GameState.world = prior_world
+	assert_eq(Research.finished_count(), 30)
+	assert_true(Achievements.met(target))
+	assert_almost_eq(_data(), 0.0, 0.0001)
 
 
 func test_start_needs_data_and_prereqs() -> void:
@@ -113,18 +198,140 @@ func test_queue_limit() -> void:
 	assert_eq(Research.reason("hardy_weeds"), "Queue is full")
 
 
+func test_workbench_marks_prepaid_projects_and_refunds_only_cancelled_work() -> void:
+	_give(185)  # 250 + 600 + 1,000 cubes
+	for id: String in ["scoop_beam", "wide_beam", "bigger_hopper"]:
+		assert_true(Research.start(id))
+	assert_almost_eq(GameState.get_currency(Research.CURRENCY).to_float(), 0.0, 0.001)
+	var panel := ListDetail.new()
+	panel.categories = BenchLists.research_cats()
+	panel.provider = BenchLists.research
+	add_child_autofree(panel)
+	var tags := {"scoop_beam": Research.time_text(Research.remaining()),
+		"wide_beam": tr("Queued #%d") % 1, "bigger_hopper": tr("Queued #%d") % 2}
+	for id: String in tags:
+		assert_true(panel.select_id(id))
+		var tag: HBoxContainer = panel._rows[id].get_meta("parts")[4]
+		assert_eq(tag.get_child(0).text, tags[id])
+		assert_eq(panel._d_btn.text, tr("Cancel (refund)"))
+		assert_false(panel._d_req.visible)
+		assert_false(panel._d_cost.visible)
+	var timer: PanelContainer = panel._rows.scoop_beam.get_meta("parts")[3]
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	timer.gui_input.emit(click)
+	assert_eq(Research.active_id(), "scoop_beam", "inspecting a timer cannot undo the queue")
+	assert_string_contains(timer.tooltip_text, Currencies.exact_text(1850))
+	assert_string_contains(timer.tooltip_text, tr(Research.def("wide_beam").name))
+	var amount := panel._d_table.get_child(1) as HBoxContainer
+	assert_not_null(amount)
+	if amount:
+		assert_true(amount.get_child(0) is CurrencyIcon)
+		assert_eq(amount.get_child(1).text, "+" + Currencies.exact_text(1850))
+	assert_true(panel.select_id("bigger_hopper"))
+	panel._d_btn.pressed.emit()
+	assert_almost_eq(GameState.get_currency(Research.CURRENCY).to_float(), 1000.0, 0.001)
+	assert_eq(panel._d_btn.text, tr("Queue"))
+	assert_true(panel._d_cost.visible)
+	assert_true(panel.select_id("scoop_beam"))
+	timer = panel._rows.scoop_beam.get_meta("parts")[3]
+	assert_string_contains(timer.tooltip_text, Currencies.cost_text({"cubes": 850}, 1.0, true))
+	assert_false(timer.tooltip_text.contains(tr(Research.def("bigger_hopper").name)))
+	panel._d_btn.pressed.emit()
+	assert_true(Research.queue().is_empty())
+	assert_almost_eq(GameState.get_currency(Research.CURRENCY).to_float(), 1850.0, 0.001, "both beams refunded")
+	assert_eq(panel._d_btn.text, tr("Research"))
+	await get_tree().process_frame  # release the replaced rows
+
+
+func test_auto_bale_cancellation_preview_preserves_the_independent_conveyor() -> void:
+	assert_true(Research.cancellation_plan("scoop_beam").is_empty())
+	assert_false(GameState.flags.has("research"))
+	GameState.flags.research = {"done": ["salvage_logic", "field_notebook"],
+		"active": {"id": "scoop_beam", "start": 990.0, "dur": 27.0},
+		"queue": ["wide_beam", "conveyor", "auto_baler"]}
+	var before: Dictionary = GameState.flags.research.duplicate(true)
+	watch_signals(EventBus)
+	var plan := Research.cancellation_plan("scoop_beam")
+	assert_eq(plan.ids, ["scoop_beam", "wide_beam", "auto_baler"] as Array[String])
+	assert_eq(plan.refund, 5350)
+	assert_true(Research.cancellation_plan("field_notebook").is_empty())
+	assert_true(Research.cancellation_plan("").is_empty())
+	assert_eq(GameState.flags.research, before)
+	assert_signal_not_emitted(EventBus, "currency_changed")
+	assert_true(Research.cancel("scoop_beam"))
+	assert_almost_eq(GameState.get_currency("cubes").to_float(), float(plan.refund), 0.001)
+	assert_eq(Research.active_id(), "conveyor")
+	assert_true(Research.queue().is_empty())
+	assert_eq(Research.cancellation_plan("conveyor").refund, 3000)
+	assert_true(Research.cancellation_plan("auto_baler").is_empty())
+	assert_false(Research.cancel("auto_baler"))
+	assert_signal_emit_count(EventBus, "currency_changed", 3)
+
+
+func test_queued_cancellation_preview_keeps_the_active_timer_and_unrelated_order() -> void:
+	_give(210)
+	for id: String in ["scoop_beam", "wide_beam", "bigger_hopper", "field_notebook"]:
+		assert_true(Research.start(id))
+	var timer := Research.active().duplicate()
+	var plan := Research.cancellation_plan("wide_beam")
+	assert_eq(plan.ids, ["wide_beam", "bigger_hopper"] as Array[String])
+	assert_eq(plan.refund, 1600)
+	assert_eq(Research.cancellation_plan("scoop_beam").refund, 1850)
+	assert_eq(Research.queue().size(), 3)
+	assert_true(Research.cancel("wide_beam"))
+	assert_eq(Research.active(), timer)
+	assert_eq(Research.queue(), ["field_notebook"])
+	assert_almost_eq(GameState.get_currency("cubes").to_float(), float(plan.refund), 0.001)
+	assert_eq(Research.cancellation_plan("field_notebook").refund, 250)
+
+
 func test_cancel_refunds_and_cascades() -> void:
 	_give(1000)
+	var earned: Array = GameState.stats.cubes_earned_total.duplicate()
+	var income := GameState._income_log.duplicate()
 	Research.start("scoop_beam")
 	Research.start("wide_beam")
 	Research.start("soil_survey")
 	assert_almost_eq(_data(), 1000.0 - 25 - 60 - 25, 0.01)
+	GameState.flags = JSON.parse_string(JSON.stringify(GameState.flags))
+	watch_signals(EventBus)
 	assert_true(Research.cancel("scoop_beam"))
 	# wide_beam depended on it: dropped and refunded; soil_survey moves up and starts.
 	assert_almost_eq(_data(), 1000.0 - 25, 0.01)
 	assert_eq(Research.active_id(), "soil_survey")
 	assert_true(Research.queue().is_empty())
 	assert_false(Research.cancel("scoop_beam"), "nothing to cancel")
+	assert_signal_emit_count(EventBus, "currency_changed", 2, "both refunds refresh the wallet")
+	assert_eq(GameState.stats.cubes_earned_total, earned, "a refund is not income for goals or achievements")
+	assert_eq(GameState._income_log, income, "the HUD rate still reflects earned income")
+
+
+func test_queue_missing_a_prerequisite_returns_its_payment_without_an_income_spike() -> void:
+	_give(100)
+	var income := GameState._income_log.duplicate()
+	var earned: Array = GameState.stats.cubes_earned_total.duplicate()
+	assert_true(Research.start("scoop_beam"))
+	assert_true(Research.start("wide_beam"))
+	Research.state()["active"] = {}  # old slot with only the dependent paid queue remaining
+	Research.update()
+	assert_true(Research.queue().is_empty())
+	assert_almost_eq(_data(), 75.0, 0.001)
+	assert_eq(GameState.stats.cubes_earned_total, earned)
+	assert_eq(GameState._income_log, income)
+
+
+func test_older_save_with_both_gift_and_paid_timer_returns_only_one_fee() -> void:
+	GameState.flags.research = {"done": ["wild_mint"],
+		"active": {"id": "wild_mint", "start": 966.0, "dur": 90.0}, "queue": ["pollinator_survey"]}
+	for i: int in 2:
+		var n := Research.new()
+		add_child(n)
+		assert_eq(Research.active_id(), "pollinator_survey")
+		assert_eq(GameState.get_currency("cubes").to_float(), Research.cost("wild_mint").to_float())
+		assert_true(GameState._income_log.is_empty())
+		n.free()
+		GameState.flags = GameState.flags.duplicate(true)
 
 
 func test_effects_apply_through_economy_stat() -> void:
@@ -216,6 +423,65 @@ func test_notes_wait_while_paused() -> void:
 	assert_almost_eq(while_paused, 0.0, 0.001, "nothing is paid while the game is paused")
 	n._process(1.0)
 	assert_almost_eq(_data(), Research.reward("robot_bale"), 0.001, "the bale's notes are paid once the game goes on")
+
+
+func test_notes_after_paused_saves_only_pay_work_since_the_last_tick() -> void:
+	# The old slot predates pending notes. No retroactive pay on Continue.
+	GameState.stats = {"robot_bales": 74, "shards_found": 2}
+	var n := Research.new()
+	add_child(n)
+	n._process(1.0)
+	assert_eq(_data(), 0.0)
+	GameState.inc_stat("robot_bales", 2.0)
+	GameState.inc_stat("shards_found")
+	get_tree().paused = true
+	for i: int in 2:
+		n._process(1.0)
+		get_tree().call_group("persist", "persist_save")
+		n.free()
+		GameState.flags = JSON.parse_string(JSON.stringify(GameState.flags))
+		# A shard already read elsewhere is included in this world's
+		# restored collection. It is not a second local discovery.
+		GameState.stats.shards_found += 1
+		n = Research.new()
+		add_child(n)
+	assert_eq(_data(), 0.0)
+	get_tree().paused = false
+	n._process(1.0)
+	var expected := 2.0 * Research.reward("robot_bale") + Research.reward("shard_read")
+	assert_almost_eq(_data(), expected, 0.001)
+	get_tree().call_group("persist", "persist_save")
+	n.free()
+	n = Research.new()
+	add_child_autofree(n)
+	n._process(1.0)
+	assert_almost_eq(_data(), expected, 0.001, "the paid counts are no longer pending")
+
+
+func test_saving_at_the_desk_cannot_spend_the_same_bale_twice() -> void:
+	var n := Research.new()
+	add_child(n)
+	var fee := Research.cost("scoop_beam").to_float()
+	var award := Research.reward("robot_bale") * Research.note_cubes()
+	GameState.add_currency("cubes", BigNum.from_float(fee - award))
+	GameState.inc_stat("robot_bales")
+	get_tree().paused = true
+	get_tree().call_group("persist", "persist_save")
+	assert_false(Research.start("scoop_beam"), "the pending note is not spendable during pause")
+	n.free()
+	GameState.flags = GameState.flags.duplicate(true)
+	n = Research.new()
+	add_child(n)
+	get_tree().paused = false
+	n._process(1.0)
+	assert_true(Research.start("scoop_beam"))
+	get_tree().call_group("persist", "persist_save")
+	n.free()
+	n = Research.new()
+	add_child_autofree(n)
+	n._process(1.0)
+	assert_eq(_data(), 0.0)
+	assert_eq(Research.active_id(), "scoop_beam")
 
 
 func test_state_survives_save_round_trip() -> void:

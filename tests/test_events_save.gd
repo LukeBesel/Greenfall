@@ -49,3 +49,11 @@ func test_an_event_that_ends_still_sets_the_next_wait() -> void:
 	ev.cancel()
 	assert_gt(float(WorldEvents.persist_state()["next_in"]), 0.0)
 	assert_true(ev.active.is_empty())
+
+
+func test_rain_has_no_repeated_start_toast() -> void:
+	var ev := _director()
+	watch_signals(EventBus)
+	assert_true(ev.start("rain_shower", true))
+	assert_signal_not_emitted(EventBus, "toast")
+	assert_eq(int(GameState.stats.get("ev_events_started", 0)), 1)

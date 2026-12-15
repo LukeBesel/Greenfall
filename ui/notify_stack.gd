@@ -2,8 +2,9 @@ class_name NotifyStack
 extends VBoxContainer
 ## One tidy notification stack (bottom-left) for toasts, achievements, Codex entries and story
 ## lines: at most MAX rows, short lifetimes, soft fades. A repeat of a visible message refreshes
-## that row ("x2") instead of stacking. Each row is a thin coloured accent line plus text; no box.
+## that row ("x2") instead of stacking. These use the radio panel when a shared subtitle bar is absent.
 
+const TransmissionPanel = preload("res://ui/transmission_panel.gd")
 const MAX: int = 3
 ## [vqa] The stack never shows more than about this many text lines: older rows fade out early.
 const MAX_LINES: int = 3
@@ -34,17 +35,9 @@ func _ready() -> void:
 	custom_minimum_size = Vector2(WIDTH, 0)
 
 
-## [hudpro] The art rules' colours: amber only for a hint (what to do next), cyan only for Lumi's
-## own level, quiet cream for everything else (achievements and goals were amber / cyan, hints green).
-static func accent(kind: String, text: String) -> Color:
-	if text.begins_with("Achievement") or text.begins_with(TranslationServer.translate("Achievement: %s. %s").get_slice("%", 0)):  # [l10n]
-		return Color(UITheme.CREAM, 0.75)
-	match kind:
-		"story": return Color(UITheme.CREAM, 0.75)
-		"hint": return UITheme.GOLD
-		"goal": return Color(UITheme.CREAM, 0.75)
-		"level": return Hotbar.XP_COL
-	return Color(UITheme.CREAM, 0.5)
+## WREN and routine status share Lumi’s cyan. A tip or story cue gets a warm signal.
+static func accent(kind: String) -> Color:
+	return UITheme.GOLD if kind in ["hint", "tip", "story"] else TransmissionPanel.SIGNAL
 
 
 ## [v9d] A small picture for a toast (ui/step_icons.gd), from the line's English source when it
@@ -53,11 +46,15 @@ const ICON_WORDS: Array = [["cube", "cube"], ["Cube", "cube"], ["bale", "bale"],
 	["seed", "seed"], ["Seed", "seed"], ["Rain", "drop"], ["plant", "sprout"], ["Part", "part"], ["part", "part"],
 	["robot", "bot"], ["Robot", "bot"], ["hiccup", "bot"], ["Rocket", "rocket"], ["rocket", "rocket"], ["awake", "flag"],
 	["station", "flag"], ["Outpost", "house"], ["base", "house"], ["Hub", "house"], ["research", "flask"],
-	["Research", "flask"], ["visitor", "heart"], ["cat", "heart"], ["Glim", "lantern"], ["workbench", "gear"],
+	["Research", "flask"], ["visitor", "heart"], ["cat", "heart"], ["Juno", "lantern"], ["workbench", "gear"],
 	["build", "gear"], ["Achievement", "trophy"], ["hex", "hex"], ["sells", "cube"], ["CD", "star"]]
 
 
 static func icon_for(src: String, kind: String) -> String:
+	match kind:
+		"crew_sale": return Currencies.local_icon()
+		"crew_parts": return "part"
+		"crew_clean": return "hex"
 	for wv: Array in ICON_WORDS:
 		if str(wv[0]) in src:
 			return Currencies.local_icon() if str(wv[1]) == "cube" else str(wv[1])  # [planets-money] the planet's money
@@ -123,27 +120,23 @@ func _pump() -> void:
 
 func _show(text: String, kind: String, src: String, count: int) -> void:
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 9)
+	const GAP := 18
+	row.add_theme_constant_override("separation", GAP)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var bar := ColorRect.new()
-	bar.custom_minimum_size = Vector2(2, 0)
-	bar.color = accent(kind, text)
-	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_child(bar)
-	var pic := StepIcons.Picture.new(icon_for(src, kind), 24.0, accent(kind, text).lightened(0.2))
-	pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var light := accent(kind)
+	var pic := TransmissionPanel.SignalMark.new()
+	pic.show_mark(icon_for(src, kind), light)
 	row.add_child(pic)
-	var l := UITheme.label(text if count <= 1 else "%s   x%d" % [text, count], HudReadable.PX_BODY, UITheme.CREAM)
+	var back := TransmissionPanel.new()
+	back.configure(Color(TransmissionPanel.INK, 0.83), pic, GAP, true)
+	back.tint(back.ink, light)
+	var l := UITheme.label(text if count <= 1 else "%s   x%d" % [text, count], HudReadable.PX_BODY, Color("#eff7ff"))
+	l.add_theme_font_override("font", UITheme.face("medium"))
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.custom_minimum_size = Vector2(WIDTH - 45.0, 0)
+	l.custom_minimum_size = Vector2(WIDTH - back.get_theme_stylebox("panel").get_minimum_size().x - pic.custom_minimum_size.x - GAP, 0)
 	l.max_lines_visible = 2  # [vqa]
 	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	row.add_child(l)
-	# [onboard] A soft backing fading to the right: bottom-left has no corner scrim, and thin text
-	# over bright litter was hard to read.
-	var back := PanelContainer.new()
-	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	back.add_theme_stylebox_override("panel", HudReadable.fade_backing(0.5))
 	back.add_child(row)
 	back.modulate.a = 0.0
 	add_child(back)

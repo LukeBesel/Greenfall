@@ -25,12 +25,14 @@ signal worn
 ## Overlay mode (set by open()): backdrop, input capture, Done closes.
 var standalone: bool = false
 
-const SIDE_W: float = 220.0
-const EDIT_W: float = 360.0  # fits 1280x720 at 125% UI scale
+const SIDE_W: float = 190.0
+const EDIT_W: float = 344.0  # fits 1280x720 at 125% UI scale
 
 var world: Node
 var edit: Dictionary = {}
 var _orig: Dictionary = {}
+var _trial: Dictionary = {}  # transient hover/focus preview, never the editable or worn style
+var _looks_only: bool = false
 var _slot: String = "presets"
 var _order: Array[String] = []
 var _root: Control
@@ -72,8 +74,10 @@ func _ready() -> void:
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	size_flags_vertical = Control.SIZE_EXPAND_FILL
 	if not standalone:
-		custom_minimum_size = Vector2(1000, 560)
+		custom_minimum_size = Vector2(824, 404)
 	_rng.randomize()
+	Designs.check_unlocks(true)
+	_looks_only = Designs.looks_only()
 	edit = LumiStyle.current()
 	_orig = edit.duplicate(true)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -140,16 +144,17 @@ func _build() -> void:
 	frame.add_theme_stylebox_override("panel", UITheme.box(Color(0.03, 0.035, 0.045, 1.0), Color(1, 1, 1, 0.07), 1, 10, 0))
 	body.add_child(frame)
 	_preview = LumiPreview.new(Vector2i(720, 720))
-	_preview.custom_minimum_size = Vector2(260, 300)
+	_preview.custom_minimum_size = Vector2(240, 238)
 	_preview.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_preview.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	frame.add_child(_preview)
 	_preview.show_style(edit)
-	var hint := UITheme.label(tr("Drag to turn  ·  Wheel to zoom"), 13, Color(1, 1, 1, 0.35))
+	var hint := UITheme.label(tr("Drag to turn  ·  Wheel to zoom"), 13, UITheme.MUTED)
 	Settings.bind_text(hint, func() -> String:  # [g4pad] the preview takes the right stick and the triggers too: say so on a pad
 		return tr("Right stick to turn  ·  Triggers to zoom") if Settings.last_input_pad else tr("Drag to turn  ·  Wheel to zoom"))
 	hint.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hint.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_preview.add_child(hint)
 	hint.position = Vector2(0, -26)
@@ -199,7 +204,8 @@ func _build() -> void:
 func _foot_btn(text: String, pad: String, cb: Callable) -> Button:
 	var b := Button.new()
 	b.text = text if pad == "" else "%s  [%s]" % [text, pad]
-	b.custom_minimum_size = Vector2(140, 40)
+	b.custom_minimum_size = Vector2(122, 40)
+	b.add_theme_font_size_override("font_size", 15)
 	b.focus_mode = Control.FOCUS_ALL
 	b.pressed.connect(cb)
 	return b
@@ -319,6 +325,7 @@ func _select(slot: String, focus_editor: bool = true) -> void:
 
 
 func _clear_editor() -> void:
+	_end_trial()
 	for c: Node in _editor.get_children():
 		c.queue_free()
 	_hsv.clear()
@@ -365,6 +372,7 @@ func _row_btn(title: String, sub: String, accent: Color, on: bool, locked: bool)
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.text = title if sub == "" else "%s\n%s" % [title, sub]
 	b.clip_text = true
+	b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	for st: String in ["normal", "hover", "pressed", "focus"]:
 		var lit: bool = st in ["hover", "focus"]
 		var bg := Color(1, 1, 1, 0.09 if on else (0.06 if lit else 0.025))
@@ -382,22 +390,61 @@ func _row_btn(title: String, sub: String, accent: Color, on: bool, locked: bool)
 	return b
 
 
+## A hover (or a controller focus) changes only the turntable. Pressing an
+## unlocked card edits the draft. Wearing it remains a separate action.
+func _try_preset(id: String) -> void:
+	if not Designs.is_unlocked(id):
+		_end_trial()
+		_info.text = Designs.unlock_text(id)
+		return
+	_trial = LumiStyle.preset(id)
+	_dirty = true
+	_info.text = Designs.buff_text(id)
+
+
+func _end_trial() -> void:
+	if not _trial.is_empty():
+		_trial = {}
+		_dirty = true
+	_info.text = ""
+
+
 func _build_presets() -> void:
 	_note(tr("A design's full look. Every slot can be changed afterwards."))
 	for id: String in LumiStyle.preset_ids():
 		var unlocked: bool = Designs.is_unlocked(id)
 		var nm: String = tr(str(Designs.def(id).get("name", id))) if unlocked else tr(LumiStyle.LOCKED_NAME)
-		var sub: String = tr(str(Designs.def(id).get("tagline", ""))) if unlocked else (tr("Locked: %s") % Designs.unlock_text(id))
+		var sub: String = tr(str(Designs.def(id).get("tagline", ""))) if unlocked else Designs.unlock_text(id)
 		var on: bool = unlocked and LumiStyle.same(edit, LumiStyle.preset(id))
+		if not unlocked:
+			nm += "    " + Designs.progress_text(id)
 		var b := _row_btn(nm, sub, PatchModel.glow_of(id) if unlocked else UITheme.MUTED, on, not unlocked)
+		if not unlocked:
+			var bar := ProgressBar.new()
+			bar.show_percentage = false
+			bar.max_value = 1.0
+			bar.step = 0.001
+			bar.value = Designs.progress(id)
+			bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			bar.add_theme_stylebox_override("background", UITheme.box(Color(1, 1, 1, 0.07), Color.TRANSPARENT, 0, 2, 0))
+			bar.add_theme_stylebox_override("fill", UITheme.box(UITheme.GOLD, Color.TRANSPARENT, 0, 2, 0))
+			b.add_child(bar)
+			bar.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+			bar.offset_left = 8
+			bar.offset_right = -8
+			bar.offset_top = -6
+			bar.offset_bottom = -3
+			b.tooltip_text = sub
 		b.pressed.connect(func() -> void:
 			if not Designs.is_unlocked(id):
 				_locked_feedback(Designs.unlock_text(id), Designs.progress(id))
 				return
 			_set_style(LumiStyle.preset(id))
 			_build_editor())
-		b.focus_entered.connect(func() -> void:
-			_info.text = "" if Designs.is_unlocked(id) else _lock_line(Designs.unlock_text(id), Designs.progress(id)))
+		b.mouse_entered.connect(_try_preset.bind(id))
+		b.focus_entered.connect(_try_preset.bind(id))
+		b.mouse_exited.connect(_end_trial)
+		b.focus_exited.connect(_end_trial)
 
 
 func _build_colors() -> void:
@@ -552,10 +599,10 @@ func _build_bonus() -> void:
 			_build_editor())
 	var looks := CheckButton.new()
 	looks.text = tr("Looks only (no bonuses)")
-	looks.button_pressed = Designs.looks_only()
+	looks.button_pressed = _looks_only
 	looks.focus_mode = Control.FOCUS_ALL
 	looks.toggled.connect(func(on: bool) -> void:
-		Designs.set_looks_only(on)
+		_looks_only = on
 		Audio.play("click", 1.0, -6.0)
 		_update_status())
 	_editor.add_child(looks)
@@ -584,7 +631,11 @@ func _build_looks() -> void:
 		ld.disabled = lk.is_empty()
 		ld.focus_mode = Control.FOCUS_ALL
 		ld.pressed.connect(func() -> void:
-			_set_style(LumiStyle.look(i))
+			var saved := LumiStyle.look(i)
+			if not LumiStyle.allowed(saved):
+				_info.text = tr("Part of this look is still locked.")
+				return
+			_set_style(saved)
 			_build_editor())
 		row.add_child(ld)
 		var sv := Button.new()
@@ -656,8 +707,8 @@ func _update_status() -> void:
 	var b: String = str(edit["bonus"])
 	var bt: String = Designs.buff_text(b)
 	var bits: Array[String] = []
-	bits.append(tr("Bonus: %s") % bt + ("  " + tr("(off: looks only)") if Designs.looks_only() else ""))
-	if not LumiStyle.same(edit, _orig):
+	bits.append(tr("Bonus: %s") % bt + ("  " + tr("(off: looks only)") if _looks_only else ""))
+	if not LumiStyle.same(edit, _orig) or _looks_only != Designs.looks_only():
 		bits.append(tr("Unsaved changes"))
 	_status.text = "   ·   ".join(bits)
 
@@ -668,15 +719,17 @@ func _process(delta: float) -> void:
 	if _dirty and _apply_t <= 0.0:
 		_dirty = false
 		_apply_t = 0.08
-		_preview.show_style(edit)
+		_preview.show_style(edit if _trial.is_empty() else _trial)
 
 
 func _done() -> void:
+	_end_trial()
 	if not LumiStyle.allowed(edit):
 		Audio.play("error", 1.0, -6.0)
 		_info.text = tr("Part of this look is still locked.")
 		return
 	var changed: bool = not LumiStyle.same(edit, _orig) or not LumiStyle.same(edit, LumiStyle.current())
+	Designs.set_looks_only(_looks_only)
 	LumiStyle.set_current(edit)
 	if changed:
 		LumiStyle.refresh_player(world)
@@ -696,6 +749,7 @@ func _cancel() -> void:
 	if standalone:
 		_close()
 		return
+	_looks_only = Designs.looks_only()
 	_set_style(LumiStyle.current())
 	_dirty = true
 	_build_editor()

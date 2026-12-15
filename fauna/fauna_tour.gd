@@ -43,7 +43,7 @@ static func run(fa: Fauna) -> void:
 		var sky: Variant = world.get("sky_director")
 		if sky is SkyDirector:
 			(sky as SkyDirector).time_of_day = tod
-			(sky as SkyDirector).spin = SkyDirector.spin_for_local_time(tod, patch.global_position)
+			(sky as SkyDirector).spin = (sky as SkyDirector).phase_for(tod, patch.global_position)
 			(sky as SkyDirector).frozen = true
 		for item: String in list:
 			var sid: String = item.get_slice(":", 0)

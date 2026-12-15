@@ -2,7 +2,7 @@ class_name Cine
 extends Node
 ## A short letterboxed story beat in the game world (used by the Bloom Core memories).
 ## begin() takes the camera, HUD and controls; end() always hands them back (also if the node is
-## freed early). Space / Esc / Enter skip: `skipped` turns true and hold() returns true, so a
+## freed early). Space / A pauses, Esc / B skips. On skip `skipped` turns true and hold() returns true, so a
 ## beat written as `if await c.hold(2.0): return` stops at once; the owner then calls end().
 ## open_stage() puts a SpaceStage (the off-world sets) full screen under the letterbox.
 
@@ -22,11 +22,17 @@ var _cap: Label
 var _bars: Array[ColorRect] = []
 var _vignette: TextureRect
 var _restored: bool = false
+var _holding_rewards := false
 var _pauser: StoryPause
 
 
 func begin() -> void:
 	running = true
+	# The crew keeps working under a live film. Reserve the subtitle
+	# space for the dialogue, then deliver any queued rewards on return.
+	_holding_rewards = not Subtitles.film_holds_toasts
+	if _holding_rewards:
+		Subtitles.film_hold(true)
 	_layer = CanvasLayer.new()
 	_layer.layer = 40
 	add_child(_layer)
@@ -99,11 +105,12 @@ func memory_tint(on: bool) -> void:
 	_vignette.visible = on
 
 
-func open_stage() -> SpaceStage:
+func open_stage(orbit_only: bool = false) -> SpaceStage:
 	_stage_layer = CanvasLayer.new()
 	_stage_layer.layer = 2
 	add_child(_stage_layer)
 	stage = SpaceStage.new()
+	stage.orbit_only = orbit_only
 	_stage_layer.add_child(stage)
 	get_viewport().disable_3d = true
 	return stage
@@ -153,17 +160,18 @@ func hold(s: float) -> bool:
 func end() -> void:
 	if not running:
 		return
-	running = false
-	# [intro2] Let the last lines finish reading before handing back (skip clears them).
+	# The last shot can finish well before WREN's final caption. Keep the
+	# advertised pause and skip controls live until the fade actually starts.
 	var subs: Subtitles = Subtitles.current
 	if subs and is_instance_valid(subs):
+		var waited: float = 0.0
+		while subs.is_busy() and waited < 25.0 and not skipped:
+			await get_tree().process_frame
+			waited += get_process_delta_time()
 		if skipped:
 			subs.clear()
-		else:
-			var waited: float = 0.0
-			while subs.is_busy() and waited < 25.0 and not skipped:
-				await get_tree().process_frame
-				waited += get_process_delta_time()
+	_pauser.set_paused(false)
+	running = false
 	fade_to(1.0, 0.35)
 	await get_tree().create_timer(0.4).timeout
 	_restore()
@@ -173,6 +181,7 @@ func end() -> void:
 	_cap.visible = false
 	_vignette.visible = false
 	await get_tree().create_timer(0.65).timeout
+	_release_rewards()
 	ended.emit()
 	queue_free()
 
@@ -196,7 +205,14 @@ func _restore() -> void:
 		_set_player_enabled(true)
 
 
+func _release_rewards() -> void:
+	if _holding_rewards:
+		_holding_rewards = false
+		Subtitles.film_hold(false)
+
+
 func _exit_tree() -> void:
+	_release_rewards()
 	if running and not _restored:
 		_restore()
 

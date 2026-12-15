@@ -1,7 +1,6 @@
 # Greenfall: Milestone Plan
 
-Source of truth for the design: `docs/BUILD_PROMPT.md` (the owner's brief). This file is the working plan.
-Status of each milestone lives in `docs/PROGRESS.md`; choices and assumptions in `docs/DECISIONS.md`.
+Start with [the current plan and all 189 criteria](LUCAS_PLAN.md), [active tasks](TASKS.md) and [pacing](PACING.md). Verdance's current target is 15% in 3½–5 hours. Later worlds have different sizes, obstacles, rewards and crew output. The milestones below describe earlier builds and remain as implementation history.
 
 ## Principles
 - Smallest playable slice first, then deepen. Verify with tests, screenshots, and the autoplay bot.

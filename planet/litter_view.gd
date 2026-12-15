@@ -8,6 +8,8 @@ extends Node3D
 const CHUNK: int = 4
 const DENSITY: float = 30.0
 const CELL: float = 1.0  # pieces per square meter on an ordinary junk hex
+const SCOOP_S: float = 0.22
+const SCOOP_PULL: float = 0.45
 
 var field: HexField
 var layout: CityLayout
@@ -267,6 +269,22 @@ func _apply() -> void:
 
 func _hidden() -> Transform3D:
 	return Transform3D(Basis().scaled(Vector3.ZERO), Vector3(0, -50, 0))
+
+
+## Paper follows the first tug on the pickup. Keep the sheet broad enough
+## to see it turn up from the pavement before it folds away. Both the quay
+## and a globe cell use local Y as up. Never tug a distant wrapper across a pile.
+static func swept_sheet(start: Transform3D, to: Vector3, u: float) -> Transform3D:
+	var e := smoothstep(0.0, 1.0, u)
+	var lift := 4.0 * e * (1.0 - e)
+	var travel := (to - start.origin).slide(Vector3.UP).limit_length(0.55)
+	var pivot := travel.cross(Vector3.UP)
+	var b := start.basis
+	if pivot.length_squared() > 0.0001:
+		b = b.rotated(pivot.normalized(), 0.36 * lift)
+	var size := 1.0 - smoothstep(0.26, 1.0, u)
+	var pos := start.origin + travel * e + Vector3.UP * (0.075 * lift + 0.095 * e)
+	return Transform3D(b.scaled(Vector3.ONE * size), pos)
 
 
 ## Sweep litter within radius of a point (Patch's scoop). Returns how many pieces were swept.

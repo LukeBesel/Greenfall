@@ -54,6 +54,7 @@ var _rollers: Array[Node3D] = []
 var _turntable: Node3D
 var _turn_rollers: Array[Node3D] = []
 var _pending: JunkCube  # bale on the turntable
+var _pending_dest := ""
 var _feed_t: float = 0.0
 var _lamp: StandardMaterial3D
 var _frame_mat: ShaderMaterial
@@ -78,7 +79,8 @@ func hopper_pos() -> Vector3:
 func pad_contains(p: Vector3) -> bool:
 	var lp: Vector3 = _l(p)  # [orbD] world -> belt-local
 	var d: Vector3 = lp - hopper_pos()
-	return absf(d.x) <= PAD_HALF and absf(d.z) <= PAD_HALF and lp.y < 1.6
+	var height := absf(lp.y) if JunkCube.planet_radius > 0.0 else lp.y
+	return absf(d.x) <= PAD_HALF and absf(d.z) <= PAD_HALF and height < 1.6
 
 
 func speed() -> float:
@@ -253,14 +255,18 @@ func _advance(line: Line, v: float, delta: float) -> void:
 			limit = float(line.items[i - 1]["s"]) - gap - c.size * 0.5
 		var s: float = minf(float(it["s"]) + v * delta, maxf(limit, float(it["s"])))
 		it["s"] = s
-		var dir: Vector3 = line.dir_at(s)
-		var up: Vector3 = dir.cross(Vector3.UP).normalized().cross(dir)
-		c.global_position = _g(line.point_at(s) + up * (c.size * 0.5 + 0.01))  # [orbD]
-		c.global_basis = (global_basis if is_inside_tree() else Basis()) * Basis.looking_at(Vector3(dir.x, 0, dir.z).normalized() if absf(dir.y) < 0.99 else Vector3.FORWARD, Vector3.UP)
+		_place_on_line(line, c, s)
 		if i == 0 and s >= line.total - 0.001 and _deliver(line, c):
 			line.items.remove_at(0)
 			continue
 		i += 1
+
+
+func _place_on_line(line: Line, c: JunkCube, s: float) -> void:
+	var dir := line.dir_at(s)
+	var up := dir.cross(Vector3.UP).normalized().cross(dir)
+	c.global_position = _g(line.point_at(s) + up * (c.size * 0.5 + 0.01))
+	c.global_basis = (global_basis if is_inside_tree() else Basis()) * Basis.looking_at(Vector3(dir.x, 0, dir.z).normalized() if absf(dir.y) < 0.99 else Vector3.FORWARD, Vector3.UP)
 
 
 func _deliver(line: Line, c: JunkCube) -> bool:
@@ -281,7 +287,7 @@ func _try_feed() -> void:
 	var from_patch: bool = false
 	# Patch standing on the pad: his carried bales hop onto the turntable one by one.
 	var p: Node3D = stations.patch_node() if stations else null
-	if p and pad_contains(p.global_position) and p.has_method("pop_carried_cube"):
+	if p and p.can_process() and pad_contains(p.global_position) and p.has_method("pop_carried_cube"):
 		cube = p.pop_carried_cube()
 		from_patch = cube != null
 	if cube == null:
@@ -293,23 +299,23 @@ func _try_feed() -> void:
 			break
 	if cube == null:
 		return
-	var dest: String = "depot"
-	if lines.has("recycler") and stations:
-		dest = stations.next_route()
+	var routing := lines.has("recycler") and stations != null
+	var dest := stations.next_route(false) if routing else "depot"
 	var line: Line = lines.get(dest, lines["depot"])
 	if not line.entry_free(float(stations.def("conveyor").get("gap", 0.75)) if stations else 0.75):
 		# Belt backed up: leave the bale on the pad for now.
 		if from_patch and stations:
 			stations.release_cube(cube, _g(hopper_pos() + Vector3(randf_range(-0.3, 0.3), 0.7, randf_range(-0.3, 0.3))))  # [orbD]
-		if dest == "recycler":
-			stations.route_count -= 1
 		_feed_t = 0.3
 		return
+	if routing:
+		stations.next_route()  # Count one admission, regardless of retries on either belt.
 	_turn_and_push(cube, line)
 
 
 func _turn_and_push(cube: JunkCube, line: Line) -> void:
 	_pending = cube
+	_pending_dest = line.to
 	cube.claimed = true
 	cube.set_carried(true)
 	if cube.get_parent() != self:
@@ -346,6 +352,7 @@ func _turn_and_push(cube: JunkCube, line: Line) -> void:
 		, 0.0, 1.0, 0.75 / maxf(speed(), 0.2))
 	tw.tween_callback(func() -> void:
 		_pending = null
+		_pending_dest = ""
 		_feed_t = FEED_INTERVAL
 		if is_instance_valid(cube):
 			line.items.append({"cube": cube, "s": 0.0}))
@@ -377,10 +384,34 @@ func held_dicts() -> Array:
 	for dest: String in lines:
 		for it: Dictionary in (lines[dest] as Line).items:
 			if is_instance_valid(it["cube"]):
-				out.append((it["cube"] as JunkCube).to_dict())
+				var record := (it["cube"] as JunkCube).to_dict()
+				record["belt_to"] = dest
+				record["belt_m"] = it["s"]
+				out.append(record)
 	if _pending and is_instance_valid(_pending):
-		out.append(_pending.to_dict())
+		var pending := _pending.to_dict()
+		pending["belt_to"] = _pending_dest
+		out.append(pending)
 	return out
+
+
+## The turntable and both belts already counted these bales. Continue
+## their assigned trip even if the player has since changed auto-route.
+func restore_bale(cube: JunkCube, record: Dictionary) -> bool:
+	var line: Line = lines.get(record.get("belt_to", ""))
+	if not line:
+		return false
+	add_child(cube)
+	if not record.has("belt_m"):
+		cube.position = hopper_pos() + Vector3.UP * (0.2 + cube.size * 0.5)
+		_turn_and_push(cube, line)
+	else:
+		cube.claimed = true
+		cube.set_carried(true)
+		var s := clampf(float(record["belt_m"]), 0.0, line.total)
+		line.items.append({"cube": cube, "s": s})
+		_place_on_line(line, cube, s)
+	return true
 
 
 # --- [orbD] Machine-local <-> world (identity on the flat game, where the machines sit at the

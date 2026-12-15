@@ -140,9 +140,6 @@ func join_crew(type_id: String) -> String:
 
 ## "" if the type can be built now, else why not (research, crew cap, parts, cubes).
 func build_block_reason(type_id: String) -> String:
-	var wk: String = WeeklyChallenge.robot_block(type_id)  # [extras] Seed of the Week twist
-	if wk != "":
-		return wk
 	if not PlanetRobots.allowed_here(type_id, count(type_id)):  # [planets] another planet's own robot
 		return tr("Built on %s") % tr(str(WorldLook.planets().get(PlanetRobots.planet_of(type_id), {}).get("name", PlanetRobots.planet_of(type_id).capitalize())))
 	if not Research.robot_unlocked(type_id):
@@ -150,7 +147,13 @@ func build_block_reason(type_id: String) -> String:
 			return Research.robot_lock_text(type_id)
 		return tr("Locked · research %s") % tr(str(Research.def(Research.robot_requirement(type_id)).get("name", "?")))
 	if join_crew(type_id) == "":
-		return tr("Crew full (%d/%d): upgrade the base") % [crew_size(crew_of_type(type_id)), crew_cap()]
+		# Fabricated workers use the planet limit and can outnumber the
+		# local hiring slots. A maxed base has no further upgrade to offer.
+		var n := crew_size(crew_of_type(type_id))
+		var cap := crew_cap()
+		if n > cap or base_level() >= (Hub._hub_cfg()["levels"] as Array).size():
+			return tr("No room for more robots.")
+		return tr("Crew full (%d/%d): upgrade the base") % [n, cap]
 	if not GameState.can_afford("parts", build_parts(type_id)):  # [ui2] builds cost Parts + cubes
 		return tr("Not enough parts")
 	if not GameState.can_afford("cubes", build_cost(type_id)):
@@ -158,18 +161,27 @@ func build_block_reason(type_id: String) -> String:
 	return ""
 
 
+## Extra workers on the automated line should never price the player out of
+## buying a mandatory first crew at a new base. Keep counts real for all UI.
+func _priced_count(type_id: String) -> int:
+	var n := count(type_id)
+	var lines: Dictionary = GameState.flags.get("fabricator", {})
+	var local: Dictionary = lines.get("verdance", {})
+	if local.get("built", false) and BotFabricator.planet_of(world) == "verdance":
+		n -= int(local.get("made", {}).get(type_id, 0))
+	return maxi(0, n)
+
+
 func build_cost(type_id: String) -> BigNum:
 	var base: float = float(Economy.robots[type_id].get("cost", 100))
-	return BigNum.from_float(base * pow(1.35, count(type_id)))
-
-
-## [ui2] Parts for the next robot of a type (data/robots.json "parts"; x1.2 per robot owned).
-const PARTS_GROWTH: float = 1.2
+	var growth := float(Economy.robot_cfg.get("cost_growth", 1.35))
+	return BigNum.from_float(Currencies.price_units(base * pow(growth, _priced_count(type_id))))
 
 
 func build_parts(type_id: String) -> BigNum:
 	var base: float = float(Economy.robots[type_id].get("parts", 30))
-	return BigNum.from_float(ceilf(base * pow(PARTS_GROWTH, count(type_id))))
+	var growth := float(Economy.robot_cfg.get("parts_growth", 1.2))
+	return BigNum.from_float(Currencies.price_units(base * pow(growth, _priced_count(type_id))))
 
 
 func can_build(type_id: String) -> bool:

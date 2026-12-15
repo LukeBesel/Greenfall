@@ -2,48 +2,124 @@ shader_type spatial;
 // [art4] The start pad: a wet concrete quay painted in code (art/models/outpost/build_pad_maps.py).
 // One picture of the whole 21 m pad (colour, normal, occlusion/roughness/metal) plus a small
 // tiling micro tile that only shows up close (it fades out with distance, so wides do not shimmer).
-// Puddles are in the roughness map (0.04 = a mirror for the sky); the micro tile stays out of them.
+// Wet patches are baked into roughness. Filter the aggregate before lighting so the
+// low sun reflects as a continuous band across a slab at normal player distance.
 render_mode diffuse_burley, specular_schlick_ggx;
+#include "res://art/shaders/street_sky.gdshaderinc"
 
 uniform sampler2D alb_tex : source_color, filter_linear_mipmap_anisotropic;
 uniform sampler2D nrm_tex : hint_normal, filter_linear_mipmap_anisotropic;
 uniform sampler2D orm_tex : filter_linear_mipmap_anisotropic;
 uniform sampler2D detail_tex : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D salvage_contact : filter_linear, repeat_disable, hint_default_black;
+uniform sampler2D life_tex : filter_nearest;
+uniform float life_on = 0.0;
 uniform float detail_scale = 0.85;      // repeats per metre
-uniform float detail_normal = 0.55;
-uniform float detail_fade = 20.0;       // metres at which the micro tile is gone
-uniform float normal_strength = 1.0;
+uniform float detail_normal = 0.021;
+uniform float detail_fade = 8.0;       // metres at which the micro tile is gone
+uniform float normal_strength = 0.115;
 uniform float brightness = 1.0;
-uniform float spec = 0.5;
+uniform float spec = 0.36;
+uniform bool patched_apron = false;
 
 varying vec3 opos;
 varying vec3 onrm;
+varying float v_repair;
 
 void vertex() {
 	opos = VERTEX;
 	onrm = NORMAL;
+	// The full landing pad belongs to the central TownLife block.
+	v_repair = life_on > 0.5 ? textureLod(life_tex, vec2(8.5) / 16.0, 0.0).a : 0.0;
 }
 
 void fragment() {
-	vec3 a = texture(alb_tex, UV).rgb;
-	vec3 orm = texture(orm_tex, UV).rgb;
-	vec3 n = texture(nrm_tex, UV).xyz;
+	float pixel_m = max(length(dFdx(opos)), length(dFdy(opos)));
+	vec3 a = texture(alb_tex, UV, 0.6 * smoothstep(0.004, 0.025, pixel_m)).rgb;
+	vec3 orm = texture(orm_tex, UV, 0.45).rgb;
+	// The artist map contains centimetre-sized gravel in both roughness and
+	// slope. A wet slab reflects light over a wider area. Use a minimum
+	// physical filter size, even when a high-resolution screen resolves a
+	// single texel. Preserve occlusion, drain edges and exposed metal.
+	float slab_lod = max(2.85, log2(max(1.0, pixel_m * float(textureSize(orm_tex, 0).x) / 21.0)));
+	float bed = textureLod(orm_tex, UV, slab_lod + v_repair).g;
+	float stone = smoothstep(0.65, 0.98, orm.r) * (1.0 - orm.b);
+	orm.g = mix(orm.g, bed, 0.87 * stone);
+	vec3 n = textureLod(nrm_tex, UV, max(2.15, slab_lod - 0.48)).xyz;
 	float upright = 1.0 - smoothstep(0.35, 0.7, abs(onrm.y));
 	vec2 duv = mix(opos.xz, vec2(opos.x + opos.z, opos.y * 1.7), upright) * detail_scale;
 	vec4 d = texture(detail_tex, duv);
-	vec4 d2 = texture(detail_tex, duv * 0.19 + vec2(0.37, 0.11));
-	float near = 1.0 - smoothstep(detail_fade * 0.35, detail_fade, -VERTEX.z);
-	float water = 1.0 - smoothstep(0.06, 0.3, orm.g);
-	float k = near * (1.0 - water);
-	a *= mix(1.0, 0.91 + 0.18 * d.a, k) * (0.94 + 0.12 * d2.a);
-	a *= mix(1.0, 0.72, upright * smoothstep(0.1, -0.25, opos.y));  // the quay face darkens toward the ground
-	n.xy = (n.xy - 0.5) * normal_strength + (d.xy - 0.5) * detail_normal * k + 0.5;
-	ALBEDO = a * brightness;
-	ROUGHNESS = clamp(orm.g + (d.b - 0.5) * 0.3 * k, 0.04, 1.0);
+	float close = (1.0 - smoothstep(0.005, 0.023, pixel_m)) * (1.0 - smoothstep(detail_fade * 0.3, detail_fade, length(VERTEX)));
+	float water = 1.0 - smoothstep(0.15, 0.57, orm.g);
+	float k = close * (1.0 - water);
+	a *= mix(1.0, 0.96 + 0.08 * d.a, k);
+	a *= mix(1.0, 0.72, upright * (1.0 - smoothstep(-0.25, 0.1, opos.y)));  // the quay face darkens toward the ground
+	// The start yard's asphalt has pale 3 cm gravel baked into its colour.
+	// Reuse the second detail sample for a 6 cm average. Limit bright
+	// chips against that bed while retaining pores and hairline cracks.
+	float apron = 0.0;
+	if (patched_apron) {
+		vec3 under = textureLod(alb_tex, UV, slab_lod - 0.15).rgb;
+		apron = 1.0 - smoothstep(9.24, 9.42, max(abs(opos.x), abs(opos.z)));
+		float paint = smoothstep(0.055, 0.155, max(a.r, a.g) - a.b);
+		float tar = apron * (1.0 - paint) * (1.0 - upright) * stone;
+		vec3 settled = min(mix(a, under, 0.52), under * 1.038);
+		a = mix(a, settled * vec3(1.20, 1.14, 1.08), 0.92 * tar);
+	} else {
+		a *= 0.97 + 0.06 * texture(detail_tex, duv * 0.19 + vec2(0.37, 0.11)).a;
+	}
+	// Resurface the slab tops when the last street cell is swept. The
+	// cracks are baked into albedo and AO. Protect the full 3.3 m joints
+	// and the recessed tie-downs at quarter points in build_pad_maps.py.
+	float coat = 0.0;
+	if (v_repair > 0.0) {
+		vec2 inset = abs(mod(opos.xz, 3.3) - 1.65);
+		float panel = 1.0 - smoothstep(1.60, 1.63, max(inset.x, inset.y));
+		float cup = 1.0 - smoothstep(0.055, 0.09, length(inset - 0.825));
+		panel *= 1.0 - cup * (1.0 - smoothstep(0.56, 0.91, orm.r));
+		panel *= 1.0 - smoothstep(9.28, 9.42, max(abs(opos.x), abs(opos.z)));
+		// Leave the white bay paint, yellow safety bands, iron and drains.
+		float mark = smoothstep(0.055, 0.14, max(a.r, a.g) - a.b);
+		mark = max(mark, smoothstep(0.35, 0.49, OUTPUT_IS_SRGB ? a.b : sqrt(a.b)));
+		coat = v_repair * panel * (1.0 - upright) * (1.0 - mark) * (1.0 - smoothstep(0.03, 0.25, orm.b));
+		vec3 cement = OUTPUT_IS_SRGB ? vec3(0.307, 0.306, 0.299) : vec3(0.077, 0.076, 0.073);
+		float fill = 1.0 - smoothstep(0.52, 0.98, orm.r);
+		a = mix(a, cement * (1.0 - 0.29 * water), (0.8 + 0.18 * fill) * coat);
+		orm.r = mix(orm.r, 1.0, coat);
+		orm.g = mix(orm.g, min(orm.g, 0.55), coat);
+	}
+	float resolved = mix(0.40, 1.0, 1.0 - smoothstep(0.006, 0.040, pixel_m));
+	n.xy = (n.xy - 0.5) * normal_strength * resolved * (1.0 - 0.98 * water)
+	     + (d.xy - 0.5) * detail_normal * k + 0.5;
+	vec2 variance = fwidth(n.xy);
+	// The low sun spreads across damp aggregate. Widen its lobe so the
+	// reflection keeps the slab joints and paint visible in the highlight.
+	float grazing = pavement_horizon.a * pavement_sun.w;
+	float rough_min = mix(0.52, 0.36 + 0.115 * grazing, water) + min(0.12, 1.6 * length(variance));
+	// Tinted cement binder. Keep exposed metal and safety markings neutral.
+	float binder = 1.0 - smoothstep(0.07, 0.27, max(a.r, a.g) - a.b);
+	// The baked ORM stores a flat pool at .04, damp stone near .23 and
+	// rough binder over .6. Keep the marks, grates and vertical faces dry.
+	float pool = 1.0 - smoothstep(0.10, 0.235, orm.g);
+	float concrete = binder * (1.0 - orm.b) * (1.0 - upright) * orm.r;
+	float film = (0.61 * pool + 0.15 * water) * concrete;
+	// Rain seeps along recessed joints, softening their dark silhouette.
+	float joint = apron * (1.0 - smoothstep(0.024, 0.074, opos.y));
+	film += 0.14 * joint * (0.5 + 0.5 * water);
+	film += apron * 0.085 * water * (1.0 - pool) * concrete;
+	film += 0.036 * coat * (1.0 - water);
+	// The short occlusion at the feet of the salvage suppresses the
+	// reflected sky even on settings without screen-space occlusion.
+	float contact = texture(salvage_contact, opos.xz / 21.0 + 0.5).r;
+	contact *= (1.0 - upright) * (1.0 - smoothstep(36.0, 49.0, length(VERTEX)));
+	ALBEDO = a * brightness * mix(vec3(1.0),vec3(0.89, 0.945, 0.98),binder * (1.0 - orm.b));
+	ALBEDO *= 1.0 - 0.36 * contact;
+	EMISSION = street_reflection(VIEW, NORMAL, INV_VIEW_MATRIX, film * (1.0 - contact));
+	ROUGHNESS = clamp(orm.g + (d.b - 0.5) * 0.06 * k, rough_min, 1.0);
 	METALLIC = orm.b;
-	SPECULAR = spec;
+	SPECULAR = mix(spec * 0.76, 0.185 - 0.045 * grazing, water) * (1.0 - 0.8 * contact);
 	NORMAL_MAP = n;
-	NORMAL_MAP_DEPTH = 1.0;
-	AO = orm.r;
+	NORMAL_MAP_DEPTH = 1.0 - 0.58 * coat;
+	AO = orm.r * (1.0 - 0.44 * contact);
 	AO_LIGHT_AFFECT = 0.25;
 }

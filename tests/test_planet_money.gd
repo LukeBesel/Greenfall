@@ -5,7 +5,7 @@ extends GutTest
 ## Tidewell Salt, Rime Ice, Anvil Ingots. The id stays "cubes" everywhere.
 
 const WANT: Dictionary = {
-	"verdance": {"name": "Cubes", "short": "CUBES", "unit": "cubes", "icon": "cube", "color": "#f4ecd8"},
+	"verdance": {"name": "Cubes", "short": "CUBES", "unit": "cubes", "icon": "cube", "color": "#39caff"},
 	"ochre": {"name": "Glass", "short": "GLASS", "unit": "glass", "icon": "glass", "color": "#e3a857"},
 	"tidewell": {"name": "Salt", "short": "SALT", "unit": "salt", "icon": "salt", "color": "#e2eef6"},
 	"rime": {"name": "Ice", "short": "ICE", "unit": "ice", "icon": "ice", "color": "#a9d4ee"},
@@ -66,14 +66,16 @@ func test_every_money_icon_is_drawn_by_hud_icons() -> void:
 
 
 func test_salt_reads_different_from_cubes_on_the_hud() -> void:
-	var cream: Color = Currencies.local_color("verdance")
-	var salt: Color = Currencies.local_color("tidewell")
-	# Cubes' cream is warm (red over blue), Salt is cool (blue over red), and they sit apart.
-	assert_gt(cream.r - cream.b, 0.05)
-	assert_gt(salt.b - salt.r, 0.05)
-	assert_gt(Vector3(cream.r - salt.r, cream.g - salt.g, cream.b - salt.b).length(), 0.12)
-	var hud_cubes: Color = UITheme.CREAM.lerp(UITheme.GOLD, 0.35)  # the HUD's resting cube (ui/currency_cluster.gd)
-	assert_gt(Vector3(hud_cubes.r - salt.r, hud_cubes.g - salt.g, hud_cubes.b - salt.b).length(), 0.2)
+	var cube := Currencies.local_color("verdance")
+	var salt := Currencies.local_color("tidewell")
+	var parts := CurrencyIcon.tint("parts")
+	assert_eq(parts, Color.html("#ffbd3b"))
+	assert_gt(parts.r - parts.b, 0.5, "warm gold, including in a price")
+	assert_gt(cube.b - cube.r, 0.6, "the blue core is more saturated than ice or salt")
+	assert_gt(salt.r - cube.r, 0.5)
+	assert_ne(CurrencyIcon.CUBE, CurrencyIcon.PARTS)
+	assert_eq(CurrencyIcon.CUBE.get_size(), Vector2(128, 128))
+	assert_eq(CurrencyIcon.PARTS.get_size(), Vector2(128, 128))
 	assert_ne(Currencies.local_icon("tidewell"), Currencies.local_icon("verdance"))
 
 
@@ -97,6 +99,37 @@ func test_amount_text_uses_the_planet_word_and_plural() -> void:
 	PlanetCfg.current = "anvil"
 	assert_eq(L10nFmt.amount("cubes", 1.0), "1 ingot")
 	assert_eq(L10nFmt.reward("cubes", 2), "+2 ingots")
+
+
+func test_small_balance_and_shortage_use_only_spendable_local_units() -> void:
+	var old := GameState.currencies
+	GameState.currencies = {"cubes": BigNum.from_float(0.99999)}
+	for pid: String in WANT:
+		PlanetCfg.current = pid
+		var unit: String = WANT[pid].unit
+		assert_eq(Currencies.local_amount(3.75, "", true), "+3 " + unit)
+		assert_eq(Currencies.local_amount(0.99999), "0 " + unit)
+		assert_eq(Currencies.amount_text("cubes", 3.00001), "4 " + unit)
+		assert_eq(L10nFmt.amount("parts", 1.8, true), "+1 part")
+		assert_false(GameState.can_afford("cubes", BigNum.from_float(1.0)))
+		assert_eq(Currencies.have_text(GameState.get_currency("cubes").to_float()), "0")
+		assert_eq(Currencies.missing("cubes", 1.0), 1.0)
+		assert_string_contains(ListDetail.need_text({"cubes": 1}), Currencies.amount_text("cubes", 1.0))
+		assert_string_contains(ListDetail.short_text({"cubes": 1}), Currencies.amount_text("cubes", 1.0))
+		var tooltip := ListDetail.tag_tip({"state": "ready", "name": "Test",
+			"price": {"cubes": 1208001.0, "parts": 300.0}})
+		assert_string_contains(tooltip, "1\u00a0208\u00a0001 " + unit)
+		assert_string_contains(tooltip, "300 parts")
+	GameState.currencies = old
+
+
+func test_rounded_corner_has_an_exact_workbench_number_for_each_side_of_a_price() -> void:
+	assert_eq(Currencies.have_text(1199999.0), Currencies.have_text(1200000.0))
+	assert_eq(Currencies.exact_text(1199999.99999), "1\u00a0199\u00a0999")
+	assert_eq(Currencies.exact_text(1200000.0), "1\u00a0200\u00a0000")
+	assert_eq(Currencies.price_units(1200000.00001), 1200001.0)
+	assert_eq(Currencies.price_units(0.00001), 1.0)
+	assert_eq(Currencies.have_units(99.99 + 0.01), 100.0)
 
 
 func test_the_words_translate() -> void:

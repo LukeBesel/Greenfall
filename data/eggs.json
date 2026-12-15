@@ -2,6 +2,12 @@
   "_doc": "Easter eggs and small landmarks. Placed deterministically per district (story/eggs.gd). trigger: interact (press E), near (walk up), scoop_near (scoop junk nearby, or press E), clean (surfaces when its hex is clean, then E), night (E at night), chain (several parts: parts > 1). Found eggs are global (flags.egg_<id>): rewards are given once, and the egg stays in the world as a landmark you can still poke. reward: cubes / seeds ([money] trinkets are Collection finds, not a currency: old trinket rewards became 150 cubes each). Hub 0 (Old Town) gets the 'starter' eggs; other districts get a seeded pick of per_district. where: 'wild' = only in wilderness (non-city) districts, which get up to wild_per_district of those first (biome matches first). hint: shown on the Codex Curiosities page until found. [late] where: 'frontier' = only in the frontier district whose biome matches (dust_flats, frozen_port, sunken_city, cradle_landing), placed there first; 'new_world' = only in the start district of a Cradle Mode world (world 2 on). [eggs2] collect: true makes a chain egg's parts real pickups (E, tractor beam, story/egg_collect.gd) that join Lumi's collection (data/museum.json, Codex > Collection, the Museum). min_spawn_dist keeps an egg that far from the spawn; spot 'corner' prefers a sidewalk street corner.",
   "per_district": 10,
   "wild_per_district": 4,
+  "frontier_sites": {
+    "dust_flats": {"planet": "ochre", "site": 6},
+    "frozen_port": {"planet": "rime", "site": 3},
+    "sunken_city": {"planet": "tidewell", "site": 1},
+    "cradle_landing": {"planet": "verdance", "site": 4}
+  },
   "eggs": [
     {"id": "duck", "name": "Duck on Duty", "kind": "duck", "trigger": "interact", "starter": true, "prompt": "E   squeeze the duck", "lore": "A rubber duck standing guard on a hydrant. A whole container of them spilled at the old port; this one walked inland.", "toast": "QUACK. The duck seems to know things.", "reward": {"cubes": 210}, "hint": "A fire hydrant with a lookout on top."},
     {"id": "jukebox", "name": "The Last Jukebox", "kind": "jukebox", "trigger": "scoop_near", "range": 7.0, "starter": true, "prompt": "E   thump the jukebox", "lore": "The diner's jukebox only plays when it hears work being done. The cook said it was 'motivational'.", "toast": "The jukebox wakes up and plays a music-box waltz for the workers.", "reward": {"cubes": 300}, "hint": "It only plays when it hears work being done nearby."},

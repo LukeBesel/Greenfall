@@ -127,7 +127,7 @@ func _ready() -> void:
 	Settings.bind_text(radio_btn, func() -> String: return PromptGlyph.shortcut(tr("Radio  [%s]"), TunesPicker.ACTION))  # [prompts]
 	buttons.append(radio_btn)
 	buttons.append_array(LateMenu.add_buttons(self, vb, _button))  # [late] Garden Mode, Ark Bridge
-	var keeps: Button = _button(vb, tr("Keepsakes"), func() -> void:  # [extras] radio, album, nursery, Seed of the Week
+	var keeps: Button = _button(vb, tr("Keepsakes"), func() -> void:  # [extras] radio, album, nursery
 		close_menu()
 		ExtrasPanel.open_for(get_parent(), ""))
 	keeps.name = "KeepsakesBtn"  # [v6screens] hidden while it has no tab to show
@@ -254,7 +254,8 @@ func open_menu() -> void:
 		pb.visible = CameraBot.available()
 	var rb: Button = _menu.find_child("RadioBtn", true, false) as Button  # [v10snd]
 	if rb:
-		rb.visible = Tunes.radio_open()
+		rb.visible = Tunes.radio_open() or Tunes.glim_built()
+		rb.text = PromptGlyph.shortcut(tr("Juno settings")+"  [%s]" if Tunes.glim_built() else tr("Radio  [%s]"), TunesPicker.ACTION)
 	var kb: Button = _menu.find_child("KeepsakesBtn", true, false) as Button  # [v6screens]
 	if kb:
 		kb.visible = not ExtrasPanel.open_tabs().is_empty()

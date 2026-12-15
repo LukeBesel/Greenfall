@@ -66,8 +66,404 @@ func test_keyboard_enter_on_the_focused_fly_flies() -> void:
 	assert_eq(_picked, [0], "Enter on the focused Fly flies")
 
 
+class ClimbStops extends OrbitSites:
+	var locked := false
+
+	func destinations() -> Array:
+		var gantry := {"site": 7, "name": "Gantry Works", "km": 1.8, "tag": "NEXT STOP",
+			"offer": tr(OrbitSites.destination_offer("verdance", 7))}
+		if locked:
+			gantry["locked"] = "Offline"
+		return [{"site": 0, "name": "Landing Yard", "km": 1.2, "home": true}, gantry]
+
+
+func _climb_stops() -> ClimbStops:
+	GameState.orbit = {"hub_plan": {"9": {"woken": true}}, "rocket_site": 9}
+	var stops: ClimbStops = autofree(ClimbStops.new())
+	stops.sm = autofree(SiteManager.new())
+	stops.sm.sites.resize(10)
+	_p.entries_fn = stops._picker_destinations
+	return stops
+
+
+func test_first_climb_focus_and_offer_retire_after_gantry_arrival(joy: bool = use_parameters([true, false])) -> void:
+	var orbit := GameState.orbit
+	var stops := _climb_stops()
+	_p.planets_open = func() -> bool: return true
+	_p.open_planets = func() -> void: pass
+	var view := get_viewport()
+	await _open()
+	assert_eq(_p.offered_sites(), [0, 7])
+	assert_eq(stops._picker_destinations()[1].offer, tr(Objectives.goal_reason({"id": "hub_fly_3"})))
+	assert_true(_p._list.get_child(1).is_ancestor_of(view.gui_get_focus_owner()))
+	await _tap("ui_up", joy)
+	assert_eq(view.gui_get_focus_owner(), _p._first, "one press still reaches Home")
+	await _tap("ui_up", joy)
+	assert_eq(view.gui_get_focus_owner(), _p._foot.get_child(0))
+	await _tap("ui_cancel", joy)
+	assert_true(_picked.is_empty())
+	await _open()
+	await _tap("ui_accept", joy)
+	assert_eq(_picked, [7], "confirm flies to Gantry Works")
+	HubPlan.state(7)["seen"] = true
+	await _open()
+	assert_eq(view.gui_get_focus_owner(), _p._first, "ordinary return trips start at Home")
+	assert_eq(stops._picker_destinations()[1].offer, tr(OrbitSites.destination_offer("verdance", 7)))
+	_p.close()
+	GameState.orbit = orbit
+
+
+func test_locked_climb_keeps_home_available() -> void:
+	var orbit := GameState.orbit
+	var stops := _climb_stops()
+	stops.locked = true
+	await _open()
+	assert_eq(stops._picker_destinations()[1].offer, tr(OrbitSites.destination_offer("verdance", 7)))
+	await _tap("ui_accept", true)
+	assert_eq(_picked, [0])
+	GameState.orbit = orbit
+
+
+func test_return_survey_focus_follows_the_named_flight_from_a_far_yard(joy: bool = use_parameters([true, false])) -> void:
+	var survey := {"stop": HubPlan.hub_name("verdance", 6)}
+	_p.entries_fn = func() -> Array:
+		var rows := []
+		for site: int in [0, 2, 6]:
+			rows.append({"site": site, "home": site == 0, "name": HubPlan.hub_name("verdance", site), "km": 2.5})
+		OrbitSites._return_offers(rows, survey.stop)
+		return rows
+	var view := get_viewport()
+	await _open()
+	assert_eq(_p.offered_sites(), [0, 6, 2])
+	assert_true(_p._list.get_child(1).is_ancestor_of(view.gui_get_focus_owner()))
+	await _tap("ui_up", joy)
+	assert_eq(view.gui_get_focus_owner(), _p._first, "Home stays one press away")
+	await _tap("ui_cancel", joy)
+	assert_true(_picked.is_empty())
+	await _open()
+	await _tap("ui_accept", joy)
+	assert_eq(_picked, [6], "confirm flies to the marked stop")
+	survey.stop = ""
+	await _open()
+	assert_eq(view.gui_get_focus_owner(), _p._first, "Home regains focus when the survey moves on")
+	_p.close()
+
+
+func _offer_passengers(chosen: Array) -> void:
+	var pair := [{"type": "scoopie", "name": "Tack"}, {"type": "haulbug", "name": "Tin"}]
+	_p.entries_fn = func() -> Array:
+		return [{"site": 4, "name": "Locked", "km": 1.0, "locked": "Offline", "rides": pair},
+			{"site": 0, "name": "Landing Yard", "km": 1.2, "rides": pair},
+			{"site": 7, "name": "Gantry Works", "km": 1.8}]
+	_p.picked_with_robot.connect(func(i: int, passenger: Dictionary) -> void:
+		assert_true(is_same(passenger, pair[0]) or is_same(passenger, pair[1]))
+		chosen.append([i, passenger.name]))
+	_p.planets_open = func() -> bool: return true
+	_p.open_planets = func() -> void: chosen.append("space")
+
+
+func test_passenger_is_an_explicit_side_choice_and_back_never_boards(joy: bool = use_parameters([true, false])) -> void:
+	var chosen := []
+	_offer_passengers(chosen)
+	await _open()
+	var view := get_viewport()
+	assert_eq(_p._list.get_child(0).find_children("*", "Button", true, false).size(), 1, "no passenger on a locked row")
+	assert_eq(view.gui_get_focus_owner(), _p._first)
+	await _tap("ui_up", joy)
+	assert_eq(view.gui_get_focus_owner(), _p._foot.get_child(0))
+	await _tap("ui_down", joy)
+	await _tap("ui_right", joy)
+	assert_eq(view.gui_get_focus_owner().tooltip_text, "Tack")
+	await _tap("ui_down", joy)
+	assert_eq(view.gui_get_focus_owner().tooltip_text, "Tin")
+	await _tap("ui_left", joy)
+	assert_eq(view.gui_get_focus_owner(), _p._first)
+	await _tap("ui_down", joy)
+	assert_true(_p._list.get_child(2).is_ancestor_of(view.gui_get_focus_owner()))
+	await _tap("ui_up", joy)
+	await _tap("ui_right", joy)
+	await _tap("ui_cancel", joy)
+	assert_false(_p.is_open)
+	assert_eq(chosen, [])
+	await _open()
+	await _tap("ui_right", joy)
+	if joy:
+		await _tap("ui_down", joy)
+	await _tap("ui_accept", joy)
+	assert_eq(chosen, [[0, "Tin" if joy else "Tack"]])
+	assert_eq(_picked, [], "one passenger flight never emits a second ordinary hop")
+	await _open()
+	await _tap("ui_accept", joy)
+	assert_eq(_picked, [0])
+	assert_eq(chosen.size(), 1, "a plain Fly never reuses a previous choice")
+
+
+func test_mouse_can_choose_a_passenger_at_125_percent() -> void:
+	var scale_before := Settings.ui_scale
+	var view := get_viewport()
+	var size_before := get_tree().root.size
+	get_tree().root.size = Vector2i(1280, 720)
+	Settings.ui_scale = 1.25
+	Settings.apply_ui_scale()
+	var chosen := []
+	_offer_passengers(chosen)
+	var overlay := get_tree().root.get_node_or_null("GutRunner/GutLayer") as CanvasLayer
+	var shown: bool = overlay and overlay.visible
+	if overlay:
+		overlay.visible = false
+	await _open()
+	await wait_process_frames(3)
+	var ride := _p._list.get_child(1).find_children("*", "Button", true, false).back() as Button
+	var rect := UIFeel.screen_rect(ride)
+	assert_true(view.get_visible_rect().encloses(rect))
+	assert_eq(ride.tooltip_text, "Tin")
+	var move := InputEventMouseMotion.new()
+	move.position = rect.get_center()
+	move.global_position = move.position
+	move.relative = move.position - view.get_mouse_position()
+	view.push_input(move, true)
+	await get_tree().process_frame
+	for down: bool in [true, false]:
+		var click := InputEventMouseButton.new()
+		click.button_index = MOUSE_BUTTON_LEFT
+		click.pressed = down
+		click.position = move.position
+		click.global_position = click.position
+		view.push_input(click, true)
+		await get_tree().process_frame
+	assert_eq(chosen, [[0, "Tin"]])
+	assert_eq(_picked, [])
+	if overlay:
+		overlay.visible = shown
+	get_tree().root.size = size_before
+	Settings.ui_scale = scale_before
+	Settings.apply_ui_scale()
+
+
+func test_reopening_after_a_long_flight_list_shows_the_focused_row_at_125_percent() -> void:
+	var scale_before := Settings.ui_scale
+	var size_before := get_tree().root.size
+	get_tree().root.size = Vector2i(1280, 720)
+	Settings.ui_scale = 1.25
+	Settings.apply_ui_scale()
+	_p.entries_fn = func() -> Array:
+		var rows := []
+		for i: int in 9:
+			rows.append({"site": i, "name": "Town %d" % i, "km": i + 1, "robots": "2 waiting",
+				"rides": [{"type": "scoopie", "name": "Tack"}, {"type": "haulbug", "name": "Tin"}]})
+		return rows
+	await _open()
+	for i: int in 8:
+		await _tap("ui_down", true)
+	assert_gt(_p._scroll.scroll_vertical, 0)
+	await _tap("ui_accept", true)
+	assert_eq(_picked, [8])
+	for i: int in 2:
+		await _open()
+		assert_eq(get_viewport().gui_get_focus_owner(), _p._first)
+		assert_true(_p._scroll.get_global_rect().encloses(_p._first.get_global_rect()), "the first Fly must be visible before any input")
+		await _tap("ui_right", true)
+		assert_true(_p._scroll.get_global_rect().encloses(get_viewport().gui_get_focus_owner().get_global_rect()))
+		await _tap("ui_cancel", true)
+	get_tree().root.size = size_before
+	Settings.ui_scale = scale_before
+	Settings.apply_ui_scale()
+
+
 func test_e_closes_the_list_without_flying() -> void:
 	await _open()
 	await _tap("interact", false)
 	assert_false(_p.is_open, "E closes the list")
 	assert_eq(_picked, [], "and flies nowhere")
+
+
+func test_controller_back_cancels_and_reopening_starts_at_home() -> void:
+	await _open()
+	var first := get_viewport().gui_get_focus_owner()
+	await _tap("ui_up", true)
+	assert_eq(get_viewport().gui_get_focus_owner(), first, "no shortcut before Other planets is available")
+	await _tap("ui_down", true)
+	await _tap("ui_cancel", true)
+	assert_false(_p.is_open)
+	assert_eq(_picked, [])
+	await _open()
+	await _tap("ui_accept", true)
+	assert_eq(_picked, [0])
+
+
+func test_other_planets_is_one_press_from_the_first_available_flight() -> void:
+	_p.entries_fn = func() -> Array:
+		var rows: Array = []
+		for i: int in 9:
+			rows.append({"site": i, "name": "Base %d" % i, "km": i, "locked": "Offline" if i == 0 else ""})
+		return rows
+	_p.planets_open = func() -> bool: return true
+	var opened: Array = []
+	_p.open_planets = func() -> void: opened.append(true)
+	await _open()
+	var view := get_viewport()
+	var buttons := _p._list.find_children("*", "Button", true, false)
+	var other := _p._foot.get_child(0)
+	assert_eq(view.gui_get_focus_owner(), buttons[1], "skip the unavailable first row")
+	await _tap("ui_up", true)
+	assert_eq(view.gui_get_focus_owner(), other)
+	await _tap("ui_down", true)
+	assert_eq(view.gui_get_focus_owner(), buttons[1])
+	await _tap("ui_down", true)
+	assert_eq(view.gui_get_focus_owner(), buttons[2], "normal order is unchanged")
+	await _tap("ui_up", true)
+	await _tap("ui_up", true)
+	await _tap("ui_cancel", true)
+	assert_false(_p.is_open)
+	assert_true(opened.is_empty() and _picked.is_empty(), "Back commits no choice")
+	await _open()
+	assert_eq(view.gui_get_focus_owner(), _p._first, "cancel restores the first available flight")
+	await _tap("ui_up", false)
+	await _tap("ui_accept", false)
+	assert_eq(opened.size(), 1, "the keyboard shortcut opens Other planets once")
+	assert_true(_picked.is_empty())
+
+
+func test_other_planets_offers_verdance_then_keeps_a_deliberate_choice_without_reusing_zoom(joy: bool = use_parameters([true, false])) -> void:
+	var keep := [CradleMode.profile, CradleMode.persist, GameState.flags]
+	var size_before := get_tree().root.size
+	get_tree().root.size = Vector2i(1280, 720)
+	CradleMode.persist = false
+	CradleMode.profile = CradleMode.default_profile()
+	CradleMode.profile.worlds.append({"index": 1, "planet": "ochre"})
+	CradleMode.profile.current = 1
+	Homeward.state().drive = 5
+	Homeward.state().pct.verdance = 0.15
+	GameState.flags = {}
+	var m := SystemMap.new()
+	add_child_autofree(m)
+	m.on_here = _p.open
+	_p.planets_open = func() -> bool: return true
+	_p.open_planets = m.open_map.bind(false, true)
+	_p.entries_fn = func() -> Array: return []
+	await _open()
+	await _tap("ui_accept", joy)
+	assert_true(m.is_open)
+	assert_eq(m.selected, 0, "Other planets from Ochre offers the flight back")
+	assert_eq(get_viewport().gui_get_focus_owner(), m._first)
+	assert_eq(m._first.text, tr("Launch"))
+	assert_eq(m._accept_hint.template, tr("{ui_accept}  zoom"))
+	var actions := []
+	for n: Node in m._accept_hint.get_parent().find_children("*", "", true, false):
+		if n is PromptGlyph:
+			var glyph := n as PromptGlyph
+			actions.append(glyph.action)
+			assert_eq(glyph._spec, PromptGlyph.spec_for(glyph.action, joy))
+	assert_eq(actions, ["ui_left", "ui_right", "ui_accept", "ui_cancel"])
+	await _tap("ui_accept", joy)
+	assert_eq(m._zoom_planet, 0, "the first accept only zooms")
+	assert_eq(m._accept_hint.template, tr("{ui_accept}  confirm"))
+	var footer := m._accept_hint.get_parent() as HFlowContainer
+	assert_true(get_viewport().get_visible_rect().encloses(footer.get_global_rect()))
+	for hint: Control in footer.get_children():
+		assert_true(footer.get_global_rect().encloses(hint.get_global_rect()))
+	await _tap("ui_cancel", joy)
+	assert_true(m.is_open)
+	assert_eq(m._zoom_planet, -1)
+	assert_eq(m._accept_hint.template, tr("{ui_accept}  zoom"))
+	if m.selected != 1:
+		await _tap("ui_right", joy)
+	assert_eq(m.selected, 1)
+	await _tap("ui_accept", joy)
+	await _tap("ui_accept", joy)
+	assert_true(_p.is_open, "choosing local bases returns to the rocket")
+	await _tap("ui_accept", joy)
+	assert_true(m.is_open)
+	assert_eq(m.selected, 1, "the player's explicit choice survives reopening")
+	assert_eq(m._zoom_planet, -1, "no stale zoom to turn the next accept into a launch")
+	await _tap("ui_cancel", joy)
+	assert_false(m.is_open, "Back from the overview returns control")
+	m.close_map()
+	_p.close()
+	assert_false(get_tree().paused)
+	get_tree().root.size = size_before
+	CradleMode.profile = keep[0]
+	CradleMode.persist = keep[1]
+	GameState.flags = keep[2]
+
+
+func test_return_rewards_and_passengers_fit_at_large_scale_in_each_language() -> void:
+	var locale := TranslationServer.get_locale()
+	var scale_before := Settings.ui_scale
+	var size_before := get_tree().root.size
+	get_tree().root.size = Vector2i(1280, 720)
+	Settings.ui_scale = 1.5
+	Settings.apply_ui_scale()
+	_p.entries_fn = func() -> Array:
+		var rows := []
+		for i: int in [0, 6, 5, 1, 3]:
+			var row := {"site": i, "km": 1.2, "name": HubPlan.hub_name("verdance", i),
+				"town": HubPlan.town_name("verdance", i), "state": tr("New"),
+				"offer": tr(str(HubPlan.entry("verdance", i).get("desc", "")))}
+			if i > 0:
+				row.gift = HubPlan.entry("verdance", i).gift
+				row.rides = [{"type": "scoopie", "name": "Tack"}, {"type": "haulbug", "name": "Tin"}]
+			if i == 6:
+				row.tag = tr("NEXT STOP")
+			rows.append(row)
+		return rows
+	_p.open_planets = func() -> void: pass
+	_p.planets_open = func() -> bool: return true
+	_p.planet_line_fn = func() -> String:
+		return "%s  ·  %s" % [tr("Bases awake: %d of %d") % [6, 6], tr("Flying costs nothing.")]
+	for lang: String in ["en", "de", "es", "fr", "pt_BR", "ja", "zh_CN"]:
+		TranslationServer.set_locale(lang)
+		await _open()
+		await wait_process_frames(4)
+		var win := get_viewport().get_visible_rect().grow(1.0)
+		assert_true(win.encloses(_p._foot.get_global_rect()), lang + " footer")
+		assert_true(win.encloses(_p._scroll.get_global_rect()), lang + " flights")
+		var right := _p._scroll.get_global_rect().end.x + 1.0
+		for item: Node in _p._list.find_children("*", "Control", true, false):
+			if item is CurrencyIcon or item is Button or item is Label:
+				assert_lte((item as Control).get_global_rect().end.x, right, lang + " " + item.name)
+		_p.close()
+		await get_tree().process_frame
+	get_tree().root.size = size_before
+	Settings.ui_scale = scale_before
+	Settings.apply_ui_scale()
+	TranslationServer.set_locale(locale)
+
+
+func test_first_orbit_focus_steps_from_zoom_to_purchase_then_launch(joy: bool = use_parameters([true, false])) -> void:
+	var keep := [CradleMode.profile, CradleMode.persist, GameState.flags, GameState.stats,
+		GameState.currencies, Homeward.hud_override]
+	CradleMode.persist = false
+	CradleMode.profile = CradleMode.default_profile()
+	GameState.flags = {}
+	GameState.stats = {}
+	GameState.currencies = {"cubes": BigNum.from_float(1200000), "parts": BigNum.from_float(300)}
+	Homeward.hud_override = 0.15
+	Homeward.state().seen = ["ochre"]
+	var m := SystemMap.new()
+	add_child_autofree(m)
+	m.open_map(false, true)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	assert_eq(m.selected, 1)
+	assert_eq(get_viewport().gui_get_focus_owner(), m._first)
+	assert_eq(m._first.text, tr("Build the drive"))
+	await _tap("ui_accept", joy)
+	assert_eq(m._zoom_planet, 1)
+	assert_true(m._accept_hint.visible, "show the next press even while Launch is disabled")
+	assert_eq(GameState.get_currency("parts").to_float(), 300.0, "zoom spends nothing")
+	await _tap("ui_accept", joy)
+	assert_eq(Homeward.drive(), 5)
+	assert_eq(GameState.get_currency("cubes").to_float(), 0.0)
+	assert_eq(GameState.get_currency("parts").to_float(), 0.0)
+	assert_true(m.is_open, "buying the drive never launches")
+	assert_eq(get_viewport().gui_get_focus_owner(), m._first)
+	assert_eq(m._first.text, tr("Launch"))
+	assert_false(m._first.disabled)
+	m.close_map()
+	CradleMode.profile = keep[0]
+	CradleMode.persist = keep[1]
+	GameState.flags = keep[2]
+	GameState.stats = keep[3]
+	GameState.currencies = keep[4]
+	Homeward.hud_override = keep[5]

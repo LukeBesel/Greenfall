@@ -92,7 +92,7 @@ static func cluster(points: Array, cell_px: float) -> Array:
 
 
 func _process(_d: float) -> void:
-	var on: bool = cmd != null and cmd.is_active()
+	var on: bool = cmd != null and cmd.is_active() and cmd.input_enabled and cmd.cam.input_enabled
 	visible = on
 	if on:
 		queue_redraw()
@@ -110,7 +110,7 @@ static func back_key(pad: bool) -> String:
 
 
 ## The card's lines for the hub in view: [{text, col, size, dot?}] (tests read it too).
-static func card_lines(p_cmd: SphereCommand) -> Array:
+static func card_lines(p_cmd: SphereCommand, available: float = INF) -> Array:
 	var crew: SphereCrew = p_cmd.crew
 	var hub: int = p_cmd.view_hub()
 	var sum: Dictionary = CrewTalk.hub_summary(crew, hub)
@@ -118,37 +118,96 @@ static func card_lines(p_cmd: SphereCommand) -> Array:
 	var n: int = int(sum["robots"])
 	if n == 0:
 		out.append({"text": TranslationServer.translate("No robots here yet."), "col": UITheme.CREAM, "size": 20})
-		if hub == crew.hub_cell:  # [v10guide] critic 20: only home has a workbench that builds robots
-			out.append({"text": TranslationServer.translate("Build one at the workbench."), "col": UITheme.MUTED, "size": 16})
-		out.append_array(other_bases(crew, hub))
+		var site: int = 0 if hub == crew.hub_cell else crew.hubs.find(hub)
+		if site >= 0:
+			var next: String = TranslationServer.translate("Build a robot at the Bot Bay") if BotBay.built(str(site)) else TranslationServer.translate("Build the Bot Bay")
+			out.append({"text": next, "col": UITheme.MUTED, "size": 16})
+		_append_dispatch(out, crew, hub, available)
 		return out
 	out.append({"text": TranslationServer.translate_plural("%d robot", "%d robots", n) % n, "col": UITheme.CREAM, "size": 22})
-	if float(sum["hexes_per_hour"]) >= 1.0:
-		out.append({"text": TranslationServer.translate("About %d hexes an hour") % roundi(float(sum["hexes_per_hour"])), "col": UITheme.GREEN, "size": 18})
+	if str(sum.get("delivery", "")) != "":
+		out.append({"text": sum["delivery"], "col": BotBadge.AMBER, "size": 16})
+	elif float(sum["active_hexes_per_hour"]) >= 1.0:
+		out.append({"text": TranslationServer.translate("About %d hexes an hour") % roundi(float(sum["active_hexes_per_hour"])), "col": UITheme.GREEN, "size": 18})
 	# Legend: one row per job the hub has robots for, with what they are doing.
 	var by: Dictionary = {}
+	var islands := false
 	for u: Dictionary in crew.hub_robots(hub):
 		var r: String = str(u["role"])
+		if r == "clean" and u["idle"] == "islands" and not CrewTalk.busy(u):
+			islands = true
 		if not by.has(r):
-			by[r] = [0, 0]
+			by[r] = [0, 0, 0]
 		by[r][0 if CrewTalk.busy(u) else 1] += 1  # [v8bot] busy, not the badge state: working while bales pile up is working
+		# A Multibot assigned to clean can carry bales between sweeps.
+		by[r][2] += (u.get("carry", []) as Array).size()
 	for r: String in LEGEND_ORDER:
 		if not by.has(r):
 			continue
 		var w: int = int(by[r][0])
 		var idle: int = int(by[r][1])
-		var what: String = TranslationServer.translate("%d working") % w
-		if idle > 0 and w > 0:
-			what = TranslationServer.translate("%d working, %d waiting") % [w, idle]
-		elif idle > 0:
-			what = TranslationServer.translate("%d waiting") % idle
+		var what: String = CrewTalk.working_line(w, idle)
+		if int(by[r][2]) > 0:
+			what += " · %s %d" % [TranslationServer.translate("Bales in transit"), int(by[r][2])]
 		out.append({"text": "%s: %s" % [TranslationServer.translate(str(ROLE_NAME[r])), what], "col": UITheme.CREAM, "size": 16,
 			"dot": ROLE_COL[r], "sel": r == p_cmd.role and p_cmd.roles().size() > 1})
 	out.append_array(count_lines(p_cmd))  # [v8bot]
 	if bool(sum["needs_hauler"]):
-		out.append({"text": TranslationServer.translate("Bales are piling up. Build a Haul Bug."), "col": BotBadge.AMBER, "size": 16})
-	out.append_array(other_bases(crew, hub))
+		out.append({"text": CrewTalk.pile_line(crew, hub), "col": BotBadge.AMBER, "size": 16})
+	elif islands and int(by["clean"][0]) == 0:
+		out.append({"text": TranslationServer.translate(CrewTalk.IDLE_LINE["islands"]), "col": BotBadge.AMBER, "size": 16})
+	_append_dispatch(out, crew, hub, available)
 	return out
+
+
+static func _row_height(row: Dictionary) -> float:
+	var fs := float(row["size"])
+	return fs + 9.0 + (maxf(0.0, BTN_H - fs - 4.0) if row.has("count") else 0.0)
+
+
+## A requested worker may be sent to a yard outside the top five. Keep that
+## assignment visible here after automatic hires rotate the delivery history.
+static func _dispatch(crew: SphereCrew) -> Array:
+	if crew.planet_id != "verdance" or not is_instance_valid(crew.world):
+		return []
+	var fab := BotFabricator.of(crew.world)
+	if not fab:
+		return []
+	var order := fab.latest_request()
+	if order.is_empty():
+		return []
+	var location := HubPlan.hub_name(crew.planet_id, int(order.site))
+	if location.is_empty():
+		location = TranslationServer.translate("Base %d") % (int(order.site) + 1)
+	var kind := TranslationServer.translate(str(Economy.robots[order.type].name))
+	return [
+		{"text": "%s · %s" % [TranslationServer.translate("Bot Fabricator").to_upper(), kind], "col": UITheme.MUTED, "size": 14},
+		{"text": "%s  →  %s" % [order.name, location], "col": ObjectiveCard.ICE, "size": 17},
+		{"text": fab.delivery_line(order), "col": UITheme.CREAM, "size": 15},
+	]
+
+
+static func _append_dispatch(out: Array, crew: SphereCrew, hub: int, available: float) -> void:
+	var room := available - 14.0
+	for row: Dictionary in out:
+		room -= _row_height(row)
+	var news := _dispatch(crew)
+	var bases := other_bases(crew, hub)
+	var needed := 0.0
+	for row: Dictionary in news:
+		needed += _row_height(row)
+	# Reserve room for the most urgent other base, even on short displays.
+	var minimum := _row_height(bases[0]) + _row_height(bases[1]) if bases.size() >= 2 else 0.0
+	if room >= needed + minimum:
+		out.append_array(news)
+		room -= needed
+	if room < minimum:
+		return
+	for row: Dictionary in bases:
+		room -= _row_height(row)
+		if room < 0.0:
+			break
+		out.append(row)
 
 
 ## [v8bot] With a zone painted for the job in view: "Robots here: 2 of 3" (drawn with - and +
@@ -172,7 +231,7 @@ static func count_lines(p_cmd: SphereCommand) -> Array:
 
 
 ## [v6crew] The other bases with robots, one short row each, so one glance shows the whole crew:
-## a header and up to MAX_OTHER rows "Maple Yard: 3 robots, 2 working" (most robots first).
+## a header and up to MAX_OTHER rows. Missing drivers first, then overloaded yards and large crews.
 const MAX_OTHER: int = 5
 
 
@@ -184,15 +243,28 @@ static func other_bases(crew: SphereCrew, here: int) -> Array:
 			continue
 		var sum: Dictionary = CrewTalk.hub_summary(crew, h)
 		if int(sum["robots"]) > 0:
-			rows.append({"i": i, "n": int(sum["robots"]), "w": int(sum["working"])})
+			rows.append({"i": i, "n": int(sum["robots"]), "w": int(sum["working"]),
+				"drivers": int(sum["drivers"]), "missing": bool(sum["missing_driver"]),
+				"delivery": sum.get("delivery", ""), "waiting": int(sum["bales_waiting"])})
 	if rows.is_empty():
 		return []
-	rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["n"]) > int(b["n"]))
+	# A lone cleaner with no deliveries must remain visible among larger crews.
+	rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		if a["missing"] != b["missing"]:
+			return bool(a["missing"])
+		var wa := int(a["waiting"]) if a["delivery"] != "" else 0
+		var wb := int(b["waiting"]) if b["delivery"] != "" else 0
+		return wa > wb if wa != wb else int(a["n"]) > int(b["n"]))
 	var out: Array = [{"text": TranslationServer.translate("OTHER BASES"), "col": UITheme.MUTED, "size": 14}]
 	for r: Dictionary in rows.slice(0, MAX_OTHER):
 		var nm: String = HubPlan.hub_name(crew.planet_id, int(r["i"]))
 		if nm == "":
 			nm = TranslationServer.translate("Base %d") % (int(r["i"]) + 1)
+		if r["delivery"] != "":
+			if int(r["drivers"]) > 0:
+				nm += " · %s %d" % [TranslationServer.translate("Haulers"), int(r["drivers"])]
+			out.append({"text": "%s · %s" % [nm, r["delivery"]], "col": BotBadge.AMBER, "size": 15})
+			continue
 		var n: int = int(r["n"])
 		out.append({"text": "%s: %s, %s" % [nm, TranslationServer.translate_plural("%d robot", "%d robots", n) % n,
 			TranslationServer.translate("%d working") % int(r["w"])], "col": UITheme.CREAM, "size": 15})
@@ -332,29 +404,21 @@ func _draw() -> void:
 			draw_arc(pos, rr, 0.0, TAU, 24, BotBadge.AMBER, 2.2, true)
 			_text(pos + Vector2(0, -rr - 3.0), "!", 18, BotBadge.AMBER, true)
 	stats = {"robots": pts.size(), "marks": groups.size(), "clusters": nclusters, "zone_hexes": drawn}
-	# The robot under the cursor says what it is doing.
-	if not cmd.hover_unit.is_empty():
-		var hu: Dictionary = cmd.hover_unit
-		var hp3: Vector3 = surf.ground(crew.unit_dir(hu))
-		var hs: Variant = screen_of(cam, surf, hp3 + surf.up_at(hp3) * 0.8)
-		if hs != null:
-			var line: String = CrewTalk.look_text(crew, hu)
-			var w: float = _font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
-			var at: Vector2 = (hs as Vector2) + Vector2(14, -14)
-			at.x = clampf(at.x, 8.0, maxf(8.0, size.x - w - 20.0))
-			draw_style_box(_box, Rect2(at + Vector2(-8, -19), Vector2(w + 16, 28)))
-			panels.append({"name": "look", "rect": Rect2(at + Vector2(-8, -19), Vector2(w + 16, 28)), "text_w": w})  # [v6screens]
-			draw_string(_font, at, line, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, UITheme.CREAM)
 	# The card (left, under the cube counter) and the paint hints (top centre, clear of the HUD).
-	var lines: Array = card_lines(cmd)
+	var hud := crew.world.get("hud") as HUD if is_instance_valid(crew.world) else null
+	var wallet := hud.top_left_rect() if hud else Rect2()
+	# Reserve both wallet rows so a Parts payment won't move the controls.
+	# Keep a strip below the card for hover text on narrow displays.
+	var origin := Vector2(22, maxf(112.0, wallet.end.y + 8.0))
+	var lines: Array = card_lines(cmd, size.y - origin.y - 40.0)
 	var cw: float = 0.0
 	var ch: float = 14.0
 	for l: Dictionary in lines:
 		cw = maxf(cw, _font.get_string_size(str(l["text"]), HORIZONTAL_ALIGNMENT_LEFT, -1, int(l["size"])).x + (22.0 if l.has("dot") else 0.0) + (2.0 * BTN_W + 8.0 if l.has("count") else 0.0))
-		ch += float(l["size"]) + 9.0 + (maxf(0.0, BTN_H - float(l["size"]) - 4.0) if l.has("count") else 0.0)
-	var origin := Vector2(22, 96)
-	draw_style_box(_box, Rect2(origin, Vector2(cw + 32.0, ch)))
-	panels.append({"name": "card", "rect": Rect2(origin, Vector2(cw + 32.0, ch)), "text_w": cw})  # [v6screens]
+		ch += _row_height(l)
+	var card := Rect2(origin, Vector2(cw + 32.0, ch))
+	draw_style_box(_box, card)
+	panels.append({"name": "card", "rect": card, "text_w": cw})
 	var y: float = origin.y + 10.0
 	buttons.clear()  # [v8bot]
 	for l: Dictionary in lines:
@@ -382,12 +446,43 @@ func _draw() -> void:
 		draw_string(_font, Vector2(x, y), str(l["text"]), HORIZONTAL_ALIGNMENT_LEFT, -1, fs2, l["col"])
 		y += 7.0
 	var hints: Array = hint_lines(cmd)
-	var mid_x: float = size.x * 0.5
-	var w0: float = _font.get_string_size(str(hints[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x
-	var w1: float = _font.get_string_size(str(hints[1]), HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
-	var bw: float = maxf(w0, w1) + 36.0
+	var left := wallet.end.x + 12.0
+	var room := size.x - left - 48.0
+	var face := _font
+	var w0 := face.get_string_size(hints[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x
+	var w1 := face.get_string_size(hints[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
+	if maxf(w0, w1) > room:
+		face = UITheme.face("cond_semibold")
+		w0 = face.get_string_size(hints[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x
+		w1 = face.get_string_size(hints[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
+	var bw := maxf(w0, w1) + 36.0
+	var mid_x := maxf(size.x * 0.5, left + bw * 0.5)
 	draw_style_box(_box, Rect2(Vector2(mid_x - bw * 0.5, 16), Vector2(bw, 62)))
 	panels.append({"name": "hints", "rect": Rect2(Vector2(mid_x - bw * 0.5, 16), Vector2(bw, 62)), "text_w": maxf(w0, w1)})  # [v6screens]
 	draw_circle(Vector2(mid_x - w0 * 0.5 - 4.0, 36), 7.0, zcol)
-	draw_string(_font, Vector2(mid_x - w0 * 0.5 + 10.0, 43), str(hints[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, 22, UITheme.CREAM)
-	draw_string(_font, Vector2(mid_x - w1 * 0.5, 67), str(hints[1]), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, UITheme.MUTED)
+	draw_string(face, Vector2(mid_x - w0 * 0.5 + 10.0, 43), str(hints[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, 22, UITheme.CREAM)
+	draw_string(face, Vector2(mid_x - w1 * 0.5, 67), str(hints[1]), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, UITheme.MUTED)
+	# The robot under the cursor says what it is doing.
+	if not cmd.hover_unit.is_empty():
+		var hu: Dictionary = cmd.hover_unit
+		var hp3: Vector3 = surf.ground(crew.unit_dir(hu))
+		var hs: Variant = screen_of(cam, surf, hp3 + surf.up_at(hp3) * 0.8)
+		if hs != null:
+			var line: String = CrewTalk.look_text(crew, hu)
+			var w: float = _font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
+			var box := _look_rect(hs, w, size, card)
+			draw_style_box(_box, box)
+			panels.append({"name": "look", "rect": box, "text_w": w})
+			draw_string(_font, box.position + Vector2(8, 19), line, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, UITheme.CREAM)
+
+
+static func _look_rect(point: Vector2, width: float, viewport: Vector2, card: Rect2) -> Rect2:
+	var box := Rect2(point + Vector2(6, -33), Vector2(width + 16, 28))
+	box.position.x = clampf(box.position.x, 4.0, maxf(4.0, viewport.x - box.size.x - 4.0))
+	box.position.y = clampf(box.position.y, card.position.y, maxf(card.position.y, viewport.y - box.size.y - 4.0))
+	if box.intersects(card.grow(6.0)):
+		if card.end.x + 8.0 + box.size.x <= viewport.x - 4.0:
+			box.position.x = card.end.x + 8.0
+		else:
+			box.position.y = card.end.y + 8.0
+	return box

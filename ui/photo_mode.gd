@@ -86,6 +86,8 @@ static func default_values() -> Dictionary:
 
 
 func _ready() -> void:
+	# Wildlife visits wait until the player has successfully used Blink.
+	captured.connect(func(_path: String) -> void: GameState.flags["photo_taught"] = true)
 	layer = 40
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	if DevHooks.has("photo"):

@@ -1080,7 +1080,7 @@ static func _old_bus(b: KitMesh.Builder, d: Data, state: String, c: Dictionary) 
 	mid[2] = wear
 	b.add("paint:main", mid, bt * _x(Vector3(0, (y0 + y1) * 0.5, 0)))
 	# The window band and the accent stripe run right round; both sit a touch proud of the shell.
-	var bands: Array = [["dark_steel", 1.76, 2.56, 0.012], ["glass", 1.82, 2.5, 0.024], ["paint:accent", 1.46, 1.62, 0.014]]
+	var bands: Array = [["dark_steel", 1.76, 2.56, 0.012], ["paint:#193748", 1.82, 2.5, 0.024], ["paint:#396074", 2.35, 2.5, 0.03], ["paint:accent", 1.46, 1.62, 0.014]]
 	for sx: float in [-1.0, 1.0]:
 		var et: Transform3D = bt * _x(Vector3(sx * xs, 0, 0), Vector3(0, sx * 90.0, 0))
 		b.add("paint:main", KitMesh.lathe(prof, 16, 180.0), et)
@@ -1095,7 +1095,7 @@ static func _old_bus(b: KitMesh.Builder, d: Data, state: String, c: Dictionary) 
 		b.box(str(bd[0]), Vector3(xs * 2.0, float(bd[2]) - float(bd[1]), (rad + float(bd[3])) * 2.0), bt * _x(Vector3(0, (float(bd[1]) + float(bd[2])) * 0.5, 0)), 0.006)
 	for k: int in 4:  # window posts
 		var px: float = -xs + 0.1 + k * 1.3
-		b.box("paint:main", Vector3(0.14, 0.86, rad * 2.0 + 0.06), bt * _x(Vector3(px, 2.16, 0)), 0.02)
+		b.box("paint:main", Vector3(0.14, 0.86, rad * 2.0 + 0.08), bt * _x(Vector3(px, 2.16, 0)), 0.02)
 		if broken and k % 2 == 1:
 			b.box("rusty", Vector3(1.1, 0.66, 0.05), bt * _x(Vector3(px + 0.65, 2.16, rad + 0.03), Vector3(0, 0, 3)), 0.02)
 	# The roof unit: cooling for the cabin.
@@ -1108,7 +1108,7 @@ static func _old_bus(b: KitMesh.Builder, d: Data, state: String, c: Dictionary) 
 	b.box("dark_steel", Vector3(1.26, 1.6, 0.1), bt * _x(Vector3(dx, 1.76, rad + 0.0)), 0.02)
 	var dt: Transform3D = bt * _x(Vector3(dx + slide, 1.76, rad + (0.09 if broken else 0.03)))
 	b.box("paint:main", Vector3(1.26, 1.6, 0.1), dt, 0.04)
-	b.box("glass", Vector3(0.98, 0.68, 0.1), dt * _x(Vector3(0, 0.4, 0.012)), 0.03)
+	b.box("paint:#193748", Vector3(0.98, 0.68, 0.1), dt * _x(Vector3(0, 0.4, 0.012)), 0.03)
 	b.box("paint:accent", Vector3(1.26, 0.16, 0.1), dt * _x(Vector3(0, -0.22, 0.008)), 0.02)
 	b.box("paint:frame", Vector3(3.1, 0.1, 0.1), bt * _x(Vector3(dx - 0.8, 2.7, rad + 0.01)), 0.02)
 	b.box("trim:cool", Vector3(0.5, 0.05, 0.02), bt * _x(Vector3(dx, 2.7, rad + 0.065)), 0.008)   # door state
@@ -1126,7 +1126,7 @@ static func _old_bus(b: KitMesh.Builder, d: Data, state: String, c: Dictionary) 
 		b.box("paint:frame", Vector3(0.14, 0.2, 1.9), st * _x(Vector3(sx, 2.72, 0.0), Vector3(-5, 0, 0)), 0.04)
 	b.box("paint:main", Vector3(3.8, 0.12, 2.1), st * _x(Vector3(0, 2.87, 0.0), Vector3(-5, 0, 0)), 0.05)
 	if not broken:
-		b.box("glass", Vector3(2.5, 1.5, 0.05), st * _x(Vector3(0, 1.5, -0.7)), 0.02)
+		b.box("glasshouse", Vector3(2.5, 1.5, 0.05), st * _x(Vector3(0, 1.5, -0.7)), 0.02)
 	b.box("paint:main", Vector3(2.4, 0.1, 0.5), st * _x(Vector3(0, 0.62, -0.3)), 0.03)
 	for sx: float in [-0.9, 0.9]:
 		b.box("paint:frame", Vector3(0.1, 0.44, 0.4), st * _x(Vector3(sx, 0.38, -0.3)), 0.02)

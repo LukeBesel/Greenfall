@@ -18,6 +18,11 @@ extends RefCounted
 
 const PROFILE_FILE: String = "profile.save"
 const PROFILE_VERSION: int = 1
+## Retired challenge runs saved separately here. Never adopt this slot as
+## a world or reuse it, even when only a backup remains on disk.
+const LEGACY_CHALLENGE_SLOT := 9
+const LockerItems := preload("res://systems/locker_items.gd")
+const CampaignParts := preload("res://systems/campaign_parts.gd")
 
 ## The profile in memory (see the class doc). Static so pure helpers and tests can reach it.
 static var profile: Dictionary = {}
@@ -28,6 +33,8 @@ static var path_override: String = ""
 
 
 static func boot() -> void:
+	if not EventBus.game_loaded.is_connected(restore_locker):
+		EventBus.game_loaded.connect(restore_locker)
 	persist = not (DevHooks.has("fresh") or DevHooks.has("nosave")) or SaveManager.dev_dir != ""
 	if persist and not DevHooks.has("fresh"):
 		load_profile()
@@ -83,6 +90,43 @@ static func profile_path() -> String:
 static func load_profile() -> void:
 	var d: Dictionary = SaveManager.read_save(profile_path())
 	profile = from_dict(d)
+	# The game may have stopped after paying for a drive but before publishing
+	# its tier. Only the matching world checkpoint confirms this purchase.
+	# The temporary token is deliberately absent from from_dict and new games.
+	var pending: Variant = d.get("pending_drive")
+	if pending is String and pending.length() == 32 and CampaignParts.campaign(current_world()):
+		var slot := int(current_world()["slot"])
+		var paid := SaveManager.read_world(SaveManager.slot_path(slot))
+		var tier := int(Homeward.next_drive().get("tier", 0))
+		if tier > 0 and paid.get("flags", {}).get("drive_payment") == pending \
+				and paid.get("stats", {}).get("drive_tier") == tier:
+			Homeward.state()["drive"] = tier
+
+
+## The profile can already point to a new planet when a first landing is
+## interrupted. Continue from the most recent checkpoint in this profile.
+## Leave every world on the list and do not write anything from the title.
+static func read_continue_save() -> Dictionary:
+	if SaveManager.slot == LEGACY_CHALLENGE_SLOT:
+		apply_current()
+	var saved := SaveManager.read_world(SaveManager.slot_path())
+	if not saved.is_empty():
+		return saved
+	var best := -1
+	for i: int in worlds().size():
+		if i == current_index():
+			continue
+		var slot := int(worlds()[i].get("slot", 0))
+		var candidate := SaveManager.read_world(SaveManager.slot_path(slot))
+		if candidate.is_empty():
+			continue
+		if best < 0 or float(candidate.get("saved_unix", 0.0)) > float(saved.get("saved_unix", 0.0)):
+			saved = candidate
+			best = i
+	if best >= 0:
+		profile["current"] = best
+		apply_current()
+	return saved
 
 
 static func save_profile() -> bool:
@@ -111,15 +155,32 @@ static func from_dict(d: Dictionary) -> Dictionary:
 	p["saved_unix"] = float(d.get("saved_unix", 0.0))  # [worlds2]
 	if d.has("name"):  # [worlds2] the save profile's name (systems/profile_slots.gd)
 		p["name"] = str(d["name"])
-	p["current"] = int(d.get("current", 0))
+	if d.get("locker") is Dictionary:
+		p["locker"] = d["locker"].duplicate(true)
+	if d.get(Pace.HAND_PRESS) is bool:
+		p[Pace.HAND_PRESS] = d[Pace.HAND_PRESS]
+	if d.get("travel_upgrades") is Dictionary:
+		p["travel_upgrades"] = d["travel_upgrades"].duplicate(true)
+	var wallet := CampaignParts.receipt(d)
+	if not wallet.is_empty():
+		p[CampaignParts.KEY] = wallet
+	if d.has("wren_relay"):
+		p["wren_relay"] = clampi(int(d["wren_relay"]), 0, SignalTower.max_tier())
 	var hl: Dictionary = {}
 	for k: Variant in (d.get("heirlooms", {}) as Dictionary):
 		hl[str(k)] = int(d["heirlooms"][k])
 	p["heirlooms"] = hl
 	var ws: Array = []
-	for w: Variant in d.get("worlds", []):
-		if not (w is Dictionary):
+	var records: Array = d.get("worlds", [])
+	var selected := clampi(int(d.get("current", 0)), 0, maxi(0, records.size() - 1))
+	for i in records.size():
+		var w: Variant = records[i]
+		if not (w is Dictionary) or int(w.get("slot", 0)) == LEGACY_CHALLENGE_SLOT:
 			continue
+		# Keep the same selected world when an earlier entry was skipped.
+		# A selection that was itself skipped defaults to the first world.
+		if i == selected:
+			p["current"] = ws.size()
 		var wd: Dictionary = (w as Dictionary).duplicate(true)
 		for k: String in ["index", "seed", "slot", "claimed"]:
 			wd[k] = int(wd.get(k, 0))
@@ -128,7 +189,6 @@ static func from_dict(d: Dictionary) -> Dictionary:
 	if ws.is_empty():
 		ws = p["worlds"]
 	p["worlds"] = ws
-	p["current"] = clampi(int(p["current"]), 0, ws.size() - 1)
 	p["homeward"] = Homeward.sanitize(d.get("homeward", {}))  # [home] the system campaign (systems/homeward.gd)
 	return p
 
@@ -158,8 +218,6 @@ static func current_full() -> Dictionary:
 
 
 static func world_seed() -> int:
-	if WeeklyChallenge.active:  # [extras] Seed of the Week
-		return WeeklyChallenge.current_seed()
 	return int(current_world().get("seed", WorldGen.VERDANCE_SEED))
 
 
@@ -168,14 +226,10 @@ static func world_name() -> String:
 
 
 static func planet_mix() -> Dictionary:
-	if WeeklyChallenge.active:  # [extras]
-		return WeeklyChallenge.planet_mix()
 	return current_full().get("mix", {})
 
 
 static func modifiers() -> Array:
-	if WeeklyChallenge.active:  # [extras] the week's twist
-		return WeeklyChallenge.twist_modifiers()
 	return current_world().get("modifiers", [])
 
 
@@ -236,6 +290,7 @@ static func world_summary() -> Dictionary:
 			if int((d as Dictionary).get("hub_level", 1)) >= 5:
 				l5 += 1
 	return {"ark_waves": int(GameState.stats.get("ark_waves", 0)), "bloom_milestones": Bloom.done_list().size(),
+		"hubs_woken": int(GameState.stats.get("hubs_woken", 0)),
 		"thriving": thriving, "cradle": bool(GameState.flags.get("cradle_returned", false)), "bases_l5": l5,
 		"time_played": float(GameState.stats.get("time_played", 0.0)), "hexes_cleaned": int(GameState.stats.get("hexes_cleaned", 0)),
 		"blooms": int(GameState.stats.get("plants_bloomed", 0)), "eggs": (GameState.flags.get("eggs_found", []) as Array).size(),
@@ -244,8 +299,16 @@ static func world_summary() -> Dictionary:
 
 ## Banks the current world's new Starseeds into the profile and archives its stats. Returns the gain.
 static func bank() -> int:
-	if WeeklyChallenge.active:  # [extras] the challenge never banks into the profile
+	if SaveManager.slot == LEGACY_CHALLENGE_SLOT:
 		return 0
+	SaveManager.finish_write()  # keep the departure snapshot with its own world
+	RemoteProgress.credit_elapsed()  # ascent continues after the pad save
+	Designs.remember_progress()
+	LumiStyle.remember_earned()
+	if LockerCabinet.owned() and GameState.flags.has("glim"):
+		Glim.remember_designs()
+	LockerItems.archive(_p(), GameState.flags)
+	_archive_gear(GameState.flags, GameState.upgrades)
 	var w: Dictionary = current_world()
 	var s: Dictionary = world_summary()
 	var gain: int = claimable(s, int(w.get("claimed", 0)))
@@ -269,7 +332,14 @@ static func bank() -> int:
 
 ## Profile numbers copied into this world's stats so goals and achievements can count them.
 static func mirror_stats() -> void:
-	GameState.stats["worlds_seeded"] = float(worlds().size() - 1)
+	# A visit to an existing planet earns the campaign landing badge.
+	# Only worlds generated from the Cradle vault count as seed missions.
+	var records := worlds()
+	var seeded := 0
+	for i: int in range(1, records.size()):
+		if not records[i].has("planet"):
+			seeded += 1
+	GameState.stats["worlds_seeded"] = float(seeded)
 	GameState.stats["heirloom_levels"] = float(heirloom_total())
 	GameState.stats["starseeds_earned"] = float(_p().get("starseeds_total", 0.0))
 	if current_index() > 0:
@@ -404,7 +474,9 @@ static func _next_slot() -> int:
 	for w: Dictionary in worlds():
 		used.append(int(w.get("slot", 0)))
 	var s: int = 0
-	while s in used or s == 7 or s == 8 or s == WeeklyChallenge.slot():  # 7/8: the save round trip's scratch slots; [extras] the weekly slot
+	# A reset interrupted before cleanup may have left an unlisted world
+	# on disk. Never attach that slot to a new planet.
+	while s in used or s == 7 or s == 8 or s == LEGACY_CHALLENGE_SLOT or (persist and SaveManager.has_save(s)):
 		s += 1
 	return s
 
@@ -413,7 +485,7 @@ static func _add_world(slot: int = -1) -> Dictionary:
 	var idx: int = worlds().size()
 	var w: Dictionary = WorldGen.make(idx, WorldGen.seed_for(idx, int(_p().get("starseeds_total", 0.0))))
 	w.erase("mix")
-	w["slot"] = slot if slot >= 0 else _next_slot()
+	w["slot"] = slot if slot >= 0 and slot != LEGACY_CHALLENGE_SLOT else _next_slot()
 	w["claimed"] = 0
 	w["stats"] = {}
 	w["started_unix"] = Time.get_unix_time_from_system()
@@ -446,7 +518,9 @@ static func prepare_new_world_state(carry: Dictionary) -> void:
 		for rid: String in Research.ids():
 			if int(Research.def(rid).get("tier", 0)) < tier:
 				Research.grant(rid)
+	restore_locker()
 	Homeward.apply_arrival(Homeward.current_planet())  # [orbC] the tools and bots of the planets before this one
+	CampaignParts.restore()
 	if Homeward.current_planet() > 0:
 		# [planets] Lumi lands on a later planet knowing the job: Verdance's crash briefing (WREN's
 		# crackly first lines) and its first-minutes checklist do not play again; the card shows at
@@ -457,6 +531,77 @@ static func prepare_new_world_state(carry: Dictionary) -> void:
 		GameState.flags["signal_explained"] = true  # the detector's first-part line
 		YardBuilds.state()["bench"] = true
 	mirror_stats()
+
+
+## Bring only Lumi's portable gear. Loading an older slot cannot lower a
+## purchased level or count it as another purchase toward this world's goals.
+static func _keep_travel_upgrades(source: Dictionary, target: Dictionary) -> bool:
+	var changed := false
+	for id: String in source:
+		if not Economy.upgrade_defs.get(id, {}).get("travels", false):
+			continue
+		var level: int = mini(int(source[id]), Economy.upgrade_max(id))
+		if level > int(target.get(id, 0)):
+			target[id] = level
+			changed = true
+	return changed
+
+
+## The title picker can leave a planet without flying. Read the outgoing
+## world's own equipment there, even if another profile was last on screen.
+static func _archive_gear(flags: Dictionary, upgrades: Dictionary) -> void:
+	archive_rocket(current_world(), flags)
+	# Only the best relay travels. Each yard still owns its own mast.
+	var relay := clampi(int(flags.get("signal_tower", 0)), 0, SignalTower.max_tier())
+	if Homeward.current_planet() >= 0 and relay > int(_p().get("wren_relay", 0)):
+		_p()["wren_relay"] = relay
+	archive_tools(current_world(), upgrades)
+	Homeward.archive_crew_upgrades(current_world(), upgrades)
+
+
+static func archive_tools(w: Dictionary, upgrades: Dictionary) -> void:
+	w["tools_checked"] = true
+	var tools: Dictionary = _p().get("travel_upgrades", {})
+	_keep_travel_upgrades(upgrades, tools)
+	if not tools.is_empty():
+		_p()["travel_upgrades"] = tools
+
+
+## Mk I–IV is a single hull shared by the campaign. The planetary drive
+## and a world's purchase stats stay separate. Only a fitted tier counts.
+static func archive_rocket(w: Dictionary, flags: Dictionary) -> void:
+	if not CampaignParts.campaign(w):
+		return
+	w["rocket_checked"] = true
+	var tier: Variant = flags.get("rocket_tier", 1)
+	if not SaveManager._number(tier) or tier < 1 or tier > RocketTiers.max_tier() or tier != int(tier):
+		return
+	if int(tier) > int(_p().get("homeward", {}).get("rocket_tier", 1)):
+		Homeward.state()["rocket_tier"] = int(tier)
+
+
+static func restore_rocket() -> void:
+	if profile.is_empty():
+		return
+	var w := current_world()
+	if SaveManager.slot != int(w.get("slot", -1)) or not CampaignParts.campaign(w):
+		return
+	archive_rocket(w, GameState.flags)
+	var best := int(profile.get("homeward", {}).get("rocket_tier", 1))
+	if best > int(GameState.flags.get("rocket_tier", 1)) and best <= RocketTiers.max_tier():
+		GameState.flags["rocket_tier"] = best
+		GameState.flags.erase("rocket_ready_at")  # a new hull comes with full cells
+
+
+## SaveManager emits game_loaded before building the player. New destinations
+## have no disk load, so prepare_new_world_state calls this same hook.
+static func restore_locker() -> void:
+	if SaveManager.slot == LEGACY_CHALLENGE_SLOT:
+		return
+	restore_rocket()
+	LockerItems.restore(profile, GameState.flags, GameState.stats)
+	if _keep_travel_upgrades(profile.get("travel_upgrades", {}), GameState.upgrades):
+		Pace.sync_flags()  # a parked save's flags predate the fitted Baler or lift
 
 
 static func _carry_flags() -> Dictionary:
@@ -488,21 +633,27 @@ static func launch_new_world(tree: SceneTree = null, slot: int = -1) -> Dictiona
 
 ## Travels to an existing world (its save is loaded; a world with no save starts fresh).
 static func switch_world(i: int, tree: SceneTree = null) -> bool:
-	if i < 0 or i >= worlds().size():
+	if i < 0 or i >= worlds().size() or int(worlds()[i].get("slot", 0)) == LEGACY_CHALLENGE_SLOT:
 		return false
 	bank()
 	if tree:
 		SaveManager.save_game()
+	CampaignParts.leave_in_memory()
 	var carry: Dictionary = _carry_flags()
+	var origin := current_index()
 	_p()["current"] = i
 	apply_current()
-	save_profile()
 	if SaveManager.has_save():
 		if not SaveManager.load_game():
+			# The old scene is still live. Resume its slot before another
+			# autosave can write that scene over the intended destination.
+			_p()["current"] = origin
+			apply_current()
 			return false
 		GameState.reload_in_memory = true  # the slice uses what we just loaded (even under --fresh)
 	else:
 		prepare_new_world_state(carry)
+	save_profile()
 	mirror_stats()
 	_change_scene(tree)
 	return true
@@ -526,9 +677,27 @@ static func _change_scene(tree: SceneTree) -> void:
 static func select_world(i: int) -> bool:
 	if i < 0 or i >= worlds().size():
 		return false
+	SaveManager.finish_write()
+	# Reject an unreadable selection before archiving gear or changing the
+	# profile pointer. An unsaved first landing can still be prepared below.
+	var slot := int(worlds()[i].get("slot", 0))
+	if slot == LEGACY_CHALLENGE_SLOT:
+		return false
+	if slot != SaveManager.slot and SaveManager.has_save(slot) and SaveManager.read_world(SaveManager.slot_path(slot)).is_empty():
+		return false
 	var carry: Dictionary = {}
-	if SaveManager.has_save():
-		var fl: Dictionary = SaveManager.read_save(SaveManager.slot_path()).get("flags", {})
+	if SaveManager.slot != LEGACY_CHALLENGE_SLOT and SaveManager.has_save():
+		# The slot can be newer than the profile if the app closed between
+		# writes. Recover its receipt before the title changes the pointer.
+		var source := SaveManager.read_world(SaveManager.slot_path())
+		if slot == SaveManager.slot and source.is_empty():
+			return false
+		CampaignParts.recover(source)
+		var fl: Dictionary = source.get("flags", {})
+		if not source.is_empty():
+			_archive_gear(fl, source.get("upgrades", {}))
+			if not fl.is_empty():
+				LockerItems.archive(_p(), fl)
 		for k: Variant in WorldGen.cfg().get("carry_flags", []):
 			if fl.has(str(k)):
 				carry[str(k)] = fl[str(k)]
@@ -537,6 +706,10 @@ static func select_world(i: int) -> bool:
 	save_profile()
 	if not SaveManager.has_save() and i > 0:
 		prepare_new_world_state(carry)
+		# Picking the interrupted destination directly must also land the rocket.
+		var planet := Homeward.current_planet()
+		if planet > 0:
+			Homeward.queue_rocket_arrival(planet)
 		GameState.reload_in_memory = true  # the slice starts from this prepared state
 	return true
 
@@ -551,13 +724,44 @@ static func reload_for_profile() -> void:
 	apply_current()
 
 
-## Title screen New Game: every world is erased and the profile starts over.
-static func reset_all() -> void:
-	for w: Dictionary in worlds():
-		SaveManager.delete_save(int(w.get("slot", 0)))
-	var keep_name: Variant = _p().get("name")  # [worlds2] the save profile keeps its name
-	profile = default_profile()
+## The first reset checkpoint must never point at an old world, even if
+## the process stops before cleanup. Keep the profile name.
+static func _fresh_profile() -> Dictionary:
+	var fresh := default_profile()
+	var keep_name: Variant = _p().get("name")
 	if keep_name != null:
-		profile["name"] = keep_name
-	save_profile()
+		fresh["name"] = keep_name
+	if persist and SaveManager.has_save(0):
+		fresh["worlds"][0]["slot"] = _next_slot()
+	return fresh
+
+
+## Title screen New Game: every world is erased and the profile starts over.
+static func reset_all() -> bool:
+	SaveManager.finish_write()
+	var fresh := _fresh_profile()
+	if persist:
+		var path := profile_path()
+		DirAccess.make_dir_recursive_absolute(path.get_base_dir())
+		fresh["saved_unix"] = Time.get_unix_time_from_system()
+		if not SaveManager.write_dict(path, fresh):
+			return false
+		for w: Dictionary in worlds():
+			var slot := int(w.get("slot", 0))
+			if slot != LEGACY_CHALLENGE_SLOT:
+				SaveManager.delete_save(slot)
+		# Reuse the usual starting slot once it is empty. If the extra
+		# write fails the verified empty slot remains safe to use.
+		var start: Dictionary = fresh["worlds"][0]
+		var reserved := int(start["slot"])
+		if reserved != 0 and not SaveManager.has_save(0):
+			start["slot"] = 0
+			if not SaveManager.write_dict(path, fresh):
+				start["slot"] = reserved
+		# Rotate the verified empty state into the backup too. A damaged
+		# first save must never revive a previous campaign's wallet.
+		SaveManager.write_dict(path, fresh)
+		SteamService.on_saved(path)
+	profile = fresh
 	apply_current()
+	return true

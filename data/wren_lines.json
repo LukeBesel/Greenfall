@@ -3,6 +3,9 @@
   "wake": [
     ["Lumi. There you are.", "Lumi. I hear you. Thin, but I hear you."]
   ],
+  "first_grass": [
+    ["Lumi, it's green! Three hundred years at this window, and today I can see grass."]
+  ],
   "signal_up": [
     ["Better. I lose fewer of your words now."],
     ["Much better. I can hear the wind where you are."],
@@ -11,7 +14,7 @@
   "robot_built": [
     ["One of the old cleaners, working again. I had stopped hoping to see that.", "A robot at work down there. The first in three hundred years."],
     ["{robot} is working. The first new robot on Verdance in three hundred years.", "A new robot. The old ones sounded just like that."],
-    ["{robot} is at work. The Settlers would know that sound.", "You are building a crew, Lumi. You won't be alone down there much longer."]
+    ["{robot} is at work. The Settlers would know that sound.", "The Settlers could tell their little robots apart by ear."]
   ],
   "globe": [
     ["That is Verdance. All of it."],
@@ -184,12 +187,12 @@
     ["Wave after wave. We're not finishing a job any more, {name}. We're tending a garden."]
   ],
   "walk_half": [
-    ["...halfway..."],
+    ["Halfway, Lumi. Your crew is still turning the yard green."],
     ["Halfway, Lumi. Your robots are still at work behind you."],
     ["Halfway. Behind you, the first base is still turning green."]
   ],
   "walk_sea": [
-    ["...the sea..."],
+    ["Is that the sea, Lumi? Leave the channel open a little longer."],
     ["That is the sea. Garden Row is on the shore."],
     ["That is the sea. Three hundred years, and it is still blue."]
   ],
@@ -301,9 +304,8 @@
   "home_arrive": [["...new sky... two suns..."], ["New planet, same two suns. The miners have been here too. You can smell the rust."], ["Another world left for dead. It doesn't know about you yet. It's about to."]],
   "home_half": [["...signal... old one..."], ["Picked up something old on the band. An old message. Want to read it?"], ["Half-way here. Every time this place gets greener, its ghosts start talking. I've got another one for you."]],
   "home_restored": [["...green... all of it..."], ["That's the whole planet breathing again. The Cradle will have seen that from orbit."], ["Another world alive. I logged it for the Cradle: 'Planet restored. Robot insufferably pleased with itself.' Accurate?"]],
-  "home_system_done": [["...five... five..."], ["Five worlds. All of them green. Lumi, I think the charter's met. Let's go home."], ["Every world around both suns, alive. Back to Verdance. Build the big one. It's time."]],
   "home_rocket": [["...big... very big..."], ["That is the biggest rocket I've ever seen, and I've seen the inside of a cargo pod at re-entry."], ["The Homeward rocket. Made from all five worlds. Plant the last seed, Lumi, and then we fly."]],
-  "home_last_seed": [["...last one..."], ["Last seed. Yellow fence and everything. Class 4B would approve."], ["There. The last seed, in the ground where the Cradle left from. Now it's our turn to leave, and come back properly."]],
+  "home_last_seed": [["The last seed is in. I kept the light on for you, Lumi. Come home."]],
   "world_ice_moon_arrival": [
     ["An ice moon. The miners kept their cold storage out here. Cold keeps things, {name}. Even old secrets.", "Everything froze where they dropped it. Even the junk looks like it's waiting for a refund."]
   ],

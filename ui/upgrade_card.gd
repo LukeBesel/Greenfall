@@ -6,6 +6,7 @@ extends PanelContainer
 
 signal bought(id: String, count: int)
 
+var compact := false  # One column in the Build detail pane.
 var upgrade_id: String
 var is_best_value: bool = false
 
@@ -34,7 +35,7 @@ func _init(id: String) -> void:
 
 
 func _ready() -> void:
-	custom_minimum_size = Vector2(330, 0)
+	custom_minimum_size = Vector2(0 if compact else 330, 0)
 	clip_contents = true
 	var def: Dictionary = Economy.upgrade_defs[upgrade_id]
 	var vb := VBoxContainer.new()
@@ -61,7 +62,7 @@ func _ready() -> void:
 	_tag.mouse_filter = Control.MOUSE_FILTER_STOP  # [focus] hover it to read what it means
 	_tag.tooltip_text = tr("The most gain for the cubes it costs.")
 	top.add_child(_tag)
-	_desc = UITheme.label(tr(str(def.get("desc", ""))), 15, UITheme.MUTED)
+	_desc = UITheme.label("", 15, UITheme.MUTED)
 	_desc.autowrap_mode = TextServer.AUTOWRAP_WORD
 	vb.add_child(_desc)
 	_change = UITheme.label("", 19, UITheme.GREEN)
@@ -92,6 +93,14 @@ func _ready() -> void:
 	_breakdown.autowrap_mode = TextServer.AUTOWRAP_WORD
 	_breakdown.visible = false
 	vb.add_child(_breakdown)
+	if compact:
+		for label: Label in [_name, _change, _breakdown, _desc, _eta]:
+			label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_eta.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_eta.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		sp.visible = false
+		_name.add_theme_font_size_override("font_size", 17)
+		_change.add_theme_font_size_override("font_size", 16)
 	# Overlays for the buy flourish.
 	_flash = ColorRect.new()
 	_flash.color = Color(1, 1, 0.8, 0)
@@ -185,6 +194,7 @@ func refresh() -> void:
 	var unit: String = tr(str(def.get("unit", "")))
 	var before: float = Economy.stat_with_upgrade_level(upgrade_id, lv)
 	var after: float = Economy.stat_with_upgrade_level(upgrade_id, lv + 1)
+	_desc.text = BenchLists.upgrade_description(upgrade_id, before if maxed else after)
 	if not unlocked and def.has("requires_station") and not Stations.built_in_state(str(def["requires_station"])):
 		_change.text = tr("Build the %s first (Build tab)") % tr(str(Economy.read_json("res://data/stations.json").get(str(def["requires_station"]), {}).get("name", def["requires_station"])))  # [camp]
 		_change.add_theme_color_override("font_color", UITheme.MUTED)
@@ -207,11 +217,11 @@ func refresh() -> void:
 		_change.add_theme_color_override("font_color", UITheme.GREEN)
 	var money: BigNum = GameState.get_currency("cubes")
 	var cost: BigNum = Economy.upgrade_cost(upgrade_id)
-	_cost.text = tr("MAX") if maxed else Settings.fmt(cost)
-	var ratio: float = 1.0 if maxed else clampf(money.ratio_to(cost), 0.0, 1.0)
-	_bar.value = ratio
-	_affordable = unlocked and not maxed and ratio >= 1.0
-	_cost.add_theme_color_override("font_color", BenchKit.OK if _affordable or maxed else (BenchKit.SHORT if ratio < 1.0 else UITheme.MUTED))  # [ui2] green = affordable, red = short; [ui4] muted = locked
+	_cost.text = tr("MAX") if maxed else Currencies.exact_text(cost.to_float())
+	var enough := money.gte(cost)
+	_bar.value = 1.0 if maxed or enough else clampf(money.ratio_to(cost), 0.0, 1.0)
+	_affordable = unlocked and not maxed and enough
+	_cost.add_theme_color_override("font_color", BenchKit.OK if _affordable or maxed else (BenchKit.SHORT if not enough else UITheme.MUTED))
 	var can10: int = Economy.max_affordable(upgrade_id)
 	_btn1.disabled = not _affordable
 	_btn10.disabled = not unlocked or maxed or can10 < 2
@@ -226,12 +236,20 @@ func refresh() -> void:
 		why = tr("Already at the top level.")
 	elif not _affordable:
 		why = ListDetail.need_text({"cubes": cost.to_float()})
-	_tip(_btn1, why if _btn1.disabled else TipPanel.text(tr("Buy one level"), _change.text, Currencies.cost_text({"cubes": cost.to_float()})))
-	_tip(_btnmax, why if _btnmax.disabled else tr("Buy every level your cubes can pay for."))
-	if _affordable or maxed or not unlocked or ratio >= 1.0:  # [ui4] locked: the lock line says why; never a negative "need"
+	_tip(_btn1, why if _btn1.disabled else TipPanel.text(tr("Buy one level"), _change.text,
+			Currencies.cost_text({"cubes": cost.to_float()}, 1.0, true)))
+	# The Bale stations panel offers Max alongside Buy. Show exactly what
+	# Max will take in the currency of the planet the station belongs to.
+	if _btnmax.disabled:
+		_tip(_btnmax, why)
+	else:
+		var bill := Economy.cost_for_n(upgrade_id, can10)
+		_tip(_btnmax, TipPanel.text(_btnmax.text, "", Currencies.cost_text({"cubes": bill.to_float()}, 1.0, true)))
+	if enough or maxed or not unlocked:  # Locked cards already say why.
 		_eta.text = ""
 	else:
-		var rate: float = GameState.income_rate()
+		# Estimate the wait from paid deliveries, excluding the starter kit and Lumi's sales.
+		var rate := GameState.crew_sale_rate()
 		var need: float = cost.sub(money).to_float()
 		var need_txt: String = Currencies.missing_text("cubes", cost.to_float())  # [v14qa] the price as shown minus the balance as shown (49.6 of 55: "need 6", not 5)
 		_eta.text = (tr("need %s · ~%s") % [need_txt, _fmt_time(need / rate)]) if rate > 0.01 else tr("need %s") % need_txt  # [ui2] the missing amount

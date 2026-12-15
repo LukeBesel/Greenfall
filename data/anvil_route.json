@@ -1,0 +1,18 @@
+{
+  "objectives": [
+    {"id": "anvil_gate", "text": "Clean 3 hexes on Anvil", "type": "stat", "key": "hexes_cleaned", "target": 3,
+     "desc": "Find the foundry that powered the mining fleet.",
+     "lines": ["The switchboard at Cinder Gate still has one live wire. It runs to the mill."]},
+    {"hub": 2}, {"hub": 3}, {"hub": 4},
+    {"id": "anvil_trail", "text": "Clean 15% of Anvil", "type": "planet_pct", "target": 0.15,
+     "desc": "Follow the rails to the quarry and cooling towers.",
+     "lines": ["This is where they sent the heat from Rime. The cooling towers need clean water."]},
+    {"hubs": "rest"},
+    {"id": "anvil_power", "text": "Clean 50% of Anvil", "type": "planet_pct", "target": 0.5,
+     "desc": "Halfway earns our last fuel and power for home.",
+     "lines": ["The last furnace is quiet. Let's put that power into our drive."]},
+    {"id": "anvil_restore", "text": "Finish cleaning Anvil", "type": "planet_pct", "target": 1.0,
+     "desc": "All five worlds must be clean before we fly home."}
+  ],
+  "goals": []
+}

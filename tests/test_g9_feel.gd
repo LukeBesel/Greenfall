@@ -433,6 +433,33 @@ func test_a_prop_coming_round_shortens_the_arm_gently() -> void:
 	assert_false(cam.hides_target(), "and he is drawn")
 
 
+func test_follow_camera_stays_in_front_of_the_bus_shelter_roof() -> void:
+	var street := StreetFurniture.new()
+	add_child_autofree(street)
+	street._rng.seed = 4471
+	street._body = PropColliders.body(street)
+	street._body.global_position = Vector3.UP * R
+	street._bus_stop(Vector2(0, 6), Vector2.UP)
+	var rig: Array = await _cam()
+	var cam: SphereCam = rig[0]
+	# From the open side, the full arm crosses the roof above the bench
+	# and passes over the back wall. Neither side post blocks the view.
+	cam.pitch = -atan(0.25)
+	cam.snap()
+	var space := cam.get_world_3d().direct_space_state
+	var eye := cam._focus + Vector3(0, 0.25, 1).normalized() * cam.distance
+	var sight := PhysicsRayQueryParameters3D.create(cam._focus, eye, PhysLayers.PROP)
+	assert_false(space.intersect_ray(sight).is_empty(), "the full view would cross the roof")
+	sight.to = cam.camera.global_position
+	assert_true(space.intersect_ray(sight).is_empty(), "the adjusted arm keeps Lumi visible")
+	assert_between(cam._arm, 4.0, 5.3)
+	var hop := PhysicsShapeQueryParameters3D.new()
+	hop.shape = PropColliders.cyl_shape(Patch.BODY_R, 0.95)
+	hop.collision_mask = PhysLayers.PROP
+	hop.transform.origin = Vector3(0, R + 0.725 + JumpReach.hop_height(), 5.6)
+	assert_true(space.intersect_shape(hop).is_empty(), "Lumi fits under the roof at the top of a hop")
+
+
 # [lumicam] A post across the arm is looked past, as a wall post is.
 func test_a_prop_post_is_looked_past() -> void:
 	var rig: Array = await _cam([[Vector2(0.0, 3.0), Vector3(0.3, 5.0, 0.3), PhysLayers.PROP]])
@@ -512,6 +539,45 @@ func test_scoop_slows_him_more_while_it_works() -> void:
 
 func _heading(lumi: Patch) -> float:
 	return rad_to_deg(Vector3.FORWARD.signed_angle_to(lumi.forward(), Vector3.UP))
+
+
+func test_the_scoop_can_turn_to_the_next_pile_while_crawling(loaded: bool = use_parameters([false, true])) -> void:
+	var rig: Array = await _real_lumi()
+	var lumi: Patch = rig[0]
+	var inp: FeelProbe.FeelInput = rig[1]
+	lumi.set_physics_process(false)
+	# Use the starting treads even if an earlier test bought upgrades.
+	lumi.scoop_crawl *= Economy.base_stat("move_speed") / lumi.stat("move_speed")
+	# Hold the same close-pile result for a 350 ms press, with either a
+	# half-stick turn or a full key press carrying three bales.
+	lumi._scoop_near = true
+	lumi._scoop_look = 1.0
+	inp.scoop = true
+	inp.stick = Vector3.RIGHT * (1.0 if loaded else 0.5)
+	if loaded:
+		for i: int in 3:
+			lumi.carried.append(autofree(JunkCube.new()))
+	for i: int in 42:
+		lumi._move(1.0 / 120.0)
+		if i == 11:
+			assert_between(absf(_heading(lumi)), 15.0, 60.0, "the turn has started without snapping")
+	assert_lt(lumi.sphere_motor.hv.length(), 0.3, "the scoop keeps its deliberate crawl")
+	var turned := _heading(lumi)
+	assert_almost_eq(turned, -90.0, 5.0, "he faces the next pile when the player lets go")
+	inp.stick = Vector3.ZERO
+	for i: int in 18:
+		lumi._move(1.0 / 120.0)
+	assert_almost_eq(_heading(lumi), turned, 0.2, "the scoop stays aimed during braking")
+
+
+func test_stick_release_keeps_the_scoop_steady_during_slow_drift() -> void:
+	var w := _lumi(Stick.new())
+	var move: Dictionary = Economy.read_json("res://data/patch.json").move
+	w.motor.speed = Economy.base_stat("move_speed") * float(move.scoop_crawl)
+	w.motor.hv = Vector3.RIGHT * 0.24
+	for tick: int in 15:
+		w.step(DT)
+	assert_lt(rad_to_deg(w.motor.fwd.angle_to(Vector3.FORWARD)), 0.1)
 
 
 # Standing with the scoop running, turning the view by hand turns him with it; steadily, not in a snap.

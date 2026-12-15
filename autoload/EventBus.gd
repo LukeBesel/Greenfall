@@ -8,6 +8,7 @@ signal compartment_changed(fill: float, capacity: float)
 signal cube_made(cube_info: Dictionary)
 signal cube_cashed(value: BigNum, world_pos: Vector3)
 signal currency_changed(currency: String, amount: BigNum)
+signal crew_bale_bonus(paid: float)
 
 # World
 signal hex_cleaned(hex_id: int, world_pos: Vector3, bonus: BigNum)
@@ -22,6 +23,8 @@ signal milestone_reached(milestone_id: String)
 signal toast(text: String, kind: String)
 signal tutorial_changed(text: String)
 signal robot_built(robot_name: String)
+signal fabricator_order_paid(model: String, price: Dictionary)
+signal fabricator_order_refunded(model: String, price: Dictionary)
 signal part_found(part_type: int, rarity: int)
 
 # Feel

@@ -1,7 +1,6 @@
 extends GutTest
-## [extras] Radio unlocks and the music override, the nursery's retire rules and garden bonus,
-## album milestones, and Seed of the Week
-## (ISO weeks, same seed for everyone, twists, score, one paint chip per week, decor gating).
+## [extras] Radio unlocks and playback, retirement rules, garden bonuses, album
+## milestones and access to Keepsakes.
 
 var _cur: Dictionary
 var _flags: Dictionary
@@ -21,11 +20,6 @@ func before_each() -> void:
 	GameState.stats = {}
 	GameState.world = {}
 	GameState.districts = {0: GameState.world}
-	WeeklyChallenge.path_override = "user://test_weekly.save"
-	DirAccess.remove_absolute(WeeklyChallenge.path_override)
-	WeeklyChallenge.reset_cache()
-	WeeklyChallenge.now_override = -1.0
-	WeeklyChallenge.enabled_override = 1  # [v6screens] these tests cover the mode itself
 
 
 func after_each() -> void:
@@ -34,12 +28,6 @@ func after_each() -> void:
 	GameState.stats = _stats
 	GameState.world = _world
 	GameState.districts = _districts
-	WeeklyChallenge.active = false
-	WeeklyChallenge.enabled_override = -1
-	WeeklyChallenge.now_override = -1.0
-	DirAccess.remove_absolute(WeeklyChallenge.path_override)
-	WeeklyChallenge.path_override = ""
-	WeeklyChallenge.reset_cache()
 	Audio.stop_track()
 
 
@@ -125,103 +113,10 @@ func test_album_milestones() -> void:
 	assert_true(PhotoAlbum.dir().begins_with("user://"))
 
 
-# --- Seed of the Week -----------------------------------------------------------------------
+# --- Keepsakes ------------------------------------------------------------------------------
 
-func _unix(y: int, m: int, d: int) -> float:
-	return float(Time.get_unix_time_from_datetime_dict({"year": y, "month": m, "day": d, "hour": 12, "minute": 0, "second": 0}))
-
-
-func test_iso_weeks() -> void:
-	assert_eq(WeeklyChallenge.iso_week(_unix(2026, 11, 7)), Vector2i(2026, 45))
-	assert_eq(WeeklyChallenge.iso_week(_unix(2021, 1, 1)), Vector2i(2020, 53))
-	assert_eq(WeeklyChallenge.iso_week(_unix(2024, 12, 30)), Vector2i(2025, 1))
-	assert_eq(WeeklyChallenge.iso_week(_unix(2026, 1, 1)), Vector2i(2026, 1))
-	assert_eq(WeeklyChallenge.iso_week(_unix(2026, 11, 2)), WeeklyChallenge.iso_week(_unix(2026, 11, 8)), "Monday to Sunday is one week")
-
-
-func test_same_seed_and_twist_for_everyone() -> void:
-	WeeklyChallenge.now_override = _unix(2026, 11, 7)
-	var a: int = WeeklyChallenge.current_seed()
-	var tw: String = str(WeeklyChallenge.twist()["id"])
-	WeeklyChallenge.now_override = _unix(2026, 11, 3)
-	assert_eq(WeeklyChallenge.current_seed(), a)
-	assert_eq(str(WeeklyChallenge.twist()["id"]), tw)
-	assert_eq(WeeklyChallenge.seed_for("2026-W45"), a, "seeded by the week id alone")
-	WeeklyChallenge.now_override = _unix(2026, 11, 10)
-	assert_ne(WeeklyChallenge.current_seed(), a, "next week is a new seed")
-
-
-func test_twists_limit_robots_only_in_the_challenge() -> void:
-	var t: Dictionary = {"name": "Scoopies Only", "only": ["scoopie"]}
-	assert_eq(WeeklyChallenge.robot_block_for(t, "scoopie"), "")
-	assert_ne(WeeklyChallenge.robot_block_for(t, "haulbug"), "")
-	assert_ne(WeeklyChallenge.robot_block_for({"name": "Dry", "ban": ["drip"]}, "drip"), "")
-	WeeklyChallenge.active = false
-	assert_eq(WeeklyChallenge.robot_block("haulbug"), "", "the main game is never limited")
-
-
-func test_score_rewards_speed() -> void:
-	var slow: int = WeeklyChallenge.score(30, 5, 4000.0, 3500.0, true)
-	var fast: int = WeeklyChallenge.score(30, 5, 4000.0, 1200.0, true)
-	assert_gt(fast, slow)
-	assert_gt(WeeklyChallenge.score(30, 0, 0.0, 9999.0, true), 0)
-
-
-func test_one_chip_per_week_and_bests() -> void:
-	WeeklyChallenge.now_override = _unix(2026, 11, 7)
-	var r1: Dictionary = WeeklyChallenge.record_finish(2400.0, 4000)
-	assert_ne(str(r1["chip"]), "")
-	var r2: Dictionary = WeeklyChallenge.record_finish(1800.0, 3500)
-	assert_eq(str(r2["chip"]), "", "a second finish the same week gives no chip")
-	assert_true(bool(r2["new_time"]))
-	assert_false(bool(r2["new_score"]))
-	assert_almost_eq(float(r2["best_time"]), 1800.0, 0.01)
-	assert_eq(int(r2["best_score"]), 4000)
-	assert_eq(WeeklyChallenge.chip_count(), 1)
-
-
-func test_weekly_decor_needs_chips() -> void:
-	GameState.add_currency("cubes", BigNum.from_float(100000))
-	assert_ne(Decor.buy_block_reason("weekly_pennant"), "")
-	WeeklyChallenge.now_override = _unix(2026, 11, 7)
-	WeeklyChallenge.record_finish(2000.0, 3000)
-	assert_eq(Decor.buy_block_reason("weekly_pennant"), "")
-	assert_ne(Decor.buy_block_reason("weekly_arch"), "", "the arch needs three chips")
-	var arch: Node3D = DecorProps.build("weekly_arch")
-	assert_gt(arch.get_child_count(), 3)
-	arch.free()
-
-
-func test_challenge_hooks_cradle_mode_only_while_active() -> void:
-	var home_seed: int = CradleMode.world_seed()
-	WeeklyChallenge.active = true
-	assert_eq(CradleMode.world_seed(), WeeklyChallenge.current_seed())
-	assert_eq(CradleMode.modifiers(), WeeklyChallenge.twist_modifiers())
-	assert_eq(CradleMode.bank(), 0, "the challenge never banks Starseeds")
-	WeeklyChallenge.active = false
-	assert_eq(CradleMode.world_seed(), home_seed)
-
-
-# --- [v6screens] Seed of the Week is switched off on the round world -------------------------
-
-func test_weekly_is_off_in_the_shipped_data() -> void:
-	WeeklyChallenge.enabled_override = -1
-	assert_false(bool(WeeklyChallenge.cfg().get("enabled", true)), "data/weekly.json enabled must stay false until the mode works on the globe")
-	assert_false(WeeklyChallenge.enabled())
-
-
-func test_weekly_off_hides_every_way_in() -> void:
-	WeeklyChallenge.enabled_override = 0
-	assert_false(ExtrasPanel.tab_open("weekly"), "no Keepsakes tab")
-	assert_false("weekly" in ExtrasPanel.open_tabs())
+func test_empty_keepsakes_stays_out_of_pause_and_its_focus_chain() -> void:
 	assert_true(ExtrasPanel.open_tabs().is_empty(), "a fresh game has no Keepsakes tab at all")
-	assert_false(WeeklyChallenge.start(null), "start() refuses")
-	assert_false(WeeklyChallenge.active)
-	assert_false("weekly_pennant" in Decor.type_ids(), "no paint chip decorations in Garden Mode")
-	assert_false("weekly_arch" in Decor.type_ids())
-	for a: Dictionary in Achievements.shown_defs():
-		assert_ne(str((a.get("cond", {}) as Dictionary).get("key", "")), "weekly_chips", "no weekly achievement in the Codex")
-	assert_eq(Achievements.shown_defs().size(), Achievements.defs().size() - 2 - _closed_hidden())  # [v7play] minus those for planets not open yet
 	var pm := PauseMenu.new()
 	add_child_autofree(pm)
 	pm.open_menu()
@@ -235,16 +130,61 @@ func test_weekly_off_hides_every_way_in() -> void:
 	pm.close_menu()
 	var ep := ExtrasPanel.new()
 	add_child_autofree(ep)
-	ep.open_panel("weekly")
+	ep.open_panel()
 	assert_false(ep.is_open, "the panel does not open on an empty tab list")
 	assert_false(get_tree().paused)
 
 
-func test_weekly_on_brings_it_back() -> void:
-	WeeklyChallenge.enabled_override = 1
-	assert_true(ExtrasPanel.tab_open("weekly"))
-	assert_true("weekly_pennant" in Decor.type_ids())
-	assert_eq(Achievements.shown_defs().size(), Achievements.defs().size() - _closed_hidden())  # [v7play]
+func test_calendar_run_is_not_shipped_as_a_hidden_mode() -> void:
+	for path: String in ["data/weekly.json", "systems/extras/weekly.gd", "systems/extras/weekly_run.gd", "systems/extras/weekly_props.gd"]:
+		assert_false(FileAccess.file_exists("res://" + path), path)
+
+
+func test_retired_weekly_links_do_not_fall_back_to_an_available_tab() -> void:
+	YardBuilds.mark_built("radio")
+	var host := Node.new()
+	add_child_autofree(host)
+	var panel := ExtrasPanel.new()
+	panel.name = "ExtrasPanel"
+	panel.world = host
+	host.add_child(panel)
+	assert_has(ExtrasPanel.open_tabs(), "radio")
+	assert_false(ExtrasPanel.tab_open("weekly"))
+	assert_false("weekly" in ExtrasPanel.open_tabs())
+	assert_false(panel._tab_btns.has("weekly"))
+	assert_false(ExtrasPanel.TAB_NAMES.has("weekly"))
+
+	var slot: int = SaveManager.slot
+	var stats: Dictionary = GameState.stats.duplicate(true)
+	var flags: Dictionary = GameState.flags.duplicate(true)
+	var currencies: Dictionary = GameState.currencies.duplicate(true)
+	ExtrasPanel.open_for(host, "weekly")
+	assert_false(panel.is_open)
+	assert_false(panel._root.visible)
+	assert_false(get_tree().paused)
+	assert_eq(SaveManager.slot, slot)
+	assert_eq(GameState.stats, stats, "no Keepsakes visit or reward")
+	assert_eq(GameState.flags, flags)
+	assert_eq(GameState.currencies, currencies)
+
+	ExtrasPanel.open_for(host, "")
+	assert_true(panel.is_open, "Pause can still open the CD player")
+	assert_eq(panel.tab, "radio")
+	panel._set_tab("weekly")
+	assert_eq(panel.tab, "radio", "a stale button cannot replace the active tab")
+	panel.close_panel()
+
+
+func test_retired_weekly_progress_grants_no_decor_or_achievements() -> void:
+	GameState.stats["weekly_chips"] = 4.0
+	for id: String in ["weekly_pennant", "weekly_arch"]:
+		assert_false(id in Decor.type_ids())
+		assert_ne(Decor.buy_block_reason(id), "")
+	var earned: Array[String] = Achievements.check_all(100.0)
+	for id: String in ["extras_weekly_1", "extras_weekly_4"]:
+		assert_true(Achievements.def(id).is_empty())
+		assert_false(id in earned)
+	assert_eq(Achievements.shown_defs().size(), Achievements.defs().size() - _closed_hidden())
 
 
 ## [v7play] Achievements the Codex hides while the next planet is closed (data/homeward.json closed),

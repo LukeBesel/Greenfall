@@ -4,6 +4,7 @@ extends GutTest
 ## Heirlooms, slots), summaries, rename and delete, and per-profile Steam Cloud names.
 
 const SCRATCH: String = "user://test_profiles_scratch"
+const TITLE := preload("res://ui/main_menu.gd")
 
 var _keep: Array
 
@@ -11,7 +12,7 @@ var _keep: Array
 func before_each() -> void:
 	_keep = [SaveManager.dev_dir, SaveManager.profile_slot, SaveManager.slot, CradleMode.profile.duplicate(true), CradleMode.persist,
 		CradleMode.path_override, GameState.flags.duplicate(true), GameState.stats.duplicate(true), GameState.world, GameState.districts,
-		GameState.currencies.duplicate()]
+		GameState.currencies.duplicate(), Economy.planet.get("name", "Verdance"), GameState.reload_in_memory]
 	SaveManager.dev_dir = "profiles_test"
 	_wipe(SaveManager.root_dir())
 	CradleMode.path_override = ""
@@ -39,6 +40,8 @@ func after_each() -> void:
 	GameState.world = _keep[8]
 	GameState.districts = _keep[9]
 	GameState.currencies = _keep[10]
+	Economy.planet["name"] = _keep[11]
+	GameState.reload_in_memory = _keep[12]
 	SteamService.detach()
 
 
@@ -155,6 +158,253 @@ func test_delete_profile_erases_only_that_one() -> void:
 	SaveManager.set_profile(1)
 	assert_true(SaveManager.has_save(0))
 	assert_false(ProfileSlots.summary(1)["empty"])
+
+
+func test_ochre_and_verdance_keep_their_own_yards_on_an_immediate_round_trip() -> void:
+	var before := GameState.to_dict()
+	var old_hud := Homeward.hud_override
+	Homeward.hud_override = 0.0
+	Homeward.state()["drive"] = 5
+	Homeward.state()["pct"]["verdance"] = 0.15
+	CradleMode.apply_current()
+	GameState.flags["verdance_repair_route"] = true
+	GameState.flags["rocket_tier"] = 3
+	GameState.orbit = {"schema": 2, "planet_id": "verdance", "rocket_owned": true, "rocket_site": 4}
+	for i: int in [9, 7, 8, 2, 4]:
+		HubPlan.state(i)["woken"] = true
+	_save(SaveManager.slot_path(0), GameState.to_dict())
+	assert_eq(SystemMap.launch_blocker(null, 1), "")
+	assert_true(Homeward.travel_to_planet(1, null))
+	assert_true(OrbitSites.prepare_arrival())
+	assert_eq(Homeward.current_planet(), 1)
+	assert_eq(HubPlan.restored_main("ochre"), 1, "a new world starts with its own yard")
+	var kit := GameState.get_currency("cubes").to_float()
+	_save(SaveManager.slot_path(1), GameState.to_dict())
+	assert_false(Homeward.leave_ready(1))
+	assert_eq(SystemMap.launch_blocker(null, 0), "")
+	assert_true(Homeward.travel_to_planet(0, null))
+	assert_true(OrbitSites.prepare_arrival())
+	assert_eq(Homeward.current_planet(), 0)
+	assert_eq(HubPlan.restored_main("verdance"), 6)
+	assert_eq(GameState.orbit["rocket_site"], 0)
+	assert_eq(SystemMap.launch_blocker(null, 1), "")
+	assert_true(Homeward.travel_to_planet(1, null))
+	assert_true(OrbitSites.prepare_arrival())
+	assert_eq(CradleMode.worlds().size(), 2, "both destinations reuse their original slots")
+	assert_eq(GameState.get_currency("cubes").to_float(), kit, "the return grants no second landing kit")
+	GameState.from_dict(before)
+	Homeward.hud_override = old_hud
+	Research.reload()
+
+
+func test_unreadable_destination_cannot_steal_the_departure_slot() -> void:
+	Homeward.make_planet_world(1)
+	CradleMode.profile["current"] = 1
+	CradleMode.apply_current()
+	# An interrupted write exists but cannot be loaded as a world.
+	_save(SaveManager.slot_path(0) + ".tmp", {})
+	assert_true(SaveManager.has_save(0))
+	assert_false(Homeward.travel_to_planet(0, null))
+	assert_eq(CradleMode.current_index(), 1)
+	assert_eq(SaveManager.slot, 1)
+	assert_eq(Economy.planet["name"], "Ochre")
+	assert_eq(int(SaveManager.read_save(CradleMode.profile_path())["current"]), 1)
+	assert_false(GameState.flags.has("arrived_from_rocket"))
+	assert_false(GameState.stats.has("planet_flights"))
+
+
+func test_interrupted_first_landing_continues_from_latest_saved_planet() -> void:
+	Homeward.make_planet_world(1)
+	Homeward.make_planet_world(2)
+	CradleMode.profile["current"] = 2
+	CradleMode.profile["starseeds"] = 17.0
+	assert_true(CradleMode.save_profile())
+	_save(SaveManager.slot_path(0), {"saved_unix": 10.0})
+	_save(SaveManager.slot_path(1), {"saved_unix": 20.0, "orbit": {"planet_id": "ochre", "rocket_owned": true}})
+	_save(SaveManager.profile_dir(2).path_join("slot_0.save"), {"saved_unix": 99.0})
+	CradleMode.reload_for_profile()
+	assert_false(SaveManager.has_save(), "Tidewell never reached its first save")
+	var saved := CradleMode.read_continue_save()
+	assert_eq(saved.get("orbit", {}), {"planet_id": "ochre", "rocket_owned": true})
+	assert_eq(CradleMode.current_index(), 1)
+	assert_eq(SaveManager.slot, 1)
+	assert_eq(CradleMode.worlds().size(), 3)
+	assert_eq(CradleMode.starseeds(), 17.0)
+	assert_eq(int(SaveManager.read_save(CradleMode.profile_path())["current"]), 2, "the title did not rewrite the profile")
+	assert_true(SaveManager.has_save(0) and SaveManager.has_save(1))
+
+
+func test_a_temporary_checkpoint_counts_as_played_and_current_slot_has_priority() -> void:
+	Homeward.make_planet_world(1)
+	CradleMode.profile["current"] = 1
+	CradleMode.apply_current()
+	assert_true(CradleMode.read_continue_save().is_empty())
+	assert_false(TITLE._played(1))
+	_save(SaveManager.slot_path(0) + ".tmp", {"saved_unix": 20.0})
+	assert_true(TITLE._played(1), "a crash during the rename never frees this profile for New profile")
+	assert_eq(float(CradleMode.read_continue_save()["saved_unix"]), 20.0)
+	assert_eq(SaveManager.slot, 0)
+	_save(SaveManager.slot_path(1), {"saved_unix": 10.0})
+	CradleMode.profile["current"] = 1
+	CradleMode.apply_current()
+	assert_eq(float(CradleMode.read_continue_save()["saved_unix"]), 10.0, "a valid selected planet always wins")
+	assert_eq(SaveManager.slot, 1)
+
+
+func test_retrying_an_unsaved_planet_from_the_picker_brings_the_ship() -> void:
+	var before := GameState.to_dict()
+	Homeward.make_planet_world(1)
+	CradleMode.apply_current()
+	_save(SaveManager.slot_path(0), {"flags": {"achievements": {"first": true}}})
+	assert_true(CradleMode.select_world(1))
+	assert_true(GameState.reload_in_memory)
+	assert_true(bool(GameState.flags.get("arrived_from_rocket", false)))
+	assert_eq(int(GameState.flags.get("home_arrived_planet", -1)), 1)
+	assert_false(GameState.flags.has("home_first_orbit"), "an unsaved chart entry is not an earned departure")
+	assert_eq(GameState.flags.get("achievements", {}), {"first": true})
+	assert_true(SaveManager.has_save(0))
+	GameState.from_dict(before)
+
+
+func test_interrupted_first_orbit_keeps_its_mark_until_the_ochre_checkpoint() -> void:
+	var before := GameState.to_dict()
+	GameState.orbit = {}
+	CradleMode.apply_current()
+	Homeward.state()["drive"] = 5
+	Homeward.state()["pct"]["verdance"] = Homeward.leave_pct(0)
+	for entry: Dictionary in HubPlan.entries("verdance"):
+		HubPlan.state(int(entry["site"]))["woken"] = true
+	assert_true(SaveManager.save_game(false))
+	assert_true(Homeward.travel_to_planet(1, null))
+	assert_true(Homeward.beat_done(Homeward.ORBIT_LOG))
+	assert_true(LoadingScreen.opening_flight("ochre", "Ochre", GameState.flags))
+	var kit: Array = GameState.flags.get("late_start_robots", []).duplicate()
+	var parts := GameState.get_currency("parts").to_float()
+	# Close under the loader, then retry from the saved pad or directly
+	# from the title's world picker. Neither retry can duplicate the kit.
+	for picker: bool in [false, true]:
+		CradleMode.reload_for_profile()
+		assert_false(CradleMode.read_continue_save().is_empty())
+		assert_eq(SaveManager.slot, 0)
+		assert_true(SaveManager.load_game())
+		assert_true(CradleMode.select_world(1) if picker else Homeward.travel_to_planet(1, null))
+		assert_false(SaveManager.has_save())
+		var destination := LoadingScreen.flight_name("res://scenes/slice.tscn", "ochre", GameState.flags.get("arrived_from_rocket", false))
+		assert_true(LoadingScreen.opening_flight("ochre", destination, GameState.flags), "show the mark when retrying via %s" % ("picker" if picker else "rocket"))
+		assert_eq(GameState.flags.get("late_start_robots", []), kit)
+		assert_eq(GameState.get_currency("parts").to_float(), parts)
+		assert_eq(Homeward.state()["beats"].count(Homeward.ORBIT_LOG), 1)
+	# Even an immediate return before WREN's welcome has a real destination save.
+	for flag: String in ["arrived_from_rocket", "home_arrived_planet", "home_first_orbit"]:
+		GameState.flags.erase(flag)
+	assert_true(SaveManager.save_game(false))
+	assert_true(Homeward.travel_to_planet(0, null))
+	assert_false(GameState.flags.has("home_first_orbit"))
+	assert_true(Homeward.travel_to_planet(1, null))
+	assert_false(GameState.flags.has("home_first_orbit"))
+	GameState.from_dict(before)
+
+
+func test_a_legacy_ochre_welcome_cannot_repeat_first_orbit_on_a_missing_slot() -> void:
+	var before := GameState.to_dict()
+	Homeward.make_planet_world(1)
+	Homeward.mark_beat(Homeward.ORBIT_LOG)
+	Homeward.mark_beat("ochre_arrive")
+	CradleMode.apply_current()
+	assert_true(CradleMode.select_world(1))
+	assert_false(GameState.flags.has("home_first_orbit"))
+	GameState.from_dict(before)
+
+
+func test_continue_and_profile_cards_preview_valid_world_copies_without_rewriting_them() -> void:
+	CradleMode.apply_current()
+	var path := SaveManager.slot_path()
+	_save(path, {"version": 1, "stats": {"time_played": 12.0}})
+	_save(path, {"currencies": []})
+	_save(path + ".tmp", {"stats": {"time_played": 25.0}})
+	assert_eq(CradleMode.read_continue_save()["stats"]["time_played"], 25.0)
+	assert_eq(ProfileSlots.summary(1)["time_s"], 25.0)
+	_save(path + ".tmp", {"flags": "bad"})
+	var sibling := SaveManager.profile_dir(2).path_join("slot_0.save")
+	_save(sibling, {"saved_unix": 99.0})
+	var legacy := SaveManager.root_dir().path_join("slot_0.save")
+	_save(legacy, {"saved_unix": 100.0})
+	var hashes := {}
+	for file: String in [path, path + ".tmp", path + SaveManager.BACKUP_EXT, sibling, legacy]:
+		hashes[file] = FileAccess.get_sha256(file)
+	var old := CradleMode.read_continue_save()
+	assert_eq(int(old["version"]), 1)
+	assert_eq(ProfileSlots.summary(1)["time_s"], 12.0)
+	assert_eq(ProfileSlots.summary(2)["saved_unix"], 99.0)
+	assert_eq(int(SaveManager.migrate(old)["version"]), GameState.SAVE_VERSION)
+	for file: String in hashes:
+		assert_eq(FileAccess.get_sha256(file), hashes[file])
+	assert_false(FileAccess.file_exists(path + SaveManager.BROKEN_EXT))
+
+
+func test_inactive_card_skips_retired_slot_but_keeps_a_real_ninth_world() -> void:
+	var dir := SaveManager.profile_dir(2)
+	var path := ProfileSlots.profile_file(2)
+	var raw := {"current": 2, "name": "Mira", "worlds": [
+		{"index": 0, "slot": 0, "name": "Verdance", "stats": {"time_played": 18.0}},
+		{"index": 1, "slot": 9, "name": "Retired", "stats": {"time_played": 800.0}},
+		{"index": 9, "slot": 12, "name": "Quinaris", "stats": {"time_played": 82.0}}]}
+	_save(path, raw)
+	_save(dir.path_join("slot_0.save"), {"stats": {"time_played": 8.0}})
+	_save(dir.path_join("slot_9.save"), {"stats": {"time_played": 900.0}, "parts": [{}, {}]})
+	_save(dir.path_join("slot_12.save"), {"stats": {"time_played": 7.0}, "parts": [{}]})
+	var card := ProfileSlots.summary(2)
+	assert_eq(card.worlds, 2)
+	assert_eq(card.world, "Quinaris")
+	assert_eq(card.time_s, 25.0)
+	assert_eq(card.parts, 1.0)
+	raw.current = 1
+	_save(path, raw)
+	var original := FileAccess.get_sha256(path)
+	card = ProfileSlots.summary(2)
+	assert_eq(card.name, "Mira")
+	assert_eq(card.world, "Verdance")
+	assert_eq(card.time_s, 90.0)
+	assert_eq(card.parts, 0.0)
+	assert_eq(FileAccess.get_sha256(path), original)
+	assert_eq(SaveManager.profile_slot, 1)
+
+
+func test_invalid_selected_world_falls_back_to_another_planets_valid_backup() -> void:
+	Homeward.make_planet_world(1)
+	CradleMode.profile["current"] = 1
+	CradleMode.apply_current()
+	assert_true(CradleMode.save_profile())
+	var profile_hash := FileAccess.get_sha256(CradleMode.profile_path())
+	_save(SaveManager.slot_path(1), {"stats": "bad"})
+	_save(SaveManager.slot_path(0), {"saved_unix": 10.0})
+	_save(SaveManager.slot_path(0), {"orbit": []})
+	_save(SaveManager.profile_dir(2).path_join("slot_0.save"), {"saved_unix": 99.0})
+	assert_eq(CradleMode.read_continue_save()["saved_unix"], 10.0)
+	assert_eq(SaveManager.slot, 0)
+	assert_false(CradleMode.select_world(1))
+	assert_eq(CradleMode.current_index(), 0)
+	assert_eq(FileAccess.get_sha256(CradleMode.profile_path()), profile_hash)
+	assert_false(CradleMode.profile.has("locker"))
+
+
+func test_damaged_only_slot_cannot_start_over_via_the_profile_picker() -> void:
+	CradleMode.apply_current()
+	var path := SaveManager.slot_path()
+	_save(path, {"flags": "bad"})
+	_save(SaveManager.profile_dir(2).path_join("slot_0.save.bak"), {"saved_unix": 99.0})
+	assert_true(CradleMode.read_continue_save().is_empty())
+	assert_false(ProfileSlots.summary(1)["empty"])
+	assert_true(ProfileSlots.summary(2)["empty"], "a backup alone is an erased slot")
+	var picker := ProfilePicker.new()
+	add_child_autofree(picker)
+	watch_signals(picker)
+	picker._continue(1)
+	assert_signal_not_emitted(picker, "go")
+	assert_true(picker.visible)
+	assert_eq(picker._subtitle.text, ProfilePicker.summary_text(ProfileSlots.summary(1))[0])
+	assert_eq(SaveManager.read_dict(path), {"flags": "bad"})
+	assert_false(FileAccess.file_exists(CradleMode.profile_path()))
 
 
 # --- Summaries, names -----------------------------------------------------------------------

@@ -397,13 +397,17 @@ func _rack(c: BaseCharacter, pr: Rect2, nr: Rect2) -> void:
 		c.solid(Vector3(vp.x, 0, vp.y), Vector3(1.6, 1.2, 0.8), yaw)
 
 
-## Weeds through the concrete (kerbs, rails, bases): dry while broken, green once restored.
+## Keep the same roots along the tanks and kerbs as crews cut the grass.
+func _grass_mesh(state: String) -> ArrayMesh:
+	return KitMesh.grass_tuft(11, 0.16 if state == "restored" else 0.42)
+
+
 func _weeds(c: BaseCharacter, pts: Array[Vector2]) -> void:
 	if pts.is_empty():
 		return
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
-	mm.mesh = KitMesh.grass_tuft(11, 0.42)
+	mm.mesh = _grass_mesh(c.state)
 	mm.instance_count = pts.size()
 	var r := RandomNumberGenerator.new()
 	r.seed = c.hub_index * 31 + pts.size()
@@ -421,12 +425,14 @@ func _weeds(c: BaseCharacter, pts: Array[Vector2]) -> void:
 func set_state(_c: BaseCharacter, state: String, level: int) -> void:
 	var powered: bool = level >= 2 and state != "broken"
 	if is_instance_valid(_tufts):
+		_tufts.multimesh.mesh = _grass_mesh(state)
 		_tufts.material_override = KitMat.foliage(state)
 	for mi: MeshInstance3D in _meshes:
 		if is_instance_valid(mi):
 			KitMat.apply(mi, state, powered, PAL)
 	if is_instance_valid(_slab):
-		_slab.set_surface_override_material(0, KitMat.concrete(state, Color(0.33, 0.335, 0.33)))
+		var tint := Color(0.53, 0.52, 0.48) if state == "restored" else Color(0.33, 0.335, 0.33)
+		_slab.set_surface_override_material(0, KitMat.concrete(state, tint))
 	for n: Node3D in _broken_only:
 		if is_instance_valid(n):
 			n.visible = state == "broken"

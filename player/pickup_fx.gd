@@ -9,10 +9,14 @@ extends Node3D
 ## Big pieces start slower and roll less. Before a take, one thin ring (and a small bead over it,
 ## seen over Lumi's head) marks the piece the next pulse will take.
 ## Everything is drawn from a fixed pool of flyer meshes plus ONE ImmediateMesh (the light, the ring,
-## the pop in a single additive draw), so a pickup allocates no nodes. Colours: FxPalette (the
-## beam is Lumi's cyan, docs/ART_DIRECTION.md section 4; it is thin and soft, one per piece).
+## light flecks and chest pop in a single additive draw). A pickup allocates no nodes. Colours: FxPalette (the
+## beam uses Lumi’s current finish, docs/ART_DIRECTION.md section 4).
 
 const POOL: int = 12
+# At 21 pulses per second with five locks, over forty pieces can be
+# airborne. Overflow follows the same path as a tiny fleck in the shared
+# batch. Never steal a flying mesh just as it leaves the ground.
+const FLECKS := 52
 const POP_TIME: float = 0.14
 
 var model: PatchModel
@@ -78,6 +82,8 @@ func _ready() -> void:
 		s.flyer.material_overlay = s.mat
 		add_child(s.flyer)
 		_slots.append(s)
+	for i: int in FLECKS:
+		_slots.append(Slot.new())
 	var trail := CleanTrail.new()  # [fx] the ground turns clean where junk was taken (globe only)
 	trail.name = "CleanTrail"
 	trail.patch = get_parent() as Node3D
@@ -90,7 +96,7 @@ func _ready() -> void:
 	_im_node.material_override = m
 	_im_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	# The batch spans the whole scene around Patch; never let it be frustum-culled.
-	_im_node.custom_aabb = AABB(Vector3(-1e4, -1e3, -1e4), Vector3(2e4, 2e3, 2e4))
+	_im_node.custom_aabb = AABB(-Vector3.ONE * 1e4, Vector3.ONE * 2e4)
 	add_child(_im_node)
 
 
@@ -111,6 +117,9 @@ func launch(mesh: Mesh, xf: Transform3D, dur: float, big: bool, tint: Color) -> 
 	s.tint = tint
 	s.popped = false
 	s.streamed = false
+	if not s.flyer:
+		s.radius = 0.08
+		return
 	s.phase = _rng.randf() * TAU
 	s.spin = Vector3(_rng.randf_range(-0.3, 0.3), _rng.randf_range(-0.4, 0.4), _rng.randf_range(-0.3, 0.3))  # a little of its own on top of the roll
 	var sc: Vector3 = xf.basis.get_scale()
@@ -128,20 +137,32 @@ func launch(mesh: Mesh, xf: Transform3D, dur: float, big: bool, tint: Color) -> 
 
 
 func _free_slot() -> Slot:
-	var oldest: Slot = _slots[0]
-	for s: Slot in _slots:
+	var oldest := _slots[POOL]
+	var landed: Slot
+	for i in POOL:
+		var s := _slots[i]
 		if not s.active:
+			return s
+		if s.popped and (not landed or s.seq < landed.seq):
+			landed = s
+	if landed:
+		return landed
+	for i in range(POOL, _slots.size()):
+		var s := _slots[i]
+		if not s.active or s.popped:
 			return s
 		if s.seq < oldest.seq:
 			oldest = s
-	_finish(oldest)
+	# A dense cluster can exceed even the small highlights. Keep the
+	# solid pieces intact and let the oldest fleck give way.
 	return oldest
 
 
 func _finish(s: Slot) -> void:
 	s.active = false
-	s.flyer.visible = false
-	s.flyer.mesh = null
+	if s.flyer:
+		s.flyer.visible = false
+		s.flyer.mesh = null
 
 
 func active_count() -> int:
@@ -174,11 +195,13 @@ func _process(delta: float) -> void:
 			continue
 		any = true
 		s.t += delta
-		if s.t >= s.dur + POP_TIME:
+		# Even a slow frame that crosses the final 3% should reach the
+		# hopper before this fleck retires or the next take reuses it.
+		if (s.popped and not s.flyer) or s.t >= s.dur + POP_TIME:
 			_finish(s)
 			continue
 		_animate(s, delta)
-		if s.t < s.dur * 0.62 and (newest == null or s.seq > newest.seq):
+		if s.flyer and s.t < s.dur * 0.62 and (newest == null or s.seq > newest.seq):
 			newest = s
 	if model and (newest or _beam_on):
 		@warning_ignore("incompatible_ternary")
@@ -214,7 +237,7 @@ func _process(delta: float) -> void:
 		_sprite(top, 0.07, Color(_glow(), 0.8 * _aim_a))
 	for s: Slot in _slots:
 		if s.active:
-			_draw_slot(s)
+			_draw_slot(s, s == newest)
 	if _verts == 0:
 		# A surface needs at least one triangle; emit an invisible one.
 		_sprite(_cam_pos + Vector3(0, -1000, 0), 0.0, Color(0, 0, 0, 0))
@@ -239,6 +262,9 @@ func _animate(s: Slot, _delta: float) -> void:
 	var arc_h: float = 0.12 + minf(s.radius, 0.4) * 0.5
 	var mid: Vector3 = from.lerp(chest, 0.45) + up_dir * (maxf(0.0, (chest - from).dot(up_dir)) * 0.5 + arc_h)
 	s.pos = from.lerp(mid, e).lerp(mid.lerp(chest, e), e)
+	if not s.flyer:
+		s.popped = u >= 0.97
+		return
 	s.burst_pos = s.pos
 	# It rolls toward Lumi as it comes (about the axis across its way), big pieces less.
 	var axis: Vector3 = up_dir.cross(toward)
@@ -267,16 +293,29 @@ func _glow() -> Color:
 	return FxPalette.work_of(model)
 
 
-func _draw_slot(s: Slot) -> void:
+func _draw_slot(s: Slot, primary: bool) -> void:
 	var u: float = s.t / s.dur
+	if not s.flyer:
+		# No extra tractor beams or flashes on the hopper. Each fleck
+		# picks up the light as it moves, fading near the hopper.
+		var a := smoothstep(0.0, 0.22, u) * (1.0 - smoothstep(0.79, 1.04, u))
+		if a > 0.01:
+			var shade := s.tint.lerp(_glow(), u * 0.65)
+			_sprite(s.pos, 0.07 - 0.032 * u, Color(shade, 0.54 * a))
+		return
 	var glow: Color = _glow()
 	# The work light: one soft beam from the open claw to the piece while it comes loose and starts
 	# up; gone before the piece reaches the chest.
 	var las: float = smoothstep(0.0, 0.08, u) * (1.0 - smoothstep(0.45, 0.7, u))
 	if las > 0.01 and model:
 		var claw: Vector3 = model.claw_point()
-		_ribbon(claw, s.pos, 0.05 + minf(s.radius, 0.3) * 0.12, Color(glow, 0.16 * las))
-		_ribbon(claw, s.pos, 0.012, Color(glow, 0.45 * las))
+		# Only the piece Lumi is reaching for gets a travelling glint.
+		# The extra pickups in one sweep stay dimmer.
+		var trace := -1.0 if Settings.reduced_motion or not primary else lerpf(1.1, -0.1, smoothstep(0.03, 0.62, u))
+		var light := (0.95 if primary else 0.33) * las
+		_ribbon(claw, s.pos, 0.075 + minf(s.radius, 0.3) * 0.13, Color(glow, light), trace)
+		if primary:
+			_sprite(claw, 0.095, Color(glow, 0.55 * las))
 	# One soft pop of light on the chest panel as it lands.
 	if s.popped and model:
 		var pu: float = clampf((s.t - s.dur * 0.97) / POP_TIME, 0.0, 1.0)
@@ -293,21 +332,16 @@ func _v(p: Vector3, uv: Vector2, mode: float, ang: float, c: Color) -> void:
 	_verts += 1
 
 
-func _quad(a: Vector3, b: Vector3, c: Vector3, d: Vector3, col: Color, mode: float, ang: float, uv_x: bool) -> void:
-	# a-b-c-d counter-clockwise; ribbons pin UV.x at 0.5 so only the cross profile shows.
-	var ua := Vector2(0.5, 0.0) if uv_x else Vector2(0, 0)
-	var ub := Vector2(0.5, 0.0) if uv_x else Vector2(1, 0)
-	var uc := Vector2(0.5, 1.0) if uv_x else Vector2(1, 1)
-	var ud := Vector2(0.5, 1.0) if uv_x else Vector2(0, 1)
-	_v(a, ua, mode, ang, col)
-	_v(b, ub, mode, ang, col)
-	_v(c, uc, mode, ang, col)
-	_v(a, ua, mode, ang, col)
-	_v(c, uc, mode, ang, col)
-	_v(d, ud, mode, ang, col)
+func _quad(a: Vector3, b: Vector3, c: Vector3, d: Vector3, col: Color, mode: float, ang: float) -> void:
+	_v(a, Vector2.ZERO, mode, ang, col)
+	_v(b, Vector2.RIGHT, mode, ang, col)
+	_v(c, Vector2.ONE, mode, ang, col)
+	_v(a, Vector2.ZERO, mode, ang, col)
+	_v(c, Vector2.ONE, mode, ang, col)
+	_v(d, Vector2.DOWN, mode, ang, col)
 
 
-func _ribbon(a: Vector3, b: Vector3, w: float, col: Color) -> void:
+func _ribbon(a: Vector3, b: Vector3, w: float, col: Color, trace: float) -> void:
 	var dir: Vector3 = b - a
 	if dir.length_squared() < 1e-6:
 		return
@@ -315,21 +349,19 @@ func _ribbon(a: Vector3, b: Vector3, w: float, col: Color) -> void:
 	if side.length_squared() < 1e-8:
 		return
 	side = side.normalized() * w
-	# Extend the ends by half a width so joints between arc segments overlap.
-	var ext: Vector3 = dir.normalized() * w * 0.5
-	_quad(a - ext - side, b + ext - side, b + ext + side, a - ext + side, col, 0.0, 0.0, true)
+	_quad(a - side, b - side, b + side, a + side, col, 2.0, trace)
 
 
 func _sprite(c: Vector3, size: float, col: Color) -> void:
 	var r: Vector3 = _cam_right * size
 	var u: Vector3 = _cam_up * size
-	_quad(c - r - u, c + r - u, c + r + u, c - r + u, col, 0.0, 0.0, false)
+	_quad(c - r - u, c + r - u, c + r + u, c - r + u, col, 0.0, 0.0)
 
 
 func _flat(c: Vector3, size: float, col: Color, ang: float) -> void:
 	var x: Vector3 = up_dir.cross(Vector3.FORWARD if absf(up_dir.z) < 0.9 else Vector3.RIGHT).normalized() * size  # [v6feel] on the local ground
 	var z: Vector3 = x.cross(up_dir)
-	_quad(c - x - z, c + x - z, c + x + z, c - x + z, col, 1.0, ang, false)
+	_quad(c - x - z, c + x - z, c + x + z, c - x + z, col, 1.0, ang)
 
 
 func _notification(what: int) -> void:

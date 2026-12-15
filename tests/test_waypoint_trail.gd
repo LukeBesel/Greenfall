@@ -1,22 +1,130 @@
 extends GutTest
-## The guide's trail arrows with Lumi standing right on the beam's spot (the walk at a far base's
-## landmark, where the open spot is the landmark itself): the way along the ground is zero there,
-## and every frame logged "The target vector can't be zero. at: looking_at" (story/waypoint.gd
-## _update_trail).
+## Regression for the former ground trail. One badge or one edge cue, never both.
 
 
-func test_no_error_with_lumi_on_the_target() -> void:
-	var lumi := Patch.new()
-	add_child_autofree(lumi)
-	lumi.global_position = Vector3(3.0, 0.0, -2.0)
+func test_guide_clears_the_tool_dock_radio_and_mission_card() -> void:
+	var frame := Rect2(0, 0, 1280, 720).grow(-Waypoint.EDGE_INSET)
+	var panels: Array[Rect2] = [Rect2(360, 552, 560, 150), Rect2(24, 624, 430, 72),
+			Rect2(956, 24, 300, 138), Rect2()]
+	var cue := Waypoint.Badge.clear_position(Vector2(640, 686), frame, panels)
+	assert_eq(cue.y, frame.end.y, "the rear cue stays on the bottom edge")
+	var left := Waypoint.Badge.clear_position(Vector2(150, 686), frame, panels)
+	assert_lt(left.x, frame.get_center().x, "WREN keeps a left-hand cue on the left")
+	for at: Vector2 in [cue, Vector2(150, 686), Vector2(1100, 100), Vector2(1246, 50)]:
+		var p := Waypoint.Badge.clear_position(at, frame, panels)
+		assert_eq(p, p.clamp(frame.position, frame.end))
+		for panel: Rect2 in panels:
+			assert_false(panel.grow(Waypoint.EDGE_INSET).has_point(p))
+	var bench := Vector2(815, 190)
+	assert_eq(Waypoint.Badge.clear_position(bench, frame, panels), bench)
+
+
+func test_the_badge_tracks_the_target_and_yields_to_the_edge_cue() -> void:
 	var w := Waypoint.new()
-	w.world = Node.new()
 	add_child_autofree(w)
-	add_child_autofree(w.world)
-	w._update_trail(lumi, lumi.global_position)  # straight under / on Lumi
-	w._update_trail(lumi, lumi.global_position + Vector3.UP * 4.0)  # straight above him
-	assert_engine_error_count(0, "no looking_at error with nothing to point along")
-	var mm: MultiMesh = w._trail.multimesh
-	for i: int in mm.instance_count:
-		var b: Basis = mm.get_instance_transform(i).basis
-		assert_true(b.x.is_finite() and b.y.is_finite() and b.z.is_finite(), "arrow %d has a usable basis" % i)
+	var cam := Camera3D.new()
+	add_child_autofree(cam)
+	w._badge.track(cam, Vector3(0, 0, -10), true, 1.0)
+	assert_true(w._badge.visible)
+	assert_true(w._badge._bench)
+	assert_false(w.arrow.visible)
+	assert_eq(w._badge.position, cam.unproject_position(Vector3(0, 0, -10)))
+	w._badge.track(cam, Vector3(0, 0, 10), false, 1.0)
+	assert_false(w._badge.visible)
+	assert_true(w.arrow.visible)
+	assert_true(w.arrow.position.is_finite())
+	w._badge.clear()
+	assert_false(w.arrow.visible)
+	assert_false(w._badge.visible)
+
+
+func test_the_badge_handles_a_target_at_camera_origin() -> void:
+	var w := Waypoint.new()
+	add_child_autofree(w)
+	var cam := Camera3D.new()
+	add_child_autofree(cam)
+	w._badge.track(cam, cam.global_position, false, 1.0)
+	assert_engine_error_count(0)
+	assert_true(w.arrow.position.is_finite())
+	w._badge.track(null, Vector3.ZERO, false, 1.0)
+	assert_false(w.arrow.visible)
+	assert_false(w._badge.visible)
+
+
+class BenchWorld extends Node:
+	func bench_pos() -> Vector3:
+		return Vector3(10, 0, 0)
+
+
+func test_the_bench_glyph_stays_on_the_machine_when_the_walk_point_is_offset() -> void:
+	var w := Waypoint.new()
+	var yard := BenchWorld.new()
+	add_child_autofree(yard)
+	add_child_autofree(w)
+	w.world = yard
+	w._raw = yard.bench_pos()
+	w._target = Vector3(10, 0, 2)
+	w._settle(0.016)
+	assert_eq(w._bench_anchor, yard.bench_pos())
+	assert_eq(w._shown, w._target)
+	w._alpha = 1.0
+	w.set_target(null)
+	w._settle(0.016)
+	assert_eq(w._bench_anchor, yard.bench_pos(), "a short dropout keeps the same icon")
+	w._alpha = 0.0
+	w._settle(1.0)
+	assert_null(w._bench_anchor)
+
+
+class Arrival extends Node3D:
+	var patch: Patch
+	var hud: HUD
+
+
+func test_the_renewal_title_has_no_prompt_or_arrow_to_the_next_job() -> void:
+	var yard := Arrival.new()
+	add_child_autofree(yard)
+	yard.patch = Patch.new()
+	yard.add_child(yard.patch)
+	yard.patch.set_physics_process(false)
+	yard.hud = HUD.new()
+	yard.add_child(yard.hud)
+	var cam := Camera3D.new()
+	yard.add_child(cam)
+	cam.current = true
+	var w := Waypoint.new()
+	w.world = yard
+	yard.add_child(w)
+	var goal := Vector3(0.0, 0.0, 15.0)
+	w.set_target(goal)
+	w._process(1.0)
+	assert_true(w.arrow.visible)
+	var audit: ClarityLog = autofree(ClarityLog.new(yard))
+	assert_false(audit._guide_off())
+	yard.hud.hold_corner(4.0, true, true)
+	assert_true(audit._guide_off())
+	yard.hud._process(0.4)
+	w._process(0.4)
+	assert_eq(yard.hud._top_left.modulate.a, 0.0)
+	assert_false(yard.hud._prompt_mc.visible)
+	assert_false(w.arrow.visible)
+	assert_eq(w._target, goal)
+	var next := Vector3(0.0, 1.0, -12.0)
+	w.set_target(next)
+	w._process(0.4)
+	assert_false(w.visible)
+	yard.hud._process(4.0)
+	w._process(1.0)
+	assert_false(yard.hud.all_held())
+	assert_false(audit._guide_off())
+	assert_eq(yard.hud._top_left.modulate.a, 1.0)
+	assert_true(yard.hud._prompt_mc.visible)
+	assert_true(w._badge.visible)
+	assert_false(w.arrow.visible)
+	yard.hud.hold_corner(4.0, true)
+	assert_true(audit._guide_off())
+	yard.hud._process(0.4)
+	assert_eq(yard.hud._top_left.modulate.a, 1.0, "the wallet stays visible on a normal landing")
+	yard.hud.hold_corner(0.0)
+	yard.hud._process(0.016)
+	assert_true(yard.hud._prompt_mc.visible, "fast launch releases the title early")

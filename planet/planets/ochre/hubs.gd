@@ -188,6 +188,10 @@ static func truck_stop(site: Node3D, stage: int, _restore: float, rng: RandomNum
 ## The first pit's wall behind the yard: three stepped benches rising in an arc from north-west to
 ## north-east, 36-46 m out, sand banked at each foot, tailings on the steps.
 static func bench_wall(site: Node3D, _b: KitMesh.Builder, stage: int, rng: RandomNumberGenerator) -> void:
+	# Repair brings back the truck's front wheel and opens the survey
+	# beyond the pit. Until then keep the normal path to the bench.
+	if stage >= 2:
+		site.set_meta("quarry_rim", 49.0)
 	var rock: Material = rock_mat()
 	var bt := OchreProps.Batch.new()
 	for tier: int in 3:

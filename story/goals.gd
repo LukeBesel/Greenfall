@@ -16,6 +16,9 @@ var chain: Array = []
 var visible_count: int = 3
 var _done: Dictionary = {}
 var _tick: float = 0.0
+var _return_pending := false
+var _route_start := -1
+var _route_end := ""
 ## [v1guide] One goal timeline (owner 2026-11-08): when the story Objectives drive the chain they
 ## show one goal at a time on the objective card and complete it themselves; Goals never ticks on
 ## its own then (no goal finishing in the background while a story step is up).
@@ -41,6 +44,51 @@ func load_chain() -> void:
 	_done.clear()
 	for id: Variant in GameState.flags.get("goals_done", []):
 		_done[str(id)] = true
+	_route_start = -1
+	_route_end = ""
+	if PlanetSteps.planet() == "verdance":
+		for i: int in chain.size():
+			match chain[i].id:
+				"base_4":
+					_route_start = i
+				"hub_wake_6", "home_drive_5", "home_land_1":
+					_route_end = chain[i].id
+	_return_pending = Homeward.current_planet() == 0 and not OnePlanet.on() \
+		and Homeward.drive() >= 5 and Homeward.world_of(1) >= 0
+
+
+## A short job after the first round trip and each newly opened stretch
+## of land. The flight itself stays available. A pending job keeps its
+## original finish line across Continue and another trip away.
+func _offer_return_goal(share: float) -> void:
+	var limit := roundi(Homeward.cap_for(0) * 100.0)
+	var id := "verdance_return_%d" % limit
+	var prior: Dictionary = GameState.flags.get("verdance_return_job", {})
+	var target := int(prior.get("target", 0))
+	var previous := str(prior.get("id", ""))
+	# The fuel meters and drive only retire new offers. Restore a job
+	# accepted before flying away so the normal goal pass can pay it.
+	if previous.begins_with("verdance_return_") and not _done.has(previous) and target > 0 and target <= limit:
+		id = previous
+	else:
+		if _done.has(id) or not StoryArc.can_revisit_verdance() or StoryArc.full():
+			return
+		if Homeward.drive() == 5 and Homeward.progress_blocker(Homeward.drive_def(6)).is_empty():
+			return
+		if maxf(share, Homeward.stored_pct(0)) >= limit / 100.0 - Homeward.SHARE_EPS:
+			return
+		# A whole percentage on the card, with at least a quarter point
+		# left to earn unless the next tool is already within reach.
+		target = mini(limit, ceili(share * 100.0 + 0.25 - 1e-8))
+	# A completed survey can still be on this visit's timeline. Keep its
+	# index stable for the completion notice and put the new job after it.
+	for i: int in range(chain.size() - 1, -1, -1):
+		if chain[i].id == "home_land_1" or str(chain[i].id).begins_with("verdance_return_"):
+			GameState.flags["verdance_return_job"] = {"id": id, "target": target}
+			_route_end = id
+			chain.insert(i + 1, {"id": id, "type": "planet_pct", "target": target / 100.0,
+				"text": tr("Clean Verdance to %d%%") % target, "reward": cfg.verdance_return_reward})
+			return
 
 
 func is_done(i: int) -> bool:
@@ -57,6 +105,13 @@ func done_count() -> int:
 
 ## Chain indices of the current goals (first `visible_count` unfinished ones).
 func current() -> Array[int]:
+	# Goals is built before restore_world applies the crews' away work.
+	# Wait for the live survey so no one is paid simply for landing.
+	if _return_pending and world:
+		var orbit := world.get("orbit") as SliceOrbit
+		if orbit and orbit.layers and orbit.sites and orbit.sites.sm:
+			_return_pending = false
+			_offer_return_goal(orbit.sites.planet_fraction())
 	var out: Array[int] = []
 	for i: int in chain.size():
 		if not is_done(i):
@@ -64,6 +119,25 @@ func current() -> Array[int]:
 			if out.size() >= visible_count:
 				break
 	return out
+
+
+## Once Signal Heights wakes, unfinished starter challenges can wait until
+## free play. For example, a Haul Bug may have taken over after nine manual
+## sales. Only the quiet reward pass looks for a real tenth sale, so it
+## never replaces the current destination, even for a frame.
+func verdance_card_index(fold_earned: bool = false) -> int:
+	var pending := current()
+	if pending.is_empty():
+		return -1
+	var first := pending[0]
+	if first >= _route_start or _route_start >= chain.size() or _route_end.is_empty() or _done.has(_route_end):
+		return first
+	for i: int in range(first if fold_earned else _route_start, chain.size()):
+		if is_done(i):
+			continue
+		if i >= _route_start or (fold_earned and value_of(i) >= target_of(i)):
+			return i
+	return first
 
 
 func target_of(i: int) -> float:
@@ -75,6 +149,16 @@ func value_of(i: int) -> float:
 	var key: String = str(g.get("key", ""))
 	match str(g.get("type", "stat")):
 		"stat":
+			if key == "rocket_tier":
+				return maxf(RocketTiers.tier(), float(GameState.stats.get(key, 0.0)))
+			if key in ["hubs_seen", "hubs_woken"]:
+				var named := HubPlan.story_progress(g)
+				if named >= 0:
+					return float(named)
+			# The Baler replaces loose loads. Retire the bin goal without
+			# recording a sale the player never made.
+			if g.get("id", "") == "dump_1" and not Pace.dump_allowed():
+				return target_of(i)
 			var v: Variant = GameState.stats.get(key, 0.0)
 			return float(v) if (v is float or v is int) else 0.0
 		"earned":
@@ -241,6 +325,31 @@ func absorb(max_n: int = ABSORB_MAX) -> Dictionary:
 	return total
 
 
+## Only advertise the optional job that this lesson could still pay.
+func first_perfect_index() -> int:
+	if _done.has("perfect_1") or PlanetSteps.planet() != "verdance":
+		return -1
+	for i: int in chain.size():
+		if chain[i].id == "perfect_1":
+			return i
+	return -1
+
+
+## Fold the existing one-time goal into the three-sale lesson if earned.
+## A player who misses it can still finish the original goal later. Never
+## move another goal or advance the queue to reach this one.
+func fold_first_perfect() -> int:
+	var i := first_perfect_index()
+	if i < 0 or value_of(i) < target_of(i):
+		return 0
+	var bonus := int(reward_of(i).get("cubes", 0))
+	var was := quiet
+	quiet = true
+	complete(i)
+	quiet = was
+	return bonus
+
+
 func complete(i: int) -> void:
 	if is_done(i):
 		return
@@ -249,6 +358,11 @@ func complete(i: int) -> void:
 	var arr: Array = GameState.flags.get("goals_done", [])
 	arr.append(id)
 	GameState.flags["goals_done"] = arr
+	if id.begins_with("verdance_return_"):
+		# A crew may have finished the old job while Lumi earned a tool.
+		# Check for a newly opened stretch at the next live survey, just
+		# as Continue would. _done prevents a second offer at the same cap.
+		_return_pending = true
 	var r: Dictionary = reward_of(i)
 	for k: String in r:
 		if float(r[k]) > 0.0:

@@ -8,10 +8,13 @@ extends Node
 ##   --orbit-sled[=T]    own the sled at tier T and ride it from the start
 ## Use: OrbitSites.attach(slice_orbit) after the patch, camera and depot exist.
 
+const CrewRide := preload("res://robots/sphere/crew_ride.gd")
+
 var so: SliceOrbit
 var sm: SiteManager
 var sled: HoverSled
 var hop: HubHop
+var arriving_from_orbit := false
 
 
 static func attach(p_so: SliceOrbit) -> OrbitSites:
@@ -95,6 +98,8 @@ func _setup() -> void:
 		WalkGoals.run_dev(so)
 	if DevHooks.has("walk-stations"):  # dev: every far base's machines built and its robots at work (tools/walk_stations.gd)
 		WalkStations.run_dev(so)
+	if DevHooks.has("walk-fabricator"):
+		(load("res://tools/walk_fabricator.gd") as GDScript).call("run_dev", so)
 	if DevHooks.has("walk-map"):  # [v10ui] dev: the map turned, zoomed and closed with a real mouse (tools/walk_map.gd)
 		WalkMap.run_dev(so)
 	if DevHooks.has("step-shots"):  # [v9d] dev: a rendered frame as each story step starts (tools/step_shots.gd)
@@ -133,8 +138,7 @@ func _setup() -> void:
 		TargetAudit.run_dev(so)
 	if DevHooks.has("planet-smoke"):  # [v7planet] dev: any planet boots, walks, hops, wakes, saves (planet/sites/planet_smoke.gd)
 		PlanetSmoke.run_dev(so)
-	if bool(GameState.flags.get("arrived_from_rocket", false)) or DevHooks.has("orbit-arrive"):
-		GameState.flags.erase("arrived_from_rocket")
+	if prepare_arrival():
 		_arrive.call_deferred()
 	if DevHooks.has("orbit-home"):  # dev: --orbit-home, the Homeward launch (drive Mk VII + last seed given)
 		Homeward.state()["drive"] = maxi(Homeward.drive(), 7)
@@ -142,6 +146,27 @@ func _setup() -> void:
 		get_tree().create_timer(2.0).timeout.connect(func() -> void: HomewardDirector.launch_home(so.w))
 	if DevHooks.has("orbit-planet-hop"):  # dev: --orbit-planet-hop=K, the interplanet rocket to planet K
 		get_tree().create_timer(2.0).timeout.connect(func() -> void: launch_planet(Homeward.PLANET_BASE - int(DevHooks.get_f("orbit-planet-hop", 1.0))))
+
+
+## The destination must own the ship before the first possible checkpoint,
+## including one taken while the landing animation is still queued. Older
+## arrivals that missed the touchdown signal can recover their ship here too.
+static func prepare_arrival() -> bool:
+	if GameState.flags.get("arrived_from_rocket", false) or DevHooks.has("orbit-arrive"):
+		GameState.orbit["rocket_owned"] = true
+		GameState.orbit["rocket_site"] = 0
+		# The inbound ship lands at the start yard. Restoring the previous
+		# local pose would build and stream a distant town before touchdown.
+		# Keep this world's cargo. Only the live slot loses its stale pose.
+		var pilot: Dictionary = GameState.orbit.get("lumi", {})
+		pilot.erase("at")
+		pilot.erase("fwd")
+		GameState.flags.erase("arrived_from_rocket")
+		return true
+	if not GameState.orbit.get("rocket_owned", false) and Homeward.current_planet() >= 0 \
+			and Homeward.drive() >= 5 and Homeward.world_of(1) >= 0:
+		GameState.orbit["rocket_owned"] = true
+	return false
 
 
 static func of(world: Node) -> OrbitSites:
@@ -175,13 +200,14 @@ func _wire_survey() -> void:
 	picker = RocketPicker.new()
 	picker.name = "RocketPicker"
 	so.w.add_child(picker)
-	picker.entries_fn = destinations
+	picker.entries_fn = _picker_destinations
 	picker.blocker_fn = func() -> String: return tr("The rocket is in flight.") if hop.flying or bool(so.w.get("launching")) else ""
 	picker.planets_open = func() -> bool: return Homeward.system_open()
 	picker.open_planets = _open_planets
 	picker.home_ready = func() -> bool: return HomewardDirector.home_ready(so.w)
 	picker.launch_home = func() -> void: HomewardDirector.launch_home(so.w)
 	picker.picked.connect(func(site: int) -> void: hop_to(site))
+	picker.picked_with_robot.connect(func(site: int, passenger: Dictionary) -> void: hop_to(site, passenger))
 	picker.closed.connect(func() -> void:
 		if Subtitles.current:
 			Subtitles.current.hush(0.0)  # the line waits and plays on after
@@ -197,7 +223,10 @@ func _wire_survey() -> void:
 		var flown: Array = GameState.orbit.get("hubs_flown", [])  # [v5play] the "Launch the rocket onward" goal counts these
 		if not flown.has(to_i):
 			flown.append(to_i)
-		GameState.orbit["hubs_flown"] = flown)
+		GameState.orbit["hubs_flown"] = flown
+		# Interaction and collision follow the ship as soon as the pilot
+		# regains control, even before the next half-second pad refresh.
+		_sync_rocket())
 	purpose = HubPurpose.attach(self)  # [v6hubs] every hub's purpose: arrival, local steps, the wake
 	FarYard.attach(self)  # [v10base] every far base's bin, and the build spots for its bench, locker and Bot Bay
 	keepers = BaseKeepers.attach(self)  # [v6pace] woken bases clean their own region while Lumi is away
@@ -206,7 +235,8 @@ func _wire_survey() -> void:
 	picker.planet_line_fn = func() -> String:
 		if not HubPlan.has_plan(sm.planet_id):
 			return ""
-		return "%s  ·  %s" % [tr("Bases awake: %d of %d") % [HubPlan.restored_main(sm.planet_id), HubPlan.main_total(sm.planet_id)], tr("Flying costs nothing.")]
+		var awake := HubPlan.awake_progress(sm.planet_id)
+		return "%s  ·  %s" % [tr("Bases awake: %d of %d") % [awake.x, awake.y], tr("Flying costs nothing.")]
 	_sync_rocket()
 	if DevHooks.has("orbit-rocket-open"):  # dev: open the rocket's list after T s; prints its rows
 		get_tree().create_timer(DevHooks.get_f("orbit-rocket-open", 3.0)).timeout.connect(func() -> void:
@@ -256,6 +286,17 @@ func open_rocket() -> void:
 	picker.open()
 
 
+## Restored destinations already show their live clean and crew status.
+## A pre-walk save can also fly to Garden Row before its windpump is awake.
+static func destination_offer(planet: String, site: int) -> String:
+	if HubPlan.is_home(planet, site) or HubPlan.woken(site):
+		return ""
+	var entry := HubPlan.entry(planet, site)
+	if entry.get("first_rocket", false):
+		return HubPlan.reason(planet, site)
+	return str(entry.get("desc", ""))
+
+
 ## The rocket's list: [{site, name, km, town, offer, state, robots, tag, home, next}].
 ## [v6hubs] With a hub plan (data/planets.json hubs): home first, then the next hub of the path,
 ## then the other hubs the plan lists (restored or visited, extras once the path is done), nearest
@@ -277,14 +318,13 @@ func destinations() -> Array:
 		var d: Vector3 = (sm.sites[i]["transform"] as Transform3D).origin.normalized()
 		var e: Dictionary = {"site": i, "name": site_name(i), "km": here.angle_to(d) * R / 1000.0}
 		if plan and not HubPlan.entry(sm.planet_id, i).is_empty():
-			var he: Dictionary = HubPlan.entry(sm.planet_id, i)
 			e["home"] = HubPlan.is_home(sm.planet_id, i)
 			e["next"] = i == next_i and HubPlan.is_main(sm.planet_id, i)
 			e["town"] = purpose.town_name(i) if purpose else HubPlan.town_name(sm.planet_id, i)
-			e["offer"] = tr(str(he.get("desc", "")))
+			e["offer"] = tr(destination_offer(sm.planet_id, i))
 			e["state"] = purpose.status_text(i) if purpose else ""
-			# A sleeping base has no robots to speak of ("No robots here yet" under "Asleep" was noise).
-			e["robots"] = purpose.crew_line(i) if purpose and (bool(e["home"]) or HubPlan.woken(i)) else ""
+			# A local crew now gets to work before the landmark wakes.
+			e["robots"] = purpose.crew_line(i) if purpose and (bool(e["home"]) or HubPlan.woken(i) or HubPlan.seen(i)) else ""
 			e["tag"] = tr("HOME") if bool(e["home"]) else (tr("NEXT STOP") if bool(e["next"]) else "")
 			if not bool(e["home"]) and not HubPlan.woken(i) and not HubPlan.seen(i) and HubPlan.at_limit(sm.planet_id):
 				e["locked"] = tr("Upgrade the rocket first")  # the rocket's tier (RocketTiers.hub_limit)
@@ -294,6 +334,53 @@ func destinations() -> Array:
 		var rb: int = 0 if bool(b.get("home", false)) else (1 if bool(b.get("next", false)) else 2)
 		return ra < rb if ra != rb else float(a["km"]) < float(b["km"]))
 	return out if plan else out.slice(0, 6)
+
+
+## Only the open picker needs to check the crew's jobs. Juno and the
+## ongoing survey also query destinations while the player walks.
+func _picker_destinations() -> Array:
+	var rows := destinations()
+	var from_i := rocket_site()
+	for e: Dictionary in rows:
+		CrewRide.offer(self, from_i, e)
+		# Match the climb WREN proposes, even after a supply trip home.
+		# Once Gantry has been visited its usual shipyard offer returns.
+		if not e.has("locked") and HubHop.first_diversion(sm.planet_id, from_i, e.site):
+			e["offer"] = tr(HubPlan.reason(sm.planet_id, e.site))
+			e["preferred"] = true
+	if sm.planet_id == "verdance":
+		var ob := so.w.get("objectives") as Objectives if so and so.w else null
+		var stop := str(ob.current().get("_survey_stop", "")) if ob else ""
+		_return_offers(rows, stop)
+	return rows
+
+
+## The survey names one unlocked flight. Bring it into view beside Home
+## without changing the distance order Juno uses when choosing a town.
+static func _return_offers(rows: Array, stop: String) -> void:
+	var marked := -1
+	var pickup := -1
+	for j: int in rows.size():
+		var row: Dictionary = rows[j]
+		var site := int(row.site)
+		if not HubPlan.is_main("verdance", site) and not HubPlan.woken(site):
+			row["gift"] = HubPlan.entry("verdance", site).get("gift", {})
+		if not stop.is_empty() and row.name == stop and not row.has("locked") and not row.get("home", false):
+			marked = j
+		if pickup < 0 and row.get("pickup", false) and not row.has("locked"):
+			pickup = j
+	if marked >= 0:
+		var slot := 1 if rows[0].get("home", false) else 0
+		var pick: Dictionary = rows.pop_at(marked)
+		pick.tag = TranslationServer.translate("NEXT STOP")
+		pick.preferred = true  # Confirm follows the card. Up still reaches Home from a far yard.
+		rows.insert(slot, pick)
+	elif pickup > 0 and stop.is_empty() and HubPlan.next_site("verdance") < 0:
+		# At ten yards a spare robot can be several screens down.
+		# Show the closest pickup near Home without marking it as a mission.
+		var slot := 1 if rows[0].get("home", false) else 0
+		var source: Dictionary = rows.pop_at(pickup)
+		rows.insert(slot, source)
 
 
 func site_name(i: int) -> String:
@@ -337,15 +424,22 @@ func _sync_rocket() -> void:
 			ship.visible = false
 			HubHop.set_solid(ship, false)  # [v15qa] hidden: no invisible wall
 		return
+	var h := Hitch.t()
 	var xf: Transform3D = sm.pad_xf(i)
 	rocket_spot.global_transform = xf
+	# The planetary drive supplies the later hulls, including the seed vault.
+	# Rebuilding this model also removes its old solid. Refit it below.
+	var look: int = ShipTiers.look()
 	if ship == null:
-		ship = hop.park(xf, int(GameState.flags.get("rocket_tier", 1)))
+		ship = hop.park(xf, look)
+	elif not ShuttleBuild.building:
+		ship.refit(look)
 	ship.visible = true
 	if ship.global_position.distance_to(xf.origin) > 0.5:
 		ship.global_transform = xf
 	if HubHop.set_solid(ship, true):  # [v15qa] QA V15: Lumi walked through the parked rocket
 		_step_out_of_ship(ship, xf)
+	Hitch.mark("rocket park", h)
 
 
 ## [v15qa] The rocket has just become solid (built on the pad, or an old save with Lumi standing
@@ -384,6 +478,23 @@ func _step_out_of_ship(ship: ShipModel, pad: Transform3D) -> void:
 
 var _rocket_t: float = 0.0
 var _rocket_registered: bool = false
+const BOARDING_RADIUS := 6.5
+
+
+## E can board with a stack. Only the active rocket entry takes precedence
+## over placing a bale, so another machine beside the pad cannot take the key.
+static func boarding_prompt(world: Node, pos: Vector3) -> String:
+	var sites := of(world)
+	if not sites or not is_instance_valid(sites.rocket_spot) or not sites.rocket_spot.is_visible_in_tree():
+		return ""
+	# Avoid scanning the whole interaction list while hauling across town.
+	# Allow for the deck and jump height before checking the actual reach.
+	if pos.distance_squared_to(sites.rocket_spot.global_position) > (BOARDING_RADIUS + 1.0) ** 2:
+		return ""
+	var ia := world.get("interactables") as Interactables
+	if ia and ia.nearest(pos).get("node") == sites.rocket_spot:
+		return sites.rocket_prompt()
+	return ""
 
 
 ## [v9c] The rocket's E entry. This runs (deferred) before the yard's Interactables exist, so the
@@ -394,7 +505,7 @@ func _register_rocket() -> bool:
 		return _rocket_registered
 	var ia: Variant = so.w.get("interactables")
 	if ia is Interactables:
-		(ia as Interactables).register(rocket_spot, 6.5, rocket_prompt, open_rocket, func() -> bool: return rocket_spot.visible and not hop.flying and not ShuttleBuild.building)  # [v10pace] not while it is being put together
+		(ia as Interactables).register(rocket_spot, BOARDING_RADIUS, rocket_prompt, open_rocket, func() -> bool: return rocket_spot.visible and not hop.flying and not ShuttleBuild.building)  # [v10pace] not while it is being put together
 		_rocket_registered = true
 	return _rocket_registered
 
@@ -409,42 +520,70 @@ func _process(delta: float) -> void:
 		_sync_rocket()
 
 
+## Save before "launching" blocks writes. Closing the map reveals the old
+## town's layer again, so release its title and WREN hold only once we board.
+func _begin_launch() -> bool:
+	if not SaveManager.save_game() and CradleMode.persist:
+		return false
+	so.w.set("launching", true)
+	# Include the last cells between the director's periodic survey and
+	# the pad save, before the first frame of the ascent.
+	var director := HomewardDirector.of(so.w)
+	if director and sm:
+		director.record_survey(sm.planet_fraction())
+	if purpose:
+		purpose.dismiss_title()
+	return true
+
+
 ## The interplanet rocket from this globe (SystemMap -> HomewardDirector): lift off from the
 ## nearest hub's pad, then Homeward switches worlds; the new globe lands Lumi on its start site.
-## target: Homeward's launch target (PLANET_BASE - k). The Cradle (HOME) is not on a globe yet.
+## PLANET_BASE - k changes worlds. HOME stays in this scene for the orbital reunion.
 func launch_planet(target: int) -> bool:
 	if target == Homeward.HOME:
 		return await launch_home()
 	var k: int = Homeward.PLANET_BASE - target
-	if sm == null or hop.flying:
+	if k < 0 or k >= Homeward.planets().size() or k == Homeward.current_planet():
 		return false
-	# [planets] Save the planet Lumi leaves first: save_game refuses while "launching", so a planet
-	# that had not autosaved yet (or the last minute of play) would be lost on the way out.
-	SaveManager.save_game()
-	so.w.set("launching", true)
-	GameState.flags["arrived_from_rocket"] = true
+	if sm == null or hop.flying or bool(so.w.get("launching")) or not Homeward.first_launch_allowed(k):
+		return false
+	if not _begin_launch():
+		return false
 	var from_i: int = sm.nearest if sm.nearest >= 0 else 0
-	await hop.depart_with(sm, so.w.get("patch"), so.cam, so.globe.terrain, from_i)
-	print("[hop] interplanet to %s" % Homeward.planet_name(k))
-	if not Homeward.travel_to_planet(k, get_tree()):
+	var patch: Patch = so.w.get("patch")
+	if not await hop.depart_with(sm, patch, so.cam, so.globe.terrain, from_i):
 		so.w.set("launching", false)
-		GameState.flags.erase("arrived_from_rocket")
 		return false
+	GameState.flags["arrived_from_rocket"] = true
+	print("[hop] interplanet to %s" % Homeward.planet_name(k))
+	var source_library: Variant = GameState.flags.get("songs")
+	if not Homeward.travel_to_planet(k, get_tree()):
+		GameState.flags.erase("arrived_from_rocket")
+		hop.cancel_departure(sm, patch, so.cam, so.globe.terrain, from_i)
+		so.w.set("launching", false)
+		if not so.any_screen_open():
+			so.on_modal_closed()
+		return false
+	var deck := Tunes.director()
+	if deck:
+		deck.carry_case_request(source_library)
 	return true
 
 
-## The Homeward launch from this globe: lift off from the nearest hub's pad, then the real ending
-## (Homecoming: the rise to the Cradle, the vault, the finale). Lumi is set back on the pad out
-## of sight first, since the finale films him landing in the ark's beam.
+## Prepare free play under the veil as the ship leaves the planet. No landing
+## thud, controller rumble or climb-out should play over the ascent to the Cradle.
 func launch_home() -> bool:
-	if sm == null or hop.flying:
+	if sm == null or hop.flying or Homecoming.playing or bool(so.w.get("launching")):
 		return false
-	so.w.set("launching", true)
+	# Preserve the manual last seed if the player quits during takeoff.
+	if not _begin_launch():
+		return false
 	var from_i: int = sm.nearest if sm.nearest >= 0 else 0
 	var patch: Patch = so.w.get("patch")
-	await hop.depart_with(sm, patch, so.cam, so.globe.terrain, from_i)
-	hop._step_off(sm, patch, so.cam, so.globe.terrain, from_i)
-	patch.visible = false
+	if not await hop.depart_with(sm, patch, so.cam, so.globe.terrain, from_i):
+		so.w.set("launching", false)
+		return false
+	hop._step_off(sm, patch, so.cam, so.globe.terrain, from_i, true)
 	print("[hop] Homeward launch from %s hub %d" % [so.globe.planet_id, from_i])
 	var h: Homecoming = Homecoming.play_now(so.w)
 	await get_tree().create_timer(0.5).timeout
@@ -454,8 +593,20 @@ func launch_home() -> bool:
 
 
 func _arrive() -> void:
-	await get_tree().create_timer(0.3).timeout
+	# OrbitSites attaches before the saved position, drive and camera
+	# are restored. Resolve those first, including a return to Verdance.
+	if bool(so.w.get("building")):
+		await so.w.built
+	arriving_from_orbit = true
 	var ok: bool = await hop.arrive_with(sm, so.w.get("patch"), so.cam, so.globe.terrain, 0)
+	arriving_from_orbit = false
+	if ok:
+		var awards := so.w.get("achievements") as Achievements
+		if awards:
+			awards.record_landing()
+		# The first visit may have no slot yet. A return may still have a
+		# stale far-away pad and unclaimed crew earnings on disk.
+		SaveManager.save_game(true, true)
 	print("[hop] arrived on %s start site: %s" % [so.globe.planet_id, "ok" if ok else "FAIL"])
 
 
@@ -622,8 +773,10 @@ func _build_stations() -> void:
 	stations = Stations.new()
 	stations.name = "Stations"
 	stations.world = so.w
-	dep.get_parent().add_child(stations)
+	# _ready restores belt cargo into the world's Cubes node at the hopper.
+	# Set the feeder frame first or the bales stay behind at the site origin.
 	stations.transform = dep.transform * Transform3D(Basis(), Vector3(0, 0, 1.8))
+	dep.get_parent().add_child(stations)
 	if "stations" in so.w:
 		so.w.set("stations", stations)
 
@@ -638,17 +791,34 @@ func planet_fraction() -> float:
 
 
 ## Rocket hop to hub i from the nearest one.
-func hop_to(i: int) -> bool:
-	if sm == null:
+func hop_to(i: int, passenger: Dictionary = {}) -> bool:
+	if sm == null or hop.flying or bool(so.w.get("launching")):
 		return false
 	var from_i: int = sm.nearest if sm.nearest >= 0 else 0
 	var to_i: int = clampi(i, 0, sm.sites.size() - 1)
+	var rider := {}
+	if not passenger.is_empty():
+		if to_i != i or from_i != rocket_site():
+			return false
+		rider = CrewRide.board(self, from_i, to_i, passenger)
+		if rider.is_empty():
+			return false
 	# No save is written while the ship flies (SaveManager.in_flight), so a quit in flight loads the
 	# last save. This one, with Lumi on the ground by the rocket he is boarding, makes that save hold
 	# everything up to the lift-off: nothing done at this base in the last minute is lost.
-	if not hop.flying and not bool(so.w.get("launching")):
-		SaveManager.save_game(true, true)
+	if purpose and from_i != to_i:
+		purpose.dismiss_title()
+	# Boarding is transient. The checkpoint still owns this robot at its
+	# original bay. Only a completed landing (including a skip) moves it.
+	SaveManager.save_game(true, true)
 	var ok: bool = await hop.hop_with(sm, so.w.get("patch"), so.cam, so.globe.terrain, from_i, to_i)
+	if not rider.is_empty():
+		CrewRide.finish(self, from_i, to_i, rider, ok)
+	if ok:
+		# Replace the launch checkpoint only after the landed signal has
+		# registered the visit, moved the rocket and restored Lumi. A normal
+		# return to a familiar base must survive an interruption too.
+		SaveManager.save_game(true, true)
 	print("[hop] hub %d -> %d: %s" % [from_i, to_i, "ok" if ok else "refused"])
 	return ok
 

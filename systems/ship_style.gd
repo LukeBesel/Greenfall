@@ -57,11 +57,15 @@ static func _owned() -> Array:
 
 ## Unlocked: free, the ship's Mk reached, or bought.
 static func unlocked(slot: String, id: String) -> bool:
-	var u: Dictionary = item(slot, id).get("unlock", {})
+	var choice := item(slot, id)
+	if choice.is_empty():
+		return false
+	var u: Dictionary = choice.get("unlock", {})
 	if u.is_empty() or ("%s:%s" % [slot, id]) in _owned():
 		return true
 	if u.has("tier"):
-		return RocketTiers.tier() >= int(u["tier"])
+		# Mk V and later are orbital drives, beyond the four local rocket tiers.
+		return LockerCabinet.owned() and ShipTiers.look() >= int(u["tier"])
 	return false
 
 
@@ -76,6 +80,8 @@ static func price(slot: String, id: String) -> Dictionary:
 
 
 static func buy(slot: String, id: String) -> bool:
+	if not LockerCabinet.owned():
+		return false
 	var p: Dictionary = price(slot, id)
 	if p.is_empty() or not GameState.spend_all(p):
 		return false
@@ -84,7 +90,7 @@ static func buy(slot: String, id: String) -> bool:
 
 
 static func wear(slot: String, id: String) -> bool:
-	if not unlocked(slot, id):
+	if not LockerCabinet.owned() or not unlocked(slot, id):
 		return false
 	st()[KEY[slot]] = id
 	return true

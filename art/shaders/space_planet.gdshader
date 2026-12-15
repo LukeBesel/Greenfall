@@ -1,4 +1,8 @@
 shader_type spatial;
+// The globe is a distant backdrop. Keep the sun and its terminator, but
+// don't project a recognisable shuttle silhouette across a continent.
+render_mode shadows_disabled;
+
 // Verdance from space (story cinematics). [space2] Read like a real planet from orbit: a few big
 // continents with ragged, warped coasts in dark silty seas; dusty ochre and brown waste land with
 // darker grey-brown sprawl (the dead cities and junk fields) along the coasts; slow soft cloud
@@ -8,6 +12,7 @@ shader_type spatial;
 uniform float seed = 3.7;
 uniform float green : hint_range(0.0, 1.0) = 0.0;
 uniform float spin = 0.0;
+uniform bool falling = false;
 // Where the sea stops (0..1 of the height field): higher is more sea.
 uniform float sea_level = 0.515;
 varying vec3 lp;
@@ -42,6 +47,33 @@ float fbm_aa(vec3 p, int oct, float fw) {
 		f *= 2.03;
 	}
 	return v;
+}
+
+// The low pass, looking across Verdance's north cap. Piles of tipped
+// panels with a dark underside, a lit face and a smaller piece on top.
+// The cards are painted in surface space so they stay put under the pod.
+vec3 salvage(vec3 base, vec2 p, float pixel, float layer) {
+	vec2 cell = floor(p);
+	float turn = hash(vec3(cell, layer));
+	float size = hash(vec3(cell, layer + 5.0));
+	float kind = hash(vec3(cell, layer + 9.0));
+	vec2 axis = vec2(cos(turn * 3.14), sin(turn * 3.14));
+	vec2 q = fract(p) - 0.5 - (vec2(kind, size) - 0.5) * 0.17;
+	q = vec2(dot(q, axis), dot(q, vec2(-axis.y, axis.x)));
+	// Bent edges, broken corners and crushed panels in the same pile.
+	q.y += abs(q.x) * (turn - 0.5) * 0.55;
+	vec2 half_span = vec2(0.18 + 0.16 * size, 0.065 + 0.15 * turn);
+	vec2 d = abs(q) - half_span;
+	float edge = max(d.x, d.y);
+	edge = max(edge, (d.x + d.y + 0.15 * kind) * 0.707);
+	float aa = max(0.026, pixel * 0.7);
+	float shadow = 1.0 - smoothstep(-aa, aa, edge - 0.045);
+	float face = 1.0 - smoothstep(-aa, aa, edge);
+	vec3 metal = mix(vec3(0.065, 0.08, 0.095), vec3(0.47, 0.21, 0.095), smoothstep(0.25, 0.55, kind));
+	metal = mix(metal, vec3(0.47, 0.45, 0.37), smoothstep(0.58, 0.94, kind));
+	metal *= mix(0.65, 1.0, smoothstep(-0.11, 0.04, q.y));
+	vec3 piece = mix(base * (1.0 - 0.35 * shadow), metal, face);
+	return mix(base, piece, (1.0 - smoothstep(0.12, 0.36, pixel)) * 0.78);
 }
 
 void vertex() {
@@ -120,6 +152,18 @@ void fragment() {
 	living *= mix(0.9, 1.08, mid);
 	vec3 sea_g = mix(vec3(0.04, 0.085, 0.095), vec3(0.014, 0.035, 0.06), smoothstep(0.0, 0.4, depth));
 	vec3 col = mix(mix(sea, sea_g, green), mix(waste, living, green), land);
+	if (falling) {
+		// Filled shoreline to shoreline. Overlapping layers on different
+		// bearings break up the piles, dissolving before the horizon.
+		vec2 yard = n.xz * 80.0 + warp.xz * 1.75;
+		vec3 bank = mix(vec3(0.055, 0.054, 0.052), vec3(0.38, 0.27, 0.18), smoothstep(0.26, 0.7, fine1));
+		bank = mix(bank, junk, 0.23);
+		float cover = mix(0.4, 1.0, smoothstep(0.2, 0.65, fine1));
+		bank = mix(bank, salvage(bank, yard, fw * 80.0, 3.0), cover);
+		yard = mat2(vec2(0.8, 0.6), vec2(-0.6, 0.8)) * yard;
+		bank = salvage(bank, yard * 1.83 + 0.6, fw * 146.0, 18.0);
+		col = mix(col, bank, (1.0 - green) * 0.89);
+	}
 
 	// --- Clouds: a few slow, soft bands (stretched along the lines of latitude) with a little
 	// structure; sparse, so the land reads through.

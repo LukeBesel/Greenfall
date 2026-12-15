@@ -1,23 +1,14 @@
 class_name LockerPanel
 extends VBoxContainer
-## [ui2] The Locker: one place to style any bot. [ui6] Not a workbench tab any more: it is a real
-## cabinet built in the yard (systems/camp/locker_cabinet.gd, Build tab); press E at it and
-## open_overlay() shows this panel over the game. Lumi and the other cosmetic targets (Glim, ...)
-## come from CosmeticTargets; robots after them. Left: who you are editing (Lumi first,
-## then every robot) and the fleet paint (liveries won from Requests). Right: that bot's editor.
-##
-## Editors are pluggable, so the Lumi character builder (wt/style) drops in without touching
-## this file:
-##   LockerPanel.add_editor("lumi", func(world: Node) -> Control: ...)   # a factory (preferred)
-##   LockerPanel.add_editor("lumi", some_control)                         # or a ready Control
-## Without a registered "lumi" editor the Locker embeds ui/lumi_builder.gd when it exists
-## (LumiBuilder.new(), world set, embedded mode), else the design picker (CosmeticsPanel).
-## Robots use the cosmetic robot builder (BuilderPanel in locker_mode: parts, name, personality).
-## The editor gets `world`, and `fleet` / select_robot(r) when it has them.
+## Physical cabinet. The top rail chooses Lumi, Glim, a worker job or the ship.
+## An unavailable station keeps its place on the rail but cannot make a preview.
+## The two target editors are registered with CosmeticTargets. add_editor() can
+## substitute a Control or a factory for a target, including the built-in Lumi.
 
 signal editing_changed(who: String)
 
-const HUB_LEVEL: int = 3
+const HUB_LEVEL: int = 2
+const LockerTab := preload("res://ui/locker_tab.gd")
 const LUMI_BUILDER_PATH: String = "res://ui/lumi_builder.gd"
 
 static var _editors: Dictionary = {}  # id -> Callable(world) -> Control, or a Control
@@ -25,13 +16,15 @@ static var _editors: Dictionary = {}  # id -> Callable(world) -> Control, or a C
 var world: Node
 var fleet: Fleet
 var _who: String = "target:lumi"  # "lumi" or a robot name
-var _list: HBoxContainer  # [ui3] the slim bot bar
+var _rail: HBoxContainer
+var _list: HBoxContainer
+var _scroll: ScrollContainer
 var _who_btns: Array[Button] = []
 var _host: VBoxContainer
+var _fit: Control
 var _editor: Control
 var _editor_kind: String = ""
 var _robot_editor: BuilderPanel
-var _paint: HBoxContainer
 var _bots_sig: String = ""
 var _t: float = 0.0
 ## [ui7] Floating glass modules (ui/holo_frame.gd): the section bar and the editor page are their
@@ -49,7 +42,7 @@ static func remove_editor(id: String) -> void:
 	_editors.erase(id)
 
 
-## The Locker is open from hub level HUB_LEVEL (any district), or when a dev flag opens it.
+## The local cabinet must stand before the player can use the Locker.
 static func is_open_for(_w: Node) -> bool:
 	return DevHooks.has("locker") or YardBuilds.built("locker")  # [ui6] the cabinet stands
 
@@ -76,21 +69,23 @@ static func open_overlay(w: Node) -> CanvasLayer:
 	var hm: PanelContainer = HoloFrame.module(8)
 	vb.add_child(hm)
 	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 10)
 	hm.add_child(head)
 	var t: Control = HoloFrame.header_title(TranslationServer.translate("LOCKER"))
 	head.add_child(t)
-	var hsp := Control.new()
-	hsp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(hsp)
+	var rail := HBoxContainer.new()
+	rail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(rail)
 	var close := Button.new()
 	close.text = TranslationServer.translate("Close")
-	close.custom_minimum_size = Vector2(136, 38)
+	close.custom_minimum_size = Vector2(92, 40)
 	BenchKit.style_action(close, BenchKit.HOLO)
 	head.add_child(close)
 	var lp := LockerPanel.new()
 	lp.world = w
 	lp.fleet = w.get("fleet") as Fleet if w else null
 	lp.modules = true
+	lp._rail = rail
 	lp.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	vb.add_child(lp)
 	var tree: SceneTree = Engine.get_main_loop() as SceneTree
@@ -142,52 +137,36 @@ func _ready() -> void:
 		_build_locked()
 		return
 	GameState.flags["locker_open"] = true
-	# [ui3] One slim bar on top (who you edit, then the fleet paint), so the editor gets the full
-	# width (the Lumi builder needs it at 1280x720 and 125% UI scale).
-	add_theme_constant_override("separation", 10)
-	var bar := HBoxContainer.new()
-	bar.add_theme_constant_override("separation", 10)
-	if modules:
-		add_theme_constant_override("separation", HoloFrame.GAP)
-		var bm: PanelContainer = HoloFrame.module(6)
-		add_child(bm)
-		bm.add_child(bar)
-	else:
-		add_child(bar)
+	add_theme_constant_override("separation", HoloFrame.GAP)
+	# The cabinet puts the selector beside Close. Embedded callers get the same rail.
+	if _rail == null:
+		_rail = HBoxContainer.new()
+		add_child(_rail)
 	var sc := ScrollContainer.new()
 	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	sc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	sc.custom_minimum_size = Vector2(0, 52)
+	sc.custom_minimum_size.y = 42
 	sc.follow_focus = true
-	bar.add_child(sc)
+	_rail.add_child(sc)
 	_list = HBoxContainer.new()
-	_list.add_theme_constant_override("separation", 6)
+	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_list.add_theme_constant_override("separation", 5)
 	sc.add_child(_list)
-	var pv := VBoxContainer.new()
-	pv.add_theme_constant_override("separation", 2)
-	bar.add_child(pv)
-	_paint = HBoxContainer.new()  # [ui7] fleet paint moved into the Bots section (per robot type)
-	_paint.visible = false
-	pv.add_child(_paint)
-	# The editor scrolls sideways if a wide one (the Lumi builder) meets a small screen at a big
-	# UI scale, instead of pushing the workbench off the screen.
-	var hsc := ScrollContainer.new()
-	hsc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	hsc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hsc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	hsc.follow_focus = true
+	_scroll = ScrollContainer.new()
+	_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_scroll.follow_focus = true
 	if modules:
-		hsc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO  # [ui7] a tall editor scrolls inside the floating frame
-		_page = HoloFrame.module(12)
+		_page = HoloFrame.module(10)
 		_page.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		add_child(_page)
-		_page.add_child(hsc)
+		_page.add_child(_scroll)
 	else:
-		add_child(hsc)
+		add_child(_scroll)
 	_host = VBoxContainer.new()
 	_host.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_host.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	hsc.add_child(_host)
+	_scroll.add_child(_host)
 	_rebuild_list()
 	_show_editor()
 
@@ -229,9 +208,15 @@ func _bots() -> Array[Robot]:
 
 
 func _bots_signature() -> String:
-	var bits: Array[String] = []
-	for r: Robot in _bots():
-		bits.append("%s/%d" % [r.robot_name, r.tier])
+	# Sphere fleets don't expose individual Robot nodes. Work from job eligibility,
+	# including a newly researched but as yet unstaffed job.
+	var bits := LockerEditors.bot_types(fleet)
+	for target: Dictionary in CosmeticTargets.all():
+		var id: String = target["id"]
+		if CosmeticTargets.is_unlocked(id):
+			bits.append("target:" + id)
+	if _rocket_open():
+		bits.append("rocket")
 	return ",".join(bits)
 
 
@@ -241,47 +226,42 @@ func _rebuild_list() -> void:
 		_list.remove_child(c)
 		c.queue_free()
 	_who_btns.clear()
-	for t: Dictionary in CosmeticTargets.all():  # [ui6] Lumi, Glim, ... (locked ones aren't shown)
-		var tid: String = str(t.get("id", ""))
-		if CosmeticTargets.is_unlocked(tid):
-			_add_who("target:" + tid, CosmeticTargets.display_name(tid), "", UITheme.GOLD if tid == "lumi" else BenchKit.HOLO)
-	# [ui7] Four sections: Lumi, Glim (CosmeticTargets), Bots (one design per robot type), Rocket.
-	if not LockerEditors.bot_types(fleet).is_empty():
-		_add_who("bots", tr("Robots"), "", BenchKit.HOLO)
-	if _rocket_open():
-		_add_who("rocket", tr("Rocket"), "", BenchKit.HOLO)
-	var ok: bool = false
-	for b: Button in _who_btns:
-		ok = ok or str(b.get_meta("who")) == _who
-	if not ok:
+	_add_who("target:lumi", CosmeticTargets.display_name("lumi"), true)
+	_add_who("target:glim", tr("Juno"), CosmeticTargets.is_unlocked("glim"), CosmeticTargets.hint("glim"))
+	for target: Dictionary in CosmeticTargets.all():
+		var id: String = target["id"]
+		if id not in ["lumi", "glim"] and CosmeticTargets.is_unlocked(id):
+			_add_who("target:" + id, CosmeticTargets.display_name(id), true)
+	_add_who("bots", tr("Robots"), not LockerEditors.bot_types(fleet).is_empty())
+	_add_who("rocket", tr("Rocket"), _rocket_open())
+	if not _available(_who):
 		_who = "target:lumi"
 	_style_list()
 
 
 func _rocket_open() -> bool:
-	return UpgradesScreen.tab_visible("rockets", world) or int(GameState.flags.get("rocket_tier", 1)) > 1
+	return Hub.rocket_built() or ShipTiers.look() > 1 or UpgradesScreen.tab_visible("rockets", world)
 
 
-func _add_who(id: String, title: String, sub: String, col: Color) -> void:
-	var b := Button.new()
-	b.text = title
-	b.tooltip_text = sub
-	b.custom_minimum_size = Vector2(120, 44)
-	b.clip_text = true
-	b.add_theme_font_size_override("font_size", 16)
-	b.set_meta("who", id)
-	b.set_meta("col", col)
+func _add_who(id: String, title: String, available: bool, hint: String = "") -> void:
+	var b := LockerTab.new(id, title, available)
+	if not available:
+		b.tooltip_text = hint if hint != "" else tr("Locked")
 	b.pressed.connect(func() -> void: set_editing(id))
 	_list.add_child(b)
 	_who_btns.append(b)
 
 
+func _available(id: String) -> bool:
+	for b: Button in _who_btns:
+		if str(b.get_meta("who")) == id:
+			return not b.disabled
+	return false
+
+
 func _style_list() -> void:
 	for b: Button in _who_btns:
-		var on: bool = str(b.get_meta("who")) == _who
-		var col: Color = b.get_meta("col")
-		b.add_theme_stylebox_override("normal", BenchKit.holo(col if on else Color(col, 0.22), Color(col.r * 0.16, col.g * 0.16, col.b * 0.16, 0.8) if on else BenchKit.CARD_BG, 0.9 if on else 0.0, 8, 10))
-		b.add_theme_color_override("font_color", Color.WHITE if on else UITheme.CREAM)
+		(b as LockerTab).mark_selected(str(b.get_meta("who")) == _who)
 
 
 func _find_robot(rname: String) -> Robot:
@@ -291,9 +271,11 @@ func _find_robot(rname: String) -> Robot:
 	return null
 
 
-## Switches the editor to Lumi ("lumi") or a robot (its name).
+## Never instantiate a disabled category, including through a stale keyboard event.
 func set_editing(who: String) -> void:
-	if who == _who and _editor != null:
+	if who == "lumi":
+		who = "target:lumi"
+	if not _available(who) or (who == _who and _editor != null):
 		return
 	_who = who
 	Audio.play("click", 1.1, -8.0)
@@ -310,13 +292,26 @@ func _show_editor() -> void:
 	if ed == null:
 		return
 	_editor = ed
-	if _page:  # [ui7] list + detail editors bring their own modules; the rest sit on the glass page
+	_scroll.scroll_horizontal = 0
+	_scroll.scroll_vertical = 0
+	if _page:
+		# Bot and ship panels draw their own frames. The scroll hosts every editor.
 		var own: bool = ed is LockerEditors.BotEditor or ed is LockerEditors.ShipEditor
-		_page.add_theme_stylebox_override("panel", StyleBoxEmpty.new() if own else HoloFrame.glass(HoloFrame.GLASS_A, 0.55, 12))
-		_page.get_child(0).visible = not own
+		_page.add_theme_stylebox_override("panel", StyleBoxEmpty.new() if own else Inst.panel(10))
 	ed.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ed.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_host.add_child(ed)
+	if modules and ed is LumiBuilder:
+		# At 150% on a 720p laptop the builder's fixed three columns are a
+		# little wider than the page. Fit them as one unit, including the footer.
+		_fit = Control.new()
+		_fit.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		_host.add_child(_fit)
+		_fit.add_child(ed)
+		_fit.custom_minimum_size = ed.get_combined_minimum_size() * 0.8
+		_fit.resized.connect(_fit_builder)
+		_fit_builder()
+	else:
+		_host.add_child(ed)
 	if kind == "robot":
 		if ed.has_method("select_robot"):
 			ed.call("select_robot", _find_robot(_who))
@@ -324,12 +319,25 @@ func _show_editor() -> void:
 			_robot_editor = ed
 
 
+func _fit_builder() -> void:
+	if not _fit or not is_instance_valid(_editor):
+		return
+	var ratio := _fit.size / _editor.get_combined_minimum_size().max(Vector2.ONE)
+	var k := clampf(minf(ratio.x, ratio.y), 0.8, 1.0)
+	_editor.scale = Vector2.ONE * k
+	_editor.size = _fit.size / k
+
+
 func _clear_editor() -> void:
 	if _editor != null and is_instance_valid(_editor):
-		_host.remove_child(_editor)
-		var reg: Variant = _editors.get(_editor_kind)
+		_editor.get_parent().remove_child(_editor)
+		var reg: Variant = _editors.get(_editor_kind, _editors.get(_editor_kind.trim_prefix("target:")))
 		if not (reg is Control and reg == _editor):  # a registered Control is reused, not freed
 			_editor.queue_free()
+	if _fit:
+		_host.remove_child(_fit)
+		_fit.queue_free()
+		_fit = null
 	_editor = null
 	_robot_editor = null
 
@@ -374,42 +382,6 @@ func _make_editor(kind: String) -> Control:
 	return ed
 
 
-## Fleet paint: the liveries won from Requests (press to wear, again to take off).
-func _rebuild_paint() -> void:
-	for c: Node in _paint.get_children():
-		_paint.remove_child(c)
-		c.queue_free()
-	var owned: Array = Contracts.owned()
-	var any: bool = false
-	for it: Dictionary in Contracts.shop():
-		var id: String = str(it.get("id", ""))
-		var have: bool = id in owned
-		if not have:
-			continue  # [ui3] only the paints you own (nothing shown before it's unlocked)
-		var col: Color = Color.html(str(it.get("color", "#8fe8d8")))
-		var b := Button.new()
-		b.custom_minimum_size = Vector2(40, 40)
-		b.tooltip_text = "%s\n%s" % [tr(str(it.get("name", id))), tr(str(it.get("desc", ""))) if have else Contracts.block_reason(id)]
-		var on: bool = Liveries.equipped() == id
-		b.add_theme_stylebox_override("normal", UITheme.box(Color(col, 0.85) if have else Color(col, 0.12), Color.WHITE if on else Color(col, 0.4), 3 if on else 1, 20, 4))
-		b.add_theme_stylebox_override("hover", UITheme.box(Color(col, 1.0) if have else Color(col, 0.18), Color.WHITE, 2, 20, 4))
-		b.disabled = not have
-		if not have:
-			b.focus_mode = Control.FOCUS_NONE  # [ui3] locked chips aren't stops for the D-pad
-			b.custom_minimum_size = Vector2(28, 28)
-		b.pressed.connect(func() -> void:
-			if GameState.flags.get("livery", "") == id:
-				GameState.flags["livery"] = ""
-			else:
-				GameState.flags["livery"] = id
-			Audio.play("click", 1.2, -6.0)
-			_rebuild_paint())
-		_paint.add_child(b)
-		any = true
-	_paint.get_parent().get_child(_paint.get_index() - 1).visible = any
-	_paint.visible = any
-
-
 func _process(delta: float) -> void:
 	if _list == null:
 		return
@@ -418,10 +390,15 @@ func _process(delta: float) -> void:
 		return
 	_t = 0.0
 	if _bots_signature() != _bots_sig:
-		_rebuild_list()  # [ui7] keeps the section when it's still there
+		_rebuild_list()
+		if _editor_kind != _who:
+			_show_editor()
+		elif _editor is LockerEditors.BotEditor:
+			_editor.refresh_types()
 
 
 func _exit_tree() -> void:
 	# A registered Control editor outlives the panel: detach it so the next Locker can reuse it.
-	if _editor != null and is_instance_valid(_editor) and _editors.get(_editor_kind) is Control and _editors[_editor_kind] == _editor:
-		_host.remove_child(_editor)
+	var reg: Variant = _editors.get(_editor_kind, _editors.get(_editor_kind.trim_prefix("target:")))
+	if is_instance_valid(_editor) and reg is Control and reg == _editor:
+		_editor.get_parent().remove_child(_editor)

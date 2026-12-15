@@ -220,6 +220,39 @@ static func hiccup_marker(col: Color) -> Node3D:
 	return n
 
 
+## The ember-like rectangles from untextured quads were particularly visible
+## close to the lens. Use the same soft falloff for streaks and tiny splashes.
+static func _rain_material(color: Color) -> StandardMaterial3D:
+	var glow := GradientTexture2D.new()
+	glow.width = 32
+	glow.height = 32
+	glow.fill = GradientTexture2D.FILL_RADIAL
+	glow.fill_from = Vector2(0.5, 0.5)
+	glow.fill_to = Vector2(1.0, 0.5)
+	glow.gradient = Gradient.new()
+	glow.gradient.colors = PackedColorArray([Color.WHITE, Color(1, 1, 1, 0)])
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	mat.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_ALPHA
+	mat.distance_fade_min_distance = 2.6
+	mat.distance_fade_max_distance = 5.8
+	mat.albedo_texture = glow
+	mat.albedo_color = color
+	return mat
+
+
+## World-space particles keep falling where they started. The emitter and
+## its gravity must follow local up as Lumi travels around the globe.
+static func place_rain(rain_node: Node3D, at: Vector3) -> void:
+	var up := OrbitUp.up(at)
+	var frame := SphereGrid.frame(up) if OrbitUp.on_globe() else Basis.IDENTITY
+	rain_node.global_transform = Transform3D(frame, at)
+	(rain_node.get_node("Drops") as CPUParticles3D).gravity = -up * 12.0
+	(rain_node.get_node("Splash") as CPUParticles3D).gravity = -up * 9.0
+
+
 ## Rain: streaks around a moving centre (set position each frame) plus splashes.
 static func rain() -> Node3D:
 	var n := Node3D.new()
@@ -239,14 +272,9 @@ static func rain() -> Node3D:
 	drops.initial_velocity_max = 18.0
 	drops.position = Vector3(0, 16, 0)
 	var q := QuadMesh.new()
-	q.size = Vector2(0.025, 0.55)
-	var dm := StandardMaterial3D.new()
-	dm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	dm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	dm.albedo_color = Color(0.75, 0.85, 1.0, 0.38)
-	dm.billboard_mode = BaseMaterial3D.BILLBOARD_FIXED_Y
-	dm.disable_receive_shadows = true
-	q.material = dm
+	q.size = Vector2(0.038, 0.38)
+	q.material = _rain_material(Color(0.75, 0.85, 1.0, 0.57))
+	drops.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	drops.mesh = q
 	n.add_child(drops)
 	var splash := CPUParticles3D.new()
@@ -266,12 +294,8 @@ static func rain() -> Node3D:
 	splash.position = Vector3(0, 0.1, 0)
 	var sq := QuadMesh.new()
 	sq.size = Vector2(0.05, 0.05)
-	var sm := StandardMaterial3D.new()
-	sm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	sm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	sm.albedo_color = Color(0.85, 0.92, 1.0, 0.5)
-	sm.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
-	sq.material = sm
+	sq.material = _rain_material(Color(0.85, 0.92, 1.0, 0.45))
+	splash.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	splash.mesh = sq
 	n.add_child(splash)
 	return n

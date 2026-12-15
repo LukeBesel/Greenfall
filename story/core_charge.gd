@@ -16,6 +16,7 @@ extends Node
 const START := 0.04
 const BEATS: Array[int] = [25, 50, 75, 100]
 const CHECK_S := 1.5
+const WORK_GRACE_S := 24.0
 ## Weights: blooms, hex level points, Verdance Bloom progress (sum with START is 1.0).
 const W_BLOOMS := 0.16
 const BLOOMS_FULL := 40.0
@@ -32,6 +33,7 @@ var shown: float = START
 var _t: float = 0.0
 var _pending: Array[int] = []
 var _busy: bool = false
+var _work_wait := 0.0
 var _star: Node3D
 
 
@@ -151,7 +153,7 @@ func _ready() -> void:
 	if not GameState.flags.has("core_charge"):
 		GameState.flags["core_charge"] = START
 	shown = stored()
-	_pending = owed()  # [qa] reached before, not played through (a quit mid-film): plays again
+	_queue_beats(owed())  # [qa] reached before, not played through (a quit mid-film): plays again
 	_glow_model.call_deferred()
 	if GameState.flags.get("bloom_finale_seen", false) and world:
 		_park_ark.call_deferred()
@@ -197,6 +199,17 @@ func measure() -> float:
 	return compute(blooms, levels, bloom_progress(m), Bloom.is_done("verdance_bloom"))
 
 
+## Charge and light belong to each planet. The garden memory and the
+## first sight of the Cradle tell Verdance's story. Retire only this
+## world's copy, including any old film that was pending at departure.
+func _queue_beats(beats: Array[int]) -> void:
+	for beat: int in beats:
+		if beat in [25, 75] and Homeward.current_planet() != 0:
+			mark_played(beat)
+		else:
+			_pending.append(beat)
+
+
 func _process(delta: float) -> void:
 	shown = lerpf(shown, stored(), clampf(delta * 2.0, 0.0, 1.0))
 	_update_star()
@@ -204,10 +217,26 @@ func _process(delta: float) -> void:
 	if _t < CHECK_S or world == null:
 		return
 	_t = 0.0
-	for b: int in store(measure()):
-		_pending.append(b)
+	_queue_beats(store(measure()))
 	if not _pending.is_empty() and not _busy and _quiet():
+		if _pending[0] in [25, 75] and not _can_film(world.get("patch") as Patch):
+			_work_wait += CHECK_S
+			return
+		_work_wait = 0.0
 		_play(_pending.pop_front())
+
+
+## Never take the camera on the deck or in the middle of a bale press.
+## Give Lumi time to unload or finish a scoop and let the radio finish.
+## A long haul or an automatic collector mustn't postpone a memory forever.
+func _can_film(player: Patch) -> bool:
+	if player != null and (player._cubing > 0.0 or Bellford.deck_at(player.global_position)):
+		return false
+	if _work_wait >= WORK_GRACE_S:
+		return true
+	if player != null and (not player.carried.is_empty() or player.compartment.pending > 0.0):
+		return false
+	return not is_instance_valid(Subtitles.current) or not Subtitles.current.is_busy()
 
 
 ## Nothing else owns the screen right now.
@@ -244,7 +273,10 @@ func _play(beat: int) -> void:
 	print("[core] beat %d%%" % beat)
 	match beat:
 		25:
-			await _beat_memory()
+			# The film already names the milestone and lets WREN confirm the signal.
+			var skipped := await _beat_memory()
+			if skipped or not Settings.subtitles_enabled:
+				EventBus.toast.emit(tr("Bloom Core 25%: WREN's signal is clear now."), "story")
 		50:
 			await _beat_glow()
 		75:
@@ -260,7 +292,7 @@ func _play(beat: int) -> void:
 
 # --- 25%: the signal clears, a memory of the garden deck ---------------------------------
 
-func _beat_memory() -> void:
+func _beat_memory() -> bool:
 	var c := Cine.new()
 	c.world = world
 	world.add_child(c)
@@ -276,16 +308,16 @@ func _beat_memory() -> void:
 	if model:
 		model.flash()
 		model.set_happy(1.0)
-	Audio.play("chime", 1.2, -8.0)
+	Audio.film_cue("chime", 1.2, -8.0)
 	c.caption(tr("Bloom Core  25%"))
 	c.wren(tr("There. The signal holds now. I can hear you clearly, Lumi."), 1)
 	if await c.hold(4.6):
 		await c.end()
-		return
+		return true
 	c.fade_to(1.0, 0.6)
 	if await c.hold(0.7):
 		await c.end()
-		return
+		return true
 	var st: SpaceStage = c.open_stage()
 	st.show_set("garden")
 	c.memory_tint(true)
@@ -316,7 +348,7 @@ func _beat_memory() -> void:
 		await get_tree().process_frame
 	lumi.beam_at(null)
 	await c.end()
-	EventBus.toast.emit(tr("Bloom Core 25%: WREN's signal is clear now."), "story")
+	return c.skipped
 
 
 # --- 50%: the glow comes back -------------------------------------------------------------
@@ -334,9 +366,10 @@ func _beat_glow() -> void:
 	Vfx.burst("big_sparkle", p + gu * 1.0, Color(0.5, 1.0, 0.85), 1.2)
 	Vfx.burst("sparkle", p + gu * 0.6, Color(0.7, 1.0, 0.6), 1.0)
 	Audio.play("fanfare", 1.3, -10.0)
-	EventBus.toast.emit(tr("Bloom Core 50%: Lumi's glow is back, brighter than it has been in years."), "story")
-	if world.get("wren") != null:
-		world.wren.line_started.emit(tr("Half charged. You're glowing, Lumi. Properly glowing. I'd forgotten you could be this bright."), 2)
+	if Homeward.current_planet() == 0:
+		EventBus.toast.emit(tr("Bloom Core 50%: Lumi's glow is back, brighter than it has been in years."), "story")
+		if world.get("wren") != null:
+			world.wren.line_started.emit(tr("Half charged. You're glowing, Lumi. Properly glowing. I'd forgotten you could be this bright."), 2)
 	await get_tree().create_timer(2.0).timeout
 
 
@@ -399,8 +432,8 @@ func _beat_ark_star() -> void:
 				model.set_happy(1.0)
 		if t > 7.0 and said == 1:
 			said = 2
-			c.wren(tr("That's the Cradle. When your core lit up, the ark heard it. She turned around. We're coming back for you."), 2)
-			Audio.play("chime", 0.9, -10.0)
+			c.wren(tr("That's the Cradle. I can see your lamp from here. Can you see mine?"), 2)
+			Audio.film_cue("chime", 0.9, -10.0)
 		await get_tree().process_frame
 	await c.end()
 	star.queue_free()
@@ -409,7 +442,7 @@ func _beat_ark_star() -> void:
 		sd.frozen = froze
 	if model:
 		model.look_toward(null)
-	EventBus.toast.emit(tr("Bloom Core 75%: the Cradle is on its way home. Look for it crossing the night sky."), "story")
+	EventBus.toast.emit(tr("Bloom Core 75%. Look for the Cradle crossing the night sky."), "story")
 
 
 ## The ark seen from the ground: a bright steady point with a soft halo (no fog on it).

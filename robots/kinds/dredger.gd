@@ -8,6 +8,7 @@ extends RefCounted
 ## hangs closed, plumb under the jib tip, and sways a little as the float rolls.
 ## Pale warm shell, deep sea green on the hull bands and crane, dark mechanics, stained waterline.
 
+const WetSalvage := preload("res://robots/kinds/wet_salvage.gd")
 const GREEN := Color(0.16, 0.42, 0.36)
 const PALE := Color(0.84, 0.8, 0.7)
 const MINT := Color(0.45, 1.0, 0.6)
@@ -122,6 +123,7 @@ static func build(v: RobotVisual) -> void:
 			bottom = dark
 			deck_mat = v._gloss(Color(0.11, 0.2, 0.18), 0.6, 0.0, 0.2)
 			strip_col = MINT
+	v.theme_paint(green, pale, hull)
 	var b: Node3D = v._body
 	var deck: float
 	if hov:
@@ -322,24 +324,32 @@ static func _crane(v: RobotVisual, b: Node3D, deck: float, accent: Material, pal
 	v._mi(rod, ProcMesh.cyl(0.013, 0.013, 0.2, 8), steel, Vector3(0, 0.1, 0))
 	# Hang point at the jib tip: cable and grab hang plumb from it and swing.
 	var hang := v._node(crane, Vector3.ZERO)
-	var cable := v._mi(hang, ProcMesh.cyl(0.007, 0.007, 1.0, 6), Mats.rubber(Color(0.07, 0.07, 0.075)), Vector3.ZERO)
+	var cable := v._mi(hang, ProcMesh.cyl(0.012, 0.012, 1.0, 6), Mats.rubber(Color(0.07, 0.07, 0.075)), Vector3.ZERO)
 	var grab := v._node(hang, Vector3.ZERO)
 	v._mi(grab, _rb(Vector3(0.1, 0.07, 0.17), 0.018, 1), pale, Vector3(0, -0.035, 0))
 	v._mi(grab, ProcMesh.cyl(0.014, 0.014, 0.19, 8), dark, Vector3(0, -0.075, 0), Vector3(90, 0, 0))
 	# Clamshell: two rounded half-buckets hinged on the pin, dark where they meet (the inside).
-	var jaw_mat: StandardMaterial3D = _plain(Color.WHITE, 0.45, 0.6)
+	var jaw_mat: StandardMaterial3D = _plain(Color.WHITE, 0.36, 0.43)
 	jaw_mat.vertex_color_use_as_albedo = true
-	var steel_c: Color = Color(0.36, 0.36, 0.37) if lk != "salvage" else Color(0.36, 0.29, 0.22)
+	jaw_mat.vertex_color_is_srgb = true
+	var steel_c := Color("#858880") if lk != "salvage" else Color("#91694b")
 	var jaws: Array[Node3D] = []
 	for s: float in [-1.0, 1.0]:
 		var j := v._node(grab, Vector3(0, -0.075, 0))
-		var shell_part := ProcMesh.part(_rb(Vector3(0.07, 0.125, 0.18), 0.045, 2), ProcMesh.xf(Vector3(s * 0.036, -0.062, 0)), steel_c)
+		var shell_part := ProcMesh.part(_rb(Vector3(0.086, 0.125, 0.193), 0.045, 2), ProcMesh.xf(Vector3(s * 0.044, -0.062, 0)), steel_c)
 		var inside := ProcMesh.part(ProcMesh.box(Vector3(0.004, 0.1, 0.15)), ProcMesh.xf(Vector3(s * 0.0005, -0.065, 0)), Color(0.03, 0.03, 0.03))
-		v._mi(j, ProcMesh.merge([shell_part, inside]), jaw_mat, Vector3.ZERO)
+		# High-visibility bands on the wet jaws and tooth caps on the working edge.
+		var jaw := [shell_part, inside]
+		jaw.append(ProcMesh.part(_rb(Vector3(0.023, 0.047, 0.178), 0.01, 1), ProcMesh.xf(Vector3(s * 0.081, -0.056, 0)), Color("#fbb23d")))
+		for z: float in [-0.062, 0.0, 0.062]:
+			jaw.append(ProcMesh.part(ProcMesh.box(Vector3(0.049, 0.026, 0.036)), ProcMesh.xf(Vector3(s * 0.029, -0.123, z), Vector3(0, 0, s * 18)), Color("#c3cbcc")))
+		v._mi(j, ProcMesh.merge(jaw), jaw_mat, Vector3.ZERO)
 		j.set_meta("side", s)
 		jaws.append(j)
 	v._emitter = v._node(grab, Vector3(0, -0.2, 0))
-	v.set_meta("dr", {"crane": crane, "jib": jib, "barrel": barrel, "rod": rod, "hang": hang, "cable": cable,
+	var catch_ := WetSalvage.new()
+	b.add_child(catch_)
+	v.set_meta("dr", {"catch": catch_, "crane": crane, "jib": jib, "barrel": barrel, "rod": rod, "hang": hang, "cable": cable,
 		"grab": grab, "jaws": jaws, "t": 0.0, "pose": IDLE.duplicate(), "sway": Vector2.ZERO, "sway_v": Vector2.ZERO,
 		"tip_prev": Vector3.ZERO, "tip_v": Vector3.ZERO, "trim": 0.0, "first": true})
 	_pose(v, IDLE)
@@ -449,6 +459,15 @@ static func animate(v: RobotVisual, speed: float, working: bool, delta: float) -
 	var breeze: float = sin(v._t * 0.9 + 1.3) * 0.015
 	hang.rotation.z = -roll.x + sw.x + breeze
 	hang.rotation.x = -roll.y - sw.y - clampf(speed * 0.08, 0.0, 0.12) + breeze * 0.5
+	# Lift a wet bundle between the closing jaws. On the return stroke it drops through
+	# the coaming, starting exactly where the swinging grab released it.
+	var catch_: WetSalvage = d["catch"]
+	var phase := fmod(float(d["t"]), CYCLE_S) / CYCLE_S
+	if working and phase >= 0.30 and phase < 0.78:
+		var grip: Transform3D = d["crane"].transform * hang.transform * d["grab"].transform
+		catch_.carry(grip.translated_local(Vector3(0, -0.208, 0)), 0.9 * smoothstep(0.30, 0.38, phase))
+	else:
+		catch_.release(v.hopper_point, working and phase >= 0.78, dt)
 	# The head turns on its neck to watch the grab (the generic glance and nod ride on top).
 	var neck: Node3D = d.get("neck")
 	if neck != null:

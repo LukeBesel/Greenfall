@@ -7,7 +7,8 @@ extends Node
 ## builds the Homeward launch complex and the last-seed bed at Verdance's Cradle Returns, and
 ## routes the rocket's interplanetary flights (automation/rocket.gd calls start_flight / travel).
 ## Attached by systems/late_director.gd. Dev hooks:
-##   --open=system            open the solar-system map        --planet=N   start on system planet N
+##   --open=system            open the solar-system map
+##   --planet-start=ochre     start fresh on a campaign planet by ID (CradleMode.boot)
 ##   --planet-restore[=S]     fast-forward: this planet restored S seconds in (default 3)
 ##   --system-done            every planet restored, all relics, Mk VI drive (the ending is next)
 ##   --drive=N                set the interplanetary drive tier (5, 6, 7)
@@ -22,7 +23,14 @@ extends Node
 ##   --fly-planet=N[,S]       launch the rocket to system planet N after S seconds (no checks)
 
 const CHECK_S: float = 3.0
+const RENEWAL_VOICE_DUE := "verdance_lights_voice_pending"
+const OCHRE_VOICE_DUE := "ochre_return_voice_pending"
+const ARRIVAL_DUE := {"ochre": OCHRE_VOICE_DUE, "verdance": "verdance_return_voice_pending"}
+const OrbitEmblem := preload("res://ui/orbit_emblem.gd")
 const BED_OFFSET := Vector3(10.5, 0.0, 4.5)  # [ship] clear of the Mk VII landing pad (radius ~8.7)
+
+## Keep the north-south lane open, clear of the ship hull and its disembark spot.
+const YARD_BED_OFFSET := Vector3(-2.5, 0.0, 8.0)
 
 var world: Node
 var map: SystemMap
@@ -31,6 +39,9 @@ var _bed: Node3D
 var _complex: Node3D
 var _queue: Array[String] = []
 var _busy: bool = false
+var _opening_letter := false
+var _welcoming := ""
+var _arrival_notice := ""
 var tbc: ToBeContinued  # [end] the end card (ui/to_be_continued.gd)
 
 
@@ -74,21 +85,28 @@ func _setup() -> void:
 		Homeward.state()["answered"] = true
 		GameState.flags["cradle_answered"] = true
 		Homeward.save()
-	# The interplanetary rocket travels with Lumi: keep the best in-planet tier on every planet.
-	var best: int = maxi(int(GameState.flags.get("rocket_tier", 1)), int(Homeward.state().get("rocket_tier", 1)))
-	GameState.flags["rocket_tier"] = best
-	Homeward.state()["rocket_tier"] = best
+	# Fresh and migrated starts can reach the director without a game_loaded signal.
+	CradleMode.restore_rocket()
 	Homeward.mirror_stats()
+	# The loader captured the first-flight stamp before this scene existed.
+	GameState.flags.erase("home_first_orbit")
+	_restore_records()
 	_dress_planet.call_deferred()
 	_build_home_site.call_deferred()
+	_restore_arrival()
+	if DevHooks.get_s("open", "") == "system":
+		_dev_open_map.call_deferred()
+
+
+func _restore_arrival() -> void:
 	if GameState.flags.has("home_arrived_planet"):
 		var k: int = int(GameState.flags["home_arrived_planet"])
 		GameState.flags.erase("home_arrived_planet")
-		get_tree().create_timer(6.0, false).timeout.connect(func() -> void: _arrival_beat(k))
+		_schedule_arrival(k)
+	elif ARRIVAL_DUE.has(_pid()) and Homeward.beat_done(ARRIVAL_DUE[_pid()]):
+		_arrival_beat.call_deferred(Homeward.current_planet())
 	elif Homeward.current_planet() > 0 and not Homeward.beat_done("%s_arrive" % _pid()):
 		get_tree().create_timer(8.0, false).timeout.connect(func() -> void: _arrival_beat(Homeward.current_planet()))
-	if DevHooks.get_s("open", "") == "system":
-		_dev_open_map.call_deferred()
 
 
 ## Deferred from _setup (--open=system) as a method: the engine drops it if this node is freed first (tests/test_deferred_calls.gd).
@@ -235,10 +253,18 @@ func _process(delta: float) -> void:
 	if _t < CHECK_S:
 		return
 	_t = 0.0
+	# Crews can still move in the departing scene, after its last save.
+	# Only their work up to the boarding checkpoint belongs to this slot.
+	if world and world.get("launching") == true:
+		return
+	record_survey(Homeward.measure_current())
+
+
+func record_survey(share: float) -> void:
 	if Homeward.current_planet() < 0:
 		return
 	var before: float = Homeward.stored_pct(Homeward.current_planet())
-	var got: Array[int] = Homeward.store_current(Homeward.measure_current())
+	var got: Array[int] = Homeward.store_current(share)
 	var now: float = Homeward.stored_pct(Homeward.current_planet())
 	if Audio.has_method("set_restoration"):
 		Audio.call("set_restoration", now)
@@ -252,10 +278,19 @@ func _process(delta: float) -> void:
 		_on_restored(got)
 		ending_tick()
 		return
+	# An old best of 100% can predate the Wend letter. It cannot cross
+	# the threshold again. Require the whole active survey and tools,
+	# since a closed release could reach that best without them.
+	if k == 0 and before >= 1.0 and share >= 1.0 and not Homeward.beat_done(Homeward.GREEN_LOG) \
+			and not Homeward.beat_done(Homeward.GREEN_SHOWN) and Homeward.cap_for(0) >= 1.0:
+		var sites := OrbitSites.of(world)
+		if sites and sites.sm and sites.sm.planet_id == "verdance" and sites.sm.planet_fraction() >= 1.0:
+			Homeward.mark_beat(Homeward.GREEN_LOG)
+			_restore_records()
 	# Older saves: already past the first planet's exit. [v7play] A drive built with the six stations
 	# awake is not "past": the beat is still owed (the drive could be bought in the seconds before
 	# this check, e.g. right after a reload), so it is spoken, not marked silently.
-	var past: bool = k == 0 and (Homeward.answered() or (Homeward.drive() >= 5 and not StoryArc.leave_open(0)))
+	var past: bool = k == 0 and not Homeward.first_repair_route() and (Homeward.answered() or (Homeward.drive() >= 5 and not StoryArc.leave_open(0)))
 	if not ("exit" in _queue) and not Homeward.beat_done(StoryArc.exit_beat(k)) and (past or StoryArc.leave_open(k)):
 		if past:
 			Homeward.mark_beat(StoryArc.exit_beat(k))
@@ -355,25 +390,70 @@ func maybe_show_tbc() -> bool:
 	return true
 
 
+## Each planet keeps its own Codex. Restore documents from their recorded
+## beats even when the pilot left before the next world checkpoint.
+func _restore_records() -> void:
+	for id: String in Homeward.cfg().get("docs", {}):
+		if Homeward.beat_done(id):
+			Codex.unlock("homeward:" + id)
+	# A map or a flight can hold the reading until after the scene exits.
+	# Credit only the stored survey milestones. Keep the voice, rewards and
+	# arrival records separate from reading a recovered letter.
+	var chart := float(Homeward.cfg().get("chart_at", 0.5))
+	for k: int in range(1, Homeward.planets().size()):
+		if Homeward.stored_pct(k) >= chart:
+			Codex.unlock("homeward:%s_half" % _pid(k))
+		if Homeward.restored(k):
+			Codex.unlock("homeward:%s_restored" % _pid(k))
+	# The celebration itself is proof for a completed older profile
+	# missing only its letter. Never consume a pending first celebration.
+	if Homeward.restored(0) and Homeward.beat_done(Homeward.GREEN_SHOWN) and not Homeward.beat_done(Homeward.GREEN_LOG):
+		Codex.unlock("homeward:" + Homeward.GREEN_LOG)
+	if Homeward.current_planet() == 0 and Homeward.restored(0) and Homeward.beat_done(Homeward.GREEN_LOG) \
+			and not Homeward.beat_done(Homeward.GREEN_SHOWN) and "restored:0" not in _queue:
+		_queue.append("restored:0")
+
+
 func _on_restored(got: Array[int]) -> void:
 	for k: int in got:
-		_queue.append("restored:%d" % k)
+		if k == 0 and Homeward.beat_done(Homeward.GREEN_LOG):
+			_restore_records()
+		else:
+			_queue.append("restored:%d" % k)
 	_pump()
 
 
 func _quiet() -> bool:
+	if Loader.active or SaveManager.in_flight():
+		return false
 	if world.has_method("any_modal_open") and world.any_modal_open():
 		return false
 	if bool(world.get("launching")) or BloomFinale.playing or CradleAnswers.playing or Homecoming.playing or VerdanceEnding.playing:
 		return false
 	if map and map.is_open:
 		return false
+	# Local shuttle hops leave the world running. The final block can
+	# be cleared in those seconds, or behind the rocket and map overlays.
+	var orbit := world.get("orbit") as SliceOrbit
+	if orbit:
+		if orbit.overlay_open():
+			return false
+		if orbit.sites and orbit.sites.hop and orbit.sites.hop.flying:
+			return false
 	var ld: LateDirector = LateDirector.of(world)
 	return not (ld and ld.story_busy())
 
 
 func _pump() -> void:
-	if _busy or _queue.is_empty() or not _quiet():
+	if _busy or not is_instance_valid(world):
+		return
+	if _queue.is_empty():
+		if Homeward.beat_done(RENEWAL_VOICE_DUE) or Homeward.beat_done(Homeward.SYSTEM_VOICE_DUE):
+			_send_renewal_line()
+		return
+	if not _quiet():
+		return
+	if _queue.front() == "restored:0" and Homeward.beat_done(Homeward.GREEN_LOG) and not _renewal_turn():
 		return
 	var b: String = _queue.pop_front()
 	_busy = true
@@ -398,6 +478,13 @@ func _exit_beat(k: int) -> void:
 	print("[arc] %s exit: %s" % [_pid(k), StoryArc.format_meter(m)])
 
 
+func _codex_notice(doc: Dictionary) -> String:
+	if doc.is_empty():
+		return ""
+	var journal := tr("Codex") if Settings.last_input_pad else tr("Codex  [%s]") % Settings.glyph("open_codex")
+	return "%s  ·  %s" % [journal, tr(str(doc["title"]))]
+
+
 ## Shows a planet document (data/homeward.json docs) once per profile.
 func _doc_beat(key: String, wren_key: String) -> void:
 	if Homeward.beat_done(key):
@@ -407,53 +494,259 @@ func _doc_beat(key: String, wren_key: String) -> void:
 	Codex.unlock("homeward:" + key)
 	if world.get("wren") != null and wren_key != "":  # [v7arc] "" when the story arc spoke already
 		world.wren.say(wren_key, 1.0, true)
+	# Let the pilot choose when to read. An automatic pause here cut into
+	# WREN's directions back to the ship seconds after touchdown.
+	if not doc.is_empty() and key.ends_with("_arrive"):
+		var notice := _codex_notice(doc)
+		if key == "ochre_arrive" and _welcoming == "ochre":
+			_arrival_notice = notice
+		else:
+			EventBus.toast.emit(notice, "story")
+		return
 	if not doc.is_empty() and world.get("doc_view") != null and DisplayServer.get_name() != "headless":
+		_opening_letter = true
 		get_tree().create_timer(3.0, false).timeout.connect(func() -> void:
+			_opening_letter = false
 			if _quiet():
 				world.doc_view.show_doc(doc))
 	if not doc.is_empty():
 		EventBus.toast.emit(tr("Intercepted: %s") % tr(str(doc.get("title", ""))), "story")
 
 
+func _schedule_arrival(k: int) -> void:
+	var sites := OrbitSites.of(world)
+	if _pid(k) == "ochre" and sites and sites.hop and not Loader.flight_destination.is_empty():
+		# A skipped approach can be over before the timer fires. At that
+		# point Lumi can already be boarding for home. Record the memo at
+		# touchdown, while the town title still holds the radio.
+		sites.hop.hopped.connect(_arrival_beat.bind(k).unbind(1), CONNECT_ONE_SHOT)
+		return
+	if _pid(k) != "ochre" and Homeward.beat_done(OCHRE_VOICE_DUE):
+		_acknowledge_return("ochre")  # Flying away already demonstrates the route.
+	if _pid(k) == "verdance" and not Homeward.beat_done("verdance_arc_arrive") and sites and sites.hop and not Loader.flight_destination.is_empty():
+		# Even a skipped descent checkpoints at touchdown. Save the pending
+		# welcome then, but let the crew report take the first radio slot.
+		sites.hop.hopped.connect(Homeward.mark_beat.bind(ARRIVAL_DUE.verdance).unbind(1), CONNECT_ONE_SHOT)
+	get_tree().create_timer(6.0, false).timeout.connect(_arrival_beat.bind(k))
+
+
 func _arrival_beat(k: int) -> void:
 	if k < 0:
 		return
+	# The arrival timer also runs while the world streams. A long warmup
+	# must not spend the first welcome or open a document over the flight.
+	await Loader.wait_done()
+	var sites := OrbitSites.of(world)
+	if sites and sites.hop and sites.hop.flying:
+		await sites.hop.hopped
+		if sites.hop._out_tw:
+			await get_tree().create_timer(HubHop.CANOPY_OPEN_S + HubHop.BOARD_S, false).timeout
 	# [v7arc] WREN's arrival lines for this planet (data/story_arc.json), on the first rocket landing.
 	var arc: Array[String] = StoryArc.arrive_lines(k)
-	var akey: String = "%s_arc_arrive" % _pid(k)
-	if not arc.is_empty() and not Homeward.beat_done(akey):
-		Homeward.mark_beat(akey)
-		StoryArc.speak(world, arc)
+	var pid := _pid(k)
+	var akey := "%s_arc_arrive" % pid
+	if not arc.is_empty() and not Homeward.beat_done(akey) and _welcoming.is_empty():
+		var wr := world.get("wren") as Wren
+		if ARRIVAL_DUE.has(pid) and wr and wr.awake() and Settings.subtitles_enabled and is_instance_valid(Subtitles.current):
+			_welcoming = pid
+			Homeward.mark_beat(ARRIVAL_DUE[pid])
+			for n: int in arc.size():
+				wr.speak(arc[n], wr.stage(), true, Callable(), _return_line_started if n == arc.size() - 1 else Callable())
+		else:
+			_acknowledge_return(pid)
+			StoryArc.speak(world, arc)
 	if k == 0:
 		return
 	var d: Dictionary = Homeward.planet_def(k)
-	EventBus.toast.emit(tr("%s: %s") % [Homeward.planet_name(k), tr(str(d.get("twist", "")))], "story")
-	_doc_beat("%s_arrive" % str(d["id"]), "" if not arc.is_empty() else "home_arrive")
-	GameState.inc_stat("planets_landed")
+	var arrival := "%s_arrive" % str(d["id"])
+	if not Homeward.beat_done(arrival):
+		if arc.is_empty():
+			EventBus.toast.emit(tr("%s: %s") % [Homeward.planet_name(k), tr(str(d.get("twist", "")))], "story")
+		_doc_beat(arrival, "" if not arc.is_empty() else "home_arrive")
+
+
+## An arrival title can pause the radio for several seconds. Credit the
+## explanation only when its last page has actually cleared the bar.
+func _return_line_started() -> void:
+	if is_instance_valid(Subtitles.current):
+		Subtitles.current.line_done.connect(_arrival_line_done)
+	else:
+		_acknowledge_return(_welcoming)
+
+
+func _acknowledge_return(pid: String) -> void:
+	_welcoming = ""
+	if ARRIVAL_DUE.has(pid):
+		(Homeward.state()["beats"] as Array).erase(ARRIVAL_DUE[pid])
+	Homeward.mark_beat("%s_arc_arrive" % pid)
+
+
+func _arrival_line_done(speaker: String) -> void:
+	var task := world.get("objectives") as Objectives
+	if not _welcoming.is_empty():
+		if speaker != "wren":
+			return
+		_acknowledge_return(_welcoming)
+		# Juno gets the next radio slot to explain the tools or show the first scoop.
+		if not _arrival_notice.is_empty() and task and Glim.is_found() and not task.guide_off() and Settings.subtitles_enabled:
+			return
+	elif speaker != "glim":
+		return
+	Subtitles.current.line_done.disconnect(_arrival_line_done)
+	# The memo is already in the Codex. Its optional prompt belongs only to this job.
+	if not _arrival_notice.is_empty() and _quiet() and _pid() == "ochre" and (not task or task.current().get("id") == "ochre_depot"):
+		EventBus.toast.emit(_arrival_notice, "story")
+	_arrival_notice = ""
+
+
+func _renewal_turn() -> bool:
+	var sites := OrbitSites.of(world)
+	if sites and sites.purpose and sites.purpose.title_node():
+		return false
+	var subs := Subtitles.current
+	return not Subtitles.film_holds_toasts and not (is_instance_valid(subs) and (subs.is_busy() or subs.hushed()))
+
+
+## A flight or Quit can close the scene after the title, while WREN's
+## subtitle is still waiting. Let the letter and its receipt finish first.
+func _renewal_line_ready(five: bool) -> bool:
+	if Homeward.done() or GameState.flags.get("home_last_seed", false) or Homeward.ends_here():
+		return false
+	if five != Homeward.beat_done(Homeward.SYSTEM_VOICE_DUE):
+		return false
+	if five:
+		var subs := Subtitles.current
+		if _opening_letter or (is_instance_valid(subs) and subs.is_busy("toast:story")):
+			return false
+		if Homeward.current_planet() < 0 or not Homeward.all_restored():
+			return false
+	elif Homeward.current_planet() != 0 or not Homeward.restored(0) or not Homeward.beat_done(RENEWAL_VOICE_DUE):
+		return false
+	# Leave the report pending through a full radio window. It can
+	# become obsolete while waiting, for example at the last seed.
+	var bar := Subtitles.current
+	if Settings.subtitles_enabled and is_instance_valid(bar) and not bar.guide_ready():
+		return false
+	return _quiet() and _renewal_turn()
+
+
+func _send_renewal_line() -> void:
+	if Homeward.done() or GameState.flags.get("home_last_seed", false):
+		_renewal_spoken()  # The invitation at the planted seed takes over.
+		return
+	var five := Homeward.beat_done(Homeward.SYSTEM_VOICE_DUE)
+	var voice := world.get("wren") as Wren
+	if voice and voice.awake() and voice.queued() == 0 and _renewal_line_ready(five):
+		var line := tr("I left one light on for you, Lumi. You lit up five whole worlds.") if five \
+				else tr("I left one light on for you, Lumi. You lit up a whole planet.")
+		voice.speak(line, voice.stage(), true, _renewal_line_ready.bind(five), _renewal_started.bind(five))
+
+
+func _renewal_started(five: bool) -> void:
+	var bar := Subtitles.current
+	# Continue during the report should restore only the unfinished voice.
+	if Settings.subtitles_enabled and is_instance_valid(bar) and bar.on_read("wren", _renewal_finished.bind(five)):
+		return
+	_renewal_finished(five)
+
+
+func _renewal_finished(five: bool) -> void:
+	if five == Homeward.beat_done(Homeward.SYSTEM_VOICE_DUE):
+		_renewal_spoken()
+
+
+func _renewal_spoken() -> void:
+	(Homeward.state()["beats"] as Array).erase(RENEWAL_VOICE_DUE)
+	(Homeward.state()["beats"] as Array).erase(Homeward.SYSTEM_VOICE_DUE)
+	Homeward.save()
+
+
+func _renewal_cheer() -> void:
+	if Settings.reduced_motion:
+		return
+	var companion := GlimDirector.of(world)
+	if companion and is_instance_valid(companion.bot):
+		companion.bot.celebrate()
+	var pilot := world.get("patch") as Patch
+	if pilot and Settings.last_input_pad:
+		pilot.rumble(0.16, 0.09, 0.15)
 
 
 func _restored_beat(k: int) -> void:
+	if k == 0 and Homeward.beat_done(Homeward.GREEN_SHOWN):
+		return
 	var d: Dictionary = Homeward.planet_def(k)
 	if Homeward.ends_here():  # [end] the finale and the end card said it; no "System: 20%" toast
 		print("[home] planet %d %s restored" % [k, str(d["id"])])
 		return
-	Audio.play("fanfare", 0.9, -4.0)
-	if world.get("patch") != null:
-		Vfx.burst("big_sparkle", (world.patch as Node3D).global_position + Vector3(0, 1.5, 0), Color(0.7, 1.0, 0.6))
+	var renewed := k == 0 and Homeward.beat_done(Homeward.GREEN_LOG)
+	if renewed:
+		# Recall the first sprout. Leave a chosen song alone, and keep
+		# the feedback on the reward slider when music is disabled.
+		if Audio.music_enabled and Settings.music_volume > 0.0 and Tunes.now_playing() == "" \
+				and not Audio.is_music_hushed() and not Audio.is_score_muted():
+			Audio.music_sting("first_sprout")
+		else:
+			Audio.play("chime", 0.9, -6.0)
+	else:
+		Audio.play("fanfare", 0.9, -4.0)
+		if world.get("patch") != null:
+			var at := (world.patch as Node3D).global_position
+			Vfx.burst("big_sparkle", at + WorldUp.at(world, at) * 1.5, Color(0.7, 1.0, 0.6))
 	var line: String = tr("%s is restored. System: %d%%.") % [Homeward.planet_name(k), int(floor(Homeward.system_pct() * 100.0 + 0.0001))]
 	var rid: String = str(d.get("relic", ""))
 	if rid != "":
 		line += "  " + tr("Relic: %s. Heirloom pick +1 (Ark Bridge).") % tr(str(Homeward.relic_def(rid).get("name", rid)))
+	if renewed:
+		var sites := OrbitSites.of(world)
+		if sites and sites.purpose:
+			# Let the title point to WREN's letter without pausing the celebration.
+			var letter: Dictionary = Homeward.cfg().get("docs", {}).get(Homeward.GREEN_LOG, {})
+			sites.purpose.show_renewal(_codex_notice(letter))
+			var title := sites.purpose.title_node()
+			if title and sites.sm and sites.sm.planet_id == "verdance" and sites.sm.nearest >= 0:
+				var lamps := sites.sm._power_of(sites.sm.nearest) as SitePower.SiteLights
+				var pilot := world.get("patch") as Node3D
+				if lamps and is_instance_valid(lamps.life) and pilot and pilot.is_inside_tree():
+					lamps.life.welcome_home(title, pilot.global_position)
+			if title:
+				# The first frame is transparent. Keep this job while the leaf
+				# opens. The current title holds _renewal_turn, and dismissing
+				# it cancels its tween so the next quiet moment can retry.
+				_queue.push_front("restored:0")
+				var beat := title.create_tween()
+				beat.tween_interval(OrbitEmblem.LEAF_OPEN_S)
+				beat.tween_callback(_renewal_cheer)
+				beat.tween_interval(OrbitEmblem.LEAF_FULL_S - OrbitEmblem.LEAF_OPEN_S)
+				beat.tween_callback(_renewal_visible.bind(title))
+				return
 	EventBus.toast.emit(line, "story")
+	_finish_restoration(k, renewed)
+
+
+func _renewal_visible(title: Control) -> void:
+	if title.is_queued_for_deletion() or not title.is_visible_in_tree() or not _quiet():
+		return
+	if Homeward.current_planet() != 0 or not Homeward.restored(0):
+		return
+	_queue.erase("restored:0")
+	if not Homeward.beat_done(Homeward.GREEN_SHOWN):
+		_finish_restoration(0, true)
+
+
+func _finish_restoration(k: int, renewed: bool) -> void:
+	if renewed:
+		var voice := world.get("wren") as Wren
+		if voice and voice.awake() and not Homeward.all_restored():
+			# One profile write records the title and the still-unheard line.
+			(Homeward.state()["beats"] as Array).append(RENEWAL_VOICE_DUE)
+		Homeward.mark_beat(Homeward.GREEN_SHOWN)
+	var d := Homeward.planet_def(k)
 	print("[home] planet %d %s restored (system %.0f%%)" % [k, str(d["id"]), Homeward.system_pct() * 100.0])
 	if k > 0:
-		_doc_beat("%s_restored" % str(d["id"]), "home_restored")
-	if Homeward.system_pct() >= 0.9999:
-		get_tree().create_timer(9.0, false).timeout.connect(func() -> void:
-			# [v7arc] Every planet at 100% is the optional extra: home only needs fuel and power.
-			EventBus.toast.emit(tr("Every planet in the system is alive. The Settlers will wake to five green worlds."), "story")
-			if world.get("wren") != null:
-				world.wren.say("home_system_done", 1.0, true))
+		# A single report for the fifth world. The card follows the pilot
+		# through the trip back, the ship purchase and planting the seed.
+		_doc_beat("%s_restored" % str(d["id"]), "" if Homeward.beat_done(Homeward.SYSTEM_VOICE_DUE) else "home_restored")
 
 
 # --- Travel (automation/rocket.gd hooks) ------------------------------------------------------
@@ -511,7 +804,7 @@ static func _launch(w: Node, target: int) -> bool:
 
 ## Mk VII built and the last seed planted, at the Homeward complex.
 static func home_ready(w: Node) -> bool:
-	var here: bool = Homeward.at_home_site(w) or (OrbitSites.of(w) != null and Homeward.current_planet() == 0)  # [orbD] on Verdance's globe: from any hub pad
+	var here: bool = Homeward.at_home_site(w)
 	return Homeward.drive() >= 7 and bool(GameState.flags.get("home_last_seed", false)) and here and not Homeward.done()
 
 
@@ -521,21 +814,28 @@ static func launch_home(w: Node) -> bool:
 	return _launch(w, Homeward.HOME)
 
 
-## [v6story] Owner items 58 and 60: why Lumi flies on with Verdance mostly dirty. WREN's lines for
-## `key` in data/story_reasons.json exit (drive_built: the Orbital drive is ready; [v7arc] the
-## way-onward lines are data/story_arc.json's), in order on the subtitle line. Returns how many lines were queued.
+## The first launch card and WREN share the explanation of what Lumi
+## can bring back to finish restoring Verdance.
 const EXIT_BEAT: String = "verdance_exit"
+static func exit_lines(key: String) -> Array[String]:
+	var ls: Array = ((Economy.read_json("res://data/story_reasons.json") as Dictionary).get("exit", {}) as Dictionary).get(key, [])
+	var translated: Array[String] = []
+	for line: String in ls:
+		translated.append(TranslationServer.translate(line))
+	return translated
+
+
 static func say_exit(w: Node, key: String) -> int:
 	var wr: Wren = w.get("wren") as Wren if w else null
-	var ls: Array = ((Economy.read_json("res://data/story_reasons.json") as Dictionary).get("exit", {}) as Dictionary).get(key, [])
 	if wr == null:
 		return 0
-	for l: Variant in ls:
-		wr.speak(TranslationServer.translate(str(l)), wr.stage(), true)
+	var ls := exit_lines(key)
+	for line: String in ls:
+		wr.speak(line, wr.stage(), true)
 	return ls.size()
 
 
-static func on_drive_built(w: Node) -> void:
+static func on_drive_built(w: Node, shown_on_map: bool = false) -> void:
 	var d: HomewardDirector = of(w)
 	if d:
 		d._build_home_site()
@@ -544,13 +844,27 @@ static func on_drive_built(w: Node) -> void:
 		if d and not Homeward.beat_done(StoryArc.exit_beat(0)) and StoryArc.leave_open(0):  # [v7play] the exit beat first, if still owed
 			d._queue.erase("exit")
 			d._exit_beat(0)
-		say_exit(w, "drive_built")
+		if not shown_on_map:
+			say_exit(w, "drive_built")
 
 
 # --- The Homeward complex ----------------------------------------------------------------------
 
 func _build_home_site() -> void:
-	if not Homeward.at_home_site(world) or Homeward.drive() < 7 or _complex != null:
+	if Homeward.drive() < 7 or _complex != null or _bed != null:
+		return
+	var sites: OrbitSites = OrbitSites.of(world)
+	if sites:
+		# The globe retains site zero even when loading a save from a distant
+		# base. Parent to the yard for streaming, never to the planet centre.
+		# Its parked rocket replaces the old flat district's separate gantry.
+		if Homeward.current_planet() != 0 or sites.sm == null or sites.sm.planet_id != str(Homeward.planet_def(0)["id"]):
+			return
+		var yard: SitePrefab = sites.sm.prefab(0)
+		if yard:
+			_build_bed(yard, yard.anchor_local("rocket_pad") * Transform3D(Basis(), YARD_BED_OFFSET))
+		return
+	if not Homeward.at_home_site(world):
 		return
 	_complex = Node3D.new()
 	_complex.name = "HomewardComplex"
@@ -593,18 +907,18 @@ func _build_home_site() -> void:
 	glow.position = pad + Vector3(0, 18.25, 0)
 	glow.scale = Vector3(1, 0.3, 1)
 	_complex.add_child(glow)
-	_build_bed()
+	_build_bed(world, Transform3D(Basis(), Rocket.PAD_POS + BED_OFFSET))
 	print("[home] Homeward launch complex built")
 
 
 ## The last-seed bed beside the pad: E plants the last seed, then E launches home.
-func _build_bed() -> void:
+func _build_bed(parent: Node, at: Transform3D) -> void:
 	if _bed != null or world.get("interactables") == null:
 		return
 	_bed = Node3D.new()
 	_bed.name = "LastSeedBed"
-	world.add_child(_bed)
-	_bed.global_position = Rocket.PAD_POS + BED_OFFSET
+	parent.add_child(_bed)
+	_bed.transform = at
 	var wood := StandardMaterial3D.new()
 	wood.albedo_color = Color(0.95, 0.8, 0.2)  # a yellow fence, like Class 4B's school garden
 	var soil := StandardMaterial3D.new()
@@ -621,13 +935,29 @@ func _build_bed() -> void:
 		rail.material_override = wood
 		rail.position = Vector3(0 if i < 2 else (1.15 if i == 2 else -1.15), 0.35, (1.15 if i == 0 else -1.15) if i < 2 else 0.0)
 		_bed.add_child(rail)
-	var sprout := MeshInstance3D.new()
+	var sprout := Node3D.new()
 	sprout.name = "Sprout"
-	sprout.mesh = ProcMesh.sphere(0.18, 10, 6)
-	sprout.material_override = Mats.lamp(Color(0.5, 1.0, 0.5), 1.4)
-	sprout.position = Vector3(0, 0.4, 0)
+	sprout.position = Vector3(0, 0.245, 0)
 	sprout.visible = bool(GameState.flags.get("home_last_seed", false))
 	_bed.add_child(sprout)
+	# The same curled seed leaves carried back to the vault in Lumi's tray.
+	var stem := MeshInstance3D.new()
+	stem.mesh = ProcMesh.cyl(0.022, 0.034, 0.52, 8)
+	stem.material_override = Mats.lamp(Color(0.46, 0.69, 0.18), 0.3)
+	stem.position.y = 0.26
+	sprout.add_child(stem)
+	var blade := SpaceStage.seed_leaf_mesh()
+	var green := Mats.lamp(Color(0.28, 0.72, 0.12), 0.55)
+	green.cull_mode = BaseMaterial3D.CULL_DISABLED
+	for i: int in 2:
+		var leaf := MeshInstance3D.new()
+		leaf.name = "Leaf%d" % i
+		leaf.mesh = blade
+		leaf.material_override = green
+		leaf.position.y = 0.52
+		leaf.rotation = Vector3(0, 0.34 + PI * i, 0.42 + 0.17 * i)
+		leaf.scale = Vector3.ONE * (0.57 - 0.08 * i)
+		sprout.add_child(leaf)
 	world.interactables.register(_bed, 2.4, func() -> String:
 		return tr("E   launch home") if GameState.flags.get("home_last_seed", false) else tr("E   plant the last seed"),
 		_use_bed, func() -> bool: return not Homeward.done() and Homeward.drive() >= 7)
@@ -636,8 +966,18 @@ func _build_bed() -> void:
 func _use_bed() -> void:
 	if not GameState.flags.get("home_last_seed", false):
 		GameState.flags["home_last_seed"] = true
-		(_bed.get_node("Sprout") as Node3D).visible = true
-		Vfx.burst("big_sparkle", _bed.global_position + Vector3(0, 0.6, 0), Color(0.6, 1.0, 0.6), 0.8)
+		var sprout := _bed.get_node("Sprout") as Node3D
+		sprout.visible = true
+		if not Settings.reduced_motion:
+			sprout.scale = Vector3.ONE * 0.08
+			var grow := sprout.create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+			grow.tween_property(sprout, "scale", Vector3.ONE, 0.65)
+			for i: int in 2:
+				var leaf := sprout.get_node("Leaf%d" % i) as Node3D
+				var spread := leaf.rotation.z
+				leaf.rotation.z = 1.35
+				grow.tween_property(leaf, "rotation:z", spread, 0.52).set_delay(0.16 + i * 0.07)
+		Vfx.burst("big_sparkle", _bed.to_global(Vector3(0, 0.6, 0)), Color(0.6, 1.0, 0.6), 0.8)
 		Audio.play("chime", 1.0, -4.0)
 		GameState.inc_stat("last_seed")
 		EventBus.toast.emit(tr("The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."), "story")

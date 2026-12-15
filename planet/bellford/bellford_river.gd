@@ -119,13 +119,9 @@ static func in_east_town(g: Dictionary, p: Vector2) -> bool:
 ## Cuts the river into the survey. home: the start pad's cell; sea: the survey's sea level;
 ## other_hubs: cells of the other bases (the river stops short of them). Returns the geometry
 ## ({} when nothing was cut), with "cells" = how many hexes became river.
-## [merge] The cells the last carve turned to water, with the state each had before (the second
-## base's shore pick reads the land as it was, then keeps off the river: JourneyGround.second_pick).
-static var carved: Dictionary = {}
-
-
+## "carved" is per survey. The route finder needs the new river cells, excluding the old lake.
 static func carve(p: PlanetData, home: int, sea: float, other_hubs: Array = [], side: float = 0.0) -> Dictionary:
-	carved = {}
+	var carved := PackedInt32Array()
 	var rc: Dictionary = rcfg()
 	var gr: GeoSphere = p.grid
 	var R: float = p.radius_m
@@ -143,7 +139,7 @@ static func carve(p: PlanetData, home: int, sea: float, other_hubs: Array = [], 
 	var best_n := Vector2(-T.y, T.x)
 	var best_wet: int = 1 << 30
 	var best_s: float = 1.0
-	# [merge] side 1 / -1 forces a side (the walk to the second base must not cross the river).
+	# side 1 / -1 forces a side (the walk to the second base must not cross the river).
 	for sgn: float in ([side] if side != 0.0 else [1.0, -1.0]):
 		var gg: Dictionary = g.duplicate()
 		gg["N"] = Vector2(-T.y, T.x) * sgn
@@ -204,7 +200,7 @@ static func carve(p: PlanetData, home: int, sea: float, other_hubs: Array = [], 
 	for c: int in water:
 		if p.state[c] == PlanetData.State.WATER:
 			continue
-		carved[c] = p.state[c]
+		carved.append(c)
 		p.state[c] = PlanetData.State.WATER
 		p.elevation[c] = minf(p.elevation[c], sea - drop)
 		p.junk[c] = junk_v
@@ -218,6 +214,7 @@ static func carve(p: PlanetData, home: int, sea: float, other_hubs: Array = [], 
 					p.biome[j] = coast
 	p.recount()
 	g["cells"] = made
+	g["carved"] = carved
 	g["bridge"] = _bridge_span(p, g, home)
 	return g
 

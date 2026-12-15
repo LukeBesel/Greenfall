@@ -151,3 +151,82 @@ func test_site_prefabs_build_and_restage() -> void:
 		for mmi: MultiMeshInstance3D in s._junk:
 			left += mmi.multimesh.visible_instance_count
 		assert_eq(left, 0, id + " junk gone when restored")
+
+
+func test_reef_pilot_can_leave_the_pad_and_walk_to_the_depot() -> void:
+	# Each reef uses a different coral layout. Build the real collision meshes,
+	# including the one that used to lift Lumi 64 cm at Kelp Shallows.
+	for hub: int in [4, 8]:
+		var root := SitePrefab.new()
+		add_child_autofree(root)
+		root.position = Vector3(200.0 * hub, 30.0, -200.0)
+		root.planet_id = "tidewell"
+		root.site_id = SiteBuilders.site_for_hub("tidewell", hub)
+		var seed_v := int(GlobeSpec.of("tidewell").get("seed", 4471))
+		assert_true(SiteBuilders.configure(root, {"hub_index": hub, "seed": seed_v}))
+		await root.build()
+		await get_tree().physics_frame
+		await get_tree().physics_frame
+		var space := root.get_world_3d().direct_space_state
+		var step := root.anchor_xf("rocket_pad") * Vector3(4.5, 0, 3.0)
+		var depot := root.anchor_xf("depot").origin
+		var ray := PhysicsRayQueryParameters3D.create(step + Vector3.UP * SiteReach.FLOOR_UP_M, step, PhysLayers.WORLD)
+		assert_true(space.intersect_ray(ray).is_empty(), "hub %d has a level exit" % hub)
+		var lane := BoxShape3D.new()
+		lane.size = SiteReach.BOX + Vector3.BACK * step.distance_to(depot)
+		var q := PhysicsShapeQueryParameters3D.new()
+		q.shape = lane
+		q.collision_mask = PhysLayers.SOLID
+		q.transform = Transform3D(Basis.looking_at(depot - step), (step + depot) * 0.5 + Vector3.UP * SiteReach.BOX_Y)
+		assert_true(space.intersect_shape(q, 1).is_empty(), "hub %d leaves the depot route clear" % hub)
+
+
+func test_rocket_berths_support_the_gear_and_the_way_out() -> void:
+	var x := 240.0
+	for id: String in ["hub_raft", "wreck", "buoy_field"]:
+		var root := Node3D.new()
+		add_child_autofree(root)
+		root.position = Vector3(x, 30.0, -200.0)
+		x += 180.0
+		var site := TideSite.place(id, root)
+		var info: Array = site.anchors().get("rocket_pad", [])
+		assert_eq(info.size(), 2, id + " has a designated berth")
+		if info.is_empty():
+			continue
+		await get_tree().physics_frame
+		await get_tree().physics_frame
+		var space: PhysicsDirectSpaceState3D = site.get_world_3d().direct_space_state
+		var pad := site.global_transform * Transform3D(Basis(Vector3.UP, info[1]), info[0])
+		# The floats and cleats have no collider. Check the rendered
+		# planks where the long nose gear rests and Lumi walks out.
+		var berth := site.get_node("Always/RocketBerth") as MeshInstance3D
+		var to_pad := pad.affine_inverse() * berth.global_transform
+		var top := -INF
+		for surface: int in berth.mesh.get_surface_count():
+			var vertices: PackedVector3Array = berth.mesh.surface_get_arrays(surface)[Mesh.ARRAY_VERTEX]
+			for v: Vector3 in vertices:
+				var local := to_pad * v
+				if absf(local.x) < 1.6 and local.z > 3.5 and local.z < 7.0:
+					top = maxf(top, local.y)
+		assert_almost_eq(top, 0.0, 0.04, id + " no pontoon or cleat through the gear or ramp")
+		# Probe the center, the four corners, and the actual climb-out.
+		for at: Vector3 in [Vector3.ZERO, Vector3(-5, 0, -5), Vector3(5, 0, -5), Vector3(5, 0, 5), Vector3(-5, 0, 5), Vector3(4.5, 0, 3)]:
+			var p: Vector3 = pad * at
+			var q := PhysicsRayQueryParameters3D.create(p + Vector3.UP * 40.0, p + Vector3.DOWN * 2.0, PhysLayers.SOLID)
+			var hit := space.intersect_ray(q)
+			assert_false(hit.is_empty(), id + " has a solid deck")
+			if not hit.is_empty():
+				assert_almost_eq((hit.position as Vector3).y, p.y, 0.03, id + " has clear sky above the deck")
+		# The path off the deck can be stepped both ways without a jump.
+		var last := pad.origin.y
+		for i in 10:
+			var p: Vector3 = pad * Vector3(0, 0, 6.0 + 0.5 * i)
+			var q := PhysicsRayQueryParameters3D.create(p + Vector3.UP, p + Vector3.DOWN * 2.0, PhysLayers.WORLD)
+			var hit := space.intersect_ray(q)
+			assert_false(hit.is_empty(), id + " has a continuous exit")
+			if not hit.is_empty():
+				var y := (hit.position as Vector3).y
+				assert_lt(absf(y - last), SiteReach.STEP_UP_M, id + " no cliff at the seam")
+				last = y
+		if id != "hub_raft":
+			assert_lt(last - site.global_position.y, SiteReach.STEP_UP_M, id + " can be boarded again")

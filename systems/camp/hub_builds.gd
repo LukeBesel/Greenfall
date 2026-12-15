@@ -127,7 +127,7 @@ static func listed(world: Node, id: String) -> bool:
 			return _hub_level(world) >= int(t.data.get("requires_level", 4)) or (Research.exists(rid) and Research.has(rid))
 		"museum":
 			return world != null and Museum.site_here(world) and Museum.unlocked()
-		"bot_fabricator":  # [orbC] from the 3rd planet (Tidewell) on
+		"bot_fabricator":  # Gantry Works or the later campaign unlock
 			return BotFabricator.unlocked(world)
 	return YardBuilds.listed(id, _hub_level(world))
 
@@ -158,8 +158,8 @@ static func entry(world: Node, id: String) -> Dictionary:
 				var sd: Dictionary = hub.scrubber_def()
 				e["name"] = str(sd.get("name", "Air Scrubber"))
 				e["desc"] = str(sd.get("desc", ""))
-				e["cost"] = _scaled(sd.get("cost", {}), hub.scrubber_cost_mult())
-				e["reason"] = "" if Hub.can_pay(sd.get("cost", {}), hub.scrubber_cost_mult()) else TranslationServer.translate("Not enough materials.")
+				e["cost"] = hub.scrubber_cost()
+				e["reason"] = "" if Hub.can_pay(e["cost"]) else TranslationServer.translate("Not enough materials.")
 				e["tier"] = TranslationServer.translate("%d of %d built") % [hub.scrubbers, int(sd.get("max", 6))]
 		"conveyor", "auto_baler", "recycler":
 			var st: Stations = Stations.of(world) if world else null
@@ -185,13 +185,14 @@ static func entry(world: Node, id: String) -> Dictionary:
 			e["name"] = str(bd.get("name", "Bot Bay"))
 			e["desc"] = str(bd.get("desc", ""))
 			e["cost"] = bd.get("cost", {})
+			e["grants"] = bd.get("grants", {})
 			e["reason"] = BenchTiers.block_reason(world)
 			if str(e["reason"]) == "" and not GameState.can_afford_all(e["cost"]):
 				e["reason"] = TranslationServer.translate("Not enough materials.")
 		"bot_fabricator":  # [orbC]
 			e["name"] = str(BotFabricator.cfg().get("name", "Bot Fabricator"))
-			e["desc"] = str(BotFabricator.cfg().get("desc", ""))
-			e["cost"] = BotFabricator.cost()
+			e["desc"] = str(BotFabricator.settings(BotFabricator.planet_of(world)).get("desc", ""))
+			e["cost"] = BotFabricator.cost(BotFabricator.planet_of(world))
 			e["reason"] = BotFabricator.block_reason(world)
 		_:
 			var d: Dictionary = YardBuilds.def(id)
@@ -200,13 +201,6 @@ static func entry(world: Node, id: String) -> Dictionary:
 			e["cost"] = d.get("cost", {})
 			e["reason"] = YardBuilds.block_reason(id, hl)
 	return e
-
-
-static func _scaled(cost: Dictionary, mult: float) -> Dictionary:
-	var out: Dictionary = {}
-	for k: String in cost:
-		out[k] = float(cost[k]) * mult
-	return out
 
 
 ## What can be bought now, in order. kind "one_time" = the Build tab, "tiered" = the Upgrades tab,
@@ -267,16 +261,16 @@ static func build(world: Node, id: String) -> bool:
 				return false
 			MachineReveal.reveal(world, nm, t.door_point(), false)
 		"museum":
-			var m: Node = world.get_node_or_null("Museum")
-			if m == null or not bool(m.call("build_from_hub")):
+			var m := Museum.attach(world)
+			if m == null or not m.build_from_hub():
 				return false
-			MachineReveal.reveal(world, nm, (m as Node3D).global_position, false)
+			MachineReveal.reveal(world, nm, m.global_position, false)
 		"bot_fabricator":  # [orbC]
 			if not BotFabricator.build(world):
 				return false
-			var fdp: Node3D = world.get("depot") as Node3D if world else null
-			if fdp:
-				MachineReveal.reveal(world, nm, fdp.global_position, false)
+			var table := BotFabricator.of(world).model
+			if is_instance_valid(table):
+				MachineReveal.reveal(world, nm, table.global_position, false)
 		"bot_bay":  # [v10pace] BenchTiers pays, grants the robot kit and tells the yard (YardBuilds.events.built)
 			if BenchTiers.tier() != 1 or not BenchTiers.buy(world):
 				return false

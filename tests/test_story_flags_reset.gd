@@ -28,6 +28,20 @@ func test_cradle_answers_leaving_the_tree_mid_play_releases_the_flag() -> void:
 	assert_false(CradleAnswers.playing, "released when the scene goes (quit to title)")
 
 
+func test_cradle_answer_after_a_return_points_to_the_map_instead_of_an_owned_drive() -> void:
+	var old := CradleMode.profile
+	CradleMode.profile = CradleMode.default_profile()
+	var c: CradleAnswers = autofree(CradleAnswers.new())
+	Homeward.state()["drive"] = 0
+	var build := c._next_step()
+	assert_string_contains(build, "Ochre")
+	for tier: int in [5, 6, 7]:
+		Homeward.state()["drive"] = tier
+		assert_ne(c._next_step(), build)
+		assert_string_contains(c._next_step(), "{open_globe}")
+	CradleMode.profile = old
+
+
 func test_a_bystander_leaving_does_not_release_another_ones_flag() -> void:
 	var a := Homecoming.new()
 	var b := Homecoming.new()

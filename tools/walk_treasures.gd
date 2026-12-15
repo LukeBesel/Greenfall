@@ -9,7 +9,7 @@ extends RefCounted
 ##      "Pick up" prompt; E lifts it in, it is kept, the one line says where, it is gone from the ground;
 ##   3. Pause > Keepsakes (clicks) opens on the Treasures tab with its card;
 ##   4. quit and Continue: still kept, not lying there again, the spot the same;
-##   5. a hop to Garden Row: its hidden CD lies under the trash; cleaned, walked to, E: the song is
+##   5. Sunbaked by the pad then a hop to Garden Row. Its hidden CD lies under the trash. With E the song is
 ##      found for good, the line names the radio key, and the radio lists it;
 ##   6. kill and Continue: the CD stays found and is not lying there again.
 ## --walk-treasures[=S] (after S s, default 8): [walk-treasures] lines, exit 1 on a failure.
@@ -141,7 +141,15 @@ static func run_dev(p_so: SliceOrbit) -> void:
 	var spots2: Dictionary = GameState.flags.get("treasure_spots", {})
 	_check(str((spots2.get("tin_rocket", {}) as Dictionary).get("pos", [])) == str(spot0), "the saved spot is the same")
 
-	# 5. Garden Row's hidden CD.
+	# 5. Collect Sunbaked at the pad before looking for Garden Row's hidden CD.
+	if not Tunes.first_cd_found():
+		var first: Vector3 = await WalkRadio._disc(5)
+		_check(first.is_finite(), "Sunbaked lies by the pad")
+		if not first.is_finite():
+			return _done()
+		WalkHome._stand(first, first + _side(first))
+		await tree.create_timer(1.5).timeout
+	_check(Tunes.first_cd_found() and Tunes.is_found("sunbaked"), "the first CD is Sunbaked")
 	var cds: Array[Dictionary] = Treasures.cds("verdance")
 	var cd: Dictionary = {}
 	for d: Dictionary in cds:
@@ -163,7 +171,7 @@ static func run_dev(p_so: SliceOrbit) -> void:
 	var cn: Node3D = c["node"]
 	var cat: Vector3 = cn.global_position
 	_check(not cn.visible and not Tunes.is_found(song), "the CD lies under the trash, not found yet")
-	_check(not Tunes.first_cd_found() and not Tunes.radio_open(), "the first CD by the pad is not found yet: the radio is closed")
+	_check(Tunes.radio_open(), "the radio opened when Lumi found Sunbaked")
 	(WalkHome.w.field as SphereField).force_clean(int(c["hex"]))
 	await tree.create_timer(1.2).timeout
 	_check(cn.visible, "its hex clean: the CD shows")
@@ -180,7 +188,7 @@ static func run_dev(p_so: SliceOrbit) -> void:
 	if pk:
 		await WalkHome._tap(TunesPicker.ACTION)
 		await WalkHome._pframes(4)
-		_check(pk.is_open and pk.row(song) != null, "found before the first CD, the radio key still opens the radio and lists it")
+		_check(pk.is_open and pk.row(song) != null, "the radio lists the new CD")
 		if pk.is_open:
 			await WalkHome._tap(TunesPicker.ACTION)
 			await WalkHome._pframes(4)

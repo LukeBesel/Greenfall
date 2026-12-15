@@ -200,3 +200,19 @@ func test_a_pocket_of_the_shore() -> void:
 	assert_eq(out, Patch.shore_way({}, pos, Vector3.UP, across, PROBE, _hex_lake), "a key 60 degrees round: the rule starts afresh")
 	var back: Vector3 = -key
 	assert_eq(Patch.shore_way(state, pos, Vector3.UP, back, PROBE, _hex_lake), back, "the key away from the lake: straight off")
+
+
+func test_only_a_sustained_push_uses_the_hover_jets_lesson() -> void:
+	var p := Patch.new()
+	autofree(p)
+	var flags := GameState.flags
+	GameState.flags = {}
+	for i: int in 3:
+		p._shore_hint(true, 0.16)
+		p._shore_hint(false, DT)
+	assert_false(GameState.flags.has("shore_hint"), "separate glancing contacts do not accumulate")
+	p._shore_hint(true, 0.3)
+	assert_false(GameState.flags.has("shore_hint"))
+	p._shore_hint(true, 0.11)
+	assert_true(GameState.flags.has("shore_hint"), "a held direction into the lake still explains Hover Jets")
+	GameState.flags = flags

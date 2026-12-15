@@ -198,7 +198,7 @@ func _refresh_ups() -> void:
 			var can: bool = Economy.is_unlocked(uid) and GameState.can_afford("cubes", cost)
 			b.text = "+  " + Currencies.local_amount(cost.to_float())  # [planets-money] the planet's money
 			b.disabled = not can
-			b.tooltip_text = "" if can else tr("Need %s.") % (tr("%s more %s") % [Currencies.missing_text("cubes", cost.to_float()), Currencies.local_unit()])  # [planets-money]
+			b.tooltip_text = "" if can else ListDetail.need_text({"cubes": cost.to_float()})
 
 
 static func _num(v: float) -> String:

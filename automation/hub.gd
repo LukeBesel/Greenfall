@@ -189,11 +189,20 @@ func scrubber_cost_mult() -> float:
 	return pow(float(scrubber_def().get("growth", 1.8)), scrubbers)
 
 
+## A single whole-unit quote for both build screens and the actual sale.
+func scrubber_cost() -> Dictionary:
+	var cost: Dictionary = Currencies.fold(scrubber_def().get("cost", {}))
+	var mult := scrubber_cost_mult()
+	for id: String in cost:
+		cost[id] = Currencies.price_units(float(cost[id]) * mult)
+	return cost
+
+
 func build_scrubber() -> bool:
 	var d: Dictionary = scrubber_def()
 	if level < int(d.get("requires_level", 2)) or scrubbers >= int(d.get("max", 6)):
 		return false
-	if not pay(d.get("cost", {}), scrubber_cost_mult()):
+	if not pay(scrubber_cost()):
 		return false
 	_build_scrubber(scrubbers, true)
 	scrubbers += 1

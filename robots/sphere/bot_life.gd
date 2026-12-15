@@ -1,7 +1,7 @@
 class_name BotLife
 extends Node
-## How a robot of the crew carries itself beyond driving and working. It notices Lumi and looks
-## at her, glances at a crewmate driving past, nods when she stops close by and when it finishes a hex, settles down to rest after a
+## How a robot of the crew carries itself beyond driving and working. It greets Lumi, glances
+## at a passing crewmate, nods on a finished job or a close visit, settles down to rest after a
 ## while with nothing to do and wakes when Lumi comes by, and looks about when it waits for
 ## something only the player can give it. Each robot has its own temper, fixed by its name, so a
 ## crew does not move as one: how far off it notices Lumi, how long it keeps looking, how soon
@@ -34,7 +34,9 @@ var _idle_s: float = 0.0
 var _look_t: float = 0.0      # > 0: looking at Lumi; < 0: looking away for a while
 var _was_near: bool = false
 var _hello_t: float = 0.0
+var _greeted: bool = false
 var _cells: float = -1.0
+var _hauled: float = -1.0
 var _focus_prev := Vector3.ZERO
 var _focus_speed: float = 0.0
 var _mate: SphereBot
@@ -99,6 +101,26 @@ func tick(rv: RobotVisual, delta: float, state: int, speed: float, at: Vector3, 
 	var parked: bool = speed < 0.15 and (state == CrewTalk.IDLE or state == CrewTalk.HELP)
 	var dist: float = at.distance_to(lumi) if lumi != Vector3.ZERO else INF
 	var near: bool = dist < _notice_m
+	# Follow the existing rollout clock. The chassis starts its turn at 1.6 s, and
+	# the tool is down again before the crew sends this robot out at 3.4 s.
+	rv.salute = 0.0
+	if state == CrewTalk.HELLO:
+		var t: float = float(unit.get("work_t", 0.0))
+		if not Settings.reduced_motion:
+			rv.salute = smoothstep(1.7, 2.12, t) * (1.0 - smoothstep(2.42, 2.95, t))
+		if t >= 2.05 and not _greeted:
+			_greeted = true
+			_hello_t = HELLO_GAP_S
+			rv.nod(0.0 if Settings.reduced_motion else 1.0)
+	else:
+		_greeted = false
+	# Count a whole drop once, even with a full rack. The first reading after
+	# a load or a promotion is history. A quiet nod also covers a nearby hello.
+	var hauled: float = float(unit.log.get("hauled", 0.0)) if unit.has("log") else 0.0
+	if _hauled >= 0.0 and hauled > _hauled and near:
+		_hello_t = HELLO_GAP_S
+		rv.nod(0.0 if Settings.reduced_motion else 0.5)
+	_hauled = hauled
 	# A hex finished: one nod, whoever is watching.
 	if _cells >= 0.0 and cells > _cells:
 		rv.nod(0.8)
@@ -130,7 +152,9 @@ func tick(rv: RobotVisual, delta: float, state: int, speed: float, at: Vector3, 
 		_look_t = minf(_look_t + delta, 0.0)
 		if _look_t == 0.0 and near and parked and not resting:
 			_look_t = lerpf(2.5, 5.0, curious)
-	var looking: bool = _look_t > 0.0 and near and state != CrewTalk.WORK and state != CrewTalk.HELLO
+	var looking: bool = near and _look_t > 0.0 and state != CrewTalk.WORK
+	if state == CrewTalk.HELLO:
+		looking = near and rv.salute > 0.0
 	rv.attend = lumi if looking else Vector3.ZERO
 	# A crewmate rolls past a parked robot that is awake and not busy with Lumi: one glance as it
 	# comes by, then nothing for a while, so a busy yard does not set every head swinging.

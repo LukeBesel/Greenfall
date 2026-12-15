@@ -19,6 +19,50 @@ func _field() -> SphereField:
 	return SphereField.new(_grid, _terrain, cells, 4471)
 
 
+func test_audit_respects_lift_only_outside_the_starter_area() -> void:
+	var f := _field()
+	var c := _grid.cell_at(Vector3(0.4, 0.6, -0.7).normalized())
+	f.materialize(c)
+	var check := HexLeftovers.new()
+	check.field = f
+	check.reach = TargetReach.for_field(f)
+	var audit := HexAudit.new()
+	autofree(audit)
+	var ids := f.pieces_in(c)
+	assert_gt(ids.size(), 1)
+	for pid: int in ids:
+		f.piece_size[pid] = Pace.SIZE_MEDIUM
+	f.piece_size[ids[0]] = Pace.SIZE_LARGE
+	var base := audit.audit_hex(check, c, false, Transform3D.IDENTITY)
+	var medium := audit.audit_hex(check, c, false, Transform3D.IDENTITY, Pace.SIZE_MEDIUM)
+	var heavy := audit.audit_hex(check, c, false, Transform3D.IDENTITY, Pace.SIZE_LARGE)
+	assert_eq(base["take"], 0)
+	assert_gt(base["why"]["big"], medium["why"]["big"])
+	assert_almost_eq(float(medium["why"]["big"]), f.piece_vol[ids[0]], 0.0001)
+	assert_false(heavy["why"].has("big"))
+	f.small_only[c] = true
+	var starter := audit.audit_hex(check, c, false, Transform3D.IDENTITY, Pace.SIZE_LARGE)
+	assert_eq(starter["why"], base["why"], "an upgraded test still catches oversized starter junk")
+
+
+func test_tidy_extends_one_ring_around_the_yard_without_moving_the_lift_gate() -> void:
+	var f := _field()
+	var c := _grid.cell_at(Vector3(0.4, 0.6, -0.7).normalized())
+	var ring := _grid.neighbors(c)
+	f.small_only[c] = true
+	f.hex_water[ring[0]] = 1
+	f.hex_hub[ring[1]] = 1
+	var cells := StartJunkTidy.coverage(f)
+	assert_true(cells.has(c))
+	assert_false(cells.has(ring[0]))
+	assert_false(cells.has(ring[1]))
+	for i: int in range(2, ring.size()):
+		assert_true(cells.has(ring[i]))
+	assert_eq(cells.size(), 1 + ring.size() - 2, "no spreading out to a second ring")
+	assert_eq(f.small_only.size(), 1, "outside a starter hex the bigger pieces still need Lift")
+	assert_eq(f.materialized[ring[2]], 0, "the tidy never forces distant junk into memory")
+
+
 ## Takes pieces of cell c (in list order) until it is at least `upto` cleared. Returns whether it flipped.
 func _take_until(f: SphereField, c: int, upto: float) -> bool:
 	for pid: int in f.pieces_in(c):
@@ -123,3 +167,28 @@ func test_start_area_data() -> void:
 	assert_between(StartArea.leftover_from(), 0.5, 0.95)
 	assert_gte(StartArea.heal_from(), StartArea.leftover_from())
 	assert_false((StartArea.cfg().get("junk_look", []) as Array).is_empty())
+
+
+class TidyWorld extends Node3D:
+	var field: SphereField
+	var patch: Node3D
+
+
+func test_tidy_queues_only_start_hexes_and_releases_the_field_on_unload() -> void:
+	var w := TidyWorld.new()
+	var so := SliceOrbit.new()
+	w.add_child(so)
+	so.w = w
+	so.globe = OrbitPlanet.new()
+	w.add_child(so.globe)
+	w.field = _field()
+	so.globe.field = w.field
+	w.field.small_only[1] = true
+	var tidy := StartJunkTidy.attach(so)
+	tidy.start(null)
+	w.field.after_lay.call(0)
+	w.field.after_lay.call(1)
+	assert_eq(tidy._q, [1] as Array[int])
+	var observed: WeakRef = weakref(w.field)
+	w.free()
+	assert_null(observed.get_ref(), "the former field and its texture can be released")

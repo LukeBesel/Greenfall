@@ -153,12 +153,24 @@ func test_thriving_when_bloomed_and_sustained() -> void:
 	assert_eq(hl.level_of(hid), 5)
 	assert_eq(_events.back(), [hid, 5])
 	assert_gt(hl.bonus("seed_pct"), 0.0)
-	# Levels never drop, even if it dries out.
+	var promotions := int(GameState.stats.get("hex_lvl_5", 0))
+	# Dry just long enough to lose the required water ratio. The level
+	# stays earned regardless of what happens to the water supply.
+	var window := int(hl.cfg["sustain_window_s"])
+	var dry := window - ceili(window * float(hl.cfg["sustain_ratio"]))
 	_plant_all(w, hid, 4, 0.0)
-	for i: int in 30:
-		hl.step(1.0)
+	hl.step(dry)
+	assert_true(hl.sustained_now(hid))
+	hl.step(1.0)
 	assert_eq(hl.level_of(hid), 5)
 	assert_eq(hl.count_at_least(4), 1)
+	assert_almost_eq(hl.watered_ratio(hid), 1.0 - float(dry + 1) / window, 0.00001)
+	assert_false(hl.sustained_now(hid))
+	_plant_all(w, hid, 4, 1000.0)
+	hl.step(window)
+	assert_true(hl.sustained_now(hid))
+	assert_eq(hl.watered_ratio(hid), 1.0)
+	assert_eq(int(GameState.stats.get("hex_lvl_5", 0)), promotions)
 
 
 func test_persist_roundtrip() -> void:

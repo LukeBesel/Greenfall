@@ -1,5 +1,5 @@
 extends GutTest
-## [guide] One guide at a time (docs/ART_DIRECTION.md section 4): one beam, one ring, one trail.
+## [guide] One guide at a time (docs/ART_DIRECTION.md section 4): one amber badge.
 ## The faults these hold off were seen in rendered frames and clarity-log runs (docs/qa/GUIDANCE.md).
 
 
@@ -121,53 +121,26 @@ func test_the_clarity_log_counts_every_guide_drawn() -> void:
 	assert_eq(ClarityLog.guides(get_tree()).size(), 0)
 	a.visible = true
 	a._alpha = 1.0
-	a._trail_alpha = 0.0
 	assert_eq(Array(ClarityLog.guides(get_tree())), ["beam"])
 	m._alpha = 1.0
 	assert_eq(Array(ClarityLog.guides(get_tree())), ["beam", "marker"], "two at once: the log's FAULT(two)")
-	a._trail_alpha = 1.0
-	assert_eq(Array(ClarityLog.guides(get_tree())), ["beam + trail", "marker"], "the trail is part of the beam, not a second guide")
 
 
-func test_the_trail_runs_for_a_new_place_then_rests() -> void:
-	var w: Waypoint = _way(true)
-	w.set_target(Vector3(10, 0, 0))
-	w._settle(0.016)
-	assert_almost_eq(w._trail_t, Waypoint.TRAIL_SHOW_S, 0.001, "a new place: arrows")
-	var at := Vector3.ZERO
-	var t: float = 0.0
-	var on: bool = true
-	while t < Waypoint.TRAIL_SHOW_S + 1.0:  # Lumi walks off somewhere else
-		at += Vector3(0, 0, 0.5)
-		on = w._trail_wanted(at, 0.25)
-		t += 0.25
-	assert_false(on, "the arrows do not follow a player who wanders off")
+func test_the_guide_uses_a_single_canvas_badge_and_no_ground_geometry() -> void:
+	var w := _way(true)
+	assert_true(w.find_children("*", "GeometryInstance3D", true, false).is_empty())
+	assert_eq(w.find_children("*", "Control", true, false).size(), 2, "one on-screen badge and one edge cue")
+	assert_eq(w._badge.mouse_filter, Control.MOUSE_FILTER_IGNORE)
+	assert_eq(w.arrow.mouse_filter, Control.MOUSE_FILTER_IGNORE)
 
 
-func test_the_trail_comes_back_when_lumi_stands_still() -> void:
-	var w: Waypoint = _way(true)
-	w._lumi_last = Vector3(3, 0, 0)
-	var on: bool = false
-	var t: float = 0.0
-	while t < Waypoint.TRAIL_STILL_S + 0.5:
-		on = w._trail_wanted(Vector3(3, 0, 0), 0.25)
-		t += 0.25
-	assert_true(on, "standing still: he may be looking for the way")
-
-
-func test_no_trail_back_to_a_place_the_player_knows() -> void:
-	var w: Waypoint = _way(true)
-	w._trail_for(Vector3(10, 0, 0))   # the bin, the first time
-	w._trail_t = 0.0
-	w._t += 30.0
-	w._trail_for(Vector3(-30, 0, 0))  # the hex
-	w._trail_t = 0.0
-	w._t += 30.0
-	w._trail_for(Vector3(10.5, 0, 0)) # the bin again, for the next bale
-	assert_eq(w._trail_t, 0.0, "no arrows for the tenth trip to the bin")
-	w._t += Waypoint.TRAIL_KNOWN_S + 1.0
-	w._trail_for(Vector3(10, 0, 0))
-	assert_almost_eq(w._trail_t, Waypoint.TRAIL_SHOW_S, 0.001, "long ago: arrows again")
+func test_the_marker_eases_in_after_the_film() -> void:
+	var w := _way(true)
+	w.hold_arrival(2.0)
+	assert_eq(w._arrive, -2.0)
+	assert_eq(Waypoint.arrive_curve(w._arrive / Waypoint.ARRIVE_S), 0.0)
+	assert_eq(Waypoint.arrive_curve(0.5), 0.5)
+	assert_eq(Waypoint.arrive_curve(1.0), 1.0)
 
 
 func test_a_flickering_ask_keeps_the_beam_steady() -> void:
@@ -198,29 +171,18 @@ func test_a_flickering_ask_never_pins_the_beam_on_an_old_place() -> void:
 	assert_eq(w._shown, Vector3(-30, 0, 0), "and comes up at the place asked now")
 
 
-func test_no_trail_is_drawn_onto_the_spot_lumi_stands_on() -> void:
-	# "target vector can't be zero" in _update_trail: the trail's start and end at the same point
-	assert_false(Waypoint.trail_has_way(0.0))
-	assert_false(Waypoint.trail_has_way(0.0005))
-	assert_true(Waypoint.trail_has_way(Waypoint.TRAIL_START_M + 1.0))
-	var w: Waypoint = _way(true)
-	var lumi := Patch.new()
-	add_child_autofree(lumi)
-	lumi.global_position = Vector3(5, 0, 5)
-	w._update_trail(lumi, Vector3(5, 0, 5))
-	pass_test("the call returns before any direction is made (the headless renderer keeps no instance colours to read back)")
-
-
 func test_the_beam_has_left_an_old_place_inside_the_audits_settle_time() -> void:
 	# tools/beam_audit.gd judges 0.9 s after a change; the card refreshes every 0.25 s
 	assert_lt(Objectives.REFRESH_S + Waypoint.MOVE_HOLD_S + 1.0 / Waypoint.FADE_OUT_PER_S, 0.8)
 
 
-func test_the_nudge_brings_the_resting_trail_back() -> void:
+func test_the_nudge_emphasizes_the_badge_without_adding_any_marks() -> void:
 	var w: Waypoint = _way(true)
-	w._trail_t = 0.0
+	var layer := w._badge.get_parent()
+	var n := layer.get_child_count()
 	w.pulse()
-	assert_almost_eq(w._trail_t, Waypoint.TRAIL_SHOW_S, 0.001)
+	assert_almost_eq(w._pulse_t, Waypoint.PULSE_S, 0.001)
+	assert_eq(layer.get_child_count(), n)
 
 
 func test_the_edge_arrow_reads_at_a_glance() -> void:
@@ -302,11 +264,49 @@ func test_no_more_than_three_messages_start_in_half_a_minute() -> void:
 	GameState.stats.erase("robots_built")
 
 
+class BayWorld extends Node:
+	var hud: CanvasLayer
+
+
+func test_first_hire_waits_for_the_bot_bay_to_close_and_the_message_pace() -> void:
+	var yard := BayWorld.new()
+	add_child_autofree(yard)
+	yard.hud = CanvasLayer.new()
+	yard.add_child(yard.hud)
+	var s := _bar()
+	s.world = yard
+	s.queue_line("This base built robots.", "wren")
+	s.queue_toast("Bot Bay built.", "goal")
+	_run_bar(s, 12.0)
+	s.queue_line("Hire a Scoopie.", "glim", "robot")
+	assert_eq(s.starts_total, 3)
+
+	# The Bay hides both layers while the game keeps running. Buying completes Juno's cue.
+	yard.hud.visible = false
+	s.visible = false
+	_run_bar(s, 6.0)
+	assert_eq(s.current_text(), "Hire a Scoopie.", "the hidden cue keeps its reading time")
+	s.dismiss_guide("robot")
+	s.queue_toast("Meet Widget-65!", "story")
+	s.queue_line("A cleaner working again.", "wren")
+	_run_bar(s, 2.0)
+	assert_eq(s.starts_total, 3, "no message starts behind the Bay")
+	assert_eq(s.current_text(), "")
+
+	yard.hud.visible = true
+	s.visible = true
+	var seen := _run_bar(s, 40.0)
+	assert_eq(seen.map(func(entry: Array) -> String: return entry[0]), ["A cleaner working again.", "Meet Widget-65!"])
+	assert_eq(s.starts_total, 5)
+	if not seen.is_empty():
+		assert_gte(float(seen[0][1]), Subtitles.PACE_WINDOW_S, "the fourth message waits its turn")
+
+
 func test_one_new_hint_in_twenty_seconds() -> void:
 	GameState.stats["robots_built"] = 1
 	var s := _bar()
 	s.queue_toast("Press M for the map.", "hint")
-	s.queue_toast("Tap F for Glim.", "hint")
+	s.queue_toast("Tap F for Juno.", "hint")
 	var seen: Array = _run_bar(s, 40.0)
 	assert_eq(seen.size(), 2)
 	assert_gte(float(seen[1][1]) - float(seen[0][1]), Subtitles.HINT_GAP_S - 0.1, "two keys are never taught together")
@@ -336,9 +336,9 @@ func test_a_spoken_lines_later_parts_and_the_film_are_not_paced() -> void:
 
 func test_one_card_one_direction() -> void:
 	var fly := {"id": "hub_fly_2", "key": "hubs_seen"}
-	assert_eq(ObjectiveCard.one_direction(fly, "Head home: follow the beam to the tall smoke.", "house"), "", "no second place under a travel card")
+	assert_eq(ObjectiveCard.one_direction(fly, "Follow the amber marker home to the tall smoke.", "house"), "", "no second place under a travel card")
 	assert_eq(ObjectiveCard.one_direction(fly, "Your chest is full. Press [RMB] to make a bale.", "chest"), "Your chest is full. Press [RMB] to make a bale.")
-	assert_eq(ObjectiveCard.one_direction({"id": "hex10", "key": "hexes_cleaned"}, "Head home: follow the beam to the tall smoke.", "house"), "Head home: follow the beam to the tall smoke.")
+	assert_eq(ObjectiveCard.one_direction({"id": "hex10", "key": "hexes_cleaned"}, "Follow the amber marker home to the tall smoke.", "house"), "Follow the amber marker home to the tall smoke.")
 
 
 func test_the_card_says_where_parts_come_from_when_only_parts_are_short() -> void:

@@ -1,8 +1,8 @@
 class_name Contracts
 extends Node
 ## [money] The Requests board (workbench "Requests" tab, data/events.json "contracts"): contracts
-## and world events on one board. Three optional, timed requests are offered; accept one and its
-## timer starts; finish it in time and claim Cubes or Parts (each template says which). A world
+## and world events on one board. Three optional jobs start automatically. Claim completed jobs
+## for Cubes or Parts at the workbench. Only the legacy offer mode has a deadline. A world
 ## event in progress shows on the board too, and every claimed request or handled world event
 ## counts toward the reward track (liveries, Builder parts, Curio Capsules, rare robot parts),
 ## which replaced the token shop. Nothing is lost on failure: the slot just cools down and a new
@@ -134,7 +134,14 @@ static func value_of(slot: Dictionary, stats: Dictionary, sustained: int) -> flo
 		return float(slot.get("peak", 0.0))
 	if t.has("hex_level"):
 		return float(sustained)
-	var v: Variant = stats.get(str(t.get("stat", "")), 0.0)
+	var total := _stat_value(stats, str(t.get("stat", "")))
+	if t.has("add_stat"):
+		total += _stat_value(stats, str(t["add_stat"]))
+	return total
+
+
+static func _stat_value(stats: Dictionary, key: String) -> float:
+	var v: Variant = stats.get(key, 0.0)
 	return float(v) if (v is float or v is int) else 0.0
 
 
@@ -143,6 +150,33 @@ static func count_of(slot: Dictionary, value: float) -> float:
 	var t: Dictionary = template(str(slot.get("tpl", "")))
 	var got: float = value if t.has("peak") else value - float(slot.get("base", 0.0))
 	return clampf(got, 0.0, float(slot.get("n", 1)))
+
+
+static func metal_request_active() -> bool:
+	return needs_bales("metal_bales")
+
+
+## The board and the drive card teach the same action. Let each caller
+## resolve the current device's button when it displays the instruction.
+static func press_tip(tpl: String) -> String:
+	if tpl == "perfect_bales":
+		if Pace.automatic_press():
+			return TranslationServer.translate("For Perfect bales, switch off Auto Bale under Upgrades → Lumi.")
+		return TranslationServer.translate("For a Perfect bale, press {cube} when the check appears.")
+	if tpl == "pure_bales":
+		return TranslationServer.translate("For a Pure bale, face scrap with an empty chest and press {cube}.")
+	return ""
+
+
+## Retire the instruction on ejection, even before the next board tick.
+static func needs_bales(tpl: String) -> bool:
+	if not BenchTiers.tab_open("contracts"):
+		return false
+	for slot: Dictionary in slots():
+		if slot.get("state") == "active" and slot.get("tpl") == tpl:
+			if count_of(slot, value_of(slot, GameState.stats, 0)) < int(slot.get("n", 0)):
+				return true
+	return false
 
 
 static func accept_slot(slot: Dictionary, value: float) -> void:
@@ -220,11 +254,15 @@ static func pay_text(slot: Dictionary) -> String:
 	return L10nFmt.amount("cubes", WorldEvents.progress_cubes(float(slot.get("income_s", 90.0))), true)
 
 
-## The next reward-track step not reached yet ({} after the last), for the board's header.
+## Show the repeating capsule bonus on the board while any curios are missing.
 static func next_track_step(done: int) -> Dictionary:
 	for t: Dictionary in track():
 		if int(t.get("n", 0)) > done:
 			return t
+	if not track().is_empty() and not Collection.unfound("capsule").is_empty():
+		var last := int(track().back()["n"])
+		var every := maxi(int(cfg().get("repeat_every", 5)), 1)
+		return {"n": done + every - (done - last) % every, "kind": "part", "rarity": 3, "capsule": true}
 	return {}
 
 
@@ -240,7 +278,10 @@ static func track_name(t: Dictionary) -> String:
 		"capsule":
 			return TranslationServer.translate("Curio Capsule")
 		"part":
-			return L10nFmt.amount("parts", RobotParts.value(int(t.get("rarity", 3))), true)  # [ui2] pays Parts
+			var reward := L10nFmt.amount("parts", RobotParts.value(int(t.get("rarity", 3))), true)
+			if t.get("capsule", false):
+				reward += "  +  " + TranslationServer.translate("Curio Capsule")
+			return reward
 	return "?"
 
 
@@ -310,17 +351,22 @@ func _process(delta: float) -> void:
 			return
 		_announce_unlock()
 	_count_events()
+	var ready: Array[Dictionary] = []
 	for e: Dictionary in step(state(), dt, live_value, new_offer):
-		var s: Dictionary = slots()[int(e["i"])]
 		match str(e["kind"]):
 			"done":
-				EventBus.toast.emit(tr("Request complete: %s. Claim it at the workbench.") % text_of(s), "info")
-				Audio.play("chime", 1.2, -4.0)
-				Audio.play("coin", 1.3, -8.0)
-				if world.get("wren") != null:
-					world.wren.say("contract_done", 0.6)
+				ready.append(slots()[int(e["i"])])
 			"failed":
 				EventBus.toast.emit(tr("A request ran out of time. No harm done; a new one will be posted soon."), "info")
+	if not ready.is_empty():
+		# A final scoop can clear a block, finish a streak and fill an order
+		# together. Let all three pay separately, with a single interruption.
+		var message := tr("Request complete: %s. Claim it at the workbench.") % text_of(ready[0]) if ready.size() == 1 else tr("Requests complete. Claim your rewards at the workbench.")
+		EventBus.toast.emit(message, "info")
+		Audio.play("chime", 1.2, -4.0)
+		Audio.play("coin", 1.3, -8.0)
+		if world.get("wren") != null:
+			world.wren.say("contract_done", 0.6)
 
 
 ## [v9b] The board is due but the bench has no Request Board yet (its tab stays hidden): the toast
@@ -375,19 +421,38 @@ func sustained_count() -> int:
 
 
 func live_value(slot: Dictionary) -> float:
-	return value_of(slot, GameState.stats, sustained_count())
+	# This is also read by the on-foot progress line. Ordinary collection
+	# and streak counters never need a scan over the restored planet.
+	var counts_levels := template(str(slot.get("tpl", ""))).has("hex_level")
+	return value_of(slot, GameState.stats, sustained_count() if counts_levels else 0)
 
 
-func new_offer(_i: int) -> Dictionary:
+func new_offer(i: int) -> Dictionary:
 	var exclude: Array = []
+	var cleanup := 0
 	for s: Dictionary in slots():
 		if s.has("tpl") and str(s.get("state", "")) != "wait":
 			exclude.append(str(s["tpl"]))
+			if template(str(s["tpl"])).get("cleanup", false):
+				cleanup += 1
 	var opts: Array = available_templates(GameState.flags, exclude)
 	if opts.is_empty():
 		opts = available_templates(GameState.flags, [])
 	if opts.is_empty():
 		return wait_slot(60.0)
+	if auto_accept:
+		# Two requests progress while clearing a street. The third can ask
+		# for precision, sorting or exploration. Only change new postings.
+		var need_cleanup := cleanup < int(cfg().get("cleanup_slots", 0))
+		var pool: Array = []
+		for option: Dictionary in opts:
+			if bool(option.get("cleanup", false)) == need_cleanup:
+				pool.append(option)
+		if not pool.is_empty():
+			opts = pool
+		if opts.size() > 1 and i >= 0 and i < slots().size():
+			var previous := str(slots()[i].get("previous", ""))
+			opts = opts.filter(func(item: Dictionary) -> bool: return item["id"] != previous)
 	var tpl: Dictionary = opts[rng.randi() % opts.size()]
 	return make_offer(tpl, tier_for(float(GameState.stats.get("hexes_cleaned", 0))))
 
@@ -423,11 +488,12 @@ func claim(i: int) -> float:
 		txt = L10nFmt.amount("parts", paid, true)
 	else:
 		paid = WorldEvents.progress_cubes(float(s.get("income_s", 60.0 + 20.0 * int(s.get("tier", 0)))))
-		GameState.add_currency("cubes", BigNum.from_float(paid))
+		GameState.award_scaled_cubes(paid)
 		txt = L10nFmt.amount("cubes", paid, true)
 	GameState.inc_stat("contracts_done")
 	var cd: Array = cfg().get("cooldown_s", [60, 120])
 	arr[i] = wait_slot(rng.randf_range(float(cd[0]), float(cd[1])))
+	arr[i]["previous"] = str(s.get("tpl", ""))
 	Audio.play("coin", 1.0, -4.0)
 	EventBus.toast.emit(tr("Request done: %s.") % txt, "info")
 	count_done(1)
@@ -461,7 +527,9 @@ func grant_track(st: Dictionary) -> void:
 	@warning_ignore("integer_division")
 	var reps_now: int = maxi(0, done - last_n) / every
 	for k: int in reps_now - reps_before:
-		_grant_step({"kind": "part", "rarity": 3})
+		# Keep the Parts payout. The finite track has only three capsules,
+		# so a repeat also carries one missing curio until the set is full.
+		_grant_step({"kind": "part", "rarity": 3, "capsule": true})
 	st["track_done"] = maxi(granted, done)
 
 
@@ -487,7 +555,12 @@ func _grant_step(t: Dictionary) -> void:
 			var ty: int = rng.randi() % maxi(Economy.parts.get("types", [1]).size(), 1)
 			var r: int = int(t.get("rarity", 3))
 			RobotParts.salvage(ty, r)  # [ui2] pays Parts
-			EventBus.toast.emit(tr("Requests reward: %s.") % RobotParts.gain_text(r), "story")
+			var reward := RobotParts.gain_text(r)
+			if t.get("capsule", false):
+				var bonus := Collection.roll("capsule", rng.randf())
+				if bonus != "" and Collection.grant(bonus, true):
+					reward += "  +  " + tr(str(Collection.def(bonus)["name"]))
+			EventBus.toast.emit(tr("Requests reward: %s.") % reward, "story")
 	Audio.play("fanfare", 1.1, -8.0)
 
 

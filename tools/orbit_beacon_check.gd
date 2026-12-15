@@ -71,13 +71,18 @@ static func run(s: Node, so: SliceOrbit, check: Callable) -> void:
 		# [journey] A walk step's beam stands on the far base's pad it walks to (km away by design):
 		# it must be exactly that pad; every other step stays near the yard.
 		var far_ok: bool = def.has("walk_to") and ob.walking(def) and _near(tp, ob.walk_point(def))
-		# [playtest] A wake step seen from home with no rocket yet points at the next base's pad
-		# (Objectives._arc_beam): that far pad is its object too.
+		# Before launch each Verdance wake step names its own pad, including
+		# future steps beyond the very next destination.
 		if not far_ok and str(def.get("id", "")).begins_with("hub_wake_"):
 			var os_: OrbitSites = OrbitSites.of(ob.world) if ob.world else null
 			if os_ != null and os_.purpose != null and os_.sm != null:
 				var ns: int = HubPlan.next_site(os_.purpose.planet)
+				if os_.sm.planet_id == "verdance":
+					ns = ob.plan_site(int(str(def["id"]).get_slice("_", 2)))
 				far_ok = ns > 0 and ns < os_.sm.sites.size() and _near(tp, os_.sm.pad_xf(ns).origin)
+				if os_.purpose.site == 0 and not os_.rocket_unlocked() and not far_ok:
+					bad.append("%s expected pad %d, got %s" % [def["id"], ns, _fmt(tp)])
+					continue
 		if h > 8.0 or (OrbitUp.ground_dist(tp as Vector3, bench_obj) > 150.0 and not far_ok):
 			bad.append("%s %s" % [def.get("id", i), _fmt(tp)])
 	check.call("beacon_every_step_on_globe", "[]", str(bad))

@@ -48,14 +48,20 @@ func _build() -> void:
 	sky.fog_scale = 0.27 if so.view_mode == "command" else 1.0
 	w.add_child(sky)
 	var forced: bool = DevHooks.has("orbit-time") or not GameState.flags.has("orbit_spin")
-	sky.setup_sphere(day.env, day.sun, day.sky_mat, g.grid.radius_m, DevHooks.get_f("orbit-time", float(SolarSystem.globe_day(SkyDirector.current_planet_id())["start_time"])) if forced else -1.0)
+	var sky_pid: String = SkyDirector.current_planet_id()
+	var initial: float = float(SolarSystem.globe_day(sky_pid)["start_time"])
+	if g.shore_v >= 4:
+		var axis: Dictionary = PlanetCfg.value(sky_pid, "sky_axis", {})
+		sky.align_sky(g.grid.centers[g.start_cell()], axis)
+		initial = float(axis.get("dawn", initial))
+	sky.setup_sphere(day.env, day.sun, day.sky_mat, g.grid.radius_m, DevHooks.get_f("orbit-time", initial) if forced else -1.0)
 	if DevHooks.has("orbit-clouds"):
 		sky.clouds = DevHooks.get_f("orbit-clouds", 0.4)
 		sky.weather_frozen = true
 	if DevHooks.has("orbit-freeze-time") or DevHooks.has("time"):
 		if DevHooks.has("time"):
 			sky.time_of_day = DevHooks.get_f("time", 0.5)
-			sky.spin = SkyDirector.spin_for_local_time(sky.time_of_day, patch.global_position)
+			sky.spin = sky.phase_for(sky.time_of_day, patch.global_position)
 		sky.frozen = true
 	w.set("sky_director", sky)
 	LocalAir.attach(w, g.grid, g.cells, sky)  # the haze follows the land round Lumi
@@ -87,14 +93,7 @@ func _build() -> void:
 			for st: Dictionary in g.site_manager.sites:
 				out.append((st["transform"] as Transform3D).origin.normalized())
 		return out
-	survey.hub_names = func() -> Array:  # [v6hubs] names of the hubs the rocket lists (data/planets.json hubs)
-		var out: Array = []
-		if g.site_manager:
-			var pid: String = g.site_manager.planet_id
-			for i: int in g.site_manager.sites.size():
-				var known: bool = hub_named(pid, i, so.sites != null and so.sites.rocket_unlocked())
-				out.append(HubPlan.hub_name(pid, i) if HubPlan.has_plan(pid) and HubPlan.listed(pid, i) and known else "")
-		return out
+	survey.hub_names = map_names
 	survey.pod_dir = func() -> Vector3:  # [v2map] the crashed pod's smoke plume
 		var site: Node3D = g.start_site
 		var pod: Node3D = site.find_child("pod", true, false) as Node3D if site else null
@@ -102,7 +101,8 @@ func _build() -> void:
 	survey.travel_in_map = false  # [v2map] travel is at the rocket (planet/sites/orbit_sites.gd)
 	survey.planet_fraction_fn = func() -> float: return so.sites.planet_fraction() if so.sites else 0.0  # [v5text] the HUD's planet %
 	survey.hub_count = func() -> int: return g.site_manager.sites.size() if g.site_manager else g.planet.hubs.size()  # [v2map] the legend counted the flat hubs
-	survey.areas_fn = func() -> Array: return map_areas()  # [v10ui] the map is the planet's progress view
+	survey.areas_fn = map_areas
+	survey.survey_fn = map_survey
 	w.add_child(survey)
 	EventBus.hex_cleaned.connect(_map_hint)
 	survey.closed.connect(so.on_modal_closed)
@@ -113,6 +113,8 @@ func _build() -> void:
 	lens.name = "LensOverlay"
 	lens.cam = so.cam
 	lens.patch = patch
+	lens.hud = w.get("hud") as HUD
+	lens.block_reading_fn = _lens_block_reading
 	w.add_child(lens)
 	if DevHooks.has("lens"):  # as on the flat slice: start in the lens view
 		so.cam.lens_view = true
@@ -141,6 +143,41 @@ func _build() -> void:
 		add_child(tour)
 
 
+## The block under Lumi, independent of the detector's target. Read TownLife's
+## existing counts only in Lens view. A hub rebuild can replace the entire site.
+func _lens_block_reading(at: Vector3) -> Dictionary:
+	if so.cam.view != "follow" or (so.sites and so.sites.hop and so.sites.hop.flying):
+		return {}
+	var sm := so.globe.site_manager
+	if not sm or sm.planet_id != "verdance":
+		return {}
+	var prefab := sm.prefab(sm.nearest)
+	if not prefab or not prefab.is_built or prefab.is_queued_for_deletion() or not prefab.content:
+		return {}
+	for i in prefab.content.get_child_count():
+		var site := prefab.content.get_child(i) as VerdanceSite
+		if not site or not site.is_visible_in_tree() or site.is_queued_for_deletion():
+			continue
+		var life := site.get_node_or_null("TownLife") as TownLife
+		if life and not life.is_queued_for_deletion():
+			var local := site.to_local(at)
+			var key := site.layout.block_key_at(local.x, local.z)
+			var reading := {"counts": life.block_counts(key)}
+			var cell := life.last_repair_cell(key)
+			if cell >= 0 and is_instance_valid(so.cam.camera) and so.cam.camera.is_inside_tree():
+				# Use the camera's horizontal axes on this part of the globe.
+				# A steep pitch must not swap left and right or shorten the range.
+				var offset := Vector2.ZERO
+				if life.grid.cell_at_exact(at) != cell:
+					var up := at.normalized()
+					var right := so.cam.camera.global_basis.x.slide(up).normalized()
+					var delta := life.grid.centers[cell] * at.length() - at
+					offset = Vector2(delta.dot(right), delta.dot(up.cross(right)))
+				reading.offset = offset
+			return reading
+	return {}
+
+
 ## The intro's in-world shots (crash, landing, pod) in the start site's "pod" anchor frame
 ## (story/intro.gd site_xf). Called once the slice has an Intro; safe to call again.
 func place_intro() -> bool:
@@ -152,6 +189,54 @@ func place_intro() -> bool:
 	var xf: Transform3D = anchor.global_transform if anchor else site.global_transform
 	(it as Intro).site_xf = Intro.site_for_anchor(Transform3D(xf.basis.orthonormalized(), xf.origin))
 	return true
+
+
+## WREN gives Lumi the location before the first long walk. Only reveal
+## a town when the live step asks for that trip, including a legacy flight.
+func _journey(sm: SiteManager) -> Dictionary:
+	var ob := so.w.get("objectives") as Objectives if so.w else null
+	if not ob:
+		return {}
+	var card := ob.current()
+	if card.has("_survey_stop"):
+		return {"destination": card["_survey_stop"]}
+	if sm.planet_id != "verdance" or card.get("_supply_upgrade", false):
+		return {}
+	var id := str(card.get("id", ""))
+	var trip := id.begins_with("hub_fly_")
+	var pad := id == "shuttle" and card.has("far_pad")
+	if not (trip or pad or id.begins_with("hub_wake_")):
+		return {}
+	if ob.value_of(card) >= ob.target_of(card):
+		return {}
+	var i := ob.plan_site(int(card.far_pad) if pad else int(id.get_slice("_", 2)))
+	if i <= 0 or i >= sm.sites.size() or not HubPlan.listed(sm.planet_id, i):
+		return {}
+	if trip:
+		if not ob.walking(card) and (not so.sites or not so.sites.rocket_unlocked() or HubPlan.at_limit(sm.planet_id)):
+			return {}
+	else:
+		# Walking home for upgrades leaves the job at its original base.
+		# A short rocket bill keeps Juno on local salvage until it's paid.
+		if not so.sites or not so.sites.purpose or so.sites.purpose.site == i or not HubPlan.seen(i):
+			return {}
+		if pad and not GameState.can_afford_all(YardBuilds.def("shuttle").get("cost", {})):
+			return {}
+	return {"destination": HubPlan.hub_name(sm.planet_id, i), "site": i}
+
+
+func map_names() -> Array:
+	var sm: SiteManager = so.globe.site_manager if so and so.globe else null
+	if not sm:
+		return []
+	var pid := sm.planet_id
+	var rocket := so.sites != null and so.sites.rocket_unlocked()
+	var trip := -1 if rocket or pid != "verdance" else int(_journey(sm).get("site", -1))
+	var names := []
+	for i: int in sm.sites.size():
+		var known := i == trip or hub_named(pid, i, rocket)
+		names.append(HubPlan.hub_name(pid, i) if known and HubPlan.has_plan(pid) and HubPlan.listed(pid, i) else "")
+	return names
 
 
 ## [v10ui] The base areas of this planet for the map's progress card, in the order of the base
@@ -172,23 +257,57 @@ func map_areas() -> Array:
 	else:
 		idx = range(sm.sites.size())
 	var out: Array = []
+	var here := _map_site(sm)
+	var trip := int(_journey(sm).get("site", -1)) if pid == "verdance" else -1
 	for i: int in idx:
-		var rc: Vector2i = sm.region_counts(i)
-		var kind: String = "locked"
-		if (plan and HubPlan.is_home(pid, i)) or (not plan and i == 0):
-			kind = "home"
-		elif HubPlan.woken(i):
-			kind = "awake"
-		elif HubPlan.seen(i) or not plan:
-			kind = "asleep"
-		var nm: String = HubPlan.hub_name(pid, i) if plan else ""
-		out.append({"name": nm if nm != "" else tr("Base %d") % (out.size() + 1), "ok": rc.x, "n": rc.y, "kind": kind, "here": i == sm.nearest})
+		out.append(_map_area(sm, i, plan, i == here and i != trip, i == trip))
 	return out
 
 
-## Whether the map's globe writes a base's name under its sprout. A base Lumi has not found is a
-## locked "?" in the map's list, so the globe keeps its name back too, until there is a rocket to
-## fly there (the rocket's list names the next base).
+func _map_site(sm: SiteManager) -> int:
+	var hp := so.sites.purpose if so.sites else null
+	return hp.hud_site() if hp and hp.sm == sm else sm.nearest
+
+
+func _map_area(sm: SiteManager, i: int, plan: bool, here: bool, announced := false) -> Dictionary:
+	var rc := sm.region_counts(i)
+	var kind := "locked"
+	if (plan and HubPlan.is_home(sm.planet_id, i)) or (not plan and i == 0):
+		kind = "home"
+	elif HubPlan.woken(i):
+		kind = "awake"
+	elif announced or HubPlan.seen(i) or not plan:
+		kind = "asleep"
+	var nm := HubPlan.hub_name(sm.planet_id, i) if plan else tr("Base %d") % (i + 1)
+	var counted := sm.all_regions_count() or (i < sm.built.size() and sm.built[i] != 0)
+	return {"name": "?" if kind == "locked" else nm, "ok": rc.x, "n": rc.y, "kind": kind, "here": here, "counted": counted}
+
+
+## The map has room for the main route. Extra bases still contribute to
+## the planet, and a visited side stop gets its own local headline.
+func map_survey() -> Dictionary:
+	var sm: SiteManager = so.globe.site_manager if so and so.globe else null
+	if not sm:
+		return {}
+	var out := {"counts": sm.live_counts(), "destination": _journey(sm).get("destination", "")}
+	var i := _map_site(sm)
+	if i >= 0 and i < sm.sites.size() and HubPlan.has_plan(sm.planet_id) and not HubPlan.is_main(sm.planet_id, i):
+		var area := _map_area(sm, i, true, true)
+		out["local"] = area if area.kind != "locked" and area.n > 0 else {}
+	# Count the same network as the rocket, keeping the six route rows.
+	# A sleeping town still needs a complete survey to earn its tick.
+	var pid := sm.planet_id
+	if pid == "verdance" and HubPlan.awake_progress(pid).y > HubPlan.main_total(pid):
+		var sides := []
+		for entry: Dictionary in HubPlan.entries(pid):
+			var site := int(entry.site)
+			if site < sm.sites.size() and not HubPlan.is_main(pid, site):
+				sides.append(out.local if site == i else _map_area(sm, site, true, false))
+		out["side_areas"] = sides
+	return out
+
+
+## A flight list, a visit or the current journey can supply a name.
 static func hub_named(pid: String, site: int, has_rocket: bool) -> bool:
 	return HubPlan.is_home(pid, site) or HubPlan.woken(site) or HubPlan.seen(site) or has_rocket
 

@@ -848,16 +848,20 @@ static func _oasis(site: Node3D, stage: int, restore: float, rng: RandomNumberGe
 		var a: float = TAU * i / 44.0 + rng.randf_range(-0.03, 0.03)
 		var s: float = rng.randf_range(0.6, 1.1)
 		b.add(OchreProps.boulder(7), Transform3D(Basis(Vector3.UP, a) * Basis.from_scale(Vector3(s * 1.3, s * 0.5, s)), Vector3(cos(a) * 11.4, -0.1, sin(a) * 11.4)), mat("concrete"))
+	var openings := PackedVector2Array()
 	for k: int in 3:
 		var r0: float = 15.0 + k * 5.5
 		var segs: int = 40
 		for i: int in segs:
 			var a: float = TAU * (i + 0.5) / segs
 			if (i + k * 3) % 13 == 0:
+				openings.append(Vector2.from_angle(a) * r0)
 				continue
 			okb.box("concrete" if stage >= 2 else "rusty", Vector3(TAU * r0 / segs + 0.02, 0.7 + k * 1.0, 0.6), KitMesh.xf(Vector3(cos(a) * r0, 0.35 + k * 0.5, sin(a) * r0), Vector3(0, -rad_to_deg(a) + 90.0, 0)))
 			if restore > 0.3 and (i + k) % 2 == 0:
 				b.add(ProcMesh.sphere(0.9, 8, 4), ProcMesh.xf(Vector3(cos(a) * (r0 + 1.6), 0.45 + k * 0.5, sin(a) * (r0 + 1.6)), Vector3.ZERO, Vector3(1.3, 0.6, 1.3)), mat("leaf"))
+	# The projection follows these same gaps, including the second oasis.
+	site.set_meta("terrace_gates", openings)
 	# Palms: stumps while ruined, a ring of date palms once restored.
 	var palms: Array = []
 	for i: int in 4:

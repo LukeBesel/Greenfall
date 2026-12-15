@@ -51,6 +51,10 @@ static func factor() -> float:
 	return float(cfg().get("remote_factor", DEFAULT_FACTOR))
 
 
+static func min_away_s() -> float:
+	return float(cfg().get("min_away_s", DEFAULT_MIN_AWAY_S))
+
+
 static func care_cfg() -> Dictionary:
 	return cfg().get("care", {"cost_cubes": 400, "boost_s": 300.0, "boost_mult": 2.0})
 
@@ -124,11 +128,18 @@ static func hex_state(clean: int, level: int) -> int:
 
 # --- World records and snapshots ------------------------------------------------------------
 
+## Loading a profile can drop a retired save from the list. The generated
+## world index stays fixed even when its position in the list changes.
+static func is_current_world(w: Dictionary) -> bool:
+	var slot := int(w.get("slot", -1))
+	return slot >= 0 and slot == int(CradleMode.current_world().get("slot", -1))
+
+
 ## Profile worlds other than the current one that have a save (or the dev sample).
 static func visited_worlds() -> Array:
 	var out: Array = []
 	for w: Dictionary in CradleMode.worlds():
-		if int(w.get("index", 0)) == CradleMode.current_index():
+		if is_current_world(w):
 			continue
 		if SaveManager.has_save(int(w.get("slot", 0))):
 			out.append(w)
@@ -152,14 +163,14 @@ static func snapshot(w: Dictionary) -> Dictionary:
 		return sample["snap"]
 	var slot: int = int(w.get("slot", 0))
 	var p: String = SaveManager.slot_path(slot)
-	if not FileAccess.file_exists(p):
+	if not SaveManager.has_save(slot):
 		return {}
-	var mt: int = FileAccess.get_modified_time(p)
+	var mt: int = FileAccess.get_modified_time(p if FileAccess.file_exists(p) else p + ".tmp")
 	var c: Variant = _snaps.get(slot)
-	if c is Dictionary and int((c as Dictionary)["mtime"]) == mt:
+	if c is Dictionary and c.get("path") == p and int(c["mtime"]) == mt:
 		return (c as Dictionary)["snap"]
-	var snap: Dictionary = snapshot_from_save(SaveManager.read_save(p), w)
-	_snaps[slot] = {"mtime": mt, "snap": snap}
+	var snap: Dictionary = snapshot_from_save(SaveManager.read_world(p), w)
+	_snaps[slot] = {"path": p, "mtime": mt, "snap": snap}
 	return snap
 
 
@@ -220,10 +231,14 @@ static func globe_snapshot(d: Dictionary, od: Dictionary, w: Dictionary = {}) ->
 	for r: Variant in ((rd as Dictionary).get("robots", []) if rd is Dictionary else []):
 		if r is Dictionary:
 			var e: Dictionary = {"type": str(r.get("type", "scoopie")), "tier": int(r.get("tier", 0)), "hub": int(r.get("hub", -1))}
+			e["role"] = SphereRobotKinds.saved_role(r)
+			for key: String in ["unit_rate", "efficiency"]:
+				if r.has(key):
+					e[key] = r[key]
 			robots.append(e)
 			if not by_hub.has(e["hub"]):
 				by_hub[e["hub"]] = []
-			(by_hub[e["hub"]] as Array).append({"type": e["type"], "tier": e["tier"]})
+			(by_hub[e["hub"]] as Array).append(e)
 	var sums: Dictionary = od.get("crew_regions", {}) if od.get("crew_regions") is Dictionary else {}
 	var pct: Array = sums.get("pct", []) if sums.get("pct") is Array else []
 	var guessed: bool = pct.size() != 2 or not (sums.get("hubs") is Dictionary)
@@ -244,11 +259,12 @@ static func globe_snapshot(d: Dictionary, od: Dictionary, w: Dictionary = {}) ->
 	var dirty_u: float = 0.0
 	for h: Variant in by_hub:
 		var e: Array = per_hub.get(str(h), []) if per_hub.get(str(h)) is Array else []
-		var nums: Array = [0.0, 0.0, 0, 0.0, []]
-		for i: int in mini(e.size(), 5):
+		var nums: Array = [0.0, 0.0, 0, 0.0, [], []]
+		for i: int in mini(e.size(), nums.size()):
 			nums[i] = e[i]
 		hubs.append({"cell": int(h), "robots": by_hub[h], "land_units": float(nums[0]), "water_units": float(nums[1]),
-			"dirty": int(nums[2]), "dirty_units": float(nums[3]), "steps": nums[4] if nums[4] is Array else []})
+			"dirty": int(nums[2]), "dirty_units": float(nums[3]), "steps": nums[4] if nums[4] is Array else [],
+			"runs": nums[5] if nums[5] is Array else []})
 		dirty += float(nums[2])
 		dirty_u += float(nums[3])
 	var share: float = float(ok) / float(n) if n > 0 else 0.0
@@ -350,11 +366,18 @@ static func boost_used(w: Dictionary) -> float:
 	return maxf(0.0, float(w.get("boost_used_s", 0.0)))
 
 
+## Ten 0.1 s ticks can fall just short of one second. Keep whole seconds
+## exact even when saves split them across several batches.
+static func _snap_whole_seconds(value: float) -> float:
+	var whole := roundf(value)
+	return whole if absf(value - whole) < 1e-9 else value
+
+
 ## Adds `dt` seconds of play to one world record that Lumi is not on (pure: no profile, no clock).
 static func add_away(w: Dictionary, dt: float) -> void:
 	if dt <= 0.0:
 		return
-	w["away_s"] = minf(float(w.get("away_s", 0.0)) + dt, CAP_S)
+	w["away_s"] = minf(_snap_whole_seconds(away_s(w) + dt), CAP_S)
 	var bl: float = boost_left(w)
 	if bl > 0.0:
 		var d: float = minf(bl, dt)
@@ -364,12 +387,17 @@ static func add_away(w: Dictionary, dt: float) -> void:
 
 ## Called with every simulation step of play (automation/telescope.gd on EventBus.sim_tick, which
 ## stands still while the game is paused or loading). Once a second the other visited worlds'
-## records get the time. Seed of the Week runs are a side game: they count for nothing.
+## records get the time.
 static func tick(dt: float) -> void:
-	if WeeklyChallenge.active:
-		return
-	_acc += dt
-	if _acc < 1.0:
+	_acc = _snap_whole_seconds(_acc + dt)
+	if _acc >= 1.0:
+		credit_elapsed()
+
+
+## Credit even a partial second before a save or change of planet. Consume
+## it once while the outgoing world is still excluded from visited_worlds().
+static func credit_elapsed() -> void:
+	if _acc <= 0.0:
 		return
 	var step: float = _acc
 	_acc = 0.0
@@ -382,6 +410,7 @@ static func tick(dt: float) -> void:
 
 ## Writes the profile if the away counts moved (with every save of the game).
 static func flush() -> void:
+	credit_elapsed()
 	if _dirty:
 		_dirty = false
 		CradleMode.save_profile()
@@ -390,6 +419,10 @@ static func flush() -> void:
 ## What the crew on a saved world has earned since Lumi left it (live, for the telescope). A round
 ## planet's save: estimate() (its crews' own regions, as arrive() will clean them).
 static func pending(snap: Dictionary, w: Dictionary, extra_s: float = 0.0) -> Dictionary:
+	# Landing before the minimum discards the whole stay, including any boost.
+	if away_s(w) + maxf(extra_s, 0.0) < min_away_s():
+		w = {}
+		extra_s = 0.0
 	if bool(snap.get("globe", false)):
 		return estimate(snap, w, extra_s)
 	return compute_boosted(snap.get("robots", []), away_s(w) + extra_s, junk_left(snap), boost_used(w))
@@ -423,10 +456,10 @@ static func boost_share(fleet: Array, t: float, bo: float) -> float:
 ## round save, or for the world Lumi is on. Cheap enough to call every frame: the snapshot is read
 ## once per world and the result is kept until the away count or the save moves.
 static func estimate_gain(w: Dictionary) -> float:
-	if w.is_empty() or int(w.get("index", -1)) == CradleMode.current_index():
+	if w.is_empty() or is_current_world(w):
 		return 0.0
 	var t: float = away_s(w)
-	if t < float(cfg().get("min_away_s", DEFAULT_MIN_AWAY_S)):
+	if t < min_away_s():
 		return 0.0
 	var snap: Dictionary = snapshot(w)
 	if not bool(snap.get("globe", false)):
@@ -449,31 +482,49 @@ static func saved_pct(w: Dictionary) -> float:
 	return float(snap["share"])
 
 
-## Called once when a world is up (scenes/slice_orbit.gd, after the crew is restored): this
-## world's crews catch up on the play time Lumi spent on other worlds, and she is paid for it.
-## The count is set back to 0 whatever happens, so it can never pay twice. Returns the catch-up
-## result ({} when there was nothing to pay).
+## The profile can save in the loading screen, but the destination slot
+## cannot. Keep the last eligible interval in the profile until the slot
+## itself has recorded the same claim alongside the crew, cash and cells.
+static func landing_claim(w: Dictionary, saved_id: int) -> Dictionary:
+	var last: Dictionary = w.get("landing_claim", {})
+	var paid := int(last.get("id", 0)) <= saved_id
+	var secs := away_s(w)
+	var boost := boost_used(w)
+	if not paid:
+		secs = minf(CAP_S, secs + float(last.get("seconds", 0.0)))
+		boost += float(last.get("boost", 0.0))
+	if secs < min_away_s():
+		return {}
+	return {"id": saved_id + 1, "seconds": secs, "boost": minf(boost, secs)}
+
+
+## Called once when a world is up after its saved crews have been restored.
 static func arrive(crews: OrbitCrews) -> Dictionary:
 	var w: Dictionary = CradleMode.current_world()
-	var t: float = away_s(w)
-	var bo: float = boost_used(w)
+	var claim := landing_claim(w, int(GameState.flags.get("landing_claim_id", 0)))
+	var t: float = float(claim.get("seconds", 0.0))
+	var bo: float = float(claim.get("boost", 0.0))
 	# What the other planets showed for this one (the loaded save's numbers), for the [away] line.
 	var est: Dictionary = estimate(globe_snapshot({}, GameState.orbit, w), w) if GameState.orbit.has("crew_regions") and t > 0.0 else {}
-	var had: bool = w.has("away_s") or w.has("boost_left_s") or w.has("boost_used_s")
+	var had: bool = w.has("away_s") or w.has("boost_left_s") or w.has("boost_used_s") or w.has("landing_claim")
+	w.erase("landing_claim")
+	var eligible := not claim.is_empty() and crews != null and crews.crew != null and not crews.crew.robots().is_empty()
+	if eligible:
+		w["landing_claim"] = claim
 	for k: String in ["away_s", "boost_left_s", "boost_used_s"]:
 		w.erase(k)
-	if had:
-		CradleMode.save_profile()
+	if had and not CradleMode.save_profile() and CradleMode.persist:
+		_dirty = true  # retry the claim alongside the next save
 	_snaps.clear()  # [away] a new world is up: the other saves are read again when asked
 	_gains.clear()
-	if WeeklyChallenge.active or crews == null or crews.crew == null or crews.crew.robots().is_empty():
+	if not eligible:
 		return {}
-	if t < float(cfg().get("min_away_s", DEFAULT_MIN_AWAY_S)):
-		return {}
+	# The slot only becomes saveable after the whole synchronous payout.
+	GameState.flags["landing_claim_id"] = claim["id"]
 	# A care package's extra is capped (compute_boosted): take the same share of extra seconds.
 	var fleet: Array = []
 	for u: Dictionary in crews.crew.robots():
-		fleet.append({"type": u["type"], "tier": u["tier"]})
+		fleet.append({"type": u["type"], "tier": u["tier"], "role": u["role"]})
 	# [away] The HUD's planet % before and after: what the arrival line says the robots cleaned.
 	var sm: SiteManager = crews.globe.site_manager if crews.globe != null else null
 	var before: float = sm.planet_fraction() if sm != null else 0.0
@@ -482,7 +533,7 @@ static func arrive(crews: OrbitCrews) -> Dictionary:
 	res["pct_gain"] = maxf(0.0, sm.planet_fraction() - before) if sm != null else 0.0
 	var pay: float = float(res["cubes"]) + float(res["waiting_value"])
 	if pay > 0.0:
-		GameState.add_currency("cubes", BigNum.from_float(pay))
+		GameState.add_away_cubes(pay)
 		GameState.inc_stat("remote_cubes", pay)
 	print("[away] landed on %s after %.0f s of play elsewhere: %d cells cleaned, planet %% +%.3f (estimated +%.3f), %.0f cubes (estimated %.0f)" % [
 		str(w.get("name", "?")), t, int(res.get("cells", 0)), float(res["pct_gain"]) * 100.0, float(est.get("gain", 0.0)) * 100.0, pay,
@@ -526,6 +577,7 @@ static func care_block_reason(w: Dictionary) -> String:
 static func send_care(w: Dictionary) -> bool:
 	if care_block_reason(w) != "":
 		return false
+	credit_elapsed()  # the new boost only covers play after this purchase
 	GameState.spend("cubes", BigNum.from_float(care_cost()))
 	w["boost_left_s"] = float(care_cfg().get("boost_s", 300.0))
 	GameState.inc_stat("care_packages")

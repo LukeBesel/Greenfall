@@ -178,7 +178,7 @@ static func tour(so: Node) -> void:
 		var sky: Variant = w.get("sky_director")
 		if sky is SkyDirector:
 			(sky as SkyDirector).time_of_day = float(a[3])
-			(sky as SkyDirector).spin = SkyDirector.spin_for_local_time(float(a[3]), patch.global_position)
+			(sky as SkyDirector).spin = (sky as SkyDirector).phase_for(float(a[3]), patch.global_position)
 			(sky as SkyDirector).frozen = true
 		await _wait_wall_for(tree, float(a[4]))  # [v7look] wall clock (a 10 s game-time wait took minutes)
 		DevHooks.save_viewport("%s_%d.png" % [prefix, k])

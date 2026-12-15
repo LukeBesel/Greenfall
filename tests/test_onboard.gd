@@ -74,7 +74,7 @@ func test_glim_step_shows_its_price() -> void:
 	var cubes: BigNum = GameState.get_currency("cubes")
 	GameState.currencies["cubes"] = BigNum.from_float(20.0)
 	var price: Dictionary = o._step_price()
-	assert_eq(price, YardBuilds.def("glim").get("cost", {}), "the Glim build's cost")
+	assert_eq(price, YardBuilds.def("glim").get("cost", {}), "the Juno build's cost")
 	assert_true(str(o.progress()[1]).begins_with("20 /"), "cubes toward it: %s" % str(o.progress()[1]))
 	GameState.flags["glim_repaired"] = true
 	assert_true(o._step_price().is_empty(), "no price once he is repaired")
@@ -192,7 +192,7 @@ func test_waypoint_quiet_during_checklist_and_builds() -> void:
 	o.free()
 	var w := Waypoint.new()
 	add_child_autofree(w)
-	assert_eq(w._trail.multimesh.instance_count, Waypoint.TRAIL_N)
+	assert_false(w._badge.visible, "no floating marker until the first destination")
 	w.set_target(Vector3(10, 0, 0))
 	assert_eq(w._target, Vector3(10, 0, 0))
 
@@ -374,6 +374,21 @@ func test_early_objectives_use_what_lumi_has() -> void:  # [onboard2] QA P2
 	o.free()
 
 
+func test_early_baler_skips_unavailable_loose_dumps_without_inflating_stats() -> void:
+	var o := Objectives.new()
+	autofree(o)
+	var dump: Dictionary = _cfg()["objectives"][0]
+	var saved: Dictionary = GameState.upgrades
+	GameState.stats["junk_dumps"] = 1
+	GameState.upgrades = {}
+	assert_eq(o.value_of(dump), 1.0)
+	GameState.upgrades[Pace.UP_BALER] = 1
+	assert_false(Pace.dump_allowed())
+	assert_eq(o.value_of(dump), o.target_of(dump))
+	assert_eq(GameState.stats["junk_dumps"], 1)
+	GameState.upgrades = saved
+
+
 func test_old_save_keeps_its_place_in_the_chain() -> void:  # [onboard2]
 	var keep: Dictionary = GameState.flags.duplicate(true)
 	GameState.flags = {"objective_step": 3, "onboard_brief": true}
@@ -390,3 +405,22 @@ func test_no_bale_key_before_the_baler() -> void:  # [onboard2] QA P2
 	assert_false("cube" in names)
 	names = KeyHints.items_for(true, true).map(func(it: Array) -> String: return str(it[0]))
 	assert_true("cube" in names)
+
+
+func test_finishing_during_a_tick_keeps_the_completion_then_the_new_hint() -> void:
+	var tutorial := Tutorial.new()
+	autofree(tutorial)
+	var card := ChecklistCard.new()
+	card.tutorial = tutorial
+	add_child_autofree(card)
+	card.set_text("Repair")
+	card.set_text("Dump")
+	tutorial.step = Tutorial.STEPS.size()
+	card.set_text("")
+	await wait_seconds(2.3)
+	assert_eq(card._cap.text, tr("FIRST STEPS  ·  DONE"))
+	assert_eq(card._current, "")
+	card.set_text("Next")
+	await wait_seconds(ChecklistCard.DONE_HOLD_S + 1.1)
+	assert_true(card.visible)
+	assert_almost_eq(card.modulate.a, 1.0, 0.01)

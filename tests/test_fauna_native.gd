@@ -297,6 +297,181 @@ func test_glasswings_circle_as_a_pair() -> void:
 	assert_eq(fa._model_for(a), "glasswing_fly")
 
 
+## An actual tangent frame, one earned block and no load of the play scene.
+## The site starts dirty, including the strips it shares with its neighbours.
+func _street() -> Fauna:
+	var grid := SphereGrid.for_freq(16)
+	var terrain := SphereTerrain.new(grid)
+	var cells := SphereCells.new(grid.cell_count())
+	var w: FakeWorld = add_child_autofree(FakeWorld.new())
+	var frame := HubFrame.new()
+	w.add_child(frame)
+	frame.set_process(false)
+	frame.hub = 0
+	frame.transform = terrain.reserve_site(0, 100.0)["transform"]
+	frame.so = autofree(SliceOrbit.new())
+	frame.so.globe = autofree(OrbitPlanet.new())
+	var sm: SiteManager = autofree(SiteManager.new())
+	frame.so.globe.site_manager = sm
+	var prefab := SitePrefab.new()
+	frame.add_child(prefab)
+	sm.prefabs.append(prefab)
+	prefab.content = Node3D.new()
+	prefab.add_child(prefab.content)
+	var site := VerdanceSite.new()
+	site.town_r = 100.0
+	site.layout = CityLayout.new(4471, CityLayout.PITCH)
+	prefab.content.add_child(site)
+	var life := TownLife.attach(site, grid, cells, 0)
+	for i: int in 3:
+		life._process(1.0)
+	life.set_process(false)
+	w.field = SphereField.new(grid, terrain, cells)
+	var fa := Fauna.new()
+	frame.add_child(fa)
+	fa.set_process(false)
+	fa.world = w
+	fa.frame_cells = grid.cells_around(0, 6)
+	fa._globe = true
+	fa._cfg = FaunaRules.cfg()
+	fa.regs = FaunaRules.regions("")
+	fa._lumi_pos = Vector3(-31, 0, 0)
+	assert_eq(fa._family_homes().size(), 0, "no free family on junk")
+	assert_same(fa._town, life, "found the frame's own streamed town")
+	return fa
+
+
+func _place_families(fa: Fauna) -> void:
+	fa._rp_contexts()
+	fa._rp_make_plan()
+	fa._rp_apply()
+	# Only bring the two native models into this fixture.
+	for key: String in fa._rp_keys:
+		if key.begins_with("family|"):
+			fa._spawn(key, fa._desired[key])
+
+
+func test_the_last_cell_brings_a_resident_pair_back_even_before_planting() -> void:
+	var fa := _street()
+	var life := fa._town
+	var field: SphereField = fa.world.field
+	var owned: Array[int] = []
+	for h: int in life._cells_of[Vector2i.LEFT]:
+		if life._owner[h] == Vector2i.LEFT:
+			owned.append(h)
+	assert_gt(owned.size(), 1)
+	for h: int in owned.slice(1):
+		life.cells.set_junk(h, 0.0)
+	life.evaluate()
+	assert_eq(fa._family_homes().size(), 0, "one real job remains")
+	fa._plan_t = 2.5
+	life.cells.set_junk(owned[0], 0.0)
+	life.evaluate()
+	assert_lte(fa._plan_t, 0.25, "a nearby repair requests an early plan")
+	fa.world.field = SphereField.new(field.grid, field.terrain, life.cells)
+	_place_families(fa)
+	assert_eq(fa.animals.size(), 2)
+	if fa.animals.size() != 2:
+		return
+	var adult := fa.animals[0]
+	var young := fa.animals[1]
+	assert_eq(adult.state, Fauna.St.WALK)
+	assert_gt(young.t, adult.t, "the smaller one follows")
+	assert_lt(young.size, adult.size)
+	assert_between(young.home.distance_to(adult.home), 0.75, 2.0)
+	assert_lt(adult.home.distance_to(fa._lumi_pos), 8.0)
+	for a in fa.animals:
+		assert_eq(a.sp, "mossback")
+		assert_eq(a.block, Vector2i.LEFT)
+		assert_true(a.hex in owned)
+		assert_true(fa._family_ground(a, a.pos))
+		assert_true(fa._family_ground(a, a.home))
+	for step: int in 300:
+		for a in fa.animals:
+			fa._update(a, 0.1)
+	assert_true(fa._family_ground(adult, adult.pos))
+	assert_true(fa._family_ground(young, young.pos))
+	_place_families(fa)
+	assert_same(fa.animals[0], adult, "resting in place across replans")
+	assert_eq(fa.animals.size(), 2)
+	var saved := life.cells.to_dict()
+	var cells := SphereCells.new(field.grid.cell_count())
+	assert_true(cells.apply_dict(saved))
+	var site := life.site
+	fa.animals.clear()
+	var resumed := TownLife.attach(site, field.grid, cells, 0)
+	for i: int in 3:
+		resumed._process(1.0)
+	fa.world.field = SphereField.new(field.grid, field.terrain, cells)
+	_place_families(fa)
+	assert_eq(fa.animals.size(), 2)
+	for a in fa.animals:
+		assert_eq(a.state, Fauna.St.IDLE if a.key == adult.key else Fauna.St.GRAZE, "Continue does not replay the arrival")
+		assert_eq(a.coat, adult.coat if a.key == adult.key else young.coat)
+	assert_true(fa._toast_q.is_empty())
+
+
+func test_repaired_homes_respect_the_shore_props_and_both_animal_caps() -> void:
+	var fa := _street()
+	var life := fa._town
+	var field: SphereField = fa.world.field
+	for h: int in fa.frame_cells:
+		life.cells.set_junk(h, 0.0)
+	life.evaluate()
+	fa.world.field = SphereField.new(field.grid, field.terrain, life.cells)
+	fa._lumi_pos = Vector3(-18, 0, 18)
+	var homes := fa._family_homes()
+	assert_eq(homes.size(), 2, "only two nearby homes even at a four-way corner")
+	var mature: Array = []
+	for h: int in fa.frame_cells:
+		mature.append(_ctx(5, {"hex": h, "edge": true}))
+	var n := 0
+	var moss := 0
+	for e: Dictionary in FaunaRules.plan(mature, fa.regs, false, 7, {}, 0.0, homes):
+		n += 1 if FaunaRules.is_group(FaunaRules.def(e.sp).kind) else e.n
+		if e.sp == "mossback":
+			moss += int(e.n)
+	assert_between(moss, 4, int(FaunaRules.def("mossback").cap))
+	assert_lte(n, int(FaunaRules.cfg().max_agents))
+	fa._ensure_space()
+	fa.space.add_disc(Vector2(-18, 18), 35.0)
+	_place_families(fa)
+	assert_true(fa.animals.is_empty(), "a blocked street is never a fallback")
+	var m := _animal("mossback", "quad", "family")
+	m.block = Vector2i.LEFT
+	var land := Vector3(-36, 0, 0)
+	assert_true(fa._family_ground(m, land))
+	life.site._lots.append({"c": Vector2(-36, 0), "kind": "landfill"})
+	assert_eq(fa._family_floor(m.block, land, true), Garden.PLATE_TOP)
+	assert_false(fa._family_ground(m, land + Vector3.RIGHT * 8.5), "the high plate kerb")
+	fa.world.field.hex_water[fa._hex_at(land)] = 1
+	assert_false(fa._family_ground(m, land))
+	m.block = Vector2i.ZERO
+	assert_false(fa._family_ground(m, Vector3.ZERO), "the workshop yard stays clear")
+	fa._lumi_pos = Vector3(175, 0, 0)
+	assert_true(fa._family_homes().is_empty(), "do not populate distant streets")
+
+
+func test_a_repaired_workshop_block_is_visible_from_the_pad_but_keeps_the_machines_clear() -> void:
+	var fa := _street()
+	var life := fa._town
+	var field: SphereField = fa.world.field
+	life.cells.set_flag(0, SphereCells.F_HUB)
+	for h: int in life._cells_of[Vector2i.ZERO]:
+		life.cells.set_junk(h, 0.0)
+	life.evaluate()
+	fa.world.field = SphereField.new(field.grid, field.terrain, life.cells)
+	fa._lumi_pos = Vector3.ZERO
+	_place_families(fa)
+	assert_eq(fa.animals.size(), 2)
+	for a in fa.animals:
+		assert_eq(a.block, Vector2i.ZERO)
+		assert_gt(maxf(absf(a.pos.x), absf(a.pos.z)), YardKeepOut.PAD_HALF_M)
+		assert_gt(maxf(absf(a.home.x), absf(a.home.z)), YardKeepOut.PAD_HALF_M)
+	fa.regs = FaunaRules.regions("dust_dunes")
+	assert_true(fa._family_homes().is_empty())
+
+
 func test_skipper_runs_to_the_waters_edge_not_into_it() -> void:
 	var types: Array = []
 	for id: String in Economy.junk_ids:

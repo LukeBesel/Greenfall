@@ -10,6 +10,7 @@ signal go          ## a profile/world is chosen: the title screen loads the game
 signal closed(changed: bool)
 
 var _list: VBoxContainer
+var _subtitle: Label
 var _grid: Array = []          # rows of Buttons (one row per slot), then [back]
 var _back: Button
 var _dialog: Control           # confirm / rename overlay (one at a time)
@@ -36,9 +37,9 @@ func _ready() -> void:
 	vb.add_theme_constant_override("separation", 10)
 	pc.add_child(vb)
 	vb.add_child(UITheme.label(tr("SAVE PROFILES"), 26, UITheme.GOLD))
-	var sub := UITheme.label(tr("Each profile has its own progress. Settings are shared."), 14, UITheme.MUTED)
-	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	vb.add_child(sub)
+	_subtitle = UITheme.label("", 14, UITheme.MUTED)
+	_subtitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	vb.add_child(_subtitle)
 	_list = VBoxContainer.new()
 	_list.add_theme_constant_override("separation", 8)
 	vb.add_child(_list)
@@ -55,6 +56,7 @@ func _ready() -> void:
 
 
 func open_picker() -> void:
+	_subtitle.text = tr("Each profile has its own progress. Settings are shared.")
 	visible = true
 	modulate.a = 0.0
 	create_tween().tween_property(self, "modulate:a", 1.0, 0.18)
@@ -124,6 +126,8 @@ func _card(n: int) -> Control:
 
 ## Two summary lines for a slot (pure): play time, worlds, current world; district and Bloom %.
 static func summary_text(s: Dictionary) -> Array[String]:
+	if s.get("unreadable", false):
+		return [TranslationServer.translate("Couldn’t read this save. Your files are unchanged."), ""]
 	if bool(s.get("empty", true)):
 		return [TranslationServer.translate("Empty slot"), ""]
 	var w: int = int(s["worlds"])
@@ -199,21 +203,29 @@ func _continue(n: int) -> void:
 			_worlds.queue_free()
 		_worlds = WorldPicker.new()
 		add_child(_worlds)
-		_worlds.picked.connect(func(i: int) -> void:
-			if CradleMode.select_world(i):
-				go.emit())
+		_worlds.picked.connect(_continue_world)
 		_worlds.closed.connect(func() -> void: _focus(Vector2i(n - 1, 0)))
 		_worlds.open_picker()
 		return
-	CradleMode.select_world(CradleMode.current_index())
-	go.emit()
+	_continue_world(CradleMode.current_index())
+
+
+func _continue_world(i: int) -> void:
+	if CradleMode.select_world(i):
+		go.emit()
+		return
+	if is_instance_valid(_worlds) and _worlds.visible:
+		_worlds.close_picker()
+	if not visible:
+		open_picker()
+	_subtitle.text = tr("Couldn’t read this save. Your files are unchanged.")
 
 
 func _new(n: int, empty: bool) -> void:
 	var start := func() -> void:
 		_use(n)
-		start_new_game()
-		go.emit()
+		if start_new_game():
+			go.emit()
 	if empty:
 		start.call()
 		return
@@ -223,10 +235,11 @@ func _new(n: int, empty: bool) -> void:
 
 
 ## A fresh campaign in the current profile (it keeps its name).
-static func start_new_game() -> void:
-	CradleMode.reset_all()
-	SaveManager.delete_save()
+static func start_new_game() -> bool:
+	if not CradleMode.reset_all():
+		return false
 	GameState.new_game()
+	return true
 
 
 func _delete(n: int) -> void:

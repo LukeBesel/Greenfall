@@ -31,8 +31,10 @@ extends Node3D
 ## Green a cell grows to, per hex level 0..5 (a clean cell that HexLevels doesn't track counts as 1).
 ## These come from data/life.json "ground" (core/life_cfg.gd); the values here are the fallbacks.
 static var TARGET: Array[float] = LifeCfg.floats("ground", "green_per_level", [0.0, 0.34, 0.52, 0.72, 0.86, 1.0], 6)
-## Green gained per second: a fresh clean cell takes about two minutes to reach its patches.
+## Average green gained per second. A planet can bring the first growth forward.
 static var GROW_PER_S: float = 1.0 / maxf(1.0, LifeCfg.num("ground", "grow_s", 340.0))
+static var SHOOT_S: float = LifeCfg.num("ground", "shoot_s", 0.0)
+static var SHOOT_SHARE: float = LifeCfg.num("ground", "shoot_share", 0.0)
 const TICK_S: float = 0.5
 ## Grass tufts per cell and the rings of cells round Lumi that carry them, per quality preset.
 static var TUFTS: Array[int] = LifeCfg.ints("ground", "tufts_per_cell", [44, 60, 80, 100], 4)
@@ -49,6 +51,8 @@ static var PETALS: Array[Color] = LifeCfg.colors("ground", "petals", [Color(0.98
 static func configure() -> void:
 	TARGET = LifeCfg.floats("ground", "green_per_level", TARGET, 6)
 	GROW_PER_S = 1.0 / maxf(1.0, LifeCfg.num("ground", "grow_s", 1.0 / GROW_PER_S))
+	SHOOT_S = LifeCfg.num("ground", "shoot_s", 0.0)
+	SHOOT_SHARE = LifeCfg.num("ground", "shoot_share", 0.0)
 	TUFTS = LifeCfg.ints("ground", "tufts_per_cell", TUFTS, 4)
 	RINGS = LifeCfg.ints("ground", "tuft_rings", RINGS, 4)
 	FLOWER_SHARE = LifeCfg.num("ground", "flower_share", FLOWER_SHARE)
@@ -58,6 +62,7 @@ var cells: SphereCells
 var grid: SphereGrid
 var terrain: SphereTerrain
 var world: Node  # the slice (garden, patch, orbit)
+var _bridge: BellfordBridge
 var instant: bool = false  # dev / tests: green jumps to its target
 var hex_r: float = 5.8
 var stats: Dictionary = {"growing": 0, "blocks": 0, "build_us_max": 0, "tufts": 0}
@@ -165,12 +170,24 @@ static func is_land_clean(state: int) -> bool:
 	return state >= 1 and state <= 4
 
 
+## A few pioneer plants root between the last pieces of junk before the ground itself
+## greens. Keep those shoots through the final pickup, when green is still zero. This
+## is strictly a visual floor for weeds and young grass, never a level or a clean cell.
+static func sprout_share(state: int, left: float, flags: int) -> float:
+	if (flags & SphereCells.F_HUB) != 0:
+		return 0.0
+	if state == PlanetData.State.JUNK:
+		return smoothstep(0.22, 0.85, 1.0 - left)
+	return 1.0 if is_land_clean(state) else 0.0
+
+
 # --- Growth ------------------------------------------------------------------------------------
 
 func setup(p_world: Node, globe: OrbitPlanet) -> void:
 	name = "CellVerdure"
 	configure()
 	world = p_world
+	_bridge = world.get_node_or_null("WendBridge") as BellfordBridge
 	cells = globe.cells
 	grid = globe.grid
 	terrain = globe.terrain
@@ -222,6 +239,9 @@ func seed_all() -> int:
 
 
 func _on_cell(i: int) -> void:
+	# Junk does not change the green texture. Only revisit the nearby plant batches.
+	if int(_zone.get(i, 2)) < 2 and (_inst.has(i) or sprout_share(cells.state[i], cells.junk[i], cells.flags[i]) > 0.0):
+		_todo[i] = true
 	var want: float = target_of(cells.state[i], cells.level[i], cells.flags[i]) * _dev_k
 	var have: float = float(cells.green[i]) / 255.0
 	if want <= 0.0:
@@ -237,6 +257,30 @@ func _on_cell(i: int) -> void:
 		_grow[i] = have
 
 
+## Show the start of recovery while the player can still see this block.
+## Integrate across both boundaries in one tick, including on a slow frame.
+## Only the visual green channel uses this clock. A level-up cannot replay it.
+static func next_green(now: float, dt: float, first: float) -> float:
+	var linear := now + GROW_PER_S * dt
+	if now >= first or SHOOT_S <= 0.0 or SHOOT_SHARE <= 0.0 or SHOOT_SHARE >= 1.0:
+		return linear
+	var target := first * SHOOT_SHARE
+	var initial_rate := target / SHOOT_S
+	if initial_rate <= GROW_PER_S:
+		return linear
+	if now < target:
+		var left := (target - now) / initial_rate
+		if dt <= left:
+			return now + dt * initial_rate
+		dt -= left
+		now = target
+	var settle_rate := (first - target) / (first / GROW_PER_S - SHOOT_S)
+	var remaining := (first - now) / settle_rate
+	if dt < remaining:
+		return now + dt * settle_rate
+	return first + (dt - remaining) * GROW_PER_S
+
+
 ## Advances growing cells by dt seconds. Returns how many cells are still growing.
 func step(dt: float) -> int:
 	if _grow.is_empty():
@@ -244,7 +288,7 @@ func step(dt: float) -> int:
 	var done: Array[int] = []
 	for i: int in _grow:
 		var want: float = target_of(cells.state[i], cells.level[i], cells.flags[i]) * _dev_k
-		var cur: float = minf(float(_grow[i]) + GROW_PER_S * dt, want)
+		var cur: float = minf(next_green(float(_grow[i]), dt, TARGET[1] * _dev_k), want)
 		_grow[i] = cur
 		var b: int = int(cur * 255.0 + 0.5)
 		if cur >= want:
@@ -383,7 +427,8 @@ func _track() -> void:
 		var j: int = around[idx]
 		var z: int = 0 if idx < n_close else (1 if idx < n_near else 2)
 		now[j] = z
-		if int(_zone.get(j, -1)) != z and cells.green[j] > 0:
+		if int(_zone.get(j, -1)) != z and (cells.green[j] > 0 or _inst.has(j) or
+				(z < 2 and sprout_share(cells.state[j], cells.junk[j], cells.flags[j]) > 0.0)):
 			_todo[j] = true
 	for j: int in _zone:
 		if not now.has(j):
@@ -467,6 +512,29 @@ func _spot_ok(c: int, p: Vector3, towns: Array, slots: PackedInt32Array, garden:
 	return true
 
 
+## Both approaches are outside the town pavement test. Leave room for a
+## mature crown even before the repair, so a returning player can see the span.
+func _on_span(p: Vector3, cl: int, size: float, rr: float) -> bool:
+	var q := _bridge.to_local(p)
+	# The walkable deck extends half a metre past both ends of the mesh.
+	var margin := 0.6
+	if cl == C_TREE:
+		# The widest oak reaches 4.1 m, multiplied by the spot and age scales.
+		margin += 4.1 * size * (0.85 + 0.3 * rr)
+	elif cl == C_BUSH:
+		margin += 1.27 * size
+	var end := maxf(-q.x, q.x - _bridge.length)
+	if end < margin and absf(q.z) < _bridge.width * 0.5 + margin:
+		return true
+	if _bridge.control_bay.has_area() and _bridge.control_bay.grow(margin).has_point(Vector2(q.x, q.z)):
+		return true
+	# Let plants soften the crumbling ends, keeping both wheel tracks
+	# and the path to the repair panel clear before and after the repair.
+	var core := BellfordBridge.APPROACH_M * 0.56
+	var taper := smoothstep(core, BellfordBridge.APPROACH_M, end)
+	return end < BellfordBridge.APPROACH_M - 2.0 + margin and absf(q.z) < (_bridge.width * 0.5 - 0.4) * (1.0 - taper) + margin
+
+
 ## [regions] A cell's plant community weights and blended numbers (FloraRegions.region): the nearest
 ## bases' communities, and a marsh, dust or frost community by that land's share of the cells round it.
 func region_of(c: int) -> Dictionary:
@@ -541,6 +609,7 @@ func _make_cache(c: int, small: bool, deadline_us: int = 0x7FFFFFFFFFFFFFFF) -> 
 	var rng: RandomNumberGenerator = e["rng"]
 	var up: Vector3 = grid.centers[c]
 	var f: Basis = SphereGrid.frame(up)
+	var near_span := _bridge != null and _bridge.global_position.distance_squared_to(up * terrain.R) < pow(_bridge.length + BellfordBridge.APPROACH_M + 20.0, 2.0)
 	var xf: Array[Transform3D] = e["xf"]
 	var ms: PackedFloat32Array = e["m"]
 	var rnd: PackedFloat32Array = e["rnd"]
@@ -588,13 +657,17 @@ func _make_cache(c: int, small: bool, deadline_us: int = 0x7FFFFFFFFFFFFFFF) -> 
 					break
 			if not clear:
 				continue
+		# Consume the original spot even when the crossing hides it. All
+		# later plants then keep the same seeded positions and variants.
+		e["made"] = int(e["made"]) + 1
+		if near_span and _on_span(p, cl, size, rr):
+			continue
 		var b: Basis = SphereGrid.frame(d).rotated(d, yaw).scaled(Vector3(size, size, size))
 		xf.append(Transform3D(b, p - d * 0.03))
 		ms.append(mask(p))
 		drs.append(drift(p))
 		rnd.append(rr)
 		cls.append(cl)
-		e["made"] = int(e["made"]) + 1
 	e["phase"] = phase
 	e["m"] = ms
 	e["dr"] = drs
@@ -623,7 +696,8 @@ static func pack_rnd(rr: float, dry: float) -> float:
 ## Writes a cell's plants. Returns false when its spot search ran out of time (it goes on next frame).
 func _write_block(c: int, deadline_us: int = 0x7FFFFFFFFFFFFFFF) -> bool:
 	var g: float = float(cells.green[c]) / 255.0
-	if g <= 0.0 or not _zone.has(c):
+	var shoots: float = sprout_share(cells.state[c], cells.junk[c], cells.flags[c]) * minf(0.26, TARGET[1]) * _dev_k
+	if not _zone.has(c) or (g <= 0.0 and (shoots <= 0.0 or int(_zone[c]) >= 2)):
 		_release(c)
 		return true
 	var zone: int = _zone[c]
@@ -678,7 +752,8 @@ func _write_block(c: int, deadline_us: int = 0x7FFFFFFFFFFFFFFF) -> bool:
 		var cl: int = cls[j]
 		if not small and cl > C_BUSH:
 			break  # the small plants come after the woody ones
-		var k: float = cover(g, ms[j])
+		var local_green: float = maxf(g, shoots) if cl == C_WEED or cl == C_GRASS else g
+		var k: float = cover(local_green, ms[j])
 		var rr: float = rnd[j]
 		# in a drift: 0 at its edge, 1 well inside (small plants only; moss and weeds go first, anywhere)
 		var din: float = smoothstep(bar, bar + 0.16, drs[j])
@@ -738,12 +813,12 @@ func _write_block(c: int, deadline_us: int = 0x7FFFFFFFFFFFFFFF) -> bool:
 			C_MOSS:
 				continue  # the ground shader paints the moss; its card is not drawn (budget)
 			C_WEED:
-				var s: float = smoothstep(-0.3, -0.05, k) * smoothstep(0.03, 0.12, g)
+				var s: float = smoothstep(-0.3, -0.05, k) * smoothstep(0.03, 0.12, local_green)
 				if s <= 0.0:
 					continue
 				nm = "weed"
 				tint = YELLOW
-				var ws: float = (0.25 + 0.3 * s) * (1.0 - 0.3 * smoothstep(0.5, 0.9, k))
+				var ws: float = (0.045 + 0.505 * s) * (1.0 - 0.3 * smoothstep(0.5, 0.9, k))
 				sc = Vector3(ws, ws, ws)
 			C_FERN:
 				var s: float = smoothstep(0.05, 0.4, k) * lush

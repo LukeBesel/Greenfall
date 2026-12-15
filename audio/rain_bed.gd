@@ -137,6 +137,8 @@ func wanted() -> float:
 	var rf: Node = world.get_node_or_null("Rainfall") if world else null
 	if rf == null or not bool(cfg.get("enabled", true)):
 		return 0.0
+	if rf is Rainfall and (rf as Rainfall).snowing:
+		return 0.0  # Rime's wind and ice, without the hiss or patter of water
 	var drops: Variant = rf.get("drops")
 	if drops is Object and not bool((drops as Object).get("emitting")):
 		return 0.0  # in space, on the map, or too thin to see

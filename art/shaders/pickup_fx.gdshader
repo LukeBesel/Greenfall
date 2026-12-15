@@ -1,8 +1,8 @@
 shader_type spatial;
-// One additive batch for the pickup (player/pickup_fx.gd builds it as an ImmediateMesh each
-// frame): laser ribbons, electric arcs, light motes and glows (UV2.x = 0: soft glow with a hot
-// core; ribbons keep UV.x at 0.5 so only the cross profile matters) and the ground lock-on
-// reticle (UV2.x = 1, UV2.y = its spin angle). Vertex colour = tint, alpha = strength.
+// One additive surface from player/pickup_fx.gd. UV2.x selects the effect.
+// 0 = soft sprite, 1 = lock-on ring (UV2.y is spin), 2 = claw beam
+// (UV2.y is the glint position along the beam, -1 hides it).
+// Vertex colour supplies the design's light colour and strength.
 render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;
 
 float aa(float d, float w) {
@@ -14,7 +14,16 @@ void fragment() {
 	vec2 p = UV * 2.0 - 1.0;
 	float k;
 	float hot;
-	if (UV2.x < 0.5) {
+	if (UV2.x > 1.5) {
+		// The inner filament needs a pixel of coverage even at the
+		// widest camera setting. The outer light stays in world units.
+		float width = clamp(fwidth(p.y) * 0.60, 0.062, 0.48);
+		float line = 1.0 - smoothstep(0.0, width * 1.5, abs(p.y));
+		float glint = 1.0 - smoothstep(0.0, 0.10, abs(UV.x - UV2.y));
+		float glow = exp(-p.y * p.y * 6.0);
+		hot = line * (0.36 + 0.64 * glint);
+		k = 0.21 * glow + 0.32 * glow * glow * glow * glow + line * 0.51 + glint * glow * 0.46;
+	} else if (UV2.x < 0.5) {
 		float r = length(p);
 		hot = smoothstep(0.42, 0.0, r);
 		k = exp(-r * r * 5.0) * 0.55 + hot;

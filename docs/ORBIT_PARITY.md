@@ -82,7 +82,7 @@ Same upgrades bought, no errors.
 | Outposts | works | | Per hub; `orbit_outpost*`. Robots delivering to outposts wait on orbC's real Fleet. |
 | Signal Tower | works | | Built on its anchor. |
 | Telescope (+ remote progress) | works | | `orbit_telescope_at_anchor`. |
-| Extras: CD player, nursery, album, Seed of the Week (welcome back removed, owner item 110) | works | | `orbit_radio_*`; the nursery is on its anchor. |
+| Extras: treasures, CD player, nursery, album (welcome back removed, owner item 110) | works | | `orbit_radio_*`; the nursery is on its anchor. |
 | Glim (light, scanner, upgrades) | works | | `orbit_glim_scan_marks`. |
 | Cargo pods (other districts' robots pay) | retired | | Far crews on the globe are records that keep working (orbC, `orbit_robot_near_far`). |
 | Feel FX (bale press juice, hex reveal) | partial | orbB | The bale press squash runs (Patch calls it). The rest (bale pop, upgrade show-off, hex sweep on the local up) is in a stash on wt/orbB ("orbB Feel FX WIP"). |
@@ -117,7 +117,7 @@ Same upgrades bought, no errors.
 |---|---|---|---|
 | WREN, subtitles | works | | Built. |
 | Intro cinematic | works | orbE | A new game plays the whole intro on the globe (ark, storm, fall, landing, wake). The landing and wake shots run in the start site's "pod" anchor frame (`Intro.site_xf`, level on the local up), the crash site lies on the pad, and the end places the pod the globe's way. Lumi stands on the ground beside it. Saves, tools and headless runs place the pod at once. Headless check: `--orbit --intro` (finishes, input restored, Lumi 0.0 m above ground, 3.4 m from the pod). |
-| Crashed pod | works | | `orbit_pod_out_of_view`, `orbit_camera_clear_of_pod`. |
+| Crashed pod | works | | `orbit_pod_clear_of_lumi`, `orbit_camera_clear_of_pod`. |
 | Core charge | works | | Built. |
 | Memory shards + document view | works | | In the start hub's region; they surface on the ground when their cell is clean. The paper view also opens the eggs' notes. Checks: `orbit_shard*`. |
 | Easter eggs, collectibles, museum | works | | Per hub; `orbit_eggs_*`, `orbit_egg_prompt`. |

@@ -117,6 +117,12 @@ func add_f(f: float) -> BigNum:
 	return add(BigNum.from_float(f))
 
 
+## Wallet arithmetic uses double precision. The engine's default approximate
+## comparison is for single-precision coordinates and can give away 12 whole
+## cubes on a 1.2M purchase. Allow only arithmetic noise in the mantissa.
+const COMPARE_EPS := 4.0e-15
+
+
 ## Returns -1, 0, 1.
 func compare(other: BigNum) -> int:
 	var sa: int = signi(int(sign(mantissa)))
@@ -125,12 +131,20 @@ func compare(other: BigNum) -> int:
 		return 1 if sa > sb else -1
 	if sa == 0:
 		return 0
-	if exponent != other.exponent:
+	# 99.99 + 0.01 can land one step below 100 on the other side
+	# of a power of ten. Compare adjacent exponents at the same scale.
+	var a := mantissa
+	var b := other.mantissa
+	if exponent == other.exponent + 1:
+		b /= 10.0
+	elif other.exponent == exponent + 1:
+		a /= 10.0
+	elif exponent != other.exponent:
 		var r: int = 1 if exponent > other.exponent else -1
 		return r * sa
-	if is_equal_approx(mantissa, other.mantissa):
+	if absf(a - b) <= COMPARE_EPS * maxf(absf(a), absf(b)):
 		return 0
-	return 1 if mantissa > other.mantissa else -1
+	return 1 if a > b else -1
 
 
 func gte(other: BigNum) -> bool:

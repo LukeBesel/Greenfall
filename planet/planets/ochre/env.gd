@@ -110,6 +110,10 @@ static func dress_view(view: FieldView) -> void:
 
 
 static func apply(p_world: Node, p_field: HexField, k: Dictionary) -> void:
+	# SphereField inherits HexField. The globe already has its own sites,
+	# sky and PlanetLook junk. A flat pit here would be inside the planet.
+	if p_field is SphereField:
+		return
 	prepare(k)
 	var old: Node = p_world.get_node_or_null("OchreEnv")
 	if old:

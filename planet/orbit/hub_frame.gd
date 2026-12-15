@@ -104,6 +104,20 @@ func _site_ready(i: int) -> bool:
 # within WAKE_M of another hub (a walk, the sled, or the last seconds of a rocket hop's landing).
 var _switching: bool = false
 var _pinned: bool = false
+var _switch_budget: BuildBudget
+
+
+func _exit_tree() -> void:
+	# A scene change can free the frame while its switch is suspended.
+	_finish_switch()
+
+
+func _finish_switch() -> void:
+	# A loader may already own a different budget for the next scene.
+	if _switch_budget and BuildBudget.current == _switch_budget:
+		BuildBudget.end()
+	_switch_budget = null
+	_switching = false
 
 
 ## A rocket hop calls this behind its veil, once the target's town is built: the frame moves there
@@ -134,13 +148,12 @@ func _set_hub_spread(i: int) -> void:
 	# [v6qa] A play budget for the switch: the systems that yield to a BuildBudget (the eggs' plan and
 	# spawns, the outposts one by one) spread their work over frames instead of one long frame each
 	# (walk-in: eggs 1.3 s, outposts 0.5 s in one frame each).
-	var own: BuildBudget = BuildBudget.begin_play(get_tree(), SWITCH_SLICE_US) if BuildBudget.current == null else null
+	if not BuildBudget.current:
+		_switch_budget = BuildBudget.begin_play(get_tree(), SWITCH_SLICE_US)
 	for key: String in _hosts:
 		await get_tree().process_frame
 		if not is_inside_tree() or hub != i:
-			if own and BuildBudget.current == own:
-				BuildBudget.end()
-			_switching = false
+			_finish_switch()
 			return
 		var h: int = Hitch.t()
 		_build(key)
@@ -149,9 +162,7 @@ func _set_hub_spread(i: int) -> void:
 		var nn: Node = node(key)
 		while BuildBudget.current != null and is_instance_valid(nn) and nn.get("building") == true:
 			await BuildBudget.pause("hub frame " + key)
-	if own and BuildBudget.current == own:
-		BuildBudget.end()
-	_switching = false
+	_finish_switch()
 	hub_changed.emit(i)
 	print("[hubframe] hub %d" % i)
 

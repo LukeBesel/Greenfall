@@ -190,6 +190,33 @@ func test_new_world_towns_have_new_names() -> void:
 
 # --- Multi-world profile ------------------------------------------------------------------
 
+func test_campaign_landings_leave_seed_missions_for_the_vault() -> void:
+	var first := Achievements.def("late_world_1")
+	var third := Achievements.def("late_world_3")
+	for k: int in range(1, Homeward.planets().size()):
+		Homeward.make_planet_world(k)
+		CradleMode.profile.current = k
+		CradleMode.mirror_stats()
+		assert_eq(GameState.stats.worlds_seeded, 0.0)
+		assert_false(Achievements.met(first))
+		assert_false(Achievements.met(third))
+	# An older save can already have the badge. Correct the count while
+	# keeping the original unlock time and accepting integer planet IDs.
+	GameState.flags.achievements = {"late_world_1": 123.0}
+	GameState.stats.worlds_seeded = 4.0
+	CradleMode.worlds()[1].planet = 1
+	CradleMode.profile = CradleMode.from_dict(CradleMode.to_dict())
+	CradleMode.mirror_stats()
+	assert_eq(GameState.stats.worlds_seeded, 0.0)
+	assert_eq(GameState.flags.achievements.late_world_1, 123.0)
+	for n: int in range(1, 4):
+		CradleMode._add_world()
+		CradleMode.mirror_stats()
+		assert_eq(GameState.stats.worlds_seeded, float(n))
+		assert_true(Achievements.met(first))
+		assert_eq(Achievements.met(third), n == 3)
+
+
 func test_launch_a_new_world_then_travel_back() -> void:
 	GameState.flags["achievements"] = {"hex_1": 1.0}
 	GameState.flags["bloom_finale_seen"] = true

@@ -5,6 +5,25 @@ extends RefCounted
 ## biome matches; "new_world" eggs only in the start district of a Cradle Mode world.
 
 
+static var _sites: Dictionary = {}
+
+
+## The globe has named bases instead of biome districts. The Codex and the
+## prop planner share the same destination for each old frontier.
+static func frontier_sites() -> Dictionary:
+	if _sites.is_empty():
+		_sites = Economy.read_json("res://data/eggs.json").get("frontier_sites", {})
+	return _sites
+
+
+static func globe_frontier(planet: String, site: int) -> String:
+	for biome: String in frontier_sites():
+		var loc: Dictionary = _sites[biome]
+		if loc["planet"] == planet and int(loc["site"]) == site:
+			return biome
+	return ""
+
+
 ## Frontier-only eggs for a district of this biome (data order).
 static func frontier_eggs(all_ids: Array[String], all_defs: Dictionary, biome: String) -> Array[String]:
 	var out: Array[String] = []

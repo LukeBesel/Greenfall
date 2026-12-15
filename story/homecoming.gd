@@ -6,9 +6,8 @@ extends Node
 ##   1. space: the rocket climbs out of a green Verdance; the four restored worlds glow far off;
 ##   2. the Cradle, holding orbit, wakes (green running lights) and takes the rocket into its bay;
 ##   3. the seed vault: Lumi sets the seedling tray back on its planter table (the tray it climbed
-##      into a pod to save in the opening film); the drawers light up; below decks, the Settlers wake;
-##   4. back on the ground: the ark finale (story/bloom_finale.gd) brings the Cradle down to
-##      Verdance, "welcome home", then the end credits. The game carries on afterwards.
+##      into a pod to save in the opening film); the drawers light up; WREN welcomes the crew home;
+##   4. roll credits and resume free play at the launch site.
 ## Dev: --homecoming[=S] plays it S seconds after the district loads.
 
 static var playing: bool = false
@@ -18,22 +17,22 @@ const SPACE_LINES: Array[Array] = [
 	["Clear of the air. Look back, {name}. Look at it.", 4.5],
 	["Five worlds, green. They were left as rubbish. You left them as gardens.", 5.5],
 	["CRADLE:  SYSTEM SURVEY: FIVE WORLDS.  FIVE ALIVE.", 4.5],
-	["CRADLE:  CHARTER CONDITION MET.  WAKING SLEEPERS.  OPENING BAY ONE.", 5.0],
-	["It's opening the bay. It's actually opening the bay. Steady... steady...", 5.0],
+	["CRADLE:  HOMEWARD SIGNAL LOCKED.  OPENING BAY ONE.", 5.0],
+	["I've opened the bay, Lumi. Follow the lights. Steady now.", 5.0],
 ]
-## [v7arc] Home needs only fuel and power (docs/STORY_ARC.md). SPACE_LINES above are the better
-## ending, kept for every planet at 100%; these play when some worlds are still only part green.
+## Older profiles could launch with full fuel and power while work was
+## still underway. Keep their original approach until all five are green.
 const SPACE_LINES_AWAKE: Array[Array] = [
 	["Clear of the air. Look back, {name}. Look at it.", 4.5],
-	["Five worlds awake. Not all green yet, but robots are planting on every one.", 5.5],
-	["CRADLE:  FUEL FULL.  POWER FULL.  WAKING SLEEPERS.  OPENING BAY ONE.", 5.0],
-	["It's opening the bay. It's actually opening the bay. Steady... steady...", 5.0],
+	["Five worlds awake. Not all green yet, but crews are working on every one.", 5.5],
+	["CRADLE:  FUEL FULL.  POWER FULL.  OPENING BAY ONE.", 5.0],
+	["I've opened the bay, Lumi. Follow the lights. Steady now.", 5.0],
 ]
 const VAULT_LINES: Array[Array] = [
 	["The vault. Your vault. It looks exactly like you left it.", 4.5],
 	["You climbed into a pod to save that tray. Now you have brought it home.", 6.0],  # [v11film] it said "three hundred years later": the fall is in the game's own time (the opening film)
-	["Hear that? Below decks. Doors. Voices. They're waking up, {name}.", 5.0],
-	["The first thing they'll see is a world that's green again. You did that. Small. Stubborn. Perfect.", 6.0],
+	["See that light above your bench, {name}? I left it on.", 5.0],
+	["Listen. Five crews checking in. I used to wait all night for one little beep. Welcome home.", 6.0],
 ]
 # l10n:end
 
@@ -86,21 +85,25 @@ func play() -> void:
 	Homeward.state()["done"] = true
 	CradleMode.profile["unlocked"] = true
 	Homeward.mirror_stats()
-	Homeward.save()
 	GameState.inc_stat("homecoming")
 	Codex.unlock("homeward:homecoming")
+	# Keep the orbital reunion as the ending. The separate one-planet
+	# release still uses BloomFinale. Mark the milestone before free play.
+	GameState.flags["bloom_finale_seen"] = true
+	GameState.flags["credits_seen"] = true
+	# Cine.end restores controls and fades back to the play camera. Have
+	# Lumi in place before either that fade or the credits fade reveals him.
+	_land_lumi()
+	Homeward.save()
 	await _c.end()
 	_c = null
-	_land_lumi()
+	# Homeward.save persists the profile only. After the launch lock clears,
+	# checkpoint the world's last seed and ending flags before the roll.
+	SaveManager.save_game()
+	Audio.music_sting("level_up")
+	var roll: CreditsRoll = CreditsRoll.play(world)
+	await roll.finished
 	playing = false
-	# The ark finale: the Cradle comes down to Verdance with the Settlers aboard, then the credits.
-	GameState.flags.erase("bloom_finale_seen")
-	GameState.flags.erase("credits_seen")
-	var f := BloomFinale.new()
-	f.world = world
-	world.add_child(f)
-	f.play()
-	print("[home] homecoming: the ark finale")
 	queue_free()
 
 
@@ -135,47 +138,106 @@ func _run(lines: Array, f: Callable, extra: float = 0.0) -> bool:
 	return false
 
 
+const SHIP_SCALE := 0.55
+const TRAY_DOWN_S := 7.0
+const TABLE_TOP := 0.81  # SpaceStage's 7 cm planter lid is centred at 0.775 m.
+# Ochre through Anvil, beyond Verdance's limb in both camera setups.
+# WREN points them out at 5–10 s, before the camera tilts up to the ark.
+const SURVEY_GLOBES := {
+	"ochre": Vector4(-239, -72, -196, 10),
+	"tidewell": Vector4(-235, -75, -321, 16),
+	"rime": Vector4(-73, -81, -486, 13),
+	"anvil": Vector4(38, -99, -585, 14)
+}
+
+
+## The nose cap in build_shuttle.py is ahead of the Mk VII mid-section.
+## The model origin is under the belly, where the landing gear meets the pad.
+static func dock_nose() -> Vector3:
+	return Vector3(0.0, 1.02, 3.18 + ShipModel.front_shift(7))
+
+
+## Follow the curve tangent all the way in. The last segment is vertical,
+## so use the ark's aft view as the roll reference throughout the manoeuvre.
+static func dock_pose(start: Vector3, contact: Vector3, progress: float) -> Transform3D:
+	var scale_v := Vector3.ONE * SHIP_SCALE
+	var upright := Basis.looking_at(Vector3.UP, Vector3.BACK, true)
+	var finish := contact - upright * (dock_nose() * SHIP_SCALE)
+	var bend := start.lerp(finish, 0.3) + Vector3.RIGHT * 6.0
+	var align := finish.lerp(Vector3(finish.x, start.y, finish.z), 0.32)
+	var k := smoothstep(0.0, 1.0, progress)
+	var dir := start.bezier_derivative(bend, align, finish, k).normalized()
+	return Transform3D(Basis.looking_at(dir, Vector3.BACK, true).scaled(scale_v),
+		start.bezier_interpolate(bend, align, finish, k))
+
+
 func _space() -> void:
 	var st: SpaceStage = _c.open_stage()
 	st.show_set("space")
 	st.set_planet_green(1.0)
-	var all_green: Dictionary = {}
-	var full: bool = Homeward.system_pct() >= 0.9999  # [v7arc] the optional extra: every world at 100%
-	for k: int in Homeward.planets().size():
-		all_green[str(Homeward.planet_def(k)["id"])] = 1.0 if full else maxf(Homeward.stored_pct(k), 0.35)
-	SystemProps.add_planets(st, Vector3.ZERO, all_green)
+	var full := Homeward.all_restored()
+	# Reuse the system map globes at their smallest detail level.
+	for pid: String in SURVEY_GLOBES:
+		var at: Vector4 = SURVEY_GLOBES[pid]
+		var globe := PlanetGlobe.new()
+		globe.position = Vector3(at.x, at.y, at.z)
+		globe.radius = at.w
+		globe.lod_fixed = 0
+		globe.spin_scale = 0.0 if Settings.reduced_motion else 0.3
+		st.root_of("space").add_child(globe)
+		globe.setup(pid, 1.0 if full else maxf(Homeward.stored_pct(Homeward.planet_index(pid)), 0.35))
+		var suns := SolarSystem.suns_for(pid, st.sun.global_basis.z)
+		globe.set_sun_dirs(suns["a"]["dir"], suns["b"]["dir"])
 	var ark: CradleShip = st.ark
 	ark.rotation = Vector3(0, -PI * 0.5, 0)
 	ark.position = Vector3(0, 8, 0)
 	ark.thrust = 0.25
 	var rocket: RocketModel = SystemProps.add_rocket(st, Vector3(10, -46, 16))
-	rocket.scale = Vector3.ONE * 0.55
-	var dock: Vector3 = ark.dock_world()  # [v11film] the new ark's port under its forward belly (it was a point inside the old hull)
-	st.shot(Vector3(24, -30, 40), Vector3(10, -40, 16), Vector3(30, -6, 46), Vector3(2, 0, 4), 16.0, 46.0, 42.0)
+	# dock_world is the approach marker 1.2 m below the belly. The
+	# illuminated collar projects 0.62 m below the skin (CradleShip).
+	var dock := ark.dock_world() + ark.global_basis.y * 0.58
+	var start: Vector3 = rocket.position
+	if Settings.reduced_motion:
+		# Keep both ends of the approach inside the fixed letterbox.
+		st.aim(Vector3(40, -22, 109), start.lerp(dock, 0.5), 46.0)
 	_c.fade_to(0.0, 1.2)
 	_c.caption(tr("Homecoming"))
-	Audio.play("fanfare", 0.8, -8.0)
-	var start: Vector3 = rocket.position
+	Audio.film_cue("fanfare", 0.8, -8.0)
 	var skipped: bool = await _run(SPACE_LINES if full else SPACE_LINES_AWAKE, func(t: float, total: float, _dt: float) -> void:
 		var k: float = clampf(t / (total - 3.0), 0.0, 1.0)
-		var e: float = k * k * (3.0 - 2.0 * k)
-		var p: Vector3 = start.lerp(dock, e)
-		p.x += sin(e * PI) * 6.0
-		ShipModel.face_along(rocket, (dock - p).lerp(dock - start, 0.4) + Vector3(sin(e * PI) * 4.0, 0, 0))  # [ship] nose first
-		rocket.position = p
+		rocket.transform = dock_pose(start, dock, k)
+		if not Settings.reduced_motion:
+			var e := smoothstep(0.0, 1.0, k)
+			var eye := Vector3(24, -30, 40).lerp(dock + Vector3(12, -8, 19), e)
+			st.aim(eye, rocket.position.lerp(dock, 0.08), lerpf(46.0, 40.0, e))
 		if rocket.plume:
-			rocket.plume.power = lerpf(1.0, 0.15, e)
+			rocket.plume.power = 1.0 - smoothstep(0.36, 0.98, k)
 		SystemProps.wake_ark(ark, clampf((t - 9.0) / 8.0, 0.0, 1.0))
 		if t > 4.0:
 			_c.caption("")
 		if k >= 1.0 and not rocket.has_meta("docked"):
 			rocket.set_meta("docked", true)
 			Audio.play("clunk", 0.8, -4.0)
-			st.blast(dock + Vector3(0, 0.6, 0), 0.4, Color(0.6, 1.0, 0.7)), 2.5)
+			st.blast(dock, 0.4, Color(0.6, 1.0, 0.7)), 2.5)
 	if skipped:
 		return
 	_c.fade_to(1.0, 0.6)
 	await get_tree().create_timer(0.65).timeout
+
+
+## Walk in from the window side of the planter, just as in the opening.
+## The model faces -Z locally. Here the table and camera are ahead at +Z.
+static func vault_pose(t: float) -> Transform3D:
+	# Lift the tray over the near rim before moving it across the planter.
+	var lift := smoothstep(3.2, 5.0, t) - smoothstep(6.5, 8.5, t)
+	var at := Vector3(0.36, 0.15 + 0.38 * lift, lerpf(-2.65, -0.9, smoothstep(0.0, 5.8, t)))
+	var yaw := PI + 0.32 * smoothstep(TRAY_DOWN_S + 1.5, TRAY_DOWN_S + 3.5, t)
+	return Transform3D(Basis(Vector3.UP, yaw), at)
+
+
+static func tray_position(hand: Vector3, table: Vector3, t: float) -> Vector3:
+	var u := smoothstep(5.65, TRAY_DOWN_S, t)
+	return hand.lerp(table, u) + Vector3.UP * (0.09 * sin(PI * u))
 
 
 func _vault() -> void:
@@ -185,39 +247,51 @@ func _vault() -> void:
 	st.show_set("vault")
 	var v: Vector3 = SpaceStage.VAULT_AT
 	var lumi: PatchModel = st.lumi
-	lumi.position = Vector3(0, 0.15, 2.4)
-	lumi.rotation.y = PI
+	lumi.transform = vault_pose(0.0)
+	lumi.holding = true
 	lumi.set_happy(1.0)
 	var tray: Node3D = st.tray
-	tray.visible = false
-	var carried: Node3D = SpaceStage.build_tray()
-	st.root_of("vault").add_child(carried)
-	st.shot(v + Vector3(2.6, 1.9, 4.6), v + Vector3(0, 0.9, 1.2), v + Vector3(1.8, 1.4, 2.6), v + Vector3(0, 0.9, 0), 12.0, 46.0, 40.0)
+	var table := tray.global_position
+	table.y = v.y + TABLE_TOP
+	if Settings.reduced_motion:
+		st.aim(v + Vector3(2.1, 1.7, 3.0), v + Vector3(0.15, 0.95, -0.9), 44.0)
+	else:
+		st.shot(v + Vector3(2.6, 1.9, 3.2), v + Vector3(0.2, 0.95, -1.3),
+			v + Vector3(1.55, 1.45, 2.0), v + Vector3(0.18, 0.95, -0.55), 12.0, 46.0, 40.0)
 	_c.fade_to(0.0, 1.0)
 	var placed: Array[bool] = [false]
-	var skipped: bool = await _run(VAULT_LINES, func(t: float, _total: float, _dt: float) -> void:
-		var k: float = clampf(t / 7.0, 0.0, 1.0)
-		lumi.position = Vector3(0, 0.15, 2.4).lerp(Vector3(0, 0.15, 0.62), k * k * (3.0 - 2.0 * k))
-		lumi.holding = not placed[0]
+	var first_reply := 1.2
+	for i: int in VAULT_LINES.size() - 1:
+		first_reply += float(VAULT_LINES[i][1])
+	var skipped: bool = await _run(VAULT_LINES, func(t: float, _total: float, dt: float) -> void:
+		lumi.transform = vault_pose(t)
+		lumi.look_toward(table + Vector3.UP * 0.2 if t < TRAY_DOWN_S + 2.0 else st.cam.global_position)
 		if not placed[0]:
-			carried.global_position = lumi.global_position + Vector3(0, 0.62, -0.42)
-		if k >= 1.0 and not placed[0]:
+			tray.global_position = tray_position(lumi.claw_point() + Vector3.UP * 0.02, table, t)
+		if t >= TRAY_DOWN_S and not placed[0]:
 			placed[0] = true
-			carried.global_position = tray.global_position
+			lumi.holding = false
 			lumi.flash()
-			Audio.play("chime", 1.0, -6.0)
+			Audio.film_cue("chime", 1.0, -6.0)
 			st.blast(v + Vector3(0, 1.2, 0), 0.25, Color(0.6, 1.0, 0.7))
-		if placed[0]:
-			st.env.ambient_light_energy = lerpf(st.env.ambient_light_energy, 0.9, 0.02)
-			if randf() < 0.04:
-				st.note(lumi.global_position + Vector3(0, 0.9, 0)), 2.0)
+		var lit := smoothstep(TRAY_DOWN_S, TRAY_DOWN_S + 2.5, t)
+		st.vault_power = lerpf(0.45, 1.0, lit)
+		st.env.ambient_light_energy = lerpf(0.4, 0.9, lit)
+		# Five quiet replies to WREN's last line. One per crew, independent
+		# of the frame rate, with space beside Lumi for each note to rise.
+		for i: int in 5:
+			var at := first_reply + i * 0.88
+			if t >= at and t - dt < at:
+				Audio.play("beep", 0.8 + i * 0.08, -15.0, 0.0)
+				if not Settings.reduced_motion:
+					st.note(lumi.global_position + Vector3(-0.5, 1.0, 0)), 2.0)
 	if skipped:
 		return
 	_c.fade_to(1.0, 0.8)
 	await get_tree().create_timer(0.85).timeout
 
 
-## Lumi comes back down in the ark's beam (the finale films him on the ground).
+## Restore the player for post-credits free play in the local surface frame.
 func _land_lumi() -> void:
 	var p: Node3D = world.get("patch") as Node3D
 	if p == null:
@@ -227,5 +301,5 @@ func _land_lumi() -> void:
 	p.set_physics_process(true)
 	var r: Node = world.get("rocket")
 	if r != null and r is Node3D:
-		p.global_position = (r as Node3D).global_position + Vector3(4.0, 0.3, 6.0)
+		p.global_position = (r as Node3D).to_global(Vector3(4.0, 0.3, 6.0))
 		(r as Node3D).visible = true

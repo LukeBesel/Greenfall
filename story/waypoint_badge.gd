@@ -1,0 +1,127 @@
+extends Control
+## A single fixed-size locator, projected over the target even beyond draw range.
+## The amber rim stays visible over dark buildings, the blue-black enamel over sky.
+
+const INK := Color("#0b2029")
+const GOLD := FxPalette.GUIDE
+const LIGHT := Color("#fff3cc")
+const LIFT_M: float = 2.85
+const EDGE_INSET: float = 34.0
+var edge := EdgeArrow.new()
+var _bench: bool = false
+
+
+func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	edge.color = GOLD
+	edge.hide()
+	hide()
+
+
+func clear() -> void:
+	hide()
+	edge.hide()
+
+
+## The inset clears the full width of a pulsing needle or the badge's stem.
+## Prefer sliding along the original edge, but never send a leftward cue
+## across the whole screen just because the radio covers the bottom left.
+static func clear_position(at: Vector2, frame: Rect2, panels: Array[Rect2]) -> Vector2:
+	var blocked: Array[Rect2] = []
+	var covered := false
+	for panel: Rect2 in panels:
+		if panel.has_area():
+			var area := panel.grow(EDGE_INSET)
+			blocked.append(area)
+			covered = covered or area.has_point(at)
+	if not covered:
+		return at
+	var best := Vector2.INF
+	var score := INF
+	var horizontal_edge := is_equal_approx(at.y, frame.end.y) or is_equal_approx(at.y, frame.position.y)
+	var vertical_edge := is_equal_approx(at.x, frame.end.x) or is_equal_approx(at.x, frame.position.x)
+	var edge_bias := frame.size.x * 0.25
+	for area: Rect2 in blocked:
+		for p: Vector2 in [Vector2(area.position.x - 1.0, at.y), Vector2(area.end.x, at.y),
+				Vector2(at.x, area.position.y - 1.0), Vector2(at.x, area.end.y)]:
+			if p != p.clamp(frame.position, frame.end):
+				continue
+			var cost := at.distance_squared_to(p)
+			if (horizontal_edge and p.y != at.y) or (vertical_edge and p.x != at.x):
+				cost += edge_bias * edge_bias
+			if cost >= score:
+				continue
+			var available := true
+			for other: Rect2 in blocked:
+				if other.has_point(p):
+					available = false
+					break
+			if available:
+				best = p
+				score = cost
+	return best
+
+
+func track(cam: Camera3D, point: Vector3, bench: bool, alpha: float, swell: float = 0.0, hud: HUD = null) -> void:
+	if cam == null or alpha <= 0.0:
+		clear()
+		return
+	var rect := get_viewport().get_visible_rect().grow(-EDGE_INSET)
+	var panels: Array[Rect2] = []
+	if hud:
+		panels = hud.guide_panels()
+	var behind := cam.is_position_behind(point)
+	var at := Vector2.ZERO if behind else cam.unproject_position(point)
+	if behind or not rect.has_point(at):
+		hide()
+		var local := cam.to_local(point)
+		var dir := Vector2(local.x, -local.y)
+		if dir.length_squared() < 0.00001 or (behind and absf(dir.x) < 0.001):
+			dir = Vector2.DOWN
+		var cue := clear_position(Waypoint.edge_point(rect, dir), rect, panels)
+		if not cue.is_finite():
+			clear()
+			return
+		edge.show()
+		edge.place(cue, dir.angle(), alpha)
+		return
+	edge.hide()
+	at = clear_position(at, rect, panels)
+	if not at.is_finite():
+		hide()
+		return
+	show()
+	position = at
+	modulate.a = alpha
+	scale = Vector2.ONE * (1.0 + 0.12 * swell)
+	if bench != _bench:
+		_bench = bench
+		queue_redraw()
+
+
+func _draw() -> void:
+	draw_badge(self, _bench)
+
+
+static func draw_badge(item: CanvasItem, bench: bool, stem: bool = true) -> void:
+	# Clipped corners leave a flat seat for the small stem beneath the badge.
+	var rim := PackedVector2Array([
+		Vector2(-2, -17), Vector2(2, -17), Vector2(17, -2), Vector2(17, 2),
+		Vector2(2, 17), Vector2(-2, 17), Vector2(-17, 2), Vector2(-17, -2), Vector2(-2, -17)])
+	if stem:
+		item.draw_line(Vector2(0, 16), Vector2(0, 26), Color(INK, 0.75), 3.0, true)
+		item.draw_line(Vector2(0, 16), Vector2(0, 26), LIGHT, 1.4, true)
+	item.draw_polyline(rim, Color(GOLD, 0.12), 8.0, true)
+	item.draw_colored_polygon(rim.slice(0, 8), Color(INK, 0.94))
+	item.draw_polyline(rim, Color(INK, 0.82), 3.8, true)
+	item.draw_polyline(rim, GOLD, 1.8, true)
+	item.draw_line(Vector2(-7, -12), Vector2(-2, -17), LIGHT, 1.8, true)
+	if bench:
+		# Open jaw, shank, and eye of a diagonal spanner.
+		item.draw_line(Vector2(-5, 5), Vector2(3, -3), LIGHT, 3.5, true)
+		item.draw_circle(Vector2(-5, 5), 2.6, LIGHT, true, -1.0, true)
+		item.draw_circle(Vector2(-5, 5), 1.05, INK, true, -1.0, true)
+		item.draw_arc(Vector2(3.6, -3.6), 3.25, -0.14, PI * 1.54, 20, LIGHT, 2.7, true)
+	else:
+		item.draw_colored_polygon(PackedVector2Array([Vector2(0, -6), Vector2(6, 0),
+			Vector2(0, 6), Vector2(-6, 0)]), LIGHT)

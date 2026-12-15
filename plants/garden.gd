@@ -45,23 +45,32 @@ var meadow: Meadow  # [green] living ground cover driven by hex life (plants/mea
 ## the cell, so a cell always gets the same slots; saved per cell, not by slot index.
 var sparse: bool = false
 var _saved_cells: Dictionary = {}  # cell -> [species bytes, stage bytes, water floats] not made yet
+## One prior snapshot per planted cell, local to this garden. Keep the raw columns for
+## exact comparisons, including partial growth, even if a writer is still using the last save.
+var _encoded_cells: Dictionary = {}  # cell -> [species, stage, water bytes, progress bytes, strings]
 ## [v13goals] Automatic greening (plants/auto_grow.gd): hex id -> its greening speed (neighbourhood).
 var auto_rate: Dictionary = {}
 ## [v13goals] A rain shower (systems/events.gd) speeds the greening up while it lasts.
 var rain_mult: float = 1.0
 var _auto_t: float = 0.0
+## A mature globe can have thousands of clean cells. Give each one its
+## normal roll, in order, over the interval before the next planting tick.
+const SPREAD_FROM := 256
+var _sow_cells: Array = []
+var _sow_at := 0
+var _sow_dt := 0.0
 ## Water a self-sown plant holds: it never gets thirsty.
 const AUTO_WATER: float = 1.0e6
 
 
-func setup() -> void:
+func setup(sliced: bool = false) -> void:
 	cfg = Economy.read_json("res://data/plants.json")
 	species = cfg.get("species", [])
 	for s: Dictionary in species:
 		_sp_weight_sum += float(s.get("weight", 1.0))
 	var field: HexField = world.field
 	if sparse:  # [orbB] slots come per cell, on demand (ensure_hex)
-		_load_sparse()
+		await _load_sparse(sliced)
 		return
 	for id: int in field.hex_count():
 		if field.hex_hub[id] == 0 and not field.is_water(id) and not (id in late_hexes):
@@ -166,6 +175,9 @@ func _make_slots(hid: int) -> void:
 func _make_slots_sphere(f: SphereField, hid: int) -> void:
 	var spacing: float = float(cfg.get("slot_spacing", 2.3))
 	var ctr: Vector3 = f.grid.centers[hid]
+	var adjacent := PackedVector3Array()
+	for n: int in f.grid.neighbors(hid):
+		adjacent.append(f.grid.centers[n])
 	var fr: Basis = SphereGrid.frame(ctr)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = f.seed_value * 31 + hid
@@ -176,7 +188,7 @@ func _make_slots_sphere(f: SphereField, hid: int) -> void:
 			var lx: float = gx * spacing + rng.randf_range(-0.5, 0.5)
 			var lz: float = gz * spacing + rng.randf_range(-0.5, 0.5)
 			var d: Vector3 = (ctr + (fr.x * lx + fr.z * lz) / f.grid.radius_m).normalized()
-			if f.grid.cell_at(d) != hid:
+			if _outside_cell(ctr, d.normalized(), adjacent) or f.grid.cell_at(d) != hid:
 				continue
 			ids.append(slot_pos.size())
 			slot_pos.append(f.terrain.ground(d))
@@ -187,6 +199,17 @@ func _make_slots_sphere(f: SphereField, hid: int) -> void:
 			slot_water.append(0.0)
 			slot_yaw.append(rng.randf() * TAU)
 	hex_slots[hid] = ids
+
+
+# Most candidates fall outside this hex. SphereGrid.walk cannot stop here
+# if a neighbour is strictly closer. Use the same normalization as cell_at
+# and leave all ties to it, since slot order and yaw are part of the save.
+static func _outside_cell(ctr: Vector3, d: Vector3, adjacent: PackedVector3Array) -> bool:
+	var dot: float = ctr.dot(d)
+	for n: Vector3 in adjacent:
+		if n.dot(d) > dot:
+			return true
+	return false
 
 
 func unlocked() -> bool:
@@ -227,24 +250,71 @@ func sow_auto(hid: int, max_fill: float) -> bool:
 
 ## [v13goals] Slots of a hex that can carry a plant (grown or free soil, not paving).
 func soil_count(hid: int) -> int:
+	# Sowing on confirmed soil replaces one free space with one plant.
+	# A temporary estimate before the town loads must stay provisional.
+	var stable: bool = sparse and hex_slots.has(hid) and world and not world.field.is_water(hid)
+	if stable and _soil_counts.has(hid):
+		return int(_soil_counts[hid])
+	var prior: Variant = _soil_towns
 	var n: int = 0
 	for sl: int in hex_slots.get(hid, PackedInt32Array()):
-		if slot_species[sl] >= 0 or plantable(sl):
+		if slot_species[sl] >= 0:
 			n += 1
+			continue
+		if sparse and _soil_towns == null and not _paving.has(sl):
+			_soil_towns = _towns()
+		if plantable(sl):
+			n += 1
+		if stable and not _paving.has(sl):
+			stable = false
+	_soil_towns = prior
+	if stable:
+		_soil_counts[hid] = n
 	return n
 
 
 func _auto_step(delta: float) -> void:
-	_auto_t += delta
+	if delta <= 0.0:
+		return
+	var hl: HexLevels = world.get("hex_levels") as HexLevels if world else null
+	if hl == null:
+		return
 	var tick: float = float(AutoGrow.cfg().get("tick_s", 2.0))
+	if not _sow_cells.is_empty():
+		# Share what's left over the remaining game time. A slow frame or
+		# skipped movie can finish the pass, never drop its last cells.
+		var left := _sow_cells.size() - _sow_at
+		var n := left if _auto_t + delta >= tick else floori(left * delta / (tick - _auto_t))
+		if n > 0:
+			# The garden loads before its level tracker. Check saved IDs
+			# against the live tracked cells before giving them any work.
+			var batch: Array = []
+			for i: int in range(_sow_at, _sow_at + n):
+				if hl.levels.has(_sow_cells[i]):
+					batch.append(_sow_cells[i])
+			_sow_batch(batch, _sow_dt)
+			_sow_at += n
+	_auto_t += delta
 	if _auto_t < tick:
 		return
 	var dt: float = _auto_t
 	_auto_t = 0.0
-	var hl: HexLevels = world.get("hex_levels") as HexLevels if world else null
-	if hl == null:
-		return
-	AutoGrow.sow_step(self, hl.levels.keys(), dt)
+	_sow_cells = []
+	_sow_at = 0
+	if sparse and hl.levels.size() >= SPREAD_FROM and delta < tick:
+		_sow_cells = hl.levels.keys()
+		_sow_dt = dt
+	else:
+		_sow_batch(hl.levels.keys(), dt)
+
+
+func _sow_batch(ids: Array, dt: float) -> void:
+	# No frame elapses during this pass. All candidates see the same
+	# loaded towns, including any recounts triggered by new sprouts.
+	if sparse:
+		_soil_towns = _towns()
+	AutoGrow.sow_step(self, ids, dt)
+	_soil_towns = null
 
 
 ## [v13goals] Within this many metres of Lumi a plant's sprout and bloom show their little moment.
@@ -325,6 +395,7 @@ func plant(slot: int) -> bool:
 		return false
 	GameState.spend("seeds", BigNum.from_float(1.0))
 	slot_species[slot] = _pick_species(slot)
+	_soil_counts.erase(slot_hex[slot])
 	slot_stage[slot] = 0
 	slot_progress[slot] = 0.0
 	slot_water[slot] = 0.0
@@ -540,33 +611,78 @@ func persist_sparse() -> Dictionary:
 	var out: Dictionary = {}
 	for h: int in hex_slots:
 		var ids: PackedInt32Array = hex_slots[h]
-		var any: bool = false
-		var sp := PackedByteArray()
-		var st := PackedByteArray()
-		var wa := PackedFloat32Array()
-		var pr := PackedFloat32Array()
-		for sl: int in ids:
-			sp.append(slot_species[sl] + 1)
-			st.append(slot_stage[sl])
-			wa.append(slot_water[sl])
-			pr.append(slot_progress[sl])
-			any = any or slot_species[sl] >= 0
-		if any:
-			out[str(h)] = [Marshalls.raw_to_base64(sp), Marshalls.raw_to_base64(st), Marshalls.raw_to_base64(wa.to_byte_array()), Marshalls.raw_to_base64(pr.to_byte_array())]
+		if ids.is_empty():
+			continue
+		# Both slot builders append one contiguous range per cell. Raised beds can
+		# sit between those ranges and have their own save below.
+		var start := ids[0]
+		var stop := start + ids.size()
+		var sp := slot_species.slice(start, stop)
+		if sp.count(-1) == sp.size():
+			_encoded_cells.erase(h)
+			continue
+		var st := slot_stage.slice(start, stop)
+		var wa := slot_water.slice(start, stop).to_byte_array()
+		var pr := slot_progress.slice(start, stop).to_byte_array()
+		var prev: Array = _encoded_cells.get(h, [])
+		if not prev.is_empty() and prev[0] == sp and prev[1] == st and prev[2] == wa and prev[3] == pr:
+			out[str(h)] = prev[4].duplicate()
+			continue
+		var raw := PackedByteArray()
+		raw.resize(sp.size())
+		for i: int in sp.size():
+			raw[i] = sp[i] + 1
+		var encoded := [Marshalls.raw_to_base64(raw), Marshalls.raw_to_base64(st),
+			Marshalls.raw_to_base64(wa), Marshalls.raw_to_base64(pr)]
+		_encoded_cells[h] = [sp, st, wa, pr, encoded]
+		out[str(h)] = encoded.duplicate()  # only immutable strings are shared
 	for h: int in _saved_cells:  # planted cells this run never came near: keep them
 		var e: Array = _saved_cells[h]
 		out[str(h)] = [Marshalls.raw_to_base64(e[0]), Marshalls.raw_to_base64(e[1]), Marshalls.raw_to_base64((e[2] as PackedFloat32Array).to_byte_array())]
 		if e.size() > 3:
 			(out[str(h)] as Array).append(Marshalls.raw_to_base64((e[3] as PackedFloat32Array).to_byte_array()))
 	var r: Dictionary = {"cells": out}
+	if _sow_at < _sow_cells.size():
+		# Level dictionaries can load in a different order. Save the
+		# unprocessed IDs, with an independent array for the save thread.
+		r["sowing"] = {"cells": _sow_cells.slice(_sow_at), "dt": _sow_dt, "elapsed": _auto_t}
 	var beds: Array = persist_beds()  # [v8seed]
 	if not beds.is_empty():
 		r["beds"] = beds
 	return r
 
 
-func _load_sparse() -> void:
+func _resume_sowing(state: Variant) -> void:
+	if not state is Dictionary or not AutoGrow.on():
+		return
+	var ids: Variant = state.get("cells")
+	var elapsed: Variant = state.get("elapsed")
+	var dt: Variant = state.get("dt")
+	var tick := float(AutoGrow.cfg().get("tick_s", 2.0))
+	var field: HexField = world.field
+	if not ids is Array or ids.size() > field.hex_count():
+		return
+	if not (elapsed is float or elapsed is int) or not (dt is float or dt is int):
+		return
+	if not (elapsed >= 0.0 and elapsed < tick and dt >= tick and dt < 2.0 * tick):
+		return
+	var seen := {}
+	for v: Variant in ids:
+		if not (v is float or v is int) or not (v >= 0 and v < field.hex_count() and v == int(v)):
+			continue
+		var h := int(v)
+		if not seen.has(h) and field.hex_hub[h] == 0 and not field.is_water(h) and field.is_clean(h):
+			seen[h] = true
+	if not seen.is_empty():
+		_sow_cells = seen.keys()
+		_sow_dt = dt
+		_auto_t = elapsed
+
+
+func _load_sparse(sliced: bool) -> void:
 	var d: Dictionary = GameState.world.get("garden", {})
+	_resume_sowing(d.get("sowing"))
+	_saved_beds = d.get("beds", [])  # [v8seed] restored as the beds come (add_bed)
 	var cells: Dictionary = d.get("cells", {})
 	for k: Variant in cells:
 		var e: Array = cells[k]
@@ -575,9 +691,14 @@ func _load_sparse() -> void:
 		_saved_cells[int(str(k))] = [Marshalls.base64_to_raw(str(e[0])), Marshalls.base64_to_raw(str(e[1])), Marshalls.base64_to_raw(str(e[2])).to_float32_array()]
 		if e.size() > 3:
 			(_saved_cells[int(str(k))] as Array).append(Marshalls.base64_to_raw(str(e[3])).to_float32_array())
-	for h: int in _saved_cells.keys():  # planted cells come back with their plants
-		ensure_hex(h)
-	_saved_beds = d.get("beds", [])  # [v8seed] restored as the beds come (add_bed)
+	# A returning player can have thousands of planted cells. Restore
+	# in save order, giving the loader frames between whole cells.
+	var planted := _saved_cells.keys()
+	for i: int in planted.size():
+		ensure_hex(planted[i])
+		if sliced and BuildBudget.due():
+			BuildBudget.sub(float(i + 1) / planted.size())
+			await BuildBudget.pause("garden")
 
 
 func persist() -> Dictionary:
@@ -696,6 +817,8 @@ const LOT_HALF: float = 9.0  # VerdanceSite's lot ground patch (18 x 18 m)
 const LOT_KERB_M: float = 0.8
 const PLATE_TOP: float = 0.12
 var _paving: Dictionary = {}  # slot -> [on paving, lift (m)] (known)
+var _soil_towns: Variant = null
+var _soil_counts: Dictionary = {}  # surveyed globe hex -> occupied and available slots
 
 
 ## True when slot s lies on (or its mound would reach) a loaded town's paving.
@@ -711,7 +834,7 @@ func lift_of(s: int) -> float:
 func _ground_info(s: int) -> Array:
 	if _paving.has(s):
 		return _paving[s]
-	var towns: Array = _towns()
+	var towns: Array = _soil_towns if _soil_towns != null else _towns()
 	if towns.is_empty():
 		return [false, 0.0]  # no town loaded here yet: open ground (asked again later)
 	var p: Vector3 = slot_pos[s]

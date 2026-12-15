@@ -71,7 +71,7 @@ static func _glim_director() -> GlimDirector:
 static func _glim_close() -> void:
 	var gd: GlimDirector = _glim_director()
 	if gd == null or not Glim.is_found():
-		_check(false, "Glim is found (run with --glim)")
+		_check(false, "Juno is found (run with --glim)")
 		return
 	await _secs(9.0)  # any earlier scan's cool-down is over
 	var scans0: int = int(GameState.stats.get("glim_scans", 0))
@@ -79,11 +79,11 @@ static func _glim_close() -> void:
 	await _secs(0.8)
 	WalkGoals._send("glim_scan", false)
 	await _secs(0.3)
-	_check(gd.panel.is_open, "F held: Glim's panel opens (%s)" % WalkScreens._state())
+	_check(gd.panel.is_open, "F held: Juno's panel opens (%s)" % WalkScreens._state())
 	await WalkScreens._tap("glim_scan")
 	await _secs(0.8)
 	var scans1: int = int(GameState.stats.get("glim_scans", 0))
-	_check(not gd.panel.is_open and not _tree.paused, "F tapped: Glim's panel closes (%s)" % WalkScreens._state())
+	_check(not gd.panel.is_open and not _tree.paused, "F tapped: Juno's panel closes (%s)" % WalkScreens._state())
 	_check(scans1 == scans0, "the F that closed the panel did not also scan (%d scans)" % (scans1 - scans0))
 	# Held F through the close (Esc closes it while F is still down): it does not open again.
 	WalkGoals._send("glim_scan", true)

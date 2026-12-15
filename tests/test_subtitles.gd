@@ -77,6 +77,51 @@ func test_one_line_at_a_time() -> void:
 	assert_false(s.is_busy())
 
 
+func test_arrival_radio_waits_for_the_loading_screen_to_clear() -> void:
+	var bar: Subtitles = add_child_autofree(Subtitles.new())
+	bar.set_process(false)
+	var previous := Loader.active
+	Loader.active = true
+	assert_false(bar.guide_ready())
+	bar.queue_line("The bridge is open.", "wren")
+	bar._process(10.0)
+	assert_eq(bar.starts_total, 0)
+	assert_true(bar.current_text().is_empty())
+	Loader.active = false
+	bar._process(0.1)
+	assert_eq(bar.current_text(), "The bridge is open.")
+	assert_eq(bar.starts_total, 1)
+	Loader.active = previous
+
+
+func test_only_reading_the_final_page_confirms_a_report() -> void:
+	var bar: Subtitles = add_child_autofree(Subtitles.new())
+	bar.set_process(false)
+	var read := []
+	var report := "Every window from the pier to the hill is glowing again. ".repeat(3).strip_edges()
+	bar.show_line(report)
+	assert_true(bar.on_read("wren", func() -> void: read.append("interrupted")))
+	assert_false(bar.on_read("glim", func() -> void: read.append("wrong speaker")))
+	bar.clear()
+	bar.show_line("Lumi!")
+	bar.show_line(report)
+	for tick: int in 400:
+		if bar.current_text() != "Lumi!" and not bar.current_text().is_empty():
+			break
+		bar._process(0.2)
+	assert_true(read.is_empty(), "a different WREN line cannot finish the interrupted report")
+	assert_false(bar._queue.is_empty(), "the report has more pages")
+	assert_true(bar.on_read("wren", func() -> void: read.append("finished")))
+	for tick: int in 400:
+		if not bar.is_busy("wren"):
+			break
+		if not read.is_empty():
+			fail_test("receipt before the end of the last page")
+			break
+		bar._process(0.2)
+	assert_eq(read, ["finished"])
+
+
 ## [intro3] The crash ends with WREN's one brief (data/objectives.json), last words breaking up.
 func test_intro_ends_with_the_brief() -> void:
 	var lines: Dictionary = Intro.lines()

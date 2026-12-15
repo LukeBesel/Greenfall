@@ -50,7 +50,8 @@ func throat_world() -> Vector3:
 func pad_contains(p: Vector3) -> bool:
 	var lp: Vector3 = _l(p)  # [orbD] world -> recycler-local
 	var d: Vector3 = lp - PAD_LOCAL
-	return absf(d.x) <= PAD_HALF and absf(d.z) <= PAD_HALF and lp.y < 1.6
+	var height := absf(lp.y) if JunkCube.planet_radius > 0.0 else lp.y
+	return absf(d.x) <= PAD_HALF and absf(d.z) <= PAD_HALF and height < 1.6
 
 
 func can_feed() -> bool:
@@ -61,16 +62,20 @@ func busy() -> bool:
 	return _cur != null or not queue.is_empty()
 
 
-## Takes a bale (from a belt, the pad or Patch) and drops it into the throat.
-func feed(cube: JunkCube) -> void:
-	cube.claimed = true
-	cube.set_carried(true)
+func _enqueue(cube: JunkCube) -> void:
 	if cube.get_parent() != self:
 		if cube.get_parent():
 			cube.reparent(self, true)
 		else:
 			add_child(cube)
+	cube.claimed = true
+	cube.set_carried(true)
 	queue.append(cube)
+
+
+## Takes a bale (from a belt, the pad or Patch) and drops it into the throat.
+func feed(cube: JunkCube) -> void:
+	_enqueue(cube)
 	var start: Vector3 = cube.global_position
 	var upv: Vector3 = _gd(Vector3.UP)  # [orbD] local up
 	var end: Vector3 = throat_world() + upv * 0.25
@@ -141,7 +146,7 @@ func _physics_process(delta: float) -> void:
 	if _feed_t <= 0.0 and can_feed():
 		_feed_t = 0.3
 		var p: Node3D = stations.patch_node() if stations else null
-		if p and pad_contains(p.global_position) and p.has_method("pop_carried_cube"):
+		if p and p.can_process() and pad_contains(p.global_position) and p.has_method("pop_carried_cube"):
 			var c: JunkCube = p.pop_carried_cube()
 			if c:
 				feed(c)
@@ -176,13 +181,23 @@ func _physics_process(delta: float) -> void:
 		_work(delta)
 
 
-func _start(c: JunkCube) -> void:
+func _set_active(c: JunkCube, elapsed: float) -> void:
 	_cur = c
-	_t = 0.0
 	var d: Dictionary = stations.def("recycler") if stations else {}
 	_dur = float(d.get("process_time", 3.2))
+	_t = clampf(elapsed, 0.0, _dur)
+
+
+func _start(c: JunkCube) -> void:
+	_set_active(c, 0.0)
 	Audio.play_machine("servo", self, 0.6, -6.0)
 	Audio.play_machine("hydraulic", self, 0.8, -8.0)
+
+
+func _pose_bale(k: float, shake: Vector3) -> void:
+	_cur.global_position = throat_world() + _gd(Vector3(0, 0.25 - 0.55 * smoothstep(0.0, 1.0, k), 0) + shake)
+	_cur.scale = Vector3.ONE * lerpf(1.0, 0.15, smoothstep(0.1, 1.0, k))
+	_cur.rotation.z = sin(_t * 30.0) * 0.06
 
 
 func _work(delta: float) -> void:
@@ -191,14 +206,12 @@ func _work(delta: float) -> void:
 		return
 	_t += delta
 	var k: float = clampf(_t / _dur, 0.0, 1.0)
-	var base: Vector3 = throat_world()
 	# The bale sinks between the drums, chewed smaller and shaking.
 	var shake := Vector3(randf_range(-1, 1), 0, randf_range(-1, 1)) * 0.03 * (1.0 - k)
-	_cur.global_position = base + _gd(Vector3(0, 0.25 - 0.55 * smoothstep(0.0, 1.0, k), 0) + shake)  # [orbD]
-	_cur.scale = Vector3.ONE * lerpf(1.0, 0.15, smoothstep(0.1, 1.0, k))
-	_cur.rotation.z = sin(_t * 30.0) * 0.06
+	_pose_bale(k, shake)
 	_spark_t -= delta
 	if _spark_t <= 0.0:
+		var base := throat_world()
 		_spark_t = randf_range(0.1, 0.2)
 		var cols: Array = _cur.info.get("colors", [])
 		var col: Color = cols[0] if cols.size() > 0 else Color(0.55, 0.52, 0.5)
@@ -213,14 +226,17 @@ func _work(delta: float) -> void:
 func _finish() -> void:
 	var c: JunkCube = _cur
 	_cur = null
+	var before := Currencies.have_units(GameState.get_currency("parts").to_float())
 	var got: Dictionary = recycle(c)
 	Audio.play_machine("steam", self, 0.9, -4.0)
 	Audio.play_machine("clunk", self, 0.7, -6.0)
 	var window: Vector3 = to_global(Vector3(-2.15, 0.62, -0.3))
 	Vfx.burst("steam", to_global(Vector3(-1.55, 3.55, -0.3)), Color(0.95, 0.95, 0.97, 0.6), 1.0)
 	Vfx.burst("sparkle", window, Color(1.0, 0.55, 0.15), 1.0)
-	var txt: String = L10nFmt.amount("parts", float(got["parts"]), true)  # [money]
-	Vfx.float_text(throat_world() + Vector3(0, 0.8, 0), txt, Color(0.75, 0.95, 1.0), 0.7, 1.2)
+	# Include whole Parts just completed by earlier fractional salvage.
+	var received := Currencies.have_units(GameState.get_currency("parts").to_float()) - before
+	var txt: String = L10nFmt.amount("parts", received, true)
+	Vfx.float_text(throat_world() + Vector3(0, 0.8, 0), txt, CurrencyCluster.gain_color("parts"), 0.7, 1.2)
 	Vfx.float_text(throat_world() + Vector3(0, 1.25, 0), tr("GONE FOR GOOD  -%d kg") % int(got["kg"]), Color(0.7, 1.0, 0.7), 0.55, 1.4)
 	_pop_ingot()
 
@@ -246,8 +262,22 @@ func held_dicts() -> Array:
 	var out: Array = []
 	for c: JunkCube in queue:
 		if is_instance_valid(c):
-			out.append(c.to_dict())
+			var record := c.to_dict()
+			record["recycler_queue"] = true
+			if c == _cur:
+				record["recycler_elapsed_s"] = _t
+			out.append(record)
 	return out
+
+
+## The working bale still occupies one queue slot. Restore its pose
+## without replaying intake or issuing a payout until play resumes.
+func restore_queued(cube: JunkCube, record: Dictionary) -> void:
+	_enqueue(cube)
+	cube.position = THROAT + Vector3.UP * 0.25
+	if _cur == null and record.has("recycler_elapsed_s"):
+		_set_active(cube, float(record["recycler_elapsed_s"]))
+		_pose_bale(_t / _dur, Vector3.ZERO)
 
 
 # --- Construction -------------------------------------------------------------------

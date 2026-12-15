@@ -10,7 +10,7 @@ Sources:
     on it extracted: use that for const tables that are translated where they are shown.
     A `# TRANSLATORS: ...` comment on the line(s) just above a call becomes a translator note.
   * Scenes (.tscn): text / tooltip_text / placeholder_text / title properties.
-  * data/*.json: the player-facing fields listed in JSON_RULES below.
+  * data/*.json and data/chains/*.json: player-facing fields listed in JSON_RULES below.
 
 Usage:  python3 tools/extract_strings.py [--check]
   --check  exit 1 if the POT on disk is out of date (for CI), write nothing.
@@ -48,11 +48,14 @@ JSON_RULES: dict[str, dict] = {
                                 "gave_text", "full", "why"}},
     "shards.json": {"keys": COMMON_KEYS | {"kind"}},
     "events.json": {"keys": COMMON_KEYS, "pools": {"wren"}},
-    "songs.json": {"keys": COMMON_KEYS | {"genre", "bio"}},  # [tunes] artists and songs
+    "songs.json": {"keys": COMMON_KEYS | {"genre", "bio", "sleeve"}},  # [tunes] artists and songs
     "treasures.json": {"keys": COMMON_KEYS | {"note", "done"}},  # [treasures] the finds' notes and the set letter
     "research.json": {"keys": COMMON_KEYS | {"line"}},  # WREN's line when new robot plans arrive (systems/research.gd)
-    "homeward.json": {"keys": COMMON_KEYS | {"map_line", "drive_lines", "home_line", "line", "hint"}},  # [v7play] the release gate ("closed"); [end] the ending
-    "planets.json": {"keys": COMMON_KEYS | {"line"}},  # [missions] a rocket piece's found line  # [v7play] the release gate ("closed")
+    "homeward.json": {"keys": COMMON_KEYS | {"map_line", "drive_lines", "home_line", "line", "twist"}},  # [v7play] the release gate ("closed"); [end] the ending
+    # sites is the prefab registry for SiteBuilders. Only hubs have the
+    # names, descriptions, landmarks and recovery lines shown in the game.
+    "fabricator.json": {"pools": {"name", "desc"}},
+    "planets.json": {"keys": COMMON_KEYS | {"line", "reason"}, "skip_fields": {"sites"}},
     "chapters.json": {"keys": COMMON_KEYS | {"line", "done"}},  # [chapters] WREN's chapter line, the done line
     # Data-only files: nothing player-facing (asset lists, tuning, Steam API stat names).
     "assets.json": {"skip": True},
@@ -230,6 +233,7 @@ def scan_json(cat: Catalog, path: str) -> None:
         return
     keys = rule.get("keys", COMMON_KEYS)
     pools = rule.get("pools", set())
+    skip_fields = rule.get("skip_fields", set())
     r = rel(path)
     with open(path, encoding="utf-8") as fh:
         data = json.load(fh)
@@ -254,7 +258,7 @@ def scan_json(cat: Catalog, path: str) -> None:
             return  # [v7planet] dev-only entries (data/planets.json testworld) are never shown to players
         if isinstance(v, dict):
             for k, x in v.items():
-                if k.startswith("_"):
+                if k.startswith("_") or k in skip_fields:
                     continue
                 p = path_s + "." + k
                 if k in keys and (isinstance(x, str) or isinstance(x, list)):
@@ -449,9 +453,10 @@ def build() -> Catalog:
     for p in walk_files(".tscn"):
         scan_tscn(cat, p)
     data_dir = os.path.join(ROOT, "data")
-    for f in sorted(os.listdir(data_dir)):
-        if f.endswith(".json"):
-            scan_json(cat, os.path.join(data_dir, f))
+    for folder in (data_dir, os.path.join(data_dir, "chains")):
+        for f in sorted(os.listdir(folder)):
+            if f.endswith(".json"):
+                scan_json(cat, os.path.join(folder, f))
     return cat
 
 

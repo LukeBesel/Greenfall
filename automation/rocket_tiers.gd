@@ -1,12 +1,8 @@
 class_name RocketTiers
 extends RefCounted
-## Rocket upgrades (data/rockets.json): Mk I comes with a level 5 base; Mk II-IV are bought in the
-## workbench Rockets tab. Each tier looks cooler (automation/rocket_model.gd) and travels better:
-## a shorter launch, a faster flight, energy cells that refill faster between launches, bigger and
-## more frequent cargo pods, and at Mk IV instant warp hops. Global (flies with you): stored in
-## GameState.flags "rocket_tier" and "rocket_ready_at" (the play-clock second, GameState.stats
-## time_played, at which the cells are full again: they refill while you play, not while the game
-## is closed; owner item 110).
+## Mk I is built on the pad at Garden Row. Workbench upgrades extend the
+## number of bases that the ship can supply. The old cell clock uses play
+## time only and remains available for legacy launch data.
 
 static var _data: Dictionary = {}
 ## Tests pin the clock with this (like Research.now_override); < 0 means the play clock.
@@ -50,15 +46,27 @@ static func next_def() -> Dictionary:
 	return def(tier() + 1) if tier() < max_tier() else {}
 
 
+## The Windpump gives Lumi the coil. Keep the Mk I budget safe until the
+## hull exists. An inbound rocket is already built before prepare_arrival
+## transfers its ownership to the destination.
+static func can_refit() -> bool:
+	return not ShuttleBuild.building and (Hub.rocket_built() or GameState.flags.get("arrived_from_rocket", false) or DevHooks.has("rocket"))
+
+
 ## "" if the next tier can be bought now, else the reason it can't.
 static func blocker() -> String:
 	var nd: Dictionary = next_def()
 	if nd.is_empty():
 		return TranslationServer.translate("Top tier")
+	if not can_refit():
+		return TranslationServer.translate("Build the rocket")
 	var rq: String = str(nd.get("requires_research", ""))
 	if rq != "" and not Research.has(rq):
 		return TranslationServer.translate("Needs the Rocket Cargo research")
 	if not Hub.can_pay(nd.get("cost", {})):
+		var need := Currencies.need_text(nd.cost, true)
+		if not need.is_empty():
+			return need
 		return TranslationServer.translate("Not enough %s or parts") % Currencies.local_unit()  # [money] [planets-money]
 	return ""
 

@@ -77,8 +77,7 @@ func test_eligibility_from_context() -> void:
 	assert_false(late["rare_part_signal"])
 	assert_true(late["rain_shower"])
 	assert_true(late["robot_hiccup"])
-	# [guide] Ruling of 9 Dec: the visitor ("north-west of you ... press E for a photo") is off until a
-	# step has introduced the photo (flag photo_taught; nothing sets it yet): no compass, no photo taught.
+	# Wildlife visits wait for the first successful Blink photo.
 	assert_false(late["wildlife_visit"], "no visitor before the photo has been introduced")
 	var taught: Dictionary = WorldEvents.eligible_ids({"junk_hexes": 0, "planted": 40, "robots": 6, "max_hex_level": 5, "parts_left": 0, "flags": {"photo_taught": true}})
 	assert_true(taught["wildlife_visit"])
@@ -241,6 +240,40 @@ func test_peak_contract_tracks_streak() -> void:
 	assert_eq(float(s["peak"]), 2.0, "peak never goes down")
 
 
+func test_streak_request_arriving_mid_sweep_credits_the_next_pickup() -> void:
+	var work: WorldEvents = autofree(WorldEvents.new())
+	work.streak = Streak.new(WorldEvents.cfg()["streak"])
+	work.streak.add_scoop(work.streak.cap())
+	watch_signals(work)
+	var board: Contracts = autofree(Contracts.new())
+	var st := Contracts.state()
+	st.slots = [Contracts.wait_slot(0.5), Contracts.wait_slot(60.0), Contracts.wait_slot(60.0)]
+	var offer := func(_i: int) -> Dictionary: return Contracts.make_offer(Contracts.template("streak"), 3)
+	Contracts.step(st, 0.5, board.live_value, offer)
+	var job: Dictionary = st.slots[0]
+	assert_eq(job.state, "active")
+	assert_eq(board.live_value(job), 0.0, "a pre-existing streak alone earns nothing")
+	work.on_patch_take(0, 1.0)
+	assert_eq(board.live_value(job), float(job.n), "staying at tier five counts")
+	Contracts.step(st, 0.5, board.live_value, offer)
+	assert_eq(job.state, "done")
+	work.on_patch_take(1, 1.0)
+	assert_true(Contracts.step(st, 0.5, board.live_value, offer).is_empty())
+	assert_signal_not_emitted(work, "streak_tier_up")
+	assert_false(GameState.stats.has("max_streaks"), "no new medal or record")
+
+	# The bonus in the chest survives the walk. The job needs a live streak.
+	st.slots[0] = Contracts.wait_slot(0.5)
+	Contracts.step(st, 0.5, board.live_value, offer)
+	work.streak.tick(work.streak.grace_seconds() + 5.0)
+	work.on_patch_take(2, 1.0)
+	assert_eq(work.streak.bale_peak, 5)
+	assert_eq(board.live_value(st.slots[0]), 4.0)
+	work.streak.tick(60.0)
+	work.on_patch_take(3, 1.0)
+	assert_eq(board.live_value(st.slots[0]), 4.0)
+
+
 func test_requests_persist() -> void:
 	var st: Dictionary = Contracts.state()
 	st["slots"] = [Contracts.make_offer(Contracts.template("perfect_bales"), 1), Contracts.wait_slot(33.0)]
@@ -333,3 +366,183 @@ func test_collection_roll_and_grant() -> void:
 	assert_eq(Collection.roll("capsule", 0.5), "", "complete source rolls nothing")
 	for t: Dictionary in Collection.defs():
 		assert_ne(Collection.source_name(str(t["source"])), "", "every trinket has a source")
+
+
+func test_blink_photo_unlocks_wildlife_visits_only_on_success() -> void:
+	var mode := PhotoMode.new()
+	add_child_autofree(mode)
+	var ctx := {"max_hex_level": 4}
+	assert_false(WorldEvents.eligible_ids(ctx)["wildlife_visit"])
+	mode.captured.emit("test-photo.png")
+	assert_true(WorldEvents.eligible_ids(ctx)["wildlife_visit"])
+
+
+func test_requests_can_finish_the_supply_and_capsule_collections() -> void:
+	var c := Contracts.new()
+	autofree(c)
+	assert_true(Collection.unfound("supply_drop").is_empty(), "spontaneous crates are off")
+	assert_true(Collection.unfound("robot_hiccup").is_empty(), "the globe has no flat robots")
+	c.count_done(10)
+	assert_false(Collection.has("brass_compass"))
+	c.count_done(1)
+	assert_true(Collection.has("brass_compass"))
+	c.count_done(9)
+	var pending := Collection.unfound("capsule").size()
+	assert_gt(pending, 0)
+	var step := Contracts.next_track_step(Contracts.done_total())
+	assert_eq(step["n"], 25)
+	assert_true(Contracts.track_name(step).contains(tr("Curio Capsule")))
+	for i: int in pending:
+		var before := GameState.get_currency("parts").to_float()
+		c.count_done(5)
+		assert_gte(GameState.get_currency("parts").to_float() - before, float(RobotParts.value(3)) - 0.01)
+		assert_eq(Collection.unfound("capsule").size(), pending - i - 1)
+		c.count_done(0)
+		assert_eq(Collection.unfound("capsule").size(), pending - i - 1)
+	assert_true(Collection.unfound("contracts").is_empty())
+	assert_true(Contracts.next_track_step(Contracts.done_total()).is_empty())
+	var total := Collection.count()
+	c.count_done(5)
+	assert_eq(Collection.count(), total)
+
+
+func test_bale_bonus_follows_the_pieces_actually_in_that_hopper() -> void:
+	var s := Streak.new({"per_tier": 10, "max_tier": 5, "bonus_per_tier": 0.03, "grace_s": 0.5, "drain_per_s": 100.0})
+	s.add_scoop(30)
+	assert_almost_eq(s.bale_bonus(), 0.09, 0.0001)
+	assert_eq(s.take_bale_peak(), 0.09)
+	assert_eq(s.bale_bonus(), 0.0)
+	s.add_scoop()
+	assert_eq(s.bale_peak, 3, "the next scoop can keep the streak")
+	s.tick(1.0)
+	assert_eq(s.tier(), 0)
+	assert_almost_eq(s.take_bale_peak(), 0.09, 0.0001, "the hopper held that load through the walk")
+	s.add_scoop(50)
+	assert_almost_eq(s.take_bale_peak(), 0.15, 0.0001)
+	s.tick(1.0)
+	s.add_scoop()
+	assert_eq(s.take_bale_peak(), 0.0, "a new hopper after a long break starts fresh")
+
+
+func test_board_keeps_cleanup_work_available_across_claims_and_legacy_refills() -> void:
+	var c := autofree(Contracts.new()) as Contracts
+	c.rng.seed = 4471
+	GameState.flags.has_baler = true
+	for seed_number in 50:
+		c.rng.seed = seed_number
+		Contracts.slots().clear()
+		Contracts.step(Contracts.state(), 0.0, c.live_value, c.new_offer)
+		var ids: Array = []
+		var routine := 0
+		for slot: Dictionary in Contracts.slots():
+			assert_false(ids.has(slot.tpl))
+			ids.append(slot.tpl)
+			if slot.tpl in ["clean_hexes", "scoop", "team_press"]:
+				routine += 1
+		assert_eq(routine, 2, "two requests advance from a regular cleanup")
+	# Existing players keep their accepted and finished jobs. Use just
+	# the newly open slot to offer work that advances while sweeping.
+	var old := Contracts.make_offer(Contracts.template("dig_parts"), 2)
+	Contracts.accept_slot(old, 3.0)
+	var finished := Contracts.make_offer(Contracts.template("pure_bales"), 0)
+	finished.state = "done"
+	Contracts.state().slots = [old, finished, Contracts.wait_slot(1.0)]
+	Contracts.step(Contracts.state(), 1.1, c.live_value, c.new_offer)
+	assert_eq(Contracts.slots()[0].base, 3.0)
+	assert_eq(Contracts.slots()[1].state, "done")
+	assert_has(["clean_hexes", "scoop", "team_press"], Contracts.slots()[2].tpl)
+	assert_gt(c.claim(1), 0.0)
+	Contracts.step(Contracts.state(), 145.0, c.live_value, c.new_offer)
+	assert_has(["clean_hexes", "scoop", "team_press"], Contracts.slots()[1].tpl)
+	assert_ne(Contracts.slots()[1].tpl, Contracts.slots()[2].tpl)
+
+
+func test_shared_press_request_counts_both_sources_once_through_continue() -> void:
+	var c := autofree(Contracts.new()) as Contracts
+	GameState.flags.has_baler = true
+	GameState.stats = {"robot_bales": 545, "cubes_made": 497}
+	var order := Contracts.make_offer(Contracts.template("team_press"), 3)
+	Contracts.state().slots = [order, Contracts.wait_slot(2.0), Contracts.wait_slot(2.0)]
+	Contracts.step(Contracts.state(), 0.1, c.live_value, c.new_offer)
+	assert_eq(Contracts.count_of(order, c.live_value(order)), 0.0)
+	GameState.inc_stat("robot_bales", 31)
+	GameState.inc_stat("cubes_made", 22)
+	GameState.inc_stat("cubes_cashed", 9)
+	GameState.flags["contracts"] = JSON.parse_string(JSON.stringify(Contracts.state()))
+	Contracts.step(Contracts.state(), 0.1, c.live_value, c.new_offer)
+	var loaded: Dictionary = Contracts.slots()[0]
+	assert_eq(Contracts.count_of(loaded, c.live_value(loaded)), 53.0)
+	assert_eq(loaded.state, "active")
+	assert_eq(c.claim(0), 0.0)
+	GameState.inc_stat("cubes_made")
+	Contracts.step(Contracts.state(), 0.1, c.live_value, c.new_offer)
+	assert_eq(loaded.state, "done")
+	assert_eq(c.claim(0), 90.0)
+	assert_eq(c.claim(0), 0.0)
+	assert_eq(Contracts.done_total(), 1)
+	assert_eq(Contracts.slots()[0].previous, "team_press")
+	assert_ne(c.new_offer(0).tpl, "team_press", "rotate jobs if the board can offer something different")
+
+
+func test_request_board_teaches_sorting_then_reserves_the_tip_for_pure_jobs() -> void:
+	var upgrades := GameState.upgrades
+	GameState.upgrades = {"baler": 1}
+	GameState.flags["bench_tier"] = BenchTiers.tier_for_tab("contracts")
+	var panel := ContractsPanel.new()
+	add_child_autofree(panel)
+	assert_true(panel._sort_hint.visible)
+	assert_false("{cube}" in panel._sort_hint.text)
+	assert_false(panel._sort_hint.text.is_empty())
+	GameState.stats["pure_cubes"] = 1
+	panel.refresh()
+	assert_false(panel._sort_hint.visible)
+	var job := Contracts.make_offer(Contracts.template("pure_bales"), 0)
+	Contracts.accept_slot(job, 1.0)
+	Contracts.slots().append(job)
+	panel.refresh()
+	assert_true(panel._sort_hint.visible)
+	job["state"] = "done"
+	panel.refresh()
+	assert_false(panel._sort_hint.visible)
+	await get_tree().process_frame
+	GameState.upgrades = upgrades
+
+
+func test_streak_uses_only_elapsed_time_beyond_grace() -> void:
+	for hz: int in [0, 1, 15, 30, 60, 120, 144]:
+		var s := Streak.new({"per_tier": 30, "grace_s": 2.2, "drain_per_s": 9.0})
+		s.add_scoop(63.0)
+		var remaining := s.grace_seconds() + 0.2
+		var step := 1.0 / hz if hz > 0 else remaining  # one stalled frame
+		while remaining > 0.0:
+			var dt := minf(step, remaining)
+			s.tick(dt)
+			remaining -= dt
+		assert_almost_eq(s.points, 61.2, 0.0001, "frame rate %d" % hz)
+		assert_eq(s.tier(), 2)
+		assert_true(s.tick(0.2))
+		assert_eq(s.tier(), 1)
+		assert_eq(s.bale_peak, 2)
+
+
+func test_shower_stays_upright_on_both_banks_and_after_a_world_change() -> void:
+	var old := JunkCube.planet_radius
+	var rain := EventProps.rain()
+	add_child_autofree(rain)
+	var drops := rain.get_node("Drops") as CPUParticles3D
+	var splash := rain.get_node("Splash") as CPUParticles3D
+	for up: Vector3 in [Vector3(0.68, 0.72, 0.12).normalized(), Vector3.LEFT, Vector3.DOWN, Vector3.UP]:
+		JunkCube.planet_radius = 0.0 if up == Vector3.UP else 1840.0
+		var at := Vector3(20, 1.5, 4) if up == Vector3.UP else up * 1840.0
+		EventProps.place_rain(rain, at)
+		assert_lt(drops.global_position.distance_to(at + up * 16.0), 0.001)
+		assert_lt(splash.global_position.distance_to(at + up * 0.1), 0.001)
+		assert_almost_eq(up.dot(drops.gravity), -12.0, 0.0001)
+		assert_almost_eq(up.dot(splash.gravity), -9.0, 0.0001)
+	JunkCube.planet_radius = old
+	for particles: CPUParticles3D in [drops, splash]:
+		var mat := (particles.mesh as QuadMesh).material as StandardMaterial3D
+		assert_not_null(mat.albedo_texture)
+		assert_eq(mat.billboard_mode, BaseMaterial3D.BILLBOARD_ENABLED)
+		assert_gt(mat.distance_fade_min_distance, 2.0)
+		assert_gt(mat.distance_fade_max_distance, mat.distance_fade_min_distance)

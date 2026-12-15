@@ -69,6 +69,29 @@ func test_level_changes_what_shows() -> void:
 		assert_gt(_lights(c), lights_broken, "%s lights come on when restored" % c.hub_id)
 		c.set_level(1)
 		assert_eq(_visible(c), shown_broken, "%s goes back when broken" % c.hub_id)
+		if c.hub_id == "stack_works":
+			_check_stack_ground(c)
+
+
+func _check_stack_ground(c: BaseCharacter) -> void:
+	var slab := c._builder.get("_slab") as MeshInstance3D
+	var weeds := c._builder.get("_tufts") as MultiMeshInstance3D
+	var grass := weeds.multimesh
+	var tall := grass.mesh
+	assert_gt(grass.instance_count, 0)
+	assert_almost_eq(slab.position.y + slab.mesh.get_aabb().end.y, 0.03, 0.001, "concrete clears the pad")
+	for level: int in [1, 3, 4, 5, 2, 1]:
+		c.set_level(level)
+		assert_true(slab.is_visible_in_tree())
+		assert_true(weeds.is_visible_in_tree())
+		var surface := slab.get_active_material(0) as ShaderMaterial
+		var tint: Color = surface.get_shader_parameter("base_tint")
+		if level >= 4:
+			assert_gt(tint.get_luminance(), 0.48, "the works concrete brightens on restoration")
+			assert_lt(grass.mesh.get_aabb().size.y, tall.get_aabb().size.y * 0.5)
+		else:
+			assert_true(tint.is_equal_approx(Color(0.33, 0.335, 0.33)), "retain the weathered floor")
+			assert_same(grass.mesh, tall, "the original growth returns on downgrade")
 
 
 ## Which meshes show, as a string of their instance ids.

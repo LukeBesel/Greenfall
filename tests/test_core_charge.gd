@@ -5,6 +5,22 @@ extends GutTest
 var _flags: Dictionary
 
 
+class FilmRoom extends Node3D:
+	var patch: Patch
+	var hud: CanvasLayer
+	var launching := false
+
+
+class ShortMemory extends CoreCharge:
+	var skip := false
+
+	func measure() -> float:
+		return 0.3
+
+	func _beat_memory() -> bool:
+		return skip
+
+
 func before_each() -> void:
 	_flags = GameState.flags.duplicate(true)
 	GameState.flags = {}
@@ -106,3 +122,188 @@ func test_an_old_save_replays_no_beat() -> void:
 	GameState.flags["core_charge"] = 0.6
 	GameState.flags["core_beats"] = [25.0, 50.0]
 	assert_eq(CoreCharge.owed(), [] as Array[int], "a save from before counts every reached beat as played")
+
+
+func test_charging_ochre_first_keeps_the_verdance_films_for_verdance() -> void:
+	var previous := CradleMode.profile
+	var persist := CradleMode.persist
+	CradleMode.persist = false
+	CradleMode.profile = CradleMode.default_profile()
+	Homeward.make_planet_world(1)
+	CradleMode.profile["current"] = 1
+	var away: CoreCharge = autofree(CoreCharge.new())
+	away._queue_beats(CoreCharge.owed())
+	away._queue_beats(CoreCharge.store(0.8))
+	assert_eq(away._pending, [50] as Array[int], "the glow still plays without taking control")
+	assert_eq(CoreCharge.beats_done(), [25, 50, 75])
+	assert_eq(CoreCharge.glow_for_flags(), CoreCharge.GLOW_BRIGHT)
+	CoreCharge.mark_played(50)
+	assert_eq(CoreCharge.owed(), [] as Array[int])
+	# An old save interrupted one of the films on Ochre.
+	GameState.flags["core_beats_played"] = [50.0]
+	var resumed: CoreCharge = autofree(CoreCharge.new())
+	resumed._queue_beats(CoreCharge.owed())
+	assert_true(resumed._pending.is_empty())
+	assert_true(CoreCharge.owed().is_empty())
+	# Return to Verdance with its own slot, then break the first tech cap.
+	CradleMode.profile["current"] = 0
+	DevHooks.args["open-planets"] = true
+	GameState.flags = {"core_charge": 0.68, "core_beats": [25.0, 50.0], "core_beats_played": [25.0, 50.0]}
+	var home: CoreCharge = autofree(CoreCharge.new())
+	home._queue_beats(CoreCharge.owed())
+	home._queue_beats(CoreCharge.store(0.8))
+	assert_true(home._pending.is_empty(), "the cap still holds")
+	Homeward.techs().append("deep_drill")
+	home._queue_beats(CoreCharge.store(0.8))
+	assert_eq(home._pending, [75] as Array[int], "the Cradle is first seen here")
+	assert_eq(CoreCharge.owed(), [75] as Array[int], "a quit mid-film still keeps Verdance's beat")
+	CoreCharge.mark_played(75)
+	assert_true(CoreCharge.owed().is_empty())
+	CradleMode.profile = previous
+	CradleMode.persist = persist
+
+
+func _room() -> FilmRoom:
+	var room := FilmRoom.new()
+	add_child_autofree(room)
+	room.patch = Patch.new()
+	room.patch.world = room
+	room.patch.input = PlayerInput.new()
+	room.add_child(room.patch)
+	room.patch.set_physics_process(false)
+	room.hud = CanvasLayer.new()
+	room.add_child(room.hud)
+	return room
+
+
+func test_memory_waits_for_work_and_keeps_the_owed_beat_until_it_plays() -> void:
+	var room := _room()
+	var cc := ShortMemory.new()
+	autofree(cc)
+	cc.world = room
+	var old := Settings.subtitles_enabled
+	Settings.subtitles_enabled = true
+	CoreCharge.owed()
+	watch_signals(EventBus)
+	var p := room.patch
+	p.compartment.pending = 0.5
+	cc._process(CoreCharge.CHECK_S)
+	assert_eq(CoreCharge.owed(), [25] as Array[int], "preserve the memory during a scoop")
+	p.compartment.pending = 0.0
+	p._cubing = 0.3
+	cc._process(CoreCharge.CHECK_S)
+	assert_eq(CoreCharge.owed(), [25] as Array[int], "finish pressing the bale")
+	p._cubing = 0.0
+	var bale := JunkCube.new()
+	autofree(bale)
+	p.carried.append(bale)
+	cc._process(CoreCharge.CHECK_S)
+	assert_eq(CoreCharge.owed(), [25] as Array[int], "let Lumi deliver it")
+	p.carried.clear()
+	cc._process(CoreCharge.CHECK_S)
+	assert_eq(CoreCharge.owed(), [] as Array[int])
+	assert_signal_not_emitted(EventBus, "toast", "WREN already confirmed the signal on screen")
+	Settings.subtitles_enabled = old
+
+
+func test_a_long_haul_cannot_hide_the_memory_and_a_skip_keeps_its_summary() -> void:
+	var room := _room()
+	var cc := ShortMemory.new()
+	autofree(cc)
+	cc.world = room
+	cc.skip = true
+	CoreCharge.owed()
+	var bale := JunkCube.new()
+	autofree(bale)
+	room.patch.carried.append(bale)
+	watch_signals(EventBus)
+	for i: int in ceili(CoreCharge.WORK_GRACE_S / CoreCharge.CHECK_S) + 2:
+		cc._process(CoreCharge.CHECK_S)
+	assert_eq(CoreCharge.owed(), [] as Array[int])
+	assert_signal_emit_count(EventBus, "toast", 1)
+	assert_eq(room.patch.carried, [bale] as Array[JunkCube])
+	room.patch.carried.clear()
+
+
+func test_skip_and_pause_stay_live_through_the_last_wren_caption() -> void:
+	var room := _room()
+	var prev := Subtitles.current
+	var old := Settings.subtitles_enabled
+	Settings.subtitles_enabled = true
+	var bar := Subtitles.new()
+	room.add_child(bar)
+	var film := Cine.new()
+	film.world = room
+	room.add_child(film)
+	film.begin()
+	film.wren("One last line.")
+	film.end()
+	await get_tree().process_frame
+	assert_true(bar.is_busy("wren"))
+	assert_false((room.patch.input as PlayerInput).enabled)
+	var key := InputEventKey.new()
+	key.pressed = true
+	key.keycode = KEY_SPACE
+	film._unhandled_input(key)
+	assert_true(film._pauser.paused)
+	var cancel := InputEventAction.new()
+	cancel.action = "ui_cancel"
+	cancel.pressed = true
+	film._unhandled_input(cancel)
+	assert_true(film.skipped)
+	assert_false(film._pauser.paused)
+	film._pauser.set_paused(false)
+	await get_tree().process_frame
+	assert_false(bar.is_busy("wren"), "skip clears the unread tail")
+	await film.ended
+	await get_tree().process_frame  # let Cine finish emitting before GUT frees its room
+	assert_true((room.patch.input as PlayerInput).enabled)
+	assert_true(room.hud.visible)
+	Settings.subtitles_enabled = old
+	Subtitles.current = prev
+
+
+func test_crew_rewards_wait_for_the_film_and_survive_skip() -> void:
+	var room := _room()
+	var prev := Subtitles.current
+	var enabled := Settings.subtitles_enabled
+	Settings.subtitles_enabled = true
+	var bar := Subtitles.new()
+	room.add_child(bar)
+	Subtitles.current = bar
+	bar.queue_toast("Cleaned the riverbank", "story")
+	var film := Cine.new()
+	film.world = room
+	room.add_child(film)
+	film.begin()
+	bar.queue_toast("New sale at the scale", "story")
+	assert_true(Subtitles.film_holds_toasts)
+	assert_eq(bar._held_toasts.size(), 2)
+	assert_eq(bar.current_text(), "")
+	film.wren("Here is our star.")
+	assert_true(bar.is_busy("wren"))
+	film.skipped = true
+	await film.end()
+	assert_false(Subtitles.film_holds_toasts)
+	bar._flush_held_toasts()
+	assert_eq(bar._held_toasts.size(), 0)
+	assert_false(bar.is_busy("wren"))
+	assert_eq(bar.current_text(), "Cleaned the riverbank")
+	assert_eq(bar._queue.size(), 1, "the second reward still has a turn")
+	await get_tree().process_frame
+	Settings.subtitles_enabled = enabled
+	Subtitles.current = prev
+
+
+func test_interrupted_film_only_releases_its_own_caption_hold() -> void:
+	var room := _room()
+	for already_held: bool in [false, true]:
+		Subtitles.film_hold(already_held)
+		var film := Cine.new()
+		film.world = room
+		room.add_child(film)
+		film.begin()
+		assert_true(Subtitles.film_holds_toasts)
+		film.free()
+		assert_eq(Subtitles.film_holds_toasts, already_held)
+	Subtitles.film_hold(false)

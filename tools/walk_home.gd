@@ -503,22 +503,21 @@ static func _map_look(tag: String) -> Dictionary:
 		return {}
 	await tree.create_timer(0.8).timeout
 	var rd: Dictionary = gv.read_progress()
-	var ok: int = 0
-	var n: int = 0
+	var survey := sm.planet_counts()
+	var home_counts := sm.region_counts(0)
 	var rows_ok: bool = true
 	var areas: Array = so.layers.map_areas()
 	for i: int in areas.size():
-		ok += int(areas[i]["ok"])
-		n += int(areas[i]["n"])
 		rows_ok = rows_ok and int(rd["rows"][i]["pct"]) == int(floor(100.0 * float(areas[i]["ok"]) / maxf(1.0, float(areas[i]["n"])) + 0.0001))
-	var want: int = int(floor(100.0 * float(ok) / maxf(1.0, float(n)) + 0.0001))
+	var want := floori(100.0 * survey.x / maxf(1.0, survey.y) + 1e-8)
 	_check(int(rd["total"]) == HubPlan.main_total(sm.planet_id) and int(rd["shown_rows"]) == int(rd["total"]),
 		"map %s: one row per base area, the ones not visited too (%d of %d)" % [tag, int(rd["shown_rows"]), HubPlan.main_total(sm.planet_id)])
-	_check(int(rd["ok"]) == ok and int(rd["n"]) == n and str(rd["sub"]).contains(GlobeView._num(ok)), "map %s: the hex count under it is the game's (%s)" % [tag, str(rd["sub"])])
-	_check(int(rd["pct"]) == want and rows_ok and str(rd["big"]).contains(str(want)) and not str(rd["big"]).contains("."),
-		"map %s: the big number is the areas' ground, whole (%s, cells %d / %d)" % [tag, str(rd["big"]), ok, n])
+	_check(int(rd["ok"]) == survey.x and int(rd["n"]) == survey.y and int(rd["pct"]) == want and rows_ok,
+		"map %s: planetary survey includes all regions once (%d / %d)" % [tag, survey.x, survey.y])
 	var home: Dictionary = rd["rows"][0]
 	var hud_pct: int = int(floor(sm.region_clean(0) * 100.0))
+	_check(str(rd["sub"]).contains(GlobeView._num(home_counts.x)) and str(rd["big"]).contains(str(hud_pct)) and not str(rd["big"]).contains("."),
+		"map %s: the local headline and its count reflect home (%s, %s)" % [tag, str(rd["big"]), str(rd["sub"])])
 	_check(str(home["kind"]) == "home" and bool(home["here"]) and int(home["pct"]) == hud_pct,
 		"map %s: the home row is where Lumi is and shows the HUD's %d%% (%s)" % [tag, hud_pct, str(home)])
 	var locked: int = 0

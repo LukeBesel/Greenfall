@@ -1,16 +1,14 @@
 class_name JourneyGround
 extends RefCounted
 ## The ground of the journey's first stretch on Verdance (data/journey.json):
-## - The start town stands on dry land. The survey's sea level used to put a lake right through
-##   the start town (a lake hex 19 m from the pad, 74 lake hexes within 120 m); the land round the
-##   pad is lifted just above the water, and the old lake falls away again past `dry_m`, so its
-##   shore can still be seen from the edge of town.
+## - Lift the survey's flooded streets. The Wend is cut separately after drying the town.
+##   Keep the southern basin only when restoring the short-lived v3 and v4 layouts.
 ## - The second base (the plan's order-2 hub) stands on the shore of a big water body, the nearest
 ##   such spot at walking distance from home, with the water beyond the town as Lumi walks in.
 ## New games only: OrbitPlanet.shore_v is VERSION for a fresh globe and the save's own value
 ## (0 before this) on a load, so a saved world never changes under the player.
 
-const VERSION: int = 2  # 2: the lake is dried round the town but one side (far_m, open_deg)
+const VERSION: int = 5  # Inland Bellford. v4 added the dry route and v3 added the basin.
 const PATH: String = "res://data/journey.json"
 const LIFT: float = 0.03  # survey elevation above the sea the dried ground gets (x14 m: about 0.4 m)
 
@@ -97,6 +95,26 @@ static func dry_home(p: PlanetData, home: int, sea: float, ver: int = VERSION) -
 			if city_cells.has(c):
 				p.city[c] = home_city
 			changed.append(c)
+	if ver == 3 or ver == 4:
+		# The same water cells drive rendering, shore collision, piers, town layout
+		# and salvage. Keep the inner ring dry for all yard upgrades and the pod.
+		var basin: Dictionary = h["basin"]
+		var frame: Dictionary = BellfordRiver.frame(c0, p.radius_m)
+		var depth: float = float(basin["length_m"])
+		var start: float = float(basin["start_m"])
+		for c: int in near:
+			var at: Vector2 = BellfordRiver.to_site(frame, p.grid.centers[c])
+			var t: float = (at.y - start) / depth
+			if t < 0.0 or t > 1.0:
+				continue
+			var edge: float = float(basin["west_m"]) - float(basin["flare_m"]) * t
+			if at.x < edge or at.x > float(basin["east_m"]):
+				continue
+			p.state[c] = PlanetData.State.WATER
+			p.elevation[c] = sea - 0.08
+			p.junk[c] = 0.22
+			p.biome[c] = PlanetData.BIOMES.find("lake")
+			p.city[c] = -1
 	# Biomes: the town's own where it reaches, coast only where water still borders it.
 	var coast: int = PlanetData.BIOMES.find("neon_coast")
 	var rust: int = PlanetData.BIOMES.find("rustlands")
@@ -122,6 +140,12 @@ static func dry_home(p: PlanetData, home: int, sea: float, ver: int = VERSION) -
 ## The cell for the second base: on a big water body's shore, at walking distance from home.
 ## picks: the hub cells so far (picks[0] is home); skip: the index being replaced. -1 = none fits.
 static func second_pick(p: PlanetData, picks: Array[int], skip: int) -> int:
+	return choose_shore(p, picks[0], shore_candidates(p, picks, skip))
+
+
+## Rate sites against the original sea before carving the river. The same short list
+## can then be checked on either bank without another full survey or editing cell state.
+static func shore_candidates(p: PlanetData, picks: Array[int], skip: int) -> Array:
 	var s: Dictionary = cfg().get("second", {})
 	var rng_home: Array = s.get("from_home_m", [1000.0, 1900.0])
 	var shore: Array = s.get("shore_m", [175.0, 235.0])
@@ -134,11 +158,6 @@ static func second_pick(p: PlanetData, picks: Array[int], skip: int) -> int:
 	var hd: Vector3 = g.centers[home]
 	var reach: float = (float(rng_home[1]) + float(shore[1]) + 60.0) / R
 	var n: int = p.cell_count()
-	# [merge] Bellford's river (carved first) is not the coast: judge the shore on the land as it was,
-	# then keep the pick off the river and its straight line from home dry (it crosses no river).
-	var river: Dictionary = BellfordRiver.carved
-	for c: int in river:
-		p.state[c] = river[c]
 	# Water bodies (flood fill over the whole planet, from the water near home).
 	var body := PackedInt32Array()
 	body.resize(n)
@@ -189,9 +208,13 @@ static func second_pick(p: PlanetData, picks: Array[int], skip: int) -> int:
 			# sea far off is not on the coast).
 			cands.append([dh + float(s.get("shore_weight", 4.0)) * (w_big - float(shore[0])), c])
 	cands.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) < float(b[0]))
-	for c: int in river:
-		p.state[c] = PlanetData.State.WATER
-	var river_gap: float = float(s.get("river_gap_m", 150.0)) / R
+	return cands
+
+
+static func choose_shore(p: PlanetData, home: int, cands: Array, river := PackedInt32Array()) -> int:
+	var s: Dictionary = cfg().get("second", {})
+	var g: GeoSphere = p.grid
+	var river_gap: float = float(s.get("river_gap_m", 150.0)) / p.radius_m
 	var river_dirs: Array[Vector3] = []
 	for c: int in river:
 		river_dirs.append(g.centers[c])

@@ -60,20 +60,35 @@ func add_scoop(n: float = 1.0) -> int:
 	return now if now > before else -1
 
 
-## Advances time. Returns true if the tier dropped.
+func grace_seconds() -> float:
+	return grace_s * Designs.mult("streak_grace")
+
+
+## Only the part of a frame past the grace period can cost points. Crossing
+## the boundary in one long frame must match a run of short frames.
 func tick(dt: float) -> bool:
 	since_scoop += dt
-	if since_scoop <= grace_s * Designs.mult("streak_grace") or points <= 0.0:  # [skins] Pixel design buff
+	if points <= 0.0:
+		return false
+	var draining := minf(dt, since_scoop - grace_seconds())
+	if draining <= 0.0:
 		return false
 	var before: int = tier()
-	points = maxf(0.0, points - drain_per_s * dt)
+	points = maxf(0.0, points - drain_per_s * draining)
 	return tier() < before
 
 
-## Bonus for the bale just pressed (best tier while it was being filled); resets the peak.
+## Same number in the gauge and at the press. A long walk to the
+## scale cools the streak but cannot take back a filled hopper's bonus.
+func bale_bonus() -> float:
+	return bale_peak * bonus_per_tier
+
+
 func take_bale_peak() -> float:
-	var b: float = maxi(bale_peak, tier()) * bonus_per_tier
-	bale_peak = tier()
+	var b := bale_bonus()
+	# The next scoop captures the new load's first tier. There might
+	# be a long return to the scale before that first piece goes in.
+	bale_peak = 0
 	return b
 
 

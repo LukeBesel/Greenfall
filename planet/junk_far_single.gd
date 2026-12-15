@@ -66,7 +66,11 @@ static func average_color(m: Material) -> Color:
 				img = img.duplicate() as Image
 				if img.is_compressed():
 					img.decompress()
-				img.resize(1, 1, Image.INTERPOLATE_BILINEAR)
+				# A direct bilinear resize to 1x1 samples only the centre
+				# of the atlas. Trilinear needs the mip chain to exist first.
+				if not img.has_mipmaps():
+					img.generate_mipmaps()
+				img.resize(1, 1, Image.INTERPOLATE_TRILINEAR)
 				var t: Color = img.get_pixel(0, 0)
 				c = Color(c.r * t.r, c.g * t.g, c.b * t.b, 1.0)
 	_colors[k] = c

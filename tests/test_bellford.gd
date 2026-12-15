@@ -39,7 +39,7 @@ func test_the_river_runs_past_the_pad_town() -> void:
 	var home: Vector3 = _p.grid.centers[_p.hubs[0]]
 	for c: int in _p.cells_within(_p.hubs[0], 17):
 		if _p.grid.centers[c].angle_to(home) * _p.radius_m < 150.0:
-			assert_ne(_p.state[c], PlanetData.State.WATER, "no water in the pad town")
+			assert_ne(_p.state[c], PlanetData.State.WATER, "the Wend leaves the landing streets dry")
 	assert_true(BellfordRiver.west(_g, Vector2.ZERO), "the pad is on the west bank")
 
 
@@ -47,6 +47,42 @@ func test_straight_at_the_bridge() -> void:
 	var d: float = float(_g["D"])
 	for t: float in [-30.0, 0.0, 30.0]:
 		assert_almost_eq(BellfordRiver.mid_n(_g, t), d, 0.5, "straight round the bridge at t=%.0f" % t)
+
+
+func test_the_last_part_moves_both_goals_and_the_marker_to_the_controls() -> void:
+	var previous := Bellford.inst
+	var flags := GameState.flags
+	var wallet := GameState.currencies
+	GameState.flags = {}
+	GameState.currencies = wallet.duplicate()
+	var town: Bellford = autofree(Bellford.new())
+	Bellford.inst = town
+	town.geo = _g
+	town.so = autofree(SliceOrbit.new())
+	town.so.globe = autofree(OrbitPlanet.new())
+	town.so.globe.shore_v = 5
+	town.west_cells = PackedInt32Array([1])
+	town.east_cells = PackedInt32Array([2])
+	town.shares.west = town.west_needed()
+	town.bridge = autofree(BellfordBridge.new())
+	town.bridge.repair_anchor = Node3D.new()
+	add_child_autofree(town.bridge.repair_anchor)
+	var home: Vector3 = _g.c0 * float(_g.R)
+	town.bridge.repair_anchor.position = home + Vector3.RIGHT * 10
+	var price := float(town.cost().parts)
+	GameState.currencies.parts = BigNum.from_float(price - 1)
+	var saving := town.crossing_task()
+	assert_eq(saving.id, "wend_repair")
+	assert_eq(Objectives.texts(saving)[1], tr("Dig up parts, or find them in trash."))
+	assert_eq(town.crossing_target(saving, home).to, "hex")
+	GameState.currencies.parts = BigNum.from_float(price)
+	var ready := town.crossing_task()
+	assert_eq(ready.id, saving.id, "funding does not advance the journey")
+	assert_eq(Objectives.texts(ready)[1], Objectives.glyphs(tr("Use {interact} at the west end of the bridge.")))
+	assert_eq(town.crossing_target(ready, home).pos, town.bridge.repair_anchor.global_position)
+	Bellford.inst = previous
+	GameState.flags = flags
+	GameState.currencies = wallet
 
 
 func test_the_span_covers_the_water() -> void:
@@ -58,6 +94,47 @@ func test_the_span_covers_the_water() -> void:
 	for n: float in [float(br["a"]) - 1.0, float(br["b"]) + 1.0]:
 		var c: int = _p.grid.nearest_from(BellfordRiver.to_dir(_g, (_g["N"] as Vector2) * n), hint)
 		assert_ne(_p.state[c], PlanetData.State.WATER, "both ends stand on land")
+
+
+func test_both_bank_surfaces_follow_the_real_span_and_repaint_in_place() -> void:
+	var globe := OrbitPlanet.new()
+	autofree(globe)
+	globe.terrain = SphereTerrain.new(SphereGrid.for_freq(GlobeSpec.VERDANCE_FREQ, GlobeSpec.HEX_M))
+	globe.streamer = SphereStreamer.new()
+	globe.add_child(globe.streamer)
+	var mat := ShaderMaterial.new()
+	mat.shader = preload("res://planet/sphere/sphere_ground.gdshader")
+	globe.streamer.material = mat
+	var bridge := BellfordBridge.new()
+	add_child_autofree(bridge)
+	bridge.setup(globe, _g, false)
+	var mid: Vector4 = mat.get_shader_parameter("wend_center")
+	var axis: Vector4 = mat.get_shader_parameter("wend_axis")
+	var side: Vector4 = mat.get_shader_parameter("wend_side")
+	var bay: Vector4 = mat.get_shader_parameter("wend_bay")
+	assert_almost_eq(mid.w * 2.0, bridge.length, 0.001)
+	assert_almost_eq(side.w * 2.0, bridge.width, 0.001)
+	assert_eq(axis.w, BellfordBridge.APPROACH_M)
+	var origin := Vector3(mid.x, mid.y, mid.z)
+	var x := Vector3(axis.x, axis.y, axis.z)
+	var z := Vector3(side.x, side.y, side.z)
+	for shore: String in ["a", "b"]:
+		var normal: Vector2 = _g["N"]
+		var dir := BellfordRiver.to_dir(_g, normal * float(_g["bridge"][shore]))
+		var offset := globe.terrain.ground(dir) - origin
+		assert_almost_eq(offset.dot(x), -mid.w if shore == "a" else mid.w, 0.002)
+		assert_almost_eq(offset.dot(z), 0.0, 0.002)
+	var ctrl := bridge.repair_anchor.global_position - origin
+	assert_lt(absf(ctrl.dot(x) + mid.w - bay.x), bay.z)
+	assert_lt(absf(ctrl.dot(z) - bay.y), bay.w)
+	assert_false(mat.get_shader_parameter("wend_fixed"))
+	bridge.set_fixed(true, false)
+	assert_true(mat.get_shader_parameter("wend_fixed"))
+	assert_eq(mat.get_shader_parameter("wend_center"), mid)
+	assert_eq(mat.get_shader_parameter("wend_bay"), bay)
+	assert_false(bridge.on_deck(bridge.to_global(Vector3(-3, 0, 0))), "the approach remains terrain")
+	assert_false(bridge.on_deck(bridge.to_global(Vector3(bridge.length + 3.0, 0, 0))))
+	await get_tree().process_frame
 
 
 func test_the_same_river_every_build() -> void:

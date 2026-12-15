@@ -158,3 +158,52 @@ func test_a_cell_the_garden_plants_stays_green_and_loads_green() -> void:
 	var v2: CellVerdure = _verdure(c2)
 	v2.seed_all()
 	assert_eq(c2.green[4], int(CellVerdure.TARGET[1] * 255.0 + 0.5), "a planted cell loads green")
+
+
+func test_newly_cleaned_cell_can_resume_vegetation_spots_after_a_frame_budget() -> void:
+	var grid := SphereGrid.new()
+	grid.generate(3)
+	grid.radius_m = SphereGrid.radius_for(3, 10.0)
+	var v := _verdure(SphereCells.new(grid.cell_count()))
+	v.grid = grid
+	v.terrain = SphereTerrain.new(grid)
+	v.cells.set_junk(3, 0.0)
+	var unfinished := v._make_cache(3, true, 0)
+	assert_false(unfinished.get("done", true))
+	v._cache[3] = unfinished
+	var spots := v._make_cache(3, true)
+	assert_true(spots.get("done", false))
+	assert_gt(spots["xf"].size(), 0)
+	assert_eq(spots["dr"].size(), spots["xf"].size(), "every spot has a drift sample")
+
+
+func test_returning_growth_keeps_the_wend_ramps_clear_without_moving_other_plants() -> void:
+	var grid := SphereGrid.new()
+	grid.generate(3)
+	grid.radius_m = SphereGrid.radius_for(3, 10.0)
+	var v := _verdure(SphereCells.new(grid.cell_count()))
+	v.grid = grid
+	v.terrain = SphereTerrain.new(grid)
+	var span := BellfordBridge.new()
+	add_child_autofree(span)
+	var f := SphereGrid.frame(grid.centers[3])
+	var centre := v.terrain.ground(grid.centers[3])
+	span.global_transform = Transform3D(f, centre - f.x * span.length)
+	var original := v._make_cache(3, true)
+	v._bridge = span
+	var after := v._make_cache(3, true)
+	assert_lt(after["xf"].size(), original["xf"].size(), "the east ramp is reserved outside the town")
+	assert_gt(after["xf"].size(), 0, "the riverbank can still flower")
+	for xf: Transform3D in after["xf"]:
+		assert_true(original["xf"].has(xf), "the same seed keeps plants on either side in place")
+		assert_false(span.on_deck(xf.origin))
+	var verge := centre + f.z * (span.width * 0.5 + 2.0)
+	assert_true(v._on_span(verge, CellVerdure.C_TREE, 1.0, 0.5), "reserve the crown from sapling stage")
+	assert_false(v._on_span(verge, CellVerdure.C_GRASS, 1.0, 0.5))
+	for x: float in [-7.0, span.length + 7.0]:
+		assert_true(v._on_span(span.to_global(Vector3(x, 0, 1.0)), CellVerdure.C_GRASS, 1.0, 0.5), "keep the approach open")
+		assert_false(v._on_span(span.to_global(Vector3(x, 0, 4.5)), CellVerdure.C_GRASS, 1.0, 0.5), "keep the verge planted")
+	var beyond := span.length + BellfordBridge.APPROACH_M + 1.0
+	assert_false(v._on_span(span.to_global(Vector3(beyond, 0, 0)), CellVerdure.C_GRASS, 1.0, 0.5))
+	span.fixed = true
+	assert_eq(v._make_cache(3, true)["xf"], after["xf"], "repair never regrows a tree through the road")

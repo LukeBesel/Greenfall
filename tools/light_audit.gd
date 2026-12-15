@@ -18,6 +18,7 @@ const SKIP_NAMES: Array[String] = ["Sky", "Weather", "Fleet", "Cubes", "Fauna", 
 ##   EasterEggs found-and-poked secrets (vending machine, TV, jukebox...): story/eggs.gd's own
 const NOT_GRID: Array[String] = ["CrashSite", "Outposts", "EasterEggs"]
 const NEON: String = "res://art/shaders/neon.gdshader"
+const LAMP_GLASS: String = "res://art/shaders/street_glass.gdshader"
 ## Shader uniforms that mean "glows" in other shaders.
 const GLOW_PARAMS: Array[String] = ["glow", "emission", "emission_energy", "emit", "lit", "light", "lights_on", "window_glow"]
 
@@ -92,11 +93,13 @@ static func _mat_glow(mat: Material, mesh: Mesh) -> String:
 		var shm := mat as ShaderMaterial
 		if shm.shader == null:
 			return ""
-		if shm.shader.resource_path == NEON:
+		if shm.shader.resource_path in [NEON, LAMP_GLASS]:
 			var e: Variant = shm.get_shader_parameter("energy")
 			var en: float = float(e) if e != null else 4.0
 			var p: Variant = shm.get_shader_parameter("power")
 			var pw: float = float(p) if p != null else 1.0
+			if en * pw > 0.3 and shm.shader.resource_path == LAMP_GLASS:
+				return "lantern %.1f" % (en * pw)
 			if en * pw > 0.3 and _neon_live(mesh):
 				return "neon %.1f" % (en * pw)
 			return ""

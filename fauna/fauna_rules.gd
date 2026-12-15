@@ -149,16 +149,25 @@ static func count_for(d: Dictionary, ctx: Dictionary, regs: Array, night: bool, 
 
 ## The district's animals now. contexts: Array of hex contexts; focus_d: hex id -> distance to
 ## Lumi (nearest first); regs: region tags. Returns Array of {sp, hex, n} (hex -1 for district-wide).
-static func plan(contexts: Array, regs: Array, night: bool, district_seed: int, focus_d: Dictionary = {}, clarity: float = 0.0) -> Array:
+static func plan(contexts: Array, regs: Array, night: bool, district_seed: int, focus_d: Dictionary = {}, clarity: float = 0.0,
+		homes: Array[Vector2i] = []) -> Array:
 	var order: Array = contexts.duplicate()
 	order.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		return float(focus_d.get(int(a["hex"]), 0.0)) < float(focus_d.get(int(b["hex"]), 0.0)))
 	var out: Array = []
 	var total: int = 0
 	var max_total: int = int(cfg().get("max_agents", 90))
+	# A fully repaired street can support a pair even before its gardens
+	# reach Growing. Reserve their places in both budgets before rolling.
+	var pairs := 0
+	if not homes.is_empty() and "city" in regs:
+		pairs = mini(homes.size(), mini(max_total, int(def("mossback")["cap"])) >> 1)
+		max_total -= pairs * 2
 	for d: Dictionary in defs():
 		var sid: String = str(d["id"])
 		var cap: int = int(d.get("cap", 99))
+		if sid == "mossback":
+			cap -= pairs * 2
 		var used: int = 0
 		if str(d.get("where", "")) == "district":
 			if in_region(d, regs) and time_ok(d, night):
@@ -194,6 +203,10 @@ static func plan(contexts: Array, regs: Array, night: bool, district_seed: int, 
 			acc += w
 			kept.append(e)
 		out = kept
+	# Block identity survives changes in the nearest cell as Lumi walks.
+	# Placement picks the actual cell on that block, in the spawn budget.
+	for i: int in range(pairs - 1, -1, -1):
+		out.push_front({"sp": "mossback", "hex": -2, "n": 2, "family": homes[i]})
 	return out
 
 

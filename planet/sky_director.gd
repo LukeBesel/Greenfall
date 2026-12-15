@@ -284,14 +284,17 @@ var space_fn: Callable   # () -> bool: seen from orbit (black space)
 var clean_fn: Callable   # () -> float: 0..1 cleaned share of the planet (haze lifts)
 var local_clean_fn: Callable  # () -> float: 0..1 cleaned share of the land round the player (planet/local_air.gd)
 var rain: float = 0.0  # 0..1 a shower over the player (planet/rainfall.gd): a dimmer sun, softer far land
+var snow: float = 0.0  # 0..1 a flurry on Rime. Never wets the ground or sounds like rain.
 var fog_scale: float = 1.0  # set by the view: Command height wants thinner fog
 var clouds: float = 0.35  # cloud cover 0..1
 var daylight: float = 1.0  # 0 night .. 1 day under the player
 var weather_frozen: bool = false  # renders and tests: cloud cover stays put
 var _suns: Dictionary = {}
+var _shadow_blur: float = 1.0
 var _cloud_t: float = 0.0
 var _cloud_target: float = 0.35
 var _weather_t: float = 120.0
+var weather_grace: float = 0.0  # active seconds of clear sky after a landing
 var _tod_out: float = -1.0
 var _clean: float = 0.0
 var _clean_t: float = 0.0
@@ -301,7 +304,7 @@ var _clean_t: float = 0.0
 var clarity: float = 0.0
 var _clarity_seen: bool = false
 ## [sky] The planet's own sky (data/globe_skies/<planet id>.json): shader colours and features,
-## light tints and weather. Verdance is the default (an empty file); other planets override keys.
+## light tints and weather. Each planet overrides only its own keys.
 var planet_sky: Dictionary = {}
 ## [sky] A weather dust storm (planet weather storm_chance), added to `storm` (frontier / film).
 var weather_storm: float = 0.0
@@ -314,7 +317,9 @@ func setup_sphere(p_env: Environment, p_sun: DirectionalLight3D, p_sky: ShaderMa
 	sphere = true
 	env = p_env
 	sun = p_sun
+	_shadow_blur = sun.shadow_blur
 	sky_shader = p_sky
+	sky_shader.set_shader_parameter("world_to_stars", sky_frame.transposed())
 	planet_radius = radius_m
 	sky_shader.set_shader_parameter("planet_r", radius_m)
 	moon = DirectionalLight3D.new()
@@ -347,12 +352,40 @@ func setup_sphere(p_env: Environment, p_sun: DirectionalLight3D, p_sky: ShaderMa
 	sky_shader.set_shader_parameter("sun2_strength", clampf(0.4 + float(_suns["b"].get("energy", 0.25)), 0.4, 1.0))
 	var p: Vector3 = _player_pos()
 	if start_local_time >= 0.0 or not GameState.flags.has("orbit_spin"):
-		spin = spin_for_local_time(start_local_time if start_local_time >= 0.0 else float(SolarSystem.globe_day(current_planet_id())["start_time"]), p)
+		spin = phase_for(start_local_time if start_local_time >= 0.0 else float(SolarSystem.globe_day(current_planet_id())["start_time"]), p)
 	else:
 		spin = float(GameState.flags["orbit_spin"])
-	clouds = float(GameState.flags.get("orbit_clouds", 0.35))
+	var weather: Dictionary = planet_sky.get("weather", {})
+	clouds = clampf(float(GameState.flags.get("orbit_clouds", weather.get("start_clouds", 0.35))), 0.0, 1.0)
+	# Homeward consumes this one-off marker later in the scene build.
+	# An ordinary Continue keeps its existing cloud cover and forecast.
+	if world and GameState.flags.get("rocket_frame_bent", false):
+		weather_grace = 30.0
+	elif world and GameState.flags.has("home_arrived_planet"):
+		weather_grace = 8.0 if GameState.flags.has("orbit_clouds") else 60.0
 	_cloud_target = clouds
 	_apply_sphere()
+
+
+## Keep an entire world's celestial frame fixed to that world. Turning it around
+## a chosen home latitude puts dawn over the old port. The light, moon, stars
+## and clock agree at every base, even after a flight across the terminator.
+var sky_frame: Basis = Basis.IDENTITY
+
+
+func align_sky(home: Vector3, cfg: Dictionary) -> void:
+	sky_frame = Basis.IDENTITY
+	if not cfg.has("home_latitude_deg"):
+		return
+	var latitude: float = deg_to_rad(clampf(float(cfg["home_latitude_deg"]), -89.0, 89.0))
+	var longitude: float = atan2(home.x, home.z)
+	var home_in_sky: Vector3 = sphere_sun_dir(longitude, latitude)
+	var turn := Basis(home.normalized(), deg_to_rad(float(cfg.get("bearing_deg", 0.0))))
+	sky_frame = (turn * SphereGrid.frame(home) * SphereGrid.frame(home_in_sky).transposed()).orthonormalized()
+
+
+func phase_for(t: float, pos: Vector3) -> float:
+	return spin_for_local_time(t, sky_frame.transposed() * pos)
 
 
 ## World direction toward the primary at rotation phase s (the spin axis is world +Y).
@@ -385,9 +418,22 @@ func _player_pos() -> Vector3:
 	return player_fn.call() if player_fn.is_valid() else Vector3(0, planet_radius, 0)
 
 
+## Let the first briefing and the bent-frame repair finish in clear air.
+## An ordinary shuttle ride just needs time for Lumi to disembark.
+func _settle_weather(delta: float, opening: bool, flying: bool, repairing: bool) -> void:
+	if opening:
+		weather_grace = 60.0
+	elif repairing:
+		weather_grace = maxf(weather_grace, 30.0)
+	elif flying:
+		weather_grace = maxf(weather_grace, 8.0)
+	else:
+		weather_grace = maxf(0.0, weather_grace - delta)
+
+
 func _process_sphere(delta: float) -> void:
 	if _tod_out >= 0.0 and absf(time_of_day - _tod_out) > 0.0005:  # someone set the clock
-		spin = spin_for_local_time(time_of_day, _player_pos())
+		spin = phase_for(time_of_day, _player_pos())
 	var film: Variant = world.get("intro") if world else null  # [v10pace] the day starts when Lumi wakes, not under the opening film
 	if not frozen and not (film is Intro and (film as Intro).running):
 		spin = fposmod(spin + TAU * delta / day_period_s * CradleMode.day_speed(time_of_day) * Glim.clock_mult(time_of_day)
@@ -407,7 +453,16 @@ func _process_sphere(delta: float) -> void:
 	var target: float = LocalAir.haze_target(clean, float(GameState.stats.get("air_filtered", 0.0)), clear_bonus, local)
 	haze = lerpf(haze, target, clampf(delta * 0.2, 0.0, 1.0))
 	_cloud_t += delta
-	if not weather_frozen:
+	var changing := not weather_frozen and not Loader.busy()
+	if changing and world:
+		var sites := OrbitSites.of(world)
+		var flying := sites != null and sites.hop != null and sites.hop.flying
+		_settle_weather(delta, film is Intro and (film as Intro).busy(), flying, bool(GameState.flags.get("rocket_frame_bent", false)))
+	if changing and weather_grace > 0.0:
+		var clear := float(planet_sky.get("weather", {}).get("start_clouds", 0.35))
+		clouds = move_toward(clouds, minf(clouds, clear), delta * 0.12)
+		weather_storm = move_toward(weather_storm, 0.0, delta * 0.3)
+	elif changing:
 		_weather_t -= delta
 		if _weather_t <= 0.0:  # a new spell of weather every few minutes
 			_weather_t = randf_range(150.0, 360.0)
@@ -417,7 +472,10 @@ func _process_sphere(delta: float) -> void:
 			# [sky] A healed planet's weather: its own cleaner spread (fewer storms, kinder skies).
 			c_lo = lerpf(c_lo, float(wx.get("cloud_min_clean", c_lo)), clarity)
 			c_hi = lerpf(c_hi, float(wx.get("cloud_max_clean", c_hi)), clarity)
-			_cloud_target = clampf(randf_range(c_lo, c_hi) + (haze - 0.5) * 0.1, 0.05, 0.9)
+			# Snow forms in Rime's own thin cloud layer. Local dust on
+			# the ground shouldn't swallow its entire weather range.
+			var bias := 0.0 if wx.get("precipitation") == "snow" else (haze - 0.5) * 0.1
+			_cloud_target = clampf(randf_range(c_lo, c_hi) + bias, 0.05, 0.9)
 			# [sky] Dust storms (Ochre): a spell may blow in while the land is dirty; never on a clean planet.
 			var sc: float = float(wx.get("storm_chance", 0.0)) * (1.0 - clarity)
 			_storm_target = float(wx.get("storm_amount", 0.6)) if randf() < sc else 0.0
@@ -439,12 +497,13 @@ func _apply_sphere() -> void:
 func _apply_sphere_inner() -> void:
 	var p: Vector3 = _player_pos()
 	var u: Vector3 = p.normalized()
-	time_of_day = local_time_at(spin, p)
+	time_of_day = local_time_at(spin, sky_frame.transposed() * p)
 	_tod_out = time_of_day
 	GameState.flags["time_of_day"] = time_of_day
-	var s1: Vector3 = sphere_sun_dir(spin + film_sun)
-	var s2: Vector3 = companion_dir(s1)
-	var m: Vector3 = sphere_moon_dir(spin + film_sun)
+	var primary: Vector3 = sphere_sun_dir(spin + film_sun)
+	var s1: Vector3 = sky_frame * primary
+	var s2: Vector3 = sky_frame * companion_dir(primary)
+	var m: Vector3 = sky_frame * sphere_moon_dir(spin + film_sun)
 	var e1: float = s1.dot(u)
 	var sun_up: float = smoothstep(-0.03, 0.2, e1)
 	var comp_up: float = smoothstep(-0.03, 0.2, s2.dot(u))
@@ -491,7 +550,7 @@ func _apply_sphere_inner() -> void:
 	sky_shader.set_shader_parameter("clouds", clouds)
 	sky_shader.set_shader_parameter("cloud_t", _cloud_t)
 	sky_shader.set_shader_parameter("storm", clampf(maxf(storm, film_dust), 0.0, 1.0))
-	sky_shader.set_shader_parameter("rain", clampf(rain, 0.0, 1.0))
+	sky_shader.set_shader_parameter("rain", clampf(rain + snow * 0.35, 0.0, 1.0))
 	# [opening-sky] Under the film's dust the suns are soft warm glows, not crisp discs (0 in play:
 	# film_dust is 0 outside the film, and the film zeroes it when it ends or is skipped).
 	sky_shader.set_shader_parameter("film_sun_soft", clampf(film_dust * 1.5, 0.0, 1.0))
@@ -588,13 +647,51 @@ func _apply_sphere_inner() -> void:
 		var st: float = clampf(storm, 0.0, 1.0)
 		env.fog_light_color = env.fog_light_color.lerp(Color(0.78, 0.6, 0.4) * lerpf(0.35, 1.0, day), st * 0.85)
 		env.fog_density = lerpf(env.fog_density, 0.012, st)
+	if snow > 0.0:
+		sun.light_energy *= 1.0 - 0.18 * snow
+		companion.light_energy *= 1.0 - 0.18 * snow
 	if rain > 0.0:  # under a shower: the sun behind the deck, grey distance
 		sun.light_energy *= 1.0 - 0.35 * rain
 		companion.light_energy *= 1.0 - 0.35 * rain
 		env.fog_density *= 1.0 + 1.6 * rain
 		env.fog_light_color = env.fog_light_color.lerp(Color(0.62, 0.66, 0.72) * lerpf(0.3, 1.0, day), 0.5 * rain)
 	_apply_planet_light(day, night, clarity)
+	# At grazing angles both the orange key and its reflected sky light the wet
+	# road. Compress this overlap without changing a planet's night lighting.
+	var light_grade: Dictionary = planet_sky.get("light", {})
+	env.ambient_light_energy *= lerpf(1.0, float(light_grade.get("golden_fill", 1.0)), low_sun)
+	env.tonemap_exposure *= lerpf(1.0, float(light_grade.get("golden_exposure", 1.0)), low_sun)
+	# Clear, ground-level light. Let the low sun catch the air between the
+	# roofs on its side of town while the street in shade stays cool.
+	var clear_air: float = low_sun * (1.0 - high) * (1.0 - clampf(maxf(film, maxf(storm, rain)), 0.0, 1.0))
+	var shade: Color = _col(light_grade.get("golden_shade", []), Color.WHITE)
+	env.ambient_light_color *= Color.WHITE.lerp(shade, clear_air)
+	env.fog_sun_scatter = float(light_grade.get("golden_scatter", 0.0)) * clear_air
+	# Slightly wider existing filter on long shadows. No extra samples,
+	# shadow splits or changes to the player's shadow distance.
+	sun.shadow_blur = _shadow_blur * lerpf(1.0, float(light_grade.get("golden_blur", 1.0)), clear_air)
 	sky_shader.set_shader_parameter("fog_col", env.fog_light_color)  # [v5look]
+
+
+# One 128 KiB lookup across every visit and camera on Verdance. For each
+# red texel the green channel stores the next plane of the same noise field.
+# The shader interpolates these slices with one filtered read per octave.
+static var _cloud_lut: ImageTexture
+
+
+static func _bank_texture() -> ImageTexture:
+	if _cloud_lut == null:
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 71
+		var data := PackedByteArray()
+		data.resize(256 * 256 * 2)
+		for i: int in 65536:
+			var value := rng.randi() & 255
+			var previous := ((i - 37) & 255) + ((((i >> 8) - 17) & 255) << 8)
+			data[2 * i] = value
+			data[2 * previous + 1] = value
+		_cloud_lut = ImageTexture.create_from_image(Image.create_from_data(256, 256, false, Image.FORMAT_RG8, data))
+	return _cloud_lut
 
 
 ## [sky] Loads data/globe_skies/<id>.json: "shader" sets the sky shader's uniforms (colours as
@@ -602,6 +699,8 @@ func _apply_sphere_inner() -> void:
 ## _apply_planet_light), "light" tints the director's lights and fog, "weather" the spells.
 func _load_planet_sky(id: String) -> void:
 	planet_sky = load_planet_sky(id)
+	if float(planet_sky.get("shader", {}).get("harbour_sky", 0.0)) > 0.5:
+		sky_shader.set_shader_parameter("cloud_noise", _bank_texture())
 	for k: String in planet_sky.get("shader", {}):
 		if not k.ends_with("_clean"):
 			sky_shader.set_shader_parameter(k, _uniform_value(planet_sky["shader"][k]))
@@ -646,6 +745,12 @@ func _apply_planet_light(day: float, night: float, k: float) -> void:
 	var amb_d: Color = _col(lt.get("ambient_day", []), Color.WHITE).lerp(_col(lt.get("ambient_day_clean", lt.get("ambient_day", [])), Color.WHITE), k)
 	var amb_n: Color = _col(lt.get("ambient_night", []), Color.WHITE)
 	env.ambient_light_color *= amb_n.lerp(amb_d, day)
+	# Lift shaded streets separately from sunlit paving. The sky still drives
+	# reflections. Control the strength and color of the diffuse fill independently.
+	var fill: float = lerpf(float(lt.get("fill_night", 1.0)), float(lt.get("fill_day", 1.0)), day)
+	env.ambient_light_energy *= fill
+	env.ambient_light_sky_contribution *= float(lt.get("sky_share", 1.0))
+	env.adjustment_contrast *= float(lt.get("contrast", 1.0))
 	var fog_d: Color = _col(lt.get("fog_day", []), Color.WHITE).lerp(_col(lt.get("fog_day_clean", lt.get("fog_day", [])), Color.WHITE), k)
 	var fog_n: Color = _col(lt.get("fog_night", []), Color.WHITE)
 	env.fog_light_color *= fog_n.lerp(fog_d, day)

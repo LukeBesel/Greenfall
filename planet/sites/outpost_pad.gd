@@ -35,7 +35,7 @@ static func mesh() -> Mesh:
 	return _mesh
 
 
-## variant: "start" (the start yard: landing ring, pad number, bin and bench bays; 2048 px) or
+## variant: "start" (the start yard: wet asphalt repairs, bin and bench bays; 2048 px) or
 ## "generic" (any far base: the same quay without those marks; 1024 px, the micro tile carries the close-up).
 static func deck_material(variant: String = "start") -> ShaderMaterial:
 	if not _deck.has(variant):
@@ -47,8 +47,14 @@ static func deck_material(variant: String = "start") -> ShaderMaterial:
 		m.set_shader_parameter("nrm_tex", load(DIR + pre + "normal.png"))
 		m.set_shader_parameter("orm_tex", load(DIR + pre + "orm.png"))
 		m.set_shader_parameter("detail_tex", load(DIR + "pad_detail.png"))
+		m.set_shader_parameter("patched_apron", variant == "start")
 		_deck[variant] = m
 	return _deck[variant]
+
+
+## The river sky lights loaded decks. No need to load the other map here.
+static func loaded_decks() -> Array:
+	return _deck.values()
 
 
 ## The lenses' glass: dark and glossy without power, a warm glow with it.

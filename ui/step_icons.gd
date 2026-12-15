@@ -7,11 +7,15 @@ extends RefCounted
 ## ResearchIcons (bot, gear, rocket, sprout, flower, drop, wave, press, recycle, book, trophy, star,
 ## map) or HudIcons (scoop, seed, cube, part, data, plant, water).
 
-const OWN: Array[String] = ["bin", "chest", "bale", "tower", "lantern", "hex", "flag", "house", "haulbug", "flask", "heart"]
+const OWN: Array[String] = ["bridge", "bin", "chest", "bale", "tower", "lantern", "hex", "flag", "house", "haulbug", "flask", "heart"]
 const RESEARCH: Array[String] = ["bot", "gear", "rocket", "sprout", "flower", "drop", "wave", "press", "recycle", "book", "trophy", "map", "star", "check", "junk"]
 
 
 static func draw(ci: CanvasItem, kind: String, c: Vector2, r: float, col: Color, w: float = 2.0) -> void:
+	if kind == "cube" or kind == "part":
+		var currency := "cubes" if kind == "cube" else "parts"
+		CurrencyIcon.draw_token(ci, currency, c, r, Color(CurrencyIcon.tint(currency), col.a), w)
+		return
 	if kind in RESEARCH:
 		ResearchIcons.draw(ci, kind, c, r, col, w)
 		return
@@ -20,6 +24,15 @@ static func draw(ci: CanvasItem, kind: String, c: Vector2, r: float, col: Color,
 		return
 	var dim: Color = Color(col, 0.35)
 	match kind:
+		"bridge":
+			ci.draw_line(c + Vector2(-r, 0.25*r), c + Vector2(r, 0.25*r), col, w, true)
+			for side: float in [-1.0, 1.0]:
+				var foot := c + Vector2(side * 0.56*r, 0.75*r)
+				var mast := foot - Vector2(0, 1.55*r)
+				ci.draw_line(foot, mast, col, w, true)
+				ci.draw_line(mast, c + Vector2(side * r, 0.12*r), col, w * 0.75, true)
+			ci.draw_arc(c + Vector2(0, -0.77*r), 0.56*r, 0.0, PI, 16, col, w * 0.75, true)
+			ci.draw_line(c + Vector2(-0.32*r, 0.68*r), c + Vector2(0.32*r, 0.68*r), dim, w, true)
 		"bin":  # a trash can: tapered body, ribs, a lid with a handle
 			var body := PackedVector2Array([c + Vector2(-r * 0.55, -r * 0.45), c + Vector2(r * 0.55, -r * 0.45), c + Vector2(r * 0.42, r * 0.8), c + Vector2(-r * 0.42, r * 0.8), c + Vector2(-r * 0.55, -r * 0.45)])
 			ci.draw_colored_polygon(body.slice(0, 4), dim)

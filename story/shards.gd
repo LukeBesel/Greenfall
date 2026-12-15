@@ -30,6 +30,13 @@ func setup() -> void:
 		var pick: int = mini(1 + i * 3 + rng.randi_range(0, 2), candidates.size() - 1)
 		_placed[candidates[pick]] = i
 	EventBus.hex_cleaned.connect(func(hid: int, _p: Vector3, _b: BigNum) -> void: _reveal(hid, true))
+	reveal_clean()
+
+
+## The initial save and crews returning from another planet can both leave
+## clean ground without a live hex_cleaned event. Surface unread recorders
+## silently. Taking a recorder remains the only way to read it.
+func reveal_clean() -> void:
 	for hid: int in _placed:
 		if world.field.is_clean(hid):
 			_reveal(hid, false)

@@ -37,8 +37,8 @@ var running: bool = false
 ## True from _finish() until the hand-off has given the camera and controls back.
 var ending: bool = false
 var _waiting: bool = false
-## [intro3] WREN's brief was played inside the intro (the objectives only reveal their card).
-var brief_played: bool = false
+## Resume at the unheard line if the player skips between WREN's two shots.
+var brief_spoken := 0
 ## Dev (tools/intro_preview.gd): no planet here, so the film stops before its first world shot.
 var stage_only: bool = false
 
@@ -947,6 +947,13 @@ func _enter(i: int, lt: float) -> void:
 			_sfx_i += 1
 	var set_: String = str(s["set"])
 	if set_ == "world":
+		# Keep the burning capsule across the cloud cut instead of building a second
+		# one on the first frame over town. The grounded site has its own colliders.
+		if s["id"] == "sky" and _stage and _stage.pod.visible and not is_instance_valid(_pod):
+			_pod = _stage.pod
+			_pod.reparent(self, false)
+			_fire = _pod.get_node_or_null("ReentryFire") as Node3D
+			(_pod.get_node("Scorch") as Node3D).visible = true
 		_close_stage()
 	else:
 		_open_stage()
@@ -1181,9 +1188,9 @@ func _say(key: String) -> void:
 	if l.size() > 2 and str(l[2]) == "tail":
 		text = glitch_tail(text)
 	_subs().queue_line(text, str(l[1]))
-	if key == "brief_0" and not _replay:
+	if key.begins_with("brief_") and not _replay:
 		GameState.flags["onboard_brief"] = true  # the objectives don't replay it
-		brief_played = true
+		brief_spoken = int(key.get_slice("_", 1)) + 1
 
 
 # =============================================================================================
@@ -1224,6 +1231,7 @@ func _space_base() -> void:
 	st.fill.light_energy = 0.3 * _p("fill", 1.0)  # the planet's warm bounce from below
 	st.set_sun(_pv("sun", SpaceStage.SUN_DIR))
 	st.set_fill(_pv("fill_dir", Vector3.ZERO))
+	st.set_fall_detail(_shots[_si]["id"] == "reentry")
 	set_fire(_stage_fire(), 0.0, 0.0)
 	_planet(_p("planet_scale", 1.0), _pv("planet_top", Vector3(0, -60, -120)))
 
@@ -2043,16 +2051,40 @@ func _run_sky(lt: float, u: float, _delta: float) -> void:
 func _in_impact() -> void:
 	if not _placed:
 		_world_state(0)
-		_fall_pose(_p("k_from", 1.0), 0.0, _p("fire_scale", 3.0))
+		_approach(_lt)
+
+
+## The camera cuts to the street but the capsule keeps the same distance,
+## spin clock and flame size. Match the previous shot's terminal velocity
+## and accelerate to the actual contact point over the remaining seconds.
+static func approach_pose(sky: Dictionary, impact: Dictionary, seconds: float) -> Vector3:
+	var air: Dictionary = sky.get("p", {})
+	var ground: Dictionary = impact.get("p", {})
+	var duration := float(sky.get("d", sky.get("dur", 0.0)))
+	var hit := maxf(0.01, float(ground.get("hit_at", 1.0)))
+	var start := float(air.get("k_to", ground.get("k_from", 1.0)))
+	var flame := float(air.get("fire_scale_to", ground.get("fire_scale", 3.0)))
+	var ease := str(air.get("fall_ease", "linear"))
+	var slope := (1.0 - eased(ease, 0.999)) * 1000.0
+	var speed := (float(air.get("k_from", 2.7)) - start) * slope / duration if duration > 0.0 else 0.0
+	var u := clampf(seconds / hit, 0.0, 1.0)
+	# Limit the tangent to keep the path monotone even with retimed shots.
+	var travel := clampf(speed * hit, 0.0, 2.0 * start)
+	var remaining := start - u * lerpf(travel, start, u)
+	return Vector3(remaining, duration + u * hit, lerpf(flame, 1.3, u))
+
+
+func _approach(lt: float) -> void:
+	var sky: Dictionary = _shots[_si - 1] if _si > 0 and _shots[_si - 1]["id"] == "sky" else {}
+	var pose := approach_pose(sky, _shots[_si], lt)
+	_fall_pose(pose.x, pose.y, pose.z)
 
 
 func _run_impact(lt: float, _u: float, _delta: float) -> void:
 	var hit: float = _p("hit_at", 1.0)
 	if lt < hit:
 		if not _placed:
-			# A breath of quiet, then it is on us: slow while far, a streak at the end.
-			var k: float = eased("in", lt / hit)
-			_fall_pose(lerpf(_p("k_from", 0.9), 0.015, k), 4.8 + lt, lerpf(_p("fire_scale", 2.6), 1.3, k))
+			_approach(lt)
 		return
 	if not _placed:
 		_land(true)
@@ -2867,8 +2899,13 @@ func _finish() -> void:
 		return
 	var tw := create_tween()
 	tw.tween_property(_fade, "color", Color(0, 0, 0, 1), 0.4)
-	tw.tween_callback(_apply_end_state)
+	var hold_input := not _replay
+	tw.tween_callback(_apply_end_state.bind(hold_input))
 	tw.tween_property(_fade, "color", Color(0, 0, 0, 0), 0.8)
+	if hold_input:
+		# A held stick or scoop must not move Lumi behind the black cut.
+		# Return control as soon as the view is three quarters revealed.
+		tw.parallel().tween_callback(_give_control).set_delay(0.6)
 	tw.tween_callback(_done)
 
 
@@ -2907,8 +2944,8 @@ func _ease_in_hud() -> void:
 ## Everything the game needs after the film, the same whether it was watched or skipped: the pod
 ## in its crash site with the hatch open, Lumi awake on the start spot facing out of the door, the
 ## game camera behind it, HUD and controls back, the film's own things gone.
-func _apply_end_state() -> void:
-	ending = false
+func _apply_end_state(hold_input: bool = false) -> void:
+	ending = hold_input
 	var patch: Node3D = world.patch
 	var was_replay: bool = _replay
 	_weight_rest("")  # [film-weight] the landing's pose is the film's alone
@@ -2964,6 +3001,13 @@ func _apply_end_state() -> void:
 	if td2:
 		td2.call("set_paused", false)
 	Tunes.set_context("play")
+	if not hold_input:
+		_give_control()
+
+
+func _give_control() -> void:
+	ending = false
+	var modal: bool = world.has_method("any_modal_open") and world.any_modal_open()
 	if not modal:
 		_set_player_enabled(true)
 	print("[intro] finished after %.1fs (skipped=%s, input restored=%s)" % [_t, _skipped, not modal])

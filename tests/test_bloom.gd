@@ -107,6 +107,46 @@ func test_seed_ark_locked_until_bloom_then_endless_waves() -> void:
 	assert_string_contains(Bloom.globe_line(), "wave 3")
 
 
+func test_ark_keeps_paying_during_the_answer_and_announces_the_latest_wave_once() -> void:
+	DevHooks.args["open-planets"] = true
+	Bloom.done_list().append("verdance_bloom")
+	var bloom: Bloom = autofree(Bloom.new())
+	var notices := []
+	var collect := func(text: String, _kind: String) -> void: notices.append(text)
+	EventBus.toast.connect(collect)
+	var was_playing := CradleAnswers.playing
+	CradleAnswers.playing = true
+	bloom._report_waves()
+	for wave: int in 3:
+		GameState.inc_stat("plants_bloomed", Bloom.ark_target(wave))
+		bloom._report_waves()
+		assert_eq(int(GameState.stats.ark_waves), wave + 1)
+		assert_true(notices.is_empty())
+	var paid := GameState.get_currency("cubes").to_float()
+	assert_gt(paid, 0.0)
+	CradleAnswers.playing = false
+	bloom._report_waves()
+	bloom._report_waves()
+	CradleAnswers.playing = was_playing
+	EventBus.toast.disconnect(collect)
+	assert_eq(notices.size(), 1)
+	assert_string_contains(str(notices), "Seed Ark wave 3")
+	assert_eq(GameState.get_currency("cubes").to_float(), paid)
+
+
+func test_cradle_answer_keeps_the_reward_and_leaves_the_story_to_the_film() -> void:
+	DevHooks.args["open-planets"] = true
+	var bloom: Bloom = autofree(Bloom.new())
+	var notices := []
+	var collect := func(text: String, kind: String) -> void: notices.append([kind, text])
+	EventBus.toast.connect(collect)
+	bloom._celebrate("verdance_bloom")
+	EventBus.toast.disconnect(collect)
+	var ms: Dictionary = Bloom.milestones().filter(func(m: Dictionary) -> bool: return m.id == "verdance_bloom")[0]
+	assert_eq(notices, [["story", tr("Verdance Bloom") + "  ·  " + Bloom._reward_text(ms.reward)]])
+	assert_true(bloom._finale_pending)
+
+
 func test_globe_line_shows_next_bloom_before_the_ark() -> void:
 	Bloom.done_list().append("first_meadow")
 	assert_string_contains(Bloom.globe_line(), "Verdance Bloom 1 /")

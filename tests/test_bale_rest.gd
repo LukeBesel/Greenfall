@@ -156,3 +156,44 @@ func test_bale_faces_point_outward() -> void:
 	assert_gt(_front_ratio(FieldView._mound_mesh()), 0.9, "junk heaps wind outward")
 	# The bale used ProcMesh.rounded_box, which was inside-out: the owner's "transparent" bale.
 	assert_gt(_front_ratio(ProcMesh.rounded_box(Vector3.ONE, 0.05, 3)), 0.99, "rounded_box winds outward")
+
+
+func test_pressed_layers_have_face_uvs_and_straps_rest_on_the_collision_box() -> void:
+	var cube := _bale(Vector3(0, 2, 0))
+	var body := cube._visual.mesh
+	var bands := cube._visual.get_child(0) as MeshInstance3D
+	assert_eq(body.get_surface_count(), 1)
+	assert_eq(bands.mesh.get_surface_count(), 1)
+	assert_lte(body.get_faces().size() + bands.mesh.get_faces().size(), 1476 * 3)
+	var extent := (cube._shape.shape as BoxShape3D).size / cube.size
+	var box := AABB(-0.5 * extent, extent).grow(0.001)
+	assert_true(box.encloses(body.get_aabb()))
+	assert_true(box.encloses(bands.mesh.get_aabb()))
+	assert_almost_eq(bands.mesh.get_aabb().position.y * cube.size, -_half_h(cube), 0.0001)
+	assert_same(bands.material_override, JunkCube.strap_material())
+	var arr := body.surface_get_arrays(0)
+	var verts: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+	var faces: PackedVector2Array = arr[Mesh.ARRAY_TEX_UV2]
+	var tangent: PackedFloat32Array = arr[Mesh.ARRAY_TANGENT]
+	assert_eq(tangent.size(), verts.size() * 4)
+	assert_eq(faces.size(), verts.size())
+	var charts := {}
+	for face: Vector2 in faces:
+		charts[roundi(face.x)] = true
+	assert_eq(charts.size(), 6)
+
+
+func test_paper_metal_and_boards_keep_their_palette_and_grade_on_the_hauler() -> void:
+	var info := Economy.evaluate_cube({"paper": 6.1, "metal": 4.1, "electronics": 1.4}, 12.0, 1.0)
+	var loose := JunkCube.pressed_material(info, 7.2)
+	var cargo := SphereBales._cargo_material(JunkCube.restored_info(JunkCube.saved_info(info)))
+	var kinds := Vector3(JunkCube.SCRAP.find("paper"), JunkCube.SCRAP.find("metal"), JunkCube.SCRAP.find("electronics"))
+	for mat: ShaderMaterial in [loose, cargo]:
+		assert_eq(mat.get_shader_parameter("kinds"), kinds)
+		assert_eq(mat.get_shader_parameter("perfect"), 1.0)
+		assert_gt(float(mat.get_shader_parameter("mix_b")), 0.0)
+		assert_gt(float(mat.get_shader_parameter("mix_c")), 0.0)
+	var pure := JunkCube.pressed_material(Economy.evaluate_cube({"rubber": 8.0}, 12.0, 1.0), 1.0)
+	assert_eq(pure.get_shader_parameter("mix_b"), 0.0)
+	assert_eq(pure.get_shader_parameter("mix_c"), 0.0)
+	assert_eq(pure.get_shader_parameter("perfect"), 0.0)

@@ -13,7 +13,7 @@ func _ship(tier: int) -> ShipModel:
 
 
 func test_the_parked_rocket_has_a_body_of_its_own_shape() -> void:
-	for tier: int in [1, 2, 4, 7]:
+	for tier: int in range(1, 8):
 		var s: ShipModel = _ship(tier)
 		assert_null(s.get_node_or_null(HubHop.SOLID_NAME), "Mk %d: no body until it is parked" % tier)
 		assert_true(HubHop.set_solid(s, true), "Mk %d: parking turns the body on" % tier)
@@ -29,6 +29,7 @@ func test_the_parked_rocket_has_a_body_of_its_own_shape() -> void:
 		for v: Vector3 in faces:
 			box = box.expand(v)
 			far = maxf(far, Vector2(v.x, v.z).length())
+		assert_gte(box.position.y, -ShipModel.SQUAT_MAX, "Mk %d: no exhaust hitbox below the feet" % tier)
 		assert_gt(box.size.y, 1.2, "Mk %d: as tall as the hull (%.2f m)" % [tier, box.size.y])
 		assert_gt(box.size.z, 5.0, "Mk %d: as long as the hull (%.2f m)" % [tier, box.size.z])
 		assert_gt(box.size.x, 2.0, "Mk %d: hull and wings (%.2f m)" % [tier, box.size.x])

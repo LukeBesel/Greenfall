@@ -72,6 +72,16 @@ func track(hid: int) -> void:
 		levels[hid] = 0
 
 
+## Garden sows only tracked land. Start at Clean so landing and the first sample cannot
+## both pay for the same work, even when the game is saved again before that sample.
+func track_away(cleaned_land: PackedInt32Array) -> void:
+	var field: SphereField = world.field as SphereField
+	for hid: int in cleaned_land:
+		if field.is_clean(hid) and level_of(hid) == 0:
+			levels[hid] = 1
+			field.cells.set_level(hid, 1)
+
+
 func level_def(l: int) -> Dictionary:
 	var arr: Array = cfg.get("auto_levels" if AutoGrow.on() and cfg.has("auto_levels") else "levels", [])  # [v13goals]
 	return arr[l] if l >= 0 and l < arr.size() else {}
@@ -157,6 +167,10 @@ func _sample_all() -> void:
 			_push(id, int(round(100.0 * float(m.y) / float(m.x))))
 		elif _ring_n.has(id):
 			_clear_ring(id)
+		# Keep the real water history for mature blocks, too. Only the
+		# promotion check can stop once a block reaches its final level.
+		if int(levels[id]) >= MAX_LEVEL:
+			continue
 		var target: int = _target_level(id, m)
 		if target > int(levels[id]):
 			_level_up(id, int(levels[id]), target)
@@ -195,13 +209,18 @@ func _measure(hid: int) -> Vector3i:
 	var planted: int = 0
 	var watered: int = 0
 	var bloomed: int = 0
+	# Read this hex from the current arrays. Fetching each property for
+	# every single slot is expensive across a whole restored globe.
+	var species := g.slot_species
+	var water := g.slot_water
+	var stage := g.slot_stage
 	for s: int in g.hex_slots[hid]:
-		if g.slot_species[s] < 0:
+		if species[s] < 0:
 			continue
 		planted += 1
-		if g.slot_water[s] > 0.0:
+		if water[s] > 0.0:
 			watered += 1
-		if g.slot_stage[s] >= 4:
+		if stage[s] >= 4:
 			bloomed += 1
 	return Vector3i(planted, watered, bloomed)
 
@@ -257,8 +276,10 @@ func _push(hid: int, v: int) -> void:
 		_ring_sum[hid] = int(_ring_sum[hid]) - ring[i]
 	else:
 		_ring_n[hid] = int(_ring_n[hid]) + 1
-	ring[i] = v
-	_ring[hid] = ring
+	# A steady supply still advances time without copying the buffer.
+	if ring[i] != v:
+		ring[i] = v
+		_ring[hid] = ring
 	_ring_sum[hid] = int(_ring_sum[hid]) + v
 	_ring_i[hid] = (i + 1) % _window
 
@@ -282,7 +303,10 @@ func _level_up(hid: int, from: int, to: int) -> void:
 		if float(reward[k]) > 0.0:
 			GameState.add_currency(k, BigNum.from_float(float(reward[k])))
 	GameState.inc_stat("hex_level_ups", to - from)
-	_recalc_bonus()
+	# A loaded crew can have thousands of newly clean blocks awaiting
+	# this same sample. Keep the running total current for each event.
+	_add_bonus(from, to)
+	_cap_bonus()
 	if celebrate and (not AutoGrow.on() or _near_lumi(hid)):  # [v13goals] it happens all over the planet by itself: only a moment where Lumi is
 		_celebrate(hid, to, reward)
 	EventBus.hex_level_changed.emit(hid, to)
@@ -320,10 +344,20 @@ func _celebrate(hid: int, to: int, reward: Dictionary) -> void:
 func _recalc_bonus() -> void:
 	_bonus = {}
 	for id: int in levels:
-		for l: int in range(1, int(levels[id]) + 1):
-			var b: Dictionary = level_def(l).get("bonus", {})
-			for k: String in b:
-				_bonus[k] = float(_bonus.get(k, 0.0)) + float(b[k])
+		_add_bonus(0, int(levels[id]))
+	_cap_bonus()
+
+
+## Bonuses are permanent. Load includes every earned level, then each
+## promotion contributes only the thresholds it crossed.
+func _add_bonus(from: int, to: int) -> void:
+	for l: int in range(from + 1, to + 1):
+		var b: Dictionary = level_def(l).get("bonus", {})
+		for k: String in b:
+			_bonus[k] = float(_bonus.get(k, 0.0)) + float(b[k])
+
+
+func _cap_bonus() -> void:
 	var caps: Dictionary = cfg.get("auto_bonus_caps" if AutoGrow.on() and cfg.has("auto_bonus_caps") else "bonus_caps", {})  # [v13goals]
 	for k: String in _bonus:
 		if caps.has(k):
@@ -345,8 +379,14 @@ func persist() -> Dictionary:
 	for id: int in levels:
 		raw[id] = int(levels[id])
 	var rings: Dictionary = {}
+	# Mature cells often have identical histories. Encode each distinct buffer
+	# once for this save, keeping every cell's cursor and sample count independent.
+	var encoded: Dictionary = {}
 	for id: int in _ring:
-		rings[str(id)] = [Marshalls.raw_to_base64(_ring[id]), int(_ring_i[id]), int(_ring_n[id])]
+		var samples: PackedByteArray = _ring[id]
+		if not encoded.has(samples):
+			encoded[samples] = Marshalls.raw_to_base64(samples)
+		rings[str(id)] = [encoded[samples], int(_ring_i[id]), int(_ring_n[id])]
 	return {"levels": Marshalls.raw_to_base64(raw), "rings": rings, "window": _window}
 
 
@@ -357,6 +397,18 @@ func _load() -> void:
 		for id: int in raw.size():
 			if raw[id] > 0:
 				track(id)
+		# A save between hex_cleaned and the next sample still has a zero
+		# level byte. Only recorded, clean land qualifies for that first sample.
+		var paid: Dictionary = GameState.orbit.get("hexes_paid", {})
+		var field := world.field as SphereField
+		for key: Variant in paid:
+			if not paid[key] or not str(key).is_valid_int():
+				continue
+			var id := int(str(key))
+			if id >= 0 and id < raw.size() and raw[id] == 0 and world.field.is_clean(id):
+				track(id)
+				if field and field.cells.level[id] > 0:
+					raw[id] = field.cells.level[id]  # never replay a level already recorded on the globe
 	if raw.size() != world.field.hex_count():
 		# Old save (or fresh field): catch up silently to what each hex already shows, no rewards.
 		for id: int in levels:

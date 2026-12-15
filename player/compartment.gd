@@ -12,9 +12,19 @@ func ratio(capacity: float) -> float:
 	return fill / maxf(capacity, 0.001)
 
 
+## The next press includes the pieces already in flight. Keep the display
+## and the scoop's capacity check on the same side of that reservation.
+func reserved_fill() -> float:
+	return fill + pending
+
+
+func reserved_ratio(capacity: float) -> float:
+	return reserved_fill() / maxf(capacity, 0.001)
+
+
 ## True when another piece may be taken (the last piece is allowed to overflow, making a Lumpy cube).
 func can_accept(capacity: float) -> bool:
-	return fill + pending < capacity
+	return reserved_fill() < capacity
 
 
 func reserve(volume: float) -> void:
@@ -27,6 +37,13 @@ func add(type_id: String, volume: float) -> void:
 		pending = 0.0
 	contents[type_id] = float(contents.get(type_id, 0.0)) + volume
 	fill += volume
+
+
+## Stop *additional* locks on the first bite in the perfect range, including
+## pieces in the air. A held scoop can continue normally on the next pulse.
+func entered_band(before: float, capacity: float, band: Array) -> bool:
+	var lower := capacity * float(band[0])
+	return before < lower and reserved_fill() >= lower and reserved_fill() <= capacity * (float(band[1]) + 0.0001)
 
 
 func in_perfect_band(capacity: float, band: Array) -> bool:

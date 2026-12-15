@@ -18,7 +18,12 @@ extends Node3D
 signal cell_cleaned(cell: int)
 signal cell_worked(cell: int)
 signal bale_cashed(value: float)
+signal hub_bale_cashed(hub: int, value: float)
 signal reporting
+
+const BellfordRoute := preload("res://robots/sphere/bellford_route.gd")
+var crossing: BellfordRoute
+var _haul_bridge_open := false
 
 const DEMOTE_M: float = 320.0
 const PROMOTE_M: float = 260.0
@@ -82,28 +87,41 @@ const HAUL_REACH_M: float = 600.0
 var short_haul: Dictionary = {}
 var _talk_t: float = 0.0
 var _zone_hub: Dictionary = {}  # [v6crew] "role|hub" -> {cell: true}: the painted cells in that hub's region
-## [v8bot] How many robots of a job a painted zone calls: role -> n (absent = all of them). The n
-## robots of that job nearest the zone by travel ("called", u["called"]) go there first; the rest
-## keep working on their own and leave the zone to them. Saved with the zones.
+## Older saves have one limit per job. A local choice overrides that
+## default for "role|hub" only. Zero explicitly calls the whole local crew.
 var zone_n: Dictionary = {}
+var _paint_added: Dictionary = {}
 var _assign_dirty: bool = true
 var _assign_t: float = 0.0
 const ASSIGN_EVERY_S: float = 0.4
 ## [v8bot] Robots ranked by travel distance to a zone: only this many past n are routed (the rest by
 ## straight distance), so a Fabricator fleet stays cheap.
 const ASSIGN_ROUTE_EXTRA: int = 4
+const NO_ZONE_ROUTE_M := 100000.0
 
 var _claimed: Dictionary = {}  # cell -> unit name
+## Roster slots awaiting their first job search on arrival or Continue.
+## A shuttle passenger greets the yard before looking for work.
+var _first_jobs := {}
+## A completed search with no free job is shared by the waiting workers at
+## that hub. One deadline per job type. A clear yard also keeps its exact
+## land IDs until the next sweep, so only local changes wake the island check.
+var _empty_work: Dictionary = {}
+var _home_blocks: Dictionary = {}
+var _home_retry := 0.0
+var _surveys: Dictionary = {}  # woken Verdance hub -> exact survey cells, including the perimeter
 var _left: Dictionary = {}  # cell -> work target (junk left 0..1) while robots work it
 var _skip: Dictionary = {}  # cell -> time it may be claimed again
 var _bale_seq: int = 0
 var _far_acc: float = 0.0
 var _t: float = 0.0
+var _next_delivery_fx := 0.0
 var _report_done: bool = false
 var _names: int = 0
 var _near_n: int = 0
 ## Site buildings (SphereObstacles): key -> circles [[dir, radius_m], ...]; cells under them.
 var _site_obs: Dictionary = {}
+var _yard_walls := {}  # hub cell -> obstacle lookup independent of Lumi's position
 var blocked: Dictionary = {}  # cell -> true
 ## Near bales as real JunkCubes (only with visuals).
 var bale_view: SphereBales
@@ -141,29 +159,53 @@ func setup(p_grid: SphereGrid, p_cells: SphereCells, p_field: SphereField, p_sur
 		bale_view.crew = self
 		add_child(bale_view)
 	grid = p_grid
+	if cells != null and cells.cell_changed.is_connected(_work_changed):
+		cells.cell_changed.disconnect(_work_changed)
+	_empty_work.clear()
+	_surveys.clear()
+	_home_blocks.clear()
+	_home_retry = 0.0
+	_land.clear()
+	_frontiers.clear()
+	_islands.clear()
 	cells = p_cells
+	cells.cell_changed.connect(_work_changed)
 	field = p_field
 	surface = p_surface
 	swarm = p_swarm
 	streamer = p_streamer
 
 
+## Only inland Bellford has the two-bank assignment. Saved older layouts keep their region.
+func set_banks(shore_version: int, town: Bellford) -> void:
+	_empty_work.erase(hub_cell)
+	_home_blocks.clear()
+	_home_retry = 0.0
+	if shore_version >= 5 and town != null and town.bridge != null:
+		_forget_roads(hub_cell)
+		crossing = BellfordRoute.new(grid, hub_cell, town)
+
+
 # --- Spawning, queries ----------------------------------------------------------------------
 
-## A new robot of `type_id` on `cell` (its hub = `hub`, default the crew's). Returns its unit.
-func spawn(type_id: String, tier: int, cell: int, hub: int = -1, p_name: String = "") -> Dictionary:
+## Assign a Multibot's job before the robot joins the crew or gets its role badge.
+func spawn(type_id: String, tier: int, cell: int, hub: int = -1, p_name: String = "", assigned: String = "", start_dir: Vector3 = Vector3.ZERO) -> Dictionary:
 	if p_name == "":
 		p_name = "%s-%d" % [Fleet.NAMES[_names % Fleet.NAMES.size()], _names]
 	_names += 1
-	var d: Vector3 = _free_spot(grid.centers[cell])
-	var u: Dictionary = {"name": p_name, "type": type_id, "tier": tier, "role": SphereRobotKinds.role_of(type_id),
+	var d: Vector3 = _free_spot(start_dir if start_dir != Vector3.ZERO else grid.centers[cell])
+	var u: Dictionary = {"name": p_name, "type": type_id, "tier": tier, "role": SphereRobotKinds.role_of(type_id, assigned),
 		"hub": hub if hub >= 0 else hub_cell, "hopper": 0.0, "carry": [], "mode": "idle", "job": -1, "bale": -1,
 		"work_t": 0.0, "bot": null, "rec": {"dir": d, "heading": SphereMath.any_perpendicular(d), "goal": Vector3.ZERO,
 		"path": [], "speed": SphereRobotKinds.speed(type_id, tier), "cell": cell}, "stall_best": INF, "stall_t": 0.0,
 		"idle": "", "rescan": 0.0, "log": {}}
 	for k: String in LOG_KEYS:
 		u["log"][k] = 0.0
+	# Transfers keep the same roster entry. Continue spawns every saved
+	# worker in order, so its slot is stable even when two names match.
+	u["slot"] = units.size()
 	units.append(u)
+	_first_jobs[u.slot] = true
 	_assign_dirty = true  # [v8bot] a new robot may be one of a zone's nearest
 	if _focus_dist(d) < PROMOTE_M and near_count() < max_near:
 		_promote(u)
@@ -209,7 +251,14 @@ func _has_goal(u: Dictionary) -> bool:
 
 func _go(u: Dictionary, cell_path: PackedInt32Array) -> void:
 	var dirs: Array[Vector3] = []
+	var by_road: bool = crossing != null and str(u["role"]) != "skim"
+	if by_road and crossing.on_deck(unit_dir(u)):
+		# Saves store the current direction, not a stale route. Finish the crossing on reload.
+		dirs.append(crossing.lanes[cell_path[0]][1])
 	for i: int in range(1, cell_path.size()):
+		if by_road and crossing.lanes.has(cell_path[i]) and crossing.lanes.has(cell_path[i - 1]):
+			for ramp: Vector3 in crossing.lanes[cell_path[i]]:
+				dirs.append(ramp)
 		dirs.append(grid.centers[cell_path[i]])
 	if dirs.is_empty():
 		dirs.append(grid.centers[cell_path[cell_path.size() - 1]])
@@ -248,6 +297,11 @@ func pull_path(from: Vector3, dirs: Array[Vector3], on: Dictionary, role: String
 	var i: int = 0
 	while i < dirs.size():
 		var j: int = mini(dirs.size() - 1, i + PULL_LOOKAHEAD)
+		if crossing != null:
+			for k: int in range(i, j):
+				if crossing.ramps.has(dirs[k]):
+					j = k
+					break
 		while j > i and not clear_run(at, dirs[j], on, role):
 			j -= 1
 		out.append(dirs[j])
@@ -261,7 +315,6 @@ func clear_run(a: Vector3, b: Vector3, on: Dictionary, role: String) -> bool:
 	var len_m: float = a.angle_to(b) * surface.radius
 	if len_m < 0.5:
 		return true
-	var obs: Array = swarm.obstacles_near(a.slerp(b, 0.5).normalized(), len_m * 0.5 + 6.0) if swarm != null else []
 	var n: int = maxi(2, ceili(len_m / PULL_STEP_M))
 	var hint: int = grid.cell_at(a)
 	for k: int in range(1, n):
@@ -270,20 +323,148 @@ func clear_run(a: Vector3, b: Vector3, on: Dictionary, role: String) -> bool:
 		if not on.has(hint):
 			if blocked.has(hint) or (role != "skim" and cells.state[hint] == 5):
 				return false
+	return _clear_of_walls(a, b, len_m)
+
+
+func _clear_of_walls(a: Vector3, b: Vector3, len_m: float, walls: SphereSwarm = null) -> bool:
+	if walls == null:
+		walls = swarm
+	var obs: Array = walls.obstacles_near(a.slerp(b, 0.5).normalized(), len_m * 0.5 + 6.0) if walls != null else []
 	for o: Array in obs:  # exact distance from each prop's centre to the run (small kit included)
 		if arc_dist_m(a, b, o[0]) < float(o[1]) + PULL_CLEAR_M:
 			return false
 	return true
 
 
+## A building over a hex centre can close a whole block to A*, even with
+## a street beside it. Check the actual walls and a dry lane one metre
+## either side. A failed check leaves the full land route in place.
+func _dry_street(a: Vector3, b: Vector3, walls: SphereSwarm = null) -> bool:
+	var len_m := a.angle_to(b) * surface.radius
+	if not _clear_of_walls(a, b, len_m, walls):
+		return false
+	var side := a.cross(b).normalized() / surface.radius
+	var n := maxi(1, ceili(len_m))
+	var c := grid.cell_at(a)
+	for i: int in n + 1:
+		var p := a.lerp(b, float(i) / n)
+		c = grid.walk(p, c)
+		if cells.state[c] == 5 or cells.state[grid.walk(p + side, c)] == 5 or cells.state[grid.walk(p - side, c)] == 5:
+			return false
+	return true
+
+
+## Only try this on conspicuous detours in a visible town, after path
+## pulling. Test the straight street, then bends half a hex or a hex out.
+func _haul_street(b: SphereBot, d: Vector3) -> void:
+	if b.path.size() < 2 or swarm == null or swarm.obstacles.is_empty():
+		return
+	var direct := b.dir.angle_to(d) * surface.radius
+	if direct > LOCAL_ROUTE_M or b.distance_to_goal() < 2.0 * direct + GlobeSpec.HEX_M:
+		return
+	if _dry_street(b.dir, d):
+		b.go_via([d])
+		return
+	var side := b.dir.cross(d).normalized() / surface.radius
+	for metres: float in [8.0, -8.0, 16.0, -16.0]:
+		for t: float in [0.5, 1.0 / 3.0, 2.0 / 3.0]:
+			var turn := (b.dir.lerp(d, t) + side * metres).normalized()
+			if _dry_street(b.dir, turn) and _dry_street(turn, d):
+				b.go_via([turn, d])
+				return
+
+
+## A distant driver queued for a pile can otherwise drive back to the
+## centre of the same block before every pickup. Skip only that one
+## waypoint, checking the actual walls even after Lumi leaves town.
+func _short_haul(rec: Dictionary) -> void:
+	var at: Vector3 = rec["dir"]
+	var via: Vector3 = rec["goal"]
+	var end: Vector3 = rec["path"][0]
+	var direct := at.angle_to(end) * surface.radius
+	if direct > 25.0 or (at.angle_to(via) + via.angle_to(end)) * surface.radius <= direct + 0.25:
+		return
+	if crossing.ramps.has(via) or crossing.ramps.has(end) or crossing.on_deck(at) or crossing.on_deck(end):
+		return
+	var walls := _walls_at(hub_cell)
+	if not walls.obstacles.is_empty() and _dry_street(at, end, walls):
+		rec["goal"] = end
+		(rec["path"] as Array).clear()
+
+
+## The two streets beside Bellford's yard run between blocks whose centres
+## can all be closed to the hex search. Only replace a big detour on the
+## yard end of the route. Keep both deck waypoints and the far bank intact.
+func _yard_street(u: Dictionary) -> void:
+	var bot: SphereBot = u["bot"]
+	var tail: Array = bot.path if bot else u["rec"]["path"]
+	if not _site_obs.has("site0"):
+		return
+	if tail.size() < 2:
+		if bot == null and tail.size() == 1 and u["mode"] in ["to_bale", "to_depot"]:
+			_short_haul(u["rec"])
+		return
+	var at := unit_dir(u)
+	var yard := grid.centers[hub_cell]
+	var returning := yard.angle_to(tail.back()) * surface.radius < CityLayout.PITCH
+	if returning == (yard.angle_to(at) * surface.radius < CityLayout.PITCH):
+		return  # only one endpoint should be beside the yard
+	var path: Array[Vector3] = [at, bot.goal if bot else u["rec"]["goal"]]
+	path.append_array(tail)
+	if returning:
+		path.reverse()
+	var length := 0.0
+	var n := 0
+	while n + 1 < path.size():
+		length += path[n].angle_to(path[n + 1]) * surface.radius
+		n += 1
+		if crossing.ramps.has(path[n]):
+			break
+	var a := path[0]
+	var b := path[n]
+	if length < 1.5 * a.angle_to(b) * surface.radius + GlobeSpec.HEX_M:
+		return
+	var geo := BellfordRiver.frame(yard, surface.radius)
+	var end := BellfordRiver.to_site(geo, b)
+	if absf(end.x) < CityLayout.PITCH * 2.0 or absf(end.x) < absf(end.y):
+		return
+	# A distant crew has no local avoidance list. Keep the same wall and
+	# shoreline checks for both bodies and records, even when Lumi leaves.
+	var walls := _walls_at(hub_cell)
+	if walls.obstacles.is_empty():
+		return
+	var lane := CityLayout.PITCH * 0.5 if end.y >= 0.0 else -CityLayout.PITCH * 0.5
+	var edge := VerdanceSite.START_EXTENT + CityLayout.PITCH
+	var turn := BellfordRiver.to_dir(geo, Vector2(clampf(end.x, -edge, edge), lane))
+	if not _dry_street(turn, b, walls):
+		return
+	for x: float in [0.0, BellfordRiver.to_site(geo, a).x, signf(end.x) * CityLayout.PITCH * 0.5]:
+		var entry := BellfordRiver.to_dir(geo, Vector2(x, lane))
+		if not _dry_street(a, entry, walls) or not _dry_street(entry, turn, walls):
+			continue
+		if (a.angle_to(entry) + entry.angle_to(turn) + turn.angle_to(b)) * surface.radius >= length - GlobeSpec.HEX_M:
+			continue
+		var via: Array[Vector3] = [a, entry, turn]
+		via.append_array(path.slice(n))
+		if returning:
+			via.reverse()
+		via.pop_front()
+		if bot:
+			bot.go_via(via)
+		else:
+			u["rec"]["goal"] = via.pop_front()
+			u["rec"]["path"] = via
+		return
+
+
 ## Distance in metres from point `p` to the great-circle arc a-b (all unit directions).
 func arc_dist_m(a: Vector3, b: Vector3, p: Vector3) -> float:
-	# Chords are the arcs to well under a centimetre over a few hundred metres on a 1.8 km planet.
-	var ab: Vector3 = (b - a) * surface.radius
-	var ap: Vector3 = (p - a) * surface.radius
-	var l2: float = ab.length_squared()
-	var t: float = clampf(ap.dot(ab) / l2, 0.0, 1.0) if l2 > 1e-6 else 0.0
-	return (ap - ab * t).length()
+	# The chord between two street corners 144 m apart runs 1.4 m below
+	# Verdance's surface. A small post directly on the road could look clear.
+	var normal := a.cross(b).normalized()
+	if a.cross(p).dot(normal) <= 0.0 or p.cross(b).dot(normal) <= 0.0:
+		return minf(a.angle_to(p), b.angle_to(p)) * surface.radius
+	return asin(minf(1.0, absf(p.dot(normal)))) * surface.radius
 
 
 # --- [orbC] Stations, outposts and water on the globe (ORBIT_PARITY) -------------------------
@@ -386,15 +567,46 @@ static func conveyor_drop_spots(bot: Variant, n: int) -> Array[Vector3]:
 	return out
 
 
+## The world keeps the first bin. Later towns have a separate local pad.
+func _yard_scale(hub: int) -> Depot:
+	if not world:
+		return null
+	if hub == hub_cell:
+		return world.get("depot") as Depot
+	var yard := FarYard.of(world)
+	return yard.depot(hubs.find(hub)) if yard else null
+
+
+func _local_posts(hub: int) -> Outposts:
+	var posts := world.get("outposts") as Outposts if world else null
+	if posts and posts.hub_index == (0 if hub == hub_cell else hubs.find(hub)):
+		return posts
+	return null
+
+
+func _nearest_scale(hub: int, here: Vector3) -> Depot:
+	var best := _yard_scale(hub)
+	var posts := _local_posts(hub)
+	if not posts:
+		return best
+	var pad := surface.up_at(best.global_position) if best else drop_dir(hub)
+	var distance := minf(here.angle_to(pad), HAUL_REACH_M / surface.radius)
+	for post: Outpost in posts.items:
+		if not post.working():
+			continue
+		var station := surface.up_at(post.scale_depot.global_position)
+		var angle := here.angle_to(station)
+		if angle < distance and can_haul(hub, grid.cell_at(station)):
+			best = post.scale_depot
+			distance = angle
+	return best
+
+
 func _haul_target(u: Dictionary) -> Vector3:
-	u["drop"] = ""
-	var d: Vector3 = drop_dir(int(u["hub"]))  # [v6crew] its own hub's drop point
-	var here: Vector3 = surface.ground(unit_dir(u))
-	if world != null and world.get("outposts") is Outposts:
-		var dp: Depot = Outposts.nearest_depot(world, here)
-		# [v6crew] only a scale in reach: the start Depot is no use to a crew at another hub
-		if dp != null and surface.up_at(dp.global_position).angle_to(unit_dir(u)) * surface.radius < HAUL_REACH_M:
-			d = surface.up_at(dp.global_position)
+	var hub := int(u["hub"])
+	var depot := _nearest_scale(hub, unit_dir(u))
+	var d := surface.up_at(depot.global_position) if depot else drop_dir(hub)
+	u["drop"] = "outpost" if depot and depot.get_parent() is Outpost else ""
 	if u["bot"] != null:
 		var to: Vector3 = Stations.haul_drop(u["bot"], surface.ground(d))
 		if to.distance_to(surface.ground(d)) > 0.5:
@@ -447,6 +659,21 @@ const HAUL_CLEAR_M: float = 0.95
 ## A drop spot keeps more room: a hauler parks there, turns and drives off again.
 const DROP_CLEAR_M: float = 1.8
 const DROP_RING_M: float = 3.4
+const OUTER_DROP_RING_M := DROP_RING_M + 1.8
+
+
+## A hub frame can go to sleep or its scale can be rebuilt during the drive.
+## Only a working station at the actual unloading spot can take this load.
+func _outpost_at_drop(u: Dictionary) -> Depot:
+	var posts := _local_posts(int(u["hub"]))
+	if posts:
+		var here := unit_dir(u)
+		for post: Outpost in posts.items:
+			if post.working():
+				var pad := surface.up_at(post.scale_depot.global_position)
+				if here.angle_to(pad) * surface.radius <= OUTER_DROP_RING_M + ARRIVE_M:
+					return post.scale_depot
+	return null
 
 
 func _drop_spot_at(u: Dictionary, dp: Vector3) -> Vector3:
@@ -468,7 +695,7 @@ func _drop_spot_at(u: Dictionary, dp: Vector3) -> Vector3:
 		return first
 	# A prop (a bin, the hopper) stands on this slot: the nearest clear spot round the ring, then
 	# a ring further out. (Sliding in toward the Depot left it pressed against the prop.)
-	for ring_m: float in [DROP_RING_M, DROP_RING_M + 1.8]:
+	for ring_m: float in [DROP_RING_M, OUTER_DROP_RING_M]:
 		for i: int in range(1, 13):
 			var a: float = slot + float((i + 1) / 2) * (TAU / 12.0) * (1.0 if i % 2 == 1 else -1.0)
 			var at: Vector3 = SphereMath.advance(dp, base.rotated(dp, a), ring_m / surface.radius)[0]
@@ -489,6 +716,8 @@ func _append_goal(u: Dictionary, d: Vector3) -> void:
 			all.append_array(b.path)
 			all.append(d)
 			b.go_via(pull_path(b.dir, all, u.get("path_cells", {}), str(u["role"])))
+			if u["role"] == "haul" and int(u["hub"]) != hub_cell and PlanetCfg.uses_towns(planet_id):
+				_haul_street(b, d)
 		else:
 			b.goal = d
 	else:
@@ -497,6 +726,8 @@ func _append_goal(u: Dictionary, d: Vector3) -> void:
 			(r["path"] as Array).append(d)
 		else:
 			r["goal"] = d
+	if crossing != null and u["role"] == "haul" and int(u["hub"]) == hub_cell:
+		_yard_street(u)
 
 
 func _stop(u: Dictionary) -> void:
@@ -511,7 +742,11 @@ func _stop(u: Dictionary) -> void:
 
 ## Direct order (Command view): drop the current job and work `cell` next.
 func order(u: Dictionary, cell: int) -> void:
+	var hub := int(u["hub"])
+	if u["role"] == "clean" and _local_cell(hub, cell, region_m(), _survey_for(hub)) and not haul_land(hub, cell).has(cell):
+		return  # land_cell can redirect a floating bale to shore, never a cleaner's work
 	_drop_job(u)
+	_first_jobs.erase(u.slot)
 	_claimed[cell] = u["name"]
 	u["job"] = cell
 	_route_to(u, cell, "go")
@@ -544,14 +779,16 @@ func drop_dir(hub: int) -> Vector3:
 
 ## A newly built robot says hello: it rolls out of the Bot Bay, looks left and right, then starts
 ## on the nearest dirty hex by itself (no Command view needed).
-func greet(u: Dictionary) -> void:
+func greet(u: Dictionary, exit_dir: Vector3 = Vector3.ZERO) -> void:
 	_drop_job(u)
+	_first_jobs[u.slot] = true
 	u["mode"] = "hello"
 	u["work_t"] = 0.0
 	u["idle"] = ""
 	if u["bot"] != null:
 		var b: SphereBot = u["bot"]
-		var out: Vector3 = SphereMath.tangent_dir(b.dir - grid.centers[int(u["hub"])], b.dir, b.heading)
+		var away := exit_dir if exit_dir != Vector3.ZERO else b.dir - grid.centers[int(u["hub"])]
+		var out := SphereMath.tangent_dir(away, b.dir, b.heading)
 		var to: Vector3 = _free_spot(SphereMath.advance(b.dir, out, HELLO_ROLL_M / surface.radius)[0])
 		b.heading = SphereMath.tangent_dir(to - b.dir, b.dir, b.heading)
 		b.go_to_point(surface.ground(to))
@@ -587,7 +824,7 @@ func zone_for(role: String, hub: int) -> Dictionary:
 		var z: Dictionary = {}
 		var lim: float = region_m() + 60.0
 		for c: Variant in all:
-			if hubs.size() <= 1 or grid.distance_m(int(c), hub) < lim:
+			if hubs.size() <= 1 or grid.distance_m(int(c), hub) < lim or (crossing != null and hub == hub_cell and crossing.includes(int(c))):
 				z[int(c)] = true
 		_zone_hub[key] = z
 	return _zone_hub[key]
@@ -622,14 +859,96 @@ func hub_robots(hub: int) -> Array[Dictionary]:
 	return out
 
 
-## Bales lying in a hub's region with nobody coming for them.
-func bales_waiting(hub: int) -> int:
+## Bales this base can actually collect. The repaired bridge extends Bellford's
+## usual reach. A nearby island may still need a different base. Only the
+## hiring advice stops at its threshold. The Bay displays the full count.
+func bales_waiting(hub: int, enough: int = 0) -> int:
 	var n: int = 0
-	var lim: float = region_m() + 60.0
 	for b: Dictionary in bales:
-		if hubs.size() <= 1 or grid.distance_m(int(b["cell"]), hub) < lim:
+		if str(b.get("claimed", "")) != "":
+			continue  # A Haul Bug is already on its way.
+		if can_pick_up_bale(hub, int(b["cell"])):
+			# Lumi or a scale can take the last bale between visual syncs.
+			# The Fabricator checks this count before paying for a driver.
+			if bale_view and not bale_view.still_owned(int(b.get("id", -1))):
+				continue
 			n += 1
+			if n == enough:
+				break
 	return n
+
+
+## Before the first Haul Bug, Lumi's bales are still loose. Only count
+## these for opening advice. Orders and dispatch use the crew ledger.
+func first_driver_waiting(hub: int, enough: int = 0) -> int:
+	var waiting := bales_waiting(hub, enough)
+	if (enough > 0 and waiting >= enough) or planet_id != "verdance" or hub != hub_cell \
+			or not bale_view or count("haulbug") > 0:
+		return waiting
+	return waiting + bale_view.loose_at_home(maxi(0, enough - waiting))
+
+
+func claims_pending() -> bool:
+	return not _first_jobs.is_empty()
+
+
+## The Fabricator supplies only the sites it can ship to. A Multibot
+## joins a crew without a driver as its first hauler. Elsewhere it can
+## clean and take waiting bales between jobs.
+func can_employ(sites: Array, type_id: String) -> bool:
+	var role := SphereRobotKinds.role_of(type_id)
+	var multi := type_id == "multibot"
+	for site: Dictionary in sites:
+		var hub := int(site.cell)
+		var job := role
+		if multi:
+			for u: Dictionary in units:
+				if u.hub != hub:
+					continue
+				if u.role == "haul":
+					job = role
+					break
+				job = "haul"
+		if can_employ_at(hub, job, multi, true):
+			return true
+	return false
+
+
+## Check an open job without disturbing the crew's reservations. A driver
+## can meet a cleaner finishing its last load, even before the bale drops.
+## For a paid delivery, even a single bale makes a better destination
+## than a smaller crew with nothing left. A new purchase needs more work.
+func can_employ_at(hub: int, job: String, multi: bool = false, hiring: bool = false) -> bool:
+	if job != "haul" and not multi:
+		return _free_target(hub, hub, region_m(), job) >= 0
+	var sources := {}
+	var producing := false
+	var drivers := 0
+	var idle := 0
+	for u: Dictionary in units:
+		if u.hub != hub:
+			continue
+		if u.role == "haul":
+			drivers += 1
+			if u.mode == "idle" and u.bale < 0 and u.carry.is_empty():
+				idle += 1
+		elif u.role in ["clean", "skim"]:
+			if u.hopper > 0.0 or (u.job >= 0 and wants(u.role, u.job)):
+				producing = true
+			sources[u.role] = true
+	# A waiting driver can take the last bale. Do not pay for another
+	# simply because a cleaner still has its final block or partial load.
+	var covered := idle if hiring else 0
+	if bales_waiting(hub, covered + 1) > covered:
+		return true
+	if job != "haul":
+		return _free_target(hub, hub, region_m(), job) >= 0
+	if producing and (not hiring or drivers == 0):
+		return true
+	for role: String in sources:
+		if _free_target(hub, hub, region_m(), role) >= 0:
+			return true
+	return false
 
 
 ## Moves a robot to another hub at once (the rocket carried it): it stands by that hub's drop
@@ -645,6 +964,7 @@ func transfer(u: Dictionary, hub: int) -> void:
 	_assign_dirty = true  # [v8bot]
 	var rec: Dictionary = u["rec"]
 	rec["dir"] = at
+	rec["heading"] = SphereMath.any_perpendicular(at)
 	rec["cell"] = grid.cell_at(at)
 	rec["goal"] = Vector3.ZERO
 	rec["path"] = []
@@ -674,6 +994,34 @@ func transfer_some(from_hub: int, to_hub: int, n: int, type_id: String = "") -> 
 func claim_dirty(from: int, hub: int, p_rings: int = -1, role: String = "clean", who: String = "", use_zone: bool = true) -> int:
 	var zone: Dictionary = zone_for(role, hub)  # [v6crew] the zone cells of this robot's own hub
 	var lim: float = ((p_rings if p_rings >= 0 else rings) + 0.5) * 17.35
+	var bellford := crossing != null and hub == hub_cell and role == "clean"
+	# No available painted work means nothing to prioritize or avoid.
+	# Leave the saved brush intact for the moment a painted job reopens.
+	if not bellford and role == "clean" and not zone.is_empty() and not _open_paint(zone):
+		zone = {}
+	if bellford and planet_id == "verdance" and lim == region_m() and Bellford.bridge_fixed() \
+			and (_t >= _home_retry or not zone.is_empty()) and HubPlan.next_site(planet_id) < 0:
+		# A saved brush stroke outlives its last pickup. Called cleaners
+		# get first choice of live orders. Others leave those cells free.
+		if not zone.is_empty():
+			if not _open_paint(zone):
+				zone = {}
+			elif use_zone:
+				var painted := _claim_in(from, hub, lim, role, who, zone)
+				if painted >= 0:
+					return painted
+				zone = {}
+		if _t >= _home_retry:
+			var block := _home_target(from, lim, who, zone)
+			if block >= 0:
+				return block
+	if bellford and zone.is_empty():
+		var bank := crossing.preferred()
+		if not bank.is_empty():
+			var start := crossing.search_from(from, bank, cells.state[from] == 5)
+			var pick := _claim_in(start, hub, lim, role, who, bank, {}, true)
+			if pick >= 0:
+				return pick
 	if not use_zone and not zone.is_empty():
 		var oc: int = _claim_in(from, hub, lim, role, who, {}, zone)
 		return oc if oc >= 0 else _claim_in(from, hub, lim, role, who, {})
@@ -685,28 +1033,183 @@ func claim_dirty(from: int, hub: int, p_rings: int = -1, role: String = "clean",
 	return _claim_in(from, hub, lim, role, who, zone)
 
 
-func _claim_in(from: int, hub: int, lim: float, role: String, who: String, zone: Dictionary, avoid: Dictionary = {}) -> int:
-	if zone.is_empty() and grid.distance_m(from, hub) >= lim:
+## Skip a search for a finished or fully claimed order.
+func _open_paint(zone: Dictionary) -> bool:
+	for c: int in zone:
+		if cells.is_dirty(c) and not _claimed.has(c) and float(_skip.get(c, -1.0)) < _t:
+			return true
+	return false
+
+
+## This is a priority within the existing road network. Preserve the
+## ordinary Bellford search for paid work outside the survey afterwards.
+func _home_target(from: int, lim: float, who: String, avoid: Dictionary) -> int:
+	if _home_blocks.is_empty():
+		for c: int in grid.cells_around(hub_cell, SiteManager.REGION_RINGS):
+			if not cells.has_flag(c, SphereCells.F_HUB) and _local_cell(hub_cell, c, lim, {}):
+				_home_blocks[c] = true
+	if not _home_blocks.is_empty():
+		var start := from if _home_blocks.has(from) else hub_cell
+		var pick := _claim_in(start, hub_cell, lim, "clean", who, _home_blocks, avoid)
+		if pick >= 0:
+			return pick
+	# Only a full search can speak for the whole crew. An uncalled
+	# cleaner may have skipped a painted block that is still available.
+	if avoid.is_empty():
+		_home_retry = _t + 10.0
+	return -1
+
+
+## Match OrbitCrews._land_rings after a landmark wakes. A distance disc
+## misses the corners of the survey and can include uncounted streets.
+## Keep the ordinary range too. Bellford uses its own two-bank routes.
+func _survey_for(hub: int) -> Dictionary:
+	if hub == hub_cell or planet_id != "verdance" or rings >= SiteManager.REGION_RINGS:
+		return {}
+	if not _surveys.has(hub):
+		var site := hubs.find(hub)
+		if site <= 0 or not HubPlan.woken(site):
+			return {}
+		var survey := {}
+		for c: int in grid.cells_around(hub, SiteManager.REGION_RINGS):
+			survey[c] = true
+		_surveys[hub] = survey
+		# A crew may have exhausted the smaller search just before waking.
+		_empty_work.erase(hub)
+		_islands.erase(hub)
+	return _surveys[hub]
+
+
+func _local_cell(hub: int, c: int, lim: float, survey: Dictionary) -> bool:
+	return grid.distance_m(c, hub) < lim or survey.has(c) or (crossing != null and hub == hub_cell and crossing.includes(c))
+
+
+## A new target or a released claim wakes the right yard immediately. A
+## cleaner still working its hex cannot offer that hex to another robot.
+func _work_changed(c: int) -> void:
+	if _empty_work.is_empty() or _claimed.has(c):
+		return
+	var role := "clean" if cells.is_dirty(c) else ("skim" if water_dirty(c) else "")
+	if role == "":
+		return
+	for hub: int in _empty_work:
+		var yard: Dictionary = _empty_work[hub]
+		# The island check also covers the outer ring beyond the search
+		# disc. A streaming flag on a different base cannot invalidate it.
+		if role == "clean" and yard.has("clear_land") and (yard["clear_land"] as PackedInt32Array).has(c):
+			yard.erase("clear_land")
+		var survey: Dictionary = _surveys.get(hub, {}) if role == "clean" else {}
+		if yard.has(role) and _local_cell(hub, c, float(yard["radius"]), survey):
+			yard.erase(role)
+
+
+func _rest_search(hub: int, role: String, lim: float) -> void:
+	# Stagger fallback checks for bulk terrain changes across far ticks.
+	# A temporarily unreachable target must get its usual retry first.
+	var until := _t + 2.0 + float(maxi(0, hubs.find(hub))) * far_every
+	for c: int in _skip:
+		if float(_skip[c]) >= _t:
+			until = minf(until, float(_skip[c]))
+	if not _empty_work.has(hub) or float(_empty_work[hub]["radius"]) != lim:
+		_empty_work[hub] = {"radius": lim}
+	if role == "clean":
+		_empty_work[hub].erase("clear_land")
+	_empty_work[hub][role] = until
+
+
+## At the usual retry, recheck the cells reached by the last complete
+## flood. Empty streets need no new distance or neighbour checks. Even
+## one possible job restores the normal nearest-first route and claims.
+func _still_empty(yard: Dictionary, role: String, start: int) -> bool:
+	var area: PackedInt32Array = yard[role + "_cells"]
+	if not area.has(start):
+		return false
+	for c: int in area:
+		if wants(role, c):
+			return false
+	return true
+
+
+func _claim_in(from: int, hub: int, lim: float, role: String, who: String, zone: Dictionary, avoid: Dictionary = {}, bank_goal: bool = false) -> int:
+	var target := _free_target(from, hub, lim, role, zone, avoid, bank_goal)
+	if target >= 0:
+		_claimed[target] = who
+	return target
+
+
+## Hiring probes and real workers share the route and empty-search caches.
+## Only the worker actually claims the result.
+func _free_target(from: int, hub: int, lim: float, role: String, zone: Dictionary = {}, avoid: Dictionary = {}, bank_goal: bool = false) -> int:
+	var home := crossing != null and hub == hub_cell and role != "skim"
+	var closed := home and not Bellford.bridge_fixed()
+	var survey := _survey_for(hub) if role == "clean" and lim == region_m() else {}
+	# Only a full, unrestricted sweep can answer for another robot.
+	# A broken bridge limits the search to the west bank.
+	var share := role in ["clean", "skim"] and zone.is_empty() and avoid.is_empty() and not bank_goal \
+		and not closed and lim == region_m() and (hub == hub_cell or hubs.has(hub))
+	var repeatable := share and not home
+	if share and _empty_work.has(hub):
+		var yard: Dictionary = _empty_work[hub]
+		if float(yard["radius"]) == lim and yard.has(role):
+			if float(yard[role]) > _t:
+				return -1
+			if repeatable and yard.has(role + "_cells") and _still_empty(yard, role, from):
+				_rest_search(hub, role, lim)
+				return -1
+	var roads: Dictionary = {}
+	var saw_water := false
+	if zone.is_empty() and grid.distance_m(from, hub) >= lim and not survey.has(from) and not (home and crossing.includes(from)):
 		from = hub  # outside its region (just built, or ordered away): search from the hub
+	var area := PackedInt32Array()
 	var seen: Dictionary = {from: true}
 	var front := PackedInt32Array([from])
 	var steps: int = 0
+	var depth := 0
+	var best := -1
+	var cost := INF
 	while not front.is_empty() and steps < 4000:
+		if repeatable:
+			# The seen set also contains the unsearched ring outside the yard.
+			area.append_array(front)
 		var nxt := PackedInt32Array()
 		for c: int in front:
 			steps += 1
+			if (closed and crossing.east.has(c)) or (bank_goal and cells.state[c] == 5):
+				continue
+			# A nearest-first search can look through water. Once it reaches a
+			# shore, limit ground pickups to land linked to the base's scale.
+			# Otherwise a group of islands can keep winning every route retry.
+			if role == "clean" and cells.state[c] == 5:
+				saw_water = true
 			if (zone.is_empty() or zone.has(c)) and not avoid.has(c) and not _claimed.has(c) and float(_skip.get(c, -1.0)) < _t and wants(role, c):
-				_claimed[c] = who
-				return c
+				if saw_water and not roads.has(c):
+					roads = haul_land(hub, c)
+				if roads.is_empty() or roads.has(c) or not _local_cell(hub, c, lim, survey):
+					if not bank_goal:
+						return c
+					# An unfinished block Lumi left nearby can take seconds
+					# instead of a full sweep. Look at most two rings farther.
+					if not cells.has_flag(c, SphereCells.F_HUB):
+						var score := float(depth) + 3.0 * junk_left(c)
+						if score < cost or (score == cost and blocked.has(best) and not blocked.has(c)):
+							best = c
+							cost = score
 			for k: int in grid.nbr_count[c]:
 				var j: int = grid.nbr[c * SphereGrid.MAX_N + k]
 				if seen.has(j):
 					continue
 				seen[j] = true
-				if grid.distance_m(j, hub) < lim or zone.has(j):
+				if grid.distance_m(j, hub) < lim or survey.has(j) or zone.has(j) or (home and crossing.includes(j)):
 					nxt.append(j)
 		front = nxt
-	return -1
+		depth += 1
+		if depth >= cost:
+			break
+	if best < 0 and share and front.is_empty():
+		_rest_search(hub, role, lim)
+		if repeatable:
+			_empty_work[hub][role + "_cells"] = area
+	return best
 
 
 ## Is `c` work for `role`? (lake junk for skimmers is a SphereField feature still to come)
@@ -735,6 +1238,33 @@ func route(from: int, to: int, role: String = "clean") -> PackedInt32Array:
 	if role != "skim":  # [v14qa] a bale lying on a lake hex, or a robot that stepped onto one: route from / to the nearest shore
 		from = land_cell(from)
 		to = land_cell(to)
+		if crossing != null and crossing.crosses(from, to):
+			if not Bellford.bridge_fixed():
+				return PackedInt32Array()
+			var eastward := crossing.east.has(to)
+			var approach := _land_route(from, crossing.west_end if eastward else crossing.east_end, role)
+			var exit := _land_route(crossing.east_end if eastward else crossing.west_end, to, role)
+			if approach.is_empty() or exit.is_empty():
+				return PackedInt32Array()
+			approach.append_array(exit)
+			return approach
+	return _land_route(from, to, role)
+
+
+## A local job is usually only a few streets away. Try the same A* for a
+## short distance before flooding an entire yard to check connectivity.
+const LOCAL_ROUTE_M: float = 125.0
+const LOCAL_EXPANSIONS: int = 32
+
+
+func _strict_path(from: int, to: int, pass_fn: Callable, budget: int) -> PackedInt32Array:
+	var rt := Hitch.t()
+	var path := SpherePath.astar_grid(grid, from, to, pass_fn, budget)
+	Hitch.mark("crew route", rt)
+	return path
+
+
+func _land_route(from: int, to: int, role: String) -> PackedInt32Array:
 	if from == to:
 		return PackedInt32Array([to])
 	var pass_fn: Callable = func(c: int) -> bool: return cells.state[c] != 5 and not blocked.has(c)
@@ -748,13 +1278,18 @@ func route(from: int, to: int, role: String = "clean") -> PackedInt32Array:
 	var key: int = from * grid.cell_count() + to
 	if _loose_to.size() > 400:
 		_loose_to.clear()
-	if float(_loose_to.get(key, -1.0)) < _t and (role == "skim" or _strict_way(from, to)):
-		var rt: int = Hitch.t()
-		var strict: PackedInt32Array = SpherePath.astar_grid(grid, from, to, pass_fn, 6000)
-		Hitch.mark("crew route", rt)
-		if not strict.is_empty():
-			return strict
-		_loose_to[key] = _t + LOOSE_S
+	if float(_loose_to.get(key, -1.0)) < _t:
+		if role != "skim" and not _pocket.has(from) and not _pocket.has(to) and grid.distance_m(from, to) < LOCAL_ROUTE_M:
+			var local := _strict_path(from, to, pass_fn, LOCAL_EXPANSIONS)
+			if not local.is_empty():
+				return local
+		# A short search can run out of budget in front of a wall. Only a
+		# full search may mark the route as needing a looser path.
+		if role == "skim" or _strict_way(from, to):
+			var strict := _strict_path(from, to, pass_fn, 6000)
+			if not strict.is_empty():
+				return strict
+			_loose_to[key] = _t + LOOSE_S
 	var loose_fn: Callable = func(c: int) -> bool: return cells.state[c] != 5
 	if role == "skim":
 		loose_fn = func(_c: int) -> bool: return true
@@ -869,8 +1404,13 @@ func work_cell(c: int, left: float) -> void:
 		cell_cleaned.emit(c)
 
 
+func is_claimed(c: int) -> bool:
+	return _claimed.has(c)
+
+
 func release(c: int) -> void:
-	_claimed.erase(c)
+	if _claimed.erase(c):
+		_work_changed(c)
 
 
 # --- Command zones ----------------------------------------------------------------------------
@@ -880,6 +1420,7 @@ func release(c: int) -> void:
 ## The solid shapes of a site (or any building group) under `key`: routes and claims avoid the
 ## cells under them, near robots steer round them. Pass [] to clear.
 func set_obstacles(key: Variant, circles: Array) -> void:
+	_yard_walls.clear()
 	if circles.is_empty():
 		_site_obs.erase(key)
 	else:
@@ -891,6 +1432,18 @@ func set_obstacles(key: Variant, circles: Array) -> void:
 	_pocket.clear()  # [g11] the buildings changed
 	_obs_t = INF  # refresh the swarm's list on the next tick
 	_evict = true
+
+
+## A far delivery must still respect the buildings around its pickup.
+## Build an index only for the yards that need one.
+func _walls_at(hub: int) -> SphereSwarm:
+	if not _yard_walls.has(hub):
+		var walls := SphereSwarm.new(surface)
+		for group: Array in _site_obs.values():
+			if grid.centers[hub].angle_to(group[0][0]) * surface.radius <= OBSTACLE_RANGE_M:
+				walls.obstacles.append_array(group)
+		_yard_walls[hub] = walls
+	return _yard_walls[hub]
 
 
 ## Near robots only meet the buildings of sites close to Lumi (avoidance is linear in obstacles).
@@ -927,12 +1480,17 @@ func _refresh_swarm_obstacles(delta: float) -> void:
 
 
 func set_zone_cell(role: String, cell: int, on: bool) -> void:
+	if (zones.get(role, {}) as Dictionary).has(cell) == on:
+		return  # A held brush can sample the same cell every frame.
 	_zone_hub.clear()  # [v6crew]
 	_assign_dirty = true  # [v8bot]
 	if not zones.has(role):
 		zones[role] = {}
 	if on:
 		(zones[role] as Dictionary)[cell] = true
+		if not _paint_added.has(role):
+			_paint_added[role] = {}
+		_paint_added[role][cell] = true
 	else:
 		(zones[role] as Dictionary).erase(cell)
 
@@ -941,19 +1499,26 @@ func clear_zone(role: String) -> void:
 	_zone_hub.clear()  # [v6crew]
 	_assign_dirty = true  # [v8bot]
 	zones.erase(role)
+	_paint_added.erase(role)
 
 
 ## [v8bot] How many robots of `role` a painted zone calls (0 = all of them).
-func zone_count(role: String) -> int:
-	return int(zone_n.get(role, 0))
+func zone_count(role: String, hub: int = -1) -> int:
+	var count := int(zone_n.get(role, 0))
+	return int(zone_n.get("%s|%d" % [role, hub], count)) if hub >= 0 else count
 
 
 ## [v8bot] Sets how many robots of `role` a zone calls; n <= 0 = all.
-func set_zone_count(role: String, n: int) -> void:
-	if n <= 0:
-		zone_n.erase(role)
+func set_zone_count(role: String, n: int, hub: int = -1) -> void:
+	var key := "%s|%d" % [role, hub] if hub >= 0 else role
+	var fallback := zone_count(role) if hub >= 0 else 0
+	n = maxi(n, 0)
+	if n == zone_count(role, hub):
+		return
+	if n == fallback:
+		zone_n.erase(key)
 	else:
-		zone_n[role] = n
+		zone_n[key] = n
 	_assign_dirty = true
 
 
@@ -997,7 +1562,7 @@ func zone_dist_m(u: Dictionary, z: Dictionary, routed: bool = true) -> float:
 		return bd
 	var p: PackedInt32Array = route(here, best, str(u["role"]))
 	if p.is_empty():
-		return bd + 100000.0  # no way there: last
+		return bd + NO_ZONE_ROUTE_M  # no way there: last
 	var m: float = 0.0
 	for i: int in range(1, p.size()):
 		m += grid.distance_m(p[i - 1], p[i])
@@ -1023,11 +1588,19 @@ func _assign_zones() -> void:
 		(groups[k] as Array).append(u)
 	for k: String in groups:
 		var r2: String = k.get_slice("|", 0)
-		var z: Dictionary = zone_for(r2, int(k.get_slice("|", 1)))
+		var hub := int(k.get_slice("|", 1))
+		var z: Dictionary = zone_for(r2, hub)
 		if z.is_empty():
 			continue
+		# A full erase and repaint can happen between two crew ticks.
+		# Redirect a returning worker only if a new cell is in its yard.
+		var repainted := false
+		for c: int in _paint_added.get(r2, {}):
+			if z.has(c):
+				repainted = true
+				break
 		var cand: Array = groups[k]
-		var n: int = zone_count(r2)
+		var n: int = zone_count(r2, hub)
 		if n > 0 and n < cand.size():
 			var scored: Array = []
 			for u2: Dictionary in cand:
@@ -1043,8 +1616,16 @@ func _assign_zones() -> void:
 				cand.append(head[i][1])
 		for u3: Dictionary in cand:
 			u3["called"] = true
-			if not bool(was.get(u3["name"], false)):
+			if repainted or not bool(was.get(u3["name"], false)):
 				_answer_call(u3, z)
+		# Lowering the count also releases the actual job held by a
+		# dismissed worker. Otherwise the card says "one" while the other
+		# two are still headed there and blocking its claims. An uncalled
+		# cleaner can help again only when no outside work is left.
+		for prior: Dictionary in groups[k]:
+			if not is_called(prior) and bool(was.get(prior["name"], false)) and z.has(int(prior["job"])):
+				_answer_call(prior, {})
+	_paint_added.clear()
 
 
 ## [v8bot] A robot just called to zone `z`: a job outside it is dropped (its hopper is kept), so it
@@ -1144,6 +1725,8 @@ func _focus_dist(d: Vector3) -> float:
 func _promote(u: Dictionary) -> void:
 	var rec: Dictionary = u["rec"]
 	var b := SphereBot.new()
+	if u["role"] != "skim":
+		b.crossing = crossing
 	b.name = "Bot_%s" % u["name"]
 	add_child(b)
 	b.setup(surface, rec["dir"], rec.get("heading", Vector3.ZERO))
@@ -1167,7 +1750,8 @@ func _promote(u: Dictionary) -> void:
 	u["bot"] = b
 	u.erase("spd0")
 	_near_n += 1
-	SphereBales.dress_cargo(b, (u["carry"] as Array).size())
+	SphereBales.dress_cargo(b, (u["carry"] as Array).size(), u.get("manual_info", {}))
+	_show_hopper(u)
 	u["stall_best"] = INF
 	u["stall_t"] = 0.0
 
@@ -1191,8 +1775,14 @@ static func dress(b: Node3D, type_id: String, tier: int) -> void:
 
 
 func _demote(u: Dictionary) -> void:
+	u.erase("brush_from")
 	var b: SphereBot = u["bot"]
 	var keep_cell: int = int((u["rec"] as Dictionary).get("cell", 0))
+	# The visible sweep slows for each pickup. Far work is by cell, so the
+	# temporary lane speed must never become the drive speed between jobs.
+	if u.has("spd0"):
+		b.speed = float(u["spd0"])
+		u.erase("spd0")
 	u["rec"] = SphereCrewSim.demote(b)
 	(u["rec"] as Dictionary)["cell"] = keep_cell
 	u["bot"] = null
@@ -1215,6 +1805,15 @@ func _update_centre(u: Dictionary) -> void:
 
 func _think(u: Dictionary, dt: float) -> void:
 	var b: SphereBot = u["bot"]
+	# Lumi can finish a robot's target while it drives there or sweeps.
+	# Keep its hopper and move on without reporting another completed hex.
+	var job: int = int(u["job"])
+	if job >= 0 and u["role"] in ["clean", "skim"] and not (cells.is_dirty(job) or water_dirty(job)):
+		_left.erase(job)
+		_drop_job(u)
+		u["rescan"] = 0.0
+		if b != null:
+			b.stop_m = 0.5
 	if b:
 		b.working = u["mode"] == "work"
 		if u.has("spd0") and u["mode"] != "work":  # [g11] off the lane: its own speed again
@@ -1232,6 +1831,8 @@ func _think(u: Dictionary, dt: float) -> void:
 		# building avoidance (it would keep a robot off a piece lying against a wall).
 		b.avoid_static = not b.working or b.distance_to_goal() > 2.5
 	match str(u["mode"]):
+		"passenger":
+			return  # Reserved for this flight. Still at the departure yard in the launch save.
 		"go", "to_bale", "to_depot", "to_baler", "to_refill":
 			if _has_goal(u):
 				# A cell is 17 m across: close to its centre counts (another robot may be parked
@@ -1245,7 +1846,7 @@ func _think(u: Dictionary, dt: float) -> void:
 						u["wp_t"] = 0.0
 					else:
 						u["wp_t"] = float(u.get("wp_t", 0.0)) + dt
-					if wd < _pass_m(b.goal) or float(u["wp_t"]) > 3.0:
+					if (crossing == null or not crossing.ramps.has(b.goal)) and (wd < _pass_m(b.goal) or float(u["wp_t"]) > 3.0):
 						b.goal = b.path.pop_front()  # waypoints are cell centres: pass near, a bot may sit on one
 						u["wp_best"] = INF
 						u["wp_t"] = 0.0
@@ -1278,11 +1879,18 @@ func _think(u: Dictionary, dt: float) -> void:
 
 
 func _find_job(u: Dictionary) -> bool:
+	_first_jobs.erase(u.slot)
 	var role: String = u["role"]
 	var here: int = unit_cell(u)
 	if role == "haul":
+		if u["type"] == "multibot" and float(u["hopper"]) > 0.0:
+			_drop_bale(u)  # a partial load from its previous job
 		return _find_haul(u, here)
-	if role == "clean" and float(u["hopper"]) >= _capacity(u):
+	# A saved Multibot may have changed jobs with cargo on board. Deliver that
+	# load once before resuming its assigned work, without claiming new bales.
+	if not (u["carry"] as Array).is_empty():
+		return _deliver_load(u)
+	if role in ["clean", "skim"] and float(u["hopper"]) >= _capacity(u):
 		_drop_bale(u)
 	if role == "water" and float(u.get("water", _tank(u))) < WATER_PER_CELL:
 		return _go_refill(u, here)
@@ -1291,9 +1899,15 @@ func _find_job(u: Dictionary) -> bool:
 		return false
 	var c: int = claim_dirty(here, int(u["hub"]), rings, role, str(u["name"]), is_called(u))  # [v8bot] only called robots take the zone first
 	if c < 0:
-		if role == "clean" and float(u["hopper"]) > 0.0:
+		if role in ["clean", "skim"] and float(u["hopper"]) > 0.0:
 			_drop_bale(u)  # nothing left: bale what it has so the haulers can take it
+		# Between cleaning jobs a Multibot can take a load to its own scale.
+		# Keep the assignment so a new sweep takes priority after delivery.
+		if role == "clean" and u["type"] == "multibot" and not bales.is_empty() and _find_haul(u, here):
+			return true
 		u["idle"] = {"clean": "zone clean", "plant": "nothing to plant", "water": "nothing to water", "skim": "no lake junk"}.get(role, "idle")
+		if role == "clean" and _island_junk(int(u["hub"])):
+			u["idle"] = "islands"
 		if zone_strict(role) and is_called(u) and not zone_for(role, int(u["hub"])).is_empty():
 			u["idle"] = "zone done"  # [v6crew] its painted zone is finished (work may wait outside it)
 		return false
@@ -1304,6 +1918,8 @@ func _find_job(u: Dictionary) -> bool:
 
 func _route_to(u: Dictionary, c: int, mode: String) -> bool:
 	var here: int = unit_cell(u)
+	if crossing != null and u["role"] != "skim" and crossing.on_deck(unit_dir(u)):
+		here = crossing.east_end if crossing.east.has(c) else crossing.west_end
 	var p: PackedInt32Array = route(here, c, str(u["role"]))
 	if p.is_empty():
 		if DevHooks.has("crew-debug"):  # [v5play]
@@ -1335,19 +1951,54 @@ func _arrive(u: Dictionary) -> void:
 		"to_bale":
 			var bi: int = _bale_index(int(u["bale"]))
 			if bi >= 0:
-				(u["carry"] as Array).append(float(bales[bi]["value"]))
-				if bale_view:
-					bale_view.take(int(bales[bi]["id"]))
+				var id := int(bales[bi]["id"])
+				var source: JunkCube = bale_view.cube_of(id) if bale_view else null
+				# In a crowded yard a bale can roll beyond the forks after
+				# dispatch, even between two updates of its street record.
+				if planet_id == "verdance" and bale_view and bale_view.still_owned(id):
+					var at: Vector3 = surface.up_at(source.global_position) if source else bales[bi].get("dir", Vector3.ZERO)
+					if at != Vector3.ZERO and unit_dir(u).angle_to(at) * surface.radius > ARRIVE_M:
+						bales[bi]["dir"] = at
+						bales[bi]["cell"] = grid.cell_at(at)
+						_drop_job(u)
+						u["rescan"] = 0.0
+						return
+				if bale_view == null or bale_view.take(id):
+					# Lumi's adopted bales already include the home bin's rate.
+					# Keep their bare prices in case a different scale takes them.
+					if bales[bi].has("raw"):
+						var raw: Dictionary = u.get("manual_raw", {})
+						var slot := str((u["carry"] as Array).size())
+						raw[slot] = bales[bi]["raw"]
+						u["manual_raw"] = raw
+						if bales[bi].has("info"):  # a conveyor can put it back into the world
+							var details: Dictionary = u.get("manual_info", {})
+							details[slot] = JunkCube.saved_info(bales[bi]["info"])
+							u["manual_info"] = details
+					(u["carry"] as Array).append(float(bales[bi]["value"]))
+					if u["bot"]:
+						SphereBales.collect(u["bot"], (u["carry"] as Array).size(), source, bales[bi].get("info", {}))
 				bales.remove_at(bi)
 			u["bale"] = -1
-			SphereBales.dress_cargo(u["bot"], (u["carry"] as Array).size())
 			u["mode"] = "idle"
 			u["rescan"] = 0.0
 		"to_depot":
-			u["log"]["hauled"] = float(u["log"]["hauled"]) + (u["carry"] as Array).size()
+			var outpost: bool = u.get("drop") == "outpost"
+			var depot := _outpost_at_drop(u) if outpost else _yard_scale(int(u["hub"]))
+			var arrived := not outpost or depot != null
+			if u.get("drop") != "conveyor" and not outpost:
+				var pad := surface.up_at(depot.global_position) if depot else drop_dir(int(u["hub"]))
+				arrived = unit_dir(u).angle_to(pad) * surface.radius <= OUTER_DROP_RING_M + ARRIVE_M
+			if not arrived:
+				u["mode"] = "idle"  # keep the cargo and choose a live scale next tick
+				u["rescan"] = 0.0
+				return
+			var cargo: Array = u["carry"]
+			var manual: Dictionary = u.get("manual_raw", {})
+			u["log"]["hauled"] = float(u["log"]["hauled"]) + cargo.size()
 			var spots: Array[Vector3] = []
 			if str(u.get("drop", "")) == "conveyor" and add_cube_fn.is_valid():
-				spots = conveyor_drop_spots(u["bot"], (u["carry"] as Array).size())
+				spots = conveyor_drop_spots(u["bot"], cargo.size())
 			# Real bales onto the conveyor's hopper; the belt carries them to the Depot.
 			# [v14qa] ON the hopper's pad (the belt takes only what lies there): they were dropped
 			# where the Haul Bug stopped, a step short of it, beside the Depot, where nothing picks
@@ -1355,19 +2006,35 @@ func _arrive(u: Dictionary) -> void:
 			# Side by side, as many as the pad has room for; the rest of the load is sold as at
 			# the Depot (see conveyor_drop_spots).
 			for k: int in spots.size():
-				var x: float = (u["carry"] as Array)[k]
-				var cube := JunkCube.create(BigNum.from_float(x), SphereBales.bale_info(10.0))
+				var x := float(manual.get(str(k), cargo[k]))
+				var saved: Dictionary = u.get("manual_info", {}).get(str(k), {})
+				var info := JunkCube.restored_info(saved) if not saved.is_empty() else SphereBales.bale_info(10.0)
+				var cube := JunkCube.create(BigNum.from_float(x), info)
+				cube.set_meta("crew_delivery", true)  # the scale shows the receipt when the belt actually delivers it
 				add_cube_fn.call(cube)
 				cube.global_position = spots[k]
 			var rest: float = 0.0
-			for k: int in range(spots.size(), (u["carry"] as Array).size()):
-				rest += float((u["carry"] as Array)[k])
-			cash(rest, int(u["hub"]))
-			(u["carry"] as Array).clear()
+			var weighed := 0.0
+			for k: int in range(spots.size(), cargo.size()):
+				if depot and (outpost or manual.has(str(k))):
+					weighed += float(manual.get(str(k), cargo[k]))
+				else:
+					rest += float(cargo[k])
+			if depot and rest + weighed > 0.0:
+				weighed *= depot.sell_factor()
+				depot.cashed += cargo.size() - spots.size()
+				if outpost:
+					GameState.inc_stat("outpost_bales", cargo.size())
+				if u["bot"] and u.get("drop") != "conveyor":
+					SphereBales.release_to_scale(u["bot"], depot)
+			cargo.clear()
+			u.erase("manual_raw")
+			u.erase("manual_info")
 			u["drop"] = ""
 			SphereBales.dress_cargo(u["bot"], 0)
 			u["mode"] = "idle"
 			u["rescan"] = 0.0
+			cash(rest, int(u["hub"]), u["bot"], weighed)
 		"to_baler":
 			var bl: Node = _baler()
 			if bl != null and float(u["hopper"]) > 0.0 and bl.call("can_accept", float(u["hopper"])):
@@ -1376,6 +2043,7 @@ func _arrive(u: Dictionary) -> void:
 				u["log"]["dumps"] = float(u["log"].get("dumps", 0.0)) + 1.0
 				GameState.inc_stat("robot_dumps")
 				u["hopper"] = 0.0
+				_show_hopper(u)
 			elif float(u["hopper"]) > 0.0:
 				_drop_bale(u)  # the baler filled up meanwhile
 			u["mode"] = "idle"
@@ -1415,12 +2083,13 @@ func _work(u: Dictionary, dt: float) -> void:
 	var take: float = minf(have, CrewRate.unit_rate(str(u["type"]), int(u["tier"])) * dt)
 	work_cell(c, (have - take) / upc)
 	u["hopper"] = float(u["hopper"]) + take
+	_show_hopper(u)
 	u["log"]["junk"] = float(u["log"]["junk"]) + take
-	if float(u["hopper"]) >= _capacity(u) and _hopper_full(u):
-		return
 	if not (cells.is_dirty(c) or water_dirty(c)):
 		_cell_done(u)
 		_finish_job(u)
+	if float(u["hopper"]) >= _capacity(u):
+		_hopper_full(u)
 
 
 ## A near robot on a hex with real pieces: it drives to the nearest piece, scoops it (the arm
@@ -1469,6 +2138,7 @@ func _work_pieces(u: Dictionary, c: int, dt: float) -> void:
 		return
 	u["acc"] = float(u["acc"]) - units
 	_touched[c] = true
+	var pickup := field.piece_pos[pid]
 	var was_dirty: bool = cells.is_dirty(c) or water_dirty(c)
 	if field.remove_piece(pid) and (field.hex_hub[c] == 1 or field.hex_water[c] == 1):
 		field.cleaned_count -= 1  # HexField counts every hex; the globe's load rule skips hub ground and lakes
@@ -1481,15 +2151,48 @@ func _work_pieces(u: Dictionary, c: int, dt: float) -> void:
 	cell_worked.emit(c)
 	u["pid"] = -1
 	u["hopper"] = float(u["hopper"]) + units
+	_show_hopper(u, pickup)
+	if planet_id == "verdance" and u["type"] == "scoopie":
+		_brush_lane(u, c, at, pickup, near)
 	u["log"]["junk"] = float(u["log"]["junk"]) + units
-	if float(u["hopper"]) >= _capacity(u) and _hopper_full(u):
-		return
 	if not (cells.is_dirty(c) or water_dirty(c)):
 		if was_dirty:
 			cell_cleaned.emit(c)
 		_cell_done(u)
 		b.stop_m = 0.5
 		_finish_job(u)
+	# The final pickup can also send this robot to a baler. Settle the
+	# completed hex before that trip replaces the job.
+	if float(u["hopper"]) >= _capacity(u):
+		_hopper_full(u)
+
+
+## Join two real pickups along the lane centre. A timeout, a reach round a
+## wall or an invisible body breaks the strip. This point only lives for
+## the current job, like the sweep direction, and never enters the save.
+func _brush_lane(u: Dictionary, c: int, at: Vector3, pickup: Vector3, near: bool) -> void:
+	var trail := CleanTrail.live
+	var b: SphereBot = u["bot"]
+	var prev: Vector3 = u.get("brush_from", Vector3.ZERO)
+	u.erase("brush_from")
+	if not near or not trail or not b.visual or not b.visual.is_visible_in_tree() or not trail.covers_pickup(field, at):
+		return
+	var cam := b.get_viewport().get_camera_3d()
+	if cam and not cam.is_position_in_frustum(at):
+		return
+	var xy := _hex_xy(c, at)
+	if absf(xy.x - _hex_xy(c, pickup).x) > 0.25 or grid.cell_at_from(at, c) != c:
+		return
+	u["brush_from"] = at
+	if prev == Vector3.ZERO or not trail.covers_pickup(field, prev) or lane_of(_hex_xy(c, prev).y) != lane_of(xy.y):
+		return
+	var gap := prev.distance_to(at)
+	if gap > 0.3 and gap <= 1.5 * LANE_M and _dry_street(surface.up_at(prev), surface.up_at(at)):
+		var radius := LANE_M * 0.45
+		CleanTrail.sweep(prev, at, radius)
+		var litter := world.get("litter") as SphereLitter if is_instance_valid(world) else null
+		if litter and litter.sfield == field:
+			litter.sweep_lane(prev, at, radius)
 
 
 ## Where to stand to scoop a piece at `p` (robot at `from`): the piece itself, or the first spot
@@ -1537,17 +2240,24 @@ const HAUL_STAND_M: float = 2.0
 
 
 func hauler_can_reach(d: Vector3) -> bool:
-	if swarm == null or not _inside_building(d, HAUL_CLEAR_M):
+	var walls := swarm
+	if not _site_obs.is_empty() and _focus_dist(d) > SphereBales.NEAR_M:
+		var hub := nearest_hub(d)
+		if hub >= 0:
+			walls = _walls_at(hub)
+	if walls == null or not _inside_building(d, HAUL_CLEAR_M, walls):
 		return true
 	for k: int in 8:
 		var side: Vector3 = SphereMath.any_perpendicular(d).rotated(d, float(k) / 8.0 * TAU)
-		if not _inside_building(SphereMath.advance(d, side, HAUL_STAND_M / surface.radius)[0], HAUL_CLEAR_M):
+		if not _inside_building(SphereMath.advance(d, side, HAUL_STAND_M / surface.radius)[0], HAUL_CLEAR_M, walls):
 			return true
 	return false
 
 
-func _inside_building(d: Vector3, margin: float = 0.35) -> bool:
-	for ob: Array in swarm.obstacles_near(d, margin + 0.05):
+func _inside_building(d: Vector3, margin: float = 0.35, walls: SphereSwarm = null) -> bool:
+	if walls == null:
+		walls = swarm
+	for ob: Array in walls.obstacles_near(d, margin + 0.05):
 		if d.angle_to(ob[0]) * surface.radius < float(ob[1]) + margin:
 			return true
 	return false
@@ -1651,6 +2361,7 @@ func _cell_done(u: Dictionary) -> void:
 
 
 func _finish_job(u: Dictionary) -> void:
+	u.erase("brush_from")
 	release(int(u["job"]))
 	u["job"] = -1
 	u["mode"] = "idle"
@@ -1658,6 +2369,7 @@ func _finish_job(u: Dictionary) -> void:
 
 
 func _drop_job(u: Dictionary) -> void:
+	u.erase("brush_from")
 	if int(u["job"]) >= 0:
 		release(int(u["job"]))
 	u["job"] = -1
@@ -1723,11 +2435,20 @@ func _capacity(u: Dictionary) -> float:
 	return c if c > 0.0 else 12.0
 
 
+## Only a near body has a visible hopper. Streaming and restoring a robot
+## set the level immediately. Only a fresh pickup supplies a place to lift from.
+func _show_hopper(u: Dictionary, source: Variant = null) -> void:
+	var b: SphereBot = u["bot"]
+	if b != null and b.visual is RobotVisual:
+		(b.visual as RobotVisual).set_hopper(float(u["hopper"]) / _capacity(u), source)
+
+
 func _drop_bale(u: Dictionary) -> void:
 	var units_in: float = float(u["hopper"])
 	if units_in <= 0.0:
 		return
 	u["hopper"] = 0.0
+	_show_hopper(u)
 	_bale_seq += 1
 	var value: float = CrewRate.units_value([{"type": u["type"], "tier": u["tier"]}], units_in)
 	# Dropped beside the robot (a little to its side, so a crew's bales don't stack in one spot).
@@ -1736,8 +2457,10 @@ func _drop_bale(u: Dictionary) -> void:
 	var at: Vector3 = SphereMath.advance(d, side, 0.9 / surface.radius)[0]
 	if swarm != null and _inside_building(at, HAUL_CLEAR_M):  # [v6crew] clear of a hauler's dodge zone
 		at = surface.up_at(_approach(surface.ground(at), surface.ground(d), HAUL_CLEAR_M))
-	if cells.state[grid.cell_at(at)] == 5:  # a Skimmer's bale goes on the nearest shore
-		at = _shore_of(grid.cell_at(at))
+	var drop: int = grid.cell_at(at)
+	var hub: int = int(u["hub"])
+	if cells.state[drop] == 5 or (u["role"] == "skim" and not can_haul(hub, drop)):
+		at = _shore_of(drop, hub)
 	bales.append({"id": _bale_seq, "cell": grid.cell_at(at), "dir": at, "value": value, "units": units_in, "claimed": "",
 		"info": SphereBales.bale_info(units_in)})
 	u["log"]["bales"] = float(u["log"]["bales"]) + 1.0
@@ -1788,36 +2511,152 @@ func _no_land_way(c: int) -> bool:
 ## searches of 6000 hexes that both failed: frames of 90-156 ms, 38 of them in 150 s on a
 ## 104-minute save, and 20 "[crew] no path" lines to five such bales.
 var _land: Dictionary = {}  # hub -> {cell: true}
+var _frontiers: Dictionary = {}  # hub -> pending road search, until the whole area is known
+var _islands: Dictionary = {}  # hub -> land cut off by water
 
 
-func haul_land(hub: int) -> Dictionary:
-	if _land.has(hub):
-		return _land[hub]
-	var start: int = land_cell(depot_of(hub))
-	var seen: Dictionary = {start: true}
-	var q: PackedInt32Array = PackedInt32Array([start])
+func _forget_roads(hub: int) -> void:
+	_land.erase(hub)
+	_frontiers.erase(hub)
+	_islands.erase(hub)
+
+
+func _check_bridge(hub: int) -> void:
+	if crossing != null and hub == hub_cell and _haul_bridge_open != Bellford.bridge_fixed():
+		_haul_bridge_open = Bellford.bridge_fixed()
+		_forget_roads(hub)
+
+
+## Once a cleaner runs out of jobs, check the whole area. A search along
+## roads never visits the small islands beyond Bellford's normal ring.
+func _island_junk(hub: int) -> bool:
+	var home := crossing != null and hub == hub_cell
+	_check_bridge(hub)
+	if not _islands.has(hub):
+		var yard: Dictionary = _empty_work.get(hub, {})
+		var resting := float(yard.get("clean", -1.0)) > _t
+		if resting and yard.has("clear_land"):
+			return false
+		var land := SphereWork.region(grid, cells, hub, SiteManager.REGION_RINGS if _surveys.has(hub) else rings)
+		if home:
+			land = crossing.region(land)
+		elif resting and not _land.has(hub) and SphereWork.units_left(cells, land) == 0.0:
+			# The whole region is clean. No need to survey a 900 m road
+			# network for an island hint until work changes or we rescan.
+			yard["clear_land"] = land
+			return false
+		_islands[hub] = filter_land(hub, land, false)
+	for c: int in _islands[hub]:
+		if cells.is_dirty(c):
+			return true
+	return false
+
+
+## Preserve the order of a saved work region. A cell outside the known
+## roads can still be reached by a long detour around the lake.
+func filter_land(hub: int, land: PackedInt32Array, connected: bool = true) -> PackedInt32Array:
+	var out := PackedInt32Array()
+	var roads := {}
+	for c: int in land:
+		if not roads.has(c):
+			roads = haul_land(hub, c)
+		if roads.has(c) == connected:
+			out.append(c)
+	return out
+
+
+## Continue the same breadth-first search per base. An ordinary pickup
+## needs just its own cell. An island, or a caller asking for the complete
+## map, still explores every possible land route. Never stop mid-junction.
+func haul_land(hub: int, target: int = -1) -> Dictionary:
+	_check_bridge(hub)
+	if not _land.has(hub):
+		var start := land_cell(depot_of(hub))
+		_land[hub] = {start: true}
+		_frontiers[hub] = {"queue": PackedInt32Array([start]), "head": 0}
+	var seen: Dictionary = _land[hub]
+	if seen.has(target) or not _frontiers.has(hub):
+		return seen
+	var pending: Dictionary = _frontiers[hub]
+	var q: PackedInt32Array = pending["queue"]
+	var home := crossing != null and hub == hub_cell
 	var lim: float = (maxf(region_m(), 600.0) + 300.0) / surface.radius
 	var o: Vector3 = grid.centers[hub]
-	var i: int = 0
-	while i < q.size():
+	var i: int = pending["head"]
+	while i < q.size() and not seen.has(target):
 		var c: int = q[i]
 		i += 1
+		if home and _haul_bridge_open and c == crossing.west_end and not seen.has(crossing.east_end):
+			seen[crossing.east_end] = true
+			q.append(crossing.east_end)
 		for k: int in grid.nbr_count[c]:
 			var nb: int = grid.nbr[c * SphereGrid.MAX_N + k]
 			if seen.has(nb) or cells.state[nb] == 5 or o.angle_to(grid.centers[nb]) > lim:
 				continue
+			if home and not _haul_bridge_open and crossing.east.has(nb):
+				continue
 			seen[nb] = true
 			q.append(nb)
-	_land[hub] = seen
+	if i == q.size():
+		_frontiers.erase(hub)
+	else:
+		pending["head"] = i
 	return seen
 
 
-## Where a Skimmer's bale goes: the nearest shore a Haul Bug can drive to (not an island).
-func _shore_of(c: int) -> Vector3:
+## A stalled pickup waits for a retry. Hiring and dispatch must see the
+## same available loads as a driver looking for its next job.
+func can_pick_up_bale(hub: int, cell: int) -> bool:
+	return float(_skip.get(cell, -1.0)) < _t and can_haul(hub, cell)
+
+
+## A bale in the measured bank neighbourhood belongs to Bellford's haulers too.
+func can_haul(hub: int, cell: int) -> bool:
+	var home := crossing != null and hub == hub_cell and crossing.includes(cell)
+	if not home and hubs.size() > 1 and grid.distance_m(cell, hub) > region_m() + 60.0 and not _survey_for(hub).has(cell):
+		return false
+	var land := land_cell(cell)
+	return haul_land(hub, land).has(land)
+
+
+## A skimmer needs a shore connected to its own scale. Two neighbouring
+## land cells on an island can pass _no_land_way and still strand a bale.
+func _shore_of(c: int, hub: int = -1) -> Vector3:
 	for k: int in grid.cells_around(c, SHORE_RINGS):
-		if not blocked.has(k) and not _no_land_way(k):
+		if not blocked.has(k) and not _no_land_way(k) and (hub < 0 or can_haul(hub, k)):
 			return grid.centers[k]
+	# Tidewell's open water can be wider than the local search. Reuse the
+	# scale's cached road network instead of flooding across the ocean.
+	if hub >= 0:
+		var best: int = -1
+		var nearest: float = INF
+		for k: int in haul_land(hub):
+			var dist: float = grid.centers[c].distance_squared_to(grid.centers[k])
+			if dist < nearest and not blocked.has(k) and not _no_land_way(k) and can_haul(hub, k):
+				nearest = dist
+				best = k
+		if best >= 0:
+			return grid.centers[best]
 	return grid.centers[c]
+
+
+## Lumi or a machine took this bale first. Release its driver on that
+## handoff rather than searching the entire queue every movement tick.
+func bale_taken(bale: Dictionary) -> void:
+	bales.erase(bale)
+	if str(bale.get("claimed", "")) == "":
+		return
+	for u: Dictionary in units:
+		if u["mode"] != "to_bale" or int(u["bale"]) != int(bale["id"]):
+			continue
+		# Finish a crossing to shore, but release a pickup that ended
+		# on the deck itself so the driver can turn back immediately.
+		if crossing != null and crossing.on_deck(unit_dir(u)) and (u["carry"] as Array).is_empty():
+			if not crossing.on_deck(bale.get("dir", Vector3.ZERO)):
+				return
+		_drop_job(u)
+		u["rescan"] = 0.0
+		return
 
 
 func _bale_index(id: int) -> int:
@@ -1838,12 +2677,28 @@ const SPREAD_COST_M: float = 25.0
 
 func _haul_score(u: Dictionary, here: int, bale: Dictionary, aboard: int, taken: Array[Vector3]) -> float:
 	var bc: int = int(bale["cell"])
-	var me: Vector3 = grid.centers[here]
+	# A visible driver can be a full street away from its cell centre.
+	# Far records still follow their cell-centre route.
+	var bot: SphereBot = u.get("bot")
+	var me: Vector3 = bot.dir if bot else grid.centers[here]
 	var bd: Vector3 = bale.get("dir", grid.centers[bc])
-	var s: float = me.angle_to(bd) * surface.radius
+	var hub := int(u["hub"])
+	var road: bool = crossing != null and hub == hub_cell
+	var s: float = crossing.distance_m(here, me, bc, bd) if road else me.angle_to(bd) * surface.radius
 	if aboard > 0:
-		var home: Vector3 = drop_dir(int(u["hub"]))
-		s = s + bd.angle_to(home) * surface.radius - me.angle_to(home) * surface.radius
+		var home: Vector3 = drop_dir(hub)
+		var in_reach := bot != null and s < ARRIVE_M
+		# Finish the east-bank pile before making the long crossing.
+		if road and s <= SPREAD_M and crossing.east.has(here) and crossing.east.has(bc):
+			s -= SPREAD_COST_M
+		if in_reach:
+			# No driving required. Take this before a zero-detour pickup
+			# farther along the road, still respecting the other drivers.
+			s -= ARRIVE_M
+		elif road:
+			s += crossing.distance_m(bc, bd, hub, home) - crossing.distance_m(here, me, hub, home)
+		else:
+			s = s + bd.angle_to(home) * surface.radius - me.angle_to(home) * surface.radius
 	for t: Vector3 in taken:
 		if t.angle_to(bd) * surface.radius < SPREAD_M:
 			s += SPREAD_COST_M
@@ -1851,47 +2706,189 @@ func _haul_score(u: Dictionary, here: int, bale: Dictionary, aboard: int, taken:
 	return s
 
 
+## Keep a second driver selling locally. With that cover, the lead can
+## cross halfway through the usual four trips for a big east-bank backlog.
+## Delivered count, crew order and queue order all survive Continue.
+const EAST_LOAD_INTERVAL := 4
+const EAST_BACKLOG_LOADS := 4
+enum EastTrip { LOCAL, FULL_PILE, OLDER_STREET }
+
+
+func _east_trip(u: Dictionary, here: int, cap: int) -> EastTrip:
+	if crossing == null or int(u["hub"]) != hub_cell or str(u["role"]) != "haul" or bales.size() <= cap:
+		return EastTrip.LOCAL
+	var delivered := int(u["log"]["hauled"])
+	var cycle := EAST_LOAD_INTERVAL * cap
+	var regular := delivered % cycle >= cycle - cap
+	if not regular and (delivered % (2 * cap) < cap or bales.size() < EAST_BACKLOG_LOADS * cap):
+		return EastTrip.LOCAL
+	if not Bellford.bridge_fixed() or not crossing.crosses(here, crossing.east_end):
+		return EastTrip.LOCAL
+	var lead := false
+	for driver: Dictionary in units:
+		if int(driver["hub"]) != hub_cell or str(driver["role"]) != "haul":
+			continue
+		if lead:
+			return EastTrip.OLDER_STREET if regular else EastTrip.FULL_PILE
+		if not is_same(driver, u):
+			return EastTrip.LOCAL
+		lead = true
+	# A solo driver still skips alternate turns.
+	if lead and regular and delivered % (2 * cycle) < cycle:
+		return EastTrip.OLDER_STREET
+	return EastTrip.LOCAL
+
+
 func _find_haul(u: Dictionary, here: int) -> bool:
 	var carry: Array = u["carry"]
-	var cap: int = maxi(1, int(Economy.robot_stat(str(u["type"]), "carry", int(u["tier"])) * SphereRobotKinds.load_mult(str(u["type"]), int(u["tier"]))))  # [g11] speed past the calm top is load
+	var cap := SphereRobotKinds.bale_limit(str(u["type"]), int(u["tier"]))
 	var best: int = -1
 	var best_d: float = INF
 	if carry.size() < cap:
-		var reach: float = region_m() + 60.0
+		# Beside a working scale, finish this pile and unload before
+		# driving to another block, even with space left on the fork.
+		var nearby_pad := Vector3.ZERO
+		var at := unit_dir(u)
+		if not carry.is_empty():
+			var depot := _nearest_scale(int(u["hub"]), at)
+			if depot:
+				var pad := surface.up_at(depot.global_position)
+				if at.angle_to(pad) * surface.radius <= SPREAD_M:
+					nearby_pad = pad
+		var trip := _east_trip(u, here, cap) if carry.is_empty() else EastTrip.LOCAL
+		var east_due := trip != EastTrip.LOCAL
+		var east_piles := {}
+		var oldest_east := -1
+		var first_on_bank := Vector2i(-1, -1)
+		var bank_count := Vector2i.ZERO
+		var oldest_street := -1
+		var before_best := -1
 		var taken: Array[Vector3] = []  # [v6crew] bales other Haul Bugs are going for
 		for o: Dictionary in bales:
 			if str(o["claimed"]) != "" and str(o["claimed"]) != str(u["name"]):
+				if east_due and crossing.east.has(int(o["cell"])):
+					east_due = false
 				taken.append(o.get("dir", grid.centers[int(o["cell"])]))
 		for i: int in bales.size():
 			if str(bales[i]["claimed"]) != "":
 				continue
-			if hubs.size() > 1 and grid.distance_m(int(bales[i]["cell"]), int(u["hub"])) > reach:
-				continue  # [v6crew] another hub's bale: its own haulers take it
-			if float(_skip.get(int(bales[i]["cell"]), -1.0)) >= _t:
-				continue  # [v5play] no way there just now: the next bale, not the same one for ever
-			if not haul_land(int(u["hub"])).has(land_cell(int(bales[i]["cell"]))):
-				continue  # [g11] on land its scale is not joined to: no search (see haul_land)
+			var bc := int(bales[i]["cell"])
+			if not can_pick_up_bale(int(u["hub"]), bc):
+				continue
+			if nearby_pad != Vector3.ZERO:
+				var bd: Vector3 = bales[i].get("dir", grid.centers[bc])
+				if minf(nearby_pad.angle_to(bd), at.angle_to(bd)) * surface.radius > SPREAD_M:
+					continue
+			# Even a distant driver can target a bale beside Lumi before the next display sync.
+			if bale_view and not bale_view.still_owned(int(bales[i]["id"])):
+				continue
+			# Count eligible bales by hex during the ordinary route search.
+			# Each pair holds the first queue position and the available count.
+			if east_due and crossing.east.has(bc):
+				var pile: Vector2i = east_piles.get(bc, Vector2i(i, 0))
+				pile.y += 1
+				east_piles[bc] = pile
+				if pile.y == cap and (oldest_east < 0 or pile.x < oldest_east):
+					oldest_east = pile.x
 			var d: float = _haul_score(u, here, bales[i], carry.size(), taken)
 			if d < best_d:
 				best_d = d
 				best = i
+				before_best = oldest_street
+			# Cleaners leave just one or two bales per block. If two loads
+			# on one bank predate the nearest job, start at the oldest one.
+			# Only the first pickup changes. Loaded forks still work home.
+			if east_due and crossing.includes(bc):
+				var bank := int(crossing.east.has(bc))
+				if first_on_bank[bank] < 0:
+					first_on_bank[bank] = i
+				bank_count[bank] += 1
+				if bank_count[bank] == 2 * cap and (oldest_street < 0 or first_on_bank[bank] < oldest_street):
+					oldest_street = first_on_bank[bank]
+		# The extra crossing needs four eligible loads and a full, older
+		# pile. Small scattered jobs stay on the ordinary rotation.
+		var enough := trip == EastTrip.OLDER_STREET or bank_count.y >= EAST_BACKLOG_LOADS * cap
+		if enough and oldest_east >= 0 and oldest_east < best and not crossing.east.has(int(bales[best]["cell"])):
+			best = oldest_east
+		elif trip == EastTrip.OLDER_STREET and before_best >= 0:
+			best = before_best
 	if best >= 0:
 		bales[best]["claimed"] = u["name"]
 		u["bale"] = int(bales[best]["id"])
-		if _route_to(u, int(bales[best]["cell"]), "to_bale"):
-			_append_goal(u, bales[best].get("dir", Vector3.ZERO))  # right up to the bale
+		if _route_pickup(u, here, bales[best]):
 			return true
 		bales[best]["claimed"] = ""
 		u["bale"] = -1
 		return false
 	if not carry.is_empty():
-		var drop: Vector3 = _haul_target(u)
-		if _route_to(u, grid.cell_at(drop), "to_depot"):
-			_append_goal(u, drop)
-			return true
-		return false
+		return _deliver_load(u)
+	# Continue forgets the old route, and Lumi can take the last deck bale.
+	# Roll clear of the ramp while idle so a new pickup can interrupt the trip.
+	if crossing != null and u["role"] == "haul" and not _has_goal(u) and crossing.on_deck(unit_dir(u)):
+		_go(u, PackedInt32Array([crossing.west_end]))
+		_append_goal(u, _bridge_parking(u))
 	u["idle"] = "no bales"
 	return false
+
+
+## Park on the west approach. Reserve the ends of other idle routes too:
+## distant drivers arrive exactly on their goals and cannot shuffle apart.
+func _bridge_parking(u: Dictionary) -> Vector3:
+	var ramp: Vector3 = crossing.lanes[crossing.west_end][1]
+	var bridge := crossing.town.bridge
+	var taken: Array[Vector3] = []
+	for other: Dictionary in units:
+		if is_same(other, u) or other.mode != "idle":
+			continue
+		var bot: SphereBot = other.bot
+		var tail: Array = bot.path if bot else other.rec.path
+		var goal: Vector3 = bot.goal if bot else other.rec.goal
+		if not tail.is_empty():
+			goal = tail.back()
+		taken.append(goal if goal != Vector3.ZERO else unit_dir(other))
+	var walls := _walls_at(hub_cell)
+	var back := BellfordBridge.RAMP_M
+	while back <= BellfordBridge.APPROACH_M:
+		for side: float in [-1.0, 1.0]:
+			var spot := bridge.to_global(Vector3(-back, 0.0, side * (bridge.width * 0.5 - HAUL_CLEAR_M))).normalized()
+			if taken.any(func(d: Vector3) -> bool: return d.angle_to(spot) * surface.radius < DROP_CLEAR_M):
+				continue
+			if _dry_street(ramp, spot, walls):
+				return spot
+		back += 2.5
+	# If both shoulders fill, use the same individual slots as the depot.
+	return _drop_spot_at(u, bridge.to_global(Vector3.LEFT * BellfordBridge.APPROACH_M * 0.5).normalized())
+
+
+## A bale left halfway across the Wend belongs to the deck, not the nearest shore.
+## Enter by the hauler's own ramp, or stay on the bridge between two pickups.
+func _route_pickup(u: Dictionary, here: int, bale: Dictionary) -> bool:
+	var at: Vector3 = bale.get("dir", Vector3.ZERO)
+	if crossing != null and crossing.on_deck(at):
+		if crossing.on_deck(unit_dir(u)):
+			_stop(u)
+			u["mode"] = "to_bale"
+			u["stall_best"] = INF
+			u["stall_t"] = 0.0
+		else:
+			var east := crossing.east.has(here)
+			var approach := crossing.east_end if east else crossing.west_end
+			if not _route_to(u, approach, "to_bale"):
+				return false
+			var lane: Array = crossing.lanes[crossing.west_end if east else crossing.east_end]
+			_append_goal(u, lane[0])
+	elif not _route_to(u, int(bale["cell"]), "to_bale"):
+		return false
+	_append_goal(u, at)
+	return true
+
+
+func _deliver_load(u: Dictionary) -> bool:
+	var drop: Vector3 = _haul_target(u)
+	if not _route_to(u, grid.cell_at(drop), "to_depot"):
+		return false
+	_append_goal(u, drop)
+	return true
 
 
 ## Where a hub's haulers cash bales: the start hub's depot, or a hub's own cell (each hub site
@@ -1904,15 +2901,32 @@ func depot_of(hub: int) -> int:
 	return hub
 
 
-func cash(value: float, hub: int = -1) -> void:
+## Record the final price in the yard's shift. A conveyor's scale handles
+## its own wallet credit and receipt when the bale actually reaches it.
+func record_sale(hub: int, paid: float) -> void:
+	cashed += paid
+	var shift := _hub_log(hub)
+	shift["cubes"] = float(shift["cubes"]) + paid
+
+
+func cash(value: float, hub: int = -1, bot: Node3D = null, weighed: float = 0.0) -> void:
+	# Receipts from a physical scale already include the restored towns' trade multiplier.
+	value = value * Hub.trade_mult() + weighed
 	if value <= 0.0:
 		return
-	value *= Hub.trade_mult()  # [v6pace] restored far hubs
-	cashed += value
-	var hl: Dictionary = _hub_log(hub if hub >= 0 else hub_cell)  # [v6crew]
-	hl["cubes"] = float(hl["cubes"]) + value
-	GameState.add_currency("cubes", BigNum.from_float(value))
+	var sale_hub: int = hub if hub >= 0 else hub_cell
+	record_sale(sale_hub, value)
+	GameState.add_crew_sale(BigNum.from_float(value))
+	hub_bale_cashed.emit(sale_hub, value)
 	bale_cashed.emit(value)
+	# Distant crews have no body. Never fire cube_cashed here: that awards Lumi bale XP.
+	if not visuals or _t < _next_delivery_fx or not is_instance_valid(bot) or not is_instance_valid(focus):
+		return
+	if not bot.is_visible_in_tree() or bot.global_position.distance_squared_to(focus.global_position) > 20.0 * 20.0:
+		return
+	var at := bot.global_position + OrbitUp.up(bot.global_position) * 0.65
+	if FeelFx.crew_sale(at, value):
+		_next_delivery_fx = _t + 4.0
 
 
 # --- Status, report, save ------------------------------------------------------------------
@@ -1997,21 +3011,33 @@ func to_dict() -> Dictionary:
 		var rec: Dictionary = (u["bot"] as SphereBot).to_record() if u["bot"] != null else u["rec"]
 		var d: Vector3 = rec["dir"]
 		var h: Vector3 = rec.get("heading", Vector3.ZERO)
+		# Store each planet's effective rates for the telescope. Live robots
+		# recalculate them after loading the planet's own research.
 		list.append({"name": u["name"], "type": u["type"], "tier": u["tier"], "hub": u["hub"], "dir": [d.x, d.y, d.z],
+			"role": u["role"], "unit_rate": CrewRate.unit_rate(u["type"], u["tier"]),
+			"efficiency": Economy.robot_stat(u["type"], "efficiency", u["tier"]),
 			"heading": [h.x, h.y, h.z], "hopper": u["hopper"], "carry": (u["carry"] as Array).duplicate(), "log": (u["log"] as Dictionary).duplicate()})
+		if u.has("manual_raw"):
+			list[-1]["manual_raw"] = (u["manual_raw"] as Dictionary).duplicate()
+			if u.has("manual_info"):
+				list[-1]["manual_info"] = (u["manual_info"] as Dictionary).duplicate(true)
 	var bl: Array = []
 	for b: Dictionary in bales:
+		if bale_view != null and not bale_view.still_owned(int(b["id"])):
+			continue  # Lumi or a machine took it since the last visual sync.
 		var bd: Vector3 = b.get("dir", grid.centers[int(b["cell"])])
 		var bd_rec: Dictionary = {"cell": b["cell"], "dir": [bd.x, bd.y, bd.z], "value": b["value"], "units": b.get("units", 0.0)}
 		if b.has("raw"):  # [v4bots] one of Lumi's bales (SphereBales.adopt): his cube's own value
 			bd_rec["raw"] = b["raw"]
+			if b.has("info"):
+				bd_rec["info"] = JunkCube.saved_info(b["info"])
 		bl.append(bd_rec)
 	var zd: Dictionary = {}  # [v3qa] painted Command zones survive a reload
 	for r: Variant in zones:
 		zd[str(r)] = (zones[r] as Dictionary).keys()
 	var hl: Dictionary = {}  # [v6crew] what each hub's crew did since Lumi last stood there
 	for h: Variant in hub_log:
-		hl[str(h)] = (hub_log[h] as Dictionary).duplicate()
+		hl[str(h)] = (hub_log[h] as Dictionary).duplicate(true)
 	return {"v": 1, "robots": list, "bales": bl, "cashed": cashed, "zones": zd, "zone_n": zone_n.duplicate(), "hub_log": hl}  # [v8bot] zone_n
 
 
@@ -2022,11 +3048,14 @@ func from_dict(d: Dictionary) -> void:
 	units.clear()
 	bales.clear()
 	_claimed.clear()
+	_first_jobs.clear()
+	_empty_work.clear()
 	for r: Dictionary in d.get("robots", []):
 		var dv: Array = r.get("dir", [0, 1, 0])
 		var dir := Vector3(float(dv[0]), float(dv[1]), float(dv[2])).normalized()
 		var rtype: String = str(r["type"]) if Economy.robots.has(str(r["type"])) else "scoopie"  # [v13goals] a retired type (Seedling, Drip) cleans
-		var u: Dictionary = spawn(rtype, int(r.get("tier", 0)), grid.cell_at(dir), int(r.get("hub", hub_cell)), str(r.get("name", "")))
+		var u: Dictionary = spawn(rtype, int(r.get("tier", 0)), grid.cell_at(dir), int(r.get("hub", hub_cell)),
+			str(r.get("name", "")), SphereRobotKinds.saved_role(r))
 		var hv: Array = r.get("heading", [0, 0, 0])
 		var rec: Dictionary = u["rec"]
 		rec["dir"] = dir
@@ -2034,30 +3063,53 @@ func from_dict(d: Dictionary) -> void:
 		if u["bot"] != null:
 			(u["bot"] as SphereBot).from_record(rec)
 		u["hopper"] = float(r.get("hopper", 0.0))
+		_show_hopper(u)
 		u["carry"] = (r.get("carry", []) as Array).duplicate()
+		if r.get("manual_raw") is Dictionary and not (u["carry"] as Array).is_empty():
+			u["manual_raw"] = (r["manual_raw"] as Dictionary).duplicate()
+			if r.get("manual_info") is Dictionary:
+				u["manual_info"] = (r["manual_info"] as Dictionary).duplicate(true)
+		SphereBales.dress_cargo(u["bot"], (u["carry"] as Array).size(), u.get("manual_info", {}))
 		var lg: Dictionary = r.get("log", {})
 		for k: String in LOG_KEYS:
 			u["log"][k] = float(lg.get(k, 0.0))
 	for b: Dictionary in d.get("bales", []):
 		_bale_seq += 1
 		var dv: Array = b.get("dir", [])
-		var bd: Vector3 = Vector3(float(dv[0]), float(dv[1]), float(dv[2])).normalized() if dv.size() == 3 else grid.centers[int(b["cell"])]
-		bales.append({"id": _bale_seq, "cell": int(b["cell"]), "dir": bd, "value": float(b["value"]), "units": float(b.get("units", 0.0)), "claimed": ""})
+		var c: int = int(b["cell"])
+		var bd: Vector3 = Vector3(float(dv[0]), float(dv[1]), float(dv[2])).normalized() if dv.size() == 3 else grid.centers[c]
+		# Older net loads could be saved in open water. Only recover a crew
+		# bale here. A raw value identifies a cube Lumi placed himself.
+		if not b.has("raw") and cells.state[c] == 5:
+			bd = _shore_of(c, nearest_hub(bd))
+			c = grid.cell_at(bd)
+		bales.append({"id": _bale_seq, "cell": c, "dir": bd, "value": float(b["value"]), "units": float(b.get("units", 0.0)), "claimed": ""})
 		if b.has("raw"):
 			bales[-1]["raw"] = float(b["raw"])
+			if b.get("info") is Dictionary:
+				bales[-1]["info"] = JunkCube.restored_info(b["info"])
+			elif float(b.get("units", 0.0)) > 0.0:
+				# Older adopted bales recorded the volume but no grade or material.
+				var volume := float(b["units"])
+				bales[-1]["info"] = JunkCube.restored_info({"volume": volume, "fill": clampf(volume / 12.0, 0.4, 1.0)})
 	cashed = float(d.get("cashed", 0.0))
 	hub_log.clear()  # [v6crew]
 	var hld: Dictionary = d.get("hub_log", {})
 	for h: Variant in hld:
 		var e: Dictionary = _hub_log(int(str(h)))
 		for k: Variant in (hld[h] as Dictionary):
-			e[str(k)] = float(hld[h][k])
+			if k == "pending_clean":
+				if hld[h][k] is Dictionary:
+					e[k] = hld[h][k].duplicate()
+			else:
+				e[str(k)] = float(hld[h][k])
 	zones.clear()  # [v3qa]
 	_zone_hub.clear()  # [v6crew]
+	_paint_added.clear()
 	zone_n.clear()  # [v8bot]
 	var zn: Dictionary = d.get("zone_n", {})
 	for r: Variant in zn:
-		if int(zn[r]) > 0:
+		if int(zn[r]) > 0 or (int(zn[r]) == 0 and "|" in str(r)):
 			zone_n[str(r)] = int(zn[r])
 	_assign_dirty = true
 	var zd: Dictionary = d.get("zones", {})

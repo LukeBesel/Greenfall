@@ -13,6 +13,7 @@ extends RefCounted
 ## wooden crate for a basket. Mk II restored: fresh paint. Mk III clean lacquer with a thin light
 ## line along the pontoons. Mk IV hover: a skirt over a warm glow on the water.
 
+const WetSalvage := preload("res://robots/kinds/wet_salvage.gd")
 const CORAL := Color(0.85, 0.36, 0.3)
 const CREAM := Color(0.9, 0.85, 0.74)
 const EYE := Color(1.0, 0.53, 0.47)
@@ -128,6 +129,7 @@ static func build(v: RobotVisual) -> void:
 			bottom = dark
 			hoop_mat = pale
 			pole = dark
+	v.theme_paint(body, pale, hull)
 	var b: Node3D = v._body
 	var deck: float
 	var darks: Array = []  # static dark parts, merged into one mesh
@@ -195,7 +197,6 @@ static func build(v: RobotVisual) -> void:
 	d["t"] = 0.0
 	d["pose"] = REST.duplicate()
 	d["keys"] = _keys(dip)
-	d["dumped"] = false
 	d["heel"] = 0.0
 	d["deck"] = deck
 	_pose(v, REST)
@@ -352,28 +353,28 @@ static func _arm(v: RobotVisual, b: Node3D, sh: Vector3, body: Material, dark: M
 	var hc := Vector3(HOOP_OFF, 0, 0)
 	var hoop := v._node(wrist, Vector3.ZERO)
 	var ring_parts: Array = [
-		ProcMesh.part(ProcMesh.torus(HOOP_R - 0.011, HOOP_R + 0.011, 20, 5), ProcMesh.xf(hc, Vector3.ZERO, Vector3(1.0, 1.0, 0.92 if lk == "salvage" else 1.0))),
+		ProcMesh.part(ProcMesh.torus(HOOP_R - 0.016, HOOP_R + 0.016, 20, 5), ProcMesh.xf(hc, Vector3.ZERO, Vector3(1.0, 1.0, 0.92 if lk == "salvage" else 1.0))),
 		ProcMesh.part(ProcMesh.cyl(0.012, 0.012, 0.05, 6), ProcMesh.xf(Vector3(0.012, 0, 0), Vector3(0, 0, 90))),
 	]
 	v._mi(hoop, ProcMesh.merge(ring_parts), hoop_mat, Vector3.ZERO)
+	# The three cork floats are lashed to the rim. Open gaps between them leave the
+	# wear on the original hoop visible, particularly on the salvaged net.
+	var floats: Array = []
+	var oval := 0.92 if lk == "salvage" else 1.0
+	for angle: float in [-1.22, 0.0, 1.22]:
+		var buoy := ProcMesh.xf(hc + Vector3(cos(angle), 0, -sin(angle) * oval) * HOOP_R, Vector3(0, rad_to_deg(angle), 0))
+		floats.append(ProcMesh.part(_rb(Vector3(0.051, 0.047, 0.106), 0.018, 1), buoy, Color("#ff862d")))
+		floats.append(ProcMesh.part(ProcMesh.box(Vector3(0.053, 0.049, 0.024)), buoy, Color("#ffefc9")))
+	var cork := _plain(Color.WHITE, 0.47)
+	cork.vertex_color_use_as_albedo = true
+	cork.vertex_color_is_srgb = true
+	v._mi(hoop, ProcMesh.merge(floats), cork, Vector3.ZERO).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var bag := v._mi(hoop, ProcMesh.hemisphere(HOOP_R - 0.006, 12, 4), _net(Color(0.15, 0.19, 0.18), Vector2(10, 4)), hc, Vector3(180, 0, 0), Vector3(1.0, 0.95, 1.0 if lk != "salvage" else 0.92))
 	bag.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	# The catch: a wad of litter that gathers in the bag on the sweep.
-	var junk: Array = [
-		ProcMesh.part(ProcMesh.box(Vector3(0.06, 0.03, 0.05)), ProcMesh.xf(Vector3(-0.02, 0, 0.01), Vector3(10, 30, 5)), Color(0.75, 0.72, 0.62)),
-		ProcMesh.part(ProcMesh.cyl(0.018, 0.018, 0.07, 6), ProcMesh.xf(Vector3(0.025, 0.005, -0.01), Vector3(0, 40, 80)), Color(0.35, 0.55, 0.42)),
-		ProcMesh.part(ProcMesh.sphere(0.03, 6, 3), ProcMesh.xf(Vector3(0.0, -0.005, -0.03)), Color(0.5, 0.42, 0.32)),
-	]
-	var jm := _plain(Color.WHITE, 0.8)
-	jm.vertex_color_use_as_albedo = true
-	var catch_ := v._mi(hoop, ProcMesh.merge(junk), jm, hc + Vector3(0, -0.07, 0))
-	catch_.visible = false
-	# The same wad falling into the basket when the hoop tips.
-	var fall := v._mi(b, catch_.mesh, jm, Vector3.ZERO)
-	fall.visible = false
+	var catch_ := WetSalvage.new()
+	b.add_child(catch_)
 	v._emitter = v._node(hoop, hc + Vector3(0, -0.06, 0))
-	v.set_meta("sk", {"yaw": yaw, "lift": lift, "slide": slide, "wrist": wrist, "hoop": hoop, "catch": catch_, "fall": fall,
-		"fall_v": 0.0, "sh": sh})
+	v.set_meta("sk", {"yaw": yaw, "lift": lift, "slide": slide, "wrist": wrist, "hoop": hoop, "catch": catch_, "sh": sh})
 
 
 ## Work keys: [phase, yaw deg, lift deg, tilt deg]; `dip` = the lift that puts the hoop flat on
@@ -462,33 +463,17 @@ static func animate(v: RobotVisual, speed: float, working: bool, delta: float) -
 			if s < 0.05:
 				d["drip_t"] = 0.0
 			d["shake"] = s + dt if s + dt < 0.7 else -1.0
-	shown[2] = float(shown[2]) + shake
+	shown[2] = float(shown[2]) + (0.0 if Settings.reduced_motion else shake)
 	_pose(v, shown)
 	var sh: Vector3 = d["sh"]
 	var hoop_p: Vector3 = _hoop_at(sh, shown)
 	# The catch: gathers in the bag on the sweep, drops into the basket when the hoop tips.
-	var catch_: Node3D = d["catch"]
-	if working:
-		catch_.visible = ph > 0.16 and ph < 0.655
-		catch_.scale = Vector3.ONE * clampf((ph - 0.14) / 0.2, 0.3, 1.0)
-		if ph > 0.655 and not bool(d["dumped"]):
-			d["dumped"] = true
-			var fall: Node3D = d["fall"]
-			fall.position = hoop_p + Vector3(0, 0.02, 0)
-			fall.visible = true
-			d["fall_v"] = 0.0
-		elif ph < 0.6:
-			d["dumped"] = false
+	var catch_: WetSalvage = d["catch"]
+	if working and ph > 0.16 and ph < 0.655:
+		var net: Transform3D = d["yaw"].transform * d["lift"].transform * d["slide"].transform * d["wrist"].transform
+		catch_.carry(net.translated_local(Vector3(HOOP_OFF, -0.051, 0)), smoothstep(0.16, 0.34, ph))
 	else:
-		catch_.visible = false
-	var fl: Node3D = d["fall"]
-	if fl.visible:
-		d["fall_v"] = float(d["fall_v"]) - 9.8 * dt
-		fl.position.y += float(d["fall_v"]) * dt
-		fl.position.x = lerpf(fl.position.x, 0.0, dt * 3.0)
-		fl.position.z = lerpf(fl.position.z, BASKET_Z, dt * 3.0)
-		if fl.position.y < float(d["deck"]) + 0.04:
-			fl.visible = false
+		catch_.release(Vector3(0, float(d["deck"]) + 0.04, BASKET_Z), working and ph >= 0.655, dt)
 	# Drips off the wet net: faster just after work, slow at rest, never while working.
 	var drips: Array = d["drips"]
 	if not working:

@@ -3,7 +3,7 @@ extends RefCounted
 ## [v9d] Owner, 2026-11-13: "I need to make sure all goals and all that work". The goal chain
 ## (data/goals.json) runs ONE goal at a time on the objective card once the story is done, so a goal
 ## that can never complete is a dead end: every goal after it never shows. This proves, for every
-## goal and achievement left on Verdance in this release (other planets closed: data/homeward.json),
+## goal and achievement offered on Verdance in this release,
 ## that the thing its condition reads exists and is written by the round game, and that its target
 ## can be reached with what Verdance offers.
 ##   GoalAudit.audit(world)  -> Array[String] of failures (world = null: the data-only checks)
@@ -33,12 +33,12 @@ const SOURCES: Dictionary = {
 	"builder_parts_fitted": "core", "builder_full_custom": "core", "builder_maker_set": "core", "builder_toppers": "core",
 	"decor_placed": "core", "decor_kinds": "core", "decor_charm_best": "core",
 	"outposts_repaired": "core", "outpost_pads": "core",
+	"planets_visited": "core",  # Homeward.mirror_stats counts distinct campaign worlds, including Verdance.
 	"planets_landed": "core",  # [planets] HomewardDirector's arrival beat on every new planet
 	"planets_restored": "core",  # [planets] Homeward.mirror_stats: a planet at 100% (the save's HUD %)
 	"relics_found": "core",  # [planets] Homeward.mirror_stats: the relic of a planet at 100%
 	"homecoming": "core",  # [planets] Homeward.mirror_stats once the Homeward launch ends the game (OrbitSites.launch_home)
 	"water_tanks": "closed:no Water Tanks on the round world (the flat WaterNet; SphereFleet has none)",
-	"weekly_chips": "closed:Seed of the Week is hidden",
 }
 
 ## Goals and achievements whose key is fed only by content hidden in this release: any key a
@@ -78,7 +78,7 @@ static func audit(w: Node = null) -> Array[String]:
 		var why: String = goal_problem(d, w, closed)
 		if why != "":
 			fails.append("goal %s (%s): %s" % [id, str(d.get("text", "")), why])
-	for a: Variant in Achievements.shown_defs():  # the Codex's list (closed planets and Seed of the Week left out)
+	for a: Variant in Achievements.shown_defs():  # the Codex's list
 		var ad: Dictionary = a
 		var why2: String = achievement_problem(ad.get("cond", {}), w, closed)
 		if why2 != "":
@@ -195,6 +195,12 @@ static func key_problem(key: String, tgt: float, w: Node, closed: Dictionary) ->
 ## The most a key can reach on Verdance (INF when unbounded or unknown without the world).
 static func cap_of(key: String, w: Node) -> float:
 	match key:
+		"planets_visited":
+			# Charts unlock in order. A closed stop also blocks the planets beyond it.
+			for k: int in Homeward.planets().size():
+				if not Homeward.planet_open(k):
+					return float(k)
+			return float(Homeward.planets().size())
 		"research_done":
 			return float(researchable().size())
 		"shards_found":

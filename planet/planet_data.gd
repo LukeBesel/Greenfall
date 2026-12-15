@@ -30,6 +30,8 @@ var base_hub_count: int = 0         # [biomes] hubs before the frontier ones
 var mix: Dictionary = {}
 var _land: int = 0
 var _done: int = 0
+var _saved_junk := OrbitSave.PackedField.new()
+var _saved_state := OrbitSave.PackedField.new()
 
 
 func _init(p_seed: int = 4471, level: int = 6, hex_radius_m: float = 10.0, p_grid: GeoSphere = null) -> void:
@@ -338,8 +340,7 @@ func cell_world(i: int) -> Vector3:
 
 func to_dict() -> Dictionary:
 	return {"seed": seed_value, "level": grid.level, "freq": grid.frequency(),  # [orbB]
-		"junk": Marshalls.raw_to_base64(junk.to_byte_array()),
-		"state": Marshalls.raw_to_base64(state)}
+		"junk": _saved_junk.encode(junk.to_byte_array()), "state": _saved_state.encode(state)}
 
 
 func apply_dict(d: Dictionary) -> bool:

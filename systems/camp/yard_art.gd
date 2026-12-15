@@ -52,6 +52,7 @@ const WARM := Color(1.0, 0.79, 0.54)
 const AMBER := Color(1.0, 0.7, 0.26)
 const MINT := Color(1.0, 0.86, 0.66)
 const CYAN := Color(0.3, 0.235, 0.15)  # screens and light strips: a dim warm glow, never a white slab
+const StreetLantern := preload("res://planet/street_lantern.gd")
 
 static var _mesh_cache: Dictionary = {}
 static var _mat_cache: Dictionary = {}
@@ -132,6 +133,8 @@ class Kit:
 	## per state), trims, decals and one draw call per material.
 	var b := KitMesh.Builder.new(17, {}, "repaired")
 	var lights: Array = []  # [pos, color, energy, range]
+	var lantern := false
+	var sign_post := false
 	var _stack: Array[Transform3D] = [Transform3D.IDENTITY]
 
 	func push(xf: Transform3D) -> void:
@@ -344,7 +347,13 @@ class Kit:
 		b.state = st
 		m.mesh = b.commit()
 		m.material_override = null
-		KitMat.apply(m, st, false)
+		if lantern:
+			m.mesh.set_meta("yard_lantern", true)
+		# Only individual posts can pass between the eye and Lumi. Keep
+		# pictures on machines and the surrounding kit intact.
+		if lantern or sign_post:
+			m.add_to_group(&"yard_sight_post")
+		YardArt._finish(m, st, false)
 		m.set_meta("kit_state", st)
 		m.set_meta("kit_powered", false)
 		# The perf track's budget: on Low (also the Compatibility fallback: 8 omnis a mesh) a machine
@@ -388,6 +397,8 @@ class YardLight:
 	extends RefCounted
 	@warning_ignore("unused_signal")
 	signal bench_lit(bench: Node3D)
+	@warning_ignore("unused_signal")
+	signal bench_pose(bench: Node3D, upright: bool)
 
 
 const NIGHT_GROUP: StringName = &"yard_night_light"
@@ -426,13 +437,34 @@ static func drive_night_lights(tree: SceneTree, to_sun: Vector3) -> void:
 
 # --- States ---------------------------------------------------------------------------------------
 
+## Keep the yard glass on the existing trim surface through repairs and flicker.
+## Other kit lights retain their usual material, including the workbench.
+static func _finish(part: MeshInstance3D, state: String, on: bool) -> void:
+	KitMat.apply(part, state, on)
+	if not part.mesh or not part.mesh.has_meta("yard_lantern"):
+		return
+	var mesh := part.mesh as ArrayMesh
+	var live := on and state != "broken"
+	var lens := "bay_glass_on" if live else "bay_glass_off"
+	if not _mat_cache.has(lens):
+		var glass := ShaderMaterial.new()
+		glass.shader = preload("res://art/shaders/street_glass.gdshader")
+		glass.set_shader_parameter("drum_center", LAMP_GLASS_Y)
+		glass.set_shader_parameter("power", 1.0 if live else 0.0)
+		glass.set_shader_parameter("energy", 1.55)
+		_mat_cache[lens] = glass
+	part.set_surface_override_material(mesh.surface_find_by_name("trim"), _mat_cache[lens])
+	if state == "repaired":
+		part.set_surface_override_material(mesh.surface_find_by_name("paint"), StreetLantern.enamel())
+
+
 ## Lights (or kills) every trim and Kit light under `root` (never lit while broken).
 static func set_powered(root: Node, on: bool) -> void:
 	if root == null:
 		return
 	if root is MeshInstance3D and root.has_meta("kit_state"):
 		var st: String = str(root.get_meta("kit_state"))
-		KitMat.apply(root as MeshInstance3D, st, on)
+		_finish(root as MeshInstance3D, st, on)
 		root.set_meta("kit_powered", on)
 	if root is Light3D and root.has_meta("yard_light"):
 		(root as Light3D).visible = on
@@ -473,7 +505,7 @@ static func set_wear(root: Node, wear: float) -> void:
 	if root is MeshInstance3D and root.has_meta("kit_state"):
 		var st: String = state_for(wear)
 		root.set_meta("kit_state", st)
-		KitMat.apply(root as MeshInstance3D, st, bool(root.get_meta("kit_powered", false)))
+		_finish(root as MeshInstance3D, st, bool(root.get_meta("kit_powered", false)))
 	for c: Node in root.get_children():
 		set_wear(c, wear)
 
@@ -951,7 +983,17 @@ static func bench_upper() -> Kit:
 		k.cyl(0.045, 0.1, Vector3(-0.85 + i * 0.16, 1.89, -0.3), [CREAM, GUNMETAL, CREAM, DARK, BRASS][i], Vector3.ZERO, 0.01, 10)
 	# Monitor on the shelf.
 	k.box(Vector3(0.46, 0.3, 0.05), Vector3(0.55, 2.0, -0.3), DARK, Vector3.ZERO, 0.012)
-	k.glow_box(Vector3(0.4, 0.24, 0.012), Vector3(0.55, 2.0, -0.27), MINT)
+	# Reuse the glow box's twelve triangles for a dark instrument face
+	# and five strokes of the scope trace. Power follows the lamp.
+	var face := Vector3(0.55, 2, -0.271)
+	k.b.add("paint:#142429", KitMesh.quad(Vector2(0.40, 0.24)), Transform3D(Basis.IDENTITY, face))
+	var trace := PackedVector2Array([Vector2(-0.166, 0), Vector2(-0.075, 0), Vector2(-0.036, 0.061),
+		Vector2(0.016, -0.061), Vector2(0.056, 0), Vector2(0.166, 0)])
+	for i: int in trace.size() - 1:
+		var stroke := trace[i + 1] - trace[i]
+		var mid := trace[i] + stroke * 0.5
+		var xf := Transform3D(Basis(Vector3.BACK, stroke.angle()), face + Vector3(mid.x, mid.y, 0.005))
+		k.b.add("trim:#702a07", KitMesh.quad(Vector2(stroke.length() + 0.012, 0.024)), xf, 0.5)
 	k.box(Vector3(0.1, 0.04, 0.08), Vector3(0.55, 1.86, -0.32), DARK)
 	# Desk lamp clamped to the right post.
 	k.pipe(Vector3(1.0, 1.75, -0.36), Vector3(0.82, 1.92, 0.0), 0.014, GUNMETAL, false)
@@ -1000,6 +1042,11 @@ static func bench_state(bench: Node3D, ok: bool, animate: bool) -> void:
 	var dr_xf := Transform3D(Basis(), Vector3(-0.65, 0.54, 0.0)) if ok else Transform3D(Basis.from_euler(Vector3(0.5, 0.0, 0.22)), Vector3(-0.62, 0.42, 0.34))
 	set_wear(body, 0.15 if ok else 0.72)  # [art-bases] old-town furniture Lumi mended: "repaired" (used), not a new machine
 	set_powered(body, ok)
+	# Ground contact follows silent setup and repairs too. Only animated
+	# repairs trigger the light and sound cue below.
+	if not body.has_meta("bench_upright") or body.get_meta("bench_upright") != ok:
+		body.set_meta("bench_upright", ok)
+		events.bench_pose.emit(bench, ok)
 	if ok and animate and body.is_inside_tree():  # the fix: the lantern stutters on (YardArt.flicker_on)
 		flicker_on(body, body.get_node_or_null("Lantern"), FIX_DARK_S, true)
 		events.bench_lit.emit(bench)  # the base comes alive on the same beat (YardSite: the bin bay's lamp)
@@ -1017,6 +1064,7 @@ static func bench_state(bench: Node3D, ok: bool, animate: bool) -> void:
 
 # Yard street lamp (local: base at the origin, light under the head).
 const LAMP_HEAD_Y: float = 3.62
+const LAMP_GLASS_Y: float = LAMP_HEAD_Y + 0.01
 const SHAFT_SHADER: Shader = preload("res://systems/camp/yard_shaft.gdshader")
 static var _shaft_mat: ShaderMaterial
 static var _shaft_mesh: CylinderMesh
@@ -1053,12 +1101,13 @@ static func street_lamp() -> Kit:
 	# [art4] An old cast post with a caged lantern (the light sits under the head, on the post's
 	# axis, as before), and a small relay box and antenna strapped on later.
 	var k := Kit.new()
+	k.lantern = true
 	k.cyl(0.3, 0.1, Vector3(0, 0.05, 0), DARK, Vector3.ZERO, 0.02, 8)
 	k.cyl(0.2, 0.34, Vector3(0, 0.27, 0), ENAMEL_D, Vector3.ZERO, 0.03, 8, "paint", 0.12)
 	for a: int in 8:
 		k.bolt(Vector3(cos(a * TAU / 8 + 0.39) * 0.25, 0.105, sin(a * TAU / 8 + 0.39) * 0.25), Vector3.UP)
 	k.hazard(Vector3(0.17, 0.36, 0.17), Vector3(0, 0.64, 0))
-	k.cyl(0.07, 2.9, Vector3(0, 1.95, 0), ENAMEL, Vector3.ZERO, 0.012, 12, "paint", 0.052)
+	k.cyl(0.07, 2.9, Vector3(0, 1.95, 0), ENAMEL_D, Vector3.ZERO, 0.012, 12, "paint", 0.052)
 	for y: float in [0.86, 2.2, 3.36]:
 		k.cyl(0.085, 0.05, Vector3(0, y, 0), GUNMETAL, Vector3.ZERO, 0.012, 12)
 	# Relay box with its status LED, a strap round the post, a stub antenna.
@@ -1072,11 +1121,11 @@ static func street_lamp() -> Kit:
 	# Head: a bracket collar, the lantern's base ring, a glass drum in a cage of bars, a vented cap.
 	k.cyl(0.1, 0.1, Vector3(0, 3.45, 0), GUNMETAL, Vector3.ZERO, 0.02, 12)
 	k.cyl(0.2, 0.04, Vector3(0, LAMP_HEAD_Y - 0.13, 0), ENAMEL_D, Vector3.ZERO, 0.012, 16)
-	k.glow_cyl(0.15, 0.24, Vector3(0, LAMP_HEAD_Y + 0.01, 0), WARM, Vector3.ZERO, 14)
+	k.glow_cyl(0.15, 0.24, Vector3(0, LAMP_GLASS_Y, 0), Color(1.0, 0.72, 0.35), Vector3.ZERO, 14)
 	for a: int in 6:
 		var d := Vector3(cos(a * TAU / 6.0), 0, sin(a * TAU / 6.0)) * 0.18
 		k.pipe(d + Vector3(0, LAMP_HEAD_Y - 0.12, 0), d + Vector3(0, LAMP_HEAD_Y + 0.15, 0), 0.009, DARK, false)
-	k.ring(0.18, 0.009, Vector3(0, LAMP_HEAD_Y + 0.01, 0), DARK, Vector3(90, 0, 0))
+	k.ring(0.18, 0.009, Vector3(0, LAMP_GLASS_Y, 0), DARK, Vector3(90, 0, 0))
 	k.cyl(0.27, 0.1, Vector3(0, LAMP_HEAD_Y + 0.2, 0), ENAMEL_D, Vector3.ZERO, 0.02, 16, "paint", 0.1)
 	k.cyl(0.09, 0.06, Vector3(0, LAMP_HEAD_Y + 0.28, 0), GUNMETAL, Vector3.ZERO, 0.015, 10)
 	k.cyl(0.03, 0.06, Vector3(0, LAMP_HEAD_Y + 0.34, 0), BRASS, Vector3.ZERO, 0.01, 8)
@@ -2090,16 +2139,6 @@ static func museum_dress(w: float = 14.0, d: float = 9.0) -> Kit:
 		k.cyl(0.27, 0.16, Vector3(cx, 3.37, -0.3), TEAL, Vector3.ZERO, 0.04, 16)
 		k.cyl(0.18, 0.05, Vector3(cx, 2.6, -0.3), ORANGE, Vector3.ZERO, 0.012, 14)
 		k.glow_box(Vector3(0.05, 0.4, 0.02), Vector3(cx, 1.8, -0.14), WARM)
-	# Roof fascia, skylights and vents.
-	for z: float in [0.42, -d - 0.42]:
-		k.box(Vector3(w + 0.9, 0.26, 0.08), Vector3(0, 3.55, z), TEAL, Vector3.ZERO, 0.025)
-	for x: float in [-(w * 0.5 + 0.42), w * 0.5 + 0.42]:
-		k.box(Vector3(0.08, 0.26, d + 0.9), Vector3(x, 3.55, -d * 0.5), TEAL, Vector3.ZERO, 0.025)
-	for x: float in [-4.0, 0.0, 4.0]:
-		k.box(Vector3(2.4, 0.16, 1.4), Vector3(x, 3.74, -d * 0.5), GUNMETAL, Vector3.ZERO, 0.03)
-		k.box(Vector3(2.2, 0.06, 1.2), Vector3(x, 3.84, -d * 0.5), Color.WHITE, Vector3.ZERO, 0.01, "glass")
-	for x: float in [-6.0, 6.0]:
-		k.vent(0.7, 0.4, Vector3(x, 3.86, -d + 1.0), GUNMETAL, Vector3(-90, 0, 0), 4)
 	# Pilasters and banners on the back wall's inner face.
 	for i: int in 7:
 		var x: float = -w * 0.5 + 1.0 + i * (w - 2.0) / 6.0
@@ -2112,6 +2151,22 @@ static func museum_dress(w: float = 14.0, d: float = 9.0) -> Kit:
 	for s: float in [-1.0, 1.0]:
 		KitProps.planter(k.b, k._t(ProcMesh.xf(Vector3(s * 4.2, 0.0, 1.2))), 2.2, "restored")
 		KitProps.lamp_post(k.b, k._t(ProcMesh.xf(Vector3(s * 7.4, 0.0, 1.0))), 3.6, "restored")
+	return k
+
+
+## The roof lifts out of the way of the follow camera when Lumi steps inside.
+static func museum_roof(w: float, d: float) -> Kit:
+	var k := Kit.new()
+	# Roof fascia, skylights and vents.
+	for z: float in [0.42, -d - 0.42]:
+		k.box(Vector3(w + 0.9, 0.26, 0.08), Vector3(0, 3.55, z), TEAL, Vector3.ZERO, 0.025)
+	for x: float in [-(w * 0.5 + 0.42), w * 0.5 + 0.42]:
+		k.box(Vector3(0.08, 0.26, d + 0.9), Vector3(x, 3.55, -d * 0.5), TEAL, Vector3.ZERO, 0.025)
+	for x: float in [-4.0, 0.0, 4.0]:
+		k.box(Vector3(2.4, 0.16, 1.4), Vector3(x, 3.74, -d * 0.5), GUNMETAL, Vector3.ZERO, 0.03)
+		k.box(Vector3(2.2, 0.06, 1.2), Vector3(x, 3.84, -d * 0.5), Color.WHITE, Vector3.ZERO, 0.01, "glass")
+	for x: float in [-6.0, 6.0]:
+		k.vent(0.7, 0.4, Vector3(x, 3.86, -d + 1.0), GUNMETAL, Vector3(-90, 0, 0), 4)
 	return k
 
 

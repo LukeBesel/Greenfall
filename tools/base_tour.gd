@@ -187,7 +187,7 @@ static func _local_time(so: SliceOrbit, t: float) -> void:
 	var p: Node3D = so.w.get("patch") as Node3D
 	if sky is SkyDirector and p:
 		(sky as SkyDirector).time_of_day = t
-		(sky as SkyDirector).spin = SkyDirector.spin_for_local_time(t, p.global_position)
+		(sky as SkyDirector).spin = (sky as SkyDirector).phase_for(t, p.global_position)
 		(sky as SkyDirector).frozen = true
 
 
