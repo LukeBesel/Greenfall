@@ -67,6 +67,7 @@ func _player_of(sound: String) -> AudioStreamPlayer:
 
 
 func test_sounds_play_on_the_bus_the_data_names() -> void:
+	Audio._last_play.clear()  # an earlier suite's click inside its min gap would drop this one
 	Audio.play("click")
 	assert_eq(str(_player_of("click").bus), "UI", "menu clicks follow the Interface slider")
 	Audio.play("pop")
