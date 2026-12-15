@@ -1161,6 +1161,8 @@ func _planet_line() -> String:
 var _hop_state: int = 0  # 0 home, 1 flying out, 2 at the far hub, 3 flying back, [journey] 4 walking out, 5 at the far hub saving for the rocket
 var _hop_t: float = 0.0
 var _exit_done: bool = false
+var _exit_t: float = 0.0
+var _exit_from: int = -1  # [todo-guide] the planet the bot launched off; landing on another reopens the arc
 var _hop_to: int = -1
 var _walk_path: Array[Vector3] = []  # [journey] a way round, as WalkJourney finds one when the bot snags
 var _walk_best: float = INF
@@ -1180,6 +1182,10 @@ func _far_restored(os_: OrbitSites) -> int:
 ## Returns true while the bot should stand still (in flight, or looking round the far hub).
 func _arc(p: Patch) -> bool:
 	var os_: OrbitSites = OrbitSites.of(world)
+	if _exit_done and Homeward.current_planet() != _exit_from:
+		_exit_done = false  # [todo-guide] landed on the next planet: its own route plays on
+	elif _exit_done and _exit_from > 0 and _now() - _exit_t > 60.0 and not bool(world.get("launching")):
+		_exit_done = false  # the lift-off refused (OrbitSites.launch_planet): walk to the rocket, try again
 	if os_ == null or os_.sm == null or _exit_done:
 		return _exit_done
 	if os_.hop.flying or bool(world.get("launching")):
@@ -1437,16 +1443,25 @@ func _arc(p: Patch) -> bool:
 			_stopping = true
 			_stop_run("ending played (one planet)")
 			return true
-	if str(d.get("key", "")) in LAND_KEYS and Homeward.drive() >= 5 and SystemMap.launch_blocker(world, 1) != "" and not DevHooks.has("past-exit"):
+	var nk: int = maxi(1, Homeward.current_planet() + 1)  # [todo-guide] Ochre's card says "Fly to Tidewell"
+	if str(d.get("key", "")) in LAND_KEYS and Homeward.drive() >= 5 and SystemMap.launch_blocker(world, nk) != "" and not DevHooks.has("past-exit"):
 		# [v6pace] The drive is the planet's leave point. If the launch itself stays blocked (the next
 		# planet's reach, the rocket's state), say why and end the pacing run with its report.
 		if _now() - float(_report.get("drive_5_s", _now())) > 120.0:
-			print("[arc] %.1f min  launch blocked after the drive: %s" % [_now() / 60.0, SystemMap.launch_blocker(world, 1)])
+			print("[arc] %.1f min  launch blocked after the drive: %s" % [_now() / 60.0, SystemMap.launch_blocker(world, nk)])
 			_stopping = true
 			_stop_run("drive-built")
 			return true
-	if str(d.get("key", "")) in LAND_KEYS and Homeward.drive() >= 5 and SystemMap.launch_blocker(world, 1) == "":
+	if str(d.get("key", "")) in LAND_KEYS and Homeward.drive() >= 5 and nk < Homeward.planets().size() and SystemMap.launch_blocker(world, nk) == "":
+		if nk > 1 and DevHooks.has("past-exit"):  # a player boards at the rocket (the card's beam): go there first
+			var rs: Variant = os_.purpose.goal_target("rocket") if os_.purpose else null
+			if rs is Vector3 and p.global_position.distance_to(rs) > 4.0 and _task_t < 90.0:
+				_set_task("to_rocket")
+				_go(p, rs, 2.0)
+				return true
 		_exit_done = true
+		_exit_t = _now()
+		_exit_from = Homeward.current_planet()
 		_mark("planet_exit_s")
 		print("[arc] %.1f min  PLANET EXIT: launch onward  %s  earned=%.0f" % [_now() / 60.0, _planet_line(),
 			BigNum.from_serialized(GameState.stats.get("cubes_earned_total", [0.0, 0])).to_float()])
@@ -1454,7 +1469,7 @@ func _arc(p: Patch) -> bool:
 			_stopping = true
 			_stop_run("planet-exit")
 		else:
-			HomewardDirector.launch_planet(world, 1)
+			HomewardDirector.launch_planet(world, nk)
 		return true
 	return false
 

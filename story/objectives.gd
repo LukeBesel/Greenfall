@@ -331,6 +331,11 @@ func _goal_index(fold_earned: bool = false) -> int:
 	var g: Goals = goals()
 	if g == null or step < chain.size():
 		return -1
+	# [guide] data/goals.json is Verdance's list. After Ochre's own route
+	# ended at 25% it showed "Fit the thrusters" and "Clean Verdance to
+	# 15%" on Ochre. Other planets get next_planet_route() instead.
+	if PlanetSteps.planet() != "verdance" and not chain.is_empty():
+		return -1
 	if not chain.is_empty() and chain.back().get("id") == "hub_wake_4":
 		return g.verdance_card_index(fold_earned)
 	var c: Array[int] = g.current()
@@ -395,11 +400,34 @@ func _refresh_route() -> void:
 				and HubPlan.listed(hp.planet, hp.site) and not hp.current_step(hp.site).is_empty() \
 				and value_of(chain[step]) < target_of(chain[step]):
 			visit = hp.site
+	if settled and not back and route.is_empty() and PlanetSteps.planet() != "verdance":
+		route = next_planet_route()
 	if route != _home_route or visit != _visiting_yard:
 		_home_route = route
 		_visiting_yard = visit
 		_set_hex(-1)
 		changed.emit(step)
+
+
+## [guide] After a planet's own route (Ochre: 25% opens the next planet; crews keep cleaning
+## here). Coordinator call 15 Dec, per Lucas's design: the card says "Fly to <next planet>" with
+## the local survey as its second line, never another planet's goals and never blank. On the last
+## planet only the survey toward 100%. {} when there is no planet to name.
+func next_planet_route() -> Dictionary:
+	var here := Homeward.planet_index(PlanetSteps.planet())
+	if here < 0:
+		return {}
+	var name := Homeward.planet_name(here)
+	var share := Homeward.clean_share(here)
+	var keep := TranslationServer.translate("Restore %s to %d%% (%d%%)") % [name, 100, floori(share * 100.0 + 1e-8)]
+	var k := here + 1
+	if k >= Homeward.planets().size() or not Homeward.planet_open(k):
+		return {"id": "planet_keep", "type": "planet_pct", "_home_route": true, "target": 1.0,
+			"text": "Restore all five planets", "desc": keep}
+	var why := Homeward.flight_blocker(k)
+	return {"id": "next_planet", "type": "stat", "key": "planets_visited", "_home_route": true,
+		"target": float(GameState.stats.get("planets_visited", 0.0)) + 1.0,
+		"text": tr("Fly to %s") % Homeward.planet_name(k), "desc": keep if why == "" else why + "\n" + keep}
 
 
 ## The pilot may have handed sales to a Haul Bug before the tenth bale.

@@ -866,6 +866,13 @@ func test_ochre_optional_visit_keeps_the_drill_survey_until_the_earned_threshold
 	assert_gte(o.value_of(o.current()), o.target_of(o.current()))
 	assert_eq(GameState.flags.objective_step, survey)
 	assert_false(HubPlan.woken(7), "the last optional bill was never paid")
+	o.complete()
+	o._refresh_route()
+	var nxt := o.current()
+	assert_eq(nxt.get("id"), "next_planet", "after 25%% the card names the next planet, never blank (%s)" % nxt)
+	assert_eq(nxt.get("text"), "Fly to %s" % Homeward.planet_name(2))
+	assert_string_contains(str(nxt.get("desc")), Homeward.planet_name(1), "Ochre's own survey stays as the second line")
+	assert_ne(o.step_target(nxt).get("to"), "hex", "the beam goes to the rocket, not trash")
 	PlanetCfg.current = planet
 
 
