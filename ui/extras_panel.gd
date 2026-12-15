@@ -11,6 +11,7 @@ const VIEW_SIZE := Vector2(560, 315)
 
 var world: Node
 var is_open: bool = false
+var _hidden_hud: Array[CanvasLayer] = []  # [machines3] the HUD layers this screen hides while open
 var tab: String = "treasures"
 var _root: Control
 var _tab_btns: Dictionary = {}
@@ -124,6 +125,7 @@ func open_panel(p_tab: String = "") -> void:
 		get_tree().paused = true
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		EventBus.ui_modal_changed.emit(true)
+		_hidden_hud = HoloFrame.hide_hud(get_tree(), layer)  # [machines3] no HUD over the shelf
 		GameState.inc_stat("keepsakes_opened")
 	_set_tab(tab)
 
@@ -133,6 +135,7 @@ func close_panel() -> void:
 		return
 	is_open = false
 	_root.visible = false
+	HoloFrame.show_hud(_hidden_hud)
 	_tex_cache.clear()
 	get_tree().paused = false
 	EventBus.ui_modal_changed.emit(false)
@@ -420,6 +423,12 @@ func _build_weekly() -> void:
 		grid.add_child(chip)
 	if WeeklyChallenge.chips().is_empty():
 		right.add_child(_wrap(tr("No chips yet."), 14, MachineKit.MUTED))
+
+
+func _input(event: InputEvent) -> void:
+	if is_open and MachineKit.tab_closes(event):  # [machines3] Tab closes it, as it closes the workbench
+		close_panel()
+		get_viewport().set_input_as_handled()
 
 
 func _unhandled_input(event: InputEvent) -> void:

@@ -10,6 +10,7 @@ signal closed
 signal picked(site: int)
 
 var is_open: bool = false
+var _hidden_hud: Array[CanvasLayer] = []  # [machines3] the HUD layers this screen hides while open
 ## Rows to offer: [{"site": int, "name": String, "km": float}], in the order shown. [v6hubs]
 ## Optional per row: "town", "offer", "state", "robots", "tag" (HOME / NEXT STOP), "locked" (why it
 ## can't be flown to yet; its Fly button is off).
@@ -92,6 +93,7 @@ func open() -> void:
 	create_tween().tween_property(_root, "modulate:a", 1.0, 0.16)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	EventBus.ui_modal_changed.emit(true)
+	_hidden_hud = HoloFrame.hide_hud(get_tree(), layer)  # [machines3] no HUD over the list
 	Audio.play("blip", 1.0, -8.0)
 	if _first:
 		_first.call_deferred("grab_focus")
@@ -102,6 +104,7 @@ func close() -> void:
 		return
 	is_open = false
 	_root.visible = false
+	HoloFrame.show_hud(_hidden_hud)
 	EventBus.ui_modal_changed.emit(false)
 	closed.emit()
 
@@ -214,6 +217,12 @@ func _button(text: String) -> Button:
 	b.custom_minimum_size = Vector2(104, 40)
 	MachineKit.quiet(b)
 	return b
+
+
+func _input(event: InputEvent) -> void:
+	if is_open and MachineKit.tab_closes(event):  # [machines3] Tab closes it, as it closes the workbench
+		close()
+		get_viewport().set_input_as_handled()
 
 
 func _unhandled_input(event: InputEvent) -> void:

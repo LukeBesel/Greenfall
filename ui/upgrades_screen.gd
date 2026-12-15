@@ -554,6 +554,13 @@ func _input(event: InputEvent) -> void:
 		close_screen()
 		get_viewport().set_input_as_handled()
 		return
+	# [machines3] A machine's own screen (the Bot Bay) has no tab row: the shoulders step its list's
+	# categories (Build, Models, Robots, Fabricator) as they step the workbench's tabs. They did nothing.
+	if solo != "" and (event.is_action_pressed("ui_tab_next") or event.is_action_pressed("ui_tab_prev")):
+		if _panel is ListDetail:
+			(_panel as ListDetail).next_category(1 if event.is_action_pressed("ui_tab_next") else -1)
+		get_viewport().set_input_as_handled()
+		return
 	if solo == "" and (event.is_action_pressed("ui_tab_next") or event.is_action_pressed("ui_tab_prev")):
 		var order: Array[String] = []
 		for t: Dictionary in TABS:

@@ -17,6 +17,7 @@ const LINE := Color(0.92, 0.88, 0.8, 0.5)  # [machines] cream pencil, not a cyan
 
 var world: Node
 var is_open: bool = false
+var _hidden_hud: Array[CanvasLayer] = []  # [machines3] every HUD layer under the eyepiece
 var mode: String = "system"
 var entries: Array[Dictionary] = []
 var picked: int = -1
@@ -77,6 +78,7 @@ func open_view(pick: int = -1) -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if world and world.get("hud") != null:
 		world.hud.visible = false
+	_hidden_hud = HoloFrame.hide_hud(get_tree(), layer)  # [machines3] the streak line and toasts too
 	EventBus.ui_modal_changed.emit(true)
 	if Codex.unlock("sightings:first_light"):
 		EventBus.toast.emit(tr("Codex: First Light"), "info")
@@ -105,6 +107,7 @@ func close_view() -> void:
 	get_tree().paused = false
 	if world and world.get("hud") != null:
 		world.hud.visible = true
+	HoloFrame.show_hud(_hidden_hud)
 	EventBus.ui_modal_changed.emit(false)
 	closed.emit()
 
@@ -812,6 +815,12 @@ func _on_view_input(ev: InputEvent) -> void:
 			_dist = minf(_dist + 4.0, _dist_range().y)  # [camp]
 	elif ev is InputEventMouseMotion and _drag:
 		_yaw -= (ev as InputEventMouseMotion).relative.x * 0.005
+
+
+func _input(event: InputEvent) -> void:
+	if is_open and MachineKit.tab_closes(event):  # [machines3] Tab closes it, as it closes the workbench
+		close_view()
+		get_viewport().set_input_as_handled()
 
 
 func _unhandled_input(ev: InputEvent) -> void:

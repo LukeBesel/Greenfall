@@ -7,11 +7,14 @@ extends CanvasLayer
 var world: Node
 var director: GlimDirector
 var is_open: bool = false
+var _hidden_hud: Array[CanvasLayer] = []  # [machines3] the HUD layers this screen hides while open
 var _root: Control
 var _tracks: VBoxContainer
 var _looks: GlimLooksEditor
 var _money: Label
 var _first: Control
+var _bought_ms: int = -100000  # [machines3] the last Glim buy (one buy per press)
+var _bought_id: String = ""  # the track just bought: the focus stays on its row
 
 
 func _ready() -> void:
@@ -96,6 +99,7 @@ func open_panel() -> void:
 	if is_open:
 		return
 	is_open = true
+	_bought_id = ""
 	_looks.director = director
 	_rebuild()
 	_root.visible = true
@@ -104,6 +108,7 @@ func open_panel() -> void:
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	EventBus.ui_modal_changed.emit(true)
+	_hidden_hud = HoloFrame.hide_hud(get_tree(), layer)  # [machines3] no HUD over the panel
 	Audio.play("click", 1.2, -6.0)
 
 
@@ -111,6 +116,7 @@ func close_panel() -> void:
 	if not is_open:
 		return
 	is_open = false
+	HoloFrame.show_hud(_hidden_hud)
 	_root.visible = false
 	get_tree().paused = false
 	EventBus.ui_modal_changed.emit(false)
@@ -134,6 +140,9 @@ func _rebuild() -> void:
 	# [hud2] The focus starts on the first thing that can be bought; with nothing to buy yet (a fresh
 	# game), on the first row: every locked button says why in its tip (TipPanel), so the d-pad
 	# stops on each (MenuNav) and a pad player reads every reason, as the mouse does by pointing.
+	var kept: Node = _tracks.find_child("Buy_" + _bought_id, true, false) if _bought_id != "" else null
+	if kept is Button and not (kept as Button).disabled:
+		_first = kept as Control  # [machines3] after a buy the focus stays on the same track
 	if _first == null:
 		for c: Node in _tracks.find_children("*", "Button", true, false):
 			_first = c as Button
@@ -193,9 +202,17 @@ func _track_row(t: Dictionary) -> Control:
 		var ok: bool = GameState.can_afford_all(cost)
 		b.disabled = not ok
 		if not ok:
+			b.text = ListDetail.need_text(cost)  # [machines3] short: the button says what is missing (it showed the price)
 			b.add_theme_color_override("font_disabled_color", MachineKit.RED)
 		b.pressed.connect(func() -> void:
+			# [machines3] Enter / A pressed twice fast bought two levels: the rebuilt list put the
+			# focus on the new buy button before the second press came. A second buy this soon is
+			# the same press (ListDetail.REACT_MS).
+			if Time.get_ticks_msec() - _bought_ms < ListDetail.REACT_MS:
+				return
 			if Glim.buy(id):
+				_bought_ms = Time.get_ticks_msec()
+				_bought_id = id
 				Audio.play("upgrade", 1.1, -4.0)
 				if director:
 					director.refresh()
@@ -229,6 +246,12 @@ class Pips extends Control:
 		for i: int in of:
 			var r := Rect2(Vector2(i * 11.0, 0.0), Vector2(8.0, 8.0))
 			draw_rect(r, MachineKit.CREAM if i < have else Color(MachineKit.CREAM, 0.16))
+
+
+func _input(event: InputEvent) -> void:
+	if is_open and MachineKit.tab_closes(event):  # [machines3] Tab closes it, as it closes the workbench
+		close_panel()
+		get_viewport().set_input_as_handled()
 
 
 func _unhandled_input(event: InputEvent) -> void:

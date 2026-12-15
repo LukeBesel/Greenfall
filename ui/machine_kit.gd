@@ -229,6 +229,13 @@ void fragment() {
 	return cr
 
 
+## [machines3] The workbench key (Tab) closes any machine screen, as it closes the workbench. Only
+## the key: the same action's pad button (Y) means something on some screens (the Locker's
+## Randomize), and B closes them all already. Call it from _input: the focus would take Tab first.
+static func tab_closes(event: InputEvent) -> bool:
+	return event is InputEventKey and event.is_action_pressed("open_upgrades") and not event.is_echo()
+
+
 ## Open: a short fade while the frame settles 10 px into place.
 static func open_motion(c: Control) -> void:
 	var y: float = c.position.y

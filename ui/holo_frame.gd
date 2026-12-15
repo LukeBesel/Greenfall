@@ -51,6 +51,8 @@ static func hide_hud(tree: SceneTree, below: int) -> Array[CanvasLayer]:
 		return out
 	for n: Node in tree.root.find_children("*", "CanvasLayer", true, false):
 		var cl := n as CanvasLayer
+		if cl is FocusRing or cl.has_meta("over_screens"):  # [machines3] the focus mark and tips sit over every screen
+			continue
 		if cl.visible and cl.layer > 0 and cl.layer < below:
 			cl.visible = false
 			out.append(cl)
