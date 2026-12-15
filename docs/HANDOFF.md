@@ -130,6 +130,8 @@ Only a fresh Verdance landing sets wend_local_route. Continue retains the origin
 
 **Walk139 · Juno map gestures** Supersedes Walk136 controls. Click to mark one hex on release, drag to pan, Shift-drag to keep painting and right-drag to erase. Keys and pad remain available. Seven viewport pixels separate jitter from panning. A round trip or focus loss cannot commit a click. 89 tests passed across v8bot, crew_v6, sphere_crew and overlay_keys. Six catalogs validate. Confirm trackpad sensitivity and hint width on native Mac before signoff.
 
+**Walk141–142 · F011 review** Reproduced Fable 863f0903 in isolation with the current opening and tier tests (32 passed). Juno’s first Lantern and Scanner together can spend the first hire’s 150 cubes. Extended the existing warning to all visible upgrade rows while keeping purchases optional. Verified exact deficits and removal at 0, 60 and 90 spare cubes. 82 tests passed in guide clarity, bench tiers and opening pacing. No changes to grants, purchases or saves. The simulations do not establish human timings.
+
 ## How to verify a shared fix
 
 For each item, identify the affected family, trace the shared implementation and check for separate paths. Preserve intentional differences. Examples of coverage include

@@ -821,6 +821,37 @@ class HireVisitor extends Lumi:
 		carried.pop_back() # Exercise input priority without animating the drop.
 
 
+func test_first_hire_budget_warns_on_junos_upgrades_and_clears_with_spare_cubes() -> void:
+	var planet := PlanetCfg.current
+	PlanetCfg.current = "verdance"
+	Glim.set_found()
+	Research.grant("salvage_logic")
+	GameState.flags["bench_tier"] = 2
+	GameState.stats = {"hexes_cleaned": 1, "cubes_cashed": 8}
+	var w := _world()
+	w.fleet = autofree(SphereFleet.new())
+	var chain: Array = Economy.read_json(Objectives.PATH)["objectives"]
+	w.objectives = _objectives(w, chain.filter(func(d: Dictionary) -> bool: return d.id == "robot"))
+	GameState.currencies["parts"] = BigNum.from_float(40)
+	var kit := float(w.objectives.step_price().cubes)
+	var note := tr("After buying, you’ll need %s more for Scoopie.")
+	for extra: int in [0, 60, 90]:
+		GameState.currencies["cubes"] = BigNum.from_float(kit + extra)
+		var found := 0
+		for row: Dictionary in BenchLists.upgrades(w):
+			if row.id not in ["glim_scan", "glim_light"]:
+				continue
+			found += 1
+			assert_eq(row.state, "ready")
+			var gap := float(row.price.cubes) - extra
+			if gap > 0:
+				assert_true(row.desc.contains(note % Currencies.local_amount(gap)), row.id)
+			else:
+				assert_false(row.desc.contains("Scoopie"), row.id)
+		assert_eq(found, 2)
+	PlanetCfg.current = planet
+
+
 func test_funded_first_scoopie_waits_for_empty_hands_before_marking_the_bay() -> void:
 	var planet := PlanetCfg.current
 	PlanetCfg.current = "verdance"

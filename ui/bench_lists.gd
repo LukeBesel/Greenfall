@@ -144,12 +144,12 @@ static func upgrades(world: Node) -> Array:
 			var rs: String = str(Economy.upgrade_defs[id].get("requires_station", ""))
 			if rs == "" or Stations.built_in_state(rs):
 				machines.append(_upgrade_item(id, "machines"))
-	_first_hire_budget(world, lumi)
 	out.append_array(_trim(lumi))
 	out.append_array(_base(world))
 	out.append_array(_trim(machines))
 	out.append_array(_glim())
 	out.append_array(_rocket(world))
+	_first_hire_budget(world, out)
 	return out
 
 
