@@ -44,6 +44,10 @@ static func run_dev(so: SliceOrbit) -> void:
 			WalkTravel._send("jump", false)
 			await WalkTravel._wait(tree, 0.7)
 			far = maxf(far, OrbitUp.ground_dist(start, p.global_position))
+			if DevHooks.has("perch-why"):
+				print("%s   %s hop %d: %.2f m up, %.1f m away, perched %s, shut %s (try %.1f), perch t %.1f hops %d" % [TAG, dir, k,
+					p.sphere.altitude(p.global_position) - p.sphere_motor.ride_height, OrbitUp.ground_dist(start, p.global_position),
+					str(p._perched_up()), str(p._shut), p._shut_try, p._perch_t, p._perch_hops])
 		WalkTravel._send(dir, false)
 		if p.rescues > r0 or far > 15.0:
 			break

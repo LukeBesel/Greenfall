@@ -225,6 +225,7 @@ var _was_hop: bool = false
 var _shut_check: float = 0.0
 var _shut: bool = false
 var _shut_try: float = 0.0
+var _shut_from: Vector3 = Vector3.INF  # where he was first found shut in (the pocket)
 var rescues: int = 0
 
 
@@ -237,11 +238,20 @@ func _pocket_watch(delta: float, trying: bool) -> void:
 		if _shut_check <= 0.0 and not sphere_motor.grounded:
 			_shut_check = 0.2  # in the air: look when he is down
 		elif _shut_check <= 0.0:
-			_shut = _is_shut()
-			if _shut:
+			if _is_shut():
+				if not _shut and global_position.distance_to(_shut_from) > PERCH_SPAN_M:
+					_shut_from = global_position  # a new pocket (INF on the first one)
+				_shut = true
 				_shut_check = 1.5  # look again: he may hop or walk out
+			elif _shut and global_position.distance_to(_shut_from) <= PERCH_SPAN_M:
+				# [todo-qa] Up on a ledge inside the same pocket (Anvil's Furnace Row): the count
+				# goes on, so hopping between the pocket floor and its ledges can't put off the lift
+				# for ever. The lift itself still waits until he is back down and shut in.
+				_shut_check = 1.5
 			else:
+				_shut = false
 				_shut_try = 0.0
+				_shut_from = Vector3.INF
 	if not _shut:
 		return
 	if trying:
@@ -352,6 +362,7 @@ func _rescue() -> void:
 	_shut = false
 	_shut_try = 0.0
 	_shut_check = 0.0
+	_shut_from = Vector3.INF
 	var t: TargetReach = TargetReach.for_world(world, true, self)
 	if t == null:
 		return

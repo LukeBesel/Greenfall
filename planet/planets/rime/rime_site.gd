@@ -239,6 +239,9 @@ func _ground() -> void:
 	var cs := CollisionShape3D.new()
 	cs.shape = mesh.create_trimesh_shape()
 	body.add_child(cs)
+	# [todo-qa] Terrain, not a building: robots' obstacle circles skip it (boxed, this 88 m shell
+	# laid 900 circles over the base and Haul Bugs idled "inside" it), and reach probes treat it as floor.
+	body.add_to_group("ground")
 	_groups["always"].add_child(body)
 
 

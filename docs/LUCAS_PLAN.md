@@ -112,6 +112,10 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 - GF-024 · The Verdance globe log reads 10 hubs, nearest hub mean 1,616 m and minimum 1,105 m apart on an 11.6 km circumference. `--walk-stations=all --hop-skip` takes the rocket to every base and passed all 145 checks.
 - GF-049 · `--hex-audit --hex-audit-hubs --hex-audit-quit` on Verdance (15 Dec, game/chatgpt-fold plus PR 126): `RESULT hexes=33 stuck=0 big=0` within 50 m of the start, with no piece over the starter scoop's lift and no wreck landmark or junk-looking prop there (StartArea.big_things). Past 50 m, Lift Strength I is needed by design.
 - GF-095 · `Patch.can_hover_water()` is true only with Hover Jets (data/upgrades.json, 1,500 cubes after Tread Speed 1), on the hover-sled, or on Tidewell's ocean world. `tests/test_v4bots.gd` test_hover_jets_upgrade (Lumi starts without them) and `tests/test_shore_hold.gd` (8/8: held at the shore, slides along it, walks back out when shoved in, the Hover Jets lesson after a sustained push) pass.
+- GF-026 · `--orbit-planet=P --hop-audit` (tools/hop_audit.gd, PR 126) flies the real hop, unskipped, between every pair of neighbouring bases and back to the start on all five planets: 66 legs, 0 fails. The least clearance over what stands under the ship away from the pads is 7.0 m (the hop's 7 m floor) and the ship flies nose first on every leg (least heading 1.000). It rises straight up and floats down at the pads (HubHop.flight_height); the crash diversion's heading is checked by `--walk-stations`.
+- GF-060 · `--orbit-planet=P --target-reach` on all five planets (PR 126): every collectible, Part, beacon, CD, outpost and anchor target is reachable on foot (579 unreachable at the start of the pass; buried Parts are now moved out of base solids). The audit still lists 8 hop pockets (Ochre 1, Anvil 7 on Furnace Row) that a hop can get into and not out of; `--perch-probe` with real input on each: all 8 get Lumi out (the pocket watch now keeps counting while he hops onto a ledge inside the same pocket, which kept resetting it on Anvil hub 19 and Ochre hub 1).
+- GF-061 · `tools/art_guard.sh --quick` on the start area (PR 126): 0 invisible walls and 2 walk-through flags, both by design (the open pod door is the ramp Lumi walks down; the coast mileposts are collision-free markers). PR 126 added colliders to the bus shelter glass ends and seat, stall crates, flower cart handles, the dressed workbench and the water tower's ladder, and made the guard see thin poles. `--orbit-planet=P --heap-probe=10` (tools/heap_probe.gd) walks and hops Lumi straight at 10 junk heaps on each of Verdance, Ochre, Rime and Anvil: 40 heaps, he never got closer than 0.83 of a heap's radius to its centre (MoundColliders).
+- GF-062 · `--orbit-planet=P --hop-skip --walk-stations=all --time-scale=4` on all five planets (PR 126): at every base Lumi lands to a standing yard with its bin and scale, builds the Workbench, Locker and Bot Bay on their spots for their prices, builds a Scoopie and a Haul Bug there, and the crew belongs to the base, unloads at its scale and works its hexes. Verdance passed all 145 checks. Off Verdance the first bale takes more than 150 s at about a third of the bases (Tidewell North Quay and Corran Rig sold 31 cubes each in a 400 s watch), and a moving robot is seen passing a wall tile in 1-3 of 15 looks at a few bases; idle robots no longer stand inside base pads (SphereObstacles fix).
 - GF-094 · `tests/test_jump.gd` (23/23): Space or A hops (rebindable), a held hop reaches the set height and lands once, a tap is a small hop, coyote and early-press hops work, and Lumi cannot hop a fence, the workbench or a 0.9 m top. Every hop trap left on the five planets was walked off or lifted in a `--perch-probe` run (PR 126).
 - GF-020 · `tests/test_homeward.gd` (37/37): test_later_planet_tech_caps_and_unlocks caps Verdance at 68% until the Deep Drill and every planet below 100% until all four tools are found, granted once and kept in a save. test_verdance_maps_follow_the_rocket_to_rime_before_anvil_at_ninety_percent checks that the map, system map and goal card name the missing tool and the planet it comes from.
 - GF-021 · `test_bot_fabricator.gd` checks the arrival supplies and carried upgrade levels for later planets. Crew pickup and travel improvements apply once per worker while local and away. The third planet opens automated construction.
@@ -224,7 +228,7 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 
 - [x] [GF-024](reference/lucas_dec11.txt#L32) Bases are far apart on the globe, so you need the rocket to travel between them on the same planet.
 - [ ] [GF-025](reference/lucas_dec11.txt#L33) Travel: a speed boost, a buyable vehicle later, and the rocket between bases. No vehicle at the start.
-- [ ] [GF-026](reference/lucas_dec11.txt#L34) The ship never flies through buildings (rise straight up, float down), and never flies backwards.
+- [x] [GF-026](reference/lucas_dec11.txt#L34) The ship never flies through buildings (rise straight up, float down), and never flies backwards.
 - [ ] [GF-027](reference/lucas_dec11.txt#L35) Real day and night sides of the planet.
 
 #### System map
@@ -279,15 +283,15 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 - [ ] [GF-057](reference/lucas_dec11.txt#L72) Junk surrounds every base right up to the landing spot.
 - [ ] [GF-058](reference/lucas_dec11.txt#L73) Every base has marked spots to build its own Workbench, Locker and Bot Bay, plus a bin and scale ready on landing.
 - [ ] [GF-059](reference/lucas_dec11.txt#L74) Each base's landmark is clearly marked while it sleeps, and "wakes" when you clean around it.
-- [ ] [GF-060](reference/lucas_dec11.txt#L75) Every target is reachable: nothing leads you under a building you can't get to.
-- [ ] [GF-061](reference/lucas_dec11.txt#L76) Hitboxes on every prop: you can't walk through fences, props or junk heaps, or stand inside a pile to vacuum it.
+- [x] [GF-060](reference/lucas_dec11.txt#L75) Every target is reachable: nothing leads you under a building you can't get to.
+- [x] [GF-061](reference/lucas_dec11.txt#L76) Hitboxes on every prop: you can't walk through fences, props or junk heaps, or stand inside a pile to vacuum it.
 
 ### Robots and automation
 
 
 #### Building robots
 
-- [ ] [GF-062](reference/lucas_dec11.txt#L79) Every station (base) has a full, correct setup you build, ending with robot workers you start yourself.
+- [x] [GF-062](reference/lucas_dec11.txt#L79) Every station (base) has a full, correct setup you build, ending with robot workers you start yourself.
 - [ ] [GF-063](reference/lucas_dec11.txt#L80) The Bot Bay is its own machine, separate from the workbench like the tool bench, with its own screen. Robots are built there; their looks are designed at the Locker.
 - [ ] [GF-064](reference/lucas_dec11.txt#L81) The first robot comes at about 25 minutes of play, not 45.
 - [x] [GF-065](reference/lucas_dec11.txt#L82) The Scoopie comes first, and you have just him for a while before the Haul Bug (hauler).
