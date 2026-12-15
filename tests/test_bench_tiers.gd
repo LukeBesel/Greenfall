@@ -42,6 +42,27 @@ func test_fresh_game_is_tier_one_with_only_upgrades_and_build() -> void:
 		assert_false(UpgradesScreen.tab_visible(tab), "%s is shut on a fresh bench" % tab)
 
 
+## [GF-158] Owner (11 Dec): "Locked tabs show a lock and can't be opened."
+func test_shut_tabs_show_a_lock_and_do_not_open() -> void:
+	var scr := UpgradesScreen.new()
+	add_child_autofree(scr)
+	var by_id: Dictionary = {}
+	for i: int in UpgradesScreen.TABS.size():
+		by_id[str(UpgradesScreen.TABS[i]["id"])] = scr._tab_buttons[i]
+	var rb: Button = by_id["research"]
+	assert_true(rb.visible, "the shut Research tab is on the row")
+	assert_true(rb.disabled, "and cannot be pressed")
+	var lk: Control = rb.get_node_or_null("Lock") as Control
+	assert_true(lk != null and lk.visible, "it shows a lock")
+	assert_string_contains(rb.tooltip_text, UpgradesScreen.tab_lock_reason("research"))
+	assert_false((by_id["bots"] as Button).visible, "the Bot Bay's robots never sit on the workbench row")
+	assert_false((by_id["patch"] as Button).disabled, "Upgrades is open")
+	GameState.flags["bench_tier"] = 3
+	scr._style_tabs()
+	assert_false(rb.disabled, "a bench tier opens it")
+	assert_false(lk.visible, "and the lock goes")
+
+
 func test_earning_cubes_alone_opens_no_tab() -> void:
 	assert_eq(BenchTiers.tier(), 1)  # the save's tier is fixed now
 	GameState.stats["cubes_earned_total"] = BigNum.from_float(1.0e6).serialize()

@@ -408,6 +408,23 @@ job_home_rocket_save() {
 	fi
 }
 
+job_walk_machines() {
+	# [machines2] Every machine screen with real keys and pad buttons (tools/walk_machines.gd): E opens it,
+	# the HUD hides, W is ignored, up/down/RB/LB, one buy per double press, a refusal says why, Esc /
+	# Tab / B close it, 20 quick opens leave nothing behind, a Quit and Continue keeps what was bought.
+	run walk_machines -- --fresh --orbit --no-intro --walk-machines --save-dir=check_exit_machines_$$
+}
+
+job_walk_menus_title() {
+	# [menus] The title, settings (every tab and row) and the pause menu with keys, d-pad, stick and
+	# mouse at three window sizes and two interface scales (tools/walk_menus.gd).
+	run walk_menus_title -- --menu --walk-menus --save-dir=check_exit_menus_$$
+}
+
+job_walk_menus_game() {
+	run walk_menus_game -- --fresh --orbit --no-intro --walk-menus --save-dir=check_exit_menusg_$$
+}
+
 job_quit15() {
 	run quit15 -- --fresh --quit-after=15
 }

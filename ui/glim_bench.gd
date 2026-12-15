@@ -10,7 +10,7 @@ var _rows: Dictionary = {}  # track id -> BenchRow
 
 func _ready() -> void:
 	add_theme_constant_override("separation", 10)
-	add_child(BenchKit.caps(tr("Juno")))
+	add_child(MachineKit.eyebrow(tr("Juno")))
 	for t: Variant in Glim.tracks():
 		var id: String = str((t as Dictionary)["id"])
 		var row := BenchRow.new()
@@ -56,5 +56,7 @@ func refresh() -> void:
 		var mx: int = Glim.max_tier(id)
 		var maxed: bool = tier >= mx
 		var reason: String = reason_text(id)
-		row.show_entry(tr(str(t.get("name", id))), "%d / %d" % [tier, mx], tr(str(t.get("desc", ""))),
-			{} if maxed else Glim.next_cost(id), tr("Maxed") if maxed else tr("Upgrade"), reason, HubBuilds.not_enough(reason))
+		var cost: Dictionary = {} if maxed else Glim.next_cost(id)
+		var lv: String = (tr("Level %d") % tier) if maxed else ("%d → %d" % [tier, tier + 1])
+		row.show_entry(tr(str(t.get("name", id))), lv, tr(str(t.get("desc", ""))),
+			cost, tr("Maxed") if maxed else BuildPanel.verb_or_why(tr("Upgrade"), cost, reason), reason, HubBuilds.not_enough(reason))

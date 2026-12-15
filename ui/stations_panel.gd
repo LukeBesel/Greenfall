@@ -141,3 +141,12 @@ func refresh(entry: Button = null) -> void:
 	for c: UpgradeCard in _cards:
 		c.refresh()
 	_wire_focus()
+
+
+## The first sentence of a description (the rows stay one plain line each).
+static func first_sentence(s: String) -> String:
+	for stop: String in ["。", ". "]:
+		var i: int = s.find(stop)
+		if i > 0:
+			return s.substr(0, i + (1 if stop == ". " else stop.length()))
+	return s

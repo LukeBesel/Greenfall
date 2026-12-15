@@ -197,4 +197,6 @@ func test_title_focus_sound_follows_the_interface_slider() -> void:
 	assert_eq(SoundCfg.bus_of("focus"), "UI", "moving over a title button is an Interface sound")
 	for f: String in ["main_menu", "profile_picker", "world_picker"]:
 		var code: String = FileAccess.get_file_as_string("res://ui/%s.gd" % f)
-		assert_true(code.contains("Audio.play(\"focus\""), "%s plays it on focus" % f)
+		# [menus] the title's own pages play it through UISfx, which is on the UI bus too
+		assert_true(code.contains("Audio.play(\"focus\"") or code.contains("UISfx.play(&\"focus\""), "%s plays it on focus" % f)
+	assert_eq(UISfx.BUS, "UI", "UISfx plays on the Interface bus")

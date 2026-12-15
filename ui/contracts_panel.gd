@@ -20,26 +20,41 @@ var _row_refs: Array[Dictionary] = []
 func _ready() -> void:
 	add_theme_constant_override("separation", 14)
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	size_flags_vertical = Control.SIZE_EXPAND_FILL  # [machines2] fills the page: the foot line sits at its bottom
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 14)
 	add_child(head)
 	var t: Label = BenchKit.title(tr("Requests"))
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	t.visible = false  # [machines] the tab already says it; the head keeps the count
 	head.add_child(t)
-	_done = UITheme.label("", BenchKit.BODY_SIZE, UITheme.MUTED)
+	var hs := Control.new()
+	hs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(hs)
+	_done = MachineKit.eyebrow("", MachineKit.MUTED)
 	_done.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	head.add_child(_done)
-	var lc: Array = BenchKit.card(Color(UITheme.GOLD, 0.7))
+	var lc: Array = BenchKit.card(MachineKit.SEAM)
 	_live_card = lc[0]
 	add_child(_live_card)
-	_live = BenchKit.body("", UITheme.GOLD, 19)
+	_live = BenchKit.body("", MachineKit.CREAM, 18)
 	(lc[1] as VBoxContainer).add_child(_live)
 	_rows = VBoxContainer.new()
-	_rows.add_theme_constant_override("separation", 10)
+	_rows.add_theme_constant_override("separation", 6)
 	add_child(_rows)
-	_sort_hint = BenchKit.body("", BenchKit.HOLO, 19)
+	_sort_hint = BenchKit.body("", MachineKit.CREAM, 19)
 	add_child(_sort_hint)
-	_next = BenchKit.body("", UITheme.CREAM)
+	# [machines2] The next reward is the page's foot line, under a hairline at the bottom.
+	var push := Control.new()
+	push.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	push.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(push)
+	var rule := ColorRect.new()
+	rule.color = MachineKit.SEAM
+	rule.custom_minimum_size = Vector2(0, 1)
+	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(rule)
+	_next = BenchKit.body("", MachineKit.MUTED, 16)
 	add_child(_next)
 	refresh(true)
 
@@ -97,7 +112,7 @@ func _press_hint() -> String:
 
 
 func refresh(force: bool = false) -> void:
-	_done.text = tr_n("%d done", "%d done", Contracts.done_total()) % Contracts.done_total()
+	_done.text = (tr_n("%d done", "%d done", Contracts.done_total()) % Contracts.done_total()).to_upper()
 	var ev: WorldEvents = world.get("events") as WorldEvents if world else null
 	var live: bool = ev != null and not ev.active.is_empty()
 	_live_card.visible = live
@@ -145,21 +160,24 @@ func _rebuild() -> void:
 		var st: String = str(s.get("state", "wait"))
 		var done: bool = st == "done"
 		var pc := PanelContainer.new()
-		pc.add_theme_stylebox_override("panel", BenchKit.holo(Color(BenchKit.OK, 0.7) if done else Color(BenchKit.HOLO, 0.22), BenchKit.CARD_BG, 0.9 if done else 0.3, 10, 12))
+		# [machines] A plain inset line per request; a finished one gets an olive edge.
+		var psb: StyleBoxFlat = MachineKit.fill(MachineKit.STEEL_DOWN, 3, 12, Color(MachineKit.OLIVE, 0.6) if done else MachineKit.SEAM)
+		psb.content_margin_top = 7  # [machines2] slimmer lines: three requests fit at 1.5x on 1280x720
+		psb.content_margin_bottom = 7
+		pc.add_theme_stylebox_override("panel", psb)
 		_rows.add_child(pc)
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 16)
 		pc.add_child(row)
 		var refs: Dictionary = {"i": i}
 		var text: String = tr("A new request is on its way") if st == "wait" else Contracts.text_of(s)
-		var tl: Label = UITheme.label(text, 21, UITheme.CREAM if st != "wait" else UITheme.MUTED)
-		tl.add_theme_constant_override("outline_size", 0)
+		var tl: Label = MachineKit.text(text, 19, MachineKit.CREAM if st != "wait" else MachineKit.MUTED, MachineKit.head_font())
 		tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tl.clip_text = true
 		tl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		tl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(tl)
-		var cnt: Label = UITheme.label("", 20, UITheme.MUTED)
+		var cnt: Label = MachineKit.text("", 18, MachineKit.MUTED, MachineKit.head_font())
 		cnt.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		cnt.custom_minimum_size = Vector2(90, 0)
 		cnt.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -170,15 +188,15 @@ func _rebuild() -> void:
 			pay.custom_minimum_size = Vector2(110, 0)
 			pay.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			var pid: String = "parts" if str(s.get("pay", "cubes")) == "parts" else "cubes"
-			pay.add_child(UITheme.label("+", 20, UITheme.GREEN))
-			pay.add_child(CurrencyIcon.new(pid, 22.0))
-			var al: Label = UITheme.label("", 20, UITheme.GREEN)
-			al.add_theme_constant_override("outline_size", 0)
+			pay.add_child(MachineKit.text("+", 18, MachineKit.MUTED, MachineKit.head_font()))
+			pay.add_child(CurrencyIcon.new(pid, 18.0))
+			var al: Label = MachineKit.text("", 18, MachineKit.CREAM, MachineKit.head_font())
 			pay.add_child(al)
 			refs["reward"] = al
 			row.add_child(pay)
 		var b := BenchKit.big_button(tr("Claim"))
-		b.custom_minimum_size = Vector2(150, 48)
+		b.custom_minimum_size = Vector2(130, 36)
+		b.add_theme_font_size_override("font_size", 17)
 		b.size_flags_horizontal = Control.SIZE_SHRINK_END
 		b.disabled = not done
 		if not done:
@@ -186,6 +204,10 @@ func _rebuild() -> void:
 		elif i >= focused and target == null:
 			target = b
 		b.visible = st != "wait"
+		if not done:  # [machines] no row of grey buttons: Claim shows (amber) once there is something to claim
+			b.modulate.a = 0.0
+			b.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			b.focus_mode = Control.FOCUS_NONE
 		b.pressed.connect(func() -> void:
 			var c: Contracts = _contracts()
 			if c and c.claim(i) > 0.0:
@@ -224,8 +246,8 @@ func _tick() -> void:
 				cnt.text = _clock(float(s.get("wait", 0.0)))
 			"done":
 				cnt.text = "%d / %d" % [int(s.get("n", 1)), int(s.get("n", 1))]
-				cnt.add_theme_color_override("font_color", UITheme.GREEN)
+				cnt.add_theme_color_override("font_color", MachineKit.OLIVE)
 			_:
 				var have: float = Contracts.count_of(s, c.live_value(s)) if c else 0.0
 				cnt.text = "%d / %d" % [int(have), int(s.get("n", 1))]
-				cnt.add_theme_color_override("font_color", UITheme.CREAM)
+				cnt.add_theme_color_override("font_color", MachineKit.CREAM)

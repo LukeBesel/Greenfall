@@ -626,15 +626,16 @@ func _poll_input(delta: float) -> void:
 	var panel_off: bool = _panel == null or _panel.collapsed or _ui_hidden
 	var fast: float = 2.5 if Input.is_physical_key_pressed(KEY_SHIFT) else 1.0
 	var inv: float = -1.0 if Settings.invert_y else 1.0
+	var invx: float = -1.0 if Settings.invert_x else 1.0  # [menus] Invert look X (the sticks, as invert_y)
 	# Look / orbit: right stick always; left stick too when the panel isn't using it.
-	var look := Vector2(_axis(pad, JOY_AXIS_RIGHT_X), _axis(pad, JOY_AXIS_RIGHT_Y) * inv)
+	var look := Vector2(_axis(pad, JOY_AXIS_RIGHT_X) * invx, _axis(pad, JOY_AXIS_RIGHT_Y) * inv)
 	var move := Vector2.ZERO
 	if panel_off:
 		var ls := Vector2(_axis(pad, JOY_AXIS_LEFT_X), _axis(pad, JOY_AXIS_LEFT_Y))
 		if free:
 			move += ls
 		else:
-			look += ls * Vector2(1.0, inv)
+			look += ls * Vector2(invx, inv)  # [menus]
 	var kx: float = _key(KEY_D) - _key(KEY_A)
 	var ky: float = _key(KEY_S) - _key(KEY_W)
 	if free:
@@ -839,7 +840,7 @@ func _unhandled_input(event: InputEvent) -> void:
 ## camera's look (SphereInput.mouse_look): screen pixels, so a drag turns the same in a window, full
 ## screen and at any UI scale (event.relative shrinks as the interface scale grows).
 static func drag_turn(mm: InputEventMouseMotion) -> Vector2:
-	return SphereInput.mouse_look(mm, -1.0 if Settings.invert_y else 1.0) * Settings.mouse_sensitivity * 1.2
+	return SphereInput.mouse_look(mm, -1.0 if Settings.invert_y else 1.0, -1.0 if Settings.invert_x else 1.0) * Settings.mouse_sensitivity * 1.2  # [menus] Invert look X
 
 
 func _set_ui_hidden(h: bool) -> void:

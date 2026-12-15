@@ -13,10 +13,11 @@ extends CanvasLayer
 signal closed
 
 const SOLAR_PATH: String = "res://data/solar_system.json"
-const LINE := Color(0.78, 0.92, 1.0, 0.55)
+const LINE := Color(0.92, 0.88, 0.8, 0.5)  # [machines] cream pencil, not a cyan hologram
 
 var world: Node
 var is_open: bool = false
+var _hidden_hud: Array[CanvasLayer] = []  # [machines3] every HUD layer under the eyepiece
 var mode: String = "system"
 var entries: Array[Dictionary] = []
 var picked: int = -1
@@ -77,6 +78,7 @@ func open_view(pick: int = -1) -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if world and world.get("hud") != null:
 		world.hud.visible = false
+	_hidden_hud = HoloFrame.hide_hud(get_tree(), layer)  # [machines3] the streak line and toasts too
 	EventBus.ui_modal_changed.emit(true)
 	if Codex.unlock("sightings:first_light"):
 		EventBus.toast.emit(tr("Codex: First Light"), "info")
@@ -105,6 +107,7 @@ func close_view() -> void:
 	get_tree().paused = false
 	if world and world.get("hud") != null:
 		world.hud.visible = true
+	HoloFrame.show_hud(_hidden_hud)
 	EventBus.ui_modal_changed.emit(false)
 	closed.emit()
 
@@ -237,14 +240,21 @@ func _build() -> void:
 	var col := VBoxContainer.new()
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	margin.add_child(col)
-	_title = UITheme.label("", 15, Color(0.86, 0.95, 1.0, 0.9))
-	col.add_child(_title)
+	# [machines] The telescope's blue-grey enamel in the header; plain cream readouts.
+	var head: HBoxContainer = MachineKit.header(" ", tr("Look at the worlds you have visited."), "telescope")
+	head.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_child(head)
+	_title = head.find_children("*", "Label", true, false)[0] as Label
+	var gap := Control.new()
+	gap.custom_minimum_size = Vector2(0, 10)
+	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_child(gap)
 	var top := HBoxContainer.new()
 	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	top.add_theme_constant_override("separation", 24)
 	col.add_child(top)
-	_left = UITheme.label("", 14, Color(0.82, 0.92, 0.98, 0.85))
-	_right = UITheme.label("", 14, Color(0.82, 0.92, 0.98, 0.85))
+	_left = MachineKit.text("", 15, MachineKit.CREAM, MachineKit.head_font())
+	_right = MachineKit.text("", 15, MachineKit.CREAM, MachineKit.head_font())
 	_right.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	for label: Label in [_left, _right]:
 		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -254,7 +264,7 @@ func _build() -> void:
 	fill.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.add_child(fill)
-	_hint = UITheme.label("", 13, UITheme.MUTED)
+	_hint = MachineKit.text("", 15, MachineKit.MUTED)
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD
 	col.add_child(_hint)
@@ -272,6 +282,7 @@ func _button(text: String, cb: Callable, w: float = 150.0) -> Button:
 	b.text = text
 	b.custom_minimum_size = Vector2(w, 40)
 	b.focus_mode = Control.FOCUS_ALL
+	MachineKit.quiet(b)
 	b.pressed.connect(cb)
 	_bar.add_child(b)
 	# Left and right follow the same order across a wrap as on one row.
@@ -419,7 +430,7 @@ func _build_orrery() -> void:
 		n.add_child(l)
 	var ring_mat := StandardMaterial3D.new()
 	ring_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	ring_mat.albedo_color = Color(0.7, 0.85, 1.0, 0.16)
+	ring_mat.albedo_color = Color(0.92, 0.88, 0.8, 0.14)
 	ring_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	for i: int in entries.size():
 		var en: Dictionary = entries[i]
@@ -448,7 +459,7 @@ func _build_orrery() -> void:
 		lab.pixel_size = 0.03
 		lab.outline_size = 0
 		lab.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		lab.modulate = Color(0.85, 0.93, 1.0, 0.85 if bool(en["visited"]) or bool(en["here"]) else 0.4)
+		lab.modulate = Color(0.92, 0.88, 0.8, 0.85 if bool(en["visited"]) or bool(en["here"]) else 0.4)
 		lab.position = Vector3(0, pr + 1.4, 0)
 		p.add_child(lab)
 		if bool(en["here"]):
@@ -459,7 +470,7 @@ func _build_orrery() -> void:
 		_planet_nodes.append(p)
 	_sel_ring = MeshInstance3D.new()
 	_sel_ring.mesh = ProcMesh.torus(2.0, 2.1, 48, 3)
-	_sel_ring.material_override = _glow_mat(Color(0.6, 0.9, 1.0), 1.6)
+	_sel_ring.material_override = _glow_mat(Color(0.92, 0.88, 0.8), 1.2)
 	_orrery.add_child(_sel_ring)
 	_sel_ring.visible = false
 
@@ -826,22 +837,11 @@ func _draw_reticle() -> void:
 	var r: float = s.y * (0.12 if mode == "remote" else 0.0)
 	if r <= 0.0:
 		return
-	_reticle.draw_arc(c, r, 0.0, TAU, 96, Color(col.r, col.g, col.b, 0.35), 1.2, true)
+	# [machines] A plain sight: a faint circle and four short marks (no tick ring, no scale bar).
+	_reticle.draw_arc(c, r, 0.0, TAU, 96, Color(col.r, col.g, col.b, 0.3), 1.0, true)
 	for k: int in 4:
 		var d: Vector2 = Vector2.RIGHT.rotated(k * PI * 0.5)
-		_reticle.draw_line(c + d * (r + 6.0), c + d * (r + 26.0), col, 1.2, true)
-		_reticle.draw_line(c + d * 6.0, c + d * 16.0, Color(col.r, col.g, col.b, 0.4), 1.0, true)
-	for k: int in 36:
-		var a: float = k * TAU / 36.0
-		var d2: Vector2 = Vector2.RIGHT.rotated(a)
-		var l: float = 6.0 if k % 3 == 0 else 3.0
-		_reticle.draw_line(c + d2 * (r - l), c + d2 * r, Color(col.r, col.g, col.b, 0.3), 1.0, true)
-	# Range marks: a short scale bar bottom-right of the reticle.
-	var y: float = c.y + r + 40.0
-	_reticle.draw_line(Vector2(c.x - 40.0, y), Vector2(c.x + 40.0, y), Color(col.r, col.g, col.b, 0.35), 1.0, true)
-	for k: int in 5:
-		var x: float = c.x - 40.0 + k * 20.0
-		_reticle.draw_line(Vector2(x, y - 3.0), Vector2(x, y + 3.0), Color(col.r, col.g, col.b, 0.35), 1.0, true)
+		_reticle.draw_line(c + d * (r + 6.0), c + d * (r + 20.0), col, 1.0, true)
 
 
 func _on_view_input(ev: InputEvent) -> void:
@@ -855,6 +855,12 @@ func _on_view_input(ev: InputEvent) -> void:
 			_dist = minf(_dist + 4.0, _dist_range().y)  # [camp]
 	elif ev is InputEventMouseMotion and _drag:
 		_yaw -= (ev as InputEventMouseMotion).relative.x * 0.005
+
+
+func _input(event: InputEvent) -> void:
+	if is_open and MachineKit.tab_closes(event):  # [machines3] Tab closes it, as it closes the workbench
+		close_view()
+		get_viewport().set_input_as_handled()
 
 
 func _unhandled_input(ev: InputEvent) -> void:

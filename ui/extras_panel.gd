@@ -11,6 +11,7 @@ const VIEW_SIZE := Vector2(560, 315)
 
 var world: Node
 var is_open: bool = false
+var _hidden_hud: Array[CanvasLayer] = []  # [machines3] the HUD layers this screen hides while open
 var tab: String = "treasures"
 var _root: Control
 var _tab_btns: Dictionary = {}
@@ -113,6 +114,7 @@ func open_panel(p_tab: String = "") -> void:
 		(_tab_btns[k] as Button).visible = k in tabs
 	if not is_open:
 		is_open = true
+		_hidden_hud = HoloFrame.hide_hud(get_tree(), layer)  # [machines3] no HUD over this screen
 		_root.visible = true
 		_root.modulate.a = 0.0
 		create_tween().tween_property(_root, "modulate:a", 1.0, 0.15)
@@ -127,6 +129,7 @@ func close_panel() -> void:
 	if not is_open:
 		return
 	is_open = false
+	HoloFrame.show_hud(_hidden_hud)
 	_root.visible = false
 	_tex_cache.clear()
 	get_tree().paused = false
@@ -371,6 +374,12 @@ func _build_nursery() -> void:
 		b.add_theme_color_override("font_color", UITheme.GOLD if _confirm == key else (UITheme.CREAM if why == "" else UITheme.MUTED))
 		if _confirm == key:
 			_first = b
+
+
+func _input(event: InputEvent) -> void:
+	if is_open and MachineKit.tab_closes(event):  # [machines3] Tab closes it, as it closes the workbench
+		close_panel()
+		get_viewport().set_input_as_handled()
 
 
 func _unhandled_input(event: InputEvent) -> void:

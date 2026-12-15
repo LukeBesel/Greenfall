@@ -490,3 +490,29 @@ class Priority extends VBoxContainer:
 		var active := _wire()
 		if not active.is_empty():
 			active[0].grab_focus()
+
+
+## A quiet price: currency icon and the number, muted (red where you are short).
+static func cost_row(cost: Dictionary) -> HBoxContainer:
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 4)
+	hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var f: Dictionary = Currencies.fold(cost)
+	var any: bool = false
+	for id: String in Currencies.IDS:
+		var v: float = float(f.get(id, 0.0))
+		if v <= 0.0:
+			continue
+		if any:
+			var g := Control.new()
+			g.custom_minimum_size = Vector2(6, 0)
+			hb.add_child(g)
+		any = true
+		var ok: bool = GameState.can_afford(id, BigNum.from_float(v))
+		var ic := CurrencyIcon.new(id, 16, Color(CurrencyIcon.tint(id), 0.8))
+		ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		hb.add_child(ic)
+		var l: Label = MachineKit.text(Settings.fmt(BigNum.from_float(ceilf(v - 0.0001))), 15, MachineKit.MUTED if ok else MachineKit.RED, MachineKit.head_font())
+		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		hb.add_child(l)
+	return hb

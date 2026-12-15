@@ -1380,7 +1380,7 @@ static func _part_research1() -> void:
 	_check(BenchTiers.tier() >= 3, "research1: clicking its price tag adds the desk (tier %d)" % BenchTiers.tier())
 	await tree.create_timer(1.2).timeout  # the tabs refresh once a second
 	var rb: Button = _tab_button("research")
-	_check(rb != null and rb.visible, "research1: the Research tab is there now")
+	_check(rb != null and rb.visible and not rb.disabled, "research1: the Research tab is open now")  # [GF-158] shut tabs show with a lock
 	if rb == null:
 		return
 	await _click(rb)
@@ -1447,7 +1447,7 @@ static func _part_base3() -> void:
 	_check(BenchTiers.tier() >= 4, "base3: clicking the Request Board's price tag adds it (tier %d)" % BenchTiers.tier())
 	await tree.create_timer(1.2).timeout
 	var cb: Button = _tab_button("contracts")
-	_check(cb != null and cb.visible, "base3: the Requests tab is there")
+	_check(cb != null and cb.visible and not cb.disabled, "base3: the Requests tab is open")
 	if cb:
 		await _click(cb)
 	await tree.create_timer(1.2).timeout
@@ -1468,7 +1468,7 @@ static func _part_base3() -> void:
 	await _reload("Request Board bought, no request taken", board)
 	ld = await _open_bench()
 	cb = _tab_button("contracts")
-	_check(cb != null and cb.visible, "after the reload the Requests tab is there")
+	_check(cb != null and cb.visible and not cb.disabled, "after the reload the Requests tab is open")
 	if cb:
 		await _click(cb)
 	await tree.create_timer(1.2).timeout

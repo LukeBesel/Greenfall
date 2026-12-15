@@ -146,5 +146,5 @@ The eighteen CD covers in `ui/juno_sleeves.png` and `ui/old_world_records.png` w
 | Terrain Red 01 (`terrain_red_01`) | texture | Rob Tuytel | CC0 | https://polyhaven.com/a/terrain_red_01 |
 
 ## Fonts
-Interface typeface: Barlow by Jeremy Tribby (SIL Open Font License 1.1, `ui/fonts/barlow/OFL_Barlow.txt`). Godot's built-in default font (Open Sans, OFL/Apache) and Noto Sans CJK subsets cover the remaining scripts.
+Interface typeface: Barlow by Jeremy Tribby (SIL Open Font License 1.1, `ui/fonts/barlow/OFL_Barlow.txt`). Godot's built-in default font (Open Sans, OFL/Apache) and Noto Sans CJK subsets cover the remaining scripts. Symbols Barlow lacks (ẞ, arrows, notes, ticks, shapes) come from a subset of DejaVu Sans (Bitstream Vera licence, public-domain changes; `ui/fonts/symbols/LICENSE_DejaVu.txt`).
 
