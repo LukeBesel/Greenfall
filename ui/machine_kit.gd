@@ -240,9 +240,11 @@ static func tab_closes(event: InputEvent) -> bool:
 static func open_motion(c: Control) -> void:
 	var y: float = c.position.y
 	c.modulate.a = 0.0
-	c.position.y = y + 10.0
 	var tw := c.create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	tw.tween_property(c, "modulate:a", 1.0, 0.16)
+	if Settings.reduced_motion:  # [a11y] reduced motion: the fade alone, no slide
+		return
+	c.position.y = y + 10.0
 	tw.tween_property(c, "position:y", y, 0.2)
 
 
