@@ -341,7 +341,7 @@ func _beat_memory() -> bool:
 		lumi.beam_at(g + Vector3(0.1 + sin(t * 0.8) * 0.3, 0.1, 0.3))
 		if t > 1.0 and said == 0:
 			said = 1
-			c.wren(tr("Remember the garden deck? You watered every bed twice, just to be sure."), 2)
+			c.wren(tr("Remember the garden deck? You checked every bed twice, just to be sure."), 2)
 		if t > 5.8 and said == 1:
 			said = 2
 			c.wren(tr("Every patch you clean down there turns into a bed like these. You're not lost, Lumi. You're bringing it back."), 2)
@@ -369,7 +369,7 @@ func _beat_glow() -> void:
 	if Homeward.current_planet() == 0:
 		EventBus.toast.emit(tr("Bloom Core 50%: Lumi's glow is back, brighter than it has been in years."), "story")
 		if world.get("wren") != null:
-			world.wren.line_started.emit(tr("Half charged. You're glowing, Lumi. Properly glowing. I'd forgotten you could be this bright."), 2)
+			world.wren.line_started.emit(tr("Half charged. You are glowing, Lumi."), 2)
 	await get_tree().create_timer(2.0).timeout
 
 

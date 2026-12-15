@@ -492,7 +492,7 @@ func delivery_line(order: Dictionary) -> String:
 	if u.is_empty():
 		return ""
 	if order.has("from") and u.mode == "hello":
-		return tr("On my way to work.")
+		return tr("Heading to work.")
 	return CrewTalk.line(crew, u)
 
 

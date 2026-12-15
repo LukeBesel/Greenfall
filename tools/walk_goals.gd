@@ -8,7 +8,7 @@ extends RefCounted
 ##        stat   "Pick up 15 pieces of trash"  hold the scoop button at junk     -> junk_scooped
 ##        stat   "Empty your chest in the bin" walk (move key) into the bin      -> junk_dumps
 ##        earned "Make 1,000 cubes"            the bin pays                      -> cubes_earned_total
-##        upgrade "Chest Size level 3"         E at the bench, click Buy on the card -> level, upgrades_bought
+##        upgrade "Get Chest Size level 3"         E at the bench, click Buy on the card -> level, upgrades_bought
 ##        stat   "Pet a stray cat"             E by a cat (when one is about)    -> cats_petted
 ##      (robots, base levels,
 ##      stations and the rocket: the story walks.)

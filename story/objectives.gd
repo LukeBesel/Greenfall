@@ -2285,7 +2285,7 @@ func step_target(def: Dictionary) -> Dictionary:
 			out = {"to": "bench", "row": ["patch", "hub_level"]}
 			if str(def.get("hub", "")) == "second":
 				out = _second_base_target(int(def.get("target", 3)))
-		"districts":  # [v5play] "Launch the rocket onward": the beam stands on the rocket (base level 5 builds it)
+		"districts":  # [v5play] "Fly the rocket onward": the beam stands on the rocket (base level 5 builds it)
 			var so: Variant = world.get("orbit")
 			var spot: Variant = (so as SliceOrbit).sites.rocket_spot if so is SliceOrbit and (so as SliceOrbit).sites != null else null
 			if spot is Node3D and (spot as Node3D).visible:

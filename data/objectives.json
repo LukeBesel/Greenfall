@@ -23,7 +23,7 @@
       "key": "junk_dumps",
       "target": 3,
       "lines": [
-        "Start small, Lumi. Every load in the bin earns cubes."
+        "Start small, Lumi. That bin has not been fed in three hundred years."
       ]
     },
     {
@@ -56,23 +56,23 @@
       "key": "cubes_cashed",
       "target": 3,
       "lines": [
-        "Carry bales to the scale by the bin. Three of them make plenty of cubes."
+        "Three bales should be enough for a tower. I have done the sums."
       ]
     },
     {
       "id": "tower",
       "text": "Build the signal tower",
-      "desc": "Workbench, Build tab. Then WREN can talk to you.",
+      "desc": "With a tower, WREN can reach you again.",
       "type": "tower",
       "target": 1,
       "lines": [
-        "Build the tower, Lumi. Then I can stay with you."
+        "Build it, Lumi. I would like to hear more than static."
       ]
     },
     {
       "id": "glim",
       "text": "Repair Juno",
-      "desc": "Build tab. He lights the dark and finds missed trash.",
+      "desc": "He lights the dark and spots trash you missed.",
       "type": "flag",
       "key": "glim_repaired",
       "target": 1,
@@ -97,7 +97,7 @@
       "type": "bench",
       "target": 2,
       "lines": [
-        "Build a Bot Bay, Lumi. You shouldn't do this alone."
+        "The Settlers never sent one robot to do a job. Neither will I."
       ]
     },
     {
@@ -114,7 +114,7 @@
     {
       "id": "hex3",
       "text": "Clean 3 hexes",
-      "desc": "Your robot cleans on its own. Clean ground turns green.",
+      "desc": "Your robot cleans on its own. Work beside it.",
       "type": "stat",
       "key": "hexes_cleaned",
       "target": 3,

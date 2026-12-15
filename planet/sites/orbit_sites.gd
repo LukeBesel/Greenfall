@@ -220,7 +220,7 @@ func _wire_survey() -> void:
 	hop.hopped.connect(func(to_i: int) -> void:
 		GameState.orbit["rocket_site"] = to_i
 		GameState.orbit["rocket_owned"] = true
-		var flown: Array = GameState.orbit.get("hubs_flown", [])  # [v5play] the "Launch the rocket onward" goal counts these
+		var flown: Array = GameState.orbit.get("hubs_flown", [])  # [v5play] the "Fly the rocket onward" goal counts these
 		if not flown.has(to_i):
 			flown.append(to_i)
 		GameState.orbit["hubs_flown"] = flown
@@ -228,6 +228,7 @@ func _wire_survey() -> void:
 		# regains control, even before the next half-second pad refresh.
 		_sync_rocket())
 	purpose = HubPurpose.attach(self)  # [v6hubs] every hub's purpose: arrival, local steps, the wake
+	PlaceLines.attach(purpose)  # [place] WREN's line about each base, once each (story/place_lines.gd)
 	FarYard.attach(self)  # [v10base] every far base's bin, and the build spots for its bench, locker and Bot Bay
 	keepers = BaseKeepers.attach(self)  # [v6pace] woken bases clean their own region while Lumi is away
 	# What the player needs before the click: how far along, and that a flight costs nothing (the

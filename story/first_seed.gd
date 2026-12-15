@@ -14,10 +14,10 @@ const BED_SPOTS: Array[Vector3] = [Vector3(1.4, BED_TOP, 0.3), Vector3(1.4, BED_
 const LINES: Array[Array] = [
 	# [v10pace] Five short lines (was eight, 44 s of lore): critic 15, 16 WREN lines in 3 minutes round the seed.
 	["Wait. Hold it up to the light.", 3.5],
-	["A seed tin! The Settlers left it here, long ago.", 4.5],
-	["Nothing grows here on its own any more. Somebody has to plant it.", 5.0],
-	["That somebody is you, Lumi. Small. Stubborn. Perfect.", 4.5],
-	["Find clean ground. Plant the seed. Then water it.", 5.0],
+	["A seed tin. The Settlers left it here, a long time ago.", 4.5],
+	["Nothing has grown here for three hundred years. The trash saw to that.", 5.0],
+	["Clean ground is different, Lumi. Give it a little time.", 4.5],
+	["Keep cleaning. The ground will do the rest.", 5.0],
 ]
 # l10n:end
 
@@ -301,9 +301,9 @@ func _sprout_moment(pos: Vector3) -> void:
 	Vfx.burst("big_sparkle", pos + OrbitUp.up(pos) * 0.3, Color(0.7, 1.0, 0.6))
 	Audio.play("chime", 0.7, -2.0)
 	Audio.play("fanfare", 0.8, -6.0)
-	world.wren.line_started.emit(tr("...It's green. Lumi, it's actually green."), 1)
+	world.wren.line_started.emit(tr("Green. Lumi, that is green."), 1)
 	await get_tree().create_timer(4.5).timeout
-	world.wren.line_started.emit(tr("Keep it watered. Every bloom gives seeds back, and a little green light for your core. This is how it starts."), 1)
+	world.wren.line_started.emit(tr("Clean ground remembers how to grow. This is how it starts."), 1)
 	_card = ""  # [v7play]
 	EventBus.tutorial_changed.emit("")
 	GameState.flags["first_sprout"] = true
