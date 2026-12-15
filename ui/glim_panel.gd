@@ -6,6 +6,7 @@ extends CanvasLayer
 var world: Node
 var director: GlimDirector
 var is_open: bool = false
+var _bought_ms: int = -100000  # [machines3] the last Juno buy (one buy per press)
 var _hidden_hud: Array[CanvasLayer] = []  # [machines3] the HUD layers this screen hides while open
 var _root: Control
 var _tracks: VBoxContainer
@@ -210,7 +211,13 @@ func _track_row(t: Dictionary) -> Control:
 		b.disabled = not ok
 		b.modulate = Color.WHITE if ok else Color(1, 1, 1, 0.55)
 		b.pressed.connect(func() -> void:
+			# [machines3] Enter / A pressed twice fast bought two levels: the rebuilt list put the
+			# focus on the new buy button before the second press came. A second buy this soon is
+			# the same press (ListDetail.REACT_MS).
+			if Time.get_ticks_msec() - _bought_ms < ListDetail.REACT_MS:
+				return
 			if Glim.buy(id):
+				_bought_ms = Time.get_ticks_msec()
 				Audio.play("upgrade", 1.1, -4.0)
 				if director:
 					director.refresh()

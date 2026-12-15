@@ -136,7 +136,11 @@ static func _def(id: String) -> Dictionary:
 					return ov != null and is_instance_valid(ov) and not (ov as Node).has_meta("closing"),
 				"spot": func() -> Array: return _anchor_spot("LockerReach", "LockerCabinet")}
 		"keepsakes":
-			return {"word": "CD player", "open_by": "interact", "is_open": func() -> bool: return _extras() != null and _extras().is_open,
+			# ChatGPT's build: once the radio is open (Tunes.radio_open) E at the CD player opens Juno's
+			# receiver (TunesPicker) in place of the Keepsakes shelf (systems/extras/radio.gd _open_player).
+			return {"word": "CD player", "open_by": "interact", "is_open": func() -> bool:
+					var pk: TunesPicker = WalkHome.w.find_child("TunesPicker", true, false) as TunesPicker
+					return (_extras() != null and _extras().is_open) or (pk != null and pk.is_open),
 				"spot": func() -> Array: return _anchor_spot("RadioReach", "Radio")}
 		"radio":
 			return {"word": "", "open_by": "open_radio", "is_open": func() -> bool:
@@ -426,6 +430,8 @@ static func _close_with(id: String, d: Dictionary, how: String) -> void:
 	if not is_open.call():
 		return
 	var carried0: int = WalkHome.p.carried.size()
+	var pk0: TunesPicker = WalkHome.w.find_child("TunesPicker", true, false) as TunesPicker
+	var receiver: bool = pk0 != null and pk0.is_open  # Juno's live receiver is what is up
 	match how:
 		"Esc":
 			await _tap_key(KEY_ESCAPE)
@@ -437,6 +443,17 @@ static func _close_with(id: String, d: Dictionary, how: String) -> void:
 	await _settle(0.3)
 	var pm: PauseMenu = WalkHome.w.get("pause_menu") as PauseMenu
 	var extra: Array[String] = _others_open(id)
+	if how == "Tab" and receiver:
+		# ChatGPT's build: the radio is Juno's live receiver. The world runs on behind it and Tab,
+		# like every game key, is swallowed (tests/test_overlay_keys.gd): it stays open, opens nothing.
+		_check(not shut, "%s: Tab is swallowed, the live receiver stays open" % id)
+		_check(extra.is_empty(), "%s: Tab opens nothing in its place (%s)" % [id, ", ".join(extra)])
+		await _tap_key(KEY_ESCAPE)
+		await _until(func() -> bool: return not is_open.call(), 1.5)
+		if is_open.call():
+			_force_close(id)
+			await _settle(0.5)
+		return
 	_check(shut, "%s: %s closes it" % [id, how])
 	_check(extra.is_empty(), "%s: %s opens nothing in its place (%s)" % [id, how, ", ".join(extra)])
 	if how == "B":
@@ -501,7 +518,11 @@ static func _force_close(id: String) -> void:
 			if ov != null and is_instance_valid(ov) and (ov as Node).has_meta("shut"):
 				((ov as Node).get_meta("shut") as Callable).call()
 		"keepsakes":
-			_extras().close_panel()
+			if _extras() and _extras().is_open:
+				_extras().close_panel()
+			var pk: TunesPicker = w.find_child("TunesPicker", true, false) as TunesPicker
+			if pk and pk.is_open:
+				pk.close()
 		"radio":
 			(w.find_child("TunesPicker", true, false) as TunesPicker).close()
 		"glim":
