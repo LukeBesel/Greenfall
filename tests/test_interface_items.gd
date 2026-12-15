@@ -48,3 +48,13 @@ func test_hud_keeps_a_place_line() -> void:
 	var h: String = _src("res://ui/hud.gd")
 	assert_true(h.contains("where_shown(false) == \"\""), "the base card stays when nothing names the place")
 	assert_true(_src("res://tools/clarity_log.gd").contains("WHERE_S"), "the autoplay log checks it")
+
+
+## GF-086: the character builder has colours, eyes, a head piece, a held item, a companion, a glow
+## colour and a laser colour, each with options in data/style_parts.json.
+func test_character_builder_has_every_slot_lucas_named() -> void:
+	for s: String in ["paint", "trim", "accent", "eyes", "glow", "laser"]:
+		assert_has(LumiStyle.COLOR_SLOTS, s)
+	for s: String in ["eye_shape", "head", "held", "companion"]:
+		assert_has(LumiStyle.PART_SLOTS, s)
+		assert_gt(LumiStyle.options(s).size(), 1, "%s has choices" % s)
