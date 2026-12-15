@@ -19,3 +19,12 @@ Decisions waiting on Lucas or Codex:
 2. F008: adopt backfill, and with which stall time (300 s recommended)? Needs one status line.
 3. F009: should a request whose job vanished while it waited for funds still be bought (today's pinned rule)?
 4. F007 side finding: dispatch sends cleaners to a nearly finished yard.
+
+## Added later: F035 (group 4 ID, taken as the lowest free one)
+
+Done on the same branch. Report `docs/fable/F035.md`. The Bellford lane assignment is stable
+(no head-on, rail, wrong-lane or reversal fault). Defect found: robots in the same lane drive
+through each other on the bridge (`SphereBot._follow_span` ignores other robots). Fix is a
+module, `systems/fable/f035/lane_headway.gd`, not wired: the proposed 6-line diff for
+`planet/sphere/sphere_bot.gd` is in the report and waits on Codex. Tests
+`tests/test_fable_035.gd`, 4 pass in about 90 s.
