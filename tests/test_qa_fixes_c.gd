@@ -55,6 +55,7 @@ func test_goal_titles_fit_goals_card() -> void:
 
 func test_upgrades_screen_tab_closes_and_focus_follows_tabs() -> void:
 	GameState.flags["bench_tabs"] = ["patch", "bots", "build", "research", "contracts"]  # [ui2] all tabs open
+	GameState.flags["bench_tier"] = BenchTiers.max_tier()  # and the bench tier that opens them (an earlier suite can leave tier 1 in the flags)
 	var scr := UpgradesScreen.new()
 	add_child_autofree(scr)
 	scr._set_tab("patch")
