@@ -128,6 +128,8 @@ Only a fresh Verdance landing sets wend_local_route. Continue retains the origin
 
 **Walk136 · Mac patch 64a79ba7** ZIP SHA256 f2875ab4c0505663a3220f7b7e71c8bfa215af42346bf2a7cffdc4167cf0ffe0. Verified archive, shell, pack digest and rejection of a wrong base. Linux release headless fresh Verdance without intro ran 2,400 frames with no errors. Ready in 12.35 s, longest build frame 441 ms. Native Mac startup, intro, interactions and a real Garden Row walk remain unverified. Command currently pans with move keys or stick, left drag paints and right drag erases. Still needed are drag panning, expanded zoom with earned signal range, larger selection footprints and individual bot dragging. Review F051–F056 branches before implementing shared logic.
 
+**Walk139 · Juno map gestures** Supersedes Walk136 controls. Click to mark one hex on release, drag to pan, Shift-drag to keep painting and right-drag to erase. Keys and pad remain available. Seven viewport pixels separate jitter from panning. A round trip or focus loss cannot commit a click. 89 tests passed across v8bot, crew_v6, sphere_crew and overlay_keys. Six catalogs validate. Confirm trackpad sensitivity and hint width on native Mac before signoff.
+
 ## How to verify a shared fix
 
 For each item, identify the affected family, trace the shared implementation and check for separate paths. Preserve intentional differences. Examples of coverage include

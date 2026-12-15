@@ -1493,7 +1493,7 @@ msgstr "还不行。"
 msgid "Crew shuttle"
 msgstr "机器人班车"
 
-#: robots/fabricator/bot_fabricator.gd:511 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:477
+#: robots/fabricator/bot_fabricator.gd:511 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:524
 #: tools/ui_audit_run.gd:515
 msgid "On my way to work."
 msgstr "正在去干活的路上。"
@@ -1671,15 +1671,19 @@ msgstr "按住%s涂抹   按住%s擦除   按%s返回"
 msgid "Left mouse: paint   Right mouse: erase   %s: back"
 msgstr "鼠标左键：涂   鼠标右键：擦除   %s：返回"
 
-#: robots/sphere/command_overlay.gd:307 robots/sphere/command_overlay.gd:313
+#: robots/sphere/command_overlay.gd:305
+msgid "Drag to pan · Shift-drag to paint"
+msgstr "拖动平移 · 按住 Shift 拖动标记"
+
+#: robots/sphere/command_overlay.gd:308 robots/sphere/command_overlay.gd:314
 msgid "%s · Send nearest robot"
 msgstr "%s · 派出最近的机器人"
 
-#: robots/sphere/command_overlay.gd:311
+#: robots/sphere/command_overlay.gd:312
 msgid "Click %s to send the nearest robot"
 msgstr "按下%s派出最近的机器人"
 
-#: robots/sphere/command_overlay.gd:316
+#: robots/sphere/command_overlay.gd:317
 msgid "%s · Next job"
 msgstr "%s · 下一项任务"
 
@@ -1835,31 +1839,31 @@ msgid "Your robots here cleaned %d hex and earned %s."
 msgid_plural "Your robots here cleaned %d hexes and earned %s."
 msgstr[0] "这里的机器人清理了 %d 个六角格，赚了 %s。"
 
-#: robots/sphere/sphere_command.gd:72
+#: robots/sphere/sphere_command.gd:80
 msgid "Paint a zone first."
 msgstr "先标记一个区域。"
 
-#: robots/sphere/sphere_command.gd:77
+#: robots/sphere/sphere_command.gd:85
 msgid "No robots for this job here yet."
 msgstr "这里还没有能做这项工作的机器人。"
 
-#: robots/sphere/sphere_command.gd:82
+#: robots/sphere/sphere_command.gd:90
 msgid "All robots for this job are already assigned."
 msgstr "所有能做这项工作的机器人都已分配。"
 
-#: robots/sphere/sphere_command.gd:82
+#: robots/sphere/sphere_command.gd:90
 msgid "At least one robot works a zone. Erase the paint to call none."
 msgstr "每个区域至少需要一个机器人。擦掉标记就能撤回所有机器人。"
 
-#: robots/sphere/sphere_command.gd:481
+#: robots/sphere/sphere_command.gd:528
 msgid "Already assigned."
 msgstr "已分配任务。"
 
-#: robots/sphere/sphere_command.gd:483
+#: robots/sphere/sphere_command.gd:530
 msgid "Pick a block with work for this robot."
 msgstr "请为这个机器人选择有活可干的街区。"
 
-#: robots/sphere/sphere_command.gd:485
+#: robots/sphere/sphere_command.gd:532
 msgid "No available robot can reach this block."
 msgstr "空闲的机器人都无法到达这个街区。"
 

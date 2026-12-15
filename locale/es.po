@@ -1496,7 +1496,7 @@ msgstr "Todavía no."
 msgid "Crew shuttle"
 msgstr "Transporte de robots"
 
-#: robots/fabricator/bot_fabricator.gd:511 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:477
+#: robots/fabricator/bot_fabricator.gd:511 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:524
 #: tools/ui_audit_run.gd:515
 msgid "On my way to work."
 msgstr "Voy de camino al trabajo."
@@ -1675,15 +1675,19 @@ msgstr "Mantén %s para pintar   Mantén %s para borrar   %s para volver"
 msgid "Left mouse: paint   Right mouse: erase   %s: back"
 msgstr "Clic izquierdo: pintar   Clic derecho: borrar   %s: volver"
 
-#: robots/sphere/command_overlay.gd:307 robots/sphere/command_overlay.gd:313
+#: robots/sphere/command_overlay.gd:305
+msgid "Drag to pan · Shift-drag to paint"
+msgstr "Arrastra para mover · Mayús+arrastrar para marcar"
+
+#: robots/sphere/command_overlay.gd:308 robots/sphere/command_overlay.gd:314
 msgid "%s · Send nearest robot"
 msgstr "%s · Enviar el robot más cercano"
 
-#: robots/sphere/command_overlay.gd:311
+#: robots/sphere/command_overlay.gd:312
 msgid "Click %s to send the nearest robot"
 msgstr "Pulsa %s para enviar el robot más cercano"
 
-#: robots/sphere/command_overlay.gd:316
+#: robots/sphere/command_overlay.gd:317
 msgid "%s · Next job"
 msgstr "%s · Siguiente tarea"
 
@@ -1844,31 +1848,31 @@ msgid_plural "Your robots here cleaned %d hexes and earned %s."
 msgstr[0] "Tus robots de aquí limpiaron %d hexágono y ganaron %s."
 msgstr[1] "Tus robots de aquí limpiaron %d hexágonos y ganaron %s."
 
-#: robots/sphere/sphere_command.gd:72
+#: robots/sphere/sphere_command.gd:80
 msgid "Paint a zone first."
 msgstr "Primero marca una zona."
 
-#: robots/sphere/sphere_command.gd:77
+#: robots/sphere/sphere_command.gd:85
 msgid "No robots for this job here yet."
 msgstr "Aún no hay robots para esta tarea aquí."
 
-#: robots/sphere/sphere_command.gd:82
+#: robots/sphere/sphere_command.gd:90
 msgid "All robots for this job are already assigned."
 msgstr "Ya asignaste todos los robots para esta tarea."
 
-#: robots/sphere/sphere_command.gd:82
+#: robots/sphere/sphere_command.gd:90
 msgid "At least one robot works a zone. Erase the paint to call none."
 msgstr "La zona necesita al menos un robot. Borra la marca para retirarlos a todos."
 
-#: robots/sphere/sphere_command.gd:481
+#: robots/sphere/sphere_command.gd:528
 msgid "Already assigned."
 msgstr "Ya está asignado."
 
-#: robots/sphere/sphere_command.gd:483
+#: robots/sphere/sphere_command.gd:530
 msgid "Pick a block with work for this robot."
 msgstr "Elige una manzana con trabajo para este robot."
 
-#: robots/sphere/sphere_command.gd:485
+#: robots/sphere/sphere_command.gd:532
 msgid "No available robot can reach this block."
 msgstr "Ningún robot disponible puede llegar aquí."
 

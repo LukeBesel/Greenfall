@@ -1491,7 +1491,7 @@ msgstr ""
 msgid "Crew shuttle"
 msgstr ""
 
-#: robots/fabricator/bot_fabricator.gd:511 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:477
+#: robots/fabricator/bot_fabricator.gd:511 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:524
 #: tools/ui_audit_run.gd:515
 msgid "On my way to work."
 msgstr ""
@@ -1670,15 +1670,19 @@ msgstr ""
 msgid "Left mouse: paint   Right mouse: erase   %s: back"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:307 robots/sphere/command_overlay.gd:313
+#: robots/sphere/command_overlay.gd:305
+msgid "Drag to pan · Shift-drag to paint"
+msgstr ""
+
+#: robots/sphere/command_overlay.gd:308 robots/sphere/command_overlay.gd:314
 msgid "%s · Send nearest robot"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:311
+#: robots/sphere/command_overlay.gd:312
 msgid "Click %s to send the nearest robot"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:316
+#: robots/sphere/command_overlay.gd:317
 msgid "%s · Next job"
 msgstr ""
 
@@ -1839,31 +1843,31 @@ msgid_plural "Your robots here cleaned %d hexes and earned %s."
 msgstr[0] ""
 msgstr[1] ""
 
-#: robots/sphere/sphere_command.gd:72
+#: robots/sphere/sphere_command.gd:80
 msgid "Paint a zone first."
 msgstr ""
 
-#: robots/sphere/sphere_command.gd:77
+#: robots/sphere/sphere_command.gd:85
 msgid "No robots for this job here yet."
 msgstr ""
 
-#: robots/sphere/sphere_command.gd:82
+#: robots/sphere/sphere_command.gd:90
 msgid "All robots for this job are already assigned."
 msgstr ""
 
-#: robots/sphere/sphere_command.gd:82
+#: robots/sphere/sphere_command.gd:90
 msgid "At least one robot works a zone. Erase the paint to call none."
 msgstr ""
 
-#: robots/sphere/sphere_command.gd:481
+#: robots/sphere/sphere_command.gd:528
 msgid "Already assigned."
 msgstr ""
 
-#: robots/sphere/sphere_command.gd:483
+#: robots/sphere/sphere_command.gd:530
 msgid "Pick a block with work for this robot."
 msgstr ""
 
-#: robots/sphere/sphere_command.gd:485
+#: robots/sphere/sphere_command.gd:532
 msgid "No available robot can reach this block."
 msgstr ""
 

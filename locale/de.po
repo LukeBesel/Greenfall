@@ -1496,7 +1496,7 @@ msgstr "Noch nicht."
 msgid "Crew shuttle"
 msgstr "Crew-Shuttle"
 
-#: robots/fabricator/bot_fabricator.gd:511 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:477
+#: robots/fabricator/bot_fabricator.gd:511 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:524
 #: tools/ui_audit_run.gd:515
 msgid "On my way to work."
 msgstr "Ich fahre zur Arbeit."
@@ -1675,15 +1675,19 @@ msgstr "%s halten zum Markieren   %s zum Löschen halten   %s zurück"
 msgid "Left mouse: paint   Right mouse: erase   %s: back"
 msgstr "Linke Maustaste: malen   Rechte Maustaste: löschen   %s: zurück"
 
-#: robots/sphere/command_overlay.gd:307 robots/sphere/command_overlay.gd:313
+#: robots/sphere/command_overlay.gd:305
+msgid "Drag to pan · Shift-drag to paint"
+msgstr "Ziehen verschiebt · Umschalt+Ziehen markiert"
+
+#: robots/sphere/command_overlay.gd:308 robots/sphere/command_overlay.gd:314
 msgid "%s · Send nearest robot"
 msgstr "%s · Nächsten Roboter schicken"
 
-#: robots/sphere/command_overlay.gd:311
+#: robots/sphere/command_overlay.gd:312
 msgid "Click %s to send the nearest robot"
 msgstr "%s drücken, um den nächsten Roboter zu schicken"
 
-#: robots/sphere/command_overlay.gd:316
+#: robots/sphere/command_overlay.gd:317
 msgid "%s · Next job"
 msgstr "%s · Nächste Aufgabe"
 
@@ -1844,31 +1848,31 @@ msgid_plural "Your robots here cleaned %d hexes and earned %s."
 msgstr[0] "Deine Roboter hier haben %d Hexfeld geräumt und %s verdient."
 msgstr[1] "Deine Roboter hier haben %d Hexfelder geräumt und %s verdient."
 
-#: robots/sphere/sphere_command.gd:72
+#: robots/sphere/sphere_command.gd:80
 msgid "Paint a zone first."
 msgstr "Markiere zuerst ein Gebiet."
 
-#: robots/sphere/sphere_command.gd:77
+#: robots/sphere/sphere_command.gd:85
 msgid "No robots for this job here yet."
 msgstr "Hier gibt es noch keine Roboter für diese Aufgabe."
 
-#: robots/sphere/sphere_command.gd:82
+#: robots/sphere/sphere_command.gd:90
 msgid "All robots for this job are already assigned."
 msgstr "Alle passenden Roboter sind bereits eingeteilt."
 
-#: robots/sphere/sphere_command.gd:82
+#: robots/sphere/sphere_command.gd:90
 msgid "At least one robot works a zone. Erase the paint to call none."
 msgstr "Ein Roboter bleibt im Gebiet. Entferne die Markierung, um alle abzuziehen."
 
-#: robots/sphere/sphere_command.gd:481
+#: robots/sphere/sphere_command.gd:528
 msgid "Already assigned."
 msgstr "Schon zugeteilt."
 
-#: robots/sphere/sphere_command.gd:483
+#: robots/sphere/sphere_command.gd:530
 msgid "Pick a block with work for this robot."
 msgstr "Wähle einen Block mit Arbeit für diesen Roboter."
 
-#: robots/sphere/sphere_command.gd:485
+#: robots/sphere/sphere_command.gd:532
 msgid "No available robot can reach this block."
 msgstr "Kein freier Roboter erreicht diesen Block."
 

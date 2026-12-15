@@ -6,7 +6,7 @@ extends Node
 ## robot orders and hex picking all speak cell ids like the rest of the sphere code.
 ## While the view is on, the streamer's hex outlines are shown (SphereStreamer.outlines).
 ## Input (when `input_enabled`): move keys / left stick pan the view away from Lumi (who stands
-## still meanwhile), left drag or Scoop paints the job's zone, right drag or Bale erases it, middle click
+## still meanwhile), click selects, drag pans, Shift-drag or Scoop paints the job's zone, right drag or Bale erases it, middle click
 ## or Lens View (V / right stick click) sends the nearest robot to the highlighted hex.
 ## Tab cycles the role, interact (E) recentres on Lumi.
 ## CommandOverlay draws the robots (clustered when they crowd), the zone and the role label.
@@ -25,6 +25,14 @@ var streamer: SphereStreamer
 var input_enabled: bool = true
 var role: String = "clean"
 var hover_cell: int = -1
+# Left press is tentative until release. Once panning begins, returning
+# to the start cannot turn that drag back into a work order.
+const PAN_THRESHOLD := 7.0
+var _map_pressed := false
+var _map_dragging := false
+var _map_origin := Vector2.ZERO
+var _map_last := Vector2.ZERO
+var _map_cell := -1
 var _paint: int = 0  # 1 paint, -1 erase
 var _paint_key: Key = KEY_NONE  # Only the key that started this stroke can release it.
 ## [v3qa] Controller: the cell under the screen centre is the cursor; A held paints, X held
@@ -191,6 +199,9 @@ func is_active() -> bool:
 ## A menu can take the release event or pause the tree entirely.
 ## Cancel strokes on entry so closing it cannot keep painting.
 func cancel_stroke() -> void:
+	_map_pressed = false
+	_map_dragging = false
+	_map_cell = -1
 	_paint = 0
 	_paint_key = KEY_NONE
 	_pad_paint = 0
@@ -329,6 +340,19 @@ func _key_stroke(event: InputEventKey, action: String) -> void:
 		cell_picked.emit(cell)
 
 
+func _drag_map(at: Vector2) -> void:
+	if not _map_dragging and at.distance_to(_map_origin) < PAN_THRESHOLD:
+		return
+	_map_dragging = true
+	var shift := _map_last - at
+	_map_last = at
+	var height := maxf(1.0, cam.get_viewport().get_visible_rect().size.y)
+	# Convert viewport pixels to the same ground displacement as keyboard
+	# panning. Use total motion, independent of trackpad event frequency.
+	var span := 2.0 * tan(deg_to_rad(cam.camera.fov) * 0.5)
+	cam.pan_command(shift.normalized(), shift.length() * span / (height * 1.2))
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not input_enabled or not is_active() or not cam.input_enabled:
 		cancel_stroke()
@@ -347,6 +371,22 @@ func _unhandled_input(event: InputEvent) -> void:
 		# be a tool binding itself. Always process stroke releases above.
 		if (event.ctrl_pressed or event.meta_pressed or event.alt_pressed) and KeyNames.code_of(event) not in [KEY_CTRL, KEY_META, KEY_ALT]:
 			return
+	if _map_pressed:
+		if event is InputEventMouseMotion:
+			_drag_map(event.position)
+			get_viewport().set_input_as_handled()
+			return
+		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
+			var cell := _map_cell
+			var select: bool = not _map_dragging and event.position.distance_to(_map_origin) < PAN_THRESHOLD and not _over_controls(event.position)
+			cancel_stroke()
+			if select and cell >= 0:
+				_brush(cell, 1)
+				cell_picked.emit(cell)
+			get_viewport().set_input_as_handled()
+			return
+		if event is InputEventMouseButton or event is InputEventJoypadButton or (event is InputEventJoypadMotion and absf(event.axis_value) > 0.4) or event is InputEventKey:
+			cancel_stroke()
 	# A late release from the previous device cannot move a new stroke.
 	if event is InputEventJoypadButton and not event.pressed and not using_pad:
 		return
@@ -455,6 +495,13 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 		var c: int = pick_cell(cam.camera, mb.position, surface, grid)
 		if mb.button_index == MOUSE_BUTTON_LEFT:
+			if not mb.shift_pressed:
+				cancel_stroke()
+				_map_pressed = true
+				_map_origin = mb.position
+				_map_last = mb.position
+				_map_cell = c
+				return
 			_paint = 1
 			_brush(c, _paint)
 		elif mb.button_index == MOUSE_BUTTON_RIGHT:

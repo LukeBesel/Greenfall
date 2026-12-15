@@ -459,6 +459,61 @@ func test_command_keyboard_uses_rebound_actions_and_preserves_dispatch() -> void
 	Settings._set_events("scoop", original)
 
 
+func test_map_pan_preserves_orders_even_when_drag_returns_to_origin() -> void:
+	var fixture := _three_and_a_zone()
+	var crew: SphereCrew = fixture[0]
+	var cmd := _painter(crew, fixture[2])
+	var center := get_viewport().get_visible_rect().size * 0.5
+	var start := cmd.cam.command_focus
+	var motion := InputEventMouseMotion.new()
+	_mouse_edge(cmd, center, MOUSE_BUTTON_LEFT, true)
+	cmd._process(0.1)
+	assert_false(cmd.zone_here())
+	motion.position = center + Vector2(85, 30)
+	cmd._unhandled_input(motion)
+	assert_gt(start.distance_to(cmd.cam.command_focus), 0.00001)
+	motion.position = center
+	cmd._unhandled_input(motion)
+	_mouse_edge(cmd, center, MOUSE_BUTTON_LEFT, false)
+	assert_eq(cmd.painted_now, 0)
+	_mouse_edge(cmd, center, MOUSE_BUTTON_LEFT, true)
+	cmd.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	_mouse_edge(cmd, center, MOUSE_BUTTON_LEFT, false)
+	assert_false(cmd.zone_here())
+	_mouse_edge(cmd, center, MOUSE_BUTTON_LEFT, true)
+	motion.position = center + Vector2(3, 2)
+	cmd._unhandled_input(motion)
+	_mouse_edge(cmd, motion.position, MOUSE_BUTTON_LEFT, false)
+	assert_true(crew.zone_for("clean", 100).has(fixture[2]))
+	assert_eq(cmd.painted_now, 1)
+
+
+func test_shift_drag_still_paints_and_a_plain_pan_keeps_existing_work() -> void:
+	var fixture := _three_and_a_zone()
+	var crew: SphereCrew = fixture[0]
+	var cmd := _painter(crew, fixture[2])
+	var center := get_viewport().get_visible_rect().size * 0.5
+	var mouse := InputEventMouseButton.new()
+	mouse.position = center
+	mouse.button_index = MOUSE_BUTTON_LEFT
+	mouse.shift_pressed = true
+	mouse.pressed = true
+	cmd._unhandled_input(mouse)
+	assert_eq(cmd._paint, 1)
+	assert_true(crew.zone_for("clean", 100).has(fixture[2]))
+	_mouse_edge(cmd, center, MOUSE_BUTTON_LEFT, false)
+	assert_eq(cmd._paint, 0)
+	_mouse_edge(cmd, center, MOUSE_BUTTON_LEFT, true)
+	var motion := InputEventMouseMotion.new()
+	motion.position = center + Vector2(60, 5)
+	cmd._unhandled_input(motion)
+	cmd._process(0.1)
+	_mouse_edge(cmd, motion.position, MOUSE_BUTTON_LEFT, false)
+	assert_eq(crew.zone_for("clean", 100).size(), 1)
+	assert_true(crew.zone_for("clean", 100).has(fixture[2]))
+	assert_true(str(CommandOverlay.hint_lines(cmd, true)[2]).contains(tr("Drag to pan · Shift-drag to paint")))
+
+
 func test_short_taps_paint_and_erase_and_releasing_over_the_counter_ends_a_drag() -> void:
 	var fixture := _three_and_a_zone()
 	var crew: SphereCrew = fixture[0]

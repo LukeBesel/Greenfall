@@ -302,6 +302,7 @@ static func hint_lines(p_cmd: SphereCommand, mac: bool = OS.get_name() == "macOS
 	var controls := PackedStringArray()
 	var binding := SphereCommand.dispatch_binding(pad)
 	if not pad:
+		controls.append(TranslationServer.translate("Drag to pan · Shift-drag to paint"))
 		var middle := Settings.event_label(Settings._mouse(MOUSE_BUTTON_MIDDLE))
 		var key := Settings.event_label(binding) + " / " if binding else ""
 		controls.append(TranslationServer.translate("%s · Send nearest robot") % (key + middle))

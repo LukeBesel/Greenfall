@@ -1493,7 +1493,7 @@ msgstr "[Ñôţ ýéţ. ~]"
 msgid "Crew shuttle"
 msgstr "[Çŕéŵ šĥûţţļé ~]"
 
-#: robots/fabricator/bot_fabricator.gd:511 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:477
+#: robots/fabricator/bot_fabricator.gd:511 robots/sphere/crew_talk.gd:115 robots/sphere/sphere_command.gd:524
 #: tools/ui_audit_run.gd:515
 msgid "On my way to work."
 msgstr "[Ôñ mý ŵàý ţô ŵôŕķ. ~~~]"
@@ -1672,15 +1672,19 @@ msgstr "[Ĥôļð %s ţô þàîñţ   Ĥôļð %s ţô éŕàšé   %s ţô ĝ�
 msgid "Left mouse: paint   Right mouse: erase   %s: back"
 msgstr "[Ļéƒţ môûšé: þàîñţ   Ŕîĝĥţ môûšé: éŕàšé   %s: bàçķ ~~~~~~~~~~~~~~]"
 
-#: robots/sphere/command_overlay.gd:307 robots/sphere/command_overlay.gd:313
+#: robots/sphere/command_overlay.gd:305
+msgid "Drag to pan · Shift-drag to paint"
+msgstr "[Ðŕàĝ ţô þàñ · Šĥîƒţ-ðŕàĝ ţô þàîñţ ~~~~~~~~~]"
+
+#: robots/sphere/command_overlay.gd:308 robots/sphere/command_overlay.gd:314
 msgid "%s · Send nearest robot"
 msgstr "[%s · Šéñð ñéàŕéšţ ŕôbôţ ~~~~~]"
 
-#: robots/sphere/command_overlay.gd:311
+#: robots/sphere/command_overlay.gd:312
 msgid "Click %s to send the nearest robot"
 msgstr "[Çļîçķ %s ţô šéñð ţĥé ñéàŕéšţ ŕôbôţ ~~~~~~~~~]"
 
-#: robots/sphere/command_overlay.gd:316
+#: robots/sphere/command_overlay.gd:317
 msgid "%s · Next job"
 msgstr "[%s · Ñéxţ ĵôb ~~]"
 
@@ -1841,31 +1845,31 @@ msgid_plural "Your robots here cleaned %d hexes and earned %s."
 msgstr[0] "[Ýôûŕ ŕôbôţš ĥéŕé çļéàñéð %d ĥéx àñð éàŕñéð %s. ~~~~~~~~~~~~~]"
 msgstr[1] "[Ýôûŕ ŕôbôţš ĥéŕé çļéàñéð %d ĥéxéš àñð éàŕñéð %s. ~~~~~~~~~~~~~~]"
 
-#: robots/sphere/sphere_command.gd:72
+#: robots/sphere/sphere_command.gd:80
 msgid "Paint a zone first."
 msgstr "[Þàîñţ à žôñé ƒîŕšţ. ~~~~]"
 
-#: robots/sphere/sphere_command.gd:77
+#: robots/sphere/sphere_command.gd:85
 msgid "No robots for this job here yet."
 msgstr "[Ñô ŕôbôţš ƒôŕ ţĥîš ĵôb ĥéŕé ýéţ. ~~~~~~~~]"
 
-#: robots/sphere/sphere_command.gd:82
+#: robots/sphere/sphere_command.gd:90
 msgid "All robots for this job are already assigned."
 msgstr "[Àļļ ŕôbôţš ƒôŕ ţĥîš ĵôb àŕé àļŕéàðý àššîĝñéð. ~~~~~~~~~~~~~]"
 
-#: robots/sphere/sphere_command.gd:82
+#: robots/sphere/sphere_command.gd:90
 msgid "At least one robot works a zone. Erase the paint to call none."
 msgstr "[Àţ ļéàšţ ôñé ŕôbôţ ŵôŕķš à žôñé. Éŕàšé ţĥé þàîñţ ţô çàļļ ñôñé. ~~~~~~~~~~~~~~~~~~~]"
 
-#: robots/sphere/sphere_command.gd:481
+#: robots/sphere/sphere_command.gd:528
 msgid "Already assigned."
 msgstr "[Àļŕéàðý àššîĝñéð. ~~~]"
 
-#: robots/sphere/sphere_command.gd:483
+#: robots/sphere/sphere_command.gd:530
 msgid "Pick a block with work for this robot."
 msgstr "[Þîçķ à bļôçķ ŵîţĥ ŵôŕķ ƒôŕ ţĥîš ŕôbôţ. ~~~~~~~~~~]"
 
-#: robots/sphere/sphere_command.gd:485
+#: robots/sphere/sphere_command.gd:532
 msgid "No available robot can reach this block."
 msgstr "[Ñô àvàîļàbļé ŕôbôţ çàñ ŕéàçĥ ţĥîš bļôçķ. ~~~~~~~~~~~]"
 
