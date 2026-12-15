@@ -213,5 +213,5 @@ func test_heavy_glitch_only_inside_marked_spans() -> void:
 		if f != chars:
 			broke = true
 	assert_true(broke, "the redacted span does break up")
-	var clean: Array = Subtitles.glitch_mask("Nothing grows in the trash. The people sleep, and we wait.")
+	var clean: Array = Subtitles.glitch_mask("Nothing grows in the trash. The Settlers sleep, and we wait.")
 	assert_eq(Subtitles.noise_text(clean[0], clean[1], rng), clean[0], "a line with no marked span is never touched")
