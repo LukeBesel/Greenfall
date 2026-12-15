@@ -150,6 +150,7 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 
 - [ ] [GF-001](reference/lucas_dec11.txt#L5) A polished, professional sci-fi game about cleaning up planets, with the cosy "moon sweeper" loop, that never looks or sounds AI-made.
 - [ ] [GF-002](reference/lucas_dec11.txt#L6) No bugs and no glitches. Every goal works, nothing can leave you stuck (a stuck seed or a hex stuck at 94% "ruins the whole game").
+  - Progress 15 Dec (PR 140, not done): Lumi wedged against a solid (e.g. the wrecked car by the start yard at 1303.7, 236.0, -1278.2) is lifted out after 3 s of pushing with no progress (`Patch._wedge_watch`); autoplay hops after 4 snags and logs `[arc] WARN wedged`. Still open: fit street car colliders to the ground.
 - [ ] [GF-003](reference/lucas_dec11.txt#L7) Simple enough for a young kid to understand and play, addictive, and guided the whole way, with a real story behind everything you do.
 - [ ] [GF-004](reference/lucas_dec11.txt#L8) Original: inspired by Moon Sweepers and Potato Please, never a copy (the map view in particular must be our own style).
 - [ ] [GF-005](reference/lucas_dec11.txt#L9) Grounded, realistic look with atmosphere first, dry gentle humour, calm mood.
@@ -444,6 +445,7 @@ Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-prese
 #### Pacing
 
 - [ ] [GF-167](reference/lucas_dec11.txt#L214) Verdance from the start to 25% clean takes about 5-6 hours of play.
+  - Progress 15 Dec (PR 140, not done): target is now 15% in 3½–5 active hours. Bot (8x autoplay) reaches 15% in 99–117 bot min (person ≈ 2x: 3.3–3.9 h); Bellford bank goals scale with the gate (`starter.gate_ref`). Run-to-run spread is ~18 min, so time with 2+ runs. Verdance keepers are in data/homeward.json, not hub.json.
 - [ ] [GF-168](reference/lucas_dec11.txt#L215) Something new every 5-20 minutes, never a stretch over 10-15 minutes with no goal. A bit grindy, but upgrades keep speeding you up.
 - [ ] [GF-169](reference/lucas_dec11.txt#L216) The start isn't slow (less walking between trash and the bin), but you don't rush off either: no rocket appears early, you build the shuttle yourself and know why you're leaving.
 - [ ] [GF-170](reference/lucas_dec11.txt#L217) Fast travel and bases all make sense and work.
