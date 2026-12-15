@@ -29,3 +29,4 @@ Not done or not known:
 ## Added 15 Dec, later: F100
 
 | F100 | see log | PRs 140, 143, 147 probed against codex/planet-one aca173e. Three verified issues, each with a tested patch in `tools/fable/f100/patches/`: 147's garden save cannot be read by an older build (reader-first patch); 143's held WREN lines are never released when the signal first rises at tier 2+; 140 conflicts with the staged bridge goals | 2 + 1 pending | Codex: apply or decline each patch. Details in F100.md |
+| F099 | see log | Opening film under seven synthetic frame rhythms (not a Mac measurement): same order, one crash sound, one hand-off, one end. A 2.6 s frame could skip the crash, but the engine caps frames at 0.075 s | 5, 8,528 | none; optional two-line guard in F099.md |
