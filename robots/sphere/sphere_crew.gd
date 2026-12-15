@@ -60,6 +60,9 @@ var _pending_area: Dictionary = {}  # Only real work should trigger a completion
 ## A cleaner goes on within this many rings of the painted patch it worked.
 const STAY_RINGS: int = 2
 var _patches: Dictionary = {}  # painted clean cell -> {cells, area} of its edge-connected patch
+## Cells of the patches finished in the tick or prune pass under way. -1: none
+## is open. Several patches closing together give one area_finished.
+var _area_batch: int = -1
 var cashed: float = 0.0
 var depots: Dictionary = {}  # hub cell -> depot cell
 ## Exact drop-off points (unit directions) per hub cell, e.g. the Depot's spot on the start pad.
@@ -1623,8 +1626,27 @@ func _completed_patch(seed: int, z: Dictionary, seen: Dictionary) -> int:
 	_zone_hub.clear()
 	_patches.clear()
 	_assign_dirty = true
-	area_finished.emit(patch.size())
+	if _area_batch >= 0:
+		_area_batch += patch.size()
+	else:
+		area_finished.emit(patch.size())
 	return patch.size()
+
+
+## Opens one announcement for everything that finishes until _end_batch.
+## False when a caller further out already holds it open.
+func _begin_batch() -> bool:
+	if _area_batch >= 0:
+		return false
+	_area_batch = 0
+	return true
+
+
+func _end_batch() -> void:
+	var n := _area_batch
+	_area_batch = -1
+	if n > 0:
+		area_finished.emit(n)
 
 
 ## [zones-clear] Drops finished cells from every painted zone and clears a zone once it is empty, so
@@ -1708,6 +1730,7 @@ func prune_zones() -> int:
 	if cells == null:
 		return 0
 	var dropped := 0
+	var announce := _begin_batch()
 	for role: String in zones.keys():
 		var z: Dictionary = zones[role]
 		var seen := {}
@@ -1727,6 +1750,8 @@ func prune_zones() -> int:
 		_zone_hub.clear()
 		_patches.clear()
 		_assign_dirty = true
+	if announce:
+		_end_batch()
 	return dropped
 
 
@@ -1899,6 +1924,9 @@ func tick(delta: float) -> void:
 		return
 	_t += delta
 	_talk_t -= delta
+	if _area_batch >= 0:
+		_end_batch()  # a step cut short by an error must not mute later areas
+	_area_batch = 0
 	if _talk_t <= 0.0:  # [v6crew]
 		_talk_t = 1.0
 		short_haul.clear()
@@ -1933,6 +1961,7 @@ func tick(delta: float) -> void:
 		if _focus_dist(unit_dir(u)) < PROMOTE_M and near_count() < max_near:
 			_promote(u)
 	_enforce_budget()
+	_end_batch()
 
 
 ## Manually advance every robot as a far record (dev and tests: a crew with no frame loop).
