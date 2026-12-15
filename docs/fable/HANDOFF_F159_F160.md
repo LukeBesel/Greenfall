@@ -6,7 +6,7 @@ nothing merged, no PR. Reports: `docs/fable/F159.md`, `docs/fable/F160.md`.
 | ID | Commit | Result | Waiting on Codex |
 |---|---|---|---|
 | F159 | db8b92d | 64 tiles + 16 parts + 4 projects in one frame: 24 to 32 ms straight, 16 to 18 ms with listeners deferred under a 4 ms budget. Same order, same end state. | Nothing proposed. Optional hook described in the report. |
-| F160 | see log | Direct player reaches 15% in 222 min median with all four delays (inside 3.5 to 5 h in every seed). Manual build waits are the largest of the four (+4.6 min). Cubes for Base level 4 are the largest wait. | Nothing. One real-game measurement suggested: Parts from scooping drops. |
+| F160 | b602d8c | Direct player reaches 15% in 222 min median with all four delays (inside 3.5 to 5 h in every seed). Manual build waits are the largest of the four (+4.6 min). Cubes for Base level 4 are the largest wait. | Nothing. One real-game measurement suggested: Parts from scooping drops. |
 
 ## Commands
 
