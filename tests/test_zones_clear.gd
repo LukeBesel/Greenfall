@@ -117,3 +117,24 @@ func test_reload_only_announces_newly_finished_work() -> void:
 	crew.set_zone_cell("clean", 100, true)
 	crew.prune_zones()
 	assert_eq(announcements, [1])
+
+
+func test_continue_before_poll_preserves_manual_completion_once() -> void:
+	var crew := _crew(0)
+	crew.cells.junk.fill(1.0)
+	var announcements: Array[int] = []
+	crew.area_finished.connect(func(n: int) -> void: announcements.append(n))
+	crew.set_zone_cell("clean", 100, true)
+	crew.cells.set_state(100, 1)
+	crew.cells.set_junk(100, 0.0)
+	var saved: Dictionary = JSON.parse_string(JSON.stringify(crew.to_dict()))
+	crew.from_dict(saved)
+	crew.from_dict(crew.to_dict())
+	crew.prune_zones()
+	crew.from_dict(crew.to_dict())
+	crew.prune_zones()
+	assert_eq(announcements, [1])
+	saved.erase("finished_area")
+	crew.from_dict(saved)
+	crew.prune_zones()
+	assert_eq(announcements, [1], "legacy clean marks stay quiet")

@@ -208,6 +208,8 @@ Independently reproduced five F001 failures (9dd4fccd) and two F006 failures (52
 
 **Walk237 · Mac 3a3af71e.** SHA-256 c3f9997ef58c8ef9a27c4f4f0da85c7a11e37755478ad74e5c27d76025bd0e91. Archive, mode, syntax, wrong pack rejection and reconstructed game pack verified. 2400 Linux headless frames, fresh intro skipped, no engine errors. Ready in 12.822 s, longest frame 183 ms. Native Mac testing remains open.
 
+**Walk238 · F153 review.** Fable e4062fa8 correctly identified the missed completion between Lumi's last pickup and the zone poll. Saving every pending mark as proposed would replay announcements when loading old dirty orders onto already clean ground. Store only finished pending cells in the optional finished_area list, restricted to restored clean orders. 101 zone, crew and handoff tests passed including a JSON round trip, two reloads before the poll, one after and legacy absence. Verify the actual HUD line in play. Source after Mac 3a3af71e.
+
 ## How to verify a shared fix
 
 For each item, identify the affected family, trace the shared implementation and check for separate paths. Preserve intentional differences. Examples of coverage include

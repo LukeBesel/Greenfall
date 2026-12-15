@@ -3456,10 +3456,16 @@ func to_dict() -> Dictionary:
 	var zd: Dictionary = {}  # [v3qa] painted Command zones survive a reload
 	for r: Variant in zones:
 		zd[str(r)] = (zones[r] as Dictionary).keys()
+	# A manual pickup can beat the next zone poll. Only queue cells
+	# already finished at save time. Dirty ones rearm on load as usual.
+	var finished: Array[int] = []
+	for c: int in _pending_area:
+		if cells != null and not cells.is_dirty(c):
+			finished.append(c)
 	var hl: Dictionary = {}  # [v6crew] what each hub's crew did since Lumi last stood there
 	for h: Variant in hub_log:
 		hl[str(h)] = (hub_log[h] as Dictionary).duplicate(true)
-	return {"v": 1, "robots": list, "bales": bl, "cashed": cashed, "zones": zd, "zone_n": zone_n.duplicate(), "hub_log": hl}  # [v8bot] zone_n
+	return {"v": 1, "robots": list, "bales": bl, "cashed": cashed, "zones": zd, "finished_area": finished, "zone_n": zone_n.duplicate(), "hub_log": hl}  # [v8bot] zone_n
 
 
 func from_dict(d: Dictionary) -> void:
@@ -3546,3 +3552,8 @@ func from_dict(d: Dictionary) -> void:
 			if str(r) == "clean" and cells != null and cells.is_dirty(int(c)):
 				_pending_area[int(c)] = true
 		zones[str(r)] = z
+	var finished: Variant = d.get("finished_area", [])
+	if finished is Array:
+		for c: Variant in finished:
+			if (c is int or c is float) and (zones.get("clean", {}) as Dictionary).has(int(c)):
+				_pending_area[int(c)] = true
