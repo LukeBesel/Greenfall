@@ -1204,6 +1204,7 @@ static func _late(so: SliceOrbit) -> void:
 	_set_money(float(c3.get("cubes", 0)) + 2000.0, float(c3.get("parts", 0)) + 6.0)
 	await _wait(tree, 1.6)
 	await _fly_by_click(so, 7, true)
+	await _await_card(tree, ob, "hub_wake_3")
 	_check(str(ob.current().get("id", "")) == "hub_wake_3", "landed: the card says '%s'" % ob.texts(ob.current())[0])
 	_count_hexes(so, ob, p, 7)
 	await _outpost_no_parts(so, 7)
@@ -1266,6 +1267,7 @@ static func _late(so: SliceOrbit) -> void:
 	tgt = ob.step_target(ob.current())
 	_check(tgt.get("pos", null) is Vector3 and (tgt["pos"] as Vector3).distance_to(os_.rocket_spot.global_position) < 1.0, "the beam stands on the rocket")
 	await _fly_by_click(so, site, true)
+	await _await_card(tree, ob, "hub_wake_6")
 	_check(str(ob.current().get("id", "")) == "hub_wake_6", "landed: the card says '%s'" % ob.texts(ob.current())[0])
 	for k: int in 12:
 		await _wait(tree, 0.5)
@@ -2089,6 +2091,17 @@ static func _wait_input(tree: SceneTree, p: Patch) -> void:
 ## takes the next key as "skip": a press sent into it did nothing in the world (E at a build spot
 ## built nothing, the bale key pressed no bale). A player watches it; so does the walk, before any
 ## key meant for the world.
+## [green] After a landing the card turns once the landing counts; on a busy runner (frames of
+## seconds, a Bloom Core beat that starts with the landing) that is up to 20 s later.
+static func _await_card(tree: SceneTree, ob: Objectives, id: String) -> void:
+	for k: int in 80:
+		if str(ob.current().get("id", "")) == id:
+			return
+		await _wait_beat(tree)
+		await _wait(tree, 0.25)
+	print("%s   the card is still '%s', not '%s' (hubs_seen %d, situation '%s')" % [TAG, str(ob.current().get("id", "")), id, int(GameState.stats.get("hubs_seen", 0)), ob.situation])
+
+
 static func _wait_beat(tree: SceneTree) -> void:
 	var cs: Node = tree.current_scene
 	var cc: Variant = cs.get("core_charge") if cs else null

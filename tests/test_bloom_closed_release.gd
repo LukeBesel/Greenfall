@@ -85,6 +85,17 @@ func test_an_old_save_with_the_milestone_plays_no_off_planet_film() -> void:
 	if not Bloom.is_done("verdance_bloom"):
 		Bloom.done_list().append("verdance_bloom")
 	GameState.flags.erase("bloom_finale_seen")
+	# The planet greened by the test before crosses the core's 25% beat; on a slow runner its film
+	# (which holds Lumi's controls while it plays) came in this test. Let it end, and count every
+	# beat reached as played, so this test sees the finale alone.
+	var cc: Variant = _world.get("core_charge")
+	var t0: int = Time.get_ticks_msec()
+	while cc is CoreCharge and bool((cc as CoreCharge).get("_busy")) and Time.get_ticks_msec() - t0 < 120000:
+		await get_tree().process_frame
+	for b: int in CoreCharge.owed():
+		CoreCharge.mark_played(b)
+	if cc is CoreCharge:
+		((cc as CoreCharge).get("_pending") as Array).clear()
 	var bl: Bloom = _world.get_node_or_null("Bloom") as Bloom
 	bl.play_finale()
 	for k: int in 10:
