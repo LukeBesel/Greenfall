@@ -759,7 +759,8 @@ func test_model_and_fleet_rows_quote_real_road_speed_and_whole_bales() -> void:
 	assert_eq(speed.table[2], [tr("Bales carried"), "12 → 13"])
 	assert_string_contains(speed.desc, tr("More bales per trip at the same speed."))
 	assert_eq(fork.table[2], [tr("Bales carried"), "12 → 14"])
-	assert_eq(model.table[2], [tr("Bales carried"), "12 → 20"])
+	# [audit] LOAD_CAP: past 2x the fork, a new Mk only adds its own fork slots (was 12 → 20).
+	assert_eq(model.table[2], [tr("Bales carried"), "12 → 14"])
 	assert_eq(GameState.upgrades, saved)
 	assert_eq(SphereRobotKinds.bale_limit("haulbug", 2), 12)
 	var driver := {"name": "Nib", "type": "haulbug", "role": "haul", "tier": 2, "mode": "to_bale", "carry": [1, 1, 1]}
