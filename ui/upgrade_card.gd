@@ -224,7 +224,7 @@ func refresh() -> void:
 	_btnmax.disabled = not unlocked or maxed or can10 < 1
 	_btnmax.text = tr("Max (%d)") % can10 if can10 > 1 else tr("Max")
 	# [focus] What each button does, or why it can't (a dim button always says why).
-	var why: String = ""
+	why = ""
 	if not unlocked:
 		why = Economy.lock_reason(upgrade_id)
 	elif maxed:
