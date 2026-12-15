@@ -1541,6 +1541,44 @@ func set_zone_cell(role: String, cell: int, on: bool) -> void:
 		(zones[role] as Dictionary).erase(cell)
 
 
+## [zones-clear] Is painted cell `c` finished for `role`? Past its stage, not merely "no work yet":
+## a water zone painted on ground still being planted (or a plant zone on junk) keeps its paint
+## until that ground reaches the role's step and the robot has done it.
+func zone_cell_done(role: String, c: int) -> bool:
+	var s: int = cells.state[c]
+	match role:
+		"plant":
+			return s >= 2 or (s == 1 and cells.has_flag(c, SphereCells.F_SITE))  # lakes (5) are never planted
+		"water":
+			return s >= 3
+		"skim":
+			return not water_dirty(c)
+	return not cells.is_dirty(c)
+
+
+## [zones-clear] Drops finished cells from every painted zone and clears a zone once it is empty, so
+## Plant/Water robots (zone_strict) go back to work around their hub instead of sitting "zone done".
+## Returns how many cells were dropped. Runs about once a second from tick().
+func prune_zones() -> int:
+	if cells == null:
+		return 0
+	var dropped := 0
+	for role: String in zones.keys():
+		var z: Dictionary = zones[role]
+		for c: int in z.keys():
+			if c >= 0 and c < cells.state.size() and zone_cell_done(role, c):
+				z.erase(c)
+				if _paint_added.has(role):
+					(_paint_added[role] as Dictionary).erase(c)
+				dropped += 1
+		if z.is_empty():
+			clear_zone(role)
+	if dropped > 0:
+		_zone_hub.clear()
+		_assign_dirty = true
+	return dropped
+
+
 func clear_zone(role: String) -> void:
 	_zone_hub.clear()  # [v6crew]
 	_assign_dirty = true  # [v8bot]
@@ -1711,6 +1749,7 @@ func tick(delta: float) -> void:
 		for u: Dictionary in units:
 			if not short_haul.has(int(u["hub"])):
 				short_haul[int(u["hub"])] = CrewTalk.needs_hauler(self, int(u["hub"]))
+		prune_zones()  # [zones-clear] finished paint drops out; an empty zone clears
 	if _assign_dirty and _t >= _assign_t:  # [v8bot]
 		_assign_t = _t + ASSIGN_EVERY_S
 		_assign_zones()
