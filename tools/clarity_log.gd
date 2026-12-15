@@ -470,7 +470,7 @@ func _watch_guide(delta: float) -> void:
 		_where_said = false
 	elif not _where_said:
 		_where_said = true
-		_fault("where", "neither the hex %% nor the base name on screen for %d s (card: %s)" % [int(WHERE_S), card_text(world, false)])
+		_fault("where", "neither the hex %% nor the base name on screen for %d s (card: %s) [%s]" % [int(WHERE_S), card_text(world, false), hud.where_debug() if hud else ""])
 	# two cards at once
 	var cs: PackedStringArray = PackedStringArray() if off else cards(world)
 	_cards_t = _cards_t + delta if cs.size() > 1 else 0.0

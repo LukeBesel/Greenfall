@@ -373,14 +373,22 @@ func hold_corner(s: float, all: bool = false, renewed: bool = false) -> void:
 
 ## [todo-hud] GF-166 "The HUD always shows the hex % or the base name": what of them is readable now
 ## ("" for none): the line under Lumi, the dock's hex caption, or the base card top right.
-func where_shown() -> String:
+func where_shown(with_card: bool = true) -> String:
 	if _context and _context.is_visible_in_tree() and _context.modulate.a > 0.1 and _context.text.strip_edges() != "" and not _finder.visible:
 		return "line: " + _context.text
 	if hotbar and hotbar.is_visible_in_tree() and hotbar.modulate.a > 0.1 and hotbar.ground_status != "" and not Hotbar.radio_active():
 		return "dock: " + hotbar.ground_status
-	if _district_card and _district_card.is_visible_in_tree() and _district_card.modulate.a > 0.1 and _top_right.modulate.a > 0.1:
+	if with_card and _district_card and _district_card.is_visible_in_tree() and _district_card.modulate.a > 0.1 and _top_right.modulate.a > 0.1:
 		return "card: " + _field_label.text
 	return ""
+
+
+## [todo-hud] What hides each place line now (tools/clarity_log.gd prints it with a "where" fault).
+func where_debug() -> String:
+	return "line '%s' a=%.2f vis=%s finder=%s; dock '%s' vis=%s a=%.2f radio=%s; card vis=%s a=%.2f corner a=%.2f" % [
+		_context.text, _context.modulate.a, _context.is_visible_in_tree(), _finder.visible,
+		hotbar.ground_status, hotbar.is_visible_in_tree(), hotbar.modulate.a, Hotbar.radio_active(),
+		_district_card.is_visible_in_tree(), _district_card.modulate.a, _top_right.modulate.a]
 
 
 ## [g7] True while everything steps aside for a base's arrival title (the event banner asks).
@@ -556,6 +564,11 @@ func _process(delta: float) -> void:
 	_area_details(brief)
 	_district_idle += delta
 	var dwant: float = 1.0 if goals.expanded or not minimal or _district_idle < FADE_AFTER_S else 0.0
+	# [todo-hud] GF-166: the hex % or the base name is always on screen. When the line under Lumi gives
+	# way (a prompt on the base's ground, a robot's line) and the dock has no hex caption, the base card
+	# stays instead of fading in the Minimal HUD (autoplay at the bridge: nothing for minutes).
+	if dwant < 1.0 and not brief and where_shown(false) == "":
+		dwant = 1.0
 	if get_viewport().get_visible_rect().size.y < 500.0 and goals and goals.objective and goals.objective.visible:
 		dwant = 0.0  # [v9d] a short screen (large UI scale): the objective card has the corner to itself
 		_district_card.modulate.a = 0.0
