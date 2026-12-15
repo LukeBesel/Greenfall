@@ -209,6 +209,24 @@ func solid(at: Vector3, size: Vector3, yaw: float = 0.0) -> void:
 	foot.append(Rect2(Vector2(at.x, at.z) - ext * 0.5, ext))
 
 
+## [todo-qa] GF-061: a box for a piece shown only at some levels (a tipped crate at level 1). Not a
+## footprint (foot) or a showpiece part; the builder turns it on and off with its group.
+func staged_solid(at: Vector3, size: Vector3, yaw: float = 0.0) -> CollisionShape3D:
+	if _body == null:
+		_body = StaticBody3D.new()
+		_body.name = "Solids"
+		_body.collision_layer = PhysLayers.WORLD | PhysLayers.PROP
+		_body.collision_mask = 0
+		add_child(_body)
+	var cs := CollisionShape3D.new()
+	var bx := BoxShape3D.new()
+	bx.size = size
+	cs.shape = bx
+	cs.transform = Transform3D(Basis(Vector3.UP, yaw), at + Vector3(0, size.y * 0.5, 0))
+	_body.add_child(cs)
+	return cs
+
+
 ## A kit mesh (KitMesh.Builder) as a MeshInstance3D under this layer, in the base's state.
 func add_kit(b: KitMesh.Builder, xf: Transform3D, p_state: String = "", palette: Dictionary = {}) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()

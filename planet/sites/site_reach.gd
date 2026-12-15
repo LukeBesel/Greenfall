@@ -137,6 +137,12 @@ static func audit(p: SitePrefab, terrain: SphereTerrain, only: Node = null, land
 	var own: Node = only if only else p
 	if not _alive(own):
 		return {}
+	# A prefab without its own bodies gets one SiteBody beside its content (SitePrefab.collision_for,
+	# a child of the prefab, not of content): an audit limited to the content must still count it,
+	# or fix_anchors sees every Ochre wreck as open ground and leaves anchors inside it.
+	var site_body: Node = p.body if only != null and only == content and _alive(p.body) else null
+	var owns := func(n: Node) -> bool:
+		return own.is_ancestor_of(n) or (site_body != null and (n == site_body or site_body.is_ancestor_of(n)))
 	var space: PhysicsDirectSpaceState3D = p.get_world_3d().direct_space_state
 	var shape := BoxShape3D.new()
 	shape.size = BOX - Vector3(0.06, 0.06, 0.06)
@@ -176,7 +182,7 @@ static func audit(p: SitePrefab, terrain: SphereTerrain, only: Node = null, land
 			if rh.is_empty():
 				break
 			var rc: Object = rh["collider"]
-			if rc is Node and own.is_ancestor_of(rc as Node):
+			if rc is Node and owns.call(rc as Node):
 				fh = maxf(0.0, ((rh["position"] as Vector3) - g).dot(up))
 				break
 			ex.append(rh["rid"])
@@ -186,7 +192,7 @@ static func audit(p: SitePrefab, terrain: SphereTerrain, only: Node = null, land
 		var hits: Array[Dictionary] = space.intersect_shape(q, 16)
 		for hit: Dictionary in hits:
 			var co: Object = hit.get("collider")
-			if co is Node and own.is_ancestor_of(co as Node):
+			if co is Node and owns.call(co as Node):
 				ok = false
 				break
 		if _dbg != null:
@@ -198,14 +204,14 @@ static func audit(p: SitePrefab, terrain: SphereTerrain, only: Node = null, land
 			if not ok:
 				var c3: Node = hits[0].get("collider") as Node
 				for hh: Dictionary in hits:
-					if hh.get("collider") is Node and own.is_ancestor_of(hh.get("collider") as Node):
+					if hh.get("collider") is Node and owns.call(hh.get("collider") as Node):
 						c3 = hh.get("collider")
 						break
 				var rel: String = "/".join(str(own.get_path_to(c3)).split("/").slice(0, 4))
 				_dbg["own:" + rel] = int(_dbg.get("own:" + rel, 0)) + 1
 			for hit: Dictionary in hits:
 				var c2: Object = hit.get("collider")
-				if not (c2 is Node and own.is_ancestor_of(c2 as Node)):
+				if not (c2 is Node and owns.call(c2 as Node)):
 					var nm2: String = str((c2 as Node).get_path()).right(60) if c2 is Node else "(no node)"
 					_dbg["other:" + nm2] = int(_dbg.get("other:" + nm2, 0)) + 1
 		state[idx] = 1 if ok else 2
@@ -303,9 +309,11 @@ static func audit(p: SitePrefab, terrain: SphereTerrain, only: Node = null, land
 		print("[reach-prof] " + " ".join(prof))
 	var why: String = ""
 	if s0 >= 0 and state[s0] != 3:  # what blocks the landing spot (for the report)
+		var up0: Vector3 = (xf * Vector3(start_l.x, 0, start_l.z)).normalized()
+		q.transform = Transform3D(SphereGrid.frame(up0), terrain.ground(up0) + up0 * (floor_h[s0] + BOX_Y))  # was left on the last cell the flood tried
 		for hit: Dictionary in space.intersect_shape(q, 8):
 			var co: Object = hit.get("collider")
-			if co is Node and own.is_ancestor_of(co as Node):
+			if co is Node and owns.call(co as Node):
 				why += " %s" % String((co as Node).get_path()).get_slice("/Content/", 1)
 		why = "floor %.2f m:%s" % [floor_h[s0], why]
 	return {"reachable": reach, "anchors": anchors, "cut": cut, "start_free": s0 >= 0 and state[s0] == 3, "why": why,
@@ -347,7 +355,7 @@ static func free_at(p: SitePrefab, terrain: SphereTerrain, local: Vector3, only:
 	q.transform = Transform3D(SphereGrid.frame(up), g + up * (fh + BOX_Y))
 	for hit: Dictionary in space.intersect_shape(q, 16):
 		var co: Object = hit.get("collider")
-		if co is Node and owner_n.is_ancestor_of(co as Node):
+		if co is Node and (owner_n.is_ancestor_of(co as Node) or (only != null and only == p.content and _alive(p.body) and (co == p.body or p.body.is_ancestor_of(co as Node)))):
 			return false
 	return true
 

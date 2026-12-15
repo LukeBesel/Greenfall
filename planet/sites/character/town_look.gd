@@ -28,6 +28,7 @@ const BLOSSOM := 7
 
 ## [MeshInstance3D, lo, hi, fixed state, index of the foliage surface]
 var _parts: Array = []
+var _staged: Array = []  # [todo-qa] [CollisionShape3D, from level, to level]: solids of one group only
 
 
 class Batch:
@@ -45,6 +46,9 @@ class Batch:
 
 
 func set_state(_c: BaseCharacter, state: String, level: int) -> void:
+	for sd: Array in _staged:
+		if is_instance_valid(sd[0]):
+			(sd[0] as CollisionShape3D).set_deferred("disabled", level < int(sd[1]) or level > int(sd[2]))
 	for p: Array in _parts:
 		var mi: MeshInstance3D = p[0]
 		if not is_instance_valid(mi):
@@ -54,6 +58,14 @@ func set_state(_c: BaseCharacter, state: String, level: int) -> void:
 		KitMat.apply(mi, fixed if fixed != "" else state, level >= 2)
 		if p[4] >= 0:
 			mi.set_surface_override_material(p[4], FloraKit.material())
+
+
+## [todo-qa] A solid box that stands only while its group (GROUPS) is shown.
+func staged(c: BaseCharacter, group: String, at: Vector3, size: Vector3, yaw: float = 0.0) -> void:
+	var gd: Array = GROUPS.get(group, [1, 5, ""])
+	var cs: CollisionShape3D = c.staged_solid(at, size, yaw)
+	cs.disabled = c.level < int(gd[0]) or c.level > int(gd[1])
+	_staged.append([cs, gd[0], gd[1]])
 
 
 ## Commits a batch's groups under c.
@@ -559,6 +571,9 @@ func stall(c: BaseCharacter, bt: Batch, p: Vector2, yaw: float, stripes: Array =
 	for k: int in 2:
 		KitProps.crate(gd, t * _x(Vector3((k - 0.5) * 1.2, 0, -d * 0.5 + 0.4), Vector3(0, c.rng.randf_range(-15, 15), 0)), Vector3(0.6, 0.45, 0.5), "paint:wood")
 	KitProps.crate(bt.g("broken"), t * _x(Vector3(w * 0.5 + 0.4, 0.25, d * 0.5 + 0.2), Vector3(0, 30, 80)), Vector3(0.55, 0.4, 0.5), "paint:wood")
+	# [todo-qa] GF-061: the tipped crate beside a level-1 stall was walked through (art guard).
+	var crate: Vector3 = t * Vector3(w * 0.5 + 0.4, 0.0, d * 0.5 + 0.2)
+	staged(c, "broken", crate, Vector3(0.7, 0.6, 0.7), yaw + deg_to_rad(30.0))
 	c.solid(Vector3(p.x, 0, p.y), Vector3(w + 0.2, 2.4, d + 0.2), yaw)
 
 
@@ -592,6 +607,9 @@ func flower_cart(c: BaseCharacter, bt: Batch, p: Vector2, yaw: float) -> void:
 			var head := q + Vector3(cos(a) * 0.13, 0.52 + (j % 2) * 0.06, sin(a) * 0.13)
 			_flower(f, t, q + Vector3.UP * 0.26, head, fk, PI * 0.5 - a)
 	c.solid(Vector3(p.x, 0, p.y), Vector3(2.0, 1.0, 1.4), yaw)
+	# [todo-qa] GF-061: the handles reach 0.7 m past the box (art guard walk-through at the home
+	# square). Not a foot: the layout round the cart stays as it was.
+	c.staged_solid(t * Vector3(-1.35, 0, 0), Vector3(0.8, 0.95, 0.9), yaw)
 
 
 ## A street clock on a fluted cast-iron post, two faces along the local z.
