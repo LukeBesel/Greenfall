@@ -1064,10 +1064,14 @@ func _refresh_home_obstacles() -> void:
 		return
 	var crew := crews.crew
 	var circles: Array = []
-	for id: String in ["SignalTower", "LockerCabinet", "BotBay"]:
+	# The built telescope replaces YardSite's stand-in outside the prefab.
+	# Its parent stays visible, so also observe the actual model arriving.
+	for id: String in ["SignalTower", "LockerCabinet", "BotBay", "Telescope"]:
 		var machine := w.get_node_or_null(id) as Node3D
 		if not machine:
 			continue
+		if machine is Telescope and not machine.child_order_changed.is_connected(_queue_home_obstacles):
+			machine.child_order_changed.connect(_queue_home_obstacles)
 		if not machine.visibility_changed.is_connected(_queue_home_obstacles):
 			machine.visibility_changed.connect(_queue_home_obstacles)
 		# One circle round the Bay's entire back wall would cover the rollout pad.

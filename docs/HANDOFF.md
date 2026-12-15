@@ -108,6 +108,8 @@ Only a fresh Verdance landing sets wend_local_route. Continue retains the origin
 
 **Shore rows after a8d16185.** Two boats share 1.85 m slots along the local bank, with overflow rows and reuse of collected slots. Require dry cells on the scale network and skip both Bellford ramp cells. Preserve the old connected anchor if every candidate is obstructed or full. GUT crew_handoff, sphere_crew and bellford_crew passed 120 tests and 1,364 assertions including twelve loads on a curved shore with collection and sixteen at the two actual bridge ends. Still check visible alignment with beach art, heavy overflow and native play.
 
+**Audit integration after 41bc00c7.** Reviewed and adapted e7cd524c (yard obstacles) and e3bcbf17 (fauna). Added the replacement Telescope outside the prefab and a connected minimum of seven clean land cells, excluding yards and water. Species thresholds still apply. This is a local habitat rule, not a named district completion check. Six GUT scripts passed 70 tests and 1,529 assertions. The qa/codex-audit probe with the actual telescope spawned on a fresh Verdance run found both Fabricator and telescope solids inside steering obstacles without reload. Neither blocked the whole hex. Check actual route clearance, wildlife timing and performance on Mac.
+
 ## How to verify a shared fix
 
 For each item, identify the affected family, trace the shared implementation and check for separate paths. Preserve intentional differences. Examples of coverage include

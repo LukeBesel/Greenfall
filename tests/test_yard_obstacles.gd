@@ -1,0 +1,111 @@
+extends GutTest
+## [yard-obstacles] Home-yard builds made after load (Bot Fabricator, telescope, lamps, radio) must
+## become robot obstacles at once: YardSite notices its solids changed and asks OrbitCrews to
+## re-measure the home site (OrbitCrews.refresh_site), as FarYard._block does for far yards.
+
+var _g5: SphereGrid
+var _t5: SphereTerrain
+
+
+class FakeCrews:
+	extends Node
+	var calls: Array = []
+	func refresh_site(p: Node) -> void:
+		calls.append(p)
+
+
+func before_all() -> void:
+	_g5 = SphereGrid.new()
+	_g5.generate(5)
+	_g5.radius_m = SphereGrid.radius_for(5, 10.0)
+	_t5 = SphereTerrain.new(_g5, 7)
+
+
+func _crew() -> SphereCrew:
+	var cells := SphereCells.new(_g5.cell_count())
+	var surface := SphereSurface.new(_g5.radius_m)
+	surface.height_fn = _t5.height
+	surface.cell_fn = func(p: Vector3, _h: int) -> int: return _g5.cell_at(p)
+	surface.center_fn = func(c: int) -> Vector3: return _g5.centers[c]
+	var crew := SphereCrew.new()
+	crew.visuals = false
+	add_child_autofree(crew)
+	crew.setup(_g5, cells, null, surface, SphereSwarm.new(surface))
+	crew.hub_cell = 100
+	crew.depot_cell = 100
+	return crew
+
+
+## A site prefab on cell 100 holding one machine whose collider starts off (not built yet).
+func _site(crew: SphereCrew) -> Array:
+	var p := SitePrefab.new()
+	add_child_autofree(p)
+	var at: Vector3 = crew.surface.ground(_g5.centers[100])
+	p.global_transform = Transform3D(Basis(Quaternion(Vector3.UP, at.normalized())), at)
+	var b := StaticBody3D.new()
+	p.add_child(b)
+	var cs := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(3, 3, 3)
+	cs.shape = box
+	cs.position = Vector3(0, 1.5, 0)
+	cs.disabled = true
+	b.add_child(cs)
+	return [p, cs]
+
+
+func test_refresh_site_picks_up_a_machine_built_after_load() -> void:
+	var crew := _crew()
+	var s: Array = _site(crew)
+	var p: SitePrefab = s[0]
+	var cs: CollisionShape3D = s[1]
+	var sm := SiteManager.new()
+	autofree(sm)
+	sm.prefabs = [p]
+	var oc := OrbitCrews.new()
+	autofree(oc)
+	oc.crew = crew
+	oc._sm = sm
+	oc.refresh_site(p)
+	assert_false(crew._site_obs.has("site0"), "nothing built yet: no obstacle")
+	cs.disabled = false  # YardSite._show(model, true) after the build
+	oc.refresh_site(p)
+	assert_true(crew._site_obs.has("site0"), "the newly built machine is an obstacle without a reload")
+	assert_gt((crew._site_obs.get("site0", []) as Array).size(), 0)
+	assert_gt(crew.blocked.size(), 0, "its cells are blocked for routes")
+
+
+func test_refresh_site_ignores_unknown_sites() -> void:
+	var crew := _crew()
+	var p: SitePrefab = _site(crew)[0]
+	var sm := SiteManager.new()
+	autofree(sm)
+	var oc := OrbitCrews.new()
+	autofree(oc)
+	oc.crew = crew
+	oc._sm = sm
+	oc.refresh_site(p)
+	assert_true(crew._site_obs.is_empty())
+
+
+func test_yard_site_tells_the_crews_when_its_solids_change() -> void:
+	var world := Node3D.new()
+	add_child_autofree(world)
+	var fake := FakeCrews.new()
+	fake.name = "Crews"
+	world.add_child(fake)
+	var y := YardSite.new()
+	autofree(y)
+	y.world = world
+	y.prefab = SitePrefab.new()
+	autofree(y.prefab)
+	var radio := Node3D.new()
+	radio.visible = false
+	autofree(radio)
+	y._radio = radio
+	var before: String = y.solid_signature()
+	YardSite._show(radio, true)
+	assert_ne(y.solid_signature(), before, "a shown model changes the signature")
+	y._refresh_crew()
+	assert_eq(fake.calls.size(), 1)
+	assert_eq(fake.calls[0], y.prefab)

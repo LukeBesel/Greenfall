@@ -152,6 +152,8 @@ func cleaned_by_bots() -> int:
 
 var crew: SphereCrew
 var local_hop: HubHop
+var _sm: SiteManager  # [yard-obstacles] for refresh_site
+var _dressing_hooks: Dictionary = {}  # site index -> its live StreetDressing solids_changed hook
 
 # --- [v6crew] Looking at a robot; what a hub's crew did while Lumi was away ---------------------
 ## Lumi stands this close to a robot: its line shows as the prompt (what it does, or why it can't).
@@ -325,6 +327,7 @@ func _watch_sites(g: Object) -> void:
 	var sm: SiteManager = g.get("site_manager") as SiteManager
 	if sm == null:
 		return
+	_sm = sm
 	var add: Callable = func(i: int, p: SitePrefab) -> void:
 		if p == null or crew == null:
 			return
@@ -336,6 +339,17 @@ func _watch_sites(g: Object) -> void:
 		var p: SitePrefab = sm.prefabs[i] as SitePrefab
 		if p != null and p.is_built:
 			add.call(i, p)
+
+
+## [yard-obstacles] A site's own solids changed without a rebuild (YardSite shows a Fabricator,
+## telescope, lamps or radio after a build): its circles are measured again so the crew routes
+## round the new machine at once, the way FarYard._block does for far yards.
+func refresh_site(p: SitePrefab) -> void:
+	if crew == null or _sm == null or not is_instance_valid(p):
+		return
+	var i: int = _sm.prefabs.find(p)
+	if i >= 0:
+		_on_site_rebuilt(i, p)
 
 
 func _on_site_rebuilt(i: int, p: SitePrefab) -> void:
@@ -363,6 +377,11 @@ func _watch_dressing(i: int, p: SitePrefab, dressing: StreetDressing) -> void:
 		else:
 			before.append(body)
 	var update := _refresh_dressing.bind(i, p, dressing, SphereObstacles.for_bodies(p, crew.surface, before), SphereObstacles.for_bodies(p, crew.surface, after))
+	# [yard-obstacles] A refresh re-measures before/after: drop the stale snapshot's hook.
+	var old: Variant = _dressing_hooks.get(i)
+	if old is Callable and dressing.solids_changed.is_connected(old):
+		dressing.solids_changed.disconnect(old)
+	_dressing_hooks[i] = update
 	if not dressing.solids_changed.is_connected(update):
 		dressing.solids_changed.connect(update)
 	update.call()

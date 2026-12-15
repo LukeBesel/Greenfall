@@ -33,7 +33,7 @@ func test_city_cats_and_birds_need_clean_ground() -> void:
 	var cat: Dictionary = FaunaRules.def("cat")
 	assert_false(FaunaRules.suits(cat, _ctx(0), ["city"], false), "no cats on junk")
 	assert_true(FaunaRules.suits(cat, _ctx(1), ["city"], false))
-	assert_true(FaunaRules.suits(cat, _ctx(-1, {"hub": true, "clean": true}), ["city"], false), "cats like the base yard")
+	assert_true(FaunaRules.suits(cat, _ctx(-1, {"hub": true, "clean": true, "near_level": 1, "area": 0.5}), ["city"], false), "cats like the base yard")
 	assert_false(FaunaRules.suits(cat, _ctx(1), ["wild"], false), "stray cats are a city thing")
 	assert_false(FaunaRules.suits(FaunaRules.def("pigeon"), _ctx(1), ["city"], true), "pigeons roost at night")
 
@@ -165,6 +165,52 @@ func test_spots_keep_clear_of_junk() -> void:
 	var ctxs: Array = FaunaRules.contexts(f, func(hid: int) -> int: return 1 if f.is_clean(hid) else 0)
 	assert_eq(ctxs.size(), f.hex_count())
 	assert_true(bool(ctxs[h]["clean"]))
+	assert_true(ctxs[h].has("area"), "[fauna-area] every context carries its nearby clean share")
+	assert_between(float(ctxs[h]["area"]), 0.0, 1.0)
+
+
+## [fauna-area] Codex audit check 10: one cleaned hex in a junked town, or the start yard alone, must not
+## draw animals; each species waits for its share of the land around to be clean.
+func test_animals_wait_for_the_area_around_to_be_clean() -> void:
+	var city: Array = ["city"]
+	var wild: Array = ["city", "wild"]
+	for id: String in ["cat", "pigeon", "sparrow"]:
+		var d: Dictionary = FaunaRules.def(id)
+		assert_false(FaunaRules.suits(d, _ctx(1, {"area": 0.1}), city, false), id + " stays away from one clean hex in a junked town")
+		assert_true(FaunaRules.suits(d, _ctx(1, {"area": 0.3}), city, false), id + " comes once 30% around is clean")
+	var rabbit: Dictionary = FaunaRules.def("rabbit")
+	assert_false(FaunaRules.suits(rabbit, _ctx(3, {"area": 0.4}), wild, false))
+	assert_true(FaunaRules.suits(rabbit, _ctx(3, {"area": 0.5}), wild, false), "rabbits at 50%")
+	for id: String in ["deer", "fox"]:
+		var d: Dictionary = FaunaRules.def(id)
+		assert_false(FaunaRules.suits(d, _ctx(4, {"edge": true, "area": 0.6}), wild, false), id + " waits for 70%")
+		assert_true(FaunaRules.suits(d, _ctx(4, {"edge": true, "area": 0.7}), wild, false))
+	assert_true(FaunaRules.suits(FaunaRules.def("rat"), _ctx(0, {"removed": 0.1, "area": 0.0}), city, false), "rats don't care")
+	for d: Dictionary in FaunaRules.defs():
+		var w: String = str(d.get("where", "land"))
+		if (w == "land" or w == "shore") and not bool(d.get("junk", false)):
+			assert_true(d.has("min_area"), "%s needs a min_area in data/fauna.json" % d["id"])
+
+
+func test_base_yard_gets_no_free_level() -> void:
+	var city: Array = ["city"]
+	var yard: Dictionary = _ctx(-1, {"hub": true, "clean": true, "near_level": -1, "area": 0.0})
+	for id: String in ["cat", "pigeon", "sparrow"]:
+		assert_false(FaunaRules.suits(FaunaRules.def(id), yard, city, false), id + " doesn't come to the start yard before any cleaning")
+	yard["near_level"] = 1
+	assert_false(FaunaRules.suits(FaunaRules.def("cat"), yard, city, false), "one clean hex beside the yard is not enough")
+	yard["area"] = 0.35
+	assert_true(FaunaRules.suits(FaunaRules.def("cat"), yard, city, false), "cats visit the yard once the streets around are cleaning up")
+
+
+func test_area_share_counts_clean_land_but_not_yards_or_water() -> void:
+	# A strip 0-1-2-3-4: 0 is a base yard, 4 is water, 1 is clean, 2-3 still junked.
+	var nb: Callable = func(c: int) -> Array: return [c - 1, c + 1] if c > 0 and c < 4 else ([1] if c == 0 else [3])
+	var counted: Callable = func(c: int) -> bool: return c != 0 and c != 4
+	var clean: Callable = func(c: int) -> bool: return c == 1
+	assert_almost_eq(FaunaRules.area_share(0, nb, counted, clean), 0.0, 0.001, "a single clean tile beside a yard is too small")
+	assert_almost_eq(FaunaRules.area_share(3, nb, counted, clean), 0.0, 0.001, "a dirty tile cannot borrow nearby habitat")
+	assert_almost_eq(FaunaRules.area_share(4, nb, func(c: int) -> bool: return false, clean), 0.0, 0.001, "nothing counted -> 0")
 
 
 func test_every_model_builds_with_a_rig() -> void:
@@ -249,3 +295,17 @@ func test_sightings_photos_and_adoption_persist_in_flags() -> void:
 	# Round trip through the save format.
 	var back: Dictionary = JSON.parse_string(JSON.stringify(GameState.flags))
 	assert_eq(str(back["fauna_cat"]["name"]), str(info["name"]))
+
+
+func test_restoration_requires_connected_land_and_excludes_water_and_yards() -> void:
+	# Centre, six immediate neighbours, six outer tiles. The sixth spoke
+	# ends in water and the fifth ends in a yard.
+	var nb := func(c: int) -> Array:
+		if c == 0:
+			return [1, 2, 3, 4, 5, 6]
+		return [0, c + 6] if c <= 6 else [c - 6]
+	var counted := func(c: int) -> bool: return c < 11
+	var scattered := func(c: int) -> bool: return c not in [2, 3, 4]
+	assert_eq(FaunaRules.area_share(0, nb, counted, scattered), 0.0, "seven scattered tiles are not a habitat")
+	assert_almost_eq(FaunaRules.area_share(0, nb, counted, func(c: int) -> bool: return c < 7), 7.0 / 11.0, 0.001)
+	assert_eq(FaunaRules.area_share(0, nb, func(c: int) -> bool: return c > 0, func(_c: int) -> bool: return true), 0.0, "yard cannot join separate patches")

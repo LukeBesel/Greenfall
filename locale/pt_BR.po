@@ -742,11 +742,11 @@ msgstr "E   Consertar a Ponte Wend  (%s)"
 msgid "Wend Bridge open. Your crew can cross now."
 msgstr "Ponte Wend aberta. Sua equipe já pode atravessar."
 
-#: planet/orbit/orbit_crews.gd:240
+#: planet/orbit/orbit_crews.gd:242
 msgid "Since your last visit to %s"
 msgstr "Desde a sua última visita a %s"
 
-#: planet/orbit/orbit_crews.gd:285
+#: planet/orbit/orbit_crews.gd:287
 msgid "Your robot cleaned a hex: %d / %d"
 msgstr "Seu robô limpou um hexágono: %d / %d"
 
@@ -1876,11 +1876,11 @@ msgstr "E   Consertar a bancada"
 msgid "E   Open the workbench"
 msgstr "E   Abrir a bancada"
 
-#: scenes/slice_orbit.gd:1203
+#: scenes/slice_orbit.gd:1207
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "Melhorias precisam de uma bancada. Volte para a base."
 
-#: scenes/slice_orbit.gd:1303 systems/camp/camp.gd:256
+#: scenes/slice_orbit.gd:1307 systems/camp/camp.gd:256
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "Bancada consertada! Aperte %s nela para comprar melhorias."
 

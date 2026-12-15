@@ -742,11 +742,11 @@ msgstr "E   Wendbrücke reparieren  (%s)"
 msgid "Wend Bridge open. Your crew can cross now."
 msgstr "Wendbrücke offen. Dein Team kann jetzt rüber."
 
-#: planet/orbit/orbit_crews.gd:240
+#: planet/orbit/orbit_crews.gd:242
 msgid "Since your last visit to %s"
 msgstr "Seit deinem letzten Besuch in %s"
 
-#: planet/orbit/orbit_crews.gd:285
+#: planet/orbit/orbit_crews.gd:287
 msgid "Your robot cleaned a hex: %d / %d"
 msgstr "Dein Roboter hat ein Hexfeld sauber gemacht: %d / %d"
 
@@ -1876,11 +1876,11 @@ msgstr "E   Werkbank reparieren"
 msgid "E   Open the workbench"
 msgstr "E   Werkbank öffnen"
 
-#: scenes/slice_orbit.gd:1203
+#: scenes/slice_orbit.gd:1207
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "Upgrades brauchen eine Werkbank. Zurück zur Basis."
 
-#: scenes/slice_orbit.gd:1303 systems/camp/camp.gd:256
+#: scenes/slice_orbit.gd:1307 systems/camp/camp.gd:256
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "Werkbank repariert! Drück dort %s, um Upgrades zu kaufen."
 
