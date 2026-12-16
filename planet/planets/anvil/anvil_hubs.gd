@@ -515,6 +515,8 @@ static func _clutter_spots(b: KitMesh.Builder, spots: Array, lamps: Array) -> vo
 
 # --- slag_quarry -------------------------------------------------------------------------------
 
+const QUARRY_ARC_DEG := 232.0
+
 ## A horseshoe of terraced slag tips round c, open towards `open_dir` (radians, x = cos, z = sin):
 ## profile [[radius, height], ...] from the pit floor out; the ends taper to the ground.
 static func terraces_mesh(profile: Array, arc: float, seed_v: int) -> ArrayMesh:
@@ -543,6 +545,35 @@ static func terraces_mesh(profile: Array, arc: float, seed_v: int) -> ArrayMesh:
 			var b0: int = (j + 1) * np + i
 			# Godot uses clockwise faces. The top must support a walker and cast shadows.
 			for idx: int in [a0, a0 + 1, b0, a0 + 1, b0 + 1, b0]:
+				st.add_index(idx)
+	st.generate_normals()
+	return st.commit()
+
+
+## Follow the same vertices and diagonals as the quarry wall. Sink the rim
+## into the rock so the spill never hangs over a lower bench like a shelf.
+static func slag_spill(terraces: Mesh, rows: int) -> ArrayMesh:
+	# SurfaceTool reorders vertices when rebuilding normals. Read the first
+	# corner of each quad in the original triangle order.
+	var points := terraces.get_faces()
+	var sectors := points.size() / (6 * (rows - 1))
+	var mid := roundi(sectors * (0.5 + 58.0 / QUARRY_ARC_DEG))
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	# First eight radii span the pit floor through the lip of the top bench.
+	for j in range(-5, 6):
+		for i in 8:
+			var p := points[((mid + j) * (rows - 1) + i) * 6]
+			var drift := 0.65 * sin(i * 1.4)
+			var width := lerpf(4.8, 2.4, i / 7.0)
+			var bulge := 1.0 - smoothstep(0.2, width, absf(j - drift))
+			var edge := i == 0 or i == 7 or absi(j) == 5
+			p.y += -0.14 if edge else -0.12 + bulge * (0.58 + 0.16 * sin(3.7 * j + i))
+			st.add_vertex(p)
+	for j in 10:
+		for i in 7:
+			var a := j * 8 + i
+			for idx: int in [a, a + 1, a + 8, a + 1, a + 9, a + 8]:
 				st.add_index(idx)
 	st.generate_normals()
 	return st.commit()
@@ -587,7 +618,7 @@ static func _slag_quarry(kit: AnvilEnv, root: Node3D, stage: int, restoration: f
 	steps.append(func() -> void:
 		var mi := MeshInstance3D.new()
 		mi.name = "Terraces"
-		mi.mesh = terraces_mesh(prof, deg_to_rad(232.0), 220 + v.seed_v)
+		mi.mesh = terraces_mesh(prof, deg_to_rad(QUARRY_ARC_DEG), 220 + v.seed_v)
 		var m: ShaderMaterial = kit._terrain_material(0.75)
 		m.set_shader_parameter("strata", 1.0)
 		m.set_shader_parameter("ember", 0.55 * heat)
@@ -669,11 +700,8 @@ static func _slag_quarry(kit: AnvilEnv, root: Node3D, stage: int, restoration: f
 	# The frozen slag tongue down the terrace from the tipped pot; slag heaps at the foot.
 	steps.append(func() -> void:
 		var sb := Batch.new()
-		var a_end: float = deg_to_rad(58.0)
-		for k: int in 5:
-			var rr: float = 22.0 - k * 3.0
-			var hh: float = top_h * clampf(1.0 - k * 0.25, 0.0, 1.0)
-			sb.add(AnvilProps.slag_mesh(230 + k), Transform3D(Basis(Vector3.UP, a_end) * Basis.from_scale(Vector3(2.0 + k * 0.4, 0.9, 3.4)), c + Vector3(sin(a_end) * rr, hh - 0.6, -cos(a_end) * rr)), kit.slag_mat)
+		var wall := root.get_node("Terraces") as MeshInstance3D
+		sb.add(slag_spill(wall.mesh, prof.size()), wall.transform, kit.slag_mat)
 		for k2: int in 5:
 			var a2: float = deg_to_rad(110.0 + k2 * 34.0)
 			sb.add(AnvilProps.slag_mesh(240 + k2), Transform3D(Basis(Vector3.UP, a2) * Basis.from_scale(Vector3(4.5, 2.2 + (k2 % 3), 3.5)), Vector3(cos(a2) * 34.0, -0.2, sin(a2) * 30.0 + 6.0)), kit.slag_mat if k2 % 2 == 0 else kit.mat("ridge"))

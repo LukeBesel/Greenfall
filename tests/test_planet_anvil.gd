@@ -218,3 +218,25 @@ func test_quarry_benches_face_the_sky_and_support_lumi() -> void:
 	for i in range(0, faces.size(), 3):
 		var normal := (faces[i + 2] - faces[i]).cross(faces[i + 1] - faces[i])
 		assert_gt(normal.y, 0.0, "Upper face %d points down" % i)
+
+
+func test_quarry_spill_follows_the_wall_and_buries_its_edges() -> void:
+	for height in [8.5, 10.5]:
+		var profile := []
+		for i in 9:
+			profile.append([9.0 + i * 2.0, height * floorf(i / 2.0) / 4.0])
+		var wall := AnvilHubs.terraces_mesh(profile, deg_to_rad(AnvilHubs.QUARRY_ARC_DEG), 220)
+		var spill := AnvilHubs.slag_spill(wall, profile.size())
+		var rock := wall.get_faces()
+		var flow := spill.get_faces()
+		assert_eq(flow.size(), 140 * 3)
+		for j in 11:
+			for i in 8:
+				var quad := mini(j, 9) * 7 + mini(i, 6)
+				var corner := (4 if i == 7 else 2) if j == 10 else (1 if i == 7 else 0)
+				var offset := flow[quad * 6 + corner] - rock[((58 + j) * 8 + i) * 6]
+				assert_almost_eq(Vector2(offset.x, offset.z).length(), 0.0, 0.001)
+				if j == 0 or j == 10 or i == 0 or i == 7:
+					assert_lt(offset.y, 0.0)
+				elif j == 5:
+					assert_gt(offset.y, 0.0)
