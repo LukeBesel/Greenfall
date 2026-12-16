@@ -3,8 +3,8 @@ extends Node3D
 ## give distance, and the last few metres take Lumi off the painted lane.
 ## Only Codex ownership persists. No quest state or pin is required.
 
-const DISTANCES := [110.0, 285.0, 475.0]
-const OFFSETS := [-14.0, 24.0, -30.0]
+const DISTANCES := [110.0, 285.0, 475.0, 650.0]
+const OFFSETS := [-14.0, 24.0, -30.0, 20.0]
 const MINT := Color("#74ffbd")
 var orbit: SliceOrbit
 var registry: Interactables
@@ -23,7 +23,10 @@ static func catalog() -> Array[Dictionary]:
 		"desc": TranslationServer.translate("The last passenger paid with 30 spare Parts. They’re yours now. The pilot left a radio 475 m from Landing Yard, back on the binoculars’ side.")},
 		{"id": "echo", "name": TranslationServer.translate("Fog radio"),
 		"hint": TranslationServer.translate("Look beside the Garden Row road about 475 m from Landing Yard."),
-		"desc": TranslationServer.translate("One click for open water. Two for home. The ferry’s echo coil now lets Lumi sense Parts from 5 m farther away.")}
+		"desc": TranslationServer.translate("One click for open water. Two for home. With the echo coil, Lumi is 20% more likely to find Parts in electronics and metal. A paint can waits 650 m from home, across the road.")},
+		{"id": "ferry_blue", "name": TranslationServer.translate("Ferry blue paint"),
+		"hint": TranslationServer.translate("Look for a paint can beside the Garden Row road, 650 m from Landing Yard."),
+		"desc": TranslationServer.translate("The deck crew kept this blue for the stripe along the hull. Try it on Lumi at the Locker.")}
 	]
 
 
@@ -96,7 +99,8 @@ func _recover(e: Dictionary) -> void:
 		var lines := [
 			tr("Juno fitted the lenses! +40 m of signal. Find the fare box 285 m from home."),
 			tr("+30 Parts! Look for the fog radio 475 m from home on the Garden Row road."),
-			tr("Echo coil fitted! +5 m to your Parts scanner. Read Trail Finds in the Codex.")]
+			tr("Echo coil fitted! Scoop electronics and metal for a 20% better chance of finding Parts."),
+			tr("Ferry blue paint found! Try it on Lumi at the Locker.")]
 		EventBus.toast.emit(lines[e.i], "story")
 	set_process(not trail.is_empty())
 
@@ -142,7 +146,17 @@ static func model(id: String) -> Node3D:
 	item.name = "Lens"
 	stand.add_child(item)
 	item.position.y = 1.0
-	if id == "lenses":
+	if id == "ferry_blue":
+		var paint := TreasureProps.mat(Color("#398bff"), 0.22, 0.3)
+		TreasureProps._part(item, TreasureProps._cyl(0.24,0.24,0.56), paint, Vector3.UP * 0.22)
+		for y: float in [-0.06, 0.50]:
+			TreasureProps._part(item, TreasureProps._cyl(0.26,0.26,0.06), brass, Vector3.UP * y)
+		TreasureProps._part(item, TreasureProps._cyl(0.245,0.245,0.04), glow, Vector3.UP * 0.31)
+		TreasureProps._part(item, TreasureProps._cyl(0.10,0.10,0.07), dark, Vector3.UP * 0.56)
+		for side: float in [-0.27, 0.27]:
+			TreasureProps._part(item, TreasureProps._box(Vector3(0.03,0.46,0.04)), brass, Vector3(side,0.48,0))
+		TreasureProps._part(item, TreasureProps._box(Vector3(0.58,0.07,0.07)), dark, Vector3.UP * 0.71)
+	elif id == "lenses":
 		TreasureProps._part(item, TreasureProps._box(Vector3(0.4,0.12,0.25)), brass, Vector3.ZERO)
 		for side: float in [-0.17, 0.17]:
 			TreasureProps._part(item, TreasureProps._cyl(0.145,0.1,0.46), dark, Vector3(side,0,0), Vector3(90,0,0))

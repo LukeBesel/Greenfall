@@ -377,6 +377,8 @@ static func unlock_met(u: Dictionary, key: String = "") -> bool:
 		return true
 	if key != "" and key in GameState.flags.get("style_earned", []):
 		return true
+	if u.has("relic"):
+		return Codex.is_unlocked("relics:" + str(u.relic))
 	if u.has("design"):
 		return Designs.is_unlocked(str(u["design"]))
 	if u.has("cost"):
@@ -436,7 +438,7 @@ static func unlock_text(u: Dictionary) -> String:
 	if u.has("achievement"):
 		var an: String = TranslationServer.translate(str(Achievements.def(str(u["achievement"])).get("name", u["achievement"])))
 		return TranslationServer.translate("Achievement: %s") % an
-	if u.has("cond") or u.has("all"):
+	if u.has("cond") or u.has("all") or u.has("relic"):
 		return TranslationServer.translate(str(u.get("text", "")))
 	if u.has("cost"):
 		return TranslationServer.translate("Buy for %s") % Currencies.cost_text(u["cost"])

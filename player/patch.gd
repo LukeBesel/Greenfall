@@ -1484,10 +1484,16 @@ func _salvage_materials(type_id: String, vol: float) -> void:
 
 
 ## Electronics (and rarely metal) junk sometimes yields a usable robot part.
-func _maybe_salvage_part(type_id: String) -> void:
+static func scoop_part_chance(type_id: String) -> float:
 	var chance: float = float(Economy.robot_cfg.get("part_drop", {}).get(type_id, 0.0))
 	chance *= Designs.mult("junk_part_chance")
-	if randf() >= chance:
+	if Codex.is_unlocked("relics:echo"):
+		chance *= 1.2
+	return clampf(chance, 0.0, 1.0)
+
+
+func _maybe_salvage_part(type_id: String) -> void:
+	if randf() >= scoop_part_chance(type_id):
 		return
 	var rar: Array = Economy.parts.get("rarities", [])
 	var roll: float = randf() * 100.0

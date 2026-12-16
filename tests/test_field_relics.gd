@@ -42,10 +42,14 @@ func test_all_models_have_a_light_and_solid_silhouette() -> void:
 
 
 func test_finds_work_in_any_order_and_do_not_pay_twice_after_reload() -> void:
-	var detector: PartDetector = autofree(PartDetector.new())
-	var base := detector.range_m()
+	var base := Patch.scoop_part_chance("electronics")
+	var metal := Patch.scoop_part_chance("metal")
+	assert_gt(base, 0.0)
+	assert_gt(metal, 0.0)
 	assert_true(Ferry.reward("echo"))
-	assert_almost_eq(detector.range_m(), base + 5.0, 0.001)
+	assert_almost_eq(Patch.scoop_part_chance("electronics"), base * 1.2, 0.00001)
+	assert_almost_eq(Patch.scoop_part_chance("metal"), metal * 1.2, 0.00001)
+	assert_eq(Patch.scoop_part_chance("paper"), 0.0)
 	assert_false(Ferry.reward("echo"))
 	assert_true(Ferry.reward("lenses"))
 	assert_true(Ferry.reward("fare"))
@@ -53,7 +57,9 @@ func test_finds_work_in_any_order_and_do_not_pay_twice_after_reload() -> void:
 	assert_false(Ferry.reward("fare"))
 	assert_eq(Codex.count("relics"), 3)
 	assert_almost_eq(GameState.get_currency("parts").to_float(), 30.0, 0.001)
-	assert_almost_eq(detector.range_m(), base + 5.0, 0.001)
+	assert_almost_eq(Patch.scoop_part_chance("electronics"), base * 1.2, 0.00001)
+	assert_almost_eq(Patch.scoop_part_chance("metal"), metal * 1.2, 0.00001)
+	assert_eq(Patch.scoop_part_chance("paper"), 0.0)
 
 
 func test_night_ferry_trail_runs_outbound_on_dry_verdance_ground() -> void:
@@ -83,3 +89,32 @@ func test_night_ferry_trail_runs_outbound_on_dry_verdance_ground() -> void:
 		assert_lt(pos.angle_to(dest), prev, "closer to Garden Row")
 		assert_false(live.terrain.on_service_road(pos))
 		prev = pos.angle_to(dest)
+
+
+func test_paint_waits_for_manual_recovery_and_stays_in_the_locker() -> void:
+	GameState.flags["locker_owned"] = true
+	var tint := LumiStyle.swatch("ferry_blue")
+	assert_string_contains(LumiStyle.unlock_text(tint.unlock), "650")
+	assert_false(LumiStyle.swatch_unlocked("ferry_blue"))
+	var scene := Ferry.new()
+	add_child_autofree(scene)
+	scene.orbit = autofree(SliceOrbit.new())
+	scene.registry = autofree(Interactables.new())
+	var pos := Vector3.UP * 1000.0
+	var entry := {"i": 3, "info": Ferry.catalog()[3], "pos": pos}
+	scene.trail.append(entry)
+	scene._place(entry)
+	assert_false(scene.registry.try_use(pos + Vector3.RIGHT * 6.0))
+	EventBus.hex_cleaned.emit(12, pos, BigNum.zero())
+	GameState.flags = JSON.parse_string(JSON.stringify(GameState.flags))
+	assert_false(LumiStyle.swatch_unlocked("ferry_blue"))
+	assert_string_contains(scene.registry.prompt(pos), "Ferry blue")
+	assert_true(scene.registry.try_use(pos))
+	assert_false(scene.registry.try_use(pos))
+	assert_true(scene.trail.is_empty())
+	assert_true(LumiStyle.swatch_unlocked("ferry_blue"))
+	LumiStyle.remember_earned()
+	GameState.flags = JSON.parse_string(JSON.stringify(GameState.flags))
+	assert_false(Ferry.reward("ferry_blue"))
+	assert_true(LumiStyle.swatch_unlocked("ferry_blue"))
+	assert_false(LumiStyle.buy("swatch", "ferry_blue"))

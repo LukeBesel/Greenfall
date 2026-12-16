@@ -31,7 +31,7 @@ func _ready() -> void:
 func range_m() -> float:
 	# Base 16 m lives in data/patch.json; the Detector Coil upgrade and Research mods scale it.
 	var r: float = Economy.stat("detector_range")
-	return (r if r > 0.0 else float(_cfg.get("range", 16.0))) + (5.0 if Codex.is_unlocked("relics:echo") else 0.0)
+	return r if r > 0.0 else float(_cfg.get("range", 16.0))
 
 
 func _process(delta: float) -> void:

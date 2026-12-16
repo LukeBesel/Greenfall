@@ -669,6 +669,15 @@
       }
     },
     {
+      "id": "ferry_blue",
+      "name": "Ferry blue",
+      "color": "#398bff",
+      "unlock": {
+        "relic": "ferry_blue",
+        "text": "Look for a paint can beside the Garden Row road, 650 m from Landing Yard."
+      }
+    },
+    {
       "id": "rosegold",
       "name": "Rose gold",
       "color": "#e8a99a",
