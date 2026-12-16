@@ -102,6 +102,11 @@ func _process(_delta: float) -> void:
 	sky_director.grade_amt = 1.0
 	sky_director.clear_bonus = 0.85 * _r
 	_kit._update_suns()
+	# The physical preview lacks the globe sky shader’s diffuse fill.
+	# Retain skylight, with a little reflected ground light on shaded facades.
+	var daylight := smoothstep(-0.05, 0.2, _sun.global_basis.z.y)
+	_env.ambient_light_sky_contribution = lerpf(1.0, 0.72, daylight)
+	_env.ambient_light_color = Color(0.63, 0.54, 0.48).lerp(Color(0.52, 0.59, 0.68), _r)
 	var sk: Dictionary = _kit.entry.get("sky", {})
 	(_env.sky.sky_material as PhysicalSkyMaterial).rayleigh_coefficient = lerpf(float(sk.get("rayleigh_coef", 1.4)), float((_kit.entry.get("restored", {}) as Dictionary).get("rayleigh_coef", 2.6)), smoothstep(0.1, 0.95, _r))
 

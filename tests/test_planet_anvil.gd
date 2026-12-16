@@ -99,3 +99,24 @@ func test_sites_build_ruined_and_restored() -> void:
 		for mi: Node in fixed.find_children("*", "MeshInstance3D", true, false):
 			assert_gt((mi as MeshInstance3D).global_position.y, -10.0)
 		b.free()
+
+
+func test_canteen_entry_has_grounded_steps_and_no_glass_across_door() -> void:
+	var b := KitMesh.Builder.new()
+	var root := Node3D.new()
+	AnvilHubs.canteen(b, root, Transform3D.IDENTITY, "CANTEEN")
+	root.free()
+	var front_glass := false
+	for v: Vector3 in b.surf["glass"][0]:
+		if v.z > 4.49:
+			front_glass = true
+			assert_true(absf(v.x) > 0.75 or v.y > 3.01, "keep the door and lintel clear")
+	assert_true(front_glass)
+	var foot := INF
+	var top := -INF
+	for v: Vector3 in b.surf["concrete"][0]:
+		if absf(v.x) <= 0.76 and v.z > 4.7 and v.y < 1.0:
+			foot = minf(foot, v.y)
+			top = maxf(top, v.y)
+	assert_almost_eq(foot, 0.0, 0.01, "steps meet the pavement")
+	assert_almost_eq(top, 0.5, 0.01, "steps meet the threshold")

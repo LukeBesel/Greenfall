@@ -291,12 +291,14 @@ static func brick_block(b: KitMesh.Builder, t: Transform3D, size: Vector3, opts:
 		for ry: float in rows:
 			for k: int in nwin:
 				var wx: float = -w * 0.5 + w * (k + 0.5) / nwin
-				if side > 0 and ry < 2.6 and absf(wx - door_at) < 1.2 and opts.has("door"):
+				if side > 0 and ry - win.y * 0.5 - 0.12 < 3.01 and absf(wx - door_at) < 0.9 + win.x * 0.5 and opts.has("door"):
 					continue
 				window(b, t * x(Vector3(wx, ry, side * d * 0.5), Vector3(0, 0 if side > 0 else 180, 0)), win, broken and b.rng.randf() < 0.45)
 	if opts.has("door"):
 		var dt: Transform3D = t * x(Vector3(door_at, 0.5, d * 0.5))
-		b.box("concrete", Vector3(1.5, 0.15, 0.5), dt * x(Vector3(0, -0.2, 0.25)), 0.03)
+		for step: int in 3:
+			var depth := 1.05 - step * 0.32
+			b.box("concrete", Vector3(1.5, 0.17, depth), dt * x(Vector3(0, -0.42 + step * 0.167, depth * 0.5)), 0.02)
 		b.box("dark_steel", Vector3(1.25, 2.3, 0.1), dt * x(Vector3(0, 1.15, 0.02)), 0.02)
 		b.box(door_key if not broken or b.rng.randf() < 0.5 else "rusty", Vector3(1.0, 2.1, 0.08), dt * x(Vector3(0, 1.05, 0.06)), 0.02)
 		b.box("concrete", Vector3(1.5, 0.22, 0.2), dt * x(Vector3(0, 2.4, 0.08)), 0.03)
@@ -1151,11 +1153,18 @@ static func canteen(b: KitMesh.Builder, root: Node3D, t: Transform3D, sign_text:
 	var st: String = b.state
 	var broken: bool = st == "broken"
 	brick_block(b, t, Vector3(15.0, 5.6, 9.0), {"roof": "flat", "roof_key": "concrete", "door": 0.0, "door_key": "paint:accent", "win_rows": [2.7], "win": Vector2(1.6, 2.4), "win_n": 5})
-	# Awning over the front.
-	var at: Transform3D = t * x(Vector3(0, 3.6, 4.5))
-	b.box("paint:accent" if not broken else "rusty", Vector3(13.0, 0.12, 2.4), at * x(Vector3(0, 0, 1.15), Vector3(-14 if not broken else -24, 0, 0 if not broken else 6)), 0.03)
-	for k: int in 4:
-		b.rod("dark_steel", at * Vector3(-6.0 + k * 4.0, 0.1, 0.1), at * Vector3(-6.0 + k * 4.0, -0.4, 2.2), 0.04, 4)
+	# Anchor the canopy above the window lintels. The bent one sags
+	# farther at the lip, but its wall rail still bears on the masonry.
+	var awning := t * x(Vector3(0, 4.28, 4.47), Vector3(24 if broken else 14, 0, 0))
+	var metal := "rusty" if broken else "paint:accent"
+	b.box(metal, Vector3(13.0, 0.12, 2.4), awning * x(Vector3(0, 0, 1.2)), 0.03)
+	b.box("dark_steel", Vector3(13.1, 0.16, 0.09), awning * x(Vector3(0, -0.04, 2.4)), 0.01)
+	# Wall plates sit on the piers between windows. Tie each diagonal
+	# to the underside of its rafter in both the ruined and rebuilt yard.
+	for sx: float in [-4.5, -1.5, 1.5, 4.5]:
+		b.box("dark_steel", Vector3(0.16, 1.55, 0.1), t * x(Vector3(sx, 3.52, 4.54)), 0.01)
+		b.box("dark_steel", Vector3(0.10, 0.11, 2.37), awning * x(Vector3(sx, -0.1, 1.2)))
+		b.rod("dark_steel", t * Vector3(sx, 2.84, 4.55), awning * Vector3(sx, -0.1, 2.16), 0.05, 6)
 	b.box("brick", Vector3(1.2, 4.0, 1.2), t * x(Vector3(-6.4, 7.0, -3.0)), 0.03)
 	b.cyl("dark_steel", 0.25, 1.0, t * x(Vector3(-6.4, 9.0, -3.0)), 0.03, 10)
 	# Sign board on posts above the parapet.
@@ -1164,7 +1173,7 @@ static func canteen(b: KitMesh.Builder, root: Node3D, t: Transform3D, sign_text:
 	b.box("paint:accent", Vector3(8.7, 0.16, 0.24), sg * x(Vector3(0, 0.86, 0)), 0.02)
 	b.box("paint:accent", Vector3(8.7, 0.16, 0.24), sg * x(Vector3(0, -0.86, 0)), 0.02)
 	for sx: float in [-3.4, 3.4]:
-		b.rod("dark_steel", t * Vector3(1.0 + sx, 6.2, 3.8), sg * Vector3(sx, -0.8, -0.05), 0.07, 5)
+		b.rod("dark_steel", t * Vector3(1.0 + sx, 5.55, 3.8), sg * Vector3(sx, -0.8, -0.05), 0.07, 5)
 	if st == "restored":
 		b.add("trim:warm", KitMesh.bevel_box(Vector3(8.2, 0.05, 0.05), 0.01), sg * x(Vector3(0, -0.98, 0.16)))
 	var l := Label3D.new()
