@@ -75,6 +75,7 @@ static func looks_only() -> bool:
 
 static func set_looks_only(on: bool) -> void:
 	GameState.flags["designs_looks_only"] = on
+	EventBus.crew_design_changed.emit("*.speed")
 
 
 # --- Unlocks ----------------------------------------------------------------------------------
@@ -207,14 +208,54 @@ static func mult(stat_id: String) -> float:
 	return 1.0
 
 
+# Pet IDs follow the original save order. Previewing never writes trail_cat.
+const COMPANIONS := [
+	["Saves a warm seat for you on every toolbox.", "scoop_width"],
+	["Races the shadow of your antenna.", "move_speed"],
+	["Taps the floor twice when something glints.", "scoop_reach"],
+	["Plants a paw beside every seed you sow.", "scoop_width"],
+	["Sleeps in the scoop. Wakes for shiny things.", "scoop_reach"],
+	["Takes the long way home to chase leaves.", "move_speed"],
+	["Checks every pocket. Even his own.", "scoop_reach"],
+	["Brings back the stick and half the tree.", "scoop_width"],
+	["Short legs. First one across every bridge.", "move_speed"],
+	["Can hear a bottle roll three streets away.", "scoop_reach"],
+	["Scouts ahead, then doubles back for you.", "move_speed"],
+]
+const PET_LABELS := {"move_speed":"+3% movement speed", "scoop_width":"+3% scoop width", "scoop_reach":"+3% scoop reach"}
+
+static func companion_text(id: int) -> String:
+	var pet: Array = COMPANIONS[id]
+	return TranslationServer.translate(pet[0]) + "   ·   " + TranslationServer.translate("Looks only" if looks_only() else PET_LABELS[pet[1]])
+
+static func crew_text() -> String:
+	if looks_only():
+		return TranslationServer.translate("Looks only")
+	return TranslationServer.translate("+2% speed stat")
+
+static func companion_mult(stat_id: String) -> float:
+	if looks_only():
+		return 1.0
+	var id := int(GameState.flags.get("trail_cat", -1))
+	if id >= 0 and id < COMPANIONS.size() and COMPANIONS[id][1] == stat_id:
+		return 1.03
+	if stat_id.ends_with(".speed"):
+		var theme := RobotDesign.theme_for(stat_id.get_slice(".",0))
+		if theme != "":
+			return 1.02
+	return 1.0
+
 static func apply(stat_id: String, value: float) -> float:
-	var m: float = mult(stat_id)
+	var m: float = mult(stat_id) * companion_mult(stat_id)
 	return value * m if m != 1.0 else value
 
 
 ## Breakdown row for the stat tooltip ([] when the worn design doesn't touch the stat).
 static func breakdown(stat_id: String) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
+	var extra := companion_mult(stat_id)
+	if extra != 1.0:
+		out.append({"source": TranslationServer.translate("Robot design" if "." in stat_id else "Pet"), "text": "x%.2f" % extra})
 	var m: float = mult(stat_id)
 	if m != 1.0:
 		out.append({"source": TranslationServer.translate("Design: %s") % TranslationServer.translate(str(def(current()).get("name", ""))), "text": "x%.2f" % m})

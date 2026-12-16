@@ -89,8 +89,8 @@ func test_unlock_progress_uses_the_live_goal_and_never_previews_a_locked_bot() -
 	assert_true(editor._ld._d_custom.is_visible_in_tree())
 	assert_true(editor._ld.select_id("theme_bolt"))
 	var detail := editor._ld
-	assert_eq(detail._d_name.text, "???")
-	assert_null(detail._d_custom)
+	assert_eq(detail._d_name.text, tr(Designs.def("bolt").name))
+	assert_not_null(detail._d_custom.material)
 	assert_false(detail._d_btn.visible)
 	assert_true(detail.get("_goal_card").is_visible_in_tree())
 	assert_almost_eq(detail.get("_bar").value, 172.0 / 600.0, 0.001)
@@ -142,6 +142,7 @@ func test_rocket_trials_leave_the_worn_paint_alone_and_only_an_affordable_action
 	var detail := (p._editor as LockerEditors.ShipEditor)._ld
 	assert_true(detail.select_id("paints_coral"))
 	assert_eq((detail._d_custom as ModelPreview).spin, 0.0)
+	assert_not_null(detail._d_custom.material)
 	assert_true(detail._d_btn.disabled)
 	assert_eq(ShipStyle.worn("paints"), "pearl")
 	assert_false(ShipStyle.unlocked("paints", "coral"))
@@ -151,6 +152,7 @@ func test_rocket_trials_leave_the_worn_paint_alone_and_only_an_affordable_action
 	assert_eq(ShipStyle.worn("paints"), "pearl")
 	detail._d_btn.pressed.emit()
 	assert_eq(ShipStyle.worn("paints"), "coral")
+	assert_null(detail._d_custom.material)
 	assert_almost_eq(GameState.currencies["parts"].to_float(), 5.0, 0.001)
 	assert_false(detail._d_btn.visible)
 	detail.set_category("glows")

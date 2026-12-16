@@ -175,7 +175,7 @@ func test_locker_cycles_both_directions_and_equips_only_earned_designs() -> void
 	add_child_autofree(ed)
 	assert_eq(ed._preview._wings.design, "lantern")
 	ed._next.pressed.emit()
-	assert_eq(ed._title.text, "???")
+	assert_eq(ed._title.text, tr(Glim.designs()[1].name))
 	assert_false(ed._preview.visible)
 	assert_true(ed._unknown.visible)
 	assert_eq(ed._preview._wings.design, "lantern", "no locked mesh built")

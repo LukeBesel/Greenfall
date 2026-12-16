@@ -306,8 +306,10 @@ class GlimLooksEditor extends HBoxContainer:
 		well.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		left.add_child(well)
 		_studio = Studio.new(Vector2i(244, 171))
+		well.draw.connect(HoloFrame.draw_stage.bind(well))
 		well.add_child(_studio)
-		_unknown = UITheme.label("???", 46, UITheme.MUTED)
+		_unknown = UITheme.label("", 46, UITheme.MUTED)
+		_unknown.draw.connect(_shadow)
 		_unknown.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_unknown.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		_unknown.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -392,12 +394,26 @@ class GlimLooksEditor extends HBoxContainer:
 			_show_design())
 		return b
 
+	func _shadow() -> void:
+		var c := _unknown.size*0.5
+		var r := minf(c.x,c.y)*0.6
+		var ink := Color("030811")
+		_unknown.draw_circle(c,r,ink,true,-1,true)
+		for side in [-1,1]:
+			_unknown.draw_colored_polygon(PackedVector2Array([
+				c+Vector2(side*0.5,0)*r,c+Vector2(side*1.34,-0.4)*r,
+				c+Vector2(side*1.1,0.25)*r,c+Vector2(side*0.6,0.52)*r]),ink)
+		_unknown.draw_set_transform(c+Vector2(0,r*1.17),0,Vector2(1,0.2))
+		_unknown.draw_circle(Vector2.ZERO,r*0.42,HoloFrame.EDGE,false,2,true)
+		_unknown.draw_set_transform(Vector2.ZERO)
+
+
 	func _show_design() -> void:
 		var d: Dictionary = Glim.designs()[_index]
 		var id := str(d["id"])
 		var current := Glim.equipped_design() == id
 		var unlocked := Glim.design_unlocked(id)
-		_title.text = tr(str(d["name"])) if unlocked else "???"
+		_title.text = tr(str(d["name"]))
 		_counter.text = tr("Design %d / %d") % [_index + 1, Glim.designs().size()]
 		_detail.text = tr(str(d["desc"])) if unlocked else Glim.design_hint(id)
 		_detail.modulate = Color.WHITE if unlocked else UITheme.GOLD
@@ -405,6 +421,7 @@ class GlimLooksEditor extends HBoxContainer:
 		_equip.disabled = current or not unlocked
 		_equip.tooltip_text = "" if unlocked else Glim.design_hint(id)
 		_unknown.visible = not unlocked
+		_studio.visible = unlocked
 		_preview.visible = unlocked
 		_monogram.visible = unlocked and not _hat_choice.is_empty()
 		if unlocked:

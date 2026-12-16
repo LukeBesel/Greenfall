@@ -3,7 +3,9 @@ extends Node3D
 const PALETTES := [
 	["e18a43", "994c30", "61bd9f"], ["353347", "191b2b", "f4bd53"],
 	["9daabc", "53607c", "62cbd0"], ["ad6446", "693938", "a9cb60"],
-	["ffdfad", "dfa870", "6dbff6"], ["fff1d8", "443447", "8ac784"]]
+	["ffdfad", "dfa870", "6dbff6"], ["fff1d8", "443447", "8ac784"],
+	["95a4bb","242539","7ef5cc"], ["ffc068","bb592c","853e28"],
+	["ef883b","983721","53cad4"], ["fff3ec","e7b9bb","bc76b0"], ["fc762d","402331","ffbe36"]]
 var head := Node3D.new()
 var belly := Node3D.new()
 var legs: Array[Node3D] = []
@@ -71,6 +73,7 @@ func build(index: int) -> void:
 	var fur: String = PALETTES[index][0]
 	var dark: String = PALETTES[index][1]
 	var iris: String = PALETTES[index][2]
+	var pup := index in [7,8]
 	var milk := "fff4dc"
 	var ink := "231827"
 	add_child(belly)
@@ -89,11 +92,29 @@ func build(index: int) -> void:
 		ear.rotation.z = -side*0.36
 		var tip := dark if index == 5 and side < 0 else ("ed9848" if index == 5 else fur)
 		# Tapered, rounded ears with a recessed pink centre.
-		_ear(ear, Vector3(0,4,0), Vector3(6.4,8.5,3.8),tip)
-		_ear(ear, Vector3(0,4.5,-2.2), Vector3(4.3,6.2,2.0),"ed8586")
+		match index:
+			6:
+				_oval(ear,Vector3(0,3,0),Vector3(6,6,4),milk)
+				_oval(ear,Vector3(0,3,-1.7),Vector3(4.9,5,3.2),dark)
+			7:
+				ear.rotation.z = side*0.19
+				_oval(ear,Vector3(5*side,-7,-2),Vector3(5.8,12,6),dark)
+			9:
+				ear.rotation.z = -side*0.17
+				_oval(ear,Vector3(0,7,0),Vector3(5.1,13,3.6),fur)
+				_oval(ear,Vector3(0,8,-2),Vector3(3,10,2),"ff9caa")
+			_:
+				var tall := 1.35 if index in [8,10] else 1.0
+				_ear(ear, Vector3(0,4,0), Vector3(6.4*tall,8.5*tall,3.8), dark if index == 10 else tip)
+				_ear(ear, Vector3(0,4.5,-2.2), Vector3(4.3*tall,6.2*tall,2.0),"ed8586")
 		if index == 5:
 			_oval(head, Vector3(side*9,5,-7), Vector3(7.4,8.3,5.5),tip)
 		_oval(head, Vector3(side*9,-3,-6),Vector3(9,8.1,7.1),fur)
+		if index == 6:
+			_oval(head,Vector3(side*8,0,-10),Vector3(9.2,6.4,4.0),dark).rotation.z = -0.33*side
+			_oval(head,Vector3(side*8,6,-9),Vector3(6,1.4,2.3),milk).rotation.z = -0.2*side
+		if index in [8,10]:
+			_oval(head,Vector3(side*9,-6,-8),Vector3(8.2,5,5.6),milk)
 		var eye := Node3D.new()
 		head.add_child(eye)
 		eyes.append(eye)
@@ -106,7 +127,7 @@ func build(index: int) -> void:
 		_oval(eye,Vector3(-1.32,-0.95,-2.49),Vector3.ONE*0.47,"c6faff",true)
 		_oval(head,Vector3(side*11.7,-4.55,-12.65),Vector3(2.85,1.12,0.6),"fb9390").rotation.y = -side*0.3
 		_oval(head,Vector3(side*2.6,-4.95,-12.35),Vector3(5.4,4.1,2.85),milk)
-		for k in 2:
+		for k in (2 if index < 6 or index == 9 else 0):
 			_line(head,Vector3(side*11,-6-k*1.4,-13),Vector3(side*21,-5-k*4,-14),0.21,"f8d9af")
 		_line(head,Vector3(0,-4.55,-15.3),Vector3(side*1.7,-5.8,-15.36),0.34,ink)
 		_line(head,Vector3(side*1.7,-5.8,-15.36),Vector3(side*3.2,-4.99,-15.36),0.34,ink)
@@ -116,13 +137,19 @@ func build(index: int) -> void:
 			legs.append(leg)
 			_oval(leg, Vector3(0,-4,0), Vector3(4.2,7,4.3),fur)
 			_oval(leg, Vector3(0,-10,-1.2), Vector3(4.45,3.4,5.2),milk)
-	_oval(head,Vector3(0,-3.94,-15.1),Vector3(1.54,1.07,0.89),"b64e57")
-	if index != 1 and index != 5:
+	_oval(head,Vector3(0,-3.94,-15.1),Vector3(2.2,1.55,1.5) if pup or index in [6,10] else Vector3(1.54,1.07,0.89),ink if pup or index in [6,10] else "b64e57")
+	if pup:
+		_oval(head,Vector3(0,-6.9,-15),Vector3(1.65,1.96,0.65),"f3768e")
+	if index == 8:
+		_oval(head,Vector3(0,2,-13.25),Vector3(2.7,8,1.8),milk)
+	if index == 9:
+		_oval(tail,Vector3(0,2,5),Vector3.ONE*6,milk)
+	if index in [0,2,3,4]:
 		for i in [-1,0,1]:
 			_oval(head,Vector3(i*4,10,-10.0),Vector3(1.2,4.1-abs(i),1.2),dark).rotation.x = 0.65
-	for i in 15:
+	for i in (0 if index == 9 else 15):
 		var t := i / 14.0
-		_oval(tail, Vector3(20*sin(t*1.75), 22*t*t, 11*sin(t*2.4)), Vector3.ONE*3.5, milk if i>11 else (dark if i%5<2 else fur))
+		_oval(tail, Vector3(20*sin(t*1.75), 22*t*t, 11*sin(t*2.4)), Vector3.ONE*(3.5 + (3.0*sin(PI*t) if index in [6,10] else 0.0)), milk if i>11 else (dark if index<7 and i%5<2 else fur))
 	pose(0,0,false)
 
 

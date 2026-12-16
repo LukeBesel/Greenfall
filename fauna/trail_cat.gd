@@ -1,8 +1,25 @@
 extends Node3D
 ## A Locker companion follows the ground Lumi actually travelled over.
 ## Wild cats, their adoption and their home territory remain independent.
-const NAMES := ["Biscuit", "Domino", "Pebble", "Acorn", "Mochi", "Patches"]
-const COATS := ["Brown tabby", "Tuxedo", "Silver tabby", "Chestnut", "Cream", "Calico"]
+const NAMES := ["Biscuit", "Domino", "Pebble", "Acorn", "Mochi", "Patches", "Bandit", "Sunny", "Waffles", "Pip", "Ember"]
+const COATS := ["Brown tabby", "Tuxedo", "Silver tabby", "Chestnut", "Cream", "Calico", "Raccoon", "Retriever pup", "Corgi pup", "Rabbit", "Red fox"]
+# Stable numeric IDs keep the original coats and their fitted hats.
+const METRES := [42, 244, 442, 740, 866, 1050, 156, 78, 354, 560, 960]
+
+static func owned(id: int) -> bool:
+	if id < 0 or id >= NAMES.size():
+		return false
+	var f := GameState.flags
+	return NAMES[id] in f.get("pet_friends", []) or (id < 6 and f.get("legacy_cats", false)) or int(f.get("trail_cat", -1)) == id
+
+static func befriend(id: int) -> bool:
+	if id < 0 or id >= NAMES.size() or owned(id):
+		return false
+	if not GameState.flags.has("pet_friends"):
+		GameState.flags.pet_friends = []
+	GameState.flags.pet_friends.append(NAMES[id])
+	return true
+
 var player: Patch
 const Kitten := preload("res://fauna/locker_kitten.gd")
 var rig: Kitten
@@ -15,13 +32,14 @@ var initial := ""
 var walked := 0.0
 var resting := 0.0
 var preview := false
+var trial := -1
 
 static func chosen() -> int:
 	var id := int(GameState.flags.get("trail_cat", -1))
 	return id if id >= 0 and id < NAMES.size() else -1
 
 static func select(id: int) -> void:
-	if id < -1 or id >= NAMES.size():
+	if id != -1 and not owned(id):
 		return
 	GameState.flags["trail_cat"] = id
 	if id >= 0:
@@ -39,9 +57,9 @@ static func dress(id: String) -> void:
 		GameState.flags["cat_styled"] = true
 
 func refresh() -> void:
-	coat = chosen()
+	coat = trial if preview and trial >= 0 else chosen()
 	saved_hat = str(GameState.flags.get("cat_hat_" + str(coat), ""))
-	hat = current_hat()
+	hat = current_hat() if coat == chosen() else ""
 	initial = Glim.hat_initial() if hat != "" else ""
 	trail.clear()
 	visible = coat >= 0
@@ -70,7 +88,7 @@ func pose(speed: float, dt: float) -> void:
 
 
 func _process(dt: float) -> void:
-	if coat != chosen() or (coat >= 0 and saved_hat != str(GameState.flags.get("cat_hat_" + str(coat), ""))):
+	if not preview and (coat != chosen() or (coat >= 0 and saved_hat != str(GameState.flags.get("cat_hat_" + str(coat), "")))):
 		refresh()
 	elif hat != "" and initial != Glim.clean_initial(str(GameState.flags.get("glim", {}).get("hat_initial", ""))):
 		refresh()

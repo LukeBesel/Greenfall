@@ -1,6 +1,5 @@
 extends Button
-## Hand-sized marks from the cabinet's four nameplates. Only the lit eyes on
-## Lumi use cyan. Unavailable jobs carry the same padlock as the build list.
+## Thin line emblems echo the compass markers.
 
 
 func _init(id: String, title: String, available: bool) -> void:
@@ -19,7 +18,7 @@ func _init(id: String, title: String, available: bool) -> void:
 
 func mark_selected(on: bool) -> void:
 	Inst.tab(self, on)
-	add_theme_stylebox_override("disabled", Inst.box(Inst.GRAPHITE, Inst.LINE, 1, 6))
+	add_theme_stylebox_override("disabled", Inst.box(Color("08141e"), Inst.LINE, 1, 6))
 	add_theme_stylebox_override("pressed", get_theme_stylebox("hover"))
 	for state: String in ["normal", "hover", "disabled"]:
 		var plate := get_theme_stylebox(state) as StyleBoxFlat
@@ -37,35 +36,24 @@ func _draw() -> void:
 		HudIcons.draw(self, "lock", c, 8, Inst.MUTED)
 		return
 	draw_set_transform(c)
+	var cyan := HoloFrame.EDGE
+	var white := Color("e9fcff")
 	match str(get_meta("who")):
-		"cats":
-			draw_circle(Vector2(0, 3), 5, Inst.CREAM)
-			for x in [-6, 0, 6]:
-				draw_circle(Vector2(x, -6 if x == 0 else -3), 2.4, Inst.CREAM)
 		"target:lumi":
-			draw_line(Vector2(5, -6), Vector2(7, -11), Inst.CREAM, 1.6, true)
-			draw_circle(Vector2(7, -11), 2, Inst.RED, true, -1, true)
-			draw_rect(Rect2(-9, -6, 18, 13), Inst.SHELL)
-			draw_rect(Rect2(-8, -4, 16, 9), Inst.INK)
-			for x: int in [-4, 4]:
-				draw_arc(Vector2(x, 1), 2, PI, TAU, 8, Color("#56e7f2"), 1.6, true)
-				draw_rect(Rect2(x * 2.5 - 1, -2, 2, 6), Inst.ORANGE)
+			draw_polyline(PackedVector2Array([Vector2(-10,-5),Vector2(0,-10),Vector2(10,-5),Vector2(7,4),Vector2(0,10),Vector2(-7,4),Vector2(-10,-5)]),cyan,1.5,true)
+			draw_polyline(PackedVector2Array([Vector2(-3,-5),Vector2(-3,3),Vector2(4,3)]),white,2,true)
 		"target:glim":
-			for side: int in [-1, 1]:
-				draw_circle(Vector2(side * 8, -3), 3.5, Inst.SHELL, true, -1, true)
-			draw_circle(Vector2.ZERO, 8.0, Inst.ORANGE, true, -1, true)
-			draw_circle(Vector2.ZERO, 5.0, Inst.INK, true, -1, true)
-			draw_circle(Vector2.ZERO, 3.0, Inst.AMBER, true, -1, true)
+			draw_circle(Vector2.ZERO,7,cyan,false,1.6,true)
+			draw_set_transform(c,-0.44,Vector2(1,0.32))
+			draw_arc(Vector2.ZERO,12,-0.55,PI+0.55,32,white,2,true)
 		"rocket":
-			draw_colored_polygon(PackedVector2Array([Vector2(-9, 0), Vector2(1, -5), Vector2(5, -1), Vector2(0, 9)]), Inst.ORANGE)
-			draw_line(Vector2(-3, 3), Vector2(6, -6), Inst.SHELL, 7, true)
-			draw_circle(Vector2(6, -6), 3.5, Inst.SHELL, true, -1, true)
-			draw_circle(Vector2(4, -4), 2.0, Inst.GRAPHITE, true, -1, true)
-			draw_line(Vector2(-6, 6), Vector2(-10, 10), Inst.AMBER, 2.5, true)
+			draw_polyline(PackedVector2Array([Vector2(0,-10),Vector2(8,8),Vector2(0,4),Vector2(-8,8),Vector2(0,-10)]),cyan,1.7,true)
+			draw_line(Vector2(0,-3),Vector2(0,2),white,1.6,true)
+		"cats":
+			draw_circle(Vector2(0,4),4.7,cyan,false,1.7,true)
+			for x in [-8,-3,3,8]:
+				draw_circle(Vector2(x,-7 if abs(x)==3 else -3),1.8,white,true,-1,true)
 		_:
-			draw_rect(Rect2(-7, -8, 14, 12), Inst.AMBER)
-			draw_rect(Rect2(-6, -6, 12, 7), Inst.INK)
-			draw_rect(Rect2(-10, 3, 20, 3), Inst.ORANGE)
-			for x: int in [-1, 1]:
-				draw_rect(Rect2(x * 3 - 1, -4, 2, 3), Inst.AMBER)
-				draw_rect(Rect2(x * 7 - 3, 6, 6, 4), Inst.SHELL)
+			for y in [-4,0,4]:
+				draw_polyline(PackedVector2Array([Vector2(-10,y-3),Vector2(0,y+2),Vector2(10,y-3)]),cyan if y else white,1.5,true)
+	draw_set_transform(Vector2.ZERO)

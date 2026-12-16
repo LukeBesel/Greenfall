@@ -234,7 +234,7 @@ func _rebuild_list() -> void:
 			_add_who("target:" + id, CosmeticTargets.display_name(id), true)
 	_add_who("bots", tr("Robots"), not LockerEditors.bot_types(fleet).is_empty())
 	_add_who("rocket", tr("Rocket"), _rocket_open())
-	_add_who("cats", tr("Cats"), true)
+	_add_who("cats", tr("Pets"), true)
 	if not _available(_who):
 		_who = "target:lumi"
 	_style_list()
@@ -298,7 +298,7 @@ func _show_editor() -> void:
 	if _page:
 		# Bot and ship panels draw their own frames. The scroll hosts every editor.
 		var own: bool = ed is LockerEditors.BotEditor or ed is LockerEditors.ShipEditor
-		_page.add_theme_stylebox_override("panel", StyleBoxEmpty.new() if own else Inst.panel(10))
+		_page.add_theme_stylebox_override("panel", StyleBoxEmpty.new() if own else HoloFrame.glass(0.95,0.6,10))
 	ed.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ed.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	if modules and ed is LumiBuilder:

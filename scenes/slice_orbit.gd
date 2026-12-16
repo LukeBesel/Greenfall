@@ -704,6 +704,7 @@ func _build_yard_systems() -> void:
 		preload("res://planet/sites/scrap_beetles.gd").attach(sites, w.get("patch"))
 		preload("res://systems/usb_clues.gd").attach(self)
 		preload("res://systems/field_relics.gd").attach(self)
+		preload("res://fauna/pet_friends.gd").attach(self)
 	var ev := WorldEvents.new()  # world events + the cleaning streak (systems/events.gd)
 	ev.name = "WorldEvents"
 	ev.world = w

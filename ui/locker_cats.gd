@@ -1,65 +1,104 @@
 extends VBoxContainer
-
+## Browse without changing the walking companion. Only the action button equips.
 const Cat := preload("res://fauna/trail_cat.gd")
-var view := ModelPreview.new(Vector2i(260, 208))
+var view := ModelPreview.new(Vector2i(248,190))
 var sample := Cat.new()
-var cats := OptionButton.new()
 var hats := OptionButton.new()
 var hint := Label.new()
+var title := Label.new()
+var count := Label.new()
+var action: Button
+var index := 0
 
 func _ready() -> void:
+	index = maxi(0,Cat.chosen())
 	view.spin = 0
 	view.pet_stage()
-	view.frame(2.52, 0.45)
+	view.frame(2.65,0.49)
 	view.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	add_child(view)
+	var stage := PanelContainer.new()
+	stage.add_theme_stylebox_override("panel",StyleBoxEmpty.new())
+	stage.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	stage.draw.connect(HoloFrame.draw_stage.bind(stage))
+	add_child(stage)
+	stage.add_child(view)
 	sample.preview = true
-	sample.rotation.y = PI - 0.18
-	sample.scale = Vector3.ONE * 1.85
-	sample.position = Vector3(0.05, 0, -0.045)
+	sample.rotation.y = PI - 0.22
+	sample.scale = Vector3.ONE*1.85
+	sample.position = Vector3(0.05,0,-0.045)
 	view.set_model(sample)
-	for title: String in ["Walking buddy", "Shared hats"]:
-		var row := HBoxContainer.new()
-		add_child(row)
-		var caption := Label.new()
-		caption.text = tr(title)
-		caption.custom_minimum_size.x = 160
-		row.add_child(caption)
-		var menu := cats if title == "Walking buddy" else hats
-		menu.add_theme_font_size_override("font_size", 20)
-		caption.add_theme_font_size_override("font_size", 19)
-		menu.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		menu.custom_minimum_size.y = 42
-		row.add_child(menu)
-	cats.add_item(tr("Walk alone"))
-	for i in Cat.NAMES.size():
-		cats.add_item("%s   ·   %s" % [Cat.NAMES[i], tr(Cat.COATS[i])])
-	cats.select(Cat.chosen() + 1)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation",12)
+	add_child(row)
+	HoloFrame.cycle_arrows(view,page)
+	var names := VBoxContainer.new()
+	names.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(names)
+	names.add_child(title)
+	names.add_child(count)
+	for line in [title,count,hint]:
+		line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		line.add_theme_color_override("font_color",Color.WHITE if line == title else HoloFrame.EDGE)
+		line.add_theme_font_size_override("font_size",22 if line == title else 15)
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	add_child(hint)
+	var tools := HBoxContainer.new()
+	add_child(tools)
+	action = HoloFrame.nav_button("",equip,true)
+	action.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tools.add_child(action)
+	hats.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hats.add_theme_stylebox_override("normal",HoloFrame.glass(0.9,0.6,6))
 	hats.add_item(tr("No hat"))
-	hats.set_item_metadata(0, "")
+	hats.set_item_metadata(0,"")
 	for item: Dictionary in Glim.hats():
 		if Glim.hat_owned(item.id):
 			hats.add_item(tr(item.name))
-			hats.set_item_metadata(hats.item_count - 1, item.id)
-	cats.item_selected.connect(func(i: int) -> void:
-		Cat.select(i - 1)
-		_update())
+			hats.set_item_metadata(hats.item_count-1,item.id)
+	tools.add_child(hats)
 	hats.item_selected.connect(func(i: int) -> void:
-		Cat.dress(hats.get_item_metadata(i))
-		_update())
-	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	hint.modulate = Color("8ef5ea")
-	add_child(hint)
+		if index == Cat.chosen():
+			Cat.dress(hats.get_item_metadata(i))
+			_update())
 	_update()
 
+var turn: Tween
+
+func page(step: int) -> void:
+	index = wrapi(index+step,0,Cat.NAMES.size())
+	_update()
+	if turn and turn.is_valid():
+		turn.kill()
+	sample.rotation.y = PI - 0.22
+	if not Settings.reduced_motion:
+		sample.rotation.y += step * 0.44
+		turn = create_tween()
+		turn.tween_property(sample,"rotation:y",PI - 0.22,0.32).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
+func equip() -> void:
+	if Cat.owned(index):
+		Cat.select(-1 if index == Cat.chosen() else index)
+		_update()
+
 func _update() -> void:
-	var solo := Cat.chosen() < 0
+	var known := Cat.owned(index)
+	var walking := index == Cat.chosen()
+	sample.trial = index
 	sample.refresh()
-	view.visible = not solo
-	hats.disabled = solo or hats.item_count == 1
+	title.text = "%s   ·   %s" % [Cat.NAMES[index],tr(Cat.COATS[index])]
+	count.text = "%02d   /   %02d" % [index+1,Cat.NAMES.size()]
+	hats.disabled = not walking or hats.item_count == 1
 	hats.select(0)
-	for i in range(1, hats.item_count):
-		if hats.get_item_metadata(i) == Cat.current_hat():
+	for i in range(1,hats.item_count):
+		if walking and hats.get_item_metadata(i) == Cat.current_hat():
 			hats.select(i)
-	hint.text = tr("Choose a cat to follow Lumi. Come back here to walk alone.") if solo else tr("Find hats while cleaning. Your cat and Juno can wear the same one.")
+	action.disabled = not known
+	action.text = tr("Walk alone") if walking else (tr("Walk together") if known else tr("Not yet friends"))
+	hint.text = Designs.companion_text(index)
+	if not known:
+		hint.text = tr("Look about %d m from Landing Yard along the Garden Row road. Give a treat to make friends.") % Cat.METRES[index]
+		var ink := StandardMaterial3D.new()
+		ink.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		ink.albedo_color = Color("03070d")
+		for part in sample.rig.find_children("*","MeshInstance3D",true,false):
+			part.material_override = ink

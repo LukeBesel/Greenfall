@@ -82,3 +82,11 @@ func _process(delta: float) -> void:
 		_pivot.rotation.y += spin * delta * smoothstep(1.5, 2.2, _still)
 	if robot and not Settings.reduced_motion:
 		robot.animate(0.0, false, delta)
+
+
+func shadow() -> void:
+	_vp.transparent_bg = true
+	for node in _vp.get_children():
+		if node is MeshInstance3D:
+			node.hide()
+	HoloFrame.mask_preview(self,true)

@@ -161,8 +161,8 @@ static func header(name_: String) -> Control:
 ## The text colour of a tab: the open one stands out from the others in both variants.
 static func tab_ink(on: bool) -> Color:
 	if b():
-		return CREAM if on else MUTED
-	return CREAM if on else MUTED
+		return Color("85f8ff") if on else Color("aec4d3")
+	return Color("85f8ff") if on else Color("aec4d3")
 
 
 ## A tab of a tab strip (also the small category switches). `on` = the open one.
@@ -170,23 +170,10 @@ static func tab(btn: Button, on: bool) -> void:
 	var ink: Color = tab_ink(on)
 	var normal: StyleBoxFlat
 	var hover: StyleBoxFlat
-	if b():
-		# A key: the open one is pressed in (darker) with the amber edge under it; not off-white.
-		normal = box(Color(0.12, 0.125, 0.135) if on else Color(0.215, 0.225, 0.24), Color(0.075, 0.078, 0.085), 1, 8)
-		hover = box(Color(0.12, 0.125, 0.135) if on else Color(0.27, 0.28, 0.3), Color(0.075, 0.078, 0.085), 1, 8)
-		if on:
-			for sbk: StyleBoxFlat in [normal, hover]:
-				sbk.border_color = AMBER
-				sbk.border_width_left = 0
-				sbk.border_width_right = 0
-				sbk.border_width_top = 0
-				sbk.border_width_bottom = 3
-	else:
-		normal = box(Color(1, 1, 1, 0.05 if on else 0.0), Color(0, 0, 0, 0), 0, 8)
-		normal.border_color = AMBER if on else LINE
-		normal.border_width_bottom = 2 if on else 1
-		hover = normal.duplicate()
-		hover.bg_color = Color(1, 1, 1, 0.08)
+	normal = box(Color("103946" if on else "091924"),Color("53eafa" if on else "234252"),1,8)
+	normal.border_width_bottom = 3 if on else 1
+	hover = normal.duplicate()
+	hover.bg_color = Color("164559")
 	btn.add_theme_stylebox_override("normal", normal)
 	btn.add_theme_stylebox_override("hover", hover)
 	btn.add_theme_stylebox_override("pressed", hover)

@@ -16,11 +16,14 @@ func after_each() -> void:
 
 func test_locker_hats() -> void:
 	Glim.st()["owned"] = [Glim.key_of("hats", "cap_red")]
+	Cat.befriend(1)
+	Cat.befriend(2)
 	var juno := Glim.equipped_hat()
 	var menu := preload("res://ui/locker_cats.gd").new()
 	add_child_autofree(menu)
 	assert_eq(Cat.chosen(), -1)
-	menu.cats.item_selected.emit(2)
+	menu.page(1 - menu.index)
+	menu.equip()
 	assert_true(menu.view.visible)
 	assert_gt(menu.hats.item_count, 1)
 	menu.hats.item_selected.emit(1)
@@ -30,12 +33,14 @@ func test_locker_hats() -> void:
 	assert_eq(Glim.equipped_hat(), juno)
 	Cat.dress("unknown")
 	assert_eq(Cat.current_hat(), worn)
-	menu.cats.item_selected.emit(3)
+	menu.page(1)
+	menu.equip()
 	assert_eq(Cat.current_hat(), "")
-	menu.cats.item_selected.emit(2)
+	menu.page(1 - menu.index)
+	menu.equip()
 	assert_eq(Cat.current_hat(), worn)
-	menu.cats.item_selected.emit(0)
-	assert_false(menu.view.visible)
+	menu.equip()
+	assert_eq(Cat.chosen(), -1)
 	var earned := Achievements.check_all()
 	assert_has(earned, "trail_cat_friend_1")
 	assert_has(earned, "trail_cat_styled_1")
@@ -49,6 +54,7 @@ func test_walk_rest_and_rejoin() -> void:
 	var pet := Cat.new()
 	pet.player = walker
 	add_child_autofree(pet)
+	Cat.befriend(0)
 	Cat.select(0)
 	for i in 120:
 		walker.position.x += 0.075
@@ -66,6 +72,7 @@ func test_walk_rest_and_rejoin() -> void:
 
 func test_round_trip_does_not_restore_an_old_cat() -> void:
 	var profile := {}
+	Cat.befriend(4)
 	Glim.st()["owned"] = [Glim.key_of("hats", "cap_red")]
 	Cat.select(4)
 	Cat.dress("cap_red")
@@ -89,3 +96,66 @@ func test_milestones() -> void:
 		if item.id.begins_with("trail_") and item.cond.type == "stat":
 			GameState.stats[item.cond.key] = item.cond.target
 			assert_has(Achievements.check_all(), item.id)
+
+func test_all_pets_require_an_encounter_and_browsing_is_only_a_preview() -> void:
+	var menu := preload("res://ui/locker_cats.gd").new()
+	add_child_autofree(menu)
+	for i in Cat.NAMES.size():
+		menu.page(i-menu.index)
+		assert_true(menu.action.disabled)
+		Cat.select(i)
+		assert_eq(Cat.chosen(),-1)
+		assert_true(Cat.befriend(i))
+		assert_false(Cat.befriend(i))
+	menu.page(1)
+	assert_eq(menu.index,0)
+	menu.page(-1)
+	menu.equip()
+	assert_eq(Cat.chosen(),10)
+	menu.page(-2)
+	assert_eq(Cat.chosen(),10)
+	assert_true(menu.hats.disabled)
+
+func test_feed_once_in_person_and_retain_friend_and_hat_when_travelling() -> void:
+	var pets := preload("res://fauna/pet_friends.gd").new()
+	add_child_autofree(pets)
+	pets.registry = Interactables.new()
+	pets.add_child(pets.registry)
+	var point := Vector3.UP*1840
+	pets._place(6,point)
+	assert_false(pets.registry.try_use(point+Vector3.RIGHT*5))
+	assert_false(Cat.owned(6))
+	assert_true(pets.registry.try_use(point))
+	assert_false(pets.registry.try_use(point))
+	assert_true(Cat.owned(6))
+	assert_eq(Cat.chosen(),-1)
+	Glim.st()["owned"] = [Glim.key_of("hats","cap_red")]
+	Cat.select(6)
+	Cat.dress("cap_red")
+	var profile := {}
+	CradleMode.LockerItems.archive(profile,GameState.flags)
+	GameState.flags = {}
+	CradleMode.LockerItems.restore(profile,GameState.flags,GameState.stats)
+	assert_eq(Cat.current_hat(),"cap_red")
+	Cat.select(-1)
+	assert_true(Cat.owned(6))
+	assert_false(Cat.owned(7))
+
+func test_perks_follow_equipment_and_looks_only() -> void:
+	assert_eq(Designs.COMPANIONS.size(),Cat.NAMES.size())
+	var start := Economy.stat("move_speed")
+	Cat.befriend(8)
+	assert_eq(Economy.stat("move_speed"),start)
+	Cat.select(8)
+	assert_almost_eq(Economy.stat("move_speed"),start*1.03,0.00001)
+	var speed := Economy.robot_stat("scoopie","speed")
+	var other := Economy.robot_stat("haulbug","speed")
+	GameState.flags["robot_designs"] = {"scoopie":{"theme":"aurora"}}
+	assert_almost_eq(Economy.robot_stat("scoopie","speed"),speed*1.02,0.00001)
+	assert_eq(Economy.robot_stat("haulbug","speed"),other)
+	Designs.set_looks_only(true)
+	assert_eq(Economy.stat("move_speed"),start)
+	assert_eq(Economy.robot_stat("scoopie","speed"),speed)
+	Cat.select(-1)
+	Designs.set_looks_only(false)
+	assert_eq(Economy.stat("move_speed"),start)

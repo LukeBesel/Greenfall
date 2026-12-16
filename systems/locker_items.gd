@@ -4,7 +4,7 @@ extends RefCounted
 ## The revision follows the wardrobe into a slot. An older slot contributes its
 ## purchases, but cannot replace newer choices or resurrect deleted outfits.
 
-const OWNED := ["skins_unlocked", "style_bought", "style_earned", "ship_fittings", "treasures",
+const OWNED := ["pet_friends", "skins_unlocked", "style_bought", "style_earned", "ship_fittings", "treasures",
 	"trinkets", "shards_found", "museum_eggs", "codex"]
 const CHOICES := ["patch_skin", "lumi_style", "lumi_looks", "designs_looks_only"]
 const SECRETS := ["jukebox_encore", "egg_lost_cat"]
@@ -81,14 +81,14 @@ static func _merge(shared: Dictionary, local: Dictionary, world: String) -> Dict
 	var rev := int(shared.get("locker_revision", 0))
 	var recent := int(local.get("locker_revision", 0)) >= rev
 	var out := {"locker_revision": maxi(rev, int(local.get("locker_revision", 0)))}
-	for flag: String in ["locker_owned", "glim_repaired", "cat_friend", "cat_styled"]:
+	for flag: String in ["locker_owned", "glim_repaired", "cat_friend", "cat_styled", "legacy_cats"]:
 		if local.get(flag, false) or shared.get(flag, false):
 			out[flag] = true
 	# A companion travels like a worn outfit. Preserve explicit solo and hat removal.
 	for source: Dictionary in ([shared, local] if recent else [local, shared]):
 		if source.has("trail_cat"):
 			out["trail_cat"] = int(source["trail_cat"])
-		for i in FaunaRig.CAT_COATS.size():
+		for i in preload("res://fauna/trail_cat.gd").NAMES.size():
 			var key := "cat_hat_" + str(i)
 			if source.get(key) is String:
 				out[key] = source[key]

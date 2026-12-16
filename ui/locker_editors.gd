@@ -5,7 +5,7 @@ extends RefCounted
 ##   Bots:   pick a robot type, then a Lumi look, Builder parts, fleet livery and glow.
 ##           Every robot of the type wears it, new ones too.
 ##   Rocket: the ship's hull paint, trim and engine glow (systems/ship_style.gd).
-## Unrecovered looks show only ??? and their goal. They have no preview or action.
+## Locked models use a masked preview and show the goal before equipping.
 
 const Studio := preload("res://ui/locker_studio.gd")
 const WardrobeList := preload("res://ui/locker_list.gd")
@@ -128,7 +128,7 @@ static func _bot_preview(type_id: String, parts: Dictionary, tier: int, change: 
 	return pv
 
 
-static func _locked_look(cat: String, id: String, goal: String) -> Dictionary:
+static func _locked_look(cat: String, id: String, goal: String, type_id: String, tier: int) -> Dictionary:
 	var hint := _tr("Build the Locker in the Build tab, then open it in the yard.")
 	var label := ""
 	var progress := 0.0
@@ -136,7 +136,13 @@ static func _locked_look(cat: String, id: String, goal: String) -> Dictionary:
 		hint = Designs.unlock_text(goal)
 		label = Designs.progress_text(goal)
 		progress = Designs.progress(goal)
-	return {"id": cat + "_" + id, "cat": cat, "name": LumiStyle.LOCKED_NAME, "state": "locked", "requires": hint,
+	return {"id": cat + "_" + id, "cat": cat, "name": _tr(str(Designs.def(goal).get("name",id))),
+		"custom_id": "shadow_%s_%d_%s" % [type_id,tier,cat],
+		"custom": func(_w: Node) -> Control:
+			var studio := LockerEditors._bot_preview(type_id, {}, tier) as Studio
+			studio.shadow()
+			return studio,
+		"state": "locked", "requires": hint,
 		"progress": progress, "progress_label": label}
 
 
@@ -175,10 +181,10 @@ static func bot_rows(fleet: Fleet, type_id: String) -> Array:
 	out.append(_owned_look(fleet, type_id, tier, "theme", "", _tr("Stock"), theme == ""))
 	for id: String in Designs.ids():
 		if not RobotDesign.theme_unlocked(id):
-			out.append(_locked_look("theme", id, id))
+			out.append(_locked_look("theme", id, id, type_id, tier))
 			continue
 		var design := Designs.def(id)
-		out.append(_owned_look(fleet, type_id, tier, "theme", id, _tr(str(design["name"])), id == theme, _tr(str(design["tagline"]))))
+		out.append(_owned_look(fleet, type_id, tier, "theme", id, _tr(str(design["name"])), id == theme, _tr(str(design["tagline"])) + " · " + Designs.crew_text()))
 	# Parts: what you own, plus what you can unlock now (cost only); locked ones stay hidden.
 	for slot: String in RobotBuilder.SLOTS:
 		for p: Dictionary in RobotBuilder.parts_for_slot(slot):
@@ -234,7 +240,7 @@ static func bot_rows(fleet: Fleet, type_id: String) -> Array:
 	for g: Array in glows:
 		var gid: String = str(g[0])
 		if gid != "" and gid != cur_g and not RobotDesign.theme_unlocked(RobotDesign.GLOW_THEMES[gid]):
-			out.append(_locked_look("glow", gid, RobotDesign.GLOW_THEMES[gid]))
+			out.append(_locked_look("glow", gid, RobotDesign.GLOW_THEMES[gid], type_id, tier))
 		else:
 			out.append(_owned_look(fleet, type_id, tier, "glow", gid, str(g[1]), gid == cur_g))
 	return out
@@ -275,8 +281,13 @@ static func ship_rows(world: Node) -> Array:
 			out.append({"id": "%s_%s" % [slot, id], "cat": slot, "icon": "star", "name": _tr(str(it.get("name", id))), "desc": "",
 				"state": "busy" if worn else ("ready" if unl or GameState.can_afford_all(price) else "short"), "tag": _tr("WORN") if worn else (_tr("OWNED") if unl else ""),
 				"price": price, "table": [], "action": "" if worn else (_tr("Wear it") if unl else _tr("Unlock and wear")),
-				"wearable": unl, "purchase_sound": not unl, "swatch": [Color.html(str(it["color"]))],
-				"custom": func(_w: Node) -> Control: return LockerEditors._ship_preview(slot, id),
+				"wearable": unl, "purchase_sound": not unl, "swatch": [Color.html(str(it["color"]))] if unl else [Color("071522")],
+				"custom_id": "%s_%s_%s" % [slot,id,unl],
+				"custom": func(_w: Node) -> Control:
+					var studio := LockerEditors._ship_preview(slot, id if unl else ShipStyle.worn(slot)) as Studio
+					if not unl:
+						studio.shadow()
+					return studio,
 				"act": func() -> bool:
 					if not unl and not ShipStyle.buy(slot, id):
 						return false

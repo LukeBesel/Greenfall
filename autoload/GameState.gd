@@ -467,6 +467,8 @@ func from_dict(d: Dictionary) -> void:
 		stats[k] = st[k]
 	_load_income(d)
 	flags = (d.get("flags", {}) as Dictionary).duplicate(true)
+	if flags.get("cat_friend", false) and not flags.has("pet_friends"):
+		flags["legacy_cats"] = true
 	world = (d.get("world", {}) as Dictionary).duplicate(true)
 	parts = (d.get("parts", []) as Array).duplicate(true)
 	current_hub = int(d.get("current_hub", 0))

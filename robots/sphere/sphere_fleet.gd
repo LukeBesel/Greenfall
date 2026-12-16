@@ -22,6 +22,7 @@ func _ready() -> void:
 	# the Locker hook before the crew promotes a saved or fabricated robot.
 	RobotDesign.register_hooks()
 	EventBus.upgrade_bought.connect(_on_upgrade)
+	EventBus.crew_design_changed.connect(_refresh_stat)
 	EventBus.research_completed.connect(_on_research)
 
 

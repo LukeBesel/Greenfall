@@ -8,7 +8,7 @@ extends Control
 ## preset, Test laser (X), Cancel, Done (wears the look). LB / RB step through the slots;
 ## B / Esc = Done. Opened from the Locker (or --lumi-builder).
 ##
-## Locked presets, parts, swatches and bonuses show only "???" and how to unlock them (owner).
+## Browsing never equips a design. Locked designs show a name, silhouette and unlock hint.
 ## Other dressable bots plug into the Locker through CosmeticTargets (systems/cosmetic_targets.gd).
 ##
 ## Self-contained Control, two ways to host it:
@@ -36,6 +36,9 @@ var _looks_only: bool = false
 var _slot: String = "presets"
 var _order: Array[String] = []
 var _root: Control
+var _preset_at := 0
+var _cycles: Control
+var _preset_title: Button
 var _preview: LumiPreview
 var _side: VBoxContainer
 var _side_btns: Dictionary = {}  # slot -> Button
@@ -141,13 +144,15 @@ func _build() -> void:
 
 	var frame := PanelContainer.new()
 	frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	frame.add_theme_stylebox_override("panel", UITheme.box(Color(0.03, 0.035, 0.045, 1.0), Color(1, 1, 1, 0.07), 1, 10, 0))
+	frame.add_theme_stylebox_override("panel",StyleBoxEmpty.new())
+	frame.draw.connect(HoloFrame.draw_stage.bind(frame))
 	body.add_child(frame)
 	_preview = LumiPreview.new(Vector2i(720, 720))
 	_preview.custom_minimum_size = Vector2(240, 238)
 	_preview.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_preview.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	frame.add_child(_preview)
+	_cycles = HoloFrame.cycle_arrows(_preview,_page_preset)
 	_preview.show_style(edit)
 	var hint := UITheme.label(tr("Drag to turn  ·  Wheel to zoom"), 13, UITheme.MUTED)
 	Settings.bind_text(hint, func() -> String:  # [g4pad] the preview takes the right stick and the triggers too: say so on a pad
@@ -338,6 +343,7 @@ func _clear_editor() -> void:
 
 
 func _build_editor() -> void:
+	_cycles.visible = _slot == "presets"
 	_clear_editor()
 	if _slot == "presets":
 		_ed_title.text = tr("Presets")
@@ -395,17 +401,30 @@ func _row_btn(title: String, sub: String, accent: Color, on: bool, locked: bool)
 
 ## A hover (or a controller focus) changes only the turntable. Pressing an
 ## unlocked card edits the draft. Wearing it remains a separate action.
+func _page_preset(step: int) -> void:
+	var ids := LumiStyle.preset_ids()
+	if not ids.is_empty():
+		_try_preset(ids[wrapi(_preset_at+step,0,ids.size())])
+
+
 func _try_preset(id: String) -> void:
+	_preset_at = maxi(0,LumiStyle.preset_ids().find(id))
+	if is_instance_valid(_preset_title):
+		_preset_title.text = tr(str(Designs.def(id).get("name",id)))
+		_preset_title.disabled = not Designs.is_unlocked(id)
 	if not Designs.is_unlocked(id):
 		_end_trial()
+		_preview.blackout(true)
 		_info.text = Designs.unlock_text(id)
 		return
+	_preview.blackout(false)
 	_trial = LumiStyle.preset(id)
 	_dirty = true
-	_info.text = Designs.buff_text(id)
+	_info.text = tr(str(Designs.def(id).get("desc",""))) + "  ·  " + (tr("Looks only") if Designs.looks_only() else Designs.buff_text(id))
 
 
 func _end_trial() -> void:
+	_preview.blackout(false)
 	if not _trial.is_empty():
 		_trial = {}
 		_dirty = true
@@ -413,10 +432,24 @@ func _end_trial() -> void:
 
 
 func _build_presets() -> void:
-	_note(tr("A design's full look. Every slot can be changed afterwards."))
+	var nav := HBoxContainer.new()
+	_editor.add_child(nav)
+	_preset_title = HoloFrame.nav_button("",func() -> void:
+		var id := LumiStyle.preset_ids()[_preset_at]
+		if Designs.is_unlocked(id):
+			_set_style(LumiStyle.preset(id))
+			_build_editor())
+	_preset_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_preset_title.clip_text = true
+	_preset_title.add_theme_font_size_override("font_size",16)
+	nav.add_child(_preset_title)
+	_preset_at = maxi(0,LumiStyle.preset_ids().find(str(edit.get("bonus",""))))
+	var current_id := LumiStyle.preset_ids()[_preset_at]
+	_preset_title.text = tr(str(Designs.def(current_id).get("name",current_id)))
+	_preset_title.disabled = not Designs.is_unlocked(current_id)
 	for id: String in LumiStyle.preset_ids():
 		var unlocked: bool = Designs.is_unlocked(id)
-		var nm: String = tr(str(Designs.def(id).get("name", id))) if unlocked else tr(LumiStyle.LOCKED_NAME)
+		var nm: String = tr(str(Designs.def(id).get("name", id)))
 		var sub: String = tr(str(Designs.def(id).get("tagline", ""))) if unlocked else Designs.unlock_text(id)
 		var on: bool = unlocked and LumiStyle.same(edit, LumiStyle.preset(id))
 		if not unlocked:
@@ -593,7 +626,7 @@ func _build_bonus() -> void:
 		var unlocked: bool = Designs.is_unlocked(id)
 		var on: bool = str(edit["bonus"]) == id
 		var sub: String = Designs.buff_text(id) if unlocked else (tr("Locked: %s") % Designs.unlock_text(id))
-		var b := _row_btn(tr(str(Designs.def(id).get("name", id))) if unlocked else tr(LumiStyle.LOCKED_NAME), sub, PatchModel.glow_of(id) if unlocked else UITheme.MUTED, on, not unlocked)
+		var b := _row_btn(tr(str(Designs.def(id).get("name", id))), sub, PatchModel.glow_of(id) if unlocked else UITheme.MUTED, on, not unlocked)
 		b.pressed.connect(func() -> void:
 			if not Designs.is_unlocked(id):
 				_locked_feedback(Designs.unlock_text(id), Designs.progress(id))

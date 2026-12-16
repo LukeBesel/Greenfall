@@ -38,7 +38,7 @@
       "answers": "The people left long ago, but they planted mangroves and asked someone to look after them. They are still alive.",
       "question": "The dredger logs say the miners sold the heat of Rime. How do you sell heat?",
       "half": ["I recorded your song beside the mangroves. I’ll send it back on their radio channel."],
-      "arrive": ["Tidewell. Hear that radio? Someone left a message for whoever came to tend the trees."],
+      "arrive": ["Tidewell. You kept a seed safe for 300 years, Lumi. Hear that radio? The gardeners left a message."],
       "leave": ["The mangroves have new leaves. I found something in the logs. The miners sold Rime’s heat."]
     },
     "rime": {
@@ -48,7 +48,7 @@
       "answers": "The miners drilled out the moon's warm heart and sold it. So the lakes froze.",
       "question": "Every mine memo is signed by a head office. Where is it?",
       "half": ["Someone wrapped these seedlings in a coat. You used to tuck yours in just like that."],
-      "arrive": ["Rime. That ice was a lake once. I remember the sound of water under it."],
+      "arrive": ["Rime. You used to ask me what a lake sounds like. Let's wake this one up so you can hear it."],
       "leave": ["I found the order to drain the heat. It came from the head office on Anvil."]
     },
     "anvil": {

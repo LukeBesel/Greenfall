@@ -10,6 +10,7 @@ signal zoom_changed(z: float)
 var model: PatchModel
 var spin_speed: float = 0.35
 var zoom: float = 0.0  # 0 = full body, 1 = face close-up
+var floor_mi := MeshInstance3D.new()
 var _vp: SubViewport
 var _pivot: Node3D
 var _cam: Camera3D
@@ -62,7 +63,6 @@ func _init(px: Vector2i = Vector2i(640, 640)) -> void:
 	rim.rotation_degrees = Vector3(-18, -25, 0)
 	_vp.add_child(rim)
 	# Studio floor: a soft dark disc that catches the hover light.
-	var floor_mi := MeshInstance3D.new()
 	var disc := CylinderMesh.new()
 	disc.top_radius = 2.6
 	disc.bottom_radius = 2.6
@@ -108,7 +108,7 @@ func show_style(style: Dictionary) -> void:
 
 ## Fire the pickup laser at a piece of junk in front of Lumi (pulls it into the chest hopper).
 func demo_beam() -> void:
-	if model == null or _fx == null:
+	if model == null or _fx == null or material != null:
 		return
 	_idle = 0.0
 	var fwd: Vector3 = -model.global_transform.basis.z
@@ -177,3 +177,8 @@ func _process(delta: float) -> void:
 		_beam_t += delta
 		if _beam_t > 0.9:
 			_beam_t = -1.0
+
+func blackout(locked: bool) -> void:
+	floor_mi.visible = not locked
+	_vp.transparent_bg = locked
+	HoloFrame.mask_preview(self,locked)

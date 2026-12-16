@@ -14,6 +14,17 @@ func _ready() -> void:
 	for child: Control in _detail.get_children():
 		if child.get_class() == "Control" and child.size_flags_vertical & Control.SIZE_EXPAND:
 			child.visible = false
+	var plate := _d_name.get_parent() as PanelContainer
+	plate.add_theme_stylebox_override("panel",HoloFrame.glass(0.94,0.65,3))
+	plate.remove_child(_d_name)
+	var nav := HBoxContainer.new()
+	plate.add_child(nav)
+	nav.add_child(HoloFrame.nav_button("‹",page.bind(-1)))
+	_d_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_d_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_d_name.add_theme_color_override("font_color",Color.WHITE)
+	nav.add_child(_d_name)
+	nav.add_child(HoloFrame.nav_button("›",page.bind(1)))
 	_counter.add_theme_font_size_override("font_size", 15)
 	_counter.add_theme_color_override("font_color", Inst.CREAM)
 
@@ -114,3 +125,10 @@ func _build_goal_card() -> void:
 	_amount.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_amount.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(_amount)
+
+func page(step: int) -> void:
+	var items := _cat_items()
+	for i in items.size():
+		if items[i].id == _sel:
+			_select(items[wrapi(i+step,0,items.size())].id)
+			return

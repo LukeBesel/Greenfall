@@ -18,6 +18,7 @@ signal hex_level_changed(hex_id: int, level: int)
 signal tool_changed(tool: int)
 
 # Progression
+signal crew_design_changed(speed_stat: String)
 signal upgrade_bought(upgrade_id: String, new_level: int)
 signal milestone_reached(milestone_id: String)
 signal toast(text: String, kind: String)

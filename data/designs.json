@@ -4,14 +4,14 @@
     {
       "id": "aurora",
       "name": "Aurora",
-      "tagline": "Baseline / Explorer",
+      "tagline": "Always looking for a lost treasure.",
       "desc": "The seed-keeper fresh from the ark: pearl paint, cyan eyes, an orange fin.",
       "buff": {"stat": "junk_part_chance", "amount": 0.08, "text": "+8% chance to find Parts in trash"}
     },
     {
       "id": "bolt",
       "name": "Bolt",
-      "tagline": "Industrial / Tough",
+      "tagline": "Keeps a spare gear for luck.",
       "desc": "Hazard-yellow plating, heavy shoulder pads and a spare gear for luck.",
       "buff": {"stat": "cube_value_mult", "amount": 0.05, "text": "+5% bale value"},
       "unlock": {"text": "Press 600 bales or build 15 robots", "any": [
@@ -22,7 +22,7 @@
     {
       "id": "sprout",
       "name": "Sprout",
-      "tagline": "Eco / Restoration",
+      "tagline": "Counts seedlings every night. Twice.",
       "desc": "Moss-green and growing a seedling of its own.",
       "buff": {"stat": "plant_growth", "amount": 0.08, "text": "+8% plant growth"},
       "unlock": {"text": "Grow 80 plants to bloom", "any": [
@@ -32,7 +32,7 @@
     {
       "id": "pixel",
       "name": "Pixel",
-      "tagline": "Friendly / Cheerful",
+      "tagline": "Races the butterflies home.",
       "desc": "Red and white, all smiles, with a butterfly that won't leave.",
       "buff": {"stat": "streak_grace", "amount": 0.1, "text": "+10% cleaning streak time"},
       "unlock": {"text": "Pet 25 animals or find 12 Collection trinkets", "any": [
@@ -44,7 +44,7 @@
     {
       "id": "nova",
       "name": "Nova",
-      "tagline": "Analyst / Tech",
+      "tagline": "Maps the stars between shifts.",
       "desc": "Gunmetal, violet light and a holo screen always open.",
       "buff": {"stat": "research_speed", "amount": 0.08, "text": "+8% research speed"},
       "unlock": {"text": "Finish 10 research projects", "any": [
@@ -54,7 +54,7 @@
     {
       "id": "patch",
       "name": "Patch",
-      "tagline": "Utility / Support",
+      "tagline": "Never leaves a friend behind.",
       "desc": "Medic cross, tool box, and a case of spares for any robot in need.",
       "buff": {"stat": "*.work_rate", "amount": 0.06, "text": "+6% robot work speed"},
       "unlock": {"text": "Repair 3 outposts or upgrade one kind of robot to Mk III", "any": [

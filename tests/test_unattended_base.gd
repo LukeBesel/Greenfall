@@ -695,3 +695,23 @@ func test_landing_registers_only_complete_land_for_regrowth_without_a_second_rew
 	assert_eq(world.garden.auto_rate.size(), 1, "a half-cleaned hex cannot start growing")
 	world.hex_levels.step(1.0)
 	assert_eq(GameState.get_currency("cubes").to_float(), before, "the arrival payout is separate")
+
+
+func test_locker_perk_refreshes_parked_and_sweeping_robots_immediately() -> void:
+	var fleet := SphereFleet.new()
+	fleet.crew = crew
+	add_child_autofree(fleet)
+	YardBuilds.mark_built("locker")
+	var local := crew.spawn("scoopie", 0, HOME, HOME)
+	var far := crew.spawn("scoopie", 0, AWAY, AWAY)
+	var bot: SphereBot = local["bot"]
+	var cruising := bot.speed
+	local["spd0"] = cruising
+	bot.speed = 0.6
+	assert_true(RobotDesign.set_theme(fleet,"scoopie","aurora"))
+	assert_almost_eq(float(far.rec.speed),cruising*1.02,0.001)
+	assert_almost_eq(float(local.spd0),cruising*1.02,0.001)
+	assert_almost_eq(bot.speed,0.6,0.001)
+	Designs.set_looks_only(true)
+	assert_almost_eq(float(far.rec.speed),cruising,0.001)
+	assert_almost_eq(float(local.spd0),cruising,0.001)

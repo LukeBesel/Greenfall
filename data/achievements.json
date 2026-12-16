@@ -1075,8 +1075,8 @@
     {"id": "extras_album_4", "name": "Then and Now", "desc": "Collect 4 pictures in the photo album.", "icon": "map", "cond": {"type": "stat", "key": "album_shots", "target": 4}},
     {"id": "extras_retire_1", "name": "Happy Retirement", "desc": "Retire a robot to the nursery garden.", "icon": "bot", "cond": {"type": "stat", "key": "robots_retired", "target": 1}},
     {"id": "extras_visits_5", "name": "Garden Party", "desc": "Say hi to the nursery caretakers 5 times.", "icon": "flower", "cond": {"type": "stat", "key": "nursery_visits", "target": 5}},
-    {"id": "trail_cat_friend_1", "name": "Room for Two", "desc": "Choose a cat to walk with Lumi.", "icon": "heart", "cond": {"type": "flag", "target": 1, "key": "cat_friend"}},
-    {"id": "trail_cat_styled_1", "name": "The Cat in the Cap", "desc": "Give your cat a hat from Juno’s collection.", "icon": "star", "cond": {"type": "flag", "target": 1, "key": "cat_styled"}},
+    {"id": "trail_cat_friend_1", "name": "Room for Two", "desc": "Choose a pet to walk with Lumi.", "icon": "heart", "cond": {"type": "flag", "target": 1, "key": "cat_friend"}},
+    {"id": "trail_cat_styled_1", "name": "A Perfect Fit", "desc": "Give your pet a hat from Juno’s collection.", "icon": "star", "cond": {"type": "flag", "target": 1, "key": "cat_styled"}},
     {"id": "trail_cds_found_3", "name": "Road Trip Mix", "desc": "Find three CDs.", "icon": "wave", "cond": {"type": "stat", "target": 3, "key": "cds_found"}},
     {"id": "trail_glim_scans_10", "name": "Second Pair of Eyes", "desc": "Scan ten times with Juno.", "icon": "map", "cond": {"type": "stat", "target": 10, "key": "glim_scans"}},
     {"id": "trail_lumi_levels_10", "name": "Growing Up", "desc": "Help Lumi level up ten times.", "icon": "star", "cond": {"type": "stat", "target": 10, "key": "lumi_levels"}},
@@ -1086,6 +1086,6 @@
     {"id": "trail_hexes_restored_100", "name": "A Hundred Little Gardens", "desc": "Restore 100 hexes.", "icon": "flower", "cond": {"type": "stat", "target": 100, "key": "hexes_restored"}},
     {"id": "trail_hexes_restored_1000", "name": "A Greener Horizon", "desc": "Restore 1,000 hexes.", "icon": "flower", "cond": {"type": "stat", "target": 1000, "key": "hexes_restored"}},
     {"id": "trail_rescue", "name": "A Helping Hand", "desc": "Free a stuck cleaner by walking up to it.", "icon": "heart", "cond": {"type": "stat", "target": 1, "key": "robots_rescued"}},
-    {"id": "trail_cat_walk", "name": "Nine Lives, Four Paws", "desc": "Walk 1 km together with a cat.", "icon": "heart", "cond": {"type": "stat", "target": 1000, "key": "cat_metres"}}
+    {"id": "trail_cat_walk", "name": "Four Paws on Tour", "desc": "Walk 1 km together with a pet.", "icon": "heart", "cond": {"type": "stat", "target": 1000, "key": "cat_metres"}}
  ]
 }
