@@ -322,8 +322,8 @@ func crossing_task() -> Dictionary:
 	if not bridge_fixed() and shares.west >= west_needed():
 		return {"id": "wend_repair", "type": "river", "bank": "repair",
 			"text": tr("Repair the Wend Bridge"),
-			"desc": tr("Use {interact} at the west end of the bridge.") if GameState.can_afford_all(cost()) else tr("Scan for parts or find them in trash."),
-			"lines": [tr("The bridge controls are on your side. The crew can cross once you fix it.")]}
+			"desc": tr("Use {interact} at the west end of the bridge.") if GameState.can_afford_all(cost()) else tr("Find Parts in trash on the west bank."),
+			"lines": [tr("The controls are at the west end. Fix the bridge so your crew can cross.")]}
 	var west: bool = not bridge_fixed() or shares.east >= bank_goal()
 	var key: String = "west" if west else "east"
 	var threshold: float = west_needed() if not bridge_fixed() else bank_goal()
@@ -455,7 +455,7 @@ func crossing_target(task: Dictionary, pos: Vector3) -> Dictionary:
 	var spot := repair_spot()
 	if bank == "repair":
 		if GameState.can_afford_all(cost()):
-			return {"to": "place", "pos": _bank_target(pos, spot), "row": []}
+			return {"to": "place", "pos": _bank_target(pos, spot, true), "row": []}
 		bank = "west"
 	var east := bank == "east"
 	var district := BellfordRiver.to_site(geo, pos)

@@ -283,6 +283,13 @@ func road_turn(at: Vector3, dest: Vector3) -> Vector3:
 		return Vector3.ZERO
 	var entry := terrain.service_mid.rotated(normal, -acos(terrain.service_limit))
 	var along := entry.signed_angle_to(here, normal) * terrain.R
+	# A restored pre-repair profile can already have the Garden Row walk.
+	# Route to the control panel, never onto the missing deck.
+	if along < 0.0 and Bellford.active() and not Bellford.bridge_fixed() and Bellford.inst.inland() \
+			and Bellford.inst.so.globe.terrain == terrain:
+		var panel := Bellford.repair_spot()
+		if panel != Vector3.ZERO:
+			return Bellford.inst._bank_target(at, panel, true)
 	if along < 0.0 and Bellford.active() and Bellford.bridge_fixed():
 		# Both banks can finish while Lumi is still on the east side.
 		# Reuse the dry approach, rails and runout from the crossing task.

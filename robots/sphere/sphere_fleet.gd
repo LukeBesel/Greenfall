@@ -90,16 +90,39 @@ func advance_orders(delta: float) -> void:
 			EventBus.toast.emit(tr("%s ready! Return to the Bot Bay to release it.") % tr(str(Economy.robots[order.type].name)), "story")
 
 
+## Only a prepaid Bay order can take one extra spot when another hire
+## fills the crew during assembly. Normal hiring still uses join_crew.
+func release_role(bay: BotBay, rid: String) -> String:
+	var order: Dictionary = bay_orders().get(bay.key, {})
+	if not crew or bay.world != world or order.get("type") != rid or not Economy.robots.has(rid):
+		return ""
+	var role := join_crew(rid)
+	if role != "":
+		return role
+	var paid: Variant = order.get("paid")
+	if not paid is Dictionary or (float(paid.get("parts", 0)) <= 0 and float(paid.get("cubes", 0)) <= 0):
+		return ""
+	var hub := crew.nearest_hub(crew.grid.centers[crew.grid.cell_at(bay.build_point())])
+	var counts := {}
+	var limit := crew_cap()
+	for unit: Dictionary in crew.hub_robots(hub):
+		counts[unit.role] = int(counts.get(unit.role, 0)) + 1
+		if counts[unit.role] > limit:
+			return ""
+	return crew_of_type(rid)
+
+
 func release_order(bay: BotBay, rid: String) -> bool:
 	var orders := bay_orders()
 	var order: Dictionary = orders.get(bay.key, {})
 	if not crew or bay.world != world or order.get("type") != rid or order.left > 0.0:
 		return false
-	var role := join_crew(rid)
+	var role := release_role(bay, rid)
 	orders.erase(bay.key)
 	# An automatic build or crew reassignment can fill the last slot.
 	if role == "":
-		GameState.settle_order(order.paid, true)
+		if order.get("paid") is Dictionary:
+			GameState.settle_order(order.paid, true)
 		return true
 	return _roll_out(rid, bay.build_point(), role) != null
 

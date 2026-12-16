@@ -1125,9 +1125,16 @@ func test_garden_row_bearing_finds_a_dry_way_from_east_before_repair() -> void:
 	live.terrain.service_road(live.grid.centers[home], pad, 6.0, 34.0)
 	var pos := live.terrain.ground(live.grid.centers[9610])
 	assert_true(Bellford.on_east(pos))
+	var roadside := live.terrain.ground((live.terrain.service_mid + live.terrain.service_normal * (45.0 / live.terrain.R)).normalized())
+	assert_false(live.terrain.on_service_road(roadside))
+	assert_lt(guide.road_turn(roadside, pad).distance_to(roadside), 100.0, "rejoin the lane without backtracking")
+	GameState.currencies["parts"] = BigNum.from_float(25.0)
+	var repair := opening.crossing_target({"bank": "repair"}, pos)
+	assert_eq(guide.road_turn(pos, pad), repair.pos, "both objectives give the same first turn")
+	var controls := Bellford.repair_spot()
 	var dry := true
 	for i: int in 4000:
-		if live.terrain.on_service_road(pos):
+		if pos.distance_to(controls) < 3.0:
 			break
 		var aim := Waypoint.road_heading(guide, pos, pad, pad)
 		pos = live.terrain.ground(pos.move_toward(aim, 1.0).normalized())
@@ -1135,5 +1142,13 @@ func test_garden_row_bearing_finds_a_dry_way_from_east_before_repair() -> void:
 			dry = false
 			break
 	assert_true(dry, "no step into the Wend")
-	assert_true(live.terrain.on_service_road(pos), "arrived on the service lane")
+	assert_lt(pos.distance_to(controls), 3.0, "reach the repair controls before the service road")
+	GameState.flags[Bellford.FLAG_FIXED] = true
+	for i: int in 1000:
+		if live.terrain.on_service_road(pos):
+			break
+		var aim := Waypoint.road_heading(guide, pos, pad, pad)
+		pos = live.terrain.ground(pos.move_toward(aim, 1.0).normalized())
+		assert_ne(live.cells.state[live.grid.cell_at_exact(pos)], 5)
+	assert_true(live.terrain.on_service_road(pos), "after repair, continue to the service lane")
 	Bellford.inst = previous

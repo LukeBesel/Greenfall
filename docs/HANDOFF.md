@@ -2,6 +2,8 @@
 
 **Game-wide rule for every contributor.** Treat each [playthrough example](ROADMAP.md#mac-playthrough-notes--december-13) as a test case for a wider problem. Find every place the same behavior occurs, fix the shared cause where possible and verify the example plus a different case. Apply this to every feature, screen, input method, base and planet where relevant. Start on Verdance. Record coverage, exceptions and remaining checks in the [handoff](HANDOFF.md#how-to-verify-a-shared-fix).
 
+**Garden Row and Bot Bay checkpoint after 645b4a8c.** On the generated opening, the old Garden Row route could miss the west repair controls by over 1.5 km. From East Bank cell 9610 the guide now follows dry turns to within 3 m, then continues to the service lane after repair. Stepping off the lane midway still leads back to the road. Reproduced F192 through a timed purchase and JSON reload. A competing hire previously caused a refund of 150 cubes and 30 Parts. A paid receipt now permits one extra worker at that Bay, with normal admission and repeated releases blocked. Godot 4.7.2 Linux headless passed 180 tests across bellford_crew, glim_guide, waypoint_trail and guide_clarity plus 97 across crew_v6 and bot_fabricator. Still check the walk with camera and collision, simultaneous remote Bay orders, and native Mac and Windows builds. These changes and the Juno survey update are newer than the earlier Mac package.
+
 **Steam targets.** Every feature must work on Windows x64 and macOS (Apple silicon and Intel). See the [desktop release checks](steam/README.md#5-builds-and-depots). The standalone Mac playtest is one testing route.
 
 Current source is on [codex/planet-one](https://github.com/LukeBesel/Greenfall/tree/codex/planet-one).

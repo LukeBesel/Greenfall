@@ -367,7 +367,7 @@ func test_the_wave_uses_the_clear_side_of_the_view_without_moving_the_camera() -
 	assert_gt(bay.rollout_direction(lumi).x, 0.5, "a tight view leaves one visible side")
 
 
-func test_paid_bay_waits_for_release_and_survives_continue() -> void:
+func test_paid_bay_waits_for_release_and_survives_continue(full: bool = use_parameters([false, true])) -> void:
 	var old := [GameState.flags, GameState.stats, GameState.currencies]
 	GameState.flags = {"bench_tier": 2, "research": {"done": [Research.robot_requirement("scoopie")]}}
 	GameState.stats = {}
@@ -438,13 +438,26 @@ func test_paid_bay_waits_for_release_and_survives_continue() -> void:
 	local = objective._far_card({"id": "visit_4"}, task)
 	assert_eq(objective.step_target(local).pos, remote.stand_point())
 	assert_eq(objective.step_price(), {})
+	# Automation may have filled every normal spot while the paid order ran.
+	var added := fleet.crew_cap() if full else 0
+	for i in added:
+		crew.spawn("scoopie", 1, 100, crew.hub_cell, "Helper%d" % i, "clean")
 	var ready: Dictionary = button.call()
 	assert_eq(ready.state, "ready")
+	assert_string_contains(ready.action, "Release")
 	assert_true(ready.act.call())
 	assert_false(ready.act.call())
 	bay._refresh_order_sign()
 	assert_false(bay._order_sign.visible)
-	assert_eq(fleet.count("scoopie"), 1)
+	assert_eq(fleet.count("scoopie"), added + 1)
+	if full:
+		assert_eq(fleet.join_crew("scoopie"), "")
+		assert_false(fleet.start_order(bay, "scoopie"))
+		# A second receipt after a cap reduction must not stack overflow.
+		var orders := fleet.bay_orders()
+		orders[bay.key] = {"type": "scoopie", "left": 0, "paid": {"parts": 30, "cubes": 150}}
+		assert_eq(fleet.release_role(bay, "scoopie"), "")
+		orders.erase(bay.key)
 	assert_eq(GameState.get_currency("cubes").to_float(), 0.0)
 	assert_almost_eq(GameState.get_currency("parts").to_float(), 14.0, 0.001)
 	GameState.flags = old[0]
