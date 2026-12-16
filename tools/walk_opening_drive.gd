@@ -3,11 +3,17 @@ extends RefCounted
 ## Follow the cleanup marker, buy through the local Bay, then take the same
 ## rocket to Ochre and back. The real launch threshold and wallet still apply.
 ## --walk-opening-drive=ochre uses a saved return ticket and earns Glass from a fresh load.
+## --walk-opening-drive=depot clears the first three Ochre hexes.
+## --walk-opening-drive=wheel confirms the suggested flight from that checkpoint.
+## --walk-opening-drive=bucket continues cleanup from a Fallen Wheel landing.
 ## --walk-opening-drive=hire checks a second local cleaner after Stack Works.
 ## --walk-opening-drive=first also checks the one-time flight and both saves.
 ## Add --walk-opening-confirm-flight to use the focused buttons through Mk V
 ## and launch. The return trip still selects Other planets by pointer.
 ## --walk-opening-drive=ochre revisits Ochre and sells a load at the scale.
+## --walk-opening-drive=depot clears the first three Ochre hexes.
+## --walk-opening-drive=wheel confirms the suggested flight from that checkpoint.
+## --walk-opening-drive=bucket continues cleanup from a Fallen Wheel landing.
 ## --walk-opening-drive=return follows an earned return to the first optional yard.
 ## --walk-opening-drive=yard resumes at that pad and checks the crew and repairs.
 ## --walk-opening-drive=next flies to, staffs and wakes the next suggested yard.
@@ -230,7 +236,7 @@ static func run() -> void:
 		return
 	WalkOpening._check(Homeward.current_planet() in [0, 1] and not DevHooks.has("hop-skip"),
 		"continue the first flight without skipping")
-	if mode == "ochre":
+	if mode in ["ochre", "depot", "wheel", "bucket", "restart"]:
 		await _ochre_load()
 		return
 	if mode == "hire":
@@ -1405,6 +1411,18 @@ static func _ochre_load() -> void:
 	await WalkOpening._wait(func() -> bool: return WalkOpening._input_on() and WalkOpening._ob.revealed, 45.0)
 	WalkOpening._check(Homeward.current_planet() == 1 and WalkOpening._card() != "",
 		"Ochre gives the returning player a goal")
+	if DevHooks.get_s("walk-opening-drive", "") == "restart":
+		await _restart_wheel()
+		return
+	if DevHooks.get_s("walk-opening-drive", "") == "bucket":
+		await _bucket()
+		return
+	if DevHooks.get_s("walk-opening-drive", "") == "wheel":
+		await _wheel()
+		return
+	if DevHooks.get_s("walk-opening-drive", "") == "depot":
+		await _depot()
+		return
 	print("%s Ochre before load | %s | %s" % [TAG, WalkOpening._card(), WalkOpening._card(true)])
 	if not WalkOpening._fails.is_empty():
 		return
@@ -1418,3 +1436,112 @@ static func _ochre_load() -> void:
 		and gain > 0, "Lumi earned %s at the Ochre scale" % Currencies.local_amount(gain))
 	print("%s Ochre after load | %s | %s" % [TAG, WalkOpening._card(), WalkOpening._card(true)])
 	_save("ochre_load")
+
+
+static func _depot() -> void:
+	var field := WalkOpening._w.get("field") as SphereField
+	var pilot := WalkOpening._p
+	var goal := WalkOpening._ob
+	var start := Towns._now()
+	var last := -1
+	var retry := 0
+	WalkOpening._skip.clear()
+	while Towns._now() - start < 600 and WalkOpening._fails.is_empty():
+		var count := int(GameState.stats.get("hexes_cleaned", 0))
+		if count != last:
+			print("%s depot %.1fs | %d clean | target %d | %s" % [TAG, Towns._now() - start, count, goal.target_hex, WalkOpening._card()])
+			last = count
+			retry = 0
+		if count >= 3:
+			break
+		if WalkOpening._answered or pilot.compartment.fill >= pilot.capacity() * 0.9:
+			await WalkOpening._tap("cube")
+			await WalkOpening._secs(2.0)
+			continue
+		var piece := WalkOpening._liftable(field, goal.target_hex)
+		if piece < 0:
+			retry += 1
+			WalkOpening._skip.clear()
+			if retry > 10:
+				break
+			await WalkOpening._secs(1.0)
+			continue
+		await WalkOpening._scoop_piece(field, piece)
+	await WalkOpening._secs(4.0)
+	WalkOpening._check(last >= 3 and goal.current().get("id", "") != "ochre_depot" and WalkOpening._card() != "",
+		"the depot opens a new goal after three clears")
+	print("%s after depot | %s | %s" % [TAG, WalkOpening._card(), WalkOpening._card(true)])
+	_save("depot")
+
+
+static func _wheel() -> void:
+	var ob := WalkOpening._ob
+	var target := ob.plan_site(2)
+	var sites := WalkOpening._so.sites
+	var town := sites.site_name(target)
+	WalkOpening._check(ob.flight_destination(ob.current()) == town and ob.progress()[1] == town,
+		"the flight card names " + town)
+	if not WalkOpening._fails.is_empty():
+		return
+	await Towns._open_rocket(0)
+	var button := WalkTravel._fly_button(sites.picker, town)
+	WalkOpening._check(button != null and not button.disabled and button.has_focus(), "confirm flies to " + town)
+	if not WalkOpening._fails.is_empty():
+		return
+	await WalkOpening._key_tap(KEY_ENTER)
+	await Towns._landing(target)
+	await WalkOpening._wait(func() -> bool: return ob.current().get("id") == "hub_wake_2", 10.0)
+	WalkOpening._check(ob.current().get("id") == "hub_wake_2" and sites.purpose.site == target,
+		"the landing gives a local repair goal at " + town)
+	var yard := FarYard.of(WalkOpening._w)
+	var landed := Towns._now()
+	await WalkOpening._wait(func() -> bool: return yard.depot(target) != null, 180.0)
+	WalkOpening._check(yard.depot(target) != null, "the arrival scale is ready after %.1f game seconds" % (Towns._now() - landed))
+	print("%s wheel | %s | %s" % [TAG, WalkOpening._card(), WalkOpening._card(true)])
+	_save("wheel")
+	if WalkOpening._fails.is_empty() and DevHooks.has("walk-wheel-clean"):
+		await _bucket()
+
+
+static func _bucket() -> void:
+	var sites := WalkOpening._so.sites
+	var target := WalkOpening._ob.plan_site(2)
+	var town := sites.site_name(target)
+	WalkOpening._check(sites.purpose.site == target, "Lumi is at " + town)
+	if WalkOpening._fails.is_empty():
+		var step := sites.purpose.current_step(target)
+		var count := int(step.get("need", 0))
+		WalkOpening._check(step.get("do") == "clean" and count > 0, "the Wheel asks for local cleanup")
+		await Towns._clean_until(func() -> bool: return sites.purpose.cleaned_here(target) >= count, town)
+		await WalkOpening._secs(3.0)
+		print("%s wheel clean | %s | %s" % [TAG, WalkOpening._card(), WalkOpening._card(true)])
+		_save("wheel_clean")
+
+
+## --walk-opening-drive=restart from the six-block save. Pay both
+## local bills with the same interaction and debit checks as Verdance.
+static func _restart_wheel() -> void:
+	var hp := WalkOpening._so.sites.purpose
+	var site := WalkOpening._ob.plan_site(2)
+	var yard := FarYard.of(WalkOpening._w)
+	WalkOpening._check(hp.site == site, "continue at the wheel")
+	if not WalkOpening._fails.is_empty():
+		return
+	await WalkOpening._wait(func() -> bool: return yard.depot(site) != null, 180.0)
+	if not FarYard.is_built(site, "bench"):
+		var at: Variant = yard.spot_point(site, "bench")
+		WalkOpening._check(at is Vector3 and hp.current_step(site).get("id") == "bench", "the card points to a buildable workbench")
+		if not WalkOpening._fails.is_empty():
+			return
+		await Towns._walk(at, "workbench")
+		await Towns._pay(FarYard.cost(hp.planet, "bench"), "workbench")
+		WalkOpening._check(FarYard.is_built(site, "bench"), "built the local bench")
+	WalkOpening._check(hp.can_wake(site), "the wheel is ready to restart")
+	if not WalkOpening._fails.is_empty():
+		return
+	await Towns._walk(hp.landmark(site)["pos"], "Bucket Wheel", 6.0)
+	await Towns._pay(HubPlan.wake_cost(hp.planet), "Bucket Wheel")
+	await WalkOpening._secs(6.0)
+	WalkOpening._check(HubPlan.woken(site), "the wheel is turning")
+	print("%s wheel restarted | %s | %s" % [TAG, WalkOpening._card(), WalkOpening._card(true)])
+	_save("wheel_restarted")

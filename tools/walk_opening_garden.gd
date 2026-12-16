@@ -321,6 +321,12 @@ static func _clean_until(done: Callable, label: String) -> void:
 		var pid := -1
 		if h >= 0 and f.materialized[h] != 0:
 			pid = WalkOpening._liftable(f, h)
+			# A tall prefab can hide the indicated block. Take visible junk
+			# along the way only if it also counts toward this yard.
+			if local > 0 and hp.planet != "verdance" and (pid < 0 or p.global_position.distance_to(f.piece_pos[pid]) > 9.0):
+				var nearby := WalkOpening._liftable(f, -1)
+				if nearby >= 0 and f.piece_hex[nearby] in hp.sm.regions[local] and (pid < 0 or p.global_position.distance_to(f.piece_pos[nearby]) < 9.0):
+					pid = nearby
 		if pid < 0:
 			zero += 1
 			if zero == 2 or zero % 8 == 0:

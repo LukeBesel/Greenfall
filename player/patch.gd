@@ -216,18 +216,39 @@ func _on_landed(impact: float) -> void:
 ## walking way out of where he is (TargetReach.shut_in: walls, props and water count, junk does
 ## not)? If not, and the player keeps trying to move for RESCUE_AFTER_S and is still shut in, his
 ## thrusters lift him to the nearest open ground. So no hop can leave a player stuck, in any town
-## on any planet. Only after a hop: the autoplay bot never hops, so a spot that traps a walker
-## still shows up in the audits.
+## on any planet. Walking and loading into a tight space also trigger a check after sustained
+## movement input without progress. The rescue log records the position for geometry audits.
 const RESCUE_AFTER_S: float = 6.0
 var _was_hop: bool = false
 var _shut_check: float = 0.0
 var _shut: bool = false
 var _shut_try: float = 0.0
 var rescues: int = 0
+var _stalled_at := Vector3.INF
+var _stalled_for := 0.0
+
+
+## A site can close around a walker without a hop, including on load.
+## Measure actual displacement. A motor pressed between two surfaces
+## can still report full walking speed. Only probe after sustained input.
+func _stall_due(delta: float, trying: bool, at: Vector3) -> bool:
+	if not trying or at.distance_squared_to(_stalled_at) > 0.25:
+		_stalled_at = at
+		_stalled_for = 0.0
+	if not trying:
+		return false
+	_stalled_for += delta
+	if _stalled_for < RESCUE_AFTER_S:
+		return false
+	_stalled_for = 0.0
+	return true
 
 
 func _pocket_watch(delta: float, trying: bool) -> void:
 	if sphere_motor == null or world == null or not (world.get("field") is SphereField):
+		return
+	if _stall_due(delta, trying and not _shut and sphere_motor.grounded and not cine_hold, global_position) and _is_shut():
+		_rescue()
 		return
 	if _shut_check > 0.0:
 		_shut_check -= delta

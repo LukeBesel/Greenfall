@@ -717,6 +717,11 @@ static var _trail: Array[String] = []
 
 ## [v9a] He never left the spot with the keys held: what the game was given and what it did with it.
 static func _freeze_report(what: String, target: Vector3) -> void:
+	var motor := _p.sphere_motor
+	if motor:
+		print("%s physical contacts %d, grounded %s, perch %.2f, shut %s, yard local %s" % [TAG, motor.hits.size(), motor.grounded, motor._perch, _p._is_shut(), _so.sites.sm.pad_xf(_so.sites.rocket_site()).affine_inverse() * _p.global_position])
+		for hit: KinematicCollision3D in motor.hits:
+			print("%s contact %s normal %s" % [TAG, hit.get_collider(), hit.get_normal()])
 	var u: Vector3 = _p.global_position.normalized()
 	var cam: Node = _p.get("sphere_cam")
 	var fr: Basis = cam.get("frame") if cam and "frame" in cam else _p.global_basis

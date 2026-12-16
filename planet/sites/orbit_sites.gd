@@ -380,7 +380,7 @@ func _picker_destinations() -> Array:
 		if not e.has("locked") and HubHop.first_diversion(sm.planet_id, from_i, e.site):
 			e["offer"] = tr(HubPlan.reason(sm.planet_id, e.site))
 			e["preferred"] = true
-	if sm.planet_id == "verdance":
+	if HubPlan.has_plan(sm.planet_id):
 		var ob := so.w.get("objectives") as Objectives if so and so.w else null
 		var card := ob.current() if ob else {}
 		var stop := str(card.get("_survey_stop", ""))
@@ -390,19 +390,19 @@ func _picker_destinations() -> Array:
 			var juno := GlimDirector.of(ob.world)
 			if juno:
 				stop = juno.guide.invited_stop(ob, card)
-		_return_offers(rows, stop)
+		_return_offers(rows, stop, sm.planet_id)
 	return rows
 
 
 ## The card names one unlocked flight. Bring it into view beside Home
 ## without changing the distance order Juno uses when choosing a town.
-static func _return_offers(rows: Array, stop: String) -> void:
+static func _return_offers(rows: Array, stop: String, planet := "verdance") -> void:
 	var marked := -1
 	var pickup := -1
 	for j: int in rows.size():
 		var row: Dictionary = rows[j]
 		var site := int(row.site)
-		if not HubPlan.is_main("verdance", site) and not HubPlan.woken(site):
+		if planet == "verdance" and not HubPlan.is_main(planet, site) and not HubPlan.woken(site):
 			row["gift"] = HubPlan.entry("verdance", site).get("gift", {})
 		if not stop.is_empty() and row.name == stop and not row.has("locked") and not row.get("home", false):
 			marked = j
@@ -414,7 +414,7 @@ static func _return_offers(rows: Array, stop: String) -> void:
 		pick.tag = TranslationServer.translate("NEXT STOP")
 		pick.preferred = true  # Confirm follows the card. Up still reaches Home from a far yard.
 		rows.insert(slot, pick)
-	elif pickup > 0 and stop.is_empty() and HubPlan.next_site("verdance") < 0:
+	elif planet == "verdance" and pickup > 0 and stop.is_empty() and HubPlan.next_site("verdance") < 0:
 		# At ten yards a spare robot can be several screens down.
 		# Show the closest pickup near Home without marking it as a mission.
 		var slot := 1 if rows[0].get("home", false) else 0

@@ -1323,9 +1323,13 @@ static func survey_progress(counts: Vector2i, target: float, expanded: bool) -> 
 func flight_destination(def: Dictionary) -> String:
 	var sid := str(def.get("id", ""))
 	var repair: bool = sid.begins_with("hub_wake_") and def.get("key") == "hubs_woken"
-	if not repair and sid not in ["hub_fly_4", "hub_fly_5", "hub_fly_6"]:
+	var planet := PlanetSteps.planet()
+	if planet == "verdance":
+		if not repair and sid not in ["hub_fly_4", "hub_fly_5", "hub_fly_6"]:
+			return ""
+	elif def.get("_planet") != planet or not (repair or (sid.begins_with("hub_fly_") and def.get("key") == "hubs_seen")):
 		return ""
-	if def.has("_supply_upgrade") or PlanetSteps.planet() != "verdance" or not Hub.rocket_built():
+	if def.has("_supply_upgrade") or not (Hub.rocket_built() or GameState.orbit.get("rocket_owned", false)):
 		return ""
 	var site := plan_site(int(sid.get_slice("_", 2)))
 	if site <= 0 or HubPlan.woken(site):
@@ -1334,9 +1338,9 @@ func flight_destination(def: Dictionary) -> String:
 		var sites := OrbitSites.of(world)
 		if not sites or not _other_base(def, sites) or not HubPlan.seen(site) or situation_to == "home":
 			return ""
-	elif HubPlan.seen(site) or HubPlan.at_limit("verdance"):
+	elif HubPlan.seen(site) or HubPlan.at_limit(planet):
 		return ""
-	return HubPlan.hub_name("verdance", site)
+	return HubPlan.hub_name(planet, site)
 
 
 func progress(expanded: bool = false, def: Dictionary = {}) -> Array:
@@ -3345,7 +3349,7 @@ func _other_base(def: Dictionary, sites: OrbitSites) -> bool:
 		return false
 	# An early visit to OH-7 can precede the 10% survey. Once the named
 	# repair is current, a sale trip back to the mirrors is still free.
-	if sites.sm.planet_id != "verdance" and not (sites.sm.planet_id == "ochre" and def.get("_planet") == "ochre"):
+	if sites.sm.planet_id != "verdance" and def.get("_planet") != sites.sm.planet_id:
 		return false
 	var sid := str(def.get("id", ""))
 	if not sid.begins_with("hub_wake_"):

@@ -574,3 +574,15 @@ func test_a_leap_from_a_height_does_not_clear_a_wall() -> void:
 	assert_lt(north, 2.1, "and did not pass the wall (z -%.2f; its near face is at -2.5)" % north)
 	assert_almost_eq(_alt(), 0.0, 0.06, "down on the ground between them")
 	assert_true(lumi.sphere_motor.grounded)
+
+
+func test_walk_stall_probes_only_after_sustained_stationary_input() -> void:
+	var here := Vector3.UP * R
+	assert_false(lumi._stall_due(10.0, false, here), "standing idle")
+	assert_false(lumi._stall_due(5.0, true, here))
+	assert_false(lumi._stall_due(0.1, false, here), "release resets the wait")
+	assert_false(lumi._stall_due(5.0, true, here))
+	var beyond := here + Vector3.RIGHT
+	assert_false(lumi._stall_due(1.0, true, beyond), "walking resets the wait")
+	assert_true(lumi._stall_due(5.0, true, beyond + Vector3.RIGHT * 0.02), "a tiny collision jitter is not travel")
+	assert_false(lumi._stall_due(0.1, true, beyond), "no flood check on every tick")

@@ -1877,3 +1877,37 @@ func test_continue_counts_each_landing_once_including_a_legacy_duplicate() -> vo
 	GameState.orbit["hubs_flown"] = JSON.parse_string(JSON.stringify(OrbitSites.landing_history(7)))
 	assert_eq(OrbitSites.landing_history(0), [6, 0, 2, 7])
 	assert_eq(goals.value_of(0), maxf(4.0, float(GameState.districts.size())))
+
+
+func test_offworld_flight_matches_card_and_return(planet: String = use_parameters(["ochre", "rime", "tidewell", "anvil"])) -> void:
+	var previous := PlanetCfg.current
+	var active := HubPlan.active_planet
+	PlanetCfg.current = planet
+	HubPlan.active_planet = planet
+	GameState.flags = {"rocket_tier": 3}
+	GameState.orbit["rocket_owned"] = true
+	var yard := _garden_row()
+	yard.planet = planet
+	yard.sm.planet_id = planet
+	var card := _yard_card(yard, "")
+	yard.site = 0
+	var site := card.plan_site(2)
+	var town := HubPlan.hub_name(planet, site)
+	var steps := PlanetSteps.steps_for(planet)
+	var trip: Dictionary = steps[0]
+	var repair: Dictionary = steps[1]
+	assert_ne(town, "")
+	assert_eq(card.flight_destination(trip), town)
+	assert_eq(card.progress(false, trip), [-1.0, town])
+	var rows := [{"site": 0, "name": "Home", "home": true}, {"site": 8, "name": "Other"}, {"site": site, "name": town}]
+	OrbitSites._return_offers(rows, town, planet)
+	assert_eq(rows[1].name, town)
+	assert_true(rows[1].get("preferred", false))
+	assert_false(rows[2].has("gift"))
+	HubPlan.state(site).seen = true
+	assert_eq(card.flight_destination(trip), "")
+	assert_eq(card.flight_destination(repair), town)
+	yard.site = site
+	assert_eq(card.flight_destination(repair), "")
+	PlanetCfg.current = previous
+	HubPlan.active_planet = active
