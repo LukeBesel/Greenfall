@@ -49,3 +49,24 @@ func test_world_counts_include_wilderness_and_track_land_changes_and_reload() ->
 	assert_eq(loaded.world_counts, Vector2i(2, 5))
 	loaded.set_junk(3, 0.6)
 	assert_eq(loaded.world_counts, Vector2i(1, 5))
+
+
+func test_percentage_goal_only_marks_dirty_blocks_that_advance_the_card() -> void:
+	var sm := SiteManager.new()
+	add_child_autofree(sm)
+	sm.set_process(false)
+	sm.cells = SphereCells.new(6)
+	sm.built = PackedByteArray([1, 0])
+	sm._region_of = {0: 0, 1: 1, 2: 0, 3: 0, 4: 1}
+	sm.cells.set_state(2, PlanetData.State.WATER)
+	sm.cells.set_flag(3, SphereCells.F_HUB)
+	sm.cells.set_junk(4, 0.05)
+	assert_eq(CommandOverlay.regional_state(sm, 0, true), CommandOverlay.Survey.GOAL)
+	assert_eq(CommandOverlay.regional_state(sm, 1, true), CommandOverlay.Survey.GOAL)
+	assert_eq(CommandOverlay.regional_state(sm, 1, false), CommandOverlay.Survey.DIRTY)
+	assert_eq(CommandOverlay.regional_state(sm, 2, true), CommandOverlay.Survey.HIDDEN)
+	assert_eq(CommandOverlay.regional_state(sm, 3, true), CommandOverlay.Survey.HIDDEN)
+	assert_eq(CommandOverlay.regional_state(sm, 4, true), CommandOverlay.Survey.CLEAN)
+	assert_eq(CommandOverlay.regional_state(sm, 5, true), CommandOverlay.Survey.DIRTY)
+	sm.cells.set_junk(0, 0.05)
+	assert_eq(CommandOverlay.regional_state(sm, 0, true), CommandOverlay.Survey.CLEAN)

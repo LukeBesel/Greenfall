@@ -75,6 +75,7 @@ Press **B** to open Juno’s map. Drag the ground to look around. Cyan means dir
 - **Click** a dirty hex to put it first. **Shift-click** to add or remove one. Shift-drag across several to select or clear them together. The first hex sets which action you take.
 - **Click a crew row** to send the closest available robots to selected work, up to your count. Drag the row onto a block for one nearby worker. Haulers collect bales automatically.
 - **World** shows how much land still needs cleaning across the planet, including wilderness. The area below it follows Lumi as you travel. Both percentages show what remains. Flight eligibility still uses base regions.
+- **Base areas** appears during a percentage goal. Follow the yellow edges. Those dirty hexes advance the goal. A cyan hex without a yellow edge still counts toward the world total.
 - **Drag a robot dot** to send that worker. For the nearest available robot, point and press **V** or middle-click. Use **Tab** to change jobs and **− / +** to change how many robots come.
 - Press **R** to set or move your waypoint. **Shift+R** clears it. Press **B** to return to Lumi. Follow the displayed keys if you changed your controls.
 - **Controller** — Open or close with D-pad down. Pan with the left stick. Hold A to select or X to erase. Use Y to change jobs and click the right stick to send a robot. D-pad up sets your waypoint. These are Xbox defaults.

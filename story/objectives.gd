@@ -33,6 +33,7 @@ var step: int = 0
 var _river_id: String = ""
 var _west_scale := {}
 var _survey: SiteManager
+var survey_target := 0.0  # Juno reads the current card without recalculating routes per frame.
 var _survey_all := false
 var _funding := false
 var _first_clear_only := false
@@ -1955,6 +1956,7 @@ func _set_survey(def: Dictionary) -> void:
 	var funding: bool = def.get("_launch_work", {}).get("cue", "") in ["full_bales", "parts", "fund_drive"] \
 		or (def.get("id") == "home_drive_5" and def.has("_survey_cell"))
 	var first_clear: bool = def.get("id") == "home_drive_5" and def.get("_launch_work", {}).get("cue") == "parts"
+	survey_target = float(def.get("target", 0.0)) if sm and not funding else 0.0
 	if sm == _survey and funding == _funding and first_clear == _first_clear_only:
 		return
 	# A milestone payout can cover the drive. During the beat, _refresh
