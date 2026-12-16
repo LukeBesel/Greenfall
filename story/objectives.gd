@@ -1323,6 +1323,9 @@ func progress(expanded: bool = false, def: Dictionary = {}) -> Array:
 		return [-1.0, ""]
 	if def.has("_assembly"):
 		return [def._assembly, "%d%%" % floori(100.0 * def._assembly)]
+	if def.has("_bay_order"):
+		# Ready to collect. The parent town's milestone isn't a robot count.
+		return [-1.0, ""]
 	if def.has("_research_active"):
 		return [Research.progress(), tr("%s left") % Research.time_text(Research.remaining())]
 	if def.get("type", "") == "river":
@@ -1440,7 +1443,7 @@ func _order_card(def: Dictionary, order: Dictionary, site: String) -> Dictionary
 	if order.left > 0.0:
 		waiting["_assembly"] = 1.0 - float(order.left) / SphereFleet.ASSEMBLY_SECONDS
 		waiting["text"] = "%s · %ds" % [model, ceili(float(order.left))]
-		waiting["desc"] = tr("Building for 1 min. Keep cleaning while you wait.")
+		waiting["desc"] = tr("Keep cleaning. Come back when your robot is ready.")
 	else:
 		waiting["text"] = tr("Release %s") % model
 		waiting["desc"] = tr("%s ready! Return to the Bot Bay to release it.") % model

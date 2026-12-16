@@ -352,7 +352,7 @@ static func _assembly_row(item: Dictionary, fleet: SphereFleet, bay: BotBay, rid
 	item.requires = ""
 	var left := ceili(float(order.left))
 	var model := _tr(str(Economy.robots[order.type].name))
-	item.desc = _tr("Building for 1 min. Keep cleaning while you wait.") if left > 0 else _tr("%s ready! Return to the Bot Bay to release it.") % model
+	item.desc = _tr("Keep cleaning. Come back when your robot is ready.") if left > 0 else _tr("%s is ready.") % model
 	item.table = [[model, _tr("%ds") % left if left else _tr("Ready")]]
 	if rid == order.type and left == 0:
 		item.state = "ready"

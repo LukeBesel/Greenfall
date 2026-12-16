@@ -1026,6 +1026,8 @@ func test_paid_robot_cards_never_repeat_the_purchase_instruction() -> void:
 		assert_eq(director.guide.next_cue(card), {})
 		orders[str(town.site)].left = 0.0
 		assert_eq(card.current().text, "Release Scoopie")
+		for expanded in [false, true]:
+			assert_eq(card.progress(expanded), [-1.0, ""], "no inherited town count")
 		assert_eq(director.guide.next_cue(card), {})
 
 
