@@ -18,8 +18,8 @@ static var current: BuildBudget = null
 ## slow renderer (software GL: ~200 ms per frame for the 3D vignette) doesn't double the load
 ## time; on a GPU a frame costs a few ms and the slice stays at SLICE_US.
 const SLICE_US: int = 45000
-const MAX_SLICE_US: int = 400000
-# A shader compilation stall on Metal must not grant another 400 ms of
+const MAX_SLICE_US: int = 60000
+# A shader compilation stall on Metal must not grant another long stretch of
 # uninterrupted work. Leave room for the animated progress display.
 const MAC_SLICE_US: int = 24000
 const MAC_MAX_SLICE_US: int = 48000

@@ -270,6 +270,7 @@ func test_heavy_mac_frame_does_not_starve_the_next_loading_update() -> void:
 	assert_eq(BuildBudget.loading_slice_us(16000, true), 32000)
 	assert_eq(BuildBudget.loading_slice_us(316000, true), 48000)
 	assert_eq(BuildBudget.loading_slice_us(316000, false), BuildBudget.MAX_SLICE_US)
+	assert_lte(BuildBudget.loading_slice_us(316000, false), 60000, "a slow draw must not allow another long freeze on Windows or Linux")
 	var budget := BuildBudget.begin_play(get_tree(), 1000)
 	await BuildBudget.pause("first frame")
 	assert_eq(budget._slice_us, 1000)

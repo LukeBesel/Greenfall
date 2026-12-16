@@ -29,6 +29,8 @@ var _pass: Dictionary = {}  # [onboard] lines allowed through without a tower (h
 var _chatter_t: float = 0.0
 var _yard_sale_s := 0.0
 var _growth_s := 0.0
+var _garden_site := -1
+var _garden_s := 0.0
 
 
 func _ready() -> void:
@@ -67,8 +69,41 @@ func stage() -> int:
 	return clampi(SignalTower.tier() - 1, 0, 2)
 
 
-func _on_hex(_h: int, _p: Vector3, _b: BigNum) -> void:
-	say("hex_clean", 0.4)
+## The radio follows what Lumi can see. A sale or a remote crew clearing
+## a different town must never start this conversation.
+func _on_hex(_h: int, p: Vector3, _b: BigNum) -> void:
+	if not world or _garden_s > 0 or not awake() or PlanetCfg.current != "verdance":
+		return
+	var sites := OrbitSites.of(world)
+	var pilot := world.get("patch") as Node3D
+	if not sites or not sites.purpose or not pilot or pilot.global_position.distance_to(p) > 45.0:
+		return
+	var here := sites.purpose.site
+	if here >= 0 and not garden_line(here).is_empty():
+		_garden_site = here
+		_garden_s = 18.0
+
+
+func garden_line(site: int) -> String:
+	if PlanetCfg.current != "verdance" or GameState.flags.get("wren_garden_%d" % site, false):
+		return ""
+	match HubPlan.entry("verdance", site).get("id", ""):
+		"gantry_works":
+			return tr("Lumi, you saved the seed tray when the rocket fell. I thought you’d reach for the controls.")
+		"signal_heights":
+			return tr("I heard you singing to those seeds again. Shall I send that tune to the other worlds?")
+		"fairground":
+			return tr("Lumi, that song you sing to the seeds… the Big Wheel used to play it every night.")
+		"stack_works":
+			return tr("You’ve marked five gardens on our flight chart, Lumi. One on every world. Let’s plant them.")
+	return ""
+
+
+func _garden_call(site: int) -> void:
+	var line := garden_line(site)
+	_garden_s = 0.0
+	if line != "" and site == _garden_site and awake():
+		speak(line, stage(), false, Callable(), func() -> void: GameState.flags["wren_garden_%d" % site] = true)
 
 
 ## Answer the first blade of grass during the long cleanup after Stack Works.
@@ -279,6 +314,11 @@ func _process(delta: float) -> void:
 	if GameState.flags.has("wren_gantry") and not modal and _queue.is_empty() and _cooldown <= 0.0:
 		_gantry_report()
 	# These optional moments never queue behind a scene or block a new job.
+	if _garden_s > 0.0:
+		_garden_s -= delta
+		if _garden_s > 0.0 and _garden_s < 15.0 and not modal and _room_for_moment():
+			var sites := OrbitSites.of(world)
+			_garden_call(sites.purpose.site if sites and sites.purpose else -1)
 	if _yard_sale_s > 0.0:
 		_yard_sale_s -= delta
 		if not _working_across_wend():

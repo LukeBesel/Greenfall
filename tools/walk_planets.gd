@@ -549,10 +549,15 @@ static func _close_docs(so: SliceOrbit) -> void:
 
 ## Waits for the next world's slice (another planet, or Continue) and for it to be ready.
 static func _next_world(tree: SceneTree, what: String) -> SliceOrbit:
-	for k: int in 1200:
+	# Worker joins on a headless fixed-step run can burn through hundreds
+	# of simulated seconds in a few real seconds. Bound actual load time.
+	var load_deadline := Time.get_ticks_msec() + 600_000
+	while Time.get_ticks_msec() < load_deadline:
 		if _reborn != null and is_instance_valid(_reborn.w):
 			break
-		await tree.create_timer(0.5).timeout
+		await tree.create_timer(0.5, true, false, true).timeout
+	if _reborn == null:
+		print("[walk-planets] ", what, " timed out in loader stage ", Loader._stage, " at ", BuildBudget.last_at)
 	_film(true)  # the landing
 	_check(_reborn != null, "%s's world is built" % what)
 	if _reborn == null:

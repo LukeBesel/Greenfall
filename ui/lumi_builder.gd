@@ -321,7 +321,10 @@ func _select(slot: String, focus_editor: bool = true) -> void:
 	if slot == "laser" and changed:
 		_preview.demo_beam()
 	if focus_editor and _first_editor and is_instance_valid(_first_editor):
-		_first_editor.grab_focus.call_deferred()
+		var target := _first_editor
+		(func() -> void:
+			if is_instance_valid(target) and target.is_visible_in_tree() and target == _first_editor:
+				target.grab_focus()).call_deferred()
 
 
 func _clear_editor() -> void:

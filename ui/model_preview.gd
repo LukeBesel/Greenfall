@@ -7,6 +7,8 @@ var _vp: SubViewport
 var _pivot: Node3D
 var _cam: Camera3D
 var _t: float = 0.0
+var _ring: MeshInstance3D
+var _key: DirectionalLight3D
 var spin: float = 0.5
 
 
@@ -39,7 +41,9 @@ func _init(px: Vector2i = Vector2i(320, 190)) -> void:
 	rim.light_energy = 0.6
 	rim.light_color = Color(0.6, 0.8, 1.0)
 	_vp.add_child(rim)
+	_key = key
 	var ring := MeshInstance3D.new()
+	_ring = ring
 	ring.mesh = ProcMesh.torus(1.04, 1.06, 64, 3)
 	ring.material_override = Mats.lamp(Color(0.35, 0.85, 1.0), 1.2)
 	_vp.add_child(ring)
@@ -68,3 +72,30 @@ func set_model(n: Node3D) -> void:
 func _process(delta: float) -> void:
 	_t += delta
 	_pivot.rotation.y = _t * spin
+
+## Smaller turntable for a seated animal. Keep the paws grounded and
+## leave the existing flying model previews untouched.
+func pet_stage() -> void:
+	_ring.scale = Vector3.ONE * 0.55
+	_key.shadow_enabled = true
+	_key.directional_shadow_max_distance = 5
+	_key.light_color = Color("ffe9ca")
+	var stage := MeshInstance3D.new()
+	var disc := CylinderMesh.new()
+	disc.top_radius = 0.58
+	disc.bottom_radius = 0.55
+	disc.height = 0.06
+	disc.radial_segments = 64
+	stage.mesh = disc
+	stage.position.y = -0.033
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color("121e2b")
+	mat.roughness = 0.74
+	stage.material_override = mat
+	_vp.add_child(stage)
+	var edge := OmniLight3D.new()
+	edge.position = Vector3(0.6, 0.85, -0.6)
+	edge.light_color = Color("54e6ff")
+	edge.light_energy = 0.48
+	edge.omni_range = 1.25
+	_vp.add_child(edge)

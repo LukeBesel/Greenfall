@@ -1917,12 +1917,22 @@ static func _collect_order(model: String, site: int = -1, first: bool = false) -
 		var job: Dictionary = _ob.current().get("_launch_work", {})
 		_check(job.get("cue") == "assembling" and not job.has("upgrade_cost"), "survey: countdown replaces the hire price")
 		_check(_ob.step_target(_ob.current()).get("to") == "hex", "survey: keep cleaning while the Bay works")
-	var before := fleet.count(model)
+	# Fabricators at other bases may deliver this model during assembly.
+	# Observe only this Bay's order and crew, then check manual release.
+	var hub := fleet.crew.nearest_hub(fleet.crew.grid.centers[fleet.crew.grid.cell_at(bay.build_point())])
+	var local_count := func() -> int:
+		var n := 0
+		for unit: Dictionary in fleet.crew.hub_robots(hub):
+			if unit.type == model:
+				n += 1
+		return n
+	var before: int = local_count.call()
 	for tick: int in 75:
 		if float(order.left) <= 0.0:
 			break
 		await _secs(1.0)
-	_check(float(order.left) <= 0.0 and fleet.count(model) == before, "Bot Bay: ready and waiting for release")
+	var waiting := is_same(fleet.bay_orders().get(bay.key), order) and float(order.left) <= 0.0
+	_check(waiting and local_count.call() == before, "Bot Bay: ready and waiting for release")
 	await _secs(1.0)
 	if first or survey_hire:
 		_check(_beam_at(bay.stand_point(), 3.0), "robot: ready beacon returns to the Bay")
@@ -1930,6 +1940,7 @@ static func _collect_order(model: String, site: int = -1, first: bool = false) -
 	await _open_bay(site)
 	await _click_tag("build_" + model, site)
 	_check(not fleet.bay_orders().has(bay.key), "Bot Bay: release clears the paid order")
+	_check(local_count.call() == before + 1, "Bot Bay: release adds exactly one local " + model)
 
 
 static func _close_bay(site: int = -1) -> void:

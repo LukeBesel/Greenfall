@@ -113,6 +113,7 @@
     },
     {
       "id": "hex3",
+      "radio": true,
       "text": "Clean 3 hexes",
       "desc": "Your robot cleans on its own. Clean ground turns green.",
       "type": "stat",
@@ -243,6 +244,7 @@
     },
     {
       "id": "hex20",
+      "radio": true,
       "text": "Clean 20 hexes",
       "desc": "More clean ground means more room to grow.",
       "type": "stat",

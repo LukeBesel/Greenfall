@@ -9,12 +9,14 @@ var hint := Label.new()
 
 func _ready() -> void:
 	view.spin = 0
-	view.frame(2.35, 0.55)
+	view.pet_stage()
+	view.frame(2.52, 0.45)
 	view.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	add_child(view)
 	sample.preview = true
 	sample.rotation.y = PI - 0.42
 	sample.scale = Vector3.ONE * 2.6
+	sample.position = Vector3(0.05, 0, -0.045)
 	view.set_model(sample)
 	for title: String in ["Walking buddy", "Shared hats"]:
 		var row := HBoxContainer.new()
@@ -24,6 +26,8 @@ func _ready() -> void:
 		caption.custom_minimum_size.x = 160
 		row.add_child(caption)
 		var menu := cats if title == "Walking buddy" else hats
+		menu.add_theme_font_size_override("font_size", 20)
+		caption.add_theme_font_size_override("font_size", 19)
 		menu.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		menu.custom_minimum_size.y = 42
 		row.add_child(menu)

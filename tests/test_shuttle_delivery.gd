@@ -237,3 +237,25 @@ func test_normal_and_skipped_boarding_end_with_the_same_lock_and_power() -> void
 		_hop._touch_down(_pad, true)
 		assert_eq(ship._cell_power, 0.0)
 	_hop._release_radio()
+
+
+func test_garden_radio_stays_local_and_remembers_what_lumi_heard() -> void:
+	var heard: Array[String] = []
+	var radio := _radio(heard)
+	radio._garden_site = 8
+	radio._garden_call(2)
+	assert_eq(radio.queued(), 0, "leaving cancels the previous town's line")
+	for site: int in [7, 8, 2, 4]:
+		radio._garden_site = site
+		var line := radio.garden_line(site)
+		assert_ne(line, "")
+		assert_false(heard.has(line))
+		radio._garden_call(site)
+		assert_false(GameState.flags.has("wren_garden_%d" % site))
+		radio._process(30.0)
+		assert_has(heard, line)
+		assert_eq(radio.garden_line(site), "")
+	assert_eq(heard.size(), 4)
+	GameState.flags.erase("wren_garden_8")
+	PlanetCfg.current = "ochre"
+	assert_eq(radio.garden_line(8), "")
