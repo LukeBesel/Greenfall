@@ -166,3 +166,34 @@ func test_ore_barge_soil_ridges_face_up_and_meet_the_fill() -> void:
 	assert_lt(bounds.size.y, 0.26)
 	assert_lt(bounds.size.x, 7.6)
 	assert_lt(bounds.size.z, 5.2)
+
+
+func test_rime_snow_and_cracks_stay_in_the_site_frame() -> void:
+	var root := Node3D.new()
+	add_child_autofree(root)
+	root.transform = Transform3D(Basis(Vector3.RIGHT, 1.12), Vector3(80, 20, -200))
+	var site := RimeHubSite.place("hub_camp", root)
+	for angle in [0.0, 1.57]:
+		root.rotate_z(angle)
+		site.force_update_transform()
+		for key in ["frost", "ice", "clear"]:
+			var mat := site._ice_mat(key)
+			assert_true(mat.get_shader_parameter("site_local"))
+			var frame: Transform3D = mat.get_shader_parameter("site_from_world")
+			assert_true((frame * site.global_transform).is_equal_approx(Transform3D.IDENTITY), key)
+
+
+func test_rime_floes_reuse_closed_outward_facing_geometry() -> void:
+	var site := RimeHubSite.new()
+	autofree(site)
+	for i in 6:
+		var mesh := site._floe(i)
+		assert_same(mesh, site._floe(i + 6))
+		var vertices := mesh.get_faces()
+		assert_eq(vertices.size(), 36 * 3)
+		for j in range(0, vertices.size(), 3):
+			var a := vertices[j]
+			var normal := (vertices[j + 2] - a).cross(vertices[j + 1] - a)
+			if normal.dot(a) <= 0.0:
+				fail_test("Inward or empty face in floe %d" % i)
+				return

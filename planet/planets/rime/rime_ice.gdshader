@@ -135,7 +135,7 @@ void fragment() {
 	float g = h21(cell);
 	em += vec3(0.9, 0.95, 1.0) * step(0.997, g) * snow_amt * (1.0 - smoothstep(8.0, 40.0, dist)) * 0.8;
 	vec3 tn = texture(snow_nrm, p * 0.11).rgb * 2.0 - 1.0;
-	float nk = snow_amt * 0.6 * (1.0 - smoothstep(40.0, 200.0, dist));
+	float nk = (site_local ? 0.12 + snow_amt * 0.48 : snow_amt * 0.6) * (1.0 - smoothstep(40.0, 200.0, dist));
 	vec3 ripple = vec3(tn.x, 0.0, -tn.y);
 	if (site_local) {
 		ripple = mat3(MODEL_MATRIX) * ripple;
@@ -150,6 +150,13 @@ void fragment() {
 	float bare = 1.0 - snow_amt;
 	rough = max(rough, (0.3 + 0.14 * graze) * night * bare + 0.12 * graze * bare);
 	float spec = mix(0.7, 0.4, snow_amt) * (1.0 - 0.45 * night * bare);
+	if (site_local) {
+		// Tilted sheets catch a dusting of windblown frost, not a solid
+		// band of saturated blue. Reuse the existing snow grain.
+		float dust = (1.0 - snow_amt) * (0.18 + 0.26 * n3) * (1.0 - crev);
+		alb = mix(alb, snow, dust) * mix(0.56, 0.86, snow_amt);
+		rough = max(rough, 0.33 + 0.17 * n3);
+	}
 	ALBEDO = alb;
 	NORMAL = normalize((VIEW_MATRIX * vec4(wn, 0.0)).xyz);
 	ROUGHNESS = rough;

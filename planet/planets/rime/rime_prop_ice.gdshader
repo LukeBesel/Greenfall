@@ -1,7 +1,7 @@
 shader_type spatial;
 // [planet-rime] Solid glassy ice for props (frozen geysers, spires, arches, pressure-ridge slabs,
 // the ice that grips the derricks). Opaque (no sorting): deep blue facing the camera, milky white
-// at grazing angles and on top, world-space fracture lines and trapped bubbles.
+// at grazing angles and on top, site-space fractures and layers of compacted snow.
 render_mode diffuse_burley, specular_schlick_ggx;
 
 uniform vec3 ice_col : source_color = vec3(0.42, 0.66, 0.84);
@@ -12,6 +12,8 @@ uniform float rough_add = 0.0;     // frosted surfaces (round shapes glint less)
 uniform float glow = 0.0;          // faint inner light (night crevasse blue / restored warmth)
 uniform vec3 glow_col : source_color = vec3(0.3, 0.7, 1.0);
 
+uniform bool site_local = false;
+uniform mat4 site_from_world;
 varying vec3 wpos;
 varying vec3 wnrm;
 
@@ -31,7 +33,11 @@ float vn3(vec3 p) {
 
 void vertex() {
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	wnrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	wnrm = normalize(MODEL_NORMAL_MATRIX * NORMAL);
+	if (site_local) {
+		wpos = (site_from_world * vec4(wpos, 1.0)).xyz;
+		wnrm = normalize(mat3(site_from_world) * wnrm);
+	}
 }
 
 void fragment() {
@@ -39,13 +45,24 @@ void fragment() {
 	float fres = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 2.2);
 	float a = vn3(wpos * 0.35);
 	float b = vn3(wpos * 1.3 + 7.0);
-	float crack = 1.0 - smoothstep(0.0, 0.035, abs(vn3(wpos * 0.6 + 3.0) - 0.5));
-	vec3 col = mix(ice_deep, ice_col, 0.35 + 0.4 * a);
-	col = mix(col, frost, fres * 0.7 + crack * 0.5);
-	float top = smoothstep(0.55, 0.9, n.y + (b - 0.5) * 0.3) * snow_top;
+	// Narrow, interrupted seams. Fade lines too fine to resolve at range.
+	float grain = vn3(wpos * vec3(6.0, 18.0, 6.0));
+	float shear = dot(wpos, vec3(0.53, -0.19, 0.21)) + abs(b - 0.45) * 0.24;
+	float fault = fract(shear + grain * 0.028) - 0.5;
+	float width = max(0.008, fwidth(shear));
+	float crack = (1.0 - smoothstep(0.0, width, abs(fault))) * (0.008 / width) * smoothstep(0.23, 0.62, b);
+	vec3 col = mix(ice_deep, ice_col, 0.21 + 0.46 * a + 0.14 * b);
+	col = mix(col, frost, min(1.0, fres * 0.53 + crack * 0.26));
+	float top = smoothstep(0.49, 0.93, n.y + (b - 0.5) * 0.51) * snow_top;
 	col = mix(col, frost, top);
-	ALBEDO = col * (0.92 + 0.12 * b);
-	ROUGHNESS = mix(0.2 + rough_add + crack * 0.2, 0.6, top);
+	if (site_local) {
+		// Snow scatters light across exposed blue faces. Deep fractures
+		// retain their tint under the wind-polished crust.
+		float grey = dot(col, vec3(0.21, 0.72, 0.07));
+		col = mix(vec3(grey), col, 0.44) * (0.56 + 0.14 * top);
+	}
+	ALBEDO = col * (0.74 + 0.26 * grain + 0.16 * b);
+	ROUGHNESS = mix(0.19 + 0.18 * grain + rough_add + crack * 0.2, 0.78, top);
 	SPECULAR = 0.5;
 	// Fake light scattering through thick ice: a little of the deep colour shines back.
 	EMISSION = ice_deep * 0.05 * (1.0 - fres) + glow_col * glow * (1.0 - fres) * (0.4 + 0.6 * a);

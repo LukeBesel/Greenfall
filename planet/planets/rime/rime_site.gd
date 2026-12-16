@@ -62,10 +62,22 @@ static func place(p_site: String, root: Node3D, p_stage: int = 0, p_restoration:
 	s.name = "RimeSite_" + p_site
 	var hub: Variant = opts.get("hub", {})
 	s.variant = int((hub as Dictionary).get("variant", opts.get("variant", 0))) if hub is Dictionary else int(opts.get("variant", 0))
+	s.set_notify_transform(true)
 	root.add_child(s)
 	s._make(p_site, int(opts.get("seed", hash(p_site) % 100000)), float(opts.get("radius", float(SITES.get(p_site, {}).get("radius", 44.0)))))
 	s.set_state(p_stage, p_restoration)
 	return s
+
+
+# Sites sit on different tangent planes. A moving globe must carry the
+# snow line and the internal fracture pattern with it.
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_TRANSFORM_CHANGED or not is_inside_tree():
+		return
+	var local := global_transform.affine_inverse()
+	for key in ["ice:ice", "ice:frost", "ice:clear"]:
+		if _mats.has(key):
+			_mats[key].set_shader_parameter("site_from_world", local)
 
 
 func _process(_delta: float) -> void:
@@ -238,6 +250,8 @@ func _ice_mat(key: String) -> ShaderMaterial:
 		return _mats["ice:" + key]
 	var s := ShaderMaterial.new()
 	s.shader = PROP_ICE_SHADER
+	s.set_shader_parameter("site_local", true)
+	s.set_shader_parameter("site_from_world", global_transform.affine_inverse() if is_inside_tree() else Transform3D.IDENTITY)
 	if key == "clear":
 		s.set_shader_parameter("snow_top", 0.15)
 	if key == "frost":
@@ -279,6 +293,36 @@ func _pad_dressing() -> void:
 	TideProps.flush(self, a, "always")
 
 
+# Share six split floes across both rubble and pressure ridges. Their own
+# seed avoids changing camp layout, landmarks or the placement of loot.
+func _floe(variant_id: int) -> ArrayMesh:
+	var key := "floe_%d" % (variant_id % 6)
+	if _mats.has(key):
+		return _mats[key]
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 3761 + variant_id % 6
+	var edge := PackedVector3Array()
+	var base := PackedVector3Array()
+	for i in 9:
+		var a := (i + rng.randf_range(-0.25, 0.25)) * TAU / 9.0
+		var r := rng.randf_range(0.36, 0.56)
+		var x := r * cos(a)
+		var z := r * sin(a)
+		edge.append(Vector3(x, 0.38 + x * 0.22 + rng.randf_range(-0.16, 0.1), z))
+		base.append(Vector3(x * 0.9, -0.5, z * 0.9))
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in edge.size():
+		var j := (i + 1) % edge.size()
+		for v: Vector3 in [Vector3.UP * 0.5, edge[i], edge[j], edge[i], base[i], edge[j],
+				edge[j], base[i], base[j], Vector3.DOWN * 0.5, base[j], base[i]]:
+			st.add_vertex(v)
+	st.generate_normals()
+	var mesh := st.commit()
+	_mats[key] = mesh
+	return mesh
+
+
 ## Ice boulders and tilted pressure slabs round the pad (glassy prop ice).
 func _ice_rocks() -> void:
 	var a := TideProps.builder(self, "always")
@@ -291,7 +335,7 @@ func _ice_rocks() -> void:
 		p.y = ground_y(p.x, p.z) - 0.3
 		var s: float = _rng.randf_range(0.8, 2.6)
 		if k % 3 == 0:
-			_ice_add("always", TideProps.kit_mesh(KitMesh.bevel_box(Vector3(s * 2.2, s * 0.5, s * 1.6), 0.12)), Transform3D(Basis.from_euler(Vector3(_rng.randf_range(-35, 35), _rng.randf() * 360.0, _rng.randf_range(-30, 30)) * (PI / 180.0)), p), _ice_mat("clear"))
+			_ice_add("always", _floe(int(k / 3.0)), _lxf(p, Vector3(_rng.randf_range(-35, 35), _rng.randf() * 360.0, _rng.randf_range(-30, 30)), Vector3(s * 2.2, s * 0.5, s * 1.6)), _ice_mat("clear"))
 		else:
 			_ice_add("always", _lumpy(k % 5, 0.4, 1.8), _lxf(p, Vector3(0, _rng.randf() * 360.0, 0), Vector3(s * 1.2, s * 0.7, s)), _ice_mat("frost" if k % 2 == 0 else "ice"))
 	# Pressure ridges: rows of tilted slabs shoved up where the ridge noise peaks.
@@ -308,7 +352,7 @@ func _ice_rocks() -> void:
 		p.y = ground_y(p.x, p.z) - 0.4
 		var sz := Vector3(_rng.randf_range(1.6, 3.4), _rng.randf_range(0.3, 0.6), _rng.randf_range(1.2, 2.4))
 		var yaw: float = rad_to_deg(atan2(_rn.get_noise_2d(p.x * 1.3 + 1.0, p.z) - _rn.get_noise_2d(p.x * 1.3 - 1.0, p.z), _rn.get_noise_2d(p.x * 1.3, p.z + 1.0) - _rn.get_noise_2d(p.x * 1.3, p.z - 1.0)))
-		_ice_add("always", TideProps.kit_mesh(KitMesh.bevel_box(sz, 0.1)), Transform3D(Basis.from_euler(Vector3(_rng.randf_range(25, 60), yaw, _rng.randf_range(-12, 12)) * (PI / 180.0)), p), _ice_mat("clear" if k % 3 == 0 else "ice"))
+		_ice_add("always", _floe(placed), _lxf(p, Vector3(_rng.randf_range(25, 60), yaw, _rng.randf_range(-12, 12)), sz), _ice_mat("clear" if k % 3 == 0 else "ice"))
 	TideProps.flush(self, a, "always")
 
 
