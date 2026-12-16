@@ -123,16 +123,23 @@ func _landing_berth() -> void:
 			TideProps.box(a, o, bs, at - Vector3(x * 0.65, 0, 0), Vector3(1.5, 0.025, 0.2), TideProps.m(self, "orange"))
 			TideProps.box(a, o, bs, at - Vector3(0, 0, z * 0.85), Vector3(0.2, 0.025, 1.5), TideProps.m(self, "orange"))
 	if site_id != "hub_raft":
-		# A broad sloped lip joins the waterline at +Z. Its walkable
-		# surface is the same mesh plane from either direction.
-		var angle := Vector3(11.0, 0, 0)
-		var center := Vector3(0, 0.29, 8.8)
-		var size := Vector3(4.0, 0.2, 4.0)
-		TideProps.solid_box(_groups["always"], o, bs, center, size, angle, PhysLayers.WORLD)
-		TideProps.box(a, o, bs, center, size, TideProps.m(self, "timber2"), angle, 0.03)
-		for x: float in [-1.86, 1.86]:
-			TideProps.box(a, o, bs, center + Vector3(x, 0.105, 0), Vector3(0.2, 0.045, 4.0), TideProps.m(self, "steel"), angle)
+		_berth_ramp(a, o, bs, 4.0)
+		if site_id == "hub_stilts":
+			# The workshop and the Bay approach the ship from starboard.
+			_berth_ramp(a, o, bs * Basis(Vector3.UP, PI * 0.5), 10.0)
 	TideProps.flush(self, a, "always").name = "RocketBerth"
+
+
+func _berth_ramp(a: KitMesh.Builder, o: Vector3, bs: Basis, width: float) -> void:
+	# A broad sloped lip joins the waterline at +Z. Its walkable
+	# surface is the same mesh plane from either direction.
+	var angle := Vector3(11.0, 0, 0)
+	var center := Vector3(0, 0.29, 8.8)
+	var size := Vector3(width, 0.2, 4.0)
+	TideProps.solid_box(_groups["always"], o, bs, center, size, angle, PhysLayers.WORLD)
+	TideProps.box(a, o, bs, center, size, TideProps.m(self, "timber2"), angle, 0.03)
+	for x: float in [0.14 - width * 0.5, width * 0.5 - 0.14]:
+		TideProps.box(a, o, bs, center + Vector3(x, 0.105, 0), Vector3(0.2, 0.045, 4.0), TideProps.m(self, "steel"), angle)
 
 
 ## Re-dress for a stage (0 ruin, 1 restored, 2 future) and a restoration amount.
