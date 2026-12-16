@@ -29,6 +29,10 @@ static func _command(fleet: SphereFleet) -> void:
 		return
 	var initial := crew.zone_for("clean", hub)
 	if DevHooks.get_s("walk-opening-command", "") == "resume":
+		# Crew ticks are suspended during the loader fade. Capture the painted set
+		# immediately above, then allow dispatch to run before testing the live unit.
+		await WalkOpening._wait(func() -> bool: return int(crew.zone_crew("clean", hub).called) == 1, 5.0)
+		print("[resume] tick=", crew._t, " pending=", crew._assign_dirty, " zone=", initial, " counts=", cmd.count_now(), " cleaners=", cleaners.size(), " dispatch=", crew.zone_crew("clean", hub))
 		WalkOpening._check(initial.size() == 1 and cmd.count_now() == [1, cleaners.size()]
 			and int(crew.zone_crew("clean", hub).called) == 1, "one cleaner and the painted cell survived Continue")
 		await WalkOpening._tap_ui("ui_right")
