@@ -183,7 +183,7 @@ func test_reef_pilot_can_leave_the_pad_and_walk_to_the_depot() -> void:
 
 func test_rocket_berths_support_the_gear_and_the_way_out() -> void:
 	var x := 240.0
-	for id: String in ["hub_raft", "wreck", "buoy_field"]:
+	for id: String in ["hub_raft", "hub_stilts", "wreck", "buoy_field"]:
 		var root := Node3D.new()
 		add_child_autofree(root)
 		root.position = Vector3(x, 30.0, -200.0)

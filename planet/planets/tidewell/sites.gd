@@ -91,8 +91,9 @@ func _make(p_site: String, seed_v: int, water_r: float) -> void:
 
 # Coordinates in each mooring's own heading. Keep the landing gear level,
 # away from buildings, the tilted hoppers and the furthest wandering buoy.
-# The raft has an opening on its north edge. The other two use a slipway.
+# The raft has an opening on its north edge. The others use a slipway.
 const BERTHS := {
+	"hub_stilts": [Vector3(0, 0, -16.5), 0.0],
 	"hub_raft": [Vector3(1.5, 0, -14), 0.3],
 	"wreck": [Vector3(16.5, 0, -4.0), 0.7],
 	"buoy_field": [Vector3(5.5, 0, -27.5), 0.0],

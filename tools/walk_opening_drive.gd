@@ -20,6 +20,9 @@ extends RefCounted
 ## ochre-wake or ochre-crew with --walk-yard-order=5 (order in the plan).
 ## Then use ochre-exit on the first playthrough to earn the departure threshold.
 ## Use ochre-tidewell on its saved checkpoint for the first trip to Tidewell.
+## Continue with tidewell-pad for the radio, Salt deliveries and Bot Bay prompt.
+## Use tidewell-dredger on that save to build and release the first Dredger.
+## Then tidewell-fly with --walk-yard-order=2 checks North Quay.
 ## --walk-opening-drive=return follows an earned return to the first optional yard.
 ## --walk-opening-drive=yard resumes at that pad and checks the crew and repairs.
 ## --walk-opening-drive=next flies to, staffs and wakes the next suggested yard.
@@ -234,6 +237,20 @@ static func run() -> void:
 	_started = Towns._now()
 	_wall_ms = Time.get_ticks_msec()
 	var mode := DevHooks.get_s("walk-opening-drive", "")
+	if mode == "tidewell-fly":
+		await WalkOpening._wait(func() -> bool: return WalkOpening._input_on() and WalkOpening._ob.revealed, 45.0)
+		var order := int(DevHooks.get_f("walk-yard-order", 2))
+		WalkOpening._check(Homeward.current_planet() == 2 and WalkOpening._ob.current().get("id") == "hub_fly_%d" % order,
+			"Continue names the requested Tidewell flight")
+		if WalkOpening._fails.is_empty():
+			await _yard_flight(order)
+		return
+	if mode == "tidewell-dredger":
+		await _tidewell_dredger()
+		return
+	if mode == "tidewell-pad":
+		await _tidewell_pad()
+		return
 	if mode == "shuttle":
 		await _shuttle()
 		return
@@ -910,10 +927,10 @@ static func _save(label: String) -> void:
 	if WalkOpening._fails.is_empty():
 		# A runner can copy the isolated save directory at this line. No game
 		# scripts change the play clock, wallet, map or crew for checkpoints.
-		print("%s checkpoint %s | %.1f game min total | +%.1f game min | %.1f elapsed min | %d/%d | %d cubes, %d Parts" % [
+		print("%s checkpoint %s | %.1f game min total | +%.1f game min | %.1f elapsed min | %d/%d | %d %s, %d Parts" % [
 			TAG, label, Towns._now() / 60.0, (Towns._now() - _started) / 60.0,
 			(Time.get_ticks_msec() - _wall_ms) / 60000.0, live.x, live.y,
-			WalkOpening._wallet("cubes"), WalkOpening._wallet("parts")])
+			WalkOpening._wallet("cubes"), Currencies.local_unit(), WalkOpening._wallet("parts")])
 
 
 static func _earn(fleet: SphereFleet, watch: ReserveWatch) -> void:
@@ -1458,7 +1475,7 @@ static func _ochre_load() -> void:
 			return
 		match mode:
 			"ochre-fly":
-				await _ochre_flight(order)
+				await _yard_flight(order)
 			"ochre-clean":
 				await _clean_yard(order)
 			"ochre-wake":
@@ -1474,7 +1491,7 @@ static func _ochre_load() -> void:
 			await _clean_yard(5)
 			return
 		"mirrors":
-			await _ochre_flight(5)
+			await _yard_flight(5)
 			return
 		"wind":
 			await _restart_yard(4)
@@ -1487,10 +1504,10 @@ static func _ochre_load() -> void:
 			await _clean_yard(4)
 			return
 		"cut":
-			await _ochre_flight(4)
+			await _yard_flight(4)
 			return
 		"spring", "wheel":
-			await _ochre_flight(3 if mode == "spring" else 2)
+			await _yard_flight(3 if mode == "spring" else 2)
 			return
 		"restart", "dome":
 			await _restart_yard(3 if mode == "dome" else 2)
@@ -1516,7 +1533,62 @@ static func _ochre_load() -> void:
 	_save("ochre_load")
 
 
-static func _depot() -> void:
+static func _tidewell_dredger() -> void:
+	var ob := WalkOpening._ob
+	await WalkOpening._wait(func() -> bool: return WalkOpening._input_on() and ob.revealed, 45.0)
+	WalkOpening._check(Homeward.current_planet() == 2 and ob.current().get("id") == "tw_dredger",
+		"Continue remembers the Dredger job")
+	if not WalkOpening._fails.is_empty():
+		return
+	if not BotBay.built():
+		await WalkOpening._open_bench()
+		WalkOpening._check(WalkOpening._sel(WalkOpening._ld()) == "bot_bay", "the workbench selects the Bay")
+		if not WalkOpening._fails.is_empty():
+			return
+		await WalkOpening._click_tag("bot_bay")
+		await WalkOpening._close_bench()
+		await WalkOpening._secs(1.0)
+	var fleet := WalkOpening._w.get("fleet") as SphereFleet
+	WalkOpening._check(BotBay.built() and fleet.can_build("dredger"), "the crew has space and funds for a Dredger")
+	if not WalkOpening._fails.is_empty():
+		return
+	if not await load("res://tools/walk_opening_crew.gd")._buy_at_bay(fleet, "dredger"):
+		return
+	await WalkOpening._wait(func() -> bool: return ob.current().get("id") == "hub_fly_2", 15.0)
+	var town := WalkOpening._so.sites.site_name(ob.plan_site(2))
+	WalkOpening._check(ob.current().get("id") == "hub_fly_2" and ob.flight_destination(ob.current()) == town,
+		"the released Dredger opens the flight to " + town)
+	_save("tidewell_dredger")
+
+
+static func _tidewell_pad() -> void:
+	var ob := WalkOpening._ob
+	await WalkOpening._wait(func() -> bool: return WalkOpening._input_on() and ob.revealed, 45.0)
+	WalkOpening._check(Homeward.current_planet() == 2 and ob.current().get("id") == "tw_pad",
+		"Continue opens on Tidewell with the pad cleanup")
+	if not WalkOpening._fails.is_empty():
+		return
+	await _depot("tw_pad")
+	if not WalkOpening._fails.is_empty():
+		return
+	var sold := int(GameState.stats.get("cubes_cashed", 0))
+	var balance := GameState.get_currency("cubes").to_float()
+	if sold < 3:
+		WalkOpening._check(ob.current().get("id") == "tw_salt", "the harbour explains Salt")
+	for i in range(sold, 3):
+		if int(GameState.stats.get("cubes_cashed", 0)) >= 3 or not WalkOpening._fails.is_empty():
+			break
+		await WalkOpening._make_and_sell_bale()
+	await WalkOpening._wait(func() -> bool: return ob.current().get("id") == "tw_dredger", 15.0)
+	WalkOpening._check(int(GameState.stats.get("cubes_cashed", 0)) >= 3 and ob.current().get("id") == "tw_dredger",
+		"three deliveries lead to the Dredger")
+	if sold < 3:
+		WalkOpening._check(GameState.get_currency("cubes").to_float() > balance, "the scale paid Salt")
+	print("%s Tidewell | %s | %s" % [TAG, WalkOpening._card(), WalkOpening._card(true)])
+	_save("tidewell_salt")
+
+
+static func _depot(step_id := "ochre_depot") -> void:
 	var field := WalkOpening._w.get("field") as SphereField
 	var pilot := WalkOpening._p
 	var goal := WalkOpening._ob
@@ -1546,13 +1618,14 @@ static func _depot() -> void:
 			continue
 		await WalkOpening._scoop_piece(field, piece)
 	await WalkOpening._secs(4.0)
-	WalkOpening._check(last >= 3 and goal.current().get("id", "") != "ochre_depot" and WalkOpening._card() != "",
+	WalkOpening._check(last >= 3 and goal.current().get("id", "") != step_id and WalkOpening._card() != "",
 		"the depot opens a new goal after three clears")
 	print("%s after depot | %s | %s" % [TAG, WalkOpening._card(), WalkOpening._card(true)])
-	_save("depot")
+	if step_id == "ochre_depot":
+		_save("depot")
 
 
-static func _ochre_flight(order: int) -> void:
+static func _yard_flight(order: int) -> void:
 	var ob := WalkOpening._ob
 	var target := ob.plan_site(order)
 	var sites := WalkOpening._so.sites
@@ -1580,6 +1653,9 @@ static func _ochre_flight(order: int) -> void:
 	await WalkOpening._wait(func() -> bool: return yard.depot(target) != null, 180.0)
 	WalkOpening._check(yard.depot(target) != null, "the arrival scale is ready after %.1f game seconds" % (Towns._now() - landed))
 	print("%s %s | %s | %s" % [TAG, town, WalkOpening._card(), WalkOpening._card(true)])
+	if sites.sm.planet_id == "tidewell":
+		_save("tidewell_%d_arrival" % order)
+		return
 	_save({2: "wheel", 3: "spring", 4: "cut", 5: "mirrors"}.get(order, "ochre_%d_arrival" % order))
 	if WalkOpening._fails.is_empty() and DevHooks.has("walk-wheel-clean"):
 		await _clean_yard(order)
