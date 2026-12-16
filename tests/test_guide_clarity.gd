@@ -54,13 +54,14 @@ class World extends Node:
 ## A flat field of three hexes in a row, 20 m apart, with one piece each.
 class Field extends HexField:
 	var centers: Array[Vector3] = []
+	var near_limit := 2147483647
 	func hex_count() -> int:
 		return centers.size()
 	func hex_center(id: int) -> Vector3:
 		return centers[id]
 	func hexes_near(_pos: Vector3, _ring: int = 1) -> Array[int]:
 		var out: Array[int] = []
-		for i: int in centers.size():
+		for i: int in mini(centers.size(), near_limit):
 			out.append(i)
 		return out
 	func pieces_within(pos: Vector3, r: float) -> PackedInt32Array:
@@ -2310,3 +2311,27 @@ func test_dig_gauge_tracks_the_find_and_clears_after_one_payment() -> void:
 	assert_false(det.identified)
 	assert_eq(det.strength, 0.0)
 	assert_signal_emitted_with_parameters(det, "readout_changed", ["", Color.WHITE, 0.0])
+
+
+func test_yard_beam_recovers_when_a_robot_clears_the_last_nearby_target() -> void:
+	var w := _world()
+	var lumi := Lumi.new()
+	w.add_child(lumi)
+	w.patch = lumi
+	var f := _field([Pace.SIZE_SMALL, Pace.SIZE_SMALL, Pace.SIZE_SMALL, Pace.SIZE_SMALL])
+	w.field = f
+	f.near_limit = 2
+	var ob := _objectives(w, [])
+	ob._yard_cells = {1: true, 2: true, 3: true}
+	assert_eq(ob.trash_beam(), f.hex_center(1))
+	ob.target_hex = 1
+	assert_eq(ob.hex_beam(), f.hex_center(1))
+	f.hex_clean[1] = 1
+	assert_null(ob.hex_beam(), "stale outline cannot win over the fallback")
+	# No simulated wait. A crew can finish while the old beam is cached.
+	assert_eq(ob.trash_beam(), f.hex_center(2))
+	f.locked[2] = true
+	assert_eq(ob.trash_beam(), f.hex_center(3))
+	f.hex_clean[3] = 1
+	assert_null(ob.trash_beam(), "unrelated work outside the repair stays unmarked")
+	assert_eq(Objectives.nearest_trash_hex(f, Vector3.ZERO, 14), 0)

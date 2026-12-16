@@ -2267,13 +2267,17 @@ func _far_hex(p: Patch, f: HexField) -> int:
 	return _far_h
 
 
+func _beam_cell_active(f: HexField, h: int) -> bool:
+	return h >= 0 and h < f.hex_count() and not f.is_clean(h) and not f.locked.has(h)
+
+
 ## [v9d] The outlined hex's centre when it needs the beam too (far, or not on screen), else null.
 func hex_beam() -> Variant:
 	var p: Patch = world.get("patch") as Patch if world else null
 	var f: HexField = world.get("field") as HexField if world else null
 	if p == null or f == null:
 		return null
-	if target_hex < 0 or target_hex >= f.hex_count():  # nothing near to outline: beam to the nearest hex Lumi can finish
+	if not _beam_cell_active(f, target_hex):  # nothing near to outline: beam to the nearest hex Lumi can finish
 		var fh: int = _far_hex(p, f)
 		return f.hex_center(fh) if fh >= 0 else null
 	var c: Vector3 = f.hex_center(target_hex)
@@ -2293,34 +2297,46 @@ var _trash_t: int = -100000
 ## with Lumi's Lift (heavy junk in every one), yet their small pieces are what he should go and
 ## pick up. When no piece he can lift lies within EMPTY_R (the card says "Nothing to pick up here.
 ## Walk to more trash."), the beam stands on the nearest hex that holds one. Null while trash is
-## in reach (picking up here needs no beam) or when there is none out to HEX_FAR_RINGS.
+## in reach or when no eligible block remains nearby or in the active repair area.
 func trash_beam() -> Variant:
 	var p: Patch = _patch()
 	var f: HexField = world.get("field") as HexField if world else null
 	if p == null or f == null:
 		return null
 	var survey := _survey if not _funding else null
-	if ((not survey and _yard_cells.is_empty()) or target_hex >= 0) and Pace.liftable_near(f, p.global_position, EMPTY_R):
+	if ((not survey and _yard_cells.is_empty()) or _beam_cell_active(f, target_hex)) and Pace.liftable_near(f, p.global_position, EMPTY_R):
 		_trash_h = -1
 		_trash_t = -100000
 		return null
 	var now: int = Time.get_ticks_msec()
 	if now - _trash_t < 2000:
-		return f.hex_center(_trash_h) if _trash_h >= 0 else null
+		if _trash_h < 0:
+			return null
+		# A bot can finish the indicated block between scans.
+		if _beam_cell_active(f, _trash_h):
+			return f.hex_center(_trash_h)
 	_trash_t = now
 	_trash_h = nearest_trash_hex(f, p.global_position, HEX_FAR_RINGS, survey, _yard_cells)
+	if _trash_h < 0 and not _yard_cells.is_empty():
+		# The repair area extends beyond the nearby search. Guide to the
+		# remaining work without streaming distant pieces just for a beam.
+		_trash_h = _trash_in(f, p.global_position, _yard_cells.keys(), survey, _yard_cells, false)
 	return f.hex_center(_trash_h) if _trash_h >= 0 else null
 
 
 ## The nearest dirty land hex within `rings` of `at` that holds a piece Lumi can lift now (-1: none).
 static func nearest_trash_hex(f: HexField, at: Vector3, rings: int, survey: SiteManager = null, yard_cells: Dictionary = {}) -> int:
+	return _trash_in(f, at, f.hexes_near(at, rings), survey, yard_cells, true)
+
+
+static func _trash_in(f: HexField, at: Vector3, candidates: Array, survey: SiteManager, yard_cells: Dictionary, stream: bool) -> int:
 	var best: int = -1
 	var bd: float = INF
 	var lay: int = -1  # the nearest dirty hex whose pieces aren't laid yet (far ground on the globe)
 	var lay_d: float = INF
 	var mz: Variant = f.get("materialized")
 	var all_regions := survey.all_regions_count() if survey else false
-	for hid: int in f.hexes_near(at, rings):
+	for hid: int in candidates:
 		if not yard_cells.is_empty() and not yard_cells.has(hid):
 			continue
 		if survey and not survey.counts_for_pct(hid, all_regions):
@@ -2340,7 +2356,7 @@ static func nearest_trash_hex(f: HexField, at: Vector3, rings: int, survey: Site
 				bd = dd
 				best = hid
 				break
-	if lay >= 0 and lay_d < bd and f.has_method("materialize_step"):
+	if stream and lay >= 0 and lay_d < bd and f.has_method("materialize_step"):
 		f.call("materialize_step", lay, 2500)  # nearer but not laid: judged on a later look
 	return best if best >= 0 else lay  # dirty ground not laid yet is still a place with trash
 
