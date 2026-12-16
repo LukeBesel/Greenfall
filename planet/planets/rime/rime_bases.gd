@@ -1071,26 +1071,47 @@ static func _depot(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Ki
 	TideProps.side_wall(a, o, bs, Vector3(0, 0.2, -d * 0.5), Vector3(0, 0, -1), w, h, wall, {"panel": Vector2(0.6, h - 0.2)})
 	for sd: float in [-1.0, 1.0]:
 		TideProps.side_wall(a, o, bs, Vector3(sd * w * 0.5, 0.2, 0), Vector3(sd, 0, 0), d, h, wall, {"panel": Vector2(0.6, h - 0.2)})
-	a.box(M("dark"), Vector3(w - 0.3, h - 0.2, d - 0.3), Transform3D(bs, o + bs * Vector3(0, h * 0.5 + 0.1, -0.2)))
-	# Front: four posts, three bays; bays 0 and 2 have roller doors down, bay 1 open.
+	# A recessed service lane between the two closed bays. Guard rails
+	# on either side of the plough mark the edge of the solid workshop.
 	var bw: float = w / 3.0
-	for k: int in 4:
-		TideProps.box(a, o, bs, Vector3(-w * 0.5 + k * bw, h * 0.5 + 0.2, d * 0.5), Vector3(0.5, h, 0.5), M(P(s, "ledger", "orange")), Vector3.ZERO, 0.06)
-	for k: int in 3:
-		var x: float = -w * 0.5 + (k + 0.5) * bw
-		if k != 1:
-			TideProps.side_wall(a, o, bs, Vector3(x, 0.2, d * 0.5 - 0.15), Vector3(0, 0, 1), bw - 0.5, h - 1.0, M(P(s, "cream", "white")), {"panel": Vector2(bw - 0.5, 0.3)})
-		TideProps.decal(a, o, bs, Vector3(x, h - 0.35, d * 0.5 + 0.27), Vector3(0, 0, 1), 0.7, 0.7, "num_0%d" % (k + 1))
-		TideProps.lamp(a, g, o, bs, Vector3(x, h - 0.2, d * 0.5 + 0.3), Vector3(0, 0, 1), M("steel"), M("lamp_warm"))
-	# Shallow pitched roof with snow on it.
+	var steel := M("steel")
+	var oxide := M(P(s, "#a64c28", "#96412d"))
 	for sd: float in [-1.0, 1.0]:
-		TideProps.box(a, o, bs, Vector3(0, h + 0.55, sd * d * 0.26), Vector3(w + 1.0, 0.2, d * 0.56), M(P(s, "red", "navy")), Vector3(sd * 9.0, 0, 0), 0.05)
-	TideProps.add_mesh(a, M("snow"), s._lumpy(2, 0.2, 1.2), Transform3D(bs * Basis.from_scale(Vector3(w * 0.42, 0.16, d * 0.12)), o + bs * Vector3(0, h + 0.62, 0)))
-	TideProps.pipe(a, o, bs, Vector3(-w * 0.3, h + 0.6, -d * 0.3), Vector3(-w * 0.3, h + 2.4, -d * 0.3), 0.18, M("steel"), 8)
+		TideProps.box(a, o, bs, Vector3(sd * bw, 3.1, -0.1), Vector3(bw, 5.8, d - 0.5), M("dark"))
+		for z: float in [-3.8, -0.8, 2.2]:
+			TideProps.box(a, o, bs, Vector3(sd * 3.36, 3.1, z), Vector3(0.25, 5.8, 0.2), steel)
+			TideProps.box(g, o, bs, Vector3(sd * 3.2, 3.2, z), Vector3(0.07, 1.25, 0.1), M("lamp_warm"))
+		for x: float in [1.9, 3.1]:
+			TideProps.pipe(a, o, bs, Vector3(sd * x, 0.2, 4.35), Vector3(sd * x, 1.23, 4.35), 0.065, steel, 8)
+		for y: float in [0.65, 1.22]:
+			TideProps.pipe(a, o, bs, Vector3(sd * 1.9, y, 4.35), Vector3(sd * 3.1, y, 4.35), 0.055, M("orange"), 8)
+	_light(g, o + bs * Vector3(0, 3.25, 3.4), 5.0, 1.35)
+	for k: int in 4:
+		var post_x := -w * 0.5 + k * bw
+		TideProps.box(a, o, bs, Vector3(post_x, 3.2, 4.5), Vector3(0.5, h, 0.5), oxide, Vector3.ZERO, 0.06)
+		TideProps.box(a, o, bs, Vector3(post_x, 0.64, 4.5), Vector3(0.57, 0.88, 0.57), steel, Vector3.ZERO, 0.03)
+	for k: int in 3:
+		var x: float = (k - 1) * bw
+		var sill := 3.6 if k == 1 else 0.2
+		TideProps.side_wall(a, o, bs, Vector3(x, sill, 4.35), Vector3.BACK, bw - 0.5, 5.2 - sill, M("#88969a"), {"panel": Vector2(bw - 0.5, 0.3)})
+		TideProps.box(a, o, bs, Vector3(x, sill, 4.35), Vector3(bw - 0.5, 0.13, 0.24), steel)
+		TideProps.box(a, o, bs, Vector3(x, 5.7, 4.5), Vector3(bw - 0.5, 1.0, 0.5), M("#38444c"))
+		TideProps.decal(a, o, bs, Vector3(x, 5.65, 4.77), Vector3.BACK, 0.7, 0.7, "num_0%d" % (k + 1))
+		TideProps.lamp(a, g, o, bs, Vector3(x - 2.65, 5.65, 4.75), Vector3.BACK, steel, M("lamp_warm"))
+	TideProps.box(a, o, bs, Vector3(0, 6.14, 0), Vector3(w, 0.16, d), steel)
+	for sd: float in [-1.0, 1.0]:
+		var pitch := Vector3(sd * 9.0, 0, 0)
+		TideProps.box(a, o, bs, Vector3(0, 6.55, sd * 2.34), Vector3(w + 1.0, 0.2, 5.04), oxide, pitch, 0.05)
+		TideProps.box(a, o, bs, Vector3(0, 6.75, sd * 2.27), Vector3(w + 0.88, 0.24, 4.82), M("snow"), pitch, 0.1)
+	TideProps.pipe(a, o, bs, Vector3(-6.3, 6.2, -2.7), Vector3(-6.3, 8.4, -2.7), 0.18, steel, 12)
+	TideProps.pipe(a, o, bs, Vector3(-6.3, 8.38, -2.7), Vector3(-6.3, 8.5, -2.7), 0.32, steel, 12)
 	TideProps.solid_box(s._groups["always"], o, bs, Vector3(0, h * 0.5, -0.3), Vector3(w, h + 0.4, d - 0.6))
 	foot(s, o, 11.0)
 	# The open bay's snowcat (half in) and two parked out front / to the side.
-	s._snowcat(a, g, o + bs * Vector3(0, 0, 2.6), Y(s, 0.0), P(s, "orange", "red"))
+	var parked := o + bs * Vector3(0, 0, 2.6)
+	# _snowcat adds local terrain height. Seat the tracks on the level slab.
+	parked.y += 0.2 - s.ground_y(parked.x, parked.z)
+	s._snowcat(a, g, parked, Y(s, 0.0), P(s, "orange", "red"))
 	s._snowcat(a, g, L(s, 16.5, 4.5), Y(s, 2.7), P(s, "ledger", "teal"))
 	foot(s, L(s, 16.5, 4.5), 2.6)
 	s._snowcat(a, g, L(s, -14.5, 14.0), Y(s, -0.6), P(s, "red", "ledger"))
