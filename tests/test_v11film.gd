@@ -212,6 +212,7 @@ func test_the_vault_is_a_room_with_plants() -> void:
 	assert_not_null(root.get_node_or_null("Floor"))
 	assert_not_null(st.vault_planet, "the planet outside the glass")
 	assert_gt(st._vault_plants.size(), 20, "planting beds of real plants")
+	assert_almost_eq(st.tray.position.y, Homecoming.TABLE_TOP, 0.0001, "tray sits on planter lid")
 	assert_not_null(st.tray.get_meta("leaf", null), "the seedlings can glow when Lumi hums")
 	st.vault_breach = 1.0
 	st.vault_wind = 1.0

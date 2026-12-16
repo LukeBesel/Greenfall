@@ -407,7 +407,7 @@ func _build_vault() -> void:
 	var lip := _mesh(root, ProcMesh.torus(0.5, 0.535, 32, 6), dark, Vector3(0, 0.79, 0))  # [g9film] graphite, not a second orange
 	lip.scale = Vector3(1, 0.5, 1)
 	tray = build_tray()
-	tray.position = Vector3(0, 0.84, 0)
+	tray.position = Vector3(0, 0.81, 0)
 	root.add_child(tray)
 	var arm := StandardMaterial3D.new()
 	arm.albedo_color = Color(0.75, 0.76, 0.77)
@@ -469,7 +469,8 @@ func _build_vault() -> void:
 	# little cool sky are the fill (it was a green lamp, two warm ones and a cool key at once).
 	_grow_light.light_color = Color(1.0, 0.8, 0.56)
 	_grow_light.light_energy = 2.6
-	_grow_light.omni_range = 7.5
+	# Keep the hard contact shadows on the table. The outer wall has its own fill.
+	_grow_light.omni_range = 3.5
 	_grow_light.shadow_enabled = true
 	_grow_light.position = Vector3(0, 1.75, 0)
 	root.add_child(_grow_light)
@@ -478,8 +479,8 @@ func _build_vault() -> void:
 		_mesh(root, ProcMesh.cyl(0.03, 0.045, 1.5, 8), arm, at + Vector3(0, 0.75, 0))
 		var lm: StandardMaterial3D = Mats.lamp(Color(1.0, 0.82, 0.55), 1.3)
 		_vault_lamp_mats.append(lm)
-		_mesh(root, ProcMesh.sphere(0.13, 12, 8), lm, at + Vector3(0, 1.58, 0))
-		_mesh(root, ProcMesh.cyl(0.2, 0.16, 0.04, 12), white, at + Vector3(0, 1.72, 0))
+		_mesh(root, ProcMesh.cyl(0.057, 0.057, 0.09, 16), lm, at + Vector3(0, 1.535, 0))
+		_mesh(root, ProcMesh.cyl(0.075, 0.142, 0.065, 20), dark, at + Vector3(0, 1.61, 0))
 		var o := OmniLight3D.new()
 		o.light_color = Color(1.0, 0.8, 0.52)
 		o.light_energy = 0.6
@@ -489,17 +490,17 @@ func _build_vault() -> void:
 		_vault_lamps.append(o)
 		_vault_lights.append(o)
 	var planet_fill := OmniLight3D.new()
-	planet_fill.light_color = Color(0.95, 0.72, 0.5)
+	planet_fill.light_color = Color(0.68, 0.78, 0.94)
 	planet_fill.light_energy = 1.25
 	planet_fill.omni_range = 10.0
 	planet_fill.position = Vector3(0.5, 2.2, -4.4)
 	root.add_child(planet_fill)
 	var key := OmniLight3D.new()
-	key.light_color = Color(0.56, 0.63, 0.72)
+	key.light_color = Color(0.32, 0.82, 1.0)
 	key.light_energy = 0.4
 	key.omni_range = 9.0
 	key.shadow_enabled = false
-	key.position = Vector3(-1.8, 3.4, 1.6)
+	key.position = Vector3(-1.4, 1.9, -1.35)
 	root.add_child(key)
 	_vault_lamps.append(key)
 	alarm_light = SpotLight3D.new()
@@ -523,7 +524,7 @@ func _build_beds(root: Node3D, soil: StandardMaterial3D, _white: Material) -> vo
 	var meshes: Array = []
 	for k: Array in kinds:
 		if AssetLib.has_model(str(k[0])):
-			meshes.append([AssetLib.model_mesh_lite(str(k[0]), int(k[2])), float(k[1]), AssetLib.model_aabb(str(k[0]))])
+			meshes.append([AssetLib.model_mesh_lite(str(k[0]), int(k[2])), float(k[1])])
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 41
 	# [g8film] Real planters: each bed is a raised graphite trough in nine straight lengths with
@@ -532,30 +533,31 @@ func _build_beds(root: Node3D, soil: StandardMaterial3D, _white: Material) -> vo
 	trough.albedo_color = Color(0.17, 0.18, 0.19)
 	trough.roughness = 0.5
 	trough.metallic = 0.5
+	var trough_mesh := ProcMesh.rounded_box(Vector3(2.5, 0.34, 1.03), 0.045, 2)
+	var bed_mesh := ProcMesh.rounded_box(Vector3(2.33, 0.06, 0.91), 0.025, 2)
 	for side: float in [-1.0, 1.0]:
 		for i: int in 9:
 			var a: float = lerpf(-1.05, 1.05, i / 8.0)
 			var c := Vector3(side * cos(a) * 3.45, 0.0, sin(a) * 3.45)
-			var box := _mesh(root, ProcMesh.box(Vector3(2.5, 0.34, 1.05)), trough, c + Vector3(0, 0.17, 0))
-			box.rotation.y = -a * side + PI * 0.5
-			var mound := _mesh(root, ProcMesh.sphere(1.0, 12, 6), soil, c + Vector3(0, 0.3, 0))
-			mound.scale = Vector3(1.2, 0.1, 1.15)
+			var box := _mesh(root, trough_mesh, trough, c + Vector3(0, 0.17, 0))
+			box.rotation.y = -a * side
+			var mound := _mesh(root, bed_mesh, soil, c + Vector3(0, 0.334, 0))
 			mound.rotation.y = box.rotation.y
 			mound.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if meshes.is_empty():
 			continue
-		for i: int in 17:
-			var a: float = lerpf(-1.08, 1.08, (i + rng.randf_range(-0.3, 0.3)) / 16.0)
+		for i: int in 28:
+			var a: float = lerpf(-1.04, 1.04, (i + rng.randf_range(-0.25, 0.25)) / 27.0)
 			var r: float = rng.randf_range(2.75, 4.2)
 			var m: Array = meshes[rng.randi() % meshes.size()]
-			var aabb: AABB = m[2]
-			var want: float = rng.randf_range(0.5, 1.0) * float(m[1]) * (0.75 + 0.5 * (r - 2.5) / 2.0)
+			var aabb: AABB = (m[0] as Mesh).get_aabb()
+			var want: float = rng.randf_range(0.74, 1.12) * float(m[1]) * (0.75 + 0.5 * (r - 2.5) / 2.0)
 			# Sized by its height, but never wider than a bed plant should be (a flat grass patch
 			# scaled by its height alone grew four metres across, into the close shots at the table).
-			var sc: float = minf(want / maxf(0.2, aabb.size.y), 1.3 / maxf(0.2, maxf(aabb.size.x, aabb.size.z)))
+			var sc: float = minf(want / maxf(0.2, aabb.size.y), 1.46 / maxf(0.2, maxf(aabb.size.x, aabb.size.z)))
 			var plant := MeshInstance3D.new()
 			plant.mesh = m[0]
-			plant.position = Vector3(side * cos(a) * r, 0.36, sin(a) * r)
+			plant.position = Vector3(side * cos(a) * r, 0.36 - aabb.position.y * sc, sin(a) * r)
 			plant.rotation.y = rng.randf() * TAU
 			plant.scale = Vector3.ONE * sc
 			plant.set_meta("rest", plant.basis)
@@ -723,12 +725,12 @@ func _update_vault(_delta: float) -> void:
 	if _alarm > 0.05:
 		fl = pw * (0.55 + (0.45 if fmod(_t * 7.0 + sin(_t * 31.0), 1.0) > 0.35 else 0.0))
 	for i: int in _vault_lamps.size():
-		_vault_lamps[i].light_energy = [0.7, 0.6, 0.6, 0.4][mini(i, 3)] * fl
+		_vault_lamps[i].light_energy = [0.7, 0.6, 0.6, 1.6][mini(i, 3)] * fl
 	for m: StandardMaterial3D in _vault_lamp_mats:
 		m.emission_energy_multiplier = 1.3 * fl
 	for m: StandardMaterial3D in _vault_drawers:
 		m.emission_energy_multiplier = 0.7 * fl
-	_grow_light.light_energy = 2.6 * lerpf(0.45, 1.0, pw)
+	_grow_light.light_energy = 1.75 * lerpf(0.45, 1.0, pw)
 	var swing: float = 0.02 * sin(_t * 0.8) + w * (0.32 + 0.1 * sin(_t * 6.0))
 	_grow_pendant.basis = Basis(axis, swing)  # its foot goes the way the air goes
 
@@ -762,6 +764,20 @@ static func seed_leaf_mesh() -> ArrayMesh:
 	return st.commit()
 
 
+# Batch repeated nursery fittings so the portable tray also works in the pod.
+static func _tray_set(t: Node3D, mesh: Mesh, mat: Material, points: Array[Vector3]) -> void:
+	var group := MultiMesh.new()
+	group.transform_format = MultiMesh.TRANSFORM_3D
+	group.mesh = mesh
+	group.instance_count = points.size()
+	for i in points.size():
+		group.set_instance_transform(i, Transform3D(Basis.IDENTITY, points[i]))
+	var fittings := MultiMeshInstance3D.new()
+	fittings.multimesh = group
+	fittings.material_override = mat
+	t.add_child(fittings)
+
+
 static func build_tray() -> Node3D:
 	var t := Node3D.new()
 	t.name = "SeedTray"
@@ -786,18 +802,32 @@ static func build_tray() -> Node3D:
 	body.material_override = white
 	body.position = Vector3(0, 0.05, 0)
 	t.add_child(body)
-	var dirt := MeshInstance3D.new()
-	dirt.mesh = ProcMesh.box(Vector3(0.56, 0.02, 0.36))
-	dirt.material_override = soil
-	dirt.position = Vector3(0, 0.1, 0)
-	t.add_child(dirt)
+	var bezel := StandardMaterial3D.new()
+	bezel.albedo_color = Color(0.13, 0.18, 0.21)
+	bezel.metallic = 0.48
+	bezel.roughness = 0.32
+	var light := Mats.lamp(Color(0.09, 0.85, 0.92), 1.55)
+	_tray_set(t, ProcMesh.rounded_box(Vector3(0.624, 0.043, 0.424), 0.018, 3), bezel, [Vector3(0, 0.056, 0)])
+	var sockets: Array[Vector3] = []
+	var plugs: Array[Vector3] = []
+	var leds: Array[Vector3] = []
+	for i in 4:
+		var x := (i - 1.5) * 0.14
+		for j in 3:
+			sockets.append(Vector3(x, 0.103, (j - 1) * 0.12))
+			plugs.append(Vector3(x, 0.105, (j - 1) * 0.12))
+		for side in [-1, 1]:
+			leds.append(Vector3(x, 0.056, side * 0.212))
+	_tray_set(t, ProcMesh.cyl(0.056, 0.058, 0.016, 24), bezel, sockets)
+	_tray_set(t, ProcMesh.cyl(0.046, 0.049, 0.014, 24), soil, plugs)
+	_tray_set(t, ProcMesh.rounded_box(Vector3(0.09, 0.005, 0.002), 0.001, 2), light, leds)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 5
 	var stem_mesh: CylinderMesh = ProcMesh.cyl(0.0024, 0.0034, 1.0, 6)
 	var leaf_mesh: ArrayMesh = seed_leaf_mesh()
 	for i: int in 4:
 		for j: int in 3:
-			var p := Vector3(-0.21 + i * 0.14, 0.11, -0.12 + j * 0.12) + Vector3(rng.randf_range(-0.012, 0.012), 0, rng.randf_range(-0.012, 0.012))
+			var p := Vector3(-0.21 + i * 0.14, 0.112, -0.12 + j * 0.12) + Vector3(rng.randf_range(-0.012, 0.012), 0, rng.randf_range(-0.012, 0.012))
 			var big: bool = (i + j * 2) % 5 == 1
 			var h: float = rng.randf_range(0.07, 0.1) * (1.55 if big else 1.0)
 			var plant := Node3D.new()

@@ -88,8 +88,19 @@ void fragment() {
 	float fw = fwidth(UV.y) * 1.5 + 0.03;
 	col *= 1.0 - 0.38 * (1.0 - smoothstep(fw, fw * 2.0, abs(fr - 0.5 * frame_step))) * (1.0 - far);
 	// The belly: heat-shield graphite fades in below the waterline.
-	float belly = smoothstep(0.05, -0.7, normalize(ln).y);
+	float belly = 1.0 - smoothstep(-0.7, 0.05, normalize(ln).y);
 	col = mix(col, col * vec3(0.34, 0.35, 0.37), belly * belly_dark);
+	// Flush service covers with a narrow lip and recessed cooling slats.
+	// Resolve the slats into the panel colour before they become subpixel.
+	vec2 local = abs(f - vec2(0.5, 0.48));
+	vec2 box = local - vec2(0.32, 0.25);
+	float edge = length(max(box, vec2(0.0))) + min(max(box.x, box.y), 0.0) - 0.045;
+	float aa = max(max(w.x, w.y), 0.01);
+	float cover = (1.0 - smoothstep(-aa, aa, edge)) * step(0.76, h) * (1.0 - far) * gate;
+	float slats = 0.5 + 0.5 * cos(f.y * 52.36) * (1.0 - smoothstep(0.035, 0.095, w.y));
+	float vent = step(0.91, h) * (1.0 - smoothstep(0.18, 0.24, local.x));
+	col *= 1.0 - cover * (0.19 + 0.49 * vent * slats);
+	col *= 1.0 - 0.46 * cover * (1.0 - smoothstep(0.0, aa * 1.7, abs(edge)));
 	float win = 0.0;
 	float lit = 0.0;
 	float wid = 0.0;

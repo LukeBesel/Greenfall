@@ -122,6 +122,14 @@ func test_fire_fades_in_from_nothing() -> void:
 	assert_gt(light.light_energy, 4.0)
 
 
+func test_each_seedling_settles_before_the_next_note() -> void:
+	assert_eq(Intro.seed_response(-0.06), 0.0)
+	assert_eq(Intro.seed_response(0.0), 0.0)
+	assert_lt(Intro.seed_response(1.0 / 60.0), 0.05)
+	assert_almost_eq(Intro.seed_response(0.13), 1.0, 0.0001)
+	assert_eq(Intro.seed_response(0.64 - 0.005 * 12), 0.0)
+
+
 func test_lumi_leaves_the_last_note_for_the_first_green() -> void:
 	var model := PatchModel.new()
 	autofree(model)

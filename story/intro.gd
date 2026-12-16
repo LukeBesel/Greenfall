@@ -1233,6 +1233,7 @@ func _space_base() -> void:
 	st.motes_on = _p("motes", 1.0) > 0.5
 	st.motes_vel = Vector3.ZERO
 	st.env.ambient_light_color = Color(0.32, 0.36, 0.45)
+	st.fill.light_color = Color(0.85, 0.66, 0.5)
 	st.fill.light_energy = 0.3 * _p("fill", 1.0)  # the planet's warm bounce from below
 	st.set_sun(_pv("sun", SpaceStage.SUN_DIR))
 	st.set_fill(_pv("fill_dir", Vector3.ZERO))
@@ -1301,7 +1302,7 @@ func _vault_base(broken: bool) -> void:
 	st.lumi.set_happy(0.2 if broken else 0.5)
 	st.lumi.look_toward(null)
 	st.tray.visible = true
-	st.tray.position = Vector3(0, 0.84, 0)
+	st.tray.position = Vector3(0, 0.81, 0)
 	st.tray.rotation = Vector3.ZERO
 	st.vault_pod.position = Vector3(0, 0, 3.95)
 	st.vault_pod.visible = true
@@ -1351,6 +1352,10 @@ func _run_window(lt: float, _u: float, _delta: float) -> void:
 
 func _in_ark() -> void:
 	_space_base()
+	# A cool grazing reflection reveals the unlit side of the ring and nose.
+	_stage.fill.light_color = Color(0.48, 0.75, 1.0)
+	_stage.fill.light_energy = 0.72
+	_stage.set_fill(Vector3(0.76, 0.32, -0.58))
 
 
 func _run_ark(lt: float, _u: float, _delta: float) -> void:
@@ -1374,26 +1379,31 @@ func _run_tend(lt: float, _u: float, delta: float) -> void:
 	_drift_leaf(lt)
 
 
-## Lumi sways and hums to the seedlings, and they answer: every note, the leaves glow a little
-## brighter and the whole tray shivers.
+# Ease in after each note and settle before the next. The roots stay fixed.
+static func seed_response(seconds: float) -> float:
+	return smoothstep(0.0, 0.13, seconds) * (1.0 - smoothstep(0.13, 0.56, seconds))
+
+
+## Lumi hums and the leaves lift in a short wave across the tray.
 func _hum(t: float, delta: float) -> void:
 	var st: SpaceStage = _stage
 	st.lumi.rotation.z = sin(t * 2.2) * 0.06
 	st.lumi.position.y = 0.15 + sin(t * 1.1) * 0.015
 	var since: float = float(_acc.get("since", 9.0)) + delta
 	if _tick("note", 0.64, delta):
-		since = 0.0
+		since = float(_acc["note"])
 		var note := int(_acc.get("melody", 0))
 		Audio.play("beep", PatchModel.SEED_SONG[note % 3], -15.0, 0.0)
 		_acc["melody"] = note + 1
 	_acc["since"] = since
-	var pulse: float = exp(-since * 3.2)
+	var pulse := seed_response(since)
 	_tray_glow(0.06 + 0.22 * pulse)  # a faint answer to the humming, no more
 	var n: int = 0
 	for c: Node in st.tray.get_children():
 		if c is Node3D and c.get_child_count() > 0 and not (c is MeshInstance3D):
 			n += 1
-			(c as Node3D).scale = Vector3.ONE * (1.0 + 0.09 * pulse * (0.6 + 0.4 * sin(n * 1.7)))
+			var lift := seed_response(since - 0.005 * n) if not Settings.reduced_motion else 0.0
+			(c as Node3D).scale = Vector3(1.0, 1.0 + 0.045 * lift, 1.0)
 
 
 # --- [film-weight] Light in the ark, heavy on Verdance -------------------------------------------
