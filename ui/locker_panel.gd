@@ -234,6 +234,7 @@ func _rebuild_list() -> void:
 			_add_who("target:" + id, CosmeticTargets.display_name(id), true)
 	_add_who("bots", tr("Robots"), not LockerEditors.bot_types(fleet).is_empty())
 	_add_who("rocket", tr("Rocket"), _rocket_open())
+	_add_who("cats", tr("Cats"), true)
 	if not _available(_who):
 		_who = "target:lumi"
 	_style_list()
@@ -351,6 +352,8 @@ func _make_editor(kind: String) -> Control:
 		ed = reg
 		if ed.get_parent():
 			ed.get_parent().remove_child(ed)
+	elif kind == "cats":
+		ed = preload("res://ui/locker_cats.gd").new()
 	elif kind == "bots":  # [ui7] per-type robot designs
 		var be := LockerEditors.BotEditor.new()
 		be.fleet = fleet

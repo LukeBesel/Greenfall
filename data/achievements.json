@@ -1074,6 +1074,17 @@
     {"id": "extras_radio_all", "name": "Full Rotation", "desc": "Unlock every song on the base radio.", "icon": "star", "cond": {"type": "stat", "key": "radio_songs", "target": 14}},
     {"id": "extras_album_4", "name": "Then and Now", "desc": "Collect 4 pictures in the photo album.", "icon": "map", "cond": {"type": "stat", "key": "album_shots", "target": 4}},
     {"id": "extras_retire_1", "name": "Happy Retirement", "desc": "Retire a robot to the nursery garden.", "icon": "bot", "cond": {"type": "stat", "key": "robots_retired", "target": 1}},
-    {"id": "extras_visits_5", "name": "Garden Party", "desc": "Say hi to the nursery caretakers 5 times.", "icon": "flower", "cond": {"type": "stat", "key": "nursery_visits", "target": 5}}
+    {"id": "extras_visits_5", "name": "Garden Party", "desc": "Say hi to the nursery caretakers 5 times.", "icon": "flower", "cond": {"type": "stat", "key": "nursery_visits", "target": 5}},
+    {"id": "trail_cat_friend_1", "name": "Room for Two", "desc": "Choose a cat to walk with Lumi.", "icon": "heart", "cond": {"type": "flag", "target": 1, "key": "cat_friend"}},
+    {"id": "trail_cat_styled_1", "name": "The Cat in the Cap", "desc": "Give your cat a hat from Juno’s collection.", "icon": "star", "cond": {"type": "flag", "target": 1, "key": "cat_styled"}},
+    {"id": "trail_cds_found_3", "name": "Road Trip Mix", "desc": "Find three CDs.", "icon": "wave", "cond": {"type": "stat", "target": 3, "key": "cds_found"}},
+    {"id": "trail_glim_scans_10", "name": "Second Pair of Eyes", "desc": "Scan ten times with Juno.", "icon": "map", "cond": {"type": "stat", "target": 10, "key": "glim_scans"}},
+    {"id": "trail_lumi_levels_10", "name": "Growing Up", "desc": "Help Lumi level up ten times.", "icon": "star", "cond": {"type": "stat", "target": 10, "key": "lumi_levels"}},
+    {"id": "trail_bellford_bridge_1", "name": "Meet Me Halfway", "desc": "Repair the Bellford bridge.", "icon": "map", "cond": {"type": "stat", "target": 1, "key": "bellford_bridge"}},
+    {"id": "trail_hubs_woken_3", "name": "Lights in the Windows", "desc": "Wake three bases.", "icon": "bot", "cond": {"type": "stat", "target": 3, "key": "hubs_woken"}},
+    {"id": "trail_planet_flights_5", "name": "Frequent Flyer", "desc": "Take five flights between planets.", "icon": "rocket", "cond": {"type": "stat", "target": 5, "key": "planet_flights"}},
+    {"id": "trail_hexes_restored_100", "name": "A Hundred Little Gardens", "desc": "Restore 100 hexes.", "icon": "flower", "cond": {"type": "stat", "target": 100, "key": "hexes_restored"}},
+    {"id": "trail_hexes_restored_1000", "name": "A Greener Horizon", "desc": "Restore 1,000 hexes.", "icon": "flower", "cond": {"type": "stat", "target": 1000, "key": "hexes_restored"}},
+    {"id": "trail_cat_walk", "name": "Nine Lives, Four Paws", "desc": "Walk 1 km together with a cat.", "icon": "heart", "cond": {"type": "stat", "target": 1000, "key": "cat_metres"}}
  ]
 }

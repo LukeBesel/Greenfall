@@ -38,6 +38,10 @@ func _draw() -> void:
 		return
 	draw_set_transform(c)
 	match str(get_meta("who")):
+		"cats":
+			draw_circle(Vector2(0, 3), 5, Inst.CREAM)
+			for x in [-6, 0, 6]:
+				draw_circle(Vector2(x, -6 if x == 0 else -3), 2.4, Inst.CREAM)
 		"target:lumi":
 			draw_line(Vector2(5, -6), Vector2(7, -11), Inst.CREAM, 1.6, true)
 			draw_circle(Vector2(7, -11), 2, Inst.RED, true, -1, true)

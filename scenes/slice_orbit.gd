@@ -386,6 +386,9 @@ func _build_patch(fresh: bool) -> void:
 	patch.place_on_sphere(g.terrain.ground(spawn_dir), north)
 	patch.detector.field = g.field
 	w.set("patch", patch)
+	var friend := preload("res://fauna/trail_cat.gd").new()
+	friend.player = patch
+	w.add_child(friend)
 	cam.target = patch
 	w.add_child(cam)
 	cam.reset_frame(north)

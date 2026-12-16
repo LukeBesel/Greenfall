@@ -81,9 +81,17 @@ static func _merge(shared: Dictionary, local: Dictionary, world: String) -> Dict
 	var rev := int(shared.get("locker_revision", 0))
 	var recent := int(local.get("locker_revision", 0)) >= rev
 	var out := {"locker_revision": maxi(rev, int(local.get("locker_revision", 0)))}
-	for flag: String in ["locker_owned", "glim_repaired"]:
+	for flag: String in ["locker_owned", "glim_repaired", "cat_friend", "cat_styled"]:
 		if local.get(flag, false) or shared.get(flag, false):
 			out[flag] = true
+	# A companion travels like a worn outfit. Preserve explicit solo and hat removal.
+	for source: Dictionary in ([shared, local] if recent else [local, shared]):
+		if source.has("trail_cat"):
+			out["trail_cat"] = int(source["trail_cat"])
+		for i in FaunaRig.CAT_COATS.size():
+			var key := "cat_hat_" + str(i)
+			if source.get(key) is String:
+				out[key] = source[key]
 	out["design_best"] = _best(shared, local, "design_best")
 	out["achievements"] = _achievements(shared, local)
 	var uniforms := {}

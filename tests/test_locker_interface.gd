@@ -52,12 +52,12 @@ func _panel(fleet: Fleet = null) -> LockerPanel:
 	return p
 
 
-func test_four_positions_stay_put_and_locked_targets_never_open() -> void:
+func test_five_positions_stay_put_and_locked_targets_never_open() -> void:
 	var p := _panel()
 	var ids: Array[String] = []
 	for btn: Button in p._who_btns:
 		ids.append(str(btn.get_meta("who")))
-	assert_eq(ids, ["target:lumi", "target:glim", "bots", "rocket"])
+	assert_eq(ids, ["target:lumi", "target:glim", "bots", "rocket", "cats"])
 	assert_true(p._who_btns[1].disabled)
 	assert_true(p._who_btns[3].disabled)
 	p.set_editing("rocket")
