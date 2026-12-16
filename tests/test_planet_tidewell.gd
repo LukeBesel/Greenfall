@@ -230,17 +230,23 @@ func test_rocket_berths_support_the_gear_and_the_way_out() -> void:
 				last = y
 		if id != "hub_raft":
 			assert_lt(last - site.global_position.y, SiteReach.STEP_UP_M, id + " can be boarded again")
-		if id in ["hub_stilts", "wreck"]:
+		var sides: Array[float] = []
+		if id in ["hub_stilts", "wreck", "buoy_field"]:
+			sides.append(0.0)
+		if id == "buoy_field":
+			sides.append_array([PI, PI * 0.5])
+		for angle in sides:
+			var ramp := pad * Transform3D(Basis(Vector3.UP, angle), Vector3.ZERO)
 			for lane: float in [-3.0, 0.0, 3.0]:
 				last = pad.origin.y
 				for i in 10:
-					var p: Vector3 = pad * Vector3(6.0 + 0.5 * i, 0, lane)
+					var p: Vector3 = ramp * Vector3(6.0 + 0.5 * i, 0, lane)
 					var q := PhysicsRayQueryParameters3D.create(p + Vector3.UP, p + Vector3.DOWN * 2.0, PhysLayers.WORLD)
 					var hit := space.intersect_ray(q)
-					assert_false(hit.is_empty(), "continuous approach from Bot Bay")
+					assert_false(hit.is_empty(), id + " continuous side approach")
 					if not hit.is_empty():
 						var y := (hit.position as Vector3).y
-						assert_lt(absf(y - last), SiteReach.STEP_UP_M, "no cliff coming from Bot Bay")
+						assert_lt(absf(y - last), SiteReach.STEP_UP_M, id + " no cliff on side approach")
 						last = y
 				assert_lt(last - site.global_position.y, SiteReach.STEP_UP_M, "side ramp reaches water")
 		if id == "hub_raft":

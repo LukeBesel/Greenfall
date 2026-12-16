@@ -49,7 +49,7 @@
      "lines": ["Fifteen percent. The crews can carry it from here. I found something in the dredger logs, Lumi. About Rime."]}
   ],
   "goals": [
-    {"id": "tw_drive_6", "text": "Build the Mk VI drive", "short": "Build the Mk VI drive", "type": "stat", "key": "drive_tier", "target": 6, "reward": {"parts": 300}},
+    {"id": "tw_drive_6", "text": "Build the Mk VI drive for Rime", "short": "Build the Mk VI drive for Rime", "type": "stat", "key": "drive_tier", "target": 6, "reward": {"parts": 300}},
     {"id": "tw_dredger_3", "text": "Run three Dredgers", "short": "Three Dredgers", "type": "robot", "key": "dredger", "target": 3, "reward": {"cubes": 20000}},
     {"id": "tw_pct30", "text": "Clean 30% of Tidewell", "short": "Tidewell to 30%", "type": "planet_pct", "target": 0.30, "reward": {"cubes": 50000, "parts": 300}}
   ]

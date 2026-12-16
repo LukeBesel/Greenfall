@@ -638,9 +638,18 @@ static func beam_text(w: Node) -> String:
 		var fb: Variant = os_.purpose.bench_point()
 		if fb is Vector3:
 			named.append(["field bench", fb])
-	for n: Array in named:
-		if not hex_step and (n[1] as Vector3).distance_to(pos) < 6.0:
-			return str(n[0])
+	# A rocket and bench can share the same six-metre neighbourhood.
+	# Identify the nearest anchor, independent of registration order.
+	if not hex_step:
+		var closest := 6.0
+		var label := ""
+		for n: Array in named:
+			var distance := (n[1] as Vector3).distance_to(pos)
+			if distance < closest:
+				closest = distance
+				label = str(n[0])
+		if label != "":
+			return label
 	if os_ and os_.sm:
 		var best: int = -1
 		var bd: float = INF

@@ -1250,7 +1250,8 @@ static func _fly(destination: int, verify: bool, boarding: Dictionary) -> void:
 	WalkOpening._check(panel.selected == destination, "selected " + planet)
 	if not WalkOpening._fails.is_empty():
 		return
-	if destination == 1 and Homeward.drive() < 5:
+	var required := int(Homeward.planet_def(destination).get("nav", 0))
+	if Homeward.drive() < required:
 		var button := WalkPlanets._find_button(panel, TranslationServer.translate("Build the drive"))
 		WalkOpening._check(button != null and not button.disabled, "Build the drive is available")
 		if not WalkOpening._fails.is_empty():
@@ -1261,9 +1262,9 @@ static func _fly(destination: int, verify: bool, boarding: Dictionary) -> void:
 			WalkOpening._check(button.has_focus(), "the drive purchase has focus")
 			if not WalkOpening._fails.is_empty():
 				return
-		await Towns._pay(cost, "Mk V", WalkOpening._tap.bind("ui_accept") if confirm else WalkOpening._click.bind(button))
-		WalkOpening._check(Homeward.drive() == 5, "the Orbital drive is installed")
-		_save("mk_v")
+		await Towns._pay(cost, "Mk V" if required == 5 else "Mk VI", WalkOpening._tap.bind("ui_accept") if confirm else WalkOpening._click.bind(button))
+		WalkOpening._check(Homeward.drive() == required and Homeward.unlocked(destination), "the installed drive reaches " + planet)
+		_save("mk_v" if required == 5 else "mk_vi")
 	if verify and destination == 1 and not Homeward.has_tech("deep_drill"):
 		var tool_line := " ".join(HomewardDirector.exit_lines("drive_built"))
 		var shown := 0
@@ -1575,6 +1576,18 @@ static func _ochre_load() -> void:
 	_save("ochre_load")
 
 
+## A chart is earned at 15%. Check the actual drive goal and price before
+## letting the keyboard driver attempt a purchase on the destination map.
+static func _drive_goal_ready(dest: int) -> bool:
+	var goal := WalkOpening._ob.current()
+	var tier := int(Homeward.planet_def(dest).get("nav", 0))
+	var offer := Homeward.next_drive()
+	return Homeward.discovered(dest) and Homeward.charted(dest, Homeward.pct_list()) \
+		and Homeward.drive() < tier and int(offer.get("tier", -1)) == tier \
+		and goal.get("key") == "drive_tier" and int(goal.get("target", -1)) == tier \
+		and Homeward.cost_ok(offer.cost)
+
+
 static func _outer_landing(mode: String) -> void:
 	var dest := 3 if mode in ["tidewell-rime", "rime-pad"] else 4
 	var intro := "rime_camp" if dest == 3 else "anvil_gate"
@@ -1583,7 +1596,7 @@ static func _outer_landing(mode: String) -> void:
 	await WalkOpening._wait(func() -> bool: return WalkOpening._input_on() and WalkOpening._ob.revealed, 45.0)
 	if not resume:
 		WalkOpening._check(Homeward.current_planet() == dest - 1 and Homeward.leave_ready(dest - 1)
-			and Homeward.unlocked(dest), "Continue keeps the route open to " + planet)
+			and (Homeward.unlocked(dest) or _drive_goal_ready(dest)), "Continue keeps the route open to " + planet)
 		if not WalkOpening._fails.is_empty():
 			return
 		await _fly(dest, false, {})
@@ -1630,8 +1643,8 @@ static func _survey_exit(source: int) -> void:
 		_save("%s_clean_%02d" % [planet, percent])
 	if stop < final:
 		return
-	await WalkOpening._wait(func() -> bool: return WalkOpening._ob.current().get("_onward") == dest, 45.0)
-	WalkOpening._check(Homeward.leave_ready(source) and Homeward.unlocked(dest), here + " opens " + next_name)
+	await WalkOpening._wait(func() -> bool: return WalkOpening._ob.current().get("_onward") == dest or _drive_goal_ready(dest), 45.0)
+	WalkOpening._check(Homeward.leave_ready(source) and (Homeward.unlocked(dest) or _drive_goal_ready(dest)), here + " charts a reachable route to " + next_name)
 	WalkOpening._check(WalkOpening._card().contains(next_name), "the objective names " + next_name)
 	var marker := WalkOpening._ob.step_target(WalkOpening._ob.current())
 	WalkOpening._check(marker.get("to") == "place" and marker.get("pos") is Vector3, "the rocket has a marker")

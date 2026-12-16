@@ -129,6 +129,11 @@ func _landing_berth() -> void:
 		_berth_ramp(a, bs * Vector3(-8.65, 0, 0), bs * Basis(Vector3.UP, PI), 2.7)
 	else:
 		_berth_ramp(a, o, bs, 11.0 if site_id == "wreck" else 4.0)
+		if site_id == "buoy_field":
+			# The buoy rows leave a narrow lane at +Z. Give returning crews
+			# a full-width approach on the three open sides of the raft.
+			for angle: float in [-PI * 0.5, PI * 0.5, PI]:
+				_berth_ramp(a, o, bs * Basis(Vector3.UP, angle), 13.0)
 		if site_id in ["hub_stilts", "wreck"]:
 			# The workshop and the Bay approach the ship from starboard.
 			_berth_ramp(a, o, bs * Basis(Vector3.UP, PI * 0.5), 10.0)

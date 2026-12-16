@@ -163,6 +163,36 @@ func test_reach_needs_drive_and_chart() -> void:
 	assert_eq(Homeward.reach_blocker(3, 6, pcts), "")
 
 
+func test_tidewell_chart_guides_the_player_to_the_rime_drive() -> void:
+	var pcts := [1.0, 0.15, 0.15, 0.0, 0.0]
+	assert_true(Homeward.charted(3, pcts))
+	assert_ne(Homeward.reach_blocker(3, 5, pcts), "")
+	assert_eq(Homeward.reach_blocker(3, 6, pcts), "")
+	var goal: Dictionary = PlanetSteps.goals([], "tidewell").front()
+	assert_eq(goal.get("key"), "drive_tier")
+	assert_eq(goal.get("target"), Homeward.planet_def(3).get("nav"))
+	for full in [true, false]:
+		assert_true(Objectives.task_title(goal, full).contains(Homeward.planet_name(3)))
+	var reason := Objectives.goal_reason(goal)
+	assert_true(reason.contains("Other planets"))
+	assert_true(reason.contains("Build the drive"))
+	Homeward.state().drive = 5
+	Homeward.state().seen = ["ochre", "tidewell", "rime"]
+	Homeward.make_planet_world(1)
+	Homeward.make_planet_world(2)
+	CradleMode.profile.current = 2
+	var stops: OrbitSites = autofree(OrbitSites.new())
+	var saved := Homeward.hud_override
+	Homeward.hud_override = 0.15
+	GameState.currencies = {"cubes": BigNum.from_float(1200000), "parts": BigNum.from_float(499)}
+	assert_false(stops._prefer_planets(goal), "one Part short keeps local trips first")
+	GameState.currencies["parts"] = BigNum.from_float(500)
+	assert_true(stops._prefer_planets(goal), "the drive is ready on Rime's map page")
+	Homeward.state().drive = 6
+	assert_false(stops._prefer_planets(goal), "a past purchase no longer directs the player")
+	Homeward.hud_override = saved
+
+
 ## [planets] Verdance's way out is 15% of it clean (the HUD %), the Mk V is the buy
 ## after that, the Mk VI is built on Tidewell at its 15%, and the Homeward rocket needs every planet
 ## fully clean (the owner's call) as well as the home meters.

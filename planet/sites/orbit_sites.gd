@@ -310,7 +310,15 @@ func _prefer_planets(card: Dictionary) -> bool:
 		return true
 	# A crew may reach 15% while the player still needs another yard's
 	# Parts. Keep the local selection until the drive can actually be fitted.
-	if Homeward.current_planet() != 0 or card.has("_launch_work") or card.has("_survey_stop"):
+	if card.has("_launch_work") or card.has("_survey_stop"):
+		return false
+	if card.get("key") == "drive_tier":
+		var dest := Homeward.current_planet() + 1
+		var tier := int(card.get("target", -1))
+		return dest < Homeward.planets().size() and Homeward.discovered(dest) \
+			and int(Homeward.planet_def(dest).get("nav", 0)) == tier \
+			and int(Homeward.next_drive().get("tier", 0)) == tier and Homeward.drive_blocker().is_empty()
+	if Homeward.current_planet() != 0:
 		return false
 	match card.get("id", ""):
 		"home_drive_5":

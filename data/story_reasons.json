@@ -3,6 +3,7 @@
   "goal_reasons": {
     "default": "Every clean hex turns green.",
     "by_id": {
+      "tw_drive_6": "At the rocket, choose Other planets, then Rime. Select Build the drive.",
       "home_drive_5": "At the rocket, choose Other planets to fit the Orbital drive.",
       "home_land_1": "Choose Ochre on the system map. Your robots stay at work.",
       "rocket_tier_2": "Fit Mk II Glide at the workbench to supply Signal Heights.",
