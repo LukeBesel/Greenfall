@@ -314,11 +314,12 @@ func test_optional_stack_works_hires_name_the_bay_while_the_beam_stays_on_cleanu
 	fleet.world = yard
 	fleet.crew = autofree(SphereCrew.new())
 	fleet.crew.units.append({"type": "scoopie", "role": "clean", "hub": 100})
+	fleet.crew.units.append({"type": "scoopie", "role": "clean", "hub": 200})
 	_budget(100000.0 - drive.cubes, 1000.0)
 	for stage: String in ["pct_17", "pct_25"]:
 		_assert_hire_tip(ob, stage, "haulbug", tr("A Haul Bug from the Bot Bay can sell your bales too."))
 	fleet.crew.units.append({"type": "haulbug", "role": "haul", "hub": 100})
-	_assert_hire_tip(ob, "pct_17", "scoopie", tr("You can build a second Scoopie at the Bot Bay now."))
+	_assert_hire_tip(ob, "pct_17", "scoopie", tr("Add a Scoopie at the %s Bot Bay.") % "Stack Works")
 	var orders := {BotBay.HOME: {"type": "haulbug", "left": 0.0}}
 	GameState.flags["bay_orders_" + PlanetSteps.planet()] = orders
 	assert_eq(ob._launch_work("pct_17").get("bay"), "build_scoopie", "home order stays at home")

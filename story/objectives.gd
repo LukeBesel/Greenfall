@@ -989,7 +989,7 @@ func _launch_work(id: String) -> Dictionary:
 				"upgrade_cost": {"cubes": fleet.build_cost("haulbug").to_float(), "parts": fleet.build_parts("haulbug").to_float()}}
 		if id == "pct_17" and cleaners == 1 and fleet.can_build("scoopie") \
 				and fleet.build_parts("scoopie").to_float() <= spare:
-			return {"why": tr("You can build a second Scoopie at the Bot Bay now."), "bay": "build_scoopie",
+			return {"why": tr("Add a Scoopie at the %s Bot Bay.") % HubPlan.hub_name("verdance", i), "bay": "build_scoopie",
 				"upgrade_cost": {"cubes": fleet.build_cost("scoopie").to_float(), "parts": fleet.build_parts("scoopie").to_float()}}
 		if id == "pct_21":
 			for model: String in ["scoopie", "haulbug"]:
