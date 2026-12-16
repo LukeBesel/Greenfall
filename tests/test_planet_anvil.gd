@@ -209,3 +209,12 @@ func test_switchyard_rails_end_at_posts_and_leave_the_gate_open() -> void:
 			joins[roundi(v.x)] = true
 	assert_false(crosses_gate)
 	assert_eq(joins, posts, "both ends of each rail meet a post")
+
+
+func test_quarry_benches_face_the_sky_and_support_lumi() -> void:
+	var mesh := AnvilHubs.terraces_mesh([[9.0, 0.0], [15.0, 2.0], [22.0, 2.0], [34.0, 0.0]], deg_to_rad(232.0), 220)
+	var faces := mesh.get_faces()
+	# Check the actual triangle winding used for one-sided site collision.
+	for i in range(0, faces.size(), 3):
+		var normal := (faces[i + 2] - faces[i]).cross(faces[i + 1] - faces[i])
+		assert_gt(normal.y, 0.0, "Upper face %d points down" % i)

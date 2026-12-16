@@ -541,7 +541,8 @@ static func terraces_mesh(profile: Array, arc: float, seed_v: int) -> ArrayMesh:
 		for i: int in np - 1:
 			var a0: int = j * np + i
 			var b0: int = (j + 1) * np + i
-			for idx: int in [a0, b0, a0 + 1, a0 + 1, b0, b0 + 1]:
+			# Godot uses clockwise faces. The top must support a walker and cast shadows.
+			for idx: int in [a0, a0 + 1, b0, a0 + 1, b0 + 1, b0]:
 				st.add_index(idx)
 	st.generate_normals()
 	return st.commit()
