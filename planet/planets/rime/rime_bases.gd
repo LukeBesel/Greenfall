@@ -830,28 +830,54 @@ static func _borehole(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g:
 			var am: float = TAU * (j + 0.5) / 20.0
 			TideProps.box(a, o, bs, Vector3(cos(am), 0, sin(am)) * (rr + 0.1) + Vector3(0, y - 1.0, 0), Vector3(0.3, 2.2, TAU * rr / 20.0 + 0.05), M("concrete" if k < 2 else "dark"), Vector3(0, -rad_to_deg(am), 0), 0.04)
 	# Headframe: two A-frame trusses, a sheave deck with two wheels, ropes down the hole.
+	var wh: Vector3 = G(s, -17.0, -6.0)
+	# Aim the sheave planes at the winder even on mirrored sites.
+	var toward := wh - o
+	bs = Basis(Vector3.UP, atan2(toward.x, toward.z))
 	var ht: float = 17.0
+	var steel := M("steel")
+	var paint := M(P(s, "#a5692f", "#913933"))
 	for sd: float in [-1.0, 1.0]:
-		TideProps.truss(a, o, bs, Vector3(sd * (rr + 1.4), 1.0, -2.6), Vector3(sd * 1.4, ht, 0), 1.3, 1.1, M(P(s, "ledger", "red")), 0.16)
-		TideProps.truss(a, o, bs, Vector3(sd * (rr + 1.4), 1.0, 2.6), Vector3(sd * 1.4, ht, 0), 1.3, 1.1, M(P(s, "ledger", "red")), 0.16)
-	TideProps.box(a, o, bs, Vector3(0, ht + 0.4, 0), Vector3(4.6, 0.8, 2.8), M(P(s, "red", "navy")))
-	for sd: float in [-0.9, 0.9]:
-		var wheel := TorusMesh.new()
-		wheel.inner_radius = 1.4
-		wheel.outer_radius = 1.65
-		wheel.rings = 24
-		wheel.ring_segments = 6
-		TideProps.add_mesh(a, M("steel_plain"), wheel, Transform3D(bs * Basis(Vector3.RIGHT, PI * 0.5), o + bs * Vector3(sd, ht + 1.8, 0)))
-		TideProps.pipe(a, o, bs, Vector3(sd, ht + 1.8, -0.3), Vector3(sd, ht + 1.8, 0.3), 0.24, M("steel"), 10)
-		TideProps.pipe(a, o, bs, Vector3(sd + 1.5 * signf(sd), ht + 1.8, 0), Vector3(sd + 1.5 * signf(sd), -5.0, 0), 0.04, M("dark"), 4)
+		for side: float in [-1.0, 1.0]:
+			var foot := Vector3(sd * 6.1, 1.0, side * 2.6)
+			TideProps.box(a, o, bs, foot, Vector3(1.5, 0.32, 1.35), steel)
+			TideProps.truss(a, o, bs, foot, Vector3(sd * 1.4, ht, 0), 1.3, 1.1, paint, 0.16)
+	TideProps.box(a, o, bs, Vector3(0, ht + 0.4, 0), Vector3(4.6, 0.8, 2.6), M(P(s, "#683932", "navy")))
+	for level: float in [0.06, 0.74]:
+		TideProps.box(a, o, bs, Vector3(0, ht + level, 0), Vector3(4.72, 0.13, 2.72), steel)
+	for side: float in [-1.0, 1.0]:
+		for x: float in [-2.1, -1.45, 0.0, 1.45, 2.1]:
+			TideProps.box(a, o, bs, Vector3(x, ht + 0.4, side * 1.31), Vector3(0.11, 0.57, 0.10), steel)
+	var wheel := TorusMesh.new()
+	wheel.inner_radius = 1.4
+	wheel.outer_radius = 1.65
+	wheel.rings = 32
+	wheel.ring_segments = 8
+	var axle_y := ht + 2.65
+	TideProps.pipe(a, o, bs, Vector3(-2, axle_y, 0), Vector3(2, axle_y, 0), 0.14, steel, 12)
+	for sd: float in [-1.0, 1.0]:
+		var hub := Vector3(sd * 1.1, axle_y, 0)
+		TideProps.add_mesh(a, M("steel_plain"), wheel, Transform3D(bs * Basis(Vector3.BACK, PI * 0.5), o + bs * hub))
+		for spoke: int in 5:
+			var ray := Vector3.UP.rotated(Vector3.RIGHT, PI * spoke / 5.0) * 1.48
+			TideProps.pipe(a, o, bs, hub - ray, hub + ray, 0.065, paint, 6)
+		TideProps.pipe(a, o, bs, hub - Vector3.RIGHT * 0.25, hub + Vector3.RIGHT * 0.25, 0.31, steel, 12)
+		var bearing := Vector3(sd * 1.8, axle_y, 0)
+		for side: float in [-1.0, 1.0]:
+			TideProps.pipe(a, o, bs, Vector3(bearing.x, ht + 0.75, side), bearing, 0.15, steel, 8)
+		TideProps.box(a, o, bs, bearing, Vector3(0.34, 0.48, 0.57), paint, Vector3.ZERO, 0.05)
+		var drop := hub + Vector3.FORWARD * wheel.outer_radius
+		TideProps.pipe(a, o, bs, drop, Vector3(drop.x, -5.0, drop.z), 0.045, M("dark"), 6)
+		var roof := Vector3(hub.x, toward.y + 4.1, Vector2(toward.x, toward.z).length())
+		var delta := roof - hub
+		var angle := atan2(delta.z, delta.y) - acos(wheel.outer_radius / delta.length())
+		var tangent := hub + Vector3.UP.rotated(Vector3.RIGHT, angle) * wheel.outer_radius
+		TideProps.pipe(a, o, bs, roof, tangent, 0.045, M("dark"), 6)
 	TideProps.box(a, o, bs, Vector3(1.0, -3.5, 0), Vector3(1.6, 2.4, 1.6), M("ledger"))
 	TideProps.pipe(g, o, bs, Vector3(0, ht + 0.8, 0), Vector3(0, ht + 1.0, 0), 0.2, M("lamp_red"), 8)
-	TideProps.lamp(a, g, o, bs, Vector3(0, ht - 0.3, 1.4), Vector3(0, 0, 1), M("steel"), M("lamp_warm"))
+	TideProps.lamp(a, g, o, bs, Vector3(0, ht + 0.34, 1.27), Vector3(0, 0, 1), M("steel"), M("lamp_warm"))
 	# Winder house with a rope run up to the sheaves, a transformer, a tank.
 	_shed(s, a, g, f, -17.0, -6.0, 1.0, Vector3(7.0, 4.0, 5.0), P(s, "#6b3a2c", "#4f6470"), P(s, "cream", "ledger"))
-	var wh: Vector3 = G(s, -17.0, -6.0)
-	TideProps.pipe(a, Vector3.ZERO, Basis(), wh + Vector3(0, 4.6, 0), o + bs * Vector3(-2.4, ht + 1.8, 0), 0.04, M("dark"), 4)
-	TideProps.pipe(a, Vector3.ZERO, Basis(), wh + Vector3(0.3, 4.4, 0), o + bs * Vector3(2.4, ht + 1.8, 0), 0.04, M("dark"), 4)
 	_cab(s, a, g, f, 15.0, 8.0, -1.4, Vector3(6.5, 2.7, 3.4), P(s, "orange", "cream"))
 	_tank(s, a, 16.0, -9.0, -0.5, 5.0, 1.0, P(s, "red", "teal"))
 	_drums(s, a, r, -15.0, 6.5, 4, "slate")
