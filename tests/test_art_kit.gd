@@ -199,3 +199,21 @@ func test_storage_tank_profile_never_doubles_back_or_folds_through_the_cap() -> 
 			last = point
 		assert_almost_eq(last.y, 0.5 + size.y, 0.001)
 		assert_almost_eq(last.x, 0.0, 0.001)
+
+
+func test_dish_receiver_aims_above_horizon_after_repair() -> void:
+	for radius: float in [0.45, 1.0, 4.2]:
+		for state: String in ["broken", "repaired"]:
+			var b := KitMesh.Builder.new()
+			# Without the pedestal the receiver is the only dark steel piece.
+			KitProps.dish(b, Transform3D.IDENTITY, radius, state, false)
+			var vertices: PackedVector3Array = b.surf["dark_steel"][0]
+			var focus := Vector3.ZERO
+			for vertex: Vector3 in vertices:
+				focus += vertex
+			focus = focus / vertices.size() - Vector3.UP * radius * 0.15
+			assert_lt(focus.z, -radius * 0.4)
+			if state == "broken":
+				assert_lt(focus.y, 0.0)
+			else:
+				assert_gt(focus.y, radius * 0.3)

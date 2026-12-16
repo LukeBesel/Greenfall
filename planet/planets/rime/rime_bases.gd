@@ -1178,6 +1178,8 @@ static func _relay(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Ki
 		s._ice_add("always", s._lumpy(k % 5, 0.4, 1.8), TidewellEnv._lxf(q + Vector3(0, -0.3, 0), Vector3(0, s._rng.randf() * 360.0, 0), Vector3(sc * 1.3, sc * 0.8, sc)), s._ice_mat("frost" if k % 2 else "ice"))
 	var dt := Transform3D(Basis(Vector3.UP, Y(s, 2.4)), dk + Vector3(0, 1.8, 0))
 	KitProps.dish(a, dt, 4.2, "repaired", true)
+	var deck := Basis(Vector3.UP, Y(s, 0.3))
+	TideProps.pipe(a, dk, deck, Vector3(2.8, 1.7, 2.8), Vector3(2.8, 2.68, 2.8), 0.07, M("steel"), 8)
 	TideProps.lamp(a, g, dk, Basis(Vector3.UP, Y(s, 0.3)), Vector3(2.8, 2.6, 2.8), Vector3(0.7, 0, 0.7), M("steel"), M("lamp_warm"))
 	TideProps.solid_box(s._groups["always"], dk, Basis(Vector3.UP, Y(s, 0.3)), Vector3(0, 1.0, 0), Vector3(9.0, 2.2, 9.0))
 	TideProps.solid_cyl(s._groups["always"], dk, Basis(), Vector3(0, 1.8, 0), Vector3(0, 8.0, 0), 2.2)

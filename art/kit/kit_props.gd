@@ -149,14 +149,23 @@ static func antenna(b: KitMesh.Builder, t: Transform3D, height: float = 6.0, sta
 
 ## Satellite dish. radius = dish radius. pedestal: true for a ground-standing dish with a yoke.
 static func dish(b: KitMesh.Builder, t: Transform3D, radius: float = 1.2, state: String = "repaired", pedestal: bool = true) -> void:
-	var aim := Vector3(-35, 0, 0) if state != "broken" else Vector3(-80, 0, 25)
+	# Local +Y is the open face. Preserve the -Z bearing while lifting the feed.
+	var aim := Vector3(-55, 0, 0) if state != "broken" else Vector3(-100, 0, 25)
 	var h: float = 0.0
 	if pedestal:
 		h = radius * 1.3
 		b.cyl("paint:accent", radius * 0.35, h * 0.6, t, 0.04, 14)
 		b.cyl("dark_steel", radius * 0.25, h * 0.4, t * _x(Vector3(0, h * 0.6, 0)), 0.03, 12)
 		b.box("paint:accent", Vector3(radius * 0.9, 0.18, 0.3), t * _x(Vector3(0, h, 0)), 0.04)
-	var dt: Transform3D = t * _x(Vector3(0, h + radius * 0.15, 0), aim) * _x(Vector3(0, 0, 0), Vector3(90, 0, 0)) * _x(Vector3(0, 0, 0), Vector3(180, 0, 0))
+		b.cyl("steel", radius * 0.38, radius * 0.045, t * _x(Vector3.UP * h * 0.58), 0.01)
+		b.cyl("dark_steel", radius * 0.15, radius * 0.17, t * _x(Vector3.UP * h), 0.02)
+		if radius > 2.0:
+			for side: float in [-1.0, 1.0]:
+				var pivot := Vector3(side * radius * 0.32, h, 0)
+				for z: float in [-0.18, 0.18]:
+					b.rod("paint:main", t * Vector3(side * radius * 0.24, h * 0.6, z * radius), t * pivot, 0.105, 8)
+				b.rod("steel", t * pivot, t * (pivot + Vector3(side * 0.16, 0, 0)), 0.27, 12)
+	var dt := t * _x(Vector3(0, h + radius * 0.15, 0), aim)
 	# paraboloid shell, open side +Y in dish space (lathe profile: inside then outside)
 	var p := PackedVector3Array()
 	var steps: int = 6
@@ -170,13 +179,29 @@ static func dish(b: KitMesh.Builder, t: Transform3D, radius: float = 1.2, state:
 	var rp := PackedVector3Array()
 	for k: int in range(p.size() - 1, -1, -1):
 		rp.append(p[k])
-	b.add("paint:main", KitMesh.lathe(rp, 20), dt)
-	# rim and feed
-	var fy: float = radius * 0.75
+	var sides := 40 if radius > 2.0 else 20
+	b.add("paint:main", KitMesh.lathe(rp, sides), dt)
+	# Only landmark dishes need the reinforced rolled edge and radial ribs.
+	if radius > 2.0:
+		var rim := Vector3(radius, radius / 2.2, 0)
+		for k: int in sides:
+			var spoke := dt * _x(Vector3.ZERO, Vector3(0, k * 360.0 / sides, 0))
+			b.rod("steel", spoke * rim, spoke * rim.rotated(Vector3.UP, TAU / sides), 0.05, 6)
+			if k % 5 == 0:
+				# Follow the same radial segments as the bowl, just behind its back.
+				var prev := spoke * Vector3(0, -0.085, 0)
+				for step: int in range(1, steps + 1):
+					var joint := spoke * Vector3(p[step].x, p[step].y - 0.085, 0)
+					b.rod("steel", prev, joint, 0.05, 5)
+					prev = joint
+	# For y = r² / (4f), focus is at 0.55 radii. Seat the receiver face there.
+	var fy := radius * 0.55
+	var reach := radius * 0.85
 	for k: int in 3:
-		var a: float = TAU * k / 3.0
-		b.rod("steel", dt * Vector3(cos(a) * radius * 0.85, radius * 0.33, sin(a) * radius * 0.85), dt * Vector3(0, fy, 0), 0.012, 4)
-	b.add("dark_steel", KitMesh.bevel_cylinder(0.07, 0.16, 0.02, 10), dt * _x(Vector3(0, fy - 0.08, 0)))
+		var angle := TAU * k / 3.0
+		var foot := Vector3(cos(angle) * reach, reach * 0.85 / 2.2, sin(angle) * reach)
+		b.rod("steel", dt * foot, dt * Vector3(0, fy + radius * 0.08, 0), radius * 0.012, 6)
+	b.cyl("dark_steel", radius * 0.07, radius * 0.16, dt * _x(Vector3.UP * fy), radius * 0.02, 10)
 
 
 ## Join the wall directly to the elliptical cap. A fixed wall height folded
