@@ -55,6 +55,9 @@ var nearest: int = -1
 ## Whose position streams the sites (Lumi); else globe.lumi, else the camera.
 var focus_node: Node3D
 var _region_of: Dictionary = {}   # cell -> hub (first hub wins)
+# Only overlaps need a second entry. Planet totals still use the first
+# owner while a local repair can use every cell in its own region.
+var _extra_regions: Dictionary = {}
 var _reg_cells: PackedInt32Array = PackedInt32Array()  # [perf] _region_of's keys, packed (planet_fraction)
 var _reg_hub: PackedInt32Array = PackedInt32Array()    # their hubs
 var _survey_revision := -1
@@ -103,6 +106,16 @@ func setup(p_globe: Node3D, p_planet: String, p_sites: Array[Dictionary], p_seed
 		for k: int in reg:
 			if not _region_of.has(k):
 				_region_of[k] = i
+			else:
+				_extra_regions[Vector2i(k, i)] = true
+
+
+func region_at(cell: int, preferred: int = -1) -> int:
+	var owner := int(_region_of.get(cell, -1))
+	if preferred >= 0 and preferred != owner and not _extra_regions.is_empty() \
+			and _extra_regions.has(Vector2i(cell, preferred)):
+		return preferred
+	return owner
 
 
 ## Builds hub i's prefab now (normally done by distance). Returns it (await .rebuilt if not built).

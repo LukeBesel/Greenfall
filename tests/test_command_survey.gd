@@ -188,3 +188,35 @@ func test_world_finish_expires_and_ignores_distant_clears() -> void:
 	await get_tree().create_timer(CommandOverlay.Finish.LIFE + 0.15).timeout
 	await get_tree().process_frame
 	assert_eq(stage.get_child_count(), 1)
+
+
+class SurveyGlobe extends Node3D:
+	var grid := SphereGrid.new()
+	var terrain: SphereTerrain
+	var cells: SphereCells
+
+
+func test_shared_hex_tracks_the_active_yard_without_double_counting_the_planet() -> void:
+	var globe := SurveyGlobe.new()
+	add_child_autofree(globe)
+	globe.grid.generate(4)
+	globe.cells = SphereCells.new(globe.grid.cell_count())
+	var sm := SiteManager.new()
+	globe.add_child(sm)
+	sm.set_process(false)
+	sm.setup(globe, "rime", [{"cell": 0}, {"cell": globe.grid.neighbors(0)[0]}])
+	var cell: int = globe.grid.neighbors(0)[1]
+	assert_true(cell in sm.regions[0] and cell in sm.regions[1])
+	assert_eq(sm.region_at(cell), 0)
+	assert_eq(sm.region_at(cell, 1), 1)
+	assert_eq(sm.region_at(cell, 2), 0)
+	assert_eq(CommandOverlay.regional_state(sm, cell, true, 1), CommandOverlay.Survey.GOAL)
+	assert_eq(CommandOverlay.regional_state(sm, cell, true, 0), CommandOverlay.Survey.GOAL)
+	var area0 := sm.region_counts(0)
+	var area1 := sm.region_counts(1)
+	var total := sm.live_counts()
+	globe.cells.set_junk(cell, 0.0)
+	assert_eq(sm.region_counts(0).x, area0.x + 1)
+	assert_eq(sm.region_counts(1).x, area1.x + 1)
+	assert_eq(sm.live_counts().x, total.x + 1)
+	assert_eq(CommandOverlay.regional_state(sm, cell, true, 1), CommandOverlay.Survey.CLEAN)

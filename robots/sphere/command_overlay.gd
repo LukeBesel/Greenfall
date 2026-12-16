@@ -572,7 +572,7 @@ func _draw() -> void:
 			# Anchor local progress to Lumi, independent of where Juno pans.
 			if is_instance_valid(cmd.cam.target):
 				var cell := sm.grid.cell_at(surf.up_at(cmd.cam.target.global_position))
-				var site := int(sm._region_of.get(cell, -1))
+				var site := sm.region_at(cell, yard)
 				if site >= 0:
 					var local := remaining_text(sm.region_counts(site))
 					if not local.is_empty():
@@ -623,7 +623,7 @@ func _draw() -> void:
 			continue
 		if l.has("mark"):
 			var pt := Vector2(x + 6, y - 5)
-			if l.mark == Survey.DIRTY:
+			if l.mark == Survey.DIRTY or l.mark == Survey.GOAL:
 				draw_circle(pt, 6.0, Color(l.col, 0.55), true, -1, true)
 			draw_arc(pt, 7, 0, TAU, 7, Color(l.col, 0.45 if l.mark == Survey.CLEAN else 1.0), 1.8, true)
 			x += 22
@@ -856,7 +856,7 @@ static func survey_state(cells: SphereCells, c: int, goal: bool) -> Survey:
 
 static func regional_state(sm: SiteManager, cell: int, all_regions: bool, yard: int = -1) -> Survey:
 	if yard >= 0:
-		return survey_state(sm.cells, cell, sm._region_of.get(cell, -1) == yard)
+		return survey_state(sm.cells, cell, sm.region_at(cell, yard) == yard)
 	return survey_state(sm.cells, cell, sm.counts_for_pct(cell, all_regions))
 
 
@@ -886,7 +886,8 @@ func _draw_survey(cam: Camera3D, surf: SphereSurface, crew: SphereCrew, bank: St
 		var poly := _hex(cam, surf, c)
 		if poly.size() < 3:
 			continue
-		draw_colored_polygon(poly, Color(0.03, 0.85, 1.0, 0.23))
+		var fill := Color(1.0, 0.73, 0.18, 0.21) if state == Survey.GOAL else Color(0.03, 0.85, 1.0, 0.23)
+		draw_colored_polygon(poly, fill)
 		poly.append(poly[0])
 		if state == Survey.GOAL:
 			draw_polyline(poly, Color(1.0, 0.78, 0.36, 0.85), 1.8, true)
