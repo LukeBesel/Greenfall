@@ -120,6 +120,7 @@ func test_settings_footer_confirms_cancels_and_refreshes_controls() -> void:
 	assert_eq((sp._bind_buttons["interact"][0] as Button).text, "E")
 	Settings.invert_y = old_invert
 	sp.close_panel()
+	await get_tree().process_frame  # Reset queues the old settings rows for deletion.
 
 
 func test_rebind_replaces_primary_only() -> void:
@@ -352,3 +353,22 @@ func test_old_scoop_keeps_space_when_the_hop_moved() -> void:
 	Settings.load_settings()
 	assert_true(InputMap.action_has_event("scoop", _key(KEY_SPACE)), "the player moved the hop to K: Space may scoop")
 	assert_false(InputMap.action_has_event("jump", _key(KEY_SPACE)))
+
+func test_compact_checkbox_tracks_keyboard_and_click_state() -> void:
+	var panel := SettingsPanel.new()
+	autofree(panel)
+	var rows := VBoxContainer.new()
+	add_child_autofree(rows)
+	var changes := []
+	panel._toggle(rows,"Example",false,func(value: bool) -> void: changes.append(value))
+	var button := rows.find_children("*","Button",true,false)[0] as Button
+	assert_lt(button.custom_minimum_size.x,150.0)
+	assert_false(button.get_meta("selected"))
+	button.button_pressed = true
+	assert_true(button.get_meta("selected"))
+	var left := InputEventAction.new()
+	left.action = "ui_left"
+	left.pressed = true
+	button.gui_input.emit(left)
+	assert_false(button.get_meta("selected"))
+	assert_eq(changes,[true,false])

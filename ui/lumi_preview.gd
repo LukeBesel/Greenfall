@@ -30,7 +30,7 @@ func _init(px: Vector2i = Vector2i(640, 640)) -> void:
 	focus_mode = Control.FOCUS_NONE
 	_vp = SubViewport.new()
 	_vp.own_world_3d = true
-	_vp.transparent_bg = false
+	_vp.transparent_bg = true
 	_vp.msaa_3d = Viewport.MSAA_4X
 	_vp.size = px
 	_vp.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE
@@ -180,5 +180,4 @@ func _process(delta: float) -> void:
 
 func blackout(locked: bool) -> void:
 	floor_mi.visible = not locked
-	_vp.transparent_bg = locked
 	HoloFrame.mask_preview(self,locked)

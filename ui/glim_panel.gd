@@ -306,7 +306,7 @@ class GlimLooksEditor extends HBoxContainer:
 		well.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		left.add_child(well)
 		_studio = Studio.new(Vector2i(244, 171))
-		well.draw.connect(HoloFrame.draw_stage.bind(well))
+		HoloFrame.instrument(well)
 		well.add_child(_studio)
 		_unknown = UITheme.label("", 46, UITheme.MUTED)
 		_unknown.draw.connect(_shadow)
@@ -327,7 +327,7 @@ class GlimLooksEditor extends HBoxContainer:
 		left.add_child(_detail)
 		_equip = BenchKit.big_button()
 		_equip.name = "EquipDesign"
-		_equip.custom_minimum_size.y = 42
+		HoloFrame.compact(_equip)
 		_equip.pressed.connect(_wear_design)
 		left.add_child(_equip)
 		var right := VBoxContainer.new()
@@ -450,7 +450,7 @@ class GlimLooksEditor extends HBoxContainer:
 		_hat_wear.name = "WearHat"
 		_hat_wear.text = tr("Wear hat")
 		_hat_wear.custom_minimum_size = Vector2(102, 38)
-		UITheme.orange_button(_hat_wear)
+		HoloFrame.compact(_hat_wear)
 		_hat_wear.pressed.connect(_change_hat.bind(false))
 		bar.add_child(_hat_wear)
 		_hat_remove = Button.new()

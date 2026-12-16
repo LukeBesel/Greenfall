@@ -9,7 +9,7 @@ const CUT: int = 12
 
 
 static func glass(_alpha: float = GLASS_A, _edge_a: float = 0.55, pad: int = 12, _cut: int = CUT) -> StyleBoxFlat:
-	var plate := Inst.box(Color(0.034,0.107,0.16,maxf(_alpha,0.93)),Color(EDGE,_edge_a*0.6),1,pad)
+	var plate := Inst.box(Color(0.034,0.107,0.16,clampf(_alpha,0.55,0.88)),Color(EDGE,_edge_a*0.6),1,pad)
 	plate.shadow_color = Color(0.0,0.01,0.035,0.45)
 	plate.shadow_size = 5
 	return plate
@@ -77,7 +77,7 @@ static func show_hud(layers: Array[CanvasLayer]) -> void:
 static func vignette() -> ColorRect:
 	var cr := ColorRect.new()
 	cr.set_anchors_preset(Control.PRESET_FULL_RECT)
-	cr.color = Color(0.02, 0.022, 0.025, 0.5)  # the world at half behind an open screen (art review 2)
+	cr.color = Color(0.012, 0.038, 0.065, 0.32)  # the world at half behind an open screen (art review 2)
 	return cr
 
 
@@ -127,25 +127,136 @@ static func nav_button(title: String, action: Callable, wide := false) -> Button
 	return b
 
 
-## Broken arcs leave room for the figure, even in a narrow preview.
-static func draw_stage(stage: Control) -> void:
-	var c := stage.size*0.5
-	var r := minf(c.x,c.y)
-	stage.draw_rect(Rect2(Vector2.ZERO,stage.size),Color("123349"))
-	for i in 48:
-		stage.draw_circle(c,r*(1.55-i*0.026),Color(0.22,0.77,0.87,0.019))
-	for side in [0.0, PI]:
-		stage.draw_arc(c,r*0.9,side-0.88,side+0.88,64,Color(EDGE,0.32),1.3,true)
-		stage.draw_arc(c,r*0.94,side-0.16,side+0.16,24,EDGE,2,true)
-		for i in range(-9,10):
-			var d := Vector2.from_angle(side+i*0.087)
-			stage.draw_line(c+d*r*0.97,c+d*(r*0.97+(9 if i%3==0 else 4)),Color(EDGE,0.55),1,true)
-		var x := c.x + (c.x-25)*cos(side)
-		if c.x > r+48:
-			for y in [20,stage.size.y-20]:
-				var pt := Vector2(x,y)
-				stage.draw_line(pt-Vector2(6,0),pt+Vector2(6,0),EDGE,1)
-				stage.draw_line(pt-Vector2(0,6),pt+Vector2(0,6),EDGE,1)
+const SUN := Color("ff9f51")
+static var _halo: GradientTexture2D
+
+static func light(canvas: CanvasItem, at: Vector2, radius: Vector2, tint: Color) -> void:
+	if not _halo:
+		var ramp := Gradient.new()
+		ramp.offsets = PackedFloat32Array([0.0,0.1,0.32,0.65,1.0])
+		ramp.colors = PackedColorArray([Color.WHITE,Color(1,1,1,0.76),Color(1,1,1,0.33),Color(1,1,1,0.075),Color(1,1,1,0)])
+		_halo = GradientTexture2D.new()
+		_halo.gradient = ramp
+		_halo.width = 192
+		_halo.height = 192
+		_halo.fill = GradientTexture2D.FILL_RADIAL
+		_halo.fill_from = Vector2(0.5,0.5)
+		_halo.fill_to = Vector2(1.0,0.5)
+	canvas.draw_texture_rect(_halo,Rect2(at-radius,radius*2),false,tint)
+
+
+## Static etched glass, with one rotating layer. No per-frame geometry rebuild.
+class Dial extends Control:
+	var rotor := Node2D.new()
+
+	func _ready() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		clip_contents = true
+		add_child(rotor)
+		rotor.draw.connect(_sweep)
+		resized.connect(_fit)
+		_fit()
+
+	func _fit() -> void:
+		rotor.position = size*0.5
+		rotor.queue_redraw()
+		queue_redraw()
+
+	func _process(dt: float) -> void:
+		if not Settings.reduced_motion and is_visible_in_tree():
+			rotor.rotation = fposmod(rotor.rotation + minf(dt,0.06)*0.105,TAU)
+
+	func _sweep() -> void:
+		var r := minf(size.x,size.y)*0.416
+		if r < 1:
+			return
+		for i in 2:
+			var a := -0.56+i*PI
+			var col := SUN if i==0 else EDGE
+			var p := Vector2.from_angle(a)*r
+			for j in 9:
+				rotor.draw_arc(Vector2.ZERO,r,a-(j+1)*0.09,a-j*0.09,8,Color(col,0.94-j*0.1),2.2,true)
+			HoloFrame.light(rotor,p,Vector2.ONE*r*0.36,Color(col,0.9))
+			HoloFrame.light(rotor,p,Vector2(r*0.42,3.5),col)
+			rotor.draw_circle(p,2.6,Color.WHITE,true,-1,true)
+
+	func _draw() -> void:
+		var c := size*0.5
+		var r := minf(c.x,c.y)*0.832
+		if r < 1:
+			return
+		draw_set_transform(c)
+		HoloFrame.light(self,Vector2.ZERO,Vector2.ONE*r*1.9,Color("0e9dbc89"))
+		for i in 2:
+			var side := 1.0 if i==0 else -1.0
+			var col := SUN if i==0 else EDGE
+			var a := 0.0 if i==0 else PI
+			HoloFrame.light(self,Vector2(side*r,-r*0.26),Vector2(r*1.28,r*1.38),Color(col,0.23))
+			for scale_r: float in [0.8,0.94,1.0,1.05,1.17,1.39]:
+				draw_arc(Vector2.ZERO,r*scale_r,a-1.44,a+1.44,120,Color(col,0.26 if scale_r<1.2 else 0.14),1,true)
+			for j in range(-36,37):
+				var d := Vector2.from_angle(a+j*PI/76)
+				var major := j%6 == 0
+				draw_line(d*r*1.072,d*r*(1.135 if major else 1.097),Color(col,0.75 if major else 0.34),1.3 if major else 1,true)
+			for j in [-1,1]:
+				var mid: float = a+j*0.65
+				for width in [12,6,2]:
+					draw_arc(Vector2.ZERO,r*0.94,mid-0.31,mid+0.31,48,Color(col,0.95 if width==2 else 0.08),width,true)
+				for k in 7:
+					var start: float = mid+0.065*k-0.21
+					draw_arc(Vector2.ZERO,r*1.22,start,start+0.043,4,Color(col,0.8-k*0.09),4,true)
+			# Fine traces leave the centre free for the silhouette.
+			if c.x < r*1.68:
+				continue
+			for j in 5:
+				var y := [-0.72,-0.54,0.32,0.51,0.74][j] as float
+				var p := Vector2(side*sqrt(1.36-y*y),y)*r
+				var bend := p+Vector2(side,signf(y))*r*0.19
+				var end := Vector2(side*minf(c.x-18,r*(1.61+(j*3%5)*0.22)),bend.y)
+				draw_polyline(PackedVector2Array([p,bend,end]),Color(col,0.35),1,true)
+				draw_circle(p,2.8,col,false,1,true)
+				draw_circle(end,1.6,col)
+				HoloFrame.light(self,end,Vector2.ONE*11,Color(col,0.52))
+			for j in 13:
+				var p := Vector2(side*(c.x-14),float(j-6)*7)
+				draw_line(p,p-Vector2(side*(14 if j%3==0 else 5),0),Color(col,0.56),1.5,true)
+
+
+static func instrument(host: Control, behind := false) -> void:
+	var dial := Dial.new()
+	dial.name = "Instrument"
+	dial.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	dial.show_behind_parent = behind
+	host.add_child(dial)
+	dial.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+
+## Compact action with a drawn tick and a separate focus ring.
+static func compact(b: Button) -> void:
+	b.custom_minimum_size = Vector2(126,36)
+	b.clip_text = false
+	b.add_theme_color_override("font_focus_color",Color.WHITE)
+	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	b.add_theme_font_size_override("font_size",16)
+	b.add_theme_color_override("font_color",Color("dcfbff"))
+	b.add_theme_color_override("font_hover_color",Color.WHITE)
+	b.add_theme_color_override("font_pressed_color",Color.WHITE)
+	b.add_theme_color_override("font_disabled_color",Color("9dbbc5"))
+	for state in ["normal","hover","pressed","disabled","focus"]:
+		var active: bool = state in ["hover","pressed"]
+		var sb := Inst.box(Color("0c5367ed" if active else "061a27bf"),Color(EDGE,0.86 if active else 0.42),1,5)
+		if state=="focus":
+			sb.bg_color = Color.TRANSPARENT
+			sb.border_color = SUN
+			sb.set_border_width_all(2)
+		sb.content_margin_left = 34
+		sb.content_margin_right = 14
+		b.add_theme_stylebox_override(state,sb)
+	b.draw.connect(func() -> void:
+		var p := Vector2(17,roundf(b.size.y*0.5))
+		b.draw_rect(Rect2(p-Vector2.ONE*7,Vector2.ONE*14),Color(EDGE,0.32 if b.disabled else 0.88),false,1.2)
+		if not b.disabled and (not b.has_meta("selected") or b.get_meta("selected")):
+			b.draw_polyline(PackedVector2Array([p+Vector2(-4,0),p+Vector2(-1,3),p+Vector2(5,-4)]),EDGE,2,true))
 
 
 static func mask_preview(view: SubViewportContainer, locked: bool) -> void:
@@ -157,7 +268,7 @@ static func mask_preview(view: SubViewportContainer, locked: bool) -> void:
 	shader.code = """shader_type canvas_item;
 void fragment() {
 	float a = texture(TEXTURE, UV).a;
-	COLOR = vec4(mix(vec3(0.08,0.23,0.32),vec3(0.008,0.018,0.035),smoothstep(0.08,0.6,a)),1.0);
+	COLOR = vec4(0.008,0.018,0.035,smoothstep(0.08,0.6,a));
 }"""
 	mat.shader = shader
 	view.material = mat

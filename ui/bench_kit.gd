@@ -6,7 +6,7 @@ extends RefCounted
 
 ## [ui2] Holographic look (owner playtest 2: "simple, smaller, futuristic"): dark glass, thin cyan
 ## frame with a soft outer glow; green = you can afford it, dim / red = you can't (with what's missing).
-const HOLO := Color(0.9, 0.9, 0.87)  # [g7] was cyan; the name stays for its many callers
+const HOLO := Color("87e7f8")
 const GLASS := Color(0.025, 0.05, 0.065, 0.82)
 const OK := Color(0.9, 0.9, 0.87)  # [g7] "you can pay": plain cream (green means clean)
 const TITLE_SIZE: int = 24
@@ -21,11 +21,15 @@ const CYAN := Color(0.62, 0.63, 0.61)  # [g7] small headings: muted
 
 ## A glass panel with a thin glowing frame (`glow` 0..1 sets the outer glow).
 static func holo(border: Color = Color(HOLO, 0.32), bg: Color = CARD_BG, glow: float = 0.5, radius: int = 10, pad: int = 14) -> StyleBoxFlat:
-	# [g7] One look (ui/inst.gd): no glow, no chamfer. A strong border asked for (alpha over 0.7)
-	# stays a clear cream line; everything else is the hairline. `glow` and `radius` are ignored.
-	var fill: Color = Inst.fill() if bg.a > 0.5 else Color(1, 1, 1, 0.04 if bg.a > 0.0 else 0.0)
-	var line: Color = Color(Inst.CREAM, 0.5) if border.a > 0.7 else (Inst.LINE if border.a > 0.0 else Color(0, 0, 0, 0))
-	return Inst.box(fill, line, 1 if line.a > 0.0 else 0, pad)
+	var glass := Inst.fill()
+	glass.a = minf(glass.a,bg.a)
+	var line := Color(border, minf(border.a,0.82))
+	var frame := Inst.box(glass,line,1 if line.a > 0 else 0,pad)
+	frame.set_corner_radius_all(mini(radius,3))
+	if glow > 0 and border.a > 0:
+		frame.shadow_color = Color(border,0.14 * clampf(glow,0,1))
+		frame.shadow_size = 5
+	return frame
 
 
 ## A card: [PanelContainer, VBoxContainer body]. `accent` tints the thin frame.

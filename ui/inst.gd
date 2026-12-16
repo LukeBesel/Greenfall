@@ -51,8 +51,8 @@ static func radius() -> int:
 ## little lighter so the world stays in view.
 static func fill(solid: bool = true) -> Color:
 	if b():
-		return Color(GRAPHITE, 0.97 if solid else 0.9)
-	return Color(0.085, 0.09, 0.098, 0.97 if solid else 0.8)
+		return Color(0.035,0.085,0.115,0.89 if solid else 0.73)
+	return Color(0.018,0.06,0.09,0.87 if solid else 0.7)
 
 
 static func panel(pad: int = 12, solid: bool = true) -> StyleBoxFlat:
@@ -62,18 +62,18 @@ static func panel(pad: int = 12, solid: bool = true) -> StyleBoxFlat:
 	sb.set_content_margin_all(pad)
 	sb.anti_aliasing = true
 	if b():
-		sb.border_color = Color(0.075, 0.078, 0.085)
-		sb.set_border_width_all(2)
+		sb.border_color = Color("66ddef55")
+		sb.set_border_width_all(1)
 	else:
-		sb.border_color = LINE
+		sb.border_color = Color("76daf344")
 		sb.set_border_width_all(1)
 	return sb
 
 
-## In-play HUD chips: light graphite glass with a hairline, the same in both variants, so the
+## In-play HUD chips: blue glass with a hairline, the same in both variants, so the
 ## world stays in view behind them.
 static func chip_fill(alpha: float = 0.8) -> Color:
-	return Color(0.085, 0.09, 0.098, alpha)
+	return Color(0.018,0.06,0.09,alpha)
 
 
 static func chip(pad: int = 0, alpha: float = 0.8) -> StyleBoxFlat:
@@ -81,7 +81,7 @@ static func chip(pad: int = 0, alpha: float = 0.8) -> StyleBoxFlat:
 	sb.bg_color = chip_fill(alpha)
 	sb.set_corner_radius_all(2)
 	sb.set_content_margin_all(pad)
-	sb.border_color = LINE
+	sb.border_color = Color("76daf344")
 	sb.set_border_width_all(1)
 	sb.anti_aliasing = true
 	return sb

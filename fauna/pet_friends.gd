@@ -76,7 +76,7 @@ func _place(id: int, pos: Vector3) -> void:
 	pet.global_transform = Transform3D(SphereGrid.frame(pos),pos)
 	var body := Rig.new()
 	pet.add_child(body)
-	body.build(id)
+	body.build(id, false)
 	var label := Label3D.new()
 	label.text = Pets.NAMES[id]
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
@@ -86,7 +86,12 @@ func _place(id: int, pos: Vector3) -> void:
 	label.position.y = 0.92
 	pet.add_child(label)
 	nearby[id] = pet
-	registry.register(pet, 3.0, tr("E   Give %s a treat") % Pets.NAMES[id], _feed.bind(id), func() -> bool: return pet.visible)
+	var prompt := tr("E   Give %s a treat") % Pets.NAMES[id]
+	if id == 6:
+		prompt = tr("E   Give Bandit a treat and fit a night lens")
+	elif id == 8:
+		prompt = tr("E   Give Waffles a treat and fit a spring paw")
+	registry.register(pet, 3.0, prompt, _feed.bind(id), func() -> bool: return pet.visible)
 
 func _feed(id: int) -> void:
 	if not nearby.has(id) or not Pets.befriend(id):
@@ -117,6 +122,10 @@ func _feed(id: int) -> void:
 		t.tween_property(body.head,"rotation:x",-0.78,0.27)
 	t.tween_callback(treat.hide)
 	t.tween_property(body.head,"rotation:x",0.0,0.2)
+	if id in [6,8]:
+		t.tween_callback(body.fit_aid.bind(id))
+		t.tween_callback(label.set_text.bind(tr("Night lens online") if id == 6 else tr("Spring paw ready")))
+		t.tween_interval(1.5)
 	t.tween_interval(0.9)
 	t.tween_callback(pet.queue_free)
 	Treasures._sfx("find",1.15,-6.0,"servo",1.3,-12.0)

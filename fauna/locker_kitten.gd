@@ -64,7 +64,37 @@ func _ear(parent: Node3D, center: Vector3, radii: Vector3, color: String) -> voi
 	part.mesh = mesh
 
 
-func build(index: int) -> void:
+# Attach the aid to the existing animation joint so it follows every stride.
+func fit_aid(index: int) -> void:
+	if index == 8:
+		var paw := legs[0]
+		if paw.has_node("SpringPaw"):
+			return
+		paw.get_child(1).hide()
+		var boot := Node3D.new()
+		boot.name = "SpringPaw"
+		paw.add_child(boot)
+		_oval(boot,Vector3(0,-6,0),Vector3(4.8,3,4.9),"193149")
+		_oval(boot,Vector3(0,-7,0),Vector3(4.86,1,5),"56ffff",true)
+		_oval(boot,Vector3(0,-9,-1),Vector3(4.6,3,5),"395877")
+		_oval(boot,Vector3(0,-11.6,-1.5),Vector3(4.8,1.8,5.4),"112235")
+		for x in [-2.8,0,2.8]:
+			_oval(boot,Vector3(x,-10.4,-5),Vector3(1.47,2,2.3),"ffad42")
+	elif index == 6:
+		var socket := eyes[1]
+		if socket.has_node("NightLens"):
+			return
+		for part in socket.get_children():
+			part.hide()
+		var lens := Node3D.new()
+		lens.name = "NightLens"
+		socket.add_child(lens)
+		for layer in [[0,5.6,"102439"],[-0.7,5.1,"eb9942"],[-1.1,4.65,"24415b"],[-1.6,4.05,"49fcff"],[-2.0,3.42,"062638"],[-2.3,2.3,"008eaf"],[-2.6,1.52,"92ffff"]]:
+			_oval(lens,Vector3(0,0,layer[0]),Vector3(layer[1],layer[1],1.6),layer[2],layer[0] < -1.5)
+		_oval(lens,Vector3(1.35,1.7,-3.7),Vector3.ONE*0.72,"ffffff",true)
+
+
+func build(index: int, fitted := true) -> void:
 	scale = Vector3.ONE * 0.01
 	sphere.radius = 1
 	sphere.height = 2
@@ -150,6 +180,8 @@ func build(index: int) -> void:
 	for i in (0 if index == 9 else 15):
 		var t := i / 14.0
 		_oval(tail, Vector3(20*sin(t*1.75), 22*t*t, 11*sin(t*2.4)), Vector3.ONE*(3.5 + (3.0*sin(PI*t) if index in [6,10] else 0.0)), milk if i>11 else (dark if index<7 and i%5<2 else fur))
+	if fitted:
+		fit_aid(index)
 	pose(0,0,false)
 
 
@@ -170,7 +202,7 @@ func pose(speed: float, dt: float, rest: bool) -> void:
 	tail.position = Vector3(0,15-5*sitting,10)
 	tail.rotation.y = 0.3 if reduced else 0.32+sin(clock*2)*0.32
 	for eye in eyes:
-		eye.scale.y = clampf(absf(fmod(clock,3.7)-3.4)*12,0.04,1)
+		eye.scale.y = 1.0 if eye.has_node("NightLens") else clampf(absf(fmod(clock,3.7)-3.4)*12,0.04,1)
 	for i in legs.size():
 		var back := i%2 == 1
 		var wave := sin(stride + (PI if i in [1,2] else 0.0)) if moving else 0.0

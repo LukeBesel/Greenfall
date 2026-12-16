@@ -205,3 +205,38 @@ func test_locker_tracks_one_friend_and_yields_to_manual_navigation() -> void:
 	pets._place(1,point+Vector3.RIGHT*200)
 	assert_true(pets.registry.try_use(point+Vector3.RIGHT*200))
 	assert_eq(Waypoint.personal_point(),point)
+
+func test_rescue_aids_follow_the_rig_and_do_not_duplicate() -> void:
+	for id in [6,8,7]:
+		var rig := Cat.Kitten.new()
+		add_child_autofree(rig)
+		rig.build(id,false)
+		var limb := rig.eyes[1] if id == 6 else rig.legs[0]
+		var aid := "NightLens" if id == 6 else "SpringPaw"
+		assert_false(limb.has_node(aid))
+		rig.fit_aid(id)
+		var count := limb.get_child_count()
+		rig.fit_aid(id)
+		rig.pose(2.0,0.05,false)
+		assert_eq(limb.get_child_count(),count)
+		assert_eq(limb.has_node(aid),id != 7)
+		assert_true(Cat.befriend(id))
+		Cat.select(id)
+		var follower := Cat.new()
+		add_child_autofree(follower)
+		follower.refresh()
+		assert_eq(follower.rig.find_child(aid,true,false) != null,id != 7)
+
+
+func test_reduced_motion_stops_the_locker_dial() -> void:
+	var dial := HoloFrame.Dial.new()
+	add_child_autofree(dial)
+	var prior := Settings.reduced_motion
+	Settings.reduced_motion = false
+	dial._process(0.05)
+	var angle := dial.rotor.rotation
+	Settings.reduced_motion = true
+	dial._process(0.05)
+	Settings.reduced_motion = prior
+	assert_gt(angle,0.0)
+	assert_eq(dial.rotor.rotation,angle)

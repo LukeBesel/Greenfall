@@ -16,6 +16,7 @@ func stage(dist: float, centre: float, radius: float, turn: float) -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	mouse_default_cursor_shape = Control.CURSOR_DRAG
 	tooltip_text = tr("Drag to turn  ·  Wheel to zoom")
+	HoloFrame.instrument(self,true)
 	spin = 0.0 if Settings.reduced_motion else turn
 	_radius = radius
 	_distance = dist

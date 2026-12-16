@@ -47,7 +47,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	if dim_background:
 		var dim := ColorRect.new()
-		dim.color = Color(0.03, 0.035, 0.04, 0.55)
+		dim.color = Color(0.01,0.04,0.07,0.36)
 		dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 		add_child(dim)
 	var center := CenterContainer.new()
@@ -55,7 +55,7 @@ func _ready() -> void:
 	add_child(center)
 	_panel = PanelContainer.new()
 	_panel.custom_minimum_size = Vector2(860, 0)
-	_panel.add_theme_stylebox_override("panel", BenchKit.holo(Color(BenchKit.HOLO, 0.5), Color(0.02, 0.035, 0.045, 0.9), 1.0, 12, 22))  # [ui2] holo
+	_panel.add_theme_stylebox_override("panel", BenchKit.holo(Color(BenchKit.HOLO, 0.5), Color(0.02, 0.035, 0.045, 0.79), 1.0, 12, 22))  # [ui2] holo
 	center.add_child(_panel)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 12)
@@ -84,9 +84,10 @@ func _ready() -> void:
 		b.text = tr(TABS[i]).to_upper()
 		b.toggle_mode = true
 		b.button_group = group
-		b.custom_minimum_size = Vector2(0, 40)
+		b.custom_minimum_size = Vector2(0, 36)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.add_theme_stylebox_override("pressed", UITheme.box(Color(0.2, 0.14, 0.05, 0.9), UITheme.GOLD, 1, 2, 8))
+		Inst.tab(b,false)
+		b.add_theme_stylebox_override("pressed", UITheme.box(Color("603716cf"), UITheme.GOLD, 1, 2, 4))
 		b.add_theme_color_override("font_pressed_color", UITheme.GOLD)
 		b.add_theme_font_size_override("font_size", 15)
 		b.toggled.connect(func(on: bool) -> void:
@@ -96,7 +97,7 @@ func _ready() -> void:
 		tabs.add_child(b)
 		_tab_buttons.append(b)
 	var rule := ColorRect.new()
-	rule.color = UITheme.RUST
+	rule.color = Color("69dff965")
 	rule.custom_minimum_size = Vector2(0, 1)
 	vb.add_child(rule)
 
@@ -124,12 +125,14 @@ func _ready() -> void:
 	_footer_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	foot.add_child(_footer_note)
 	_reset = Button.new()
-	_reset.custom_minimum_size = Vector2(150, 44)
+	Inst.tab(_reset,false)
+	_reset.custom_minimum_size = Vector2(126, 36)
 	_reset.pressed.connect(_reset_pressed)
 	UITheme.juice(_reset)
 	foot.add_child(_reset)
 	_back = Button.new()
-	_back.custom_minimum_size = Vector2(150, 44)
+	Inst.tab(_back,false)
+	_back.custom_minimum_size = Vector2(126, 36)
 	_back.pressed.connect(_back_pressed)
 	UITheme.juice(_back)
 	foot.add_child(_back)
@@ -750,7 +753,8 @@ func _section(p: VBoxContainer, text: String) -> void:
 ## while its control has focus.
 func _row(p: VBoxContainer, text: String, ctl: Control, hint: String = "", focus_ctl: Control = null) -> void:
 	var row := PanelContainer.new()
-	var idle: StyleBoxFlat = UITheme.box(Color(1, 1, 1, 0.025), Color(0, 0, 0, 0), 0, 4, 8)
+	var idle := Inst.box(Color.TRANSPARENT,Color("a9eaff2a"),0,6)
+	idle.border_width_bottom = 1
 	var lit: StyleBoxFlat = UITheme.box(Color(1, 0.7, 0.26, 0.08), Color(1, 0.7, 0.26, 0.35), 1, 4, 8)
 	row.add_theme_stylebox_override("panel", idle)
 	p.add_child(row)
@@ -780,7 +784,8 @@ func _row(p: VBoxContainer, text: String, ctl: Control, hint: String = "", focus
 
 func _value_button() -> Button:
 	var b := Button.new()
-	b.custom_minimum_size = Vector2(ROW_W, 38)
+	b.custom_minimum_size = Vector2(ROW_W, 36)
+	Inst.tab(b,false)
 	b.add_theme_font_size_override("font_size", 15)
 	return b
 
@@ -812,10 +817,13 @@ func _toggle(p: VBoxContainer, text: String, value: bool, cb: Callable, hint: St
 	var b: Button = _value_button()
 	b.toggle_mode = true
 	b.button_pressed = value
-	var on_box: StyleBoxFlat = UITheme.box(Color(0.22, 0.15, 0.05, 0.92), UITheme.GOLD, 1, 2, 8)
-	b.add_theme_stylebox_override("pressed", on_box)
-	b.add_theme_color_override("font_pressed_color", UITheme.GOLD)
-	var show_: Callable = func(v: bool) -> void: b.text = tr("On") if v else tr("Off")
+	HoloFrame.compact(b)
+	b.custom_minimum_size.x = 94
+	b.add_theme_stylebox_override("hover_pressed",b.get_theme_stylebox("pressed"))
+	var show_: Callable = func(v: bool) -> void:
+		b.text = tr("On") if v else tr("Off")
+		b.set_meta("selected",v)
+		b.queue_redraw()
 	show_.call(value)
 	b.toggled.connect(func(v: bool) -> void:
 		show_.call(v)
@@ -831,7 +839,7 @@ func _toggle(p: VBoxContainer, text: String, value: bool, cb: Callable, hint: St
 
 func _slider(p: VBoxContainer, text: String, value: float, lo: float, hi: float, step: float, fmt: Callable, cb: Callable) -> void:
 	var hb := HBoxContainer.new()
-	hb.custom_minimum_size = Vector2(ROW_W, 38)
+	hb.custom_minimum_size = Vector2(ROW_W, 36)
 	hb.add_theme_constant_override("separation", 10)
 	var s := HSlider.new()
 	s.min_value = lo

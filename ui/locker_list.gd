@@ -10,6 +10,7 @@ var _bar: ProgressBar
 
 func _ready() -> void:
 	super._ready()
+	HoloFrame.compact(_d_btn)
 	# The stand and progress card fill the area normally used by the detail spring.
 	for child: Control in _detail.get_children():
 		if child.get_class() == "Control" and child.size_flags_vertical & Control.SIZE_EXPAND:

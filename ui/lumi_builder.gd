@@ -145,7 +145,7 @@ func _build() -> void:
 	var frame := PanelContainer.new()
 	frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	frame.add_theme_stylebox_override("panel",StyleBoxEmpty.new())
-	frame.draw.connect(HoloFrame.draw_stage.bind(frame))
+	HoloFrame.instrument(frame)
 	body.add_child(frame)
 	_preview = LumiPreview.new(Vector2i(720, 720))
 	_preview.custom_minimum_size = Vector2(240, 238)
@@ -202,7 +202,7 @@ func _build() -> void:
 	foot.add_child(sp2)
 	foot.add_child(_foot_btn(tr("Cancel"), "", _cancel))
 	_done_btn = _foot_btn(tr("Done"), "B", _done) if standalone else _foot_btn(tr("Wear look"), "", _done)
-	UITheme.orange_button(_done_btn)
+	HoloFrame.compact(_done_btn)
 	foot.add_child(_done_btn)
 
 

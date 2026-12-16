@@ -23,7 +23,7 @@ func _ready() -> void:
 	var stage := PanelContainer.new()
 	stage.add_theme_stylebox_override("panel",StyleBoxEmpty.new())
 	stage.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	stage.draw.connect(HoloFrame.draw_stage.bind(stage))
+	HoloFrame.instrument(stage)
 	add_child(stage)
 	stage.add_child(view)
 	sample.preview = true
@@ -43,15 +43,18 @@ func _ready() -> void:
 	for line in [title,count,hint]:
 		line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		line.add_theme_color_override("font_color",Color.WHITE if line == title else HoloFrame.EDGE)
-		line.add_theme_font_size_override("font_size",22 if line == title else 15)
+		line.add_theme_font_size_override("font_size",24 if line == title else (18 if line == hint else 15))
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(hint)
 	var tools := HBoxContainer.new()
+	tools.alignment = BoxContainer.ALIGNMENT_CENTER
+	tools.add_theme_constant_override("separation",12)
 	add_child(tools)
 	action = HoloFrame.nav_button("",equip,true)
-	action.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	HoloFrame.compact(action)
 	tools.add_child(action)
-	hats.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hats.custom_minimum_size = Vector2(128,36)
+	hats.add_theme_font_size_override("font_size",16)
 	hats.add_theme_stylebox_override("normal",HoloFrame.glass(0.9,0.6,6))
 	hats.add_item(tr("No hat"))
 	hats.set_item_metadata(0,"")
@@ -64,7 +67,7 @@ func _ready() -> void:
 	if orbit:
 		encounters = orbit.get_node_or_null("PetFriends") as Encounters
 	route = HoloFrame.nav_button("",_track,true)
-	route.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	HoloFrame.compact(route)
 	tools.add_child(route)
 	hats.item_selected.connect(func(i: int) -> void:
 		if index == Cat.chosen():
@@ -103,7 +106,6 @@ func _update() -> void:
 	title.text = "%s   ·   %s" % [Cat.NAMES[index],tr(Cat.COATS[index])]
 	count.text = "%02d   /   %02d" % [index+1,Cat.NAMES.size()]
 	route.visible = not known and is_instance_valid(encounters) and encounters.spots.has(index)
-	hats.visible = not route.visible
 	if route.visible:
 		var tracked := Waypoint.personal_pet()
 		route.disabled = tracked == "" and Waypoint.personal_point() != Vector3.ZERO
@@ -114,7 +116,13 @@ func _update() -> void:
 		if walking and hats.get_item_metadata(i) == Cat.current_hat():
 			hats.select(i)
 	action.disabled = not known
-	action.text = tr("Walk alone") if walking else (tr("Walk together") if known else tr("Not yet friends"))
+	action.visible = known
+	action.set_meta("selected",walking)
+	action.queue_redraw()
+	hats.visible = walking
+	route.set_meta("selected",Waypoint.personal_pet() == Cat.NAMES[index])
+	route.queue_redraw()
+	action.text = tr("Walking together") if walking else (tr("Walk together") if known else tr("Not yet friends"))
 	hint.text = Designs.companion_text(index)
 	if not known:
 		hint.text = tr("Look about %d m from Landing Yard along the Garden Row road. Give a treat to make friends.") % Cat.METRES[index]
