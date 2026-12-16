@@ -1015,15 +1015,30 @@ static func cooling_tower(b: KitMesh.Builder, c: Vector3, h: float, rb: float, b
 	# Basin kerb (low, with gaps) and the water / sludge.
 	b.add("concrete", ring(rb + 1.4, rb + 2.0, -0.1, 0.45, 40, 330.0), t * Transform3D(Basis(Vector3.UP, 0.3), Vector3.ZERO))
 	b.add("water", KitMesh.bevel_cylinder(rb + 1.5, 0.05, 0.01, 40), x(c + Vector3(0, 0.12, 0)))
-	# Inner fill packs and a catwalk at the throat.
-	for k4: int in 6:
+	# Three diameters span six attachment points. Stop inside the wall.
+	for k4: int in 3:
 		var a4: float = TAU * k4 / 6.0
-		b.rod("dark_steel", c + Vector3(cos(a4) * (rw - 0.4), yw, sin(a4) * (rw - 0.4)), c + Vector3(cos(a4 + PI) * (rw - 0.4), yw, sin(a4 + PI) * (rw - 0.4)), 0.12, 5)
+		b.rod("dark_steel", c + Vector3(cos(a4) * (rw - 0.25), yw, sin(a4) * (rw - 0.4)), c + Vector3(cos(a4 + PI) * (rw - 0.25), yw, sin(a4 + PI) * (rw - 0.4)), 0.12, 5)
 	KitProps.ladder(b, Transform3D(Basis(Vector3.UP, 0.0), c + Vector3(0, 0.0, rb + 0.35)), leg_h)
 	if restored:
 		for yb: float in [h * 0.32, h * 0.52]:
 			b.add("leaves", KitMesh.lathe(PackedVector3Array([Vector3(rad.call(yb) + 0.02, yb, 1), Vector3(rad.call(yb) + 0.3, yb + 0.3, 0), Vector3(rad.call(yb + 2.6) + 0.3, yb + 2.3, 0), Vector3(rad.call(yb + 2.6) + 0.02, yb + 2.6, 1)]), 36), t)
-		b.add("trim:warm", ring(rt + 0.02, rt + 0.1, h - 0.6, h - 0.52, 40), t)
+		b.add("trim:warm", ring(rad.call(h - 0.6) - 0.08, rt + 0.1, h - 0.6, h - 0.52, 40), t)
+
+
+## Two independent spans. Keep the approach between the gateposts clear.
+static func switchyard_rail(b: KitMesh.Builder, centre: Vector3) -> void:
+	for side: float in [-1.0, 1.0]:
+		for i: int in 3:
+			var foot := centre + Vector3(side * (3.0 + 3.0 * i), 0, 0)
+			b.box("concrete", Vector3(0.38, 0.58, 0.38), x(foot + Vector3.UP * 0.05), 0.025)
+			b.rod("dark_steel", foot + Vector3.UP * 0.3, foot + Vector3.UP * 2.0, 0.055, 6)
+			if i == 0:
+				b.rod("paint:rail", foot + Vector3.UP * 1.86, foot + Vector3.UP * 2.03, 0.058, 6)
+			if i < 2:
+				for height: float in [0.8, 1.8]:
+					var joint := foot + Vector3.UP * height
+					b.rod("steel", joint, joint + Vector3.RIGHT * (side * 3.0), 0.035, 6)
 
 
 static func _cooling_towers(kit: AnvilEnv, root: Node3D, stage: int, restoration: float, v: Var) -> Array[Callable]:
@@ -1065,17 +1080,17 @@ static func _cooling_towers(kit: AnvilEnv, root: Node3D, stage: int, restoration
 			var p: Vector3 = ty + Vector3(-5.0 + k2 * 5.0, 0, 0)
 			b.box("concrete", Vector3(3.4, 0.5, 2.6), x(p + Vector3(0, 0.25, 0)), 0.05)
 			b.box("paint:main", Vector3(2.4, 2.6, 1.6), x(p + Vector3(0, 1.8, 0)), 0.08)
+			# Tie the cooling fins into upper and lower headers. The lid
+			# overhangs the casing so the seam catches low afternoon light.
+			b.box("dark_steel", Vector3(2.52, 0.12, 1.76), x(p + Vector3(0, 3.06, 0)), 0.025)
+			for y: float in [0.76, 2.64]:
+				b.rod("steel", p + Vector3(-1.12, y, 0.9), p + Vector3(1.12, y, 0.9), 0.09, 8)
 			for f: int in 6:
-				b.box("dark_steel", Vector3(0.06, 2.0, 0.5), x(p + Vector3(-1.0 + f * 0.4, 1.7, 1.05)), 0.01)
+				b.box("dark_steel", Vector3(0.06, 2.0, 0.5), x(p + Vector3(-1.0 + f * 0.4, 1.7, 1.02)), 0.01)
 			for q: int in 3:
 				b.add("paint:accent", KitMesh.lathe(PackedVector3Array([Vector3(0.18, 0, 1), Vector3(0.3, 0.1, 1), Vector3(0.2, 0.3, 1), Vector3(0.3, 0.5, 1), Vector3(0.2, 0.7, 1), Vector3(0.3, 0.9, 1), Vector3(0.06, 1.2, 0)]), 8), x(p + Vector3(-0.7 + q * 0.7, 3.1, 0)))
 			KitProps.cable(b, Transform3D.IDENTITY, p + Vector3(0, 4.3, 0), p + Vector3(5.0, 4.3, 0) if k2 < 2 else pump + Vector3(4.0, 6.0, 0), 0.6, 0.04)
-		for k3: int in 7:
-			if k3 == 3:
-				continue
-			var fa: Vector3 = ty + Vector3(-9.0 + k3 * 3.0, 0, 4.0)
-			b.rod("dark_steel", fa, fa + Vector3(0, 2.0, 0), 0.05, 4)
-			b.rod("steel", fa + Vector3(0, 1.8, 0), fa + Vector3(3.0, 1.8, 0), 0.03, 4)
+		switchyard_rail(b, ty + Vector3(0, 0, 4))
 		_clutter_spots(b, [Vector3(-16, 0, 14), Vector3(10, 0, 22), Vector3(-24, 0, 4), Vector3(-8, 0, 24)], [Vector3(-12, 0, 9), Vector3(13, 0, -9)])
 		if st == "restored":
 			_wall_garden(b, Transform3D(Basis(), pump + Vector3(-3.4, 0.5, 3.55)), 3.0, 3.2)

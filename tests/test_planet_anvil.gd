@@ -188,3 +188,24 @@ func test_planting_height_matches_triangles_across_the_dust_patch() -> void:
 		assert_lt(worst, 0.001, name_)
 	root.free()
 	kit.free()
+
+
+func test_switchyard_rails_end_at_posts_and_leave_the_gate_open() -> void:
+	var b := KitMesh.Builder.new()
+	AnvilHubs.switchyard_rail(b, Vector3.ZERO)
+	var posts := {}
+	for v: Vector3 in b.surf["dark_steel"][0]:
+		posts[roundi(v.x)] = true
+	assert_eq(posts.size(), 6)
+	var joins := {}
+	var crosses_gate := false
+	var rails: PackedVector3Array = b.surf["steel"][0]
+	var indices: PackedInt32Array = b.surf["steel"][4]
+	for i: int in range(0, indices.size(), 3):
+		var x0 := rails[indices[i]].x
+		for k: int in 3:
+			var v := rails[indices[i + k]]
+			crosses_gate = crosses_gate or v.x * x0 < 0.0 or absf(v.x) < 2.99
+			joins[roundi(v.x)] = true
+	assert_false(crosses_gate)
+	assert_eq(joins, posts, "both ends of each rail meet a post")
