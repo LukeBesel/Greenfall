@@ -4692,8 +4692,8 @@ msgid "Pick %s at the rocket. I'm riding inside this time!"
 msgstr "Wähl an der Rakete %s. Diesmal fliege ich drinnen mit!"
 
 #: systems/glim/glim_guide.gd:536
-msgid "Fly to {base}. Wake it to earn {reward}."
-msgstr "Flieg nach {base}. Weck die Basis und hol dir {reward}."
+msgid "Keep cleaning or fly to {base}. Wake it to earn {reward}."
+msgstr "Putz hier weiter oder flieg nach {base}. Weck die Basis und hol dir {reward}."
 
 #: systems/glim/glim_guide.gd:550
 msgid "I checked twice, Lumi. We cleared the streets in all ten towns!"

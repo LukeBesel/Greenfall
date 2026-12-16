@@ -1540,7 +1540,10 @@ func test_mirror_sales_help_fund_the_truck_without_spending_the_repair_parts() -
 	world.fleet.crew.units[0].hub = 17
 	assert_string_contains(guide.next_cue(card).text, "Haul Bug")
 	GameState.currencies["cubes"] = BigNum.from_float(200150)
-	assert_string_contains(guide.next_cue(card).text, "Fly")
+	var invitation := guide.next_cue(card)
+	assert_string_contains(invitation.text, "Keep cleaning or fly to")
+	assert_string_contains(invitation.text, card.flight_destination(card.chain[0]))
+	assert_eq(card.target_hex, 13, "an optional flight leaves the cleanup marker in place")
 
 
 func test_wind_pump_prices_help_fund_the_next_repair_without_replacing_the_marker() -> void:

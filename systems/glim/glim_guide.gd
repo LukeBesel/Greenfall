@@ -533,7 +533,7 @@ func task_cue(d: Dictionary, target: Dictionary, ob: Objectives) -> Dictionary:
 		cue["id"] = "%s/%d" % [id, next]
 		var town := HubPlan.hub_name(region, next)
 		var work := _trade_tip(ob, sites.purpose, next, town) if region == "ochre" and target.get("to") == "hex" else ""
-		cue["text"] = work if work != "" else tr("Fly to {base}. Wake it to earn {reward}.").format({"base": town, "reward": reward})
+		cue["text"] = work if work != "" else tr("Keep cleaning or fly to {base}. Wake it to earn {reward}.").format({"base": town, "reward": reward})
 		return cue
 	if d.has("_drill_option") and target.get("to") == "hex":
 		# One invitation across every five-percent marker and Continue.
