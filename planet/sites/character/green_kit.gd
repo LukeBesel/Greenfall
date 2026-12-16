@@ -79,7 +79,9 @@ static func apply(mi: MeshInstance3D, state: String, powered: bool) -> void:
 			mi.set_surface_override_material(i, finish(key, state))
 		elif key == "leaves":
 			mi.set_surface_override_material(i, garden_leaves(state))
-		elif am.surface_get_name(i) == "foliage":
+		elif key == "hedge_leaf":
+			mi.set_surface_override_material(i, FloraKit.material())
+		elif key == "foliage":
 			mi.set_surface_override_material(i, FloraKit.material_near_fade())
 
 
@@ -308,24 +310,52 @@ static func picket(b: KitMesh.Builder, a: Vector3, c: Vector3, h: float = 0.9, g
 			box(b, key, Vector3(0.07, h - 0.06, 0.02), Transform3D(Basis(Vector3.UP, yaw) * Basis(Vector3(1, 0, 0), deg_to_rad(tilt)), q + Vector3(0, (h - 0.06) * 0.5, 0.02)), 0.0)
 
 
-## A shadowed core and overlapping uneven crowns. Keep the old sequence
-## of builder random draws so neighbouring garden props stay in place.
-static func hedge(b: KitMesh.Builder, a: Vector3, c: Vector3, h: float = 1.1, w: float = 0.8) -> void:
+## Keep a low, shaded interior in every season. The repaired garden
+## adds wind-driven sprays over it, including shoots at pavement level.
+static func hedge(b: KitMesh.Builder, green: KitMesh.Builder, a: Vector3, c: Vector3, h: float = 1.1, w: float = 0.8) -> void:
 	var l := a.distance_to(c)
 	if l < 0.5:
 		return
 	var dir := (c - a) / l
 	var bs := Basis(Vector3.UP, atan2(-dir.z, dir.x))
-	bx(b, "leaves", Vector3(l, h * 0.65, w * 0.78), Transform3D(bs, (a + c) * 0.5 + Vector3.UP * h * 0.325))
+	bx(b, "leaves", Vector3(l, h * 0.46, w * 0.58), Transform3D(bs, (a + c) * 0.5 + Vector3.UP * h * 0.23))
+	# Preserve the two original seed draws per group and leave the green
+	# builder's random stream alone so trees stay put across save versions.
 	var n := int(l / 2.5)
 	for k in n:
 		var phase := b.rng.randf()
 		var seed_value := b.rng.randf()
-		for j in 3:
-			var p := a + dir * (k + (j + 0.5) / 3.0) * l / n
-			var size := Vector3(l / n * 0.29, h * (0.8 + 0.22 * sin(phase * TAU + j)), w * 0.72)
-			var shape := bs * Basis(Vector3.UP, phase * 0.45 - 0.22) * Basis.from_scale(size)
-			b.add("leaves", KitMesh.pebble((k + j) % 4), Transform3D(shape, p + Vector3.UP * h * 0.29), seed_value)
+		var p := a + dir * (k + 0.5) * l / n
+		var size := Vector3(l / n * 0.64, h * 0.66, w * 0.58)
+		b.add("leaves", KitMesh.pebble(k % 4), Transform3D(bs * Basis.from_scale(size), p + Vector3.UP * h * 0.22), seed_value)
+		var count := ceili(l / n / 0.56)
+		for j in count:
+			var along := (k + (j + 0.5) / count) * l / n
+			var turn := phase * TAU + j * 2.4
+			var tip := a + dir * along + Vector3.UP * h * (0.57 + 0.12 * sin(turn))
+			var fork := bs * Basis(Vector3.UP, turn) * Basis.from_scale(Vector3(w, h * 0.66, w))
+			green.add("hedge_leaf", Town._crown(j % 4), Transform3D(fork, tip), phase, 0.95)
+			for side: float in [-1.0, 1.0]:
+				var foot := a + dir * along + bs.z * w * side * (0.39 + 0.07 * cos(turn))
+				var reach := 0.67 + 0.14 * sin(turn + side)
+				var tuft := bs * Basis(Vector3.UP, 0.35 * sin(turn)) * Basis.from_scale(Vector3(0.86, reach, 0.47))
+				green.add("hedge_leaf", _verge(), Transform3D(tuft, foot), seed_value)
+
+
+## The leaf spray tile has a cutout silhouette. Root it slightly inside
+## the soil and bend the tips outwards to hide the straight lawn seam.
+static func _verge() -> Array:
+	return KitMesh._prim("garden_verge", func() -> Array:
+		var v := PackedVector3Array()
+		var normals := PackedVector3Array()
+		var colors := PackedColorArray()
+		var uv := PackedVector2Array()
+		for q: Vector2 in [Vector2.ZERO, Vector2.RIGHT, Vector2.ONE, Vector2.DOWN]:
+			v.append(Vector3(q.x - 0.5, q.y - 0.055, (q.x - 0.5) * q.y))
+			normals.append(Vector3(q.x - 0.5, 1.0, 0.0).normalized())
+			colors.append(Color(0.035 * q.y, lerpf(0.32, 0.88, q.y), 0.5, 0.5))
+			uv.append(Vector2(1.012 + q.x * 0.976, 0.988 - q.y * 0.976) * 0.25)
+		return [v, normals, colors, uv, PackedInt32Array([0, 1, 2, 0, 2, 3])])
 
 
 ## Water butt (rain barrel) with a lid and a tap.

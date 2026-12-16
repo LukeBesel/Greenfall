@@ -60,7 +60,7 @@ func _block(c: BaseCharacter, r: Rect2, role: String, i: int) -> void:
 	# lawn under the whole block (dry khaki while broken, green from repaired)
 	K.bx(bs["g"], K.LAWN, Vector3(h * 2.0 + 0.6, 0.04, h * 2.0 + 0.6), K.x(Vector3(0, 0.02, 0)))
 	K.bx(bs["d"], K.STRAW, Vector3(h * 2.0 + 0.6, 0.04, h * 2.0 + 0.6), K.x(Vector3(0, 0.02, 0)))  # rank dry grass
-	_hedge_ring(s, h)
+	_hedge_ring(s, bs["g"], h)
 	match role:
 		"store":
 			_store(c, tb, bs, h)
@@ -180,6 +180,41 @@ func _orchard(c: BaseCharacter, tb: Transform3D, bs: Dictionary, h: float) -> vo
 	_bench(s, K.x(Vector3(3.2, 0, h - 2.2), Vector3(0, 180, 0)))
 
 
+## The seed store uses the same footprint as the other brick cottages.
+## Build the loading doors clear of the cottage sill and drain the canopy
+## away from the facade. Keep the hatch fittings in the existing batches.
+func _loading_bay(s: KitMesh.Builder, z: float) -> void:
+	var timber := "paint:#745138"
+	var frame := "paint:#52695f"
+	var cream := "paint:#d6c9ac"
+	# Two boarded leaves with steel straps, pull handles and a header.
+	K.bx(s, K.TIMBER_DARK, Vector3(2.55, 2.52, 0.18), K.x(Vector3(2.4, 1.53, z + 0.07)))
+	for side: float in [-1.0, 1.0]:
+		var x := 2.4 + side * 0.61
+		for k in 6:
+			K.bx(s, timber, Vector3(0.187, 2.35, 0.05), K.x(Vector3(x + (k - 2.5) * 0.2, 1.51, z + 0.18)))
+		for y: float in [0.56, 2.45]:
+			K.bx(s, "dark_steel", Vector3(0.74, 0.08, 0.04), K.x(Vector3(x + side * 0.25, y, z + 0.22)))
+		K.bx(s, "steel", Vector3(0.045, 0.36, 0.09), K.x(Vector3(2.4 + side * 0.13, 1.42, z + 0.24)))
+		K.bx(s, frame, Vector3(0.13, 2.6, 0.16), K.x(Vector3(2.4 + side * 1.29, 1.55, z + 0.13)))
+	K.bx(s, frame, Vector3(2.79, 0.14, 0.24), K.x(Vector3(2.4, 2.79, z + 0.13)))
+	# Recessed six-pane window over the seed crates.
+	K.bx(s, "glass", Vector3(2.1, 1.23, 0.06), K.x(Vector3(-3.63, 2.13, z + 0.02)))
+	for i in 4:
+		K.bx(s, frame, Vector3(0.07, 1.3, 0.12), K.x(Vector3(-4.68 + 0.7 * i, 2.13, z + 0.06)))
+	for i in 3:
+		K.bx(s, frame, Vector3(2.2, 0.065, 0.12), K.x(Vector3(-3.63, 1.51 + i * 0.62, z + 0.06)))
+	K.bx(s, cream, Vector3(2.32, 0.105, 0.24), K.x(Vector3(-3.63, 1.43, z + 0.1)))
+	# Folded metal drip edge and seams on the sloping awning.
+	var awning := K.x(Vector3(1.6, 2.91, z + 0.84), Vector3(10, 0, 0))
+	K.bx(s, frame, Vector3(6.0, 0.08, 1.8), awning)
+	K.bx(s, "dark_steel", Vector3(6.04, 0.13, 0.07), awning * K.x(Vector3(0, -0.025, 0.9)))
+	for i in 11:
+		K.bx(s, "dark_steel", Vector3(0.024, 0.04, 1.8), awning * K.x(Vector3(i * 0.59 - 2.95, 0.05, 0)))
+	for x: float in [-1.2, 4.4]:
+		s.rod("dark_steel", Vector3(x, 1.9, z), Vector3(x, 2.77, z + 1.42), 0.04, 6)
+
+
 ## The seed store: a brick store with a tiled roof facing the yard, a canopy over its doors, sacks on
 ## pallets and seed trays; raised beds and water butts behind it.
 func _store(c: BaseCharacter, tb: Transform3D, bs: Dictionary, h: float) -> void:
@@ -187,13 +222,12 @@ func _store(c: BaseCharacter, tb: Transform3D, bs: Dictionary, h: float) -> void
 	var at := Vector2(0, 1.2)
 	K.cottage(s, K.x(Vector3(at.x, 0, at.y)), 10.0, 6.4, 3.8, K.BRICK, K.ROOF_TILE, false)
 	_solid(c, tb, at, Vector3(10.2, 6.0, 6.6))
-	# big doors, a sign board, a canopy on brackets
-	K.box(s, K.TIMBER_DARK, Vector3(2.4, 2.6, 0.1), K.x(Vector3(2.4, 1.6, at.y + 3.23)))
-	K.box(s, "paint:#2f4a36", Vector3(4.6, 0.8, 0.12), K.x(Vector3(0.6, 3.25, at.y + 3.26)))
-	K.box(s, "paint:#d8ccb0", Vector3(4.2, 0.1, 0.04), K.x(Vector3(0.6, 3.25, at.y + 3.33)))
-	K.box(s, "paint:#6a3a2c", Vector3(6.0, 0.08, 1.8), K.x(Vector3(1.6, 2.85, at.y + 4.0), Vector3(-14, 0, 0)))
-	for x: float in [-1.2, 4.4]:
-		s.rod("dark_steel", Vector3(x, 1.9, at.y + 3.2), Vector3(x, 2.75, at.y + 4.6), 0.04, 4)
+	var original := s.rng.state
+	_loading_bay(s, at.y + 3.2)
+	# Preserve the six previous facade draws for sacks and lamps.
+	s.rng.state = original
+	for i in 6:
+		s.rng.randf()
 	# sacks on pallets, trays of seedlings, a hand cart
 	for k: int in 2:
 		var pp := Vector3(-3.4 + k * 1.5, 0, at.y + 4.4)

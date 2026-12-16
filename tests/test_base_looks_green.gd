@@ -132,3 +132,20 @@ func test_store_and_lawns_keep_their_own_textures_after_mesh_batching() -> void:
 					assert_not_null(mat.normal_texture)
 					seen[key] = true
 	assert_eq(seen.size(), 4)
+
+
+func test_repaired_hedge_preserves_placement_seeds_and_limits_geometry() -> void:
+	const K := preload("res://planet/sites/character/green_kit.gd")
+	var base := KitMesh.Builder.new(93)
+	var live := KitMesh.Builder.new(94)
+	var expected := KitMesh.Builder.new(93)
+	var original_green := live.rng.state
+	K.hedge(base, live, Vector3.ZERO, Vector3.RIGHT * 7.5)
+	for i in 7:  # one core and two draws for each 2.5 m section
+		expected.rng.randf()
+	assert_eq(base.rng.state, expected.rng.state)
+	assert_eq(live.rng.state, original_green)
+	assert_false(base.surf.has("hedge_leaf"))
+	assert_eq(live.order, PackedStringArray(["hedge_leaf"]))
+	assert_gt(live.tri_count(), 0)
+	assert_lte(base.tri_count() + live.tri_count(), 360)

@@ -117,7 +117,7 @@ func _towers(c: BaseCharacter, tb: Transform3D, bs: Dictionary, h: float) -> voi
 	# a chain-link-free low wall round the works, a valve hut
 	K.shed(s, K.x(Vector3(6.5, 0, 6.0), Vector3(0, 180, 0)), 3.0, 2.6, 2.6, K.BRICK, K.ROOF)
 	_solid(c, tb, Vector2(6.5, 6.0), Vector3(3.2, 2.8, 2.8))
-	_hedge_ring(s, h, 4.0)
+	_hedge_ring(s, bs["g"], h, 4.0)
 	KitProps.lamp_post(s, K.x(Vector3(-2.5, 0, h - 1.4)), 4.4, "repaired")
 	lights.append_array(K.lamps(c, s, tb, 1))
 

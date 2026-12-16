@@ -88,15 +88,15 @@ func _bench(b: KitMesh.Builder, t: Transform3D) -> void:
 
 
 ## Clipped hedge round a block's local square of half-size h, a gate of `gate` m mid-side.
-func _hedge_ring(b: KitMesh.Builder, h: float, gate: float = 3.4) -> void:
+func _hedge_ring(b: KitMesh.Builder, green_layer: KitMesh.Builder, h: float, gate: float = 3.4) -> void:
 	for side: int in 4:
 		var rot := Basis(Vector3.UP, side * PI * 0.5)
 		var a: Vector3 = rot * Vector3(-h, 0, h)
 		var e: Vector3 = rot * Vector3(h, 0, h)
 		var m: Vector3 = (a + e) * 0.5
 		var dir: Vector3 = (e - a).normalized()
-		K.hedge(b, a, m - dir * gate * 0.5, 1.05, 0.75)
-		K.hedge(b, m + dir * gate * 0.5, e, 1.05, 0.75)
+		K.hedge(b, green_layer, a, m - dir * gate * 0.5, 1.05, 0.75)
+		K.hedge(b, green_layer, m + dir * gate * 0.5, e, 1.05, 0.75)
 
 
 ## Triangles in this layer's meshes (for the [base-look] line).
