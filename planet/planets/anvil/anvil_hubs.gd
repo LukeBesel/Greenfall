@@ -1400,27 +1400,55 @@ static func bucket_wheel(b: KitMesh.Builder, t: Transform3D, boom_pitch: float) 
 	b.rod("steel", deck * mast, deck * (root_p.lerp(tip, 0.55) + Vector3(0, 0.8, 0)), 0.04, 4)
 
 
+## Each pair of wheels runs along X. Keep both rails just below the
+## walker's step height and inside the apron on the land side of the wall.
+static func loader_running_gear(b: KitMesh.Builder, t: Transform3D) -> void:
+	for z: float in [-3.4, 3.4]:
+		b.box("steel", Vector3(40.0, 0.16, 0.2), t * x(Vector3(0, 0.08, z)), 0.02)
+		b.box("dark_steel", Vector3(7.2, 0.54, 0.82), t * x(Vector3(0, 0.95, z)), 0.05)
+		for axle: float in [-2.6, 2.6]:
+			var hub := Vector3(axle, 0.48, z)
+			b.rod("dark_steel", t * (hub - Vector3.BACK * 0.18), t * (hub + Vector3.BACK * 0.18), 0.32, 12)
+			# A bearing plate on each side carries the axle up to the girder.
+			for side: float in [-1.0, 1.0]:
+				b.box("paint:accent", Vector3(0.50, 0.62, 0.10), t * x(hub + Vector3(0, 0.18, side * 0.24)), 0.035)
+			b.rod("steel", t * (hub - Vector3.BACK * 0.32), t * (hub + Vector3.BACK * 0.32), 0.12, 8)
+
+
 ## A rail-mounted ship loader: a portal on two quay rails, a boom out over the canal with its
 ## belt, a telescopic chute down to the hold, a ladder and an operator's cab.
 static func ship_loader(b: KitMesh.Builder, t: Transform3D, reach: float) -> void:
+	loader_running_gear(b, t)
 	for sz: float in [-1.0, 1.0]:
 		for sx: float in [-1.0, 1.0]:
-			b.rod("paint:accent", t * Vector3(sx * 2.6, 0.8, sz * 3.4), t * Vector3(sx * 1.6, 11.0, sz * 1.8), 0.3, 8)
-		b.box("dark_steel", Vector3(7.2, 1.0, 1.0), t * x(Vector3(0, 0.6, sz * 3.4)), 0.06)
+			b.rod("paint:accent", t * Vector3(sx * 2.6, 1.1, sz * 3.4), t * Vector3(sx * 1.6, 11.0, sz * 1.8), 0.3, 8)
 	b.box("paint:main", Vector3(4.6, 2.6, 5.6), t * x(Vector3(0, 12.0, 0)), 0.1)
 	b.box("glass", Vector3(4.0, 0.9, 0.06), t * x(Vector3(0, 12.4, -2.83)), 0.01)
 	for sx2: float in [-0.9, 0.9]:
 		b.rod("paint:accent", t * Vector3(sx2, 12.6, -2.6), t * Vector3(sx2, 13.4, -2.6 - reach), 0.16, 6)
 		b.rod("paint:accent", t * Vector3(sx2, 11.0, -2.6), t * Vector3(sx2, 12.6, -2.6 - reach), 0.12, 6)
-	for k: int in int(reach / 1.6):
-		var z0: float = -2.6 - k * 1.6
-		b.rod("dark_steel", t * Vector3(-0.9, 11.0 + 1.6 * k / (reach / 1.6), z0), t * Vector3(0.9, 13.4 - 0.8 * (1.0 - k / (reach / 1.6)), z0 - 1.6), 0.04, 4)
-	b.box("rubber", Vector3(1.2, 0.1, reach), t * x(Vector3(0, 12.0, -2.6 - reach * 0.5), Vector3(-1.5, 0, 0)), 0.02)
-	var chute: Vector3 = Vector3(0, 12.2, -2.6 - reach + 0.6)
+	# The belt climbs between the lower and upper chords, supported by
+	# crossmembers. Finish the last bay at the tip even on shorter booms.
+	var bays := ceili(reach / 1.6)
+	for k in bays + 1:
+		var f := float(k) / bays
+		var cross := Vector3(0, 11.72 + f * 1.2, -2.6 - reach * f)
+		b.rod("dark_steel", t * (cross - Vector3.RIGHT * 0.9), t * (cross + Vector3.RIGHT * 0.9), 0.05, 6)
+		for side: float in [-0.9, 0.9]:
+			var low := Vector3(side, 11.0 + 1.6 * f, cross.z)
+			var high := Vector3(side, 12.6 + 0.8 * f, cross.z)
+			b.rod("dark_steel", t * low, t * high, 0.05, 6)
+			if k < bays:
+				b.rod("dark_steel", t * low, t * (high + Vector3(0, 0.8, -reach) / bays), 0.045, 6)
+	var belt := Vector3(0, 1.2, -reach)
+	b.box("rubber", Vector3(1.2, 0.1, belt.length()), t * Transform3D(Basis.looking_at(belt.normalized()), Vector3(0, 11.81, -2.6) + belt * 0.5), 0.02)
+	var chute := Vector3(0, 12.87, -2.6 - reach + 0.6)
 	b.cyl("paint:main", 0.7, 2.0, t * x(chute - Vector3(0, 2.0, 0)), 0.05, 12)
 	b.cyl("dark_steel", 0.55, 3.4, t * x(chute - Vector3(0, 5.2, 0)), 0.04, 12)
 	b.cyl("dark_steel", 0.42, 2.6, t * x(chute - Vector3(0, 7.6, 0)), 0.04, 12)
-	KitProps.ladder(b, t * x(Vector3(2.3, 0.8, 3.0)), 10.4)
+	b.box("dark_steel", Vector3(1.4, 0.16, 1.1), t * x(Vector3(1.5, 10.86, 3.25)), 0.03)
+	b.box("dark_steel", Vector3(0.62, 9.7, 0.12), t * x(Vector3(1.5, 6.0, 3.4)), 0.02)
+	KitProps.ladder(b, t * x(Vector3(1.5, 1.18, 3.46)), 9.76)
 
 
 static func _ore_dock(kit: AnvilEnv, root: Node3D, stage: int, restoration: float, v: Var) -> Array[Callable]:
@@ -1464,8 +1492,6 @@ static func _ore_dock(kit: AnvilEnv, root: Node3D, stage: int, restoration: floa
 	steps.append(func() -> void:
 		var b := _b(stage, 669 + v.seed_v, pal)
 		var lx: float = -6.0 if v.alt != 2 else 12.0
-		for sx: float in [-2.6, 2.6]:
-			b.box("steel", Vector3(0.2, 0.16, 40.0), x(Vector3(lx + sx, 0.08, -19.0), Vector3(0, 90, 0)), 0.02)
 		ship_loader(b, x(Vector3(lx, 0, -19.0)), 9.0)
 		for k: int in 3:
 			hopper(b, x(Vector3(16.0 + k * 8.0, 0, -15.5)))
@@ -1475,7 +1501,8 @@ static func _ore_dock(kit: AnvilEnv, root: Node3D, stage: int, restoration: floa
 		_clutter_spots(b, [Vector3(14, 0, 10), Vector3(-6, 0, 22), Vector3(22, 0, 20), Vector3(-30, 0, -8)], [Vector3(-13, 0, -10), Vector3(13, 0, 8)])
 		if st == "restored":
 			for k2: int in 3:
-				_planter_line(b, x(Vector3(-30.0 + k2 * 12.0, 0, -22.4)), 4.0)
+				# Seat each planter on the coping between bollards, clear of the rail.
+				_planter_line(b, x(Vector3(-35.0 + k2 * 10.0, 1.845, zc + cw * 0.5 + 0.5)), 4.0)
 		node(b, root, "Dock", pw))
 	# Ore stockpiles: long ridges under the reclaimer and by the hoppers.
 	steps.append(func() -> void:

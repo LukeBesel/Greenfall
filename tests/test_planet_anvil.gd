@@ -240,3 +240,32 @@ func test_quarry_spill_follows_the_wall_and_buries_its_edges() -> void:
 					assert_lt(offset.y, 0.0)
 				elif j == 5:
 					assert_gt(offset.y, 0.0)
+
+
+func test_ship_loader_has_two_tracks_under_all_four_wheels() -> void:
+	# Both loader offsets must keep a clear lane beneath the portal.
+	for lx: float in [-6.0, 12.0]:
+		var b := KitMesh.Builder.new()
+		var origin := Vector3(lx, 0, -19)
+		AnvilHubs.loader_running_gear(b, Transform3D(Basis.IDENTITY, origin))
+		var rail_ends := {}
+		var rail_height := 0.0
+		for v: Vector3 in b.surf["steel"][0]:
+			var p := v - origin
+			if absf(p.x) < 19.0:
+				continue
+			rail_ends[Vector2i(signi(roundi(p.x)), signi(roundi(p.z)))] = true
+			rail_height = maxf(rail_height, p.y)
+			assert_lt(absf(absf(p.z) - 3.4), 0.101)
+		assert_eq(rail_ends.size(), 4)
+		assert_almost_eq(rail_height, 0.16, 0.001)
+		var wheels := {}
+		for v: Vector3 in b.surf["dark_steel"][0]:
+			var p := v - origin
+			if p.y > rail_height + 0.001:
+				continue
+			assert_almost_eq(p.y, rail_height, 0.001)
+			assert_almost_eq(absf(p.x), 2.6, 0.001)
+			assert_lt(absf(absf(p.z) - 3.4), 0.181)
+			wheels[Vector2i(signi(roundi(p.x)), signi(roundi(p.z)))] = true
+		assert_eq(wheels.size(), 4)
