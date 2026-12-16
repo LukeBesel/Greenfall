@@ -22,6 +22,8 @@ var fill: DirectionalLight3D
 var _quad: MeshInstance3D
 var _mat: ShaderMaterial
 var _base_disk_scale: float = 1.2
+var _scaled_sky: PhysicalSkyMaterial
+var _last_scale := -1.0
 
 
 ## The suns for a planet: {a: {color, size, energy}, b: {color, size, energy, separation}} from the
@@ -71,17 +73,29 @@ func setup(p_planet: String, sky_mat: PhysicalSkyMaterial) -> void:
 	b = s["b"]
 	separation_deg = separation_of(s)
 	if sky_mat:
-		_base_disk_scale = sky_mat.sun_disk_scale
-		sky_mat.sun_disk_scale = _base_disk_scale * float(a.get("size", 1.0))
-	fill = DirectionalLight3D.new()
-	fill.name = "CompanionFill"
-	fill.shadow_enabled = false  # performance: the primary carries the shadows
+		if sky_mat != _scaled_sky or not is_equal_approx(sky_mat.sun_disk_scale, _last_scale):
+			_base_disk_scale = sky_mat.sun_disk_scale
+		_scaled_sky = sky_mat
+		_last_scale = _base_disk_scale * float(a.get("size", 1.0))
+		sky_mat.sun_disk_scale = _last_scale
+	# Planet environments can reconfigure the director after setup. Keep
+	# one light and disc so no untracked billboard remains at the origin.
+	if not fill:
+		fill = DirectionalLight3D.new()
+		fill.name = "CompanionFill"
+		fill.shadow_enabled = false
+		fill.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
+		add_child(fill)
+		_mat = ShaderMaterial.new()
+		_mat.shader = preload("res://art/shaders/sun_disc.gdshader")
+		_quad = MeshInstance3D.new()
+		_quad.material_override = _mat
+		_quad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_quad.extra_cull_margin = 2000.0
+		add_child(_quad)
+	_quad.hide()
 	fill.light_color = color_of(b.get("color"), DEFAULT_B["color"])
 	fill.light_energy = 0.0
-	fill.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY  # the PhysicalSky draws one disc; ours draws this one
-	add_child(fill)
-	_mat = ShaderMaterial.new()
-	_mat.shader = preload("res://art/shaders/sun_disc.gdshader")
 	_mat.set_shader_parameter("color", fill.light_color)
 	var q := QuadMesh.new()
 	# The PhysicalSky sun is ~0.5 deg x sun_disk_scale; the companion is b.size of the primary.
@@ -90,12 +104,7 @@ func setup(p_planet: String, sky_mat: PhysicalSkyMaterial) -> void:
 	var half: float = tan(deg_to_rad(quad_deg) * 0.5) * DIST
 	q.size = Vector2(half * 2.0, half * 2.0)
 	_mat.set_shader_parameter("disc_r", 1.0 / 8.0)
-	_quad = MeshInstance3D.new()
 	_quad.mesh = q
-	_quad.material_override = _mat
-	_quad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	_quad.extra_cull_margin = 2000.0
-	add_child(_quad)
 
 
 ## Direction toward the companion, given the direction toward the primary: the same elevation band,
@@ -123,4 +132,4 @@ func update(sun: DirectionalLight3D, sun_up: float) -> void:
 		_mat.set_shader_parameter("fade", b_up)
 		_mat.set_shader_parameter("energy", clampf(0.6 + float(b.get("energy", 0.25)) * 2.0, 0.6, 2.0))
 		_mat.set_shader_parameter("halo", lerpf(0.5, 0.25, sun_up))
-	_quad.visible = b_up > 0.001
+	_quad.visible = cam != null and b_up > 0.001

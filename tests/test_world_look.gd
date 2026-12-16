@@ -392,3 +392,22 @@ func test_every_sky_has_two_suns() -> void:
 	sd.time_of_day = 0.0
 	sd._apply()
 	assert_false(sd.binary.fill.visible, "both suns are down at midnight")
+
+
+func test_reconfiguring_binary_sun_reuses_disc_and_light() -> void:
+	var pair := BinarySun.new()
+	add_child_autofree(pair)
+	var sky := PhysicalSkyMaterial.new()
+	sky.sun_disk_scale = 1.2
+	pair.setup("verdance", sky)
+	var original_light := pair.fill
+	var original_disc := pair._quad
+	pair.setup("anvil", sky)
+	var scale_after_change := sky.sun_disk_scale
+	pair.setup("anvil", sky)
+	assert_eq(pair.get_child_count(), 2, "no stale sun at the landing pad")
+	assert_same(pair.fill, original_light)
+	assert_same(pair._quad, original_disc)
+	assert_false(pair._quad.visible, "wait for the first camera placement")
+	assert_almost_eq(sky.sun_disk_scale, 1.2 * float(pair.a["size"]), 0.0001)
+	assert_almost_eq(sky.sun_disk_scale, scale_after_change, 0.0001)
