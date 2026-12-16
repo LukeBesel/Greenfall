@@ -225,6 +225,21 @@ static func windscreen() -> StandardMaterial3D:
 	return pane
 
 
+## Flat sash panes with normalized UVs and a stable per-pane seed.
+static func sash(powered: bool, state: String) -> ShaderMaterial:
+	var damaged := state == "broken"
+	var lit := powered and not damaged
+	var key := "sash:%s:%s" % [lit, damaged]
+	if not _cache.has(key):
+		var m := ShaderMaterial.new()
+		m.resource_name = key
+		m.shader = preload("res://art/kit/sash.gdshader")
+		m.set_shader_parameter("powered", lit)
+		m.set_shader_parameter("damaged", damaged)
+		_cache[key] = m
+	return _cache[key]
+
+
 ## Window glass. powered: warm interior glow (lit windows read at night).
 static func glass(powered: bool = false, state: String = "repaired") -> StandardMaterial3D:
 	var key: String = "glass:%s:%s" % [powered, state]
@@ -439,6 +454,8 @@ static func for_key(key: String, state: String = "repaired", powered: bool = tru
 			return rubber()
 		"windscreen":
 			return windscreen()
+		"sash":
+			return sash(powered, state)
 		"glass":
 			return glass(powered, state)
 		"glasshouse":

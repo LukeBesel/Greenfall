@@ -313,7 +313,7 @@ static func window(b: KitMesh.Builder, t: Transform3D, size: Vector2, boarded: b
 		for k: int in 3:
 			b.box("rusty", Vector3(size.x + 0.2, 0.22, 0.05), t * x(Vector3(0, -size.y * 0.3 + k * size.y * 0.3, 0.06), Vector3(0, 0, b.rng.randf_range(-12, 12))), 0.01)
 	else:
-		b.box("glass", Vector3(size.x - 0.14, size.y - 0.14, 0.04), t * x(Vector3(0, 0, 0.03)), 0.005)
+		b.add("sash", KitMesh.quad(size - Vector2(0.14, 0.14)), t * x(Vector3(0, 0, 0.05)))
 		b.box("paint:main", Vector3(size.x - 0.1, 0.06, 0.06), t * x(Vector3(0, 0, 0.05)), 0.01)
 
 

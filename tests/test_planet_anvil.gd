@@ -107,7 +107,7 @@ func test_canteen_entry_has_grounded_steps_and_no_glass_across_door() -> void:
 	AnvilHubs.canteen(b, root, Transform3D.IDENTITY, "CANTEEN")
 	root.free()
 	var front_glass := false
-	for v: Vector3 in b.surf["glass"][0]:
+	for v: Vector3 in b.surf["sash"][0]:
 		if v.z > 4.49:
 			front_glass = true
 			assert_true(absf(v.x) > 0.75 or v.y > 3.01, "keep the door and lintel clear")
@@ -120,3 +120,18 @@ func test_canteen_entry_has_grounded_steps_and_no_glass_across_door() -> void:
 			top = maxf(top, v.y)
 	assert_almost_eq(foot, 0.0, 0.01, "steps meet the pavement")
 	assert_almost_eq(top, 0.5, 0.01, "steps meet the threshold")
+
+
+func test_sash_shares_one_material_and_only_lights_intact_powered_rooms() -> void:
+	var panes := KitMesh.Builder.new(555)
+	for i: int in 2:
+		AnvilHubs.window(panes, Transform3D(Basis(), Vector3.RIGHT * i * 3.0), Vector2(1.6, 2.4), false)
+	var surface: Array = panes.surf["sash"]
+	assert_eq(surface[0].size(), 8, "four vertices per pane")
+	assert_eq(surface[4].size(), 12, "two triangles per pane")
+	assert_ne(surface[2][0].b, surface[2][4].b, "window shades vary in a single batch")
+	var lit := KitMat.for_key("sash", "restored", true) as ShaderMaterial
+	assert_same(lit, KitMat.for_key("sash", "repaired", true))
+	assert_true(lit.get_shader_parameter("powered"))
+	assert_false(KitMat.sash(true, "broken").get_shader_parameter("powered"))
+	assert_false(KitMat.sash(false, "restored").get_shader_parameter("powered"))
