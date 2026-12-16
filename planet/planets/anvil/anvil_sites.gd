@@ -120,6 +120,36 @@ static func eff(stage: int, restoration: float) -> float:
 
 # --- Shared pieces ------------------------------------------------------------------------------
 
+## Temporary planting surface. Each sector is spanned by two radial steps.
+## In those coordinates x + y is the ring number. Follow the same diagonal
+## as ground_patch so even the sloping rim matches the rendered triangles.
+class PlantingSurface:
+	const SECTORS := 96
+	const RINGS := 28
+	var heights := PackedFloat32Array()
+	var spokes := PackedVector2Array()
+
+	func height(x: float, z: float) -> float:
+		var p := Vector2(x, z)
+		var j := clampi(floori(fposmod(p.angle(), TAU) * SECTORS / TAU), 0, SECTORS - 1)
+		var a := spokes[j]
+		var b := spokes[j + 1]
+		var det := a.cross(b)
+		var u := maxf(p.cross(b) / det, 0.0)
+		var v := maxf(a.cross(p) / det, 0.0)
+		var ring := u + v
+		if ring > RINGS - 1:
+			return INF
+		var i := mini(floori(ring), RINGS - 2)
+		var f := ring - i
+		var k := j * RINGS + i
+		if i > 0 and v <= i * (1.0 - f):
+			var w := v / i
+			return heights[k] * (1.0 - f - w) + heights[k + 1] * f + heights[k + RINGS] * w
+		var w := u / (i + 1)
+		return heights[k + 1] * w + heights[k + RINGS] * (1.0 - f) + heights[k + RINGS + 1] * (f - w)
+
+
 ## The site's own ground: a noisy-edged disc of dust with low bumps, dipping under at the rim so it
 ## melts into whatever surface the site is placed on.
 static func ground_patch(kit: AnvilEnv, root: Node3D, radius: float, seed_v: int) -> void:
@@ -129,11 +159,14 @@ static func ground_patch(kit: AnvilEnv, root: Node3D, radius: float, seed_v: int
 	nz.frequency = 0.05
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var na: int = 96
-	var nr: int = 28
+	var na := PlantingSurface.SECTORS
+	var nr := PlantingSurface.RINGS
+	var surface := PlantingSurface.new()
+	root.set_meta("planting_surface", surface)
 	for j: int in na + 1:
 		var a: float = TAU * float(j % na) / na
 		var edge_r: float = radius * (1.0 + nz.get_noise_1d(a * 9.0) * 0.12)
+		surface.spokes.append(Vector2(cos(a), sin(a)) * edge_r / (nr - 1))
 		for i: int in nr:
 			var u: float = float(i) / (nr - 1)
 			var rr: float = edge_r * u
@@ -142,6 +175,7 @@ static func ground_patch(kit: AnvilEnv, root: Node3D, radius: float, seed_v: int
 			var y: float = nz.get_noise_2d(x, z) * 0.35 * smoothstep(0.15, 0.5, u) - 0.3 * smoothstep(0.85, 1.0, u) - 0.03
 			if yard.is_finite():
 				y = lerpf(-0.04, y, smoothstep(13.0, 16.0, yard.distance_to(Vector3(x, 0, z))))
+			surface.heights.append(y)
 			st.add_vertex(Vector3(x, y, z))
 	for j: int in na:
 		for i: int in nr - 1:
@@ -182,6 +216,8 @@ static func edge_ring(kit: AnvilEnv, root: Node3D, radius: float, restoration: f
 ## Restored ground: zones of meadow grass with flowers, red-leaf thickets, lichen beds and bare
 ## dust, crossed by gravel paths; grass heights vary by zone and noise.
 static func ground_cover(kit: AnvilEnv, root: Node3D, radius: float, keep_r: float, restoration: float, seed_v: int) -> void:
+	var surface: PlantingSurface = root.get_meta("planting_surface")
+	root.remove_meta("planting_surface")
 	if restoration < 0.08:
 		return
 	var rng := RandomNumberGenerator.new()
@@ -244,17 +280,23 @@ static func ground_cover(kit: AnvilEnv, root: Node3D, radius: float, keep_r: flo
 			var lush: float = clampf(0.5 - zone * 1.6 + nz2.get_noise_2d(x, z) * 0.5, 0.0, 1.0)
 			var hgt: float = lerpf(0.25, 0.95, lush) * rng.randf_range(0.7, 1.25) * (0.7 if kind == 1 else 1.0)
 			var wid: float = rng.randf_range(0.8, 1.3) * (0.6 if kind == 1 else 1.0)
-			xfs.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(wid, hgt, wid)), Vector3(x, -0.02, z)))
+			var ground := surface.height(x, z)
+			if not is_finite(ground):
+				continue
+			xfs.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(wid, hgt, wid)), Vector3(x, ground - 0.035, z)))
 			var g := Color(0.28, 0.5, 0.17).lerp(Color(0.5, 0.52, 0.2), rng.randf() * (1.0 - lush))
 			g = g.lerp(Color(0.62, 0.22, 0.14), 0.25 * rng.randf() * (1.0 - lush))
 			cols.append(Color(g.r, g.g, g.b, rng.randf()))
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
 		mm.use_custom_data = true
+		mm.use_colors = kind == 1  # Preserve the petal mask on Compatibility.
 		mm.mesh = tuft if kind == 0 else flower
 		mm.instance_count = xfs.size()
 		for i: int in xfs.size():
 			mm.set_instance_transform(i, xfs[i])
+			if mm.use_colors:
+				mm.set_instance_color(i, Color.WHITE)
 			mm.set_instance_custom_data(i, cols[i])
 		var mmi := MultiMeshInstance3D.new()
 		mmi.name = "Plants_meadow" if kind == 0 else "Plants_flowers"
@@ -289,7 +331,10 @@ static func ground_cover(kit: AnvilEnv, root: Node3D, radius: float, keep_r: flo
 				continue
 			if near_path.call(x, z, 1.3):
 				continue
-			xf2.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * rng.randf_range(float(sc[0]), float(sc[1]))), Vector3(x, -0.05, z)))
+			var ground := surface.height(x, z)
+			if not is_finite(ground):
+				continue
+			xf2.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * rng.randf_range(float(sc[0]), float(sc[1]))), Vector3(x, ground - 0.05, z)))
 		mm2.instance_count = xf2.size()
 		for i: int in xf2.size():
 			mm2.set_instance_transform(i, xf2[i])

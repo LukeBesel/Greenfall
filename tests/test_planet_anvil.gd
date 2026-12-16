@@ -152,3 +152,39 @@ func test_site_soil_keeps_up_with_plants_without_changing_earned_cleanup() -> vo
 	assert_lt(full, 1.0)
 	assert_eq(kit.restore, 1.0)
 	kit.free()
+
+
+func test_planting_height_matches_triangles_across_the_dust_patch() -> void:
+	var kit := AnvilEnv.kit()
+	var root := Node3D.new()
+	root.set_meta("yard_centre", Vector3(17, 0, 2))
+	AnvilSites.ground_patch(kit, root, 48.0, 555)
+	var surface: AnvilSites.PlantingSurface = root.get_meta("planting_surface")
+	var ground := root.get_node("Ground") as MeshInstance3D
+	var faces := ground.mesh.get_faces()
+	var error := 0.0
+	var flat_error := 0.0
+	for i: int in range(0, faces.size(), 3):
+		var p := (faces[i] + faces[i + 1] + faces[i + 2]) / 3.0
+		error = maxf(error, absf(surface.height(p.x, p.z) - p.y))
+		flat_error = maxf(flat_error, absf(-0.02 - p.y))
+	assert_lt(error, 0.001)
+	assert_gt(flat_error, 0.1)
+	assert_false(is_finite(surface.height(60.0, 0.0)))
+	AnvilSites.ground_cover(kit, root, 46.0, 13.0, 1.0, 655)
+	assert_false(root.has_meta("planting_surface"))
+	for name_: String in ["Plants_meadow", "Plants_flowers"]:
+		var plants := root.get_node(name_) as MultiMeshInstance3D
+		var mm := plants.multimesh
+		if name_ == "Plants_flowers":
+			assert_true(mm.use_colors, "Compatibility needs white instance color for petals")
+		assert_gt(mm.instance_count, 0)
+		if DisplayServer.get_name() == "headless":  # Dummy renderer cannot read back transforms.
+			continue
+		var worst := 0.0
+		for i: int in mm.instance_count:
+			var pos := mm.get_instance_transform(i).origin
+			worst = maxf(worst, absf(surface.height(pos.x, pos.z) - pos.y - 0.035))
+		assert_lt(worst, 0.001, name_)
+	root.free()
+	kit.free()

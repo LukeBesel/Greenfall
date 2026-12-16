@@ -324,27 +324,35 @@ static func _tuft_mesh() -> ArrayMesh:
 	for b: int in 16:
 		var a: float = TAU * b / 16.0 + rng.randf_range(-0.3, 0.3)
 		var out := Vector3(cos(a), 0.0, sin(a))
-		var base: Vector3 = out * rng.randf_range(0.0, 0.32)
-		_blade(st, base, out, rng.randf_range(0.5, 1.0), rng.randf_range(0.05, 0.085), rng.randf_range(0.2, 0.6), Color.BLACK)
+		var spread := rng.randf()
+		var base := out * (0.23 * spread)
+		# Taller upright shoots inside, finer curved blades at the fringe.
+		var h := rng.randf_range(0.68, 1.0) * (1.0 - 0.38 * spread)
+		var lean := rng.randf_range(0.11, 0.29) + 0.37 * spread
+		_blade(st, base, out, h, rng.randf_range(0.023, 0.047), lean, Color.BLACK, rng.randf_range(-0.85, 0.85))
 	st.generate_normals()
 	return st.commit()
 
 
-static func _blade(st: SurfaceTool, base: Vector3, out: Vector3, h: float, w: float, lean: float, col: Color) -> void:
-	var side: Vector3 = out.cross(Vector3.UP).normalized()
-	var pts: Array[Vector3] = []
-	var ws: Array[float] = [1.0, 0.85, 0.55, 0.0]
-	var ts: Array[float] = [0.0, 0.35, 0.7, 1.0]
-	for t: float in ts:
-		pts.append(base + out * lean * t * t + Vector3(0.0, h * t, 0.0))
-	for i: int in 3:
-		var a0: Vector3 = pts[i] - side * w * ws[i]
-		var a1: Vector3 = pts[i] + side * w * ws[i]
-		var b0: Vector3 = pts[i + 1] - side * w * ws[i + 1]
-		var b1: Vector3 = pts[i + 1] + side * w * ws[i + 1]
-		for v: Vector3 in [a0, b0, a1, a1, b0, b1]:
-			st.set_color(col)
-			st.add_vertex(v)
+static func _blade(st: SurfaceTool, base: Vector3, out: Vector3, h: float, w: float, lean: float, col: Color, twist: float = 0.0) -> void:
+	var side := out.cross(Vector3.UP)
+	var left := base - side * w
+	var right := base + side * w
+	st.set_color(col)
+	for t: float in [0.36, 0.72, 1.0]:
+		var centre := base + out * lean * t * t + Vector3.UP * h * t
+		if twist != 0.0:
+			centre.y -= lean * 0.36 * t * t * t
+		var offset := side.rotated(Vector3.UP, twist * t) * w * (1.0 - t * t)
+		st.add_vertex(left)
+		st.add_vertex(centre - offset)
+		st.add_vertex(right)
+		if t < 1.0:  # A pointed tip has no second triangle.
+			st.add_vertex(right)
+			st.add_vertex(centre - offset)
+			st.add_vertex(centre + offset)
+		left = centre - offset
+		right = centre + offset
 
 
 ## Two or three stems with flat, five-petal heads (painted red: the shader picks the colour) and a
