@@ -250,7 +250,7 @@ static func _cross(bank: String) -> void:
 
 ## Clear marked blocks and leave pressed bales for the hauler. When a bot
 ## beats Lumi to a target, wait for the objective to mark its next block.
-static func _clean_until(done: Callable, label: String) -> void:
+static func _clean_until(done: Callable, label: String, deliver_local: bool = false) -> void:
 	var f := WalkOpening._w.get("field") as SphereField
 	var p := WalkOpening._p
 	var hp := WalkOpening._so.sites.purpose
@@ -261,6 +261,7 @@ static func _clean_until(done: Callable, label: String) -> void:
 	var bales := int(GameState.stats.get("cubes_made", 0))
 	var sales := _home_sales
 	var last_progress := start
+	var last_delivery := start
 	var longest := 0.0
 	var last_count := -1
 	var compare := local == 0 and (DevHooks.has("walk-opening-garden-tools") or DevHooks.has("walk-opening-assist"))
@@ -302,8 +303,30 @@ static func _clean_until(done: Callable, label: String) -> void:
 				TAG, label, _now() - start, h, count, _now() - last_progress, WalkOpening._wallet("parts"), _home_sales - sales,
 				int(GameState.stats.get("cubes_made", 0)) - bales])
 			next_log += 60.0
-		if _now() - last_progress > 300.0:
+		if _now() - maxf(last_progress, last_delivery) > 300.0:
 			break
+		# A fresh depot can have a scale but no crew. Follow the selling
+		# prompt using the local pad, not the scale at the starting base.
+		if deliver_local and not WalkOpening._answered:
+			if p.prompt == "pick_up" and p.pickup_target():
+				await WalkOpening._tap("interact")
+				await WalkOpening._secs(0.4)
+			if not p.carried.is_empty():
+				var scale := FarYard.of(WalkOpening._w).depot(local)
+				if not is_instance_valid(scale):
+					WalkOpening._check(false, "the local scale is available for " + label)
+					break
+				var balance := WalkOpening._wallet("cubes")
+				var before := scale.cashed
+				await WalkOpening._walk_to(func() -> Vector3: return scale.global_position,
+					func() -> bool: return p.carried.is_empty() or scale.pad_contains(p.global_position),
+					"the local scale", 0.0, 150.0)
+				await WalkOpening._wait(func() -> bool: return p.carried.is_empty(), 6.0)
+				var sold := p.carried.is_empty() and scale.cashed > before
+				WalkOpening._check(sold, "local sale, wallet %d to %d" % [balance, WalkOpening._wallet("cubes")])
+				if sold:
+					last_delivery = _now()
+				continue
 		if Pace.automatic_press() and not p.compartment.can_accept(p.capacity()):
 			# Let the automatic hatch finish in real time, without a manual input.
 			await WalkOpening._frames(3)

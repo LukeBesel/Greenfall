@@ -1587,8 +1587,14 @@ static func _restart_yard(order: int) -> void:
 	WalkOpening._check(hp.can_wake(site), landmark + " is ready to restart")
 	if not WalkOpening._fails.is_empty():
 		return
-	await Towns._walk(hp.landmark(site)["pos"], landmark, 6.0)
 	var bill := HubPlan.wake_cost(hp.planet)
+	# Later stacks can cost more than six blocks yield. Keep playing before
+	# approaching the console so a short wallet cannot masquerade as a lost debit.
+	if not GameState.can_afford_all(bill):
+		await Towns._clean_until(func() -> bool: return GameState.can_afford_all(bill), "saving for " + landmark, true)
+		if not WalkOpening._fails.is_empty():
+			return
+	await Towns._walk(hp.landmark(site)["pos"], landmark, 6.0)
 	var parts := GameState.get_currency("parts").to_float()
 	await Towns._pay(bill, landmark)
 	if order == 4:
