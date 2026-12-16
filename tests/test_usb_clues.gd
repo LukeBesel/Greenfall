@@ -51,3 +51,18 @@ func test_drive_is_visible_without_a_collision_body() -> void:
 	add_child_autofree(drive)
 	assert_gt(drive.find_children("*", "MeshInstance3D", true, false).size(), 5)
 	assert_true(drive.find_children("*", "CollisionObject3D", true, false).is_empty())
+
+
+func test_manual_and_pet_flags_at_the_same_coordinates_stop_following_a_cd() -> void:
+	var spot := Vector3.UP * 1450
+	for tag: String in ["", "Bandit"]:
+		GameState.flags = {}
+		assert_true(Clues.remember("neon_gutters", spot))
+		assert_eq(Waypoint.personal_label(),tr("CD"))
+		GameState.flags = JSON.parse_string(JSON.stringify(GameState.flags))
+		assert_eq(Waypoint.personal_label(),tr("CD"))
+		Waypoint.set_personal(spot,tag)
+		Clues.update_pin("neon_gutters",spot + Vector3.LEFT*10,false)
+		Clues.update_pin("neon_gutters",Vector3.ZERO,true)
+		assert_eq(Waypoint.personal_point(),spot)
+		assert_eq(Waypoint.personal_label(),tag)

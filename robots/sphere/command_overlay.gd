@@ -956,7 +956,7 @@ func _draw_flag(cam: Camera3D, surf: SphereSurface, here: Vector3, spot: Variant
 		var side := tip.orthogonal() * 5
 		draw_colored_polygon(PackedVector2Array([centre + tip * 16 + side, centre + tip * 24, centre + tip * 16 - side]), FLAG)
 	var distance := Waypoint.Badge.distance_text(OrbitUp.ground_dist(here, point))
-	var label := flag_label(_font, Waypoint.personal_pet(), distance, at, size, avoid)
+	var label := flag_label(_font, Waypoint.personal_label(), distance, at, size, avoid)
 	_text(at + Vector2(0, 35), label, 15, FLAG, true)
 	avoid.append(Rect2(at - Vector2(55, 54), Vector2(110, 106)))
 

@@ -377,7 +377,7 @@ func _track_home(orb: SliceOrbit, here: Vector3, hud: HUD) -> void:
 	# Hide inside the home yard. The compass handles shared bearings.
 	if metres < HOME_GOAL_M:
 		return
-	_home_dir = home_direction(here, home, cam.global_basis)
+	_home_dir = home_direction(here, compass_turn(here, home), cam.global_basis)
 	if _home_dir.is_zero_approx():
 		return
 	var view := get_viewport().get_visible_rect()
@@ -536,12 +536,16 @@ func _track_nav(orb: SliceOrbit, here: Vector3, space: Rect2, has: bool, delta: 
 	if pin != Vector3.ZERO:
 		var metres := OrbitUp.ground_dist(here, pin)
 		if metres > NEAR_M:
-			_nav.personal_angle = Badge.Navigator.angle(home_direction(here, pin, cam.global_basis))
-			var pet := personal_pet()
+			_nav.personal_angle = Badge.Navigator.angle(home_direction(here, compass_turn(here, pin), cam.global_basis))
+			var pet := personal_label()
 			_nav.personal = (pet + "  " if pet != "" else "") + Badge.distance_text(metres)
 	_nav.scan(orb.crews.crew if orb.crews else null, here, cam.global_basis, delta)
 	_nav.show()
 	_nav.queue_redraw()
+
+
+static func compass_turn(here: Vector3, goal: Vector3) -> Vector3:
+	return Bellford.inst.compass_turn(here, goal) if Bellford.active() else goal
 
 
 static func same_heading(a: float, b: float) -> bool:
@@ -555,9 +559,23 @@ static func personal_pet() -> String:
 	return str(GameState.flags.get("map_pet_" + str(Homeward.current_planet()), ""))
 
 
+static func personal_label() -> String:
+	var pet := personal_pet()
+	if not pet.is_empty() or Homeward.current_planet() != 0:
+		return pet
+	var clue: Variant = GameState.flags.get("verdance_usb_pin")
+	if clue is Dictionary and clue.get("at") == GameState.flags.get("map_pin_0") and personal_point() != Vector3.ZERO:
+		return TranslationServer.translate("CD")
+	return ""
+
+
 static func set_personal(point: Vector3, pet := "") -> void:
 	if not point.is_finite():
 		return
+	# Explicitly release USB ownership even if the player marks the same location.
+	# USBClues restores its tag immediately after placing its own flag.
+	if Homeward.current_planet() == 0:
+		GameState.flags.erase("verdance_usb_pin")
 	var key := "map_pin_" + str(Homeward.current_planet())
 	var tag := "map_pet_" + str(Homeward.current_planet())
 	if pet.is_empty() or point == Vector3.ZERO:

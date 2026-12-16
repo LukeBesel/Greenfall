@@ -460,36 +460,67 @@ func crossing_target(task: Dictionary, pos: Vector3) -> Dictionary:
 	var east := bank == "east"
 	var district := BellfordRiver.to_site(geo, pos)
 	if bridge_fixed():
-		var span: Dictionary = geo["bridge"]
-		var normal: Vector2 = geo["N"]
-		var exit_end := float(span.b if east else span.a)
-		var at_exit := district.distance_to(normal * exit_end) < EXIT_RADIUS
-		var on_deck := deck_at(pos)
-		if on_east(pos) != east or on_deck or at_exit:
-			var direction := 1.0 if east else -1.0
-			if not on_deck and not at_exit:
-				# The repair controls stand outside the rail but only six
-				# metres from the ramp. Line up on dry land before crossing.
-				var entry := float(span.a if east else span.b)
-				var lateral := district - normal * district.dot(normal)
-				var along := (district.dot(normal) - entry) * direction
-				if along < -8.0 or lateral.length() > bridge.width * 0.5 - 1.5:
-					var approach := normal * (entry - direction * 3.0)
-					# Already beside the rail, back out along it before turning.
-					if along > 1.0 and lateral.length() > bridge.width * 0.5 and lateral.length() < bridge.width * 2.0:
-						approach += lateral
-					return {"to": "place", "pos": _bank_target(pos, world_at(approach)), "row": []}
-			# Walk off the ramp before outlining the first block. This keeps
-			# the trail from alternating between the deck and the same junk.
-			var runout := EXIT_RADIUS + 2.0 * GlobeSpec.HEX_M
-			var finish := world_at(normal * (exit_end + runout * direction))
-			return {"to": "place", "pos": finish, "row": []}
+		var turn := _bridge_turn(district, east, deck_at(pos))
+		if not turn.is_empty():
+			var aim := world_at(turn.point)
+			return {"to": "place", "pos": _bank_target(pos, aim) if turn.approach else aim, "row": []}
 	if not east and district.length() > float(cfgv("city_r_m", 430.0)) - 15.0:
 		return {"to": "place", "pos": world_at(Vector2.ZERO), "row": []}
 	if east and not BellfordRiver.in_east_town(geo, district):
 		return {"to": "place", "pos": world_at(BellfordRiver.east_core(geo)), "row": []}
 	return {"to": "hex", "row": []}
 
+
+
+## Share the ramp geometry without replacing the mission's cached bank path.
+func _bridge_turn(district: Vector2, east: bool, on_deck: bool) -> Dictionary:
+	var span: Dictionary = geo["bridge"]
+	var normal: Vector2 = geo["N"]
+	var exit_end := float(span.b if east else span.a)
+	var at_exit := district.distance_to(normal * exit_end) < EXIT_RADIUS
+	if BellfordRiver.west(geo, district) == east or on_deck or at_exit:
+		var direction := 1.0 if east else -1.0
+		if not on_deck and not at_exit:
+			# The repair controls stand outside the rail but only six
+			# metres from the ramp. Line up on dry land before crossing.
+			var entry := float(span.a if east else span.b)
+			var lateral := district - normal * district.dot(normal)
+			var along := (district.dot(normal) - entry) * direction
+			if along < -8.0 or lateral.length() > bridge.width * 0.5 - 1.5:
+				var approach := normal * (entry - direction * 3.0)
+				# Already beside the rail, back out along it before turning.
+				if along > 1.0 and lateral.length() > bridge.width * 0.5 and lateral.length() < bridge.width * 2.0:
+					approach += lateral
+				return {"point": approach, "approach": true}
+		# Walk off the ramp before outlining the first block. This keeps
+		# the trail from alternating between the deck and the same junk.
+		var runout := EXIT_RADIUS + 2.0 * GlobeSpec.HEX_M
+		var finish := normal * (exit_end + runout * direction)
+		return {"point": finish, "approach": false}
+	return {}
+
+
+## Only bend local compass bearings across the Wend. The actual pin stays
+## on its chosen hex and distances continue to refer to the destination.
+func compass_turn(pos: Vector3, goal: Vector3) -> Vector3:
+	if not bridge or not inland() or not geo.has("bridge"):
+		return goal
+	var start := BellfordRiver.to_site(geo, pos)
+	var end := BellfordRiver.to_site(geo, goal)
+	var radius := float(cfgv("city_r_m", 430.0))
+	if start.length() > radius or end.length() > radius:
+		return goal
+	var west := BellfordRiver.west(geo, start)
+	var going_east := not BellfordRiver.west(geo, end)
+	if (west != going_east and not deck_at(pos)) or deck_at(goal):
+		return goal
+	if not bridge_fixed():
+		var panel := repair_spot()
+		return panel if west and panel != Vector3.ZERO else goal
+	var turn := _bridge_turn(start, going_east, deck_at(pos))
+	if turn.is_empty():
+		return goal
+	return BellfordRiver.to_dir(geo, turn.point) * float(geo.R)
 
 
 func prompt(at_controls: bool = false) -> String:

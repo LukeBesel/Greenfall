@@ -323,3 +323,42 @@ func test_bank_segments_keep_partial_blocks_and_a_short_last_group() -> void:
 		assert_eq(card._bank_slots, 3)
 		assert_eq(card._bank_done, 3 if count == 22 else floori(count / 10.0))
 		assert_almost_eq(card._bank_work, float({0: 0.05, 9: 0.95, 10: 0.05, 21: 0.75, 22: 0.0}[count]), 0.0001)
+
+
+func test_player_and_home_compass_take_the_crossing_in_both_directions() -> void:
+	var previous := Bellford.inst
+	var flags := GameState.flags
+	GameState.flags = {}
+	var town: Bellford = autofree(Bellford.new())
+	Bellford.inst = town
+	town.geo = _g
+	town.so = autofree(SliceOrbit.new())
+	town.so.globe = autofree(OrbitPlanet.new())
+	town.so.globe.shore_v = 5
+	town.bridge = BellfordBridge.new()
+	add_child_autofree(town.bridge)
+	town.bridge.repair_anchor = Node3D.new()
+	town.bridge.add_child(town.bridge.repair_anchor)
+	var normal: Vector2 = _g.N
+	var across: Vector2 = _g.T
+	var r := float(_g.R)
+	var span: Dictionary = _g.bridge
+	var home: Vector3 = _g.c0 * r
+	var east := BellfordRiver.to_dir(_g,normal*(float(span.b)+22)+across*32)*r
+	var panel := BellfordRiver.to_dir(_g,normal*(float(span.a)-5))*r
+	town.bridge.repair_anchor.position = panel
+	Waypoint.set_personal(east)
+	assert_eq(Waypoint.compass_turn(home,east),panel)
+	assert_eq(Waypoint.personal_point(),east)
+	assert_eq(Waypoint.compass_turn(panel,home),home)
+	var far := BellfordRiver.to_dir(_g,normal*1200)*r
+	assert_eq(Waypoint.compass_turn(home,far),far)
+	GameState.flags[Bellford.FLAG_FIXED] = true
+	var out := BellfordRiver.to_site(_g,Waypoint.compass_turn(home,east))
+	var back := BellfordRiver.to_site(_g,Waypoint.compass_turn(east,home))
+	assert_lt(out.distance_to(normal*(float(span.a)-3)),0.1)
+	assert_lt(back.distance_to(normal*(float(span.b)+3)),0.1)
+	assert_eq(Waypoint.personal_point(),east)
+	assert_true(town._bank_path.is_empty())
+	Bellford.inst = previous
+	GameState.flags = flags
