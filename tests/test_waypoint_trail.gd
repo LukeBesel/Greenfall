@@ -371,3 +371,36 @@ func test_bot_bay_badge_uses_the_machine_but_keeps_the_walk_point() -> void:
 	w._raw = Vector3(32, 0, 10)
 	w._adopt(w._raw)
 	assert_false(w.station_marker())
+
+func test_compass_stays_legible_when_home_and_goal_trade_places() -> void:
+	var nav := Waypoint.Badge.Navigator.new()
+	add_child_autofree(nav)
+	nav.size = Vector2(280, 106)
+	nav.home = "20 m"
+	nav.destination = "Garden Row  20 m"
+	nav.home_m = 20.0
+	var font := nav.get_theme_default_font()
+	for hz: int in [30, 60, 120]:
+		var changes := 0
+		var previous := ""
+		for frame in range(2 * hz):
+			nav.route_angle = wrapf(360.0 * frame / hz, -180.0, 180.0)
+			nav.home_angle = nav.route_angle
+			nav.personal_angle = nav.route_angle
+			nav.goal_m = 20.0 + (0.1 if frame % 2 else -0.1)
+			nav.personal = "500 m" if frame >= hz and frame < hz + 3 else ""
+			var current: String = nav.layout_pins(font)[0].kind
+			if nav.personal != "":
+				assert_eq(current, "pin")
+			if frame > 0 and previous != current:
+				changes += 1
+			previous = current
+		assert_eq(changes, 2, "only entering and leaving the pin at %d Hz" % hz)
+	nav.goal_m = 21.0
+	assert_eq(nav.layout_pins(font)[0].kind, "home")
+	nav.goal_m = 19.0
+	assert_eq(nav.layout_pins(font)[0].kind, "goal")
+	nav.goal_m = 20.1
+	assert_eq(nav.layout_pins(font)[0].kind, "goal")
+	nav.reset_priority()
+	assert_eq(nav.layout_pins(font)[0].kind, "home", "fresh target starts with the nearest")

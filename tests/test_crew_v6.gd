@@ -247,6 +247,7 @@ func test_haul_bug_build_message_does_not_promise_cleaning() -> void:
 
 
 class RolloutYard extends Node3D:
+	var launching := false
 	var fleet: SphereFleet
 	var _ruin_bits := {}
 
@@ -412,7 +413,17 @@ func test_paid_bay_waits_for_release_and_survives_continue(full: bool = use_para
 	var steps: Array = Economy.read_json(Objectives.PATH)["objectives"]
 	objective.chain = steps.filter(func(d: Dictionary) -> bool: return d.id == "robot")
 	objective.revealed = true
-	fleet.advance_orders(27.0)
+	var was_loading := Loader.active
+	Loader.active = true
+	fleet._process(120.0)
+	assert_eq(fleet.bay_orders()[bay.key].left, 60.0, "loading does not finish assembly")
+	Loader.active = false
+	yard.launching = true
+	fleet._process(120.0)
+	assert_eq(fleet.bay_orders()[bay.key].left, 60.0, "launch does not finish assembly")
+	yard.launching = false
+	fleet._process(27.0)
+	Loader.active = was_loading
 	bay._refresh_order_sign()
 	assert_true(bay._order_sign.text.ends_with("00:33"))
 	assert_true(objective.current().has("_assembly"))

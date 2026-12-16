@@ -232,6 +232,9 @@ class Navigator extends Control:
 	const DARK := Color("#04121d")
 	const CARDINALS := ["N", "E", "S", "W"]
 	var heading := 0.0
+	# Keep the same label through small distance changes on a shared bearing.
+	const TIE_M := 0.5
+	var _preferred := ""
 	var goal_m := INF
 	var home_m := INF
 	var destination := ""
@@ -325,11 +328,18 @@ class Navigator extends Control:
 
 	# Reserve the player's chosen path first, then nearest world targets.
 	# A label stays under its own bearing or yields to a higher priority.
+	func reset_priority() -> void:
+		_preferred = ""
+
 	func layout_pins(font: Font) -> Array[Dictionary]:
 		var goal := {"kind":"goal", "angle":route_angle, "label":destination}
 		var base := {"kind":"home", "angle":home_angle, "label":home}
 		var pins: Array[Dictionary] = [{"kind":"pin", "angle":personal_angle, "label":personal}]
-		pins.append_array([base, goal] if home_m < goal_m else [goal, base])
+		if home == "" or destination == "":
+			reset_priority()
+		elif _preferred == "" or absf(home_m - goal_m) > TIE_M:
+			_preferred = "home" if home_m < goal_m else "goal"
+		pins.append_array([base, goal] if _preferred == "home" else [goal, base])
 		var result: Array[Dictionary] = []
 		for pin: Dictionary in pins:
 			if pin.label == "":

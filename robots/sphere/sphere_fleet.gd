@@ -128,7 +128,7 @@ func release_order(bay: BotBay, rid: String) -> bool:
 
 
 func _process(_delta: float) -> void:
-	if crew:
+	if crew and not Loader.active and not (world and world.get("launching") == true):
 		advance_orders(_delta)
 	if not GameState.parts.is_empty():
 		RobotParts.fold_items()  # as the flat Fleet; the [bots] table is the crew's
