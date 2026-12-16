@@ -76,6 +76,11 @@ var _icon_color := Color.WHITE
 var _hopper_pulse: float = 0.0
 var _pickup_glow: float = 0.0
 var _eye_flash: float = 0.0
+# The seed tray song. A little lift of the shell, never the pilot or camera.
+const SEED_SONG := [1.0, 1.25, 1.5]
+var _song_time := -1.0
+var _song_note := -1
+var _song_answer := true
 var _hatch: Node3D
 var _hatch_screen: ShaderMaterial
 var _vent: ShaderMaterial
@@ -897,6 +902,35 @@ func _weight(delta: float) -> void:
 		_glance = 0.0
 
 
+static func sing_at(world: Node) -> void:
+	if not world:
+		return
+	var pilot := world.get("patch") as Node
+	if pilot and pilot.get("model") is PatchModel:
+		(pilot.get("model") as PatchModel).sing_to_seeds()
+
+
+func sing_to_seeds(answer: bool = true) -> void:
+	_song_time = 0.0
+	_song_note = -1
+	_song_answer = answer
+
+
+func _seed_song(delta: float, calm: bool) -> float:
+	_song_time += delta
+	var note := floori(_song_time / 0.64)
+	if note >= (3 if _song_answer else 2) or sleeping:
+		_song_time = -1.0
+		return 0.0
+	if note != _song_note:
+		_song_note = note
+		Audio.play("beep", SEED_SONG[note], -16.0, 0.0)
+		if not calm:
+			eye_flash(0.32)
+	var beat := _song_time - note * 0.64
+	return 0.0 if calm else (0.045 + 0.018 * note) * sin(PI * beat / 0.64) ** 2
+
+
 func _process(delta: float) -> void:
 	_t += delta
 	_weight(delta)
@@ -904,6 +938,8 @@ func _process(delta: float) -> void:
 	var calm := Settings.reduced_motion or sleeping
 	var lift_wave := 0.0 if calm else sin(_t * 2.4) * lerpf(0.022, 0.01, clampf(_speed_ratio, 0.0, 1.0))
 	_float.position.y = 0.04 + lift_wave + _bob - _dip - _crouch_amt * 0.05
+	var singing := _seed_song(delta, calm) if _song_time >= 0.0 else 0.0
+	_float.position.y += singing
 	_dip = maxf(0.0, _dip - delta * 0.4)
 	_catch_load = 0.0 if calm else _catch_load * exp(-delta * 7.5)
 	_unload_age = 1.0 if calm else minf(1.0, _unload_age + delta)
@@ -988,6 +1024,15 @@ func _process(delta: float) -> void:
 	_head.rotation.y = _head_yaw + clampf(_turn * 0.085, -0.32, 0.32)  # [art2] the head leads the turn
 	_head.rotation.x = _nod + _focus_pitch + 0.09 * _pickup_glow
 	_head.rotation.z = sin(_t * 0.7) * 0.03 + (0.08 if _happy > 0.8 else 0.0) + pet_e * 0.2  # [fauna2] head tilt while petting
+	# Follow the tune with a listening tilt on each side, then look up.
+	# Leave the working arms and the pilot's movement completely free.
+	if singing > 0.0 and _speed_ratio < 0.2 and not holding and _press <= 0.0:
+		if _song_note == 2:
+			_head.rotation.x += 2.4 * singing
+		else:
+			var tilt := singing * (2.3 if _song_note == 0 else -2.3)
+			_head.rotation.z += tilt
+			_float.rotation.z += 0.45 * tilt
 	_look = _look.lerp(eyes, 1.0 - exp(-delta * (16.0 if focus else 6.0)))
 	_happy = lerpf(_happy, _happy_target, minf(1.0, delta * 4.0))  # [v7play]
 	_iris_now = _happy

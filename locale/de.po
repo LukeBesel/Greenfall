@@ -26111,3 +26111,66 @@ msgid "%s hex left  ·  %s%%"
 msgid_plural "%s hexes left  ·  %s%%"
 msgstr[0] "Noch %s Feld  ·  %s%%"
 msgstr[1] "Noch %s Felder  ·  %s%%"
+
+msgid "Every night you look for one green patch, Lumi."
+msgstr "Jede Nacht suchst du ein Fleckchen Grün, Lumi."
+
+msgid "Five worlds buried in trash. Our people sleep until it’s safe to go home."
+msgstr "Fünf Welten unter Müll. Unsere Leute schlafen, bis sie sicher heimkehren können."
+
+msgid "Your job was to keep the last plants alive. You’ve sung to them for 300 years."
+msgstr "Du solltest die letzten Pflanzen am Leben halten. Seit 300 Jahren singst du für sie."
+
+msgid "Grass, Lumi! We thought the last plants were in your tray. These seeds were here all along."
+msgstr "Gras, Lumi! Wir dachten, die letzten Pflanzen wären in deiner Schale. Die Samen waren die ganze Zeit hier."
+
+msgid "A garden here, Lumi? Start beside the patch you cleared. Grass grows faster there."
+msgstr "Ein Garten hier, Lumi? Fang neben der sauberen Fläche an. Da wächst das Gras schneller."
+
+msgid "Twenty hexes next. The Settlers had a name for the day they could plant again. Greenfall."
+msgstr "Jetzt zwanzig Felder. Die Siedler hatten einen Namen für den Tag, an dem sie wieder pflanzen könnten. Greenfall."
+
+msgid "There's your first garden, Lumi. I can see it from the window now."
+msgstr "Da ist dein erster Garten, Lumi. Jetzt kann ich ihn vom Fenster aus sehen."
+
+msgid "You marked all five worlds, Lumi. A garden on each one. Let’s start with Ochre."
+msgstr "Du hast alle fünf Welten markiert, Lumi. Auf jeder ein Garten. Fangen wir mit Ochre an."
+
+msgid "Two suns over Ochre. Enough light for a garden. You can fly back to Verdance from this pad."
+msgstr "Zwei Sonnen über Ochre. Genug Licht für einen Garten. Von hier kannst du zurück nach Verdance fliegen."
+
+msgid "Lumi, listen to this truck log. He waited years for a job. Then a lizard moved in."
+msgstr "Lumi, hör dir das Fahrtenbuch an. Der Laster wartete jahrelang auf Arbeit. Dann zog eine Echse ein."
+
+msgid "That call for help is from Tidewell. You heard it before I did."
+msgstr "Der Hilferuf kommt von Tidewell. Du hast ihn vor mir gehört."
+
+msgid "Tidewell. Hear that radio? Someone left a message for whoever came to tend the trees."
+msgstr "Tidewell. Hörst du den Funk? Eine Nachricht für den, der sich um die Bäume kümmert."
+
+msgid "I recorded your song beside the mangroves. I’ll send it back on their radio channel."
+msgstr "Ich habe dein Lied bei den Mangroven aufgenommen. Ich sende es auf ihrer Frequenz zurück."
+
+msgid "The mangroves have new leaves. I found something in the logs. The miners sold Rime’s heat."
+msgstr "Die Mangroven haben neue Blätter. Im Logbuch steht, die Bergleute haben Rimes Wärme verkauft."
+
+msgid "Rime. That ice was a lake once. I remember the sound of water under it."
+msgstr "Rime. Das Eis war einmal ein See. Ich weiß noch, wie das Wasser darunter klang."
+
+msgid "Someone wrapped these seedlings in a coat. You used to tuck yours in just like that."
+msgstr "Jemand hat die Setzlinge in einen Mantel gewickelt. So hast du deine auch zugedeckt."
+
+msgid "I found the order to drain the heat. It came from the head office on Anvil."
+msgstr "Ich habe den Auftrag zum Wärmeentzug gefunden. Er kam aus der Zentrale auf Anvil."
+
+msgid "Anvil. One light in the whole office. Someone else has been keeping watch."
+msgstr "Anvil. Nur ein Licht im ganzen Büro. Da hält noch jemand Wache."
+
+msgid "The counting robot found 215 gardens. He wants to stop counting and sit in one."
+msgstr "Der Zählroboter hat 215 Gärten gefunden. Er möchte aufhören zu zählen und sich in einen setzen."
+
+msgid "There’s my light, Lumi. You can see home from here. I’ll wait for you to finish."
+msgstr "Da ist mein Licht, Lumi. Von hier siehst du unser Zuhause. Ich warte, bis du fertig bist."
+
+msgid "We used to stand here and look for one green patch. Look out the window now."
+msgstr "Hier standen wir und suchten ein Fleckchen Grün. Schau jetzt aus dem Fenster."

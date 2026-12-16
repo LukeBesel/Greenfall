@@ -37,7 +37,9 @@ func _ready() -> void:
 	var fleet := world.get("fleet") as SphereFleet if world else null
 	if fleet and fleet.crew:
 		fleet.crew.hub_bale_cashed.connect(_yard_sale.bind(fleet.crew.hub_cell))
-	Story.grass_returned.connect(func() -> void: say("first_grass", 1.0, true))
+	Story.grass_returned.connect(func() -> void:
+		PatchModel.sing_at(world)
+		say("first_grass", 1.0, true))
 	EventBus.hex_cleaned.connect(_on_hex)
 	EventBus.hex_level_changed.connect(_on_growth)
 	EventBus.milestone_reached.connect(func(_id: String) -> void: say("milestone", 0.0, true))

@@ -177,7 +177,7 @@ func test_scoopie_joins_only_the_worked_part_of_one_visible_lane() -> void:
 	f.piece_vol.append_array(PackedFloat32Array([1, 1]))
 	f.hex_total[3] = 200
 	f.hex_left[3] = 200
-	var u := {"bot": bot, "type": "scoopie", "tier": 0, "job": 3, "hopper": 0.0, "log": {"junk": 0.0}}
+	var u := {"bot": bot, "type": "scoopie", "role": "clean", "tier": 0, "job": 3, "hopper": 0.0, "log": {"junk": 0.0}}
 	for pid in 2:
 		bot.position = f.piece_pos[pid]
 		u["pid"] = pid

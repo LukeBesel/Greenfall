@@ -120,3 +120,32 @@ func test_fire_fades_in_from_nothing() -> void:
 	assert_lt(light.light_energy, 0.3, "it starts faint, it does not pop")
 	Intro.set_fire(fire, 1.0, 1.0)
 	assert_gt(light.light_energy, 4.0)
+
+
+func test_lumi_leaves_the_last_note_for_the_first_green() -> void:
+	var model := PatchModel.new()
+	autofree(model)
+	model.sing_to_seeds(false)
+	assert_gt(model._seed_song(0.32, false), 0.0)
+	assert_eq(model._song_note, 0)
+	model._seed_song(0.64, false)
+	assert_eq(model._song_note, 1)
+	assert_eq(model._seed_song(0.64, false), 0.0)
+	assert_lt(model._song_time, 0.0)
+	model.sing_to_seeds()
+	for note in 3:
+		assert_eq(model._seed_song(0.32 if note == 0 else 0.64, true), 0.0)
+		assert_eq(model._song_note, note)
+	model._seed_song(0.64, true)
+	assert_lt(model._song_time, 0.0)
+	assert_eq(model.position, Vector3.ZERO, "a reply never moves the pilot")
+
+
+func test_standalone_opening_keeps_its_captions_above_the_black_bars() -> void:
+	var film: Intro = autofree(Intro.new())
+	var subs := Subtitles.new()
+	film.add_child(subs)
+	film.running = true
+	assert_true(subs._is_low())
+	film.running = false
+	assert_false(subs._is_low())

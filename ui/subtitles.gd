@@ -1140,6 +1140,9 @@ static func avoid_player(origin: Vector2, panel: Vector2, deck: Rect2) -> Vector
 
 
 func _is_low() -> bool:
+	# The preview and replay own their captions, even without a gameplay HUD.
+	if get_parent() is Intro and (get_parent() as Intro).busy():
+		return true
 	if _forced_low > 0:
 		return true
 	var hud: Variant = world.get("hud") if world else null

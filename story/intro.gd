@@ -407,9 +407,9 @@ func _drop_cover() -> void:
 ## she cannot follow; a promise that breaks up. Then her one last message on the ground.
 static func lines() -> Dictionary:
 	var out: Dictionary = {
-		"first": [TranslationServer.translate("Still no green down there, Lumi."), "wren"],
-		"wait": [TranslationServer.translate("Nothing grows in the trash. The people sleep, and we wait."), "wren"],
-		"keep": [TranslationServer.translate("Three hundred years. You kept the last plants alive."), "wren"],
+		"first": [TranslationServer.translate("Every night you look for one green patch, Lumi."), "wren"],
+		"wait": [TranslationServer.translate("Five worlds buried in trash. Our people sleep until it’s safe to go home."), "wren"],
+		"keep": [TranslationServer.translate("Your job was to keep the last plants alive. You’ve sung to them for 300 years."), "wren"],
 		"glass": [TranslationServer.translate("Lumi. Come away from the glass."), "wren"],
 		"breach": [TranslationServer.translate("The glass is breaking! Take the tray. Get to the pod!"), "wren"],
 		"send": [TranslationServer.translate("I can't keep you safe here. I have to let you go."), "wren"],
@@ -1381,9 +1381,11 @@ func _hum(t: float, delta: float) -> void:
 	st.lumi.rotation.z = sin(t * 2.2) * 0.06
 	st.lumi.position.y = 0.15 + sin(t * 1.1) * 0.015
 	var since: float = float(_acc.get("since", 9.0)) + delta
-	if _tick("note", 0.8, delta):
+	if _tick("note", 0.64, delta):
 		since = 0.0
-		_snd("beep", 1.0 + 0.4 * (0.5 + 0.5 * sin(t * 5.3)), -15.0)  # Lumi's own voice, three notes over and over
+		var note := int(_acc.get("melody", 0))
+		Audio.play("beep", PatchModel.SEED_SONG[note % 3], -15.0, 0.0)
+		_acc["melody"] = note + 1
 	_acc["since"] = since
 	var pulse: float = exp(-since * 3.2)
 	_tray_glow(0.06 + 0.22 * pulse)  # a faint answer to the humming, no more
@@ -2526,6 +2528,18 @@ func _in_alone() -> void:
 	if model:
 		model.look_toward(null)
 		model.set_happy(0.5)
+		# WREN has gone silent. He tries their tune but leaves the last
+		# note open. The first wild grass will get all three.
+		model.sing_to_seeds(false)
+
+
+func _run_alone(lt: float, _u: float, _delta: float) -> void:
+	var model := _model()
+	if model:
+		# Look back at the tray in the pod, then down at his first patch.
+		var back := _door_spot() + Vector3.UP * 1.0
+		var ground := _end_spot() + _end_facing() * 2.0
+		model.look_toward(_w(back.lerp(ground, smoothstep(0.85, 1.85, lt))))
 
 
 ## The signal dies in the middle of her sentence.

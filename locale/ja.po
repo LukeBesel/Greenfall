@@ -26365,3 +26365,66 @@ msgstr "基地周辺を%d%%掃除しよう（現在%d%%）"
 msgid "%s hex left  ·  %s%%"
 msgid_plural "%s hexes left  ·  %s%%"
 msgstr[0] "残り%sマス  ·  %s%%"
+
+msgid "Every night you look for one green patch, Lumi."
+msgstr "Lumi、毎晩、小さな緑を探しているんだね。"
+
+msgid "Five worlds buried in trash. Our people sleep until it’s safe to go home."
+msgstr "五つの星がゴミに埋もれた。みんなが眠っているのは、安全に帰れる日を待つため。"
+
+msgid "Your job was to keep the last plants alive. You’ve sung to them for 300 years."
+msgstr "最後の植物を守るのが君の仕事だった。もう300年も歌ってあげているね。"
+
+msgid "Grass, Lumi! We thought the last plants were in your tray. These seeds were here all along."
+msgstr "草だよ、Lumi！残った植物は君のトレーだけだと思ってた。種はずっとここにあったんだね。"
+
+msgid "A garden here, Lumi? Start beside the patch you cleared. Grass grows faster there."
+msgstr "ここに庭を作るの、Lumi？きれいにした場所の隣から始めよう。草が早く育つよ。"
+
+msgid "Twenty hexes next. The Settlers had a name for the day they could plant again. Greenfall."
+msgstr "次は20マス。入植者たちは、また種をまける日をGreenfallと呼んでいたよ。"
+
+msgid "There's your first garden, Lumi. I can see it from the window now."
+msgstr "Lumi、君が初めて作った庭だ。今は窓から見えるよ。"
+
+msgid "You marked all five worlds, Lumi. A garden on each one. Let’s start with Ochre."
+msgstr "五つの星全部に印をつけたんだね、Lumi。どの星にも庭を。まずはOchreから。"
+
+msgid "Two suns over Ochre. Enough light for a garden. You can fly back to Verdance from this pad."
+msgstr "Ochreには太陽が二つ。庭には十分な光だね。この発着場からVerdanceに戻れるよ。"
+
+msgid "Lumi, listen to this truck log. He waited years for a job. Then a lizard moved in."
+msgstr "Lumi、トラックの記録を聞いて。何年も仕事を待っていたら、トカゲが住みついたんだって。"
+
+msgid "That call for help is from Tidewell. You heard it before I did."
+msgstr "救難信号はTidewellから。君のほうが先に聞きつけたね。"
+
+msgid "Tidewell. Hear that radio? Someone left a message for whoever came to tend the trees."
+msgstr "Tidewell。無線が聞こえる？木の世話に来てくれた誰かへ、伝言があるよ。"
+
+msgid "I recorded your song beside the mangroves. I’ll send it back on their radio channel."
+msgstr "マングローブのそばで君の歌を録音したよ。同じ周波数で送り返そう。"
+
+msgid "The mangroves have new leaves. I found something in the logs. The miners sold Rime’s heat."
+msgstr "マングローブに新しい葉が出たよ。記録によると、鉱夫たちはRimeの熱を売ったんだ。"
+
+msgid "Rime. That ice was a lake once. I remember the sound of water under it."
+msgstr "Rime。この氷は昔、湖だった。氷の下の水音を覚えているよ。"
+
+msgid "Someone wrapped these seedlings in a coat. You used to tuck yours in just like that."
+msgstr "誰かが苗をコートで包んでいた。君もそうやって苗を寝かしつけていたね。"
+
+msgid "I found the order to drain the heat. It came from the head office on Anvil."
+msgstr "熱を取り出す指令を見つけた。Anvilの本社からだよ。"
+
+msgid "Anvil. One light in the whole office. Someone else has been keeping watch."
+msgstr "Anvil。事務所に明かりが一つ。ほかにもずっと見守っていた誰かがいる。"
+
+msgid "The counting robot found 215 gardens. He wants to stop counting and sit in one."
+msgstr "集計ロボットが庭を215か所見つけた。数えるのをやめて、庭に座ってみたいんだって。"
+
+msgid "There’s my light, Lumi. You can see home from here. I’ll wait for you to finish."
+msgstr "あれが私の明かりだよ、Lumi。ここから家が見えるね。君が終わるまで待ってるよ。"
+
+msgid "We used to stand here and look for one green patch. Look out the window now."
+msgstr "ここに並んで、小さな緑を探したね。さあ、今の窓の外を見て。"

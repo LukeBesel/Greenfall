@@ -1707,3 +1707,18 @@ func test_follow_return_cards_after_departing_at_fifteen_percent_without_tools()
 	assert_eq(flights.size(), 5)
 	assert_true(Homeward.all_restored())
 	assert_eq(Objectives.home_route(false, true).id, "home_return")
+
+
+func test_halfway_records_have_one_personal_reply_even_after_reentry() -> void:
+	for k in range(1, 5):
+		Homeward.make_planet_world(k)
+		CradleMode.profile["current"] = k
+		var director := _welcome_radio()
+		var key := director._pid() + "_half"
+		director._doc_beat(key, "home_half")
+		director._doc_beat(key, "home_half")
+		var wr := director.world.wren as Wren
+		assert_true(Codex.is_unlocked("homeward:" + key))
+		assert_eq(wr._queue.size(), 1)
+		assert_eq(wr._queue[0].text, StoryArc._lines(k, "half")[0])
+		assert_false(director._opening_letter)

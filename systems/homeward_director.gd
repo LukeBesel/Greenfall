@@ -527,11 +527,19 @@ func _doc_beat(key: String, wren_key: String) -> void:
 	Homeward.mark_beat(key)
 	var doc: Dictionary = (Homeward.cfg().get("docs", {}) as Dictionary).get(key, {})
 	Codex.unlock("homeward:" + key)
-	if world.get("wren") != null and wren_key != "":  # [v7arc] "" when the story arc spoke already
+	# One personal reply to the recovered record. Do not pull the player
+	# out of the yard or interrupt the line to open a document.
+	var reply: Array[String] = []
+	if wren_key == "home_half":
+		reply = StoryArc._lines(Homeward.current_planet(), "half")
+	if not reply.is_empty():
+		PatchModel.sing_at(world)
+		StoryArc.speak(world, reply)
+	elif world.get("wren") != null and wren_key != "":  # [v7arc] "" when the story arc spoke already
 		world.wren.say(wren_key, 1.0, true)
 	# Let the pilot choose when to read. An automatic pause here cut into
 	# WREN's directions back to the ship seconds after touchdown.
-	if not doc.is_empty() and key.ends_with("_arrive"):
+	if not doc.is_empty() and (key.ends_with("_arrive") or not reply.is_empty()):
 		var notice := _codex_notice(doc)
 		if key == "ochre_arrive" and _welcoming == "ochre":
 			_arrival_notice = notice
@@ -581,6 +589,9 @@ func _arrival_beat(k: int) -> void:
 	var pid := _pid(k)
 	var akey := "%s_arc_arrive" % pid
 	if not arc.is_empty() and not Homeward.beat_done(akey) and _welcoming.is_empty():
+		# Only a first touchdown, never a retry of a queued radio line.
+		if not ARRIVAL_DUE.has(pid) or not Homeward.beat_done(ARRIVAL_DUE[pid]):
+			PatchModel.sing_at(world)
 		var wr := world.get("wren") as Wren
 		if ARRIVAL_DUE.has(pid) and wr and wr.awake() and Settings.subtitles_enabled and is_instance_valid(Subtitles.current):
 			_welcoming = pid

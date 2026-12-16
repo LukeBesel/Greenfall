@@ -29,7 +29,7 @@ const SPACE_LINES_AWAKE: Array[Array] = [
 	["I've opened the bay, Lumi. Follow the lights. Steady now.", 5.0],
 ]
 const VAULT_LINES: Array[Array] = [
-	["The vault. Your vault. It looks exactly like you left it.", 4.5],
+	["We used to stand here and look for one green patch. Look out the window now.", 4.5],
 	["You climbed into a pod to save that tray. Now you have brought it home.", 6.0],  # [v11film] it said "three hundred years later": the fall is in the game's own time (the opening film)
 	["See that light above your bench, {name}? I left it on.", 5.0],
 	["Listen. Five crews checking in. I used to wait all night for one little beep. Welcome home.", 6.0],
@@ -274,6 +274,8 @@ func _vault() -> void:
 			lumi.flash()
 			Audio.film_cue("chime", 1.0, -6.0)
 			st.blast(v + Vector3(0, 1.2, 0), 0.25, Color(0.6, 1.0, 0.7))
+		if t >= TRAY_DOWN_S + 1.0 and t - dt < TRAY_DOWN_S + 1.0:
+			lumi.sing_to_seeds()
 		var lit := smoothstep(TRAY_DOWN_S, TRAY_DOWN_S + 2.5, t)
 		st.vault_power = lerpf(0.45, 1.0, lit)
 		st.env.ambient_light_energy = lerpf(0.4, 0.9, lit)

@@ -26365,3 +26365,66 @@ msgstr "清理基地周边的%d%%（当前%d%%）"
 msgid "%s hex left  ·  %s%%"
 msgid_plural "%s hexes left  ·  %s%%"
 msgstr[0] "剩余%s格  ·  %s%%"
+
+msgid "Every night you look for one green patch, Lumi."
+msgstr "Lumi，你每晚都在寻找哪怕一小片绿色。"
+
+msgid "Five worlds buried in trash. Our people sleep until it’s safe to go home."
+msgstr "五个星球都埋在垃圾下。大家还在沉睡，等着能安全回家的那一天。"
+
+msgid "Your job was to keep the last plants alive. You’ve sung to them for 300 years."
+msgstr "你的任务是照顾最后的植物。你已经给它们唱了300年的歌。"
+
+msgid "Grass, Lumi! We thought the last plants were in your tray. These seeds were here all along."
+msgstr "Lumi，长草了！我们以为只剩你盘里的植物了。原来种子一直都在这里。"
+
+msgid "A garden here, Lumi? Start beside the patch you cleared. Grass grows faster there."
+msgstr "想在这里种个花园吗，Lumi？从干净地块旁边开始吧。那里的草长得更快。"
+
+msgid "Twenty hexes next. The Settlers had a name for the day they could plant again. Greenfall."
+msgstr "接下来清理20格。定居者给能重新播种的那一天起了个名字，叫Greenfall。"
+
+msgid "There's your first garden, Lumi. I can see it from the window now."
+msgstr "Lumi，那是你的第一座花园。现在我从窗边就能看到了。"
+
+msgid "You marked all five worlds, Lumi. A garden on each one. Let’s start with Ochre."
+msgstr "Lumi，你标出了全部五个星球。每个星球一座花园。先从Ochre开始吧。"
+
+msgid "Two suns over Ochre. Enough light for a garden. You can fly back to Verdance from this pad."
+msgstr "Ochre有两个太阳，种花园的光照足够了。从这个平台可以飞回Verdance。"
+
+msgid "Lumi, listen to this truck log. He waited years for a job. Then a lizard moved in."
+msgstr "Lumi，听听这辆卡车的日志。他等了好几年也没等到任务，倒是搬来了一只蜥蜴。"
+
+msgid "That call for help is from Tidewell. You heard it before I did."
+msgstr "求救声来自Tidewell。你比我先听到了。"
+
+msgid "Tidewell. Hear that radio? Someone left a message for whoever came to tend the trees."
+msgstr "Tidewell。听见无线电了吗？有人给前来照顾树木的人留了言。"
+
+msgid "I recorded your song beside the mangroves. I’ll send it back on their radio channel."
+msgstr "我在红树林旁录下了你的歌。我要用他们的频道把歌声传回去。"
+
+msgid "The mangroves have new leaves. I found something in the logs. The miners sold Rime’s heat."
+msgstr "红树林长新叶子了。我在日志里发现，矿工把Rime的热量卖掉了。"
+
+msgid "Rime. That ice was a lake once. I remember the sound of water under it."
+msgstr "Rime。这里的冰曾是一座湖。我还记得冰下的流水声。"
+
+msgid "Someone wrapped these seedlings in a coat. You used to tuck yours in just like that."
+msgstr "有人用外套裹住了这些幼苗。以前你也这样给小苗盖被子。"
+
+msgid "I found the order to drain the heat. It came from the head office on Anvil."
+msgstr "我找到了抽取热量的命令，来自Anvil的总部。"
+
+msgid "Anvil. One light in the whole office. Someone else has been keeping watch."
+msgstr "Anvil。整间办公室只有一盏灯亮着。还有谁也一直在守候。"
+
+msgid "The counting robot found 215 gardens. He wants to stop counting and sit in one."
+msgstr "计数机器人发现了215座花园。他想停下来，找一座花园坐坐。"
+
+msgid "There’s my light, Lumi. You can see home from here. I’ll wait for you to finish."
+msgstr "Lumi，那就是我留的灯。从这里能看见家了。我会等你忙完。"
+
+msgid "We used to stand here and look for one green patch. Look out the window now."
+msgstr "以前我们站在这里寻找一小片绿色。现在看看窗外吧。"
