@@ -344,19 +344,47 @@ static func planter(b: KitMesh.Builder, t: Transform3D, length: float = 2.0, sta
 		bush(b, t * _x(Vector3(x, 0.48, b.rng.randf_range(-0.08, 0.08))), r)
 		if state == "restored" and b.rng.randf() < 0.6:
 			var fk: String = ["paint:flower_a", "paint:flower_b", "paint:yellow"][b.rng.randi() % 3]
-			b.add(fk, KitMesh.pebble(k % 4), t * _x(Vector3(x + 0.12, 0.48 + r * 1.4, 0.15)) * Transform3D(Basis().scaled(Vector3.ONE * 0.07), Vector3.ZERO), -1.0, 0.0)
+			var flower := Vector3(x + r * 0.24, 0.48 + r * 1.4, r * 0.34)
+			b.rod("dirt", t * Vector3(x, 0.48, 0), t * flower, 0.008, 4)
+			b.add(fk, KitMesh.pebble(k % 4), t * Transform3D(Basis.from_scale(Vector3.ONE * 0.045), flower), 0.5, 0.0)
 
 
-## Leafy blob (lumpy sphere) of radius r sitting on t.
+## One cached rosette across planter sizes. Keep the same two random draws
+## per plant so changing foliage does not move the next prop in a saved yard.
 static func bush(b: KitMesh.Builder, t: Transform3D, r: float = 0.3) -> void:
-	var p := PackedVector3Array()
-	for k: int in 7:
-		var a: float = lerpf(-80.0, 90.0, k / 6.0)
-		var rr: float = r * (1.0 + 0.12 * sin(k * 2.3))
-		p.append(Vector3(cos(deg_to_rad(a)) * rr, r * 0.8 + sin(deg_to_rad(a)) * rr * 0.9, 0))
-	p[0] = Vector3(0, p[0].y, 0)
-	p[6] = Vector3(0, p[6].y, 0)
-	b.add("leaves", KitMesh.lathe(p, 9), t * _x(Vector3.ZERO, Vector3(0, b.rng.randf() * 90, 0)), -1.0, 0.6)
+	var turn := Basis(Vector3.UP, b.rng.randf() * TAU)
+	var tint := lerpf(0.24, 0.46, b.rng.randf())
+	b.add("leaves", KitMesh._prim("planter_rosette", _rosette), t * Transform3D(turn.scaled(Vector3.ONE * r), Vector3.ZERO), tint)
+
+
+static func _rosette() -> Array:
+	var positions := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var colors := PackedColorArray()
+	var uv := PackedVector2Array()
+	var indices := PackedInt32Array()
+	for k in 24:
+		var f := k / 23.0
+		var angle := k * 2.399963  # golden angle
+		var radial := Vector3(cos(angle), 0, sin(angle))
+		var side := Vector3.UP.cross(radial)
+		var length := 1.0 + 0.12 * sin(k * 5.1)
+		var tip := (radial * lerpf(1.0, 0.18, f) + Vector3.UP * lerpf(0.38, 1.62, f)) * length
+		var mid := tip * 0.54 + Vector3.UP * (0.26 - f * 0.2)
+		var up := tip.cross(side).normalized()
+		var half_width := lerpf(0.235, 0.135, f)
+		var base := positions.size()
+		positions.append_array(PackedVector3Array([Vector3.ZERO, mid, mid - side * half_width + up * 0.07,
+			mid + side * half_width + up * 0.07, tip]))
+		normals.append_array(PackedVector3Array([(up - radial * 0.34).normalized(), up,
+			(up + side * 0.42).normalized(), (up - side * 0.42).normalized(), (up + radial * 0.45).normalized()]))
+		var light := 0.70 + 0.17 * f + 0.12 * cos(k * 1.7)
+		for value: float in [0.18, light * 0.66, light, light * 0.87, light]:
+			colors.append(Color(value, value, 0.4))
+		uv.append_array(PackedVector2Array([Vector2(0.5, 0), Vector2(0.5, 0.54), Vector2(0, 0.54), Vector2(1, 0.54), Vector2(0.5, 1)]))
+		for idx: int in [0, 1, 2, 0, 3, 1, 1, 4, 2, 1, 3, 4]:
+			indices.append(base + idx)
+	return [positions, normals, colors, uv, indices]
 
 
 ## Scattered junk for broken sites: plates, pipes, tyres around t within radius.

@@ -172,7 +172,12 @@ static func ground_patch(kit: AnvilEnv, root: Node3D, radius: float, seed_v: int
 			var rr: float = edge_r * u
 			var x: float = cos(a) * rr
 			var z: float = sin(a) * rr
-			var y: float = nz.get_noise_2d(x, z) * 0.35 * smoothstep(0.15, 0.5, u) - 0.3 * smoothstep(0.85, 1.0, u) - 0.03
+			# Keep the interior above the underlying soil. Let only the
+			# perimeter roll down into it, avoiding triangular bare patches.
+			var relief := nz.get_noise_2d(x, z) * 0.35 * smoothstep(0.15, 0.5, u)
+			if relief < 0.0:
+				relief = 0.16 * tanh(relief / 0.16)
+			var y := relief - 0.3 * smoothstep(0.85, 1.0, u) - 0.03
 			if yard.is_finite():
 				y = lerpf(-0.04, y, smoothstep(13.0, 16.0, yard.distance_to(Vector3(x, 0, z))))
 			surface.heights.append(y)

@@ -269,3 +269,22 @@ func test_ship_loader_has_two_tracks_under_all_four_wheels() -> void:
 			assert_lt(absf(absf(p.z) - 3.4), 0.181)
 			wheels[Vector2i(signi(roundi(p.x)), signi(roundi(p.z)))] = true
 		assert_eq(wheels.size(), 4)
+
+
+func test_dock_apron_hides_underlying_soil_until_the_outer_skirt() -> void:
+	var kit := AnvilEnv.kit()
+	var root := Node3D.new()
+	AnvilSites.ground_patch(kit, root, 48.0, 666)
+	var surface: AnvilSites.PlantingSurface = root.get_meta("planting_surface")
+	var lowest := INF
+	var skirt := INF
+	for i in surface.heights.size():
+		var ring := i % AnvilSites.PlantingSurface.RINGS
+		if ring <= (AnvilSites.PlantingSurface.RINGS - 1) * 0.85:
+			lowest = minf(lowest, surface.heights[i])
+		if ring == AnvilSites.PlantingSurface.RINGS - 1:
+			skirt = minf(skirt, surface.heights[i])
+	assert_gt(lowest, -0.22)
+	assert_lt(skirt, -0.22)
+	root.free()
+	kit.free()

@@ -322,6 +322,8 @@ static func leaves(state: String = "restored") -> StandardMaterial3D:
 		return _cache[key]
 	var m := StandardMaterial3D.new()
 	m.resource_name = key
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	m.vertex_color_use_as_albedo = true
 	m.albedo_texture = _tex("leafy_grass", "diff")
 	m.normal_enabled = true
 	m.normal_texture = _tex("leafy_grass", "nor_gl")

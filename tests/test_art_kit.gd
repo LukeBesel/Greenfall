@@ -241,3 +241,28 @@ func test_hangar_liner_closes_back_and_preserves_front_door() -> void:
 						break
 				var door := front and absf(sample.x) < 3.0 and sample.y < 3.9
 				assert_eq(hit, not door and sample.y < 5.5, "front=%s side=%s at %s" % [front, side, sample])
+
+
+func test_planter_leaves_stay_rooted_and_preserve_layout_rng() -> void:
+	var b := KitMesh.Builder.new(440)
+	var reference := RandomNumberGenerator.new()
+	reference.seed = 440
+	for radius: float in [0.2, 0.32, 0.6]:
+		KitProps.bush(b, Transform3D.IDENTITY, radius)
+		reference.randf()
+		reference.randf()
+	assert_eq(b.rng.state, reference.state)
+	assert_eq(b.surf.size(), 1)
+	var leaves: Array = b.surf["leaves"]
+	var points: PackedVector3Array = leaves[KitMesh.ARR_V]
+	var indices: PackedInt32Array = leaves[KitMesh.ARR_I]
+	assert_lte(indices.size(), 3 * 3 * 108, "within the old sphere budget")
+	var roots := 0
+	var min_y := INF
+	for p in points:
+		min_y = minf(min_y, p.y)
+		if p.is_zero_approx():
+			roots += 1
+	assert_eq(roots, 24 * 3)
+	assert_almost_eq(min_y, 0.0, 0.0001)
+	assert_eq(KitMat.leaves().cull_mode, BaseMaterial3D.CULL_DISABLED)
