@@ -534,18 +534,18 @@ func _set_texts(def: Dictionary, quoted: Variant = null) -> void:
 		t[1] = job.why + "\n" + offer + "  ·  " + Currencies.cost_text(pr, 1.0, true)
 	# Speech folds the price row. Keep the action on the marked spot
 	# instead of reverting to the name of the town for those seconds.
-	if not brief and not big and def.has("_yard_clean") and objectives and objectives.finishing_yard_hex() >= 0:
-		var town := HubPlan.hub_name(PlanetSteps.planet(), objectives.survey_yard)
-		t[1] = tr("Finish the marked hex near %s.") % town if town != "" else tr("Finish the marked hex.")
 	if brief and def.has("_yard_offer") and not offer.is_empty():
 		set_title(offer)
 		_pic.set_kind(picture_of(def))
-	elif brief and def.has("_yard_clean"):
-		# The count stays visible. Keep the town and the action together
-		# when a landing report folds the second line.
+	elif not big and def.has("_yard_clean"):
+		# Keep the action and counter steady through radio chatter.
+		# The second line can still point out a partially cleared hex.
 		var town := HubPlan.hub_name(PlanetSteps.planet(), int(def.get("_yard_site", -1)))
 		set_title(tr("Clean near %s") % town if town != "" and def._yard_clean.y > 1 else t[1])
 		_pic.set_kind("hex")
+		t[1] = title
+		if not brief and objectives and objectives.finishing_yard_hex() >= 0:
+			t[1] = tr("Finish the marked hex near %s.") % town if town != "" else tr("Finish the marked hex.")
 	elif brief and def.get("_bay_action") == "unlock":
 		set_title(t[1])
 		_pic.set_kind("tower" if SignalTower.tier() == 0 else "hex")

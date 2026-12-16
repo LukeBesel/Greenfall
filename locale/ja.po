@@ -7434,17 +7434,17 @@ msgstr "ベーラーを買う"
 msgid "Workshop"
 msgstr "作業場"
 
-#: ui/objective_card.gd:539
+#: ui/objective_card.gd:544
+msgid "Clean near %s"
+msgstr "%sの近くを掃除しよう"
+
+#: ui/objective_card.gd:548
 msgid "Finish the marked hex near %s."
 msgstr "%sの近くの印がついたマスをきれいにしよう。"
 
-#: ui/objective_card.gd:539
+#: ui/objective_card.gd:548
 msgid "Finish the marked hex."
 msgstr "印がついたマスをきれいにしよう。"
-
-#: ui/objective_card.gd:547
-msgid "Clean near %s"
-msgstr "%sの近くを掃除しよう"
 
 #: ui/objective_card.gd:803
 msgid "First hex clean!"

@@ -7462,17 +7462,17 @@ msgstr "Compre a enfardadeira"
 msgid "Workshop"
 msgstr "Oficina"
 
-#: ui/objective_card.gd:539
+#: ui/objective_card.gd:544
+msgid "Clean near %s"
+msgstr "Limpe perto de %s"
+
+#: ui/objective_card.gd:548
 msgid "Finish the marked hex near %s."
 msgstr "Termine o hexágono marcado perto de %s."
 
-#: ui/objective_card.gd:539
+#: ui/objective_card.gd:548
 msgid "Finish the marked hex."
 msgstr "Termine o hexágono marcado."
-
-#: ui/objective_card.gd:547
-msgid "Clean near %s"
-msgstr "Limpe perto de %s"
 
 #: ui/objective_card.gd:803
 msgid "First hex clean!"

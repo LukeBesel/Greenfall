@@ -7462,17 +7462,17 @@ msgstr "Kauf die Ballenpresse"
 msgid "Workshop"
 msgstr "Werkstatt"
 
-#: ui/objective_card.gd:539
+#: ui/objective_card.gd:544
+msgid "Clean near %s"
+msgstr "Räume bei %s auf"
+
+#: ui/objective_card.gd:548
 msgid "Finish the marked hex near %s."
 msgstr "Mach das markierte Feld bei %s fertig."
 
-#: ui/objective_card.gd:539
+#: ui/objective_card.gd:548
 msgid "Finish the marked hex."
 msgstr "Mach das markierte Feld fertig."
-
-#: ui/objective_card.gd:547
-msgid "Clean near %s"
-msgstr "Räume bei %s auf"
 
 #: ui/objective_card.gd:803
 msgid "First hex clean!"

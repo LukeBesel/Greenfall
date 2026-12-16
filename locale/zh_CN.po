@@ -7434,17 +7434,17 @@ msgstr "购买打包机"
 msgid "Workshop"
 msgstr "车间"
 
-#: ui/objective_card.gd:539
+#: ui/objective_card.gd:544
+msgid "Clean near %s"
+msgstr "清理%s附近的垃圾"
+
+#: ui/objective_card.gd:548
 msgid "Finish the marked hex near %s."
 msgstr "清理完%s附近标记的格子。"
 
-#: ui/objective_card.gd:539
+#: ui/objective_card.gd:548
 msgid "Finish the marked hex."
 msgstr "清理完标记的格子。"
-
-#: ui/objective_card.gd:547
-msgid "Clean near %s"
-msgstr "清理%s附近的垃圾"
 
 #: ui/objective_card.gd:803
 msgid "First hex clean!"

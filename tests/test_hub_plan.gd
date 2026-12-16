@@ -755,6 +755,9 @@ func test_ochre_places_an_early_crew_without_losing_the_survey_or_its_earned_job
 	add_child_autofree(view)
 	var hud := view.objective
 	hud.bind(o)
+	hud._process(0.1)
+	assert_eq(hud._title.text, "Clean near Bench Cut")
+	assert_eq(hud._plabel, "0 / 6")
 	var radio := Subtitles.new()
 	radio.process_mode = Node.PROCESS_MODE_DISABLED
 	add_child_autofree(radio)
@@ -768,8 +771,15 @@ func test_ochre_places_an_early_crew_without_losing_the_survey_or_its_earned_job
 	assert_false(hud._why.visible)
 	radio.pill().visible = false
 	hud._process(0.1)
-	assert_eq(hud._title.text, "Wake Bench Cut")
+	assert_eq(hud._title.text, "Clean near Bench Cut")
+	assert_eq(hud._plabel, "0 / 6")
 	assert_true(hud._why.visible)
+	assert_eq(hud._why.text, "Wake Bench Cut")
+	view.expanded = true
+	hud._process(0.1)
+	assert_eq(hud._title.text, "Wake Bench Cut")
+	assert_eq(hud._why.text, "Clean 6 hexes near Bench Cut.")
+	view.expanded = false
 	assert_eq(o.chapter_label(), "Clean 10% of base areas")
 	assert_eq(o.progress()[1], "0 / 6")
 	assert_true(yard._card_says_it(), "one card for one job")
@@ -1101,7 +1111,8 @@ func test_local_clear_keeps_the_action_during_radio_and_only_counts_work_in_this
 	assert_eq(hud._plabel, "0 / 1")
 	radio.pill().visible = false
 	hud._process(0.1)
-	assert_eq(hud._title.text, "Recover the lift coil")
+	assert_eq(hud._title.text, "Clean 1 hex first.")
+	assert_eq(hud._why.text, "Recover the lift coil")
 	assert_true(hud._why.visible)
 	assert_eq(yard.cleaned_here(9), 0)
 	assert_eq(o.finishing_yard_hex(), -1)

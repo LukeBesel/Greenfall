@@ -7459,17 +7459,17 @@ msgstr "[Bûý ţĥé Bàļéŕ ~~]"
 msgid "Workshop"
 msgstr "[Ŵôŕķšĥôþ ~]"
 
-#: ui/objective_card.gd:539
+#: ui/objective_card.gd:544
+msgid "Clean near %s"
+msgstr "[Çļéàñ ñéàŕ %s ~~]"
+
+#: ui/objective_card.gd:548
 msgid "Finish the marked hex near %s."
 msgstr "[Fîñîšĥ ţĥé màŕķéð ĥéx ñéàŕ %s. ~~~~~~~]"
 
-#: ui/objective_card.gd:539
+#: ui/objective_card.gd:548
 msgid "Finish the marked hex."
 msgstr "[Fîñîšĥ ţĥé màŕķéð ĥéx. ~~~~~]"
-
-#: ui/objective_card.gd:547
-msgid "Clean near %s"
-msgstr "[Çļéàñ ñéàŕ %s ~~]"
 
 #: ui/objective_card.gd:803
 msgid "First hex clean!"
