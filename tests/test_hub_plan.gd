@@ -1104,6 +1104,16 @@ func test_local_clear_keeps_the_action_during_radio_and_only_counts_work_in_this
 	assert_eq(hud._title.text, "Recover the lift coil")
 	assert_true(hud._why.visible)
 	assert_eq(yard.cleaned_here(9), 0)
+	assert_eq(o.finishing_yard_hex(), -1)
+	field.hex_left[0] = 0.25
+	hud._process(0.1)
+	assert_eq(o.finishing_yard_hex(), 0)
+	assert_string_contains(hud._why.text, "Finish the marked hex near Garden Row.")
+	assert_eq(hud._plabel, "0 / 1", "almost done does not pay or count")
+	field.hex_left[8] = 0.1
+	o.target_hex = 8
+	assert_eq(o.finishing_yard_hex(), -1, "ignore a neighbouring region")
+	o.target_hex = 0
 	field.hex_clean[0] = 1
 	yard.sm.cells.set_junk(0, 0.0)
 	assert_false(o.current().has("_yard_clean"))

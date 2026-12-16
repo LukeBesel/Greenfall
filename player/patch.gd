@@ -996,10 +996,8 @@ func _handle_scoop(delta: float) -> void:
 	var preferred := -1
 	if passive or mag > 0.0:
 		var goal := world.get("objectives") as Objectives
-		if goal and goal.survey_yard >= 0 and goal.target_hex >= 0:
-			var field := world.field as HexField
-			if goal.target_hex < field.hex_count() and field.removed_fraction(goal.target_hex) >= 0.75:
-				preferred = goal.target_hex
+		if goal:
+			preferred = goal.finishing_yard_hex()
 	if mag > 0.0:
 		var limit := 2 + int(round(mag / 0.6))
 		_magnet_arm.step(world.field, world.view, scoop_origin(), stat("scoop_reach") + mag,

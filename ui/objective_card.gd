@@ -534,6 +534,9 @@ func _set_texts(def: Dictionary, quoted: Variant = null) -> void:
 		t[1] = job.why + "\n" + offer + "  ·  " + Currencies.cost_text(pr, 1.0, true)
 	# Speech folds the price row. Keep the action on the marked spot
 	# instead of reverting to the name of the town for those seconds.
+	if not brief and not big and def.has("_yard_clean") and objectives and objectives.finishing_yard_hex() >= 0:
+		var town := HubPlan.hub_name(PlanetSteps.planet(), objectives.survey_yard)
+		t[1] = tr("Finish the marked hex near %s.") % town if town != "" else tr("Finish the marked hex.")
 	if brief and def.has("_yard_offer") and not offer.is_empty():
 		set_title(offer)
 		_pic.set_kind(picture_of(def))

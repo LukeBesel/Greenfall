@@ -2101,6 +2101,18 @@ func _set_survey(def: Dictionary) -> void:
 	_none_near = false
 
 
+## The card and the two optional pickup assists agree on the last quarter.
+func finishing_yard_hex() -> int:
+	if survey_yard < 0 or target_hex < 0 or not _yard_cells.has(target_hex) or not world:
+		return -1
+	var field := world.get("field") as HexField
+	if not field or target_hex >= field.hex_count() or field.is_clean(target_hex):
+		return -1
+	if field.hex_total[target_hex] <= 0.0 or field.removed_fraction(target_hex) < 0.75:
+		return -1
+	return target_hex
+
+
 func _bank_allows(h: int) -> bool:
 	if not _yard_cells.is_empty() and not _yard_cells.has(h):
 		return false
