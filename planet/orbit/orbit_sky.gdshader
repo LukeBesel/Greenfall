@@ -30,6 +30,7 @@ uniform float morning = 0.0;      // [sky] 1 before noon: dawn takes a fresher, 
 uniform float harbour_sky = 0.0; // warm maritime light and stratified cloud banks
 uniform float cloud_scale = 1.0;  // finer cloud banks above the port
 uniform float clouds = 0.35;      // cloud cover 0..1
+uniform bool still_night = false;
 uniform float cloud_t = 0.0;      // seconds (wind drift)
 uniform float storm = 0.0;        // dust storm 0..1
 uniform float rain = 0.0;         // a shower 0..1 (planet/rainfall.gd): the deck closes and greys
@@ -134,7 +135,6 @@ float sun_disc(float a, float r) {
 
 
 uniform vec3 solar_wind = vec3(0.0);
-uniform bool still_night = false;
 
 // Local magnetic curtains. Sample direction rather than azimuth to avoid a
 // vertical seam. A thin oxygen-green fringe bleeds into taller violet rays.

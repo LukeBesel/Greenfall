@@ -497,23 +497,29 @@ func _process_sphere(delta: float) -> void:
 # The two slow cycles drift in and out of phase. Quiet nights remain common.
 static func night_activity(pid: String, turns: float) -> Vector3:
 	var phase := turns*2.39996
+	# Different magnetic poles keep the band from repeating at every landing.
+	var pole := 0.0
 	var pulse := smoothstep(-0.35,0.92,0.7*cos(phase)+0.3*cos(phase*0.43))
 	var strength := 0.38
 	var hue := 0.12
 	match pid:
 		"rime":
 			strength = 0.54
+			pole = 1.8
 			hue = 0.43
 		"ochre":
 			strength = 0.16
+			pole = 3.6
 			hue = 0.91
 		"tidewell":
 			strength = 0.44
+			pole = 5.1
 			hue = 0.02
 		"anvil":
 			strength = 0.25
+			pole = 0.85
 			hue = 0.78
-	return Vector3(strength*pulse,clampf(hue+0.24*sin(phase*0.67),0,1),fposmod(phase,TAU))
+	return Vector3(strength*pulse,clampf(hue+0.24*sin(phase*0.67),0,1),fposmod(phase + pole, TAU))
 
 
 func _apply_sphere() -> void:

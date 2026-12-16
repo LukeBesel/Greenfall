@@ -103,8 +103,11 @@ func test_verdance_reuses_the_bank_texture_between_visits() -> void:
 
 
 func test_night_activity_varies_with_real_rotations_and_world() -> void:
+	var bearings := {}
 	for pid in ["verdance","ochre","tidewell","rime","anvil"]:
 		var first := SkyDirector.night_activity(pid,0)
+		assert_false(bearings.has(first.z), "distinct magnetic pole for " + pid)
+		bearings[first.z] = true
 		var next := SkyDirector.night_activity(pid,1)
 		assert_gt(first.x,next.x)
 		assert_eq(first,SkyDirector.night_activity(pid,0))

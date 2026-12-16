@@ -191,7 +191,7 @@ vec3 rime_extras(vec3 col, vec3 d, float e, float c1, float s1e, inout float occ
 		nth *= up_dir.y < 0.0 ? -1.0 : 1.0;  // the nearer pole
 		vec3 est = cross(up_dir, nth);
 		float az = atan(dot(dh, est), dot(dh, nth));  // 0 toward the pole
-		float t = cloud_t;
+		float t = still_night ? 0.0 : cloud_t;
 		float pole_w = smoothstep(-0.35, 0.55, cos(az));
 		// The ribbon's lower edge wanders along the horizon and drifts slowly; the curtain is
 		// brightest at that edge and fades upward into violet (calm: slow folds, soft rays).
