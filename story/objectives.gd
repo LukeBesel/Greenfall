@@ -1366,11 +1366,13 @@ static func survey_progress(counts: Vector2i, target: float, expanded: bool) -> 
 static func yard_survey(def: Dictionary) -> bool:
 	# A visit can straddle a milestone. Keep guiding the local repair even
 	# when the final stretch no longer advertises optional flights.
-	return offers_survey_flight(def) or def.get("id") in ["ochre_exit", "tw_pct20", "tw_pct25"]
+	return offers_survey_flight(def) or def.get("id") in [
+		"ochre_exit", "tw_pct20", "tw_pct25", "rime_exit", "anvil_power", "anvil_restore"
+	]
 
 
 static func offers_survey_flight(def: Dictionary) -> bool:
-	return def.get("id") in ["ochre_power", "tw_pct10", "tw_pct15"]
+	return def.get("id") in ["ochre_power", "tw_pct10", "tw_pct15", "rime_pipes", "anvil_trail"]
 
 
 ## Keep Juno's optional invitation and the rocket's default button together.

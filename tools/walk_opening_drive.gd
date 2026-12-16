@@ -24,6 +24,7 @@ extends RefCounted
 ## Use tidewell-dredger on that save to build and release the first Dredger.
 ## Then tidewell-fly with --walk-yard-order=2 checks North Quay.
 ## Continue with tidewell-clean then tidewell-wake at the same yard order.
+## Use tidewell-rime or rime-anvil for first flights. Resume with rime-pad or anvil-pad.
 ## After the last repair use tidewell-exit, optionally --walk-opening-survey-to=4 to stop at 4%.
 ## --walk-opening-drive=return follows an earned return to the first optional yard.
 ## --walk-opening-drive=yard resumes at that pad and checks the crew and repairs.
@@ -261,24 +262,30 @@ static func run() -> void:
 	if mode == "tidewell-base":
 		await _tidewell_base()
 		return
-	if mode in ["tidewell-clean", "tidewell-wake"]:
-		await WalkOpening._wait(func() -> bool: return WalkOpening._input_on() and WalkOpening._ob.revealed, 45.0)
-		var order := int(DevHooks.get_f("walk-yard-order", 2))
-		WalkOpening._check(Homeward.current_planet() == 2 and WalkOpening._ob.current().get("id") in ["hub_wake_%d" % order, "visit_%d" % WalkOpening._ob.plan_site(order)],
-			"Continue restores the local Tidewell repair")
-		if WalkOpening._fails.is_empty():
-			if mode == "tidewell-clean":
-				await _clean_yard(order)
-			else:
-				await _restart_yard(order)
+	if mode in ["tidewell-rime", "rime-anvil", "rime-pad", "anvil-pad"]:
+		await _outer_landing(mode)
 		return
-	if mode == "tidewell-fly":
+	var route := mode.get_slice("-", 0)
+	var action := mode.get_slice("-", 1)
+	if route in ["tidewell", "rime", "anvil"] and action in ["clean", "wake", "fly"]:
 		await WalkOpening._wait(func() -> bool: return WalkOpening._input_on() and WalkOpening._ob.revealed, 45.0)
 		var order := int(DevHooks.get_f("walk-yard-order", 2))
-		WalkOpening._check(Homeward.current_planet() == 2 and (WalkOpening._ob.current().get("id") == "hub_fly_%d" % order or Objectives.offers_survey_flight(WalkOpening._ob.current())),
-			"Continue names the requested Tidewell flight")
-		if WalkOpening._fails.is_empty():
-			await _yard_flight(order)
+		var ob := WalkOpening._ob
+		var task := ob.current()
+		var here := WalkOpening._so.sites.sm.planet_id == route
+		if action == "fly":
+			WalkOpening._check(here and (task.get("id") == "hub_fly_%d" % order or Objectives.offers_survey_flight(task)),
+				"Continue names the requested flight on " + route)
+			if WalkOpening._fails.is_empty():
+				await _yard_flight(order)
+		else:
+			WalkOpening._check(here and task.get("id") in ["hub_wake_%d" % order, "visit_%d" % ob.plan_site(order)],
+				"Continue restores the local repair on " + route)
+			if WalkOpening._fails.is_empty():
+				if action == "clean":
+					await _clean_yard(order)
+				else:
+					await _restart_yard(order)
 		return
 	if mode == "tidewell-dredger":
 		await _tidewell_dredger()
@@ -1212,7 +1219,7 @@ static func _fly(destination: int, verify: bool, boarding: Dictionary) -> void:
 	WalkOpening._check(other != null and not other.disabled, "Other planets is available at the rocket")
 	if not WalkOpening._fails.is_empty():
 		return
-	var confirm := destination in [1, 2] and DevHooks.has("walk-opening-confirm-flight")
+	var confirm := destination in [1, 2, 3, 4] and DevHooks.has("walk-opening-confirm-flight")
 	if confirm:
 		WalkOpening._check(other.has_focus(), "the first confirmation opens Other planets")
 		if not WalkOpening._fails.is_empty():
@@ -1568,6 +1575,31 @@ static func _ochre_load() -> void:
 	_save("ochre_load")
 
 
+static func _outer_landing(mode: String) -> void:
+	var dest := 3 if mode in ["tidewell-rime", "rime-pad"] else 4
+	var intro := "rime_camp" if dest == 3 else "anvil_gate"
+	var planet := Homeward.planet_name(dest)
+	var resume := mode.ends_with("-pad")
+	await WalkOpening._wait(func() -> bool: return WalkOpening._input_on() and WalkOpening._ob.revealed, 45.0)
+	if not resume:
+		WalkOpening._check(Homeward.current_planet() == dest - 1 and Homeward.leave_ready(dest - 1)
+			and Homeward.unlocked(dest), "Continue keeps the route open to " + planet)
+		if not WalkOpening._fails.is_empty():
+			return
+		await _fly(dest, false, {})
+		_started = Towns._now()
+		if not WalkOpening._fails.is_empty():
+			return
+		await WalkOpening._wait(func() -> bool: return WalkOpening._ob.revealed and WalkOpening._card() != "", 45.0)
+	WalkOpening._check(Homeward.current_planet() == dest and WalkOpening._ob.current().get("id") == intro
+		and WalkOpening._card() != "", planet + " introduces the three marked hexes")
+	if not WalkOpening._fails.is_empty():
+		return
+	if resume:
+		await _depot(intro)
+	_save(WalkOpening._so.sites.sm.planet_id + ("_pad" if resume else "_arrival"))
+
+
 ## After the main harbour repairs, follow the real cleanup markers one percent at
 ## a time. Save between legs so a late navigation fault can be replayed.
 static func _tidewell_exit() -> void:
@@ -1768,8 +1800,8 @@ static func _yard_flight(order: int) -> void:
 	await WalkOpening._wait(func() -> bool: return yard.depot(target) != null, 180.0)
 	WalkOpening._check(yard.depot(target) != null, "the arrival scale is ready after %.1f game seconds" % (Towns._now() - landed))
 	print("%s %s | %s | %s" % [TAG, town, WalkOpening._card(), WalkOpening._card(true)])
-	if sites.sm.planet_id == "tidewell":
-		_save("tidewell_%d_arrival" % order)
+	if sites.sm.planet_id in ["tidewell", "rime", "anvil"]:
+		_save("%s_%d_arrival" % [sites.sm.planet_id, order])
 		return
 	_save({2: "wheel", 3: "spring", 4: "cut", 5: "mirrors"}.get(order, "ochre_%d_arrival" % order))
 	if WalkOpening._fails.is_empty() and DevHooks.has("walk-wheel-clean"):
@@ -1788,8 +1820,8 @@ static func _clean_yard(order: int) -> void:
 		await Towns._clean_until(func() -> bool: return sites.purpose.cleaned_here(target) >= count, town)
 		await WalkOpening._secs(3.0)
 		print("%s %s clean | %s | %s" % [TAG, town, WalkOpening._card(), WalkOpening._card(true)])
-		if sites.sm.planet_id == "tidewell":
-			_save("tidewell_%d_clean" % order)
+		if sites.sm.planet_id in ["tidewell", "rime", "anvil"]:
+			_save("%s_%d_clean" % [sites.sm.planet_id, order])
 			return
 		_save({2: "wheel_clean", 3: "spring_clean", 4: "cut_clean", 5: "mirrors_clean"}.get(order, "ochre_%d_clean" % order))
 
@@ -1833,8 +1865,8 @@ static func _restart_yard(order: int) -> void:
 	await WalkOpening._secs(6.0)
 	WalkOpening._check(HubPlan.woken(site), landmark + " is awake")
 	print("%s %s restarted | %s | %s" % [TAG, landmark, WalkOpening._card(), WalkOpening._card(true)])
-	if hp.planet == "tidewell":
+	if hp.planet in ["tidewell", "rime", "anvil"]:
 		WalkOpening._check(WalkOpening._card() != "" and WalkOpening._ob.current().get("id") != "hub_wake_%d" % order, "repair advances to a new task")
-		_save("tidewell_%d_restarted" % order)
+		_save("%s_%d_restarted" % [hp.planet, order])
 		return
 	_save({2: "wheel_restarted", 3: "dome_restarted", 4: "pump_restarted"}.get(order, "ochre_%d_restarted" % order))

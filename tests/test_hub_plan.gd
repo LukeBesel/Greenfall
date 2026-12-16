@@ -2009,14 +2009,26 @@ func test_tidewell_pump_routes_to_salt_until_funded() -> void:
 
 
 func test_tidewell_survey_can_visit_the_next_base_then_resume_without_skipping_cleanup() -> void:
+	_check_survey_visit("tidewell", "tw_pct10", "Coral Reach")
+
+
+func test_rime_can_visit_melt_works_during_the_survey() -> void:
+	_check_survey_visit("rime", "rime_pipes", "Melt Works")
+
+
+func test_anvil_can_visit_slagback_quarry_during_the_survey() -> void:
+	_check_survey_visit("anvil", "anvil_trail", "Slagback Quarry")
+
+
+func _check_survey_visit(planet: String, milestone: String, town: String) -> void:
 	var old := PlanetCfg.current
-	PlanetCfg.current = "tidewell"
-	HubPlan.active_planet = "tidewell"
+	PlanetCfg.current = planet
+	HubPlan.active_planet = planet
 	GameState.flags = {"rocket_tier": 3}
 	GameState.stats = {"hubs_seen": 3, "hubs_woken": 3}
 	GameState.orbit.merge({"rocket_owned": true, "rocket_site": 3}, true)
 	var yard := _garden_row()
-	yard.planet = "tidewell"
+	yard.planet = planet
 	yard.sm.planet_id = yard.planet
 	yard.sm.cells = SphereCells.new(100)
 	yard.sm.built.resize(10)
@@ -2032,14 +2044,14 @@ func test_tidewell_survey_can_visit_the_next_base_then_resume_without_skipping_c
 	yard.site = 3
 	for i in [1, 2, 3]:
 		HubPlan.state(i).merge({"seen": true, "woken": true}, true)
-	o.chain = PlanetSteps.objectives([], "tidewell")
-	while o.chain[o.step].id != "tw_pct10":
+	o.chain = PlanetSteps.objectives([], planet)
+	while o.chain[o.step].id != milestone:
 		o.step += 1
 	o._refresh_route()
-	assert_eq(o.flight_destination(o.current()), "Coral Reach")
+	assert_eq(o.flight_destination(o.current()), town)
 	assert_eq(o.step_target(o.current()).to, "hex")
 	var guide := GlimDirector.GuideVoice.new()
-	assert_string_contains(guide.task_cue(o.current(), {}, o).text, "Coral Reach")
+	assert_string_contains(guide.task_cue(o.current(), {}, o).text, town)
 	GameState.flags.rocket_tier = 1
 	assert_eq(o.flight_destination(o.current()), "", "no invitation beyond the ship's capacity")
 	GameState.flags.rocket_tier = 3
@@ -2048,7 +2060,7 @@ func test_tidewell_survey_can_visit_the_next_base_then_resume_without_skipping_c
 	GameState.orbit.rocket_site = 4
 	o._refresh_route()
 	assert_eq(o.current().id, "visit_4")
-	assert_eq(o.chain[o.step].id, "tw_pct10")
+	assert_eq(o.chain[o.step].id, milestone)
 	var survey_step := o.step
 	for i in range(survey_step + 1, o.chain.size()):
 		if o.chain[i].get("type") == "planet_pct":
@@ -2058,7 +2070,7 @@ func test_tidewell_survey_can_visit_the_next_base_then_resume_without_skipping_c
 	o.step = survey_step
 	HubPlan.state(4).woken = true
 	o._refresh_route()
-	assert_eq(o.current().id, "tw_pct10")
+	assert_eq(o.current().id, milestone)
 	PlanetCfg.current = old
 
 
