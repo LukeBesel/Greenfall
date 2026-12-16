@@ -520,8 +520,10 @@ func _track_nav(orb: SliceOrbit, here: Vector3, space: Rect2, has: bool, delta: 
 	elif has and command_target() is Vector3:
 		var goal: Vector3 = command_target()
 		var distance := OrbitUp.ground_dist(here, goal)
-		if distance > NEAR_M and distance <= 80.0:
-			_nav.route_angle = Badge.Navigator.angle(home_direction(here, goal, cam.global_basis))
+		# A crowded HUD may fit the compass but not the separate route strip.
+		# Keep the safe turn and distance even when the named card cannot fit.
+		if distance > NEAR_M:
+			_nav.route_angle = Badge.Navigator.angle(home_direction(here, walk_heading(here, goal), cam.global_basis))
 			_nav.goal_m = distance
 			_nav.destination = Badge.distance_text(distance)
 	# One house for a homebound goal on the same bearing. Keep separate

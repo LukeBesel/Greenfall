@@ -404,3 +404,27 @@ func test_compass_stays_legible_when_home_and_goal_trade_places() -> void:
 	assert_eq(nav.layout_pins(font)[0].kind, "goal")
 	nav.reset_priority()
 	assert_eq(nav.layout_pins(font)[0].kind, "home", "fresh target starts with the nearest")
+
+
+func test_compass_keeps_distant_walk_when_standalone_route_card_has_no_room() -> void:
+	var w := Waypoint.new()
+	w._lead_cache = 1
+	add_child_autofree(w)
+	w.set_process(false)
+	var cam := Camera3D.new()
+	add_child_autofree(cam)
+	cam.make_current()
+	var here := Vector3.UP * 1800.0
+	var goal := here.rotated(Vector3.RIGHT, -0.9)
+	var orb := SliceOrbit.new()
+	autofree(orb)
+	w.set_target(goal)
+	w._adopt(goal)
+	assert_false(w._route.visible)
+	var slot := Rect2(100, 10, 330, 106)
+	w._track_nav(orb, here, slot, true, 0.016)
+	assert_eq(w._nav.destination, Waypoint.Badge.distance_text(OrbitUp.ground_dist(here, goal)))
+	assert_almost_eq(w._nav.goal_m, OrbitUp.ground_dist(here, goal), 0.01)
+	w.set_target(null)
+	w._track_nav(orb, here, slot, false, 0.016)
+	assert_eq(w._nav.destination, "")

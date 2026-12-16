@@ -736,14 +736,48 @@ func _draw_navigation(cam: Camera3D, surf: SphereSurface, crew: SphereCrew) -> v
 		return
 	draw_set_transform(at)
 	Waypoint.Badge.draw_badge(self, objectives.waypoint.station_marker(), false)
-	# A downward chevron needs the same space as the caption below the pin.
-	if outside and direction.normalized().y > 0.55:
-		draw_set_transform(at - Vector2(0, 58))
-	Waypoint.Badge.draw_distance(self, _font, Waypoint.Badge.distance_text(metres))
+	draw_set_transform(Vector2.ZERO)
+	var above := outside and direction.normalized().y > 0.55
+	var distance := Waypoint.Badge.distance_text(metres)
+	var title := objectives.waypoint._destination_name(target)
+	var caption := title + "  ·  " + distance
+	var label := Rect2()
+	if not title.is_empty():
+		var width := ceilf(_font.get_string_size(caption, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x) + 20
+		label = destination_box(at, above, width, size, avoid)
+	if label.has_area():
+		draw_style_box(_box, label)
+		draw_string(_font, label.position + Vector2(0, 19), caption, HORIZONTAL_ALIGNMENT_CENTER,
+				label.size.x, 16, Waypoint.Badge.GOLD)
+	else:
+		draw_set_transform(at - Vector2(0, 58) if above else at)
+		Waypoint.Badge.draw_distance(self, _font, distance)
 	if outside:
 		draw_set_transform(at, direction.angle())
 		draw_colored_polygon(PackedVector2Array([Vector2(18,-6), Vector2(27,0), Vector2(18,6)]), Waypoint.Badge.GOLD)
 	draw_set_transform(Vector2.ZERO)
+
+
+## Keep a named destination attached to the real pin, even at the screen edge.
+## If other UI blocks the label, preserve the compact distance instead.
+static func destination_box(at: Vector2, above: bool, width: float, viewport: Vector2, avoid: Array[Rect2]) -> Rect2:
+	var safe := Rect2(Vector2.ZERO, viewport).grow(-6.0)
+	if width > safe.size.x or width > 300.0:
+		return Rect2()
+	var x := clampf(at.x - width * 0.5, safe.position.x, safe.end.x - width)
+	# An edge arrow can extend 27 px. Try both sides before dropping the name.
+	for offset: float in ([-60.0, 32.0] if above else [32.0, -60.0]):
+		var box := Rect2(x, at.y + offset, width, 28.0)
+		if not safe.encloses(box):
+			continue
+		var blocked := false
+		for panel: Rect2 in avoid:
+			if panel.has_area() and panel.intersects(box.grow(3.0)):
+				blocked = true
+				break
+		if not blocked:
+			return box
+	return Rect2()
 
 
 ## Zooming out must never reveal the exact pin beyond tower coverage.

@@ -70,3 +70,20 @@ func test_percentage_goal_only_marks_dirty_blocks_that_advance_the_card() -> voi
 	assert_eq(CommandOverlay.regional_state(sm, 5, true), CommandOverlay.Survey.DIRTY)
 	sm.cells.set_junk(0, 0.05)
 	assert_eq(CommandOverlay.regional_state(sm, 0, true), CommandOverlay.Survey.CLEAN)
+
+
+func test_named_destination_fits_the_edge_or_falls_back_to_distance() -> void:
+	var view := Vector2(1280, 720)
+	for pin: Vector2 in [Vector2(48, 48), Vector2(1232, 350), Vector2(920, 672)]:
+		var above := pin.y > 600
+		var box := CommandOverlay.destination_box(pin, above, 182, view, [])
+		assert_true(box.has_area())
+		assert_true(Rect2(Vector2.ZERO, view).encloses(box))
+		assert_false(box.has_point(pin))
+		assert_true(box.end.y < pin.y if above else box.position.y > pin.y)
+		var other := CommandOverlay.destination_box(pin, above, 182, view, [box])
+		assert_false(other.intersects(box))
+		assert_false(CommandOverlay.destination_box(pin, above, 182, view, [box, other]).has_area())
+	var edge := CommandOverlay.destination_box(Vector2(1072, 672), false, 182, view, [Rect2(1109, 650, 165, 62)])
+	assert_true(edge.has_area() and edge.end.y < 650, "Garden Row stays named beside the waypoint control")
+	assert_false(CommandOverlay.destination_box(Vector2(50, 50), false, 420, view, []).has_area())
