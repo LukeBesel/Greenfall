@@ -321,3 +321,19 @@ func test_lantern_ice_stays_under_the_huts_and_excludes_scattered_junk() -> void
 			assert_true(site._on_deck(edge), "leave the lake clear")
 		site.set_state(1, 1.0)
 		assert_false(ice in site._pools_mi, "restoration only thaws the hot springs")
+
+
+func test_hotbed_leaves_face_out_on_both_sides_of_the_fold() -> void:
+	var blade := RimeBases._leaf_blade()
+	var v: PackedVector3Array = blade[0]
+	var normals: PackedVector3Array = blade[1]
+	var indices: PackedInt32Array = blade[4]
+	assert_gt(indices.size(), 0)
+	for t: int in range(0, indices.size(), 3):
+		var i := indices[t]
+		var face := (v[indices[t + 2]] - v[i]).cross(v[indices[t + 1]] - v[i])
+		assert_gt(face.dot(normals[i]), 0.0, "no collapsed or inverted leaf faces")
+	for i: int in range(v.size() >> 1):
+		var opposite := i + (v.size() >> 1)
+		assert_eq(v[i], v[opposite])
+		assert_eq(normals[i], -normals[opposite])

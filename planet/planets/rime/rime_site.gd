@@ -633,12 +633,13 @@ func _dome(a: KitMesh.Builder, ruin: KitMesh.Builder, grn: KitMesh.Builder, c: V
 	bed.is_hemisphere = true
 	bed.radial_segments = 16
 	bed.rings = 5
-	TideProps.add_mesh(grn, TideProps.m(self, "leaf"), bed, Transform3D(Basis.from_scale(Vector3(1, 0.25, 1)), o + Vector3(0, 0.45, 0)))
+	TideProps.add_mesh(grn, TideProps.m(self, "soil"), bed, Transform3D(Basis.from_scale(Vector3(1, 0.25, 1)), o + Vector3(0, 0.45, 0)))
 	for k: int in 7:
 		var ang: float = _rng.randf() * TAU
 		var q: Vector3 = Vector3(cos(ang), 0, sin(ang)) * r * _rng.randf_range(0.15, 0.6)
 		var s: float = _rng.randf_range(0.6, 1.2)
-		TideProps.add_mesh(grn, TideProps.m(self, "leaf"), _lumpy(5 + k % 3, 0.5, 3.0), Transform3D(Basis.from_scale(Vector3(s, s * 1.3, s)), o + q + Vector3(0, 0.9 + s * 0.6, 0)))
+		var top := 0.45 + 0.25 * sqrt(maxf(0, bed.radius * bed.radius - q.length_squared()))
+		RimeBases.hotbed_plant(grn, o + q + Vector3.UP * (top - 0.09), minf(s * 1.65, r * 0.36), ang)
 	TideProps.add_mesh(grn, TideProps.m(self, "lamp_warm"), glass, Transform3D(Basis.from_scale(Vector3(0.12, 0.12, 0.12)), o + Vector3(0, r + 0.2, 0)))
 	# Ruin: a few cracked panes left, broken glass and frame bits in the snow.
 	for k: int in 4:

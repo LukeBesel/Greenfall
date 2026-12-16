@@ -902,6 +902,51 @@ static func _borehole(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g:
 
 # --- Glasshouse Ridge ------------------------------------------------------------------------
 
+## One curved, folded blade shared by the restored hotbeds and the domes.
+static var _blade: Array = []
+
+
+static func _leaf_blade() -> Array:
+	if not _blade.is_empty():
+		return _blade
+	var vertices := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var colors := PackedColorArray()
+	var uv := PackedVector2Array()
+	var indices := PackedInt32Array()
+	for side: float in [1.0, -1.0]:
+		var base := vertices.size()
+		for row: int in 6:
+			var t := row / 5.0
+			var width := 0.008 + 0.19 * sin(PI * t)
+			var slope := 1.65 - 2.4 * t
+			for col: int in 3:
+				var x := float(col - 1)
+				vertices.append(Vector3(width * x, t * (1.65 - 1.2 * t) + absf(x) * width * 0.38, t))
+				normals.append(Vector3(-x * 0.38, 1, -slope).normalized() * side)
+				colors.append(Color(0, 0.42 + t * 0.58, 0.5, 0))
+				uv.append(Vector2(col * 0.5, t))
+				if row > 0 and col > 0:
+					var i := base + row * 3 + col
+					for tri: Array in [[i - 4, i - 1, i], [i - 4, i, i - 3]]:
+						var u: int = tri[0]
+						var v: int = tri[1]
+						var w: int = tri[2]
+						KitMesh._emit_tri(indices, u, v, w, vertices[u], vertices[v], vertices[w], normals[i])
+	_blade = [vertices, normals, colors, uv, indices]
+	return _blade
+
+
+static func hotbed_plant(g: KitMesh.Builder, at: Vector3, size: float, phase: float) -> void:
+	for i: int in 11:
+		var tier := float(i) / 10.0
+		var spin := Basis(Vector3.UP, phase + i * 2.4)
+		var angle := -0.08 - 0.99 * tier
+		var scale := size * (1.0 - 0.22 * tier)
+		var blade := spin * Basis(Vector3.RIGHT, angle) * Basis.from_scale(Vector3(scale, scale, scale))
+		g.add(M("#325937" if i < 5 else "#659744" if i < 9 else "#9bba62"), _leaf_blade(), Transform3D(blade, at))
+
+
 ## Greenhouse domes kept warm by a spring: a big dome and two small ones on the ridge, a long
 ## arched glasshouse, the heat main from a wellhead, potting shed, planters. Ruined the panes are
 ## mostly gone and snow lies inside; restored it is the first green on Rime, warmly lit.
@@ -914,7 +959,7 @@ static func _glasshouse(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, 
 	foot(s, L(s, 14.0, 12.0), 3.8)
 	# The long glasshouse: arched cream ribs, glazing, a brick-red end wall with a door.
 	var gh: Vector3 = G(s, 3.0, -20.0)
-	var bs := Basis(Vector3.UP, Y(s, 0.0))
+	var bs := Basis(Vector3.UP, Y(s, PI if s.variant == 1 else 0.0))
 	var ln: float = 14.0
 	var w: float = 3.2
 	TideProps.box(a, gh, bs, Vector3(0, 0.25, 0), Vector3(ln + 0.6, 0.5, w * 2.0 + 0.6), M("concrete"), Vector3.ZERO, 0.08)
@@ -928,24 +973,61 @@ static func _glasshouse(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, 
 			TideProps.pipe(a, gh, bs, prev, q, 0.08, M("cream"), 6)
 			prev = q
 	TideProps.pipe(a, gh, bs, Vector3(-ln * 0.5, 0.5 + w * 1.05, 0), Vector3(ln * 0.5, 0.5 + w * 1.05, 0), 0.08, M("cream"), 6)
-	var cyl := CylinderMesh.new()
-	cyl.top_radius = w - 0.04
-	cyl.bottom_radius = w - 0.04
-	cyl.height = ln
-	cyl.radial_segments = 20
-	cyl.rings = 1
-	TideProps.add_mesh(g, "glasshouse", cyl, Transform3D(bs * Basis(Vector3.FORWARD, PI * 0.5) * Basis.from_scale(Vector3(1.05, 1, 1)), gh + Vector3(0, 0.5, 0)))
+	# Single-sided panes between ribs, with matching longitudinal seals.
+	var from := Vector3(0, 0.5, -w)
+	var end := ln * 0.5
+	var pane_color := PackedColorArray([Color.WHITE, Color.WHITE, Color.WHITE])
+	var pane_uv := PackedVector2Array([Vector2.ZERO, Vector2.RIGHT, Vector2.UP])
+	for j: int in range(1, 9):
+		var t := PI * j / 8.0
+		var to := Vector3(0, 0.5 + sin(t) * w * 1.05, -cos(t) * w)
+		var along := from.direction_to(to)
+		var panel := Basis(Vector3.RIGHT, along, Vector3.RIGHT.cross(along))
+		g.add("glasshouse", KitMesh.quad(Vector2(ln, from.distance_to(to))), Transform3D(bs * panel, gh + bs * from.lerp(to, 0.5)))
+		# Close both gables behind the insulated panels, including the corners.
+		for side: float in [-1.0, 1.0]:
+			var face := Vector3.RIGHT * side
+			var corners := PackedVector3Array([Vector3(0, 0.5, 0), from, to])
+			var normals := PackedVector3Array([face, face, face])
+			var indices := PackedInt32Array()
+			KitMesh._emit_tri(indices, 0, 1, 2, corners[0], from, to, face)
+			g.add("glasshouse", [corners, normals, pane_color, pane_uv, indices], Transform3D(bs, gh + bs * face * (end - 0.08)))
+		if j != 5:
+			TideProps.pipe(a, gh, bs, from - Vector3.RIGHT * end, from + Vector3.RIGHT * end, 0.042, M("steel"), 6)
+		from = to
 	for k: int in 2:
 		TideProps.box(g, gh, bs, Vector3(0, 0.62, -1.4 + k * 2.8), Vector3(ln - 1.0, 0.25, 1.4), M("timber"), Vector3.ZERO, 0.03)
+		TideProps.box(g, gh, bs, Vector3(0, 0.75, -1.4 + k * 2.8), Vector3(ln - 1.2, 0.08, 1.23), M("soil"))
 		for j: int in 10:
 			var sc: float = s._rng.randf_range(0.4, 0.75)
-			TideProps.add_mesh(g, M("leaf"), s._lumpy(5 + j % 3, 0.5, 3.0), Transform3D(Basis.from_scale(Vector3(sc, sc * 1.2, sc)), gh + bs * Vector3(-ln * 0.45 + j * ln * 0.1, 0.9 + sc * 0.4, -1.4 + k * 2.8)))
+			hotbed_plant(g, gh + bs * Vector3(-ln * 0.45 + j * ln * 0.1, 0.78, -1.4 + k * 2.8), sc * 1.66, j + k * 0.6)
 	for k: int in 4:
 		TideProps.box(r, gh, bs, Vector3(s._rng.randf_range(-ln * 0.4, ln * 0.4), 0.5 + w * 0.8, s._rng.randf_range(-1.5, 1.5)), Vector3(1.4, 0.04, 1.1), "glasshouse", Vector3(s._rng.randf_range(-30, 30), 0, s._rng.randf_range(-30, 30)), 0.01)
 		TideProps.add_mesh(r, M("snow"), s._lumpy(k, 0.3, 1.5), TidewellEnv._lxf(gh + bs * Vector3(-ln * 0.35 + k * ln * 0.22, 0.5, 0), Vector3(0, s._rng.randf() * 360.0, 0), Vector3(1.8, 0.5, 1.6)))
-	TideProps.box(a, gh, bs, Vector3(ln * 0.5 + 0.1, 0.5 + w * 0.5, 0), Vector3(0.3, w + 0.6, w * 1.6), M(P(s, "#8a3b2e", "#5d6b78")), Vector3.ZERO, 0.05)
-	TideProps.box(a, gh, bs, Vector3(ln * 0.5 + 0.28, 1.6, 0), Vector3(0.1, 2.1, 1.1), M("navy"))
-	TideProps.lamp(a, g, gh, bs, Vector3(ln * 0.5 + 0.3, 2.9, 0), Vector3(1, 0, 0), M("steel"), M("lamp_warm"))
+	var steel := M("steel")
+	var frame := M(P(s, "#863f30", "#465463"))
+	# Stepped infill follows the arch. Leave the outer bays glazed.
+	for side: float in [-1.0, 1.0]:
+		for k: int in range(-5, 6):
+			var z := k * 0.4
+			var h := w * 1.05 * sqrt(1.0 - pow((absf(z) + 0.18) / w, 2.0)) - 0.05
+			TideProps.box(a, gh, bs, Vector3(side * (end + 0.035), 0.49 + h * 0.5, z), Vector3(0.18, h, 0.399), frame, Vector3.ZERO, 0.012)
+		for edge: float in [-1.0, 1.0]:
+			TideProps.box(a, gh, bs, Vector3(side * end, 1.65, edge * 2.19), Vector3(0.22, 2.32, 0.09), steel)
+	TideProps.box(a, gh, bs, Vector3(end + 0.18, 1.62, 0), Vector3(0.17, 2.28, 1.5), steel)
+	TideProps.box(a, gh, bs, Vector3(end + 0.27, 1.61, 0), Vector3(0.09, 2.17, 1.28), M("navy"))
+	TideProps.box(a, gh, bs, Vector3(end + 0.32, 2.05, 0), Vector3(0.05, 0.72, 0.94), M("dark"))
+	TideProps.box(g, gh, bs, Vector3(end + 0.36, 2.05, 0), Vector3(0.04, 0.59, 0.81), M("lamp_warm"))
+	TideProps.box(a, gh, bs, Vector3(end + 0.36, 1.48, 0.48), Vector3(0.08, 0.34, 0.05), M("steel"))
+	TideProps.box(a, gh, bs, Vector3(end + 0.39, 2.05, 0), Vector3(0.05, 0.59, 0.045), steel)
+	for k: int in 3:
+		TideProps.box(a, gh, bs, Vector3(end + 0.43 + k * 0.28, 0.44 - 0.16 * k, 0), Vector3(0.3, 0.12, 1.7), steel, Vector3.ZERO, 0.015)
+	for side: float in [-1.0, 1.0]:
+		TideProps.pipe(a, gh, bs, Vector3(end + 0.3, 0.38, side * 0.72), Vector3(end + 1.1, 0.0, side * 0.72), 0.075, steel, 6)
+		TideProps.box(a, gh, bs, Vector3(end + 0.15, 1.66, side * 1.44), Vector3(0.1, 1.3, 0.97), steel)
+		for k: int in 7:
+			TideProps.box(a, gh, bs, Vector3(end + 0.23, 1.15 + k * 0.16, side * 1.44), Vector3(0.13, 0.06, 0.86), M("cream"), Vector3(0, 0, -18), 0.01)
+	TideProps.lamp(a, g, gh, bs, Vector3(end + 0.1, 2.93, 0), Vector3.RIGHT, steel, M("lamp_warm"))
 	_light(g, gh + Vector3(0, 2.0, 0), 10.0, 1.6)
 	TideProps.solid_box(s._groups["always"], gh, bs, Vector3(0, w * 0.5 + 0.5, 0), Vector3(ln + 0.6, w + 1.0, w * 2.0))
 	foot(s, gh, ln * 0.55)
