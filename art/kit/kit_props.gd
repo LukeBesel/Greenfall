@@ -179,26 +179,28 @@ static func dish(b: KitMesh.Builder, t: Transform3D, radius: float = 1.2, state:
 	b.add("dark_steel", KitMesh.bevel_cylinder(0.07, 0.16, 0.02, 10), dt * _x(Vector3(0, fy - 0.08, 0)))
 
 
+## Join the wall directly to the elliptical cap. A fixed wall height folded
+## large tanks back through the dome and left the upper band hanging loose.
+static func _tank_profile(radius: float, height: float) -> PackedVector3Array:
+	var base := 0.5
+	var fillet := minf(0.35, radius * 0.45)
+	var profile := PackedVector3Array([Vector3(0, base, 0)])
+	profile.append_array(KitMesh.arc(Vector2(radius - fillet, base + fillet), fillet, -90, 0, 3))
+	var rise := radius * 0.55
+	for i in 7:
+		var angle := i * PI / 12.0
+		profile.append(Vector3(radius * cos(angle), base + height - rise + rise * sin(angle), 0.0))
+	return profile
+
+
 ## Storage tank: capsule body with bands, stubby legs, top hatch. key: body paint key.
 static func tank(b: KitMesh.Builder, t: Transform3D, radius: float = 1.4, height: float = 3.5, key: String = "paint:main", state: String = "repaired") -> void:
-	var p := PackedVector3Array()
-	var base: float = 0.5
-	p.append(Vector3(0, base, 0))
-	p.append_array(KitMesh.arc(Vector2(radius - 0.35, base + 0.35), 0.35, -90, 0, 3))
-	p.append(Vector3(radius, base + 0.45, 0))
-	p.append(Vector3(radius, base + height - 0.6, 0))
-	p.append_array(KitMesh.arc(Vector2(0, base + height - radius * 0.55), radius, 0, 90, 6))
-	# squash the top dome: replace by elliptical points
-	var dome := PackedVector3Array()
-	for q: Vector3 in p:
-		if q.y > base + height - radius * 0.55:
-			var f: float = (q.y - (base + height - radius * 0.55)) / radius
-			q.y = base + height - radius * 0.55 + f * radius * 0.55
-			q.z = 1.0 if q.x > radius * 0.995 else 0.0
-		dome.append(q)
-	b.add(key, KitMesh.lathe(dome, 24), t)
+	var base := 0.5
+	var shell := _tank_profile(radius, height)
+	b.add(key, KitMesh.lathe(shell, 24), t)
+	var shoulder := base + height - radius * 0.55
 	for k: int in 3:
-		var y: float = base + 0.6 + (height - 1.4) * (k / 2.0)
+		var y := lerpf(base + 0.52, shoulder - 0.2, k / 2.0)
 		b.add("paint:accent", KitMesh.bevel_cylinder(radius + 0.05, 0.14, 0.03, 24), t * _x(Vector3(0, y, 0)))
 	for k: int in 4:
 		var a: float = TAU * (k + 0.5) / 4.0

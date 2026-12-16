@@ -184,3 +184,18 @@ func test_buildings_all_kinds_and_states() -> void:
 		if c is OmniLight3D:
 			assert_false((c as OmniLight3D).visible, "unpowered: lights off")
 	bld.free()
+
+
+func test_storage_tank_profile_never_doubles_back_or_folds_through_the_cap() -> void:
+	for size: Vector2 in [Vector2(0.8, 2.0), Vector2(1.5, 3.2), Vector2(2.4, 7.5)]:
+		var profile := KitProps._tank_profile(size.x, size.y)
+		var last := profile[0]
+		assert_eq(last, Vector3(0, 0.5, 0))
+		for i in range(1, profile.size()):
+			var point := profile[i]
+			assert_gte(point.y, last.y)
+			assert_gt(point.distance_to(last), 0.001)
+			assert_between(point.x, -0.0001, size.x + 0.0001)
+			last = point
+		assert_almost_eq(last.y, 0.5 + size.y, 0.001)
+		assert_almost_eq(last.x, 0.0, 0.001)
