@@ -749,6 +749,7 @@ func test_ochre_places_an_early_crew_without_losing_the_survey_or_its_earned_job
 	HubPlan.state(3).merge({"seen": true, "base": 0})
 	o._refresh_route()
 	assert_eq(o.current().text, "Wake Bench Cut")
+	assert_eq(o.current().desc, "Clean 6 hexes near Bench Cut.")
 	var view := GoalsPanel.new()
 	view.process_mode = Node.PROCESS_MODE_DISABLED
 	add_child_autofree(view)
@@ -1955,3 +1956,53 @@ func test_offworld_flight_matches_card_and_return(planet: String = use_parameter
 	assert_eq(card.flight_destination(repair), "")
 	PlanetCfg.current = previous
 	HubPlan.active_planet = active
+
+
+func test_tidewell_pump_routes_to_salt_until_funded() -> void:
+	var planet := PlanetCfg.current
+	PlanetCfg.current = "tidewell"
+	HubPlan.active_planet = "tidewell"
+	GameState.flags = {"rocket_tier": 3}
+	GameState.stats = {"hubs_seen": 1}
+	GameState.orbit.merge({"rocket_owned": true, "rocket_site": 1})
+	var yard := _garden_row(5)
+	yard.planet = "tidewell"
+	yard.sm.planet_id = "tidewell"
+	yard.sm.regions[1] = yard.sm.regions[9]
+	var o := _yard_card(yard, "")
+	yard.site = 1
+	yard.landmark_pos = Vector3(23, 4, 40)
+	HubPlan.state(1).merge({"seen": true, "base": 0})
+	var local := FairgroundScale.new()
+	local.current_site = 1
+	local.name = "FarYard"
+	yard.sites.add_child(local)
+	var scale := Depot.new()
+	scale.bare = true
+	add_child_autofree(scale)
+	local._depots[1] = scale
+	o.chain = PlanetSteps.objectives([], "tidewell")
+	while o.chain[o.step].id != "hub_wake_2":
+		o.step += 1
+	var bill := HubPlan.wake_cost("tidewell")
+	GameState.upgrades = {"baler": 1}
+	GameState.currencies["parts"] = BigNum.from_float(9000)
+	GameState.currencies["cubes"] = BigNum.from_float(0)
+	assert_eq(o.step_price(), bill)
+	assert_eq(o.step_target(o.current()).to, "hex")
+	assert_eq(o.current().desc, "Sell bales at the scale for salt.")
+	GameState.currencies["cubes"] = BigNum.from_float(bill.cubes)
+	assert_eq(o.step_target(o.current()).get("pos"), yard.landmark_pos)
+	var w := o.world as TravelWorld
+	w.objectives = o
+	yard.so = w.orbit
+	HubPlan.state(1)["woken"] = true
+	for next_id: String in ["tw_hex25", "tw_base3"]:
+		o.step += 1
+		assert_eq(o.current().id, next_id)
+		assert_true(yard._card_says_it(), "do not suggest Corran Rig during " + next_id)
+	yard.sites.rocket_spot = Node3D.new()
+	add_child_autofree(yard.sites.rocket_spot)
+	assert_string_contains(o.current().desc, "Fly to Saltpan Landing")
+	assert_true(o.step_target(o.current()).get("fly_home", false))
+	PlanetCfg.current = planet

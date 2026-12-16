@@ -645,8 +645,12 @@ func current() -> Dictionary:
 				return assembly
 		if chain[step].get("id") == "power" and chain[step].get("key") == "cubes_cashed":
 			return _sale_lesson(chain[step])
-		# Tidewell starts with workers and a repaired bench. Keep the actual
-		# Dredger count as the saved step while its workshop is missing.
+		if chain[step].get("type") == "hub_level" and away_rocket() is Vector3 and not (field_bench() is Vector3) and not _field_bench_pending():
+			var home := OrbitSites.of(world)
+			var trip: Dictionary = chain[step].duplicate()
+			trip["desc"] = tr("Fly to %s. Open Upgrades at the workbench.") % HubPlan.hub_name(home.purpose.planet, 0)
+			return trip
+		# Keep the Dredger as the saved step while its workshop is missing.
 		if chain[step].get("id") == "tw_dredger" and not BotBay.built():
 			var sites: OrbitSites = OrbitSites.of(world)
 			if not sites or not sites.purpose or sites.purpose.site <= 0:
@@ -1575,7 +1579,7 @@ func _far_step(def: Dictionary) -> Dictionary:
 		return {}
 	# Keep an unpaid wake on the same local bill as the earlier builds.
 	# A recent Lift warning must leave a loaded player headed to the scale.
-	if st["do"] == "wake" and hp.planet in ["verdance", "ochre"] and not hp.needs_supply_upgrade(hp.site):
+	if st["do"] == "wake" and not hp.needs_supply_upgrade(hp.site):
 		var cost := HubPlan.wake_cost(hp.planet)
 		if not GameState.can_afford_all(cost):
 			var saving := tr("Save up for %s.") % HubPlan.landmark_name(hp.planet, hp.site)
@@ -1583,7 +1587,7 @@ func _far_step(def: Dictionary) -> Dictionary:
 			var scale: Depot = yard.depot(hp.site) if yard and yard.site() == hp.site else null
 			if is_instance_valid(scale) and scale.is_visible_in_tree() and scale.is_physics_processing() \
 					and Pace.baler_unlocked() and GameState.can_afford_all({"parts": cost.get("parts", 0)}):
-				if hp.planet == "ochre":
+				if hp.planet != "verdance":
 					saving = tr("Sell bales at the scale for %s.") % Currencies.local_unit(hp.planet)
 				else:
 					saving = tr("Sell bales at the scale for cubes.")
@@ -1621,7 +1625,11 @@ func _far_step(def: Dictionary) -> Dictionary:
 				order["offer"] = tr("Bot Bay") + "  ·  " + tr(str(Economy.robots[hire.id].name))
 			return order
 	if str(st.get("do", "")) == "clean":  # the count is the card's own: one plain line
-		txt = tr_n("Clean %d hex first.", "Clean %d hexes first.", need) % need if need == 1 else tr("Clean the hexes round this base.")
+		var town := HubPlan.hub_name(hp.planet, hp.site)
+		if need > 1 and not town.is_empty():
+			txt = tr("Clean %d hexes near %s.") % [need, town]
+		else:
+			txt = tr_n("Clean %d hex first.", "Clean %d hexes first.", need) % need
 		return {"text": txt, "have": int(st.get("have", 0)), "need": need, "clean_yard": hp.site}
 	return {"text": txt, "have": int(st.get("have", 0)), "need": need,
 		"upgrade": st.get("do", "") == "wake" and hp.needs_supply_upgrade(hp.site)}

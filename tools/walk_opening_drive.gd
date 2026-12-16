@@ -23,6 +23,7 @@ extends RefCounted
 ## Continue with tidewell-pad for the radio, Salt deliveries and Bot Bay prompt.
 ## Use tidewell-dredger on that save to build and release the first Dredger.
 ## Then tidewell-fly with --walk-yard-order=2 checks North Quay.
+## Continue with tidewell-clean then tidewell-wake at the same yard order.
 ## --walk-opening-drive=return follows an earned return to the first optional yard.
 ## --walk-opening-drive=yard resumes at that pad and checks the crew and repairs.
 ## --walk-opening-drive=next flies to, staffs and wakes the next suggested yard.
@@ -237,6 +238,20 @@ static func run() -> void:
 	_started = Towns._now()
 	_wall_ms = Time.get_ticks_msec()
 	var mode := DevHooks.get_s("walk-opening-drive", "")
+	if mode == "tidewell-base":
+		await _tidewell_base()
+		return
+	if mode in ["tidewell-clean", "tidewell-wake"]:
+		await WalkOpening._wait(func() -> bool: return WalkOpening._input_on() and WalkOpening._ob.revealed, 45.0)
+		var order := int(DevHooks.get_f("walk-yard-order", 2))
+		WalkOpening._check(Homeward.current_planet() == 2 and WalkOpening._ob.current().get("id") == "hub_wake_%d" % order,
+			"Continue restores the local Tidewell repair")
+		if WalkOpening._fails.is_empty():
+			if mode == "tidewell-clean":
+				await _clean_yard(order)
+			else:
+				await _restart_yard(order)
+		return
 	if mode == "tidewell-fly":
 		await WalkOpening._wait(func() -> bool: return WalkOpening._input_on() and WalkOpening._ob.revealed, 45.0)
 		var order := int(DevHooks.get_f("walk-yard-order", 2))
@@ -1533,6 +1548,52 @@ static func _ochre_load() -> void:
 	_save("ochre_load")
 
 
+## tidewell-base starts after the Quay Pump and the first 25 clears.
+static func _tidewell_base() -> void:
+	var ob := WalkOpening._ob
+	var sites := WalkOpening._so.sites
+	await WalkOpening._wait(func() -> bool: return WalkOpening._input_on() and ob.revealed and sites.purpose.site == 1, 45.0)
+	WalkOpening._check(Homeward.current_planet() == 2 and ob.current().get("id") == "tw_base3",
+		"Continue keeps the Saltpan upgrade")
+	if not WalkOpening._fails.is_empty():
+		return
+	await WalkOpening._wait(func() -> bool: return ob.field_bench() is Vector3 or not FarYard.is_built(1, "bench"), 60.0)
+	if ob.field_bench() is Vector3:
+		WalkOpening._check(ob.step_target(ob.current()).get("pos") == ob.field_bench(), "the upgrade points to the field bench")
+		var frame := sites.sm.prefab(1).global_transform * Transform3D(Basis(Vector3.UP, 0.3), Vector3.ZERO)
+		print("%s approach in raft coordinates %s to %s" % [TAG, frame.affine_inverse() * WalkOpening._p.global_position, frame.affine_inverse() * (ob.field_bench() as Vector3)])
+		# Approach the workbench along the open aisle west of the cabins.
+		if (frame.affine_inverse() * WalkOpening._p.global_position).z < -10.0:
+			await Towns._walk(frame * Vector3(-8.65, 0, -11.0), "the quay slipway", 0.7)
+			await Towns._walk(frame * Vector3(-8.65, 0.75, 0.6), "the workshop aisle", 0.7)
+			if not WalkOpening._fails.is_empty():
+				return
+	else:
+		await Towns._open_rocket(1)
+		var home := WalkTravel._fly_button(sites.picker, sites.site_name(0))
+		WalkOpening._check(home != null and home.has_focus() and not home.disabled, "Home is the first choice")
+		if not WalkOpening._fails.is_empty():
+			return
+		await WalkOpening._key_tap(KEY_ENTER)
+		await Towns._landing(0)
+		if not WalkOpening._fails.is_empty():
+			return
+	var hub := WalkOpening._w.get("hub") as Hub
+	for level in range(hub.level + 1, 4):
+		await WalkOpening._open_bench()
+		WalkOpening._check(WalkOpening._sel(WalkOpening._ld()) == "hub_level", "the bench selects the base upgrade")
+		if not WalkOpening._fails.is_empty():
+			return
+		await Towns._pay(hub.level_def(level)["cost"], "Saltpan Landing", WalkOpening._click_tag.bind("hub_level"))
+		WalkOpening._check(hub.level == level, "Saltpan Landing level %d" % level)
+		await WalkOpening._close_bench()
+		if not WalkOpening._fails.is_empty():
+			return
+	await WalkOpening._wait(func() -> bool: return ob.current().get("id") == "hub_fly_3", 15.0)
+	WalkOpening._check(ob.flight_destination(ob.current()) == sites.site_name(ob.plan_site(3)), "the next goal names Corran Rig")
+	_save("tidewell_base3")
+
+
 static func _tidewell_dredger() -> void:
 	var ob := WalkOpening._ob
 	await WalkOpening._wait(func() -> bool: return WalkOpening._input_on() and ob.revealed, 45.0)
@@ -1673,6 +1734,9 @@ static func _clean_yard(order: int) -> void:
 		await Towns._clean_until(func() -> bool: return sites.purpose.cleaned_here(target) >= count, town)
 		await WalkOpening._secs(3.0)
 		print("%s %s clean | %s | %s" % [TAG, town, WalkOpening._card(), WalkOpening._card(true)])
+		if sites.sm.planet_id == "tidewell":
+			_save("tidewell_%d_clean" % order)
+			return
 		_save({2: "wheel_clean", 3: "spring_clean", 4: "cut_clean", 5: "mirrors_clean"}.get(order, "ochre_%d_clean" % order))
 
 
@@ -1687,7 +1751,7 @@ static func _restart_yard(order: int) -> void:
 	if not WalkOpening._fails.is_empty():
 		return
 	await WalkOpening._wait(func() -> bool: return yard.depot(site) != null, 180.0)
-	if not FarYard.is_built(site, "bench"):
+	if hp.current_step(site).get("do") == "build" and not FarYard.is_built(site, "bench"):
 		var at: Variant = yard.spot_point(site, "bench")
 		WalkOpening._check(at is Vector3 and hp.current_step(site).get("id") == "bench", "the card points to a buildable workbench")
 		if not WalkOpening._fails.is_empty():
@@ -1708,10 +1772,15 @@ static func _restart_yard(order: int) -> void:
 	await Towns._walk(hp.landmark(site)["pos"], landmark, 6.0)
 	var parts := GameState.get_currency("parts").to_float()
 	await Towns._pay(bill, landmark)
-	if order == 4:
+	var gift := float(HubPlan.entry(hp.planet, site).get("gift", {}).get("parts", 0))
+	if gift > 0.0:
 		var net := GameState.get_currency("parts").to_float() - parts
-		WalkOpening._check(net >= 200.0 - float(bill.get("parts", 0)), "the Wind Pump paid the promised 200 Parts after repair costs")
+		WalkOpening._check(net >= gift - float(bill.get("parts", 0)), "%s paid the promised %d Parts after repair costs" % [landmark, gift])
 	await WalkOpening._secs(6.0)
 	WalkOpening._check(HubPlan.woken(site), landmark + " is awake")
 	print("%s %s restarted | %s | %s" % [TAG, landmark, WalkOpening._card(), WalkOpening._card(true)])
+	if hp.planet == "tidewell":
+		WalkOpening._check(WalkOpening._card() != "" and WalkOpening._ob.current().get("id") != "hub_wake_%d" % order, "repair advances to a new task")
+		_save("tidewell_%d_restarted" % order)
+		return
 	_save({2: "wheel_restarted", 3: "dome_restarted", 4: "pump_restarted"}.get(order, "ochre_%d_restarted" % order))

@@ -122,7 +122,12 @@ func _landing_berth() -> void:
 			var at := Vector3(x * 5.6, BERTH_Y + 0.028, z * 5.6)
 			TideProps.box(a, o, bs, at - Vector3(x * 0.65, 0, 0), Vector3(1.5, 0.025, 0.2), TideProps.m(self, "orange"))
 			TideProps.box(a, o, bs, at - Vector3(0, 0, z * 0.85), Vector3(0.2, 0.025, 1.5), TideProps.m(self, "orange"))
-	if site_id != "hub_raft":
+	if site_id == "hub_raft":
+		# The fore edge joins the quay. Board from the water behind the ship.
+		_berth_ramp(a, o, bs * Basis(Vector3.UP, PI), 10.0)
+		# The workshop aisle sits west of the berth, beside the cabin.
+		_berth_ramp(a, bs * Vector3(-8.65, 0, 0), bs * Basis(Vector3.UP, PI), 2.7)
+	else:
 		_berth_ramp(a, o, bs, 4.0)
 		if site_id == "hub_stilts":
 			# The workshop and the Bay approach the ship from starboard.

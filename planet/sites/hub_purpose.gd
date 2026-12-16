@@ -718,7 +718,7 @@ func _card_says_it() -> bool:
 		return true
 	# At a repaired main base the next step may still be research, a
 	# base level or a rocket upgrade. Leave the route to the objective.
-	if planet == "verdance" and not def.is_empty() and HubPlan.is_main(planet, site) and HubPlan.woken(site):
+	if not def.is_empty() and HubPlan.is_main(planet, site) and HubPlan.woken(site):
 		return true
 	# Once the main route is awake this card would leap ahead to the
 	# departure requirement (15%) during the 10% and 13% missions.

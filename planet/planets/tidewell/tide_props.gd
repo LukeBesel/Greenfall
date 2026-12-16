@@ -616,11 +616,11 @@ static func raft(env: Node) -> void:
 	pipe(a, o, bs, bw_c + Vector3(-1.3, TidewellEnv.SEA_Y + 0.15, 0), bw_c + Vector3(1.3, TidewellEnv.SEA_Y + 0.15, 0), 0.6, m(env, "orange"), 14)
 	solid_box(always, o, bs, bw_c + Vector3(0, y - 0.6, 0), Vector3(2.6, 1.2, bw_len), Vector3.ZERO, PhysLayers.WORLD)
 	# Slipway off the small module into the sea (Lumi and bots can get up here).
-	var sp := Vector3(-14.0, 0, 9.5)
-	box(a, o, bs, sp + Vector3(0, (y + TidewellEnv.SEA_Y - 0.3) * 0.5, 1.6), Vector3(3.2, 0.2, 4.2), m(env, "steel"), Vector3(-12, 0, 0))
+	var sp := Vector3(-14.0, 0, 7.5)
+	box(a, o, bs, sp + Vector3(0, 0.29, 1.8), Vector3(3.2, 0.2, 4.0), m(env, "steel"), Vector3(11, 0, 0))
 	for k: int in 8:
-		box(a, o, bs, sp + Vector3(0, y - 0.05 - k * 0.11, 0.0 + k * 0.48), Vector3(3.0, 0.06, 0.08), m(env, "hazard"), Vector3(-12, 0, 0), 0.01)
-	solid_box(always, o, bs, sp + Vector3(0, (y + TidewellEnv.SEA_Y - 0.3) * 0.5 - 0.2, 1.6), Vector3(3.2, 0.4, 4.4), Vector3(-12, 0, 0), PhysLayers.WORLD)
+		box(a, o, bs, sp + Vector3(0, 0.76 - k * 0.0933, 0.0 + k * 0.48), Vector3(3.0, 0.06, 0.08), m(env, "hazard"), Vector3(11, 0, 0), 0.01)
+	solid_box(always, o, bs, sp + Vector3(0, 0.29, 1.8), Vector3(3.2, 0.2, 4.0), Vector3(11, 0, 0), PhysLayers.WORLD)
 	# Shacks: workshop and store on the main module, a hut on the crane module.
 	shack(env, a, grn, fut, o + bs * Vector3(-4.5, y, -2.5), 0.3, Vector3(6.4, 3.0, 4.6), "cream", "teal")
 	shack(env, a, grn, fut, o + bs * Vector3(4.6, y, -3.2), 0.3 - 0.06, Vector3(4.2, 2.7, 3.6), "teal", "cream")

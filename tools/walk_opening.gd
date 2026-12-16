@@ -1734,6 +1734,9 @@ static var _reach: TargetReach
 ## to the junk in front of him; the walker went round the lake's edge by the bin bay and lost its
 ## way back (CI: stuck 15 m west of the bin).
 static func _across_water(at: Vector3) -> bool:
+	# A dry pickup may be on the far shore of a Tidewell channel.
+	if _p.can_hover_water():
+		return false
 	var a: Vector3 = _p.global_position
 	var n: int = int(_flat(at - a).length())
 	for i: int in range(1, n):
@@ -2271,6 +2274,7 @@ static var _steer_log: bool = false
 ## knee to chest height, his body's width clear, on land: waypoints (each 1 m or so) to the free
 ## cell nearest the target. Empty if none gets nearer than he is.
 static func _plan_path(target: Vector3, whole_lot := false, avoid_bales := false) -> Array[Vector3]:
+	var hover := _p.can_hover_water()
 	var out: Array[Vector3] = []
 	var space: PhysicsDirectSpaceState3D = _p.get_world_3d().direct_space_state
 	var u: Vector3 = _p.global_position.normalized()
@@ -2329,7 +2333,7 @@ static func _plan_path(target: Vector3, whole_lot := false, avoid_bales := false
 			# neighbour cannot become free during this synchronous search.
 			prev[j] = -3
 			var c: Vector3 = at.call(j)
-			if bool(_p.call("_water_at", c)) or (_reach and _reach.why_ground(c.normalized()) == "water"):
+			if not hover and (bool(_p.call("_water_at", c)) or (_reach and _reach.why_ground(c.normalized()) == "water")):
 				continue
 			q.transform = Transform3D(fr, _so.globe.terrain.ground(c.normalized()) + u * height)
 			var clear := true
@@ -2359,7 +2363,7 @@ static func _plan_path(target: Vector3, whole_lot := false, avoid_bales := false
 static func _steer(dir: Vector3, ahead: float, prefer: int) -> Vector3:
 	var space: PhysicsDirectSpaceState3D = _p.get_world_3d().direct_space_state
 	var u: Vector3 = _p.global_position.normalized()
-	var in_water: bool = bool(_p.call("_water_at", _p.global_position))
+	var in_water: bool = _p.can_hover_water() or bool(_p.call("_water_at", _p.global_position))
 	var why: Array[String] = []  # [v9a] dev --walk-opening-steer-log: what each blocked heading met
 	for k: int in [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5]:
 		var dd: Vector3 = dir.rotated(u, deg_to_rad(25.0) * k * prefer)

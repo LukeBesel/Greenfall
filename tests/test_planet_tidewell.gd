@@ -243,3 +243,17 @@ func test_rocket_berths_support_the_gear_and_the_way_out() -> void:
 						assert_lt(absf(y - last), SiteReach.STEP_UP_M, "no cliff coming from Bot Bay")
 						last = y
 				assert_lt(last - site.global_position.y, SiteReach.STEP_UP_M, "side ramp reaches water")
+		if id == "hub_raft":
+			var raft := site.global_transform * Transform3D(Basis(Vector3.UP, 0.3), Vector3.ZERO)
+			for foot: Vector3 in [Vector3(-14, 0, 7.5), Vector3(1.5, 0, -21), Vector3(-8.65, 0, -7)]:
+				last = pad.origin.y
+				for i in 10:
+					var p := raft * (foot + Vector3(0, 1, signf(foot.z) * (i * 0.45 - 0.4)))
+					var probe := PhysicsRayQueryParameters3D.create(p, p + Vector3.DOWN * 2.0, PhysLayers.WORLD)
+					var hit := space.intersect_ray(probe)
+					assert_false(hit.is_empty(), "no gap between the raft and the water at " + str(foot))
+					if not hit.is_empty():
+						var y := (hit.position as Vector3).y
+						assert_lt(absf(y - last), SiteReach.STEP_UP_M, "walkable ramp seam")
+						last = y
+				assert_lt(last - site.global_position.y, SiteReach.STEP_UP_M, "ramp reaches water")
