@@ -1413,6 +1413,9 @@ func progress(expanded: bool = false, def: Dictionary = {}) -> Array:
 		if is_instance_valid(spot) and spot.is_visible_in_tree():
 			return [-1.0, _pad_range(tr("Rocket"), spot.global_position, OrbitSites.BOARDING_RADIUS)]
 		return [-1.0, ""]
+	if def.get("key") == "hubs_seen" and v >= tgt and str(def.get("id", "")).begins_with("hub_fly_"):
+		# Arrival precedes the DONE card by one refresh. There was only one flight.
+		return [1.0, ""]
 	if v < tgt and def.get("key") == "hubs_seen":
 		var stop := flight_destination(def)
 		if not stop.is_empty():

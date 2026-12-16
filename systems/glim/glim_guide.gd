@@ -67,9 +67,10 @@ func tick(delta: float, world: Node) -> String:
 	if cue.has("hire_role"):
 		var fleet := world.get("fleet") as SphereFleet
 		if fleet and fleet.here_hub() >= 0:
-			if fleet.hired_at.is_connected(_on_hire):
-				fleet.hired_at.disconnect(_on_hire)
-			fleet.hired_at.connect(_on_hire.bind(fleet, fleet.here_hub(), cue.hire_role, bar, id))
+			for event: Signal in [fleet.hired_at, fleet.order_paid]:
+				if event.is_connected(_on_hire):
+					event.disconnect(_on_hire)
+				event.connect(_on_hire.bind(fleet, fleet.here_hub(), cue.hire_role, bar, id))
 	if id in ["robot", "hex3/scoopie", "robot2", "hex10/haul", "haul"]:
 		# An optional hire tip can expire before the cleanup task.
 		# Godot treats both bound IDs as one listener. Replace the old
@@ -94,7 +95,9 @@ func tick(delta: float, world: Node) -> String:
 func _on_hire(hub: int, role: String, fleet: SphereFleet, yard: int, wanted: String, bar: Subtitles, id: String) -> void:
 	if hub != yard or (not wanted.is_empty() and wanted != role):
 		return
-	fleet.hired_at.disconnect(_on_hire)
+	for event: Signal in [fleet.hired_at, fleet.order_paid]:
+		if event.is_connected(_on_hire):
+			event.disconnect(_on_hire)
 	if is_instance_valid(bar):
 		bar.dismiss_guide(id)
 
@@ -335,7 +338,7 @@ func _automatic_task(d: Dictionary, target: Dictionary, ob: Objectives) -> Dicti
 ## Back on the home bank, cover both the extra driver and the first
 ## Garden Row crew before suggesting a detour to the Bay.
 func _can_relieve_crossing(fleet: SphereFleet) -> bool:
-	if not fleet or not fleet.crew or not BotBay.built() or PlanetCfg.current_or("verdance") != "verdance":
+	if not fleet or not fleet.crew or fleet.bay_orders().has(BotBay.HOME) or not BotBay.built() or PlanetCfg.current_or("verdance") != "verdance":
 		return false
 	var home := fleet.crew.hub_cell
 	if not fleet.crew.short_haul.get(home, false) or fleet.here_hub() != home or fleet.crew_size("haul") != 1:
@@ -370,7 +373,7 @@ func _backlog_tip(ob: Objectives, price: Dictionary) -> String:
 		return ""
 	var fleet := ob.world.get("fleet") as SphereFleet
 	var hub := int(sites.sm.sites[site].get("cell", -1))
-	if hub < 0 or not fleet or not fleet.crew or not fleet.crew.short_haul.get(hub, false) or fleet.here_hub() != hub:
+	if hub < 0 or not fleet or not fleet.crew or fleet.bay_orders().has(str(site)) or not fleet.crew.short_haul.get(hub, false) or fleet.here_hub() != hub:
 		return ""
 	var cash := GameState.get_currency("cubes").to_float()
 	var goal := float(price.get("cubes", 0))
@@ -754,7 +757,7 @@ func town_cue(ob: Objectives, d: Dictionary) -> Dictionary:
 ## sending reinforcements after the wake, so a driver can earn a head start.
 func _can_pair_crew(world: Node, hp: HubPurpose) -> bool:
 	var fleet := world.get("fleet") as SphereFleet
-	if not fleet or not fleet.crew or not FarYard.is_built(hp.site, "bot_bay") or fleet.here_hub() < 0:
+	if not fleet or not fleet.crew or fleet.bay_orders().has(str(hp.site)) or not FarYard.is_built(hp.site, "bot_bay") or fleet.here_hub() < 0:
 		return false
 	if fleet.crew_size("clean") == 0 or fleet.crew_size("haul") > 0 or not fleet.can_build("haulbug"):
 		return false
@@ -862,7 +865,7 @@ func _fleet_tip(world: Node, hp: HubPurpose, town: String) -> Dictionary:
 	if fleet.crew_size("haul") < 1:
 		# The builder cannot send a driver until the mast wakes. Keep its
 		# Parts safe and only dip into its cubes for a load that repays us.
-		if town != "signal_heights" or GameState.flags.get("glim_guide", {}).has("fleet/backlog"):
+		if town != "signal_heights" or fleet.bay_orders().has(str(hp.site)) or GameState.flags.get("glim_guide", {}).has("fleet/backlog"):
 			return {}
 		if not fleet.crew or not fleet.can_build("haulbug"):
 			return {}

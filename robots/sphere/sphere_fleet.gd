@@ -8,6 +8,8 @@ extends Fleet
 
 ## Manual hire at a particular yard. Robot names can repeat across crews.
 signal hired_at(hub: int, role: String)
+## Retire purchase guidance at payment. Crew counts change only on release.
+signal order_paid(hub: int, role: String)
 
 var crew: SphereCrew
 
@@ -86,6 +88,8 @@ func start_order(bay: BotBay, rid: String) -> bool:
 	if not GameState.settle_order(cost):
 		orders.erase(bay.key)
 		return false
+	var hub := crew.nearest_hub(crew.grid.centers[crew.grid.cell_at(bay.build_point())])
+	order_paid.emit(hub, crew_of_type(rid))
 	bay.flash_build()
 	EventBus.toast.emit(tr("Building for 1 min. Keep cleaning while you wait."), "reward")
 	return true

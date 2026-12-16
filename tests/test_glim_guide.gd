@@ -2431,6 +2431,18 @@ func test_first_crew_bale_tip_follows_the_real_use_button_and_never_repeats() ->
 	assert_false(card._delivering_offer(p), "a later pickup cannot revive this detour")
 
 
+func test_signal_heights_does_not_sell_a_second_driver_while_one_waits() -> void:
+	_saving_at_signal_heights()
+	var town := world.orbit.sites.purpose as GuideTown
+	var guide := director.guide
+	var orders := {BotBay.HOME: {"type": "haulbug", "left": 20.0}}
+	GameState.flags["bay_orders_" + PlanetSteps.planet()] = orders
+	assert_eq(guide._fleet_tip(world, town, "signal_heights").get("hire_role"), "haul")
+	for left in [60.0, 0.0]:
+		orders[str(town.site)] = {"type": "haulbug", "left": left}
+		assert_eq(guide._fleet_tip(world, town, "signal_heights"), {})
+
+
 func test_side_yard_suggests_the_missing_driver_without_spending_the_wake() -> void:
 	var crew := _saving_at_signal_heights()
 	var town := world.orbit.sites.purpose as GuideTown
@@ -2484,7 +2496,10 @@ func test_local_hire_retires_only_the_matching_bay_instruction(job: String = use
 	if job == "driver":
 		world.fleet.hired_at.emit(17, "clean")
 		assert_true(bar.is_busy("glim"), "another cleaner cannot sell the bales")
-	world.fleet.hired_at.emit(17, "haul")
+	if job == "driver":
+		world.fleet.order_paid.emit(17, "haul")
+	else:
+		world.fleet.hired_at.emit(17, "haul")
 	assert_eq(bar.is_busy("glim"), job == "cleanup", "the ordinary cleanup reminder stays")
 	assert_true(bar.is_busy("wren"))
 	bar._under_screen = false

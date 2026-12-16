@@ -1145,6 +1145,8 @@ func test_later_flights_name_the_town_instead_of_counting_visits(order: int = us
 	GameState.flags.rocket_tier = 3
 	HubPlan.state(target).seen = true
 	assert_eq(card.flight_destination(trip), "", "arrival retires the departure cue")
+	assert_eq(card.progress(false, trip), [1.0, ""], "arrival never flashes a count of towns")
+	assert_eq(card.progress(true, trip), [1.0, ""])
 
 
 func test_garden_row_follows_local_salvage_until_the_machine_or_crew_bill_is_covered() -> void:
