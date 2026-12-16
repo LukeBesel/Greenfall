@@ -2049,7 +2049,32 @@ func test_tidewell_survey_can_visit_the_next_base_then_resume_without_skipping_c
 	o._refresh_route()
 	assert_eq(o.current().id, "visit_4")
 	assert_eq(o.chain[o.step].id, "tw_pct10")
+	var survey_step := o.step
+	for i in range(survey_step + 1, o.chain.size()):
+		if o.chain[i].get("type") == "planet_pct":
+			o.step = i
+			o._refresh_route()
+			assert_eq(o.current().id, "visit_4", "a survey milestone must not interrupt a local repair")
+	o.step = survey_step
 	HubPlan.state(4).woken = true
 	o._refresh_route()
 	assert_eq(o.current().id, "tw_pct10")
 	PlanetCfg.current = old
+
+
+func test_tidewell_story_surveys_never_delay_the_flight_to_rime() -> void:
+	var milestones := PackedStringArray()
+	var prior := 0.0
+	var gate := Homeward.leave_pct(2)
+	for entry: Dictionary in PlanetSteps.objectives([], "tidewell"):
+		if entry.get("type") != "planet_pct":
+			continue
+		milestones.append(entry.id)
+		var share := float(entry.target)
+		assert_gt(share, prior, "a later story goal must move the survey forward")
+		assert_lte(share, gate, "leave optional cleanup for the return trip")
+		assert_string_contains(Objectives.task_title(entry), "%d%%" % roundi(share * 100))
+		prior = share
+	assert_eq(prior, gate)
+	assert_eq(milestones, PackedStringArray(["tw_pct10", "tw_pct15", "tw_pct20", "tw_pct25"]),
+		"keep legacy saves on their original steps")

@@ -1364,7 +1364,9 @@ static func survey_progress(counts: Vector2i, target: float, expanded: bool) -> 
 
 ## Survey milestones where an early visit can count for a later story step.
 static func yard_survey(def: Dictionary) -> bool:
-	return def.get("id") in ["ochre_power", "ochre_exit", "tw_pct10", "tw_pct15"]
+	# A visit can straddle a milestone. Keep guiding the local repair even
+	# when the final stretch no longer advertises optional flights.
+	return offers_survey_flight(def) or def.get("id") in ["ochre_exit", "tw_pct20", "tw_pct25"]
 
 
 static func offers_survey_flight(def: Dictionary) -> bool:

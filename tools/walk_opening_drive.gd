@@ -24,6 +24,7 @@ extends RefCounted
 ## Use tidewell-dredger on that save to build and release the first Dredger.
 ## Then tidewell-fly with --walk-yard-order=2 checks North Quay.
 ## Continue with tidewell-clean then tidewell-wake at the same yard order.
+## After the last repair use tidewell-exit, optionally --walk-opening-survey-to=4 to stop at 4%.
 ## --walk-opening-drive=return follows an earned return to the first optional yard.
 ## --walk-opening-drive=yard resumes at that pad and checks the crew and repairs.
 ## --walk-opening-drive=next flies to, staffs and wakes the next suggested yard.
@@ -238,6 +239,9 @@ static func run() -> void:
 	_started = Towns._now()
 	_wall_ms = Time.get_ticks_msec()
 	var mode := DevHooks.get_s("walk-opening-drive", "")
+	if mode == "tidewell-exit":
+		await _tidewell_exit()
+		return
 	if mode == "tidewell-crew":
 		await WalkOpening._wait(func() -> bool: return WalkOpening._input_on() and WalkOpening._ob.revealed, 45.0)
 		var order := int(DevHooks.get_f("walk-yard-order", 3))
@@ -1562,6 +1566,40 @@ static func _ochre_load() -> void:
 		and gain > 0, "Lumi earned %s at the Ochre scale" % Currencies.local_amount(gain))
 	print("%s Ochre after load | %s | %s" % [TAG, WalkOpening._card(), WalkOpening._card(true)])
 	_save("ochre_load")
+
+
+## After the main harbour repairs, follow the real cleanup markers one percent at
+## a time. Save between legs so a late navigation fault can be replayed.
+static func _tidewell_exit() -> void:
+	await WalkOpening._wait(func() -> bool: return WalkOpening._input_on() and WalkOpening._ob.revealed, 45.0)
+	var sm := WalkOpening._so.sites.sm
+	var gate := Homeward.leave_pct(2)
+	var final := roundi(gate * 100.0)
+	var stop := int(DevHooks.get_f("walk-opening-survey-to", final))
+	WalkOpening._check(Homeward.current_planet() == 2 and sm.planet_id == "tidewell"
+		and HubPlan.restored_main("tidewell") == HubPlan.main_total("tidewell") and gate > 0.0 and stop in range(1, final + 1),
+		"Continue restores Tidewell with every main harbour awake")
+	if not WalkOpening._fails.is_empty():
+		return
+	for percent in range(1, stop + 1):
+		var target := percent / 100.0
+		if sm.planet_fraction() >= target:
+			continue
+		WalkOpening._check(not Homeward.unlocked(3), "Rime is locked below the departure threshold")
+		if not WalkOpening._fails.is_empty():
+			return
+		await Towns._clean_until(func() -> bool: return sm.planet_fraction() >= target, "Tidewell %d%%" % percent)
+		if not WalkOpening._fails.is_empty():
+			return
+		_save("tidewell_clean_%02d" % percent)
+	if stop < final:
+		return
+	await WalkOpening._wait(func() -> bool: return WalkOpening._ob.current().get("_onward") == 3, 45.0)
+	WalkOpening._check(Homeward.leave_ready(2) and Homeward.unlocked(3), "Tidewell opens Rime")
+	WalkOpening._check(WalkOpening._card().contains(Homeward.planet_name(3)), "the objective names Rime")
+	var marker := WalkOpening._ob.step_target(WalkOpening._ob.current())
+	WalkOpening._check(marker.get("to") == "place" and marker.get("pos") is Vector3, "the rocket has a marker")
+	_save("tidewell_exit")
 
 
 ## tidewell-base starts after the Quay Pump and the first 25 clears.
