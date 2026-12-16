@@ -78,7 +78,7 @@ static func attach(p_sites: OrbitSites) -> FarYard:
 	y.sm = p_sites.sm
 	y.planet = p_sites.sm.planet_id if p_sites.sm else "verdance"
 	p_sites.add_child(y)
-	if y.planet == "rime":
+	if y.sm and not PlanetCfg.uses_towns(y.planet):
 		y.sm.landing_walk_ready.connect(y._on_landing_walk_ready)
 	return y
 
@@ -242,6 +242,8 @@ static func prefab_layout(p: SitePrefab, terrain: SphereTerrain, walk: SiteReach
 		return {}
 	var content := p.content
 	var r: Dictionary = walk.grid_for(p, terrain) if walk else {}
+	if DevHooks.has("load-report"):
+		print("[faryard] %s landing grid: %s" % [p.site_id, "fresh audit" if r.is_empty() else "reused"])
 	if r.is_empty():
 		r = await SiteReach.audit(p, terrain)
 	if r.is_empty() or not SiteReach._same_build(p, content):

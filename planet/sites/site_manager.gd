@@ -17,7 +17,7 @@ signal before_footprints
 signal site_built(i: int, prefab: SitePrefab)
 ## Some anchors moved out of the prefab's geometry after the first physics frame (re-read them).
 signal anchors_fixed(i: int, prefab: SitePrefab)
-## Synchronous only. A Rime yard already waiting here can use this walk now.
+## Synchronous only. A prefab yard already waiting here can use this walk now.
 signal landing_walk_ready(i: int, walk: SiteReach.LandingWalk)
 
 const BUILD_R: float = 420.0
@@ -228,7 +228,9 @@ func _probe_footprints(i: int, p: SitePrefab) -> int:
 	var tf: int = Time.get_ticks_msec()
 	var f0: int = SiteReach.frames_yielded
 	var walk: SiteReach.LandingWalk
-	if i > 0 and planet_id == "rime":
+	# Every prefab yard can consume this flood synchronously. LandingWalk
+	# checks the collision scope, terrain, pose and pad before reusing it.
+	if i > 0 and not PlanetCfg.uses_towns(planet_id):
 		walk = SiteReach.LandingWalk.new()
 	var moved: PackedStringArray = await SiteReach.fix_anchors(p, terrain, walk)  # [orbE] yields
 	if not is_inside_tree() or not SiteReach._alive(p) or prefab(i) != p:

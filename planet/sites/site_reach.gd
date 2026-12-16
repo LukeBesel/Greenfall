@@ -517,7 +517,17 @@ static func _fix_build(p: SitePrefab, terrain: SphereTerrain, content: Node3D, w
 	# 2. Every other anchor: on ground Lumi can reach from there (a raft's deck, not the sea), clear
 	# of the prefab's geometry and of the other machines' footprints with a walking lane between.
 	var pose := p.global_transform
-	var r: Dictionary = await audit(p, terrain, content, pad_xf.origin + offset)
+	var landing := pad_xf.origin + offset
+	# Generated SiteBody is a sibling of Content. With no physics bodies
+	# below Content, the anchor-only flood finds a flat, empty grid (floor
+	# offsets all zero). Skip its queries, never the yard's full-body pass.
+	var empty_scope := walk != null and is_instance_valid(p.body) and content.find_children(
+		"*", "PhysicsBody3D", true, false).is_empty()
+	var r: Dictionary
+	if empty_scope:
+		r = _empty_anchor_grid(landing)
+	else:
+		r = await audit(p, terrain, content, landing)
 	if r.is_empty() or not _same_build(p, content):
 		return PackedStringArray()
 	var state: PackedByteArray = r["state"]
@@ -589,10 +599,21 @@ static func _fix_build(p: SitePrefab, terrain: SphereTerrain, content: Node3D, w
 		moved.append(change.name)
 	if not moved.is_empty():
 		p.anchors_moved.emit(moved)
-	if walk and has_pad and _same_build(p, content):
+	if walk and has_pad and not empty_scope and _same_build(p, content):
 		walk.content = content
 		walk.terrain = terrain
 		walk.pose = pose
 		walk.pad = pad_xf
 		walk.grid = {"state": state, "n": n}
 	return moved
+
+
+static func _empty_anchor_grid(landing: Vector3) -> Dictionary:
+	var n := int(HALF_M * 2.0 / STEP) + 1
+	var state := PackedByteArray()
+	state.resize(n * n)
+	var x := roundi((landing.x + HALF_M) / STEP)
+	var z := roundi((landing.z + HALF_M) / STEP)
+	if x >= 0 and z >= 0 and x < n and z < n:
+		state.fill(3)
+	return {"state": state, "n": n}

@@ -153,27 +153,44 @@ func test_rotated_pier_corrects_the_real_climb_out() -> void:
 	assert_true(SiteReach.free_at(site, terrain, land, site.content))
 
 
-func test_mirrored_rime_yard_reuses_the_same_walk_once_at_landing() -> void:
+func test_prefab_yard_reuses_the_same_walk_once_at_landing(
+		dest: Array = use_parameters([["rime", 11], ["ochre", 5], ["ochre", 2], ["tidewell", 2], ["anvil", 1]])) -> void:
 	var root := Node3D.new()
 	add_child_autofree(root)
 	var up := Vector3(0.3, 0.8, 0.2).normalized()
 	var xf := Transform3D(SphereGrid.frame(up), up * terrain.R)
-	var p := PlanetEnvs.build_site(root, {"planet": "rime", "hub_index": 11, "transform": xf}, 1, 0.0)
+	var p := PlanetEnvs.build_site(root, {"planet": dest[0], "hub_index": dest[1], "transform": xf}, 1, 0.0)
 	if not p.is_built:
 		await p.rebuilt
 	await get_tree().physics_frame
 	var walk := SiteReach.LandingWalk.new()
-	await SiteReach.fix_anchors(p, terrain, walk)
-	assert_false(walk.grid_for(p, terrain).is_empty())
 	var old: Variant = SiteReach._dbg
+	SiteReach._dbg = {}
+	await SiteReach.fix_anchors(p, terrain, walk)
+	var anchor_queries := int(SiteReach._dbg.get("cells", 0))
+	var separate := is_instance_valid(p.body)
+	assert_eq(walk.grid_for(p, terrain).is_empty(), separate)
 	SiteReach._dbg = {}
 	var fast := await FarYard.prefab_layout(p, terrain, walk)
 	var cells := int(SiteReach._dbg.get("cells", 0))
 	SiteReach._dbg = old
-	assert_eq(cells, 0, "the second layout search uses the existing flood")
+	if separate:
+		assert_eq(anchor_queries, 0, "skip the empty content audit")
+	else:
+		assert_eq(cells, 0, "the second layout search uses the existing flood")
 	assert_false(fast.is_empty())
+	SiteReach._dbg = {}
 	var direct := await FarYard.prefab_layout(p, terrain)
+	var queried := int(SiteReach._dbg.get("cells", 0))
+	SiteReach._dbg = old
+	assert_gt(queried, 0)
+	print("[yard audit] %s %d: %d anchor queries, %d layout queries, %d fresh" % [dest[0], dest[1], anchor_queries, cells, queried])
 	assert_eq(fast, direct, "exact same scale, bin and all build spots as a separate audit")
+	if separate:
+		assert_eq(cells, queried, "the generated body still needs a complete layout audit")
+		var baseline := await SiteReach.audit(p, terrain, p.content)
+		assert_eq(baseline.state, SiteReach._empty_anchor_grid(p.anchor_local("rocket_pad") * Vector3(4.5, 0, 3)).state)
+		return
 	assert_true(walk.grid_for(p, SphereTerrain.new(terrain.grid)).is_empty())
 	root.position += Vector3.RIGHT
 	assert_true(walk.grid_for(p, terrain).is_empty())
@@ -216,3 +233,12 @@ func test_machine_reach_handles_shared_edges_barriers_and_more_than_62_discs() -
 	assert_true(connected[2])
 	assert_true(connected[63])
 	assert_false(connected[3])
+
+
+func test_only_prefab_yards_listen_for_the_landing_walk() -> void:
+	for planet: String in ["verdance", "ochre", "tidewell", "rime", "anvil"]:
+		var sites: OrbitSites = autofree(OrbitSites.new())
+		sites.sm = autofree(SiteManager.new())
+		sites.sm.planet_id = planet
+		var yard := FarYard.attach(sites)
+		assert_eq(sites.sm.landing_walk_ready.is_connected(yard._on_landing_walk_ready), planet != "verdance", planet)
