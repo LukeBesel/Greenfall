@@ -23,6 +23,8 @@ var _flash: float = 0.0
 
 
 func _ready() -> void:
+	# Keep old field data readable. Only developer probes poll buried points.
+	set_process(DevHooks.has("detector-on"))
 	_cfg = Economy.parts.get("detector", {})
 
 

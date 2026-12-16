@@ -66,12 +66,12 @@ func test_progress_text_and_unlock_text() -> void:
 
 
 func test_buff_applies_only_to_worn_design_and_respects_looks_only() -> void:
-	assert_almost_eq(Designs.mult("detector_range"), 1.08, 0.0001, "Aurora: detector range")
+	assert_almost_eq(Designs.mult("junk_part_chance"), 1.08, 0.0001, "Aurora: Parts in trash")
 	assert_almost_eq(Designs.mult("plant_growth"), 1.0, 0.0001)
 	GameState.flags["skins_unlocked"] = ["aurora", "sprout", "patch", "nova"]
 	Designs.select("sprout")
 	assert_almost_eq(Designs.mult("plant_growth"), 1.08, 0.0001)
-	assert_almost_eq(Designs.mult("detector_range"), 1.0, 0.0001)
+	assert_almost_eq(Designs.mult("junk_part_chance"), 1.0, 0.0001)
 	assert_almost_eq(Economy.stat("plant_growth"), Economy.base_stat("plant_growth") * 1.08, 0.0001)
 	Designs.select("patch")
 	assert_almost_eq(Designs.mult("scoopie.work_rate"), 1.06, 0.0001, "every robot type")

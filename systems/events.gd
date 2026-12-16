@@ -322,7 +322,7 @@ func start(id: String, force: bool = false) -> bool:
 	if not active.is_empty() or world == null:
 		return false
 	var d: Dictionary = def(id)
-	if d.is_empty():
+	if d.is_empty() or (not force and id == "rare_part_signal"):
 		return false
 	active = {"id": id, "name": tr(str(d.get("name", id))), "color": Color.html(str(d.get("color", "#ffffff"))),
 		"left": float(d.get("duration_s", 120)), "dur": float(d.get("duration_s", 120)), "hint": Tutorial.glyphs(tr(str(d.get("hud", "")))),  # [v9d] the player's interact key, not a fixed E
@@ -461,7 +461,7 @@ func resume_saved() -> bool:
 			"rain_shower": ok = _start_rain(d, false)
 			"robot_hiccup": ok = _start_hiccup(d, false)
 			"wildlife_visit": ok = _start_wildlife(d, false)
-			"rare_part_signal": ok = _start_signal(d, false)
+			"rare_part_signal": ok = false  # Retired. Use the normal delay on Continue.
 		_resume = {}
 	if not ok:
 		_clear_props()

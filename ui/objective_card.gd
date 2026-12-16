@@ -491,7 +491,7 @@ func _set_texts(def: Dictionary, quoted: Variant = null) -> void:
 		if pilot and not pilot.carried.is_empty():
 			t[1] = objectives.home_delivery(pilot.carried.size())
 		elif Currencies.missing("parts", float(_price.get("parts", 0))) > 0.0:
-			t[1] = tr("Scan for parts or find them in trash.")
+			t[1] = tr("Scoop electronics and metal to find Parts.")
 		else:
 			t[1] = tr("Sell bales at the scale for cubes.")
 	elif def.get("id") in ["base2", "wend_repair"] and not pr.is_empty() and _price.is_empty():
@@ -863,7 +863,7 @@ func _process(delta: float) -> void:
 	var showing_parts := objectives.situation_kind == "part"
 	var price := objectives.step_price(def) if substep.is_empty() else {}
 	if raw == "" and not showing_parts and not def.has("_bay_action") and not def.has("_tool_trip") and parts_short(price):
-		raw = tr("Scan for parts or find them in trash.")
+		raw = tr("Scoop electronics and metal to find Parts.")
 		showing_parts = true
 	# Don't hold a stale signal over the dig prompt or a paid-up step.
 	if _parts_hint and (raw.is_empty() or not showing_parts):

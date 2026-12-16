@@ -3639,7 +3639,7 @@ func situation_hint(dt: float = 0.0) -> String:
 			# [clarity] Cubes covered, parts missing: the chips say how many, nothing said HOW to get
 			# parts (a full autoplay stood 45 min on "Build a Haul Bug  parts 24 / 40"). The card says it.
 			situation_kind = "part"
-			return tr("Scan for parts or find them in trash.")
+			return tr("Scoop electronics and metal to find Parts.")
 		situation_price = true
 		situation_kind = ""
 		return ListDetail.short_text(price)

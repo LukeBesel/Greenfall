@@ -320,3 +320,13 @@ func test_dragging_off_chest_price_cancels_then_a_tap_buys_once() -> void:
 	Settings.last_input_pad = pad
 	if UIFeel.get_feel():
 		UIFeel.get_feel().pointer = pointer
+
+
+func test_old_detector_levels_stay_saved_without_offering_another_purchase() -> void:
+	GameState.currencies.cubes = BigNum.from_float(10000.0)
+	for id in ["detector_range", "signal_finder"]:
+		GameState.upgrades[id] = 1
+		assert_false(id in BenchLists.bench_order())
+		assert_eq(Economy.buy_upgrade(id), 0)
+		assert_eq(GameState.level_of(id), 1)
+	assert_eq(GameState.get_currency("cubes").to_float(), 10000.0)

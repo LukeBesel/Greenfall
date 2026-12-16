@@ -9,6 +9,7 @@ class FakeWorld extends Node3D:
 	var field: HexField
 	var patch: Node3D
 	var launching: bool = false
+	var garden: Garden
 
 
 var _flags: Dictionary
@@ -106,32 +107,25 @@ func test_a_load_never_starts_a_new_event_at_once() -> void:
 			ev = _reload(w, ev)
 			for i: int in 20:
 				ev._process(0.1)
-			assert_eq(str(ev.active.get("id", "")), id, "%s is still the event after load %d" % [id, k + 1])
+			assert_eq(str(ev.active.get("id", "")), "" if id == "rare_part_signal" else id, "%s is still the event after load %d" % [id, k + 1])
 			assert_eq(_toasts.size(), 0, "load %d of %s tells the player nothing new: %s" % [k + 1, id, str(_toasts)])
 			ev.cancel()
 			WorldEvents.persist_state()["next_in"] = 300.0
 
 
-func test_a_signal_keeps_its_part_and_place() -> void:
+func test_retired_signal_does_not_resume_or_consume_a_part() -> void:
 	var w: FakeWorld = _world()
-	if w.field.part_pos.is_empty():
-		pass_test("no buried parts in the test field")
-		return
 	var ev: WorldEvents = _events(w)
 	ev._process(0.1)
-	assert_true(ev.start("rare_part_signal", true))
-	var part: int = int(ev.active["part"])
-	var pos: Vector3 = ev.active["pos"]
-	ev._process(0.1)
-	var ev2: WorldEvents = _reload(w, ev)
+	assert_false(ev.start("rare_part_signal"))
+	var before := w.field.part_found.duplicate()
+	WorldEvents.persist_state()["active"] = {"id":"rare_part_signal", "left":300.0, "part":0}
+	var ev2 := _reload(w, ev)
 	ev2._process(0.1)
-	assert_almost_eq(float(WorldEvents.persist_state().get("signal_wait", 0)), 1499.8, 0.01, "Continue keeps the active-time cooldown")
-	assert_eq(int(ev2.active.get("part", -1)), part, "the same buried part")
-	assert_almost_eq((ev2.active["pos"] as Vector3).distance_to(pos), 0.0, 0.01, "the beam stands where it stood")
-	# Dug up while the game was closed cannot happen; dug up after the load pays as before.
-	w.field.part_found[part] = 1
-	ev2._process(0.1)
-	assert_true(ev2.active.is_empty(), "digging the part ends the resumed signal")
+	assert_true(ev2.active.is_empty())
+	assert_eq(w.field.part_found, before)
+	assert_false(WorldEvents.persist_state().has("active"))
+	assert_gt(float(WorldEvents.persist_state()["next_in"]), 0.0)
 
 
 func test_an_event_that_cannot_come_back_is_dropped_quietly() -> void:
@@ -172,6 +166,8 @@ func test_the_scheduler_still_starts_events_in_play() -> void:
 	var w: FakeWorld = _world()
 	var ev: WorldEvents = _events(w)
 	ev._process(0.1)
+	w.garden = autofree(Garden.new())
+	w.garden.slot_species = PackedInt32Array([0, 0, 0, 0])
 	WorldEvents.persist_state()["next_in"] = 0.05
 	ev._process(0.1)
 	assert_false(ev.active.is_empty(), "a countdown that runs out in play starts an event")

@@ -1484,6 +1484,7 @@ func _salvage_materials(type_id: String, vol: float) -> void:
 ## Electronics (and rarely metal) junk sometimes yields a usable robot part.
 func _maybe_salvage_part(type_id: String) -> void:
 	var chance: float = float(Economy.robot_cfg.get("part_drop", {}).get(type_id, 0.0))
+	chance *= Designs.mult("junk_part_chance")
 	if randf() >= chance:
 		return
 	var rar: Array = Economy.parts.get("rarities", [])
@@ -1500,6 +1501,7 @@ func _maybe_salvage_part(type_id: String) -> void:
 
 
 func _pay_scoop_part(t: int, r: int) -> void:
+	GameState.inc_stat("parts_found")  # Count one find, regardless of its Parts value.
 	var paid := RobotParts.salvage(t, r)
 	FeelFx.parts_paid(self, paid)
 	var rd: Dictionary = Economy.rarity(r)

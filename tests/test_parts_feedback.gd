@@ -1,11 +1,14 @@
 extends GutTest
 
+var _stats: Dictionary
 var _planet: String
 var _motion: bool
 var _patch: Patch
 
 
 func before_each() -> void:
+	_stats = GameState.stats
+	GameState.stats = {"parts_found": 7}
 	_planet = PlanetCfg.current
 	_motion = Settings.reduced_motion
 	PlanetCfg.current = "verdance"
@@ -16,6 +19,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	GameState.stats = _stats
 	PlanetCfg.current = _planet
 	Settings.reduced_motion = _motion
 
@@ -46,9 +50,12 @@ func test_only_lumis_legendary_scoop_shows_its_own_parts_gain(still: bool = use_
 	Settings.reduced_motion = still
 	_patch.global_position = Vector3(55, 0, 70)
 	var next := Vfx._text_idx
+	assert_false(_patch.detector.is_processing())
 	_patch._maybe_salvage_part("no_drop")
+	assert_eq(GameState.stats.parts_found, 7)
 	_patch._pay_scoop_part(0, 3)
 	RobotParts.salvage(0, 4)  # A remote find shares the wallet.
+	assert_eq(GameState.stats.parts_found, 8.0, "one scoop find, no remote reward credit")
 	PlanetCfg.current = "ochre"
 	_patch._pay_scoop_part(0, 4)
 	assert_eq(Vfx._text_idx, next, "ordinary scoops, other worlds and remote finds stay quiet")
@@ -56,6 +63,7 @@ func test_only_lumis_legendary_scoop_shows_its_own_parts_gain(still: bool = use_
 	var before := GameState.get_currency("parts").to_float()
 	_patch._pay_scoop_part(0, 4)
 	assert_eq(GameState.get_currency("parts").to_float() - before, RobotParts.value(4))
+	assert_eq(GameState.stats.parts_found, 10.0)
 	GameState.currencies = saved
 	assert_eq(Vfx._text_idx, (next + 1) % Vfx._texts.size())
 	var label := Vfx._texts[next]
@@ -148,5 +156,6 @@ func test_regular_metal_shows_the_first_spendable_part_and_keeps_the_fraction() 
 	assert_eq(GameState.get_currency("parts").to_float(), 2.0)
 	assert_almost_eq(float(GameState.flags.whole_carry.parts), 0.1, 0.00001)
 	assert_false(_patch.has_node("SalvagePayment"), "a remote worker cannot put a gear over Lumi")
+	assert_eq(GameState.stats.parts_found, 7, "fractional salvage does not count as a find")
 	GameState.currencies = saved
 	GameState.flags = flags

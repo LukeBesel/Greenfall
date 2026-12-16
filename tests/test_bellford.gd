@@ -112,7 +112,7 @@ func test_the_last_part_moves_both_goals_and_the_marker_to_the_controls() -> voi
 	GameState.currencies.parts = BigNum.from_float(price - 1)
 	var saving := town.crossing_task()
 	assert_eq(saving.id, "wend_repair")
-	assert_eq(Objectives.texts(saving)[1], tr("Scan for parts or find them in trash."))
+	assert_eq(Objectives.texts(saving)[1], tr("Find Parts in trash on the west bank."))
 	assert_eq(town.crossing_target(saving, home).to, "hex")
 	GameState.currencies.parts = BigNum.from_float(price)
 	var ready := town.crossing_task()

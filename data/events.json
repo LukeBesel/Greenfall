@@ -22,7 +22,7 @@
       "toast": "A visitor %s of you. Come close quietly and press {interact} for a photo.",
       "hud": "Find the visitor and press {interact} for a photo",
       "reward": {"income_s": 60, "trinket_chance": 1.0}},
-    {"id": "rare_part_signal", "name": "Rare Part Signal", "weight": 2, "requires": {"flag": "has_signal_finder"}, "duration_s": 480, "color": "#c08bff",
+    {"id": "rare_part_signal", "enabled": false, "name": "Rare Part Signal", "weight": 2, "requires": {"flag": "has_signal_finder"}, "duration_s": 480, "color": "#c08bff",
       "toast": "A rare part signal %s of you. Follow the violet beam.",
       "hud": "Collect the part under the violet beam",
       "reward": {"income_s": 40, "parts": [50, 100], "part_rarity": [3, 4], "trinket_chance": 0.3}}
@@ -47,7 +47,7 @@
       {"id": "clean_hexes", "cleanup": true, "text": "Clean %d hexes", "stat": "hexes_cleaned", "n": [2, 3, 5, 7], "time_s": [600, 720, 900, 900], "pay": "parts", "parts": [40, 60, 90, 130]},
       {"id": "scoop", "cleanup": true, "text": "Pick up %d pieces of trash", "stat": "junk_scooped", "n": [120, 200, 320, 450], "time_s": [480, 600, 720, 720], "pay": "cubes", "income_s": [90, 120, 150, 180]},
       {"id": "team_press", "cleanup": true, "text": "Press %d bales together", "stat": "cubes_made", "add_stat": "robot_bales", "n": [8, 16, 30, 54], "time_s": [600, 720, 900, 900], "pay": "parts", "parts": [25, 40, 60, 90], "requires": "has_baler"},
-      {"id": "dig_parts", "text": "Collect %d hidden parts", "stat": "parts_found", "n": [2, 3, 4, 5], "time_s": [600, 720, 840, 900], "pay": "parts", "parts": [30, 45, 70, 100]},
+      {"id": "dig_parts", "text": "Find %d parts in trash", "stat": "parts_found", "n": [2, 3, 4, 5], "time_s": [600, 720, 840, 900], "pay": "parts", "parts": [30, 45, 70, 100]},
       {"id": "streak", "text": "Reach a tier %d cleaning streak", "peak": "streak", "n": [3, 4, 5, 5], "time_s": [480, 480, 480, 360], "pay": "cubes", "income_s": [90, 120, 150, 180]}
     ],
     "_requests": "[money] Requests board: contracts and world events are one board (workbench Requests tab). A request pays Cubes (income_s seconds of current income, WorldEvents.progress_cubes) or Parts (parts[tier]); there are no tokens. Every finished request and every handled world event counts toward the reward track: liveries, Builder parts, Curio Capsules and rare robot parts unlock at those counts (they used to be the token shop). After the last step, every repeat_every requests prints a Vintage robot part.",
@@ -119,8 +119,8 @@
     {"id": "pic_skipper", "name": "Photo: Sand Skipper", "source": "animal_photos", "desc": "A photo from photo mode. Tiny six-legged scuttlers that live where the sand meets the water."},
     {"id": "pic_driftbell", "name": "Photo: Driftbell", "source": "animal_photos", "desc": "A photo from photo mode. Pale bells that drift just under the sea's surface, going wherever the current goes."},
     {"id": "pic_longback", "name": "Photo: Longback", "source": "animal_photos", "desc": "A photo from photo mode. Longbacks are the biggest of Verdance's own animals, and the calmest."},
-    {"id": "maker_badge", "name": "Settler's Badge", "source": "rare_part_signal", "desc": "Pinned inside a Legendary part: 'Built to be fixed.'"},
-    {"id": "signal_crystal", "name": "Signal Crystal", "source": "rare_part_signal", "desc": "The thing that was pinging. It still pings, very quietly, when you're happy."},
+    {"id": "maker_badge", "name": "Settler's Badge", "source": "capsule", "desc": "Pinned inside a Legendary part: 'Built to be fixed.'"},
+    {"id": "signal_crystal", "name": "Signal Crystal", "source": "capsule", "desc": "The thing that was pinging. It still pings, very quietly, when you're happy."},
     {"id": "streak_medal", "name": "Streak Medal", "source": "streak", "desc": "Earned for a max-tier cleaning streak. Scoop scoop scoop."},
     {"id": "lumi_lens_cap", "name": "Lumi's First Lens Cap", "source": "lumi_level", "desc": "Lumi Level 10. The cap Lumi wore on the ark, scuffed and kept anyway."},
     {"id": "lumi_seed_pin", "name": "Seed-Keeper Pin", "source": "lumi_level", "desc": "Lumi Level 20. A little enamel sprout. The ark gave these to the Settlers who tended its seeds."},

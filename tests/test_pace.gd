@@ -153,7 +153,7 @@ func test_events_gated_on_unlocks() -> void:
 	assert_false(bool(ok.get("rare_part_signal", true)), "no violet beam without the Signal Finder")
 	ctx["flags"] = {"has_signal_finder": true, "has_baler": true}
 	ok = WorldEvents.eligible_ids(ctx)
-	assert_true(bool(ok.get("rare_part_signal", false)))
+	assert_false(bool(ok.get("rare_part_signal", true)))
 
 
 func test_old_saves_keep_their_tools() -> void:

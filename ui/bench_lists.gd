@@ -126,6 +126,9 @@ static func bench_order() -> Array[String]:
 	for id: String in Economy.upgrade_order:
 		if not (id in out):
 			out.append(id)
+	for i in range(out.size() - 1, -1, -1):
+		if Economy.upgrade_defs[out[i]].get("retired", false):
+			out.remove_at(i)
 	return out
 
 

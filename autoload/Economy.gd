@@ -206,6 +206,8 @@ func available_levels(id: String) -> int:
 
 func is_unlocked(id: String) -> bool:
 	var u: Dictionary = upgrade_defs[id]
+	if u.get("retired", false):
+		return false
 	if u.has("chart_levels") and _chart_lock(u, GameState.level_of(id)) != "":
 		return false
 	# [camp] Machine upgrades (Belt Drive, Baler Hydraulics, Recycler Yield) need their machine

@@ -172,6 +172,7 @@
     },
     {
       "id": "detector_range",
+      "retired": true,
       "travels": true,
       "name": "Detector Coil",
       "tab": "patch",
@@ -265,6 +266,7 @@
     },
     {
       "id": "signal_finder",
+      "retired": true,
       "travels": true,
       "name": "Signal Finder",
       "tab": "patch",

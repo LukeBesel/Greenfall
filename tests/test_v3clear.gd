@@ -147,7 +147,7 @@ func test_baler_and_juno_instructions_follow_the_price_and_the_load() -> void:
 	GameState.currencies["cubes"] = BigNum.from_float(cost.cubes - 1.0)
 	o.situation = o.situation_hint()
 	card._process(0.1)
-	assert_eq(card._why.text, tr("Scan for parts or find them in trash."))
+	assert_eq(card._why.text, tr("Scoop electronics and metal to find Parts."))
 	GameState.currencies["parts"] = BigNum.from_float(cost.parts)
 	o.situation = o.situation_hint()
 	card._process(0.1)
