@@ -574,31 +574,31 @@ msgstr "写真を撮った：%s。コレクションに入ったよ。"
 
 #: fauna/pet_friends.gd:89
 msgid "E   Give %s a treat"
-msgstr ""
+msgstr "E   %sにおやつをあげる"
 
 #: fauna/pet_friends.gd:91
 msgid "E   Give Bandit a treat and fit a night lens"
-msgstr ""
+msgstr "E   Banditにおやつをあげて暗視レンズをつける"
 
 #: fauna/pet_friends.gd:93
 msgid "E   Give Waffles a treat and fit a spring paw"
-msgstr ""
+msgstr "E   Wafflesにおやつをあげてバネ付きの足をつける"
 
 #: fauna/pet_friends.gd:107
 msgid "New friend"
-msgstr ""
+msgstr "新しい友だち"
 
 #: fauna/pet_friends.gd:127
 msgid "Night lens online"
-msgstr ""
+msgstr "暗視レンズが作動"
 
 #: fauna/pet_friends.gd:127
 msgid "Spring paw ready"
-msgstr ""
+msgstr "バネ付きの足の準備完了"
 
 #: fauna/pet_friends.gd:132
 msgid "%s is your friend! Choose them at the Locker under Pets."
-msgstr ""
+msgstr "%sと友だちになったよ！ロッカーの「ペット」で選ぼう。"
 
 #: planet/cd_finds.gd:404
 msgid "A scratched CD lay under the trash."
@@ -1190,7 +1190,7 @@ msgstr "種は土に植えよう。道路や台の上はだめ。"
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "収納が空っぽ。まずゴミを拾おう。"
 
-#: player/patch.gd:1348 ui/objective_card.gd:793
+#: player/patch.gd:1348 ui/objective_card.gd:795
 msgid "PERFECT BALE  %s"
 msgstr "パーフェクトベール  %s"
 
@@ -1390,7 +1390,7 @@ msgstr "待機中 · %s"
 
 #: robots/robot.gd:249 robots/fabricator/bot_fabricator.gd:1047 robots/fabricator/bot_fabricator.gd:1053
 #: robots/fabricator/bot_fabricator.gd:1062 robots/fabricator/bot_fabricator.gd:1063 robots/fabricator/bot_fabricator.gd:1070
-#: tools/walk_opening_drive.gd:386
+#: tools/walk_opening_drive.gd:389
 msgid "idle"
 msgstr "待機中"
 
@@ -1630,23 +1630,23 @@ msgstr "すくい係"
 
 #: robots/sphere/command_overlay.gd:17 data/robots.json:types[finder].name
 msgid "Parts Finder"
-msgstr ""
+msgstr "パーツ探査機"
 
 #: robots/sphere/command_overlay.gd:18
 msgid "Pick a dirty hex to clean first."
-msgstr ""
+msgstr "最初に掃除する汚れたマスを選ぼう。"
 
 #: robots/sphere/command_overlay.gd:18
 msgid "Pick where to plant."
-msgstr ""
+msgstr "植える場所を選ぼう。"
 
 #: robots/sphere/command_overlay.gd:19
 msgid "Pick where to water."
-msgstr ""
+msgstr "水をやる場所を選ぼう。"
 
 #: robots/sphere/command_overlay.gd:19
 msgid "Pick water to skim first."
-msgstr ""
+msgstr "最初に掃除する水面を選ぼう。"
 
 #: robots/sphere/command_overlay.gd:133
 msgid "ROBOT COMMAND"
@@ -1679,11 +1679,11 @@ msgstr "運搬中のベール"
 
 #: robots/sphere/command_overlay.gd:187
 msgid "1 stuck · Walk to Help"
-msgstr ""
+msgstr "1台動けません · 救助へ"
 
 #: robots/sphere/command_overlay.gd:187
 msgid "1 stuck · Outside signal"
-msgstr ""
+msgstr "1台動けません · 圏外"
 
 #: robots/sphere/command_overlay.gd:219 ui/bench_bots.gd:486 ui/bench_bots.gd:517
 #: ui/bench_bots.gd:710 data/fabricator.json:name
@@ -1724,7 +1724,7 @@ msgstr "ロボットはまずここで働くよ。"
 
 #: robots/sphere/command_overlay.gd:319
 msgid "Release here for the selection, or drag to a block."
-msgstr ""
+msgstr "ここで離すと選択範囲へ。マスにドラッグしてもOK。"
 
 #: robots/sphere/command_overlay.gd:321 robots/sphere/command_overlay.gd:671
 msgid "Drag to a work hex."
@@ -1732,7 +1732,7 @@ msgstr "作業するマスへドラッグしよう。"
 
 #: robots/sphere/command_overlay.gd:323
 msgid "Release to mark my spot. Walk up to free me."
-msgstr ""
+msgstr "離して目印をつけよう。近くに来て助けてね。"
 
 #: robots/sphere/command_overlay.gd:325 robots/sphere/sphere_command.gd:724
 msgid "This robot is busy."
@@ -1744,11 +1744,11 @@ msgstr "%s長押しで塗る   %s長押しで消す   %sで戻る"
 
 #: robots/sphere/command_overlay.gd:343
 msgid "Click to select   ·   Shift-click to undo   ·   Drag to pan   ·   %s to go back"
-msgstr ""
+msgstr "クリックで選択 · Shift＋クリックで解除 · ドラッグで移動 · %sで戻る"
 
 #: robots/sphere/command_overlay.gd:348
 msgid "Click a crew row or drag a dot"
-msgstr ""
+msgstr "チームの行をクリックするか点をドラッグ"
 
 #: robots/sphere/command_overlay.gd:351 robots/sphere/command_overlay.gd:357
 msgid "%s · Send nearest robot"
@@ -1781,7 +1781,7 @@ msgstr "%s · 惑星全体"
 
 #: robots/sphere/command_overlay.gd:582
 msgid "Dirty"
-msgstr ""
+msgstr "汚れあり"
 
 #: robots/sphere/command_overlay.gd:583 ui/builder_panel.gd:21 ui/globe_view.gd:243
 #: ui/hud.gd:681 ui/settings_panel.gd:951 data/hex_levels.json:auto_levels[1].name
@@ -1791,7 +1791,7 @@ msgstr "清掃"
 
 #: robots/sphere/command_overlay.gd:706
 msgid "Help"
-msgstr ""
+msgstr "救助"
 
 #: robots/sphere/command_overlay.gd:920
 msgid "%s  ·  Set waypoint"
@@ -1805,7 +1805,7 @@ msgstr "%s  ·  旗を移動。同じ場所でもう一度押すと消える"
 msgid "%s  ·  Move waypoint     Shift + %s  ·  Clear"
 msgstr "%s  ·  目印を移動     Shift + %s  ·  消す"
 
-#: robots/sphere/crew_ride.gd:151 tools/walk_opening_drive.gd:488
+#: robots/sphere/crew_ride.gd:151 tools/walk_opening_drive.gd:491
 msgid "Pick up a robot here"
 msgstr "ここでロボットを乗せられる"
 
@@ -1823,7 +1823,7 @@ msgstr "植物に水をやっている。"
 
 #: robots/sphere/crew_talk.gd:21
 msgid "Looking for Parts in the trash."
-msgstr ""
+msgstr "ゴミの中からパーツを探しています。"
 
 #: robots/sphere/crew_talk.gd:21
 msgid "Taking trash off the lake."
@@ -1892,7 +1892,7 @@ msgstr "%d台が作業中、%d台が待機中"
 
 #: robots/sphere/crew_talk.gd:111
 msgid "Stuck! Walk up to free me."
-msgstr ""
+msgstr "動けないよ！近くに来て助けて。"
 
 #: robots/sphere/crew_talk.gd:115
 msgid "Just built. Looking around."
@@ -1995,7 +1995,7 @@ msgstr "目印を置きたい区画を選んでね。"
 
 #: robots/sphere/sphere_command.gd:496
 msgid "Follow the cyan pin on your compass."
-msgstr ""
+msgstr "コンパスの水色のピンに向かおう。"
 
 #: robots/sphere/sphere_command.gd:736
 msgid "Already assigned."
@@ -2011,35 +2011,35 @@ msgstr "この区画に行けるロボットは今いないよ。"
 
 #: robots/sphere/sphere_command.gd:765
 msgid "Select some ground first, or drag this row to a block."
-msgstr ""
+msgstr "先に地面を選ぶか、この行をマスにドラッグしよう。"
 
 #: robots/sphere/sphere_command.gd:781
 msgid "No free robot can reach that work. Try a closer block."
-msgstr ""
+msgstr "そこまで行ける空きロボットがいません。もっと近くのマスを選ぼう。"
 
 #: robots/sphere/sphere_command.gd:783
 msgid "Robots heading there or working: %d"
-msgstr ""
+msgstr "移動中・作業中のロボット：%d台"
 
 #: robots/sphere/sphere_crew.gd:2002
 msgid "%s is free! Back to work."
-msgstr ""
+msgstr "%sが動けるようになったよ！作業に戻ろう。"
 
 #: robots/sphere/sphere_crew.gd:2024
 msgid "%s is stuck in sand! Open Juno’s map and walk to Help."
-msgstr ""
+msgstr "%sが砂にはまったよ！Junoの地図を開いて「救助」まで歩こう。"
 
 #: robots/sphere/sphere_crew.gd:2024
 msgid "%s is stuck in mud! Open Juno’s map and walk to Help."
-msgstr ""
+msgstr "%sが泥にはまったよ！Junoの地図を開いて「救助」まで歩こう。"
 
 #: robots/sphere/sphere_fleet.gd:73
 msgid "Your Parts Finder is already on duty."
-msgstr ""
+msgstr "パーツ探査機はもう作業中です。"
 
 #: robots/sphere/sphere_fleet.gd:76
 msgid "A Parts Finder is already on order."
-msgstr ""
+msgstr "パーツ探査機は注文済みです。"
 
 #: robots/sphere/sphere_fleet.gd:95
 msgid "Building for 1 min. Keep cleaning while you wait."
@@ -2073,7 +2073,7 @@ msgstr "エネルギーセル充電中：%s。ロケットのアップグレー�
 msgid "Found %s paint! Try it at the Locker by the workbench."
 msgstr "%sの塗料を発見！作業台のそばのロッカーで試そう。"
 
-#: scenes/slice_orbit.gd:535 ui/objective_card.gd:798
+#: scenes/slice_orbit.gd:535 ui/objective_card.gd:800
 msgid "Milestone: %d hexes clean!"
 msgstr "マイルストーン：きれいなヘックス %d 個！"
 
@@ -2667,7 +2667,7 @@ msgstr "%sへ飛ぶ"
 msgid "We could fly to %s and start a crew there."
 msgstr "%sまで飛んで、新しい仲間を集めるのはどう？"
 
-#: story/objectives.gd:491 tools/walk_opening_drive.gd:1154 ui/rocket_picker.gd:245
+#: story/objectives.gd:491 tools/walk_opening_drive.gd:1157 ui/rocket_picker.gd:245
 msgid "Other planets"
 msgstr "ほかの惑星"
 
@@ -2715,7 +2715,7 @@ msgstr "ここでHaul Bugを作って仲間のベールを売ろう。"
 msgid "Research is running. Help clear the next hex."
 msgstr "研究中だよ。次のヘックスの片付けを手伝おう。"
 
-#: story/objectives.gd:688 ui/objective_card.gd:593 ui/objective_card.gd:809
+#: story/objectives.gd:688 ui/objective_card.gd:595 ui/objective_card.gd:811
 msgid "Reward: %s"
 msgstr "報酬：%s"
 
@@ -2743,8 +2743,8 @@ msgstr "パーフェクト！{cube}で圧縮。あと1個売れば+%dキュー�
 msgid "Perfect! {cube} to bale. Finish selling for +%d cubes."
 msgstr "パーフェクト！{cube}で圧縮。売り終えたら+%dキューブ。"
 
-#: story/objectives.gd:835 ui/bench_kit.gd:184 ui/objective_card.gd:598
-#: ui/objective_card.gd:1059 ui/upgrade_card.gd:272
+#: story/objectives.gd:835 ui/bench_kit.gd:184 ui/objective_card.gd:600
+#: ui/objective_card.gd:1061 ui/upgrade_card.gd:272
 msgid "need %s"
 msgstr "あと%s"
 
@@ -2813,7 +2813,7 @@ msgstr "推進装置の資金が貯まったよ。仲間と次のヘックスを
 
 #: story/objectives.gd:992
 msgid "Add a Scoopie at the %s Bot Bay."
-msgstr ""
+msgstr "%sのボットベイでScoopieを追加しよう。"
 
 #: story/objectives.gd:1000
 msgid "Upgrade every Scoopie to clean faster."
@@ -2853,7 +2853,7 @@ msgstr "残り %s"
 
 #: story/objectives.gd:1494 ui/bench_bots.gd:355
 msgid "Keep cleaning. Come back when your robot is ready."
-msgstr ""
+msgstr "掃除を続けよう。ロボットが完成したら戻ってきてね。"
 
 #: story/objectives.gd:1496 systems/camp/bot_bay.gd:249 ui/bench_bots.gd:360
 msgid "Release %s"
@@ -2965,9 +2965,9 @@ msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "収納がいっぱい。おうちへ帰ろう。ゴミ箱は高い煙の下だよ。"
 
 #: story/objectives.gd:3711 ui/list_detail.gd:1053 ui/objective_card.gd:491
-#: ui/objective_card.gd:863
+#: ui/objective_card.gd:865
 msgid "Scoop electronics and metal to find Parts."
-msgstr ""
+msgstr "電子機器や金属を拾ってパーツを探そう。"
 
 #: story/objectives.gd:3721
 msgid "Follow the amber marker home to the tall smoke."
@@ -2995,7 +2995,7 @@ msgstr "%d m"
 
 #: story/objectives.gd:3905
 msgid "Gold leads to %s. Mint gear and pink CD clues are optional."
-msgstr ""
+msgstr "金色の目印は%sへの道しるべ。薄緑の歯車とピンクのCDのヒントは後回しでも大丈夫。"
 
 #: story/objectives.gd:3944
 msgid "Halfway, Lumi. Your crew sold a load back home."
@@ -4800,13 +4800,13 @@ msgstr "最近の配備先"
 msgid "Paid"
 msgstr "支払済み"
 
-#: tools/audit_fabricator.gd:210 tools/audit_fabricator.gd:254 tools/walk_opening_drive.gd:1030
+#: tools/audit_fabricator.gd:210 tools/audit_fabricator.gd:254 tools/walk_opening_drive.gd:1033
 #: ui/bench_lists.gd:466 ui/fabricator_panel.gd:456
 msgid "Queue"
 msgstr "予約する"
 
 #: tools/audit_fabricator.gd:240 tools/title_walk.gd:95 tools/title_walk.gd:104
-#: tools/walk_opening_drive.gd:1044 tools/walk_pad_title.gd:115 ui/bench_lists.gd:442
+#: tools/walk_opening_drive.gd:1047 tools/walk_pad_title.gd:115 ui/bench_lists.gd:442
 #: ui/fabricator_panel.gd:456 ui/lumi_builder.gd:202 ui/profile_picker.gd:268
 #: ui/profile_picker.gd:312 ui/profile_picker.gd:329 ui/settings_panel.gd:219
 msgid "Cancel"
@@ -4841,7 +4841,7 @@ msgstr "この編成に合う作業がありません。作業が見つかると
 msgid "Crew shuttle moves spare robots for free."
 msgstr "ロボシャトルで手の空いたロボットを無料で移動できます。"
 
-#: tools/audit_fabricator.gd:508 tools/audit_fabricator.gd:522 tools/walk_opening_drive.gd:718
+#: tools/audit_fabricator.gd:508 tools/audit_fabricator.gd:522 tools/walk_opening_drive.gd:721
 #: ui/bench_bots.gd:658 ui/bench_bots.gd:676
 msgid "Stop shuttle"
 msgstr "シャトル停止"
@@ -4917,7 +4917,7 @@ msgstr "設定"
 msgid "Close"
 msgstr "閉じる"
 
-#: tools/walk_homecoming.gd:39 tools/walk_opening_drive.gd:1190 ui/system_map.gd:996
+#: tools/walk_homecoming.gd:39 tools/walk_opening_drive.gd:1193 ui/system_map.gd:996
 msgid "Build the drive"
 msgstr "ドライブを建造"
 
@@ -4933,7 +4933,7 @@ msgstr "ここにごみを運んで、ベーラーの費用を貯めよう。"
 msgid "Optional bench upgrades"
 msgstr "作業台で追加強化も可能"
 
-#: tools/walk_opening_drive.gd:438 ui/rocket_picker.gd:212
+#: tools/walk_opening_drive.gd:441 ui/rocket_picker.gd:212
 msgid "Fly"
 msgstr "飛ぶ"
 
@@ -5121,7 +5121,7 @@ msgstr "組み立て時間"
 
 #: ui/bench_bots.gd:355
 msgid "%s is ready."
-msgstr ""
+msgstr "%sの準備ができたよ。"
 
 #: ui/bench_bots.gd:356 ui/bench_bots.gd:359
 msgid "Ready"
@@ -5133,7 +5133,7 @@ msgstr "定員に到達 · 返金する"
 
 #: ui/bench_bots.gd:400
 msgid "Finders"
-msgstr ""
+msgstr "探査機"
 
 #: ui/bench_bots.gd:400 ui/robot_card.gd:78
 msgid "Working here"
@@ -5278,11 +5278,11 @@ msgstr "レベル%dを買う"
 
 #: ui/bench_lists.gd:96
 msgid "Collect by hand"
-msgstr ""
+msgstr "手動で回収"
 
 #: ui/bench_lists.gd:96
 msgid "Turn Auto Collect on"
-msgstr ""
+msgstr "自動回収をオンにする"
 
 #: ui/bench_lists.gd:105
 msgid "Press by hand"
@@ -5352,7 +5352,7 @@ msgstr "購入後、%sを造るにはあと%s必要だよ。"
 msgid "Enough for the table, %s and reserve."
 msgstr "作業台と%sの費用を払っても予備資金が残ります。"
 
-#: ui/bench_lists.gd:364 ui/objective_card.gd:590
+#: ui/bench_lists.gd:364 ui/objective_card.gd:592
 msgid "Reward"
 msgstr "報酬"
 
@@ -6579,7 +6579,7 @@ msgstr "ドラッグで星を回す。スクロールでズーム。"
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr "[k]ドラッグで回転   ·   スクロールでズーム   ·   [/k][p]{@look}  回転     {zoom_out}{zoom_in}  ズーム     [/p]{open_globe}  閉じる"
 
-#: ui/goals_panel.gd:264 ui/list_detail.gd:585 ui/objective_card.gd:793
+#: ui/goals_panel.gd:264 ui/list_detail.gd:585 ui/objective_card.gd:795
 msgid "DONE"
 msgstr "完了"
 
@@ -7182,7 +7182,7 @@ msgstr "Lumi とすべてのロボットを着せ替え：色、目、頭パー�
 
 #: ui/locker_panel.gd:254
 msgid "Pets"
-msgstr ""
+msgstr "ペット"
 
 #: ui/lumi_builder.gd:117
 msgid "CHARACTER BUILDER"
@@ -7414,7 +7414,11 @@ msgstr "ベーラーを買う"
 msgid "Workshop"
 msgstr "作業場"
 
-#: ui/objective_card.gd:798
+#: ui/objective_card.gd:544
+msgid "Clean near %s"
+msgstr "%sの近くを掃除しよう"
+
+#: ui/objective_card.gd:800
 msgid "First hex clean!"
 msgstr "最初のヘックスを清掃！"
 
@@ -14585,15 +14589,15 @@ msgstr "Anvil を復興する。"
 
 #: data/objectives.json:wren_brief.lines
 msgid "Your light’s on aboard the Cradle. I want you home when the children wake, Lumi."
-msgstr ""
+msgstr "クレイドルでは君の明かりがついてるよ。子どもたちが目を覚ますときには帰ってきてほしいんだ、Lumi。"
 
 #: data/objectives.json:wren_brief.lines
 msgid "No lift. The crash broke your lift coil. Verdance has a spare at Garden Row."
-msgstr ""
+msgstr "飛べないよ。墜落で浮上コイルが壊れたんだ。Verdanceのガーデン通りに予備があるよ。"
 
 #: data/objectives.json:brief.lines
 msgid "Lumi? It's WREN. Clear the trash so sunlight can reach the seeds below."
-msgstr ""
+msgstr "Lumi？ WRENだよ。下の種に日が当たるようにゴミを片づけよう。"
 
 #: data/objectives.json:brief.lines
 msgid "Fix the old workbench. That junk has parts for a signal tower. I'll guide you [glitch]ho—[/glitch]"
@@ -16334,7 +16338,7 @@ msgstr "オートベーラー"
 
 #: data/research.json:nodes[auto_baler].desc
 msgid "Build the base press now. Fit Lumi’s Auto Bale after landing on Ochre with Chest Size 6."
-msgstr ""
+msgstr "まず基地のプレス機を作ろう。Ochreに着いたら収納容量をレベル6にして、Lumiにオートベールをつけよう。"
 
 #: data/research.json:nodes[haul_routes].name
 msgid "Haul Routes"
@@ -16805,11 +16809,11 @@ msgstr "フォークカート。ベールをはかりへ運ぶ。"
 
 #: data/robots.json:types[finder].desc
 msgid "Searches trash for Parts and leaves the cleanup to Scoopie. One per planet. Each new base adds 2 Parts per find."
-msgstr ""
+msgstr "ゴミの中からパーツを探し、掃除はScoopieに任せます。各惑星に1台まで。基地が増えるたびに、見つかるパーツが毎回2個増えます。"
 
 #: data/robots.json:types[finder].upgrades[0].name
 msgid "Search speed"
-msgstr ""
+msgstr "探す速さ"
 
 #: data/robots.json:types[skimmer].name
 msgid "Skimmer"
@@ -18920,19 +18924,19 @@ msgstr "収納がいっぱいになると自動でベールを作る。自分で
 
 #: data/upgrades.json:upgrades[auto_collect].name
 msgid "Auto Collect"
-msgstr ""
+msgstr "自動回収"
 
 #: data/upgrades.json:upgrades[auto_collect].desc
 msgid "Walk near loose scrap to scoop it hands-free. Only picks up what Lumi can lift."
-msgstr ""
+msgstr "近くを歩くだけで散らばったガラクタを拾えます。Lumiが持ち上げられる物だけが対象です。"
 
 #: data/upgrades.json:upgrades[magnet_arm].name
 msgid "Magnetizer"
-msgstr ""
+msgstr "マグネット"
 
 #: data/upgrades.json:upgrades[magnet_arm].desc
 msgid "Pull loose scrap toward Lumi while scooping. Each level reaches farther."
-msgstr ""
+msgstr "回収中にガラクタをLumiの方へ引き寄せます。レベルが上がると遠くまで届きます。"
 
 #: data/upgrades.json:upgrades[detector_range].name
 msgid "Detector Coil"

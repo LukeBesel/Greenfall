@@ -1187,7 +1187,7 @@ msgstr ""
 msgid "Your chest is empty. Pick up some trash first."
 msgstr ""
 
-#: player/patch.gd:1348 ui/objective_card.gd:793
+#: player/patch.gd:1348 ui/objective_card.gd:795
 msgid "PERFECT BALE  %s"
 msgstr ""
 
@@ -1387,7 +1387,7 @@ msgstr ""
 
 #: robots/robot.gd:249 robots/fabricator/bot_fabricator.gd:1047 robots/fabricator/bot_fabricator.gd:1053
 #: robots/fabricator/bot_fabricator.gd:1062 robots/fabricator/bot_fabricator.gd:1063 robots/fabricator/bot_fabricator.gd:1070
-#: tools/walk_opening_drive.gd:386
+#: tools/walk_opening_drive.gd:389
 msgid "idle"
 msgstr ""
 
@@ -1805,7 +1805,7 @@ msgstr ""
 msgid "%s  ·  Move waypoint     Shift + %s  ·  Clear"
 msgstr ""
 
-#: robots/sphere/crew_ride.gd:151 tools/walk_opening_drive.gd:488
+#: robots/sphere/crew_ride.gd:151 tools/walk_opening_drive.gd:491
 msgid "Pick up a robot here"
 msgstr ""
 
@@ -2078,7 +2078,7 @@ msgstr ""
 msgid "Found %s paint! Try it at the Locker by the workbench."
 msgstr ""
 
-#: scenes/slice_orbit.gd:535 ui/objective_card.gd:798
+#: scenes/slice_orbit.gd:535 ui/objective_card.gd:800
 msgid "Milestone: %d hexes clean!"
 msgstr ""
 
@@ -2663,7 +2663,7 @@ msgstr ""
 msgid "We could fly to %s and start a crew there."
 msgstr ""
 
-#: story/objectives.gd:491 tools/walk_opening_drive.gd:1154 ui/rocket_picker.gd:245
+#: story/objectives.gd:491 tools/walk_opening_drive.gd:1157 ui/rocket_picker.gd:245
 msgid "Other planets"
 msgstr ""
 
@@ -2711,7 +2711,7 @@ msgstr ""
 msgid "Research is running. Help clear the next hex."
 msgstr ""
 
-#: story/objectives.gd:688 ui/objective_card.gd:593 ui/objective_card.gd:809
+#: story/objectives.gd:688 ui/objective_card.gd:595 ui/objective_card.gd:811
 msgid "Reward: %s"
 msgstr ""
 
@@ -2739,8 +2739,8 @@ msgstr ""
 msgid "Perfect! {cube} to bale. Finish selling for +%d cubes."
 msgstr ""
 
-#: story/objectives.gd:835 ui/bench_kit.gd:184 ui/objective_card.gd:598
-#: ui/objective_card.gd:1059 ui/upgrade_card.gd:272
+#: story/objectives.gd:835 ui/bench_kit.gd:184 ui/objective_card.gd:600
+#: ui/objective_card.gd:1061 ui/upgrade_card.gd:272
 msgid "need %s"
 msgstr ""
 
@@ -2961,7 +2961,7 @@ msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr ""
 
 #: story/objectives.gd:3711 ui/list_detail.gd:1053 ui/objective_card.gd:491
-#: ui/objective_card.gd:863
+#: ui/objective_card.gd:865
 msgid "Scoop electronics and metal to find Parts."
 msgstr ""
 
@@ -4810,13 +4810,13 @@ msgstr ""
 msgid "Paid"
 msgstr ""
 
-#: tools/audit_fabricator.gd:210 tools/audit_fabricator.gd:254 tools/walk_opening_drive.gd:1030
+#: tools/audit_fabricator.gd:210 tools/audit_fabricator.gd:254 tools/walk_opening_drive.gd:1033
 #: ui/bench_lists.gd:466 ui/fabricator_panel.gd:456
 msgid "Queue"
 msgstr ""
 
 #: tools/audit_fabricator.gd:240 tools/title_walk.gd:95 tools/title_walk.gd:104
-#: tools/walk_opening_drive.gd:1044 tools/walk_pad_title.gd:115 ui/bench_lists.gd:442
+#: tools/walk_opening_drive.gd:1047 tools/walk_pad_title.gd:115 ui/bench_lists.gd:442
 #: ui/fabricator_panel.gd:456 ui/lumi_builder.gd:202 ui/profile_picker.gd:268
 #: ui/profile_picker.gd:312 ui/profile_picker.gd:329 ui/settings_panel.gd:219
 msgid "Cancel"
@@ -4851,7 +4851,7 @@ msgstr ""
 msgid "Crew shuttle moves spare robots for free."
 msgstr ""
 
-#: tools/audit_fabricator.gd:508 tools/audit_fabricator.gd:522 tools/walk_opening_drive.gd:718
+#: tools/audit_fabricator.gd:508 tools/audit_fabricator.gd:522 tools/walk_opening_drive.gd:721
 #: ui/bench_bots.gd:658 ui/bench_bots.gd:676
 msgid "Stop shuttle"
 msgstr ""
@@ -4927,7 +4927,7 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: tools/walk_homecoming.gd:39 tools/walk_opening_drive.gd:1190 ui/system_map.gd:996
+#: tools/walk_homecoming.gd:39 tools/walk_opening_drive.gd:1193 ui/system_map.gd:996
 msgid "Build the drive"
 msgstr ""
 
@@ -4943,7 +4943,7 @@ msgstr ""
 msgid "Optional bench upgrades"
 msgstr ""
 
-#: tools/walk_opening_drive.gd:438 ui/rocket_picker.gd:212
+#: tools/walk_opening_drive.gd:441 ui/rocket_picker.gd:212
 msgid "Fly"
 msgstr ""
 
@@ -5363,7 +5363,7 @@ msgstr ""
 msgid "Enough for the table, %s and reserve."
 msgstr ""
 
-#: ui/bench_lists.gd:364 ui/objective_card.gd:590
+#: ui/bench_lists.gd:364 ui/objective_card.gd:592
 msgid "Reward"
 msgstr ""
 
@@ -6590,7 +6590,7 @@ msgstr ""
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr ""
 
-#: ui/goals_panel.gd:264 ui/list_detail.gd:585 ui/objective_card.gd:793
+#: ui/goals_panel.gd:264 ui/list_detail.gd:585 ui/objective_card.gd:795
 msgid "DONE"
 msgstr ""
 
@@ -7417,7 +7417,11 @@ msgstr ""
 msgid "Workshop"
 msgstr ""
 
-#: ui/objective_card.gd:798
+#: ui/objective_card.gd:544
+msgid "Clean near %s"
+msgstr ""
+
+#: ui/objective_card.gd:800
 msgid "First hex clean!"
 msgstr ""
 

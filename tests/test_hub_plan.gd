@@ -749,6 +749,26 @@ func test_ochre_places_an_early_crew_without_losing_the_survey_or_its_earned_job
 	HubPlan.state(3).merge({"seen": true, "base": 0})
 	o._refresh_route()
 	assert_eq(o.current().text, "Wake Bench Cut")
+	var view := GoalsPanel.new()
+	view.process_mode = Node.PROCESS_MODE_DISABLED
+	add_child_autofree(view)
+	var hud := view.objective
+	hud.bind(o)
+	var radio := Subtitles.new()
+	radio.process_mode = Node.PROCESS_MODE_DISABLED
+	add_child_autofree(radio)
+	radio._phase = 2
+	radio._cur = {"text": "Lumi?", "speaker": "wren"}
+	radio.pill().visible = true
+	hud._process(0.1)
+	assert_true(Hotbar.radio_active())
+	assert_eq(hud._title.text, "Clean near Bench Cut")
+	assert_eq(hud._plabel, "0 / 6")
+	assert_false(hud._why.visible)
+	radio.pill().visible = false
+	hud._process(0.1)
+	assert_eq(hud._title.text, "Wake Bench Cut")
+	assert_true(hud._why.visible)
 	assert_eq(o.chapter_label(), "Clean 10% of base areas")
 	assert_eq(o.progress()[1], "0 / 6")
 	assert_true(yard._card_says_it(), "one card for one job")

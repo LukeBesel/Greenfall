@@ -538,8 +538,10 @@ func _set_texts(def: Dictionary, quoted: Variant = null) -> void:
 		set_title(offer)
 		_pic.set_kind(picture_of(def))
 	elif brief and def.has("_yard_clean"):
-		# Keep the action legible during the landing report without a second line.
-		set_title(t[1])
+		# The count stays visible. Keep the town and the action together
+		# when a landing report folds the second line.
+		var town := HubPlan.hub_name(PlanetSteps.planet(), int(def.get("_yard_site", -1)))
+		set_title(tr("Clean near %s") % town if town != "" and def._yard_clean.y > 1 else t[1])
 		_pic.set_kind("hex")
 	elif brief and def.get("_bay_action") == "unlock":
 		set_title(t[1])

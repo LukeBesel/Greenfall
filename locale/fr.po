@@ -574,31 +574,31 @@ msgstr "Photo prise : %s. Elle est dans ta Collection."
 
 #: fauna/pet_friends.gd:89
 msgid "E   Give %s a treat"
-msgstr ""
+msgstr "E   Donne une friandise à %s"
 
 #: fauna/pet_friends.gd:91
 msgid "E   Give Bandit a treat and fit a night lens"
-msgstr ""
+msgstr "E   Donne une friandise à Bandit et pose la lentille de nuit"
 
 #: fauna/pet_friends.gd:93
 msgid "E   Give Waffles a treat and fit a spring paw"
-msgstr ""
+msgstr "E   Donne une friandise à Waffles et fixe la patte à ressort"
 
 #: fauna/pet_friends.gd:107
 msgid "New friend"
-msgstr ""
+msgstr "Nouvelle amitié"
 
 #: fauna/pet_friends.gd:127
 msgid "Night lens online"
-msgstr ""
+msgstr "Lentille de nuit activée"
 
 #: fauna/pet_friends.gd:127
 msgid "Spring paw ready"
-msgstr ""
+msgstr "Patte à ressort prête"
 
 #: fauna/pet_friends.gd:132
 msgid "%s is your friend! Choose them at the Locker under Pets."
-msgstr ""
+msgstr "Tu peux maintenant choisir %s dans la rubrique Animaux du Casier !"
 
 #: planet/cd_finds.gd:404
 msgid "A scratched CD lay under the trash."
@@ -1192,7 +1192,7 @@ msgstr "Les graines ont besoin de terre, pas de route ni de plateforme."
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "Ton coffre est vide. Ramasse d'abord des déchets."
 
-#: player/patch.gd:1348 ui/objective_card.gd:793
+#: player/patch.gd:1348 ui/objective_card.gd:795
 msgid "PERFECT BALE  %s"
 msgstr "BALLE PARFAITE  %s"
 
@@ -1392,7 +1392,7 @@ msgstr "inactif · %s"
 
 #: robots/robot.gd:249 robots/fabricator/bot_fabricator.gd:1047 robots/fabricator/bot_fabricator.gd:1053
 #: robots/fabricator/bot_fabricator.gd:1062 robots/fabricator/bot_fabricator.gd:1063 robots/fabricator/bot_fabricator.gd:1070
-#: tools/walk_opening_drive.gd:386
+#: tools/walk_opening_drive.gd:389
 msgid "idle"
 msgstr "inactif"
 
@@ -1633,23 +1633,23 @@ msgstr "Écumeurs"
 
 #: robots/sphere/command_overlay.gd:17 data/robots.json:types[finder].name
 msgid "Parts Finder"
-msgstr ""
+msgstr "Cherche-pièces"
 
 #: robots/sphere/command_overlay.gd:18
 msgid "Pick a dirty hex to clean first."
-msgstr ""
+msgstr "Choisis un hexagone sale à nettoyer en premier."
 
 #: robots/sphere/command_overlay.gd:18
 msgid "Pick where to plant."
-msgstr ""
+msgstr "Choisis où planter."
 
 #: robots/sphere/command_overlay.gd:19
 msgid "Pick where to water."
-msgstr ""
+msgstr "Choisis où arroser."
 
 #: robots/sphere/command_overlay.gd:19
 msgid "Pick water to skim first."
-msgstr ""
+msgstr "Choisis quelle eau nettoyer en premier."
 
 #: robots/sphere/command_overlay.gd:133
 msgid "ROBOT COMMAND"
@@ -1683,11 +1683,11 @@ msgstr "Balles en route"
 
 #: robots/sphere/command_overlay.gd:187
 msgid "1 stuck · Walk to Help"
-msgstr ""
+msgstr "1 coincé · Va à Aide"
 
 #: robots/sphere/command_overlay.gd:187
 msgid "1 stuck · Outside signal"
-msgstr ""
+msgstr "1 coincé · Hors de portée"
 
 #: robots/sphere/command_overlay.gd:219 ui/bench_bots.gd:486 ui/bench_bots.gd:517
 #: ui/bench_bots.gd:710 data/fabricator.json:name
@@ -1728,7 +1728,7 @@ msgstr "Tes robots travailleront ici en premier."
 
 #: robots/sphere/command_overlay.gd:319
 msgid "Release here for the selection, or drag to a block."
-msgstr ""
+msgstr "Relâche ici pour la sélection ou glisse vers une case."
 
 #: robots/sphere/command_overlay.gd:321 robots/sphere/command_overlay.gd:671
 msgid "Drag to a work hex."
@@ -1736,7 +1736,7 @@ msgstr "Glisse vers une case à traiter."
 
 #: robots/sphere/command_overlay.gd:323
 msgid "Release to mark my spot. Walk up to free me."
-msgstr ""
+msgstr "Relâche pour me situer. Approche pour me libérer."
 
 #: robots/sphere/command_overlay.gd:325 robots/sphere/sphere_command.gd:724
 msgid "This robot is busy."
@@ -1748,11 +1748,11 @@ msgstr "Maintiens %s pour peindre   Maintiens %s pour effacer   %s pour revenir"
 
 #: robots/sphere/command_overlay.gd:343
 msgid "Click to select   ·   Shift-click to undo   ·   Drag to pan   ·   %s to go back"
-msgstr ""
+msgstr "Clic pour choisir · Maj + clic pour annuler · Glisse pour déplacer · %s pour revenir"
 
 #: robots/sphere/command_overlay.gd:348
 msgid "Click a crew row or drag a dot"
-msgstr ""
+msgstr "Clique sur une ligne de l’équipe ou fais glisser un point"
 
 #: robots/sphere/command_overlay.gd:351 robots/sphere/command_overlay.gd:357
 msgid "%s · Send nearest robot"
@@ -1786,7 +1786,7 @@ msgstr "%s · Monde"
 
 #: robots/sphere/command_overlay.gd:582
 msgid "Dirty"
-msgstr ""
+msgstr "Sale"
 
 #: robots/sphere/command_overlay.gd:583 ui/builder_panel.gd:21 ui/globe_view.gd:243
 #: ui/hud.gd:681 ui/settings_panel.gd:951 data/hex_levels.json:auto_levels[1].name
@@ -1796,7 +1796,7 @@ msgstr "Nettoyer"
 
 #: robots/sphere/command_overlay.gd:706
 msgid "Help"
-msgstr ""
+msgstr "Aide"
 
 #: robots/sphere/command_overlay.gd:920
 msgid "%s  ·  Set waypoint"
@@ -1810,7 +1810,7 @@ msgstr "%s  ·  Déplace le drapeau ou marque-le à nouveau pour l’effacer"
 msgid "%s  ·  Move waypoint     Shift + %s  ·  Clear"
 msgstr "%s  ·  Déplacer le repère     Maj + %s  ·  Effacer"
 
-#: robots/sphere/crew_ride.gd:151 tools/walk_opening_drive.gd:488
+#: robots/sphere/crew_ride.gd:151 tools/walk_opening_drive.gd:491
 msgid "Pick up a robot here"
 msgstr "Prends un robot ici"
 
@@ -1828,7 +1828,7 @@ msgstr "J'arrose les plantes."
 
 #: robots/sphere/crew_talk.gd:21
 msgid "Looking for Parts in the trash."
-msgstr ""
+msgstr "Cherche des pièces dans les déchets."
 
 #: robots/sphere/crew_talk.gd:21
 msgid "Taking trash off the lake."
@@ -1898,7 +1898,7 @@ msgstr "%d au travail, %d en attente"
 
 #: robots/sphere/crew_talk.gd:111
 msgid "Stuck! Walk up to free me."
-msgstr ""
+msgstr "Je suis coincé ! Approche pour me libérer."
 
 #: robots/sphere/crew_talk.gd:115
 msgid "Just built. Looking around."
@@ -2005,7 +2005,7 @@ msgstr "Vise un pâté de maisons pour placer un repère."
 
 #: robots/sphere/sphere_command.gd:496
 msgid "Follow the cyan pin on your compass."
-msgstr ""
+msgstr "Suis le repère cyan de ta boussole."
 
 #: robots/sphere/sphere_command.gd:736
 msgid "Already assigned."
@@ -2021,35 +2021,35 @@ msgstr "Aucun robot libre ne peut atteindre cet îlot."
 
 #: robots/sphere/sphere_command.gd:765
 msgid "Select some ground first, or drag this row to a block."
-msgstr ""
+msgstr "Choisis un terrain ou fais glisser cette ligne sur une case."
 
 #: robots/sphere/sphere_command.gd:781
 msgid "No free robot can reach that work. Try a closer block."
-msgstr ""
+msgstr "Aucun robot libre ne peut y aller. Essaie une case plus proche."
 
 #: robots/sphere/sphere_command.gd:783
 msgid "Robots heading there or working: %d"
-msgstr ""
+msgstr "Robots en route ou au travail sur place : %d"
 
 #: robots/sphere/sphere_crew.gd:2002
 msgid "%s is free! Back to work."
-msgstr ""
+msgstr "%s est libre ! Au travail."
 
 #: robots/sphere/sphere_crew.gd:2024
 msgid "%s is stuck in sand! Open Juno’s map and walk to Help."
-msgstr ""
+msgstr "%s est coincé dans le sable ! Ouvre la carte de Juno et va au repère Aide."
 
 #: robots/sphere/sphere_crew.gd:2024
 msgid "%s is stuck in mud! Open Juno’s map and walk to Help."
-msgstr ""
+msgstr "%s est coincé dans la boue ! Ouvre la carte de Juno et va au repère Aide."
 
 #: robots/sphere/sphere_fleet.gd:73
 msgid "Your Parts Finder is already on duty."
-msgstr ""
+msgstr "Ton Cherche-pièces travaille déjà."
 
 #: robots/sphere/sphere_fleet.gd:76
 msgid "A Parts Finder is already on order."
-msgstr ""
+msgstr "Tu as déjà commandé un Cherche-pièces."
 
 #: robots/sphere/sphere_fleet.gd:95
 msgid "Building for 1 min. Keep cleaning while you wait."
@@ -2083,7 +2083,7 @@ msgstr "Cellules d'énergie en recharge : %s. Les améliorations de fusée les r
 msgid "Found %s paint! Try it at the Locker by the workbench."
 msgstr "Peinture %s trouvée ! Essaie-la au casier près de l’établi."
 
-#: scenes/slice_orbit.gd:535 ui/objective_card.gd:798
+#: scenes/slice_orbit.gd:535 ui/objective_card.gd:800
 msgid "Milestone: %d hexes clean!"
 msgstr "Étape : %d hexagones propres !"
 
@@ -2677,7 +2677,7 @@ msgstr "Vole vers %s"
 msgid "We could fly to %s and start a crew there."
 msgstr "On pourrait prendre la fusée pour %s et y monter une équipe."
 
-#: story/objectives.gd:491 tools/walk_opening_drive.gd:1154 ui/rocket_picker.gd:245
+#: story/objectives.gd:491 tools/walk_opening_drive.gd:1157 ui/rocket_picker.gd:245
 msgid "Other planets"
 msgstr "Autres planètes"
 
@@ -2725,7 +2725,7 @@ msgstr "Construis ici un Haul Bug pour vendre les ballots de ton équipe."
 msgid "Research is running. Help clear the next hex."
 msgstr "Recherche en cours. Aide à nettoyer l’hexagone suivant."
 
-#: story/objectives.gd:688 ui/objective_card.gd:593 ui/objective_card.gd:809
+#: story/objectives.gd:688 ui/objective_card.gd:595 ui/objective_card.gd:811
 msgid "Reward: %s"
 msgstr "Récompense : %s"
 
@@ -2753,8 +2753,8 @@ msgstr "Parfait ! {cube} pour presser. Encore une vente pour +%d cubes."
 msgid "Perfect! {cube} to bale. Finish selling for +%d cubes."
 msgstr "Parfait ! {cube} pour presser. Termine les ventes pour +%d cubes."
 
-#: story/objectives.gd:835 ui/bench_kit.gd:184 ui/objective_card.gd:598
-#: ui/objective_card.gd:1059 ui/upgrade_card.gd:272
+#: story/objectives.gd:835 ui/bench_kit.gd:184 ui/objective_card.gd:600
+#: ui/objective_card.gd:1061 ui/upgrade_card.gd:272
 msgid "need %s"
 msgstr "manque %s"
 
@@ -2823,7 +2823,7 @@ msgstr "Tu as de quoi payer la propulsion. Aide ton équipe à nettoyer le proch
 
 #: story/objectives.gd:992
 msgid "Add a Scoopie at the %s Bot Bay."
-msgstr ""
+msgstr "Construis un Scoopie dans la Baie à robots de %s."
 
 #: story/objectives.gd:1000
 msgid "Upgrade every Scoopie to clean faster."
@@ -2863,7 +2863,7 @@ msgstr "%s restant"
 
 #: story/objectives.gd:1494 ui/bench_bots.gd:355
 msgid "Keep cleaning. Come back when your robot is ready."
-msgstr ""
+msgstr "Continue à nettoyer. Reviens quand ton robot sera prêt."
 
 #: story/objectives.gd:1496 systems/camp/bot_bay.gd:249 ui/bench_bots.gd:360
 msgid "Release %s"
@@ -2975,9 +2975,9 @@ msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "Ton coffre est plein. Rentre à la maison : la poubelle est sous la grande fumée."
 
 #: story/objectives.gd:3711 ui/list_detail.gd:1053 ui/objective_card.gd:491
-#: ui/objective_card.gd:863
+#: ui/objective_card.gd:865
 msgid "Scoop electronics and metal to find Parts."
-msgstr ""
+msgstr "Ramasse des appareils électroniques et du métal pour trouver des pièces."
 
 #: story/objectives.gd:3721
 msgid "Follow the amber marker home to the tall smoke."
@@ -3005,7 +3005,7 @@ msgstr "%d m"
 
 #: story/objectives.gd:3905
 msgid "Gold leads to %s. Mint gear and pink CD clues are optional."
-msgstr ""
+msgstr "Le repère doré te guide vers %s. Les indices vert menthe des engrenages et roses des CD sont facultatifs."
 
 #: story/objectives.gd:3944
 msgid "Halfway, Lumi. Your crew sold a load back home."
@@ -4824,13 +4824,13 @@ msgstr "Dernières livraisons"
 msgid "Paid"
 msgstr "Payé"
 
-#: tools/audit_fabricator.gd:210 tools/audit_fabricator.gd:254 tools/walk_opening_drive.gd:1030
+#: tools/audit_fabricator.gd:210 tools/audit_fabricator.gd:254 tools/walk_opening_drive.gd:1033
 #: ui/bench_lists.gd:466 ui/fabricator_panel.gd:456
 msgid "Queue"
 msgstr "Mettre en file"
 
 #: tools/audit_fabricator.gd:240 tools/title_walk.gd:95 tools/title_walk.gd:104
-#: tools/walk_opening_drive.gd:1044 tools/walk_pad_title.gd:115 ui/bench_lists.gd:442
+#: tools/walk_opening_drive.gd:1047 tools/walk_pad_title.gd:115 ui/bench_lists.gd:442
 #: ui/fabricator_panel.gd:456 ui/lumi_builder.gd:202 ui/profile_picker.gd:268
 #: ui/profile_picker.gd:312 ui/profile_picker.gd:329 ui/settings_panel.gd:219
 msgid "Cancel"
@@ -4865,7 +4865,7 @@ msgstr "Aucune tâche pour ce groupe. La production reprendra au besoin."
 msgid "Crew shuttle moves spare robots for free."
 msgstr "La navette transfère gratuitement les robots disponibles."
 
-#: tools/audit_fabricator.gd:508 tools/audit_fabricator.gd:522 tools/walk_opening_drive.gd:718
+#: tools/audit_fabricator.gd:508 tools/audit_fabricator.gd:522 tools/walk_opening_drive.gd:721
 #: ui/bench_bots.gd:658 ui/bench_bots.gd:676
 msgid "Stop shuttle"
 msgstr "Arrêter la navette"
@@ -4941,7 +4941,7 @@ msgstr "Paramètres"
 msgid "Close"
 msgstr "Fermer"
 
-#: tools/walk_homecoming.gd:39 tools/walk_opening_drive.gd:1190 ui/system_map.gd:996
+#: tools/walk_homecoming.gd:39 tools/walk_opening_drive.gd:1193 ui/system_map.gd:996
 msgid "Build the drive"
 msgstr "Construis le propulseur"
 
@@ -4957,7 +4957,7 @@ msgstr "Chaque chargement te rapproche de la presse à balles."
 msgid "Optional bench upgrades"
 msgstr "Établi · Bonus facultatifs"
 
-#: tools/walk_opening_drive.gd:438 ui/rocket_picker.gd:212
+#: tools/walk_opening_drive.gd:441 ui/rocket_picker.gd:212
 msgid "Fly"
 msgstr "Voler"
 
@@ -5145,7 +5145,7 @@ msgstr "Temps de montage"
 
 #: ui/bench_bots.gd:355
 msgid "%s is ready."
-msgstr ""
+msgstr "%s est prêt."
 
 #: ui/bench_bots.gd:356 ui/bench_bots.gd:359
 msgid "Ready"
@@ -5157,7 +5157,7 @@ msgstr "Équipe complète · Remboursement"
 
 #: ui/bench_bots.gd:400
 msgid "Finders"
-msgstr ""
+msgstr "Chercheurs"
 
 #: ui/bench_bots.gd:400 ui/robot_card.gd:78
 msgid "Working here"
@@ -5303,11 +5303,11 @@ msgstr "Acheter le niveau %d"
 
 #: ui/bench_lists.gd:96
 msgid "Collect by hand"
-msgstr ""
+msgstr "Ramasser à la main"
 
 #: ui/bench_lists.gd:96
 msgid "Turn Auto Collect on"
-msgstr ""
+msgstr "Activer la collecte auto"
 
 #: ui/bench_lists.gd:105
 msgid "Press by hand"
@@ -5377,7 +5377,7 @@ msgstr "Pour %s, il te manquera %s après l’achat."
 msgid "Enough for the table, %s and reserve."
 msgstr "Budget suffisant pour la table, %s et la réserve."
 
-#: ui/bench_lists.gd:364 ui/objective_card.gd:590
+#: ui/bench_lists.gd:364 ui/objective_card.gd:592
 msgid "Reward"
 msgstr "Récompense"
 
@@ -6607,7 +6607,7 @@ msgstr "Fais glisser pour tourner la planète. Fais défiler pour zoomer."
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr "[k]Glisser pour tourner   ·   Défiler pour zoomer   ·   [/k][p]{@look}  tourner     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  fermer"
 
-#: ui/goals_panel.gd:264 ui/list_detail.gd:585 ui/objective_card.gd:793
+#: ui/goals_panel.gd:264 ui/list_detail.gd:585 ui/objective_card.gd:795
 msgid "DONE"
 msgstr "FAIT"
 
@@ -7210,7 +7210,7 @@ msgstr "Personnalise Lumi et chaque robot : couleurs, yeux, coiffes, accessoires
 
 #: ui/locker_panel.gd:254
 msgid "Pets"
-msgstr ""
+msgstr "Animaux"
 
 #: ui/lumi_builder.gd:117
 msgid "CHARACTER BUILDER"
@@ -7442,7 +7442,11 @@ msgstr "Achète la presse à balles"
 msgid "Workshop"
 msgstr "Atelier"
 
-#: ui/objective_card.gd:798
+#: ui/objective_card.gd:544
+msgid "Clean near %s"
+msgstr "Nettoie près de %s"
+
+#: ui/objective_card.gd:800
 msgid "First hex clean!"
 msgstr "Premier hexagone nettoyé !"
 
@@ -14614,15 +14618,15 @@ msgstr "Restaure Anvil."
 
 #: data/objectives.json:wren_brief.lines
 msgid "Your light’s on aboard the Cradle. I want you home when the children wake, Lumi."
-msgstr ""
+msgstr "Ta lumière brille encore à bord du Cradle. Je veux que tu sois à la maison au réveil des enfants, Lumi."
 
 #: data/objectives.json:wren_brief.lines
 msgid "No lift. The crash broke your lift coil. Verdance has a spare at Garden Row."
-msgstr ""
+msgstr "Impossible de décoller. Le choc a cassé ta bobine de levage. Il y en a une de rechange dans l’Allée des Jardins sur Verdance."
 
 #: data/objectives.json:brief.lines
 msgid "Lumi? It's WREN. Clear the trash so sunlight can reach the seeds below."
-msgstr ""
+msgstr "Lumi ? C’est WREN. Enlève les déchets pour que le soleil atteigne les graines en dessous."
 
 #: data/objectives.json:brief.lines
 msgid "Fix the old workbench. That junk has parts for a signal tower. I'll guide you [glitch]ho—[/glitch]"
@@ -16363,7 +16367,7 @@ msgstr "Presse auto"
 
 #: data/research.json:nodes[auto_baler].desc
 msgid "Build the base press now. Fit Lumi’s Auto Bale after landing on Ochre with Chest Size 6."
-msgstr ""
+msgstr "Construis la presse de la base. Une fois sur Ochre, installe Balle auto sur Lumi avec Taille du coffre au niveau 6."
 
 #: data/research.json:nodes[haul_routes].name
 msgid "Haul Routes"
@@ -16834,11 +16838,11 @@ msgstr "Un chariot à fourches. Il porte les balles à la balance."
 
 #: data/robots.json:types[finder].desc
 msgid "Searches trash for Parts and leaves the cleanup to Scoopie. One per planet. Each new base adds 2 Parts per find."
-msgstr ""
+msgstr "Cherche des pièces dans les déchets et laisse le nettoyage à Scoopie. Un par planète. Chaque nouvelle base rapporte 2 pièces de plus par trouvaille."
 
 #: data/robots.json:types[finder].upgrades[0].name
 msgid "Search speed"
-msgstr ""
+msgstr "Vitesse de recherche"
 
 #: data/robots.json:types[skimmer].name
 msgid "Skimmer"
@@ -18949,19 +18953,19 @@ msgstr "Presse une balle tout seul quand le coffre est plein. Une balle parfaite
 
 #: data/upgrades.json:upgrades[auto_collect].name
 msgid "Auto Collect"
-msgstr ""
+msgstr "Collecte auto"
 
 #: data/upgrades.json:upgrades[auto_collect].desc
 msgid "Walk near loose scrap to scoop it hands-free. Only picks up what Lumi can lift."
-msgstr ""
+msgstr "Approche de la ferraille pour la ramasser automatiquement. Seuls les objets que Lumi peut soulever sont ramassés."
 
 #: data/upgrades.json:upgrades[magnet_arm].name
 msgid "Magnetizer"
-msgstr ""
+msgstr "Aimant"
 
 #: data/upgrades.json:upgrades[magnet_arm].desc
 msgid "Pull loose scrap toward Lumi while scooping. Each level reaches farther."
-msgstr ""
+msgstr "Attire la ferraille vers Lumi pendant la collecte. Chaque niveau augmente la portée."
 
 #: data/upgrades.json:upgrades[detector_range].name
 msgid "Detector Coil"
