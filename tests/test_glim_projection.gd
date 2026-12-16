@@ -584,7 +584,7 @@ func test_side_target_outside_view_does_not_cast_a_stray_laser() -> void:
 	assert_true(guide.visible)
 
 
-func test_top_bearing_and_command_take_junos_first_safe_step_past_a_wall() -> void:
+func test_top_bearing_and_command_take_junos_first_safe_step_past_a_wall(side: float = use_parameters([0.0, 0.68, -0.68])) -> void:
 	guide.set_process(false)
 	var grid := SphereGrid.for_freq(32)
 	var ground := SphereTerrain.new(grid)
@@ -606,7 +606,8 @@ func test_top_bearing_and_command_take_junos_first_safe_step_past_a_wall() -> vo
 	var wall := StaticBody3D.new()
 	yard.add_child(wall)
 	wall.collision_layer = PhysLayers.PROP
-	wall.position = at + ahead * 1.6 + at.normalized() * 0.7
+	# A centre ray misses the offset boxes but Lumi's half-metre body clips them.
+	wall.position = at + ahead * 1.6 + at.normalized() * 0.7 + Vector3.UP * side
 	var shape := CollisionShape3D.new()
 	var box := BoxShape3D.new()
 	box.size = Vector3.ONE * 0.8

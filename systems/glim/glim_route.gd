@@ -5,7 +5,7 @@ extends RefCounted
 const STEP_M := 2.2
 const COUNT := 3
 const TURNS := [0.0, 0.5, -0.5, 0.97, -0.97, 1.4, -1.4]
-const FIRST_TURNS_BY_BALES := TURNS + [1.95, -1.95]
+const FIRST_TURNS := TURNS + [1.95, -1.95]
 
 var field: SphereField
 var terrain: SphereTerrain
@@ -16,7 +16,7 @@ var _from := -1
 var _to := -1
 var _via := Vector3.ZERO
 var _terraces: TerraceWalk
-var _bale_check := PhysicsShapeQueryParameters3D.new()
+var _body_check := PhysicsShapeQueryParameters3D.new()
 var _nearby := PhysicsShapeQueryParameters3D.new()
 var _blocked_from := Vector3.INF
 var _blocked_to := Vector3.ZERO
@@ -27,8 +27,7 @@ func _init() -> void:
 	var body := CylinderShape3D.new()
 	body.radius = Patch.BODY_R
 	body.height = 0.95
-	_bale_check.shape = body
-	_bale_check.collision_mask = PhysLayers.CUBE
+	_body_check.shape = body
 	var reach := SphereShape3D.new()
 	reach.radius = STEP_M * COUNT + 2.5
 	_nearby.shape = reach
@@ -48,18 +47,25 @@ func bale_in_first_step(at: Vector3, dest: Vector3) -> bool:
 
 
 func _bale_clear(start: Vector3, end: Vector3) -> bool:
+	return _body_clear(start, end, PhysLayers.CUBE)
+
+
+## A ray can pass a street fixture that catches Lumi's shoulder. Sweep the
+## same body for street obstacles and cargo, keeping cargo redraws separate.
+func _body_clear(start: Vector3, end: Vector3, mask: int) -> bool:
+	_body_check.collision_mask = mask
 	var frame := SphereGrid.frame(start)
 	var center := start + frame.y * 0.725
 	var motion := end - start
-	_bale_check.transform = Transform3D(frame, center)
-	_bale_check.motion = motion
-	if space.cast_motion(_bale_check)[0] < 1.0:
+	_body_check.transform = Transform3D(frame, center)
+	_body_check.motion = motion
+	if space.cast_motion(_body_check)[0] < 1.0:
 		return false
 	# cast_motion ignores bodies already touching the cylinder. Check just
 	# inside the proposed step so walking away from a stack is still legal.
-	_bale_check.motion = Vector3.ZERO
-	_bale_check.transform.origin = center + motion.normalized() * 0.12
-	return space.intersect_shape(_bale_check, 1).is_empty()
+	_body_check.motion = Vector3.ZERO
+	_body_check.transform.origin = center + motion.normalized() * 0.12
+	return space.intersect_shape(_body_check, 1).is_empty()
 
 
 func setup(world: Node) -> void:
@@ -356,8 +362,8 @@ static func steps(at: Vector3, goal: Vector3, probe: Callable, gate: bool = fals
 			# Draw the final arrow on the bend, even on a short approach.
 			stride = ahead.length() / clampi(roundi(ahead.length() / STEP_M), 1, COUNT - i)
 		var start := at
-		# A bale against the scoop can require one step back and sideways.
-		for angle: float in (FIRST_TURNS_BY_BALES if beside_bales and i == 0 else TURNS):
+		# A post or bale against the scoop can require one step back and sideways.
+		for angle: float in (FIRST_TURNS if (gate or beside_bales) and i == 0 else TURNS):
 			var heading := ahead.normalized().rotated(up, angle)
 			if last.dot(heading) < -0.1:
 				continue
@@ -406,9 +412,6 @@ func _step(start: Vector3, stride: Vector3) -> Variant:
 	var up := start.normalized()
 	if absf(up.dot(end - start)) > STEP_M * TargetReach.MAX_RISE:
 		return null
-	var high := up * 0.72
-	var q := PhysicsRayQueryParameters3D.create(start + high, end + high, PhysLayers.SOLID)
-	q.hit_from_inside = true
-	if not space.intersect_ray(q).is_empty():
+	if not _body_clear(start, end, PhysLayers.SOLID):
 		return null
 	return end
