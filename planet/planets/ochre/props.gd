@@ -250,26 +250,34 @@ static func _drill_rod() -> ArrayMesh:
 	return _commit(st, _rust())
 
 
-## A Ledger ore-sample crate: plank sides, steel corner straps, a faded amber band.
+## Ledger transport case. Shared thin panels leave an actual recess when the
+## lid swings up. The accent strips sit on the walls, never across the cavity.
 static func _crate(open: bool) -> ArrayMesh:
 	var st := _new_st()
-	var wood := Color(0.46, 0.36, 0.27)
-	var dark := Color(0.32, 0.3, 0.28)
-	var amber := Color(0.7, 0.5, 0.14)
-	var s := Vector3(1.0, 0.62, 0.66)
-	for i: int in 3:
-		var y: float = 0.11 + i * 0.2
-		put(st, kbox(Vector3(s.x, 0.18, s.z)), _xf(Vector3(0, y, 0), Vector3.ZERO), wood.darkened(0.06 * (i % 2)))
-	if not open:
-		put(st, kbox(Vector3(s.x + 0.02, 0.05, s.z + 0.02)), _xf(Vector3(0, s.y + 0.02, 0), Vector3(0, 0, 1.5)), wood.lightened(0.05))
-	else:
-		put(st, kbox(Vector3(s.x + 0.02, 0.05, s.z)), _xf(Vector3(0.12, s.y + 0.25, -s.z * 0.5 - 0.02), Vector3(-70, 0, 0)), wood.lightened(0.05))
-		put(st, kbox(Vector3(s.x - 0.08, 0.06, s.z - 0.08)), _xf(Vector3(0, s.y - 0.08, 0), Vector3.ZERO), Color(0.7, 0.5, 0.3))
-	for x: float in [-0.5, 0.5]:
-		for z: float in [-0.33, 0.33]:
-			put(st, kbox(Vector3(0.05, s.y + 0.02, 0.05)), _xf(Vector3(x * s.x, s.y * 0.5, z * 2.0 * s.z * 0.5), Vector3.ZERO), dark)
-	put(st, kbox(Vector3(s.x + 0.015, 0.09, s.z + 0.015)), _xf(Vector3(0, 0.36, 0), Vector3.ZERO), amber)
-	return _commit(st, _cached_mat("crate", func() -> Material: return _mat_vc("rusty_metal_03", 0.85, 0.0, 1.2)))
+	st.set_smooth_group(-1)
+	var panel := Color(0.5, 0.57, 0.62)
+	var iron := Color(0.22, 0.26, 0.29)
+	var amber := Color(1.0, 0.61, 0.16)
+	var sheet := func(pos: Vector3, size: Vector3, tint: Color, frame: Transform3D = Transform3D.IDENTITY) -> void:
+		put(st, unit_box(), frame * _xf(pos, Vector3.ZERO, size), tint)
+	sheet.call(Vector3(0, 0.04, 0), Vector3(1, 0.08, 0.66), iron)
+	for side: float in [-1.0, 1.0]:
+		sheet.call(Vector3(0, 0.345, side * 0.305), Vector3(0.91, 0.53, 0.05), panel)
+		sheet.call(Vector3(side * 0.475, 0.345, 0), Vector3(0.05, 0.53, 0.66), panel)
+		sheet.call(Vector3(0, 0.41, side * 0.331), Vector3(0.91, 0.072, 0.006), amber)
+		sheet.call(Vector3(side * 0.501, 0.41, 0), Vector3(0.006, 0.072, 0.62), amber)
+		for edge: float in [-1.0, 1.0]:
+			sheet.call(Vector3(side * 0.47, 0.31, edge * 0.30), Vector3(0.085, 0.62, 0.086), iron)
+		sheet.call(Vector3(side * 0.506, 0.46, 0), Vector3(0.026, 0.14, 0.28), iron)
+		sheet.call(Vector3(side * 0.524, 0.47, 0), Vector3(0.03, 0.034, 0.22), panel)
+		sheet.call(Vector3(side * 0.31, 0.61, -0.334), Vector3(0.14, 0.075, 0.07), iron)
+		sheet.call(Vector3(side * 0.32, 0.558, 0.35), Vector3(0.075, 0.135, 0.037), iron)
+	var lid := _xf(Vector3(0, 0.61, -0.33), Vector3(-107 if open else 0, 0, 0))
+	sheet.call(Vector3(0, 0.024, 0.33), Vector3(1.025, 0.05, 0.69), panel, lid)
+	for side: float in [-1.0, 1.0]:
+		sheet.call(Vector3(side * 0.32, 0.025, 0.33), Vector3(0.08, 0.078, 0.68), iron, lid)
+	sheet.call(Vector3(-0.13, 0.26, 0.333), Vector3(0.21, 0.09, 0.009), Color(0.97, 0.95, 0.8))
+	return _commit(st, _cached_mat("crate", func() -> Material: return _mat_vc("rusty_metal_02", 0.76, 0.23, 0.68)))
 
 
 ## A worn excavator bucket tooth.
@@ -286,18 +294,46 @@ static func _tooth() -> ArrayMesh:
 	return _commit(st, _rust())
 
 
-## A tied canvas ore-sample sack, sun-bleached.
+## Sagging sample bag. The cloth gathers into a tied collar, then folds
+## back inwards. The stripe follows the pleats instead of floating in front.
 static func _sack() -> ArrayMesh:
+	const SIDES := 12
 	var st := _new_st()
-	var sph := SphereMesh.new()
-	sph.radial_segments = 10
-	sph.rings = 5
-	sph.radius = 0.3
-	sph.height = 0.5
-	put(st, sph, _xf(Vector3(0, 0.2, 0), Vector3.ZERO, Vector3(1.1, 0.85, 0.85)), Color(0.58, 0.47, 0.34))
-	put(st, kcyl(0.04, 0.1, 0.16, 8), _xf(Vector3(0, 0.43, 0)), Color(0.52, 0.42, 0.3))
-	put(st, kbox(Vector3(0.3, 0.12, 0.02)), _xf(Vector3(0, 0.25, 0.23), Vector3.ZERO), Color(0.75, 0.5, 0.2))
-	return _commit(st, _cached_mat("canvas", func() -> Material: return _mat_vc("polystyrene", 0.95, 0.0, 2.0)))
+	var profile := PackedVector2Array([
+		Vector2(0.21, 0), Vector2(0.29, 0.05), Vector2(0.31, 0.178),
+		Vector2(0.3, 0.19), Vector2(0.28, 0.24), Vector2(0.267, 0.25),
+		Vector2(0.152, 0.383), Vector2(0.062, 0.415), Vector2(0.058, 0.45),
+		Vector2(0.114, 0.531), Vector2(0.066, 0.525), Vector2(0.02, 0.46)])
+	var rings := PackedVector3Array()
+	var tints := PackedColorArray()
+	for j: int in profile.size():
+		var h := profile[j].y
+		for i: int in SIDES:
+			var a := TAU * i / SIDES
+			var crease := cos(5.0 * a + h * 2.5)
+			var r := profile[j].x * (1.0 + crease * (0.055 + h * 0.45))
+			var y := h + (0.015 * sin(a * 3.0) - 0.022 * cos(a)) * h
+			rings.append(Vector3(r * cos(a) + h * h * 0.39, y, r * sin(a) * 0.76))
+			var cloth := Color(0.95, 0.82, 0.62)
+			if j in [3, 4]:
+				cloth = Color(0.68, 0.26, 0.08)
+			elif j in [7, 8, 11]:
+				cloth = Color(0.17, 0.13, 0.095)
+			tints.append(cloth.darkened(0.21 - 0.2 * crease + maxf(0.0, 0.16 - h) * 2.4))
+	for j: int in profile.size() - 1:
+		for i: int in SIDES:
+			var a := j * SIDES + i
+			var b := j * SIDES + (i + 1) % SIDES
+			for k: int in [a, b, a + SIDES, b, b + SIDES, a + SIDES]:
+				st.set_color(tints[k])
+				st.add_vertex(rings[k])
+	for end: int in [0, rings.size() - SIDES]:
+		st.set_smooth_group(-1)
+		st.set_color(Color(0.15, 0.1, 0.07))
+		for i: int in range(1, SIDES - 1):
+			for k: int in ([0, i + 1, i] if end == 0 else [0, i, i + 1]):
+				st.add_vertex(rings[end + k])
+	return _commit(st, _cached_mat("canvas", func() -> Material: return _mat_vc("dirty_concrete", 0.95, 0.0, 1.82)))
 
 
 # --- Rocks --------------------------------------------------------------------------------------------

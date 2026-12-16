@@ -252,3 +252,23 @@ func test_tailings_have_no_open_seams_and_fit_field_budget() -> void:
 				if not unmatched.erase([b, a]):
 					unmatched[[a, b]] = true
 		assert_eq(unmatched.size(), 0, id)
+
+
+func test_field_cases_have_a_real_cavity_and_stay_within_lite_budget() -> void:
+	var junk := OchreProps.junk_meshes()
+	for id: String in ["ochre_crate_open", "ochre_crate", "ochre_ore_sack"]:
+		var mesh: Mesh = junk[id]
+		assert_eq(mesh.get_surface_count(), 1, id)
+		assert_lte(mesh.get_faces().size(), 320 * 3, id)
+		assert_almost_eq(mesh.get_aabb().position.y, 0.0, 0.001, id)
+		if id == "ochre_ore_sack":
+			continue
+		var triangles := mesh.generate_triangle_mesh()
+		var hit := triangles.intersect_segment(Vector3.UP * 1.5, Vector3.ZERO)
+		assert_true(hit.has("position"), id)
+		if hit.has("position"):
+			var height := (hit.position as Vector3).y
+			if id == "ochre_crate_open":
+				assert_lt(height, 0.1, "the opening reaches the floor of the case")
+			else:
+				assert_gt(height, 0.61, "the closed lid covers the opening")
