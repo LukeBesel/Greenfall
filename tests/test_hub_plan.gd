@@ -737,10 +737,13 @@ func test_ochre_places_an_early_crew_without_losing_the_survey_or_its_earned_job
 	var cue := guide.task_cue(o.current(), {}, o)
 	assert_string_contains(cue.text, "Bench Cut")
 	assert_eq(o.flight_destination(o.current()), "Bench Cut")
+	assert_string_contains(Objectives.step_why(o.current()), "Bench Cut")
+	assert_eq(o.step_target(o.current()).to, "hex", "the flight remains optional")
 	assert_string_contains(cue.text, Currencies.cost_text({"parts": 200}))
 	GameState.flags.rocket_tier = 1
 	assert_eq(guide.task_cue(o.current(), {}, o), {}, "no suggestion to fly to a locked yard")
 	assert_eq(o.flight_destination(o.current()), "")
+	assert_false(Objectives.step_why(o.current()).contains("Bench Cut"))
 	GameState.flags.rocket_tier = 3
 	yard.site = 3
 	HubPlan.state(3).merge({"seen": true, "base": 0})
@@ -785,6 +788,7 @@ func test_ochre_places_an_early_crew_without_losing_the_survey_or_its_earned_job
 	var following := guide.task_cue(o.current(), {}, o)
 	assert_ne(following.id, cue.id)
 	assert_string_contains(following.text, "Mirror Field")
+	assert_string_contains(Objectives.step_why(o.current()), "Mirror Field")
 	assert_string_contains(following.text, Currencies.cost_text({"cubes": 4000}))
 	assert_almost_eq(o.value_of(o.current()), 0.06, 0.0001)
 	assert_eq(GameState.get_currency("parts").to_float(), before + 200.0)

@@ -3808,6 +3808,14 @@ const GARDEN_RADIO := "Take your rocket to Garden Row. The Windpump has a spare 
 
 
 func _travel_step(def: Dictionary) -> Dictionary:
+	# The local beam still offers cleaning. Keep the other option readable
+	# after Juno's one-time flight invitation fades or a save is reloaded.
+	if def.get("id") == "ochre_power":
+		var town := flight_destination(def)
+		if not town.is_empty():
+			var survey := def.duplicate()
+			survey["desc"] = tr("Clean here or fly to %s to wake another base.") % town
+			return survey
 	if not def.has("walk_to") or def.get("id", "") != "hub_fly_2":
 		return def
 	var os_: OrbitSites = OrbitSites.of(world)
