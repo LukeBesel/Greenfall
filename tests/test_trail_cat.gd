@@ -159,3 +159,49 @@ func test_perks_follow_equipment_and_looks_only() -> void:
 	Cat.select(-1)
 	Designs.set_looks_only(false)
 	assert_eq(Economy.stat("move_speed"),start)
+
+
+class PetWorld extends Node:
+	var orbit := SliceOrbit.new()
+
+
+func test_locker_tracks_one_friend_and_yields_to_manual_navigation() -> void:
+	var yard := PetWorld.new()
+	add_child_autofree(yard)
+	yard.add_child(yard.orbit)
+	var pets := preload("res://fauna/pet_friends.gd").new()
+	pets.name = "PetFriends"
+	yard.orbit.add_child(pets)
+	pets.registry = Interactables.new()
+	pets.add_child(pets.registry)
+	var point := Vector3.UP * 1840
+	pets.spots = {0:point,1:point+Vector3.RIGHT*200}
+	var menu := preload("res://ui/locker_cats.gd").new()
+	menu.world = yard
+	add_child_autofree(menu)
+	assert_true(menu.route.visible)
+	menu.route.pressed.emit()
+	assert_eq(Waypoint.personal_point(),point)
+	assert_eq(Waypoint.personal_pet(),"Biscuit")
+	menu.page(1)
+	assert_eq(Waypoint.personal_pet(),"Biscuit")
+	menu.route.pressed.emit()
+	assert_eq(Waypoint.personal_pet(),"Domino")
+	menu.route.pressed.emit()
+	assert_eq(Waypoint.personal_point(),Vector3.ZERO)
+	menu.page(-1)
+	menu.route.pressed.emit()
+	var safe := point+Vector3.RIGHT*2
+	pets._place(0,safe)
+	assert_eq(Waypoint.personal_point(),safe)
+	assert_true(pets.registry.try_use(safe))
+	assert_eq(Waypoint.personal_point(),Vector3.ZERO)
+	Waypoint.set_personal(point)
+	menu.page(1)
+	assert_true(menu.route.disabled)
+	pets.toggle_route(1)
+	assert_eq(Waypoint.personal_point(),point)
+	assert_eq(Waypoint.personal_pet(),"")
+	pets._place(1,point+Vector3.RIGHT*200)
+	assert_true(pets.registry.try_use(point+Vector3.RIGHT*200))
+	assert_eq(Waypoint.personal_point(),point)

@@ -56,7 +56,21 @@ func _process(delta: float) -> void:
 		body.pose(0,delta,d > 3)
 		pet.get_child(1).visible = d < 28
 
+func toggle_route(id: int) -> void:
+	if not spots.has(id) or Pets.owned(id):
+		return
+	var name_: String = Pets.NAMES[id]
+	if Waypoint.personal_pet() == name_:
+		Waypoint.set_personal(Vector3.ZERO)
+	elif Waypoint.personal_point() == Vector3.ZERO or Waypoint.personal_pet() != "":
+		Waypoint.set_personal(spots[id],name_)
+
+
 func _place(id: int, pos: Vector3) -> void:
+	# TargetReach can move the meeting place onto open ground as the town loads.
+	spots[id] = pos
+	if Waypoint.personal_pet() == Pets.NAMES[id]:
+		Waypoint.set_personal(pos,Pets.NAMES[id])
 	var pet := Node3D.new()
 	add_child(pet)
 	pet.global_transform = Transform3D(SphereGrid.frame(pos),pos)
@@ -78,6 +92,8 @@ func _feed(id: int) -> void:
 	if not nearby.has(id) or not Pets.befriend(id):
 		return
 	var pet: Node3D = nearby[id]
+	if Waypoint.personal_pet() == Pets.NAMES[id]:
+		Waypoint.set_personal(Vector3.ZERO)
 	registry.unregister(pet)
 	nearby.erase(id)
 	spots.erase(id)

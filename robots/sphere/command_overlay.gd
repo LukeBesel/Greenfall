@@ -955,8 +955,25 @@ func _draw_flag(cam: Camera3D, surf: SphereSurface, here: Vector3, spot: Variant
 		var tip := direction.normalized()
 		var side := tip.orthogonal() * 5
 		draw_colored_polygon(PackedVector2Array([centre + tip * 16 + side, centre + tip * 24, centre + tip * 16 - side]), FLAG)
-	_text(at + Vector2(0, 35), Waypoint.Badge.distance_text(OrbitUp.ground_dist(here, point)), 15, FLAG, true)
+	var distance := Waypoint.Badge.distance_text(OrbitUp.ground_dist(here, point))
+	var label := flag_label(_font, Waypoint.personal_pet(), distance, at, size, avoid)
+	_text(at + Vector2(0, 35), label, 15, FLAG, true)
 	avoid.append(Rect2(at - Vector2(55, 54), Vector2(110, 106)))
+
+
+## Keep an optional destination name only when the flag's label clears the HUD.
+static func flag_label(font: Font, pet: String, distance: String, at: Vector2, viewport: Vector2, avoid: Array[Rect2]) -> String:
+	if pet.is_empty():
+		return distance
+	var title := pet + "  " + distance
+	var width := font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x + 10
+	var box := Rect2(at.x-width*0.5, at.y+15, width, 28)
+	if width > 110 or not Rect2(Vector2.ZERO,viewport).encloses(box):
+		return distance
+	for panel in avoid:
+		if panel.intersects(box):
+			return distance
+	return title
 
 
 ## Show only the event's public search location inside Juno's coverage.

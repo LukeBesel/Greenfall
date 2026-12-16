@@ -485,11 +485,12 @@ func _set_pin(cell: int) -> void:
 	if not grid or not surface or cell < 0 or cell >= grid.cell_count():
 		_count_refused(tr("Point at a block to set a waypoint."))
 		return
-	if not in_signal(cell):
-		_count_refused(signal_hint())
-		return
+	# Clearing an existing destination never issues a remote order.
 	if pin_cell() == cell:
 		_clear_pin()
+		return
+	if not in_signal(cell):
+		_count_refused(signal_hint())
 		return
 	Waypoint.set_personal(surface.ground(grid.centers[cell]))
 	dispatch_hint = tr("Follow the cyan pin on your compass.")

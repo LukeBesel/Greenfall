@@ -9,6 +9,10 @@ var title := Label.new()
 var count := Label.new()
 var action: Button
 var index := 0
+var world: Node
+const Encounters := preload("res://fauna/pet_friends.gd")
+var route: Button
+var encounters: Encounters
 
 func _ready() -> void:
 	index = maxi(0,Cat.chosen())
@@ -56,6 +60,12 @@ func _ready() -> void:
 			hats.add_item(tr(item.name))
 			hats.set_item_metadata(hats.item_count-1,item.id)
 	tools.add_child(hats)
+	var orbit := world.get("orbit") as SliceOrbit if world else null
+	if orbit:
+		encounters = orbit.get_node_or_null("PetFriends") as Encounters
+	route = HoloFrame.nav_button("",_track,true)
+	route.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tools.add_child(route)
 	hats.item_selected.connect(func(i: int) -> void:
 		if index == Cat.chosen():
 			Cat.dress(hats.get_item_metadata(i))
@@ -75,6 +85,11 @@ func page(step: int) -> void:
 		turn = create_tween()
 		turn.tween_property(sample,"rotation:y",PI - 0.22,0.32).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
+func _track() -> void:
+	if is_instance_valid(encounters):
+		encounters.toggle_route(index)
+		_update()
+
 func equip() -> void:
 	if Cat.owned(index):
 		Cat.select(-1 if index == Cat.chosen() else index)
@@ -87,6 +102,12 @@ func _update() -> void:
 	sample.refresh()
 	title.text = "%s   ·   %s" % [Cat.NAMES[index],tr(Cat.COATS[index])]
 	count.text = "%02d   /   %02d" % [index+1,Cat.NAMES.size()]
+	route.visible = not known and is_instance_valid(encounters) and encounters.spots.has(index)
+	hats.visible = not route.visible
+	if route.visible:
+		var tracked := Waypoint.personal_pet()
+		route.disabled = tracked == "" and Waypoint.personal_point() != Vector3.ZERO
+		route.text = tr("Clear your pin in Juno first") if route.disabled else (tr("Stop tracking") if tracked == Cat.NAMES[index] else tr("Track on compass"))
 	hats.disabled = not walking or hats.item_count == 1
 	hats.select(0)
 	for i in range(1,hats.item_count):
@@ -97,6 +118,10 @@ func _update() -> void:
 	hint.text = Designs.companion_text(index)
 	if not known:
 		hint.text = tr("Look about %d m from Landing Yard along the Garden Row road. Give a treat to make friends.") % Cat.METRES[index]
+		if route.visible and Waypoint.personal_pet() == Cat.NAMES[index]:
+			hint.text = tr("Follow the cyan flag to %s. Get close and give a treat.") % Cat.NAMES[index]
+		elif world and not is_instance_valid(encounters):
+			hint.text = tr("Return to Verdance and look along the Garden Row road.")
 		var ink := StandardMaterial3D.new()
 		ink.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		ink.albedo_color = Color("03070d")

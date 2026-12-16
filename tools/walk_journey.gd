@@ -168,6 +168,8 @@ static func walk_there(so: SliceOrbit, probe_chest: bool = true) -> Dictionary:
 	var gt: float = 0.0
 	var walked: float = 0.0
 	var use_boost := DevHooks.has("walk-journey-boost")
+	var follow_compass := DevHooks.has("walk-journey-compass")
+	var compass_steps := 0
 	var boosted_s := 0.0
 	var boosted_m := 0.0
 	var saw_home := false
@@ -206,6 +208,12 @@ static func walk_there(so: SliceOrbit, probe_chest: bool = true) -> Dictionary:
 			path.pop_front()
 		if not path.is_empty():
 			tgt = path[0]
+		elif follow_compass and ob.waypoint:
+			# Exercise the turn displayed to players, including the approach to the road.
+			tgt = ob.waypoint.walk_heading(p.global_position, beam)
+			if not tgt.is_equal_approx(beam):
+				compass_steps += 1
+			boosting = use_boost and side <= 0.0 and so.globe.terrain.on_service_road(p.global_position)
 		elif so.globe.terrain.service_clear_m > 0.0 and not DevHooks.has("walk-journey-direct") and best > 24.0:
 			# Aim down the centre of the visible lane, as a player can. At 1.9 km
 			# keyboard quantisation alone can drift a whole block off the road.
@@ -286,6 +294,8 @@ static func walk_there(so: SliceOrbit, probe_chest: bool = true) -> Dictionary:
 	var whys: Array = slow_why.keys()
 	whys.sort_custom(func(a: String, b: String) -> bool: return float(slow_why[a]) > float(slow_why[b]))
 	print("%s   under half speed for %.0f s: %s" % [TAG, slow_t, ", ".join(whys.slice(0, 8).map(func(k: String) -> String: return "%s %.0fs" % [k, float(slow_why[k])]))])
+	if follow_compass:
+		_check(compass_steps > 0, "followed %d local compass turns instead of steering at the distant pad" % compass_steps)
 	_check(snags.size() <= 12, "the walk is smooth: %d snags (no progress for 3 s)" % snags.size())
 	_check(walked < start_m * 1.35, "the beam's way is a straight one: walked %.0f m for %.0f m" % [walked, start_m])
 	_check(Once.done("walk_half_2") and Once.done("walk_sea_2"), "WREN spoke on the walk: halfway and the sea (once each)")

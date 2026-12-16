@@ -537,7 +537,8 @@ func _track_nav(orb: SliceOrbit, here: Vector3, space: Rect2, has: bool, delta: 
 		var metres := OrbitUp.ground_dist(here, pin)
 		if metres > NEAR_M:
 			_nav.personal_angle = Badge.Navigator.angle(home_direction(here, pin, cam.global_basis))
-			_nav.personal = Badge.distance_text(metres)
+			var pet := personal_pet()
+			_nav.personal = (pet + "  " if pet != "" else "") + Badge.distance_text(metres)
 	_nav.scan(orb.crews.crew if orb.crews else null, here, cam.global_basis, delta)
 	_nav.show()
 	_nav.queue_redraw()
@@ -548,10 +549,21 @@ static func same_heading(a: float, b: float) -> bool:
 
 
 ## One player pin per planet. Store numbers so save files survive JSON round trips.
-static func set_personal(point: Vector3) -> void:
+static func personal_pet() -> String:
+	if personal_point() == Vector3.ZERO:
+		return ""
+	return str(GameState.flags.get("map_pet_" + str(Homeward.current_planet()), ""))
+
+
+static func set_personal(point: Vector3, pet := "") -> void:
 	if not point.is_finite():
 		return
 	var key := "map_pin_" + str(Homeward.current_planet())
+	var tag := "map_pet_" + str(Homeward.current_planet())
+	if pet.is_empty() or point == Vector3.ZERO:
+		GameState.flags.erase(tag)
+	else:
+		GameState.flags[tag] = pet
 	if point == Vector3.ZERO:
 		GameState.flags.erase(key)
 	else:

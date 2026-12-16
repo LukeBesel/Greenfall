@@ -346,7 +346,7 @@ class Navigator extends Control:
 				continue
 			var x := bearing_x(pin.angle)
 			var w := ceilf(font.get_string_size(pin.label, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x) + 20
-			if w > size.x and pin.kind == "goal":
+			if w > size.x and pin.kind in ["goal","pin"]:
 				pin.label = str(pin.label).split("  ")[-1]
 				w = ceilf(font.get_string_size(pin.label, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x) + 20
 			if w > size.x:
