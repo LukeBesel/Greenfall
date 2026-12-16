@@ -736,9 +736,11 @@ func test_ochre_places_an_early_crew_without_losing_the_survey_or_its_earned_job
 	var guide := GlimDirector.GuideVoice.new()
 	var cue := guide.task_cue(o.current(), {}, o)
 	assert_string_contains(cue.text, "Bench Cut")
+	assert_eq(o.flight_destination(o.current()), "Bench Cut")
 	assert_string_contains(cue.text, Currencies.cost_text({"parts": 200}))
 	GameState.flags.rocket_tier = 1
 	assert_eq(guide.task_cue(o.current(), {}, o), {}, "no suggestion to fly to a locked yard")
+	assert_eq(o.flight_destination(o.current()), "")
 	GameState.flags.rocket_tier = 3
 	yard.site = 3
 	HubPlan.state(3).merge({"seen": true, "base": 0})

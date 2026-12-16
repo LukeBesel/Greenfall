@@ -1318,9 +1318,27 @@ static func survey_progress(counts: Vector2i, target: float, expanded: bool) -> 
 	return [share / maxf(target, 0.0001), text]
 
 
+## Keep Juno's optional invitation and the rocket's default button together.
+## The survey itself still tracks cleaned land and points to nearby work.
+func ochre_survey_stop() -> int:
+	var sites := OrbitSites.of(world)
+	if not sites or not sites.purpose or sites.purpose.planet != "ochre" or not sites.rocket_unlocked():
+		return -1
+	var here := sites.purpose.site
+	if here < 0 or here != sites.rocket_site() or (here > 0 and not HubPlan.woken(here)):
+		return -1
+	var next := HubPlan.next_site("ochre")
+	if next <= 0 or HubPlan.at_limit("ochre") or not HubPlan.listed("ochre", next):
+		return -1
+	return next
+
+
 ## Follow a named flight or the card's "Back to" repair after a supply
 ## trip. A visited town remains open even at the ship's supply limit.
 func flight_destination(def: Dictionary) -> String:
+	if def.get("id") == "ochre_power":
+		var stop := ochre_survey_stop()
+		return HubPlan.hub_name("ochre", stop) if stop > 0 else ""
 	var sid := str(def.get("id", ""))
 	var repair: bool = sid.begins_with("hub_wake_") and def.get("key") == "hubs_woken"
 	var planet := PlanetSteps.planet()

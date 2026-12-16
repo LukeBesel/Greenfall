@@ -518,15 +518,10 @@ func task_cue(d: Dictionary, target: Dictionary, ob: Objectives) -> Dictionary:
 			return {}  # Wait until the building spot actually has a marker.
 		return town_cue(ob, d)
 	if id == "ochre_power":
+		var next := ob.ochre_survey_stop()
+		if next < 0:
+			return {}
 		var sites := OrbitSites.of(ob.world)
-		if not sites or not sites.purpose or sites.purpose.planet != "ochre" or not sites.rocket_unlocked():
-			return {}
-		var here := sites.purpose.site
-		if here < 0 or here != sites.rocket_site() or (here > 0 and not HubPlan.woken(here)):
-			return {}
-		var next := HubPlan.next_site("ochre")
-		if next <= 0 or HubPlan.at_limit("ochre") or not HubPlan.listed("ochre", next):
-			return {}
 		var reward := Currencies.cost_text(HubPlan.entry("ochre", next).get("gift", {}))
 		if reward.is_empty():
 			return {}

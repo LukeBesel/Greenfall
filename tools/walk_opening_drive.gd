@@ -12,12 +12,8 @@ extends RefCounted
 ## --walk-opening-drive=first also checks the one-time flight and both saves.
 ## Add --walk-opening-confirm-flight to use the focused buttons through Mk V
 ## and launch. The return trip still selects Other planets by pointer.
-## --walk-opening-drive=ochre revisits Ochre and sells a load at the scale.
-## --walk-opening-drive=depot clears the first three Ochre hexes.
-## --walk-opening-drive=spring flies from the repaired Wheel to Spring Terraces.
-## Use terraces to clean there and dome to build and wake from the cleaned save.
-## --walk-opening-drive=wheel confirms the suggested flight from that checkpoint.
-## --walk-opening-drive=bucket continues cleanup from a Fallen Wheel landing.
+## --walk-opening-drive=cut takes Juno's optional flight during the 10% survey.
+## Use pump to clean the local blocks after landing.
 ## --walk-opening-drive=return follows an earned return to the first optional yard.
 ## --walk-opening-drive=yard resumes at that pad and checks the crew and repairs.
 ## --walk-opening-drive=next flies to, staffs and wakes the next suggested yard.
@@ -240,7 +236,7 @@ static func run() -> void:
 		return
 	WalkOpening._check(Homeward.current_planet() in [0, 1] and not DevHooks.has("hop-skip"),
 		"continue the first flight without skipping")
-	if mode in ["ochre", "depot", "wheel", "bucket", "restart", "spring", "terraces", "dome"]:
+	if mode in ["ochre", "depot", "wheel", "bucket", "restart", "spring", "terraces", "dome", "cut", "pump"]:
 		await _ochre_load()
 		return
 	if mode == "hire":
@@ -1417,6 +1413,12 @@ static func _ochre_load() -> void:
 		"Ochre gives the returning player a goal")
 	var mode := DevHooks.get_s("walk-opening-drive", "")
 	match mode:
+		"pump":
+			await _clean_yard(4)
+			return
+		"cut":
+			await _ochre_flight(4)
+			return
 		"spring", "wheel":
 			await _ochre_flight(3 if mode == "spring" else 2)
 			return
@@ -1485,8 +1487,8 @@ static func _ochre_flight(order: int) -> void:
 	var target := ob.plan_site(order)
 	var sites := WalkOpening._so.sites
 	var town := sites.site_name(target)
-	WalkOpening._check(ob.flight_destination(ob.current()) == town and ob.progress()[1] == town,
-		"the flight card names " + town)
+	WalkOpening._check(ob.flight_destination(ob.current()) == town and (order == 4 or ob.progress()[1] == town),
+		"the flight suggestion names " + town + " at tier " + str(GameState.flags.get("rocket_tier", 1)))
 	if not WalkOpening._fails.is_empty():
 		return
 	await Towns._open_rocket(sites.rocket_site())
@@ -1496,15 +1498,16 @@ static func _ochre_flight(order: int) -> void:
 		return
 	await WalkOpening._key_tap(KEY_ENTER)
 	await Towns._landing(target)
-	await WalkOpening._wait(func() -> bool: return ob.current().get("id") == ("hub_wake_%d" % order), 10.0)
-	WalkOpening._check(ob.current().get("id") == ("hub_wake_%d" % order) and sites.purpose.site == target,
+	var expected := "visit_%d" % target if order == 4 else "hub_wake_%d" % order
+	await WalkOpening._wait(func() -> bool: return ob.current().get("id") == expected, 10.0)
+	WalkOpening._check(ob.current().get("id") == expected and sites.purpose.site == target,
 		"the landing gives a local repair goal at " + town)
 	var yard := FarYard.of(WalkOpening._w)
 	var landed := Towns._now()
 	await WalkOpening._wait(func() -> bool: return yard.depot(target) != null, 180.0)
 	WalkOpening._check(yard.depot(target) != null, "the arrival scale is ready after %.1f game seconds" % (Towns._now() - landed))
 	print("%s %s | %s | %s" % [TAG, town, WalkOpening._card(), WalkOpening._card(true)])
-	_save("wheel" if order == 2 else "spring")
+	_save({2: "wheel", 3: "spring", 4: "cut"}[order])
 	if WalkOpening._fails.is_empty() and DevHooks.has("walk-wheel-clean"):
 		await _clean_yard(order)
 
@@ -1521,7 +1524,7 @@ static func _clean_yard(order: int) -> void:
 		await Towns._clean_until(func() -> bool: return sites.purpose.cleaned_here(target) >= count, town)
 		await WalkOpening._secs(3.0)
 		print("%s %s clean | %s | %s" % [TAG, town, WalkOpening._card(), WalkOpening._card(true)])
-		_save("wheel_clean" if order == 2 else "spring_clean")
+		_save({2: "wheel_clean", 3: "spring_clean", 4: "cut_clean"}[order])
 
 
 ## --walk-opening-drive=restart from the six-block save. Pay both
