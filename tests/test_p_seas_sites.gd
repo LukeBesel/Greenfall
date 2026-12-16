@@ -251,3 +251,24 @@ func test_powering_rime_cabins_leaves_snowcat_glass_unlit() -> void:
 	assert_same(pane, KitMat.for_key("windscreen", "broken", false))
 	assert_eq(pane.get("emission_enabled"), false)
 	assert_eq(KitMat.for_key("glass", "restored", true).get("emission_enabled"), true)
+
+
+func test_rime_tank_shell_faces_out_and_fits_existing_skid_clearance() -> void:
+	for size: Vector2 in [Vector2(6, 1), Vector2(5, 0.9), Vector2(4, 0.9)]:
+		var shell := RimeHubSite._tank_shell(size.x, size.y)
+		var points: PackedVector3Array = shell[0]
+		var indices: PackedInt32Array = shell[4]
+		var center := Vector3.UP * (size.x * 0.5)
+		assert_gt(indices.size(), 0)
+		assert_true(points.has(Vector3.ZERO))
+		assert_true(points.has(center * 2.0))
+		for i in range(0, indices.size(), 3):
+			var a := points[indices[i]]
+			var b := points[indices[i + 1]]
+			var c := points[indices[i + 2]]
+			if (c - a).cross(b - a).dot(a - center) <= 0.0:
+				fail_test("Inside-out tank face near %s" % a)
+				return
+			if Vector2(a.x, a.z).length() > size.y + 0.0001 or a.y < 0.0 or a.y > size.x:
+				fail_test("Tank shell extends past the skid at %s" % a)
+				return

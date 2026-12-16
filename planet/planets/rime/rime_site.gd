@@ -511,11 +511,38 @@ func _cabin(a: KitMesh.Builder, grn: KitMesh.Builder, fut: KitMesh.Builder, c: V
 	_decks.append(Vector3(o.x, o.z, maxf(hx, hz)))
 
 
+## Roll the cylinder into both end caps. Profile coordinates are radius,
+## distance along the tank axis and edge wear. Only the weld gets heavy wear.
+static func _tank_shell(ln: float, r: float) -> Array:
+	var profile := PackedVector3Array()
+	for end: int in [-1, 1]:
+		for k in 6:
+			var angle := (k if end == -1 else 5 - k) * PI / 10.0
+			var radius := r * sin(angle)
+			var inset := r * 0.36 * (1.0 - cos(angle))
+			var x := ln * 0.5 + end * (ln * 0.5 - inset)
+			profile.append(Vector3(radius, x, 0.58 if radius > r * 0.99 else 0.0))
+	return KitMesh.lathe(profile, 24)
+
+
 ## A horizontal tank on a skid frame with hazard bands and a ladder.
 func _tank(a: KitMesh.Builder, c: Vector3, yaw: float, ln: float, r: float, paint: String) -> void:
 	var bs := Basis(Vector3.UP, yaw)
 	var o: Vector3 = c + Vector3(0, ground_y(c.x, c.z), 0)
-	TideProps.pipe(a, o, bs, Vector3(-ln * 0.5, r + 0.5, 0), Vector3(ln * 0.5, r + 0.5, 0), r, TideProps.m(self, paint), 20)
+	var axis := bs * Vector3.RIGHT
+	var start := o + bs * Vector3(-ln * 0.5, r + 0.5, 0)
+	a.add(TideProps.m(self, paint), _tank_shell(ln, r), KitMesh.look_y(start, axis))
+	var metal := TideProps.m(self, "steel_plain")
+	var seal := TideProps.m(self, "dark_rubber")
+	for side: float in [-1.0, 1.0]:
+		var outward := Vector3.RIGHT * side
+		var end := Vector3(side * ln * 0.5, r + 0.5, 0)
+		TideProps.pipe(a, o, bs, end - outward * 0.06, end + outward * 0.02, r * 0.39, seal, 16)
+		TideProps.pipe(a, o, bs, end + outward * 0.02, end + outward * 0.06, r * 0.35, metal, 16)
+		for k in 6:
+			var angle := k * TAU / 6.0
+			var bolt := end + Vector3(0, cos(angle), sin(angle)) * (r * 0.27)
+			TideProps.pipe(a, o, bs, bolt + outward * 0.055, bolt + outward * 0.095, 0.038, TideProps.m(self, "dark"), 6)
 	TideProps.pipe(a, o, bs, Vector3(-ln * 0.3, r + 0.5, 0), Vector3(-ln * 0.3 + 0.3, r + 0.5, 0), r + 0.03, TideProps.m(self, "hazard"), 20)
 	for x: float in [-ln * 0.32, ln * 0.32]:
 		TideProps.box(a, o, bs, Vector3(x, (r + 0.5) * 0.5, 0), Vector3(0.35, r + 0.5, r * 1.7), TideProps.m(self, "steel"))
@@ -761,9 +788,17 @@ func _site_camp() -> void:
 	for i: int in posts.size():
 		var p0: Vector3 = posts[i] + Vector3(0, 3.5, 0)
 		var p1: Vector3 = posts[(i + 1) % posts.size()] + Vector3(0, 3.5, 0)
+		# The bulbs and their line appear together when power comes back.
+		# Share each joint with its bulb so the line cannot drift away.
+		var previous := p0
+		var cable := TideProps.m(self, "dark_rubber")
 		for k: int in 10:
 			var t: float = (k + 0.5) / 10.0
-			TideProps.add_mesh(grn, TideProps.m(self, "bulb"), bulb, Transform3D(Basis(), p0.lerp(p1, t) - Vector3(0, sin(t * PI) * 0.7, 0)))
+			var joint := p0.lerp(p1, t) - Vector3.UP * (sin(t * PI) * 0.7)
+			grn.rod(cable, previous, joint, 0.025, 5)
+			TideProps.add_mesh(grn, TideProps.m(self, "bulb"), bulb, Transform3D(Basis(), joint - Vector3.UP * 0.065))
+			previous = joint
+		grn.rod(cable, previous, p1, 0.025, 5)
 	# Ruin: drifted junk heaps, a toppled drum stack, snow-buried sheet metal.
 	var heap: Array[Transform3D] = []
 	for k: int in 40:
