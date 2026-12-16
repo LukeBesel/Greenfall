@@ -112,6 +112,8 @@ static func _emit(st: SurfaceTool, quad: Array, col: Color) -> void:
 		st.set_color(col)
 		st.set_normal(quad[k][1])
 		st.set_uv(quad[k][2])
+		if quad[k].size() > 3:
+			st.set_uv2(quad[k][3])
 		st.add_vertex(quad[k][0])
 
 
@@ -258,9 +260,10 @@ func _ready() -> void:
 
 ## Rescue outriggers. Each station describes z, inner and outer x, height of
 ## the centre line and half thickness. The folded chines share the hull UVs.
-func _foil(st: SurfaceTool, side: float, stations: Array, paint: Color) -> void:
+func _foil(st: SurfaceTool, side: float, stations: Array, paint: Color, racing := false) -> void:
 	var windows := 1.0 if stations == DECK else 0.0
 	var prev: Array[Vector3] = []
+	var widths := [0.0, 0.18, 0.8, 1.0, 0.8, 0.18]
 	for row: Array in stations:
 		var points: Array[Vector3] = []
 		for uv: Vector2 in [Vector2(0, 0), Vector2(0.18, 1), Vector2(0.8, 0.8),
@@ -274,7 +277,8 @@ func _foil(st: SurfaceTool, side: float, stations: Array, paint: Color) -> void:
 					normal = (points[j] - prev[j]).cross(points[k] - points[j]).normalized() * side
 				var quad: Array = []
 				for p: Vector3 in [prev[j], prev[k], points[k], points[j]]:
-					quad.append([p, normal, Vector2(absf(p.x) + p.y * 0.35, p.z)])
+					var u: float = widths[j if quad.size() in [0, 3] else k]
+					quad.append([p, normal, Vector2(p.x + p.y * 0.35, p.z), Vector2(u, float(racing))])
 				_emit(st, quad, Color(paint.darkened(0.17 if j == 2 or j == 3 else 0.0), windows))
 		prev = points
 
@@ -299,13 +303,13 @@ func _build_hull() -> void:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var alloy := Color(0.57, 0.61, 0.65)
-	var ivory := Color(0.84, 0.84, 0.8)
+	var ivory := Color(0.73, 0.75, 0.77)
 	var rescue := Color(1.0, 0.63, 0.09)
 	var dark := _paint(GRAPHITE, 0.28, 0.72)
 	_foil(st, 1, DECK, GRAPHITE)
 	_foil(st, 1, [[-28, -1, 1, 0.4, 0], [-14, -7.5, 7.5, 0.94, 3.2],
 		[-6, -10.4, 10.4, 1.4, 3.9], [7, -14.5, 14.5, 1.3, 4.2],
-		[15, -13, 13, 0.8, 3.7], [18, -8, 8, 0.4, 1.5], [18, -8, 8, 0.4, 0]], ivory)
+		[15, -13, 13, 0.8, 3.7], [18, -8, 8, 0.4, 1.5], [18, -8, 8, 0.4, 0]], Color(0.98, 0.55, 0.085), true)
 	# Recessed docking keel and main drive housing.
 	_foil(st, 1, [[-19, -1, 1, -1, 0], [-13, -3, 3, -2.4, 3.3],
 		[-8, -4, 4, -2, 4], [8, -4, 4, -2, 4], [17, -4, 4, 0, 3.8],
@@ -323,7 +327,7 @@ func _build_hull() -> void:
 	for s: float in [-1.0, 1.0]:
 		# The rescue stripe divides around the bridge, then runs to each drive.
 		_foil(st, s, [[-27, 0.7, 1.6, 0.79, 0], [-20, 1.7, 4, 2.3, 0.55],
-			[-10, 3.4, 6, 4.2, 0.85], [2, 6, 9, 4.2, 0.84], [9, 9, 12, 3, 0]], rescue)
+			[-10, 3.4, 6, 4.2, 0.85], [2, 6, 9, 4.2, 0.84], [9, 9, 12, 3, 0]], GRAPHITE)
 		_foil(st, s, [[-12, 6, 7, 0, 0], [1, 7, 16, 0, 2.5],
 			[5, 9, 22, 0, 2.15], [14, 9, 23, 0, 1.8], [16, 10, 21, 0, 0]], alloy)
 		_foil(st, s, [[3, 17.6, 18, 0.54, 0], [6, 18.8, 21.7, 0.64, 1.36],
@@ -351,9 +355,9 @@ func _build_hull() -> void:
 			var span := 13.0 if sign_y > 0 else 8.5
 			_foil(fin, 1, [[1, 0, 1, 0, 0], [6, 0, span * 0.55, 0, 0.77],
 				[11, 0, span, 0, 0.65], [15, 0, span, 0, 0.53],
-				[18, span * 0.68, span, 0, 0.28], [18, span * 0.68, span, 0, 0]], ivory)
+				[18, span * 0.68, span, 0, 0.28], [18, span * 0.68, span, 0, 0]], rescue, true)
 			_foil(fin, 1, [[5, 1, 2, 0, 0], [11, 4, 6, 0, 0.78],
-				[16, span * 0.65, span * 0.86, 0, 0.64], [17, span * 0.7, span * 0.85, 0, 0]], rescue)
+				[16, span * 0.65, span * 0.86, 0, 0.64], [17, span * 0.7, span * 0.85, 0, 0]], GRAPHITE)
 			var root := Vector3(15.6 * s, sign_y * 0.9, 0)
 			_add(fin.commit(), _hull_mat, root, Vector3(0, 0, sign_y * (PI * 0.5 - s * 0.28)))
 		# Armoured conduit with transverse cooling vanes.

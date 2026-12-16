@@ -158,13 +158,36 @@ void fragment() {
 	float scuff = smoothstep(0.45, 0.86, grain) * seam;
 	col = mix(col, vec3(0.36, 0.38, 0.4), scuff * detail);
 	col *= 1.0 - detail * (0.52 * bolt + 0.13 * grain);
-	float stripe = smoothstep(0.28, 0.3, local.x) * (1.0 - smoothstep(0.35, 0.37, local.x));
+	// Swept paired stripes on the orange bodywork. UV2 follows each
+	// changing section so the pinstripes converge towards the bow.
+	float enamel = UV2.y;
+	float across = abs(UV2.x - 0.5);
+	float bevel = clamp(fwidth(across), 0.001, 0.05);
+	float stripe = 1.0 - smoothstep(0.055 - bevel, 0.055 + bevel, abs(across - 0.265));
+	float pin = 1.0 - smoothstep(0.007 - bevel, 0.007 + bevel, abs(across - 0.341));
+	float rim_trim = smoothstep(0.402 - bevel, 0.402 + bevel, across);
+	float carbon = max(stripe, rim_trim) * enamel;
+	// Staggered hexagonal recesses in the black air intakes. Fade
+	// to brushed graphite at distances where the holes would alias.
+	vec2 grid = UV * 5.0;
+	vec2 step_size = vec2(1.0, 1.73205);
+	vec2 a = abs(mod(grid, step_size) - step_size * 0.5);
+	vec2 b = abs(mod(grid + step_size * 0.5, step_size) - step_size * 0.5);
+	vec2 hex = dot(a, a) < dot(b, b) ? a : b;
+	float dist = max(hex.x, dot(hex, vec2(0.5, 0.866025)));
+	float perforation = smoothstep(0.34, 0.47, dist) * (1.0 - smoothstep(0.18, 0.9, length(fwidth(grid))));
+	col = mix(col, vec3(0.028, 0.037, 0.049) * (0.8 + perforation * 1.8) * tone, carbon);
+	float lacquer = max(orange, enamel) * (1.0 - carbon);
+	float fresnel = pow(1.0 - clamp(dot(VIEW, NORMAL), 0.0, 1.0), 4.0);
 	ALBEDO = col;
-	ROUGHNESS = mix(roughness + 0.14 * hash2(cell + 3.0) + 0.1 * belly, 0.1, win);
-	METALLIC = metallic;
+	ROUGHNESS = mix(roughness + 0.12 * hash2(cell + 3.0) + 0.1 * belly, 0.1, win) - 0.1 * lacquer;
+	METALLIC = metallic + 0.24 * carbon;
 	SPECULAR = 0.45;
+	CLEARCOAT = 0.72 * lacquer;
+	CLEARCOAT_ROUGHNESS = 0.18;
 	EMISSION = wcol * win * lit * window_energy * (0.7 + 0.5 * wid) * (1.0 - far * 0.35);
-	EMISSION += vec3(1.0, 0.18, 0.006) * orange * power * (0.19 + 0.38 * stripe * detail);
+	EMISSION += vec3(1.0, 0.19, 0.008) * power * (0.105 * lacquer + 0.94 * pin * enamel);
+	EMISSION += vec3(0.28, 0.41, 0.56) * fresnel * 0.27;
 	if (bridge_glass) {
 		// A horizon reflected in smoked glass, fixed in world space as
 		// the camera passes. Keep the sun specular from the real light.

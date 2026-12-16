@@ -149,3 +149,25 @@ func test_no_floating_3d_text() -> void:
 		add_child_autofree(pad)
 		var labels: Array = pad.find_children("*", "Label3D", true, false).filter(func(n: Node) -> bool: return (n as Node3D).is_visible_in_tree())
 		assert_eq(labels.size(), 0, "no captions on the pad (hologram=%s)" % holo)
+
+
+func test_carrier_finish_and_engine_failure() -> void:
+	var ark := CradleShip.new()
+	add_child_autofree(ark)
+	var hull := ark.get_node("Hull") as MeshInstance3D
+	var arrays := hull.mesh.surface_get_arrays(0)
+	var livery: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV2]
+	assert_eq(livery.size(), (arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).size())
+	var has_enamel := false
+	var has_metal := false
+	for uv: Vector2 in livery:
+		has_enamel = has_enamel or uv.y > 0.99
+		has_metal = has_metal or uv.y < 0.01
+	assert_true(has_enamel and has_metal, "painted and unpainted sections are distinct")
+	ark.thrust = 1.0
+	ark._process(0.02)
+	assert_gt(ark._plume.albedo_color.a, 0.5)
+	ark.thrust = 0.0
+	ark._process(0.02)
+	assert_almost_eq(ark._plume.albedo_color.a, 0.0, 0.0001, "the strike cuts the drive trails")
+	assert_almost_eq(ark._engine_light.light_energy, 0.0, 0.0001)
