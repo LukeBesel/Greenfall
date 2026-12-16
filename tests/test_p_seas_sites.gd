@@ -272,3 +272,19 @@ func test_rime_tank_shell_faces_out_and_fits_existing_skid_clearance() -> void:
 			if Vector2(a.x, a.z).length() > size.y + 0.0001 or a.y < 0.0 or a.y > size.x:
 				fail_test("Tank shell extends past the skid at %s" % a)
 				return
+
+
+func test_springs_steam_moves_with_the_site_and_shares_its_billboard() -> void:
+	var root := Node3D.new()
+	add_child_autofree(root)
+	var site := RimeHubSite.place("hub_springs", root, 0, 0.0)
+	assert_eq(site._pools_mi.size(), 3)
+	assert_gte(site._steam.size(), site._pools_mi.size())
+	for plume in site._steam:
+		assert_false(plume.emitting)
+		assert_true(plume.local_coords)
+		assert_eq(plume.cast_shadow, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
+		assert_same(plume.mesh, site._steam[0].mesh)
+	site.set_state(1, 1.0)
+	for plume in site._steam:
+		assert_true(plume.emitting)

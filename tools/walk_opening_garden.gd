@@ -264,7 +264,7 @@ static func _clean_until(done: Callable, label: String, deliver_local: bool = fa
 	var last_delivery := start
 	var longest := 0.0
 	var last_count := -1
-	var compare := local == 0 and (DevHooks.has("walk-opening-garden-tools") or DevHooks.has("walk-opening-assist"))
+	var compare := local > 0 or (DevHooks.has("walk-opening-garden-tools") or DevHooks.has("walk-opening-assist"))
 	var last_target := -1
 	var bites := int(GameState.stats.get("junk_scooped", 0))
 	var next_log := start + 60.0
@@ -302,6 +302,9 @@ static func _clean_until(done: Callable, label: String, deliver_local: bool = fa
 			print("%s %s %.1f s in | target %d, %d local clears, %.1f s since last, %d Parts, %d home sales, %d bales pressed" % [
 				TAG, label, _now() - start, h, count, _now() - last_progress, WalkOpening._wallet("parts"), _home_sales - sales,
 				int(GameState.stats.get("cubes_made", 0)) - bales])
+			if local > 0 and h >= 0:
+				print("%s block %d has %.1f of %.1f junk left, %d scoops since cleanup began" % [
+					TAG, h, f.hex_left[h], f.hex_total[h], int(GameState.stats.get("junk_scooped", 0)) - bites])
 			next_log += 60.0
 		if _now() - maxf(last_progress, last_delivery) > 300.0:
 			break

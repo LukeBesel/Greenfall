@@ -282,6 +282,7 @@ static func _string(s: RimeHubSite, a: KitMesh.Builder, g: KitMesh.Builder, p0: 
 			a.rod(M("dark"), prev, q, 0.012, 4)
 		prev = q
 		if k > 0 and k < n:
+			g.rod(M("dark_rubber"), q, q - Vector3.UP * 0.09, 0.036, 5)
 			TideProps.add_mesh(g, M("bulb"), bulb, Transform3D(Basis(), q - Vector3(0, 0.12, 0)))
 
 
@@ -515,9 +516,9 @@ static func _springs(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: 
 			var ang: float = TAU * k / n + s._rng.randf_range(-0.08, 0.08)
 			var q: Vector3 = c + Basis(Vector3.UP, mi.rotation.y) * Vector3(cos(ang) * rr * 1.02, 0, sin(ang) * rr * 0.9)
 			var sc: float = s._rng.randf_range(0.28, 0.5)
-			TideProps.add_mesh(a, M(["#b9b2a2", "#8f7a66", "#a7a49c"][k % 3]), s._lumpy(k % 5, 0.4, 1.8), TidewellEnv._lxf(q + Vector3(0, -0.06, 0), Vector3(0, s._rng.randf() * 360.0, 0), Vector3(sc * 1.3, sc * 0.5, sc)))
+			TideProps.add_mesh(a, M("ore" if k % 4 == 1 else "concrete"), s._lumpy(k % 5, 0.4, 1.8), TidewellEnv._lxf(q + Vector3(0, 0.04, 0), Vector3(0, s._rng.randf() * 360.0, 0), Vector3(sc * 1.3, sc * 0.72, sc)))
 			if k % 3 == 0:
-				TideProps.add_mesh(r, M("snow"), s._lumpy(k % 4, 0.3, 1.5), TidewellEnv._lxf(q + Vector3(0, -0.02, 0), Vector3(0, s._rng.randf() * 360.0, 0), Vector3(0.7, 0.22, 0.5)))
+				TideProps.add_mesh(r, M("snow"), s._lumpy(k % 4, 0.3, 1.5), TidewellEnv._lxf(q + Vector3(0, 0.09, 0), Vector3(0, s._rng.randf() * 360.0, 0), Vector3(0.7, 0.22, 0.5)))
 		s._steam_at(c + Vector3(0, 0.4, 0), rr * 0.6)
 		foot(s, c, rr + 0.6)
 	# The bathhouse: long, timber, red roof, lit windows, a porch to the boardwalk.

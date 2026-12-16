@@ -380,8 +380,10 @@ func _steam_at(p: Vector3, r: float) -> void:
 	var st := CPUParticles3D.new()
 	st.amount = 10
 	st.lifetime = 5.0
-	st.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
-	st.emission_sphere_radius = r
+	st.local_coords = true
+	st.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	st.emission_box_extents = Vector3(r * 0.7, 0.05, r * 0.7)
+	st.preprocess = 2.0
 	st.direction = Vector3.UP
 	st.spread = 12.0
 	st.gravity = Vector3(0, 0.25, 0)
@@ -389,10 +391,30 @@ func _steam_at(p: Vector3, r: float) -> void:
 	st.initial_velocity_max = 0.7
 	st.scale_amount_min = 2.0
 	st.scale_amount_max = 4.0
+	st.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	if _steam.is_empty():
+		_setup_steam_resources(st)
+	else:
+		st.mesh = _steam[0].mesh
+		st.color_ramp = _steam[0].color_ramp
+		st.scale_amount_curve = _steam[0].scale_amount_curve
+	st.position = p
+	st.emitting = false
+	_groups["always"].add_child(st)
+	_steam.append(st)
+
+
+func _setup_steam_resources(st: CPUParticles3D) -> void:
 	var q := QuadMesh.new()
 	q.size = Vector2.ONE
 	var m := StandardMaterial3D.new()
 	m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.vertex_color_use_as_albedo = true
+	var fade := Gradient.new()
+	fade.offsets = PackedFloat32Array([0.0, 0.18, 1.0])
+	fade.colors = PackedColorArray([Color(1, 1, 1, 0), Color.WHITE, Color(1, 1, 1, 0)])
+	st.color_ramp = fade
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	var g := Gradient.new()
 	g.set_color(0, Color(1, 1, 1, 0.5))
@@ -410,10 +432,6 @@ func _steam_at(p: Vector3, r: float) -> void:
 	cr.add_point(Vector2(0, 0.4))
 	cr.add_point(Vector2(1, 1.0))
 	st.scale_amount_curve = cr
-	st.position = p
-	st.emitting = false
-	_groups["always"].add_child(st)
-	_steam.append(st)
 
 
 # --- Pieces ----------------------------------------------------------------------------------------

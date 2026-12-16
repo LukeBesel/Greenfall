@@ -17,7 +17,7 @@ uniform float frozen_rough = 0.12;
 uniform float frozen_spec = 0.6;
 
 varying vec3 lpos;
-varying vec3 wpos;
+varying vec2 metres;
 
 float h21(vec2 p) {
 	p = fract(p * vec2(123.34, 456.21));
@@ -34,27 +34,39 @@ float vnoise(vec2 p) {
 
 void vertex() {
 	lpos = VERTEX;
-	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	// The globe rotates under Lumi. Keep mineral veins and wave centres
+	// fixed to each pool, with the same physical scale at every latitude.
+	metres = VERTEX.xz * vec2(length(MODEL_MATRIX[0].xyz), length(MODEL_MATRIX[2].xyz));
 }
 
 void fragment() {
 	// The disc is a unit cylinder: radius 0.5 in local xz.
 	float r = length(lpos.xz) * 2.0;
-	float edge = r + (vnoise(wpos.xz * 0.6) - 0.5) * 0.25;
-	float water = 1.0 - smoothstep(0.76, 0.84, edge);
-	vec3 rim = mix(sinter, sinter_rust, smoothstep(0.8, 0.95, edge) * (0.5 + 0.5 * vnoise(wpos.xz * 2.0)));
-	// The outer lip melts into the snow so the pool has no hard painted ring.
-	rim = mix(rim, vec3(0.86, 0.9, 0.95), smoothstep(0.9, 1.0, edge));
-	vec3 wcol = mix(shallow, deep, smoothstep(0.65, 0.0, edge));
+	float fault = vnoise(metres * 0.82);
+	float grit = vnoise(metres * 4.7);
+	float edge = r + ((fault - 0.5) * 0.32 + (grit - 0.5) * 0.09) * (1.0 - smoothstep(0.82, 1.0, r));
+	float water = 1.0 - smoothstep(0.70, 0.78, edge);
 	float t = clamp(thaw, 0.0, 1.0);
-	vec3 col = mix(rim, wcol, water * t);
-	vec3 frozen = mix(ice, vec3(0.93, 0.96, 1.0), smoothstep(frost_from, 0.95, edge) * 0.85 + vnoise(wpos.xz * 1.5) * 0.2);
-	col = mix(frozen, col, t);
-	float rp = sin(length(wpos.xz - NODE_POSITION_WORLD.xz) * 4.0 - TIME * 1.2) * 0.5 + 0.5;
-	vec3 nm = vec3(0.5 + (vnoise(wpos.xz * 1.7 + TIME * 0.3) - 0.5) * 0.25 * water * t, 0.5 + (rp - 0.5) * 0.12 * water * t, 1.0);
+	vec3 frozen = mix(ice, vec3(0.93, 0.96, 1.0), smoothstep(frost_from, 0.95, edge) * 0.85 + grit * 0.15);
+	vec3 col = frozen;
+	vec2 slope = vec2(0.0);
+	if (t > 0.0) {
+		// Bands of dissolved minerals dry to a pale crust near the snow.
+		float strata = smoothstep(0.2, 0.9, sin(edge * 91.0 + 3.0 * grit));
+		vec3 rim = mix(sinter, sinter_rust, 0.28 + 0.42 * strata + 0.24 * grit);
+		rim = mix(rim, vec3(0.77, 0.84, 0.89), smoothstep(0.84, 1.0, edge));
+		vec3 wcol = mix(deep * 0.34, shallow * 0.74, smoothstep(0.14, 0.74, edge));
+		wcol *= 0.78 + 0.22 * fault + 0.08 * grit;
+		col = mix(frozen, mix(rim, wcol, water), t);
+		vec2 vent = metres - vec2(0.55, -0.38);
+		float wave = sin(length(vent) * 9.0 - TIME * 2.1 + 1.4 * fault);
+		vec2 drift = vec2(vnoise(metres * 2.3 + TIME * vec2(0.31, 0.12)),
+			vnoise(metres * 3.4 - TIME * vec2(0.14, 0.27))) - 0.5;
+		slope = (drift * 0.16 + vent * wave * 0.042 / max(length(vent), 0.08)) * water * t;
+	}
 	ALBEDO = col;
-	NORMAL_MAP = nm;
-	ROUGHNESS = mix(mix(0.5, frozen_rough, 1.0 - smoothstep(0.5, 0.9, edge)), mix(0.75, 0.04, water), t);
-	SPECULAR = mix(frozen_spec, 0.6, t);
-	EMISSION = wcol * 0.06 * water * t;
+	NORMAL_MAP = vec3(0.5 + slope, 1.0);
+	ROUGHNESS = mix(mix(0.5, frozen_rough, 1.0 - smoothstep(0.5, 0.9, edge)), mix(0.8, 0.13, water), t);
+	SPECULAR = mix(frozen_spec, 0.55, t);
+	EMISSION = col * 0.035 * water * t;
 }
