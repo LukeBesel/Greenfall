@@ -371,6 +371,24 @@ const RETURN_INVITE_MS := 25000
 var return_invite_until_ms := 0
 
 
+## WREN's departure line is temporary. Keep the first reachable onward
+## flight on the card until touchdown, even after Continue. Verdance has
+## its own drive purchase and boarding lessons.
+static func _onward_flight() -> Dictionary:
+	var here := Homeward.current_planet()
+	var dest := here + 1
+	if here < 1 or dest >= Homeward.planets().size() or Homeward.done() or Homeward.ends_here():
+		return {}
+	if Homeward.world_of(dest) >= 0 or Homeward.beat_done(StoryArc.exit_beat(dest)):
+		return {}
+	if not Homeward.leave_ready(here) or not Homeward.unlocked(dest):
+		return {}
+	var destination_name := Homeward.planet_name(dest)
+	return {"id": "onward_flight", "_onward": dest, "type": "ending", "_ending": true, "_home_route": true,
+		"text": TranslationServer.translate("Fly to %s") % destination_name,
+		"desc": "%s  ›  %s  ›  %s" % [TranslationServer.translate("Rocket"), TranslationServer.translate("Other planets"), destination_name]}
+
+
 ## After the first round trip the goals left on Verdance include optional
 ## challenges. The final restoration must not wait for a shard or a pet.
 ## An unfinished survey keeps its turn and the last seed always takes precedence.
@@ -382,7 +400,9 @@ func _refresh_route() -> void:
 	var pending: Dictionary = goals().chain[gi] if back and gi >= 0 else {}
 	var survey := str(pending.get("id", "")).begins_with("verdance_return_")
 	var local_done: bool = settled and (gi < 0 or (back and not survey))
-	var route := home_route(Homeward.drive() >= 6 and Homeward.at_home_site(world), local_done)
+	var route := _onward_flight() if settled else {}
+	if route.is_empty():
+		route = home_route(Homeward.drive() >= 6 and Homeward.at_home_site(world), local_done)
 	var visit := -1
 	if back and pending.get("key") != "drive_tier" and StoryArc.can_revisit_verdance() \
 			and (route.is_empty() or route.get("type") == "planet_pct"):

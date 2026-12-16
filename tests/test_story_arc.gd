@@ -1729,3 +1729,30 @@ func test_halfway_records_have_one_personal_reply_even_after_reentry() -> void:
 		assert_eq(wr._queue.size(), 1)
 		assert_eq(wr._queue[0].text, StoryArc._lines(k, "half")[0])
 		assert_false(director._opening_letter)
+
+
+func test_onward_flight_names_unvisited_planet_after_the_local_story() -> void:
+	Homeward.state()["drive"] = 5
+	Homeward.state()["pct"]["verdance"] = 0.15
+	assert_true(Objectives._onward_flight().is_empty(), "keep the first boarding lesson")
+	Homeward.make_planet_world(1)
+	CradleMode.profile["current"] = 1
+	Homeward.hud_override = 0.149
+	assert_true(Objectives._onward_flight().is_empty())
+	Homeward.hud_override = 0.15
+	var o: Objectives = autofree(Objectives.new())
+	o.revealed = true
+	o.chain = [{"id": "ochre_exit", "type": "planet_pct", "target": 0.15}]
+	o._refresh_route()
+	assert_true(o._home_route.is_empty(), "finish the cleanup step first")
+	o.step = 1
+	o._refresh_route()
+	assert_eq(o.current().get("text"), "Fly to Tidewell")
+	assert_string_contains(str(o.current().get("desc")), "Other planets")
+	assert_ne(o.step_target(o.current()).get("to"), "hex")
+	Homeward.make_planet_world(2)
+	assert_true(Objectives._onward_flight().is_empty(), "return visits keep their own objectives")
+	CradleMode.profile["current"] = 2
+	assert_true(Objectives._onward_flight().is_empty(), "Rime needs the next drive")
+	Homeward.state()["drive"] = 6
+	assert_eq(Objectives._onward_flight().get("text"), "Fly to Rime")

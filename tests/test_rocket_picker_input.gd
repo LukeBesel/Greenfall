@@ -154,6 +154,7 @@ func test_return_to_gantry_follows_the_unfinished_repair_after_a_supply_hop(joy:
 	var stops := _climb_stops()
 	GameState.orbit.rocket_owned = true
 	HubPlan.state(7).seen = true
+	stops.sm.sites[7] = {"transform": Transform3D(Basis.IDENTITY, Vector3(2000, 0, 0))}
 	stops.so = autofree(SliceOrbit.new())
 	stops.so.sites = stops
 	stops.purpose = autofree(HubPurpose.new())

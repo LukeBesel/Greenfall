@@ -129,3 +129,27 @@ func test_telescope_sighting_keeps_the_only_flight_until_the_next_chart() -> voi
 	autofree(loaded)
 	assert_eq(loaded._rocket_destination(1), 1, "a previously visited world is still a real choice")
 
+
+
+class DepartureWorld extends Node:
+	var objectives: Objectives
+
+
+func test_onward_card_selects_the_unlocked_world_until_the_player_chooses() -> void:
+	Homeward.make_planet_world(1)
+	CradleMode.profile.current = 1
+	Homeward.state().drive = 5
+	var w := DepartureWorld.new()
+	add_child_autofree(w)
+	w.objectives = autofree(Objectives.new())
+	w.objectives.revealed = true
+	w.objectives._home_route = Objectives._onward_flight()
+	var m := SystemMap.new()
+	add_child_autofree(m)
+	m.world = w
+	assert_eq(m._rocket_destination(1), 2, "match Fly to Tidewell")
+	m._rocket_choice = 0
+	assert_eq(m._rocket_destination(1), 0, "a manual choice wins")
+	m._rocket_choice = -1
+	Homeward.state().pct.ochre = 0.10
+	assert_ne(m._rocket_destination(1), 2, "stale card cannot bypass the chart")

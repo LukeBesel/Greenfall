@@ -18,6 +18,8 @@ extends RefCounted
 ## Use mirrors for the next suggested flight after the Wind Pump, then panels to clean.
 ## For each later yard use --walk-opening-drive=ochre-fly, ochre-clean,
 ## ochre-wake or ochre-crew with --walk-yard-order=5 (order in the plan).
+## Then use ochre-exit on the first playthrough to earn the departure threshold.
+## Use ochre-tidewell on its saved checkpoint for the first trip to Tidewell.
 ## --walk-opening-drive=return follows an earned return to the first optional yard.
 ## --walk-opening-drive=yard resumes at that pad and checks the crew and repairs.
 ## --walk-opening-drive=next flies to, staffs and wakes the next suggested yard.
@@ -1158,7 +1160,7 @@ static func _fly(destination: int, verify: bool, boarding: Dictionary) -> void:
 	WalkOpening._check(other != null and not other.disabled, "Other planets is available at the rocket")
 	if not WalkOpening._fails.is_empty():
 		return
-	var confirm := destination == 1 and DevHooks.has("walk-opening-confirm-flight")
+	var confirm := destination in [1, 2] and DevHooks.has("walk-opening-confirm-flight")
 	if confirm:
 		WalkOpening._check(other.has_focus(), "the first confirmation opens Other planets")
 		if not WalkOpening._fails.is_empty():
@@ -1173,7 +1175,7 @@ static func _fly(destination: int, verify: bool, boarding: Dictionary) -> void:
 		return
 	if confirm:
 		WalkOpening._check(panel.selected == destination and panel._zoom_planet < 0,
-			"the map opens on Ochre and waits for a separate zoom")
+			"the map opens on %s and waits for a separate zoom" % Homeward.planet_name(destination))
 		if not WalkOpening._fails.is_empty():
 			return
 		await WalkOpening._tap("ui_accept")
@@ -1277,7 +1279,7 @@ static func _fly(destination: int, verify: bool, boarding: Dictionary) -> void:
 			_check_kit(departure, landed)
 		boarding.merge(_assembly_snapshot(departure))
 		_check_return_crew(at_pad, boarding, "boarding")
-	else:
+	elif destination == 0:
 		var touchdown := _assembly_snapshot(saved)
 		_check_return_crew(boarding, touchdown, "touchdown")
 		# The line can run again before the landing veil clears.
@@ -1416,6 +1418,39 @@ static func _ochre_load() -> void:
 	WalkOpening._check(Homeward.current_planet() == 1 and WalkOpening._card() != "",
 		"Ochre gives the returning player a goal")
 	var mode := DevHooks.get_s("walk-opening-drive", "")
+	if mode == "ochre-tidewell":
+		WalkOpening._check(Homeward.leave_ready(1) and Homeward.unlocked(2), "Tidewell remains open after Continue")
+		if not WalkOpening._fails.is_empty():
+			return
+		await _fly(2, false, {})
+		_started = Towns._now()  # Tidewell has its own play clock.
+		if not WalkOpening._fails.is_empty():
+			return
+		await WalkOpening._wait(func() -> bool: return WalkOpening._ob.revealed and WalkOpening._card() != "", 45.0)
+		WalkOpening._check(WalkOpening._ob.current().get("id") == "tw_pad" and WalkOpening._card() != "",
+			"Tidewell introduces the landing pad cleanup")
+		print("%s Tidewell arrival | %s | %s" % [TAG, WalkOpening._card(), WalkOpening._card(true)])
+		_save("tidewell_arrival")
+		return
+	if mode == "ochre-exit":
+		# Keep cleaning alongside the crews. Check the map and the flight
+		# director independently before saving for the next planet.
+		var sm := WalkOpening._so.sites.sm
+		var needed := Homeward.leave_pct(1)
+		WalkOpening._check(needed > 0 and sm.planet_id == "ochre", "Ochre has a departure threshold")
+		if sm.planet_fraction() < needed:
+			WalkOpening._check(not Homeward.unlocked(2), "Tidewell stays locked before the first departure")
+			await Towns._clean_until(func() -> bool: return sm.planet_fraction() >= needed, "Ochre departure")
+		await WalkOpening._wait(func() -> bool: return WalkOpening._card() != "" and WalkOpening._ob.current().get("id") != "ochre_exit", 30.0)
+		WalkOpening._check(Homeward.leave_ready(1) and Homeward.unlocked(2), "the live survey opens Tidewell")
+		WalkOpening._check(WalkOpening._card() != "" and WalkOpening._ob.current().get("id") != "ochre_exit", "the card advances past cleanup")
+		var task := WalkOpening._ob.current()
+		WalkOpening._check(WalkOpening._card().contains(Homeward.planet_name(2)), "the objective names Tidewell")
+		var target := WalkOpening._ob.step_target(task)
+		WalkOpening._check(target.get("to") == "place" and target.get("pos") is Vector3, "the next stop is marked in the world")
+		print("%s Ochre departure | %s | %s" % [TAG, WalkOpening._card(), WalkOpening._card(true)])
+		_save("ochre_exit")
+		return
 	if mode.begins_with("ochre-"):
 		var order := int(DevHooks.get_f("walk-yard-order", -1))
 		WalkOpening._check(order >= 2 and WalkOpening._ob.plan_site(order) > 0, "a valid Ochre destination was requested")

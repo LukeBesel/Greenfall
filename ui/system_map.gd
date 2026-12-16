@@ -163,6 +163,13 @@ func open_map(from_planet: bool = false, p_travel: bool = false) -> void:
 func _rocket_destination(here: int) -> int:
 	if _rocket_choice >= 0 and Homeward.discovered(_rocket_choice):
 		return _rocket_choice
+	# The first onward flight is named on the active goal. Never override
+	# an explicit selection or pick a planet just because it was spotted.
+	var ob := world.get("objectives") as Objectives if world else null
+	if ob:
+		var port := int(ob.current().get("_onward", -1))
+		if port == here + 1 and launch_blocker(world, port).is_empty():
+			return port
 	# Follow the tool named on Verdance's objective card. The Mk VI
 	# purchase lives on its destination even before we can launch.
 	if here == 0 and StoryArc.can_revisit_verdance():

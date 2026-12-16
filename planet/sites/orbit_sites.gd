@@ -304,6 +304,8 @@ func _open_picker(local_choice: bool) -> void:
 
 
 func _prefer_planets(card: Dictionary) -> bool:
+	if card.has("_onward"):
+		return SystemMap.launch_blocker(so.w, int(card["_onward"])).is_empty()
 	if card.has("_tool_trip"):
 		return true
 	# A crew may reach 15% while the player still needs another yard's
