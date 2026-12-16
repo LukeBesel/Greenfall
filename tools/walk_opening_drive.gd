@@ -238,6 +238,22 @@ static func run() -> void:
 	_started = Towns._now()
 	_wall_ms = Time.get_ticks_msec()
 	var mode := DevHooks.get_s("walk-opening-drive", "")
+	if mode == "tidewell-crew":
+		await WalkOpening._wait(func() -> bool: return WalkOpening._input_on() and WalkOpening._ob.revealed, 45.0)
+		var order := int(DevHooks.get_f("walk-yard-order", 3))
+		WalkOpening._check(Homeward.current_planet() == 2 and WalkOpening._ob.current().get("id") == "tw_crew10", "Continue restores the Tidewell hiring goal")
+		if WalkOpening._fails.is_empty():
+			await Towns.staff_woken_yard(order)
+		var fleet := WalkOpening._w.get("fleet") as SphereFleet
+		while WalkOpening._fails.is_empty() and fleet.robot_total() < 10:
+			var before := fleet.robot_total()
+			await Towns._hire(fleet, "scoopie", "clean")
+			WalkOpening._check(fleet.robot_total() == before + 1, "one release adds one robot to Tidewell")
+		if WalkOpening._fails.is_empty():
+			await WalkOpening._secs(5.0)
+			WalkOpening._check(WalkOpening._ob.current().get("id") == "hub_fly_4", "ten robots lead to the fourth flight")
+			_save("tidewell_crew10")
+		return
 	if mode == "tidewell-base":
 		await _tidewell_base()
 		return

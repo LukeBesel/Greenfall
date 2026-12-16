@@ -262,3 +262,40 @@ func test_away_clears_do_not_skip_the_first_local_bay_requirement_or_hide_a_far_
 	yard.orbit.sites.purpose.site = 1
 	GameState.orbit.bot_bays = {"1": true}
 	assert_eq(obj.step_price(), {"cubes": 1100.0, "parts": 80.0}, "an installed far Bay can hire the robot directly")
+
+
+func test_ten_robot_goal_follows_the_local_plot_order_and_release() -> void:
+	PlanetCfg.current = "tidewell"
+	var obj := _card("tidewell")
+	var yard: Landing = autofree(Landing.new())
+	yard.fleet = autofree(SphereFleet.new())
+	yard.fleet.crew = autofree(SphereCrew.new())
+	yard.orbit = autofree(SliceOrbit.new())
+	yard.orbit.sites = autofree(OrbitSites.new())
+	yard.orbit.sites.purpose = autofree(HubPurpose.new())
+	yard.orbit.sites.purpose.site = 2
+	obj.world = yard
+	for j in obj.chain.size():
+		if obj.chain[j].id == "tw_crew10":
+			obj.step = j
+	GameState.flags.bay_orders_tidewell = {"0": {"type": "dredger", "left": 0.0}}
+	yard.orbit.sites.purpose.site = -1
+	assert_eq(obj.step_target(obj.current()).to, "")
+	assert_eq(obj.step_price(), {})
+	yard.orbit.sites.purpose.site = 2
+	assert_eq(obj.current().get("_bay_plot"), 2)
+	assert_eq(obj.step_price(), FarYard.cost("tidewell", "bot_bay"))
+	assert_eq(obj.step_target(obj.current()).to, "place")
+	GameState.currencies.parts = BigNum.from_float(19)
+	assert_eq(obj.step_target(obj.current()).to, "hex")
+	assert_true("Parts" in obj.current().desc)
+	GameState.currencies.parts = BigNum.from_float(37)
+	GameState.orbit.bot_bays = {"2": true}
+	assert_false(obj.current().has("_bay_plot"))
+	GameState.flags.bay_orders_tidewell["2"] = {"type": "scoopie", "left": 20.0}
+	assert_true(obj.current().has("_assembly"))
+	assert_eq(obj.step_price(), {})
+	GameState.flags.bay_orders_tidewell["2"].left = 0.0
+	assert_eq(obj.current()._bay_site, "2")
+	assert_eq(obj.bench_row(), ["bots", "build_scoopie"])
+	assert_eq(obj.current().id, "tw_crew10")

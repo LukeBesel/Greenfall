@@ -632,9 +632,29 @@ func current() -> Dictionary:
 			return _far_card(visit, local)
 	if step < chain.size():
 		if chain[step].get("type") == "robot" and world and world.get("fleet") is SphereFleet:
-			var order: Dictionary = (world.fleet as SphereFleet).bay_orders().get(BotBay.HOME, {})
+			var sites := OrbitSites.of(world)
+			var here := sites.purpose.site if sites and sites.purpose else 0
+			var site_key := str(here)
+			var order: Dictionary = (world.fleet as SphereFleet).bay_orders().get(site_key, {})
 			if not order.is_empty() and chain[step].get("key") in ["any", order.type]:
-				return _order_card(chain[step], order, BotBay.HOME)
+				return _order_card(chain[step], order, site_key)
+			if chain[step].get("id") == "tw_crew10":
+				var hiring: Dictionary = chain[step].duplicate()
+				if here < 0:
+					hiring["_await_yard"] = true
+					hiring["desc"] = tr("Build a robot at the Bot Bay. Come back to release it.")
+					return hiring
+				if here > 0 and not BotBay.built(site_key):
+					hiring["_bay_plot"] = here
+					hiring["_yard_price"] = FarYard.cost("tidewell", "bot_bay")
+					hiring["desc"] = tr("Build the Bot Bay on the marked spot.")
+					if parts_only_short(hiring._yard_price):
+						hiring["desc"] = tr("Find Parts in junk to build the Bot Bay.")
+					elif not GameState.can_afford_all(hiring._yard_price):
+						hiring["desc"] = tr("Sell bales at the scale for %s.") % Currencies.local_unit("tidewell")
+				else:
+					hiring["desc"] = tr("Build a robot at the Bot Bay. Come back to release it.")
+				return hiring
 		if chain[step].get("id") == "shuttle" and ShuttleBuild.building and world:
 			var build := world.get_node_or_null("ShuttleBuild") as ShuttleBuild
 			if build:
@@ -2370,6 +2390,16 @@ func depot_tip() -> String:
 
 
 func step_target(def: Dictionary) -> Dictionary:
+	if def.has("_await_yard"):
+		return {"to": "", "row": []}
+	if def.has("_bay_plot"):
+		var local_yard := FarYard.of(world)
+		if not GameState.can_afford_all(def._yard_price):
+			var scale := local_yard.depot(def._bay_plot) if local_yard else null
+			if scale and not parts_only_short(def._yard_price):
+				return {"to": "place", "row": [], "pos": scale.global_position}
+			return _resolve({"to": "hex", "row": []})
+		return {"to": "place", "row": [], "pos": local_yard.spot_point(def._bay_plot, "bot_bay") if local_yard else null}
 	if def.has("_bay_order") and not def.has("_assembly"):
 		var bay := BotBay.of(world, str(def._bay_site))
 		return {"to": "place", "row": ["bots", "build_" + str(def._bay_order)],
@@ -3322,7 +3352,7 @@ func _step_price() -> Dictionary:
 
 
 func _price_for(def: Dictionary) -> Dictionary:
-	if def.has("_assembly") or def.has("_bay_order"):
+	if def.has("_await_yard") or def.has("_assembly") or def.has("_bay_order"):
 		return {}
 	if def.get("bank", "") == "repair" and Bellford.active():
 		return Bellford.inst.cost()
