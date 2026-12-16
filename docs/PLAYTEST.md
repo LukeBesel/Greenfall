@@ -70,9 +70,12 @@ Extract the whole `Greenfall-491b38d6.zip` folder. Keep `Greenfall.pck` beside t
 
 ### In Command view
 
-Press **B**, aim at a dirty block using the trackpad or pan with WASD, then press **V**. The nearest available robot for the selected job answers by name. Middle-click still works. On a controller, pan with the left stick and click the right stick to send a worker. Hold the paint or erase button for larger zones. Switch jobs with Tab or the indicated controller button. Press **B** on the keyboard to return to Lumi. The new Mac build includes the V shortcut. In the older Windows and Linux build, use middle-click.
+Press **B** to open Juno’s map. Drag the ground to look around. Cyan means dirty, yellow outlines show the current cleanup goal, and clean ground loses its grid. Zooming out shows more terrain. Upgrade your signal to direct robots farther away.
 
-On Mac, hold **X** to paint a priority zone and **C** to erase. Aim with the trackpad or pan with WASD. A remapped scoop or bale key can change the shortcut shown in Command view. Left and right drag work on all desktops. Aim away from the crew card and instructions to reach the ground.
+- **Click** a dirty hex to put it first. **Shift-click** to add or remove one. Shift-drag across several to select or clear them together. The first hex sets which action you take.
+- **Drag a robot dot** to send that worker. For the nearest available robot, point and press **V** or middle-click. Use **Tab** to change jobs and **− / +** to change how many robots come.
+- Press **R** to set or move your waypoint. **Shift+R** clears it. Press **B** to return to Lumi. Follow the displayed keys if you changed your controls.
+- **Controller** — Open or close with D-pad down. Pan with the left stick. Hold A to select or X to erase. Use Y to change jobs and click the right stick to send a robot. D-pad up sets your waypoint. These are Xbox defaults.
 
 On Mac, try panning with WASD and then sliding one finger slowly across the trackpad. The target should move from the center to the pointer. If you assign keyboard shortcuts to Zoom in and Zoom out in Settings, try them with the map open. Close the map with **M** and check that your view of the yard stayed at the same distance.
 

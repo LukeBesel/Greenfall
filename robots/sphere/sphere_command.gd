@@ -385,6 +385,15 @@ func _count_button(at: Vector2) -> int:
 	return 0
 
 
+## Cleared ground can still take planting orders, but never an invisible cleanup order.
+func can_highlight(cell: int) -> bool:
+	if cell < 0 or not crew or not in_signal(cell):
+		return false
+	if role != "clean":
+		return true
+	return CommandOverlay.survey_state(crew.cells, cell, false) == CommandOverlay.Survey.DIRTY
+
+
 ## A tap can begin and end between frames. Apply the first cell at
 ## button-down, then let the normal frame loop extend a held stroke.
 func _brush(cell: int, paint: int) -> void:
@@ -392,6 +401,8 @@ func _brush(cell: int, paint: int) -> void:
 		return
 	if not in_signal(cell):
 		_count_refused(signal_hint())
+		return
+	if paint > 0 and not can_highlight(cell):
 		return
 	if paint > 0 and not (crew.zones.get(role, {}) as Dictionary).has(cell):
 		painted_now += 1

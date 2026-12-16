@@ -457,3 +457,14 @@ func test_weigh_plate_rim_scales_without_blocking_crew() -> void:
 		assert_eq(rim.scale, Vector3(side, 1, side))
 		assert_true(rim.get_meta("no_collide"))
 		assert_eq(rim.cast_shadow, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
+
+
+func test_short_controls_add_juno_after_wake_and_restore_the_binding_on_continue() -> void:
+	GameState.flags = {"glim_repaired": true, "glim_repair_pending": true}
+	assert_false(KeyHints.items_for(false, true).has(["open_command", "Juno"]))
+	Glim.set_found()
+	GameState.flags.erase("glim_repair_pending")
+	assert_true(KeyHints.items_for(false, true).has(["open_command", "Juno"]))
+	GameState.flags = {"glim_repaired": true}
+	assert_true(KeyHints.items_for(false, true).has(["open_command", "Juno"]))
+	assert_eq(KeyHints.items_for(true, true).count(["open_command", "Juno"]), 1)

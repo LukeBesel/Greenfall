@@ -2568,3 +2568,18 @@ func test_new_builder_gets_one_invitation_after_the_workbench_closes() -> void:
 	GameState.flags.glim_guide = {}
 	fab.controls_seen()
 	assert_ne(director.guide.next_cue(card).get("id"), "builder_start")
+
+
+func test_first_crew_steering_lesson_uses_the_current_device_and_retires() -> void:
+	var bale := _place_first_crew_bale()
+	bale.position.z = -12.0
+	var old_pad := Settings.last_input_pad
+	GameState.stats["robots_built"] = 1
+	for pad: bool in [false, true]:
+		Settings.last_input_pad = pad
+		var cue := director.guide.next_cue(card)
+		assert_eq(cue.get("id"), "command_map")
+		assert_string_contains(str(cue.get("text")), Settings.glyph("open_command"))
+	GameState.flags.glim_guide.command_map = true
+	assert_ne(director.guide.next_cue(card).get("id"), "command_map")
+	Settings.last_input_pad = old_pad

@@ -784,7 +784,7 @@ func test_command_view_offers_only_jobs_you_have_robots_for() -> void:
 	assert_true(all.contains("2"), "the card counts the hub's robots: %s" % all)
 	assert_true(all.contains(tr("Cleaners")) and all.contains(tr("Haulers")), "with a legend row per job: %s" % all)
 	var hints: Array = CommandOverlay.hint_lines(cmd)
-	assert_eq(str(hints[0]), tr("Paint the ground you want cleaned first."))
+	assert_eq(str(hints[0]), tr("Pick a dirty hex to clean first."))
 	cmd.using_pad = true
 	assert_true(str(CommandOverlay.hint_lines(cmd)[1]).contains("A"), "the pad gets pad keys")
 	cmd._brush(100, 1)
@@ -1168,3 +1168,23 @@ func test_only_one_finder_can_be_ordered_across_two_bays() -> void:
 	GameState.orbit = old[3]
 	PlanetCfg.current = old[4]
 	await get_tree().process_frame  # Flush the queued rollout receipt before GUT counts orphans.
+
+
+func test_clean_ground_cannot_accept_an_invisible_cleanup_order() -> void:
+	var w := _world()
+	var cmd: SphereCommand = autofree(SphereCommand.new())
+	cmd.crew = w.crew
+	cmd.grid = _g
+	cmd.surface = w.surface
+	var cells := cmd.crew.cells
+	assert_true(cmd.can_highlight(100))
+	cells.set_junk(100, 0.0)
+	cells.set_state(100, 1)
+	assert_false(cmd.can_highlight(100))
+	cmd._brush(100, 1)
+	assert_eq(cmd.painted_now, 0)
+	assert_false(cmd.crew.zones.get("clean", {}).has(100))
+	cmd.role = "plant"
+	assert_true(cmd.can_highlight(100))
+	cmd._brush(100, 1)
+	assert_true(cmd.crew.zones.plant.has(100))

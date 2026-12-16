@@ -48,7 +48,7 @@ func tick(delta: float, world: Node) -> String:
 		return ""
 	# Leave the timed press to the player. Keep a settled cue ready for
 	# the first quiet moment, provided the action is still available.
-	if id in ["scan", "hex3/scoopie", "wend_west/haul"]:
+	if id in ["scan", "command_map", "hex3/scoopie", "wend_west/haul"]:
 		var pilot := ob._patch()
 		if pilot and (pilot._scoop_busy > 0.0 or pilot._cubing > 0.0 or pilot.compartment.pending > 0.0):
 			return ""
@@ -151,6 +151,12 @@ func next_cue(ob: Objectives) -> Dictionary:
 	if said.has("hello") and not said.has("scan") and target.get("to") == "hex" and GameState.stats.get("glim_scans", 0) == 0:
 		var tap := Settings.glyph("glim_scan")
 		return {"id": "scan", "text": tr("Tap %s and I'll light up the last scraps. Hold %s for my upgrades.") % [tap, tap]}
+	# The robot works on its own. Introduce steering without blocking the mission.
+	if d.get("id") in ["hex3", "hex10", "wend_west"] and target.get("to") == "hex" \
+			and not said.has("command_map") and GameState.stats.get("robots_built", 0) > 0:
+		var key := Settings.glyph("open_command")
+		if key != "—":
+			return {"id": "command_map", "text": tr("Press %s for my map. Pick a dirty hex to send Scoopie there first.") % key}
 	# WREN's plans can arrive several hexes before the hire objective. Once
 	# the Bay can act on them, stop suggesting hand delivery as the only job.
 	if d.get("_haul_offer", false) and target.get("to") == "hex":

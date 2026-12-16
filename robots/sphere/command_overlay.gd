@@ -15,8 +15,8 @@ extends Control
 const ROLE_COL: Dictionary = BotBadge.ROLE_COL
 # l10n:begin
 const ROLE_NAME: Dictionary = {"clean": "Cleaners", "haul": "Haulers", "plant": "Planters", "water": "Waterers", "skim": "Skimmers", "find": "Parts Finder"}
-const PAINT_WHAT: Dictionary = {"clean": "Paint the ground you want cleaned first.", "plant": "Paint where to plant.",
-	"water": "Paint where to water.", "skim": "Paint the water to skim first."}
+const PAINT_WHAT: Dictionary = {"clean": "Pick a dirty hex to clean first.", "plant": "Pick where to plant.",
+	"water": "Pick where to water.", "skim": "Pick water to skim first."}
 # l10n:end
 const LEGEND_ORDER: Array[String] = ["clean", "haul", "plant", "water", "skim", "find"]
 const CLUSTER_PX: float = 26.0
@@ -329,7 +329,7 @@ static func hint_lines(p_cmd: SphereCommand, _mac: bool = OS.get_name() == "macO
 			Settings.event_label(paint if paint else Settings._mouse(MOUSE_BUTTON_LEFT)),
 			Settings.event_label(erase if erase else Settings._mouse(MOUSE_BUTTON_RIGHT)), back_key(false)]
 	else:
-		how = TranslationServer.translate("Drag to pan   ·   Shift-click to select or deselect")
+		how = TranslationServer.translate("Click to select   ·   Shift-click to undo   ·   Drag to pan   ·   %s to go back") % back_key(false)
 	var controls := PackedStringArray()
 	var binding := SphereCommand.dispatch_binding(pad)
 	if not pad:
@@ -434,18 +434,16 @@ func _draw() -> void:
 			poly.append(poly[0])
 			draw_polyline(poly, Color(zc, 0.9 if sel else 0.45), 2.0 if sel else 1.2, true)
 	var zcol: Color = ROLE_COL.get(cmd.role, Color.WHITE)
-	if cmd.hover_cell >= 0:  # the hex under the cursor
+	if cmd.can_highlight(cmd.hover_cell):  # the hex under the cursor
 		var hp: PackedVector2Array = _hex(cam, surf, cmd.hover_cell)
 		if hp.size() >= 3:
 			# [v6crew] an unpainted hex under the cursor shows what a click does: it fills in the job's colour
-			var cleared := cmd.role == "clean" and not crew.cells.is_dirty(cmd.hover_cell)
-			if not cleared and not (crew.zones.get(cmd.role, {}) as Dictionary).has(cmd.hover_cell):
+			if not (crew.zones.get(cmd.role, {}) as Dictionary).has(cmd.hover_cell):
 				var pulse_h: float = 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.005)
 				draw_colored_polygon(hp, Color(zcol, 0.14 + 0.12 * pulse_h))
 			hp.append(hp[0])
 			draw_polyline(hp, Color(1, 1, 1, 0.95), 3.0, true)
-			if not cleared:
-				draw_polyline(hp, Color(zcol, 0.95), 1.5, true)
+			draw_polyline(hp, Color(zcol, 0.95), 1.5, true)
 	# Bales waiting for a Haul Bug: small squares.
 	var nb: int = 0
 	for b: Dictionary in crew.bales:

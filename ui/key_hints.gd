@@ -15,13 +15,12 @@ const NAME_PX: int = 14
 const KEY_PX: int = 13
 
 # l10n:begin
-# [v8bot] The first-minutes strip leaves out B (command): robots work on their own and the game
-# does not push the Command view (owner); it stays in the full list (Tab, pause menu).
+# Show Juno's map beside the world map once the companion wakes.
 const SHORT: Array = [["open_globe", "map"], ["lens_view", "lens"], ["toggle_goals", "goals"]]
 const FULL: Array = [
 	["scoop", "scoop"], ["cube", "press bale"], ["interact", "use"], ["drop", "drop"], ["jump", "jump"],
 	["tool_scoop", "tools"], ["open_upgrades", "workbench"], ["open_globe", "map"],
-	["open_command", "command"], ["lens_view", "lens"], ["toggle_goals", "goals"], ["photo_mode", "photo"],
+	["open_command", "Juno"], ["lens_view", "lens"], ["toggle_goals", "goals"], ["photo_mode", "photo"],
 ]
 # l10n:end
 
@@ -29,7 +28,7 @@ const FULL: Array = [
 ## [v5text] One-word lowercase names look like ids to tools/extract_strings.py and were skipped,
 ## so the HUD key strip stayed English. Naming them in tr() calls puts them in the catalog.
 func _catalog_names() -> Array:
-	return [tr("map"), tr("command"), tr("lens"), tr("goals"), tr("scoop"), tr("use"), tr("drop"),
+	return [tr("map"), tr("Juno"), tr("lens"), tr("goals"), tr("scoop"), tr("use"), tr("drop"),
 		tr("workbench"), tr("photo"), tr("jump")]
 
 var mode: int = Mode.HUD
@@ -115,6 +114,10 @@ func _items() -> Array:
 ## [onboard2] QA P2: "press bale" only once Lumi has the Baler.
 static func items_for(full: bool, baler: bool) -> Array:
 	if not full:
+		if Glim.is_found():
+			var items := SHORT.duplicate()
+			items.insert(1, ["open_command", "Juno"])
+			return items
 		return SHORT
 	return FULL.filter(func(it: Array) -> bool: return (baler or str(it[0]) != "cube") and (str(it[0]) != "photo_mode" or CameraBot.available()))  # [camp3]
 
