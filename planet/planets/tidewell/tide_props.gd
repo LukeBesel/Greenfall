@@ -131,8 +131,9 @@ static func barge(env: Node, p: Vector3, yaw: float) -> void:
 	var D: float = 6.0
 	var sheer: float = 1.4
 	var deck := func(z: float) -> float: return D + sheer * pow(clampf((z + L * 0.5) / L, 0.0, 1.0), 2.2) - 0.02
-	add_mesh(a, m(env, "hull"), hull_mesh(L, W, D, 3.0, 11.0, sheer), Transform3D(bs, o), 0)
-	add_mesh(a, m(env, "antifoul"), hull_mesh(L, W, D, 3.0, 11.0, sheer), Transform3D(bs, o), 1)
+	var hull := hull_mesh(L, W, D, 3.0, 11.0, sheer)
+	add_mesh(a, m(env, "hull"), hull, Transform3D(bs, o), 0)
+	add_mesh(a, m(env, "antifoul"), hull, Transform3D(bs, o), 1)
 	# Rub rails / strakes along the midbody and a gunwale cap.
 	for sd: float in [-1.0, 1.0]:
 		for y: float in [2.1, 4.3]:
@@ -156,14 +157,18 @@ static func barge(env: Node, p: Vector3, yaw: float) -> void:
 		box(a, o, bs, Vector3(0, y + 0.97, hz), Vector3(8.7, 0.08, 6.3), m(env, "hazard"))
 		box(a, o, bs, Vector3(0, y + 0.7, hz), Vector3(7.6, 0.4, 5.2), m(env, "dark"))
 		for j: int in 3:
-			add_mesh(a, m(env, "ore"), env.call("_lumpy", j + k, 0.4, 2.2), Transform3D(bs * Basis.from_scale(Vector3(2.4, 0.9, 1.8)), o + bs * Vector3(-2.2 + j * 2.2, y + 0.9, hz + rng.randf_range(-1, 1))))
+			add_mesh(ruin, m(env, "ore"), env.call("_lumpy", j + k, 0.4, 2.2), Transform3D(bs * Basis.from_scale(Vector3(2.4, 0.9, 1.8)), o + bs * Vector3(-2.2 + j * 2.2, y + 0.9, hz + rng.randf_range(-1, 1))))
 		var lid_x: float = [0.0, 3.5, -2.0, 6.0][k]
 		var tilt: Vector3 = [Vector3(0, 0, 0), Vector3(0, 0, -9), Vector3(4, 8, 0), Vector3(0, 12, -24)][k]
 		var lid_y: float = y + 1.25 + absf(tilt.z) * 0.04
 		if k != 2:
-			box(a, o, bs, Vector3(lid_x, lid_y, hz), Vector3(8.4, 0.35, 5.8), m(env, "teal"), tilt)
+			# Keep the ribs seated on the tilted plate. Clear the entire
+			# assembly when the ore holds become planting beds.
+			var lid := o + bs * Vector3(lid_x, lid_y, hz)
+			var frame := bs * Basis.from_euler(tilt * (PI / 180.0))
+			box(ruin, lid, frame, Vector3.ZERO, Vector3(8.4, 0.35, 5.8), m(env, "teal"))
 			for r: int in 4:
-				box(a, o, bs, Vector3(lid_x, lid_y + 0.24, hz - 2.1 + r * 1.4), Vector3(8.0, 0.18, 0.22), m(env, "teal"), tilt, 0.04)
+				box(ruin, lid, frame, Vector3(0, 0.24, -2.1 + r * 1.4), Vector3(8.0, 0.18, 0.22), m(env, "teal"), Vector3.ZERO, 0.04)
 	# Conveyor boom: a lattice truss on a slewing turret, pointing at the sky over the bow.
 	var tb := Vector3(0, deck.call(16.0), 16.0)
 	pipe(a, o, bs, tb, tb + Vector3(0, 1.4, 0), 1.6, m(env, "ledger"), 18)
@@ -199,17 +204,27 @@ static func barge(env: Node, p: Vector3, yaw: float) -> void:
 	box(a, o, bs, Vector3(0, wy + 3.3, wz), Vector3(9.4, 0.25, 6.4), m(env, "teal"))
 	box(a, o, bs, Vector3(0, wy + 4.6, wz + 0.4), Vector3(10.6, 2.4, 4.6), m(env, "cream"))
 	box(a, o, bs, Vector3(0, wy + 5.9, wz + 0.4), Vector3(11.2, 0.3, 5.2), m(env, "teal"))
-	box(a, o, bs, Vector3(0, wy + 4.85, wz + 2.72), Vector3(9.6, 1.0, 0.14), m(env, "glass"), Vector3(-12, 0, 0))
+	# Hull of the wheelhouse ends at x = 5.3 and z = wz + 2.7.
+	# Seat the gaskets against it and bring each pane outside the shell.
+	var bridge := Vector3(0, wy + 4.85, wz + 2.71)
+	box(a, o, bs, bridge, Vector3(9.9, 1.16, 0.08), m(env, "dark"))
+	for j in 8:
+		var pane := bridge + Vector3((j - 3.5) * 1.21, 0, 0.055)
+		box(a, o, bs, pane, Vector3(1.13, 0.98, 0.06), m(env, "glass"))
+		box(grn, o, bs, pane + Vector3(0, -0.37, 0.04), Vector3(1.08, 0.12, 0.025), m(env, "glass_lit"))
 	for sd: float in [-1.0, 1.0]:
-		box(a, o, bs, Vector3(sd * 5.15, wy + 4.85, wz + 0.4), Vector3(0.14, 1.0, 3.6), m(env, "glass"))
+		var side_band := Vector3(sd * 5.31, wy + 4.85, wz + 0.4)
+		box(a, o, bs, side_band, Vector3(0.08, 1.16, 3.96), m(env, "dark"))
+		for j in 3:
+			var pane := side_band + Vector3(sd * 0.06, 0, (j - 1) * 1.25)
+			box(a, o, bs, pane, Vector3(0.06, 0.98, 1.16), m(env, "glass"))
+			box(grn, o, bs, pane + Vector3(sd * 0.04, -0.37, 0), Vector3(0.025, 0.12, 1.12), m(env, "glass_lit"))
 		for k: int in 4:
 			box(a, o, bs, Vector3(sd * (1.2 + k * 1.15), wy + 1.9, wz + 3.02), Vector3(0.8, 0.8, 0.1), m(env, "glass"))
 		vent(a, o, bs, Vector3(sd * 4.52, wy + 1.4, wz - 1.2), 1.4, 1.0, Vector3(sd, 0, 0), m(env, "steel"), m(env, "dark"))
 		ladder(a, o, bs, Vector3(sd * 4.7, wy, wz + 2.2), Vector3(sd * 4.7, wy + 3.3, wz + 2.2), 0.6, Vector3(sd, 0, 0), m(env, "steel"))
 		lamp(a, grn, o, bs, Vector3(sd * 5.2, wy + 5.9, wz + 2.6), Vector3(sd, 0, 0.4).normalized(), m(env, "steel"), m(env, "lamp_warm"))
-		box(grn, o, bs, Vector3(sd * 5.2, wy + 4.85, wz + 0.4), Vector3(0.1, 0.9, 3.4), m(env, "glass_lit"))
 	box(a, o, bs, Vector3(1.2, wy + 1.1, wz + 3.05), Vector3(1.1, 2.1, 0.14), m(env, "teal"))  # door
-	box(grn, o, bs, Vector3(0, wy + 4.85, wz + 2.78), Vector3(9.3, 0.9, 0.06), m(env, "glass_lit"), Vector3(-12, 0, 0))
 	rail(a, o, bs, [Vector3(-5.2, wy + 6.05, wz - 1.8), Vector3(-5.2, wy + 6.05, wz + 2.8), Vector3(5.2, wy + 6.05, wz + 2.8), Vector3(5.2, wy + 6.05, wz - 1.8)] as Array[Vector3], 0.9, m(env, "ledger"))
 	var fz: float = wz - 2.0
 	pipe(a, o, bs, Vector3(0, wy + 5.0, fz), Vector3(0, wy + 9.5, fz - 0.7), 1.0, m(env, "teal"), 16)
@@ -248,12 +263,12 @@ static func barge(env: Node, p: Vector3, yaw: float) -> void:
 			x = signf(x + 0.01) * rng.randf_range(4.6, 5.2)
 		var tip: bool = rng.randf() < 0.4
 		pts.append(Transform3D(bs * Basis(Vector3.UP, rng.randf() * TAU) * (Basis(Vector3.RIGHT, PI * 0.5) if tip else Basis()), o + bs * Vector3(x, deck.call(z) + (0.3 if tip else 0.0), z)))
-	env.call("_scatter_models", ["Barrel_01", "barrel_03", "wooden_crate_02", "plastic_jerrycan"], pts, always, 200.0)
+	env.call("_scatter_models", ["Barrel_01", "barrel_03", "wooden_crate_02", "plastic_jerrycan"], pts, _g(env, "ruin"), 200.0)
 	for k: int in 3:
 		var cz: float = [-14.0, 3.0, 12.0][k]
 		var cx: float = [-5.0, 5.1, -5.0][k]
 		var ccol: String = ["teal", "orange", "red"][k]
-		box(a, o, bs, Vector3(cx, deck.call(cz) + 0.45, cz), Vector3(1.2, 0.9, 1.6), m(env, ccol), Vector3(0, rng.randf_range(-20, 20), 0))
+		box(ruin, o, bs, Vector3(cx, deck.call(cz) + 0.45, cz), Vector3(1.2, 0.9, 1.6), m(env, ccol), Vector3(0, rng.randf_range(-20, 20), 0))
 	var coil := TorusMesh.new()
 	coil.inner_radius = 0.3
 	coil.outer_radius = 0.62
@@ -287,7 +302,9 @@ static func barge(env: Node, p: Vector3, yaw: float) -> void:
 			add_mesh(grn, m(env, "bulb"), bulb, Transform3D(bs, o + bs * lp))
 		pipe(grn, o, bs, top_m, end, 0.012, m(env, "dark"), 4)
 	# Future: white cladding over the wheelhouse and a thin light line at the deck edge.
-	box(fut, o, bs, Vector3(0, wy + 3.1, wz + 0.2), Vector3(11.4, 6.4, 6.8), m(env, "white"))
+	# Refit the bridge fascia without covering the windows, roof or mast.
+	box(fut, o, bs, Vector3(0, wy + 3.62, wz + 0.4), Vector3(10.94, 0.42, 4.92), m(env, "white"))
+	box(fut, o, bs, Vector3(0, wy + 5.76, wz + 0.4), Vector3(11.32, 0.15, 5.32), m(env, "white"))
 	for sd: float in [-1.0, 1.0]:
 		box(fut, o, bs, Vector3(sd * W * 0.51, D + 0.32, -6.0), Vector3(0.05, 0.05, 36.0), m(env, "lamp_cool"), Vector3.ZERO, 0.01)
 	flush(env, a, "always")
@@ -1029,7 +1046,7 @@ static func hull_mesh(length: float, beam: float, depth: float, boot: float = -1
 				var b2: Array = m.call(s0[k + 1])
 				var c: Array = m.call(s1[k + 1])
 				var d: Array = m.call(s1[k])
-				if side > 0.0:
+				if side < 0.0:
 					quad.call(a, b2, c, d, 0)
 				else:
 					quad.call(a, d, c, b2, 0)
@@ -1048,7 +1065,7 @@ static func hull_mesh(length: float, beam: float, depth: float, boot: float = -1
 		var p0: Vector3 = s0[k][0]
 		var p1: Vector3 = s0[k + 1][0]
 		var col_g: float = float(s0[k + 1][2])
-		quad.call([Vector3(-p0.x, p0.y, p0.z), 0.0, col_g], [Vector3(-p1.x, p1.y, p1.z), 0.0, col_g], [p1, 0.0, col_g], [p0, 0.0, col_g], 2)
+		quad.call([Vector3(-p0.x, p0.y, p0.z), 0.0, col_g], [p0, 0.0, col_g], [p1, 0.0, col_g], [Vector3(-p1.x, p1.y, p1.z), 0.0, col_g], 2)
 	st.generate_normals()
 	st.generate_tangents()
 	var mesh: ArrayMesh = st.commit()

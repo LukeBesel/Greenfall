@@ -103,3 +103,23 @@ func test_rime_ice_patch_faces_up() -> void:
 		if g.y > 0.0:
 			up += 1
 	assert_gt(float(up), idx.size() / 3.0 * 0.95, "ice front faces point up (visible from above)")
+
+
+func test_hull_faces_the_camera_from_outside_on_both_beams_and_stern() -> void:
+	# Generated normals agree with winding even on an inside-out surface.
+	# Test actual facing at an amidships slice and the flat transom.
+	var mesh := TideProps.hull_mesh(52.0, 12.0, 6.0, 3.0, 11.0, 1.4)
+	var v: PackedVector3Array = mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	var checked := {}
+	for i in range(0, v.size(), 3):
+		var center := (v[i] + v[i + 1] + v[i + 2]) / 3.0
+		var facing := (v[i + 2] - v[i]).cross(v[i + 1] - v[i])
+		if facing.length_squared() < 0.000001:
+			continue
+		if absf(center.z) < 4 and absf(center.x) > 5.9 and center.y > 3:
+			assert_gt(facing.x * center.x, 0.0, "hull side faces the sea")
+			checked[signf(center.x)] = true
+		if is_equal_approx(center.z, -26.0):
+			assert_lt(facing.z, 0.0, "transom faces aft")
+			checked["stern"] = true
+	assert_eq(checked.size(), 3)
