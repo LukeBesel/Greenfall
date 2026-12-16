@@ -305,6 +305,11 @@ static func _clean_until(done: Callable, label: String, deliver_local: bool = fa
 			if local > 0 and h >= 0:
 				print("%s block %d has %.1f of %.1f junk left, %d scoops since cleanup began" % [
 					TAG, h, f.hex_left[h], f.hex_total[h], int(GameState.stats.get("junk_scooped", 0)) - bites])
+				var partial := PackedStringArray()
+				for cell: int in hp.sm.regions[local]:
+					if f.hex_left[cell] > 0.0 and f.hex_left[cell] < f.hex_total[cell]:
+						partial.append("%d %.1f/%.1f" % [cell, f.hex_left[cell], f.hex_total[cell]])
+				print("%s partly cleared %d | %s" % [TAG, partial.size(), ", ".join(partial.slice(0, 12))])
 			next_log += 60.0
 		if _now() - maxf(last_progress, last_delivery) > 300.0:
 			break

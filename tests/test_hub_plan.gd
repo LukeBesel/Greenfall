@@ -1065,6 +1065,8 @@ func test_local_clear_keeps_the_action_during_radio_and_only_counts_work_in_this
 	var o := _yard_card(yard, "hub_wake_2")
 	o._set_survey(o.current())
 	assert_eq(o.survey_yard, 9, "first cleanup highlights Garden Row")
+	assert_true(o._bank_allows(0))
+	assert_false(o._bank_allows(8), "never guide to work which cannot advance this yard")
 	assert_eq(o.survey_work, Vector2i(0, 1))
 	var field := HexField.new()
 	o.world.field = field
@@ -1107,6 +1109,7 @@ func test_local_clear_keeps_the_action_during_radio_and_only_counts_work_in_this
 	assert_false(o.current().has("_yard_clean"))
 	o._set_survey(o.current())
 	assert_eq(o.survey_yard, -1, "remove the local outline when the bench becomes the job")
+	assert_true(o._bank_allows(8), "leave the area freely after the cleanup step")
 	FarYard.mark_built(9, "bench")
 	FarYard.mark_built(9, "bot_bay")
 	yard.robots = 1

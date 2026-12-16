@@ -33,6 +33,7 @@ var step: int = 0
 var _river_id: String = ""
 var _west_scale := {}
 var _survey: SiteManager
+var _yard_cells := {}
 var survey_work := Vector2i.ZERO
 var survey_yard := -1  # A local cleanup card only counts land inside this base.
 var survey_target := 0.0  # Juno reads the current card without recalculating routes per frame.
@@ -2066,7 +2067,17 @@ func _keep_survey_hex(def: Dictionary) -> bool:
 ## Prefer the regions that advance the current percentage. The separate
 ## selling hint can still lead to ordinary trash when saving for the drive.
 func _set_survey(def: Dictionary) -> void:
-	survey_yard = int(def.get("_yard_site", -1))
+	var yard := int(def.get("_yard_site", -1))
+	var yard_changed := yard != survey_yard
+	if yard_changed:
+		survey_yard = yard
+		_yard_cells.clear()
+		if yard >= 0:
+			var local_sites := OrbitSites.of(world)
+			if local_sites and local_sites.sm and yard < local_sites.sm.regions.size():
+				# Match region_counts, including cells shared by adjacent regions.
+				for cell in local_sites.sm.regions[yard]:
+					_yard_cells[cell] = true
 	survey_work = def.get("_yard_clean", Vector2i.ZERO)
 	var sites := OrbitSites.of(world) if def.get("type") == "planet_pct" else null
 	var sm := sites.sm if sites else null
@@ -2074,11 +2085,11 @@ func _set_survey(def: Dictionary) -> void:
 		or (def.get("id") == "home_drive_5" and def.has("_survey_cell"))
 	var first_clear: bool = def.get("id") == "home_drive_5" and def.get("_launch_work", {}).get("cue") == "parts"
 	survey_target = float(def.get("target", 0.0)) if sm and not funding else 0.0
-	if sm == _survey and funding == _funding and first_clear == _first_clear_only:
+	if not yard_changed and sm == _survey and funding == _funding and first_clear == _first_clear_only:
 		return
 	# A milestone payout can cover the drive. During the beat, _refresh
 	# checks whether the same survey still wants this block.
-	if sm != _survey or _hold <= 0.0:
+	if yard_changed or sm != _survey or _hold <= 0.0:
 		_set_hex(-1)
 	_survey = sm
 	_survey_all = sm.all_regions_count() if sm else false
@@ -2091,6 +2102,8 @@ func _set_survey(def: Dictionary) -> void:
 
 
 func _bank_allows(h: int) -> bool:
+	if not _yard_cells.is_empty() and not _yard_cells.has(h):
+		return false
 	if _first_clear_only and GameState.orbit.get("hexes_paid", {}).has(str(h)):
 		return false
 	if _survey and not _survey.counts_for_pct(h, _survey_all):
@@ -2275,7 +2288,7 @@ func trash_beam() -> Variant:
 	if p == null or f == null:
 		return null
 	var survey := _survey if not _funding else null
-	if (not survey or target_hex >= 0) and Pace.liftable_near(f, p.global_position, EMPTY_R):
+	if ((not survey and _yard_cells.is_empty()) or target_hex >= 0) and Pace.liftable_near(f, p.global_position, EMPTY_R):
 		_trash_h = -1
 		_trash_t = -100000
 		return null
@@ -2283,12 +2296,12 @@ func trash_beam() -> Variant:
 	if now - _trash_t < 2000:
 		return f.hex_center(_trash_h) if _trash_h >= 0 else null
 	_trash_t = now
-	_trash_h = nearest_trash_hex(f, p.global_position, HEX_FAR_RINGS, survey)
+	_trash_h = nearest_trash_hex(f, p.global_position, HEX_FAR_RINGS, survey, _yard_cells)
 	return f.hex_center(_trash_h) if _trash_h >= 0 else null
 
 
 ## The nearest dirty land hex within `rings` of `at` that holds a piece Lumi can lift now (-1: none).
-static func nearest_trash_hex(f: HexField, at: Vector3, rings: int, survey: SiteManager = null) -> int:
+static func nearest_trash_hex(f: HexField, at: Vector3, rings: int, survey: SiteManager = null, yard_cells: Dictionary = {}) -> int:
 	var best: int = -1
 	var bd: float = INF
 	var lay: int = -1  # the nearest dirty hex whose pieces aren't laid yet (far ground on the globe)
@@ -2296,6 +2309,8 @@ static func nearest_trash_hex(f: HexField, at: Vector3, rings: int, survey: Site
 	var mz: Variant = f.get("materialized")
 	var all_regions := survey.all_regions_count() if survey else false
 	for hid: int in f.hexes_near(at, rings):
+		if not yard_cells.is_empty() and not yard_cells.has(hid):
+			continue
 		if survey and not survey.counts_for_pct(hid, all_regions):
 			continue
 		if hid < 0 or hid >= f.hex_pieces.size() or f.is_clean(hid) or f.hex_hub[hid] != 0 or f.is_water(hid) or f.locked.has(hid):

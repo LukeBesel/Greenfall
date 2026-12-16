@@ -482,6 +482,8 @@ func test_beam_leads_to_trash_when_nothing_is_in_reach() -> void:
 	# Hex 0 (20 m) holds only a piece too big to lift, hex 1 (40 m) a small one, hex 2 (60 m) is clean.
 	var f: Field = _field([Pace.SIZE_LARGE, Pace.SIZE_SMALL, Pace.SIZE_SMALL], [2])
 	assert_eq(Objectives.nearest_trash_hex(f, Vector3.ZERO, 14), 1, "the nearest hex with a piece Lumi can lift")
+	assert_eq(Objectives.nearest_trash_hex(f, Vector3.ZERO, 14, null, {0: true, 2: true}), -1, "the adjacent yard cannot advance this cleanup")
+	assert_eq(Objectives.nearest_trash_hex(f, Vector3.ZERO, 14, null, {1: true}), 1, "a local piece still gets a beam")
 	f.piece_alive[1] = 0
 	assert_eq(Objectives.nearest_trash_hex(f, Vector3.ZERO, 14), -1, "none: no beam")
 
