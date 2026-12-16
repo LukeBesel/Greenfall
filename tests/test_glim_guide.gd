@@ -1228,6 +1228,17 @@ func _saving_at_signal_heights() -> PileCrew:
 	return crew
 
 
+func test_selling_advice_follows_the_driver_at_this_base() -> void:
+	var crew := _saving_at_signal_heights()
+	var guide := director.guide
+	crew.short_haul.clear()
+	assert_string_contains(guide.next_cue(card).text, "at the scale")
+	crew.units.append({"type": "haulbug", "role": "haul", "hub": 21})
+	assert_string_contains(guide.next_cue(card).text, "at the scale")
+	crew.units.back().hub = 17
+	assert_string_contains(guide.next_cue(card).text, "Haul Bug sells")
+
+
 func test_midgame_hire_needs_a_real_local_backlog_and_matches_the_bay() -> void:
 	var crew := _saving_at_signal_heights()
 	var guide := director.guide

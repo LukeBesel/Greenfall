@@ -212,7 +212,11 @@ func next_cue(ob: Objectives) -> Dictionary:
 			var tip := _backlog_tip(ob, price)
 			if not tip.is_empty():
 				return {"id": "fleet/backlog", "hire_role": "haul", "text": tip}
-		return {"id": "earn", "text": tr("Let's sell a few more bales to pay for this.")}
+		# Distant crews earn income but cannot collect bales at this scale.
+		var local := ob.world.get("fleet") as SphereFleet if ob.world else null
+		if local and local.here_hub() >= 0 and local.crew_size("haul") > 0:
+			return {"id": "earn", "text": tr("Press bales. Your Haul Bug sells them for cubes.")}
+		return {"id": "earn", "text": tr("Sell bales at the scale for cubes.")}
 	var task := _automatic_task(d, target, ob)
 	if not task.is_empty() and not said.has(task.id) and not said.has(task.get("topic", task.id)):
 		return task
