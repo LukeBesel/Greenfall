@@ -42,8 +42,9 @@
     "marsh_mint": {"name": "Marsh Mint", "hint": "Grows by itself in the Sunken City.", "desc": "Mint that does not mind wet feet. The drained streets smell of it on warm evenings."}
   },
   "robots": {
-    "scoopie": {"hint": "Build one at the workbench.", "desc": "A small, earnest cleaner with one scoop arm and a lot of enthusiasm. It hums when it finds a good pile."},
-    "haulbug": {"hint": "Build one at the workbench.", "desc": "A fork cart that never complains. It carries loose bales to the scale and parks itself neatly afterwards."},
+    "scoopie": {"hint": "Build one at the Bot Bay.", "desc": "A small, earnest cleaner with one scoop arm and a lot of enthusiasm. It hums when it finds a good pile."},
+    "haulbug": {"hint": "Build one at the Bot Bay.", "desc": "A fork cart that never complains. It carries loose bales to the scale and parks itself neatly afterwards."},
+    "finder": {"hint": "Build a Parts Finder at the Bot Bay on Verdance.", "desc": "Its violet sensor spots useful Parts in the trash. It searches each dirty hex once and leaves the rest for your cleaners."},
     "multibot": {"hint": "Research the Multibot Blueprint.", "desc": "A robot that cleans or carries bales. Not the fastest at either, but always where it is needed."},
     "skimmer": {"hint": "Build a Skimmer.", "desc": "A little raft robot with a net and a rubber duck for luck. It drifts across the lakes fishing out bottles, and leaves neat bales on the shore."},
     "frost_plow": {"hint": "Build one at the workbench on Rime.", "desc": "A low, wide plow on two rubber tracks. Its warm blade glows orange and thaws trash out of the ice. It is slow, but it never gives up."},

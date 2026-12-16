@@ -144,6 +144,8 @@ func join_crew(type_id: String) -> String:
 
 ## "" if the type can be built now, else why not (research, crew cap, parts, cubes).
 func build_block_reason(type_id: String) -> String:
+	if type_id == "finder" and not self is SphereFleet:
+		return tr("Build a Parts Finder at the Bot Bay on Verdance.")
 	if not PlanetRobots.allowed_here(type_id, count(type_id)):  # [planets] another planet's own robot
 		return tr("Built on %s") % tr(str(WorldLook.planets().get(PlanetRobots.planet_of(type_id), {}).get("name", PlanetRobots.planet_of(type_id).capitalize())))
 	if not Research.robot_unlocked(type_id):

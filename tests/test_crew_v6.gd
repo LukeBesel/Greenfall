@@ -1101,3 +1101,69 @@ func test_juno_signal_follows_lumi_tower_and_restored_sites_not_zoom() -> void:
 	assert_true(cmd.in_signal(far))
 	assert_true(cmd.in_signal(100))
 	GameState.flags = previous
+
+
+func test_finder_searches_once_without_cleaning_or_holding_the_block() -> void:
+	var old := GameState.currencies
+	GameState.currencies = {}
+	var crew: SphereCrew = _world().crew
+	var u := crew.spawn("finder", 0, 100)
+	assert_eq(u.role, "find")
+	assert_false("finder" in BotFabricator.types())
+	var before := crew.cells.junk.duplicate()
+	_run(crew, 22.0)
+	assert_eq(crew.searched.size(), 1)
+	assert_eq(GameState.get_currency("parts").to_float(), 2.0)
+	assert_eq(crew.cells.junk, before)
+	assert_true(crew.bales.is_empty())
+	assert_true(crew._claimed.is_empty())
+	var saved := JSON.parse_string(JSON.stringify(crew.to_dict())) as Dictionary
+	crew.from_dict(saved)
+	assert_eq(crew.units[0].role, "find")
+	assert_eq(crew.searched.size(), 1)
+	for cell: int in crew.searched:
+		assert_false(crew.wants("find", cell))
+		assert_true(crew.wants("clean", cell))
+	_run(crew, 40.0)
+	assert_gt(crew.searched.size(), 1)
+	assert_eq(crew.cells.junk, before)
+	assert_eq(GameState.get_currency("parts").to_float(), 2.0 * crew.searched.size())
+	GameState.currencies = old
+
+
+func test_only_one_finder_can_be_ordered_across_two_bays() -> void:
+	var old := [GameState.flags, GameState.currencies, GameState.stats, GameState.orbit, PlanetCfg.current]
+	PlanetCfg.current = "verdance"
+	GameState.orbit = {"bot_bays": {"1": true}}
+	GameState.flags = {"bench_tier": 2, "research": {"done": ["haul_rig"]}}
+	GameState.stats = {}
+	GameState.currencies = {"cubes": BigNum.from_float(5000), "parts": BigNum.from_float(500)}
+	var yard := RolloutYard.new()
+	add_child_autofree(yard)
+	var fleet := SphereFleet.new()
+	yard.fleet = fleet
+	fleet.world = yard
+	fleet.crew = _world().crew
+	yard.add_child(fleet)
+	var home := BotBay.new()
+	var far := BotBay.new()
+	yard.add_child(home)
+	yard.add_child(far)
+	home.setup(yard)
+	far.setup(yard, "1")
+	home.global_position = fleet.crew.focus.global_position
+	assert_true(fleet.start_order(home, "finder"), fleet.build_block_reason("finder"))
+	assert_false(fleet.start_order(far, "finder"))
+	assert_false(fleet.release_order(home, "finder"))
+	GameState.flags = JSON.parse_string(JSON.stringify(GameState.flags))
+	fleet.advance_orders(60.0)
+	assert_true(fleet.release_order(home, "finder"))
+	assert_eq(fleet.count("finder"), 1)
+	assert_false(fleet.start_order(far, "finder"))
+	assert_false(fleet.release_order(home, "finder"))
+	assert_almost_eq(GameState.get_currency("parts").to_float(), 485.0, 0.001)
+	GameState.flags = old[0]
+	GameState.currencies = old[1]
+	GameState.stats = old[2]
+	GameState.orbit = old[3]
+	PlanetCfg.current = old[4]

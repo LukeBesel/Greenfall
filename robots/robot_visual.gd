@@ -118,7 +118,7 @@ func build(p_type: String, p_look: String, preview_theme: String = "@worn") -> v
 	_blink_phase = randf() * 4.0
 	_body = Node3D.new()
 	add_child(_body)
-	var base_type: String = "scoopie" if type_id in ["seedling", "drip", "multibot"] else type_id
+	var base_type: String = "scoopie" if type_id in ["seedling", "drip", "multibot", "finder"] else type_id
 	if _kind != null:
 		_kind.call("build", self)
 		RobotFarProxy.build(self)  # [planets] one cheap mesh from FAR_M on, as the workers
@@ -164,6 +164,11 @@ func _job_kit(t: String) -> void:
 	var top: Vector3 = hopper_point + Vector3(0, 0.08, 0.12)
 	var shiny: bool = look in ["modern", "hover"]
 	match t:
+		"finder":
+			var sensor := top + Vector3(0, 0.35, 0)
+			_rod(_body, top, sensor, 0.035, Mats.metal("dark_steel"), 8)
+			_mi(_body, ProcMesh.cyl(0.16, 0.09, 0.09, 16), Mats.metal("steel"), sensor)
+			_mi(_body, ProcMesh.torus(0.12, 0.16, 20, 6), _glow(Color("#cc80ff"), 2.5), sensor + Vector3.UP * 0.05)
 		"seedling":
 			# [r3] A pale seed hopper behind the big head, a seedling sprouting from its lit rim (it
 			# shows over the head from the front), and the seed chute down the side to the front.

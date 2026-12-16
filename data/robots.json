@@ -111,6 +111,21 @@
         }
       ]
     },
+    {
+      "id": "finder",
+      "planet": "verdance",
+      "requires_research": "haul_rig",
+      "name": "Parts Finder",
+      "role": "find",
+      "desc": "Searches trash for Parts and leaves the cleanup to Scoopie. One per planet.",
+      "recipe": ["chassis", "locomotion", "core"],
+      "cost": 450,
+      "parts": 15,
+      "stats": {"speed": 2.2, "work_rate": 1.0},
+      "upgrades": [
+        {"stat": "work_rate", "name": "Search speed", "mode": "mul_pct", "amount": 0.2, "base_cost": 300, "growth": 1.7, "max_level": 5}
+      ]
+    },
 {
       "id": "skimmer",
       "requires_research": "skimmer_rig",

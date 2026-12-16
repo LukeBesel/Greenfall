@@ -770,6 +770,8 @@ func _stop(u: Dictionary) -> void:
 func order(u: Dictionary, cell: int) -> void:
 	if cell < 0 or cell >= grid.cell_count() or _claimed.has(cell) or int(u.job) == cell:
 		return
+	if u.role == "find" and not wants("find", cell):
+		return
 	var hub := int(u["hub"])
 	if u["role"] == "clean" and _local_cell(hub, cell, region_m(), _survey_for(hub)) and not haul_land(hub, cell).has(cell):
 		return  # land_cell can redirect a floating bale to shore, never a cleaner's work
@@ -779,7 +781,8 @@ func order(u: Dictionary, cell: int) -> void:
 	_drop_job(u)
 	_leave_patch(u)  # a direct order ends a sweep beside an earlier patch
 	_first_jobs.erase(u.slot)
-	_claimed[cell] = u["name"]
+	if u.role != "find":
+		_claimed[cell] = u["name"]
 	u["job"] = cell
 	_go(u, path)
 	u["mode"] = "go"
@@ -1189,7 +1192,7 @@ func _still_empty(yard: Dictionary, role: String, start: int) -> bool:
 
 func _claim_in(from: int, hub: int, lim: float, role: String, who: String, zone: Dictionary, avoid: Dictionary = {}, bank_goal: bool = false) -> int:
 	var target := _free_target(from, hub, lim, role, zone, avoid, bank_goal, true)
-	if target >= 0:
+	if target >= 0 and role != "find":
 		_claimed[target] = who
 	return target
 
@@ -1237,7 +1240,7 @@ func _free_target(from: int, hub: int, lim: float, role: String, zone: Dictionar
 			# A nearest-first search can look through water. Once it reaches a
 			# shore, limit ground pickups to land linked to the base's scale.
 			# Otherwise a group of islands can keep winning every route retry.
-			if role == "clean" and cells.state[c] == 5:
+			if role in ["clean", "find"] and cells.state[c] == 5:
 				saw_water = true
 			if (zone.is_empty() or zone.has(c)) and not avoid.has(c) and not _claimed.has(c) and float(_skip.get(c, -1.0)) < _t and wants(role, c):
 				if saw_water and not roads.has(c):
@@ -1280,8 +1283,13 @@ func _free_target(from: int, hub: int, lim: float, role: String, zone: Dictionar
 
 
 ## Is `c` work for `role`? (lake junk for skimmers is a SphereField feature still to come)
+var searched: Dictionary = {}
+
+
 func wants(role: String, c: int) -> bool:
 	match role:
+		"find":
+			return cells.is_dirty(c) and not searched.has(c)
 		"plant":
 			return cells.state[c] == 1 and not cells.has_flag(c, SphereCells.F_SITE)
 		"water":
@@ -2252,7 +2260,8 @@ func _route_to(u: Dictionary, c: int, mode: String) -> bool:
 				here, cells.state[here], blocked.has(here), nb_ok, c, cells.state[c], blocked.has(c), nb_ok2, grid.distance_m(here, c)])
 		_skip[c] = _t + SKIP_S
 		if mode == "go":
-			release(c)
+			if u.role != "find":
+				release(c)
 			u["job"] = -1
 		u["mode"] = "idle"
 		u["idle"] = "no path"
@@ -2377,6 +2386,17 @@ func _work(u: Dictionary, dt: float) -> void:
 	var role: String = u["role"]
 	if c < 0:
 		u["mode"] = "idle"
+		return
+	if role == "find":
+		if not wants(role, c):
+			_finish_job(u)
+			return
+		u.work_t += dt * Economy.robot_stat("finder", "work_rate", int(u.tier))
+		if u.work_t >= 15.0:
+			# Mark before wallet signals. A synchronous save must not repeat this find.
+			searched[c] = true
+			_finish_job(u)
+			GameState.add_currency("parts", BigNum.from_float(2.0))
 		return
 	if role == "plant" or role == "water":
 		var rate: float = maxf(Economy.robot_stat(str(u["type"]), "work_rate", int(u["tier"])), 0.1)
@@ -2715,7 +2735,8 @@ func _close_paint(u: Dictionary, cell: int) -> void:
 func _finish_job(u: Dictionary) -> void:
 	_close_paint(u, int(u.job))
 	u.erase("brush_from")
-	release(int(u["job"]))
+	if u.role != "find":
+		release(int(u["job"]))
 	u["job"] = -1
 	u["mode"] = "idle"
 	u["rescan"] = 0.0
@@ -2723,7 +2744,7 @@ func _finish_job(u: Dictionary) -> void:
 
 func _drop_job(u: Dictionary) -> void:
 	u.erase("brush_from")
-	if int(u["job"]) >= 0:
+	if int(u["job"]) >= 0 and u.role != "find":
 		release(int(u["job"]))
 	u["job"] = -1
 	var bi: int = _bale_index(int(u["bale"]))
@@ -3357,7 +3378,7 @@ func status_text(u: Dictionary) -> String:
 		"go":
 			return "heading to hex %d" % int(u["job"])
 		"work":
-			return {"plant": "planting", "water": "watering", "skim": "skimming"}.get(str(u["role"]), "cleaning") + " hex %d" % int(u["job"])
+			return {"find": "searching", "plant": "planting", "water": "watering", "skim": "skimming"}.get(str(u["role"]), "cleaning") + " hex %d" % int(u["job"])
 		"to_bale":
 			return "fetching a bale"
 		"to_depot":
@@ -3465,7 +3486,7 @@ func to_dict() -> Dictionary:
 	var hl: Dictionary = {}  # [v6crew] what each hub's crew did since Lumi last stood there
 	for h: Variant in hub_log:
 		hl[str(h)] = (hub_log[h] as Dictionary).duplicate(true)
-	return {"v": 1, "robots": list, "bales": bl, "cashed": cashed, "zones": zd, "finished_area": finished, "zone_n": zone_n.duplicate(), "hub_log": hl}  # [v8bot] zone_n
+	return {"v": 1, "searched": searched.keys(), "robots": list, "bales": bl, "cashed": cashed, "zones": zd, "finished_area": finished, "zone_n": zone_n.duplicate(), "hub_log": hl}  # [v8bot] zone_n
 
 
 func from_dict(d: Dictionary) -> void:
@@ -3473,6 +3494,10 @@ func from_dict(d: Dictionary) -> void:
 		if u["bot"] != null:
 			_demote(u)
 	units.clear()
+	searched.clear()
+	for cell: Variant in d.get("searched", []):
+		if (cell is int or cell is float) and int(cell) >= 0 and int(cell) < grid.cell_count():
+			searched[int(cell)] = true
 	bales.clear()
 	_claimed.clear()
 	_first_jobs.clear()

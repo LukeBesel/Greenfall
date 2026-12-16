@@ -64,6 +64,16 @@ func bay_orders() -> Dictionary:
 	return GameState.flags.get("bay_orders_" + PlanetSteps.planet(), {})
 
 
+func build_block_reason(type_id: String) -> String:
+	if type_id == "finder":
+		if count(type_id) > 0:
+			return tr("Your Parts Finder is already on duty.")
+		for order: Dictionary in bay_orders().values():
+			if order.get("type") == type_id:
+				return tr("A Parts Finder is already on order.")
+	return super.build_block_reason(type_id)
+
+
 func start_order(bay: BotBay, rid: String) -> bool:
 	if not crew or bay.world != world or not BotBay.built(bay.key) or not can_build(rid):
 		return false
@@ -95,6 +105,8 @@ func advance_orders(delta: float) -> void:
 func release_role(bay: BotBay, rid: String) -> String:
 	var order: Dictionary = bay_orders().get(bay.key, {})
 	if not crew or bay.world != world or order.get("type") != rid or not Economy.robots.has(rid):
+		return ""
+	if rid == "finder" and count(rid) > 0:
 		return ""
 	var role := join_crew(rid)
 	if role != "":
@@ -251,7 +263,7 @@ func _bay_start(bay: BotBay, hub: int, at: Vector3) -> Vector3:
 ## built at the bench. Fleet.spawn would make a flat Robot node by the globe's centre. Returns its
 ## crew record ({} with no crew or an unknown type).
 func spawn_kit(type_id: String, p_name: String) -> Dictionary:
-	if crew == null or not Economy.robots.has(type_id):
+	if crew == null or type_id == "finder" or not Economy.robots.has(type_id):
 		return {}
 	var u: Dictionary = crew.spawn(type_id, tier_of(type_id), crew.depot_of(crew.hub_cell), crew.hub_cell, p_name, join_crew(type_id))
 	crew.greet(u)

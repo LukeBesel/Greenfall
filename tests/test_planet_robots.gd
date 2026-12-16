@@ -20,11 +20,11 @@ func after_each() -> void:
 	GameState.flags = _flags
 
 
-## Every workbench type that names a planet in data/robots.json.
-func _planet_types() -> Array[String]:
+## Every specialist with a later planet body in data/robots.json.
+func _later_planet_types() -> Array[String]:
 	var out: Array[String] = []
 	for id: String in Economy.robot_order:
-		if PlanetRobots.planet_of(id) != "":
+		if PlanetRobots.planet_of(id) not in ["", "verdance"]:
 			out.append(id)
 	return out
 
@@ -39,7 +39,7 @@ func _method_names(s: Script) -> Array[String]:
 # --- Data and registry -----------------------------------------------------------------------
 
 func test_the_four_planet_robots_are_in_the_data() -> void:
-	var types: Array[String] = _planet_types()
+	var types: Array[String] = _later_planet_types()
 	for t: String in ["frost_plow", "sand_sifter", "dredger", "scrap_cutter"]:
 		assert_true(t in types, "%s names its planet in data/robots.json" % t)
 	assert_eq(PlanetRobots.planet_of("frost_plow"), "rime")
@@ -52,7 +52,7 @@ func test_the_four_planet_robots_are_in_the_data() -> void:
 
 func test_every_planet_robot_has_a_profile_a_body_and_a_real_planet() -> void:
 	var planets: Array[String] = PlanetCfg.ids(true)
-	for t: String in _planet_types() + [PlanetRobots.KEEPER]:
+	for t: String in _later_planet_types() + [PlanetRobots.KEEPER]:
 		assert_true(SphereRobotKinds.PROFILES.has(t), "%s has its own movement profile" % t)
 		assert_true(PlanetRobots.BODIES.has(t), "%s is in PlanetRobots.BODIES" % t)
 		var path: String = str(PlanetRobots.BODIES.get(t, ""))
@@ -72,7 +72,7 @@ func test_every_planet_robot_has_a_profile_a_body_and_a_real_planet() -> void:
 
 
 func test_allowed_here() -> void:
-	for t: String in _planet_types():
+	for t: String in _later_planet_types():
 		var p: String = PlanetRobots.planet_of(t)
 		assert_false(PlanetRobots.allowed_here(t), "%s is not built on Verdance" % t)
 		assert_false(PlanetRobots.allowed_here(t, 0, "verdance"))
@@ -96,7 +96,7 @@ func test_allowed_here() -> void:
 # --- The workbench gate ----------------------------------------------------------------------
 
 func test_types_for_role_on_verdance_has_no_planet_robots() -> void:
-	var types: Array[String] = _planet_types()
+	var types: Array[String] = _later_planet_types()
 	for role: String in ["clean", "skim", "haul"]:
 		for t: String in Fleet.types_for_role(role):
 			assert_false(t in types, "%s is not a %s robot on Verdance" % [t, role])
@@ -111,7 +111,7 @@ func test_types_for_role_on_verdance_has_no_planet_robots() -> void:
 func test_bench_rows_on_verdance_hold_no_planet_robot() -> void:
 	var f := Fleet.new()
 	add_child_autofree(f)
-	var types: Array[String] = _planet_types()
+	var types: Array[String] = _later_planet_types()
 	for r: Dictionary in BenchBots.rows(f, Callable()):
 		var id: String = str(r.get("id", ""))
 		for t: String in types:
@@ -137,7 +137,7 @@ func test_build_block_reason_names_the_planet() -> void:
 func test_locker_and_fabricator_leave_planet_robots_out() -> void:
 	var f := Fleet.new()
 	add_child_autofree(f)
-	var types: Array[String] = _planet_types()
+	var types: Array[String] = _later_planet_types()
 	var locker: Array[String] = LockerEditors.bot_types(f)
 	assert_eq(locker.filter(func(t: String) -> bool: return t in types), [], "the Locker on Verdance lists no planet robot")
 	if not DevHooks.has("fabricator"):
@@ -151,7 +151,7 @@ func test_locker_and_fabricator_leave_planet_robots_out() -> void:
 # --- Bodies ----------------------------------------------------------------------------------
 
 func test_every_planet_body_builds_and_animates_in_every_look() -> void:
-	for t: String in _planet_types() + [PlanetRobots.KEEPER]:
+	for t: String in _later_planet_types() + [PlanetRobots.KEEPER]:
 		if PlanetRobots.body(t) == null:
 			fail_test("%s has no body script" % t)
 			continue
@@ -191,7 +191,7 @@ func test_rebuild_to_a_verdance_type_drops_the_body_script() -> void:
 ## Budget: a later planet's robot costs well under a Verdance worker's near budget
 ## (tests/test_worker_visual.gd: under 15000 triangles and 50 draws).
 func test_every_planet_body_stays_in_budget() -> void:
-	for t: String in _planet_types() + [PlanetRobots.KEEPER]:
+	for t: String in _later_planet_types() + [PlanetRobots.KEEPER]:
 		for look: String in LOOKS:
 			var v := RobotVisual.new()
 			add_child(v)
@@ -475,3 +475,15 @@ func test_verdance_workers_keep_their_own_far_mesh() -> void:
 	assert_eq(v._far.mesh, RobotVisual._wparts["sc_far"], "the Scoopie's Blender far mesh, not a proxy")
 	remove_child(v)
 	v.free()
+
+
+func test_verdance_finder_uses_a_worker_body_and_only_searches_on_verdance() -> void:
+	assert_eq(PlanetRobots.planet_of("finder"), "verdance")
+	for planet: String in PlanetCfg.ids():
+		assert_eq(PlanetRobots.allowed_here("finder", 0, planet), planet == "verdance")
+	assert_true(SphereRobotKinds.PROFILES.has("finder"))
+	for look in ["salvage", "restored", "modern", "hover"]:
+		var v := RobotVisual.new()
+		add_child_autofree(v)
+		v.build("finder", look)
+		assert_gt(v.find_children("*", "MeshInstance3D", true, false).size(), 5)

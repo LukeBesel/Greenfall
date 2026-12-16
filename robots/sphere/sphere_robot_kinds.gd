@@ -9,6 +9,7 @@ extends RefCounted
 
 const PROFILES: Dictionary = {
 	# turn rad/s, body radius m, tilt (0 radial .. 1 on the terrain normal), hover m
+	"finder": {"turn": 3.6, "body": 0.35, "tilt": 0.8, "hover": 0.0},
 	"scoopie": {"turn": 3.6, "body": 0.35, "tilt": 0.8, "hover": 0.0},   # little tracked digger
 	"haulbug": {"turn": 2.4, "body": 0.45, "tilt": 0.9, "hover": 0.0},   # wheeled carrier: wide turns
 	"seedling": {"turn": 4.2, "body": 0.35, "tilt": 0.6, "hover": 0.0},  # nimble walker

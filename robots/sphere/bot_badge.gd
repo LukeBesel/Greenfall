@@ -13,6 +13,7 @@ const FAR_M: float = 70.0
 const GREY := Color(0.62, 0.63, 0.66)
 const AMBER := Color(1.0, 0.62, 0.12)
 const ROLE_COL: Dictionary = {
+	"find": Color("#cf89ff"),
 	"clean": Color(1.0, 0.72, 0.3), "haul": Color(0.45, 0.72, 1.0), "plant": Color(0.55, 0.9, 0.5),
 	"water": Color(0.4, 0.9, 0.95), "skim": Color(0.35, 0.85, 0.75),
 }
