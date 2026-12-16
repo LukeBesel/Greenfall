@@ -1904,7 +1904,16 @@ static func _restart_yard(order: int) -> void:
 		await Towns._clean_until(func() -> bool: return GameState.can_afford_all(bill), "saving for " + landmark, true)
 		if not WalkOpening._fails.is_empty():
 			return
-	await Towns._walk(hp.landmark(site)["pos"], landmark, 6.0)
+	# A gantry can be behind solid machinery. Stop when the named
+	# interaction is offered, even if the walker cannot reach its foot.
+	var target: Vector3 = hp.landmark(site)["pos"]
+	var at_console := func() -> bool:
+		return (hp.site == site and WalkOpening._input_on()
+			and WalkOpening._p.global_position.distance_to(target) <= HubPurpose.LANDMARK_REACH_M
+			and WalkOpening._shown_prompt().contains(landmark))
+	await WalkOpening._walk_to(func() -> Vector3: return target, at_console, landmark, 4.8, 150.0)
+	if not WalkOpening._fails.is_empty():
+		return
 	var parts := GameState.get_currency("parts").to_float()
 	await Towns._pay(bill, landmark)
 	var gift := float(HubPlan.entry(hp.planet, site).get("gift", {}).get("parts", 0))
