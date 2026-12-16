@@ -128,10 +128,13 @@ func _landing_berth() -> void:
 		# The workshop aisle sits west of the berth, beside the cabin.
 		_berth_ramp(a, bs * Vector3(-8.65, 0, 0), bs * Basis(Vector3.UP, PI), 2.7)
 	else:
-		_berth_ramp(a, o, bs, 4.0)
-		if site_id == "hub_stilts":
+		_berth_ramp(a, o, bs, 11.0 if site_id == "wreck" else 4.0)
+		if site_id in ["hub_stilts", "wreck"]:
 			# The workshop and the Bay approach the ship from starboard.
 			_berth_ramp(a, o, bs * Basis(Vector3.UP, PI * 0.5), 10.0)
+		if site_id == "wreck":
+			# The Barge Stack approach also reaches the aft side.
+			_berth_ramp(a, o, bs * Basis(Vector3.UP, PI), 10.0)
 	TideProps.flush(self, a, "always").name = "RocketBerth"
 
 
@@ -172,6 +175,7 @@ func _site_water(r: float) -> void:
 	ocean_mat = ShaderMaterial.new()
 	ocean_mat.shader = preload(DIR + "ocean.gdshader")
 	ocean_mat.set_shader_parameter("local_space", true)
+	ocean_mat.set_shader_parameter("site_radius", r)
 	ocean_mat.set_shader_parameter("grid_radius", -1)
 	ocean_mat.set_shader_parameter("hex_size", 10.0)
 	ocean_mat.set_shader_parameter("wave_nrm", AssetLib.tex("rubble", "nor_gl"))

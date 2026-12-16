@@ -107,6 +107,24 @@ static func set_rust(env: Node, stage: int, restore: float) -> void:
 	mats["_kit_state"] = st
 
 
+# One shared tuft mesh, one draw per group of beds. Keep the roots in
+# the soil when the entire vessel lists. No new draws for a ruined site.
+static func _salt_grass(env: Node, plants: Array[Transform3D]) -> void:
+	var grass := MultiMeshInstance3D.new()
+	grass.name = "SaltGrass"
+	grass.multimesh = KitMesh._multimesh(KitMesh.grass_tuft(15, 0.68), plants)
+	grass.material_override = KitMat.foliage()
+	grass.visibility_range_end = 100.0
+	grass.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_g(env, "green").add_child(grass)
+
+
+static func _plant(plants: Array[Transform3D], bs: Basis, root: Vector3, spread: float, height: float) -> void:
+	var turn := plants.size() * 2.399963
+	var frame := Basis(Vector3.UP, turn) * Basis.from_scale(Vector3(spread, height, spread))
+	plants.append(Transform3D(bs * frame, root))
+
+
 static func _g(env: Node, g: String) -> Node3D:
 	return (env.get("_groups") as Dictionary)[g]
 
@@ -279,14 +297,23 @@ static func barge(env: Node, p: Vector3, yaw: float) -> void:
 	for k: int in 6:
 		var dz: float = rng.randf_range(-16.0, 18.0)
 		box(ruin, o, bs, Vector3(rng.randf_range(-4.5, 4.5), deck.call(dz) + 0.15, dz), Vector3(rng.randf_range(0.8, 2.0), 0.12, rng.randf_range(0.5, 1.4)), m(env, "steel"), Vector3(rng.randf_range(-15, 15), rng.randf() * 360.0, rng.randf_range(-15, 15)))
+	var plants: Array[Transform3D] = []
 	# Restored: planters in the hoppers, solar on the wheelhouse, string lights mast -> bow.
 	for k: int in 4:
 		var hz: float = -11.0 + k * 7.6
 		var y: float = deck.call(hz)
 		box(grn, o, bs, Vector3(0, y + 1.0, hz), Vector3(7.6, 0.2, 5.2), m(env, "soil"))
-		for j: int in 5:
-			var s: float = rng.randf_range(0.7, 1.3)
-			add_mesh(grn, m(env, "leaf"), env.call("_lumpy", 5 + j % 3, 0.5, 3.0), Transform3D(bs * Basis.from_scale(Vector3(s * 1.3, s, s * 1.3)), o + bs * Vector3(rng.randf_range(-2.8, 2.8), y + 1.4, hz + rng.randf_range(-1.8, 1.8))))
+		# Two staggered rows of five colonies. Use only three draws per
+		# colony to preserve the site's seeded debris and layout sequence.
+		for j in 5:
+			var height := rng.randf_range(0.85, 1.65)
+			var x := (j - 2) * 1.4 + rng.randf_range(-0.15, 0.15)
+			var offset := rng.randf_range(-0.32, 0.32)
+			for row in [-1.0, 1.0]:
+				var root := Vector3(x, y + 1.08, hz + offset + row * 1.15)
+				_plant(plants, bs, o + bs * root, 2.55, height * (1.0 + row * offset))
+				_plant(plants, bs, o + bs * (root + Vector3(0.37, 0, -row * 0.62)), 1.68, height * 0.65)
+	_salt_grass(env, plants)
 	for k: int in 3:
 		box(grn, o, bs, Vector3(-3.0 + k * 3.0, wy + 6.45, wz - 0.4), Vector3(2.6, 0.08, 3.4), m(env, "solar"), Vector3(-10, 0, 0))
 	var bulb := SphereMesh.new()
@@ -519,6 +546,7 @@ static func shack(env: Node, a: KitMesh.Builder, grn: KitMesh.Builder, fut: KitM
 	lamp(a, grn, o, bs, Vector3(hx * 0.4, 2.55, hz + 0.05), Vector3(0, 0, 1), m(env, "steel"), m(env, "lamp_warm"))
 	# Windows: frame, glass, sill, shutters; lit glass in the green group.
 	var wins: Array = [[Vector3(-hx * 0.4, 1.6, hz), Vector3(0, 0, 1)], [Vector3(-hx * 0.2, 1.6, -hz), Vector3(0, 0, -1)], [Vector3(hx, 1.6, 0), Vector3(1, 0, 0)]]
+	var plants: Array[Transform3D] = []
 	for w: Array in wins:
 		var wp: Vector3 = w[0]
 		var wn: Vector3 = w[1]
@@ -532,7 +560,9 @@ static func shack(env: Node, a: KitMesh.Builder, grn: KitMesh.Builder, fut: KitM
 			box(a, o, bs, wp + wn * 0.1 + side * s2 * 0.82, Vector3(0.42, 1.05, 0.06), m(env, "teal" if paint != "teal" else "orange"), Vector3(0, yaw_d + s2 * 12.0, 0), 0.02)
 		box(grn, o, bs, wp + wn * 0.32 + Vector3(0, -0.72, 0), Vector3(1.2, 0.26, 0.3), m(env, "timber"), Vector3(0, yaw_d, 0))
 		for k: int in 3:
-			add_mesh(grn, m(env, "leaf"), env.call("_lumpy", 5 + k, 0.5, 3.0), Transform3D(bs * Basis.from_scale(Vector3(0.28, 0.24, 0.2)), o + bs * (wp + wn * 0.32 + side * (k - 1) * 0.36 + Vector3(0, -0.5, 0))))
+			var root := wp + wn * 0.32 + side * (k - 1) * 0.36 + Vector3(0, -0.60, 0)
+			_plant(plants, bs, o + bs * root, 0.64, 0.52 if k == 1 else 0.38)
+	_salt_grass(env, plants)
 	# AC box, stove pipe with a cap, a little antenna.
 	box(a, o, bs, Vector3(-hx - 0.4, 1.0, -hz * 0.3), Vector3(0.7, 0.8, 1.1), m(env, "cream"))
 	vent(a, o, bs, Vector3(-hx - 0.76, 1.0, -hz * 0.3), 0.6, 0.6, Vector3(-1, 0, 0), m(env, "steel"), m(env, "dark"))
@@ -714,6 +744,7 @@ static func raft(env: Node) -> void:
 	env.call("_scatter_models", ["Barrel_01", "old_tyre", "trashbag", "wooden_crate_02", "plastic_jerrycan", "metal_trash_can", "cardboard_box_01", "lifebuoy"], heap, _g(env, "ruin"), 200.0)
 	for k: int in 7:
 		box(ruin, o, bs, Vector3(rng.randf_range(-9, 9), y + 0.1, rng.randf_range(-6, 6)), Vector3(rng.randf_range(1.0, 2.2), 0.06, rng.randf_range(0.6, 1.2)), m(env, ["red", "steel", "teal"][k % 3]), Vector3(rng.randf_range(-8, 8), rng.randf() * 360.0, rng.randf_range(-8, 8)), 0.02)
+	var plants: Array[Transform3D] = []
 	# Restored: planter boxes with greens, solar on the store roof, bunting.
 	for k: int in 5:
 		var pp := Vector3(-8.0 + k * 4.0, y, 5.6)
@@ -721,7 +752,8 @@ static func raft(env: Node) -> void:
 		box(grn, o, bs, pp + Vector3(0, 0.58, 0), Vector3(1.45, 0.06, 0.66), m(env, "soil"))
 		for j: int in 3:
 			var s: float = rng.randf_range(0.3, 0.5)
-			add_mesh(grn, m(env, "leaf"), env.call("_lumpy", 5 + j, 0.55, 3.0), Transform3D(bs * Basis.from_scale(Vector3(s * 1.2, s, s)), o + bs * (pp + Vector3(-0.5 + j * 0.5, 0.75, 0))))
+			_plant(plants, bs, o + bs * (pp + Vector3(-0.5 + j * 0.5, 0.60, 0)), 1.12, s * 2.0)
+	_salt_grass(env, plants)
 	var bulb := SphereMesh.new()
 	bulb.radius = 0.08
 	bulb.height = 0.16

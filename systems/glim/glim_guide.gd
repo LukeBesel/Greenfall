@@ -521,17 +521,18 @@ func task_cue(d: Dictionary, target: Dictionary, ob: Objectives) -> Dictionary:
 		if d.has("_yard_price") and target.get("to") == "":
 			return {}  # Wait until the building spot actually has a marker.
 		return town_cue(ob, d)
-	if id == "ochre_power":
-		var next := ob.ochre_survey_stop()
+	if Objectives.offers_survey_flight(d):
+		var next := ob.survey_stop()
 		if next < 0:
 			return {}
 		var sites := OrbitSites.of(ob.world)
-		var reward := Currencies.cost_text(HubPlan.entry("ochre", next).get("gift", {}))
+		var region := sites.purpose.planet
+		var reward := Currencies.cost_text(HubPlan.entry(region, next).get("gift", {}))
 		if reward.is_empty():
 			return {}
-		cue["id"] = "ochre_power/%d" % next
-		var town := HubPlan.hub_name("ochre", next)
-		var work := _trade_tip(ob, sites.purpose, next, town) if target.get("to") == "hex" else ""
+		cue["id"] = "%s/%d" % [id, next]
+		var town := HubPlan.hub_name(region, next)
+		var work := _trade_tip(ob, sites.purpose, next, town) if region == "ochre" and target.get("to") == "hex" else ""
 		cue["text"] = work if work != "" else tr("Fly to {base}. Wake it to earn {reward}.").format({"base": town, "reward": reward})
 		return cue
 	if d.has("_drill_option") and target.get("to") == "hex":

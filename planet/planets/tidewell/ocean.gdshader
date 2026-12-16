@@ -43,6 +43,7 @@ uniform vec4 fish[6];
 uniform int debug_view = 0;
 // Site prefabs (sites.gd): work in the mesh's own space (a local flat patch, wherever it is
 // placed on a globe) instead of world xz; grid_radius < 0 there (no play-field hexes).
+uniform float site_radius = 0.0;
 uniform bool local_space = false;          // dev: 1 clarity, 2 depth/10, 3 state rgb              // x, z, heading, length (0 = none)
 
 #include "res://art/shaders/water_light.gdshaderinc"
@@ -165,6 +166,11 @@ void fragment() {
 		// Open sea: patches clear first near the field and the islands as the planet heals.
 		float patchy = fbm3(p * 0.004 + 3.0);
 		clarity = clamp(restore * 1.25 - patchy * 0.35 - smoothstep(200.0, 1400.0, r) * 0.15 * (1.0 - restore), 0.0, 1.0);
+		// Let restored shoals grade into the surrounding turbid water.
+		if (site_radius > 0.0) {
+			float edge = r / site_radius + (patchy - 0.5) * 0.18;
+			clarity *= 1.0 - smoothstep(0.52, 0.91, edge);
+		}
 	}
 	vec2 bd = bed(p);
 	float depth = max(sea_y - bd.x, 0.02);

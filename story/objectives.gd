@@ -418,13 +418,13 @@ func _refresh_route() -> void:
 			route = _return_trip()
 			if route.is_empty():
 				route = _return_yard(gi)
-	elif not settled and chain[step].get("id") in ["ochre_power", "ochre_exit"]:
+	elif not settled and yard_survey(chain[step]):
 		# A pilot can work ahead of 10% or choose the extra towns before
 		# 15%. Keep the real survey step, so crossing either threshold,
 		# leaving the town or paying its repair retires the local job.
 		var sites := OrbitSites.of(world)
 		var hp := sites.purpose if sites else null
-		if hp and hp.planet == "ochre" and hp.site > 0 and not HubPlan.woken(hp.site) \
+		if hp and hp.planet == PlanetSteps.planet() and hp.site > 0 and not HubPlan.woken(hp.site) \
 				and HubPlan.listed(hp.planet, hp.site) and not hp.current_step(hp.site).is_empty() \
 				and value_of(chain[step]) < target_of(chain[step]):
 			visit = hp.site
@@ -1362,17 +1362,27 @@ static func survey_progress(counts: Vector2i, target: float, expanded: bool) -> 
 	return [share / maxf(target, 0.0001), text]
 
 
+## Survey milestones where an early visit can count for a later story step.
+static func yard_survey(def: Dictionary) -> bool:
+	return def.get("id") in ["ochre_power", "ochre_exit", "tw_pct10", "tw_pct15"]
+
+
+static func offers_survey_flight(def: Dictionary) -> bool:
+	return def.get("id") in ["ochre_power", "tw_pct10", "tw_pct15"]
+
+
 ## Keep Juno's optional invitation and the rocket's default button together.
 ## The survey itself still tracks cleaned land and points to nearby work.
-func ochre_survey_stop() -> int:
+func survey_stop() -> int:
+	var planet := PlanetSteps.planet()
 	var sites := OrbitSites.of(world)
-	if not sites or not sites.purpose or sites.purpose.planet != "ochre" or not sites.rocket_unlocked():
+	if not sites or not sites.purpose or sites.purpose.planet != planet or not sites.rocket_unlocked():
 		return -1
 	var here := sites.purpose.site
 	if here < 0 or here != sites.rocket_site() or (here > 0 and not HubPlan.woken(here)):
 		return -1
-	var next := HubPlan.next_site("ochre")
-	if next <= 0 or HubPlan.at_limit("ochre") or not HubPlan.listed("ochre", next):
+	var next := HubPlan.next_site(planet)
+	if next <= 0 or HubPlan.at_limit(planet) or not HubPlan.listed(planet, next):
 		return -1
 	return next
 
@@ -1380,9 +1390,9 @@ func ochre_survey_stop() -> int:
 ## Follow a named flight or the card's "Back to" repair after a supply
 ## trip. A visited town remains open even at the ship's supply limit.
 func flight_destination(def: Dictionary) -> String:
-	if def.get("id") == "ochre_power":
-		var stop := ochre_survey_stop()
-		return HubPlan.hub_name("ochre", stop) if stop > 0 else ""
+	if offers_survey_flight(def):
+		var stop := survey_stop()
+		return HubPlan.hub_name(PlanetSteps.planet(), stop) if stop > 0 else ""
 	var sid := str(def.get("id", ""))
 	var repair: bool = sid.begins_with("hub_wake_") and def.get("key") == "hubs_woken"
 	var planet := PlanetSteps.planet()
@@ -1821,7 +1831,7 @@ func complete() -> void:
 	if step < chain.size() and chain[i].get("id") in ["hex3", "hex10"] \
 			and chain[step].get("id") in ["robot2", "haul"] and value_of(chain[step]) >= target_of(chain[step]):
 		step += 1
-	if chain[i].get("id") == "ochre_power":
+	if offers_survey_flight(chain[i]):
 		# Early flights and repairs already had their moment and their gift.
 		# Resume at the first unpaid step, just as Continue would.
 		while step < chain.size() and PlanetSteps.is_hub_step(chain[step]) and value_of(chain[step]) >= target_of(chain[step]):
@@ -3057,7 +3067,7 @@ func chapter() -> int:
 func chapter_label() -> String:
 	# Ochre has no chapter headings. Keep the underlying survey visible
 	# in expanded Goals while the card tracks this town's local work.
-	if _visiting_yard > 0 and step < chain.size() and chain[step].get("id") in ["ochre_power", "ochre_exit"]:
+	if _visiting_yard > 0 and step < chain.size() and yard_survey(chain[step]):
 		return task_title(chain[step])
 	return Chapters.label(chapter()) if _home_route.is_empty() else ""
 
@@ -3875,7 +3885,7 @@ const GARDEN_RADIO := "Take your rocket to Garden Row. The Windpump has a spare 
 func _travel_step(def: Dictionary) -> Dictionary:
 	# The local beam still offers cleaning. Keep the other option readable
 	# after Juno's one-time flight invitation fades or a save is reloaded.
-	if def.get("id") == "ochre_power":
+	if offers_survey_flight(def):
 		var town := flight_destination(def)
 		if not town.is_empty():
 			var survey := def.duplicate()

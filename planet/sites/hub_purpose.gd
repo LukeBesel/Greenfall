@@ -714,7 +714,7 @@ func _card_says_it() -> bool:
 		return true
 	# On Ochre this trip is optional while the survey fills. Juno names
 	# the next reward and the objective keeps the flight advice available.
-	if def.get("id") in ["ochre_power", "ochre_exit"] and HubPlan.woken(site) and not HubPlan.at_limit(planet):
+	if Objectives.yard_survey(def) and HubPlan.woken(site) and not HubPlan.at_limit(planet):
 		return true
 	# At a repaired main base the next step may still be research, a
 	# base level or a rocket upgrade. Leave the route to the objective.

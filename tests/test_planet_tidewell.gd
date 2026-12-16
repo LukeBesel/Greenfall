@@ -230,7 +230,7 @@ func test_rocket_berths_support_the_gear_and_the_way_out() -> void:
 				last = y
 		if id != "hub_raft":
 			assert_lt(last - site.global_position.y, SiteReach.STEP_UP_M, id + " can be boarded again")
-		if id == "hub_stilts":
+		if id in ["hub_stilts", "wreck"]:
 			for lane: float in [-3.0, 0.0, 3.0]:
 				last = pad.origin.y
 				for i in 10:

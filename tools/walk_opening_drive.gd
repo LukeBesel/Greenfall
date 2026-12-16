@@ -260,7 +260,7 @@ static func run() -> void:
 	if mode in ["tidewell-clean", "tidewell-wake"]:
 		await WalkOpening._wait(func() -> bool: return WalkOpening._input_on() and WalkOpening._ob.revealed, 45.0)
 		var order := int(DevHooks.get_f("walk-yard-order", 2))
-		WalkOpening._check(Homeward.current_planet() == 2 and WalkOpening._ob.current().get("id") == "hub_wake_%d" % order,
+		WalkOpening._check(Homeward.current_planet() == 2 and WalkOpening._ob.current().get("id") in ["hub_wake_%d" % order, "visit_%d" % WalkOpening._ob.plan_site(order)],
 			"Continue restores the local Tidewell repair")
 		if WalkOpening._fails.is_empty():
 			if mode == "tidewell-clean":
@@ -271,7 +271,7 @@ static func run() -> void:
 	if mode == "tidewell-fly":
 		await WalkOpening._wait(func() -> bool: return WalkOpening._input_on() and WalkOpening._ob.revealed, 45.0)
 		var order := int(DevHooks.get_f("walk-yard-order", 2))
-		WalkOpening._check(Homeward.current_planet() == 2 and WalkOpening._ob.current().get("id") == "hub_fly_%d" % order,
+		WalkOpening._check(Homeward.current_planet() == 2 and (WalkOpening._ob.current().get("id") == "hub_fly_%d" % order or Objectives.offers_survey_flight(WalkOpening._ob.current())),
 			"Continue names the requested Tidewell flight")
 		if WalkOpening._fails.is_empty():
 			await _yard_flight(order)
@@ -1707,7 +1707,7 @@ static func _yard_flight(order: int) -> void:
 	var target := ob.plan_site(order)
 	var sites := WalkOpening._so.sites
 	var town := sites.site_name(target)
-	var survey: bool = ob.current().get("id") == "ochre_power"
+	var survey: bool = Objectives.offers_survey_flight(ob.current())
 	if survey:
 		WalkOpening._check(Objectives.step_why(ob.current()).contains(town), "the survey keeps " + town + " in view")
 	WalkOpening._check(ob.flight_destination(ob.current()) == town and (survey or ob.progress()[1] == town),

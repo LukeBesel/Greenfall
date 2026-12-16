@@ -2006,3 +2006,50 @@ func test_tidewell_pump_routes_to_salt_until_funded() -> void:
 	assert_string_contains(o.current().desc, "Fly to Saltpan Landing")
 	assert_true(o.step_target(o.current()).get("fly_home", false))
 	PlanetCfg.current = planet
+
+
+func test_tidewell_survey_can_visit_the_next_base_then_resume_without_skipping_cleanup() -> void:
+	var old := PlanetCfg.current
+	PlanetCfg.current = "tidewell"
+	HubPlan.active_planet = "tidewell"
+	GameState.flags = {"rocket_tier": 3}
+	GameState.stats = {"hubs_seen": 3, "hubs_woken": 3}
+	GameState.orbit.merge({"rocket_owned": true, "rocket_site": 3}, true)
+	var yard := _garden_row()
+	yard.planet = "tidewell"
+	yard.sm.planet_id = yard.planet
+	yard.sm.cells = SphereCells.new(100)
+	yard.sm.built.resize(10)
+	yard.sm.built[3] = 1
+	yard.sm.regions[3] = PackedInt32Array(range(10, 100))
+	yard.sm.regions[4] = PackedInt32Array(range(10))
+	for h in 100:
+		yard.sm._region_of[h] = 4 if h < 10 else 3
+	var o := _yard_card(yard, "")
+	var w := o.world as TravelWorld
+	w.objectives = o
+	yard.so = w.orbit
+	yard.site = 3
+	for i in [1, 2, 3]:
+		HubPlan.state(i).merge({"seen": true, "woken": true}, true)
+	o.chain = PlanetSteps.objectives([], "tidewell")
+	while o.chain[o.step].id != "tw_pct10":
+		o.step += 1
+	o._refresh_route()
+	assert_eq(o.flight_destination(o.current()), "Coral Reach")
+	assert_eq(o.step_target(o.current()).to, "hex")
+	var guide := GlimDirector.GuideVoice.new()
+	assert_string_contains(guide.task_cue(o.current(), {}, o).text, "Coral Reach")
+	GameState.flags.rocket_tier = 1
+	assert_eq(o.flight_destination(o.current()), "", "no invitation beyond the ship's capacity")
+	GameState.flags.rocket_tier = 3
+	yard.site = 4
+	HubPlan.state(4).merge({"seen": true, "base": 0}, true)
+	GameState.orbit.rocket_site = 4
+	o._refresh_route()
+	assert_eq(o.current().id, "visit_4")
+	assert_eq(o.chain[o.step].id, "tw_pct10")
+	HubPlan.state(4).woken = true
+	o._refresh_route()
+	assert_eq(o.current().id, "tw_pct10")
+	PlanetCfg.current = old

@@ -123,3 +123,24 @@ func test_hull_faces_the_camera_from_outside_on_both_beams_and_stern() -> void:
 			assert_lt(facing.z, 0.0, "transom faces aft")
 			checked["stern"] = true
 	assert_eq(checked.size(), 3)
+
+
+func test_tidewell_beds_grow_only_after_restoration_and_share_a_mesh() -> void:
+	var blade_mesh: Mesh
+	for id: String in ["wreck", "hub_raft"]:
+		var root := Node3D.new()
+		add_child_autofree(root)
+		var site := TideSite.place(id, root, 0, 0.0, {"water_radius": 52.5})
+		assert_eq(site.ocean_mat.get_shader_parameter("site_radius"), 52.5)
+		var beds := site.find_children("SaltGrass*", "MultiMeshInstance3D", true, false)
+		assert_gt(beds.size(), 0)
+		for bed: MultiMeshInstance3D in beds:
+			assert_false(bed.is_visible_in_tree())
+			if not blade_mesh:
+				blade_mesh = bed.multimesh.mesh
+			assert_same(bed.multimesh.mesh, blade_mesh)
+			assert_gt(bed.multimesh.instance_count, 0)
+		for stage in [1, 2, 0]:
+			site.set_state(stage, float(stage > 0))
+			for bed: MultiMeshInstance3D in beds:
+				assert_eq(bed.is_visible_in_tree(), stage > 0)
