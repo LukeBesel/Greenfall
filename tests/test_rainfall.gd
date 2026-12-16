@@ -152,3 +152,10 @@ func test_ground_soaks_fast_and_dries_slowly() -> void:
 	for i: int in 200:
 		w = Rainfall.soak(w, 0.0, 1.0)
 	assert_eq(w, 0.0, "dry again in under five minutes")
+
+
+func test_snow_front_preserves_settling_and_reduced_motion() -> void:
+	var gust := Rainfall.snow_drift(3.5,1.0,false)
+	assert_gt(gust.x,Rainfall.snow_drift(0,1.0,false).x)
+	assert_lt(gust.y,0.0)
+	assert_eq(Rainfall.snow_drift(3.5,1.0,true),Rainfall.snow_drift(0,0.1,true))

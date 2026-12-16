@@ -4,6 +4,7 @@ extends SubViewportContainer
 ## a dark floor disc with a thin cyan ring, and the model slowly turning. set_model(node) swaps it.
 
 var _vp: SubViewport
+var _projection: Node3D
 var _pivot: Node3D
 var _cam: Camera3D
 var _t: float = 0.0
@@ -73,32 +74,71 @@ func set_model(n: Node3D) -> void:
 func _process(delta: float) -> void:
 	_t += delta
 	_pivot.rotation.y = _t * spin
+	if _projection and not Settings.reduced_motion:
+		_projection.rotate_y(minf(delta,0.05)*0.46)
 
 ## Smaller turntable for a seated animal. Keep the paws grounded and
 ## leave the existing flying model previews untouched.
 func pet_stage() -> void:
 	_vp.transparent_bg = true
 	_key.light_energy = 0.58
-	_ring.scale = Vector3.ONE * 0.55
-	_key.shadow_enabled = true
-	_key.directional_shadow_max_distance = 5
+	_ring.hide()
 	_key.light_color = Color("ffe9ca")
-	var stage := MeshInstance3D.new()
-	var disc := CylinderMesh.new()
-	disc.top_radius = 0.58
-	disc.bottom_radius = 0.55
-	disc.height = 0.06
-	disc.radial_segments = 64
-	stage.mesh = disc
-	stage.position.y = -0.033
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color("121e2b")
-	mat.roughness = 0.74
-	stage.material_override = mat
-	_vp.add_child(stage)
+	_projection = Node3D.new()
+	_vp.add_child(_projection)
+	_build_projection()
+	# Soft contact under the body as well as the key light's cast shadow.
+	var shade := MeshInstance3D.new()
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(0.83,0.96)
+	shade.mesh = plane
+	shade.position.y = 0.001
+	shade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var falloff := GradientTexture2D.new()
+	falloff.gradient = Gradient.new()
+	falloff.gradient.colors = PackedColorArray([Color(0.01,0.08,0.1,0.82),Color(0,0,0,0)])
+	falloff.fill = GradientTexture2D.FILL_RADIAL
+	falloff.fill_from = Vector2(0.5,0.5)
+	falloff.fill_to = Vector2(1,0.5)
+	var contact := StandardMaterial3D.new()
+	contact.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	contact.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	contact.albedo_texture = falloff
+	shade.material_override = contact
+	_vp.add_child(shade)
 	var edge := OmniLight3D.new()
 	edge.position = Vector3(0.6, 0.85, -0.6)
 	edge.light_color = Color("54e6ff")
 	edge.light_energy = 0.48
 	edge.omni_range = 1.25
 	_vp.add_child(edge)
+
+
+func _build_projection() -> void:
+	# A single draw for both interrupted light tracks. No opaque plinth.
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in 192:
+		var a := i*TAU/192
+		var col := Color("73edff") if i%64>4 else Color("ffc375")
+		for band in 2:
+			if (band==0 and i%64>=52) or (band==1 and i%3!=0):
+				continue
+			var r := 0.49+band*0.035
+			var w := 0.005 if band==0 else (0.033 if i%12==0 else 0.012)
+			var end := a+(0.033 if band==0 else 0.011)
+			var start_dir := Vector3(cos(a),0,sin(a))
+			var end_dir := Vector3(cos(end),0,sin(end))
+			for p in [start_dir*r,end_dir*r,end_dir*(r+w),start_dir*r,end_dir*(r+w),start_dir*(r+w)]:
+				st.set_color(col)
+				st.add_vertex(p)
+	var arc := MeshInstance3D.new()
+	arc.mesh = st.commit()
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mat.vertex_color_use_as_albedo = true
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.albedo_color.a = 0.84
+	arc.material_override = mat
+	_projection.add_child(arc)

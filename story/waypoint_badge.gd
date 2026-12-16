@@ -146,11 +146,15 @@ static func draw_badge(item: CanvasItem, bench: bool, stem: bool = true) -> void
 	if stem:
 		item.draw_line(Vector2(0, 16), Vector2(0, 26), Color(INK, 0.75), 3.0, true)
 		item.draw_line(Vector2(0, 16), Vector2(0, 26), LIGHT, 1.4, true)
-	item.draw_polyline(rim, Color(GOLD, 0.12), 8.0, true)
+	HoloFrame.light(item,Vector2.ZERO,Vector2(31,28),Color(GOLD,0.42))
+	item.draw_polyline(rim, Color(GOLD, 0.16), 7.0, true)
 	item.draw_colored_polygon(rim.slice(0, 8), Color(INK, 0.94))
 	item.draw_polyline(rim, Color(INK, 0.82), 3.8, true)
 	item.draw_polyline(rim, GOLD, 1.8, true)
-	item.draw_line(Vector2(-7, -12), Vector2(-2, -17), LIGHT, 1.8, true)
+	item.draw_polyline(rim.slice(6,9),LIGHT,1.4,true)
+	for side in [-1,1]:
+		var tip := Vector2(side*21,0)
+		item.draw_polyline(PackedVector2Array([tip+Vector2(-side*4,-5),tip,tip+Vector2(-side*4,5)]),GOLD,1.35,true)
 	if bench:
 		# Open jaw, shank, and eye of a diagonal spanner.
 		item.draw_line(Vector2(-5, 5), Vector2(3, -3), LIGHT, 3.5, true)
@@ -439,7 +443,13 @@ class Navigator extends Control:
 		var x := bearing_x(a)
 		var c := Vector2(x, box.position.y + 10)
 		var icon := Vector2(x, 12)
-		draw_rect(box, Color(DARK, 0.86))
+		var tl := box.position
+		var br := box.end
+		var cut := PackedVector2Array([tl+Vector2(4,0),Vector2(br.x,tl.y),br-Vector2(0,4),br-Vector2(4,0),Vector2(tl.x,br.y),tl+Vector2(0,4)])
+		draw_colored_polygon(cut,Color(DARK,0.9))
+		cut.append(cut[0])
+		draw_polyline(cut,Color(tint,0.45),1,true)
+		HoloFrame.light(self,icon,Vector2(21,17),Color(tint,0.52))
 		draw_circle(icon, 14, Color(tint, 0.19), true, -1, true)
 		draw_circle(icon, 10, DARK, true, -1, true)
 		draw_line(Vector2(x-5,box.position.y),Vector2(x+5,box.position.y),tint,1.5)

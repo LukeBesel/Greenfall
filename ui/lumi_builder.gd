@@ -37,7 +37,6 @@ var _slot: String = "presets"
 var _order: Array[String] = []
 var _root: Control
 var _preset_at := 0
-var _cycles: Control
 var _preset_title: Button
 var _preview: LumiPreview
 var _side: VBoxContainer
@@ -147,12 +146,12 @@ func _build() -> void:
 	frame.add_theme_stylebox_override("panel",StyleBoxEmpty.new())
 	HoloFrame.instrument(frame)
 	body.add_child(frame)
+	body.move_child(frame,0)
 	_preview = LumiPreview.new(Vector2i(720, 720))
 	_preview.custom_minimum_size = Vector2(240, 238)
 	_preview.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_preview.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	frame.add_child(_preview)
-	_cycles = HoloFrame.cycle_arrows(_preview,_page_preset)
 	_preview.show_style(edit)
 	var hint := UITheme.label(tr("Drag to turn  ·  Wheel to zoom"), 13, UITheme.MUTED)
 	Settings.bind_text(hint, func() -> String:  # [g4pad] the preview takes the right stick and the triggers too: say so on a pad
@@ -170,7 +169,7 @@ func _build() -> void:
 
 	var right := PanelContainer.new()
 	right.custom_minimum_size = Vector2(EDIT_W, 0)
-	right.add_theme_stylebox_override("panel", Inst.panel(14))
+	right.add_theme_stylebox_override("panel", HoloFrame.glass(0.54,0.46,10))
 	body.add_child(right)
 	var rv := VBoxContainer.new()
 	rv.add_theme_constant_override("separation", 10)
@@ -343,7 +342,6 @@ func _clear_editor() -> void:
 
 
 func _build_editor() -> void:
-	_cycles.visible = _slot == "presets"
 	_clear_editor()
 	if _slot == "presets":
 		_ed_title.text = tr("Presets")
@@ -442,7 +440,9 @@ func _build_presets() -> void:
 	_preset_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_preset_title.clip_text = true
 	_preset_title.add_theme_font_size_override("font_size",16)
+	nav.add_child(HoloFrame.step_button(-1,tr("Previous design"),_page_preset))
 	nav.add_child(_preset_title)
+	nav.add_child(HoloFrame.step_button(1,tr("Next design"),_page_preset))
 	_preset_at = maxi(0,LumiStyle.preset_ids().find(str(edit.get("bonus",""))))
 	var current_id := LumiStyle.preset_ids()[_preset_at]
 	_preset_title.text = tr(str(Designs.def(current_id).get("name",current_id)))
@@ -506,8 +506,7 @@ func _build_colors() -> void:
 			var sb := UITheme.box(c if unlocked else Color(0.12, 0.125, 0.14), Color.WHITE if on else (Color(1, 1, 1, 0.75) if lit else Color(1, 1, 1, 0.1)), 3 if on else (2 if lit else 1), 22, 0)
 			b.add_theme_stylebox_override(st, sb)
 		if not unlocked:
-			b.text = "?"
-			b.add_theme_color_override("font_color", Color(1, 1, 1, 0.45))
+			HoloFrame.mark_locked(b)
 		grid.add_child(b)
 		if _first_editor == null or on:
 			_first_editor = b

@@ -1,8 +1,11 @@
-extends VBoxContainer
+extends HBoxContainer
 ## Browse without changing the walking companion. Only the action button equips.
 const Cat := preload("res://fauna/trail_cat.gd")
 var view := ModelPreview.new(Vector2i(248,190))
 var sample := Cat.new()
+var hat_bar := HBoxContainer.new()
+var shades := HFlowContainer.new()
+var hat_label := Label.new()
 var hats := OptionButton.new()
 var hint := Label.new()
 var title := Label.new()
@@ -18,41 +21,50 @@ func _ready() -> void:
 	index = maxi(0,Cat.chosen())
 	view.spin = 0
 	view.pet_stage()
-	view.frame(2.65,0.49)
+	view.frame(2.65,0.40)
 	view.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var stage := PanelContainer.new()
 	stage.add_theme_stylebox_override("panel",StyleBoxEmpty.new())
 	stage.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	HoloFrame.instrument(stage)
-	add_child(stage)
+	add_theme_constant_override("separation",22)
+	var left := VBoxContainer.new()
+	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	left.size_flags_stretch_ratio = 0.82
+	left.custom_minimum_size.x = 288
+	add_child(left)
+	var header := HBoxContainer.new()
+	left.add_child(header)
+	header.add_child(HoloFrame.step_button(-1,tr("Previous pet"),page))
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	header.add_child(title)
+	header.add_child(HoloFrame.step_button(1,tr("Next pet"),page))
+	left.add_child(stage)
 	stage.add_child(view)
+	left.add_child(count)
+	var right := VBoxContainer.new()
+	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	right.custom_minimum_size.x = 324
+	right.add_theme_constant_override("separation",12)
+	add_child(right)
 	sample.preview = true
 	sample.rotation.y = PI - 0.22
 	sample.scale = Vector3.ONE*1.85
-	sample.position = Vector3(0.05,0,-0.045)
+	sample.position = Vector3(0.022,0,-0.045)
 	view.set_model(sample)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation",12)
-	add_child(row)
-	HoloFrame.cycle_arrows(view,page)
-	var names := VBoxContainer.new()
-	names.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(names)
-	names.add_child(title)
-	names.add_child(count)
-	for line in [title,count,hint]:
-		line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		line.add_theme_color_override("font_color",Color.WHITE if line == title else HoloFrame.EDGE)
-		line.add_theme_font_size_override("font_size",24 if line == title else (18 if line == hint else 15))
-	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	add_child(hint)
 	var tools := HBoxContainer.new()
-	tools.alignment = BoxContainer.ALIGNMENT_CENTER
-	tools.add_theme_constant_override("separation",12)
-	add_child(tools)
+	right.add_child(tools)
 	action = HoloFrame.nav_button("",equip,true)
 	HoloFrame.compact(action)
 	tools.add_child(action)
+	for line in [title,count,hint]:
+		line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER if line!=hint else HORIZONTAL_ALIGNMENT_LEFT
+		line.add_theme_color_override("font_color",Color.WHITE if line == title else HoloFrame.EDGE)
+		line.add_theme_font_size_override("font_size",22 if line == title else (18 if line == hint else 15))
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	right.add_child(hint)
+	right.add_child(HSeparator.new())
 	hats.custom_minimum_size = Vector2(128,36)
 	hats.add_theme_font_size_override("font_size",16)
 	hats.add_theme_stylebox_override("normal",HoloFrame.glass(0.9,0.6,6))
@@ -63,6 +75,16 @@ func _ready() -> void:
 			hats.add_item(tr(item.name))
 			hats.set_item_metadata(hats.item_count-1,item.id)
 	tools.add_child(hats)
+	hats.hide()
+	right.add_child(hat_bar)
+	right.add_child(shades)
+	hat_bar.add_child(HoloFrame.step_button(-1,tr("Previous hat"),page_hat))
+	hat_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hat_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hat_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hat_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	hat_bar.add_child(hat_label)
+	hat_bar.add_child(HoloFrame.step_button(1,tr("Next hat"),page_hat))
 	var orbit := world.get("orbit") as SliceOrbit if world else null
 	if orbit:
 		encounters = orbit.get_node_or_null("PetFriends") as Encounters
@@ -75,6 +97,43 @@ func _ready() -> void:
 			_update())
 	_update()
 
+func page_hat(step: int) -> void:
+	if not hats.disabled and index == Cat.chosen():
+		hats.item_selected.emit(posmod(hats.selected+step,hats.item_count))
+
+
+func _refresh_colors() -> void:
+	for old in shades.get_children():
+		shades.remove_child(old)
+		old.queue_free()
+	shades.visible = hat_bar.visible
+	if not shades.visible:
+		return
+	var current := Glim.look("hats",Cat.current_hat())
+	if not current.has("color"):
+		return
+	for i in range(1,hats.item_count):
+		var item := Glim.look("hats",hats.get_item_metadata(i))
+		if item.get("shape","") != current.get("shape","") or not item.has("color"):
+			continue
+		var reverse: bool = item.get("backward",false) != current.get("backward",false)
+		if reverse and item.color != current.color:
+			continue
+		var b := Button.new()
+		b.tooltip_text = hats.get_item_text(i)
+		b.accessibility_name = b.tooltip_text
+		b.custom_minimum_size = Vector2(38,38)
+		if reverse:
+			b.text = tr("Backward") if item.get("backward",false) else tr("Forward")
+			Inst.secondary(b)
+		else:
+			var tint := Color.html(str(item.color))
+			b.add_theme_stylebox_override("normal",Inst.box(tint,Color.WHITE if hats.selected==i else Inst.INK,2,4))
+			b.add_theme_stylebox_override("hover",Inst.box(tint.lightened(0.12),HoloFrame.EDGE,2,4))
+		b.pressed.connect(func() -> void: hats.item_selected.emit(i))
+		shades.add_child(b)
+
+
 var turn: Tween
 
 func page(step: int) -> void:
@@ -82,11 +141,11 @@ func page(step: int) -> void:
 	_update()
 	if turn and turn.is_valid():
 		turn.kill()
-	sample.rotation.y = PI - 0.22
+	var facing := sample.rotation.y
 	if not Settings.reduced_motion:
 		sample.rotation.y += step * 0.44
 		turn = create_tween()
-		turn.tween_property(sample,"rotation:y",PI - 0.22,0.32).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		turn.tween_property(sample,"rotation:y",facing,0.32).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
 func _track() -> void:
 	if is_instance_valid(encounters):
@@ -102,6 +161,9 @@ func _update() -> void:
 	var known := Cat.owned(index)
 	var walking := index == Cat.chosen()
 	sample.trial = index
+	# The longer torso reads better in three-quarter view.
+	sample.rotation.y = PI - (0.42 if index < 6 or index == 10 else 0.22)
+	sample.scale = Vector3.ONE * (1.55 if index == 10 else 1.85)
 	sample.refresh()
 	title.text = "%s   ·   %s" % [Cat.NAMES[index],tr(Cat.COATS[index])]
 	count.text = "%02d   /   %02d" % [index+1,Cat.NAMES.size()]
@@ -119,7 +181,9 @@ func _update() -> void:
 	action.visible = known
 	action.set_meta("selected",walking)
 	action.queue_redraw()
-	hats.visible = walking
+	hat_bar.visible = walking and hats.item_count > 1
+	hat_label.text = tr("Hat")+"   ·   "+hats.get_item_text(hats.selected)
+	_refresh_colors()
 	route.set_meta("selected",Waypoint.personal_pet() == Cat.NAMES[index])
 	route.queue_redraw()
 	action.text = tr("Walking together") if walking else (tr("Walk together") if known else tr("Not yet friends"))

@@ -159,3 +159,20 @@ func test_rocket_trials_leave_the_worn_paint_alone_and_only_an_affordable_action
 	detail.set_category("paints")
 	assert_eq(detail._sel, "paints_coral")
 	await wait_process_frames(2)
+
+
+func test_locker_arrows_wrap_and_skip_locked_categories() -> void:
+	var panel := _panel()
+	await wait_process_frames(3)
+	var rail := panel._rail
+	var previous := rail.get_child(0) as Button
+	var next := rail.get_child(2) as Button
+	assert_true(previous.is_visible_in_tree())
+	assert_true(next.is_visible_in_tree())
+	previous.pressed.emit()
+	assert_eq(panel.editing(),"cats")
+	next.pressed.emit()
+	assert_eq(panel.editing(),"target:lumi")
+	assert_lt(panel._who_btns[0].size.x,130.0)
+	assert_lt(rail.get_child(1).size.x,panel.size.x-95.0)
+	await wait_process_frames(2)

@@ -9,7 +9,7 @@ const CUT: int = 12
 
 
 static func glass(_alpha: float = GLASS_A, _edge_a: float = 0.55, pad: int = 12, _cut: int = CUT) -> StyleBoxFlat:
-	var plate := Inst.box(Color(0.034,0.107,0.16,clampf(_alpha,0.55,0.88)),Color(EDGE,_edge_a*0.6),1,pad)
+	var plate := Inst.box(Color(0.034,0.107,0.16,clampf(_alpha,0.3,0.88)),Color(EDGE,_edge_a*0.6),1,pad)
 	plate.shadow_color = Color(0.0,0.01,0.035,0.45)
 	plate.shadow_size = 5
 	return plate
@@ -127,6 +127,39 @@ static func nav_button(title: String, action: Callable, wide := false) -> Button
 	return b
 
 
+static func mark_locked(b: Button) -> void:
+	b.custom_minimum_size.x = maxf(38,b.custom_minimum_size.x)
+	b.accessibility_name = TranslationServer.translate("Locked") + " " + b.text
+	b.set_meta("locked",true)
+	if not b.text.is_empty():
+		b.add_theme_constant_override("outline_size",1)
+		b.text = "      "+b.text
+	b.draw.connect(func() -> void:
+		var c := Vector2(14 if not b.text.is_empty() else b.size.x*0.5,b.size.y*0.5)
+		draw_lock(b,c))
+
+
+static func draw_lock(item: CanvasItem,c: Vector2) -> void:
+	var tint := Color("b7dfec")
+	item.draw_arc(c+Vector2.UP*2,4,PI,TAU,16,tint,1.8,true)
+	item.draw_rect(Rect2(c+Vector2(-6,-2),Vector2(12,9)),tint)
+	item.draw_circle(c+Vector2.DOWN*2,1.5,Color("0c202b"),true,-1,true)
+
+
+static func step_button(step: int, tip: String, action: Callable) -> Button:
+	var b := nav_button("",action.bind(step))
+	b.custom_minimum_size = Vector2(40,36)
+	b.tooltip_text = tip
+	b.accessibility_name = tip
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	b.draw.connect(func() -> void:
+		var c := b.size*0.5
+		var shape := PackedVector2Array([c+Vector2(-step*3,-7),c+Vector2(step*4,0),c+Vector2(-step*3,7)])
+		b.draw_polyline(shape,Color("4decff44"),6,true)
+		b.draw_polyline(shape,Color.WHITE if b.is_hovered() else EDGE,2,true))
+	return b
+
+
 const SUN := Color("ff9f51")
 static var _halo: GradientTexture2D
 
@@ -145,13 +178,16 @@ static func light(canvas: CanvasItem, at: Vector2, radius: Vector2, tint: Color)
 	canvas.draw_texture_rect(_halo,Rect2(at-radius,radius*2),false,tint)
 
 
-## Static etched glass, with one rotating layer. No per-frame geometry rebuild.
+## Static etched glass, with independent rotating layers. No per-frame geometry rebuild.
 class Dial extends Control:
 	var rotor := Node2D.new()
+	var encoder := Node2D.new()
 
 	func _ready() -> void:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 		clip_contents = true
+		add_child(encoder)
+		encoder.draw.connect(_index_ring)
 		add_child(rotor)
 		rotor.draw.connect(_sweep)
 		resized.connect(_fit)
@@ -159,12 +195,27 @@ class Dial extends Control:
 
 	func _fit() -> void:
 		rotor.position = size*0.5
+		encoder.position = rotor.position
+		encoder.queue_redraw()
 		rotor.queue_redraw()
 		queue_redraw()
 
 	func _process(dt: float) -> void:
 		if not Settings.reduced_motion and is_visible_in_tree():
-			rotor.rotation = fposmod(rotor.rotation + minf(dt,0.06)*0.105,TAU)
+			rotor.rotation = fposmod(rotor.rotation + minf(dt,0.06)*0.29,TAU)
+			encoder.rotation = fposmod(encoder.rotation - minf(dt,0.06)*0.38,TAU)
+
+	func _index_ring() -> void:
+		var r := minf(size.x,size.y)*0.373
+		if r < 32:
+			return
+		for i in 6:
+			var a := i*TAU/6
+			var ink := SUN if i%3==0 else EDGE
+			encoder.draw_arc(Vector2.ZERO,r,a,a+0.63,48,Color(ink,0.38),1.0,true)
+			for j in 5:
+				var axis := Vector2.from_angle(a+0.67+j*0.027)
+				encoder.draw_line(axis*(r-2),axis*(r+5-j),Color(ink,0.67-0.10*j),1.6,true)
 
 	func _sweep() -> void:
 		var r := minf(size.x,size.y)*0.416
@@ -186,7 +237,7 @@ class Dial extends Control:
 		if r < 1:
 			return
 		draw_set_transform(c)
-		HoloFrame.light(self,Vector2.ZERO,Vector2.ONE*r*1.9,Color("0e9dbc89"))
+		HoloFrame.light(self,Vector2.ZERO,Vector2.ONE*r*1.9,Color("0a4667a0"))
 		for i in 2:
 			var side := 1.0 if i==0 else -1.0
 			var col := SUN if i==0 else EDGE

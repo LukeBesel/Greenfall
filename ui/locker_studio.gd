@@ -31,15 +31,11 @@ func stage(dist: float, centre: float, radius: float, turn: float) -> void:
 			node.environment.ambient_light_energy = 0.8
 		elif node is DirectionalLight3D and node.light_energy > 1.0:
 			node.light_color = Color(1, 0.95, 0.87)
-	var deck := MeshInstance3D.new()
-	deck.mesh = ProcMesh.cyl(radius * 1.04, radius * 1.02, 0.055 * radius, 48)
-	var finish := StandardMaterial3D.new()
-	finish.roughness = 0.6
-	finish.albedo_color = Color("#353942")
-	finish.metallic_specular = 0.14
-	deck.material_override = finish
-	deck.position.y = -0.029 * radius
-	_vp.add_child(deck)
+	_ring.hide()
+	_projection = Node3D.new()
+	_projection.scale = Vector3.ONE*radius*2
+	_vp.add_child(_projection)
+	_build_projection()
 	resized.connect(_fit)
 	_fit()
 
@@ -79,6 +75,7 @@ func _process(delta: float) -> void:
 		_zoom = clampf(_zoom + triggers * delta, 0.0, 1.0)
 		_fit()
 	if not _dragging and not Settings.reduced_motion:
+		if _projection: _projection.rotate_y(minf(delta,0.05)*0.46)
 		_still += delta
 		_pivot.rotation.y += spin * delta * smoothstep(1.5, 2.2, _still)
 	if robot and not Settings.reduced_motion:
@@ -86,6 +83,8 @@ func _process(delta: float) -> void:
 
 
 func shadow() -> void:
+	if _projection:
+		_projection.hide()
 	_vp.transparent_bg = true
 	for node in _vp.get_children():
 		if node is MeshInstance3D:

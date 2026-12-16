@@ -1,5 +1,5 @@
 extends Node3D
-## The companion is a small articulated kitten. Local forward is -Z.
+## Locker, encounter and trail share one animated companion. Local forward is -Z.
 const PALETTES := [
 	["e18a43", "994c30", "61bd9f"], ["353347", "191b2b", "f4bd53"],
 	["9daabc", "53607c", "62cbd0"], ["ad6446", "693938", "a9cb60"],
@@ -94,7 +94,71 @@ func fit_aid(index: int) -> void:
 		_oval(lens,Vector3(1.35,1.7,-3.7),Vector3.ONE*0.72,"ffffff",true)
 
 
+var animal: FaunaRig
+
+# Sweep the whiskers back from the two pads. One mesh in skull space.
+func _whiskers(anchor: BoneAttachment3D, rest: Transform3D) -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for side in [-1,1]:
+		for row in range(-2,3):
+			for step in 7:
+				var t := step/6.0
+				var x := 0.011+t*(0.062-0.004*absf(row))
+				var y := 0.233+row*(0.0016+t*0.006)-0.011*t*t
+				var z := -0.243-0.013*t+0.035*t*t
+				for sign_y in [-1,1]:
+					st.add_vertex(Vector3(side*x,y+sign_y*lerpf(0.00065,0.00008,t),z))
+				if step:
+					var k: int = ((0 if side==-1 else 5)+row+2)*14+2*step
+					for i in [-2,-1,0,0,-1,1]:
+						st.add_index(k+i)
+	var hairs := MeshInstance3D.new()
+	hairs.mesh = st.commit()
+	var mat := StandardMaterial3D.new()
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.albedo_color = Color("b6b2a6")
+	hairs.material_override = mat
+	hairs.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	hairs.visibility_range_end = 5.0
+	hairs.transform = rest.affine_inverse()
+	anchor.add_child(hairs)
+
+
+func _sculpted(index: int) -> bool:
+	if index >= 6 and index != 10:
+		return false
+	var cat := index < 6
+	animal = FaunaRig.make("cat" if cat else "fox")
+	if not animal:
+		return false
+	add_child(animal)
+	animal.scale = Vector3.ONE * (1.22 if cat else 0.95)
+	if cat:
+		animal.set_coat(FaunaRig.CAT_COATS[index])
+	# The hat inherits the animated skull, with the same centimetre units
+	# as the procedural companions. Cancel the imported rest orientation.
+	var anchor := BoneAttachment3D.new()
+	animal.skel.add_child(anchor)
+	anchor.bone_name = "head"
+	var rest := animal.skel.get_bone_global_rest(animal.skel.find_bone("head"))
+	anchor.add_child(head)
+	if cat:
+		_whiskers(anchor,rest)
+	var crown := Vector3(0,0.279,-0.188) if cat else Vector3(0,0.436,-0.298)
+	var unit := 0.0041 if cat else 0.0056
+	head.transform = rest.affine_inverse() * Transform3D(Basis.IDENTITY.scaled(Vector3.ONE*unit),crown-Vector3(0,10.5,-2)*unit)
+	animal.play("Idle",1.0,0.0)
+	animal.advance(0.0)
+	return true
+
+
 func build(index: int, fitted := true) -> void:
+	if _sculpted(index):
+		belly.free()
+		tail.free()
+		return
 	scale = Vector3.ONE * 0.01
 	sphere.radius = 1
 	sphere.height = 2
@@ -190,6 +254,13 @@ func pose(speed: float, dt: float, rest: bool) -> void:
 	var reduced := Settings.reduced_motion
 	var moving := speed > 0.06
 	motion = ("Trot" if speed > 0.8 else "Walk") if moving else ("Sit" if rest else "Idle")
+	if animal:
+		var action := "Gallop" if animal.id == "fox" and motion == "Trot" else motion
+		var gait := FaunaRig.gait_speed(animal.id,action) * animal.scale.x
+		var rate := clampf(speed/gait,0.5,2.3) if gait > 0 else 1.0
+		animal.play(action,rate,0.24)
+		animal.advance(dt if moving or not reduced else 0.0)
+		return
 	stride += dt * clampf(speed*6,5,18) if moving else 0.0
 	sitting = move_toward(sitting, float(rest), dt*3.5)
 	var bob := absf(sin(stride))*1.6 if moving else sin(clock*2.6)*0.42

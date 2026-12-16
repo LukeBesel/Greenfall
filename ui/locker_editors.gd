@@ -116,6 +116,10 @@ static func _bot_preview(type_id: String, parts: Dictionary, tier: int, change: 
 	model.add_child(v)
 	var look: String = str(Economy.robot_tiers[clampi(tier, 0, Economy.robot_tiers.size() - 1)].get("look", "salvage"))
 	v.build(type_id, look, str(change.get("theme", "@worn")))
+	# The flight ring composites over real terrain only. On transparent glass
+	# the additive spill and its contact plane leave a rectangular matte.
+	if is_instance_valid(v._ground):
+		v._ground.hide()
 	RobotKit.fit(v, parts, str(Economy.robots.get(type_id, {}).get("role", "clean")))
 	RobotDesign.apply_glow(v, str(change.get("glow", RobotDesign.of(type_id).get("glow", ""))))
 	var lid: String = str(change.get("livery", RobotDesign.livery_for(type_id)))
@@ -264,7 +268,7 @@ static func _ship_preview(slot: String, id: String) -> Control:
 	ship.rotation.y = 2.54 if slot == "glows" else -0.66
 	pv.set_model(ship)
 	var span := ShipModel.extent(tier).y
-	pv.stage(2.99 * span, 1.12, span * 1.14, 0.26)
+	pv.stage(3.4 * span, 1.12, span * 1.24, 0.26)
 	return pv
 
 

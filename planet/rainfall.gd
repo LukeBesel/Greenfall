@@ -73,6 +73,16 @@ static func soak(p_wet: float, p_amount: float, delta: float) -> float:
 	return move_toward(p_wet, p_amount, delta / 240.0)
 
 
+var _wind_time := 0.0
+
+# Slow fronts carry new flakes sideways. Airborne flakes keep their momentum.
+static func snow_drift(seconds: float, strength: float, gentle: bool) -> Vector3:
+	if gentle:
+		return Vector3(0.12,-1,0.04)
+	var front := smoothstep(0.24,0.94,sin(seconds*0.37)+0.24*sin(seconds*0.91))
+	return Vector3(0.24+front*strength*0.8,-1.0,0.06+0.13*sin(seconds*0.31))
+
+
 func _process(delta: float) -> void:
 	if sky == null or drops == null:
 		return
@@ -100,6 +110,9 @@ func _process(delta: float) -> void:
 	drops.global_transform = Transform3D(SphereGrid.frame(e), e + e.normalized() * height)
 	drops.emitting = true
 	if _ice:
+		if not _held:
+			_wind_time += delta
+		drops.direction = snow_drift(_wind_time,amount,Settings.reduced_motion)
 		_snow_mat.set_shader_parameter("strength", amount)
 		_snow_mat.set_shader_parameter("daylight", sky.daylight)
 		_snow_mat.set_shader_parameter("gentle", Settings.reduced_motion)

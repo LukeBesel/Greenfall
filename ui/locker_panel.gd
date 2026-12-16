@@ -144,14 +144,31 @@ func _ready() -> void:
 		add_child(_rail)
 	var sc := ScrollContainer.new()
 	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	sc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_rail.alignment = BoxContainer.ALIGNMENT_CENTER
+	sc.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	sc.custom_minimum_size.y = 42
 	sc.follow_focus = true
-	_rail.add_child(sc)
+	for dir: int in [-1,1]:
+		var arrow := Button.new()
+		arrow.text = "‹" if dir < 0 else "›"
+		arrow.tooltip_text = tr("Previous category") if dir < 0 else tr("Next category")
+		Inst.tab(arrow,false)
+		arrow.add_theme_font_size_override("font_size",22)
+		arrow.custom_minimum_size = Vector2(42,34)
+		arrow.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		arrow.pressed.connect(_cycle_category.bind(dir,sc))
+		_rail.add_child(arrow)
+		if dir < 0:
+			_rail.add_child(sc)
 	_list = HBoxContainer.new()
+	_list.alignment = BoxContainer.ALIGNMENT_CENTER
 	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_list.add_theme_constant_override("separation", 5)
 	sc.add_child(_list)
+	var fit_tabs := func() -> void:
+		sc.custom_minimum_size.x = minf(_list.get_combined_minimum_size().x, maxf(92,size.x-224))
+	resized.connect(fit_tabs)
+	_list.minimum_size_changed.connect(fit_tabs)
 	_scroll = ScrollContainer.new()
 	_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -253,6 +270,19 @@ func _add_who(id: String, title: String, available: bool, hint: String = "") -> 
 	_who_btns.append(b)
 
 
+func _cycle_category(step: int, sc: ScrollContainer) -> void:
+	for i in _who_btns.size():
+		if _who_btns[i].get_meta("who") != _who:
+			continue
+		for n in range(1,_who_btns.size()):
+			var btn := _who_btns[posmod(i+n*step,_who_btns.size())]
+			if not btn.disabled:
+				set_editing(btn.get_meta("who"))
+				sc.ensure_control_visible(btn)
+				return
+		return
+
+
 func _available(id: String) -> bool:
 	for b: Button in _who_btns:
 		if str(b.get_meta("who")) == id:
@@ -298,7 +328,7 @@ func _show_editor() -> void:
 	if _page:
 		# Bot and ship panels draw their own frames. The scroll hosts every editor.
 		var own: bool = ed is LockerEditors.BotEditor or ed is LockerEditors.ShipEditor
-		_page.add_theme_stylebox_override("panel", StyleBoxEmpty.new() if own else HoloFrame.glass(0.61 if kind == "cats" else 0.76,0.6,10))
+		_page.add_theme_stylebox_override("panel", StyleBoxEmpty.new() if own else HoloFrame.glass(0.76,0.6,10))
 	ed.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ed.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	if modules and ed is LumiBuilder:

@@ -58,19 +58,24 @@ float fracture(vec2 p, float w) {
 	return 1.0 - smoothstep(0.0, w, abs(n));
 }
 
+uniform bool site_local = false;
+varying vec3 patch_pos;
+varying vec3 patch_normal;
 void vertex() {
+	patch_pos = VERTEX;
+	patch_normal = NORMAL;
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	wnrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	vmask = COLOR;
 }
 
 void fragment() {
-	vec2 p = wpos.xz;
+	vec2 p = site_local ? patch_pos.xz : wpos.xz;
 	if (hole.z > 0.0 && length(p - hole.xy) < hole.z) {
 		discard;
 	}
 	vec3 n = normalize(wnrm);
-	float slope = 1.0 - clamp(n.y, 0.0, 1.0);
+	float slope = 1.0 - clamp(site_local ? patch_normal.y : n.y, 0.0, 1.0);
 	float dist = length(CAMERA_POSITION_WORLD - wpos);
 	float n1 = fbm(p * 0.011);
 	float n2 = fbm(p * 0.06 + 11.0);
@@ -87,7 +92,7 @@ void fragment() {
 	ice = mix(ice, vec3(0.8, 0.9, 1.0), fr1 * 0.38 + fr2 * 0.25);
 	// Trapped bubbles and dust in the ice.
 	ice *= 0.92 + 0.12 * n3;
-	float ice_rough = 0.06 + 0.12 * fr1 + 0.1 * n3;
+	float ice_rough = (site_local ? 0.24 : 0.06) + 0.12 * fr1 + 0.1 * n3;
 	// --- Snow ---------------------------------------------------------------------------
 	vec3 snow = mix(texture(snow_tex, p * 0.11).rgb, texture(snow_tex, p * 0.023 + 0.3).rgb, 0.45) * snow_tint;
 	float snow_amt = clamp(drift * 1.1 + smoothstep(0.58, 0.8, n2) * 0.45 - slope * 1.8 - ridge * 0.5 - 0.15, 0.0, 1.0);
@@ -96,7 +101,7 @@ void fragment() {
 	float rough = mix(ice_rough, 0.62, snow_amt);
 	// Steep faces (ridges, cliffs) are bare blue ice with banding.
 	float steep = smoothstep(0.35, 0.7, slope);
-	vec3 cliff = mix(ice_col * 0.9, ice_deep * 1.4, 0.5 + 0.5 * sin(wpos.y * 1.7 + n2 * 6.0)) * (0.9 + 0.2 * n3);
+	vec3 cliff = mix(ice_col * 0.9, ice_deep * 1.4, 0.5 + 0.5 * sin((site_local ? patch_pos.y : wpos.y) * 1.7 + n2 * 6.0)) * (0.9 + 0.2 * n3);
 	alb = mix(alb, cliff, steep * (1.0 - snow_amt * 0.5));
 	rough = mix(rough, 0.12, steep);
 	// --- Ruin: drill spoil ---------------------------------------------------------------
@@ -115,7 +120,7 @@ void fragment() {
 	float r = length(p - moss_centre);
 	if (restore > 0.001) {
 		float reach = 1.0 - smoothstep(moss_r * restore * 0.6, moss_r * restore, r - moss_off);
-		float m = smoothstep(0.55, 0.3, n2 - hollow * 0.45 + slope * 1.2 + crev - restore * 0.25) * reach * restore;
+		float m = (1.0 - smoothstep(0.3, 0.55, n2 - hollow * 0.45 + slope * 1.2 + crev - restore * 0.25)) * reach * restore;
 		m *= 1.0 - steep;
 		vec3 mc = texture(moss_tex, p * 0.21).rgb * moss_col * 2.2;
 		mc *= mix(vec3(1.0), vec3(1.25, 0.85, 0.7), smoothstep(0.6, 0.8, n3) * 0.5);   // rusty-red moss patches
@@ -127,11 +132,15 @@ void fragment() {
 	vec3 em = crev_col * smoothstep(0.35, 1.0, crev) * (0.16 + 0.5 * night) * (1.0 - restore * 0.3);
 	// Frost glints near the camera.
 	vec2 cell = floor(p * 8.0);
-	float g = h21(cell + floor(CAMERA_POSITION_WORLD.xz * 0.5));
+	float g = h21(cell);
 	em += vec3(0.9, 0.95, 1.0) * step(0.997, g) * snow_amt * (1.0 - smoothstep(8.0, 40.0, dist)) * 0.8;
 	vec3 tn = texture(snow_nrm, p * 0.11).rgb * 2.0 - 1.0;
 	float nk = snow_amt * 0.6 * (1.0 - smoothstep(40.0, 200.0, dist));
-	vec3 wn = normalize(n * max(tn.z, 0.2) + vec3(1.0, 0.0, 0.0) * tn.x * nk + vec3(0.0, 0.0, 1.0) * -tn.y * nk);
+	vec3 ripple = vec3(tn.x, 0.0, -tn.y);
+	if (site_local) {
+		ripple = mat3(MODEL_MATRIX) * ripple;
+	}
+	vec3 wn = normalize(n * max(tn.z, 0.2) + ripple * nk);
 	// [leftovers] Night glint: giantshine (a strong directional light at night exposure) mirrored
 	// in the glassy ice made a hard white hotspot on the flats around the borehole headframe.
 	// At night bare ice is roughened (most where the view grazes it) so the giantshine spreads into

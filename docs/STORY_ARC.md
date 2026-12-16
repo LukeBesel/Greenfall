@@ -6,6 +6,8 @@ Verdance's own steps are in docs/STORY_VERDANCE.md. The text and numbers below l
 `data/story_arc.json` (how to change them: docs/ADJUSTING.md, "Story arc"). The test
 `tests/test_story_arc.gd` checks that the numbers add up.
 
+> For current travel and ending requirements see [Playable campaign](#playable-campaign--11-december-2026). The 15% chart and full-system homecoming gates in data/homeward.json supersede earlier outlines.
+
 ## Why Lumi can't go home yet
 
 Lumi lives on the **Cradle**, the big ship where **the Settlers** are asleep. A meteor storm broke
@@ -22,7 +24,7 @@ way everywhere: **Home: fuel 2/10, power 2/10**.
 
 ## The five planets, then home
 
-A planet gives its fuel and power when its way onward opens (on Verdance: six stations awake). That
+A planet gives its fuel and power when its way onward opens (on Verdance, 15% clean). That
 moment is the planet's **exit beat**: WREN says how far home is, the question the planet leaves
 open, and why the next planet is the one to go to. She says it once.
 
@@ -58,7 +60,7 @@ their trash; the old memos Lumi finds are theirs ("Mine Office"). Nobody works a
 drives the story is the count: fuel and power, planet by planet, until the ark can come home. On
 Anvil the old foundry reactor is switched back on: that is Anvil's 3 power.
 
-## How it ends
+## Earlier ending concept, superseded by the playable campaign below
 
 Fuel 10/10 and power 10/10 is all home needs. WREN says so at the last planet: "Fuel and power are
 full. Back to Verdance: build the Homeward rocket and fly home." Lumi builds the big **Mk VII
@@ -123,7 +125,7 @@ objectives in the files below and WREN’s interplanetary messages in `data/stor
 | Anvil | `data/anvil_route.json` |
 
 **Travel.** Each of the first four worlds contributes fuel and power and charts the next world
-at 25% clean. A player can reach that mark before waking every base. Save references to specific
+at 15% clean. A player can reach that mark before waking every base. Save references to specific
 recoveries for the landmark scenes. Travel also requires the Mk V drive for Ochre and Tidewell
 and Mk VI for Rime and Anvil. Anvil contributes at 50%. See `data/homeward.json` for the gates.
 

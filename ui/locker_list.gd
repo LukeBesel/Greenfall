@@ -10,6 +10,12 @@ var _bar: ProgressBar
 
 func _ready() -> void:
 	super._ready()
+	# Mirror the Juno layout inside the Locker only.
+	var body := _detail.get_parent()
+	while body and body.get_parent() != self:
+		body = body.get_parent()
+	if body is HBoxContainer and body.get_child_count()==2:
+		body.move_child(body.get_child(1),0)
 	HoloFrame.compact(_d_btn)
 	# The stand and progress card fill the area normally used by the detail spring.
 	for child: Control in _detail.get_children():
@@ -20,20 +26,22 @@ func _ready() -> void:
 	plate.remove_child(_d_name)
 	var nav := HBoxContainer.new()
 	plate.add_child(nav)
-	nav.add_child(HoloFrame.nav_button("‹",page.bind(-1)))
+	nav.add_child(HoloFrame.step_button(-1,tr("Previous design"),page))
 	_d_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_d_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_d_name.add_theme_color_override("font_color",Color.WHITE)
 	nav.add_child(_d_name)
-	nav.add_child(HoloFrame.nav_button("›",page.bind(1)))
+	nav.add_child(HoloFrame.step_button(1,tr("Next design"),page))
 	_counter.add_theme_font_size_override("font_size", 15)
 	_counter.add_theme_color_override("font_color", Inst.CREAM)
 
 
 class Swatch extends Control:
 	var colors: Array
+	var locked := false
 
-	func _init(chips: Array) -> void:
+	func _init(chips: Array, hidden_color := false) -> void:
+		locked = hidden_color
 		colors = chips
 		custom_minimum_size = Vector2(24, 22)
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -41,6 +49,9 @@ class Swatch extends Control:
 	func _draw() -> void:
 		# The lacquer, accent stripe and lamp use the same palette as the actual rig.
 		draw_style_box(Inst.box(colors[0], Color(0, 0, 0, 0.45), 1), Rect2(0, 1, 24, 20))
+		if locked:
+			HoloFrame.draw_lock(self,Vector2(12,11))
+			return
 		if colors.size() == 3:
 			draw_rect(Rect2(4, 2, 5, 18), colors[1])
 			draw_circle(Vector2(17, 13), 4.5, Inst.INK, true, -1, true)
@@ -55,15 +66,22 @@ func _style_row(b: Button, it: Dictionary) -> void:
 		row = it.duplicate()
 		row["requires"] = it["progress_label"]
 	super._style_row(b, row)
-	if not b or not it.has("swatch"):
+	if b:
+		var active := str(it.id) == _sel
+		b.add_theme_stylebox_override("normal",HoloFrame.glass(0.8 if active else 0.47,1.0 if active else 0.35,4))
+		b.add_theme_stylebox_override("hover",HoloFrame.glass(0.87,1.0,4))
+		var title: Label = b.get_meta("parts")[1]
+		title.add_theme_color_override("font_color",HoloFrame.EDGE if active else Color("d5e4ee"))
+	var locked: bool = it.get("state","") == "locked" or it.get("purchase_sound",false) and not it.get("wearable",false)
+	if not b or (not it.has("swatch") and not locked):
 		return
 	var box: CenterContainer = b.get_meta("parts")[0]
-	if box.get_child_count() and box.get_child(0) is Swatch:
+	if box.get_child_count() and box.get_child(0) is Swatch and box.get_child(0).locked == locked:
 		return
 	for child: Node in box.get_children():
 		box.remove_child(child)
 		child.queue_free()
-	box.add_child(Swatch.new(it["swatch"]))
+	box.add_child(Swatch.new([Color("071522")] if locked else it["swatch"],locked))
 
 
 func _fit_picture() -> void:

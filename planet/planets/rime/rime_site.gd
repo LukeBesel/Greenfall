@@ -167,7 +167,10 @@ func _ground() -> void:
 		if pal.has(k[0]):
 			var c: Array = pal[k[0]]
 			ground_mat.set_shader_parameter(k[1], Color(float(c[0]), float(c[1]), float(c[2])))
-	var gp: Vector3 = global_position if is_inside_tree() else Vector3.ZERO
+	# Site pads can sit on any side of the sphere. Keep masks, grain and slope
+	# in the tangent frame of the camp, even when it is moved after construction.
+	ground_mat.set_shader_parameter("site_local", true)
+	var gp := Vector3.ZERO
 	ground_mat.set_shader_parameter("moss_centre", Vector2(gp.x, gp.z))
 	ground_mat.set_shader_parameter("moss_off", 0.0)
 	ground_mat.set_shader_parameter("moss_r", radius * 1.4)
@@ -179,7 +182,12 @@ func _ground() -> void:
 	var spokes: int = 96
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for i: int in rings + 1:
+	# A single centre avoids collapsed triangles and divergent normals at spawn.
+	# A shallow crown separates snow from the tangent globe at spawn.
+	var centre := _hm(0,0)
+	st.set_color(Color(centre[1],centre[2],centre[3],centre[4]))
+	st.add_vertex(Vector3(0,centre[0]+0.018,0))
+	for i: int in range(1,rings+1):
 		var rr: float = radius * pow(float(i) / rings, 0.85)
 		for j: int in spokes:
 			var ang: float = TAU * float(j) / spokes
@@ -187,15 +195,16 @@ func _ground() -> void:
 			var z: float = sin(ang) * rr
 			var a: Array = _hm(x, z)
 			st.set_color(Color(float(a[1]), float(a[2]), float(a[3]), float(a[4])))
-			st.add_vertex(Vector3(x, float(a[0]), z))
-	for i: int in rings:
-		for j: int in spokes:
-			var j1: int = (j + 1) % spokes
-			var a0: int = i * spokes + j
-			var a1: int = i * spokes + j1
-			var b0: int = (i + 1) * spokes + j
-			var b1: int = (i + 1) * spokes + j1
-			for idx: int in [a0, b0, a1, a1, b0, b1]:
+			st.add_vertex(Vector3(x, float(a[0])+0.018*(1.0-smoothstep(5.0,pad_r,rr)), z))
+	for j in spokes:
+		st.add_index(0)
+		st.add_index(1+j)
+		st.add_index(1+(j+1)%spokes)
+	for i in range(rings-1):
+		for j in spokes:
+			var a0 := 1+i*spokes+j
+			var a1 := 1+i*spokes+(j+1)%spokes
+			for idx: int in [a0,a0+spokes,a1,a1,a0+spokes,a1+spokes]:
 				st.add_index(idx)
 	st.generate_normals()
 	var mesh: ArrayMesh = st.commit()
@@ -352,6 +361,14 @@ func _cabin(a: KitMesh.Builder, grn: KitMesh.Builder, fut: KitMesh.Builder, c: V
 	var o: Vector3 = c + Vector3(0, ground_y(c.x, c.z), 0)
 	var hx: float = size.x * 0.5
 	var hz: float = size.z * 0.5
+	# Cross sleepers carry the skids. Sink each foot to the drift below it.
+	for u in [-0.76,0.0,0.76]:
+		var x: float = hx*u
+		for side in [-1,1]:
+			var z: float = side*(hz-0.5)
+			var foot := o + bs*Vector3(x,0,z)
+			var low := minf(0.0,ground_y(foot.x,foot.z)-o.y)-0.12
+			TideProps.box(a,o,bs,Vector3(x,(low+0.17)*0.5,z),Vector3(0.58,0.17-low,0.95),TideProps.m(self,"steel"),Vector3.ZERO,0.035)
 	for sd: float in [-1.0, 1.0]:
 		TideProps.pipe(a, o, bs, Vector3(-hx - 0.4, 0.25, sd * (hz - 0.5)), Vector3(hx + 0.4, 0.25, sd * (hz - 0.5)), 0.16, TideProps.m(self, "steel"), 8)
 		TideProps.pipe(a, o, bs, Vector3(hx + 0.4, 0.25, sd * (hz - 0.5)), Vector3(hx + 0.75, 0.55, sd * (hz - 0.5)), 0.16, TideProps.m(self, "steel"), 8)
@@ -371,6 +388,11 @@ func _cabin(a: KitMesh.Builder, grn: KitMesh.Builder, fut: KitMesh.Builder, c: V
 	var dx: float = hx * 0.45
 	TideProps.box(a, o, bs, Vector3(dx, 0.7 + 1.05, hz + 0.03), Vector3(1.1, 2.1, 0.14), TideProps.m(self, "navy"))
 	TideProps.box(a, o, bs, Vector3(dx, 0.62, hz + 0.9), Vector3(1.8, 0.14, 1.5), TideProps.m(self, "steel"), Vector3.ZERO, 0.03)
+	# Load-bearing landing posts and stair stringers under the open treads.
+	for side in [-1,1]:
+		var x: float = dx+side*0.49
+		TideProps.pipe(a,o,bs,Vector3(x,-0.18,hz+1.49),Vector3(x,0.59,hz+1.49),0.062,TideProps.m(self,"steel"),8)
+		TideProps.pipe(a,o,bs,Vector3(x,0.55,hz+1.56),Vector3(x,-0.055,hz+2.69),0.054,TideProps.m(self,"steel"),8)
 	for k: int in 3:
 		TideProps.box(a, o, bs, Vector3(dx, 0.45 - k * 0.17, hz + 1.85 + k * 0.32), Vector3(1.2, 0.08, 0.32), TideProps.m(self, "steel"), Vector3.ZERO, 0.02)
 	TideProps.rail(a, o, bs, [Vector3(dx - 0.85, 0.68, hz + 0.2), Vector3(dx - 0.85, 0.68, hz + 1.6)] as Array[Vector3], 0.9, TideProps.m(self, "ledger"), 0.03)

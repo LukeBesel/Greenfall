@@ -239,9 +239,12 @@ func set_coat(c: Dictionary) -> void:
 		"coat_patch": c.get("patch", Color(0.1, 0.1, 0.1)), "stripe_amt": float(c.get("stripe_amt", 1.0)), "white_amt": float(c.get("white_amt", 0.5)),
 		"patch_amt": float(c.get("patch_amt", 0.0)), "iris": c.get("iris", Color(0.7, 0.65, 0.2)), "pupil_w": float(c.get("pupil_w", 0.62))}
 	if id == "cat":
-		vals.pupil_w = 0.96
-		vals.pupil_r = 0.78
-		vals.sparkle = 0.92
+		vals.pupil_w = 0.74
+		vals.pupil_r = 0.76
+		vals.iris = (vals.iris as Color).darkened(0.26)
+		vals.sparkle = 0.24
+		vals.density = 735.0
+		vals.sheen = 0.105
 	for m: ShaderMaterial in _own:
 		for k: String in vals:
 			m.set_shader_parameter(k, vals[k])
@@ -298,13 +301,13 @@ func advance(dt: float) -> void:
 		_blink_t = randf_range(2.5, 6.0)
 	_apply_closed(maxf(_want_closed, blink))
 	if id == "cat" and skel and _head >= 0:
-		skel.set_bone_pose_scale(_head, skel.get_bone_rest(_head).basis.get_scale() * Vector3(1.48, 1.06, 1.28))
+		skel.set_bone_pose_scale(_head, skel.get_bone_rest(_head).basis.get_scale())
 		_curious_s += dt
 		# Reset from the animated pose each frame so the tilt cannot accumulate.
 		if current() in ["Sit", "Idle"] and not Settings.reduced_motion:
 			_untilted = skel.get_bone_pose_rotation(_head)
 			_restore_head = true
-			var tilt := 0.16 * pow(maxf(0, sin(_curious_s * 1.8)), 3)
+			var tilt := 0.055 * pow(maxf(0, sin(_curious_s * 1.8)), 3)
 			skel.set_bone_pose_rotation(_head, skel.get_bone_pose_rotation(_head) * Quaternion(Vector3.UP, tilt))
 	if skel and _head >= 0 and (absf(_look.x) > 0.01 or absf(_look.y) > 0.01):
 		var par: int = skel.get_bone_parent(_head)

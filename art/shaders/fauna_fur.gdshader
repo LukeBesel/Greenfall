@@ -74,8 +74,9 @@ void fragment() {
 	c = mix(c, coat_patch, patch);
 	c = mix(c, coat_white, white);
 	// Strand grain: fine streaks in the coat.
-	float grain = vnoise(lp * vec3(density * 0.35, density, density * 0.35));
-	c *= 0.97 + 0.06 * grain;
+	float grain = vnoise(lp * vec3(density, density * 0.26, density * 0.83));
+	float detail = 1.0 - smoothstep(0.6, 2.8, length(fwidth(lp)) * density);
+	c *= 1.0 + (grain - 0.5) * mix(0.06, 0.24, detail);
 	if (shell > 0.0) {
 		float strand = hash13(floor(lp * density));
 		float graze = 1.0 - clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0);

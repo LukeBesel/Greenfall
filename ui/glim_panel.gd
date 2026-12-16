@@ -255,7 +255,7 @@ class GlimLooksEditor extends HBoxContainer:
 	var director: GlimDirector
 	var _index := 0
 	var _preview: GlimBot
-	var _unknown: Label
+	var _unknown: Control
 	var _title: Label
 	var _detail: Label
 	var _counter: Label
@@ -274,6 +274,8 @@ class GlimLooksEditor extends HBoxContainer:
 	var _hat_wear: Button
 	var _hat_remove: Button
 	var _hat_count: Label
+	var _hat_name: Label
+	var _hat_carousel: HBoxContainer
 	var _hint: Label
 	var _monogram: HBoxContainer
 	var _initial: LineEdit
@@ -292,14 +294,14 @@ class GlimLooksEditor extends HBoxContainer:
 		add_child(left)
 		var head := HBoxContainer.new()
 		left.add_child(head)
-		var back := _arrow("<", tr("Previous design"), -1)
+		var back := HoloFrame.step_button(-1,tr("Previous design"),_page_design)
 		head.add_child(back)
 		_title = BenchKit.title("")
 		_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		head.add_child(_title)
-		_next = _arrow(">", tr("Next design"), 1)
+		_next = HoloFrame.step_button(1,tr("Next design"),_page_design)
 		head.add_child(_next)
 		var well := PanelContainer.new()
 		well.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
@@ -308,10 +310,10 @@ class GlimLooksEditor extends HBoxContainer:
 		_studio = Studio.new(Vector2i(244, 171))
 		HoloFrame.instrument(well)
 		well.add_child(_studio)
-		_unknown = UITheme.label("", 46, UITheme.MUTED)
+		_unknown = Control.new()
+		_unknown.custom_minimum_size = Vector2(244,171)
 		_unknown.draw.connect(_shadow)
-		_unknown.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		_unknown.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		_unknown.resized.connect(_unknown.queue_redraw)
 		_unknown.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		well.add_child(_unknown)
 		_preview = GlimBot.new()
@@ -382,27 +384,42 @@ class GlimLooksEditor extends HBoxContainer:
 		Audio.play("click", 1.3, -6.0)
 		_initial.grab_focus()
 
-	func _arrow(symbol: String, tip: String, step: int) -> Button:
-		var b := Button.new()
-		b.text = symbol
-		b.tooltip_text = tip
-		b.custom_minimum_size = Vector2(44, 40)
-		Inst.secondary(b)
-		b.pressed.connect(func() -> void:
-			_index = posmod(_index + step, Glim.designs().size())
-			Audio.play("click", 1.1, -8.0)
-			_show_design())
-		return b
+	func _page_design(step: int) -> void:
+		_index = posmod(_index + step, Glim.designs().size())
+		Audio.play("click", 1.1, -8.0)
+		_show_design()
+
+	func _page_hat(step: int) -> void:
+		var ids := [""]
+		for item: Dictionary in Glim.hats():
+			if Glim.hat_owned(item.id):
+				ids.append(item.id)
+		_try_hat(ids[posmod(ids.find(_hat_choice)+step,ids.size())])
 
 	func _shadow() -> void:
 		var c := _unknown.size*0.5
-		var r := minf(c.x,c.y)*0.6
-		var ink := Color("030811")
+		var r := minf(c.x*(0.56 if _index==1 else 0.45),c.y*0.74)
+		var ink := Color("02050a")
 		_unknown.draw_circle(c,r,ink,true,-1,true)
+		var design := str(Glim.designs()[_index].id)
+		var tips: Array = {
+			"bumble":[Vector2(1.54,-0.99),Vector2(1.67,-0.18)],
+			"leafwing":[Vector2(1.92,-0.92),Vector2(1.55,0.36)],
+			"manta":[Vector2(2.14,-0.23),Vector2(1.45,0.51)],
+			"sunbird":[Vector2(2.02,-0.9),Vector2(1.87,-0.35),Vector2(1.67,0.25)],
+			"moon_moth":[Vector2(1.8,-1.22),Vector2(1.62,0.37),Vector2(1.4,1.05)]
+		}.get(design,[])
 		for side in [-1,1]:
-			_unknown.draw_colored_polygon(PackedVector2Array([
-				c+Vector2(side*0.5,0)*r,c+Vector2(side*1.34,-0.4)*r,
-				c+Vector2(side*1.1,0.25)*r,c+Vector2(side*0.6,0.52)*r]),ink)
+			for tip: Vector2 in tips:
+				var start := c+Vector2(0.75*side,-0.1)*r
+				var end := c+Vector2(tip.x*side,tip.y)*r
+				var width := 0.29 if design in ["bumble","moon_moth"] else 0.17
+				var axis := (end-start).normalized().orthogonal()*r*width
+				var outline := PackedVector2Array()
+				for j in 40:
+					var a := j*TAU/40
+					outline.append(start.lerp(end,0.5+0.5*cos(a))+axis*sin(a))
+				_unknown.draw_colored_polygon(outline,ink)
 		_unknown.draw_set_transform(c+Vector2(0,r*1.17),0,Vector2(1,0.2))
 		_unknown.draw_circle(Vector2.ZERO,r*0.42,HoloFrame.EDGE,false,2,true)
 		_unknown.draw_set_transform(Vector2.ZERO)
@@ -421,6 +438,7 @@ class GlimLooksEditor extends HBoxContainer:
 		_equip.disabled = current or not unlocked
 		_equip.tooltip_text = "" if unlocked else Glim.design_hint(id)
 		_unknown.visible = not unlocked
+		_unknown.queue_redraw()
 		_studio.visible = unlocked
 		_preview.visible = unlocked
 		_monogram.visible = unlocked and not _hat_choice.is_empty()
@@ -460,10 +478,17 @@ class GlimLooksEditor extends HBoxContainer:
 		Inst.secondary(_hat_remove)
 		_hat_remove.pressed.connect(_change_hat.bind(true))
 		bar.add_child(_hat_remove)
-		var grid := GridContainer.new()
-		grid.columns = 3
-		grid.add_theme_constant_override("h_separation", 5)
-		grid.add_theme_constant_override("v_separation", 5)
+		_hat_name = Label.new()
+		_hat_carousel = HBoxContainer.new()
+		right.add_child(_hat_carousel)
+		_hat_carousel.add_child(HoloFrame.step_button(-1,tr("Previous hat"),_page_hat))
+		_hat_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_hat_name.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		_hat_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_hat_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_hat_carousel.add_child(_hat_name)
+		_hat_carousel.add_child(HoloFrame.step_button(1,tr("Next hat"),_page_hat))
+		var grid := HFlowContainer.new()
 		right.add_child(grid)
 		for shape: String in _families:
 			var b := Button.new()
@@ -567,6 +592,8 @@ class GlimLooksEditor extends HBoxContainer:
 			var b: Button = _hat_cells[shape]
 			var owned := Glim.hat_owned(variants.front())
 			b.disabled = not owned
+			b.visible = owned and variants.size() > 1
+			b.custom_minimum_size.x = 110
 			b.text = _family_name(shape) if owned else "???"
 			b.tooltip_text = b.text if owned else _hint.text
 			if not owned:
@@ -585,6 +612,8 @@ class GlimLooksEditor extends HBoxContainer:
 		_show_tones()
 		_hat_count.text = tr("Hats") + "   %d / %d" % [found, _hat_cells.size()]
 		_hint.visible = found == 0
+		_hat_carousel.visible = found > 0
+		_hat_name.text = tr("No hat") if _hat_choice.is_empty() else tr(str(Glim.look("hats",_hat_choice)["name"]))
 		_hat_wear.visible = _hat_choice != "" and _hat_choice != worn
 		_hat_remove.visible = worn != ""
 		_monogram.visible = _preview.visible and not _hat_choice.is_empty()
@@ -630,7 +659,7 @@ class GlimLooksEditor extends HBoxContainer:
 			_show_equipped_design()
 		var shape := str(Glim.look("hats", last).get("shape", last))
 		if _hat_cells.has(shape):
-			(_hat_cells[shape] as Button).grab_focus()
+			(_hat_carousel.get_child(0) as Button).grab_focus()
 		rebuild()
 		_preview.celebrate()
 		Audio.play("click", 1.3, -6.0)
@@ -680,11 +709,11 @@ class GlimLooksEditor extends HBoxContainer:
 			b.text = TranslationServer.translate(str(l.get("name", id)))
 			b.tooltip_text = b.text
 		elif Glim.for_sale(slot, id):
-			b.text = TranslationServer.translate("???  %s") % Currencies.cost_text(u["cost"])
+			b.text = Currencies.cost_text(u["cost"])
 			b.tooltip_text = hint_text
 			b.disabled = not GameState.can_afford_all(u["cost"])
 		else:
-			b.text = "???"
+			b.text = ""
 			b.tooltip_text = hint_text
 			b.disabled = true
 		if slot == "tops" and Glim.equipped_hat() != "":
@@ -700,6 +729,9 @@ class GlimLooksEditor extends HBoxContainer:
 		var ink := Inst.INK if col.srgb_to_linear().get_luminance() > 0.22 else Color.WHITE
 		for state: String in ["font_color", "font_focus_color", "font_hover_color"]:
 			b.add_theme_color_override(state, ink if open else UITheme.MUTED)
+		if not open:
+			HoloFrame.mark_locked(b)
+			b.tooltip_text = tr("Locked") + (" · " + hint_text if hint_text != "" else "")
 		b.pressed.connect(func() -> void:
 			if b.disabled or not Glim.can_style():
 				return

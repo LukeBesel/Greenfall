@@ -245,3 +245,39 @@ func test_the_three_new_finishes_reward_the_first_clearings_or_a_matching_lumi_u
 		GameState.stats["hexes_cleaned"] = 0
 		assert_true(Glim.look_unlocked("shells",id))
 		assert_eq(Glim.worn("shells"),id)
+
+
+func test_hat_arrows_wrap_without_equipping_or_revealing_locked_items() -> void:
+	_own("cap_red")
+	var editor := GlimPanel.GlimLooksEditor.new()
+	add_child_autofree(editor)
+	var choices := 0
+	for item: Dictionary in Glim.hats():
+		if Glim.hat_owned(item.id):
+			choices += 1
+	var forward := editor._hat_carousel.get_child(2) as Button
+	for i in choices:
+		forward.pressed.emit()
+		assert_ne(editor._hat_choice,"")
+		assert_true(Glim.hat_owned(editor._hat_choice))
+		assert_eq(Glim.equipped_hat(),"")
+	forward.pressed.emit()
+	assert_eq(editor._hat_choice,"")
+	editor._hat_carousel.get_child(0).pressed.emit()
+	assert_ne(editor._hat_choice,"")
+
+
+func test_unearned_colors_have_locks_and_the_design_is_blacked_out() -> void:
+	var editor := GlimPanel.GlimLooksEditor.new()
+	add_child_autofree(editor)
+	var locks := 0
+	for item: Dictionary in Glim.looks("shells"):
+		var button := editor._swatches.find_child("shells_"+str(item.id),true,false)
+		var locked := not Glim.look_unlocked("shells",item.id)
+		assert_eq(button.get_meta("locked",false),locked)
+		if locked:
+			locks += 1
+	assert_gt(locks,0)
+	editor._next.pressed.emit()
+	assert_true(editor._unknown.visible)
+	assert_false(editor._studio.visible)

@@ -240,3 +240,39 @@ func test_reduced_motion_stops_the_locker_dial() -> void:
 	Settings.reduced_motion = prior
 	assert_gt(angle,0.0)
 	assert_eq(dial.rotor.rotation,angle)
+
+
+func test_sculpted_coats_and_fox_use_native_skeleton_gaits_and_head_attachment() -> void:
+	for id: int in [0,1,2,3,4,5,10]:
+		var pet := Cat.Kitten.new()
+		add_child_autofree(pet)
+		pet.build(id)
+		assert_not_null(pet.animal)
+		if not pet.animal:
+			continue
+		assert_eq(pet.animal.id,"fox" if id == 10 else "cat")
+		assert_true(pet.head.get_parent() is BoneAttachment3D)
+		assert_eq(pet.head.get_parent().bone_name,"head")
+		pet.pose(0.4,0.1,false)
+		assert_eq(pet.animal.current(),"Walk")
+		pet.pose(2.0,0.1,false)
+		assert_eq(pet.animal.current(),"Gallop" if id==10 else "Trot")
+		pet.pose(0,0.1,true)
+		assert_eq(pet.animal.current(),"Sit")
+		var skel := pet.animal.skel
+		var skull := skel.find_bone("head")
+		assert_true(skel.get_bone_pose_scale(skull).is_equal_approx(skel.get_bone_rest(skull).basis.get_scale()))
+
+
+func test_pet_hat_arrows_wrap_and_leave_juno_alone() -> void:
+	Glim.st()["owned"] = [Glim.key_of("hats","cap_red")]
+	Cat.befriend(0)
+	Cat.select(0)
+	var menu := preload("res://ui/locker_cats.gd").new()
+	add_child_autofree(menu)
+	var before := Glim.equipped_hat()
+	menu.hat_bar.get_child(2).pressed.emit()
+	assert_ne(Cat.current_hat(),"")
+	menu.hat_bar.get_child(0).pressed.emit()
+	assert_eq(Cat.current_hat(),"")
+	assert_eq(Glim.equipped_hat(),before)

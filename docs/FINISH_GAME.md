@@ -1,0 +1,41 @@
+# Greenfall · Full game completion plan
+
+Lucas's latest direction applies throughout the five existing worlds. Start with Verdance. Keep [the 75 Mac observations](ROADMAP.md#walkthrough-checklist), [owner decisions](LUCAS_PLAN.md), [story](STORY_ARC.md) and [release checks](RELEASE_CHECK.md) linked to each build. Earlier Verdance-only notes describe the order of work. Each example is a game-wide test. Preserve existing saves, paid builds, names, music, equipment and progress. Keep weekly challenges out.
+
+## Next playable milestones
+
+1. **Find the way without help.** Start with a name before the film. Explain what Lumi carried, what happened to the Cradle and why healing a street brings home closer. Give one short active goal with a reason, a world target and an action. Demonstrate pickup, bale, incinerator, first useful self-upgrade and parts through junk. Only Lumi and the dedicated Parts Finder find Parts. Verify Lift I within 80 m. Teach Juno, flags, music, Codex, Locker and crew at first use. Let the player replay a missed hint. A new player should be able to explain what to do after stepping away.
+2. **Build outward from home.** Clear nearby blocks, unlock more Bay capacity, finish one bank, repair the bridge, then cross. Follow the same place names and borders on foot and in Juno. Play Landing Yard → Garden Row → Gantry Works → Signal Heights → Fairground → Stack Works on earned saves with no debug skips. Record where the prompt was lost, a turn required guessing, or income forced idle waiting. Include the return home, both bridge states and old saves. Measure normal active time to 15% against 3½–5 hours separately from accelerated tests.
+3. **Make automation a reward.** Check paid timed builds, returning to release, one paid overflow per Bay, the Fabricator's upgradeable builder and safe budgets on reload. Follow assigned cleaners around new equipment. Finish each connected order independently, notify once and continue next door. Keep haulers useful without replacing cleaners. Test nearby-water skimmers, rescue calls, trade multipliers and short away trips. Later worlds earn the magnetizer and automatic tools.
+4. **Give each trip a reason.** Link a clue, a visible landmark, a physical find and a Codex memory. Vary short detours among relics, CDs, paints, friends, lost bots and optional beetles. Keep incidental signals off the compass. Teach first CD playback and a broken disc's limits. Verify random playback only uses unlocked tracks. Keep receiver playback separate from Locker styles. A robot must leave a placed paint for Lumi. Show the next unlock and its small benefit. No required rare rolls or real-time deadlines.
+5. **Finish each chapter.** Play arrival, first local upgrade, midpoint, departure, return and the final remaining hex. Verify the 15% travel rule, next destination, persistent progress and one reason to return. Save before and after transitions. Return to 100% on all five planets, including outliers. Check the last seed, the Mk VII at Landing Yard, homecoming and credits with earned fuel and power. Return to free play without losing achievements, replayable films or album photos.
+
+## Story and visual checks at the play camera
+
+These are targets to verify or build. A screenshot alone cannot pass a chapter.
+
+| World | What Lumi learns and does | Visual review and discovery target |
+|---|---|---|
+| Verdance | Rescue the seed cargo, meet WREN and Juno, rebuild the route home. Who left five buried worlds? | Repair entire streets, pavement, windows, signs and gardens. Remove stranded appliances. Return wildlife only after a district heals. Follow a ferry keepsake to music from before the collapse. |
+| Ochre | Discover what the miners abandoned. Recover power at the mirrors and hear a call over the sea. | Wind-scoured stone, fine sand and sun-bleached metal. Break up tiled sand and visibly ground heavy equipment. Trace a maintenance log to a mirror. |
+| Tidewell | Trace the unanswered call to the living mangroves and restart fuel production. | Check pier supports, shore setbacks, floating junk, waterline, foam and skimmer deliveries. Restore the roots around an old radio. |
+| Rime | Discover where the heat went. Recover fuel and trace the mining orders. | Inspect the sharp dark streaks and mirror-bright blue ground in the landing capture. Check ice normals, depth and specular response in motion. Reveal warm springs and a record beneath the frost. |
+| Anvil | Find the counting robot, restore the reactor and choose to bring the Cradle home. | Separate rust, slag, soot and warm practical lights. Check repeating plates and orange haze. Give the final ledger and reopening foundry a quiet payoff before launch. |
+
+## Visual and interaction standards
+
+- Review paired dirty, partly clean and restored shots at identical camera, time and quality. Inspect close, normal, Juno and skyline views in motion. Check contact shadows, scale, tire clearance, debris grounding, collisions, silhouette repetition, texture seams and transitions across chunk boundaries. Use roughness, shadows, reflections, atmospheric depth and subtle light bounce within measured frame budgets. Keep the Mac-compatible renderer usable.
+- Replace mascot proportions with anatomical bodies, articulated feet, restrained eyes, believable fur and fitted hardware. Inspect every hat while sitting, running and turning. Check paws against slopes and the preview floor. Compare animal encounters, Locker and follower views.
+- Use concise typography on smoky glass. Reserve amber for goals, cyan for chosen flags and distinct icons for home and crew. Space labels by actual width. Use compact selectors, visible previous and next arrows and checked toggles with large enough hit areas. No emoji. Keep the game legible behind menus, prevent HUD bleed, and test keyboard, mouse and controller at small sizes and large text.
+- Profile startup, progress feedback, crash film, camera turns, Juno pan, dense cleanup and build completion on actual hardware. Test both quiet and loud playback, reduced motion, frame pacing and readable prompts.
+
+## Evidence required before release
+
+For each open item record commit, platform, world, starting save, input path, result, remaining risk and linked capture or test. Mark simulated, rendered and native results separately. Recheck previous failures on the final integrated build. Run fresh and upgraded saves, interruption during payment, Continue, accessibility, Steam offline and controller tests on native macOS and Windows. Keep a reversible installer and prove a clean installation. Leave release status open until the walkthrough, blind playtests, story, optional completion, visual defects and platform checks are resolved. Do not publish automatically.
+
+## Realism review for each world
+
+- Photograph from player height at dawn, noon and night. On Rime separate soft snow, crust, blue ice and buried steel. Check the ground under the player on arrival and after circling the camp. Test the existing flurries before adding more. Try short wind-driven dust fronts on Ochre. Preserve the route, visibility, reduced motion and low-end frame budget.
+- Inspect every human-made family up close, including streets, stations, windows, vehicles, bridges and small props. Use wear where feet, wheels, sun, salt and gravity would leave it. Check supports, scale, contact shadows and repeated textures. Compare the repaired state from exactly the same camera.
+- Review Juno with every shell, hat, initial, light and moving accessory during flight and celebration. Photograph pet hats from both sides in motion. Reject floating seams, obscured eyes, spherical cheeks and plastic coats. Use real animal proportions and species-specific silhouettes.
+- Keep the map, world and compass consistent. Review against snow, sky and dark streets with overlapping destinations and large text. Keep motion behind the Locker subject and honor reduced motion.
