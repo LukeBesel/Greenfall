@@ -26340,3 +26340,28 @@ msgstr "Tidewellを30%に"
 
 #~ msgid "While you were on another planet (%s of play), your robots here earned %s."
 #~ msgstr "別の星にいるあいだ（プレイ時間 %s）、ここのロボットが %s かせいだよ。"
+
+msgid "Base areas"
+msgstr "基地周辺"
+
+msgid "%s · World"
+msgstr "%s · 惑星全体"
+
+msgid "Goal area"
+msgstr "目標エリア"
+
+msgid "Keep cleaning."
+msgstr "掃除を続けよう。"
+
+msgid "%s · Base areas · %s%% clean"
+msgstr "%s · 基地周辺 · %s%%清掃済み"
+
+msgid "Clean %d%% of base areas"
+msgstr "基地周辺を%d%%掃除しよう"
+
+msgid "Clean %d%% of base areas (%d%% now)"
+msgstr "基地周辺を%d%%掃除しよう（現在%d%%）"
+
+msgid "%s hex left  ·  %s%%"
+msgid_plural "%s hexes left  ·  %s%%"
+msgstr[0] "残り%sマス  ·  %s%%"

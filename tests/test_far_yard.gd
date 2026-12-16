@@ -324,7 +324,7 @@ func test_return_from_ochre_names_the_live_survey_then_yields_to_the_next_task()
 	var title := town.title_node()
 	assert_eq(title.get_child_count(), 2, "no second starting kit or first-orbit ceremony")
 	assert_eq((title.get_child(0) as Label).text, tr("Landing Yard").to_upper())
-	assert_eq((title.get_child(1) as Label).text, tr("%s: %s%% clean") % [Homeward.planet_name(0), "15.16"])
+	assert_eq((title.get_child(1) as Label).text, tr("%s · Base areas · %s%% clean") % [Homeward.planet_name(0), "15.16"])
 	assert_almost_eq(radio._hush_s, HubHop.CANOPY_OPEN_S + HubHop.BOARD_S + 0.5 * HubHop.cfg("title_out_s", 0.9), 0.01)
 	var hold := radio._hush_s
 	town.dismiss_title()
@@ -345,7 +345,7 @@ func test_return_to_ochre_shows_the_first_three_hexes() -> void:
 	town._build_ui()
 	town.show_title(0)
 	var sub := town.title_node().get_child(1) as Label
-	assert_eq(sub.text, tr("%s: %s%% clean") % [Homeward.planet_name(1), "0.055"])
+	assert_eq(sub.text, tr("%s · Base areas · %s%% clean") % [Homeward.planet_name(1), "0.055"])
 
 
 func test_earned_orbit_waits_for_the_pad_and_spends_its_one_welcome_there(

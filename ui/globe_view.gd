@@ -764,14 +764,14 @@ func _refresh_progress() -> void:
 			_card_title.text = str(here.get("name", ""))
 			_card_sub.text = str(bank.name) if not bank.is_empty() else tr("This base")
 		# The route stays below the headline, even when a side town is selected.
-		_areas_lbl.text = tr("%s: %s%% clean") % [planet_name, planet_pct]
+		_areas_lbl.text = tr("%s · Base areas · %s%% clean") % [planet_name, planet_pct]
 	else:
 		_pct.text = tr("%s%% clean") % planet_pct
 		_pct_sub.text = tr("%s of %s hexes around the bases") % [_num(int(pr["ok"])), _num(int(pr["n"]))]
 		_bar.value = float(pr["frac"]) * 100.0
 		if _card_title:
 			_card_title.text = planet_name
-			_card_sub.text = tr("How much is clean")
+			_card_sub.text = tr("Base areas")
 		_areas_lbl.text = tr("%d of %d bases clean") % [int(pr["done"]), int(pr["total"])]
 	var note := _restoration_note(pr)
 	if not str(pr.destination).is_empty():

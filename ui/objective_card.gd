@@ -354,10 +354,7 @@ func expanded() -> bool:
 
 ## The card's title for a step: its "short" text (at most ~5 words) when it has one.
 static func title_of(def: Dictionary, full: bool = false) -> String:
-	var t: String = str(def.get("text", ""))
-	if not full and def.has("short"):
-		t = str(def["short"])
-	return Objectives.glyphs(TranslationServer.translate(t))
+	return Objectives.task_title(def, full)
 
 
 ## [v10ui] The title in full, always: it wraps and the card grows. A long line (two key presses

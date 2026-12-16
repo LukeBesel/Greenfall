@@ -2,6 +2,7 @@ extends RefCounted
 ## --walk-opening-full --walk-opening-drive on an earned Stack Works save.
 ## Follow the cleanup marker, buy through the local Bay, then take the same
 ## rocket to Ochre and back. The real launch threshold and wallet still apply.
+## --walk-opening-drive=hire checks a second local cleaner after Stack Works.
 ## --walk-opening-drive=first also checks the one-time flight and both saves.
 ## Add --walk-opening-confirm-flight to use the focused buttons through Mk V
 ## and launch. The return trip still selects Other planets by pointer.
@@ -227,6 +228,9 @@ static func run() -> void:
 		return
 	WalkOpening._check(Homeward.current_planet() in [0, 1] and not DevHooks.has("hop-skip"),
 		"continue the first flight without skipping")
+	if mode == "hire":
+		await Towns.run(6, _verify_hire, true)
+		return
 	if mode == "survey":
 		await _survey()
 		return
@@ -1027,6 +1031,12 @@ static func _build_next(watch: ReserveWatch) -> void:
 		WalkOpening._check(fab.queue() == [choice] and fab.upcoming(1) == [choice] and fab.mix() == order.mix
 			and button.text == TranslationServer.translate("Cancel"), "Build next is first and still cancellable")
 	await WalkOpening._close_bay(site)
+
+
+static func _verify_hire(fleet: SphereFleet) -> void:
+	var before := fleet.crew_size("clean")
+	await _help_yard(fleet)
+	WalkOpening._check(fleet.crew_size("clean") == before + 1, "one paid cleaner joined this yard")
 
 
 static func _help_yard(fleet: SphereFleet) -> void:

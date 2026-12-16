@@ -189,6 +189,8 @@ func next_cue(ob: Objectives) -> Dictionary:
 		return {"id": "parts", "text": tr("Follow the signal. Press [%s] to collect the part.") % Settings.glyph("interact")}
 	var price := ob.step_price()
 	var work: Dictionary = d.get("_launch_work", {})
+	if work.get("cue") in ["assembling", "release"]:
+		return {}  # The timer and the Bay's ready notice cover the paid order.
 	if work.get("local_signal", false):
 		return {"id": "parts", "text": work.why}
 	if not work.is_empty() and (work.get("cue") in ["claim", "fund_trip"] or not Objectives.parts_only_short(price)):
@@ -567,6 +569,8 @@ func task_cue(d: Dictionary, target: Dictionary, ob: Objectives) -> Dictionary:
 			return {}
 		var topic := "bench" if work.has("bench") else str(work.get("bay", work.get("cue", id)))
 		cue["topic"] = "launch/" + topic
+		if topic.begins_with("build_"):
+			cue["hire_role"] = Fleet.crew_of_type(topic.trim_prefix("build_"))
 		if id == "home_drive_5":
 			# One crew or sales tip and one tool tip at most. Keep the actual
 			# drive cue available for the moment we can point at the rocket.

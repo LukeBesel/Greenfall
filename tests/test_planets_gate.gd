@@ -105,14 +105,14 @@ func test_verdance_survey_readings_reach_15_percent_on_the_departure_cell() -> v
 		var target := Homeward.leave_pct(0)
 		assert_eq(Objectives.survey_progress(counts, target, false)[1], "%s%% / 15%%" % expected[cleared])
 		assert_eq(Objectives.survey_progress(counts, target, true)[1], "%s%%  ·  %d / 1309" % [expected[cleared], cleared])
-		assert_eq(Homeward.leave_text(0), tr("Clean %d%% of %s (%d%% now)") % [15, Homeward.planet_name(0), 15 if ready else 14])
+		assert_eq(Homeward.leave_text(0), Homeward.planet_name(0) + " · " + tr("Clean %d%% of base areas (%d%% now)") % [15, 15 if ready else 14])
 
 
 func test_departure_blocker_never_reports_15_percent_before_the_gate_opens() -> void:
 	Homeward.state()["pct"]["verdance"] = 0.1499995
 	Homeward.hud_override = 0.14
 	assert_false(Homeward.leave_ready(0))
-	assert_eq(Homeward.departure_blocker(0), tr("Clean %d%% of %s (%d%% now)") % [15, Homeward.planet_name(0), 14])
+	assert_eq(Homeward.departure_blocker(0), Homeward.planet_name(0) + " · " + tr("Clean %d%% of base areas (%d%% now)") % [15, 14])
 
 
 func test_six_bases_alone_no_longer_open_the_way() -> void:
@@ -291,6 +291,10 @@ func test_leave_lines_are_translated() -> void:
 		if t != "":
 			texts.append(t)
 	texts.append("Clean %d%% of %s (%d%% now)")
+	texts.append("Clean %d%% of base areas (%d%% now)")
+	texts.append("Clean %d%% of base areas")
+	texts.append("%s · World")
+	texts.append("Base areas")
 	var was: String = TranslationServer.get_locale()
 	for loc: String in ["de", "fr", "es", "pt_BR", "zh_CN", "ja"]:
 		TranslationServer.set_locale(loc)

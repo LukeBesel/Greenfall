@@ -959,6 +959,15 @@ func _launch_work(id: String) -> Dictionary:
 	var fleet := world.get("fleet") as SphereFleet if world else null
 	var i := sites.purpose.site if sites and sites.purpose else -1
 	var bay := BotBay.built() if i == 0 else i > 0 and FarYard.is_built(i, "bot_bay")
+	# A survey can still advance during an optional hire. Keep its meter
+	# and cleanup marker until release, without quoting a second purchase.
+	if bay and fleet and id != "home_drive_5":
+		var order: Dictionary = fleet.bay_orders().get(str(i), {})
+		if not order.is_empty() and Economy.robots.has(order.get("type")):
+			var status := _order_card({}, order, str(i))
+			if status.has("_assembly"):
+				return {"cue": "assembling", "why": status.text + "  ·  " + tr("Keep cleaning.")}
+			return {"cue": "release", "why": status.desc, "bay": "build_" + str(order.type), "site": str(i)}
 	if Homeward.cost_ok(drive_cost):
 		if id == "home_drive_5":
 			return {}
@@ -1243,6 +1252,20 @@ static func step_lines(def: Dictionary) -> Array:
 
 
 ## Card text for an objective: [title, why]. The why is the "hint" until its wait_flag is set.
+static func task_title(def: Dictionary, full: bool = true) -> String:
+	# Travel and restoration survey only the land around bases. Juno also
+	# reports wilderness, so "Clean the planet" implies the wrong target.
+	# A routed stop temporarily owns both the compact and expanded title.
+	if def.get("type") == "planet_pct" and not def.has("_survey_stop"):
+		var share := float(def.get("target", 0.0))
+		if share > 0.0 and share <= 1.0:
+			return TranslationServer.translate("Clean %d%% of base areas") % roundi(share * 100.0)
+	var t: String = str(def.get("text", ""))
+	if not full and def.has("short"):
+		t = str(def["short"])
+	return glyphs(TranslationServer.translate(t))
+
+
 static func texts(def: Dictionary) -> Array[String]:
 	var why: String = step_why(def)
 	var wf: String = str(def.get("wait_flag", ""))
@@ -1250,7 +1273,7 @@ static func texts(def: Dictionary) -> Array[String]:
 		why = str(def["hint"])
 	if bench_short(def) and def.has("hint"):  # [v9b] the tab it needs isn't on the bench yet
 		why = str(def["hint"])
-	return [TranslationServer.translate(str(def.get("text", ""))), glyphs(TranslationServer.translate(why))]
+	return [task_title(def), glyphs(TranslationServer.translate(why))]
 
 
 ## [v1guide] "{cube}" style action names in a why line become the current key glyph ([C], [X]...).
@@ -2349,6 +2372,9 @@ func step_target(def: Dictionary) -> Dictionary:
 	# marker on cleanup and let the rocket take over as soon as it's paid for.
 	if def.has("_launch_work"):
 		var job: Dictionary = def["_launch_work"]
+		if job.get("cue") == "release":
+			var ready_bay := BotBay.of(world, job.site)
+			return {"to": "place", "row": ["bots", job.bay], "pos": ready_bay.stand_point() if ready_bay else null}
 		if job.get("local_signal", false):
 			return out  # The detector and dig prompt already point to the Part.
 		out["to"] = "hex"
@@ -2952,7 +2978,7 @@ func chapter_label() -> String:
 	# Ochre has no chapter headings. Keep the underlying survey visible
 	# in expanded Goals while the card tracks this town's local work.
 	if _visiting_yard > 0 and step < chain.size() and chain[step].get("id") in ["ochre_power", "ochre_exit"]:
-		return tr(str(chain[step].get("text", "")))
+		return task_title(chain[step])
 	return Chapters.label(chapter()) if _home_route.is_empty() else ""
 
 

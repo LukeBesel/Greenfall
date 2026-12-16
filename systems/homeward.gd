@@ -355,11 +355,11 @@ static func projected(k: int) -> bool:
 	return clean_share(k) > base + SHARE_EPS
 
 
-## [planets] "Clean 15% of Verdance (13% now)": the one line the gate shows while it is shut.
+## [planets] "Clean 15% of base areas (13% now)": the one line the gate shows while it is shut.
 static func leave_text(k: int) -> String:
 	# Match leave_ready even when a saved share is just below the threshold.
 	var progress := floori((clean_share(k) + SHARE_EPS) * 100.0)
-	return TranslationServer.translate("Clean %d%% of %s (%d%% now)") % [roundi(leave_pct(k) * 100.0), planet_name(k), progress]
+	return planet_name(k) + " · " + TranslationServer.translate("Clean %d%% of base areas (%d%% now)") % [roundi(leave_pct(k) * 100.0), progress]
 
 
 ## Hubs of the world Lumi is on at base level `l` or better: the round planet's sites

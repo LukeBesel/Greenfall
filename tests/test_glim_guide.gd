@@ -1709,7 +1709,7 @@ func test_return_to_verdance_explains_the_optional_work_once_without_reading_the
 		"text": "Clean Verdance to 16%", "_goal": 0, "desc": "Reward: 20000 cubes"}]
 	_settle()
 	assert_eq(_spoken, ["Clear marked hexes with your crews. Fly on whenever you like."])
-	assert_eq(ObjectiveCard.title_of(card.current()), "Clean Verdance to 16%")
+	assert_eq(ObjectiveCard.title_of(card.current()), "Clean 16% of base areas")
 	bar.clear()
 	bar._clock += Subtitles.PACE_WINDOW_S + 1.0
 	director.guide = GlimDirector.GuideVoice.new()

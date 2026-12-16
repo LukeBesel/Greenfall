@@ -143,7 +143,7 @@ func task(d: Dictionary, world: Node) -> Dictionary:
 	var id := str(d.get("id", ""))
 	var job: Dictionary = d.get("_launch_work", {})
 	var route := Route.RESTORE
-	if job.get("local_signal", false):
+	if job.get("local_signal", false) or job.get("cue") == "release":
 		return d
 	if id == "home_drive_5" and job.has("price") and job.get("cue", "") != "claim":
 		route = Route.PARTS if job.get("cue") == "parts" else Route.SELL

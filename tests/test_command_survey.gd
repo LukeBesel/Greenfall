@@ -92,3 +92,16 @@ func test_named_destination_fits_the_edge_or_falls_back_to_distance() -> void:
 	var edge := CommandOverlay.destination_box(Vector2(1072, 672), false, 182, view, [Rect2(1109, 650, 165, 62)])
 	assert_true(edge.has_area() and edge.end.y < 650, "Garden Row stays named beside the waypoint control")
 	assert_false(CommandOverlay.destination_box(Vector2(50, 50), false, 420, view, []).has_area())
+
+
+func test_survey_title_distinguishes_travel_from_world_cleanup() -> void:
+	for target: int in [10, 13, 15, 50, 100]:
+		var job := {"type": "planet_pct", "target": target / 100.0, "text": "Clean Verdance", "short": "Clean"}
+		for full in [false, true]:
+			assert_eq(ObjectiveCard.title_of(job, full), "Clean %d%% of base areas" % target)
+		assert_eq(Objectives.texts(job)[0], "Clean %d%% of base areas" % target)
+		job["_survey_stop"] = "Bus Depot"
+		job["short"] = "NEXT STOP  ·  Bus Depot"
+		job["text"] = "Next stop, Bus Depot. Pick it at the rocket."
+		assert_eq(ObjectiveCard.title_of(job), job.short)
+		assert_eq(ObjectiveCard.title_of(job, true), job.text)

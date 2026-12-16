@@ -1025,7 +1025,7 @@ func _present_title(i: int, first: bool, renewed: bool, report: String = "") -> 
 		sub_t = "%s  ·  %s" % [Homeward.planet_name(_new_planet), WorldGen.describe(CradleMode.current_world())]
 	elif returning:
 		# Away crews have already worked. Read the same survey as the next task.
-		sub_t = tr("%s: %s%% clean") % [Homeward.planet_name(Homeward.planet_index(planet)), HUD.fmt_small_pct(sites.planet_fraction() * 100.0)]
+		sub_t = tr("%s · Base areas · %s%% clean") % [Homeward.planet_name(Homeward.planet_index(planet)), HUD.fmt_small_pct(sites.planet_fraction() * 100.0)]
 	elif not renewed and not report.is_empty():
 		sub_t = status_text(i)
 	elif sub_t.is_empty():

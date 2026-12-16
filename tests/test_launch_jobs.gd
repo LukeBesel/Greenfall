@@ -319,6 +319,21 @@ func test_optional_stack_works_hires_name_the_bay_while_the_beam_stays_on_cleanu
 		_assert_hire_tip(ob, stage, "haulbug", tr("A Haul Bug from the Bot Bay can sell your bales too."))
 	fleet.crew.units.append({"type": "haulbug", "role": "haul", "hub": 100})
 	_assert_hire_tip(ob, "pct_17", "scoopie", tr("You can build a second Scoopie at the Bot Bay now."))
+	var orders := {BotBay.HOME: {"type": "haulbug", "left": 0.0}}
+	GameState.flags["bay_orders_" + PlanetSteps.planet()] = orders
+	assert_eq(ob._launch_work("pct_17").get("bay"), "build_scoopie", "home order stays at home")
+	orders["4"] = {"type": "scoopie", "left": 3.2}
+	for stage: String in ["pct_17", "pct_21", "pct_25"]:
+		var active := ob._launch_work(stage)
+		assert_string_contains(active.why, "4s")
+		assert_false(active.has("upgrade_cost"))
+		assert_eq(ob.step_target({"id": stage, "_launch_work": active}).to, "hex")
+	orders["4"].left = 0.0
+	var ready := ob._launch_work("pct_17")
+	assert_string_contains(ready.why, "release")
+	var spot := ob.step_target({"id": "pct_17", "_launch_work": ready})
+	assert_eq(spot.row, ["bots", "build_scoopie"])
+	assert_eq(spot.to, "place")
 
 
 func _assert_hire_tip(ob: Objectives, stage: String, model: String, line: String) -> void:

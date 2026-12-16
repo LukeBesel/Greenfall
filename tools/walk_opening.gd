@@ -1912,6 +1912,11 @@ static func _collect_order(model: String, site: int = -1, first: bool = false) -
 	if first:
 		_check(_ob.current().has("_assembly") and _ob.step_price().is_empty(), "robot: progress replaces the price")
 		_check(not _beam_at(bay.stand_point(), 3.0), "robot: no premature return beacon")
+	var survey_hire := DevHooks.get_s("walk-opening-drive", "") == "hire"
+	if survey_hire:
+		var job: Dictionary = _ob.current().get("_launch_work", {})
+		_check(job.get("cue") == "assembling" and not job.has("upgrade_cost"), "survey: countdown replaces the hire price")
+		_check(_ob.step_target(_ob.current()).get("to") == "hex", "survey: keep cleaning while the Bay works")
 	var before := fleet.count(model)
 	for tick: int in 75:
 		if float(order.left) <= 0.0:
@@ -1919,7 +1924,7 @@ static func _collect_order(model: String, site: int = -1, first: bool = false) -
 		await _secs(1.0)
 	_check(float(order.left) <= 0.0 and fleet.count(model) == before, "Bot Bay: ready and waiting for release")
 	await _secs(1.0)
-	if first:
+	if first or survey_hire:
 		_check(_beam_at(bay.stand_point(), 3.0), "robot: ready beacon returns to the Bay")
 		_guide_check("ready robot pickup")
 	await _open_bay(site)

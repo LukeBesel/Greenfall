@@ -26085,3 +26085,29 @@ msgstr "Tidewell al 30%"
 
 #~ msgid "While you were on another planet (%s of play), your robots here earned %s."
 #~ msgstr "Mientras estabas en otro planeta (%s de juego), tus robots ganaron aquí %s."
+
+msgid "Base areas"
+msgstr "Zonas de bases"
+
+msgid "%s · World"
+msgstr "%s · Mundo"
+
+msgid "Goal area"
+msgstr "Zona objetivo"
+
+msgid "Keep cleaning."
+msgstr "Sigue limpiando."
+
+msgid "%s · Base areas · %s%% clean"
+msgstr "%s · Zonas de bases · %s%% limpio"
+
+msgid "Clean %d%% of base areas"
+msgstr "Limpia el %d%% de las zonas de bases"
+
+msgid "Clean %d%% of base areas (%d%% now)"
+msgstr "Limpia el %d%% de las zonas de bases (llevas %d%%)"
+
+msgid "%s hex left  ·  %s%%"
+msgid_plural "%s hexes left  ·  %s%%"
+msgstr[0] "Falta %s casilla  ·  %s%%"
+msgstr[1] "Faltan %s casillas  ·  %s%%"
