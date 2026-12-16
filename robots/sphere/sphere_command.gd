@@ -84,6 +84,7 @@ var _map_origin := Vector2.ZERO
 var _map_last := Vector2.ZERO
 var _map_cell := -1
 var drag_worker: Dictionary = {}
+var drag_role := ""
 var _brush_button := MOUSE_BUTTON_NONE
 var _paint: int = 0  # 1 paint, -1 erase
 var _paint_key: Key = KEY_NONE  # Only the key that started this stroke can release it.
@@ -265,6 +266,7 @@ func cancel_stroke() -> void:
 	_map_dragging = false
 	_map_cell = -1
 	drag_worker = {}
+	drag_role = ""
 	_brush_button = MOUSE_BUTTON_NONE
 	_paint = 0
 	_paint_key = KEY_NONE
@@ -432,7 +434,7 @@ func _drag_map(at: Vector2) -> void:
 	if not _map_dragging and at.distance_to(_map_origin) < PAN_THRESHOLD:
 		return
 	_map_dragging = true
-	if not drag_worker.is_empty():
+	if drag_role != "" or not drag_worker.is_empty():
 		_map_last = at
 		return
 	var shift := _map_last - at
@@ -490,7 +492,7 @@ func _set_pin(cell: int) -> void:
 		_clear_pin()
 		return
 	Waypoint.set_personal(surface.ground(grid.centers[cell]))
-	dispatch_hint = tr("Follow the violet flag on your compass.")
+	dispatch_hint = tr("Follow the cyan pin on your compass.")
 	_hint_left = 2.0
 	Audio.play("focus", 1.2, -10.0)
 
@@ -538,6 +540,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
 			var cell := _map_cell
 			var select: bool = not _map_dragging and event.position.distance_to(_map_origin) < PAN_THRESHOLD and not _over_controls(event.position)
+			if drag_role != "":
+				var job := drag_role
+				var dragged: bool = _map_dragging or event.position.distance_to(_map_origin) >= PAN_THRESHOLD
+				cancel_stroke()
+				if dragged and cam.camera and not _over_controls(event.position):
+					_dispatch(pick_cell(cam.camera, event.position, surface, grid), {}, job)
+				elif not dragged and overlay and overlay.worker_rows.has(job) and overlay.worker_rows[job].has_point(event.position):
+					send_to_selection(job)
+				get_viewport().set_input_as_handled()
+				return
 			var chosen := drag_worker
 			var drop := _map_dragging and not chosen.is_empty() and not _over_controls(event.position)
 			cancel_stroke()
@@ -660,14 +672,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			for job: String in overlay.worker_rows:
 				if (overlay.worker_rows[job] as Rect2).has_point(mb.position):
 					cancel_stroke()
-					for unit: Dictionary in crew.hub_robots(view_hub()):
-						if unit.role == job and unit.mode in ["idle", "go", "work"] and worker_visible(unit):
-							drag_worker = unit
-							_map_pressed = true
-							_map_origin = mb.position
-							_map_last = mb.position
-							return
-					_count_refused(tr("No available robot here."))
+					# A row represents a job. Choose the worker only once we know the destination.
+					drag_role = job
+					_map_pressed = true
+					_map_origin = mb.position
+					_map_last = mb.position
 					return
 		if not cam.camera or _over_controls(mb.position):
 			return
@@ -700,7 +709,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 ## Reuse the instruction line so orders never queue over story dialogue.
-func _dispatch(cell: int, chosen: Dictionary = {}) -> void:
+func _dispatch(cell: int, chosen: Dictionary = {}, row_job: String = "") -> void:
+	var job := row_job if row_job != "" else str(chosen.get("role", role))
 	if not chosen.is_empty():
 		if not crew or not crew.robots().any(func(u: Dictionary) -> bool: return is_same(u, chosen)):
 			return
@@ -713,7 +723,7 @@ func _dispatch(cell: int, chosen: Dictionary = {}) -> void:
 	if cell >= 0 and not in_signal(cell):
 		_count_refused(signal_hint())
 		return
-	var worker := order_nearest(cell, chosen)
+	var worker := order_nearest(cell, chosen, job)
 	_hint_left = 2.0
 	if not worker.is_empty():
 		dispatch_hint = str(worker.name) + "  ·  " + tr("On my way to work.")
@@ -721,7 +731,7 @@ func _dispatch(cell: int, chosen: Dictionary = {}) -> void:
 		return
 	if crew and crew._claimed.has(cell):
 		dispatch_hint = str(crew._claimed[cell]) + "  ·  " + tr("Already assigned.")
-	elif not crew or not grid or cell < 0 or cell >= grid.cell_count() or not crew.wants(str(chosen.get("role", role)), cell):
+	elif not crew or not grid or cell < 0 or cell >= grid.cell_count() or not crew.wants(job, cell):
 		dispatch_hint = tr("Pick a block with work for this robot.")
 	else:
 		dispatch_hint = tr("No available robot can reach this block.")
@@ -731,38 +741,75 @@ func _dispatch(cell: int, chosen: Dictionary = {}) -> void:
 ## Redirect one free worker at the destination yard.
 ## Share the zone travel metric. Straight-line proximity across a river
 ## can point at a longer road, or a crew that cannot reach this bank.
-func order_nearest(cell: int, chosen: Dictionary = {}) -> Dictionary:
-	var job := str(chosen.get("role", role))
-	if crew == null or grid == null or cell < 0 or cell >= grid.cell_count():
-		return {}
-	if not in_signal(cell) or not crew.wants(job, cell) or crew._claimed.has(cell):
+func order_nearest(cell: int, chosen: Dictionary = {}, row_job: String = "") -> Dictionary:
+	var job := row_job if row_job != "" else str(chosen.get("role", role))
+	if not crew or not grid or cell < 0 or cell >= grid.cell_count():
 		return {}
 	var hub := crew.nearest_hub(grid.centers[cell])
 	if crew.crossing and crew.crossing.includes(cell):
 		hub = crew.hub_cell
-	if not crew._local_cell(hub, cell, crew.region_m() + 60.0, crew._survey_for(hub) if job == "clean" else {}):
-		return {}
-	if job == "clean" and not crew.can_haul(hub, cell):
-		return {}
+	var workers := crew.hub_robots(hub)
+	if not chosen.is_empty():
+		workers = workers.filter(func(u: Dictionary) -> bool: return is_same(u, chosen))
+	return _send_closest(job, hub, workers, {cell: true})
+
+
+## A click calls the requested number to distinct blocks. Preserve existing assignments.
+func send_to_selection(job: String) -> void:
+	var hub := view_hub()
+	var area := crew.zone_for("clean" if job == "find" else job, hub)
+	if area.is_empty():
+		_count_refused(tr("Select some ground first, or drag this row to a block."))
+		return
+	var workers := crew.hub_robots(hub)
+	var limit := crew.zone_count(job, hub)
+	var already := 0
+	for u: Dictionary in workers:
+		if u.role == job and area.has(int(u.job)) and in_signal(int(u.job)):
+			already += 1
+	var available := workers.size() if limit == 0 else maxi(0, limit - already)
+	var sent := 0
+	for i in available:
+		var worker := _send_closest(job, hub, workers, area, true)
+		if worker.is_empty():
+			break
+		sent += 1
+	if sent == 0 and already == 0:
+		_count_refused(tr("No free robot can reach that work. Try a closer block."))
+		return
+	dispatch_hint = tr("Robots heading there or working: %d") % (already + sent)
+	_hint_left = 2.0
+	Audio.play("focus", 1.2, -10.0)
+
+
+func _send_closest(job: String, hub: int, workers: Array[Dictionary], area: Dictionary, keep_assigned := false) -> Dictionary:
 	var best: Dictionary = {}
-	var best_d := SphereCrew.NO_ZONE_ROUTE_M
-	var target := {cell: true}
-	for u: Dictionary in crew.hub_robots(hub):
-		if str(u["role"]) != job or str(u["mode"]) not in ["go", "work", "idle"]:
+	var target := -1
+	var distance := SphereCrew.NO_ZONE_ROUTE_M
+	var survey := crew._survey_for(hub) if job == "clean" else {}
+	for u: Dictionary in workers:
+		if u.role != job or u.mode not in ["go", "work", "idle"] or not worker_visible(u):
 			continue
-		if not chosen.is_empty() and not is_same(chosen, u):
+		if keep_assigned and area.has(int(u.job)):
 			continue
-		if not worker_visible(u):
-			continue
-		if crew.zone_dist_m(u, target, false) >= best_d:
-			continue
-		var d := crew.zone_dist_m(u, target)
-		if d < best_d:
-			best_d = d
-			best = u
+		var here := crew.unit_cell(u)
+		for cell: int in area:
+			if not in_signal(cell) or crew._claimed.has(cell) or not crew.wants(job, cell):
+				continue
+			if grid.distance_m(here, cell) >= distance:
+				continue
+			if not crew._local_cell(hub, cell, crew.region_m() + 60.0, survey):
+				continue
+			if job == "clean" and not crew.can_haul(hub, cell):
+				continue
+			var d := crew.zone_dist_m(u, {cell: true})
+			if d < distance:
+				distance = d
+				best = u
+				target = cell
 	if not best.is_empty():
-		crew.order(best, cell)
-		if int(best["job"]) != cell:
+		crew.order(best, target)
+		if int(best.job) != target:
 			return {}
 	return best
 

@@ -308,6 +308,8 @@ static func hint_lines(p_cmd: SphereCommand, _mac: bool = OS.get_name() == "macO
 		what = TranslationServer.translate("Your robots will work here first.")
 	if p_cmd.beyond_signal or not p_cmd.focus_in_signal():
 		what = p_cmd.signal_hint()
+	if p_cmd.drag_role != "":
+		return [TranslationServer.translate(str(ROLE_NAME[p_cmd.drag_role])), TranslationServer.translate("Release here for the selection, or drag to a block."), ""]
 	if not p_cmd.drag_worker.is_empty():
 		var action := TranslationServer.translate("Drag to a work hex.")
 		if p_cmd.drag_worker.role == "haul" or p_cmd.drag_worker.mode not in ["go", "work", "idle"]:
@@ -334,7 +336,7 @@ static func hint_lines(p_cmd: SphereCommand, _mac: bool = OS.get_name() == "macO
 	var binding := SphereCommand.dispatch_binding(pad)
 	if not pad:
 		if p_cmd._paint_key == KEY_NONE:
-			controls.append(TranslationServer.translate("Drag a robot to send it"))
+			controls.append(TranslationServer.translate("Click a crew row or drag a dot"))
 		var middle := Settings.event_label(Settings._mouse(MOUSE_BUTTON_MIDDLE))
 		var key := Settings.event_label(binding) + " / " if binding else ""
 		controls.append(TranslationServer.translate("%s · Send nearest robot") % (key + middle))
@@ -388,8 +390,17 @@ static func remaining_text(counts: Vector2i) -> String:
 		return ""
 	var left := clampi(counts.y - counts.x, 0, counts.y)
 	var pct := float(left) * 100.0 / counts.y
-	var label := "<0.1" if left > 0 and pct < 0.1 else ("%.1f" % minf(99.9, pct) if left < counts.y else "100")
-	return TranslationServer.translate_plural("%d hex left  ·  %s%%", "%d hexes left  ·  %s%%", left) % [left, label]
+	var label := "%.1f" % pct
+	if left == counts.y:
+		label = "100"
+	elif pct > 99.9:
+		label = ">99.9"
+	elif left > 0 and pct < 0.1:
+		label = "<0.1"
+	var digits := str(left)
+	for pos in range(digits.length() - 3, 0, -3):
+		digits = digits.insert(pos, " ")
+	return TranslationServer.translate_plural("%s hex left  ·  %s%%", "%s hexes left  ·  %s%%", left) % [digits, label]
 
 
 func _draw() -> void:
@@ -506,7 +517,7 @@ func _draw() -> void:
 			draw_arc(pos, rr, 0.0, TAU, 24, BotBadge.AMBER, 2.2, true)
 			_text(pos + Vector2(0, -rr - 3.0), "!", 18, BotBadge.AMBER, true)
 	stats = {"robots": pts.size(), "marks": groups.size(), "clusters": nclusters, "zone_hexes": drawn}
-	if not cmd.drag_worker.is_empty() and cmd._map_dragging:
+	if (cmd.drag_role != "" or not cmd.drag_worker.is_empty()) and cmd._map_dragging:
 		var end := cmd._map_last
 		var col := Color.CYAN if cmd.hover_cell >= 0 else BotBadge.AMBER
 		draw_line(cmd._map_origin, end, Color(col, 0.2), 6.0, true)
@@ -518,13 +529,28 @@ func _draw() -> void:
 	# Reserve both wallet rows so a Parts payment won't move the controls.
 	# Keep a strip below the card for hover text on narrow displays.
 	var origin := Vector2(22, maxf(112.0, wallet.end.y + 8.0))
-	var lines: Array = card_lines(cmd, size.y - origin.y - 144.0)
+	var progress: Array = []
 	var orbit := crew.world.get("orbit") as SliceOrbit if is_instance_valid(crew.world) else null
 	if orbit and orbit.globe and orbit.globe.site_manager:
-		var left_text := remaining_text(orbit.globe.site_manager.live_counts())
-		if not left_text.is_empty():
-			lines.insert(1, {"text": left_text, "col": UITheme.CREAM, "size": 16})
-			lines.insert(1, {"text": Homeward.planet_name(Homeward.current_planet()).to_upper(), "col": Color("#65edff"), "size": 14})
+		var sm := orbit.globe.site_manager
+		if sm.cells and sm.cells.world_counts.y > 0:
+			var planet := Homeward.planet_name(Homeward.current_planet())
+			progress.append({"text": (tr("%s · World") % planet).to_upper(), "col": Color("#65edff"), "size": 14})
+			progress.append({"text": remaining_text(sm.cells.world_counts), "col": UITheme.CREAM, "size": 16})
+			# Anchor local progress to Lumi, independent of where Juno pans.
+			if is_instance_valid(cmd.cam.target):
+				var cell := sm.grid.cell_at(surf.up_at(cmd.cam.target.global_position))
+				var site := int(sm._region_of.get(cell, -1))
+				if site >= 0:
+					var local := remaining_text(sm.region_counts(site))
+					if not local.is_empty():
+						progress.append({"text": HubPlan.hub_name(crew.planet_id, site).to_upper(), "col": Color("#65edff"), "size": 14})
+						progress.append({"text": local, "col": UITheme.CREAM, "size": 16})
+	var available := size.y - origin.y - 96.0
+	for line: Dictionary in progress:
+		available -= _row_height(line)
+	var lines: Array = card_lines(cmd, available)
+	lines.append_array(progress)
 	var key := [
 		{"text": tr("Dirty"), "col": Color("#65edff"), "size": 14, "mark": Survey.DIRTY},
 		{"text": tr("Clean"), "col": Color("#dcfff6"), "size": 14, "mark": Survey.CLEAN}]
@@ -538,7 +564,7 @@ func _draw() -> void:
 	var cw: float = 0.0
 	var ch: float = 14.0
 	for l: Dictionary in lines:
-		cw = maxf(cw, _font.get_string_size(str(l["text"]), HORIZONTAL_ALIGNMENT_LEFT, -1, int(l["size"])).x + (22.0 if l.has("dot") or l.has("mark") else 0.0) + (2.0 * BTN_W + 8.0 if l.has("count") else 0.0))
+		cw = maxf(cw, _font.get_string_size(str(l["text"]), HORIZONTAL_ALIGNMENT_LEFT, -1, int(l["size"])).x + (22.0 if l.has("dot") or l.has("mark") else 0.0) + (24.0 if l.has("job") and l.job != "haul" else 0.0) + (2.0 * BTN_W + 8.0 if l.has("count") else 0.0))
 		ch += _row_height(l)
 	var card := Rect2(origin, Vector2(cw + 32.0, ch))
 	draw_style_box(_box, card)
@@ -571,7 +597,13 @@ func _draw() -> void:
 			x += 22
 		if l.has("dot"):
 			if l.has("job") and l.job != "haul":
-				worker_rows[l.job] = Rect2(x - 4, y - fs2, cw + 8, fs2 + 5)
+				var row := Rect2(x - 6, y - fs2 - 1, cw + 12, fs2 + 7)
+				worker_rows[l.job] = row
+				var hot: bool = cmd.drag_role == l.job or row.has_point(get_local_mouse_position())
+				var accent := Color("#65edff")
+				draw_rect(row, Color(accent, 0.25 if hot else 0.10))
+				var tip := Vector2(row.end.x - 9, row.get_center().y)
+				draw_polyline(PackedVector2Array([tip + Vector2(-5,-5), tip, tip + Vector2(-5,5)]), accent, 2.0, true)
 			if bool(l.get("sel", false)):
 				draw_circle(Vector2(x + 6.0, y - fs2 * 0.33), 9.0, Color(1, 1, 1, 0.9))
 			draw_circle(Vector2(x + 6.0, y - fs2 * 0.33), 6.5, l["dot"])
@@ -602,7 +634,7 @@ func _draw() -> void:
 	if w2 > 0:
 		draw_string(face, Vector2(mid_x - w2 * 0.5, 88), str(hints[2]), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, UITheme.MUTED)
 	# The robot under the cursor says what it is doing.
-	if cmd.drag_worker.is_empty() and not cmd.hover_unit.is_empty():
+	if cmd.drag_role == "" and cmd.drag_worker.is_empty() and not cmd.hover_unit.is_empty():
 		var hu: Dictionary = cmd.hover_unit
 		var hp3: Vector3 = surf.ground(crew.unit_dir(hu))
 		var hs: Variant = screen_of(cam, surf, hp3 + surf.up_at(hp3) * 0.8)

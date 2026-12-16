@@ -25,6 +25,27 @@ func test_water_and_base_pads_never_show_as_completed_land() -> void:
 
 func test_remaining_share_does_not_round_away_the_last_block() -> void:
 	assert_eq(CommandOverlay.remaining_text(Vector2i.ZERO), "")
+	assert_eq(CommandOverlay.remaining_text(Vector2i(18, 123956)), "123 938 hexes left  ·  >99.9%")
 	assert_eq(CommandOverlay.remaining_text(Vector2i(25, 100)), "75 hexes left  ·  75.0%")
 	assert_eq(CommandOverlay.remaining_text(Vector2i(9999, 10000)), "1 hex left  ·  <0.1%")
 	assert_eq(CommandOverlay.remaining_text(Vector2i(10, 10)), "0 hexes left  ·  0.0%")
+
+
+func test_world_counts_include_wilderness_and_track_land_changes_and_reload() -> void:
+	var cells := SphereCells.new(6)
+	assert_eq(cells.world_counts, Vector2i(0, 6))
+	cells.set_state(1, PlanetData.State.WATER)
+	cells.set_flag(2, SphereCells.F_HUB)
+	cells.set_junk(3, 0.05)
+	cells.set_state(4, PlanetData.State.RESTORED)
+	assert_eq(cells.world_counts, Vector2i(2, 4))
+	cells.set_flag(3, SphereCells.F_HUB)
+	cells.set_state(1, 0)
+	assert_eq(cells.world_counts, Vector2i(1, 4))
+	var loaded := SphereCells.new(6)
+	assert_true(loaded.apply_dict(cells.to_dict()))
+	assert_eq(loaded.world_counts, cells.world_counts)
+	loaded.set_flag(3, SphereCells.F_HUB, false)
+	assert_eq(loaded.world_counts, Vector2i(2, 5))
+	loaded.set_junk(3, 0.6)
+	assert_eq(loaded.world_counts, Vector2i(1, 5))

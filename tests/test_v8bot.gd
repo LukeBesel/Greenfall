@@ -833,6 +833,7 @@ func test_drag_cleaners_row_dispatches_one_local_worker_without_paint() -> void:
 	var crew: SphereCrew = fixture[0]
 	var goal: int = fixture[2]
 	var cmd := _painter(crew, goal)
+	crew.units.reverse()
 	crew.cells.set_state(goal, 0)
 	crew.cells.set_junk(goal, 1.0)
 	var center := get_viewport().get_visible_rect().size * 0.5
@@ -840,11 +841,49 @@ func test_drag_cleaners_row_dispatches_one_local_worker_without_paint() -> void:
 	cmd.overlay.worker_rows["clean"] = row
 	var focus := cmd.cam.command_focus
 	_mouse_edge(cmd, row.get_center(), MOUSE_BUTTON_LEFT, true)
-	assert_false(cmd.drag_worker.is_empty())
+	assert_eq(cmd.drag_role, "clean")
+	assert_true(cmd.drag_worker.is_empty(), "defer choosing a robot until drop")
 	var motion := InputEventMouseMotion.new()
 	motion.position = center
 	cmd._unhandled_input(motion)
 	_mouse_edge(cmd, center, MOUSE_BUTTON_LEFT, false)
-	assert_true(crew.is_claimed(goal))
+	assert_eq(crew._claimed.get(goal), fixture[1][0].name)
 	assert_eq(cmd.painted_now, 0)
 	assert_eq(cmd.cam.command_focus, focus)
+
+
+func test_click_cleaners_row_sends_nearest_then_respects_count_and_claims() -> void:
+	var fixture := _three_and_a_zone()
+	var crew: SphereCrew = fixture[0]
+	var us: Array = fixture[1]
+	var goal: int = fixture[2]
+	var cmd := _painter(crew, goal)
+	for worker: Dictionary in us:
+		crew._drop_job(worker)
+		worker.mode = "idle"
+	crew.units.reverse()
+	var row := Rect2(20, 155, 180, 22)
+	cmd.overlay.worker_rows["clean"] = row
+	var click := func() -> void:
+		_mouse_edge(cmd, row.get_center(), MOUSE_BUTTON_LEFT, true)
+		_mouse_edge(cmd, row.get_center(), MOUSE_BUTTON_LEFT, false)
+	click.call()
+	assert_string_contains(cmd.dispatch_hint, "Select")
+	crew.cells.set_state(goal, 0)
+	crew.cells.set_junk(goal, 1.0)
+	crew.set_zone_cell("clean", goal, true)
+	crew.set_zone_count("clean", 1)
+	click.call()
+	assert_eq(crew._claimed.get(goal), us[0].name)
+	var other := crew.unit_cell(us[1])
+	crew.cells.set_state(other, 0)
+	crew.cells.set_junk(other, 1.0)
+	crew.set_zone_cell("clean", other, true)
+	click.call()
+	assert_false(crew.is_claimed(other))
+	crew.set_zone_count("clean", 2)
+	click.call()
+	assert_eq(crew._claimed.get(other), us[1].name)
+	assert_eq(crew._claimed.get(goal), us[0].name)
+	assert_eq(cmd.painted_now, 0)
+	assert_eq(cmd.drag_role, "")
