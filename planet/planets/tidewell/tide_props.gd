@@ -28,7 +28,7 @@ const KEYS: Dictionary = {
 	"ledger": "paint:" + LEDGER, "cream": "paint:main", "teal": "paint:accent",
 	"orange": "paint:" + ORANGE, "main": "paint:main", "accent": "paint:accent", "red": "paint:red", "white": "paint:white", "sky": "paint:sky",
 	"timber": "paint:" + TIMBER, "timber2": "paint:" + TIMBER2, "rope": "paint:#a08a60",
-	"rope_line": "paint:#8a7752", "snow": "paint:#eef3fa", "solar": "paint:#1a2a55",
+	"rope_line": "paint:#8a7752", "snow": "snow", "solar": "paint:#1a2a55",
 	"steel": "steel", "steel_plain": "steel", "dark": "dark_steel", "dark_rubber": "rubber",
 	"ore": "dirt", "soil": "dirt", "leaf": "leaves", "concrete": "concrete", "hazard": "hazard",
 	"glass": "glass", "glass_lit": "trim:warm", "lamp_warm": "trim:warm", "bulb": "trim:warm",

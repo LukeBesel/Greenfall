@@ -599,7 +599,7 @@ func _mast(a: KitMesh.Builder, grn: KitMesh.Builder, c: Vector3, h: float) -> vo
 func _snowcat(a: KitMesh.Builder, grn: KitMesh.Builder, c: Vector3, yaw: float, paint: String) -> void:
 	var bs := Basis(Vector3.UP, yaw)
 	var o: Vector3 = c + Vector3(0, ground_y(c.x, c.z), 0)
-	var rubber := TideProps.m(self, "dark")
+	var rubber := TideProps.m(self, "dark_rubber")
 	var metal := TideProps.m(self, "steel_plain")
 	var enamel := TideProps.m(self, paint)
 	var glass := TideProps.m(self, "glass")

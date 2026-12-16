@@ -56,6 +56,7 @@ assigns that surface's material for the state:
 | `rusty` | own | Rusted steel (debris, boards, broken bits). |
 | `concrete` | own | Plinths, kerbs, plates. |
 | `rubber` | own | Cables, tyres, hoses. |
+| `snow` | own | Local triplanar snow for roof drifts and ground patches. Shares Rime terrain textures and stays free of metal wear at every stage. |
 | `glass` | own | Windows. Warm interior glow when powered and not broken. |
 | `glasshouse` | own | Light see-through greenhouse/dome panes (alpha). Grimy when broken. |
 | `trim:<warm|cool|green|red|white>` | `trim` | Thin emissive strips and lenses. All trims share one draw call. They're dark when unpowered or broken. |

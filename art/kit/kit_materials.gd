@@ -294,6 +294,24 @@ static func leaves(state: String = "restored") -> StandardMaterial3D:
 	return m
 
 
+## Snow is independent of the wear and power state of its supporting structure.
+static func snow() -> StandardMaterial3D:
+	if _cache.has("snow"):
+		return _cache["snow"]
+	var m := StandardMaterial3D.new()
+	m.resource_name = "snow"
+	m.albedo_texture = AssetLib.tex("snow_02", "diff")
+	m.albedo_color = Color("#e1edfa")
+	m.roughness = 0.88
+	m.uv1_triplanar = true
+	m.uv1_scale = Vector3.ONE * 0.45
+	m.normal_texture = AssetLib.tex("snow_02", "nor_gl")
+	m.normal_enabled = m.normal_texture != null
+	m.normal_scale = 0.55
+	_cache["snow"] = m
+	return m
+
+
 ## Soil / dirt under props (ground patches).
 static func dirt(state: String = "repaired") -> ShaderMaterial:
 	var key: String = "dirt:" + state
@@ -366,7 +384,7 @@ static func trim_vc(powered: bool = true, energy: float = 2.2) -> ShaderMaterial
 
 ## Material for a surface key as KitMesh names surfaces.
 ## Keys: paint:<colour>, steel, dark_steel, rusty, concrete, hazard, rubber, glass, trim:<kind>,
-## foliage, leaves, dirt, decal:<name>. "paint:accent" etc. can be remapped by the caller through `palette`.
+## foliage, leaves, snow, dirt, decal:<name>. "paint:accent" etc. can be remapped by the caller through `palette`.
 static func for_key(key: String, state: String = "repaired", powered: bool = true, palette: Dictionary = {}) -> Material:
 	var parts: PackedStringArray = key.split(":", true, 1)
 	var head: String = parts[0]
@@ -405,6 +423,8 @@ static func for_key(key: String, state: String = "repaired", powered: bool = tru
 			return foliage(state)
 		"leaves":
 			return leaves(state)
+		"snow":
+			return snow()
 		"dirt":
 			return dirt(state)
 		"decal":

@@ -218,3 +218,13 @@ func test_rime_debris_skips_ice_and_anchor_spaces_without_rerolling_the_layout()
 	expected.randf()
 	expected.randf()
 	assert_eq(site._rng.state, expected.state)
+
+
+func test_snow_keeps_a_nonmetallic_surface_when_the_camp_rusts() -> void:
+	var key := TideProps.m(null, "snow")
+	var fresh := KitMat.for_key(key, "restored", true)
+	assert_is(fresh, StandardMaterial3D)
+	assert_same(KitMat.for_key(key, "broken", false), fresh)
+	assert_same(KitMat.for_key(key, "repaired", true), fresh)
+	assert_eq(fresh.get("metallic"), 0.0)
+	assert_eq(fresh.get("uv1_triplanar"), true)
