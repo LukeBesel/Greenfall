@@ -302,13 +302,19 @@ func _pad_dressing() -> void:
 		var ang: float = TAU * (float(k) + 0.5) / kerb_n
 		var p := Vector3(cos(ang), 0, sin(ang)) * (pad_r + 0.6)
 		p.y = ground_y(p.x, p.z) + 0.15
-		TideProps.box(a, o, bs, p, Vector3(2.3, 0.35, 0.4), TideProps.m(self, "timber2"), Vector3(_rng.randf_range(-3, 3), -rad_to_deg(ang) + 90.0, _rng.randf_range(-4, 4)), 0.06)
+		var tilt := Vector3(_rng.randf_range(-3, 3), -rad_to_deg(ang) + 90.0, _rng.randf_range(-4, 4))
+		if _in_flat(p, 1.2) or in_keep(p, 1.2):
+			continue
+		TideProps.box(a, o, bs, p, Vector3(2.3, 0.35, 0.4), TideProps.m(self, "timber2"), tilt, 0.06)
 	for k: int in 8:
 		var ang: float = TAU * k / 8.0 + 0.2
 		var p := Vector3(cos(ang), 0, sin(ang)) * (pad_r + 4.0)
 		p.y = ground_y(p.x, p.z)
+		var turn := Vector3(0, _rng.randf() * 360.0, 0)
+		if _in_flat(p, 0.45) or in_keep(p, 0.45):
+			continue
 		TideProps.pipe(a, o, bs, p + Vector3(0, -0.3, 0), p + Vector3(0, 2.2, 0), 0.04, TideProps.m(self, "orange"), 6)
-		TideProps.box(a, o, bs, p + Vector3(0.22, 1.95, 0), Vector3(0.42, 0.28, 0.02), TideProps.m(self, "red"), Vector3(0, _rng.randf() * 360.0, 0), 0.005)
+		TideProps.box(a, o, bs, p + Vector3(0.22, 1.95, 0), Vector3(0.42, 0.28, 0.02), TideProps.m(self, "red"), turn, 0.005)
 	TideProps.flush(self, a, "always")
 
 

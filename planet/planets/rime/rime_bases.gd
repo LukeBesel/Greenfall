@@ -222,7 +222,7 @@ static func _yard(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 		p.y = s.ground_y(p.x, p.z) - 0.2
 		TideProps.add_mesh(r, M("snow"), s._lumpy(k % 5, 0.35, 1.6), TidewellEnv._lxf(p, Vector3(0, s._rng.randf() * 360.0, 0), Vector3(s._rng.randf_range(1.8, 2.4), 0.42, s._rng.randf_range(1.3, 1.8))))
 		TideProps.box(r, p, Basis(), Vector3(0.9, 0.3, 0), Vector3(s._rng.randf_range(1.2, 1.8), 0.05, s._rng.randf_range(0.7, 1.0)), M(["red", "slate", "orange", "teal"][k % 4]), Vector3(s._rng.randf_range(-24, 24), s._rng.randf() * 360.0, s._rng.randf_range(-18, 18)), 0.02)
-	# Lived-in things that stay: a few drums and gas bottles by the structures.
+	# Loose drums and bottles leave with the abandoned equipment.
 	var keep: Array[Transform3D] = []
 	for k: int in 24:
 		if keep.size() >= 10:
@@ -234,7 +234,7 @@ static func _yard(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 			continue
 		p.y = s.ground_y(p.x, p.z)
 		keep.append(Transform3D(Basis(Vector3.UP, s._rng.randf() * TAU), p))
-	s._scatter_models(["propane_tank", "Barrel_01", "metal_toolbox", "small_lpg_tank"] if s.variant != 1 else ["barrel_03", "industrial_pastic_container", "portable_generator", "propane_tank"], keep, s._groups["always"], 200.0)
+	s._scatter_models(["propane_tank", "Barrel_01", "metal_toolbox", "small_lpg_tank"] if s.variant != 1 else ["barrel_03", "industrial_pastic_container", "portable_generator", "propane_tank"], keep, s._groups["ruin"], 200.0)
 	# Restored: chairs round a brazier, crate stacks, a planter or two by the bench.
 	var br: Vector3 = L(s, -9.5, 9.5)
 	br.y = s.ground_y(br.x, br.z)
@@ -604,7 +604,8 @@ static func _lake(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 	pm.shader = RimeHubSite.POOL_SHADER
 	pm.set_shader_parameter("ice", Color(0.24, 0.4, 0.54))
 	pm.set_shader_parameter("frost_from", 0.72)
-	pm.set_shader_parameter("frozen_rough", 0.42)
+	pm.set_shader_parameter("lake_ice", true)
+	pm.set_shader_parameter("frozen_rough", 0.29)
 	pm.set_shader_parameter("frozen_spec", 0.2)
 	var disc := CylinderMesh.new()
 	disc.top_radius = 0.5
@@ -615,41 +616,38 @@ static func _lake(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 	var mi := MeshInstance3D.new()
 	mi.mesh = disc
 	mi.material_override = pm
-	mi.position = lc + Vector3(0, 0.1, 0)  # proud of the flattened snow, or the ground hides it
+	mi.name = "LanternIce"
+	mi.rotation.y = Y(s, 0.0)
+	foot(s, lc, lr)  # No scattered barrels or junk heaps on the fishing surface.
+	const SURFACE := 0.045
+	mi.position = lc + Vector3.UP * (SURFACE - 0.05)
 	mi.scale = Vector3(lr * 2.0, 0.1, lr * 1.7)
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	s._groups["always"].add_child(mi)
 	for k: int in 34:
 		var ang: float = TAU * k / 34.0
-		var q: Vector3 = lc + Vector3(cos(ang) * lr * 0.98, 0, sin(ang) * lr * 0.83)
+		var q: Vector3 = lc + L(s, cos(ang) * lr * 0.98, sin(ang) * lr * 0.83)
 		var sc: float = s._rng.randf_range(0.6, 1.3)
 		TideProps.add_mesh(a, M("snow"), s._lumpy(k % 5, 0.35, 1.6), TidewellEnv._lxf(q + Vector3(0, -0.15, 0), Vector3(0, s._rng.randf() * 360.0, 0), Vector3(sc * 2.0, sc * 0.4, sc)))
-	# Cracks: thin pale lines wandering across the sheet.
-	for k: int in 7:
-		var ang: float = s._rng.randf() * TAU
-		var q: Vector3 = lc + Vector3(cos(ang), 0, sin(ang)) * s._rng.randf_range(0.0, lr * 0.5)
-		var dir: float = s._rng.randf() * TAU
-		for j: int in 6:
-			dir += s._rng.randf_range(-0.6, 0.6)
-			var q2: Vector3 = q + Vector3(cos(dir), 0, sin(dir)) * s._rng.randf_range(1.2, 2.6)
-			if (q2 - lc).length() > lr * 0.8:
-				break
-			a.rod(M("#f4f8ff"), q + Vector3(0, 0.075, 0), q2 + Vector3(0, 0.075, 0), 0.03, 3)
-			q = q2
 	# Fishing huts on the ice, each with a hole, a stool and a rod.
 	var huts: Array = [[17.0, -3.0, 0.3, "red"], [25.0, -4.0, -0.4, "ledger"], [20.0, 9.0, 0.9, "teal"], [29.0, 6.0, 1.6, "cream"]]
 	var paints1: Array = ["sky", "orange", "plum", "olive"]
 	for i: int in huts.size():
 		var h: Array = huts[i]
 		var hp: Vector3 = L(s, float(h[0]), float(h[1]))
-		hp.y = 0.06
+		hp.y = lc.y + SURFACE
 		var yaw: float = Y(s, float(h[2]))
 		TideProps.shack(s, a, g, f, hp, yaw, Vector3(2.6, 2.1, 2.2), str(h[3]) if s.variant != 1 else str(paints1[i]), "cream" if i % 2 else "navy")
-		TideProps.add_mesh(a, M("snow"), s._lumpy(i, 0.25, 1.4), Transform3D(Basis(Vector3.UP, yaw) * Basis.from_scale(Vector3(1.0, 0.25, 0.8)), hp + Vector3(0, 2.75, 0)))
+		# Follow the two 20-degree roof panels and leave the ridge cap visible.
+		for side: float in [-1.0, 1.0]:
+			var slope := Basis(Vector3.RIGHT, side * deg_to_rad(20.0))
+			var frame := Basis(Vector3.UP, yaw)
+			var centre := hp + frame * Vector3(0, 2.72, side * 0.8)
+			a.add(M("snow"), RimeHubSite._roof_drift(1.7, 0.85, i + side), Transform3D(frame * slope * Basis.from_scale(Vector3(1, 0.64, 1)), centre))
 		var hole: Vector3 = hp + Basis(Vector3.UP, yaw) * Vector3(0.4, 0, 2.3)
-		TideProps.pipe(a, hole, Basis(), Vector3(0, 0.06, 0), Vector3(0, 0.09, 0), 0.38, M("#0c1a26"), 14)
+		TideProps.pipe(a, hole, Basis(), Vector3(0, -0.03, 0), Vector3(0, 0.012, 0), 0.38, M("#0c1a26"), 20)
 		TideProps.add_mesh(a, M("snow"), s._lumpy(i + 1, 0.3, 1.5), TidewellEnv._lxf(hole + Vector3(0.6, 0.0, 0.2), Vector3(0, s._rng.randf() * 360.0, 0), Vector3(0.5, 0.18, 0.4)))
-		TideProps.pipe(a, hole + Vector3(-0.7, 0, 0.3), Basis(), Vector3(0, 0.06, 0), Vector3(0, 0.45, 0), 0.18, M(P(s, "timber", "slate")), 8)
+		TideProps.pipe(a, hole + Vector3(-0.7, 0, 0.3), Basis(), Vector3(0, 0, 0), Vector3(0, 0.45, 0), 0.18, M(P(s, "timber", "slate")), 8)
 		a.rod(M("dark"), hole + Vector3(-0.5, 0.5, 0.3), hole + Vector3(0.1, 1.3, 0), 0.015, 3)
 		TideProps.lamp(a, g, hp, Basis(Vector3.UP, yaw), Vector3(-0.6, 2.2, 1.12), Vector3(0, 0, 1), M("steel"), M("lamp_warm"))
 		foot(s, hp, 2.3)

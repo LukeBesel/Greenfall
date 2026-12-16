@@ -301,3 +301,23 @@ func test_springs_steam_moves_with_the_site_and_shares_its_billboard() -> void:
 	site.set_state(1, 1.0)
 	for plume in site._steam:
 		assert_true(plume.emitting)
+
+
+func test_lantern_ice_stays_under_the_huts_and_excludes_scattered_junk() -> void:
+	for layout in [0, 1]:
+		var root := Node3D.new()
+		add_child_autofree(root)
+		var site := RimeHubSite.place("hub_lake", root, 0, 0.0, {"variant": layout})
+		var ice := site.find_child("LanternIce", true, false) as MeshInstance3D
+		assert_not_null(ice)
+		var mat := ice.material_override as ShaderMaterial
+		assert_true(mat.get_shader_parameter("lake_ice"))
+		assert_almost_eq(ice.rotation.y, RimeBases.Y(site, 0.0), 0.001)
+		var height := ice.position.y + 0.5 * ice.scale.y
+		assert_between(height, 0.02, 0.06, "avoid covering Lumi's feet")
+		for angle in 12:
+			var a := angle * TAU / 12.0
+			var edge := ice.transform * Vector3(0.49 * cos(a), 0, 0.49 * sin(a))
+			assert_true(site._on_deck(edge), "leave the lake clear")
+		site.set_state(1, 1.0)
+		assert_false(ice in site._pools_mi, "restoration only thaws the hot springs")
