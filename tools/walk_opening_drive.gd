@@ -13,7 +13,9 @@ extends RefCounted
 ## Add --walk-opening-confirm-flight to use the focused buttons through Mk V
 ## and launch. The return trip still selects Other planets by pointer.
 ## --walk-opening-drive=cut takes Juno's optional flight during the 10% survey.
-## Use pump to clean the local blocks after landing.
+## Use pump to clean the local blocks after landing, wind to restart the
+## Wind Pump, then crew to buy a local Bay and watch the crew sell.
+## Use mirrors for the next suggested flight after the Wind Pump, then panels to clean.
 ## --walk-opening-drive=return follows an earned return to the first optional yard.
 ## --walk-opening-drive=yard resumes at that pad and checks the crew and repairs.
 ## --walk-opening-drive=next flies to, staffs and wakes the next suggested yard.
@@ -236,7 +238,7 @@ static func run() -> void:
 		return
 	WalkOpening._check(Homeward.current_planet() in [0, 1] and not DevHooks.has("hop-skip"),
 		"continue the first flight without skipping")
-	if mode in ["ochre", "depot", "wheel", "bucket", "restart", "spring", "terraces", "dome", "cut", "pump"]:
+	if mode in ["ochre", "depot", "wheel", "bucket", "restart", "spring", "terraces", "dome", "cut", "pump", "wind", "crew", "mirrors", "panels"]:
 		await _ochre_load()
 		return
 	if mode == "hire":
@@ -1413,6 +1415,19 @@ static func _ochre_load() -> void:
 		"Ochre gives the returning player a goal")
 	var mode := DevHooks.get_s("walk-opening-drive", "")
 	match mode:
+		"panels":
+			await _clean_yard(5)
+			return
+		"mirrors":
+			await _ochre_flight(5)
+			return
+		"wind":
+			await _restart_yard(4)
+			return
+		"crew":
+			await Towns.staff_woken_yard(4)
+			_save("cut_crew")
+			return
 		"pump":
 			await _clean_yard(4)
 			return
@@ -1487,7 +1502,9 @@ static func _ochre_flight(order: int) -> void:
 	var target := ob.plan_site(order)
 	var sites := WalkOpening._so.sites
 	var town := sites.site_name(target)
-	WalkOpening._check(ob.flight_destination(ob.current()) == town and (order == 4 or ob.progress()[1] == town),
+	if order >= 4:
+		WalkOpening._check(Objectives.step_why(ob.current()).contains(town), "the survey keeps " + town + " in view")
+	WalkOpening._check(ob.flight_destination(ob.current()) == town and (order >= 4 or ob.progress()[1] == town),
 		"the flight suggestion names " + town + " at tier " + str(GameState.flags.get("rocket_tier", 1)))
 	if not WalkOpening._fails.is_empty():
 		return
@@ -1498,7 +1515,7 @@ static func _ochre_flight(order: int) -> void:
 		return
 	await WalkOpening._key_tap(KEY_ENTER)
 	await Towns._landing(target)
-	var expected := "visit_%d" % target if order == 4 else "hub_wake_%d" % order
+	var expected := "visit_%d" % target if order >= 4 else "hub_wake_%d" % order
 	await WalkOpening._wait(func() -> bool: return ob.current().get("id") == expected, 10.0)
 	WalkOpening._check(ob.current().get("id") == expected and sites.purpose.site == target,
 		"the landing gives a local repair goal at " + town)
@@ -1507,7 +1524,7 @@ static func _ochre_flight(order: int) -> void:
 	await WalkOpening._wait(func() -> bool: return yard.depot(target) != null, 180.0)
 	WalkOpening._check(yard.depot(target) != null, "the arrival scale is ready after %.1f game seconds" % (Towns._now() - landed))
 	print("%s %s | %s | %s" % [TAG, town, WalkOpening._card(), WalkOpening._card(true)])
-	_save({2: "wheel", 3: "spring", 4: "cut"}[order])
+	_save({2: "wheel", 3: "spring", 4: "cut", 5: "mirrors"}[order])
 	if WalkOpening._fails.is_empty() and DevHooks.has("walk-wheel-clean"):
 		await _clean_yard(order)
 
@@ -1524,7 +1541,7 @@ static func _clean_yard(order: int) -> void:
 		await Towns._clean_until(func() -> bool: return sites.purpose.cleaned_here(target) >= count, town)
 		await WalkOpening._secs(3.0)
 		print("%s %s clean | %s | %s" % [TAG, town, WalkOpening._card(), WalkOpening._card(true)])
-		_save({2: "wheel_clean", 3: "spring_clean", 4: "cut_clean"}[order])
+		_save({2: "wheel_clean", 3: "spring_clean", 4: "cut_clean", 5: "mirrors_clean"}[order])
 
 
 ## --walk-opening-drive=restart from the six-block save. Pay both
@@ -1550,8 +1567,13 @@ static func _restart_yard(order: int) -> void:
 	if not WalkOpening._fails.is_empty():
 		return
 	await Towns._walk(hp.landmark(site)["pos"], landmark, 6.0)
-	await Towns._pay(HubPlan.wake_cost(hp.planet), landmark)
+	var bill := HubPlan.wake_cost(hp.planet)
+	var parts := GameState.get_currency("parts").to_float()
+	await Towns._pay(bill, landmark)
+	if order == 4:
+		var net := GameState.get_currency("parts").to_float() - parts
+		WalkOpening._check(net >= 200.0 - float(bill.get("parts", 0)), "the Wind Pump paid the promised 200 Parts after repair costs")
 	await WalkOpening._secs(6.0)
 	WalkOpening._check(HubPlan.woken(site), landmark + " is awake")
 	print("%s %s restarted | %s | %s" % [TAG, landmark, WalkOpening._card(), WalkOpening._card(true)])
-	_save("wheel_restarted" if order == 2 else "dome_restarted")
+	_save({2: "wheel_restarted", 3: "dome_restarted", 4: "pump_restarted"}[order])

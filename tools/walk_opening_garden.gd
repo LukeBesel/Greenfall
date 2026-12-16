@@ -30,7 +30,7 @@ static func _mark(label: String) -> void:
 	var clean := WalkOpening._so.sites.sm.planet_counts()
 	print("%s %s +%.1f game s (%.1f min total) | %d cubes, %d Parts | west %d east %d | home sales %d | %s clean %d robots %d sales %d | card %s | planet %d/%d" % [
 		TAG, label, t - _last_t, t / 60.0, WalkOpening._wallet("cubes"), WalkOpening._wallet("parts"),
-		bf.totals.west.x, bf.totals.east.x, _home_sales, _town, WalkOpening._so.sites.purpose.cleaned_here(_site),
+		bf.totals.west.x if bf else 0, bf.totals.east.x if bf else 0, _home_sales, _town, WalkOpening._so.sites.purpose.cleaned_here(_site),
 		fleet.crew.hub_robots(_local_cell).size(), _local_sales, WalkOpening._ob.current().get("id", ""), clean.x, clean.y])
 	_last_t = t
 
@@ -385,7 +385,30 @@ static func _produced(crew: SphereCrew) -> bool:
 	return false
 
 
-static func _station(fleet: SphereFleet) -> void:
+## Optional crews can be hired after the local story has finished.
+static func staff_woken_yard(order: int) -> void:
+	var so := WalkOpening._so
+	var hp := so.sites.purpose
+	var fleet := WalkOpening._w.get("fleet") as SphereFleet
+	_site = WalkOpening._ob.plan_site(order)
+	WalkOpening._check(_site > 0 and hp.site == _site and HubPlan.woken(_site), "continue at a restored base")
+	if not WalkOpening._fails.is_empty():
+		return
+	_town = HubPlan.hub_name(hp.planet, _site)
+	_local_cell = int(so.globe.sites[_site]["cell"])
+	_local_sales = 0
+	_last_t = _now()
+	var yard := FarYard.of(WalkOpening._w)
+	await WalkOpening._wait(func() -> bool: return yard.depot(_site) != null and fleet.here_hub() == _local_cell, 180.0)
+	var report := func(hub: int, value: float) -> void:
+		if hub == _local_cell and value > 0.0:
+			_local_sales += 1
+	fleet.crew.hub_bale_cashed.connect(report)
+	await _station(fleet, true)
+	fleet.crew.hub_bale_cashed.disconnect(report)
+
+
+static func _station(fleet: SphereFleet, optional := false) -> void:
 	var hp := WalkOpening._so.sites.purpose
 	var yard := FarYard.of(WalkOpening._w)
 	var next := hp.current_step(_site)
@@ -400,7 +423,11 @@ static func _station(fleet: SphereFleet) -> void:
 		await _save_for(price, id)
 		if not WalkOpening._fails.is_empty():
 			return
-		WalkOpening._check(hp.current_step(_site).get("id") == id, "%s is the indicated next machine" % id)
+		if not optional:
+			WalkOpening._check(hp.current_step(_site).get("id") == id, "%s is the indicated next machine" % id)
+		WalkOpening._check(yard.spot_point(_site, id) is Vector3, "the " + id + " has a build spot")
+		if not WalkOpening._fails.is_empty():
+			return
 		await _walk(yard.spot_point(_site, id), id)
 		await _pay(price, id)
 		await WalkOpening._secs(1.0)
@@ -427,7 +454,7 @@ static func _station(fleet: SphereFleet) -> void:
 	WalkOpening._check(_local_sales > 0 and _produced(crew),
 		"the local Scoopie makes bales and the local Haul Bug sells independently within %.1f game s" % (_now() - start))
 	_mark("automated delivery")
-	if not WalkOpening._fails.is_empty():
+	if optional or not WalkOpening._fails.is_empty():
 		return
 	var landmark := HubPlan.landmark_name(hp.planet, _site)
 	await _clean_until(func() -> bool: return hp.current_step(_site).get("do") != "clean", landmark + " blocks")
