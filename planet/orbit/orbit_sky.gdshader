@@ -133,6 +133,45 @@ float sun_disc(float a, float r) {
 }
 
 
+uniform vec3 solar_wind = vec3(0.0);
+uniform bool still_night = false;
+
+// Local magnetic curtains. Sample direction rather than azimuth to avoid a
+// vertical seam. A thin oxygen-green fringe bleeds into taller violet rays.
+vec3 high_air(vec3 d, float elev) {
+	float t = still_night ? 0.0 : cloud_t;
+	vec3 flat_dir = normalize(d-up_dir*elev+vec3(0.0001));
+	vec3 out_light = vec3(0.0);
+	if (solar_wind.x > 0.005) {
+		vec3 p = flat_dir*2.6 + vec3(cos(solar_wind.z),sin(solar_wind.z),0.12*sin(t*0.09));
+		float fold = vnoise(p) + 0.28*vnoise(p*3.3 + 0.18*sin(0.15*t));
+		float height = elev - (0.04+0.42*fold);
+		float streak = vnoise(p*32.0+fold*12.0+0.25*sin(0.27*t));
+		float body = smoothstep(-0.04,0.024,height)*exp(-max(height,0.0)*6.8);
+		vec3 low = mix(vec3(0.03,1.0,0.66),vec3(1.0,0.28,0.18),solar_wind.y);
+		vec3 high = mix(vec3(0.32,0.34,1.0),vec3(0.97,0.12,0.63),solar_wind.y);
+		out_light += mix(low,high,smoothstep(0.0,0.22,height))*solar_wind.x
+			*body*(0.38+0.85*streak)*smoothstep(0.12,0.84,fold);
+	}
+	// A short, tapering trail crosses a different bearing on each pass.
+	float sweep = t/21.0;
+	float age = fract(sweep)*21.0-7.0;
+	if (!still_night && age > 0.0 && age < 1.1) {
+		float bearing = floor(sweep)*2.39996 + solar_wind.z;
+		vec3 east = normalize(cross(up_dir,abs(up_dir.y)<0.96?vec3(0,1,0):vec3(1,0,0)));
+		vec3 radial = east*cos(bearing)+cross(up_dir,east)*sin(bearing);
+		vec3 travel = normalize(cross(up_dir,radial)-up_dir*0.45);
+		vec3 start = normalize(radial+up_dir*0.68);
+		vec3 axis = normalize(cross(start,travel));
+		float behind = age*0.52-0.2-atan(dot(d,cross(axis,start)),dot(d,start));
+		float side = abs(dot(d,axis));
+		float tail = smoothstep(-0.005,0.0,behind)*exp(-max(0.0,behind)*22.0);
+		out_light += vec3(0.74,0.9,1.0)*tail*(exp(-side*720.0)*4.0+0.25*exp(-side*160.0))
+			*smoothstep(0.0,0.12,age)*(1.0-smoothstep(0.63,1.1,age));
+	}
+	return out_light;
+}
+
 void sky() {
 	vec3 d = normalize(EYEDIR);
 	float e = dot(d, up_dir);  // elevation of the view ray
@@ -246,6 +285,11 @@ void sky() {
 	float occl = 0.0;
 	col = planet_extras(col, d, e, c1, s1e, occl, AT_CUBEMAP_PASS);
 	col = night_stars(col, d, e, clear_sky * (1.0 - occl), AT_CUBEMAP_PASS);
+	if (!AT_CUBEMAP_PASS && day < 0.26 && e > 0.025 && e < 0.99 && space < 0.5) {
+		col += high_air(d,e)*smoothstep(0.025,0.18,e)*(1.0-smoothstep(0.78,0.99,e))
+			*(1.0-smoothstep(0.0,0.26,day))*(1.0-occl)*(1.0-md)*(1.0-storm)
+			*(1.0-rain)*(0.48+0.52*night_seeing());
+	}
 	col = cloud_deck(col, d, e, c1, cm, vism, vis1, lift);
 #if CURRENT_RENDERER != RENDERER_COMPATIBILITY
 	// The harbour palette and cloud rims are painted for the display.

@@ -291,6 +291,10 @@ var daylight: float = 1.0  # 0 night .. 1 day under the player
 var weather_frozen: bool = false  # renders and tests: cloud cover stays put
 var _suns: Dictionary = {}
 var _shadow_blur: float = 1.0
+# Fractional solar rotations accumulated by play. Walking around the globe
+# or changing the camera clock must not reroll a night's display.
+var _sky_turns := 0.0
+var _sky_world := "verdance"
 var _cloud_t: float = 0.0
 var _cloud_target: float = 0.35
 var _weather_t: float = 120.0
@@ -331,7 +335,9 @@ func setup_sphere(p_env: Environment, p_sun: DirectionalLight3D, p_sky: ShaderMa
 	moon.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
 	add_child(moon)
 	_suns = BinarySun.suns_for(current_planet_id())
-	_load_planet_sky(current_planet_id())
+	_sky_world = current_planet_id()
+	_sky_turns = float(GameState.flags.get("sky_turns_"+_sky_world,0.0))
+	_load_planet_sky(_sky_world)
 	# The same BinarySun as the flat sky (planet id, the companion's unshadowed warm fill), so
 	# everything that reads sky_director.binary works on the globe. Its disc quad stays hidden:
 	# the world-space sky shader draws the disc where the companion really is on the curve, and
@@ -436,8 +442,11 @@ func _process_sphere(delta: float) -> void:
 		spin = phase_for(time_of_day, _player_pos())
 	var film: Variant = world.get("intro") if world else null  # [v10pace] the day starts when Lumi wakes, not under the opening film
 	if not frozen and not (film is Intro and (film as Intro).running):
-		spin = fposmod(spin + TAU * delta / day_period_s * CradleMode.day_speed(time_of_day) * Glim.clock_mult(time_of_day)
-			* SolarSystem.globe_clock_speed(current_planet_id(), time_of_day), TAU)  # [v10pace] long days, short nights
+		var turns: float = (delta / day_period_s * CradleMode.day_speed(time_of_day) * Glim.clock_mult(time_of_day)
+			* SolarSystem.globe_clock_speed(current_planet_id(), time_of_day))
+		spin = fposmod(spin + TAU*turns,TAU)
+		_sky_turns += turns
+		GameState.flags["sky_turns_"+_sky_world] = _sky_turns
 		GameState.flags["orbit_spin"] = spin
 	_clean_t -= delta  # clean_fn walks every cell (164k+): ask every few seconds, haze eases anyway
 	if _clean_t <= 0.0:
@@ -483,6 +492,28 @@ func _process_sphere(delta: float) -> void:
 		GameState.flags["orbit_clouds"] = clouds
 		weather_storm = move_toward(weather_storm, _storm_target, delta * 0.006)
 	_apply_sphere()
+
+
+# The two slow cycles drift in and out of phase. Quiet nights remain common.
+static func night_activity(pid: String, turns: float) -> Vector3:
+	var phase := turns*2.39996
+	var pulse := smoothstep(-0.35,0.92,0.7*cos(phase)+0.3*cos(phase*0.43))
+	var strength := 0.38
+	var hue := 0.12
+	match pid:
+		"rime":
+			strength = 0.54
+			hue = 0.43
+		"ochre":
+			strength = 0.16
+			hue = 0.91
+		"tidewell":
+			strength = 0.44
+			hue = 0.02
+		"anvil":
+			strength = 0.25
+			hue = 0.78
+	return Vector3(strength*pulse,clampf(hue+0.24*sin(phase*0.67),0,1),fposmod(phase,TAU))
 
 
 func _apply_sphere() -> void:
@@ -543,6 +574,8 @@ func _apply_sphere_inner() -> void:
 	sky_shader.set_shader_parameter("moon_dir", m)
 	sky_shader.set_shader_parameter("day", day)
 	sky_shader.set_shader_parameter("star_phi", spin)
+	sky_shader.set_shader_parameter("solar_wind",night_activity(_sky_world,_sky_turns))
+	sky_shader.set_shader_parameter("still_night",Settings.reduced_motion)
 	sky_shader.set_shader_parameter("space", 1.0 if space else 0.0)
 	sky_shader.set_shader_parameter("haze", haze)
 	sky_shader.set_shader_parameter("clarity", clarity)

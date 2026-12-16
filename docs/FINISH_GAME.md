@@ -39,3 +39,17 @@ For each open item record commit, platform, world, starting save, input path, re
 - Inspect every human-made family up close, including streets, stations, windows, vehicles, bridges and small props. Use wear where feet, wheels, sun, salt and gravity would leave it. Check supports, scale, contact shadows and repeated textures. Compare the repaired state from exactly the same camera.
 - Review Juno with every shell, hat, initial, light and moving accessory during flight and celebration. Photograph pet hats from both sides in motion. Reject floating seams, obscured eyes, spherical cheeks and plastic coats. Use real animal proportions and species-specific silhouettes.
 - Keep the map, world and compass consistent. Review against snow, sky and dark streets with overlapping destinations and large text. Keep motion behind the Locker subject and honor reduced motion.
+
+## Night skies and reasons to explore
+
+Keep the sky grounded in the current world and its suns. A rare sky should be memorable without a pop-up or a task. Keep some nights quiet. Check a clean and a dusty night, reduced motion, a reload, dawn, a flight, and cloud and moon occlusion. Compare night screenshots with the same camera on consecutive rotations. Keep the path, scale, tools, and companion visible in play.
+
+| World | Sky direction | Landmark and reward to test or build |
+|---|---|---|
+| Verdance | Emerald curtains over the city's silhouette on active nights. Bring out the galaxy as the air clears. | A rooftop observatory overlooking the restored lights. Recover a recording of the last clear night. |
+| Ochre | Copper twilight and occasional windblown dust. Give the twin suns space. | A wind-carved mountain pass through the mirrors, marked by old maintenance lights and a paint cache. |
+| Tidewell | Turquoise sky, moonlit shallows and luminous plankton that trace the shoreline. | Follow exposed pools to a tidal vent, with a sheltered route to a field log. |
+| Rime | Violet flares, the ringed giant and intermittent gusts of snow. | Build on the thermal springs with mineral terraces, steam, geysers and snow shadows. Time a plume with a recovered heat pump. |
+| Anvil | Ember skies with occasional meteor trails and silhouetted orbital debris. | A volcanic caldera with a safe rim route to a foundry lookout. Let cooling slag reveal the final ledger. |
+
+These are design options. Check existing places before adding geometry. Favor recognisable silhouettes, credible materials, short optional discoveries and a clear path back to work. No mandatory waiting for night or a rare event. Do not attach a gameplay reward to every visual effect.

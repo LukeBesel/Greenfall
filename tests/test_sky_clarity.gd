@@ -100,3 +100,24 @@ func test_verdance_reuses_the_bank_texture_between_visits() -> void:
 	assert_eq(tex.get_size(), Vector2(256, 256))
 	assert_same(tex, SkyDirector._bank_texture())
 	assert_eq(tex.get_format(), Image.FORMAT_RG8)
+
+
+func test_night_activity_varies_with_real_rotations_and_world() -> void:
+	for pid in ["verdance","ochre","tidewell","rime","anvil"]:
+		var first := SkyDirector.night_activity(pid,0)
+		var next := SkyDirector.night_activity(pid,1)
+		assert_gt(first.x,next.x)
+		assert_eq(first,SkyDirector.night_activity(pid,0))
+		assert_true(first.is_finite())
+	assert_ne(SkyDirector.night_activity("rime",0),SkyDirector.night_activity("ochre",0))
+
+
+func test_frozen_sky_does_not_advance_night_cycle() -> void:
+	_setup(0.97)
+	var start := _sd._sky_turns
+	_sd._process_sphere(1.0)
+	assert_eq(_sd._sky_turns,start)
+	_sd.frozen = false
+	_sd._process_sphere(1.0)
+	assert_gt(_sd._sky_turns,start)
+	assert_eq(GameState.flags["sky_turns_"+_sd._sky_world],_sd._sky_turns)
