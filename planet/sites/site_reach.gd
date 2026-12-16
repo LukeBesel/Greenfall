@@ -9,6 +9,7 @@ extends RefCounted
 ## Run on a globe: --orbit --site-reach[=planet] (OrbitSites), prints a [reach] line per hub and
 ## exits 1 if any anchor is cut off. Results: {reachable: int, anchors: {name: bool}, cut: [names]}
 
+const NEIGHBOURS := [Vector2i.RIGHT, Vector2i.LEFT, Vector2i.DOWN, Vector2i.UP]
 const STEP: float = 0.5
 const HALF_M: float = 62.0
 const REACH_M: float = 2.0
@@ -272,7 +273,7 @@ static func audit(p: SitePrefab, terrain: SphereTerrain, only: Node = null, land
 			reach += 1
 			var cx: int = c % n
 			var cz: int = floori(float(c) / n)
-			for d: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+			for d: Vector2i in NEIGHBOURS:
 				var nx: int = cx + d.x
 				var nz: int = cz + d.y
 				if nx < 0 or nz < 0 or nx >= n or nz >= n:
@@ -294,19 +295,11 @@ static func audit(p: SitePrefab, terrain: SphereTerrain, only: Node = null, land
 		# nearest free cell; a reachable cell must lie within that distance + EDGE_M (and REACH_M).
 		var edge: float = -1.0
 		var reach_ok: bool = false
-		var rmax: int = int(ceil(MAX_EDGE_M / STEP))
-		var cells: Array = []
-		for dz: int in range(-rmax, rmax + 1):
-			for dx: int in range(-rmax, rmax + 1):
-				var d: float = Vector2(dx, dz).length() * STEP
-				if d <= MAX_EDGE_M:
-					cells.append([d, dx, dz])
-		cells.sort_custom(func(x: Array, y: Array) -> bool: return x[0] < y[0])
-		for e: Array in cells:
-			var j2: int = to_idx.call(a.x + int(e[1]) * STEP, a.z + int(e[2]) * STEP)
+		for e: Vector3 in _edge_offsets():
+			var j2: int = to_idx.call(a.x + e.y, a.z + e.z)
 			if j2 < 0:
 				continue
-			var d2: float = e[0]
+			var d2: float = e.x
 			if edge < 0.0 and free.call(j2):
 				edge = d2
 			var lim: float = maxf(REACH_M, (edge if edge >= 0.0 else 0.0) + EDGE_M)
@@ -354,6 +347,24 @@ static func audit(p: SitePrefab, terrain: SphereTerrain, only: Node = null, land
 		why = "floor %.2f m:%s" % [floor_h[s0], why]
 	return {"reachable": reach, "anchors": anchors, "cut": cut, "start_free": s0 >= 0 and state[s0] == 3, "why": why,
 		"state": state, "n": n}
+
+
+# Every anchor uses the same circular search. Cache the sorted metric
+# offsets once. Store (distance, east, south) together without per-cell arrays.
+static var _edge_cache: Array[Vector3] = []
+
+
+static func _edge_offsets() -> Array[Vector3]:
+	if _edge_cache.is_empty():
+		var extent := ceili(MAX_EDGE_M / STEP)
+		for dz in range(-extent, extent + 1):
+			for dx in range(-extent, extent + 1):
+				var distance := Vector2(dx, dz).length() * STEP
+				if distance <= MAX_EDGE_M:
+					_edge_cache.append(Vector3(distance, dx * STEP, dz * STEP))
+		_edge_cache.sort_custom(func(x: Vector3, y: Vector3) -> bool: return x.x < y.x)
+		_edge_cache.make_read_only()
+	return _edge_cache
 
 
 ## Reached free cells become 3 (free but unreached stays 1).

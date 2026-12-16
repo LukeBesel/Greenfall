@@ -269,3 +269,25 @@ func test_continue_consumes_the_walk_once_and_rejects_moved_or_reshaped_bodies()
 	assert_false(walk.grid_for(site, terrain).is_empty())
 	box.size = Vector3.ONE * 2.0
 	assert_true(walk.grid_for(site, terrain).is_empty())
+
+
+func test_machine_edge_search_reuses_a_complete_nearest_first_disc() -> void:
+	var offsets := SiteReach._edge_offsets()
+	assert_same(offsets, SiteReach._edge_offsets())
+	assert_true(offsets.is_read_only())
+	assert_eq(offsets.front(), Vector3.ZERO)
+	var expected := {}
+	var extent := ceili(SiteReach.MAX_EDGE_M / SiteReach.STEP)
+	for x in range(-extent, extent + 1):
+		for z in range(-extent, extent + 1):
+			var at := Vector2(x, z) * SiteReach.STEP
+			if at.length() <= SiteReach.MAX_EDGE_M:
+				expected[at] = true
+	var previous := 0.0
+	for point in offsets:
+		var at := Vector2(point.y, point.z)
+		if not expected.erase(at) or point.x < previous or not is_equal_approx(at.length(), point.x):
+			fail_test("Invalid edge search offset %s" % point)
+			return
+		previous = point.x
+	assert_true(expected.is_empty())
