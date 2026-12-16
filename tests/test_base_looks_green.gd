@@ -110,3 +110,25 @@ func test_state_changes_plants() -> void:
 	assert_false((bloom[0] as Node3D).visible, "repaired: no blossom yet")
 	vs.set_level(5)
 	assert_true((bloom[0] as Node3D).visible, "restored: blossom and flowers")
+
+
+func test_store_and_lawns_keep_their_own_textures_after_mesh_batching() -> void:
+	var vs := await _site(9, 2)
+	const K := preload("res://planet/sites/character/green_kit.gd")
+	var seen := {}
+	for node in vs.character.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		var am := mi.mesh as ArrayMesh
+		if not am:
+			continue
+		for i in am.get_surface_count():
+			var key := am.surface_get_name(i)
+			if key in [K.LAWN, K.STRAW, K.BRICK, K.ROOF_TILE] and not seen.has(key):
+				var mat := mi.get_surface_override_material(i) as StandardMaterial3D
+				assert_not_null(mat)
+				if mat:
+					assert_true(mat.uv1_triplanar)
+					assert_not_null(mat.albedo_texture)
+					assert_not_null(mat.normal_texture)
+					seen[key] = true
+	assert_eq(seen.size(), 4)

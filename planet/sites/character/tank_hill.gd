@@ -100,8 +100,8 @@ static func water_tower(b: KitMesh.Builder, t: Transform3D, legs_h: float, r: fl
 
 func _towers(c: BaseCharacter, tb: Transform3D, bs: Dictionary, h: float) -> void:
 	var s: KitMesh.Builder = bs["s"]
-	K.bx(bs["d"], "paint:#5e5236", Vector3(h * 2.0 + 0.6, 0.04, h * 2.0 + 0.6), K.x(Vector3(0, 0.02, 0)))
-	K.bx(bs["g"], "leaves", Vector3(h * 2.0 + 0.6, 0.04, h * 2.0 + 0.6), K.x(Vector3(0, 0.02, 0)))
+	K.bx(bs["d"], K.STRAW, Vector3(h * 2.0 + 0.6, 0.04, h * 2.0 + 0.6), K.x(Vector3(0, 0.02, 0)))
+	K.bx(bs["g"], K.LAWN, Vector3(h * 2.0 + 0.6, 0.04, h * 2.0 + 0.6), K.x(Vector3(0, 0.02, 0)))
 	var spots: Array = [[Vector2(-4.5, -3.5), 13.0, 3.2], [Vector2(5.0, -4.0), 10.5, 2.6], [Vector2(0.5, 5.0), 8.0, 2.2]]
 	for i: int in spots.size():
 		var sp: Vector2 = spots[i][0]
@@ -131,7 +131,7 @@ func _reservoir(c: BaseCharacter, tb: Transform3D, bs: Dictionary, h: float) -> 
 	var zc: float = -3.0
 	s.box("concrete", Vector3(w, 1.9, d), K.x(Vector3(0, 0.95, zc)), 0.12, 2)
 	K.bx(bs["g"], "leaves", Vector3(w - 0.4, 0.12, d - 0.4), K.x(Vector3(0, 1.95, zc)))
-	K.bx(bs["d"], "paint:#5e5236", Vector3(w - 0.4, 0.12, d - 0.4), K.x(Vector3(0, 1.95, zc)))
+	K.bx(bs["d"], K.STRAW, Vector3(w - 0.4, 0.12, d - 0.4), K.x(Vector3(0, 1.95, zc)))
 	for ix: int in 4:
 		for iz: int in 2:
 			var vp := Vector3(-w * 0.375 + ix * w * 0.25, 1.9, zc - d * 0.25 + iz * d * 0.5)
@@ -165,8 +165,8 @@ func _reservoir(c: BaseCharacter, tb: Transform3D, bs: Dictionary, h: float) -> 
 ## each with front gardens behind low picket fences, back gardens with sheds between.
 func _terraces(c: BaseCharacter, tb: Transform3D, bs: Dictionary, h: float) -> void:
 	var s: KitMesh.Builder = bs["s"]
-	K.bx(bs["d"], "paint:#5e5236", Vector3(h * 2.0, 0.04, 6.0), K.x(Vector3(0, 0.02, 0)))
-	K.bx(bs["g"], "leaves", Vector3(h * 2.0, 0.04, 6.0), K.x(Vector3(0, 0.02, 0)))
+	K.bx(bs["d"], K.STRAW, Vector3(h * 2.0, 0.04, 6.0), K.x(Vector3(0, 0.02, 0)))
+	K.bx(bs["g"], K.LAWN, Vector3(h * 2.0, 0.04, 6.0), K.x(Vector3(0, 0.02, 0)))
 	var n: int = 4
 	var cw: float = (h * 2.0 - 1.0) / n
 	for side: float in [1.0, -1.0]:
@@ -184,8 +184,8 @@ func _terraces(c: BaseCharacter, tb: Transform3D, bs: Dictionary, h: float) -> v
 			K.picket(s, rt * Vector3(xc - cw * 0.5 + 0.1, 0, fz), rt * Vector3(xc + cw * 0.5 - 0.1, 0, fz), 0.8, 1.1, c.state == "broken")
 			KitProps.planter(bs["f"], rt * K.x(Vector3(xc + cw * 0.22, 0, zrow + 3.6)), 1.4, "restored")
 			KitProps.planter(s, rt * K.x(Vector3(xc + cw * 0.22, 0, zrow + 3.6)), 1.4, "broken")
-			K.bx(bs["g"], "leaves", Vector3(cw - 0.4, 0.04, 1.9), rt * K.x(Vector3(xc, 0.03, zrow + 3.8)))
-			K.bx(bs["d"], "paint:#5e5236", Vector3(cw - 0.4, 0.04, 1.9), rt * K.x(Vector3(xc, 0.03, zrow + 3.8)))
+			K.bx(bs["g"], K.LAWN, Vector3(cw - 0.4, 0.04, 1.9), rt * K.x(Vector3(xc, 0.03, zrow + 3.8)))
+			K.bx(bs["d"], K.STRAW, Vector3(cw - 0.4, 0.04, 1.9), rt * K.x(Vector3(xc, 0.03, zrow + 3.8)))
 		var st := rt * K.x(Vector3(0, 0, zrow))
 		var p: Vector3 = st.origin
 		c.solid(tb * p, Vector3(h * 2.0 - 1.0, 4.0, 5.6), tb.basis.get_euler().y + (0.0 if side > 0.0 else PI))

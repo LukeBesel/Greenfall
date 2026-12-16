@@ -8,11 +8,13 @@ extends RefCounted
 ## restored.
 
 const Town := preload("res://planet/sites/character/town_look.gd")
+const LAWN := "garden_lawn"
+const STRAW := "garden_straw"
 const TIMBER: String = "paint:#6b4c34"
 const TIMBER_DARK: String = "paint:#4a3526"
-const BRICK: String = "paint:#7a3c2c"
+const BRICK := "garden_brick"
 const ROOF: String = "paint:#3f3a37"
-const ROOF_TILE: String = "paint:#8e4a32"
+const ROOF_TILE := "garden_roof"
 const FRAME: String = "paint:#d9d4c6"
 const PICKET: String = "paint:#cfc6b2"
 const BUTT: String = "paint:#34483a"
@@ -20,7 +22,7 @@ const POT: String = "paint:#a65a3a"
 const BARK: String = "paint:#4e3d2e"
 
 ## Wall colours for a cottage row: brick, cream render, sage, rose render, pale blue-grey.
-const WALLS: Array[String] = ["paint:#7a3c2c", "paint:#d4c4a0", "paint:#8d9a78", "paint:#c49a84", "paint:#9aa4a8"]
+const WALLS: Array[String] = [BRICK, "paint:#d4c4a0", "paint:#8d9a78", "paint:#c49a84", "paint:#9aa4a8"]
 
 
 static var _mats: Dictionary = {}
@@ -33,9 +35,36 @@ static func garden_leaves(state: String) -> Material:
 		return _mats[state]
 	var m: StandardMaterial3D = (KitMat.leaves(state) as StandardMaterial3D).duplicate()
 	m.albedo_color = Color(0.46, 0.6, 0.3) if state != "broken" else Color(0.42, 0.36, 0.22)  # dead hedges: dark twigs, not the desert's khaki
+	m.uv1_scale = Vector3.ONE * 0.52
 	m.roughness = 0.9
 	_mats[state] = m
 	return m
+
+
+## Use metre-scale mapping on the assembled block so neighbouring walls
+## and the triangular ends above them share the same brick courses.
+static func finish(key: String, state: String) -> Material:
+	var cache_key := key + ":" + state
+	if not _mats.has(cache_key):
+		var id := "sparse_grass"
+		var scale_m := 0.22
+		var tint := Color(0.66, 0.79, 0.72)
+		match key:
+			STRAW:
+				id = "withered_grass"
+				tint = Color(0.76, 0.67, 0.53)
+			BRICK:
+				id = "red_brick"
+				scale_m = 0.38
+				tint = Color(0.86, 0.77, 0.70)
+			ROOF_TILE:
+				id = "corrugated_iron"
+				scale_m = 0.36
+				tint = Color(0.75, 0.40, 0.27)
+		if state == "broken":
+			tint = tint.darkened(0.21)
+		_mats[cache_key] = AssetLib.pbr_material(id, scale_m, tint, true)
+	return _mats[cache_key]
 
 
 ## Clipped hedges and beds stay opaque. The orchard shares the street trees' cutout atlas.
@@ -45,7 +74,10 @@ static func apply(mi: MeshInstance3D, state: String, powered: bool) -> void:
 	if am == null:
 		return
 	for i: int in am.get_surface_count():
-		if am.surface_get_name(i) == "leaves":
+		var key := am.surface_get_name(i)
+		if key in [LAWN, STRAW, BRICK, ROOF_TILE]:
+			mi.set_surface_override_material(i, finish(key, state))
+		elif key == "leaves":
 			mi.set_surface_override_material(i, garden_leaves(state))
 		elif am.surface_get_name(i) == "foliage":
 			mi.set_surface_override_material(i, FloraKit.material_near_fade())
@@ -276,19 +308,24 @@ static func picket(b: KitMesh.Builder, a: Vector3, c: Vector3, h: float = 0.9, g
 			box(b, key, Vector3(0.07, h - 0.06, 0.02), Transform3D(Basis(Vector3.UP, yaw) * Basis(Vector3(1, 0, 0), deg_to_rad(tilt)), q + Vector3(0, (h - 0.06) * 0.5, 0.02)), 0.0)
 
 
-## A clipped hedge from a to c: one long leafy box with a few bumps.
+## A shadowed core and overlapping uneven crowns. Keep the old sequence
+## of builder random draws so neighbouring garden props stay in place.
 static func hedge(b: KitMesh.Builder, a: Vector3, c: Vector3, h: float = 1.1, w: float = 0.8) -> void:
-	var l: float = a.distance_to(c)
+	var l := a.distance_to(c)
 	if l < 0.5:
 		return
-	var dir: Vector3 = (c - a) / l
-	var yaw: float = atan2(-dir.z, dir.x)
-	var bs := Basis(Vector3.UP, yaw)
-	bx(b, "leaves", Vector3(l, h, w), Transform3D(bs, (a + c) * 0.5 + Vector3(0, h * 0.5, 0)))
-	var n: int = int(l / 2.5)
-	for k: int in n:
-		var p: Vector3 = a + dir * (k + 0.5) * l / n
-		bx(b, "leaves", Vector3(1.4, 0.3, w * 0.8), Transform3D(bs, p + Vector3(0, h + 0.05, 0)) * x(Vector3.ZERO, Vector3(0, b.rng.randf_range(-8, 8), 0)))
+	var dir := (c - a) / l
+	var bs := Basis(Vector3.UP, atan2(-dir.z, dir.x))
+	bx(b, "leaves", Vector3(l, h * 0.65, w * 0.78), Transform3D(bs, (a + c) * 0.5 + Vector3.UP * h * 0.325))
+	var n := int(l / 2.5)
+	for k in n:
+		var phase := b.rng.randf()
+		var seed_value := b.rng.randf()
+		for j in 3:
+			var p := a + dir * (k + (j + 0.5) / 3.0) * l / n
+			var size := Vector3(l / n * 0.29, h * (0.8 + 0.22 * sin(phase * TAU + j)), w * 0.72)
+			var shape := bs * Basis(Vector3.UP, phase * 0.45 - 0.22) * Basis.from_scale(size)
+			b.add("leaves", KitMesh.pebble((k + j) % 4), Transform3D(shape, p + Vector3.UP * h * 0.29), seed_value)
 
 
 ## Water butt (rain barrel) with a lid and a tap.

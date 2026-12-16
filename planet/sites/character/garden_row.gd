@@ -58,8 +58,8 @@ func _block(c: BaseCharacter, r: Rect2, role: String, i: int) -> void:
 	var s: KitMesh.Builder = bs["s"]
 	var h: float = r.size.x * 0.5 - 0.6
 	# lawn under the whole block (dry khaki while broken, green from repaired)
-	K.bx(bs["g"], "leaves", Vector3(h * 2.0 + 0.6, 0.04, h * 2.0 + 0.6), K.x(Vector3(0, 0.02, 0)))
-	K.bx(bs["d"], "paint:#5e5236", Vector3(h * 2.0 + 0.6, 0.04, h * 2.0 + 0.6), K.x(Vector3(0, 0.02, 0)))  # rank dry grass
+	K.bx(bs["g"], K.LAWN, Vector3(h * 2.0 + 0.6, 0.04, h * 2.0 + 0.6), K.x(Vector3(0, 0.02, 0)))
+	K.bx(bs["d"], K.STRAW, Vector3(h * 2.0 + 0.6, 0.04, h * 2.0 + 0.6), K.x(Vector3(0, 0.02, 0)))  # rank dry grass
 	_hedge_ring(s, h)
 	match role:
 		"store":

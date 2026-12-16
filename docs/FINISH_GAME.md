@@ -18,6 +18,8 @@ Measure cold start, Continue, travel, save time and the longest frame on Mac and
 
 These are targets to verify or build. A screenshot alone cannot pass a chapter.
 
+Compare identical gameplay views before and after each art pass. At Lumi height check for boxy vegetation, abrupt lawn edges, blank facades, repeated junk and missing contact shadows. Check midday, dusk and the lowest supported preset alongside the target preset. Record draw calls, triangle counts and frame time. Keep fixture captures for debugging only.
+
 | World | What Lumi learns and does | Visual review and discovery target |
 |---|---|---|
 | Verdance | Rescue the seed cargo, meet WREN and Juno, rebuild the route home. Who left five buried worlds? | Repair entire streets, pavement, windows, signs and gardens. Remove stranded appliances. Return wildlife only after a district heals. Follow a ferry keepsake to music from before the collapse. |
