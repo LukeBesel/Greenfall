@@ -2098,12 +2098,17 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 	var dt := 3.0 * _tick_s()
 	var town_route := _town_route()
 	var boarding := town_route and what == "the rocket boarding ramp"
+	# The first marked block may be beyond an entire dome. A local
+	# search can trap the keyboard walker in a courtyard on the way out.
+	var distant_block := town_route and scoop and Homeward.current_planet() > 0 and _flat(to.call() - from_pos).length() > 25.0
 	# Start from open ground at a landmark. Waiting for a collision can
 	# walk the driver into a fenced service lane at Crane Court, where
 	# even the first step of a full-width path is already obstructed.
-	if boarding and _flat(to.call() - from_pos).length() > 20.0:
+	if distant_block:
+		max_s = maxf(max_s, 75.0)
+	if distant_block or (boarding and _flat(to.call() - from_pos).length() > 20.0):
 		path = _plan_path(to.call(), true)
-		print("%s street approach to ramp, %d points" % [TAG, path.size()])
+		print("%s approach to %s, %d points" % [TAG, what, path.size()])
 	var corner := Vector3.INF
 	_trail.clear()
 	var trail_t: float = 0.0
@@ -2153,7 +2158,7 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 		# let a sidestep move us clear before spending another attempt.
 		if tries > plans and plans < max_plans and path.is_empty() and (corner == Vector3.INF or corner.distance_to(_p.global_position) > 2.0):
 			plans += 1
-			var whole_lot := boarding or (town_route and not scoop and plans > 1)
+			var whole_lot := boarding or distant_block or (town_route and not scoop and plans > 1)
 			# A picks up a nearby bale instead of jumping over it. Plan
 			# around the same solid bales that stopped the controller walk.
 			avoid_bales = _full and shared_hop and _p.nearest_loose_cube() != null

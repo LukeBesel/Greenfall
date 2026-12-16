@@ -1907,6 +1907,15 @@ func test_offworld_flight_matches_card_and_return(planet: String = use_parameter
 	HubPlan.state(site).seen = true
 	assert_eq(card.flight_destination(trip), "")
 	assert_eq(card.flight_destination(repair), town)
+	var pilot := Walker.new()
+	pilot.set_physics_process(false)
+	add_child_autofree(pilot)
+	card.world.patch = pilot
+	yard.site = -1
+	pilot.global_position = yard.sm.sites[site].transform.origin + Vector3.RIGHT * 85.0
+	assert_eq(card.flight_destination(repair), "", "no return flight while the yard loads")
+	pilot.global_position += Vector3.RIGHT * 500.0
+	assert_eq(card.flight_destination(repair), town, "still guide a distant player back")
 	yard.site = site
 	assert_eq(card.flight_destination(repair), "")
 	PlanetCfg.current = previous

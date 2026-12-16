@@ -3355,7 +3355,16 @@ func _other_base(def: Dictionary, sites: OrbitSites) -> bool:
 	if not sid.begins_with("hub_wake_"):
 		return false
 	var target := plan_site(int(sid.get_slice("_", 2)))
-	return target > 0 and target < sites.sm.sites.size() and sites.purpose.site != target
+	if target <= 0 or target >= sites.sm.sites.size() or sites.purpose.site == target:
+		return false
+	# On Continue the player is already in the yard while HubFrame is
+	# still building it. Don't send them to the rocket for a return trip.
+	var pilot := _patch()
+	if is_instance_valid(pilot) and pilot.is_inside_tree():
+		var frame: Transform3D = sites.sm.sites[target]["transform"]
+		if frame.origin.distance_to(pilot.global_position) < HubFrame.WAKE_M:
+			return false
+	return true
 
 
 ## [v7play] The beam for the planet's arc steps (HubPurpose.goal_target was written for this but

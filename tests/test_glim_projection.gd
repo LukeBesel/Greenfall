@@ -465,6 +465,14 @@ func _walk_ochre(quarry: bool) -> void:
 	q.shape = pilot
 	q.collision_mask = PhysLayers.SOLID
 	var space := site.get_world_3d().direct_space_state
+	if not quarry:
+		# Walk the same body straight through all three retaining walls.
+		for i: int in OchreSites.TERRACE_PATHS:
+			var axis := Vector3.RIGHT.rotated(Vector3.UP, -TAU * i / 40.0)
+			var entrance := site.to_global(axis * 13.9 + Vector3.UP * 0.8)
+			q.transform = Transform3D(Basis(), entrance)
+			q.motion = site.to_global(axis * 28 + Vector3.UP * 0.8) - entrance
+			assert_eq(space.cast_motion(q)[0], 1.0, "open terrace crossing %d" % i)
 	var orbit_save := GameState.orbit
 	GameState.orbit = {"schema": 1}
 	if quarry:

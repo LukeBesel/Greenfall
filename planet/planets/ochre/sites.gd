@@ -12,6 +12,17 @@ extends RefCounted
 
 const SITES: Array[String] = ["hub_base", "toppled_excavator", "pit_fragment", "oasis"]
 
+# Radial paths in fortieths of a turn. The western path skirts the dome.
+const TERRACE_PATHS := [5, 12, 25, 35]
+
+
+static func _path_angle(a: float) -> float:
+	var gap := PI
+	for lane: int in TERRACE_PATHS:
+		gap = minf(gap, absf(angle_difference(a, TAU * lane / 40.0)))
+	return gap
+
+
 static var _mats: Dictionary = {}
 ## Footprints to keep palms and scrap off (hero buildings, the silo, the dome): [Vector2 xz, radius].
 static var _avoid: Array = []
@@ -214,13 +225,14 @@ static func _ground(site: Node3D, tmat: ShaderMaterial, radius: float, in_mine: 
 	var spokes: int = 72
 	for j: int in spokes + 1:
 		var a: float = TAU * float(j % spokes) / spokes
+		var bank := smoothstep(0.10, 0.24, _path_angle(a)) if in_mine > 0.5 else 1.0
 		for i: int in rings + 1:
 			var f: float = float(i) / rings
 			var rr: float = radius * f * (1.0 + 0.08 * nz.get_noise_1d(a * 30.0) * f)
 			var p := Vector3(cos(a) * rr, 0.0, sin(a) * rr)
 			var drift: float = (nz.get_noise_2d(p.x, p.z) * 0.5 + 0.5) * 0.9 * smoothstep(0.45, 0.85, f)
 			var ripple: float = sin((p.x * 0.8 + p.z * 0.6) * 0.9 + nz.get_noise_2d(p.x * 3.0, p.z * 3.0) * 3.0) * 0.06 * smoothstep(0.3, 0.6, f)
-			p.y = drift + ripple - 0.6 * smoothstep(0.85, 1.0, f)
+			p.y = bank * (drift + ripple) - 0.6 * smoothstep(0.85, 1.0, f)
 			st.set_color(Color(0.0 if in_mine > 0.5 else 0.3, 1.0, 0.5, in_mine))
 			st.set_uv(Vector2(a * rr, rr))
 			st.add_vertex(p)
@@ -267,7 +279,10 @@ static func _scatter(site: Node3D, radius: float, clear_r: float, stage: int, re
 		var a: float = rng.randf() * TAU
 		var d: float = radius * lerpf(0.55, 1.0, sqrt(rng.randf()))
 		var s: float = pow(rng.randf(), 2.0) * 2.6 + 0.4
-		(rocks[i % 3] as Array).append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU) * Basis.from_scale(Vector3.ONE * s), Vector3(cos(a) * d, -s * 0.15, sin(a) * d)))
+		var yaw := rng.randf() * TAU
+		if site.has_meta("terrace_gates") and _path_angle(a) * d < 2.0 + s:
+			continue
+		(rocks[i % 3] as Array).append(Transform3D(Basis(Vector3.UP, yaw) * Basis.from_scale(Vector3.ONE * s), Vector3(cos(a) * d, -s * 0.15, sin(a) * d)))
 	for k: int in 3:
 		_mm(site, OchreProps.boulder(k + 1), rocks[k], 500.0, true, _pal(["ochre", "terracotta", "cream"][k], Color(0.8, 0.5, 0.3)).lerp(Color(0.8, 0.6, 0.42), 0.25))
 	_plants(site, radius, clear_r, restore, rng)
@@ -854,7 +869,9 @@ static func _oasis(site: Node3D, stage: int, restore: float, rng: RandomNumberGe
 		var segs: int = 40
 		for i: int in segs:
 			var a: float = TAU * (i + 0.5) / segs
-			if (i + k * 3) % 13 == 0:
+			# Keep the original openings for returning saves. Four radial paths
+			# let Lumi cross all three beds without circling each wall.
+			if i in TERRACE_PATHS or i + 1 in TERRACE_PATHS or (i + k * 3) % 13 == 0:
 				openings.append(Vector2.from_angle(a) * r0)
 				continue
 			okb.box("concrete" if stage >= 2 else "rusty", Vector3(TAU * r0 / segs + 0.02, 0.7 + k * 1.0, 0.6), KitMesh.xf(Vector3(cos(a) * r0, 0.35 + k * 0.5, sin(a) * r0), Vector3(0, -rad_to_deg(a) + 90.0, 0)))
