@@ -40,7 +40,7 @@ func _ready() -> void:
 	env.fog_mode = Environment.FOG_MODE_EXPONENTIAL
 	env.fog_density = 0.0025
 	env.fog_sky_affect = 0.4
-	env.volumetric_fog_enabled = true
+	env.volumetric_fog_enabled = RenderingServer.get_current_rendering_method() == "forward_plus"
 	env.volumetric_fog_density = 0.004
 	env.adjustment_enabled = true
 	var we := WorldEnvironment.new()

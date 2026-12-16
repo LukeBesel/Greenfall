@@ -217,3 +217,27 @@ func test_dish_receiver_aims_above_horizon_after_repair() -> void:
 				assert_lt(focus.y, 0.0)
 			else:
 				assert_gt(focus.y, radius * 0.3)
+
+
+func test_hangar_liner_closes_back_and_preserves_front_door() -> void:
+	for front: bool in [true, false]:
+		var b := KitMesh.Builder.new()
+		KitBuilding._hangar_liner(b, 5.0, 0.0, front)
+		var points: PackedVector3Array = b.surf["dark_steel"][0]
+		var indices: PackedInt32Array = b.surf["dark_steel"][4]
+		# Sample the actual triangles from outside and inside the hall.
+		for side: float in [-1.0, 1.0]:
+			for sample: Vector2 in [Vector2(0.13, 1.0), Vector2(0.13, 5.14), Vector2(-4.62, 1.48), Vector2(4.62, 1.48), Vector2(0.13, 5.6)]:
+				var start := Vector3(sample.x, sample.y, side)
+				var hit := false
+				for k: int in range(0, indices.size(), 3):
+					var a := points[indices[k]]
+					var d := points[indices[k + 1]]
+					var c := points[indices[k + 2]]
+					if (d - a).cross(c - a).z * side >= 0:
+						continue
+					if Geometry3D.segment_intersects_triangle(start, start - Vector3(0, 0, 2 * side), a, d, c) != null:
+						hit = true
+						break
+				var door := front and absf(sample.x) < 3.0 and sample.y < 3.9
+				assert_eq(hit, not door and sample.y < 5.5, "front=%s side=%s at %s" % [front, side, sample])

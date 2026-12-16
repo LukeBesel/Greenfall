@@ -380,6 +380,28 @@ static func _shell(r0: float, r1: float, y0: float, y1: float) -> PackedVector3A
 		Vector3(r0, y1, 1), Vector3(r0, y1 - e, 0), Vector3(r0, y0 + e, 0), Vector3(r0, y0, 1)])
 
 
+## Repaired end caps sit behind the individual siding panels. The curved
+## edge enters the roof skin while the center clears the sliding doors.
+static func _hangar_liner(b: KitMesh.Builder, radius: float, z: float, front: bool) -> void:
+	var quad := KitMesh.quad(Vector2.ONE)
+	var panel := quad.duplicate()
+	var left := -radius
+	var edge := radius + 0.09
+	var top := sqrt(edge * edge - left * left)
+	for i: int in 40:
+		var right := lerpf(-radius, radius, (i + 1) / 40.0)
+		var next := sqrt(maxf(0.0, edge * edge - right * right))
+		var sill := 3.6 if front and i >= 8 and i < 32 else 0.0
+		# Mirror the inner face too, so neither side depends on backface settings.
+		for face: float in [-1.0, 1.0]:
+			panel[0] = PackedVector3Array([Vector3(left, sill, 0), Vector3(right, sill, 0),
+				Vector3(right, next, 0), Vector3(left, top, 0)])
+			var basis := Basis.IDENTITY if face > 0.0 else Basis(Vector3.UP, PI)
+			b.add("dark_steel", panel, Transform3D(basis, Vector3(0, 0.3, z + face * 0.01)), 0.5)
+		left = right
+		top = next
+
+
 static func _hangar(b: KitMesh.Builder, state: String) -> void:
 	var broken: bool = state == "broken"
 	var r: float = 5.0
@@ -421,6 +443,8 @@ static func _hangar(b: KitMesh.Builder, state: String) -> void:
 	# end walls: vertical strips under the arch; front has a big door opening
 	for e: int in 2:
 		var zf: float = z0 - 0.1 if e == 0 else -z0 + 0.1
+		if not broken:
+			_hangar_liner(b, r, zf - signf(zf) * 0.11, e == 0)
 		var strips2: int = 10
 		for k: int in strips2:
 			var x0: float = -r + 2.0 * r * k / strips2
@@ -452,9 +476,14 @@ static func _hangar(b: KitMesh.Builder, state: String) -> void:
 	# interior glow floor + a parked crate stack visible through the door
 	b.box("concrete", Vector3(2 * r, 0.3, length), _x(Vector3(0, 0.15, 0)), 0.05)
 	KitProps.crate_stack(b, _x(Vector3(-2.0, 0.3, 1.0)), 5, state)
-	b.decal("num_04", Vector2(0.9, 0.9), _x(Vector3(-4.0, 1.7, z0 - 0.015)))
-	b.decal("label_dock", Vector2(2.4, 0.6), _x(Vector3(0, 0.3 + 4.5, z0 - 0.0)))
-	b.decal("chevrons", Vector2(2.0, 1.0), _x(Vector3(0, 0.32, z0 + 1.6), Vector3(-90, 0, 90)))
+	# Mount signs on steel jambs even if the outer siding has torn away.
+	b.box("dark_steel", Vector3(1.15, 2.2, 0.15), _x(Vector3(-3.82, 1.4, z0 + 0.08)), 0.035)
+	b.decal("num_04", Vector2(0.9, 0.9), _x(Vector3(-3.82, 1.7, z0 + 0.165)))
+	b.box("dark_steel", Vector3(2.7, 0.73, 0.15), _x(Vector3(0, 4.6, z0 + 0.08)), 0.035)
+	b.decal("label_dock", Vector2(2.4, 0.6), _x(Vector3(0, 4.6, z0 + 0.165)))
+	# A short ramp carries the painted approach arrows down to grade.
+	b.box("concrete", Vector3(6.0, 0.3, 3.3), _x(Vector3(0, 0, z0 + 1.62), Vector3(5.2, 0, 0)), 0.035)
+	b.decal("chevrons", Vector2(2.0, 1.0), _x(Vector3(0, 0.166, z0 + 1.6), Vector3(-84.8, 0, 90)))
 	_clutter(b, state, [Vector3(6.6, 0, 4.6), Vector3(-6.8, 0, -3.0)], Vector3(4.2, 0, 7.6), [Vector3(-4.0, 0, 7.4)])
 
 

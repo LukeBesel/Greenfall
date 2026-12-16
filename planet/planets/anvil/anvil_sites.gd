@@ -520,6 +520,31 @@ static func _foundry_yard(kit: AnvilEnv, root: Node3D, stage: int, restoration: 
 		step.call()
 
 
+## The overhead service ends on a braced crossarm beside the casting hall.
+## Keep both cable ends attached even when the roof is missing panels.
+static func _foundry_power(b: KitMesh.Builder) -> void:
+	var mast := Vector3(-12.5, 0, -23)
+	var rail := mast + Vector3.UP * 12.6
+	b.box("concrete", Vector3(1.55, 1.2, 1.55), AnvilKit.x(mast + Vector3.UP * 0.55), 0.09)
+	b.box("paint:accent", Vector3(4.8, 0.28, 0.42), AnvilKit.x(rail), 0.035)
+	for side: float in [-1.0, 1.0]:
+		var leg := Vector3.RIGHT * side * 0.42
+		b.rod("dark_steel", mast + leg, rail + leg, 0.15, 8)
+		b.rod("steel", rail + leg - Vector3.UP * 1.8, rail + leg * 5.0, 0.08, 6)
+		for k: int in 6:
+			var joint := mast + Vector3.UP * (1.1 + 1.9 * k)
+			b.rod("steel", joint + leg, joint - leg + Vector3.UP * 1.9, 0.045, 5)
+	for k: int in 3:
+		var pin := rail + Vector3.RIGHT * ((k - 1) * 1.9)
+		var anchor := Vector3(-22.1, 14.0 + k * 1.3, -38.6)
+		var tip := pin + Vector3.UP * 0.9
+		b.rod("steel", pin, tip, 0.085, 8)
+		for ring: int in 3:
+			var center := pin + Vector3.UP * (0.25 + ring * 0.22)
+			b.cyl("paint:main", 0.19, 0.11, AnvilKit.x(center), 0.015, 10)
+		KitProps.cable(b, Transform3D.IDENTITY, anchor, tip, 1.4 + k * 0.4, 0.06)
+
+
 ## [orbE] The foundry yard as steps, so the globe's loading screen can yield between them
 ## (build_async). Same pieces in the same order as before; build() runs them back to back.
 static func _foundry_yard_steps(kit: AnvilEnv, root: Node3D, stage: int, restoration: float) -> Array[Callable]:
@@ -548,8 +573,7 @@ static func _foundry_yard_steps(kit: AnvilEnv, root: Node3D, stage: int, restora
 		for k: int in 3:
 			var tp: Vector3 = Vector3(-30, 0, 26).lerp(Vector3(6, 0, 31), 0.2 + 0.28 * k)
 			AnvilKit.ore_cart(b, Transform3D(Basis(Vector3.UP, atan2(36.0, 5.0) + PI * 0.5), tp + Vector3(0, 0.3, 0)), stage == 1 and k == 1)
-		for k: int in 3:
-			KitProps.cable(b, Transform3D.IDENTITY, Vector3(-21.6, 14.0 + k * 1.3, -38.0), Vector3(-10.0 + k * 3.0, 13.5, -23.0), 1.4 + k * 0.4, 0.06)
+		_foundry_power(b)
 		_clutter(b, [Vector3(-8, 0, 12), Vector3(9, 0, 11), Vector3(-15, 0, -12), Vector3(15, 0, -6), Vector3(-6, 0, 20), Vector3(18, 0, 22)], [Vector3(-13.5, 0, 8.5), Vector3(13.5, 0, 8.5)])
 		AnvilKit.node(b, root, "Foundry", pw))
 	steps.append(func() -> void:
