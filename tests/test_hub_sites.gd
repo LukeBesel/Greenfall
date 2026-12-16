@@ -416,3 +416,80 @@ func test_rebuilt_town_cannot_inherit_the_last_landing_probe() -> void:
 	assert_eq(await sm._probe_footprints(1, old), 0)
 	assert_false(sm.probed.has(1), "an outdated probe must not mark the new yard ready")
 	assert_eq(sm.prefab(1), replacement)
+
+
+func test_growth_recovers_missed_ground_after_reload_without_touching_base_work() -> void:
+	var g := _globe(6)
+	var sites: Array[Dictionary] = [{"cell": 0}]
+	var sm := SiteManager.new()
+	g.add_child(sm)
+	sm.setup(g, "verdance", sites)
+	sm.set_process(false)
+	g.cells.state.fill(1)
+	g.cells.refresh_all()
+	var gap := -1
+	var pad := -1
+	var rim := -1
+	var beyond := -1
+	for c: int in g.grid.cell_count():
+		if sm._region_of.has(c):
+			continue
+		var d := g.grid.distance_m(0, c)
+		if d < 311.4:
+			gap = c
+		elif d < 500.0:
+			pad = c
+		elif d > 1207.4 and d < 1211.4:
+			rim = c
+		elif d > 1220.0:
+			beyond = c
+	assert_false(-1 in [gap, rim, beyond, pad])
+	if -1 in [gap, rim, beyond, pad]:
+		return
+	var home: int = sm.regions[0][1]
+	g.cells.set_flag(pad, SphereCells.F_HUB)
+	for c: int in [gap, rim, beyond, home, pad]:
+		g.cells.set_state(c, 0)
+	var field := SphereField.new(g.grid, g.terrain, g.cells, 4471)
+	g.field = field
+	field.landmark_defs = [{"id": "stove", "count": int(SphereField.FLAT_DISTRICT_HEXES) + 1}]
+	var pieces := field.materialize(gap)
+	assert_false(pieces.is_empty())
+	assert_true(field._cell_landmark.has(gap))
+	var was := field.cleaned_count
+	sm.load_state({"growth": [SiteManager.GROW_MAX_M]})
+	assert_eq(sm.grow(2.0), 2)
+	assert_false(g.cells.is_dirty(gap))
+	assert_false(g.cells.is_dirty(rim))
+	assert_eq(field.cleaned_count, was + 2)
+	assert_false(field._cell_landmark.has(gap))
+	assert_eq(field.materialized[rim], 0)
+	for pid: int in pieces:
+		assert_eq(field.piece_alive[pid], 0)
+	for c: int in [beyond, home, pad]:
+		assert_true(g.cells.is_dirty(c))
+	assert_eq(sm.grow(2.0), 0)
+
+
+func test_growth_catches_up_in_batches_even_when_saved_at_the_cap() -> void:
+	var g := _globe(5)
+	var sm := SiteManager.new()
+	g.add_child(sm)
+	var sites: Array[Dictionary] = [{"cell": 0}]
+	sm.setup(g, "verdance", sites)
+	sm.set_process(false)
+	g.cells.state.fill(1)
+	g.cells.refresh_all()
+	var left := SiteManager.GROW_BATCH + 1
+	for c: int in g.grid.cells_within(g.grid.centers[0], 600.0):
+		if not sm._region_of.has(c):
+			g.cells.set_state(c, 0)
+			left -= 1
+			if left == 0:
+				break
+	assert_eq(left, 0)
+	sm.load_state({"growth": [SiteManager.GROW_MAX_M]})
+	assert_eq(sm.grow(2.0), SiteManager.GROW_BATCH)
+	assert_eq(sm.grow(2.0), 1)
+	assert_eq(sm.grow(2.0), 0)
+	assert_eq(g.cells.world_counts.x, g.cells.world_counts.y)

@@ -60,6 +60,9 @@ var _survey_cells_id := 0
 var _survey_all := false
 var _survey_built := PackedByteArray()
 var _survey_result := Vector2i.ZERO
+# Last fully surveyed 8 m band. Recheck old saves once, even at the growth cap.
+var _growth_band := PackedInt32Array()
+const GROW_BATCH := 64
 var _grow_acc: float = 0.0
 var _poll: float = 0.0
 var _building: bool = false
@@ -83,6 +86,8 @@ func setup(p_globe: Node3D, p_planet: String, p_sites: Array[Dictionary], p_seed
 	levels.fill(1)
 	growth_m = PackedFloat32Array()
 	growth_m.resize(sites.size())
+	_growth_band.resize(sites.size())
+	_growth_band.fill(0)
 	if sites.size() > 0:
 		built[0] = 1
 	for i: int in sites.size():
@@ -645,6 +650,7 @@ func grow(dt: float) -> int:
 	if cells == null or grid == null:
 		return 0
 	var changed: int = 0
+	var field := globe.get("field") as SphereField if globe else null
 	var pd: PlanetData = globe.get("planet") as PlanetData if globe and globe.get("planet") is PlanetData else null
 	for i: int in sites.size():
 		if built[i] == 0:
@@ -655,21 +661,41 @@ func grow(dt: float) -> int:
 		var old: float = growth_m[i]
 		var g: float = minf(GROW_MAX_M, old + GROW_M_PER_MIN * thrive * dt / 60.0)
 		growth_m[i] = g
-		if int(g / 8.0) == int(old / 8.0):
+		var band := ceili(GROW_MAX_M / 8.0) if g >= GROW_MAX_M else int(g / 8.0)
+		if band <= _growth_band[i]:
 			continue
-		var c0: int = int(sites[i]["cell"])
-		var r_in: float = float(REGION_RINGS) * 17.3
-		for c: int in grid.cells_within(grid.centers[c0], r_in + g, c0):
-			if _region_of.has(c) or cells.state[c] == 5 or not cells.is_dirty(c):
-				continue
-			if grid.distance_m(c, c0) < r_in + old:
-				continue
-			cells.set_junk(c, 0.0)
-			cells.set_state(c, RESTORED)
-			if pd:  # the survey data the hologram and system map read
-				pd.set_junk(c, 0.0)
-				pd.mark_clean(c)
-			changed += 1
+		# Hex rings are not circles. Include any missed ground inside the front,
+		# protecting the exact regions instead of guessing an inner radius.
+		var origin := grid.centers[int(sites[i]["cell"])]
+		var radius := float(REGION_RINGS) * 17.3 + g
+		var cutoff := cos(minf(PI, radius / grid.radius_m))
+		var batch := 0
+		for chunk: int in grid.chunks_within(origin, radius):
+			for c: int in grid.cells_in_chunk(chunk):
+				if grid.centers[c].dot(origin) < cutoff or _region_of.has(c):
+					continue
+				if not cells.is_dirty(c) or cells.has_flag(c, SphereCells.F_HUB):
+					continue
+				cells.set_junk(c, 0.0)
+				cells.set_state(c, RESTORED)
+				# Growth should clear streamed junk without awarding a player pickup.
+				if field:
+					if field.materialized[c] == 1:
+						field.sweep_cell(c)
+					else:
+						field.hex_left[c] = 0.0
+					SphereWork.sync_clean(cells, field, c)
+				if pd:
+					pd.set_junk(c, 0.0)
+					pd.mark_clean(c)
+				batch += 1
+				if batch >= GROW_BATCH:
+					break
+			if batch >= GROW_BATCH:
+				break
+		changed += batch
+		if batch < GROW_BATCH:
+			_growth_band[i] = band
 	return changed
 
 
@@ -691,6 +717,7 @@ func save_state() -> Dictionary:
 
 
 func load_state(d: Dictionary) -> void:
+	_growth_band.fill(0)
 	var b: Array = d.get("built", [])
 	var l: Array = d.get("levels", [])
 	var g: Array = d.get("growth", [])
