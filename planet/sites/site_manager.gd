@@ -37,6 +37,8 @@ const PLAY_SLICE_US: int = 6000  # [v3city] a hub town's build work per frame in
 ## target audit: 0.4 s a frame), and the audits measured a site whose probe was still running.
 static var probe_at_once: bool = false
 var probed: Dictionary = {}  # [orbE] hub index -> true once its footprint probe and anchor fix are done
+## Continue can finish the saved yard before FarYard starts polling.
+var _startup_walks: Dictionary = {}
 var globe: Node3D
 var planet_id: String = "verdance"
 var grid: SphereGrid
@@ -189,6 +191,7 @@ func free_hub(i: int) -> void:
 	# A return flight builds a fresh town. Its colliders and station
 	# anchors must pass their own checks before this pad is ready.
 	probed.erase(i)
+	_startup_walks.erase(i)
 
 
 func prefab(i: int) -> SitePrefab:
@@ -240,11 +243,21 @@ func _probe_footprints(i: int, p: SitePrefab) -> int:
 	print("[sites] %s hub %d (%s): %d junk cells under its buildings cleared%s" % [planet_id, i, p.site_id, n,
 		"" if moved.is_empty() else ", anchors moved clear: " + ",".join(moved)])
 	probed[i] = true  # [orbE] the loading screen waits for the start site's probe
+	if walk and walk.terrain == terrain and prefab(i) == p:
+		if not landing_walk_ready.has_connections() or (BuildBudget.active() and BuildBudget.current.play_slice_us == 0):
+			walk.capture_bodies(p)
+			_startup_walks[i] = walk
 	if not moved.is_empty():
 		anchors_fixed.emit(i, p)
 	if walk and walk.terrain == terrain and prefab(i) == p:
 		landing_walk_ready.emit(i, walk)
 	return n
+
+
+func take_startup_walk(i: int) -> SiteReach.LandingWalk:
+	var walk: SiteReach.LandingWalk = _startup_walks.get(i)
+	_startup_walks.erase(i)
+	return walk
 
 
 func probe_cells(i: int, p: SitePrefab) -> int:

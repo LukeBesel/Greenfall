@@ -422,7 +422,7 @@ func _process(delta: float) -> void:
 		prepare_landing(_here())
 
 
-## Do not retain the walk. If the pilot is elsewhere or still in flight,
+## In play, consume immediately. If the pilot is elsewhere or still in flight,
 ## the usual poll will audit the current site when they get there.
 func _on_landing_walk_ready(i: int, walk: SiteReach.LandingWalk) -> void:
 	if sites.hop and not sites.hop.flying and i == _here():
@@ -445,6 +445,12 @@ func prepare_landing(i: int, walk: SiteReach.LandingWalk = null) -> void:
 		return
 	if not towns and not bool(sm.probed.get(i, false)):
 		return  # SiteManager's footprint probe and anchor fix still running: the anchors may move
+	if not towns:
+		var startup := sm.take_startup_walk(i)
+		if startup and walk == null and DevHooks.has("load-report"):
+			print("[faryard] hub %d checking saved startup grid" % i)
+		if walk == null:
+			walk = startup
 	_make(i, walk)
 
 

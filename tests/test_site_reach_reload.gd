@@ -242,3 +242,30 @@ func test_only_prefab_yards_listen_for_the_landing_walk() -> void:
 		sites.sm.planet_id = planet
 		var yard := FarYard.attach(sites)
 		assert_eq(sites.sm.landing_walk_ready.is_connected(yard._on_landing_walk_ready), planet != "verdance", planet)
+
+
+func test_continue_consumes_the_walk_once_and_rejects_moved_or_reshaped_bodies() -> void:
+	# The generic fixture has a separate collider. Model a prefab with all bodies under Content.
+	if is_instance_valid(site.body):
+		site.body.reparent(site.content)
+	_box(site.content, Vector3.ZERO, Vector3.ONE)
+	var body := site.content.get_child(-1) as StaticBody3D
+	var box := (body.get_child(0) as CollisionShape3D).shape as BoxShape3D
+	var walk := SiteReach.LandingWalk.new()
+	walk.content = site.content
+	walk.terrain = terrain
+	walk.pose = site.global_transform
+	walk.pad = site.anchor_local("rocket_pad")
+	walk.grid = {"n": 1, "state": PackedByteArray([3])}
+	walk.capture_bodies(site)
+	var manager: SiteManager = autofree(SiteManager.new())
+	manager._startup_walks[1] = walk
+	assert_same(manager.take_startup_walk(1), walk)
+	assert_null(manager.take_startup_walk(1))
+	assert_false(walk.grid_for(site, terrain).is_empty())
+	body.position = Vector3.RIGHT
+	assert_true(walk.grid_for(site, terrain).is_empty())
+	body.position = Vector3.ZERO
+	assert_false(walk.grid_for(site, terrain).is_empty())
+	box.size = Vector3.ONE * 2.0
+	assert_true(walk.grid_for(site, terrain).is_empty())

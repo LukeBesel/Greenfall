@@ -459,7 +459,7 @@ static func _pause(at: String) -> void:
 	_since = Time.get_ticks_usec()
 
 
-## Only handed from the anchor probe to the yard on the same call stack.
+## Normally synchronous. Continue snapshots colliders for delayed consumption.
 ## The yard normally queries the whole prefab. The anchor probe queries
 ## Content only, so even one separate collider requires a fresh pass.
 class LandingWalk:
@@ -468,9 +468,33 @@ class LandingWalk:
 	var pose: Transform3D
 	var pad: Transform3D
 	var grid: Dictionary
+	var _bodies: Array = []
+	var _recorded := false
+
+	func _geometry(p: SitePrefab) -> Array:
+		var snapshot := []
+		for body: PhysicsBody3D in p.find_children("*", "PhysicsBody3D", true, false):
+			snapshot.append([body.get_instance_id(), body.global_transform, body.collision_layer])
+			for owner: int in body.get_shape_owners():
+				snapshot.append([body.shape_owner_get_transform(owner), body.is_shape_owner_disabled(owner)])
+				for k in body.shape_owner_get_shape_count(owner):
+					var shape := body.shape_owner_get_shape(owner, k)
+					snapshot.append(shape.get_instance_id())
+					if not _recorded and not shape.changed.is_connected(_invalidate):
+						shape.changed.connect(_invalidate, CONNECT_ONE_SHOT)
+		return snapshot
+
+	func _invalidate() -> void:
+		grid = {}
+
+	func capture_bodies(p: SitePrefab) -> void:
+		_bodies = _geometry(p)
+		_recorded = true
 
 	func grid_for(p: SitePrefab, ground: SphereTerrain) -> Dictionary:
 		if grid.is_empty() or ground != terrain or not SiteReach._same_build(p, content):
+			return {}
+		if _recorded and _bodies != _geometry(p):
 			return {}
 		if p.global_transform != pose or p.anchor_local("rocket_pad") != pad:
 			return {}
