@@ -16,6 +16,10 @@ static func _command(fleet: SphereFleet) -> void:
 	var cmd := WalkOpening._w.get_node_or_null("SphereCommand") as SphereCommand
 	var hub := Towns._local_cell
 	var crew := fleet.crew
+	# Continue mounts the world behind the loading screen. A player can only
+	# point at the live map after the curtain releases mouse input.
+	await WalkOpening._wait(func() -> bool: return not Loader.active and crew._t > 0.0, 12.0)
+	WalkOpening._check(not Loader.active and crew._t > 0.0, "crew active and loading screen gone before Command")
 	var cleaners := crew.hub_robots(hub).filter(func(u: Dictionary) -> bool: return u.role == "clean")
 	WalkOpening._check(cmd != null and cleaners.size() >= 2 and fleet.here_hub() == hub,
 		"at least two earned local cleaners at Stack Works")

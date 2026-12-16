@@ -293,3 +293,26 @@ func test_builders_waking_together_share_the_frame_budget() -> void:
 	assert_eq(budget.frames, 2)
 	assert_eq(budget._slice_us, 24000)
 	BuildBudget.end()
+
+
+func test_continue_and_flight_block_hidden_overlays_only_until_fade_ends() -> void:
+	var layer := LoadingScreen.new()
+	add_child_autofree(layer)
+	layer.set_process(false)
+	var key := InputEventAction.new()
+	for destination in ["", "Ochre"]:
+		layer.flight_destination = destination
+		layer.active = true
+		for action in ["open_command", "open_globe", "open_codex", "open_upgrades", "pause", "photo_mode", "toggle_goals", "lens_view"]:
+			key.action = action
+			key.pressed = true
+			assert_true(layer.blocks_shortcut(key), action)
+			key.pressed = false
+			assert_false(layer.blocks_shortcut(key), action)
+		key.action = "ui_accept"
+		key.pressed = true
+		assert_false(layer.blocks_shortcut(key))
+		layer._alpha = 0.01
+		layer._fade_out(1.0, 1000000)
+		key.action = "open_command"
+		assert_false(layer.blocks_shortcut(key))

@@ -230,7 +230,7 @@ func goto(path: String) -> void:
 			_flight = Flight.new()
 			add_child(_flight)
 	_status.text = _status_text(0)
-	set_process_input(not flight_destination.is_empty())
+	set_process_input(true)
 	visible = true
 	if _alpha <= 0.0:
 		# [loader2] Fades in over whatever is under it: the title's fade to black, the game, or at
@@ -264,10 +264,23 @@ static func opening_flight(id: String, destination: String, flags: Dictionary) -
 	return id == "ochre" and not destination.is_empty() and bool(flags.get("home_first_orbit", false))
 
 
+# The new world processes hotkeys before the loading curtain releases
+# mouse input. Keep its overlays shut until both input paths are usable.
+const COVERED_ACTIONS := [&"pause", &"open_command", &"open_globe", &"open_codex",
+	&"open_upgrades", &"toggle_goals", &"photo_mode", &"lens_view"]
+
+
+func blocks_shortcut(event: InputEvent) -> bool:
+	if not active or not event.is_pressed():
+		return false
+	for action: StringName in COVERED_ACTIONS:
+		if InputMap.has_action(action) and event.is_action_pressed(action):
+			return true
+	return false
+
+
 func _input(event: InputEvent) -> void:
-	# The destination resumes processing before warmup and the fade finish.
-	# Don't open a hidden pause menu under the cover. The actual flight can pause.
-	if event.is_action_pressed("pause"):
+	if blocks_shortcut(event):
 		get_viewport().set_input_as_handled()
 
 
