@@ -407,13 +407,13 @@ func _drop_cover() -> void:
 ## she cannot follow; a promise that breaks up. Then her one last message on the ground.
 static func lines() -> Dictionary:
 	var out: Dictionary = {
-		"first": [TranslationServer.translate("Every night you look for one green patch, Lumi."), "wren"],
-		"wait": [TranslationServer.translate("Five worlds buried in trash. Our people sleep until it’s safe to go home."), "wren"],
-		"keep": [TranslationServer.translate("Your job was to keep the last plants alive. You’ve sung to them for 300 years."), "wren"],
-		"glass": [TranslationServer.translate("Lumi. Come away from the glass."), "wren"],
-		"breach": [TranslationServer.translate("The glass is breaking! Take the tray. Get to the pod!"), "wren"],
-		"send": [TranslationServer.translate("I can't keep you safe here. I have to let you go."), "wren"],
-		"engines": [TranslationServer.translate("My engines are gone. I can't come after you."), "wren"],
+		"first": [TranslationServer.translate("300 years over Verdance. See a green place to land yet, Lumi?"), "wren"],
+		"wait": [TranslationServer.translate("Our people sleep aboard the Cradle. We can wake them when all five worlds grow green again."), "wren"],
+		"keep": [TranslationServer.translate("You promised the children a garden. I hear you sing to the last plants every night."), "wren"],
+		"glass": [TranslationServer.translate("Meteors! Lumi, get away from the glass!"), "wren"],
+		"breach": [TranslationServer.translate("The dome is breaking! Take the tray. Get to the pod!"), "wren"],
+		"send": [TranslationServer.translate("I have to let you go. Keep that garden alive."), "wren"],
+		"engines": [TranslationServer.translate("They hit my engines. I can't come after you."), "wren"],
 		"find": [TranslationServer.translate("Lumi— I will find you— I will find—"), "wren", "tail"],
 	}
 	# [intro3] At the crash WREN gets ONE last message through before the relay dies: onboarding's

@@ -10,6 +10,15 @@ has no reason.
 Status key in the tables: **ok** (the game says it), **fixed** (v6story changed the text),
 **in game** (the step exists and says it; who built it is named).
 
+## What the opening must earn
+
+- At the window, Lumi is searching for a landing place. Three centuries have passed in orbit. The ship's sleeping families need all five worlds to support life before they wake.
+- At the planter, the player learns that Lumi promised the children a garden. The tune he sings to the seedlings belongs to that promise. Let the film show the care he takes with the tray.
+- Meteors smash the dome and disable the engines. WREN releases the escape pod to save Lumi and the plants. The crash breaks his lift coil. The tower test proves why he cannot simply fly back.
+- The first load lets sunlight reach old seeds. The first green answers the tune he could not finish alone. Junk also yields the parts to reconnect with WREN. Keep this playable and avoid adding extra tutorial pop-ups.
+- WREN keeps the light on so Lumi can come home for the children’s first morning. At the first departure WREN explains why four more worlds need gardens. On return the same tray, song and light close the loop.
+- Blind playtest after landing and again after the tower. Ask what Lumi was looking for, what broke, who is waiting, and how picking up a can helps. Check the skip path separately. The 15% travel gate is permission to visit another world, not the end of restoration.
+
 ## The story in one page
 
 **Verdance** was the Settlers' home: towns, gardens, a blue sky. Long ago, **miners** dug up every

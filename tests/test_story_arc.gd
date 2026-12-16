@@ -76,6 +76,13 @@ func after_each() -> void:
 	PlanetCfg.current = _keep[10]
 
 
+func test_verdance_departure_remembers_the_garden_and_points_to_ochre() -> void:
+	var farewell := str(StoryArc.block(0)["leave"][0])
+	assert_string_contains(farewell, "children")
+	assert_string_contains(farewell, "garden")
+	assert_string_contains(farewell, "Ochre")
+
+
 func test_every_planet_has_a_complete_story_block() -> void:
 	assert_eq(Homeward.planets().size(), 5)
 	for k: int in Homeward.planets().size():

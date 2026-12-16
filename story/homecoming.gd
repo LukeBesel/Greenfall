@@ -30,7 +30,7 @@ const SPACE_LINES_AWAKE: Array[Array] = [
 ]
 const VAULT_LINES: Array[Array] = [
 	["We used to stand here and look for one green patch. Look out the window now.", 4.5],
-	["You climbed into a pod to save that tray. Now you have brought it home.", 6.0],  # [v11film] it said "three hundred years later": the fall is in the game's own time (the opening film)
+	["You climbed into a pod to save that tray. Wait till the children see their garden.", 6.0],  # [v11film] it said "three hundred years later": the fall is in the game's own time (the opening film)
 	["See that light above your bench, {name}? I left it on.", 5.0],
 	["Listen. Five crews checking in. I used to wait all night for one little beep. Welcome home.", 6.0],
 ]

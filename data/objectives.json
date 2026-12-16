@@ -3,13 +3,13 @@
   "wren_brief": {
     "_doc": "[v2guide] WREN once the signal tower carries her (story/objectives.gd _narrate): who she is and the plan home. Then each new story step speaks its lines[0], once.",
     "lines": [
-      "It's quiet aboard the Cradle without you, Lumi. Testing your pod for the flight home.",
-      "No lift. The lift coil cracked on impact. Verdance has a spare at Garden Row."
+      "Your light’s on aboard the Cradle. I want you home when the children wake, Lumi.",
+      "No lift. The crash broke your lift coil. Verdance has a spare at Garden Row."
     ]
   },
   "brief": {
     "lines": [
-      "Lumi? It's WREN. I saw your pod go down. I'm keeping the light on for you.",
+      "Lumi? It's WREN. Clear the trash so sunlight can reach the seeds below.",
       "Fix the old workbench. That junk has parts for a signal tower. I'll guide you [glitch]ho—[/glitch]"
     ]
   },

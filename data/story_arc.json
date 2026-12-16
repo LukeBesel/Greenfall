@@ -16,10 +16,10 @@
       "gives": {"fuel": 2, "power": 2},
       "from": "Fuel from the tanks under the Stack Works smokestack. Power from the Fairground's big wheel cell.",
       "reason": "Where Lumi's pod fell and the first cleanup crew got to work.",
-      "answers": "Why is Lumi alone on a dead world? A meteor storm broke the Cradle open and his pod fell.",
+      "answers": "Meteors shattered the Cradle’s garden dome. WREN sent Lumi down with the last plants. Clearing the trash let the old seeds reach the light.",
       "question": "The star chart shows four more buried worlds. Who buried them all?",
       "arrive": ["There's your first garden, Lumi. I can see it from the window now."],
-      "leave": ["You marked all five worlds, Lumi. A garden on each one. Let’s start with Ochre."]
+      "leave": ["The children can wake when four more worlds have a garden like this. Ochre next, Lumi?"]
     },
     "ochre": {
       "gives": {"fuel": 1, "power": 3},

@@ -4,7 +4,7 @@
     ["Lumi. There you are.", "Lumi. I hear you. Thin, but I hear you."]
   ],
   "first_grass": [
-    ["Grass, Lumi! We thought the last plants were in your tray. These seeds were here all along."]
+    ["Lumi, look! Grass. All those years we looked for green, and it was waiting for sunlight."]
   ],
   "signal_up": [
     ["Better. I lose fewer of your words now."],
@@ -23,7 +23,7 @@
   ],
   "first_robot_hint": [
     [],
-    ["Robots are built from parts. Old electronics hold some. The ground holds more.", "Parts hide in old electronics, and under the ground. Your detector beeps when one is near."],
+    ["Look for parts in the junk, Lumi. We can build a robot with them.", "Old electronics can still help us. Scoop them up and look for parts."],
     []
   ],
   "night": [

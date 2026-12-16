@@ -524,9 +524,9 @@ The story the shots tell, in order (the lines are WREN's; there is no narrator):
 | Shots | What is seen | Line |
 |---|---|---|
 | `planet` | dead Verdance, the ark small above it, the title | none |
-| `window`, `ark`, `tend` | Lumi at the garden dome's glass looking down; the ark and its lit decks; Lumi humming to the tray | "Still no green down there, Lumi." / "Nothing can grow in all that trash. So the people sleep up here, and we wait." / "Three hundred years. And you have kept the last plants alive." |
-| `omen`, `storm`, `hit` | a streak past the glass; meteors; the engines die; the dome breaks | "Lumi. Come away from the glass." |
-| `breach`, `seal`, `release`, `apart` | air and leaves pour out; Lumi takes the tray to the pod; the pod sinks out of the room and drops from the keel; from beside the falling pod, the ark (burning, smoking, bleeding air) sails on and shrinks away | "The glass is breaking! Take the tray. Get to the pod!" / "I can't keep you safe here. I have to let you go." / "My engines are gone. I can't come after you." / "Lumi— I will find you— I will find—" |
+| `window`, `ark`, `tend` | Lumi at the garden dome's glass looking down; the ark and its lit decks; Lumi humming to the tray | WREN asks about a landing spot, explains why the families sleep and recalls the garden Lumi promised. |
+| `omen`, `storm`, `hit` | a streak past the glass; meteors; the engines die; the dome breaks | WREN warns Lumi away from the glass. |
+| `breach`, `seal`, `release`, `apart` | air and leaves pour out; Lumi takes the tray to the pod; the pod sinks out of the room and drops from the keel; from beside the falling pod, the ark (burning, smoking, bleeding air) sails on and shrinks away | Save the tray. WREN releases the pod, loses propulsion and promises to find Lumi. |
 | `reentry`, `sky`, `impact`, `dust` | the fall and the crash, then quiet | none |
 | `hatch`, `look` | eyes in the dark cabin, out of the door, 4% battery, a world of trash | none |
 | `voice`, `bench`, `alone`, `handoff` | WREN gets through once and is cut off; Lumi turns to the old workbench; the camera settles behind it | the two `brief` lines |
