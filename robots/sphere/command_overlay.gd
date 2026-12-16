@@ -49,6 +49,7 @@ var stats: Dictionary = {}  # pips / clusters drawn last frame (tests, dev)
 var panels: Array[Dictionary] = []
 ## [v8bot] The card's "how many robots" buttons drawn last frame: {"minus": Rect2, "plus": Rect2}.
 var buttons: Dictionary = {}
+var worker_rows: Dictionary = {}
 
 
 func _ready() -> void:
@@ -110,6 +111,7 @@ static func cluster(points: Array, cell_px: float) -> Array:
 func _process(_d: float) -> void:
 	var on: bool = cmd != null and cmd.is_active() and cmd.input_enabled and cmd.cam.input_enabled
 	visible = on
+	_opening = maxf(_opening - _d / 0.42, 0.0) if on and not Settings.reduced_motion else 0.0
 	if on:
 		queue_redraw()
 
@@ -176,7 +178,7 @@ static func card_lines(p_cmd: SphereCommand, available: float = INF) -> Array:
 		if int(by[r][2]) > 0:
 			what += " · %s %d" % [TranslationServer.translate("Bales in transit"), int(by[r][2])]
 		out.append({"text": "%s: %s" % [TranslationServer.translate(str(ROLE_NAME[r])), what], "col": UITheme.CREAM, "size": 16,
-			"dot": ROLE_COL[r], "sel": r == p_cmd.role and p_cmd.roles().size() > 1})
+			"job": r, "dot": ROLE_COL[r], "sel": r == p_cmd.role and p_cmd.roles().size() > 1})
 	out.append_array(count_lines(p_cmd))  # [v8bot]
 	if bool(sum["needs_hauler"]):
 		out.append({"text": CrewTalk.pile_line(crew, hub), "col": BotBadge.AMBER, "size": 16})
@@ -298,7 +300,7 @@ static func other_bases(crew: SphereCrew, here: int) -> Array:
 
 
 ## How to paint and direct one robot, for the device in use.
-static func hint_lines(p_cmd: SphereCommand, mac: bool = OS.get_name() == "macOS") -> Array:
+static func hint_lines(p_cmd: SphereCommand, _mac: bool = OS.get_name() == "macOS") -> Array:
 	var pad: bool = p_cmd.using_pad
 	var what: String = TranslationServer.translate(str(PAINT_WHAT.get(p_cmd.role, PAINT_WHAT["clean"])))
 	# The zone can survive Continue or disappear in a single erase.
@@ -319,7 +321,7 @@ static func hint_lines(p_cmd: SphereCommand, mac: bool = OS.get_name() == "macOS
 	if pad:
 		how = TranslationServer.translate("Hold %s to paint   Hold %s to erase   %s to go back") % [
 			PadGlyphs.event_name(Settings._joy(JOY_BUTTON_A)), PadGlyphs.event_name(Settings._joy(JOY_BUTTON_X)), back_key(true)]
-	elif mac or p_cmd.centered():
+	elif p_cmd._paint_key != KEY_NONE:
 		# A trackpad can still point at the block while both strokes use keys.
 		var paint := SphereCommand.paint_binding("scoop")
 		var erase := SphereCommand.paint_binding("cube")
@@ -327,11 +329,12 @@ static func hint_lines(p_cmd: SphereCommand, mac: bool = OS.get_name() == "macOS
 			Settings.event_label(paint if paint else Settings._mouse(MOUSE_BUTTON_LEFT)),
 			Settings.event_label(erase if erase else Settings._mouse(MOUSE_BUTTON_RIGHT)), back_key(false)]
 	else:
-		how = TranslationServer.translate("Left mouse: paint   Right mouse: erase   %s: back") % back_key(false)
+		how = TranslationServer.translate("Drag to pan   ·   Shift-click to select or deselect")
 	var controls := PackedStringArray()
 	var binding := SphereCommand.dispatch_binding(pad)
 	if not pad:
-		controls.append(TranslationServer.translate("Drag to pan · Shift-drag to paint"))
+		if p_cmd._paint_key == KEY_NONE:
+			controls.append(TranslationServer.translate("Drag a robot to send it"))
 		var middle := Settings.event_label(Settings._mouse(MOUSE_BUTTON_MIDDLE))
 		var key := Settings.event_label(binding) + " / " if binding else ""
 		controls.append(TranslationServer.translate("%s · Send nearest robot") % (key + middle))
@@ -362,7 +365,31 @@ func _hex(cam: Camera3D, surf: SphereSurface, c: int) -> PackedVector2Array:
 		if sp == null:
 			return PackedVector2Array()
 		out.append(sp)
-	return out
+	# Steep terrain can project corners out of order during the camera transition.
+	if out.size() < 3:
+		return PackedVector2Array()
+	var hull := Geometry2D.convex_hull(out)
+	if hull.size() < 4:
+		return PackedVector2Array()
+	hull.resize(hull.size() - 1)
+	return hull
+
+
+var _opening := 0.0
+
+
+func open_survey() -> void:
+	_opening = 0.0 if Settings.reduced_motion else 1.0
+	Audio.play("focus", 1.32, -11.0, 0.0)
+
+
+static func remaining_text(counts: Vector2i) -> String:
+	if counts.y <= 0:
+		return ""
+	var left := clampi(counts.y - counts.x, 0, counts.y)
+	var pct := float(left) * 100.0 / counts.y
+	var label := "<0.1" if left > 0 and pct < 0.1 else ("%.1f" % minf(99.9, pct) if left < counts.y else "100")
+	return TranslationServer.translate_plural("%d hex left  ·  %s%%", "%d hexes left  ·  %s%%", left) % [left, label]
 
 
 func _draw() -> void:
@@ -379,6 +406,10 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.02, 0.03, 0.05, 0.24))
 	_draw_coverage(cam, surf)
 	_draw_survey(cam, surf, crew)
+	if _opening > 0.0:
+		var radius := size.length() * 0.55 * (1.0 - _opening * _opening)
+		for i: int in 3:
+			draw_arc(size * 0.5, maxf(0.1, radius - i * 6), 0, TAU, 96, Color(0.27, 0.94, 1.0, _opening * (0.65 - 0.2 * i)), 2.0 + i * 3, true)
 	# Painted zones, every job: filled hexes (the job being painted on top and brighter).
 	var drawn: int = 0
 	var order: Array = crew.zones.keys()
@@ -407,17 +438,14 @@ func _draw() -> void:
 		var hp: PackedVector2Array = _hex(cam, surf, cmd.hover_cell)
 		if hp.size() >= 3:
 			# [v6crew] an unpainted hex under the cursor shows what a click does: it fills in the job's colour
-			if not (crew.zones.get(cmd.role, {}) as Dictionary).has(cmd.hover_cell):
+			var cleared := cmd.role == "clean" and not crew.cells.is_dirty(cmd.hover_cell)
+			if not cleared and not (crew.zones.get(cmd.role, {}) as Dictionary).has(cmd.hover_cell):
 				var pulse_h: float = 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.005)
 				draw_colored_polygon(hp, Color(zcol, 0.14 + 0.12 * pulse_h))
 			hp.append(hp[0])
 			draw_polyline(hp, Color(1, 1, 1, 0.95), 3.0, true)
-			draw_polyline(hp, Color(zcol, 0.95), 1.5, true)
-	if cmd.centered():
-		var mid: Vector2 = size * 0.5
-		draw_arc(mid, 14.0, 0.0, TAU, 32, Color(zcol, 0.9), 2.5)
-		draw_line(mid - Vector2(22, 0), mid - Vector2(8, 0), Color(zcol, 0.9), 2.0)
-		draw_line(mid + Vector2(8, 0), mid + Vector2(22, 0), Color(zcol, 0.9), 2.0)
+			if not cleared:
+				draw_polyline(hp, Color(zcol, 0.95), 1.5, true)
 	# Bales waiting for a Haul Bug: small squares.
 	var nb: int = 0
 	for b: Dictionary in crew.bales:
@@ -492,16 +520,33 @@ func _draw() -> void:
 	# Reserve both wallet rows so a Parts payment won't move the controls.
 	# Keep a strip below the card for hover text on narrow displays.
 	var origin := Vector2(22, maxf(112.0, wallet.end.y + 8.0))
-	var lines: Array = card_lines(cmd, size.y - origin.y - 40.0)
+	var lines: Array = card_lines(cmd, size.y - origin.y - 144.0)
+	var orbit := crew.world.get("orbit") as SliceOrbit if is_instance_valid(crew.world) else null
+	if orbit and orbit.globe and orbit.globe.site_manager:
+		var left_text := remaining_text(orbit.globe.site_manager.live_counts())
+		if not left_text.is_empty():
+			lines.insert(1, {"text": left_text, "col": UITheme.CREAM, "size": 16})
+			lines.insert(1, {"text": Homeward.planet_name(Homeward.current_planet()).to_upper(), "col": Color("#65edff"), "size": 14})
+	var key := [
+		{"text": tr("Dirty"), "col": Color("#65edff"), "size": 14, "mark": Survey.DIRTY},
+		{"text": tr("Clean"), "col": Color("#dcfff6"), "size": 14, "mark": Survey.CLEAN}]
+	if _survey_task() != "":
+		key.append({"text": tr("Goal area"), "col": Color("#ffcb61"), "size": 14, "mark": Survey.GOAL})
+	var needed := 54.0
+	for row: Dictionary in lines + key:
+		needed += _row_height(row)
+	if origin.y + needed <= size.y:
+		lines.append_array(key)
 	var cw: float = 0.0
 	var ch: float = 14.0
 	for l: Dictionary in lines:
-		cw = maxf(cw, _font.get_string_size(str(l["text"]), HORIZONTAL_ALIGNMENT_LEFT, -1, int(l["size"])).x + (22.0 if l.has("dot") else 0.0) + (2.0 * BTN_W + 8.0 if l.has("count") else 0.0))
+		cw = maxf(cw, _font.get_string_size(str(l["text"]), HORIZONTAL_ALIGNMENT_LEFT, -1, int(l["size"])).x + (22.0 if l.has("dot") or l.has("mark") else 0.0) + (2.0 * BTN_W + 8.0 if l.has("count") else 0.0))
 		ch += _row_height(l)
 	var card := Rect2(origin, Vector2(cw + 32.0, ch))
 	draw_style_box(_box, card)
 	panels.append({"name": "card", "rect": card, "text_w": cw})
 	var y: float = origin.y + 10.0
+	worker_rows.clear()
 	buttons.clear()  # [v8bot]
 	for l: Dictionary in lines:
 		var fs2: int = int(l["size"])
@@ -520,7 +565,15 @@ func _draw() -> void:
 			draw_string(_font, Vector2(x + BTN_W, y), str(l["text"]), HORIZONTAL_ALIGNMENT_LEFT, -1, fs2, l["col"])
 			y += 7.0 + maxf(0.0, BTN_H - fs2 - 4.0)
 			continue
+		if l.has("mark"):
+			var pt := Vector2(x + 6, y - 5)
+			if l.mark == Survey.DIRTY:
+				draw_circle(pt, 6.0, Color(l.col, 0.55), true, -1, true)
+			draw_arc(pt, 7, 0, TAU, 7, Color(l.col, 0.45 if l.mark == Survey.CLEAN else 1.0), 1.8, true)
+			x += 22
 		if l.has("dot"):
+			if l.has("job") and l.job != "haul":
+				worker_rows[l.job] = Rect2(x - 4, y - fs2, cw + 8, fs2 + 5)
 			if bool(l.get("sel", false)):
 				draw_circle(Vector2(x + 6.0, y - fs2 * 0.33), 9.0, Color(1, 1, 1, 0.9))
 			draw_circle(Vector2(x + 6.0, y - fs2 * 0.33), 6.5, l["dot"])
@@ -599,6 +652,8 @@ func _draw_navigation(cam: Camera3D, surf: SphereSurface, crew: SphereCrew) -> v
 	if not objectives or not objectives.waypoint or objectives.guide_off():
 		return
 	var target: Variant = objectives.waypoint.command_target()
+	if target is Vector3 and objectives.waypoint.station_marker():
+		target = objectives.waypoint._bench_anchor
 	var home := Waypoint.home_site(crew.world.get("orbit") as SliceOrbit)
 	if home != Vector3.ZERO and OrbitUp.ground_dist(here, home) >= Waypoint.HOME_GOAL_M and (
 			not target is Vector3 or OrbitUp.ground_dist(target, home) >= 24.0):
@@ -639,7 +694,7 @@ func _draw_navigation(cam: Camera3D, surf: SphereSurface, crew: SphereCrew) -> v
 	if not at.is_finite():
 		return
 	draw_set_transform(at)
-	Waypoint.Badge.draw_badge(self, false, false)
+	Waypoint.Badge.draw_badge(self, objectives.waypoint.station_marker(), false)
 	# A downward chevron needs the same space as the caption below the pin.
 	if outside and direction.normalized().y > 0.55:
 		draw_set_transform(at - Vector2(0, 58))
@@ -689,40 +744,59 @@ static func _look_rect(point: Vector2, width: float, viewport: Vector2, card: Re
 	return box
 
 
-## Only draw near the command camera. Use the same job ID and membership
-## as the active goal. Finished work gets a quiet mint rim under crew paint.
+## Survey state belongs to the ground, independent of missions and crew orders.
+enum Survey { HIDDEN, DIRTY, CLEAN, GOAL }
+
+
+static func survey_state(cells: SphereCells, c: int, goal: bool) -> Survey:
+	if cells.state[c] == PlanetData.State.WATER or cells.flags[c] & SphereCells.F_HUB:
+		return Survey.HIDDEN
+	if not cells.is_dirty(c):
+		return Survey.CLEAN
+	return Survey.GOAL if goal else Survey.DIRTY
+
+
+func _survey_task() -> String:
+	if not cmd.crew.crossing or not is_instance_valid(cmd.crew.world):
+		return ""
+	var ob := cmd.crew.world.get("objectives") as Objectives
+	if ob and not ob.guide_off() and ob._river_id in ["wend_east", "wend_west", "wend_approach"]:
+		return ob._river_id
+	return ""
+
+
 func _draw_survey(cam: Camera3D, surf: SphereSurface, crew: SphereCrew) -> void:
-	if not crew.crossing or not is_instance_valid(crew.world) or not cmd.grid:
+	if not cmd.grid or not crew.cells:
 		return
-	var ob := crew.world.get("objectives") as Objectives
-	if not ob or ob.guide_off():
-		return
-	var town := crew.crossing.town
-	var task := ob._river_id
+	var town := crew.crossing.town if crew.crossing else null
+	var task := _survey_task()
 	var east := task == "wend_east"
-	var west := task in ["wend_approach", "wend_west"]
-	var view := Rect2(Vector2.ZERO, size).grow(64.0)
+	var active := town != null and task != ""
+	var view := Rect2(Vector2.ZERO, size).grow(96.0)
 	var focus := cmd.cam.command_focus
 	if focus == Vector3.ZERO:
 		focus = cam.global_position.normalized()
-	var reach := minf(1.0, (cmd.cam.command_height * 2.5 + 42.0) / surf.radius)
-	var limit := 1.0 - reach * reach * 0.5
-	for bank: PackedInt32Array in [town.west_cells, town.east_cells]:
-		var selected := west if bank == town.west_cells else east
-		for c: int in bank:
-			if cmd.grid.centers[c].dot(focus) < limit or not cmd.in_signal(c):
-				continue
-			var done := not crew.cells.is_dirty(c)
-			if not done and (not selected or town._ramp_cells.has(c)):
-				continue
-			var pt := surf.ground(cmd.grid.centers[c])
-			if cam.is_position_behind(pt) or not view.has_point(cam.unproject_position(pt)):
-				continue
-			var poly := _hex(cam, surf, c)
-			if poly.size() < 3:
-				continue
-			poly.append(poly[0])
-			draw_polyline(poly, Color(0.29, 1.0, 0.66, 0.44) if done else Color(1.0, 0.78, 0.36, 0.64), 1.3, true)
+	var reach := cmd.cam.command_height * 2.5 + 42.0
+	var nearby := cmd.coverage.frame(focus, reach) if cmd.coverage else cmd.grid.cells_within(focus, reach)
+	for c: int in nearby:
+		var pt := surf.ground(cmd.grid.centers[c])
+		if cam.is_position_behind(pt):
+			continue
+		var center := cam.unproject_position(pt)
+		if not view.has_point(center):
+			continue
+		var state := survey_state(crew.cells, c, active and town.can_outline(c, east))
+		if state == Survey.HIDDEN or state == Survey.CLEAN:
+			continue
+		var poly := _hex(cam, surf, c)
+		if poly.size() < 3:
+			continue
+		draw_colored_polygon(poly, Color(0.03, 0.85, 1.0, 0.23))
+		poly.append(poly[0])
+		if state == Survey.GOAL:
+			draw_polyline(poly, Color(1.0, 0.78, 0.36, 0.85), 1.8, true)
+		else:
+			draw_polyline(poly, Color(0.32, 0.94, 1.0, 0.32), 1.1, true)
 
 
 ## Cyan rim stays behind pins and arrows. Home and story guidance work anywhere.
@@ -745,7 +819,7 @@ func _draw_coverage(cam: Camera3D, surf: SphereSurface) -> void:
 		draw_multiline(lines, Color(0.36, 0.97, 1.0, 0.89), 1.4, true)
 
 
-const FLAG := Color("#d99bff")
+const FLAG := Waypoint.Badge.Navigator.PIN
 
 
 func _draw_flag_controls() -> void:
@@ -785,17 +859,13 @@ func _draw_flag(cam: Camera3D, surf: SphereSurface, here: Vector3, spot: Variant
 	at = Waypoint.Badge.clear_position(at, frame, avoid)
 	if not at.is_finite():
 		return
-	var centre := at - Vector2(0, 15)
-	draw_circle(centre, 13, Waypoint.Badge.INK, true, -1, true)
-	draw_arc(centre, 13, 0, TAU, 32, FLAG, 1.5, true)
-	draw_line(centre + Vector2(-5,-7), centre + Vector2(-5,7), FLAG, 2, true)
-	draw_colored_polygon(PackedVector2Array([centre + Vector2(-5,-7), centre + Vector2(7,-3), centre + Vector2(-5,1)]), FLAG)
-	draw_circle(at, 3, FLAG, true, -1, true)
+	var centre := at
+	Waypoint.Badge.Navigator.draw_destination(self, centre, 17.0)
 	if edge:
 		var tip := direction.normalized()
 		var side := tip.orthogonal() * 5
 		draw_colored_polygon(PackedVector2Array([centre + tip * 16 + side, centre + tip * 24, centre + tip * 16 - side]), FLAG)
-	_text(at + Vector2(0, 21), Waypoint.Badge.distance_text(OrbitUp.ground_dist(here, point)), 15, FLAG, true)
+	_text(at + Vector2(0, 35), Waypoint.Badge.distance_text(OrbitUp.ground_dist(here, point)), 15, FLAG, true)
 	avoid.append(Rect2(at - Vector2(55, 54), Vector2(110, 106)))
 
 

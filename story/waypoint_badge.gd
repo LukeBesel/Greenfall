@@ -406,9 +406,25 @@ class Navigator extends Control:
 			if drawn == 10:
 				break
 
+	const PIN := SKY
+
+	static func draw_destination(item: CanvasItem, at: Vector2, radius: float) -> void:
+		var diamond := PackedVector2Array()
+		for v: Vector2 in [Vector2.UP, Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT, Vector2.UP]:
+			diamond.append(at + v * radius)
+		item.draw_polyline(diamond, DARK, radius * 0.26, true)
+		item.draw_colored_polygon(diamond.slice(0, 4), PIN)
+		var head := at + Vector2.UP * radius * 0.13
+		var foot := at + Vector2.DOWN * radius * 0.54
+		var half := Vector2.RIGHT * radius * 0.285
+		item.draw_colored_polygon(PackedVector2Array([head - half, head + half, foot]), DARK)
+		item.draw_circle(head, radius * 0.31, DARK, true, -1, true)
+		item.draw_circle(head, radius * 0.135, PIN, true, -1, true)
+
+
 	func _draw_pin(font: Font, a: float, label: String, kind: String, box: Rect2) -> void:
 		var house := kind == "home"
-		var tint := Color("#d99bff") if kind == "pin" else (SKY if house else AMBER)
+		var tint := PIN if kind == "pin" else (SKY if house else AMBER)
 		var mid := size.x * 0.5
 		var x := bearing_x(a)
 		var c := Vector2(x, box.position.y + 10)
@@ -422,8 +438,7 @@ class Navigator extends Control:
 			var end := Vector2(mid + side * (mid - 2), icon.y)
 			draw_polyline(PackedVector2Array([end+Vector2(-side*4,-5),end,end+Vector2(-side*4,5)]),tint,2,true)
 		if kind == "pin":
-			draw_line(icon + Vector2(-4, -6), icon + Vector2(-4, 7), tint, 2, true)
-			draw_colored_polygon(PackedVector2Array([icon+Vector2(-4,-6),icon+Vector2(7,-3),icon+Vector2(-4,1)]), tint)
+			draw_destination(self, icon, 10.0)
 		elif house:
 			draw_polyline(PackedVector2Array([icon+Vector2(-7,0),icon+Vector2(0,-6),icon+Vector2(7,0)]),tint,2,true)
 			draw_polyline(PackedVector2Array([icon+Vector2(-5,0),icon+Vector2(-5,5),icon+Vector2(5,5),icon+Vector2(5,0)]),tint,2,true)

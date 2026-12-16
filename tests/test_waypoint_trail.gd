@@ -350,3 +350,24 @@ func test_selected_pin_then_nearest_contact_wins_label_conflicts() -> void:
 				for box: Rect2 in boxes:
 					assert_false(box.intersects(pin.box))
 				boxes.append(pin.box)
+
+
+func test_bot_bay_badge_uses_the_machine_but_keeps_the_walk_point() -> void:
+	var yard := BenchWorld.new()
+	add_child_autofree(yard)
+	var bay := BotBay.new()
+	yard.add_child(bay)
+	bay.position = Vector3(25, 0, 10)
+	bay.add_to_group("bot_bay")
+	var w := Waypoint.new()
+	add_child_autofree(w)
+	w.world = yard
+	w._raw = bay.stand_point()
+	w._target = w._raw
+	w._settle(0.016)
+	assert_true(w.station_marker())
+	assert_eq(w._bench_anchor, bay.global_position)
+	assert_eq(w._shown, bay.stand_point())
+	w._raw = Vector3(32, 0, 10)
+	w._adopt(w._raw)
+	assert_false(w.station_marker())

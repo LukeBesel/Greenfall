@@ -4,7 +4,7 @@ extends Node
 ## screen = the camera frame's forward) replaces the flat overhead camera. Picking ray-casts
 ## against the globe (the terrain height, not a plane) and returns cell ids, so zone painting,
 ## robot orders and hex picking all speak cell ids like the rest of the sphere code.
-## While the view is on, the streamer's hex outlines are shown (SphereStreamer.outlines).
+## CommandOverlay draws only unfinished tiles in signal.
 ## Input (when `input_enabled`): move keys / left stick pan the view away from Lumi (who stands
 ## still meanwhile), click selects, drag pans, Shift-drag or Scoop paints the job's zone, right drag or Bale erases it, middle click
 ## or Lens View (V / right stick click) sends the nearest robot to the highlighted hex.
@@ -84,6 +84,7 @@ var _map_origin := Vector2.ZERO
 var _map_last := Vector2.ZERO
 var _map_cell := -1
 var drag_worker: Dictionary = {}
+var _brush_button := MOUSE_BUTTON_NONE
 var _paint: int = 0  # 1 paint, -1 erase
 var _paint_key: Key = KEY_NONE  # Only the key that started this stroke can release it.
 ## [v3qa] Controller: the cell under the screen centre is the cursor; A held paints, X held
@@ -264,6 +265,7 @@ func cancel_stroke() -> void:
 	_map_dragging = false
 	_map_cell = -1
 	drag_worker = {}
+	_brush_button = MOUSE_BUTTON_NONE
 	_paint = 0
 	_paint_key = KEY_NONE
 	_pad_paint = 0
@@ -327,8 +329,8 @@ func _process(_delta: float) -> void:
 		if on:
 			using_pad = Settings.last_input_pad
 			_keyboard_aim = true
-		if streamer:
-			streamer.outlines = on
+			if overlay:
+				overlay.open_survey()
 		cancel_stroke()
 		painted_now = 0
 		if not roles().has(role):
@@ -634,7 +636,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		if is_inside_tree():
 			get_viewport().set_input_as_handled()
 		if not mb.pressed:
-			if (mb.button_index == MOUSE_BUTTON_LEFT and _paint == 1) or (mb.button_index == MOUSE_BUTTON_RIGHT and _paint == -1):
+			if mb.button_index == _brush_button:
+				_brush_button = MOUSE_BUTTON_NONE
 				_paint = 0  # Also end a drag released over a count button.
 			return
 		var step := _count_button(mb.position)
@@ -642,6 +645,19 @@ func _unhandled_input(event: InputEvent) -> void:
 			if mb.button_index == MOUSE_BUTTON_LEFT:
 				change_count(step)
 			return
+		if overlay and mb.button_index == MOUSE_BUTTON_LEFT and cam.camera:
+			for job: String in overlay.worker_rows:
+				if (overlay.worker_rows[job] as Rect2).has_point(mb.position):
+					cancel_stroke()
+					for unit: Dictionary in crew.hub_robots(view_hub()):
+						if unit.role == job and unit.mode in ["idle", "go", "work"] and worker_visible(unit):
+							drag_worker = unit
+							_map_pressed = true
+							_map_origin = mb.position
+							_map_last = mb.position
+							return
+					_count_refused(tr("No available robot here."))
+					return
 		if not cam.camera or _over_controls(mb.position):
 			return
 		var c: int = pick_cell(cam.camera, mb.position, surface, grid)
@@ -655,9 +671,12 @@ func _unhandled_input(event: InputEvent) -> void:
 				if overlay:
 					drag_worker = overlay.worker_at(mb.position)
 				return
-			_paint = 1
+			# Choose once so crossing a cell twice cannot undo the stroke.
+			_brush_button = mb.button_index
+			_paint = -1 if (crew.zones.get(role, {}) as Dictionary).has(c) else 1
 			_brush(c, _paint)
 		elif mb.button_index == MOUSE_BUTTON_RIGHT:
+			_brush_button = mb.button_index
 			_paint = -1
 			_brush(c, _paint)
 		elif mb.button_index == MOUSE_BUTTON_MIDDLE:

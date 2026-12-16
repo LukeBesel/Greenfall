@@ -111,6 +111,7 @@ func _draw_icon() -> void:
 	var radius := 12.0 if Settings.reduced_motion else 12.0 + 2.0 * _bump * _bump
 	var tint := Currencies.local_color().lerp(gain_color(), _bump)
 	CurrencyIcon.draw_token(_icon, Currencies.CUBES, _icon.size * 0.5, radius, tint)
+	CurrencyIcon.gain_sparks(_icon, _icon.size * 0.5, 12.0, _bump, Color("#77efff"))
 
 
 func _refresh_parts() -> void:
@@ -122,6 +123,8 @@ func _on_currency(id: String, amount: BigNum) -> void:
 	var v: float = amount.to_float()
 	var before: float = float(_prev.get(id, 0.0))
 	_prev[id] = v
+	if id == Currencies.CUBES and _warm <= 0 and in_flight <= 0 and Currencies.have_units(v) > Currencies.have_units(before):
+		_bump = 1.0
 	if id == Currencies.PARTS:
 		_refresh_parts()
 	if not (id in CHIP_IDS) or (_warm > 0.0 and not _chip_map.has(id)):
@@ -309,6 +312,9 @@ func _process(delta: float) -> void:
 		# A short turn on each find, settled before the chip fades.
 		var icon: CurrencyIcon = c["icon"]
 		c["turn"] = 0.0 if Settings.reduced_motion else maxf(0.0, float(c["turn"]) - delta / 0.32)
+		if icon.gain != float(c["turn"]):
+			icon.gain = float(c["turn"])
+			icon.queue_redraw()
 		icon.pivot_offset = icon.size * 0.5
 		icon.rotation = -PI * 0.25 * smoothstep(0.0, 1.0, float(c["turn"]))
 		c.delta_label.modulate.a = minf(clampf(float(c["age"]) / 0.25, 0.0, 1.0), clampf(float(c["left"]) / 0.7, 0.0, 1.0))

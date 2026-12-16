@@ -511,7 +511,12 @@ func test_shift_drag_still_paints_and_a_plain_pan_keeps_existing_work() -> void:
 	_mouse_edge(cmd, motion.position, MOUSE_BUTTON_LEFT, false)
 	assert_eq(crew.zone_for("clean", 100).size(), 1)
 	assert_true(crew.zone_for("clean", 100).has(fixture[2]))
-	assert_true(str(CommandOverlay.hint_lines(cmd, true)[2]).contains(tr("Drag to pan · Shift-drag to paint")))
+	assert_string_contains(CommandOverlay.hint_lines(cmd, true)[1], "Shift-click")
+	cmd._unhandled_input(mouse)
+	assert_eq(cmd._paint, -1)
+	_mouse_edge(cmd, center, MOUSE_BUTTON_LEFT, false)
+	assert_eq(cmd._paint, 0)
+	assert_false(crew.zone_for("clean", 100).has(fixture[2]))
 
 
 func test_short_taps_paint_and_erase_and_releasing_over_the_counter_ends_a_drag() -> void:
@@ -821,3 +826,25 @@ func test_drag_one_worker_without_panning_painting_or_stealing_a_claim() -> void
 	crew.order(chosen, far)
 	assert_eq(int(chosen.job), goal, "reject unreachable orders before releasing the old job")
 	assert_eq(crew._claimed.get(goal, ""), chosen.name)
+
+
+func test_drag_cleaners_row_dispatches_one_local_worker_without_paint() -> void:
+	var fixture := _three_and_a_zone()
+	var crew: SphereCrew = fixture[0]
+	var goal: int = fixture[2]
+	var cmd := _painter(crew, goal)
+	crew.cells.set_state(goal, 0)
+	crew.cells.set_junk(goal, 1.0)
+	var center := get_viewport().get_visible_rect().size * 0.5
+	var row := Rect2(20, 155, 180, 22)
+	cmd.overlay.worker_rows["clean"] = row
+	var focus := cmd.cam.command_focus
+	_mouse_edge(cmd, row.get_center(), MOUSE_BUTTON_LEFT, true)
+	assert_false(cmd.drag_worker.is_empty())
+	var motion := InputEventMouseMotion.new()
+	motion.position = center
+	cmd._unhandled_input(motion)
+	_mouse_edge(cmd, center, MOUSE_BUTTON_LEFT, false)
+	assert_true(crew.is_claimed(goal))
+	assert_eq(cmd.painted_now, 0)
+	assert_eq(cmd.cam.command_focus, focus)

@@ -141,6 +141,22 @@ func _adopt(place: Variant) -> void:
 		if spot is Vector3 and (_raw as Vector3).distance_to(spot) < 0.5:
 			_bench_anchor = spot
 
+	if place is Vector3 and _raw is Vector3 and _bench_anchor == null and world and world.is_inside_tree():
+		var objectives := world.get("objectives") as Objectives
+		if objectives:
+			var field_spot: Variant = objectives.field_bench()
+			if field_spot is Vector3 and (_raw as Vector3).distance_to(field_spot) < 0.5:
+				_bench_anchor = field_spot
+				return
+		for node: Node in world.get_tree().get_nodes_in_group("bot_bay"):
+			if node is BotBay and node.is_visible_in_tree() and (_raw as Vector3).distance_to(node.stand_point()) < 0.5:
+				_bench_anchor = node.global_position
+				break
+
+
+func station_marker() -> bool:
+	return _bench_anchor is Vector3
+
 
 static func _same_place(a: Variant, b: Variant) -> bool:
 	if a is Vector3 and b is Vector3:

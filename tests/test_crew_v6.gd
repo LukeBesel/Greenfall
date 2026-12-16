@@ -992,9 +992,10 @@ func test_command_teaches_the_keys_for_trackpad_and_keyboard_aim() -> void:
 	var back := CommandOverlay.back_key(false)
 	var x := Settings.event_label(Settings._key(KEY_X))
 	var c := Settings.event_label(Settings._key(KEY_C))
-	assert_eq(CommandOverlay.hint_lines(cmd, true)[1], line % [x, c, back])
-	assert_eq(CommandOverlay.hint_lines(cmd, false)[1], tr("Left mouse: paint   Right mouse: erase   %s: back") % back)
+	assert_string_contains(CommandOverlay.hint_lines(cmd, true)[1], "Shift-click")
+	assert_eq(CommandOverlay.hint_lines(cmd, true)[1], CommandOverlay.hint_lines(cmd, false)[1])
 	cmd._keyboard_aim = true
+	cmd._paint_key = KEY_X
 	assert_eq(CommandOverlay.hint_lines(cmd, false)[1], line % [x, c, back])
 	Settings.set_binding("cube", Settings._key(KEY_J))
 	assert_eq(CommandOverlay.hint_lines(cmd, true)[1], line % [x, Settings.event_label(Settings._key(KEY_J)), back])

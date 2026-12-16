@@ -9,6 +9,14 @@ The latest private Mac patch [ef1284ed](https://github.com/LukeBesel/Greenfall/c
 Apply it to the **original eac1c823** app. Keep the resulting copy separate and back up saves before testing. The [Dec 9 notes](HANDOFF_2026-12-09.md)
 are historical. Their branch, update script and integration instructions are obsolete here.
 
+## Juno Command and currency checkpoint
+
+Use a fresh or resumed Verdance yard. Drag to pan, Shift-click to toggle work, Shift-drag to extend the starting action, or drag a visible worker dot or an eligible role row onto a block. The row picks one available local worker. Haulers follow bales. Esc exits. Keyboard and pad bindings remain. Opening sends a short cyan sweep and a quiet pitched UI tone. Reduced motion suppresses the sweep and pickup sparks.
+
+In signal, cyan fill means dirty and no fill means clean. White is hover. Gold rims identify remaining West or East Bank work. The planet line uses SiteManager.live_counts across the playable survey, independent of relay range, local bank totals and flight caps. Gold station badges stay on the bench or Bot Bay while the approach still targets accessible ground. Cyan pins replace violet flags. Purple remains reserved for Parts guidance pending retirement of the old detector.
+
+Godot 4.7.2 Linux. 93 tests passed across command_survey, juno_pin, crew_v6, waypoint_trail, v8bot, money and usb_clues. Another 85 passed across sale_feedback, hud and v10ui. Rendered both West Bank and no area goal at 1280×720 with staged cleared cells and a personal pin. No rendering errors in the final log. This does not verify the unlock sequence, cleanup visuals, native controls, audible mix or new translations. Desktop workflow 49672938650 failed prior to export on the earlier build. Keep the Mac walkthrough open.
+
 ## Start here · Garden Row
 
 **Lucas paused the Mac walkthrough because he could not find Garden Row.** The

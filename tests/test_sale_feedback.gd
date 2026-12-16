@@ -1107,3 +1107,20 @@ func test_parts_balance_survives_pickups_and_spending() -> void:
 	wallet._process(CurrencyCluster.CHIP_LIFE + 1.0)
 	assert_true(wallet._parts_frame.visible)
 	assert_eq(wallet._parts_count.text, Currencies.short_name("parts") + "  0")
+
+
+func test_wallet_responds_to_direct_gains_and_settles_without_replaying_spending() -> void:
+	var wallet := _hud.cluster
+	wallet._warm = 0.0
+	wallet._on_currency("cubes", BigNum.from_float(12.0))
+	assert_eq(wallet._bump, 1.0)
+	wallet._on_currency("parts", BigNum.from_float(5.0))
+	wallet._process(0.05)
+	var gear: CurrencyIcon = wallet._chip_map.parts.icon
+	assert_gt(gear.gain, 0.0)
+	Settings.reduced_motion = true
+	wallet._process(0.5)
+	assert_eq(gear.gain, 0.0)
+	assert_eq(gear.rotation, 0.0)
+	wallet._on_currency("cubes", BigNum.from_float(4.0))
+	assert_eq(wallet._bump, 0.0)
