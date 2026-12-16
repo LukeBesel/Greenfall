@@ -60,6 +60,7 @@ var _pod: Node3D
 var _fire: Node3D
 var _site: Node3D
 var _pauser: StoryPause
+var _drive_bed: AudioStreamPlayer
 ## Watching the film again (pause menu, Codex). [v11film] A rewatch must never change the save
 ## or the world, so it now plays with the game stopped: the tree is paused and the film runs on
 ## its own (this node processes always). The real Lumi is not touched (a stand-in plays its
@@ -931,7 +932,15 @@ func _film_sun(sd: SkyDirector) -> float:
 	return shift * (1.0 - eased("inout", clampf((_t - a) / maxf(b - a, 0.1), 0.0, 1.0)))
 
 
+func _stop_drive_bed() -> void:
+	if is_instance_valid(_drive_bed):
+		_drive_bed.stop()
+		_drive_bed.queue_free()
+	_drive_bed = null
+
+
 func _enter(i: int, lt: float) -> void:
+	_stop_drive_bed()
 	_si = i
 	_lt = lt
 	_cue_i = 0
@@ -1128,7 +1137,7 @@ func _aim_camera(s: Dictionary, u: float, delta: float) -> void:
 		var to2: Vector3 = _v3(c.get("to"), from)
 		var lf: Vector3 = _v3(c.get("look_from"))
 		var lt2: Vector3 = _v3(c.get("look_to"), lf)
-		var off: Vector3 = from.slerp(to2, e) if c.get("arc", false) else from.lerp(to2, e)
+		var off: Vector3 = from.lerp(to2, e)
 		var loff: Vector3 = lf.lerp(lt2, e)
 		if str(c.get("frame", "")) == "pod":
 			var b := Basis(Vector3.UP, _pod_yaw)
@@ -1357,9 +1366,32 @@ func _in_ark() -> void:
 	_stage.fill.light_energy = 1.16
 	_stage.set_fill(Vector3(-0.84, 0.37, -0.42))
 
+	_drive_bed = AudioStreamPlayer.new()
+	_drive_bed.stream = Audio.streams_of("cradle_drive")[0]
+	_drive_bed.volume_db = -70
+	_drive_bed.bus = "SFX"
+	add_child(_drive_bed)
+	_drive_bed.play()
 
-func _run_ark(lt: float, _u: float, _delta: float) -> void:
-	_ark_glide(lt)
+
+func _run_ark(_lt: float, u: float, _delta: float) -> void:
+	# Pass the camera at mid-shot. Phase is normalized to the translated
+	# shot duration so the engine note falls as the drive goes by.
+	var pass_by := 2.0 * u - 1.0
+	var motion := not Settings.reduced_motion
+	var st := _stage
+	st.ark.position = Vector3(110.0 * pass_by, 0, 0)
+	st.ark.rotation = Vector3(0.045, -PI * 0.5, 0)
+	if motion:
+		st.ark.rotate_object_local(Vector3.BACK, -0.21 * sin(PI * u))
+	st.motes_on = motion
+	st.motes_vel = Vector3(-12, 0, 0)
+	var near := exp(-pow((u - 0.56) * 6.5, 2))
+	st.ark.thrust = 0.84 + 0.68 * smoothstep(0.38, 0.63, u)
+	_drive_bed.stream_paused = _pauser != null and _pauser.paused
+	_drive_bed.pitch_scale = 1.16 - 0.43 * smoothstep(0.42, 0.69, u)
+	var envelope := smoothstep(0.0, 0.2, u) * (1.0 - smoothstep(0.72, 1.0, u))
+	_drive_bed.volume_db = linear_to_db(maxf(0.0001, envelope * (0.12 + near * 0.65)))
 
 
 func _in_tend() -> void:
@@ -2901,6 +2933,7 @@ func skip() -> void:
 # --- The end: one world, however the film ended ----------------------------------------------
 
 func _finish() -> void:
+	_stop_drive_bed()
 	if not running:
 		return
 	running = false

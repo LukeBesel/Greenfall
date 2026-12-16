@@ -1524,6 +1524,7 @@ func _generate_all() -> void:
 			if last:
 				_strike(fan, at + 0.004, _mallet("marimba", 261.63, 0.4, 3.5, fnr), 0.003)
 		_add("fanfare", _fit(fan, -10.0, 0.3))
+	_carrier_loop()
 	_film_hardware()
 	_generate_rocket()
 	_generate_feel()  # [first]
@@ -1534,6 +1535,32 @@ func _generate_all() -> void:
 	# as the blip under a name of its own, so data/sound.json bus_of can put it on the Interface
 	# bus: as "blip" it followed the Sound effects slider.
 	_sounds["focus"] = _sounds["blip"]
+
+
+## A short seamless turbine bed. Independent pressure bands keep the
+## pitched roar broad. Camera distance and velocity shape playback in Intro.
+func _carrier_loop() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 81932
+	var b := _buf(1.8)
+	var slow := 0.0
+	var body := 0.0
+	var rush := 0.0
+	var phase := 0.0
+	for i: int in b.size():
+		var n := rng.randf_range(-1, 1)
+		rush += (n - rush) * 0.46
+		body += (rush - body) * 0.081
+		slow += (body - slow) * 0.039
+		phase += TAU * (137.0 + slow * 70.0) / RATE
+		var blades := sin(phase) + 0.44 * sin(phase * 2.069) + 0.18 * sin(phase * 4.87)
+		b[i] = (body - slow) * 2.2 + (rush - body) * 0.15 + blades * 0.078
+	var overlap := int(0.3 * RATE)
+	var end := b.size() - overlap
+	for i: int in overlap:
+		b[i] = lerpf(b[end + i], b[i], smoothstep(0.0, float(overlap), float(i)))
+	b.resize(end)
+	_sounds["cradle_drive"] = [_wav(_fit(b, -4.0), true)]
 
 
 ## Two latch banks and a damped hull flex. Bake the moving parts into

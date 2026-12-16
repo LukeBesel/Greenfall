@@ -2,10 +2,12 @@ extends RefCounted
 ## --walk-opening-full --walk-opening-drive on an earned Stack Works save.
 ## Follow the cleanup marker, buy through the local Bay, then take the same
 ## rocket to Ochre and back. The real launch threshold and wallet still apply.
+## --walk-opening-drive=ochre uses a saved return ticket and earns Glass from a fresh load.
 ## --walk-opening-drive=hire checks a second local cleaner after Stack Works.
 ## --walk-opening-drive=first also checks the one-time flight and both saves.
 ## Add --walk-opening-confirm-flight to use the focused buttons through Mk V
 ## and launch. The return trip still selects Other planets by pointer.
+## --walk-opening-drive=ochre revisits Ochre and sells a load at the scale.
 ## --walk-opening-drive=return follows an earned return to the first optional yard.
 ## --walk-opening-drive=yard resumes at that pad and checks the crew and repairs.
 ## --walk-opening-drive=next flies to, staffs and wakes the next suggested yard.
@@ -228,6 +230,9 @@ static func run() -> void:
 		return
 	WalkOpening._check(Homeward.current_planet() in [0, 1] and not DevHooks.has("hop-skip"),
 		"continue the first flight without skipping")
+	if mode == "ochre":
+		await _ochre_load()
+		return
 	if mode == "hire":
 		await Towns.run(6, _verify_hire, true)
 		return
@@ -1381,3 +1386,35 @@ static func _check_kit(departure: Dictionary, landed: Dictionary) -> void:
 	WalkOpening._check(bench and Camp.bench_ok() and crew.size() == kit.get("robots", []).size()
 		and is_equal_approx(GameState.get_currency("parts").to_float(), parts + float(kit.get("parts", 0))),
 		"the first Ochre checkpoint has its bench, arrival crew and the Parts balance plus one kit")
+
+
+## Board the earned rocket, walk out for a load and check the actual scale
+## sale. No stage flags, temporary grants or simulated cleanup counts.
+static func _ochre_load() -> void:
+	WalkOpening._check(Homeward.drive() >= 5 and Homeward.world_of(1) >= 0,
+		"continue after the first earned Ochre landing")
+	if not WalkOpening._fails.is_empty():
+		return
+	await WalkOpening._wait(WalkOpening._input_on, 60.0)
+	if Homeward.current_planet() == 0:
+		await _fly(1, false, {})
+		# Each planet has its own play clock. Start timing at touchdown.
+		_started = Towns._now()
+	if not WalkOpening._fails.is_empty():
+		return
+	await WalkOpening._wait(func() -> bool: return WalkOpening._input_on() and WalkOpening._ob.revealed, 45.0)
+	WalkOpening._check(Homeward.current_planet() == 1 and WalkOpening._card() != "",
+		"Ochre gives the returning player a goal")
+	print("%s Ochre before load | %s | %s" % [TAG, WalkOpening._card(), WalkOpening._card(true)])
+	if not WalkOpening._fails.is_empty():
+		return
+	# The earned Baler travels with Lumi. A loose-load dump is disabled.
+	var sales := int(GameState.stats.get("cubes_cashed", 0))
+	var start := GameState.get_currency("cubes").to_float()
+	await WalkOpening._make_and_sell_bale()
+	await WalkOpening._secs(2.0)
+	var gain := GameState.get_currency("cubes").to_float() - start
+	WalkOpening._check(int(GameState.stats.get("cubes_cashed", 0)) > sales
+		and gain > 0, "Lumi earned %s at the Ochre scale" % Currencies.local_amount(gain))
+	print("%s Ochre after load | %s | %s" % [TAG, WalkOpening._card(), WalkOpening._card(true)])
+	_save("ochre_load")

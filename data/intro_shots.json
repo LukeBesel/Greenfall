@@ -20,10 +20,9 @@
     },
     {
       "id": "ark", "set": "space", "dur": 7.6,
-      "cam": {"anchor": "ark", "look_anchor": "ark", "arc": true, "from": [-60, 24, 55], "to": [48, 18, 46], "look_from": [-2, 0, 0], "look_to": [2, 0.7, 0], "fov": [40, 34], "ease": "inout", "hand": 0.05},
+      "cam": {"anchor": "ark", "look_anchor": "ark", "from": [109, 23, 52], "to": [-109, 13, 54], "look_from": [25, 1, 0], "look_to": [-25, 1, 0], "fov": [42, 40], "ease": "linear", "hand": 0.04},
       "lines": [[0.6, "wait"]],
-      "sfx": [[0.2, "whoosh", 0.32, -14]],
-      "p": {"ark_from": [-20, 0, 0], "ark_speed": 2.6, "sun": [0.55, -0.6, -0.58], "motes": 0}
+      "p": {"sun": [0.55, -0.6, -0.58]}
     },
     {
       "id": "tend", "set": "vault", "dur": 8.2,

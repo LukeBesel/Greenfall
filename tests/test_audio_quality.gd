@@ -436,3 +436,16 @@ func test_master_has_a_small_speaker_high_pass() -> void:
 			found = true
 			assert_between((fx as AudioEffectHighPassFilter).cutoff_hz, 30.0, 120.0, "master high-pass sits under the bass")
 	assert_true(found, "Master has the high-pass from data/sound.json master_highpass_hz")
+
+
+func test_cradle_drive_has_a_continuous_clean_loop() -> void:
+	var voices := Audio.streams_of("cradle_drive")
+	assert_eq(voices.size(), 1)
+	if voices.is_empty():
+		return
+	var drive := voices[0] as AudioStreamWAV
+	assert_eq(drive.loop_mode, AudioStreamWAV.LOOP_FORWARD)
+	assert_eq(drive.loop_begin, 0)
+	var samples := _pcm_of(drive)
+	assert_eq(drive.loop_end, samples.size())
+	_check_bed("cradle_drive", samples)
