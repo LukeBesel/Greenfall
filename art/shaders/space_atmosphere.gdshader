@@ -22,10 +22,10 @@ void fragment() {
 	float outside = exp(-max(d - 1.0, 0.0) / (shell - 1.0) * 4.0) * smoothstep(shell, mix(1.0, shell, 0.55), d);
 	// [space2] A thinner veil: it washed the whole lit side of the disc out to a pale haze.
 	float veil = pow(clamp(d, 0.0, 1.0), 16.0) * 0.4 + 0.012;
-	float g = d > 1.0 ? outside : veil;
+	float g = d > 1.0 ? outside : veil + 0.588 * exp(-100.0 * (1.0 - d));
 	float sl = dot(normalize(wn), normalize(sun_dir));
 	float lit = smoothstep(-0.3, 0.35, sl);
 	// [space2] Near the terminator the light has crossed more dusty air: it reddens.
-	vec3 tc = mix(tint.rgb * vec3(1.0, 0.62, 0.42), tint.rgb, smoothstep(-0.1, 0.45, sl));
+	vec3 tc = mix(vec3(0.98, 0.39, 0.16), tint.rgb, smoothstep(-0.1, 0.45, sl));
 	ALBEDO = tc * g * lit * strength;
 }

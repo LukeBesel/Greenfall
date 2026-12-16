@@ -1524,6 +1524,7 @@ func _generate_all() -> void:
 			if last:
 				_strike(fan, at + 0.004, _mallet("marimba", 261.63, 0.4, 3.5, fnr), 0.003)
 		_add("fanfare", _fit(fan, -10.0, 0.3))
+	_film_hardware()
 	_generate_rocket()
 	_generate_feel()  # [first]
 	_generate_work_cues()
@@ -1535,27 +1536,64 @@ func _generate_all() -> void:
 	_sounds["focus"] = _sounds["blip"]
 
 
+## Two latch banks and a damped hull flex. Bake the moving parts into
+## single voices so they stay together on a slow frame.
+func _film_hardware() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 3521
+	var latch := _buf(1.08)
+	for at: float in [0.0, 0.086, 0.26]:
+		_burst(latch, at, 1790, 0.85, 0.013, 0.75, rng)
+		_strike(latch, at, [Vector3(186, 0.28, 18), Vector3(443, 0.13, 24), Vector3(1102, 0.065, 33)])
+	_burst(latch, 0.09, 235, 0.72, 0.21, 1.8, rng)
+	_burst(latch, 0.26, 1580, 0.55, 0.23, 0.43, rng)
+	_add("bay_release", _fit(latch, -5.0, 0.15))
+	var hull := _buf(1.87)
+	for at: float in [0.0, 0.047, 0.17, 0.41, 0.48, 0.54, 0.86]:
+		_burst(hull, at, rng.randf_range(140, 230), 2.3, 0.29, 1.07, rng)
+		_burst(hull, at, rng.randf_range(610, 920), 3.6, 0.085, 0.19, rng)
+	_burst(hull, 0.42, 384, 0.7, 0.34, 0.62, rng)
+	_add("hull_flex", _fit(hull, -5.0, 0.24))
+
+
 ## Mix the material and its aftershocks into the contact sound before playback.
 ## One peak limit for the whole hit, one voice, no timers left over on Skip.
-func _film_impact(take: int, contact: PackedFloat32Array) -> void:
-	var hit := contact.duplicate()
+func _film_impact(take: int) -> void:
+	# Independent takes. The gameplay hit has a pitched sweep that sounds
+	# like the same drum on glass, earth and metal at cinema volume.
+	var hit := _buf([2.05, 1.28, 2.4][take])
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 6740 + take
 	match take:
 		0:  # The engine casing tears open, then the pressure wave rolls down the hull.
-			hit.resize(int(RATE * 1.55))
+			_burst(hit, 0.0, 1800.0, 0.6, 0.026, 0.93, rng)
+			for at: float in [0.03, 0.128, 0.295, 0.61, 0.77]:
+				_burst(hit, at, rng.randf_range(124, 310), 1.45, 0.36, 2.3 * exp(-at), rng)
+				_burst(hit, at, 1180.0, 0.7, 0.05, 0.54 * exp(-at * 3.0), rng)
 			_burst(hit, 0.012, 820.0, 0.65, 0.14, 0.72, rng)
 			_burst(hit, 0.066, 205.0, 0.9, 0.43, 1.1, rng)
 			_strike(hit, 0.075, [Vector3(109, 0.33, 4.8), Vector3(237, 0.15, 6.2)], 0.025)
 			_burst(hit, 0.21, 390.0, 0.85, 0.17, 0.53, rng)
 		1:  # A sharp fracture with smaller panes breaking away in succession.
+			_burst(hit, 0.0, 420, 0.7, 0.12, 1.15, rng)
+			_burst(hit, 0.06, 1150, 0.5, 0.42, 0.31, rng)
 			_burst(hit, 0.005, 3150.0, 0.8, 0.057, 0.48, rng)
 			for at: float in [0.04, 0.11, 0.21, 0.32, 0.49]:
 				var f := rng.randf_range(1550.0, 2900.0)
 				_strike(hit, at, [Vector3(f, 0.09, 22), Vector3(f * 1.57, 0.04, 32)])
 				_burst(hit, at, 2470.0, 1.0, 0.023, 0.24, rng)
 		2:  # The ground gives way, the skids bite a second time and grit settles.
-			hit.resize(int(RATE * 1.32))
+			_burst(hit, 0.0, 138.0, 1.65, 0.38, 3.6, rng)
+			# Three skids touch down out of phase. Grit gets less frequent
+			# and darker as the capsule slows.
+			for at: float in [0.011, 0.093, 0.27]:
+				_burst(hit, at, 610.0, 0.66, 0.07, 1.06, rng)
+			for i: int in 52:
+				var t := i / 52.0
+				var at := 0.08 + 1.95 * t * t + rng.randf_range(0.0, 0.023)
+				_burst(hit, at, rng.randf_range(800, 3900) * (1.0 - 0.6 * t), 1.25,
+						rng.randf_range(0.008, 0.036), 0.28 * (1.0 - t), rng)
+			_burst(hit, 0.39, 192.0, 1.25, 0.43, 1.6, rng)
 			_burst(hit, 0.018, 345.0, 0.8, 0.31, 0.92, rng)
 			_burst(hit, 0.106, 1070.0, 0.7, 0.23, 0.38, rng)
 			_strike(hit, 0.23, [Vector3(131, 0.32, 12), Vector3(356, 0.12, 14), Vector3(682, 0.06, 8)], 0.005)
@@ -1627,7 +1665,7 @@ func _generate_work_cues() -> void:
 			var crack: float = (fast - mid) * exp(-t * 28.0)
 			var debris: float = (mid - slow) * exp(-t * 4.0) * smoothstep(0.0, 0.06, t)
 			hit[i] = tanh((body * 0.5 + crack * 1.5 + debris * 1.1) * 1.3) * 0.72
-		_film_impact(take, hit)
+		_film_impact(take)
 		_add("impact", _declick(hit))
 	var bsr := RandomNumberGenerator.new()  # robot_start's own (the bin's spill keeps drawing _rng)
 	bsr.seed = 5126

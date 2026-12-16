@@ -105,7 +105,7 @@ func test_score_air_bed_is_not_rumble() -> void:
 
 
 func test_film_impacts_leave_headroom_and_have_audible_aftershocks() -> void:
-	for sound: String in ["engine_blast", "dome_break", "pod_crash"]:
+	for sound: String in ["engine_blast", "dome_break", "pod_crash", "bay_release", "hull_flex"]:
 		var takes := Audio.streams_of(sound)
 		assert_eq(takes.size(), 1, sound)
 		if takes.is_empty():

@@ -994,7 +994,7 @@ func _fire_cues(lt: float) -> void:
 		_snd(str(x[1]), float(x[2]) if x.size() > 2 else 1.0, float(x[3]) if x.size() > 3 else 0.0)
 
 
-func _snd(name_: String, pitch: float = 1.0, db: float = 0.0, fallback: String = "blip") -> void:
+func _snd(name_: String, pitch: float = 1.0, db: float = 0.0, fallback: String = "thud") -> void:
 	Audio.play(name_ if Audio.has_sound(name_) else fallback, pitch, db)
 
 
@@ -1128,7 +1128,7 @@ func _aim_camera(s: Dictionary, u: float, delta: float) -> void:
 		var to2: Vector3 = _v3(c.get("to"), from)
 		var lf: Vector3 = _v3(c.get("look_from"))
 		var lt2: Vector3 = _v3(c.get("look_to"), lf)
-		var off: Vector3 = from.lerp(to2, e)
+		var off: Vector3 = from.slerp(to2, e) if c.get("arc", false) else from.lerp(to2, e)
 		var loff: Vector3 = lf.lerp(lt2, e)
 		if str(c.get("frame", "")) == "pod":
 			var b := Basis(Vector3.UP, _pod_yaw)
@@ -1233,8 +1233,8 @@ func _space_base() -> void:
 	st.motes_on = _p("motes", 1.0) > 0.5
 	st.motes_vel = Vector3.ZERO
 	st.env.ambient_light_color = Color(0.32, 0.36, 0.45)
-	st.fill.light_color = Color(0.85, 0.66, 0.5)
-	st.fill.light_energy = 0.3 * _p("fill", 1.0)  # the planet's warm bounce from below
+	st.fill.light_color = Color(0.43, 0.66, 1.0)
+	st.fill.light_energy = 0.48 * _p("fill", 1.0)  # the planet’s blue bounce from below
 	st.set_sun(_pv("sun", SpaceStage.SUN_DIR))
 	st.set_fill(_pv("fill_dir", Vector3.ZERO))
 	st.set_fall_detail(_shots[_si]["id"] == "reentry")
@@ -1354,8 +1354,8 @@ func _in_ark() -> void:
 	_space_base()
 	# A cool grazing reflection reveals the unlit side of the ring and nose.
 	_stage.fill.light_color = Color(0.48, 0.75, 1.0)
-	_stage.fill.light_energy = 0.72
-	_stage.set_fill(Vector3(0.76, 0.32, -0.58))
+	_stage.fill.light_energy = 1.16
+	_stage.set_fill(Vector3(-0.84, 0.37, -0.42))
 
 
 func _run_ark(lt: float, _u: float, _delta: float) -> void:
@@ -1615,8 +1615,7 @@ func _cue_engine_hit() -> void:
 	_ark_state(1)
 	_trauma = 0.9
 	_snd("engine_blast", 1.0, -2.0, "impact")
-	_snd("groan", 0.6, -4.0)
-	_snd("siren", 1.0, -10.0)
+	_snd("hull_flex", 0.91, -7.0)
 
 
 ## The one that will hit the dome: launched now, it lands as the next shot's "dome_hit" cue fires.
@@ -1707,7 +1706,7 @@ func _cue_grab_tray() -> void:
 	_stage.lumi.holding = true
 	_hold_tray = true
 	_stage.lumi.set_happy(0.45)
-	_snd("beep", 1.5, -8.0)
+	_snd("clunk", 1.24, -11.0)
 
 
 ## Lumi's way from the planter table to the drop pod: round the table, never through it.
@@ -1752,10 +1751,10 @@ func _run_breach(lt: float, _u: float, _delta: float) -> void:
 	_alarm_sound(_delta)
 
 
-## The alarm while the vault is open to space: the siren's sweep every 1.7 s over the wind.
+## The hull buckles under the pressure loss between gusts.
 func _alarm_sound(delta: float) -> void:
-	if _tick("siren", 1.7, delta):
-		_snd("siren", 1.0, -11.0)
+	if _tick("strain", 2.85, delta):
+		_snd("hull_flex", 1.12, -13.0)
 	if _tick("wind", 2.3, delta):
 		_snd("roar", 1.4, -12.0)
 
@@ -1854,8 +1853,7 @@ func _cue_let_go() -> void:
 	for i: int in 4:
 		st.puff(st.pod.global_position + Vector3(0, 1.3, 0), Vector3(cos(i * 1.6) * 1.6, 0.6, sin(i * 1.6) * 1.6), Color(0.9, 0.93, 0.97, 0.4), 0.5)
 	_trauma = maxf(_trauma, 0.25)
-	_snd("clunk", 0.7, -1.0, "thud")
-	_snd("steam", 1.0, -5.0)
+	_snd("bay_release", 1.0, -1.0, "clunk")
 
 
 func _run_release(lt: float, _u: float, delta: float) -> void:
@@ -2419,7 +2417,7 @@ func _cue_eyes_open() -> void:
 		tw.tween_callback(func() -> void:
 			model.sleeping = bool(step[0])
 			if not step[0]:
-				_snd("blip", 0.65 + float(step[1]), -9.0))
+				_snd("servo", 1.35 + float(step[1]), -18.0))
 		tw.tween_interval(float(step[1]))
 	tw.tween_callback(func() -> void:
 		model.sleeping = false
@@ -2431,7 +2429,7 @@ func _cue_eyes_open() -> void:
 func _cue_battery() -> void:
 	_flicker = 1.0
 	_battery.create_tween().tween_property(_battery, "modulate:a", 1.0, 0.5)
-	_snd("beep", 0.5, -10.0)
+	_snd("clunk", 0.85, -14.0)
 
 
 func _in_look() -> void:

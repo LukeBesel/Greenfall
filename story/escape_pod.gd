@@ -48,10 +48,10 @@ const PAINT_SHADER := preload("res://art/shaders/pod_paint.gdshader")
 ## (radius, y) of the shell, bottom to top: the heat shield (a wide shallow dish), a step in to
 ## the body, the gumdrop taper, the flat shoulder and the parachute cap.
 const PROFILE: Array[Vector2] = [
-	Vector2(0.0, 0.05), Vector2(0.45, 0.06), Vector2(0.75, 0.11), Vector2(0.92, 0.19), Vector2(0.98, 0.27),
-	Vector2(0.98, 0.33), Vector2(0.9, 0.36), Vector2(0.87, DOOR_Y0), Vector2(0.86, 0.6), Vector2(0.84, 0.8),
-	Vector2(0.8, 1.0), Vector2(0.755, 1.2), Vector2(0.7, 1.4), Vector2(0.635, DOOR_Y1), Vector2(0.58, 1.76),
-	Vector2(0.52, 1.92), Vector2(0.47, 2.04), Vector2(0.36, 2.08), Vector2(0.36, 2.2), Vector2(0.3, 2.24),
+	Vector2(0.0, 0.05), Vector2(0.45, 0.06), Vector2(0.75, 0.11), Vector2(0.92, 0.19), Vector2(1.105, 0.27),
+	Vector2(1.105, 0.33), Vector2(0.9, 0.36), Vector2(0.87, DOOR_Y0), Vector2(0.98, 0.6), Vector2(1.05, 0.8),
+	Vector2(1.08, 1.0), Vector2(1.08, 1.2), Vector2(1.04, 1.4), Vector2(0.95, DOOR_Y1), Vector2(0.82, 1.76),
+	Vector2(0.66, 1.92), Vector2(0.47, 2.04), Vector2(0.36, 2.08), Vector2(0.36, 2.2), Vector2(0.3, 2.24),
 	Vector2(0.0, HEIGHT),
 ]
 ## Thin band edges (rows of their own so the bands stay thin): dark panel seams and a cyan seam.
@@ -472,7 +472,8 @@ static func crack_texture() -> ImageTexture:
 static func build() -> Node3D:
 	var pod := Node3D.new()
 	pod.name = "LandingPod"
-	var shell: ShaderMaterial = paint(PEARL, 0.3)
+	var shell: ShaderMaterial = paint(Color(1.0, 0.47, 0.07), 0.34)
+	shell.set_shader_parameter("rescue_panels", true)
 	var accent: ShaderMaterial = paint(TANGERINE, 0.3)
 	var panel_m: ShaderMaterial = paint(PANEL, 0.36)
 	var paints: Array[ShaderMaterial] = [shell, accent, panel_m]
@@ -652,7 +653,7 @@ static func _build_skirt(pod: Node3D, dark: StandardMaterial3D, accent: ShaderMa
 	skirt.material_override = sm
 	pod.add_child(skirt)
 	var lip := MeshInstance3D.new()
-	lip.mesh = ProcMesh.torus(0.955, 1.0, SEGS * 2, 6)
+	lip.mesh = ProcMesh.torus(1.08, 1.125, SEGS * 2, 6)
 	lip.material_override = accent
 	lip.position.y = 0.3
 	lip.scale = Vector3(1, 0.8, 1)
@@ -723,10 +724,21 @@ static func _build_fins(pod: Node3D, _accent: ShaderMaterial) -> void:
 		pod.add_child(fin)
 		# The leg in the fin's frame: the YZ plane, +Z out from the hull.
 		k.push(fin.transform)
-		var hip := Vector3(0, 0.66, 0.88)
+		# Three outboard braking jets share the ark's stepped armour and
+		# light strips. Keep them in the leg batch and clear of the ramp.
+		var rake := Vector3(-7, 0, 0)
+		k.box(Vector3(0.38, 1.03, 0.29), Vector3(0, 1.12, 1.15), graphite, rake, 0.065)
+		k.box(Vector3(0.42, 0.72, 0.29), Vector3(0, 1.27, 1.15), PEARL, rake, 0.07)
+		k.box(Vector3(0.44, 0.1, 0.31), Vector3(0, 1.05, 1.18), TANGERINE, rake, 0.02)
+		k.box(Vector3(0.28, 0.39, 0.08), Vector3(0, 1.32, 1.28), TRIM, rake, 0.025)
+		for side: float in [-1.0, 1.0]:
+			k.glow_box(Vector3(0.024, 0.31, 0.02), Vector3(side * 0.09, 1.33, 1.323), CYAN, rake)
+		k.cyl(0.17, 0.16, Vector3(0, 0.85, 1.21), STEEL, rake, 0.012, 12)
+		k.cyl(0.15, 0.1, Vector3(0, 0.74, 1.22), TRIM, rake, 0.01, 12)
+		var hip := Vector3(0, 0.66, 1.06)
 		var knee := Vector3(0, 0.36, 1.24)
 		var foot := Vector3(0, 0.07, 1.3)
-		k.box(Vector3(0.3, 0.26, 0.14), Vector3(0, 0.66, 0.84), YardArt.ORANGE, Vector3(-8, 0, 0), 0.03)
+		k.box(Vector3(0.3, 0.26, 0.14), Vector3(0, 0.66, 1.01), YardArt.ORANGE, Vector3(-8, 0, 0), 0.03)
 		k.hazard(Vector3(0.3, 0.05, 0.145), Vector3(0, 0.5, 0.86), Vector3(-8, 0, 0))
 		k.pipe(hip, knee, 0.055, graphite, false)
 		k.pipe(Vector3(0, 0.42, 0.9), knee + Vector3(0, -0.02, -0.04), 0.03, light, false)
@@ -735,7 +747,7 @@ static func _build_fins(pod: Node3D, _accent: ShaderMaterial) -> void:
 		k.cyl(0.2, 0.05, Vector3(0, 0.06, 1.3), graphite, Vector3.ZERO, 0.015, 16)
 		k.cyl(0.17, 0.035, Vector3(0, 0.018, 1.3), YardArt.RUBBER, Vector3.ZERO, 0.01, 16)
 		k.pop()
-		_bar(fin, Vector3(0.058, 0.62, 0.93), Vector3(0.058, 0.4, 1.2), 0.008, edge_m)
+		_bar(fin, Vector3(0.058, 0.62, 1.1), Vector3(0.058, 0.4, 1.2), 0.008, edge_m)
 		var lm: StandardMaterial3D = Mats.lamp(LAMP, 2.5)
 		lamps.append(lm)
 		var bulb := MeshInstance3D.new()

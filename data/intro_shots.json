@@ -20,7 +20,7 @@
     },
     {
       "id": "ark", "set": "space", "dur": 7.6,
-      "cam": {"anchor": "ark", "look_anchor": "ark", "from": [46, 10, 34], "to": [29, 8, 24], "look_from": [0, 1.1, 0], "look_to": [-2, 2.4, 0], "fov": [38, 33], "ease": "inout", "hand": 0.05},
+      "cam": {"anchor": "ark", "look_anchor": "ark", "arc": true, "from": [-60, 24, 55], "to": [48, 18, 46], "look_from": [-2, 0, 0], "look_to": [2, 0.7, 0], "fov": [40, 34], "ease": "inout", "hand": 0.05},
       "lines": [[0.6, "wait"]],
       "sfx": [[0.2, "whoosh", 0.32, -14]],
       "p": {"ark_from": [-20, 0, 0], "ark_speed": 2.6, "sun": [0.55, -0.6, -0.58], "motes": 0}
@@ -43,7 +43,7 @@
       "cam": {"from": [26, -10, 46], "to": [16, -13, 36], "look_from": [-5, 0, 0], "look_to": [-1, -2, 0], "fov": [46, 42], "ease": "inout", "hand": 0.25},
       "sfx": [[0.4, "whoosh", 0.6, -6]],
       "cues": [[0.15, "barrage"], [2.9, "engine_meteor"], [3.6, "engine_hit"], [-0.6, "hit_meteor"]],
-      "p": {"ark_from": [-14, 0, 0], "ark_speed": 1.6, "barrage": 14, "barrage_gap": 0.3, "fx_size": 1.6, "motes": 1, "sun": [0.35, -0.5, -0.8]}
+      "p": {"ark_from": [-14, 0, 0], "ark_speed": 1.6, "planet_top": [-130, -38, -290], "barrage": 14, "barrage_gap": 0.3, "fx_size": 1.6, "motes": 1, "sun": [0.35, -0.5, -0.8]}
     },
     {
       "id": "hit", "set": "space", "dur": 2.9,
@@ -67,11 +67,11 @@
     },
     {
       "id": "release", "set": "space", "dur": 5.8,
-      "cam": {"look_anchor": "pod", "from": [1, -4, 24], "to": [0, -6, 23], "look_from": [0, 0.8, 0], "look_to": [0, 0.5, 0], "fov": [50, 54], "ease": "inout", "hand": 0.3, "look_lag": 0.22},
+      "cam": {"look_anchor": "pod", "anchor": "pod", "from": [-3, 0.3, 9], "to": [4, 4, 12], "look_from": [0, 0.8, 0], "look_to": [0, 0.5, 0], "fov": [50, 54], "ease": "inout", "hand": 0.3, "look_lag": 0.08},
       "lines": [[0.9, "engines"]],
       "sfx": [[2.4, "groan", 0.6, -9]],
       "cues": [[0.2, "let_go"]],
-      "p": {"ark_speed": 1.6, "planet_scale": 3.0, "planet_top": [0, -90, -400], "sun": [0.55, -0.2, -0.8], "fill": 2.0, "motes": 0}
+      "p": {"ark_speed": 1.6, "planet_scale": 3.0, "planet_top": [0, -90, -400], "sun": [0.55, -0.2, -0.8], "fill": 2.5, "fill_dir": [-0.35, 0.25, -1], "motes": 0}
     },
     {
       "id": "apart", "set": "space", "dur": 5.0, "fade_out": 0.6,

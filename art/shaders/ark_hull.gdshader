@@ -16,6 +16,7 @@ shader_type spatial;
 // power 0..1: how many runs stay lit (the storm puts half the ship in the dark);
 // alarm 0..1: lit windows pulse red. No screen-space tricks: the same on Forward+ and
 // Compatibility.
+uniform bool bridge_glass = false;
 uniform vec2 plate = vec2(2.6, 1.3);
 // Window spacing: x round the shape (grid mode), y along it.
 uniform vec2 window_cell = vec2(0.9, 0.62);
@@ -96,7 +97,7 @@ void fragment() {
 	vec2 box = local - vec2(0.32, 0.25);
 	float edge = length(max(box, vec2(0.0))) + min(max(box.x, box.y), 0.0) - 0.045;
 	float aa = max(max(w.x, w.y), 0.01);
-	float cover = (1.0 - smoothstep(-aa, aa, edge)) * step(0.76, h) * (1.0 - far) * gate;
+	float cover = (1.0 - smoothstep(-aa, aa, edge)) * step(0.71, h) * (1.0 - far);
 	float slats = 0.5 + 0.5 * cos(f.y * 52.36) * (1.0 - smoothstep(0.035, 0.095, w.y));
 	float vent = step(0.91, h) * (1.0 - smoothstep(0.18, 0.24, local.x));
 	col *= 1.0 - cover * (0.19 + 0.49 * vent * slats);
@@ -148,9 +149,32 @@ void fragment() {
 	col = mix(col, vec3(0.02, 0.022, 0.026), win);
 	float pulse = 0.55 + 0.45 * sin(TIME * 4.0 + wid * 3.0);
 	vec3 wcol = mix(window_col.rgb * mix(vec3(1.0), vec3(1.0, 0.9, 0.8), wid), vec3(1.0, 0.16, 0.1), alarm * pulse);
+	// Weathering along plate edges and tiny unpainted fasteners. Mask
+	// with derivatives to keep the surface quiet on the distant ark.
+	float orange = step(0.55, paint.r - paint.b);
+	float grain = vnoise(UV * vec2(37.0, 12.0));
+	float detail = 1.0 - smoothstep(0.065, 0.22, aa);
+	float bolt = 1.0 - smoothstep(0.018, 0.018 + aa, length((local - vec2(0.41, 0.39)) * vec2(1.0, 1.6)));
+	float scuff = smoothstep(0.45, 0.86, grain) * seam;
+	col = mix(col, vec3(0.36, 0.38, 0.4), scuff * detail);
+	col *= 1.0 - detail * (0.52 * bolt + 0.13 * grain);
+	float stripe = smoothstep(0.28, 0.3, local.x) * (1.0 - smoothstep(0.35, 0.37, local.x));
 	ALBEDO = col;
 	ROUGHNESS = mix(roughness + 0.14 * hash2(cell + 3.0) + 0.1 * belly, 0.1, win);
 	METALLIC = metallic;
 	SPECULAR = 0.45;
 	EMISSION = wcol * win * lit * window_energy * (0.7 + 0.5 * wid) * (1.0 - far * 0.35);
+	EMISSION += vec3(1.0, 0.18, 0.006) * orange * power * (0.19 + 0.38 * stripe * detail);
+	if (bridge_glass) {
+		// A horizon reflected in smoked glass, fixed in world space as
+		// the camera passes. Keep the sun specular from the real light.
+		vec3 ray = mat3(INV_VIEW_MATRIX) * reflect(-VIEW, NORMAL);
+		float rim = pow(1.0 - clamp(dot(VIEW, NORMAL), 0.0, 1.0), 3.0);
+		float horizon = exp(-abs(ray.y + 0.18) * 15.0);
+		float sky = smoothstep(0.21, 0.58, -ray.y);
+		ALBEDO = vec3(0.018, 0.043, 0.064);
+		ROUGHNESS = 0.17;
+		METALLIC = 0.48;
+		EMISSION = vec3(0.13, 0.51, 0.88) * (rim * 0.68 + horizon * 0.64 + sky * 0.21);
+	}
 }

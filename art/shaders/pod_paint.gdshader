@@ -5,6 +5,7 @@ shader_type spatial;
 // heat 0 = factory clean, 1 = just landed. Height comes from UV.y (the lathed shell's UV.y is its
 // height in metres) unless height_override >= 0. Works in Forward+, Mobile and Compatibility.
 
+uniform bool rescue_panels = false;
 uniform vec4 paint_color : source_color = vec4(0.93, 0.93, 0.91, 1.0);
 uniform float roughness : hint_range(0.0, 1.0) = 0.3;
 uniform float clearcoat_amt : hint_range(0.0, 1.0) = 0.6;
@@ -37,6 +38,17 @@ void fragment() {
 	vec3 tint = mix(straw, bronze, smoothstep(0.25, 0.55, hs));
 	tint = mix(tint, violet, 0.5 * smoothstep(0.7, 0.92, hs));
 	vec3 col = paint_color.rgb;
+	if (rescue_panels) {
+		// Six bevelled thermal plates per course wrap around the capsule.
+		// Width comes from the pixel footprint so seams recede at distance.
+		float row = floor((UV.y - 0.42) / 0.92);
+		vec2 cell = abs(fract(vec2(UV.x * 6.0 / 4.6 + 0.25 + 0.5 * row, (UV.y - 0.42) / 0.92)) - 0.5);
+		float edge = max(max(cell.x, cell.y), (cell.x + cell.y) * 0.61);
+		float aa = max(fwidth(edge), 0.003);
+		if (row > 0.5) { col = vec3(0.84, 0.85, 0.83); }
+		col *= 1.0 - 0.38 * smoothstep(0.43 - aa, 0.43 + aa, edge);
+		col = mix(col, vec3(0.045, 0.052, 0.06), smoothstep(0.468 - aa, 0.468 + aa, edge));
+	}
 	// A faint pearlescent shift with the view angle.
 	float fres = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
 	col = mix(col, col * vec3(0.96, 0.99, 1.05), pearl * fres);

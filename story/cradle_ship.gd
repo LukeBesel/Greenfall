@@ -1,19 +1,14 @@
 class_name CradleShip
 extends Node3D
 ## The ark *Cradle*: the ship the Settlers sleep on, with the last plants under glass.
-## [v11film] Redesigned for the opening film (owner: "the rocket design is bad": it was a toy
-## space plane of a few big flat polygons, with a handle-like hoop, no windows and no sense of
-## size). Now it is built to read as a huge, old, quiet ship in one look, in the Seedglider's
-## colours (pearl, tangerine, graphite, thin cyan lines, a teal bridge visor):
-##   - a long whale-backed hull of pearl plates (art/shaders/ark_hull.gdshader draws the plates and
-##     four decks of small lit windows along each flank: the sleepers' decks)
+## A wedge-shaped rescue carrier with split heat sails and armoured outboard drives.
 ##   - the garden dome on its back (ribbed glass, small trees inside, a green glow): the seed
 ##     vault, where Lumi lives. `breach` breaks a hole in it
-##   - a slowly turning ring round the aft hull on four spokes, its rim lit with windows
+##   - a turning induction ring around the central drive
 ##   - an engine block: one main bell and four nacelles (they go dark with `thrust` 0)
 ##   - a keel with six drop pods docked under it (story/escape_pod.gd)
 ##   - a bridge visor on the nose, a dish on the back, running lights nose to tail
-## All built in code (no model file), about 46 m long; flies toward -Z.
+## All built in code (no model file), about 52 m long; flies toward -Z.
 ## API (the intro, the core-charge memories, the Bloom finale, the Homecoming): alarm, thrust,
 ## ring_speed, power, breach, dome_world(), breach_world(), engine_world(), dock_world(), pod_world(k),
 ## pod_xform(k), release_pod(k), wake_points(), CYAN, ALARM, PEARL, TANGERINE.
@@ -23,24 +18,18 @@ const CYAN := Color(0.3, 0.9, 1.0)
 ## engines burn warm). CYAN stays for callers; nothing on the ship uses it.
 const LAMP := Color(1.0, 0.86, 0.62)
 const ALARM := Color(1.0, 0.16, 0.1)
-## [g9film] The Settler livery (docs/ART_DIRECTION.md): warm white #d9d2c4 and graphite, with one
-## tangerine band round the hull and nowhere else. It was a near-white pearl with orange on the nose,
-## the nacelles, the dome's collar and glowing lines round the hull, which read as a toy.
+## Settler colours shared with the other ships.
 const PEARL := Color(0.851, 0.824, 0.769)
 const TANGERINE := Color(1.0, 0.5, 0.16)
 const GRAPHITE := Color(0.19, 0.21, 0.24)
 const PLATE := Color(0.6, 0.6, 0.6)
 const VAULT_LAMP := Color(1.0, 0.88, 0.66)
-## The one tangerine band, as the hull shader's (linearised) paint: TANGERINE itself goes red there.
-const BAND := Color(1.0, 0.64, 0.33)
 const POD_Y: float = -7.05
 const POD_Z0: float = -8.5
 const POD_DZ: float = 2.7
 const DOME_AT := Vector3(0, 4.9, -4.5)
 const DOME_R: float = 4.2
 const DOME_SY: float = 0.85
-const RING_Z: float = 8.5
-const RING_R: float = 12.0
 ## The docking port under the belly, ahead of the pod row.
 const DOCK_Z: float = -13.0
 ## The hull is wider than it is tall.
@@ -249,7 +238,7 @@ static func _paint(col: Color, rough: float = 0.45, metal: float = 0.3) -> Stand
 
 func _ready() -> void:
 	_glow = Mats.lamp(LAMP, 0.8)
-	_engine = Mats.lamp(Color(1.0, 0.92, 0.8), 6.0)
+	_engine = Mats.lamp(Color(0.4, 0.82, 1.0), 6.0)
 	_nav = Mats.lamp(Color(1.0, 0.88, 0.74), 3.0)  # [g9film] small warm strobes (they were orange)
 	# [g9film] Seams are graphite lines in the paint; only the storm's alarm lights them, red.
 	_seam = _paint(GRAPHITE, 0.45, 0.4)
@@ -257,6 +246,7 @@ func _ready() -> void:
 	_seam.emission = ALARM
 	_seam.emission_energy_multiplier = 0.0
 	_build_hull()
+	_build_exchangers()
 	_build_dome()
 	_build_ring()
 	_build_engines()
@@ -266,49 +256,149 @@ func _ready() -> void:
 	_build_running_lights()
 
 
-## The hull: pearl plates, a tangerine nose cap and waist stripe, graphite belts behind the decks
-## and at the engine block; windows on the flank decks between the stripe and the belt.
+## Rescue outriggers. Each station describes z, inner and outer x, height of
+## the centre line and half thickness. The folded chines share the hull UVs.
+func _foil(st: SurfaceTool, side: float, stations: Array, paint: Color) -> void:
+	var windows := 1.0 if stations == DECK else 0.0
+	var prev: Array[Vector3] = []
+	for row: Array in stations:
+		var points: Array[Vector3] = []
+		for uv: Vector2 in [Vector2(0, 0), Vector2(0.18, 1), Vector2(0.8, 0.8),
+				Vector2(1, 0), Vector2(0.8, -0.65), Vector2(0.18, -0.75)]:
+			points.append(Vector3(side * lerpf(row[1], row[2], uv.x), row[3] + uv.y * row[4], row[0]))
+		if not prev.is_empty():
+			for j: int in points.size():
+				var k := (j + 1) % points.size()
+				var normal := (points[j] - prev[j]).cross(prev[k] - prev[j]).normalized() * side
+				if normal.is_zero_approx():
+					normal = (points[j] - prev[j]).cross(points[k] - points[j]).normalized() * side
+				var quad: Array = []
+				for p: Vector3 in [prev[j], prev[k], points[k], points[j]]:
+					quad.append([p, normal, Vector2(absf(p.x) + p.y * 0.35, p.z)])
+				_emit(st, quad, Color(paint.darkened(0.17 if j == 2 or j == 3 else 0.0), windows))
+		prev = points
+
+
+## The Cradle carries its habitats inside a lifting body. The outermost
+## edge is also the path for the running lights in Homecoming.
+const DECK := [
+	[-29, -1.3, 1.3, 0, 0], [-26, -3, 3, 0, 1.0],
+	[-14, -8, 8, -0.2, 3.7], [-6, -11, 11, -0.25, 5.1],
+	[7, -16, 16, -0.25, 5.2], [15, -15, 15, 0, 4.2],
+	[18, -10, 10, 0, 3.5], [20, -6, 6, 0, 2.4], [20, -6, 6, 0, 0],
+]
+
+
 func _build_hull() -> void:
-	var zs: Array[float] = [-15.3]
-	for p: Vector2 in PROFILE:
-		zs.append(p.x)
-	zs.sort()
-	var rows: Array = []
-	for i: int in zs.size():
-		var z: float = zs[i]
-		var col: Color = PEARL
-		if z < -22.7:
-			col = GRAPHITE
-		elif z >= -15.3 and z < -14.3:
-			col = BAND
-		elif (z >= 12.0 and z < 13.0) or z >= 17.6:
-			col = GRAPHITE
-		col.a = 1.0 if (z >= -13.7 and z < 12.0) else 0.0
-		var r: float = radius_at(z)
-		if i == zs.size() - 1:
-			r = 0.0  # the back plate
-		elif i == zs.size() - 2 and is_equal_approx(z, zs[i + 1]):
-			r = PROFILE[-2].y
-		rows.append([z, r, col])
 	_hull_mat = hull_material()
-	_hull_mat.set_shader_parameter("plate", Vector2(2.1, 3.3))
-	_hull_mat.set_shader_parameter("window_cell", Vector2(0.44, 0.5))
-	# [g9film] Two thin deck strips high on each flank (they were two broad bands of window grid).
-	_hull_mat.set_shader_parameter("decks", Vector4(1.85, 0.13, 0.85, 0.13))
-	var hull := MeshInstance3D.new()
-	hull.name = "Hull"
-	hull.mesh = lathe(rows, 40, HULL_SX, 34.0)
-	hull.material_override = _hull_mat
-	add_child(hull)
-	# Two thin seams round the hull (graphite; they light red in the storm).
-	for z: float in [-14.0, 12.5]:
-		var r: float = radius_at(z)
-		var seam := _add(ProcMesh.torus(r + 0.01, r + 0.07, 64, 6), _seam, Vector3(0, 0, z), Vector3(PI * 0.5, 0, 0), Vector3(HULL_SX, 1, 1))
-		seam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_hull_mat.set_shader_parameter("plate", Vector2(1.29, 2.38))
+	_hull_mat.set_shader_parameter("metallic", 0.34)
+	_hull_mat.set_shader_parameter("roughness", 0.29)
+	_hull_mat.set_shader_parameter("window_cell", Vector2(0.43, 0.52))
+	_hull_mat.set_shader_parameter("decks", Vector4(0.32, 0.115, -0.75, 0.12))
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var alloy := Color(0.57, 0.61, 0.65)
+	var ivory := Color(0.84, 0.84, 0.8)
+	var rescue := Color(1.0, 0.63, 0.09)
+	var dark := _paint(GRAPHITE, 0.28, 0.72)
+	_foil(st, 1, DECK, GRAPHITE)
+	_foil(st, 1, [[-28, -1, 1, 0.4, 0], [-14, -7.5, 7.5, 0.94, 3.2],
+		[-6, -10.4, 10.4, 1.4, 3.9], [7, -14.5, 14.5, 1.3, 4.2],
+		[15, -13, 13, 0.8, 3.7], [18, -8, 8, 0.4, 1.5], [18, -8, 8, 0.4, 0]], ivory)
+	# Recessed docking keel and main drive housing.
+	_foil(st, 1, [[-19, -1, 1, -1, 0], [-13, -3, 3, -2.4, 3.3],
+		[-8, -4, 4, -2, 4], [8, -4, 4, -2, 4], [17, -4, 4, 0, 3.8],
+		[20, -3.6, 3.6, 0, 3.5], [20, -3.6, 3.6, 0, 0]], alloy)
+	# A continuous smoked observation blister rising out of the prow.
+	var glass := hull_material()
+	glass.set_shader_parameter("bridge_glass", true)
+	var bridge := lathe([[-22, 0, GRAPHITE], [-21, 0.88, GRAPHITE], [-19, 1.68, GRAPHITE], [-17, 2.21, GRAPHITE], [-15, 2.52, GRAPHITE],
+		[-12, 2.85, GRAPHITE], [-10, 2.35, GRAPHITE], [-9, 0, GRAPHITE]], 28, 1.17)
+	var visor := _add(bridge, glass, Vector3(0, 2.6, 0), Vector3(0.10, 0, 0))
+	visor.name = "Visor"
+	for rib: Vector2 in [Vector2(-15, 2.52), Vector2(-12, 2.85)]:
+		_add(ProcMesh.torus(rib.y - 0.04, rib.y + 0.075, 40, 6), dark,
+				Vector3(0, 0, rib.x), Vector3(PI * 0.5, 0, 0), Vector3(1.17, 1.7, 1), visor)
+	for s: float in [-1.0, 1.0]:
+		# The rescue stripe divides around the bridge, then runs to each drive.
+		_foil(st, s, [[-27, 0.7, 1.6, 0.79, 0], [-20, 1.7, 4, 2.3, 0.55],
+			[-10, 3.4, 6, 4.2, 0.85], [2, 6, 9, 4.2, 0.84], [9, 9, 12, 3, 0]], rescue)
+		_foil(st, s, [[-12, 6, 7, 0, 0], [1, 7, 16, 0, 2.5],
+			[5, 9, 22, 0, 2.15], [14, 9, 23, 0, 1.8], [16, 10, 21, 0, 0]], alloy)
+		_foil(st, s, [[3, 17.6, 18, 0.54, 0], [6, 18.8, 21.7, 0.64, 1.36],
+			[13, 19.6, 22.5, 0.62, 1.18], [15, 18, 21.6, 0.33, 0]], rescue)
+		# Long, armoured nacelles with space between the trailing edges.
+		_foil(st, s, [[-3, 11, 12, 0, 0], [3, 10, 17, 0, 3.8],
+			[15, 10, 18, 0, 4.8], [20, 10.5, 17.5, 0, 3.85], [20, 11, 17, 0, 0]], GRAPHITE)
+		_foil(st, s, [[-2, 11, 12, 0.6, 0], [4, 10, 16.5, 2.1, 2.5],
+			[14, 10, 17.5, 2.7, 2.9], [18, 11, 17, 2.5, 2], [18, 11, 17, 2.5, 0]], ivory)
+		# Repeated rescue hatches along the chine, each set into a dark
+		# recess. Loft in the same batch as the deck, no extra draw calls.
+		for i: int in 8:
+			var z := -17.0 + i * 1.6
+			var x := 6.45 + i * 0.61
+			var y := 0.71 + i * 0.05
+			_foil(st, s, [[z, x - 1.55, x, y, 0], [z + 0.24, x - 1.38, x + 0.21, y, 0.33],
+				[z + 1.18, x - 1.12, x + 0.5, y, 0.32], [z + 1.4, x - 1, x + 0.53, y, 0]], alloy)
+			_foil(st, s, [[z + 0.24, x - 1, x, y, 0], [z + 0.43, x - 0.86, x + 0.04, y, 0.4],
+				[z + 0.84, x - 0.7, x + 0.18, y, 0.4], [z + 0.93, x - 0.7, x + 0.2, y, 0]], GRAPHITE)
+		# Split, canted thermal sails. Each sail is a tapered slab in
+		# its own local frame so its thickness stays constant at the root.
+		for sign_y: float in [-1, 1]:
+			var fin := SurfaceTool.new()
+			fin.begin(Mesh.PRIMITIVE_TRIANGLES)
+			var span := 13.0 if sign_y > 0 else 8.5
+			_foil(fin, 1, [[1, 0, 1, 0, 0], [6, 0, span * 0.55, 0, 0.77],
+				[11, 0, span, 0, 0.65], [15, 0, span, 0, 0.53],
+				[18, span * 0.68, span, 0, 0.28], [18, span * 0.68, span, 0, 0]], ivory)
+			_foil(fin, 1, [[5, 1, 2, 0, 0], [11, 4, 6, 0, 0.78],
+				[16, span * 0.65, span * 0.86, 0, 0.64], [17, span * 0.7, span * 0.85, 0, 0]], rescue)
+			var root := Vector3(15.6 * s, sign_y * 0.9, 0)
+			_add(fin.commit(), _hull_mat, root, Vector3(0, 0, sign_y * (PI * 0.5 - s * 0.28)))
+		# Armoured conduit with transverse cooling vanes.
+		_beam(Vector3(s * 13, 4.55, 5), Vector3(s * 13, 5.38, 14), 2.35, 0.28, dark)
+		for j: int in 9:
+			var z := 5.6 + j * 0.97
+			var y := 4.83 + j * 0.09
+			_beam(Vector3(s * 12, y, z), Vector3(s * 14, y, z), 0.48, 0.22, _seam)
+		_beam(Vector3(s * 2, 0, -27), Vector3(s * 8, -0.2, -14), 0.22, 0.53, dark)
+		_beam(Vector3(s * 2.13, 0, -27), Vector3(s * 8.13, -0.2, -14), 0.09, 0.09, _glow)
+	_add(st.commit(), _hull_mat, Vector3.ZERO).name = "Hull"
 
 
-## The garden dome on the hull's back: a graphite collar, ribbed glass, and inside a floor of soil
-## and moss, small trees, and the green light of the last plants.
+## Recessed exchanger banks behind the garden. Keep all the little service
+## parts in one kit instead of instancing one mesh per bolt or louvre.
+func _build_exchangers() -> void:
+	var kit := YardArt.Kit.new()
+	var hot := Color(1, 0.32, 0.025)
+	var iron := Color(0.27, 0.31, 0.34)
+	var rubber := Color(0.063, 0.072, 0.089)
+	for s: float in [-1, 1]:
+		var y := 4.95 - s * 0.22
+		kit.push(Transform3D(Basis(Vector3.RIGHT, 0.047), Vector3(s * 4.6, y, 8)))
+		kit.box(Vector3(5.6, 0.86, 12.8), Vector3.ZERO, iron, Vector3.ZERO, 0.36)
+		kit.box(Vector3(4.9, 0.3, 11.9), Vector3(0, 0.4, 0), rubber, Vector3.ZERO, 0.14)
+		for j: int in 3:
+			var z := j * 3.86 - 3.86
+			for i: int in 7:
+				kit.box(Vector3(2.7, 0.15, 0.32), Vector3(0.37 * s, 0.66, z + 0.43 * (i - 3)), iron, Vector3(-23, 0, 0), 0.04)
+			kit.box(Vector3(0.85, 0.4, 3.52), Vector3(-1.68 * s, 0.59, z), PLATE, Vector3.ZERO, 0.09)
+			kit.box(Vector3(3.2, 0.25, 0.35), Vector3(s * 0.48, 0.55, z + 1.77), PEARL, Vector3.ZERO, 0.05)
+			kit.glow_box(Vector3(0.11, 0.045, 2.88), Vector3(s * 2, 0.57, z), hot)
+			for k: int in 2:
+				kit.bolt(Vector3(-1.68 * s, 0.79, z + 1.38 * (2 * k - 1)), Vector3.UP, iron, 0.11)
+		kit.pop()
+		# Sidewall heat sinks between the two drive bells and the fins.
+		for j: int in 2:
+			var pos := Vector3(14 * s, 1.49 * (2 * j - 1), 21.18)
+			for k: int in 18:
+				var a := k * TAU / 18
+				kit.box(Vector3(0.31, 0.17, 1.23), pos + Vector3(sin(a), cos(a), 0) * 1.62,
+						iron if k % 3 else PLATE, Vector3(0, 0, -rad_to_deg(a)), 0.036)
+	add_child(kit.mi(0.21, "Exchangers"))
+
+
 func _build_dome() -> void:
 	var holder := Node3D.new()
 	holder.name = "Dome"
@@ -397,40 +487,20 @@ func _build_dome() -> void:
 	add_child(_vault_light)
 
 
-## The ring round the aft hull: a squashed tube on four spokes with a hub collar. It turns.
+## Rotating induction coils around the main drive.
 func _build_ring() -> void:
 	_ring = Node3D.new()
 	_ring.name = "Ring"
-	_ring.position = Vector3(0, 0, RING_Z)
+	_ring.position.z = 20.25
 	add_child(_ring)
 	_ring_mat = hull_material()
-	# [space2] One window row per mesh row (the tube's girth / 16 sides), as wide slots in a
-	# graphite deck band (the hull shader's "strip" mode), lit in runs.
-	_ring_mat.set_shader_parameter("window_cell", Vector2(0.62, PI * (1.25 + 1.6) / 16.0))
-	_ring_mat.set_shader_parameter("strip", 1.0)
-	_ring_mat.set_shader_parameter("plate", Vector2(3.2, 1.4))
-	var tube := MeshInstance3D.new()
-	tube.mesh = ring_mesh(RING_R, 1.25, 1.6)
-	tube.material_override = _ring_mat
-	_ring.add_child(tube)
-	var dark := _paint(GRAPHITE, 0.4, 0.5)
-	var plate := _paint(PLATE, 0.45, 0.35)
-	var hub_r: float = radius_at(RING_Z)
-	for k: int in 4:
-		var a: float = PI * 0.25 + PI * 0.5 * k
-		var dir := Vector3(sin(a), cos(a), 0)
-		_beam(dir * (hub_r + 0.2), dir * (RING_R - 1.1), 0.9, 1.5, plate, _ring)
-		_beam(dir * (hub_r + 1.6), dir * (RING_R - 2.4), 1.0, 0.5, dark, _ring)
-		var lamp := _add(ProcMesh.sphere(0.16, 8, 4), _nav, dir * (RING_R + 1.3), Vector3.ZERO, Vector3.ONE, _ring)
-		lamp.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	# The hub collar the spokes stand on (round the hull, so it carries the sideways stretch).
-	_add(ProcMesh.torus(hub_r - 0.1, hub_r + 0.5, 48, 8), dark, Vector3(0, 0, RING_Z), Vector3(PI * 0.5, 0, 0), Vector3(HULL_SX, 1.8, 1))
-	for s: float in [-1.0, 1.0]:
-		var line := _add(ProcMesh.torus(RING_R + 1.2, RING_R + 1.26, 96, 4), _seam, Vector3(0, 0, s * 0.55), Vector3(PI * 0.5, 0, 0), Vector3.ONE, _ring)
-		line.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_add(ring_mesh(2.72, 0.58, 0.92), _ring_mat, Vector3.ZERO, Vector3.ZERO, Vector3.ONE, _ring)
+	for k: int in 12:
+		var d := Vector3(sin(k * TAU / 12), cos(k * TAU / 12), 0)
+		_beam(d * 2.4 + Vector3.BACK * 0.88, d * 3.05 + Vector3.BACK * 0.88, 0.08, 0.11, _engine, _ring)
 
 
-## The engine block: the main bell and four nacelles on pylons; a soft glow behind each nozzle.
+## A main bell flanked by two pairs of smaller drives.
 func _build_engines() -> void:
 	var dark := _paint(GRAPHITE, 0.35, 0.6)
 	_plume = StandardMaterial3D.new()
@@ -439,21 +509,14 @@ func _build_engines() -> void:
 	_plume.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 	_plume.cull_mode = BaseMaterial3D.CULL_DISABLED
 	_plume.albedo_texture = EscapePod._soft_tex()
-	_plume.albedo_color = Color(1.0, 0.7, 0.42, 0.1)
+	_plume.albedo_color = Color(0.08, 0.55, 1.0, 0.1)
 	_plume.disable_fog = true
 	var nozzles: Array = [[Vector3(0, 0, 21.4), 1.9]]
-	var pearl := Color(PEARL, 0.0)
-	var graph := Color(GRAPHITE, 0.0)
-	var nac_rows: Array = [[-3.4, 0.0, graph], [-3.1, 0.75, pearl], [-2.5, 1.02, pearl], [-2.0, 1.1, pearl], [1.2, 1.1, graph], [2.4, 0.95, graph], [2.4, 0.0, graph]]
-	var nac_mesh: ArrayMesh = lathe(nac_rows, 16, 1.0, 7.0)
-	var nac_mat: ShaderMaterial = hull_material()
-	nac_mat.set_shader_parameter("plate", Vector2(1.75, 1.6))
-	for sx: float in [-1.0, 1.0]:
-		for sy: float in [-1.0, 1.0]:
-			var at := Vector3(sx * 6.6, sy * 2.5, 18.6)
-			_add(nac_mesh, nac_mat, at)
-			_beam(Vector3(sx * 3.6, sy * 1.6, 17.8), at + Vector3(-sx * 0.7, -sy * 0.3, -0.4), 0.5, 1.6, dark)
-			nozzles.append([at + Vector3(0, 0, 2.4), 0.85])
+	for sx: float in [-1, 1]:
+		for sy: float in [-1, 1]:
+			var at := Vector3(sx * 14.0, sy * 1.49, 20.0)
+			_add(ProcMesh.cyl(1.58, 1.78, 2.8, 24), dark, at, Vector3(PI / 2, 0, 0))
+			nozzles.append([at + Vector3.BACK * 1.4, 1.4])
 	for nz: Array in nozzles:
 		var p: Vector3 = nz[0]
 		var r: float = float(nz[1])
@@ -473,8 +536,22 @@ func _build_engines() -> void:
 		q.size = Vector2(r * 4.4, r * 4.4)
 		var m := _add(q, _plume, p + Vector3(0, 0, r * 1.15), Vector3(0, PI, 0))
 		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		# Crossed, soft-edged ribbons share the throat glow's thrust
+		# envelope. The short hot core is nested inside the longer jet.
+		for a: float in [0.0, PI * 0.5]:
+			for layer: int in 2:
+				var length := r * (15.0 if layer == 0 else 7.0)
+				var width := r * (2.2 if layer == 0 else 0.75)
+				# Use the trailing half of the radial gradient only.
+				var mesh := SurfaceTool.new()
+				mesh.begin(Mesh.PRIMITIVE_TRIANGLES)
+				for v: Vector2 in [Vector2(0, 0), Vector2(1, 0), Vector2(0.5, 1)]:
+					mesh.set_uv(Vector2(v.x, 0.5 + v.y * 0.5))
+					mesh.add_vertex(Vector3((v.x - 0.5) * width, 0, length * v.y * 0.5))
+				var trail := _add(mesh.commit(), _plume, p + Vector3.BACK * r, Vector3(0, 0, a))
+				trail.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_engine_light = OmniLight3D.new()
-	_engine_light.light_color = Color(1.0, 0.78, 0.55)
+	_engine_light.light_color = Color(0.19, 0.52, 1.0)
 	_engine_light.light_energy = 2.0
 	_engine_light.omni_range = 14.0
 	_engine_light.position = Vector3(0, 0, 24.5)
@@ -494,34 +571,10 @@ func _build_keel() -> void:
 		line.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
-## Small things that give the size away: the bridge visor on the nose, a dish and a mast on the
-## back, hatches and service blocks on the flanks.
+## Communication hardware and docking collar.
 func _build_fittings() -> void:
 	var dark := _paint(GRAPHITE, 0.4, 0.5)
 	var plate := _paint(PLATE, 0.45, 0.35)
-	var pane := Mats.lamp(Color(1.0, 0.8, 0.56), 0.35)  # [g9film] dim warm bridge glass (teal read as Lumi's cyan)
-	pane.albedo_color = Color(0.05, 0.05, 0.06)
-	# Bridge: a dark visor band over the nose with a row of lit teal panes in it.
-	var vis_rows: Array = []
-	for z: float in [-20.9, -20.3, -19.6, -19.0]:
-		vis_rows.append([z, radius_at(z) + 0.06, Color(0.03, 0.05, 0.07)])
-	var visor_m := _paint(Color(0.1, 0.105, 0.11), 0.18, 0.6)
-	var visor := MeshInstance3D.new()
-	visor.name = "Visor"
-	visor.mesh = lathe(vis_rows, 18, HULL_SX, 10.0, deg_to_rad(-62.0), deg_to_rad(62.0))
-	visor.material_override = visor_m
-	add_child(visor)
-	for i: int in 11:
-		var a: float = deg_to_rad(-55.0 + 11.0 * i)
-		var z: float = -19.95
-		var n: Vector3 = (skin_normal(z, a) + Vector3(0, 0, -0.42)).normalized()
-		var glass := _add(ProcMesh.box(Vector3(0.4, 0.14, 0.04)), pane, skin(z, a, 0.09))
-		glass.basis = Basis.looking_at(-n, Vector3.UP)
-		glass.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	# A dorsal spine from the dome back to the ring's hub, and a fairing in front of the dome.
-	_beam(skin(DOME_AT.z + DOME_R + 0.6, 0.0, -0.3), skin(RING_Z - 1.2, 0.0, -0.2), 1.5, 0.9, plate)
-	_beam(skin(DOME_AT.z + DOME_R + 1.0, 0.0, 0.25), skin(RING_Z - 2.0, 0.0, 0.3), 0.5, 0.3, dark)
-	_beam(skin(DOME_AT.z - DOME_R - 3.4, 0.0, -0.5), skin(DOME_AT.z - DOME_R - 0.3, 0.0, 0.1), 2.6, 0.8, plate)
 	# Dish and mast on the back, behind the dome.
 	var base: Vector3 = skin(3.2, 0.0)
 	_beam(base + Vector3(0, -0.2, 0), base + Vector3(0, 2.2, 0), 0.22, 0.22, dark)
@@ -541,17 +594,6 @@ func _build_fittings() -> void:
 	_add(ProcMesh.cyl(1.5, 1.8, 0.7, 20), dark, port + Vector3(0, -0.2, 0))
 	var port_ring := _add(ProcMesh.torus(1.25, 1.4, 32, 6), _glow, port + Vector3(0, -0.58, 0), Vector3.ZERO, Vector3(1, 0.5, 1))
 	port_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	# Hatches and service blocks along the back and the belly.
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 23
-	for i: int in 16:
-		var z: float = rng.randf_range(-15.0, 15.0)
-		var a: float = [rng.randf_range(0.18, 0.7), rng.randf_range(2.1, 2.7)][i % 2] * (1.0 if rng.randf() < 0.5 else -1.0)
-		if absf(z - DOME_AT.z) < DOME_R + 1.5 and absf(a) < 1.0:
-			continue
-		var n: Vector3 = skin_normal(z, a)
-		var blk := _add(ProcMesh.rounded_box(Vector3(rng.randf_range(0.6, 1.5), rng.randf_range(0.5, 1.0), 0.3), 0.06, 2), dark if i % 3 == 0 else plate, skin(z, a, 0.08))
-		blk.basis = Basis.looking_at(-n, Vector3(0, 0, 1))
 
 
 ## Six drop pods docked under the keel, hanging from clamps (the intro's pod is slot 2).
@@ -580,15 +622,15 @@ func _build_pods() -> void:
 ## Thin running lights down the spine and along the flanks, a slow chase toward the tail.
 func _build_running_lights() -> void:
 	var xs: Array[Vector3] = []
-	var z: float = -19.0
-	while z <= 16.0:
-		if absf(z - DOME_AT.z) > DOME_R + 1.0:
-			xs.append(skin(z, 0.0, 0.06))
-		for s: float in [-1.0, 1.0]:
-			var p: Vector3 = skin(z, s * PI * 0.5, 0.06)
-			xs.append(p)
-			_flank.append(p)
-		z += 2.0
+	for i: int in range(1, DECK.size() - 2):
+		var a: Array = DECK[i]
+		var b: Array = DECK[i + 1]
+		for j: int in 5:
+			var t := j / 5.0
+			for s: float in [-1.0, 1.0]:
+				var p := Vector3(s * (lerpf(a[2], b[2], t) + 0.06), lerpf(a[3], b[3], t), lerpf(a[0], b[0], t))
+				xs.append(p)
+				_flank.append(p)
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.use_colors = true
@@ -668,7 +710,7 @@ func _process(delta: float) -> void:
 	_glow.emission_energy_multiplier = (0.9 + a * pulse * 2.0) * lerpf(0.35, 1.0, pw)
 	_seam.emission_energy_multiplier = a * (0.25 + 0.75 * pulse)
 	_engine.emission_energy_multiplier = maxf(0.0, 6.0 * th + (sin(_t * 23.0) * 0.3 if th > 0.02 else 0.0))
-	_plume.albedo_color.a = maxf(0.0, 0.35 * minf(th, 1.5) + (sin(_t * 31.0) * 0.02 if th > 0.02 else 0.0))
+	_plume.albedo_color.a = maxf(0.0, 0.72 * minf(th, 1.5) + (sin(_t * 31.0) * 0.02 if th > 0.02 else 0.0))
 	_engine_light.light_energy = 2.0 * th
 	var br: float = clampf(breach, 0.0, 1.0)
 	_vault.emission_energy_multiplier = (0.18 + sin(_t * 1.3) * 0.04) * (1.0 - 0.6 * br)

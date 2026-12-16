@@ -228,8 +228,8 @@ func _build_space() -> void:
 	var amat := ShaderMaterial.new()
 	amat.shader = preload("res://art/shaders/space_atmosphere.gdshader")
 	amat.set_shader_parameter("shell", ATMO_K)
-	amat.set_shader_parameter("strength", 0.6)  # [g9film] a thin dusty rim (it was a thick orange halo)
-	amat.set_shader_parameter("tint", Color(0.95, 0.8, 0.64))
+	amat.set_shader_parameter("strength", 0.94)
+	amat.set_shader_parameter("tint", Color(0.24, 0.62, 1.0))
 	amat.set_shader_parameter("sun_dir", sun.global_basis.z)
 	_atmo_mat = amat
 	atmo.material_override = amat
