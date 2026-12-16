@@ -199,6 +199,32 @@ static func rubber() -> StandardMaterial3D:
 	return m
 
 
+## Vehicle panes reflect the sky even when the site's building lights are off.
+static func windscreen() -> StandardMaterial3D:
+	if _cache.has("windscreen"):
+		return _cache["windscreen"]
+	var pane := StandardMaterial3D.new()
+	pane.resource_name = "windscreen"
+	# Kit bevel boxes use metre-based vertical UVs centred on each pane.
+	# A blue sun strip tucks under the visor and frost gathers at the sill.
+	var tint := Gradient.new()
+	tint.offsets = PackedFloat32Array([0.0, 0.058, 0.18, 0.76, 0.86, 1.0])
+	tint.colors = PackedColorArray([Color("#a7c4ce"), Color("#527182"), Color("#243847"), Color("#446176"), Color("#243e57"), Color("#112638")])
+	var film := GradientTexture2D.new()
+	film.width = 2
+	film.height = 64
+	film.fill_to = Vector2.DOWN
+	film.gradient = tint
+	pane.albedo_texture = film
+	pane.uv1_scale = Vector3(1.0, 1.3, 1.0)
+	pane.uv1_offset = Vector3(0.0, 0.5, 0.0)
+	pane.texture_repeat = false
+	pane.roughness = 0.18
+	pane.metallic_specular = 0.75
+	_cache["windscreen"] = pane
+	return pane
+
+
 ## Window glass. powered: warm interior glow (lit windows read at night).
 static func glass(powered: bool = false, state: String = "repaired") -> StandardMaterial3D:
 	var key: String = "glass:%s:%s" % [powered, state]
@@ -411,6 +437,8 @@ static func for_key(key: String, state: String = "repaired", powered: bool = tru
 			return hazard(state)
 		"rubber":
 			return rubber()
+		"windscreen":
+			return windscreen()
 		"glass":
 			return glass(powered, state)
 		"glasshouse":

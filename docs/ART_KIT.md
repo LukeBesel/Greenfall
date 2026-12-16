@@ -58,6 +58,7 @@ assigns that surface's material for the state:
 | `rubber` | own | Cables, tyres, hoses. |
 | `snow` | own | Local triplanar snow for roof drifts and ground patches. Shares Rime terrain textures and stays free of metal wear at every stage. |
 | `glass` | own | Windows. Warm interior glow when powered and not broken. |
+| `windscreen` | own | Tinted vehicle windows reflect daylight and stay unlit when cabin power returns. |
 | `glasshouse` | own | Light see-through greenhouse/dome panes (alpha). Grimy when broken. |
 | `trim:<warm|cool|green|red|white>` | `trim` | Thin emissive strips and lenses. All trims share one draw call. They're dark when unpowered or broken. |
 | `leaves` | own | Bushes in planters (dry when broken). |

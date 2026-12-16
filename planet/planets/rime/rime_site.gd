@@ -418,6 +418,46 @@ func _steam_at(p: Vector3, r: float) -> void:
 
 # --- Pieces ----------------------------------------------------------------------------------------
 
+## A shallow wind ridge over the roof. Sink the rim inside the bevel and
+## use the cabin position for variation without advancing the site's RNG.
+static func _roof_drift(hx: float, hz: float, phase: float) -> Array:
+	var points := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var indices := PackedInt32Array()
+	var colors := PackedColorArray()
+	var uvs := PackedVector2Array()
+	const STRIDE := 17
+	for row in 9:
+		var v := (row - 4) / 4.0
+		for col in STRIDE:
+			var u := (col - 8) / 8.0
+			var ripple := sin(phase + u * 6.5 + v * 2.0)
+			var ridge := v - 0.24 * ripple - 0.18
+			var depth := 0.14 + 0.24 * exp(-5.0 * ridge * ridge) + 0.045 * ripple
+			var edge := maxf(absf(u), absf(v))
+			var h := lerpf(depth, -0.18, smoothstep(0.68, 1.0, edge))
+			points.append(Vector3(u * (hx - 0.16 + 0.05 * ripple), h, v * (hz - 0.16 + 0.055 * ripple)))
+			if row and col:
+				var d := points.size() - 1
+				var a := d - STRIDE - 1
+				indices.append_array([a, a + 1, d, a, d, d - 1])
+	normals.resize(points.size())
+	for i in range(0, indices.size(), 3):
+		var a := indices[i]
+		var b := indices[i + 1]
+		var c := indices[i + 2]
+		var n := (points[c] - points[a]).cross(points[b] - points[a])
+		normals[a] += n
+		normals[b] += n
+		normals[c] += n
+	for i in normals.size():
+		normals[i] = normals[i].normalized()
+	colors.resize(points.size())
+	colors.fill(Color.WHITE)
+	uvs.resize(points.size())
+	return [points, normals, colors, uvs, indices]
+
+
 ## A modular cabin on skids: rounded bevel body, snow cap on the roof, window row, door with a
 ## porch and steps, heater vent, chimney, antenna. Lit windows / porch lamp when restored.
 func _cabin(a: KitMesh.Builder, grn: KitMesh.Builder, fut: KitMesh.Builder, c: Vector3, yaw: float, size: Vector3, paint: String) -> void:
@@ -439,8 +479,7 @@ func _cabin(a: KitMesh.Builder, grn: KitMesh.Builder, fut: KitMesh.Builder, c: V
 	TideProps.box(a, o, bs, Vector3(0, 0.55, 0), Vector3(size.x - 0.3, 0.3, size.z - 0.3), TideProps.m(self, "steel"))
 	TideProps.box(a, o, bs, Vector3(0, 0.7 + size.y * 0.5, 0), size, TideProps.m(self, paint), Vector3.ZERO, 0.32)
 	TideProps.box(a, o, bs, Vector3(0, 0.7 + size.y * 0.25, 0), Vector3(size.x + 0.04, 0.14, size.z + 0.04), TideProps.m(self, "navy"), Vector3.ZERO, 0.04)
-	TideProps.box(a, o, bs, Vector3(0, 0.75 + size.y + 0.1, 0), Vector3(size.x - 0.1, 0.32, size.z - 0.1), TideProps.m(self, "snow"), Vector3.ZERO, 0.14)
-	_ice_add("always", _lumpy(2, 0.3, 1.5), Transform3D(bs * Basis.from_scale(Vector3(hx * 0.7, 0.35, hz * 0.6)), o + bs * Vector3(-hx * 0.2, 0.9 + size.y, 0)), _ice_mat("frost"))
+	a.add(TideProps.m(self, "snow"), _roof_drift(hx, hz, c.x + c.z), Transform3D(bs, o + Vector3.UP * (size.y + 0.7)))
 	var nw: int = int(size.x / 1.5)
 	for w: int in nw:
 		var wx: float = -hx + 1.0 + w * (size.x - 2.0) / maxf(1.0, nw - 1)
@@ -602,7 +641,7 @@ func _snowcat(a: KitMesh.Builder, grn: KitMesh.Builder, c: Vector3, yaw: float, 
 	var rubber := TideProps.m(self, "dark_rubber")
 	var metal := TideProps.m(self, "steel_plain")
 	var enamel := TideProps.m(self, paint)
-	var glass := TideProps.m(self, "glass")
+	var glass := "windscreen"
 	var red := TideProps.m(self, "red")
 	# A recessed cab, overhanging visor and short engine bonnet.
 	TideProps.box(a, o, bs, Vector3(0, 1.16, -0.14), Vector3(2.25, 0.68, 3.7), enamel, Vector3.ZERO, 0.16)
@@ -629,6 +668,12 @@ func _snowcat(a: KitMesh.Builder, grn: KitMesh.Builder, c: Vector3, yaw: float, 
 			TideProps.box(a, o, bs, Vector3(sd * 0.45, 2.05, -0.6 + end * 1.018), Vector3(0.84, 0.76, 0.04), glass)
 			TideProps.box(a, o, bs, Vector3(sd * 1.03, 2.05, -0.6 + end * 0.44), Vector3(0.045, 0.74, 0.82), glass)
 			TideProps.box(a, o, bs, Vector3(x, 0.49, end * 2.0), Vector3(0.81, 0.09, 0.06), metal)
+			# The wipers sit on the outer pane, clear of the central seal.
+			var pivot := Vector3(sd * 0.23, 1.72, -0.6 + end * 1.06)
+			var joint := pivot + Vector3(sd * 0.31, 0.21, 0)
+			var blade := Vector3(sd * 0.26, 0.09, 0)
+			TideProps.pipe(a, o, bs, pivot, joint, 0.016, rubber, 5)
+			TideProps.pipe(a, o, bs, joint - blade, joint + blade, 0.022, rubber, 5)
 		TideProps.box(a, o, bs, Vector3(sd * 1.04, 1.52, -0.6), Vector3(0.08, 0.29, 1.76), enamel)
 		TideProps.box(a, o, bs, Vector3(sd * 1.1, 1.59, -0.99), Vector3(0.06, 0.05, 0.25), rubber)
 		TideProps.pipe(a, o, bs, Vector3(sd, 2.28, 0.29), Vector3(sd * 1.36, 2.36, 0.29), 0.033, metal, 6)

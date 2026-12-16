@@ -228,3 +228,26 @@ func test_snow_keeps_a_nonmetallic_surface_when_the_camp_rusts() -> void:
 	assert_same(KitMat.for_key(key, "repaired", true), fresh)
 	assert_eq(fresh.get("metallic"), 0.0)
 	assert_eq(fresh.get("uv1_triplanar"), true)
+
+
+func test_rime_roof_snow_stays_inside_the_eaves_and_faces_the_sky() -> void:
+	for phase: float in [-14.0, 8.0, 12.0]:
+		var drift := RimeHubSite._roof_drift(2.5, 1.6, phase)
+		var points: PackedVector3Array = drift[0]
+		var normals: PackedVector3Array = drift[1]
+		var top := 0.0
+		for i in points.size():
+			var p := points[i]
+			if absf(p.x) >= 2.5 or absf(p.z) >= 1.6 or normals[i].y <= 0.0:
+				fail_test("Clipped or inverted roof surface at %s" % p)
+				return
+			top = maxf(top, p.y)
+		assert_gt(top, 0.25)
+		assert_lt(top, 0.5)
+
+
+func test_powering_rime_cabins_leaves_snowcat_glass_unlit() -> void:
+	var pane := KitMat.for_key("windscreen", "restored", true)
+	assert_same(pane, KitMat.for_key("windscreen", "broken", false))
+	assert_eq(pane.get("emission_enabled"), false)
+	assert_eq(KitMat.for_key("glass", "restored", true).get("emission_enabled"), true)
