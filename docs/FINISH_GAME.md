@@ -2,6 +2,13 @@
 
 Lucas's latest direction applies throughout the five existing worlds. Start with Verdance. Keep [the 75 Mac observations](ROADMAP.md#walkthrough-checklist), [owner decisions](LUCAS_PLAN.md), [story](STORY_ARC.md) and [release checks](RELEASE_CHECK.md) linked to each build. Earlier Verdance-only notes describe the order of work. Each example is a game-wide test. Preserve existing saves, paid builds, names, music, equipment and progress. Keep weekly challenges out.
 
+## Release requirement — cinematic sci-fi realism and better graphics on every planet
+
+- Give each world a distinct skyline, geology, weather and changing night sky. Make buildings and vehicles look engineered at human scale. Show how metal, glass, rubber, ice, soil and water respond differently to light with physically based materials, contact shadows, reflections and atmospheric depth.
+- Replace blocky silhouettes and toy-like proportions across scenery, pets, bots, Lumi, Juno, ships and pods. Check ground contact, moving joints, hats and attachments throughout motion. Stage arrivals so the player can see Lumi and the way forward on both first landing and Continue.
+- Show the repair in the world. Remove junk, blend restored surfaces into the surroundings and let vegetation recover naturally. Watch player and bot completions from ground level and Juno. Keep effects readable without hiding the terrain.
+- For each planet, compare matched gameplay stills and motion before and after changes at player height and in Juno, dirty and restored, day and night, on low and target presets. Record the save, camera, build, settings, performance and unresolved defects. Review these alongside the native Windows and macOS playthroughs before release.
+
 ## Performance and cleanup across all five worlds
 
 Measure cold start, Continue, travel, save time and the longest frame on Mac and Windows. Compare identical routes before and after changes, including a busy late save, idle bases and Juno at maximum zoom. Record CPU and GPU frame times, memory, storage and load stalls on low-end hardware. Prioritize measured bottlenecks. Remove duplicate processing, dead code and unused assets after checking scene references, dynamic loads, exports and old saves. Keep gameplay and accessibility tests green. A headless accelerated run cannot certify native performance.

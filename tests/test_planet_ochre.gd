@@ -179,3 +179,29 @@ func test_ochre_reuses_only_exact_shapes_for_one_yard_update() -> void:
 	add_child_autofree(other)
 	other.build()
 	assert_not_same(other.body.get_child(0).shape, office, "a later world owns its own collision")
+
+
+func test_depot_arrival_keeps_lumi_and_follow_camera_clear() -> void:
+	var definition := SiteBuilders.find("ochre", "hub_base")
+	var pad := SitePrefab.default_pad(float(definition.get("clear_core_m", 12.0)))
+	var step := SitePrefab.yard_for(definition) * (pad + HubHop.STEP_OFF)
+	for variant: String in ["bench", "mirrors", "slag", ""]:
+		for stage: int in [1, 2, 5]:
+			var root := Node3D.new()
+			add_child(root)
+			var site := OchreSites.build("hub_base", root, stage, float(stage == 5), {"hub": {"variant": variant}})
+			var blocked: Array[String] = []
+			for mi: MeshInstance3D in site.find_children("*", "MeshInstance3D", true, false):
+				if not mi.mesh:
+					continue
+				var foot := mi.to_local(step + Vector3.UP * 0.35)
+				var eye := mi.to_local(step + Vector3.UP * 1.45)
+				var lens := mi.to_local(step + Vector3(0, 3, 5))
+				var bounds := mi.get_aabb()
+				if not bounds.intersects_segment(foot, eye) and not bounds.intersects_segment(eye, lens):
+					continue
+				var mesh := mi.mesh.generate_triangle_mesh()
+				if mesh and (not mesh.intersect_segment(foot, eye).is_empty() or not mesh.intersect_segment(eye, lens).is_empty()):
+					blocked.append(str(mi.name))
+			assert_eq(blocked, [] as Array[String], "%s stage %d arrival" % [variant, stage])
+			root.free()

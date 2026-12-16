@@ -775,7 +775,16 @@ func test_ochre_places_an_early_crew_without_losing_the_survey_or_its_earned_job
 	assert_eq(o.step_target(o.current()).to, "hex")
 	var pad := yard.sm.pad_xf(3).origin
 	assert_false(o._can_nudge_scoop(pad), "a bare landing pad needs no warning about missing trash")
-	assert_true(o._can_nudge_scoop(pad + Vector3(0, 0, 50)), "the hint remains available outside town")
+	var outside := pad + Vector3(0, 0, 50)
+	w.orbit.sites.picker = autofree(RocketPicker.new())
+	w.orbit.sites.picker.is_open = true
+	assert_false(o._can_nudge_scoop(outside), "the rocket picker keeps the named destination")
+	w.orbit.sites.picker.is_open = false
+	w.orbit.sites.hop = autofree(HubHop.new())
+	w.orbit.sites.hop.flying = true
+	assert_false(o._can_nudge_scoop(outside), "flying over empty land is not time spent searching for trash")
+	w.orbit.sites.hop.flying = false
+	assert_true(o._can_nudge_scoop(outside), "the hint remains available outside town")
 	assert_eq(o.value_of(o.current()), 0.0, "earlier wakes cannot advance this job")
 	for h: int in 6:
 		yard.sm.cells.set_junk(h, 0.0)

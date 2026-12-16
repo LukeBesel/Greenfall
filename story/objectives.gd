@@ -2751,7 +2751,7 @@ func guide_off() -> bool:
 	if world == null:
 		return true
 	var os_: OrbitSites = OrbitSites.of(world)
-	if os_ and ((os_.hop and os_.hop.flying) or (os_.picker and os_.picker.is_open)):
+	if _rocket_busy(os_):
 		return true
 	if world.get("launching") == true or BloomFinale.playing:
 		return true
@@ -3732,13 +3732,20 @@ func situation_hint(dt: float = 0.0) -> String:
 	return ""
 
 
-## An empty landing pad is expected. A far yard's pad is known on
-## touchdown, several seconds before its own bin and machines stream in.
+static func _rocket_busy(sites: OrbitSites) -> bool:
+	return sites != null and ((sites.hop and sites.hop.flying) or (sites.picker and sites.picker.is_open))
+
+
+## Landing pads are known before the yard machines stream in.
 func _can_nudge_scoop(at: Vector3) -> bool:
 	var home: Variant = home_pos()
 	if home is Vector3 and OrbitUp.ground_dist(at, home) < 25.0:
 		return false
 	var sites := OrbitSites.of(world)
+	# Crossing empty land during a hop must not build up the idle timer
+	# and replace the destination on the first frame after touchdown.
+	if _rocket_busy(sites) or (world != null and world.get("launching") == true):
+		return false
 	if sites and sites.purpose and sites.sm:
 		var i := sites.purpose.site
 		if i > 0 and i < sites.sm.sites.size() and OrbitUp.ground_dist(at, sites.sm.pad_xf(i).origin) < 25.0:

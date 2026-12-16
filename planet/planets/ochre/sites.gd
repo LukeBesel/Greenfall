@@ -579,13 +579,15 @@ static func _hub_base(site: Node3D, stage: int, _restore: float, _rng: RandomNum
 			b.decal("arrow", Vector2(1.6, 1.6), KitMesh.xf(Vector3(0, 0.07, 0), Vector3(-90, 0, 0)))
 			b.decal("chevrons", Vector2(3.0, 0.8), KitMesh.xf(Vector3(0, 0.07, 6.0), Vector3(-90, 0, 0)))
 	_kit_commit(site, b, stage, "Depot")
-	# Haul trucks (the detailed Ochre truck). The start yard parks them outside the yard.
-	var t1 := Transform3D(Basis(Vector3.UP, 0.4), Vector3(3.0, 0.0, -3.0)) if not start else Transform3D(Basis(Vector3.UP, 1.75), Vector3(-19.0, 0.0, 1.0))
-	var t2 := Transform3D(Basis(Vector3.UP, 2.1), Vector3(-5.0, 0.0, 3.0)) if not start else Transform3D(Basis(Vector3.UP, 2.6), Vector3(-16.0, 0.0, -19.0))
+	# Every depot has the same pad and step-off. Keep the camera lane clear even before repair.
+	var t1 := Transform3D(Basis(Vector3.UP, 1.75), Vector3(-19.0, 0.0, 1.0))
+	var t2 := Transform3D(Basis(Vector3.UP, 2.6), Vector3(-16.0, 0.0, -19.0)) if start else Transform3D(Basis(Vector3.UP, -1.59), Vector3(-7.0, 0.0, -21.0))
 	var tb := OchreProps.Batch.new()
 	OchreSites.truck(tb, t1, _paint(stage), stage <= 1)
 	if stage <= 3:
-		OchreSites.truck(tb, t2 * (Transform3D(Basis(Vector3.FORWARD, deg_to_rad(-75.0)), Vector3(0, 2.6, 0)) if stage <= 1 else Transform3D()), _paint(stage), stage <= 1)
+		# The chassis runs along X. Roll onto the intact wheels and sink the hubs into the dust.
+		var wreck := Transform3D(Basis(Vector3.RIGHT, -PI * 0.5), Vector3(0, 2.85, 0))
+		OchreSites.truck(tb, t2 * wreck if stage <= 1 else t2, _paint(stage), stage <= 1)
 	tb.flush(site, true, 700.0)
 	OchreExcavator.truck_detail(site, t1, kit_state(stage), 1)
 	if stage <= 3 and stage >= 2:
