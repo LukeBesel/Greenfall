@@ -41,6 +41,9 @@ class SurveyCard extends Objectives:
 
 
 func test_story_hud_only_reads_the_visible_goal_in_both_layouts() -> void:
+	# Stored restoration takes precedence over live counts on return trips.
+	var previous_profile := CradleMode.profile
+	CradleMode.profile = CradleMode.default_profile()
 	var sm: SurveySites = autofree(SurveySites.new())
 	sm.cells = SphereCells.new(8726)
 	sm.built = PackedByteArray([1])
@@ -94,6 +97,7 @@ func test_story_hud_only_reads_the_visible_goal_in_both_layouts() -> void:
 	panel.objective._process(0.1)
 	assert_eq(sm.walks, 1)
 	assert_eq(panel.objective._count.text, "5.01%  ·  438 / 873")
+	CradleMode.profile = previous_profile
 
 
 func test_location_line_only_scans_the_displayed_ground_and_updates_on_arrival() -> void:

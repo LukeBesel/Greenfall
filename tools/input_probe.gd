@@ -711,7 +711,11 @@ static func mouse_settle(tree: SceneTree) -> Dictionary:
 	mouse_btn(MOUSE_BUTTON_LEFT, false)
 	var during: int = cam.moves
 	var dropped: int = g.dropped
-	await tree.create_timer(InputFeel.num("settle_s") + 0.05).timeout
+	# InputGuard measures elapsed milliseconds. Simulated frames in a busy
+	# test run can advance the scene timer before that deadline.
+	var deadline := Time.get_ticks_msec() + roundi(InputFeel.num("settle_s") * 1000.0) + 50
+	while Time.get_ticks_msec() < deadline:
+		await tree.process_frame
 	await tree.process_frame
 	await tree.process_frame
 	await tree.process_frame

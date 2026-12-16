@@ -52,7 +52,13 @@ var fleet: Bay
 var drive: Dictionary
 
 
+# GameState.new_game leaves the campaign drive and survey intact.
+var _previous_profile: Dictionary
+
+
 func before_each() -> void:
+	_previous_profile = CradleMode.profile
+	CradleMode.profile = CradleMode.default_profile()
 	save = GameState.to_dict()
 	previous_planet = PlanetCfg.current
 	previous_share = Homeward.hud_override
@@ -70,6 +76,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	CradleMode.profile = _previous_profile
 	GameState.from_dict(save)
 	PlanetCfg.current = previous_planet
 	Homeward.hud_override = previous_share

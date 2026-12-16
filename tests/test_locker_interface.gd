@@ -10,7 +10,13 @@ var _stats: Dictionary
 var _reduced: bool
 
 
+# GameState.new_game leaves the campaign drive and survey intact.
+var _previous_profile: Dictionary
+
+
 func before_each() -> void:
+	_previous_profile = CradleMode.profile
+	CradleMode.profile = CradleMode.default_profile()
 	_flags = GameState.flags
 	_world = GameState.world
 	_orbit = GameState.orbit
@@ -27,6 +33,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	CradleMode.profile = _previous_profile
 	LockerPanel.remove_editor("lumi")
 	GameState.flags = _flags
 	GameState.world = _world

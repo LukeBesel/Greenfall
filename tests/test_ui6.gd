@@ -7,7 +7,13 @@ var _world: Dictionary
 var _cur: Dictionary
 
 
+# GameState.new_game leaves the campaign drive and survey intact.
+var _previous_profile: Dictionary
+
+
 func before_each() -> void:
+	_previous_profile = CradleMode.profile
+	CradleMode.profile = CradleMode.default_profile()
 	_flags = GameState.flags.duplicate(true)
 	_world = GameState.world
 	_cur = GameState.currencies.duplicate()
@@ -15,6 +21,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	CradleMode.profile = _previous_profile
 	GameState.flags = _flags
 	GameState.world = _world
 	GameState.currencies = _cur
@@ -193,6 +200,7 @@ func test_type_design_reaches_new_bots_and_saves() -> void:
 
 
 func test_ship_style_unlocks_and_wear() -> void:
+	GameState.flags = {}
 	GameState.flags["locker_owned"] = true
 	var paints: Array = ShipStyle.items("paints")
 	assert_eq(paints.size(), 6)
