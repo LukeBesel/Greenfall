@@ -1039,7 +1039,20 @@ func _draw_finishes(cam: Camera3D, surf: SphereSurface) -> void:
 		var t: float = _finishes[cell]
 		var fade := 1.0 - smoothstep(0.62, 1.0, t)
 		var sweep := 1.0 if Settings.reduced_motion else minf(1.0, t * 1.65)
-		draw_colored_polygon(poly, Color(Finish.MINT, 0.24 * fade))
+		draw_colored_polygon(poly, Color(Finish.MINT, 0.14 * fade))
+		if not Settings.reduced_motion and t > 0.0 and t < 0.88:
+			var middle := Vector2.ZERO
+			for pt in poly:
+				middle += pt
+			middle /= poly.size()
+			var radius := 1.0 - pow(1.0 - smoothstep(0.0, 0.88, t), 1.35)
+			var wave := PackedVector2Array()
+			for pt in poly:
+				wave.append(middle.lerp(pt, radius))
+			wave.append(wave[0])
+			var strength := fade * smoothstep(0.0, 0.15, t)
+			draw_polyline(wave, Color(Finish.MINT, 0.24 * strength), 7.0, true)
+			draw_polyline(wave, Color(Finish.CORE, 0.85 * strength), 1.5, true)
 		var segments := PackedVector2Array()
 		for i: int in poly.size():
 			var a := poly[i]

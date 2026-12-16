@@ -122,7 +122,17 @@ func test_clear_ribbon_tracks_each_real_edge_including_pentagons() -> void:
 		assert_eq(mesh.get_surface_count(), 1)
 		var arrays := mesh.surface_get_arrays(0)
 		var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		var uv: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
+		var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+		var origin := corners.size() * 16 + 2
+		assert_eq(points.size(), origin + 1 + corners.size() * 16)
+		assert_eq(indices.size(), corners.size() * (16 + 4 * 7) * 3)
+		assert_eq(uv[origin], Vector2(0, 2))
 		for i: int in corners.size():
+			var outer := origin + 1 + 12 * corners.size() + 4 * i
+			assert_eq(uv[outer], Vector2(0, 3))
+			assert_almost_eq(points[outer] + pos, surf.ground(corners[i]) + corners[i] * 0.14,
+				Vector3.ONE * 0.001)
 			var at := i * 16
 			assert_almost_eq((points[at] + points[at + 1]) / 2.0 + pos,
 				surf.ground(corners[i]) + corners[i] * 0.19, Vector3.ONE * 0.001)
