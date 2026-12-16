@@ -68,8 +68,14 @@ func _style_row(b: Button, it: Dictionary) -> void:
 	super._style_row(b, row)
 	if b:
 		var active := str(it.id) == _sel
-		b.add_theme_stylebox_override("normal",HoloFrame.glass(0.8 if active else 0.47,1.0 if active else 0.35,4))
-		b.add_theme_stylebox_override("hover",HoloFrame.glass(0.87,1.0,4))
+		# Preserve the list's content margins. Changing a locked row's
+		# minimum width here retriggers its resize handler synchronously.
+		for state in ["normal","hover","pressed"]:
+			var style := b.get_theme_stylebox(state).duplicate() as StyleBoxFlat
+			if style:
+				style.bg_color = Color("124661e6") if active or state!="normal" else Color("061a2799")
+				style.border_color = HoloFrame.EDGE if active else Color("40768a88")
+				b.add_theme_stylebox_override(state,style)
 		var title: Label = b.get_meta("parts")[1]
 		title.add_theme_color_override("font_color",HoloFrame.EDGE if active else Color("d5e4ee"))
 	var locked: bool = it.get("state","") == "locked" or it.get("purchase_sound",false) and not it.get("wearable",false)
