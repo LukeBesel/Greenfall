@@ -38,11 +38,7 @@ static func build(site_root: Node3D, site_id: String, stage: int, restoration: f
 	site_root.add_child(root)
 	stage = clampi(stage, 1, 5)
 	restoration = clampf(restoration, 0.0, 1.0)
-	kit.level = stage
-	kit.restore = restoration
-	# The ground only lichens and reddens; the grass, flowers and thickets are real plants.
-	kit.terrain_mat.set_shader_parameter("restore", restoration * 0.55)
-	kit.slag_mat.set_shader_parameter("restore", restoration * 0.8)
+	_apply_site_recovery(kit, stage, restoration)
 	match site_id:
 		"foundry_yard":
 			_foundry_yard(kit, root, stage, restoration)
@@ -79,10 +75,7 @@ static func build_async(site_root: Node3D, site_id: String, stage: int, restorat
 	site_root.add_child(root)
 	stage = clampi(stage, 1, 5)
 	restoration = clampf(restoration, 0.0, 1.0)
-	kit.level = stage
-	kit.restore = restoration
-	kit.terrain_mat.set_shader_parameter("restore", restoration * 0.55)
-	kit.slag_mat.set_shader_parameter("restore", restoration * 0.8)
+	_apply_site_recovery(kit, stage, restoration)
 	var steps: Array[Callable] = _foundry_yard_steps(kit, root, stage, restoration) if site_id == "foundry_yard" else AnvilHubs.steps(site_id, kit, root, stage, restoration, opts)
 	for step: Callable in steps:
 		step.call()
@@ -108,6 +101,16 @@ static func _vary(root: Node3D, site_id: String, opts: Dictionary) -> void:
 		return
 	root.rotation.y = AnvilHubs.variation(site_id, opts).yaw
 	root.set_meta("variation", opts.duplicate())
+
+
+static func _apply_site_recovery(kit: AnvilEnv, stage: int, restoration: float) -> void:
+	kit.level = stage
+	kit.restore = restoration
+	# Lichen first, then pockets of meadow as the site comes back to life.
+	# Preserve exposed oxide on paths and the dark slag on steep faces.
+	var cover := eff(stage, restoration)
+	kit.terrain_mat.set_shader_parameter("restore", cover * 0.88)
+	kit.slag_mat.set_shader_parameter("restore", restoration * 0.8)
 
 
 ## Restoration actually shown (a high base stage counts too: a rebuilt base is never grim).

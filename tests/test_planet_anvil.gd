@@ -135,3 +135,20 @@ func test_sash_shares_one_material_and_only_lights_intact_powered_rooms() -> voi
 	assert_true(lit.get_shader_parameter("powered"))
 	assert_false(KitMat.sash(true, "broken").get_shader_parameter("powered"))
 	assert_false(KitMat.sash(false, "restored").get_shader_parameter("powered"))
+
+
+func test_site_soil_keeps_up_with_plants_without_changing_earned_cleanup() -> void:
+	var kit := AnvilEnv.kit()
+	AnvilSites._apply_site_recovery(kit, 1, 0.0)
+	assert_eq(kit.terrain_mat.get_shader_parameter("restore"), 0.0)
+	AnvilSites._apply_site_recovery(kit, 5, 0.0)
+	var built: float = kit.terrain_mat.get_shader_parameter("restore")
+	assert_gt(built, 0.55, "built yards reach meadow growth alongside planted tufts")
+	assert_eq(kit.restore, 0.0)
+	assert_eq(kit.slag_mat.get_shader_parameter("restore"), 0.0)
+	AnvilSites._apply_site_recovery(kit, 5, 1.0)
+	var full: float = kit.terrain_mat.get_shader_parameter("restore")
+	assert_gt(full, built)
+	assert_lt(full, 1.0)
+	assert_eq(kit.restore, 1.0)
+	kit.free()

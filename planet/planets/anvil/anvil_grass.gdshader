@@ -23,10 +23,10 @@ void vertex() {
 }
 
 void fragment() {
-	vec3 blade = mix(v_col * 0.45, v_col * 1.15, v_h);
+	vec3 blade = v_col * mix(0.15, 0.76, v_h) * mix(0.74, 1.0, v_pick);
 	vec3 petal = v_pick < 0.3 ? vec3(0.95, 0.9, 0.78) : (v_pick < 0.55 ? vec3(1.0, 0.78, 0.18) : (v_pick < 0.8 ? vec3(0.92, 0.3, 0.22) : vec3(0.62, 0.38, 0.85)));
 	ALBEDO = mix(blade, petal, step(0.5, v_petal));
 	ROUGHNESS = 0.8;
 	SPECULAR = 0.3;
-	BACKLIGHT = vec3(0.25) * v_h;
+	BACKLIGHT = ALBEDO * 0.36 * v_h;
 }
