@@ -203,3 +203,19 @@ func test_auto_collect_finds_the_closest_free_piece_behind_lumi() -> void:
 	assert_eq(Pace.MagnetArm.nearest_loose(field, origin, reach, Pace.SIZE_SMALL), 0)
 	field.locked[CELL] = true
 	assert_eq(Pace.MagnetArm.nearest_loose(field, origin, reach, Pace.SIZE_SMALL), -1)
+
+
+func test_finishing_a_yard_prefers_marked_loose_junk_only_within_reach() -> void:
+	_place(0, -front * 0.6)
+	_place(1, front * 1.7)
+	_place(2, front * 2.2)
+	field.piece_hex[0] = CELL + 1
+	assert_eq(Pace.MagnetArm.nearest_loose(field, origin, 3.0, Pace.SIZE_SMALL), 0)
+	assert_eq(Pace.MagnetArm.nearest_loose(field, origin, 3.0, Pace.SIZE_SMALL, CELL), 1)
+	var arm := Pace.MagnetArm.new()
+	arm.step(field, view, origin, 3.0, 0.01, 1, Pace.SIZE_SMALL, Vector3.ZERO, false, CELL)
+	assert_eq(arm._ids, PackedInt32Array([1]))
+	assert_eq(Pace.MagnetArm.nearest_loose(field, origin, 1.0, Pace.SIZE_SMALL, CELL), 0)
+	field.piece_embed[1] = 1
+	field.piece_size[2] = Pace.SIZE_LARGE
+	assert_eq(Pace.MagnetArm.nearest_loose(field, origin, 3.0, Pace.SIZE_SMALL, CELL), 0)

@@ -465,7 +465,7 @@ class MagnetArm extends RefCounted:
 	var _field_id := 0
 
 	func step(field: HexField, view: Object, origin: Vector3, radius: float, delta: float,
-			limit: int, lift: int, velocity: Vector3 = Vector3.ZERO, boosting: bool = false) -> void:
+			limit: int, lift: int, velocity: Vector3 = Vector3.ZERO, boosting: bool = false, preferred: int = -1) -> void:
 		if radius <= 0.0 or delta <= 0.0 or limit < 1:
 			return
 		_reacquire -= delta
@@ -475,7 +475,7 @@ class MagnetArm extends RefCounted:
 			var nearest: Array = []
 			for pid: int in field.pieces_within(origin, radius):
 				if _loose(field,pid,lift):
-					nearest.append([field.piece_pos[pid].distance_squared_to(origin),pid])
+					nearest.append([_rank(field, pid, origin, radius, preferred), pid])
 			nearest.sort_custom(func(a: Array,b: Array) -> bool: return a[0]<b[0])
 			_ids.clear()
 			for i in mini(limit,nearest.size()):
@@ -513,13 +513,21 @@ class MagnetArm extends RefCounted:
 						continue
 			view.call("move_piece",pid,dest)
 
-	static func nearest_loose(field: HexField, origin: Vector3, radius: float, lift: int) -> int:
+	# Candidates have already passed the range and loose-piece filters.
+	# A negative score puts marked pieces first, still nearest first within each group.
+	static func _rank(field: HexField, pid: int, origin: Vector3, radius: float, preferred: int) -> float:
+		var distance := origin.distance_squared_to(field.piece_pos[pid])
+		if preferred >= 0 and field.piece_hex[pid] == preferred:
+			return distance - radius * radius - 1.0
+		return distance
+
+	static func nearest_loose(field: HexField, origin: Vector3, radius: float, lift: int, preferred: int = -1) -> int:
 		var closest := -1
 		var best := radius * radius
 		for pid: int in field.pieces_within(origin, radius):
 			if not _loose(field, pid, lift):
 				continue
-			var distance := origin.distance_squared_to(field.piece_pos[pid])
+			var distance := _rank(field, pid, origin, radius, preferred)
 			if distance <= best:
 				closest = pid
 				best = distance

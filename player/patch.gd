@@ -993,10 +993,17 @@ func _handle_scoop(delta: float) -> void:
 				Audio.play("whoosh", randf_range(1.4, 1.8), -18.0, 0.04, "sweep")  # [v6sound]
 	# Magnet arm: pull nearby junk toward the scoop.
 	var mag: float = stat("magnet_radius")
+	var preferred := -1
+	if passive or mag > 0.0:
+		var goal := world.get("objectives") as Objectives
+		if goal and goal.survey_yard >= 0 and goal.target_hex >= 0:
+			var field := world.field as HexField
+			if goal.target_hex < field.hex_count() and field.removed_fraction(goal.target_hex) >= 0.75:
+				preferred = goal.target_hex
 	if mag > 0.0:
 		var limit := 2 + int(round(mag / 0.6))
 		_magnet_arm.step(world.field, world.view, scoop_origin(), stat("scoop_reach") + mag,
-			delta, limit, Pace.lift_class(), velocity, sphere_motor != null and sphere_motor.boost_t > 0.0)
+			delta, limit, Pace.lift_class(), velocity, sphere_motor != null and sphere_motor.boost_t > 0.0, preferred)
 	# Carry only the fraction of a tick that ran past the last deadline.
 	# Rounding every interval up to a whole tick made Scoop Speed 12–14
 	# identical at 120 Hz. A fresh hold or an empty sweep starts on time.
@@ -1017,7 +1024,7 @@ func _handle_scoop(delta: float) -> void:
 	for k: int in locks:
 		if k > 0 and (not compartment.can_accept(cap) or (manual and compartment.entered_band(before,cap,band))):
 			break
-		var pid := Pace.MagnetArm.nearest_loose(world.field, scoop_origin(), stat("scoop_reach"), lift) if passive else Pace.find_scoop_target(
+		var pid := Pace.MagnetArm.nearest_loose(world.field, scoop_origin(), stat("scoop_reach"), lift, preferred) if passive else Pace.find_scoop_target(
 			world.field, scoop_origin(), forward(), stat("scoop_reach"), stat("scoop_width"), lift)
 		if pid < 0:
 			if passive:
