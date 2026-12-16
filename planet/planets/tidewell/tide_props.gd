@@ -107,6 +107,39 @@ static func set_rust(env: Node, stage: int, restore: float) -> void:
 	mats["_kit_state"] = st
 
 
+# Shallow ridges hold the two rows of salt grass. Sink the rim into the
+# hopper fill and bake shade into the wet channels between roots.
+static func soil_ridges() -> Array:
+	if _cache.has("soil_ridges"):
+		return _cache["soil_ridges"]
+	var v := PackedVector3Array()
+	var n := PackedVector3Array()
+	var c := PackedColorArray()
+	var uv := PackedVector2Array()
+	var idx := PackedInt32Array()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 738
+	for j in 21:
+		for i in 25:
+			var x := (i - 12) * 0.31
+			var z := (j - 10) * 0.25
+			var ridge := exp(-pow((absf(z) - 1.05 - 0.12 * sin(x * 2.0)) / 0.66, 2.0))
+			var rim := i == 0 or i == 24 or j == 0 or j == 20
+			var y := -0.02 if rim else 0.045 + 0.14 * ridge + rng.randf_range(-0.04, 0.04)
+			v.append(Vector3(x, y, z))
+			uv.append(Vector2(x, z))
+			c.append(Color(0, clampf(0.48 + y * 2.0, 0.4, 0.92), 0))
+			if i < 24 and j < 20:
+				var a := j * 25 + i
+				idx.append_array([a, a + 1, a + 25, a + 1, a + 26, a + 25])
+	for k in v.size():
+		var dx := v[mini(k + 1, k - k % 25 + 24)] - v[maxi(k - 1, k - k % 25)]
+		var dz := v[k + 25 if k < 500 else k] - v[k - 25 if k >= 25 else k]
+		n.append(dz.cross(dx).normalized())
+	_cache["soil_ridges"] = [v, n, c, uv, idx]
+	return _cache["soil_ridges"]
+
+
 # One shared tuft mesh, one draw per group of beds. Keep the roots in
 # the soil when the entire vessel lists. No new draws for a ruined site.
 static func _salt_grass(env: Node, plants: Array[Transform3D]) -> void:
@@ -302,7 +335,8 @@ static func barge(env: Node, p: Vector3, yaw: float) -> void:
 	for k: int in 4:
 		var hz: float = -11.0 + k * 7.6
 		var y: float = deck.call(hz)
-		box(grn, o, bs, Vector3(0, y + 1.0, hz), Vector3(7.6, 0.2, 5.2), m(env, "soil"))
+		box(grn, o, bs, Vector3(0, y + 0.98, hz), Vector3(7.6, 0.12, 5.2), m(env, "soil"))
+		grn.add(m(env, "soil"), soil_ridges(), Transform3D(bs.rotated(bs.y, PI * (k % 2)), o + bs * Vector3(0, y + 1.04, hz)), 0.23 * k)
 		# Two staggered rows of five colonies. Use only three draws per
 		# colony to preserve the site's seeded debris and layout sequence.
 		for j in 5:
@@ -310,7 +344,7 @@ static func barge(env: Node, p: Vector3, yaw: float) -> void:
 			var x := (j - 2) * 1.4 + rng.randf_range(-0.15, 0.15)
 			var offset := rng.randf_range(-0.32, 0.32)
 			for row in [-1.0, 1.0]:
-				var root := Vector3(x, y + 1.08, hz + offset + row * 1.15)
+				var root := Vector3(x, y + 1.04, hz + offset + row * 1.15)
 				_plant(plants, bs, o + bs * root, 2.55, height * (1.0 + row * offset))
 				_plant(plants, bs, o + bs * (root + Vector3(0.37, 0, -row * 0.62)), 1.68, height * 0.65)
 	_salt_grass(env, plants)

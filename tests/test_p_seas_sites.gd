@@ -144,3 +144,25 @@ func test_tidewell_beds_grow_only_after_restoration_and_share_a_mesh() -> void:
 			site.set_state(stage, float(stage > 0))
 			for bed: MultiMeshInstance3D in beds:
 				assert_eq(bed.is_visible_in_tree(), stage > 0)
+
+
+func test_ore_barge_soil_ridges_face_up_and_meet_the_fill() -> void:
+	var bed := TideProps.soil_ridges()
+	var v: PackedVector3Array = bed[0]
+	var n: PackedVector3Array = bed[1]
+	var idx: PackedInt32Array = bed[4]
+	var bounds := AABB(v[0], Vector3.ZERO)
+	for i in v.size():
+		bounds = bounds.expand(v[i])
+		if n[i].y <= 0 or (absf(v[i].x) > 3.7 or absf(v[i].z) > 2.4) and v[i].y >= 0:
+			fail_test("Inverted surface or exposed rim at %s" % v[i])
+			return
+	for i in range(0, idx.size(), 3):
+		var a := v[idx[i]]
+		if (v[idx[i + 2]] - a).cross(v[idx[i + 1]] - a).y <= 0:
+			fail_test("Soil triangle faces down")
+			return
+	assert_gt(bounds.size.y, 0.15)
+	assert_lt(bounds.size.y, 0.26)
+	assert_lt(bounds.size.x, 7.6)
+	assert_lt(bounds.size.z, 5.2)
