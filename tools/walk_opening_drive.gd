@@ -1034,9 +1034,15 @@ static func _build_next(watch: ReserveWatch) -> void:
 
 
 static func _verify_hire(fleet: SphereFleet) -> void:
-	var before := fleet.crew_size("clean")
+	# Continue can start over the old hub before the landing frame settles.
+	await WalkOpening._wait(func() -> bool: return fleet.here_hub() == Towns._local_cell, 15.0)
+	WalkOpening._check(fleet.here_hub() == Towns._local_cell, "the local yard is active before hiring")
+	var hires := []
+	var record := func(cell: int, role: String) -> void: hires.append([cell, role])
+	fleet.hired_at.connect(record)
 	await _help_yard(fleet)
-	WalkOpening._check(fleet.crew_size("clean") == before + 1, "one paid cleaner joined this yard")
+	fleet.hired_at.disconnect(record)
+	WalkOpening._check(hires.count([Towns._local_cell, "clean"]) == 1, "one paid cleaner joined this yard")
 
 
 static func _help_yard(fleet: SphereFleet) -> void:

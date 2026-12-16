@@ -477,3 +477,30 @@ func test_emptying_loose_scrap_does_not_bank_a_peak_for_a_future_bale() -> void:
 	events.on_patch_take(0, 0.5)
 	var bale := events.apply_bale_bonus({"value": BigNum.from_float(1.0)})
 	assert_false(bale.has("streak_bonus"))
+
+
+func test_auto_collect_respects_input_lock_and_bales_only_on_arrival() -> void:
+	var profile := CradleMode.profile
+	CradleMode.profile = CradleMode.default_profile()
+	GameState.upgrades = {"baler": 1, "auto_compactor": 1, "auto_collect": 1, "magnet_arm": 1}
+	var p := _player()
+	p.input = PlayerInput.new()
+	var f := _yard.field
+	f.hex_pieces[0] = PackedInt32Array([1])
+	f.piece_alive[0] = 0
+	p.position = f.piece_pos[1]
+	p.position += p.position - p.scoop_origin()
+	p.compartment.add("paper", p.capacity() - 0.5)
+	(p.input as PlayerInput).enabled = false
+	p._handle_scoop(0.1)
+	assert_eq(f.piece_alive[1], 1)
+	(p.input as PlayerInput).enabled = true
+	p._handle_scoop(0.1)
+	assert_eq(f.piece_alive[1], 0)
+	assert_eq(p._incoming.size(), 1)
+	assert_eq(p._cubing, 0.0)
+	if not p._incoming.is_empty():
+		p._deliver_field_bite(p._incoming.keys()[0])
+		assert_gt(p._cubing, 0.0)
+		assert_eq(p.rolls, 1)
+	CradleMode.profile = profile

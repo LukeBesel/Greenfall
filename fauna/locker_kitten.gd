@@ -1,0 +1,151 @@
+extends Node3D
+## The companion is a small articulated kitten. Local forward is -Z.
+const PALETTES := [
+	["e18a43", "994c30", "61bd9f"], ["353347", "191b2b", "f4bd53"],
+	["9daabc", "53607c", "62cbd0"], ["ad6446", "693938", "a9cb60"],
+	["ffdfad", "dfa870", "6dbff6"], ["fff1d8", "443447", "8ac784"]]
+var head := Node3D.new()
+var belly := Node3D.new()
+var legs: Array[Node3D] = []
+var eyes: Array[Node3D] = []
+var tail := Node3D.new()
+var clock := 0.0
+var stride := 0.0
+var sitting := 0.0
+var motion := "Idle"
+var sphere := SphereMesh.new()
+var mats := {}
+
+
+func current() -> String:
+	return motion
+
+
+func _oval(parent: Node3D, center: Vector3, radii: Vector3, color: String, shine := false) -> MeshInstance3D:
+	var part := MeshInstance3D.new()
+	part.mesh = sphere
+	var key := color + str(shine)
+	if not mats.has(key):
+		var m := StandardMaterial3D.new()
+		m.albedo_color = Color(color) if shine else Color(color).darkened(0.12)
+		m.roughness = 0.82
+		if shine:
+			m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mats[key] = m
+	part.material_override = mats[key]
+	part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(part)
+	part.position = center
+	part.scale = radii
+	return part
+
+
+func _line(parent: Node3D, a: Vector3, b: Vector3, width: float, color: String) -> void:
+	var part := _oval(parent, (a+b)/2, Vector3(width, width, a.distance_to(b)*0.6), color)
+	part.rotation = Basis.looking_at(b-a).get_euler()
+
+
+func _ear(parent: Node3D, center: Vector3, radii: Vector3, color: String) -> void:
+	var part := _oval(parent, center, radii, color)
+	var arrays := sphere.get_mesh_arrays()
+	var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+	for i in verts.size():
+		var v := verts[i]
+		var taper := 1.0 - 0.58*v.y
+		verts[i] = Vector3(v.x*taper, v.y, v.z*taper)
+		normals[i] = Vector3(v.x, taper*v.y + 0.58*(1-v.y*v.y), v.z).normalized()
+	arrays[Mesh.ARRAY_VERTEX] = verts
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	part.mesh = mesh
+
+
+func build(index: int) -> void:
+	scale = Vector3.ONE * 0.01
+	sphere.radius = 1
+	sphere.height = 2
+	sphere.radial_segments = 24
+	sphere.rings = 12
+	var fur: String = PALETTES[index][0]
+	var dark: String = PALETTES[index][1]
+	var iris: String = PALETTES[index][2]
+	var milk := "fff4dc"
+	var ink := "231827"
+	add_child(belly)
+	add_child(head)
+	add_child(tail)
+	_oval(belly, Vector3.ZERO, Vector3(11, 12, 16), fur)
+	_oval(belly, Vector3(0,-1,-8), Vector3(9,11,10), milk)
+	_oval(belly, Vector3(0,5,-9), Vector3(11.4,3.3,10), "188b9c")
+	_oval(belly, Vector3(0,0,-19), Vector3(3.3,3.3,1.4), "f9aa38")
+	_oval(belly, Vector3(0,0,-20.4), Vector3(1.45,1.45,0.6), "7ffff5", true)
+	_oval(head, Vector3.ZERO, Vector3(17.8,14.6,14.2), fur)
+	for side: int in [-1,1]:
+		var ear := Node3D.new()
+		head.add_child(ear)
+		ear.position = Vector3(side*11,10,0)
+		ear.rotation.z = -side*0.36
+		var tip := dark if index == 5 and side < 0 else ("ed9848" if index == 5 else fur)
+		# Tapered, rounded ears with a recessed pink centre.
+		_ear(ear, Vector3(0,4,0), Vector3(6.4,8.5,3.8),tip)
+		_ear(ear, Vector3(0,4.5,-2.2), Vector3(4.3,6.2,2.0),"ed8586")
+		if index == 5:
+			_oval(head, Vector3(side*9,5,-7), Vector3(7.4,8.3,5.5),tip)
+		_oval(head, Vector3(side*9,-3,-6),Vector3(9,8.1,7.1),fur)
+		var eye := Node3D.new()
+		head.add_child(eye)
+		eyes.append(eye)
+		eye.position = Vector3(side*7.4,0,-13.1)
+		eye.rotation.y = -side*0.27
+		_oval(eye,Vector3.ZERO,Vector3(3.95,4.7,1.8),ink)
+		_oval(eye,Vector3(0,-0.45,-0.65),Vector3(3.57,3.98,1.5),iris)
+		_oval(eye,Vector3(0,0.3,-1.46),Vector3(3.24,3.63,1.05),"141124",true)
+		_oval(eye,Vector3(1.18,1.95,-2.4),Vector3.ONE*1.06,"fffaff",true)
+		_oval(eye,Vector3(-1.32,-0.95,-2.49),Vector3.ONE*0.47,"c6faff",true)
+		_oval(head,Vector3(side*11.7,-4.55,-12.65),Vector3(2.85,1.12,0.6),"fb9390").rotation.y = -side*0.3
+		_oval(head,Vector3(side*2.6,-4.95,-12.35),Vector3(5.4,4.1,2.85),milk)
+		for k in 2:
+			_line(head,Vector3(side*11,-6-k*1.4,-13),Vector3(side*21,-5-k*4,-14),0.21,"f8d9af")
+		_line(head,Vector3(0,-4.55,-15.3),Vector3(side*1.7,-5.8,-15.36),0.34,ink)
+		_line(head,Vector3(side*1.7,-5.8,-15.36),Vector3(side*3.2,-4.99,-15.36),0.34,ink)
+		for front: int in [-1,1]:
+			var leg := Node3D.new()
+			add_child(leg)
+			legs.append(leg)
+			_oval(leg, Vector3(0,-4,0), Vector3(4.2,7,4.3),fur)
+			_oval(leg, Vector3(0,-10,-1.2), Vector3(4.45,3.4,5.2),milk)
+	_oval(head,Vector3(0,-3.94,-15.1),Vector3(1.54,1.07,0.89),"b64e57")
+	if index != 1 and index != 5:
+		for i in [-1,0,1]:
+			_oval(head,Vector3(i*4,10,-10.0),Vector3(1.2,4.1-abs(i),1.2),dark).rotation.x = 0.65
+	for i in 15:
+		var t := i / 14.0
+		_oval(tail, Vector3(20*sin(t*1.75), 22*t*t, 11*sin(t*2.4)), Vector3.ONE*3.5, milk if i>11 else (dark if i%5<2 else fur))
+	pose(0,0,false)
+
+
+func pose(speed: float, dt: float, rest: bool) -> void:
+	clock += dt
+	var reduced := Settings.reduced_motion
+	var moving := speed > 0.06
+	motion = ("Trot" if speed > 0.8 else "Walk") if moving else ("Sit" if rest else "Idle")
+	stride += dt * clampf(speed*6,5,18) if moving else 0.0
+	sitting = move_toward(sitting, float(rest), dt*3.5)
+	var bob := absf(sin(stride))*1.6 if moving else sin(clock*2.6)*0.42
+	if reduced:
+		bob = 0
+	belly.position = Vector3(0,16.5+bob,-1)
+	belly.rotation.x = sitting*0.48
+	head.position = Vector3(0,33+bob+sitting*2,-13+4*sitting)
+	head.rotation.z = 0.0 if reduced else 0.17*sitting*pow(maxf(0,sin(clock*1.6)),3)
+	tail.position = Vector3(0,15-5*sitting,10)
+	tail.rotation.y = 0.3 if reduced else 0.32+sin(clock*2)*0.32
+	for eye in eyes:
+		eye.scale.y = clampf(absf(fmod(clock,3.7)-3.4)*12,0.04,1)
+	for i in legs.size():
+		var back := i%2 == 1
+		var wave := sin(stride + (PI if i in [1,2] else 0.0)) if moving else 0.0
+		legs[i].position = Vector3((-1 if i<2 else 1)*(8 if back else 5),13.4+maxf(wave,0)*2, (8 if back else -10)+wave*3.2)
+		legs[i].rotation.x = wave*0.3

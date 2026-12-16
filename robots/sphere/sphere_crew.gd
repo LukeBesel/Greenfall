@@ -1830,7 +1830,7 @@ func zone_crew(role: String, hub: int) -> Dictionary:
 	var z: Dictionary = zone_for(role, hub)
 	var out: Dictionary = {"total": 0, "called": 0, "coming": 0, "working": 0}
 	for u: Dictionary in units:
-		if int(u["hub"]) != hub or str(u["role"]) != role:
+		if int(u["hub"]) != hub or str(u["role"]) != role or is_same(u, rescue):
 			continue
 		out["total"] = int(out["total"]) + 1
 		if not is_called(u):
@@ -1936,6 +1936,14 @@ func _answer_call(u: Dictionary, z: Dictionary) -> void:
 		return  # hello, carrying, refilling: it comes when that is done
 	if int(u["job"]) >= 0 and z.has(int(u["job"])):
 		return
+	# A single deliberate pin is an exact destination. Recheck the actual
+	# path even if a previous autonomous search deferred that block.
+	if z.size() == 1 and u.role == "clean" and u.carry.is_empty():
+		var cell := int(z.keys()[0])
+		if wants("clean", cell) and not _claimed.has(cell):
+			order(u, cell)
+			if u.job == cell:
+				return
 	if int(u["job"]) >= 0:
 		_drop_job(u)
 	u["pid"] = -1

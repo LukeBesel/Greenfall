@@ -887,3 +887,17 @@ func test_click_cleaners_row_sends_nearest_then_respects_count_and_claims() -> v
 	assert_eq(crew._claimed.get(goal), us[0].name)
 	assert_eq(cmd.painted_now, 0)
 	assert_eq(cmd.drag_role, "")
+
+
+func test_new_single_order_rechecks_a_deferred_but_reachable_hex() -> void:
+	var setup := _three_and_a_zone()
+	var crew: SphereCrew = setup[0]
+	var target: int = setup[2]
+	crew._skip[target] = crew._t + 60.0
+	crew.set_zone_count("clean", 1)
+	crew.set_zone_cell("clean", target, true)
+	_run(crew, 1.0)
+	var called := crew.robots().filter(crew.is_called)
+	assert_eq(called.size(), 1)
+	assert_eq(called[0].job, target)
+	assert_eq(crew._claimed.get(target), called[0].name)

@@ -510,6 +510,7 @@ func test_fleet_tip_yields_to_the_active_order_and_expires_if_skipped() -> void:
 
 
 func _desk(first_project: String = "scoop_beam") -> void:
+	CradleMode.worlds().append({"index": 1, "planet": "ochre"})  # returning with field automation unlocked
 	GameState.upgrades[Pace.UP_BALER] = 1
 	GameState.upgrades["compartment_size"] = 6
 	Research.grant("salvage_logic")

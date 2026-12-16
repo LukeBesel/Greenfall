@@ -52,6 +52,9 @@ func test_cost_growth_and_n() -> void:
 
 
 func test_bulk_prices_match_the_existing_single_level_quotes_for_lumi_and_the_fleet() -> void:
+	var previous := CradleMode.profile
+	CradleMode.profile = CradleMode.default_profile()
+	CradleMode.worlds().append({"index": 1, "planet": "ochre"})
 	for id: String in Economy.upgrade_order:
 		var data: Dictionary = Economy.upgrade_defs[id]
 		var cap := Economy.upgrade_max(id)
@@ -68,6 +71,7 @@ func test_bulk_prices_match_the_existing_single_level_quotes_for_lumi_and_the_fl
 		if cap > 0 and not data.has("chart_levels"):
 			assert_eq(Economy.max_affordable(id, BigNum.from_float(total - 1.0)), cap - 1, id)
 			assert_eq(Economy.max_affordable(id, BigNum.from_float(total)), cap, id)
+	CradleMode.profile = previous
 
 
 func test_whole_workbench_price_is_both_the_gate_and_the_debit() -> void:
@@ -138,6 +142,8 @@ func test_first_bale_tools_change_trips_or_sale_value_at_the_advertised_cost() -
 
 
 func test_buy_max_respects_budget_and_cap() -> void:
+	var previous := CradleMode.profile
+	CradleMode.profile = CradleMode.default_profile()
 	GameState.currencies["cubes"] = BigNum.from_float(1.0e9)
 	var got: int = Economy.buy_upgrade("auto_compactor", 0)
 	assert_eq(got, 0, "locked until its requirements are met")
@@ -147,10 +153,13 @@ func test_buy_max_respects_budget_and_cap() -> void:
 	var had: bool = "auto_baler" in done
 	if not had:
 		done.append("auto_baler")  # [pace] auto-cubing waits for the Auto-Baler research
+	assert_eq(Economy.buy_upgrade("auto_compactor", 0), 0, "must first land on Ochre")
+	CradleMode.worlds().append({"index": 1, "planet": "ochre"})
 	got = Economy.buy_upgrade("auto_compactor", 0)
 	if not had:
 		done.erase("auto_baler")
 	assert_eq(got, 1, "max level 1")
+	CradleMode.profile = previous
 
 
 func test_cannot_overspend() -> void:
@@ -230,3 +239,33 @@ func test_press_on_the_visible_reservation_includes_the_flying_piece_once() -> v
 	p.compartment.add("plastic", 1.0)
 	p._handle_cubing(0.1)
 	assert_lte(p._cubing, 0.0, "the next load cannot inherit the press")
+
+
+func test_field_automation_opens_on_landing_and_can_be_disabled() -> void:
+	var previous := CradleMode.profile
+	var persist := CradleMode.persist
+	CradleMode.persist = false
+	CradleMode.profile = CradleMode.default_profile()
+	GameState.currencies.cubes = BigNum.from_float(20000)
+	for id: String in ["auto_compactor", "magnet_arm", "auto_collect"]:
+		assert_eq(Economy.lock_reason(id), tr("Land on Ochre"))
+		assert_eq(Economy.buy_upgrade(id, 0), 0)
+	GameState.upgrades = {"auto_compactor": 1, "magnet_arm": 1}
+	assert_eq(Economy.buy_upgrade("auto_collect"), 0)
+	assert_true(Pace.automatic_press())
+	CradleMode.worlds().append({"index": 1, "planet": "ochre"})
+	CradleMode.profile.current = 1
+	assert_eq(Economy.buy_upgrade("auto_collect"), 1)
+	assert_true(Pace.auto_collect())
+	CradleMode.profile.current = 0
+	assert_true(Economy.field_automation_open())
+	var rows := BenchLists.upgrades(null).filter(func(row: Dictionary) -> bool: return row.id == "auto_collect")
+	assert_eq(rows.size(), 1)
+	if not rows.is_empty():
+		assert_true(rows[0].act.call())
+		assert_false(Pace.auto_collect())
+		assert_true(Pace.automatic_press())
+		assert_true(Pace.set_auto_collect(true))
+	assert_almost_eq(GameState.get_currency("cubes").to_float(), 10000.0, 0.001)
+	CradleMode.persist = persist
+	CradleMode.profile = previous

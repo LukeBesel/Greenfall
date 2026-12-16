@@ -4,7 +4,8 @@ extends Node3D
 const NAMES := ["Biscuit", "Domino", "Pebble", "Acorn", "Mochi", "Patches"]
 const COATS := ["Brown tabby", "Tuxedo", "Silver tabby", "Chestnut", "Cream", "Calico"]
 var player: Patch
-var rig: FaunaRig
+const Kitten := preload("res://fauna/locker_kitten.gd")
+var rig: Kitten
 var crown: Node3D
 var trail: Array[Vector3] = []
 var coat := -1
@@ -46,42 +47,27 @@ func refresh() -> void:
 	visible = coat >= 0
 	if not visible:
 		return
-	if rig == null:
-		rig = FaunaRig.make("cat")
-		if not rig:
-			return
-		add_child(rig)
-	rig.set_coat(FaunaRig.CAT_COATS[coat])
-	if crown:
-		crown.free()
-		crown = null
-	if hat != "" and rig._head >= 0:
+	if rig:
+		rig.free()
+	crown = null
+	rig = Kitten.new()
+	add_child(rig)
+	rig.build(coat)
+	if hat != "":
 		crown = Node3D.new()
-		rig.add_child(crown)
+		rig.head.add_child(crown)
 		var model := GlimHats.fit(crown, hat, initial)
-		# Match the ear line, keeping forward/backwards brim rotations.
 		var bounds := model.transform * model.mesh.get_aabb()
 		model.position.y -= bounds.position.y
-	pose(0.0, 0.01)
+		crown.scale = Vector3.ONE * 11.5
+		crown.position = Vector3(0,10.5,-2)
+	pose(0.0,0.01)
+
 
 func pose(speed: float, dt: float) -> void:
-	if not rig:
-		return
 	resting = resting + dt if speed < 0.06 else 0.0
-	if speed > 0.06:
-		var gait := "Trot" if speed > 0.8 else "Walk"
-		rig.play(gait, clampf(speed / maxf(0.1, FaunaRig.gait_speed("cat", gait)), 0.55, 2.2), 0.18)
-	else:
-		rig.play("Sit" if resting > 1.8 else "Idle")
-	rig.advance(dt)
-	if crown:
-		var bone := rig._head
-		var skeleton := FaunaRig._rel(rig.skel, rig)
-		var rest := skeleton * rig.skel.get_bone_global_rest(bone)
-		var live := skeleton * rig.skel.get_bone_global_pose(bone)
-		var head_pose := live * rest.affine_inverse()
-		# Follow the ears without stretching round hats with the cheeks.
-		crown.transform = Transform3D(head_pose.basis.orthonormalized().scaled(Vector3.ONE * 0.073), head_pose * (rest.origin + Vector3(0, 0.041, -0.023)))
+	rig.pose(speed, dt, resting > 1.8)
+
 
 func _process(dt: float) -> void:
 	if coat != chosen() or (coat >= 0 and saved_hat != str(GameState.flags.get("cat_hat_" + str(coat), ""))):

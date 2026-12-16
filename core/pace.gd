@@ -42,6 +42,20 @@ static func baler_unlocked() -> bool:
 const HAND_PRESS := "hand_press"
 
 
+static func auto_collect() -> bool:
+	return GameState.level_of("auto_collect") > 0 and not CradleMode.profile.get("manual_collect", false)
+
+
+static func set_auto_collect(enabled: bool) -> bool:
+	if GameState.level_of("auto_collect") < 1 or auto_collect() == enabled:
+		return false
+	CradleMode.profile["manual_collect"] = not enabled
+	if CradleMode.persist and not CradleMode.save_profile():
+		CradleMode.profile["manual_collect"] = enabled
+		return false
+	return true
+
+
 static func automatic_press() -> bool:
 	return Economy.stat("auto_compactor") >= 1.0 and not CradleMode.profile.get(HAND_PRESS, false)
 
@@ -498,6 +512,18 @@ class MagnetArm extends RefCounted:
 					if sphere.hex_at_exact(at) == owner or (dest - at).dot(sphere.grid.centers[owner]) <= 0.0:
 						continue
 			view.call("move_piece",pid,dest)
+
+	static func nearest_loose(field: HexField, origin: Vector3, radius: float, lift: int) -> int:
+		var closest := -1
+		var best := radius * radius
+		for pid: int in field.pieces_within(origin, radius):
+			if not _loose(field, pid, lift):
+				continue
+			var distance := origin.distance_squared_to(field.piece_pos[pid])
+			if distance <= best:
+				closest = pid
+				best = distance
+		return closest
 
 	static func _loose(field: HexField,pid: int,lift: int) -> bool:
 		if pid < 0 or pid >= field.piece_alive.size() or field.piece_alive[pid] == 0:

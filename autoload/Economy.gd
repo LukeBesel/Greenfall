@@ -194,6 +194,8 @@ func _chart_lock(u: Dictionary, level: int) -> String:
 
 ## The workbench counter and Buy Max can include only levels open on this route.
 func available_levels(id: String) -> int:
+	if _automation_locked(id):
+		return GameState.level_of(id)
 	var u: Dictionary = upgrade_defs[id]
 	var cap: int = upgrade_max(id)
 	if not u.has("chart_levels"):
@@ -204,7 +206,19 @@ func available_levels(id: String) -> int:
 	return lv
 
 
+# Unlock on landing, not when the chart or the 15% gate first opens.
+# The visited world stays in the profile when Lumi returns to Verdance.
+func field_automation_open() -> bool:
+	return Homeward.current_planet() != 0 or Homeward.world_of(1) >= 0
+
+
+func _automation_locked(id: String) -> bool:
+	return id in ["magnet_arm", "auto_compactor", "auto_collect"] and not field_automation_open()
+
+
 func is_unlocked(id: String) -> bool:
+	if _automation_locked(id):
+		return false
 	var u: Dictionary = upgrade_defs[id]
 	if u.get("retired", false):
 		return false
@@ -231,6 +245,8 @@ func is_unlocked(id: String) -> bool:
 
 ## [pace] Why an upgrade is locked, for the workbench ("" when unlocked).
 func lock_reason(id: String) -> String:
+	if _automation_locked(id):
+		return tr("Land on Ochre")
 	var u: Dictionary = upgrade_defs[id]
 	if u.has("chart_levels"):
 		var why: String = _chart_lock(u, GameState.level_of(id))

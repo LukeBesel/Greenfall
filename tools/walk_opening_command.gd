@@ -1,7 +1,8 @@
 extends RefCounted
 ## --walk-opening --walk-opening-full --walk-opening-command
 ## An earned Verdance copy at Stack Works with at least two cleaners
-## and no painted zone. Run =resume on its result for the reload check.
+## and no painted zone. Use =hold to save a pending assignment, then =resume
+## on that copy. The default run finishes the block and clears the paint.
 ## Only input events edit the order. The regular crew buys nothing here.
 
 const Towns := preload("res://tools/walk_opening_garden.gd")
@@ -76,13 +77,18 @@ static func _command(fleet: SphereFleet) -> void:
 			return
 		var worker: Dictionary = called[0]
 		var start := Towns._now()
+		print("[command] %s called, mode=%s job=%d target=%d, owner=%s" % [worker.name,worker.mode,worker.job,cell,str(crew._claimed.get(cell,""))])
 		await WalkOpening._wait(func() -> bool: return int(worker.job) == cell, 6.0)
+		print("[command] %s now mode=%s job=%d target=%d, owner=%s reason=%s" % [worker.name,worker.mode,worker.job,cell,str(crew._claimed.get(cell,"")),worker.idle])
 		WalkOpening._check(int(worker.job) == cell, "%s accepted the marked block" % worker.name)
-		await WalkOpening._wait(func() -> bool: return int(worker.job) == cell and worker.mode == "work", 95.0)
-		WalkOpening._check(int(worker.job) == cell and worker.mode == "work",
-			"%s reached the marked block in %.1f s" % [worker.name, Towns._now() - start])
-		await WalkOpening._wait(func() -> bool: return not crew.cells.is_dirty(cell), 95.0)
-		WalkOpening._check(not crew.cells.is_dirty(cell), "crew cleaned it in %.1f s" % (Towns._now() - start))
+		if DevHooks.get_s("walk-opening-command", "") != "hold":
+			await WalkOpening._wait(func() -> bool: return int(worker.job) == cell and worker.mode == "work", 95.0)
+			WalkOpening._check(int(worker.job) == cell and worker.mode == "work",
+				"%s reached the marked block in %.1f s" % [worker.name, Towns._now() - start])
+			await WalkOpening._wait(func() -> bool: return not crew.cells.is_dirty(cell), 95.0)
+			WalkOpening._check(not crew.cells.is_dirty(cell), "crew cleaned it in %.1f s" % (Towns._now() - start))
+			await WalkOpening._wait(func() -> bool: return crew.zone_for("clean", hub).is_empty(), 2.0)
+			WalkOpening._check(crew.zone_for("clean", hub).is_empty(), "the finished work area cleared from Juno")
 	await WalkOpening._tap_ui("ui_cancel")
 	await WalkOpening._secs(0.6)
 	WalkOpening._check(not cmd.is_active() and WalkOpening._input_on(), "B returns control to Lumi")
@@ -93,11 +99,13 @@ static func _visible_target(cmd: SphereCommand, hub: int) -> int:
 	var cam := cmd.cam.camera
 	var crew := cmd.crew
 	for c: int in cmd.grid.cells_around(hub, 11):
-		if not crew.cells.is_dirty(c) or crew._claimed.has(c):
+		if not cmd.can_highlight(c) or crew._claimed.has(c):
 			continue
 		var point := cmd.surface.ground(cmd.grid.centers[c])
 		var screen := cam.unproject_position(point)
 		if not rect.has_point(screen) or screen.x < rect.size.x * 0.3 or cam.is_position_behind(point):
+			continue
+		if cmd._over_controls(screen) or (cmd.overlay and not cmd.overlay.worker_at(screen).is_empty()):
 			continue
 		if SphereCommand.pick_cell(cam, screen, cmd.surface, cmd.grid) != c:
 			continue

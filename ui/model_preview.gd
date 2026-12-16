@@ -76,6 +76,7 @@ func _process(delta: float) -> void:
 ## Smaller turntable for a seated animal. Keep the paws grounded and
 ## leave the existing flying model previews untouched.
 func pet_stage() -> void:
+	_key.light_energy = 0.58
 	_ring.scale = Vector3.ONE * 0.55
 	_key.shadow_enabled = true
 	_key.directional_shadow_max_distance = 5

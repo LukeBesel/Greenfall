@@ -77,7 +77,7 @@ static func _upgrade_item(id: String, cat: String, pilot: Patch = null) -> Dicti
 		if Hotbar.chest_units(load_now, now) == Hotbar.chest_units(load_now, nxt):
 			it.table[1][1] = Hotbar.chest_text(load_now, now)
 			it.table[2][1] = Hotbar.chest_text(load_now, nxt)
-	if str(d.get("stat", "")) == "auto_compactor":
+	if id in ["auto_compactor", "auto_collect"]:
 		it["table"][1][1] = _tr("On") if lv > 0 else _tr("Off")
 		it["table"][2][1] = _tr("On")
 	if d.has("chart_levels"):
@@ -88,6 +88,15 @@ static func _upgrade_item(id: String, cat: String, pilot: Patch = null) -> Dicti
 		it["table"] = it["table"].slice(0, 2)
 		it["action"] = ""
 		it["price"] = {}
+		if id == "auto_collect":
+			var collecting := Pace.auto_collect()
+			it["table"][1][1] = _tr("On") if collecting else _tr("Off")
+			it["state"] = "ready"
+			it["tag"] = it["table"][1][1]
+			it["action"] = _tr("Collect by hand") if collecting else _tr("Turn Auto Collect on")
+			it["setting"] = true
+			it["purchase_sound"] = false
+			it["act"] = Pace.set_auto_collect.bind(not collecting)
 		if id == "auto_compactor":
 			var automatic := Pace.automatic_press()
 			it["table"][1][1] = _tr("On") if automatic else _tr("Off")

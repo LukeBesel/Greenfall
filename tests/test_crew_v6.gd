@@ -1222,6 +1222,12 @@ func test_shore_help_requires_spare_and_resume_on_arrival_or_timeout() -> void:
 	crew._check_rescue()
 	assert_true(is_same(crew.rescue, u))
 	crew.order(u, c)
+	var cmd: SphereCommand = autofree(SphereCommand.new())
+	cmd.crew = crew
+	cmd.surface = w.surface
+	cmd.grid = _g
+	assert_eq(cmd.count_now()[1], 1)
+	assert_true(CommandOverlay.card_lines(cmd).any(func(row: Dictionary) -> bool: return row.text == tr("1 stuck · Walk to Help")))
 	assert_eq(CrewTalk.state(crew, u), CrewTalk.HELP)
 	assert_eq(u.job, -1)
 	crew.tick(1)
@@ -1231,6 +1237,7 @@ func test_shore_help_requires_spare_and_resume_on_arrival_or_timeout() -> void:
 	crew._check_rescue()
 	crew._check_rescue()
 	assert_true(crew.rescue.is_empty())
+	assert_eq(cmd.count_now()[1], 2)
 	assert_eq(float(GameState.stats.get("robots_rescued", 0)), float(saved.get("robots_rescued", 0)) + 1)
 	w.lumi.global_position = w.surface.ground(_g.centers[100])
 	u.mode = "work"
@@ -1243,5 +1250,6 @@ func test_shore_help_requires_spare_and_resume_on_arrival_or_timeout() -> void:
 	crew._t += 241
 	crew._check_rescue()
 	assert_true(crew.rescue.is_empty())
+	assert_eq(cmd.count_now()[1], 2)
 	assert_eq(float(GameState.stats.get("robots_rescued", 0)), float(saved.get("robots_rescued", 0)) + 1)
 	GameState.stats = saved

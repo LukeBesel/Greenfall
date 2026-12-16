@@ -51,6 +51,8 @@ class Slot:
 	var t: float = 0.0
 	var dur: float = 0.4
 	var big: bool = false
+	var magnetic := false
+	var wake := PackedVector3Array()
 	var seq: int = 0
 	var start := Vector3.ZERO
 	var start_basis := Basis.IDENTITY
@@ -109,6 +111,8 @@ func launch(mesh: Mesh, xf: Transform3D, dur: float, big: bool, tint: Color) -> 
 	s.t = 0.0
 	s.dur = dur
 	s.big = big
+	s.wake.clear()
+	s.magnetic = GameState.level_of("magnet_arm") > 0 and not Settings.reduced_motion
 	s.seq = _seq
 	s.start = xf.origin
 	s.start_basis = xf.basis
@@ -262,6 +266,12 @@ func _animate(s: Slot, _delta: float) -> void:
 	var arc_h: float = 0.12 + minf(s.radius, 0.4) * 0.5
 	var mid: Vector3 = from.lerp(chest, 0.45) + up_dir * (maxf(0.0, (chest - from).dot(up_dir)) * 0.5 + arc_h)
 	s.pos = from.lerp(mid, e).lerp(mid.lerp(chest, e), e)
+	if s.magnetic:
+		# Rise vertically, hover, then bank in alternating lanes into the moving hopper.
+		var lift := smoothstep(0.0, 0.32, u) * (1.0 - smoothstep(0.38, 0.97, u))
+		var bank := sin(PI * hu) * minf(0.42, flat.length() * 0.18)
+		s.pos += up_dir * lift * (0.44 if s.big else 0.62)
+		s.pos += up_dir.cross(toward) * bank * (1 if s.seq % 2 else -1)
 	if not s.flyer:
 		s.popped = u >= 0.97
 		return
@@ -307,6 +317,27 @@ func _draw_slot(s: Slot, primary: bool) -> void:
 	# The work light: one soft beam from the open claw to the piece while it comes loose and starts
 	# up; gone before the piece reaches the chest.
 	var las: float = smoothstep(0.0, 0.08, u) * (1.0 - smoothstep(0.45, 0.7, u))
+	if s.magnetic and not Settings.reduced_motion and u < 0.97:
+		# Bound the trail in seconds as well as vertices at low and high FPS.
+		if s.wake.is_empty() or s.wake[0].distance_squared_to(s.pos) > 0.001:
+			s.wake.insert(0, s.pos)
+		var count := clampi(roundi(0.105 / maxf(0.001, get_process_delta_time())), 2, 9)
+		if s.wake.size() > count:
+			s.wake.resize(count)
+		for i in range(1, s.wake.size()):
+			var fade := 1.0 - float(i)/count
+			_ribbon(s.wake[i-1], s.wake[i], 0.068*fade, Color(glow, fade*0.66), -1.0)
+	if primary and s.magnetic and not Settings.reduced_motion and las > 0.01:
+		var phase := u * TAU
+		var radial := up_dir.cross(Vector3.FORWARD if absf(up_dir.z) < 0.9 else Vector3.RIGHT).normalized()
+		var radius := minf(0.56, s.radius + 0.14) * (1.0 - 0.55*u)
+		for strand in 2:
+			var anchor := s.pos + radial.rotated(up_dir, phase + PI * strand) * radius
+			_sprite(anchor, 0.045, Color(glow, las))
+			for segment in (3 if _low else 6):
+				var next := s.pos + radial.rotated(up_dir, phase + PI * strand - (segment+1)*0.28) * radius - up_dir*0.018*(segment+1)
+				_ribbon(anchor, next, 0.026, Color(glow, las * (0.85 - segment*0.12)), -1.0)
+				anchor = next
 	if las > 0.01 and model:
 		var claw: Vector3 = model.claw_point()
 		# Only the piece Lumi is reaching for gets a travelling glint.

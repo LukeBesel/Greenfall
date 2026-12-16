@@ -934,6 +934,12 @@ func _handle_scoop(delta: float) -> void:
 	if has_room:
 		_full_feedback_sent = false
 	var holding: bool = input.scoop_held()
+	var passive: bool = not holding and has_room and Pace.auto_collect() and input.get("enabled") != false
+	if passive:
+		# Keep a manual Perfect window intact when Auto Bale is switched off.
+		if not Pace.automatic_press() and compartment.entered_band(0.0,cap,Economy.cube_rules.get("perfect_band", [0.9,1.0])):
+			return
+		holding = true
 	if not holding or not has_room:
 		_scoop_timer = 0.0
 		_break_trail()
@@ -951,10 +957,13 @@ func _handle_scoop(delta: float) -> void:
 				rumble(0.35, 0.0, 0.12)
 				EventBus.compartment_changed.emit(compartment.fill, cap)
 		return
-	model.set_scooping(true)
-	_trail_step(delta)
+	if not passive:
+		model.set_scooping(true)
+		_trail_step(delta)
+	else:
+		_break_trail()
 	_sweep_timer -= delta
-	if _sweep_timer <= 0.0 and world.get("litter") != null:
+	if not passive and _sweep_timer <= 0.0 and world.get("litter") != null:
 		_sweep_timer = 0.08
 		var swept: int = world.litter.sweep(scoop_origin() + forward() * 0.9, stat("scoop_width") * 0.55)
 		if swept > 0:
@@ -987,8 +996,12 @@ func _handle_scoop(delta: float) -> void:
 	for k: int in locks:
 		if k > 0 and (not compartment.can_accept(cap) or (manual and compartment.entered_band(before,cap,band))):
 			break
-		var pid: int = Pace.find_scoop_target(world.field, scoop_origin(), forward(), stat("scoop_reach"), stat("scoop_width"), Pace.lift_class())  # [pace] Lift Strength
+		var pid := Pace.MagnetArm.nearest_loose(world.field, scoop_origin(), stat("scoop_reach"), lift) if passive else Pace.find_scoop_target(
+			world.field, scoop_origin(), forward(), stat("scoop_reach"), stat("scoop_width"), lift)
 		if pid < 0:
+			if passive:
+				_scoop_timer = 0.12
+				break
 			if _take_local_salvage():
 				took += 1
 				continue
@@ -1001,9 +1014,11 @@ func _handle_scoop(delta: float) -> void:
 		for e: int in extra:
 			if not compartment.can_accept(cap) or (manual and compartment.entered_band(before,cap,band)):
 				break
-			if world.field.piece_alive[e] == 1 and Pace.can_lift(world.field,e,lift):
+			if world.field.piece_alive[e] == 1 and Pace.can_lift(world.field,e,lift) and (not passive or Pace.MagnetArm._loose(world.field,e,lift)):
 				_take_piece(e)
 	if took > 0:
+		if passive:
+			model.set_scooping(true)
 		_show_chest(cap)
 		var period := 1.0 / maxf(stat("scoop_rate"), 0.5)
 		# Long hitches never bank extra scoops.

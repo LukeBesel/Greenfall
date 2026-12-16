@@ -85,3 +85,27 @@ func test_a_full_sweep_highlights_only_the_piece_in_the_claw() -> void:
 	fx.traces.clear()
 	fx._process(0.18)
 	assert_true(fx.traces.is_empty(), "the light goes out before the can lands")
+
+
+func test_magnetic_lift_meets_the_hopper_and_respects_reduced_motion() -> void:
+	var saved := GameState.upgrades
+	GameState.upgrades = {"magnet_arm": 1}
+	var fx := PickupFx.new()
+	fx.model = _model
+	add_child_autofree(fx)
+	fx.set_process(false)
+	for reduced in [false, true]:
+		Settings.reduced_motion = reduced
+		fx.launch(BoxMesh.new(), Transform3D(Basis.IDENTITY, Vector3(0,0,-2)), 0.4, false, Color.WHITE)
+		var slot: PickupFx.Slot = fx._slots[0]
+		assert_eq(slot.magnetic, not reduced)
+		slot.t = 0.13
+		fx._animate(slot, DT)
+		if not reduced:
+			assert_gt(slot.pos.y, 0.5)
+			assert_gt(absf(slot.pos.x), 0.05)
+		slot.t = slot.dur
+		fx._animate(slot, DT)
+		assert_lt(slot.pos.distance_to(_model.chest_world()), 0.001)
+		fx._finish(slot)
+	GameState.upgrades = saved

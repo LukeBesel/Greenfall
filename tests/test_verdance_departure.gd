@@ -341,6 +341,7 @@ func _outpost(site: int) -> bool:
 
 
 func test_workshop_prices_the_first_arm_once_and_preserves_an_older_purchase() -> void:
+	CradleMode.worlds().append({"index": 1, "planet": "ochre"})
 	# The earned west-bank save had 1,890 spendable cubes at 15 blocks.
 	var id := "magnet_arm"
 	GameState.currencies["cubes"] = BigNum.from_float(1890)

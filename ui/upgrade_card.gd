@@ -225,7 +225,7 @@ func refresh(after_click := false) -> void:
 	elif maxed:
 		_change.text = tr("%s%s  (max)") % [_fmt(before), unit]
 		_change.add_theme_color_override("font_color", UITheme.GOLD)
-	elif str(def["stat"]) in ["auto_compactor", "baler_unlocked", "signal_finder"]:  # [pace] on/off unlocks
+	elif str(def["stat"]) in ["auto_compactor", "auto_collect", "baler_unlocked", "signal_finder"]:  # [pace] on/off unlocks
 		_change.text = tr("Off  →  On")
 		_change.add_theme_color_override("font_color", UITheme.GREEN)
 	else:

@@ -14,5 +14,5 @@
     {"name": "Workbench Mk III: Research Desk", "desc": "Adds a research desk. Study your finds to unlock new machines.", "tabs": ["research"], "cost": {"cubes": 2500, "parts": 60}, "requires": [["hub_level", 2]]},
     {"name": "Workbench Mk IV: Request Board", "desc": "Claim jobs for cubes and Parts. Sort Pure bales with the press.", "tabs": ["contracts"], "cost": {"cubes": 8000, "parts": 150}, "requires": [["hub_level", 3]]}
   ],
-  "upgrade_order": ["compartment_size", "multi_lock", "baler", "scoop_speed", "lift_strength", "scoop_width", "tread_speed", "carry_stack", "compactor_pressure", "laser_reach", "detector_range", "signal_finder", "hover_jets", "magnet_arm", "auto_compactor", "belt_speed", "baler_speed", "recycler_yield"]
+  "upgrade_order": ["compartment_size", "multi_lock", "baler", "scoop_speed", "lift_strength", "scoop_width", "tread_speed", "carry_stack", "compactor_pressure", "laser_reach", "detector_range", "signal_finder", "hover_jets", "magnet_arm", "auto_compactor", "auto_collect", "belt_speed", "baler_speed", "recycler_yield"]
 }

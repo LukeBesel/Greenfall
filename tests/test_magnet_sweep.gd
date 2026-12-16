@@ -193,3 +193,13 @@ func test_change_of_field_replaces_the_pull_list_immediately() -> void:
 	arm.step(field, view, origin, radius, 0.01, 3, Pace.SIZE_LARGE)
 	assert_eq(field.piece_pos[0], old[0])
 	assert_ne(field.piece_pos[1], old[1])
+
+
+func test_auto_collect_finds_the_closest_free_piece_behind_lumi() -> void:
+	_place(0, front * 1.9)
+	_place(1, -front * 0.8)
+	assert_eq(Pace.MagnetArm.nearest_loose(field, origin, reach, Pace.SIZE_SMALL), 1)
+	field.piece_embed[1] = 1
+	assert_eq(Pace.MagnetArm.nearest_loose(field, origin, reach, Pace.SIZE_SMALL), 0)
+	field.locked[CELL] = true
+	assert_eq(Pace.MagnetArm.nearest_loose(field, origin, reach, Pace.SIZE_SMALL), -1)

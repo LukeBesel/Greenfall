@@ -160,7 +160,11 @@ static func card_lines(p_cmd: SphereCommand, available: float = INF) -> Array:
 	# Legend: one row per job the hub has robots for, with what they are doing.
 	var by: Dictionary = {}
 	var islands := false
+	var needs_help := false
 	for u: Dictionary in crew.hub_robots(hub):
+		if is_same(u, crew.rescue):
+			needs_help = true
+			continue
 		var r: String = str(u["role"])
 		if r == "clean" and u["idle"] == "islands" and not CrewTalk.busy(u):
 			islands = true
@@ -179,6 +183,9 @@ static func card_lines(p_cmd: SphereCommand, available: float = INF) -> Array:
 			what += " · %s %d" % [TranslationServer.translate("Bales in transit"), int(by[r][2])]
 		out.append({"text": "%s: %s" % [TranslationServer.translate(str(ROLE_NAME[r])), what], "col": UITheme.CREAM, "size": 16,
 			"job": r, "dot": ROLE_COL[r], "sel": r == p_cmd.role and p_cmd.roles().size() > 1})
+	if needs_help:
+		var help := TranslationServer.translate("1 stuck · Walk to Help") if p_cmd.worker_visible(crew.rescue) else TranslationServer.translate("1 stuck · Outside signal")
+		out.append({"text": help, "col": Color("ff8664"), "size": 16})
 	out.append_array(count_lines(p_cmd))  # [v8bot]
 	if bool(sum["needs_hauler"]):
 		out.append({"text": CrewTalk.pile_line(crew, hub), "col": BotBadge.AMBER, "size": 16})

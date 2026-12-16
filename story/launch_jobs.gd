@@ -86,6 +86,8 @@ static func press_help(cost: Dictionary, stage: String) -> Dictionary:
 	if not BenchTiers.tab_open("research") or GameState.level_of(Pace.UP_BALER) < 1:
 		return {}
 	var automatic := GameState.level_of("auto_compactor") > 0
+	if not automatic and not Economy.field_automation_open():
+		return {}
 	if not automatic:
 		var req: Dictionary = Economy.upgrade_defs["auto_compactor"]["requires"]
 		var target := int(req["compartment_size"])
