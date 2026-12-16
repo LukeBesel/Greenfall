@@ -623,6 +623,9 @@ func test_wet_streets_quay_and_windows_share_the_rivers_sunset_and_night_sky() -
 	var pad := OutpostPad.deck_material()
 	const Parked := preload("res://planet/street_vehicles.gd")
 	var paint := Parked._model(0).surface_get_material(0) as ShaderMaterial
+	var wear := paint.get_shader_parameter("wear_map") as Texture2D
+	assert_not_null(wear, "dirty car panels need the shared corrosion mask")
+	assert_same(wear, AssetLib.tex("rusty_metal_02", "diff"))
 	for k: int in [1, 2, Parked.SALOON_WRECK]:
 		assert_same(Parked._model(k).surface_get_material(0), paint)
 	var city := BuildingDetail.material()

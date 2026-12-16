@@ -150,6 +150,7 @@ static func _model(kind: int) -> ArrayMesh:
 	if _mat == null:
 		_mat = ShaderMaterial.new()
 		_mat.shader = preload("res://art/shaders/parked_vehicles.gdshader")
+		_mat.set_shader_parameter("wear_map", AssetLib.tex("rusty_metal_02", "diff"))
 	mesh.surface_set_material(0, _mat)
 	_models[kind] = mesh
 	return mesh
@@ -308,6 +309,10 @@ static func _body(b: KitMesh.Builder, k: int) -> void:
 			_trim(b, RUBBER, Vector3(0.04, 0.06, 0.21), Vector3(x, 1.02, pillar-0.21))
 		else:
 			_strip(b, STEEL, Vector3(x*0.72,h,front), Vector3(x*0.78,h,l-0.15), 0.016)
+		# A recessed belt moulding below the glass and a narrow door
+		# shut line ahead of the handles break up the flat side pressings.
+		_trim(b, RUBBER, Vector3(0.014, 0.028, front-back), Vector3(x, h-0.14, (front+back)*0.5))
+		_trim(b, RUBBER, Vector3(0.011, h-0.76, 0.016), Vector3(x, 0.62, front-0.31))
 		var foot := Vector3(sign_x*belt*0.42, h, front)
 		_strip(b, RUBBER, foot, foot + Vector3(0.47, (top-h)*0.12, (nose-front)*0.12), 0.024)
 		for z: float in [-l, l]:
@@ -317,7 +322,9 @@ static func _body(b: KitMesh.Builder, k: int) -> void:
 			_trim(b, "paint:#ef9029", Vector3(0.08, 0.12, 0.085), lamp + Vector3(sign_x*0.126,0.022,0))
 	for z: float in [-l, l]:
 		b.box_on(RUBBER, Vector3(2*w-0.035, 0.14, 0.135), Vector3(0, 0.38, z), Vector3.ZERO, 0.044)
+		_trim(b, RUBBER, Vector3(0.46, 0.143, 0.152), Vector3(0, 0.404, z))
 		_trim(b, "paint:#d5c697", Vector3(0.42, 0.112, 0.16), Vector3(0, 0.42, z))
+	_trim(b, RUBBER, Vector3(w * 1.73, 0.016, 0.012), Vector3(0, h-0.14, l))
 	_trim(b, RUBBER, Vector3(0.76, 0.195, 0.038), Vector3(0, h-0.276, l))
 	for j in 3:
 		_trim(b, STEEL, Vector3(0.68, 0.02, 0.03), Vector3(0, h-0.241+j*0.053, l+0.018))
