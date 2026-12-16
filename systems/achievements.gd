@@ -182,6 +182,31 @@ func _on_hex_restored(_h: int) -> void:
 	GameState.inc_stat("hexes_restored")
 
 
+## The coil briefing, launch and emergency descent can all start within
+## 30 seconds. Record the find immediately, but leave the radio to WREN.
+func _codex_lesson(found: Array[String]) -> String:
+	var delayed: bool = GameState.flags.get("codex_lesson_pending", false)
+	var lesson := Codex.introduce(found) if not found.is_empty() else ""
+	if lesson != "":
+		GameState.flags["codex_lesson_pending"] = true
+		found.clear()
+	elif not delayed:
+		return ""
+	var key := str(GameState.flags.get("codex_lesson", ""))
+	if key != "":
+		var ob := world.get("objectives") as Objectives if world else null
+		if ob and (ob.guide_off() or ob.current().get("id") in ["shuttle", "hub_fly_3"]):
+			return ""
+		# The landing report has two lines with a pause in between.
+		if GameState.flags.has("wren_gantry"):
+			return ""
+		var bar := Subtitles.current
+		if delayed and is_instance_valid(bar) and not bar.story_toast_ready():
+			return ""
+	GameState.flags.erase("codex_lesson_pending")
+	return Codex.lesson_text(Codex.entry(key)) if delayed and key != "" else lesson
+
+
 func _process(delta: float) -> void:
 	_t += delta
 	if _t < 1.0:
@@ -193,11 +218,10 @@ func _process(delta: float) -> void:
 		got.append("home_landed")
 		_landing_notice = false
 	Designs.check_unlocks(_first)  # [skins] Lumi's unlockable designs (quiet on the first check after loading)
-	if not _first and not found.is_empty():
-		var lesson := Codex.introduce(found)
+	if not _first and (not found.is_empty() or GameState.flags.get("codex_lesson_pending", false)):
+		var lesson := _codex_lesson(found)
 		if lesson != "":
 			EventBus.toast.emit(lesson, "story")
-			found.clear()
 	if _first:
 		_first = false
 		if got.size() > 3:

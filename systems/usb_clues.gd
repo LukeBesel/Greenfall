@@ -109,7 +109,12 @@ func _process(delta: float) -> void:
 		var p := orbit.w.get("patch") as Node3D
 		if p and p.global_position.distance_to(anchor) < 24.0 and not orbit.w.call("any_modal_open"):
 			hinted = true
-			EventBus.toast.emit(tr("A USB drive! Follow the pink glow for a CD clue."), "hint")
+			var hint := tr("A USB drive! Follow the pink glow for a CD clue.")
+			var ob := orbit.w.get("objectives") as Objectives
+			if ob:
+				hint = ob.discovery_hint(hint)
+			if not hint.is_empty():
+				EventBus.toast.emit(hint, "hint")
 
 
 func _place(hub: int) -> void:

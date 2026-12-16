@@ -138,11 +138,17 @@ static func introduce(found: Array[String]) -> String:
 		if item.is_empty():
 			continue
 		GameState.flags["codex_lesson"] = key
-		var control := Settings.glyph("open_codex")
-		if Settings.last_input_pad:
-			control = TranslationServer.translate("Pause") + " > " + TranslationServer.translate("Codex")
-		return TranslationServer.translate("You found %s! The Codex keeps your discoveries. Open it with %s.") % [TranslationServer.translate(item["name"]), control]
+		return lesson_text(item)
 	return ""
+
+
+static func lesson_text(item: Dictionary) -> String:
+	if item.is_empty():
+		return ""
+	var control := Settings.glyph("open_codex")
+	if Settings.last_input_pad:
+		control = TranslationServer.translate("Pause") + " > " + TranslationServer.translate("Codex")
+	return TranslationServer.translate("You found %s! The Codex keeps your discoveries. Open it with %s.") % [TranslationServer.translate(item["name"]), control]
 
 
 ## Entries found, of the ones listed ([one planet] a hidden one an old save holds is not counted).

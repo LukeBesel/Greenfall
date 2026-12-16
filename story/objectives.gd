@@ -33,6 +33,8 @@ var step: int = 0
 var _river_id: String = ""
 var _west_scale := {}
 var _survey: SiteManager
+var survey_work := Vector2i.ZERO
+var survey_yard := -1  # A local cleanup card only counts land inside this base.
 var survey_target := 0.0  # Juno reads the current card without recalculating routes per frame.
 var _survey_all := false
 var _funding := false
@@ -1452,6 +1454,7 @@ func _far_card(def: Dictionary, task: Dictionary) -> Dictionary:
 	def["desc"] = task["text"]
 	if task.has("clean_yard"):
 		def["_yard_clean"] = Vector2i(task.have, task.need)
+		def["_yard_site"] = task.clean_yard
 	if task.has("outpost"):
 		def["_outpost"] = task["outpost"]
 	if task.has("price"):
@@ -1548,8 +1551,7 @@ func _far_step(def: Dictionary) -> Dictionary:
 			return order
 	if str(st.get("do", "")) == "clean":  # the count is the card's own: one plain line
 		txt = tr_n("Clean %d hex first.", "Clean %d hexes first.", need) % need if need == 1 else tr("Clean the hexes round this base.")
-		if hp.planet == "verdance":
-			return {"text": txt, "have": int(st.get("have", 0)), "need": need, "clean_yard": hp.site}
+		return {"text": txt, "have": int(st.get("have", 0)), "need": need, "clean_yard": hp.site}
 	return {"text": txt, "have": int(st.get("have", 0)), "need": need,
 		"upgrade": st.get("do", "") == "wake" and hp.needs_supply_upgrade(hp.site)}
 
@@ -1951,6 +1953,8 @@ func _keep_survey_hex(def: Dictionary) -> bool:
 ## Prefer the regions that advance the current percentage. The separate
 ## selling hint can still lead to ordinary trash when saving for the drive.
 func _set_survey(def: Dictionary) -> void:
+	survey_yard = int(def.get("_yard_site", -1))
+	survey_work = def.get("_yard_clean", Vector2i.ZERO)
 	var sites := OrbitSites.of(world) if def.get("type") == "planet_pct" else null
 	var sm := sites.sm if sites else null
 	var funding: bool = def.get("_launch_work", {}).get("cue", "") in ["full_bales", "parts", "fund_drive"] \
@@ -3811,6 +3815,25 @@ func _pad_range(place: String, at: Vector3, radius: float) -> String:
 
 ## Compare just the home crew's own sales and completed blocks. Continue
 ## starts a fresh sample so work done before leaving never earns a report.
+var _exploration_hint_for := ""
+
+
+## On the long walk, five nearby finds used to ask Lumi to turn away from
+## the same destination. Teach both lights once. Interaction and rewards
+## still work at every stop, even if the player passes the first one.
+func discovery_hint(usual: String) -> String:
+	var def := current()
+	if not walking(def):
+		return usual
+	var destination := walk_name(def)
+	if destination.is_empty():
+		return usual
+	if _exploration_hint_for == destination:
+		return ""
+	_exploration_hint_for = destination
+	return tr("Gold leads to %s. Mint gear and pink CD clues are optional.") % destination
+
+
 var _walk_start := Vector2(-1.0, -1.0)
 
 

@@ -1027,6 +1027,9 @@ func test_carrying_a_bale_back_to_garden_row_keeps_the_road_until_arrival() -> v
 func test_local_clear_keeps_the_action_during_radio_and_only_counts_work_in_this_region() -> void:
 	var yard := _garden_row()
 	var o := _yard_card(yard, "hub_wake_2")
+	o._set_survey(o.current())
+	assert_eq(o.survey_yard, 9, "first cleanup highlights Garden Row")
+	assert_eq(o.survey_work, Vector2i(0, 1))
 	var field := HexField.new()
 	o.world.field = field
 	field.clean_threshold = 0.9
@@ -1066,9 +1069,13 @@ func test_local_clear_keeps_the_action_during_radio_and_only_counts_work_in_this
 	field.hex_clean[0] = 1
 	yard.sm.cells.set_junk(0, 0.0)
 	assert_false(o.current().has("_yard_clean"))
+	o._set_survey(o.current())
+	assert_eq(o.survey_yard, -1, "remove the local outline when the bench becomes the job")
 	FarYard.mark_built(9, "bench")
 	FarYard.mark_built(9, "bot_bay")
 	yard.robots = 1
+	o._set_survey(o.current())
+	assert_eq(o.survey_work, Vector2i(1, 4))
 	o.target_hex = 1
 	var pr := o.progress(false, o.current())
 	assert_eq(pr[1], "1 / 4")
@@ -1682,6 +1689,11 @@ func test_the_globe_names_the_earned_walk_and_then_the_first_flight() -> void:
 	assert_eq(map._glyphs.get_child(9).get_child_count(), 0)
 	ob.step = 1
 	assert_eq(ob.current().text, "Walk to Garden Row")
+	var clue := ob.discovery_hint("USB")
+	assert_string_contains(clue, "Garden Row")
+	assert_string_contains(clue, "optional")
+	for find: Dictionary in preload("res://systems/field_relics.gd").catalog():
+		assert_eq(ob.discovery_hint(find.name), "", "passing a light should not give another order")
 	map._refresh_progress()
 	var walk := map.read_progress()
 	assert_string_contains(walk.planet, "Garden Row")
@@ -1706,6 +1718,7 @@ func test_the_globe_names_the_earned_walk_and_then_the_first_flight() -> void:
 	assert_eq(layers.map_survey().destination, "Garden Row", "a visit home during the Windpump repair")
 	yard.site = 9
 	assert_eq(layers.map_survey().destination, "", "work here, no more walking")
+	assert_eq(ob.discovery_hint("USB"), "USB", "local finds have their own prompts again")
 	HubPlan.state(9).woken = true
 	ob.step = 3
 	map._refresh_progress()

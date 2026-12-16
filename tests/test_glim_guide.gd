@@ -999,6 +999,36 @@ func test_juno_recognizes_the_crew_and_the_coil_then_rides_inside_only_on_first_
 	assert_eq(again.id, first.id, "changing the route must not replay a spoken cue")
 
 
+func test_paid_robot_cards_never_repeat_the_purchase_instruction() -> void:
+	world.fleet = autofree(LocalFleet.new())
+	card.chain = [{"id": "robot", "type": "robot", "key": "any", "target": 1}]
+	var orders := {BotBay.HOME: {"type": "scoopie", "left": 54.0}}
+	GameState.flags["bay_orders_" + PlanetSteps.planet()] = orders
+	assert_true(card.current().has("_assembly"))
+	assert_eq(director.guide.next_cue(card), {})
+	orders[BotBay.HOME].left = 0.0
+	assert_eq(card.current().text, "Release Scoopie")
+	assert_eq(director.guide.next_cue(card), {})
+
+	world.orbit = autofree(SliceOrbit.new())
+	world.orbit.w = world
+	var sites: OrbitSites = autofree(OrbitSites.new())
+	world.orbit.sites = sites
+	sites.so = world.orbit
+	var town: GuideTown = autofree(GuideTown.new())
+	sites.purpose = town
+	town.task = {"do": "robot", "need": 1}
+	for number: int in [2, 3]:
+		town.site = card.plan_site(number)
+		card.chain = [{"id": "hub_wake_%d" % number, "type": "stat", "key": "hubs_woken", "target": number - 1}]
+		orders[str(town.site)] = {"type": "scoopie", "left": 54.0}
+		assert_true(card.current().has("_assembly"))
+		assert_eq(director.guide.next_cue(card), {})
+		orders[str(town.site)].left = 0.0
+		assert_eq(card.current().text, "Release Scoopie")
+		assert_eq(director.guide.next_cue(card), {})
+
+
 func test_juno_distinguishes_the_windpump_a_diversion_and_an_ordinary_visit() -> void:
 	world.orbit = autofree(SliceOrbit.new())
 	world.orbit.w = world

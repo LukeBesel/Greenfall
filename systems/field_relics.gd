@@ -127,7 +127,12 @@ func _process(delta: float) -> void:
 			node.get_node("Lens").rotation.y = clock * 0.65
 		if distance < 52 and not e.hinted and not orbit.w.call("any_modal_open"):
 			e.hinted = true
-			EventBus.toast.emit(tr("Follow the mint light to recover the %s.") % str(e.info.name), "story")
+			var hint := tr("Follow the mint light to recover the %s.") % str(e.info.name)
+			var ob := orbit.w.get("objectives") as Objectives
+			if ob:
+				hint = ob.discovery_hint(hint)
+			if not hint.is_empty():
+				EventBus.toast.emit(hint, "hint")
 
 
 static func model(id: String) -> Node3D:

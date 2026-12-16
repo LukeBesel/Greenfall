@@ -68,6 +68,11 @@ func test_percentage_goal_only_marks_dirty_blocks_that_advance_the_card() -> voi
 	assert_eq(CommandOverlay.regional_state(sm, 3, true), CommandOverlay.Survey.HIDDEN)
 	assert_eq(CommandOverlay.regional_state(sm, 4, true), CommandOverlay.Survey.CLEAN)
 	assert_eq(CommandOverlay.regional_state(sm, 5, true), CommandOverlay.Survey.DIRTY)
+	# The next yard can be asleep and still own the active repair job.
+	assert_eq(CommandOverlay.regional_state(sm, 1, false, 1), CommandOverlay.Survey.GOAL)
+	assert_eq(CommandOverlay.regional_state(sm, 0, true, 1), CommandOverlay.Survey.DIRTY)
+	assert_eq(CommandOverlay.regional_state(sm, 5, true, 1), CommandOverlay.Survey.DIRTY)
+	assert_eq(CommandOverlay.regional_state(sm, 4, true, 1), CommandOverlay.Survey.CLEAN)
 	sm.cells.set_junk(0, 0.05)
 	assert_eq(CommandOverlay.regional_state(sm, 0, true), CommandOverlay.Survey.CLEAN)
 

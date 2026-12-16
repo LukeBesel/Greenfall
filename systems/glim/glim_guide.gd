@@ -104,6 +104,10 @@ func next_cue(ob: Objectives) -> Dictionary:
 	if GameState.flags.get("glim_hello", false) and not said.has("hello"):
 		return {"id": "hello", "text": tr("Lumi! Follow my light. For music, open %s.") % Tunes.receiver_control()}
 	var d := ob.current()
+	# The job still wants a robot until release. The paid order card owns
+	# the countdown and return prompt, so don't ask for a second purchase.
+	if d.has("_bay_order"):
+		return {}
 	if d.is_empty() or (not d.has("_ending") and ob.value_of(d) >= ob.target_of(d)):
 		return {}
 	# The landing director waits for the approach and disembarkation. Let

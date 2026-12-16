@@ -417,14 +417,19 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.02, 0.03, 0.05, 0.24))
 	_draw_coverage(cam, surf)
 	var ob := crew.world.get("objectives") as Objectives if is_instance_valid(crew.world) else null
+	var orbit := crew.world.get("orbit") as SliceOrbit if is_instance_valid(crew.world) else null
 	var bank := ""
+	var yard := -1
 	var survey: SiteManager
 	if ob and not ob.guide_off():
 		if crew.crossing and ob._river_id in ["wend_east", "wend_west", "wend_approach"]:
 			bank = ob._river_id
+		elif ob.survey_yard >= 0 and orbit and orbit.globe and orbit.globe.site_manager:
+			yard = ob.survey_yard
+			survey = orbit.globe.site_manager
 		elif ob.survey_target > 0.0:
 			survey = ob._survey
-	_draw_survey(cam, surf, crew, bank, survey)
+	_draw_survey(cam, surf, crew, bank, survey, yard)
 	if _opening > 0.0:
 		var radius := size.length() * 0.55 * (1.0 - _opening * _opening)
 		for i: int in 3:
@@ -538,10 +543,12 @@ func _draw() -> void:
 	# Keep a strip below the card for hover text on narrow displays.
 	var origin := Vector2(22, maxf(112.0, wallet.end.y + 8.0))
 	var progress: Array = []
-	if survey:
+	if yard >= 0:
+		var count := ob.survey_work
+		progress.append({"text": tr("Goal area") + "  ·  %d / %d" % [count.x, count.y], "col": Color("#ffcb61"), "size": 16, "mark": Survey.GOAL})
+	elif survey:
 		var goal_text := tr("Base areas") + "  ·  " + str(Objectives.survey_progress(survey.live_counts(), ob.survey_target, false)[1])
 		progress.append({"text": goal_text, "col": Color("#ffcb61"), "size": 16, "mark": Survey.GOAL})
-	var orbit := crew.world.get("orbit") as SliceOrbit if is_instance_valid(crew.world) else null
 	if orbit and orbit.globe and orbit.globe.site_manager:
 		var sm := orbit.globe.site_manager
 		if sm.cells and sm.cells.world_counts.y > 0:
@@ -831,11 +838,13 @@ static func survey_state(cells: SphereCells, c: int, goal: bool) -> Survey:
 	return Survey.GOAL if goal else Survey.DIRTY
 
 
-static func regional_state(sm: SiteManager, cell: int, all_regions: bool) -> Survey:
+static func regional_state(sm: SiteManager, cell: int, all_regions: bool, yard: int = -1) -> Survey:
+	if yard >= 0:
+		return survey_state(sm.cells, cell, sm._region_of.get(cell, -1) == yard)
 	return survey_state(sm.cells, cell, sm.counts_for_pct(cell, all_regions))
 
 
-func _draw_survey(cam: Camera3D, surf: SphereSurface, crew: SphereCrew, bank: String, survey: SiteManager) -> void:
+func _draw_survey(cam: Camera3D, surf: SphereSurface, crew: SphereCrew, bank: String, survey: SiteManager, yard: int) -> void:
 	if not cmd.grid or not crew.cells:
 		return
 	var town := crew.crossing.town if crew.crossing else null
@@ -855,7 +864,7 @@ func _draw_survey(cam: Camera3D, surf: SphereSurface, crew: SphereCrew, bank: St
 		var center := cam.unproject_position(pt)
 		if not view.has_point(center):
 			continue
-		var state := regional_state(survey, c, all_regions) if survey else survey_state(crew.cells, c, active and town.can_outline(c, east))
+		var state := regional_state(survey, c, all_regions, yard) if survey else survey_state(crew.cells, c, active and town.can_outline(c, east))
 		if state == Survey.HIDDEN or state == Survey.CLEAN:
 			continue
 		var poly := _hex(cam, surf, c)

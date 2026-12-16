@@ -203,3 +203,52 @@ func test_codex_opens_the_announced_find_once_even_after_a_save() -> void:
 	Settings.last_input_pad = true
 	assert_string_contains(Codex.introduce(found), "Pause > Codex")
 	Settings.last_input_pad = prior
+
+
+class FlightWorld extends Node:
+	var objectives: FlightCard
+
+
+class FlightCard extends Objectives:
+	var job := "shuttle"
+	var flying := false
+
+	func current() -> Dictionary:
+		return {"id": job}
+
+	func guide_off() -> bool:
+		return flying
+
+
+func test_first_find_waits_for_landing_across_continue() -> void:
+	var tracker := autofree(Achievements.new()) as Achievements
+	var scene := autofree(FlightWorld.new()) as FlightWorld
+	var card := autofree(FlightCard.new()) as FlightCard
+	tracker.world = scene
+	scene.objectives = card
+	GameState.stats["junk_removed"] = {"glass": 2}
+	var discoveries := Codex.scan()
+	assert_eq(tracker._codex_lesson(discoveries), "")
+	assert_true(discoveries.is_empty(), "the ordinary toast must not leak into launch")
+	assert_eq(GameState.flags.get("codex_lesson"), "junk:glass")
+	GameState.flags = JSON.parse_string(JSON.stringify(GameState.flags))
+	card.job = "hub_fly_3"
+	assert_eq(tracker._codex_lesson([]), "")
+	card.job = "hub_wake_3"
+	card.flying = true
+	assert_eq(tracker._codex_lesson([]), "")
+	card.flying = false
+	GameState.flags["wren_gantry"] = 2
+	assert_eq(tracker._codex_lesson([]), "", "leave room for the rest of the landing report")
+	GameState.flags.erase("wren_gantry")
+	assert_string_contains(tracker._codex_lesson([]), tr(str(Codex.entry("junk:glass").name)))
+	assert_eq(tracker._codex_lesson([]), "")
+	assert_false(GameState.flags.has("codex_lesson_pending"))
+
+
+func test_opening_the_book_during_launch_retires_the_deferred_lesson() -> void:
+	var tracker := autofree(Achievements.new()) as Achievements
+	GameState.flags["codex_lesson_pending"] = true
+	GameState.flags["codex_lesson"] = ""
+	assert_eq(tracker._codex_lesson([]), "")
+	assert_false(GameState.flags.has("codex_lesson_pending"))
