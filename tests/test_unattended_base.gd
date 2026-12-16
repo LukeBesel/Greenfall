@@ -15,7 +15,7 @@ class ArrivalWorld:
 class SixBases extends SliceOrbit:
 	var restored: Array[int] = []
 
-	func on_hex_clean(hid: int, _quiet: bool = false, _report: Dictionary = {}) -> void:
+	func on_hex_clean(hid: int, _quiet: bool = false, _report: Dictionary = {}, _by_lumi: bool = false) -> void:
 		restored.append(hid)
 
 class LandingTitle extends HubPurpose:

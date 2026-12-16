@@ -17,7 +17,7 @@ var _active: SphereCrew
 class PlayerPickups extends SliceOrbit:
 	var cleared: Array[int] = []
 
-	func on_hex_clean(hid: int, _quiet: bool = false, _report: Dictionary = {}) -> void:
+	func on_hex_clean(hid: int, _quiet: bool = false, _report: Dictionary = {}, _by_lumi: bool = false) -> void:
 		cleared.append(hid)
 
 

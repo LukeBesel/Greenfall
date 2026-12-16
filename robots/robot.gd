@@ -538,11 +538,14 @@ func _pick(pid: int) -> void:
 		if is_instance_valid(self):
 			hopper.add(type_id_j, vol)
 			GameState.add_junk_removed(type_id_j, vol)
-			world.salvage_materials(type_id_j, vol * 0.5)
+			var press := world.get("composter") as Composter
+			if press:
+				press.on_salvage(type_id_j, vol * 0.5)
 			for ex: Array in extras:  # [world2]
 				hopper.add(str(ex[0]), float(ex[1]))
 				GameState.add_junk_removed(str(ex[0]), float(ex[1]))
-				world.salvage_materials(str(ex[0]), float(ex[1]) * 0.5)
+				if press:
+					press.on_salvage(str(ex[0]), float(ex[1]) * 0.5)
 			Audio.play("clink", randf_range(0.8, 1.1), -14.0, 0.04, "robot"))  # [v6sound] gaps: "robot:<sound>" in data/sound.json
 	if hov:
 		Vfx.burst("sparkle", start, Color(0.4, 1.0, 0.85), 0.4)

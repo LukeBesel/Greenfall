@@ -113,11 +113,10 @@
     },
     {
       "id": "finder",
-      "planet": "verdance",
       "requires_research": "haul_rig",
       "name": "Parts Finder",
       "role": "find",
-      "desc": "Searches trash for Parts and leaves the cleanup to Scoopie. One per planet.",
+      "desc": "Searches trash for Parts and leaves the cleanup to Scoopie. One per planet. Each new base adds 2 Parts per find.",
       "recipe": ["chassis", "locomotion", "core"],
       "cost": 450,
       "parts": 15,

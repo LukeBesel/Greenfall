@@ -626,7 +626,7 @@ func test_campaign_cards_follow_the_local_route_and_inherited_rocket() -> void:
 				assert_eq(ob.value_of(d), 3.0, "the rocket comes with Lumi")
 			if d["type"] == "planet_pct":
 				assert_eq(ob.step_target(d)["to"], "hex", planet)
-				if float(d["target"]) == (0.5 if planet == "anvil" else 0.25):
+				if float(d["target"]) == (0.5 if planet == "anvil" else 0.15):
 					exit_share = true
 		assert_eq(wakes, HubPlan.main_total(planet) - 1, planet)
 		assert_true(exit_share, planet)
@@ -1464,7 +1464,7 @@ func test_verdance_rocket_follows_the_tool_trip_and_exposes_the_drive_purchase()
 	Homeward.make_planet_world(2)
 	Homeward.techs().append("tide_pump")
 	# A legacy profile can retain the tool with a lower local survey.
-	Homeward.state().pct.tidewell = 0.24999
+	Homeward.state().pct.tidewell = 0.14999
 	var survey := Homeward.leave_text(2)
 	assert_eq(StoryArc.verdance_return_hint(), survey)
 	assert_eq(StoryArc.local_tool_goal(2), survey)
@@ -1474,7 +1474,7 @@ func test_verdance_rocket_follows_the_tool_trip_and_exposes_the_drive_purchase()
 	assert_true(trip._tool_trip.is_empty(), "no drive price before the survey is complete")
 	assert_true(Homeward.spot(3))
 	assert_eq(map._rocket_destination(0), 2, "a sighting cannot replace the trip back to Tidewell")
-	Homeward.state().pct.tidewell = 0.25
+	Homeward.state().pct.tidewell = 0.15
 	assert_eq(Objectives._return_trip().text, tr("Build the Mk VI drive"))
 	for id: String in Homeward.next_drive().cost:
 		GameState.currencies[id] = BigNum.from_float(Homeward.next_drive().cost[id])
@@ -1636,8 +1636,8 @@ func test_follow_compact_cards_to_full_recovery_from_each_final_planet() -> void
 			if k > 0:
 				Homeward.make_planet_world(k)
 			CradleMode.profile["current"] = k
-			# Anvil has no departure gate. Its Heat Core is earned at 25%.
-			Homeward.store_current(Homeward.leave_pct(k) if k < 4 else float(Homeward.tech_def("heat_core").at))
+			# This test exercises unrestricted recovery after all four tools are earned.
+			Homeward.store_current(0.15 if k == 0 else 0.25)
 			Homeward.mark_beat(StoryArc.exit_beat(k))
 		assert_true(StoryArc.full())
 		for offset: int in Homeward.planets().size():
@@ -1664,3 +1664,46 @@ func test_follow_compact_cards_to_full_recovery_from_each_final_planet() -> void
 		assert_eq(Objectives.home_route(false, true).id, "home_return")
 		CradleMode.profile["current"] = 0
 		assert_eq(Objectives.home_route(true, true).id, "home_drive_7")
+
+
+func test_follow_return_cards_after_departing_at_fifteen_percent_without_tools() -> void:
+	CradleMode.profile = CradleMode.default_profile()
+	Homeward.state()["drive"] = 6
+	for k: int in 5:
+		if k > 0:
+			assert_true(Homeward.unlocked(k))
+			Homeward.make_planet_world(k)
+		CradleMode.profile["current"] = k
+		Homeward.store_current(0.15 if k < 4 else 0.5)
+		Homeward.mark_beat(StoryArc.exit_beat(k))
+	assert_false(Homeward.has_tech("deep_drill"))
+	assert_false(Homeward.has_tech("tide_pump"))
+	assert_false(Homeward.has_tech("cryo_beacon"))
+	CradleMode.profile["current"] = 0
+	var flights := {}
+	for step in 110:
+		if Homeward.all_restored():
+			break
+		var here := Homeward.current_planet()
+		var card := Objectives.home_route(false, true)
+		if card.get("type") == "planet_pct":
+			var before := Homeward.stored_pct(here)
+			var target := float(card.target)
+			assert_lte(target - before, 0.050001)
+			assert_lte(target, Homeward.cap_for(here))
+			Homeward.store_current(target)
+			assert_gt(Homeward.stored_pct(here), before)
+			continue
+		var destination := -1
+		for k: int in 5:
+			if card.get("text") == tr("Fly to %s") % Homeward.planet_name(k):
+				destination = k
+		if destination < 0 or destination == here:
+			fail_test("Unusable flight instruction on %s: %s" % [Homeward.planet_name(here), card])
+			return
+		assert_true(Homeward.unlocked(destination))
+		flights[destination] = true
+		CradleMode.profile["current"] = destination
+	assert_eq(flights.size(), 5)
+	assert_true(Homeward.all_restored())
+	assert_eq(Objectives.home_route(false, true).id, "home_return")

@@ -2396,7 +2396,9 @@ func _work(u: Dictionary, dt: float) -> void:
 			# Mark before wallet signals. A synchronous save must not repeat this find.
 			searched[c] = true
 			_finish_job(u)
-			GameState.add_currency("parts", BigNum.from_float(2.0))
+			# One specialist serves all six yards. Scale with local bases, never lifetime stats.
+			var yield_parts := 2.0 * (1 + mini(5, Hub.far_restored()))
+			GameState.add_currency("parts", BigNum.from_float(yield_parts))
 		return
 	if role == "plant" or role == "water":
 		var rate: float = maxf(Economy.robot_stat(str(u["type"]), "work_rate", int(u["tier"])), 0.1)

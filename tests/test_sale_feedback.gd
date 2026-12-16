@@ -144,7 +144,7 @@ func test_first_clean_shows_the_same_whole_cube_gain_at_the_hex_and_on_the_card(
 	var report := {"bonus": 0.0}
 	var label := Vfx._texts[Vfx._text_idx]
 	watch_signals(EventBus)
-	orbit.on_hex_clean(1, false, report)
+	orbit.on_hex_clean(1, false, report, true)
 	GameState.orbit = saved_orbit
 	assert_almost_eq(GameState.get_currency("cubes").to_float(), 21.25, 0.001)
 	assert_almost_eq(float(report.bonus), 20.5, 0.001)
@@ -153,6 +153,33 @@ func test_first_clean_shows_the_same_whole_cube_gain_at_the_hex_and_on_the_card(
 	assert_eq(yard.objectives.clear_receipt.to_float(), 21.0)
 	assert_eq(label.text, "+21")
 	assert_eq(Color(label.modulate, 1.0), CurrencyCluster.gain_color())
+
+
+func test_near_and_distant_workers_leave_personal_salvage_to_lumi() -> void:
+	PlanetCfg.current = "verdance"
+	var yard: CleanYard = autofree(CleanYard.new())
+	var grid := SphereGrid.new()
+	grid.generate(2)
+	grid.radius_m = SphereGrid.radius_for(2, 10.0)
+	var orbit: SliceOrbit = autofree(SliceOrbit.new())
+	orbit.w = yard
+	orbit.globe = autofree(OrbitPlanet.new())
+	orbit.globe.cells = SphereCells.new(grid.cell_count())
+	orbit.globe.field = SphereField.new(grid, SphereTerrain.new(grid, 17), orbit.globe.cells, 17)
+	var saved_orbit := GameState.orbit
+	GameState.orbit = {}
+	GameState.flags["locker_owned"] = true
+	var report := {"bonus": 0.0}
+	orbit.on_hex_clean(1, false)
+	orbit.on_hex_clean(2, true, report)
+	assert_gt(float(report.bonus), 0.0)
+	assert_eq(int(report.parts), 0)
+	assert_false(GameState.orbit.has("salvage_acc"))
+	assert_false(GameState.flags.has("paint_search"))
+	orbit.on_hex_clean(3, false, {}, true)
+	assert_true(GameState.orbit.has("salvage_acc"))
+	assert_eq(int(GameState.flags.get("paint_search", 0)), 1)
+	GameState.orbit = saved_orbit
 
 
 func test_recycler_shows_the_same_gold_parts_gain_as_the_wallet() -> void:

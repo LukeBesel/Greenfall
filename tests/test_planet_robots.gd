@@ -477,10 +477,10 @@ func test_verdance_workers_keep_their_own_far_mesh() -> void:
 	v.free()
 
 
-func test_verdance_finder_uses_a_worker_body_and_only_searches_on_verdance() -> void:
-	assert_eq(PlanetRobots.planet_of("finder"), "verdance")
+func test_finder_uses_a_worker_body_and_is_available_on_each_planet() -> void:
+	assert_eq(PlanetRobots.planet_of("finder"), "")
 	for planet: String in PlanetCfg.ids():
-		assert_eq(PlanetRobots.allowed_here("finder", 0, planet), planet == "verdance")
+		assert_true(PlanetRobots.allowed_here("finder", 0, planet))
 	assert_true(SphereRobotKinds.PROFILES.has("finder"))
 	for look in ["salvage", "restored", "modern", "hover"]:
 		var v := RobotVisual.new()

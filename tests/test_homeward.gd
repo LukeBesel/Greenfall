@@ -156,7 +156,7 @@ func test_reach_needs_drive_and_chart() -> void:
 	assert_ne(Homeward.reach_blocker(1, 0, pcts), "", "no drive")
 	assert_eq(Homeward.reach_blocker(1, 5, pcts), "", "Mk V reaches Ochre")
 	assert_ne(Homeward.reach_blocker(2, 5, pcts), "", "Tidewell needs Ochre's chart")
-	pcts[1] = 0.25  # [planets] Ochre a quarter clean charts Tidewell
+	pcts[1] = 0.15  # [planets] Ochre 15% clean charts Tidewell
 	assert_eq(Homeward.reach_blocker(2, 5, pcts), "")
 	pcts[2] = 0.6
 	assert_ne(Homeward.reach_blocker(3, 5, pcts), "", "Rime needs Mk VI")
@@ -164,7 +164,7 @@ func test_reach_needs_drive_and_chart() -> void:
 
 
 ## [planets] Verdance's way out is 15% of it clean (the HUD %), the Mk V is the buy
-## after that, the Mk VI is built on Tidewell at its 25%, and the Homeward rocket needs every planet
+## after that, the Mk VI is built on Tidewell at its 15%, and the Homeward rocket needs every planet
 ## fully clean (the owner's call) as well as the home meters.
 func test_drive_gates_and_costs() -> void:
 	var pct: Dictionary = Homeward.state()["pct"]
@@ -189,10 +189,10 @@ func test_drive_gates_and_costs() -> void:
 	assert_true(Homeward.buy_drive())
 	assert_eq(Homeward.drive(), 5)
 	Homeward.hud_override = -1.0
-	assert_ne(Homeward.drive_blocker(), "", "Mk VI waits for Tidewell's 25%")
+	assert_ne(Homeward.drive_blocker(), "", "Mk VI waits for Tidewell's 15%")
 	pct["ochre"] = 0.9
 	assert_ne(Homeward.drive_blocker(), "", "Ochre's progress does not build Tidewell's drive")
-	pct["tidewell"] = 0.25
+	pct["tidewell"] = 0.15
 	assert_eq(Homeward.drive_blocker(), "")
 	assert_true(Homeward.relics().is_empty())
 	assert_true(Homeward.buy_drive())

@@ -1,12 +1,6 @@
 class_name HexSalvage
 extends RefCounted
-## [pacing] Owner 8 Dec ("fix game speed / pacing"): Parts only came from Lumi's own digs, a few
-## Lumi-level rewards and Requests, so they did not grow with the game while the Parts half of the
-## big prices did (base level 3: 350, Rocket Mk III: 400, robot Mk tiers 200-2000). Autoplay sat on
-## "Build the shuttle" for 23 bot minutes at 85 / 100 Parts with 2,900 cubes in hand, and on
-## "Upgrade the rocket to Mk III" for over 30 with the cubes long saved. Now every hex cleaned for
-## the first time, by Lumi or a robot, salvages a little: the frames and fittings left in the junk.
-## Quiet (no toast, no sound): the Parts chip and the card's "parts N / M" count up.
+## Salvage from Lumi's first clears. Ordinary crew clears never feed this accumulator.
 ## Knobs: data/parts.json "hex_salvage" (parts per hex, plus per far base woken).
 
 static var _cfg: Dictionary = {}

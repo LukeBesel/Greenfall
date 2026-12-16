@@ -1,5 +1,5 @@
 {
-  "_doc": "[planet-tidewell] Tidewell's own card (story/planet_steps.gd own_chain; data/planets.json tidewell.chain). Lumi lands here with the crew, tools and research of Verdance (data/homeward.json planets[2].arrival), so nothing is taught again: the card follows the harbour radio from base to base and ends at a quarter of the planet clean, where Rime opens and the Mk VI drive can be built. {\"hub\": k} is base k's generated steps (fly, wake; a rocket upgrade first when the rocket cannot keep k bases). Same entry shape as data/objectives.json; goals is the card after the story steps (data/goals.json shape).",
+  "_doc": "[planet-tidewell] Tidewell's own card (story/planet_steps.gd own_chain; data/planets.json tidewell.chain). Lumi lands here with the crew, tools and research of Verdance (data/homeward.json planets[2].arrival), so nothing is taught again: the card follows the harbour radio from base to base and ends at 15% of the planet clean, where Rime opens and the Mk VI drive can be built. {\"hub\": k} is base k's generated steps (fly, wake; a rocket upgrade first when the rocket cannot keep k bases). Same entry shape as data/objectives.json; goals is the card after the story steps (data/goals.json shape).",
   "objectives": [
     {"id": "tw_pad", "text": "Clean around the landing pad", "short": "Clean by the pad",
      "desc": "The harbour radio is still on. Clear some ground first, then we can find it.",
@@ -43,10 +43,10 @@
      "desc": "The bell buoy rings over a cleaner sea. Nearly enough to leave it to the crews.",
      "type": "planet_pct", "target": 0.20,
      "lines": ["Hear that? The bell. Boats used to steer by it."]},
-    {"id": "tw_pct25", "text": "Clean a quarter of Tidewell", "short": "Tidewell to 25%",
-     "desc": "At a quarter clean the crews can carry on alone, and Rime opens.",
-     "type": "planet_pct", "target": 0.25,
-     "lines": ["A quarter. The crews can carry it from here. I found something in the dredger logs, Lumi. About Rime."]}
+    {"id": "tw_pct25", "text": "Clean 15% of Tidewell", "short": "Tidewell to 15%",
+     "desc": "At 15% clean the crews can carry on alone, and Rime opens.",
+     "type": "planet_pct", "target": 0.15,
+     "lines": ["Fifteen percent. The crews can carry it from here. I found something in the dredger logs, Lumi. About Rime."]}
   ],
   "goals": [
     {"id": "tw_drive_6", "text": "Build the Mk VI drive", "short": "Build the Mk VI drive", "type": "stat", "key": "drive_tier", "target": 6, "reward": {"parts": 300}},

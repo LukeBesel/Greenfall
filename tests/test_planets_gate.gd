@@ -68,7 +68,7 @@ func test_the_globe_uses_its_own_terrain_and_keeps_tidewell_water_travel() -> vo
 func test_each_planet_but_the_last_has_a_departure_threshold() -> void:
 	var n: int = Homeward.planets().size()
 	for k: int in range(0, n - 1):
-		assert_almost_eq(Homeward.leave_pct(k), 0.15 if k == 0 else 0.25, 0.0001, "%s has its own threshold" % Homeward.planet_name(k))
+		assert_almost_eq(Homeward.leave_pct(k), 0.15, 0.0001, "%s has its own threshold" % Homeward.planet_name(k))
 		var lv: Dictionary = Homeward.planet_def(k).get("leave", {})
 		assert_ne(str(lv.get("toast", "")), "", "%s has WREN's line for the moment" % Homeward.planet_name(k))
 	assert_eq(Homeward.leave_pct(n - 1), 0.0, "the last planet opens nothing")
@@ -246,19 +246,19 @@ func test_ochre_needs_the_drive_and_verdance_at_fifteen_percent() -> void:
 	assert_string_contains(SystemMap.launch_blocker(null, 1), "drive", "the drive still has to be built")
 	Homeward.state()["drive"] = 5
 	assert_eq(SystemMap.launch_blocker(null, 1), "", "drive built and Verdance at 15%: fly")
-	assert_false(Homeward.discovered(2), "Tidewell waits for Ochre's own 25%")
+	assert_false(Homeward.discovered(2), "Tidewell waits for Ochre's own 15%")
 
 
 func test_the_chain_runs_planet_by_planet() -> void:
 	Homeward.state()["drive"] = 6
-	var pcts: Array = [0.15, 0.25, 0.1, 0.0, 0.0]
-	assert_true(Homeward.charted(2, pcts), "Ochre at 25% charts Tidewell")
+	var pcts: Array = [0.15, 0.15, 0.1, 0.0, 0.0]
+	assert_true(Homeward.charted(2, pcts), "Ochre at 15% charts Tidewell")
 	assert_false(Homeward.charted(3, pcts), "Tidewell at 10% does not chart Rime")
-	pcts[2] = 0.3
+	pcts[2] = 0.15
 	assert_true(Homeward.charted(3, pcts))
 	assert_false(Homeward.charted(4, pcts), "Rime not visited yet")
-	pcts[3] = 0.25
-	assert_true(Homeward.charted(4, pcts), "Rime at 25% charts Anvil")
+	pcts[3] = 0.15
+	assert_true(Homeward.charted(4, pcts), "Rime at 15% charts Anvil")
 	assert_eq(int(Homeward.planet_def(3).get("nav", 0)), 6, "Rime needs the Mk VI")
 	var d6: Dictionary = Homeward.drive_def(6)
 	assert_eq(int((d6.get("requires_planet_pct", []) as Array)[0]), 2, "the Mk VI is built on Tidewell")

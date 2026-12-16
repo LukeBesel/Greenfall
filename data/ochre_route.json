@@ -8,7 +8,7 @@
      "desc": "Fly to new bases. Each one you wake cleans while you’re away.",
      "lines": ["The spring’s flowing again, Lumi. That wind pump could help power our flight home."]},
     {"hubs": "rest"},
-    {"id": "ochre_exit", "text": "Clean 25% of Ochre", "type": "planet_pct", "target": 0.25, "radio": true,
+    {"id": "ochre_exit", "text": "Clean 15% of Ochre", "type": "planet_pct", "target": 0.15, "radio": true,
      "desc": "Help the crews clear the dust while WREN traces the signal.",
      "lines": ["There's a voice under the static. Let's see if we can get a fix on it."]}
   ],

@@ -277,6 +277,9 @@ static func local_hire_offer(fleet: Fleet, planet: String) -> Dictionary:
 	var first := {}
 	var affordable := {}
 	for id: String in Economy.robot_order:
+		# The specialist cannot clean a yard or deliver its bales.
+		if id == "finder":
+			continue
 		if not Research.robot_unlocked(id) or not PlanetRobots.allowed_here(id, fleet.count(id), planet):
 			continue
 		var price := {"cubes": fleet.build_cost(id).to_float(), "parts": fleet.build_parts(id).to_float()}

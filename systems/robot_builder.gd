@@ -30,7 +30,6 @@ const CREW_COLORS: Dictionary = {
 
 static var _cfg: Dictionary = {}
 static var _by_id: Dictionary = {}
-static var _quiet: bool = false
 
 var world: Node
 var rng := RandomNumberGenerator.new()
@@ -526,10 +525,8 @@ func _starter_looks() -> void:
 	add_part("bobble_plant")
 
 
-## Dug-up parts sometimes come with a Settler Fragment (much likelier on Vintage/Legendary finds).
+## Found parts sometimes come with a Settler Fragment (much likelier on Vintage/Legendary finds).
 func _on_part_found(_t: int, r: int) -> void:
-	if _quiet:
-		return
 	var ch: Array = cfg().get("salvage", {}).get("dig_fragment_chance", [0.02])
 	if rng.randf() < float(ch[clampi(r, 0, ch.size() - 1)]):
 		add_fragments(1)
@@ -563,21 +560,11 @@ func _process(delta: float) -> void:
 
 
 func _salvage_find(r: Robot, sc: Dictionary) -> void:
-	GameState.inc_stat("builder_salvage_finds")
 	if LockerCabinet.owned() and rng.randi() % maxi(int(sc.get("clover_one_in", 40)), 1) == 0:  # [v10pace] a look only drops once it can be worn
+		GameState.inc_stat("builder_salvage_finds")
 		add_part("lucky_clover")
 		EventBus.toast.emit(tr("%s spotted something green and lucky: a Lucky Clover!") % r.robot_name, "story")
-	elif rng.randi() % maxi(int(sc.get("fragment_one_in", 10)), 1) == 0:
-		add_fragments(1)
-		EventBus.toast.emit(tr("%s found a Settler Fragment in the trash: +%d parts.") % [r.robot_name, int(FRAGMENT_PARTS)], "story")  # [money]
-	else:
-		var t: int = rng.randi() % maxi(Economy.parts.get("types", [1]).size(), 1)
-		var rar: int = 0 if rng.randf() < 0.7 else 1
-		_quiet = true
-		RobotParts.salvage(t, rar)  # [ui2] pays Parts
-		_quiet = false
-		EventBus.toast.emit(tr("%s spotted a %s: %s.") % [r.robot_name, L10nFmt.part_name(rar, t), RobotParts.gain_text(rar)], "hint")
-	Audio.play("detector", 1.4, -10.0)
+		Audio.play("detector", 1.4, -10.0)
 
 
 ## --builder-shot: a fixed camera for screenshots. --bshot-cam=x,y,z camera position,

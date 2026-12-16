@@ -1104,7 +1104,10 @@ func _take_piece(pid: int) -> void:
 	var mesh: Mesh = world.view.piece_mesh(pid)
 	_reserve_piece(vol, pid)
 	if whole:
-		world.collect_piece(pid)
+		if world.has_method("collect_lumi_piece"):
+			world.collect_lumi_piece(pid)
+		else:
+			world.collect_piece(pid)
 	elif world.has_method("piece_bitten"):  # [orbB] the piece stays; its cell's junk goes down
 		world.call("piece_bitten", pid)
 	_fly_piece(type_id, vol, mesh, start_xf)
@@ -1471,8 +1474,7 @@ func _handle_interact() -> void:
 		place_top_cube()
 
 
-## Only Lumi's own scrap shows a gear over the chest. Worker pickups
-## use the same salvage rules elsewhere and can pay while Lumi is idle.
+## Only Lumi's own scrap shows a gear over the chest. Ordinary workers earn cubes.
 func _salvage_materials(type_id: String, vol: float) -> void:
 	var before := Currencies.have_units(GameState.get_currency("parts").to_float())
 	world.salvage_materials(type_id, vol)

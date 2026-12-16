@@ -1167,3 +1167,4 @@ func test_only_one_finder_can_be_ordered_across_two_bays() -> void:
 	GameState.stats = old[2]
 	GameState.orbit = old[3]
 	PlanetCfg.current = old[4]
+	await get_tree().process_frame  # Flush the queued rollout receipt before GUT counts orphans.

@@ -256,7 +256,7 @@ func _scoop() -> bool:
 		var clean := _field.remove_piece(pid) if _field.is_whole_take(pid, volume) else _field.check_clean(cell)
 		_field.cells.set_junk(cell, 0.0 if clean else 1.0 - _field.removed_fraction(cell))
 		if clean:
-			_world.orbit.on_hex_clean(cell, true)
+			_world.orbit.on_hex_clean(cell, true, {}, true)
 		_player.compartment.reserve(volume)
 		_player.compartment.add(kind, volume)
 		_world.salvage_materials(kind, volume)

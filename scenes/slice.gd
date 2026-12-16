@@ -116,6 +116,10 @@ func base_name_here() -> String:
 	return orbit.base_name_here() if orbit else ""
 
 
+func collect_lumi_piece(pid: int) -> void:
+	orbit.collect_piece(pid, true)
+
+
 func collect_piece(pid: int) -> void:
 	orbit.collect_piece(pid)
 

@@ -580,7 +580,7 @@ func test_card_says_how_to_get_parts_when_only_parts_are_short() -> void:
 	GameState.currencies["cubes"] = BigNum.from_float(float(cost.get("cubes", 0.0)) + 5.0)
 	GameState.currencies["parts"] = BigNum.zero()
 	var line: String = o.situation_hint(0.25)
-	assert_true(line.contains("parts"), "the hint says how to get parts: '%s'" % line)
+	assert_eq(line, tr("Scoop electronics and metal to find Parts."), "the hint says how to get parts: '%s'" % line)
 	assert_false(o.situation_price, "it is a hint, not the price sentence the chips replace")
 
 

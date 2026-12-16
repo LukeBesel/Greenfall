@@ -8,7 +8,7 @@
      "desc": "Trace the pipes that carried heat out of the lake.",
      "lines": ["The miners took heat from under the ice. The old pipes lead to Melt Works."]},
     {"hubs": "rest"},
-    {"id": "rime_exit", "text": "Clean 25% of Rime", "type": "planet_pct", "target": 0.25,
+    {"id": "rime_exit", "text": "Clean 15% of Rime", "type": "planet_pct", "target": 0.15,
      "desc": "Find out who bought the heat from Rime.",
      "lines": ["The greenhouse glass is fogging up again. The springs can keep it warm."]}
   ],

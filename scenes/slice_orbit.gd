@@ -433,7 +433,7 @@ func _build_depot(site: Node3D) -> void:
 
 # --- The slice API on the globe (slice.gd hooks call these) ------------------------------
 
-func collect_piece(pid: int) -> void:
+func collect_piece(pid: int, by_lumi: bool = false) -> void:
 	var field: SphereField = globe.field
 	var hid: int = field.piece_hex[pid]
 	var became_clean: bool = field.remove_piece(pid)
@@ -441,7 +441,7 @@ func collect_piece(pid: int) -> void:
 	globe.junk_view.hide_piece(pid)
 	globe.junk_view.refresh_hex(hid, became_clean)
 	if became_clean:
-		on_hex_clean(hid)
+		on_hex_clean(hid, false, {}, by_lumi)
 
 
 ## A bite off a heavy piece (Patch._take_piece): the cell's numbers and its heap follow.
@@ -452,14 +452,15 @@ func piece_bitten(pid: int) -> void:
 	globe.junk_view.piece_bitten(pid)  # [junk2] the piece on the ground gets smaller
 	globe.junk_view.refresh_hex(hid, became_clean)
 	if became_clean:
-		on_hex_clean(hid)
+		on_hex_clean(hid, false, {}, true)
 
 
 ## slice.gd's _on_hex_clean by cell id: first-clean bonus (a re-dirtied cell pays only the flat
 ## part again and doesn't count twice), milestones, the first hex's fanfare, the event.
 ## quiet: [orbC] a robot cleaned it out of Lumi's sight: same bonus, stats and milestones, no
 ## chime or sparkles.
-func on_hex_clean(hid: int, quiet: bool = false, report: Dictionary = {}) -> void:
+## Visibility is independent of ownership. Nearby robots also play the clear effect.
+func on_hex_clean(hid: int, quiet: bool = false, report: Dictionary = {}, by_lumi: bool = false) -> void:
 	var field: SphereField = globe.field
 	if field.hex_water[hid] == 0:
 		globe.cells.set_state(hid, 1)
@@ -482,8 +483,8 @@ func on_hex_clean(hid: int, quiet: bool = false, report: Dictionary = {}) -> voi
 		if ob and ob.current().get("id") == "hex10":
 			ob.clear_receipt = gain
 	var parts := 0
-	if first:
-		parts = HexSalvage.pay()  # [pacing] a little Parts from every new clean hex (Parts walls)
+	if first and by_lumi:
+		parts = HexSalvage.pay()
 	if not report.is_empty():
 		# Record the actual payment separately from sales. Never pay on return.
 		report["bonus"] = float(report.get("bonus", 0.0)) + bonus.to_float()
@@ -502,7 +503,7 @@ func on_hex_clean(hid: int, quiet: bool = false, report: Dictionary = {}) -> voi
 				pending[str(hid)] = true
 				report["pending_clean"] = pending
 		var hat := GlimHatFinds.on_clean(hid, center, quiet)
-		if hat.is_empty() and not quiet:
+		if by_lumi and hat.is_empty() and not quiet:
 			var paint := LumiStyle.find_paint()
 			if paint != "":
 				var tint := LumiStyle.swatch(paint)

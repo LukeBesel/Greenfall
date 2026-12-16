@@ -397,7 +397,7 @@ func _refresh_route() -> void:
 				route = _return_yard(gi)
 	elif not settled and chain[step].get("id") in ["ochre_power", "ochre_exit"]:
 		# A pilot can work ahead of 10% or choose the extra towns before
-		# 25%. Keep the real survey step, so crossing either threshold,
+		# 15%. Keep the real survey step, so crossing either threshold,
 		# leaving the town or paying its repair retires the local job.
 		var sites := OrbitSites.of(world)
 		var hp := sites.purpose if sites else null
@@ -502,7 +502,7 @@ static func home_route(at_yard: bool, local_done: bool = false) -> Dictionary:
 				var here := Homeward.current_planet()
 				if not local_done or here < 0 or not StoryArc.full():
 					return {}
-				# The local story can end at 25%. A return visit still
+				# The local story can end at 15%. A return visit still
 				# needs a land target until the planet is finished.
 				var work := {"id": "home_restore", "_home_route": true}
 				var cap := Homeward.cap_for(here)
