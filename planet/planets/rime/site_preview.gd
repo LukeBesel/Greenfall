@@ -75,12 +75,16 @@ func _ready() -> void:
 	if tod < 0.24 or tod > 0.76:
 		# Night: giantshine, a cool broad light from the gas giant, and a bluish ambient.
 		sun.rotation_degrees = Vector3(-38.0, 140.0, 0.0)
-		sun.light_color = Color(0.62, 0.74, 1.0)
-		sun.light_energy = 0.9
-		env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-		env.ambient_light_color = Color(0.3, 0.4, 0.62)
-		env.ambient_light_energy = 0.55
-		env.tonemap_exposure = 1.5
+		var config: Dictionary = PlanetEnvs.entry("rime")
+		var night: Dictionary = config.get("night", {})
+		sun.light_color = RimeEnv.GIANTSHINE_COLOR
+		sun.light_energy = float(night.get("giantshine", 1.05))
+		env.ambient_light_color = RimeEnv.night_ambient(config)
+		env.ambient_light_sky_contribution = float(config.get("ambient", {}).get("sky_contribution", 0.4))
+		env.ambient_light_energy = float(night.get("ambient", 1.0))
+		env.tonemap_exposure = float(night.get("exposure", 1.95))
+		env.adjustment_contrast = 1.08
+		env.adjustment_saturation = lerpf(1.02, 1.14, DevHooks.get_f("site-restore", 0.0))
 		env.glow_intensity = 0.7
 		env.fog_light_color = Color(0.1, 0.14, 0.24)
 		_night = true

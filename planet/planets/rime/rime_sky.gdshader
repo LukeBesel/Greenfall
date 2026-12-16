@@ -75,7 +75,7 @@ float stars(vec3 d, float scale, float density) {
 	vec3 sp = vec3(h31(i + 1.3), h31(i + 2.7), h31(i + 4.1)) * 0.7 + 0.15;
 	float dd = length(f - sp);
 	float b = pow((h - (1.0 - density)) / density, 3.0);
-	return smoothstep(0.11, 0.0, dd) * (0.25 + 1.6 * b);
+	return (1.0 - smoothstep(0.0, 0.11, dd)) * (0.25 + 1.6 * b);
 }
 
 vec3 sun_disc(vec3 d, vec3 dir, vec3 col, float size, float amt) {
@@ -103,7 +103,7 @@ void sky() {
 	float sc = max(dot(d, sa), 0.0);
 	col += sun_a_col * pow(sc, 60.0) * 0.12 * (0.3 + 0.7 * dayk) * step(-0.05, sa.y);
 	if (el < 0.0) {
-		col = mix(col, night_horizon * 0.6 + horizon_col * 0.15 * dayk, smoothstep(0.0, -0.08, el));
+		col = mix(col, night_horizon * 0.6 + horizon_col * 0.15 * dayk, (1.0 - smoothstep(-0.08, 0.0, el)));
 	}
 	float occl = 0.0;   // 1 where the giant (or its rings) hides what is behind
 	vec3 front = vec3(0.0);
@@ -130,7 +130,7 @@ void sky() {
 		alb *= 0.85 + 0.3 * fbm(vec2(lon * 7.0, lat * 40.0));
 		// A pale storm oval.
 		vec2 so = vec2(lon - 0.6, (lat + 0.32) * 3.0);
-		alb = mix(alb, vec3(0.95, 0.9, 0.82), smoothstep(0.32, 0.18, length(so)) * 0.6);
+		alb = mix(alb, vec3(0.95, 0.9, 0.82), (1.0 - smoothstep(0.18, 0.32, length(so))) * 0.6);
 		float ndl = dot(n, L);
 		float lit = smoothstep(-0.08, 0.35, ndl);
 		float limb = pow(clamp(dot(n, -d), 0.0, 1.0), 0.35);
@@ -157,8 +157,8 @@ void sky() {
 		if (rr > ring_in && rr < ring_out) {
 			float u = (rr - ring_in) / (ring_out - ring_in);
 			float dens = 0.55 + 0.45 * sin(u * 61.0) * sin(u * 23.0 + 1.0);
-			dens *= smoothstep(0.0, 0.04, u) * smoothstep(1.0, 0.93, u);
-			dens *= 1.0 - smoothstep(0.52, 0.55, u) * smoothstep(0.6, 0.57, u) * 0.92;   // the gap
+			dens *= smoothstep(0.0, 0.04, u) * (1.0 - smoothstep(0.93, 1.0, u));
+			dens *= 1.0 - smoothstep(0.52, 0.55, u) * (1.0 - smoothstep(0.57, 0.6, u)) * 0.92;   // the gap
 			dens = clamp(dens * (0.6 + 0.4 * vnoise(vec2(u * 160.0, 0.5))), 0.0, 1.0) * 0.85;
 			// Planet shadow on the rings (cast away from the suns).
 			float along = dot(toq, L);

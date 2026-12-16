@@ -19,6 +19,7 @@ extends Node3D
 ## Entry points (see planet/planets/planet_envs.gd): dev_hub, prepare_field, dress_view, apply.
 
 const ID := "rime"
+const GIANTSHINE_COLOR := Color(0.8, 0.86, 1.0)
 const BIOME_PATH := "res://planet/planets/rime/rime_biome.json"
 const SKY_SHADER := preload("res://planet/planets/rime/rime_sky.gdshader")
 const ICE_SHADER := preload("res://planet/planets/rime/rime_ice.gdshader")
@@ -1416,8 +1417,8 @@ func _process(delta: float) -> void:
 	_update_light()
 
 
-func _night_amb() -> Color:
-	var c: Vector3 = _v3(kind.get("night", {}).get("ambient_color", [0.4, 0.5, 0.74]))
+static func night_ambient(config: Dictionary) -> Color:
+	var c: Vector3 = _v3(config.get("night", {}).get("ambient_color", [0.4, 0.5, 0.74]))
 	return Color(c.x, c.y, c.z)
 
 
@@ -1458,7 +1459,7 @@ func _update_light() -> void:
 		var gd: Vector3 = (_sky_mat.get_shader_parameter("giant_dir") as Vector3) if _sky_mat else Vector3(-0.36, 0.38, -0.85)
 		var gl: Vector3 = Vector3(gd.x, maxf(gd.y, 0.75), gd.z).normalized()
 		moon.look_at_from_position(Vector3.ZERO, -gl, Vector3.UP)
-		moon.light_color = Color(0.8, 0.86, 1.0)
+		moon.light_color = GIANTSHINE_COLOR
 		moon.light_energy = float(kind.get("night", {}).get("giantshine", 1.05)) * night
 		moon.visible = night > 0.02
 	if _sky_mat:
@@ -1483,7 +1484,7 @@ func _update_light() -> void:
 	_env.volumetric_fog_sky_affect = 0.0
 	var amb: Dictionary = kind.get("ambient", {})
 	var ac: Vector3 = _v3(amb.get("color", [0.6, 0.72, 0.92]))
-	_env.ambient_light_color = _night_amb().lerp(Color(ac.x, ac.y, ac.z), sun_up).lerp(Color(0.75, 0.72, 0.68), w * 0.15)
+	_env.ambient_light_color = night_ambient(kind).lerp(Color(ac.x, ac.y, ac.z), sun_up).lerp(Color(0.75, 0.72, 0.68), w * 0.15)
 	_env.ambient_light_energy = lerpf(float(kind.get("night", {}).get("ambient", 1.0)), float(amb.get("energy", 1.0)), sun_up)
 	_env.tonemap_exposure = lerpf(float(kind.get("night", {}).get("exposure", 1.95)), 1.5, sun_up)
 	_env.adjustment_saturation = lerpf(1.02, 1.14, w)

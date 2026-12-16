@@ -98,11 +98,24 @@ func test_rime_ice_patch_faces_up() -> void:
 	var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
 	var idx: PackedInt32Array = a[Mesh.ARRAY_INDEX]
 	var up: int = 0
-	for t: int in range(0, idx.size(), 3):
+	var edges := {}
+	for t in range(0, idx.size(), 3):
 		var g: Vector3 = (v[idx[t + 2]] - v[idx[t]]).cross(v[idx[t + 1]] - v[idx[t]])
 		if g.y > 0.0:
 			up += 1
-	assert_gt(float(up), idx.size() / 3.0 * 0.95, "ice front faces point up (visible from above)")
+		for j in 3:
+			var u := idx[t + j]
+			var w := idx[t + (j + 1) % 3]
+			var edge := Vector2i(mini(u, w), maxi(u, w))
+			edges[edge] = int(edges.get(edge, 0)) + 1
+	assert_eq(up * 3, idx.size(), "all faces point up including ring transitions")
+	assert_lte(v.size(), 3841, "stay within original mesh budget")
+	var broken := 0
+	for edge: Vector2i in edges:
+		var on_rim := Vector2(v[edge.x].x, v[edge.x].z).length() > s.radius - 0.01 and Vector2(v[edge.y].x, v[edge.y].z).length() > s.radius - 0.01
+		if edges[edge] != (1 if on_rim else 2):
+			broken += 1
+	assert_eq(broken, 0, "only the outside rim can have unpaired edges")
 
 
 func test_hull_faces_the_camera_from_outside_on_both_beams_and_stern() -> void:

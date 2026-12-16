@@ -158,7 +158,7 @@ func _hm(x: float, z: float) -> Array:
 	var n: float = _hn.get_noise_2d(x, z)
 	var rg: float = _rn.get_noise_2d(x * 1.3, z)
 	var drift: float = clampf(n * 0.9 + 0.45, 0.0, 1.0)
-	var ridge: float = smoothstep(0.5, 0.85, rg)
+	var ridge: float = smoothstep(0.37, 1.0, rg) * (0.79 + 0.19 * drift)
 	var h: float = (drift * 2.4 + ridge * 3.4) * pad * edge
 	h += 0.3 * pad * edge * _hn.get_noise_2d(x * 4.0, z * 4.0)
 	var crev: float = smoothstep(0.86, 0.97, _rn.get_noise_2d(x * 2.2 + 40.0, z * 2.2)) * pad
@@ -193,7 +193,11 @@ func _ground() -> void:
 		sv.append(Vector4(gp.x, gp.z, pad_r * 1.5, 0.7) if i == 0 and site_id in ["derrick", "borehole"] else Vector4(0, 0, -1, 0))
 	ground_mat.set_shader_parameter("sites", sv)
 	var rings: int = 40
-	var spokes: int = 96
+	# Spend vertices on the pressure ridges where the old angular spacing
+	# exceeded two metres. Each band doubles its predecessor at a shared seam.
+	var inner := 0
+	var previous := 0
+	var outer := 1
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	# A single centre avoids collapsed triangles and divergent normals at spawn.
@@ -202,6 +206,7 @@ func _ground() -> void:
 	st.set_color(Color(centre[1],centre[2],centre[3],centre[4]))
 	st.add_vertex(Vector3(0,centre[0]+0.018,0))
 	for i: int in range(1,rings+1):
+		var spokes := 18 if i <= 4 else (36 if i <= 10 else (72 if i <= 21 else 144))
 		var rr: float = radius * pow(float(i) / rings, 0.85)
 		for j: int in spokes:
 			var ang: float = TAU * float(j) / spokes
@@ -210,16 +215,28 @@ func _ground() -> void:
 			var a: Array = _hm(x, z)
 			st.set_color(Color(float(a[1]), float(a[2]), float(a[3]), float(a[4])))
 			st.add_vertex(Vector3(x, float(a[0])+0.018*(1.0-smoothstep(5.0,pad_r,rr)), z))
-	for j in spokes:
-		st.add_index(0)
-		st.add_index(1+j)
-		st.add_index(1+(j+1)%spokes)
-	for i in range(rings-1):
-		for j in spokes:
-			var a0 := 1+i*spokes+j
-			var a1 := 1+i*spokes+(j+1)%spokes
-			for idx: int in [a0,a0+spokes,a1,a1,a0+spokes,a1+spokes]:
-				st.add_index(idx)
+		if previous == 0:
+			for j in spokes:
+				st.add_index(0)
+				st.add_index(outer + j)
+				st.add_index(outer + (j + 1) % spokes)
+		else:
+			var stride := 1 if previous == spokes else 2
+			for j in previous:
+				var left := inner + j
+				var right := inner + (j + 1) % previous
+				var start := outer + j * stride
+				var end := outer + ((j + 1) * stride) % spokes
+				if stride == 2:
+					st.add_index(left)
+					st.add_index(start)
+					st.add_index(start + 1)
+					start += 1
+				for idx: int in [left, start, right, right, start, end]:
+					st.add_index(idx)
+		inner = outer
+		previous = spokes
+		outer += spokes
 	st.generate_normals()
 	var mesh: ArrayMesh = st.commit()
 	var mi := MeshInstance3D.new()
