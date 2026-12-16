@@ -1,0 +1,30 @@
+extends "res://tests/support/opening_pace.gd"
+
+func test_zero_bonus_path() -> void:
+	_world.tutorial = autofree(Tutorial.new())
+	_world.tutorial.world = _world
+	Camp.set_bench_ok(true)
+	_world.tutorial._process(0.0)
+	assert_true(_sell_load())
+	_world.tutorial._process(0.0)
+	var initial := _player.capacity()
+	for id in ["compartment_size","baler"]:
+		var price := Economy.upgrade_cost(id).to_float()
+		assert_true(_earn(id,{"cubes":price}))
+		assert_eq(Economy.buy_upgrade(id),1)
+		_world.tutorial._process(0.0)
+		print("F182 ",id," loads=",_loads," parts=",_balance("parts")," price=",price)
+	assert_gt(_player.capacity(),initial)
+	for i in 3: assert_true(_sell_load())
+	assert_true(_earn("Signal Tower",SignalTower.next_cost()))
+	var tower := SignalTower.new()
+	add_child_autofree(tower)
+	tower._use()
+	var guide: GlimDirector = autofree(GlimDirector.new())
+	YardBuilds.events.built.connect(guide._on_yard_built)
+	guide._tick_repair()
+	assert_true(_build("glim"))
+	assert_true(_build("bot_bay"))
+	assert_true(_hire("scoopie",1))
+	assert_eq(_fleet.count("scoopie"),1)
+	_opening_anchor()
