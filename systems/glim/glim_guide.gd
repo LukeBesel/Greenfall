@@ -217,7 +217,11 @@ func next_cue(ob: Objectives) -> Dictionary:
 		# Distant crews earn income but cannot collect bales at this scale.
 		var local := ob.world.get("fleet") as SphereFleet if ob.world else null
 		if local and local.here_hub() >= 0 and local.crew_size("haul") > 0:
+			if not Currencies.local_is_cubes():
+				return {"id": "earn", "text": tr("Press bales. Your Haul Bug sells them for %s.") % Currencies.local_unit()}
 			return {"id": "earn", "text": tr("Press bales. Your Haul Bug sells them for cubes.")}
+		if not Currencies.local_is_cubes():
+			return {"id": "earn", "text": tr("Sell bales at the scale for %s.") % Currencies.local_unit()}
 		return {"id": "earn", "text": tr("Sell bales at the scale for cubes.")}
 	var task := _automatic_task(d, target, ob)
 	if not task.is_empty() and not said.has(task.id) and not said.has(task.get("topic", task.id)):

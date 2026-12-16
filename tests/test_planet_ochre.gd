@@ -205,3 +205,50 @@ func test_depot_arrival_keeps_lumi_and_follow_camera_clear() -> void:
 					blocked.append(str(mi.name))
 			assert_eq(blocked, [] as Array[String], "%s stage %d arrival" % [variant, stage])
 			root.free()
+
+
+func test_slag_slopes_share_one_indexed_surface_and_settle_after_restoration() -> void:
+	var ruined_height := 0.0
+	for stage: int in [1, 5]:
+		var site := Node3D.new()
+		add_child_autofree(site)
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 47
+		var previous := OchreSites._avoid.size()
+		OchreHubs.slag_heaps(site, stage, rng)
+		OchreSites._avoid.resize(previous)
+		assert_eq(site.get_child_count(), 1)
+		var mesh := (site.get_child(0) as MeshInstance3D).mesh
+		assert_eq(mesh.get_surface_count(), 1)
+		var data := mesh.surface_get_arrays(0)
+		var vertices: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
+		var indices: PackedInt32Array = data[Mesh.ARRAY_INDEX]
+		assert_lt(vertices.size(), 4100)
+		assert_gt(indices.size(), vertices.size())
+		assert_lte(indices.size(), 24000)
+		var lowest_up := 1.0
+		for normal: Vector3 in data[Mesh.ARRAY_NORMAL]:
+			lowest_up = minf(lowest_up, normal.y)
+		assert_gt(lowest_up, 0.0, "all open slopes face the sky")
+		var bounds := mesh.get_aabb()
+		assert_lt(bounds.position.y, 0.0, "skirts reach below the yard")
+		if stage == 1:
+			ruined_height = bounds.end.y
+		else:
+			assert_lt(bounds.end.y, ruined_height)
+
+
+func test_tailings_have_no_open_seams_and_fit_field_budget() -> void:
+	for id: String in ["ochre_tailings", "ochre_tailings_b"]:
+		var mesh: Mesh = OchreProps.junk_meshes()[id]
+		var faces := mesh.get_faces()
+		assert_lte(faces.size(), 320 * 3, id)
+		# Every edge of a closed rock has a reverse edge on its neighbour.
+		var unmatched := {}
+		for t: int in range(0, faces.size(), 3):
+			for i: int in 3:
+				var a := faces[t + i]
+				var b := faces[t + (i + 1) % 3]
+				if not unmatched.erase([b, a]):
+					unmatched[[a, b]] = true
+		assert_eq(unmatched.size(), 0, id)

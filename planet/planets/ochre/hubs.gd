@@ -216,6 +216,43 @@ static func bench_wall(site: Node3D, _b: KitMesh.Builder, stage: int, rng: Rando
 		OchreSites._kit_commit(site, kb, stage, "BenchRail")
 
 
+## Build the long slopes in yard metres so the quarry texture keeps a constant scale.
+## The grooves run downhill, with a dust apron and iron-rich seams in the exposed cuts.
+static func _slag_slope(st: SurfaceTool, origin: Vector3, yaw: float, size: float, height: float, seed_v: int) -> void:
+	const SIDES := 36
+	const RINGS := 12
+	var noise := FastNoiseLite.new()
+	noise.seed = seed_v
+	noise.frequency = 0.67
+	noise.fractal_octaves = 3
+	var points := PackedVector3Array([origin + Vector3.UP * height])
+	var colors := PackedColorArray([SLAG])
+	for ring: int in range(1, RINGS + 1):
+		var t := float(ring) / RINGS
+		for i: int in SIDES:
+			var angle := TAU * i / SIDES
+			var d := Vector3(cos(angle), 0, sin(angle))
+			var cut := noise.get_noise_2d(d.x * 4.0, d.z * 4.0)
+			var p := d * Vector3(1.55, 0, 1) * size * t * (1.0 + 0.23 * cut)
+			var ridge := noise.get_noise_2d(p.x, p.z)
+			var fold := sin(t * PI)
+			p.y = height * (1.0 - t + fold * (0.09 + 0.32 * cut + 0.19 * ridge)) - 0.52 * t
+			var seam := sin(p.y * 8.0 + p.x * 0.35 + ridge)
+			var tint := SLAG.lerp(STRATA[1], smoothstep(0.5, 1.0, seam) * 0.48)
+			tint = tint.darkened(clampf(0.14 - ridge * 0.43 - cut * 0.36, 0.0, 0.6))
+			points.append(origin + p.rotated(Vector3.UP, yaw))
+			colors.append(tint.lerp(SAND, smoothstep(0.0, 0.88, 0.72 - p.y)))
+	st.set_smooth_group(seed_v)
+	for ring: int in RINGS:
+		for i: int in SIDES:
+			var a := 1 + ring * SIDES + i
+			var b := 1 + ring * SIDES + (i + 1) % SIDES
+			for j: int in ([0, a, b] if ring == 0 else [a - SIDES, a, b, a - SIDES, b, b - SIDES]):
+				st.set_color(colors[j])
+				st.add_vertex(points[j])
+	st.set_smooth_group(-1)
+
+
 ## Dark heaps of slag south and west of the yard (Slag Dunes).
 static func slag_heaps(site: Node3D, stage: int, rng: RandomNumberGenerator) -> void:
 	var bt := OchreProps.Batch.new()
@@ -224,7 +261,8 @@ static func slag_heaps(site: Node3D, stage: int, rng: RandomNumberGenerator) -> 
 		var a: float = lerpf(PI * 0.15, PI * 1.05, k / 8.0) + rng.randf_range(-0.08, 0.08)
 		var r: float = rng.randf_range(33.0, 41.0)
 		var s: float = rng.randf_range(4.0, 7.0)
-		bt.add(OchreProps.boulder(4 + k % 3), Transform3D(Basis(Vector3.UP, rng.randf() * TAU) * Basis.from_scale(Vector3(s * 1.5, s * (0.55 if stage <= 3 else 0.4), s)), Vector3(cos(a) * r, -0.6, sin(a) * r)), dark, SLAG)
+		_slag_slope(bt.st_for(dark), Vector3(cos(a) * r, 0, sin(a) * r), rng.randf() * TAU, s, s * (0.52 if stage <= 3 else 0.36), 323 + k)
+	bt.st_for(dark).index()
 	bt.flush(site, true, 1200.0)
 	OchreSites._avoid.append([Vector2(0, 30.0), 6.0])
 

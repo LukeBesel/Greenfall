@@ -173,28 +173,42 @@ static func _tailings(seed_v: int) -> ArrayMesh:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_v
 	var st := _new_st()
-	st.set_smooth_group(-1)
-	var cols: Array[Color] = [Color(0.78, 0.55, 0.3), Color(0.62, 0.6, 0.5), Color(0.66, 0.36, 0.22), Color(0.84, 0.74, 0.5)]
+	# Keep the whole clump under the field's 320-triangle lite budget.
+	# Strip the sphere UV seam before deforming it. Random offsets on the
+	# duplicated seam and pole vertices used to open cracks at large scales.
 	var sph := SphereMesh.new()
 	sph.radial_segments = 7
-	sph.rings = 4
+	sph.rings = 3
 	sph.radius = 1.0
 	sph.height = 2.0
+	var arr := sph.surface_get_arrays(0)
+	var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+	var raw: PackedInt32Array = arr[Mesh.ARRAY_INDEX]
+	var idx := PackedInt32Array()
+	for i: int in v.size():
+		v[i] = v[i].snapped(Vector3.ONE * 0.0001)
+	# The UV sphere contains collapsed triangles at both poles.
+	for i: int in range(0, raw.size(), 3):
+		var a := raw[i]
+		var b := raw[i + 1]
+		var c := raw[i + 2]
+		if v[a] != v[b] and v[b] != v[c] and v[c] != v[a]:
+			idx.append_array(PackedInt32Array([a, b, c]))
+	var cols: Array[Color] = [Color(0.76, 0.55, 0.39), Color(0.49, 0.45, 0.43), Color(0.6, 0.36, 0.25), Color(0.82, 0.64, 0.48)]
 	for k: int in 7:
-		var r: float = rng.randf_range(0.08, 0.2) * (1.5 if k == 0 else 1.0)
-		var p := Vector3(rng.randf_range(-0.3, 0.3), r * 0.5, rng.randf_range(-0.26, 0.26)) if k > 0 else Vector3(0, r * 0.45, 0)
-		var arr: Array = sph.surface_get_arrays(0)
-		var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
-		var idx: PackedInt32Array = arr[Mesh.ARRAY_INDEX]
-		var jit := PackedVector3Array()
-		for i: int in v.size():
-			var d: Vector3 = v[i]
-			var h: float = sin(d.x * 5.1 + k) * cos(d.z * 4.3 + seed_v) * 0.3 + sin(d.y * 7.0 + k * 2.0) * 0.15 + rng.randf_range(-0.12, 0.12)
-			jit.append(Vector3(d.x, d.y * 0.7, d.z) * (1.0 + h))
-		var col: Color = cols[(k + seed_v) % cols.size()]
+		var r := rng.randf_range(0.09, 0.17) if k > 0 else 0.245
+		var angle := k * TAU / 6.0 + rng.randf_range(-0.2, 0.2)
+		var center := Vector3(cos(angle), 0, sin(angle)) * rng.randf_range(0.18, 0.29) if k > 0 else Vector3.ZERO
+		var col := cols[(k + seed_v) % cols.size()]
+		st.set_smooth_group(k)
 		for i: int in idx:
-			st.set_color(col.lerp(Color(0.5, 0.45, 0.4), clampf(-jit[i].y, 0.0, 1.0) * 0.4))
-			st.add_vertex(p + jit[i] * r)
+			var d := v[i]
+			var fracture := sin(d.x * 4.1 + k) * cos(d.z * 3.3 + seed_v)
+			var q := d * (1.0 + fracture * 0.19)
+			q.y = clampf(q.y * 0.81 + 0.34, -0.17, 0.93 + 0.14 * d.x)
+			var dust := smoothstep(0.05, 0.88, q.y)
+			st.set_color(col.darkened((1.0 - dust) * 0.52 + 0.12 * fracture))
+			st.add_vertex(center + q * r)
 	return _commit(st, _cached_mat("rock", func() -> Material: return _mat_vc("red_laterite_soil_stones", 0.95, 0.0, 1.6)))
 
 

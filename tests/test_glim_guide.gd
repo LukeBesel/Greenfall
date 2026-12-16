@@ -1237,6 +1237,10 @@ func test_selling_advice_follows_the_driver_at_this_base() -> void:
 	assert_string_contains(guide.next_cue(card).text, "at the scale")
 	crew.units.back().hub = 17
 	assert_string_contains(guide.next_cue(card).text, "Haul Bug sells")
+	PlanetCfg.current = "ochre"
+	assert_string_contains(guide.next_cue(card).text, "Haul Bug sells them for glass")
+	crew.units.back().hub = 21
+	assert_string_contains(guide.next_cue(card).text, "at the scale for glass")
 
 
 func test_midgame_hire_needs_a_real_local_backlog_and_matches_the_bay() -> void:
