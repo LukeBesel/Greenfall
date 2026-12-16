@@ -3279,7 +3279,7 @@ msgstr "荒野：%s。"
 msgid "Seed Ark wave %d planted across Verdance. The Cradle drops a gift. Next wave: %d blooms."
 msgstr "シードアーク第%d波が Verdance じゅうに植えられた。Cradle号から贈り物が落ちてくる。次の波：花 %d 輪。"
 
-#: systems/bloom.gd:314
+#: systems/bloom.gd:316
 msgid "Verdance Bloom: %s. %s"
 msgstr "Verdance ブルーム：%s。%s"
 

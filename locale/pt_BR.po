@@ -3289,7 +3289,7 @@ msgstr "Natureza selvagem: %s."
 msgid "Seed Ark wave %d planted across Verdance. The Cradle drops a gift. Next wave: %d blooms."
 msgstr "Onda %d da Arca de Sementes plantada por Verdance. A Cradle solta um presente. Próxima onda: %d flores."
 
-#: systems/bloom.gd:314
+#: systems/bloom.gd:316
 msgid "Verdance Bloom: %s. %s"
 msgstr "Florada de Verdance: %s. %s"
 

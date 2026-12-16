@@ -311,7 +311,12 @@ func _celebrate(id: String) -> void:
 		# reward a single line and let the film have the radio and music.
 		EventBus.toast.emit(title + "  ·  " + reward, "story")
 	else:
-		EventBus.toast.emit(tr("Verdance Bloom: %s. %s") % [title, tr(str(ms.get("desc", "")))], "story")
+		var planet := PlanetCfg.current_or()
+		var detail := tr(str(ms.get("desc", "")))
+		var label := tr("Verdance Bloom: %s. %s") % [title, detail]
+		if planet != "verdance":
+			label = tr(PlanetCfg.name_of(planet)) + "  ·  " + title + "  ·  " + detail
+		EventBus.toast.emit(label, "story")
 		EventBus.toast.emit(reward, "hint")
 		Audio.play("fanfare", 0.9, -4.0)
 	if world and world.get("patch") != null:

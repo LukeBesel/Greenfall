@@ -185,3 +185,25 @@ func test_a_crew_milestone_leaves_the_camera_with_the_shuttle_until_touchdown() 
 	hop.flying = false
 	assert_false(bloom._busy_story(), "the next check can play the transmission")
 	bloom.free()
+
+
+func test_district_celebration_names_the_current_planet() -> void:
+	var previous := PlanetCfg.current
+	var bloom: Bloom = autofree(Bloom.new())
+	var notices: Array[String] = []
+	var collect := func(text: String, kind: String) -> void:
+		if kind == "story":
+			notices.append(text)
+	EventBus.toast.connect(collect)
+	for planet: String in PlanetCfg.ids():
+		PlanetCfg.current = planet
+		notices.clear()
+		bloom._celebrate("thriving_district")
+		assert_eq(notices.size(), 1)
+		assert_string_contains(str(notices), tr(PlanetCfg.name_of(planet)))
+		assert_string_contains(str(notices), tr("A District in Bloom"))
+		assert_string_contains(str(notices), tr("60% of the land round one base is fully green."))
+		if planet != "verdance":
+			assert_false(str(notices).contains("Verdance Bloom"))
+	EventBus.toast.disconnect(collect)
+	PlanetCfg.current = previous
