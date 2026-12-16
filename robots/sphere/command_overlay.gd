@@ -53,6 +53,7 @@ var worker_rows: Dictionary = {}
 
 
 func _ready() -> void:
+	EventBus.hex_cleaned.connect(_on_clear)
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)  # [v6screens] was set_anchors_preset: it kept a small size, so the top hints sat off the left edge
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_font = get_theme_default_font()
@@ -111,6 +112,8 @@ static func cluster(points: Array, cell_px: float) -> Array:
 func _process(_d: float) -> void:
 	var on: bool = cmd != null and cmd.is_active() and cmd.input_enabled and cmd.cam.input_enabled
 	visible = on
+	if not _finishes.is_empty():
+		_age_finishes(_d, on)
 	_opening = maxf(_opening - _d / 0.42, 0.0) if on and not Settings.reduced_motion else 0.0
 	if on:
 		queue_redraw()
@@ -477,6 +480,8 @@ func _draw() -> void:
 			hp.append(hp[0])
 			draw_polyline(hp, Color(1, 1, 1, 0.95), 3.0, true)
 			draw_polyline(hp, Color(zcol, 0.95), 1.5, true)
+	if not _finishes.is_empty():
+		_draw_finishes(cam, surf)
 	# Bales waiting for a Haul Bug: small squares.
 	var nb: int = 0
 	for b: Dictionary in crew.bales:
@@ -995,3 +1000,55 @@ func _draw_event(cam: Camera3D, surf: SphereSurface, here: Vector3, target: Vect
 		dots.push_front({"pos": at, "unit": cmd.crew.rescue})
 	_text(at + Vector2(0, 26), prefix + Waypoint.Badge.distance_text(OrbitUp.ground_dist(here, target)), 15, tint, true)
 	avoid.append(Rect2(at - Vector2(38, 15), Vector2(76, 48)))
+
+
+const Finish := preload("res://art/hex_finish.gd")
+var _finishes := {}
+
+
+func _on_clear(cell: int, _center: Vector3, _bonus: BigNum) -> void:
+	# Include distant robot clears even if ground audio and dust are muted.
+	if not cmd or not cmd.is_active() or not cmd.input_enabled or not cmd.cam.input_enabled:
+		return
+	if not cmd.grid or cell < 0 or cell >= cmd.grid.cell_count() or not cmd.in_signal(cell):
+		return
+	if _finishes.has(cell):
+		return
+	if _finishes.size() >= Finish.LIMIT:
+		_finishes.erase(_finishes.keys()[0])
+	_finishes[cell] = 0.0
+
+
+func _age_finishes(delta: float, on: bool) -> void:
+	if not on:
+		_finishes.clear()
+		return
+	for cell: int in _finishes.keys():
+		_finishes[cell] += delta / Finish.LIFE
+		if _finishes[cell] >= 1.0:
+			_finishes.erase(cell)
+
+
+func _draw_finishes(cam: Camera3D, surf: SphereSurface) -> void:
+	for cell: int in _finishes:
+		if not cmd.in_signal(cell):
+			continue
+		var poly := _hex(cam, surf, cell)
+		if poly.is_empty():
+			continue
+		var t: float = _finishes[cell]
+		var fade := 1.0 - smoothstep(0.62, 1.0, t)
+		var sweep := 1.0 if Settings.reduced_motion else minf(1.0, t * 1.65)
+		draw_colored_polygon(poly, Color(Finish.MINT, 0.24 * fade))
+		var segments := PackedVector2Array()
+		for i: int in poly.size():
+			var a := poly[i]
+			var b := poly[(i + 1) % poly.size()]
+			for start: Vector2 in [a, b]:
+				var tip := start.lerp((a + b) * 0.5, sweep)
+				segments.append(start)
+				segments.append(tip)
+				if sweep < 1.0:
+					draw_circle(tip, 2.1, Color(Finish.CORE, fade), true, -1.0, true)
+		draw_multiline(segments, Color(Finish.MINT, 0.3 * fade), 6.0, true)
+		draw_multiline(segments, Color(Finish.CORE, fade), 1.65, true)

@@ -2,6 +2,10 @@
 
 Lucas's latest direction applies throughout the five existing worlds. Start with Verdance. Keep [the 75 Mac observations](ROADMAP.md#walkthrough-checklist), [owner decisions](LUCAS_PLAN.md), [story](STORY_ARC.md) and [release checks](RELEASE_CHECK.md) linked to each build. Earlier Verdance-only notes describe the order of work. Each example is a game-wide test. Preserve existing saves, paid builds, names, music, equipment and progress. Keep weekly challenges out.
 
+## Performance and cleanup across all five worlds
+
+Measure cold start, Continue, travel, save time and the longest frame on Mac and Windows. Compare identical routes before and after changes, including a busy late save, idle bases and Juno at maximum zoom. Record CPU and GPU frame times, memory, storage and load stalls on low-end hardware. Prioritize measured bottlenecks. Remove duplicate processing, dead code and unused assets after checking scene references, dynamic loads, exports and old saves. Keep gameplay and accessibility tests green. A headless accelerated run cannot certify native performance.
+
 ## Next playable milestones
 
 1. **Find the way without help.** Start with a name before the film. Explain what Lumi carried, what happened to the Cradle and why healing a street brings home closer. Give one short active goal with a reason, a world target and an action. Demonstrate pickup, bale, incinerator, first useful self-upgrade and parts through junk. Only Lumi and the dedicated Parts Finder find Parts. Verify Lift I within 80 m. Teach Juno, flags, music, Codex, Locker and crew at first use. Let the player replay a missed hint. A new player should be able to explain what to do after stepping away.

@@ -105,3 +105,76 @@ func test_survey_title_distinguishes_travel_from_world_cleanup() -> void:
 		job["text"] = "Next stop, Bus Depot. Pick it at the rocket."
 		assert_eq(ObjectiveCard.title_of(job), job.short)
 		assert_eq(ObjectiveCard.title_of(job, true), job.text)
+
+
+func test_clear_ribbon_tracks_each_real_edge_including_pentagons() -> void:
+	var grid := SphereGrid.for_hex_size(1)
+	var surf := SphereSurface.new(grid.radius_m)
+	surf.height_fn = func(d: Vector3) -> float: return d.x * 1.2
+	var forms := {}
+	for cell: int in grid.cell_count():
+		var corners := grid.corners(cell)
+		if forms.has(corners.size()):
+			continue
+		forms[corners.size()] = true
+		var pos := surf.ground(grid.centers[cell])
+		var mesh := CommandOverlay.Finish.ribbon(surf, corners, pos)
+		assert_eq(mesh.get_surface_count(), 1)
+		var arrays := mesh.surface_get_arrays(0)
+		var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		for i: int in corners.size():
+			var at := i * 16
+			assert_almost_eq((points[at] + points[at + 1]) / 2.0 + pos,
+				surf.ground(corners[i]) + corners[i] * 0.19, Vector3.ONE * 0.001)
+	assert_true(forms.has(5) and forms.has(6))
+
+
+func test_juno_only_keeps_live_visible_clear_events_for_one_pulse() -> void:
+	var overlay := CommandOverlay.new()
+	var command: SphereCommand = autofree(SphereCommand.new())
+	command.grid = SphereGrid.for_hex_size(1)
+	command.cam = autofree(SphereCam.new())
+	overlay.cmd = command
+	add_child_autofree(overlay)
+	var fire := func(cell: int) -> void:
+		EventBus.hex_cleaned.emit(cell, Vector3.UP, BigNum.from_float(1))
+	fire.call(0)
+	assert_true(overlay._finishes.is_empty())
+	command.cam.view = "command"
+	command.coverage = SphereCommand.SignalMask.new(command.grid)
+	fire.call(1)
+	assert_true(overlay._finishes.is_empty(), "no sources means no signal")
+	command.coverage = null
+	fire.call(1)
+	overlay._process(0.4)
+	fire.call(1)
+	assert_gt(float(overlay._finishes[1]), 0.0, "a duplicate event cannot rewind the trace")
+	for i: int in 20:
+		fire.call(i)
+	assert_eq(overlay._finishes.size(), CommandOverlay.Finish.LIMIT)
+	overlay._process(CommandOverlay.Finish.LIFE)
+	assert_true(overlay._finishes.is_empty())
+	fire.call(0)
+	command.cam.view = "follow"
+	overlay._process(0.01)
+	assert_true(overlay._finishes.is_empty())
+
+
+func test_world_finish_expires_and_ignores_distant_clears() -> void:
+	var stage := Node3D.new()
+	add_child_autofree(stage)
+	var cam := Camera3D.new()
+	stage.add_child(cam)
+	cam.make_current()
+	var grid := SphereGrid.for_hex_size(2)
+	var surf := SphereSurface.new(grid.radius_m)
+	var center := surf.ground(grid.centers[12])
+	cam.global_position = center + Vector3.UP * 150.0
+	CommandOverlay.Finish.play(stage, grid, surf, 12, center)
+	assert_eq(stage.get_child_count(), 1)
+	cam.global_position = center + Vector3.UP * 5.0
+	CommandOverlay.Finish.play(stage, grid, surf, 12, center)
+	assert_eq(stage.get_child_count(), 2)
+	await get_tree().create_timer(CommandOverlay.Finish.LIFE + 0.15).timeout
+	await get_tree().process_frame
+	assert_eq(stage.get_child_count(), 1)

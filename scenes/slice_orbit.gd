@@ -497,6 +497,8 @@ func on_hex_clean(hid: int, quiet: bool = false, report: Dictionary = {}, by_lum
 	var patch: Patch = w.get("patch")
 	if not quiet:  # [orbC]
 		FeelFx.hex_done(center, field.hex_size * 1.1, gain)
+	if cam and cam.view == "follow" and patch:
+		preload("res://art/hex_finish.gd").play(w, globe.grid, globe.surface, hid, center)
 	EventBus.hex_cleaned.emit(hid, center, bonus)
 	if first:
 		if not report.is_empty():
