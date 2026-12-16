@@ -2101,6 +2101,7 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 	var dt := 3.0 * _tick_s()
 	var town_route := _town_route()
 	var boarding := town_route and what == "the rocket boarding ramp"
+	var approach_pending := boarding and _flat(to.call() - from_pos).length() > 48.0
 	# The first marked block may be beyond an entire dome. A local
 	# search can trap the keyboard walker in a courtyard on the way out.
 	var distant_block := town_route and scoop and Homeward.current_planet() > 0 and _flat(to.call() - from_pos).length() > 25.0
@@ -2110,7 +2111,7 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 	if distant_block:
 		max_s = maxf(max_s, 75.0)
 	if distant_block or (boarding and _flat(to.call() - from_pos).length() > 20.0):
-		path = _plan_path(to.call(), true)
+		path = _plan_path(to.call(), true, false, boarding)
 		print("%s approach to %s, %d points" % [TAG, what, path.size()])
 	var corner := Vector3.INF
 	_trail.clear()
@@ -2152,6 +2153,16 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 			await _frames(4)
 			return
 		var tgt: Vector3 = to.call()
+		# The first search on a long trip ends before the yard loads.
+		# Plan again on open ground once the whole landing site fits.
+		if approach_pending and _flat(tgt - _p.global_position).length() < 44.0:
+			approach_pending = false
+			var approach := _plan_path(tgt, true, false, true)
+			if not approach.is_empty():
+				path = approach
+				still = 0.0
+				side = 0.0
+				print("%s landing site approach, %d points" % [TAG, path.size()])
 		# [v9a] Blocked: look at the ground round him as a player does and take the way round (a path
 		# over a 0.5 m map of what stands at knee to chest height, his body's width clear). Pushing
 		# straight on and stepping aside left and right paced him along a knee-high salvage prop for
@@ -2165,7 +2176,7 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 			# A picks up a nearby bale instead of jumping over it. Plan
 			# around the same solid bales that stopped the controller walk.
 			avoid_bales = _full and shared_hop and _p.nearest_loose_cube() != null
-			path = _plan_path(tgt, whole_lot, avoid_bales)
+			path = _plan_path(tgt, whole_lot, avoid_bales, boarding)
 			corner = _p.global_position if whole_lot and path.is_empty() else Vector3.INF
 			print("%s note: %s: blocked at %s, a way round %d points long" % [TAG, what, _yard(_p.global_position).split(" =")[0], path.size()])
 		# At 4x with Tread Speed II, three frames cover 1.10 m. Steering
@@ -2273,7 +2284,7 @@ static var _steer_log: bool = false
 ## [v9a] A way round from Lumi toward `target` over a 0.5 m map (31 m across) of what stands from
 ## knee to chest height, his body's width clear, on land: waypoints (each 1 m or so) to the free
 ## cell nearest the target. Empty if none gets nearer than he is.
-static func _plan_path(target: Vector3, whole_lot := false, avoid_bales := false) -> Array[Vector3]:
+static func _plan_path(target: Vector3, whole_lot := false, avoid_bales := false, boarding := false) -> Array[Vector3]:
 	var hover := _p.can_hover_water()
 	var out: Array[Vector3] = []
 	var space: PhysicsDirectSpaceState3D = _p.get_world_3d().direct_space_state
@@ -2287,7 +2298,9 @@ static func _plan_path(target: Vector3, whole_lot := false, avoid_bales := false
 	if _town_route() or avoid_bales:
 		# Match the player's cylinder and allow for keyboard cornering.
 		var body := CylinderShape3D.new()
-		body.radius = Patch.BODY_R + 0.15
+		# A tight shortcut beside a sloping glasshouse traps the keyboard walker.
+		# Leave room to steer around the whole dome when returning to the ship.
+		body.radius = Patch.BODY_R + (0.42 if boarding else 0.15)
 		body.height = 0.95
 		height = 0.25 + body.height * 0.5
 		q.shape = body
@@ -2338,6 +2351,13 @@ static func _plan_path(target: Vector3, whole_lot := false, avoid_bales := false
 			q.transform = Transform3D(fr, _so.globe.terrain.ground(c.normalized()) + u * height)
 			var clear := true
 			for hit: Dictionary in space.intersect_shape(q, 4):
+				# The downhill edge of a wide cylinder can intersect the ground
+				# on walkable slopes. Only ignore streamed terrain in this route
+				# query. The motor, shore test and collision steering still apply.
+				if boarding:
+					var collider := hit.get("collider") as Node
+					if collider and collider.get_parent() and collider.get_parent().get_parent() is SphereStreamer:
+						continue
 				if avoid_bales or not (hit.get("collider") is JunkCube):
 					clear = false
 					break

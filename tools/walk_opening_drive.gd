@@ -1588,6 +1588,25 @@ static func _drive_goal_ready(dest: int) -> bool:
 		and Homeward.cost_ok(offer.cost)
 
 
+## Read the departure slot again after the new planet has autosaved.
+## Crew may finish tiles while Lumi boards, so only count regressions fail.
+static func _check_departure_slot(slot: int, planet: String, counts: Vector2i, awake: Array[int], roster: Array) -> void:
+	SaveManager.finish_write()
+	var orbit: Dictionary = SaveManager.read_save(SaveManager.slot_path(slot)).get("orbit", {})
+	var pct: Array = orbit.get("crew_regions", {}).get("pct", [])
+	WalkOpening._check(SaveManager.slot != slot and orbit.get("planet_id") == planet
+		and pct.size() == 2 and int(pct[1]) == counts.y and int(pct[0]) >= counts.x,
+		"%s kept at least %d/%d cleared tiles in its own slot" % [planet, counts.x, counts.y])
+	for site: int in awake:
+		if not orbit.get("hub_plan", {}).get(str(site), {}).get("woken", false):
+			WalkOpening._check(false, "%s lost repaired base %d after flight" % [planet, site])
+			return
+	WalkOpening._check(true, "%s kept %d repaired bases" % [planet, awake.size()])
+	var saved: Array = _assembly({}, orbit.get("robots", {}).get("robots", [])).roster
+	WalkOpening._check(saved.slice(0, roster.size()) == roster,
+		"%s kept all %d workers with their names, jobs, tiers and home bases" % [planet, roster.size()])
+
+
 static func _outer_landing(mode: String) -> void:
 	var dest := 3 if mode in ["tidewell-rime", "rime-pad"] else 4
 	var intro := "rime_camp" if dest == 3 else "anvil_gate"
@@ -1599,10 +1618,21 @@ static func _outer_landing(mode: String) -> void:
 			and (Homeward.unlocked(dest) or _drive_goal_ready(dest)), "Continue keeps the route open to " + planet)
 		if not WalkOpening._fails.is_empty():
 			return
+		var sm := WalkOpening._so.sites.sm
+		var origin := sm.planet_id
+		var slot := SaveManager.slot
+		var counts := sm.planet_counts()
+		var awake: Array[int] = []
+		for entry: Dictionary in HubPlan.entries(origin):
+			var site := int(entry.site)
+			if HubPlan.woken(site):
+				awake.append(site)
+		var roster: Array = _assembly({}, WalkOpening._so.crews.crew.units).roster
 		await _fly(dest, false, {})
 		_started = Towns._now()
 		if not WalkOpening._fails.is_empty():
 			return
+		_check_departure_slot(slot, origin, counts, awake, roster)
 		await WalkOpening._wait(func() -> bool: return WalkOpening._ob.revealed and WalkOpening._card() != "", 45.0)
 	WalkOpening._check(Homeward.current_planet() == dest and WalkOpening._ob.current().get("id") == intro
 		and WalkOpening._card() != "", planet + " introduces the three marked hexes")
