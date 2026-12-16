@@ -134,7 +134,10 @@ func raw_height(dir: Vector3) -> float:
 
 ## Terrain height (m above R) for a unit direction, sites included.
 func height(dir: Vector3) -> float:
-	var h: float = raw_height(dir)
+	# Inside a pad the tangent plane completely replaces the noise and
+	# interpolated cell elevation. Only sample them if they can contribute.
+	var h := 0.0
+	var resolved := false
 	for s: Dictionary in sites:
 		var sd: Vector3 = s["dir"]
 		var c: float = sd.dot(dir)
@@ -145,8 +148,12 @@ func height(dir: Vector3) -> float:
 		var hp: float = (R + float(s["h0"])) / maxf(c, 0.5) - R
 		var fl: float = float(s["flat"])
 		var k: float = smoothstep(fl, fl + float(s["blend"]), dist)
-		h = lerpf(hp, h, k)
-	return h
+		if k == 0.0:
+			h = hp
+		else:
+			h = lerpf(hp, h if resolved else raw_height(dir), k)
+		resolved = true
+	return h if resolved else raw_height(dir)
 
 
 ## Ground point (world, planet centred at the origin) for a unit direction.

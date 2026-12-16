@@ -313,3 +313,34 @@ func test_clean_threshold_includes_packed_five_percent_and_no_larger_float() -> 
 	assert_false(cells.is_dirty(0))
 	assert_false(SphereCells.clean_left(cells.junk[1]))
 	assert_true(cells.is_dirty(1))
+
+
+class CountedTerrain extends SphereTerrain:
+	var samples := 0
+
+	func raw_height(dir: Vector3) -> float:
+		samples += 1
+		return super.raw_height(dir)
+
+
+func test_flat_pad_skips_natural_height_but_keeps_the_blend_ring() -> void:
+	var grid := _grid(4)
+	var terrain := CountedTerrain.new(grid)
+	var elevations := PackedFloat32Array()
+	elevations.resize(grid.cell_count())
+	for i: int in elevations.size():
+		elevations[i] = sin(i * 0.8)
+	terrain.set_cell_elevation(elevations, 3.0)
+	var pad := terrain.reserve_site(100, 24.0, 12.0)
+	var normal: Vector3 = pad.dir
+	var axis := normal.cross(Vector3.UP).normalized()
+	for metres: float in [0.0, 10.0, 23.9, 24.0, 24.1, 31.0, 35.9, 36.0, 36.1, 55.0]:
+		var dir := normal.rotated(axis, metres / terrain.R)
+		var c := normal.dot(dir)
+		var plane := (terrain.R + float(pad.h0)) / c - terrain.R
+		var weight := smoothstep(24.0, 36.0, acos(clampf(c, -1.0, 1.0)) * terrain.R)
+		var natural := terrain.raw_height(dir)
+		var expected := natural if c < float(pad.cos_out) else lerpf(plane, natural, weight)
+		terrain.samples = 0
+		assert_eq(terrain.height(dir), expected, "same surface at %s m" % metres)
+		assert_eq(terrain.samples, 0 if weight == 0.0 else 1, "noise calls at %s m" % metres)

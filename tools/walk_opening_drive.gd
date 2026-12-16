@@ -1814,8 +1814,10 @@ static func _yard_flight(order: int) -> void:
 		"the landing gives a local repair goal at " + town)
 	var yard := FarYard.of(WalkOpening._w)
 	var landed := Towns._now()
+	var landed_ms := Time.get_ticks_msec()
 	await WalkOpening._wait(func() -> bool: return yard.depot(target) != null, 180.0)
-	WalkOpening._check(yard.depot(target) != null, "the arrival scale is ready after %.1f game seconds" % (Towns._now() - landed))
+	WalkOpening._check(yard.depot(target) != null, "the arrival scale is ready after %.1f game seconds (%d ms elapsed)"
+		% [Towns._now() - landed, Time.get_ticks_msec() - landed_ms])
 	print("%s %s | %s | %s" % [TAG, town, WalkOpening._card(), WalkOpening._card(true)])
 	if sites.sm.planet_id in ["tidewell", "rime", "anvil"]:
 		_save("%s_%d_arrival" % [sites.sm.planet_id, order])

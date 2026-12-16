@@ -2,6 +2,19 @@
 
 Targets, presets, how to measure, and what the draw-call pass changed.
 
+## Flat landing pads
+
+On a fully flat pad, `SphereTerrain.height` can use the tangent plane without sampling either noise layer or looking up a grid triangle. In the transition ring retain the original interpolation and site order. `test_flat_pad_skips_natural_height_but_keeps_the_blend_ring` checks both the result and the number of natural height samples at the boundaries.
+
+An isolated Godot 4.7.2 headless comparison against 920c4064 used a level 5 grid at 10 m, default seed, cell elevations `sin(i * 0.8)` scaled by 8 m and a site at cell 100 with an 82 m pad and 40 m blend. For each version collect `ground` in a PackedVector3Array over a 249 × 249 grid centred on the site, half-metre spacing along the local tangent axes. Run four pairs, alternating the first version. All 62,001 positions matched exactly each time.
+
+| Sampling time in ms | Run 1 | Run 2 | Run 3 | Run 4 | Median |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Previous | 728.0 | 668.9 | 683.8 | 711.6 | 697.7 |
+| Deferred terrain sampling | 136.5 | 113.2 | 147.2 | 142.5 | 139.5 |
+
+The measurements exclude physics, streaming and scene creation. Recheck actual arrival latency from the same save with `--walk-opening-drive=rime-fly --walk-yard-order=7 --load-report` at normal speed. Separate the elapsed milliseconds on the scale-ready line from simulated game time. The earlier accelerated flight took 428 frames for the reach check, including yields, and reported 41.2 game seconds from landing to scale availability.
+
 ## Waiting crews · December 12
 
 After an unrestricted search of a yard finds no work, the next retry checks the same cells for new debris. A possible job still starts a fresh nearest-first search. The two banks at Bellford retain their own routing. A completed painted order remains saved and can reopen.
