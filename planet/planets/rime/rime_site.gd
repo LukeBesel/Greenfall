@@ -47,6 +47,7 @@ var _rn := FastNoiseLite.new()
 var _pools_mi: Array[MeshInstance3D] = []
 var _steam: Array[CPUParticles3D] = []
 var _decks: Array[Vector3] = []
+var _ice_bounds: Array[AABB] = []
 var _ice_b: Dictionary = {}  # group -> PropBatch.Batch of glassy ice (custom material, not kit)
 ## Per-hub re-dress (opts.hub.variant): 1 mirrors and turns the feature layout, swaps paints/props.
 var variant: int = 0
@@ -122,6 +123,7 @@ func _make(p_site: String, seed_v: int, r: float) -> void:
 		_:
 			if RimeBases.has(site_id):
 				RimeBases.build(self)
+	_ice_bounds.clear()
 	for g: String in _ice_b:
 		(_ice_b[g] as PropBatch.Batch).flush(_groups[g])
 
@@ -323,9 +325,28 @@ func _floe(variant_id: int) -> ArrayMesh:
 	return mesh
 
 
-## Ice boulders and tilted pressure slabs round the pad (glassy prop ice).
+## A pressure break lifts one end of a plate. Smaller shards lean into
+## the same split, with their low ends embedded in the drift.
+func _pressure_break(p: Vector3, size: float, yaw: float, k: int) -> void:
+	var along := Basis(Vector3.UP, deg_to_rad(yaw))
+	var pitch := 28.0 + float(k * 17 % 31)
+	var lean := float(k * 13 % 23) - 11.0
+	var count := 2 + k % 2
+	for j in count:
+		var offset := along * Vector3((j - 0.5) * 0.38, 0, -j * 0.32) * size
+		var root := p + offset
+		var extent := Vector3(1.7 - 0.26 * j, 0.62 - 0.08 * j, 1.65 - 0.36 * j)
+		var reach := extent.x * size * 0.61
+		if _in_flat(root, reach) or in_keep(root, reach):
+			continue
+		root.y = minf(p.y, ground_y(root.x, root.z) - 0.22)
+		var angle := Vector3(pitch - j * 8.0, yaw + j * lean, lean - j * 7.0)
+		_ice_add("always", _floe(k + j), _lxf(root, angle, extent * size), _ice_mat("frost" if j == 0 else "clear"))
+
+
 func _ice_rocks() -> void:
-	var a := TideProps.builder(self, "always")
+	# Preserve the seed formerly consumed by the empty kit builder.
+	_rng.randi()
 	for k: int in 48:
 		var ang: float = _rng.randf() * TAU
 		var d: float = _rng.randf_range(pad_r + 5.0, radius * 0.9)
@@ -337,7 +358,7 @@ func _ice_rocks() -> void:
 		if k % 3 == 0:
 			_ice_add("always", _floe(int(k / 3.0)), _lxf(p, Vector3(_rng.randf_range(-35, 35), _rng.randf() * 360.0, _rng.randf_range(-30, 30)), Vector3(s * 2.2, s * 0.5, s * 1.6)), _ice_mat("clear"))
 		else:
-			_ice_add("always", _lumpy(k % 5, 0.4, 1.8), _lxf(p, Vector3(0, _rng.randf() * 360.0, 0), Vector3(s * 1.2, s * 0.7, s)), _ice_mat("frost" if k % 2 == 0 else "ice"))
+			_pressure_break(p, s, _rng.randf() * 360.0, k)
 	# Pressure ridges: rows of tilted slabs shoved up where the ridge noise peaks.
 	var placed: int = 0
 	for k: int in 400:
@@ -353,7 +374,6 @@ func _ice_rocks() -> void:
 		var sz := Vector3(_rng.randf_range(1.6, 3.4), _rng.randf_range(0.3, 0.6), _rng.randf_range(1.2, 2.4))
 		var yaw: float = rad_to_deg(atan2(_rn.get_noise_2d(p.x * 1.3 + 1.0, p.z) - _rn.get_noise_2d(p.x * 1.3 - 1.0, p.z), _rn.get_noise_2d(p.x * 1.3, p.z + 1.0) - _rn.get_noise_2d(p.x * 1.3, p.z - 1.0)))
 		_ice_add("always", _floe(placed), _lxf(p, Vector3(_rng.randf_range(25, 60), yaw, _rng.randf_range(-12, 12)), sz), _ice_mat("clear" if k % 3 == 0 else "ice"))
-	TideProps.flush(self, a, "always")
 
 
 func _steam_at(p: Vector3, r: float) -> void:
@@ -464,7 +484,11 @@ func _tank(a: KitMesh.Builder, c: Vector3, yaw: float, ln: float, r: float, pain
 		TideProps.pipe(a, o, bs, Vector3(-ln * 0.5, 0.12, sd * r * 0.8), Vector3(ln * 0.5, 0.12, sd * r * 0.8), 0.12, TideProps.m(self, "steel"), 8)
 	TideProps.ladder(a, o, bs, Vector3(ln * 0.2, 0.1, r + 0.15), Vector3(ln * 0.2, r * 2.0 + 0.5, r * 0.4 + 0.15), 0.5, Vector3(0, 0, 1), TideProps.m(self, "steel"))
 	TideProps.pipe(a, o, bs, Vector3(0, r * 2.0 + 0.45, 0), Vector3(0, r * 2.0 + 0.85, 0), 0.25, TideProps.m(self, "steel"), 10)
-	_ice_add("always", _lumpy(1, 0.3, 1.5), Transform3D(bs * Basis.from_scale(Vector3(ln * 0.35, 0.18, r * 0.6)), o + bs * Vector3(0, r * 2.0 + 0.45, 0)), _ice_mat("frost"))
+	var cap := Vector3(0, r * 2.0 + 0.85, 0)
+	TideProps.pipe(a, o, bs, cap, cap + Vector3.UP * 0.075, 0.33, TideProps.m(self, "dark"), 12)
+	for side: float in [-1.0, 1.0]:
+		var band := Vector3(side * ln * 0.32, r + 0.5, 0)
+		TideProps.pipe(a, o, bs, band - Vector3.RIGHT * 0.05, band + Vector3.RIGHT * 0.05, r + 0.045, TideProps.m(self, "steel_plain"), 20)
 	TideProps.solid_box(_groups["always"], o, bs, Vector3(0, r + 0.5, 0), Vector3(ln, r * 2.0 + 1.0, r * 2.0))
 
 
@@ -521,7 +545,28 @@ func _dome(a: KitMesh.Builder, ruin: KitMesh.Builder, grn: KitMesh.Builder, c: V
 	TideProps.solid_cyl(_groups["always"], o, bs, Vector3.ZERO, Vector3(0, r, 0), r)
 
 
+# Test once while building the site, before the scatter is instanced.
+# Keep the random yaw draw even for discarded props to preserve the layout.
+func _place_debris(heap: Array[Transform3D], p: Vector3, toppled := false) -> void:
+	var rotation_frame := Basis(Vector3.UP, _rng.randf() * TAU)
+	if toppled:
+		rotation_frame = rotation_frame.rotated(Vector3.RIGHT, _rng.randf_range(-0.5, 0.5))
+	if _room_for_debris(p, 0.65):
+		heap.append(Transform3D(rotation_frame, p))
+
+
+func _room_for_debris(p: Vector3, radius: float) -> bool:
+	if in_keep(p, radius):
+		return false
+	var prop := AABB(p - Vector3(radius, 0.0, radius), Vector3(radius * 2.0, 1.35, radius * 2.0))
+	for bounds in _ice_bounds:
+		if bounds.intersects(prop):
+			return false
+	return true
+
+
 func _ice_add(group: String, mesh: Mesh, xf: Transform3D, mat: Material) -> void:
+	_ice_bounds.append(xf * mesh.get_aabb())
 	if not _ice_b.has(group):
 		_ice_b[group] = PropBatch.Batch.new()
 	(_ice_b[group] as PropBatch.Batch).add(mesh, xf, mat)
@@ -554,20 +599,46 @@ func _mast(a: KitMesh.Builder, grn: KitMesh.Builder, c: Vector3, h: float) -> vo
 func _snowcat(a: KitMesh.Builder, grn: KitMesh.Builder, c: Vector3, yaw: float, paint: String) -> void:
 	var bs := Basis(Vector3.UP, yaw)
 	var o: Vector3 = c + Vector3(0, ground_y(c.x, c.z), 0)
+	var rubber := TideProps.m(self, "dark")
+	var metal := TideProps.m(self, "steel_plain")
+	var enamel := TideProps.m(self, paint)
+	var glass := TideProps.m(self, "glass")
+	var red := TideProps.m(self, "red")
+	# A recessed cab, overhanging visor and short engine bonnet.
+	TideProps.box(a, o, bs, Vector3(0, 1.16, -0.14), Vector3(2.25, 0.68, 3.7), enamel, Vector3.ZERO, 0.16)
+	TideProps.box(a, o, bs, Vector3(0, 1.98, -0.6), Vector3(2.04, 1.12, 2.02), rubber, Vector3.ZERO, 0.13)
+	TideProps.box(a, o, bs, Vector3(0, 2.56, -0.6), Vector3(2.25, 0.14, 2.27), enamel, Vector3.ZERO, 0.06)
+	TideProps.box(a, o, bs, Vector3(0, 2.69, 0.17), Vector3(1.76, 0.13, 0.16), metal)
+	TideProps.box(a, o, bs, Vector3(0, 1.52, 1.04), Vector3(1.05, 0.09, 0.84), metal)
+	for k: int in 6:
+		TideProps.box(a, o, bs, Vector3(0, 1.57, 0.76 + k * 0.11), Vector3(0.93, 0.025, 0.06), rubber)
 	for sd: float in [-1.0, 1.0]:
-		TideProps.box(a, o, bs, Vector3(sd * 1.15, 0.5, 0), Vector3(0.75, 0.95, 4.0), TideProps.m(self, "dark"), Vector3.ZERO, 0.3)
+		var x := sd * 1.15
+		TideProps.box(a, o, bs, Vector3(x, 0.49, 0), Vector3(0.75, 0.95, 4.0), rubber, Vector3.ZERO, 0.3)
+		TideProps.box(a, o, bs, Vector3(x, 1.04, 0), Vector3(0.9, 0.12, 3.89), enamel, Vector3.ZERO, 0.05)
 		for k: int in 12:
-			TideProps.box(a, o, bs, Vector3(sd * 1.15, 0.03, -1.65 + k * 0.3), Vector3(0.8, 0.08, 0.12), TideProps.m(self, "steel"), Vector3.ZERO, 0.02)
+			for y: float in [0.04, 0.94]:
+				TideProps.box(a, o, bs, Vector3(x, y, -1.65 + k * 0.3), Vector3(0.82, 0.08, 0.12), metal)
 		for k: int in 4:
-			TideProps.pipe(a, o, bs, Vector3(sd * 1.55, 0.45, -1.3 + k * 0.86), Vector3(sd * 1.6, 0.45, -1.3 + k * 0.86), 0.3, TideProps.m(self, "steel"), 10)
-	TideProps.box(a, o, bs, Vector3(0, 1.2, -0.2), Vector3(2.4, 0.8, 3.8), TideProps.m(self, paint), Vector3.ZERO, 0.22)
-	TideProps.box(a, o, bs, Vector3(0, 2.05, -0.6), Vector3(2.1, 1.0, 2.0), TideProps.m(self, paint), Vector3.ZERO, 0.25)
-	TideProps.box(a, o, bs, Vector3(0, 2.1, 0.42), Vector3(1.8, 0.7, 0.08), TideProps.m(self, "glass"), Vector3(-15, 0, 0), 0.02)
-	for sd: float in [-1.0, 1.0]:
-		TideProps.box(a, o, bs, Vector3(sd * 1.06, 2.1, -0.6), Vector3(0.06, 0.6, 1.5), TideProps.m(self, "glass"), Vector3.ZERO, 0.01)
-		TideProps.pipe(grn, o, bs, Vector3(sd * 0.7, 1.2, 1.72), Vector3(sd * 0.7, 1.2, 1.78), 0.14, TideProps.m(self, "lamp_warm"), 10)
-	TideProps.box(a, o, bs, Vector3(0, 2.62, -0.6), Vector3(1.6, 0.14, 0.3), TideProps.m(self, "steel"))
-	TideProps.box(a, o, bs, Vector3(0, 0.9, 2.1), Vector3(2.8, 0.7, 0.2), TideProps.m(self, "ledger"), Vector3(-20, 0, 0), 0.06)  # plough blade
+			var axle := Vector3(sd * 1.51, 0.46, -1.29 + k * 0.86)
+			var out := Vector3.RIGHT * sd
+			TideProps.pipe(a, o, bs, axle, axle + out * 0.06, 0.34, metal, 12)
+			TideProps.pipe(a, o, bs, axle + out * 0.06, axle + out * 0.09, 0.26, rubber, 12)
+			TideProps.pipe(a, o, bs, axle + out * 0.09, axle + out * 0.14, 0.13, enamel, 8)
+		for end: float in [-1.0, 1.0]:
+			TideProps.box(a, o, bs, Vector3(sd * 0.45, 2.05, -0.6 + end * 1.018), Vector3(0.84, 0.76, 0.04), glass)
+			TideProps.box(a, o, bs, Vector3(sd * 1.03, 2.05, -0.6 + end * 0.44), Vector3(0.045, 0.74, 0.82), glass)
+			TideProps.box(a, o, bs, Vector3(x, 0.49, end * 2.0), Vector3(0.81, 0.09, 0.06), metal)
+		TideProps.box(a, o, bs, Vector3(sd * 1.04, 1.52, -0.6), Vector3(0.08, 0.29, 1.76), enamel)
+		TideProps.box(a, o, bs, Vector3(sd * 1.1, 1.59, -0.99), Vector3(0.06, 0.05, 0.25), rubber)
+		TideProps.pipe(a, o, bs, Vector3(sd, 2.28, 0.29), Vector3(sd * 1.36, 2.36, 0.29), 0.033, metal, 6)
+		TideProps.box(a, o, bs, Vector3(sd * 1.36, 2.25, 0.29), Vector3(0.17, 0.31, 0.09), rubber)
+		TideProps.box(a, o, bs, Vector3(sd * 0.79, 1.2, -1.99), Vector3(0.33, 0.15, 0.1), red)
+		TideProps.box(a, o, bs, Vector3(sd * 0.79, 1.24, 1.7), Vector3(0.44, 0.34, 0.13), rubber)
+		TideProps.pipe(grn, o, bs, Vector3(sd * 0.79, 1.24, 1.76), Vector3(sd * 0.79, 1.24, 1.8), 0.12, TideProps.m(self, "lamp_warm"), 10)
+		TideProps.pipe(a, o, bs, Vector3(sd * 0.64, 1, 1.47), Vector3(sd * 0.64, 0.56, 2.28), 0.09, metal, 8)
+	TideProps.box(a, o, bs, Vector3(0, 0.56, 2.29), Vector3(3.35, 0.94, 0.21), TideProps.m(self, "ledger"), Vector3(-20, 0, 0), 0.06)
+	TideProps.box(a, o, bs, Vector3(0, 0.13, 2.49), Vector3(3.38, 0.18, 0.16), metal, Vector3(-20, 0, 0))
 	TideProps.solid_box(_groups["always"], o, bs, Vector3(0, 1.3, 0), Vector3(3.0, 2.6, 4.4))
 
 
@@ -605,7 +676,13 @@ func _site_camp() -> void:
 			continue
 		p.y = ground_y(p.x, p.z)
 		var s: float = _rng.randf_range(0.6, 1.1)
-		TideProps.box(a, p, Basis(), Vector3(0, s * 0.35, 0), Vector3(s, s * 0.7, s * 1.3), TideProps.m(self, cols[k % 5]), Vector3(0, _rng.randf() * 90.0, 0))
+		var frame := Basis(Vector3.UP, _rng.randf() * PI * 0.5)
+		if not _room_for_debris(p, s * 0.85):
+			continue
+		TideProps.box(ruin, p, frame, Vector3(0, s * 0.35, 0), Vector3(s, s * 0.7, s * 1.3), TideProps.m(self, cols[k % 5]), Vector3.ZERO, 0.06)
+		for side: float in [-1.0, 1.0]:
+			TideProps.box(ruin, p, frame, Vector3(0, s * 0.35, side * s * 0.39), Vector3(s + 0.025, s * 0.7 + 0.025, 0.055), TideProps.m(self, "dark"))
+
 	var pts: Array[Transform3D] = []
 	for k: int in 12:
 		var ang: float = _rng.randf() * TAU
@@ -614,8 +691,8 @@ func _site_camp() -> void:
 		if _on_deck(p):
 			continue
 		p.y = ground_y(p.x, p.z)
-		pts.append(Transform3D(Basis(Vector3.UP, _rng.randf() * TAU), p))
-	_scatter_models(["Barrel_01", "barrel_03", "propane_tank", "metal_toolbox", "wooden_crate_02", "small_lpg_tank"], pts, _groups["always"], 200.0)
+		_place_debris(pts, p)
+	_scatter_models(["Barrel_01", "barrel_03", "propane_tank", "metal_toolbox", "wooden_crate_02", "small_lpg_tank"], pts, _groups["ruin"], 200.0)
 	var sl := Vector3(-3.0, 0, 6.0)
 	sl.y = ground_y(sl.x, sl.z)
 	TideProps.box(a, sl, Basis(Vector3.UP, 0.6), Vector3(0, 0.45, 0), Vector3(1.2, 0.12, 2.6), TideProps.m(self, "timber"))
@@ -651,7 +728,7 @@ func _site_camp() -> void:
 		if _on_deck(p):
 			continue
 		p.y = ground_y(p.x, p.z) - 0.1
-		heap.append(Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).rotated(Vector3.RIGHT, _rng.randf_range(-0.5, 0.5)), p))
+		_place_debris(heap, p, true)
 	_scatter_models(["Barrel_01", "old_tyre", "trashbag", "wooden_crate_02", "metal_trash_can", "cardboard_box_01", "rusted_wheel_rim_01", "metal_jerrycan"], heap, _groups["ruin"], 200.0)
 	for k: int in 8:
 		var p := Vector3(_rng.randf_range(-14, 14), 0, _rng.randf_range(-12, 14))
@@ -713,7 +790,7 @@ func _site_derrick() -> void:
 		var d: float = _rng.randf_range(6.0, 20.0)
 		var p := Vector3(cos(ang) * d, 0, sin(ang) * d)
 		p.y = ground_y(p.x, p.z) - 0.1
-		heap.append(Transform3D(Basis(Vector3.UP, _rng.randf() * TAU), p))
+		_place_debris(heap, p)
 	_scatter_models(["Barrel_01", "rusted_wheel_rim_02", "old_tyre", "metal_jerrycan", "can_rusted"], heap, _groups["ruin"], 200.0)
 	# Restored: a warm geothermal vent at the foot, lamps; future: white tap pod with light lines.
 	TideProps.pipe(grn, o, bs, Vector3(0, 2.3, 0), Vector3(0, 2.5, 0), 1.2, TideProps.m(self, "lamp_warm"), 18)
@@ -790,7 +867,7 @@ func _site_borehole() -> void:
 		var d: float = _rng.randf_range(r + 4.0, 24.0)
 		var p := Vector3(cos(ang) * d, 0, sin(ang) * d)
 		p.y = ground_y(p.x, p.z) - 0.1
-		heap.append(Transform3D(Basis(Vector3.UP, _rng.randf() * TAU), p))
+		_place_debris(heap, p)
 	_scatter_models(["Barrel_01", "rusted_wheel_rim_01", "old_tyre", "metal_jerrycan", "concrete_road_barrier"], heap, _groups["ruin"], 200.0)
 	for k: int in 6:
 		var ang: float = _rng.randf() * TAU
@@ -882,7 +959,7 @@ func _site_springs() -> void:
 		var d: float = _rng.randf_range(3.0, 18.0)
 		var p := Vector3(cos(ang) * d, 0, sin(ang) * d)
 		p.y = ground_y(p.x, p.z) - 0.1
-		heap.append(Transform3D(Basis(Vector3.UP, _rng.randf() * TAU), p))
+		_place_debris(heap, p)
 	_scatter_models(["Barrel_01", "old_tyre", "trashbag", "metal_jerrycan", "plastic_bottle_gallon"], heap, _groups["ruin"], 200.0)
 	for k: int in 6:
 		var p: Vector3 = bw[0].lerp(bw[bw.size() - 1], (k + 0.5) / 6.0) + Vector3(0, 0, 1.2)

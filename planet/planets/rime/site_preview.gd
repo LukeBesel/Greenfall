@@ -28,13 +28,9 @@ func _ready() -> void:
 	var env := Environment.new()
 	env.background_mode = Environment.BG_SKY
 	var sky := Sky.new()
-	# A procedural cold sky: the physical sky shades flat grey under the Compatibility renderer.
-	var sm := ProceduralSkyMaterial.new()
-	sm.sky_top_color = Color(0.16, 0.27, 0.5)
-	sm.sky_horizon_color = Color(0.62, 0.7, 0.8)
-	sm.ground_horizon_color = Color(0.55, 0.62, 0.7)
-	sm.ground_bottom_color = Color(0.3, 0.36, 0.44)
-	sm.sun_angle_max = 8.0
+	# Keep the inspection light and the reflection sky on the same clock.
+	var sm := ShaderMaterial.new()
+	sm.shader = preload("res://planet/planets/rime/rime_sky.gdshader")
 	sky.sky_material = sm
 	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
@@ -81,8 +77,6 @@ func _ready() -> void:
 		sun.rotation_degrees = Vector3(-38.0, 140.0, 0.0)
 		sun.light_color = Color(0.62, 0.74, 1.0)
 		sun.light_energy = 0.9
-		env.background_mode = Environment.BG_COLOR
-		env.background_color = Color(0.015, 0.025, 0.06)
 		env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 		env.ambient_light_color = Color(0.3, 0.4, 0.62)
 		env.ambient_light_energy = 0.55
@@ -90,6 +84,12 @@ func _ready() -> void:
 		env.glow_intensity = 0.7
 		env.fog_light_color = Color(0.1, 0.14, 0.24)
 		_night = true
+	var solar_dir := Vector3(0.1, -0.8, 0.3).normalized() if _night else sun.global_basis.z
+	sm.set_shader_parameter("day", 0.0 if _night else smoothstep(0.0, 0.32, solar_dir.y))
+	sm.set_shader_parameter("sun_a_dir", solar_dir)
+	sm.set_shader_parameter("sun_b_dir", solar_dir.rotated(Vector3.RIGHT, 0.16))
+	sm.set_shader_parameter("aurora", 0.55 if _night else 0.0)
+	sm.set_shader_parameter("haze", 1.0 - clampf(DevHooks.get_f("site-restore", 0.0), 0.0, 1.0))
 	var id: String = DevHooks.get_s("site", "hub_camp")
 	var opts: Dictionary = {"hub": {"variant": int(DevHooks.get_f("site-variant", 0.0))}}
 	if DevHooks.has("site-seed"):

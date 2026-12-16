@@ -59,7 +59,8 @@ void fragment() {
 		// Snow scatters light across exposed blue faces. Deep fractures
 		// retain their tint under the wind-polished crust.
 		float grey = dot(col, vec3(0.21, 0.72, 0.07));
-		col = mix(vec3(grey), col, 0.44) * (0.56 + 0.14 * top);
+		float shelter = smoothstep(-0.45, 0.65, n.y + (grain - 0.5) * 0.2);
+		col = mix(vec3(grey), col, 0.54) * (0.33 + 0.26 * shelter + 0.1 * top);
 	}
 	ALBEDO = col * (0.74 + 0.26 * grain + 0.16 * b);
 	ROUGHNESS = mix(0.19 + 0.18 * grain + rough_add + crack * 0.2, 0.78, top);

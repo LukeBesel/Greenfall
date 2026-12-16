@@ -197,3 +197,24 @@ func test_rime_floes_reuse_closed_outward_facing_geometry() -> void:
 			if normal.dot(a) <= 0.0:
 				fail_test("Inward or empty face in floe %d" % i)
 				return
+
+
+func test_rime_debris_skips_ice_and_anchor_spaces_without_rerolling_the_layout() -> void:
+	var site := RimeHubSite.new()
+	autofree(site)
+	var heap: Array[Transform3D] = []
+	site._ice_bounds.append(AABB(Vector3(-1, 0.4, -1), Vector3(2, 1, 2)))
+	site._keep.append(Vector3(5, 0, 1))
+	site._rng.seed = 241
+	site._place_debris(heap, Vector3(1.2, 0, 0), true)
+	site._place_debris(heap, Vector3(5, 0, 0))
+	assert_eq(heap.size(), 0)
+	site._place_debris(heap, Vector3(10, 0, 0))
+	assert_eq(heap.size(), 1)
+	var expected := RandomNumberGenerator.new()
+	expected.seed = 241
+	expected.randf()
+	expected.randf_range(-0.5, 0.5)
+	expected.randf()
+	expected.randf()
+	assert_eq(site._rng.state, expected.state)
