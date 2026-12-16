@@ -2,7 +2,7 @@
 
 **Game-wide rule for every contributor.** Treat each playthrough example as a test case for a wider problem. Find every place the same behavior occurs, fix the shared cause where possible and verify the example plus a different case. Apply this to every feature, screen, input method, base and planet where relevant. Start on Verdance. Record coverage, exceptions and remaining checks in the [handoff](HANDOFF.md#how-to-verify-a-shared-fix).
 
-See [the December 15 checkpoint](HANDOFF.md) for the playable builds and the remaining work. Start with the [Garden Row blocker](HANDOFF.md#start-here--garden-row).
+See [the latest checkpoint](HANDOFF.md) for the playable builds and the remaining work. Start with the [Garden Row blocker](HANDOFF.md#start-here--garden-row).
 
 ## New opening and customization requests
 
@@ -13,7 +13,14 @@ See [the December 15 checkpoint](HANDOFF.md) for the playable builds and the rem
 
 ## Mac playthrough notes · December 13
 
-Lucas paused his Verdance playthrough because he could not find the way to Garden Row. These are open observations and design requests. When fixes resume, start with navigation and teach each new feature during play.
+Lucas paused his Verdance playthrough because he could not find the way to Garden Row. These are open observations and design requests. Start native verification with navigation and teach each new feature during play. For the Linux replay evidence and Mac coverage gaps see [the handoff](HANDOFF.md).
+
+### Juno acceptance checks after the map update
+
+- Keep the named planet and current base area separate. Each row shows the number of cleanable land hexes left and the percentage **remaining**. The area follows Lumi even if the camera moves. Pan into a different base, then walk there and compare. Retest after a crew sale, a tile clearing, a save reload and a return flight.
+- Show the active goal separately in gold. A four-hex job reads 2 / 4 after two eligible clears. Clearing outside its region changes the world count without moving that goal. Travel at 15% uses the campaign base areas. Never substitute the entire world denominator or count water. Use live totals because an older save can have a different map.
+- Dirty land has a translucent cyan fill. Eligible work has a gold rim. Clean land is clear, without a grid or checkmarks. Test the last dirty tile of two disconnected orders at minimum zoom. A player pin stays cyan and takes priority over nearby markers.
+- While a robot builds, check the countdown at one second and on Continue. Release should have no fraction from the parent mission. Juno should offer useful local work while waiting, never a second purchase at the occupied Bay.
 
 ### Next Mac walkthrough · use a build containing the Parts Finder and 15% travel changes
 
@@ -90,8 +97,8 @@ For a second check, leave two Skimmers working while repeatedly walking away and
 - [ ] **High priority · Finish one bank before moving on** — The bridge opens at 1% West Bank cleanup, then the game asks for 2% on each bank, sending Lumi west again after the East Bank. Put the required west-side work before the crossing, credit progress already earned by Lumi and the crew, then lead from the East Bank to the next story objective. Give any later return a new purpose.
 - [ ] **Juno scans for hidden Parts** — Lumi finds and collects Parts without digging. Try having Juno’s scan briefly highlight a small search area around each nearby find. Test revealing the exact spot as a scanner upgrade. Clear the highlight when the Part is collected.
 - [ ] **Show bottom-right controls by default** — Keep a compact guide visible throughout play. Add a “Show control hints” toggle in Settings so players can hide it or bring it back. Remember their choice across sessions. Show the current bindings for common actions and update them when switching between Lumi and Juno view. Check that the hints remain readable alongside the music player, goals and pickup messages.
-- [ ] **Finish each connected work area independently** — Treat highlighted hexes that share edges as one area. When its last hex is clean, clear the amber highlight, leave the mint-green completion borders and have Juno announce the area once with a reassignment hint. The crew should automatically clean nearby unmarked hexes, working outward until redirected. Test with two separate patches. Finishing one should leave the other patch and its crew assignments intact.
-- [ ] **Distinguish completed hexes in Juno view** — Try a subtle mint border with a distinct line pattern as each hex is cleared, even while the rest of a marked area stays amber. Zoom out until both banks are visible and check that a single unfinished hex stands out among clean ones without obscuring bot markers.
+- [ ] **Finish each connected work area independently** — Treat highlighted hexes that share edges as one area. When its last hex is clean, clear the amber highlight, leave the clean ground clear and have Juno announce the area once with a reassignment hint. The crew should automatically clean nearby unmarked hexes, working outward until redirected. Test with two separate patches. Finishing one should leave the other patch and its crew assignments intact.
+- [ ] **Distinguish completed hexes in Juno view** — Remove cyan fill and outlines as each hex is cleared, even while the rest of a marked area stays amber. Zoom out until both banks are visible and check that a single unfinished hex stands out among clean ones without obscuring bot markers.
 - [ ] **Zoom farther out and navigate smoothly in Juno view** — Let players pull back well beyond the two-bank view, pan by dragging, zoom toward the pointer with a mouse wheel or Mac trackpad and recenter on Lumi. Keep zoom separate from signal range and the size of a work order. At the starter level, zoom all the way out and pan across the signal edge. Check that distant tiles stay hidden and no drag places an order. Upgrade signal and repeat at the same zoom. More terrain should appear while the selected work area stays unchanged.
 - [ ] **Line the shore with Skimmer bales** — Have Skimmers leave garbage boxes in evenly spaced rows that follow beaches and riverbanks. Check a curved shoreline with multiple Skimmers working together. Each box should sit on dry ground within reach of a Haul Bug, clear of other boxes and bridge entrances.
 - [ ] **Clear discarded appliances when land recovers** — Grass and flowers grew around a discarded stove beside Lumi on the shoreline. The HUD showed “Walk to Garden Row” at 2.0 km as WREN mentioned the Windpump’s spare lift coil. Check which hex owns the appliance and whether it was marked clean. Verify that bulky junk clears with its hex for both Lumi and bot cleanup and stays gone after leaving, returning and reloading.
