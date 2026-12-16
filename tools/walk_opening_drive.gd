@@ -25,7 +25,7 @@ extends RefCounted
 ## Then tidewell-fly with --walk-yard-order=2 checks North Quay.
 ## Continue with tidewell-clean then tidewell-wake at the same yard order.
 ## Use tidewell-rime or rime-anvil for first flights. Resume with rime-pad or anvil-pad.
-## After the last repair use tidewell-exit, optionally --walk-opening-survey-to=4 to stop at 4%.
+## After the last repair use tidewell-exit or rime-exit, optionally --walk-opening-survey-to=4 to stop at 4%.
 ## --walk-opening-drive=return follows an earned return to the first optional yard.
 ## --walk-opening-drive=yard resumes at that pad and checks the crew and repairs.
 ## --walk-opening-drive=next flies to, staffs and wakes the next suggested yard.
@@ -240,8 +240,8 @@ static func run() -> void:
 	_started = Towns._now()
 	_wall_ms = Time.get_ticks_msec()
 	var mode := DevHooks.get_s("walk-opening-drive", "")
-	if mode == "tidewell-exit":
-		await _tidewell_exit()
+	if mode in ["tidewell-exit", "rime-exit"]:
+		await _survey_exit(3 if mode == "rime-exit" else 2)
 		return
 	if mode == "tidewell-crew":
 		await WalkOpening._wait(func() -> bool: return WalkOpening._input_on() and WalkOpening._ob.revealed, 45.0)
@@ -1602,36 +1602,40 @@ static func _outer_landing(mode: String) -> void:
 
 ## After the main harbour repairs, follow the real cleanup markers one percent at
 ## a time. Save between legs so a late navigation fault can be replayed.
-static func _tidewell_exit() -> void:
+static func _survey_exit(source: int) -> void:
+	var dest := source + 1
+	var planet := "rime" if source == 3 else "tidewell"
+	var here := Homeward.planet_name(source)
+	var next_name := Homeward.planet_name(dest)
 	await WalkOpening._wait(func() -> bool: return WalkOpening._input_on() and WalkOpening._ob.revealed, 45.0)
 	var sm := WalkOpening._so.sites.sm
-	var gate := Homeward.leave_pct(2)
+	var gate := Homeward.leave_pct(source)
 	var final := roundi(gate * 100.0)
 	var stop := int(DevHooks.get_f("walk-opening-survey-to", final))
-	WalkOpening._check(Homeward.current_planet() == 2 and sm.planet_id == "tidewell"
-		and HubPlan.restored_main("tidewell") == HubPlan.main_total("tidewell") and gate > 0.0 and stop in range(1, final + 1),
-		"Continue restores Tidewell with every main harbour awake")
+	WalkOpening._check(Homeward.current_planet() == source and sm.planet_id == planet
+		and HubPlan.restored_main(planet) == HubPlan.main_total(planet) and gate > 0.0 and stop in range(1, final + 1),
+		"Continue restores %s with every main base awake" % here)
 	if not WalkOpening._fails.is_empty():
 		return
 	for percent in range(1, stop + 1):
 		var target := percent / 100.0
 		if sm.planet_fraction() >= target:
 			continue
-		WalkOpening._check(not Homeward.unlocked(3), "Rime is locked below the departure threshold")
+		WalkOpening._check(not Homeward.unlocked(dest), next_name + " is locked below the departure threshold")
 		if not WalkOpening._fails.is_empty():
 			return
-		await Towns._clean_until(func() -> bool: return sm.planet_fraction() >= target, "Tidewell %d%%" % percent)
+		await Towns._clean_until(func() -> bool: return sm.planet_fraction() >= target, "%s %d%%" % [here, percent])
 		if not WalkOpening._fails.is_empty():
 			return
-		_save("tidewell_clean_%02d" % percent)
+		_save("%s_clean_%02d" % [planet, percent])
 	if stop < final:
 		return
-	await WalkOpening._wait(func() -> bool: return WalkOpening._ob.current().get("_onward") == 3, 45.0)
-	WalkOpening._check(Homeward.leave_ready(2) and Homeward.unlocked(3), "Tidewell opens Rime")
-	WalkOpening._check(WalkOpening._card().contains(Homeward.planet_name(3)), "the objective names Rime")
+	await WalkOpening._wait(func() -> bool: return WalkOpening._ob.current().get("_onward") == dest, 45.0)
+	WalkOpening._check(Homeward.leave_ready(source) and Homeward.unlocked(dest), here + " opens " + next_name)
+	WalkOpening._check(WalkOpening._card().contains(next_name), "the objective names " + next_name)
 	var marker := WalkOpening._ob.step_target(WalkOpening._ob.current())
 	WalkOpening._check(marker.get("to") == "place" and marker.get("pos") is Vector3, "the rocket has a marker")
-	_save("tidewell_exit")
+	_save(planet + "_exit")
 
 
 ## tidewell-base starts after the Quay Pump and the first 25 clears.
