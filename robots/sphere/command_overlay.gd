@@ -312,7 +312,9 @@ static func hint_lines(p_cmd: SphereCommand, _mac: bool = OS.get_name() == "macO
 		return [TranslationServer.translate(str(ROLE_NAME[p_cmd.drag_role])), TranslationServer.translate("Release here for the selection, or drag to a block."), ""]
 	if not p_cmd.drag_worker.is_empty():
 		var action := TranslationServer.translate("Drag to a work hex.")
-		if p_cmd.drag_worker.role == "haul" or p_cmd.drag_worker.mode not in ["go", "work", "idle"]:
+		if p_cmd.crew and is_same(p_cmd.drag_worker, p_cmd.crew.rescue):
+			action = TranslationServer.translate("Release to mark my spot. Walk up to free me.")
+		elif p_cmd.drag_worker.role == "haul" or p_cmd.drag_worker.mode not in ["go", "work", "idle"]:
 			action = TranslationServer.translate("This robot is busy.")
 		elif p_cmd.beyond_signal:
 			action = p_cmd.signal_hint()
@@ -658,7 +660,7 @@ func _draw() -> void:
 		var hs: Variant = screen_of(cam, surf, hp3 + surf.up_at(hp3) * 0.8)
 		if hs != null:
 			var line: String = CrewTalk.look_text(crew, hu)
-			if hu.role != "haul" and hu.mode in ["go", "work", "idle"] and not cmd.centered() and is_same(worker_at(hs), hu):
+			if not is_same(hu, crew.rescue) and hu.role != "haul" and hu.mode in ["go", "work", "idle"] and not cmd.centered() and is_same(worker_at(hs), hu):
 				line += "  ·  " + tr("Drag to a work hex.")
 			var w: float = _font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
 			var box := _look_rect(hs, w, size, card)
@@ -693,6 +695,8 @@ func _draw_navigation(cam: Camera3D, surf: SphereSurface, crew: SphereCrew) -> v
 	if spot is Vector2:
 		avoid.append(Rect2(spot - Vector2(16, 16), Vector2(32, 32)))
 	_draw_flag(cam, surf, here, spot, avoid)
+	if not crew.rescue.is_empty():
+		_draw_event(cam, surf, here, surf.ground(crew.unit_dir(crew.rescue)), Color("ff8664"), avoid, tr("Help") + " ")
 	var events := crew.world.get("events") as WorldEvents
 	if events and events.marker_pos() is Vector3:
 		_draw_event(cam, surf, here, events.marker_pos(), events.active.get("color", UITheme.GOLD), avoid)
@@ -950,7 +954,7 @@ func _draw_flag(cam: Camera3D, surf: SphereSurface, here: Vector3, spot: Variant
 
 ## Show only the event's public search location inside Juno's coverage.
 ## The exact hidden pickup and the player's flag remain independent.
-func _draw_event(cam: Camera3D, surf: SphereSurface, here: Vector3, target: Vector3, tint: Color, avoid: Array[Rect2]) -> void:
+func _draw_event(cam: Camera3D, surf: SphereSurface, here: Vector3, target: Vector3, tint: Color, avoid: Array[Rect2], prefix := "") -> void:
 	if cmd.coverage and not cmd.in_signal(cmd.grid.cell_at(surf.up_at(target))):
 		return
 	var projected: Variant = screen_of(cam, surf, target)
@@ -963,5 +967,7 @@ func _draw_event(cam: Camera3D, surf: SphereSurface, here: Vector3, target: Vect
 	if at.distance_to(projected) > 12:
 		draw_line(at, projected, Color(tint, 0.65), 1.5, true)
 	Waypoint.Badge.draw_signal(self, at, tint)
-	_text(at + Vector2(0, 26), Waypoint.Badge.distance_text(OrbitUp.ground_dist(here, target)), 15, tint, true)
+	if prefix != "":
+		dots.push_front({"pos": at, "unit": cmd.crew.rescue})
+	_text(at + Vector2(0, 26), prefix + Waypoint.Badge.distance_text(OrbitUp.ground_dist(here, target)), 15, tint, true)
 	avoid.append(Rect2(at - Vector2(38, 15), Vector2(76, 48)))

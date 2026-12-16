@@ -1193,3 +1193,55 @@ func test_clean_ground_cannot_accept_an_invisible_cleanup_order() -> void:
 	assert_true(cmd.can_highlight(100))
 	cmd._brush(100, 1)
 	assert_true(cmd.crew.zones.plant.has(100))
+
+
+func test_shore_help_requires_spare_and_resume_on_arrival_or_timeout() -> void:
+	var w := _world()
+	var crew: SphereCrew = w.crew
+	var c := -1
+	for candidate: int in _g.cells_around(100, 6):
+		if _g.distance_m(100, candidate) > 30 and _g.distance_m(100, candidate) < 50:
+			c = candidate
+			break
+	assert_ne(c, -1)
+	var shore: int = _g.neighbors(c)[0]
+	w.cells.state[shore] = 5
+	assert_eq(crew._shore_ground(c), "sand")
+	for n: int in _g.neighbors(c):
+		if n != shore and not _g.neighbors(shore).has(n):
+			assert_eq(crew._shore_ground(n), "mud")
+			break
+	var u: Dictionary = crew.spawn("scoopie", 0, c, 100)
+	u.mode = "work"
+	u.job = c
+	crew._t = 600
+	crew._check_rescue()
+	assert_true(crew.rescue.is_empty())
+	crew.spawn("scoopie", 0, 100, 100)
+	crew._t += 31
+	crew._check_rescue()
+	assert_true(is_same(crew.rescue, u))
+	crew.order(u, c)
+	assert_eq(CrewTalk.state(crew, u), CrewTalk.HELP)
+	assert_eq(u.job, -1)
+	crew.tick(1)
+	assert_eq(u.mode, "idle")
+	var saved := GameState.stats.duplicate(true)
+	w.lumi.global_position = w.surface.ground(_g.centers[c])
+	crew._check_rescue()
+	crew._check_rescue()
+	assert_true(crew.rescue.is_empty())
+	assert_eq(float(GameState.stats.get("robots_rescued", 0)), float(saved.get("robots_rescued", 0)) + 1)
+	w.lumi.global_position = w.surface.ground(_g.centers[100])
+	u.mode = "work"
+	u.job = c
+	crew._check_rescue()
+	assert_true(crew.rescue.is_empty())
+	crew._t += 1201
+	crew._check_rescue()
+	assert_true(is_same(crew.rescue, u))
+	crew._t += 241
+	crew._check_rescue()
+	assert_true(crew.rescue.is_empty())
+	assert_eq(float(GameState.stats.get("robots_rescued", 0)), float(saved.get("robots_rescued", 0)) + 1)
+	GameState.stats = saved

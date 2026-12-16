@@ -1000,8 +1000,9 @@ func _tick_line(delta: float) -> void:
 	var settling := cur == "haulbug" and _survey_crew and _restore_wait_s < _survey_crew.far_every
 	if settling:
 		_restore_wait_s += delta
-	if float(st["t"]) < 1.0:
+	if float(st["t"]) < 1.0 - 1.0e-10:
 		return
+	st["t"] = 1.0  # Snap accumulated roundoff at the paid deadline.
 	# On other planets a slot can reopen, so keep the finished order.
 	if fleet_size() >= cap:
 		status = "No room for more robots."  # l10n

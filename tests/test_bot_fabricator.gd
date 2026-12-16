@@ -2398,3 +2398,40 @@ func test_stalled_bales_cannot_trigger_a_driver_payment_until_retry() -> void:
 	assert_signal_emitted_with_parameters(EventBus, "fabricator_order_paid", ["haulbug", price])
 	for id: String in keep:
 		assert_almost_eq(GameState.get_currency(id).to_float(), float(keep[id]), 0.001)
+
+
+## F239 found the paid order could spill into a whole extra tick at 1 Hz.
+## Check both clocks one tick before, exactly on, and after the deadline.
+func test_assembly_deadlines(hz: int = use_parameters([1, 10, 30, 60, 120])) -> void:
+	var f := _verdance_fab()
+	f.set_paused(false)
+	f.set_protected_funds(false)
+	f.set_mix({"scoopie": 1})
+	var workers := []
+	f.count_fn = func() -> int: return workers.size()
+	f.spawn_fn = func(id: String, _tier: int) -> bool:
+		workers.append(id)
+		return true
+	_give(1e5, 1e4)
+	var dt := 1.0 / hz
+	for tick in range(roundi(f.build_seconds() * hz) - 1):
+		f.tick(dt)
+	assert_true(workers.is_empty())
+	var paid := GameState.get_currency("cubes").to_float()
+	f.tick(dt)
+	assert_eq(workers, ["scoopie"], "automatic delivery at %d Hz" % hz)
+	assert_eq(GameState.get_currency("cubes").to_float(), paid)
+	f.set_paused(true)
+	f.tick(dt)
+	assert_eq(workers.size(), 1)
+
+	var fleet: SphereFleet = autofree(SphereFleet.new())
+	var order := {"type": "scoopie", "left": SphereFleet.ASSEMBLY_SECONDS}
+	GameState.flags["bay_orders_" + PlanetSteps.planet()] = {BotBay.HOME: order}
+	for tick in range(roundi(SphereFleet.ASSEMBLY_SECONDS * hz) - 1):
+		fleet.advance_orders(dt)
+	assert_gt(float(order.left), 0.0)
+	fleet.advance_orders(dt)
+	assert_eq(float(order.left), 0.0, "manual Bay at %d Hz" % hz)
+	fleet.advance_orders(dt)
+	assert_true(is_same(fleet.bay_orders().get(BotBay.HOME), order), "still awaiting manual release")

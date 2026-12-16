@@ -553,7 +553,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			var chosen := drag_worker
 			var drop := _map_dragging and not chosen.is_empty() and not _over_controls(event.position)
 			cancel_stroke()
-			if drop and cam.camera:
+			if crew and not chosen.is_empty() and is_same(chosen, crew.rescue) and worker_visible(chosen):
+				_set_pin(crew.unit_cell(chosen))
+			elif drop and cam.camera:
 				_dispatch(pick_cell(cam.camera, event.position, surface, grid), chosen)
 			elif select and cell >= 0 and chosen.is_empty():
 				_brush(cell, 1)
@@ -788,7 +790,7 @@ func _send_closest(job: String, hub: int, workers: Array[Dictionary], area: Dict
 	var distance := SphereCrew.NO_ZONE_ROUTE_M
 	var survey := crew._survey_for(hub) if job == "clean" else {}
 	for u: Dictionary in workers:
-		if u.role != job or u.mode not in ["go", "work", "idle"] or not worker_visible(u):
+		if is_same(u, crew.rescue) or u.role != job or u.mode not in ["go", "work", "idle"] or not worker_visible(u):
 			continue
 		if keep_assigned and area.has(int(u.job)):
 			continue

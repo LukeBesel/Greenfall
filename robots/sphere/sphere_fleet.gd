@@ -100,6 +100,8 @@ func advance_orders(delta: float) -> void:
 		if order.left <= 0.0:
 			continue
 		order.left = maxf(0.0, float(order.left) - delta)
+		if order.left < 1.0e-8:
+			order.left = 0.0
 		if order.left == 0.0:
 			EventBus.toast.emit(tr("%s ready! Return to the Bot Bay to release it.") % tr(str(Economy.robots[order.type].name)), "story")
 

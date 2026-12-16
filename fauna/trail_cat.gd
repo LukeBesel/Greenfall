@@ -79,7 +79,9 @@ func pose(speed: float, dt: float) -> void:
 		var skeleton := FaunaRig._rel(rig.skel, rig)
 		var rest := skeleton * rig.skel.get_bone_global_rest(bone)
 		var live := skeleton * rig.skel.get_bone_global_pose(bone)
-		crown.transform = live * rest.affine_inverse() * Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * 0.058), rest.origin + Vector3(0, 0.048, -0.023))
+		var head_pose := live * rest.affine_inverse()
+		# Follow the ears without stretching round hats with the cheeks.
+		crown.transform = Transform3D(head_pose.basis.orthonormalized().scaled(Vector3.ONE * 0.073), head_pose * (rest.origin + Vector3(0, 0.041, -0.023)))
 
 func _process(dt: float) -> void:
 	if coat != chosen() or (coat >= 0 and saved_hat != str(GameState.flags.get("cat_hat_" + str(coat), ""))):

@@ -1085,6 +1085,7 @@
     {"id": "trail_planet_flights_5", "name": "Frequent Flyer", "desc": "Take five flights between planets.", "icon": "rocket", "cond": {"type": "stat", "target": 5, "key": "planet_flights"}},
     {"id": "trail_hexes_restored_100", "name": "A Hundred Little Gardens", "desc": "Restore 100 hexes.", "icon": "flower", "cond": {"type": "stat", "target": 100, "key": "hexes_restored"}},
     {"id": "trail_hexes_restored_1000", "name": "A Greener Horizon", "desc": "Restore 1,000 hexes.", "icon": "flower", "cond": {"type": "stat", "target": 1000, "key": "hexes_restored"}},
+    {"id": "trail_rescue", "name": "A Helping Hand", "desc": "Free a stuck cleaner by walking up to it.", "icon": "heart", "cond": {"type": "stat", "target": 1, "key": "robots_rescued"}},
     {"id": "trail_cat_walk", "name": "Nine Lives, Four Paws", "desc": "Walk 1 km together with a cat.", "icon": "heart", "cond": {"type": "stat", "target": 1000, "key": "cat_metres"}}
  ]
 }

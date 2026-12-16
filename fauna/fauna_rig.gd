@@ -49,6 +49,9 @@ var _cur: String = ""
 var _head: int = -1
 var _own: Array[ShaderMaterial] = []  # this animal's own fur / eye / shell materials (coat, eyes)
 var _look := Vector2.ZERO  # yaw, pitch (radians; pitch > 0 looks down)
+var _curious_s := 0.0
+var _untilted := Quaternion.IDENTITY
+var _restore_head := false
 
 
 static func available(p_id: String) -> bool:
@@ -235,6 +238,10 @@ func set_coat(c: Dictionary) -> void:
 	var vals: Dictionary = {"coat_base": c.get("base", Color(0.86, 0.52, 0.24)), "coat_stripe": c.get("stripe", Color(0.5, 0.25, 0.1)),
 		"coat_patch": c.get("patch", Color(0.1, 0.1, 0.1)), "stripe_amt": float(c.get("stripe_amt", 1.0)), "white_amt": float(c.get("white_amt", 0.5)),
 		"patch_amt": float(c.get("patch_amt", 0.0)), "iris": c.get("iris", Color(0.7, 0.65, 0.2)), "pupil_w": float(c.get("pupil_w", 0.62))}
+	if id == "cat":
+		vals.pupil_w = 0.96
+		vals.pupil_r = 0.78
+		vals.sparkle = 0.92
 	for m: ShaderMaterial in _own:
 		for k: String in vals:
 			m.set_shader_parameter(k, vals[k])
@@ -279,6 +286,9 @@ var _want_closed: float = 0.0
 
 
 func advance(dt: float) -> void:
+	if _restore_head and skel and _head >= 0:
+		skel.set_bone_pose_rotation(_head, _untilted)
+		_restore_head = false
 	if anim:
 		anim.advance(dt)
 	# Blink now and then (the eye shader draws the closed lid for a few frames).
@@ -287,6 +297,15 @@ func advance(dt: float) -> void:
 	if _blink_t < -0.13:
 		_blink_t = randf_range(2.5, 6.0)
 	_apply_closed(maxf(_want_closed, blink))
+	if id == "cat" and skel and _head >= 0:
+		skel.set_bone_pose_scale(_head, skel.get_bone_rest(_head).basis.get_scale() * Vector3(1.48, 1.06, 1.28))
+		_curious_s += dt
+		# Reset from the animated pose each frame so the tilt cannot accumulate.
+		if current() in ["Sit", "Idle"] and not Settings.reduced_motion:
+			_untilted = skel.get_bone_pose_rotation(_head)
+			_restore_head = true
+			var tilt := 0.16 * pow(maxf(0, sin(_curious_s * 1.8)), 3)
+			skel.set_bone_pose_rotation(_head, skel.get_bone_pose_rotation(_head) * Quaternion(Vector3.UP, tilt))
 	if skel and _head >= 0 and (absf(_look.x) > 0.01 or absf(_look.y) > 0.01):
 		var par: int = skel.get_bone_parent(_head)
 		var g: Transform3D = skel.get_bone_global_pose(_head)

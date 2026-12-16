@@ -14,7 +14,7 @@ func _ready() -> void:
 	view.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	add_child(view)
 	sample.preview = true
-	sample.rotation.y = PI - 0.42
+	sample.rotation.y = PI - 0.18
 	sample.scale = Vector3.ONE * 2.6
 	sample.position = Vector3(0.05, 0, -0.045)
 	view.set_model(sample)

@@ -75,6 +75,8 @@ static func pile_line(crew: SphereCrew, hub: int) -> String:
 
 
 static func state(crew: SphereCrew, u: Dictionary) -> int:
+	if crew and is_same(u, crew.rescue):
+		return HELP
 	match str(u["mode"]):
 		"hello":
 			return HELLO
@@ -105,6 +107,8 @@ static func working_line(working: int, idle: int) -> String:
 
 ## One short line: what this robot is doing, or why it can't work.
 static func line(crew: SphereCrew, u: Dictionary) -> String:
+	if crew and is_same(u, crew.rescue):
+		return TranslationServer.translate("Stuck! Walk up to free me.")
 	var role: String = str(u["role"])
 	match str(u["mode"]):
 		"hello":

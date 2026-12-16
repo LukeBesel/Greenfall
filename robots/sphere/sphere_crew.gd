@@ -768,6 +768,8 @@ func _stop(u: Dictionary) -> void:
 
 ## Preflight before releasing the current job, its progress or its claim.
 func order(u: Dictionary, cell: int) -> void:
+	if is_same(u, rescue):
+		return
 	if cell < 0 or cell >= grid.cell_count() or _claimed.has(cell) or int(u.job) == cell:
 		return
 	if u.role == "find" and not wants("find", cell):
@@ -1874,6 +1876,8 @@ func _assign_zones() -> void:
 	for u: Dictionary in units:
 		was[u["name"]] = is_called(u)
 		u["called"] = false
+		if is_same(u, rescue):
+			continue
 		var r: String = str(u["role"])
 		if r == "clean" and u.has("sweep_near"):
 			continue
@@ -1947,6 +1951,73 @@ func _process(delta: float) -> void:
 	Hitch.mark("crew", ht)
 
 
+# A temporary stop, never a saved job or a pathfinding failure.
+var rescue: Dictionary = {}
+var rescue_due := 600.0
+var _rescue_hub := -1
+var _rescue_until := 0.0
+
+
+func _shore_ground(c: int) -> String:
+	if c < 0 or cells.state[c] == 5:
+		return ""
+	var mud := false
+	for n: int in grid.neighbors(c):
+		if cells.state[n] == 5:
+			return "sand"
+		for inland: int in grid.neighbors(n):
+			if cells.state[inland] == 5:
+				mud = true
+	return "mud" if mud else ""
+
+
+func _cleaners_at(hub: int) -> int:
+	var count := 0
+	for worker: Dictionary in units:
+		if worker.role == "clean" and worker.hub == hub:
+			count += 1
+	return count
+
+
+func _check_rescue() -> void:
+	if not rescue.is_empty():
+		var active: bool = units.any(func(u: Dictionary) -> bool: return is_same(u, rescue)) and rescue.hub == _rescue_hub and rescue.mode == "idle"
+		var distance := _focus_dist(unit_dir(rescue)) if active else INF
+		if distance > 4 and distance <= 180 and _t < _rescue_until and _cleaners_at(_rescue_hub) >= 2:
+			return
+		var rescued_name := str(rescue.name)
+		rescue = {}
+		_assign_dirty = true
+		rescue_due = _t + 1200.0
+		if distance <= 4:
+			GameState.inc_stat("robots_rescued")
+			EventBus.toast.emit(tr("%s is free! Back to work.") % rescued_name, "reward")
+		return
+	if _t < rescue_due:
+		return
+	rescue_due = _t + 30.0
+	for u: Dictionary in units:
+		if u.role != "clean" or u.mode != "work" or u.has("sweep_near"):
+			continue
+		var distance := _focus_dist(unit_dir(u))
+		if distance < 25 or distance > 55 or _cleaners_at(u.hub) < 2:
+			continue
+		var c := unit_cell(u)
+		if c != u.job or not cells.is_dirty(c):
+			continue
+		var ground := _shore_ground(c)
+		if ground.is_empty():
+			continue
+		rescue = u
+		_rescue_hub = u.hub
+		_rescue_until = _t + 240.0
+		_drop_job(u)
+		_assign_dirty = true
+		var message := tr("%s is stuck in sand! Open Juno’s map and walk to Help.") if ground == "sand" else tr("%s is stuck in mud! Open Juno’s map and walk to Help.")
+		EventBus.toast.emit(message % u.name, "info")
+		return
+
+
 ## One crew step: near robots think every frame (their SphereBots move themselves), far robots
 ## are stepped every far_every seconds; demotion and promotion with hysteresis.
 func tick(delta: float) -> void:
@@ -1962,6 +2033,8 @@ func tick(delta: float) -> void:
 		for u: Dictionary in units:
 			if not short_haul.has(int(u["hub"])):
 				short_haul[int(u["hub"])] = CrewTalk.needs_hauler(self, int(u["hub"]))
+		if world and visuals and (not rescue.is_empty() or GameState.flags.get("glim_repaired", false)):
+			_check_rescue()
 		prune_zones()  # [zones-clear] finished paint drops out; an empty zone clears
 	if _assign_dirty and _t >= _assign_t:  # [v8bot]
 		_assign_t = _t + ASSIGN_EVERY_S
@@ -1974,6 +2047,12 @@ func tick(delta: float) -> void:
 		_far_acc = 0.0
 	for u: Dictionary in units:
 		var near: bool = u["bot"] != null
+		if is_same(u, rescue):
+			if not near and _focus_dist(unit_dir(u)) < PROMOTE_M and near_count() < max_near:
+				_promote(u)
+			elif near and _focus_dist(unit_dir(u)) > DEMOTE_M:
+				_demote(u)
+			continue
 		if near:
 			var d: float = _focus_dist(unit_dir(u))
 			if d > DEMOTE_M:
