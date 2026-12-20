@@ -76,12 +76,13 @@ func free_world() -> void:
 
 func free_all() -> void:
 	free_world()
+	# The Patch first: its CleanTrail child reads patch.world on its next frame.
+	if patch and is_instance_valid(patch):
+		patch.free()
 	if yard and is_instance_valid(yard):
 		if yard.hub and is_instance_valid(yard.hub):
 			yard.hub.free()
 		yard.free()
-	if patch and is_instance_valid(patch):
-		patch.queue_free()
 
 
 ## The n nearest dirty land cells to the hub, ring by ring (deterministic).
@@ -234,3 +235,76 @@ static func find_mean() -> float:
 		s += float(r.weight) * float(r.parts)
 		w += float(r.weight)
 	return s / w
+
+
+# --- Crew world (C287, C288): the headless crew fixture of tests/test_crew_v6.gd / opus O106 ------
+## Real SphereCrew (finder + scoopie loops, claims, save), field = null so robots use the far
+## work_cell path, visuals off. crew.cell_cleaned is wired as planet/orbit/orbit_crews.gd wires it
+## (SliceOrbit.on_hex_clean, by_lumi false). Ledger: crew_reports (every crew clean report).
+
+var crew_reports: Array[Dictionary] = []
+var cleaned_at: Dictionary = {}  # cell -> [t, searched_before_clean]
+var clock: float = 0.0
+
+
+func make_crew(owner: Node, rings: int = -1) -> SphereCrew:
+	cells = SphereCells.new(g.cell_count())
+	var surface := SphereSurface.new(g.radius_m)
+	surface.height_fn = t.height
+	surface.cell_fn = func(p: Vector3, _h: int) -> int: return g.cell_at(p)
+	surface.center_fn = func(c: int) -> Vector3: return g.centers[c]
+	var crew := SphereCrew.new()
+	crew.visuals = false
+	owner.add_child(crew)
+	crew.setup(g, cells, null, surface, SphereSwarm.new(surface))
+	crew.hub_cell = HUB
+	crew.depot_cell = HUB
+	if rings > 0:
+		crew.rings = rings
+	var lumi := Node3D.new()
+	crew.add_child(lumi)
+	lumi.global_position = surface.ground(g.centers[HUB])
+	crew.focus = lumi
+	orbit = SliceOrbit.new()
+	orbit.w = Node3D.new()
+	owner.add_child(orbit.w)
+	orbit.globe = OrbitPlanet.new()
+	orbit.globe.cells = cells
+	orbit.globe.field = SphereField.new(g, t, cells, 17)
+	field = orbit.globe.field
+	crew_reports.clear()
+	cleaned_at.clear()
+	clock = 0.0
+	crew.cell_cleaned.connect(func(c: int) -> void:
+		var rep := {"bonus": 0.0, "parts": 0, "cell": c}
+		cleaned_at[c] = [clock, crew.searched.has(c)]
+		orbit.on_hex_clean(c, true, rep)
+		crew_reports.append(rep))
+	return crew
+
+
+## Step the crew `seconds` at dt; `each(t)` returning true stops early.
+func run_crew(crew: SphereCrew, seconds: float, dt: float = 0.1, each: Callable = Callable()) -> void:
+	for i: int in int(seconds / dt):
+		for u: Dictionary in crew.robots():
+			if u["bot"] != null:
+				(u["bot"] as SphereBot).step(dt)
+		crew.tick(dt)
+		clock += dt
+		if each.is_valid() and each.call(clock) == true:
+			return
+
+
+## Lumi clears block c: SliceOrbit.collect_piece's became_clean branch (opus O106 fixture).
+func lumi_clears(c: int, searched: bool = false) -> Dictionary:
+	cells.set_junk(c, 0.0)
+	var rep := {"bonus": 0.0, "parts": 0}
+	orbit.on_hex_clean(c, false, rep, true)
+	cleaned_at[c] = [clock, searched]
+	return rep
+
+
+func free_crew(crew: SphereCrew) -> void:
+	if is_instance_valid(crew):
+		crew.free()
+	free_world()

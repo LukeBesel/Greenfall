@@ -60,7 +60,7 @@ func _route(planet: String, n: int, policy: String, max_bites: int = 0, design :
 	_zero()
 	if design != "":
 		GameState.flags["skins_unlocked"] = ["aurora", "sprout", "patch", "nova"]
-		Designs.select(design)
+		assert_true(Designs.select(design), "wear " + design)
 	rig.make_world(self, planet)
 	rig.bite_index = 0
 	var route: Array[int] = rig.route_cells(n)
@@ -117,8 +117,9 @@ func test_c286_matched_chance_variants_are_monotone_on_one_route() -> void:
 	for v: Array in [["patch", false], ["aurora", false], ["aurora", true]]:
 		var r := _route("verdance", 12, "nearest", 0, v[0], v[1])
 		var key := "%s%s" % [v[0], "+echo" if v[1] else ""]
+		r["chance_e"] = Patch.scoop_part_chance("electronics")
 		runs[key] = r
-		print("[c286] matched %s bites=%d e_won=%d m_won=%d e_parts=%s m_parts=%s mat=%.2f total=%.2f wallet=%.2f" % [key, r.bites_total,
+		print("[c286] matched %s chance_e=%.4f bites=%d e_won=%d m_won=%d e_parts=%s m_parts=%s mat=%.2f total=%.2f wallet=%.2f" % [key, r.chance_e, r.bites_total,
 			int(r.rolls_won.get("electronics", 0)), int(r.rolls_won.get("metal", 0)), _fmt(r.find_parts, "electronics"), _fmt(r.find_parts, "metal"),
 			r.material_parts, rig_total(r), r.wallet])
 		assert_almost_eq(float(r.wallet), rig_total(r), 0.01, key + ": wallet == ledger")
@@ -132,7 +133,8 @@ func test_c286_matched_chance_variants_are_monotone_on_one_route() -> void:
 ## Matched pickup order over the same cells: nearest first vs metal first vs electronics first.
 ## Budget 1: one chest (Patch.capacity() at base stats, in bites). Budget 2: every cell cleared.
 func test_c286_matched_pickup_order_first_chest_and_full_clear() -> void:
-	var cap: float = Economy.stat("compartment_size")
+	var cap: float = Economy.stat("capacity")
+	assert_gt(cap, 0.0, "base chest capacity")
 	var chest_bites := int(ceil(cap / SphereField.FLAT_BITE_VOL))
 	for budget: int in [chest_bites, 0]:
 		var exp := {}
