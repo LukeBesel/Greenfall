@@ -28,6 +28,11 @@ var _crossed := {}
 var _gate := 0.0  # >0: fixture leave gate for Tidewell (in-memory data override, never saved)
 var _steps: Array[float] = [0.15, 0.20, 0.25, 0.30, 0.35]
 var _toasts: Array[String] = []
+var _backlog := 0  # watch (C263, forced): crew bale records placed round Lumi's yard at the start
+var _raw_n := 0  # watch (C263, forced): bale records of Lumi's (restore shape, "raw") placed one per 15 game s
+var _raw_cells: Array[int] = []
+var _raw_next := 0.0
+var _raw_done := 0
 var _wake := -1  # watch: pay the production wake of this site at the start (C262)
 
 
@@ -50,6 +55,10 @@ func _ready() -> void:
 			_steps = []
 			for x: String in a.get_slice("=", 1).split(","):
 				_steps.append(float(x))
+		elif a.begins_with("--c261-backlog="):
+			_backlog = int(a.get_slice("=", 1))
+		elif a.begins_with("--c261-raw="):
+			_raw_n = int(a.get_slice("=", 1))
 		elif a.begins_with("--c261-wake="):
 			_wake = int(a.get_slice("=", 1))
 		elif a.begins_with("--c261-quit-after="):
@@ -321,9 +330,13 @@ func _watch(delta: float) -> void:
 			print("%s C262 production paid wake(%d) -> %s, bases %d/%d, Salt %.0f" % [TAG, _wake, str(ok),
 				HubPlan.restored_main(hp.planet), HubPlan.main_total(hp.planet), GameState.get_currency("cubes").to_float()])
 			_salt0 = GameState.get_currency("cubes").to_float()
+		if _backlog > 0 or _raw_n > 0:
+			_inject_setup(w)
 		print("%s watch start: survey %d/%d=%.4f, site %d, game %.1f min" % [TAG, _last_counts.x, _last_counts.y,
 			float(_last_counts.x) / maxf(1.0, _last_counts.y), sites.purpose.site, _start_game / 60.0])
 	_watch_t += delta
+	if _raw_done < _raw_n and _gt() - _start_game >= _raw_next:
+		_inject_raw(w)
 	_bale_tick(w)
 	var c := sm.live_counts()
 	if c.x != _last_counts.x:
@@ -417,6 +430,51 @@ func _bale_tick(w: Node) -> void:
 			if not _onboard.has(u):
 				_onboard[u] = []
 			_onboard[u].append(e)
+
+
+func _inject_setup(w: Node) -> void:
+	var sites := OrbitSites.of(w)
+	var sm: SiteManager = sites.sm
+	var crew: SphereCrew = (w.get("fleet") as SphereFleet).crew
+	var h: int = sites.purpose.site
+	var centre: Vector3 = sm.grid.centers[int(sm.sites[h]["cell"])]
+	var land: Array = []
+	for c: int in sm.regions[h]:
+		if crew.cells.state[c] != 5:
+			land.append([centre.distance_to(sm.grid.centers[c]), c])
+	land.sort()
+	var vals: Array[float] = []
+	for b: Dictionary in crew.bales:
+		if not b.has("raw"):
+			vals.append(float(b["value"]))
+	vals.sort()
+	var v: float = vals[vals.size() / 2] if not vals.is_empty() else 1000.0
+	var units: float = 12.0
+	# Ring 8..(8+backlog) nearest land cells hold the crew backlog; the 8 nearest hold Lumi's bales.
+	for i: int in mini(8, land.size()):
+		_raw_cells.append(int(land[i][1]))
+	var placed := 0
+	for i: int in range(8, land.size()):
+		if placed >= _backlog:
+			break
+		var c: int = int(land[i][1])
+		crew._bale_seq += 1
+		crew.bales.append({"id": crew._bale_seq, "cell": c, "dir": sm.grid.centers[c].normalized(), "value": v, "units": units,
+			"claimed": "", "info": SphereBales.bale_info(units)})
+		placed += 1
+	print("%s force: C263 backlog %d crew bale records (value %.0f each) on the nearest land of site %d; bales now %d; %d Lumi bales to come" % [
+		TAG, placed, v, h, crew.bales.size(), _raw_n])
+
+
+func _inject_raw(w: Node) -> void:
+	var crew: SphereCrew = (w.get("fleet") as SphereFleet).crew
+	var c: int = _raw_cells[_raw_done % maxi(1, _raw_cells.size())]
+	crew._bale_seq += 1
+	crew.bales.append({"id": crew._bale_seq, "cell": c, "dir": crew.grid.centers[c].normalized(), "value": 1500.0, "units": 12.0,
+		"claimed": "", "raw": 1500.0, "info": JunkCube.restored_info({"volume": 12.0, "fill": 1.0})})
+	_raw_done += 1
+	_raw_next += 15.0
+	print("%s force: C263 Lumi bale record %d placed at +%.1f game s (bales %d)" % [TAG, crew._bale_seq, _gt() - _start_game, crew.bales.size()])
 
 
 func full_gap(full: float, press: float) -> float:
