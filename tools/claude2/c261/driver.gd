@@ -467,6 +467,7 @@ func _actions(w: Node) -> void:
 	var queues: Array = []
 	for h: int in hubs:
 		queues.append(_ring_order(sm, h))
+	_census(w)
 	var prev := _surface(w, ob)
 	print("%s surface at %.4f: %s" % [TAG, float(sm.planet_counts().x) / maxf(1.0, sm.planet_counts().y), JSON.stringify(prev)])
 	var k := 0
@@ -596,3 +597,35 @@ func _return_verdict() -> void:
 			_fail("stored share of %s dropped" % pid)
 	print("%s round trip: Rime robots %d/%d, Tidewell robots %d, Rime wallet %+.0f, Tidewell wallet %.0f, Rime survey %s -> %s" % [
 		TAG, r0["robots"], r2["robots"], t1["robots"], float(r2["wallet_cubes"]) - float(r0["wallet_cubes"]), t1["wallet_cubes"], str(r0["survey"]), str(r2["survey"])])
+
+
+## Per base: counted cells, dirty, dirty land Lumi can reach on foot (not water, not locked, not
+## under buildings), dirty water, and the nearest dirty counted land cell from the yard centre.
+func _census(w: Node) -> void:
+	var sm: SiteManager = OrbitSites.of(w).sm
+	var f := w.get("field") as SphereField
+	var all := sm.all_regions_count()
+	var tot := Vector4i.ZERO
+	for i: int in sm.regions.size():
+		var counted := 0
+		var dirty := 0
+		var land := 0
+		var water := 0
+		var near := INF
+		var centre: Vector3 = sm.grid.centers[int(sm.sites[i]["cell"])]
+		for c: int in sm.regions[i]:
+			if not sm.counts_for_pct(c, all):
+				continue
+			counted += 1
+			if not sm.cells.is_dirty(c):
+				continue
+			dirty += 1
+			if f.is_water(c):
+				water += 1
+			elif not f.locked.has(c) and f.hex_hub[c] == 0:
+				land += 1
+				near = minf(near, centre.distance_to(sm.grid.centers[c]))
+		tot += Vector4i(counted, dirty, land, water)
+		print("%s census site %d %s woken %s: counted %d, dirty %d (land %d, water %d), nearest dirty land %.0f" % [
+			TAG, i, sm.site_name(i) if sm.has_method("site_name") else "", str(HubPlan.woken(i) or i == 0), counted, dirty, land, water, near])
+	print("%s census total: counted %d, dirty %d, dirty land %d, dirty water %d" % [TAG, tot.x, tot.y, tot.z, tot.w])
