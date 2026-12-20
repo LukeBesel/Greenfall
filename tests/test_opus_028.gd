@@ -423,3 +423,145 @@ func test_h_away_pay_per_hour() -> void:
 		var per_h := float(r["cubes"]) + float(r["waiting_value"])
 		print("[o028] away pay %s: %.0f per hour of play (%.1f h of play per 1.2M; cap %.0f h per stay)" % [name, per_h, 1200000.0 / maxf(per_h, 1e-9), RemoteProgress.CAP_S / 3600.0])
 		assert_gt(per_h, 0.0)
+
+
+# --- Follow-up (2026-12-20): does the Tidewell Fabricator eat the Mk VI Parts? ---------------------
+## The real BotFabricator line (robots/fabricator/bot_fabricator.gd, Tidewell settings = the data/
+## fabricator.json root: cost_mult 0.35, build_s 30, no reserve, cap 0.6 per 1,000 cells) wired to
+## the real SphereCrew exactly as BotFabricator._wire does on a non-Verdance globe (spawn_on_globe,
+## count = crew.robots()). The line ticks once per STEP_S after Lumi's modelled income lands, so it
+## sees every credit before the player could spend it (in the game it ticks every frame).
+## Start: the moment the player builds the Fabricator on arrival (kit 500 Parts - 300 = 200 Parts,
+## salt 0 after the 8,000 build), 0 far yards, Lumi floor. Target: Mk VI (1.2M salt + 500 Parts).
+var _fab: BotFabricator
+var _fab_spent := {"cubes": 0.0, "parts": 0.0}
+
+
+func _attach_line() -> void:
+	BotFabricator.state("tidewell")["built"] = true
+	_fab = BotFabricator.new()
+	_fab.name = "BotFabricator"
+	_world.add_child(_fab)
+	_fab.world = _world
+	_fab.planet_id = "tidewell"
+	_fab.cap = BotFabricator.cap_for_cells(_world.orbit.globe.grid.cell_count())
+	var crew := _crew
+	_fab.count_fn = func() -> int: return crew.robots().size()
+	var sites: Array = []
+	for h: int in crew.hubs:
+		sites.append({"cell": h})
+	_fab.spawn_fn = func(t: String, tier: int) -> bool: return BotFabricator.spawn_on_globe(crew, sites, t, tier)
+	_fab.only_types = ["scoopie", "haulbug"]  # the default mix's types (research state of the fixture aside)
+	_fab.set_process(false)  # stepped by the case, not by frames
+	_fab_spent = {"cubes": 0.0, "parts": 0.0}
+
+
+func _tick_line(dt: float) -> void:
+	var c0 := _bal("cubes")
+	var p0 := _bal("parts")
+	_fab.tick(dt)
+	_fab_spent["cubes"] += maxf(0.0, c0 - _bal("cubes"))
+	_fab_spent["parts"] += maxf(0.0, p0 - _bal("parts"))
+
+
+## One case. line: "" (no Fabricator) or "on". Returns times in seconds (-1 = not within cap).
+func _mk6_case(label: String, start_parts: float, line: String, cap_s: float, policy: String = "none") -> Dictionary:
+	_make(2, 0, _kit(2), false)
+	_fab = null
+	_fab_spent = {"cubes": 0.0, "parts": 0.0}
+	if line != "":
+		_attach_line()
+	GameState.add_currency("parts", BigNum.from_float(start_parts))
+	_ledger["parts"] = 0.0
+	_last["parts"] = start_parts
+	var target := _drive_cost(6)
+	var lumi := _lumi(2)
+	var acc := {"cubes": 0.0, "parts": 0.0}
+	var t := 0.0
+	var t_parts := -1.0 if _bal("parts") < float(target.parts) else 0.0
+	var t_cap := -1.0
+	var min_parts_after := INF
+	var max_parts_before_cap := 0.0
+	var wakes := 0
+	var trace: Array[String] = []
+	while t < cap_s and not Homeward.cost_ok(target):
+		_crew.run_far(STEP_S)
+		t += STEP_S
+		acc["cubes"] += float(lumi.cpm_x1) * Hub.trade_mult() * STEP_S / 60.0
+		acc["parts"] += float(lumi.ppm) * STEP_S / 60.0
+		for id: String in acc:
+			var whole := floorf(float(acc[id]))
+			if whole > 0.0:
+				GameState.add_currency(id, BigNum.from_float(whole))
+				acc[id] = float(acc[id]) - whole
+		if _fab:
+			_tick_line(STEP_S)
+		if policy == "wake":
+			while _wake_next():
+				wakes += 1
+		var p := _bal("parts")
+		if t_parts < 0.0 and p >= float(target.parts):
+			t_parts = t
+		if _fab and t_cap < 0.0:
+			max_parts_before_cap = maxf(max_parts_before_cap, p)
+			if _fab.fleet_size() >= _fab.cap:
+				t_cap = t
+		if int(t) % 1800 == 0:
+			trace.append("%dm:%dP/%dS/%dbots" % [int(t / 60.0), int(p), int(_bal("cubes")), _crew.robots().size()])
+	var earned_c := float(_ledger.get("cubes", 0.0))
+	var r := {"t": t, "reached": Homeward.cost_ok(target), "t_parts": t_parts, "t_cap": t_cap,
+		"fab_parts": float(_fab_spent.parts), "fab_cubes": float(_fab_spent.cubes),
+		"bots": _crew.robots().size(), "cap": _fab.cap if _fab else 0, "earned_c": earned_c,
+		"rate_c": earned_c / maxf(t, 1.0) * 60.0, "max_parts_before_cap": max_parts_before_cap, "wakes": wakes}
+	# Independent ledger: Lumi credits + start = balance + Fabricator + policy spend.
+	assert_almost_eq(float(_ledger.parts) + start_parts, _bal("parts") + float(_fab_spent.parts) + float(_spent_by_policy.parts), 1e-3, label + " parts ledger")
+	var eta := ""
+	if not r.reached:
+		var need := float(target.cubes) - _bal("cubes")
+		eta = " | money mean-rate ETA %s" % _h(need / maxf(earned_c / maxf(t, 1.0), 1e-9) + t)
+		r["eta_s"] = need / maxf(earned_c / maxf(t, 1.0), 1e-9) + t
+	print("[o028f] %s | %.1f h sim, reached=%s | Parts>=500 at %s | cap %d reached at %s | line spent %.0f Parts + %.0f salt | robots %d | salt earned %.0f (%.1f/min) | max Parts before cap %.0f | wakes %d%s" % [
+		label, t / 3600.0, str(r.reached), _h(t_parts) if t_parts >= 0.0 else "never", int(r.cap), _h(t_cap) if t_cap >= 0.0 else "never",
+		r.fab_parts, r.fab_cubes, r.bots, earned_c, r.rate_c, max_parts_before_cap, wakes, eta])
+	print("[o028f] %s trace %s" % [label, " ".join(trace)])
+	if _fab:
+		_fab = null  # freed with the world
+	return r
+
+
+func test_i_tidewell_fabricator_vs_mk6_parts() -> void:
+	print("[o028f] Tidewell robot prices at cost_mult %.2f: scoopie %s, haulbug %s; reserve %s; protected %s" % [
+		float(BotFabricator.settings("tidewell").get("cost_mult", 0)), str(BotFabricator.robot_cost("scoopie", "tidewell")),
+		str(BotFabricator.robot_cost("haulbug", "tidewell")), str(BotFabricator.reserve_for(null, "tidewell")),
+		str(BotFabricator.state("tidewell").get("protected", "<absent>"))])
+	var base := _mk6_case("T arrival, no Fabricator, 200 Parts, Lumi floor", 200.0, "", 3.0 * 3600.0)
+	_teardown_case()
+	var on := _mk6_case("T arrival, Fabricator running, 200 Parts, Lumi floor", 200.0, "on", 10.0 * 3600.0)
+	_teardown_case()
+	assert_gt(float(base.t_parts), 0.0, "without the line the 500 Parts arrive")
+	assert_gt(float(on.fab_parts), 0.0, "the line spends shared Parts")
+	if not _reserve_fix():
+		# Production at 6762a03: the defect. Parts sit near 0 until the fleet cap.
+		assert_gt(float(on.t_cap), 0.0, "the line reaches its cap within 10 h")
+		assert_lt(float(on.max_parts_before_cap), 500.0, "before the cap the line never lets Parts reach the Mk VI price")
+		assert_gt(float(on.t_parts) - float(base.t_parts), 5.0 * 3600.0, "Mk VI's Parts arrive over 5 h later with the line on")
+	else:
+		# With the proposed reserve: Mk VI's Parts arrive when they would without a line.
+		assert_lt(float(on.t_parts), float(base.t_parts) + 600.0, "the reserve keeps Mk VI's Parts on schedule")
+
+
+## True when production keeps a Parts reserve for Mk VI on Tidewell (the proposed O028 diff).
+func _reserve_fix() -> bool:
+	return float(BotFabricator.reserve_for(null, "tidewell").get("parts", 0.0)) >= 500.0
+
+
+## The realistic route out (O028 test_f): wake far yards with Lumi's Parts. Does a running line
+## starve the wakes (each costs Parts) and so Mk VI?
+func test_j_tidewell_fabricator_vs_wake_route() -> void:
+	var base := _mk6_case("T arrival, no Fabricator, 200 Parts, Lumi floor, policy wake", 200.0, "", 8.0 * 3600.0, "wake")
+	_teardown_case()
+	var on := _mk6_case("T arrival, Fabricator running, 200 Parts, Lumi floor, policy wake", 200.0, "on", 12.0 * 3600.0, "wake")
+	_teardown_case()
+	assert_true(base.reached, "the wake route reaches Mk VI without a line")
+	print("[o028f] wake route: Mk VI at %s without the line, %s with it (reserve fix %s)" % [_h(float(base.t)) if base.reached else "not reached",
+		_h(float(on.t)) if on.reached else "not within 12 h", str(_reserve_fix())])
