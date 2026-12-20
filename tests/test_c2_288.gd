@@ -51,15 +51,6 @@ func _parts() -> float:
 ## Region land cells of the crew's hub (SphereWork.region, the list catch_up and claims use).
 func _region(crew: SphereCrew) -> PackedInt32Array:
 	return SphereWork.region(_g, crew.cells, HUB, crew.rings)
-
-
-func _count(crew: SphereCrew, list: PackedInt32Array) -> Dictionary:
-	var dirty := 0
-	var dirty_unsearched := 0
-	var clean_unsearched := 0
-	var clean_searched := 0
-	for c: int in list:
-		var s: bool = crew.searched.has(c)
 # --- C288 · finder pickup after Lumi touches the same piece first -------------------------------
 ## On 6762a034 the finder works per block (sphere_crew.gd _work: wants("find", c) = cells.is_dirty(c)
 ## and not searched; 15 s / work_rate; pays 2 x (1 + far bases)). It never reads or changes pieces.
