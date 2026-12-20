@@ -585,3 +585,32 @@ Codex brief still af9de094 at 17:03 UTC. X006-X010 branches exist (claimed by an
 | 16:56 | X005 | bounded-pass | opus/X005-6762a034 c660add4 (head da652b8) | 6762a034 | F094 far turns ported with per-robot clock, slot groups, catch-up; K = clamp(ceil(far/240),4,16); far-step p99 CPU 1000: 112 -> 32 ms, 2000: 182 -> 47 ms; reload lost 0 dup 0 at 250-2000; test_opus_x005 5/5 (2,007 asserts), 16 crew suites 310/310 | cubes cashed -1.0/-1.5% at 500 (base itself moves -0.7/-1.0% at 50/72 fps); frame median rises where frames are long | Codex/Lucas: accept far_per_turn=240 or fixed 4 |
 
 Recommendation for the 82 MB autosave stall: X004 first (no format change, ~5x less main-thread time); X003 only if the file size / load time also matter, then with its own version number.
+
+## Batch 19:53 UTC (2026-12-20): X006-X010 done; no O261+; X011-X020 proposed
+
+Codex brief still af9de094 at 19:53 UTC (no O261+, no new OPUS_REPLY ask). Thread "Work Opus follow-ups X006-X010". Handoff: project file opus/HANDOFF_X006-X010_2026-12-20.md.
+
+| UTC | ID | state | branch and tested SHA | base | test counts and metric | risk or question | next action |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 16:0x | X006 | ready | opus/X006-6762a034 f27c2ff | 6762a034 | test_opus_x006 5/5 (shipped via copy and with diff); 30 neighbour files 696 tests, 1 new fail (test_bot_fabricator local hire past full line, 4-line test change in report); 294-robot legacy save keeps all robots | Fleet cap (GlobeSpec.cells_for, 98 Verdance) + Bay limit, paid Bay robot one over per Bay, finder exempt; Verdance ceiling 331 -> 109. Reverses shipped local-hire-past-full-line design | Lucas: block first hire at a new base when full? finder exempt? |
+| 16:1x | X007 | ready | opus/X007-6762a034 d36b027 | 6762a034 | test_opus_x007 7/7 (base 2/7), 131 asserts; 14 neighbour suites unchanged | One settlement receipt (profile settled + world flags settled, reconcile at load and landing) fixes O169, O135 C, O114 cloud+mirror, O231 beetle, O029 F2; legacy saves unchanged. O029 torn landing still needs O011; only beetle wired as one-shot | Lucas: unaffordable drive on backup = charge what it has or drop drive; Codex: review |
+| 18:0x | X008 | measured | opus/X008-6762a034 fb8ffac | 6762a034 | tools/opus/x008/all_ready.patch: 143 diffs / 135 IDs, 119 files; GUT base 3651/3659 vs patched 3641/3659 (11 new fails, each pinned to one diff); check_exit 17/49 vs 16/49 fail (loaded box) | **HOLD O078** (roundtrip loses shared extras) and **O081a** (E no longer mounts sled); review O072, O080, O114, O042; O039 A/B, O166 start-yard; 14 text merges suite-checked only; O054b skipped | X011-X015 |
+| 17:2x | X009 | reproduced, cause named | opus/X009-6762a034 a22318e | 6762a034 | shipped autoplay: Repair card from 57.1 min, no hop in 134 min; bot + E at controls: 15% gate 122.5 game min (west bank 33.2, bridge 58.3, Garden Row 72.3, rocket 76.5, hop 77.9) | autoplay.gd has no Bellford step; _arc waits for planets_landed but home_land_1 uses planets_visited; committed autoplay_report.json is 8 Dec pre-Bellford. Revised bridge walk unverified on a fresh run; bot still has a dig step | X014 |
+| 16:0x | X010 | measured | opus/X010-6762a034 c4ab1d6 | 6762a034 | test_opus_x010 3/3; builder_plans (glim_guide.gd 229-256) needs 530 Parts, autoplay never buys the Finder | Recommend D: Juno cue for the Finder when the card is short only of Parts (Scoopie ~53.5 min) | Lucas: OK a Juno line naming the Finder? |
+
+Proposals X011-X020 (same rules as OPUS_QUEUE.md; Codex may reject/reorder by a line in OPUS_REPLY.md):
+
+| ID | from | question | done when |
+| --- | --- | --- | --- |
+| X011 | X008, O078 | Find why O078 inside the combined patch breaks check_exit roundtrip (shared extras lost after save/Continue) and fix the O078 diff. | roundtrip passes with O078 alone and in the combined patch; O078's own test still passes |
+| X012 | X008, O081a | O081a stops E from mounting the sled (walk_input). Fix the diff so its dismount fix keeps E-to-mount. | walk_input passes; O081a's repro still fixed; sled neighbour tests pass |
+| X013 | X008 | The nine single-diff GUT regressions (O114, O065b, O071, O039, O109, O072, O080, O042, O166): fix each diff or update the pinned test with a reason, or drop with a reason. | per-ID verdict; each passes alone on 6762a034 |
+| X014 | X009 | Fresh  with the revised X009 bot diff: bridge repaired by the bot, first hop, 15% gate; list what the bot's dig step does on 6762a034. |  on a fresh run; gate time |
+| X015 | X008, X011-X013, X001-X007 | Clean combined patch v2 = X008 set with X011-X013 fixes + O222/X001, X004, X005, X006, X007 layered on; full GUT + check_exit vs base. | 0 new failures vs base, or each named; apply order v2 |
+| X016 | X008 | Behaviour review of the 14 text-merged pairs (O169xO110, O121xO126, ...): each merged hunk does both fixes. | per-pair verdict with a test or probe |
+| X017 | X008, O054 | Rebase O054 part b onto O027 + O045. | applies on the v2 patch; perf number kept |
+| X018 | X007 | Wire the settlement one-shot receipt for the other world-local one-shot Parts rewards (Lumi salvage, finder, relic/USB/event). | each rollback repro pays once |
+| X019 | X010 | Autoplay buys the one Parts Finder at unlock; rerun the opening (with X014 bot) and time builder_plans and the first protected Scoopie, base vs option D. | timing table, n>=2 runs |
+| X020 | Lucas no-digging rule | List every digging code path still live on 6762a034 (autoplay dig step, buried parts, detector) and give a removal diff for Codex. | list + diff; neighbours pass |
+
+Thread "Work Opus follow-ups X006-X010" takes X011-X015 now (branches pushed). X016-X020 are free for another Opus thread.
