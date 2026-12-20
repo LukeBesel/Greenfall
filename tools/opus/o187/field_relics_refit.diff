@@ -1,0 +1,42 @@
+diff --git a/systems/field_relics.gd b/systems/field_relics.gd
+index f561c72..fd55f6a 100644
+--- a/systems/field_relics.gd
++++ b/systems/field_relics.gd
+@@ -11,6 +11,8 @@ var registry: Interactables
+ var trail: Array[Dictionary] = []
+ var poll := 0.0
+ var clock := 0.0
++## Keep-out version the placed relics were last fitted against (YardKeepOut.version).
++var _fit_ver := -1
+ 
+ 
+ static func catalog() -> Array[Dictionary]:
+@@ -87,6 +89,20 @@ func _place(e: Dictionary) -> void:
+ 	registry.register(node, 3.0, prompt, _recover.bind(e), func() -> bool: return node.visible)
+ 
+ 
++## Footprints can register after a relic was placed (a town or hinterland hex that finishes
++## building with Lumi already near). Move placed relics out again, as Shards does.
++func refit() -> void:
++	var t := TargetReach.for_world(orbit.w)
++	var ver: int = t.keep_out.version if t and t.keep_out else 0
++	if ver == _fit_ver:
++		return
++	_fit_ver = ver
++	for e: Dictionary in trail:
++		if e.has("node") and is_instance_valid(e.node):
++			var pos := TargetReach.beacon_point(orbit.w, e.pos)
++			(e.node as Node3D).global_transform = Transform3D(SphereGrid.frame(pos), pos)
++
++
+ func _recover(e: Dictionary) -> void:
+ 	if not trail.has(e):
+ 		return
+@@ -114,6 +130,7 @@ func _process(delta: float) -> void:
+ 	var player := orbit.w.get("patch") as Node3D
+ 	if not player or not orbit.cam or orbit.cam.view != "follow" or orbit.w.get("building"):
+ 		return
++	refit()
+ 	for e: Dictionary in trail:
+ 		var distance := player.global_position.distance_to(e.pos)
+ 		if distance < 80 and not e.has("node"):

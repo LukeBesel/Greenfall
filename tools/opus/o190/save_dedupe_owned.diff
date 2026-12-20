@@ -1,0 +1,56 @@
+diff --git a/autoload/SaveManager.gd b/autoload/SaveManager.gd
+index d4a4bc8..832267a 100644
+--- a/autoload/SaveManager.gd
++++ b/autoload/SaveManager.gd
+@@ -532,9 +532,29 @@ static func migrate(d: Dictionary) -> Dictionary:
+ 		d = drop_planting(d)  # [v13goals] owner 26 Nov (item 117): the player only cleans
+ 		v = 7
+ 	d["version"] = v
++	if d.get("flags") is Dictionary:
++		dedupe_owned(d["flags"])
+ 	return d
+ 
+ 
++## Owned finds are sets. An older save could list one twice (the Ledger rename maps
++## shards:ledger_memo onto shards:pause_memo), which counted twice on the Codex page,
++## the Museum's plinths and the achievements built on them. Keep the first of each.
++static func dedupe_owned(flags: Dictionary) -> void:
++	for key: String in preload("res://systems/locker_items.gd").OWNED:
++		var v: Variant = flags.get(key)
++		if not (v is Array):
++			continue
++		var seen: Dictionary = {}
++		var out: Array = []
++		for id: Variant in v:
++			if not seen.has(id):
++				seen[id] = true
++				out.append(id)
++		if out.size() != (v as Array).size():
++			flags[key] = out
++
++
+ ## [money] v1 -> v2: fold the old currencies (bolts, sheet metal, plastic, glass, Data, compost,
+ ## tokens, trinkets) into cubes / parts / seeds at data/currencies.json's rates; compost goes
+ ## into the compost press hopper and Settler Fragments become Parts, so nothing earned is lost.
+@@ -685,7 +705,8 @@ static func drop_ledger(d: Dictionary) -> Dictionary:
+ 			(d["stats"] as Dictionary).erase(k)
+ 	if flags.get("codex") is Array:
+ 		var cx: Array = flags["codex"]
+-		cx.erase("sightings:ledger_wreck")
++		while cx.has("sightings:ledger_wreck"):
++			cx.erase("sightings:ledger_wreck")
+ 		for i: int in cx.size():
+ 			cx[i] = LEDGER_RENAMED.get(str(cx[i]), cx[i])
+ 	if flags.get("shards_found") is Array:
+@@ -694,8 +715,9 @@ static func drop_ledger(d: Dictionary) -> Dictionary:
+ 			if str(sf[i]) == "ledger_memo":
+ 				sf[i] = "pause_memo"
+ 	if flags.get("trinkets") is Array:
+-		(flags["trinkets"] as Array).erase("audit_stamp")
+-		(flags["trinkets"] as Array).erase("drone_propeller")
++		for gone: String in ["audit_stamp", "drone_propeller"]:
++			while (flags["trinkets"] as Array).has(gone):
++				(flags["trinkets"] as Array).erase(gone)
+ 	if flags.get("events") is Dictionary:
+ 		var ev: Dictionary = flags["events"]
+ 		if ev.get("recent") is Array:
