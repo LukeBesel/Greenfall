@@ -1,0 +1,7 @@
+[x021] planet=ochre robots=0 bridge_fixed=false crossing=false
+[x021] list slot1/orbit/robots (4)
+[x021] saved {"cell":55711,"east":false,"flags":"","hub":55916,"inside":false,"m_from_base":31,"name":"Heir-1","pocket":-1,"prod":true,"reach":true,"role":"clean","stranded":false,"type":"scoopie","water":false}
+[x021] saved {"cell":55813,"east":false,"flags":"","hub":55916,"inside":false,"m_from_base":28,"name":"Heir-2","pocket":-1,"prod":true,"reach":true,"role":"clean","stranded":false,"type":"scoopie","water":false}
+[x021] saved {"cell":55916,"east":false,"flags":"","hub":55916,"inside":false,"m_from_base":4,"name":"Heir-3","pocket":-1,"prod":true,"reach":true,"role":"haul","stranded":false,"type":"haulbug","water":false}
+[x021] saved {"cell":55712,"east":false,"flags":"","hub":55916,"inside":false,"m_from_base":27,"name":"Heir-4","pocket":-1,"prod":true,"reach":true,"role":"clean","stranded":false,"type":"scoopie","water":false}
+[x021] saved SUMMARY planet=ochre robots=4 stranded_or_inside=0

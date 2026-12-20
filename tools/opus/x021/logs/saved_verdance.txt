@@ -1,0 +1,6 @@
+[x021] planet=verdance robots=0 bridge_fixed=false crossing=true
+[x021] list slot0/orbit/robots (3)
+[x021] saved {"cell":99758,"east":false,"flags":"","hub":99758,"inside":false,"m_from_base":2,"name":"Bolt-0","pocket":-1,"prod":true,"reach":true,"role":"clean","stranded":false,"type":"scoopie","water":false}
+[x021] saved {"cell":99758,"east":false,"flags":"","hub":99758,"inside":false,"m_from_base":0,"name":"Rivet-1","pocket":-1,"prod":true,"reach":true,"role":"clean","stranded":false,"type":"scoopie","water":false}
+[x021] saved {"cell":99758,"east":false,"flags":"","hub":99758,"inside":false,"m_from_base":3,"name":"Tin-2","pocket":-1,"prod":true,"reach":true,"role":"haul","stranded":false,"type":"haulbug","water":false}
+[x021] saved SUMMARY planet=verdance robots=3 stranded_or_inside=0

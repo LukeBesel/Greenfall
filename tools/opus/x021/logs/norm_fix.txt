@@ -1,0 +1,13 @@
+[x021] planet=verdance robots=3 bridge_fixed=false crossing=true
+[x021] loaded-state Home-S scoopie hub=99758 dir=0.708179,0.163992,-0.686723 hopper=0.000 carry=0 | Home-H haulbug hub=99758 dir=0.708335,0.163588,-0.686659 hopper=0.000 carry=0 | Home-K skimmer hub=99758 dir=0.708253,0.163922,-0.686664 hopper=0.000 carry=0
+[x021] loaded {"cell":99758,"east":false,"flags":"","hub":99758,"in":"","inside":false,"m_from_base":0,"name":"Home-S","pocket":-1,"prod":true,"reach":true,"role":"clean","stranded":false,"type":"scoopie","water":false}
+[x021] loaded {"cell":99758,"east":false,"flags":"","hub":99758,"in":"","inside":false,"m_from_base":1,"name":"Home-H","pocket":-1,"prod":true,"reach":true,"role":"haul","stranded":false,"type":"haulbug","water":false}
+[x021] loaded {"cell":99758,"east":false,"flags":"","hub":99758,"in":"","inside":false,"m_from_base":0,"name":"Home-K","pocket":-1,"prod":true,"reach":true,"role":"skim","stranded":false,"type":"skimmer","water":false}
+[x021] loaded SUMMARY planet=verdance robots=3 stranded_or_inside=0
+[x021] after {"cell":99758,"east":false,"flags":"","hub":99758,"in":"","inside":false,"m_from_base":1,"name":"Home-S","pocket":-1,"prod":true,"reach":true,"role":"clean","stranded":false,"type":"scoopie","water":false}
+[x021] after {"cell":99758,"east":false,"flags":"","hub":99758,"in":"","inside":false,"m_from_base":1,"name":"Home-H","pocket":-1,"prod":true,"reach":true,"role":"haul","stranded":false,"type":"haulbug","water":false}
+[x021] after {"cell":99758,"east":false,"flags":"","hub":99758,"in":"","inside":false,"m_from_base":1,"name":"Home-K","pocket":-1,"prod":true,"reach":true,"role":"skim","stranded":false,"type":"skimmer","water":false}
+[x021] after SUMMARY planet=verdance robots=3 stranded_or_inside=0
+[x021] work Home-S clean mode=go idle= moved=1m work+=0.00 log={"bales":0.0,"cells":0.0,"dumps":0.0,"hauled":0.0,"idle_s":0.0,"junk":0.0,"planted":0.0,"refills":0.0,"stall_s":0.0,"unstuck":0.0,"watered":0.0}
+[x021] work Home-H haul mode=idle idle=no bales moved=1m work+=0.00 log={"bales":0.0,"cells":0.0,"dumps":0.0,"hauled":0.0,"idle_s":0.800000000000001,"junk":0.0,"planted":0.0,"refills":0.0,"stall_s":0.0,"unstuck":0.0,"watered":0.0}
+[x021] work Home-K skim mode=go idle= moved=1m work+=0.00 log={"bales":0.0,"cells":0.0,"dumps":0.0,"hauled":0.0,"idle_s":0.0,"junk":0.0,"planted":0.0,"refills":0.0,"stall_s":0.0,"unstuck":0.0,"watered":0.0}

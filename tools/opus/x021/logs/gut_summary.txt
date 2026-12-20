@@ -1,0 +1,16 @@
+fix_test_bellford: Tests 13;Passing Tests 13;Asserts 440;
+fix_test_bellford_crew: Tests 32;Passing Tests 32;Asserts 2723;
+fix_test_crew_employment: Tests 11;Passing Tests 11;Asserts 94;
+fix_test_crew_handoff: Tests 66;Passing Tests 66;Asserts 808;
+fix_test_crew_ride: Tests 16;Passing Tests 16;Asserts 171;
+fix_test_crew_scale: Tests 14;Passing Tests 14;Asserts 201;
+fix_test_crew_v6: Tests 35;Passing Tests 35;Asserts 695;
+fix_test_early_haul: Tests 16;Passing Tests 16;Asserts 295;
+fix_test_g11_robots: Tests 9;Passing Tests 9;Asserts 303;
+fix_test_haul_bridge_load: Tests 20;Passing Tests 20;Asserts 211;
+fix_test_haul_scale: Tests 14;Passing Tests 14;Asserts 239;
+fix_test_haul_street: Tests 7;Passing Tests 7;Asserts 101;
+fix_test_ochre_haul: Tests 2;Passing Tests 2;Asserts 28;
+fix_test_orbit_save: Tests 5;Passing Tests 5;Asserts 100;
+fix_test_planet_robots: Tests 19;Passing Tests 19;Asserts 2249;
+base_test_bellford_crew: Tests 32;Passing Tests 32;Asserts 2721;

@@ -1,0 +1,17 @@
+[x021] planet=verdance robots=0 bridge_fixed=false crossing=true
+[x021] islet at 908 m
+[x021] lake cell 100205, 5 dry-free rings
+[x021] obstacle groups=2, inside spot 42 m from the hub
+[x021] fixture islet=160660 lake=100205 east=2409 inside=true
+[x021] made {"cell":99758,"east":false,"flags":"","hub":99758,"inside":false,"m_from_base":0,"name":"Home-S","pocket":-1,"prod":true,"reach":true,"role":"clean","stranded":false,"type":"scoopie","water":false}
+[x021] made {"cell":99758,"east":false,"flags":"","hub":99758,"inside":false,"m_from_base":0,"name":"Home-H","pocket":-1,"prod":true,"reach":true,"role":"haul","stranded":false,"type":"haulbug","water":false}
+[x021] made {"cell":99758,"east":false,"flags":"","hub":99758,"inside":false,"m_from_base":0,"name":"Home-K","pocket":-1,"prod":true,"reach":true,"role":"skim","stranded":false,"type":"skimmer","water":false}
+[x021] made {"cell":160660,"east":false,"flags":"islet","hub":99758,"inside":false,"m_from_base":924,"name":"Islet-S","pocket":3,"prod":false,"reach":false,"role":"clean","stranded":true,"type":"scoopie","water":false}
+[x021] made {"cell":160660,"east":false,"flags":"islet","hub":99758,"inside":false,"m_from_base":924,"name":"Islet-H","pocket":3,"prod":false,"reach":false,"role":"haul","stranded":true,"type":"haulbug","water":false}
+[x021] made {"cell":2409,"east":true,"flags":"east_bank_bridge_down","hub":99758,"inside":false,"m_from_base":232,"name":"East-H","pocket":0,"prod":false,"reach":false,"role":"haul","stranded":true,"type":"haulbug","water":false}
+[x021] made {"cell":2409,"east":true,"flags":"east_bank_bridge_down","hub":99758,"inside":false,"m_from_base":232,"name":"East-S","pocket":0,"prod":false,"reach":false,"role":"clean","stranded":true,"type":"scoopie","water":false}
+[x021] made {"cell":99762,"east":false,"flags":"","hub":99758,"inside":false,"m_from_base":39,"name":"Inside-S","pocket":-1,"prod":true,"reach":true,"role":"clean","stranded":false,"type":"scoopie","water":false}
+[x021] made {"cell":100205,"east":false,"flags":"","hub":99758,"inside":false,"m_from_base":335,"name":"Lake-S","pocket":-1,"prod":true,"reach":true,"role":"clean","stranded":false,"type":"scoopie","water":true}
+[x021] made {"cell":100205,"east":false,"flags":"","hub":99758,"inside":false,"m_from_base":335,"name":"Lake-K","pocket":-1,"prod":true,"reach":true,"role":"skim","stranded":false,"type":"skimmer","water":true}
+[x021] made SUMMARY planet=verdance robots=10 stranded_or_inside=4
+[x021] saved

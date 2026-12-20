@@ -1,0 +1,8 @@
+[x021] planet=tidewell robots=0 bridge_fixed=false crossing=false
+[x021] list slot2/orbit/robots (5)
+[x021] saved {"cell":189655,"east":false,"flags":"","hub":189848,"inside":false,"m_from_base":27,"name":"Heir-1","pocket":-1,"prod":true,"reach":true,"role":"clean","stranded":false,"type":"scoopie","water":false}
+[x021] saved {"cell":189751,"east":false,"flags":"","hub":189848,"inside":false,"m_from_base":22,"name":"Heir-2","pocket":-1,"prod":true,"reach":true,"role":"clean","stranded":false,"type":"scoopie","water":false}
+[x021] saved {"cell":189848,"east":false,"flags":"","hub":189848,"inside":false,"m_from_base":4,"name":"Heir-3","pocket":-1,"prod":true,"reach":true,"role":"haul","stranded":false,"type":"haulbug","water":false}
+[x021] saved {"cell":189656,"east":false,"flags":"","hub":189848,"inside":false,"m_from_base":27,"name":"Heir-4","pocket":-1,"prod":true,"reach":true,"role":"clean","stranded":false,"type":"scoopie","water":false}
+[x021] saved {"cell":189848,"east":false,"flags":"","hub":189848,"inside":false,"m_from_base":3,"name":"Heir-5","pocket":-1,"prod":true,"reach":true,"role":"haul","stranded":false,"type":"haulbug","water":false}
+[x021] saved SUMMARY planet=tidewell robots=5 stranded_or_inside=0

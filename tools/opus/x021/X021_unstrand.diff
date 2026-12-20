@@ -1,0 +1,108 @@
+--- a/robots/sphere/sphere_crew.gd
++++ b/robots/sphere/sphere_crew.gd
+@@ -3671,3 +3671,77 @@
+ 		for c: Variant in finished:
+ 			if (c is int or c is float) and (zones.get("clean", {}) as Dictionary).has(int(c)):
+ 				_pending_area[int(c)] = true
++	_unstrand_on_load()
++
++
++## [X021] A save from an older layout can leave a robot where its base cannot be reached: an islet,
++## open water, Bellford's east bank while the bridge is down (F036 keeps such a robot idle for
++## good). On load such a robot is put back where a transfer puts it, by its base's drop point.
++## Skimmers float and are never stranded. A robot that is merely past its base's reach (a painted
++## patch, O027 D1) still has a road home and stays put. (One inside a building is already moved
++## out by _refresh_swarm_obstacles' eviction.)
++const UNSTRAND_CELLS: int = 4096
++
++
++func _unstrand_on_load() -> int:
++	var moved: int = 0
++	var fresh: Array[int] = []  # bases whose roads this check works out: forgotten again after it
++	for u: Dictionary in units:
++		if not _land.has(int(u["hub"])) and not fresh.has(int(u["hub"])):
++			fresh.append(int(u["hub"]))
++	for u: Dictionary in units:
++		var d: Vector3 = unit_dir(u)
++		var hub: int = int(u["hub"])
++		var at: Vector3 = d
++		if str(u["role"]) != "skim" and _stranded_at(d, hub):
++			var slot: float = float(absi(hash(str(u["name"]))) % 8) / 8.0 * TAU
++			var dd: Vector3 = drop_dir(hub)
++			at = _free_spot(SphereMath.advance(dd, SphereMath.any_perpendicular(dd).rotated(dd, slot), 4.0 / surface.radius)[0])
++		if at.is_equal_approx(d):
++			continue
++		if u["bot"] != null:
++			_demote(u)
++		var rec: Dictionary = u["rec"]
++		rec["dir"] = at
++		rec["heading"] = SphereMath.tangent_dir(rec.get("heading", Vector3.ZERO), at)
++		rec["cell"] = grid.cell_at(at)
++		rec["goal"] = Vector3.ZERO
++		rec["path"] = []
++		if _focus_dist(at) < PROMOTE_M and near_count() < max_near:
++			_promote(u)
++		moved += 1
++		print("[crew] unstrand: %s (%s) moved %.0f m to base %d" % [u["name"], u["role"], d.angle_to(at) * surface.radius, hub])
++	# A far yard's scale can register after the load. Its haulers work their roads out then, as before.
++	for h: int in fresh:
++		_forget_roads(h)
++	return moved
++
++
++## No walk over land joins `d` to its base's roads (haul_land), within UNSTRAND_CELLS hexes.
++func _stranded_at(d: Vector3, hub: int) -> bool:
++	var from: int = land_cell(grid.cell_at(d))
++	if cells.state[from] == 5:
++		return true  # open water farther than SHORE_RINGS from any shore
++	if crossing != null and hub == hub_cell and crossing.cut_off(from):
++		return true
++	var roads: Dictionary = haul_land(hub, from)
++	if roads.has(from):
++		return false
++	roads = haul_land(hub)  # the whole reach, worked out once per base and kept for the haulers
++	var seen: Dictionary = {from: true}
++	var q: PackedInt32Array = PackedInt32Array([from])
++	var i: int = 0
++	while i < q.size():
++		if q.size() > UNSTRAND_CELLS:
++			return false  # a big land mass: walk home on it as before
++		var c: int = q[i]
++		i += 1
++		for k: int in grid.nbr_count[c]:
++			var nb: int = grid.nbr[c * SphereGrid.MAX_N + k]
++			if seen.has(nb) or cells.state[nb] == 5:
++				continue
++			if roads.has(nb):
++				return false
++			seen[nb] = true
++			q.append(nb)
++	return true
+--- a/tests/test_bellford_crew.gd
++++ b/tests/test_bellford_crew.gd
+@@ -1088,7 +1088,8 @@
+ 
+ ## F036. A save can strand a loaded driver on the wrong bank. It must
+ ## preserve cargo without suppressing reachable work for the home crew.
+-func test_stranded_driver_waits_for_repair_without_hiding_home_bales() -> void:
++## [X021] The load puts it back by the home scale, so it delivers its cargo at once.
++func test_stranded_driver_comes_home_on_load_without_hiding_home_bales() -> void:
+ 	var lost := crew.spawn("haulbug", 0, target, home)
+ 	lost.carry = [7.0]
+ 	crew.spawn("haulbug", 0, home, home)
+@@ -1101,11 +1102,13 @@
+ 		var cell := west[20 + i * 7]
+ 		crew.bales.append({"id": i + 1, "cell": cell, "dir": globe.grid.centers[cell], "value": 10.0, "units": 1.0, "claimed": ""})
+ 	crew.from_dict(JSON.parse_string(JSON.stringify(crew.to_dict())))
++	assert_false(crew.crossing.east.has(crew.land_cell(crew.unit_cell(crew.units[0]))))
++	assert_eq(crew.units[0].carry, [7.0])
+ 	crew.run_far(150.0, 0.5)
+ 	assert_true(crew.bales.is_empty())
+ 	assert_true(crew._skip.is_empty())
+-	assert_eq(crew.units[0].carry, [7.0])
+-	assert_almost_eq(crew.cashed, 20.0 * Hub.trade_mult(), 0.001)
++	assert_true(crew.units[0].carry.is_empty())
++	assert_almost_eq(crew.cashed, 27.0 * Hub.trade_mult(), 0.001)
+ 	GameState.flags[Bellford.FLAG_FIXED] = true
+ 	crew.run_far(600.0, 0.5)
+ 	assert_true(crew.units[0].carry.is_empty())

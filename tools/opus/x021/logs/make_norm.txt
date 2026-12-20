@@ -1,0 +1,6 @@
+[x021] planet=verdance robots=0 bridge_fixed=false crossing=true
+[x021] made {"cell":99758,"east":false,"flags":"","hub":99758,"in":"","inside":false,"m_from_base":0,"name":"Home-S","pocket":-1,"prod":true,"reach":true,"role":"clean","stranded":false,"type":"scoopie","water":false}
+[x021] made {"cell":99758,"east":false,"flags":"","hub":99758,"in":"","inside":false,"m_from_base":0,"name":"Home-H","pocket":-1,"prod":true,"reach":true,"role":"haul","stranded":false,"type":"haulbug","water":false}
+[x021] made {"cell":99758,"east":false,"flags":"","hub":99758,"in":"","inside":false,"m_from_base":0,"name":"Home-K","pocket":-1,"prod":true,"reach":true,"role":"skim","stranded":false,"type":"skimmer","water":false}
+[x021] made SUMMARY planet=verdance robots=3 stranded_or_inside=0
+[x021] saved

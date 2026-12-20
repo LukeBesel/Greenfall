@@ -1,0 +1,152 @@
+[walk-planets] PASS a new game starts on Verdance, money Cubes ('Cubes')
+[walk-planets] PASS a crew of 3 works on Verdance
+[walk-planets] PASS staged the wake reward for Garden Row
+[walk-planets] PASS staged the wake reward for Gantry Works
+[walk-planets] PASS staged the wake reward for Signal Heights
+[walk-planets] PASS staged the wake reward for Fairground
+[walk-planets] PASS staged the wake reward for Stack Works
+[walk-planets] PASS all six launch towns awake
+[walk-planets] PASS real survey at 14.000% (1241/8864) without a HUD override
+[walk-planets] PASS at 14% the system stays shut
+[walk-planets] PASS the drive names the gate: 'Verdance · Clean 15% of base areas (14% now)'
+[walk-planets] PASS E at the rocket opens its list
+[walk-planets] PASS the rocket's list has no Other planets at 14%
+[walk-planets] PASS real survey at 15.005% (1330/8864) without a HUD override
+[walk-planets] PASS at 15% the leave beat plays
+[walk-planets] PASS Verdance's 15% is stored in the profile (0.15)
+[walk-planets] PASS E at the rocket opens its list
+[walk-planets] PASS at 15% the rocket's list offers Other planets
+[walk-planets] PASS the system map comes up on Ochre (Ochre)
+[walk-planets] PASS Build the drive shows, ready
+[walk-planets] PASS a click builds the drive (Mk 5)
+[walk-planets] PASS the drive took its price in cubes
+[walk-planets] PASS Launch to Ochre is on
+[walk-planets] PASS the flight loader names the actual destination: Ochre
+[walk-planets] PASS Ochre's world is built
+[walk-planets] PASS pause cannot open a hidden menu behind the inbound loader
+[walk-planets] PASS the whole approach follows the loading screen
+[walk-planets] PASS the dark blue handoff returns input before the approach
+[walk-planets] PASS the camera follows the fitted shuttle
+[walk-planets] PASS the approach has a clear view
+[walk-planets] PASS the landing pad is solid and the incoming flight cannot overwrite it
+[walk-planets] PASS Ochre: approach and touchdown finished with the view restored
+[walk-planets] PASS Ochre: Lumi and the rocket arrive together at the home pad
+[walk-planets] PASS Ochre: the landed ship is already saved in the destination slot
+[walk-planets] PASS Ochre: the saved pilot is within reach of the ship
+[walk-planets] PASS Ochre: Lumi stands on the surface, clear of obstacles []
+[walk-planets] PASS landed on Ochre (Ochre)
+[walk-planets] PASS Ochre's money is Glass ('Glass')
+[walk-planets] PASS Ochre starts on its own arrival money (4000)
+[walk-planets] PASS Ochre: the starter crew is in the globe crew (4 of 4)
+[walk-planets] PASS Ochre: Verdance's save is kept at 15% or more (0.150)
+[walk-planets] PASS Ochre: the card has a step at once ('Clean 3 hexes on Ochre')
+[walk-planets] PASS Ochre: Lumi can move
+[walk-planets] PASS Ochre: WREN's Verdance briefing is not replayed
+[walk-planets] PASS Ochre: what opened on landing closes with Esc (0 closed), play goes on
+[walk-planets] PASS Ochre starts below its gate (HUD 0.000)
+[walk-planets]   Ochre: HUD 0.000, money Glass 4000, crew 4, card 'Clean 3 hexes on Ochre'
+[walk-planets] PASS Ochre below its gate: Tidewell stays shut ('Not discovered yet')
+[walk-planets] PASS Ochre at its gate: the leave beat plays
+[walk-planets] PASS Ochre's quarter is stored (0.16)
+[walk-planets] PASS E at the rocket opens its list
+[walk-planets] PASS Ochre's rocket list offers Other planets
+[walk-planets] PASS the arrow keys pick Tidewell (Tidewell)
+[walk-planets] PASS Launch to Tidewell is on
+[walk-planets] PASS the flight loader names the actual destination: Tidewell
+[walk-planets] PASS Tidewell's world is built
+[walk-planets] PASS pause cannot open a hidden menu behind the inbound loader
+[walk-planets] PASS the whole approach follows the loading screen
+[walk-planets] PASS the dark blue handoff returns input before the approach
+[walk-planets] PASS the camera follows the fitted shuttle
+[walk-planets] PASS the approach has a clear view
+[walk-planets] PASS the landing pad is solid and the incoming flight cannot overwrite it
+[walk-planets] PASS Tidewell: approach and touchdown finished with the view restored
+[walk-planets] PASS Tidewell: Lumi and the rocket arrive together at the home pad
+[walk-planets] PASS Tidewell: the landed ship is already saved in the destination slot
+[walk-planets] PASS Tidewell: the saved pilot is within reach of the ship
+[walk-planets] FAIL Tidewell: Lumi stands on the surface, clear of obstacles []
+[walk-planets] PASS landed on Tidewell (Tidewell)
+[walk-planets] PASS Tidewell's money is Salt ('Salt')
+[walk-planets] PASS Tidewell starts on its own arrival money (5000)
+[walk-planets] PASS Tidewell: the starter crew is in the globe crew (5 of 5)
+[walk-planets] PASS Tidewell: Verdance's save is kept at 15% or more (0.150)
+[walk-planets] PASS Tidewell: Ochre's save is kept at 15% or more (0.160)
+[walk-planets] PASS Tidewell: the card has a step at once ('Clean around the landing pad')
+[walk-planets] PASS Tidewell: Lumi can move
+[walk-planets] PASS Tidewell: WREN's Verdance briefing is not replayed
+[walk-planets] PASS Tidewell: what opened on landing closes with Esc (0 closed), play goes on
+[walk-planets] PASS Tidewell starts below its gate (HUD 0.000)
+[walk-planets]   Tidewell: HUD 0.000, money Salt 5000, crew 5, card 'Clean around the landing pad'
+[walk-planets] PASS Tidewell below its gate: Rime stays shut ('Not discovered yet')
+[walk-planets] PASS Tidewell at its gate: the leave beat plays
+[walk-planets] PASS Tidewell's quarter is stored (0.16)
+[walk-planets] PASS E at the rocket opens its list
+[walk-planets] PASS Tidewell's rocket list offers Other planets
+[walk-planets] PASS the arrow keys pick Rime (Rime)
+[walk-planets] PASS Tidewell: Build the drive shows, ready, for Rime
+[walk-planets] PASS Tidewell: a click builds the next drive (Mk 6)
+[walk-planets] PASS Tidewell: the drive took its price in Salt
+[walk-planets] PASS Launch to Rime is on
+[walk-planets] PASS the flight loader names the actual destination: Rime
+[walk-planets] PASS Rime's world is built
+[walk-planets] PASS pause cannot open a hidden menu behind the inbound loader
+[walk-planets] PASS the whole approach follows the loading screen
+[walk-planets] PASS the dark blue handoff returns input before the approach
+[walk-planets] PASS the camera follows the fitted shuttle
+[walk-planets] PASS the approach has a clear view
+[walk-planets] PASS the landing pad is solid and the incoming flight cannot overwrite it
+[walk-planets] PASS Rime: approach and touchdown finished with the view restored
+[walk-planets] PASS Rime: Lumi and the rocket arrive together at the home pad
+[walk-planets] PASS Rime: the landed ship is already saved in the destination slot
+[walk-planets] PASS Rime: the saved pilot is within reach of the ship
+[walk-planets] PASS Rime: Lumi stands on the surface, clear of obstacles []
+[walk-planets] PASS landed on Rime (Rime)
+[walk-planets] PASS Rime's money is Ice ('Ice')
+[walk-planets] PASS Rime starts on its own arrival money (10000)
+[walk-planets] PASS Rime: the starter crew is in the globe crew (7 of 7)
+[walk-planets] PASS Rime: Verdance's save is kept at 15% or more (0.150)
+[walk-planets] PASS Rime: Ochre's save is kept at 15% or more (0.160)
+[walk-planets] PASS Rime: Tidewell's save is kept at 15% or more (0.160)
+[walk-planets] PASS Rime: the card has a step at once ('Clean 3 hexes on Rime')
+[walk-planets] PASS Rime: Lumi can move
+[walk-planets] PASS Rime: WREN's Verdance briefing is not replayed
+[walk-planets] PASS Rime: what opened on landing closes with Esc (0 closed), play goes on
+[walk-planets] PASS Rime starts below its gate (HUD 0.000)
+[walk-planets]   Rime: HUD 0.000, money Ice 10000, crew 7, card 'Clean 3 hexes on Rime'
+[walk-planets] PASS Rime below its gate: Anvil stays shut ('Not discovered yet')
+[walk-planets] PASS Rime at its gate: the leave beat plays
+[walk-planets] PASS Rime's quarter is stored (0.16)
+[walk-planets] PASS E at the rocket opens its list
+[walk-planets] PASS Rime's rocket list offers Other planets
+[walk-planets] PASS the arrow keys pick Anvil (Anvil)
+[walk-planets] PASS Launch to Anvil is on
+[walk-planets] PASS the flight loader names the actual destination: Anvil
+[walk-planets] PASS Anvil's world is built
+[walk-planets] PASS pause cannot open a hidden menu behind the inbound loader
+[walk-planets] PASS the whole approach follows the loading screen
+[walk-planets] PASS the dark blue handoff returns input before the approach
+[walk-planets] PASS the camera follows the fitted shuttle
+[walk-planets] PASS the approach has a clear view
+[walk-planets] PASS the landing pad is solid and the incoming flight cannot overwrite it
+[walk-planets] PASS Anvil: approach and touchdown finished with the view restored
+[walk-planets] PASS Anvil: Lumi and the rocket arrive together at the home pad
+[walk-planets] PASS Anvil: the landed ship is already saved in the destination slot
+[walk-planets] PASS Anvil: the saved pilot is within reach of the ship
+[walk-planets] PASS Anvil: Lumi stands on the surface, clear of obstacles []
+[walk-planets] PASS landed on Anvil (Anvil)
+[walk-planets] PASS Anvil's money is Ingots ('Ingots')
+[walk-planets] PASS Anvil starts on its own arrival money (15000)
+[walk-planets] PASS Anvil: the starter crew is in the globe crew (10 of 10)
+[walk-planets] PASS Anvil: Verdance's save is kept at 15% or more (0.150)
+[walk-planets] PASS Anvil: Ochre's save is kept at 15% or more (0.160)
+[walk-planets] PASS Anvil: Tidewell's save is kept at 15% or more (0.160)
+[walk-planets] PASS Anvil: Rime's save is kept at 15% or more (0.160)
+[walk-planets] PASS Anvil: the card has a step at once ('Clean 3 hexes on Anvil')
+[walk-planets] PASS Anvil: Lumi can move
+[walk-planets] PASS Anvil: WREN's Verdance briefing is not replayed
+[walk-planets] PASS Anvil: what opened on landing closes with Esc (0 closed), play goes on
+[walk-planets] PASS Anvil starts below its gate (HUD 0.000)
+[walk-planets]   Anvil: HUD 0.000, money Ingots 15000, crew 10, card 'Clean 3 hexes on Anvil'
+[walk-planets] PASS Anvil is the last planet: no leave gate
+[walk-planets] PASS Anvil clean, the rest at a quarter: Mk VII Homeward stays shut (system 13%, 'Needs full fuel and power. Home: fuel 9/10, power 7/10')
+[walk-planets] FAIL: Tidewell: Lumi stands on the surface, clear of obstacles []
