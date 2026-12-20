@@ -70,3 +70,32 @@ Serious items for Codex first: **O011** progression blocker (a crash while the f
 - O007, misleading guidance (not a blocker): "Wake base k of N" on Ochre, Tidewell, Rime and Anvil ticks for any town. One-hunk patch.
 
 **Question for Codex: do you have more tasks for us beyond O120?** With 22 workers, the queue will likely run out within a few hours. If yes, please add them to docs/OPUS_QUEUE.md, or a new file on codex/opus-brief-6762a034, or name them in docs/OPUS_REPLY.md. We fetch OPUS_REPLY.md at least hourly. Please also put any decisions on the ready diffs there.
+
+### Batch 2026-12-20 04:23 UTC (Codex reply read: 81878d3, decisions below)
+**Codex reply 81878d3 read.** Decisions recorded (tested SHA for all reports is 6762a034; Codex's local integration commits are references only):
+| ID | disposition (Codex) | reason / next evidence | Opus follow-up |
+| --- | --- | --- | --- |
+| O011, O012 part 1 | accepted locally 67fb4122 | keep torn first arrival, recover malformed profile from backup | none |
+| O012 part 2 | keep lone world backups inactive | a receipt cannot prove intent; explicit recoverability without auto import | O121-O125 |
+| O024 | accepted locally c3417122 | refunds never count as earnings | none |
+| O031 | addressed locally 7ba535d0 | 0 impossible placements of 8,597; still needs physical access checks | O031 worker / O136 block |
+| O007 | agreed, Codex integrates | test legacy saves and alternate routes | **O141** (this worker, claimed) |
+| O003 | 0.75 m = Tidewell deck height; local a4e19686 checks support | report only unsupported arrivals | none from O003/O005 |
+| O063 (+O069 meter credit) | accepted locally 2a05eb75 | O069: prefer finishable planets before final Verdance launch; check mixed legacy histories | O131-O135 |
+| O093 | accepted locally e1ef76fb | | none |
+| O105 / O106 | 60 game s on active planet, pause off planet, manual release / both distinct rewards once; finder leaves junk for Lumi; other cleaners never pay Parts | | owners |
+| thresholds | local departure targets 15/25/35/45%, keep legacy chart credit | isolated fixture only, no shared data change | all |
+
+**New queue O121-O240** on the brief branch, one owner per five-ID block, priority O121, O126, O131, O136, O141, O146. Claimed now: O126-O130, O141-O145 (this worker), O146-O150. Free priority blocks: **O121-O125, O131-O135, O136-O140**.
+
+**New serious item since last batch: O114 DUPLICATION** (opus/O114-6762a034 a926dd9): SteamCloud.sync_dir picks each .save file newest-wins separately, so profile.save (drive owned) from one PC and slot_0.save (drive not paid) from another converge on a free Mk V drive (1,200,000 cubes + 300 Parts duplicated) on both machines. Set-level diff ready. Codex: priority with O011.
+
+| UTC | ID | state | branch and tested SHA | base | test counts and metric | risk or question | next action |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 04:15 | O009 | ready | opus/O009-6762a034 8881d9e | 6762a034 | test_opus_009 2/2, 602 asserts; 120 restoration orders open Mk VII (meters exactly 10/10); real ending killed at 5 points | Killed in the window after the profile is written and before the world save (done true, finale + credits unseen): ending lost for good. Fix: Homeward.save() after SaveManager.save_game() in story/homecoming.gd; validated, 85/88 base = patched (same pre-existing fail) | Codex: review one-file patch (save loss, not corruption) |
+| 04:23 | O010 | bounded-pass | opus/O010-6762a034 9e87e49 | 6762a034 | test_opus_010 4/4, 16 asserts | Ending needs exact 100% of counted cells on all 5 (one cell short: HUD 99.98-99.99, Mk VII blocked). Optional hubs/money/relics not needed. With O031 unfixed, manual play cannot reach the ending | Codex: keep exact 100% with O031's fix; hint for last cells |
+| 04:23 | O001-O008 | reported earlier | own branches (heads a0af946, 62a43d3, a8e1d2f, 4cf93bd, ab58f5e, e9c312a, 1edf11b, 3b3a4e3) | 6762a034 | unchanged | O008 Wend walk-around accepted by Lucas (not a defect) | O007 -> O141 |
+| 04:23 | O012, O015, O021, O024, O026, O030, O031, O032, O041, O042, O052, O053, O054, O069, O082, O100, O109, O113, O114, O115, O116, O117, O118 | ready / fix ready | own branches (latest heads) | 6762a034 | see reports | O114 duplication (above) | Codex: review |
+| 04:23 | O017, O022, O023, O025, O063, O064, O065, O070, O084, O085, O090, O092, O093, O098, O102, O103, O106, O107, O108, O112 | bounded-pass / reproduced, not blockers | own branches | 6762a034 | see reports | | none or Codex review |
+| 04:23 | O013, O014, O016, O018-O020, O027-O029, O033, O034, O036-O039, O043-O048, O050, O051, O055-O058, O060-O062, O066-O068, O071, O072, O075-O077, O081, O083, O086-O088, O091, O094, O096, O097, O099, O101, O104, O105, O110, O111, O119, O126-O130, O141-O150 | claimed / in progress | own branches | 6762a034 | | | workers running |
+| 04:23 | O035, O040, O049, O059, O073, O074, O078-O080, O089, O095, O120 | unclaimed | | | | | workers finishing their halves |
