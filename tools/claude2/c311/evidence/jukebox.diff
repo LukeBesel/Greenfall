@@ -1,0 +1,30 @@
+diff --git a/story/eggs.gd b/story/eggs.gd
+index 89e7010c..4e2c035c 100644
+--- a/story/eggs.gd
++++ b/story/eggs.gd
+@@ -14,6 +14,7 @@ var _t: float = 0.0
+ var _stars: Node3D
+ var _star_mat: StandardMaterial3D
+ var _jukebox_player: AudioStreamPlayer3D
++var _jukebox_fade: Tween  # [C313] the walk-away fade; a restart kills it
+ var _jukebox_node: Node3D
+ var _note_t: float = 0.0
+ var _watch: Dictionary = {}  # id -> seconds watched
+@@ -1059,6 +1060,9 @@ func _play_jukebox() -> void:
+ 		_jukebox_player.volume_db = 2.0
+ 		_jukebox_player.position = Vector3(0, 1.0, 0.3)
+ 		_jukebox_node.add_child(_jukebox_player)
++	if _jukebox_fade and _jukebox_fade.is_valid():
++		_jukebox_fade.kill()  # [C313] a fade still running from the last walk-away would mute this waltz
++	_jukebox_fade = null
+ 	_jukebox_player.stream = StorySfx.music_box()
+ 	_jukebox_player.volume_db = 2.0
+ 	_jukebox_player.play()
+@@ -1081,6 +1085,7 @@ func _stop_jukebox(fade: bool = true) -> void:
+ 		if fade:
+ 			var p: AudioStreamPlayer3D = _jukebox_player
+ 			var tw := p.create_tween()
++			_jukebox_fade = tw
+ 			tw.tween_property(p, "volume_db", -40.0, 1.2)
+ 			tw.tween_callback(func() -> void:
+ 				if not _jukebox_on:

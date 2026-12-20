@@ -1,0 +1,33 @@
+[DevHooks] args: { "fresh": "1", "orbit": "1", "no-intro": "1", "hop-skip": "1", "save-dir": "c311_story8", "c2-out": "/tmp/c311/story8.json", "c2-mode": "story", "c2-n": "8" }
+[c2] start      c00 objs 17502 nodes 5634 (outside junk 5475) res 2242 orph 0 static 1274.9 MB rss 1879.2 MB tweens 0 timers 1 listeners 301 dups 0 audio 11/93 playing holds [] hush [] film false toasts_held false
+[c2] after      c01 objs 17589 nodes 5634 (outside junk 5475) res 2273 orph 0 static 1339.6 MB rss 1957.7 MB tweens 0 timers 1 listeners 305 dups 0 audio 21/93 playing holds [] hush [] film false toasts_held false
+[c2] after      c02 objs 17581 nodes 5634 (outside junk 5475) res 2273 orph 0 static 1351.8 MB rss 1976.5 MB tweens 0 timers 1 listeners 309 dups 0 audio 11/93 playing holds [] hush [] film false toasts_held false
+[c2] after      c03 objs 17586 nodes 5634 (outside junk 5475) res 2273 orph 0 static 1352.2 MB rss 1976.5 MB tweens 0 timers 1 listeners 313 dups 0 audio 11/93 playing holds [] hush [] film false toasts_held false
+[c2] after      c04 objs 17588 nodes 5634 (outside junk 5475) res 2273 orph 0 static 1352.8 MB rss 1995.5 MB tweens 0 timers 1 listeners 317 dups 0 audio 11/93 playing holds [] hush [] film false toasts_held false
+[c2] after      c05 objs 17600 nodes 5634 (outside junk 5475) res 2273 orph 0 static 1352.8 MB rss 1995.5 MB tweens 0 timers 1 listeners 321 dups 0 audio 21/93 playing holds [] hush [] film false toasts_held false
+[c2] after      c06 objs 17602 nodes 5634 (outside junk 5475) res 2273 orph 0 static 1352.9 MB rss 1995.5 MB tweens 0 timers 1 listeners 325 dups 0 audio 21/93 playing holds [] hush [] film false toasts_held false
+[c2] after      c07 objs 17594 nodes 5634 (outside junk 5475) res 2273 orph 0 static 1353.0 MB rss 1995.5 MB tweens 0 timers 1 listeners 329 dups 0 audio 11/93 playing holds [] hush [] film false toasts_held false
+[c2] after      c08 objs 17615 nodes 5634 (outside junk 5475) res 2273 orph 0 static 1354.1 MB rss 2009.7 MB tweens 0 timers 1 listeners 333 dups 0 audio 21/93 playing holds [] hush [] film false toasts_held false
+[c2] SERIES after n=8
+[c2]   objects            [17589, 17581, 17586, 17588, 17600, 17602, 17594, 17615] slope +3.65
+[c2]   nodes              [5634, 5634, 5634, 5634, 5634, 5634, 5634, 5634] slope +0.00
+[c2]   nodes_outside_skip [5475, 5475, 5475, 5475, 5475, 5475, 5475, 5475] slope +0.00
+[c2]   resources          [2273, 2273, 2273, 2273, 2273, 2273, 2273, 2273] slope +0.00
+[c2]   orphans            [0, 0, 0, 0, 0, 0, 0, 0] slope +0.00
+[c2]   mem_static         [1404713484, 1417467048, 1417842224, 1418500848, 1418518312, 1418618600, 1418697788, 1419906468] slope +1367275.95
+[c2]   listeners_total    [305, 309, 313, 317, 321, 325, 329, 333] slope +4.00
+[c2]   timers             [1, 1, 1, 1, 1, 1, 1, 1] slope +0.00
+[c2]   tweens             [0, 0, 0, 0, 0, 0, 0, 0] slope +0.00
+[c2]   audio players [93, 93, 93, 93, 93, 93, 93, 93] playing [21, 11, 11, 11, 21, 21, 11, 21]
+[c2]   class_delta []
+[c2]   anchor_delta []
+[c2]   skipped_delta []
+[c2]   listener_delta [["Settings.changed -> Settings.gd:<anonymous lambda> (lambda)", 14], ["Settings.input_device_changed -> GDScript:<anonymous lambda> (lambda)", 14]]
+[c2]   audio_owner_delta [["Audio.gd|SFX", -3], ["Audio.gd|UI", 3]]
+[c2]   container_delta [["GameState.orbit", 23], ["Audio._last_play", 17], ["Settings._text_binds", 14], ["Audio._last_take", 12], ["Audio._rep", 5], ["GameState.world", 1]]
+[c2]   dups_last {  } scene_dups_last {  }
+[c2]   container_class { "Settings._text_binds": ["linear", [12, 14, 16, 18, 20, 22, 24, 26]], "GameState.world": ["saturating", [8, 9, 9, 9, 9, 9, 9, 9]], "Audio._last_play": ["saturating", [3, 3, 3, 20, 20, 20, 20, 20]], "Audio._last_take": ["saturating", [3, 3, 3, 15, 15, 15, 15, 15]], "GameState.orbit": ["saturating", [0, 23, 23, 23, 23, 23, 23, 23]], "Audio._rep": ["saturating", [0, 0, 0, 5, 
+[c2]   listener_class { "Settings.changed -> Settings.gd:<anonymous lambda> (lambda)": ["linear", [12, 14, 16, 18, 20, 22, 24, 26]], "Settings.input_device_changed -> GDScript:<anonymous lambda> (lambda)": ["linear", [12, 14, 16, 18, 20, 22, 24, 26]] }
+[c2]   anchor_class {  }
+[c2] done
+exit 0 wall 622 s
