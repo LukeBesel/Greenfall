@@ -1,0 +1,100 @@
+diff --git a/planet/sphere/sphere_motor.gd b/planet/sphere/sphere_motor.gd
+index 90a6bc8..0b41801 100644
+--- a/planet/sphere/sphere_motor.gd
++++ b/planet/sphere/sphere_motor.gd
+@@ -105,6 +105,7 @@ var _hop_from: float = 0.0   # analytic altitude at take-off
+ var _perch: float = 0.0      # [v11jump] extra ride height while he rests on a body the ground ray does not see (a bale)
+ var _wall_q: PhysicsShapeQueryParameters3D
+ var _retry_floor := false
++var _keep_top: float = 0.0  # [O230] place(keep_height): look for a floor from this high (0: FLOOR_UP_M)
+ 
+ 
+ func _init(p_surface: SphereSurface = null) -> void:
+@@ -116,8 +117,11 @@ func up(body: Node3D) -> Vector3:
+ 
+ 
+ ## Places the body on the ground under `pos`, facing `facing` (projected to the tangent plane).
+-func place(body: CharacterBody3D, pos: Vector3, facing: Vector3) -> void:
++## keep_height [O230]: `pos` is where he stood (a save): a floor up to that height (a raised deck
++## more than FLOOR_UP_M over the ground, like the repaired Wend Bridge) is stood on, not passed under.
++func place(body: CharacterBody3D, pos: Vector3, facing: Vector3, keep_height: bool = false) -> void:
+ 	var u: Vector3 = surface.up_at(pos)
++	_keep_top = maxf(0.0, (pos - surface.ground(u)).dot(u) - ride_height + 0.6) if keep_height else 0.0
+ 	body.global_position = surface.ground(u) + u * ride_height
+ 	fwd = SphereMath.tangent_dir(facing, u, fwd)
+ 	_last_up = u
+@@ -149,7 +153,8 @@ func _stand_on_floor(body: CharacterBody3D, u: Vector3) -> bool:
+ 	if space == null:
+ 		return false
+ 	var foot := surface.ground(u)
+-	var ray := PhysicsRayQueryParameters3D.create(foot + u * SiteReach.FLOOR_UP_M, foot, PhysLayers.WORLD, [body.get_rid()])
++	var keep: bool = _keep_top > SiteReach.FLOOR_UP_M
++	var ray := PhysicsRayQueryParameters3D.create(foot + u * (_keep_top if keep else SiteReach.FLOOR_UP_M), foot, PhysLayers.WORLD, [body.get_rid()])
+ 	var hit := space.intersect_ray(ray)
+ 	if hit.is_empty() or not hit["collider"] is StaticBody3D or (hit["normal"] as Vector3).dot(u) < cos(max_slope):
+ 		return false
+@@ -168,8 +173,9 @@ func _stand_on_floor(body: CharacterBody3D, u: Vector3) -> bool:
+ 		probe.transform = cs.global_transform.translated(target - body.global_position)
+ 		if not space.intersect_shape(probe, 1).is_empty():
+ 			return false  # no room to stand here
+-		if lift > ray_top:
+-			# If he already fits below a high slab it is a roof, not a floor.
++		if lift > ray_top and not keep:
++			# If he already fits below a high slab it is a roof, not a floor. (Not for a saved spot:
++			# he stood on it, at that height.)
+ 			probe.transform = cs.global_transform
+ 			if not space.intersect_shape(probe, 8).any(func(h: Dictionary) -> bool: return h["rid"] == hit["rid"]):
+ 				return false
+@@ -210,6 +216,7 @@ func step(body: CharacterBody3D, wish: Vector3, delta: float, boost: bool = fals
+ 	if _retry_floor:
+ 		_retry_floor = false
+ 		_stand_on_floor(body, up(body))
++	_keep_top = 0.0
+ 	var p0: Vector3 = body.global_position
+ 	var u: Vector3 = surface.up_at(p0)
+ 	if _last_up == Vector3.ZERO:
+diff --git a/player/patch.gd b/player/patch.gd
+index 42cf073..deab690 100644
+--- a/player/patch.gd
++++ b/player/patch.gd
+@@ -356,8 +356,8 @@ func _fit_shape() -> void:
+ 
+ 
+ ## [orbit] Puts Lumi on the planet's ground under `pos`, facing `fwd`.
+-func place_on_sphere(pos: Vector3, fwd: Vector3) -> void:
+-	sphere_motor.place(self, pos, fwd)
++func place_on_sphere(pos: Vector3, fwd: Vector3, keep_height: bool = false) -> void:
++	sphere_motor.place(self, pos, fwd, keep_height)
+ 	_break_trail()
+ 	if model:
+ 		model.air = false  # [v11jump] moved in the middle of a hop
+@@ -675,13 +675,14 @@ func _move(delta: float) -> void:
+ 	# Wading: Patch can't swim yet. Shallow lake water slows him and splashes.
+ 	var here: int = world.field.hex_at_exact(global_position) if world and world.field else -1  # [v9a] as _water_at
+ 	var hover: bool = can_hover_water()
+-	if here >= 0 and world.field.is_water(here) and not hover:  # [planet-tidewell] floats over water there
++	var wet: bool = here >= 0 and world.field.is_water(here) and not Bellford.deck_at(global_position)  # [O230] the repaired Wend deck is land here too (as _water_at)
++	if wet and not hover:  # [planet-tidewell] floats over water there
+ 		speed *= 0.45
+ 		if _tangent(velocity).length() > 0.5 and randf() < 0.15:
+ 			Vfx.burst("soil", global_position + up() * 0.15, Color(0.6, 0.7, 0.75, 0.7), 0.3)
+ 	# [v4bots] Owner item 54: no Hover Jets, no lakes. On land he stops at the shore (sliding along
+ 	# it); already in the water (a load, a knock) he can still wade out.
+-	var shore: bool = here >= 0 and not hover and not world.field.is_water(here)
++	var shore: bool = here >= 0 and not hover and not wet
+ 	var from: Vector3 = global_position
+ 	var raw: Vector3 = wish
+ 	var put_back: bool = false
+diff --git a/scenes/slice_orbit.gd b/scenes/slice_orbit.gd
+index a449d04..cb3b504 100644
+--- a/scenes/slice_orbit.gd
++++ b/scenes/slice_orbit.gd
+@@ -1517,7 +1517,7 @@ func restore_world() -> void:
+ 	if ld.has("at"):
+ 		var p: Vector3 = g.from_dirh(ld["at"])
+ 		var f: Array = ld.get("fwd", [0.0, 0.0, -1.0])
+-		patch.place_on_sphere(p, Vector3(float(f[0]), float(f[1]), float(f[2])))
++		patch.place_on_sphere(p, Vector3(float(f[0]), float(f[1]), float(f[2])), true)  # [O230] on a raised deck, stay on it
+ 		cam.reset_frame(patch.forward())
+ 		cam.snap()
+ 		if DevHooks.has("intro"):

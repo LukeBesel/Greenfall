@@ -1,0 +1,22 @@
+--- a/ui/upgrades_screen.gd
++++ b/ui/upgrades_screen.gd
+@@ -502,6 +502,8 @@ func _crew_tool_row(obj: Objectives) -> Array:
+ 
+ func open_screen() -> void:
+ 	is_open = true
++	_root.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_INHERITED
++	_root.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_INHERITED
+ 	if _tab == "contracts" and not Contracts.unlocked():  # [onboard]
+ 		_tab = "patch"
+ 		_populate()
+@@ -568,6 +570,10 @@ func close_screen() -> void:
+ 	if not is_open:
+ 		return
+ 	is_open = false
++	# [o211] The glass folds away for 0.1 s: nothing on it takes a confirm or a click any more (a
++	# B then A, or Esc then Space, bought the focused row after the screen was closed).
++	_root.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_DISABLED
++	_root.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED
+ 	HoloFrame.show_hud(_hidden_hud)
+ 	HoloFrame.fold(_frame, func() -> void:
+ 		if not is_open:

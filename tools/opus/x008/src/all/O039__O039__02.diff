@@ -1,0 +1,25 @@
+--- a/planet/orbit/orbit_crews.gd
++++ b/planet/orbit/orbit_crews.gd
+@@ -446,9 +446,9 @@ func region_summary(sm: SiteManager) -> Dictionary:
+ func _land_rings(h: int) -> int:
+ 	var sm := globe.site_manager
+-	if h != crew.hub_cell and sm and sm.planet_id == "verdance" and crew.rings < SiteManager.REGION_RINGS:
+-		for i: int in range(1, sm.sites.size()):
+-			if int(sm.sites[i]["cell"]) == h and HubPlan.woken(i):
++	if (h != crew.hub_cell or crew.crossing == null) and sm and crew.rings < SiteManager.REGION_RINGS:
++		for i: int in sm.sites.size():
++			if int(sm.sites[i]["cell"]) == h and (i == 0 or HubPlan.woken(i)):
+ 				return SiteManager.REGION_RINGS
+ 	return crew.rings
+--- a/robots/sphere/sphere_crew.gd
++++ b/robots/sphere/sphere_crew.gd
+@@ -1126,11 +1126,11 @@ func _home_target(from: int, lim: float, who: String, avoid: Dictionary) -> int:
+ func _survey_for(hub: int) -> Dictionary:
+-	if hub == hub_cell or planet_id != "verdance" or rings >= SiteManager.REGION_RINGS:
++	if (hub == hub_cell and crossing != null) or rings >= SiteManager.REGION_RINGS:
+ 		return {}
+ 	if not _surveys.has(hub):
+ 		var site := hubs.find(hub)
+-		if site <= 0 or not HubPlan.woken(site):
++		if site < 0 or (site > 0 and not HubPlan.woken(site)):
+ 			return {}

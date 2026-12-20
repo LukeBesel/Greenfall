@@ -1,0 +1,68 @@
+diff --git a/planet/orbit/orbit_planet.gd b/planet/orbit/orbit_planet.gd
+index b355b83..26ca525 100644
+--- a/planet/orbit/orbit_planet.gd
++++ b/planet/orbit/orbit_planet.gd
+@@ -376,6 +376,10 @@ var bellford: Dictionary = {}
+ 
+ func refill_far_pads() -> int:
+ 	var n: int = 0
++	# [opus O040] A planet already restored keeps its 100%: the old pad ground joins the count as
++	# clean ground instead of getting its junk back (Homeward's stored % is kept either way).
++	var k: int = Homeward.planet_index(str(spec.get("id", planet_id)))
++	var finished: bool = k >= 0 and Homeward.restored(k)
+ 	for s: Dictionary in sites:
+ 		var i: int = int(s["index"])
+ 		var ko: YardKeepOut = _far_pad(s, i)
+@@ -387,8 +391,8 @@ func refill_far_pads() -> int:
+ 			if ko.cell_inside(grid, c) or planet.state[c] == WATER or planet.junk[c] <= 0.0:
+ 				continue
+ 			cells.flags[c] &= ~SphereCells.F_HUB
+-			cells.state[c] = planet.state[c]
+-			cells.junk[c] = planet.junk[c]
++			cells.state[c] = 1 if finished else planet.state[c]
++			cells.junk[c] = 0.0 if finished else planet.junk[c]
+ 			n += 1
+ 	return n
+ 
+diff --git a/planet/orbit/sphere_field.gd b/planet/orbit/sphere_field.gd
+index 561a16b..4fa0331 100644
+--- a/planet/orbit/sphere_field.gd
++++ b/planet/orbit/sphere_field.gd
+@@ -376,6 +376,7 @@ func _mz_run(budget_us: int) -> PackedInt32Array:
+ 	_mz_cell = -1
+ 	_mz = {}
+ 	_mz_done = out
++	_lay_catch_up(cell, left)  # [opus O040]
+ 	if _mz_recheck:  # [v6qa] (before the view draws them)
+ 		_mz_recheck = false
+ 		relocate_blocked(cell)
+@@ -928,9 +929,29 @@ func _float_run(budget_us: int) -> PackedInt32Array:
+ 	_mz_cell = -1
+ 	_mz = {}
+ 	_mz_done = out
++	_lay_catch_up(cell, left)  # [opus O040]
+ 	return out
+ 
+ 
++## [opus O040] A cell laid across frames (materialize_step) reads as not made until its last piece,
++## so a crew (SphereWork.write_cell, OrbitCrews.work_cell) or the green reach (SiteManager.grow)
++## that worked it meanwhile wrote SphereCells and the ledger only. The pieces were drawn from the
++## junk read at _mz_begin (`left`): take them down to what the cells hold now, so a finished cell
++## shows no junk and partial work does not grow back.
++func _lay_catch_up(cell: int, left: float) -> void:
++	var now: float = cells.junk[cell] if cell_dirty(cell) else 0.0
++	if now >= left - 0.0001:
++		return
++	reduce_to(cell, now)
++	if not cell_dirty(cell):
++		sweep_cell(cell)
++		if hex_clean[cell] == 0:
++			hex_clean[cell] = 1
++			if hex_hub[cell] == 0 and hex_water[cell] == 0:
++				cleaned_count += 1
++		clear_junk_landmark(cell)
++
++
+ # --- [orbB] Locked cells -----------------------------------------------------------------------
+ 
+ func unlock(cell: int) -> void:

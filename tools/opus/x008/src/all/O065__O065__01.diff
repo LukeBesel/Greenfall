@@ -1,0 +1,13 @@
+--- a/planet/sites/hub_plan.gd
++++ b/planet/sites/hub_plan.gd
+@@ -387,6 +387,10 @@ static func wake(planet: String, site: int) -> Array[String]:
+ 	var e: Dictionary = entry(planet, site)
+ 	if e.is_empty() or woken(site):
+ 		return out
++	# The base's yard record starts here if nothing was built first, so FarYard.is_built's
++	# fallback for saves from before the build spots (a free bench) never applies to a new wake.
++	if not (state(site).get("yard") is Dictionary):
++		state(site)["yard"] = {"bench": false}
+ 	state(site)["woken"] = true
+ 	GameState.flags["hub_woken_%d" % site] = true
+ 	GameState.inc_stat("hubs_woken")

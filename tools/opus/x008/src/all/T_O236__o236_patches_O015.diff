@@ -1,0 +1,15 @@
+diff --git a/autoload/GameState.gd b/autoload/GameState.gd
+index 2f1f11b..c509e3a 100644
+--- a/autoload/GameState.gd
++++ b/autoload/GameState.gd
+@@ -462,6 +462,10 @@ func from_dict(d: Dictionary) -> void:
+ 	var ups: Dictionary = d.get("upgrades", {})
+ 	for k: String in ups:
+ 		upgrades[k] = int(ups[k])
++		# [O015] A level the data no longer allows (a balance pass lowered max_level, a damaged
++		# or edited save) grants only the maximum. Unknown ids are kept as they are.
++		if Economy.upgrade_defs.has(k) and Economy.upgrade_max(k) >= 0:
++			upgrades[k] = clampi(int(upgrades[k]), 0, Economy.upgrade_max(k))
+ 	var st: Dictionary = d.get("stats", {})
+ 	for k: String in st:
+ 		stats[k] = st[k]

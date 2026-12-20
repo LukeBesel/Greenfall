@@ -1,0 +1,246 @@
+diff --git a/audio/ambience.gd b/audio/ambience.gd
+index bce4a38..19354d5 100644
+--- a/audio/ambience.gd
++++ b/audio/ambience.gd
+@@ -131,6 +131,10 @@ func _ensure_shot(snd: String) -> void:
+ 		return
+ 	if _shot_cache.has(snd):
+ 		return
++	_shot_cache[snd] = _shot_list(snd)
++
++
++static func _shot_list(snd: String) -> Array:
+ 	var rng := RandomNumberGenerator.new()
+ 	rng.seed = hash(snd) & 0x7FFFFFFF
+ 	var list: Array = []
+@@ -142,7 +146,36 @@ func _ensure_shot(snd: String) -> void:
+ 			"amb_buoy": pcm = Synth.buoy_bell(v)
+ 			"amb_devil": pcm = Synth.dust_devil(rng, v)
+ 		list.append(Synth.MusicSynth.to_wav(pcm, false))
+-	_shot_cache[snd] = list
++	return list
++
++
++## [O051] The streams a bed (bed(id), read on the main thread) still needs, synthesised without
++## touching the caches: pure maths, safe on a worker while the planet builds. adopt() files them.
++static func synth_bed(b: Dictionary, have_loops: Dictionary, have_shots: Dictionary) -> Dictionary:
++	var out: Dictionary = {"loops": {}, "shots": {}}
++	if b.is_empty():
++		return out
++	for lid: String in b["loops"]:
++		if lid == "crickets" or have_loops.has(lid):
++			continue  # crickets come from FaunaSounds (its own task in the build)
++		var pcm: PackedFloat32Array = Synth.loop_pcm(lid)
++		if not pcm.is_empty():
++			out["loops"][lid] = Synth.MusicSynth.to_wav(pcm, true)
++	for e: Array in b["events"]:
++		var snd: String = str(e[0])
++		if snd.begins_with("amb_") and not have_shots.has(snd):
++			out["shots"][snd] = _shot_list(snd)
++	return out
++
++
++## Main thread: files synth_bed's streams (an entry made meanwhile wins).
++static func adopt(made: Dictionary) -> void:
++	for lid: String in made.get("loops", {}):
++		if not _loop_cache.has(lid):
++			_loop_cache[lid] = made["loops"][lid]
++	for snd: String in made.get("shots", {}):
++		if not _shot_cache.has(snd):
++			_shot_cache[snd] = made["shots"][snd]
+ 
+ 
+ func _process(delta: float) -> void:
+diff --git a/autoload/Audio.gd b/autoload/Audio.gd
+index b99edfe..07e9822 100644
+--- a/autoload/Audio.gd
++++ b/autoload/Audio.gd
+@@ -629,6 +629,41 @@ func _apply_theme(id: String, resto: float) -> void:
+ 	_apply_resto(resto)
+ 
+ 
++## [O051] Main thread, at the start of a world build: what the worker needs to synthesise planet
++## `id`'s instruments and ambience bed (copies, so the task never reads live state). Run the
++## returned callable on a worker (BuildBudget.add_task), then pass `out` to adopt_planet_sound().
++## A first arrival on Tidewell or Anvil made these on the main thread in one 0.4 s loader frame.
++func planet_sound_work(id: String, out: Dictionary) -> Callable:
++	var theme: String = id if PlanetThemes.has(id) else SoundCfg.theme_of(id)
++	var have: Dictionary = {}
++	for n: String in _music_samples:
++		have[n] = true
++	var b: Dictionary = AmbienceBeds.bed(id).duplicate(true) if id != "" else {}
++	var have_loops: Dictionary = {}
++	for lid: String in AmbienceBeds._loop_cache:
++		have_loops[lid] = true
++	var have_shots: Dictionary = {}
++	for snd: String in AmbienceBeds._shot_cache:
++		have_shots[snd] = true
++	out["theme"] = theme
++	return func() -> void:
++		out["inst"] = PlanetSynth.build(theme, have) if PlanetThemes.has(theme) else {}
++		out["bed"] = AmbienceBeds.synth_bed(b, have_loops, have_shots)
++
++
++func adopt_planet_sound(out: Dictionary) -> void:
++	var extra: Dictionary = {}
++	var inst: Dictionary = out.get("inst", {})
++	for n: String in inst:
++		if not _music_samples.has(n):
++			extra[n] = inst[n]
++	if not extra.is_empty():
++		_music_samples.merge(extra)
++		if _music_voices:
++			_music_voices.call("add_samples", extra)
++	AmbienceBeds.adopt(out.get("bed", {}))
++
++
+ ## Builds instrument group `group` (a planet id, "groove" or "homecoming") if any is missing.
+ func _ensure_instruments(group: String) -> void:
+ 	for n: String in PlanetSynth.NEEDS.get(group, []):
+diff --git a/planet/planets/rime/rime_site.gd b/planet/planets/rime/rime_site.gd
+index d1fd71a..f4bb8e1 100644
+--- a/planet/planets/rime/rime_site.gd
++++ b/planet/planets/rime/rime_site.gd
+@@ -70,6 +70,20 @@ static func place(p_site: String, root: Node3D, p_stage: int = 0, p_restoration:
+ 	return s
+ 
+ 
++## [O051] SiteBuilders' async entry: the same site as place(), handing frames back between
++## its build steps behind the loading screen (and in play under the hub's play budget).
++static func build_async(root: Node3D, p_site: String, p_stage: int, p_restoration: float, opts: Dictionary = {}) -> void:
++	var s := RimeHubSite.new()
++	s.name = "RimeSite_" + p_site
++	var hub: Variant = opts.get("hub", {})
++	s.variant = int((hub as Dictionary).get("variant", opts.get("variant", 0))) if hub is Dictionary else int(opts.get("variant", 0))
++	s.set_notify_transform(true)
++	root.add_child(s)
++	await s._make(p_site, int(opts.get("seed", hash(p_site) % 100000)), float(opts.get("radius", float(SITES.get(p_site, {}).get("radius", 44.0)))), true)
++	if is_instance_valid(s):
++		s.set_state(SiteBuilders.tide_stage(p_stage), p_restoration)
++
++
+ # Sites sit on different tangent planes. A moving globe must carry the
+ # snow line and the internal fracture pattern with it.
+ func _notification(what: int) -> void:
+@@ -85,7 +99,8 @@ func _process(_delta: float) -> void:
+ 	pass
+ 
+ 
+-func _make(p_site: String, seed_v: int, r: float) -> void:
++## yielding: BuildBudget.check between the steps (build_async only; place() stays synchronous).
++func _make(p_site: String, seed_v: int, r: float, yielding: bool = false) -> void:
+ 	site_id = p_site
+ 	radius = r
+ 	pad_r = float(SITES.get(p_site, {}).get("pad", 14.0))
+@@ -111,6 +126,8 @@ func _make(p_site: String, seed_v: int, r: float) -> void:
+ 	_ground()
+ 	_pad_dressing()
+ 	_ice_rocks()
++	if yielding:
++		await BuildBudget.check("rime:ground")
+ 	match site_id:
+ 		"hub_camp":
+ 			_site_camp()
+@@ -123,6 +140,8 @@ func _make(p_site: String, seed_v: int, r: float) -> void:
+ 		_:
+ 			if RimeBases.has(site_id):
+ 				RimeBases.build(self)
++	if yielding:
++		await BuildBudget.check("rime:site")
+ 	_ice_bounds.clear()
+ 	for g: String in _ice_b:
+ 		(_ice_b[g] as PropBatch.Batch).flush(_groups[g])
+diff --git a/planet/planets/tidewell/sites.gd b/planet/planets/tidewell/sites.gd
+index a15f151..5e73c08 100644
+--- a/planet/planets/tidewell/sites.gd
++++ b/planet/planets/tidewell/sites.gd
+@@ -39,11 +39,23 @@ static func place(p_site: String, root: Node3D, p_stage: int = 0, p_restoration:
+ 	return s
+ 
+ 
++## [O051] SiteBuilders' async entry: the same site as place(), handing frames back between
++## its build steps behind the loading screen (and in play under the hub's play budget).
++static func build_async(root: Node3D, p_site: String, p_stage: int, p_restoration: float, opts: Dictionary = {}) -> void:
++	var s := TideSite.new()
++	s.name = "TideSite_" + p_site
++	root.add_child(s)
++	await s._make(p_site, int(opts.get("seed", hash(p_site) % 100000)), float(opts.get("water_radius", float(SITES.get(p_site, {}).get("radius", 50.0)))), true)
++	if is_instance_valid(s):
++		s.set_state(SiteBuilders.tide_stage(p_stage), p_restoration)
++
++
+ func _process(_delta: float) -> void:
+ 	pass
+ 
+ 
+-func _make(p_site: String, seed_v: int, water_r: float) -> void:
++## yielding: BuildBudget.check between the steps (build_async only; place() stays synchronous).
++func _make(p_site: String, seed_v: int, water_r: float, yielding: bool = false) -> void:
+ 	site_id = p_site
+ 	radius = water_r
+ 	_rng.seed = seed_v
+@@ -65,6 +77,8 @@ func _make(p_site: String, seed_v: int, water_r: float) -> void:
+ 		"hub_stilts":
+ 			islands = [{"c": Vector2(6, 4), "r": 20.0, "h": 2.6, "kind": "isle", "yaw": 0.6, "stretch": 1.4}]
+ 			_site_stilts()
++			if yielding:
++				await BuildBudget.check("tide:stilts")
+ 		"wreck":
+ 			islands = [{"c": Vector2(-24, 18), "r": 12.0, "h": 0.35, "kind": "bar", "yaw": 1.1, "stretch": 2.0}]
+ 			_barge(Vector3(0, SEA_Y, 0), 0.7)
+@@ -85,7 +99,11 @@ func _make(p_site: String, seed_v: int, water_r: float) -> void:
+ 			_site_buoys()
+ 	if BERTHS.has(site_id):
+ 		_landing_berth()
++	if yielding:
++		await BuildBudget.check("tide:berth")
+ 	_site_water(water_r)
++	if yielding:
++		await BuildBudget.check("tide:water")
+ 	_site_junk(float(SITES.get(site_id, {}).get("radius", 50.0)))
+ 
+ 
+diff --git a/planet/sites/site_builders.gd b/planet/sites/site_builders.gd
+index 598ca5b..27ff1c4 100644
+--- a/planet/sites/site_builders.gd
++++ b/planet/sites/site_builders.gd
+@@ -142,8 +142,15 @@ static func configure(p: SitePrefab, opts: Dictionary = {}) -> bool:
+ 			if path == "" or not ResourceLoader.exists(path):
+ 				push_warning("SiteBuilders: no script for '%s' on '%s'" % [sid, p.planet_id])
+ 				return false
+-			var scr: Script = load(path)
++			# [O051] Compile the planet's site script inside the build, in a slice of its own:
++			# a first load costs up to 330 ms (Rime) and used to land in the same frame as the
++			# synchronous yard build that follows it.
+ 			p.builder = func(parent: Node3D, st: int, r: float) -> void:
++				await BuildBudget.check("site script")
++				var scr: Script = load(path)
++				await BuildBudget.check("site script")
++				if not is_instance_valid(parent):
++					return
+ 				if _has_static(scr, "build_async"):  # [orbE] yields behind the loading screen (AnvilSites)
+ 					if _static_argc(scr, "build_async") >= 5:  # [planet-looks] per-hub opts
+ 						await scr.call("build_async", parent, sid, st, r, site_opts(p.planet_id, sid, opts))
+diff --git a/scenes/slice_orbit.gd b/scenes/slice_orbit.gd
+index a449d04..b4d5ac8 100644
+--- a/scenes/slice_orbit.gd
++++ b/scenes/slice_orbit.gd
+@@ -72,6 +72,8 @@ func build(p_world: Node3D) -> void:
+ 	var pid: String = GlobeSpec.current_id() if DevHooks.has("orbit-planet") else str(od.get("planet_id", home_pid))
+ 	var spec: Dictionary = GlobeSpec.of(pid)
+ 	PlanetCfg.use_planet(pid)  # [v7planet] life, hub plan, sky and sound follow the globe's planet (core/planet_cfg.gd)
++	var snd_out: Dictionary = {}
++	var snd_task: int = BuildBudget.add_task(Audio.planet_sound_work(pid, snd_out), "planet sound") if BuildBudget.active() else -1  # [O051] the planet's instruments and ambience bed (pure maths)
+ 	if pid != home_pid:  # [v7planet] a planet outside the campaign's current one (--orbit-planet): its own name on the HUD
+ 		Economy.planet["name"] = PlanetCfg.name_of(pid)
+ 	if int(od.get("freq", spec["frequency"])) != int(spec["frequency"]) or str(od.get("planet_id", pid)) != pid:
+@@ -247,6 +249,9 @@ func build(p_world: Node3D) -> void:
+ 	if calls_task >= 0:
+ 		await BuildBudget.join(calls_task)
+ 		FaunaNativeSounds.ensure(calls)
++	if snd_task >= 0:
++		await BuildBudget.join(snd_task)
++		Audio.adopt_planet_sound(snd_out)
+ 	BuildBudget.sub(0.2)
+ 	if BuildBudget.active():
+ 		await FaunaModels.prewarm()  # [v5load] the animals' procedural meshes, before the hub frame makes the wildlife

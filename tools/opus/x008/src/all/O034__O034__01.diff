@@ -1,0 +1,30 @@
+diff --git a/planet/sites/orbit_sites.gd b/planet/sites/orbit_sites.gd
+index e08365f..a4674f2 100644
+--- a/planet/sites/orbit_sites.gd
++++ b/planet/sites/orbit_sites.gd
+@@ -32,6 +32,7 @@ func _setup() -> void:
+ 	if sm:
+ 		sm.focus_node = patch
+ 		sm.anchors_fixed.connect(_on_anchors_fixed)
++		sm.site_built.connect(_on_site_built_keep_out)  # [opus O034]
+ 	HoverSled.register_upgrade()
+ 	if DevHooks.has("orbit-sled"):
+ 		GameState.upgrades[HoverSled.UPGRADE_ID] = clampi(int(DevHooks.get_f("orbit-sled", 1.0)), 1, 3)
+@@ -780,6 +781,17 @@ func _sweep_late_keep_out(late: PackedInt32Array) -> void:
+ 				_late_q.append(c2)
+ 
+ 
++## [opus O034] A hub town's buildings and outskirts join the junk keep-out only when the town is
++## built. Junk already laid round it (Lumi there first: a fast sled ride in, a second town still
++## building ahead of it) lay inside them, out of Lumi's reach yet counted. Sweep it off as the
++## hinterland's late keep-out is.
++func _on_site_built_keep_out(i: int, _p: SitePrefab) -> void:
++	if i <= 0 or sm == null or not PlanetCfg.uses_towns(sm.planet_id):
++		return
++	var dir: Vector3 = sm.grid.centers[int(sm.sites[i]["cell"])]
++	_sweep_late_keep_out(sm.grid.cells_within(dir, OrbitPlanet.VERDANCE_HUB_SITE_M + 30.0))
++
++
+ const LATE_SWEEP_US: int = 1500
+ var _late_q: Array[int] = []
+ var _late_seen: Dictionary = {}

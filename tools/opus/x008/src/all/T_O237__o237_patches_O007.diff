@@ -1,0 +1,28 @@
+--- a/planet/sites/hub_plan.gd
++++ b/planet/sites/hub_plan.gd
+@@ -223,19 +223,21 @@ static func seen(site: int) -> bool:
+ 	return bool(peek(site).get("seen", false))
+ 
+ 
+-## Named Verdance jobs require their own landmark. Visiting an optional
+-## town cannot substitute for the Windpump, the crane or a later stop.
++## Named hub jobs require their own landmark, on every planet. Visiting an
++## optional town, or a later base first, cannot substitute for the Windpump,
++## the crane, The Fallen Wheel or any other stop the card names.
+ ## Return -1 for legacy saves with only aggregate totals.
+ static func story_progress(job: Dictionary) -> int:
+ 	var sid := str(job.get("id", ""))
+-	if not (sid.begins_with("hub_fly_") or sid.begins_with("hub_wake_")) or PlanetSteps.planet() != "verdance":
++	if not (sid.begins_with("hub_fly_") or sid.begins_with("hub_wake_")):
+ 		return -1
+ 	if not GameState.orbit.get("hub_plan") is Dictionary:
+ 		return -1
++	var planet := PlanetSteps.planet()
+ 	var order := int(sid.get_slice("_", 2))
+ 	var visit := sid.begins_with("hub_fly_")
+ 	var recorded := false
+-	for e: Dictionary in entries("verdance"):
++	for e: Dictionary in entries(planet):
+ 		var i := int(e["site"])
+ 		if i > 0 and (woken(i) or (visit and seen(i))):
+ 			recorded = true

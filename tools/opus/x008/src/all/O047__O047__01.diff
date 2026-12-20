@@ -1,0 +1,71 @@
+diff --git a/robots/sphere/sphere_crew.gd b/robots/sphere/sphere_crew.gd
+index 04ff7da..48834b5 100644
+--- a/robots/sphere/sphere_crew.gd
++++ b/robots/sphere/sphere_crew.gd
+@@ -767,7 +767,8 @@ func _stop(u: Dictionary) -> void:
+ 
+ 
+ ## Preflight before releasing the current job, its progress or its claim.
+-func order(u: Dictionary, cell: int) -> void:
++## `manual` (the player's dispatch): a new stroke on its zone does not cancel it.
++func order(u: Dictionary, cell: int, manual: bool = true) -> void:
+ 	if is_same(u, rescue):
+ 		return
+ 	if cell < 0 or cell >= grid.cell_count() or _claimed.has(cell) or int(u.job) == cell:
+@@ -786,6 +787,8 @@ func order(u: Dictionary, cell: int) -> void:
+ 	if u.role != "find":
+ 		_claimed[cell] = u["name"]
+ 	u["job"] = cell
++	if manual:
++		u["ordered"] = cell
+ 	_go(u, path)
+ 	u["mode"] = "go"
+ 
+@@ -1591,6 +1594,14 @@ func set_zone_cell(role: String, cell: int, on: bool) -> void:
+ 		(zones[role] as Dictionary).erase(cell)
+ 		if role == "clean":
+ 			_pending_area.erase(cell)
++		# A called robot still driving to an erased tile answers the rest of
++		# its zone, so the requested count stays on the paint.
++		for u: Dictionary in units:
++			if int(u["job"]) == cell and str(u["role"]) == role and is_called(u) and str(u["mode"]) == "go" \
++					and int(u.get("ordered", -1)) != cell and not zone_for(role, int(u["hub"])).is_empty():
++				_drop_job(u)
++				u["pid"] = -1
++				u["rescan"] = 0.0
+ 
+ 
+ ## [zones-clear] Is painted cell `c` finished for `role`? Past its stage, not merely "no work yet":
+@@ -1936,12 +1947,15 @@ func _answer_call(u: Dictionary, z: Dictionary) -> void:
+ 		return  # hello, carrying, refilling: it comes when that is done
+ 	if int(u["job"]) >= 0 and z.has(int(u["job"])):
+ 		return
++	# The player's own dispatch outside the zone finishes first.
++	if int(u["job"]) >= 0 and not z.is_empty() and int(u.get("ordered", -1)) == int(u["job"]):
++		return
+ 	# A single deliberate pin is an exact destination. Recheck the actual
+ 	# path even if a previous autonomous search deferred that block.
+ 	if z.size() == 1 and u.role == "clean" and u.carry.is_empty():
+ 		var cell := int(z.keys()[0])
+ 		if wants("clean", cell) and not _claimed.has(cell):
+-			order(u, cell)
++			order(u, cell, false)
+ 			if u.job == cell:
+ 				return
+ 	if int(u["job"]) >= 0:
+@@ -2824,6 +2838,7 @@ func _close_paint(u: Dictionary, cell: int) -> void:
+ func _finish_job(u: Dictionary) -> void:
+ 	_close_paint(u, int(u.job))
+ 	u.erase("brush_from")
++	u.erase("ordered")
+ 	if u.role != "find":
+ 		release(int(u["job"]))
+ 	u["job"] = -1
+@@ -2833,6 +2848,7 @@ func _finish_job(u: Dictionary) -> void:
+ 
+ func _drop_job(u: Dictionary) -> void:
+ 	u.erase("brush_from")
++	u.erase("ordered")
+ 	if int(u["job"]) >= 0 and u.role != "find":
+ 		release(int(u["job"]))
+ 	u["job"] = -1

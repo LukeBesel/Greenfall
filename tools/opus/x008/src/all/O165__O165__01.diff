@@ -1,0 +1,39 @@
+diff --git a/robots/sphere/sphere_fleet.gd b/robots/sphere/sphere_fleet.gd
+index 869c9370..f6fb5661 100644
+--- a/robots/sphere/sphere_fleet.gd
++++ b/robots/sphere/sphere_fleet.gd
+@@ -111,7 +111,7 @@ func advance_orders(delta: float) -> void:
+ ## fills the crew during assembly. Normal hiring still uses join_crew.
+ func release_role(bay: BotBay, rid: String) -> String:
+ 	var order: Dictionary = bay_orders().get(bay.key, {})
+-	if not crew or bay.world != world or order.get("type") != rid or not Economy.robots.has(rid):
++	if not crew or bay.world != world or not bay.is_inside_tree() or order.get("type") != rid or not Economy.robots.has(rid):
+ 		return ""
+ 	if rid == "finder" and count(rid) > 0:
+ 		return ""
+@@ -134,7 +134,8 @@ func release_role(bay: BotBay, rid: String) -> String:
+ func release_order(bay: BotBay, rid: String) -> bool:
+ 	var orders := bay_orders()
+ 	var order: Dictionary = orders.get(bay.key, {})
+-	if not crew or bay.world != world or order.get("type") != rid or order.left > 0.0:
++	# A detached Bay has no position: keep the order until it stands in the world again.
++	if not crew or bay.world != world or not bay.is_inside_tree() or order.get("type") != rid or order.left > 0.0:
+ 		return false
+ 	var role := release_role(bay, rid)
+ 	orders.erase(bay.key)
+@@ -143,7 +144,14 @@ func release_order(bay: BotBay, rid: String) -> bool:
+ 		if order.get("paid") is Dictionary:
+ 			GameState.settle_order(order.paid, true)
+ 		return true
+-	return _roll_out(rid, bay.build_point(), role) != null
++	var hired := crew.units.size()
++	if _roll_out(rid, bay.build_point(), role) != null:
++		return true
++	# Placement failed before the robot joined the crew: keep the paid
++	# order so the next press retries it without a second charge.
++	if crew.units.size() == hired:
++		orders[bay.key] = order
++	return false
+ 
+ 
+ func _process(_delta: float) -> void:

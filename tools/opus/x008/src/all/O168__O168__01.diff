@@ -1,0 +1,30 @@
+diff --git a/story/eggs.gd b/story/eggs.gd
+index 89e7010..ab68dae 100644
+--- a/story/eggs.gd
++++ b/story/eggs.gd
+@@ -192,10 +192,13 @@ static func plan_spots_cells(frame: Node3D, f: SphereField, cells: PackedInt32Ar
+ 	var used: Array[Vector3] = avoid.duplicate()
+ 	var out: Array[Dictionary] = []
+ 	var hexes: Array[int] = []
++	var open_n: int = 0
+ 	for c: int in cells:
+-		if f.hex_hub[c] == 0 and not f.is_water(c):
+-			hexes.append(c)
+-	if hexes.is_empty():
++		if not f.is_water(c):
++			hexes.append(c)  # [o168] hub ground stays in the draw (rejected below): a base growing over a cell must not reshuffle every spot
++			if f.hex_hub[c] == 0:
++				open_n += 1
++	if open_n == 0:
+ 		return out
+ 	var lms: Array[Vector3] = []
+ 	for lm: Dictionary in f.landmarks:
+@@ -212,6 +215,8 @@ static func plan_spots_cells(frame: Node3D, f: SphereField, cells: PackedInt32Ar
+ 				var hid: int = hexes[r.randi() % hexes.size()]
+ 				var c: Vector3 = frame.to_local(f.hex_center(hid))
+ 				var p: Vector3 = c + Vector3(r.randf_range(-1, 1), 0, r.randf_range(-1, 1)) * f.hex_size * 0.6
++				if f.hex_hub[hid] != 0:
++					continue  # [o168] after the draws: the same stream whichever cells are hub ground
+ 				var wp: Vector3 = f.terrain.ground(frame.to_global(p).normalized())
+ 				if f.hex_at(wp) != hid or Vector2(p.x, p.z).length() < min_r or f.ground_height(hid, wp) > 0.05:
+ 					continue

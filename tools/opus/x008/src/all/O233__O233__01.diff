@@ -1,0 +1,14 @@
+--- a/scenes/slice_orbit.gd
++++ b/scenes/slice_orbit.gd
+@@ -1536,7 +1536,10 @@ func restore_world() -> void:
+ 	if objectives:
+ 		objectives.restore_away_hexes(g.site_manager)
+ 	if float(remote.get("cubes", 0.0)) + float(remote.get("waiting_value", 0.0)) >= 1.0:
+-		get_tree().create_timer(2.5).timeout.connect(func() -> void: EventBus.toast.emit(RemoteProgress.arrival_text(remote), "story"))
++		# [O233] Word the line now, for the planet that was paid: during a world switch this scene is
++		# only disabled under the loader and a later wording would name the next planet and money.
++		var arrival_line := RemoteProgress.arrival_text(remote)
++		get_tree().create_timer(2.5).timeout.connect(func() -> void: EventBus.toast.emit(arrival_line, "story"))
+ 	if not remote.is_empty() and HomewardDirector.of(w) != null:  # [away] the cleaned cells go into the stored planet % now
+ 		HomewardDirector.of(w).check_soon()
+ 	if ClockCheck.wanted():

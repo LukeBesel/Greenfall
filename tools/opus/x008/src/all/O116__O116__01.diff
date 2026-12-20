@@ -1,0 +1,14 @@
+diff --git a/ui/profile_picker.gd b/ui/profile_picker.gd
+index 8a64a3b4..a2c45d32 100644
+--- a/ui/profile_picker.gd
++++ b/ui/profile_picker.gd
+@@ -145,7 +145,8 @@ static func summary_text(s: Dictionary) -> Array[String]:
+ 	# Only the game's three currencies: Cubes, Seeds, Parts.
+ 	parts.append(L10nFmt.amount("cubes", float(s.get("cubes", 0.0)), false, str(s.get("planet", Currencies.VERDANCE))))  # [planets-money] that world's money
+ 	parts.append(TranslationServer.translate("%s seeds") % Settings.fmt(BigNum.from_float(float(s.get("seeds", 0.0)))))
+-	parts.append(TranslationServer.translate_plural("%d part", "%d parts", int(s.get("parts", 0.0))) % int(s.get("parts", 0.0)))
++	# "%s part" / "%s parts" is the counted pattern every catalogue has (the "%d part" msgid is in none).
++	parts.append(L10nFmt.amount("parts", float(s.get("parts", 0.0))))
+ 	return [a, "  ·  ".join(parts)]
+ 
+ 

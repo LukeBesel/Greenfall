@@ -1,0 +1,11 @@
+--- a/robots/fleet.gd
++++ b/robots/fleet.gd
+@@ -157,7 +157,8 @@ func build_block_reason(type_id: String) -> String:
+ 		# local hiring slots. A maxed base has no further upgrade to offer.
+ 		var n := crew_size(crew_of_type(type_id))
+ 		var cap := crew_cap()
+-		if n > cap or base_level() >= (Hub._hub_cfg()["levels"] as Array).size():
++		var top := (Hub._hub_cfg()["levels"] as Array).size()
++		if base_level() >= top or n >= crew_cap_at(top):
+ 			return tr("No room for more robots.")
+ 		return tr("Crew full (%d/%d): upgrade the base") % [n, cap]

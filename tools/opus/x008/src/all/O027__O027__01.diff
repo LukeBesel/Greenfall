@@ -1,0 +1,43 @@
+--- a/robots/sphere/sphere_crew.gd
++++ b/robots/sphere/sphere_crew.gd
+@@ -1226,6 +1226,10 @@
+ 	var area := PackedInt32Array()
+ 	var seen: Dictionary = {from: true}
+ 	var front := PackedInt32Array([from])
++	# [O027] Ground cleaners search the land joined to them first. A lake crossed hex by hex
++	# was "nearest" while the road round it ran hundreds of metres (Ochre hub 5: bales 250 m
++	# out, one Haul Bug at half its rate). Ground across water still comes, after that land.
++	var wet := PackedInt32Array()
+ 	var steps: int = 0
+ 	var depth := 0
+ 	var best := -1
+@@ -1247,7 +1251,12 @@
+ 			if (zone.is_empty() or zone.has(c)) and not avoid.has(c) and not _claimed.has(c) and float(_skip.get(c, -1.0)) < _t and wants(role, c):
+ 				if saw_water and not roads.has(c):
+ 					roads = haul_land(hub, c)
+-				if roads.is_empty() or roads.has(c) or not _local_cell(hub, c, lim, survey):
++				var local := _local_cell(hub, c, lim, survey)
++				# [O027] Painted ground past this base's haul reach (a patch running out of the
++				# region): its bales would lie where no Haul Bug of this base may collect them.
++				if role == "clean" and not local and not can_haul(hub, c):
++					pass
++				elif roads.is_empty() or roads.has(c) or not local:
+ 					if not bank_goal:
+ 						# The pickup radius also reaches beyond the counted streets.
+ 						# When all yards are awake, keep the nearest extra job in
+@@ -1272,8 +1281,14 @@
+ 					continue
+ 				seen[j] = true
+ 				if grid.distance_m(j, hub) < lim or survey.has(j) or zone.has(j) or (home and crossing.includes(j)):
+-					nxt.append(j)
++					if role == "clean" and cells.state[j] == 5 and cells.state[c] != 5:
++						wet.append(j)
++					else:
++						nxt.append(j)
+ 		front = nxt
++		if front.is_empty() and not wet.is_empty():
++			front = wet
++			wet = PackedInt32Array()
+ 		depth += 1
+ 		if depth >= cost:
+ 			break

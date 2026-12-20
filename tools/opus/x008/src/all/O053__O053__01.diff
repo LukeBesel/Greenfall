@@ -1,0 +1,143 @@
+--- a/art/asset_lib.gd
++++ b/art/asset_lib.gd
+@@ -35,6 +35,18 @@
+ 
+ 
+ static var _lite_by_rid: Dictionary = {}
++## [O053] key -> WeakRef of the source mesh. A source that came from a scene file (a kit, the fire
++## escape, a plant model) is a new object with a new RID every time that file is loaded again, so
++## its entry here could never be hit again and held its light mesh for the rest of the session
++## (Verdance: 76 meshes, about 5 MB of arrays, per visit). Entries whose source is gone are dropped.
++static var _lite_src: Dictionary = {}
++
++
++static func _prune_lite() -> void:
++	for k: Variant in _lite_src.keys():
++		if (_lite_src[k] as WeakRef).get_ref() == null:
++			_lite_src.erase(k)
++			_lite_by_rid.erase(k)
+ 
+ 
+ # [v5load] Surface data for worker threads. Reading a mesh back from the rendering server
+@@ -157,11 +169,14 @@
+ 		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+ 		out.surface_set_material(s, full.surface_get_material(s))
+ 		made.append(arrays)
++	_prune_lite()
+ 	if total_lite >= total_full:
+ 		_lite_by_rid[key] = full
++		_lite_src[key] = weakref(full)
+ 		return full
+ 	surf_note(out, made)
+ 	_lite_by_rid[key] = out
++	_lite_src[key] = weakref(full)
+ 	return out
+ 
+ 
+--- a/autoload/Settings.gd
++++ b/autoload/Settings.gd
+@@ -870,13 +870,35 @@
+ 	apply.call()
+ 	input_device_changed.connect(on_dev)
+ 	changed.connect(apply)
+-	_text_binds = _text_binds.filter(func(a: Array) -> bool: return not a.is_empty())  # [health]
++	_prune_text_binds()
+ 	_text_binds.append(cbs)
++	_text_refs.append(ref)
+ 
+ 
+ ## [health] Bindings still alive at quit: their callables and arrays reference each other, so they
+ ## are cleared here or they (and every script their lambdas came from) leak at exit.
+ var _text_binds: Array[Array] = []
++## [O053] The control of each entry in _text_binds. A binding used to be let go only when its
++## lambda next ran (a settings or device change) and found its control gone: a player who never
++## switched devices kept every binding of every scene, 10 more per planet load (two listeners each).
++var _text_refs: Array[WeakRef] = []
++
++
++func _prune_text_binds() -> void:
++	for i: int in range(_text_binds.size() - 1, -1, -1):
++		var cbs: Array = _text_binds[i]
++		var gone: bool = cbs.is_empty() or i >= _text_refs.size() or _text_refs[i].get_ref() == null
++		if not gone:
++			continue
++		for cb: Variant in cbs:
++			if input_device_changed.is_connected(cb):
++				input_device_changed.disconnect(cb)
++			if changed.is_connected(cb):
++				changed.disconnect(cb)
++		cbs.clear()
++		_text_binds.remove_at(i)
++		if i < _text_refs.size():
++			_text_refs.remove_at(i)
+ 
+ 
+ func _exit_tree() -> void:
+@@ -888,6 +910,7 @@
+ 				changed.disconnect(cb)
+ 		cbs.clear()
+ 	_text_binds.clear()
++	_text_refs.clear()
+ 
+ 
+ ## Window mode, vsync and 3D render scale. No-op for the window parts when headless.
+--- a/planet/lumi_lod.gd
++++ b/planet/lumi_lod.gd
+@@ -85,6 +85,10 @@
+ ## the full meshes before: all 98k triangles of him, rebuilt every few seconds in Command view.
+ ## Kept per mesh and surface: the rig's meshes do not change, only where they are.
+ static var _coarse_cache: Dictionary = {}
++## [O053] key -> WeakRef of the rig mesh. Lumi's rig is loaded again with every planet scene: its
++## meshes come back as new objects with new RIDs, so the old keys could never be hit again (4 meshes,
++## about 0.25 MB, kept per planet load). Entries whose rig mesh is gone are dropped.
++static var _coarse_src: Dictionary = {}
+ 
+ 
+ static func _coarse(mesh: Mesh, s: int) -> Mesh:
+@@ -108,7 +112,12 @@
+ 	arrays[Mesh.ARRAY_WEIGHTS] = null
+ 	var out := ArrayMesh.new()
+ 	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
++	for k: Variant in _coarse_src.keys():
++		if (_coarse_src[k] as WeakRef).get_ref() == null:
++			_coarse_src.erase(k)
++			_coarse_cache.erase(k)
+ 	_coarse_cache[key] = out
++	_coarse_src[key] = weakref(mesh)
+ 	return out
+ 
+ 
+--- a/planet/orbit/sphere_junk_view.gd
++++ b/planet/orbit/sphere_junk_view.gd
+@@ -552,6 +552,7 @@
+ 				continue
+ 			_shown_cells.erase(c)
+ 			_band.erase(c)
++			_drop_extras(c)  # [O053] made again from the field when the cell comes back
+ 			for pid: int in sfield.pieces_in(c):
+ 				_remove(pid)
+ 				done += 1
+@@ -762,6 +763,23 @@
+ 		_cell_props[c] = _build_landmark(sfield.landmarks[sfield._cell_landmark[c]])
+ 
+ 
++## [O053] A cell left the near ring: its heaps and wreck go with its pieces. They used to be kept
++## for the rest of the visit, so every cell a flight or a walk ever streamed held 4 nodes per heap
++## and per wreck, with a collider each (one tour of Verdance's bases: about 2,400 cells, 7,000 nodes,
++## a second tour 3,000 more). _ensure_extras makes them again, as they stand, from the field.
++func _drop_extras(c: int) -> void:
++	for e: Array in _cell_mounds.get(c, []):
++		var mi: Node = e[0]
++		if is_instance_valid(mi) and mi.get_parent() != null:
++			mi.get_parent().queue_free()
++	_cell_mounds.erase(c)
++	if _cell_props.has(c):
++		var n: Node = _cell_props[c]
++		if is_instance_valid(n):
++			n.queue_free()
++		_cell_props.erase(c)
++
++
+ func _update_mounds(id: int) -> void:
+ 	var list: Array = _cell_mounds.get(id, [])
+ 	if list.is_empty():

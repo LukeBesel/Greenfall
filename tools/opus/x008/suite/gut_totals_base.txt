@@ -1,0 +1,9 @@
+Totals
+------
+Scripts             335
+Tests              3659
+Passing Tests      3651
+Failing Tests         6
+Risky/Pending         2
+Asserts           701757/701787
+Time              2004.362s

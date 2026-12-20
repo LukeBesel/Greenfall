@@ -1,0 +1,15 @@
+--- a/robots/sphere/sphere_crew.gd
++++ b/robots/sphere/sphere_crew.gd
+@@ -2483,8 +2483,10 @@
+ 			# Mark before wallet signals. A synchronous save must not repeat this find.
+ 			searched[c] = true
+ 			_finish_job(u)
+-			# One specialist serves all six yards. Scale with local bases, never lifetime stats.
+-			var yield_parts := 2.0 * (1 + mini(5, Hub.far_restored()))
++			# One specialist serves every yard. Scale with local bases, never lifetime stats.
++			# [O030] No Verdance-sized cap: far-hub Parts prices keep growing x1.4 per hub on
++			# the 8-20 hub planets, so the find keeps pace with the bases woken here.
++			var yield_parts := 2.0 * (1 + Hub.far_restored())
+ 			GameState.add_currency("parts", BigNum.from_float(yield_parts))
+ 		return
+ 	if role == "plant" or role == "water":

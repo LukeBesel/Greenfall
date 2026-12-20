@@ -1,0 +1,29 @@
+diff --git a/ui/subtitles.gd b/ui/subtitles.gd
+index 6920372..5645bbb 100644
+--- a/ui/subtitles.gd
++++ b/ui/subtitles.gd
+@@ -197,8 +197,10 @@ var _last_hint: float = -1000.0
+ 
+ 
+ ## [guide] True until the first robot is built.
++## A later world starts with fresh stats (GameState.new_game) and its kit robots are not counted, so
++## only the first world waits: there a one-shot climate warning was cut after its Once was spent.
+ static func hints_wait() -> bool:
+-	return int(GameState.stats.get("robots_built", 0)) <= 0
++	return int(GameState.stats.get("robots_built", 0)) <= 0 and CradleMode.current_index() == 0
+ 
+ 
+ ## [guide] True when queue item `q` begins a message (not a later part of one).
+@@ -885,7 +887,11 @@ func _next() -> void:
+ 		_pill.visible = false
+ 		return
+ 	var head: Dictionary = _queue[0]
+-	if is_start(head) and int(head.get("prio", 3)) < 2 and STALE_S.has(int(head["prio"])) and _clock - float(head.get("t", _clock)) > float(STALE_S[int(head["prio"])]):
++	# A hint or goal ages from when it is next in line, not while story and speech go first:
++	# a burst of milestones otherwise spent its 45 s and dropped one-shot instructions unseen.
++	if int(head.get("prio", 3)) == 1 and not head.has("head_t"):
++		head["head_t"] = _clock
++	if is_start(head) and int(head.get("prio", 3)) < 2 and STALE_S.has(int(head["prio"])) and _clock - float(head.get("head_t", head.get("t", _clock))) > float(STALE_S[int(head["prio"])]):
+ 		_queue.pop_front()
+ 		_next()  # waited too long; it no longer matters
+ 		return

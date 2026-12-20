@@ -1,0 +1,46 @@
+diff --git a/systems/homeward_director.gd b/systems/homeward_director.gd
+index c910f17..529e63c 100644
+--- a/systems/homeward_director.gd
++++ b/systems/homeward_director.gd
+@@ -444,16 +444,31 @@ func _restore_records() -> void:
+ 	# missing only its letter. Never consume a pending first celebration.
+ 	if Homeward.restored(0) and Homeward.beat_done(Homeward.GREEN_SHOWN) and not Homeward.beat_done(Homeward.GREEN_LOG):
+ 		Codex.unlock("homeward:" + Homeward.GREEN_LOG)
++	# [O140] A later planet's finish moment stays owed across a quit (see _on_restored).
++	var here := Homeward.current_planet()
++	if here > 0 and Homeward.restored(here) and Homeward.beat_done(_restored_due(here)) \
++			and not Homeward.beat_done("%s_restored" % _pid(here)) and "restored:%d" % here not in _queue:
++		_queue.append("restored:%d" % here)
+ 	if Homeward.current_planet() == 0 and Homeward.restored(0) and Homeward.beat_done(Homeward.GREEN_LOG) \
+ 			and not Homeward.beat_done(Homeward.GREEN_SHOWN) and "restored:0" not in _queue:
+ 		_queue.append("restored:0")
+ 
+ 
++## [O140] Profile beat: planet k (k > 0) reached 100% and its restored moment has not played yet.
++func _restored_due(k: int) -> String:
++	return "%s_restored_due" % _pid(k)
++
++
+ func _on_restored(got: Array[int]) -> void:
+ 	for k: int in got:
+ 		if k == 0 and Homeward.beat_done(Homeward.GREEN_LOG):
+ 			_restore_records()
+ 		else:
++			# [O140] store_current has already saved the survey, relic and pick. Save the moment
++			# as owed too: Continue crosses 100% behind the loading screen, and the queue below
++			# waits for a quiet frame that a quit there never reaches.
++			if k > 0 and not Homeward.ends_here() and not Homeward.beat_done("%s_restored" % _pid(k)):
++				Homeward.mark_beat(_restored_due(k))
+ 			_queue.append("restored:%d" % k)
+ 	_pump()
+ 
+@@ -791,7 +806,9 @@ func _finish_restoration(k: int, renewed: bool) -> void:
+ 	if k > 0:
+ 		# A single report for the fifth world. The card follows the pilot
+ 		# through the trip back, the ship purchase and planting the seed.
++		(Homeward.state()["beats"] as Array).erase(_restored_due(k))
+ 		_doc_beat("%s_restored" % str(d["id"]), "" if Homeward.beat_done(Homeward.SYSTEM_VOICE_DUE) else "home_restored")
++		Homeward.save()
+ 
+ 
+ # --- Travel (automation/rocket.gd hooks) ------------------------------------------------------

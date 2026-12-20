@@ -1,0 +1,120 @@
+diff --git a/planet/sites/target_reach.gd b/planet/sites/target_reach.gd
+--- a/planet/sites/target_reach.gd
++++ b/planet/sites/target_reach.gd
+@@ -73,7 +73,7 @@ func why(d: Vector3) -> String:
+ ## why() without the collider probe (footprints, water, slope only): the walk out uses this.
+ func why_ground(d: Vector3) -> String:
+ 	var c: int = field.grid.cell_at(d)
+-	if c < 0 or field.is_water(c):
++	if c < 0 or (field.is_water(c) and not Bellford.deck_at(terrain.ground(d))):  # [O088] the repaired Wend Bridge is land (as Patch._water_at)
+ 		return "water"
+ 	if keep_out and keep_out.in_building(d):
+ 		return "building"
+diff --git a/player/patch.gd b/player/patch.gd
+--- a/player/patch.gd
++++ b/player/patch.gd
+@@ -299,6 +299,11 @@ func _rescue() -> void:
+ 		return  # nowhere better was found
+ 	Vfx.burst("puff", from + up() * 0.1, Color(0.78, 0.95, 1.0, 0.6), 1.5)
+ 	place_on_sphere(to, forward())
++	# [O088] A sled he got off in this pocket (it hovers over lakes and low fences he can't cross on
++	# foot) comes along, or it would be left where he can't walk back to it.
++	var sled: HoverSled = world.get_node_or_null("HoverSled") as HoverSled
++	if sled != null and not sled.mounted and sled.global_position.distance_to(from) < 12.0 and t.shut_in(sled.global_position, soft, false):
++		sled.global_transform = Transform3D(global_basis, global_position - up() * sphere_motor.ride_height - global_basis.z * 1.2)
+ 	Vfx.burst("puff", to + up() * 0.1, Color(0.78, 0.95, 1.0, 0.6), 1.5)
+ 	Audio.play("hop", 0.85, float(_hop_fx.get("hop_db", -9.0)), 0.05, "lumi")
+ 	rescues += 1
+diff --git a/player/vehicle.gd b/player/vehicle.gd
+--- a/player/vehicle.gd
++++ b/player/vehicle.gd
+@@ -172,6 +172,7 @@ func mount() -> void:
+ func dismount() -> void:
+ 	if not mounted or lumi == null:
+ 		return
++	var step: Vector3 = _clear_step()  # [O088] while he still rides: the ground under the sled
+ 	var m: SphereMotor = lumi.sphere_motor
+ 	m.speed_mult = float(_saved.get("speed_mult", 1.0))
+ 	m.boost_mult = float(_saved.get("boost_mult", 4.0))
+@@ -181,18 +182,81 @@ func dismount() -> void:
+ 	m.ride_height = float(_saved.get("ride", 0.0))
+ 	var up: Vector3 = lumi.up()
+ 	var at: Vector3 = lumi.global_position - up * RIDE_LIFT
+-	var side: Vector3 = lumi.global_basis.x
+ 	var root: Node = lumi.get_parent()
+ 	lumi.remove_child(self)
+ 	root.add_child(self)
+ 	global_transform = Transform3D(lumi.global_basis, at)
+ 	_model.position = Vector3.ZERO
+ 	_model.rotation = Vector3.ZERO
+-	lumi.global_position += side * 1.6
++	lumi.global_position += step
+ 	mounted = false
+ 	mounted_changed.emit(false)
+ 
+ 
++## [O088] Where he steps off: 1.6 m to his right as before, else left, back, forward (then the
++## same at 2.4 m), the first spot his body fits with nothing solid in between (a wall, a fence, a
++## bridge railing), ground within STEP_DROP of what the sled rides on (not off a deck, a roof or a
++## crate) and no lake he could not walk on (unless the sled is over water already). None: he
++## gets off in place, over the parked sled (it has no collider), so he can always get back on.
++const STEP_OFFSETS: Array[Vector2] = [Vector2(1, 0), Vector2(-1, 0), Vector2(0, 1), Vector2(0, -1)]
++const STEP_RANGES: Array[float] = [1.6, 2.4]
++const STEP_DROP: float = 0.6
++
++
++func _clear_step() -> Vector3:
++	var b: Basis = lumi.global_basis
++	if not lumi.is_inside_tree() or lumi.sphere == null:
++		return b.x * 1.6
++	var space := lumi.get_world_3d().direct_space_state
++	var u: Vector3 = lumi.up()
++	var deck: Vector3 = lumi.global_position - u * lumi.sphere_motor.ride_height
++	var wet: bool = lumi._water_at(lumi.global_position)
++	var hover: bool = lumi.stat("hover_water") >= 1.0 or (lumi.world != null and lumi.world.has_meta("hover_water"))
++	for r: float in STEP_RANGES:
++		for o: Vector2 in STEP_OFFSETS:
++			var d: Vector3 = (b.x * o.x + b.z * o.y) * r
++			if _step_fits(space, u, deck, d, wet or hover):
++				return d
++	return Vector3.ZERO
++
++
++func _step_fits(space: PhysicsDirectSpaceState3D, u: Vector3, deck: Vector3, d: Vector3, wet_ok: bool) -> bool:
++	var to: Vector3 = deck + d
++	if not wet_ok and lumi._water_at(to):
++		return false
++	var ex: Array[RID] = [lumi.get_rid()]
++	var gnd: Vector3 = to - u * lumi.sphere.altitude(to)
++	var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(to + u * 1.2, to - u * 3.0, PhysLayers.SOLID, ex))
++	if not hit.is_empty() and ((hit["position"] as Vector3) - gnd).dot(u) > 0.0:
++		gnd = hit["position"]
++	if (deck - gnd).dot(u) > STEP_DROP:
++		return false
++	# Nothing solid on the way at body height: a slim box swept from the sled to the spot (rays
++	# slipped between a railing's two bars).
++	var sweep := PhysicsShapeQueryParameters3D.new()
++	var slab := BoxShape3D.new()
++	slab.size = Vector3(0.3, 0.9, 0.3)
++	sweep.shape = slab
++	sweep.collision_mask = PhysLayers.SOLID
++	sweep.exclude = ex
++	sweep.transform = Transform3D(lumi.global_basis, deck + u * 0.75)
++	sweep.motion = gnd - deck
++	if space.cast_motion(sweep)[0] < 1.0:
++		return false
++	var cs: CollisionShape3D = lumi._shape
++	if cs == null or cs.shape == null:
++		return true
++	var q := PhysicsShapeQueryParameters3D.new()
++	q.shape = cs.shape
++	q.collision_mask = PhysLayers.SOLID
++	q.exclude = ex
++	q.transform = Transform3D(lumi.global_basis, gnd + u * (cs.position.y + 0.02))
++	for h2: Dictionary in space.intersect_shape(q, 8):
++		if not (h2["collider"] is Node and (h2["collider"] as Node).is_in_group("ground")):
++			return false
++	return true
++
++
+ # --- Model ------------------------------------------------------------------------------------

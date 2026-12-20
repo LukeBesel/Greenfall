@@ -1,0 +1,42 @@
+diff --git a/robots/sphere/sphere_crew.gd b/robots/sphere/sphere_crew.gd
+index 04ff7da7..fbe4196c 100644
+--- a/robots/sphere/sphere_crew.gd
++++ b/robots/sphere/sphere_crew.gd
+@@ -2026,6 +2026,14 @@ func _check_rescue() -> void:
+ 		return
+ 
+ 
++## [O208] Job searches (_find_job: a claim, an A* route and a string-pulled path) near robots may
++## start in one tick.
++## A finished painted patch frees its whole group at once (sweep_near); 35 searches in one tick
++## were a 70-110 ms frame. The rest look on the next ticks (4 a tick clears 35 in 9 frames, about 0.15 s).
++const FINDS_PER_TICK: int = 4
++var _finds_left: int = FINDS_PER_TICK
++
++
+ ## One crew step: near robots think every frame (their SphereBots move themselves), far robots
+ ## are stepped every far_every seconds; demotion and promotion with hysteresis.
+ func tick(delta: float) -> void:
+@@ -2034,6 +2042,7 @@ func tick(delta: float) -> void:
+ 	if Loader.active or (world and world.get("launching") == true):
+ 		return
+ 	_t += delta
++	_finds_left = FINDS_PER_TICK
+ 	_talk_t -= delta
+ 	if _talk_t <= 0.0:  # [v6crew]
+ 		_talk_t = 1.0
+@@ -2266,9 +2275,13 @@ func _think(u: Dictionary, dt: float) -> void:
+ 				u["rescan"] = 0.0
+ 		_:
+ 			u["rescan"] = float(u["rescan"]) - dt
+-			if float(u["rescan"]) > 0.0:
++			# [O208] A near robot over this tick's budget looks next tick (far records and run_far
++			# are stepped once a second or by tests, and stay unlimited).
++			if float(u["rescan"]) > 0.0 or (b != null and _finds_left <= 0):
+ 				u["log"]["idle_s"] = float(u["log"]["idle_s"]) + dt
+ 				return
++			if b != null:
++				_finds_left -= 1
+ 			if not _find_job(u):
+ 				u["log"]["idle_s"] = float(u["log"]["idle_s"]) + dt
+ 				u["rescan"] = 0.6 + randf() * 0.4

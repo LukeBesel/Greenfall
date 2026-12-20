@@ -1,0 +1,99 @@
+--- a/planet/planets/tidewell/tide_props.gd
++++ b/planet/planets/tidewell/tide_props.gd
+@@ -1006,6 +1006,7 @@ static func prim_of(mesh: Mesh, mask: int = -1) -> Array:
+ 	var key: String = "prim_%d_%d" % [mesh.get_instance_id(), mask]
+ 	if _cache.has(key):
+ 		return _cache[key]
++	_prune_prims()
+ 	var a: Array = mesh.surface_get_arrays(0)
+ 	var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+ 	var n: PackedVector3Array = a[Mesh.ARRAY_NORMAL]
+@@ -1031,9 +1032,23 @@ static func prim_of(mesh: Mesh, mask: int = -1) -> Array:
+ 		idx.append_array([src_idx[t], src_idx[t + 1], src_idx[t + 2]])
+ 	var out: Array = [v, n, cols, uv, idx]
+ 	_cache[key] = out
++	_prim_src[key] = weakref(mesh)
+ 	return out
+ 
+ 
++## [O206] prim key -> WeakRef of its source mesh. Meshes from a scene file (rocks, coils, hulls) come
++## back as new objects on every Tidewell load, so their keys (instance ids) were never hit again
++## and each visit kept 7 more primitive sets (about 79 KB) for the session. Gone sources are dropped.
++static var _prim_src: Dictionary = {}
++
++
++static func _prune_prims() -> void:
++	for k: Variant in _prim_src.keys():
++		if (_prim_src[k] as WeakRef).get_ref() == null:
++			_prim_src.erase(k)
++			_cache.erase(k)
++
++
+ ## A kit primitive as a plain ArrayMesh (for custom-material batches such as Rime's glassy ice).
+ static func kit_mesh(prim: Array) -> ArrayMesh:
+ 	var b := KitMesh.Builder.new(1)
+--- a/planet/sphere/sphere_grid.gd
++++ b/planet/sphere/sphere_grid.gd
+@@ -96,38 +96,55 @@ static func cached_freq(f: int) -> SphereGrid:
+ 	if lv >= 0:
+ 		return cached(lv)
+ 	var key: String = "f%d" % f
+-	if _mem.has(key):
+-		return (_mem[key] as SphereGrid)._shallow()
++	var hit := _live(key)
++	if hit != null:
++		return hit._shallow()
+ 	var g := SphereGrid.new()
+ 	var path: String = "user://sphere_grid_f%d.bin" % f
+ 	if not g.load_cache_freq(path, f):
+ 		g.generate_freq(f)
+ 		g.save_cache_freq(path)
+-	_mem[key] = g
++	_mem[key] = weakref(g)
+ 	return g._shallow()
+ 
+ 
+ ## Loaded from user://sphere_grid_<level>.bin when present, else generated and saved.
+-## Generated grids are shared per level within a run.
++## Generated grids are shared per level within a run while any copy of them is in use.
++## [O206] key -> WeakRef of the grid. Every copy handed out (_shallow) holds its source, so a grid
++## stays while a planet uses it and goes with that planet's scene. It used to be kept for the whole
++## session: after one visit to every planet 185 MB of grids, 165 MB of them for planets not loaded.
+ static var _mem: Dictionary = {}
+ 
+ 
++static func _live(key: Variant) -> SphereGrid:
++	var r: Variant = _mem.get(key)
++	var g: SphereGrid = (r as WeakRef).get_ref() if r is WeakRef else null
++	if g == null:
++		_mem.erase(key)
++	return g
++
++
+ static func cached(lv: int) -> SphereGrid:
+-	if _mem.has(lv):
+-		var src: SphereGrid = _mem[lv]
++	var src := _live(lv)
++	if src != null:
+ 		return src._shallow()
+ 	var g := SphereGrid.new()
+ 	var path: String = "user://sphere_grid_%d.bin" % lv
+ 	if not g.load_cache(path, lv):
+ 		g.generate(lv)
+ 		g.save_cache(path)
+-	_mem[lv] = g
++	_mem[lv] = weakref(g)
+ 	return g._shallow()
+ 
+ 
++## [O206] The cached grid a shallow copy came from: keeps it (and its _mem entry) alive while in use.
++var _src: SphereGrid = null
++
++
+ ## Shares the (read-only) packed arrays; only radius_m is per instance.
+ func _shallow() -> SphereGrid:
+ 	var g := SphereGrid.new()
++	g._src = self if _src == null else _src
+ 	g.level = level
+ 	g.freq = freq
+ 	g.chunk_center = chunk_center

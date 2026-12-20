@@ -1,0 +1,16 @@
+--- a/planet/bellford/bellford.gd	2026-12-20 04:23:11.715890994 +0000
++++ b/planet/bellford/bellford.gd	2026-12-20 05:23:38.517957808 +0000
+@@ -464,6 +464,13 @@
+ 		if not turn.is_empty():
+ 			var aim := world_at(turn.point)
+ 			return {"to": "place", "pos": _bank_target(pos, aim) if turn.approach else aim, "row": []}
++	if not east and not bridge_fixed() and spot != Vector3.ZERO:
++		# Lumi can walk round the end of the Wend before the repair. When the
++		# controls are across water from him, lead him back the long way on land
++		# (as the repair step does) instead of at the river opposite a west block.
++		var back := _bank_target(pos, spot, true)
++		if back != spot:
++			return {"to": "place", "pos": back, "row": []}
+ 	if not east and district.length() > float(cfgv("city_r_m", 430.0)) - 15.0:
+ 		return {"to": "place", "pos": world_at(Vector2.ZERO), "row": []}
+ 	if east and not BellfordRiver.in_east_town(geo, district):

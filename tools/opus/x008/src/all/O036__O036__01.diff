@@ -1,0 +1,95 @@
+diff --git a/data/start_area.json b/data/start_area.json
+index c0fb5dd..ac8adb3 100644
+--- a/data/start_area.json
++++ b/data/start_area.json
+@@ -1,7 +1,8 @@
+ {
+-  "_doc": "The start area round base 1 (Verdance's Landing Yard). See docs/ADJUSTING.md. radius_m: hexes whose centre is this close to the start pad hold only junk Lumi lifts at the start, and no big wreck, drum, barrel or heap stands there. station_radius_m: [v9c] the same rule round every other hub's pad (the far stations), so a player who never bought Lift Strength can still clean a station's hexes (0 = off). leftover_from: a hex this far cleaned whose last pieces are all hidden or out of reach counts as clean. heal_from: a saved start-area hex this far cleaned but stuck heals once on load.",
++  "_doc": "The start area round base 1 (Verdance's Landing Yard). See docs/ADJUSTING.md. radius_m: hexes whose centre is this close to the start pad hold only junk Lumi lifts at the start, and no big wreck, drum, barrel or heap stands there. lift1_radius_m: [o036] no junk over Lift I (tyres, TVs, fridges) on any cell with ground this close to the start pad. station_radius_m: [v9c] the same rule round every other hub's pad (the far stations), so a player who never bought Lift Strength can still clean a station's hexes (0 = off). leftover_from: a hex this far cleaned whose last pieces are all hidden or out of reach counts as clean. heal_from: a saved start-area hex this far cleaned but stuck heals once on load.",
+   "radius_m": 50.0,
+   "station_radius_m": 85.0,
++  "lift1_radius_m": 80.0,
+   "leftover_from": 0.8,
+   "heal_from": 0.9,
+   "greenhouse_half": [3.7, 5.2],
+diff --git a/planet/orbit/orbit_planet.gd b/planet/orbit/orbit_planet.gd
+index b355b83..d365c48 100644
+--- a/planet/orbit/orbit_planet.gd
++++ b/planet/orbit/orbit_planet.gd
+@@ -125,6 +125,13 @@ func build(p_seed: int, p_spec: Dictionary = GlobeSpec.DEFAULT, n_hubs: int = -1
+ 		var c0: int = start_cell()
+ 		for c: int in grid.cells_within(grid.centers[c0], StartArea.radius_m(), c0):  # [v8hex] data/start_area.json
+ 			field.small_only[c] = true
++		# [o036] Every cell with ground within lift1_radius_m of the pad (centre within it plus a cell)
++		# holds nothing over Lift I.
++		var l1: float = StartArea.lift1_radius_m()
++		if l1 > 0.0:
++			for c: int in grid.cells_within(grid.centers[c0], l1 + field.hex_size, c0):
++				if not field.small_only.has(c):
++					field.lift1_only[c] = true
+ 		# [v9c] Round every far station's pad too (station_radius_m): its "clean N hexes here" step
+ 		# must be doable with the starting Lift (no step on the card asks for Lift; at Lift 0 not one
+ 		# hex within 100 m of any station could be finished).
+diff --git a/planet/orbit/sphere_field.gd b/planet/orbit/sphere_field.gd
+index 561a16b..794ae04 100644
+--- a/planet/orbit/sphere_field.gd
++++ b/planet/orbit/sphere_field.gd
+@@ -71,6 +71,9 @@ var after_lay: Callable  # [v8hex] (cell) -> void: a land cell's pieces are all
+ var before_lay: Callable  # [v6qa] (cell) -> void: called before a land cell's pieces are laid (the hinterland decides its roads there)
+ ## [v1yard] Cells with no big items (cell -> true): the start's cells, as the flat game's first hexes.
+ var small_only: Dictionary = {}
++## [o036] Cells round the start pad, past small_only, that hold nothing over Lift I (no tyres, TVs,
++## fridges): "Lift I clears all junk within 80 m of the start pad" (StartArea.lift1_radius_m).
++var lift1_only: Dictionary = {}
+ const KEEP_OUT_TRIES: int = 8
+ 
+ 
+@@ -347,6 +350,8 @@ func _mz_run(budget_us: int) -> PackedInt32Array:
+ 			mdl = biome_model(mdl, Economy.junk_ids[ti], cell, cell * 4096 + k)  # keyed by cell and slot: the same swap after a reload
+ 		if small_only.has(cell) and float(mdl.get("vol", 0.5)) >= Pace.MEDIUM_VOL:  # [v1yard] no big items at the start; [v2feel] nor medium: all liftable at Lift 0
+ 			mdl = _tiny_model(Economy.junk_types[Economy.junk_ids[ti]], Economy.junk_ids[ti], piece_pos.size())
++		elif lift1_only.has(cell) and float(mdl.get("vol", 0.5)) >= Pace.LARGE_VOL:  # [o036] Lift I lifts it
++			mdl = _tiny_model(Economy.junk_types[Economy.junk_ids[ti]], Economy.junk_ids[ti], piece_pos.size(), Pace.LARGE_VOL)
+ 		var mid: String = str(mdl.get("id", ""))
+ 		var vol: float = float(mdl.get("vol", 0.5))
+ 		var lie: bool = rng.randf() < float(mdl.get("lie", 0.3))
+@@ -385,12 +390,12 @@ func _mz_run(budget_us: int) -> PackedInt32Array:
+ 
+ 
+ ## [v2feel] A small-class model (liftable at Lift Strength 0) of a junk type, else a trash bag.
+-func _tiny_model(t: Dictionary, type_id: String, pid: int) -> Dictionary:
++func _tiny_model(t: Dictionary, type_id: String, pid: int, under_vol: float = Pace.MEDIUM_VOL) -> Dictionary:
+ 	var r := RandomNumberGenerator.new()
+ 	r.seed = hash([seed_value, pid, 4142])
+ 	var pool: Array = []
+ 	for m: Variant in (biome_set.get("models", {}) as Dictionary).get(type_id, []) + t.get("models", []):
+-		if float((m as Dictionary).get("vol", 1.0)) < Pace.MEDIUM_VOL:
++		if float((m as Dictionary).get("vol", 1.0)) < under_vol:
+ 			pool.append(m)
+ 	if pool.is_empty():
+ 		return {"id": "trashbag", "vol": 1.4, "lie": 0.0}
+@@ -905,7 +910,7 @@ func _float_run(budget_us: int) -> PackedInt32Array:
+ 		var a: float = rng.randf() * TAU
+ 		var d: Vector3 = into_cell(cell, (ctr + (f.x * cos(a) + f.z * sin(a)) * (r / grid.radius_m)).normalized())  # [v14qa]
+ 		var fl: Array = FLOATERS[rng.randi() % FLOATERS.size()]
+-		if fl[1] == "old_tyre" and small_only.has(cell):  # [v2feel] no heavy floaters at the start
++		if fl[1] == "old_tyre" and (small_only.has(cell) or lift1_only.has(cell)):  # [v2feel] no heavy floaters at the start
+ 			fl = FLOATERS[0]
+ 		var tyre: bool = fl[1] == "old_tyre"
+ 		var vol: float = 2.5 if tyre else 0.6 * rng.randf_range(0.8, 1.3)
+diff --git a/planet/sites/start_area.gd b/planet/sites/start_area.gd
+index 35dc095..c1ff353 100644
+--- a/planet/sites/start_area.gd
++++ b/planet/sites/start_area.gd
+@@ -24,6 +24,11 @@ static func radius_m() -> float:
+ 	return float(cfg().get("radius_m", 40.0))
+ 
+ 
++## [o036] Round the start pad, nothing over Lift I within this radius (0 = off).
++static func lift1_radius_m() -> float:
++	return float(cfg().get("lift1_radius_m", 0.0))
++
++
+ ## [v9c] The small-junk rule's radius round the other hubs' pads (0 = off).
+ static func station_radius_m() -> float:
+ 	return float(cfg().get("station_radius_m", 0.0))

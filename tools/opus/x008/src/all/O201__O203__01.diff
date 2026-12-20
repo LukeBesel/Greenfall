@@ -1,0 +1,15 @@
+diff --git a/systems/events.gd b/systems/events.gd
+index c761d14..fcfc66e 100644
+--- a/systems/events.gd
++++ b/systems/events.gd
+@@ -200,6 +200,10 @@ func _dev_look(at: Vector3, dist: float) -> void:
+ func _paused() -> bool:
+ 	if world == null:
+ 		return true
++	# Behind the loading screen (warm-up and fade: the new scene already runs) the play clock,
++	# the crew and the Bay stand still; a saved event keeps its time left and none starts.
++	if Loader.active:
++		return true
+ 	if bool(world.get("launching")):
+ 		return true
+ 	if world.has_method("any_modal_open") and bool(world.call("any_modal_open")):

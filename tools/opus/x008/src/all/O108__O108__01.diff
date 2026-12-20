@@ -1,0 +1,30 @@
+--- a/robots/sphere/sphere_crew.gd
++++ b/robots/sphere/sphere_crew.gd
+@@ -3575,7 +3575,12 @@ func to_dict() -> Dictionary:
+ 	var hl: Dictionary = {}  # [v6crew] what each hub's crew did since Lumi last stood there
+ 	for h: Variant in hub_log:
+ 		hl[str(h)] = (hub_log[h] as Dictionary).duplicate(true)
+-	return {"v": 1, "searched": searched.keys(), "robots": list, "bales": bl, "cashed": cashed, "zones": zd, "finished_area": finished, "zone_n": zone_n.duplicate(), "hub_log": hl}  # [v8bot] zone_n
++	# [O108] The work account of cells in progress (work_cell): whole pieces run a little ahead of
++	# or behind it, and a new scene that starts from the pieces loses or repeats that difference.
++	var wl: Dictionary = {}
++	for c: Variant in _left:
++		wl[str(c)] = (_left[c] as Array).duplicate()
++	return {"v": 1, "searched": searched.keys(), "robots": list, "bales": bl, "cashed": cashed, "zones": zd, "finished_area": finished, "zone_n": zone_n.duplicate(), "hub_log": hl, "work_left": wl}  # [v8bot] zone_n
+ 
+ 
+ func from_dict(d: Dictionary) -> void:
+@@ -3592,6 +3597,13 @@ func from_dict(d: Dictionary) -> void:
+ 	_first_jobs.clear()
+ 	_empty_work.clear()
+ 	_skim_hint.clear()
++	_left.clear()
++	var wl: Variant = d.get("work_left", {})
++	if wl is Dictionary:
++		for k: Variant in wl:
++			var a: Variant = (wl as Dictionary)[k]
++			if str(k).is_valid_int() and int(k) >= 0 and int(k) < grid.cell_count() and a is Array and (a as Array).size() == 2:
++				_left[int(k)] = [float(a[0]), float(a[1])]
+ 	for r: Dictionary in d.get("robots", []):
+ 		var dv: Array = r.get("dir", [0, 1, 0])
+ 		var dir := Vector3(float(dv[0]), float(dv[1]), float(dv[2])).normalized()

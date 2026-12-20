@@ -1,0 +1,8 @@
+--- a/autoload/SaveManager.gd
++++ b/autoload/SaveManager.gd
+@@ -372,8 +372,8 @@
+ 		for nm: String in DirAccess.get_files_at(dir):  # or the erased game comes back from an older copy
+-			var ext: String = nm.trim_prefix(path.get_file())
+-			if ext != nm and (ext in [".tmp", BACKUP_EXT] or ext.begins_with(BROKEN_EXT) or (ext.begins_with(".v") and ext.substr(2).is_valid_int())):  # [O126] .broken, .broken.2, ...
++			var ext: String = nm.to_lower().trim_prefix(path.get_file())  # [O217] a folding disk's other spelling is the same file
++			if ext != nm.to_lower() and (ext in [".tmp", BACKUP_EXT] or ext.begins_with(BROKEN_EXT) or (ext.begins_with(".v") and ext.substr(2).is_valid_int())):  # [O126] .broken, .broken.2, ...

@@ -1,0 +1,36 @@
+--- a/planet/orbit/sphere_field.gd
++++ b/planet/orbit/sphere_field.gd
+@@ -405,9 +405,14 @@
+ signal landmark_cleared(cell: int)
+ 
+ 
++## Set while reduce_to takes many pieces: the leftover rule's physics test is asked once after
++## the loop, not once per piece (F093, O054: 30 calls and 35-47 ms per tile near Lumi).
++var _defer_leftover: bool = false
++
++
+ func remove_piece(pid: int) -> bool:
+ 	var flipped: bool = super(pid)
+ 	if flipped and not counts_hex(piece_hex[pid]):
+ 		cleaned_count -= 1  # [opus O038] HexField counts every flip; lakes and hub ground never count
+-	if not flipped and pid >= 0 and pid < piece_hex.size():
++	if not flipped and not _defer_leftover and pid >= 0 and pid < piece_hex.size():
+ 		flipped = _leftover_flip(piece_hex[pid])  # [v8hex]
+@@ -1006,12 +1011,17 @@
+ 	var out := PackedInt32Array()
+ 	if materialized[cell] == 0:
+ 		return out
++	_defer_leftover = true
+ 	for pid: int in pieces_in(cell):
+ 		if removed_fraction(cell) >= 1.0 - left - 0.001:
+ 			break
+ 		if piece_alive[pid] == 1:
+ 			remove_piece(pid)
+ 			out.append(pid)
++	_defer_leftover = false
++	if not out.is_empty() and hex_clean[cell] == 0 and _leftover_flip(cell):
++		sweep_cell(cell)
++		clear_junk_landmark(cell)
+ 	return out
+ 
+ 

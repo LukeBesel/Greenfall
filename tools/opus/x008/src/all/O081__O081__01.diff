@@ -1,0 +1,27 @@
+--- a/player/vehicle.gd
++++ b/player/vehicle.gd
+@@ -130,7 +130,7 @@ func _unhandled_input(event: InputEvent) -> void:
+ 		return  # a screen has the keys (the map leaves the game running): E there threw Lumi off the sled
+ 	if mounted:
+ 		dismount()
+-	elif owned_tier() > 0 and global_position.distance_to(lumi.global_position) < REACH:
++	elif owned_tier() > 0 and global_position.distance_to(lumi.global_position) < REACH and not _bale_first():
+ 		mount()
+ 	else:
+ 		return
+@@ -139,9 +139,15 @@ func _unhandled_input(event: InputEvent) -> void:
+ 		(lumi.input as PlayerInput).swallow()
+ 
+ 
++## [O081] A bale in Lumi's pickup range keeps E. Getting off to collect the bale just pressed
++## leaves him 1.6 m from the sled, inside REACH, and E rode the sled again instead.
++func _bale_first() -> bool:
++	return lumi.pickup_target() != null
++
++
+ ## Prompt for the HUD when Lumi is near the parked sled ("" otherwise).
+ func prompt() -> String:
+-	if lumi == null or mounted or owned_tier() <= 0 or global_position.distance_to(lumi.global_position) > REACH:
++	if lumi == null or mounted or owned_tier() <= 0 or global_position.distance_to(lumi.global_position) > REACH or _bale_first():
+ 		return ""  # [v1yard] not there until it is bought
+ 	return tr("Ride the hover-sled")

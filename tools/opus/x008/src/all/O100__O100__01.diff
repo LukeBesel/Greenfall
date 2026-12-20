@@ -1,0 +1,39 @@
+diff --git a/systems/field_relics.gd b/systems/field_relics.gd
+index f561c72..81f561d 100644
+--- a/systems/field_relics.gd
++++ b/systems/field_relics.gd
+@@ -96,15 +96,28 @@ func _recover(e: Dictionary) -> void:
+ 	n.queue_free()
+ 	if reward(e.info.id):
+ 		Treasures._sfx("find", 1.0, -6.0, "servo", 1.3, -12.0)
+-		var lines := [
+-			tr("Juno fitted the lenses! +40 m of signal. Find the fare box 285 m from home."),
+-			tr("+30 Parts! Look for the fog radio 475 m from home on the Garden Row road."),
+-			tr("Echo coil fitted! Scoop electronics and metal for a 20% better chance of finding Parts."),
+-			tr("Ferry blue paint found! Try it on Lumi at the Locker.")]
+-		EventBus.toast.emit(lines[e.i], "story")
++		EventBus.toast.emit(recovery_line(e.i), "story")
+ 	set_process(not trail.is_empty())
+ 
+ 
++## The reward line for relic `i`. Finds work in any order, so the pointer
++## names the next relic only while it is still out there, otherwise the
++## first one left (by its own hint), otherwise nothing.
++func recovery_line(i: int) -> String:
++	var lines := [
++		tr("Juno fitted the lenses! +40 m of signal. Find the fare box 285 m from home."),
++		tr("+30 Parts! Look for the fog radio 475 m from home on the Garden Row road."),
++		tr("Echo coil fitted! Scoop electronics and metal for a 20% better chance of finding Parts."),
++		tr("Ferry blue paint found! Try it on Lumi at the Locker.")]
++	if i >= 2 or not Codex.is_unlocked("relics:" + str(catalog()[i + 1].id)):
++		return lines[i]
++	var line := tr("Juno fitted the lenses! +40 m of signal.") if i == 0 else tr("+30 Parts!")
++	for d: Dictionary in catalog():
++		if not Codex.is_unlocked("relics:" + str(d.id)):
++			return line + " " + str(d.hint)
++	return line
++
++
+ func _process(delta: float) -> void:
+ 	poll -= delta
+ 	clock += delta

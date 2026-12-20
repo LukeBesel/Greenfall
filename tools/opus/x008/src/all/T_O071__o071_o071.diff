@@ -1,0 +1,31 @@
+diff --git a/data/story_reasons.json b/data/story_reasons.json
+index a04a3f5..8a435ba 100644
+--- a/data/story_reasons.json
++++ b/data/story_reasons.json
+@@ -34,6 +34,13 @@
+       "rocket_tier_": "A bigger rocket can fly to more bases."
+     },
+     "by_kind": {
++      "stat:ark_bridge_opened": "Cradle Mode: the ark's seed vault holds seeds for other worlds. Pause > Ark Bridge to see them and the Heirlooms your restoration has unlocked, or seed a new world. Garden Mode ({garden_mode}) is open too.",
++      "stat:worlds_seeded": "Cradle Mode: the ark's seed vault holds seeds for other worlds. Pause > Ark Bridge to see them and the Heirlooms your restoration has unlocked, or seed a new world. Garden Mode ({garden_mode}) is open too.",
++      "stat:heirloom_levels": "Cradle Mode: the ark's seed vault holds seeds for other worlds. Pause > Ark Bridge to see them and the Heirlooms your restoration has unlocked, or seed a new world. Garden Mode ({garden_mode}) is open too.",
++      "stat:decor_placed": "Cradle Mode: the ark's seed vault holds seeds for other worlds. Pause > Ark Bridge to see them and the Heirlooms your restoration has unlocked, or seed a new world. Garden Mode ({garden_mode}) is open too.",
++      "stat:decor_kinds": "Cradle Mode: the ark's seed vault holds seeds for other worlds. Pause > Ark Bridge to see them and the Heirlooms your restoration has unlocked, or seed a new world. Garden Mode ({garden_mode}) is open too.",
++      "stat:decor_charm_best": "Cradle Mode: the ark's seed vault holds seeds for other worlds. Pause > Ark Bridge to see them and the Heirlooms your restoration has unlocked, or seed a new world. Garden Mode ({garden_mode}) is open too.",
++      "stat:eggs_found": "Find every curiosity. Codex > Curiosities has the hints.",
+       "stat:junk_scooped": "Every piece you pick up is one less on Verdance.",
+       "stat:junk_dumps": "The bin turns trash into cubes.",
+       "stat:upgrades_bought": "Better tools mean more trash in every trip.",
+diff --git a/story/objectives.gd b/story/objectives.gd
+index 737c533..643c0aa 100644
+--- a/story/objectives.gd
++++ b/story/objectives.gd
+@@ -2408,7 +2408,7 @@ const HEX_STATS: Array[String] = ["hexes_cleaned", "junk_scooped", "cubes_made",
+ ## card's why line says how.
+ ## [beam] "Robots press N bales": the robots do it wherever they work; the beam stood on the scale.
+ const NO_PLACE_STATS: Array[String] = ["robot_bales", "cats_petted", "perfect_cubes", "air_filtered", "eggs_found", "decor_placed", "decor_kinds",
+-	"decor_charm_best", "heirloom_levels"]
++	"decor_charm_best", "heirloom_levels", "ark_bridge_opened", "worlds_seeded"]  # [o071] menu actions (Pause > Ark Bridge): a dirty hex can't advance them
+ 
+ 
+ ## Mixed blocks across the Wend contain fridges. Offer Lift II while Lumi

@@ -1,0 +1,48 @@
+diff --git a/ui/subtitles.gd b/ui/subtitles.gd
+index 6920372..937e2c2 100644
+--- a/ui/subtitles.gd
++++ b/ui/subtitles.gd
+@@ -194,6 +194,10 @@ var starts_total: int = 0      # gameplay messages that took a radio slot
+ var cradle_starts := 0         # the title and each new line in the timed conversation
+ var _starts: Array[float] = []  # the bar's clock at each start inside the window
+ var _last_hint: float = -1000.0
++## Longest the guide waits on toasts alone (guide_ready), and the bar clock when it last could start.
++const GUIDE_WAIT_S: float = 30.0
++var _guide_free_t: float = 0.0
++var _guide_free_run: float = 0.0
+ 
+ 
+ ## [guide] True until the first robot is built.
+@@ -651,7 +655,17 @@ func _fit_width() -> void:
+ ## Directions are ephemeral. Juno waits for a free slot and checks the
+ ## live objective again instead of queuing instructions behind radio scenes.
+ func guide_ready() -> bool:
+-	return Settings.subtitles_enabled and story_toast_ready()
++	if not Settings.subtitles_enabled:
++		return false
++	if story_toast_ready():
++		return true
++	# A steady run of toasts (finds, keepsakes, CDs) kept the bar from ever being idle with a free
++	# pace slot, so the next instruction waited for as long as they kept coming. After GUIDE_WAIT_S
++	# the guide may queue once no speech is up or waiting: speech goes ahead of toasts and still
++	# takes the next pace slot.
++	if _clock - _guide_free_t < GUIDE_WAIT_S or is_busy("*"):
++		return false
++	return not (Loader.active or not visible or _under_screen or film_holds_toasts or hushed() or _is_low())
+ 
+ 
+ ## Story notices and Juno share the same pacing. Turning off spoken
+@@ -1168,6 +1182,13 @@ func _process(delta: float) -> void:
+ 	if _hush_s > 0.0:
+ 		return
+ 	_clock += delta
++	# Only a free spell long enough for a guide to settle (GlimGuide.SETTLE_S) counts as a turn.
++	if _phase == 0 and _queue.is_empty() and pace_wait({"speaker": "toast:story"}, _starts, _last_hint, _clock) <= 0.0:
++		_guide_free_run += delta
++		if _guide_free_run >= 1.0:
++			_guide_free_t = _clock
++	else:
++		_guide_free_run = 0.0
+ 	if _phase == 5:  # [guide] holding the next message back for the pace
+ 		if _queue.is_empty() or not _waiting_for_slot(_queue[0]):
+ 			_next()

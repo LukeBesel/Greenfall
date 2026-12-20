@@ -1,0 +1,101 @@
+diff --git a/story/wren.gd b/story/wren.gd
+index 249f27c8..e7d15c0f 100644
+--- a/story/wren.gd
++++ b/story/wren.gd
+@@ -269,7 +269,7 @@ func say(trigger: String, chance: float = 1.0, important: bool = false, vars: Di
+ 	var pick: int = options[randi() % options.size()]
+ 	used.append(pick)
+ 	GameState.flags[used_key] = used
+-	var text: String = tr(str(pool[pick])).format({"name": GameState.flags.get("patch_name", "Lumi")}.merged(vars))
++	var text: String = fill(tr(str(pool[pick])), {"name": GameState.flags.get("patch_name", "Lumi")}.merged(vars))
+ 	if stage_override >= 0:
+ 		_pass[text] = true
+ 	_queue.append({"text": text, "stage": st if stage_override < 0 else stage_override})
+@@ -279,6 +279,21 @@ func say(trigger: String, chance: float = 1.0, important: bool = false, vars: Di
+ 		_queue.back()["after_story"] = true
+ 
+ 
++## {key} substitution in one pass: a robot's chosen name is inserted as typed, never scanned again.
++static func fill(template: String, vars: Dictionary) -> String:
++	var out := ""
++	var i := 0
++	while i < template.length():
++		var a := template.find("{", i)
++		var b := template.find("}", a + 1) if a >= 0 else -1
++		if b < 0:
++			break
++		var key := template.substr(a + 1, b - a - 1)
++		out += template.substr(i, a - i) + (str(vars[key]) if vars.has(key) else template.substr(a, b + 1 - a))
++		i = b + 1
++	return out + template.substr(i)
++
++
+ ## [clarity] One line at a time: her next line waits until the bar has shown the one before it
+ ## (toasts go ahead of speech on the bar, so her own timer alone let lines pile up and get dropped).
+ func _bar_busy() -> bool:
+diff --git a/systems/cradle_mode.gd b/systems/cradle_mode.gd
+index 85d97fac..b7ff2917 100644
+--- a/systems/cradle_mode.gd
++++ b/systems/cradle_mode.gd
+@@ -153,8 +153,8 @@ static func from_dict(d: Dictionary) -> Dictionary:
+ 		p[k] = float(d.get(k, 0.0))
+ 	p["unlocked"] = bool(d.get("unlocked", false))
+ 	p["saved_unix"] = float(d.get("saved_unix", 0.0))  # [worlds2]
+-	if d.has("name"):  # [worlds2] the save profile's name (systems/profile_slots.gd)
+-		p["name"] = str(d["name"])
++	if d.get("name") is String:  # [worlds2] the save profile's name (systems/profile_slots.gd)
++		p["name"] = d["name"]
+ 	if d.get("locker") is Dictionary:
+ 		p["locker"] = d["locker"].duplicate(true)
+ 	if d.get(Pace.HAND_PRESS) is bool:
+diff --git a/systems/profile_slots.gd b/systems/profile_slots.gd
+index 130fc715..3940795f 100644
+--- a/systems/profile_slots.gd
++++ b/systems/profile_slots.gd
+@@ -52,23 +52,27 @@ static func summary_from(prof: Dictionary, save: Dictionary, n: int) -> Dictiona
+ 
+ ## The profile's own name, or "Profile N".
+ static func display_name(prof: Dictionary, n: int) -> String:
+-	var nm: String = str(prof.get("name", "")).strip_edges()
++	# Names already on disk (older builds, hand edits, cloud copies) get the same cleaning as typed ones.
++	var raw: Variant = prof.get("name", "")
++	var nm: String = clean_name(raw) if raw is String else ""
+ 	return nm if nm != "" else TranslationServer.translate("Profile %d") % n
+ 
+ 
+-## A typed name made safe: trimmed, one line, at most NAME_MAX characters (pure).
+-static func clean_name(s: String) -> String:
++## A typed name made safe: trimmed, one line, at most `max_len` characters (pure).
++static func clean_name(s: String, max_len: int = NAME_MAX) -> String:
+ 	var t := RegEx.create_from_string(r"[\p{Cc}\p{Zl}\p{Zp}]").sub(s, " ", true).strip_edges()
+-	if t.length() <= NAME_MAX:
++	if t.length() <= max_len:
+ 		return t
+ 	# Never split an accented letter, flag pair or joined emoji at the limit.
+ 	var cluster := RegEx.create_from_string(r"\X")
+ 	var end := 0
+-	while end < NAME_MAX:
++	while end < max_len:
+ 		var found := cluster.search(t, end)
+-		if not found or found.get_end() > NAME_MAX:
++		if not found or found.get_end() > max_len:
+ 			break
+ 		end = found.get_end()
++	if end == 0:
++		end = max_len  # one oversized cluster (a letter with stacked marks): keep it visible
+ 	return t.left(end).strip_edges()
+ 
+ 
+diff --git a/systems/robot_builder.gd b/systems/robot_builder.gd
+index 5fcada0c..32363ad4 100644
+--- a/systems/robot_builder.gd
++++ b/systems/robot_builder.gd
+@@ -287,7 +287,7 @@ static func note_build(build: Dictionary) -> void:
+ 
+ ## Rename a robot (unique in the fleet). Its own Command order follows the new name.
+ static func rename(fleet: Fleet, r: Robot, new_name: String) -> String:
+-	var n: String = new_name.strip_edges().left(16)
++	var n: String = ProfileSlots.clean_name(new_name, 16)
+ 	if n == r.robot_name:
+ 		return ""
+ 	if n.length() < 2:

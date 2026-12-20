@@ -1,0 +1,16 @@
+--- a/systems/research.gd
++++ b/systems/research.gd
+@@ -380,8 +380,11 @@
+ 
+ 
+ static func _complete(id: String, counted: bool = true) -> void:
+-	if not has(id):
+-		done_list().append(id)
++	# [o099] An older save can name a finished project in its active slot or twice in its queue
++	# (a grant that did not cancel it). Finishing it again counted research_done again.
++	if has(id):
++		return
++	done_list().append(id)
+ 	_mods_size = -1
+ 	if counted:
+ 		GameState.inc_stat("research_done")

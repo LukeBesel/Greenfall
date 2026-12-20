@@ -1,0 +1,25 @@
+--- a/autoload/SaveManager.gd
++++ b/autoload/SaveManager.gd
+@@ -155,3 +155,15 @@ func delete_profile(n: int) -> void:
+ 			SteamService.on_deleted(dir.path_join(nm))
+ 	record_erased(dir, gone)
++	remove_tree(dir.path_join("album"))  # [o170] the profile's album pictures (PhotoAlbum.dir) go with it
++
++
++## [o170] Removes a folder and everything under it (no-op when absent).
++static func remove_tree(path: String) -> void:
++	if not DirAccess.dir_exists_absolute(path):
++		return
++	for d: String in DirAccess.get_directories_at(path):
++		remove_tree(path.path_join(d))
++	for f: String in DirAccess.get_files_at(path):
++		DirAccess.remove_absolute(path.path_join(f))
++	DirAccess.remove_absolute(path)
+ 
+@@ -426,3 +438,6 @@ func delete_save(s: int = -1) -> void:
+ 	if removed:
+ 		record_erased(dir, [path.get_file()])
++	# [o170] The erased world's album pictures: the next world in this slot draws the same seed and
++	# would otherwise find them at the same paths.
++	remove_tree(dir.path_join("album").path_join("slot_%d" % (slot if s < 0 else s)))
+ 

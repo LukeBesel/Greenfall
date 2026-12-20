@@ -1,0 +1,55 @@
+diff --git a/robots/sphere/sphere_crew.gd b/robots/sphere/sphere_crew.gd
+index 04ff7da..5de25be 100644
+--- a/robots/sphere/sphere_crew.gd
++++ b/robots/sphere/sphere_crew.gd
+@@ -2201,7 +2201,7 @@ func _think(u: Dictionary, dt: float) -> void:
+ 	# Keep its hopper and move on without reporting another completed hex.
+ 	var job: int = int(u["job"])
+ 	if job >= 0 and u["role"] in ["clean", "skim"] and not (cells.is_dirty(job) or water_dirty(job)):
+-		_left.erase(job)
++		_settle_pieces(u, job)  # O046: pay pieces it removed ahead of its account
+ 		_close_paint(u, job)
+ 		_drop_job(u)
+ 		u["rescan"] = 0.0
+@@ -2534,15 +2534,22 @@ const PIECE_GIVEUP_S: float = 6.0
+ ## Far simulation removes whole pieces for fractional work. On the first
+ ## visible step settle the difference once, excluding anything Lumi took
+ ## since the last write. Clear the ledger before any cargo listeners run.
++## O046: the balance is signed. Far work can also be paid ahead of the
++## pieces (a piece still lying is already in the hopper); the near sweep would
++## pay that piece again, so the robot gives the prepaid part back.
+ func _settle_pieces(u: Dictionary, c: int) -> void:
+ 	if not _left.has(c):
+ 		return
+-	var owed := maxf(0.0, junk_left(c) - _real_left(c)) * units_per(c)
++	var a: Array = _left[c]
++	var owed := (float(a[0]) - float(a[1])) * units_per(c)
+ 	_left.erase(c)
+-	if owed > 0.0:
+-		u["hopper"] = float(u["hopper"]) + owed
+-		u["log"]["junk"] = float(u["log"]["junk"]) + owed
+-		_show_hopper(u)
++	if owed == 0.0:
++		return
++	var hop: float = float(u["hopper"])
++	var d: float = owed if owed > 0.0 else -minf(-owed, hop)
++	u["hopper"] = hop + d
++	u["log"]["junk"] = maxf(0.0, float(u["log"]["junk"]) + d)
++	_show_hopper(u)
+ 
+ 
+ func _work_pieces(u: Dictionary, c: int, dt: float) -> void:
+diff --git a/tests/test_sphere_crew.gd b/tests/test_sphere_crew.gd
+index 71742a1..d339be9 100644
+--- a/tests/test_sphere_crew.gd
++++ b/tests/test_sphere_crew.gd
+@@ -692,6 +692,8 @@ func test_scoopie_settles_whole_piece_overhang_once_without_crediting_player_pic
+ 	assert_false(crew._left.has(c))
+ 	crew._settle_pieces(u, c)
+ 	assert_almost_eq(float(u.hopper), expected, 0.0001)
++	# O046: paid 40%, removed only 35%: the 5% still lying is already in the
++	# hopper, and the near sweep pays it again when it takes the piece.
+ 	crew._left[c] = [0.60, 0.65]
+ 	crew._settle_pieces(u, c)
+-	assert_almost_eq(float(u.hopper), expected, 0.0001)
++	assert_almost_eq(float(u.hopper), 0.0, 0.0001, "the prepaid 5% goes back")

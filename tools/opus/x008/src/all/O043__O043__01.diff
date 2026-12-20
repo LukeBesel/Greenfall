@@ -1,0 +1,17 @@
+diff --git a/robots/sphere/sphere_crew.gd b/robots/sphere/sphere_crew.gd
+index 04ff7da..bbb5edb 100644
+--- a/robots/sphere/sphere_crew.gd
++++ b/robots/sphere/sphere_crew.gd
+@@ -2232,6 +2232,12 @@ func _think(u: Dictionary, dt: float) -> void:
+ 				# right on it, and separation would keep this one circling).
+ 				if b != null and not b.path.is_empty():
+ 					var wd: float = b.dir.angle_to(b.goal) * surface.radius
++					# The clock belongs to one waypoint. The body also takes the next one itself
++					# (a corner, or the end of the bridge lane) without resetting it.
++					if u.get("wp_goal", Vector3.ZERO) != b.goal:
++						u["wp_goal"] = b.goal
++						u["wp_best"] = INF
++						u["wp_t"] = 0.0
+ 					# Orbit breaker: a waypoint that gets no closer for 3 s (steering round a wall
+ 					# or a parked robot) is passed; the next one leads on.
+ 					if wd < float(u.get("wp_best", INF)) - 0.3:

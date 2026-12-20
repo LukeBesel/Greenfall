@@ -1,0 +1,15 @@
+diff --git a/robots/sphere/sphere_command.gd b/robots/sphere/sphere_command.gd
+index 7edcd0d..5582db5 100644
+--- a/robots/sphere/sphere_command.gd
++++ b/robots/sphere/sphere_command.gd
+@@ -768,7 +768,9 @@ func send_to_selection(job: String) -> void:
+ 	var limit := crew.zone_count(job, hub)
+ 	var already := 0
+ 	for u: Dictionary in workers:
+-		if u.role == job and area.has(int(u.job)) and in_signal(int(u.job)):
++		# A called robot between two tiles of this zone (job -1 or its last tile beside it) still
++		# fills one of the zone's places: sending another would go over the count.
++		if u.role == job and ((area.has(int(u.job)) and in_signal(int(u.job))) or (limit > 0 and crew.is_called(u))):
+ 			already += 1
+ 	var available := workers.size() if limit == 0 else maxi(0, limit - already)
+ 	var sent := 0

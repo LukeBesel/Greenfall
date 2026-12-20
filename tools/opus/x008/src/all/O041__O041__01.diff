@@ -1,0 +1,95 @@
+diff --git a/robots/sphere/sphere_crew.gd b/robots/sphere/sphere_crew.gd
+index 04ff7da..9536e15 100644
+--- a/robots/sphere/sphere_crew.gd
++++ b/robots/sphere/sphere_crew.gd
+@@ -60,6 +60,12 @@ var zones: Dictionary = {}
+ var _pending_area: Dictionary = {}  # Only real work should trigger a completion cue.
+ ## A cleaner goes on within this many rings of the painted patch it worked.
+ const STAY_RINGS: int = 2
++## A cleaner sweeping unpainted ground beside a painted patch answers open
++## paint elsewhere after at most this long (plus the tile it is on).
++var sweep_bound_s: float = 90.0
++## Ground beside a patch that a bounded sweeper left for paint: hub -> {cell: true}.
++## Served before ordinary work once no paint is open, oldest area first.
++var _owed: Dictionary = {}
+ var _patches: Dictionary = {}  # painted clean cell -> {cells, area} of its edge-connected patch
+ var cashed: float = 0.0
+ var depots: Dictionary = {}  # hub cell -> depot cell
+@@ -1646,6 +1652,8 @@ func _completed_patch(seed: int, z: Dictionary, seen: Dictionary) -> int:
+ 			u["sweep_near"] = true
+ 			u["sweep_area"] = beside
+ 			u.erase("stay_at")
++			if not u.has("sweep_t"):
++				u["sweep_t"] = _t  # an earlier sweep beside the unfinished patch keeps its clock
+ 			if not groups.has(u.hub):
+ 				groups[u.hub] = []
+ 			(groups[u.hub] as Array).append(u)
+@@ -1709,6 +1717,7 @@ func _leave_patch(u: Dictionary) -> void:
+ 	u.erase("sweep_area")
+ 	u.erase("last_local")
+ 	u.erase("return_to_orders")
++	u.erase("sweep_t")
+ 	if u.has("sweep_near"):
+ 		u.erase("sweep_near")
+ 		_assign_dirty = true  # the painted zones may call it again
+@@ -1745,8 +1754,19 @@ func _claim_beside(u: Dictionary, here: int) -> int:
+ 		if u.has("return_to_orders") and _open_paint(zone):
+ 			_leave_patch(u)
+ 			return -1
++		if _t - float(u.get("sweep_t", _t)) >= sweep_bound_s and _open_paint(zone):
++			_owe(hub, area, zone)  # someone comes back for it once the paint is done
++			_leave_patch(u)
++			return -1
++		var debt := _owed_cells(hub)
++		if not debt.is_empty():
++			var back := _claim_in(here, hub, lim, "clean", who, debt, zone)
++			if back >= 0:
++				return back
+ 		var c2 := _claim_in(here, hub, lim, "clean", who, area, zone)
+ 		if c2 >= 0:
++			if not u.has("sweep_t"):
++				u["sweep_t"] = _t  # first unpainted pickup: the bound starts
+ 			if u.has("last_local"):
+ 				u.erase("last_local")
+ 				u["return_to_orders"] = true
+@@ -1755,6 +1775,27 @@ func _claim_beside(u: Dictionary, here: int) -> int:
+ 	return -1
+ 
+ 
++func _owe(hub: int, area: Dictionary, zone: Dictionary) -> void:
++	if not _owed.has(hub):
++		_owed[hub] = {}
++	for c: int in area:
++		if cells.is_dirty(c) and not zone.has(c):
++			_owed[hub][c] = true
++
++
++## The owed ground of `hub` that is still dirty (pruned as it goes).
++func _owed_cells(hub: int) -> Dictionary:
++	if not _owed.has(hub):
++		return {}
++	var d: Dictionary = _owed[hub]
++	for c: int in d.keys():
++		if not cells.is_dirty(c):
++			d.erase(c)
++	if d.is_empty():
++		_owed.erase(hub)
++	return d
++
++
+ ## [zones-clear] Drops finished cells from every painted zone and clears a zone once it is empty, so
+ ## Plant/Water robots (zone_strict) go back to work around their hub instead of sitting "zone done".
+ ## Returns how many cells were dropped. Runs about once a second from tick().
+@@ -2305,6 +2346,12 @@ func _find_job(u: Dictionary) -> bool:
+ 			# Its sweep just ended. Let the painted zones call it before it
+ 			# claims, or it starts toward unpainted ground for one beat.
+ 			_assign_zones()
++			if int(u["job"]) >= 0:
++				return true  # a single pinned tile called it: order() routed and claimed it
++	if c < 0 and role == "clean" and _owed.has(int(u["hub"])) and not (is_called(u) and _open_paint(zone_for("clean", int(u["hub"])))):
++		var debt := _owed_cells(int(u["hub"]))
++		if not debt.is_empty():
++			c = _claim_in(here, int(u["hub"]), region_m(), "clean", str(u["name"]), debt)
+ 	if c < 0:
+ 		c = claim_dirty(here, int(u["hub"]), rings, role, str(u["name"]), is_called(u))
+ 	if c < 0:

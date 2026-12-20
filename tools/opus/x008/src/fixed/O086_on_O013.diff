@@ -1,0 +1,26 @@
+--- a/automation/auto_baler.gd
++++ b/automation/auto_baler.gd
+@@ -327,12 +327,13 @@ func held_dicts() -> Array:
+ func held_dicts() -> Array:
+ 	# [O013] Marked so Continue puts it at this press's ramp end, where _eject would have left it.
+-	var c: JunkCube = null
++	# [O086] Both the bale in the press and a claimed one on the ramp are kept (the second was lost).
++	var out: Array = []
+ 	if _bale and is_instance_valid(_bale):
+-		c = _bale
+-	elif _ejecting and is_instance_valid(_ejecting) and _ejecting.claimed:
+-		c = _ejecting
+-	if c == null:
+-		return []
+-	var record := c.to_dict()
+-	record["baler_out"] = true
+-	return [record]
++		out.append(_bale)
++	if _ejecting and is_instance_valid(_ejecting) and _ejecting.claimed:
++		out.append(_ejecting)
++	var records: Array = []
++	for c: JunkCube in out:
++		var record := c.to_dict()
++		record["baler_out"] = true
++		records.append(record)
++	return records

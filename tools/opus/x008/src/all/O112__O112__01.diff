@@ -1,0 +1,25 @@
+--- a/art/asset_lib.gd
++++ b/art/asset_lib.gd
+@@ -182,16 +182,17 @@ static func model_part(id: String, node_name: String) -> Mesh:
+-	var ps: PackedScene = load(MODEL_DIR % [id, id])
+-	var root: Node = ps.instantiate()
++	var ps: PackedScene = load(MODEL_DIR % [id, id]) if has_model(id) else null
+ 	var mesh: Mesh = null
+-	var found: Array = []
+-	_collect(root, Transform3D.IDENTITY, found)
+-	for f: Dictionary in found:
+-		if String((f["mi"] as Node).name) == node_name:
+-			mesh = (f["mi"] as MeshInstance3D).mesh
+-			_apply_overrides(f["mi"], mesh)
+-	root.free()
++	if ps != null:  # [o112] an id that does not resolve (wrong case on Linux / in a .pck) falls back below
++		var root: Node = ps.instantiate()
++		var found: Array = []
++		_collect(root, Transform3D.IDENTITY, found)
++		for f: Dictionary in found:
++			if String((f["mi"] as Node).name) == node_name:
++				mesh = (f["mi"] as MeshInstance3D).mesh
++				_apply_overrides(f["mi"], mesh)
++		root.free()
+ 	if mesh == null:
+ 		mesh = model_mesh(id)

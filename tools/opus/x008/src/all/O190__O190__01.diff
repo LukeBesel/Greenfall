@@ -1,0 +1,60 @@
+diff --git a/autoload/SaveManager.gd b/autoload/SaveManager.gd
+index d4a4bc8..6011957 100644
+--- a/autoload/SaveManager.gd
++++ b/autoload/SaveManager.gd
+@@ -532,9 +532,40 @@ static func migrate(d: Dictionary) -> Dictionary:
+ 		d = drop_planting(d)  # [v13goals] owner 26 Nov (item 117): the player only cleans
+ 		v = 7
+ 	d["version"] = v
++	unique_finds(d)  # [O190] every load, after the renames above
+ 	return d
+ 
+ 
++## [O190] Owned-find lists hold each id once. A legacy save can repeat one (a v4 save with both the
++## Ledger memo and the pause memo it was renamed to, two worlds' lists joined): the counters, the
++## Museum plinths and the eggs_wild achievement read list sizes, so a repeat filled them early.
++## Order and every distinct id are kept. CD copies (songs.scratched) repeat on purpose and are left.
++const UNIQUE_FLAGS: Array[String] = ["trinkets", "treasures", "shards_found", "eggs_found", "eggs_wild", "museum_eggs",
++	"codex", "skins_unlocked", "pet_friends"]
++const UNIQUE_NESTED: Dictionary = {"songs": "found", "glim": "owned"}
++static func unique_finds(d: Dictionary) -> void:
++	var flags: Variant = d.get("flags")
++	if not (flags is Dictionary):
++		return
++	var lists: Array = []
++	for k: String in UNIQUE_FLAGS:
++		if (flags as Dictionary).get(k) is Array:
++			lists.append(flags[k])
++	for k: String in UNIQUE_NESTED:
++		var b: Variant = (flags as Dictionary).get(k)
++		if b is Dictionary and (b as Dictionary).get(UNIQUE_NESTED[k]) is Array:
++			lists.append(b[UNIQUE_NESTED[k]])
++	for list: Array in lists:
++		var seen: Dictionary = {}
++		var out: Array = []
++		for v: Variant in list:
++			if not seen.has(str(v)):
++				seen[str(v)] = true
++				out.append(v)
++		if out.size() != list.size():
++			list.assign(out)
++
++
+ ## [money] v1 -> v2: fold the old currencies (bolts, sheet metal, plastic, glass, Data, compost,
+ ## tokens, trinkets) into cubes / parts / seeds at data/currencies.json's rates; compost goes
+ ## into the compost press hopper and Settler Fragments become Parts, so nothing earned is lost.
+diff --git a/story/shards.gd b/story/shards.gd
+index 9726d53..4681fb5 100644
+--- a/story/shards.gd
++++ b/story/shards.gd
+@@ -152,6 +152,10 @@ func take(pos: Vector3) -> Dictionary:
+ 		if n.global_position.distance_to(pos) < 2.0:
+ 			var i: int = int(_placed[hid])
+ 			var list: Array = GameState.flags.get("shards_found", [])
++			if str(docs[i]["id"]) in list:  # [O190] a shard counts once
++				n.queue_free()
++				_visible.erase(hid)
++				return docs[i]
+ 			list.append(str(docs[i]["id"]))
+ 			GameState.flags["shards_found"] = list
+ 			GameState.inc_stat("shards_found")

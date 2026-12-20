@@ -1,0 +1,12 @@
+--- a/systems/achievements.gd
++++ b/systems/achievements.gd
+@@ -97,6 +97,9 @@
+ 				for k: int in range(1, Homeward.planets().size()):
+ 					if "%s_arrive" % Homeward.planet_def(k)["id"] in beats:
+ 						return 1.0
++			# [o099] Curiosities: the page counts flags.eggs_found; never read the stat lower than that.
++			if key == "eggs_found":
++				count = maxf(count, float(EasterEggs.found_count()))
+ 			return count
+ 		"junk_kg":
+ 			return Codex.junk_kg(key if key != "" else "*")

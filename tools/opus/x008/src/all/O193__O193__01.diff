@@ -1,0 +1,96 @@
+diff --git a/autoload/Audio.gd b/autoload/Audio.gd
+index b99edfe..84824f2 100644
+--- a/autoload/Audio.gd
++++ b/autoload/Audio.gd
+@@ -52,6 +52,8 @@ var _hold_id: String = ""  # [sound] radio preview (wins over the world while se
+ var _hold_resto: float = 0.0
+ var _duck_until_us: int = 0
+ var _duck: float = 0.0  # 0..1, smoothed
++var _duck_by: Dictionary = {}  # [O193] owner -> real usec its duck ends (end_duck drops it early)
++var _duck_anon_us: int = 0  # [O193] the latest end of a duck asked for without an owner
+ ## [eggs2] Hush: a source that plays its own music in the world (the jukebox) fades the whole
+ ## score out (mood layers, stingers, radio tracks: everything on the Music bus) while it plays.
+ const HUSH_FADE_S: float = 1.5
+@@ -210,10 +212,29 @@ func _set_bus_level(idx: int, linear: float, offset_db: float) -> void:
+ 
+ ## [sound] Dips music (and the ambience bed) for `seconds`, e.g. while a WREN line types out.
+ ## Overlapping calls extend the duck; it eases back in after.
+-func duck(seconds: float) -> void:
++## [O193] `owner` (e.g. the subtitle bar) may end its own duck early with end_duck(): a line that is
++## cleared or replaced no longer keeps the music down for the rest of its old reading time.
++func duck(seconds: float, owner: Object = null) -> void:
+ 	if is_nan(seconds) or seconds <= 0.0:
+ 		return
+-	_duck_until_us = maxi(_duck_until_us, Time.get_ticks_usec() + int(minf(seconds, 30.0) * 1000000.0))
++	var until: int = Time.get_ticks_usec() + int(minf(seconds, 30.0) * 1000000.0)
++	_duck_until_us = maxi(_duck_until_us, until)
++	if owner == null:
++		_duck_anon_us = maxi(_duck_anon_us, until)
++	else:
++		_duck_by[owner.get_instance_id()] = maxi(int(_duck_by.get(owner.get_instance_id(), 0)), until)
++
++
++## [O193] Ends `owner`'s duck now; other owners' ducks (and ownerless ones) keep their time. The
++## gain eases back over release_s as usual.
++func end_duck(owner: Object) -> void:
++	if owner == null or not _duck_by.has(owner.get_instance_id()):
++		return
++	_duck_by.erase(owner.get_instance_id())
++	var keep: int = _duck_anon_us
++	for k: int in _duck_by:
++		keep = maxi(keep, int(_duck_by[k]))
++	_duck_until_us = mini(_duck_until_us, maxi(keep, Time.get_ticks_usec()))
+ 
+ 
+ func get_duck() -> float:
+diff --git a/ui/subtitles.gd b/ui/subtitles.gd
+index 6920372..4019d52 100644
+--- a/ui/subtitles.gd
++++ b/ui/subtitles.gd
+@@ -516,6 +516,7 @@ func _enter_tree() -> void:
+ func _exit_tree() -> void:
+ 	if current == self:
+ 		current = null
++	Audio.end_duck(self)  # [O193] a bar freed mid-line (title return, film end) leaves no duck behind
+ 
+ 
+ func _ready() -> void:
+@@ -612,9 +613,9 @@ func _duck_line() -> void:
+ 	if _under_screen or _speech_hidden or _cur.is_empty() or str(_cur.get("speaker", "")).begins_with("toast:"):
+ 		return
+ 	match _phase:
+-		1: Audio.duck(_hold + 2.0 * FADE_S - _pt)
+-		2: Audio.duck(_hold + FADE_S - _pt)
+-		3: Audio.duck(FADE_S - _pt)
++		1: Audio.duck(_hold + 2.0 * FADE_S - _pt, self)
++		2: Audio.duck(_hold + FADE_S - _pt, self)
++		3: Audio.duck(FADE_S - _pt, self)
+ 
+ 
+ func _apply_settings() -> void:
+@@ -821,6 +822,7 @@ func show_now(text: String, speaker: String = "") -> void:
+ 	_queue = _queue.filter(func(q: Dictionary) -> bool: return int(q["prio"]) < 3)
+ 	if _phase == 2 and not _cur.is_empty():
+ 		_log_shown()
++	Audio.end_duck(self)  # [O193] the cut line's reading time no longer holds the music down
+ 	_cur = {}
+ 	_phase = 0
+ 	_beeps_left = 0
+@@ -834,6 +836,8 @@ func show_now(text: String, speaker: String = "") -> void:
+ ## [v7look] Hides the bar for `s` seconds; the line in it pauses and resumes after (0 releases now).
+ func hush(s: float) -> void:
+ 	_hush_s = s
++	if s > 0.0:
++		Audio.end_duck(self)  # [O193] the line is off screen: the music comes back until it resumes
+ 
+ 
+ ## [v7look] Whether the bar is hushed (tools/ui_audit_run.gd).
+@@ -1175,6 +1179,8 @@ func _process(delta: float) -> void:
+ 	if _phase == 0:
+ 		offset = Vector2.ZERO
+ 		return
++	if _phase in [1, 2, 3]:
++		_duck_line()  # [O193] the text clock stalls (hush, a frame, a pausing screen) while the duck's runs: re-cover the rest
+ 	_pt += delta
+ 	if _beeps_left > 0:  # [main] beep-talk
+ 		_beep_t -= delta

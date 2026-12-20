@@ -1,0 +1,15 @@
+--- a/player/patch.gd
++++ b/player/patch.gd
+@@ -1997,6 +1997,12 @@ func restore_cargo(d: Dictionary) -> void:
+ 		events.streak.bale_peak = clampi(int(peak), 0, events.streak.max_tier) if valid else 0
+ 	_show_chest(capacity())
+ 	EventBus.compartment_changed.emit(compartment.fill, capacity())
++	# The saved stack replaces the live one. Restoring twice never adds a copy.
++	for old: JunkCube in carried:
++		if is_instance_valid(old):
++			old.queue_free()
++	carried.clear()
++	_lifts.clear()
+ 	for cd: Dictionary in d.get("carried", []):
+ 		var cube: JunkCube = JunkCube.from_dict(cd)
+ 		world.add_cube(cube)

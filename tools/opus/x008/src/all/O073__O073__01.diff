@@ -1,0 +1,13 @@
+diff --git a/story/objectives.gd b/story/objectives.gd
+index 737c5339..ad6de0c0 100644
+--- a/story/objectives.gd
++++ b/story/objectives.gd
+@@ -3800,7 +3800,7 @@ func situation_hint(dt: float = 0.0) -> String:
+ 		situation_kind = ""
+ 	# [v9c] At a far station with no hex the card can outline (none finishable with this Lift): say so.
+ 	if target_hex < 0 and _none_near and str(step_target(current()).get("to", "")) == "hex" and Pace.lift_class() < Pace.SIZE_LARGE \
+-			and (field_bench() is Vector3 or away_rocket() is Vector3) and _hold <= 0.0:
++			and (field_bench() is Vector3 or away_rocket() is Vector3 or _bench_pos() is Vector3) and _hold <= 0.0:
+ 		situation_kind = "lock"
+ 		situation_to = "bench"
+ 		return tr("Too heavy. Buy Lift Strength at the workbench.")

@@ -1,0 +1,14 @@
+--- a/systems/cradle_mode.gd
++++ b/systems/cradle_mode.gd
+@@ -713,9 +713,8 @@
+ 	if FileAccess.file_exists(path) or FileAccess.file_exists(path + SaveManager.BACKUP_EXT) \
+ 			or not FileAccess.file_exists(path + ".tmp") or not SaveManager.read_world(path).is_empty():
+ 		return false
+-	DirAccess.remove_absolute(path + SaveManager.BROKEN_EXT)
+-	DirAccess.rename_absolute(path + ".tmp", path + SaveManager.BROKEN_EXT)
+-	push_warning("[save] %s: a first landing cut off mid-write, kept as %s; the landing starts again" % [path.get_file(), (path + SaveManager.BROKEN_EXT).get_file()])
++	var kept := SaveManager.set_aside(path + ".tmp", path)  # [O126] keeps an older .broken
++	push_warning("[save] %s: a first landing cut off mid-write, kept as %s; the landing starts again" % [path.get_file(), kept.get_file()])
+ 	return true
+ 
+ 

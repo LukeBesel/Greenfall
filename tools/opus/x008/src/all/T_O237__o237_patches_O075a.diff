@@ -1,0 +1,38 @@
+--- a/story/objectives.gd
++++ b/story/objectives.gd
+@@ -2398,7 +2398,9 @@
+ const BENCH_STATS: Array[String] = ["upgrades_bought", "robots_built", "research_done", "builder_full_custom", "builder_parts_fitted",
+ 	"decor_placed", "decor_kinds", "decor_charm_best", "greenhouses_built", "water_tanks", "heaters_placed", "drive_tier", "robots_retired", "radio_plays"]
+ ## [v9d] Goal stats done at a yard build: the beam stands on it (they pointed at the bench before).
+-const YARD_STATS: Dictionary = {"radio_plays": "radio", "robots_retired": "nursery", "builder_parts_fitted": "locker", "builder_full_custom": "locker"}
++## [O075] A robot retires from the Locker's builder (its Retire button), once the nursery stands
++## (Nursery.retire_block_reason): the nursery itself has no E, and the beam on it led nowhere.
++const YARD_STATS: Dictionary = {"radio_plays": "radio", "robots_retired": "locker", "builder_parts_fitted": "locker", "builder_full_custom": "locker"}
+ const DEPOT_STATS: Array[String] = ["cubes_cashed", "junk_dumps"]
+ const HEX_STATS: Array[String] = ["hexes_cleaned", "junk_scooped", "cubes_made", "perfect_cubes", "hexes_restored", "hexes_thawed",
+ 	"plants_planted", "plants_bloomed", "garden_stipend", "eggs_found", "cats_petted"]
+@@ -2631,7 +2633,7 @@
+ 				out["to"] = "bin" if p and not p.compartment.is_empty() else "hex"
+ 			elif key in GROW_STATS:  # [v9d]
+ 				out = _grow_target(HexLevels.MAX_LEVEL)
+-			elif key in YARD_STATS and _yard_point(str(YARD_STATS[key])) is Vector3:  # [v9d] the radio, nursery and locker stand in the yard, not at the bench
++			elif key in YARD_STATS and (key != "robots_retired" or YardBuilds.built("nursery")) and _yard_point(str(YARD_STATS[key])) is Vector3:  # [v9d] the radio, nursery and locker stand in the yard, not at the bench
+ 				out = {"to": "place", "pos": _yard_point(str(YARD_STATS[key])), "row": []}
+ 			elif key == "bales_recycled":  # [beam] at the Recycler's feed plate (it stood on the scale), else build one
+ 				var stn: Stations = Stations.of(world)
+@@ -2719,7 +2721,14 @@
+ 	if not (so is SliceOrbit) or not YardBuilds.built(anchor):
+ 		return null
+ 	var at: Vector3 = (so as SliceOrbit).yard_point(anchor)
+-	return at if at != Vector3.ZERO else null
++	if at == Vector3.ZERO:
++		return null
++	# [O075] The build's own E spot when one is in reach of its anchor: the anchor stands inside the
++	# build's collider, and the beam moved off it to open ground 2.4 m from the Locker's E spot (reach
++	# 2.2): standing at the beam, E offered nothing.
++	var ia: Interactables = world.get("interactables") as Interactables
++	var e: Dictionary = ia.nearest(at) if ia else {}
++	return (e["node"] as Node3D).global_position if not e.is_empty() else at
+ 
+ 
+ func _resolve(t: Dictionary) -> Dictionary:

@@ -1,0 +1,38 @@
+--- a/systems/remote_progress.gd
++++ b/systems/remote_progress.gd
+@@ -174,6 +174,17 @@
+ 	return snap
+ 
+ 
++## [O180] A save was written or deleted at `path` (SaveManager._saved / delete_save, main thread):
++## drop its cached snapshot. The mtime key above has whole-second resolution, so two writes in
++## one second (an autosave and the launch save) or a recreated slot looked unchanged.
++static func forget(path: String) -> void:
++	for slot: Variant in _snaps.keys():
++		var c: Variant = _snaps[slot]
++		if c is Dictionary and str((c as Dictionary).get("path", "")) == path:
++			_snaps.erase(slot)
++			_gains.erase(slot)
++
++
+ ## Pure: a snapshot from a save dictionary (SaveManager format) and its profile record.
+ static func snapshot_from_save(d: Dictionary, w: Dictionary = {}) -> Dictionary:
+ 	if d.is_empty():
+--- a/autoload/SaveManager.gd
++++ b/autoload/SaveManager.gd
+@@ -243,6 +243,7 @@
+ 
+ 
+ func _saved(path: String, parts: Dictionary) -> void:
++	RemoteProgress.forget(path)  # [O180] the forecast cache's mtime key has 1 s resolution
+ 	if not parts.is_empty() and path == slot_path():
+ 		# Publish only a completed checkpoint. A surviving world receipt
+ 		# can repair a missed profile write on the next load.
+@@ -369,6 +370,7 @@
+ func delete_save(s: int = -1) -> void:
+ 	finish_write()  # [v5load]
+ 	var path: String = slot_path(s)
++	RemoteProgress.forget(path)  # [O180] a slot reused by a new campaign is read again
+ 	var dir: String = path.get_base_dir()
+ 	if DirAccess.dir_exists_absolute(dir):
+ 		for nm: String in DirAccess.get_files_at(dir):  # or the erased game comes back from an older copy

@@ -1,0 +1,13 @@
+--- a/tools/beam_audit.gd
++++ b/tools/beam_audit.gd
+@@ -787,7 +787,9 @@
+ 			var wp: Variant = (sh as ShardSystem).waypoint(p.global_position).get("pos", null) if sh is ShardSystem else null
+ 			return {"at": wp, "what": "memory shard", "r": 3.0} if wp is Vector3 else {"trash": true}
+ 		"radio_plays", "robots_retired", "builder_parts_fitted", "builder_full_custom":
+-			var anchor: String = {"radio_plays": "radio", "robots_retired": "nursery"}.get(key, "locker")
++			var anchor: String = {"radio_plays": "radio"}.get(key, "locker")  # [O075] a robot retires from the Locker's builder
++			if key == "robots_retired" and not YardBuilds.built("nursery"):
++				return {"at": _bench(), "what": "workbench (build the nursery)", "r": 3.0}
+ 			if YardBuilds.built(anchor):
+ 				return {"at": so.yard_point(anchor), "what": anchor, "r": 3.0}
+ 			return {"at": _bench(), "what": "workbench (build the %s)" % anchor, "r": 3.0}

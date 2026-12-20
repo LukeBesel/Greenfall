@@ -1,0 +1,165 @@
+diff --git a/automation/recycler.gd b/automation/recycler.gd
+index 82cab8b..bb0c633 100644
+--- a/automation/recycler.gd
++++ b/automation/recycler.gd
+@@ -166,7 +166,7 @@ func _physics_process(delta: float) -> void:
+ 	var target_spin: float = 9.0 if _cur else 1.2
+ 	_drum_spin = lerpf(_drum_spin, target_spin, clampf(delta * 3.0, 0.0, 1.0))
+ 	for i: int in _drums.size():
+-		_drums[i].rotation.x += delta * _drum_spin * (1.0 if i == 0 else -1.0)
++		_drums[i].rotation.x = wrapf(_drums[i].rotation.x + delta * _drum_spin * (1.0 if i == 0 else -1.0), -PI, PI)  # [O060]
+ 	_glow = lerpf(_glow, 1.0 if _cur else 0.25, clampf(delta * (1.5 if _cur else 0.4), 0.0, 1.0))
+ 	var flicker: float = 0.85 + 0.15 * sin(_clock * 17.0) * sin(_clock * 5.3)
+ 	if _glow_mat:
+diff --git a/planet/future_layer.gd b/planet/future_layer.gd
+index e62cb9c..99ebc31 100644
+--- a/planet/future_layer.gd
++++ b/planet/future_layer.gd
+@@ -811,7 +811,8 @@ func _process(delta: float) -> void:
+ 	_clock += delta
+ 	_since_build += delta
+ 	(_mats["light"] as ShaderMaterial).set_shader_parameter("t_now", _clock)
+-	(_mats["holo"] as ShaderMaterial).set_shader_parameter("t_now", _clock)
++	# [O060] Shader floats are 32-bit: an unwrapped clock turned the flicker into noise after ~1 day.
++	(_mats["holo"] as ShaderMaterial).set_shader_parameter("t_now", fposmod(_clock, 3600.0))
+ 	_poll += delta
+ 	if _poll >= 1.0:
+ 		_poll = 0.0
+diff --git a/planet/orbit/orbit_sky.gdshader b/planet/orbit/orbit_sky.gdshader
+index d75c38d..2a368f0 100644
+--- a/planet/orbit/orbit_sky.gdshader
++++ b/planet/orbit/orbit_sky.gdshader
+@@ -31,7 +31,8 @@ uniform float harbour_sky = 0.0; // warm maritime light and stratified cloud ban
+ uniform float cloud_scale = 1.0;  // finer cloud banks above the port
+ uniform float clouds = 0.35;      // cloud cover 0..1
+ uniform bool still_night = false;
+-uniform float cloud_t = 0.0;      // seconds (wind drift)
++uniform float cloud_t = 0.0;      // seconds, wrapped every 10,752 s (twinkle, aurora, meteors)
++uniform vec3 cloud_wind = vec3(0.0);  // [O060] unwrapped wind offset (cloud_t * (3, 0.35, 1.4))
+ uniform float storm = 0.0;        // dust storm 0..1
+ uniform float rain = 0.0;         // a shower 0..1 (planet/rainfall.gd): the deck closes and greys
+ uniform float night_lift = 1.0;   // brighter early nights (SkyDirector.night_lift)
+diff --git a/planet/orbit/sky_clouds.gdshaderinc b/planet/orbit/sky_clouds.gdshaderinc
+index cd141b8..bc5109c 100644
+--- a/planet/orbit/sky_clouds.gdshaderinc
++++ b/planet/orbit/sky_clouds.gdshaderinc
+@@ -49,7 +49,7 @@ vec3 cloud_deck(vec3 col, vec3 d, float e, float c1, float cm, float vism, float
+ 	vec3 sh = sun1_dir - up_dir * s1e;
+ 	float toward = 0.5 + 0.5 * dot(normalize(d - up_dir * e + vec3(1e-4)), normalize(sh + vec3(1e-4)));
+ 	float storm_k = clamp(storm, 0.0, 1.0);
+-	vec3 wind = vec3(cloud_t * 3.0, cloud_t * 0.35, cloud_t * 1.4);
++	vec3 wind = cloud_wind;
+ 
+ 	// --- Cirrus: a faint veil of combed streaks far above the deck.
+ 	float cir_amt = mix(0.22, 0.85, clarity) * (1.0 - 0.45 * haze) * (1.0 - storm_k) * (1.0 - 0.75 * rain);
+diff --git a/planet/planets/tidewell/env.gd b/planet/planets/tidewell/env.gd
+index ad6b015..6c529e8 100644
+--- a/planet/planets/tidewell/env.gd
++++ b/planet/planets/tidewell/env.gd
+@@ -357,7 +357,7 @@ func _process(delta: float) -> void:
+ 		ocean_mat.set_shader_parameter("clarity_bonus", Economy.stat("lake_clarity") if Economy.has_method("stat") else 0.0)
+ 	for b: Node3D in _beams:
+ 		if b.is_visible_in_tree():
+-			b.rotation.y += delta * 0.6
++			b.rotation.y = wrapf(b.rotation.y + delta * 0.6, -PI, PI)  # [O060] float32 angle
+ 	if _beam_mat:
+ 		# A hair-thin sweep by day, a soft (still thin) beam at night.
+ 		var sd: Node = world.get("sky_director")
+diff --git a/planet/sites/coast_mileposts.gd b/planet/sites/coast_mileposts.gd
+index 033f0db..8229450 100644
+--- a/planet/sites/coast_mileposts.gd
++++ b/planet/sites/coast_mileposts.gd
+@@ -78,7 +78,7 @@ func _process(delta: float) -> void:
+ 	if pilot and pilot.sphere_motor:
+ 		wake = pilot.sphere_motor.boost_t * (1.0 - smoothstep(5.0, 19.0, sqrt(range_sq)))
+ 	_spin = move_toward(_spin, wake, delta * (1.8 if wake > _spin else 0.42))
+-	_rotor.rotation.z -= delta * (0.58 + 4.3 * _spin)
++	_rotor.rotation.z = wrapf(_rotor.rotation.z - delta * (0.58 + 4.3 * _spin), -PI, PI)  # [O060] float32 angle
+ 
+ 
+ func _blocks_view(at: Vector3, camera: Camera3D) -> bool:
+diff --git a/planet/sky_director.gd b/planet/sky_director.gd
+index 77f6f6b..ff4e545 100644
+--- a/planet/sky_director.gd
++++ b/planet/sky_director.gd
+@@ -296,6 +296,7 @@ var _shadow_blur: float = 1.0
+ var _sky_turns := 0.0
+ var _sky_world := "verdance"
+ var _cloud_t: float = 0.0
++const CLOUD_T_WRAP: float = 21.0 * 512.0  # [O060] 10,752 s
+ var _cloud_target: float = 0.35
+ var _weather_t: float = 120.0
+ var weather_grace: float = 0.0  # active seconds of clear sky after a landing
+@@ -587,7 +588,10 @@ func _apply_sphere_inner() -> void:
+ 	sky_shader.set_shader_parameter("clarity", clarity)
+ 	sky_shader.set_shader_parameter("morning", 1.0 if time_of_day < 0.5 else 0.0)  # [sky] dawn's cooler palette
+ 	sky_shader.set_shader_parameter("clouds", clouds)
+-	sky_shader.set_shader_parameter("cloud_t", _cloud_t)
++	# [O060] Shader floats are 32-bit. Twinkle, aurora and meteors (21 s period) take a wrapped
++	# clock (a multiple of 21 s, < 1 ms resolution); the cloud wind keeps an unwrapped offset.
++	sky_shader.set_shader_parameter("cloud_t", fposmod(_cloud_t, CLOUD_T_WRAP))
++	sky_shader.set_shader_parameter("cloud_wind", Vector3(3.0, 0.35, 1.4) * _cloud_t)
+ 	sky_shader.set_shader_parameter("storm", clampf(maxf(storm, film_dust), 0.0, 1.0))
+ 	sky_shader.set_shader_parameter("rain", clampf(rain + snow * 0.35, 0.0, 1.0))
+ 	# [opening-sky] Under the film's dust the suns are soft warm glows, not crisp discs (0 in play:
+diff --git a/planet/street_dressing.gd b/planet/street_dressing.gd
+index b2a5429..84a8788 100644
+--- a/planet/street_dressing.gd
++++ b/planet/street_dressing.gd
+@@ -415,7 +415,7 @@ func _process(delta: float) -> void:
+ 		else:
+ 			h.position = base + Vector3(0, sin(_t * 1.1 + i) * 0.12, 0)
+ 			if not h.has_meta("nospin"):
+-				h.rotation.y += delta * 0.3
++				h.rotation.y = wrapf(h.rotation.y + delta * 0.3, -PI, PI)  # [O060] float32: an unbounded angle froze after ~80 h
+ 
+ 
+ # --- Geometry helper -----------------------------------------------------------------
+diff --git a/plants/composter.gd b/plants/composter.gd
+index feba18a..bbf5914 100644
+--- a/plants/composter.gd
++++ b/plants/composter.gd
+@@ -133,7 +133,7 @@ func _process(delta: float) -> void:
+ 	var have: bool = hopper() >= compost_per_cycle()
+ 	if have:
+ 		_cycle_t += delta
+-		_drum.rotation.z += delta * 1.6
++		_drum.rotation.z = wrapf(_drum.rotation.z + delta * 1.6, -PI, PI)  # [O060]
+ 		_steam_t -= delta
+ 		if _steam_t <= 0.0:
+ 			_steam_t = 1.2
+diff --git a/robots/robot_kit.gd b/robots/robot_kit.gd
+index a6e1249..f30f61b 100644
+--- a/robots/robot_kit.gd
++++ b/robots/robot_kit.gd
+@@ -590,7 +590,7 @@ func _process(delta: float) -> void:
+ 		var amp: float = clampf(spd * 0.35, 0.0, 0.45)
+ 		leg.rotation.x = sin(_t * (4.0 + spd * 5.0) + ph) * amp + (sin(_t * 1.2 + i) * 0.04 if working else 0.0)
+ 	for r: Node3D in _rollers:
+-		r.rotation.x -= spd * delta / maxf(float(r.get_meta("r", 0.1)) * 0.7, 0.03)
++		r.rotation.x = wrapf(r.rotation.x - spd * delta / maxf(float(r.get_meta("r", 0.1)) * 0.7, 0.03), -PI, PI)  # [O060]
+ 	for b: Node3D in _bobble:
+ 		var kk: float = float(b.get_meta("k", 1.0))
+ 		b.rotation.x = sin(_t * 6.0 * kk) * (0.04 + clampf(spd, 0.0, 2.0) * 0.06)
+diff --git a/robots/robot_visual.gd b/robots/robot_visual.gd
+index 14476a6..749a9a4 100644
+--- a/robots/robot_visual.gd
++++ b/robots/robot_visual.gd
+@@ -1265,7 +1265,7 @@ func _animate_worker(speed: float, working: bool, delta: float) -> void:
+ 		_turn = lerpf(_turn, rate, clampf(delta * 7.0, 0.0, 1.0))
+ 	# The outside tyres cover more ground. On the spot the two sides counter-rotate.
+ 	for w: Node3D in _wheels:
+-		w.rotation.x -= (speed + rate * w.position.x) * delta / float(w.get_meta("r", 0.12))
++		w.rotation.x = wrapf(w.rotation.x - (speed + rate * w.position.x) * delta / float(w.get_meta("r", 0.12)), -PI, PI)  # [O060]
+ 	# The Haul Bug's load: the crew's Cargo node (two meshes a bale) sits on the bed and rides the body.
+ 	var cargo: Node3D = null
+ 	if not _clamps.is_empty():
+@@ -1799,7 +1799,7 @@ func animate(speed: float, working: bool, delta: float) -> void:
+ 			PlanetRobots.feel(self, working, delta)
+ 		return
+ 	for w: Node3D in _wheels:
+-		w.rotation.x -= speed * delta / float(w.get_meta("r", 0.12))
++		w.rotation.x = wrapf(w.rotation.x - speed * delta / float(w.get_meta("r", 0.12)), -PI, PI)  # [O060]
+ 	if hover and _body:
+ 		_body.position.y = sin(_t * 2.2) * 0.035
+ 		_body.rotation.z = sin(_t * 1.3) * 0.03

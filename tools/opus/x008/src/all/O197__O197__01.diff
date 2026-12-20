@@ -1,0 +1,57 @@
+diff --git a/story/first_seed.gd b/story/first_seed.gd
+index 6a6b96d..e6e9185 100644
+--- a/story/first_seed.gd
++++ b/story/first_seed.gd
+@@ -34,6 +34,12 @@ var _card: String = ""  # [v7play] the first-seed card text up now ("" none): hi
+ var _card_away: bool = false
+ 
+ 
++func _ready() -> void:
++	# The card names keys: follow the device in use and a rebind, like the checklist ([deck]).
++	Settings.input_device_changed.connect(_on_device)
++	Settings.changed.connect(_rekey_card)
++
++
+ func setup() -> void:
+ 	_build_greenhouse()
+ 	if GameState.flags.get("seeds_unlocked", false):
+@@ -162,7 +168,7 @@ func _process(delta: float) -> void:
+ 	if _hint_water and int(GameState.stats.get("plants_planted", 0)) > 0:  # [first]
+ 		_hint_water = false
+ 		# [v9b] One thing, in words: "3 then hold LMB" read as a riddle (no verb on the first key).
+-		_water_card = Tutorial.glyphs_bb(tr("Press  {tool_water}  for the watering can, then hold  {scoop}  to water the seed"))
++		_water_card = water_card_text()
+ 		if not _seed_watered():
+ 			_show_card(_water_card)
+ 	if not GameState.flags.get("first_seed_watered", false) and int(GameState.stats.get("plants_planted", 0)) > 0 and _seed_watered():
+@@ -566,6 +572,30 @@ func bed_point() -> Vector3:
+ 	return to_global(GREENHOUSE_POS + BED_SPOTS[0])
+ 
+ 
++## The card's watering line: the key for the can, what to hold.
++func water_card_text() -> String:
++	return Tutorial.glyphs_bb(tr("Press  {tool_water}  for the watering can, then hold  {scoop}  to water the seed"))
++
++
++func _on_device(_pad: bool) -> void:
++	_rekey_card()
++
++
++## The card up now again, with the keys of the device in use (its text was built once).
++func _rekey_card() -> void:
++	if _card == "":
++		return
++	var text := plant_card_text()
++	if _card == _water_card:
++		_water_card = water_card_text()
++		text = _water_card
++	if text == _card:
++		return
++	_card = text
++	if not _card_away:
++		EventBus.tutorial_changed.emit(text)
++
++
+ ## The card's planting line: the key for the seed tool, where, what to hold.
+ func plant_card_text() -> String:
+ 	return Tutorial.glyphs_bb(tr("Press  {tool_plant}  for the seed. Then hold  {scoop}  on a greenhouse bed"))

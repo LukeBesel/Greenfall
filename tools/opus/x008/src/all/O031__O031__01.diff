@@ -1,0 +1,28 @@
+diff --git a/planet/orbit/sphere_field.gd b/planet/orbit/sphere_field.gd
+@@ -68,6 +68,10 @@ var pile_block: Callable
+ var pile_clear: Array = []
+ var after_lay: Callable  # [v8hex] (cell) -> void: a land cell's pieces are all laid (the start area's collider tidy queues it)
++## [opus O031] (cell) -> void: a dirty land cell laid no piece at all (every draw fell in the
++## keep-out: wholly under hinterland or outskirts buildings). Nothing there can ever be scooped,
++## so SiteManager makes it building ground (F_HUB), as it does for town footprints.
++var empty_cell: Callable
+ var before_lay: Callable
+@@ -379,6 +383,9 @@ func _mz_run(budget_us: int) -> PackedInt32Array:
+ 	if _mz_recheck:  # [v6qa] (before the view draws them)
+ 		_mz_recheck = false
+ 		relocate_blocked(cell)
++	if out.is_empty() and count > 0 and empty_cell.is_valid():  # [opus O031]
++		empty_cell.call(cell)
++		return out
+ 	if after_lay.is_valid():  # [v8hex]
+ 		after_lay.call(cell)
+ 	return out
+diff --git a/planet/sites/site_manager.gd b/planet/sites/site_manager.gd
+@@ -83,6 +83,9 @@ func setup(p_globe: Node3D, p_planet: String, p_sites: Array[Dictionary], p_seed
+ 	cells = globe.get("cells")
+ 	sites = p_sites
+ 	_seed = p_seed
++	var fld: Variant = globe.get("field")
++	if fld is SphereField:  # [opus O031] a cell wholly under buildings is building ground, not a junk hex
++		(fld as SphereField).empty_cell = _clear_cell
+ 	prefabs.resize(sites.size())

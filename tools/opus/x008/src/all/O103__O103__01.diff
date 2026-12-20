@@ -1,0 +1,33 @@
+diff --git a/story/launch_jobs.gd b/story/launch_jobs.gd
+index c5105dcd..ed2395d3 100644
+--- a/story/launch_jobs.gd
++++ b/story/launch_jobs.gd
+@@ -36,6 +36,8 @@ static func board_job(board: Contracts, bench: bool, payout: String = "") -> Dic
+ 			continue
+ 		if payout == "parts":
+ 			continue  # Prefer a new block over starting a request for Parts.
++		if not Contracts.junk_left(board.world):
++			continue  # [O103] No junk left here: point to sales, not a request that cannot move.
+ 		var total := int(slot.get("n", 0))
+ 		if total <= 0:
+ 			continue
+diff --git a/systems/contracts.gd b/systems/contracts.gd
+index 7d8b3a89..9b11a9ff 100644
+--- a/systems/contracts.gd
++++ b/systems/contracts.gd
+@@ -179,6 +179,15 @@ static func needs_bales(tpl: String) -> bool:
+ 	return false
+ 
+ 
++## [O103] Every board request is fed by junk (scooping, pressing, cleaning, Parts in trash).
++## With no dirty cell left on this world, an unfinished one cannot move here.
++static func junk_left(world: Node) -> bool:
++	var f: Variant = world.get("field") if world else null
++	if not (f is HexField):
++		return true
++	return (f as HexField).cleaned_count < (f as HexField).junk_hex_count
++
++
+ static func accept_slot(slot: Dictionary, value: float) -> void:
+ 	slot["state"] = "active"
+ 	slot["left"] = float(slot.get("time_s", 600))

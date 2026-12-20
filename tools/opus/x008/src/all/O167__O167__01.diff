@@ -1,0 +1,108 @@
+diff --git a/planet/orbit/sphere_field.gd b/planet/orbit/sphere_field.gd
+index 561a16b..e4e984c 100644
+--- a/planet/orbit/sphere_field.gd
++++ b/planet/orbit/sphere_field.gd
+@@ -57,7 +57,8 @@ var _cell_parts: Dictionary = {}  # cell -> PackedInt32Array of part ids
+ var _part_key := PackedInt32Array()  # part id -> cell * 4 + k (save key)
+ var _found_keys: Dictionary = {}  # saved found parts (cell * 4 + k -> true), applied on materialize
+ var _cell_landmark: Dictionary = {}  # cell -> index into landmarks
+-var _saved_unlocked: Dictionary = {}  # cells of a locked biome a save says are open
++var _saved_unlocked: Dictionary = {}
++var _saved_taken: Dictionary = {}  # [o167] cell -> base64 bitmask of slots already gone (to_dict "taken")  # cells of a locked biome a save says are open
+ ## [v1yard] func(dir: Vector3) -> bool: ground where no piece may lie (the start yard's pad, the
+ ## pod, building footprints; YardKeepOut). Pieces that land there are re-rolled, then dropped.
+ var keep_out: Callable
+@@ -270,7 +271,9 @@ func _mz_begin(cell: int) -> bool:
+ 	var rng := RandomNumberGenerator.new()
+ 	rng.seed = hash([seed_value, cell, 911])
+ 	var left: float = cells.junk[cell]
+-	var count: int = int(round(DRAW_PIECES * density * left))  # [v1world]; [planet-looks] density 1 on Verdance
++	# [o167] Always the whole draw: a part-cleared cell lays every slot and its first slots go (the
++	# order reduce_to takes them in), so the pieces left are the same ones after a revisit.
++	var count: int = int(round(DRAW_PIECES * density))  # [v1world]; [planet-looks] density 1 on Verdance
+ 	var ctr: Vector3 = grid.centers[cell]
+ 	var f: Basis = SphereGrid.frame(ctr)
+ 	var piles: Array = [] if cells.has_flag(cell, SphereCells.F_SITE) or (pile_block.is_valid() and bool(pile_block.call(cell))) else _clear_of(cell, _roll_piles(cell))  # [orbD] mounds wedged against kerbs and kit walls stalled Lumi; site cells keep loose junk only
+@@ -369,7 +372,30 @@ func _mz_run(budget_us: int) -> PackedInt32Array:
+ 		vol_sum += vol
+ 	hex_pieces[cell] = out
+ 	# The cell's ledger in volume: total so that left / total stays the cell's junk fraction.
+-	_scale_cell(out, vol_sum, FLAT_HEX_VOL * left)
++	_scale_cell(out, vol_sum, FLAT_HEX_VOL)
++	var gone: float = FLAT_HEX_VOL * (1.0 - left)  # [o167] the part already cleared
++	if _saved_taken.has(cell):  # the very slots that went (saved); then, if more went since, first slots
++		var bits: PackedByteArray = Marshalls.base64_to_raw(str(_saved_taken[cell]))
++		for k2: int in out.size():
++			if (k2 >> 3) < bits.size() and (bits[k2 >> 3] >> (k2 & 7)) & 1 == 1 and gone > piece_vol[out[k2]] * 0.5:
++				piece_alive[out[k2]] = 0
++				gone -= piece_vol[out[k2]]
++	for pid: int in out:
++		if gone <= piece_vol[pid] * 0.5:
++			break
++		if piece_alive[pid] == 0:
++			continue
++		piece_alive[pid] = 0
++		gone -= piece_vol[pid]
++	if left < 1.0:  # callers get the pieces that lie there (hex_pieces keeps every slot)
++		var lying := PackedInt32Array()
++		var lying_sum: float = 0.0
++		for pid: int in out:
++			if piece_alive[pid] == 1:
++				lying.append(pid)
++				lying_sum += piece_vol[pid]
++		_scale_cell(lying, lying_sum, FLAT_HEX_VOL * left)  # the ledger stays exact, as before
++		out = lying
+ 	hex_left[cell] = FLAT_HEX_VOL * left
+ 	hex_total[cell] = FLAT_HEX_VOL
+ 	materialized[cell] = 1
+@@ -945,7 +971,37 @@ func to_dict() -> Dictionary:
+ 		if part_found[i] == 1 and not _found_keys.has(_part_key[i]):
+ 			found.append(_part_key[i])
+ 	found.sort()
+-	return {"seed": seed_value, "parts_found": _b64(found), "unlocked": _b64(PackedInt32Array(_unlocked_keys()))}
++	var out: Dictionary = {"seed": seed_value, "parts_found": _b64(found), "unlocked": _b64(PackedInt32Array(_unlocked_keys()))}
++	var taken: Dictionary = _taken_slots()
++	if not taken.is_empty():
++		out["taken"] = taken
++	return out
++
++
++## [o167] Part-cleared made cells: which slots are gone ("cell" -> base64 bitmask, one bit per slot).
++## Without it a revisit lays the cell's first slots as gone and the pieces Lumi took from one side
++## come back there. Cells laid whole-cell gone or never touched are not written.
++func _taken_slots() -> Dictionary:
++	var out: Dictionary = {}
++	for c: int in hex_pieces.size():
++		if materialized[c] == 0 or hex_clean[c] == 1 or hex_water[c] == 1:
++			continue
++		var ps: PackedInt32Array = hex_pieces[c]
++		if ps.is_empty():
++			continue
++		var bits := PackedByteArray()
++		bits.resize((ps.size() + 7) / 8)
++		var any: bool = false
++		for k: int in ps.size():
++			if piece_alive[ps[k]] == 0:
++				bits[k >> 3] |= 1 << (k & 7)
++				any = true
++		if any:
++			out[str(c)] = Marshalls.raw_to_base64(bits)
++	for c: Variant in _saved_taken:  # saved but not made this session: keep as loaded
++		if not out.has(str(c)) and materialized[int(c)] == 0 and cell_dirty(int(c)):
++			out[str(c)] = _saved_taken[c]
++	return out
+ 
+ 
+ static func _b64(a: PackedInt32Array) -> String:
+@@ -962,6 +1018,11 @@ func apply_dict(d: Dictionary) -> bool:
+ 	for i: int in part_found.size():
+ 		if _found_keys.has(_part_key[i]):
+ 			part_found[i] = 1
++	_saved_taken.clear()
++	var tk: Variant = d.get("taken", {})
++	if tk is Dictionary:
++		for c: Variant in tk:
++			_saved_taken[int(c)] = str(tk[c])
+ 	_saved_unlocked.clear()
+ 	for c: int in Marshalls.base64_to_raw(str(d.get("unlocked", ""))).to_int32_array():
+ 		_saved_unlocked[c] = true

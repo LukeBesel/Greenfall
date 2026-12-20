@@ -1,0 +1,44 @@
+diff --git a/planet/sphere/sphere_motor.gd b/planet/sphere/sphere_motor.gd
+--- a/planet/sphere/sphere_motor.gd
++++ b/planet/sphere/sphere_motor.gd
+@@ -105,6 +105,10 @@ var _hop_from: float = 0.0   # analytic altitude at take-off
+ var _perch: float = 0.0      # [v11jump] extra ride height while he rests on a body the ground ray does not see (a bale)
+ var _wall_q: PhysicsShapeQueryParameters3D
+ var _retry_floor := false
++## [O059] Longest single integration step (s); 0 = none. A longer delta (Engine.time_scale above 1:
++## the --time-scale=4 / 8 autoplay, soaks and walk tools) is split into equal substeps, so the hop,
++## the hover spring and the slide integrate as at the rate they were tuned at. One call at 1x.
++var max_dt: float = 0.0
+ 
+ 
+ func _init(p_surface: SphereSurface = null) -> void:
+@@ -207,6 +211,18 @@ func sample_ground(body: CharacterBody3D, u: Vector3) -> Array:
+ 
+ 
+ func step(body: CharacterBody3D, wish: Vector3, delta: float, boost: bool = false, jump: bool = false) -> void:
++	if max_dt <= 0.0 or delta <= max_dt * 1.001:
++		_step(body, wish, delta, boost, jump)
++		return
++	var n: int = ceili(delta / max_dt - 0.001)
++	var all_hits: Array[KinematicCollision3D] = []
++	for i: int in n:
++		_step(body, wish, delta / float(n), boost, jump and i == 0)
++		all_hits.append_array(hits)
++	hits = all_hits
++
++
++func _step(body: CharacterBody3D, wish: Vector3, delta: float, boost: bool, jump: bool) -> void:
+ 	if _retry_floor:
+ 		_retry_floor = false
+ 		_stand_on_floor(body, up(body))
+diff --git a/player/patch.gd b/player/patch.gd
+--- a/player/patch.gd
++++ b/player/patch.gd
+@@ -136,6 +136,7 @@ func enable_sphere(surface: SphereSurface, cam_node: Node3D) -> void:
+ 	# [v6feel] A round body that slides on the level: a box caught on every corner, post and heap
+ 	# (its flat front met them square on), and turning beside a wall shoved him off it.
+ 	sphere_motor.flat_slide = true
++	sphere_motor.max_dt = 1.0 / 120.0  # [O059] the rate the hop and the hover spring are tuned at
+ 	sphere_motor.ray_mask = PhysLayers.WORLD | PhysLayers.PROP
+ 	sphere_motor.step_mask = PhysLayers.WORLD | PhysLayers.PROP
+ 	sphere_motor.ray_top = 0.9

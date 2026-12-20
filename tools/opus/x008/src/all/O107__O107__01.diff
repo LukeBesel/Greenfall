@@ -1,0 +1,23 @@
+--- a/systems/events.gd
++++ b/systems/events.gd
+@@ -392,7 +392,8 @@ func _finish(handled: bool, text: String = "") -> void:
+ 
+ # --- The running event in the save [v15qa] ------------------------------------------------------
+ 
+-const SAVED_KEYS: Array[String] = ["hex", "took", "part", "n0", "landed", "robot_name", "animal_id"]
++## No "part": a buried part's index is its materialisation order on the globe, and the signal is retired.
++const SAVED_KEYS: Array[String] = ["hex", "took", "n0", "landed", "robot_name", "animal_id"]
+ 
+ 
+ ## What a save keeps of the running event: plain numbers and strings (the save is JSON).
+@@ -451,7 +452,9 @@ func resume_saved() -> bool:
+ 	var d: Dictionary = def(id)
+ 	var left: float = float(saved.get("left", 0.0))
+ 	var ok: bool = false
+-	if not d.is_empty() and left >= 2.0:
++	# A legacy save can hold an event that has since been switched off (data/events.json
++	# enabled:false: supply_drop, rare_part_signal). It is dropped like one that cannot come back.
++	if not d.is_empty() and bool(d.get("enabled", true)) and left >= 2.0:
+ 		active = {"id": id, "name": tr(str(d.get("name", id))), "color": Color.html(str(d.get("color", "#ffffff"))),
+ 			"left": left, "dur": float(d.get("duration_s", 120)), "hint": Tutorial.glyphs(tr(str(d.get("hud", "")))),
+ 			"progress": "", "pos": null}

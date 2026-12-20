@@ -1,0 +1,14 @@
+diff --git a/autoload/SaveManager.gd b/autoload/SaveManager.gd
+index d4a4bc88..df462f11 100644
+--- a/autoload/SaveManager.gd
++++ b/autoload/SaveManager.gd
+@@ -409,6 +409,9 @@ static func write_dict(path: String, d: Dictionary) -> bool:
+ 	if FileAccess.file_exists(path):
+ 		DirAccess.remove_absolute(path + BACKUP_EXT)
+ 		if DirAccess.rename_absolute(path, path + BACKUP_EXT) != OK:
++			# [O218] The rename was refused: keep the previous checkpoint as the backup by copying it
++			# (a file held open for reading still copies) before it is replaced below.
++			DirAccess.copy_absolute(path, path + BACKUP_EXT)
+ 			DirAccess.remove_absolute(path)
+ 	return DirAccess.rename_absolute(tmp, path) == OK
+ 

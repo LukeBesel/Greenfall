@@ -1,0 +1,88 @@
+diff --git a/autoload/Economy.gd b/autoload/Economy.gd
+--- a/autoload/Economy.gd
++++ b/autoload/Economy.gd
+@@ -342,7 +342,9 @@ func overfill_limit(capacity: float, perfect_max: float) -> float:
+ 
+ ## contents: type_id -> volume. Returns {value: BigNum, pure: bool, perfect: bool, lumpy: bool,
+ ## dominant: type_id, colors: Array[Color], volume: float}.
+-func evaluate_cube(contents: Dictionary, capacity: float, value_mult: float = -1.0) -> Dictionary:
++## graded = false: machines and crews press to size with no Perfect timing,
++## so neither the flag nor perfect_mult applies.
++func evaluate_cube(contents: Dictionary, capacity: float, value_mult: float = -1.0, graded: bool = true) -> Dictionary:
+ 	var vol: float = 0.0
+ 	var base_value: float = 0.0
+ 	var dominant: String = ""
+@@ -355,14 +357,16 @@ func evaluate_cube(contents: Dictionary, capacity: float, value_mult: float = -1
+ 		types_present += 1
+ 		vol += v
+ 		base_value += v * float(junk_types.get(t, {}).get("value", 1.0))
+-		if v > dom_vol:
+-			dom_vol = v
++		# Equal shares: the pricier material leads, then the id, never scoop order.
++		var tie := absf(v - dom_vol) <= 0.0001
++		if (v > dom_vol and not tie) or (tie and _leads(t, dominant)):
++			dom_vol = maxf(v, dom_vol)
+ 			dominant = t
+ 	var fill: float = vol / maxf(capacity, 0.001)
+ 	var band: Array = cube_rules.get("perfect_band", [0.9, 1.0])
+ 	var pure: bool = types_present == 1
+ 	var lumpy: bool = fill > float(band[1]) + 0.0001
+-	var perfect: bool = not lumpy and fill >= float(band[0])
++	var perfect: bool = graded and not lumpy and fill >= float(band[0])
+ 	var base_mult: float = value_mult if value_mult >= 0.0 else stat("cube_value_mult")
+ 	var mult := base_mult
+ 	if pure:
+@@ -387,6 +391,12 @@ func evaluate_cube(contents: Dictionary, capacity: float, value_mult: float = -1
+ 	}
+ 
+ 
++func _leads(a: String, b: String) -> bool:
++	var pa := float(junk_types.get(a, {}).get("value", 1.0))
++	var pb := float(junk_types.get(b, {}).get("value", 1.0))
++	return pa > pb or (pa == pb and a < b)
++
++
+ func rarity(idx: int) -> Dictionary:
+ 	var r: Array = parts.get("rarities", [])
+ 	return r[clampi(idx, 0, r.size() - 1)] if not r.is_empty() else {}
+diff --git a/automation/auto_baler.gd b/automation/auto_baler.gd
+--- a/automation/auto_baler.gd
++++ b/automation/auto_baler.gd
+@@ -187,8 +187,7 @@ func _start_press() -> void:
+ 			store.erase(t2)
+ 	_press_contents = contents
+ 	_press_take = take
+-	_bale_info = Economy.evaluate_cube(contents, cap, float(cfg().get("value_mult", 0.85)))
+-	_bale_info["perfect"] = false
++	_bale_info = Economy.evaluate_cube(contents, cap, float(cfg().get("value_mult", 0.85)), false)
+ 	Audio.play_machine("servo", self, 0.7, -8.0)
+ 
+ 
+diff --git a/player/patch.gd b/player/patch.gd
+--- a/player/patch.gd
++++ b/player/patch.gd
+@@ -962,7 +962,10 @@ func _handle_scoop(delta: float) -> void:
+ 			return
+ 		holding = true
+ 	if not holding or not has_room:
+-		_scoop_timer = 0.0
++		# A modal reads as no Scoop. Freeze the Perfect window instead of
++		# spending it: only a real release or a full chest ends the wait.
++		if input.get("enabled") != false or not has_room:
++			_scoop_timer = 0.0
+ 		_break_trail()
+ 		if not has_room:
+ 			_scoop_busy = 0.0
+diff --git a/robots/robot.gd b/robots/robot.gd
+--- a/robots/robot.gd
++++ b/robots/robot.gd
+@@ -561,8 +561,7 @@ func _make_bale() -> void:
+ 		return
+ 	var cap: float = stat("capacity")
+ 	var contents: Dictionary = hopper.take_all()
+-	var info: Dictionary = Economy.evaluate_cube(contents, cap, stat("efficiency"))
+-	info["perfect"] = false
++	var info: Dictionary = Economy.evaluate_cube(contents, cap, stat("efficiency"), false)
+ 	var cube: JunkCube = JunkCube.create(info["value"], info)
+ 	world.add_cube(cube)
+ 	cube.global_position = global_position + global_transform.basis.z * 0.7 + Vector3(0, 0.5, 0)

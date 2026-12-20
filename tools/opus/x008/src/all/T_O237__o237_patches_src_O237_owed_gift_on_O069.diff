@@ -1,0 +1,33 @@
+diff --git a/story/objectives.gd b/story/objectives.gd
+index c7111f7..7ef55e0 100644
+--- a/story/objectives.gd
++++ b/story/objectives.gd
+@@ -529,7 +529,10 @@ static func home_route(at_yard: bool, local_done: bool = false) -> Dictionary:
+ 				if not StoryArc.full():
+ 					# Away crews can open a gate while Lumi is elsewhere. Once this world
+ 					# is finished, send her to collect that gift.
+-					var owed := StoryArc.owed_gift(here) if here > 0 and Homeward.restored(here) else -1
++					# [O237] Also once nothing is left to clean here (at the tool cap): a gift
++					# whose gate a later threshold raised still needs a visit to that world.
++					var spent := Homeward.restored(here) or Homeward.stored_pct(here) >= Homeward.cap_for(here) - Homeward.SHARE_EPS
++					var owed := StoryArc.owed_gift(here) if here > 0 and spent else -1
+ 					if owed < 0:
+ 						return {}
+ 					return {"id": "home_restore", "type": "ending", "_ending": true, "_home_route": true,
+diff --git a/systems/story_arc.gd b/systems/story_arc.gd
+index 8809fc2..82b9857 100644
+--- a/systems/story_arc.gd
++++ b/systems/story_arc.gd
+@@ -164,6 +164,12 @@ static func owed_gift(here: int) -> int:
+ 	for k: int in Homeward.planets().size():
+ 		if k != here and Homeward.world_of(k) >= 0 and not given(k) and leave_open(k):
+ 			return k
++	# [O237] A legacy save can owe a gift whose gate a later, higher threshold has not reached
++	# yet (no exit beat, so no kept chart). That world still has work: send Lumi there.
++	for k: int in Homeward.planets().size():
++		if k != here and Homeward.world_of(k) >= 0 and not given(k) and Homeward.leave_pct(k) > 0.0 \
++				and Homeward.cap_for(k) > Homeward.stored_pct(k) + Homeward.SHARE_EPS:
++			return k
+ 	return -1
+ 
+ 

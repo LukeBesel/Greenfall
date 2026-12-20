@@ -1,0 +1,16 @@
+diff --git a/automation/recycler.gd b/automation/recycler.gd
+index 82cab8b..a52839a 100644
+--- a/automation/recycler.gd
++++ b/automation/recycler.gd
+@@ -99,7 +99,10 @@ func recycle(cube: JunkCube) -> Dictionary:
+ 	var y: float = Stations.yield_mult()
+ 	var fill: float = clampf(float(cube.info.get("fill", 1.0)), 0.25, 1.2)
+ 	var vol: float = float(cube.info.get("volume", fill * 12.0))
+-	var parts: float = maxf(1.0, round(float(d.get("parts_per_bale", 10.0)) * (0.5 + fill) * y))
++	# The flat share scales with the junk inside (a full 12-unit bale is unchanged), so pressing
++	# the same junk into many small bales cannot multiply the Parts.
++	var share: float = clampf(vol / float(d.get("full_bale_volume", 12.0)), 0.0, 1.0)
++	var parts: float = maxf(1.0, round(float(d.get("parts_per_bale", 10.0)) * (0.5 + fill) * share * y))
+ 	var cubes: BigNum = cube.value.mul_f(float(d.get("cube_mult", 0.25)))
+ 	if _hub_data.is_empty():
+ 		_hub_data = Economy.read_json("res://data/hub.json")

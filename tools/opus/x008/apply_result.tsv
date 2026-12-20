@@ -1,0 +1,144 @@
+O222	1 blocker	git	planet/sites/orbit_sites.gd 
+O011	2 save	git	systems/cradle_mode.gd 
+O126a	2 save	git	autoload/SaveManager.gd 
+O126b	2 save	git	systems/cradle_mode.gd 
+O012p1	2 save	git	systems/cradle_mode.gd systems/profile_slots.gd 
+O125	2 save	git	systems/profile_slots.gd 
+O218A	2 save	git	systems/cradle_mode.gd 
+O218B	2 save	git	autoload/SaveManager.gd 
+O219	2 save	git	autoload/SaveManager.gd 
+O015	2 save	git	autoload/GameState.gd 
+O024	2 save	git	systems/decor.gd 
+O124	2 save	git	systems/cradle_mode.gd 
+O135	2 save	git	autoload/SaveManager.gd systems/cradle_mode.gd systems/homeward.gd 
+O029	2 save	git	systems/cradle_mode.gd 
+O236	2 save	git	systems/cradle_mode.gd 
+O114	2 save	git	steam/steam_cloud.gd 
+O110	2 save	git	autoload/GameState.gd systems/cradle_mode.gd systems/remote_progress.gd 
+O169	2 save	sr-ctx-loose	systems/remote_progress.gd tests/test_remote_progress.gd 
+O121	2 save	sr-ctx-loose	autoload/SaveManager.gd steam/steam_cloud.gd tests/test_save_damage.gd 
+O122	2 save	git	systems/cradle_mode.gd systems/homeward.gd ui/profile_picker.gd 
+O123	2 save	sr-ctx-loose	systems/cradle_mode.gd systems/homeward.gd 
+O122f+O123f	2 save	git	systems/opus/o122/recovery_candidates.gd systems/profile_index_recovery.gd 
+O180	2 save	sr-ctx-loose	autoload/SaveManager.gd systems/remote_progress.gd 
+O207	2 save	git	autoload/SaveManager.gd 
+O209	2 save	git	systems/remote_progress.gd 
+O217	2 save	sr	autoload/SaveManager.gd 
+O170	2 save	git	autoload/SaveManager.gd 
+O190	2 save	git	autoload/SaveManager.gd story/shards.gd 
+O111	2 save	git	audio/tunes_director.gd autoload/DevHooks.gd fauna/fauna.gd fauna/fauna_space.gd planet/cd_finds.gd planet/orbit/sphere_field.gd planet/orbit/start_junk_tidy.gd plants/seed_finds.gd player/pickup_fx.gd systems/achievements.gd systems/build_budget.gd systems/contracts.gd systems/events.gd systems/research.gd systems/robot_builder.gd 
+O115	2 save	git	story/wren.gd systems/cradle_mode.gd systems/profile_slots.gd systems/robot_builder.gd 
+O116	2 save	git	ui/profile_picker.gd 
+O212	2 save	git	ui/profile_picker.gd 
+O211	2 save	git	ui/upgrades_screen.gd 
+O021	3 money	sr-ctx-loose	systems/remote_progress.gd tests/test_campaign_parts.gd tests/test_remote_progress.gd tests/test_verdance_coverage.gd 
+O159	3 money	git	story/eggs.gd story/goals.gd systems/bloom.gd 
+O181	3 money	git	steam/steam_service.gd systems/achievements.gd systems/bloom.gd ui/codex_screen.gd 
+O113	2 save	sr-ctx-loose	steam/steam_service.gd 
+O234	3 money	sr-ctx-loose	story/goals.gd 
+O009	3 money	git	story/homecoming.gd 
+O138	3 money	sr-ctx-loose	story/homecoming.gd story/verdance_ending.gd 
+O140	3 money	git	systems/homeward_director.gd 
+O055	3 money	sr-ctx-loose	autoload/GameState.gd plants/garden.gd tests/test_garden_save.gd 
+O007	4 guide	git	planet/sites/hub_plan.gd 
+O035	4 guide	git	story/objectives.gd 
+O037	4 guide	git	story/objectives.gd story/survey_route.gd 
+O063	4 guide	git	systems/homeward_director.gd 
+O069	4 guide	git	story/objectives.gd systems/story_arc.gd 
+O237	4 guide	git	story/objectives.gd systems/story_arc.gd 
+O075a	4 guide	git	story/objectives.gd 
+O075b	4 guide	git	tools/beam_audit.gd 
+O080	4 guide	git	story/objectives.gd 
+O132	4 guide	git	systems/homeward.gd 
+O001+O134	4 guide	git	systems/story_arc.gd 
+O071	4 guide	git	data/story_reasons.json story/objectives.gd 
+O072	4 guide	git	planet/bellford/bellford.gd story/objectives.gd 
+O073	4 guide	git	story/objectives.gd 
+O144	4 guide	sr-ctx-loose	planet/bellford/bellford.gd 
+O145	4 guide	recount	story/objectives.gd 
+O061	4 guide	git	robots/sphere/sphere_crew.gd 
+O065a	4 guide	git	planet/sites/hub_plan.gd 
+O065b	4 guide	recount	robots/fleet.gd 
+O078	4 guide	git	planet/cd_finds.gd story/treasures.gd systems/tunes.gd tests/test_treasures.gd 
+O079	4 guide	git	ui/subtitles.gd 
+O100	4 guide	git	systems/field_relics.gd 
+O196	4 guide	git	story/wren.gd 
+O197	4 guide	git	story/first_seed.gd 
+O198	4 guide	git	ui/subtitles.gd 
+O199	4 guide	git	systems/events.gd 
+O193	4 guide	git	autoload/Audio.gd ui/subtitles.gd 
+O203	4 guide	git	systems/events.gd 
+O223	4 guide	git	systems/events.gd 
+O002	4 guide	git	ui/bench_lists.gd 
+O091	4 guide	git	story/eggs.gd 
+O093	4 guide	sr	audio/tunes_director.gd systems/tunes.gd 
+O074	4 guide	git	plants/seed_finds.gd 
+O099a	4 guide	git	systems/research.gd 
+O099b	4 guide	git	systems/achievements.gd 
+O099c	4 guide	git	tools/goal_audit.gd 
+O102	4 guide	git	autoload/Economy.gd automation/auto_baler.gd player/patch.gd robots/robot.gd 
+O103	4 guide	git	story/launch_jobs.gd systems/contracts.gd 
+O107	4 guide	git	systems/events.gd 
+O097	4 guide	git	planet/sites/scrap_beetles.gd 
+O157	4 guide	git	planet/sites/base_keepers.gd scenes/slice_orbit.gd 
+O168	4 guide	git	story/eggs.gd 
+O171	4 guide	git	robots/fabricator/bot_fabricator.gd 
+O191	4 guide	sr-ctx-loose	audio/tunes_director.gd 
+O192	4 guide	recount	audio/tunes_director.gd 
+O214	4 guide	git	ui/pad_hold.gd 
+O186	4 guide	git	systems/achievements.gd 
+O187	4 guide	git	systems/field_relics.gd 
+O189	4 guide	git	story/waypoint.gd story/waypoint_badge.gd 
+O026	5 crew	recount	robots/fleet.gd 
+O027	5 crew	git	robots/sphere/sphere_crew.gd 
+O030	5 crew	git	robots/sphere/sphere_crew.gd 
+O031	5 crew	sr-ctx	planet/orbit/sphere_field.gd planet/sites/site_manager.gd 
+O032	5 crew	sr	planet/sphere/sphere_grid.gd 
+O033	5 crew	git	player/lumi_style_rig.gd 
+O034	5 crew	git	planet/sites/orbit_sites.gd 
+O036	5 crew	git	data/start_area.json planet/orbit/orbit_planet.gd planet/orbit/sphere_field.gd planet/sites/start_area.gd 
+O038	5 crew	git	core/sphere_work.gd planet/orbit/sphere_field.gd planet/sites/site_manager.gd robots/sphere/sphere_crew.gd 
+O039	5 crew	sr	planet/orbit/orbit_crews.gd robots/sphere/sphere_crew.gd 
+O040	5 crew	git	planet/orbit/orbit_planet.gd planet/orbit/sphere_field.gd 
+O041	5 crew	git	robots/sphere/sphere_crew.gd 
+O042	5 crew	git	robots/sphere/sphere_crew.gd 
+O043	5 crew	git	robots/sphere/sphere_crew.gd 
+O045	5 crew	git	robots/sphere/sphere_crew.gd 
+O046	5 crew	git	robots/sphere/sphere_crew.gd tests/test_sphere_crew.gd 
+O047	5 crew	git	robots/sphere/sphere_crew.gd 
+O048	5 crew	git	robots/sphere/sphere_crew.gd 
+O050	5 crew	git	planet/orbit/orbit_crews.gd 
+O054a	5 crew	git	planet/orbit/sphere_field.gd 
+O056	5 crew	git	robots/sphere/command_overlay.gd robots/sphere/sphere_command.gd systems/fable/f051/signal_mask.gd 
+O104	5 crew	git	robots/sphere/sphere_fleet.gd 
+O108	5 crew	git	robots/sphere/sphere_crew.gd 
+O151	5 crew	sr-ctx-loose	robots/sphere/sphere_crew.gd 
+O155	5 crew	git	robots/sphere/sphere_command.gd 
+O165	5 crew	git	robots/sphere/sphere_fleet.gd 
+O166	5 crew	recount	planet/orbit/sphere_field.gd 
+O167	5 crew	git	planet/orbit/sphere_field.gd 
+O208	5 crew	git	robots/sphere/sphere_crew.gd 
+O013	5 crew	git	automation/auto_baler.gd automation/stations.gd 
+O086a	5 crew	sr	automation/auto_baler.gd 
+O086b	5 crew	git	automation/recycler.gd 
+O089	5 crew	git	player/patch.gd 
+O117	5 crew	git	systems/extras/nursery.gd 
+O112	5 crew	recount	art/asset_lib.gd 
+O109	5 crew	git	autoload/GameState.gd core/currencies.gd ui/hub_panel.gd 
+O088	6 move	recount	planet/sites/target_reach.gd player/patch.gd player/vehicle.gd 
+O230	6 move	git	planet/sphere/sphere_motor.gd player/patch.gd scenes/slice_orbit.gd 
+O224	6 move	git	player/vehicle.gd 
+O081a	6 move	sr-ctx-loose	player/vehicle.gd 
+O081b	6 move	git	player/patch.gd 
+O082	6 move	recount	player/patch.gd 
+O082t	6 move	git	tests/test_bale_handoff.gd 
+O059	6 move	sr-ctx-loose	planet/sphere/sphere_motor.gd player/patch.gd 
+O226	6 move	sr	planet/sites/site_prefab.gd 
+O206	6 move	git	planet/planets/tidewell/tide_props.gd planet/sphere/sphere_grid.gd 
+O233	6 move	git	scenes/slice_orbit.gd 
+O051	7 perf	git	audio/ambience.gd autoload/Audio.gd planet/planets/rime/rime_site.gd planet/planets/tidewell/sites.gd planet/sites/site_builders.gd scenes/slice_orbit.gd 
+O052a	7 perf	sr	core/geosphere.gd planet/sphere/sphere_shell.gd 
+O052b	7 perf	git	planet/orbit/orbit_planet.gd 
+O053	7 perf	git	art/asset_lib.gd autoload/Settings.gd planet/lumi_lod.gd planet/orbit/sphere_junk_view.gd 
+O057	7 perf	git	planet/cd_finds.gd planet/orbit_layers.gd 
+O060	7 perf	git	automation/recycler.gd planet/future_layer.gd planet/orbit/orbit_sky.gdshader planet/orbit/sky_clouds.gdshaderinc planet/planets/tidewell/env.gd planet/sites/coast_mileposts.gd planet/sky_director.gd planet/street_dressing.gd plants/composter.gd robots/robot_kit.gd robots/robot_visual.gd 

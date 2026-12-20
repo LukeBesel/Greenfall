@@ -1,0 +1,44 @@
+diff --git a/player/vehicle.gd b/player/vehicle.gd
+index 95d02f6e..e5e1ddc2 100644
+--- a/player/vehicle.gd
++++ b/player/vehicle.gd
+@@ -79,6 +79,8 @@ func _process(delta: float) -> void:
+ 	if _own_t <= 0.0:  # [v1yard] no vehicle at the start: the parked sled shows once it is bought
+ 		_own_t = 0.5
+ 		visible = mounted or owned_tier() > 0
++		if visible and not mounted:
++			_unbury()
+ 	if not visible:
+ 		return
+ 	_set_lit(mounted)
+@@ -139,6 +141,30 @@ func _unhandled_input(event: InputEvent) -> void:
+ 		(lumi.input as PlayerInput).swallow()
+ 
+ 
++## [O224] A town that streams in (or grows) where the sled was parked can bury it in a building, out
++## of E's reach. While Lumi is near, a parked sled inside a solid moves to the nearest open ground.
++func _unbury() -> void:
++	if lumi == null or lumi.world == null or not is_inside_tree() or global_position.distance_to(lumi.global_position) > 60.0:
++		return
++	var q := PhysicsShapeQueryParameters3D.new()
++	var box := BoxShape3D.new()
++	box.size = Vector3(1.0, 0.6, 1.8)
++	q.shape = box
++	q.collision_mask = PhysLayers.SOLID
++	var u: Vector3 = global_position.normalized()
++	q.transform = Transform3D(global_basis, global_position + u * 0.5)
++	for hit: Dictionary in get_world_3d().direct_space_state.intersect_shape(q, 4):
++		var co: Object = hit.get("collider")
++		if co is Node and (co as Node).is_in_group("ground"):
++			continue
++		var t: TargetReach = TargetReach.for_world(lumi.world, true, lumi)
++		if t == null:
++			return
++		var to: Vector3 = t.open_spot(global_position)
++		global_transform = Transform3D(SphereMath.basis_from_up_fwd(to.normalized(), -global_basis.z), to)
++		return
++
++
+ ## Prompt for the HUD when Lumi is near the parked sled ("" otherwise).
+ func prompt() -> String:
+ 	if lumi == null or mounted or owned_tier() <= 0 or global_position.distance_to(lumi.global_position) > REACH:

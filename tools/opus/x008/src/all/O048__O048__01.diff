@@ -1,0 +1,31 @@
+diff --git a/robots/sphere/sphere_crew.gd b/robots/sphere/sphere_crew.gd
+index 04ff7da7..cfc5fee7 100644
+--- a/robots/sphere/sphere_crew.gd
++++ b/robots/sphere/sphere_crew.gd
+@@ -1092,9 +1092,26 @@ func claim_dirty(from: int, hub: int, p_rings: int = -1, role: String = "clean",
+ 		if zc >= 0:
+ 			return zc
+ 		zone = {}
++	if zone.is_empty() and role in ["clean", "skim"]:
++		# Finish what was started first. A call, order, transfer or stall can take a robot off a hex
++		# part way through. Nothing else returns to it before the nearest-first search does.
++		var started := _started_cells(hub, lim, role)
++		if not started.is_empty():
++			var resume := _claim_in(from, hub, lim, role, who, started)
++			if resume >= 0:
++				return resume
+ 	return _claim_in(from, hub, lim, role, who, zone)
+ 
+ 
++## Unclaimed hexes in `hub`'s region that a robot left part way through (work_cell's targets).
++func _started_cells(hub: int, lim: float, role: String) -> Dictionary:
++	var out := {}
++	for c: int in _left:
++		if not _claimed.has(c) and grid.distance_m(c, hub) < lim and wants(role, c):
++			out[c] = true
++	return out
++
++
+ ## Skip a search for a finished or fully claimed order.
+ func _open_paint(zone: Dictionary) -> bool:
+ 	for c: int in zone:

@@ -1,0 +1,23 @@
+diff --git a/systems/events.gd b/systems/events.gd
+index c761d14..6add58c 100644
+--- a/systems/events.gd
++++ b/systems/events.gd
+@@ -153,9 +153,18 @@ func _ready() -> void:
+ 		for k: String in wl:
+ 			world.wren.lines[k] = wl[k]
+ 	EventBus.cube_made.connect(_on_cube_made)
++	Settings.changed.connect(_refresh_hint)  # [O199] a rebind mid-event: the banner names the new key
++	Settings.input_device_changed.connect(_refresh_hint)  # and the pad's button after a device switch
+ 	_dev_hooks.call_deferred()
+ 
+ 
++## [O199] The running event's hint names the key bound now ({interact} resolved again).
++func _refresh_hint(_pad: bool = false) -> void:
++	if active.is_empty() or not active.has("hint"):
++		return
++	active["hint"] = Tutorial.glyphs(tr(str(def(str(active["id"])).get("hud", ""))))
++
++
+ func _dev_hooks() -> void:
+ 	if DevHooks.has("requests-done"):  # [money] (was --tokens): N finished requests on the reward track
+ 		var c: Contracts = world.get("contracts") as Contracts if world else null

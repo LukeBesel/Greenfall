@@ -1,0 +1,29 @@
+diff --git a/tests/test_bale_handoff.gd b/tests/test_bale_handoff.gd
+index d6b8e665..1b821542 100644
+--- a/tests/test_bale_handoff.gd
++++ b/tests/test_bale_handoff.gd
+@@ -148,6 +148,7 @@ func test_held_scoop_resumes_and_retapping_can_skip_the_window() -> void:
+ 	assert_gt(player.compartment.reserved_fill(), first, "holding still allows overfill")
+ 	assert_eq(player.model._flash, 0.0)
+ 	player.compartment.from_dict({})
++	player._pulse_left = 0.0  # [O082] a new chest comes a bale press later, longer than one pulse
+ 	controls.scoop = false
+ 	player._handle_scoop(0.01)
+ 	_almost_full()
+@@ -162,6 +163,7 @@ func test_no_manual_perfect_cue_or_delay_before_the_baler_or_with_auto_bale() ->
+ 	for setup: Dictionary in [{}, {"baler": 1, "auto_compactor": 1}]:
+ 		GameState.upgrades = setup
+ 		player.compartment.from_dict({})
++		player._pulse_left = 0.0  # [O082] each setup is a fresh start
+ 		controls.scoop = false
+ 		player._handle_scoop(0.01)
+ 		_almost_full()
+@@ -791,7 +793,7 @@ func test_held_scoop_starts_a_separate_load_on_perfect_ejection() -> void:
+ 	player._crunched = true
+ 	controls.cube = true  # second tap while the first load's last piece is still arriving
+ 	player._handle_cubing(1.2)
+-	player._handle_scoop(0.01)
++	player._handle_scoop(1.2)  # [O082] the scoop ticks through the 1.2 s press too (the ram blocks it)
+ 	assert_null(player._ejected_bale)
+ 	assert_almost_eq(player.compartment.pending, bite, 0.0001, "the ram blocks any extra scoop")
+ 	player._piece_arrived("plastic", bite, Callable())

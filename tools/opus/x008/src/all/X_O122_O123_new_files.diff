@@ -1,0 +1,713 @@
+diff --git a/systems/opus/o122/recovery_candidates.gd b/systems/opus/o122/recovery_candidates.gd
+new file mode 100644
+index 0000000..d0d9d35
+--- /dev/null
++++ b/systems/opus/o122/recovery_candidates.gd
+@@ -0,0 +1,427 @@
++extends RefCounted
++## [O122] Read-only recovery candidates for one profile folder (prototype, docs/opus/O122.md).
++##
++## An orphan is a world slot whose files are on disk but that the game will not use:
++##  - "unlisted": slot_N.save / .tmp / .bak present, slot N not on the profile's world list
++##    (the profile file was lost or replaced, O012 root causes 1 and 3);
++##  - "lone_backup": slot N is listed but only slot_N.save.bak is left, which has_save and
++##    read_world treat as an erased game's leftover (O012 root cause 2).
++##
++## scan() reads every copy with SaveManager's own readers and ranks the orphans by campaign
++## evidence. Each point of score comes with a sentence saying why. Soft facts (save time, play
++## time, money) only order the display: they never decide between two slots that claim the
++## same planet. Equal evidence is reported as a tie, never resolved.
++##
++## Strictly read-only. It only opens files for reading (FileAccess.open_compressed READ,
++## DirAccess.get_files_at). It never writes, renames or deletes a file. It never touches
++## CradleMode.profile, GameState, Economy or the locker, and it never imports gear, Heirlooms,
++## Parts or currency. Restoring a candidate is a separate step that needs the player's
++## explicit choice (Codex decision on O012 part 2: no automatic import).
++
++const SLOT_RE := "^slot_(\\d+)\\.save(\\.tmp|\\.bak|\\.broken)?$"
++const COPY_EXTS: Array[String] = ["", ".tmp", ".bak"]  # SaveManager._read_copy order
++
++## Evidence weights. Only the "link" kinds show a slot belonged to this campaign.
++const W_PROFILE_COPY := 4  # an older profile copy listed this slot (with its planet)
++const W_PROFILE_RECEIPT := 3  # the profile's Parts receipt names this slot
++const W_NEWEST_RECEIPT := 2  # the newest Parts receipt in the folder names this slot
++const W_MISSING_PLANET := 2  # its planet is known to this profile but has no listed world
++const W_SELF_CLAIM := 1  # the save names its own planet (orbit.planet_id / arrival flag)
++
++
++## Every orphan of the profile folder `dir`, ranked. `live_profile`: pass CradleMode.profile
++## when `dir` is the active folder so the list matches the game exactly; {} reads it from disk
++## the way CradleMode.load_profile does on this base (SaveManager.read_save, then from_dict).
++static func scan(dir: String, live_profile: Dictionary = {}) -> Dictionary:
++	var out := {"dir": dir, "profile": {}, "listed": [], "candidates": [], "planets": [], "notes": []}
++	var files: Array = Array(DirAccess.get_files_at(dir)) if DirAccess.dir_exists_absolute(dir) else []
++	var copies := _profile_copies(dir)
++	out["profile"] = {"copies": copies}
++	var current: Dictionary = live_profile if not live_profile.is_empty() else _current_profile(dir, out["notes"])
++	var listed := _listed(current)
++	out["listed"] = listed.keys()
++	var listed_planets := {}
++	for s: int in listed:
++		listed_planets[str(listed[s]["planet"])] = s
++	var receipt: Dictionary = CradleMode.CampaignParts.receipt(current)
++	out["profile"]["receipt"] = receipt
++	var known := _known_planets(current, copies)
++	# Slot numbers with any file on disk.
++	var re := RegEx.create_from_string(SLOT_RE)
++	var on_disk := {}
++	for nm: String in files:
++		var m := re.search(nm)
++		if m:
++			var s := int(m.get_string(1))
++			if not on_disk.has(s):
++				on_disk[s] = []
++			(on_disk[s] as Array).append(nm)
++	# The newest Parts receipt anywhere in the folder (any copy of the profile or of any slot).
++	# Receipts are profile-wide copies: only the newest one says which slots the campaign had last.
++	var newest := _newest_receipt(dir, on_disk, copies)
++	out["profile"]["newest_receipt"] = newest
++	var slots: Array = on_disk.keys()
++	slots.sort()
++	for s: int in slots:
++		var path := _slot(dir, s)
++		var main := FileAccess.file_exists(path) or FileAccess.file_exists(path + ".tmp")
++		var kind := ""
++		if s == CradleMode.LEGACY_CHALLENGE_SLOT:
++			(out["notes"] as Array).append("slot %d is the legacy challenge slot: never a campaign world" % s)
++			continue
++		if not listed.has(s):
++			kind = "unlisted"
++		elif not main and FileAccess.file_exists(path + ".bak"):
++			kind = "lone_backup"
++		else:
++			continue
++		out["candidates"].append(_candidate(dir, s, kind, on_disk[s], listed, listed_planets, receipt, newest, copies, known))
++	_rank(out)
++	return out
++
++
++# --- Profile ------------------------------------------------------------------------------
++
++## Every profile copy as it reads: listed slots with planets, receipt, saved_unix.
++static func _profile_copies(dir: String) -> Array:
++	var out: Array = []
++	var p := dir.path_join(CradleMode.PROFILE_FILE)
++	for ext: String in COPY_EXTS:
++		if not FileAccess.file_exists(p + ext):
++			continue
++		var d := SaveManager.read_dict(p + ext)
++		var row := {"file": (p + ext).get_file(), "readable": not d.is_empty(), "well_formed": _profile_shape(d)}
++		if row["readable"] and row["well_formed"]:
++			row["worlds"] = _listed(d)
++			row["receipt"] = CradleMode.CampaignParts.receipt(d)
++			row["saved_unix"] = float(d.get("saved_unix", 0.0)) if SaveManager._number(d.get("saved_unix")) else 0.0
++			row["pct"] = (d.get("homeward", {}) as Dictionary).get("pct", {}) if d.get("homeward") is Dictionary else {}
++		out.append(row)
++	return out
++
++
++## The profile as CradleMode.load_profile reads it on this base: SaveManager.read_save (main,
++## then .tmp; a lone .bak is ignored), then from_dict. A wrong-typed file is a script error
++## there; here it is a default profile and a note (O012 part 1 fixes the game side).
++static func _current_profile(dir: String, notes: Array) -> Dictionary:
++	var p := dir.path_join(CradleMode.PROFILE_FILE)
++	var d := SaveManager.read_save(p)
++	if d.is_empty():
++		notes.append("no profile the game would read: it starts from a default profile (Verdance in slot 0)")
++		return {}
++	if not _profile_shape(d):
++		notes.append("the profile the game reads has the wrong shape (O012 root cause 1): treated as default")
++		return {}
++	return d
++
++
++static func _profile_shape(d: Dictionary) -> bool:
++	if d.is_empty():
++		return false
++	if d.has("worlds") and not (d["worlds"] is Array):
++		return false
++	for k: String in ["heirlooms", "homeward", "locker"]:
++		if d.has(k) and not (d[k] is Dictionary):
++			return false
++	return true
++
++
++## slot -> {planet, name, type, index} for the world records from_dict would keep.
++## An empty or default profile lists Verdance in slot 0, as the game does.
++static func _listed(p: Dictionary) -> Dictionary:
++	var out := {}
++	var ws: Variant = p.get("worlds", [])
++	if ws is Array:
++		for w: Variant in ws:
++			if not (w is Dictionary):
++				continue
++			var s := int((w as Dictionary).get("slot", 0)) if SaveManager._number((w as Dictionary).get("slot", 0)) else -1
++			if s < 0 or s == CradleMode.LEGACY_CHALLENGE_SLOT or out.has(s):
++				continue
++			out[s] = {"planet": _record_planet(w), "name": str(w.get("name", "")), "type": str(w.get("type", "")),
++				"index": int(w.get("index", 0)) if SaveManager._number(w.get("index", 0)) else -1}
++	if out.is_empty():
++		out[0] = {"planet": "verdance", "name": "Verdance", "type": "verdance", "index": 0}
++	return out
++
++
++## The planet id a profile world record stands for ("" for a Cradle world beyond the system).
++static func _record_planet(w: Dictionary) -> String:
++	if w.has("planet"):
++		var v: Variant = w["planet"]
++		if v is String:
++			return str(v) if Homeward.planet_index(str(v)) >= 0 else ""
++		if SaveManager._number(v) and int(v) >= 0 and int(v) < Homeward.planets().size():
++			return str(Homeward.planet_def(int(v))["id"])
++		return ""
++	return "verdance" if SaveManager._number(w.get("index", 0)) and int(w.get("index", 0)) == 0 else ""
++
++
++## Planets this profile has evidence of: listed in any copy, or credited in Homeward.
++static func _known_planets(current: Dictionary, copies: Array) -> Dictionary:
++	var out := {}
++	var hw: Variant = current.get("homeward", {})
++	if hw is Dictionary and (hw as Dictionary).get("pct") is Dictionary:
++		for k: Variant in hw["pct"]:
++			out[str(k)] = "credited on the current profile"
++	for c: Dictionary in copies:
++		for s: int in c.get("worlds", {}):
++			var pid := str(c["worlds"][s]["planet"])
++			if pid != "" and not out.has(pid):
++				out[pid] = "listed in %s" % c["file"]
++		for k: Variant in c.get("pct", {}):
++			if not out.has(str(k)):
++				out[str(k)] = "credited in %s" % c["file"]
++	return out
++
++
++## The highest-revision receipt among every readable copy: {rev, slots (union at that rev), files}.
++## The current profile's own receipt is scored separately (W_PROFILE_RECEIPT).
++static func _newest_receipt(dir: String, on_disk: Dictionary, copies: Array) -> Dictionary:
++	var best := {"rev": 0, "slots": [], "files": []}
++	var seen: Array = []
++	for c: Dictionary in copies:
++		if not (c.get("receipt", {}) as Dictionary).is_empty():
++			seen.append([c["receipt"], c["file"]])
++	for s: int in on_disk:
++		for ext: String in COPY_EXTS:
++			var p := _slot(dir, s) + ext
++			if FileAccess.file_exists(p):
++				var d := SaveManager.read_dict(p)
++				if not d.is_empty() and SaveManager.well_formed(d):
++					var r: Dictionary = CradleMode.CampaignParts.receipt(d)
++					if not r.is_empty():
++						seen.append([r, p.get_file()])
++	for pair: Array in seen:
++		var r: Dictionary = pair[0]
++		if int(r["rev"]) > int(best["rev"]):
++			best = {"rev": int(r["rev"]), "slots": [], "files": []}
++		if int(r["rev"]) == int(best["rev"]):
++			for o: int in r["slots"]:
++				if o not in best["slots"]:
++					(best["slots"] as Array).append(o)
++			(best["files"] as Array).append(pair[1])
++	return best if int(best["rev"]) > 0 else {}
++
++
++# --- One orphan ---------------------------------------------------------------------------
++
++static func _candidate(dir: String, s: int, kind: String, names: Array, listed: Dictionary, listed_planets: Dictionary,
++		receipt: Dictionary, newest: Dictionary, copies: Array, known: Dictionary) -> Dictionary:
++	var path := _slot(dir, s)
++	var c := {"slot": s, "kind": kind, "files": names.duplicate(), "copies": [], "planet": "", "planet_from": "",
++		"score": 0, "reasons": [], "status": "", "facts": {}, "game_sees_save": FileAccess.file_exists(path) or FileAccess.file_exists(path + ".tmp")}
++	c["files"].sort()
++	# Each copy, newest first, with SaveManager's checks (read_dict, well_formed, mend on a copy).
++	var best: Dictionary = {}
++	for ext: String in COPY_EXTS:
++		if not FileAccess.file_exists(path + ext):
++			continue
++		var d := SaveManager.read_dict(path + ext)
++		var ok := not d.is_empty() and SaveManager.well_formed(d)
++		var row := {"file": (path + ext).get_file(), "readable": not d.is_empty(), "well_formed": ok}
++		if ok:
++			var m := d.duplicate(true)
++			SaveManager.mend(m)
++			row["facts"] = _facts(m)
++			if best.is_empty():
++				best = m
++				c["best_copy"] = row["file"]
++		(c["copies"] as Array).append(row)
++	if FileAccess.file_exists(path + ".broken"):
++		(c["reasons"] as Array).append("0: slot_%d.save.broken is a file load_game already set aside as unreadable" % s)
++	if best.is_empty():
++		c["status"] = "unreadable"
++		(c["reasons"] as Array).append("no copy reads as a save: nothing to recover")
++		return c
++	c["facts"] = _facts(best)
++	if str(c["best_copy"]).ends_with(".bak"):
++		(c["reasons"] as Array).append("0: only the backup is left; the game treats a lone backup as an erased game's leftover")
++	elif str(c["best_copy"]).ends_with(".tmp"):
++		(c["reasons"] as Array).append("0: the newest copy is a save cut off between its two renames")
++	# Planet claims: a profile copy first, then the save itself.
++	var claims := {}
++	if kind == "lone_backup":
++		claims[str(listed[s]["planet"])] = "the current profile lists slot %d as %s" % [s, listed[s]["name"]]
++	for cp: Dictionary in copies:
++		if (cp.get("worlds", {}) as Dictionary).has(s) and kind == "unlisted":
++			var w: Dictionary = cp["worlds"][s]
++			if str(w["planet"]) != "":
++				claims[str(w["planet"])] = "%s listed slot %d as %s (%s)" % [cp["file"], s, w["name"], w["type"]]
++			_add(c, W_PROFILE_COPY, "%s listed slot %d as %s" % [cp["file"], s, w["name"]])
++			break
++	var self_claim: String = c["facts"].get("planet_claim", "")
++	if self_claim != "":
++		_add(c, W_SELF_CLAIM, "the save names its planet: %s (%s)" % [self_claim, c["facts"]["planet_claim_from"]])
++		if not claims.has(self_claim):
++			claims[self_claim] = "the save itself (%s)" % c["facts"]["planet_claim_from"]
++	if claims.size() > 1:
++		c["status"] = "disputed"
++		(c["reasons"] as Array).append("its claims disagree: %s" % JSON.stringify(claims))
++		c["planet_claims"] = claims
++		return c
++	if claims.size() == 1:
++		c["planet"] = str(claims.keys()[0])
++		c["planet_from"] = str(claims.values()[0])
++	# Campaign links: the profile's receipt, or a listed world's checkpoint receipt.
++	if s in receipt.get("slots", []):
++		_add(c, W_PROFILE_RECEIPT, "the profile's Parts receipt (rev %d) names slot %d" % [int(receipt["rev"]), s])
++	elif s in newest.get("slots", []):
++		_add(c, W_NEWEST_RECEIPT, "the newest Parts receipt in the folder (rev %d, %s) names slot %d" % [int(newest["rev"]), ", ".join(newest["files"]), s])
++	var own: Dictionary = CradleMode.CampaignParts.receipt(best)
++	if not own.is_empty():
++		var shared := false
++		for o: int in own["slots"]:
++			if o != s and listed.has(o):
++				shared = true
++		(c["reasons"] as Array).append("0: its own receipt rev %d names slots %s%s" % [int(own["rev"]), str(own["slots"]),
++			" (a listed slot among them)" if shared else ""])
++		if not receipt.is_empty() and int(own["rev"]) > int(receipt["rev"]):
++			(c["reasons"] as Array).append("0: its receipt is newer than the profile's (rev %d > %d): Parts are never taken from it" % [int(own["rev"]), int(receipt["rev"])])
++	var pid: String = c["planet"]
++	if pid == "":
++		c["status"] = "unknown_planet"
++		(c["reasons"] as Array).append("nothing says which planet this is: the player must identify it from its preview")
++		return c
++	if kind == "unlisted" and listed_planets.has(pid):
++		c["status"] = "conflict"
++		c["conflicts_with_slot"] = int(listed_planets[pid])
++		(c["reasons"] as Array).append("%s is already listed in slot %d: adding this would make a second %s" % [pid, int(listed_planets[pid]), pid])
++		return c
++	if kind == "unlisted" and known.has(pid):
++		_add(c, W_MISSING_PLANET, "%s is known to this profile (%s) but has no listed world" % [pid, known[pid]])
++	return c
++
++
++## What a player would recognise, from one copy (mended). Display only.
++static func _facts(d: Dictionary) -> Dictionary:
++	var f := {"saved_unix": 0.0, "created_unix": 0.0, "time_played": 0.0, "cubes": 0.0, "version": 0, "planet_claim": "", "planet_claim_from": ""}
++	for k: String in ["saved_unix", "created_unix"]:
++		if SaveManager._number(d.get(k)):
++			f[k] = float(d[k])
++	if SaveManager._number(d.get("version")):
++		f["version"] = int(d["version"])
++	var st: Variant = d.get("stats", {})
++	if st is Dictionary and SaveManager._number((st as Dictionary).get("time_played")):
++		f["time_played"] = float(st["time_played"])
++	var cur: Variant = d.get("currencies", {})
++	if cur is Dictionary and (cur as Dictionary).has("cubes"):
++		f["cubes"] = BigNum.from_serialized(cur["cubes"]).to_float()
++	var orbit: Variant = d.get("orbit", {})
++	var flags: Variant = d.get("flags", {})
++	if orbit is Dictionary and (orbit as Dictionary).get("planet_id") is String and Homeward.planet_index(str(orbit["planet_id"])) >= 0:
++		f["planet_claim"] = str(orbit["planet_id"])
++		f["planet_claim_from"] = "orbit.planet_id"
++	elif flags is Dictionary and SaveManager._number((flags as Dictionary).get("home_arrived_planet")):
++		var k := int(flags["home_arrived_planet"])
++		if k >= 0 and k < Homeward.planets().size():
++			f["planet_claim"] = str(Homeward.planet_def(k)["id"])
++			f["planet_claim_from"] = "flags.home_arrived_planet"
++	if f["planet_claim"] != "":
++		f["planet_type"] = str(Homeward.planet_def(Homeward.planet_index(f["planet_claim"])).get("type", ""))
++	return f
++
++
++static func _add(c: Dictionary, pts: int, why: String) -> void:
++	c["score"] = int(c["score"]) + pts
++	(c["reasons"] as Array).append("+%d: %s" % [pts, why])
++
++
++static func _slot(dir: String, s: int) -> String:
++	return dir.path_join("slot_%d.save" % s)
++
++
++# --- Ranking --------------------------------------------------------------------------------
++
++## Groups the rankable candidates by planet. In each group the highest evidence score is offered
++## only when it is alone at the top and has at least one campaign link; equal top scores are a
++## tie. Soft facts (newest save, play time, Cubes) order the display and never break a tie.
++static func _rank(out: Dictionary) -> void:
++	var groups := {}
++	for c: Dictionary in out["candidates"]:
++		if c["status"] != "":
++			continue
++		if not groups.has(c["planet"]):
++			groups[c["planet"]] = []
++		(groups[c["planet"]] as Array).append(c)
++	var pids: Array = groups.keys()
++	pids.sort()
++	for pid: String in pids:
++		var g: Array = groups[pid]
++		g.sort_custom(_before)
++		var top := int(g[0]["score"])
++		var at_top: Array = []
++		for c: Dictionary in g:
++			if int(c["score"]) == top:
++				at_top.append(int(c["slot"]))
++		at_top.sort()
++		var linked := _linked(g[0])
++		var decision := ""
++		for c: Dictionary in g:
++			if int(c["score"]) < top:
++				c["status"] = "outranked"
++				(c["reasons"] as Array).append("another slot claiming %s has stronger evidence (%d > %d)" % [pid, top, int(c["score"])])
++			elif at_top.size() > 1:
++				c["status"] = "tie"
++				(c["reasons"] as Array).append("slots %s claim %s with equal evidence (%d): the player must choose; save time and play time cannot prove which one was wanted" % [str(at_top), pid, top])
++			elif not linked:
++				c["status"] = "weak"
++				(c["reasons"] as Array).append("no profile copy or Parts receipt links this slot to the campaign: it may be another game's leftover")
++			else:
++				c["status"] = "offer"
++		if at_top.size() > 1:
++			decision = "tie"
++		elif linked:
++			decision = "offer slot %d" % int(g[0]["slot"])
++		else:
++			decision = "weak"
++		(out["planets"] as Array).append({"planet": pid, "slots": g.map(func(c: Dictionary) -> int: return int(c["slot"])),
++			"top_score": top, "tied": at_top if at_top.size() > 1 else [], "decision": decision})
++	# Display order: offered first, then ties, then the rest; within a status by score and soft facts.
++	(out["candidates"] as Array).sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
++		var ra := _status_rank(a["status"])
++		var rb := _status_rank(b["status"])
++		if ra != rb:
++			return ra < rb
++		return _before(a, b))
++
++
++static func _linked(c: Dictionary) -> bool:
++	for r: String in c["reasons"]:
++		if r.begins_with("+%d:" % W_PROFILE_COPY) or r.begins_with("+%d:" % W_PROFILE_RECEIPT) or r.begins_with("+%d:" % W_NEWEST_RECEIPT):
++			return true
++	return c["kind"] == "lone_backup"  # the current profile lists it
++
++
++const STATUS_ORDER: Array[String] = ["offer", "tie", "weak", "outranked", "unknown_planet", "disputed", "conflict", "unreadable"]
++
++
++static func _status_rank(s: String) -> int:
++	var i := STATUS_ORDER.find(s)
++	return i if i >= 0 else STATUS_ORDER.size()
++
++
++## Score first, then the newest save, the longer play, the bigger purse, the lower slot.
++static func _before(a: Dictionary, b: Dictionary) -> bool:
++	if int(a["score"]) != int(b["score"]):
++		return int(a["score"]) > int(b["score"])
++	var fa: Dictionary = a.get("facts", {})
++	var fb: Dictionary = b.get("facts", {})
++	for k: String in ["saved_unix", "time_played", "cubes"]:
++		if float(fa.get(k, 0.0)) != float(fb.get(k, 0.0)):
++			return float(fa.get(k, 0.0)) > float(fb.get(k, 0.0))
++	return int(a["slot"]) < int(b["slot"])
++
++
++## One line per candidate, for logs and the report.
++static func describe(r: Dictionary) -> String:
++	var lines: Array[String] = []
++	lines.append("listed slots %s; profile copies %s" % [str(r["listed"]), str((r["profile"]["copies"] as Array).map(
++		func(c: Dictionary) -> String: return "%s%s" % [c["file"], "" if c["readable"] and c["well_formed"] else " (unusable)"]))])
++	for c: Dictionary in r["candidates"]:
++		lines.append("slot %d %s %s planet=%s score=%d: %s" % [int(c["slot"]), c["kind"], c["status"], c["planet"], int(c["score"]), "; ".join(c["reasons"])])
++	for g: Dictionary in r["planets"]:
++		lines.append("planet %s: %s %s" % [g["planet"], g["decision"], str(g["slots"])])
++	for n: String in r["notes"]:
++		lines.append("note: " + n)
++	return "\n".join(lines)
+diff --git a/systems/profile_index_recovery.gd b/systems/profile_index_recovery.gd
+new file mode 100644
+index 0000000..38aec8d
+--- /dev/null
++++ b/systems/profile_index_recovery.gd
+@@ -0,0 +1,274 @@
++extends RefCounted
++## [O123] Rebuild a profile's worlds index from its world slot files alone, for the case where
++## profile.save and every copy of it are lost. Read-only: nothing is written, moved or mended
++## on disk, and CradleMode.profile is left as it was.
++##
++## The result is used only when it is the single possible index. It is REFUSED (ok = false,
++## no guess) when:
++##   - two slots could be the same planet, or claim the same place in the world order;
++##   - a slot's planet cannot be determined (a later world with neither orbit.planet_id nor
++##     flags.home_arrived_planet, a beyond-the-system Cradle world, an unknown planet id);
++##   - the copies of one slot (file, .tmp, .bak) or the evidence inside one copy disagree;
++##   - a slot has files but no copy production can read, or only a lone .bak;
++##   - Verdance's home slot (world order 0) is missing or is not Verdance;
++##   - the world order has a gap (a world in between is gone);
++##   - the newest Parts receipt names a slot that is not recovered, or a recovered later
++##     world is missing from it;
++##   - the current world cannot be told (two newest checkpoints tie).
++##
++## Evidence a slot file holds about its world (all written by production):
++##   flags.world_index   CradleMode.prepare_new_world_state: the profile index of a world that
++##                       started after the first one (absent on the first world). Never erased.
++##   stats.world_index   CradleMode.mirror_stats: the same index while that world is current.
++##   orbit.planet_id     SliceOrbit persist (scenes/slice_orbit.gd): the globe's planet id.
++##   flags.home_arrived_planet  Homeward.queue_rocket_arrival: planet k of a rocket arrival,
++##                       erased by HomewardDirector once the arrival plays (headless runs keep it).
++##   campaign_parts      CampaignParts.stamp: Parts receipt {rev, amount, carry, slots}.
++## World records are rebuilt by the production constructors (WorldGen.make for the first world,
++## Homeward.make_planet_world for planets), so seed, name, type and modifiers match exactly.
++## Archival fields of the lost profile (claimed, stats, started/last_unix, archived rocket and
++## tools) and the profile-only state (Homeward drive/beats/pct, Heirlooms, locker, Starseeds)
++## are not in any slot file and are not recovered here.
++
++## Slots production never hands to a world (CradleMode._next_slot skips them).
++const NOT_WORLD_SLOTS: Array[int] = [7, 8, 9]
++
++
++## Every slot number that has any file next to the profile in `dir`, with the files it has.
++static func slot_files(dir: String) -> Dictionary:
++	var out := {}
++	if not DirAccess.dir_exists_absolute(dir):
++		return out
++	var re := RegEx.create_from_string("^slot_(\\d+)\\.save(\\.tmp|\\.bak|\\.broken|\\.v\\d+)?$")
++	for nm: String in DirAccess.get_files_at(dir):
++		var m := re.search(nm)
++		if m == null:
++			continue
++		var s := int(m.get_string(1))
++		if not out.has(s):
++			out[s] = []
++		(out[s] as Array).append(m.get_string(2))
++	return out
++
++
++## What one copy says about its world: order index and planet k (-1 undetermined), or a conflict.
++static func evidence(d: Dictionary) -> Dictionary:
++	var flags: Dictionary = d.get("flags", {}) if d.get("flags") is Dictionary else {}
++	var stats: Dictionary = d.get("stats", {}) if d.get("stats") is Dictionary else {}
++	var orbit: Dictionary = d.get("orbit", {}) if d.get("orbit") is Dictionary else {}
++	var idx := 0
++	if flags.has("world_index"):
++		if not SaveManager._number(flags["world_index"]) or int(flags["world_index"]) < 0:
++			return {"conflict": "world_index is not an index"}
++		idx = int(flags["world_index"])
++	if stats.has("world_index") and SaveManager._number(stats["world_index"]) and int(stats["world_index"]) != idx:
++		return {"conflict": "flags.world_index %d but stats.world_index %d" % [idx, int(stats["world_index"])]}
++	var named: Array = []
++	if orbit.has("planet_id"):
++		var k := Homeward.planet_index(str(orbit["planet_id"]))
++		if k < 0:
++			return {"conflict": "unknown planet id %s" % str(orbit["planet_id"])}
++		named.append(k)
++	if flags.has("home_arrived_planet") and SaveManager._number(flags["home_arrived_planet"]):
++		var k2 := int(flags["home_arrived_planet"])
++		if k2 < 0 or k2 >= Homeward.planets().size():
++			return {"conflict": "arrival names planet %d" % k2}
++		if k2 not in named:
++			named.append(k2)
++	if named.size() > 1:
++		return {"conflict": "planet id and arrival disagree %s" % str(named)}
++	var planet := -1
++	if idx == 0:
++		# The first world of every profile is Verdance (CradleMode.default_profile).
++		if not named.is_empty() and int(named[0]) != 0:
++			return {"conflict": "first world names planet %d" % int(named[0])}
++		planet = 0
++	elif not named.is_empty():
++		planet = int(named[0])
++		if planet == 0:
++			return {"conflict": "a later world names Verdance"}
++	return {"index": idx, "planet": planet, "receipt": CradleMode.CampaignParts.receipt(d),
++		"saved_unix": float(d.get("saved_unix", 0.0)) if SaveManager._number(d.get("saved_unix")) else 0.0}
++
++
++static func _refuse(out: Dictionary, reason: String, detail: String) -> void:
++	(out["refusals"] as Array).append({"reason": reason, "detail": detail})
++
++
++## Rebuilds the index from the slot files in `dir`. Result keys:
++##   ok (bool), reason (first refusal or ""), refusals [{reason, detail}], slots {slot: evidence},
++##   worlds (production world records), current (int), campaign_parts (receipt or {}),
++##   profile (a dict CradleMode.from_dict accepts; only when ok).
++static func reconstruct(dir: String) -> Dictionary:
++	var out := {"ok": false, "reason": "", "refusals": [], "slots": {}, "worlds": [], "current": 0, "campaign_parts": {}}
++	var files := slot_files(dir)
++	var found := {}  # slot -> evidence of its loadable copy
++	for s: int in files:
++		if s in NOT_WORLD_SLOTS:
++			continue
++		var path := dir.path_join("slot_%d.save" % s)
++		var exts: Array = files[s]
++		if not ("" in exts or ".tmp" in exts):
++			_refuse(out, "orphan_copy", "slot %d has only %s (production ignores it as an erased game's leftover)" % [s, str(exts)])
++			(out["slots"] as Dictionary)[s] = {"conflict": "orphan copy", "planet": -1}
++			continue
++		# Every readable copy must tell the same story.
++		var seen: Array = []
++		for ext: String in ["", ".tmp", SaveManager.BACKUP_EXT]:
++			if ext not in exts:
++				continue
++			var d := SaveManager.read_dict(path + ext)
++			if d.is_empty() or not SaveManager.well_formed(d):
++				continue
++			var e := evidence(d)
++			e["copy"] = ext
++			seen.append(e)
++		var main := SaveManager.read_world(path)  # what load_game and Continue would use
++		if main.is_empty() or seen.is_empty():
++			_refuse(out, "unreadable_slot", "slot %d has files %s but no loadable copy" % [s, str(exts)])
++			(out["slots"] as Dictionary)[s] = {"conflict": "unreadable", "planet": -1}
++			continue
++		var ev := evidence(main)
++		(out["slots"] as Dictionary)[s] = ev
++		if ev.has("conflict"):
++			_refuse(out, "copies_disagree", "slot %d: %s" % [s, ev["conflict"]])
++			continue
++		var bad := false
++		for e: Dictionary in seen:
++			if e.has("conflict") or int(e["index"]) != int(ev["index"]) or int(e["planet"]) != int(ev["planet"]):
++				_refuse(out, "copies_disagree", "slot %d%s says %s, its loadable copy %s" % [s, e["copy"], str(e.get("conflict", [e.get("index"), e.get("planet")])), str([ev["index"], ev["planet"]])])
++				bad = true
++				break
++		if bad:
++			continue
++		if int(ev["planet"]) < 0:
++			_refuse(out, "planet_unknown", "slot %d (world %d) names no planet" % [s, int(ev["index"])])
++			continue
++		found[s] = ev
++	# One slot per planet and per place in the order.
++	var by_index := {}
++	var by_planet := {}
++	for s: int in found:
++		var i := int(found[s]["index"])
++		var k := int(found[s]["planet"])
++		if by_planet.has(k):
++			_refuse(out, "same_planet", "slots %d and %d are both %s" % [int(by_planet[k]), s, Homeward.planet_def(k).get("id", "?")])
++		by_planet[k] = s
++		if by_index.has(i):
++			_refuse(out, "same_order", "slots %d and %d both claim world %d" % [int(by_index[i]), s, i])
++		by_index[i] = s
++	if not by_index.has(0):
++		_refuse(out, "home_missing", "no loadable Verdance home slot (world 0)")
++	var order: Array = by_index.keys()
++	order.sort()
++	for n: int in order.size():
++		if int(order[n]) != n:
++			_refuse(out, "order_gap", "world %d is missing (found %s)" % [n, str(order)])
++			break
++	# The newest Parts receipt (CampaignParts.recover's rule: a copy's own slot must be on it).
++	var best := {}
++	var top := -1
++	var top_slots: Array = []
++	for s: int in found:
++		var r: Dictionary = found[s]["receipt"]
++		if not r.is_empty() and s in (r["slots"] as Array) and int(r["rev"]) > int(best.get("rev", 0)):
++			best = r
++	for s: int in found:
++		var r: Dictionary = found[s]["receipt"]
++		var rev := int(r.get("rev", 0))
++		if rev > top:
++			top = rev
++			top_slots = [s]
++		elif rev == top:
++			top_slots.append(s)
++	if found.size() > 1 or not best.is_empty():
++		if best.is_empty():
++			_refuse(out, "no_receipt", "several worlds but no Parts receipt to link them")
++		else:
++			for s: int in best["slots"]:
++				if not found.has(s):
++					_refuse(out, "receipt_missing_slot", "the newest receipt (rev %d) names slot %d, which is not recovered" % [int(best["rev"]), s])
++					(out["refusals"] as Array)[-1]["slot"] = s
++			for s: int in found:
++				if s not in (best["slots"] as Array):
++					_refuse(out, "slot_outside_receipt", "slot %d is not on the newest receipt %s" % [s, str(best["slots"])])
++	# The current world: the newest stamped checkpoint; unstamped worlds by save time.
++	var cur_slot := -1
++	if top > 0:
++		if top_slots.size() > 1:
++			_refuse(out, "current_ambiguous", "slots %s share receipt rev %d" % [str(top_slots), top])
++		else:
++			cur_slot = int(top_slots[0])
++	elif not found.is_empty():
++		var newest := -1.0
++		var tie := false
++		for s: int in found:
++			var t := float(found[s]["saved_unix"])
++			if t > newest:
++				newest = t
++				cur_slot = s
++				tie = false
++			elif t == newest:
++				tie = true
++		if tie and found.size() > 1:
++			_refuse(out, "current_ambiguous", "no receipts and equal save times")
++	if not (out["refusals"] as Array).is_empty():
++		out["reason"] = str(out["refusals"][0]["reason"])
++		return out
++	out["worlds"] = _records(found, order)
++	out["current"] = int(found[cur_slot]["index"]) if cur_slot >= 0 else 0
++	out["campaign_parts"] = best
++	var p := {"version": CradleMode.PROFILE_VERSION, "current": out["current"], "worlds": (out["worlds"] as Array).duplicate(true)}
++	if not best.is_empty():
++		p[CradleMode.CampaignParts.KEY] = best.duplicate(true)
++	out["profile"] = p
++	out["ok"] = true
++	return out
++
++
++## World records in order, built by the production constructors on a scratch profile.
++static func _records(found: Dictionary, order: Array) -> Array:
++	var keep_profile := CradleMode.profile
++	var keep_persist := CradleMode.persist
++	CradleMode.persist = false  # _next_slot must not look at the disk; the slot is set below
++	CradleMode.profile = CradleMode.default_profile()
++	var slot_of := {}
++	for s: int in found:
++		slot_of[int(found[s]["index"])] = s
++	(CradleMode.worlds()[0] as Dictionary)["slot"] = int(slot_of[0])
++	for n: int in range(1, order.size()):
++		var s := int(slot_of[n])
++		var w := Homeward.make_planet_world(int(found[s]["planet"]))
++		w["slot"] = s
++		w.erase("started_unix")  # not known: the original start time is not in the slot
++	var ws: Array = CradleMode.worlds().duplicate(true)
++	CradleMode.profile = keep_profile
++	CradleMode.persist = keep_persist
++	return ws
++
++
++## The fields of a world record that identify it (what the recovery must get exactly right).
++const IDENTITY: Array[String] = ["index", "seed", "slot", "name", "type", "modifiers", "planet"]
++
++
++static func identity(worlds: Array) -> Array:
++	var out: Array = []
++	for w: Variant in worlds:
++		var row := {}
++		for k: String in IDENTITY:
++			var v: Variant = (w as Dictionary).get(k)
++			row[k] = int(v) if v is float else v
++		out.append(row)
++	return out
++
++
++## Unlisted slot files that could hold planet k (k = -1: any planet). Used by the proposed
++## flight guard: a new world for k must not be made while one of these is on disk.
++static func could_hold(r: Dictionary, listed_slots: Array) -> Dictionary:
++	var out := {}
++	for s: Variant in r.get("slots", {}):
++		if int(s) in listed_slots:
++			continue
++		var e: Dictionary = r["slots"][s]
++		out[int(s)] = int(e.get("planet", -1)) if not e.has("conflict") else -1
++	return out

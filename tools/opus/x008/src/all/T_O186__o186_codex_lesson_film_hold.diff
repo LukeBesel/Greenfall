@@ -1,0 +1,16 @@
+diff --git a/systems/achievements.gd b/systems/achievements.gd
+index c32683c..351ae1b 100644
+--- a/systems/achievements.gd
++++ b/systems/achievements.gd
+@@ -200,8 +200,10 @@ func _codex_lesson(found: Array[String]) -> String:
+ 		# The landing report has two lines with a pause in between.
+ 		if GameState.flags.has("wren_gantry"):
+ 			return ""
++		# Also on the first try while a film holds the bar: the film can end in a
++		# scene change (an interplanet climb-out) that drops the held line with its bar.
+ 		var bar := Subtitles.current
+-		if delayed and is_instance_valid(bar) and not bar.story_toast_ready():
++		if (delayed or Subtitles.film_holds_toasts) and is_instance_valid(bar) and not bar.story_toast_ready():
+ 			return ""
+ 	GameState.flags.erase("codex_lesson_pending")
+ 	return Codex.lesson_text(Codex.entry(key)) if delayed and key != "" else lesson

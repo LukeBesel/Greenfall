@@ -1,0 +1,34 @@
+diff --git a/story/waypoint.gd b/story/waypoint.gd
+index cfd6c1d..0f720af 100644
+--- a/story/waypoint.gd
++++ b/story/waypoint.gd
+@@ -539,6 +539,7 @@ func _track_nav(orb: SliceOrbit, here: Vector3, space: Rect2, has: bool, delta:
+ 			_nav.personal_angle = Badge.Navigator.angle(home_direction(here, compass_turn(here, pin), cam.global_basis))
+ 			var pet := personal_label()
+ 			_nav.personal = (pet + "  " if pet != "" else "") + Badge.distance_text(metres)
++			_nav.pin_yields = personal_pet() == "" and pet != ""  # an automatic CD clue, not a choice
+ 	_nav.scan(orb.crews.crew if orb.crews else null, here, cam.global_basis, delta)
+ 	_nav.show()
+ 	_nav.queue_redraw()
+diff --git a/story/waypoint_badge.gd b/story/waypoint_badge.gd
+index 84bf10d..3931315 100644
+--- a/story/waypoint_badge.gd
++++ b/story/waypoint_badge.gd
+@@ -245,6 +245,8 @@ class Navigator extends Control:
+ 	var home := ""
+ 	var personal := ""
+ 	var personal_angle := 0.0
++	## The pin was placed for the player (a USB CD clue), not chosen: the goal keeps its entry.
++	var pin_yields := false
+ 	var route_angle := 0.0
+ 	var home_angle := 0.0
+ 	var contacts: Array[Vector2] = []
+@@ -344,6 +346,8 @@ class Navigator extends Control:
+ 		elif _preferred == "" or absf(home_m - goal_m) > TIE_M:
+ 			_preferred = "home" if home_m < goal_m else "goal"
+ 		pins.append_array([base, goal] if _preferred == "home" else [goal, base])
++		if pin_yields:
++			pins.push_back(pins.pop_front())
+ 		var result: Array[Dictionary] = []
+ 		for pin: Dictionary in pins:
+ 			if pin.label == "":

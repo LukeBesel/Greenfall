@@ -1,0 +1,15 @@
+--- a/planet/orbit/orbit_planet.gd
++++ b/planet/orbit/orbit_planet.gd
+@@ -60,8 +60,10 @@
+ 		grid = SphereGrid.for_freq(f, GlobeSpec.HEX_M)
+ 		stats["grid_load_ms"] = Time.get_ticks_msec() - t0  # [orbE]
+ 		var lv: int = SphereGrid.level_of_freq(f)
+-		# The survey runs on the same cells: level grids keep their GeoSphere, others share this grid.
+-		planet = PlanetData.new(seed_value, lv, GlobeSpec.HEX_M) if lv >= 0 else PlanetData.new(seed_value, 0, GlobeSpec.HEX_M, GeoSphere.from_grid(grid))
++		# The survey runs on the same cells, read from this grid (same ids as GeoSphere; level grids
++		# used to generate and cache their own GeoSphere: 1.4 s on Verdance, 5.6 s on Anvil the
++		# first time, and an unversioned user://geosphere_<lv>.bin after). [O052]
++		planet = PlanetData.new(seed_value, maxi(lv, 0), GlobeSpec.HEX_M, GeoSphere.from_grid(grid))
+ 		terrain = SphereTerrain.new(grid, seed_value)
+ 		planet.generate()
+ 		# The survey's elevation lifts the macro terrain: lakes sit low, hills read from Command view.

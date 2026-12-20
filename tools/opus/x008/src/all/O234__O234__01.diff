@@ -1,0 +1,17 @@
+--- a/story/goals.gd
++++ b/story/goals.gd
+@@ -376,7 +376,13 @@ func complete(i: int) -> void:
+ 		_return_pending = true
+ 	var r: Dictionary = reward_of(i)
+ 	for k: String in r:
+-		if float(r[k]) > 0.0:
++		if float(r[k]) <= 0.0:
++			continue
++		# [O234] A goal reward counts as earned but not as production: like requests, events and
++		# levels it must not raise the income window that the next request or event quote reads.
++		if Currencies.canonical(k) == Currencies.CUBES:
++			GameState.award_scaled_cubes(float(r[k]))
++		else:
+ 			GameState.add_currency(k, BigNum.from_float(float(r[k])))
+ 	GameState.inc_stat("goals_completed")
+ 	if not quiet:

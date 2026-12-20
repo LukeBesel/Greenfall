@@ -1,0 +1,21 @@
+--- a/systems/tunes.gd
++++ b/systems/tunes.gd
+@@ -826,7 +826,8 @@ static func pick_main_rule(pool: Array[String], recent: Array, rng: RandomNumber
+ 	var main_ok: bool = main in pool and last != main
+ 	if main_ok and (others.is_empty() or rng.randf() < share):
+ 		return main
+-	return _weighted(others, recent, rng, w)
++	var id: String = _weighted(others, recent, rng, w)
++	return main if main_ok and id == last else id  # the only other song just played: the main theme
+ 
+ 
+--- a/audio/tunes_director.gd
++++ b/audio/tunes_director.gd
+@@ -267,6 +267,8 @@ func _select_radio_song(id: String) -> void:
+ 			_fade_all(1.5)
+ 			slot["target"] = 1.0
+ 			_main = i
++			if recent.is_empty() or recent[recent.size() - 1] != id:
++				recent.append(id)  # heard again: the shuffle must not pick it next
+ 			return
+ 	_start(id, 1.5)

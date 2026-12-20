@@ -1,0 +1,63 @@
+--- a/autoload/GameState.gd
++++ b/autoload/GameState.gd
+@@ -430,6 +430,26 @@
+ 		cur[k] = (currencies[k] as BigNum).serialize()
+ 	# The stamp is for the title screen and Steam Cloud ("which file is newer"), nothing else.
+ 	saved_unix = Time.get_unix_time_from_system()
++	# [O055] A read-only garden (Garden.persist_sparse, made fresh for each save and never changed
++	# after) is shared with the save thread, not deep-copied: on a planted planet the copy was
++	# 100+ ms of the autosave's frame. The copy keeps its key and place.
++	var gd: Variant = world.get("garden")
++	if gd is Dictionary and (gd as Dictionary).is_read_only():
++		world["garden"] = null
++		var d: Dictionary = _to_dict(cur)
++		world["garden"] = gd
++		var hubs: Array = [d["world"]]
++		hubs.append_array((d["districts"] as Dictionary).values())
++		if (d["orbit"] as Dictionary).get("hub_worlds") is Dictionary:
++			hubs.append_array((d["orbit"]["hub_worlds"] as Dictionary).values())
++		for h: Variant in hubs:
++			if h is Dictionary and (h as Dictionary).has("garden") and h["garden"] == null:
++				h["garden"] = gd
++		return d
++	return _to_dict(cur)
++
++
++func _to_dict(cur: Dictionary) -> Dictionary:
+ 	return {
+ 		"version": SAVE_VERSION,
+ 		"created_unix": created_unix,
+--- a/plants/garden.gd
++++ b/plants/garden.gd
+@@ -648,7 +648,11 @@
+ 		r["sowing"] = {"cells": _sow_cells.slice(_sow_at), "dt": _sow_dt, "elapsed": _auto_t}
+ 	var beds: Array = persist_beds()  # [v8seed]
+ 	if not beds.is_empty():
+-		r["beds"] = beds
++		r["beds"] = beds.duplicate(true)  # [O055] never the live _saved_beds
++	# [O055] Made fresh for this save and never changed after: read-only, so GameState.to_dict
++	# can hand it to the save thread without a deep copy (100-180 ms on a planted planet).
++	out.make_read_only()
++	r.make_read_only()
+ 	return r
+ 
+ 
+--- a/tests/test_garden_save.gd
++++ b/tests/test_garden_save.gd
+@@ -203,6 +203,7 @@
+ 	assert_true(g.persist().cells.is_empty())
+ 	# An old three-column cell loads with no partial growth. A cell whose
+ 	# slots cannot be materialized still needs to survive the next save.
++	latest = latest.duplicate(true)  # [O055] a snapshot is read-only: edit a copy
+ 	latest.cells["1"].pop_back()
+ 	latest.cells["3"] = first.cells["1"].duplicate()
+ 	GameState.world = {"garden": latest}
+@@ -252,7 +253,7 @@
+ 		g.slot_stage[slot] = h % 4
+ 		g.slot_water[slot] = 2.75
+ 		g.slot_progress[slot] = 0.375
+-	var saved := g.persist()
++	var saved := g.persist().duplicate(true)  # [O055] a snapshot is read-only: edit a copy
+ 	saved["beds"] = [[2, 1, 5.4]]
+ 	GameState.world = {"garden": saved}
+ 	var restored: Garden = autofree(QuietGarden.new())

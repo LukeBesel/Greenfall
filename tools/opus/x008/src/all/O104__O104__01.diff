@@ -1,0 +1,36 @@
+diff --git a/robots/sphere/sphere_fleet.gd b/robots/sphere/sphere_fleet.gd
+index 869c9370..ac75c128 100644
+--- a/robots/sphere/sphere_fleet.gd
++++ b/robots/sphere/sphere_fleet.gd
+@@ -115,18 +115,23 @@ func release_role(bay: BotBay, rid: String) -> String:
+ 		return ""
+ 	if rid == "finder" and count(rid) > 0:
+ 		return ""
+-	var role := join_crew(rid)
+-	if role != "":
+-		return role
+-	var paid: Variant = order.get("paid")
+-	if not paid is Dictionary or (float(paid.get("parts", 0)) <= 0 and float(paid.get("cubes", 0)) <= 0):
+-		return ""
++	# Count the Bay's own yard, not the one Lumi stands nearest.
+ 	var hub := crew.nearest_hub(crew.grid.centers[crew.grid.cell_at(bay.build_point())])
+ 	var counts := {}
+-	var limit := crew_cap()
+ 	for unit: Dictionary in crew.hub_robots(hub):
+ 		counts[unit.role] = int(counts.get(unit.role, 0)) + 1
+-		if counts[unit.role] > limit:
++	var limit := crew_cap()
++	var jobs: Array[String] = [crew_of_type(rid)]
++	if str(Economy.robots[rid].get("role", "")) == "any":
++		jobs = AUTO_JOBS if AutoGrow.on() else MULTI_JOBS
++	for j: String in jobs:
++		if int(counts.get(j, 0)) < limit:
++			return j
++	var paid: Variant = order.get("paid")
++	if not paid is Dictionary or (float(paid.get("parts", 0)) <= 0 and float(paid.get("cubes", 0)) <= 0):
++		return ""
++	for role: String in counts:
++		if counts[role] > limit:
+ 			return ""
+ 	return crew_of_type(rid)
+ 

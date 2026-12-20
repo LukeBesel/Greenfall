@@ -1,0 +1,14 @@
+--- a/systems/remote_progress.gd
++++ b/systems/remote_progress.gd
+@@ -515,7 +515,10 @@ static func arrive(crews: OrbitCrews) -> Dictionary:
+ 		w.erase(k)
+ 	if had and not CradleMode.save_profile() and CradleMode.persist:
+ 		_dirty = true  # retry the claim alongside the next save
+-	_snaps.clear()  # [away] a new world is up: the other saves are read again when asked
++	# [O209] Keep the other worlds' snapshots: each is keyed by its save's path and mtime, and a
++	# world's save is only written while Lumi is on it, so only the world just left (saved on
++	# departure, new mtime) is read again. Clearing them all re-read every other save on the first
++	# map or telescope view after each landing (Anvil's alone is 11 M characters of JSON).
+ 	_gains.clear()
+ 	if not eligible:
+ 		return {}

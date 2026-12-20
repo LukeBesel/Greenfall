@@ -1,0 +1,59 @@
+diff --git a/story/objectives.gd b/story/objectives.gd
+index 737c533..c7111f7 100644
+--- a/story/objectives.gd
++++ b/story/objectives.gd
+@@ -524,8 +524,17 @@ static func home_route(at_yard: bool, local_done: bool = false) -> Dictionary:
+ 		for k: int in Homeward.planets().size():
+ 			if not Homeward.restored(k):
+ 				var here := Homeward.current_planet()
+-				if not local_done or here < 0 or not StoryArc.full():
++				if not local_done or here < 0:
+ 					return {}
++				if not StoryArc.full():
++					# Away crews can open a gate while Lumi is elsewhere. Once this world
++					# is finished, send her to collect that gift.
++					var owed := StoryArc.owed_gift(here) if here > 0 and Homeward.restored(here) else -1
++					if owed < 0:
++						return {}
++					return {"id": "home_restore", "type": "ending", "_ending": true, "_home_route": true,
++						"text": TranslationServer.translate("Fly to %s") % Homeward.planet_name(owed),
++						"desc": StoryArc.gives_text(owed)}
+ 				# The local story can end at 15%. A return visit still
+ 				# needs a land target until the planet is finished.
+ 				var work := {"id": "home_restore", "_home_route": true}
+diff --git a/systems/story_arc.gd b/systems/story_arc.gd
+index cdb8d8f..8809fc2 100644
+--- a/systems/story_arc.gd
++++ b/systems/story_arc.gd
+@@ -142,12 +142,29 @@ static func route_hint() -> String:
+ 
+ 
+ ## The compact card and the expanded explanation must agree on where to fly.
++## Every tool comes from a later world, so a world that every tool already lifts (cap 100%) can
++## be finished in one visit. Prefer those, lowest credit first, and keep Verdance for last: the
++## Homeward rocket is built there. Otherwise the lowest credit, as before.
+ static func next_unfinished() -> int:
+ 	var next_world: int = -1
++	var ready: int = -1
+ 	for k: int in Homeward.planets().size():
+-		if not Homeward.restored(k) and (next_world < 0 or Homeward.stored_pct(k) < Homeward.stored_pct(next_world)):
++		if Homeward.restored(k):
++			continue
++		if next_world < 0 or Homeward.stored_pct(k) < Homeward.stored_pct(next_world):
+ 			next_world = k
+-	return next_world
++		if k > 0 and Homeward.cap_for(k) >= 1.0 and (ready < 0 or Homeward.stored_pct(k) < Homeward.stored_pct(ready)):
++			ready = k
++	return ready if ready >= 0 else next_world
++
++
++## A visited world whose gate already reads open but whose gift never reached the meters: its
++## crews crossed the gate while Lumi was away. Landing there plays its exit beat. -1 if none.
++static func owed_gift(here: int) -> int:
++	for k: int in Homeward.planets().size():
++		if k != here and Homeward.world_of(k) >= 0 and not given(k) and leave_open(k):
++			return k
++	return -1
+ 
+ 
+ static func reason(k: int) -> String:

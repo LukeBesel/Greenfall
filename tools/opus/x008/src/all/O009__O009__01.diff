@@ -1,0 +1,19 @@
+--- a/story/homecoming.gd
++++ b/story/homecoming.gd
+@@ -94,12 +94,14 @@ func play() -> void:
+ 	# Cine.end restores controls and fades back to the play camera. Have
+ 	# Lumi in place before either that fade or the credits fade reveals him.
+ 	_land_lumi()
+-	Homeward.save()
+ 	await _c.end()
+ 	_c = null
+ 	# Homeward.save persists the profile only. After the launch lock clears,
+-	# checkpoint the world's last seed and ending flags before the roll.
++	# checkpoint the world's last seed and ending flags before the roll, and
++	# only then the profile's "done": a quit between the two writes must
++	# leave the ending to replay, never "done" with no finale or credits.
+ 	SaveManager.save_game()
++	Homeward.save()
+ 	Audio.music_sting("level_up")
+ 	var roll: CreditsRoll = CreditsRoll.play(world)
+ 	await roll.finished

@@ -1,0 +1,35 @@
+diff --git a/ui/bench_lists.gd b/ui/bench_lists.gd
+index 2149c2b..b8bec14 100644
+--- a/ui/bench_lists.gd
++++ b/ui/bench_lists.gd
+@@ -178,12 +178,18 @@ static func _first_hire_budget(world: Node, rows: Array) -> void:
+ 	if bill.is_empty() or not GameState.can_afford_all(bill):
+ 		return
+ 	for item: Dictionary in rows:
+-		if item.state != "ready":
++		# The Bay row is the bill itself while the job is to build it.
++		if item.state != "ready" or item.get("id") == "bot_bay":
+ 			continue
+-		var short := Currencies.missing("cubes", float(bill.cubes) + float(item.price.get("cubes", 0)))
+-		if short > 0.0:
++		# Both halves of the bill: a Parts-only build can strand the hire too.
++		var gaps: Array[String] = []
++		for cid: String in ["cubes", "parts"]:
++			var short := Currencies.missing(cid, float(bill.get(cid, 0)) + float(item.price.get(cid, 0)))
++			if short > 0.0:
++				gaps.append(L10nFmt.amount(cid, short))
++		if not gaps.is_empty():
+ 			var note := _tr("After buying, you’ll need %s more for the Bot Bay.") if job.id == "bench2" else _tr("After buying, you’ll need %s more for Scoopie.")
+-			item["desc"] += "\n" + note % Currencies.local_amount(short)
++			item["desc"] += "\n" + note % ", ".join(gaps)
+ 
+ 
+ static func _base(world: Node) -> Array:
+@@ -372,6 +378,7 @@ static func builds(world: Node) -> Array:
+ 			out[-1]["spend_warning"] = warning
+ 		elif not ready_note.is_empty():
+ 			out[-1]["ready_note"] = ready_note
++	_first_hire_budget(world, out)
+ 	# [v1guide] Per category, at most LOCKED_SHOWN "? ?" rows (five locked yard rows hid the tower).
+ 	var kept: Array = []
+ 	for c: Array in BUILD_CATS:

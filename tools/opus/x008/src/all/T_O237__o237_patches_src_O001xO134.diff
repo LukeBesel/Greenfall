@@ -1,0 +1,27 @@
+diff --git a/systems/story_arc.gd b/systems/story_arc.gd
+index cdb8d8f8..5553ca26 100644
+--- a/systems/story_arc.gd
++++ b/systems/story_arc.gd
+@@ -131,13 +131,16 @@ static func route_hint() -> String:
+ 	var next_world := next_unfinished()
+ 	if next_world >= 0:
+ 		var share := Homeward.stored_pct(next_world)
+-		# The last tool can lift Verdance's ceiling while Lumi is away.
+-		# Match the map's survey until landing records the restoration.
+-		if next_world == 0 and Homeward.current_planet() > 0:
+-			share = Homeward.clean_share(0)
++		# Away crews (and, on Verdance, the last tool) can raise another world's share
++		# while Lumi is elsewhere. Match the map's survey until landing records it.
++		if Homeward.current_planet() >= 0 and next_world != Homeward.current_planet():
++			share = Homeward.clean_share(next_world)
+ 			if share >= 1.0:
+-				return TranslationServer.translate("Return to Landing Yard on Verdance")
+-		return TranslationServer.translate("Restore every planet. %s is %d%% clean.") % [Homeward.planet_name(next_world), floori(share * 100.0)]
++				# [O001 F1] Finished by its crews: landing records it, so say where to fly.
++				if next_world == 0:
++					return TranslationServer.translate("Return to Landing Yard on Verdance")
++				return TranslationServer.translate("Fly to %s") % Homeward.planet_name(next_world)
++		return TranslationServer.translate("Restore every planet. %s is %d%% clean.") % [Homeward.planet_name(next_world), floori(share * 100.0 + 1e-8)]
+ 	return TranslationServer.translate("Build the Homeward rocket at Landing Yard on Verdance.")
+ 
+ 

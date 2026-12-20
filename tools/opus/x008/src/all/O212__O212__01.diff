@@ -1,0 +1,23 @@
+--- a/ui/profile_picker.gd
++++ b/ui/profile_picker.gd
+@@ -53,9 +53,20 @@ func _ready() -> void:
+ 	UITheme.juice(_back)
+ 	foot.add_child(_back)
+ 	_rebuild()
++	go.connect(_lock_after_go)
++
++
++## [o212] A profile/world is chosen and the title is leaving: nothing here takes another confirm.
++## Enter and pad A together ran Continue twice, and in the 0.45 s fade the pad could still switch
++## to another profile (the game then loaded that one) or start over / delete in it.
++func _lock_after_go() -> void:
++	focus_behavior_recursive = Control.FOCUS_BEHAVIOR_DISABLED
++	mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED
+ 
+ 
+ func open_picker() -> void:
++	focus_behavior_recursive = Control.FOCUS_BEHAVIOR_INHERITED
++	mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_INHERITED
+ 	_subtitle.text = tr("Each profile has its own progress. Settings are shared.")
+ 	visible = true
+ 	modulate.a = 0.0

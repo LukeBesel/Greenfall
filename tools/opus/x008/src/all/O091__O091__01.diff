@@ -1,0 +1,39 @@
+diff --git a/story/eggs.gd b/story/eggs.gd
+index 89e7010..4b4d06a 100644
+--- a/story/eggs.gd
++++ b/story/eggs.gd
+@@ -90,9 +90,34 @@ func globe_eggs(data: Dictionary, planet: String, field_seed: int) -> Array[Stri
+ 	# Append only, so the seeded positions of the other curiosities stay put.
+ 	var frontier := EggPropsLate.globe_frontier(planet, hub_index)
+ 	ids.append_array(EggPropsLate.frontier_eggs(order, defs, frontier))
++	ids.append_array(orphan_eggs(order, defs, data, planet, field_seed, hub_index))  # [o091]
+ 	return ids
+ 
+ 
++## [o091] Campaign eggs that no hub of this planet draws for this field seed (with the shipped
++## seed 4471 no globe draws "weatherman", so the Curiosities page and the Museum could never fill).
++## Dealt round the hubs after the start hub, append only: every drawn egg keeps its seeded spot.
++static func orphan_eggs(all_ids: Array[String], all_defs: Dictionary, data: Dictionary, planet: String,
++		field_seed: int, hub: int) -> Array[String]:
++	var out: Array[String] = []
++	var n: int = SphereWork.hub_count(planet)
++	if n < 2 or hub <= 0:
++		return out
++	var drawn: Dictionary = {}
++	for h: int in n:
++		for id: String in district_eggs(all_ids, all_defs, h, field_seed + h * 977, int(data.get("per_district", 9)),
++				h != 0, "", int(data.get("wild_per_district", 4))):
++			drawn[id] = true
++	var k: int = 0
++	for id: String in all_ids:
++		if str(all_defs[id].get("where", "")) in ["frontier", "new_world"] or drawn.has(id):
++			continue
++		if 1 + k % (n - 1) == hub:
++			out.append(id)
++		k += 1
++	return out
++
++
+ func _setup_globe(data: Dictionary) -> void:
+ 	# [v5load] Behind the loading screen this plans and spawns across frames (the caller waits with
+ 	# BuildBudget.idle()); without a budget it runs in one go, as before.

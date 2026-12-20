@@ -1,0 +1,42 @@
+diff --git a/robots/sphere/sphere_crew.gd b/robots/sphere/sphere_crew.gd
+index 04ff7da..ad3d266 100644
+--- a/robots/sphere/sphere_crew.gd
++++ b/robots/sphere/sphere_crew.gd
+@@ -2430,14 +2430,19 @@ func _arrive(u: Dictionary) -> void:
+ 				cube.global_position = spots[k]
+ 			var rest: float = 0.0
+ 			var weighed := 0.0
++			var lumis := 0  # Lumi's own bales weighed on a scale
+ 			for k: int in range(spots.size(), cargo.size()):
+ 				if depot and (outpost or manual.has(str(k))):
+ 					weighed += float(manual.get(str(k), cargo[k]))
++					if manual.has(str(k)):
++						lumis += 1
+ 				else:
+ 					rest += float(cargo[k])
+ 			if depot and rest + weighed > 0.0:
+ 				weighed *= depot.sell_factor()
+ 				depot.cashed += cargo.size() - spots.size()
++				if lumis > 0 and _card_sells_bales():
++					GameState.inc_stat("cubes_cashed", lumis)
+ 				if outpost:
+ 					GameState.inc_stat("outpost_bales", cargo.size())
+ 				if u["bot"] and u.get("drop") != "conveyor":
+@@ -3434,6 +3439,17 @@ func depot_of(hub: int) -> int:
+ 
++## [O061] The card asks Lumi to sell bales (Tidewell "Sell three bales for Salt", which lands with
++## two Haul Bugs that adopt his bales after 3 s): his own bales a Haul Bug weighs for him count
++## for it. Any other time an automatic sale stays out of the manual count (stats.cubes_cashed).
++func _card_sells_bales() -> bool:
++	var ob: Variant = world.get("objectives") if is_instance_valid(world) else null
++	if not (ob is Object and (ob as Object).has_method("current")):
++		return false
++	var step: Dictionary = (ob as Object).call("current")
++	return step.get("type") == "stat" and step.get("key") == "cubes_cashed"
++
++
+ ## Record the final price in the yard's shift. A conveyor's scale handles
+ ## its own wallet credit and receipt when the bale actually reaches it.
+ func record_sale(hub: int, paid: float) -> void:
+ 	cashed += paid
+ 	var shift := _hub_log(hub)

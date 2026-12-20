@@ -1,0 +1,11 @@
+--- a/audio/tunes_director.gd
++++ b/audio/tunes_director.gd
+@@ -177,6 +177,10 @@ func _start_scratch() -> bool:
+ 	_crackle.play()
+ 	print("[tunes] scratched CD: %s (last play)" % scratch)
+ 	scratch_started.emit(scratch)
++	# The copy is spent. Write that now (on the autosave's worker thread): a crash before
++	# the next minute's autosave must not hand back a disc that has already been heard.
++	if not manual and scratch == id:
++		SaveManager.save_game(true, true)
+ 	return true

@@ -1,0 +1,42 @@
+--- a/autoload/SaveManager.gd
++++ b/autoload/SaveManager.gd
+@@ -389,7 +389,7 @@ const BROKEN_EXT: String = ".broken"
+ 
+ static func write_dict(path: String, d: Dictionary) -> bool:
+ 	var tmp: String = path + ".tmp"
+-	var bytes: PackedByteArray = JSON.stringify(d).to_utf8_buffer()
++	var bytes: PackedByteArray = json_bytes(d)
+ 	var f := FileAccess.open_compressed(tmp, FileAccess.WRITE, FileAccess.COMPRESSION_ZSTD)
+ 	if f == null:
+ 		push_error("Could not open save for writing: %s" % tmp)
+@@ -413,6 +413,30 @@ static func write_dict(path: String, d: Dictionary) -> bool:
+ 	return DirAccess.rename_absolute(tmp, path) == OK
+ 
+ 
++## [O207] The UTF-8 bytes of JSON.stringify(d), the same bytes, built one value at a time two levels
++## down (the save's keys, then each key of a dictionary under them, such as orbit's cells and
++## planet), so the whole save never exists as one String: Godot strings hold 4 bytes a character, and
++## that String was the largest allocation of a save (Anvil: 11.4 M characters, 45+ MB, more than the
++## rest of the write together; the autosave's worker thread peaked at +83 MB).
++static func json_bytes(d: Variant, depth: int = 2) -> PackedByteArray:
++	if depth <= 0 or not (d is Dictionary) or (d as Dictionary).is_empty():
++		return JSON.stringify(d).to_utf8_buffer()
++	var keys: Array = (d as Dictionary).keys()
++	for k: Variant in keys:
++		if not (k is String):  # mixed key types sort differently here than inside JSON.stringify
++			return JSON.stringify(d).to_utf8_buffer()
++	keys.sort()  # JSON.stringify's sort_keys order
++	var out := PackedByteArray([0x7B])  # {
++	for i: int in keys.size():
++		if i > 0:
++			out.append(0x2C)  # ,
++		out.append_array(JSON.stringify(keys[i]).to_utf8_buffer())
++		out.append(0x3A)  # :
++		out.append_array(json_bytes((d as Dictionary)[keys[i]], depth - 1))
++	out.append(0x7D)  # }
++	return out
++
++
+ ## A save file's dictionary, or the newest readable copy next to it when the file itself cannot be
+ ## read: the .tmp of a save cut off between its two renames, then the save before it (.bak).
+ ## {} when there is no save at `path` at all (a .bak alone is an erased game's leftover, not a save).

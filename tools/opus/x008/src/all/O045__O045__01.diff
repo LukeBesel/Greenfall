@@ -1,0 +1,47 @@
+diff --git a/robots/sphere/sphere_crew.gd b/robots/sphere/sphere_crew.gd
+index 04ff7da..f47277e 100644
+--- a/robots/sphere/sphere_crew.gd
++++ b/robots/sphere/sphere_crew.gd
+@@ -1196,9 +1196,42 @@ func _claim_in(from: int, hub: int, lim: float, role: String, who: String, zone:
+ 	var target := _free_target(from, hub, lim, role, zone, avoid, bank_goal, true)
+ 	if target >= 0 and role != "find":
+ 		_claimed[target] = who
++	if target >= 0 and role == "skim" and skim_band >= 0 and who != "" and zone.is_empty() and avoid.is_empty():
++		return _skim_near_base(from, hub, lim, who, target)
+ 	return target
+ 
+ 
++## [O045] A Skimmer serves the water closest to the base it spawned at (Lucas, 15 Dec). The plain
++## search takes the water nearest the boat, so a boat works its way out along a shore or across a
++## lake while water beside its base is still free. A pick more than `skim_band` rings outside the
++## innermost ring of free floating junk round its own base is swapped for the free water nearest
++## the boat within that band; nothing there keeps the pick. Painted water is untouched. -1: off.
++var skim_band: int = 2
++const SKIM_STEP_M := 17.35  # one hex ring, as region_m() counts it
++
++
++func _skim_near_base(from: int, hub: int, lim: float, who: String, pick: int) -> int:
++	var free := {}
++	var inner := 1 << 30
++	for c: int in grid.cells_around(hub, int(lim / SKIM_STEP_M) + 1):
++		if water_dirty(c) and grid.distance_m(c, hub) < lim and (c == pick or not _claimed.has(c)) and float(_skip.get(c, -1.0)) < _t:
++			var r := roundi(grid.distance_m(c, hub) / SKIM_STEP_M)
++			free[c] = r
++			inner = mini(inner, r)
++	if free.is_empty() or roundi(grid.distance_m(pick, hub) / SKIM_STEP_M) <= inner + skim_band:
++		return pick
++	var band := {}
++	for c: int in free:
++		if int(free[c]) <= inner + skim_band:
++			band[c] = true
++	release(pick)
++	var better := _claim_in(from, hub, lim, "skim", who, band)
++	if better >= 0:
++		return better
++	_claimed[pick] = who
++	return pick
++
++
+ ## Hiring probes and real workers share the route and empty-search caches.
+ ## Only the worker actually claims the result.
+ func _free_target(from: int, hub: int, lim: float, role: String, zone: Dictionary = {}, avoid: Dictionary = {}, bank_goal: bool = false, assigning: bool = false) -> int:

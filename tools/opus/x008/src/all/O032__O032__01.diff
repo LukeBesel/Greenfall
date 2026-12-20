@@ -1,0 +1,18 @@
+--- a/planet/sphere/sphere_grid.gd
++++ b/planet/sphere/sphere_grid.gd
+@@ -33,7 +33,7 @@
+-const CACHE_VERSION: int = 2
++const CACHE_VERSION: int = 3
+@@ -43,7 +43,7 @@
+-var tri_center := PackedVector3Array() # normalised triangle centroids (the polygon corners)
++var tri_center := PackedVector3Array() # triangle circumcentres on the unit sphere (the polygon corners = Voronoi vertices)
+@@ -382,7 +382,11 @@ func _build_topology() -> void:
+-		tri_center[f] = (centers[a] + centers[b] + centers[c]).normalized()
++		# [opus O032] The Voronoi vertex (circumcentre), not the centroid: cell_at picks the nearest
++		# centre, so its cell edges meet exactly here. The centroid sat up to 1.35 m off, and drawn
++		# polygons (ground, lakes, outlines) gave ~3% of each hex to a neighbour.
++		var cc: Vector3 = (centers[b] - centers[a]).cross(centers[c] - centers[a]).normalized()
++		tri_center[f] = cc if cc.dot(centers[a]) > 0.0 else -cc
+@@ -749,7 +753,7 @@
+-const FREQ_CACHE_VERSION: int = 1
++const FREQ_CACHE_VERSION: int = 2

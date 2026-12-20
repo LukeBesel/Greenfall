@@ -1,0 +1,16 @@
+diff --git a/systems/events.gd b/systems/events.gd
+index c761d14a..8f7afe98 100644
+--- a/systems/events.gd
++++ b/systems/events.gd
+@@ -202,6 +202,11 @@ func _paused() -> bool:
+ 		return true
+ 	if bool(world.get("launching")):
+ 		return true
++	# [O223] A rocket hop between bases is a rocket flight too: the clock waits, as it does for a
++	# launch to another planet (that world's save keeps the event as it was).
++	var sites := OrbitSites.of(world)
++	if sites and sites.hop and sites.hop.flying:
++		return true
+ 	if world.has_method("any_modal_open") and bool(world.call("any_modal_open")):
+ 		return true
+ 	var intro: Variant = world.get("intro")

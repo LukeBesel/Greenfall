@@ -1,0 +1,141 @@
+--- a/systems/remote_progress.gd
++++ b/systems/remote_progress.gd
+@@ -61,6 +61,20 @@
+ 
+ # --- Pure maths --------------------------------------------------------------------------
+ 
++## [O021] What every away sale on planet `pid` is multiplied by, from its own SiteManager.built
++## (a save's site_state.built): Hub.trade_mult()'s maths (sell_growth per restored far hub, over
++## pace) without reading the loaded scene, so another planet's estimate uses that planet's bases.
++static func away_trade_mult(pid: String, built: Array) -> float:
++	var c: Dictionary = (Hub._hub_cfg().get("far_hub", {}) as Dictionary).duplicate()
++	var po: Variant = Homeward.planet_def(Homeward.planet_index(pid)).get("far_hub", {})
++	if po is Dictionary:
++		c.merge(po as Dictionary, true)
++	var n: int = 0
++	for i: int in range(1, built.size()):
++		n += 1 if int(built[i]) != 0 else 0
++	return pow(float(c.get("sell_growth", 1.0)), float(n)) / maxf(0.05, float(c.get("pace", 1.0)))
++
++
+ ## Effective work seconds: elapsed plus the extra speed of a boost, never past the cap.
+ static func effective_seconds(elapsed_s: float, boost_s: float = 0.0, boost_mult: float = 1.0) -> float:
+ 	var e: float = maxf(elapsed_s, 0.0)
+@@ -282,11 +296,13 @@
+ 		clean[i] = 1
+ 		levels[i] = 1
+ 	var per_cell: float = dirty_u / dirty if dirty > 0.0 else SphereWork.UNITS_PER_CELL
++	var ss: Dictionary = od.get("site_state", {}) if od.get("site_state") is Dictionary else {}
++	var built: Array = ss.get("built", []) if ss.get("built") is Array else []
+ 	var hw: Dictionary = od.get("hub_worlds", {}) if od.get("hub_worlds") is Dictionary else {}
+ 	var h0: Dictionary = hw.get("0", {}) if hw.get("0") is Dictionary else {}
+ 	return {
+ 		"name": str(w.get("name", pid.capitalize())), "type": str(w.get("type", "")), "index": int(w.get("index", 0)),
+-		"planet_id": pid, "globe": true, "guessed": guessed,
++		"planet_id": pid, "globe": true, "guessed": guessed, "trade_mult": away_trade_mult(pid, built),
+ 		"saved_unix": float(d.get("saved_unix", 0.0)), "hub": 0, "hub_level": int(h0.get("hub_level", 1)),
+ 		"robots": robots, "hubs": hubs, "pct_ok": ok, "pct_n": n, "share": share,
+ 		"radius": PICTURE_RADIUS, "clean": clean, "levels": levels, "junk_hexes": land - done,
+@@ -419,7 +435,7 @@
+ ## What the crew on a saved world has earned since Lumi left it (live, for the telescope). A round
+ ## planet's save: estimate() (its crews' own regions, as arrive() will clean them).
+ static func pending(snap: Dictionary, w: Dictionary, extra_s: float = 0.0) -> Dictionary:
+-	# Landing before the minimum discards the whole stay, including any boost.
++	# Under the minimum the stay pays nothing yet; it is kept and adds to the next one (arrive()).
+ 	if away_s(w) + maxf(extra_s, 0.0) < min_away_s():
+ 		w = {}
+ 		extra_s = 0.0
+@@ -436,6 +452,9 @@
+ 	var t: float = minf(away_s(w) + maxf(extra_s, 0.0), CAP_S)
+ 	var fleet: Array = snap.get("robots", [])
+ 	var r: Dictionary = SphereWork.estimate(snap.get("hubs", []), t * boost_share(fleet, t, boost_used(w)), factor())
++	var m: float = float(snap.get("trade_mult", 1.0))  # [O021] the planet's own trade multiplier, as arrive() pays
++	r["cubes"] = float(r["cubes"]) * m
++	r["waiting_value"] = float(r["waiting_value"]) * m
+ 	r["elapsed"] = t
+ 	var n: int = int(snap.get("pct_n", 0))
+ 	r["gain"] = clampf(float(r["cells"]) / float(n), 0.0, 1.0) if n > 0 else 0.0
+@@ -511,8 +530,13 @@
+ 	var eligible := not claim.is_empty() and crews != null and crews.crew != null and not crews.crew.robots().is_empty()
+ 	if eligible:
+ 		w["landing_claim"] = claim
+-	for k: String in ["away_s", "boost_left_s", "boost_used_s"]:
+-		w.erase(k)
++	# [O021] Lucas, 15 Dec: short stays add up. A stay under min_away_s stays in the record and
++	# joins the next one (Lumi is on this world now, so tick() adds nothing to it meanwhile). A
++	# world without robots drops it: robots hired later never earn for time before they existed.
++	var short_kept: bool = claim.is_empty() and crews != null and crews.crew != null and not crews.crew.robots().is_empty()
++	if not short_kept:
++		for k: String in ["away_s", "boost_left_s", "boost_used_s"]:
++			w.erase(k)
+ 	if had and not CradleMode.save_profile() and CradleMode.persist:
+ 		_dirty = true  # retry the claim alongside the next save
+ 	_snaps.clear()  # [away] a new world is up: the other saves are read again when asked
+@@ -531,6 +555,13 @@
+ 	var res: Dictionary = crews.catch_up(minf(t, CAP_S) * boost_share(fleet, minf(t, CAP_S), bo), factor())
+ 	res["elapsed"] = minf(t, CAP_S)
+ 	res["pct_gain"] = maxf(0.0, sm.planet_fraction() - before) if sm != null else 0.0
++	# [O021] Lucas, 15 Dec: away pay gets the trade multiplier, like every crew sale at play:
++	# Hub.trade_mult()'s maths on this planet's own SiteManager (loaded just before arrive(), so
++	# Hub's once-a-frame count of the scene's sites could still be stale here).
++	var mult: float = away_trade_mult(sm.planet_id, Array(sm.built)) if sm != null else Hub.trade_mult()
++	res["cubes"] = float(res["cubes"]) * mult
++	res["waiting_value"] = float(res["waiting_value"]) * mult
++	res["trade_mult"] = mult
+ 	var pay: float = float(res["cubes"]) + float(res["waiting_value"])
+ 	if pay > 0.0:
+ 		GameState.add_away_cubes(pay)
+--- a/tests/test_remote_progress.gd
++++ b/tests/test_remote_progress.gd
+@@ -69,7 +69,8 @@
+ 	]
+ 	save.orbit.robots.robots = bots
+ 	var stay := {"away_s": 600.0}
+-	var expected := (10.0 * 0.5 + 30.0 * 1.5) * CrewRate.AVG_VALUE_PER_UNIT
++	# [O021] the saved planet's trade multiplier (no far base restored in this save)
++	var expected := (10.0 * 0.5 + 30.0 * 1.5) * CrewRate.AVG_VALUE_PER_UNIT * RemoteProgress.away_trade_mult("verdance", [])
+ 	var waiting := RemoteProgress.pending(RemoteProgress.snapshot_from_save(save), stay)
+ 	assert_eq(waiting.units, 40.0)
+ 	assert_eq(waiting.cubes, 0.0)
+@@ -665,7 +666,8 @@
+ 	var land_500: Dictionary = CrewRate.fleet_work([{"type": "scoopie", "tier": 1}, {"type": "haulbug", "tier": 0}], 3600.0, 1e9, RemoteProgress.factor())
+ 	var land_900: Dictionary = CrewRate.fleet_work([{"type": "scoopie", "tier": 0}], 3600.0, 1e9, RemoteProgress.factor())
+ 	assert_almost_eq(float(e["units"]), float(land_500["units"]) + float(land_900["units"]), 0.01, "each hub's crew on its own region, at factor()")
+-	assert_almost_eq(float(e["cubes"]) + float(e["waiting_value"]), float(land_500["cubes"]) + float(land_900["waiting_value"]), 0.01,
++	var m: float = float(s.get("trade_mult", 1.0))  # [O021] arrive() pays the planet's trade multiplier
++	assert_almost_eq(float(e["cubes"]) + float(e["waiting_value"]), (float(land_500["cubes"]) + float(land_900["waiting_value"])) * m, 0.01,
+ 		"hub 900 has no hauler: its bales wait (paid all the same)")
+ 	var capped: Dictionary = RemoteProgress.estimate(s, {"away_s": RemoteProgress.CAP_S * 3.0})
+ 	var at_cap: Dictionary = RemoteProgress.estimate(s, {"away_s": RemoteProgress.CAP_S})
+--- a/tests/test_campaign_parts.gd
++++ b/tests/test_campaign_parts.gd
+@@ -617,7 +617,8 @@
+ 	var result := RemoteProgress.arrive(crews)
+ 	var away := float(result.cubes) + float(result.waiting_value)
+ 	assert_eq(result.hubs.size(), 6)
+-	assert_almost_eq(away, 65383.7184, 0.0001)
++	# [O021] x the landed planet's trade multiplier (this fixture has no sites: Hub.trade_mult)
++	assert_almost_eq(away, 65383.7184 * float(result.trade_mult), 0.0001)
+ 	assert_almost_eq(float(GameState.stats.remote_cubes), away, 0.00001)
+ 	assert_almost_eq(GameState.get_currency("cubes").to_float(), wallet + away, 0.00001)
+ 	assert_almost_eq(GameState.production_earnings(), earned + away, 0.00001)
+--- a/tests/test_verdance_coverage.gd
++++ b/tests/test_verdance_coverage.gd
+@@ -91,7 +91,7 @@
+ 	assert_true(_globe.cells.is_dirty(edge))
+ 	var last := _crews.catch_up(3600, RemoteProgress.factor())
+ 	assert_eq(last.cleaned_land, PackedInt32Array([next, edge]))
+-	assert_almost_eq(float(first.cubes + last.cubes), float(all.cubes), 0.001)
++	assert_almost_eq(float(first.cubes + last.cubes) * RemoteProgress.away_trade_mult("verdance", []), float(all.cubes), 0.001)  # [O021]
+ 	assert_eq(_sites.planet_fraction(), 1.0)
+ 	assert_true(_globe.cells.is_dirty(outside))
+ 	assert_eq(_crews.catch_up(3600, RemoteProgress.factor()).cells, 0)
+@@ -132,7 +132,7 @@
+ 	assert_almost_eq(float(after.units), float(before.units) * 0.25, 0.001)
+ 	var arrival := _crews.catch_up(3600, RemoteProgress.factor())
+ 	assert_eq(arrival.cleaned_land, PackedInt32Array([two]))
+-	assert_almost_eq(float(arrival.cubes), float(after.cubes), 0.001)
++	assert_almost_eq(float(arrival.cubes) * RemoteProgress.away_trade_mult("verdance", []), float(after.cubes), 0.001)  # [O021]
+ 
+ 
+ func test_the_extra_land_does_not_change_lake_home_or_other_planet_ranges() -> void:
