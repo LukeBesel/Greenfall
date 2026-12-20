@@ -7,10 +7,10 @@ func test_basics() -> void:
 	var t0: int = Time.get_ticks_msec()
 	var w: Dictionary = Lab.world(7, 97)
 	gut.p("world ms %d chunks %d cells %d R %.1f" % [Time.get_ticks_msec() - t0, w.grid.chunk_count(), w.grid.cell_count(), w.grid.radius_m])
-	var s = Lab.streamer(self, w)
+	var s: SphereStreamer = Lab.streamer(self, w, 1, Lab.Probe, false, false)
 	var d: Vector3 = Lab.home_dir(w)
 	for alt: float in [6.0, 30.0, 400.0, 1400.0, 1600.0]:
-		s.set_centre("view", Lab.orbit_pos(w, d, 0.0, alt), SphereStreamer.VIEW)
+		Lab.view(s, w, d, alt)
 		var want: Dictionary = s.desired()
 		var n: Array = [0, 0, 0]
 		for c: int in want:
@@ -35,7 +35,7 @@ func test_basics() -> void:
 				job.want_collision = coll
 				job.run()
 				us.append(job.build_us / 1000.0)
-				bytes.append(Lab.Probe.job_bytes(job) / 1024.0)
+				bytes.append(Lab.Tally.job_bytes(job) / 1024.0)
 			gut.p("lod %d coll %s build ms: %s | result KiB: %s" % [lod, coll, Lab.summary(us), Lab.summary(bytes)])
 	s.free()
 	pass_test("measured")
