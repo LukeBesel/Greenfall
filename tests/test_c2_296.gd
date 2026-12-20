@@ -125,19 +125,30 @@ func test_c296_codex_keys_without_any_writer() -> void:
 	gut.p("[c296] codex gaps %s" % [by_cat])
 	assert_true(MAP.literal_writers("\"frontiers:").is_empty(), "no production code names a frontiers: key")
 	assert_true(MAP.literal_writers("FrontierDistrict.").is_empty(), "the frontier district node is absent")
-	assert_eq(gaps.size(), 21, "9 frontier pages + 12 biome-only landmark pages have no writer")
+	assert_eq(gaps.size(), 13, "9 frontier pages + 4 flat-biome-only landmark pages have no writer")
 	assert_eq(int(by_cat.get("frontiers", 0)), 9)
-	assert_eq(int(by_cat.get("landmarks", 0)), 12)
+	assert_eq(int(by_cat.get("landmarks", 0)), 4)
+	var lm_gaps: Array[String] = []
+	for r: Dictionary in gaps:
+		if str(r.id).begins_with("landmarks:"):
+			lm_gaps.append(str(r.id).get_slice(":", 1))
+	lm_gaps.sort()
+	assert_eq(lm_gaps, ["concrete_road_barrier_02", "dead_quiver_trunk", "tree_stump_01", "utility_box_01"] as Array[String])
+	# The 8 wrecks that only the flat biomes listed are rolled by the planets' own junk sets.
+	for id: String in ["old_drill_press", "old_military_compressor", "small_lpg_tank", "ocean_buoy", "wooden_crate_02", "portable_generator", "barrel_03", "namaqualand_rocks_01"]:
+		assert_false(MAP.globe_landmark_planets(id).is_empty(), "%s spawns on a globe" % id)
 	assert_false(OnePlanet.on(), "default campaign: every planet open, so these pages are listed")
 	if _fixed():
 		for r: Dictionary in gaps:
 			assert_false(Codex.shown().any(func(e: Dictionary) -> bool: return e["key"] == r.id), "FIXED %s not listed" % r.id)
 		assert_false(Codex.categories().any(func(c: Dictionary) -> bool: return c["id"] == "frontiers"), "FIXED no Frontiers tab")
-		assert_eq(Codex.total("landmarks"), 9, "FIXED landmarks page can fill")
-		assert_eq(Codex.total(), Codex.entries().size() - 21, "FIXED every listed page has a writer")
+		assert_eq(Codex.total("landmarks"), 17, "FIXED landmarks page can fill")
+		assert_eq(Codex.total(), Codex.entries().size() - 13, "FIXED every listed page has a writer")
+		GameState.flags["codex"] = ["landmarks:utility_box_01", "frontiers:thaw", "landmarks:ocean_buoy"]
+		assert_eq(Codex.count("*"), 1, "FIXED an old save's retired keys load but do not count")
 	else:
 		assert_eq(Codex.total("frontiers"), 9, "COUNTEREXAMPLE 9 listed frontier pages can never fill")
-		assert_eq(Codex.total("landmarks"), 21, "COUNTEREXAMPLE landmarks page lists 12 unreachable wrecks")
+		assert_eq(Codex.total("landmarks"), 21, "COUNTEREXAMPLE landmarks page lists 4 unreachable wrecks")
 
 
 func _fixed() -> bool:

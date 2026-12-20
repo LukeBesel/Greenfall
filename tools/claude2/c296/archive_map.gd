@@ -31,10 +31,10 @@ static func codex_writer_kind(key: String) -> String:
 		"relics":
 			return "systems/field_relics.gd reward"
 		"landmarks":
-			for d: Dictionary in Economy.landmarks_for(""):
-				if str(d["id"]) == id:
-					return "Codex.scan landmark within %.0f m" % Codex.LANDMARK_RANGE
-			return ""
+			var where: Array[String] = globe_landmark_planets(id)
+			if where.is_empty():
+				return ""
+			return "Codex.scan landmark within %.0f m on %s" % [Codex.LANDMARK_RANGE, ",".join(where)]
 		"sightings":
 			return "ui/telescope_view.gd" if id == "first_light" else ""
 		"homeward":
@@ -50,6 +50,40 @@ static func codex_writer_kind(key: String) -> String:
 		"frontiers":
 			return ""  # no production caller of Codex.unlock("frontiers:..") on 6762a034 (see C296 report)
 	return ""
+
+
+## The landmark ids a planet's globe can roll: SphereField._init sets Economy.landmarks_for("")
+## and OrbitPlanet._planet_junk replaces it with the planet's registered junk biome set landmarks
+## (PlanetLook.register_junk). Mirrors register_junk without the env's globe_junk mesh hook.
+static func globe_landmarks(pid: String) -> Array[String]:
+	var defs: Array = Economy.landmarks_for("")
+	var bid := str(PlanetLook.junk(pid).get("biome", ""))
+	if bid != "":
+		var bs: Dictionary = Economy.biome_set(bid)
+		if bs.is_empty():
+			var src: Variant = PlanetLook.junk(pid).get("set", {})
+			var path := str((src as Dictionary).get("path", "")) if src is Dictionary else ""
+			if path != "" and FileAccess.file_exists(path):
+				var v: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+				var key := str((src as Dictionary).get("key", ""))
+				if v is Dictionary and key != "":
+					v = (v as Dictionary).get(key, {})
+				if v is Dictionary:
+					bs = v
+		if bs.has("landmarks"):
+			defs = bs["landmarks"]
+	var out: Array[String] = []
+	for d: Dictionary in defs:
+		out.append(str(d["id"]))
+	return out
+
+
+static func globe_landmark_planets(id: String) -> Array[String]:
+	var out: Array[String] = []
+	for pid: String in Treasures.planets():
+		if id in globe_landmarks(pid):
+			out.append(pid)
+	return out
 
 
 ## Grep production code for a literal Codex key writer (used to prove the "frontiers" gap is real).
