@@ -252,3 +252,38 @@ static func wake_finds(uncapped: bool = false, with_salvage: bool = true, planet
 			"have": have, "finds": finds, "solo_finds": int(ceil(p / y - 0.000001)), "gift_parts": gift, "paid": paid,
 			"woken": HubPlan.woken(site), "lines": lines})
 	return out
+
+
+# --- C273 · finder (base / O030) vs Lumi manual harvest ------------------------------------------
+
+## Walks the Anvil wake ladder like wake_finds, but closes each Parts deficit with ONE source only:
+## "finder" (base cap), "o030" (uncapped finder) or "lumi" (HexSalvage.pay per first-clear hex,
+## production accumulator with carried fractions). Returns one row per wake with the action count.
+static func wake_actions(source: String, planet: String = "anvil") -> Array:
+	var out: Array = []
+	var sites := far_sites(planet)
+	for n: int in sites.size():
+		var site: int = sites[n]
+		var cost := HubPlan.wake_cost(planet)
+		var p := float(cost.get("parts", 0.0))
+		var acts := 0
+		var per := 0.0
+		if source == "lumi":
+			per = HexSalvage.per_hex()
+			while GameState.get_currency("parts").to_float() < p - 0.000001:
+				HexSalvage.pay()
+				acts += 1
+		else:
+			per = find_yield(n, source == "o030")
+			var deficit := maxf(0.0, p - GameState.get_currency("parts").to_float())
+			acts = int(ceil(deficit / per - 0.000001))
+			if acts > 0:
+				GameState.add_currency("parts", BigNum.from_float(float(acts) * per))
+		var cubes_short := maxf(0.0, float(cost.get("cubes", 0.0)) - GameState.get_currency("cubes").to_float())
+		if cubes_short > 0.0:
+			GameState.add_currency("cubes", BigNum.from_float(cubes_short))
+		var paid := GameState.spend_all(cost)
+		if paid:
+			HubPlan.wake(planet, site)
+		out.append({"n": n, "name": HubPlan.hub_name(planet, site), "parts": p, "per": per, "acts": acts, "paid": paid})
+	return out

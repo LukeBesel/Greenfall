@@ -212,3 +212,59 @@ func test_c272_find_supply_per_hub_region_on_anvil() -> void:
 	assert_gt(need, region, "base: the whole ladder needs more finds than one hub region holds, so the finder must work several regions")
 	assert_lt(need_u, region, "O030 uncapped: the whole ladder fits in one untouched region")
 	assert_lt(need, region * hubs, "but the whole ladder fits in the planet's regions if nothing else cleans them first")
+
+
+# --- C273 · O030 finder change vs manual harvest, identical seeds --------------------------------
+
+## Real finder, identical seeds: which cells it searches, how many, and the Parts it pays.
+## Run once on the base and once with the O030 diff applied: cells and finds must match, pay differs.
+func test_c273_real_finder_identical_seeds() -> void:
+	Lab.arrive(Lab.gear("bare"), 0.0)
+	for seed_: int in [7, 11, 29]:
+		for far: int in [5, 9, 19]:
+			var crew_r := _run_finder_cells(far, 150.0, seed_)
+			gut.p("[c273] seed=%d far=%d finds=%d parts=%.1f per_find=%.2f cells_hash=%d first=%s" % [seed_, far, int(crew_r.finds),
+				float(crew_r.parts), float(crew_r.parts) / maxf(1.0, float(crew_r.finds)), int(crew_r.hash), str(crew_r.first)])
+			assert_gt(int(crew_r.finds), 1, "finder works on seed %d" % seed_)
+			var per := float(crew_r.parts) / float(crew_r.finds)
+			var base := Lab.find_yield(far, false)
+			var o030 := Lab.find_yield(far, true)
+			assert_true(is_equal_approx(per, base) or is_equal_approx(per, o030), "pay per find is base %.0f or O030 %.0f, got %.2f" % [base, o030, per])
+
+
+func _run_finder_cells(far: int, secs: float, seed_: int) -> Dictionary:
+	var r := _run_finder(far, secs, seed_)
+	var crew: SphereCrew = null
+	for ch in get_children():
+		if ch is SphereCrew:
+			crew = ch
+	var keys: Array = crew.searched.keys() if crew else []
+	keys.sort()
+	r["hash"] = hash(keys)
+	r["first"] = keys.slice(0, 5)
+	return r
+
+
+## Actions per wake on Anvil's ladder: base finder / O030 finder / Lumi's first-clear salvage only.
+func test_c273_anvil_ladder_actions_finder_vs_lumi() -> void:
+	var res := {}
+	for src: String in ["finder", "o030", "lumi"]:
+		Lab.arrive(Lab.gear("bare"), 0.0)
+		res[src] = Lab.wake_actions(src)
+		for r: Dictionary in res[src]:
+			assert_true(r.paid, "%s: wake %d paid" % [src, int(r.n)])
+	var lines: PackedStringArray = []
+	var tot := {"finder": 0, "o030": 0, "lumi": 0}
+	for i: int in (res["finder"] as Array).size():
+		var row := "%d:%s P=%d" % [i, res["finder"][i].name, int(res["finder"][i].parts)]
+		for src: String in ["finder", "o030", "lumi"]:
+			var r: Dictionary = res[src][i]
+			tot[src] += int(r.acts)
+			row += " %s=%d(@%.1f)" % [src, int(r.acts), float(r.per)]
+		lines.append(row)
+	gut.p("[c273] totals finds base=%d finds O030=%d Lumi hexes=%d" % [tot.finder, tot.o030, tot.lumi])
+	for l in lines:
+		gut.p("[c273]   " + l)
+	var last := (res["finder"] as Array).size() - 1
+	assert_lt(int(tot.o030), int(tot.finder), "O030 needs fewer finds than base")
+	assert_gt(float(res["lumi"][last].per), 0.0, "Lumi salvage still pays at the last wake")
