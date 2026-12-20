@@ -164,16 +164,23 @@ func test_wall_080_needs_a_hop() -> void:
 
 
 func test_wall_090_keeps_him_out() -> void:
+	# 0.90 m is over the hop's reach (0.60 m + the 0.25 m his body rides up). The first oracle let
+	# him in here: rays grazing the wall's side faces made a phantom ledge part way up (see _top).
 	_pen(0.90, 0.0)
 	await _ticks(4)
 	var o: RefCounted = _oracle()
-	o.set_anchor(Vector3(0, R, -10.0), 0.25)
-	var r: Dictionary = o.reach(Vector3(0, R, -10.0))
-	gut.p(str(r))
-	gut.p(o.map(Vector3(6, R, -4.0), 2.0))
-	gut.p(o.map(Vector3(6, R, -16.0), 2.0))
-	return
-	await _case(0.90, 0.0, "none", true, false)
+	o.trace = true
+	var p := Vector3(0, R, -10.0)
+	for s: float in [0.5, 0.25, 0.125]:
+		o.set_anchor(p, s)
+		var r: Dictionary = o.reach(p)
+		if str(r["v"]) != "none":
+			var line: String = ""
+			for q: Vector2i in o.last_path:
+				line += "%s:%.2f " % [str(q), o.support(q)]
+			gut.p("[c206] way in at step %.3f: %s" % [s, line])
+		assert_eq(str(r["v"]), "none", "oracle at step %.3f (%s)" % [s, str(r)])
+	assert_false(await _drive_in(true), "the real motor, hopping, stays out (z %.2f alt %.2f)" % [lumi.global_position.z, lumi.sphere.altitude(lumi.global_position)])
 
 
 ## C208: a hoppable kerb between Lumi and a piece: the model's line of sight is blocked, the
@@ -192,3 +199,28 @@ func test_low_wall_blocks_the_line_of_sight_but_not_the_shipped_zone() -> void:
 	var d: Vector3 = piece - origin
 	var z: float = d.dot(lumi.forward())
 	assert_true(z > -0.3 and z <= lumi.stat("scoop_reach") and absf(d.dot(Vector3.UP)) <= 2.5, "inside the shipped scoop zone (z %.2f)" % z)
+
+	# With the line of sight asked for, the oracle finds the stand beyond the kerb (he walks round
+	# its end): reachable and clear, so this piece is not one the tool could not see.
+	var rl: Dictionary = o.reach_los(piece)
+	assert_true(bool(rl.get("clear", false)), "a clear stand exists round the kerb (%s)" % str(rl))
+
+
+## C208: a piece under a low deck (a slab 0.35 m up, its skirt down to the ground on all sides,
+## 0.6 m high in all: he can hop onto it). Every stand is within reach, none has a clear line.
+func test_piece_under_a_hoppable_deck_has_no_clear_line() -> void:
+	_box(Vector3(3.0, 0.25, 3.0), Vector3(0, 0.475, -4.0))          # the deck: 0.35 to 0.60 m
+	_box(Vector3(3.0, 0.35, 0.1), Vector3(0, 0.175, -2.55))         # skirts
+	_box(Vector3(3.0, 0.35, 0.1), Vector3(0, 0.175, -5.45))
+	_box(Vector3(0.1, 0.35, 3.0), Vector3(-1.45, 0.175, -4.0))
+	_box(Vector3(0.1, 0.35, 3.0), Vector3(1.45, 0.175, -4.0))
+	await _ticks(4)
+	var o: RefCounted = _oracle()
+	o.set_anchor(Vector3(0, R, -4.0))
+	var piece := Vector3(0, R + 0.05, -4.0)
+	var r: Dictionary = o.reach(piece)
+	assert_ne(str(r["v"]), "none", "within the scoop's reach from open ground or the deck (%s)" % str(r))
+	var rl: Dictionary = o.reach_los(piece)
+	assert_false(rl.is_empty())
+	assert_false(bool(rl.get("clear", true)), "no stand has a clear line to it (%s)" % str(rl))
+	assert_true(bool((rl.get("block", {}) as Dictionary).get("jumpable", false)), "and what is in the way is hoppable (%s)" % str(rl))

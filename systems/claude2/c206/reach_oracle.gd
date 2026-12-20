@@ -52,6 +52,9 @@ var is_terrain_fn: Callable = func(o: Object) -> bool:
 	return o is Node3D and ((o as Node).is_in_group("ground") or (o as Node3D).global_position.length() < 100.0)
 
 var queries: int = 0
+var trace: bool = false
+var last_path: Array[Vector2i] = []  # with `trace`: the last way in found (open ground first)
+var shut_nodes: int = 0              # nodes of the closed pockets met since it was last zeroed
 var nodes_made: int = 0
 var last: Dictionary = {}
 
@@ -169,6 +172,11 @@ func _top(g: Vector3, u: Vector3) -> float:
 		var h: float = ((hit["position"] as Vector3) - g).dot(u)
 		if h >= top - 0.005:
 			return -2.0
+		# A ray that meets a SIDE face (the radial up leans a few mm against a world-upright wall,
+		# so a ray grazing a face enters it part way down) has found no top to stand on: it is in
+		# the wall. Without this a 0.90 m wall grew a phantom 0.7 m ledge and was "hopped".
+		if (hit["normal"] as Vector3).dot(u) < 0.5:
+			return -2.0
 		return maxf(h, 0.0)
 	return 0.0
 
@@ -275,12 +283,17 @@ func escapes(v: Vector2i, from: Vector2i, mode: int) -> bool:
 		stack.append_array(nxt)
 	last = {"nodes": n, "capped": n >= max_nodes}
 	if out == null:
+		shut_nodes += parent.size()
 		for w: Vector2i in parent:  # each of these leads to v, so open ground reaches none of them
 			memo[w] = NOT
 		return false
 	var c: Vector2i = out
+	if trace:
+		last_path.clear()
 	while true:  # the way in: every node on it is reached from outside
 		memo[c] = ESC
+		if trace:
+			last_path.append(c)
 		if c == v:
 			break
 		c = parent[c]
@@ -311,17 +324,86 @@ func stand_nodes(p: Vector3) -> Array[Vector2i]:
 	return out
 
 
+var _offs: Array[Vector2i] = []
+var _offs_step: float = -1.0
+
+
+## Node offsets within the scoop's reach, nearest first.
+func _offsets() -> Array[Vector2i]:
+	if _offs_step == step:
+		return _offs
+	_offs_step = step
+	_offs = []
+	var k: int = ceili((scoop_reach + scoop_ahead) / step) + 1
+	for zi: int in range(-k, k + 1):
+		for xi: int in range(-k, k + 1):
+			_offs.append(Vector2i(xi, zi))
+	_offs.sort_custom(func(a: Vector2i, b: Vector2i) -> bool: return a.length_squared() < b.length_squared())
+	return _offs
+
+
 ## {"v": "walk" | "hop" | "none", "why": "" | "no_stand" | "shut", "stand": node, "stands": n}
+## Nearest stand first, and it stops at the first one that open ground reaches on foot, so a piece
+## on open ground costs a few nodes. "stands" (how many he could take it from) only when none led out.
 func reach(p: Vector3) -> Dictionary:
 	var c: Vector2i = node_of(p)
-	var st: Array[Vector2i] = stand_nodes(p)
-	if st.is_empty():
+	var d: Vector3 = p.normalized()
+	var lim: float = scoop_reach + scoop_ahead
+	var pr: float = p.length()
+	var cand: Array[Vector2i] = []
+	for o: Vector2i in _offsets():
+		var q: Vector2i = c + o
+		if (dir_of(q) * R).distance_to(d * R) > lim:
+			continue
+		var s: float = support(q)
+		if s < 0.0:
+			continue
+		if absf(pr - (_height(q) + s + scoop_up)) > scoop_band:
+			continue
+		if escapes(q, c, WALK):
+			return {"v": "walk", "why": "", "stand": q}
+		cand.append(q)
+	if cand.is_empty():
 		return {"v": "none", "why": "no_stand", "stands": 0}
+	if space != null:  # without colliders every support is the ground: a hop adds nothing
+		for q: Vector2i in cand:
+			if escapes(q, c, HOP):
+				return {"v": "hop", "why": "", "stand": q}
+	return {"v": "none", "why": "shut", "stands": cand.size()}
+
+
+## C208: reach() with the tool's line of sight: the nearest stand that open ground reaches (on foot
+## first, then with a hop) AND has a clear straight line from the scoop to the piece. {} when the
+## piece cannot be reached at all; else {"v", "stand", "clear": bool, "tried": n, "block": los() of
+## the nearest reachable stand when none is clear}.
+func reach_los(p: Vector3) -> Dictionary:
+	var c: Vector2i = node_of(p)
+	var d: Vector3 = p.normalized()
+	var lim: float = scoop_reach + scoop_ahead
+	var pr: float = p.length()
+	var first: Dictionary = {}
+	var tried: int = 0
 	for mode: int in [WALK, HOP]:
-		for q: Vector2i in st:
-			if escapes(q, c, mode):
-				return {"v": "walk" if mode == WALK else "hop", "why": "", "stand": q, "stands": st.size()}
-	return {"v": "none", "why": "shut", "stands": st.size()}
+		for o: Vector2i in _offsets():
+			var q: Vector2i = c + o
+			if (dir_of(q) * R).distance_to(d * R) > lim:
+				continue
+			var s: float = support(q)
+			if s < 0.0 or absf(pr - (_height(q) + s + scoop_up)) > scoop_band:
+				continue
+			if mode == HOP and escapes(q, c, WALK):
+				continue
+			if not escapes(q, c, mode):
+				continue
+			tried += 1
+			var hit: Dictionary = los(q, p)
+			if hit.is_empty():
+				return {"v": "walk" if mode == WALK else "hop", "stand": q, "clear": true, "tried": tried}
+			if first.is_empty():
+				first = {"v": "walk" if mode == WALK else "hop", "stand": q, "clear": false, "block": hit}
+	if not first.is_empty():
+		first["tried"] = tried
+	return first
 
 
 ## reach(), then again on finer grids before a piece is called unreachable (a 0.5 m grid misses a
