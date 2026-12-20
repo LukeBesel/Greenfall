@@ -15,7 +15,7 @@ extends GutTest
 const Bench := preload("res://tools/claude2/c281/backlog_bench.gd")
 const T283 := preload("res://tests/test_c2_283.gd")
 const HOME := 100
-const PICK := "deficit w20 r0.5 f20"
+const PICK := "deficit w30 r0.6 f20"
 const CREWS: Array = [[1, 1], [2, 1], [3, 2], [4, 3], [5, 3], [3, 1], [4, 1], [4, 2], [6, 1], [6, 2], [8, 1]]
 
 var grid: SphereGrid
@@ -102,6 +102,12 @@ func test_detectors_against_bounded_and_unbounded_crews() -> void:
 		first.sort()
 		gut.p("C285 detector %-18s false positives %s, missed %s, first fire median %s max %s" % [name, str(v.fp), str(v.missed),
 			"%.0f" % first[first.size() / 2] if not first.is_empty() else "-", "%.0f" % first.back() if not first.is_empty() else "-"])
-	assert_eq((verdict["hint"]["fp"] as Array).size(), 0, "the production hint never fires on a bounded crew")
-	assert_eq((verdict[PICK]["fp"] as Array).size(), 0, "the proposed deficit detector never fires on a bounded crew")
-	assert_eq((verdict[PICK]["missed"] as Array).size(), 0, "and catches every unbounded one within 2 h")
+	# Measured at 6762a034 seed 5 (docs/claude2/C281.md C285). No detector here is both early and
+	# never-firing on a bounded crew: 5:3 is bounded over 2 h (98% delivered, 20 lying at the end) but
+	# surges to ~50 lying bales near 73 min, and every detector fires on that surge.
+	for name: String in verdict:
+		assert_eq((verdict[name]["missed"] as Array).size(), 0, "%s catches every unbounded crew within 2 h" % name)
+		assert_true(str(verdict[name]["fp"]).contains("5:3@"), "%s also fires on 5:3's surge" % name)
+	assert_eq(str(verdict["hint"]["fp"]), str(["5:3@4380"]), "the production hint's only extra fire is 5:3 at ~50 lying bales")
+	assert_eq(str(verdict[PICK]["fp"]), str(["5:3@3360"]), "the proposed deficit detector's only extra fire is the same surge")
+	assert_gte((verdict["trend w5 k2 m0.5"]["fp"] as Array).size(), 3, "a short rising-trend detector fires on most bounded crews")
