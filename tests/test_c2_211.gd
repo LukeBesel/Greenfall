@@ -170,7 +170,8 @@ func test_m5_quality_and_haul() -> void:
 const ROBOT_ACTIONS := ["wake", "hire:scoopie", "hire:haulbug", "hire:finder", "tier:scoopie", "tier:haulbug",
 	"up:bot_scoopie_scoop_rate", "up:bot_scoopie_efficiency", "up:bot_scoopie_capacity", "up:bot_scoopie_speed",
 	"up:bot_haulbug_carry", "up:bot_haulbug_speed", "up:bot_finder_work_rate", "base"]
-const STEP_CAP_MIN := 600  ## simulated minutes stepped before the rest is extrapolated
+const STEP_CAP_MIN := 600
+var _cap_min := STEP_CAP_MIN  ## simulated minutes stepped before the rest is extrapolated
 
 
 func _fresh_tidewell() -> void:
@@ -203,7 +204,7 @@ func _run_path(label: String, plan: Array, novice: bool = false) -> Dictionary:
 	var money_min := -1  # first simulated minute at which the drive's money and Parts are both in the wallet
 	var idle_min := -1   # minute after which the crew cleaned nothing more
 	var need: Dictionary = price("drive")
-	while minutes < STEP_CAP_MIN:
+	while minutes < _cap_min:
 		if money_min < 0 and (novice or queue.is_empty()) and Hub.can_pay(need):
 			money_min = minutes
 		if _drive_ready():
@@ -280,20 +281,32 @@ func test_c213_wakes_to_mk_vi() -> void:
 	assert_gt(float(rows[0]["total_h"]), float(rows[1]["total_h"]), "one wake reaches Mk VI sooner than none")
 
 
-## C215: cheapest feasible path found by the plan grid, and one greedy novice path.
+## C215: cheapest feasible path found by a plan grid (replayed to the real drive purchase), and
+## one greedy novice path.
+func _rep(action: String, n: int) -> Array:
+	var out: Array = []
+	for i: int in n:
+		out.append(action)
+	return out
+
+
 func test_c215_cheapest_and_novice() -> void:
+	_cap_min = 900
 	var packs := {
-		"rate4": ["up:bot_scoopie_scoop_rate", "up:bot_scoopie_scoop_rate", "up:bot_scoopie_scoop_rate", "up:bot_scoopie_scoop_rate"],
-		"eff4": ["up:bot_scoopie_efficiency", "up:bot_scoopie_efficiency", "up:bot_scoopie_efficiency", "up:bot_scoopie_efficiency"],
-		"haul2": ["hire:haulbug", "hire:haulbug"],
-		"finder": ["hire:finder"],
+		"none": [],
+		"rate6": _rep("up:bot_scoopie_scoop_rate", 6),
+		"scoop3": _rep("hire:scoopie", 3),
+		"scoop3+rate6+haul2": _rep("hire:scoopie", 3) + _rep("up:bot_scoopie_scoop_rate", 6) + _rep("hire:haulbug", 2),
 	}
 	var best: Dictionary = {}
-	for n: int in [3, 4, 5]:
+	for n: int in [4, 5]:
 		for p: String in packs:
 			var row := _run_path("wakes%d+%s" % [n, p], _wakes(n) + packs[p])
-			if best.is_empty() or float(row["total_h"]) < float(best["total_h"]):
+			if bool(row["drive"]) and (best.is_empty() or int(row["minutes"]) < int(best["minutes"])):
 				best = row
-	print("[c211] cheapest of grid: %s total=%.1fh spent=%s" % [best["label"], best["total_h"], str(best["spent"])])
+	if not best.is_empty():
+		print("[c211] fastest of grid: %s drive bought at %d min, spent %s" % [best["label"], best["minutes"], str(best["spent"])])
 	var nov := _run_path("novice", [], true)
+	_cap_min = STEP_CAP_MIN
 	assert_gt(int(nov["n_buys"]), 0)
+	assert_false(best.is_empty(), "at least one grid plan bought the Mk VI drive inside 15 simulated hours")
