@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://du7cvpwi1q6mr"
+
+[deps]
+
+files=["res://tools/opus/o243/autoplay_wallet_6762a034.cubes.translation", "res://tools/opus/o243/autoplay_wallet_6762a034.rate.translation", "res://tools/opus/o243/autoplay_wallet_6762a034.parts.translation", "res://tools/opus/o243/autoplay_wallet_6762a034.hub.translation"]
+
+source_file="res://tools/opus/o243/autoplay_wallet_6762a034.csv"
+dest_files=["res://tools/opus/o243/autoplay_wallet_6762a034.cubes.translation", "res://tools/opus/o243/autoplay_wallet_6762a034.rate.translation", "res://tools/opus/o243/autoplay_wallet_6762a034.parts.translation", "res://tools/opus/o243/autoplay_wallet_6762a034.hub.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true
