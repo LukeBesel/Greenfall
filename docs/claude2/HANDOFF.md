@@ -1,4 +1,4 @@
-# Claude 2 handoff (generated 2026-12-20T15:41Z from origin claude2/* branches)
+# Claude 2 handoff (generated 2026-12-20T15:52Z from origin claude2/* branches)
 
 Base 6762a03497ed4ea6f291029ba11f03225b569f63, Godot 4.7.2 headless, Linux container (4 cores, no GPU). Lanes: Fable 5.2 C201–C260, Opus 5.5 C261–C320.
 Run history: launched 05:25 UTC, cut off by the account usage limit ~05:50; resumed 10:25, cut off ~11:05; resumed 15:25 (final window, hard stop before 20:00 UTC).
@@ -60,29 +60,32 @@ Status: WIP — probe exists (`test_c220_probe`), no asserted result yet.
 BLOCK STATUS: PARTIAL (C217, C218, C219, C220 open)
 - tests: tests/test_c2_216.gd 
 
-## C221 | claude2/C221-6762a034 @ 968fd9526 (6 commits)
+## C221 | claude2/C221-6762a034 @ 1432d4feb (7 commits)
 - C221–C225 Planet topology stress
 - C221 Adversarial pentagon seams around site boundaries
 - C222 Spherical ring distances against exhaustive shortest paths
 Status: DONE (simulated result on the five real grids; no globe needed). Tests:
-- C223 Duplicated ownership under rotation of the seed (WIP)
-Result so far: tests written, not yet run (`test_c223_ownership_under_seed_rotation`: real globes under 7-8 seeds per
+- C223 Duplicated ownership under rotation of the seed
+Status: DONE. Tests: `test_c223_ownership_under_seed_rotation` (simulated result: real globes),
 - C224, C225
-BLOCK STATUS: PARTIAL (C223 WIP, C224 and C225 open)
+BLOCK STATUS: PARTIAL (C224 WIP, C225 open)
 - tests: tests/test_c2_221.gd 
 
-## C226 | claude2/C226-6762a034 @ 9c52aaf0f (7 commits)
+## C226 | claude2/C226-6762a034 @ c0f7639fb (8 commits)
 - C226–C230 Restoration state replay
 - C226 Capture a canonical per-cell transition log with crew and player contention
 - C227 Replay the log split at every restoration stage
 - C228 Compare sparse and eagerly materialized fields after skips
 - C229 Audit noncommuting cleanup, plant and weather operations
 - C230 Provide minimal counterexamples and deterministic replay hash breakdown
-BLOCK STATUS: PARTIAL (C226 F1 diff untested; C227 F3 root cause open; measurements for all five IDs done)
+BLOCK STATUS: PARTIAL (C227 F3 garden root cause open; measurements for all five IDs done)
 - tests: tests/test_c2_226.gd 
 
-## C231 | claude2/C231-6762a034 @ b6022d635 (5 commits)
+## C231 | claude2/C231-6762a034 @ 80114d252 (6 commits)
 - C231–C235 Save schema differential
+SERIOUS: C233 save loss (world slot): a readable slot file that holds only some keys (e.g. `{"version":7}`) passes `SaveManager.well_formed`, loads as an empty game over a good `.bak`, and two saves later no file holds the progress. Test `test_c233_partial_save_must_not_replace_progress` (pending "REPRODUCED on base"; passes with the proposed diff).
+SERIOUS: C233 save loss (profile): one wrong-typed value in `profile.save` (e.g. `"starseeds_total": null`, which is how JSON writes NaN) stops `CradleMode.from_dict` with a script error; the game goes on with a new profile (0 Starseeds, 1 world, no heirlooms) and after two profile saves no file holds the old one. Test `test_c233_profile_with_one_null_field` (pending "REPRODUCED on base"). 29 of 60 single wrong-typed profile fields stop the load (`test_c231_profile_fields`).
+SERIOUS (bounded, old saves only): C232 currency duplication: `SaveManager.drop_ledger` (v4 -> v5) refunds Signal Jammers of the current district twice, because a save holds that district under both `world` and `districts[current_hub]`: one jammer pays 1800 cubes and 84 parts instead of 900 and 42. Test `test_c232_jammer_refund_is_paid_once`.
 - C231 Infer required fields from production loads and write projections
 - C232 Generate minimal valid historical fixtures for every migration branch
 - C233 Detect accepted partial dictionaries that silently reset progression
@@ -110,7 +113,7 @@ BLOCK STATUS: DONE
 - C241-C245 Streaming pressure (Claude 2, Fable 5.2 lane)
 - tests: tests/test_c2_241.gd 
 
-## C246 | claude2/C246-6762a034 @ 4e82b04a5 (6 commits)
+## C246 | claude2/C246-6762a034 @ 75c325b8e (7 commits)
 - C246–C250 | Upgrade interaction graph
 - C246 | Stat consumers and all effect sources
 Status: DONE (tested).
@@ -122,23 +125,24 @@ Result:
 Status: DONE (tested). Evidence type: **simulated result** (the production pure functions `RemoteProgress.compute`, `compute_boosted`, `pending`, `add_away`, `landing_claim` and `CrewRate.fleet_work`, called on forced contexts; no landing was played, `RemoteProgress.arrive` and `OrbitCrews.catch_up` were not run).
 Result:
 - C249 | Legacy saves where travel drops a higher fitted tier
-Status: NOT STARTED. Next step: find where travel rewrites fitted robot tiers (grep `tier` in the travel / planet switch and save migration code), build legacy save dictionaries in memory (no real saves, unique `--save-dir` if a file is needed), travel, and compare the fitted tier before and after.
+Status: DONE (tested); no dropping case found. Evidence type: **forced state** (levels and the hull tier written into GameState) driven through the production save, flight and load calls on real compressed save files in an isolated profile folder (`SaveManager.dev_dir`, the fixture of `tests/test_campaign_parts.gd`); no scene, `tree = null`. Not earned play.
+Result:
 - C250 | Worst meaningful gain per cost, outliers in live actions
 Status: NOT STARTED. Next step: for every upgrade level use `Economy.upgrade_cost(id, lv)` and `G.ref_value` before and after to rank relative stat gain per cube; validate the bottom outliers with a live `Economy.buy_upgrade` and the reading production line listed in the C246 READERS table. Check claude2/C211 (dominated upgrades, C212) first to avoid duplicating it.
-BLOCK STATUS: PARTIAL (C249, C250 open)
+BLOCK STATUS: PARTIAL (C250 open)
 - tests: tests/test_c2_246.gd 
 
-## C251 | claude2/C251-6762a034 @ 8c6c606f2 (6 commits)
+## C251 | claude2/C251-6762a034 @ 9df196d79 (8 commits)
 - C251–C255 | Campaign dependency proof
 - C251 Encode prerequisite edges from actual goals, flags and inventories
 - C252 Identify cycles reachable only after skipping optional dialogue
 - C253 Probe whether historical gate credit bypasses a required tool
 - C254 Solve shortest route to the ending without optional rewards
 - C255 Verify witnesses on production predicates and report unsatisfied assumptions
-BLOCK STATUS: PARTIAL (C251–C253 written, awaiting a confirmed run; C254, C255 open)
+BLOCK STATUS: PARTIAL (C251–C253 done; C254 exact minimum open, bounds 47..51; C255 Verdance leg not replayed)
 - tests: tests/test_c2_251.gd 
 
-## C256 | claude2/C256-6762a034 @ d4a21349d (6 commits)
+## C256 | claude2/C256-6762a034 @ a0f673437 (7 commits)
 - C256–C260 | Combined crash replay
 - C256 | Cross-branch manifest of accepted fixes and exact dependency order
 Status: DONE (snapshot of origin at 2026-12-20 10:28Z; not refreshed in the final window).
@@ -167,29 +171,30 @@ Result (earned crew play from a forced checkpoint, x4, Lumi idle at Bell Mooring
 BLOCK STATUS: PARTIAL (C263 open)
 - tests: tests/test_c2_261.gd 
 
-## C266 | claude2/C266-6762a034 @ 9a1d7fb88 (7 commits)
+## C266 | claude2/C266-6762a034 @ 3d000a84e (8 commits)
+SERIOUS: C270 · closing the game during a new planet's arrival hop loses that planet's arrival kit, the carried Parts and the crew (systems/homeward.gd travel_to_planet never writes the new slot before the flight; save_game refuses in flight) · `tools/claude2/c266/c270.sh arrival` · tested fix in the C270 section.
 - C266 · Walk from first landing to a usable station with starter gear
 - C267 · No-purchase path to the first meaningful automation option
 - C268 · Return to Tidewell with one new upgrade and measure the same task
 - C269 · Worst cold-world route when optional yards stay asleep
 Result so far:
 - C270 · Departure at the 45 % fixture with a launch interrupted by reload
-SERIOUS candidate, pending the test below: C270 · currency/kit loss when the game closes during a new planet's arrival hop (new slot unsaved, profile already switched) · harness `c270.sh arrival`.
+SERIOUS: C270 · closing the game during a new planet's arrival hop loses the arrival kit, the carried Parts and the crew (new slot never written, profile already switched; Continue builds a blank world) · harness `tools/claude2/c266/c270.sh arrival` (resume checks in driver.gd `_depart_case`); fix proposed above, tested.
 BLOCK STATUS: PARTIAL (C270 open: fix under test)
 - tests: tests/test_c2_266.gd 
 
-## C271 | claude2/C271-6762a034 @ 119ca9fef (7 commits)
+## C271 | claude2/C271-6762a034 @ 191687500 (8 commits)
 - C271–C275 · Anvil finish (Claude 2, Opus 5.5 lane)
 - C271 · first affordable local purchase under a minimum arrival wallet — PASS (forced state on production calls)
 - C272 · real finds required for first, middle and last base wake — RESULT (simulated ladder on production wake calls + native real-finder pay)
 Result (Anvil, minimum wallet 1500 Parts, base finder cap):
-- C273 · O030 finder change vs manual harvest, identical seeds — WIP
+- C273 · O030 finder change vs manual harvest, identical seeds — RESULT (native real-finder runs base vs patched; simulated ladder)
 - C274 · late objectives actionable after optional earlier rewards — NOT STARTED
 - C275 · final launch eligibility through partial and full restoration histories — NOT STARTED
-BLOCK STATUS: PARTIAL (C273 WIP, C274, C275 open)
+BLOCK STATUS: PARTIAL (C274, C275 open)
 - tests: tests/test_c2_271.gd 
 
-## C276 | claude2/C276-6762a034 @ a54671c28 (6 commits)
+## C276 | claude2/C276-6762a034 @ e3e0e60cb (7 commits)
 - C278 — Unprompted downtime before West Bank after early spending · RESULT (simulated result)
 - C276 — Input-only novice route with deliberate wrong station visits · PARTIAL (harness built, no clean run yet)
 Result so far: `novice.gd` drives the production opening with WalkOpening's real-input helpers (keys, mouse on price buttons, earned mode with no top-ups or teleports). Before each goal step it walks to every other usable start-yard station, presses E, backs out with Tab/Esc, and records any currency/purchase/flag/robot/step/carry change and whether the card, target and beam stayed put. `--c2-control` runs the same route without wrong visits. Earlier attempts failed in the harness, not the game: compile errors in run1/all2 (fixed in commits 21b7a9676 and b6d833a3e), and the control run (ctl2/ctl3) timed out at 209 s and 627 s with the opening stuck on `dump3` and `drive=saving`. That stall was not reduced. It may be the `--walk-opening=99999` Continue hand-over in `launch.gd`.
@@ -198,16 +203,16 @@ Result so far: `novice.gd` drives the production opening with WalkOpening's real
 - C280 — Replay a missed radio and map tutorial after a saved interruption · NOT STARTED
 BLOCK STATUS: PARTIAL (C276, C277, C279, C280 open; C278 measured with simulated evidence)
 
-## C281 | claude2/C281-6762a034 @ 548bbf83f (5 commits)
+## C281 | claude2/C281-6762a034 @ b2a6098c2 (7 commits)
 - C281 Earned backlog with fewer haulers than cleaners
 - C282 Ownership of stacked bales after Lumi moves one
 - C283 Clearance time after a second collector
 - C284 Compacted loads identical across hub sleep
 - C285 Earliest safe intervention
-BLOCK STATUS: PARTIAL (C281, C284, C285 open)
-- tests: tests/test_c2_282.gd tests/test_c2_283.gd tests/test_c2_285.gd 
+BLOCK STATUS: PARTIAL (C281, C284 open)
+- tests: tests/test_c2_282.gd tests/test_c2_283.gd tests/test_c2_284.gd tests/test_c2_285.gd 
 
-## C286 | claude2/C286-6762a034 @ c65bda9db (6 commits)
+## C286 | claude2/C286-6762a034 @ bf54bf1f0 (7 commits)
 - C286 · Actual electronics and metal yields from matched pickup routes
 - C287 · Crew cleaning vs future finder opportunities
 - C288 · claim
@@ -231,10 +236,15 @@ Result so far: PASS. In `test_c295_any_pending_post_trip_goal_keeps_the_route_to
 BLOCK STATUS: DONE
 - tests: tests/test_c2_291.gd tests/test_c2_292.gd tests/test_c2_295.gd 
 
-## C296 | claude2/C296-6762a034 @ 1b473c261 (3 commits)
+## C296 | claude2/C296-6762a034 @ 02386e73c (6 commits)
 - C296–C300 · Archive continuity (Claude 2)
 - C296 · Map every clue to a reachable physical collectible and archive key
-- tests: tests/test_c2_296.gd tests/test_c2_297.gd 
+- C297 · Pickup persistence through reboot before a toast closes
+- C298 · One-use disc consumption across interrupted transitions — NOT STARTED
+- C299 · Unlocked random playlist after migrating empty libraries — NOT STARTED
+- C300 · Final archive gaps after an ending replay offline — NOT STARTED
+BLOCK STATUS: PARTIAL (C298 in progress; C299–C300 open)
+- tests: tests/test_c2_296.gd tests/test_c2_297.gd tests/test_c2_298.gd 
 
 ## C301 | claude2/C301-6762a034 @ 9c4c9a0dc (10 commits)
 SERIOUS: C304 — mashing A on the Requests board: after the last Claim, `ContractsPanel._rebuild` falls back to `find_prev_valid_focus()` = the bench's `Close [Y]` button; the next A closes the bench, the next A (interact) reopens it on Upgrades and the next A buys a row the player never saw (baler 0->1, 80 cubes, ~190 ms into the mash). Unintended currency spend (forced board state; pad only). Test: `--c2-case=c304`, check `C304 P3: the A mash after the last reward bought nothing`.
@@ -245,29 +255,28 @@ SERIOUS: C304 — mashing A on the Requests board: after the last Claim, `Contra
 - C305
 BLOCK STATUS: PARTIAL (C304, C305 open)
 
-## C306 | claude2/C306-6762a034 @ 87bfd8d87 (6 commits)
+## C306 | claude2/C306-6762a034 @ df75b163c (7 commits)
 - C306 · Round-trip copied test profiles under spaces and non-ASCII directories
 - C307 · Profile-name collisions under case and Unicode normalization
-BLOCK STATUS: PARTIAL (C307 diff test open; C308, C309, C310 not started)
+- C308 · Denied temporary rename during profile switching
+BLOCK STATUS: PARTIAL (C307 diff test open; C308 WIP; C309, C310 not started)
 - tests: tests/test_c2_306.gd tests/test_c2_306_xdg.gd tests/test_c2_307.gd tests/test_c2_308.gd 
 
-## C311 | claude2/C311-6762a034 @ 5ad13fba5 (4 commits)
+## C311 | claude2/C311-6762a034 @ a4bcfe64e (6 commits)
 - C311–C315 Long-session resource use
 - C311 Record retained nodes after repeated hub transitions
 Result: retained nodes after repeated hub transitions are all under `SphereJunkView` (+534 c1->c6, Node3D/MeshInstance3D/StaticBody3D/CollisionShape3D heaps and wrecks kept for cells passed over), the O053 item 4 mechanism, and they saturate as the route stops showing new cells (+341, +127, +1, +40, +28). Outside the junk view the tree is flat to within 5 nodes over 18 hops on a two-hub route; no static container rose (container_delta empty), no listener was added, nothing orphaned. The only non-junk change was `hub_purpose.gd` 8 -> 11 nodes at c6 (2 MeshInstance3D + 1 Node3D), one sample, classifier "noisy" (not a monotone climb). Two distinct far hubs per cycle (O053 used one), so this extends O053's single-route result; no new leak.
 - C312 Separate cache growth from leaked object references over identical loops
-Result so far: the census now audits every static/autoload container per entry: entries, entries naming a freed object ("dead": freed Object keys/values or instance-id ints whose object is gone), and RefCounted/Resource values held only by the container (refcount calibrated). `runner.gd cache_verdicts` classifies each container over identical loops: `cache` (saturating or flat), `leak` (dead entries rise), `leak (values held only here)` (entries and only-here values rise linearly), `leak?` (linear, nothing dead: check by hand), `noisy`. From the C311/C313 native runs (no audit): `Settings._text_binds` linear +2 per film replay (leak, the O053/O058 bind_text mechanism; see C313), `GameState.orbit`, `Audio._last_play/_last_take/_rep`, `GameState.world` saturating (caches). Evidence type: unit tests on hand-made containers and production classes (forced state); native story run (earned play via production calls).
 - C313 Measure retained audio players after cancelling story playback
 - C314 Count duplicate listeners after repeated world and title returns
-- C315 Deliver a small repeatable growth benchmark with false-positive bounds
-BLOCK STATUS: PARTIAL (C312 native run, C314, C315 open)
-- tests: tests/test_c2_312.gd tests/test_c2_313.gd 
+BLOCK STATUS: PARTIAL (C312 n>=5 rerun + object attribution, C314 n>=5, C315 native control open)
+- tests: tests/test_c2_312.gd tests/test_c2_313.gd tests/test_c2_315.gd 
 
-## C316 | claude2/C316-6762a034 @ ce0e33ec6 (5 commits)
+## C316 | claude2/C316-6762a034 @ 735d7cb0d (7 commits)
 - C316 Cross-index duplicate serious Opus and Fable claims by cause and SHA
 - C317 Replay highest-risk unverified fix on its stated base
 - C318 Critical tests still fail when their fix is removed
 - C319 / C320
-BLOCK STATUS: PARTIAL (C317 WIP, C318-C320 open)
+BLOCK STATUS: PARTIAL (C318-C320 open)
 - tests: tests/test_c2_316.gd 
 
