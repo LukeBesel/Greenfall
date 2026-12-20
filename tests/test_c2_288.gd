@@ -44,8 +44,9 @@ func after_each() -> void:
 	PlanetCfg.current = _saved[4]
 
 
+## Wallet = currency + whole_carry (fractional material Parts wait in the carry; see rig.wallet()).
 func _parts() -> float:
-	return GameState.get_currency("parts").to_float()
+	return rig.wallet()
 
 
 ## Region land cells of the crew's hub (SphereWork.region, the list catch_up and claims use).
@@ -117,6 +118,7 @@ func test_c288_finder_after_lumi_partial_touch(frac: float = use_parameters([0.0
 	# Lumi finishes the block: her distinct rewards (bites + first-clean salvage) still pay once.
 	var w1 := _parts()
 	var l1: float = rig.total_parts()
+	var s1: int = crew.searched.size()
 	var from: Vector3 = _g.centers[HUB] * _g.radius_m
 	for pid: int in rig.order(c, "nearest", from):
 		while rig.field.piece_alive[pid] == 1 and rig.field.hex_clean[c] == 0:
@@ -126,10 +128,10 @@ func test_c288_finder_after_lumi_partial_touch(frac: float = use_parameters([0.0
 		if rig.field.hex_clean[c] == 1:
 			break
 	assert_eq(int(rig.led.hex_salvage), 1, "Lumi's first-clean salvage once")
-	assert_almost_eq(_parts() - w1, rig.total_parts() - l1, 0.01, "after the search: wallet == Lumi ledger")
+	assert_almost_eq(_parts() - w1, rig.total_parts() - l1 + 2.0 * (crew.searched.size() - s1), 0.01, "after the search: wallet == Lumi + finder ledgers")
 	rig.run_crew(crew, 30.0)
-	assert_almost_eq(_parts() - w1, rig.total_parts() - l1, 0.01, "no late finder payment for a clean block")
-	assert_eq(crew.searched.size(), 1)
+	assert_almost_eq(_parts() - w1, rig.total_parts() - l1 + 2.0 * (crew.searched.size() - s1), 0.01, "no late finder payment for a clean block")
+	assert_false(crew.wants("find", c), "a clean block is never searched again")
 	EventBus.part_found.disconnect(rig.on_part_found)
 	rig.free_crew(crew)
 
