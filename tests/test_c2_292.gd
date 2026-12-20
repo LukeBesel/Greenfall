@@ -239,6 +239,25 @@ func test_c293_aids_hats_and_wild_cat_are_cosmetic_when_inactive() -> void:
 		assert_eq(Economy.robot_stat(job, "speed"), crew[job], "pets never touch crew stats")
 
 
+## Juno before he is found (or after a profile carried his upgrade tiers into a world where he is
+## not found yet): the director's per-frame perks (Auto-Scan, Tidy Tug) must not tick.
+func test_c293_unfound_juno_runs_no_perks_even_with_max_tiers() -> void:
+	var lab := Lab.new()
+	lab.start(1, false)
+	GameState.flags["glim"] = {"found": false, "tiers": {"light": 3, "scan": 3, "auto": 3, "magnet": 2}}
+	assert_gt(Glim.value("magnet", "radius", 0.0), 0.0, "tiers are held")
+	var d := GlimDirector.new()
+	d.world = Node.new()
+	d.add_child(d.world)
+	add_child_autofree(d)
+	d.set_process(false)
+	for i in 50:
+		d._process(0.2)
+	assert_eq(d._auto_t, 0.0, "no Auto-Scan clock")
+	assert_eq(d._mag_t, 0.0, "no Tidy Tug clock")
+	assert_null(d.bot, "no bot spawned")
+
+
 ## Corrupt or stale trail_cat values (hand edits, older builds): the perk must agree with what the
 ## follower shows (chosen()). Out of range -> neither; a float or numeric string -> both.
 func test_c293_perk_agrees_with_follower_for_odd_saved_values() -> void:

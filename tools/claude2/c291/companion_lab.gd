@@ -121,6 +121,17 @@ func crash() -> void:
 	reload()
 
 
+## The app dies inside a departure after CradleMode.bank() (profile written with the Locker
+## archive) but before the world save. Continue reloads the older world file; the Locker merge must
+## bring back the newer profile-wide choices, while per-world state (the wild cat) rolls back.
+func bank_crash() -> void:
+	count("bank_crash")
+	CradleMode.bank()
+	adopted = (committed["adopted"] as Dictionary).duplicate(true)
+	committed = snapshot()
+	reload()
+
+
 ## Rocket or map travel to world i: production order of CradleMode.switch_world/travel_to_planet
 ## (bank -> save_game -> point at the slot -> load_game or prepare_new_world_state).
 func travel(i: int) -> void:
