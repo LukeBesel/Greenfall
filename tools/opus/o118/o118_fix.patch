@@ -1,0 +1,100 @@
+diff --git a/ui/album_art.gd b/ui/album_art.gd
+index a4e1dcf1..0ef94852 100644
+--- a/ui/album_art.gd
++++ b/ui/album_art.gd
+@@ -2,13 +2,15 @@ extends RefCounted
+ ## The record sleeves show these places before the fall. No present-day bots
+ ## or debris in the photographs. Keep IDs stable when the catalog is reordered.
+ 
+-const SHEET: Texture2D = preload("res://ui/juno_sleeves.png")
++## [O118] Loaded on first use and guarded: a damaged sleeve picture costs the sleeve, not every
++## script that depends on this one (a const preload that fails stops them compiling).
++const SHEET_PATH := "res://ui/juno_sleeves.png"
+ const PRESSINGS := [
+ 	"sunbaked", "greenfall_main", "fall_of_lm1",
+ 	"morning_shift", "harbor_lights", "pocket_orbit",
+ 	"dune_caravan", "strip_mine_shuffle", "clean_sweep",
+ ]
+-const ARCHIVE: Texture2D = preload("res://ui/old_world_records.png")
++const ARCHIVE_PATH := "res://ui/old_world_records.png"
+ const SECOND := [
+ 	"sprout_step", "neon_gutters", "old_town_at_rest",
+ 	"verdance_in_bloom", "glass_dunes", "low_tide_lofi",
+@@ -16,18 +18,28 @@ const SECOND := [
+ ]
+ const WAVES: JSON = preload("res://data/album_waves.json")
+ static var _cache := {}
++static var _sheets := {}
++
++
++static func _sheet(path: String) -> Texture2D:
++	if not _sheets.has(path):
++		_sheets[path] = load(path) as Texture2D if ResourceLoader.exists(path) else null
++	return _sheets[path]
+ 
+ 
+ static func sleeve(id: String) -> AtlasTexture:
+ 	if _cache.has(id):
+ 		return _cache[id]
+-	var sheet := SHEET
++	var sheet_path := SHEET_PATH
+ 	var tile := PRESSINGS.find(id)
+ 	if tile < 0:
+-		sheet = ARCHIVE
++		sheet_path = ARCHIVE_PATH
+ 		tile = SECOND.find(id)
+ 	if tile < 0:
+ 		return null
++	var sheet := _sheet(sheet_path)
++	if sheet == null:
++		return null
+ 	var extent := sheet.get_size() / 3.0
+ 	var image := AtlasTexture.new()
+ 	image.atlas = sheet
+diff --git a/ui/loading_screen.gd b/ui/loading_screen.gd
+index 2abfedb3..806e7204 100644
+--- a/ui/loading_screen.gd
++++ b/ui/loading_screen.gd
+@@ -249,6 +249,28 @@ func goto(path: String) -> void:
+ 	print("[loader] loading %s" % path)
+ 
+ 
++## [O118] Where a scene that will not open sends the player ("" lifts the cover over the old one).
++var fail_to: String = "res://scenes/main_menu.tscn"
++
++
++## [O118] A scene that will not open (missing, damaged, or an instance that fails) must not hold
++## the cover up for ever: everything awaiting wait_done() would wait with it, the music stays
++## muted and the menu keys stay blocked. Log it and go back to the title; if the title itself is
++## what failed, lift the cover over whatever is still there. The save is never touched.
++func _load_failed(err: int) -> void:
++	push_error("[loader] could not open %s (%s)" % [_path, error_string(err)])
++	BuildBudget.end()
++	var cur: Node = get_tree().current_scene
++	if cur and cur.process_mode == Node.PROCESS_MODE_DISABLED:
++		cur.process_mode = Node.PROCESS_MODE_INHERIT
++	if fail_to != "" and _path != fail_to and ResourceLoader.exists(fail_to):
++		_stage = 0
++		goto(fail_to)
++		return
++	_stage = 4
++	_fading_out = true
++
++
+ func _is_boot() -> bool:
+ 	var cur: Node = get_tree().current_scene
+ 	return cur != null and cur.scene_file_path == "res://scenes/boot.tscn"
+@@ -431,10 +453,9 @@ func _process(delta: float) -> void:
+ 			_build_t0 = Time.get_ticks_msec()
+ 			_build_frames = -1
+ 			_build_still = 0
+-			if ps:
+-				tree.change_scene_to_packed(ps)
+-			else:
+-				tree.change_scene_to_file(_path)
++			var err: int = tree.change_scene_to_packed(ps) if ps else tree.change_scene_to_file(_path)
++			if err != OK:
++				_load_failed(err)
+ 		6:
+ 			if _scene_changed and get_tree().current_scene != null and _still_building():
+ 				target = maxf(target, 0.2 + 0.65 * BuildBudget.current.progress())
