@@ -1,0 +1,148 @@
+--- a/systems/fable/f051/signal_mask.gd
++++ b/systems/fable/f051/signal_mask.gd
+@@ -27,6 +27,10 @@
+ var _cells := PackedInt32Array()
+ var _in := PackedByteArray()
+ var _built: bool = false
++var _frame_rev: int = -1
++var _frame_focus := Vector3.ZERO
++var _frame_m: float = -1.0
++var _frame_out := PackedInt32Array()
+ 
+ 
+ func _init(p_grid: SphereGrid, p_ladder_m: Array[float] = PROPOSED_LADDER_M) -> void:
+@@ -187,10 +191,31 @@
+ 	var f: Vector3 = focus.normalized()
+ 	if view_m >= whole_planet_m():
+ 		return _cells.duplicate()
++	# [O056] One-entry memo: the overlay asks the same question every frame while the view rests.
++	if _frame_rev == revision and _frame_focus == f and _frame_m == view_m:
++		return _frame_out
+ 	var lim: float = cos(view_m / grid.radius_m)
+-	for c: int in _cells:
+-		if grid.centers[c].dot(f) >= lim:
+-			out.append(c)
++	# [O056] Only the grid chunks that can reach the view, not every cell in signal: the cost
++	# follows the view, not the size of the signal. A view wider than the signal keeps the old walk.
++	var chunks := grid.chunks_within(f, view_m)
++	var span: int = 0
++	for ch: int in chunks:
++		span += grid.chunk_start[ch + 1] - grid.chunk_start[ch]
++	if span < _cells.size():
++		for ch: int in chunks:
++			for k: int in range(grid.chunk_start[ch], grid.chunk_start[ch + 1]):
++				var c: int = grid.chunk_cells[k]
++				if _in[c] == 1 and grid.centers[c].dot(f) >= lim:
++					out.append(c)
++		out.sort()  # same order as before: ascending, like cells()
++	else:
++		for c: int in _cells:
++			if grid.centers[c].dot(f) >= lim:
++				out.append(c)
++	_frame_rev = revision
++	_frame_focus = f
++	_frame_m = view_m
++	_frame_out = out
+ 	return out
+ 
+ 
+--- a/robots/sphere/sphere_command.gd
++++ b/robots/sphere/sphere_command.gd
+@@ -56,7 +56,9 @@
+ 
+ 
+ func in_signal(cell: int) -> bool:
+-	return cell >= 0 and (coverage == null or coverage.covers(cell))
++	# [O056] The mask's bitset (built once per mask; frame() builds it anyway) instead of testing
++	# every relay on each call: the painted-zone loop asks this for every painted cell every frame.
++	return cell >= 0 and (coverage == null or coverage.sees_cell(cell))
+ 
+ 
+ func worker_visible(unit: Dictionary) -> bool:
+@@ -115,13 +117,25 @@
+ 	return coverage == null or cam == null or cam.command_focus == Vector3.ZERO or in_signal(grid.cell_at(cam.command_focus))
+ 
+ 
++var _here_memo: Array = []
++
++
+ func zone_here() -> bool:
+ 	if crew == null or not focus_in_signal():
+ 		return false
+-	for cell: int in crew.zone_for(role, view_hub()):
++	# [O056] Asked several times a frame; the answer only changes with the paint or the mask.
++	# zone_for() hands out a new dictionary whenever the paint changes, so its identity is the key.
++	var z: Dictionary = crew.zone_for(role, view_hub())
++	var rev: int = coverage.revision if coverage else -1
++	if _here_memo.size() == 5 and is_same(_here_memo[0], z) and int(_here_memo[1]) == z.size() and is_same(_here_memo[2], coverage) and int(_here_memo[3]) == rev:
++		return bool(_here_memo[4])
++	var hit := false
++	for cell: int in z:
+ 		if in_signal(cell):
+-			return true
+-	return false
++			hit = true
++			break
++	_here_memo = [z, z.size(), coverage, rev, hit]
++	return hit
+ 
+ 
+ ## [v8bot] [count shown, robots of the job here]: count 0 = all.
+--- a/robots/sphere/command_overlay.gd
++++ b/robots/sphere/command_overlay.gd
+@@ -389,6 +389,38 @@
+ 	return hull
+ 
+ 
++## [O056] The four side planes of the pyramid of rays through `rect` (outward normals). A ground
++## point whose screen position lies in `rect` is inside it, so a hex whose centre lies more than
++## HEX_SLACK_M outside any plane has no corner in `rect`: the paint loop's on-screen test
++## (poly[0] in the same rect) cannot pass. Empty when the camera is not set up (no shortcut).
++const HEX_SLACK_M: float = 15.0  # > any hex's centre-to-corner distance (10 m hexes: about 6 m)
++
++
++static func view_pyramid(cam: Camera3D, rect: Rect2) -> Array[Plane]:
++	var out: Array[Plane] = []
++	if cam == null or not cam.is_inside_tree():
++		return out
++	var o := cam.project_ray_origin(rect.get_center())
++	var pts: Array[Vector2] = [rect.position, Vector2(rect.end.x, rect.position.y), rect.end, Vector2(rect.position.x, rect.end.y)]
++	var rays: Array[Vector3] = []
++	for p: Vector2 in pts:
++		rays.append(cam.project_ray_normal(p))
++	var inside := cam.project_ray_normal(rect.get_center())
++	for i: int in 4:
++		var n := rays[i].cross(rays[(i + 1) % 4]).normalized()
++		if n.dot(inside) > 0.0:
++			n = -n
++		out.append(Plane(n, o))
++	return out
++
++
++static func outside_view(planes: Array[Plane], p: Vector3) -> bool:
++	for pl: Plane in planes:
++		if pl.distance_to(p) > HEX_SLACK_M:
++			return true
++	return false
++
++
+ var _opening := 0.0
+ 
+ 
+@@ -448,6 +480,7 @@
+ 			draw_arc(size * 0.5, maxf(0.1, radius - i * 6), 0, TAU, 96, Color(0.27, 0.94, 1.0, _opening * (0.65 - 0.2 * i)), 2.0 + i * 3, true)
+ 	# Painted zones, every job: filled hexes (the job being painted on top and brighter).
+ 	var drawn: int = 0
++	var view_planes := view_pyramid(cam, Rect2(Vector2(-80, -80), size + Vector2(160, 160)))
+ 	var order: Array = crew.zones.keys()
+ 	order.erase(cmd.role)
+ 	order.append(cmd.role)
+@@ -462,6 +495,8 @@
+ 				continue
+ 			if drawn > 900:
+ 				break
++			if outside_view(view_planes, surf.ground(cmd.grid.centers[c])):
++				continue  # [O056] cannot pass the test below; skips six projections and a hull
+ 			var poly: PackedVector2Array = _hex(cam, surf, c)
+ 			if poly.size() < 3 or not Rect2(Vector2(-80, -80), size + Vector2(160, 160)).has_point(poly[0]):
+ 				continue
