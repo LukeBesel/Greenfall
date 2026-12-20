@@ -1,0 +1,43 @@
+[DevHooks] args: { "fresh": "1", "orbit": "1", "no-intro": "1", "hop-skip": "1", "save-dir": "c311_planets6", "c2-out": "/tmp/c311/planets6.json", "c2-mode": "planets", "c2-n": "6", "c2-audit": "1" }
+[c2] start      c00 objs 17512 nodes 5634 (outside junk 5475) res 2242 orph 0 static 1274.9 MB rss 1879.6 MB tweens 0 timers 1 listeners 301 dups 0 audio 21/93 playing holds [] hush [] film false toasts_held false
+[c2] away       c01 objs 13552 nodes 3606 (outside junk 3183) res 1796 orph 0 static 1216.5 MB rss 1915.2 MB tweens 1 timers 1 listeners 311 dups 0 audio 25/95 playing holds [] hush [] film false toasts_held false
+[c2] home       c01 objs 18134 nodes 5644 (outside junk 5485) res 2453 orph 0 static 1344.7 MB rss 1922.9 MB tweens 0 timers 1 listeners 341 dups 0 audio 21/93 playing holds [] hush [] film false toasts_held false
+[c2] away       c02 objs 13754 nodes 3692 (outside junk 3179) res 1796 orph 0 static 1221.6 MB rss 1931.3 MB tweens 0 timers 1 listeners 351 dups 0 audio 25/95 playing holds [] hush [] film false toasts_held false
+[c2] home       c02 objs 18232 nodes 5644 (outside junk 5485) res 2453 orph 0 static 1348.5 MB rss 1935.4 MB tweens 0 timers 1 listeners 381 dups 0 audio 11/93 playing holds [] hush [] film false toasts_held false
+[c2] away       c03 objs 13797 nodes 3650 (outside junk 3179) res 1796 orph 0 static 1224.1 MB rss 1941.5 MB tweens 0 timers 1 listeners 391 dups 0 audio 15/95 playing holds [] hush [] film false toasts_held false
+[c2] home       c03 objs 18336 nodes 5644 (outside junk 5485) res 2453 orph 0 static 1352.0 MB rss 1942.7 MB tweens 0 timers 1 listeners 421 dups 0 audio 11/93 playing holds [] hush [] film false toasts_held false
+[c2] away       c04 objs 13955 nodes 3686 (outside junk 3179) res 1796 orph 0 static 1228.9 MB rss 1946.3 MB tweens 0 timers 1 listeners 431 dups 0 audio 25/95 playing holds [] hush [] film false toasts_held false
+[c2] home       c04 objs 18451 nodes 5644 (outside junk 5485) res 2453 orph 0 static 1355.9 MB rss 1946.3 MB tweens 0 timers 1 listeners 461 dups 0 audio 21/93 playing holds [] hush [] film false toasts_held false
+[c2] away       c05 objs 14007 nodes 3650 (outside junk 3179) res 1796 orph 0 static 1231.5 MB rss 1946.7 MB tweens 0 timers 1 listeners 471 dups 0 audio 15/95 playing holds [] hush [] film false toasts_held false
+[c2] home       c05 objs 18556 nodes 5644 (outside junk 5485) res 2453 orph 0 static 1359.5 MB rss 1946.7 MB tweens 0 timers 1 listeners 501 dups 0 audio 21/93 playing holds [] hush [] film false toasts_held false
+[c2] away       c06 objs 14087 nodes 3622 (outside junk 3179) res 1796 orph 0 static 1235.0 MB rss 1946.7 MB tweens 0 timers 1 listeners 511 dups 0 audio 25/95 playing holds [] hush [] film false toasts_held false
+[c2] home       c06 objs 18660 nodes 5644 (outside junk 5485) res 2453 orph 0 static 1363.1 MB rss 1946.7 MB tweens 0 timers 1 listeners 541 dups 0 audio 21/93 playing holds [] hush [] film false toasts_held false
+[c2] SERIES away n=6
+[c2]   objects            [13552, 13754, 13797, 13955, 14007, 14087] slope +102.63
+[c2]   nodes              [3606, 3692, 3650, 3686, 3650, 3622] slope -0.29
+[c2]   nodes_outside_skip [3183, 3179, 3179, 3179, 3179, 3179] slope -0.57
+[c2]   resources          [1796, 1796, 1796, 1796, 1796, 1796] slope +0.00
+[c2]   orphans            [0, 0, 0, 0, 0, 0] slope +0.00
+[c2]   mem_static         [1275592754, 1280984715, 1283512728, 1288608973, 1291315196, 1294966326] slope +3798729.94
+[c2]   listeners_total    [311, 351, 391, 431, 471, 511] slope +40.00
+[c2]   audio players [95, 95, 95, 95, 95, 95] playing [25, 25, 15, 25, 15, 25]
+[c2]   listener_delta [["Settings.changed -> Settings.gd:<anonymous lambda> (lambda)", 100], ["Settings.input_device_changed -> GDScript:<anonymous lambda> (lambda)", 100]]
+[c2]   audio_owner_delta [["Audio.gd|SFX", 1], ["Audio.gd|Jingles", -1]]
+[c2]   container_delta [["Settings._text_binds", 100]]
+[c2]   dups_last {  } scene_dups_last {  }
+[c2] SERIES home n=6
+[c2]   objects            [18134, 18232, 18336, 18451, 18556, 18660] slope +106.20
+[c2]   nodes              [5644, 5644, 5644, 5644, 5644, 5644] slope +0.00
+[c2]   nodes_outside_skip [5485, 5485, 5485, 5485, 5485, 5485] slope +0.00
+[c2]   resources          [2453, 2453, 2453, 2453, 2453, 2453] slope +0.00
+[c2]   orphans            [0, 0, 0, 0, 0, 0] slope +0.00
+[c2]   mem_static         [1410053321, 1413955103, 1417714103, 1421764533, 1425537761, 1429314803] slope +3860166.11
+[c2]   listeners_total    [341, 381, 421, 461, 501, 541] slope +40.00
+[c2]   audio players [93, 93, 93, 93, 93, 93] playing [21, 11, 11, 21, 21, 21]
+[c2]   listener_delta [["Settings.changed -> Settings.gd:<anonymous lambda> (lambda)", 100], ["Settings.input_device_changed -> GDScript:<anonymous lambda> (lambda)", 100]]
+[c2]   audio_owner_delta [["Audio.gd|SFX", 1], ["Audio.gd|Jingles", -1]]
+[c2]   container_delta [["Settings._text_binds", 100]]
+[c2]   dups_last {  } scene_dups_last {  }
+exit 0 wall 791 s
+[c2]   CACHE Settings._text_binds { "verdict": "leak?", "entries": [20, 40, 60, 80, 100, 120], "dead": [0, 0, 0, 0, 0, 0], "only": [0, 0, 0, 0, 0, 0], "class": "linear" }
+[c2]   CACHE Settings._text_binds { "verdict": "leak?", "entries": [30, 50, 70, 90, 110, 130], "dead": [0, 0, 0, 0, 0, 0], "only": [0, 0, 0, 0, 0, 0], "class": "linear" }
