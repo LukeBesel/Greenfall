@@ -1,0 +1,54 @@
+diff --git a/systems/codex.gd b/systems/codex.gd
+index 75954a9c..9411e78a 100644
+--- a/systems/codex.gd
++++ b/systems/codex.gd
+@@ -20,7 +20,7 @@ static func cfg() -> Dictionary:
+ ## The categories the Codex lists. [one planet] Without the ones this release cannot fill
+ ## (OnePlanet.codex_hidden: data/homeward.json closed.hide_codex).
+ static func categories() -> Array:
+-	var all: Array = cfg().get("categories", [])
++	var all: Array = cfg().get("categories", []).filter(func(c: Dictionary) -> bool: return str(c["id"]) != "frontiers")  # [c296] retired
+ 	if not OnePlanet.on():
+ 		return all
+ 	return all.filter(func(c: Dictionary) -> bool: return not OnePlanet.codex_hidden(str(c["id"])))
+@@ -29,15 +29,28 @@ static func categories() -> Array:
+ ## [one planet] The entries the Codex lists, in display order: entries() without the hidden ones.
+ ## entries() itself stays whole, so a save that holds a hidden entry still loads and unlocks.
+ static func shown() -> Array[Dictionary]:
+-	if not OnePlanet.on():
+-		return entries()
+ 	var out: Array[Dictionary] = []
+ 	for e: Dictionary in entries():
+-		if not OnePlanet.codex_hidden(str(e["key"])):
++		if not retired(str(e["key"])) and not OnePlanet.codex_hidden(str(e["key"])):
+ 			out.append(e)
+ 	return out
+ 
+ 
++## [c296] Pages no world can fill: the flat game's frontier districts and the biome-only wrecks
++## (the globe rolls Economy.landmarks_for("") only). Kept in entries() so an old key still loads.
++static func retired(key: String) -> bool:
++	var cat := key.get_slice(":", 0)
++	if cat == "frontiers":
++		return true
++	if cat != "landmarks":
++		return false
++	var id := key.get_slice(":", 1)
++	for d: Dictionary in Economy.landmarks_for(""):
++		if str(d["id"]) == id:
++			return false
++	return true
++
++
+ ## All entries in display order: {key, cat, id, name, desc, hint}.
+ static func entries() -> Array[Dictionary]:
+ 	if not _entries.is_empty():
+@@ -155,7 +168,7 @@ static func lesson_text(item: Dictionary) -> String:
+ static func count(cat: String = "*") -> int:
+ 	var n: int = 0
+ 	for k: Variant in unlocked_list():
+-		if (cat == "*" or str(k).begins_with(cat + ":")) and not OnePlanet.codex_hidden(str(k)):
++		if (cat == "*" or str(k).begins_with(cat + ":")) and not OnePlanet.codex_hidden(str(k)) and not retired(str(k)):
+ 			n += 1
+ 	return n
+ 
