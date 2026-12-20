@@ -315,7 +315,7 @@ func _script_pair() -> Array:
 		var s: SphereStreamer = _mk(script)
 		var t: RefCounted = _t(s)
 		t.use_script = true
-		t.latency = [2, 2, 2]
+		(t.latency as Array).assign([2, 2, 2])
 		out.append(s)
 	(out[1] as SphereStreamer).set("restart_budget", 1000000)
 	return out
