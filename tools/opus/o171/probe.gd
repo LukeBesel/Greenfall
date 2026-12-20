@@ -104,6 +104,14 @@ func _run() -> void:
 	else:
 		var spend_ok := bool(gs.call("settle_order", cost))
 		print("[o171] control: paid the same price to nothing: %s" % spend_ok)
+	# Optional: the drive already at Mk V and the drive's money already in the wallet (the
+	# boundary of the O171.md diff): --o171-drive=5 --o171-salt=1250000.
+	for a: String in OS.get_cmdline_user_args():
+		if a.begins_with("--o171-drive="):
+			(HW.call("state") as Dictionary)["drive"] = int(a.split("=")[1])
+		if a.begins_with("--o171-salt="):
+			gs.call("add_currency", "cubes", BigNum.call("from_float", float(a.split("=")[1]) - _cur("cubes")))
+	print("[o171] next drive %s, money=%.0f parts=%.0f" % [(HW.call("next_drive") as Dictionary).get("name", "-"), _cur("cubes"), _cur("parts")])
 	var crew: Object = (_so.get("crews") as Object).get("crew") if _so.get("crews") else null
 	# Parts attribution: every rise of the shared Parts balance is booked to the first script
 	# frame outside the wallet (get_stack needs a debug build; the editor binary is one).
