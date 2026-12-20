@@ -1,0 +1,59 @@
+diff --git a/player/patch.gd b/player/patch.gd
+index 42cf0733..a3b76bf6 100644
+--- a/player/patch.gd
++++ b/player/patch.gd
+@@ -30,6 +30,10 @@ var detector: PartDetector
+ var pickup_fx: PickupFx
+ 
+ var _scoop_timer: float = 0.0
++## [O082] The plain pulse period still to run since the last take. Letting go of the scoop clears
++## only the Perfect pause on top of it, so tapping never pulses faster than holding.
++var _pulse_left: float = 0.0
++var _tap_skips: bool = false
+ var _incoming: Dictionary = {}  # timer ID -> [type, volume] already removed from the field
+ var _held_bites: Array[int] = []
+ var _magnet_arm := Pace.MagnetArm.new()
+@@ -947,6 +951,7 @@ func _scoop_ready() -> bool:
+ 
+ 
+ func _handle_scoop(delta: float) -> void:
++	_pulse_left = maxf(0.0, _pulse_left - delta)
+ 	if world == null or not _scoop_ready():
+ 		_break_trail()
+ 		return
+@@ -962,7 +967,7 @@ func _handle_scoop(delta: float) -> void:
+ 			return
+ 		holding = true
+ 	if not holding or not has_room:
+-		_scoop_timer = 0.0
++		_scoop_timer = 0.0 if _tap_skips else _pulse_left
+ 		_break_trail()
+ 		if not has_room:
+ 			_scoop_busy = 0.0
+@@ -1049,6 +1054,8 @@ func _handle_scoop(delta: float) -> void:
+ 		var period := 1.0 / maxf(stat("scoop_rate"), 0.5)
+ 		# Long hitches never bank extra scoops.
+ 		_scoop_timer = period - late if late < period else period
++		_pulse_left = _scoop_timer
++		_tap_skips = false
+ 		# Match the checkmark as soon as the bite is reserved. Its flight
+ 		# can take 0.52 s, nearly the whole time available to react.
+ 		if manual and compartment.entered_band(before, cap, band):
+@@ -1060,6 +1067,7 @@ func _handle_scoop(delta: float) -> void:
+ 			# Releasing and pressing again skips the delay. Automation never waits.
+ 			if compartment.can_accept(cap):
+ 				_scoop_timer = maxf(_scoop_timer, float(Economy.cube_rules.get("perfect_window_s", 0.74)))
++				_tap_skips = true
+ 		_scoop_busy = _scoop_timer + 0.2  # [g9] he works the trash in reach before he moves on
+ 
+ 
+@@ -1365,7 +1373,8 @@ func press_grade(info: Dictionary) -> String:
+ func _spawn_cube() -> void:
+ 	var cap: float = capacity()
+ 	var contents: Dictionary = compartment.take_all()
+-	_scoop_timer = 0.0  # the Perfect window belonged to the ejected load
++	_scoop_timer = _pulse_left  # the Perfect window belonged to the ejected load
++	_tap_skips = false
+ 	_break_trail()
+ 	var info: Dictionary = Economy.evaluate_cube(contents, cap)
+ 	if world.get("events") != null:
