@@ -47,7 +47,7 @@ func _go() -> void:
 		var r0: int = L.runs
 		var o0: int = L.ops_run
 		call("_p" + part)
-		print("[c%s] done: %d worlds, %d ops, %d ms" % [part, L.runs - r0, L.ops_run - o0, Time.get_ticks_msec() - t0])
+		print("[c%s] done: %d worlds, %d ops, %d ms; largest junk difference seen so far %.4f of a cell" % [part, L.runs - r0, L.ops_run - o0, Time.get_ticks_msec() - t0, L.max_junk_delta])
 	quit()
 
 
@@ -117,6 +117,8 @@ func _p227() -> void:
 	var div: Array = []
 	var by2: Dictionary = {}
 	var money: int = 0
+	var cube_hist: Dictionary = {}
+	var stip_hist: Dictionary = {}
 	for k: int in ks:
 		var r: Dictionary = L.run(L.with_split(lad, k), false, 1, false)
 		var d: PackedStringArray = L.diff(base, r)
@@ -124,10 +126,13 @@ func _p227() -> void:
 			div.append([k, d])
 			for c: String in d:
 				by2[c] = int(by2.get(c, 0)) + 1
+		cube_hist[str(r["cubes"])] = int(cube_hist.get(str(r["cubes"]), 0)) + 1
+		stip_hist["%.0f" % float(r["stipend"])] = int(stip_hist.get("%.0f" % float(r["stipend"]), 0)) + 1
 		if r["cubes"] != base["cubes"] or r["level_ups"] != base["level_ups"]:
 			money += 1
 			if money <= 5:
 				print("[c227]   split %d: cubes %s vs %s, level ups %.0f vs %.0f, sprouted %.0f vs %.0f" % [k, str(r["cubes"]), str(base["cubes"]), float(r["level_ups"]), float(base["level_ups"]), float(r["sprouted"]), float(base["sprouted"])])
+	print("[c227] ladder cubes by split point %s (unsplit %s); stipend cubes %s (unsplit %.0f)" % [str(cube_hist), str(base["cubes"]), str(stip_hist), float(base["stipend"])])
 	print("[c227] ladder: %d of %d split points diverge, by component %s, reward differences %d; first %s" % [div.size(), ks.size(), str(by2), money, str(div.slice(0, 6))])
 
 

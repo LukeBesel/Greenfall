@@ -4,6 +4,11 @@ extends RefCounted
 
 const H: Script = preload("res://systems/claude2/c226/restore_replay.gd")
 const COMPARE: Array[String] = ["clean", "state", "level", "junk", "garden", "paid"]
+## Junk left may differ by the grain of the pieces (a made cell holds 200 pieces, and a cell is
+## remade from its fraction after a load): up to two pieces is reported as "junk~", more as "junk".
+const JUNK_GRAIN: float = 0.0101
+
+var max_junk_delta: float = 0.0
 
 var host: Node
 var runs: int = 0
@@ -30,7 +35,10 @@ func run(ops: Array, eager: bool = false, p_seed: int = 1, check: bool = true, e
 	var max_level: int = 0
 	for c: int in w.patch:
 		max_level = maxi(max_level, int(w.yard.hex_levels.levels.get(c, 0)))
-	var out: Dictionary = {"comp": w.components(), "final": w.final_text(), "violations": w.violations.duplicate(), "notes": w.notes.duplicate(), "end": end,
+	var jv := PackedFloat32Array()
+	for c: int in w.patch:
+		jv.append(w.cells.junk[c])
+	var out: Dictionary = {"jv": jv, "stipend": float(GameState.stats.get("garden_stipend", 0.0)) + float(GameState.stats.get("wildlife_cubes", 0.0)), "comp": w.components(), "final": w.final_text(), "violations": w.violations.duplicate(), "notes": w.notes.duplicate(), "end": end,
 		"log": w.log_hash(), "lines": w.lines.duplicate(), "units": w.units_baled, "left": w.junk_units_left(),
 		"cleaned": w.field.cleaned_count, "first_events": w.first_events.duplicate(), "clean_events": w.clean_events.duplicate(),
 		"max_level": max_level, "patch": w.patch.duplicate(), "cubes": str(GameState.currencies.get("cubes", "0")),
@@ -57,11 +65,23 @@ func gen(n: int, p_seed: int, with_grow: bool = true) -> Array:
 	return ops
 
 
-static func diff(a: Dictionary, b: Dictionary) -> PackedStringArray:
+static func junk_delta(a: Dictionary, b: Dictionary) -> float:
+	var m: float = 0.0
+	for i: int in (a["jv"] as PackedFloat32Array).size():
+		m = maxf(m, absf(a["jv"][i] - b["jv"][i]))
+	return m
+
+
+func diff(a: Dictionary, b: Dictionary) -> PackedStringArray:
 	var out := PackedStringArray()
 	for k: String in COMPARE:
 		if a["comp"][k] != b["comp"][k]:
-			out.append(k)
+			if k == "junk":
+				var d: float = junk_delta(a, b)
+				max_junk_delta = maxf(max_junk_delta, d)
+				out.append("junk" if d > JUNK_GRAIN else "junk~")
+			else:
+				out.append(k)
 	return out
 
 

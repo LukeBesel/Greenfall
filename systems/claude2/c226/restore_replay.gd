@@ -64,6 +64,9 @@ var raining: bool = false
 var check_each: bool = true
 var remake: bool = true
 var splits: int = 0
+var kind_n: Dictionary = {}             # op kind -> how many ran: the random seed of an op follows its kind and count,
+                                        # never its place in the log, so a swap or an inserted save draws the same numbers
+var _kn: int = 0
 var _prev_level: Dictionary = {}
 var _alive: bool = false
 var _gs: Dictionary = {}
@@ -243,7 +246,9 @@ func apply(o: Dictionary) -> void:
 	var c: int = int(o["c"])
 	var x: float = float(o["x"])
 	var before: Dictionary = canon_cells(true) if check_each else {}
-	seed(hash([seed0, op_i, 77]))
+	_kn = int(kind_n.get(kind, 0))
+	kind_n[kind] = _kn + 1
+	seed(hash([seed0, kind, _kn, 77]))
 	match kind:
 		"lumi_take", "lumi_bite":
 			if c != hub and field.hex_clean[c] == 0:
@@ -314,16 +319,16 @@ func apply(o: Dictionary) -> void:
 
 
 ## Clean ground greens: one sow roll per tracked cell in cell order (the production roll, seeded
-## per op and cell so a rebuilt world draws the same numbers), then the garden's growth tick and
+## per grow count and cell so a rebuilt world draws the same numbers), then the garden's growth tick and
 ## the level sampler. Garden._auto_step's own pass is held off (it rolls in dictionary order).
 func grow(dt: float) -> void:
 	var g: Garden = yard.garden
 	var ids: Array = yard.hex_levels.levels.keys()
 	ids.sort()
 	for hid: int in ids:
-		seed(hash([seed0, op_i, hid]))
+		seed(hash([seed0, "sow", _kn, hid]))
 		AutoGrow.sow_step(g, [hid], dt, func() -> float: return 0.0)
-	seed(hash([seed0, op_i, 78]))
+	seed(hash([seed0, "grow", _kn, 78]))
 	g._auto_t = -1.0e12
 	g._sow_cells = []
 	g._tick = 0.0
