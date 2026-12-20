@@ -1,0 +1,14 @@
+diff --git a/systems/extras/nursery.gd b/systems/extras/nursery.gd
+index 5f09e222..0edc9429 100644
+--- a/systems/extras/nursery.gd
++++ b/systems/extras/nursery.gd
+@@ -84,7 +84,8 @@ static func refund_for(tier: int) -> int:
+ 
+ ## "" if this robot may retire now, else why not.
+ static func retire_block_reason(r: Robot) -> String:
+-	if r == null or not is_instance_valid(r):
++	# A robot already retired this frame is still valid until it is freed: never refund it twice.
++	if r == null or not is_instance_valid(r) or r.is_queued_for_deletion():
+ 		return "none"
+ 	if not YardBuilds.built("nursery"):  # [camp] the nursery is a Hub-tab build now
+ 		return TranslationServer.translate("Build the Robot Nursery in the Build tab first.")

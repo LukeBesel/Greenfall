@@ -1,0 +1,48 @@
+--- a/autoload/GameState.gd
++++ b/autoload/GameState.gd
+@@ -429,7 +429,9 @@
+ 	for k: String in currencies:
+ 		cur[k] = (currencies[k] as BigNum).serialize()
+ 	# The stamp is for the title screen and Steam Cloud ("which file is newer"), nothing else.
+-	saved_unix = Time.get_unix_time_from_system()
++	# [O110] Never behind the stamp this game was loaded with: a clock set back, or a computer
++	# whose clock is behind the one that wrote the loaded save, still writes the newer file.
++	saved_unix = Time.get_unix_time_from_system() if not is_finite(saved_unix) else maxf(Time.get_unix_time_from_system(), saved_unix + 1.0)
+ 	return {
+ 		"version": SAVE_VERSION,
+ 		"created_unix": created_unix,
+--- a/systems/cradle_mode.gd
++++ b/systems/cradle_mode.gd
+@@ -133,7 +133,9 @@
+ 	if not persist:
+ 		return false
+ 	DirAccess.make_dir_recursive_absolute(profile_path().get_base_dir())
+-	_p()["saved_unix"] = Time.get_unix_time_from_system()  # [worlds2] Steam Cloud: newest profile wins
++	# [worlds2] Steam Cloud: newest profile wins. [O110] Never behind the stamp it was loaded with.
++	var was: float = float(_p().get("saved_unix", 0.0))
++	_p()["saved_unix"] = Time.get_unix_time_from_system() if not is_finite(was) else maxf(Time.get_unix_time_from_system(), was + 1.0)
+ 	var ok: bool = SaveManager.write_dict(profile_path(), to_dict())
+ 	if ok:
+ 		SteamService.on_saved(profile_path())  # [worlds2] the profile syncs with the world slots
+--- a/systems/remote_progress.gd
++++ b/systems/remote_progress.gd
+@@ -354,7 +354,9 @@
+ 
+ ## Play seconds Lumi has spent elsewhere since she left world `w` (never past CAP_S).
+ static func away_s(w: Dictionary) -> float:
+-	return clampf(float(w.get("away_s", 0.0)), 0.0, CAP_S)
++	var v: Variant = w.get("away_s", 0.0)
++	var s: float = float(v) if (v is float or v is int) else 0.0
++	return 0.0 if is_nan(s) else clampf(s, 0.0, CAP_S)  # [O110] a NaN or non-number record pays nothing
+ 
+ 
+ ## Seconds of a care package still to run on world `w`, and the seconds of it already worked.
+@@ -375,7 +377,7 @@
+ 
+ ## Adds `dt` seconds of play to one world record that Lumi is not on (pure: no profile, no clock).
+ static func add_away(w: Dictionary, dt: float) -> void:
+-	if dt <= 0.0:
++	if not (dt > 0.0):  # [O110] also NaN
+ 		return
+ 	w["away_s"] = minf(_snap_whole_seconds(away_s(w) + dt), CAP_S)
+ 	var bl: float = boost_left(w)

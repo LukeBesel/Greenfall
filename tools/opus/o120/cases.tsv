@@ -1,0 +1,10 @@
+# case	source	source_sha	severity	fix	base_expect	summary
+C01	O011	4ee973e6	progression-blocker	fixes/C01_O011.diff	FAIL	cut first-arrival checkpoint (.tmp only) refuses the planet forever
+C02	O114	a926dd9a	duplication	fixes/C02_O114.diff	FAIL	per-file Steam Cloud sync mixes two machines' histories (drive owned + its price unspent)
+C03	O117	6c3ac059	duplication	fixes/C03_O117.diff	FAIL	retiring one robot twice in a frame refunds Parts twice
+C04	O024	3afc3a2c	value-duplication	fixes/C04_O024.diff	FAIL	decor pick-up refund booked as earned/produced income
+C05	O110	15c99847	save-rollback	fixes/C05_O110.diff	FAIL	save stamp goes behind a future-stamped load; NaN away step pays 24 h
+C06	O015	2b31854b	save-migration	fixes/C06_O015.diff	FAIL	upgrade levels above data max load unclamped
+C07	O038	b65cc7ec	ledger	fixes/C07_O038.diff	FAIL	emptied lake counted as cleaned land hex (live != reload)
+C08	O113	5f1f1d97	platform-shutdown	fixes/C08_O113.diff	FAIL	pending Steam stats store never sent on window close
+C09	O112	a66f12c0	asset-path-guard	-	PASS	static res:// case and case-folded id scans (no defect on base; guards reintroduction)

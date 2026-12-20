@@ -1,0 +1,103 @@
+diff --git a/core/sphere_work.gd b/core/sphere_work.gd
+index 5e92db3..61000c8 100644
+--- a/core/sphere_work.gd
++++ b/core/sphere_work.gd
+@@ -80,12 +80,7 @@ static func write_cell(cells: SphereCells, field: SphereField, c: int, left: flo
+ 	if SphereCells.clean_left(left):  # [v2feel] the shared clean rule (95% cleared sweeps the rest)
+ 		left = 0.0  # SphereCells.is_dirty's threshold: a crumb is a clean cell
+ 	if field != null and field.materialized[c] == 1:
+-		var was_clean: bool = field.hex_clean[c] == 1
+-		gone = field.reduce_to(c, left)
+-		# HexField counts every flip. The globe tracks land only, just as in
+-		# SphereCrew's visible piece work and when rebuilding a saved field.
+-		if not was_clean and field.hex_clean[c] == 1 and (field.hex_water[c] == 1 or field.hex_hub[c] == 1):
+-			field.cleaned_count -= 1
++		gone = field.reduce_to(c, left)  # SphereField.remove_piece counts land flips only
+ 		var real_left: float = 1.0 - field.removed_fraction(c) if field.hex_clean[c] == 0 else 0.0
+ 		cells.set_junk(c, real_left if left > 0.0 else 0.0)
+ 	else:
+diff --git a/planet/orbit/sphere_field.gd b/planet/orbit/sphere_field.gd
+index 561a16b..fa6ed73 100644
+--- a/planet/orbit/sphere_field.gd
++++ b/planet/orbit/sphere_field.gd
+@@ -109,9 +109,8 @@ func _init(p_grid: SphereGrid, p_terrain: SphereTerrain, p_cells: SphereCells, p
+ 		var j: float = jk[i]
+ 		if st[i] == 5:
+ 			hex_water[i] = 1
+-			if j > SphereCells.CLEAN_LEFT:
++			if j > SphereCells.CLEAN_LEFT:  # [opus O038] a lake is cleaned but never counted (counts_hex)
+ 				hex_left[i] = j
+-				junk_hex_count += 1
+ 			else:
+ 				hex_left[i] = 0.0
+ 				hex_clean[i] = 1
+@@ -407,6 +406,8 @@ signal landmark_cleared(cell: int)
+ 
+ func remove_piece(pid: int) -> bool:
+ 	var flipped: bool = super(pid)
++	if flipped and not counts_hex(piece_hex[pid]):
++		cleaned_count -= 1  # [opus O038] HexField counts every flip; lakes and hub ground never count
+ 	if not flipped and pid >= 0 and pid < piece_hex.size():
+ 		flipped = _leftover_flip(piece_hex[pid])  # [v8hex]
+ 	if flipped:
+@@ -437,9 +438,16 @@ func _leftover_flip(cell: int) -> bool:
+ 	return _flip_clean(cell)
+ 
+ 
++## [opus O038] Whether a cell is in cleaned_count / junk_hex_count: land off hub ground, the load
++## rule of _init. Every live flip uses it, so the live counts equal a reload's.
++func counts_hex(cell: int) -> bool:
++	return hex_hub[cell] == 0 and hex_water[cell] == 0
++
++
+ func _flip_clean(cell: int) -> bool:
+ 	hex_clean[cell] = 1
+-	cleaned_count += 1  # as HexField.remove_piece (callers that skip hub ground and lakes take it off)
++	if counts_hex(cell):  # [opus O038] a lake Lumi empties is clean, not a cleaned land hex
++		cleaned_count += 1
+ 	clear_junk_landmark(cell)
+ 	hex_became_clean.emit(cell)
+ 	return true
+@@ -1023,7 +1031,8 @@ func settle(cell: int) -> void:
+ 		hex_total[cell] = 1.0
+ 	if not cell_dirty(cell) and hex_clean[cell] == 0:  # [orbB] lakes too
+ 		hex_clean[cell] = 1
+-		cleaned_count += 1
++		if counts_hex(cell):  # [opus O038] but only land counts
++			cleaned_count += 1
+ 	if hex_clean[cell] == 1:
+ 		clear_junk_landmark(cell)
+ 
+diff --git a/planet/sites/site_manager.gd b/planet/sites/site_manager.gd
+index 68317f1..90225ae 100644
+--- a/planet/sites/site_manager.gd
++++ b/planet/sites/site_manager.gd
+@@ -332,10 +332,11 @@ func _clear_cell(c: int) -> void:
+ 		var f: SphereField = field
+ 		f.hex_left[c] = 0.0
+ 		if f.hex_hub[c] == 0:
++			if f.counts_hex(c):  # [opus O038] a lake was never in the counts
++				f.junk_hex_count -= 1
++				if f.hex_clean[c] == 1:
++					f.cleaned_count -= 1
+ 			f.hex_hub[c] = 1
+-			f.junk_hex_count -= 1
+-			if f.hex_clean[c] == 1:
+-				f.cleaned_count -= 1
+ 		f.hex_clean[c] = 1
+ 
+ 
+diff --git a/robots/sphere/sphere_crew.gd b/robots/sphere/sphere_crew.gd
+index 04ff7da..ea18e7d 100644
+--- a/robots/sphere/sphere_crew.gd
++++ b/robots/sphere/sphere_crew.gd
+@@ -2589,8 +2589,7 @@ func _work_pieces(u: Dictionary, c: int, dt: float) -> void:
+ 	_touched[c] = true
+ 	var pickup := field.piece_pos[pid]
+ 	var was_dirty: bool = cells.is_dirty(c) or water_dirty(c)
+-	if field.remove_piece(pid) and (field.hex_hub[c] == 1 or field.hex_water[c] == 1):
+-		field.cleaned_count -= 1  # HexField counts every hex; the globe's load rule skips hub ground and lakes
++	field.remove_piece(pid)  # SphereField counts land flips only (the load rule)
+ 	if junk_view != null:
+ 		junk_view.call("hide_piece", pid)
+ 		if junk_view.has_method("refresh_hex"):

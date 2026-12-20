@@ -1,0 +1,17 @@
+--- a/steam/steam_service.gd
++++ b/steam/steam_service.gd
+@@ -218,6 +218,14 @@ func _store_soon() -> void:
+ 	_store_pending = true
+ 
+ 
++## [o113] The close request's save (SaveManager) queues a store; the process exits before
++## STORE_DELAY. Send it now, and again on the way out of the tree for a quit() without a request.
++func _notification(what: int) -> void:
++	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_EXIT_TREE:
++		if _store_pending:
++			store_now()
++
++
+ func store_now() -> void:
+ 	_store_pending = false
+ 	_store_t = 0.0
