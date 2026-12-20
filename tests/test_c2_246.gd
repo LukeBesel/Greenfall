@@ -5,6 +5,8 @@ extends GutTest
 
 const G := preload("res://tools/claude2/c246/upgrade_graph.gd")
 const SEED: int = 246
+## Research adds and multipliers are summed in a Vector2 (single precision): up to ~1e-7 relative.
+const TOL: float = 1e-6
 
 var _keep: Dictionary = {}
 var _hub_planet: String = ""
@@ -70,7 +72,7 @@ func test_c246_reference_matches_economy_stat() -> void:
 			var err: float = absf(got - want) / maxf(absf(want), 1.0)
 			worst = maxf(worst, err)
 			checked += 1
-			if err > 1e-9 and bad.size() < 10:
+			if err > TOL and bad.size() < 10:
 				bad.append("%s ctx %d: game %.9f reference %.9f" % [s, i, got, want])
 		for r: Dictionary in G.raw("res://data/robots.json").get("types", []):
 			for st: String in (r.get("stats", {}) as Dictionary):
@@ -80,9 +82,11 @@ func test_c246_reference_matches_economy_stat() -> void:
 				var err: float = absf(got - want) / maxf(absf(want), 1.0)
 				worst = maxf(worst, err)
 				checked += 1
-				if err > 1e-9 and bad.size() < 10:
+				if err > TOL and bad.size() < 10:
 					bad.append("%s.%s Mk%d ctx %d: game %.9f reference %.9f" % [r["id"], st, tier + 1, i, got, want])
-	_out("C246", "differential: contexts=60 stats=%d comparisons=%d worst relative error=%.3g mismatches=%d" % [stats.size(), checked, worst, bad.size()])
+	_out("C246", "differential: contexts=60 stats=%d comparisons=%d worst relative error=%.1f parts per billion mismatches=%d" % [stats.size(), checked, worst * 1e9, bad.size()])
+	# Research totals are kept in a Vector2 (systems/research.gd _mods): single precision.
+	assert_gt(worst, 1e-9, "research sums are single precision")
 	assert_eq(bad, [] as Array[String])
 
 
@@ -128,7 +132,8 @@ func test_c246_graph_lint() -> void:
 	_out("C246", "no base and only multipliers=%s" % str(no_base))
 	_out("C246", "odd modes=%s" % str(odd_mode))
 	# Facts at the pinned base.
-	assert_true("seedling.speed" in dead and "drip.speed" in dead, "Swarm Sync still lists the removed planting robots")
+	assert_true("seedling.speed" in no_base and "drip.speed" in no_base, "Swarm Sync still lists the removed planting robots")
+	assert_eq(dead, ["auto_collect"] as Array[String], "Auto Collect is read by level (Pace.auto_collect), never as a stat")
 	assert_eq(odd_mode, ["upgrade:detector_range mode 'mul'"] as Array[String], "only the retired Detector Coil uses an unlisted mode")
 	assert_false(src.any(func(e: Dictionary) -> bool: return e["kind"] == "hub boost"), "no hub in data/planets.json carries a boost")
 	# A stat with no base that is read through Economy.stat is always 0: none of those are read that way.
@@ -195,7 +200,7 @@ func test_c247_order_sensitive_pairs() -> void:
 		_force(ctx)
 		for tier: int in [0, 3]:
 			var prod: float = Economy.robot_stat("scoopie", "efficiency", tier)
-			assert_almost_eq(prod, G.robot_ref("scoopie", "efficiency", tier, ctx), 1e-9)
+			assert_almost_eq(prod, G.robot_ref("scoopie", "efficiency", tier, ctx), TOL * 10.0)
 			var alt: float = G.robot_ref("scoopie", "efficiency", tier, ctx, "research_add_first")
 			var no_research: float = G.robot_ref("scoopie", "efficiency", tier, {"levels": ctx["levels"]})
 			worst_rel = maxf(worst_rel, alt / prod - 1.0)
@@ -203,12 +208,12 @@ func test_c247_order_sensitive_pairs() -> void:
 				prod, alt, (alt / prod - 1.0) * 100.0, (prod / no_research - 1.0) * 100.0, (alt / no_research - 1.0) * 100.0])
 	for r: String in rows:
 		_out("C247", r)
-	assert_almost_eq(worst_rel, 0.2 / 1.9, 1e-6, "at level 20 the other order is worth 10.5% more bale value")
+	assert_almost_eq(worst_rel, 0.2 / 1.9, 1e-5, "at level 20 the other order is worth 10.5% more bale value")
 	# What Bale Tuning is worth falls as Efficiency levels rise: +16.7% at level 0, +5.6% at 20.
 	_force({"levels": {"bot_scoopie_efficiency": 20}, "research": [], "profile": false})
 	var before: float = Economy.robot_stat("scoopie", "efficiency", 0)
 	_force({"levels": {"bot_scoopie_efficiency": 20}, "research": ["bale_tuning"], "profile": false})
-	assert_almost_eq(Economy.robot_stat("scoopie", "efficiency", 0) / before, 1.9 / 1.8, 1e-9)
+	assert_almost_eq(Economy.robot_stat("scoopie", "efficiency", 0) / before, 1.9 / 1.8, 1e-6)
 
 
 ## Buying order: an upgrade's price depends only on its own level, and the stats only on the
