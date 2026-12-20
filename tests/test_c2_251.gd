@@ -701,3 +701,137 @@ func test_c255_unsatisfied_assumptions_are_listed() -> void:
 	assert_true(g.closure(NO_REWARDS + ["tag:side"])["have"].has("done") or not side_must.is_empty(),
 		"either the ending needs no assumption, or the ones it needs are named above")
 	print("[c255] ending derivable with every assumption off: %s; lost then: %s" % [g.closure(NO_REWARDS + ["tag:side"])["have"].has("done"), str(g.explain("done", NO_REWARDS + ["tag:side"]))])
+
+
+## The exact minimum, by iterative deepening on the actions the lower bound does not account for.
+## Let U be the producers of the forced atoms (disjoint sets, one action each at least) and C every
+## other action. Any route costs at least |forced| + (number of C rules it uses). So the minimum is
+## at least |forced| + j, where j is the fewest C rules that, with all of U and all free rules
+## allowed, derive the ending; and a slice inside such a set gives the matching upper bound when
+## it uses one producer per forced atom.
+func _exact_min(g: RefCounted, budget_ms: int) -> Dictionary:
+	var used: Dictionary = {}
+	var forced: Array = []
+	for a: String in g.by_give:
+		var prods: Array = []
+		var all_act: bool = true
+		for ri: int in g.by_give[a]:
+			var r: Dictionary = g.rules[ri]
+			if Dep._is_off(r, NO_REWARDS):
+				continue
+			prods.append(r["id"])
+			all_act = all_act and bool(r["act"])
+		if prods.is_empty() or not all_act:
+			continue
+		var clash: bool = false
+		for id: String in prods:
+			clash = clash or used.has(id)
+		if clash or g.closure(NO_REWARDS + prods)["have"].has("done"):
+			continue
+		for id: String in prods:
+			used[id] = true
+		forced.append(a)
+	var base: Dictionary = {}
+	var cand: Dictionary = {}
+	for r: Dictionary in g.rules:
+		if Dep._is_off(r, NO_REWARDS):
+			continue
+		if bool(r["act"]) and not used.has(r["id"]):
+			cand[r["id"]] = r
+		else:
+			base[r["id"]] = true
+	var deadline: int = Time.get_ticks_msec() + budget_ms
+	var closures: int = 0
+	var found: Array = []
+	var j: int = 0
+	var complete: bool = true
+	while found.is_empty() and j <= 6:
+		var seen: Dictionary = {}
+		var stack: Array = [[]]
+		while not stack.is_empty():
+			if Time.get_ticks_msec() > deadline:
+				complete = false
+				break
+			var pick: Array = stack.pop_back()
+			var only: Dictionary = base.duplicate()
+			for id: String in pick:
+				only[id] = true
+			var have: Dictionary = g.closure([], only)["have"]
+			closures += 1
+			if have.has("done"):
+				found = pick
+				break
+			if pick.size() >= j:
+				continue
+			# Missing atoms on the way to the ending, walking through every non-reward rule.
+			var miss: Dictionary = {}
+			var todo: Array = ["done"]
+			var next: Dictionary = {}
+			while not todo.is_empty():
+				var a: String = todo.pop_back()
+				if miss.has(a) or have.has(a):
+					continue
+				miss[a] = true
+				for ri: int in g.by_give.get(a, []):
+					var r: Dictionary = g.rules[ri]
+					if Dep._is_off(r, NO_REWARDS):
+						continue
+					if cand.has(r["id"]) and not (r["id"] in pick):
+						next[r["id"]] = true
+					for n: String in r["needs"]:
+						todo.append(n)
+			for id: String in next:
+				var p2: Array = pick.duplicate()
+				p2.append(id)
+				p2.sort()
+				var key: String = "|".join(PackedStringArray(p2))
+				if not seen.has(key):
+					seen[key] = true
+					stack.append(p2)
+		if not complete:
+			break
+		if found.is_empty():
+			j += 1
+	return {"forced": forced.size(), "j": j, "extra": found, "complete": complete, "closures": closures, "base": base, "cand": cand.size()}
+
+
+func test_c254_exact_minimum_number_of_actions() -> void:
+	for opts: Dictionary in [{"repair_route": true, "walk": true}, {"repair_route": true, "walk": false}, {"repair_route": false, "walk": true}]:
+		var g := _graph(opts)
+		var t0: int = Time.get_ticks_msec()
+		var e: Dictionary = _exact_min(g, 100000)
+		var lower: int = int(e["forced"]) + int(e["j"])
+		var upper: int = -1
+		var acts: Array = []
+		if not (e["extra"] as Array).is_empty() or int(e["j"]) == 0:
+			# A slice inside the found set: off = every rule not allowed.
+			var only: Dictionary = (e["base"] as Dictionary).duplicate()
+			for id: String in e["extra"]:
+				only[id] = true
+			var off: Array = []
+			for r: Dictionary in g.rules:
+				if not only.has(r["id"]):
+					off.append(r["id"])
+			var s: Dictionary = g.slice("done", off)
+			assert_true(g.closure([], s["set"])["have"].has("done"), "the route alone derives the ending")
+			for id: String in s["rules"]:
+				assert_false("reward" in g.rule(id)["tags"])
+			# Drop actions the route does not need (the slice may pick two producers of one atom).
+			var keep: Dictionary = (s["set"] as Dictionary).duplicate()
+			for id: String in s["rules"]:
+				if bool(g.rule(id)["act"]):
+					keep.erase(id)
+					if not g.closure([], keep)["have"].has("done"):
+						keep[id] = true
+			assert_true(g.closure([], keep)["have"].has("done"))
+			acts = _acts(g, keep.keys())
+			upper = acts.size()
+		print("[c254] exact %s: forced atoms=%d + fewest other actions=%d (%s) -> lower bound=%d, route found=%d actions, search complete=%s, candidates=%d, closures=%d, ms=%d" % [
+			str(opts), int(e["forced"]), int(e["j"]), str(e["extra"]), lower, upper, e["complete"], int(e["cand"]), int(e["closures"]), Time.get_ticks_msec() - t0])
+		if upper >= 0:
+			assert_gte(upper, lower)
+			if bool(e["complete"]) and upper == lower:
+				print("[c254] exact %s: MINIMUM PROVEN = %d actions" % [str(opts), upper])
+				var fired: Dictionary = g.closure()["fired"]
+				acts.sort_custom(func(x: String, y: String) -> bool: return int(fired[x]) < int(fired[y]) or (int(fired[x]) == int(fired[y]) and x < y))
+				print("[c254] exact %s route: %s" % [str(opts), str(acts)])
