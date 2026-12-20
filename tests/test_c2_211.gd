@@ -310,3 +310,47 @@ func test_c215_cheapest_and_novice() -> void:
 	_cap_min = STEP_CAP_MIN
 	assert_gt(int(nov["n_buys"]), 0)
 	assert_false(best.is_empty(), "at least one grid plan bought the Mk VI drive inside 15 simulated hours")
+
+
+## C212: return of every robot purchase on the Tidewell kit crew. Each option is bought through the
+## production purchase calls with a large forced wallet (so its full cumulative price is charged
+## and recorded), then 25 simulated minutes are measured after a 5 minute warm-up. Gain = money
+## sold plus the growth in unsold bale value, against the same crew with nothing bought.
+## SIMULATED RESULT. An option is "dominated" when another option costs no more and gains more.
+func test_c212_dominated_robot_purchases() -> void:
+	var options: Array = [
+		["nothing", []],
+		["Scoop rate x4", _rep("up:bot_scoopie_scoop_rate", 4)], ["Bale quality x4", _rep("up:bot_scoopie_efficiency", 4)],
+		["Load x4", _rep("up:bot_scoopie_capacity", 4)], ["Speed x4", _rep("up:bot_scoopie_speed", 4)],
+		["Hauler carry x4", _rep("up:bot_haulbug_carry", 4)], ["Hauler speed x4", _rep("up:bot_haulbug_speed", 4)],
+		["1 scoopie", ["hire:scoopie"]], ["2 scoopies", _rep("hire:scoopie", 2)], ["1 hauler", ["hire:haulbug"]],
+		["Hauler Mk II", ["tier:haulbug"]], ["Scoopie Mk III", ["tier:scoopie"]], ["1 wake", ["wake"]],
+	]
+	for far: int in [0, 3]:
+		var base := 0.0
+		var rows: Array = []
+		for o: Array in options:
+			make(2, far, kit(2), {"cubes": 1.0e7, "parts": 1.0e5})
+			for act: String in o[1]:
+				assert_true(buy(act), "%s bought (%s)" % [act, o[0]])
+			var cost_c := float(_spent["cubes"])
+			var cost_p := float(_spent["parts"])
+			advance(300.0)
+			var h0 := hexes()
+			var v0 := earned("cubes") + _unsold() * Hub.trade_mult()
+			advance(1500.0)
+			var rate := (earned("cubes") + _unsold() * Hub.trade_mult() - v0) / 25.0
+			if str(o[0]) == "nothing":
+				base = rate
+			rows.append([str(o[0]), cost_c, cost_p, rate - base, (hexes() - h0) / 25.0])
+			assert_ledger(str(o[0]))
+			_teardown_case()
+		for r: Array in rows:
+			var dominated_by := ""
+			for q: Array in rows:
+				if q[0] != r[0] and r[0] != "nothing" and float(q[1]) <= float(r[1]) and float(q[2]) <= float(r[2]) and float(q[3]) > float(r[3]):
+					dominated_by = str(q[0])
+					break
+			print("[c211] c212 far=%d %s | cost %.0f money %.0f Parts | gain %.1f money/min (base %.1f) hex/min %.2f | payback %.0f min | dominated by: %s" % [
+				far, r[0], r[1], r[2], r[3], base, r[4], float(r[1]) / maxf(float(r[3]), 0.001) if r[0] != "nothing" else 0.0, dominated_by if dominated_by != "" else "-"])
+		assert_gt(base, 0.0)
