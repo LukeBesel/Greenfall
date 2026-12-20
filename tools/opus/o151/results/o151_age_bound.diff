@@ -1,0 +1,65 @@
+diff --git a/robots/sphere/sphere_crew.gd b/robots/sphere/sphere_crew.gd
+index 04ff7da..43e85e4 100644
+--- a/robots/sphere/sphere_crew.gd
++++ b/robots/sphere/sphere_crew.gd
+@@ -1193,12 +1193,36 @@ func _still_empty(yard: Dictionary, role: String, start: int) -> bool:
+ 
+ 
+ func _claim_in(from: int, hub: int, lim: float, role: String, who: String, zone: Dictionary, avoid: Dictionary = {}, bank_goal: bool = false) -> int:
++	if role == "clean" and zone.size() > 1 and not bank_goal:
++		var due := _overdue_order(zone, avoid)
++		if not due.is_empty():
++			var first := _free_target(from, hub, lim, role, due, avoid, bank_goal, true)
++			if first >= 0:
++				_claimed[first] = who
++				return first
+ 	var target := _free_target(from, hub, lim, role, zone, avoid, bank_goal, true)
+ 	if target >= 0 and role != "find":
+ 		_claimed[target] = who
+ 	return target
+ 
+ 
++## [O151] The tiles of the oldest open order once it has waited ORDER_AGE_BOUND_S, else {}.
++func _overdue_order(zone: Dictionary, avoid: Dictionary) -> Dictionary:
++	var oldest := INF
++	for c: int in zone:
++		if not _painted_at.has(c):
++			_painted_at[c] = _t  # painted before a load
++		if not _claimed.has(c) and not avoid.has(c) and cells.is_dirty(c):
++			oldest = minf(oldest, float(_painted_at[c]))
++	if oldest == INF or _t - oldest < ORDER_AGE_BOUND_S:
++		return {}
++	var due: Dictionary = {}
++	for c: int in zone:
++		if float(_painted_at[c]) <= oldest + ORDER_AGE_WINDOW_S:
++			due[c] = true
++	return due
++
++
+ ## Hiring probes and real workers share the route and empty-search caches.
+ ## Only the worker actually claims the result.
+ func _free_target(from: int, hub: int, lim: float, role: String, zone: Dictionary = {}, avoid: Dictionary = {}, bank_goal: bool = false, assigning: bool = false) -> int:
+@@ -1569,9 +1593,23 @@ func _refresh_swarm_obstacles(delta: float) -> void:
+ 				_drop_job(u)
+ 
+ 
++## [O151] Painted tiles are served nearest-first. Once the oldest open painted tile has waited
++## ORDER_AGE_BOUND_S, a cleaner looking for paint takes that order first (tiles painted within
++## ORDER_AGE_WINDOW_S of it), still nearest-first inside it, so newer, nearer paint cannot
++## overtake an order without bound. Paint times are not saved: a load starts every tile's clock.
++const ORDER_AGE_BOUND_S: float = 600.0
++const ORDER_AGE_WINDOW_S: float = 30.0
++var _painted_at: Dictionary = {}  # cell -> _t when painted ("clean" zone)
++
++
+ func set_zone_cell(role: String, cell: int, on: bool) -> void:
+ 	if (zones.get(role, {}) as Dictionary).has(cell) == on:
+ 		return  # A held brush can sample the same cell every frame.
++	if role == "clean":
++		if on:
++			_painted_at[cell] = _t
++		else:
++			_painted_at.erase(cell)
+ 	_zone_hub.clear()  # [v6crew]
+ 	_patches.clear()
+ 	_assign_dirty = true  # [v8bot]
