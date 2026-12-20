@@ -605,7 +605,7 @@ Proposals X011-X020 (same rules as OPUS_QUEUE.md; Codex may reject/reorder by a 
 | X011 | X008, O078 | Find why O078 inside the combined patch breaks check_exit roundtrip (shared extras lost after save/Continue) and fix the O078 diff. | roundtrip passes with O078 alone and in the combined patch; O078's own test still passes |
 | X012 | X008, O081a | O081a stops E from mounting the sled (walk_input). Fix the diff so its dismount fix keeps E-to-mount. | walk_input passes; O081a's repro still fixed; sled neighbour tests pass |
 | X013 | X008 | The nine single-diff GUT regressions (O114, O065b, O071, O039, O109, O072, O080, O042, O166): fix each diff or update the pinned test with a reason, or drop with a reason. | per-ID verdict; each passes alone on 6762a034 |
-| X014 | X009 | Fresh  with the revised X009 bot diff: bridge repaired by the bot, first hop, 15% gate; list what the bot's dig step does on 6762a034. |  on a fresh run; gate time |
+| X014 | X009 | Fresh `--autoplay --time-scale=8` with the revised X009 bot diff: bridge repaired by the bot, first hop, 15% gate; list what the bot's dig step does on 6762a034. | `[bellford] bridge repaired` on a fresh run; gate time |
 | X015 | X008, X011-X013, X001-X007 | Clean combined patch v2 = X008 set with X011-X013 fixes + O222/X001, X004, X005, X006, X007 layered on; full GUT + check_exit vs base. | 0 new failures vs base, or each named; apply order v2 |
 | X016 | X008 | Behaviour review of the 14 text-merged pairs (O169xO110, O121xO126, ...): each merged hunk does both fixes. | per-pair verdict with a test or probe |
 | X017 | X008, O054 | Rebase O054 part b onto O027 + O045. | applies on the v2 patch; perf number kept |
@@ -613,7 +613,7 @@ Proposals X011-X020 (same rules as OPUS_QUEUE.md; Codex may reject/reorder by a 
 | X019 | X010 | Autoplay buys the one Parts Finder at unlock; rerun the opening (with X014 bot) and time builder_plans and the first protected Scoopie, base vs option D. | timing table, n>=2 runs |
 | X020 | Lucas no-digging rule | List every digging code path still live on 6762a034 (autoplay dig step, buried parts, detector) and give a removal diff for Codex. | list + diff; neighbours pass |
 
-Thread "Work Opus follow-ups X006-X010" takes X011-X015 now (branches pushed). X016-X020 are free for another Opus thread.
+Thread "Work Opus follow-ups X006-X010" takes X011-X020 (X011-X015 claimed first; X016-X020 claimed at 20:0x).
 
 ## Batch 19:55 UTC (2026-12-20): Claude 1 proposals X021-X030
 
