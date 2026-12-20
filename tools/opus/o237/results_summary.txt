@@ -1,0 +1,121 @@
+# test_opus_237 per configuration (label | test counters | totals over 320 runs | card sequences differing from allext)
+base|failures 0, legacy charts lost 31, no card on a spent non-Verdance world 77|flights 2278 (map-hint flights 237), local steps 6951|card sequences differ 236
+O132|failures 0, legacy charts lost 0, no card on a spent non-Verdance world 64|flights 2246 (map-hint flights 224), local steps 6691|card sequences differ 200
+O063|failures 0, legacy charts lost 31, no card on a spent non-Verdance world 26|flights 2278 (map-hint flights 186), local steps 6320|card sequences differ 212
+O069|failures 0, legacy charts lost 31, no card on a spent non-Verdance world 26|flights 2068 (map-hint flights 186), local steps 6610|card sequences differ 99
+O134|failures 0, legacy charts lost 31, no card on a spent non-Verdance world 77|flights 2278 (map-hint flights 237), local steps 6951|card sequences differ 236
+O001|failures 0, legacy charts lost 31, no card on a spent non-Verdance world 77|flights 2278 (map-hint flights 237), local steps 6951|card sequences differ 236
+O001xO134|failures 0, legacy charts lost 31, no card on a spent non-Verdance world 77|flights 2278 (map-hint flights 237), local steps 6951|card sequences differ 236
+O007|failures 0, legacy charts lost 31, no card on a spent non-Verdance world 77|flights 2278 (map-hint flights 237), local steps 6951|card sequences differ 236
+guide4|failures 0, legacy charts lost 31, no card on a spent non-Verdance world 77|flights 2278 (map-hint flights 237), local steps 6951|card sequences differ 236
+all|failures 0, legacy charts lost 0, no card on a spent non-Verdance world 13|flights 2024 (map-hint flights 173), local steps 6060|card sequences differ 8
+allext|failures 0, legacy charts lost 0, no card on a spent non-Verdance world 0|flights 2019 (map-hint flights 160), local steps 6030|
+all_O001|failures 0, legacy charts lost 0, no card on a spent non-Verdance world 13|flights 2024 (map-hint flights 173), local steps 6060|card sequences differ 8
+all_O134|failures 0, legacy charts lost 0, no card on a spent non-Verdance world 13|flights 2024 (map-hint flights 173), local steps 6060|card sequences differ 8
+no_O132|failures 0, legacy charts lost 31, no card on a spent non-Verdance world 13|flights 2043 (map-hint flights 173), local steps 6290|card sequences differ 62
+no_O063|failures 0, legacy charts lost 0, no card on a spent non-Verdance world 0|flights 2039 (map-hint flights 160), local steps 6320|card sequences differ 29
+no_O069|failures 0, legacy charts lost 0, no card on a spent non-Verdance world 13|flights 2246 (map-hint flights 173), local steps 6060|card sequences differ 176
+no_O134|failures 0, legacy charts lost 0, no card on a spent non-Verdance world 0|flights 2019 (map-hint flights 160), local steps 6030|card sequences differ 0
+no_guide4|failures 0, legacy charts lost 0, no card on a spent non-Verdance world 0|flights 2019 (map-hint flights 160), local steps 6030|card sequences differ 0
+ext_only|failures 0, legacy charts lost 31, no card on a spent non-Verdance world 13|flights 2063 (map-hint flights 173), local steps 6580|card sequences differ 91
+
+# additivity vs base (O237_ADDITIVITY=base,allext,O132,O063,O069,O134,O001,O007,guide4,ext_only)
+   137  acting=O069+ext_only: several act; combined equals O069,ext_only   e.g. pinned j1 c0.1500 beat cur0 legacy d5
+    84  acting=-: same   e.g. pinned j2 c0.2000 beat cur0 legacy d5
+    28  acting=O132: equals the single fix   e.g. new j1 c0.1500 beat cur0 legacy d5
+    26  acting=O132+O069+ext_only: several act; combined equals none of them   e.g. new j2 c0.1500 beat cur2 legacy d5
+    24  acting=O063+O069+ext_only: several act; combined equals O063   e.g. pinned j2 c0.2499 owed cur0 legacy d5
+     8  acting=O132+O069+ext_only: several act; combined equals O132   e.g. new j2 c0.2499 beat cur0 legacy d6
+     8  acting=O069+ext_only: several act; combined equals ext_only   e.g. new j2 c0.2499 owed cur0 legacy d6
+     5  acting=O063+O069+ext_only: several act; combined equals none of them   e.g. pinned j1 c0.2499 owed cur0 legacy d5
+
+# monotonicity
+  allext never needs more flights, map-hint flights or local steps than base, O132, O063, O069, O134, O001, O007, guide4, all, ext_only, no_O063, no_O069, no_O132
+
+# compare.py allext base O132 O063 O069 all
+== allext: runs 320, Mk VII 320, charted-frontier runs with LOCAL before first flight 0, flights 2019 (map-hint flights 160), local steps 6030
+== base: runs 320, Mk VII 320, charted-frontier runs with LOCAL before first flight 31, flights 2278 (map-hint flights 237), local steps 6951
+   vs allext: card sequences differ 236 {'pinned': 123, 'new': 113}, hint sequences differ 224
+   pinned j1 c0.1500 beat cur0 legacy d5
+     allext: V:LOCAL V:MAP>O O:FLY>T T:LOCAL T:BUY6 T:FLY>R R:LOCAL R:FLY>A A:LOCAL A:CLEAN55 A:FLY>R R:CLEAN20 R:FLY>T T:CLEAN20 T:FLY>O O:CLEAN20 O:FLY>V V:CLEAN70 V:MK7
+     base: V:LOCAL V:MAP>O O:FLY>T T:LOCAL T:BUY6 T:FLY>R R:LOCAL R:FLY>A A:LOCAL A:CLEAN55 A:FLY>O O:CLEAN20 O:CLEAN25 O:CLEAN30 O:CLEAN35 O:CLEAN40 O:CLEAN45 O:CLEAN50 O:CLEAN55 O:CLEAN60 O:CLEAN65 O:CLEAN70 O:CLEAN75 O:FLY>T T:CLEAN20 T:CLEAN25 T:CLEAN30 T:CLEAN35 T:CLEAN40 T:CLEAN45 T:CLEAN50 T:CLEAN55 T:CLEAN60 T:CLEAN65 T:CLEAN70 T:CLEAN75 T:FLY>R R:CLEAN20 R:FLY>V V:CLEAN70 V:FLY>O O:CLEAN80 O:FLY>T T:CLEAN80 T:FLY>V V:MK7
+   pinned j1 c0.1500 beat cur0 whole d5
+     allext: V:LOCAL V:MAP>O O:FLY>T T:LOCAL T:BUY6 T:FLY>R R:LOCAL R:FLY>A A:LOCAL A:CLEAN55 A:FLY>R R:CLEAN20 R:FLY>T T:CLEAN20 T:FLY>O O:CLEAN20 O:FLY>V V:CLEAN70 V:MK7
+     base: V:LOCAL V:MAP>O O:FLY>T T:LOCAL T:BUY6 T:FLY>R R:LOCAL R:FLY>A A:LOCAL A:CLEAN55 A:FLY>O O:CLEAN20 O:CLEAN25 O:CLEAN30 O:CLEAN35 O:CLEAN40 O:CLEAN45 O:CLEAN50 O:CLEAN55 O:CLEAN60 O:CLEAN65 O:CLEAN70 O:CLEAN75 O:FLY>T T:CLEAN20 T:CLEAN25 T:CLEAN30 T:CLEAN35 T:CLEAN40 T:CLEAN45 T:CLEAN50 T:CLEAN55 T:CLEAN60 T:CLEAN65 T:CLEAN70 T:CLEAN75 T:FLY>R R:CLEAN20 R:FLY>V V:CLEAN70 V:FLY>O O:CLEAN80 O:FLY>T T:CLEAN80 T:FLY>V V:MK7
+   pinned j1 c0.1500 beat cur1 legacy d5
+     allext: O:FLY>T T:LOCAL T:BUY6 T:FLY>R R:LOCAL R:FLY>A A:LOCAL A:CLEAN55 A:FLY>R R:CLEAN20 R:FLY>T T:CLEAN20 T:FLY>O O:CLEAN20 O:FLY>V V:CLEAN65 V:MK7
+     base: O:FLY>T T:LOCAL T:BUY6 T:FLY>R R:LOCAL R:FLY>A A:LOCAL A:CLEAN55 A:FLY>O O:CLEAN20 O:CLEAN25 O:CLEAN30 O:CLEAN35 O:CLEAN40 O:CLEAN45 O:CLEAN50 O:CLEAN55 O:CLEAN60 O:CLEAN65 O:CLEAN70 O:CLEAN75 O:FLY>T T:CLEAN20 T:CLEAN25 T:CLEAN30 T:CLEAN35 T:CLEAN40 T:CLEAN45 T:CLEAN50 T:CLEAN55 T:CLEAN60 T:CLEAN65 T:CLEAN70 T:CLEAN75 T:FLY>R R:CLEAN20 R:FLY>V V:CLEAN65 V:FLY>O O:CLEAN80 O:FLY>T T:CLEAN80 T:FLY>V V:MK7
+   hint pinned j1 c0.1500 beat cur0 legacy d5
+     allext: ['Fuel for the rocket. Power for the drive. A crew on every world to finish the cleanup.', 'Restore every planet. Rime is 15% clean.', 'Restore every planet. Tidewell is 15% clean.', 'Restore every planet. Ochre is 15% clean.', 'Restore every planet. Verdance is 68% clean.', 'Build the Homeward rocket at Landing Yard on Verdance.']
+     base: ['Fuel for the rocket. Power for the drive. A crew on every world to finish the cleanup.', 'Restore every planet. Ochre is 15% clean.', 'Restore every planet. Tidewell is 15% clean.', 'Restore every planet. Rime is 15% clean.', 'Restore every planet. Verdance is 68% clean.', 'Restore every planet. Ochre is 75% clean.', 'Restore every planet. Tidewell is 75% clean.', 'Build the Homeward rocket at Landing Yard on Verdance.']
+   hint pinned j1 c0.1500 beat cur0 whole d5
+     allext: ['Fuel for the rocket. Power for the drive. A crew on every world to finish the cleanup.', 'Restore every planet. Rime is 15% clean.', 'Restore every planet. Tidewell is 15% clean.', 'Restore every planet. Ochre is 15% clean.', 'Restore every planet. Verdance is 68% clean.', 'Build the Homeward rocket at Landing Yard on Verdance.']
+     base: ['Fuel for the rocket. Power for the drive. A crew on every world to finish the cleanup.', 'Restore every planet. Ochre is 15% clean.', 'Restore every planet. Tidewell is 15% clean.', 'Restore every planet. Rime is 15% clean.', 'Restore every planet. Verdance is 68% clean.', 'Restore every planet. Ochre is 75% clean.', 'Restore every planet. Tidewell is 75% clean.', 'Build the Homeward rocket at Landing Yard on Verdance.']
+== O132: runs 320, Mk VII 320, charted-frontier runs with LOCAL before first flight 0, flights 2246 (map-hint flights 224), local steps 6691
+   vs allext: card sequences differ 200 {'pinned': 123, 'new': 77}, hint sequences differ 188
+   pinned j1 c0.1500 beat cur0 legacy d5
+     allext: V:LOCAL V:MAP>O O:FLY>T T:LOCAL T:BUY6 T:FLY>R R:LOCAL R:FLY>A A:LOCAL A:CLEAN55 A:FLY>R R:CLEAN20 R:FLY>T T:CLEAN20 T:FLY>O O:CLEAN20 O:FLY>V V:CLEAN70 V:MK7
+     O132: V:LOCAL V:MAP>O O:FLY>T T:LOCAL T:BUY6 T:FLY>R R:LOCAL R:FLY>A A:LOCAL A:CLEAN55 A:FLY>O O:CLEAN20 O:CLEAN25 O:CLEAN30 O:CLEAN35 O:CLEAN40 O:CLEAN45 O:CLEAN50 O:CLEAN55 O:CLEAN60 O:CLEAN65 O:CLEAN70 O:CLEAN75 O:FLY>T T:CLEAN20 T:CLEAN25 T:CLEAN30 T:CLEAN35 T:CLEAN40 T:CLEAN45 T:CLEAN50 T:CLEAN55 T:CLEAN60 T:CLEAN65 T:CLEAN70 T:CLEAN75 T:FLY>R R:CLEAN20 R:FLY>V V:CLEAN70 V:FLY>O O:CLEAN80 O:FLY>T T:CLEAN80 T:FLY>V V:MK7
+   pinned j1 c0.1500 beat cur0 whole d5
+     allext: V:LOCAL V:MAP>O O:FLY>T T:LOCAL T:BUY6 T:FLY>R R:LOCAL R:FLY>A A:LOCAL A:CLEAN55 A:FLY>R R:CLEAN20 R:FLY>T T:CLEAN20 T:FLY>O O:CLEAN20 O:FLY>V V:CLEAN70 V:MK7
+     O132: V:LOCAL V:MAP>O O:FLY>T T:LOCAL T:BUY6 T:FLY>R R:LOCAL R:FLY>A A:LOCAL A:CLEAN55 A:FLY>O O:CLEAN20 O:CLEAN25 O:CLEAN30 O:CLEAN35 O:CLEAN40 O:CLEAN45 O:CLEAN50 O:CLEAN55 O:CLEAN60 O:CLEAN65 O:CLEAN70 O:CLEAN75 O:FLY>T T:CLEAN20 T:CLEAN25 T:CLEAN30 T:CLEAN35 T:CLEAN40 T:CLEAN45 T:CLEAN50 T:CLEAN55 T:CLEAN60 T:CLEAN65 T:CLEAN70 T:CLEAN75 T:FLY>R R:CLEAN20 R:FLY>V V:CLEAN70 V:FLY>O O:CLEAN80 O:FLY>T T:CLEAN80 T:FLY>V V:MK7
+   pinned j1 c0.1500 beat cur1 legacy d5
+     allext: O:FLY>T T:LOCAL T:BUY6 T:FLY>R R:LOCAL R:FLY>A A:LOCAL A:CLEAN55 A:FLY>R R:CLEAN20 R:FLY>T T:CLEAN20 T:FLY>O O:CLEAN20 O:FLY>V V:CLEAN65 V:MK7
+     O132: O:FLY>T T:LOCAL T:BUY6 T:FLY>R R:LOCAL R:FLY>A A:LOCAL A:CLEAN55 A:FLY>O O:CLEAN20 O:CLEAN25 O:CLEAN30 O:CLEAN35 O:CLEAN40 O:CLEAN45 O:CLEAN50 O:CLEAN55 O:CLEAN60 O:CLEAN65 O:CLEAN70 O:CLEAN75 O:FLY>T T:CLEAN20 T:CLEAN25 T:CLEAN30 T:CLEAN35 T:CLEAN40 T:CLEAN45 T:CLEAN50 T:CLEAN55 T:CLEAN60 T:CLEAN65 T:CLEAN70 T:CLEAN75 T:FLY>R R:CLEAN20 R:FLY>V V:CLEAN65 V:FLY>O O:CLEAN80 O:FLY>T T:CLEAN80 T:FLY>V V:MK7
+   hint pinned j1 c0.1500 beat cur0 legacy d5
+     allext: ['Fuel for the rocket. Power for the drive. A crew on every world to finish the cleanup.', 'Restore every planet. Rime is 15% clean.', 'Restore every planet. Tidewell is 15% clean.', 'Restore every planet. Ochre is 15% clean.', 'Restore every planet. Verdance is 68% clean.', 'Build the Homeward rocket at Landing Yard on Verdance.']
+     O132: ['Fuel for the rocket. Power for the drive. A crew on every world to finish the cleanup.', 'Restore every planet. Ochre is 15% clean.', 'Restore every planet. Tidewell is 15% clean.', 'Restore every planet. Rime is 15% clean.', 'Restore every planet. Verdance is 68% clean.', 'Restore every planet. Ochre is 75% clean.', 'Restore every planet. Tidewell is 75% clean.', 'Build the Homeward rocket at Landing Yard on Verdance.']
+   hint pinned j1 c0.1500 beat cur0 whole d5
+     allext: ['Fuel for the rocket. Power for the drive. A crew on every world to finish the cleanup.', 'Restore every planet. Rime is 15% clean.', 'Restore every planet. Tidewell is 15% clean.', 'Restore every planet. Ochre is 15% clean.', 'Restore every planet. Verdance is 68% clean.', 'Build the Homeward rocket at Landing Yard on Verdance.']
+     O132: ['Fuel for the rocket. Power for the drive. A crew on every world to finish the cleanup.', 'Restore every planet. Ochre is 15% clean.', 'Restore every planet. Tidewell is 15% clean.', 'Restore every planet. Rime is 15% clean.', 'Restore every planet. Verdance is 68% clean.', 'Restore every planet. Ochre is 75% clean.', 'Restore every planet. Tidewell is 75% clean.', 'Build the Homeward rocket at Landing Yard on Verdance.']
+== O063: runs 320, Mk VII 320, charted-frontier runs with LOCAL before first flight 31, flights 2278 (map-hint flights 186), local steps 6320
+   vs allext: card sequences differ 212 {'pinned': 108, 'new': 104}, hint sequences differ 212
+   pinned j1 c0.1500 beat cur0 legacy d5
+     allext: V:LOCAL V:MAP>O O:FLY>T T:LOCAL T:BUY6 T:FLY>R R:LOCAL R:FLY>A A:LOCAL A:CLEAN55 A:FLY>R R:CLEAN20 R:FLY>T T:CLEAN20 T:FLY>O O:CLEAN20 O:FLY>V V:CLEAN70 V:MK7
+     O063: V:LOCAL V:MAP>O O:FLY>T T:LOCAL T:BUY6 T:FLY>R R:LOCAL R:FLY>A A:LOCAL A:CLEAN55 A:FLY>O O:CLEAN20 O:CLEAN25 O:CLEAN30 O:CLEAN35 O:CLEAN40 O:CLEAN45 O:CLEAN50 O:CLEAN55 O:CLEAN60 O:CLEAN65 O:CLEAN70 O:CLEAN75 O:FLY>T T:CLEAN20 T:CLEAN25 T:CLEAN30 T:CLEAN35 T:CLEAN40 T:CLEAN45 T:CLEAN50 T:CLEAN55 T:CLEAN60 T:CLEAN65 T:CLEAN70 T:CLEAN75 T:FLY>R R:CLEAN20 R:FLY>V V:CLEAN70 V:FLY>O O:CLEAN80 O:FLY>T T:CLEAN80 T:FLY>V V:MK7
+   pinned j1 c0.1500 beat cur0 whole d5
+     allext: V:LOCAL V:MAP>O O:FLY>T T:LOCAL T:BUY6 T:FLY>R R:LOCAL R:FLY>A A:LOCAL A:CLEAN55 A:FLY>R R:CLEAN20 R:FLY>T T:CLEAN20 T:FLY>O O:CLEAN20 O:FLY>V V:CLEAN70 V:MK7
+     O063: V:LOCAL V:MAP>O O:FLY>T T:LOCAL T:BUY6 T:FLY>R R:LOCAL R:FLY>A A:LOCAL A:CLEAN55 A:FLY>O O:CLEAN20 O:CLEAN25 O:CLEAN30 O:CLEAN35 O:CLEAN40 O:CLEAN45 O:CLEAN50 O:CLEAN55 O:CLEAN60 O:CLEAN65 O:CLEAN70 O:CLEAN75 O:FLY>T T:CLEAN20 T:CLEAN25 T:CLEAN30 T:CLEAN35 T:CLEAN40 T:CLEAN45 T:CLEAN50 T:CLEAN55 T:CLEAN60 T:CLEAN65 T:CLEAN70 T:CLEAN75 T:FLY>R R:CLEAN20 R:FLY>V V:CLEAN70 V:FLY>O O:CLEAN80 O:FLY>T T:CLEAN80 T:FLY>V V:MK7
+   pinned j1 c0.1500 beat cur1 legacy d5
+     allext: O:FLY>T T:LOCAL T:BUY6 T:FLY>R R:LOCAL R:FLY>A A:LOCAL A:CLEAN55 A:FLY>R R:CLEAN20 R:FLY>T T:CLEAN20 T:FLY>O O:CLEAN20 O:FLY>V V:CLEAN65 V:MK7
+     O063: O:FLY>T T:LOCAL T:BUY6 T:FLY>R R:LOCAL R:FLY>A A:LOCAL A:CLEAN55 A:FLY>O O:CLEAN20 O:CLEAN25 O:CLEAN30 O:CLEAN35 O:CLEAN40 O:CLEAN45 O:CLEAN50 O:CLEAN55 O:CLEAN60 O:CLEAN65 O:CLEAN70 O:CLEAN75 O:FLY>T T:CLEAN20 T:CLEAN25 T:CLEAN30 T:CLEAN35 T:CLEAN40 T:CLEAN45 T:CLEAN50 T:CLEAN55 T:CLEAN60 T:CLEAN65 T:CLEAN70 T:CLEAN75 T:FLY>R R:CLEAN20 R:FLY>V V:CLEAN65 V:FLY>O O:CLEAN80 O:FLY>T T:CLEAN80 T:FLY>V V:MK7
+   hint pinned j1 c0.1500 beat cur0 legacy d5
+     allext: ['Fuel for the rocket. Power for the drive. A crew on every world to finish the cleanup.', 'Restore every planet. Rime is 15% clean.', 'Restore every planet. Tidewell is 15% clean.', 'Restore every planet. Ochre is 15% clean.', 'Restore every planet. Verdance is 68% clean.', 'Build the Homeward rocket at Landing Yard on Verdance.']
+     O063: ['Fuel for the rocket. Power for the drive. A crew on every world to finish the cleanup.', 'Restore every planet. Ochre is 15% clean.', 'Restore every planet. Tidewell is 15% clean.', 'Restore every planet. Rime is 15% clean.', 'Restore every planet. Verdance is 68% clean.', 'Restore every planet. Ochre is 75% clean.', 'Restore every planet. Tidewell is 75% clean.', 'Build the Homeward rocket at Landing Yard on Verdance.']
+   hint pinned j1 c0.1500 beat cur0 whole d5
+     allext: ['Fuel for the rocket. Power for the drive. A crew on every world to finish the cleanup.', 'Restore every planet. Rime is 15% clean.', 'Restore every planet. Tidewell is 15% clean.', 'Restore every planet. Ochre is 15% clean.', 'Restore every planet. Verdance is 68% clean.', 'Build the Homeward rocket at Landing Yard on Verdance.']
+     O063: ['Fuel for the rocket. Power for the drive. A crew on every world to finish the cleanup.', 'Restore every planet. Ochre is 15% clean.', 'Restore every planet. Tidewell is 15% clean.', 'Restore every planet. Rime is 15% clean.', 'Restore every planet. Verdance is 68% clean.', 'Restore every planet. Ochre is 75% clean.', 'Restore every planet. Tidewell is 75% clean.', 'Build the Homeward rocket at Landing Yard on Verdance.']
+== O069: runs 320, Mk VII 320, charted-frontier runs with LOCAL before first flight 31, flights 2068 (map-hint flights 186), local steps 6610
+   vs allext: card sequences differ 99 {'pinned': 20, 'new': 79}, hint sequences differ 84
+   pinned j1 c0.2499 owed cur0 legacy d5
+     allext: V:LOCAL V:MAP>T T:LOCAL T:BUY6 T:FLY>R R:LOCAL R:FLY>A A:LOCAL A:CLEAN55 A:FLY>R R:CLEAN20 R:FLY>T T:CLEAN20 T:FLY>O O:CLEAN25 O:FLY>V V:CLEAN85 V:MK7
+     O069: V:LOCAL V:MAP>T T:LOCAL T:BUY6 T:FLY>R R:LOCAL R:FLY>A A:LOCAL A:FLY>O O:CLEAN25 O:CLEAN30 O:CLEAN35 O:CLEAN40 O:CLEAN45 O:CLEAN50 O:CLEAN55 O:CLEAN60 O:CLEAN65 O:CLEAN70 O:CLEAN75 O:FLY>T T:CLEAN20 T:CLEAN25 T:CLEAN30 T:CLEAN35 T:CLEAN40 T:CLEAN45 T:CLEAN50 T:CLEAN55 T:CLEAN60 T:CLEAN65 T:CLEAN70 T:CLEAN75 T:FLY>R R:CLEAN20 R:FLY>O O:CLEAN80 O:FLY>T T:CLEAN80 T:FLY>V V:CLEAN85 V:MK7
+   pinned j1 c0.3000 owed cur0 legacy d5
+     allext: V:LOCAL V:MAP>T T:LOCAL T:BUY6 T:FLY>R R:LOCAL R:FLY>A A:LOCAL A:CLEAN55 A:FLY>R R:CLEAN20 R:FLY>T T:CLEAN20 T:FLY>O O:CLEAN35 O:FLY>V V:CLEAN85 V:MK7
+     O069: V:LOCAL V:MAP>T T:LOCAL T:BUY6 T:FLY>R R:LOCAL R:FLY>A A:LOCAL A:FLY>O O:CLEAN35 O:CLEAN40 O:CLEAN45 O:CLEAN50 O:CLEAN55 O:CLEAN60 O:CLEAN65 O:CLEAN70 O:CLEAN75 O:FLY>T T:CLEAN20 T:CLEAN25 T:CLEAN30 T:CLEAN35 T:CLEAN40 T:CLEAN45 T:CLEAN50 T:CLEAN55 T:CLEAN60 T:CLEAN65 T:CLEAN70 T:CLEAN75 T:FLY>R R:CLEAN20 R:FLY>O O:CLEAN80 O:FLY>T T:CLEAN80 T:FLY>V V:CLEAN85 V:MK7
+   pinned j1 c0.3000 owed cur0 whole d5
+     allext: V:LOCAL V:MAP>T T:LOCAL T:BUY6 T:FLY>R R:LOCAL R:FLY>A A:LOCAL A:CLEAN55 A:FLY>R R:CLEAN20 R:FLY>T T:CLEAN20 T:FLY>O O:CLEAN35 O:FLY>V V:CLEAN85 V:MK7
+     O069: V:LOCAL V:MAP>T T:LOCAL T:BUY6 T:FLY>R R:LOCAL R:FLY>A A:LOCAL A:FLY>O O:CLEAN35 O:CLEAN40 O:CLEAN45 O:CLEAN50 O:CLEAN55 O:CLEAN60 O:CLEAN65 O:CLEAN70 O:CLEAN75 O:FLY>T T:CLEAN20 T:CLEAN25 T:CLEAN30 T:CLEAN35 T:CLEAN40 T:CLEAN45 T:CLEAN50 T:CLEAN55 T:CLEAN60 T:CLEAN65 T:CLEAN70 T:CLEAN75 T:FLY>R R:CLEAN20 R:FLY>O O:CLEAN80 O:FLY>T T:CLEAN80 T:FLY>V V:CLEAN85 V:MK7
+   hint pinned j1 c0.2499 owed cur0 legacy d5
+     allext: ['Fuel for the rocket. Power for the drive. A crew on every world to finish the cleanup.', 'Restore every planet. Rime is 15% clean.', 'Restore every planet. Tidewell is 15% clean.', 'Restore every planet. Ochre is 24% clean.', 'Restore every planet. Verdance is 80% clean.', 'Build the Homeward rocket at Landing Yard on Verdance.']
+     O069: ['Fuel for the rocket. Power for the drive. A crew on every world to finish the cleanup.', 'Restore every planet. Rime is 15% clean.', 'Restore every planet. Ochre is 75% clean.', 'Restore every planet. Tidewell is 75% clean.', 'Restore every planet. Verdance is 80% clean.', 'Build the Homeward rocket at Landing Yard on Verdance.']
+   hint pinned j1 c0.3000 owed cur0 legacy d5
+     allext: ['Fuel for the rocket. Power for the drive. A crew on every world to finish the cleanup.', 'Restore every planet. Rime is 15% clean.', 'Restore every planet. Tidewell is 15% clean.', 'Restore every planet. Ochre is 30% clean.', 'Restore every planet. Verdance is 80% clean.', 'Build the Homeward rocket at Landing Yard on Verdance.']
+     O069: ['Fuel for the rocket. Power for the drive. A crew on every world to finish the cleanup.', 'Restore every planet. Rime is 15% clean.', 'Restore every planet. Ochre is 75% clean.', 'Restore every planet. Tidewell is 75% clean.', 'Restore every planet. Verdance is 80% clean.', 'Build the Homeward rocket at Landing Yard on Verdance.']
+== all: runs 320, Mk VII 320, charted-frontier runs with LOCAL before first flight 0, flights 2024 (map-hint flights 173), local steps 6060
+   vs allext: card sequences differ 8 {'new': 8}, hint sequences differ 5
+   new j2 c0.2499 owed cur0 legacy d6
+     allext: V:LOCAL V:MAP>O O:LOCAL O:FLY>T T:LOCAL T:FLY>R R:LOCAL R:FLY>A A:LOCAL A:CLEAN55 A:FLY>T T:CLEAN40 T:FLY>R R:CLEAN50 R:FLY>O O:CLEAN95 O:FLY>V V:CLEAN95 V:MK7
+     all: V:LOCAL V:MAP>O O:LOCAL O:MAP>T T:LOCAL T:FLY>R R:LOCAL R:FLY>A A:LOCAL A:CLEAN55 A:FLY>T T:CLEAN40 T:FLY>R R:CLEAN50 R:FLY>O O:CLEAN95 O:FLY>V V:CLEAN95 V:MK7
+   new j2 c0.3000 owed cur0 legacy d6
+     allext: V:LOCAL V:MAP>O O:LOCAL O:FLY>T T:LOCAL T:FLY>R R:LOCAL R:FLY>A A:LOCAL A:CLEAN55 A:FLY>T T:CLEAN40 T:FLY>R R:CLEAN50 R:FLY>O O:CLEAN95 O:FLY>V V:CLEAN95 V:MK7
+     all: V:LOCAL V:MAP>O O:LOCAL O:MAP>T T:LOCAL T:FLY>R R:LOCAL R:FLY>A A:LOCAL A:CLEAN55 A:FLY>T T:CLEAN40 T:FLY>R R:CLEAN50 R:FLY>O O:CLEAN95 O:FLY>V V:CLEAN95 V:MK7
+   new j2 c0.3000 owed cur0 whole d6
+     allext: V:LOCAL V:MAP>O O:LOCAL O:FLY>T T:LOCAL T:FLY>R R:LOCAL R:FLY>A A:LOCAL A:CLEAN55 A:FLY>T T:CLEAN40 T:FLY>R R:CLEAN50 R:FLY>O O:CLEAN95 O:FLY>V V:CLEAN95 V:MK7
+     all: V:LOCAL V:MAP>O O:LOCAL O:MAP>T T:LOCAL T:FLY>R R:LOCAL R:FLY>A A:LOCAL A:CLEAN55 A:FLY>T T:CLEAN40 T:FLY>R R:CLEAN50 R:FLY>O O:CLEAN95 O:FLY>V V:CLEAN95 V:MK7
+   hint new j3 c0.2499 owed cur0 legacy d6
+     allext: ['Fuel for the rocket. Power for the drive. A crew on every world to finish the cleanup.', 'Restore every planet. Rime is 49% clean.', 'Restore every planet. Tidewell is 60% clean.', 'Restore every planet. Ochre is 90% clean.', 'Restore every planet. Verdance is 90% clean.', 'Build the Homeward rocket at Landing Yard on Verdance.']
+     all: ['Fuel for the rocket. Power for the drive. A crew on every world to finish the cleanup.', 'Restore every planet. Rime is 49% clean.', 'Restore every planet. Ochre is 90% clean.', 'Restore every planet. Tidewell is 90% clean.', 'Restore every planet. Verdance is 90% clean.', 'Build the Homeward rocket at Landing Yard on Verdance.']
+   hint new j3 c0.3000 owed cur0 legacy d6
+     allext: ['Fuel for the rocket. Power for the drive. A crew on every world to finish the cleanup.', 'Restore every planet. Rime is 45% clean.', 'Restore every planet. Tidewell is 60% clean.', 'Restore every planet. Ochre is 90% clean.', 'Restore every planet. Verdance is 90% clean.', 'Build the Homeward rocket at Landing Yard on Verdance.']
+     all: ['Fuel for the rocket. Power for the drive. A crew on every world to finish the cleanup.', 'Restore every planet. Rime is 45% clean.', 'Restore every planet. Ochre is 90% clean.', 'Restore every planet. Tidewell is 90% clean.', 'Restore every planet. Verdance is 90% clean.', 'Build the Homeward rocket at Landing Yard on Verdance.']

@@ -1,0 +1,3 @@
+O001 then O134: CONFLICT error: patch failed: systems/story_arc.gd:131
+O134 then O001: CONFLICT error: patch failed: systems/story_arc.gd:133
+pairs checked: 110

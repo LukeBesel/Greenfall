@@ -1,0 +1,73 @@
+diff --git a/story/objectives.gd b/story/objectives.gd
+index 737c533..f6b98f5 100644
+--- a/story/objectives.gd
++++ b/story/objectives.gd
+@@ -717,6 +717,10 @@ func current() -> Dictionary:
+ 		var fd: Dictionary = _far_step(chain[step])
+ 		if not fd.is_empty():  # [v13goals] at the far base: the card says what to do there now
+ 			return _far_card((chain[step] as Dictionary).duplicate(), fd)
++		if _survey_route.finishes_planet(chain[step]):  # O037: the last cells can lie past the 14-ring beam
++			var whole := _survey_route.task((chain[step] as Dictionary).duplicate(), world)
++			if int(whole.get("_survey_cell", -1)) >= 0 or whole.has("_survey_stop"):
++				return whole
+ 		return _travel_step(chain[step])
+ 	var gi: int = _goal_index()
+ 	if gi < 0:
+diff --git a/story/survey_route.gd b/story/survey_route.gd
+index 996f903..32ea601 100644
+--- a/story/survey_route.gd
++++ b/story/survey_route.gd
+@@ -15,6 +15,7 @@ var _route := Route.RESTORE
+ var _lift := -1
+ var _checked_left := -1.0
+ var _bale: JunkCube
++var _whole := false  # O037: a 100% step marks any counted block; crews or a better Lift can finish heavy junk
+ var _next_scan := 0
+ 
+ 
+@@ -23,7 +24,7 @@ var _next_scan := 0
+ func _usable(field: SphereField, h: int) -> bool:
+ 	if _route == Route.PARTS and GameState.orbit.get("hexes_paid", {}).has(str(h)):
+ 		return false
+-	if field.materialized[h] == 0:
++	if field.materialized[h] == 0 or _whole:
+ 		return true
+ 	if h == _block and _checked_left == field.hex_left[h]:
+ 		return true
+@@ -139,6 +140,11 @@ func _sale_here(world: Node, p: Patch) -> Variant:
+ 	return _bale.global_position if _bale else null
+ 
+ 
++## A planet_pct step that asks for every counted cell (the last world's "Finish cleaning").
++static func finishes_planet(d: Dictionary) -> bool:
++	return d.get("type") == "planet_pct" and float(d.get("target", 0.0)) >= 1.0
++
++
+ func task(d: Dictionary, world: Node) -> Dictionary:
+ 	var id := str(d.get("id", ""))
+ 	var job: Dictionary = d.get("_launch_work", {})
+@@ -149,10 +155,12 @@ func task(d: Dictionary, world: Node) -> Dictionary:
+ 		route = Route.PARTS if job.get("cue") == "parts" else Route.SELL
+ 	elif id in ["pct_17", "pct_21", "pct_25"] and not job.is_empty():
+ 		route = Route.DEPART
+-	elif d.get("type") != "planet_pct" or (id != "home_restore" and not id.begins_with("verdance_return_")):
++	elif d.get("type") != "planet_pct" or (id != "home_restore" and not id.begins_with("verdance_return_") and not finishes_planet(d)):
+ 		return d
+ 	var sites := OrbitSites.of(world)
+-	if not sites or not sites.purpose or not sites.sm or sites.sm.planet_id != "verdance":
++	# O037: a step that finishes the planet (target 1.0, e.g. anvil_restore) gets the same
++	# planet-wide marker on every world: its last block can lie past the 14-ring beam search.
++	if not sites or not sites.purpose or not sites.sm or (sites.sm.planet_id != "verdance" and not finishes_planet(d)):
+ 		return d
+ 	var field := world.get("field") as SphereField
+ 	var p := world.get("patch") as Patch
+@@ -163,6 +171,9 @@ func task(d: Dictionary, world: Node) -> Dictionary:
+ 	if route in [Route.DEPART, Route.PARTS] and (not p.carried.is_empty() or p.prompt == "pick_up"):
+ 		return d
+ 	var out := d.duplicate()
++	if _whole != (route == Route.RESTORE and finishes_planet(d)):
++		_whole = not _whole
++		_cells_id = -1  # choose again under the other rule
+ 	if route in [Route.RESTORE, Route.DEPART]:
+ 		out["_survey_cell"] = -1
+ 		var counts := sites.sm.live_counts()

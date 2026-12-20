@@ -1,0 +1,39 @@
+diff --git a/systems/homeward.gd b/systems/homeward.gd
+index b455c75..e6e85a1 100644
+--- a/systems/homeward.gd
++++ b/systems/homeward.gd
+@@ -298,9 +298,14 @@ static func leave_pct(k: int) -> float:
+ 
+ 
+ ## [planets] True once planet k is clean enough to move on (its leave.pct reached on planet_clean).
++## Keep legacy chart credit: once planet k's exit beat has played (its gift is in the meters and
++## WREN announced the next chart), a later, higher leave.pct does not close the way again. Verdance
++## keeps its own gate (its beat can be marked silently on old saves, and its repairs still apply).
+ static func leave_ready(k: int) -> bool:
+ 	var need: float = leave_pct(k)
+-	return need > 0.0 and clean_share(k) >= need - SHARE_EPS
++	if need <= 0.0:
++		return false
++	return clean_share(k) >= need - SHARE_EPS or (k > 0 and beat_done(StoryArc.exit_beat(k)))
+ 
+ 
+ ## Fresh Verdance globes require the five workshop receipts. Older saves may
+@@ -678,7 +683,8 @@ static func charted(k: int, pcts: Array) -> bool:
+ 	# has played (on Verdance: six stations awake; Signal Heights gives the star chart), not only at
+ 	# chart_at. Verdance's % is its Bloom Core charge, which is not tied to the stations.
+ 	if leave_pct(k - 1) > 0.0:  # [planets] the previous planet's clean share charts the way (pcts = planet_clean)
+-		return float(pcts[k - 1]) >= leave_pct(k - 1) - SHARE_EPS
++		# A chart earned under an older, lower gate stays earned (leave_ready).
++		return float(pcts[k - 1]) >= leave_pct(k - 1) - SHARE_EPS or (k > 1 and beat_done(StoryArc.exit_beat(k - 1)))
+ 	var lv: Variant = leave_def(k - 1)
+ 	if lv is Dictionary and str((lv as Dictionary).get("chart", "")) == "leave" and beat_done(StoryArc.exit_beat(k - 1)):
+ 		return true
+@@ -743,6 +749,8 @@ static func discovered_of(k: int, pcts: Array, seen: Array, visited: Array) -> b
+ 	var at: float = float(cfg().get("discover_at", 0.25))
+ 	if leave_pct(k - 1) > 0.0:  # [planets] found when the planet before it opens the way
+ 		at = minf(at, leave_pct(k - 1))
++		if k > 1 and beat_done(StoryArc.exit_beat(k - 1)):  # a legacy chart stays found (charted)
++			return true
+ 	return float(pcts[k - 1]) >= at - SHARE_EPS
+ 
+ 
