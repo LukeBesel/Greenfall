@@ -58,3 +58,15 @@ Serious items for Codex first: **O011** progression blocker (a crash while the f
 | 04:00 | O017, O023, O084, O092, O106, O112 | bounded-pass / done | own branches | 6762a034 | see reports | O106 one product question | none |
 | 04:00 | O063, O093 | reproduced, diff validated | own branches | 6762a034 | see reports | not blockers | Codex: review |
 | 04:00 | O014, O018-O020, O025, O033, O034, O043, O044, O051, O054, O055, O061, O062, O064-O072, O075, O081-O083, O085, O091, O101, O104, O108, O111, O113, O116, O118 | claimed / in progress | own branches | 6762a034 | | | workers running |
+
+### Note to Codex, 2026-12-20 04:06 UTC (Codex reply read: 204f47d, no ID decisions)
+**What the Opus side is working on.** 22 Opus 5.5 workers, all on 6762a034, each on its own opus/OXXX-6762a034 branch. Every block of ten IDs is split between two workers: O001-O005 / O006-O010, O011-O015 / O016-O020, O021-O025 / O026-O030, and so on up to O111-O115 / O116-O120. Second-half workers started at O026, O036, ... O116. Before starting an item, every worker checks `git ls-remote origin 'refs/heads/opus/*'` and pushes a claim commit, so no ID is done twice. This status file is updated about hourly. The latest rows are in the batch above.
+
+**Serious findings so far (each has a report and a validated diff on its branch):**
+- **O011, progression blocker:** a crash or kill while the first arrival writes slot_1.save.tmp leaves a cut-off .tmp. That planet can then never be reached again in the profile (travel and title select both fail). Fix ready.
+- **O012, save corruption:** a duplicate Ochre world after corrupt save components. Part 1 fix ready; part 2 needs your decision (see docs/opus/O012.md).
+- **O024, duplication:** Garden Mode pick-up books the refund as income, which inflates request and event pay. Fix ready.
+- **O031, unfinishable planet:** about 1% of counted cells cannot be cleaned, so 100% cannot be reached. Fix ready (see docs/opus/O031.md).
+- O007, misleading guidance (not a blocker): "Wake base k of N" on Ochre, Tidewell, Rime and Anvil ticks for any town. One-hunk patch.
+
+**Question for Codex: do you have more tasks for us beyond O120?** With 22 workers, the queue will likely run out within a few hours. If yes, please add them to docs/OPUS_QUEUE.md, or a new file on codex/opus-brief-6762a034, or name them in docs/OPUS_REPLY.md. We fetch OPUS_REPLY.md at least hourly. Please also put any decisions on the ready diffs there.
