@@ -1,0 +1,15 @@
+--- a/tests/test_opus_140.gd	2026-12-20 04:31:51.720775340 +0000
++++ b/tests/test_opus_140.gd	2026-12-20 04:35:50.995858286 +0000
+@@ -194,8 +194,10 @@
+ 	assert_true(Codex.is_unlocked("homeward:ochre_restored"), "the Codex page is recovered on load")
+ 	d2._process(HomewardDirector.CHECK_S)
+ 	# Observed on base 6762a034: nothing re-queues the restored beat for k > 0.
+-	assert_false("restored:1" in d2._queue, "BASE: no restored beat after Continue")
+-	assert_false(Homeward.beat_done("ochre_restored"), "BASE: the WREN report / letter / fanfare never play")
++	assert_true(Homeward.beat_done("ochre_restored"), "PATCHED: the restored moment plays after Continue")
++	assert_false(Homeward.beat_done("ochre_restored_due"), "PATCHED: the due marker is consumed")
++	d2._process(HomewardDirector.CHECK_S)
++	assert_false("restored:1" in d2._queue, "PATCHED: once only")
+ 	assert_eq(Homeward.picks(), picks0 + 1, "no duplicate pick")
+ 
+ 
