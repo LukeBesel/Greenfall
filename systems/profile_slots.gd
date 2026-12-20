@@ -82,7 +82,7 @@ static func read_profile(n: int) -> Dictionary:
 		return CradleMode.profile
 	# Apply the same world selection as Continue before reading a parked
 	# world's money or play time. A missing profile must still look empty.
-	var saved := CradleMode.read_profile_copy(profile_file(n))  # [O012]
+	var saved := SaveManager.read_save(profile_file(n))
 	return CradleMode.from_dict(saved) if not saved.is_empty() else {}
 
 
@@ -109,15 +109,15 @@ static func summary(n: int) -> Dictionary:
 ## Renames profile n (written to its profile.save; it syncs to the cloud like any save).
 static func rename(n: int, new_name: String) -> bool:
 	var nm: String = clean_name(new_name)
-	if nm == "" or profile_unreadable(n):
+	if nm == "":
 		return false
 	if n == SaveManager.profile_slot:
 		CradleMode.profile["name"] = nm
 		if CradleMode.persist:
 			return CradleMode.save_profile()
 		return true
-	var d: Dictionary = CradleMode.read_profile_copy(profile_file(n))  # [O012]
-	if d.is_empty():  # no profile file at all (profile_unreadable above): a new, named profile
+	var d: Dictionary = SaveManager.read_save(profile_file(n))
+	if d.is_empty():
 		d = CradleMode.default_profile()
 	d["name"] = nm
 	d["saved_unix"] = Time.get_unix_time_from_system()
@@ -126,18 +126,6 @@ static func rename(n: int, new_name: String) -> bool:
 	if ok:
 		SteamService.on_saved(profile_file(n))
 	return ok
-
-
-## [O125] Profile n has profile files but none of them reads as a profile (torn, emptied
-## or wrong-typed main, .tmp and .bak). A rename then writes nothing: it used to write a
-## blank one-world profile over them and rotate the last copies away, so a later recovery
-## (by hand or by a tool) had nothing left to work from.
-static func profile_unreadable(n: int) -> bool:
-	var p := profile_file(n)
-	for ext: String in ["", ".tmp", SaveManager.BACKUP_EXT]:
-		if FileAccess.file_exists(p + ext):
-			return CradleMode.read_profile_copy(p).is_empty()
-	return false
 
 
 ## "2:05 h" style play time (pure).
