@@ -4,7 +4,10 @@ const Motor := preload("res://tools/opus/o059/motor_rates.gd")
 func test_explore() -> void:
 	var m := Motor.new()
 	m.open(self, 1840.0, OS.has_environment("O059_FIXED"))
-	for hz: float in [15.0, 30.0, 60.0, 120.0]:
+	var rates: Array = [15.0, 30.0, 60.0, 120.0]
+	if OS.has_environment("O059_HZ"):
+		rates = Array(OS.get_environment("O059_HZ").split(";")).map(func(x: String) -> float: return float(x))
+	for hz: float in rates:
 		var dt := 1.0 / hz
 		for dist: float in [10.0, 60.0, 300.0]:
 			for boost: bool in [false, true]:
