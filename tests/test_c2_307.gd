@@ -210,3 +210,14 @@ func test_save_dir_names_differing_by_case_are_two_folders_here() -> void:
 	assert_false(aliased, "case-sensitive volume")
 	Kit.wipe(ra)
 	SaveManager.dev_dir = DEV
+
+
+# --- Names that must survive any cleaning change (base and the proposed diff alike) ------------
+
+func test_joiner_flag_and_script_names_survive_clean_name() -> void:
+	var keep: Array = ["\U01F3F4\U0E0067\U0E0062\U0E0073\U0E0063\U0E0074\U0E007F",  # Scotland flag (tag characters, Cf)
+		"\U01F469\u200D\U01F680",  # astronaut (ZWJ)
+		"\u0645\u06CC\u200C\u062E\u0648\u0627\u0647\u0645",  # Persian with ZWNJ
+		"Zo\u00eb", "Zoe\u0308", "\u65e5\u672c", "Ada Lumi", "!!", "\u2605"]
+	for k: String in keep:
+		assert_eq(ProfileSlots.clean_name(k), k, "kept as typed: %s" % k.c_escape())
