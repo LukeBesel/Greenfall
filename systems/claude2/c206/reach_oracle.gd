@@ -48,8 +48,20 @@ var space: PhysicsDirectSpaceState3D
 var ground_fn: Callable    # (dir) -> Vector3 ground point
 var water_fn: Callable     # (dir) -> bool
 var building_fn: Callable  # (dir) -> bool (used only without a space)
+## The globe's ground: a body at the planet's centre whose shapes sit there too (the streamer's
+## chunks). HexLeftovers.is_terrain asks only where the BODY is, which also takes Hinterland's
+## "Colliders" body for ground (it sits at the centre, its boxes out on the surface): not here.
 var is_terrain_fn: Callable = func(o: Object) -> bool:
-	return o is Node3D and ((o as Node).is_in_group("ground") or (o as Node3D).global_position.length() < 100.0)
+	if not (o is Node3D):
+		return false
+	if (o as Node).is_in_group("ground"):
+		return true
+	if (o as Node3D).global_position.length() >= 100.0:
+		return false
+	for ch: Node in (o as Node).get_children():
+		if ch is CollisionShape3D or ch is CollisionPolygon3D:
+			return (ch as Node3D).global_position.length() < 100.0
+	return true
 
 var queries: int = 0
 var trace: bool = false

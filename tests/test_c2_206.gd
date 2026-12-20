@@ -224,3 +224,28 @@ func test_piece_under_a_hoppable_deck_has_no_clear_line() -> void:
 	assert_false(rl.is_empty())
 	assert_false(bool(rl.get("clear", true)), "no stand has a clear line to it (%s)" % str(rl))
 	assert_true(bool((rl.get("block", {}) as Dictionary).get("jumpable", false)), "and what is in the way is hoppable (%s)" % str(rl))
+
+
+## C209: Hinterland keeps every building box on one body at the planet's centre (hinterland.gd
+## `_body`, shapes placed out on the surface). The shipped HexLeftovers.is_terrain takes any body
+## within 100 m of the centre for ground, so that wall counts as ground there; the oracle's rule
+## looks at where the shapes are.
+func test_a_wall_on_a_body_at_the_planets_centre_is_still_a_wall() -> void:
+	var b := StaticBody3D.new()
+	b.name = "Colliders"
+	b.collision_layer = PhysLayers.WORLD
+	b.collision_mask = 0
+	for k: int in 4:  # a shut 10 x 10 m pen, 2 m high, as boxes on the one body
+		var cs := CollisionShape3D.new()
+		var s := BoxShape3D.new()
+		s.size = Vector3(12, 2, 1) if k < 2 else Vector3(1, 2, 10)
+		cs.shape = s
+		cs.position = [Vector3(0, R + 1, -4.5), Vector3(0, R + 1, -15.5), Vector3(-5.5, R + 1, -10), Vector3(5.5, R + 1, -10)][k]
+		b.add_child(cs)
+	add_child_autofree(b)
+	await _ticks(4)
+	assert_true(HexLeftovers.is_terrain(b), "shipped: a body at the centre is ground, whatever its shapes")
+	var o: RefCounted = _oracle()
+	assert_true(bool(o._solid_hit(b)), "oracle: its shapes are out on the surface, so it is a wall")
+	assert_eq(str(o.reach_refined(Vector3(0, R, -10.0))["v"]), "none", "the pen is shut")
+	assert_false(await _drive_in(true, 4.0), "and the real motor stays out (z %.2f)" % lumi.global_position.z)
