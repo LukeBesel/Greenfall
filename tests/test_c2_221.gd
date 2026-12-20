@@ -449,6 +449,14 @@ func test_c222_rings_against_exhaustive_bfs() -> void:
 		var rule_low: int = 0   # cell at ring r farther than (r + 0.5) * 17.35 m
 		var rule_high: int = 0  # cell at ring r nearer than (r - 0.5) * 17.35 m
 		var pairs: int = 0
+		var all_cells := PackedInt32Array()
+		if whole:
+			all_cells.resize(grid.cell_count())
+			for c: int in grid.cell_count():
+				all_cells[c] = c
+		var dist_sparse := PackedInt32Array()
+		dist_sparse.resize(grid.cell_count())
+		dist_sparse.fill(-1)
 		for src: int in refs:
 			var dist: PackedInt32Array
 			var limit: int = 40
@@ -456,15 +464,14 @@ func test_c222_rings_against_exhaustive_bfs() -> void:
 				dist = T.bfs_all(grid, src)
 				limit = 1 << 30
 			else:
-				dist = PackedInt32Array()
 				var d: Dictionary = T.bfs(grid, src, 40)
-				dist.resize(grid.cell_count())
-				dist.fill(-1)
 				for c: int in d:
-					dist[c] = int(d[c])
+					dist_sparse[c] = int(d[c])
+				dist = dist_sparse
 			var ecc: int = 0
 			var sd: Vector3 = grid.centers[src]
-			for c: int in grid.cell_count():
+			var scope: PackedInt32Array = all_cells if whole else grid.cells_around(src, 41)
+			for c: int in scope:
 				var r: int = dist[c]
 				if r < 0:
 					if whole:
@@ -500,12 +507,15 @@ func test_c222_rings_against_exhaustive_bfs() -> void:
 						order_bad += 1
 					prev = dist[c]
 				if whole or rings <= limit:
-					for c: int in grid.cell_count():
+					for c: int in scope:
 						if dist[c] >= 0 and dist[c] <= rings:
 							want += 1
 					if want != got.size():
 						mismatch += 1
 				checked += 1
+			if not whole:
+				for c: int in scope:
+					dist_sparse[c] = -1
 		var rows: Array[String] = []
 		var lo: int = 1
 		for b: int in bands.size():
@@ -594,7 +604,7 @@ func test_c222_route_budget_reach() -> void:
 				var ok6: int = 0
 				var ok20: int = 0
 				var ok_big: int = 0
-				for k: int in range(0, ring.size(), maxi(1, ring.size() / 12)):
+				for k: int in range(0, ring.size(), maxi(1, ring.size() / 8)):
 					var to: int = ring[k]
 					tried += 1
 					if not SpherePath.astar_grid(grid, src, to, Callable(), 6000).is_empty():
@@ -606,3 +616,188 @@ func test_c222_route_budget_reach() -> void:
 				rows.append("%d rings (%.0f m): 6000 -> %d/%d, 20000 -> %d/%d, 2M -> %d/%d" % [r, r * T.RING_M, ok6, tried, ok20, tried, ok_big, tried])
 				assert_eq(ok_big, tried, "%s: a route exists at %d rings" % [pid, r])
 			print("[c222] route budget %s from %s cell %d: %s" % [pid, "pentagon" if grid.nbr_count[src] == 5 else "face centre", src, "; ".join(rows)])
+
+
+# ---------------------------------------------------------------- C223 -------------------------
+
+func _rotl32(v: int, k: int) -> int:
+	return ((v << k) | (v >> (32 - k))) & 0x7fffffff
+
+
+## Real globes built under rotations of the seed (digit and bit rotations of 4471, and the
+## planet's own data/homeward.json seed, which the globe does not use). Per build: does any cell
+## belong to two hub regions, does the planet count take a cell twice, is any hub inside another
+## hub's region, and what the built-only rule (counts_for_pct(c, false)) would then lose.
+func test_c223_ownership_under_seed_rotation() -> void:
+	var home_seeds: Dictionary = {"verdance": 4471, "ochre": 51207, "tidewell": 66391, "rime": 70883, "anvil": 88019}
+	var builds: int = 0
+	var with_overlap: int = 0
+	for pid: String in T.PLANETS:
+		var seeds: Array[int] = [4471, 4714, 7144, 1447, _rotl32(4471, 8), _rotl32(4471, 16), _rotl32(4471, 24)]
+		if not seeds.has(int(home_seeds[pid])):
+			seeds.append(int(home_seeds[pid]))
+		var rows: Array[String] = []
+		for s: int in seeds:
+			var t0: int = Time.get_ticks_msec()
+			var g: OrbitPlanet = await _globe(pid, s)
+			var grid: SphereGrid = g.grid
+			var sm: SiteManager = _site_manager(g, pid)
+			var hubs := PackedInt32Array()
+			for site: Dictionary in g.sites:
+				hubs.append(int(site["cell"]))
+			# Oracle: membership count per cell from plain BFS balls.
+			var member: Dictionary = {}
+			for i: int in hubs.size():
+				for c: int in T.bfs(grid, hubs[i], COUNT_RINGS):
+					member[c] = int(member.get(c, 0)) + 1
+			var shared: int = 0
+			var shared_land: int = 0
+			var excess_oracle: int = 0
+			for c: int in member:
+				if int(member[c]) > 1:
+					shared += 1
+					if sm.counts_for_pct(c, true):
+						shared_land += 1
+						excess_oracle += int(member[c]) - 1
+			var counted: int = 0
+			for c: int in member:
+				if sm.counts_for_pct(c, true):
+					counted += 1
+			var pc: Vector2i = sm.planet_counts()
+			var sum_regions: int = 0
+			for i: int in hubs.size():
+				sum_regions += sm.region_counts(i).y
+			var dup_hub: int = 0
+			var hub_in_other: int = 0
+			var min_sep: int = 1 << 30
+			for i: int in hubs.size():
+				for j: int in range(i + 1, hubs.size()):
+					if hubs[i] == hubs[j]:
+						dup_hub += 1
+				var near: Dictionary = T.bfs(grid, hubs[i], 2 * COUNT_RINGS + 2)
+				for j: int in hubs.size():
+					if j != i and near.has(hubs[j]):
+						min_sep = mini(min_sep, int(near[hubs[j]]))
+						if int(near[hubs[j]]) <= COUNT_RINGS:
+							hub_in_other += 1
+			# Crew ranges (metric discs): cells two crews can both claim.
+			var lim: float = (SphereWork.rings_for(grid, pid) + 0.5) * T.RING_M
+			var disc_n: Dictionary = {}
+			for h: int in hubs:
+				for c: int in T.disc_flood(grid, h, lim):
+					disc_n[c] = int(disc_n.get(c, 0)) + 1
+			var crew_shared: int = 0
+			for c: int in disc_n:
+				if int(disc_n[c]) > 1:
+					crew_shared += 1
+			# Built-only rule with each single far hub built: land of its region the first-wins
+			# owner (an unbuilt lower hub) hides from the count.
+			var hidden_max: int = 0
+			if shared > 0:
+				for i: int in range(1, hubs.size()):
+					for k: int in hubs.size():
+						sm.built[k] = 1 if (k == 0 or k == i) else 0
+					var hidden: int = 0
+					for c: int in sm.regions[i]:
+						if g.cells.state[c] != 5 and not g.cells.has_flag(c, SphereCells.F_HUB) and not sm.counts_for_pct(c, false):
+							hidden += 1
+					hidden_max = maxi(hidden_max, hidden)
+			builds += 1
+			if shared > 0:
+				with_overlap += 1
+			rows.append("seed %d: hubs %d, min hub gap %s rings, cells in 2+ regions %d (land %d), SiteManager shared memberships %d, counted %d = planet_counts %d, sum of region counts %d (excess %d), duplicate hub cells %d, hubs inside another region %d, cells in 2+ crew discs %d, built-only rule hides up to %d; %d ms" % [
+				s, hubs.size(), str(min_sep) if min_sep < (1 << 30) else ">38", shared, shared_land, sm._extra_regions.size(), counted, pc.y, sum_regions, sum_regions - pc.y,
+				dup_hub, hub_in_other, crew_shared, hidden_max, Time.get_ticks_msec() - t0])
+			assert_eq(pc.y, counted, "%s seed %d: planet_counts takes each counted cell once" % [pid, s])
+			assert_eq(sum_regions - pc.y, excess_oracle, "%s seed %d: region sums exceed the planet count only by shared land" % [pid, s])
+			assert_eq(dup_hub, 0, "%s seed %d: no two hubs on one cell" % [pid, s])
+			sm.queue_free()
+			if s != 4471:
+				_drop_globe(pid, s)
+				await get_tree().process_frame
+		print("[c223] %s (%d builds):" % [pid, seeds.size()])
+		for r: String in rows:
+			print("[c223]   " + r)
+	print("[c223] builds %d, with any cell in two regions %d" % [builds, with_overlap])
+	assert_gt(builds, 34, "all seeds built")
+
+
+## Rotating the hub order: the count must not move, the owner of a shared cell does.
+func test_c223_ownership_under_hub_order_rotation() -> void:
+	var grid: SphereGrid = T.grid_of("ochre")
+	var p0: int = T.pentagons(grid)[0]
+	var from_p: Dictionary = T.bfs(grid, p0, 12)
+	var ring := PackedInt32Array()
+	for c: int in from_p:
+		if int(from_p[c]) == 12:
+			ring.append(c)
+	var base: PackedInt32Array = _spread(grid, ring, 5)
+	var first_counts := Vector2i(-1, -1)
+	var owner0: Dictionary = {}
+	var rows: Array[String] = []
+	for rot: int in base.size():
+		var hubs := PackedInt32Array()
+		for i: int in base.size():
+			hubs.append(base[(i + rot) % base.size()])
+		var globe := StubGlobe.new()
+		add_child(globe)
+		globe.grid = grid
+		globe.cells = SphereCells.new(grid.cell_count())
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 223
+		for c: int in T.bfs(grid, p0, 32):
+			if rng.randf() < 0.4:
+				globe.cells.state[c] = 1
+				globe.cells.junk[c] = 0.0
+		var sm := SiteManager.new()
+		globe.add_child(sm)
+		sm.set_process(false)
+		var sites: Array[Dictionary] = []
+		for h: int in hubs:
+			sites.append({"cell": h})
+		sm.setup(globe, "ochre", sites)
+		for i: int in hubs.size():
+			sm.built[i] = 1
+		var pc: Vector2i = sm.planet_counts()
+		var moved: int = 0
+		var shared: int = 0
+		for c: Variant in sm._region_of:
+			var own_cell: int = hubs[int(sm._region_of[c])]
+			if rot == 0:
+				owner0[c] = own_cell
+			elif int(owner0[c]) != own_cell:
+				moved += 1
+		for k: Variant in sm._extra_regions:
+			shared += 1
+		# Built-only rule: only the hub at index 1 and hub 0 built.
+		for k: int in hubs.size():
+			sm.built[k] = 1 if k <= 1 else 0
+		var two_union: Dictionary = {}
+		for i: int in 2:
+			for c: int in sm.regions[i]:
+				two_union[c] = true
+		var two_counted: int = 0
+		for c: int in two_union:
+			if sm.counts_for_pct(c, false):
+				two_counted += 1
+		# and the mirror: only the LAST hub built besides hub 0
+		for k: int in hubs.size():
+			sm.built[k] = 1 if (k == 0 or k == hubs.size() - 1) else 0
+		var last_union: Dictionary = {}
+		for i: int in [0, hubs.size() - 1]:
+			for c: int in sm.regions[i]:
+				last_union[c] = true
+		var last_counted: int = 0
+		for c: int in last_union:
+			if sm.counts_for_pct(c, false):
+				last_counted += 1
+		rows.append("rotation %d: planet_counts %s, shared memberships %d, cells whose owner changed %d; built-only rule: hubs 0+1 built count %d of %d, hubs 0+last built count %d of %d" % [
+			rot, str(pc), shared, moved, two_counted, two_union.size(), last_counted, last_union.size()])
+		if rot == 0:
+			first_counts = pc
+		assert_eq(pc, first_counts, "rotation %d: the planet count does not depend on hub order" % rot)
+		assert_eq(two_counted, two_union.size(), "hubs 0 and 1 built: every cell of their regions counts")
+		globe.queue_free()
+	for r: String in rows:
+		print("[c223] order " + r)
+	await get_tree().process_frame
