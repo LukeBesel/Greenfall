@@ -1,0 +1,274 @@
+[bellford] east bank town: 178 buildings round (354.0, 31.0)
+[x019-wallet] 0.0 min  cubes 0  parts 0  window false  fab_listed false  fab_built false  finders 0
+[card] 0.0 min  dump3  "Fill the trash bin 3 times"  cubes=0 earned=0  planet 0.0% hubs 1 hexes 0 plants 0 base 1 income 0/min robots 0
+[card] 0.3 min  compartment  "Buy a bigger chest"  price { "cubes": 35.0 }  cubes=51 earned=51  planet 0.0% hubs 1 hexes 0 plants 0 base 1 income 176/min robots 0
+[card] 0.4 min  baler  "Save up for the Baler"  price { "cubes": 80.0 }  cubes=26 earned=61  planet 0.0% hubs 1 hexes 0 plants 0 base 1 income 199/min robots 0
+[x019-wallet] 1.0 min  cubes 40  parts 9  window false  fab_listed false  fab_built false  finders 0
+[card] 2.0 min  power  "Sell 3 bales"  cubes=4 earned=119  planet 0.0% hubs 1 hexes 0 plants 0 base 1 income 26/min robots 0
+[x019-wallet] 2.0 min  cubes 4  parts 18  window false  fab_listed false  fab_built false  finders 0
+[card] 2.7 min  tower  "Build the signal tower"  price { "cubes": 50.0 }  cubes=97 earned=220  planet 0.0% hubs 1 hexes 0 plants 0 base 1 income 113/min robots 0
+[card] 2.7 min  glim  "Repair Juno"  price { "cubes": 80.0, "parts": 25.0 }  cubes=37 earned=220  planet 0.0% hubs 1 hexes 0 plants 0 base 1 income 111/min robots 0
+[x019-wallet] 3.0 min  cubes 44  parts 25  window false  fab_listed false  fab_built false  finders 0
+[x019-wallet] 4.0 min  cubes 11  parts 30  window false  fab_listed false  fab_built false  finders 0
+[x019-wallet] 5.1 min  cubes 36  parts 36  window false  fab_listed false  fab_built false  finders 0
+[x019-wallet] 6.1 min  cubes 53  parts 41  window false  fab_listed false  fab_built false  finders 0
+[card] 6.3 min  hex  "Clean the glowing hex"  cubes=347 earned=705  planet 0.0% hubs 1 hexes 1 plants 0 base 1 income 407/min robots 0
+[card] 6.3 min  bench2  "Build the Bot Bay"  price { "cubes": 180.0, "parts": 35.0 }  cubes=268 earned=791  planet 0.0% hubs 1 hexes 1 plants 0 base 1 income 487/min robots 0
+[x019-cue] 6.6 min  hello
+[x019-cue] 6.9 min  scan
+[x019-wallet] 7.1 min  cubes 225  parts 24  window false  fab_listed false  fab_built false  finders 0
+[x019-cue] 7.1 min  bench2/save
+[x019-cue] 7.3 min  bench2
+[card] 7.4 min  robot  "Build your first robot"  price { "cubes": 150.0, "parts": 30.0 }  cubes=112 earned=965  planet 0.0% hubs 1 hexes 1 plants 0 base 1 income 203/min robots 0
+[x019-cue] 7.7 min  scale
+[x019-wallet] 8.1 min  cubes 129  parts 235  window false  fab_listed false  fab_built false  finders 0
+[Autoplay]    8.8 min  robot {"fleet":1,"name":"Widget-00","type":"scoopie"}
+[card] 8.8 min  hex3  "Clean 3 hexes"  cubes=5 earned=1008  planet 0.0% hubs 1 hexes 1 plants 0 base 1 income 37/min robots 1
+[x019-wallet] 9.1 min  cubes 14  parts 264  window false  fab_listed false  fab_built false  finders 0
+[x019-cue] 9.3 min  command_map
+[x019-cue] 9.6 min  hex3
+[x019-wallet] 10.1 min  cubes 41  parts 270  window false  fab_listed false  fab_built false  finders 0
+[Autoplay]   10.5 min  robot {"fleet":2,"name":"Sprocket-95","type":"scoopie"}
+[x019-wallet] 11.1 min  cubes 123  parts 240  window false  fab_listed false  fab_built false  finders 0
+[x019-wallet] 12.1 min  cubes 185  parts 245  window false  fab_listed false  fab_built false  finders 0
+[card] 12.4 min  hex10  "Clean 10 hexes"  cubes=860 earned=2066  planet 0.0% hubs 1 hexes 3 plants 0 base 1 income 744/min robots 2
+[Autoplay]   12.4 min  robot {"fleet":3,"name":"Bolt-74","type":"scoopie"}
+[x019-cue] 12.5 min  hex10
+[x019-wallet] 13.1 min  cubes 191  parts 209  window false  fab_listed false  fab_built false  finders 0
+[x019-wallet] 14.1 min  cubes 292  parts 219  window false  fab_listed false  fab_built false  finders 0
+[x019-wallet] 15.1 min  cubes 272  parts 212  window false  fab_listed false  fab_built false  finders 0
+[x019-cue] 15.3 min  hex10/haul
+[Autoplay]   15.5 min  robot {"fleet":4,"name":"Cog-25","type":"haulbug"}
+[Autoplay]   16.0 min  robot {"fleet":5,"name":"Nib-18","type":"haulbug"}
+[x019-wallet] 16.1 min  cubes 144  parts 150  window false  fab_listed false  fab_built false  finders 0
+[Autoplay]   16.6 min  robot {"fleet":6,"name":"Sprocket-75","type":"finder"}
+[x019-finder] 16.6 min  finders 1  parts 146
+[x019-wallet] 17.1 min  cubes 155  parts 169  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 18.1 min  cubes 337  parts 207  window false  fab_listed false  fab_built false  finders 1
+[card] 18.5 min  base2  "Rebuild the base to level 2"  price { "cubes": 1500.0, "parts": 80.0 }  cubes=1642 earned=5652  planet 0.1% hubs 1 hexes 10 plants 0 base 1 income 1874/min robots 6
+[x019-cue] 18.6 min  base2
+[card] 18.7 min  wend_approach  "Clean the west bank"  cubes=1317 earned=6827  planet 0.1% hubs 1 hexes 10 plants 0 base 2 income 2843/min robots 6
+[Autoplay]   18.7 min  robot {"fleet":7,"name":"Dibs-32","type":"scoopie"}
+[Autoplay]   18.7 min  robot {"fleet":8,"name":"Tin-78","type":"scoopie"}
+[x019-wallet] 19.2 min  cubes 359  parts 35  window false  fab_listed false  fab_built false  finders 1
+[x019-cue] 19.2 min  wend_approach
+[x019-wallet] 20.2 min  cubes 666  parts 57  window false  fab_listed false  fab_built false  finders 1
+[Autoplay]   20.9 min  robot {"fleet":9,"name":"Socket-78","type":"haulbug"}
+[x019-wallet] 21.2 min  cubes 326  parts 15  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 22.2 min  cubes 835  parts 53  window false  fab_listed false  fab_built false  finders 1
+[Autoplay]   22.6 min  robot {"fleet":10,"name":"Tin-38","type":"haulbug"}
+[x019-wallet] 23.2 min  cubes 332  parts 47  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 24.2 min  cubes 1347  parts 83  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 25.2 min  cubes 1699  parts 63  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 26.2 min  cubes 1119  parts 256  window false  fab_listed false  fab_built false  finders 1
+[Autoplay]   26.7 min  robot {"fleet":11,"name":"Grommet-97","type":"haulbug"}
+[x019-wallet] 27.2 min  cubes 1091  parts 201  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 28.2 min  cubes 1109  parts 222  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 29.2 min  cubes 1636  parts 320  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 30.2 min  cubes 1274  parts 295  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 31.2 min  cubes 1441  parts 318  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 32.2 min  cubes 358  parts 275  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 33.3 min  cubes 1211  parts 330  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 34.3 min  cubes 2336  parts 365  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 35.3 min  cubes 99  parts 522  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 36.3 min  cubes 567  parts 546  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 37.3 min  cubes 687  parts 583  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 38.3 min  cubes 2303  parts 592  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 39.3 min  cubes 2568  parts 621  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 40.3 min  cubes 3958  parts 684  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 41.3 min  cubes 113  parts 724  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 42.3 min  cubes 2123  parts 853  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 43.3 min  cubes 2892  parts 941  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 44.3 min  cubes 4064  parts 1021  window false  fab_listed false  fab_built false  finders 1
+[Autoplay]   44.5 min  robot {"fleet":12,"name":"Cog-28","type":"skimmer"}
+[x019-wallet] 45.4 min  cubes 4213  parts 1016  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 46.4 min  cubes 3455  parts 1020  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 47.4 min  cubes 5004  parts 1080  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 48.4 min  cubes 4858  parts 1188  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 49.4 min  cubes 5290  parts 1301  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 50.4 min  cubes 6579  parts 1445  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 51.4 min  cubes 7037  parts 1483  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 52.4 min  cubes 4267  parts 1253  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 53.4 min  cubes 5215  parts 1339  window false  fab_listed false  fab_built false  finders 1
+[card] 54.3 min  wend_repair  "Repair the Wend Bridge"  price { "parts": 25.0 }  cubes=7110 earned=48014  planet 1.1% hubs 1 hexes 100 plants 0 base 2 income 1942/min robots 12
+[x019-cue] 54.4 min  wend_repair
+[x019-wallet] 54.4 min  cubes 7302  parts 1446  window false  fab_listed false  fab_built false  finders 1
+[bellford] bridge repaired
+[card] 55.2 min  wend_east  "Clean the east bank"  cubes=8342 earned=49246  planet 1.1% hubs 1 hexes 101 plants 0 base 2 income 1632/min robots 12
+[x019-cue] 55.3 min  wend_east
+[x019-wallet] 55.4 min  cubes 8725  parts 1492  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 56.4 min  cubes 5709  parts 800  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 57.4 min  cubes 6910  parts 865  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 58.4 min  cubes 8367  parts 885  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 59.5 min  cubes 9774  parts 906  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 60.5 min  cubes 5587  parts 744  window false  fab_listed false  fab_built false  finders 1
+[bellford] both banks clean (west 7%, east 2%)
+[arc] 61.3 min  walking to site 9 (2057 m)
+[card] 61.3 min  hub_fly_2  "Walk to Garden Row"  cubes=7047 earned=57351  planet 1.3% hubs 1 hexes 116 plants 0 base 2 income 1571/min robots 12
+[x019-wallet] 61.5 min  cubes 7366  parts 860  window false  fab_listed false  fab_built false  finders 1
+[x019-cue] 61.8 min  hub_fly_2
+[x019-wallet] 62.5 min  cubes 8544  parts 941  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 63.5 min  cubes 10819  parts 999  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 64.5 min  cubes 13216  parts 1003  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 65.5 min  cubes 15622  parts 1007  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 66.5 min  cubes 17351  parts 1013  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 67.5 min  cubes 19153  parts 1017  window false  fab_listed false  fab_built false  finders 1
+[arc] 68.2 min  landed at site 9 (walked 6.9 min)
+[card] 68.2 min  hub_wake_2  "Wake base 2 of 6"  cubes=21814 earned=72118  planet 1.5% hubs 1 hexes 153 plants 0 base 2 income 2325/min robots 12
+[x019-cue] 68.3 min  hub_wake_2/9/clean/1
+[x019-wallet] 68.5 min  cubes 22403  parts 1041  window false  fab_listed false  fab_built false  finders 1
+[x019-cue] 69.1 min  hub_wake_2/9/build/bench
+[Autoplay]   69.2 min  robot {"fleet":13,"name":"Socket-97","type":"scoopie"}
+[x019-wallet] 69.6 min  cubes 6500  parts 787  window false  fab_listed false  fab_built false  finders 1
+[x019-cue] 69.7 min  hub_wake_2/9/clean/4
+[x019-wallet] 70.6 min  cubes 8357  parts 793  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 71.6 min  cubes 1679  parts 499  window false  fab_listed false  fab_built false  finders 1
+[arc] 72.5 min  station chain landed 68.2, clean from 68.2, build from 69.1, robot from 69.2, wake from 72.5
+[arc] 72.5 min  hub 2 restored (site 9)  x1.1 sales  planet 1.7% hubs 2 hexes 184 plants 0 base 3 income 2611/min robots 13  cubes=6590 earned=84567
+[card] 72.5 min  shuttle  "Build the rocket"  price { "cubes": 2000.0, "parts": 100.0 }  cubes=8717 earned=86694  planet 1.7% hubs 2 hexes 184 plants 0 base 3 income 4749/min robots 13
+[arc] 72.5 min  rocket built on site 9's pad  planet 1.7% hubs 2 hexes 184 plants 0 base 3 income 4812/min robots 13  cubes=6756
+[x019-wallet] 72.6 min  cubes 6774  parts 527  window false  fab_listed false  fab_built false  finders 1
+[arc] 72.6 min  flying home from site 9
+[arc] 73.1 min  back at the start hub
+[card] 73.1 min  hub_fly_3  "Fly to the next base"  price { "cubes": 2400.0, "parts": 42.0 }  cubes=9214 earned=89191  planet 1.7% hubs 2 hexes 187 plants 0 base 3 income 5774/min robots 13
+[arc] 73.8 min  landed at site 7
+[card] 73.8 min  hub_wake_3  "Wake base 3 of 6"  price { "cubes": 2400.0, "parts": 42.0 }  cubes=11297 earned=91274  planet 1.7% hubs 2 hexes 194 plants 0 base 3 income 2740/min robots 13
+[x019-wallet] 73.8 min  cubes 11297  parts 539  window false  fab_listed false  fab_built false  finders 1
+[x019-cue] 74.3 min  hub_wake_3/7/clean/1
+[x019-cue] 74.7 min  hub_wake_3/7/build/bench
+[bot-far] 74.8 min  station 7 robot step waits: Not enough cubes (scoopie, parts 142 / 90)
+[x019-wallet] 74.9 min  cubes 429  parts 142  window false  fab_listed false  fab_built false  finders 1
+[Autoplay]   75.0 min  robot {"fleet":14,"name":"Fuse-61","type":"scoopie"}
+[x019-cue] 75.8 min  hub_wake_3/7/clean/4
+[x019-wallet] 75.9 min  cubes 2543  parts 86  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 76.9 min  cubes 2440  parts 98  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 77.9 min  cubes 5637  parts 177  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 78.9 min  cubes 9559  parts 189  window false  fab_listed false  fab_built false  finders 1
+[x019-cue] 79.8 min  hub_wake_3/7/outposts/1
+[x019-wallet] 79.9 min  cubes 13861  parts 308  window false  fab_listed false  fab_built false  finders 1
+[x019-wallet] 80.9 min  cubes 16489  parts 357  window false  fab_listed false  fab_built false  finders 1
+[x019-cue] 81.7 min  hub_wake_3/7/wake/1
+[x019-wallet] 81.9 min  cubes 20309  parts 435  window false  fab_listed false  fab_built false  finders 1
+[arc] 82.4 min  station chain landed 73.8, clean from 73.8, build from 74.7, robot from 74.8, outposts from 79.8, wake from 81.6
+[arc] 82.4 min  hub 3 restored (site 7)  x3.8 sales  planet 2.2% hubs 3 hexes 286 plants 0 base 3 income 2790/min robots 14  cubes=15911 earned=123974
+[arc] 82.7 min  back at the start hub
+[card] 82.7 min  rocket_tier_2  "Upgrade the rocket to Mk II"  price { "cubes": 8000.0, "parts": 150.0 }  cubes=16859 earned=124922  planet 2.2% hubs 3 hexes 288 plants 0 base 3 income 3153/min robots 14
+[arc] 82.7 min  rocket Mk 2  planet 2.2% hubs 3 hexes 288 plants 0 base 3 income 3188/min robots 14  cubes=8872 earned=124935
+[card] 82.7 min  base3  "Rebuild the base to level 3"  cubes=8872 earned=124935  planet 2.2% hubs 3 hexes 288 plants 0 base 3 income 3172/min robots 14
+[Autoplay] fabricator_s at 4963.0s
+[Campaign] fabricator_s at 82.7 min
+[card] 82.8 min  hub_fly_4  "Fly to the next base"  price { "cubes": 9600.0, "parts": 59.0 }  cubes=4174 earned=125237  planet 2.2% hubs 3 hexes 289 plants 0 base 3 income 3444/min robots 14
+[x019-wallet] 82.9 min  cubes 5276  parts 209  window true  fab_listed false  fab_built true  finders 1
+[x019-cue] 83.2 min  hub_fly_4
+[x019-wallet] 83.9 min  cubes 15295  parts 373  window true  fab_listed false  fab_built true  finders 1
+[arc] 85.8 min  landed at site 8
+[card] 85.8 min  hub_wake_4  "Wake base 4 of 6"  price { "cubes": 9600.0, "parts": 59.0 }  cubes=36805 earned=158418  planet 2.5% hubs 3 hexes 334 plants 0 base 3 income 4296/min robots 15
+[x019-fab] 85.8 min  fabricator made 1  { "scoopie": 1 }  protected true
+[x019-wallet] 85.8 min  cubes 36805  parts 441  window true  fab_listed false  fab_built true  finders 1
+[x019-cue] 85.9 min  hub_wake_4/8/clean/1
+[x019-cue] 86.6 min  hub_wake_4/8/build/bench
+[Autoplay]   86.6 min  robot {"fleet":16,"name":"Tack-02","type":"scoopie"}
+[x019-wallet] 86.8 min  cubes 34008  parts 203  window true  fab_listed false  fab_built true  finders 1
+[x019-cue] 87.1 min  hub_wake_4/8/clean/4
+[x019-cue] 87.1 min  fleet/backlog
+[x019-fab] 87.7 min  fabricator made 2  { "scoopie": 1, "haulbug": 1 }  protected true
+[x019-wallet] 87.8 min  cubes 39003  parts 314  window true  fab_listed false  fab_built true  finders 1
+[x019-cue] 88.3 min  hub_wake_4/8/wake/1
+[arc] 88.4 min  station chain landed 85.8, clean from 85.8, build from 86.5, robot from 86.6, wake from 88.3
+[arc] 88.4 min  hub 4 restored (site 8)  x13.4 sales  planet 2.8% hubs 4 hexes 380 plants 0 base 3 income 15921/min robots 17  cubes=55229 earned=194818
+[arc] 88.8 min  back at the start hub
+[card] 88.8 min  base_4  "Upgrade the base to level 4"  price { "cubes": 60000.0, "parts": 140.0 }  cubes=57129 earned=196718  planet 2.9% hubs 4 hexes 386 plants 0 base 3 income 16034/min robots 17
+[x019-wallet] 88.9 min  cubes 57250  parts 272  window true  fab_listed false  fab_built true  finders 1
+[x019-cue] 89.1 min  base_4
+[card] 89.4 min  hub_fly_5  "Fly to the next base"  price { "cubes": 38000.0, "parts": 82.0 }  cubes=29572 earned=231661  planet 2.9% hubs 4 hexes 398 plants 0 base 4 income 36286/min robots 17
+[x019-cue] 89.7 min  hub_fly_5
+[x019-wallet] 89.9 min  cubes 38699  parts 186  window true  fab_listed false  fab_built true  finders 1
+[x019-fab] 90.1 min  fabricator made 3  { "scoopie": 2, "haulbug": 1 }  protected true
+[x019-wallet] 90.9 min  cubes 90205  parts 317  window true  fab_listed false  fab_built true  finders 1
+[arc] 91.8 min  landed at site 2
+[card] 91.8 min  hub_wake_5  "Wake base 5 of 6"  price { "cubes": 38000.0, "parts": 82.0 }  cubes=99447 earned=301686  planet 3.4% hubs 4 hexes 455 plants 0 base 4 income 17357/min robots 18
+[x019-wallet] 91.9 min  cubes 100321  parts 353  window true  fab_listed false  fab_built true  finders 1
+[x019-cue] 92.0 min  hub_wake_5/2/clean/1
+[x019-cue] 92.5 min  hub_wake_5/2/build/bench
+[Autoplay]   92.6 min  robot {"fleet":19,"name":"Cog-55","type":"scoopie"}
+[x019-wallet] 92.9 min  cubes 110878  parts 266  window true  fab_listed false  fab_built true  finders 1
+[x019-cue] 93.1 min  hub_wake_5/2/clean/4
+[x019-fab] 93.1 min  fabricator made 4  { "scoopie": 3, "haulbug": 1 }  protected true
+[x019-wallet] 93.9 min  cubes 127605  parts 290  window true  fab_listed false  fab_built true  finders 1
+[x019-wallet] 94.9 min  cubes 1880  parts 292  window true  fab_listed false  fab_built true  finders 1
+[x019-wallet] 95.9 min  cubes 13397  parts 377  window true  fab_listed false  fab_built true  finders 1
+[x019-wallet] 96.9 min  cubes 24627  parts 460  window true  fab_listed false  fab_built true  finders 1
+[x019-cue] 97.2 min  earn
+[arc] 97.3 min  station chain landed 91.8, clean from 91.8, build from 92.5, robot from 92.6, wake from 97.1
+[arc] 97.3 min  hub 5 restored (site 2)  x46.9 sales  planet 4.7% hubs 5 hexes 609 plants 0 base 5 income 13343/min robots 20  cubes=953 earned=445386
+[arc] 97.6 min  back at the start hub
+[card] 97.6 min  rocket_tier_3  "Upgrade the rocket to Mk III"  price { "cubes": 100000.0 }  cubes=8347 earned=452780  planet 4.7% hubs 5 hexes 618 plants 0 base 5 income 17347/min robots 20
+[Autoplay]   97.7 min  robot {"fleet":21,"name":"Grommet-13","type":"scoopie"}
+[x019-fab] 97.9 min  fabricator made 5  { "scoopie": 3, "haulbug": 2 }  protected true
+[x019-wallet] 97.9 min  cubes 2541  parts 597  window true  fab_listed false  fab_built true  finders 1
+[x019-wallet] 98.9 min  cubes 24507  parts 693  window true  fab_listed false  fab_built true  finders 1
+[x019-cue] 99.4 min  rocket_tier_3
+[arc] 99.8 min  rocket Mk 3  planet 5.4% hubs 5 hexes 699 plants 0 base 5 income 125374/min robots 22  cubes=4505 earned=604270
+[card] 99.8 min  hub_fly_6  "Fly to the next base"  price { "cubes": 200000.0, "parts": 60.0 }  cubes=45386 earned=648951  planet 5.4% hubs 5 hexes 699 plants 0 base 5 income 170163/min robots 22
+[Autoplay]   99.8 min  robot {"fleet":23,"name":"Piston-69","type":"scoopie"}
+[x019-fab] 99.9 min  fabricator made 6  { "scoopie": 4, "haulbug": 2 }  protected true
+[x019-wallet] 100.0 min  cubes 1990  parts 599  window true  fab_listed false  fab_built true  finders 1
+[x019-cue] 100.1 min  hub_fly_6
+[Autoplay]  100.4 min  robot {"fleet":25,"name":"Gizmo-77","type":"haulbug"}
+[Autoplay]  101.0 min  robot {"fleet":26,"name":"Tin-42","type":"scoopie"}
+[x019-wallet] 101.0 min  cubes 1871  parts 337  window true  fab_listed false  fab_built true  finders 1
+[Autoplay]  101.5 min  robot {"fleet":27,"name":"Dibs-08","type":"scoopie"}
+[Autoplay]  101.5 min  robot {"fleet":28,"name":"Tin-09","type":"haulbug"}
+[x019-wallet] 102.0 min  cubes 124095  parts 78  window true  fab_listed false  fab_built true  finders 1
+[x019-fab] 102.9 min  fabricator made 7  { "scoopie": 5, "haulbug": 2 }  protected true
+[x019-wallet] 103.0 min  cubes 163912  parts 288  window true  fab_listed false  fab_built true  finders 1
+[arc] 104.0 min  landed at site 4
+[card] 104.0 min  hub_wake_6  "Wake base 6 of 6"  price { "cubes": 200000.0, "parts": 60.0 }  cubes=351257 earned=1097760  planet 7.1% hubs 5 hexes 886 plants 0 base 5 income 185074/min robots 29
+[x019-wallet] 104.0 min  cubes 351257  parts 426  window true  fab_listed false  fab_built true  finders 1
+[x019-cue] 104.2 min  hub_wake_6/4/clean/1
+[x019-cue] 104.4 min  hub_wake_6/4/build/bench
+[Autoplay]  104.5 min  robot {"fleet":30,"name":"Pip-95","type":"scoopie"}
+[bot-far] 104.5 min  station 4 robot step waits: Not enough parts (scoopie, parts 156 / 386)
+[x019-wallet] 105.0 min  cubes 13250  parts 281  window true  fab_listed false  fab_built true  finders 1
+[x019-fab] 105.1 min  fabricator made 8  { "scoopie": 5, "haulbug": 3 }  protected true
+[x019-cue] 105.2 min  hub_wake_6/4/robot/1
+[bot-far] 105.5 min  station 4 robot step waits: Not enough parts (scoopie, parts 306 / 386)
+[x019-wallet] 106.0 min  cubes 177952  parts 326  window true  fab_listed false  fab_built true  finders 1
+[bot-far] 106.5 min  station 4 robot step waits: Not enough parts (scoopie, parts 316 / 386)
+[x019-wallet] 107.0 min  cubes 560713  parts 362  window true  fab_listed false  fab_built true  finders 1
+[bot-far] 107.5 min  station 4 robot step waits: Not enough parts (scoopie, parts 382 / 386)
+[Autoplay]  107.7 min  robot {"fleet":32,"name":"Rivet-96","type":"scoopie"}
+[x019-cue] 107.7 min  hub_wake_6/4/clean/4
+[x019-wallet] 108.1 min  cubes 210011  parts 48  window true  fab_listed false  fab_built true  finders 1
+[x019-fab] 108.1 min  fabricator made 9  { "scoopie": 6, "haulbug": 3 }  protected true
+[x019-cue] 108.3 min  hub_wake_6/4/wake/1
+[arc] 108.4 min  station chain landed 104.0, clean from 104.0, build from 104.4, robot from 104.5, wake from 108.3
+[arc] 108.4 min  hub 6 restored (site 4)  x164.1 sales  planet 9.6% hubs 6 hexes 1155 plants 0 base 5 income 270972/min robots 33  cubes=15221 earned=2119937
+[arc] 108.7 min  back at the start hub
+[card] 108.7 min  pct_17  "Clean Verdance to 10%"  cubes=54083 earned=2158799  planet 9.8% hubs 6 hexes 1177 plants 0 base 5 income 297694/min robots 33
+[Autoplay]  108.7 min  robot {"fleet":34,"name":"Pip-98","type":"haulbug"}
+[x019-wallet] 109.1 min  cubes 253504  parts 415  window false  fab_listed false  fab_built true  finders 1
+[card] 109.1 min  pct_21  "Clean Verdance to 13%"  cubes=272016 earned=2418850  planet 10.0% hubs 6 hexes 1201 plants 0 base 5 income 297652/min robots 34
+[x019-cue] 109.2 min  pct_21
+[x019-cue] 109.2 min  launch/full_bales
+[Autoplay]  109.4 min  robot {"fleet":35,"name":"Piston-12","type":"scoopie"}
+[x019-wallet] 110.1 min  cubes 1236777  parts 90  window false  fab_listed false  fab_built true  finders 1
+[x019-wallet] 111.1 min  cubes 1294042  parts 153  window false  fab_listed false  fab_built true  finders 1
+[x019-wallet] 112.1 min  cubes 1225510  parts 251  window false  fab_listed false  fab_built true  finders 1
+[Autoplay]  113.0 min  robot {"fleet":36,"name":"Socket-64","type":"multibot"}
+[x019-wallet] 113.1 min  cubes 1208817  parts 171  window false  fab_listed false  fab_built true  finders 1
+[card] 114.1 min  pct_25  "Clean Verdance to 15%"  cubes=1270960 earned=6265833  planet 13.0% hubs 6 hexes 1513 plants 0 base 5 income 41387/min robots 36
+[x019-wallet] 114.1 min  cubes 1270960  parts 320  window false  fab_listed false  fab_built true  finders 1
+[Autoplay]  114.4 min  robot {"fleet":37,"name":"Cog-59","type":"multibot"}
+[x019-wallet] 115.1 min  cubes 1308337  parts 170  window false  fab_listed false  fab_built true  finders 1
+[Autoplay]  116.0 min  robot {"fleet":38,"name":"Ratchet-96","type":"multibot"}
+[x019-wallet] 116.1 min  cubes 2372956  parts 158  window false  fab_listed false  fab_built true  finders 1
+[x019-fab] 116.3 min  fabricator made 10  { "scoopie": 7, "haulbug": 3 }  protected true
+[x019-wallet] 117.1 min  cubes 1694314  parts 301  window false  fab_listed false  fab_built true  finders 1
+[home] leave gate open on verdance at 117.3 min
+[arc] verdance exit: Home: fuel 2/10, power 2/10
+[arc] 117.3 min  built the Mk V drive  planet 15.0% hubs 6 hexes 1705 plants 0 base 5 income 450825/min robots 39
+[arc] 117.3 min  PLANET EXIT: launch onward  planet 15.0% hubs 6 hexes 1705 plants 0 base 5 income 450071/min robots 39  earned=12220437
+[Autoplay] stopping: planet-exit at 117.3 min
+[Autoplay] report: {"baler_s":117.3,"base_2_s":1118.7,"base_3_s":4262.0,"base_4_s":5362.3,"base_5_s":5679.2,"campaign_min":[["first_upgrade_s",0.3],["baler_s",2.0],["first_cube_s",2.1],["first_cashin_s",2.2],["lift_1_s",3.6],["first_hex_s",6.2],["first_hexlv_1_s",6.2],["glim_repair_s",6.3],["first_robot_s",8.8],["first_scoopie_s",8.8],["lift_2_s",12.4],["first_hexlv_2_s",12.9],["first_hexlv_3_s",13.9],["first_haulbug_s",15.5],["first_finder_s",16.6],["base_2_s",18.6],["first_hexlv_5_s",20.9],["first_hexlv_4_s",20.9],["core_25_s",24.1],["first_research_s",32.6],["first_station_s",38.3],["first_conveyor_s",38.3],["first_skimmer_s",44.5],["first_auto_baler_s",46.3],["first_recycler_s",52.1],["landed_2_s",68.2],["hover_jets_s",69.2],["core_50_s",70.9],["base_3_s",71.0],["hub_2_s",72.5],["shuttle_s",72.5],["hop_3_s",73.1],["landed_3_s",73.8],["hub_3_s",82.4],["rocket_tier_2_s",82.7],["fabricator_s",82.7],["hop_4_s",84.8],["landed_4_s",85.8],["garden_takes_off_s",88.3],["hub_4_s",88.4],["base_4_s",89.4],["hop_5_s",91.2],["landed_5_s",91.8],["base_5_s",94.7],["hub_5_s",97.3],["rocket_tier_3_s",99.8],["hop_6_s",103.4],["landed_6_s",104.0],["hub_6_s",108.4],["first_multibot_s",113.0],["drive_5_s",117.3],["planet_exit_s",117.3]],"core_25_s":1443.1,"core_50_s":4255.8,"cubes":751404.942902435,"cubes_fell":0,"cubes_made":613.0,"dead_gaps_min":[[41.3,44.5,3.2],[52.1,56.0,3.9],[56.0,59.6,3.6],[59.6,68.2,8.5],[76.9,82.1,5.3],[82.7,86.6,3.9],[104.7,107.7,3.0]],"district":"Verdance","drive_5_s":7035.2,"earned_total":12220436.9429024,"fabricator_s":4963.0,"fell_through":0,"first_auto_baler_s":2776.0,"first_cashin_s":131.6,"first_conveyor_s":2295.6,"first_cube_s":127.0,"first_finder_s":995.7,"first_haulbug_s":932.6,"first_hex_s":370.3,"first_hexlv_1_s":370.5,"first_hexlv_2_s":774.4,"first_hexlv_3_s":835.1,"first_hexlv_4_s":1255.3,"first_hexlv_5_s":1255.3,"first_multibot_s":6778.2,"first_recycler_s":3127.4,"first_research_s":1959.0,"first_robot_s":526.5,"first_scoopie_s":526.5,"first_skimmer_s":2668.6,"first_station_s":2295.6,"first_upgrade_s":20.2,"game_time_min":117.3,"game_time_s":7035.3,"garden_takes_off_s":5296.2,"glim_repair_s":376.7,"goal_gaps_min":[[2.7,6.3,3.6],[6.3,12.4,6.1],[12.4,18.5,6.1],[18.6,68.2,49.5],[68.2,72.5,4.3],[72.6,89.4,16.7],[91.8,97.3,5.5],[99.8,104.0,4.2],[104.0,108.4,4.4],[109.1,114.1,5.0],[114.1,117.3,3.2]],"goals_done":39,"goals_total":92,"hexes_cleaned":1705,"hop_3_s":4386.6,"hop_4_s":5090.5,"hop_5_s":5472.1,"hop_6_s":6201.2,"hover_jets_s":4150.4,"hub_2_s":4348.8,"hub_3_s":4943.6,"hub_4_s":5305.2,"hub_5_s":5838.7,"hub_6_s":6502.1,"hub_level":5,"ignored_pieces":77,"junk_hexes":163672,"landed_2_s":4089.1,"landed_3_s":4430.5,"landed_4_s":5148.8,"landed_5_s":5506.7,"landed_6_s":6241.1,"lift_1_s":213.4,"lift_2_s":743.5,"next_goals":["home_land_1","compartment_3","shards_1"],"pace_affordable_at_2nd_bale":0,"pace_cubes_at_2nd_bale":7.64261386647822,"pace_upgrades_at_2nd_bale":3,"parts_bought":0,"parts_found":153.0,"perfect_cubes":569.0,"planet_exit_s":7035.3,"remote_shops":0,"research_done":["salvage_logic","haul_rig","soil_survey","water_testing","field_notebook","conveyor","scoop_beam","hardy_weeds","big_tanks","wild_mint","wide_beam","skimmer_rig","auto_baler","bigger_hopper","spray_heads","recycler","auto_sort","silt_filters","haul_routes","rocket_cargo","pump_lines","irrigation","field_magnet","pollinator_survey","seedling_blueprint","drip_blueprint","bale_tuning","multibot_blueprint","tractor_beam","dew_condensers","hedgerows"],"research_idle_max_s":1933.0,"research_idle_s":2645.0,"research_starved_s":2645.0,"robots":{},"rocket_tier_2_s":4962.7,"rocket_tier_3_s":5990.5,"shuttle_s":4350.7,"stuck_escapes":22,"stuck_robots":{},"upgrades":{"baler":1,"baler_speed":10,"belt_speed":10,"bot_finder_work_rate":5,"bot_haulbug_carry":5,"bot_haulbug_speed":15,"bot_multibot_speed":15,"bot_scoopie_capacity":15,"bot_scoopie_efficiency":16,"bot_scoopie_scoop_rate":15,"bot_scoopie_speed":15,"bot_skimmer_capacity":15,"bot_skimmer_scoop_rate":15,"bot_skimmer_speed":15,"carry_stack":1,"compactor_pressure":17,"compartment_size":22,"hover_jets":1,"hover_sled":3,"laser_reach":10,"lift_strength":2,"multi_lock":4,"recycler_yield":12,"scoop_speed":15,"scoop_width":20,"tread_speed":20}}
+[Autoplay] report: {"baler_s":117.3,"base_2_s":1118.7,"base_3_s":4262.0,"base_4_s":5362.3,"base_5_s":5679.2,"campaign_min":[["first_upgrade_s",0.3],["baler_s",2.0],["first_cube_s",2.1],["first_cashin_s",2.2],["lift_1_s",3.6],["first_hex_s",6.2],["first_hexlv_1_s",6.2],["glim_repair_s",6.3],["first_robot_s",8.8],["first_scoopie_s",8.8],["lift_2_s",12.4],["first_hexlv_2_s",12.9],["first_hexlv_3_s",13.9],["first_haulbug_s",15.5],["first_finder_s",16.6],["base_2_s",18.6],["first_hexlv_5_s",20.9],["first_hexlv_4_s",20.9],["core_25_s",24.1],["first_research_s",32.6],["first_station_s",38.3],["first_conveyor_s",38.3],["first_skimmer_s",44.5],["first_auto_baler_s",46.3],["first_recycler_s",52.1],["landed_2_s",68.2],["hover_jets_s",69.2],["core_50_s",70.9],["base_3_s",71.0],["hub_2_s",72.5],["shuttle_s",72.5],["hop_3_s",73.1],["landed_3_s",73.8],["hub_3_s",82.4],["rocket_tier_2_s",82.7],["fabricator_s",82.7],["hop_4_s",84.8],["landed_4_s",85.8],["garden_takes_off_s",88.3],["hub_4_s",88.4],["base_4_s",89.4],["hop_5_s",91.2],["landed_5_s",91.8],["base_5_s",94.7],["hub_5_s",97.3],["rocket_tier_3_s",99.8],["hop_6_s",103.4],["landed_6_s",104.0],["hub_6_s",108.4],["first_multibot_s",113.0],["drive_5_s",117.3],["planet_exit_s",117.3]],"core_25_s":1443.1,"core_50_s":4255.8,"cubes":751606.087901939,"cubes_fell":0,"cubes_made":613.0,"dead_gaps_min":[[41.3,44.5,3.2],[52.1,56.0,3.9],[56.0,59.6,3.6],[59.6,68.2,8.5],[76.9,82.1,5.3],[82.7,86.6,3.9],[104.7,107.7,3.0]],"district":"Verdance","drive_5_s":7035.2,"earned_total":12220638.087902,"fabricator_s":4963.0,"fell_through":0,"first_auto_baler_s":2776.0,"first_cashin_s":131.6,"first_conveyor_s":2295.6,"first_cube_s":127.0,"first_finder_s":995.7,"first_haulbug_s":932.6,"first_hex_s":370.3,"first_hexlv_1_s":370.5,"first_hexlv_2_s":774.4,"first_hexlv_3_s":835.1,"first_hexlv_4_s":1255.3,"first_hexlv_5_s":1255.3,"first_multibot_s":6778.2,"first_recycler_s":3127.4,"first_research_s":1959.0,"first_robot_s":526.5,"first_scoopie_s":526.5,"first_skimmer_s":2668.6,"first_station_s":2295.6,"first_upgrade_s":20.2,"game_time_min":117.3,"game_time_s":7035.3,"garden_takes_off_s":5296.2,"glim_repair_s":376.7,"goal_gaps_min":[[2.7,6.3,3.6],[6.3,12.4,6.1],[12.4,18.5,6.1],[18.6,68.2,49.5],[68.2,72.5,4.3],[72.6,89.4,16.7],[91.8,97.3,5.5],[99.8,104.0,4.2],[104.0,108.4,4.4],[109.1,114.1,5.0],[114.1,117.3,3.2]],"goals_done":39,"goals_total":92,"hexes_cleaned":1706,"hop_3_s":4386.6,"hop_4_s":5090.5,"hop_5_s":5472.1,"hop_6_s":6201.2,"hover_jets_s":4150.4,"hub_2_s":4348.8,"hub_3_s":4943.6,"hub_4_s":5305.2,"hub_5_s":5838.7,"hub_6_s":6502.1,"hub_level":5,"ignored_pieces":77,"junk_hexes":163672,"landed_2_s":4089.1,"landed_3_s":4430.5,"landed_4_s":5148.8,"landed_5_s":5506.7,"landed_6_s":6241.1,"lift_1_s":213.4,"lift_2_s":743.5,"next_goals":["home_land_1","compartment_3","shards_1"],"pace_affordable_at_2nd_bale":0,"pace_cubes_at_2nd_bale":7.64261386647822,"pace_upgrades_at_2nd_bale":3,"parts_bought":0,"parts_found":153.0,"perfect_cubes":569.0,"planet_exit_s":7035.3,"remote_shops":0,"research_done":["salvage_logic","haul_rig","soil_survey","water_testing","field_notebook","conveyor","scoop_beam","hardy_weeds","big_tanks","wild_mint","wide_beam","skimmer_rig","auto_baler","bigger_hopper","spray_heads","recycler","auto_sort","silt_filters","haul_routes","rocket_cargo","pump_lines","irrigation","field_magnet","pollinator_survey","seedling_blueprint","drip_blueprint","bale_tuning","multibot_blueprint","tractor_beam","dew_condensers","hedgerows"],"research_idle_max_s":1933.0,"research_idle_s":2645.0,"research_starved_s":2645.0,"robots":{},"rocket_tier_2_s":4962.7,"rocket_tier_3_s":5990.5,"shuttle_s":4350.7,"stuck_escapes":22,"stuck_robots":{},"upgrades":{"baler":1,"baler_speed":10,"belt_speed":10,"bot_finder_work_rate":5,"bot_haulbug_carry":5,"bot_haulbug_speed":15,"bot_multibot_speed":15,"bot_scoopie_capacity":15,"bot_scoopie_efficiency":16,"bot_scoopie_scoop_rate":15,"bot_scoopie_speed":15,"bot_skimmer_capacity":15,"bot_skimmer_scoop_rate":15,"bot_skimmer_speed":15,"carry_stack":1,"compactor_pressure":17,"compartment_size":22,"hover_jets":1,"hover_sled":3,"laser_reach":10,"lift_strength":2,"multi_lock":4,"recycler_yield":12,"scoop_speed":15,"scoop_width":20,"tread_speed":20}}

@@ -1,0 +1,46 @@
+--- a/tools/autoplay.gd
++++ b/tools/autoplay.gd
+@@ -330,6 +330,7 @@
+ 		_mgmt_t = 0.0
+ 		_manage(p)
+ 		Hitch.mark("autoplay manage", ht)
++		_x019_probe()
+ 	if _arc(p):
+ 		return  # [v6pace] rocket in flight / the planet's exit
+ 	if world.first_seed and world.first_seed.get("_active"):
+@@ -2600,3 +2601,35 @@
+ 	summary.erase("timeline")
+ 	summary.erase("log")
+ 	print("[Autoplay] report: ", JSON.stringify(summary))
++
++
++## [X019 probe, not for Codex] Juno's cues as they are said, the Finder, the Fabricator's first robot and
++## the wallet against the builder_plans floor (17,650 cubes / 530 Parts) in its Gantry..Stack window.
++var _x019_said: Dictionary = {}
++var _x019_fab_made: int = 0
++var _x019_finder: int = 0
++var _x019_t: float = -99.0
++func _x019_probe() -> void:
++	var said: Dictionary = GameState.flags.get("glim_guide", {})
++	for id: Variant in said:
++		if not _x019_said.has(id):
++			_x019_said[id] = true
++			print("[x019-cue] %.1f min  %s" % [_now() / 60.0, str(id)])
++	var fl: Fleet = world.get("fleet") as Fleet
++	if fl != null and fl.count("finder") != _x019_finder:
++		_x019_finder = fl.count("finder")
++		print("[x019-finder] %.1f min  finders %d  parts %.0f" % [_now() / 60.0, _x019_finder, GameState.get_currency("parts").to_float()])
++	var lines: Dictionary = GameState.flags.get("fabricator", {})
++	var v: Dictionary = lines.get("verdance", {})
++	var made: int = 0
++	for k: Variant in (v.get("made", {}) as Dictionary):
++		made += int(v["made"][k])
++	if made != _x019_fab_made:
++		print("[x019-fab] %.1f min  fabricator made %d  %s  protected %s" % [_now() / 60.0, made, str(v.get("made", {})), str(v.get("protect", v.get("protected", "?")))])
++		_x019_fab_made = made
++	if _now() - _x019_t >= 60.0:
++		_x019_t = _now()
++		var win: bool = bool(GameState.flags.get("rocket_piece_plates", false)) and not bool(GameState.flags.get("rocket_piece_fuel", false))
++		print("[x019-wallet] %.1f min  cubes %.0f  parts %.0f  window %s  fab_listed %s  fab_built %s  finders %d" % [_now() / 60.0,
++			GameState.get_currency("cubes").to_float(), GameState.get_currency("parts").to_float(), str(win),
++			str(HubBuilds.listed(world, "bot_fabricator")), str(BotFabricator.built(world)), _x019_finder])

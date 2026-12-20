@@ -1,0 +1,157 @@
+--- a/tools/autoplay.gd
++++ b/tools/autoplay.gd
+@@ -1181,6 +1181,11 @@
+ var _walk_best: float = INF
+ var _walk_still_t: float = 0.0
+ var _walk_snags: int = 0
++var _walk_gain_at: float = INF
++var _walk_gain_t: float = 0.0
++var _walk_round: int = -1
++var _walk_side: float = 1.0
++var _walk_esc := Vector3.ZERO
+ 
+ 
+ func _far_restored(os_: OrbitSites) -> int:
+@@ -1217,7 +1222,32 @@
+ 				_walk_still_t = _now()
+ 			elif _walk_still_t <= 0.0:
+ 				_walk_still_t = _now()
++			if left4 < _walk_gain_at - 5.0 or _walk_gain_t <= 0.0:
++				_walk_gain_at = left4
++				_walk_gain_t = _now()
++				_walk_round = -1
+ 			var so4: SliceOrbit = world.get("orbit") as SliceOrbit
++			# [X019] No 5 m gained for 30 s (X019 run A: 28 game min at 1,990 m left, the planned way and the
++			# beam's leg pulling in turn): a sidestep, then the beam's own leg alone for a while, then replan.
++			var stuck4: float = _now() - _walk_gain_t
++			if stuck4 > 30.0:
++				var ph: float = fmod(stuck4 - 30.0, 24.0)
++				if ph < 4.0:
++					var round4: int = int((stuck4 - 30.0) / 24.0)
++					if round4 != _walk_round:
++						_walk_round = round4
++						_walk_side = -_walk_side
++						var head4: Vector3 = (pad4 - p.global_position)
++						head4 = (head4 - p.up() * head4.dot(p.up())).normalized()
++						_walk_esc = (head4.cross(p.up()) * _walk_side - head4 * 0.5).normalized()
++						if int(stuck4) % 120 < 24:
++							print("[arc] %.1f min  walk stuck %.0f s at %.0f m left: sidestep  pos %s  east %s" % [_now() / 60.0, stuck4, left4, str(p.global_position.snappedf(0.1)), str(Bellford.on_east(p.global_position))])
++					_move = _walk_esc
++					return true
++				if ph < 14.0:
++					_walk_path.clear()
++					_go(p, pad4, 3.0)
++					return true
+ 			if _now() - _walk_still_t > 3.0 and so4 != null:  # snagged on a fence or a building: look round for the way, as a player does
+ 				_walk_still_t = _now()
+ 				_walk_snags += 1
+@@ -1279,27 +1309,7 @@
+ 				var stp: String = str(os_.purpose.current_step(_hop_to).get("do", ""))
+ 				if stp == "clean":
+ 					_set_far_step("clean")
+-					_far_focus(p, os_)  # the station counts only its own region's land, not its town ground
+-					if _focus_hex >= 0:
+-						# No progress on this cell for a minute (a wall, a lake, pieces out of reach): another one.
+-						var rf: float = world.field.removed_fraction(_focus_hex)
+-						if _focus_hex != _far_prog_hex or rf > _far_prog_rf + 0.02:
+-							_far_prog_hex = _focus_hex
+-							_far_prog_rf = rf
+-							_far_prog_t = _now()
+-						elif _now() - _far_prog_t > 60.0:
+-							_far_given_up[_focus_hex] = true
+-							_focus_hex = -1
+-							return true
+-					if _focus_hex >= 0 and world.field.hex_center(_focus_hex).distance_to(p.global_position) > 12.0:
+-						_set_task("far_walk")  # its pieces only load near Lumi: walk over first
+-						_go(p, world.field.hex_center(_focus_hex), 3.0)
+-						return true
+-					if DevHooks.has("bot-debug") and int(_now()) % 30 == 0:
+-						var cs_: Dictionary = os_.purpose.current_step(_hop_to)
+-						print("[bot-far] %.1f min  clean %d / %d  focus %d removed %.2f  skip %d  task %s  dist %.1f" % [_now() / 60.0, int(cs_.get("have", 0)), int(cs_.get("need", 0)), _focus_hex,
+-							world.field.removed_fraction(_focus_hex) if _focus_hex >= 0 else -1.0, _skip_hex.size(), _task, world.field.hex_center(_focus_hex).distance_to(p.global_position) if _focus_hex >= 0 else -1.0])
+-					return false  # play here: clean those hexes (bales stay where they are pressed)
++					return _far_clean_here(p, os_)
+ 				if stp == "outposts":
+ 					_set_far_step("outposts")
+ 					return _do_far_outpost(p)
+@@ -1325,14 +1335,22 @@
+ 						if Research.robot_unlocked(r):
+ 							rid = r
+ 							break
+-					if bay != null and fl != null and rid != "" and fl.build_block_reason(rid) == "":
++					var why: String = fl.build_block_reason(rid) if fl != null and rid != "" else "no robot"
++					if bay != null and fl != null and rid != "" and why == "":
+ 						if p.global_position.distance_to(bay.stand_point()) > 2.5 and _task_t < 60.0:
+ 							_set_task("far_robot")
+ 							_go(p, bay.stand_point(), 1.0)
+ 							return true
+ 						fl.build(rid, bay.build_point())
+ 						return true
+-					return false  # earn its price here
++					if why != _far_robot_why or _now() - _far_robot_why_t > 60.0:
++						_far_robot_why = why
++						_far_robot_why_t = _now()
++						print("[bot-far] %.1f min  station %d robot step waits: %s (%s, parts %.0f / %.0f)" % [_now() / 60.0, _hop_to, why, rid,
++							GameState.get_currency("parts").to_float(), fl.build_parts(rid).to_float() if fl != null and rid != "" else -1.0])
++					# [X019] Earn its price here: Parts are found only in the junk, so clean this station's own
++					# cells (the home play area is kilometres away; walking there found nothing on the way).
++					return _far_clean_here(p, os_)
+ 				if stp == "wake":
+ 					_set_far_step("wake")
+ 					# [playtest] Earn the wake's price here first, as for a build: a wake it couldn't pay
+@@ -1412,6 +1430,9 @@
+ 			_hop_state = 4
+ 			_walk_best = INF
+ 			_walk_still_t = 0.0
++			_walk_gain_at = INF
++			_walk_gain_t = 0.0
++			_walk_round = -1
+ 			_walk_path.clear()
+ 			_hop_t = _now()
+ 			_focus_hex = -1
+@@ -1862,6 +1883,36 @@
+ 	return ", ".join(parts)
+ 
+ 
++## [X019] Clean the far station's own cells (its region, not its town ground): the station's "clean" step,
++## and the way its robot step earns a Bot Bay price it can't pay yet. false = play here (_do_clean on the focus).
++func _far_clean_here(p: Patch, os_: OrbitSites) -> bool:
++	_far_focus(p, os_)  # the station counts only its own region's land, not its town ground
++	if _focus_hex >= 0:
++		# No progress on this cell for a minute (a wall, a lake, pieces out of reach): another one.
++		var rf: float = world.field.removed_fraction(_focus_hex)
++		if _focus_hex != _far_prog_hex or rf > _far_prog_rf + 0.02:
++			_far_prog_hex = _focus_hex
++			_far_prog_rf = rf
++			_far_prog_t = _now()
++		elif _now() - _far_prog_t > 60.0:
++			_far_given_up[_focus_hex] = true
++			_focus_hex = -1
++			return true
++	if _focus_hex >= 0 and world.field.hex_center(_focus_hex).distance_to(p.global_position) > 12.0:
++		_set_task("far_walk")  # its pieces only load near Lumi: walk over first
++		_go(p, world.field.hex_center(_focus_hex), 3.0)
++		return true
++	if DevHooks.has("bot-debug") and int(_now()) % 30 == 0:
++		var cs_: Dictionary = os_.purpose.current_step(_hop_to)
++		print("[bot-far] %.1f min  clean %d / %d  focus %d removed %.2f  skip %d  task %s  dist %.1f" % [_now() / 60.0, int(cs_.get("have", 0)), int(cs_.get("need", 0)), _focus_hex,
++			world.field.removed_fraction(_focus_hex) if _focus_hex >= 0 else -1.0, _skip_hex.size(), _task, world.field.hex_center(_focus_hex).distance_to(p.global_position) if _focus_hex >= 0 else -1.0])
++	return false  # play here: clean those hexes (bales stay where they are pressed)
++
++
++var _far_robot_why: String = ""
++var _far_robot_why_t: float = -99.0
++
++
+ ## [v6pace] Aim the cleaning at the nearest dirty cell the station counts (its region, not water,
+ ## not town ground: HubPurpose.clean_cells).
+ func _far_focus(p: Patch, os_: OrbitSites) -> void:
+@@ -2190,6 +2241,8 @@
+ 		order.append("scoopie")
+ 	if haul * 2 < scoop:
+ 		order.append("haulbug")
++	if fleet.count("finder") == 0:
++		order.append("finder")  # [X019] the one Parts Finder, as soon as the Haul Bug plans (haul_rig) open it
+ 	if seeds_on and fleet.count("seedling") == 0 and GameState.get_currency("seeds").to_float() > 8.0:
+ 		order.append("seedling")
+ 	order.append("scoopie")
