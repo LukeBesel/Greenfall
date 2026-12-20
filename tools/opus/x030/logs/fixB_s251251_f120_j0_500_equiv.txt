@@ -1,0 +1,11 @@
+[o251] boot 17.7 s phase=equiv units=0 hubs=10 cells=163842 max_near=48
+[o251] mem boot rss_mb=1881 static_mb=1273.0 objects=17507 nodes=5634 resources=2241 orphans=0
+[o251] far turns absent (base)
+[o251] equiv start n=500 near=0 totals={"bales":0.0,"bales_waiting":0,"cashed":0.0,"cells":0,"dirty_cells":123956,"dumps":0.0,"hauled":0.0,"junk":0.0}
+[o251] equiv fps=120 ticks=108000 jitter=0
+[o251] equiv t=300 s near=0 totals={"bales":3372.0,"bales_waiting":536,"cashed":4093.29345527831,"cells":489,"dirty_cells":123467,"dumps":0.0,"hauled":2422.0,"junk":43722.24} wall_s=55
+[o251] equiv t=600 s near=0 totals={"bales":7126.0,"bales_waiting":1560,"cashed":8717.23603175195,"cells":1280,"dirty_cells":122676,"dumps":0.0,"hauled":5158.0,"junk":88400.31} wall_s=109
+[o251] equiv t=900 s near=0 totals={"bales":10888.0,"bales_waiting":2927,"cashed":12793.387660917,"cells":2068,"dirty_cells":121888,"dumps":0.0,"hauled":7570.0,"junk":133724.4} wall_s=172
+[o251] equiv END n=500 game_s=900 totals={"bales":10888.0,"bales_waiting":2927,"cashed":12793.387660917,"cells":2068,"dirty_cells":121888,"dumps":0.0,"hauled":7570.0,"junk":133724.4} wall_s=172
+[o251] DONE
+exit 0 try 1 load 1.34 2.52 3.56

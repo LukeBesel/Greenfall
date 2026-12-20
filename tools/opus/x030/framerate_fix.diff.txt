@@ -1,0 +1,89 @@
+diff --git a/robots/sphere/sphere_crew.gd b/robots/sphere/sphere_crew.gd
+index 04ff7da..5e237c5 100644
+--- a/robots/sphere/sphere_crew.gd
++++ b/robots/sphere/sphere_crew.gd
+@@ -121,6 +121,7 @@ var _left: Dictionary = {}  # cell -> work target (junk left 0..1) while robots
+ var _skip: Dictionary = {}  # cell -> time it may be claimed again
+ var _bale_seq: int = 0
+ var _far_acc: float = 0.0
++const FAR_CATCHUP: int = 4  # [X030] most far beats stepped separately in one frame
+ var _t: float = 0.0
+ var _next_delivery_fx := 0.0
+ var _report_done: bool = false
+@@ -2035,8 +2036,8 @@ func tick(delta: float) -> void:
+ 		return
+ 	_t += delta
+ 	_talk_t -= delta
+-	if _talk_t <= 0.0:  # [v6crew]
+-		_talk_t = 1.0
++	if _talk_t <= 1e-6:  # [v6crew] ([X030] 1e-6: a beat summed from frames lands a hair short)
++		_talk_t = _talk_t + 1.0 if _talk_t > -1.0 else 1.0  # [X030] every 1 s of game time, not 1 s + part of a frame
+ 		short_haul.clear()
+ 		for u: Dictionary in units:
+ 			if not short_haul.has(int(u["hub"])):
+@@ -2044,15 +2045,27 @@ func tick(delta: float) -> void:
+ 		if world and visuals and (not rescue.is_empty() or GameState.flags.get("glim_repaired", false)):
+ 			_check_rescue()
+ 		prune_zones()  # [zones-clear] finished paint drops out; an empty zone clears
+-	if _assign_dirty and _t >= _assign_t:  # [v8bot]
+-		_assign_t = _t + ASSIGN_EVERY_S
++	if _assign_dirty and _t >= _assign_t - 1e-6:  # [v8bot]
++		_assign_t += ASSIGN_EVERY_S  # [X030] on a fixed beat, at any frame rate
++		if _assign_t <= _t:
++			_assign_t = _t + ASSIGN_EVERY_S
+ 		_assign_zones()
+ 	_refresh_swarm_obstacles(delta)
++	# [X030] Far robots step on a fixed far_every beat whatever the frame rate. The clock used to
++	# restart at zero, so the step was far_every rounded up to whole frames (0.267 s at 60 fps,
++	# 0.26 at 50, 0.25 at 72): the haul/cash chain moved about 1% with fps. Several beats due in
++	# one long frame are stepped one by one; past FAR_CATCHUP beats they merge into one step.
+ 	_far_acc += delta
+-	var far_step: bool = _far_acc >= far_every
+-	var far_dt: float = _far_acc
+-	if far_step:
+-		_far_acc = 0.0
++	var far_steps: int = int(floor((_far_acc + 1e-6) / far_every)) if far_every > 0.0 else 1
++	var far_dt: float = far_every if far_every > 0.0 else _far_acc
++	_far_acc = maxf(_far_acc - far_steps * far_dt, 0.0) if far_every > 0.0 else 0.0
++	if far_steps > FAR_CATCHUP:
++		far_dt *= far_steps
++		far_steps = 1
++	var far_step: bool = far_steps > 0
++	# [X030] A far step runs at its beat's time, not the frame's (skips, retries and rests compare _t).
++	var now: float = _t
++	var beat_t: float = now - _far_acc - far_dt * maxi(far_steps - 1, 0)
+ 	for u: Dictionary in units:
+ 		var near: bool = u["bot"] != null
+ 		if is_same(u, rescue):
+@@ -2072,15 +2085,27 @@ func tick(delta: float) -> void:
+ 				continue
+ 		if not far_step:
+ 			continue
+-		SphereCrewSim.advance(u["rec"], far_dt, surface.radius)
+-		_think(u, far_dt)
+-		if _focus_dist(unit_dir(u)) < PROMOTE_M and near_count() < max_near:
+-			_promote(u)
++		_t = beat_t
++		_far_step(u, far_dt)
++		_t = now
++	for k: int in range(1, far_steps):  # [X030] the other beats due this frame
++		_t = beat_t + far_dt * k
++		for u: Dictionary in units:
++			if u["bot"] == null and not is_same(u, rescue):
++				_far_step(u, far_dt)
++	_t = now
+ 	_enforce_budget()
+ 	if visuals and is_inside_tree():
+ 		_yard_drive.update(self)
+ 
+ 
++func _far_step(u: Dictionary, far_dt: float) -> void:
++	SphereCrewSim.advance(u["rec"], far_dt, surface.radius)
++	_think(u, far_dt)
++	if _focus_dist(unit_dir(u)) < PROMOTE_M and near_count() < max_near:
++		_promote(u)
++
++
+ ## Manually advance every robot as a far record (dev and tests: a crew with no frame loop).
+ func run_far(seconds: float, step_s: float = 1.0) -> void:
+ 	var left: float = seconds
