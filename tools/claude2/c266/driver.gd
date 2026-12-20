@@ -92,6 +92,10 @@ func _run() -> void:
 		await _walk_case(w)
 	elif mode == "auto":
 		await _auto_case(w)
+	elif mode == "cold":
+		await _cold_case(w)
+	elif mode == "depart":
+		await _depart_case(w)
 	elif mode == "tide":
 		await _tide_case(w)
 	_finish()
@@ -423,3 +427,281 @@ func _tide_case(w: Node) -> void:
 	print("%s C268 Rime world record money after return: %s (left with %.0f)" % [TAG, str(CradleMode.worlds()[rw].get("cubes", "?")) if rw >= 0 else "-", rime_money])
 	for k: String in a:
 		print("%s C268 compare %s: A %.2f B %.2f delta %.2f" % [TAG, k, float(a[k]), float(b[k]), float(b[k]) - float(a[k])])
+
+
+# --- C269: worst cold route with every optional yard asleep ------------------------------------
+
+## BFS over the walkable hex graph (O064's rule: downhill always, uphill up to 42 deg at hex-centre
+## heights, no water). Forward from `src` cells (reverse=false) or backward to them (reverse=true).
+## Returns metres along the BFS tree (hop-shortest path length; -1 unreachable).
+func _bfs(grid: SphereGrid, h: PackedFloat32Array, water: PackedByteArray, src: PackedInt32Array, reverse: bool) -> PackedFloat32Array:
+	var n := grid.cell_count()
+	var d := PackedFloat32Array()
+	d.resize(n)
+	d.fill(-1.0)
+	var q := PackedInt32Array()
+	q.resize(n)
+	var head := 0
+	var tail := 0
+	for c: int in src:
+		if d[c] < 0.0:
+			d[c] = 0.0
+			q[tail] = c
+			tail += 1
+	var tmax := tan(deg_to_rad(42.0))
+	while head < tail:
+		var i := q[head]
+		head += 1
+		for j: int in grid.neighbors(i):
+			if j < 0 or d[j] >= 0.0 or water[j] == 1:
+				continue
+			var a := j if reverse else i  # the step goes a -> b
+			var b := i if reverse else j
+			var dm := grid.distance_m(a, b)
+			if (h[b] - h[a]) / maxf(dm, 0.01) > tmax:
+				continue
+			d[j] = d[i] + dm
+			q[tail] = j
+			tail += 1
+	return d
+
+
+func _pcts(v: Array, label: String) -> String:
+	if v.is_empty():
+		return "%s n=0" % label
+	v.sort()
+	return "%s n=%d median %.0f m p95 %.0f m max %.0f m" % [label, v.size(), v[v.size() / 2], v[mini(v.size() - 1, int(v.size() * 0.95))], v[v.size() - 1]]
+
+
+func _cold_case(w: Node) -> void:
+	var so := w.get("orbit") as SliceOrbit
+	var sm: SiteManager = OrbitSites.of(w).sm
+	var grid: SphereGrid = so.globe.grid
+	var terrain: SphereTerrain = so.globe.terrain
+	var field: Variant = w.get("field")
+	var t0 := Time.get_ticks_msec()
+	var n := grid.cell_count()
+	var h := PackedFloat32Array()
+	h.resize(n)
+	var water := PackedByteArray()
+	water.resize(n)
+	for i: int in n:
+		h[i] = terrain.height(grid.centers[i])
+		water[i] = 1 if field.is_water(i) else 0
+	var woke := 0
+	for s: int in sm.sites.size():
+		woke += 1 if s < sm.built.size() and sm.built[s] != 0 else 0
+	print("%s C269 cells=%d sites=%d built(awake)=%d pct_over=%s leave_pct=%.2f planet%%=%.4f (%s)" % [TAG, n, sm.sites.size(), woke,
+		"all_regions" if sm.all_regions_count() else "built_regions", Homeward.leave_pct(3), sm.planet_fraction(), str(sm.live_counts())])
+	# Shelter cells: centre within SHELTER_M of a site origin (home only = every optional yard asleep).
+	var home := PackedInt32Array()
+	var every := PackedInt32Array()
+	var shelter_m: float = ThermalControl.SHELTER_M
+	for s: int in sm.sites.size():
+		var o: Vector3 = (sm.sites[s]["transform"] as Transform3D).origin
+		for c: int in grid.cells_within(o.normalized(), shelter_m + 20.0):
+			if terrain.ground(grid.centers[c]).distance_to(o) <= shelter_m:
+				every.append(c)
+				if s == 0:
+					home.append(c)
+	var out_home := _bfs(grid, h, water, home, false)  # walk from the home shelter
+	var back_home := _bfs(grid, h, water, home, true)  # walk back to it
+	var back_any := _bfs(grid, h, water, every, true)  # back to the nearest yard if all were awake
+	print("%s C269 graph built in %d ms wall (home shelter %d cells, all shelters %d cells)" % [TAG, Time.get_ticks_msec() - t0, home.size(), every.size()])
+	# Counted cells (planet %): which are dirty, and how far.
+	var st: PackedByteArray = sm.cells.state
+	var jk: PackedFloat32Array = sm.cells.junk
+	var dirty: Array = []  # [round trip m, cell, region]
+	var counted := 0
+	var clean_now := 0
+	var per_region := {}
+	var unreach := 0
+	var all_r := sm.all_regions_count()
+	var back_h: Array = []
+	var back_a: Array = []
+	for c: Variant in sm._region_of:
+		var ci := int(c)
+		if not sm.counts_for_pct(ci, all_r):
+			continue
+		counted += 1
+		var r := int(sm._region_of[c])
+		var e: Dictionary = per_region.get(r, {"n": 0, "dirty": 0, "unreach": 0, "far": 0.0})
+		e["n"] = int(e["n"]) + 1
+		if not (st[ci] == 0 and jk[ci] > SphereCells.CLEAN_LEFT):
+			clean_now += 1
+		else:
+			e["dirty"] = int(e["dirty"]) + 1
+			if out_home[ci] < 0.0 or back_home[ci] < 0.0:
+				unreach += 1
+				e["unreach"] = int(e["unreach"]) + 1
+			else:
+				var rt := out_home[ci] + back_home[ci]
+				dirty.append([rt, ci, r])
+				e["far"] = maxf(float(e["far"]), out_home[ci])
+				back_h.append(back_home[ci])
+				back_a.append(back_any[ci] if back_any[ci] >= 0.0 else back_home[ci])
+		per_region[r] = e
+	print("%s C269 counted cells %d, clean now %d (%.2f %%), dirty reachable on foot %d, dirty cut off %d" % [TAG, counted, clean_now, 100.0 * clean_now / maxf(1, counted), dirty.size(), unreach])
+	var keys := per_region.keys()
+	keys.sort()
+	for r: Variant in keys:
+		var e: Dictionary = per_region[r]
+		print("%s C269 region %d: counted %d dirty %d cut-off %d farthest dirty %.0f m from home" % [TAG, int(r), int(e["n"]), int(e["dirty"]), int(e["unreach"]), float(e["far"])])
+	print("%s C269 %s" % [TAG, _pcts(back_h, "walk back to shelter, yards asleep (home only):")])
+	print("%s C269 %s" % [TAG, _pcts(back_a, "walk back to shelter, all yards awake:")])
+	dirty.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) < float(b[0]))
+	var worst_cell := -1
+	for gate: float in [0.15, 0.25, 0.35, 0.45]:
+		var need := ceili(gate * counted) - clean_now
+		if need <= 0:
+			print("%s C269 gate %d%%: already met" % [TAG, roundi(gate * 100)])
+			continue
+		if need > dirty.size():
+			print("%s C269 gate %d%%: NOT reachable on foot from home (need %d more, %d reachable dirty)" % [TAG, roundi(gate * 100), need, dirty.size()])
+			continue
+		var last: Array = dirty[need - 1]
+		var regions := {}
+		for k: int in need:
+			regions[int(dirty[k][2])] = true
+		var c := int(last[1])
+		print("%s C269 gate %d%%: %d more cells nearest-first; the last is cell %d (region %d), %.0f m out + %.0f m back to the home shelter (%.0f m if every yard were awake); cells from %d regions" % [
+			TAG, roundi(gate * 100), need, c, int(last[2]), out_home[c], back_home[c], back_any[c], regions.size()])
+		if gate == 0.15:
+			worst_cell = c
+	if worst_cell < 0 and not dirty.is_empty():
+		worst_cell = int(dirty[dirty.size() / 4][1])
+	# Live: walk toward the 15 % frontier cell with the real motor; real weather; count thermostat resets.
+	if worst_cell < 0 or DevHooks.has("c269-nowalk"):
+		return
+	var target := terrain.ground(grid.centers[worst_cell])
+	var th: Variant = WO._p.get("thermal")
+	var g0 := WO._gt()
+	var m0 := _walked
+	var resets := 0
+	var was := false
+	var maxload := 0.0
+	var exposed_s := 0.0
+	var watch := func() -> void:
+		pass
+	var max_s := float(DevHooks.get_f("c269-walk", 240.0))
+	var done := false
+	var mon := func() -> void:
+		while not done:
+			await WO._secs(0.25)
+			var r := float(th.get("reset_left")) > 0.0
+			if r and not was:
+				resets += 1
+			was = r
+			maxload = maxf(maxload, float(th.get("load_fraction")))
+			if not ThermalControl.near_station(sm, WO._p.global_position):
+				exposed_s += 0.25
+	mon.call()
+	var start_d := WO._flat(target - WO._p.global_position).length()
+	await WO._walk_to(func() -> Vector3: return target, func() -> bool: return WO._flat(target - WO._p.global_position).length() < 6.0, "the 15% frontier", 3.0, max_s)
+	done = true
+	var left := WO._flat(target - WO._p.global_position).length()
+	print("%s C269 live walk toward cell %d: %.1f gs, %.0f m walked, straight-line %.0f -> %.0f m, %.2f m/s, exposed %.0f s, thermostat resets %d, max load %.2f, heater %d" % [TAG,
+		worst_cell, WO._gt() - g0, _walked - m0, start_d, left, (_walked - m0) / maxf(0.1, WO._gt() - g0), exposed_s, resets, maxload, GameState.level_of("heater")])
+	WO._fails.clear()  # a long walk may end on max_s: that is a measurement, not a failure
+
+
+# --- C270: departure at the 45 % fixture, launch interrupted by reload -------------------------
+## Process 1 (--fresh, Rime): fixture leave.pct 0.45 in memory, gate probed at 0.4499 / 0.45, then
+## a real launch (HomewardDirector.launch_planet -> OrbitSites.launch_planet) cut by a window
+## close + quit at --c270-cut=ascent (hop climbing, before travel_to_planet) or arrival (Anvil world
+## made, arrival hop flying) or none. Process 2/3 (no --fresh, same save dir): --c270-phase=resume
+## prints the ledger, relaunches if still on Rime, and lands on Anvil.
+
+const RIME_K := 3
+const ANVIL_K := 4
+const LEDGER := "user://c270_ledger.json"
+
+
+static func _fixture45() -> void:
+	var lv: Dictionary = (Homeward.planet_def(RIME_K)["leave"] as Dictionary)
+	lv["pct"] = 0.45  # in memory only: the isolated 45 % fixture (pinned default 0.15)
+
+
+func _ledger270(w: Node) -> Dictionary:
+	var fl: Fleet = w.get("fleet") as Fleet if w else null
+	var ws: Array = []
+	for x: Dictionary in CradleMode.worlds():
+		ws.append("%s/slot%d" % [str(x.get("planet", x.get("index", "?"))), int(x.get("slot", -1))])
+	return {"planet": Homeward.current_planet(), "money": snappedf(_money(), 0.01), "parts": snappedf(_parts(), 0.01),
+		"pct": (Homeward.state()["pct"] as Dictionary).duplicate(), "drive": Homeward.drive(), "worlds": ws,
+		"crew": fl.robot_total() if fl else -1, "flights": int(GameState.stats.get("planet_flights", 0)),
+		"kit_receipt": GameState.flags.has("arrival_crew_levels"), "late_robots": str(GameState.flags.get("late_start_robots", [])),
+		"campaign_parts": str(CradleMode.profile.get(CradleMode.CampaignParts.KEY, {}))}
+
+
+func _gate_probe(w: Node) -> void:
+	var st: Dictionary = Homeward.state()["pct"]
+	for v: float in [0.15, 0.4499, 0.45]:
+		st["rime"] = v
+		print("%s C270 fixture pct %.4f: leave_ready=%s departure_blocker='%s' discovered(Anvil)=%s launch_blocker='%s'" % [TAG, v,
+			Homeward.leave_ready(RIME_K), Homeward.departure_blocker(RIME_K), Homeward.discovered(ANVIL_K), SystemMap.launch_blocker(w, ANVIL_K)])
+
+
+func _depart_case(w: Node) -> void:
+	var phase := DevHooks.get_s("c270-phase", "start")
+	var cut := DevHooks.get_s("c270-cut", "none")
+	_fixture45()
+	print("%s C270 phase=%s cut=%s fixture leave_pct(Rime)=%.2f" % [TAG, phase, cut, Homeward.leave_pct(RIME_K)])
+	var led := _ledger270(w)
+	print("%s C270 ledger %s: %s" % [TAG, phase, JSON.stringify(led)])
+	if phase == "start":
+		_check(Homeward.current_planet() == RIME_K, "C270 starts on Rime")
+		# Forced state: the drive a real Rime arrival already has (Rime's nav is 6).
+		Homeward.state()["drive"] = maxi(Homeward.drive(), 6)
+		_gate_probe(w)
+		_check(SystemMap.launch_blocker(w, ANVIL_K) == "", "C270 at 45.00 %% Anvil is open (%s)" % SystemMap.launch_blocker(w, ANVIL_K))
+		var f := FileAccess.open(LEDGER, FileAccess.WRITE)
+		led = _ledger270(w)
+		f.store_string(JSON.stringify(led))
+		f.close()
+		print("%s C270 ledger A (before launch): %s" % [TAG, JSON.stringify(led)])
+		WO._release_all()
+		var t0 := WO._gt()
+		HomewardDirector.launch_planet(w, ANVIL_K)
+		if cut == "ascent":
+			await WO._wait(func() -> bool: return bool(w.get("launching")), 10.0)
+			await WO._secs(1.5)
+			print("%s C270 cut during ascent %.1f gs after launch: launching=%s planet=%d" % [TAG, WO._gt() - t0, str(w.get("launching")), Homeward.current_planet()])
+		elif cut == "arrival":
+			while Homeward.current_planet() != ANVIL_K and WO._gt() - t0 < 120.0:
+				await WO._secs(0.1)
+			var s := get_tree().current_scene
+			var t1 := WO._gt()
+			while WO._gt() - t1 < 60.0:
+				await WO._secs(0.1)
+				s = get_tree().current_scene
+				if s != null and s.get_node_or_null("HubHop") != null and bool(s.get_node("HubHop").get("flying")):
+					break
+			await WO._secs(0.5)
+			print("%s C270 cut during the Anvil arrival hop %.1f gs after launch: planet=%d slot=%d has_save=%s" % [TAG, WO._gt() - t0, Homeward.current_planet(),
+				SaveManager.slot, SaveManager.has_save()])
+		else:
+			var nw: Node = await _land(ANVIL_K, "C270 uncut")
+			print("%s C270 ledger C (Anvil, uncut): %s" % [TAG, JSON.stringify(_ledger270(nw))])
+			return
+		print("%s C270 window close + quit now" % TAG)
+		SaveManager.notification(Node.NOTIFICATION_WM_CLOSE_REQUEST)
+		_finish()
+		return
+	# resume
+	var a: Dictionary = {}
+	if FileAccess.file_exists(LEDGER):
+		a = JSON.parse_string(FileAccess.get_file_as_string(LEDGER))
+	print("%s C270 ledger B (after reload) vs A: planet %s -> %d, money %s -> %.2f, parts %s -> %.2f, pct %s -> %s" % [TAG, str(a.get("planet")), Homeward.current_planet(),
+		str(a.get("money")), _money(), str(a.get("parts")), _parts(), str(a.get("pct")), str(Homeward.state()["pct"])])
+	if Homeward.current_planet() == RIME_K:
+		_check(absf(float(a.get("money", 0)) - _money()) < 1.0, "C270 Rime money kept across the cut launch")
+		_check(float((Homeward.state()["pct"] as Dictionary).get("rime", 0.0)) >= 0.45 - 1e-9, "C270 the stored 45 %% kept")
+		_check(SystemMap.launch_blocker(w, ANVIL_K) == "", "C270 the launch is offered again (%s)" % SystemMap.launch_blocker(w, ANVIL_K))
+		WO._release_all()
+		HomewardDirector.launch_planet(w, ANVIL_K)
+		var nw: Node = await _land(ANVIL_K, "C270 relaunch")
+		if nw:
+			print("%s C270 ledger C (Anvil after relaunch): %s" % [TAG, JSON.stringify(_ledger270(nw))])
+	else:
+		print("%s C270 resumed on planet %d: %s" % [TAG, Homeward.current_planet(), JSON.stringify(_ledger270(w))])
