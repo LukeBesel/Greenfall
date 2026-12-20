@@ -1,0 +1,101 @@
+--- a/robots/sphere/sphere_crew.gd
++++ b/robots/sphere/sphere_crew.gd
+@@ -170,6 +170,7 @@
+ 	if cells != null and cells.cell_changed.is_connected(_work_changed):
+ 		cells.cell_changed.disconnect(_work_changed)
+ 	_empty_work.clear()
++	_inside.clear()  # yard discs belong to one grid
+ 	_skim_hint.clear()
+ 	_surveys.clear()
+ 	_home_blocks.clear()
+@@ -1199,6 +1200,14 @@
+ 	return target
+ 
+ 
++## A search's visited set: one stamp per cell, reused (as SpherePath's buffers).
++var _seen_stamp := PackedInt32Array()
++var _seen_gen := 0
++## Vector2(hub, lim) -> per cell 0 unknown, 1 inside the yard disc, 2 outside. Filled by the
++## same distance test the search used before, so boundary cells compare exactly as they did.
++var _inside: Dictionary = {}
++
++
+ ## Hiring probes and real workers share the route and empty-search caches.
+ ## Only the worker actually claims the result.
+ func _free_target(from: int, hub: int, lim: float, role: String, zone: Dictionary = {}, avoid: Dictionary = {}, bank_goal: bool = false, assigning: bool = false) -> int:
+@@ -1223,8 +1232,24 @@
+ 	var saw_water := false
+ 	if zone.is_empty() and grid.distance_m(from, hub) >= lim and not survey.has(from) and not (home and crossing.includes(from)):
+ 		from = hub  # outside its region (just built, or ordered away): search from the hub
++	var n := grid.cell_count()
++	if _seen_stamp.size() != n:
++		_seen_stamp.resize(n)
++		_seen_stamp.fill(0)
++		_seen_gen = 0
++	_seen_gen += 1
++	if _seen_gen >= 2147483000:
++		_seen_stamp.fill(0)
++		_seen_gen = 1
++	var gen := _seen_gen
++	var key := Vector2(hub, lim)
++	var inside: PackedByteArray = _inside.get(key, PackedByteArray())
++	_inside.erase(key)  # sole owner while searching: no copy on write
++	if inside.size() != n:
++		inside.resize(n)
++		inside.fill(0)
+ 	var area := PackedInt32Array()
+-	var seen: Dictionary = {from: true}
++	_seen_stamp[from] = gen
+ 	var front := PackedInt32Array([from])
+ 	var steps: int = 0
+ 	var depth := 0
+@@ -1254,9 +1279,11 @@
+ 						# hand while looking for a reachable survey job. Probes and
+ 						# player orders still take the first suitable pickup.
+ 						if not prefer_survey or (survey.has(c) and not cells.has_flag(c, SphereCells.F_HUB)):
++							_inside[key] = inside
+ 							return c
+ 						if best < 0:
+ 							if HubPlan.next_site(planet_id) >= 0:
++								_inside[key] = inside
+ 								return c
+ 							best = c
+ 					# An unfinished block Lumi left nearby can take seconds
+@@ -1266,17 +1293,23 @@
+ 						if score < cost or (score == cost and blocked.has(best) and not blocked.has(c)):
+ 							best = c
+ 							cost = score
++			var base := c * SphereGrid.MAX_N
+ 			for k: int in grid.nbr_count[c]:
+-				var j: int = grid.nbr[c * SphereGrid.MAX_N + k]
+-				if seen.has(j):
++				var j: int = grid.nbr[base + k]
++				if _seen_stamp[j] == gen:
+ 					continue
+-				seen[j] = true
+-				if grid.distance_m(j, hub) < lim or survey.has(j) or zone.has(j) or (home and crossing.includes(j)):
++				_seen_stamp[j] = gen
++				var m := inside[j]
++				if m == 0:
++					m = 1 if grid.distance_m(j, hub) < lim else 2
++					inside[j] = m
++				if m == 1 or survey.has(j) or zone.has(j) or (home and crossing.includes(j)):
+ 					nxt.append(j)
+ 		front = nxt
+ 		depth += 1
+ 		if depth >= cost:
+ 			break
++	_inside[key] = inside
+ 	if best < 0 and share and front.is_empty():
+ 		_rest_search(hub, role, lim)
+ 		if repeatable:
+--- a/tests/test_crew_scale.gd
++++ b/tests/test_crew_scale.gd
+@@ -296,6 +296,7 @@
+ 	var first := grid.neighbors(AWAY)[0]
+ 	var second := grid.neighbors(AWAY)[1]
+ 	for role: String in ["clean", "skim"]:
++		crew._inside.clear()  # a cold search: the yard disc is cached across searches
+ 		grid.distances = 0
+ 		assert_eq(crew.claim_dirty(AWAY, AWAY, -1, role), -1)
+ 		assert_gt(grid.distances, 100)

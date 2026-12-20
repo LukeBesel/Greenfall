@@ -1,0 +1,64 @@
+[o054] boot 44.9 s, sha ?
+[o054] facts cells=163842 land=123989 hubs=10 hub_cell=99758 rings=16 region_m=286.3 max_near=48 far_every=0.25 fabricator_cap=98 bay_cap_per_role_by_level=[3, 5, 7, 9, 11] planet=verdance
+[o054] facts home region cells=817 dirty_in_region=759 crossing=true
+[o054] clone-d0.02-base n=98 ticks=160 tick_us med=1614 p99=8812 max=9411 | searches/tick med=0 max=1 | wants/tick med=0 max=960 | search_us/tick max=6416 | inval tot=0 | routes tot=9 | cleaned tot=0 | totals { "searches": 45, "search_us": 51639, "wants": 13440, "found": 0, "cell_changed": 2158, "invalidations": 0, "empty_written": 14, "routes": 9, "route_us": 626, "cleaned": 0 } hash=1144316857
+[o054] modes d0.02-base { "clean/work/": 23, "clean/go/": 54, "haul/idle/no bales": 14, "haul/to_bale/no bales": 5, "haul/to_depot/no bales": 1, "clean/idle/zone clean": 1 }
+[o054] burst-d0.02-base n=98 k=1 tick_us max=8033 sum3=14149 searches sum3=2 search_us=3890 wants sum3=1457 routes=3 route_us=309 cleaned=1 inval=0
+[o054] burst-d0.02-base n=98 k=8 tick_us max=23597 sum3=26860 searches sum3=8 search_us=12867 wants sum3=2407 routes=8 route_us=8520 cleaned=8 inval=0
+[o054] d0.02-base burst n=98 k=32: only 15 working, using all
+[o054] burst-d0.02-base n=98 k=15 tick_us max=40579 sum3=42998 searches sum3=15 search_us=20561 wants sum3=4107 routes=15 route_us=17689 cleaned=15 inval=0
+[o054] d0.02-base burst n=98 k=64: only 3 working, using all
+[o054] burst-d0.02-base n=98 k=3 tick_us max=10575 sum3=14292 searches sum3=4 search_us=11226 wants sum3=1482 routes=3 route_us=332 cleaned=3 inval=0
+[o054] hash d0.02-base n=98 after_steady=1144316857 after_bursts=305632053
+[o054] clone-d0.02-base n=192 ticks=160 tick_us med=2504 p99=13057 max=14914 | searches/tick med=2 max=5 | wants/tick med=0 max=960 | search_us/tick max=10589 | inval tot=0 | routes tot=10 | cleaned tot=0 | totals { "searches": 354, "search_us": 71716, "wants": 15230, "found": 0, "cell_changed": 2158, "invalidations": 0, "empty_written": 16, "routes": 10, "route_us": 668, "cleaned": 0 } hash=585046971
+[o054] modes d0.02-base { "clean/work/": 23, "clean/go/": 119, "haul/idle/no bales": 36, "haul/to_bale/no bales": 6, "clean/idle/zone clean": 8 }
+[o054] burst-d0.02-base n=192 k=1 tick_us max=8302 sum3=22107 searches sum3=9 search_us=1471 wants sum3=556 routes=3 route_us=291 cleaned=1 inval=0
+[o054] burst-d0.02-base n=192 k=8 tick_us max=40403 sum3=58120 searches sum3=15 search_us=25557 wants sum3=3532 routes=8 route_us=6321 cleaned=8 inval=0
+[o054] d0.02-base burst n=192 k=32: only 15 working, using all
+[o054] burst-d0.02-base n=192 k=15 tick_us max=86077 sum3=100727 searches sum3=21 search_us=49674 wants sum3=7159 routes=15 route_us=9173 cleaned=15 inval=0
+[o054] d0.02-base burst n=192 k=64: only 3 working, using all
+[o054] burst-d0.02-base n=192 k=3 tick_us max=14655 sum3=27224 searches sum3=11 search_us=15022 wants sum3=1813 routes=3 route_us=714 cleaned=3 inval=0
+[o054] hash d0.02-base n=192 after_steady=585046971 after_bursts=724329076
+[o054] clone-d0.02-base n=331 ticks=160 tick_us med=6697 p99=27044 max=29903 | searches/tick med=8 max=18 | wants/tick med=0 max=2056 | search_us/tick max=19091 | inval tot=0 | routes tot=10 | cleaned tot=0 | totals { "searches": 1323, "search_us": 229481, "wants": 49233, "found": 0, "cell_changed": 2158, "invalidations": 0, "empty_written": 49, "routes": 10, "route_us": 919, "cleaned": 0 } hash=3884163979
+[o054] modes d0.02-base { "clean/work/": 23, "clean/go/": 198, "haul/idle/no bales": 73, "haul/to_bale/no bales": 6, "clean/idle/zone clean": 30, "haul/to_depot/no bales": 1 }
+[o054] burst-d0.02-base n=331 k=1 tick_us max=10951 sum3=24044 searches sum3=23 search_us=8594 wants sum3=2752 routes=3 route_us=348 cleaned=1 inval=0
+[o054] burst-d0.02-base n=331 k=8 tick_us max=24115 sum3=34650 searches sum3=36 search_us=12964 wants sum3=4162 routes=8 route_us=3652 cleaned=8 inval=0
+[o054] d0.02-base burst n=331 k=32: only 15 working, using all
+[o054] burst-d0.02-base n=331 k=15 tick_us max=99937 sum3=120041 searches sum3=45 search_us=69165 wants sum3=9436 routes=13 route_us=8689 cleaned=15 inval=0
+[o054] d0.02-base burst n=331 k=64: only 3 working, using all
+[o054] burst-d0.02-base n=331 k=3 tick_us max=6682 sum3=16703 searches sum3=39 search_us=359 wants sum3=0 routes=3 route_us=403 cleaned=3 inval=0
+[o054] hash d0.02-base n=331 after_steady=3884163979 after_bursts=1784320300
+[o054] clone-d0.003-base n=98 ticks=160 tick_us med=2137 p99=21872 max=22146 | searches/tick med=8 max=15 | wants/tick med=0 max=4909 | search_us/tick max=16412 | inval tot=0 | routes tot=0 | cleaned tot=0 | totals { "searches": 1367, "search_us": 390274, "wants": 105057, "found": 0, "cell_changed": 124, "invalidations": 0, "empty_written": 76, "routes": 0, "route_us": 0, "cleaned": 0 } hash=3311240990
+[o054] modes d0.003-base { "clean/go/": 45, "clean/work/": 2, "clean/idle/zone clean": 31, "haul/idle/no bales": 20 }
+[o054] burst-d0.003-base n=98 k=1 tick_us max=26056 sum3=44212 searches sum3=28 search_us=32467 wants sum3=6556 routes=1 route_us=109 cleaned=1 inval=0
+[o054] d0.003-base burst n=98 k=8: only 1 working, using all
+[o054] burst-d0.003-base n=98 k=1 tick_us max=17971 sum3=20527 searches sum3=22 search_us=17497 wants sum3=2645 routes=1 route_us=77 cleaned=1 inval=0
+[o054] d0.003-base burst n=98 k=32: only 0 working, using all
+[o054] hash d0.003-base n=98 after_steady=3311240990 after_bursts=2903018479
+[o054] clone-d0.003-base n=192 ticks=160 tick_us med=9261 p99=37834 max=40985 | searches/tick med=24 max=35 | wants/tick med=958 max=6400 | search_us/tick max=33688 | inval tot=0 | routes tot=0 | cleaned tot=0 | totals { "searches": 3925, "search_us": 928633, "wants": 164097, "found": 0, "cell_changed": 124, "invalidations": 0, "empty_written": 116, "routes": 0, "route_us": 0, "cleaned": 0 } hash=3490897023
+[o054] modes d0.003-base { "clean/go/": 59, "clean/work/": 2, "clean/idle/zone clean": 89, "haul/idle/no bales": 42 }
+[o054] burst-d0.003-base n=192 k=1 tick_us max=23576 sum3=52112 searches sum3=70 search_us=21645 wants sum3=3056 routes=1 route_us=182 cleaned=1 inval=0
+[o054] d0.003-base burst n=192 k=8: only 1 working, using all
+[o054] burst-d0.003-base n=192 k=1 tick_us max=12573 sum3=24586 searches sum3=78 search_us=1413 wants sum3=981 routes=1 route_us=94 cleaned=1 inval=0
+[o054] d0.003-base burst n=192 k=32: only 0 working, using all
+[o054] hash d0.003-base n=192 after_steady=3490897023 after_bursts=1586297399
+[o054] clone-d0.003-base n=331 ticks=160 tick_us med=15875 p99=46222 max=55495 | searches/tick med=49 max=65 | wants/tick med=0 max=4754 | search_us/tick max=30808 | inval tot=0 | routes tot=0 | cleaned tot=0 | totals { "searches": 7900, "search_us": 956122, "wants": 162863, "found": 0, "cell_changed": 124, "invalidations": 0, "empty_written": 115, "routes": 0, "route_us": 0, "cleaned": 0 } hash=2005729759
+[o054] modes d0.003-base { "clean/go/": 70, "clean/work/": 2, "clean/idle/zone clean": 179, "haul/idle/no bales": 80 }
+[o054] burst-d0.003-base n=331 k=1 tick_us max=42093 sum3=64969 searches sum3=142 search_us=27010 wants sum3=5878 routes=1 route_us=101 cleaned=1 inval=0
+[o054] d0.003-base burst n=331 k=8: only 1 working, using all
+[o054] burst-d0.003-base n=331 k=1 tick_us max=18214 sum3=40061 searches sum3=155 search_us=12840 wants sum3=4105 routes=1 route_us=70 cleaned=1 inval=0
+[o054] d0.003-base burst n=331 k=32: only 0 working, using all
+[o054] hash d0.003-base n=331 after_steady=2005729759 after_bursts=826604294
+[o054] clone-d0.0-base n=98 ticks=160 tick_us med=1715 p99=15551 max=24490 | searches/tick med=11 max=20 | wants/tick med=0 max=5108 | search_us/tick max=21885 | inval tot=0 | routes tot=0 | cleaned tot=0 | totals { "searches": 1861, "search_us": 222966, "wants": 120684, "found": 0, "cell_changed": 0, "invalidations": 0, "empty_written": 90, "routes": 0, "route_us": 0, "cleaned": 0 } hash=3417242953
+[o054] modes d0.0-base { "clean/go/": 36, "clean/idle/zone clean": 42, "haul/idle/no bales": 20 }
+[o054] d0.0-base burst n=98 k=1: only 0 working, using all
+[o054] hash d0.0-base n=98 after_steady=3417242953 after_bursts=3417242953
+[o054] clone-d0.0-base n=192 ticks=160 tick_us med=7508 p99=41015 max=41758 | searches/tick med=28 max=37 | wants/tick med=879 max=5142 | search_us/tick max=25528 | inval tot=0 | routes tot=0 | cleaned tot=0 | totals { "searches": 4500, "search_us": 472759, "wants": 169262, "found": 0, "cell_changed": 0, "invalidations": 0, "empty_written": 115, "routes": 0, "route_us": 0, "cleaned": 0 } hash=3697632508
+[o054] modes d0.0-base { "clean/go/": 48, "clean/idle/zone clean": 102, "haul/idle/no bales": 42 }
+[o054] d0.0-base burst n=192 k=1: only 0 working, using all
+[o054] hash d0.0-base n=192 after_steady=3697632508 after_bursts=3697632508
+[o054] clone-d0.0-base n=331 ticks=160 tick_us med=14626 p99=41009 max=41865 | searches/tick med=53 max=70 | wants/tick med=0 max=6011 | search_us/tick max=21082 | inval tot=0 | routes tot=0 | cleaned tot=0 | totals { "searches": 8462, "search_us": 636892, "wants": 169223, "found": 0, "cell_changed": 0, "invalidations": 0, "empty_written": 115, "routes": 0, "route_us": 0, "cleaned": 0 } hash=1830709534
+[o054] modes d0.0-base { "clean/go/": 59, "clean/idle/zone clean": 192, "haul/idle/no bales": 80 }
+[o054] d0.0-base burst n=331 k=1: only 0 working, using all
+[o054] hash d0.0-base n=331 after_steady=1830709534 after_bursts=1830709534
+[o054] DONE
