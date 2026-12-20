@@ -280,3 +280,60 @@ func test_restoration_score_cannot_be_banked_twice() -> void:
 	assert_gt(e, 0)
 	assert_eq(CradleMode.claimable(s, 0), e)
 	assert_eq(CradleMode.claimable(s, e), 0, "claimed points never pay again")
+
+
+# --- 4. Real SphereCrew finder: the Parts paid per find at 3, 5, 9 and 19 far hubs ----------------
+
+func _finder_world() -> SphereCrew:
+	var g := SphereGrid.new()
+	g.generate(5)
+	g.radius_m = SphereGrid.radius_for(5, 10.0)
+	var t := SphereTerrain.new(g, 7)
+	var cells := SphereCells.new(g.cell_count())
+	var surface := SphereSurface.new(g.radius_m)
+	surface.height_fn = t.height
+	surface.cell_fn = func(p: Vector3, _h: int) -> int: return g.cell_at(p)
+	surface.center_fn = func(c: int) -> Vector3: return g.centers[c]
+	var crew := SphereCrew.new()
+	crew.visuals = false
+	add_child_autofree(crew)
+	crew.setup(g, cells, null, surface, SphereSwarm.new(surface))
+	crew.hub_cell = 100
+	crew.depot_cell = 100
+	var lumi := Node3D.new()
+	add_child_autofree(lumi)
+	lumi.global_position = surface.ground(g.centers[100])
+	crew.focus = lumi
+	return crew
+
+
+## Parts per find on the real crew tick with far_restored pinned to `far` (all in one frame).
+func _parts_per_find(far: int) -> float:
+	GameState.currencies = {}
+	var crew := _finder_world()
+	crew.spawn("finder", 0, 100)
+	_pin_far(far)
+	for i: int in 600:  # 60 s at 0.1 s: several finds
+		for u: Dictionary in crew.robots():
+			if u["bot"] != null:
+				(u["bot"] as SphereBot).step(0.1)
+		_pin_far(far)
+		crew.tick(0.1)
+	assert_gt(crew.searched.size(), 0, "the finder searched at least one block")
+	return GameState.get_currency("parts").to_float() / maxf(1.0, float(crew.searched.size()))
+
+
+func test_real_finder_yield_per_far_hub_count() -> void:
+	var rows: PackedStringArray = []
+	var got: Dictionary = {}
+	for far: int in [0, 3, 5, 9, 19]:
+		got[far] = _parts_per_find(far)
+		rows.append("far %d: %.1f Parts/find" % [far, got[far]])
+	gut.p("[o030] real finder: " + ", ".join(rows))
+	assert_almost_eq(float(got[0]), 2.0, 0.001)
+	assert_almost_eq(float(got[3]), 8.0, 0.001)
+	assert_almost_eq(float(got[5]), 12.0, 0.001)
+	# Base 6762a034: capped at 5 far hubs (12 Parts) on every planet, Anvil's 19 included.
+	# With the O030 proposal this reads 20 and 40; the report records both runs.
+	gut.p("[o030] finder at 9 / 19 far hubs: %.1f / %.1f (base cap gives 12 / 12)" % [float(got[9]), float(got[19])])
+	assert_true(is_equal_approx(float(got[19]), 12.0) or is_equal_approx(float(got[19]), 40.0), "base cap or O030 proposal")
