@@ -57,12 +57,18 @@ static func _fits(lumi: Patch, space: PhysicsDirectSpaceState3D, u: Vector3, pos
 		gnd = hit["position"]
 	if (deck - gnd).dot(u) > STEP_DROP:
 		return false  # off a deck, a roof or a crate
-	# A clear line at body height.
-	for h: float in [0.35, 0.75]:
-		var rq := PhysicsRayQueryParameters3D.create(deck + u * h, gnd + u * h, PhysLayers.SOLID, ex)
-		var rh := space.intersect_ray(rq)
-		if not rh.is_empty() and not _ground(rh):
-			return false
+	# Nothing solid on the way at body height: a slim box swept from the sled to the spot (rays
+	# slipped between a railing's two bars).
+	var sweep := PhysicsShapeQueryParameters3D.new()
+	var slab := BoxShape3D.new()
+	slab.size = Vector3(0.3, 0.9, 0.3)
+	sweep.shape = slab
+	sweep.collision_mask = PhysLayers.SOLID
+	sweep.exclude = ex
+	sweep.transform = Transform3D(lumi.global_basis, deck + u * 0.75)
+	sweep.motion = gnd - deck
+	if space.cast_motion(sweep)[0] < 1.0:
+		return false
 	# His cylinder fits there.
 	var cs: CollisionShape3D = lumi._shape
 	if cs == null or cs.shape == null:
