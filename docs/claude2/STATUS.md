@@ -20,3 +20,6 @@ Both lanes run from one coordinator, so this file aggregates Fable and Opus. God
 - The 10:25 run was cut off by the usage limit at about 11:05 UTC. Pushed progress: C231 and C266 wrote per-ID sections with PARTIAL status; every other block has its harness/test file and WIP report (2–5 commits each). No SERIOUS findings pushed so far. The hourly status keeper was cut off too, so no 11:25 entry was written.
 - Generated handoff snapshot: docs/claude2/HANDOFF.md on this branch (regenerated every ~10 minutes from the worker branches until the stop).
 - Relaunching all 24 blocks for the final window. Hard stop before 20:00 UTC.
+
+## 2026-12-20 15:32 UTC | SERIOUS finding(s)
+- 2026-12-20 15:32 UTC | C266  |  claude2/C266-6762a034 @ 9a1d7fb88|SERIOUS candidate, pending the test below: C270 · currency/kit loss when the game closes during a new planet's arrival hop (new slot unsaved, profile already switched) · harness `c270.sh arrival`.
