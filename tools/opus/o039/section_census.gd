@@ -173,12 +173,14 @@ func census() -> int:
 	var out_disc_home := 0
 	var in_disc_uncounted := 0
 	var by_hub_out: Dictionary = {}
+	var outer_by: Dictionary = {}
 	for c: int in first_owner:
 		if not _counts(c):
 			continue
 		var o := int(first_owner[c])
 		if int(ring_of[o][c]) > crew_rings:
 			outer += 1
+			outer_by[o] = int(outer_by.get(o, 0)) + 1
 		if not _in_any_disc(c, false):
 			out_disc += 1
 			by_hub_out[o] = int(by_hub_out.get(o, 0)) + 1
@@ -188,6 +190,7 @@ func census() -> int:
 		for c: int in grid.cells_around(int(g.sites[i]["cell"]), crew_rings + 3):
 			if _counts(c) and not first_owner.has(c) and grid.distance_m(c, int(g.sites[i]["cell"])) < crew_lim:
 				in_disc_uncounted += 1
+	print("[o039] counted cells past crew ring %d by owner (OrbitCrews.catch_up's hex region misses them while away): %s" % [crew_rings, JSON.stringify(outer_by)])
 	print("[o039] crew section: SphereWork.rings_for=%d (crew disc %.1f m) vs counted REGION_RINGS=%d; counted cells past ring %d of owner=%d; counted cells outside every crew disc=%d (home %d) by_hub=%s; uncounted land inside a crew disc=%d" % [
 		crew_rings, crew_lim, RINGS, crew_rings, outer, out_disc, out_disc_home, JSON.stringify(by_hub_out), in_disc_uncounted])
 	fails += _goals()
@@ -294,10 +297,25 @@ func finishers() -> int:
 			if (i > 0 or keep_home) and ring_of[i].has(c):
 				who.append("keeper%d" % i)
 				break
+		var live := ""
+		if crews is OrbitCrews and (crews as OrbitCrews).crew != null and o == 0:
+			# The home crew's own claim rule and land graph (SphereCrew._local_cell, haul_land).
+			var cr: SphereCrew = (crews as OrbitCrews).crew
+			var bank := "west" if crossing and (crossing.get("west") as Dictionary).has(c) else ("east" if crossing and (crossing.get("east") as Dictionary).has(c) else "none")
+			live = " live_home_crew: local=%s land=%s bank=%s" % [str(cr._local_cell(cr.hub_cell, c, cr.region_m(), {})), str(cr.haul_land(cr.hub_cell, c).has(c)), bank]
+			# The same question once the Bellford bridge is repaired (flag only, restored after).
+			var was: Variant = GameState.flags.get(Bellford.FLAG_FIXED, null)
+			GameState.flags[Bellford.FLAG_FIXED] = true
+			live += " land_after_bridge=%s" % str(cr.haul_land(cr.hub_cell, c).has(c))
+			if was == null:
+				GameState.flags.erase(Bellford.FLAG_FIXED)
+			else:
+				GameState.flags[Bellford.FLAG_FIXED] = was
+			cr.haul_land(cr.hub_cell, -1)  # re-key the road cache to the real flag
 		var key := "+".join(who) if not who.is_empty() else "NOBODY"
 		by[key] = int(by.get(key, 0)) + 1
 		var h := int(g.sites[o]["cell"])
-		var line := "[o039]   empty cell %d owner hub%d ring %d d=%.1fm (crew disc %.1fm) finishers=%s" % [c, o, int(ring_of[o][c]), grid.distance_m(c, h), crew_lim, key]
+		var line := "[o039]   empty cell %d owner hub%d ring %d d=%.1fm (crew disc %.1fm) finishers=%s%s" % [c, o, int(ring_of[o][c]), grid.distance_m(c, h), crew_lim, key, live]
 		if who.is_empty():
 			stuck.append(c)
 			print(line)
@@ -328,3 +346,77 @@ func build_towns(tree: SceneTree) -> void:
 			sm.free_hub(i)
 			await tree.process_frame
 	sm.set_process(true)
+
+
+## Live claim check: with every far yard woken (HubPlan state, in memory only), how many counted
+## cells outside every crew disc does the real SphereCrew accept as its own work
+## (SphereCrew._local_cell with SphereCrew._survey_for, as _free_target asks)?
+func claim_check() -> int:
+	var crews: Variant = so.get("crews")
+	if not (crews is OrbitCrews) or (crews as OrbitCrews).crew == null:
+		print("[o039] claim_check: no live crew")
+		return 0
+	var cr: SphereCrew = (crews as OrbitCrews).crew
+	var saved: Dictionary = {}
+	for i: int in range(1, g.sites.size()):
+		saved[i] = HubPlan.state(i).get("woken", null)
+		HubPlan.state(i)["woken"] = true
+	cr._surveys.clear()
+	var out_disc := 0
+	var claimable := 0
+	var by: Dictionary = {}
+	for c: int in first_owner:
+		if not _counts(c) or _in_any_disc(c, false):
+			continue
+		out_disc += 1
+		var o := int(first_owner[c])
+		var h := int(g.sites[o]["cell"])
+		var ok := cr.hubs.has(h) and cr._local_cell(h, c, cr.region_m(), cr._survey_for(h))
+		if ok:
+			claimable += 1
+		else:
+			by[o] = int(by.get(o, 0)) + 1
+	for i: int in saved:
+		if saved[i] == null:
+			HubPlan.state(i).erase("woken")
+		else:
+			HubPlan.state(i)["woken"] = saved[i]
+	cr._surveys.clear()
+	print("[o039] claim_check (all far yards woken): counted cells outside every crew disc=%d, claimed by their own yard's crew=%d, unclaimed by_hub=%s" % [out_disc, claimable, JSON.stringify(by)])
+	return 0
+
+
+## Away experiment: one scoopie per hub (SphereCrew.spawn, as HubPurpose._dev_chain does), every
+## far yard woken (in memory), then OrbitCrews.catch_up for a very long absence: the real
+## "your robots keep working while we're away" path. Reports what is left of the planet %.
+func away_check() -> int:
+	var crews: Variant = so.get("crews")
+	if not (crews is OrbitCrews) or (crews as OrbitCrews).crew == null:
+		print("[o039] away_check: no live crew")
+		return 0
+	var oc: OrbitCrews = crews
+	var cr: SphereCrew = oc.crew
+	for i: int in range(1, g.sites.size()):
+		HubPlan.state(i)["woken"] = true
+	cr._surveys.clear()
+	oc._regions.clear()
+	for i: int in g.sites.size():
+		var hc := int(g.sites[i]["cell"])
+		if cr.hub_robots(hc).is_empty():
+			cr.spawn("scoopie", 0, cr.depot_of(hc), hc)
+	var before := sm.planet_counts()
+	var res: Dictionary = {}
+	for k: int in 6:
+		res = oc.catch_up(1.0e7)
+	var after := sm.planet_counts()
+	var left_by: Dictionary = {}
+	var left_ring_ok := 0
+	for c: int in first_owner:
+		if _counts(c) and cells.is_dirty(c):
+			var o := int(first_owner[c])
+			left_by[o] = int(left_by.get(o, 0)) + 1
+			if int(ring_of[o][c]) <= crew_rings:
+				left_ring_ok += 1
+	print("[o039] away_check: robots=%d, planet_counts %s -> %s (%.2f%%), counted dirty left by owner=%s, of which inside the crew rings=%d" % [
+		cr.robots().size(), _v(before), _v(after), 100.0 * after.x / maxf(1.0, after.y), JSON.stringify(left_by), left_ring_ok])
+	return 0

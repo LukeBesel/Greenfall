@@ -5,9 +5,11 @@ extends SceneTree
 ## start-area tidy, then runs tools/opus/o039/section_census.gd.
 ##
 ## godot --headless --path . -s res://tools/opus/o039/section_probe.gd -- --fresh --orbit --no-intro \
-##     --orbit-planet=<id> --save-dir=o039 [--o039-towns] [--o039-lay] [--o039-quit=S]
+##     --orbit-planet=<id> --save-dir=o039 [--o039-towns] [--o039-claim] [--o039-away] [--o039-lay] [--o039-quit=S]
 ##
 ## --o039-towns: build every hub town first (as visiting each base does), then census.
+## --o039-claim: wake every far yard in memory and ask the live crew which counted cells it claims.
+## --o039-away:  one robot per hub, every far yard woken, then OrbitCrews.catch_up for a long absence.
 ## --o039-lay:   lay every dirty counted cell (SphereField.materialize + relocate_blocked) to find
 ##               cells with junk on the ledger but no piece to scoop, then ask who can finish them.
 ## Lines: [o039] ... ; final "[o039] RESULT planet=P fail=N" (exit 1 when N > 0).
@@ -73,6 +75,10 @@ func _run() -> void:
 	if _has("o039-towns"):
 		await cen.call("build_towns", self)
 	fails += int(cen.call("census"))
+	if _has("o039-claim"):
+		fails += int(cen.call("claim_check"))
+	if _has("o039-away"):
+		fails += int(cen.call("away_check"))
 	if _has("o039-lay"):
 		fails += int(cen.call("finishers"))
 	print("[o039] RESULT planet=%s fail=%d (%d ms)" % [g.get("planet_id"), fails, Time.get_ticks_msec() - _t0])
