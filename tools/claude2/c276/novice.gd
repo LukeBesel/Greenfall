@@ -25,6 +25,7 @@ const W := preload("res://tools/walk_opening.gd")
 static var visits: Array = []
 static var fails: Array[String] = []
 static var step_times: Array = []
+static var step_fails: Array = []  # walk-opening self-checks that failed inside a step (logged, run goes on)
 static var control := false
 # [C279] every distinct instruction shown, and every action the walker pressed (by the input map)
 static var watch: Watch
@@ -101,8 +102,15 @@ static func run(so: SliceOrbit) -> void:
 	_list_stations("start")
 	var steps := ["checklist", "dump3", "compartment", "baler", "power", "tower", "glim", "hex", "bench2", "robot"]
 	for id: String in steps:
-		if not W._fails.is_empty() or W._stopped:
+		if W._stopped:
 			break
+		if not W._fails.is_empty():
+			# A walk-opening self-check (not a novice goal) failed in the last step: log it and go on
+			# while the game still runs; the novice route is what C276 measures.
+			for f: String in W._fails:
+				step_fails.append({"after": id, "fail": f})
+				print("%s note: walker check failed before %s, continuing: %s" % [TAG, id, f])
+			W._fails.clear()
 		var t0 := float(GameState.stats.get("time_played", 0.0))
 		if not control:
 			await _wrong_tour(id)
@@ -463,7 +471,9 @@ static func _visit(id: String, s: Dictionary) -> void:
 		await W._tap("drop")
 	var f0 := W._fails.size()
 	var g0 := float(GameState.stats.get("time_played", 0.0))
+	W._full = false  # a stuck wrong-station walk places Lumi (logged) instead of quitting the run
 	await W._walk_to(at, arrived, "wrong station %s" % name, 0.0, 40.0)
+	W._full = true
 	var walk_s := float(GameState.stats.get("time_played", 0.0)) - g0
 	var rec := {"step": id, "station": name, "walk_s": snappedf(walk_s, 0.1)}
 	if W._fails.size() > f0:
@@ -472,9 +482,8 @@ static func _visit(id: String, s: Dictionary) -> void:
 		rec["walk_fail"] = W._fails[W._fails.size() - 1]
 		W._fails.resize(f0)
 		W._stopped = false
-		visits.append(rec)
-		print("%s visit %s @%s: NOT REACHED (%s)" % [TAG, name, id, rec.walk_fail])
-		return
+		rec["placed"] = true  # forced state from here: the walker put Lumi at the station
+		print("%s visit %s @%s: NOT REACHED by keys, placed (%s)" % [TAG, name, id, rec.walk_fail])
 	rec["reached"] = arrived.call()
 	await W._frames(3)
 	var before := _snap()
@@ -556,7 +565,7 @@ static func _finish() -> void:
 		var f := FileAccess.open(out, FileAccess.WRITE)
 		if f:
 			f.store_string(JSON.stringify({"control": control, "visits": visits, "steps": step_times, "fails": all,
-				"walk_fails": W._fails, "final": _snap(), "times": W._times,
+				"walk_fails": W._fails, "step_fails": step_fails, "final": _snap(), "times": W._times,
 				"said": watch.said if watch else [], "pressed": watch.pressed if watch else [], "glyphs": _glyphs(), "extra": extra}, " "))
 	print("%s visits %d, fails %d: %s" % [TAG, visits.size(), all.size(), "PASS" if all.is_empty() else "FAIL: " + "; ".join(all)])
 	W._tree.quit(0 if all.is_empty() else 1)
