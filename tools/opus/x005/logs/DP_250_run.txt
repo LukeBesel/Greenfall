@@ -1,0 +1,16 @@
+[o251] boot 16.5 s phase=run units=0 hubs=10 cells=163842 max_near=48
+[o251] mem boot rss_mb=1875 static_mb=1273.1 objects=17507 nodes=5634 resources=2241 orphans=0
+[o251] inject n=250 (had 0) in 65.0 ms near=25
+[o251] mem injected rss_mb=1875 static_mb=1281.8 objects=19647 nodes=6971 resources=2341 orphans=0
+[o251] far turns ON far_turns=4 far_per_turn=120
+[o251] mem warm rss_mb=1875 static_mb=1291.5 objects=19679 nodes=6977 resources=2341 orphans=0
+[o251] game_s=60.0
+[o251] frames n=4806 units=250 near=25 busy=248 wall_s=60.0 frame_us med=11793 p99=21574 max=90867 | near-only tick_us med=1964 p99=4043 max=7472 (n=3929) | far-step tick_us med=5663 p99=10713 max=16008 (n=877)
+[o251] cpu_us main thread: frame med=11426 p99=19374 max=87009 | near-only tick med=335 p99=2992 max=4571 | far-step tick med=3995 p99=7777 max=10553 (n=877) | ticks with a major fault left out: near 0 far 0
+[o251] far_k=4 far_n=225 far robots per far-step frame<=57 load=
+[o251] mem measured rss_mb=1895 static_mb=1309.8 objects=19913 nodes=7072 resources=2341 orphans=0
+[o251] roundtrip to_dict_ms=8.3 from_dict_ms=60.4 crew_json_bytes=126968 dup_names_before=0 dup_claims_before=0 cmp={ "before": 250, "after": 250, "lost": 0, "added": 0, "changed": 0, "dup_names_after": 0, "dup_slots_after": 0, "hub_type_equal": true, "sample_lost": [], "sample_added": [] }
+[o251] save ok=true main_ms=78.8 files={ "saves_x005_250_round/p1/profile.save": 212, "saves_x005_250_round/p1/slot_0.save": 100072, "saves_x005_250_round/p1/slot_0.save.bak": 96176, "saves_x005_250_round/p1/album/slot_0/h0_before.jpg": 652 }
+[o251] mem saved rss_mb=1910 static_mb=1311.7 objects=19905 nodes=7057 resources=2341 orphans=0
+[o251] DONE
+exit 0 try 1 load 3.98 5.41 6.64

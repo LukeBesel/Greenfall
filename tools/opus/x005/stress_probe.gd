@@ -33,6 +33,9 @@ var _near_cpu: Array[int] = []
 var _far_cpu: Array[int] = []
 var _frame_cpu: Array[int] = []
 var _last_cpu := 0
+## Ticks with a major page fault on this thread (the shared box evicts file pages): kept apart,
+## the cpu figures below are over fault-free ticks only.
+var _faulted := {"near": 0, "far": 0}
 var _last_us := 0
 var _recording := false
 var _drive := false
@@ -55,6 +58,7 @@ func _process(delta: float) -> void:
 	_last_us = now
 	if _drive and live != null:
 		var acc0: float = live._far_acc
+		var m0 := majflt()
 		var c0 := cpu_ns()
 		var t0 := Time.get_ticks_usec()
 		live.tick(delta)
@@ -63,10 +67,21 @@ func _process(delta: float) -> void:
 		var far: bool = live._far_acc < acc0 + delta * 0.5
 		if _recording:
 			(_far_us if far else _near_us).append(t1 - t0)
-			(_far_cpu if far else _near_cpu).append((c1 - c0) / 1000)
+			if majflt() == m0:
+				(_far_cpu if far else _near_cpu).append((c1 - c0) / 1000)
+			else:
+				_faulted["far" if far else "near"] += 1
 			if _last_cpu > 0:
 				_frame_cpu.append((c1 - _last_cpu) / 1000)
 		_last_cpu = c1
+
+
+static func majflt() -> int:
+	var f := FileAccess.open("/proc/thread-self/stat", FileAccess.READ)
+	if f == null:
+		return 0
+	var line := f.get_line()
+	return int(line.substr(line.rfind(")") + 2).split(" ")[9])
 
 
 static func cpu_ns() -> int:
@@ -225,6 +240,7 @@ func _stress(n: int) -> void:
 	_near_cpu.clear()
 	_far_cpu.clear()
 	_frame_cpu.clear()
+	_faulted = {"near": 0, "far": 0}
 	_recording = true
 	var g0 := Time.get_ticks_msec()
 	var game_s := 0.0
@@ -247,8 +263,8 @@ func _stress(n: int) -> void:
 	var nc := stat(_near_cpu)
 	var fc := stat(_far_cpu)
 	var frc := stat(_frame_cpu)
-	_say("cpu_us main thread: frame med=%d p99=%d max=%d | near-only tick med=%d p99=%d max=%d | far-step tick med=%d p99=%d max=%d (n=%d)" % [
-		frc.median, frc.p99, frc.max, nc.median, nc.p99, nc.max, fc.median, fc.p99, fc.max, fc.n])
+	_say("cpu_us main thread: frame med=%d p99=%d max=%d | near-only tick med=%d p99=%d max=%d | far-step tick med=%d p99=%d max=%d (n=%d) | ticks with a major fault left out: near %d far %d" % [
+		frc.median, frc.p99, frc.max, nc.median, nc.p99, nc.max, fc.median, fc.p99, fc.max, fc.n, _faulted["near"], _faulted["far"]])
 	var fk: int = int(live.get("_far_k")) if "_far_k" in live else 1
 	var far_n: int = live.units.size() - live.near_count()
 	_say("far_k=%d far_n=%d far robots per far-step frame<=%d load=%s" % [fk, far_n, ceili(float(far_n) / fk), FileAccess.get_file_as_string("/proc/loadavg").strip_edges()])
@@ -318,7 +334,7 @@ func _totals() -> Dictionary:
 	return t
 
 
-## Every robot far, the crew ticked at a fixed 1/60 s, 600 ticks a frame (10 game s).
+## Every robot far, the crew ticked at a fixed 1/60 s (--x005-fps), 600 ticks a frame.
 func _equiv(n: int) -> void:
 	seed(int(arg("x005-seed", "251251")))
 	live.set_process(false)
@@ -332,12 +348,15 @@ func _equiv(n: int) -> void:
 	var budget_s := float(arg("o251-game-s", "1800"))
 	var ticks := int(round(budget_s * 60.0))
 	var w0 := Time.get_ticks_msec()
+	var dt := 1.0 / float(arg("x005-fps", "60"))
+	ticks = int(round(budget_s / dt))
+	_say("equiv fps=%s ticks=%d" % [arg("x005-fps", "60"), ticks])
 	for i: int in ticks:
 		live.focus = null
-		live.tick(1.0 / 60.0)
+		live.tick(dt)
 		if (i + 1) % 600 == 0:
-			if (i + 1) % 36000 == 0:
-				_say("equiv t=%d s near=%d totals=%s wall_s=%.0f" % [(i + 1) / 60, live.near_count(), JSON.stringify(_totals()), (Time.get_ticks_msec() - w0) / 1000.0])
+			if (i + 1) % int(round(600.0 / dt)) == 0:
+				_say("equiv t=%d s near=%d totals=%s wall_s=%.0f" % [int(round((i + 1) * dt)), live.near_count(), JSON.stringify(_totals()), (Time.get_ticks_msec() - w0) / 1000.0])
 			await get_tree().process_frame
 	_say("equiv END n=%d game_s=%.0f totals=%s wall_s=%.0f" % [live.units.size(), budget_s, JSON.stringify(_totals()), (Time.get_ticks_msec() - w0) / 1000.0])
 

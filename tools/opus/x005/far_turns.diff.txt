@@ -9,7 +9,7 @@
 +## still steps about once per far_every and is handed all the time since its own last step.
 +var far_turns: int = 4
 +## [X005] Past this many far robots per turn, more turns (up to FAR_TURNS_MAX). 0: fixed far_turns.
-+var far_per_turn: int = 120
++var far_per_turn: int = 240
 +const FAR_TURNS_MAX := 16
  var units: Array[Dictionary] = []
  var bales: Array[Dictionary] = []  # {id, cell, value, claimed}
@@ -64,9 +64,9 @@
  
  
 +## [X005] Which far groups step this frame: _far_due groups from _far_first (0: none). A round of
-+## _far_k turns spans far_every (or _far_k frames, whichever is longer), so at 60 fps one group a
-+## frame; a long frame steps every group that came due in it (all of them past far_every, as before). The group count is set at the
-+## start of a round from the far crew's size.
++## _far_k turns spans far_every (or _far_k frames if longer), so at 60 fps one group a frame; a
++## long frame steps every group that came due in it (all of them past far_every, as before).
++## The group count is set at the start of a round from the far crew's size.
 +func _far_turn(delta: float) -> void:
 +	if _far_next == 0:
 +		_far_k = maxi(1, far_turns)

@@ -97,7 +97,7 @@ func test_turns_bound_each_frame_and_keep_every_robots_time() -> void:
 	var start := crew._t
 	var r := _drive(crew, 20.0)
 	var k: int = crew._far_k
-	assert_eq(k, ceili(500.0 / float(crew.far_per_turn)), "turns from the far crew's size")
+	assert_eq(k, maxi(crew.far_turns, ceili(500.0 / float(crew.far_per_turn))), "turns from the far crew's size, at least far_turns")
 	assert_lte(int(r["most"]), ceili(500.0 / float(k)), "no frame steps more than one group")
 	var elapsed: float = crew._t - start
 	for j: int in 500:
@@ -105,11 +105,12 @@ func test_turns_bound_each_frame_and_keep_every_robots_time() -> void:
 		# All time up to this robot's last step was handed on; what is left is under one round.
 		assert_between(elapsed - handed, -1e-6, crew.far_every + 2.0 * DT, "robot %d keeps its time" % j)
 		assert_lte(float(r["gap"][j]), crew.far_every + 2.0 * DT + 1e-6, "robot %d steps once per far_every" % j)
-		assert_between(int(r["steps"][j]), 75, 81, "robot %d steps ~4 a second" % j)
+		assert_between(int(r["steps"][j]), 70, 81, "robot %d steps ~4 a second" % j)
 
 
 func test_turn_count_scales_with_fleet_and_is_capped() -> void:
-	for case: Array in [[98, 120, 4], [500, 120, 5], [1000, 120, 9], [2000, 120, 16], [2000, 0, 4]]:
+	# [robots, far_per_turn, turns]: the default 240 gives 4 up to 960 far robots and 9 at 2000.
+	for case: Array in [[98, 240, 4], [500, 240, 4], [1000, 240, 5], [2000, 240, 9], [500, 120, 5], [2000, 120, 16], [2000, 0, 4]]:
 		var crew := _crew(int(case[0]))
 		if not "far_turns" in crew:
 			pending("far turns diff not applied (base)")

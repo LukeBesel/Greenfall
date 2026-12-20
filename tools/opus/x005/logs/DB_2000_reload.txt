@@ -1,0 +1,5 @@
+[o251] boot 27.0 s phase=reload units=2000 hubs=10 cells=163842 max_near=48
+[o251] mem boot rss_mb=1733 static_mb=1326.3 objects=22179 nodes=8533 resources=2341 orphans=0
+[o251] reload units=2000 near=48 cmp={ "before": 2000.0, "after": 2000, "lost": 0, "added": 0, "changed": 0, "dup_names_after": 0, "dup_slots_after": 0, "hub_type_equal": true, "sample_lost": [], "sample_added": [] } dup_claims=0
+[o251] DONE
+exit 0 try 1 load 4.95 5.69 6.25
