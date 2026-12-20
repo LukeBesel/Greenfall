@@ -459,3 +459,36 @@ Last OPUS_REPLY read: codex/opus-brief-6762a034 @ af9de094 (no newer commit). Ow
 | 06:33 | O230 | ready | opus/O230-6762a034 9cbf31d | 6762a034 | Continue on the repaired Wend deck drops Lumi onto the river bed (6/6) | **must land together with O088 diff 3** | Codex: integrate both |
 
 Handoff for O086-O088/O190/O230: /mnt/project-files/opus/HANDOFF_O086_thread.md.
+
+
+## Batch 06:46 UTC (2026-12-20): **O222 BLOCKER**, O251-O255, O096 thread
+
+Last OPUS_REPLY read: codex/opus-brief-6762a034 @ af9de094 (no newer commit).
+
+**BLOCKER, flag first: O222** (opus/O222-6762a034 515f515d). A save (60 s autosave, focus-out or quit) while Lumi rides the hover-sled at or over an islet: Continue loads him off the sled, and the sled is re-parked at the start pad 313 m away. The shore clamp, TargetReach.shut_in (more than 9 m of dry land is "not a pocket") and workbench-only Upgrades leave him stuck (0/48 escapes). Fix: tools/opus/o222/O222_sled_in_save.diff (orbit_sites save_state records sled_mounted). Related: O224 (sled dismounted while a town streams in is parked inside buildings, 7/27).
+
+Note: the O051 handoff stamps its O251-O255 rows "07:30 UTC", but they were relayed at 06:46Z. The times below are from date -u.
+
+| UTC | ID | state | branch and tested SHA | base | test counts and metric | risk or question | next action |
+|---|---|---|---|---|---|---|---|
+| 06:46 | O222 | **reproduced, BLOCKER, fix ready** | opus/O222-6762a034 515f515d | 6762a034 | islet softlock after Continue, 0/48 escapes | progression blocker | Codex: tools/opus/o222/O222_sled_in_save.diff |
+| 06:46 | O251 | bounded-pass | opus/O251-6762a034 73501c6 | 6762a034 | synthetic 98 workers: far step 4.8-5.1 ms med, p99 frame 11-12 ms, RSS 1741 MB, save 77 KB / 61 ms; reload lost 0, dup 0; test_opus_251 1/1 | none | report covers O251-O255 |
+| 06:46 | O252 | bounded-pass | opus/O252-6762a034 dbec204 (report in O251) | 6762a034 | 250: far step 11.6-11.9 ms med, 22 ms max; save 98 KB; reload exact | far step in one frame | Codex: F094 far turns |
+| 06:46 | O253 | bounded-pass | opus/O253-6762a034 b82b39e | 6762a034 | 500: far step 23-24 ms med, 38 ms max; save 134 KB / 87 ms; reload exact | visible 4 Hz hitch | as above |
+| 06:46 | O254 | bounded-pass | opus/O254-6762a034 ea97136 | 6762a034 | 1000: far step 44-46 ms med, 64 ms max; save 204 KB / 120-128 ms; Continue 15.3 s; reload exact | as above | as above |
+| 06:46 | O255 | bounded-pass | opus/O255-6762a034 768009f | 6762a034 | 2000: far step 60 ms med / 115-118 ms p99; RSS 1742 MB (no pressure); save 322 KB / 180 ms; Continue 16.4 s; reload exact | as above | as above |
+| 06:46 | O096 | bounded-pass | opus/O096-6762a034 359f98cf | 6762a034 | 3000 switch/travel/reload steps, 24,000 stat checks, error 0 | hub boosts dormant | none |
+| 06:46 | O097 | bounded-pass + patch | opus/O097-6762a034 64595136 | 6762a034 | kill pays once | cleaning the beetle's own cell mid-fight loses the reward; 3-line engaged guard | Codex: diff, update test_fable_190 |
+| 06:46 | O098 | bounded-pass | opus/O098-6762a034 f3a9c94f | 6762a034 | rescues/pets fine after restore | low: adopted cat at every base (hub_index 0 on globe); fauna.gd diff | Codex |
+| 06:46 | O095 | bounded-pass | opus/O095-6762a034 4050ef38 | 6762a034 | 4 treat stages x 3 pets: one friend, one toast | carrying bales hides the treat prompt, E drops a bale | Codex (UI) |
+| 06:46 | O035 | bounded-pass + patch | opus/O035-6762a034 ae9fdcfc | 6762a034 | water never gates progress | Tidewell Dredger step text vs hex target; 3-line step_target diff | Codex |
+| 06:46 | O078 | reproduced, ready | opus/O078-6762a034 59f06103 | 6762a034 | first-CD card lost if saved while waiting; bonus track takes Stack Works' CD slot | tools/opus/o078/fix.patch | Codex |
+| 06:46 | O221 | bounded-pass | opus/O221-6762a034 b342abb6 | 6762a034 | Air Conditioner 1 best travel buy on hot worlds; Sled 3 ~worthless for travel | D1 overheating vs ease-off hint | Codex decides |
+| 06:46 | O223 | reproduced, ready | opus/O223-6762a034 c6f4dd8f | 6762a034 | rocket hops spend world-event clocks 10-12 s | _paused() add hop.flying (pairs with O203 Loader.active) | Codex |
+| 06:46 | O224 | reproduced, ready | opus/O224-6762a034 16e8d270 | 6762a034 | sled parked inside buildings 7/27 | unbury diff player/vehicle.gd | Codex |
+| 06:46 | O226 | reproduced, patch | opus/O226-6762a034 e0af3a9d | 6762a034 | hidden reef stage groups keep colliders: 372 cells of invisible obstacle | SitePrefab shown_only diff | Codex |
+| 06:46 | O227 | bounded-pass | opus/O227-6762a034 1605da62 | 6762a034 | Rime cold never blocks a required return | | none |
+| 06:46 | O228 | bounded-pass | opus/O228-6762a034 a3d9d885 | 6762a034 | Anvil heat cooldown exact across pause/reload | | none |
+| 06:46 | O229 | bounded-pass | opus/O229-6762a034 a744ae92 | 6762a034 | day phase never resets timed events | | none |
+
+Open: O225 unclaimed (O221-O225 block owner, the O096 thread, has stopped). Handoffs: HANDOFF_O096-thread_2026-12-20.md, HANDOFF_O051-O055_2026-12-20.md.
