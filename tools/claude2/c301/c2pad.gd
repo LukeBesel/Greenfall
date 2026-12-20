@@ -27,6 +27,12 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	case_id = DevHooks.get_s("c2-case", "c301")
 	get_tree().root.window_input.connect(_spy)
+	# Own watchdog (the outer `timeout` also counts the wait for a Godot slot): fail, never hang.
+	var limit: float = float(DevHooks.get_s("c2-watchdog", "1200"))
+	get_tree().create_timer(limit, true, false, true).timeout.connect(func() -> void:
+		_check(false, "watchdog: the case did not finish in %d s" % int(limit))
+		print("%s RESULT fail: watchdog" % TAG)
+		get_tree().quit(2))
 	_run.call_deferred()
 
 
@@ -70,8 +76,8 @@ func _run() -> void:
 	await button(JOY_BUTTON_LEFT_SHOULDER, "any button: the game learns a pad is in use")
 	_check(Settings.last_input_pad, "the game knows a controller is in use")
 	var script: GDScript = load("res://tools/claude2/c301/case_%s.gd" % case_id) as GDScript
-	if script == null:
-		_check(false, "no case script for %s" % case_id)
+	if script == null or not script.can_instantiate():
+		_check(false, "no case script for %s (missing or parse error)" % case_id)
 	else:
 		await script.call("run", self)
 	_finish()

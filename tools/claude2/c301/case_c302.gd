@@ -42,7 +42,7 @@ static func _choose(h: Node, dev: String, n: int) -> String:
 		await h.call("key", _key_of("interact"), "open the workbench")
 	await h.call("secs", 0.8)
 	h.call("check", scr.is_open, "C302 %s: the bench opens" % dev)
-	var vis: bool = UpgradesScreen.tab_visible("build", w) if UpgradesScreen.has_method("tab_visible") else false
+	var vis: bool = UpgradesScreen.tab_visible("build", w)
 	if dev == "pad" and vis:
 		var t: String = await _open_tab(h, "build")
 		h.call("note", "tab now %s" % t)
