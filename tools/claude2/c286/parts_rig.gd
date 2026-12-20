@@ -1,0 +1,236 @@
+extends RefCounted
+## Claude 2 block C286-C290 (Parts economy), base 6762a034. One reusable rig for all five IDs.
+##
+## Production code driven: SphereField (materialize, bite, is_whole_take, remove_piece, check_clean,
+## sweep), SphereCells, PlanetLook.junk/register_junk (each planet's junk density and model set),
+## Patch._piece_arrived (the real per-bite roll: scoop_part_chance, rarity roll, RobotParts.salvage,
+## slice.gd salvage_materials with data/hub.json), SliceOrbit.on_hex_clean (HexSalvage on Lumi's first
+## clean), SphereCrew (finder + cleaners).
+## Fixture parts (labelled in the report): no scene, no view, no physics walk. Lumi's take is the
+## production order of Patch._take_piece + SliceOrbit.collect_piece / piece_bitten + write_cell
+## without the junk view; the bite arrives at once instead of after its 0.4 s flight; the chest is
+## emptied after every bite so auto-bale never runs. Global RNG is reseeded per bite
+## (hash([seed, bite index])) so matched routes see common random numbers.
+
+const HUB := 100
+
+var g: SphereGrid
+var t: SphereTerrain
+var patch: Patch
+var yard: Node  # scenes/slice.gd with data/hub.json (salvage_materials)
+var orbit: SliceOrbit
+var cells: SphereCells
+var field: SphereField
+var seed_base: int = 286
+var bite_index: int = 0
+## Ledgers independent of the wallet.
+var led := {}
+
+
+func _init(p_g: SphereGrid, p_t: SphereTerrain) -> void:
+	g = p_g
+	t = p_t
+
+
+func reset_ledger() -> void:
+	led = {"bites": {}, "vol": {}, "rolls_won": {}, "find_parts": {}, "material_parts": 0.0,
+		"hex_salvage": 0, "cells_cleared": 0, "swept_vol": 0.0, "swept_pieces": 0, "swept_by": {}, "pieces": {}}
+
+
+## A fresh field for `planet` (its PlanetLook junk density and biome set), seed `fseed`.
+func make_world(owner: Node, planet: String, fseed: int = 17) -> void:
+	cells = SphereCells.new(g.cell_count())
+	field = SphereField.new(g, t, cells, fseed)
+	var j: Dictionary = PlanetLook.junk(planet)
+	field.density = maxf(0.0, float(j.get("density", 1.0)))
+	var bs: Dictionary = PlanetLook.register_junk(planet)
+	if not bs.is_empty():
+		field.biome = str(j.get("biome", ""))
+		field.biome_set = bs
+	orbit = SliceOrbit.new()
+	orbit.w = Node3D.new()
+	owner.add_child(orbit.w)
+	orbit.globe = OrbitPlanet.new()
+	orbit.globe.cells = cells
+	orbit.globe.field = field
+	if patch == null:
+		patch = Patch.new()
+		patch.set_physics_process(false)
+		owner.add_child(patch)
+		yard = preload("res://scenes/slice.gd").new()
+		yard.hub = Hub.new()
+		yard.hub.data = Economy.read_json("res://data/hub.json")
+		patch.world = yard
+	reset_ledger()
+
+
+func free_world() -> void:
+	if orbit:
+		if is_instance_valid(orbit.w):
+			orbit.w.queue_free()
+		if is_instance_valid(orbit.globe):
+			orbit.globe.free()
+		orbit.free()
+		orbit = null
+
+
+func free_all() -> void:
+	free_world()
+	if yard and is_instance_valid(yard):
+		if yard.hub and is_instance_valid(yard.hub):
+			yard.hub.free()
+		yard.free()
+	if patch and is_instance_valid(patch):
+		patch.queue_free()
+
+
+## The n nearest dirty land cells to the hub, ring by ring (deterministic).
+func route_cells(n: int, hub: int = HUB) -> Array[int]:
+	var out: Array[int] = []
+	for c: int in g.cells_around(hub, 12):
+		if c == hub or not cells.is_dirty(c) or field.hex_water[c] == 1 or field.hex_hub[c] == 1:
+			continue
+		out.append(c)
+		if out.size() >= n:
+			break
+	return out
+
+
+func type_id(pid: int) -> String:
+	return Economy.junk_ids[field.piece_type[pid]]
+
+
+## The cell's live pieces in pickup order. policy: "nearest" (nearest neighbour from `from`),
+## "metal_first", "electronics_first" (that material first, nearest first, then the rest).
+func order(cell: int, policy: String, from: Vector3) -> PackedInt32Array:
+	field.materialize(cell)
+	var left: Array = []
+	for pid: int in field.pieces_in(cell):
+		if field.piece_alive[pid] == 1:
+			left.append(pid)
+	var want := ""
+	if policy == "metal_first":
+		want = "metal"
+	elif policy == "electronics_first":
+		want = "electronics"
+	var out := PackedInt32Array()
+	var at := from
+	while not left.is_empty():
+		var best := -1
+		var bd := INF
+		for i: int in left.size():
+			var pid: int = left[i]
+			var d: float = at.distance_squared_to(field.piece_pos[pid])
+			if want != "" and type_id(pid) != want:
+				d += 1.0e9
+			if d < bd:
+				bd = d
+				best = i
+		var p: int = left[best]
+		left.remove_at(best)
+		out.append(p)
+		at = field.piece_pos[p]
+	return out
+
+
+## Lumi takes one bite of pid: Patch._take_piece's field steps, SliceOrbit's clean check and
+## write_cell, then Patch._piece_arrived. Returns {vol, whole, flipped}.
+func lumi_bite(pid: int) -> Dictionary:
+	var hid: int = field.piece_hex[pid]
+	var tid := type_id(pid)
+	var live_vol := {}  # pieces alive before the bite: pid -> [type, vol], for the swept ledger
+	for p: int in field.pieces_in(hid):
+		if field.piece_alive[p] == 1 and p != pid:
+			live_vol[p] = [type_id(p), field.piece_vol[p]]
+	var vol: float = field.bite(pid, SphereField.FLAT_BITE_VOL)
+	var whole: bool = field.is_whole_take(pid, vol)
+	var flipped := false
+	if whole:
+		flipped = field.remove_piece(pid)
+	else:
+		flipped = field.check_clean(hid)
+	# OrbitPlanet.write_cell without the planet data.
+	var left: float = 1.0 - field.removed_fraction(hid)
+	cells.set_junk(hid, left if field.hex_clean[hid] == 0 else 0.0)
+	if flipped:
+		for p: int in live_vol:
+			if field.piece_alive[p] == 0:
+				led.swept_pieces += 1
+				led.swept_vol += float(live_vol[p][1])
+				var k: String = live_vol[p][0]
+				led.swept_by[k] = float(led.swept_by.get(k, 0.0)) + float(live_vol[p][1])
+		var rep := {"bonus": 0.0, "parts": 0}
+		orbit.on_hex_clean(hid, true, rep, true)
+		led.hex_salvage += int(rep.parts)
+		led.cells_cleared += 1
+	_arrive(tid, vol)
+	return {"vol": vol, "whole": whole, "flipped": flipped}
+
+
+## The bite reaches the chest: production Patch._piece_arrived, global RNG seeded per bite.
+func _arrive(tid: String, vol: float) -> void:
+	seed(hash([seed_base, bite_index]))
+	bite_index += 1
+	var before_found := float(GameState.stats.get("parts_found", 0.0))
+	var before_mat := float(GameState.stats.get("parts_salvaged", 0.0))
+	_found_value = 0.0
+	patch.compartment = Compartment.new()
+	patch._piece_arrived(tid, vol, Callable())
+	patch.compartment = Compartment.new()
+	led.bites[tid] = int(led.bites.get(tid, 0)) + 1
+	led.vol[tid] = float(led.vol.get(tid, 0.0)) + vol
+	if float(GameState.stats.get("parts_found", 0.0)) > before_found:
+		led.rolls_won[tid] = int(led.rolls_won.get(tid, 0)) + 1
+		led.find_parts[tid] = float(led.find_parts.get(tid, 0.0)) + _found_value
+	var m: Dictionary = (yard.hub.data.get("materials", {}) as Dictionary).get(tid, {})
+	if not m.is_empty():
+		led.material_parts += vol * float(m.get("per_unit", 0.0))
+
+
+var _found_value: float = 0.0
+
+
+func on_part_found(_type_idx: int, rarity: int) -> void:
+	_found_value += RobotParts.value(rarity)
+
+
+## Lumi clears every cell in `route` with `policy`. Stops after `max_bites` bites (0 = no limit).
+func lumi_route(route: Array[int], policy: String, max_bites: int = 0) -> void:
+	var from: Vector3 = g.centers[HUB] * g.radius_m
+	for c: int in route:
+		if field.hex_clean[c] == 1:
+			continue
+		for pid: int in order(c, policy, from):
+			if field.hex_clean[c] == 1:
+				break
+			var tid := type_id(pid)
+			led.pieces[tid] = int(led.pieces.get(tid, 0)) + 1
+			while field.piece_alive[pid] == 1 and field.hex_clean[c] == 0:
+				var r := lumi_bite(pid)
+				if max_bites > 0 and bite_index >= max_bites:
+					return
+				if r.whole:
+					break
+			from = field.piece_pos[pid]
+
+
+func total_parts() -> float:
+	var s := float(led.material_parts) + float(led.hex_salvage)
+	for k: String in led.find_parts:
+		s += float(led.find_parts[k])
+	return s
+
+
+func wallet() -> float:
+	var carry: float = float((GameState.flags.get("whole_carry", {}) as Dictionary).get("parts", 0.0))
+	return GameState.get_currency("parts").to_float() + carry
+
+
+## Expected Parts of one won roll (data/parts.json rarities, weights as percentages).
+static func find_mean() -> float:
+	var s := 0.0
+	var w := 0.0
+	for r: Dictionary in Economy.parts.get("rarities", []):
+		s += float(r.weight) * float(r.parts)
+		w += float(r.weight)
+	return s / w
