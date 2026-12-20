@@ -16,7 +16,7 @@ Result: DONE for the base (native evidence, n=1 run, deterministic file operatio
 BLOCK STATUS: PARTIAL (C202 done on base; C201 WIP; C203, C204, C205 open)
 - tests: tests/test_c2_201.gd tests/test_c2_201_dbg.gd 
 
-## C206 | claude2/C206-6762a034 @ 7cf74be30 (8 commits)
+## C206 | claude2/C206-6762a034 @ d3a31cbd0 (9 commits)
 - C206 Reachability oracle from actual motor dimensions
 Result (forced state: built pens, real motor driven by FeelInput keys; run 15:37 UTC on commit
 - C207 Sweep O031's rejected placements under the corrected sampler
@@ -41,10 +41,10 @@ Status: DONE as simulated replays; every path ended with the Mk VI drive bought 
 BLOCK STATUS: PARTIAL (C213, C214, C215 done as simulations; C211 rates fitted, search is an 8-plan grid; C212 robot purchases done, Bale Pressure real-game gain not measured)
 - tests: tests/test_c2_211.gd 
 
-## C216 | claude2/C216-6762a034 @ f5ca4ada3 (6 commits)
+## C216 | claude2/C216-6762a034 @ 8800df9b7 (7 commits)
 - C216–C220 Crew logistics optimization (Claude 2, Fable 5.2 lane)
 - C216 Time-expanded network of real pickup and delivery candidates
-Status: DONE on the fixture grid (tested); real-planet run open.
+Status: DONE (fixture test + one Verdance run, see "Real-planet probe").
 - C217 Avoidable empty journeys against a small exact solver
 Status: DONE on the fixture grid (tested); real-planet run open.
 - C218 Starvation when O027 painted targets outrun haulers
@@ -53,7 +53,8 @@ Status: DONE as measurement and tested prototype on the fixture grid; no product
 Status: DONE on the fixture grid (tested). Whether real maps have ground two bases may both haul from is open (the probe's `overlap` row answers it).
 - C220 Constrained assignment against live heuristics on identical ledgers
 Status: DONE on the fixture grid (tested); real-planet run open.
-BLOCK STATUS: PARTIAL (C216–C220 tested on the fixture grid; real-planet runs and production diffs open)
+Status: RUN ONCE (1 seed per case), simulated result on real geometry. Not a GUT test. Tested at f5ca4ada3 (probe file as committed there plus the one-line compile fix in the same commit). Raw rows: `tools/claude2/c216/evidence_verdance_f5ca4ada3.jsonl`; fixture rows: `tools/claude2/c216/evidence_fixture_f5ca4ada3.jsonl`.
+BLOCK STATUS: PARTIAL (all five IDs measured and tested on the fixture and run once on Verdance; open: more seeds and planets on the real probe, no production diff written or tested)
 - tests: tests/test_c2_216.gd 
 
 ## C221 | claude2/C221-6762a034 @ 40f845ed3 (10 commits)
@@ -113,7 +114,7 @@ Result: DONE. Catch-up never pays more than the ground held and never pays a sta
 BLOCK STATUS: DONE
 - tests: tests/test_c2_236.gd 
 
-## C241 | claude2/C241-6762a034 @ 79f367e41 (6 commits)
+## C241 | claude2/C241-6762a034 @ ce5970ce5 (7 commits)
 - C241-C245 Streaming pressure (Claude 2, Fable 5.2 lane)
 BLOCK STATUS: PARTIAL (C241 C242 C243 C244 C245 open: see each "Next step")
 - tests: tests/test_c2_241.gd 
@@ -164,7 +165,7 @@ Status: DONE.
 BLOCK STATUS: DONE
 - tests: tests/test_c2_256.gd 
 
-## C261 | claude2/C261-6762a034 @ 90eb65e80 (12 commits)
+## C261 | claude2/C261-6762a034 @ ce29c0fa7 (13 commits)
 - C261 Measure time and local clears between 14 and 15 percent from an earned checkpoint
 Result (earned play from a forced checkpoint, accelerated x4, perfect presses): **walker FAIL** —
 Result (earned crew play from a forced checkpoint, x4, Lumi idle at Bell Moorings): **15% at +378.6
@@ -177,15 +178,14 @@ Result (earned crew play from a forced checkpoint, x4, Lumi idle at Bell Mooring
 BLOCK STATUS: DONE
 - tests: tests/test_c2_261.gd 
 
-## C266 | claude2/C266-6762a034 @ 862010a7c (9 commits)
-SERIOUS (candidate, scope narrowed 16:00Z): C270 · a close during a new planet's arrival hop leaves the new slot unsaved while the profile already points at it. Confirmed loss of kit/carried Parts/crew on a direct `--orbit` boot (dev/QA path, and any path that loads the current world without the title). The real title Continue probably recovers: `CradleMode.read_continue_save` falls back to the newest saved world (Rime) and a relaunch goes through `select_world`, which prepares the unsaved world with its kit. Title-path run pending. Test: `tools/claude2/c266/c270.sh arrival`; tested fix in the C270 section.
+## C266 | claude2/C266-6762a034 @ b9d9e5274 (10 commits)
 - C266 · Walk from first landing to a usable station with starter gear
 - C267 · No-purchase path to the first meaningful automation option
 - C268 · Return to Tidewell with one new upgrade and measure the same task
 - C269 · Worst cold-world route when optional yards stay asleep
 Result so far:
 - C270 · Departure at the 45 % fixture with a launch interrupted by reload
-BLOCK STATUS: PARTIAL (C270 open: fix under test)
+BLOCK STATUS: DONE
 - tests: tests/test_c2_266.gd 
 
 ## C271 | claude2/C271-6762a034 @ 684a1c83b (11 commits)
