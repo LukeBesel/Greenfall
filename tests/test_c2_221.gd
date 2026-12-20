@@ -593,13 +593,13 @@ func test_c222_route_budget_reach() -> void:
 				var r: int = int(d[c])
 				if r in [25, 50, 100, 150, 200, 300, 400]:
 					if not by_ring.has(r):
-						by_ring[r] = PackedInt32Array()
-					(by_ring[r] as PackedInt32Array).append(c)
+						by_ring[r] = []
+					(by_ring[r] as Array).append(c)
 			var rows: Array[String] = []
 			for r: int in [25, 50, 100, 150, 200, 300, 400]:
 				if not by_ring.has(r):
 					continue
-				var ring: PackedInt32Array = by_ring[r]
+				var ring: Array = by_ring[r]
 				var tried: int = 0
 				var ok6: int = 0
 				var ok20: int = 0
