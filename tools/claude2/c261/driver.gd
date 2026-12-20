@@ -103,6 +103,11 @@ func _process(delta: float) -> void:
 	if _mode == "return":
 		_return_tick()
 		return
+	if _mode == "near":
+		if _phase == "boot" and _ready_world(_world()) and _t > 12.0:
+			_phase = "done"
+			_near(_world())
+		return
 	if _mode == "actions":
 		if _phase == "boot" and _ready_world(_world()) and _t > 8.0:
 			_phase = "tracing"
@@ -731,3 +736,37 @@ func _census(w: Node) -> void:
 		print("%s census site %d %s woken %s: counted %d, dirty %d (land %d, water %d), nearest dirty land %.0f" % [
 			TAG, i, sm.site_name(i) if sm.has_method("site_name") else "", str(HubPlan.woken(i) or i == 0), counted, dirty, land, water, near])
 	print("%s census total: counted %d, dirty %d, dirty land %d, dirty water %d" % [TAG, tot.x, tot.y, tot.z, tot.w])
+
+
+## C261 reduction: what the card's hex picker (Objectives._pick_hex: 2 rings, then 6 rings round
+## Lumi) can see, against the dirty counted cells of the yard farther out.
+func _near(w: Node) -> void:
+	var f := w.get("field") as SphereField
+	var p: Node3D = w.get("patch")
+	var ob: Variant = w.get("objectives")
+	var sites := OrbitSites.of(w)
+	var sm: SiteManager = sites.sm
+	var at: Vector3 = p.global_position
+	var all := sm.all_regions_count()
+	var yard := {}
+	for c: int in sm.regions[sites.purpose.site]:
+		yard[c] = true
+	var mz: Variant = f.get("materialized")
+	for ring: int in [2, 6, 8, 10, 12, 16]:
+		var n := 0
+		var dirty := 0
+		var ok := 0
+		var unlaid := 0
+		for hid: int in f.hexes_near(at, ring):
+			n += 1
+			if yard.has(hid) and sm.counts_for_pct(hid, all) and not f.is_clean(hid) and not f.is_water(hid) and f.hex_hub[hid] == 0 and not f.locked.has(hid):
+				dirty += 1
+				if mz is PackedByteArray and (mz as PackedByteArray)[hid] == 0:
+					unlaid += 1
+				if ob and bool(ob.call("_hex_ok", hid)):
+					ok += 1
+		print("%s near ring %d: %d hexes, %d dirty counted yard land (%d not laid), %d pass _hex_ok" % [TAG, ring, n, dirty, unlaid, ok])
+	var cur: Dictionary = ob.call("current") if ob else {}
+	print("%s near: hex_size %.2f, card %s, target_hex %d, _pick_hex -> %d, step_target %s" % [TAG, f.hex_size, str(cur.get("id", "")),
+		int(ob.get("target_hex")), int(ob.call("_pick_hex")), JSON.stringify(ob.call("step_target", cur))])
+	_finish()
