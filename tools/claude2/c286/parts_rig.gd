@@ -53,6 +53,12 @@ func make_world(owner: Node, planet: String, fseed: int = 17) -> void:
 	orbit.globe = OrbitPlanet.new()
 	orbit.globe.cells = cells
 	orbit.globe.field = field
+	ensure_patch(owner)
+	reset_ledger()
+
+
+## The Patch whose _piece_arrived pays a bite (one per rig).
+func ensure_patch(owner: Node) -> void:
 	if patch == null:
 		patch = Patch.new()
 		patch.set_physics_process(false)
@@ -61,7 +67,6 @@ func make_world(owner: Node, planet: String, fseed: int = 17) -> void:
 		yard.hub = Hub.new()
 		yard.hub.data = Economy.read_json("res://data/hub.json")
 		patch.world = yard
-	reset_ledger()
 
 
 func free_world() -> void:
@@ -272,6 +277,10 @@ func make_crew(owner: Node, rings: int = -1) -> SphereCrew:
 	orbit.globe.cells = cells
 	orbit.globe.field = SphereField.new(g, t, cells, 17)
 	field = orbit.globe.field
+	field.density = maxf(0.0, float(PlanetLook.junk("verdance").get("density", 1.0)))
+	ensure_patch(owner)
+	reset_ledger()
+	bite_index = 0
 	crew_reports.clear()
 	cleaned_at.clear()
 	clock = 0.0
