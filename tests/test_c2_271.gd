@@ -369,3 +369,61 @@ func test_c274_hub_steps_after_optional_wakes() -> void:
 		assert_eq(main_steps_left, main.size(), "%s: every main hub still offers its wake step" % hist)
 		for id: String in after.open:
 			assert_true(id.begins_with("hub_fly_") or id == "anvil_gate", "%s: only fly/clean steps (no flight or cleaning in this fixture) stay open, got %s" % [hist, id])
+
+
+# --- C275 · final launch eligibility through partial and full restoration histories -------------
+
+## Stores v on planet k through production Homeward.store_current (cap_for and tech grants apply).
+func _c275_store(k: int, v: float) -> float:
+	CradleMode.profile["current"] = k
+	Homeward.store_current(v)
+	return Homeward.stored_pct(k)
+
+
+func _c275_line(tag: String) -> String:
+	var pct: PackedStringArray = []
+	for k: int in Homeward.planets().size():
+		pct.append("%.4f" % Homeward.stored_pct(k))
+	CradleMode.profile["current"] = 4
+	return "%s pct=[%s] techs=%s all_restored=%s system=%.6f next=%s blocker(home)='%s'" % [tag, ",".join(pct), str(Homeward.techs()),
+		Homeward.all_restored(), Homeward.system_pct(), str(Homeward.next_drive().get("tier", "-")), Homeward.drive_blocker(true)]
+
+
+func test_c275_launch_eligibility_histories() -> void:
+	var n := 5
+	for hist: String in ["partial", "verdance_first", "anvil_first", "one_short"]:
+		Lab.arrive(Lab.gear("bare"), 0.0, {}, 3)
+		Homeward.state()["drive"] = 6
+		Homeward.state()["techs"] = []
+		var log_: PackedStringArray = []
+		log_.append(_c275_line("landing"))
+		match hist:
+			"partial":
+				_c275_store(4, 1.0)
+				for k: int in 4:
+					_c275_store(k, 0.9)
+			"verdance_first":
+				for k: int in n:  # in planet order; Anvil (no cap) last
+					_c275_store(k, 1.0)
+				log_.append(_c275_line("pass1"))
+				for k: int in n:  # second pass: caps lifted by the techs
+					_c275_store(k, 1.0)
+			"anvil_first":
+				for k: int in [4, 3, 2, 1, 0]:
+					_c275_store(k, 1.0)
+			"one_short":
+				for k: int in [4, 3, 2, 1, 0]:
+					_c275_store(k, 1.0)
+				Homeward.state()["pct"]["tidewell"] = 1.0 - 1e-7  # forced: a share one cell short
+		log_.append(_c275_line("end"))
+		for l in log_:
+			gut.p("[c275] %s: %s" % [hist, l])
+		var all_ok := Homeward.all_restored()
+		var b := Homeward.drive_blocker(true)
+		match hist:
+			"partial", "one_short":
+				assert_false(all_ok, "%s: not all restored" % hist)
+				assert_ne(b, "", "%s: Mk VII stays blocked" % hist)
+			_:
+				assert_true(all_ok, "%s: all five restored through production caps" % hist)
+				assert_false(b.contains("Restore every planet"), "%s: system gate passed" % hist)
