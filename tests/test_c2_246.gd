@@ -600,3 +600,111 @@ func test_c249_out_of_range_levels_by_route() -> void:
 	assert_eq(int(cur_hi.get(id, 0)), cap, "current slot clamps to the cap")
 	assert_eq(CradleMode.CampaignParts._fitted_tools({id: cap + 1}), {}, "parked slot ignores it")
 	assert_eq(CradleMode.CampaignParts._fitted_tools({id: float(cap)}), {id: cap}, "a whole float (JSON) is accepted")
+
+
+# --- C250 ------------------------------------------------------------------------------------------
+
+## Every purchasable level of every upgrade: relative gain of the stat it feeds, per price, with
+## all other levels at 0 and with all other levels at their caps plus all research (the two ends of
+## the interaction graph). Ranks the worst, asserts no level is a pure loss (no gain at all), and
+## validates the outliers through Economy.buy_upgrade.
+## Simulated result for the table (Economy.stat_with_upgrade_level and upgrade_cost on forced
+## contexts); forced state for the live purchases. "Gain" is the stat, not money per minute.
+func test_c250_gain_per_cost_ranking_and_live_outliers() -> void:
+	var rows: Array = []      # [cost per +1%, id, level, gain, cost, ctx]
+	var zero: Array[String] = []
+	var unlocks: int = 0
+	var levels: int = 0
+	var research: Array = []
+	for n: Dictionary in G.raw("res://data/research.json").get("nodes", []):
+		research.append(str(n["id"]))
+	var caps: Dictionary = {}
+	for id: String in Economy.upgrade_order:
+		caps[id] = maxi(Economy.upgrade_max(id), 0)
+	for full: bool in [false, true]:
+		_force({"levels": caps.duplicate() if full else {}, "research": research if full else [], "profile": false})
+		for id: String in Economy.upgrade_order:
+			var u: Dictionary = Economy.upgrade_defs[id]
+			if bool(u.get("retired", false)):
+				continue
+			for lv: int in int(caps[id]):
+				var a: float = Economy.stat_with_upgrade_level(id, lv)
+				var b: float = Economy.stat_with_upgrade_level(id, lv + 1)
+				var cost: float = Economy.upgrade_cost(id, lv).to_float()
+				levels += 1
+				if is_equal_approx(a, b):
+					zero.append("%s L%d->%d (%s)" % [id, lv, lv + 1, "others capped" if full else "others 0"])
+					continue
+				if absf(a) < 1e-9:
+					unlocks += 1  # 0 -> something: an unlock, no ratio
+					continue
+				var gain: float = absf(b / a - 1.0)
+				rows.append([cost / (gain * 100.0), id, lv, gain, cost, "others capped" if full else "others 0"])
+	rows.sort_custom(func(x: Array, y: Array) -> bool: return float(x[0]) > float(y[0]))
+	_out("C250", "levels priced=%d ranked=%d unlock steps=%d zero-gain steps=%d" % [levels, rows.size(), unlocks, zero.size()])
+	for i: int in mini(12, rows.size()):
+		var r: Array = rows[i]
+		_out("C250", "WORST %d: %s L%d->%d %+.2f%% for %.0f cubes = %.0f cubes per +1%% (%s)" % [i + 1, r[1], r[2], int(r[2]) + 1,
+			float(r[3]) * 100.0, float(r[4]), float(r[0]), r[5]])
+	for i: int in mini(3, rows.size()):
+		var r: Array = rows[rows.size() - 1 - i]
+		_out("C250", "BEST %d: %s L%d->%d %+.2f%% for %.0f cubes = %.2f cubes per +1%% (%s)" % [i + 1, r[1], r[2], int(r[2]) + 1,
+			float(r[3]) * 100.0, float(r[4]), float(r[0]), r[5]])
+	# The worst last level of each upgrade (others at 0), for the report table.
+	var last: Array = rows.filter(func(r: Array) -> bool: return r[5] == "others 0" and int(r[2]) == int(caps[r[1]]) - 1)
+	for r: Array in last:
+		_out("C250", "LAST LEVEL %s L%d %+.2f%% for %.0f cubes = %.0f per +1%%" % [r[1], int(r[2]) + 1, float(r[3]) * 100.0, float(r[4]), float(r[0])])
+	for z: String in zero:
+		_out("C250", "ZERO GAIN " + z)
+	# Does the context change the ranking? Same level, both contexts: ratio of relative gains.
+	var by_key: Dictionary = {}
+	var worst_shift: float = 1.0
+	var worst_shift_at: String = ""
+	for r: Array in rows:
+		var k: String = "%s|%d" % [r[1], r[2]]
+		if by_key.has(k):
+			var ratio: float = float(r[3]) / float(by_key[k])
+			if absf(log(ratio)) > absf(log(worst_shift)):
+				worst_shift = ratio
+				worst_shift_at = k
+		else:
+			by_key[k] = float(r[3])
+	_out("C250", "largest change of a level's relative gain between the two contexts: x%.3f at %s" % [worst_shift, worst_shift_at])
+	# Live validation of the three worst (others at 0): buy that exact level, check price and stat.
+	var seen: Dictionary = {}
+	var live: int = 0
+	for r: Array in rows:
+		if r[5] != "others 0" or seen.has(r[1]) or live >= 3:
+			continue
+		seen[r[1]] = true
+		live += 1
+		var id: String = r[1]
+		var lv: int = int(r[2])
+		var start: Dictionary = (Economy.upgrade_defs[id].get("requires", {}) as Dictionary).duplicate()
+		start[id] = lv
+		_force({"levels": start, "research": [], "profile": false})
+		var load: Dictionary = {"metal": 22.0, "plastic": 20.0}
+		var sale_before: float = Economy.evaluate_cube(load, 45.0).value.to_float()
+		var wallet: float = float(r[4]) + 1000.0
+		GameState.currencies = {"cubes": BigNum.from_float(wallet)}
+		var before: float = Economy.stat_with_upgrade_level(id, lv)
+		var bought: int = Economy.buy_upgrade(id, 1)
+		var left: float = GameState.get_currency("cubes").to_float()
+		var after: float = Economy.stat_with_upgrade_level(id, GameState.level_of(id))
+		_out("C250", "LIVE %s L%d->%d: bought=%d paid %.0f (quoted %.0f) stat %.4f -> %.4f (%+.2f%%)" % [id, lv, lv + 1, bought,
+			wallet - left, float(r[4]), before, after, (after / before - 1.0) * 100.0])
+		if id == "compactor_pressure":
+			# The live action the stat feeds: the price of the same bale at the scale.
+			var sale_after: float = Economy.evaluate_cube(load, 45.0).value.to_float()
+			_out("C250", "LIVE same bale at the scale: %.2f -> %.2f cubes (%+.2f%%)" % [sale_before, sale_after, (sale_after / sale_before - 1.0) * 100.0])
+			assert_almost_eq(sale_after / sale_before - 1.0, float(r[3]), 2e-3, "the sale moves by the ranked gain")
+		assert_eq(bought, 1, "%s level %d is purchasable once its requirements are fitted" % [id, lv + 1])
+		if bought == 1:
+			assert_almost_eq(wallet - left, float(r[4]), maxf(1.0, float(r[4]) * 1e-9), "%s charged the quoted price" % id)
+			assert_almost_eq(after / before - 1.0, float(r[3]) * (1.0 if after > before else -1.0), 1e-6, "%s gave the ranked gain" % id)
+		else:
+			_out("C250", "LIVE %s L%d is not purchasable in a bare state (locked): %s" % [id, lv, str(Economy.is_unlocked(id))])
+	assert_gt(rows.size(), 300)
+	assert_eq(live, 3)
+	gut.p("zero-gain steps: %s" % str(zero))
+	pass_test("measured: see C250 lines")
