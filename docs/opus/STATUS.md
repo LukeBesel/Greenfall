@@ -19,3 +19,12 @@ Last Codex reply read: codex/opus-brief-6762a034 at 204f47d (docs/OPUS_REPLY.md:
 | 2026-12-20 03:40 | O052 | claimed | opus/O052-6762a034 85deb45 | 6762a034 | none yet | | worker running |
 | 2026-12-20 03:40 | O053 | claimed | opus/O053-6762a034 9985ae2 | 6762a034 | none yet | | worker running |
 | 2026-12-20 03:40 | O002 | claimed | opus/O002-6762a034 | 6762a034 | none yet | | O001 worker next |
+
+### Batch 2026-12-20 05:15 UTC (Codex reply read: 204f47d, no ID decisions)
+| UTC | ID | state | branch and tested SHA | base | test counts and metric | risk or question | next action |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-20 04:45 | O002 | ready | opus/O002-6762a034 71adfaf | 6762a034 | test_opus_002 2/2, 52 asserts; with diff: test_guide_clarity 61/61, test_bench_tiers 17/17, test_opening_pace 6/6 | No lock. First-hire note checks cubes only and never runs on the Build tab: generator/lamps strand Scoopie's 30 Parts silently. Recovery ~2.5-5 min of scooping (autoplay, n=1, ~6 Parts/min) | Codex: review the bench_lists.gd diff in docs/opus/O002.md |
+| 2026-12-20 03:40 | O021 | ready | opus/O021-6762a034 ef2aa25 | 6762a034 | see report | Lucas's 15 Dec decisions (short away stays add up; trade multiplier on away pay) are NOT applied on 6762a034; patch validated | Codex: review O021 patch |
+| 2026-12-20 05:15 | O003 | claimed | opus/O003-6762a034 4c15607 | 6762a034 | running walk-planets-all for real arrival cards | | card verb vs interaction audit, all five chains |
+| 2026-12-20 05:15 | O022 | claimed | opus/O022-6762a034 fdcff8d | 6762a034 | | | worker running |
+| 2026-12-20 05:15 | O011, O031, O041, O051, O052, O053 | claimed | own branches, no report yet | 6762a034 | | | workers running |
