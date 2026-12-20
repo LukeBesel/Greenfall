@@ -321,6 +321,7 @@ func _hubs(planet: String, walk: bool) -> void:
 
 
 func _rocket() -> void:
+	add("rocket", ["build:shuttle", "hub_level>=%d" % Hub.rocket_level()], ["rocket"], "scenes/slice.gd rocket_status: Hub.rocket_open(level) = level >= rocket_level() and rocket_built()")
 	add("rocket_tier>=1", ["build:shuttle"], ["rocket_tier>=1", "stat:rocket_tier>=1"], "automation/hub.gd rocket_built(): the Shuttle build is Mk I")
 	for t: int in range(2, RocketTiers.max_tier() + 1):
 		var d: Dictionary = RocketTiers.def(t)
@@ -412,8 +413,9 @@ func _system(repair: bool) -> void:
 		var needs: Array = ["drive>=%d" % int(ps[k].get("nav", 5)), pct_atom("clean", before, gate), "visited:%s" % before]
 		if k == 1:
 			needs.append("repairs:verdance")
+		needs.append("rocket")
 		add("visited:%s" % pid, needs, ["visited:%s" % pid], "ui/system_map.gd launch_blocker -> Homeward.discovered / flight_blocker / reach_blocker", true)
-		add("kit:%s" % pid, ["visited:%s" % pid], ["kit:%s" % pid, "research:salvage_logic", "bench_ok"], "systems/homeward.gd apply_arrival (the arrival kit)")
+		add("kit:%s" % pid, ["visited:%s" % pid], ["kit:%s" % pid, "research:salvage_logic", "bench_ok", "rocket"], "systems/homeward.gd apply_arrival (the arrival kit)")
 	add("stat:planets_visited>=2", ["visited:%s" % str(ps[1]["id"])], ["stat:planets_visited>=2"], "systems/homeward.gd mirror_stats")
 	var given: Array = []
 	var restored: Array = []
@@ -451,6 +453,34 @@ func _side_stats() -> void:
 				add(a, ["visited:%s" % a.get_slice(":", 1).get_slice(">", 0)], [a], "a goal's own clean share, below every cap", true)
 			if not by_give.has(a) and not facts.has(a):
 				add(a, ["start"], [a], "not broken down by this model", true, ["side"])
+
+
+# --- History (C253) ----------------------------------------------------------------------------
+
+## What an older profile can already hold, as facts (call after build()). h: drive (int),
+## visited ([planet ids] besides Verdance), stored ({planet id: share}). Mirrors production:
+## clean_share = max(stored_pct, ...) so stored credit is clean credit (systems/homeward.gd
+## clean_share); a visited planet keeps its route (flight_blocker); with the Orbital drive and
+## Ochre on record the ship is recovered (planet/sites/orbit_sites.gd prepare_arrival ->
+## orbit.rocket_owned -> YardBuilds.built("shuttle")). Tools are NOT facts here: they follow from
+## stored credit through the same tech rule a live survey uses (Homeward.sanitize -> _grant_tools).
+func add_history(h: Dictionary) -> void:
+	var d: int = int(h.get("drive", 0))
+	for t: int in range(5, d + 1):
+		facts["drive>=%d" % t] = true
+	var vis: Array = h.get("visited", [])
+	for pid: String in vis:
+		facts["visited:%s" % pid] = true
+	if d >= 5 and vis.has(str(Homeward.planet_def(1)["id"])):
+		facts["rocket"] = true
+		facts["build:shuttle"] = true
+	var st: Dictionary = h.get("stored", {})
+	for pid: String in st:
+		var k: int = Homeward.planet_index(pid)
+		for v: float in levels(k):
+			if v <= float(st[pid]) + 1e-9:
+				facts[pct_atom("stored", pid, v)] = true
+				facts[pct_atom("clean", pid, v)] = true
 
 
 # --- Solve -------------------------------------------------------------------------------------

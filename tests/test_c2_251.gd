@@ -135,7 +135,10 @@ func test_c251_gating_flags_have_the_writers_the_graph_assumes() -> void:
 	for w: String in _writers("rocket_frame_bent"):
 		assert_true(w.begins_with("planet/sites/hub_hop.gd"), w)
 	for w: String in _writers("home_last_seed"):
-		assert_true(w.begins_with("systems/homeward_director.gd"), w)
+		# orbit_sites.gd: the --orbit-home dev hook (DevHooks), not a player path.
+		assert_true(w.begins_with("systems/homeward_director.gd") or w.begins_with("planet/sites/orbit_sites.gd"), w)
+	var dev: String = FileAccess.get_file_as_string("res://planet/sites/orbit_sites.gd")
+	assert_true(dev.contains("if DevHooks.has(\"orbit-home\"):"), "the other home_last_seed writer sits behind a dev hook")
 	print("[c251] writers glim_ready=%s repair_route=%s bent=%s last_seed=%s first_sprout=%s" % [str(_writers("glim_ready")),
 		str(_writers("verdance_repair_route")), str(_writers("rocket_frame_bent")), str(_writers("home_last_seed")), str(_writers("first_sprout"))])
 
@@ -241,3 +244,246 @@ func test_c252_the_ending_needs_no_exit_scene() -> void:
 	assert_true(StoryArc.full(), "meters full with no beat on record")
 	assert_eq(Homeward.drive_blocker(true), "")
 	assert_ne(Homeward.drive_blocker(false), "", "only at the Landing Yard")
+
+
+# --- C253 ---------------------------------------------------------------------------------------
+# "Historical gate credit": what an older profile already holds (stored clean share at or past a
+# leave gate, a drive tier, a visited planet). "Required tool": the four planet tools
+# (data/homeward.json tech), the rocket (the Shuttle build), the drives, the five rocket pieces.
+
+const LOCAL_GATES: Array = [0.15, 0.25, 0.35, 0.45]  # the local 15/25/35/45% gates, a fixture only
+
+
+func _set_gates(g: Array) -> void:
+	for k: int in g.size():
+		((Homeward.cfg()["planets"] as Array)[k]["leave"] as Dictionary)["pct"] = float(g[k])
+
+
+func _gate(k: int) -> float:
+	return Homeward.leave_pct(k)
+
+
+## A profile with planets 0..visited-1 on record, Lumi on Verdance, on an older globe (no flags).
+func _profile_of(pcts: Array, drive: int, visited: int, legacy: bool, techs: Array = [], beats: Array = []) -> void:
+	var p: Dictionary = CradleMode.default_profile()
+	for k: int in range(1, visited):
+		var d: Dictionary = Homeward.planet_def(k)
+		(p["worlds"] as Array).append({"index": k, "planet": str(d["id"]), "seed": int(d["seed"]), "name": str(d["name"]), "type": str(d["type"]), "slot": k})
+	var pct: Dictionary = {}
+	for k: int in pcts.size():
+		pct[str(Homeward.planet_def(k)["id"])] = float(pcts[k])
+	var src: Dictionary = {"pct": pct, "drive": drive, "techs": techs.duplicate(), "beats": beats.duplicate()}
+	if not legacy:
+		src["whole_cells"] = true
+	p["homeward"] = Homeward.sanitize(src)
+	CradleMode.profile = p
+
+
+## Independent oracle for sanitize: the credit a stored share ends up as.
+func _credit(k: int, v: float, legacy: bool) -> float:
+	var g: float = _gate(k)
+	return maxf(v, g) if legacy and g > 0.0 and v >= g - 0.0001 else v
+
+
+func test_c253_stored_credit_grants_a_tool_only_at_its_threshold() -> void:
+	var checked: int = 0
+	var early: Array = []
+	for fixture: String in ["pinned", "local"]:
+		if fixture == "local":
+			_set_gates(LOCAL_GATES)
+		for t: Dictionary in Homeward.tech_defs():
+			var k: int = Homeward.planet_index(str(t["planet"]))
+			var at: float = float(t["at"])
+			for legacy: bool in [false, true]:
+				for thr: float in [at, _gate(k) if _gate(k) > 0.0 else at]:
+					for d: float in [-0.0002, -0.000101, -0.0000999, -0.00000001, -0.00000000001, 0.0, 0.0001]:
+						var v: float = thr + d
+						var pcts: Array = [0.0, 0.0, 0.0, 0.0, 0.0]
+						pcts[k] = v
+						_profile_of(pcts, 0, 1, legacy)
+						var want: bool = v >= at - (0.0001 if legacy else 1e-10)
+						assert_eq(Homeward.has_tech(str(t["id"])), want, "%s %s legacy=%s share=%.12f" % [fixture, t["id"], legacy, v])
+						assert_almost_eq(Homeward.stored_pct(k), _credit(k, v, legacy), 1e-12)
+						assert_eq(Homeward.techs().size(), 1 if want else 0, "no other tool comes with it")
+						if want and v < at:
+							early.append("%s/%s/legacy=%s/%.7f" % [fixture, t["id"], legacy, v])
+						checked += 1
+	print("[c253] sanitize threshold cases=%d; tool granted below its `at` (%d): %s" % [checked, early.size(), str(early)])
+	for e: String in early:
+		assert_true(e.contains("legacy=true"), "only a legacy profile gets the 0.0001 slack: %s" % e)
+
+
+## Joint model check on production predicates. States: 4 share levels per planet (0, just under its
+## gate, its gate, 100%) ^ 5 planets x drive {0,5,6} x planets on record {1..5} x legacy x 2 gate
+## fixtures. Older globe (no repair-route flag), Lumi on Verdance, funds for any drive.
+func test_c253_gate_credit_never_opens_a_new_planet_or_a_drive_without_its_tool() -> void:
+	GameState.add_currency("cubes", BigNum.from_float(1.0e10))
+	GameState.add_currency("parts", BigNum.from_float(1.0e7))
+	var n: int = Homeward.planets().size()
+	var states: int = 0
+	var flights: int = 0
+	var return_no_drive: int = 0
+	var new_open: int = 0
+	var drive_open: int = 0
+	var bad: Array = []
+	var t0: int = Time.get_ticks_msec()
+	for fixture: String in ["pinned", "local"]:
+		if fixture == "local":
+			_set_gates(LOCAL_GATES)
+		var lv: Array = []
+		for k: int in n:
+			var g: float = _gate(k) if _gate(k) > 0.0 else float(Homeward.cfg().get("chart_at", 0.5))
+			lv.append([0.0, g - 0.00005, g, 1.0])
+		for code: int in 1024:
+			var pcts: Array = []
+			var c: int = code
+			for k: int in n:
+				pcts.append(lv[k][c % 4])
+				c /= 4
+			for drive: int in [0, 5, 6]:
+				for visited: int in range(1, n + 1):
+					for legacy: bool in [false, true]:
+						_profile_of(pcts, drive, visited, legacy)
+						states += 1
+						var share: Array = []
+						for k: int in n:
+							share.append(_credit(k, pcts[k], legacy))
+							if absf(Homeward.clean_share(k) - float(share[k])) > 1e-12:
+								bad.append("share %s k=%d" % [str(pcts), k])
+						var disc: bool = true
+						for k: int in range(1, n):
+							var gk: float = _gate(k - 1)
+							var been: bool = k < visited
+							var charted: bool = float(share[k - 1]) >= (gk if gk > 0.0 else float(Homeward.cfg().get("chart_at", 0.5))) - 1e-10
+							var want_flight: bool = been or (drive >= int(Homeward.planet_def(k)["nav"]) and charted)
+							disc = disc and (been or float(share[k - 1]) >= minf(float(Homeward.cfg().get("discover_at", 0.25)), gk if gk > 0.0 else 1.0) - 1e-10)
+							var got_flight: bool = Homeward.flight_blocker(k) == ""
+							var got_launch: bool = SystemMap.launch_blocker(null, k) == "" and Homeward.first_launch_allowed(k)
+							flights += 1
+							if got_flight != want_flight or got_launch != (want_flight and disc):
+								bad.append("flight %s %s drive=%d visited=%d legacy=%s k=%d got=%s/%s want=%s/%s" % [fixture, str(pcts), drive, visited, legacy, k, got_flight, got_launch, want_flight, want_flight and disc])
+							if got_flight and been and drive < int(Homeward.planet_def(k)["nav"]):
+								return_no_drive += 1
+							if got_flight and not been:
+								new_open += 1
+						# The next drive.
+						var want_drive: bool
+						if drive == 0:
+							want_drive = float(share[0]) >= _gate(0) - 1e-10
+						elif drive == 5:
+							want_drive = float(share[2]) >= _gate(2) - 1e-10
+						else:
+							want_drive = true
+							for k: int in n:
+								want_drive = want_drive and float(share[k]) >= 1.0
+						var got_drive: bool = Homeward.drive_blocker(true) == ""
+						if got_drive != want_drive:
+							bad.append("drive %s %s drive=%d visited=%d legacy=%s got=%s (%s)" % [fixture, str(pcts), drive, visited, legacy, got_drive, Homeward.drive_blocker(true)])
+						if got_drive:
+							drive_open += 1
+							if drive == 6:
+								for t: Dictionary in Homeward.tech_defs():
+									if not Homeward.has_tech(str(t["id"])):
+										bad.append("Mk VII without %s: %s" % [t["id"], str(pcts)])
+	print("[c253] states=%d flight checks=%d new-planet opens=%d return flights below the planet's drive=%d drive opens=%d mismatches=%d ms=%d" % [
+		states, flights, new_open, return_no_drive, drive_open, bad.size(), Time.get_ticks_msec() - t0])
+	for b: String in bad.slice(0, 12):
+		print("[c253]   MISMATCH " + b)
+	assert_eq(bad.size(), 0, "production agrees with the oracle: a new planet needs its drive and its chart; Mk VII needs every tool")
+	assert_gt(return_no_drive, 0, "a planet on record keeps its route below its drive tier (flight_blocker: world_of(k) >= 0)")
+
+
+## Stored credit above a cap stays, but can only grow past the cap with the tool.
+func test_c253_credit_cannot_cross_a_tool_cap() -> void:
+	var n: int = Homeward.planets().size()
+	var lv: Array = [0.0, 0.3, 0.7, 0.93, 1.0]
+	var calls: int = 0
+	var kept_above_cap: int = 0
+	var bad: int = 0
+	for code: int in 3125:
+		var pcts: Array = []
+		var c: int = code
+		for k: int in n:
+			pcts.append(lv[c % 5])
+			c /= 5
+		for cur: int in n:
+			_profile_of(pcts, 6, n, false)
+			CradleMode.profile["current"] = cur
+			var cap: float = 1.0
+			for pair: Variant in Homeward.planet_def(cur).get("needs_tech", []):
+				var src: int = Homeward.planet_index(str(Homeward.tech_def(str(pair[0]))["planet"]))
+				if float(pcts[src]) < float(Homeward.tech_def(str(pair[0]))["at"]):
+					cap = minf(cap, float(pair[1]))
+			var before: float = Homeward.stored_pct(cur)
+			Homeward.store_current(1.0)
+			var after: float = Homeward.stored_pct(cur)
+			calls += 1
+			if before > cap:
+				kept_above_cap += 1
+			if absf(after - maxf(before, cap)) > 1e-12:
+				bad += 1
+				if bad < 6:
+					print("[c253]   CAP %s cur=%d before=%f after=%f cap=%f" % [str(pcts), cur, before, after, cap])
+	print("[c253] store_current(1.0) calls=%d, credit already above the cap (kept, not raised)=%d, mismatches=%d" % [calls, kept_above_cap, bad])
+	assert_eq(bad, 0, "a full survey lands on max(old credit, tool cap), never past it")
+
+
+## Under raised local gates an Ochre share between the old and the new gate loses the chart to a
+## planet not yet on record, although the exit beat (the gate passed once) is on record.
+func test_c253_raised_gates_drop_a_chart_already_earned() -> void:
+	var beats: Array = [StoryArc.exit_beat(0), StoryArc.exit_beat(1)]
+	_profile_of([0.15, 0.2, 0.0, 0.0, 0.0], 5, 2, false, [], beats)
+	assert_eq(Homeward.flight_blocker(2), "", "pinned gates: Ochre at 20% has charted Tidewell")
+	assert_true(StoryArc.given(1), "and Ochre's fuel and power are in the meters")
+	_set_gates(LOCAL_GATES)
+	_profile_of([0.15, 0.2, 0.0, 0.0, 0.0], 5, 2, false, [], beats)
+	var why: String = Homeward.flight_blocker(2)
+	print("[c253] local gates, Ochre 20%%, exit beat on record, Tidewell not on record: flight_blocker(2)=%s given(1)=%s discovered(2)=%s" % [why, StoryArc.given(1), Homeward.discovered(2)])
+	var fixed: bool = FileAccess.get_file_as_string("res://systems/homeward.gd").contains("or beat_done(StoryArc.exit_beat(k - 1))  # [c253]")
+	if fixed:
+		assert_eq(why, "", "with the proposed change the recorded exit beat keeps the chart")
+	else:
+		assert_ne(why, "", "FINDING (local-gate fixture only): the chart is gone while the beat and the meters stay")
+	assert_true(StoryArc.given(1))
+	# Once on record, the planet stays open either way.
+	_profile_of([0.15, 0.2, 0.0, 0.0, 0.0], 5, 3, false, [], beats)
+	assert_eq(Homeward.flight_blocker(2), "")
+
+
+## The graph's view: which fresh-save prerequisites of the ending an older profile no longer needs.
+func test_c253_history_removes_only_what_production_waives() -> void:
+	var g0 := _graph()
+	var m0: Array = _mandatory(g0, "done", [])
+	var tools: Array = []
+	for id: String in m0:
+		if id.begins_with("tech:") or id.begins_with("drive>=") or id in ["build:shuttle", "rocket", "repairs:verdance"] or id.begins_with("rocket_tier"):
+			tools.append(id)
+	print("[c253] fresh save: %d mandatory rules, tools among them: %s" % [m0.size(), str(tools)])
+	var cases: Dictionary = {
+		"older globe (no repair route)": {},
+		"Mk V on record, Ochre never flown": {"drive": 5},
+		"Ochre on record": {"drive": 5, "visited": ["ochre"]},
+		"Verdance 100% on record": {"stored": {"verdance": 1.0}},
+		"Ochre past its gate, 20%": {"drive": 5, "visited": ["ochre"], "stored": {"verdance": 0.15, "ochre": 0.2}},
+		"all five at 100%, Mk VI": {"drive": 6, "visited": ["ochre", "tidewell", "rime", "anvil"], "stored": {"verdance": 1.0, "ochre": 1.0, "tidewell": 1.0, "rime": 1.0, "anvil": 1.0}},
+	}
+	for name: String in cases:
+		var g := _graph({"repair_route": false})
+		g.add_history(cases[name])
+		var c: Dictionary = g.closure()
+		assert_true(c["have"].has("done"), name)
+		var m: Array = _mandatory(g, "done", [])
+		var waived: Array = []
+		for id: String in tools:
+			if not (id in m):
+				waived.append(id)
+		var techs_had: Array = []
+		for t: Dictionary in Homeward.tech_defs():
+			if c["have"].has("tech:%s" % t["id"]):
+				techs_had.append(t["id"])
+		print("[c253] %s: mandatory=%d, tool rules no longer needed: %s; tools still derived=%d/4" % [name, m.size(), str(waived), techs_had.size()])
+		assert_eq(techs_had.size(), 4, "every tool is still on the way to the ending (%s)" % name)
+		if name == "older globe (no repair route)":
+			assert_eq(waived, ["repairs:verdance"], "an older globe waives the five workshop receipts and nothing else")
+			assert_has(m, "build:shuttle")
+			assert_has(m, "rocket")
