@@ -1,0 +1,117 @@
+{
+ "variant": "A",
+ "godot": "4.7.2-stable (official)",
+ "seed": 1301,
+ "frames": [
+  0,
+  610,
+  1
+ ],
+ "cases": 610,
+ "failing": 0,
+ "failing_k": [],
+ "rerouted": 165,
+ "rerouted_k": [
+  [
+   136,
+   300
+  ]
+ ],
+ "rerouted_examples": [
+  {
+   "k": 136,
+   "at_save": [
+    [
+     "baler",
+     15.3
+    ],
+    [
+     "belt:depot",
+     101.0
+    ],
+    [
+     "belt:recycler",
+     203.0
+    ],
+    [
+     "loose",
+     307.0
+    ]
+   ],
+   "recycled": [
+    "203.0",
+    "307.0"
+   ],
+   "cubes": 175.094,
+   "parts": 39.0
+  },
+  {
+   "k": 300,
+   "at_save": [
+    [
+     "baler",
+     15.3
+    ],
+    [
+     "belt:depot",
+     101.0
+    ],
+    [
+     "belt:depot",
+     307.0
+    ],
+    [
+     "belt:recycler",
+     203.0
+    ]
+   ],
+   "recycled": [
+    "15.3",
+    "203.0"
+   ],
+   "cubes": 193.325,
+   "parts": 51.0
+  }
+ ],
+ "reference": {
+  "cubes": 189.5,
+  "parts": 20.0,
+  "cubes_cashed": 3,
+  "bales_recycled": 1,
+  "fates": [
+   [
+    "36.0",
+    "depot",
+    120
+   ],
+   [
+    "101.0",
+    "depot",
+    339
+   ],
+   [
+    "307.0",
+    "depot",
+    527
+   ],
+   [
+    "203.0",
+    "recycler",
+    544
+   ]
+  ],
+  "holdings": [
+   [
+    "loose",
+    15.3
+   ]
+  ],
+  "frames": 604
+ },
+ "outcomes": [
+  "[[\"15.3\", \"203.0\"], 193.325, 51.0]",
+  "[[\"203.0\", \"307.0\"], 175.094, 39.0]",
+  "[[\"203.0\"], 189.5, 20.0]"
+ ],
+ "ms": 487952
+}
