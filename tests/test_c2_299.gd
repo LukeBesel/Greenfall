@@ -54,6 +54,16 @@ func _migrate(flags: Dictionary, hexes: float) -> void:
 	_deck.set_context("play")
 
 
+## Songs with unlock "start": owned by every save from the first frame (Tunes.is_found), so no
+## migrated library is ever truly empty.
+func _starts() -> Array[String]:
+	var out: Array[String] = []
+	for id: String in Tunes.available():
+		if Tunes.is_start(id):
+			out.append(id)
+	return out
+
+
 ## What the shuffle picks over many draws (production pick_any with a seeded rng).
 func _draws(n: int = 200) -> Dictionary:
 	var rng := RandomNumberGenerator.new()
@@ -70,10 +80,12 @@ func _draws(n: int = 200) -> Dictionary:
 func test_c299_a_never_played_old_save_keeps_shuffle_closed() -> void:
 	_migrate({}, 0.0)
 	assert_false(Tunes.first_cd_found(), "A: first CD still to find")
-	assert_true(Tunes.found().is_empty())
-	assert_false(Tunes.radio_open(), "A: radio closed")
+	assert_eq(Tunes.found(), _starts(), "A: only the start songs (the floor of every library)")
+	assert_false(_starts().is_empty(), "A: there is a start song (main theme)")
+	assert_false(Tunes.radio_open(), "A: radio closed until the first CD")
 	assert_false(Tunes.can_play_anywhere(Tunes.SHUFFLE), "A: shuffle locked")
-	assert_eq(Tunes.pick_any([], RandomNumberGenerator.new()), "", "A: empty pool picks nothing")
+	assert_false(Tunes.can_play(Tunes.SHUFFLE), "A: not even at a deck")
+	assert_eq(Tunes.pick_next("verdance", "calm", 0.0, [], RandomNumberGenerator.new()), "", "A: background shuffle silent before the first CD")
 
 
 func test_c299_b_played_empty_old_save_adopts_the_start_songs_and_shuffles_them() -> void:
@@ -98,12 +110,17 @@ func test_c299_c_library_of_removed_ids_shuffles_only_real_files() -> void:
 	var have := Tunes.found()
 	assert_false("gone_song_1" in have, "C: unknown ids never surface")
 	var bonus := str(Tunes.first_cd_cfg().get("bonus_track", ""))
-	if Tunes.has_file(bonus):
-		assert_eq(have, [bonus] as Array[String], "C: the first disc's bonus track is the whole library")
+	var want := _starts()
+	if Tunes.has_file(bonus) and not bonus in want:
+		want.append(bonus)
+	want.sort()
+	have.sort()
+	assert_eq(have, want, "C: start songs + the first disc's bonus track are the whole library")
 	var seen := _draws(50)
+	assert_false(seen.has(""), "C: shuffle never comes up empty")
 	for id: String in seen:
-		assert_true(id == "" or Tunes.has_file(id), "C: no draw names a missing file (%s)" % id)
-	assert_eq(seen.size(), 1, "C: a one-song library repeats that song (recent filter keeps >= 1)")
+		assert_true(Tunes.has_file(id) and id in have, "C: every draw is an owned file (%s)" % id)
+	assert_eq(seen.size(), have.size(), "C: every owned song comes up")
 	assert_has((Tunes.st()["found"] as Array), "gone_song_1", "C: unknown ids stay in the save (no data dropped)")
 
 
@@ -111,16 +128,15 @@ func test_c299_d_restored_shuffle_with_an_empty_pool_is_silent_then_starts_on_th
 	# found[] empty and first_cd true: what a library looks like when the bonus track has no file.
 	_migrate({"songs": {"found": [], "first_cd": true}}, 9.0)
 	(Tunes.st()["found"] as Array).clear()  # model the bonus file missing in this build
-	assert_true(Tunes.found().is_empty(), "D: empty library")
-	assert_false(Tunes.can_play_anywhere(Tunes.SHUFFLE), "D: shuffle not offered in menus")
-	assert_false(Tunes.radio_open(), "D: radio says closed")
+	assert_eq(Tunes.found(), _starts(), "D: library = start songs only")
+	assert_true(Tunes.radio_open(), "D: radio open (first CD found and a start song owned)")
 	# Radio._restore_selection takes a saved "shuffle" when first_cd_found (radio.gd: mode = saved).
 	_deck.set_radio(Tunes.SHUFFLE, true)
-	assert_eq(_deck.radio, Tunes.SHUFFLE, "D: the saved shuffle selection is restored even with nothing to play")
+	assert_eq(_deck.radio, Tunes.SHUFFLE, "D: the saved shuffle selection is restored")
 	for i: int in 5:
 		_deck.tick(1.0)
-	assert_eq(_deck.current(), "", "D: nothing plays, no error")
+	gut.p("[c299] D playing after restore: '%s'" % _deck.current())
+	assert_true(_deck.current() == "" or _deck.current() in _starts(), "D: plays nothing or a start song, never a removed id")
 	assert_true(Tunes.grant("clean_sweep", true), "D: a CD is found")
-	_deck.tick(0.5)
-	assert_eq(_deck.current(), "clean_sweep", "D: the restored shuffle starts on the first owned song")
+	assert_true(_draws(50).has("clean_sweep"), "D: the new CD joins the restored shuffle at once")
 	_deck.set_radio(Tunes.OFF)

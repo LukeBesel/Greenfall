@@ -108,13 +108,14 @@ func _put(in_rubble: bool) -> void:
 func test_c298_waiting_request_saved_then_killed_keeps_the_disc() -> void:
 	for in_rubble: bool in [false, true]:
 		_put(in_rubble)
+		var count0 := Tunes.play_count(ID)
 		_deck.set_paused(true)  # a modal holds the first frame: the request waits
 		assert_true(_deck.play_once(ID, in_rubble), "request accepted (rubble=%s)" % in_rubble)
 		assert_eq(_copies(in_rubble), 1, "nothing spent while waiting")
 		SaveManager._notification(Node.NOTIFICATION_WM_WINDOW_FOCUS_OUT)
 		_reboot()
 		assert_eq(_copies(in_rubble), 1, "waiting+save+kill: the disc is still there (rubble=%s)" % in_rubble)
-		assert_eq(Tunes.play_count(ID), 0, "no listen counted")
+		assert_eq(Tunes.play_count(ID), count0, "no listen counted while waiting")
 		assert_false(Tunes.is_found(ID), "a scratched disc never joins the collection")
 		_deck.set_paused(false)
 		assert_true(_deck.play_once(ID, in_rubble), "it can still be played after the reboot")
