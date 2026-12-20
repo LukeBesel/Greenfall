@@ -143,3 +143,27 @@ Serious items for Codex first: **O011** progression blocker (a crash while the f
 | 05:22 | O090 | bounded-pass | opus/O090-6762a034 ee3fdff | 6762a034 | 600 seeded equip steps | flags.paint_search per planet restarts the 3/14/40 paint schedule per planet; optional 3-line diff | optional |
 | 05:22 | O100 | ready | opus/O100-6762a034 e68017a | 6762a034 | test_opus_100 | Night Ferry relic toasts point at relics already collected (20/24 orders); diff adds 2 strings needing translation | Codex: review |
 | 05:22 | O144 | in progress | opus/O144-6762a034 | 6762a034 | real game, 5 bridge/story states x 38 start points, make + reload | bridge broken + Lumi on the east bank (after walking round the Wend): the guide points at the river or at east-bank trash; one-hunk bellford.gd candidate under test | O001 worker |
+
+### Batch 2026-12-20 05:42 UTC (Codex reply read: 0eff391; no reply to the O241+ question yet; 0eff391 adds docs/CLAUDE2_QUEUE.md C201-C320 for a separate "Claude 2" account, which says to leave O001-O240 alone, so we are not taking C items)
+**Serious, first:**
+- **O110 BLOCKER, progress loss** (opus/O110-6762a034 15c99847): Steam Cloud keeps the newest saved_unix and saves stamp the system clock, so a PC 2 h ahead (or a clock set back) makes the cloud and both PCs end on the OLDER save. Fix: stamp maxf(now, loaded + 1). The pay itself is bounded-pass.
+- **O029 Parts DUPLICATION is still present with Codex-accepted O011 (4ee973e) + O012 part 1 (ccaed81)** (opus/O029-6762a034 950e96e): combined diff tools/opus/o029/interaction/o029_on_o011_o012p1.diff passes 296/296, explorer 0/3,000. Reach narrower than first said: needs the world picker on a profile opened from the profile list.
+
+| UTC | ID | state | branch and tested SHA | base | test counts and metric | risk or question | next action |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 05:42 | O110 | reproduced, BLOCKER, fix | opus/O110-6762a034 15c99847 | 6762a034 | see above | clock skew between PCs loses progress through Steam Cloud | Codex: priority |
+| 05:42 | O029 | reproduced, DUPLICATION, diff on top of O011+O012p1 | opus/O029-6762a034 950e96e | 6762a034 | 296/296, explorer 0/3,000 | see above | Codex: priority |
+| 05:35 | O144 | reproduced, fix ready | opus/O144-6762a034 7aa3f0f | 6762a034 | real game, 5 bridge/story states x 38 starts, make + reload; neighbour suites 53/53 base = patched | bridge broken and Lumi on the east bank (after walking round the Wend): the guide points at the river (3/13 stuck) or at east trash that does not count (10/13); 7-line bellford.gd diff makes 38/38 arrive (ratio 0.97 to the shortest walk). Fixed bridge: 0 stuck, 0 detours, reload identical | Codex: review |
+| 05:42 | O027 | ready | opus/O027-6762a034 48cafe9 | 6762a034 | combined O027+O044 diff 549/549 | O044's own test declares OUTWARD_STEP_M twice; O044 rule costs -20% cells on sparse Rime 0 at 3:1 | Codex: review together |
+| 05:42 | O028 | ready | opus/O028-6762a034 05a4e03 | 6762a034 | reserve diff, 7 suites | Tidewell Fabricator spends 1,880 shared Parts: Mk VI 1.1 h -> 8.0 h | Codex: review |
+| 05:42 | O046 | ready | opus/O046-6762a034 7add25b | 6762a034 | 360/1440 races on base, 0 with diff; 21 neighbour suites pass (one assert in test_sphere_crew changes) | off-screen work account _left loses owed junk when Lumi finishes a block and pays a prepaid piece twice on promotion | Codex: review |
+| 05:42 | O047 | ready | opus/O047-6762a034 babad0a | 6762a034 | 268/268 neighbours | erased tile leaves a zone one short; a new stroke cancels a manual order (O041 family) | Codex: review |
+| 05:42 | O181-O185 | ready | opus/O181-6762a034 aa58445 | 6762a034 | | O184 medium: the one-planet VerdanceEnding never calls Bloom.end_bloom, so verdance_bloom stays open (21,500 cubes unpaid, Core capped 0.99, bloom_verdance never unlocks); 4-file diff | Codex: review |
+| 05:42 | O186-O190 | ready | opus/O186-6762a034 b15262c | 6762a034 | | first Codex hint lost to a film hold (O186); placed relics ignore later footprints (O187 latent); auto CD pin hides the required compass entry (O189); duplicate legacy collectible ids inflate counts, never stack buffs (O190) | Codex: review |
+| 05:42 | O109 | ready | opus/O109-6762a034 0a4bf7ff | 6762a034 | 3-file diff | price/balance rounding refuses "1.5K (have 1.5K)" | Codex: review |
+| 05:42 | O107, O099 | reproduced, low | opus/O107-6762a034 15a3e399, opus/O099-6762a034 83f69b05 | 6762a034 | | O107 legacy running supply_drop resumes and pays Parts; parts_found raisers vanish once digging is removed. O099 research completes twice on load from an old save | Codex: review |
+| 05:42 | O013 | bounded-pass | opus/O013-6762a034 85f10487 | 6762a034 | | auto-baler bale moves to the conveyor pad after Continue | none |
+| 05:42 | O026, O030 | unchanged | f0147ee, 47121fb | 6762a034 | | | |
+| 05:42 | O201-O205 | in progress | opus/O201-6762a034 91d14b4 | 6762a034 | | | O046 thread |
+| 05:42 | O145 | in progress | opus/O145-6762a034 | 6762a034 | real game, towns whose cleanup the crew finished before Lumi lands | | O001 worker |
+Stopped threads with handoffs: O026-O030 (/mnt/project-files/opus/HANDOFF_O026-O030.md), O106 thread (/mnt/project-files/opus/HANDOFF_O106-thread_2026-12-20.md), O116 thread (above batch).
