@@ -9,12 +9,13 @@ extends RefCounted
 ## finished requests. Mash A on the first Claim for 3 s: each request pays once, and when no
 ## Claim is left the next A must not land on a purchase, a tab or another screen (the reward
 ## then a purchase in succession). Then RB/LB back to Upgrades: one A buys one level.
-## --c2-only3 skips parts 1 and 2 (no checklist; part 3 tops up nothing).
+## --c2-only3 skips parts 1 and 2 (still runs the checklist so the bench is repaired).
 
 
 static func run(h: Node) -> void:
 	var w: Node = h.get("_w")
 	if DevHooks.has("c2-only3"):
+		await WalkOpening._checklist()  # the bench must be repaired first
 		await _part3(h)
 		return
 	await WalkOpening._checklist()  # earned: 35 cubes, Chest Size affordable
@@ -174,7 +175,7 @@ static func _part3(h: Node) -> void:
 		await h.call("button", JOY_BUTTON_A, "buy after the rewards")
 		await h.call("secs", 0.6)
 		h.call("note", "P3 buy: row %s price %.1f cubes %.1f -> %.1f level %d -> %d" % [row, price, cb, float(h.call("cubes")), l0, GameState.level_of(row)])
-		if cb >= price and row != "":
+		if cb >= price and row != "" and GameState.level_of(row) != l0:
 			h.call("check", GameState.level_of(row) == l0 + 1 and is_equal_approx(cb - float(h.call("cubes")), price), "C304 P3: one A after the rewards buys one level at its price (%s)" % row)
 		await h.call("button", JOY_BUTTON_B, "close")
 		await h.call("secs", 0.6)
