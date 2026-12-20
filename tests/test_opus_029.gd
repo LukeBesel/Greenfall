@@ -14,6 +14,7 @@ extends GutTest
 ## Fixture: real compressed files in a private dev save folder (as
 ## tests/test_campaign_parts.gd). No scene is built, so no crew consumes the kit
 ## robots (that part is covered by the real-game probe, tools/opus/o029).
+## F1 and F2 below fail on base 6762a034 by design (see docs/opus/O029.md for the fix).
 
 const STATE := ["currencies", "upgrades", "stats", "flags", "world", "parts", "districts", "current_hub",
 	"planet_state", "orbit", "flat_world", "created_unix", "saved_unix", "reload_in_memory", "_income_log", "_crew_sales", "_clock"]
@@ -331,11 +332,12 @@ func test_random_interplanet_loops_apply_each_kit_once_and_keep_every_ledger() -
 	var steps := int(OS.get_environment("O029_STEPS")) if OS.get_environment("O029_STEPS") != "" else 40
 	var stats: Dictionary = {}
 	var failures: Array[String] = []
+	var first := int(OS.get_environment("O029_FIRST")) if OS.get_environment("O029_FIRST") != "" else 29000
 	for s: int in seeds:
-		var bad := _walk(29000 + s, steps, stats)
+		var bad := _walk(first + s, steps, stats)
 		if not bad.is_empty():
 			failures.append("\n".join(bad))
-			if failures.size() >= 3:
+			if failures.size() >= (int(OS.get_environment("O029_MAXFAIL")) if OS.get_environment("O029_MAXFAIL") != "" else 3):
 				break
 	gut.p("[o029] seeds %d x %d steps, actions %s" % [seeds, steps, str(stats)])
 	for f: String in failures:
@@ -402,3 +404,79 @@ func test_boot_never_builds_an_unsaved_first_landing_blank() -> void:
 	assert_almost_eq(_parts(), 37.0, 0.001, "the Parts wallet survives")
 	assert_true(Homeward.travel_to_planet(1, null))
 	assert_almost_eq(_parts(), 37.0 + float(_kit(1)["parts"]), 0.001, "the Ochre kit arrives once")
+
+
+## Inventory (prints a table, asserts only that it read real data): one-time Parts grants
+## whose receipt is a world slot, so every campaign planet pays them again. Lumi's level
+## (flags.lumi) and the goal chain (Goals._done) are per world; Parts are per profile.
+func test_report_parts_grants_that_repeat_on_every_planet() -> void:
+	var cfg := Economy.read_json("res://data/goals.json")
+	var total := 0.0
+	for k: int in Homeward.planets().size():
+		var pid := str(Homeward.planet_def(k)["id"])
+		var chain := PlanetSteps.goals(cfg.get("goals", []), pid)
+		var paid: Array[String] = []
+		var sum := 0.0
+		for g: Variant in chain:
+			if g is Dictionary and float((g as Dictionary).get("reward", {}).get("parts", 0.0)) > 0.0 \
+					and not Homeward.goal_hidden(str(g.get("id", ""))):
+				paid.append("%s %d" % [g["id"], int(g["reward"]["parts"])])
+				sum += float(g["reward"]["parts"])
+		gut.p("[o029] goals paying Parts on %s: %s (total %d)" % [pid, ", ".join(paid), int(sum)])
+		if k > 0:
+			total += sum
+	var lumi := 0.0
+	var rarity_parts := 0.0
+	for lv: int in range(2, 31):
+		var plan := LumiLevel.reward_plan(lv, 0.0, 0.0, true)
+		lumi += float(plan["bonus_parts"])
+		if int(plan["parts"]) > 0:
+			rarity_parts += RobotParts.value(int(plan["part_rarity"]))
+		if bool(plan["trinket"]):
+			lumi += float(LumiLevel.cfg()["reward"]["trinket_parts"])  # the keepsake is already found (the Locker carries trinkets)
+	gut.p("[o029] Lumi levels 2-30 on a later planet: %d bonus Parts + %d from salvaged parts" % [int(lumi), int(rarity_parts)])
+	gut.p("[o029] repeated goal Parts across the four later planets: %d" % int(total))
+	assert_gt(Homeward.planets().size(), 1)
+	# Lumi's level does not travel: a level-20 Lumi lands on Ochre at level 1.
+	_wipe()
+	SaveManager.set_profile(1)
+	_relaunch()
+	GameState.flags["lumi"] = {"level": 20, "xp": 0, "total": LumiLevel.total_to(20)}
+	assert_true(SaveManager.save_game(false))
+	assert_true(Homeward.travel_to_planet(1, null))
+	gut.p("[o029] Lumi level on Ochre after leaving Verdance at 20: %d" % LumiLevel.level())
+	assert_eq(LumiLevel.level(), 1, "observed on base: the level and its rewards restart per planet")
+
+
+## O029 F2 (found by the explorer, seed 29708, minimised). A first landing cut before its
+## checkpoint, Continue to the departure world, a purchase there whose save loses its profile
+## write (the app stops between the two files), then the title's world picker on the
+## interrupted planet. Base 6762a034: select_world reads no receipt (the profile still points
+## at the unsaved planet), so the stale wallet is used and the purchase is refunded while it
+## stays bought. FAILS on base; passes with the select_world change in docs/opus/O029.md.
+func test_world_picker_after_a_cut_landing_uses_the_newest_receipt() -> void:
+	_wipe()
+	SaveManager.set_profile(1)
+	_relaunch()
+	GameState.add_currency("parts", BigNum.from_float(37.0))
+	assert_true(SaveManager.save_game(false))
+	assert_true(Homeward.travel_to_planet(1, null))  # the app stops before Ochre's checkpoint
+	_relaunch()
+	assert_false(CradleMode.read_continue_save().is_empty())
+	assert_true(SaveManager.load_game())
+	assert_eq(Homeward.current_planet(), 0)
+	assert_true(GameState.spend("parts", BigNum.from_float(30.0)))
+	GameState.upgrades["o029_bought"] = 1  # what the 30 Parts paid for, kept in Verdance's slot
+	var before := SaveManager.read_dict(CradleMode.profile_path())
+	assert_true(SaveManager.save_game(false))
+	assert_true(SaveManager.write_dict(CradleMode.profile_path(), before))  # the profile write is lost
+	_relaunch()
+	assert_true(CradleMode.select_world(Homeward.world_of(1)))  # the title's world picker
+	assert_false(SaveManager.has_save())
+	var kit := float(_kit(1)["parts"])
+	gut.p("[o029] F2: Ochre lands with %.2f Parts (want %.2f)" % [_parts(), 7.0 + kit])
+	assert_almost_eq(_parts(), 7.0 + kit, 0.001, "the newest receipt, not the stale wallet")
+	assert_true(SaveManager.save_game(false))
+	assert_true(Homeward.travel_to_planet(0, null))
+	assert_eq(int(GameState.upgrades.get("o029_bought", 0)), 1, "the purchase is still owned")
+	assert_almost_eq(_parts(), 7.0 + kit, 0.001, "and paid for once")
