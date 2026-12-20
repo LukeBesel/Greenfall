@@ -389,8 +389,8 @@ func garden_detail() -> String:
 			if g.slot_species[s] >= 0:
 				parts.append("%d:%d,%d,%.4f" % [i, g.slot_species[s], g.slot_stage[s], g.slot_progress[s]])
 		if not parts.is_empty():
-			out.append("k%d[rate %.3f life %.3f bonus %.3f slots %d | %s]" % [patch.find(c), float(g.auto_rate.get(c, -1.0)), float(g.hex_life.get(c, -1.0)),
-				float(g.hex_grow_bonus.get(c, 0.0)), ids.size(), " ".join(parts)])
+			out.append("k%d[rate %.3f life %.3f bonus %.3f slots %d first-slot-id %d | %s]" % [patch.find(c), float(g.auto_rate.get(c, -1.0)), float(g.hex_life.get(c, -1.0)),
+				float(g.hex_grow_bonus.get(c, 0.0)), ids.size(), ids[0], " ".join(parts)])
 	return "grow_pct %.4f %s" % [yard.hex_levels.bonus("grow_pct"), " ".join(out)]
 
 
