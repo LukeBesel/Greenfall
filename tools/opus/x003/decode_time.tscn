@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tools/opus/x003/decode_time.gd" id="1"]
+
+[node name="X003Decode" type="Node"]
+script = ExtResource("1")

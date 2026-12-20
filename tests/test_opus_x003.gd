@@ -1,5 +1,6 @@
 extends GutTest
-## [X003] Packed garden save format (needs the X003 patch: Garden.persist_packed / decode_cells).
+## [X003] Packed garden save format (needs the X003 patch from docs/opus/X003.md: Garden.persist_packed /
+## decode_cells; runs on the production diff and on the bench copy, whose Garden.X003_MODE defaults to 2).
 ## A dict-format (old) save and the packed save of the same garden load to the same slots, byte for
 ## byte, and a packed save round-trips exactly.
 
@@ -24,12 +25,11 @@ var _saved: Array
 
 
 func before_each() -> void:
-	_saved = [GameState.world, GameState.orbit, GameState.stats, AutoGrow.force, Garden.X003_MODE]
+	_saved = [GameState.world, GameState.orbit, GameState.stats, AutoGrow.force]
 	GameState.world = {}
 	GameState.orbit = {}
 	GameState.stats = {}
 	AutoGrow.force = 1
-	Garden.X003_MODE = 2
 
 
 func after_each() -> void:
@@ -37,7 +37,6 @@ func after_each() -> void:
 	GameState.orbit = _saved[1]
 	GameState.stats = _saved[2]
 	AutoGrow.force = _saved[3]
-	Garden.X003_MODE = _saved[4]
 
 
 func _yard(save: Variant = null) -> Yard:
@@ -186,18 +185,6 @@ func test_damaged_packed_garden_loads_empty_without_error() -> void:
 	var old_reader: Dictionary = JSON.parse_string(JSON.stringify(packed))
 	old_reader.erase("fmt")  # what a build from before the format sees: only "cells"
 	assert_eq(Garden.decode_cells(old_reader), {}, "an older build loads no plants and does not fail")
-
-
-func test_uncompressed_variant_round_trips_too() -> void:
-	var g := _grown(60)
-	Garden.X003_MODE = 3
-	var raw := g.persist_packed()
-	Garden.X003_MODE = 2
-	var z := g.persist_packed()
-	assert_false(str(raw.species[1]).begins_with("z"))
-	var a: Dictionary = Garden.decode_cells(JSON.parse_string(JSON.stringify(raw)))
-	var b: Dictionary = Garden.decode_cells(JSON.parse_string(JSON.stringify(z)))
-	assert_eq(a, b)
 
 
 func test_hexes_paid_bitset_round_trip() -> void:
