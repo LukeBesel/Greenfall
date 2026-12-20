@@ -20,7 +20,8 @@ var blocked: Dictionary = {}
 var rings: int = -1
 var crossing: Variant = null
 var home_hub: int = -1
-var crew_script: Script = null  # override (tests): a SphereCrew subclass
+var crew_script: Script = null  # override (tests, experiments): a SphereCrew subclass
+var crew_props: Dictionary = {}  # set on that crew before it runs
 
 
 ## cfg: {hub, cleaners, haulers, clean_type, clean_tier, haul_tier, seconds, step, keep (0..1 of
@@ -39,6 +40,8 @@ func run(cfg: Dictionary) -> Dictionary:
 	cells.level = src_cells.level.duplicate()
 	var crew: SphereCrew = (crew_script.new() if crew_script else SphereCrew.new()) as SphereCrew
 	crew.visuals = false
+	for k: String in crew_props:
+		crew.set(k, crew_props[k])
 	crew.setup(grid, cells, null, surface, null, null, planet)
 	if rings > 0:
 		crew.rings = rings
@@ -66,6 +69,27 @@ func run(cfg: Dictionary) -> Dictionary:
 				cells.set_junk(c, 0.0)
 			else:
 				dirty0 += 1
+	# D1 check: paint an edge-connected strip of dirty land from the yard to `strip_out_m`.
+	var strip: Array[int] = []
+	var strip_out: float = float(cfg.get("strip_out_m", 0.0))
+	if strip_out > 0.0:
+		var c0: int = hub
+		while grid.distance_m(c0, hub) < strip_out:
+			var nxt := -1
+			for nb: int in grid.neighbors(c0):
+				if cells.state[nb] == 5 or blocked.has(nb) or strip.has(nb):
+					continue
+				if nxt < 0 or grid.distance_m(nb, hub) > grid.distance_m(nxt, hub):
+					nxt = nb
+			if nxt < 0 or grid.distance_m(nxt, hub) <= grid.distance_m(c0, hub):
+				break
+			c0 = nxt
+			strip.append(c0)
+		for sc: int in strip:
+			if cells.state[sc] == 0 and cells.junk[sc] <= SphereCells.CLEAN_LEFT:
+				cells.set_junk(sc, 1.0)
+			if cells.is_dirty(sc):
+				crew.set_zone_cell("clean", sc, true)
 	var C: int = int(cfg.get("cleaners", 1))
 	var H: int = int(cfg.get("haulers", 0))
 	var around: PackedInt32Array = grid.cells_around(hub, 1)
@@ -81,6 +105,8 @@ func run(cfg: Dictionary) -> Dictionary:
 	var cashed0: float = crew.cashed
 	# --- ledgers
 	var born: Dictionary = {}  # id -> [t, value, cell]
+	var bale_dist: Array[float] = []  # straight metres from the hub's scale point at birth
+	var haul_odo := 0.0  # metres the Haul Bugs drove
 	var picked: Array[float] = []  # waits (s)
 	var picked_value := 0.0
 	var pressed_value := 0.0
@@ -110,6 +136,7 @@ func run(cfg: Dictionary) -> Dictionary:
 			if not born.has(id):
 				born[id] = [t, float(b["value"]), int(b["cell"])]
 				pressed_value += float(b["value"])
+				bale_dist.append(crew.drop_dir(hub).angle_to(b.get("dir", grid.centers[int(b["cell"])])) * surface.radius)
 			if str(b["claimed"]) != "":
 				var owner_ok := false
 				for u: Dictionary in crew.units:
@@ -133,6 +160,8 @@ func run(cfg: Dictionary) -> Dictionary:
 				max_stuck = maxf(max_stuck, float(stuck_s[nm]))
 			else:
 				stuck_s[nm] = 0.0
+			if str(u["role"]) == "haul" and last_dir.has(nm):
+				haul_odo += (last_dir[nm] as Vector3).angle_to(d) * surface.radius
 			last_dir[nm] = d
 			if str(u["role"]) != "haul":
 				continue
@@ -149,6 +178,11 @@ func run(cfg: Dictionary) -> Dictionary:
 			if n_c == 0 and before > 0:
 				loads.append(before)
 			prev_carry[nm] = n_c
+		if float(cfg.get("trace_s", 0.0)) > 0.0 and fmod(t, float(cfg["trace_s"])) < step * 0.5 and t <= float(cfg.get("trace_until", 600.0)):
+			for u: Dictionary in crew.units:
+				var j: int = int(u["job"])
+				print("[o027] TRACE t=%.0f %s %s mode=%s job=%d (%.0f m) at %.0f m carry=%d hopper=%.1f idle=%s" % [t, u["name"], u["role"], u["mode"], j,
+					grid.distance_m(j, hub) if j >= 0 else -1.0, crew.unit_dir(u).angle_to(grid.centers[hub]) * surface.radius, (u["carry"] as Array).size(), float(u["hopper"]), str(u["idle"])])
 		if t >= next_sample:
 			next_sample += sample_s
 			series.append([int(t), crew.bales.size(), crew.cells_cleaned()])
@@ -175,7 +209,12 @@ func run(cfg: Dictionary) -> Dictionary:
 			stranded += 1
 		oldest = maxf(oldest, t - float(born[int(b["id"])][0]))
 	var delivered := (crew.cashed - cashed0) / tm
+	var strip_past := 0
+	for sc: int in strip:
+		if grid.distance_m(sc, hub) > crew.region_m() + 60.0 and not cells.is_dirty(sc):
+			strip_past += 1
 	picked.sort()
+	bale_dist.sort()
 	var dirty_left := 0
 	for c: int in region:
 		if cells.is_dirty(c):
@@ -203,6 +242,8 @@ func run(cfg: Dictionary) -> Dictionary:
 		"aboard_value": aboard, "lying_value": lying,
 		"conservation_err": pressed_value - (delivered + aboard + lying),
 		"bales_per_min": hauled / (t / 60.0), "made_per_min": bales_made / (t / 60.0),
+		"bale_dist_med_m": _q(bale_dist, 0.5), "bale_dist_p90_m": _q(bale_dist, 0.9), "haul_m_per_bale": haul_odo / maxf(1.0, hauled),
+		"strip_cells": strip.size(), "strip_cleaned_past_limit": strip_past,
 		"series": series, "wall_ms": Time.get_ticks_msec() - wall0,
 	}
 	crew.free()
