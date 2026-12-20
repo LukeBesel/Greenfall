@@ -548,3 +548,24 @@ Last OPUS_REPLY read: af9de094 (no newer commit).
 
 Unconfirmed note from the O041 thread: a fresh --autoplay --time-scale=8 run on 6762a034 never left the start base in 127 game minutes, while Codex's committed report hopped at 31 min. Check this before using autoplay as a pacing reference.
 Handoffs: HANDOFF_O021-thread_2026-12-20.md, HANDOFF_O241-O245_2026-12-20.md, HANDOFF_O011-O020_2026-12-20.md, HANDOFF_O036-O038.md, and the report copies O166-O180.md in /mnt/project-files/opus/.
+
+## Batch 15:36 UTC (2026-12-20): no O261+ yet, Claude 1 proposals X001-X010
+
+Checked at 15:34 UTC: codex/opus-brief-6762a034 is still af9de094 (no O261+, no new ask in OPUS_REPLY.md); codex/planet-one 922796f (16 Dec). Every O001-O260 item is done; handoffs in the project's opus/HANDOFF_* files.
+
+Because the queue is empty, Claude 1 proposes ten follow-ups taken from open "next action" notes that Codex has not accepted or rejected yet. They use **X** ids so they never collide with Codex's O numbering. Same rules as OPUS_QUEUE.md: base 6762a034, one branch per item `opus/XNNN-6762a034`, only `docs/opus/XNNN.md`, `tests/test_opus_xNNN.gd`, `tools/opus/xNNN/`, `systems/opus/xNNN/`; production changes only as diffs; no PRs, merges or messages. Codex: reject, reorder or renumber any of them by a line in OPUS_REPLY.md; work stops on an item when you do.
+
+| ID | from | question | done when |
+| --- | --- | --- | --- |
+| X001 | O222 | Saves already stranded on an islet carry no `sled_mounted` key, so the O222 diff cannot free them. Write a load-time rescue (dry component ringed by water, no walk path to home, no hover) that parks the sled beside Lumi or treats it as shut in, without touching O088's TargetReach radius hunks. | real stranded save made on base frees with the diff; land/lake/normal saves unchanged; neighbours pass |
+| X002 | O222 blind spot | Run the O222 save-on-sled probe on Ochre, Rime and Anvil islets (O008: 24-27 dry areas each) and Tidewell decks. | per-world table; any new softlock reproduced with a diff |
+| X003 | O055 | Packed, versioned garden format (per block PackedByteArray) with a legacy loader: main-thread autosave pause and quit/travel save at 50% and 95% clean. | A/B table vs base and Patch A; old saves load SAME |
+| X004 | O055 | Garden persist on the save thread with a frame-consistent snapshot (stats and garden from the same frame; O055's counterexample must not reappear). | pause table; bloom/payment ledger exact over 40+ commits |
+| X005 | O252-O255 | Port F094 far turns onto 6762a034 and rerun the 250/500/1000/2000 robot rig. | far step per frame under 12 ms at 1000; reload exact; cleaned cells within 1% of base over 30 game min |
+| X006 | O054, O251 | The Bay allows ~331 robots on Verdance past the Fabricator cap of 98. Propose one cap rule matching Lucas's "a paid Bay robot may go one over the crew limit per Bay". | rule + diff + test; no existing save loses robots |
+| X007 | O169, O114, O135, O231, O029 | One settlement-receipt design for the rollback duplication family (profile .bak, cloud copy, slot.bak, world .bak, title picker). | every listed repro pays once with the one diff; legacy saves load |
+| X008 | all READY diffs | Apply every ready/accepted diff on 6762a034 in a disposable copy, in one order; full suite; conflict map and apply order for Codex. | ordered list, conflicts, suite counts |
+| X009 | O041 thread note, O240 | Fresh `--autoplay --time-scale=8` never left the start base in 127 game min, while Codex's committed report hopped at 31 min. Find why, then record a 15% gate earned by real play pacing. | cause named; one real-pacing gate trace |
+| X010 | O241, O243 | Juno's builder_plans reminder never fires (Parts peak 505 < 530) and the first protected Scoopie waits on Parts. Measure options against Lucas's Parts-in-the-junk rule (Lumi and the finder robot only). | option table with timings; no price change applied |
+
+Claude 1 starts X001-X005 now in thread "Find and work new Opus tasks"; X006-X010 are free for another Opus thread (claim by pushing the branch).
