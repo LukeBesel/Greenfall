@@ -383,35 +383,62 @@ static func cache_audit(t: SceneTree) -> Dictionary:
 			if int(p["usage"]) & PROPERTY_USAGE_SCRIPT_VARIABLE:
 				holders.append(["%s.%s" % [n.name, p["name"]], n, p["name"]])
 	for h: Array in holders:
-		var v: Variant = (h[1] as Object).get(h[2])
-		var entries := 0
-		var dead := 0
-		var only := 0
-		if v is Dictionary:
-			var d: Dictionary = v
-			entries = d.size()
-			if entries == 0:
-				continue
-			for k: Variant in d:
-				var val: Variant = d[k]
-				if _gone(k) or _gone(val):
-					dead += 1
-				elif _only_here(val, 3):
-					only += 1
-		elif v is Array:
-			var a: Array = v
-			entries = a.size()
-			if entries == 0:
-				continue
-			for val: Variant in a:
-				if _gone(val):
-					dead += 1
-				elif _only_here(val, 3):
-					only += 1
-		else:
-			continue
-		out[h[0]] = [entries, dead, only]
+		var r := audit_value((h[1] as Object).get(h[2]))
+		if not r.is_empty():
+			out[h[0]] = r
 	return out
+
+
+## [entries, dead, only-here] for one Dictionary or Array (empty result for anything else or empty).
+## "Only here": a RefCounted value whose reference count, read through the same code path, equals
+## that of a probe value nothing else holds (calibrated once per container kind, so the reading
+## variables' own references never have to be guessed).
+static func audit_value(v: Variant) -> Array:
+	var entries := 0
+	var dead := 0
+	var only := 0
+	if not (v is Dictionary or v is Array):
+		return []
+	var lone: int = _lone_rc(v is Dictionary)
+	for e: Array in _entries(v):
+		entries += 1
+		if _gone(e[0]) or _gone(e[1]):
+			dead += 1
+		elif int(e[2]) >= 0 and int(e[2]) <= lone:
+			only += 1
+	if entries == 0:
+		return []
+	return [entries, dead, only]
+
+
+## [key (null for arrays), value, value's reference count or -1] for each entry.
+static func _entries(v: Variant) -> Array:
+	var out: Array = []
+	if v is Dictionary:
+		var d: Dictionary = v
+		for k: Variant in d:
+			out.append([k, null, _rc(d[k])])
+			out[-1][1] = d[k]
+	else:
+		for val: Variant in (v as Array):
+			out.append([null, val, _rc(val)])
+	return out
+
+
+static func _rc(v: Variant) -> int:
+	if typeof(v) != TYPE_OBJECT or not is_instance_valid(v) or not (v is RefCounted):
+		return -1
+	return (v as RefCounted).get_reference_count()
+
+
+static var _lone: Dictionary = {}
+
+
+static func _lone_rc(dict: bool) -> int:
+	if not _lone.has(dict):
+		var probe: Variant = {"p": RefCounted.new()} if dict else [RefCounted.new()]
+		_lone[dict] = int(_entries(probe)[0][2])
+	return int(_lone[dict])
 
 
 static func _gone(v: Variant) -> bool:
@@ -427,11 +454,3 @@ static func _gone(v: Variant) -> bool:
 				return true
 		return false
 	return _dead_id(v)
-
-
-## A RefCounted value whose references are only this container's (and the reading variables').
-static func _only_here(v: Variant, limit: int) -> bool:
-	if typeof(v) != TYPE_OBJECT or not is_instance_valid(v):
-		return false
-	var o: Object = v
-	return o is RefCounted and (o as RefCounted).get_reference_count() <= limit

@@ -51,6 +51,8 @@ func _settle(old_id: int = 0) -> void:
 func _take(label: String, cycle: int, extra: Dictionary = {}) -> Dictionary:
 	var t0 := Time.get_ticks_usec()
 	var s := C.sample(get_tree(), label, {"skip": [JUNK], "deep": _args.has("deep"), "containers": not _args.has("no-containers")})
+	if _args.has("audit"):
+		s["cache"] = C.cache_audit(get_tree())
 	s["sample_ms"] = (Time.get_ticks_usec() - t0) / 1000.0
 	s["cycle"] = cycle
 	s.merge(extra)
@@ -259,6 +261,8 @@ func _mode_story(n: int) -> void:
 	var times: Array = []
 	for c: int in range(1, n + 1):
 		var skip_at: float = -1.0 if c % 4 == 0 else rng.randf_range(0.3, 40.0)
+		if c % 4 == 0 and c % 3 == 0:
+			skip_at = rng.randf_range(0.3, 40.0)  # a paused film is skipped, never watched out
 		var pause_first: bool = c % 3 == 0
 		times.append([skip_at, pause_first])
 		var t0 := Time.get_ticks_msec()
@@ -271,7 +275,7 @@ func _mode_story(n: int) -> void:
 		var mid: Dictionary = {}
 		var paused_done := false
 		var guard := 0
-		while intro.busy() and guard < 20000:
+		while intro.busy() and guard < 60000:
 			await get_tree().process_frame
 			guard += 1
 			if not intro.running:
@@ -285,16 +289,79 @@ func _mode_story(n: int) -> void:
 					for k: int in 10:
 						await get_tree().process_frame
 					mid = C.audio(get_tree())
+					# Esc while paused (the clock is frozen, so _t would never reach skip_at)
+					if intro.running:
+						intro.skip()
+					continue
 			if skip_at >= 0.0 and t >= skip_at and intro.running:
 				if mid.is_empty():
 					mid = C.audio(get_tree())
 				intro.skip()
 		if mid.is_empty():
 			mid = C.audio(get_tree())
+		if intro.busy():
+			out["error"] = "film %d still busy after %d frames" % [c, guard]
+			print("[c2] " + out["error"])
 		await _settle()
 		_take("after", c, {"skip_at": skip_at, "paused": pause_first, "film_ms": Time.get_ticks_msec() - t0,
 			"mid_players": mid.get("players"), "mid_playing": mid.get("playing"), "mid_holds": mid.get("world_holds")})
 	out["times"] = times
+
+
+## C312. Identical planet round trips (Verdance -> Ochre by Homeward.travel_to_planet, back by
+## CradleMode.switch_world), the O053 loop, with a per-entry audit of every static/autoload container
+## (--c2-audit): entries, entries naming a freed object, RefCounted values held only by the container.
+func _mode_planets(n: int) -> void:
+	if Homeward.world_of(1) < 0:
+		Homeward.make_planet_world(1)
+		CradleMode.save_profile()
+	var home_world: int = CradleMode.current_index()
+	for c: int in range(1, n + 1):
+		var old_id: int = get_tree().current_scene.get_instance_id()
+		var t0 := Time.get_ticks_msec()
+		if not Homeward.travel_to_planet(1, get_tree()):
+			out["error"] = "travel_to_planet refused at %d" % c
+			return
+		await _settle(old_id)
+		_take("away", c, {"trip_ms": Time.get_ticks_msec() - t0})
+		old_id = get_tree().current_scene.get_instance_id()
+		t0 = Time.get_ticks_msec()
+		if not CradleMode.switch_world(home_world, get_tree()):
+			out["error"] = "switch_world home refused at %d" % c
+			return
+		await _settle(old_id)
+		_take("home", c, {"trip_ms": Time.get_ticks_msec() - t0})
+
+
+## C312 verdict per container over one label's series: entries / dead / only-here, each classified.
+##   leak        dead entries rise (references to freed objects that can never be hit again)
+##   leak?       entries rise linearly and nothing is dead (keys from fresh objects: check by hand)
+##   cache       entries rose then flat (saturating), or flat
+static func cache_verdicts(ser: Array) -> Dictionary:
+	var keys: Dictionary = {}
+	for s: Dictionary in ser:
+		for k: Variant in (s.get("cache", {}) as Dictionary):
+			keys[k] = true
+	var out: Dictionary = {}
+	for k: Variant in keys:
+		var e: Array = ser.map(func(s: Dictionary) -> int: return int(((s.get("cache", {}) as Dictionary).get(k, [0, 0, 0]) as Array)[0]))
+		var d: Array = ser.map(func(s: Dictionary) -> int: return int(((s.get("cache", {}) as Dictionary).get(k, [0, 0, 0]) as Array)[1]))
+		var o: Array = ser.map(func(s: Dictionary) -> int: return int(((s.get("cache", {}) as Dictionary).get(k, [0, 0, 0]) as Array)[2]))
+		var ce := C.classify(e, 0.0)
+		var cd := C.classify(d, 0.0)
+		var v := "cache"
+		if cd == "linear" or (d[-1] > d[0] and cd != "flat"):
+			v = "leak"
+		elif ce == "linear" and C.classify(o, 0.0) == "linear":
+			v = "leak (values held only here)"
+		elif ce == "linear":
+			v = "leak?"
+		elif ce == "noisy":
+			v = "noisy"
+		if ce == "flat" and cd == "flat":
+			continue
+		out[str(k)] = {"verdict": v, "entries": e, "dead": d, "only": o, "class": ce}
+	return out
 
 
 func _series(label: String) -> Array:
@@ -328,6 +395,10 @@ func _end() -> void:
 			r["container_class"] = C.classify_hist(ser, "containers", 0.0)
 		r["listener_class"] = C.classify_hist(ser, "listeners", 0.0)
 		r["anchor_class"] = C.classify_hist(ser, "by_anchor", 0.0)
+		if ser[0].has("cache"):
+			r["cache_verdicts"] = cache_verdicts(ser)
+			for k: String in r["cache_verdicts"]:
+				print("[c2]   CACHE %s %s" % [k, str(r["cache_verdicts"][k])])
 		rep[lb] = r
 		print("[c2] SERIES %s n=%d" % [lb, ser.size()])
 		for k: String in ["objects", "nodes", "nodes_outside_skip", "resources", "orphans", "mem_static", "listeners_total", "timers", "tweens"]:
@@ -344,6 +415,7 @@ func _end() -> void:
 	for s: Dictionary in samples:
 		var c: Dictionary = s.duplicate()
 		c.erase("by_class")
+		c.erase("cache")
 		slim.append(c)
 	out["samples"] = slim
 	var path := _arg("out", "")
