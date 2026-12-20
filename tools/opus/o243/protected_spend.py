@@ -13,7 +13,7 @@ Input: per-minute wallet from an autoplay run (min, cubes, cubes/s, Parts, hub).
 Output: per phase, how many minutes the protected line could pay, and for a player who stops
 spending, how long until the wallet covers price + reserve.
 
-Run: python3 tools/opus/o243/protected_spend.py tools/opus/o243/autoplay_wallet_6762a034.csv
+Run: python3 tools/opus/o243/protected_spend.py tools/opus/o243/autoplay_wallet_6762a034.txt
 """
 import csv
 import sys
@@ -58,4 +58,4 @@ def main(path):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "tools/opus/o243/autoplay_wallet_6762a034.csv")
+    main(sys.argv[1] if len(sys.argv) > 1 else "tools/opus/o243/autoplay_wallet_6762a034.txt")
