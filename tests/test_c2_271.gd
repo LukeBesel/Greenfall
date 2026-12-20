@@ -268,3 +268,27 @@ func test_c273_anvil_ladder_actions_finder_vs_lumi() -> void:
 	var last := (res["finder"] as Array).size() - 1
 	assert_lt(int(tot.o030), int(tot.finder), "O030 needs fewer finds than base")
 	assert_gt(float(res["lumi"][last].per), 0.0, "Lumi salvage still pays at the last wake")
+
+
+## Owner decision (OPUS_REPLY): "A finder leaves junk for Lumi to salvage." Same seed, real finder:
+## every searched cell stays dirty, and Lumi's salvage state (hexes_paid, salvage_acc) is untouched.
+func test_c273_finder_leaves_junk_for_lumi() -> void:
+	Lab.arrive(Lab.gear("bare"), 0.0)
+	var paid0: int = (GameState.orbit.get("hexes_paid", {}) as Dictionary).size()
+	var acc0 := float(GameState.orbit.get("salvage_acc", 0.0))
+	var r := _run_finder(19, 90.0, 7)
+	var crew: SphereCrew = null
+	for ch in get_children():
+		if ch is SphereCrew:
+			crew = ch
+	assert_not_null(crew)
+	var dirty := 0
+	for c: int in crew.searched.keys():
+		if crew.cells.is_dirty(c):
+			dirty += 1
+	gut.p("[c273] finder searched %d cells in 90 s; still dirty %d; hexes_paid %d->%d; salvage_acc %.2f->%.2f" % [
+		crew.searched.size(), dirty, paid0, (GameState.orbit.get("hexes_paid", {}) as Dictionary).size(), acc0, float(GameState.orbit.get("salvage_acc", 0.0))])
+	assert_gt(int(r.finds), 0)
+	assert_eq(dirty, crew.searched.size(), "every searched cell is still dirty for Lumi to clean and salvage")
+	assert_eq((GameState.orbit.get("hexes_paid", {}) as Dictionary).size(), paid0, "the finder pays no first-clean")
+	assert_almost_eq(float(GameState.orbit.get("salvage_acc", 0.0)), acc0, 0.0001, "the finder does not touch Lumi's salvage accumulator")
