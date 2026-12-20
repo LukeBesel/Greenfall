@@ -354,3 +354,48 @@ func test_c212_dominated_robot_purchases() -> void:
 			print("[c211] c212 far=%d %s | cost %.0f money %.0f Parts | gain %.1f money/min (base %.1f) hex/min %.2f | payback %.0f min | dominated by: %s" % [
 				far, r[0], r[1], r[2], r[3], base, r[4], float(r[1]) / maxf(float(r[3]), 0.001) if r[0] != "nothing" else 0.0, dominated_by if dominated_by != "" else "-"])
 		assert_gt(base, 0.0)
+
+
+## C212: Bale Pressure (compactor_pressure) prices and stat from production code, and whether it
+## changes what a robot crew earns (forced level 10 against 0 on the kit crew).
+func test_c212_bale_pressure() -> void:
+	var total := float(Economy.upgrade_cost("baler", 0).to_float())
+	var line: Array = ["baler=%.0f" % total]
+	for lv: int in 12:
+		total += Economy.upgrade_cost("compactor_pressure", lv).to_float()
+		line.append("L%d=%.0f (sum %.0f)" % [lv + 1, Economy.upgrade_cost("compactor_pressure", lv).to_float(), total])
+	print("[c211] bale pressure prices: %s" % ", ".join(line))
+	var vals: Array = []
+	for lv: int in [0, 10]:
+		make(2, 0, kit(2), {"upgrades": {"baler": 1, "compactor_pressure": lv}})
+		var mult := float(Economy.stat("cube_value_mult"))
+		advance(300.0)
+		var h0 := hexes()
+		var v0 := earned("cubes") + _unsold() * Hub.trade_mult()
+		advance(900.0)
+		vals.append((earned("cubes") + _unsold() * Hub.trade_mult() - v0) / maxf(float(hexes() - h0), 1.0))
+		print("[c211] bale pressure L%d: cube_value_mult=%.3f robot crew value/hex %.2f" % [lv, mult, vals[-1]])
+		_teardown_case()
+	assert_gt(float(vals[0]), 0.0)
+
+
+## C211/C215: order search. The same purchases as the fastest grid plan, in other orders.
+func test_c215_orderings() -> void:
+	_cap_min = 900
+	var crew: Array = _rep("hire:scoopie", 3) + _rep("up:bot_scoopie_scoop_rate", 6) + _rep("hire:haulbug", 2)
+	var crew_light: Array = _rep("hire:scoopie", 3) + _rep("up:bot_scoopie_scoop_rate", 6)
+	var plans := {
+		"crew first, 4 wakes": crew + _wakes(4),
+		"2 wakes, crew, 2 wakes": _wakes(2) + crew + _wakes(2),
+		"3 wakes, crew, 1 wake": _wakes(3) + crew + _wakes(1),
+		"3 wakes, scoop3+rate6, 1 wake": _wakes(3) + crew_light + _wakes(1),
+		"3 wakes, 5 scoopies, rate10, 2 haulers, 1 wake": _wakes(3) + _rep("hire:scoopie", 5) + _rep("up:bot_scoopie_scoop_rate", 10) + _rep("hire:haulbug", 2) + _wakes(1),
+	}
+	var best: Dictionary = {}
+	for p: String in plans:
+		var row := _run_path(p, plans[p])
+		if bool(row["drive"]) and (best.is_empty() or int(row["minutes"]) < int(best["minutes"])):
+			best = row
+	_cap_min = STEP_CAP_MIN
+	assert_false(best.is_empty(), "an ordering bought the drive")
+	print("[c211] fastest ordering: %s drive bought at %d min, spent %s" % [best["label"], best["minutes"], str(best["spent"])])
