@@ -950,3 +950,212 @@ func test_c224_shoreline_fragments_and_home_skimmers() -> void:
 	assert_eq(undrained_total, 0, "the Skimmer search hands out exactly the junk lake cells of its disc")
 	assert_eq(no_route_total, 0, "a Skimmer route exists to every fragment")
 	assert_eq(bad_drop_total, 0, "every fragment's bale drop is on land linked to its hub")
+
+
+# ---------------------------------------------------------------- C225 -------------------------
+
+func _c225_recount(cells: SphereCells) -> Vector2i:
+	var total: int = 0
+	var clean: int = 0
+	for i: int in cells.n:
+		if cells.state[i] == 5 or (cells.flags[i] & SphereCells.F_HUB) != 0:
+			continue
+		total += 1
+		if not (cells.state[i] == 0 and cells.junk[i] > SphereCells.CLEAN_LEFT):
+			clean += 1
+	return Vector2i(clean, total)
+
+
+## One fixed list of per-cell operations (what the streamer, Lumi, crews and builds do to a cell:
+## F_NEAR on/off, junk going down in steps, the 95% boundary, planting, hub ground on and off),
+## applied in 24 different stream orders: cell by cell, reversed, by chunk both ways, ring-out and
+## ring-in from a pentagon, and 18 seeded random interleavings. Each cell's own operations keep
+## their order. The end counts, the incremental SphereCells.world_counts and a save round trip
+## must not depend on the order.
+func test_c225_final_counts_do_not_depend_on_stream_order() -> void:
+	var grid: SphereGrid = T.grid_of("ochre")
+	var p0: int = T.pentagons(grid)[0]
+	var from_p: Dictionary = T.bfs(grid, p0, 34)
+	var ring := PackedInt32Array()
+	var area := PackedInt32Array()
+	for c: int in from_p:
+		area.append(c)
+		if int(from_p[c]) == 12:
+			ring.append(c)
+	var hubs: PackedInt32Array = _spread(grid, ring, 5)  # overlapping regions round a pentagon
+	# Start state and the per-cell operation lists, from one seed.
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 225
+	var start_state := PackedByteArray()
+	start_state.resize(grid.cell_count())
+	start_state.fill(0)
+	var ops: Dictionary = {}  # cell -> Array of [kind, value]
+	var total_ops: int = 0
+	for c: int in area:
+		if rng.randf() < 0.12:
+			start_state[c] = 5
+		var seq: Array = []
+		var roll: float = rng.randf()
+		seq.append(["flag", SphereCells.F_NEAR, true])
+		if start_state[c] == 5:
+			if roll < 0.5:
+				seq.append(["junk", 0.5])
+				seq.append(["junk", 0.0])  # a skimmed lake hex stays water
+		elif roll < 0.15:
+			pass  # only streamed past
+		elif roll < 0.30:
+			seq.append(["junk", 0.6])  # left part cleaned
+		elif roll < 0.40:
+			seq.append(["junk", 0.05])  # exactly the 95% boundary: counts as clean
+		elif roll < 0.50:
+			seq.append(["junk", 0.0500001])  # just over the boundary: still dirty
+		elif roll < 0.75:
+			seq.append(["junk", 0.4])
+			seq.append(["junk", 0.0])
+		elif roll < 0.88:
+			seq.append(["junk", 0.0])
+			seq.append(["state", 2])
+			seq.append(["level", 3])
+		elif roll < 0.94:
+			seq.append(["flag", SphereCells.F_HUB, true])  # becomes hub ground: leaves the count
+			seq.append(["junk", 0.0])
+		else:
+			seq.append(["flag", SphereCells.F_HUB, true])
+			seq.append(["flag", SphereCells.F_HUB, false])  # an old save's pad refill
+			seq.append(["junk", 0.3])
+		if rng.randf() < 0.7:
+			seq.append(["flag", SphereCells.F_NEAR, false])
+		ops[c] = seq
+		total_ops += seq.size()
+	# The stream orders: each is a list of cells, a cell appears once per operation it has.
+	var orders: Array = []
+	var names: Array[String] = []
+	var plain := PackedInt32Array()
+	for c: int in area:
+		for k: int in (ops[c] as Array).size():
+			plain.append(c)
+	orders.append(plain)
+	names.append("cell by cell, ring-out")
+	var rev: PackedInt32Array = plain.duplicate()
+	rev.reverse()
+	orders.append(rev)
+	names.append("cell by cell, ring-in")
+	var by_chunk: Array = Array(area)
+	by_chunk.sort_custom(func(a: int, b: int) -> bool:
+		return grid.cell_chunk[a] < grid.cell_chunk[b] or (grid.cell_chunk[a] == grid.cell_chunk[b] and a < b))
+	for pass_i: int in 2:
+		var o := PackedInt32Array()
+		var src: Array = by_chunk.duplicate()
+		if pass_i == 1:
+			src.reverse()
+		for c: int in src:
+			for k: int in (ops[c] as Array).size():
+				o.append(c)
+		orders.append(o)
+		names.append("by chunk, " + ("ascending" if pass_i == 0 else "descending"))
+	# one operation per cell per sweep (the streamer passing several times)
+	for pass_i: int in 2:
+		var o := PackedInt32Array()
+		var depth: int = 0
+		var more: bool = true
+		while more:
+			more = false
+			var src: Array = Array(area)
+			if pass_i == 1:
+				src.reverse()
+			for c: int in src:
+				if (ops[c] as Array).size() > depth:
+					o.append(c)
+					more = true
+			depth += 1
+		orders.append(o)
+		names.append("one operation per sweep, " + ("ring-out" if pass_i == 0 else "ring-in"))
+	for s: int in 18:
+		var o: PackedInt32Array = plain.duplicate()
+		var r2 := RandomNumberGenerator.new()
+		r2.seed = 2250 + s
+		for i: int in range(o.size() - 1, 0, -1):
+			var j: int = r2.randi_range(0, i)
+			var tmp: int = o[i]
+			o[i] = o[j]
+			o[j] = tmp
+		orders.append(o)
+		names.append("random %d" % s)
+	var first: Dictionary = {}
+	var differ: int = 0
+	var stale: int = 0
+	var reload_differ: int = 0
+	var mid_stale: int = 0
+	var t0: int = Time.get_ticks_msec()
+	for oi: int in orders.size():
+		var globe := StubGlobe.new()
+		add_child(globe)
+		globe.grid = grid
+		var cells := SphereCells.new(grid.cell_count())
+		cells.state = start_state.duplicate()
+		cells.junk.fill(1.0)
+		cells.refresh_all()
+		globe.cells = cells
+		var sm := SiteManager.new()
+		globe.add_child(sm)
+		sm.set_process(false)
+		var sites: Array[Dictionary] = []
+		for h: int in hubs:
+			sites.append({"cell": h})
+		sm.setup(globe, "ochre", sites)
+		for i: int in hubs.size():
+			sm.built[i] = 1
+		var changed: Array[int] = [0]
+		cells.cell_changed.connect(func(_c: int) -> void: changed[0] += 1)
+		var at: Dictionary = {}
+		var order: PackedInt32Array = orders[oi]
+		var step: int = 0
+		for c: int in order:
+			var k: int = int(at.get(c, 0))
+			at[c] = k + 1
+			var op: Array = (ops[c] as Array)[k]
+			match str(op[0]):
+				"junk":
+					cells.set_junk(c, float(op[1]))
+				"state":
+					cells.set_state(c, int(op[1]))
+				"level":
+					cells.set_level(c, int(op[1]))
+				"flag":
+					cells.set_flag(c, int(op[1]), bool(op[2]))
+			step += 1
+			if step % 4001 == 0 and cells.world_counts != _c225_recount(cells):
+				mid_stale += 1
+			if step % 2503 == 0:
+				sm.planet_counts()  # the HUD reads mid-stream; it must not cache a stale answer
+		var regs: Array = []
+		for i: int in hubs.size():
+			regs.append(sm.region_counts(i))
+		var res: Dictionary = {
+			"world": cells.world_counts, "planet": sm.planet_counts(), "regions": str(regs),
+			"state": cells.state.to_byte_array() if false else hash(cells.state), "junk": hash(cells.junk), "flags": hash(cells.flags),
+			"changed": changed[0], "fraction": snappedf(cells.clean_fraction(), 1e-9)}
+		if cells.world_counts != _c225_recount(cells):
+			stale += 1
+		var loaded := SphereCells.new(grid.cell_count())
+		if not loaded.apply_dict(cells.to_dict()) or loaded.world_counts != cells.world_counts:
+			reload_differ += 1
+		if oi == 0:
+			first = res
+			print("[c225] order 0 (%s): world_counts %s, planet_counts %s, region counts %s, cell_changed %d, operations %d on %d cells" % [
+				names[0], str(res["world"]), str(res["planet"]), res["regions"], changed[0], total_ops, area.size()])
+		elif res != first:
+			differ += 1
+			var keys: Array[String] = []
+			for k: String in res:
+				if res[k] != first[k]:
+					keys.append("%s %s vs %s" % [k, str(res[k]), str(first[k])])
+			print("[c225] order %d (%s) DIFFERS: %s" % [oi, names[oi], "; ".join(keys)])
+		globe.queue_free()
+		await get_tree().process_frame
+	print("[c225] orders %d (%s ...): end results differing from order 0: %d; world_counts != recount at the end %d, mid-stream %d; save round trip changed world_counts %d; %d ms" % [
+		orders.size(), ", ".join(names.slice(0, 6)), differ, stale, mid_stale, reload_differ, Time.get_ticks_msec() - t0])
+	assert_eq(differ, 0, "end counts and cell arrays are the same in every stream order")
+	assert_eq(stale, 0, "the incremental world_counts equals a recount")
+	assert_eq(mid_stale, 0, "the incremental world_counts equals a recount mid-stream")
+	assert_eq(reload_differ, 0, "a save round trip keeps world_counts")
