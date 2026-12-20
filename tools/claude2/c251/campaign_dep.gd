@@ -663,6 +663,49 @@ var _best: Dictionary = {}
 var _leaves: int = 0
 var _have_all: Dictionary = {}
 var _off: Array = []
+var _deadline: int = 0
+## min_proof stops searching after this long; timed_out says the answer is then only an upper bound.
+var budget_ms: int = 20000
+var timed_out: bool = false
+
+
+## A proof of `goal` without search: each atom takes its earliest-firing live producer (a rule that
+## is not a player action wins a tie). The chosen rules alone derive the goal (asserted by the
+## caller); the count of `act` rules is an upper bound on the shortest route.
+func slice(goal: String, off: Array = []) -> Dictionary:
+	var c: Dictionary = closure(off)
+	if not c["have"].has(goal):
+		return {"cost": -1, "rules": []}
+	var fired: Dictionary = c["fired"]
+	var chosen: Dictionary = {}
+	var seen: Dictionary = {}
+	var todo: Array = [goal]
+	while not todo.is_empty():
+		var a: String = todo.pop_back()
+		if seen.has(a) or facts.has(a):
+			continue
+		seen[a] = true
+		var best: Dictionary = {}
+		for ri: int in by_give.get(a, []):
+			var r: Dictionary = rules[ri]
+			if not fired.has(r["id"]):
+				continue
+			if chosen.has(r["id"]):
+				best = r
+				break
+			if best.is_empty() or int(fired[r["id"]]) < int(fired[best["id"]]) or (int(fired[r["id"]]) == int(fired[best["id"]]) and bool(best["act"]) and not bool(r["act"])):
+				best = r
+		chosen[best["id"]] = true
+		for n: String in best["needs"]:
+			todo.append(n)
+	var ids: Array = chosen.keys()
+	ids.sort_custom(func(x: String, y: String) -> bool:
+		return int(fired[x]) < int(fired[y]) or (int(fired[x]) == int(fired[y]) and x < y))
+	var cost: int = 0
+	for id: String in ids:
+		if bool(rule(id)["act"]):
+			cost += 1
+	return {"cost": cost, "rules": ids, "set": chosen}
 
 func min_proof(goal: String, off: Array = []) -> Dictionary:
 	_off = off
@@ -672,7 +715,11 @@ func min_proof(goal: String, off: Array = []) -> Dictionary:
 	_best_cost = 1 << 30
 	_best = {}
 	_leaves = 0
+	_deadline = Time.get_ticks_msec() + budget_ms
+	timed_out = false
 	_branch([goal], {}, {}, 0)
+	if _best.is_empty():
+		return {"cost": -1, "rules": [], "leaves": _leaves}
 	var order: Dictionary = closure([], _best)["fired"]
 	var ids: Array = _best.keys()
 	ids.sort_custom(func(a: String, b: String) -> bool:
@@ -682,6 +729,9 @@ func min_proof(goal: String, off: Array = []) -> Dictionary:
 
 func _branch(agenda: Array, chosen: Dictionary, proven: Dictionary, cost: int) -> void:
 	if cost >= _best_cost:
+		return
+	if Time.get_ticks_msec() > _deadline:
+		timed_out = true
 		return
 	var todo: Array = agenda.duplicate()
 	var a: String = ""

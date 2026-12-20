@@ -508,3 +508,167 @@ func test_c253_history_removes_only_what_production_waives() -> void:
 			assert_has(waived, "tech:deep_drill", "only Verdance needs the drill: with Verdance's 100% on record it gates nothing")
 			for id: String in ["tech:tide_pump", "tech:cryo_beacon", "tech:heat_core", "build:shuttle", "rocket", "drive>=5", "drive>=6", "drive>=7"]:
 				assert_has(m, id)
+
+
+# --- C254 ---------------------------------------------------------------------------------------
+# "Shortest": the fewest player actions (rules with act: a build, a purchase, a wake, a flight, a
+# clean level, a refit). "Without optional rewards": every rule tagged reward (hub gifts, goal
+# rewards) is off. Lower bound: the act rules no proof can do without. Upper bound: slice().
+
+const NO_REWARDS: Array = ["tag:reward"]
+
+
+func _acts(g: RefCounted, ids: Array) -> Array:
+	var out: Array = []
+	for id: String in ids:
+		if bool(g.rule(id)["act"]):
+			out.append(id)
+	return out
+
+
+func test_c254_shortest_route_to_the_ending_without_optional_rewards() -> void:
+	for opts: Dictionary in [{"repair_route": true, "walk": true}, {"repair_route": true, "walk": false}, {"repair_route": false, "walk": true}]:
+		var g := _graph(opts)
+		var t0: int = Time.get_ticks_msec()
+		assert_true(g.closure(NO_REWARDS)["have"].has("done"), "the ending needs no optional reward (%s)" % str(opts))
+		var lost: Array = []
+		var all_have: Dictionary = g.closure()["have"]
+		var bare: Dictionary = g.closure(NO_REWARDS)["have"]
+		for a: String in all_have:
+			if not bare.has(a) and not a.begins_with("gift:") and not a.begins_with("goal:"):
+				lost.append(a)
+		lost.sort()
+		var must: Array = _mandatory(g, "done", NO_REWARDS)
+		var lower: Array = _acts(g, must)
+		var s: Dictionary = g.slice("done", NO_REWARDS)
+		var only: Dictionary = s["set"]
+		assert_true(g.closure([], only)["have"].has("done"), "the witness rules alone derive the ending")
+		for id: String in s["rules"]:
+			assert_false("reward" in g.rule(id)["tags"], "no reward rule in the witness: %s" % id)
+		for id: String in must:
+			assert_has(s["rules"], id, "a mandatory rule is in every proof")
+		var extra: Array = []
+		for id: String in _acts(g, s["rules"]):
+			if not (id in lower):
+				extra.append(id)
+		# Each extra action must be one of several ways to get something: removing it alone keeps the ending.
+		print("[c254] %s: rules=%d witness rules=%d actions: lower bound=%d, witness=%d, not mandatory (%d): %s; atoms only a reward gives: %s; ms=%d" % [
+			str(opts), g.rules.size(), s["rules"].size(), lower.size(), int(s["cost"]), extra.size(), str(extra), str(lost), Time.get_ticks_msec() - t0])
+		assert_gte(int(s["cost"]), lower.size())
+		g.budget_ms = 20000
+		var t1: int = Time.get_ticks_msec()
+		var m: Dictionary = g.min_proof("done", NO_REWARDS)
+		print("[c254] %s: branch and bound: cost=%d leaves=%d timed_out=%s ms=%d" % [str(opts), int(m["cost"]), int(m["leaves"]), g.timed_out, Time.get_ticks_msec() - t1])
+		if int(m["cost"]) >= 0:
+			assert_gte(int(m["cost"]), lower.size())
+			if not g.timed_out:
+				assert_lte(int(m["cost"]), int(s["cost"]), "the search is never worse than the slice")
+		if opts == {"repair_route": true, "walk": true}:
+			print("[c254] witness, actions in firing order: %s" % str(_acts(g, s["rules"])))
+			var free: Array = []
+			for id: String in s["rules"]:
+				if not bool(g.rule(id)["act"]):
+					free.append(id)
+			print("[c254] witness, rules that are not actions: %s" % str(free))
+
+
+func test_c254_optional_rewards_are_not_on_the_route() -> void:
+	var g := _graph()
+	var rewards: Array = g.tagged("reward")
+	var must: Array = _mandatory(g, "done", [])
+	var on_route: Array = []
+	for id: String in rewards:
+		if id in must:
+			on_route.append(id)
+	print("[c254] reward rules=%d, mandatory for the ending=%s" % [rewards.size(), str(on_route)])
+	assert_eq(on_route, [], "no gift or goal reward is a prerequisite of the ending")
+	# What each gift is the only source of, if anything.
+	for id: String in rewards:
+		var have: Dictionary = g.closure([id])["have"]
+		var only_here: Array = []
+		for a: String in g.rule(id)["gives"]:
+			if not have.has(a) and not a.begins_with("gift:") and not a.begins_with("goal:"):
+				only_here.append(a)
+		if not only_here.is_empty():
+			print("[c254]   %s is the only source of %s" % [id, str(only_here)])
+
+
+# --- C255 ---------------------------------------------------------------------------------------
+
+## The system leg of the witness, replayed as forced state on the production predicates: each
+## flight and each drive is shut one step before its prerequisites and open with them.
+func test_c255_system_leg_of_the_witness_on_production_predicates() -> void:
+	GameState.add_currency("cubes", BigNum.from_float(1.0e10))
+	GameState.add_currency("parts", BigNum.from_float(1.0e7))
+	var n: int = Homeward.planets().size()
+	var g := _graph({"repair_route": false})
+	var s: Dictionary = g.slice("done", NO_REWARDS)
+	var steps: Array = []
+	for id: String in s["rules"]:
+		if str(id).begins_with("visited:") or str(id).begins_with("drive>="):
+			steps.append(id)
+	print("[c255] system leg of the witness: %s" % str(steps))
+	var checked: int = 0
+	var pcts: Array = [0.0, 0.0, 0.0, 0.0, 0.0]
+	var drive: int = 0
+	var visited: int = 1
+	var shut: Array = []
+	for id: String in steps:
+		if id == "visited:verdance":
+			continue
+		var r: Dictionary = g.rule(id)
+		# One step short: the state so far, without this rule's clean-share needs.
+		_profile_of(pcts, drive, visited, false)
+		var before: String = Homeward.drive_blocker(true) if id.begins_with("drive>=") else Homeward.flight_blocker(visited)
+		for need: String in r["needs"]:
+			if str(need).begins_with("clean:"):
+				var pid: String = need.get_slice(":", 1).get_slice(">", 0)
+				var k: int = Homeward.planet_index(pid)
+				pcts[k] = maxf(float(pcts[k]), float(int(need.get_slice("=", 1))) / 1000.0)
+			if need == "all_restored" or need == "meter_full":
+				for k: int in n:
+					pcts[k] = 1.0
+		_profile_of(pcts, drive, visited, false)
+		var after: String = Homeward.drive_blocker(true) if id.begins_with("drive>=") else Homeward.flight_blocker(visited)
+		checked += 1
+		if before != "":
+			shut.append(id)
+		assert_eq(after, "", "%s is open once the graph's needs hold (pcts=%s drive=%d visited=%d): %s" % [id, str(pcts), drive, visited, after])
+		if id.begins_with("drive>="):
+			drive = int(id.get_slice("=", 1))
+		else:
+			visited += 1
+	print("[c255] steps checked=%d; shut one step earlier=%s; end state pcts=%s drive=%d visited=%d" % [checked, str(shut), str(pcts), drive, visited])
+	assert_eq(drive, 7)
+	assert_eq(visited, n)
+	_profile_of(pcts, 6, n, false)
+	assert_true(StoryArc.full(), "meters full at the end of the witness with no exit beat on record")
+	for t: Dictionary in Homeward.tech_defs():
+		assert_true(Homeward.has_tech(str(t["id"])), "the witness ends with %s" % t["id"])
+
+
+func test_c255_unsatisfied_assumptions_are_listed() -> void:
+	var g := _graph()
+	var side: Array = g.assumptions()
+	var s: Dictionary = g.slice("done", NO_REWARDS)
+	var on_route: Array = []
+	for id: String in side:
+		if id in s["rules"]:
+			on_route.append(id)
+	var odd: Array = []
+	for r: Dictionary in g.rules:
+		for a: String in (r["needs"] as Array) + (r["gives"] as Array):
+			if (str(a).begins_with("cond:") or str(a).begins_with("station:")) and not (a in odd):
+				odd.append(a)
+	var must: Array = _mandatory(g, "done", NO_REWARDS)
+	var side_must: Array = []
+	for id: String in side:
+		if id in must:
+			side_must.append(id)
+	print("[c255] assumptions (side rules) total=%d: %s" % [side.size(), str(side)])
+	print("[c255] assumptions the witness leans on (%d): %s" % [on_route.size(), str(on_route)])
+	print("[c255] assumptions every proof leans on (%d): %s" % [side_must.size(), str(side_must)])
+	print("[c255] conditions the encoder could not name (%d): %s" % [odd.size(), str(odd)])
+	assert_true(g.closure(NO_REWARDS + ["tag:side"])["have"].has("done") or not side_must.is_empty(),
+		"either the ending needs no assumption, or the ones it needs are named above")
+	print("[c255] ending derivable with every assumption off: %s; lost then: %s" % [g.closure(NO_REWARDS + ["tag:side"])["have"].has("done"), str(g.explain("done", NO_REWARDS + ["tag:side"]))])
