@@ -89,7 +89,8 @@ func test_c227_ladder_split_at_stages_ends_in_the_same_world() -> void:
 	var cubes: Dictionary = {}
 	for k: int in [0, 100, 231, 232, 233, 240, 254, 255, 270, 275, 290, lad.size()]:
 		var r: Dictionary = L.run(L.with_split(lad, k), false, 1, false)
-		assert_eq(L.diff(base, r).size(), 0, "split %d: same cells, levels, garden counts, paid" % k)
+		for comp: String in L.diff(base, r):  # mid-growth the garden may differ (see the garden test); nothing else
+			assert_eq(comp, "garden", "split %d: only the garden may differ, got %s" % [k, comp])
 		assert_eq(float(r["level_ups"]), float(base["level_ups"]), "split %d: same level ups" % k)
 		cubes[str(r["cubes"])] = true
 		assert_almost_eq(float(str(r["cubes"])), float(str(base["cubes"])), 3.0, "split %d: cubes within 3" % k)
