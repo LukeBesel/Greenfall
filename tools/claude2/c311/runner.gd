@@ -358,6 +358,8 @@ static func cache_verdicts(ser: Array) -> Dictionary:
 			v = "leak?"
 		elif ce == "noisy":
 			v = "noisy"
+		if ce == "short":
+			v = "short (needs n >= 5)"  # too few loops to tell; never report "cache" by default
 		if ce == "flat" and cd == "flat":
 			continue
 		out[str(k)] = {"verdict": v, "entries": e, "dead": d, "only": o, "class": ce}

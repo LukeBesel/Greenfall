@@ -1,0 +1,108 @@
+[DevHooks] args: { "menu": "round-continue", "no-intro": "1", "hop-skip": "1", "save-dir": "c311_wt3", "c2-out": "/tmp/c311/wt3.json", "c2-boot": "title", "c2-mode": "worldtitle", "c2-n": "3" }
+[c2] start      c00 objs 17563 nodes 5634 (outside junk 5475) res 2248 orph 0 static 1285.2 MB rss 1875.9 MB tweens 0 timers 1 listeners 301 dups 0 audio 21/93 playing holds [] hush [] film false toasts_held false
+[c2] game       c00 objs 17569 nodes 5634 (outside junk 5475) res 2248 orph 0 static 1285.8 MB rss 1875.9 MB tweens 0 timers 1 listeners 301 dups 0 audio 21/93 playing holds [] hush [] film false toasts_held false
+[c2] away       c01 objs 13044 nodes 3314 (outside junk 3147) res 1708 orph 0 static 1204.7 MB rss 1900.9 MB tweens 1 timers 1 listeners 310 dups 0 audio 15/95 playing holds [] hush [] film false toasts_held false
+[c2] title_away c01 objs 8748 nodes 1110 (outside junk 1110) res 1694 orph 0 static 1129.3 MB rss 1900.9 MB tweens 2 timers 1 listeners 104 dups 0 audio 14/89 playing holds [] hush [] film false toasts_held false
+[c2] away_cont  c01 objs 13064 nodes 3299 (outside junk 3132) res 1708 orph 0 static 1214.7 MB rss 1906.5 MB tweens 0 timers 1 listeners 329 dups 0 audio 23/95 playing holds [] hush [] film false toasts_held false
+[c2] home       c01 objs 18074 nodes 5644 (outside junk 5485) res 2366 orph 0 static 1346.5 MB rss 1920.8 MB tweens 0 timers 1 listeners 361 dups 0 audio 21/93 playing holds [] hush [] film false toasts_held false
+[c2] title_home c01 objs 8879 nodes 1108 (outside junk 1108) res 1694 orph 0 static 1140.8 MB rss 1920.8 MB tweens 2 timers 1 listeners 144 dups 0 audio 22/87 playing holds [] hush [] film false toasts_held false
+[c2] game       c01 objs 18168 nodes 5644 (outside junk 5485) res 2366 orph 0 static 1350.0 MB rss 1924.1 MB tweens 0 timers 1 listeners 381 dups 0 audio 21/93 playing holds [] hush [] film false toasts_held false
+[c2] away       c02 objs 13254 nodes 3299 (outside junk 3132) res 1708 orph 0 static 1221.9 MB rss 1924.2 MB tweens 0 timers 1 listeners 389 dups 0 audio 15/95 playing holds [] hush [] film false toasts_held false
+[c2] title_away c02 objs 8983 nodes 1110 (outside junk 1110) res 1694 orph 0 static 1136.8 MB rss 1924.2 MB tweens 2 timers 1 listeners 184 dups 0 audio 14/89 playing holds [] hush [] film false toasts_held false
+[c2] away_cont  c02 objs 13278 nodes 3299 (outside junk 3132) res 1708 orph 0 static 1222.3 MB rss 1924.2 MB tweens 0 timers 1 listeners 409 dups 0 audio 23/95 playing holds [] hush [] film false toasts_held false
+[c2] home       c02 objs 18288 nodes 5644 (outside junk 5485) res 2366 orph 0 static 1353.9 MB rss 1937.0 MB tweens 0 timers 1 listeners 441 dups 0 audio 21/93 playing holds [] hush [] film false toasts_held false
+[c2] title_home c02 objs 9091 nodes 1108 (outside junk 1108) res 1694 orph 0 static 1148.2 MB rss 1937.0 MB tweens 2 timers 1 listeners 224 dups 0 audio 22/87 playing holds [] hush [] film false toasts_held false
+[c2] game       c02 objs 18380 nodes 5644 (outside junk 5485) res 2366 orph 0 static 1357.4 MB rss 1939.2 MB tweens 0 timers 1 listeners 461 dups 0 audio 21/93 playing holds [] hush [] film false toasts_held false
+[c2] away       c03 objs 13479 nodes 3301 (outside junk 3134) res 1708 orph 0 static 1229.6 MB rss 1939.2 MB tweens 0 timers 1 listeners 469 dups 0 audio 23/95 playing holds [] hush [] film false toasts_held false
+[c2] title_away c03 objs 9205 nodes 1110 (outside junk 1110) res 1694 orph 0 static 1144.3 MB rss 1939.2 MB tweens 2 timers 1 listeners 264 dups 0 audio 22/89 playing holds [] hush [] film false toasts_held false
+[c2] away_cont  c03 objs 13485 nodes 3301 (outside junk 3134) res 1708 orph 0 static 1229.6 MB rss 1939.2 MB tweens 0 timers 1 listeners 489 dups 0 audio 13/95 playing holds [] hush [] film false toasts_held false
+[c2] home       c03 objs 18502 nodes 5644 (outside junk 5485) res 2366 orph 0 static 1361.2 MB rss 1939.2 MB tweens 0 timers 1 listeners 521 dups 0 audio 21/93 playing holds [] hush [] film false toasts_held false
+[c2] title_home c03 objs 9305 nodes 1108 (outside junk 1108) res 1694 orph 0 static 1155.5 MB rss 1939.2 MB tweens 2 timers 1 listeners 304 dups 0 audio 22/87 playing holds [] hush [] film false toasts_held false
+[c2] game       c03 objs 18594 nodes 5644 (outside junk 5485) res 2366 orph 0 static 1364.7 MB rss 1939.2 MB tweens 0 timers 1 listeners 541 dups 0 audio 21/93 playing holds [] hush [] film false toasts_held false
+[c2] SERIES game n=4
+[c2]   objects            [17569, 18168, 18380, 18594] slope +328.70
+[c2]   nodes              [5634, 5644, 5644, 5644] slope +3.00
+[c2]   nodes_outside_skip [5475, 5485, 5485, 5485] slope +3.00
+[c2]   resources          [2248, 2366, 2366, 2366] slope +35.40
+[c2]   orphans            [0, 0, 0, 0] slope +0.00
+[c2]   mem_static         [1348277979, 1415556074, 1423383578, 1430987850] slope +25595711.70
+[c2]   listeners_total    [301, 381, 461, 541] slope +80.00
+[c2]   audio players [93, 93, 93, 93] playing [21, 21, 21, 21]
+[c2]   listener_delta [["Settings.changed -> Settings.gd:<anonymous lambda> (lambda)", 120], ["Settings.input_device_changed -> GDScript:<anonymous lambda> (lambda)", 120]]
+[c2]   audio_owner_delta [["Audio.gd|SFX", -9], ["Audio.gd|UI", 6], ["Audio.gd|Jingles", 3]]
+[c2]   container_delta [["Settings._text_binds", 120], ["GameState.orbit", 23], ["GameState.flags", 13], ["GameState.stats", 4], ["Audio._music_samples", 3], ["Audio._last_play", 3], ["Audio._last_take", 3], ["Audio._sounds", 2], ["GameState.world", 1], ["Audio._rep", 1]]
+[c2]   dups_last {  } scene_dups_last {  }
+[c2]   container_class { "Settings._defaults": ["short", [33, 33, 33, 33]], "Settings._initial": ["short", [27, 27, 27, 27]], "Settings._text_binds": ["short", [10, 50, 90, 130]], "GameState.currencies": ["short", [2, 2, 2, 2]], "GameState.stats": ["short", [21, 25, 25, 25]], "GameState.flags": ["short", [48, 61, 61, 61]], "GameState.world": ["short", [8, 9, 9, 9]], "GameState.districts": ["short"
+[c2] SERIES away n=3
+[c2]   objects            [13044, 13254, 13479] slope +217.50
+[c2]   nodes              [3314, 3299, 3301] slope -6.50
+[c2]   nodes_outside_skip [3147, 3132, 3134] slope -6.50
+[c2]   resources          [1708, 1708, 1708] slope +0.00
+[c2]   orphans            [0, 0, 0] slope +0.00
+[c2]   mem_static         [1263189193, 1281288947, 1289309691] slope +13060249.00
+[c2]   listeners_total    [310, 389, 469] slope +79.50
+[c2]   audio players [95, 95, 95] playing [15, 15, 23]
+[c2]   listener_delta [["Settings.changed -> Settings.gd:<anonymous lambda> (lambda)", 80], ["Settings.input_device_changed -> GDScript:<anonymous lambda> (lambda)", 80], ["Root.size_changed -> Control:Control::_size_changed (lambda)", -1]]
+[c2]   audio_owner_delta [["Audio.gd|UI", 4], ["Audio.gd|SFX", -4]]
+[c2]   container_delta [["Settings._text_binds", 80], ["GameState.orbit", 23], ["GameState.world", 1], ["Audio._last_play", 1], ["Audio._last_take", 1]]
+[c2]   dups_last {  } scene_dups_last {  }
+[c2]   container_class { "Settings._defaults": ["short", [33, 33, 33]], "Settings._initial": ["short", [27, 27, 27]], "Settings._text_binds": ["short", [20, 60, 100]], "GameState.currencies": ["short", [2, 2, 2]], "GameState.stats": ["short", [27, 27, 27]], "GameState.flags": ["short", [69, 69, 69]], "GameState.world": ["short", [8, 9, 9]], "GameState.districts": ["short", [1, 1, 1]], "GameState.f
+[c2] SERIES title_away n=3
+[c2]   objects            [8748, 8983, 9205] slope +228.50
+[c2]   nodes              [1110, 1110, 1110] slope +0.00
+[c2]   nodes_outside_skip [1110, 1110, 1110] slope +0.00
+[c2]   resources          [1694, 1694, 1694] slope +0.00
+[c2]   orphans            [0, 0, 0] slope +0.00
+[c2]   mem_static         [1184118782, 1191988568, 1199866518] slope +7873868.00
+[c2]   listeners_total    [104, 184, 264] slope +80.00
+[c2]   audio players [89, 89, 89] playing [14, 14, 22]
+[c2]   listener_delta [["Settings.changed -> Settings.gd:<anonymous lambda> (lambda)", 80], ["Settings.input_device_changed -> GDScript:<anonymous lambda> (lambda)", 80]]
+[c2]   audio_owner_delta [["Audio.gd|UI", 4], ["Audio.gd|SFX", -4]]
+[c2]   container_delta [["Settings._text_binds", 80], ["Audio._last_play", 1], ["Audio._last_take", 1]]
+[c2]   dups_last {  } scene_dups_last {  }
+[c2]   container_class { "Settings._defaults": ["short", [33, 33, 33]], "Settings._initial": ["short", [27, 27, 27]], "Settings._text_binds": ["short", [20, 60, 100]], "GameState.currencies": ["short", [2, 2, 2]], "GameState.stats": ["short", [27, 27, 27]], "GameState.flags": ["short", [69, 69, 69]], "GameState.world": ["short", [9, 9, 9]], "GameState.districts": ["short", [1, 1, 1]], "GameState.o
+[c2]   anchor_class { "root": ["short", [1, 1, 1]], "main_menu.gd": ["short", [98, 98, 98]], "profile_picker.gd": ["short", [40, 40, 40]], "settings_panel.gd": ["short", [415, 415, 415]], "<inline HBoxContainer>": ["short", [9, 9, 9]], "<inline Control>": ["short", [5, 5, 5]], "<inline CenterContainer>": ["short", [6, 6, 6]], "prompt_label.gd": ["short", [5, 5, 5]], "prompt_glyph.gd": ["short", [4
+[c2] SERIES away_cont n=3
+[c2]   objects            [13064, 13278, 13485] slope +210.50
+[c2]   nodes              [3299, 3299, 3301] slope +1.00
+[c2]   nodes_outside_skip [3132, 3132, 3134] slope +1.00
+[c2]   resources          [1708, 1708, 1708] slope +0.00
+[c2]   orphans            [0, 0, 0] slope +0.00
+[c2]   mem_static         [1273692411, 1281721081, 1289323483] slope +7815536.00
+[c2]   listeners_total    [329, 409, 489] slope +80.00
+[c2]   audio players [95, 95, 95] playing [23, 23, 13]
+[c2]   listener_delta [["Settings.changed -> Settings.gd:<anonymous lambda> (lambda)", 80], ["Settings.input_device_changed -> GDScript:<anonymous lambda> (lambda)", 80]]
+[c2]   audio_owner_delta [["Audio.gd|UI", 4], ["Audio.gd|SFX", -4]]
+[c2]   container_delta [["Settings._text_binds", 80], ["Audio._last_play", 1], ["Audio._last_take", 1]]
+[c2]   dups_last {  } scene_dups_last {  }
+[c2]   container_class { "Settings._defaults": ["short", [33, 33, 33]], "Settings._initial": ["short", [27, 27, 27]], "Settings._text_binds": ["short", [30, 70, 110]], "GameState.currencies": ["short", [2, 2, 2]], "GameState.stats": ["short", [27, 27, 27]], "GameState.flags": ["short", [69, 69, 69]], "GameState.world": ["short", [9, 9, 9]], "GameState.districts": ["short", [1, 1, 1]], "GameState.o
+[c2] SERIES home n=3
+[c2]   objects            [18074, 18288, 18502] slope +214.00
+[c2]   nodes              [5644, 5644, 5644] slope +0.00
+[c2]   nodes_outside_skip [5485, 5485, 5485] slope +0.00
+[c2]   resources          [2366, 2366, 2366] slope +0.00
+[c2]   orphans            [0, 0, 0] slope +0.00
+[c2]   mem_static         [1411890780, 1419717440, 1427335246] slope +7722233.00
+[c2]   listeners_total    [361, 441, 521] slope +80.00
+[c2]   audio players [93, 93, 93] playing [21, 21, 21]
+[c2]   listener_delta [["Settings.changed -> Settings.gd:<anonymous lambda> (lambda)", 80], ["Settings.input_device_changed -> GDScript:<anonymous lambda> (lambda)", 80]]
+[c2]   audio_owner_delta [["Audio.gd|UI", 4], ["Audio.gd|SFX", -4]]
+[c2]   container_delta [["Settings._text_binds", 80], ["Audio._last_play", 1], ["Audio._last_take", 1]]
+[c2]   dups_last {  } scene_dups_last {  }
+[c2]   container_class { "Settings._defaults": ["short", [33, 33, 33]], "Settings._initial": ["short", [27, 27, 27]], "Settings._text_binds": ["short", [40, 80, 120]], "GameState.currencies": ["short", [2, 2, 2]], "GameState.stats": ["short", [25, 25, 25]], "GameState.flags": ["short", [61, 61, 61]], "GameState.world": ["short", [9, 9, 9]], "GameState.districts": ["short", [1, 1, 1]], "GameState.o
+[c2] SERIES title_home n=3
+[c2]   objects            [8879, 9091, 9305] slope +213.00
+[c2]   nodes              [1108, 1108, 1108] slope +0.00
+[c2]   nodes_outside_skip [1108, 1108, 1108] slope +0.00
+[c2]   resources          [1694, 1694, 1694] slope +0.00
+[c2]   orphans            [0, 0, 0] slope +0.00
+[c2]   mem_static         [1196169576, 1203986614, 1211605308] slope +7717866.00
+[c2]   listeners_total    [144, 224, 304] slope +80.00
+[c2]   audio players [87, 87, 87] playing [22, 22, 22]
+[c2]   listener_delta [["Settings.changed -> Settings.gd:<anonymous lambda> (lambda)", 80], ["Settings.input_device_changed -> GDScript:<anonymous lambda> (lambda)", 80]]
+[c2]   audio_owner_delta [["Audio.gd|UI", 4], ["Audio.gd|SFX", -4]]
+[c2]   container_delta [["Settings._text_binds", 80], ["Audio._last_play", 1], ["Audio._last_take", 1]]
+[c2]   dups_last {  } scene_dups_last {  }
+[c2]   container_class { "Settings._defaults": ["short", [33, 33, 33]], "Settings._initial": ["short", [27, 27, 27]], "Settings._text_binds": ["short", [40, 80, 120]], "GameState.currencies": ["short", [2, 2, 2]], "GameState.stats": ["short", [25, 25, 25]], "GameState.flags": ["short", [61, 61, 61]], "GameState.world": ["short", [9, 9, 9]], "GameState.districts": ["short", [1, 1, 1]], "GameState.o
+[c2]   anchor_class { "root": ["short", [1, 1, 1]], "main_menu.gd": ["short", [98, 98, 98]], "profile_picker.gd": ["short", [40, 40, 40]], "settings_panel.gd": ["short", [415, 415, 415]], "<inline HBoxContainer>": ["short", [9, 9, 9]], "<inline Control>": ["short", [5, 5, 5]], "<inline CenterContainer>": ["short", [6, 6, 6]], "prompt_label.gd": ["short", [5, 5, 5]], "prompt_glyph.gd": ["short", [4
+exit 0 wall 282 s

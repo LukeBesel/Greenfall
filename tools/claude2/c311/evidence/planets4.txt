@@ -1,0 +1,43 @@
+[DevHooks] args: { "fresh": "1", "orbit": "1", "no-intro": "1", "hop-skip": "1", "save-dir": "c311_planets4", "c2-out": "/tmp/c311/planets4.json", "c2-mode": "planets", "c2-n": "4", "c2-audit": "1" }
+[c2] start      c00 objs 17502 nodes 5634 (outside junk 5475) res 2242 orph 0 static 1274.9 MB rss 1876.0 MB tweens 0 timers 1 listeners 301 dups 0 audio 11/93 playing holds [] hush [] film false toasts_held false
+[c2] away       c01 objs 13587 nodes 3638 (outside junk 3183) res 1796 orph 0 static 1216.6 MB rss 1912.4 MB tweens 1 timers 1 listeners 311 dups 0 audio 25/95 playing holds [] hush [] film false toasts_held false
+[c2] home       c01 objs 18132 nodes 5644 (outside junk 5485) res 2453 orph 0 static 1344.7 MB rss 1926.6 MB tweens 0 timers 1 listeners 341 dups 0 audio 21/93 playing holds [] hush [] film false toasts_held false
+[c2] away       c02 objs 13695 nodes 3646 (outside junk 3179) res 1796 orph 0 static 1220.3 MB rss 1926.6 MB tweens 0 timers 1 listeners 351 dups 0 audio 25/95 playing holds [] hush [] film false toasts_held false
+[c2] home       c02 objs 18240 nodes 5644 (outside junk 5485) res 2453 orph 0 static 1346.6 MB rss 1943.3 MB tweens 0 timers 1 listeners 381 dups 0 audio 21/93 playing holds [] hush [] film false toasts_held false
+[c2] away       c03 objs 13864 nodes 3696 (outside junk 3179) res 1796 orph 0 static 1225.4 MB rss 1919.3 MB tweens 0 timers 1 listeners 391 dups 0 audio 25/95 playing holds [] hush [] film false toasts_held false
+[c2] home       c03 objs 18349 nodes 5644 (outside junk 5485) res 2453 orph 0 static 1352.1 MB rss 1919.3 MB tweens 0 timers 1 listeners 421 dups 0 audio 21/93 playing holds [] hush [] film false toasts_held false
+[c2] away       c04 objs 14007 nodes 3728 (outside junk 3179) res 1796 orph 0 static 1229.1 MB rss 1929.2 MB tweens 0 timers 1 listeners 431 dups 0 audio 15/95 playing holds [] hush [] film false toasts_held false
+[c2] home       c04 objs 18453 nodes 5644 (outside junk 5485) res 2453 orph 0 static 1355.9 MB rss 1938.8 MB tweens 0 timers 1 listeners 461 dups 0 audio 21/93 playing holds [] hush [] film false toasts_held false
+[c2]   CACHE DevHooks.args { "verdict": "cache", "entries": [9, 9, 9, 9], "dead": [0, 0, 0, 0], "only": [0, 0, 0, 0], "class": "short" }
+[c2] SERIES away n=4
+[c2]   objects            [13587, 13695, 13864, 14007] slope +142.90
+[c2]   nodes              [3638, 3646, 3696, 3728] slope +32.00
+[c2]   nodes_outside_skip [3183, 3179, 3179, 3179] slope -1.20
+[c2]   resources          [1796, 1796, 1796, 1796] slope +0.00
+[c2]   orphans            [0, 0, 0, 0] slope +0.00
+[c2]   mem_static         [1275739182, 1279618404, 1284904347, 1288820293] slope +4452927.60
+[c2]   listeners_total    [311, 351, 391, 431] slope +40.00
+[c2]   audio players [95, 95, 95, 95] playing [25, 25, 25, 15]
+[c2]   listener_delta [["Settings.changed -> Settings.gd:<anonymous lambda> (lambda)", 60], ["Settings.input_device_changed -> GDScript:<anonymous lambda> (lambda)", 60]]
+[c2]   audio_owner_delta []
+[c2]   container_delta [["Settings._text_binds", 60]]
+[c2]   dups_last {  } scene_dups_last {  }
+[c2]   container_class { "Settings._defaults": ["short", [33, 33, 33, 33]], "Settings._initial": ["short", [27, 27, 27, 27]], "Settings._text_binds": ["short", [20, 40, 60, 80]], "GameState.currencies": ["short", [2, 2, 2, 2]], "GameState.stats": ["short", [29, 29, 29, 29]], "GameState.flags": ["short", [68, 68, 68, 68]], "GameState.world": ["short", [9, 9, 9, 9]], "GameState.districts": ["short",
+[c2]   CACHE DevHooks.args { "verdict": "cache", "entries": [9, 9, 9, 9], "dead": [0, 0, 0, 0], "only": [0, 0, 0, 0], "class": "short" }
+[c2] SERIES home n=4
+[c2]   objects            [18132, 18240, 18349, 18453] slope +107.20
+[c2]   nodes              [5644, 5644, 5644, 5644] slope +0.00
+[c2]   nodes_outside_skip [5485, 5485, 5485, 5485] slope +0.00
+[c2]   resources          [2453, 2453, 2453, 2453] slope +0.00
+[c2]   orphans            [0, 0, 0, 0] slope +0.00
+[c2]   mem_static         [1410036419, 1411996529, 1417744955, 1421771413] slope +4095340.80
+[c2]   listeners_total    [341, 381, 421, 461] slope +40.00
+[c2]   audio players [93, 93, 93, 93] playing [21, 21, 21, 21]
+[c2]   listener_delta [["Settings.changed -> Settings.gd:<anonymous lambda> (lambda)", 60], ["Settings.input_device_changed -> GDScript:<anonymous lambda> (lambda)", 60]]
+[c2]   audio_owner_delta []
+[c2]   container_delta [["Settings._text_binds", 60]]
+[c2]   dups_last {  } scene_dups_last {  }
+[c2]   container_class { "Settings._defaults": ["short", [33, 33, 33, 33]], "Settings._initial": ["short", [27, 27, 27, 27]], "Settings._text_binds": ["short", [30, 50, 70, 90]], "GameState.currencies": ["short", [2, 2, 2, 2]], "GameState.stats": ["short", [25, 25, 25, 25]], "GameState.flags": ["short", [61, 61, 61, 61]], "GameState.world": ["short", [9, 9, 9, 9]], "GameState.districts": ["short",
+exit 0 wall 163 s
+[c2]   CACHE Settings._text_binds { "verdict": "cache", "entries": [20, 40, 60, 80], "dead": [0, 0, 0, 0], "only": [0, 0, 0, 0], "class": "short" }
+[c2]   CACHE Settings._text_binds { "verdict": "cache", "entries": [30, 50, 70, 90], "dead": [0, 0, 0, 0], "only": [0, 0, 0, 0], "class": "short" }
