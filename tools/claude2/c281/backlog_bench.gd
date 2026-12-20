@@ -226,12 +226,42 @@ func _sleep(old: SphereCrew, cells: SphereCells, hub: int, json: bool, born: Dic
 	for i: int in mini(old.bales.size(), crew.bales.size()):
 		remap[int(old.bales[i]["id"])] = int(crew.bales[i]["id"])
 	for oid: int in remap:
+		if not born.has(oid):
+			continue  # pressed in this very step: the ledger registers it under its new id
 		born[remap[oid]] = born[oid]
 		born.erase(oid)
 	var after := holdings(crew)
+	for b: Dictionary in crew.bales:  # a bale the wake added or renumbered out of order: start its clock now
+		if not born.has(int(b["id"])):
+			born[int(b["id"])] = [-1.0, float(b["value"])]
 	old.free()
 	return {"crew": crew, "before": before, "after": after,
-		"same": str(before) == str(after), "units": [old_units_n(before), crew.units.size()]}
+		"same": same_holdings(before, after), "units": [old_units_n(before), crew.units.size()],
+		"bales_n": [(before["bale_values"] as Array).size(), crew.bales.size()]}
+
+
+## Equal to 1e-9 per value (JSON keeps 15–17 significant digits; sums can differ in the last bit).
+static func same_holdings(a: Dictionary, b: Dictionary) -> bool:
+	for k: String in ["cashed", "aboard", "lying"]:
+		if absf(float(a[k]) - float(b[k])) > 1e-9:
+			return false
+	for k: String in ["aboard_n", "multi_loads"]:
+		if int(a[k]) != int(b[k]):
+			return false
+	if (a["bale_values"] as Array).size() != (b["bale_values"] as Array).size() or (a["carries"] as Array).size() != (b["carries"] as Array).size():
+		return false
+	for i: int in (a["bale_values"] as Array).size():
+		if absf(float(a["bale_values"][i]) - float(b["bale_values"][i])) > 1e-9:
+			return false
+	for i: int in (a["carries"] as Array).size():
+		var ca: Array = a["carries"][i]
+		var cb: Array = b["carries"][i]
+		if ca.size() != cb.size():
+			return false
+		for j: int in ca.size():
+			if absf(float(ca[j]) - float(cb[j])) > 1e-9:
+				return false
+	return true
 
 
 static func old_units_n(h: Dictionary) -> int:

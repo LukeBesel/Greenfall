@@ -46,11 +46,15 @@ func _sleeps(every: float, until: float) -> Array:
 	return a
 
 
-func test_every_sleep_keeps_cash_cargo_and_loose_bales() -> void:
+## One awake run and one run with a hub sleep every 137 s (26 sleeps in the hour) per crew.
+func test_sleep_keeps_cash_cargo_and_loose_bales_and_pay_per_bale() -> void:
 	var b: RefCounted = T283.bench_for(grid)
 	for c: Array in CREWS:
-		var r: Dictionary = b.run({"hub": HOME, "cleaners": c[0], "haulers": c[1], "haul_tier": c[2], "seconds": 3600.0, "step": 0.25,
-			"seed": 284, "sleep_at": _sleeps(137.0, 3600.0), "json": true})
+		var cfg := {"hub": HOME, "cleaners": c[0], "haulers": c[1], "haul_tier": c[2], "seconds": 3600.0, "step": 0.25, "seed": 284}
+		var awake: Dictionary = b.run(cfg)
+		cfg["sleep_at"] = _sleeps(137.0, 3600.0)
+		cfg["json"] = true
+		var r: Dictionary = b.run(cfg)
 		var multi := 0
 		var aboard := 0
 		var diffs: Array = []
@@ -58,27 +62,15 @@ func test_every_sleep_keeps_cash_cargo_and_loose_bales() -> void:
 			multi += int(s.before.multi_loads)
 			aboard += int(s.before.aboard_n)
 			if not bool(s.same):
-				diffs.append("t=%.0f before %s after %s" % [s.t, str(s.before), str(s.after)])
-		gut.p("C284 %d:%d tier %d: %d sleeps, %d bales aboard at sleep (%d loads of 2+), made %d hauled %d cashed %.2f, conservation err %.6f, %d mismatches" % [
-			c[0], c[1], c[2], (r.sleeps as Array).size(), aboard, multi, r.bales_made, r.hauled, r.cashed, r.conservation_err, diffs.size()])
+				diffs.append("t=%.0f bales %s units %s before %s after %s" % [s.t, str(s.bales_n), str(s.units), str(s.before), str(s.after)])
+		var pa: float = float(awake.delivered_value) / maxf(1.0, float(awake.hauled))
+		var ps: float = float(r.delivered_value) / maxf(1.0, float(r.hauled))
+		gut.p("C284 %d:%d tier %d: %d sleeps, %d bales aboard at sleep (%d loads of 2+), %d mismatches | awake made %d hauled %d delivered %.2f (%.4f/bale) | slept made %d hauled %d delivered %.2f (%.4f/bale)" % [
+			c[0], c[1], c[2], (r.sleeps as Array).size(), aboard, multi, diffs.size(), awake.bales_made, awake.hauled, awake.delivered_value, pa,
+			r.bales_made, r.hauled, r.delivered_value, ps])
 		assert_eq(diffs.size(), 0, "cash, every load aboard and every loose bale identical after wake:\n%s" % "\n".join(diffs.slice(0, 3)))
 		assert_almost_eq(float(r.conservation_err), 0.0, 1e-6, "pressed = delivered + aboard + lying across all sleeps")
+		assert_almost_eq(float(awake.conservation_err), 0.0, 1e-6)
+		assert_almost_eq(ps, pa, 1e-6, "a slept crew is paid the same per delivered bale")
 		if int(c[2]) >= 2:
 			assert_gt(multi, 0, "compacted loads (2+ bales) were aboard at some sleep")
-
-
-func test_slept_crew_earns_what_an_awake_crew_earns_per_bale() -> void:
-	var b: RefCounted = T283.bench_for(grid)
-	for c: Array in CREWS:
-		var cfg := {"hub": HOME, "cleaners": c[0], "haulers": c[1], "haul_tier": c[2], "seconds": 3600.0, "step": 0.25, "seed": 284}
-		var awake: Dictionary = b.run(cfg)
-		cfg["sleep_at"] = _sleeps(137.0, 3600.0)
-		cfg["json"] = true
-		var slept: Dictionary = b.run(cfg)
-		var pa: float = float(awake.delivered_value) / maxf(1.0, float(awake.hauled))
-		var ps: float = float(slept.delivered_value) / maxf(1.0, float(slept.hauled))
-		gut.p("C284 %d:%d tier %d awake: made %d hauled %d delivered %.2f (%.4f/bale) | slept x%d: made %d hauled %d delivered %.2f (%.4f/bale)" % [
-			c[0], c[1], c[2], awake.bales_made, awake.hauled, awake.delivered_value, pa, (slept.sleeps as Array).size(), slept.bales_made,
-			slept.hauled, slept.delivered_value, ps])
-		assert_almost_eq(float(awake.conservation_err), 0.0, 1e-6)
-		assert_almost_eq(float(slept.conservation_err), 0.0, 1e-6)
