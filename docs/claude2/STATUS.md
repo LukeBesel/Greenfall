@@ -23,3 +23,6 @@ Both lanes run from one coordinator, so this file aggregates Fable and Opus. God
 
 ## 2026-12-20 15:32 UTC | SERIOUS finding(s)
 - 2026-12-20 15:32 UTC | C266  |  claude2/C266-6762a034 @ 9a1d7fb88|SERIOUS candidate, pending the test below: C270 · currency/kit loss when the game closes during a new planet's arrival hop (new slot unsaved, profile already switched) · harness `c270.sh arrival`.
+
+## 2026-12-20 15:41 UTC | SERIOUS finding(s)
+- 2026-12-20 15:41 UTC | C301  |  claude2/C301-6762a034 @ 9c4c9a0dc|SERIOUS: C304 — mashing A on the Requests board: after the last Claim, `ContractsPanel._rebuild` falls back to `find_prev_valid_focus()` = the bench's `Close [Y]` button; the next A closes the bench, the next A (interact) reopens it on Upgrades and the next A buys a row the player never saw (baler 0->1, 80 cubes, ~190 ms into the mash). Unintended currency spend (forced board state; pad only). Test: `--c2-case=c304`, check `C304 P3: the A mash after the last reward bought nothing`.
