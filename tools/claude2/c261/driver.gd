@@ -356,7 +356,7 @@ func _watch(delta: float) -> void:
 			TAG, _gt() - _start_game, c.x, c.y, share, _clear_times.size(), GameState.get_currency("cubes").to_float() - _salt0,
 			int(GameState.stats.get("cubes_made", 0)) - _bales0, _sales, sites.purpose.site])
 		var cr: SphereCrew = (w.get("fleet") as SphereFleet).crew
-		print("%s backlog %d crew bale records, %d rows done" % [TAG, cr.bales.size() if cr else -1, _bale_rows.size()])
+		print("%s backlog %d crew bale records, %d rows done; haulers: %s" % [TAG, cr.bales.size() if cr else -1, _bale_rows.size(), _haulers(w) if (_backlog > 0 or _raw_n > 0) else ""])
 	if (_quit_pct > 0.0 and share >= _quit_pct) or (_quit_after > 0.0 and _gt() - _start_game >= _quit_after):
 		_summary()
 		_finish()
@@ -432,11 +432,28 @@ func _bale_tick(w: Node) -> void:
 			_onboard[u].append(e)
 
 
+func _haulers(w: Node) -> String:
+	var crew: SphereCrew = (w.get("fleet") as SphereFleet).crew
+	var out: Array[String] = []
+	for u: Dictionary in crew.units:
+		if str(u["role"]) in ["haul", "hauler"] or str(u["type"]) == "haulbug":
+			out.append("%s/%s hub %s mode %s bale %s carry %d" % [u["type"], u["role"], str(u["hub"]), str(u["mode"]), str(u.get("bale", -1)), (u["carry"] as Array).size()])
+	var roles := {}
+	for u: Dictionary in crew.units:
+		roles["%s@%s" % [u["type"], str(u["hub"])]] = int(roles.get("%s@%s" % [u["type"], str(u["hub"])], 0)) + 1
+	return "%s | units %s" % [", ".join(out), JSON.stringify(roles)]
+
+
 func _inject_setup(w: Node) -> void:
 	var sites := OrbitSites.of(w)
 	var sm: SiteManager = sites.sm
 	var crew: SphereCrew = (w.get("fleet") as SphereFleet).crew
 	var h: int = sites.purpose.site
+	if "--c261-at-crew" in OS.get_cmdline_user_args():
+		for i: int in sm.sites.size():
+			for u: Dictionary in crew.units:
+				if str(u["type"]) == "haulbug" and int(sm.sites[i]["cell"]) == int(u["hub"]):
+					h = i
 	var centre: Vector3 = sm.grid.centers[int(sm.sites[h]["cell"])]
 	var land: Array = []
 	for c: int in sm.regions[h]:
@@ -462,6 +479,7 @@ func _inject_setup(w: Node) -> void:
 		crew.bales.append({"id": crew._bale_seq, "cell": c, "dir": sm.grid.centers[c].normalized(), "value": v, "units": units,
 			"claimed": "", "info": SphereBales.bale_info(units)})
 		placed += 1
+	print("%s C263 yard hub cell %d site %d; haulers: %s" % [TAG, int(sm.sites[h]["cell"]), h, _haulers(w)])
 	print("%s force: C263 backlog %d crew bale records (value %.0f each) on the nearest land of site %d; bales now %d; %d Lumi bales to come" % [
 		TAG, placed, v, h, crew.bales.size(), _raw_n])
 
