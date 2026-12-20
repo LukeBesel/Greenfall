@@ -1,0 +1,1169 @@
+{
+ "A": {
+  "ops": [
+   [
+    "1",
+    "close-write",
+    "profile.save.tmp",
+    ""
+   ],
+   [
+    "2",
+    "rename",
+    "profile.save.tmp",
+    "profile.save"
+   ],
+   [
+    "3",
+    "close-write",
+    "profile.save.tmp",
+    ""
+   ],
+   [
+    "4",
+    "rename",
+    "profile.save",
+    "profile.save.bak"
+   ],
+   [
+    "5",
+    "rename",
+    "profile.save.tmp",
+    "profile.save"
+   ],
+   [
+    "6",
+    "close-write",
+    "slot_1.save.tmp",
+    ""
+   ],
+   [
+    "7",
+    "rename",
+    "slot_1.save.tmp",
+    "slot_1.save"
+   ],
+   [
+    "8",
+    "close-write",
+    "profile.save.tmp",
+    ""
+   ],
+   [
+    "9",
+    "unlink",
+    "profile.save.bak",
+    ""
+   ],
+   [
+    "10",
+    "rename",
+    "profile.save",
+    "profile.save.bak"
+   ],
+   [
+    "11",
+    "rename",
+    "profile.save.tmp",
+    "profile.save"
+   ]
+  ],
+  "reference_continue": {
+   "cargo": null,
+   "carry": 0.25,
+   "crew": null,
+   "cubes": 4000.0,
+   "current": 1,
+   "flights": 1.0,
+   "kit_robots": 4,
+   "lift": 2,
+   "parts": 437.0,
+   "planet": 1,
+   "profile_rocket_tier": 2,
+   "receipt": {
+    "amount": [
+     4.37,
+     2
+    ],
+    "carry": 0.25,
+    "rev": 2,
+    "slots": [
+     0,
+     1
+    ]
+   },
+   "rocket_tier": 2,
+   "slot": 1,
+   "slots": {
+    "0": {
+     "cargo": {
+      "o011": "cargo-1"
+     },
+     "crew": [
+      "scoopie#1",
+      "haulbug#2"
+     ],
+     "cubes": 1234.0,
+     "flights": 0.0,
+     "parts": 37.0,
+     "rev": 0
+    },
+    "1": {
+     "cargo": null,
+     "crew": null,
+     "cubes": 4000.0,
+     "flights": 1.0,
+     "parts": 437.0,
+     "rev": 2
+    }
+   },
+   "travel_upgrades": {
+    "lift_strength": 2.0
+   },
+   "worlds": [
+    {
+     "planet": "verdance",
+     "slot": 0
+    },
+    {
+     "planet": "ochre",
+     "slot": 1
+    }
+   ]
+  },
+  "reference_settle": {
+   "planet": 1,
+   "slot": 1,
+   "cubes": 4000.0,
+   "parts": 437.0,
+   "carry": 0.25,
+   "kit_robots": 4,
+   "lift": 2,
+   "rocket_tier": 2,
+   "current": 1,
+   "worlds": [
+    {
+     "planet": "verdance",
+     "slot": 0
+    },
+    {
+     "planet": "ochre",
+     "slot": 1
+    }
+   ],
+   "travel_upgrades": {
+    "lift_strength": 2.0
+   },
+   "profile_rocket_tier": 2,
+   "slots": {
+    "0": {
+     "cubes": 1234.0,
+     "parts": 37.0,
+     "crew": [
+      "scoopie#1",
+      "haulbug#2"
+     ]
+    },
+    "1": {
+     "cubes": 4000.0,
+     "parts": 437.0,
+     "crew": null
+    }
+   }
+  },
+  "rows": [
+   {
+    "n": 1,
+    "tear": "enospc",
+    "notes": [
+     "[o019] travelled to 1 slot 1",
+     "[o019] xfer rc=21, next save after recovery: true, planet 1 slot 1",
+     "ERROR: Save did not reach the disk whole, the last save is kept: user://saves_o011_round/p1/profile.save.tmp",
+     "ERROR: Save did not reach the disk whole, the last save is kept: user://saves_o011_round/p1/profile.save.tmp",
+     "ERROR: Save did not reach the disk whole, the last save is kept: user://saves_o011_round/p1/slot_1.save.tmp"
+    ],
+    "op": "close-write",
+    "path": "profile.save.tmp",
+    "xfer_rc": 21,
+    "files": [
+     "profile.save",
+     "slot_0.save",
+     "slot_1.save"
+    ],
+    "continue_rc": 0,
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4000.0,
+     "parts": 437.0,
+     "carry": 0.25,
+     "current": 1
+    },
+    "settle_rc": 0,
+    "settle_diff": []
+   },
+   {
+    "n": 2,
+    "tear": "eacces",
+    "notes": [
+     "[o019] travelled to 1 slot 1",
+     "[o019] xfer rc=21, next save after recovery: true, planet 1 slot 1"
+    ],
+    "op": "rename",
+    "path": "profile.save.tmp",
+    "xfer_rc": 21,
+    "files": [
+     "profile.save",
+     "slot_0.save",
+     "slot_1.save"
+    ],
+    "continue_rc": 0,
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4000.0,
+     "parts": 437.0,
+     "carry": 0.25,
+     "current": 1
+    },
+    "settle_rc": 0,
+    "settle_diff": []
+   },
+   {
+    "n": 3,
+    "tear": "enospc",
+    "notes": [
+     "[o019] travelled to 1 slot 1",
+     "[o019] xfer rc=21, next save after recovery: true, planet 1 slot 1",
+     "ERROR: Save did not reach the disk whole, the last save is kept: user://saves_o011_round/p1/profile.save.tmp",
+     "ERROR: Save did not reach the disk whole, the last save is kept: user://saves_o011_round/p1/slot_1.save.tmp"
+    ],
+    "op": "close-write",
+    "path": "profile.save.tmp",
+    "xfer_rc": 21,
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "slot_0.save",
+     "slot_1.save"
+    ],
+    "continue_rc": 0,
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4000.0,
+     "parts": 437.0,
+     "carry": 0.25,
+     "current": 1
+    },
+    "settle_rc": 0,
+    "settle_diff": []
+   },
+   {
+    "n": 4,
+    "tear": "eacces",
+    "notes": [
+     "[o019] travelled to 1 slot 1",
+     "[o019] xfer rc=21, next save after recovery: true, planet 1 slot 1"
+    ],
+    "op": "rename",
+    "path": "profile.save",
+    "xfer_rc": 21,
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "slot_0.save",
+     "slot_1.save"
+    ],
+    "continue_rc": 0,
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4000.0,
+     "parts": 437.0,
+     "carry": 0.25,
+     "current": 1
+    },
+    "settle_rc": 0,
+    "settle_diff": []
+   },
+   {
+    "n": 5,
+    "tear": "eacces",
+    "notes": [
+     "[o019] travelled to 1 slot 1",
+     "[o019] xfer rc=21, next save after recovery: true, planet 1 slot 1"
+    ],
+    "op": "rename",
+    "path": "profile.save.tmp",
+    "xfer_rc": 21,
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "slot_0.save",
+     "slot_1.save"
+    ],
+    "continue_rc": 0,
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4000.0,
+     "parts": 437.0,
+     "carry": 0.25,
+     "current": 1
+    },
+    "settle_rc": 0,
+    "settle_diff": []
+   },
+   {
+    "n": 6,
+    "tear": "enospc",
+    "notes": [
+     "[o019] travelled to 1 slot 1",
+     "[o019] xfer rc=21, next save after recovery: true, planet 1 slot 1",
+     "ERROR: Save did not reach the disk whole, the last save is kept: user://saves_o011_round/p1/slot_1.save.tmp"
+    ],
+    "op": "close-write",
+    "path": "slot_1.save.tmp",
+    "xfer_rc": 21,
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "slot_0.save",
+     "slot_1.save"
+    ],
+    "continue_rc": 0,
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4000.0,
+     "parts": 437.0,
+     "carry": 0.25,
+     "current": 1
+    },
+    "settle_rc": 0,
+    "settle_diff": []
+   },
+   {
+    "n": 7,
+    "tear": "eacces",
+    "notes": [
+     "[o019] travelled to 1 slot 1",
+     "[o019] xfer rc=21, next save after recovery: true, planet 1 slot 1"
+    ],
+    "op": "rename",
+    "path": "slot_1.save.tmp",
+    "xfer_rc": 21,
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "slot_0.save",
+     "slot_1.save"
+    ],
+    "continue_rc": 0,
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4000.0,
+     "parts": 437.0,
+     "carry": 0.25,
+     "current": 1
+    },
+    "settle_rc": 0,
+    "settle_diff": []
+   },
+   {
+    "n": 8,
+    "tear": "enospc",
+    "notes": [
+     "[o019] travelled to 1 slot 1",
+     "[o019] arrival checkpoint written",
+     "[o019] xfer rc=0, next save after recovery: true, planet 1 slot 1",
+     "ERROR: Save did not reach the disk whole, the last save is kept: user://saves_o011_round/p1/profile.save.tmp"
+    ],
+    "op": "close-write",
+    "path": "profile.save.tmp",
+    "xfer_rc": 0,
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "slot_0.save",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue_rc": 0,
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4000.0,
+     "parts": 437.0,
+     "carry": 0.25,
+     "current": 1
+    },
+    "settle_rc": 0,
+    "settle_diff": []
+   },
+   {
+    "n": 9,
+    "tear": "eacces",
+    "notes": [
+     "[o019] travelled to 1 slot 1",
+     "[o019] arrival checkpoint written",
+     "[o019] xfer rc=0, next save after recovery: true, planet 1 slot 1"
+    ],
+    "op": "unlink",
+    "path": "profile.save.bak",
+    "xfer_rc": 0,
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "slot_0.save",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue_rc": 0,
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4000.0,
+     "parts": 437.0,
+     "carry": 0.25,
+     "current": 1
+    },
+    "settle_rc": 0,
+    "settle_diff": []
+   },
+   {
+    "n": 10,
+    "tear": "eacces",
+    "notes": [
+     "[o019] travelled to 1 slot 1",
+     "[o019] arrival checkpoint written",
+     "[o019] xfer rc=0, next save after recovery: true, planet 1 slot 1"
+    ],
+    "op": "rename",
+    "path": "profile.save",
+    "xfer_rc": 0,
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "slot_0.save",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue_rc": 0,
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4000.0,
+     "parts": 437.0,
+     "carry": 0.25,
+     "current": 1
+    },
+    "settle_rc": 0,
+    "settle_diff": []
+   },
+   {
+    "n": 11,
+    "tear": "eacces",
+    "notes": [
+     "[o019] travelled to 1 slot 1",
+     "[o019] arrival checkpoint written",
+     "[o019] xfer rc=0, next save after recovery: true, planet 1 slot 1"
+    ],
+    "op": "rename",
+    "path": "profile.save.tmp",
+    "xfer_rc": 0,
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "slot_0.save",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue_rc": 0,
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4000.0,
+     "parts": 437.0,
+     "carry": 0.25,
+     "current": 1
+    },
+    "settle_rc": 0,
+    "settle_diff": []
+   }
+  ]
+ },
+ "B": {
+  "ops": [
+   [
+    "1",
+    "close-write",
+    "profile.save.tmp",
+    ""
+   ],
+   [
+    "2",
+    "unlink",
+    "profile.save.bak",
+    ""
+   ],
+   [
+    "3",
+    "rename",
+    "profile.save",
+    "profile.save.bak"
+   ],
+   [
+    "4",
+    "rename",
+    "profile.save.tmp",
+    "profile.save"
+   ],
+   [
+    "5",
+    "close-write",
+    "profile.save.tmp",
+    ""
+   ],
+   [
+    "6",
+    "unlink",
+    "profile.save.bak",
+    ""
+   ],
+   [
+    "7",
+    "rename",
+    "profile.save",
+    "profile.save.bak"
+   ],
+   [
+    "8",
+    "rename",
+    "profile.save.tmp",
+    "profile.save"
+   ],
+   [
+    "9",
+    "close-write",
+    "slot_0.save.tmp",
+    ""
+   ],
+   [
+    "10",
+    "rename",
+    "slot_0.save",
+    "slot_0.save.bak"
+   ],
+   [
+    "11",
+    "rename",
+    "slot_0.save.tmp",
+    "slot_0.save"
+   ],
+   [
+    "12",
+    "close-write",
+    "profile.save.tmp",
+    ""
+   ],
+   [
+    "13",
+    "unlink",
+    "profile.save.bak",
+    ""
+   ],
+   [
+    "14",
+    "rename",
+    "profile.save",
+    "profile.save.bak"
+   ],
+   [
+    "15",
+    "rename",
+    "profile.save.tmp",
+    "profile.save"
+   ]
+  ],
+  "reference_continue": {
+   "cargo": {
+    "o011": "cargo-1"
+   },
+   "carry": 0.75,
+   "crew": [
+    "scoopie#1",
+    "haulbug#2"
+   ],
+   "cubes": 1234.0,
+   "current": 0,
+   "flights": 1.0,
+   "kit_robots": 0,
+   "lift": 2,
+   "parts": 337.0,
+   "planet": 0,
+   "profile_rocket_tier": 2,
+   "receipt": {
+    "amount": [
+     3.37,
+     2
+    ],
+    "carry": 0.75,
+    "rev": 4,
+    "slots": [
+     0,
+     1
+    ]
+   },
+   "rocket_tier": 2,
+   "slot": 0,
+   "slots": {
+    "0": {
+     "cargo": {
+      "o011": "cargo-1"
+     },
+     "crew": [
+      "scoopie#1",
+      "haulbug#2"
+     ],
+     "cubes": 1234.0,
+     "flights": 1.0,
+     "parts": 337.0,
+     "rev": 4
+    },
+    "1": {
+     "cargo": {
+      "o011": "cargo-1"
+     },
+     "crew": [
+      "ochre-scoopie#7"
+     ],
+     "cubes": 4055.5,
+     "flights": 1.0,
+     "parts": 337.0,
+     "rev": 3
+    }
+   },
+   "travel_upgrades": {
+    "lift_strength": 2.0
+   },
+   "worlds": [
+    {
+     "planet": "verdance",
+     "slot": 0
+    },
+    {
+     "planet": "ochre",
+     "slot": 1
+    }
+   ]
+  },
+  "reference_settle": {
+   "planet": 0,
+   "slot": 0,
+   "cubes": 1234.0,
+   "parts": 337.0,
+   "carry": 0.75,
+   "kit_robots": 0,
+   "lift": 2,
+   "rocket_tier": 2,
+   "current": 0,
+   "worlds": [
+    {
+     "planet": "verdance",
+     "slot": 0
+    },
+    {
+     "planet": "ochre",
+     "slot": 1
+    }
+   ],
+   "travel_upgrades": {
+    "lift_strength": 2.0
+   },
+   "profile_rocket_tier": 2,
+   "slots": {
+    "0": {
+     "cubes": 1234.0,
+     "parts": 337.0,
+     "crew": [
+      "scoopie#1",
+      "haulbug#2"
+     ]
+    },
+    "1": {
+     "cubes": 4055.5,
+     "parts": 337.0,
+     "crew": [
+      "ochre-scoopie#7"
+     ]
+    }
+   }
+  },
+  "rows": [
+   {
+    "n": 1,
+    "tear": "enospc",
+    "notes": [
+     "[o019] travelled to 0 slot 0",
+     "[o019] xfer rc=21, next save after recovery: true, planet 0 slot 0",
+     "ERROR: Save did not reach the disk whole, the last save is kept: user://saves_o011_round/p1/profile.save.tmp",
+     "ERROR: Save did not reach the disk whole, the last save is kept: user://saves_o011_round/p1/profile.save.tmp",
+     "ERROR: Save did not reach the disk whole, the last save is kept: user://saves_o011_round/p1/slot_0.save.tmp"
+    ],
+    "op": "close-write",
+    "path": "profile.save.tmp",
+    "xfer_rc": 21,
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue_rc": 0,
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1234.0,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 0
+    },
+    "settle_rc": 0,
+    "settle_diff": []
+   },
+   {
+    "n": 2,
+    "tear": "eacces",
+    "notes": [
+     "[o019] travelled to 0 slot 0",
+     "[o019] xfer rc=21, next save after recovery: true, planet 0 slot 0"
+    ],
+    "op": "unlink",
+    "path": "profile.save.bak",
+    "xfer_rc": 21,
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue_rc": 0,
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1234.0,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 0
+    },
+    "settle_rc": 0,
+    "settle_diff": []
+   },
+   {
+    "n": 3,
+    "tear": "eacces",
+    "notes": [
+     "[o019] travelled to 0 slot 0",
+     "[o019] xfer rc=21, next save after recovery: true, planet 0 slot 0"
+    ],
+    "op": "rename",
+    "path": "profile.save",
+    "xfer_rc": 21,
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue_rc": 0,
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1234.0,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 0
+    },
+    "settle_rc": 0,
+    "settle_diff": []
+   },
+   {
+    "n": 4,
+    "tear": "eacces",
+    "notes": [
+     "[o019] travelled to 0 slot 0",
+     "[o019] xfer rc=21, next save after recovery: true, planet 0 slot 0"
+    ],
+    "op": "rename",
+    "path": "profile.save.tmp",
+    "xfer_rc": 21,
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue_rc": 0,
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1234.0,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 0
+    },
+    "settle_rc": 0,
+    "settle_diff": []
+   },
+   {
+    "n": 5,
+    "tear": "enospc",
+    "notes": [
+     "[o019] travelled to 0 slot 0",
+     "[o019] xfer rc=21, next save after recovery: true, planet 0 slot 0",
+     "ERROR: Save did not reach the disk whole, the last save is kept: user://saves_o011_round/p1/profile.save.tmp",
+     "ERROR: Save did not reach the disk whole, the last save is kept: user://saves_o011_round/p1/slot_0.save.tmp"
+    ],
+    "op": "close-write",
+    "path": "profile.save.tmp",
+    "xfer_rc": 21,
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue_rc": 0,
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1234.0,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 0
+    },
+    "settle_rc": 0,
+    "settle_diff": []
+   },
+   {
+    "n": 6,
+    "tear": "eacces",
+    "notes": [
+     "[o019] travelled to 0 slot 0",
+     "[o019] xfer rc=21, next save after recovery: true, planet 0 slot 0"
+    ],
+    "op": "unlink",
+    "path": "profile.save.bak",
+    "xfer_rc": 21,
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue_rc": 0,
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1234.0,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 0
+    },
+    "settle_rc": 0,
+    "settle_diff": []
+   },
+   {
+    "n": 7,
+    "tear": "eacces",
+    "notes": [
+     "[o019] travelled to 0 slot 0",
+     "[o019] xfer rc=21, next save after recovery: true, planet 0 slot 0"
+    ],
+    "op": "rename",
+    "path": "profile.save",
+    "xfer_rc": 21,
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue_rc": 0,
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1234.0,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 0
+    },
+    "settle_rc": 0,
+    "settle_diff": []
+   },
+   {
+    "n": 8,
+    "tear": "eacces",
+    "notes": [
+     "[o019] travelled to 0 slot 0",
+     "[o019] xfer rc=21, next save after recovery: true, planet 0 slot 0"
+    ],
+    "op": "rename",
+    "path": "profile.save.tmp",
+    "xfer_rc": 21,
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue_rc": 0,
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1234.0,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 0
+    },
+    "settle_rc": 0,
+    "settle_diff": []
+   },
+   {
+    "n": 9,
+    "tear": "enospc",
+    "notes": [
+     "[o019] travelled to 0 slot 0",
+     "[o019] xfer rc=21, next save after recovery: true, planet 0 slot 0",
+     "ERROR: Save did not reach the disk whole, the last save is kept: user://saves_o011_round/p1/slot_0.save.tmp"
+    ],
+    "op": "close-write",
+    "path": "slot_0.save.tmp",
+    "xfer_rc": 21,
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue_rc": 0,
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1234.0,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 0
+    },
+    "settle_rc": 0,
+    "settle_diff": []
+   },
+   {
+    "n": 10,
+    "tear": "eacces",
+    "notes": [
+     "[o019] travelled to 0 slot 0",
+     "[o019] xfer rc=21, next save after recovery: true, planet 0 slot 0"
+    ],
+    "op": "rename",
+    "path": "slot_0.save",
+    "xfer_rc": 21,
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue_rc": 0,
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1234.0,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 0
+    },
+    "settle_rc": 0,
+    "settle_diff": []
+   },
+   {
+    "n": 11,
+    "tear": "eacces",
+    "notes": [
+     "[o019] travelled to 0 slot 0",
+     "[o019] xfer rc=21, next save after recovery: true, planet 0 slot 0"
+    ],
+    "op": "rename",
+    "path": "slot_0.save.tmp",
+    "xfer_rc": 21,
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue_rc": 0,
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1234.0,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 0
+    },
+    "settle_rc": 0,
+    "settle_diff": []
+   },
+   {
+    "n": 12,
+    "tear": "enospc",
+    "notes": [
+     "[o019] travelled to 0 slot 0",
+     "[o019] arrival checkpoint written",
+     "[o019] xfer rc=0, next save after recovery: true, planet 0 slot 0",
+     "ERROR: Save did not reach the disk whole, the last save is kept: user://saves_o011_round/p1/profile.save.tmp"
+    ],
+    "op": "close-write",
+    "path": "profile.save.tmp",
+    "xfer_rc": 0,
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue_rc": 0,
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1234.0,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 0
+    },
+    "settle_rc": 0,
+    "settle_diff": []
+   },
+   {
+    "n": 13,
+    "tear": "eacces",
+    "notes": [
+     "[o019] travelled to 0 slot 0",
+     "[o019] arrival checkpoint written",
+     "[o019] xfer rc=0, next save after recovery: true, planet 0 slot 0"
+    ],
+    "op": "unlink",
+    "path": "profile.save.bak",
+    "xfer_rc": 0,
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue_rc": 0,
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1234.0,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 0
+    },
+    "settle_rc": 0,
+    "settle_diff": []
+   },
+   {
+    "n": 14,
+    "tear": "eacces",
+    "notes": [
+     "[o019] travelled to 0 slot 0",
+     "[o019] arrival checkpoint written",
+     "[o019] xfer rc=0, next save after recovery: true, planet 0 slot 0"
+    ],
+    "op": "rename",
+    "path": "profile.save",
+    "xfer_rc": 0,
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue_rc": 0,
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1234.0,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 0
+    },
+    "settle_rc": 0,
+    "settle_diff": []
+   },
+   {
+    "n": 15,
+    "tear": "eacces",
+    "notes": [
+     "[o019] travelled to 0 slot 0",
+     "[o019] arrival checkpoint written",
+     "[o019] xfer rc=0, next save after recovery: true, planet 0 slot 0"
+    ],
+    "op": "rename",
+    "path": "profile.save.tmp",
+    "xfer_rc": 0,
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue_rc": 0,
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1234.0,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 0
+    },
+    "settle_rc": 0,
+    "settle_diff": []
+   }
+  ]
+ }
+}
