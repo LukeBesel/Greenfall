@@ -1,0 +1,16 @@
+# C318 set A: O120's eight validated fixes as background + four single-author serious fixes under test.
+# Diff paths are produced by applycheck.sh / O120 fixes copy (see report for exact commands).
+O011 /tmp/c316d/O011_o120.diff -
+O114 /tmp/c316d/O114_o120.diff -
+O117 /tmp/c316d/O117_o120.diff -
+O024 /tmp/c316d/O024_o120.diff -
+O110 /tmp/c316d/O110_o120.diff -
+O015 /tmp/c316d/O015_o120.diff -
+O038 /tmp/c316d/O038_o120.diff -
+O113 /tmp/c316d/O113_o120.diff -
+O120 /dev/null test_opus_120
+O124 /tmp/c316d/c316_O124_1.diff test_opus_124
+O091 /tmp/c316d/c316_O091_1.diff test_opus_091
+O159 /tmp/c316d/c316_O159_1.diff test_opus_159
+O135 /tmp/c316d/c316_O135_1.diff test_opus_135 -gunit_test_name=test_c_drive_paid_then_world_backup_loads_keeps_the_drive_and_the_money
+C2316 /dev/null test_c2_316
