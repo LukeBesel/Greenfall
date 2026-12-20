@@ -1,0 +1,23 @@
+diff --git a/systems/remote_progress.gd b/systems/remote_progress.gd
+index 88cde87..7582676 100644
+--- a/systems/remote_progress.gd
++++ b/systems/remote_progress.gd
+@@ -386,12 +386,15 @@ static func away_s(w: Dictionary) -> float:
+ 	return 0.0 if is_nan(s) else clampf(s, 0.0, CAP_S)  # [O110] a NaN or non-number record pays nothing
+ 
+ 
+-## Seconds of a care package still to run on world `w`, and the seconds of it already worked.
+-## [o169] Away seconds ever credited to world `w`'s record (see add_away).
++## [o169] Away seconds ever credited to world `w`'s record (see add_away). [X016] Bounded like
++## away_s (O110): a NaN or non-number record reads 0, so it cannot carry NaN into landing_claim.
+ static func away_total(w: Dictionary) -> float:
+-	return float(w.get("away_total_s", 0.0))
++	var v: Variant = w.get("away_total_s", 0.0)
++	var s: float = float(v) if (v is float or v is int) else 0.0
++	return 0.0 if not is_finite(s) else maxf(s, 0.0)
+ 
+ 
++## Seconds of a care package still to run on world `w`, and the seconds of it already worked.
+ static func boost_left(w: Dictionary) -> float:
+ 	return maxf(0.0, float(w.get("boost_left_s", 0.0)))
+ 

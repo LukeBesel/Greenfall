@@ -1,0 +1,10 @@
+* test_gap_profile_has_real_slot_gaps
+* test_every_ambiguity_is_refused
+* test_unique_cases_with_damaged_slot_copies_still_recover
+* test_recovery_never_writes_or_changes_the_live_profile
+* test_the_flight_guard_names_the_planets_an_unlisted_slot_could_be
+* test_on_base_a_lost_index_makes_a_second_ochre_with_a_second_kit
+    [Failed]:  ARRAY([0, 1]) != ARRAY([0, 2]).
+    [Failed]:  [0.00000000000000000000] expected to equal [400.0] +/- [0.0001]:  the arrival kit paid twice
+    [Failed]:  ARRAY([0, 1]) != ARRAY([0, 2]).
+    [Failed]:  [0.00000000000000000000] expected to equal [400.0] +/- [0.0001]:  the arrival kit paid twice

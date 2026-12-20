@@ -1,0 +1,43 @@
+    [o169] clean: played away 1350 s, home slot cubes on disk 422, catch_up calls [300.0, 450.0, 600.0], claim id 3
+    [Failed]:  [421.87500000000000000000] expected to equal [1350.0] +/- [0.000001]:  every away second paid once
+* test_lost_slot_write_is_repaid_once
+    [o169] slot_lost at 1: played away 1350 s, home slot cubes on disk 422, catch_up calls [300.0, 300.0, 450.0, 600.0], claim id 3
+    [Failed]:  [421.87500000000000000000] expected to equal [1350.0] +/- [0.000001]:  slot lost at settlement 1: paid once
+    [o169] slot_lost at 2: played away 1350 s, home slot cubes on disk 422, catch_up calls [300.0, 450.0, 450.0, 600.0], claim id 3
+    [Failed]:  [421.87500000000000000000] expected to equal [1350.0] +/- [0.000001]:  slot lost at settlement 2: paid once
+    [o169] slot_lost at 3: played away 1350 s, home slot cubes on disk 422, catch_up calls [300.0, 450.0, 600.0, 600.0], claim id 3
+    [Failed]:  [421.87500000000000000000] expected to equal [1350.0] +/- [0.000001]:  slot lost at settlement 3: paid once
+* test_profile_fallback_to_backup_does_not_pay_a_stay_twice
+    [o169] profile_bak at 1: played away 1350 s, home slot cubes on disk 422, catch_up calls [300.0, 450.0, 600.0], claim id 3
+    [Failed]:  [421.87500000000000000000] expected to equal [1350.0] +/- [0.000001]:  profile .bak at settlement 1: paid once (slot 422, played 1350)
+    [o169] profile_bak at 2: played away 1350 s, home slot cubes on disk 422, catch_up calls [300.0, 450.0, 600.0], claim id 3
+    [Failed]:  [421.87500000000000000000] expected to equal [1350.0] +/- [0.000001]:  profile .bak at settlement 2: paid once (slot 422, played 1350)
+    [o169] profile_bak at 3: played away 1350 s, home slot cubes on disk 422, catch_up calls [300.0, 450.0, 600.0], claim id 3
+    [Failed]:  [421.87500000000000000000] expected to equal [1350.0] +/- [0.000001]:  profile .bak at settlement 3: paid once (slot 422, played 1350)
+* test_profile_rolled_back_to_its_departure_copy_does_not_pay_a_stay_twice
+    [o169] profile_rollback at 1: played away 1350 s, home slot cubes on disk 422, catch_up calls [300.0, 450.0, 600.0], claim id 3
+    [Failed]:  [421.87500000000000000000] expected to equal [1350.0] +/- [0.000001]:  profile rolled back at settlement 1: paid once (slot 422, played 1350)
+    [o169] profile_rollback at 2: played away 1350 s, home slot cubes on disk 422, catch_up calls [300.0, 450.0, 600.0], claim id 3
+    [Failed]:  [421.87500000000000000000] expected to equal [1350.0] +/- [0.000001]:  profile rolled back at settlement 2: paid once (slot 422, played 1350)
+    [o169] profile_rollback at 3: played away 1350 s, home slot cubes on disk 422, catch_up calls [300.0, 450.0, 600.0], claim id 3
+    [Failed]:  [421.87500000000000000000] expected to equal [1350.0] +/- [0.000001]:  profile rolled back at settlement 3: paid once (slot 422, played 1350)
+* test_lost_slot_and_profile_backup_pay_once
+    [o169] both at 1: played away 1350 s, home slot cubes on disk 422, catch_up calls [300.0, 300.0, 450.0, 600.0], claim id 3
+    [Failed]:  [421.87500000000000000000] expected to equal [1350.0] +/- [0.000001]:  slot lost + profile .bak at settlement 1: paid once
+    [o169] both at 2: played away 1350 s, home slot cubes on disk 422, catch_up calls [300.0, 450.0, 450.0, 600.0], claim id 3
+    [Failed]:  [421.87500000000000000000] expected to equal [1350.0] +/- [0.000001]:  slot lost + profile .bak at settlement 2: paid once
+    [o169] both at 3: played away 1350 s, home slot cubes on disk 422, catch_up calls [300.0, 450.0, 600.0, 600.0], claim id 3
+    [Failed]:  [421.87500000000000000000] expected to equal [1350.0] +/- [0.000001]:  slot lost + profile .bak at settlement 3: paid once
+    [Failed]:  [421.87500000000000000000] expected to equal [1350.0] +/- [0.000001]:  every away second paid once
+    [Failed]:  [421.87500000000000000000] expected to equal [1350.0] +/- [0.000001]:  slot lost at settlement 1: paid once
+    [Failed]:  [421.87500000000000000000] expected to equal [1350.0] +/- [0.000001]:  slot lost at settlement 2: paid once
+    [Failed]:  [421.87500000000000000000] expected to equal [1350.0] +/- [0.000001]:  slot lost at settlement 3: paid once
+    [Failed]:  [421.87500000000000000000] expected to equal [1350.0] +/- [0.000001]:  profile .bak at settlement 1: paid once (slot 422, played 1350)
+    [Failed]:  [421.87500000000000000000] expected to equal [1350.0] +/- [0.000001]:  profile .bak at settlement 2: paid once (slot 422, played 1350)
+    [Failed]:  [421.87500000000000000000] expected to equal [1350.0] +/- [0.000001]:  profile .bak at settlement 3: paid once (slot 422, played 1350)
+    [Failed]:  [421.87500000000000000000] expected to equal [1350.0] +/- [0.000001]:  profile rolled back at settlement 1: paid once (slot 422, played 1350)
+    [Failed]:  [421.87500000000000000000] expected to equal [1350.0] +/- [0.000001]:  profile rolled back at settlement 2: paid once (slot 422, played 1350)
+    [Failed]:  [421.87500000000000000000] expected to equal [1350.0] +/- [0.000001]:  profile rolled back at settlement 3: paid once (slot 422, played 1350)
+    [Failed]:  [421.87500000000000000000] expected to equal [1350.0] +/- [0.000001]:  slot lost + profile .bak at settlement 1: paid once
+    [Failed]:  [421.87500000000000000000] expected to equal [1350.0] +/- [0.000001]:  slot lost + profile .bak at settlement 2: paid once
+    [Failed]:  [421.87500000000000000000] expected to equal [1350.0] +/- [0.000001]:  slot lost + profile .bak at settlement 3: paid once

@@ -1,0 +1,22 @@
+diff --git a/story/goals.gd b/story/goals.gd
+index ff2412e..d8c6fa9 100644
+--- a/story/goals.gd
++++ b/story/goals.gd
+@@ -380,15 +380,11 @@ func complete(i: int) -> void:
+ 			continue
+ 		# [O234] A goal reward counts as earned but not as production: like requests, events and
+ 		# levels it must not raise the income window that the next request or event quote reads.
++		# [opus O159] (same fix) as HubPlan.grant.
+ 		if Currencies.canonical(k) == Currencies.CUBES:
+ 			GameState.award_scaled_cubes(float(r[k]))
+ 		else:
+-			if k == Currencies.CUBES:
+-				# [opus O159] A one-time reward counts toward lifetime earnings, never toward the
+-				# production rate and floor that price requests and events (as HubPlan.grant).
+-				GameState.award_scaled_cubes(float(r[k]))
+-			else:
+-				GameState.add_currency(k, BigNum.from_float(float(r[k])))
++			GameState.add_currency(k, BigNum.from_float(float(r[k])))
+ 	GameState.inc_stat("goals_completed")
+ 	if not quiet:
+ 		Audio.play("coin", 1.15, -6.0)

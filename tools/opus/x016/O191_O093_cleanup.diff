@@ -1,0 +1,13 @@
+diff --git a/audio/tunes_director.gd b/audio/tunes_director.gd
+index 81abd1c..2005d49 100644
+--- a/audio/tunes_director.gd
++++ b/audio/tunes_director.gd
+@@ -276,8 +276,6 @@ func _select_radio_song(id: String) -> void:
+ 				recent.append(id)
+ 			while recent.size() > 6:
+ 				recent.remove_at(0)
+-			if recent.is_empty() or recent[recent.size() - 1] != id:
+-				recent.append(id)  # heard again: the shuffle must not pick it next
+ 			return
+ 	_start(id, 1.5)
+ 

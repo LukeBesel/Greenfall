@@ -1,0 +1,12 @@
+* test_deliberate_and_lost_end_states_fall_into_the_reported_classes
+    [Failed]:  Unexpected Errors:
+* test_the_game_treats_a_lost_world_exactly_like_a_deleted_one
+    [Failed]:  Unexpected Errors:
+* test_a_profile_deleted_on_one_computer_and_the_other_computers_sync
+* test_a_new_game_on_one_computer_and_the_other_computers_sync
+* test_a_cloud_loss_and_a_deletion_elsewhere_give_the_other_computer_the_same_inputs
+    [Failed]:  Unexpected Errors:
+    [Failed]:  Unexpected Errors:
+Passing Tests         3
+Failing Tests         2
+Asserts           129/131

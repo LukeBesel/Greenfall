@@ -1,0 +1,22 @@
+diff --git a/robots/sphere/sphere_crew.gd b/robots/sphere/sphere_crew.gd
+index 2a9fa23..7d980b3 100644
+--- a/robots/sphere/sphere_crew.gd
++++ b/robots/sphere/sphere_crew.gd
+@@ -1232,6 +1232,8 @@ func _claim_in(from: int, hub: int, lim: float, role: String, who: String, zone:
+ 	if target >= 0 and role == "skim" and skim_band >= 0 and who != "" and zone.is_empty() and avoid.is_empty():
+ 		return _skim_near_base(from, hub, lim, who, target)
+ 	return target
++
++
+ ## [O151] The tiles of the oldest open order once it has waited ORDER_AGE_BOUND_S, else {}.
+ func _overdue_order(zone: Dictionary, avoid: Dictionary) -> Dictionary:
+ 	var oldest := INF
+@@ -1249,8 +1251,6 @@ func _overdue_order(zone: Dictionary, avoid: Dictionary) -> Dictionary:
+ 	return due
+ 
+ 
+-
+-
+ ## [O045] A Skimmer serves the water closest to the base it spawned at (Lucas, 15 Dec). The plain
+ ## search takes the water nearest the boat, so a boat works its way out along a shore or across a
+ ## lake while water beside its base is still free. A pick more than `skim_band` rings outside the

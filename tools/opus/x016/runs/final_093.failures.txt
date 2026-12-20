@@ -1,0 +1,20 @@
+* test_radio_shuffle_partial_libraries
+* test_pick_any_zero_library_returns_nothing
+* test_owned_song_with_missing_file_is_skipped_not_looped
+* test_every_owned_song_broken_falls_silent_not_locked
+* test_background_skips_broken_song_then_recovers
+* test_no_leak_pick_next_all_planets_moods
+* test_no_leak_menu_skip_play_restore
+* test_restore_after_profile_switch_drops_unowned_selection
+* test_deck_itself_does_not_recheck_ownership
+* test_moment_songs_play_unowned_by_design
+* test_background_repeats_when_one_other_song_fits
+    [Failed]:  [0.00000000000000000000] expected to equal [0.4] +/- [0.02]:  counterexample: X repeats with p = 1 - main_share
+* test_background_repeat_reachable_in_game_pool
+    [Failed]:  [0.0] expected to be > than [0.3]:  and X comes back immediately ~40% of the time
+* test_radio_shuffle_repeat_after_reselect
+    [Failed]:  ["greenfall_main"] expected to equal ["sunbaked"]:  counterexample: A plays again straight after A with B owned
+* test_coupon_collector_and_longest_wait
+    [Failed]:  [0.00000000000000000000] expected to equal [0.4] +/- [0.02]:  counterexample: X repeats with p = 1 - main_share
+    [Failed]:  [0.0] expected to be > than [0.3]:  and X comes back immediately ~40% of the time
+    [Failed]:  ["greenfall_main"] expected to equal ["sunbaked"]:  counterexample: A plays again straight after A with B owned

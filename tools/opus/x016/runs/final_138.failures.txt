@@ -1,0 +1,14 @@
+* test_orbital_replay_then_profile_2_new_campaign
+    [Failed]:  [1.0] expected to equal [2.0]:  F1 documented: a replay via Homecoming.play counts the ending again (1 -> 2)
+    [Failed]:  F1 documented: Homecoming rolls the credits again although credits_seen is true
+    [Failed]:  [1.0] expected to equal [2.0]:  F1 documented: the double count reached profile 1's world save
+* test_orbital_reload_normalises_the_count
+    [Failed]:  [1.0] expected to equal [2.0]:  the first ending itself reads 2 (mirror_stats sets 1, inc_stat adds 1)
+* test_profile_switch_during_a_replay_releases_statics
+* test_one_planet_replay_moves_the_parked_ark_then_profile_2
+    [Failed]:  ARRAY([1.0, 0.0, 2.0]) != ARRAY([40.0, 0.0, -30.0]).
+    [Failed]:  [1.0] expected to equal [2.0]:  F1 documented: a replay via Homecoming.play counts the ending again (1 -> 2)
+    [Failed]:  F1 documented: Homecoming rolls the credits again although credits_seen is true
+    [Failed]:  [1.0] expected to equal [2.0]:  F1 documented: the double count reached profile 1's world save
+    [Failed]:  [1.0] expected to equal [2.0]:  the first ending itself reads 2 (mirror_stats sets 1, inc_stat adds 1)
+    [Failed]:  ARRAY([1.0, 0.0, 2.0]) != ARRAY([40.0, 0.0, -30.0]).

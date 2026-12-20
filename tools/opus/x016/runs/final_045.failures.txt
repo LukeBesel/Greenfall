@@ -1,0 +1,6 @@
+* test_today_a_boat_works_away_from_its_base
+    [Failed]:  [0.0] expected to be > than [0.3]:  later picks lie 100+ m beyond the nearest free water to the base
+* test_closest_water_first_keeps_boats_home_for_little_lost_work
+    [Failed]:  [60] expected to be < than [60]:  less water left beside the bases after 30 min
+    [Failed]:  [0.0] expected to be > than [0.3]:  later picks lie 100+ m beyond the nearest free water to the base
+    [Failed]:  [60] expected to be < than [60]:  less water left beside the bases after 30 min

@@ -1,0 +1,112 @@
+diff --git a/autoload/SaveManager.gd b/autoload/SaveManager.gd
+index f6ed8a7..74c2ec4 100644
+--- a/autoload/SaveManager.gd
++++ b/autoload/SaveManager.gd
+@@ -124,14 +124,17 @@ func delete_profile(n: int) -> void:
+ 	if not DirAccess.dir_exists_absolute(dir):
+ 		return
+ 	var gone: Array = []
++	var newest := 0.0  # [X016] see record_erased
+ 	for nm: String in DirAccess.get_files_at(dir):
+ 		if nm.begins_with(ERASED_FILE):
+ 			continue  # [O121] the record of earlier deletions stays
++		if nm.ends_with(".save") or nm.ends_with(BACKUP_EXT) or nm.ends_with(".tmp"):
++			newest = maxf(newest, _stamp_of(dir.path_join(nm)))
+ 		DirAccess.remove_absolute(dir.path_join(nm))
+ 		if nm.ends_with(".save"):
+ 			gone.append(nm)
+ 			SteamService.on_deleted(dir.path_join(nm))
+-	record_erased(dir, gone)
++	record_erased(dir, gone, newest)
+ 
+ 
+ ## [steam] Full game, first run after the demo: carry the demo's slots over (never overwrites).
+@@ -317,6 +320,10 @@ func save_game(gather: bool = true, background: bool = false) -> bool:
+ 		if in_flight():
+ 			return false
+ 		get_tree().call_group("persist", "persist_save")
++	# [X016] A new game in an erased slot is stamped after the deletion record (to_dict adds 1 s).
++	var gone := erased_at(slot_path().get_base_dir(), slot_path().get_file())
++	if gone > 0.0 and is_finite(GameState.saved_unix) and GameState.saved_unix < gone:
++		GameState.saved_unix = gone
+ 	var d: Dictionary = GameState.to_dict()
+ 	var path: String = slot_path()
+ 	var parts := CradleMode.CampaignParts.stamp(d)
+@@ -377,17 +384,20 @@ func delete_save(s: int = -1) -> void:
+ 	RemoteProgress.forget(path)  # [O180] a slot reused by a new campaign is read again
+ 	var dir: String = path.get_base_dir()
+ 	var removed := false
++	var newest := 0.0  # [X016] the erased copies' own newest stamp (see record_erased)
+ 	if DirAccess.dir_exists_absolute(dir):
+ 		for nm: String in DirAccess.get_files_at(dir):  # or the erased game comes back from an older copy
+ 			var ext: String = nm.trim_prefix(path.get_file())
+ 			if ext != nm and (ext in [".tmp", BACKUP_EXT] or ext.begins_with(BROKEN_EXT) or (ext.begins_with(".v") and ext.substr(2).is_valid_int())):  # [O126] .broken, .broken.2, ...
++				newest = maxf(newest, _stamp_of(dir.path_join(nm)))
+ 				removed = DirAccess.remove_absolute(dir.path_join(nm)) == OK or removed
+ 	if FileAccess.file_exists(path):
++		newest = maxf(newest, _stamp_of(path))
+ 		DirAccess.remove_absolute(path)
+ 		SteamService.on_deleted(path)  # [steam]
+ 		removed = true
+ 	if removed:
+-		record_erased(dir, [path.get_file()])
++		record_erased(dir, [path.get_file()], newest)
+ 
+ 
+ ## [O121] What the player erased on purpose, kept next to the saves (and synced like one):
+@@ -397,6 +407,12 @@ func delete_save(s: int = -1) -> void:
+ const ERASED_FILE: String = "erased.save"
+ 
+ 
++## [X016] A file's saved_unix (0 when unreadable).
++static func _stamp_of(path: String) -> float:
++	var v: Variant = read_dict(path).get("saved_unix", 0.0)
++	return float(v) if _number(v) else 0.0
++
++
+ static func erased_record(dir: String) -> Dictionary:
+ 	var e: Variant = read_dict(dir.path_join(ERASED_FILE)).get("erased")
+ 	var out := {}
+@@ -412,11 +428,15 @@ static func erased_at(dir: String, name: String) -> float:
+ 	return float(erased_record(dir).get(name, 0.0))
+ 
+ 
+-static func record_erased(dir: String, names: Array) -> void:
++## [X016] `newest`: the highest saved_unix among the erased copies. O110 lets a stamp run ahead of
++## this computer's clock (a save loaded from a computer whose clock is ahead, or several saves in
++## one second), and SteamCloud treats a copy stamped after the record as live: the record is
++## never older than what it erases.
++static func record_erased(dir: String, names: Array, newest: float = 0.0) -> void:
+ 	if names.is_empty():
+ 		return
+ 	var e := erased_record(dir)
+-	var t := Time.get_unix_time_from_system()
++	var t := maxf(Time.get_unix_time_from_system(), newest if is_finite(newest) else 0.0)
+ 	for nm: String in names:
+ 		e[nm] = t
+ 	var path := dir.path_join(ERASED_FILE)
+diff --git a/systems/cradle_mode.gd b/systems/cradle_mode.gd
+index edba614..7bc8020 100644
+--- a/systems/cradle_mode.gd
++++ b/systems/cradle_mode.gd
+@@ -222,6 +222,8 @@ static func save_profile() -> bool:
+ 	DirAccess.make_dir_recursive_absolute(profile_path().get_base_dir())
+ 	# [worlds2] Steam Cloud: newest profile wins. [O110] Never behind the stamp it was loaded with.
+ 	var was: float = float(_p().get("saved_unix", 0.0))
++	if is_finite(was):  # [X016] a profile made after a deletion of this file is stamped after its record
++		was = maxf(was, SaveManager.erased_at(profile_path().get_base_dir(), PROFILE_FILE) - 1.0)
+ 	_p()["saved_unix"] = Time.get_unix_time_from_system() if not is_finite(was) else maxf(Time.get_unix_time_from_system(), was + 1.0)
+ 	var ok: bool = SaveManager.write_dict(profile_path(), to_dict())
+ 	if ok:
+@@ -881,7 +883,10 @@ static func reset_all(pilot_name: String = "") -> bool:
+ 	if persist:
+ 		var path := profile_path()
+ 		DirAccess.make_dir_recursive_absolute(path.get_base_dir())
+-		fresh["saved_unix"] = Time.get_unix_time_from_system()
++		# [X016] after the profile it replaces (O110: that stamp can be ahead of this clock), or a
++		# sync keeps the old profile as the newer one and the New Game is undone on the next start
++		var was: float = float(_p().get("saved_unix", 0.0))
++		fresh["saved_unix"] = maxf(Time.get_unix_time_from_system(), was + 1.0 if is_finite(was) else 0.0)
+ 		if not SaveManager.write_dict(path, fresh):
+ 			return false
+ 		for w: Dictionary in worlds():

@@ -1,0 +1,25 @@
+* test_now_add_away_bounds_for_injected_steps
+* test_now_stored_away_values_are_bounded
+* test_now_one_frame_cannot_carry_a_long_absence
+* test_now_migration_bounds_every_hostile_stamp
+* test_now_timers_against_a_play_clock_behind_them
+* test_now_repeated_reloads_never_pay_a_stay_twice
+    [O110] seed 110: 209 arrivals, 89 reloads, accrued 52385 s, paid 52385 s, worst over 0 s
+    [O110] seed 1101: 220 arrivals, 100 reloads, accrued 53422 s, paid 1037 s, worst over 0 s
+    [Failed]:  [1037.0] expected to equal [53422.0]:  seed 1101: every persisted second paid exactly once
+    [O110] seed 11001: 234 arrivals, 114 reloads, accrued 52622 s, paid 0 s, worst over 0 s
+    [Failed]:  [0.0] expected to equal [52622.0]:  seed 11001: every persisted second paid exactly once
+* test_now_repro_profile_write_failure_pays_a_stay_twice
+    [Failed]:  [0.0] expected to equal [600.0]:  repro_dup: the same 600 s paid on the second load
+    [Failed]:  ARRAY([600.0]) != ARRAY([600.0, 600.0]).
+* test_now_to_dict_stamp_goes_backwards_after_a_future_load
+* test_now_repro_skewed_clock_rolls_back_cloud_progress
+    [Failed]:  P2 survives only as slot_0.save.local_bak until the next replacement
+* test_rule_monotonic_stamp_keeps_the_newest_progress
+* test_now_ago_text_never_negative_or_broken
+* test_now_title_date_expression_on_far_stamps
+    [Failed]:  [1037.0] expected to equal [53422.0]:  seed 1101: every persisted second paid exactly once
+    [Failed]:  [0.0] expected to equal [52622.0]:  seed 11001: every persisted second paid exactly once
+    [Failed]:  [0.0] expected to equal [600.0]:  repro_dup: the same 600 s paid on the second load
+    [Failed]:  ARRAY([600.0]) != ARRAY([600.0, 600.0]).
+    [Failed]:  P2 survives only as slot_0.save.local_bak until the next replacement

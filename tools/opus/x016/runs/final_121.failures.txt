@@ -1,0 +1,20 @@
+    [Failed]:  Unexpected Errors:
+* test_the_game_treats_a_lost_world_exactly_like_a_deleted_one
+    [Failed]:  Unexpected Errors:
+* test_a_profile_deleted_on_one_computer_and_the_other_computers_sync
+    [Failed]:  B neither uploads nor keeps playing the erased profile
+    [Failed] 
+    [Failed]:  B keeps its copy aside, inactive
+    [Failed]:  B shows the profile deleted too
+* test_a_new_game_on_one_computer_and_the_other_computers_sync
+    [Failed] 
+* test_a_cloud_loss_and_a_deletion_elsewhere_give_the_other_computer_the_same_inputs
+    [Failed] 
+    [Failed]:  Unexpected Errors:
+    [Failed]:  Unexpected Errors:
+    [Failed]:  B neither uploads nor keeps playing the erased profile
+    [Failed]:  
+    [Failed]:  B keeps its copy aside, inactive
+    [Failed]:  B shows the profile deleted too
+    [Failed]:  
+    [Failed]:  

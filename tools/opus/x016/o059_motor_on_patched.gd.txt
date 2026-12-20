@@ -1,0 +1,10 @@
+class_name O059Motor
+extends SphereMotor
+## [X016] Adapted for a tree that already has O059 in SphereMotor: the production max_dt and step()
+## substep are used as they are; this subclass only turns the substep on (1/120 s), as the
+## original prototype did. (Original: opus/O059-6762a034 systems/opus/o059/o059_motor.gd.)
+
+
+func _init(p_surface: SphereSurface = null) -> void:
+	super._init(p_surface)
+	max_dt = 1.0 / 120.0

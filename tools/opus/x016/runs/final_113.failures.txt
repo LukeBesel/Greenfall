@@ -1,0 +1,13 @@
+* test_singleton_without_init_method
+* test_unlock_refused_by_steam_resyncs_on_next_launch
+* test_client_dies_mid_session
+* test_offline_cloud_never_replaces_or_uploads_over_unknown_copy
+* test_cloud_write_refused_keeps_local_save
+* test_cloud_disabled_for_account_at_init
+* test_quit_leaves_store_pending_on_base
+    [Failed]:  [1] expected to equal [0]:  BASE: storeStats never called before exit (O113 finding)
+* test_quit_flushes_with_fix
+* test_close_request_through_tree_base
+    [Failed]:  [1] expected to equal [0]:  BASE: nothing stored on close
+    [Failed]:  [1] expected to equal [0]:  BASE: storeStats never called before exit (O113 finding)
+    [Failed]:  [1] expected to equal [0]:  BASE: nothing stored on close

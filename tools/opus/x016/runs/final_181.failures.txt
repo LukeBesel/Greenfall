@@ -1,0 +1,17 @@
+    [Failed]:  [1700500000.0] expected to equal [1800000000.0]:  BASE: the back-filled tier gets the check time
+    [Failed]:  [1700500000.0] expected to be > than [1700500000.0]:  BASE: hex_10 is stamped after hex_50 (tier order inverted)
+* test_catch_up_unlocks_follow_catalogue_order_in_one_check
+* test_boolean_unlock_from_old_world_shows_epoch_date_base
+* test_bloom_done_without_flag_never_unlocks_base
+    [Failed]:  BASE: the district achievement can never unlock
+    [Failed]:  BASE: and stays locked
+* test_bloom_flag_without_done_pays_again_base
+    [Failed]:  ARRAY([]) != ARRAY(["first_meadow"]).
+    [Failed]:  [0.00000000000000000000] expected to equal [1800.0] +/- [0.01]:  BASE: and its 1800 cubes paid again
+* test_achievement_map_survives_v0_to_v7_byte_for_byte
+    [Failed]:  [1700500000.0] expected to equal [1800000000.0]:  BASE: the back-filled tier gets the check time
+    [Failed]:  [1700500000.0] expected to be > than [1700500000.0]:  BASE: hex_10 is stamped after hex_50 (tier order inverted)
+    [Failed]:  BASE: the district achievement can never unlock
+    [Failed]:  BASE: and stays locked
+    [Failed]:  ARRAY([]) != ARRAY(["first_meadow"]).
+    [Failed]:  [0.00000000000000000000] expected to equal [1800.0] +/- [0.01]:  BASE: and its 1800 cubes paid again
