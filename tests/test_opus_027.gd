@@ -168,3 +168,60 @@ func test_d1_patch_sweep_strands_bales_beyond_haul_reach() -> void:
 	# can_haul refuses for every base. Flip to assert_eq(stranded, 0) with the O027 D1 patch.
 	assert_gt(outside, 0, "D1 reproduces: the cleaner worked painted ground past the haul limit")
 	assert_gt(stranded, 0, "D1 reproduces: those bales lie where no Haul Bug may collect them")
+
+
+# --- D2: a cleaner's nearest-first search walks across a lake ------------------------------------
+
+## S = the yard. A lies three hexes out across a small lake (the road goes round it); B lies four
+## hexes out the other way over dry land. Returns [A, B].
+func _lake_between(cells: SphereCells, crew: SphereCrew) -> Array[int]:
+	cells.junk.fill(0.0)
+	cells.state.fill(1)
+	var to_a := crew.route(HOME, _far_toward(grid.neighbors(HOME)[0]), "clean")
+	var to_b := crew.route(HOME, _far_toward(grid.neighbors(HOME)[3]), "clean")
+	var a: int = to_a[3]
+	var b: int = to_b[4]
+	for c: int in [to_a[1], to_a[2]]:
+		for w: int in grid.cells_around(c, 1):
+			if w != HOME and w != a and w != b:
+				cells.state[w] = 5
+	for c: int in [a, b]:
+		cells.junk[c] = 1.0
+		cells.state[c] = 0
+	cells.refresh_all()
+	crew._forget_roads(HOME)
+	return [a, b]
+
+
+## The cell eight rings out in the direction of `toward` (a neighbour of the yard).
+func _far_toward(toward: int) -> int:
+	var best := -1
+	for c: int in grid.cells_around(HOME, 8):
+		if grid.distance_m(c, HOME) < 100.0:
+			continue
+		var off := grid.centers[c].angle_to(grid.centers[toward]) - grid.centers[c].angle_to(grid.centers[HOME])
+		if best < 0 or off < grid.centers[best].angle_to(grid.centers[toward]) - grid.centers[best].angle_to(grid.centers[HOME]):
+			best = c
+	return best
+
+
+func _land_steps(crew: SphereCrew, from: int, to: int) -> int:
+	return crew.route(from, to, "clean").size() - 1
+
+
+func test_d2_nearest_first_crosses_a_lake_before_dry_ground() -> void:
+	var cells := SphereCells.new(grid.cell_count())
+	var crew := _crew(cells)
+	var ab := _lake_between(cells, crew)
+	var a: int = ab[0]
+	var b: int = ab[1]
+	var road_a := _land_steps(crew, HOME, a)
+	var road_b := _land_steps(crew, HOME, b)
+	gut.p("A %d: %.0f m straight, %d land steps; B %d: %.0f m straight, %d land steps" % [a, grid.distance_m(HOME, a), road_a, b,
+		grid.distance_m(HOME, b), road_b])
+	assert_true(crew.haul_land(HOME, a).has(a), "A is joined to the yard by land (round the lake)")
+	assert_gt(road_a, road_b, "B is nearer by road")
+	var pick := crew.claim_dirty(HOME, HOME, -1, "clean", "probe")
+	# Base 6762a034: the search steps across the lake and takes A. Flip to assert_eq(pick, b) with
+	# the O027 D2 patch.
+	assert_eq(pick, a, "D2 reproduces: the hex-nearest cell across the lake wins over dry ground nearer by road")

@@ -1,0 +1,16 @@
+--- a/robots/sphere/sphere_crew.gd	2026-12-20 05:08:50.093707733 +0000
++++ b/robots/sphere/sphere_crew.gd	2026-12-20 05:08:50.104935218 +0000
+@@ -1247,7 +1247,12 @@
+ 			if (zone.is_empty() or zone.has(c)) and not avoid.has(c) and not _claimed.has(c) and float(_skip.get(c, -1.0)) < _t and wants(role, c):
+ 				if saw_water and not roads.has(c):
+ 					roads = haul_land(hub, c)
+-				if roads.is_empty() or roads.has(c) or not _local_cell(hub, c, lim, survey):
++				var local := _local_cell(hub, c, lim, survey)
++				# [O027] Painted ground past this base's haul reach (a patch running out of the
++				# region): its bales would lie where no Haul Bug of this base may collect them.
++				if role == "clean" and not local and not can_haul(hub, c):
++					pass
++				elif roads.is_empty() or roads.has(c) or not local:
+ 					if not bank_goal:
+ 						# The pickup radius also reaches beyond the counted streets.
+ 						# When all yards are awake, keep the nearest extra job in

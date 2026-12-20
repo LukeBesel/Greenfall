@@ -1,0 +1,64 @@
+diff -ru a/robots/sphere/sphere_crew.gd b/robots/sphere/sphere_crew.gd
+--- a/robots/sphere/sphere_crew.gd	2026-12-20 05:08:50.093707733 +0000
++++ b/robots/sphere/sphere_crew.gd	2026-12-20 05:08:50.096294135 +0000
+@@ -1226,6 +1226,10 @@
+ 	var area := PackedInt32Array()
+ 	var seen: Dictionary = {from: true}
+ 	var front := PackedInt32Array([from])
++	# [O027] Ground cleaners search the land joined to them first. A lake crossed hex by hex
++	# was "nearest" while the road round it ran hundreds of metres (Ochre hub 5: bales 250 m
++	# out, one Haul Bug at half its rate). Ground across water still comes, after that land.
++	var wet := PackedInt32Array()
+ 	var steps: int = 0
+ 	var depth := 0
+ 	var best := -1
+@@ -1247,7 +1251,12 @@
+ 			if (zone.is_empty() or zone.has(c)) and not avoid.has(c) and not _claimed.has(c) and float(_skip.get(c, -1.0)) < _t and wants(role, c):
+ 				if saw_water and not roads.has(c):
+ 					roads = haul_land(hub, c)
+-				if roads.is_empty() or roads.has(c) or not _local_cell(hub, c, lim, survey):
++				var local := _local_cell(hub, c, lim, survey)
++				# [O027] Painted ground past this base's haul reach (a patch running out of the
++				# region): its bales would lie where no Haul Bug of this base may collect them.
++				if role == "clean" and not local and not can_haul(hub, c):
++					pass
++				elif roads.is_empty() or roads.has(c) or not local:
+ 					if not bank_goal:
+ 						# The pickup radius also reaches beyond the counted streets.
+ 						# When all yards are awake, keep the nearest extra job in
+@@ -1272,8 +1281,14 @@
+ 					continue
+ 				seen[j] = true
+ 				if grid.distance_m(j, hub) < lim or survey.has(j) or zone.has(j) or (home and crossing.includes(j)):
+-					nxt.append(j)
++					if role == "clean" and cells.state[j] == 5 and cells.state[c] != 5:
++						wet.append(j)
++					else:
++						nxt.append(j)
+ 		front = nxt
++		if front.is_empty() and not wet.is_empty():
++			front = wet
++			wet = PackedInt32Array()
+ 		depth += 1
+ 		if depth >= cost:
+ 			break
+diff -ru a/tests/test_opus_027.gd b/tests/test_opus_027.gd
+--- a/tests/test_opus_027.gd	2026-12-20 05:08:50.095015644 +0000
++++ b/tests/test_opus_027.gd	2026-12-20 05:08:50.097613113 +0000
+@@ -166,8 +166,8 @@
+ 		limit, stranded, int(crew.units[1]["log"]["hauled"])])
+ 	# Base 6762a034: the cleaner follows the painted patch out of its region and leaves bales that
+ 	# can_haul refuses for every base. Flip to assert_eq(stranded, 0) with the O027 D1 patch.
+-	assert_gt(outside, 0, "D1 reproduces: the cleaner worked painted ground past the haul limit")
+-	assert_gt(stranded, 0, "D1 reproduces: those bales lie where no Haul Bug may collect them")
++	assert_eq(outside, 0, "D1 fixed: no painted ground past the haul limit is worked")
++	assert_eq(stranded, 0, "D1 fixed: every bale lies where a Haul Bug may collect it")
+ 
+ 
+ # --- D2: a cleaner's nearest-first search walks across a lake ------------------------------------
+@@ -224,4 +224,4 @@
+ 	var pick := crew.claim_dirty(HOME, HOME, -1, "clean", "probe")
+ 	# Base 6762a034: the search steps across the lake and takes A. Flip to assert_eq(pick, b) with
+ 	# the O027 D2 patch.
+-	assert_eq(pick, a, "D2 reproduces: the hex-nearest cell across the lake wins over dry ground nearer by road")
++	assert_eq(pick, b, "D2 fixed: dry ground nearer by road comes before a cell across the lake")

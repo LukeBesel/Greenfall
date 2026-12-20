@@ -31,5 +31,6 @@ case "$1" in
 	age)
 		for a in 0 10 30; do run age${a}_v1 verdance 1 --o027-age=$a:60 --o027-only=2:1,3:1,6:1,12:3; done ;;
 	d1)  # a painted strip from a far yard to 140 m past its region (zone limit + 80 m)
-		run d1_v1 verdance 1 --o027-strip=426 --o027-only=1:1,2:1 --o027-keep=1.0 ;;
+		run d1_v1 verdance 1 --o027-strip=426 --o027-only=1:1,2:1 --o027-keep=1.0
+		run d1s_v1 verdance 1 --o027-strip=426 --o027-only=1:1 --o027-keep=0.0 --o027-seeds=1 ;;
 esac

@@ -86,7 +86,8 @@ func run(cfg: Dictionary) -> Dictionary:
 			c0 = nxt
 			strip.append(c0)
 		for sc: int in strip:
-			if cells.state[sc] == 0 and cells.junk[sc] <= SphereCells.CLEAN_LEFT:
+			if cells.state[sc] <= 1 and not cells.has_flag(sc, SphereCells.F_HUB):
+				cells.set_state(sc, 0)  # a thinned (keep < 1) map cleaned it: dirty again
 				cells.set_junk(sc, 1.0)
 			if cells.is_dirty(sc):
 				crew.set_zone_cell("clean", sc, true)
