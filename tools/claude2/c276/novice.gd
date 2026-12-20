@@ -27,15 +27,16 @@ static var fails: Array[String] = []
 static var step_times: Array = []
 static var control := false
 # [C279] every distinct instruction shown, and every action the walker pressed (by the input map)
-static var said: Array = []
-static var pressed: Array = []
-static var _seen := {}
+static var watch: Watch
 const WATCH := ["scoop", "cube", "interact", "drop", "jump", "open_upgrades", "open_globe", "open_command",
 	"toggle_goals", "lens_view", "pause", "open_radio", "glim_scan", "boost", "move_forward", "ui_cancel"]
 
 
 class Watch extends Node:
 	var last: Dictionary = {}
+	var said: Array = []
+	var pressed: Array = []
+	var _seen := {}
 
 	func _input(e: InputEvent) -> void:
 		for a: String in WATCH:
@@ -92,7 +93,7 @@ static func run(so: SliceOrbit) -> void:
 		print("%s FAIL: no world" % TAG)
 		W._tree.quit(1)
 		return
-	var watch := Watch.new()
+	watch = Watch.new()
 	watch.process_mode = Node.PROCESS_MODE_ALWAYS
 	W._tree.root.add_child(watch)
 	print("%s bound after %.1f s wall, mode %s" % [TAG, (Time.get_ticks_msec() - t_wall) / 1000.0, "control" if control else "wrong visits"])
@@ -556,6 +557,6 @@ static func _finish() -> void:
 		if f:
 			f.store_string(JSON.stringify({"control": control, "visits": visits, "steps": step_times, "fails": all,
 				"walk_fails": W._fails, "final": _snap(), "times": W._times,
-				"said": said, "pressed": pressed, "glyphs": _glyphs(), "extra": extra}, " "))
+				"said": watch.said if watch else [], "pressed": watch.pressed if watch else [], "glyphs": _glyphs(), "extra": extra}, " "))
 	print("%s visits %d, fails %d: %s" % [TAG, visits.size(), all.size(), "PASS" if all.is_empty() else "FAIL: " + "; ".join(all)])
 	W._tree.quit(0 if all.is_empty() else 1)

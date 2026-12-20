@@ -27,7 +27,9 @@ var _last := {}
 var _spent: Array = []
 var _next_poll := 0.0
 var _marks := {}
-var _toasts: Array[String] = []
+var _toasts: Array = []
+var _t_last_i := 0.0  # instructions only (card, situation, bar, hint/story/goal toasts)
+var _igaps: Array = []
 var _wend_seen := false
 
 
@@ -48,10 +50,11 @@ func _ready() -> void:
 	nb.world_space = true
 	(w.get("patch") as Patch).input = nb
 	w.set("bot", nb)
-	EventBus.toast.connect(func(t: String, _k: String) -> void: _toasts.append(t))
+	EventBus.toast.connect(func(t: String, k: String) -> void: _toasts.append([t, k]))
 	EventBus.robot_built.connect(func(n: String) -> void: _ev("robot", n))
 	EventBus.upgrade_bought.connect(func(id: String, lv: int) -> void: _ev("upgrade", "%s %d" % [id, lv]))
 	_t_last = _now()
+	_t_last_i = _now()
 	print("[c278] spend %s, cap %.0f min, t0 %.1f" % [spend, minutes, _now()])
 
 
@@ -63,8 +66,13 @@ func _ev(kind: String, what: String) -> void:
 	_events.append({"t": snappedf(_now(), 0.1), "kind": kind, "what": what})
 
 
-func _prompt(src: String, text: String) -> void:
+func _prompt(src: String, text: String, instr := true) -> void:
 	var t := _now()
+	if instr:
+		var gi := t - _t_last_i
+		if gi >= 1.0:
+			_igaps.append({"from": snappedf(_t_last_i, 0.1), "s": snappedf(gi, 0.1), "card": str(ob.current().get("id", "")), "ended_by": src, "text": text.left(90)})
+		_t_last_i = t
 	var g := t - _t_last
 	if g >= 1.0:
 		_gaps.append({"from": snappedf(_t_last, 0.1), "s": snappedf(g, 0.1), "card": str(ob.current().get("id", "")), "ended_by": src, "text": text.left(90)})
@@ -130,8 +138,8 @@ func _process(_d: float) -> void:
 		_cards.append({"t": snappedf(t, 0.1), "id": cid, "title": str(tx[0])})
 		_marks["_card"] = cid
 		print("[c278] t=%.1f min card %s '%s' cubes %d parts %d" % [t / 60.0, cid, tx[0], int(GameState.get_currency("cubes").to_float()), int(_parts())])
-	for x: String in _toasts:
-		_prompt("toast", x)
+	for x: Array in _toasts:
+		_prompt("toast:" + str(x[1]), str(x[0]), str(x[1]) in ["hint", "story", "goal"])
 	_toasts.clear()
 	if cid == "wend_approach" and not _wend_seen:
 		_wend_seen = true
@@ -142,9 +150,11 @@ func _process(_d: float) -> void:
 		_finish()
 
 
-func _summ(lo: float, hi: float) -> Dictionary:
+func _summ(lo: float, hi: float, src: Array = []) -> Dictionary:
+	if src.is_empty():
+		src = _gaps
 	var gs: Array = []
-	for g: Dictionary in _gaps:
+	for g: Dictionary in src:
 		if float(g.from) >= lo and float(g.from) < hi:
 			gs.append(g)
 	var tail := hi - _t_last if _t_last < hi and _t_last >= lo else 0.0
@@ -159,13 +169,13 @@ func _summ(lo: float, hi: float) -> Dictionary:
 
 
 ## Card silence: for each card, the longest stretch on it with no prompt at all.
-func _card_silence() -> Array:
+func _card_silence(src: Array) -> Array:
 	var out: Array = []
 	for i: int in _cards.size():
 		var c: Dictionary = _cards[i]
 		var t1 := float(_cards[i + 1].t) if i + 1 < _cards.size() else _now()
 		var best := 0.0
-		for g: Dictionary in _gaps:
+		for g: Dictionary in src:
 			if float(g.from) >= float(c.t) and float(g.from) < t1:
 				best = maxf(best, float(g.s))
 		out.append({"id": c.id, "at_min": snappedf(float(c.t) / 60.0, 0.01), "on_s": snappedf(t1 - float(c.t), 0.1), "longest_silence_s": snappedf(best, 0.1)})
@@ -178,9 +188,10 @@ func _finish() -> void:
 	var wend := float(_marks.get("wend_at", _now()))
 	var res := {"spend": spend, "spent": _spent, "marks": _marks, "end_min": snappedf(_now() / 60.0, 0.01),
 		"before_wend": _summ(0.0, wend), "on_wend": _summ(wend, _now()) if _marks.has("wend_at") else {},
-		"cards": _card_silence(), "events": _events, "gaps": _gaps, "said_n": _seen.size()}
+		"before_wend_instr": _summ(0.0, wend, _igaps), "on_wend_instr": _summ(wend, _now(), _igaps) if _marks.has("wend_at") else {},
+		"cards": _card_silence(_gaps), "cards_instr": _card_silence(_igaps), "events": _events, "gaps": _gaps, "igaps": _igaps, "said_n": _seen.size()}
 	var f := FileAccess.open(out_path, FileAccess.WRITE)
 	f.store_string(JSON.stringify(res, " "))
 	f.close()
-	print("[c278] RESULT spend=%s wend_at=%.2f min wend_done=%s before=%s" % [spend, wend / 60.0, str(_marks.get("wend_done", "-")), JSON.stringify(res.before_wend)])
+	print("[c278] RESULT spend=%s wend_at=%.2f min wend_done=%s before=%s instr=%s" % [spend, wend / 60.0, str(_marks.get("wend_done", "-")), JSON.stringify(res.before_wend), JSON.stringify(res.before_wend_instr)])
 	get_tree().quit()

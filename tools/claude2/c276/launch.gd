@@ -21,6 +21,10 @@ func _process(_d: float) -> bool:
 		var dh0: Node = root.get_node("DevHooks")
 		var path0 := str((dh0.get("args") as Dictionary).get("c2-run", "res://tools/claude2/c276/novice.gd"))
 		var sc0: GDScript = load(path0)
+		if sc0 == null or not sc0.can_instantiate():  # a broken runner must not hold a Godot slot
+			print("[c276] FAIL: runner %s does not compile" % path0)
+			quit(2)
+			return false
 		sc0.call("arm")
 	if _t % 30 != 0:
 		return false
