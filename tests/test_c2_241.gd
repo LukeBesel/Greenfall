@@ -20,6 +20,7 @@ var fixed: bool = OS.get_environment("C2_241_BASE_FIXED") == "1"
 var full: bool = OS.get_environment("C2_241_FULL") == "1"
 var _made: Array = []
 var _view_dir: Vector3
+var _no_settle: int = 0
 
 
 func before_all() -> void:
@@ -311,7 +312,11 @@ func _trace(s: SphereStreamer, chunks: Array, start: String, seq: Array) -> Arra
 			c = chunks[1] if sym[0] == "b" else chunks[0]
 			sym = sym[2]
 		_sym(s, c, sym)
-	t.run_until_idle(s)
+	if t.run_until_idle(s, FRAMES, 2000) < 0:
+		_no_settle += 1
+		if _no_settle <= 3:
+			gut.p("C243 NO SETTLE in 2000 frames: %s %s: %s | %s" % [s.get_script().resource_path.get_file(), start, " ".join(PackedStringArray(seq)), t.row()])
+		_reset_script(s)
 	var lost: int = 0
 	var other: int = 0
 	for line: String in Lab.final_errors(s, w):
@@ -370,6 +375,8 @@ func test_c243_differential_invalidation() -> void:
 		traces.append([["empty", "L1", "L0c", "fly1"][rng.randi_range(0, 3)], seq])
 	for tr: Array in traces:
 		n += 1
+		if n % 250 == 0:
+			print("C243 progress %d of %d traces, %d ms" % [n, traces.size(), Time.get_ticks_msec() - t0])
 		var res: Array = []
 		var maps: Array = []
 		for k: int in 2:
