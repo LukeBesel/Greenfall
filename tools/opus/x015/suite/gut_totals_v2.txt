@@ -1,0 +1,10 @@
+Tests              3659
+Passing Tests      3652
+Failing Tests         5
+Risky/Pending         2
+Asserts           701762/701791
+Time              911.542s
+
+
+[31m---- 5 failing tests ----
+[0m

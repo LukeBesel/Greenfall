@@ -1,0 +1,141 @@
+diff --git a/planet/bellford/bellford.gd b/planet/bellford/bellford.gd
+index dea107e..480a2c5 100644
+--- a/planet/bellford/bellford.gd
++++ b/planet/bellford/bellford.gd
+@@ -438,9 +438,11 @@ func _dry_line(pos: Vector3, goal: Vector3, cell: int) -> bool:
+ ## Surveys and hand deliveries keep their own destination. Only the
+ ## approach, crossing and dry bends along the way belong to Bellford.
+ static func bank_leg(world: Node, goal: Vector3) -> Vector3:
+-	if not active() or not bridge_fixed() or not inst.bridge or not inst.so or inst.so != world.get("orbit"):
++	if not active() or not inst.bridge or not inst.so or inst.so != world.get("orbit"):
+ 		return goal
+ 	var at := (world.get("patch") as Patch).global_position
++	if not bridge_fixed():
++		return inst.broken_leg(at, goal)
+ 	var east := on_east(goal)
+ 	if on_east(at) != east or deck_at(at):
+ 		var hop := inst.crossing_target({"bank": "east" if east else "west"}, at)
+@@ -459,19 +461,40 @@ func crossing_target(task: Dictionary, pos: Vector3) -> Dictionary:
+ 		bank = "west"
+ 	var east := bank == "east"
+ 	var district := BellfordRiver.to_site(geo, pos)
++	if not bridge_fixed() and not east and inland() and on_east(pos):
++		# Across a broken bridge: the same dry way round to the controls as a paid repair.
++		return {"to": "place", "pos": broken_leg(pos, spot), "row": []}
+ 	if bridge_fixed():
+ 		var turn := _bridge_turn(district, east, deck_at(pos))
+ 		if not turn.is_empty():
+ 			var aim := world_at(turn.point)
+ 			return {"to": "place", "pos": _bank_target(pos, aim) if turn.approach else aim, "row": []}
+ 	if not east and district.length() > float(cfgv("city_r_m", 430.0)) - 15.0:
+-		return {"to": "place", "pos": world_at(Vector2.ZERO), "row": []}
++		return {"to": "place", "pos": broken_leg(pos, world_at(Vector2.ZERO)), "row": []}
+ 	if east and not BellfordRiver.in_east_town(geo, district):
+ 		return {"to": "place", "pos": world_at(BellfordRiver.east_core(geo)), "row": []}
+ 	return {"to": "hex", "row": []}
+ 
+ 
+ 
++## With the bridge down, a west-bank goal seen from the east bank leads over dry
++## ground to the repair controls (the way the first walk already goes). One shared
++## goal keeps the beam, Juno, the route badge and the home badge on one bearing.
++func broken_leg(pos: Vector3, goal: Vector3) -> Vector3:
++	if bridge_fixed() or not inland():
++		return goal
++	var panel := repair_spot()
++	if on_east(pos) and not on_east(goal) and panel != Vector3.ZERO:
++		goal = panel
++	# Past the river's end the half-plane can call Lumi "west" with water still between.
++	return _bank_target(pos, goal, true)
++
++
++## The banks reach past the city circle into the east town (as _split_banks).
++func _in_banks(p: Vector2) -> bool:
++	return p.length() <= float(cfgv("city_r_m", 430.0)) or BellfordRiver.in_east_town(geo, p)
++
++
+ ## Share the ramp geometry without replacing the mission's cached bank path.
+ func _bridge_turn(district: Vector2, east: bool, on_deck: bool) -> Dictionary:
+ 	var span: Dictionary = geo["bridge"]
+@@ -507,8 +530,7 @@ func compass_turn(pos: Vector3, goal: Vector3) -> Vector3:
+ 		return goal
+ 	var start := BellfordRiver.to_site(geo, pos)
+ 	var end := BellfordRiver.to_site(geo, goal)
+-	var radius := float(cfgv("city_r_m", 430.0))
+-	if start.length() > radius or end.length() > radius:
++	if not _in_banks(start) or not _in_banks(end):
+ 		return goal
+ 	var west := BellfordRiver.west(geo, start)
+ 	var going_east := not BellfordRiver.west(geo, end)
+@@ -516,7 +538,9 @@ func compass_turn(pos: Vector3, goal: Vector3) -> Vector3:
+ 		return goal
+ 	if not bridge_fixed():
+ 		var panel := repair_spot()
+-		return panel if west and panel != Vector3.ZERO else goal
++		if panel == Vector3.ZERO:
++			return goal
++		return panel if west else broken_leg(pos, goal)
+ 	var turn := _bridge_turn(start, going_east, deck_at(pos))
+ 	if turn.is_empty():
+ 		return goal
+diff --git a/story/objectives.gd b/story/objectives.gd
+index 737c533..a8a5442 100644
+--- a/story/objectives.gd
++++ b/story/objectives.gd
+@@ -2830,11 +2830,9 @@ func waypoint_target() -> Variant:
+ 	if not sit.is_empty():
+ 		# Follow the selected scale, including a working outpost. Hand
+ 		# deliveries from the east bank need the ramp before the scale.
+-		if situation_to == "depot" and sit[0] is Vector3 and Bellford.active():
+-			var sites := OrbitSites.of(world)
+-			if not sites or not sites.purpose or sites.purpose.hud_site() == 0:
+-				return Bellford.bank_leg(world, sit[0])
+-		return sit[0]
++		if situation_to == "depot":
++			return _bank_safe(sit[0], true)
++		return _bank_safe(sit[0])
+ 	var def := current()
+ 	var stt: Dictionary = step_target(def)
+ 	var pos: Variant = stt.get("pos", null)
+@@ -2855,7 +2853,26 @@ func waypoint_target() -> Variant:
+ 			pos = trash_beam()  # [clarity] nothing to pick up round Lumi and no hex to finish: the nearest place with trash he can take
+ 	if pos == null and is_lost() and needs_home():  # [v3clear] lost on the way home: the beam stands on home (a place, owner #37)
+ 		pos = away_rocket() if away_rocket() is Vector3 else home_pos()  # [v6pace] from a far base home is a rocket hop
+-	return pos
++	elif def.get("type", "") == "river":
++		return pos  # Bellford.crossing_target already chose the dry leg.
++	return _bank_safe(pos)
++
++
++## Any place across the Wend at home: the ramp (or, with the bridge down, the dry
++## way round to its controls), never a straight line over the water. Hand
++## deliveries from the east bank also keep the bank's own dry bends.
++func _bank_safe(pos: Variant, same_bank := false) -> Variant:
++	if not pos is Vector3 or not Bellford.active():
++		return pos
++	var sites := OrbitSites.of(world)
++	if sites and sites.purpose and sites.purpose.hud_site() != 0:
++		return pos
++	var pilot := world.get("patch") as Patch
++	# With the bridge down every leg is checked: past the river's end the
++	# half-plane calls both sides "west" with the water still between.
++	if not same_bank and Bellford.bridge_fixed() and (pilot == null or Bellford.on_east(pilot.global_position) == Bellford.on_east(pos)):
++		return pos
++	return Bellford.bank_leg(world, pos)
+ 
+ 
+ ## [beam] Owner, 8 Dec: the beam points only when there is a mission to walk to. Nothing to walk
+diff --git a/tests/test_guide_clarity.gd b/tests/test_guide_clarity.gd
+index d86c261..4704c37 100644
+--- a/tests/test_guide_clarity.gd
++++ b/tests/test_guide_clarity.gd
+@@ -922,6 +922,9 @@ func test_recycler_pays_the_last_bridge_part_between_guide_updates() -> void:
+ 	var town: Bellford = autofree(Bellford.new())
+ 	Bellford.inst = town
+ 	town.geo = BellfordRiver.frame(Vector3.UP, 1840.0)
++	# [o072] A real Bellford always has its river line (BellfordRiver.carve); the bank checks need it.
++	# Lumi stands at the site centre, on the pad's (west) bank, 160 m short of the river.
++	town.geo.merge({"N": Vector2.RIGHT, "T": Vector2.DOWN, "D": 160.0, "A": 0.0, "L": 520.0, "hw": 15.0})
+ 	town.so = autofree(SliceOrbit.new())
+ 	town.so.globe = autofree(OrbitPlanet.new())
+ 	town.so.globe.shore_v = 5

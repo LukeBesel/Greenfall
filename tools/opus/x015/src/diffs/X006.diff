@@ -1,0 +1,39 @@
+--- a/robots/sphere/sphere_fleet.gd
++++ b/robots/sphere/sphere_fleet.gd
+@@ -67,7 +67,22 @@ func bay_orders() -> Dictionary:
+ 	return GameState.flags.get("bay_orders_" + PlanetSteps.planet(), {})
+ 
+ 
++## [X006] The planet's fleet cap: the same number the Fabricator stops at (98 on Verdance),
++## read from the planet's globe spec (the live globe is generated from it).
++## Every new robot needs room under it as well as under its Bay's job crew limit. A paid Bay
++## order is checked when it is placed; at release it may still go one over (release_role), so
++## each Bay adds at most one robot past either limit. Nothing removes a robot already here.
++func planet_cap() -> int:
++	var freq := int(GlobeSpec.of(PlanetSteps.planet()).frequency)
++	return BotFabricator.cap_for_cells(GlobeSpec.cells_for(freq)) if crew != null else 0
++
++
+ func build_block_reason(type_id: String) -> String:
++	# The one Parts Finder is not a crew robot and stays exempt.
++	var cap := planet_cap()
++	if type_id != "finder" and cap > 0 and robot_total() >= cap \
++			and PlanetRobots.allowed_here(type_id, count(type_id)) and Research.robot_unlocked(type_id):
++		return tr("No room for more robots.")
+ 	if type_id == "finder":
+ 		if count(type_id) > 0:
+ 			return tr("Your Parts Finder is already on duty.")
+--- a/tests/test_bot_fabricator.gd
++++ b/tests/test_bot_fabricator.gd
+@@ -911,7 +911,10 @@ func test_verdance_full_line_stops_speed_purchases_but_not_local_hires() -> void
+ 	for count: int in [98, 99]:
+ 		if count == 99:
+ 			f.set_paused(true)
+-			assert_not_null(fleet.build("scoopie", Vector3.ZERO), "the local cleaner slot is still open")
++			# [X006] The planet cap holds at the bench too; only a paid Bay order goes one over.
++			assert_null(fleet.build("scoopie", Vector3.ZERO), "no new hire past the planet cap")
++			assert_eq(fleet.build_block_reason("scoopie"), tr("No room for more robots."))
++			fleet.crew.spawn("scoopie", 0, 100)  # stands in for that one paid Bay robot
+ 		assert_eq(f.fleet_size(), count)
+ 		var cubes := GameState.get_currency("cubes").to_float()
+ 		var parts := GameState.get_currency("parts").to_float()

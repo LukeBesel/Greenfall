@@ -1,0 +1,29 @@
+diff --git a/robots/fleet.gd b/robots/fleet.gd
+index 2f4d89b..7fc9a2c 100644
+--- a/robots/fleet.gd
++++ b/robots/fleet.gd
+@@ -157,7 +157,8 @@ func build_block_reason(type_id: String) -> String:
+ 		# local hiring slots. A maxed base has no further upgrade to offer.
+ 		var n := crew_size(crew_of_type(type_id))
+ 		var cap := crew_cap()
+-		if n > cap or base_level() >= (Hub._hub_cfg()["levels"] as Array).size():
++		var top := (Hub._hub_cfg()["levels"] as Array).size()
++		if base_level() >= top or n >= crew_cap_at(top):
+ 			return tr("No room for more robots.")
+ 		return tr("Crew full (%d/%d): upgrade the base") % [n, cap]
+ 	if not GameState.can_afford("parts", build_parts(type_id)):  # [ui2] builds cost Parts + cubes
+diff --git a/tests/test_crew_handoff.gd b/tests/test_crew_handoff.gd
+index fe7d3bd..1d72efb 100644
+--- a/tests/test_crew_handoff.gd
++++ b/tests/test_crew_handoff.gd
+@@ -1041,7 +1041,9 @@ func test_local_hiring_distinguishes_full_overflow_and_max_level() -> void:
+ 	BotFabricator.spawn_on_globe(crew, [{"cell": HOME}], "scoopie", 0)
+ 	assert_eq(fleet.crew_size("clean"), cap + 1)
+ 	assert_false(fleet.can_build("scoopie"))
+-	assert_eq(fleet.build_block_reason("scoopie"), "No room for more robots.")
++	# [o065] Over the cap below the top level an upgrade still opens room, so the reason says so
++	# (was "No room for more robots.", which told the player nothing would help).
++	assert_eq(fleet.build_block_reason("scoopie"), "Crew full (%d/%d): upgrade the base" % [cap + 1, cap])
+ 	assert_string_contains(BenchBots.counter(fleet), "CLEANERS %d (FULL)" % (cap + 1))
+ 	assert_string_contains(BenchBots.counter(fleet), "HAULERS 0/%d" % cap)
+ 	var row := _build_row(fleet, "build_scoopie")

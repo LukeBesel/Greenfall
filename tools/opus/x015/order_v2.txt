@@ -1,0 +1,155 @@
+# X015 all_ready_v2 order. id | group | source (relative = /home/claude/x008/tools/opus/x008/src/ at X008 fb8ffac; absolute = this branch tools/opus/x015/src/) | origin branch | loose
+O222|1 blocker|/home/claude/x015/tools/opus/x015/src/diffs/X001_with_O222.diff|X001 (O222+X001) replaces O222|
+O011|2 save|all/T_O236__o236_patches_O011.diff|O236 (verbatim O011)|
+O126a|2 save|all/X_O126_savemanager.diff|O126|
+O126b|2 save|all/X_O126_on_O011.diff|O126|
+O012p1|2 save|all/T_O236__o236_patches_O012p1.diff|O236 (verbatim O012 part 1)|
+O125|2 save|all/T_O236__o236_patches_O125onO012p1.diff|O236 (= O125 tools/opus/o125/o125_on_o012_part1.diff)|
+O218A|2 save|all/T_O218__o218_read_newer_profile_tmp_on_o012_part1.diff|O218|
+O218B|2 save|all/X_O218B_write_hardening.diff|O218 (o218_both.diff first hunk)|
+O219|2 save|all/T_O219__o219_migration_completes.diff|O219|
+O015|2 save|all/T_O236__o236_patches_O015.diff|O236|
+O024|2 save|all/T_O236__o236_patches_O024.diff|O236|
+O124|2 save|all/T_O236__o236_patches_O124.diff|O236|
+O135|2 save|all/T_O236__o236_patches_O135.diff|O236|
+O029|2 save|all/T_O236__o236_extra_O029onO011.diff|O236 (O029 rebased on O011)|
+O236|2 save|all/T_O236__o236_extra_O236_select_world_on_O011_O029.diff|O236|
+O114|2 save|/home/claude/x015/tools/opus/x015/src/xfix/O114_fixed.diff|X013 replaces O114|
+O110|2 save|all/T_O110__o110_o110.diff|O110|
+O169|2 save|all/O169__O169__01.diff|O169|loose
+O121|2 save|all/O121__O121__01.diff|O121|loose
+O122|2 save|all/T_O122__o122_proposal.diff|O122|
+O123|2 save|all/O123__O123__01.diff|O123|loose
+O122f+O123f|2 save|all/X_O122_O123_new_files.diff|O122 systems/opus/o122/recovery_candidates.gd + O123 systems/opus/o123/index_recovery.gd as systems/profile_index_recovery.gd (new files the two diffs preload)|
+O180|2 save|all/T_O180__o180_o180.diff|O180|loose
+O207|2 save|all/O207__O207__01.diff|O207|
+O209|2 save|all/O209__O209__01.diff|O209|
+O217|2 save|fixed/O217_on_O126.diff|O217 (rebased here, X008)|
+O170|2 save|fixed/O170_on_O121.diff|O170 (rebased on O121 here, X008)|
+O190|2 save|all/O190__O190__01.diff|O190|
+O111|2 save|all/T_O111__o111_determinism_fix.diff|O111|
+O115|2 save|all/O115__O115__01.diff|O115|
+O116|2 save|all/O116__O116__01.diff|O116|
+O212|2 save|all/O212__O212__01.diff|O212|
+O211|2 save|all/O211__O211__01.diff|O211|
+O021|3 money|all/O021__O021__01.diff|O021|loose
+O159|3 money|all/O159__O159__01.diff|O159|
+O181|3 money|all/O181__O181__01.diff|O181 (O181-O185 incl. O184 final Bloom)|
+O113|2 save|all/O113__O113__01.diff|O113|loose
+O234|3 money|all/O234__O234__01.diff|O234|loose
+O009|3 money|all/O009__O009__01.diff|O009|
+O138|3 money|all/O138__O138__01.diff|O138|loose
+O140|3 money|all/T_O140__o140_restored_due.diff|O140|
+O055|3 money|all/O055__O055__01.diff|O055 (Patch A)|loose
+O007|4 guide|all/T_O237__o237_patches_O007.diff|O237 (verbatim O007)|
+O035|4 guide|all/T_O237__o237_patches_O035.diff|O237 (recount of O035)|
+O037|4 guide|all/T_O237__o237_patches_O037.diff|O237|
+O063|4 guide|all/T_O237__o237_patches_O063.diff|O237|
+O069|4 guide|all/T_O237__o237_patches_O069.diff|O237|
+O237|4 guide|all/T_O237__o237_patches_src_O237_owed_gift_on_O069.diff|O237|
+O075a|4 guide|all/T_O237__o237_patches_O075a.diff|O237|
+O075b|4 guide|all/T_O237__o237_patches_O075b.diff|O237|
+O080|4 guide|/home/claude/x015/tools/opus/x015/src/xfix/O080_fixed.diff|X013 replaces O237|
+O132|4 guide|all/T_O237__o237_patches_O132.diff|O237 (re-derived)|
+O001+O134|4 guide|all/T_O237__o237_patches_src_O001xO134.diff|O237 (merge)|
+O071|4 guide|/home/claude/x015/tools/opus/x015/src/xfix/O071_fixed.diff|X013 replaces O071|
+O072|4 guide|/home/claude/x015/tools/opus/x015/src/xfix/O072_fixed.diff|X013 replaces O072|
+O073|4 guide|all/O073__O073__01.diff|O073|
+O144|4 guide|all/M_O144.diff|/mnt/project-files/opus/o144|loose
+O145|4 guide|fixed/O145_on_O073.diff|/mnt/project-files/opus/o145 (rebased here, X008)|
+O061|4 guide|all/O061__O061__01.diff|O061|
+O065a|4 guide|all/O065__O065__01.diff|O065|
+O065b|4 guide|/home/claude/x015/tools/opus/x015/src/xfix/O065b_fixed.diff|X013 replaces O065|
+O078|4 guide|/home/claude/x015/tools/opus/x015/src/xfix/O078_fixed.diff|X011 replaces O078|
+O079|4 guide|all/O079__O079__01.diff|O079|
+O100|4 guide|all/O100__O100__01.diff|O100|
+O196|4 guide|all/T_O196__o196_fix.patch|O196|
+O197|4 guide|all/O197__O197__01.diff|O197|
+O198|4 guide|all/O198__O198__01.diff|O198|
+O199|4 guide|all/T_O199__o199_events_hint_refresh.diff|O199|
+O193|4 guide|all/O193__O193__01.diff|O193|
+O203|4 guide|all/O201__O203__01.diff|O201 (docs/opus/O203.md)|
+O223|4 guide|all/T_O223__o223_O223_events_pause_in_hop.diff|O223|
+O002|4 guide|all/O002__O002__01.diff|O002|
+O091|4 guide|all/O091__O091__01.diff|O091|
+O093|4 guide|fixed/O093__O093__01.diff|O093|
+O074|4 guide|fixed/O074_seed_only.diff|O074 (rebased here, X008)|
+O099a|4 guide|all/O099__O099__01.diff|O099|
+O099b|4 guide|all/O099__O099__02.diff|O099|
+O099c|4 guide|all/O099__O099__03.diff|O099|
+O102|4 guide|all/O102__O102__01.diff|O102|
+O103|4 guide|all/O103__O103__01.diff|O103|
+O107|4 guide|all/O107__O107__01.diff|O107|
+O097|4 guide|all/O097__O097__01.diff|O097|
+O157|4 guide|all/O157__O157__01.diff|O157|
+O168|4 guide|all/O168__O168__01.diff|O168|
+O171|4 guide|all/O171__O171__01.diff|O171|
+O191|4 guide|all/O191__O191__01.diff|O191|loose
+O192|4 guide|all/O192__O192__01.diff|O192|
+O214|4 guide|all/T_O214__o214_fix.patch|O214|
+O186|4 guide|all/T_O186__o186_codex_lesson_film_hold.diff|O186|
+O187|4 guide|all/T_O186__o187_field_relics_refit.diff|O186|
+O189|4 guide|all/T_O186__o189_compass_cd_pin_yields.diff|O186|
+O026|5 crew|all/O026__O026__01.diff|O026|
+O027|5 crew|all/O027__O027__01.diff|O027|
+O030|5 crew|all/O030__O030__01.diff|O030|
+O031|5 crew|all/O031__O031__01.diff|O031|
+O032|5 crew|all/O032__O032__01.diff|O032|
+O033|5 crew|all/O033__O033__01.diff|O033|
+O034|5 crew|all/O034__O034__01.diff|O034|
+O036|5 crew|all/O036__O036__01.diff|O036|
+O038|5 crew|all/O038__O038__01.diff|O038|
+O039|5 crew|/home/claude/x015/tools/opus/x015/src/xfix/O039B_fixed.diff|X013 (diff B) replaces O039 (diff B, recommended)|loose
+O040|5 crew|all/O040__O040__01.diff|O040|
+O041|5 crew|all/O041__O041__01.diff|O041|
+O042|5 crew|/home/claude/x015/tools/opus/x015/src/xfix/O042_fixed.diff|X013 replaces O042|
+O043|5 crew|all/O043__O043__01.diff|O043|
+O045|5 crew|all/O045__O045__01.diff|O045|
+O046|5 crew|all/O046__O046__01.diff|O046|
+O047|5 crew|all/O047__O047__01.diff|O047|
+O048|5 crew|all/O048__O048__01.diff|O048|
+O050|5 crew|all/O050__O050__01.diff|O050|
+O054a|5 crew|fixed/O054a_on_O038.diff|O054 (rebased here, X008)|
+O056|5 crew|all/T_O056__o056_o056.diff|O056|
+O104|5 crew|all/O104__O104__01.diff|O104|
+O108|5 crew|all/O108__O108__01.diff|O108|
+O151|5 crew|all/T_O151__o151_results_o151_age_bound.diff|O151|loose
+O155|5 crew|all/O155__O155__01.diff|O155|
+O165|5 crew|all/O165__O165__01.diff|O165|
+# O166 held for Lucas (X013): O166|5 crew|fixed/O166_on_O036.diff|O166 (rebased here, X008)|loose
+O167|5 crew|all/O167__O167__01.diff|O167|
+O208|5 crew|all/O208__O208__01.diff|O208|
+O013|5 crew|all/O013__O013__01.diff|O013|
+O086a|5 crew|fixed/O086_on_O013.diff|O086 (auto_baler hunk rebased on O013, X008)|
+O086b|5 crew|fixed/O086_recycler.diff|O086 (recycler hunk)|
+O089|5 crew|all/O089__O089__01.diff|O089|
+O117|5 crew|all/O117__O117__01.diff|O117|
+O112|5 crew|all/O112__O112__01.diff|O112|
+O109|5 crew|/home/claude/x015/tools/opus/x015/src/xfix/O109_fixed.diff|X013 replaces O109|
+O088|6 move|all/O088__O088__01.diff|O088|
+O230|6 move|all/O230__O230__01.diff|O230|
+O224|6 move|all/T_O224__o224_O224_unbury_sled.diff|O224|
+O081a|6 move|/home/claude/x015/tools/opus/x015/src/xfix/O081a_fixed.diff|X012 replaces O081|loose
+O081b|6 move|all/O081__O081__02.diff|O081|
+O082|6 move|fixed/O082_on_O102.diff|O082 (rebased here, X008)|loose
+O082t|6 move|all/T_O082__o082_fix_bale_handoff_tests.diff|O082|
+O059|6 move|all/O059__O059__01.diff|O059|loose
+O226|6 move|fixed/O226__O226__01.diff|O226|
+O206|6 move|all/O206__O206__01.diff|O206|
+O233|6 move|all/O233__O233__01.diff|O233|
+O051|7 perf|all/O051__O051__01.diff|O051|
+O052a|7 perf|all/O052__O052__01.diff|O052|
+O052b|7 perf|all/O052__O052__02.diff|O052|
+O053|7 perf|all/O053__O053__01.diff|O053|
+O057|7 perf|all/O057__O057__01.diff|O057|
+O060|7 perf|all/O060__O060__01.diff|O060|
+X016a|3 layer|/home/claude/x015/tools/opus/x015/src/xfix/O169_O110_away_total_bound.diff|X016|loose
+X016b|3 layer|/home/claude/x015/tools/opus/x015/src/xfix/O121_O110_stamp_fix_on_x008.diff|X016|loose
+X016c|3 layer|/home/claude/x015/tools/opus/x015/src/xfix/O169_O123_relinked_record.diff|X016|loose
+O054b|3 layer|/home/claude/x015/tools/opus/x015/src/xfix/O054b_on_all_ready.diff|X017|loose
+X005|3 layer|/home/claude/x015/tools/opus/x015/src/diffs/X005_far_turns.diff|X005|loose
+X006|3 layer|/home/claude/x015/tools/opus/x015/src/diffs/X006.diff|X006 (+test_bot_fabricator hunk)|loose
+X004|3 layer|/home/claude/x015/tools/opus/x015/src/diffs/X004_on_v2.diff|X004 (hand-ported here: write_dict guard by structure, gather lines placed before persist_save)|
+X007|3 layer|/home/claude/x015/tools/opus/x015/src/diffs/X007_on_v2.diff|X007 minus remote_progress land hunks (O169 has them), minus select_world hunk (O029/O236 has it); reconcile after O135 settle_paid_drive|
+X018|3 layer|/home/claude/x015/tools/opus/x015/src/diffs/X018_on_v2.diff|X018 (goals.gd hunk re-placed in O234/O159's reward loop)|
+O121xO114|3 layer|/home/claude/x015/tools/opus/x015/src/diffs/O121_into_O114_set_sync.diff|X015: O121 deletion record ported into O114's set sync_dir|

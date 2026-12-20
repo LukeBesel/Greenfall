@@ -1,0 +1,21 @@
+diff --git a/systems/cradle_mode.gd b/systems/cradle_mode.gd
+index 59df9ad..a4c2199 100644
+--- a/systems/cradle_mode.gd
++++ b/systems/cradle_mode.gd
+@@ -178,6 +178,16 @@ static func recover_index(lost: Dictionary) -> Dictionary:
+ 	if r["ok"]:
+ 		if (r["worlds"] as Array).size() > 1:
+ 			push_warning("[save] %s could not be read: %d worlds were relinked from their saves" % [PROFILE_FILE, (r["worlds"] as Array).size()])
++		# [X016] O169: a relinked record has no away_total_s, but its slot still holds
++		# flags.landing_paid_upto from the lost profile's count. Start the record's count at that
++		# mark, or landing_claim caps every later stay on that world at 0 until it catches up.
++		var rp: Variant = (r["profile"] as Dictionary).get("worlds")
++		if rp is Array:
++			for w: Variant in rp:
++				if w is Dictionary and not (w as Dictionary).has("away_total_s"):
++					var f: Variant = SaveManager.read_world(SaveManager.slot_path(int(w.get("slot", -1)))).get("flags", {})
++					if f is Dictionary and SaveManager._number(f.get("landing_paid_upto")) and float(f["landing_paid_upto"]) > 0.0:
++						w["away_total_s"] = float(f["landing_paid_upto"])
+ 		return r["profile"]
+ 	var hold := {}
+ 	var could := IndexRecovery.could_hold(r, [0])

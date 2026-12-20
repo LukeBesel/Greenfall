@@ -1,0 +1,419 @@
+diff --git a/autoload/SaveManager.gd b/autoload/SaveManager.gd
+index d4a4bc8..525931b 100644
+--- a/autoload/SaveManager.gd
++++ b/autoload/SaveManager.gd
+@@ -3,6 +3,7 @@ extends Node
+ ## Nodes in the "persist" group get `persist_save()` called before a save so they can write
+ ## their state into GameState.world.
+ 
++const Settlement := preload("res://systems/settlement.gd")  # [x007] settlement receipts
+ const SAVE_DIR: String = "user://saves"
+ const AUTOSAVE_INTERVAL: float = 60.0
+ 
+@@ -360,6 +361,10 @@ func load_game() -> bool:
+ 			DirAccess.copy_absolute(path, newer)
+ 		push_warning("[save] %s is from a newer version (%d > %d): a copy stays as %s" % [path, int(d["version"]), GameState.SAVE_VERSION, newer.get_file()])
+ 	GameState.from_dict(migrate(d))
++	# [x007] A world file and its profile can be of different ages (.bak fallback, cloud copy):
++	# apply the other half of every settlement only one of them recorded. Before the shared Parts
++	# wallet is restored, which then replaces the world's Parts with the newer receipt.
++	Settlement.reconcile(d)
+ 	CradleMode.CampaignParts.restore(d)
+ 	Pace.sync_flags()  # [pace]
+ 	EventBus.game_loaded.emit()
+diff --git a/planet/sites/scrap_beetles.gd b/planet/sites/scrap_beetles.gd
+index 0c16ae5..67162e2 100644
+--- a/planet/sites/scrap_beetles.gd
++++ b/planet/sites/scrap_beetles.gd
+@@ -4,6 +4,7 @@ extends Node3D
+ 
+ const RANGE_M := 18.0
+ const MIN_YARD_M := 220.0
++const Settlement := preload("res://systems/settlement.gd")  # [x007] settlement receipts
+ const REWARD := 5
+ const TOSS_S := 0.45
+ const ACCENT := Color("#ffbd48")
+@@ -36,6 +37,8 @@ static func claim(flags: Dictionary, id: int) -> bool:
+ 	if id < 0 or flags.has(key):
+ 		return false
+ 	flags[key] = true
++	if is_same(flags, GameState.flags):
++		Settlement.note_once(key)  # [x007] the Parts go to the shared wallet, the flag stays in the world
+ 	return true
+ 
+ 
+diff --git a/systems/cradle_mode.gd b/systems/cradle_mode.gd
+index 85d97fa..15c3bf1 100644
+--- a/systems/cradle_mode.gd
++++ b/systems/cradle_mode.gd
+@@ -23,6 +23,7 @@ const PROFILE_VERSION: int = 1
+ const LEGACY_CHALLENGE_SLOT := 9
+ const LockerItems := preload("res://systems/locker_items.gd")
+ const CampaignParts := preload("res://systems/campaign_parts.gd")
++const Settlement := preload("res://systems/settlement.gd")  # [x007] settlement receipts
+ 
+ ## The profile in memory (see the class doc). Static so pure helpers and tests can reach it.
+ static var profile: Dictionary = {}
+@@ -148,6 +149,7 @@ static func to_dict() -> Dictionary:
+ static func from_dict(d: Dictionary) -> Dictionary:
+ 	var p: Dictionary = default_profile()
+ 	if d.is_empty():
++		p[Settlement.KEY] = Settlement.new_book()  # [x007] a brand-new profile: its campaign id
+ 		return p
+ 	for k: String in ["starseeds", "starseeds_total"]:
+ 		p[k] = float(d.get(k, 0.0))
+@@ -164,6 +166,8 @@ static func from_dict(d: Dictionary) -> Dictionary:
+ 	var wallet := CampaignParts.receipt(d)
+ 	if not wallet.is_empty():
+ 		p[CampaignParts.KEY] = wallet
++	if d.has(Settlement.KEY):  # [x007]
++		p[Settlement.KEY] = Settlement.sanitize(d[Settlement.KEY])
+ 	if d.has("wren_relay"):
+ 		p["wren_relay"] = clampi(int(d["wren_relay"]), 0, SignalTower.max_tier())
+ 	var hl: Dictionary = {}
+@@ -678,6 +682,12 @@ static func select_world(i: int) -> bool:
+ 	if i < 0 or i >= worlds().size():
+ 		return false
+ 	SaveManager.finish_write()
++	if SaveManager.slot != LEGACY_CHALLENGE_SLOT and SaveManager.read_world(SaveManager.slot_path()).is_empty():
++		# [x007, O029 F2] A first landing cut before (or during, O011) its checkpoint leaves the
++		# profile on a world with no readable save. Start from the newest checkpoint, as Continue
++		# does, so its Parts receipt, gear and carried flags are read below (a lost profile write can
++		# leave them only there) instead of building the new planet from a stale wallet.
++		read_continue_save()
+ 	# Reject an unreadable selection before archiving gear or changing the
+ 	# profile pointer. An unsaved first landing can still be prepared below.
+ 	var slot := int(worlds()[i].get("slot", 0))
+@@ -740,6 +750,7 @@ static func _fresh_profile() -> Dictionary:
+ static func reset_all(pilot_name: String = "") -> bool:
+ 	SaveManager.finish_write()
+ 	var fresh := _fresh_profile()
++	fresh[Settlement.KEY] = Settlement.new_book()  # [x007] a new campaign id: no old world's receipt applies
+ 	var clean := ProfileSlots.clean_name(pilot_name)
+ 	if clean != "":
+ 		fresh["name"] = clean
+diff --git a/systems/homeward.gd b/systems/homeward.gd
+index b455c75..126f330 100644
+--- a/systems/homeward.gd
++++ b/systems/homeward.gd
+@@ -15,6 +15,7 @@ extends RefCounted
+ ##   beats    [story milestones and pending radio lines]
+ ## Pure helpers (tests): planet_pct, system_pct, can_reach, drive_blocker.
+ 
++const Settlement := preload("res://systems/settlement.gd")  # [x007] settlement receipts
+ const PATH: String = "res://data/homeward.json"
+ ## Rocket targets below this are planets (-100 - planet index); HOME is the launch to the Cradle.
+ const PLANET_BASE: int = -100
+@@ -884,11 +885,14 @@ static func _pay_drive(tier: int, cost: Dictionary) -> bool:
+ 	var old := GameState.stats.duplicate()
+ 	var previous: Variant = GameState.flags.get("drive_payment")
+ 	GameState.flags["drive_payment"] = token
++	var staged: Variant = Settlement.stage_drive(tier, token, cost)  # [x007] world half of the receipt
+ 	_spend_drive(tier, cost)
+ 	var paid := SaveManager.save_game()
+ 	CradleMode.profile.erase("pending_drive")
+ 	if paid:
++		Settlement.commit_drive()  # [x007] profile half, published with the tier by buy_drive's save()
+ 		return true
++	Settlement.unstage_drive(staged)
+ 	# A refused write must not spend a balance or count a refund as income.
+ 	if carry == null:
+ 		GameState.flags.erase("whole_carry")
+diff --git a/systems/remote_progress.gd b/systems/remote_progress.gd
+index 86ef17e..9e1cbe1 100644
+--- a/systems/remote_progress.gd
++++ b/systems/remote_progress.gd
+@@ -17,6 +17,7 @@ extends RefCounted
+ ## Snapshots of other worlds are read-only: their saves are read, never written.
+ ## Pure helpers are static and tested in tests/test_remote_progress.gd.
+ 
++const Settlement := preload("res://systems/settlement.gd")  # [x007] settlement receipts
+ const CFG_PATH: String = "res://data/telescope.json"
+ const DEFAULT_FACTOR: float = 0.5
+ const DEFAULT_MIN_AWAY_S: float = 120.0
+@@ -358,6 +359,12 @@ static func away_s(w: Dictionary) -> float:
+ 
+ 
+ ## Seconds of a care package still to run on world `w`, and the seconds of it already worked.
++## [x007] Away seconds ever credited to world `w`'s record, never reset (the profile half of the
++## away-seconds receipt; the world half is Settlement.land_paid_upto()).
++static func away_total(w: Dictionary) -> float:
++	return float(w.get("away_total_s", 0.0))
++
++
+ static func boost_left(w: Dictionary) -> float:
+ 	return maxf(0.0, float(w.get("boost_left_s", 0.0)))
+ 
+@@ -377,7 +384,11 @@ static func _snap_whole_seconds(value: float) -> float:
+ static func add_away(w: Dictionary, dt: float) -> void:
+ 	if dt <= 0.0:
+ 		return
+-	w["away_s"] = minf(_snap_whole_seconds(away_s(w) + dt), CAP_S)
++	var before: float = away_s(w)
++	w["away_s"] = minf(_snap_whole_seconds(before + dt), CAP_S)
++	# [x007] Monotonic: a landing records how far it paid, so a profile rolled back to before that
++	# landing (its .bak, an older cloud copy) cannot pay the same seconds again.
++	w["away_total_s"] = _snap_whole_seconds(away_total(w) + float(w["away_s"]) - before)
+ 	var bl: float = boost_left(w)
+ 	if bl > 0.0:
+ 		var d: float = minf(bl, dt)
+@@ -485,7 +496,9 @@ static func saved_pct(w: Dictionary) -> float:
+ ## The profile can save in the loading screen, but the destination slot
+ ## cannot. Keep the last eligible interval in the profile until the slot
+ ## itself has recorded the same claim alongside the crew, cash and cells.
+-static func landing_claim(w: Dictionary, saved_id: int) -> Dictionary:
++## [x007] paid_upto: the world's paid-up-to mark (Settlement.land_paid_upto, -1 for a world saved
++## before it existed). Seconds credited up to that mark were paid by that world's landing.
++static func landing_claim(w: Dictionary, saved_id: int, paid_upto: float = -1.0) -> Dictionary:
+ 	var last: Dictionary = w.get("landing_claim", {})
+ 	var paid := int(last.get("id", 0)) <= saved_id
+ 	var secs := away_s(w)
+@@ -493,15 +506,20 @@ static func landing_claim(w: Dictionary, saved_id: int) -> Dictionary:
+ 	if not paid:
+ 		secs = minf(CAP_S, secs + float(last.get("seconds", 0.0)))
+ 		boost += float(last.get("boost", 0.0))
++	if paid_upto >= 0.0 and w.has("away_total_s"):
++		secs = minf(secs, maxf(0.0, away_total(w) - paid_upto))
+ 	if secs < min_away_s():
+ 		return {}
+-	return {"id": saved_id + 1, "seconds": secs, "boost": minf(boost, secs)}
++	var claim := {"id": saved_id + 1, "seconds": secs, "boost": minf(boost, secs)}
++	if w.has("away_total_s"):
++		claim["upto"] = away_total(w)
++	return claim
+ 
+ 
+ ## Called once when a world is up after its saved crews have been restored.
+ static func arrive(crews: OrbitCrews) -> Dictionary:
+ 	var w: Dictionary = CradleMode.current_world()
+-	var claim := landing_claim(w, int(GameState.flags.get("landing_claim_id", 0)))
++	var claim := landing_claim(w, int(GameState.flags.get("landing_claim_id", 0)), Settlement.land_paid_upto())
+ 	var t: float = float(claim.get("seconds", 0.0))
+ 	var bo: float = float(claim.get("boost", 0.0))
+ 	# What the other planets showed for this one (the loaded save's numbers), for the [away] line.
+@@ -521,6 +539,8 @@ static func arrive(crews: OrbitCrews) -> Dictionary:
+ 		return {}
+ 	# The slot only becomes saveable after the whole synchronous payout.
+ 	GameState.flags["landing_claim_id"] = claim["id"]
++	if claim.has("upto"):
++		Settlement.land_record(float(claim["upto"]))  # [x007] world half, saved with the payout
+ 	# A care package's extra is capped (compute_boosted): take the same share of extra seconds.
+ 	var fleet: Array = []
+ 	for u: Dictionary in crews.crew.robots():
+diff --git a/systems/settlement.gd b/systems/settlement.gd
+new file mode 100644
+index 0000000..2642482
+--- /dev/null
++++ b/systems/settlement.gd
+@@ -0,0 +1,201 @@
++extends RefCounted
++## [x007] Settlement receipts: one rule for every payment that crosses the line between a world
++## save (slot) and its profile.
++##
++## A settlement is a payment whose two halves live in two files: a drive paid in the world and
++## owned by the profile; away seconds owed by the profile and paid in the world; a one-shot Parts
++## reward marked in the world and counted by the profile's shared Parts wallet. The files roll back
++## independently (each falls back to its own .bak, Steam Cloud picks each file by time, the title's
++## picker can start from an older checkpoint), so a load can pair a file from before a settlement
++## with a file from after it, and the half that is "before" pays again.
++##
++## Rule: each settlement writes the same receipt into both files (profile["settled"][id] and the
++## world's flags["settled"][id]) in the same write as its own half. When a world is entered,
++## reconcile() compares the two books: a receipt on one side only means that side is older, and the
++## receipt's *other half* is applied to it (charge the price that the older world still holds,
++## grant the drive that the older profile lost, mark the one-shot as claimed, cap a stay at what the
++## world already paid). Nothing is ever paid out of a receipt. No receipt on either side (every save
++## written before this change) leaves the load exactly as it was.
++##
++## Receipt kinds (id → entry):
++##   "game"          {kind, id}  (profile book only)   which campaign this profile is: a new game or a
++##                   reset gets a new id, so a world from another campaign can never award a drive
++##   "drive:<slot>"  {kind, slot, tier, token, cost, game}  world half: the price; profile half: the tier
++##   "land"          {kind, upto}  (world book only)   paid-up-to mark of the away-seconds stream;
++##                   the profile half is the world record's monotonic "away_total_s"
++##   "once:<slot>:<flag>" {kind, slot, flag, rev}     world half: the flag; profile half: the Parts
++##                   inside the shared wallet with receipt revision >= rev
++
++const CampaignParts := preload("res://systems/campaign_parts.gd")
++const KEY := "settled"
++const MAX_ONCE := 96
++
++
++static func book(d: Dictionary) -> Dictionary:
++	var b: Variant = d.get(KEY)
++	return b if b is Dictionary else {}
++
++
++static func _open(d: Dictionary) -> Dictionary:
++	if not d.get(KEY) is Dictionary:
++		d[KEY] = {}
++	return d[KEY]
++
++
++## A clean copy of a book read from disk (from_dict): only well-formed entries survive.
++static func sanitize(b: Variant) -> Dictionary:
++	var out := {}
++	if not b is Dictionary:
++		return out
++	for id: Variant in b:
++		var e: Variant = b[id]
++		if id is String and e is Dictionary and e.get("kind") is String:
++			out[id] = (e as Dictionary).duplicate(true)
++	return out
++
++
++# --- Campaign identity -----------------------------------------------------------------------------
++
++## A new book for a brand-new profile (no file yet) or a reset campaign.
++static func new_book() -> Dictionary:
++	return {"game": {"kind": "game", "id": Crypto.new().generate_random_bytes(8).hex_encode()}}
++
++
++## This profile's campaign id, created on first use for a profile written before receipts existed.
++static func game_id() -> String:
++	var b := _open(CradleMode.profile)
++	if not b.get("game") is Dictionary or str(b["game"].get("id", "")) == "":
++		b["game"] = new_book()["game"]
++	return str(b["game"]["id"])
++
++
++# --- Drive: price in the world, tier in the profile ----------------------------------------------
++
++static func drive_id(slot: int) -> String:
++	return "drive:%d" % slot
++
++
++## World half, written by the same save_game that spends the price. Returns the entry it replaced.
++static func stage_drive(tier: int, token: String, cost: Dictionary) -> Variant:
++	var id := drive_id(SaveManager.slot)
++	var b := _open(GameState.flags)
++	var previous: Variant = b.get(id)
++	b[id] = {"kind": "drive", "slot": SaveManager.slot, "tier": tier, "token": token, "cost": cost.duplicate(), "game": game_id()}
++	return previous
++
++
++## A refused save_game: the world half goes back to what it was.
++static func unstage_drive(previous: Variant) -> void:
++	var b := _open(GameState.flags)
++	var id := drive_id(SaveManager.slot)
++	if previous is Dictionary:
++		b[id] = previous
++	else:
++		b.erase(id)
++	if b.is_empty():
++		GameState.flags.erase(KEY)
++
++
++## Profile half, published by the profile write that also publishes the tier.
++static func commit_drive() -> void:
++	var e: Variant = book(GameState.flags).get(drive_id(SaveManager.slot))
++	if e is Dictionary and not CradleMode.profile.is_empty():
++		_open(CradleMode.profile)[drive_id(SaveManager.slot)] = (e as Dictionary).duplicate(true)
++
++
++# --- One-shot Parts rewards (world flag, shared wallet) ------------------------------------------
++
++## A world-local "already paid" flag whose Parts go into the profile's shared wallet. Only needed
++## while the wallet is shared: a lone world rolls its flag and its Parts back together.
++static func note_once(flag: String) -> void:
++	if not CampaignParts._active():
++		return
++	var rev := int(CampaignParts.receipt(CradleMode.profile).get("rev", 0))
++	var pending: Variant = SaveManager.get("_write_parts")
++	if pending is Dictionary:
++		rev = maxi(rev, int(pending.get("rev", 0)))
++	var e := {"kind": "once", "slot": SaveManager.slot, "flag": flag, "rev": rev + 1}
++	var id := "once:%d:%s" % [SaveManager.slot, flag]
++	_open(GameState.flags)[id] = e
++	_open(CradleMode.profile)[id] = e.duplicate()
++	_prune(GameState.flags)
++	_prune(CradleMode.profile)
++
++
++static func _prune(d: Dictionary) -> void:
++	var b := _open(d)
++	var once: Array = b.keys().filter(func(id: String) -> bool: return str(b[id].get("kind")) == "once")
++	if once.size() <= MAX_ONCE:
++		return
++	once.sort_custom(func(a: String, c: String) -> bool: return int(b[a].get("rev", 0)) < int(b[c].get("rev", 0)))
++	for i: int in once.size() - MAX_ONCE:
++		b.erase(once[i])
++
++
++# --- Away seconds: owed by the profile record, paid in the world --------------------------------
++
++## The world's paid-up-to mark of the away stream, or -1 for a world written before it existed.
++static func land_paid_upto() -> float:
++	var e: Variant = book(GameState.flags).get("land")
++	return float(e.get("upto", -1.0)) if e is Dictionary else -1.0
++
++
++static func land_record(upto: float) -> void:
++	_open(GameState.flags)["land"] = {"kind": "land", "upto": upto}
++
++
++# --- Reconcile ------------------------------------------------------------------------------------
++
++## Called when a world is entered (SaveManager.load_game, after GameState.from_dict and before the
++## shared Parts wallet is restored). `loaded` is the raw world dictionary that was read.
++## Returns the ids it settled (for logs and tests).
++static func reconcile(loaded: Dictionary = {}) -> Array:
++	var done: Array = []
++	if CradleMode.profile.is_empty() or SaveManager.slot == CradleMode.LEGACY_CHALLENGE_SLOT:
++		return done
++	var pb := book(CradleMode.profile)
++	var wb := book(GameState.flags)
++	# Drive, profile older than the world: the world paid, the profile lost the tier. Only for this
++	# same campaign (a reset profile never takes a drive from an imported world). Changes the
++	# profile in memory; its next write publishes it (and until then every load repeats this).
++	var wd: Variant = wb.get(drive_id(SaveManager.slot))
++	var game: Variant = pb.get("game")
++	if wd is Dictionary and GameState.flags.get("drive_payment") == wd.get("token") \
++			and game is Dictionary and str(game.get("id", "")) != "" and game.get("id") == wd.get("game"):
++		if Homeward.drive() < int(wd.get("tier", 0)):
++			Homeward.state()["drive"] = int(wd["tier"])
++			Homeward.mirror_stats()
++			done.append("drive->profile")
++		if not pb.get(drive_id(SaveManager.slot)) is Dictionary or pb[drive_id(SaveManager.slot)].get("token") != wd.get("token"):
++			_open(CradleMode.profile)[drive_id(SaveManager.slot)] = (wd as Dictionary).duplicate(true)
++	# Drive, world older than the profile: the profile owns a drive this world never paid for.
++	var pd: Variant = pb.get(drive_id(SaveManager.slot))
++	if pd is Dictionary and int(pd.get("slot", -1)) == SaveManager.slot and pd.get("cost") is Dictionary \
++			and Homeward.drive() >= int(pd.get("tier", 99)) and GameState.flags.get("drive_payment") != pd.get("token") \
++			and int(GameState.stats.get("drive_tier", 0)) < int(pd.get("tier", 99)):
++		for k: String in pd["cost"]:
++			var id := Homeward._cur(k)
++			var have := GameState.get_currency(id)
++			var price := BigNum.from_float(float(pd["cost"][k]))
++			GameState.spend(id, price if have.gte(price) else have)
++		GameState.flags["drive_payment"] = pd["token"]
++		GameState.stats["drive_tier"] = float(pd["tier"])
++		GameState.inc_stat("drive_upgrades")
++		_open(GameState.flags)[drive_id(SaveManager.slot)] = (pd as Dictionary).duplicate(true)
++		done.append("drive->world")
++	# One-shots, world older than the wallet the profile will restore.
++	if CampaignParts._active():
++		var prof_rev := int(CampaignParts.receipt(CradleMode.profile).get("rev", 0))
++		var world_rev := int(CampaignParts.receipt(loaded).get("rev", 0))
++		for id: String in pb:
++			var e: Dictionary = pb[id]
++			if str(e.get("kind")) != "once" or int(e.get("slot", -1)) != SaveManager.slot:
++				continue
++			var rev := int(e.get("rev", 0))
++			if rev <= prof_rev and world_rev < rev and not GameState.flags.has(str(e["flag"])):
++				GameState.flags[str(e["flag"])] = true
++				_open(GameState.flags)[id] = e.duplicate()
++				done.append(id)
++	if not done.is_empty():
++		print("[settle] slot %d: %s" % [SaveManager.slot, ", ".join(done)])
++	return done
+diff --git a/tests/test_remote_progress.gd b/tests/test_remote_progress.gd
+index 24021ec..22da9dc 100644
+--- a/tests/test_remote_progress.gd
++++ b/tests/test_remote_progress.gd
+@@ -804,4 +804,4 @@ func test_unfinished_landing_retries_only_before_destination_checkpoint() -> voi
+ 	assert_true(RemoteProgress.landing_claim(w, 1).is_empty(), "a saved payout never repeats")
+ 	RemoteProgress.add_away(w, 180.0)
+ 	var next := RemoteProgress.landing_claim(w, 1)
+-	assert_eq(next, {"id": 2, "seconds": 180.0, "boost": 0.0})
++	assert_eq(next, {"id": 2, "seconds": 180.0, "boost": 0.0, "upto": 180.0})  # [x007] the claim records how far it pays

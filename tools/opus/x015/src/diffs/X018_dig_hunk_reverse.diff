@@ -1,0 +1,26 @@
+diff --git a/player/patch.gd b/player/patch.gd
+index 49e4538..309c6db 100644
+--- a/player/patch.gd
++++ b/player/patch.gd
+@@ -4,7 +4,6 @@ extends CharacterBody3D
+ ## compacting cubes (Pure / Perfect / Lumpy), carrying a wobbly stack and dropping or stacking cubes.
+ ## All intent comes from an InputSource so the player, touch and the autoplay bot share this code.
+ 
+-const Settlement := preload("res://systems/settlement.gd")  # [x018] one-shot Parts receipts
+ const ACCEL: float = 16.0
+ const DECEL: float = 22.0
+ const TURN_RATE: float = 9.0
+@@ -1589,13 +1588,8 @@ func _on_part_found(idx: int) -> void:
+ 	var f: HexField = world.field
+ 	var t: int = f.part_type[idx]
+ 	var r: int = f.part_rarity[idx]
+-	# [x018] The found mark is world state (SphereField found keys), the Parts the shared wallet's.
+-	var key := "dig:%d" % (f._part_key[idx] if f is SphereField and idx < (f as SphereField)._part_key.size() else idx)
+-	if not Settlement.parts_due(key):
+-		return
+ 	GameState.inc_stat("parts_found")
+ 	var paid := RobotParts.salvage(t, r)
+-	Settlement.note_parts(key)
+ 	var rar: Dictionary = Economy.rarity(r)
+ 	var pt: Dictionary = Economy.part_type(t)
+ 	var col: Color = UITheme.rarity_color(r)

@@ -1,0 +1,394 @@
+diff --git a/planet/sites/hub_plan.gd b/planet/sites/hub_plan.gd
+index 847a112..68d2671 100644
+--- a/planet/sites/hub_plan.gd
++++ b/planet/sites/hub_plan.gd
+@@ -9,6 +9,7 @@ extends RefCounted
+ ## State per site: {"seen": bool, "base": clean cells at first arrival, "woken": bool}.
+ 
+ # l10n:begin
++const Settlement := preload("res://systems/settlement.gd")  # [x018] one-shot Parts receipts
+ const TOWN_NAMES: Dictionary = {
+ 	"oldtown": "Old town",
+ 	"downtown": "Downtown",
+@@ -413,7 +414,7 @@ static func wake(planet: String, site: int) -> Array[String]:
+ 
+ 	var gift: Variant = e.get("gift", null)
+ 	if gift is Dictionary:
+-		out.append_array(grant(gift))
++		out.append_array(grant(gift, "hub_gift:%s:%d" % [planet, site]))  # [x018]
+ 	var bs: Variant = e.get("boosts", [])
+ 	if bs is Array:
+ 		for b: Variant in bs:
+@@ -423,7 +424,8 @@ static func wake(planet: String, site: int) -> Array[String]:
+ 	return out
+ 
+ 
+-static func grant(gift: Dictionary) -> Array[String]:
++## [x018] key: the one-shot receipt of the gift's Parts (a base's wake); "" pays them as before.
++static func grant(gift: Dictionary, key: String = "") -> Array[String]:
+ 	var out: Array[String] = []
+ 	var pay: Dictionary = {}
+ 	for c: String in ["cubes", "parts", "seeds"]:
+@@ -437,9 +439,14 @@ static func grant(gift: Dictionary) -> Array[String]:
+ 			# TRANSLATORS: a gift of the planet's money: {amount} is a number, {money} the money by name (Cubes, Glass, Salt, Ice, Ingots).
+ 			out.append(TranslationServer.translate("+{amount} {money}").format({"amount": BigNum.from_float(float(pay["cubes"])).format(), "money": Currencies.local_name()}))  # [planets-money]
+ 			pay.erase("cubes")
++		var parts_paid := float(pay.get("parts", 0.0))
++		if key != "" and pay.has("parts"):
++			# [x018] The base's flag is world state; the Parts are the shared wallet's.
++			parts_paid = Settlement.pay_parts_once(key, parts_paid)
++			pay.erase("parts")
+ 		GameState.add_all(pay)
+-		if pay.has("parts"):
+-			out.append(TranslationServer.translate("+%d Parts") % int(pay["parts"]))
++		if parts_paid > 0.0:
++			out.append(TranslationServer.translate("+%d Parts") % int(parts_paid))
+ 		if pay.has("seeds"):
+ 			out.append(TranslationServer.translate("+%d Seeds") % int(pay["seeds"]))
+ 	var rid: String = str(gift.get("research", ""))
+diff --git a/player/patch.gd b/player/patch.gd
+index 309c6db..49e4538 100644
+--- a/player/patch.gd
++++ b/player/patch.gd
+@@ -4,6 +4,7 @@ extends CharacterBody3D
+ ## compacting cubes (Pure / Perfect / Lumpy), carrying a wobbly stack and dropping or stacking cubes.
+ ## All intent comes from an InputSource so the player, touch and the autoplay bot share this code.
+ 
++const Settlement := preload("res://systems/settlement.gd")  # [x018] one-shot Parts receipts
+ const ACCEL: float = 16.0
+ const DECEL: float = 22.0
+ const TURN_RATE: float = 9.0
+@@ -1588,8 +1589,13 @@ func _on_part_found(idx: int) -> void:
+ 	var f: HexField = world.field
+ 	var t: int = f.part_type[idx]
+ 	var r: int = f.part_rarity[idx]
++	# [x018] The found mark is world state (SphereField found keys), the Parts the shared wallet's.
++	var key := "dig:%d" % (f._part_key[idx] if f is SphereField and idx < (f as SphereField)._part_key.size() else idx)
++	if not Settlement.parts_due(key):
++		return
+ 	GameState.inc_stat("parts_found")
+ 	var paid := RobotParts.salvage(t, r)
++	Settlement.note_parts(key)
+ 	var rar: Dictionary = Economy.rarity(r)
+ 	var pt: Dictionary = Economy.part_type(t)
+ 	var col: Color = UITheme.rarity_color(r)
+diff --git a/robots/sphere/sphere_crew.gd b/robots/sphere/sphere_crew.gd
+index 604f2b4..9de15b0 100644
+--- a/robots/sphere/sphere_crew.gd
++++ b/robots/sphere/sphere_crew.gd
+@@ -23,6 +23,7 @@ signal hub_bale_cashed(hub: int, value: float)
+ signal reporting
+ 
+ const BellfordRoute := preload("res://robots/sphere/bellford_route.gd")
++const Settlement := preload("res://systems/settlement.gd")  # [x018] one-shot Parts receipts
+ var crossing: BellfordRoute
+ var _haul_bridge_open := false
+ var _yard_drive := preload("res://robots/sphere/yard_drive.gd").new()
+@@ -2823,7 +2824,7 @@ func _work(u: Dictionary, dt: float) -> void:
+ 			# [O030] No Verdance-sized cap: far-hub Parts prices keep growing x1.4 per hub on
+ 			# the 8-20 hub planets, so the find keeps pace with the bases woken here.
+ 			var yield_parts := 2.0 * (1 + Hub.far_restored())
+-			GameState.add_currency("parts", BigNum.from_float(yield_parts))
++			Settlement.pay_parts_once("finder:%d" % c, yield_parts)  # [x018] one receipt per searched cell
+ 		return
+ 	if role == "plant" or role == "water":
+ 		var rate: float = maxf(Economy.robot_stat(str(u["type"]), "work_rate", int(u["tier"])), 0.1)
+diff --git a/scenes/slice_orbit.gd b/scenes/slice_orbit.gd
+index cc49ee3..714b76f 100644
+--- a/scenes/slice_orbit.gd
++++ b/scenes/slice_orbit.gd
+@@ -492,7 +492,7 @@ func on_hex_clean(hid: int, quiet: bool = false, report: Dictionary = {}, by_lum
+ 			ob.clear_receipt = gain
+ 	var parts := 0
+ 	if first and by_lumi:
+-		parts = HexSalvage.pay()
++		parts = HexSalvage.pay(hid)  # [x018] keyed: a rolled-back world does not pay this hex's Parts twice
+ 	if not report.is_empty():
+ 		# Record the actual payment separately from sales. Never pay on return.
+ 		report["bonus"] = float(report.get("bonus", 0.0)) + bonus.to_float()
+diff --git a/story/goals.gd b/story/goals.gd
+index ff2412e..ca5ebac 100644
+--- a/story/goals.gd
++++ b/story/goals.gd
+@@ -9,6 +9,7 @@ extends Node
+ signal completed(index: int)
+ 
+ const BEAT_S: float = 0.7
++const Settlement := preload("res://systems/settlement.gd")  # [x018] one-shot Parts receipts
+ 
+ var world: Node
+ var cfg: Dictionary
+@@ -387,6 +388,8 @@ func complete(i: int) -> void:
+ 				# [opus O159] A one-time reward counts toward lifetime earnings, never toward the
+ 				# production rate and floor that price requests and events (as HubPlan.grant).
+ 				GameState.award_scaled_cubes(float(r[k]))
++			elif k == "parts":
++				Settlement.pay_parts_once("goal:" + id, float(r[k]))  # [x018] goals_done is world state
+ 			else:
+ 				GameState.add_currency(k, BigNum.from_float(float(r[k])))
+ 	GameState.inc_stat("goals_completed")
+diff --git a/systems/contracts.gd b/systems/contracts.gd
+index 1270544..88535c8 100644
+--- a/systems/contracts.gd
++++ b/systems/contracts.gd
+@@ -13,6 +13,7 @@ extends Node
+ ## the state dictionary so the tests can drive them.
+ 
+ const PATH: String = "res://data/events.json"
++const Settlement := preload("res://systems/settlement.gd")  # [x018] one-shot Parts receipts
+ 
+ static var _cfg: Dictionary = {}
+ ## [ui2] Simple board: a new request starts right away (no Accept / Pass) and never runs out of
+@@ -546,7 +547,7 @@ func grant_track(st: Dictionary) -> void:
+ 		var n: int = int(t.get("n", 0))
+ 		last_n = maxi(last_n, n)
+ 		if n > granted and n <= done:
+-			_grant_step(t)
++			_grant_step(t, "track:%d" % n)  # [x018] keyed by the track count it pays for
+ 	var every: int = maxi(int(cfg().get("repeat_every", 5)), 1)
+ 	@warning_ignore("integer_division")
+ 	var reps_before: int = maxi(0, granted - last_n) / every
+@@ -555,11 +556,12 @@ func grant_track(st: Dictionary) -> void:
+ 	for k: int in reps_now - reps_before:
+ 		# Keep the Parts payout. The finite track has only three capsules,
+ 		# so a repeat also carries one missing curio until the set is full.
+-		_grant_step({"kind": "part", "rarity": 3, "capsule": true})
++		_grant_step({"kind": "part", "rarity": 3, "capsule": true}, "track_rep:%d" % (reps_before + k + 1))  # [x018]
+ 	st["track_done"] = maxi(granted, done)
+ 
+ 
+-func _grant_step(t: Dictionary) -> void:
++## [x018] key: the one-shot receipt of a "part" step's Parts ("" pays as before).
++func _grant_step(t: Dictionary, key: String = "") -> void:
+ 	match str(t.get("kind", "")):
+ 		"livery":
+ 			var id: String = str(t.get("id", ""))
+@@ -580,13 +582,18 @@ func _grant_step(t: Dictionary) -> void:
+ 		"part":
+ 			var ty: int = rng.randi() % maxi(Economy.parts.get("types", [1]).size(), 1)
+ 			var r: int = int(t.get("rarity", 3))
+-			RobotParts.salvage(ty, r)  # [ui2] pays Parts
+-			var reward := RobotParts.gain_text(r)
++			var reward := ""
++			if key == "" or Settlement.parts_due(key):
++				RobotParts.salvage(ty, r)  # [ui2] pays Parts
++				reward = RobotParts.gain_text(r)
++				if key != "":
++					Settlement.note_parts(key)  # [x018] the track counter is world state (flags.contracts)
+ 			if t.get("capsule", false):
+ 				var bonus := Collection.roll("capsule", rng.randf())
+ 				if bonus != "" and Collection.grant(bonus, true):
+-					reward += "  +  " + tr(str(Collection.def(bonus)["name"]))
+-			EventBus.toast.emit(tr("Requests reward: %s.") % reward, "story")
++					reward += ("  +  " if reward != "" else "") + tr(str(Collection.def(bonus)["name"]))
++			if reward != "":
++				EventBus.toast.emit(tr("Requests reward: %s.") % reward, "story")
+ 	Audio.play("fanfare", 1.1, -8.0)
+ 
+ 
+diff --git a/systems/field_relics.gd b/systems/field_relics.gd
+index a49a122..14bd640 100644
+--- a/systems/field_relics.gd
++++ b/systems/field_relics.gd
+@@ -6,6 +6,7 @@ extends Node3D
+ const DISTANCES := [110.0, 285.0, 475.0, 650.0]
+ const OFFSETS := [-14.0, 24.0, -30.0, 20.0]
+ const MINT := Color("#74ffbd")
++const Settlement := preload("res://systems/settlement.gd")  # [x018] one-shot Parts receipts
+ var orbit: SliceOrbit
+ var registry: Interactables
+ var trail: Array[Dictionary] = []
+@@ -52,7 +53,7 @@ static func reward(id: String) -> bool:
+ 	if not Codex.unlock("relics:" + id):
+ 		return false
+ 	if id == "fare":
+-		GameState.add_all({"parts": 30})
++		Settlement.pay_parts_once("relic:fare", 30.0)  # [x018] the Codex key is world state
+ 	return true
+ 
+ 
+diff --git a/systems/hex_salvage.gd b/systems/hex_salvage.gd
+index ca3817b..290d2d2 100644
+--- a/systems/hex_salvage.gd
++++ b/systems/hex_salvage.gd
+@@ -3,6 +3,7 @@ extends RefCounted
+ ## Salvage from Lumi's first clears. Ordinary crew clears never feed this accumulator.
+ ## Knobs: data/parts.json "hex_salvage" (parts per hex, plus per far base woken).
+ 
++const Settlement := preload("res://systems/settlement.gd")  # [x018] one-shot Parts receipts
+ static var _cfg: Dictionary = {}
+ 
+ 
+@@ -24,10 +25,15 @@ static func per_hex() -> float:
+ 
+ 
+ ## Pays the salvage of one hex cleaned for the first time; returns the whole Parts paid.
+-static func pay() -> int:
++## [x018] hid: the hex, so a world file older than the shared wallet does not pay it twice.
++static func pay(hid: int = -1) -> int:
++	if hid >= 0 and not Settlement.parts_due("hex:%d" % hid):
++		return 0
+ 	var acc: float = float(GameState.orbit.get("salvage_acc", 0.0)) + per_hex()
+ 	var whole: int = int(floor(acc))
+ 	GameState.orbit["salvage_acc"] = acc - float(whole)
+ 	if whole > 0:
+ 		GameState.add_currency("parts", BigNum.from_float(float(whole)))
++		if hid >= 0:
++			Settlement.note_parts("hex:%d" % hid)  # [x018]
+ 	return whole
+diff --git a/systems/lumi_level.gd b/systems/lumi_level.gd
+index 6b7df5b..fb0dee1 100644
+--- a/systems/lumi_level.gd
++++ b/systems/lumi_level.gd
+@@ -1,5 +1,7 @@
+ class_name LumiLevel
+ extends Node
++
++const Settlement := preload("res://systems/settlement.gd")  # [x018] one-shot Parts receipts
+ ## Lumi Level: a light, always-on progression earned from everything Lumi does (scoops, bales,
+ ## parts, hexes cleaned and levelled, goals, world events, achievements, research, robots).
+ ## Each level pays a small reward (cubes scaled to progress, seeds, now and then a robot part,
+@@ -248,6 +250,12 @@ func _grant(lv: int) -> String:
+ 		GameState.add_currency("seeds", BigNum.from_float(int(plan["seeds"])))
+ 		extra.append(tr("+%d seeds") % int(plan["seeds"]))
+ 	var parts_paid: float = 0.0  # [qafix] QA #20: every Parts gain shows as one "+N parts"
++	# [x018] The level is world state (flags.lumi), the Parts the shared wallet's: a world file
++	# older than the wallet levels Lumi again and pays the cubes/seeds/curio again, not the Parts.
++	var parts_due: bool = Settlement.parts_due("lumi_level:%d" % lv)
++	if not parts_due:
++		plan["parts"] = 0
++		plan["bonus_parts"] = 0
+ 	if int(plan["parts"]) > 0:
+ 		var types: Array = Economy.parts.get("types", [])
+ 		var t: int = randi() % maxi(types.size(), 1)
+@@ -261,9 +269,11 @@ func _grant(lv: int) -> String:
+ 			extra.append(tr(str(Collection.def(tid).get("name", tid))))
+ 		else:
+ 			bonus += int(rw.get("trinket_parts", 15))
+-	if bonus > 0:
++	if bonus > 0 and parts_due:
+ 		GameState.add_currency("parts", BigNum.from_float(bonus))
+ 		parts_paid += bonus
++	if parts_paid > 0.0:
++		Settlement.note_parts("lumi_level:%d" % lv)  # [x018]
+ 	last_reward = {"cubes": cubes, "parts": parts_paid, "extra": "  ".join(extra)}
+ 	bits.append_array(extra)
+ 	if parts_paid > 0.0:
+diff --git a/systems/settlement.gd b/systems/settlement.gd
+index fadaf2c..f475aa9 100644
+--- a/systems/settlement.gd
++++ b/systems/settlement.gd
+@@ -25,6 +25,11 @@ extends RefCounted
+ ##                   the profile half is the world record's monotonic "away_total_s"
+ ##   "once:<slot>:<flag>" {kind, slot, flag, rev}     world half: the flag; profile half: the Parts
+ ##                   inside the shared wallet with receipt revision >= rev
++##   "once:<slot>:<key>" {kind, slot, flag, rev, gate: true}  [x018] the same receipt for a reward
++##                   whose world marker also pays world-local money or replays world work (a goal,
++##                   a woken base, a hex, a Lumi level). The marker is never set from a receipt:
++##                   the reward fires again on an older world (its cubes, seeds, unlocks were lost
++##                   with that world) and only its Parts half is skipped (pay_parts_once).
+ 
+ const CampaignParts := preload("res://systems/campaign_parts.gd")
+ const KEY := "settled"
+@@ -107,7 +112,7 @@ static func commit_drive() -> void:
+ 
+ ## A world-local "already paid" flag whose Parts go into the profile's shared wallet. Only needed
+ ## while the wallet is shared: a lone world rolls its flag and its Parts back together.
+-static func note_once(flag: String) -> void:
++static func note_once(flag: String, gate: bool = false) -> void:
+ 	if not CampaignParts._active():
+ 		return
+ 	var rev := int(CampaignParts.receipt(CradleMode.profile).get("rev", 0))
+@@ -115,21 +120,72 @@ static func note_once(flag: String) -> void:
+ 	if pending is Dictionary:
+ 		rev = maxi(rev, int(pending.get("rev", 0)))
+ 	var e := {"kind": "once", "slot": SaveManager.slot, "flag": flag, "rev": rev + 1}
+-	var id := "once:%d:%s" % [SaveManager.slot, flag]
++	if gate:
++		e["gate"] = true  # [x018]
++	var id := once_id(flag)
+ 	_open(GameState.flags)[id] = e
+ 	_open(CradleMode.profile)[id] = e.duplicate()
+ 	_prune(GameState.flags)
+ 	_prune(CradleMode.profile)
+ 
+ 
++## [x018] Kept per family (the key before its first ':', "once" for X007's beetle flags), so a
++## stream of hex receipts never pushes a goal's or a base's receipt out of the book.
++static func _family(e: Dictionary) -> String:
++	var f := str(e.get("flag", ""))
++	return f.get_slice(":", 0) if e.get("gate", false) and ":" in f else "once"
++
++
+ static func _prune(d: Dictionary) -> void:
+ 	var b := _open(d)
+-	var once: Array = b.keys().filter(func(id: String) -> bool: return str(b[id].get("kind")) == "once")
+-	if once.size() <= MAX_ONCE:
+-		return
+-	once.sort_custom(func(a: String, c: String) -> bool: return int(b[a].get("rev", 0)) < int(b[c].get("rev", 0)))
+-	for i: int in once.size() - MAX_ONCE:
+-		b.erase(once[i])
++	var fams := {}
++	for id: String in b:
++		if str(b[id].get("kind")) == "once":
++			var fam := _family(b[id])
++			if not fams.has(fam):
++				fams[fam] = []
++			fams[fam].append(id)
++	for fam: String in fams:
++		var once: Array = fams[fam]
++		if once.size() <= MAX_ONCE:
++			continue
++		once.sort_custom(func(a: String, c: String) -> bool: return int(b[a].get("rev", 0)) < int(b[c].get("rev", 0)))
++		for i: int in once.size() - MAX_ONCE:
++			b.erase(once[i])
++
++
++static func once_id(flag: String) -> String:
++	return "once:%d:%s" % [SaveManager.slot, flag]
++
++
++# --- [x018] One-shot Parts whose world marker stays the world's own -------------------------------
++
++## False when the shared wallet already holds this reward's Parts while this world forgot paying
++## them (an older world file was loaded, reconcile copied the receipt into its book). Always true
++## for a lone world (its flag and its Parts roll back together) and on saves without receipts.
++static func parts_due(key: String) -> bool:
++	if not CampaignParts._active():
++		return true
++	var e: Variant = book(GameState.flags).get(once_id(key))
++	return not (e is Dictionary and e.get("gate", false))
++
++
++## The receipt of a one-shot reward's Parts half, written in the same frame as the Parts, so both
++## reach the world and the profile with the same checkpoint.
++static func note_parts(key: String) -> void:
++	note_once(key, true)
++
++
++## Pays `amount` Parts for the one-shot `key` unless the wallet already holds them. Returns the Parts paid.
++static func pay_parts_once(key: String, amount: float) -> float:
++	if amount <= 0.0:
++		return 0.0
++	if not parts_due(key):
++		print("[settle] %s: its Parts are already in the wallet" % key)
++		return 0.0
++	GameState.add_currency("parts", BigNum.from_float(amount))
++	note_parts(key)
++	return amount
+ 
+ 
+ # --- Away seconds: owed by the profile record, paid in the world --------------------------------
+@@ -192,6 +248,12 @@ static func reconcile(loaded: Dictionary = {}) -> Array:
+ 			if str(e.get("kind")) != "once" or int(e.get("slot", -1)) != SaveManager.slot:
+ 				continue
+ 			var rev := int(e.get("rev", 0))
++			if e.get("gate", false):
++				# [x018] Only the receipt: the reward's world half is paid again when it fires again.
++				if rev <= prof_rev and world_rev < rev and not wb.has(id):
++					_open(GameState.flags)[id] = e.duplicate()
++					done.append(id)
++				continue
+ 			if rev <= prof_rev and world_rev < rev and not GameState.flags.has(str(e["flag"])):
+ 				GameState.flags[str(e["flag"])] = true
+ 				_open(GameState.flags)[id] = e.duplicate()

@@ -1,0 +1,68 @@
+diff --git a/player/vehicle.gd b/player/vehicle.gd
+index 95d02f6..ba9796d 100644
+--- a/player/vehicle.gd
++++ b/player/vehicle.gd
+@@ -41,6 +41,7 @@ var _pitch: float = 0.0
+ var _prev_fwd := Vector3.ZERO
+ var _prev_spd: float = 0.0
+ var _own_t: float = 0.0
++var _ride_bales: Array[JunkCube] = []  # [O081] bales Lumi pressed on this ride: E picks them up first
+ 
+ 
+ ## Adds the hover-sled to the Upgrades list for this session (globe scenes only, so the flat
+@@ -71,6 +72,7 @@ func _ready() -> void:
+ 	_model = _build_model()
+ 	add_child(_model)
+ 	visible = owned_tier() > 0  # [v1yard]
++	EventBus.cube_made.connect(_on_cube_made)
+ 
+ 
+ func _process(delta: float) -> void:
+@@ -130,7 +132,7 @@ func _unhandled_input(event: InputEvent) -> void:
+ 		return  # a screen has the keys (the map leaves the game running): E there threw Lumi off the sled
+ 	if mounted:
+ 		dismount()
+-	elif owned_tier() > 0 and global_position.distance_to(lumi.global_position) < REACH:
++	elif owned_tier() > 0 and global_position.distance_to(lumi.global_position) < REACH and not _bale_first():
+ 		mount()
+ 	else:
+ 		return
+@@ -143,13 +145,38 @@ func _unhandled_input(event: InputEvent) -> void:
+ func prompt() -> String:
+ 	if lumi == null or mounted or owned_tier() <= 0 or global_position.distance_to(lumi.global_position) > REACH:
+ 		return ""  # [v1yard] not there until it is bought
++	if _bale_first():
++		return ""  # [O081] Patch's "pick up" prompt has E
+ 	return tr("Ride the hover-sled")
+ 
+ 
++## [O081] A bale Lumi pressed while riding keeps E once he is off: getting off to collect it
++## leaves him 1.6 m from the sled, inside REACH, and E rode the sled again instead. [X012] Only
++## those bales: any other bale lying by the parked sled leaves E to the sled, as before
++## (tools/walk_input.gd "E by the sled: Lumi gets on").
++func _bale_first() -> bool:
++	for i: int in range(_ride_bales.size() - 1, -1, -1):
++		if not is_instance_valid(_ride_bales[i]) or _ride_bales[i].carried:
++			_ride_bales.remove_at(i)  # sold, merged or already picked up
++	if _ride_bales.is_empty():
++		return false
++	var c: JunkCube = lumi.pickup_target()
++	return c != null and _ride_bales.has(c)
++
++
++func _on_cube_made(_info: Dictionary) -> void:
++	if not mounted or lumi == null:
++		return
++	var c: Variant = lumi.get("_ejected_bale")  # Patch._spawn_cube sets it just before cube_made
++	if c is JunkCube and is_instance_valid(c):
++		_ride_bales.append(c)
++
++
+ func mount() -> void:
+ 	if mounted or lumi == null or lumi.sphere_motor == null:
+ 		return
+ 	tier = maxi(owned_tier(), 1)
++	_ride_bales.clear()  # [X012] bales of the last ride left on the ground are plain bales now
+ 	var m: SphereMotor = lumi.sphere_motor
+ 	_saved = {"speed_mult": m.speed_mult, "boost_mult": m.boost_mult, "accel": m.accel, "decel": m.decel,
+ 		"turn": m.turn_rate, "ride": m.ride_height}
