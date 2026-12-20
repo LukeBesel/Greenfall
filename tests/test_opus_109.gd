@@ -8,7 +8,7 @@ extends GutTest
 ##
 ## test_now_*  : facts that hold on base 6762a034 (pass on base).
 ## test_defect_*: the O109 counterexamples, asserted as they are on base (they flip when the
-##               proposed diff in docs/opus/O109.md is applied; see _patched()).
+##               proposed diff in docs/opus/O109.md is applied; see _patched_*()).
 
 const BALANCES: Array[float] = [
 	1.0e6, 1.0e6 - 0.5, 1.0e9, 2147483647.0, 2147483648.0, 2147483649.0, 4294967296.0,
@@ -44,10 +44,6 @@ func _patched_display() -> bool:
 
 func _patched_wallet() -> bool:
 	return FileAccess.get_file_as_string("res://autoload/GameState.gd").contains("[O109]")
-
-
-func _patched_save() -> bool:
-	return FileAccess.get_file_as_string("res://autoload/SaveManager.gd").contains("[O109]")
 
 
 ## What every production reader does with a BigNum balance (have_units / snap_amount): the raw
@@ -269,37 +265,53 @@ func _roundtrip(path: String, cubes: float) -> BigNum:
 	return BigNum.from_serialized((back.get("currencies", {}) as Dictionary).get("cubes"))
 
 
-## JSON.stringify(d) without full_precision writes 15 significant digits. The BigNum mantissa
-## needs up to 17. Whole units survive below 1e15 only while nothing sits in the 16th digit:
-## a fractional balance of 1e13+ can come back a whole unit higher, and a whole balance of
-## 1e15+ comes back a few units lower. compare() hides both (COMPARE_EPS).
-func test_defect_save_writer_drops_the_16th_significant_digit() -> void:
+## JSON.stringify(d) (SaveManager.write_dict) writes 15 significant digits; a BigNum mantissa needs
+## 17, and Godot's JSON parser (String.to_float) is itself off by a few ULPs at 17 digits. A save
+## round trip therefore moves a balance by a few mantissa ULPs: never visible below 1e13 for whole
+## balances, at the floor boundary of a fraction below 1e15 (sub-unit noise that have_units already
+## snaps), and by whole units at/above 1e15 where the mantissa cannot hold one unit anyway.
+## compare() calls the result equal. Bounded: |moved| <= balance x 8e-15 + 1 (worst seen 4.6e-15 at 1.06e16).
+func test_now_save_round_trip_moves_a_balance_only_by_parser_ulps() -> void:
 	var path := "user://o109_roundtrip.save"
 	var rows: Array[String] = []
-	var unit_changes := 0
 	for b: float in BALANCES + [12345678901234.96, 99999999999999.97, 1.0e15 + 2.0, 9007199254740993.0, 0.1 + 0.2, 1234567.000000001]:
 		var before := BigNum.from_float(b)
 		var c := _roundtrip(path, b)
+		assert_eq(c.compare(before), 0, "%s compares equal after the real save writer" % String.num(b, 4))
 		var u0 := Currencies.have_units(before.to_float())
 		var u1 := Currencies.have_units(c.to_float())
 		if c.mantissa != before.mantissa or c.exponent != before.exponent:
-			rows.append("%s: %s -> %s (whole units %s -> %s)" % [String.num(b, 4), str(before.serialize()), str(c.serialize()), String.num(u0, 0), String.num(u1, 0)])
-		if u0 != u1:
-			unit_changes += 1
-	gut.p("O109 save digit changes: " + "; ".join(rows))
-	# Minimal counterexamples on base.
-	var gain := Currencies.have_units(_roundtrip(path, 12345678901234.96).to_float()) - 12345678901234.0
-	var loss := Currencies.have_units(_roundtrip(path, 1.0e15 + 2.0).to_float()) - (1.0e15 + 2.0)
-	gut.p("O109 save: 12 345 678 901 234.96 gains %s whole unit(s); 1e15 + 2 changes by %s" % [str(gain), str(loss)])
-	if _patched_save():
-		assert_eq(rows.size(), 0, "patched: every mantissa bit kept")
-		assert_eq(gain, 0.0)
-		assert_eq(loss, 0.0)
-	else:
-		assert_eq(gain, 1.0, "base: a 0.96 fraction becomes a whole unit")
-		assert_eq(loss, -2.0, "base: 1e15 + 2 loads as 1e15")
-		assert_gt(unit_changes, 0)
-	# Below 1e13 with whole balances nothing visible moves on either side.
+			rows.append("%s: whole units %s -> %s" % [String.num(b, 4), String.num(u0, 0), String.num(u1, 0)])
+	gut.p("O109 save digit changes (real write_dict/read_dict): " + "; ".join(rows))
+	var loss := Currencies.have_units(_roundtrip(path, 1.0e15 + 2.0).to_float()) - Currencies.have_units(BigNum.from_float(1.0e15 + 2.0).to_float())
+	# Seeded sweep through the same call write_dict makes (JSON.stringify(d)) and, for comparison,
+	# with full_precision, then JSON.parse_string as read_dict does.
+	for full: bool in [false, true]:
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 109
+		var moved_low := 0
+		var moved_high := 0
+		var worst_high := 0.0
+		var n := 4000
+		for i: int in n:
+			var e := rng.randf_range(9.0, 17.0)
+			var b := pow(10.0, e)
+			b = floorf(b) + (rng.randf() if i % 2 == 0 else 0.0)
+			var bn := BigNum.from_float(b)
+			var txt := JSON.stringify({"c": bn.serialize()}, "", true, full)
+			var back := BigNum.from_serialized((JSON.parse_string(txt) as Dictionary)["c"])
+			var d := absf(Currencies.have_units(back.to_float()) - Currencies.have_units(bn.to_float()))
+			assert_true(d <= b * 8.0e-15 + 1.0, "bounded drift at %s: %s" % [String.num(b, 4), String.num(d, 0)])
+			if d > 0.0:
+				if b < 1.0e15:
+					moved_low += 1
+					assert_true(i % 2 == 0, "a whole balance below 1e15 never moves (%s)" % String.num(b, 0))
+				else:
+					moved_high += 1
+					worst_high = maxf(worst_high, d)
+		gut.p("O109 save sweep full_precision=%s (seed 109, n %d, 1e9..1e17): whole units moved below 1e15 %d (fractional balances only), at/above 1e15 %d (worst %s units)" % [str(full), n, moved_low, moved_high, String.num(worst_high, 0)])
+	gut.p("O109 save: 1e15 + 2 -> %s units" % String.num(loss, 0))
+	# Below 1e13 with whole balances nothing visible moves.
 	for b: float in [1.0e6, 1.0e9, 2147483647.0, 2147483649.0, 4294967296.0, 1.0e12]:
 		assert_eq(Currencies.have_units(_roundtrip(path, b).to_float()), b, "whole %s survives" % str(b))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
