@@ -172,3 +172,50 @@ func test_c201_double_interruption_keeps_the_ledger() -> void:
 	_report("c201")
 	assert_eq(_count(["DUP", "LOSS", "LOCAL", "DRIVE", "LOST-COMMIT", "WORLDS"]), 0, "no interruption pair changes the ledger")
 	assert_eq(_count(["UNREACHABLE", "SOFTLOCK"]), 0, "every planet stays reachable")
+
+
+# --- C204 ------------------------------------------------------------------------------
+
+## C204: the drive purchase (profile written before the slot, see C202) crossed
+## with the first kit receipt. First interruption: every crash point of the drive
+## purchase on Verdance. Then Continue and the first flight to Ochre (its kit is
+## booked once by the ledger). Second interruption: every crash point of that
+## flight and its arrival checkpoint. Then every way back in and a tour.
+## C204_STRIDE=n samples every n-th second interruption (default 1 = all).
+func test_c204_drive_purchase_crossed_with_first_kit() -> void:
+	if not Chain.native():
+		pending("snapshot shim not loaded (use tools/claude2/c201/run.sh)")
+		return
+	_found = {}
+	_runs = 0
+	var stride := maxi(1, _env("C204_STRIDE", 1))
+	c.earn(37.0)
+	assert_true(c.save())
+	var acked0 := c.acked.duplicate(true)
+	var rec1 := c.record(c.buy_drive)
+	assert_true(rec1["ok"], "the drive purchase succeeds when nothing interrupts it")
+	var pairs := 0
+	for s1: Dictionary in rec1["states"]:
+		c.crash_to(s1["files"], acked0)
+		if not c.continue_game():
+			_note("SOFTLOCK no Continue", "drive " + s1["label"])
+			continue
+		for f: String in c.audit():
+			_note(_class_of(f) + " (after the first interruption)", "drive " + s1["label"])
+		var acked1 := c.acked.duplicate(true)
+		var rec2 := c.record(c.fly.bind(1, true))
+		if not rec2["ok"]:
+			_note("UNREACHABLE planet 1 by rocket (first flight)", "drive " + s1["label"])
+			continue
+		var n := 0
+		for s2: Dictionary in rec2["states"]:
+			n += 1
+			if n % stride != 0:
+				continue
+			pairs += 1
+			for how: String in ["continue", "pick 0", "pick 1"]:
+				_recover_and_tour(s2, acked1, how, "drive " + s1["label"] + " > first flight")
+	gut.p("[c204] drive interruption states %d, interruption pairs %d (stride %d)" % [rec1["states"].size(), pairs, stride])
+	_report("c204")
+	assert_eq(_count(["DUP", "LOSS", "LOCAL", "DRIVE", "LOST-COMMIT", "WORLDS"]), 0, "no interruption pair changes the ledger")
+	assert_eq(_count(["UNREACHABLE", "SOFTLOCK"]), 0, "every planet stays reachable")
