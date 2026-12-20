@@ -88,6 +88,9 @@ func _process(delta: float) -> void:
 	if _mode == "watch":
 		_watch(delta)
 		return
+	if _mode == "return":
+		_return_tick()
+		return
 	if _mode == "actions":
 		if _phase == "boot" and _ready_world(_world()) and _t > 8.0:
 			_phase = "tracing"
@@ -296,9 +299,15 @@ func _watch(delta: float) -> void:
 				if v > 0.0:
 					_sales += 1)
 		EventBus.hex_cleaned.connect(_on_clean)
+		EventBus.compartment_changed.connect(func(fill: float, cap: float) -> void:
+			if cap > 0.0 and fill >= cap - 1e-6 and _full_at < 0.0:
+				_full_at = _gt()
+			elif fill < cap * 0.5:
+				_full_at = -1.0)
 		print("%s watch start: survey %d/%d=%.4f, site %d, game %.1f min" % [TAG, _last_counts.x, _last_counts.y,
 			float(_last_counts.x) / maxf(1.0, _last_counts.y), sites.purpose.site, _start_game / 60.0])
 	_watch_t += delta
+	_bale_tick(w)
 	var c := sm.live_counts()
 	if c.x != _last_counts.x:
 		for i: int in maxi(0, c.x - _last_counts.x):
@@ -316,16 +325,118 @@ func _watch(delta: float) -> void:
 		print("%s +%.0f game s survey %d/%d=%.4f clears %d, Salt %+.0f, bales %d, crew sales %d, site %d" % [
 			TAG, _gt() - _start_game, c.x, c.y, share, _clear_times.size(), GameState.get_currency("cubes").to_float() - _salt0,
 			int(GameState.stats.get("cubes_made", 0)) - _bales0, _sales, sites.purpose.site])
+		var cr: SphereCrew = (w.get("fleet") as SphereFleet).crew
+		print("%s backlog %d crew bale records, %d rows done" % [TAG, cr.bales.size() if cr else -1, _bale_rows.size()])
 	if (_quit_pct > 0.0 and share >= _quit_pct) or (_quit_after > 0.0 and _gt() - _start_game >= _quit_after):
 		_summary()
 		_finish()
+
+
+# C263 bale ledger: Lumi's pressed bale (stats.cubes_made) -> adopted record ("raw") -> picked up by
+# a hauler (record gone, a unit's carry grows) -> sold (that unit's carry empties at a scale).
+var _full_at := -1.0
+var _made_seen := -1
+var _press_q: Array[Vector2] = []  # press times not yet matched to an adopted record
+var _rec := {}  # Lumi bale id -> {press, adopt, full}
+var _carry := {}  # unit index -> carry size last tick
+var _onboard := {}  # unit index -> Array of bale entries awaiting sale
+var _bale_rows: Array = []  # finished: [full->press, press->adopt, adopt->pickup, pickup->sale, total]
+var _lost := 0
+var _peak_backlog := Vector2i.ZERO
+var _bale_dt := 0.0
+
+
+func _bale_tick(w: Node) -> void:
+	_bale_dt += get_process_delta_time()
+	if _bale_dt < 0.25:
+		return
+	_bale_dt = 0.0
+	var crew: SphereCrew = (w.get("fleet") as SphereFleet).crew
+	if crew == null:
+		return
+	var now := _gt()
+	var made := int(GameState.stats.get("cubes_made", 0))
+	if _made_seen < 0:
+		_made_seen = made
+	while _made_seen < made:
+		_made_seen += 1
+		_press_q.append(Vector2(now, _full_at))
+		_full_at = -1.0
+	var ids := {}
+	var lumi := 0
+	for b: Dictionary in crew.bales:
+		var id := int(b["id"])
+		ids[id] = true
+		if b.has("raw"):
+			lumi += 1
+			if not _rec.has(id):
+				while not _press_q.is_empty() and now - _press_q[0].x > 20.0:
+					_press_q.pop_front()  # pressed but never left for the haulers (sold by hand)
+				var pf: Vector2 = _press_q.pop_front() if not _press_q.is_empty() else Vector2(-1.0, -1.0)
+				_rec[id] = {"press": pf.x, "adopt": now, "full": pf.y}
+	_peak_backlog = Vector2i(maxi(_peak_backlog.x, crew.bales.size()), maxi(_peak_backlog.y, lumi))
+	var grew := []
+	for i: int in crew.units.size():
+		var n := (crew.units[i]["carry"] as Array).size()
+		var was := int(_carry.get(i, 0))
+		if n > was:
+			grew.append(i)
+		if n == 0 and was > 0 and _onboard.has(i):
+			for e: Dictionary in _onboard[i]:
+				var full: float = e["full"]
+				_bale_rows.append([full_gap(full, e["press"]), e["adopt"] - e["press"] if e["press"] >= 0.0 else -1.0,
+					e["pick"] - e["adopt"], now - e["pick"], now - (e["press"] if e["press"] >= 0.0 else e["adopt"])])
+			_onboard.erase(i)
+		_carry[i] = n
+	for id: int in _rec.keys():
+		if not ids.has(id):
+			var e: Dictionary = _rec[id]
+			_rec.erase(id)
+			e["pick"] = now
+			if grew.is_empty():
+				_lost += 1  # Lumi took it back, or a conveyor / scale claimed it
+				continue
+			var u: int = grew[0]
+			if not _onboard.has(u):
+				_onboard[u] = []
+			_onboard[u].append(e)
+
+
+func full_gap(full: float, press: float) -> float:
+	return press - full if full >= 0.0 and press >= 0.0 else -1.0
+
+
+func _bale_summary() -> void:
+	var cols := ["full->press", "press->adopt", "adopt->pickup", "pickup->sale", "press->sale"]
+	for j: int in cols.size():
+		var v: Array[float] = []
+		for r: Array in _bale_rows:
+			if float(r[j]) >= 0.0:
+				v.append(float(r[j]))
+		v.sort()
+		if v.is_empty():
+			print("%s bales %s: n=0" % [TAG, cols[j]])
+			continue
+		print("%s bales %s: n=%d median %.1f p95 %.1f max %.1f game s" % [TAG, cols[j], v.size(), v[v.size() / 2],
+			v[mini(v.size() - 1, int(ceil(0.95 * v.size())) - 1)], v[-1]])
+	print("%s bales: peak backlog %d crew records (%d of Lumi's), %d of Lumi's left unmatched/taken back, %d still waiting, %d aboard" % [
+		TAG, _peak_backlog.x, _peak_backlog.y, _lost, _rec.size(), _onboard.values().reduce(func(a: int, x: Array) -> int: return a + x.size(), 0)])
 
 
 func _on_clean(_c: int, _at: Vector3, _bonus: BigNum) -> void:
 	_by_lumi += 1
 
 
+var _summarised := false
+
+
+func _exit_tree() -> void:
+	if _mode == "watch" and not _summarised and _start_game >= 0.0:
+		_summary()
+
+
 func _summary() -> void:
+	_summarised = true
 	var gaps: Array[float] = []
 	var prev := 0.0
 	for t: float in _clear_times:
@@ -336,6 +447,7 @@ func _summary() -> void:
 	var med: float = gaps[gaps.size() / 2] if not gaps.is_empty() else 0.0
 	print("%s summary: %d survey clears (%d hex_cleaned events) in %.1f game s, median gap %.1f s, longest %.1f s, crossings %s" % [
 		TAG, _clear_times.size(), _by_lumi, _gt() - _start_game, med, longest, str(_crossed)])
+	_bale_summary()
 
 
 # --- actions mode (C264): force the survey up in steps, snapshot what the game offers ----------------
@@ -413,3 +525,74 @@ func _surface(w: Node, ob: Variant) -> Dictionary:
 		"stored_pct_tw": snappedf(Homeward.stored_pct(TIDEWELL), 0.0001), "goals_done": gdone, "goals_open": gopen,
 		"salt": GameState.get_currency("cubes").to_float(), "parts": GameState.get_currency("parts").to_float(),
 	}
+
+
+# --- return mode (C265): on Rime, fly straight back to Tidewell, then to Rime again (production
+# Homeward.travel_to_planet, the call the rocket makes after its ascent; the launch UI is not driven).
+# The phase is kept in a file under user:// because each flight changes scene (the driver survives:
+# it is a child of root). Ledger: robots, wallets, kit flags, world records, drive, stored shares.
+var _legs: Array[int] = [2, 3]
+var _snap: Array = []
+var _leg := -1
+var _arrive_t := 0.0
+
+
+func _return_tick() -> void:
+	var w := _world()
+	if not _ready_world(w) or Loader.active:
+		_arrive_t = 0.0
+		return
+	_arrive_t += get_process_delta_time()
+	if _arrive_t < (8.0 if _leg < 0 else 4.0):
+		return
+	var fleet := w.get("fleet") as SphereFleet
+	if fleet == null:
+		return
+	if _leg >= 0 and Homeward.current_planet() != _legs[_leg]:
+		return
+	var s := {
+		"leg": _leg, "planet": Homeward.current_planet(), "robots": fleet.robot_total(),
+		"kit_flag": GameState.flags.has("arrival_crew_levels"), "late_start": (GameState.flags.get("late_start_robots", []) as Array).size(),
+		"wallet_cubes": GameState.get_currency("cubes").to_float(), "wallet_parts": GameState.get_currency("parts").to_float(),
+		"worlds": CradleMode.worlds().size(), "drive": Homeward.drive(), "pct": (Homeward.state()["pct"] as Dictionary).duplicate(),
+		"flights": int(GameState.stats.get("planet_flights", 0)), "survey": OrbitSites.of(w).sm.planet_counts(),
+		"game_min": snappedf(_gt() / 60.0, 0.01), "slot": SaveManager.slot,
+	}
+	_snap.append(s)
+	print("%s return snapshot %s" % [TAG, JSON.stringify(s)])
+	_leg += 1
+	_arrive_t = -1000.0
+	if _leg >= _legs.size():
+		_return_verdict()
+		_finish()
+		return
+	print("%s flying to %s right after arrival (travel_to_planet)" % [TAG, Homeward.planet_name(_legs[_leg])])
+	if not Homeward.travel_to_planet(_legs[_leg], get_tree()):
+		_fail("travel_to_planet(%d) refused" % _legs[_leg])
+		_finish()
+		return
+	_arrive_t = 0.0
+
+
+func _return_verdict() -> void:
+	# _snap[0] Rime (start), [1] Tidewell (back), [2] Rime (again)
+	var r0: Dictionary = _snap[0]
+	var t1: Dictionary = _snap[1]
+	var r2: Dictionary = _snap[2]
+	if int(r2["robots"]) != int(r0["robots"]):
+		_fail("Rime robots %d -> %d after the round trip" % [r0["robots"], r2["robots"]])
+	if int(r2["late_start"]) != int(r0["late_start"]):
+		_fail("Rime kit crew list %d -> %d" % [r0["late_start"], r2["late_start"]])
+	if int(r2["worlds"]) != int(r0["worlds"]) or int(t1["worlds"]) != int(r0["worlds"]):
+		_fail("world records changed %d/%d/%d" % [r0["worlds"], t1["worlds"], r2["worlds"]])
+	if int(r2["drive"]) != int(r0["drive"]):
+		_fail("drive tier changed")
+	if float(r2["wallet_cubes"]) >= float(r0["wallet_cubes"]) + 10000.0 - 1.0:
+		_fail("Rime wallet rose by at least the kit (%.0f -> %.0f)" % [r0["wallet_cubes"], r2["wallet_cubes"]])
+	if not bool(t1["kit_flag"]) or not bool(r2["kit_flag"]):
+		print("%s NOTE kit receipt flag missing on a revisit (tidewell %s, rime %s)" % [TAG, t1["kit_flag"], r2["kit_flag"]])
+	for pid: String in r0["pct"]:
+		if float((r2["pct"] as Dictionary).get(pid, 0.0)) < float(r0["pct"][pid]) - 1e-9:
+			_fail("stored share of %s dropped" % pid)
+	print("%s round trip: Rime robots %d/%d, Tidewell robots %d, Rime wallet %+.0f, Tidewell wallet %.0f, Rime survey %s -> %s" % [
+		TAG, r0["robots"], r2["robots"], t1["robots"], float(r2["wallet_cubes"]) - float(r0["wallet_cubes"]), t1["wallet_cubes"], str(r0["survey"]), str(r2["survey"])])

@@ -62,7 +62,7 @@ func _surface(f: float) -> Dictionary:
 	var steps: Array = []
 	var goals: Array = []
 	var chain: Dictionary = Economy.read_json("res://data/chains/tidewell.json")
-	for s: Variant in chain.get("steps", []):
+	for s: Variant in chain.get("objectives", []):
 		if s is Dictionary and str((s as Dictionary).get("type", "")) == "planet_pct" and f >= float(s["target"]) - 1e-9:
 			steps.append(str(s["id"]))
 	for g: Dictionary in chain.get("goals", []):
