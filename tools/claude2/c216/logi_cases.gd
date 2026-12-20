@@ -277,14 +277,36 @@ static func c218(ctx: Dictionary, c: int, h: int, seconds: float, sd: int, polic
 	var info := {}
 	var ctx2: Dictionary = ctx.duplicate()
 	ctx2["prepare"] = func(crew: SphereCrew) -> void:
-		info["patch"] = paint_patch(crew, int(ctx["hub"]), out_m, patch_n).size()
+		info["cells"] = paint_patch(crew, int(ctx["hub"]), out_m, patch_n)
+		info["patch"] = (info["cells"] as Array).size()
 	var live := live_run(ctx2, c, h, seconds, sd, policy, props)
 	var crew: Lab.LedgerCrew = live["crew"]
 	var d: Dictionary = Lab.digest(crew, live["odo"], seconds)
-	var in_patch := 0
-	var zone: Dictionary = crew.zones.get("clean", {})
+	# Bales pressed on the painted patch or within one cell of it: the painted target's own load.
+	var near_patch := {}
+	var patch_dirty := 0
+	for x: int in info.get("cells", []):
+		if crew.cells.is_dirty(x):
+			patch_dirty += 1
+		for y: int in (ctx["grid"] as SphereGrid).cells_around(x, 1):
+			near_patch[y] = true
+	var patch_born := 0
+	var patch_waits: Array = []
+	var patch_lying := 0
+	var first_patch_t := -1.0
 	for id: int in crew.born:
-		in_patch += 0
+		if near_patch.has(int(crew.born[id]["cell"])):
+			patch_born += 1
+			if first_patch_t < 0.0:
+				first_patch_t = float(crew.born[id]["t"])
+	for p: Dictionary in crew.picks:
+		if near_patch.has(int(crew.born[int(p["id"])]["cell"])):
+			patch_waits.append(float(p["wait"]))
+	for b: Dictionary in crew.bales:
+		if near_patch.has(int(b["cell"])):
+			patch_lying += 1
+			patch_waits.append(seconds - float(crew.born[int(b["id"])]["t"]))
+	var pw: Dictionary = Lab.summary(patch_waits)
 	var stranded := 0
 	for b: Dictionary in crew.bales:
 		if not crew.can_haul(int(ctx["hub"]), int(b["cell"])):
@@ -303,7 +325,12 @@ static func c218(ctx: Dictionary, c: int, h: int, seconds: float, sd: int, polic
 	d["h"] = h
 	d["seed"] = sd
 	d["patch"] = info.get("patch", 0)
-	d["paint_left"] = zone.size()
+	d["patch_dirty_left"] = patch_dirty
+	d["patch_born"] = patch_born
+	d["patch_lying"] = patch_lying
+	d["patch_first_t"] = first_patch_t
+	d["patch_wait_med"] = pw["median"]
+	d["patch_wait_max"] = pw["peak"]
 	d["stranded"] = stranded
 	d["starved_600"] = waited_600
 	d["worst"] = maxf(float(d["wait_max"]), float(d["oldest_lying"]))
@@ -316,7 +343,7 @@ static func c218(ctx: Dictionary, c: int, h: int, seconds: float, sd: int, polic
 ## One last bale where the drivers of several bases may all haul it, every driver idle at its own
 ## base. Who takes it, and how much farther than the nearest driver did the winner come?
 ## `trials` seeds; the bale's spot moves along the line between the bases.
-static func c219(ctx: Dictionary, bases: PackedInt32Array, trials: int, sd: int, policy: String = "live", props: Dictionary = {}, per_base: int = 1) -> Dictionary:
+static func c219(ctx: Dictionary, bases: PackedInt32Array, trials: int, sd: int, policy: String = "live", props: Dictionary = {}, per_base: int = 1, rotate: bool = true, aligned: bool = false) -> Dictionary:
 	var grid: SphereGrid = ctx["grid"]
 	var wins := {}
 	var ratio: Array = []
@@ -325,6 +352,9 @@ static func c219(ctx: Dictionary, bases: PackedInt32Array, trials: int, sd: int,
 	var done := 0
 	var no_spot := 0
 	var paid_to_far := 0
+	var first_roster := 0
+	var pick_s: Array = []
+	var deliver_s: Array = []
 	var rng := RandomNumberGenerator.new()
 	rng.seed = sd
 	for t: int in trials:
@@ -334,10 +364,13 @@ static func c219(ctx: Dictionary, bases: PackedInt32Array, trials: int, sd: int,
 			crew.set(k, props[k])
 		# Roster order rotates with the trial so no base is always first in `units`.
 		for i: int in bases.size():
-			var hub: int = bases[(i + t) % bases.size()]
+			var hub: int = bases[(i + (t if rotate else 0)) % bases.size()]
 			spawn_haulers(crew, ctx, per_base, 0, hub)
 		var odo := {}
 		Lab.run(crew, 3.0 + rng.randf() * 2.0, odo)  # every driver idle, rescan timers out of phase
+		if aligned:  # every driver looks again on the same tick (as after Continue: rescan 0)
+			for u: Dictionary in crew.units:
+				u["rescan"] = 0.0
 		# A spot every base may haul from.
 		var spot := -1
 		for tries: int in 200:
@@ -362,6 +395,10 @@ static func c219(ctx: Dictionary, bases: PackedInt32Array, trials: int, sd: int,
 			continue
 		done += 1
 		var winner: int = int(crew.picks[0]["hub"])
+		pick_s.append(float(crew.picks[0]["wait"]))
+		deliver_s.append(float(crew.drops[0]["t"]) - float(crew.born[int(crew.picks[0]["id"])]["t"]))
+		if winner == int(crew.units[0]["hub"]):
+			first_roster += 1
 		wins[winner] = int(wins.get(winner, 0)) + 1
 		var best := INF
 		var mine := INF
@@ -385,7 +422,8 @@ static func c219(ctx: Dictionary, bases: PackedInt32Array, trials: int, sd: int,
 	for hub: int in bases:
 		shares[str(hub)] = float(wins.get(hub, 0)) / maxf(1.0, done)
 	return {"case": "c219", "policy": policy, "bases": bases.size(), "per_base": per_base, "trials": trials, "done": done, "no_spot": no_spot,
-		"nearest_won": nearest_won, "paid_to_farther_base": paid_to_far, "shares": shares, "ratio": Lab.summary(ratio), "extra_round_trip_m": Lab.summary(extra)}
+		"nearest_won": nearest_won, "paid_to_farther_base": paid_to_far, "first_in_roster_won": first_roster, "rotate": rotate, "aligned": aligned,
+		"pick_s": Lab.summary(pick_s), "deliver_s": Lab.summary(deliver_s), "shares": shares, "ratio": Lab.summary(ratio), "extra_round_trip_m": Lab.summary(extra)}
 
 
 ## How much ground several bases may haul from at once (the precondition of C219 on a real map).
@@ -417,8 +455,9 @@ static func overlap(ctx: Dictionary) -> Dictionary:
 	var hist := {}
 	for k: int in counts:
 		hist[str(k)] = counts[k]
+	var rings: int = crew.rings
 	crew.free()
-	return {"case": "overlap", "hubs": hubs.size(), "rings": crew.rings, "reach_m": lim, "pairs_within_2_reach": pairs, "nearest_hub_m": Lab.summary(nearest),
+	return {"case": "overlap", "hubs": hubs.size(), "rings": rings, "reach_m": lim, "pairs_within_2_reach": pairs, "nearest_hub_m": Lab.summary(nearest),
 		"land_cells_by_bases_in_reach": hist}
 
 
@@ -449,4 +488,99 @@ static func c220(ctx: Dictionary, feed: Array, h: int, seconds: float, sd: int, 
 		d["wall_ms"] = Time.get_ticks_msec() - w0
 		(rp["crew"] as Node).free()
 		out.append(d)
+	return out
+
+
+## The same windows of `n` real bales under every policy, against the exact optimum of each
+## objective on the network (drivers leave for a bale only once it exists). One row per policy:
+## the sum over windows and the ratio to the sum of optima. The optima are separate lower bounds
+## (one schedule rarely reaches all four at once).
+static func c220_exact(ctx: Dictionary, feed: Array, h: int, n: int, max_windows: int, sd: int, policies: Array) -> Array:
+	var cap := SphereRobotKinds.bale_limit("haulbug", int(ctx.get("haul_tier", 0)))
+	var keys := ["total", "maxwait", "flow", "makespan"]
+	var opt := {"total": 0.0, "maxwait": 0.0, "flow": 0.0, "makespan": 0.0}
+	var got := {}
+	var worst := {}
+	var below := {}
+	var undelivered := {}
+	var wins: Array = windows(feed, n, max_windows)
+	var solve_ms: Array = []
+	for w: Array in wins:
+		seed(sd)
+		var probe := crew_of(ctx)
+		spawn_haulers(probe, ctx, h, int(ctx.get("haul_tier", 0)))
+		var net: Dictionary = Lab.network(probe, haulers(probe), w, 60.0, 5.0, false)
+		probe.free()
+		var o := {}
+		var w0 := Time.get_ticks_usec()
+		for k: String in keys:
+			o[k] = float(Lab.Exact.solve(net, cap, k, true, INF)["cost"])
+			opt[k] = float(opt[k]) + float(o[k])
+		solve_ms.append((Time.get_ticks_usec() - w0) / 1000.0)
+		for p: Array in policies:
+			var name := "%s%s" % [str(p[0]), JSON.stringify(p[1]) if p.size() > 1 and not (p[1] as Dictionary).is_empty() else ""]
+			var rp := replay(ctx, w, h, 3600.0, sd, str(p[0]), p[1] if p.size() > 1 else {})
+			var d: Dictionary = rp["digest"]
+			(rp["crew"] as Node).free()
+			if not got.has(name):
+				got[name] = {"total": 0.0, "maxwait": 0.0, "flow": 0.0, "makespan": 0.0}
+				worst[name] = {"total": 0.0, "maxwait": 0.0, "flow": 0.0, "makespan": 0.0}
+				below[name] = 0
+				undelivered[name] = 0
+			if int(d["delivered"]) < n:
+				undelivered[name] = int(undelivered[name]) + 1
+				continue
+			var v := {"total": float(d["empty_m"]) + float(d["loaded_m"]), "maxwait": float(d["wait_max"]), "flow": float(d["flow_s"]), "makespan": float(d["makespan"])}
+			for k: String in keys:
+				got[name][k] = float(got[name][k]) + float(v[k])
+				worst[name][k] = maxf(float(worst[name][k]), float(v[k]) / maxf(float(o[k]), 1.0))
+				# 3% + 1 s: the odometer against arc metres (see C217) and one far tick.
+				if float(v[k]) < float(o[k]) * 0.97 - 1.0:
+					below[name] = int(below[name]) + 1
+	var out: Array = []
+	for name: String in got:
+		var row := {"case": "c220x", "policy": name, "h": h, "n": n, "windows": wins.size(), "undelivered": undelivered[name], "below_optimum": below[name],
+			"solve_ms": Lab.summary(solve_ms)}
+		for k: String in keys:
+			row[k] = got[name][k]
+			row["opt_" + k] = opt[k]
+			row["x_" + k] = float(got[name][k]) / maxf(float(opt[k]), 1.0)
+			row["worst_x_" + k] = worst[name][k]
+		out.append(row)
+	return out
+
+
+## The `k` bases that lie closest together (the pair with the smallest gap, then the nearest
+## others): the real map's best chance of ground several bases may haul from.
+static func close_bases(ctx: Dictionary, k: int) -> PackedInt32Array:
+	var grid: SphereGrid = ctx["grid"]
+	var hubs: PackedInt32Array = ctx["world"]["hubs"]
+	var out := PackedInt32Array()
+	if hubs.size() < 2:
+		return out
+	var bd := INF
+	var a := -1
+	var b := -1
+	for i: int in hubs.size():
+		for j: int in range(i + 1, hubs.size()):
+			var d: float = grid.distance_m(hubs[i], hubs[j])
+			if d < bd:
+				bd = d
+				a = hubs[i]
+				b = hubs[j]
+	out.append(a)
+	out.append(b)
+	while out.size() < mini(k, hubs.size()):
+		var best := -1
+		var best_d := INF
+		for h: int in hubs:
+			if h in out:
+				continue
+			var worst := 0.0
+			for o: int in out:
+				worst = maxf(worst, grid.distance_m(h, o))
+			if worst < best_d:
+				best_d = worst
+				best = h
+		out.append(best)
 	return out

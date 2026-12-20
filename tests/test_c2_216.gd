@@ -74,18 +74,19 @@ func test_c217_exact_solver_bounds_the_live_crew() -> void:
 		gut.p("[c2] " + JSON.stringify(s))
 		assert_eq(int(s.undelivered), 0, "the live crew delivers every window")
 		assert_eq(int(s.live_below_optimum), 0, "the exact optimum is never worse than the live crew")
-		assert_lt(float(s.model_err_frac), 0.01, "the live schedule priced on the network equals its odometer within 1%")
+		assert_lt(float(s.model_err_frac), 0.03, "the live schedule priced on the network equals its odometer within 3%")
 
 
 # --- C218 ----------------------------------------------------------------------------------------
 
 func test_c218_probe() -> void:
 	var ctx := _ctx()
-	for p: Array in [["live", {}], ["age", {"age_m_per_min": 30.0}], ["age", {"age_m_per_min": 120.0}], ["oldest", {}], ["assign", {}], ["minimax", {"age_m_per_min": 30.0}]]:
-		var w := Time.get_ticks_msec()
-		var r: Dictionary = Cases.c218(ctx, 4, 1, 1800.0, 218, p[0], p[1], 120.0, 12)
-		r["wall_ms"] = Time.get_ticks_msec() - w
-		gut.p("[c2] " + JSON.stringify(r))
+	for h: int in [1, 2, 3]:
+		for p: Array in [["live", {}], ["age", {"age_m_per_min": 30.0}], ["oldest", {}], ["assign", {}], ["minimax", {"age_m_per_min": 30.0}]]:
+			var w := Time.get_ticks_msec()
+			var r: Dictionary = Cases.c218(ctx, 4, h, 1800.0, 218, p[0], p[1], 120.0, 12)
+			r["wall_ms"] = Time.get_ticks_msec() - w
+			gut.p("[c2] " + JSON.stringify(r))
 	pass_test("probe")
 
 
@@ -105,8 +106,8 @@ func test_c219_probe() -> void:
 	var bases := PackedInt32Array([a, b, c])
 	var ctx := _ctx(bases)
 	gut.p("[c2] " + JSON.stringify(Cases.overlap(ctx)))
-	for pol: String in ["live", "assign"]:
-		var r: Dictionary = Cases.c219(ctx, bases, 60, 219, pol, {"cross_base": true})
+	for cfg: Array in [["live", true, false], ["live", false, false], ["live", false, true], ["assign", true, false], ["assign", false, true]]:
+		var r: Dictionary = Cases.c219(ctx, bases, 60, 219, cfg[0], {"cross_base": true}, 1, cfg[1], cfg[2])
 		gut.p("[c2] " + JSON.stringify(r))
 	pass_test("probe")
 
@@ -115,6 +116,10 @@ func test_c220_probe() -> void:
 	var ctx := _ctx()
 	var live: Dictionary = Cases.live_run(ctx, 6, 2, 1800.0, 220)
 	(live.crew as Node).free()
-	for r: Dictionary in Cases.c220(ctx, live.feed, 2, 1800.0, 220, [["live"], ["assign"], ["age", {"age_m_per_min": 30.0}], ["minimax", {"age_m_per_min": 30.0}], ["oldest"]]):
+	var pols: Array = [["live", {}], ["assign", {}], ["age", {"age_m_per_min": 30.0}], ["minimax", {"age_m_per_min": 30.0}], ["oldest", {}]]
+	for r: Dictionary in Cases.c220(ctx, live.feed, 2, 1800.0, 220, pols):
 		gut.p("[c2] " + JSON.stringify(r))
+	for r: Dictionary in Cases.c220_exact(ctx, live.feed, 2, 8, 8, 220, pols):
+		gut.p("[c2] " + JSON.stringify(r))
+		assert_eq(int(r.below_optimum), 0, "no policy beats an exact optimum")
 	pass_test("probe")

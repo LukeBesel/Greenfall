@@ -150,22 +150,6 @@ class LedgerCrew extends SphereCrew:
 				keep[i] = true
 			cand.assign(keep.keys())
 			cand.sort()
-		while row_unit.size() > cand.size():  # more slots than bales: drop the farthest slots
-			var worst := -1
-			var wd := -1.0
-			for q: int in row_unit.size():
-				if is_same(row_unit[q], u):
-					continue
-				var best := INF
-				for i: int in cand:
-					best = minf(best, row_at[q].angle_to(bales[i]["dir"]))
-				if best > wd:
-					wd = best
-					worst = q
-			if worst < 0:
-				worst = row_unit.size() - 1
-			row_unit.remove_at(worst)
-			row_at.remove_at(worst)
 		var cost: Array = []
 		for q: int in row_unit.size():
 			var d: Dictionary = row_unit[q]
@@ -182,12 +166,15 @@ class LedgerCrew extends SphereCrew:
 				elif policy == "minimax":
 					c -= _age_credit(bales[i])
 				row.append(c)
+			# More fork slots than bales: spare slots take a "no bale" column each.
+			for extra: int in maxi(0, row_unit.size() - cand.size()):
+				row.append(5.0e6)
 			cost.append(row)
 		var m: PackedInt32Array = Exact.assign(cost)
 		var pick := -1
 		var pd := INF
 		for q: int in row_unit.size():
-			if is_same(row_unit[q], u) and m[q] >= 0 and float(cost[q][m[q]]) < 1.0e6:
+			if is_same(row_unit[q], u) and m[q] >= 0 and m[q] < cand.size() and float(cost[q][m[q]]) < 1.0e6:
 				var dd := me.angle_to(bales[cand[m[q]]]["dir"])
 				if policy == "minimax":
 					dd -= _age_credit(bales[cand[m[q]]]) / r
@@ -253,6 +240,13 @@ static func run(crew: LedgerCrew, seconds: float, odo: Dictionary, feed: Array =
 		var before: Array = []
 		for u: Dictionary in crew.units:
 			before.append([crew.unit_dir(u), (u["carry"] as Array).size(), str(u["mode"])])
+		# What SphereCrew._process does around its far step: finished paint drops out once a
+		# second and the painted zones call their robots (run_far alone never does either).
+		if not crew.zones.is_empty() or crew._assign_dirty:
+			if fmod(crew._t, 1.0) < step - 1e-6:
+				crew.prune_zones()
+			if crew._assign_dirty:
+				crew._assign_zones()
 		crew.run_far(step, step)
 		var busy := false
 		for i: int in crew.units.size():
