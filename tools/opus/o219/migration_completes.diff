@@ -1,0 +1,73 @@
+--- a/autoload/SaveManager.gd	2026-12-20 05:31:42.814712369 +0000
++++ b/autoload/SaveManager.gd	2026-12-20 05:31:42.839082704 +0000
+@@ -86,17 +86,39 @@
+ 		return 0
+ 	var p1: String = root.path_join("p1")
+ 	DirAccess.make_dir_recursive_absolute(p1)
+-	for nm: String in DirAccess.get_files_at(p1):
+-		if nm.ends_with(".save"):
+-			return 0  # p1 is in use already: leave the old files where they are
++	# [O219] A move that stopped part way (a file held by another program, a crash) is finished on a
++	# later start: MIGRATION_LOG in p1 lists the files this migration already moved there.
++	var log_path: String = p1.path_join(MIGRATION_LOG)
++	var done: PackedStringArray = FileAccess.get_file_as_string(log_path).split("\n", false) if FileAccess.file_exists(log_path) else PackedStringArray()
++	if done.is_empty():
++		for nm: String in DirAccess.get_files_at(p1):
++			if nm.ends_with(".save"):
++				return 0  # p1 is in use already: leave the old files where they are
+ 	var moved: int = 0
+ 	for nm: String in legacy:
++		if FileAccess.file_exists(p1.path_join(nm)):
++			continue  # never over a file in p1 (the game may have saved it since)
+ 		if DirAccess.rename_absolute(root.path_join(nm), p1.path_join(nm)) == OK:
+ 			moved += 1
++			done.append(nm)
++	var left: bool = false
++	for nm: String in DirAccess.get_files_at(root):
++		if (nm.ends_with(".save") or nm.ends_with(".save.tmp")) and not FileAccess.file_exists(p1.path_join(nm)):
++			left = true
++	if left and not done.is_empty():
++		var f := FileAccess.open(log_path, FileAccess.WRITE)
++		if f:
++			f.store_string("\n".join(done))
++	elif not left:
++		DirAccess.remove_absolute(log_path)
+ 	print("[save] moved %d save files into the first profile (%s)" % [moved, p1])
+ 	return moved
+ 
+ 
++## [O219] In p1 while a migrate_to_profiles move is unfinished: the names it already moved.
++const MIGRATION_LOG: String = "profiles_migration.log"
++
++
+ func read_profile_choice() -> int:
+ 	var cf := ConfigFile.new()
+ 	if cf.load(root_dir().path_join(PROFILES_CFG)) != OK:
+@@ -184,9 +206,25 @@
+ 		if not _save_files(dst).is_empty():
+ 			continue  # this round profile is in use: leave it alone
+ 		DirAccess.make_dir_recursive_absolute(dst)
++		var mine: Array[String] = []
++		var whole: bool = true
+ 		for nm: String in files:
+-			if DirAccess.copy_absolute(src.path_join(nm), dst.path_join(nm)) == OK:
+-				copied.append("p%d/%s" % [n, nm])
++			# [O219] A copy is checked byte for byte (a full disk cuts it and close() reports nothing).
++			# One bad copy undoes this profile's copies and leaves the marker unwritten, so the next
++			# start imports the profile again instead of keeping a cut world for good.
++			if DirAccess.copy_absolute(src.path_join(nm), dst.path_join(nm)) == OK \
++					and FileAccess.get_file_as_bytes(dst.path_join(nm)) == FileAccess.get_file_as_bytes(src.path_join(nm)):
++				mine.append(nm)
++			else:
++				whole = false
++				DirAccess.remove_absolute(dst.path_join(nm))
++		if not whole:
++			for nm: String in mine:
++				DirAccess.remove_absolute(dst.path_join(nm))
++			push_error("[save] old flat saves of p%d did not copy whole: trying again next start" % n)
++			return 0
++		for nm: String in mine:
++			copied.append("p%d/%s" % [n, nm])
+ 	if not seen:
+ 		return 0  # nothing there (yet): Steam Cloud may still sync old saves down, so look again next start
+ 	if not FileAccess.file_exists(dst_root.path_join(PROFILES_CFG)) and FileAccess.file_exists(src_root.path_join(PROFILES_CFG)):
