@@ -1,0 +1,12 @@
+[late] kit crew at hub cell 55916: Heir-1 scoopie Mk1, Heir-2 scoopie Mk1, Heir-3 haulbug Mk1, Heir-4 scoopie Mk1
+[late] arrived on world 1 Ochre: cubes=4K data=4K seeds_unlocked=false robots=4 research=15
+[walk-planets] PASS Ochre: the starter crew is in the globe crew (4 of 4)
+[late] kit crew at hub cell 189848: Heir-1 scoopie Mk2, Heir-2 scoopie Mk2, Heir-3 haulbug Mk1, Heir-4 scoopie Mk2, Heir-5 haulbug Mk1
+[late] arrived on world 2 Tidewell: cubes=5K data=5K seeds_unlocked=false robots=5 research=15
+[walk-planets] PASS Tidewell: the starter crew is in the globe crew (5 of 5)
+[late] kit crew at hub cell 226304: Heir-1 scoopie Mk2, Heir-2 scoopie Mk2, Heir-3 haulbug Mk3, Heir-4 scoopie Mk2, Heir-5 scoopie Mk2, Heir-6 haulbug Mk3, Heir-7 haulbug Mk3
+[late] arrived on world 3 Rime: cubes=10K data=10K seeds_unlocked=false robots=7 research=20
+[walk-planets] PASS Rime: the starter crew is in the globe crew (7 of 7)
+[late] kit crew at hub cell 510072: Heir-1 scoopie Mk4, Heir-2 scoopie Mk4, Heir-3 scoopie Mk4, Heir-4 haulbug Mk4, Heir-5 scoopie Mk4, Heir-6 scoopie Mk4, Heir-7 scoopie Mk4, Heir-8 haulbug Mk4, Heir-9 haulbug Mk4, Heir-10 multibot Mk1
+[late] arrived on world 4 Anvil: cubes=15K data=15K seeds_unlocked=false robots=10 research=25
+[walk-planets] PASS Anvil: the starter crew is in the globe crew (10 of 10)
