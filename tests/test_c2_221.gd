@@ -419,3 +419,190 @@ func test_c221_real_hubs_against_seams() -> void:
 		print("[c221]   hub:seam_rings/pent_rings/ball/counted_land/counted_outside_own_disc  " + "  ".join(rows))
 		sm.queue_free()
 	await get_tree().process_frame
+
+
+# ---------------------------------------------------------------- C222 -------------------------
+
+## Ring distance (production SphereGrid.cells_around, the rule behind every region) against an
+## exhaustive whole-sphere BFS, and against metres (the crew range rule), from all 62 reference
+## cells of Ochre's grid; the same within 40 rings on the other four grids.
+func test_c222_rings_against_exhaustive_bfs() -> void:
+	for pid: String in T.PLANETS:
+		var t0: int = Time.get_ticks_msec()
+		var grid: SphereGrid = T.grid_of(pid)
+		var whole: bool = pid == "ochre"
+		var refs: PackedInt32Array = T.reference_cells(grid)
+		assert_eq(refs.size(), 62, pid + " reference cells")
+		var mismatch: int = 0
+		var order_bad: int = 0
+		var checked: int = 0
+		var ecc_min: int = 1 << 30
+		var ecc_max: int = 0
+		var unreached: int = 0
+		# metres per ring, by ring band: [min, max] of distance_m / ring over every (source, cell)
+		var bands: Array[int] = [1, 2, 4, 8, 16, 18, 23, 40, 100, 400]
+		var mmin: Array[float] = []
+		var mmax: Array[float] = []
+		for _b: int in bands:
+			mmin.append(INF)
+			mmax.append(0.0)
+		var rule_low: int = 0   # cell at ring r farther than (r + 0.5) * 17.35 m
+		var rule_high: int = 0  # cell at ring r nearer than (r - 0.5) * 17.35 m
+		var pairs: int = 0
+		for src: int in refs:
+			var dist: PackedInt32Array
+			var limit: int = 40
+			if whole:
+				dist = T.bfs_all(grid, src)
+				limit = 1 << 30
+			else:
+				dist = PackedInt32Array()
+				var d: Dictionary = T.bfs(grid, src, 40)
+				dist.resize(grid.cell_count())
+				dist.fill(-1)
+				for c: int in d:
+					dist[c] = int(d[c])
+			var ecc: int = 0
+			var sd: Vector3 = grid.centers[src]
+			for c: int in grid.cell_count():
+				var r: int = dist[c]
+				if r < 0:
+					if whole:
+						unreached += 1
+					continue
+				ecc = maxi(ecc, r)
+				if r == 0:
+					continue
+				var m: float = sd.angle_to(grid.centers[c]) * grid.radius_m
+				pairs += 1
+				if m >= (r + 0.5) * T.RING_M:
+					rule_low += 1
+				if m < (r - 0.5) * T.RING_M:
+					rule_high += 1
+				var per: float = m / r
+				for b: int in bands.size():
+					if r <= bands[b]:
+						mmin[b] = minf(mmin[b], per)
+						mmax[b] = maxf(mmax[b], per)
+						break
+			if whole:
+				ecc_min = mini(ecc_min, ecc)
+				ecc_max = maxi(ecc_max, ecc)
+			for rings: int in [1, 5, 15, 18, 23, 40]:
+				var got: PackedInt32Array = grid.cells_around(src, rings)
+				var want: int = 0
+				for c: int in got:
+					if dist[c] < 0 or dist[c] > rings:
+						mismatch += 1
+				var prev: int = 0
+				for c: int in got:
+					if dist[c] < prev:
+						order_bad += 1
+					prev = dist[c]
+				if whole or rings <= limit:
+					for c: int in grid.cell_count():
+						if dist[c] >= 0 and dist[c] <= rings:
+							want += 1
+					if want != got.size():
+						mismatch += 1
+				checked += 1
+		var rows: Array[String] = []
+		var lo: int = 1
+		for b: int in bands.size():
+			if mmin[b] < INF:
+				rows.append("rings %d-%d: %.2f..%.2f" % [lo, bands[b], mmin[b], mmax[b]])
+			lo = bands[b] + 1
+		print("[c222] %s f=%d cells %d: sources %d (%s), cells_around calls %d, set mismatches %d, order breaks %d%s; (source,cell) pairs %d: farther than (r+0.5)*17.35 m %d (%.2f%%), nearer than (r-0.5)*17.35 m %d (%.2f%%); %d ms" % [
+			pid, int(GlobeSpec.of(pid)["frequency"]), grid.cell_count(), refs.size(), "whole sphere" if whole else "40 rings", checked, mismatch, order_bad,
+			("; eccentricity %d..%d rings, unreached %d" % [ecc_min, ecc_max, unreached]) if whole else "",
+			pairs, rule_low, 100.0 * rule_low / maxf(1.0, pairs), rule_high, 100.0 * rule_high / maxf(1.0, pairs), Time.get_ticks_msec() - t0])
+		print("[c222]   metres per ring (min..max): " + "; ".join(rows))
+		assert_eq(mismatch, 0, pid + ": cells_around is the BFS ball")
+		assert_eq(order_bad, 0, pid + ": cells_around lists rings in order")
+		assert_eq(unreached, 0, pid + ": the grid is one component")
+
+
+## Production SpherePath.astar_grid against exhaustive shortest paths (independent Dijkstra in
+## 64-bit over the same edge lengths, and plain BFS for hops), across pentagons and seams.
+func test_c222_routes_against_exhaustive_shortest_paths() -> void:
+	var grid: SphereGrid = T.grid_of("ochre")
+	var refs: PackedInt32Array = T.reference_cells(grid)
+	var srcs: Array[int] = [refs[0], grid.neighbors(refs[0])[0], refs[12], refs[13], refs[42], refs[43]]
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 222
+	var n: int = 0
+	var failed: int = 0
+	var bad_step: int = 0
+	var longer: int = 0
+	var worst_excess_m: float = 0.0
+	var extra_hops: Array = []
+	var ms: Array = []
+	for src: int in srcs:
+		var dj: Dictionary = T.dijkstra(grid, src, 60)
+		var hops: Dictionary = T.bfs(grid, src, 60)
+		var keys: Array = dj.keys()
+		for _i: int in 150:
+			var to: int = int(keys[rng.randi_range(0, keys.size() - 1)])
+			if to == src or int(hops[to]) > 56:
+				continue  # the last rings' true shortest path may leave the 60-ring window
+			var t0: int = Time.get_ticks_usec()
+			var path: PackedInt32Array = SpherePath.astar_grid(grid, src, to)
+			ms.append((Time.get_ticks_usec() - t0) / 1000.0)
+			n += 1
+			if path.is_empty() or path[0] != src or path[path.size() - 1] != to:
+				failed += 1
+				continue
+			var cost: float = 0.0
+			for k: int in range(1, path.size()):
+				if not grid.neighbors(path[k - 1]).has(path[k]):
+					bad_step += 1
+				cost += T.angle64(grid.centers[path[k - 1]], grid.centers[path[k]])
+			var excess: float = (cost - float(dj[to])) * grid.radius_m
+			if excess > 0.01:
+				longer += 1
+			worst_excess_m = maxf(worst_excess_m, excess)
+			extra_hops.append(path.size() - 1 - int(hops[to]))
+	print("[c222] astar_grid vs exhaustive Dijkstra on ochre: routes %d from %d sources (pentagon, its neighbour, 2 seam midpoints, 2 face centres), failed %d, non-adjacent steps %d, longer than the optimum by > 1 cm %d (worst excess %.4f m); hops over BFS median %d, max %d; time ms median %.2f p95 %.2f peak %.2f" % [
+		n, srcs.size(), failed, bad_step, longer, worst_excess_m, int(T.median(extra_hops)), int(extra_hops.max()), T.median(ms), T.pctl(ms, 0.95), float(ms.max())])
+	assert_gt(n, 700, "routes ran")
+	assert_eq(failed, 0, "every route found")
+	assert_eq(bad_step, 0, "every step is a neighbour step")
+	assert_lt(worst_excess_m, 0.5, "routes are metric shortest paths to within half a metre")
+
+
+## How far open-ground routes go before the default expansion budgets give up (the route returns
+## empty: the caller sees "no path"). Budgets: astar_grid default 20000, crew routes 6000.
+func test_c222_route_budget_reach() -> void:
+	for pid: String in ["ochre", "anvil"]:
+		var grid: SphereGrid = T.grid_of(pid)
+		var refs: PackedInt32Array = T.reference_cells(grid)
+		for src: int in [refs[0], refs[42]]:  # a pentagon and a face centre
+			var d: Dictionary = T.bfs(grid, src, 400)
+			var by_ring: Dictionary = {}
+			for c: int in d:
+				var r: int = int(d[c])
+				if r in [25, 50, 100, 150, 200, 300, 400]:
+					if not by_ring.has(r):
+						by_ring[r] = PackedInt32Array()
+					(by_ring[r] as PackedInt32Array).append(c)
+			var rows: Array[String] = []
+			for r: int in [25, 50, 100, 150, 200, 300, 400]:
+				if not by_ring.has(r):
+					continue
+				var ring: PackedInt32Array = by_ring[r]
+				var tried: int = 0
+				var ok6: int = 0
+				var ok20: int = 0
+				var ok_big: int = 0
+				for k: int in range(0, ring.size(), maxi(1, ring.size() / 12)):
+					var to: int = ring[k]
+					tried += 1
+					if not SpherePath.astar_grid(grid, src, to, Callable(), 6000).is_empty():
+						ok6 += 1
+					if not SpherePath.astar_grid(grid, src, to).is_empty():
+						ok20 += 1
+					if not SpherePath.astar_grid(grid, src, to, Callable(), 2000000).is_empty():
+						ok_big += 1
+				rows.append("%d rings (%.0f m): 6000 -> %d/%d, 20000 -> %d/%d, 2M -> %d/%d" % [r, r * T.RING_M, ok6, tried, ok20, tried, ok_big, tried])
+				assert_eq(ok_big, tried, "%s: a route exists at %d rings" % [pid, r])
+			print("[c222] route budget %s from %s cell %d: %s" % [pid, "pentagon" if grid.nbr_count[src] == 5 else "face centre", src, "; ".join(rows)])

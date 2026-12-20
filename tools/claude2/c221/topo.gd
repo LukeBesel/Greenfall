@@ -179,3 +179,112 @@ static func bare_crew(grid: SphereGrid, cells: SphereCells, hubs: PackedInt32Arr
 	crew.depot_cell = hubs[0]
 	crew.hubs = hubs
 	return crew
+
+
+## Independent metric shortest paths (Dijkstra over neighbour great-circle angles, 64-bit) from
+## src, limited to cells within `rings` BFS rings. cell -> angle (radians).
+static func dijkstra(grid: SphereGrid, src: int, rings: int) -> Dictionary:
+	var allowed: Dictionary = bfs(grid, src, rings)
+	var dist: Dictionary = {src: 0.0}
+	var done: Dictionary = {}
+	var hf: Array[float] = [0.0]
+	var hc: Array[int] = [src]
+	while not hc.is_empty():
+		# pop min (binary heap)
+		var top_f: float = hf[0]
+		var top_c: int = hc[0]
+		var last_f: float = hf.pop_back()
+		var last_c: int = hc.pop_back()
+		if not hc.is_empty():
+			var i: int = 0
+			var n: int = hc.size()
+			while true:
+				var l: int = 2 * i + 1
+				if l >= n:
+					break
+				var m: int = l + 1 if l + 1 < n and hf[l + 1] < hf[l] else l
+				if hf[m] >= last_f:
+					break
+				hf[i] = hf[m]
+				hc[i] = hc[m]
+				i = m
+			hf[i] = last_f
+			hc[i] = last_c
+		if done.has(top_c):
+			continue
+		done[top_c] = true
+		var cd: Vector3 = grid.centers[top_c]
+		for k: int in grid.nbr_count[top_c]:
+			var j: int = grid.nbr[top_c * SphereGrid.MAX_N + k]
+			if done.has(j) or not allowed.has(j):
+				continue
+			var nd: float = top_f + angle64(cd, grid.centers[j])
+			if not dist.has(j) or nd < float(dist[j]):
+				dist[j] = nd
+				var i2: int = hc.size()
+				hf.append(nd)
+				hc.append(j)
+				while i2 > 0:
+					@warning_ignore("integer_division")
+					var p: int = (i2 - 1) / 2
+					if hf[p] <= nd:
+						break
+					hf[i2] = hf[p]
+					hc[i2] = hc[p]
+					i2 = p
+				hf[i2] = nd
+				hc[i2] = j
+	return dist
+
+
+## Angle between two unit vectors in 64-bit (Vector3.angle_to works in 32-bit floats).
+static func angle64(a: Vector3, b: Vector3) -> float:
+	var ax: float = a.x
+	var ay: float = a.y
+	var az: float = a.z
+	var bx: float = b.x
+	var by: float = b.y
+	var bz: float = b.z
+	var cx: float = ay * bz - az * by
+	var cy: float = az * bx - ax * bz
+	var cz: float = ax * by - ay * bx
+	return atan2(sqrt(cx * cx + cy * cy + cz * cz), ax * bx + ay * by + az * bz)
+
+
+## Connected components of the cells in `set_` (cell -> anything) over the neighbour graph.
+static func components(grid: SphereGrid, set_: Dictionary) -> Array[PackedInt32Array]:
+	var out: Array[PackedInt32Array] = []
+	var seen: Dictionary = {}
+	for s: int in set_:
+		if seen.has(s):
+			continue
+		seen[s] = true
+		var comp := PackedInt32Array([s])
+		var i: int = 0
+		while i < comp.size():
+			var c: int = comp[i]
+			i += 1
+			for k: int in grid.nbr_count[c]:
+				var j: int = grid.nbr[c * SphereGrid.MAX_N + k]
+				if set_.has(j) and not seen.has(j):
+					seen[j] = true
+					comp.append(j)
+		out.append(comp)
+	return out
+
+
+## The reference cells of a grid: 12 pentagons, 30 seam midpoints, 20 face centres.
+static func reference_cells(grid: SphereGrid) -> PackedInt32Array:
+	var pents: PackedInt32Array = pentagons(grid)
+	var out: PackedInt32Array = pents.duplicate()
+	for e: Vector2i in ico_edges(grid, pents):
+		out.append(grid.cell_at((grid.centers[e.x] + grid.centers[e.y]).normalized()))
+	for i: int in 12:
+		for j: int in range(i + 1, 12):
+			for k: int in range(j + 1, 12):
+				var a: Vector3 = grid.centers[pents[i]]
+				var b: Vector3 = grid.centers[pents[j]]
+				var c: Vector3 = grid.centers[pents[k]]
+				if a.angle_to(b) < 1.2 and b.angle_to(c) < 1.2 and a.angle_to(c) < 1.2:
+					out.append(grid.cell_at((a + b + c).normalized()))
+	return out
