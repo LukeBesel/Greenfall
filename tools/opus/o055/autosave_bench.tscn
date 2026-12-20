@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tools/opus/o055/autosave_bench.gd" id="1"]
+
+[node name="O055AutosaveBench" type="Node"]
+script = ExtResource("1")
