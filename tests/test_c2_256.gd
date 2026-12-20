@@ -378,6 +378,7 @@ func sc_cloud(name: String, b_slot_t: float, b_prof_t: float, damage: bool) -> v
 	ok = ok and _cloud_continue("B")
 	_add("cubes", 1000.0)
 	ok = ok and SaveManager.save_game(false)
+	var b_mid: Dictionary = _snap()
 	_add("cubes", 499000.0)
 	ok = ok and SaveManager.save_game(false)
 	_restamp(db.path_join("slot_0.save"), b_slot_t)
@@ -409,6 +410,10 @@ func sc_cloud(name: String, b_slot_t: float, b_prof_t: float, damage: bool) -> v
 		v = "ok-A-history"
 	elif _same(b, b_end):
 		v = "ok-B-history"
+	elif _same(b, b_mid):
+		v = "ok-B-earlier-history"
+	elif _settled(b, b_end, price_c, price_p) or _settled(b, b_mid, price_c, price_p):
+		v = "ok-drive-settled-on-B"  # B's own world paid the full price for the drive it now owns
 	elif int(b["drive"]) >= 5 and float(b["cubes"]) > float(a_end["cubes"]) + price_c * 0.5:
 		v = "DUP-drive-and-its-price"
 	elif int(b["drive"]) >= 5:
@@ -421,6 +426,11 @@ func sc_cloud(name: String, b_slot_t: float, b_prof_t: float, damage: bool) -> v
 		float(b["cubes"]), float(b["parts"]), float(a_end["cubes"]), float(a_end["parts"]), float(b_end["cubes"]), float(b_end["parts"])])
 	_cloud.free()
 	_cloud = null
+
+
+func _settled(got: Dictionary, from: Dictionary, price_c: float, price_p: float) -> bool:
+	return int(got["drive"]) >= 5 and int(from["drive"]) < 5 and absf(float(got["cubes"]) - (float(from["cubes"]) - price_c)) < EPS \
+		and absf(float(got["parts"]) - (float(from["parts"]) - price_p)) < EPS
 
 
 func _same(a: Dictionary, b: Dictionary) -> bool:
