@@ -8,30 +8,30 @@ extends "res://systems/opus/o054/counting_crew.gd"
 ##     expression, so boundary cells compare exactly as before.
 ## Everything else is a line-for-line copy of the production body at 6762a03.
 
-var _seen_stamp := PackedInt32Array()
-var _seen_gen := 0
-var _inside: Dictionary = {}  # Vector2(hub, lim) -> PackedByteArray: 0 unknown, 1 inside, 2 outside
+var _o54_seen := PackedInt32Array()
+var _o54_gen := 0
+var _o54_inside: Dictionary = {}  # Vector2(hub, lim) -> PackedByteArray: 0 unknown, 1 inside, 2 outside
 
 
-func _inside_mask(hub: int, lim: float) -> PackedByteArray:
+func _o54_mask_for(hub: int, lim: float) -> PackedByteArray:
 	var key := Vector2(hub, lim)
-	if not _inside.has(key):
+	if not _o54_inside.has(key):
 		var m := PackedByteArray()
 		m.resize(grid.cell_count())
-		_inside[key] = m
-	return _inside[key]
+		_o54_inside[key] = m
+	return _o54_inside[key]
 
 
 func _target_impl(from: int, hub: int, lim: float, role: String, zone: Dictionary, avoid: Dictionary, bank_goal: bool, assigning: bool) -> int:
 	var key := Vector2(hub, lim)
-	_mask = _inside_mask(hub, lim)
-	_inside.erase(key)  # sole owner while searching: no copy-on-write per search
+	_o54_mask = _o54_mask_for(hub, lim)
+	_o54_inside.erase(key)  # sole owner while searching: no copy-on-write per search
 	var out := _scan(from, hub, lim, role, zone, avoid, bank_goal, assigning)
-	_inside[key] = _mask
+	_o54_inside[key] = _o54_mask
 	return out
 
 
-var _mask := PackedByteArray()
+var _o54_mask := PackedByteArray()
 
 
 func _scan(from: int, hub: int, lim: float, role: String, zone: Dictionary, avoid: Dictionary, bank_goal: bool, assigning: bool) -> int:
@@ -56,20 +56,20 @@ func _scan(from: int, hub: int, lim: float, role: String, zone: Dictionary, avoi
 		from = hub
 	# --- candidate: stamped visited set and cached region test ---
 	var n := grid.cell_count()
-	if _seen_stamp.size() != n:
-		_seen_stamp.resize(n)
-		_seen_stamp.fill(0)
-		_seen_gen = 0
-	_seen_gen += 1
-	if _seen_gen >= 2147483000:
-		_seen_stamp.fill(0)
-		_seen_gen = 1
-	var gen := _seen_gen
+	if _o54_seen.size() != n:
+		_o54_seen.resize(n)
+		_o54_seen.fill(0)
+		_o54_gen = 0
+	_o54_gen += 1
+	if _o54_gen >= 2147483000:
+		_o54_seen.fill(0)
+		_o54_gen = 1
+	var gen := _o54_gen
 	var no_zone := zone.is_empty()
 	var check_bank := home and crossing != null
 	# ---
 	var area := PackedInt32Array()
-	_seen_stamp[from] = gen
+	_o54_seen[from] = gen
 	var front := PackedInt32Array([from])
 	var steps: int = 0
 	var depth := 0
@@ -104,13 +104,13 @@ func _scan(from: int, hub: int, lim: float, role: String, zone: Dictionary, avoi
 			var base := c * SphereGrid.MAX_N
 			for k: int in grid.nbr_count[c]:
 				var j: int = grid.nbr[base + k]
-				if _seen_stamp[j] == gen:
+				if _o54_seen[j] == gen:
 					continue
-				_seen_stamp[j] = gen
-				var m := _mask[j]
+				_o54_seen[j] = gen
+				var m := _o54_mask[j]
 				if m == 0:
 					m = 1 if grid.distance_m(j, hub) < lim else 2
-					_mask[j] = m
+					_o54_mask[j] = m
 				if m == 1 or survey.has(j) or zone.has(j) or (check_bank and crossing.includes(j)):
 					nxt.append(j)
 		front = nxt

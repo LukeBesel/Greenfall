@@ -176,9 +176,11 @@ func _make_clone(n: int, density: float, fix: bool) -> SphereCrew:
 func _make_sparse(crew: SphereCrew, density: float) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 5454
+	# Everything a search can reach: the region disc and the survey rings past it.
+	var reach := maxf(crew.region_m(), (SiteManager.REGION_RINGS + 0.5) * 17.35) + 20.0
 	for hub: int in crew.hubs:
-		for c: int in live.grid.cells_around(hub, crew.rings):
-			if crew.cells.state[c] == 0 and rng.randf() > density:
+		for c: int in live.grid.cells_around(hub, maxi(crew.rings, SiteManager.REGION_RINGS) + 2):
+			if crew.cells.state[c] == 0 and live.grid.distance_m(c, hub) < reach and rng.randf() > density:
 				crew.cells.junk[c] = 0.0
 				crew.cells.state[c] = 1
 
@@ -358,28 +360,49 @@ func _fanout() -> void:
 
 
 ## K tiles with real pieces round Lumi finish in the same frame (F093's case on this base).
+## "deferred" emulates F093's candidate for a tile going fully clean: the leftover rule is not
+## asked inside reduce_to's loop (it answers "findable" there, which is what the deferred loop
+## amounts to when the tile ends clean). Rule calls are counted through a wrapper.
+var _rule_calls := 0
+
+
 func _near_bursts() -> void:
 	if live.field == null:
 		_say("near: no field")
 		return
-	for k: int in [1, 4, 8]:
-		var picked: Array[int] = []
-		for c: int in live.grid.cells_around(live.hub_cell, 12):
-			if picked.size() >= k:
-				break
-			if live.field.materialized[c] == 1 and live.field.hex_clean[c] == 0 and live.cells.is_dirty(c) and not live.is_claimed(c):
-				picked.append(c)
-		if picked.size() < k:
-			_say("near k=%d: only %d tiles with pieces" % [k, picked.size()])
-			break
-		_frame_us.clear()
-		_recording = true
-		var t0 := Time.get_ticks_usec()
-		for c: int in picked:
-			live.work_cell(c, 0.0)
-		var us := Time.get_ticks_usec() - t0
-		for i: int in 30:
-			await get_tree().process_frame
-		_recording = false
-		var fr := stat(_frame_us)
-		_say("near burst k=%d write_us=%d per_tile=%d | next 30 frames med=%d max=%d" % [k, us, us / k, fr.median, fr.max])
+	var real_rule: Callable = live.field.leftover_check
+	var counted := func(p: int) -> bool:
+		_rule_calls += 1
+		return bool(real_rule.call(p)) if real_rule.is_valid() else true
+	var deferred := func(_p: int) -> bool:
+		_rule_calls += 1
+		return true
+	var used := {}
+	for k: int in [1, 4, 8, 1, 4, 8]:
+		for mode: String in (["shipped", "deferred"] if used.size() % 2 == 0 else ["deferred", "shipped"]):
+			var picked: Array[int] = []
+			for c: int in live.grid.cells_around(live.hub_cell, 14):
+				if picked.size() >= k:
+					break
+				if not used.has(c) and live.field.materialized[c] == 1 and live.field.hex_clean[c] == 0 and live.cells.is_dirty(c) and not live.is_claimed(c):
+					picked.append(c)
+			if picked.size() < k:
+				_say("near k=%d %s: only %d tiles with pieces left" % [k, mode, picked.size()])
+				continue
+			for c: int in picked:
+				used[c] = true
+			live.field.leftover_check = counted if mode == "shipped" else deferred
+			_rule_calls = 0
+			_frame_us.clear()
+			_recording = true
+			var t0 := Time.get_ticks_usec()
+			for c: int in picked:
+				live.work_cell(c, 0.0)
+			var us := Time.get_ticks_usec() - t0
+			live.field.leftover_check = real_rule
+			var calls := _rule_calls
+			for i: int in 30:
+				await get_tree().process_frame
+			_recording = false
+			var fr := stat(_frame_us)
+			_say("near burst %s k=%d write_us=%d per_tile=%d rule_calls=%d | next 30 frames med=%d max=%d" % [mode, k, us, us / k, calls, fr.median, fr.max])
