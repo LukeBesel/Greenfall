@@ -15,3 +15,8 @@ Both lanes run from one coordinator, so this file aggregates Fable and Opus. God
 - No SERIOUS findings were pushed before the cut-off.
 - Relaunching all 24 blocks (Fable 5.2: C201–C256 groups; Opus 5.5: C261–C316 groups) at 10:25 UTC. Workers now push WIP every 15 minutes.
 - Stop rule from Lucas: all work stops before 2026-12-20 20:00 UTC (Sunday 2 PM Central) at a decent stopping point, handoff first.
+
+## 2026-12-20 15:25 UTC | second cut-off, final window
+- The 10:25 run was cut off by the usage limit at about 11:05 UTC. Pushed progress: C231 and C266 wrote per-ID sections with PARTIAL status; every other block has its harness/test file and WIP report (2–5 commits each). No SERIOUS findings pushed so far. The hourly status keeper was cut off too, so no 11:25 entry was written.
+- Generated handoff snapshot: docs/claude2/HANDOFF.md on this branch (regenerated every ~10 minutes from the worker branches until the stop).
+- Relaunching all 24 blocks for the final window. Hard stop before 20:00 UTC.
