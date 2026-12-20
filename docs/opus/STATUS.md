@@ -439,3 +439,23 @@ Other open serious items already flagged in earlier batches: O011 (cut slot .tmp
 | O260 | opus/O260-6762a034 @ 6d374fc5 | claimed |
 
 Handoff files from finished threads: /mnt/project-files/opus/HANDOFF_*.md (19 files at this batch).
+
+
+## Batch 06:33 UTC (2026-12-20): O256-O260, O086 thread, claim notes
+
+Last OPUS_REPLY read: codex/opus-brief-6762a034 @ af9de094 (no newer commit). Owners of the new groups (coordinator 06:17Z): O241-O245 O041 thread; O246 O116 thread, O247-O250 stub claims from the O116 thread released to the O011 thread; O251-O255 O051 thread; O256-O260 this thread.
+
+| UTC | ID | state | branch and tested SHA | base | test counts and metric | risk or question | next action |
+|---|---|---|---|---|---|---|---|
+| 06:33 | O256 | bounded-pass | opus/O256-6762a034 1d57ad8 | 6762a034 | STAGED (crew write + techs().append), real flights; NEVER: live 100 %, stored 0.68, never restored | HUD 100 % vs stored 68 % with no tool; the glim line exists only on the home_restore card | Codex: show the cap on the HUD? |
+| 06:33 | O257 | bounded-pass | opus/O256-6762a034 1d57ad8 (O257 d8e38fe claim) | 6762a034 | EACH 0.80/0.90/0.97/1.00; ONCE 1.00 on one return; LATE follows live; all end stored 1.0, 0 FAIL | one return after the last tool is enough | none |
+| 06:33 | O258 | bounded-pass | opus/O256-6762a034 1d57ad8 (O258 ac5651f) | 6762a034 | survey counts all 10 regions (pct_over all_regions) with 6 bases woken; core charge is a third number (0.68 at live 60 %, 1.0 at live 80 %) | three progress numbers | note |
+| 06:33 | O259 | partial | opus/O256-6762a034 1d57ad8 (O259 5484d85) | 6762a034 | last hex 3.4 km, stored 0.9999; dev save card stuck on dump3, guidance not representative | see O145 diff, O031 | needs an earned-play save |
+| 06:33 | O260 | bounded-pass | opus/O256-6762a034 1d57ad8 (O260 a867f8d) | 6762a034 | Verdance celebration once, ~45-50 s after 100 % (waits for film_holds_toasts); 0 repeats over 2 round trips; Verdance gives no relic/pick | deferred (not lost) if Lumi leaves within ~45 s | none |
+| 06:33 | O086 | ready | opus/O086-6762a034 4e36c76 | 6762a034 | auto-baler mass conserved (40 runs, 294 reloads) | recycler flat Parts per bale: 12 metal as 10 tiny bales = 94 Parts vs 29.4; station bales hidden x1.5 | Codex: diff |
+| 06:33 | O087 | bounded-pass | opus/O087-6762a034 eaf9afc | 6762a034 | Hover Sled speed mult also scales scoop pace on dense streets | design D1/D2 | Codex decides |
+| 06:33 | O088 | ready | opus/O088-6762a034 aecf3bb | 6762a034 | dismount through walls 40/40; off repaired bridge into river 24/40; rescue teleports bridge walkers 8/10 | 3 diffs | Codex: integrate, flip defect_ tests |
+| 06:33 | O190 | ready | opus/O190-6762a034 2047aeb | 6762a034 | no lost or double-paid finds; duplicate list entries give false museum completion | diff SaveManager.unique_finds + shards.take guard | Codex: integrate |
+| 06:33 | O230 | ready | opus/O230-6762a034 9cbf31d | 6762a034 | Continue on the repaired Wend deck drops Lumi onto the river bed (6/6) | **must land together with O088 diff 3** | Codex: integrate both |
+
+Handoff for O086-O088/O190/O230: /mnt/project-files/opus/HANDOFF_O086_thread.md.
