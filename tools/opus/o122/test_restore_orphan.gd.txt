@@ -1,0 +1,238 @@
+extends GutTest
+## O122 proposal check (docs/opus/O122.md): CradleMode.restore_orphan with player confirmation.
+## Runs only with tools/opus/o122/proposal.diff applied; kept as .gd.txt so the base never parses it.
+## Fixtures are built with the production calls (SaveManager.save_game, Homeward.travel_to_planet,
+## CradleMode.reload_for_profile) in a private dev dir, then damaged on disk the way O012 found
+## (lost profile, lost profile backup, lone slot backup). Every scan is wrapped in a snapshot of
+## every file (SHA-256, size, mtime), the live profile, the locker, GameState, Economy, has_save
+## for every slot and the title's Continue choice: all must be identical afterwards.
+
+const RC := preload("res://systems/opus/o122/recovery_candidates.gd")
+const STATE := ["currencies", "upgrades", "stats", "flags", "world", "parts", "districts", "current_hub",
+	"planet_state", "orbit", "flat_world", "created_unix", "saved_unix", "reload_in_memory", "_income_log", "_crew_sales", "_clock"]
+
+var _state: Dictionary
+var _previous: Array
+
+
+func before_each() -> void:
+	SaveManager.finish_write()
+	for key: String in STATE:
+		_state[key] = GameState.get(key)
+	_previous = [SaveManager.dev_dir, SaveManager.profile_slot, SaveManager.slot, CradleMode.profile,
+		CradleMode.persist, CradleMode.path_override, Economy.planet["name"], Loader.active, Homeward.hud_override]
+	SaveManager.dev_dir = "test_opus_122_%d_%d" % [OS.get_process_id(), Time.get_ticks_usec()]
+	CradleMode.path_override = ""
+	CradleMode.persist = true
+	Loader.active = false
+	Homeward.hud_override = -1.0
+	GameState._income_log = []
+	GameState._crew_sales = []
+	SaveManager.set_profile(1)
+	CradleMode.reload_for_profile()
+	GameState.new_game()
+
+
+func after_each() -> void:
+	SaveManager.finish_write()
+	var root := SaveManager.root_dir()
+	for n: int in [1, 2, 3]:
+		var dir := SaveManager.profile_dir(n)
+		if DirAccess.dir_exists_absolute(dir):
+			for f: String in DirAccess.get_files_at(dir):
+				DirAccess.remove_absolute(dir.path_join(f))
+			DirAccess.remove_absolute(dir)
+	DirAccess.remove_absolute(root.path_join(SaveManager.PROFILES_CFG))
+	DirAccess.remove_absolute(root)
+	SaveManager.dev_dir = _previous[0]
+	SaveManager.profile_slot = _previous[1]
+	SaveManager.slot = _previous[2]
+	CradleMode.profile = _previous[3]
+	CradleMode.persist = _previous[4]
+	CradleMode.path_override = _previous[5]
+	Economy.planet["name"] = _previous[6]
+	Loader.active = _previous[7]
+	Homeward.hud_override = _previous[8]
+	for key: String in STATE:
+		GameState.set(key, _state[key])
+	Research.reload()
+
+
+# --- Fixture helpers (production calls) ---------------------------------------------------------
+
+func _relaunch() -> void:
+	CradleMode.profile = {}
+	SaveManager.profile_slot = SaveManager.read_profile_choice()
+	CradleMode.reload_for_profile()
+	GameState.new_game()
+
+
+## Verdance -> Ochre -> Verdance with saves on both (as tests/test_opus_012.gd): two worlds,
+## slot_0 and slot_1 each with a main file and a distinct backup, profile.save and its backup.
+func _two_planets() -> void:
+	GameState.add_currency("parts", BigNum.from_float(37.25))
+	assert_true(SaveManager.save_game(false))
+	assert_true(Homeward.travel_to_planet(1, null))
+	assert_true(SaveManager.save_game(false))
+	GameState.add_currency("cubes", BigNum.from_float(12.0))
+	assert_true(SaveManager.save_game(false))
+	assert_true(Homeward.travel_to_planet(0, null))
+	assert_true(SaveManager.save_game(false))
+	assert_true(SaveManager.save_game(false))
+
+
+func _dir() -> String:
+	return SaveManager.save_dir()
+
+
+func _rm(nm: String) -> void:
+	assert_true(FileAccess.file_exists(_dir().path_join(nm)), "fixture has " + nm)
+	DirAccess.remove_absolute(_dir().path_join(nm))
+
+
+func _cp(a: String, b: String) -> void:
+	assert_eq(DirAccess.copy_absolute(_dir().path_join(a), _dir().path_join(b)), OK)
+
+
+func _mv(a: String, b: String) -> void:
+	assert_eq(DirAccess.rename_absolute(_dir().path_join(a), _dir().path_join(b)), OK)
+
+
+func _garble(nm: String) -> void:
+	var f := FileAccess.open(_dir().path_join(nm), FileAccess.WRITE)
+	f.store_buffer("not a save at all".to_utf8_buffer())
+
+
+# --- Read-only proof ----------------------------------------------------------------------------
+
+## Everything a scan must leave alone.
+func _snapshot() -> Dictionary:
+	var files := {}
+	var root := SaveManager.root_dir()
+	var dirs: Array = [root]
+	while not dirs.is_empty():
+		var d: String = dirs.pop_back()
+		for sub: String in DirAccess.get_directories_at(d):
+			dirs.append(d.path_join(sub))
+		for f: String in DirAccess.get_files_at(d):
+			var p := d.path_join(f)
+			files[p] = [FileAccess.get_sha256(p), FileAccess.get_file_as_bytes(p).size(), FileAccess.get_modified_time(p)]
+	var gs := {}
+	for key: String in STATE:
+		gs[key] = var_to_str(GameState.get(key))
+	var has := []
+	for s: int in 12:
+		has.append(SaveManager.has_save(s))
+	return {"files": files, "profile": var_to_str(CradleMode.profile), "locker": var_to_str(CradleMode.profile.get("locker")),
+		"game": gs, "economy": var_to_str([Economy.planet, Economy.parts, Economy.upgrade_defs.size()]),
+		"has_save": has, "slot": SaveManager.slot, "profile_slot": SaveManager.profile_slot,
+		"world_preview": var_to_str(SaveManager.read_world(SaveManager.slot_path())),
+		"summary": var_to_str(ProfileSlots.summary(1))}
+
+
+## Scans twice (with the live profile, and from disk as a title would) and proves nothing moved.
+func _scan() -> Dictionary:
+	var before := _snapshot()
+	var live := RC.scan(_dir(), CradleMode.profile)
+	var cold := RC.scan(_dir())
+	var after := _snapshot()
+	for k: String in before:
+		assert_eq(var_to_str(after[k]), var_to_str(before[k]), "scan left %s unchanged" % k)
+	assert_eq(var_to_str(live["candidates"]), var_to_str(cold["candidates"]), "the live and cold scans agree")
+	gut.p(RC.describe(live))
+	return live
+
+
+func _cand(r: Dictionary, slot: int) -> Dictionary:
+	for c: Dictionary in r["candidates"]:
+		if int(c["slot"]) == slot:
+			return c
+	return {}
+
+
+func _group(r: Dictionary, pid: String) -> Dictionary:
+	for g: Dictionary in r["planets"]:
+		if g["planet"] == pid:
+			return g
+	return {}
+
+
+func _offered(r: Dictionary) -> Array:
+	return (r["candidates"] as Array).filter(func(c: Dictionary) -> bool: return c["status"] == "offer").map(
+		func(c: Dictionary) -> int: return int(c["slot"]))
+
+
+# --- Proposal: restore_orphan -------------------------------------------------------------------
+
+func _hashes() -> Dictionary:
+	var out := {}
+	for f: String in DirAccess.get_files_at(_dir()):
+		out[f] = FileAccess.get_sha256(_dir().path_join(f))
+	return out
+
+
+func test_a_confirmed_lost_ochre_comes_back_without_a_second_kit() -> void:
+	_two_planets()
+	var parts := GameState.get_currency("parts").to_float()
+	_rm("profile.save")
+	_relaunch()
+	assert_false(CradleMode.read_continue_save().is_empty())
+	assert_true(SaveManager.load_game())
+	var cur := CradleMode.current_index()
+	assert_true(CradleMode.restore_orphan(1))
+	assert_eq(CradleMode.worlds().size(), 2)
+	assert_eq(CradleMode.current_index(), cur, "Continue's world does not change")
+	assert_eq(Homeward.world_of(1), 1)
+	assert_eq(int(CradleMode.worlds()[1]["slot"]), 1)
+	assert_eq(GameState.get_currency("parts").to_float(), parts, "no Parts from the scan or restore")
+	assert_true(Homeward.travel_to_planet(1, null))
+	assert_eq(SaveManager.slot, 1, "the old Ochre, not a new world")
+	assert_almost_eq(GameState.get_currency("cubes").to_float(), float(Homeward.arrival_kit(1)["cubes"]) + 12.0, 0.00001)
+	assert_almost_eq(GameState.get_currency("parts").to_float(), parts, 0.00001, "no second arrival kit")
+	assert_false(CradleMode.restore_orphan(1), "a second confirmation does nothing")
+
+
+func test_a_tie_needs_the_players_pick_and_only_one_side_can_win() -> void:
+	_two_planets()
+	_rm("profile.save")
+	_rm("profile.save.bak")
+	for ext: String in ["", ".bak"]:
+		_mv("slot_1.save" + ext, "slot_5.save" + ext)
+		_cp("slot_5.save" + ext, "slot_6.save" + ext)
+	_relaunch()
+	var before := _hashes()
+	assert_false(CradleMode.restore_orphan(5), "a tie is never resolved without the player's pick")
+	assert_eq(_hashes(), before, "a refusal writes nothing")
+	assert_true(CradleMode.restore_orphan(6, true))
+	assert_eq(Homeward.world_of(1), 1)
+	assert_eq(int(CradleMode.worlds()[1]["slot"]), 6)
+	assert_false(CradleMode.restore_orphan(5, true), "the other side is now a conflict")
+
+
+func test_a_listed_lone_backup_is_copied_back_once_confirmed() -> void:
+	_two_planets()
+	_rm("slot_1.save")
+	_relaunch()
+	assert_false(SaveManager.has_save(1))
+	assert_true(CradleMode.restore_orphan(1))
+	assert_true(SaveManager.has_save(1))
+	assert_true(FileAccess.file_exists(_dir().path_join("slot_1.save.bak")), "the backup stays")
+	assert_true(Homeward.travel_to_planet(1, null))
+	assert_eq(SaveManager.slot, 1)
+
+
+func test_conflicts_and_unknowns_are_refused_without_writing() -> void:
+	_two_planets()
+	_cp("slot_1.save", "slot_4.save")
+	_relaunch()
+	var before := _hashes()
+	assert_false(CradleMode.restore_orphan(4))
+	assert_false(CradleMode.restore_orphan(4, true))
+	assert_false(CradleMode.restore_orphan(7))
+	assert_eq(_hashes(), before)
+	assert_eq(CradleMode.worlds().size(), 2)
+
+
+func test_the_profile_picker_still_compiles() -> void:
+	var s: GDScript = load("res://ui/profile_picker.gd")
+	assert_true(s != null and s.can_instantiate())
