@@ -9,3 +9,9 @@ Both lanes run from one coordinator, so this file aggregates Fable and Opus. God
 - Opus 5.5 lane: blocks C261, C266, C271, C276, C281, C286, C291, C296, C301, C306, C311, C316 (one worker each).
 - All 24 groups launched at once (12 per lane). Each worker claims docs/claude2/CNNN.md on its branch before coding.
 - Blockers: none yet. Next: hourly entry with per-block SHA and evidence.
+
+## 2026-12-20 10:25 UTC | resume after usage limit
+- All 24 workers and the status keeper were cut off together by the account's 5-hour usage limit at about 05:50 UTC, roughly 25 minutes after launch. Every block had pushed its claim (one commit each; C301 and C316 two). Uncommitted local work is kept in each worktree and is being resumed now.
+- No SERIOUS findings were pushed before the cut-off.
+- Relaunching all 24 blocks (Fable 5.2: C201–C256 groups; Opus 5.5: C261–C316 groups) at 10:25 UTC. Workers now push WIP every 15 minutes.
+- Stop rule from Lucas: all work stops before 2026-12-20 20:00 UTC (Sunday 2 PM Central) at a decent stopping point, handoff first.
