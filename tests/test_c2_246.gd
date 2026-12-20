@@ -427,3 +427,176 @@ func test_c248_away_counter_caps() -> void:
 	var claim: Dictionary = RemoteProgress.landing_claim({"away_s": 1e12, "landing_claim": {"id": 9, "seconds": 1e12, "boost": 1e12}}, 3)
 	assert_eq(float(claim["seconds"]), RemoteProgress.CAP_S, "an unpaid earlier claim plus a new stay still caps at 24 h")
 	assert_true(float(claim["boost"]) <= float(claim["seconds"]))
+
+
+# --- C249 ------------------------------------------------------------------------------------------
+# Real compressed save files in an isolated profile folder (SaveManager.dev_dir), the fixture of
+# tests/test_campaign_parts.gd. Forced state: levels and the hull tier are written into GameState,
+# then saved, flown and loaded through the production calls (no scene, tree = null).
+
+const C249_STATE := ["currencies", "upgrades", "stats", "flags", "world", "parts", "districts", "current_hub",
+	"planet_state", "orbit", "flat_world", "created_unix", "saved_unix", "reload_in_memory", "_income_log", "_crew_sales", "_clock"]
+
+var _c249_state: Dictionary = {}
+var _c249_prev: Array = []
+
+
+func _c249_begin(tag: String) -> void:
+	SaveManager.finish_write()
+	for key: String in C249_STATE:
+		_c249_state[key] = GameState.get(key)
+	_c249_prev = [SaveManager.dev_dir, SaveManager.profile_slot, SaveManager.slot, CradleMode.profile,
+		CradleMode.persist, CradleMode.path_override, Economy.planet["name"], Loader.active, Homeward.hud_override]
+	SaveManager.dev_dir = "test_c2_246_%s_%d_%d" % [tag, OS.get_process_id(), Time.get_ticks_usec()]
+	CradleMode.path_override = ""
+	CradleMode.persist = true
+	Loader.active = false
+	Homeward.hud_override = -1.0
+	GameState._income_log = []
+	GameState._crew_sales = []
+	_c249_use()
+
+
+func _c249_end() -> void:
+	SaveManager.finish_write()
+	var root := SaveManager.root_dir()
+	for n: int in [1, 2]:
+		var dir := SaveManager.profile_dir(n)
+		if DirAccess.dir_exists_absolute(dir):
+			for f: String in DirAccess.get_files_at(dir):
+				DirAccess.remove_absolute(dir.path_join(f))
+			DirAccess.remove_absolute(dir)
+	DirAccess.remove_absolute(root.path_join(SaveManager.PROFILES_CFG))
+	DirAccess.remove_absolute(root)
+	SaveManager.dev_dir = _c249_prev[0]
+	SaveManager.profile_slot = _c249_prev[1]
+	SaveManager.slot = _c249_prev[2]
+	CradleMode.profile = _c249_prev[3]
+	CradleMode.persist = _c249_prev[4]
+	CradleMode.path_override = _c249_prev[5]
+	Economy.planet["name"] = _c249_prev[6]
+	Loader.active = _c249_prev[7]
+	Homeward.hud_override = _c249_prev[8]
+	for key: String in C249_STATE:
+		GameState.set(key, _c249_state[key])
+	Research.reload()
+
+
+func _c249_use() -> void:
+	SaveManager.set_profile(1)
+	CradleMode.reload_for_profile()
+	GameState.new_game()
+	if SaveManager.has_save():
+		assert_true(SaveManager.load_game())
+
+
+func _c249_travelling() -> Dictionary:
+	var out: Dictionary = {}
+	for id: String in Economy.upgrade_order:
+		if bool(Economy.upgrade_defs[id].get("travels", false)):
+			out[id] = Economy.upgrade_max(id)
+	return out
+
+
+## Lower levels than `want` after a flight or a Continue, as text ([] = nothing dropped).
+func _c249_drops(want: Dictionary, tier: int) -> Array[String]:
+	var out: Array[String] = []
+	if RocketTiers.tier() < tier:
+		out.append("hull Mk %d < Mk %d" % [RocketTiers.tier(), tier])
+	for id: String in want:
+		if GameState.level_of(id) < int(want[id]):
+			out.append("%s %d < %d" % [id, GameState.level_of(id), int(want[id])])
+	return out
+
+
+## Strip everything the profile learned about gear, as a profile written before gear was shared.
+func _c249_make_legacy_profile() -> void:
+	CradleMode.profile.erase("travel_upgrades")
+	(CradleMode.profile.get("homeward", {}) as Dictionary).erase("rocket_tier")
+	for w: Dictionary in CradleMode.worlds():
+		w.erase("rocket_checked")
+		w.erase("tools_checked")
+	assert_true(CradleMode.save_profile())
+
+
+## Three routes x hull Mk II-IV x (every travelling upgrade at its cap, or at level 1):
+## A. first flight Verdance -> new Ochre; B. return to the parked Verdance save after fitting a
+## higher hull and one more level on Ochre; C. a legacy profile (no shared gear recorded) continued
+## on Verdance while the higher gear sits only in the parked Ochre slot.
+func test_c249_travel_never_drops_a_fitted_tier() -> void:
+	_c249_begin("travel")
+	var all_max: Dictionary = _c249_travelling()
+	var cases: int = 0
+	var drops: Array[String] = []
+	for tier: int in [2, 3, 4]:
+		for full: bool in [true, false]:
+			# A clean profile folder per case.
+			_c249_end()
+			_c249_begin("t%d%s" % [tier, "f" if full else "p"])
+			var want: Dictionary = {}
+			for id: String in all_max:
+				want[id] = int(all_max[id]) if full else 1
+			GameState.upgrades = want.duplicate()
+			GameState.flags["rocket_tier"] = tier - 1
+			assert_true(SaveManager.save_game(false))
+			assert_false(CradleMode.profile.has("travel_upgrades"), "a pre-travel world owns its gear locally")
+			# A. first flight
+			assert_true(Homeward.travel_to_planet(1, null), "flight to Ochre")
+			cases += 1
+			for d: String in _c249_drops(want, tier - 1):
+				drops.append("A Mk%d %s: %s" % [tier, "caps" if full else "level 1", d])
+			# Fit a higher hull and (when below the cap) one more level of everything on Ochre.
+			GameState.flags["rocket_tier"] = tier
+			var more: Dictionary = {}
+			for id: String in want:
+				more[id] = mini(int(want[id]) + 1, int(all_max[id]))
+			GameState.upgrades = more.duplicate()
+			assert_true(SaveManager.save_game(false))
+			# B. back to the parked Verdance save (it holds the lower gear)
+			assert_true(Homeward.travel_to_planet(0, null), "return to Verdance")
+			cases += 1
+			for d: String in _c249_drops(more, tier):
+				drops.append("B Mk%d %s: %s" % [tier, "caps" if full else "level 1", d])
+			# C. legacy: Verdance's file goes back to the low gear, the profile forgets, Ochre's slot keeps the high gear.
+			GameState.upgrades = want.duplicate()
+			GameState.flags["rocket_tier"] = tier - 1
+			assert_true(SaveManager.save_game(false))
+			_c249_make_legacy_profile()
+			_c249_use()
+			assert_eq(Homeward.current_planet(), 0)
+			cases += 1
+			for d: String in _c249_drops(more, tier):
+				drops.append("C Mk%d %s: %s" % [tier, "caps" if full else "level 1", d])
+			# ... and the flight out again still has it.
+			assert_true(Homeward.travel_to_planet(1, null))
+			cases += 1
+			for d: String in _c249_drops(more, tier):
+				drops.append("C2 Mk%d %s: %s" % [tier, "caps" if full else "level 1", d])
+	_c249_end()
+	_out("C249", "routes checked=%d travelling upgrades=%d drops=%d" % [cases, all_max.size(), drops.size()])
+	for d: String in drops:
+		_out("C249", "DROP " + d)
+	assert_eq(drops, [] as Array[String])
+
+
+## The two archive routes disagree on a level outside 1..cap: the current slot clamps it to the cap
+## (CradleMode.archive_tools), a parked slot ignores it (CampaignParts._fitted_tools), and the hull
+## reads a tier above Mk IV as Mk IV locally (RocketTiers.tier) but never shares it (archive_rocket).
+## No shipped build wrote such a value (see the report), so these are corrupt-save cases only.
+func test_c249_out_of_range_levels_by_route() -> void:
+	var id: String = "compartment_size"
+	var cap: int = Economy.upgrade_max(id)
+	var rows: Array[String] = []
+	for v: Variant in [cap + 1, 999, 1.5, "2", -1, 0, float(cap)]:
+		var cur: Dictionary = {}
+		CradleMode._keep_travel_upgrades({id: v}, cur)
+		var parked: Dictionary = {}
+		CradleMode._keep_travel_upgrades(CradleMode.CampaignParts._fitted_tools({id: v}), parked)
+		rows.append("%s -> current slot %d, parked slot %d" % [str(v), int(cur.get(id, 0)), int(parked.get(id, 0))])
+	for r: String in rows:
+		_out("C249", "level " + r)
+	var cur_hi: Dictionary = {}
+	CradleMode._keep_travel_upgrades({id: cap + 1}, cur_hi)
+	assert_eq(int(cur_hi.get(id, 0)), cap, "current slot clamps to the cap")
+	assert_eq(CradleMode.CampaignParts._fitted_tools({id: cap + 1}), {}, "parked slot ignores it")
+	assert_eq(CradleMode.CampaignParts._fitted_tools({id: float(cap)}), {id: cap}, "a whole float (JSON) is accepted")
