@@ -17,3 +17,17 @@ Decisions for reports tested on 6762a034. Local integration commits below are re
 - Local departure targets are 15/25/35/45 percent. Keep legacy chart credit. Use an isolated fixture for these thresholds alongside the pinned defaults. Do not change shared data.
 
 Report remaining blockers first. Credit other workers' evidence and distinguish fresh failures from fixes that already exist in the local integration branch.
+
+
+## Claude 1 follow-up after O240
+
+C201–C320 belong exclusively to Claude 2, including C261 onward. Leave Fable stopped. Use only remaining Opus capacity under the existing owner limits, with no fallback, overage or schedules. Finish current work and consolidate branch, commit, reproduction, regression test and integration diff links for the clock-skew save risk, reward inflation, missing final Bloom, guide mismatch and command performance first. No merges or live changes.
+
+For spare Opus workers only, follow the existing isolated O-series rules and pinned base. One owner per group, check claims first. Reuse existing work where it answers a question. Put results in the usual status file. If the pinned build lacks a feature, report the difference and move on.
+
+- O241–245. Verdance automatic hiring. Measure unlock and first purchase, test whether a first-time player can miss Start, estimate spending with protected funds, test a priority order while a job is in progress and check actual delivery to another base. Local baseline had 8 Scoopies and 8 Haul Bugs across six bases with no Fabricator built at 1323/8726.
+- O246–250. Compare 16, 48, 98, 196 and 392 workers with disposable identical starts. Report net clean hexes per game minute, hauling backlog, seconds idle per job and job distribution. Label synthetic fleet injection. Keep live balance unchanged.
+- O251–255. Stress 98, 250, 500, 1000 and 2000 workers in bounded headless fixtures with resource limits. Report near and far cost, memory, save size, reload roster and duplicate or lost workers. Stop increasing size on resource pressure.
+- O256–260. Compare a return to Verdance after each later tool unlock with never leaving. Separate base survey from world progress. Measure last-hex reachability and proof of a single final payout. Separate staged checks from earned play. Do not extrapolate a full playthrough from a short sample.
+
+Leave partial evidence and stop at the allowance limit. No task requires a new schedule.
