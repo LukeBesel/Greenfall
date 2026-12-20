@@ -95,3 +95,120 @@ func test_c271_spending_adversary_cannot_price_out_the_first_wake_parts() -> voi
 				maxi(0, int(wake.cubes - w.ingots)), maxi(0, int(wake.parts - w.parts)),
 				", ".join(log_.filter(func(e: Dictionary) -> bool: return not e.ok).map(func(e: Dictionary) -> String: return str(e.row.id)))])
 			assert_gte(float(w.parts), float(wake.parts), "no ingot-limited spending order can drain the kit's Parts below the first wake (%s, %s)" % [order, g])
+
+
+# --- C272 · real finds required for first, middle and last base wake -----------------------------
+
+## O030's real-finder fixture (opus/O030-6762a034 @ 47121fb2d, tests/test_opus_030.gd _finder_world),
+## reused: a level-5 grid, terrain seed 7, one SphereCrew, hub and depot at cell 100, no visuals.
+func _finder_world(seed_: int = 7) -> SphereCrew:
+	var g := SphereGrid.new()
+	g.generate(5)
+	g.radius_m = SphereGrid.radius_for(5, 10.0)
+	var t := SphereTerrain.new(g, seed_)
+	var cells := SphereCells.new(g.cell_count())
+	var surface := SphereSurface.new(g.radius_m)
+	surface.height_fn = t.height
+	surface.cell_fn = func(p: Vector3, _h: int) -> int: return g.cell_at(p)
+	surface.center_fn = func(c: int) -> Vector3: return g.centers[c]
+	var crew := SphereCrew.new()
+	crew.visuals = false
+	add_child_autofree(crew)
+	crew.setup(g, cells, null, surface, SphereSwarm.new(surface))
+	crew.hub_cell = 100
+	crew.depot_cell = 100
+	var lumi := Node3D.new()
+	add_child_autofree(lumi)
+	lumi.global_position = surface.ground(g.centers[100])
+	crew.focus = lumi
+	return crew
+
+
+## Runs one real finder for `secs` of crew time at `far` far hubs; returns {finds, parts, s_per_find}.
+func _run_finder(far: int, secs: float, seed_: int = 7, step: float = 0.1) -> Dictionary:
+	GameState.currencies = {}
+	var crew := _finder_world(seed_)
+	crew.spawn("finder", 0, 100)
+	Lab.pin_far(far)
+	var first_t := -1.0
+	var t := 0.0
+	while t < secs:
+		for u: Dictionary in crew.robots():
+			if u["bot"] != null:
+				(u["bot"] as SphereBot).step(step)
+		Lab.pin_far(far)
+		crew.tick(step)
+		t += step
+		if first_t < 0.0 and crew.searched.size() > 0:
+			first_t = t
+	var n := crew.searched.size()
+	return {"finds": n, "parts": GameState.get_currency("parts").to_float(), "first_s": first_t,
+		"s_per_find": (t - first_t) / maxf(1.0, float(n - 1)) if n > 1 else INF}
+
+
+func test_c272_real_finder_pays_the_formula_at_first_middle_last_wake() -> void:
+	Lab.arrive(Lab.gear("bare"), 0.0)
+	var n_far := Lab.far_sites().size()
+	var picks := [0, (n_far - 1) / 2, n_far - 1]
+	for far: int in picks:
+		var r := _run_finder(far, 120.0)
+		gut.p("[c272] real finder far=%d: %d finds in 120 s crew time, %.1f Parts (%.2f/find), first find at %.1f s, %.1f s/find after" % [
+			far, int(r.finds), float(r.parts), float(r.parts) / maxf(1.0, float(r.finds)), float(r.first_s), float(r.s_per_find)])
+		assert_gt(int(r.finds), 1, "the real finder searches several blocks in 2 minutes")
+		assert_almost_eq(float(r.parts) / float(r.finds), Lab.find_yield(far), 0.001, "real pay per find = production formula at far=%d" % far)
+
+
+func test_c272_anvil_wake_ladder_in_finds() -> void:
+	for uncapped: bool in [false, true]:
+		for salv: bool in [false, true]:
+			Lab.arrive(Lab.gear("bare"), 0.0)
+			var hw0 := int(GameState.stats.get("hubs_woken", 0))
+			assert_eq(hw0, 0, "a fresh Anvil world starts with no hubs woken (salvage per hex starts at 1)")
+			var rows := Lab.wake_finds(uncapped, salv)
+			var n := rows.size()
+			var total := 0
+			var total_salv := 0
+			var lines: PackedStringArray = []
+			for r: Dictionary in rows:
+				total += int(r.finds)
+				total_salv += int(r.salvage)
+				assert_true(r.paid and r.woken, "wake %d paid and woken through HubPlan.wake" % int(r.n))
+				lines.append("%d:%s%s P=%d y=%d salv=%d have=%d finds=%d solo=%d gift=%d" % [int(r.n), r.name, "*" if r.main else "", int(r.parts),
+					int(r.yield), int(r.salvage), int(r.have), int(r.finds), int(r.solo_finds), int(r.gift_parts)])
+			var mid: Dictionary = rows[(n - 1) / 2]
+			gut.p("[c272] uncapped=%s salvage=%s hubs=%d total finds=%d salvage Parts=%d | first %d / middle(n=%d) %d / last %d finds (solo %d/%d/%d)" % [
+				uncapped, salv, n, total, total_salv, int(rows[0].finds), int(mid.n), int(mid.finds), int(rows[n - 1].finds),
+				int(rows[0].solo_finds), int(mid.solo_finds), int(rows[n - 1].solo_finds)])
+			gut.p("[c272]   " + " | ".join(lines))
+			assert_eq(n, 19, "Anvil has 19 far hubs (O030 table)")
+			assert_eq(int(rows[0].finds), 0, "the first wake needs no find: the minimum kit covers it")
+			assert_eq(int(GameState.stats.get("hubs_woken", 0)), n, "every wake counted once")
+
+
+func test_c272_find_supply_per_hub_region_on_anvil() -> void:
+	var spec := GlobeSpec.of("anvil")
+	var cells := GlobeSpec.cells_for(int(spec.frequency))
+	var hubs := int(spec.hub_count)
+	var rings := SphereWork.region_rings(cells, hubs)
+	var region := 1 + 3 * rings * (rings + 1)  # hex cells within `rings` (pentagons aside), water included
+	var need := 0
+	var need_u := 0
+	var last := 0
+	var last_u := 0
+	Lab.arrive(Lab.gear("bare"), 0.0)
+	var rows := Lab.wake_finds(false, true)
+	for r: Dictionary in rows:
+		need += int(r.finds)
+	last = int(rows[rows.size() - 1].finds)
+	Lab.arrive(Lab.gear("bare"), 0.0)
+	rows = Lab.wake_finds(true, true)
+	for r: Dictionary in rows:
+		need_u += int(r.finds)
+	last_u = int(rows[rows.size() - 1].finds)
+	gut.p("[c272] anvil globe freq=%d cells=%d hubs=%d region rings=%d -> <=%d cells per hub region (%d over all hubs); finds needed base %d (last wake %d) / O030 %d (last %d) = %.1f / %.1f regions" % [
+		int(spec.frequency), cells, hubs, rings, region, region * hubs, need, last, need_u, last_u, float(need) / region, float(need_u) / region])
+	assert_eq(hubs, 20, "Anvil: home + 19 far hubs")
+	assert_lt(last, region, "the last wake alone fits in one untouched hub region")
+	assert_gt(need, region, "base: the whole ladder needs more finds than one hub region holds, so the finder must work several regions")
+	assert_lt(need_u, region, "O030 uncapped: the whole ladder fits in one untouched region")
+	assert_lt(need, region * hubs, "but the whole ladder fits in the planet's regions if nothing else cleans them first")

@@ -181,3 +181,74 @@ static func spend_all(order: String, keep: Callable = Callable(), limit: int = 4
 		if not res.ok:
 			_done[r.tab + "/" + r.id] = true  # listed ready but refused: record and skip
 	return log_
+
+
+# --- Wake ladder in finds (C272) ----------------------------------------------------------------
+
+## Far hubs of `planet` in wake order (home excluded): HubPlan.entries sorted by order.
+static func far_sites(planet: String = "anvil") -> Array:
+	var out: Array = []
+	for e: Dictionary in HubPlan.entries(planet):
+		if not HubPlan.is_home(planet, int(e["site"])):
+			out.append(int(e["site"]))
+	return out
+
+
+## Hexes the wake chain asks Lumi to clean for `site` (largest clean target in the chain).
+static func chain_hexes(planet: String, site: int) -> int:
+	var h := 0
+	for s: Dictionary in HubPlan.chain(planet, site):
+		if str(s.get("do", "")) == "clean":
+			h = maxi(h, int(s.get("hexes", 0)))
+	return h
+
+
+## Pins Hub.far_restored() for the rest of this frame (its own per-frame cache), as O030 did.
+static func pin_far(n: int) -> void:
+	Hub._far_n = n
+	Hub._far_frame = Engine.get_process_frames()
+
+
+## Parts one finder search pays at n far hubs restored, per the production line
+## (robots/sphere/sphere_crew.gd _work, role "find"). `uncapped` = the O030 proposal.
+static func find_yield(n: int, uncapped: bool = false) -> float:
+	return 2.0 * (1 + (n if uncapped else mini(5, n)))
+
+
+## Walks Anvil's whole far-hub ladder from the current wallet through production HubPlan.wake
+## (gifts paid by the game), buying each wake with GameState.spend_all at HubPlan.wake_cost.
+## Parts income between wakes comes from finds only (finder_only) or from the chain's own
+## first-clear salvage plus finds (HexSalvage.per_hex at that wake's hubs_woken). Cubes are
+## topped up to the price (cube income is out of scope: they are counted, not earned).
+## Returns one row per wake.
+static func wake_finds(uncapped: bool = false, with_salvage: bool = true, planet: String = "anvil") -> Array:
+	var out: Array = []
+	var sites := far_sites(planet)
+	for n: int in sites.size():
+		var site: int = sites[n]
+		var cost := HubPlan.wake_cost(planet)
+		var p := float(cost.get("parts", 0.0))
+		var y := find_yield(n, uncapped)
+		var hexes := chain_hexes(planet, site)
+		var salv := 0
+		if with_salvage:
+			for i: int in hexes:
+				salv += HexSalvage.pay()
+			GameState.add_currency("parts", BigNum.from_float(float(salv)))
+		var have := GameState.get_currency("parts").to_float()
+		var deficit := maxf(0.0, p - have)
+		var finds := int(ceil(deficit / y - 0.000001))
+		if finds > 0:
+			GameState.add_currency("parts", BigNum.from_float(float(finds) * y))
+		var cubes_short := maxf(0.0, float(cost.get("cubes", 0.0)) - GameState.get_currency("cubes").to_float())
+		if cubes_short > 0.0:
+			GameState.add_currency("cubes", BigNum.from_float(cubes_short))
+		var before := GameState.get_currency("parts").to_float()
+		var paid := GameState.spend_all(cost)
+		var lines := HubPlan.wake(planet, site) if paid else ([] as Array[String])
+		var gift := GameState.get_currency("parts").to_float() - (before - p)
+		out.append({"n": n, "site": site, "name": HubPlan.hub_name(planet, site), "main": HubPlan.is_main(planet, site),
+			"parts": p, "cubes": float(cost.get("cubes", 0.0)), "yield": y, "hexes": hexes, "salvage": salv,
+			"have": have, "finds": finds, "solo_finds": int(ceil(p / y - 0.000001)), "gift_parts": gift, "paid": paid,
+			"woken": HubPlan.woken(site), "lines": lines})
+	return out
