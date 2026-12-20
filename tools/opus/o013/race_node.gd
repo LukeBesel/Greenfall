@@ -123,7 +123,9 @@ static func check(ref: Dictionary, r: Dictionary) -> Dictionary:
 		if str(ids(a["holdings"])) != str(ids(b["holdings"])):
 			d["continue_ids"] = [ids(a["holdings"]), ids(b["holdings"])]
 		for key: String in ["cubes", "parts", "cubes_cashed", "bales_recycled"]:
-			if str(a[key]) != str(b[key]):
+			# 0.002: BigNum arithmetic leaves ~1e-15 relative that the save's round trip removes
+			# (31.5625 - 3e-15 snapped to 0.001 reads 31.562 before and 31.563 after).
+			if absf(float(a[key]) - float(b[key])) > 0.002:
 				d["continue_" + key] = [a[key], b[key]]
 		for h: Array in a["holdings"]:
 			if h[0] in ["chest", "baler_store"]:
@@ -159,7 +161,7 @@ static func check(ref: Dictionary, r: Dictionary) -> Dictionary:
 		expect += float(fa[0]) * (cube_mult if fa[1] == "recycler" else float(r["sell_factor"]))
 	if absf(expect - float(r["cubes"])) > 0.01:
 		d["cubes_vs_fates"] = [snappedf(expect, 0.001), r["cubes"]]
-	if str(r["recycled_ids"]) == str(ref["recycled_ids"]) and str(r["parts"]) != str(ref["parts"]):
+	if str(r["recycled_ids"]) == str(ref["recycled_ids"]) and absf(float(r["parts"]) - float(ref["parts"])) > 0.002:
 		d["parts_same_route"] = [ref["parts"], r["parts"]]
 	for t: String in r["trace"]:
 		d["trace"] = d.get("trace", []) + [t]

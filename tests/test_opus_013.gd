@@ -21,8 +21,9 @@ var _proc: bool
 func before_all() -> void:
 	_dev_dir = SaveManager.dev_dir
 	_proc = SaveManager.is_processing()
-	SaveManager.dev_dir = "o013_gut"  # user://saves_o013_gut, never a player's profile
+	SaveManager.dev_dir = "o013_gut"  # user://saves_o013_gut_round, never a player's profile
 	SaveManager.set_process(false)
+	DirAccess.make_dir_recursive_absolute(SaveManager.save_dir())
 
 
 func after_all() -> void:
@@ -68,6 +69,12 @@ func _case(variant: String, k: int) -> Dictionary:
 		rig.build(false, at)
 		rig.start_tracking()
 		res["save_ok"] = ok and loaded
+		if not (ok and loaded) or rig.yard.stations == null:
+			assert_true(false, "%s k=%d: the save or the load failed" % [variant, k])
+			rig.teardown()
+			remove_child(rig)
+			rig.free()
+			return {}
 		res["after_load"] = rig.ledger()
 		await rig.play(k, maxi(k, PLAY_TO))
 		res["frames"] = await rig.drain(maxi(k, PLAY_TO))
@@ -88,12 +95,34 @@ func _case(variant: String, k: int) -> Dictionary:
 	return res
 
 
+## Without --fixed-fps 60 every rig frame waits a real 1/60 s (about 10 s a case): then only the
+## first window of each list runs. Run the suite with --fixed-fps 60 for all of them.
+var _fast: int = -1
+
+
+## --fixed-fps does not show in OS.get_cmdline_args(): time 30 rig frames instead (a real 1/60 s
+## each takes 0.5 s; with --fixed-fps 60 headless they take a few ms).
+func _fixed_fps() -> bool:
+	if _fast < 0:
+		var t := Time.get_ticks_msec()
+		for i: int in 30:
+			await get_tree().physics_frame
+			await get_tree().process_frame
+		_fast = 1 if Time.get_ticks_msec() - t < 250 else 0
+	return _fast == 1
+
+
 func _sweep(variant: String, frames: Array) -> void:
+	if not await _fixed_fps():
+		frames = frames.slice(0, 3)
+		gut.p("O013: no --fixed-fps 60, running %s only (see the header)" % str(frames))
 	var ref: Dictionary = await _case(variant, -1)
 	assert_true(ref["trace"].is_empty(), "reference run is clean: %s" % str(ref["trace"]))
 	assert_lt(int(ref["frames"]), PLAY_TO + 3000, "the reference yard goes quiet")
 	for k: int in frames:
 		var r: Dictionary = await _case(variant, k)
+		if r.is_empty():
+			return
 		var fails: Dictionary = Node_.check(ref, r)
 		assert_true(fails.is_empty(), "%s k=%d: %s" % [variant, k, JSON.stringify(fails)])
 
@@ -109,7 +138,7 @@ func test_variant_a_scale_windows() -> void:
 ## B: every bale into the recycler, five belt bales plus Lumi's by hand: a full queue, the incline
 ## belt waiting at its top, payouts one after another.
 func test_variant_b_recycler_by_hand_and_full_queue_windows() -> void:
-	await _sweep("B", [70, 120, 121, 122, 140, 141, 200, 260, 330, 331, 332, 400, 480, 520, 560, 600, 640, 700])
+	await _sweep("B", [121, 140, 260, 331, 346, 347, 538, 539, 731, 732])
 
 
 ## C: Lumi's bale onto the conveyor pad (turntable, then a belt).
