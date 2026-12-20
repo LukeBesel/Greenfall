@@ -1,0 +1,99 @@
+[bellford] east bank town: 178 buildings round (354.0, 31.0)
+[card] 0.0 min  dump3  "Fill the trash bin 3 times"  cubes=0 earned=0  planet 0.0% hubs 1 hexes 0 plants 0 base 1 income 0/min robots 0
+[card] 0.3 min  compartment  "Buy a bigger chest"  price { "cubes": 35.0 }  cubes=51 earned=51  planet 0.0% hubs 1 hexes 0 plants 0 base 1 income 173/min robots 0
+[card] 0.4 min  baler  "Save up for the Baler"  price { "cubes": 80.0 }  cubes=26 earned=61  planet 0.0% hubs 1 hexes 0 plants 0 base 1 income 196/min robots 0
+[card] 1.8 min  power  "Sell 3 bales"  cubes=0 earned=115  planet 0.0% hubs 1 hexes 0 plants 0 base 1 income 25/min robots 0
+[card] 2.5 min  tower  "Build the signal tower"  price { "cubes": 50.0 }  cubes=93 earned=216  planet 0.0% hubs 1 hexes 0 plants 0 base 1 income 122/min robots 0
+[card] 2.5 min  glim  "Repair Juno"  price { "cubes": 80.0, "parts": 25.0 }  cubes=33 earned=216  planet 0.0% hubs 1 hexes 0 plants 0 base 1 income 117/min robots 0
+[card] 6.4 min  hex  "Clean the glowing hex"  cubes=348 earned=706  planet 0.0% hubs 1 hexes 1 plants 0 base 1 income 576/min robots 0
+[card] 6.4 min  bench2  "Build the Bot Bay"  price { "cubes": 180.0, "parts": 35.0 }  cubes=268 earned=791  planet 0.0% hubs 1 hexes 1 plants 0 base 1 income 685/min robots 0
+[card] 8.3 min  robot  "Build your first robot"  price { "cubes": 150.0, "parts": 30.0 }  cubes=73 earned=986  planet 0.0% hubs 1 hexes 1 plants 0 base 1 income 259/min robots 0
+[card] 12.0 min  hex3  "Clean 3 hexes"  cubes=6 earned=1069  planet 0.0% hubs 1 hexes 1 plants 0 base 1 income 33/min robots 1
+[card] 15.5 min  hex10  "Clean 10 hexes"  cubes=923 earned=2189  planet 0.0% hubs 1 hexes 3 plants 0 base 1 income 752/min robots 2
+[card] 22.2 min  base2  "Rebuild the base to level 2"  price { "cubes": 1500.0, "parts": 80.0 }  cubes=1655 earned=5370  planet 0.1% hubs 1 hexes 10 plants 0 base 1 income 1689/min robots 4
+[card] 24.9 min  wend_approach  "Clean the west bank"  cubes=1265 earned=7409  planet 0.1% hubs 1 hexes 12 plants 0 base 2 income 1710/min robots 4
+[bot-trap] t=51.5 task=clean pos=(1298.213, 294.0951, -1269.943): back to the yard
+[card] 60.5 min  wend_repair  "Repair the Wend Bridge"  price { "parts": 25.0 }  cubes=5810 earned=49522  planet 1.1% hubs 1 hexes 100 plants 0 base 2 income 1610/min robots 11
+[bellford] bridge repaired
+[card] 60.9 min  wend_east  "Clean the east bank"  cubes=6646 earned=50358  planet 1.2% hubs 1 hexes 102 plants 0 base 2 income 1715/min robots 11
+[bellford] both banks clean (west 7%, east 2%)
+[arc] 68.2 min  walking to site 9 (1971 m)
+[card] 68.2 min  hub_fly_2  "Walk to Garden Row"  cubes=3205 earned=58664  planet 1.3% hubs 1 hexes 117 plants 0 base 2 income 1524/min robots 11
+[arc] 71.1 min  walk snag 5 at 1123 m left (way round)
+[arc] 72.2 min  walk snag 10 at 898 m left (way round)
+[arc] 74.6 min  walk snag 15 at 0 m left (no way round)
+[hubs] arrived at site 9: Garden Row (Suburb  ·  the Windpump) | Wake the Windpump at Garden Row for a spare lift coil.
+[faryard] base 9 (Garden Row): bin ready; built []
+[arc] 74.7 min  landed at site 9 (walked 6.5 min)
+[card] 74.8 min  hub_wake_2  "Wake base 2 of 6"  cubes=15402 earned=70861  planet 1.4% hubs 1 hexes 146 plants 0 base 2 income 2509/min robots 11
+[faryard] base 9: built bench
+[faryard] base 9: built bot_bay
+[hubs] woke site 9 (garden_row): level 2, bases 2/6, gave ["Hear that hum? The lift coil still works.", "+3K Cubes", "+100 Parts", "Everything sells for x3.5 now."]
+[arc] 80.3 min  station chain landed 74.7, clean from 74.7, build from 75.5, robot from 75.7, wake from 80.2
+[arc] 80.3 min  hub 2 restored (site 9)  x1.1 sales  planet 1.7% hubs 2 hexes 184 plants 0 base 2 income 2568/min robots 15  cubes=3472 earned=88793
+[card] 80.4 min  shuttle  "Build the rocket"  price { "cubes": 2000.0, "parts": 100.0 }  cubes=5572 earned=90893  planet 1.7% hubs 2 hexes 184 plants 0 base 2 income 4661/min robots 15
+[faryard] base 9: rocket built on the pad
+[arc] 80.4 min  rocket built on site 9's pad  planet 1.7% hubs 2 hexes 184 plants 0 base 2 income 4544/min robots 15  cubes=3643
+[arc] 80.6 min  flying home from site 9
+[hubs] arrived at site 0: Landing Yard (Home: 15% clean) | 99 cleared  ·  +7.04K cubes
+[arc] 81.1 min  back at the start hub
+[card] 81.1 min  hub_fly_3  "Fly to the next base"  price { "cubes": 2400.0, "parts": 42.0 }  cubes=5545 earned=92866  planet 1.8% hubs 2 hexes 189 plants 0 base 2 income 5172/min robots 15
+[faryard] base 7 (Gantry Works): bin ready; built []
+[hubs] arrived at site 7: Gantry Works (Industrial town  ·  the Gantry Crane) | Wake the Gantry Crane to rebuild the frame with fresh hull plates.
+[arc] 81.8 min  landed at site 7
+[card] 81.8 min  hub_wake_3  "Wake base 3 of 6"  price { "cubes": 2400.0, "parts": 42.0 }  cubes=7745 earned=95066  planet 1.8% hubs 2 hexes 196 plants 0 base 2 income 3220/min robots 15
+[faryard] base 7: built bench
+[faryard] base 7: built bot_bay
+[arc] 106.8 min  station 7 chain not done in time (step robot): woken anyway
+[hubs] woke site 7 (gantry_works): level 2, bases 3/6, gave ["Frame repaired. Find the Bot Fabricator at the workbench under Build → Machines.", "+150 Parts", "Everything sells for x12 now."]
+[arc] 106.8 min  station chain landed 81.8, clean from 81.8, build from 82.3, robot from 82.5
+[arc] 106.8 min  hub 3 restored (site 7)  x3.8 sales  planet 3.8% hubs 3 hexes 493 plants 0 base 2 income 4960/min robots 15  cubes=106323 earned=207142
+[hubs] arrived at site 0: Landing Yard (Home: 25% clean) | 244 cleared  ·  +28.07K cubes
+[arc] 107.2 min  back at the start hub
+[card] 107.2 min  rocket_tier_2  "Upgrade the rocket to Mk II"  price { "cubes": 8000.0, "parts": 150.0 }  cubes=107042 earned=207861  planet 3.8% hubs 3 hexes 495 plants 0 base 2 income 4266/min robots 15
+[arc] 107.2 min  rocket Mk 2  planet 3.8% hubs 3 hexes 495 plants 0 base 2 income 4324/min robots 15  cubes=99042 earned=207861
+[card] 107.2 min  base3  "Rebuild the base to level 3"  price { "cubes": 9000.0, "parts": 350.0 }  cubes=99056 earned=207875  planet 3.8% hubs 3 hexes 495 plants 0 base 2 income 4309/min robots 15
+[card] 111.9 min  hub_fly_4  "Fly to the next base"  price { "cubes": 9600.0, "parts": 59.0 }  cubes=7371 earned=237355  planet 4.2% hubs 3 hexes 563 plants 0 base 3 income 5148/min robots 15
+[faryard] base 8 (Signal Heights): bin ready; built []
+[hubs] arrived at site 8: Signal Heights (Downtown  ·  the Signal Mast) | Signal Heights kept a star chart for the rocket's guidance system.
+[arc] 113.4 min  landed at site 8
+[card] 113.4 min  hub_wake_4  "Wake base 4 of 6"  price { "cubes": 9600.0, "parts": 59.0 }  cubes=17747 earned=247731  planet 4.4% hubs 3 hexes 584 plants 0 base 3 income 3433/min robots 15
+[faryard] base 8: built bench
+[faryard] base 8: built bot_bay
+[arc] 138.4 min  station 8 chain not done in time (step robot): woken anyway
+[hubs] woke site 8 (signal_heights): level 2, bases 4/6, gave ["Guidance online. Four more worlds on the chart, Lumi.", "+12K Cubes", "Everything sells for x43 now."]
+[arc] 138.4 min  station chain landed 113.4, clean from 113.4, build from 113.7, robot from 113.8
+[arc] 138.4 min  hub 4 restored (site 8)  x13.4 sales  planet 7.3% hubs 4 hexes 1004 plants 0 base 3 income 4505/min robots 15  cubes=206415 earned=461799
+[hubs] arrived at site 0: Landing Yard (Home: 37% clean) | 280 cleared  ·  +95.14K cubes
+[arc] 138.7 min  back at the start hub
+[card] 138.7 min  base_4  "Upgrade the base to level 4"  price { "cubes": 60000.0, "parts": 140.0 }  cubes=207825 earned=463209  planet 7.3% hubs 4 hexes 1008 plants 0 base 3 income 4407/min robots 15
+[card] 140.7 min  hub_fly_5  "Fly to the next base"  price { "cubes": 38000.0, "parts": 82.0 }  cubes=30412 earned=509522  planet 7.6% hubs 4 hexes 1044 plants 0 base 4 income 39587/min robots 15
+[faryard] base 2 (Fairground): bin ready; built []
+[hubs] arrived at site 2: Fairground (Harbour town  ·  the Big Wheel) | The Big Wheel at the Fairground runs on a single fuel cell.
+[arc] 142.1 min  landed at site 2
+[card] 142.1 min  hub_wake_5  "Wake base 5 of 6"  price { "cubes": 38000.0, "parts": 82.0 }  cubes=86092 earned=565202  planet 7.7% hubs 4 hexes 1069 plants 0 base 4 income 36088/min robots 15
+[faryard] base 2: built bench
+[faryard] base 2: built bot_bay
+[arc] 167.1 min  station 2 chain not done in time (step robot): woken anyway
+[hubs] woke site 2 (fairground): level 2, bases 5/6, gave ["Forty summers on one fuel cell. Still plenty of charge.", "+250 Parts", "Everything sells for x150 now."]
+[arc] 167.1 min  station chain landed 142.1, clean from 142.1, build from 142.4, robot from 142.5
+[arc] 167.1 min  hub 5 restored (site 2)  x46.9 sales  planet 13.6% hubs 5 hexes 1735 plants 0 base 4 income 7614/min robots 24  cubes=849732 earned=1452029
+[card] 167.1 min  rocket_tier_3  "Upgrade the rocket to Mk III"  price { "cubes": 100000.0 }  cubes=854838 earned=1457135  planet 13.6% hubs 5 hexes 1735 plants 0 base 4 income 12805/min robots 24
+[arc] 167.1 min  back at the start hub
+[arc] 167.6 min  rocket Mk 3  planet 13.7% hubs 5 hexes 1746 plants 0 base 4 income 11641/min robots 24  cubes=763851 earned=1466148
+[faryard] base 4 (Stack Works): bin ready; built []
+[hubs] arrived at site 4: Stack Works (Industrial town  ·  the Tall Stack) | Stack Works has bigger thrusters for the climb to orbit.
+[card] 168.2 min  hub_wake_6  "Wake base 6 of 6"  price { "cubes": 200000.0, "parts": 60.0 }  cubes=408684 earned=1508123  planet 14.1% hubs 5 hexes 1776 plants 0 base 5 income 44564/min robots 24
+[arc] 168.2 min  landed at site 4
+[faryard] base 4: built bench
+[faryard] base 4: built bot_bay
+[hubs] woke site 4 (stack_works): level 2, bases 6/6, gave ["Thrusters fitted. Tanks full. Enough lift to beat Verdance\'s gravity.", "+400 Parts", "Everything sells for x525 now."]
+[arc] 174.9 min  station chain landed 168.2, clean from 168.2, build from 168.5, robot from 168.5, wake from 174.2
+[arc] 174.9 min  hub 6 restored (site 4)  x164.1 sales  planet 17.9% hubs 6 hexes 2194 plants 0 base 5 income 13910/min robots 27  cubes=1334035 earned=3044121
+[home] leave gate open on verdance at 174.9 min
+[arc] verdance exit: Home: fuel 2/10, power 2/10
+[card] 174.9 min  home_drive_5  "Build the Mk V Orbital drive"  price { "cubes": 1200000.0, "parts": 300.0 }  cubes=1441470 earned=3151706  planet 17.9% hubs 6 hexes 2194 plants 0 base 5 income 121309/min robots 27
+[arc] 175.0 min  back at the start hub
+[arc] 175.0 min  built the Mk V drive  planet 17.9% hubs 6 hexes 2197 plants 0 base 5 income 127070/min robots 27
+[arc] 175.0 min  PLANET EXIT: launch onward  planet 17.9% hubs 6 hexes 2197 plants 0 base 5 income 127070/min robots 27  earned=3157329
+[Autoplay] stopping: planet-exit at 175.0 min

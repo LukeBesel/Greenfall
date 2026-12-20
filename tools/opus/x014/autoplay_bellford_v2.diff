@@ -1,0 +1,101 @@
+diff --git a/tools/autoplay.gd b/tools/autoplay.gd
+index 4e3319f..e89fbef 100644
+--- a/tools/autoplay.gd
++++ b/tools/autoplay.gd
+@@ -222,6 +222,11 @@ func _hexes() -> Variant:
+ 
+ 
+ func _go(p: Patch, target: Vector3, stop_dist: float = 0.3) -> float:
++	if Bellford.active() and Bellford.bridge_fixed() and (Bellford.on_east(p.global_position) != Bellford.on_east(target) or Bellford.deck_at(p.global_position)):
++		var leg: Vector3 = Bellford.bank_leg(world, target)  # [X009] the other bank: over the deck, as the beam leads
++		if leg.distance_to(target) > 0.5:
++			_go_raw(p, leg, 0.6)
++			return maxf(target.distance_to(p.global_position), stop_dist + 1.0)
+ 	var orb: Variant = world.get("orbit")  # [orbD] on a globe hub site: round its buildings along the streets
+ 	if orb is SliceOrbit and (orb as SliceOrbit).globe.site_manager:
+ 		var via: Vector3 = (orb as SliceOrbit).globe.site_manager.detour(p.global_position, target)
+@@ -335,6 +340,9 @@ func update(delta: float) -> void:
+ 		_escape_t -= delta
+ 		_move = _escape_dir
+ 		return
++	if _do_bridge(p):
++		_watch_stuck(p, delta)  # [X009] Bellford: the Wend Bridge's controls (the card's step, E there)
++		return
+ 	if not (_do_tin(p) or _do_bench(p) or _do_shard(p) or _do_dump(p) or _do_deliver(p) or _do_pickup(p) or _do_dig(p) or _do_pet(p) or _do_garden(p)):
+ 		_do_clean(p)
+ 	_watch_stuck(p, delta)
+@@ -943,6 +951,10 @@ func _pick_focus(p: Patch) -> int:
+ 	var f: HexField = world.field
+ 	if _focus_hex >= 0 and not f.is_clean(_focus_hex) and not _skip_hex.has(_focus_hex):
+ 		return _focus_hex
++	var east: int = _east_focus(p)  # [X009] "Clean the east bank": the card's bank first
++	if east >= 0:
++		_focus_hex = east
++		return east
+ 	var best: int = -1
+ 	var best_s: float = INF
+ 	for h: int in _hexes():
+@@ -961,6 +973,45 @@ func _pick_focus(p: Patch) -> int:
+ 	return best
+ 
+ 
++## [X009] Bellford's crossing card (Objectives._travel_step shows Bellford.crossing_task() in place of
++## the walk to Garden Row until the bridge is fixed and both banks are clean). "Repair the Wend Bridge"
++## needs E at the repair controls: walk the guide's leg there and press it, as a player does.
++var _bridge_e_t: float = -99.0
++func _do_bridge(p: Patch) -> bool:
++	if not Bellford.active() or Bellford.bridge_fixed() or not p_ok(p) or _hop_state != 0:
++		return false
++	var ob: Objectives = world.get("objectives") as Objectives
++	if ob == null or str(ob.current().get("id", "")) != "wend_repair" or not GameState.can_afford_all(Bellford.inst.cost()):
++		return false
++	_set_task("bridge")
++	var spot: Vector3 = Bellford.repair_spot()
++	var aim: Vector3 = Bellford.inst.crossing_target({"bank": "repair"}, p.global_position).get("pos", spot)
++	if OrbitUp.ground_dist(p.global_position, spot) > 1.0:
++		_go(p, aim if OrbitUp.ground_dist(p.global_position, aim) > 0.6 else spot, 0.5)
++	elif _now() - _bridge_e_t > 1.0:
++		_bridge_e_t = _now()
++		_interact = true
++	return true
++
++
++## [X009] The nearest unclean east-bank block while the card asks for the east bank, else -1.
++func _east_focus(p: Patch) -> int:
++	var ob: Objectives = world.get("objectives") as Objectives
++	if not Bellford.active() or ob == null or str(ob.current().get("id", "")) != "wend_east":
++		return -1
++	var f: HexField = world.field
++	var best: int = -1
++	var best_s: float = INF
++	for h: int in Bellford.inst.east_cells:
++		if not _land(h) or f.is_clean(h) or _skip_hex.has(h) or f.locked.has(h):
++			continue
++		var s: float = f.hex_center(h).distance_to(p.global_position) - 25.0 * f.removed_fraction(h)
++		if s < best_s:
++			best_s = s
++			best = h
++	return best
++
++
+ func _do_clean(p: Patch) -> void:
+ 	if p.tool != Patch.Tool.SCOOP:
+ 		p.set_tool(Patch.Tool.SCOOP)
+@@ -1398,7 +1449,7 @@ func _arc(p: Patch) -> bool:
+ 			_stopping = true
+ 			_stop_run("ending played (one planet)")
+ 			return true
+-	if str(d.get("key", "")) == "planets_landed" and Homeward.drive() >= 5 and SystemMap.launch_blocker(world, 1) != "" and not DevHooks.has("past-exit"):
++	if str(d.get("key", "")) in ["planets_landed", "planets_visited"] and Homeward.drive() >= 5 and SystemMap.launch_blocker(world, 1) != "" and not DevHooks.has("past-exit"):
+ 		# [v6pace] The drive is the planet's leave point. If the launch itself stays blocked (the next
+ 		# planet's reach, the rocket's state), say why and end the pacing run with its report.
+ 		if _now() - float(_report.get("drive_5_s", _now())) > 120.0:
+@@ -1406,7 +1457,7 @@ func _arc(p: Patch) -> bool:
+ 			_stopping = true
+ 			_stop_run("drive-built")
+ 			return true
+-	if str(d.get("key", "")) == "planets_landed" and Homeward.drive() >= 5 and SystemMap.launch_blocker(world, 1) == "":
++	if str(d.get("key", "")) in ["planets_landed", "planets_visited"] and Homeward.drive() >= 5 and SystemMap.launch_blocker(world, 1) == "":
+ 		_exit_done = true
+ 		_mark("planet_exit_s")
+ 		print("[arc] %.1f min  PLANET EXIT: launch onward  %s  earned=%.0f" % [_now() / 60.0, _planet_line(),
