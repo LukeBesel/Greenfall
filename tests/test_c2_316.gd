@@ -203,7 +203,13 @@ func test_two_drives_back_to_back_charges_only_the_last() -> void:
 	assert_true(Homeward.buy_drive())
 	var after_v := [_cubes(), _parts()]
 	var cost6: Dictionary = _fund(0.0, 0.0)
-	assert_true(Homeward.buy_drive(), "Mk VI")
+	assert_true(SaveManager.save_game(false), "autosave between the two purchases: .bak holds Mk V paid, Mk VI funded")
+	# Mk VI is gated on Ochre progress (requires_planet_pct [2, 0.15]); the fixture is on Verdance, so
+	# run buy_drive's own tail past the gate (forced state): same _pay_drive -> save_game path.
+	assert_true(Homeward._pay_drive(6, cost6), "Mk VI paid")
+	Homeward.state()["drive"] = 6
+	Homeward.mirror_stats()
+	Homeward.save()
 	var paid := [_cubes(), _parts()]
 	_damage_newest()
 	_continue()
