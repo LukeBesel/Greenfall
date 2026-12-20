@@ -279,7 +279,7 @@ func test_c231_profile_fields() -> void:
 			var down: Array = H.fp_delta(base, _profile_fp(got))[0]
 			if _errors() > 0:
 				stopped.append("%s=%s" % [k, H.WRONG_NAMES[i]])
-			elif down.size() > (1 if k in ["starseeds", "starseeds_total", "unlocked", "heirlooms", "worlds", "current", "name", "homeward"] else 0):
+			elif down.size() > (2 if k == "worlds" else 1 if k in ["starseeds", "starseeds_total", "unlocked", "heirlooms", "current", "name", "homeward"] else 0):  # no world list: no selected world either
 				reset.append("%s=%s:%s" % [k, H.WRONG_NAMES[i], ",".join(PackedStringArray(down))])
 	gut.p("[c231] profile: %d keys, missing -> %s" % [d.size(), str(missing)])
 	gut.p("[c231] profile wrong types: %d cases, script stopped %d %s, more than its own field lost %d %s" % [cases, stopped.size(), str(stopped), reset.size(), str(reset)])
