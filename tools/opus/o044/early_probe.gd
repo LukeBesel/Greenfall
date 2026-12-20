@@ -28,6 +28,10 @@ const RING_M := 17.35  # one hex ring, as region_m() counts it
 class HeadCrew extends SphereCrew:
 	var picks: Array = []
 
+	func _init() -> void:
+		if "outward_band" in self:
+			set("outward_band", -1)  # today's search, also on a tree with the O044 diff applied
+
 	func claim_dirty(from: int, hub: int, p_rings: int = -1, role: String = "clean", who: String = "", use_zone: bool = true) -> int:
 		var r := super(from, hub, p_rings, role, who, use_zone)
 		if role == "clean" and who != "":
@@ -317,4 +321,4 @@ func row() -> Dictionary:
 		"band_clean": band_clean_t, "cleaned_30": cleaned_30, "cleaned_60": cleaned_60, "lumi": cleaned_by_lumi,
 		"drive_clean_per_tile": drive_clean_m / cells, "drive_haul_m": drive_haul_m, "left_behind": left_behind_sum / maxf(1.0, float(left_behind_n)),
 		"idle_clean_s": idle_clean_s, "share_60": share_60, "west_needed": fx.town.west_needed(),
-		"dirty_start": dirty_start, "nbr_m": crew.grid.distance_m(fx.home, crew.grid.neighbors(fx.home)[0]), "bank_switches": bank_switches, "band_dirty": band_dirty, "moves": int(crew.get("outward_moves")) if policy == "outward" else 0}
+		"dirty_start": dirty_start, "nbr_m": crew.grid.distance_m(fx.home, crew.grid.neighbors(fx.home)[0]), "bank_switches": bank_switches, "band_dirty": band_dirty, "moves": int(crew.get("outward_moves")) if policy == "outward" else 0, "sparse_skips": int(crew.get("sparse_skips")) if policy == "outward" else 0}
