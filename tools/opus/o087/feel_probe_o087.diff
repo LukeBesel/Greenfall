@@ -1,0 +1,53 @@
+diff --git a/tools/feel_probe.gd b/tools/feel_probe.gd
+index d0b8b75..ba88184 100644
+--- a/tools/feel_probe.gd
++++ b/tools/feel_probe.gd
+@@ -1445,12 +1445,21 @@ func _view_fwd(u: Vector3) -> Vector3:
+ 
+ # --- sweep: the scoop's rhythm ([g9]) --------------------------------------------------------------
+ 
++var _o087_aside: float = 0.0  # O087 TEMP
++var _o087_path: Array[Vector3] = []  # O087 TEMP
++
++
+ func _sweep() -> void:
+ 	inp.world_space = true
+ 	var field: SphereField = so.w.get("field") as SphereField
+ 	var m: SphereMotor = lumi.sphere_motor
+ 	if DevHooks.has("feel-baler"):
+ 		GameState.upgrades["baler"] = 1
++	if DevHooks.has("o087-up"):  # O087 TEMP (uncommitted): id:lv,id:lv
++		for kv: String in DevHooks.get_s("o087-up", "").split(","):
++			GameState.upgrades[kv.split(":")[0]] = int(kv.split(":")[1])
++		Pace.sync_flags()
++	print("[sweep] o087 motor speed_mult %.2f boost_mult %.2f accel %.1f move_speed %.2f scoop_rate %.2f width %.2f reach %.2f locks %d" % [m.speed_mult, m.boost_mult, m.accel, lumi.stat("move_speed"), lumi.stat("scoop_rate"), lumi.stat("scoop_width"), lumi.stat("scoop_reach"), int(lumi.stat("pickup_count"))])
+ 	lumi.trail_on = not DevHooks.has("feel-no-strip")  # [g9] time the swept strip against none (--hitch)
+ 	if DevHooks.has("feel-walk"):
+ 		var c: PackedStringArray = DevHooks.get_s("feel-walk", "0,6").split(";")[0].split(",")
+@@ -1540,6 +1549,9 @@ func _sweep() -> void:
+ 		was_pressing = pressing
+ 		var dt: float = await _tick()
+ 		t += dt
++		_o087_aside = maxf(_o087_aside, absf((lumi.global_position - o).dot(right)))  # O087 TEMP
++		if _o087_path.is_empty() or _o087_path[-1].distance_to(lumi.scoop_origin()) > 0.25:
++			_o087_path.append(lumi.scoop_origin())
+ 		var timer: float = float(lumi.get("_scoop_timer"))
+ 		if timer > last_timer + 0.05 and not prev.is_empty():
+ 			takes.append([t, prev[0], prev[1]])
+@@ -1559,6 +1571,16 @@ func _sweep() -> void:
+ 	inp.scoop = false
+ 	inp.stick = Vector3.ZERO
+ 	var gone: float = (lumi.global_position - o).dot(best_dir)
++	var o87_near: Dictionary = {}
++	for q: Vector3 in _o087_path:
++		for pid: int in field.pieces_within(q, half_w):
++			o87_near[pid] = true
++	var o87_left: int = 0
++	for pid: int in o87_near:
++		if field.piece_alive[pid] == 1:
++			o87_left += 1
++	print("[sweep] o087 path %.1f m: %d pieces ever within %.2f m of the scoop mouth's path, %d still there" % [_o087_path.size() * 0.25, o87_near.size(), half_w, o87_left])  # O087 TEMP
++	print("[sweep] o087 end aside %+.2f m, max aside %.2f m, mounted speed_mult %.2f" % [(lumi.global_position - o).dot(right), _o087_aside, m.speed_mult])  # O087 TEMP
+ 	var left_n: int = 0
+ 	var left_v: float = 0.0
+ 	var behind_n: int = 0

@@ -1,0 +1,15 @@
+diff --git a/player/patch.gd b/player/patch.gd
+index 42cf073..b516c9e 100644
+--- a/player/patch.gd
++++ b/player/patch.gd
+@@ -672,6 +672,10 @@ func _move(delta: float) -> void:
+ 		_scoop_near = false
+ 		_scoop_look = 0.0
+ 	var speed: float = stat("move_speed") * scoop_k
++	# [O087] The scoop keeps a walker's pace on the hover-sled: speed_mult (and the boost on top)
++	# is for the long ground between hubs, not a 3-4.3x faster sweep through a dense street.
++	if scoop_k < 1.0 and sphere_motor != null and sphere_motor.speed_mult > 1.0:
++		speed /= sphere_motor.speed_mult
+ 	# Wading: Patch can't swim yet. Shallow lake water slows him and splashes.
+ 	var here: int = world.field.hex_at_exact(global_position) if world and world.field else -1  # [v9a] as _water_at
+ 	var hover: bool = can_hover_water()
