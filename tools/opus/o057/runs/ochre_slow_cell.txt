@@ -1,0 +1,26 @@
+[o057] probe: route [1], 60 cells, 300 frames, seed 57, Intel(R) Xeon(R) Processor @ 2.30GHz
+[o057] verdance skipped (--o057-only=ochre)
+[o057] ochre: 118812 cells, 8188 region cells, 8 sites (1 built), 4 robots, 4 visited other worlds
+[o057] ochre active frame ms (wall, frame to frame): n=300 med=6.871 p90=8.431 p99=14.390 max=17.348 mean=7.069; cell_changed during window 20
+[o057] ochre haze share: clean_fraction 0.00325 vs world_counts 1/88869 = 0.00001 (diff 0.324 points)
+[o057] ochre scan ms: planet_counts n=20 med=1.166 p90=1.252 p99=1.524 max=1.524 mean=1.189 | live_counts(cached) n=20 med=0.016 p90=0.019 p99=0.052 max=0.052 mean=0.018 | clean_fraction n=20 med=3.540 p90=3.759 p99=5.013 max=5.013 mean=3.658 | region_counts(all 8 sites) n=20 med=0.477 p90=0.614 p99=0.637 max=0.637 mean=0.506
+[o057] ochre parked ms per second-tick (visited_worlds + add_away, all others): n=10 med=0.192 p90=0.208 p99=0.221 max=0.221 mean=0.194 | estimate_gain all others forced n=10 med=0.050 p90=0.053 p99=0.057 max=0.057 mean=0.051 cached n=10 med=0.039 p90=0.043 p99=0.053 max=0.053 mean=0.041 | parked: Verdance away 15 s, Tidewell away 108 s, Rime away 82 s, Anvil away 50 s | visited_worlds alone n=20 med=0.138 p90=0.175 p99=0.234 max=0.234 mean=0.145
+[o057] ochre one cell near (20): work_cell sync ms n=20 med=49.688 p90=67.690 p99=77.436 max=77.436 mean=54.144 | next frame ms n=20 med=19.027 p90=26.512 p99=30.956 max=30.956 mean=20.794 | control frame ms n=20 med=14.262 p90=16.963 p99=23.569 max=23.569 mean=14.135 | live_counts recomputed inside the call 0/20
+[o057] ochre slow far cell 108335 (328 m from Lumi, site region 0): 102.1 ms; listeners over 2 ms: 
+[o057] ochre one cell far (40): work_cell sync ms n=40 med=1.372 p90=1.662 p99=102.082 max=102.082 mean=4.034 | next frame ms n=40 med=9.425 p90=14.457 p99=21.735 max=21.735 mean=10.336 | control frame ms n=40 med=9.836 p90=13.735 p99=24.142 max=24.142 mean=10.226 | live_counts recomputed inside the call 0/40
+[o057] ochre listener crew.cell_cleaned|orbit_crews.gd.<anonymous lambda> ms: n=60 med=1.374 p90=3.173 p99=5.582 max=5.582 mean=1.869
+[o057] ochre listener cells.cell_changed|sphere_litter.gd.<anonymous lambda> ms: n=270 med=0.001 p90=0.224 p99=12.834 max=13.453 mean=0.776
+[o057] ochre listener hex_cleaned|cd_finds.gd.<anonymous lambda> ms: n=60 med=0.622 p90=0.837 p99=5.043 max=5.043 mean=0.725
+[o057] ochre listener hex_cleaned|eggs.gd.<anonymous lambda> ms: n=60 med=0.140 p90=0.188 p99=0.249 max=0.249 mean=0.145
+[o057] ochre listener crew.cell_worked|GDScript.<anonymous lambda> ms: n=83 med=0.061 p90=0.175 p99=0.474 max=0.474 mean=0.083
+[o057] ochre listener hex_cleaned|research.gd._on_hex_cleaned ms: n=60 med=0.070 p90=0.134 p99=0.177 max=0.177 mean=0.083
+[o057] ochre listener hex_cleaned|lumi_level.gd.<anonymous lambda> ms: n=60 med=0.034 p90=0.059 p99=0.475 max=0.475 mean=0.050
+[o057] ochre listener hex_level_changed|slice_orbit.gd._on_hex_level ms: n=44 med=0.027 p90=0.090 p99=0.210 max=0.210 mean=0.040
+[o057] ochre listener hex_cleaned|Story.gd._on_hex_cleaned ms: n=60 med=0.005 p90=0.010 p99=0.853 max=0.853 mean=0.020
+[o057] ochre listener hex_cleaned|wren.gd._on_hex ms: n=60 med=0.017 p90=0.030 p99=0.039 max=0.039 mean=0.019
+[o057] ochre listener hex_level_changed|lumi_level.gd.<anonymous lambda> ms: n=44 med=0.007 p90=0.031 p99=0.243 max=0.243 mean=0.017
+[o057] ochre listener hex_cleaned|music_hooks.gd._on_hex_cleaned ms: n=60 med=0.011 p90=0.015 p99=0.067 max=0.067 mean=0.013
+[o057] ochre listener hex_cleaned|hex_levels.gd._on_cleaned_sparse ms: n=60 med=0.009 p90=0.015 p99=0.021 max=0.021 mean=0.010
+[o057] ochre listener hex_cleaned|orbit_layers.gd._map_hint ms: n=60 med=0.004 p90=0.007 p99=0.277 max=0.277 mean=0.010
+[o057] ochre catch_up(900 s): 780.1 ms, 11 cells cleaned, 23 cell_changed, listeners 148.8 ms: cells.cell_changed|sphere_litter.gd.<anonymous lambda> 147.9 ms/23 calls; cells.cell_changed|cell_verdure.gd._on_cell 0.5 ms/23 calls; cells.cell_changed|future_layer_sphere.gd._on_cell_changed 0.1 ms/23 calls; cells.cell_changed|sphere_shell.gd._on_cell_changed 0.1 ms/23 calls
+[o057] DONE

@@ -1,0 +1,113 @@
+[o057] probe: route [-1], 60 cells, 300 frames, seed 57, Intel(R) Xeon(R) Processor @ 2.30GHz
+[o057] auto route from Verdance: [1, 2, 3, 4]
+[o057] verdance: 163842 cells, 10249 region cells, 10 sites (6 built), 3 robots, 4 visited other worlds
+[o057] verdance active frame ms (wall, frame to frame): n=300 med=6.863 p90=8.715 p99=11.732 max=15.546 mean=6.958; cell_changed during window 0
+[o057] verdance haze share: clean_fraction 0.01099 vs world_counts 1330/123956 = 0.01073 (diff 0.026 points)
+[o057] verdance scan ms: planet_counts n=20 med=1.102 p90=1.163 p99=1.284 max=1.284 mean=1.103 | live_counts(cached) n=20 med=0.014 p90=0.019 p99=0.028 max=0.028 mean=0.016 | clean_fraction n=20 med=4.959 p90=5.376 p99=5.820 max=5.820 mean=5.066 | region_counts(all 10 sites) n=20 med=0.680 p90=0.816 p99=1.037 max=1.037 mean=0.715
+[o057] verdance parked ms per second-tick (visited_worlds + add_away, all others): n=10 med=0.208 p90=0.230 p99=0.268 max=0.268 mean=0.211 | estimate_gain all others forced n=10 med=0.068 p90=0.084 p99=0.099 max=0.099 mean=0.074 cached n=10 med=0.053 p90=0.083 p99=0.084 max=0.084 mean=0.060 | parked: Ochre away 118 s, Tidewell away 90 s, Rime away 64 s, Anvil away 32 s | visited_worlds alone n=20 med=0.168 p90=0.203 p99=0.275 max=0.275 mean=0.177
+[o057] verdance one cell near (9): work_cell sync ms n=9 med=44.441 p90=70.278 p99=70.278 max=70.278 mean=50.434 | next frame ms n=9 med=17.251 p90=26.996 p99=26.996 max=26.996 mean=18.088 | control frame ms n=9 med=11.121 p90=20.786 p99=20.786 max=20.786 mean=11.749 | live_counts recomputed inside the call 0/9
+[o057] verdance one cell far (40): work_cell sync ms n=40 med=3.800 p90=4.543 p99=7.474 max=7.474 mean=4.051 | next frame ms n=40 med=8.225 p90=12.276 p99=19.237 max=19.237 mean=8.954 | control frame ms n=40 med=7.529 p90=11.296 p99=14.925 max=14.925 mean=7.854 | live_counts recomputed inside the call 0/40
+[o057] verdance listener crew.cell_cleaned|orbit_crews.gd.<anonymous lambda> ms: n=49 med=3.641 p90=5.267 p99=7.280 max=7.280 mean=3.945
+[o057] verdance listener hex_cleaned|cd_finds.gd.<anonymous lambda> ms: n=49 med=2.969 p90=4.154 p99=6.482 max=6.482 mean=3.042
+[o057] verdance listener cells.cell_changed|sphere_litter.gd.<anonymous lambda> ms: n=195 med=0.001 p90=0.003 p99=7.854 max=8.989 mean=0.275
+[o057] verdance listener hex_level_changed|Node3D._on_hex_level ms: n=48 med=0.230 p90=0.297 p99=0.408 max=0.408 mean=0.226
+[o057] verdance listener hex_cleaned|eggs.gd.<anonymous lambda> ms: n=49 med=0.130 p90=0.160 p99=0.201 max=0.201 mean=0.130
+[o057] verdance listener hex_cleaned|research.gd._on_hex_cleaned ms: n=49 med=0.056 p90=0.102 p99=0.164 max=0.164 mean=0.066
+[o057] verdance listener hex_cleaned|lumi_level.gd.<anonymous lambda> ms: n=49 med=0.034 p90=0.063 p99=0.407 max=0.407 mean=0.058
+[o057] verdance listener crew.cell_worked|GDScript.<anonymous lambda> ms: n=49 med=0.030 p90=0.071 p99=0.106 max=0.106 mean=0.039
+[o057] verdance listener hex_level_changed|slice_orbit.gd._on_hex_level ms: n=48 med=0.034 p90=0.041 p99=0.130 max=0.130 mean=0.038
+[o057] verdance listener hex_cleaned|Story.gd._on_hex_cleaned ms: n=49 med=0.014 p90=0.022 p99=0.038 max=0.038 mean=0.015
+[o057] verdance listener hex_cleaned|hex_levels.gd._on_cleaned_sparse ms: n=49 med=0.009 p90=0.014 p99=0.097 max=0.097 mean=0.013
+[o057] verdance listener hex_cleaned|music_hooks.gd._on_hex_cleaned ms: n=49 med=0.012 p90=0.014 p99=0.017 max=0.017 mean=0.012
+[o057] verdance listener hex_level_changed|lumi_level.gd.<anonymous lambda> ms: n=48 med=0.008 p90=0.012 p99=0.035 max=0.035 mean=0.010
+[o057] verdance listener hex_cleaned|wren.gd._on_hex ms: n=49 med=0.009 p90=0.012 p99=0.062 max=0.062 mean=0.010
+[o057] verdance catch_up(900 s): 241.3 ms, 6 cells cleaned, 13 cell_changed, listeners 34.4 ms: cells.cell_changed|sphere_litter.gd.<anonymous lambda> 33.9 ms/13 calls; cells.cell_changed|cell_verdure.gd._on_cell 0.2 ms/13 calls; cells.cell_changed|town_green.gd._on_cell 0.1 ms/13 calls; cells.cell_changed|future_layer_sphere.gd._on_cell_changed 0.1 ms/13 calls
+[o057] ochre: 118812 cells, 8188 region cells, 8 sites (1 built), 4 robots, 4 visited other worlds
+[o057] ochre active frame ms (wall, frame to frame): n=300 med=6.827 p90=8.503 p99=12.337 max=12.772 mean=6.938; cell_changed during window 16
+[o057] ochre haze share: clean_fraction 0.00325 vs world_counts 1/88869 = 0.00001 (diff 0.324 points)
+[o057] ochre scan ms: planet_counts n=20 med=0.774 p90=0.996 p99=1.155 max=1.155 mean=0.819 | live_counts(cached) n=20 med=0.015 p90=0.025 p99=0.036 max=0.036 mean=0.017 | clean_fraction n=20 med=3.530 p90=4.537 p99=5.579 max=5.579 mean=3.865 | region_counts(all 8 sites) n=20 med=0.479 p90=0.548 p99=0.638 max=0.638 mean=0.494
+[o057] ochre parked ms per second-tick (visited_worlds + add_away, all others): n=10 med=0.114 p90=0.129 p99=0.183 max=0.183 mean=0.116 | estimate_gain all others forced n=10 med=0.044 p90=0.053 p99=0.055 max=0.055 mean=0.046 cached n=10 med=0.039 p90=0.039 p99=0.045 max=0.045 mean=0.039 | parked: Verdance away 15 s, Tidewell away 114 s, Rime away 88 s, Anvil away 56 s | visited_worlds alone n=20 med=0.107 p90=0.170 p99=0.231 max=0.231 mean=0.125
+[o057] ochre one cell near (20): work_cell sync ms n=20 med=44.626 p90=55.238 p99=72.654 max=72.654 mean=46.742 | next frame ms n=20 med=17.093 p90=21.812 p99=27.383 max=27.383 mean=17.931 | control frame ms n=20 med=9.917 p90=13.958 p99=15.763 max=15.763 mean=10.959 | live_counts recomputed inside the call 0/20
+[o057] ochre one cell far (40): work_cell sync ms n=40 med=1.250 p90=1.577 p99=99.652 max=99.652 mean=3.822 | next frame ms n=40 med=6.986 p90=11.608 p99=15.282 max=15.282 mean=7.879 | control frame ms n=40 med=7.089 p90=10.603 p99=11.500 max=11.500 mean=7.593 | live_counts recomputed inside the call 0/40
+[o057] ochre listener crew.cell_cleaned|orbit_crews.gd.<anonymous lambda> ms: n=60 med=1.228 p90=2.691 p99=4.413 max=4.413 mean=1.670
+[o057] ochre listener cells.cell_changed|sphere_litter.gd.<anonymous lambda> ms: n=254 med=0.001 p90=0.181 p99=8.879 max=13.395 mean=0.673
+[o057] ochre listener hex_cleaned|cd_finds.gd.<anonymous lambda> ms: n=60 med=0.556 p90=0.790 p99=3.815 max=3.815 mean=0.672
+[o057] ochre listener hex_cleaned|eggs.gd.<anonymous lambda> ms: n=60 med=0.128 p90=0.165 p99=0.183 max=0.183 mean=0.130
+[o057] ochre listener hex_cleaned|research.gd._on_hex_cleaned ms: n=60 med=0.058 p90=0.101 p99=0.150 max=0.150 mean=0.072
+[o057] ochre listener crew.cell_worked|GDScript.<anonymous lambda> ms: n=79 med=0.047 p90=0.109 p99=0.356 max=0.356 mean=0.059
+[o057] ochre listener hex_cleaned|lumi_level.gd.<anonymous lambda> ms: n=60 med=0.032 p90=0.042 p99=0.475 max=0.475 mean=0.046
+[o057] ochre listener hex_level_changed|slice_orbit.gd._on_hex_level ms: n=36 med=0.023 p90=0.075 p99=0.237 max=0.237 mean=0.036
+[o057] ochre listener hex_level_changed|lumi_level.gd.<anonymous lambda> ms: n=36 med=0.006 p90=0.038 p99=0.368 max=0.368 mean=0.022
+[o057] ochre listener hex_cleaned|Story.gd._on_hex_cleaned ms: n=60 med=0.006 p90=0.008 p99=0.674 max=0.674 mean=0.018
+[o057] ochre listener hex_cleaned|wren.gd._on_hex ms: n=60 med=0.015 p90=0.024 p99=0.042 max=0.042 mean=0.017
+[o057] ochre listener hex_cleaned|music_hooks.gd._on_hex_cleaned ms: n=60 med=0.011 p90=0.013 p99=0.018 max=0.018 mean=0.011
+[o057] ochre listener hex_cleaned|hex_levels.gd._on_cleaned_sparse ms: n=60 med=0.009 p90=0.013 p99=0.039 max=0.039 mean=0.010
+[o057] ochre listener cells.cell_changed|cell_verdure.gd._on_cell ms: n=254 med=0.003 p90=0.020 p99=0.042 max=0.148 mean=0.009
+[o057] ochre catch_up(900 s): 457.2 ms, 11 cells cleaned, 23 cell_changed, listeners 85.7 ms: cells.cell_changed|sphere_litter.gd.<anonymous lambda> 85.0 ms/23 calls; cells.cell_changed|cell_verdure.gd._on_cell 0.3 ms/23 calls; cells.cell_changed|future_layer_sphere.gd._on_cell_changed 0.1 ms/23 calls; cells.cell_changed|sphere_shell.gd._on_cell_changed 0.1 ms/23 calls
+[o057] tidewell: 275562 cells, 12324 region cells, 12 sites (1 built), 5 robots, 4 visited other worlds
+[o057] tidewell active frame ms (wall, frame to frame): n=300 med=6.835 p90=8.448 p99=13.265 max=14.030 mean=6.901; cell_changed during window 14
+[o057] tidewell haze share: clean_fraction 0.00218 vs world_counts 2/206249 = 0.00001 (diff 0.217 points)
+[o057] tidewell scan ms: planet_counts n=20 med=1.890 p90=2.115 p99=3.719 max=3.719 mean=1.860 | live_counts(cached) n=20 med=0.033 p90=0.048 p99=0.053 max=0.053 mean=0.034 | clean_fraction n=20 med=14.070 p90=15.837 p99=25.198 max=25.198 mean=12.867 | region_counts(all 12 sites) n=20 med=1.254 p90=1.590 p99=2.332 max=2.332 mean=1.243
+[o057] tidewell parked ms per second-tick (visited_worlds + add_away, all others): n=10 med=0.090 p90=0.184 p99=0.248 max=0.248 mean=0.127 | estimate_gain all others forced n=10 med=0.045 p90=0.067 p99=0.068 max=0.068 mean=0.049 cached n=10 med=0.039 p90=0.055 p99=0.068 max=0.068 mean=0.045 | parked: Verdance away 39 s, Ochre away 14 s, Rime away 112 s, Anvil away 80 s | visited_worlds alone n=20 med=0.158 p90=0.186 p99=0.226 max=0.226 mean=0.160
+[o057] tidewell one cell near (20): work_cell sync ms n=20 med=41.477 p90=65.616 p99=69.459 max=69.459 mean=49.033 | next frame ms n=20 med=21.664 p90=25.733 p99=31.787 max=31.787 mean=21.222 | control frame ms n=20 med=12.745 p90=17.273 p99=18.851 max=18.851 mean=12.763 | live_counts recomputed inside the call 0/20
+[o057] tidewell one cell far (40): work_cell sync ms n=40 med=1.823 p90=2.512 p99=5.688 max=5.688 mean=2.040 | next frame ms n=40 med=6.539 p90=7.844 p99=15.775 max=15.775 mean=6.736 | control frame ms n=40 med=6.933 p90=8.361 p99=18.060 max=18.060 mean=7.285 | live_counts recomputed inside the call 0/40
+[o057] tidewell listener crew.cell_cleaned|orbit_crews.gd.<anonymous lambda> ms: n=60 med=1.835 p90=4.220 p99=6.585 max=6.585 mean=2.474
+[o057] tidewell listener hex_cleaned|cd_finds.gd.<anonymous lambda> ms: n=60 med=1.206 p90=1.817 p99=5.028 max=5.028 mean=1.384
+[o057] tidewell listener cells.cell_changed|sphere_litter.gd.<anonymous lambda> ms: n=262 med=0.001 p90=0.248 p99=12.960 max=13.694 mean=0.794
+[o057] tidewell listener hex_cleaned|eggs.gd.<anonymous lambda> ms: n=60 med=0.111 p90=0.159 p99=0.212 max=0.212 mean=0.122
+[o057] tidewell listener hex_cleaned|research.gd._on_hex_cleaned ms: n=60 med=0.067 p90=0.126 p99=0.172 max=0.172 mean=0.078
+[o057] tidewell listener crew.cell_worked|GDScript.<anonymous lambda> ms: n=85 med=0.051 p90=0.174 p99=0.361 max=0.361 mean=0.073
+[o057] tidewell listener hex_cleaned|lumi_level.gd.<anonymous lambda> ms: n=60 med=0.031 p90=0.054 p99=0.391 max=0.391 mean=0.047
+[o057] tidewell listener hex_level_changed|slice_orbit.gd._on_hex_level ms: n=32 med=0.022 p90=0.088 p99=0.137 max=0.137 mean=0.037
+[o057] tidewell listener hex_level_changed|lumi_level.gd.<anonymous lambda> ms: n=32 med=0.007 p90=0.033 p99=0.294 max=0.294 mean=0.020
+[o057] tidewell listener hex_cleaned|wren.gd._on_hex ms: n=60 med=0.014 p90=0.042 p99=0.075 max=0.075 mean=0.020
+[o057] tidewell listener hex_cleaned|music_hooks.gd._on_hex_cleaned ms: n=60 med=0.010 p90=0.015 p99=0.060 max=0.060 mean=0.011
+[o057] tidewell listener currency_changed|currency_cluster.gd._on_currency ms: n=156 med=0.006 p90=0.012 p99=0.081 max=0.616 mean=0.010
+[o057] tidewell listener hex_cleaned|hex_levels.gd._on_cleaned_sparse ms: n=60 med=0.008 p90=0.013 p99=0.033 max=0.033 mean=0.010
+[o057] tidewell listener cells.cell_changed|cell_verdure.gd._on_cell ms: n=262 med=0.004 p90=0.021 p99=0.064 max=0.153 mean=0.009
+[o057] tidewell catch_up(900 s): 792.1 ms, 17 cells cleaned, 35 cell_changed, listeners 158.0 ms: cells.cell_changed|sphere_litter.gd.<anonymous lambda> 156.7 ms/35 calls; cells.cell_changed|cell_verdure.gd._on_cell 0.7 ms/35 calls; cells.cell_changed|sphere_shell.gd._on_cell_changed 0.2 ms/35 calls; cells.cell_changed|future_layer_sphere.gd._on_cell_changed 0.1 ms/35 calls
+[o057] rime: 420252 cells, 16432 region cells, 16 sites (1 built), 7 robots, 4 visited other worlds
+[o057] rime active frame ms (wall, frame to frame): n=300 med=7.724 p90=9.730 p99=12.499 max=14.861 mean=7.835; cell_changed during window 36
+[o057] rime haze share: clean_fraction 0.00201 vs world_counts 3/314582 = 0.00001 (diff 0.200 points)
+[o057] rime scan ms: planet_counts n=20 med=2.535 p90=2.713 p99=4.891 max=4.891 mean=2.525 | live_counts(cached) n=20 med=0.035 p90=0.049 p99=0.055 max=0.055 mean=0.036 | clean_fraction n=20 med=20.417 p90=22.877 p99=23.240 max=23.240 mean=18.875 | region_counts(all 16 sites) n=20 med=1.810 p90=1.934 p99=1.987 max=1.987 mean=1.643
+[o057] rime parked ms per second-tick (visited_worlds + add_away, all others): n=10 med=0.173 p90=0.210 p99=0.260 max=0.260 mean=0.181 | estimate_gain all others forced n=10 med=0.062 p90=0.073 p99=0.094 max=0.094 mean=0.063 cached n=10 med=0.051 p90=0.065 p99=0.066 max=0.066 mean=0.050 | parked: Verdance away 64 s, Ochre away 40 s, Tidewell away 15 s, Anvil away 105 s | visited_worlds alone n=20 med=0.168 p90=0.198 p99=0.226 max=0.226 mean=0.174
+[o057] rime one cell near (20): work_cell sync ms n=20 med=54.268 p90=73.168 p99=85.058 max=85.058 mean=58.573 | next frame ms n=20 med=20.224 p90=22.336 p99=23.689 max=23.689 mean=20.189 | control frame ms n=20 med=13.571 p90=21.002 p99=23.003 max=23.003 mean=15.049 | live_counts recomputed inside the call 0/20
+[o057] rime one cell far (40): work_cell sync ms n=40 med=1.728 p90=2.105 p99=5.265 max=5.265 mean=1.843 | next frame ms n=40 med=10.236 p90=13.329 p99=20.529 max=20.529 mean=10.668 | control frame ms n=40 med=9.161 p90=13.582 p99=16.207 max=16.207 mean=9.923 | live_counts recomputed inside the call 0/40
+[o057] rime listener crew.cell_cleaned|orbit_crews.gd.<anonymous lambda> ms: n=60 med=1.637 p90=3.459 p99=5.074 max=5.074 mean=2.155
+[o057] rime listener hex_cleaned|cd_finds.gd.<anonymous lambda> ms: n=60 med=0.903 p90=1.085 p99=4.427 max=4.427 mean=0.964
+[o057] rime listener cells.cell_changed|sphere_litter.gd.<anonymous lambda> ms: n=333 med=0.002 p90=0.209 p99=12.576 max=12.910 mean=0.629
+[o057] rime listener hex_cleaned|eggs.gd.<anonymous lambda> ms: n=60 med=0.140 p90=0.165 p99=0.196 max=0.196 mean=0.143
+[o057] rime listener crew.cell_worked|GDScript.<anonymous lambda> ms: n=109 med=0.098 p90=0.162 p99=0.228 max=0.320 mean=0.085
+[o057] rime listener hex_cleaned|research.gd._on_hex_cleaned ms: n=60 med=0.064 p90=0.127 p99=0.161 max=0.161 mean=0.080
+[o057] rime listener hex_cleaned|lumi_level.gd.<anonymous lambda> ms: n=60 med=0.036 p90=0.057 p99=0.430 max=0.430 mean=0.050
+[o057] rime listener hex_level_changed|slice_orbit.gd._on_hex_level ms: n=55 med=0.024 p90=0.083 p99=0.116 max=0.116 mean=0.034
+[o057] rime listener hex_cleaned|wren.gd._on_hex ms: n=60 med=0.018 p90=0.036 p99=0.064 max=0.064 mean=0.022
+[o057] rime listener hex_level_changed|lumi_level.gd.<anonymous lambda> ms: n=55 med=0.006 p90=0.030 p99=0.436 max=0.436 mean=0.017
+[o057] rime listener hex_cleaned|music_hooks.gd._on_hex_cleaned ms: n=60 med=0.012 p90=0.015 p99=0.018 max=0.018 mean=0.012
+[o057] rime listener hex_cleaned|hex_levels.gd._on_cleaned_sparse ms: n=60 med=0.011 p90=0.014 p99=0.018 max=0.018 mean=0.011
+[o057] rime listener hex_cleaned|orbit_layers.gd._map_hint ms: n=60 med=0.005 p90=0.006 p99=0.263 max=0.263 mean=0.009
+[o057] rime listener cells.cell_changed|cell_verdure.gd._on_cell ms: n=333 med=0.003 p90=0.020 p99=0.035 max=0.112 mean=0.009
+[o057] rime catch_up(900 s): 1095.5 ms, 22 cells cleaned, 45 cell_changed, listeners 194.2 ms: cells.cell_changed|sphere_litter.gd.<anonymous lambda> 192.3 ms/45 calls; cells.cell_changed|cell_verdure.gd._on_cell 1.1 ms/45 calls; cells.cell_changed|future_layer_sphere.gd._on_cell_changed 0.3 ms/45 calls; cells.cell_changed|sphere_shell.gd._on_cell_changed 0.2 ms/45 calls
+[o057] anvil: 655362 cells, 20540 region cells, 20 sites (1 built), 10 robots, 4 visited other worlds
+[o057] anvil active frame ms (wall, frame to frame): n=300 med=8.936 p90=12.786 p99=17.067 max=22.377 mean=9.604; cell_changed during window 166
+[o057] anvil haze share: clean_fraction 0.00179 vs world_counts 60/490735 = 0.00012 (diff 0.167 points)
+[o057] anvil scan ms: planet_counts n=20 med=2.251 p90=2.368 p99=2.512 max=2.512 mean=2.256 | live_counts(cached) n=20 med=0.022 p90=0.036 p99=0.056 max=0.056 mean=0.026 | clean_fraction n=20 med=19.564 p90=21.368 p99=22.598 max=22.598 mean=20.189 | region_counts(all 20 sites) n=20 med=1.644 p90=2.035 p99=3.181 max=3.181 mean=1.781
+[o057] anvil parked ms per second-tick (visited_worlds + add_away, all others): n=10 med=0.200 p90=0.250 p99=0.259 max=0.259 mean=0.210 | estimate_gain all others forced n=10 med=0.054 p90=0.061 p99=0.092 max=0.092 mean=0.058 cached n=10 med=0.044 p90=0.049 p99=0.068 max=0.068 mean=0.046 | parked: Verdance away 90 s, Ochre away 66 s, Tidewell away 41 s, Rime away 15 s | visited_worlds alone n=20 med=0.200 p90=0.246 p99=0.297 max=0.297 mean=0.210
+[o057] anvil one cell near (10): work_cell sync ms n=10 med=69.486 p90=88.097 p99=93.436 max=93.436 mean=73.061 | next frame ms n=10 med=31.712 p90=43.505 p99=57.864 max=57.864 mean=33.953 | control frame ms n=10 med=21.998 p90=35.654 p99=49.417 max=49.417 mean=24.731 | live_counts recomputed inside the call 0/10
+[o057] anvil one cell far (40): work_cell sync ms n=40 med=1.588 p90=1.957 p99=2.208 max=2.208 mean=1.611 | next frame ms n=40 med=11.511 p90=19.599 p99=23.826 max=23.826 mean=11.946 | control frame ms n=40 med=11.505 p90=15.561 p99=19.092 max=19.092 mean=11.906 | live_counts recomputed inside the call 0/40
+[o057] anvil listener crew.cell_cleaned|orbit_crews.gd.<anonymous lambda> ms: n=50 med=1.533 p90=3.711 p99=4.571 max=4.571 mean=1.890
+[o057] anvil listener hex_cleaned|cd_finds.gd.<anonymous lambda> ms: n=50 med=0.836 p90=1.113 p99=1.291 max=1.291 mean=0.882
+[o057] anvil listener cells.cell_changed|sphere_litter.gd.<anonymous lambda> ms: n=501 med=0.081 p90=0.210 p99=10.633 max=12.302 mean=0.279
+[o057] anvil listener hex_cleaned|eggs.gd.<anonymous lambda> ms: n=50 med=0.124 p90=0.162 p99=0.202 max=0.202 mean=0.126
+[o057] anvil listener crew.cell_worked|GDScript.<anonymous lambda> ms: n=203 med=0.100 p90=0.148 p99=0.214 max=0.383 mean=0.098
+[o057] anvil listener hex_cleaned|research.gd._on_hex_cleaned ms: n=50 med=0.057 p90=0.115 p99=0.161 max=0.161 mean=0.071
+[o057] anvil listener hex_cleaned|lumi_level.gd.<anonymous lambda> ms: n=50 med=0.031 p90=0.056 p99=1.278 max=1.278 mean=0.059
+[o057] anvil listener hex_level_changed|slice_orbit.gd._on_hex_level ms: n=45 med=0.025 p90=0.066 p99=0.221 max=0.221 mean=0.037
+[o057] anvil listener hex_cleaned|wren.gd._on_hex ms: n=50 med=0.016 p90=0.038 p99=0.073 max=0.073 mean=0.020
+[o057] anvil listener hex_level_changed|lumi_level.gd.<anonymous lambda> ms: n=45 med=0.006 p90=0.022 p99=0.376 max=0.376 mean=0.017
+[o057] anvil listener hex_cleaned|music_hooks.gd._on_hex_cleaned ms: n=50 med=0.011 p90=0.014 p99=0.063 max=0.063 mean=0.012
+[o057] anvil listener hex_cleaned|hex_levels.gd._on_cleaned_sparse ms: n=50 med=0.009 p90=0.013 p99=0.048 max=0.048 mean=0.011
+[o057] anvil listener currency_changed|currency_cluster.gd._on_currency ms: n=149 med=0.003 p90=0.010 p99=0.074 max=0.721 mean=0.010
+[o057] anvil listener cells.cell_changed|cell_verdure.gd._on_cell ms: n=501 med=0.003 p90=0.017 p99=0.035 max=0.052 mean=0.008
+[o057] anvil catch_up(900 s): 1934.8 ms, 92 cells cleaned, 185 cell_changed, listeners 198.8 ms: cells.cell_changed|sphere_litter.gd.<anonymous lambda> 196.0 ms/185 calls; cells.cell_changed|cell_verdure.gd._on_cell 1.3 ms/185 calls; cells.cell_changed|future_layer_sphere.gd._on_cell_changed 0.5 ms/185 calls; cells.cell_changed|sphere_shell.gd._on_cell_changed 0.4 ms/185 calls
+[o057] DONE
