@@ -79,7 +79,7 @@ func _run() -> void:
 	var hop: Variant = w.get_node_or_null("HubHop")
 	var g_in := WO._gt()
 	await WO._wait(func() -> bool: return (hop == null or not bool(hop.get("flying"))) and WO._input_on() \
-		and str(WO._p.get("thermal").get("module")) != "" and not bool(w.get("launching")), 180.0)
+		and (Homeward.current_planet() != 3 or str(WO._p.get("thermal").get("module")) != "") and not bool(w.get("launching")), 180.0)
 	print("%s inbound hop: %.1f gs after input came on (hop %s)" % [TAG, WO._gt() - g_in, "present" if hop else "none"])
 	await WO._secs(1.0)
 	_last = Vector3.INF
@@ -333,10 +333,11 @@ func _to_tab(w: Node, id: String) -> void:
 func _land(k: int, label: String) -> Node:
 	var t0 := Time.get_ticks_msec()
 	var w: Node = null
+	var old: Node = WO._w if WO._w != null and is_instance_valid(WO._w) else null
 	while Time.get_ticks_msec() - t0 < 900000:
 		await get_tree().create_timer(0.5, true, false, true).timeout
 		var s := _world()
-		if s != null and Homeward.current_planet() == k and s.get("orbit") != null and not bool(s.get("launching")):
+		if s != null and s != old and is_instance_valid(s) and Homeward.current_planet() == k and s.get("orbit") != null and not bool(s.get("launching")):
 			w = s
 			break
 	if w == null:
