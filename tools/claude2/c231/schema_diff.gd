@@ -145,9 +145,13 @@ static func fp_delta(base: Dictionary, now: Dictionary) -> Array:
 	return [down, up]
 
 
-## Is every key there that every build has always written? (the completeness rule proposed in C233)
+## The five dictionaries every build has written, the pre-release prototype included.
+const CORE: Array[String] = ["currencies", "upgrades", "stats", "flags", "world"]
+
+
+## The completeness rule proposed in C233 (SaveManager.whole in the diff): the core is all there.
 static func complete(d: Dictionary) -> bool:
-	for k: String in ALWAYS:
+	for k: String in CORE:
 		if not d.has(k):
 			return false
 	return true
@@ -250,7 +254,7 @@ static func fixtures() -> Array:
 			[["gone", ["world", "ledger_jammers"], null], ["gone", ["districts", "0", "ledger_jammers"], null]]),  # the refund: test_c232_jammer_refund_is_paid_once
 		_fx("v4_jammer_other_district", 4, [[["districts", "1"], {"ledger_jammers": 2.0}]],
 			[["big", ["currencies", "cubes"], 900.0 * 3.2], ["big", ["currencies", "parts"], 134.0], ["num", ["flags", "whole_carry", "parts"], 0.4], ["gone", ["districts", "1", "ledger_jammers"], null]]),
-		_fx("v5_offline_keys", 5, [[["stats", "welcome_backs"], 2.0], [["stats", "offline_best_s"], 99.0], [["world"], {"offline_units": 3.0, "junk_left": 9.0, "hub_level": 2.0}],
+		_fx("v5_offline_keys", 5, [[["stats", "welcome_backs"], 2.0], [["stats", "offline_best_s"], 99.0], [["world"], {"offline_units": 3.0, "junk_left": 9.0}],
 			[["districts", "0"], {"offline_units": 3.0, "hub_level": 2.0}], [["orbit"], {"schema": 2.0, "hub_worlds": {"0": {"junk_left": 4.0, "hub_level": 2.0}}}]],
 			[["gone", ["stats", "welcome_backs"], null], ["gone", ["stats", "offline_best_s"], null], ["eq", ["world"], {"hub_level": 2.0}],
 			["eq", ["districts", "0"], {"hub_level": 2.0}], ["eq", ["orbit", "hub_worlds", "0"], {"hub_level": 2.0}]]),

@@ -1,0 +1,720 @@
+{
+	"base": "tools/claude2/c231/schema_diff.gd rich_save()",
+	"combos": [],
+	"singles": [
+		{
+			"effect": "less: cubes,parts",
+			"kind": "erase",
+			"mutation": "currencies erased",
+			"path": "currencies",
+			"value": null
+		},
+		{
+			"effect": "less: cubes",
+			"kind": "erase",
+			"mutation": "currencies/cubes erased",
+			"path": "currencies/cubes",
+			"value": null
+		},
+		{
+			"effect": "less: cubes",
+			"kind": "set",
+			"mutation": "currencies/cubes = null",
+			"path": "currencies/cubes",
+			"value": null
+		},
+		{
+			"effect": "less: cubes",
+			"kind": "set",
+			"mutation": "currencies/cubes = true",
+			"path": "currencies/cubes",
+			"value": true
+		},
+		{
+			"effect": "less: cubes",
+			"kind": "set",
+			"mutation": "currencies/cubes = 7.0",
+			"path": "currencies/cubes",
+			"value": 7.0
+		},
+		{
+			"effect": "less: cubes",
+			"kind": "set",
+			"mutation": "currencies/cubes = \"text\"",
+			"path": "currencies/cubes",
+			"value": "text"
+		},
+		{
+			"effect": "less: cubes",
+			"kind": "set",
+			"mutation": "currencies/cubes = {\"k\":1.0}",
+			"path": "currencies/cubes",
+			"value": {
+				"k": 1.0
+			}
+		},
+		{
+			"effect": "less: parts",
+			"kind": "erase",
+			"mutation": "currencies/parts erased",
+			"path": "currencies/parts",
+			"value": null
+		},
+		{
+			"effect": "less: parts",
+			"kind": "set",
+			"mutation": "currencies/parts = null",
+			"path": "currencies/parts",
+			"value": null
+		},
+		{
+			"effect": "less: parts",
+			"kind": "set",
+			"mutation": "currencies/parts = true",
+			"path": "currencies/parts",
+			"value": true
+		},
+		{
+			"effect": "less: parts",
+			"kind": "set",
+			"mutation": "currencies/parts = 7.0",
+			"path": "currencies/parts",
+			"value": 7.0
+		},
+		{
+			"effect": "less: parts",
+			"kind": "set",
+			"mutation": "currencies/parts = \"text\"",
+			"path": "currencies/parts",
+			"value": "text"
+		},
+		{
+			"effect": "less: parts",
+			"kind": "set",
+			"mutation": "currencies/parts = {\"k\":1.0}",
+			"path": "currencies/parts",
+			"value": {
+				"k": 1.0
+			}
+		},
+		{
+			"effect": "less: districts",
+			"kind": "erase",
+			"mutation": "districts erased",
+			"path": "districts",
+			"value": null
+		},
+		{
+			"effect": "less: districts",
+			"kind": "erase",
+			"mutation": "districts/1 erased",
+			"path": "districts/1",
+			"value": null
+		},
+		{
+			"effect": "less: flags",
+			"kind": "erase",
+			"mutation": "flags erased",
+			"path": "flags",
+			"value": null
+		},
+		{
+			"effect": "less: flags",
+			"kind": "erase",
+			"mutation": "flags/codex erased",
+			"path": "flags/codex",
+			"value": null
+		},
+		{
+			"effect": "less: flags",
+			"kind": "erase",
+			"mutation": "flags/goals_done erased",
+			"path": "flags/goals_done",
+			"value": null
+		},
+		{
+			"effect": "less: flags",
+			"kind": "erase",
+			"mutation": "flags/intro_done erased",
+			"path": "flags/intro_done",
+			"value": null
+		},
+		{
+			"effect": "less: flags",
+			"kind": "erase",
+			"mutation": "flags/objective_step erased",
+			"path": "flags/objective_step",
+			"value": null
+		},
+		{
+			"effect": "less: flags",
+			"kind": "erase",
+			"mutation": "flags/once erased",
+			"path": "flags/once",
+			"value": null
+		},
+		{
+			"effect": "less: flags",
+			"kind": "erase",
+			"mutation": "flags/research erased",
+			"path": "flags/research",
+			"value": null
+		},
+		{
+			"effect": "less: flags",
+			"kind": "erase",
+			"mutation": "flags/rocket_tier erased",
+			"path": "flags/rocket_tier",
+			"value": null
+		},
+		{
+			"effect": "less: orbit",
+			"kind": "erase",
+			"mutation": "orbit erased",
+			"path": "orbit",
+			"value": null
+		},
+		{
+			"effect": "less: orbit",
+			"kind": "erase",
+			"mutation": "orbit/freq erased",
+			"path": "orbit/freq",
+			"value": null
+		},
+		{
+			"effect": "less: orbit",
+			"kind": "erase",
+			"mutation": "orbit/hexes_paid erased",
+			"path": "orbit/hexes_paid",
+			"value": null
+		},
+		{
+			"effect": "less: orbit",
+			"kind": "erase",
+			"mutation": "orbit/hub_worlds erased",
+			"path": "orbit/hub_worlds",
+			"value": null
+		},
+		{
+			"effect": "less: orbit",
+			"kind": "erase",
+			"mutation": "orbit/hubs erased",
+			"path": "orbit/hubs",
+			"value": null
+		},
+		{
+			"effect": "less: orbit",
+			"kind": "erase",
+			"mutation": "orbit/planet_id erased",
+			"path": "orbit/planet_id",
+			"value": null
+		},
+		{
+			"effect": "less: orbit",
+			"kind": "erase",
+			"mutation": "orbit/robots erased",
+			"path": "orbit/robots",
+			"value": null
+		},
+		{
+			"effect": "less: orbit",
+			"kind": "erase",
+			"mutation": "orbit/schema erased",
+			"path": "orbit/schema",
+			"value": null
+		},
+		{
+			"effect": "less: orbit",
+			"kind": "erase",
+			"mutation": "orbit/seed erased",
+			"path": "orbit/seed",
+			"value": null
+		},
+		{
+			"effect": "less: orbit",
+			"kind": "erase",
+			"mutation": "orbit/sites erased",
+			"path": "orbit/sites",
+			"value": null
+		},
+		{
+			"effect": "less: hexes,played",
+			"kind": "erase",
+			"mutation": "stats erased",
+			"path": "stats",
+			"value": null
+		},
+		{
+			"effect": "less: hexes",
+			"kind": "erase",
+			"mutation": "stats/hexes_cleaned erased",
+			"path": "stats/hexes_cleaned",
+			"value": null
+		},
+		{
+			"effect": "less: hexes",
+			"kind": "set",
+			"mutation": "stats/hexes_cleaned = null",
+			"path": "stats/hexes_cleaned",
+			"value": null
+		},
+		{
+			"effect": "less: hexes",
+			"kind": "set",
+			"mutation": "stats/hexes_cleaned = true",
+			"path": "stats/hexes_cleaned",
+			"value": true
+		},
+		{
+			"effect": "less: hexes",
+			"kind": "set",
+			"mutation": "stats/hexes_cleaned = \"text\"",
+			"path": "stats/hexes_cleaned",
+			"value": "text"
+		},
+		{
+			"effect": "less: hexes",
+			"kind": "set",
+			"mutation": "stats/hexes_cleaned = [1.0]",
+			"path": "stats/hexes_cleaned",
+			"value": [
+				1.0
+			]
+		},
+		{
+			"effect": "less: hexes",
+			"kind": "set",
+			"mutation": "stats/hexes_cleaned = {\"k\":1.0}",
+			"path": "stats/hexes_cleaned",
+			"value": {
+				"k": 1.0
+			}
+		},
+		{
+			"effect": "less: played",
+			"kind": "erase",
+			"mutation": "stats/time_played erased",
+			"path": "stats/time_played",
+			"value": null
+		},
+		{
+			"effect": "less: played",
+			"kind": "set",
+			"mutation": "stats/time_played = null",
+			"path": "stats/time_played",
+			"value": null
+		},
+		{
+			"effect": "less: played",
+			"kind": "set",
+			"mutation": "stats/time_played = true",
+			"path": "stats/time_played",
+			"value": true
+		},
+		{
+			"effect": "less: played",
+			"kind": "set",
+			"mutation": "stats/time_played = \"text\"",
+			"path": "stats/time_played",
+			"value": "text"
+		},
+		{
+			"effect": "less: played",
+			"kind": "set",
+			"mutation": "stats/time_played = [1.0]",
+			"path": "stats/time_played",
+			"value": [
+				1.0
+			]
+		},
+		{
+			"effect": "less: played",
+			"kind": "set",
+			"mutation": "stats/time_played = {\"k\":1.0}",
+			"path": "stats/time_played",
+			"value": {
+				"k": 1.0
+			}
+		},
+		{
+			"effect": "less: upgrade_levels",
+			"kind": "erase",
+			"mutation": "upgrades erased",
+			"path": "upgrades",
+			"value": null
+		},
+		{
+			"effect": "less: upgrade_levels",
+			"kind": "erase",
+			"mutation": "upgrades/baler erased",
+			"path": "upgrades/baler",
+			"value": null
+		},
+		{
+			"effect": "less: upgrade_levels",
+			"kind": "set",
+			"mutation": "upgrades/baler = null",
+			"path": "upgrades/baler",
+			"value": null
+		},
+		{
+			"effect": "less: upgrade_levels",
+			"kind": "set",
+			"mutation": "upgrades/baler = true",
+			"path": "upgrades/baler",
+			"value": true
+		},
+		{
+			"effect": "less: upgrade_levels",
+			"kind": "set",
+			"mutation": "upgrades/baler = \"text\"",
+			"path": "upgrades/baler",
+			"value": "text"
+		},
+		{
+			"effect": "less: upgrade_levels",
+			"kind": "set",
+			"mutation": "upgrades/baler = [1.0]",
+			"path": "upgrades/baler",
+			"value": [
+				1.0
+			]
+		},
+		{
+			"effect": "less: upgrade_levels",
+			"kind": "set",
+			"mutation": "upgrades/baler = {\"k\":1.0}",
+			"path": "upgrades/baler",
+			"value": {
+				"k": 1.0
+			}
+		},
+		{
+			"effect": "less: upgrade_levels",
+			"kind": "erase",
+			"mutation": "upgrades/compartment_size erased",
+			"path": "upgrades/compartment_size",
+			"value": null
+		},
+		{
+			"effect": "less: upgrade_levels",
+			"kind": "set",
+			"mutation": "upgrades/compartment_size = null",
+			"path": "upgrades/compartment_size",
+			"value": null
+		},
+		{
+			"effect": "less: upgrade_levels",
+			"kind": "set",
+			"mutation": "upgrades/compartment_size = true",
+			"path": "upgrades/compartment_size",
+			"value": true
+		},
+		{
+			"effect": "less: upgrade_levels",
+			"kind": "set",
+			"mutation": "upgrades/compartment_size = \"text\"",
+			"path": "upgrades/compartment_size",
+			"value": "text"
+		},
+		{
+			"effect": "less: upgrade_levels",
+			"kind": "set",
+			"mutation": "upgrades/compartment_size = [1.0]",
+			"path": "upgrades/compartment_size",
+			"value": [
+				1.0
+			]
+		},
+		{
+			"effect": "less: upgrade_levels",
+			"kind": "set",
+			"mutation": "upgrades/compartment_size = {\"k\":1.0}",
+			"path": "upgrades/compartment_size",
+			"value": {
+				"k": 1.0
+			}
+		},
+		{
+			"effect": "less: upgrade_levels",
+			"kind": "erase",
+			"mutation": "upgrades/lift_strength erased",
+			"path": "upgrades/lift_strength",
+			"value": null
+		},
+		{
+			"effect": "less: upgrade_levels",
+			"kind": "set",
+			"mutation": "upgrades/lift_strength = null",
+			"path": "upgrades/lift_strength",
+			"value": null
+		},
+		{
+			"effect": "less: upgrade_levels",
+			"kind": "set",
+			"mutation": "upgrades/lift_strength = true",
+			"path": "upgrades/lift_strength",
+			"value": true
+		},
+		{
+			"effect": "less: upgrade_levels",
+			"kind": "set",
+			"mutation": "upgrades/lift_strength = \"text\"",
+			"path": "upgrades/lift_strength",
+			"value": "text"
+		},
+		{
+			"effect": "less: upgrade_levels",
+			"kind": "set",
+			"mutation": "upgrades/lift_strength = [1.0]",
+			"path": "upgrades/lift_strength",
+			"value": [
+				1.0
+			]
+		},
+		{
+			"effect": "less: upgrade_levels",
+			"kind": "set",
+			"mutation": "upgrades/lift_strength = {\"k\":1.0}",
+			"path": "upgrades/lift_strength",
+			"value": {
+				"k": 1.0
+			}
+		},
+		{
+			"effect": "less: upgrade_levels",
+			"kind": "erase",
+			"mutation": "upgrades/scoop_speed erased",
+			"path": "upgrades/scoop_speed",
+			"value": null
+		},
+		{
+			"effect": "less: upgrade_levels",
+			"kind": "set",
+			"mutation": "upgrades/scoop_speed = null",
+			"path": "upgrades/scoop_speed",
+			"value": null
+		},
+		{
+			"effect": "less: upgrade_levels",
+			"kind": "set",
+			"mutation": "upgrades/scoop_speed = true",
+			"path": "upgrades/scoop_speed",
+			"value": true
+		},
+		{
+			"effect": "less: upgrade_levels",
+			"kind": "set",
+			"mutation": "upgrades/scoop_speed = \"text\"",
+			"path": "upgrades/scoop_speed",
+			"value": "text"
+		},
+		{
+			"effect": "less: upgrade_levels",
+			"kind": "set",
+			"mutation": "upgrades/scoop_speed = [1.0]",
+			"path": "upgrades/scoop_speed",
+			"value": [
+				1.0
+			]
+		},
+		{
+			"effect": "less: upgrade_levels",
+			"kind": "set",
+			"mutation": "upgrades/scoop_speed = {\"k\":1.0}",
+			"path": "upgrades/scoop_speed",
+			"value": {
+				"k": 1.0
+			}
+		},
+		{
+			"effect": "less: upgrade_levels",
+			"kind": "erase",
+			"mutation": "upgrades/scoop_width erased",
+			"path": "upgrades/scoop_width",
+			"value": null
+		},
+		{
+			"effect": "less: upgrade_levels",
+			"kind": "set",
+			"mutation": "upgrades/scoop_width = null",
+			"path": "upgrades/scoop_width",
+			"value": null
+		},
+		{
+			"effect": "less: upgrade_levels",
+			"kind": "set",
+			"mutation": "upgrades/scoop_width = true",
+			"path": "upgrades/scoop_width",
+			"value": true
+		},
+		{
+			"effect": "less: upgrade_levels",
+			"kind": "set",
+			"mutation": "upgrades/scoop_width = \"text\"",
+			"path": "upgrades/scoop_width",
+			"value": "text"
+		},
+		{
+			"effect": "less: upgrade_levels",
+			"kind": "set",
+			"mutation": "upgrades/scoop_width = [1.0]",
+			"path": "upgrades/scoop_width",
+			"value": [
+				1.0
+			]
+		},
+		{
+			"effect": "less: upgrade_levels",
+			"kind": "set",
+			"mutation": "upgrades/scoop_width = {\"k\":1.0}",
+			"path": "upgrades/scoop_width",
+			"value": {
+				"k": 1.0
+			}
+		},
+		{
+			"effect": "less: upgrade_levels",
+			"kind": "erase",
+			"mutation": "upgrades/tread_speed erased",
+			"path": "upgrades/tread_speed",
+			"value": null
+		},
+		{
+			"effect": "less: upgrade_levels",
+			"kind": "set",
+			"mutation": "upgrades/tread_speed = null",
+			"path": "upgrades/tread_speed",
+			"value": null
+		},
+		{
+			"effect": "less: upgrade_levels",
+			"kind": "set",
+			"mutation": "upgrades/tread_speed = true",
+			"path": "upgrades/tread_speed",
+			"value": true
+		},
+		{
+			"effect": "less: upgrade_levels",
+			"kind": "set",
+			"mutation": "upgrades/tread_speed = \"text\"",
+			"path": "upgrades/tread_speed",
+			"value": "text"
+		},
+		{
+			"effect": "less: upgrade_levels",
+			"kind": "set",
+			"mutation": "upgrades/tread_speed = [1.0]",
+			"path": "upgrades/tread_speed",
+			"value": [
+				1.0
+			]
+		},
+		{
+			"effect": "less: upgrade_levels",
+			"kind": "set",
+			"mutation": "upgrades/tread_speed = {\"k\":1.0}",
+			"path": "upgrades/tread_speed",
+			"value": {
+				"k": 1.0
+			}
+		},
+		{
+			"effect": "more: upgrade_levels,flags",
+			"kind": "erase",
+			"mutation": "version erased",
+			"path": "version",
+			"value": null
+		},
+		{
+			"effect": "more: upgrade_levels,flags",
+			"kind": "set",
+			"mutation": "version = 0.0",
+			"path": "version",
+			"value": 0.0
+		},
+		{
+			"effect": "more: upgrade_levels,flags",
+			"kind": "set",
+			"mutation": "version = 1.0",
+			"path": "version",
+			"value": 1.0
+		},
+		{
+			"effect": "more: upgrade_levels,flags",
+			"kind": "set",
+			"mutation": "version = 2.0",
+			"path": "version",
+			"value": 2.0
+		},
+		{
+			"effect": "more: flags",
+			"kind": "set",
+			"mutation": "version = 3.0",
+			"path": "version",
+			"value": 3.0
+		},
+		{
+			"effect": "more: flags",
+			"kind": "set",
+			"mutation": "version = 4.0",
+			"path": "version",
+			"value": 4.0
+		},
+		{
+			"effect": "more: flags",
+			"kind": "set",
+			"mutation": "version = 5.0",
+			"path": "version",
+			"value": 5.0
+		},
+		{
+			"effect": "more: flags",
+			"kind": "set",
+			"mutation": "version = 6.0",
+			"path": "version",
+			"value": 6.0
+		},
+		{
+			"effect": "more: upgrade_levels,flags",
+			"kind": "set",
+			"mutation": "version = -1.0",
+			"path": "version",
+			"value": -1.0
+		},
+		{
+			"effect": "more: districts",
+			"kind": "set",
+			"mutation": "current_hub = 5.0",
+			"path": "current_hub",
+			"value": 5.0
+		},
+		{
+			"effect": "more: districts",
+			"kind": "set",
+			"mutation": "current_hub = -1.0",
+			"path": "current_hub",
+			"value": -1.0
+		},
+		{
+			"effect": "less: cubes",
+			"kind": "set",
+			"mutation": "currencies/cubes = [1e99999,0.0]",
+			"path": "currencies/cubes",
+			"value": [
+				1e99999,
+				0.0
+			]
+		},
+		{
+			"effect": "more: cubes",
+			"kind": "set",
+			"mutation": "currencies/cubes = [1.0,400.0]",
+			"path": "currencies/cubes",
+			"value": [
+				1.0,
+				400.0
+			]
+		}
+	]
+}
