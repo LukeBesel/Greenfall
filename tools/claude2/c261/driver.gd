@@ -28,6 +28,7 @@ var _crossed := {}
 var _gate := 0.0  # >0: fixture leave gate for Tidewell (in-memory data override, never saved)
 var _steps: Array[float] = [0.15, 0.20, 0.25, 0.30, 0.35]
 var _toasts: Array[String] = []
+var _wake := -1  # watch: pay the production wake of this site at the start (C262)
 
 
 func _ready() -> void:
@@ -49,6 +50,8 @@ func _ready() -> void:
 			_steps = []
 			for x: String in a.get_slice("=", 1).split(","):
 				_steps.append(float(x))
+		elif a.begins_with("--c261-wake="):
+			_wake = int(a.get_slice("=", 1))
 		elif a.begins_with("--c261-quit-after="):
 			_quit_after = float(a.get_slice("=", 1))
 	print("%s driver mode=%s pct=%.4f spread=%s" % [TAG, _mode, _pct, _spread])
@@ -304,6 +307,20 @@ func _watch(delta: float) -> void:
 				_full_at = _gt()
 			elif fill < cap * 0.5:
 				_full_at = -1.0)
+		if _wake >= 0:
+			var hp: HubPurpose = sites.purpose
+			var cost: Dictionary = HubPlan.wake_cost(hp.planet)
+			for i: int in sm.sites.size():
+				if not HubPlan.woken(i) and i > 0:
+					print("%s C262 site %d %s: can_wake %s, supply %s, step %s" % [TAG, i, str(HubPlan.entry(hp.planet, i).get("id", "")),
+						str(hp.can_wake(i)), str(hp.needs_supply_upgrade(i)), str(hp.current_step(i))])
+			print("%s C262 wake site %d: cost %s, can_wake %s, needs_supply_upgrade %s, afford %s, Salt %.0f Parts %.0f" % [TAG, _wake,
+				str(cost), str(hp.can_wake(_wake)), str(hp.needs_supply_upgrade(_wake)), str(GameState.can_afford_all(cost)),
+				_salt0, GameState.get_currency("parts").to_float()])
+			var ok := hp.wake(_wake)
+			print("%s C262 production paid wake(%d) -> %s, bases %d/%d, Salt %.0f" % [TAG, _wake, str(ok),
+				HubPlan.restored_main(hp.planet), HubPlan.main_total(hp.planet), GameState.get_currency("cubes").to_float()])
+			_salt0 = GameState.get_currency("cubes").to_float()
 		print("%s watch start: survey %d/%d=%.4f, site %d, game %.1f min" % [TAG, _last_counts.x, _last_counts.y,
 			float(_last_counts.x) / maxf(1.0, _last_counts.y), sites.purpose.site, _start_game / 60.0])
 	_watch_t += delta
