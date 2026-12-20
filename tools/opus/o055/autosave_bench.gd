@@ -156,13 +156,21 @@ func _measure(lv: float) -> void:
 		(rows[k] as Array).append(v)
 	var bytes: int = 0
 	var file_bytes: int = 0
+	var gap: float = float(_arg("o055-gap", "0"))
 	for i: int in _n:
 		await get_tree().process_frame
+		if gap > 0.0:  # play on between autosaves (gardens grow, crews work), at 20x
+			Engine.time_scale = 20.0
+			var until: int = Time.get_ticks_msec() + int(gap / 20.0 * 1000.0)
+			while Time.get_ticks_msec() < until:
+				await get_tree().process_frame
+			Engine.time_scale = 1.0
 		SaveManager.finish_write()
 		# 1) the full production main-thread part (save_game(true, true) returns after the gather)
 		var t: int = _us()
 		SaveManager.save_game(true, true)
 		add.call("save_game main thread", _us() - t)
+		var ref: Dictionary = GameState.to_dict() if i == 0 else {}  # the same frame's state
 		var tw: int = _us()
 		while SaveManager._write_task >= 0 and not WorkerThreadPool.is_task_completed(SaveManager._write_task):
 			OS.delay_usec(500)
@@ -170,6 +178,12 @@ func _measure(lv: float) -> void:
 		t = _us()
 		SaveManager.finish_write()  # what _process does on the frame the write lands
 		add.call("finish_write on landing (main)", _us() - t)
+		if i == 0:
+			var back: Dictionary = SaveManager.read_dict(SaveManager.slot_path())
+			back.erase("saved_unix")
+			ref.erase("saved_unix")
+			var same: bool = JSON.parse_string(JSON.stringify(ref)) == back
+			print("%s level %.2f: the autosave file parses to the same dict as GameState.to_dict() in its frame: %s" % [TAG, lv, "SAME" if same else "DIFFERENT"])
 		var fa := FileAccess.open(SaveManager.slot_path(), FileAccess.READ)
 		if fa:
 			file_bytes = fa.get_length()
