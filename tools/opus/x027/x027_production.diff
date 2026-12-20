@@ -1,0 +1,472 @@
+diff --git a/autoload/GameState.gd b/autoload/GameState.gd
+index 2f1f11b..37a38b0 100644
+--- a/autoload/GameState.gd
++++ b/autoload/GameState.gd
+@@ -3,7 +3,7 @@ extends Node
+ ## Runs the fixed-rate simulation tick (10 Hz) independent of frame rate.
+ 
+ const SIM_HZ: float = 10.0
+-const SAVE_VERSION: int = 7  # v7: planting dropped (seeds -> cubes, planting robots -> Scoopies; owner item 117); v6: away / offline earnings dropped, research and rocket cells on the play clock (item 110); [money] v2: three currencies (cubes, parts, seeds); [pace] v3: Baler / Lift Strength upgrades; [ui2] v4: robot part items -> Parts; v5: the Ledger dropped (item 105)
++const SAVE_VERSION: int = 8  # v8: [X003] the globe garden saves packed (plants/garden.gd persist_packed; a v7 dict garden still loads, nothing to migrate); v7: planting dropped (seeds -> cubes, planting robots -> Scoopies; owner item 117); v6: away / offline earnings dropped, research and rocket cells on the play clock (item 110); [money] v2: three currencies (cubes, parts, seeds); [pace] v3: Baler / Lift Strength upgrades; [ui2] v4: robot part items -> Parts; v5: the Ledger dropped (item 105)
+ const RATE_WINDOW_S: float = 60.0
+ const RATE_TICKS := int(RATE_WINDOW_S * SIM_HZ)
+ 
+diff --git a/autoload/SaveManager.gd b/autoload/SaveManager.gd
+index d4a4bc8..f3a25b4 100644
+--- a/autoload/SaveManager.gd
++++ b/autoload/SaveManager.gd
+@@ -228,6 +228,17 @@ var _write_task: int = -1
+ var _write_box: Array = [false]
+ var _write_path: String = ""
+ var _write_parts: Dictionary = {}
++## [x004] While true (the autosave's gather), a large section may be handed to the save thread:
++## persist_save puts a GardenSaveJob's shell in GameState and registers the job with
++## defer_to_worker(); the worker builds the real section and splices it in before the JSON.
++var gathering_for_worker: bool = false
++var _gather_jobs: Array = []
++var _write_jobs: Array = []
++
++
++## [x004] Called from persist_save during the autosave's gather (gathering_for_worker).
++func defer_to_worker(job: GardenSaveJob) -> void:
++	_gather_jobs.append(job)
+ 
+ 
+ ## Waits for a background autosave's file (if any) and announces it. Safe to call any time.
+@@ -238,6 +249,9 @@ func finish_write() -> void:
+ 	_write_task = -1
+ 	var parts := _write_parts
+ 	_write_parts = {}
++	for j: GardenSaveJob in _write_jobs:  # [x004] the hub dict gets this frame's real garden back
++		j.land()
++	_write_jobs = []
+ 	if bool(_write_box[0]):
+ 		_saved(_write_path, parts)
+ 
+@@ -310,16 +324,27 @@ func save_game(gather: bool = true, background: bool = false) -> bool:
+ 			return false
+ 		if in_flight():
+ 			return false
++		_gather_jobs = []
++		gathering_for_worker = background  # [x004] only the autosave hands the garden to its thread
+ 		get_tree().call_group("persist", "persist_save")
++		gathering_for_worker = false
+ 	var d: Dictionary = GameState.to_dict()
+ 	var path: String = slot_path()
+ 	var parts := CradleMode.CampaignParts.stamp(d)
+ 	if background:
+ 		var box: Array = [false]
++		var jobs: Array = _gather_jobs
++		_gather_jobs = []
+ 		_write_box = box
+ 		_write_path = path
+ 		_write_parts = parts
+-		_write_task = WorkerThreadPool.add_task(func() -> void: box[0] = SaveManager.write_dict(path, d), false, "autosave")
++		_write_jobs = jobs
++		# [x004] The garden is built here, off the main thread, from copies taken in this frame;
++		# the dictionary is emptied here too, so its 80 MB are not freed on the main thread.
++		_write_task = WorkerThreadPool.add_task(func() -> void:
++			GardenSaveJob.finish(d, jobs)
++			box[0] = SaveManager.write_dict(path, d)
++			d.clear(), false, "autosave")
+ 		Hitch.mark("autosave gather", h)
+ 		return true
+ 	var ok: bool = write_dict(path, d)
+@@ -389,7 +414,12 @@ const BROKEN_EXT: String = ".broken"
+ 
+ static func write_dict(path: String, d: Dictionary) -> bool:
+ 	var tmp: String = path + ".tmp"
+-	var bytes: PackedByteArray = JSON.stringify(d).to_utf8_buffer()
++	var text: String = JSON.stringify(d)
++	if text.contains(GardenSaveJob.MARK):  # [x004] a garden left unbuilt: never write that file
++		push_error("Save still holds a garden placeholder, the last save is kept: %s" % path)
++		return false
++	var bytes: PackedByteArray = text.to_utf8_buffer()
++	text = ""
+ 	var f := FileAccess.open_compressed(tmp, FileAccess.WRITE, FileAccess.COMPRESSION_ZSTD)
+ 	if f == null:
+ 		push_error("Could not open save for writing: %s" % tmp)
+@@ -531,6 +561,8 @@ static func migrate(d: Dictionary) -> Dictionary:
+ 	if v < 7:
+ 		d = drop_planting(d)  # [v13goals] owner 26 Nov (item 117): the player only cleans
+ 		v = 7
++	if v < 8:
++		v = 8  # [X003] the packed garden: nothing to change, Garden.decode_cells reads both formats
+ 	d["version"] = v
+ 	return d
+ 
+diff --git a/plants/garden.gd b/plants/garden.gd
+index 062d7de..a7c20dc 100644
+--- a/plants/garden.gd
++++ b/plants/garden.gd
+@@ -125,14 +125,15 @@ func ensure_hex(hid: int) -> void:
+ 		_chunk_cap[ck] = int(_chunk_cap.get(ck, 0)) + 1
+ 	var d: Variant = _saved_cells.get(hid)
+ 	if d is Array and (d as Array).size() >= 3:
+-		var sp: PackedByteArray = d[0]
++		var sp: Variant = d[0]  # [X003] PackedByteArray of species + 1 (dict format) or PackedInt32Array of species (packed)
+ 		var st: PackedByteArray = d[1]
+ 		var wa: PackedFloat32Array = d[2]
+ 		var pr: PackedFloat32Array = d[3] if (d as Array).size() > 3 else PackedFloat32Array()  # item 110
+ 		var ids: PackedInt32Array = hex_slots[hid]
++		var sp32: bool = sp is PackedInt32Array
+ 		for k: int in mini(ids.size(), sp.size()):
+ 			var sl: int = ids[k]
+-			slot_species[sl] = int(sp[k]) - 1
++			slot_species[sl] = int(sp[k]) if sp32 else int(sp[k]) - 1
+ 			slot_stage[sl] = st[k]
+ 			slot_water[sl] = wa[k] if k < wa.size() else 0.0
+ 			slot_progress[sl] = pr[k] if k < pr.size() else 0.0
+@@ -170,6 +171,7 @@ func _make_slots(hid: int) -> void:
+ 			slot_water.append(0.0)
+ 			slot_yaw.append(rng.randf() * TAU)
+ 	hex_slots[hid] = ids
++	_tab_add(hid, ids)
+ 
+ 
+ func _make_slots_sphere(f: SphereField, hid: int) -> void:
+@@ -199,6 +201,7 @@ func _make_slots_sphere(f: SphereField, hid: int) -> void:
+ 			slot_water.append(0.0)
+ 			slot_yaw.append(rng.randf() * TAU)
+ 	hex_slots[hid] = ids
++	_tab_add(hid, ids)
+ 
+ 
+ # Most candidates fall outside this hex. SphereGrid.walk cannot stop here
+@@ -638,7 +641,7 @@ func persist_sparse() -> Dictionary:
+ 		out[str(h)] = encoded.duplicate()  # only immutable strings are shared
+ 	for h: int in _saved_cells:  # planted cells this run never came near: keep them
+ 		var e: Array = _saved_cells[h]
+-		out[str(h)] = [Marshalls.raw_to_base64(e[0]), Marshalls.raw_to_base64(e[1]), Marshalls.raw_to_base64((e[2] as PackedFloat32Array).to_byte_array())]
++		out[str(h)] = [Marshalls.raw_to_base64(_species_bytes(e[0])), Marshalls.raw_to_base64(e[1]), Marshalls.raw_to_base64((e[2] as PackedFloat32Array).to_byte_array())]
+ 		if e.size() > 3:
+ 			(out[str(h)] as Array).append(Marshalls.raw_to_base64((e[3] as PackedFloat32Array).to_byte_array()))
+ 	var r: Dictionary = {"cells": out}
+@@ -652,6 +655,160 @@ func persist_sparse() -> Dictionary:
+ 	return r
+ 
+ 
++## [X003] Packed garden format. Each made cell appends one (cell, first slot, slot count) triple here,
++## in the order its slots were made (both slot makers give a cell one contiguous range).
++var _cell_tab := PackedInt32Array()
++const PACKED_FMT: int = 2
++
++
++var _tab_empty: int = 0
++
++
++func _tab_add(hid: int, ids: PackedInt32Array) -> void:
++	if ids.is_empty():
++		_tab_empty += 1
++	else:
++		_cell_tab.append_array(PackedInt32Array([hid, ids[0], ids.size()]))
++
++
++## [X003] The packed sparse save: the four slot columns whole (C++ copies, no per-cell loop) plus
++## the cell table, each zstd-compressed and base64'd. Cells with no plant are in the columns but load
++## as nothing, exactly like the dict format that leaves them out. "cells" stays an empty dictionary:
++## a build from before this format reads it as an empty garden instead of failing on a string.
++func persist_packed() -> Dictionary:
++	sync_tab()
++	var sowing: Variant = null
++	if _sow_at < _sow_cells.size():
++		sowing = {"cells": _sow_cells.slice(_sow_at), "dt": _sow_dt, "elapsed": _auto_t}
++	var beds: Array = persist_beds()  # [v8seed]
++	return pack_columns(_cell_tab.duplicate(), slot_species.duplicate(), slot_stage.duplicate(),
++		slot_water.duplicate(), slot_progress.duplicate(), _saved_cells.keys(), _saved_cells.values(),
++		sowing, beds.duplicate(true))
++
++
++## [X003] The cell table matches hex_slots (rebuilt only if a cell was made some other way).
++func sync_tab() -> void:
++	if _cell_tab.size() / 3 + _tab_empty != hex_slots.size():
++		_rebuild_tab()
++
++
++## [X027] The packed garden from columns the caller owns (persist_packed's copies on the main
++## thread, or a GardenSaveJob's copies on the save thread). Touches no Garden state, no Node and no
++## GameState: only its arguments, Marshalls and zstd, so it is safe on a worker thread. Appends the
++## planted cells this run never came near (saved_keys / saved_vals, as _saved_cells) to the columns.
++static func pack_columns(tab: PackedInt32Array, sp: PackedInt32Array, st: PackedByteArray,
++		wa: PackedFloat32Array, pr: PackedFloat32Array, saved_keys: Array, saved_vals: Array,
++		sowing: Variant, beds: Array) -> Dictionary:
++	for i: int in saved_keys.size():  # planted cells this run never came near: keep them (after the made ones)
++		var e: Array = saved_vals[i]
++		var s32: PackedInt32Array = _species_ints(e[0])
++		var n: int = s32.size()
++		tab.append_array(PackedInt32Array([int(saved_keys[i]), sp.size(), n]))
++		sp.append_array(s32)
++		var es: PackedByteArray = (e[1] as PackedByteArray).slice(0, n)
++		es.resize(n)
++		st.append_array(es)
++		var ew: PackedFloat32Array = (e[2] as PackedFloat32Array).slice(0, n)
++		ew.resize(n)
++		wa.append_array(ew)
++		var ep: PackedFloat32Array = (e[3] as PackedFloat32Array).slice(0, n) if e.size() > 3 else PackedFloat32Array()
++		ep.resize(n)
++		pr.append_array(ep)
++	var r: Dictionary = {"fmt": PACKED_FMT, "cells": {}, "slots": sp.size(),
++		"tab": _pack(tab.to_byte_array()), "species": _pack(sp.to_byte_array()), "stage": _pack(st),
++		"water": _pack(wa.to_byte_array()), "progress": _pack(pr.to_byte_array())}
++	if sowing != null:
++		r["sowing"] = sowing
++	if not beds.is_empty():
++		r["beds"] = beds
++	return r
++
++
++func _rebuild_tab() -> void:
++	_cell_tab.clear()
++	_tab_empty = 0
++	for h: int in hex_slots:
++		_tab_add(h, hex_slots[h])
++
++
++## [X003] A column: [raw byte count, "z" + base64 of the zstd bytes]. (A column without the "z" is
++## read as plain base64.)
++static func _pack(raw: PackedByteArray) -> Array:
++	if raw.is_empty():
++		return [0, ""]
++	return [raw.size(), "z" + Marshalls.raw_to_base64(raw.compress(FileAccess.COMPRESSION_ZSTD))]
++
++
++static func _unpack(col: Variant) -> PackedByteArray:
++	if not col is Array or (col as Array).size() != 2:
++		return PackedByteArray()
++	var n: int = int(col[0])
++	var s: String = str(col[1])
++	if n <= 0 or s == "":
++		return PackedByteArray()
++	if s.begins_with("z"):
++		return Marshalls.base64_to_raw(s.substr(1)).decompress(n, FileAccess.COMPRESSION_ZSTD)
++	return Marshalls.base64_to_raw(s)
++
++
++static func _species_ints(v: Variant) -> PackedInt32Array:
++	if v is PackedInt32Array:
++		return v
++	var b: PackedByteArray = v
++	var out := PackedInt32Array()
++	out.resize(b.size())
++	for i: int in b.size():
++		out[i] = int(b[i]) - 1
++	return out
++
++
++static func _species_bytes(v: Variant) -> PackedByteArray:
++	if v is PackedByteArray:
++		return v
++	var a: PackedInt32Array = v
++	var out := PackedByteArray()
++	out.resize(a.size())
++	for i: int in a.size():
++		out[i] = a[i] + 1
++	return out
++
++
++## [X003] A saved garden's planted cells, from either format: cell -> [species, stage bytes, water
++## floats(, progress floats)]. Species is PackedByteArray (species + 1) from the dict format and
++## PackedInt32Array from the packed one; ensure_hex takes both. A damaged packed garden loads empty.
++static func decode_cells(d: Dictionary) -> Dictionary:
++	var out: Dictionary = {}
++	if int(d.get("fmt", 1)) >= PACKED_FMT:
++		var tab: PackedInt32Array = _unpack(d.get("tab")).to_int32_array()
++		var sp: PackedInt32Array = _unpack(d.get("species")).to_int32_array()
++		var st: PackedByteArray = _unpack(d.get("stage"))
++		var wa: PackedFloat32Array = _unpack(d.get("water")).to_float32_array()
++		var pr: PackedFloat32Array = _unpack(d.get("progress")).to_float32_array()
++		var n: int = sp.size()
++		if tab.size() % 3 != 0 or st.size() != n or wa.size() != n or pr.size() != n:
++			push_warning("[garden] packed garden does not add up: loaded empty")
++			return out
++		for i: int in range(0, tab.size(), 3):
++			var a: int = tab[i + 1]
++			var b: int = a + tab[i + 2]
++			if a < 0 or b > n or a >= b:
++				continue
++			var cs: PackedInt32Array = sp.slice(a, b)
++			if cs.count(-1) == cs.size():
++				continue
++			out[tab[i]] = [cs, st.slice(a, b), wa.slice(a, b), pr.slice(a, b)]
++		return out
++	var cells: Dictionary = d.get("cells", {})
++	for k: Variant in cells:
++		var e: Array = cells[k]
++		if e.size() < 3:
++			continue
++		out[int(str(k))] = [Marshalls.base64_to_raw(str(e[0])), Marshalls.base64_to_raw(str(e[1])), Marshalls.base64_to_raw(str(e[2])).to_float32_array()]
++		if e.size() > 3:
++			(out[int(str(k))] as Array).append(Marshalls.base64_to_raw(str(e[3])).to_float32_array())
++	return out
++
++
+ func _resume_sowing(state: Variant) -> void:
+ 	if not state is Dictionary or not AutoGrow.on():
+ 		return
+@@ -681,16 +838,12 @@ func _resume_sowing(state: Variant) -> void:
+ 
+ func _load_sparse(sliced: bool) -> void:
+ 	var d: Dictionary = GameState.world.get("garden", {})
++	if d.has(GardenSaveJob.MARK):  # [x004] an autosave still writing: take its garden back first
++		SaveManager.finish_write()
++		d = GameState.world.get("garden", {})
+ 	_resume_sowing(d.get("sowing"))
+ 	_saved_beds = d.get("beds", [])  # [v8seed] restored as the beds come (add_bed)
+-	var cells: Dictionary = d.get("cells", {})
+-	for k: Variant in cells:
+-		var e: Array = cells[k]
+-		if e.size() < 3:
+-			continue
+-		_saved_cells[int(str(k))] = [Marshalls.base64_to_raw(str(e[0])), Marshalls.base64_to_raw(str(e[1])), Marshalls.base64_to_raw(str(e[2])).to_float32_array()]
+-		if e.size() > 3:
+-			(_saved_cells[int(str(k))] as Array).append(Marshalls.base64_to_raw(str(e[3])).to_float32_array())
++	_saved_cells = decode_cells(d)
+ 	# A returning player can have thousands of planted cells. Restore
+ 	# in save order, giving the loader frames between whole cells.
+ 	var planted := _saved_cells.keys()
+diff --git a/plants/garden_save_job.gd b/plants/garden_save_job.gd
+new file mode 100644
+index 0000000..6f6d67d
+--- /dev/null
++++ b/plants/garden_save_job.gd
+@@ -0,0 +1,106 @@
++class_name GardenSaveJob
++extends RefCounted
++## [x004 + X003 = X027] The autosave's garden, packed (Garden fmt 2) on the save thread.
++##
++## take() runs on the main thread in the frame the autosave is gathered, in the same call as
++## GameState.to_dict() reads the stats and the wallet. It keeps copy-on-write copies of the cell
++## table and the four slot columns (O(1) each: Godot shares the buffer and copies it only when the
++## Garden next writes to it). Blooms, growth and new cells on later frames therefore never reach the
++## job, so the garden, plants_bloomed and the payments in the file all belong to the one frame.
++##
++## build() runs on the worker thread: Garden.pack_columns (zstd + base64 of the columns) on the
++## job's own copies. It touches no Node, no Resource and no Garden state. It returns exactly what
++## Garden.persist_packed() returns in the frame of take() (the same function on the same data),
++## so the file is byte-identical to a synchronous save of that frame.
++
++## The key of the placeholder the hub dict holds until the write lands. A file holding it is never
++## written (SaveManager.write_dict refuses it), so a missed splice cannot corrupt a save.
++const MARK := "__garden_on_save_thread"
++
++var token: int = 0
++## What GameState's hub dict holds from take() until land(): {MARK: token}.
++var shell: Dictionary = {}
++## The hub dict the garden belongs to (GameState.world on the globe, at take()).
++var home: Dictionary = {}
++## The garden dict, set by build(); read on the main thread only after the task has completed.
++var result: Variant = null
++
++var _tab := PackedInt32Array()
++var _sp := PackedInt32Array()
++var _st := PackedByteArray()
++var _wa := PackedFloat32Array()
++var _pr := PackedFloat32Array()
++var _saved_keys: Array = []
++var _saved_vals: Array = []
++var _sowing: Variant = null
++var _beds: Array = []
++## The previous save's garden dict: dropped on the worker in build(), never on the main thread.
++var _old: Variant = null
++
++
++## Main thread, in the save's frame. Cost: a few C++ copy-on-write copies.
++static func take(g: Garden, hub: Dictionary) -> GardenSaveJob:
++	var j := GardenSaveJob.new()
++	j.token = j.get_instance_id()
++	j.home = hub
++	g.sync_tab()
++	j._tab = g._cell_tab.duplicate()  # copy-on-write: later writes by the Garden copy, not us
++	j._sp = g.slot_species.duplicate()
++	j._st = g.slot_stage.duplicate()
++	j._wa = g.slot_water.duplicate()
++	j._pr = g.slot_progress.duplicate()
++	j._saved_keys = g._saved_cells.keys()
++	j._saved_vals = g._saved_cells.values().duplicate(true)  # cells not made yet: empty once loaded
++	if g._sow_at < g._sow_cells.size():  # as persist_packed, made here (small) so it is this frame's
++		j._sowing = {"cells": g._sow_cells.slice(g._sow_at), "dt": g._sow_dt, "elapsed": g._auto_t}
++	j._beds = g.persist_beds().duplicate(true)  # may be the live _saved_beds: never share it
++	j._old = hub.get("garden")
++	j.shell = {MARK: j.token}
++	return j
++
++
++## Worker thread. Garden.persist_packed() of the frame of take().
++func build() -> Dictionary:
++	_old = null
++	var r: Dictionary = Garden.pack_columns(_tab, _sp, _st, _wa, _pr, _saved_keys, _saved_vals, _sowing, _beds)
++	_tab = PackedInt32Array()  # the job's column copies go now, on the worker
++	_sp = PackedInt32Array()
++	_st = PackedByteArray()
++	_wa = PackedFloat32Array()
++	_pr = PackedFloat32Array()
++	result = r
++	return r
++
++
++## Worker thread: build every job and put its garden where to_dict() copied its shell.
++static func finish(d: Dictionary, jobs: Array) -> void:
++	var by_token: Dictionary = {}
++	for j: GardenSaveJob in jobs:
++		j.build()
++		by_token[j.token] = j
++	var hubs: Array = []
++	if d.get("world") is Dictionary:
++		hubs.append(d["world"])
++	if d.get("districts") is Dictionary:
++		hubs.append_array((d["districts"] as Dictionary).values())
++	var o: Variant = d.get("orbit")
++	if o is Dictionary and (o as Dictionary).get("hub_worlds") is Dictionary:
++		hubs.append_array((o["hub_worlds"] as Dictionary).values())
++	for h: Variant in hubs:
++		if not h is Dictionary:
++			continue
++		var gd: Variant = (h as Dictionary).get("garden")
++		if gd is Dictionary and (gd as Dictionary).has(MARK):
++			var j: GardenSaveJob = by_token.get(int(gd[MARK]))
++			if j != null:
++				h["garden"] = j.result
++
++
++## Main thread, after the task has completed (SaveManager.finish_write): the hub dict gets this
++## frame's packed garden back, as a synchronous persist_save would have left it. Builds it here if
++## the worker never ran (it always does; this is only a guard).
++func land() -> void:
++	if result == null:
++		build()
++	if is_same(home.get("garden"), shell):
++		home["garden"] = result
+diff --git a/scenes/slice_orbit.gd b/scenes/slice_orbit.gd
+index a449d04..a86a570 100644
+--- a/scenes/slice_orbit.gd
++++ b/scenes/slice_orbit.gd
+@@ -1437,7 +1437,15 @@ func persist_save() -> void:
+ 		cubes.append(cd)
+ 	var gdn: Garden = w.get("garden")
+ 	if gdn:
+-		GameState.world["garden"] = gdn.persist()  # the hub's dict (GameState.world on the globe)
++		if SaveManager.gathering_for_worker and gdn.sparse:
++			# [X027] The autosave: copies of the slot columns now (this frame, with the stats and
++			# the wallet), the packed garden (zstd + base64) built on the save thread.
++			var job := GardenSaveJob.take(gdn, GameState.world)
++			SaveManager.defer_to_worker(job)
++			GameState.world["garden"] = job.shell
++		else:
++			# [X003] the globe's garden saves packed (Garden.persist_packed; loads read both formats)
++			GameState.world["garden"] = gdn.persist_packed() if gdn.sparse else gdn.persist()  # the hub's dict (GameState.world on the globe)
+ 	var pd: Dictionary = patch.to_dict()
+ 	pd.erase("pos")
+ 	pd.erase("yaw")
+diff --git a/tests/test_planting_gone.gd b/tests/test_planting_gone.gd
+index 35a8397..7863a49 100644
+--- a/tests/test_planting_gone.gd
++++ b/tests/test_planting_gone.gd
+@@ -109,7 +109,7 @@ func test_it_greens_by_itself() -> void:
+ 
+ ## Both released versions that had planting: 5 (with away earnings) and 6 (after item 110).
+ func test_old_planting_save_migrates(v: int = use_parameters([5, 6])) -> void:
+-	assert_eq(GameState.SAVE_VERSION, 7, "planting's removal is save version 7 (6 is the away-earnings removal)")
++	assert_gte(GameState.SAVE_VERSION, 7, "planting's removal is save version 7 (6 is the away-earnings removal; 8 the packed garden)")
+ 	var d: Dictionary = {"version": v,
+ 		"currencies": {"cubes": BigNum.from_float(100).serialize(), "parts": BigNum.from_float(10).serialize(), "seeds": BigNum.from_float(4).serialize()},
+ 		"stats": {"plants_planted": 9},
