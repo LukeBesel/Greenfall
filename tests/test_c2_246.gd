@@ -65,7 +65,7 @@ func test_c246_reference_matches_economy_stat() -> void:
 		var ctx: Dictionary = G.random_ctx(rng)
 		_force(ctx)
 		for s: String in stats:
-			var want: float = G.reference(s, ctx)
+			var want: float = G.ref_value(s, ctx)
 			var got: float = Economy.stat(s)
 			var err: float = absf(got - want) / maxf(absf(want), 1.0)
 			worst = maxf(worst, err)
@@ -75,7 +75,7 @@ func test_c246_reference_matches_economy_stat() -> void:
 		for r: Dictionary in G.raw("res://data/robots.json").get("types", []):
 			for st: String in (r.get("stats", {}) as Dictionary):
 				var tier: int = rng.randi_range(0, 3)
-				var want: float = G.robot_reference(str(r["id"]), st, tier, ctx)
+				var want: float = G.robot_ref(str(r["id"]), st, tier, ctx)
 				var got: float = Economy.robot_stat(str(r["id"]), st, tier)
 				var err: float = absf(got - want) / maxf(absf(want), 1.0)
 				worst = maxf(worst, err)
@@ -195,9 +195,9 @@ func test_c247_order_sensitive_pairs() -> void:
 		_force(ctx)
 		for tier: int in [0, 3]:
 			var prod: float = Economy.robot_stat("scoopie", "efficiency", tier)
-			assert_almost_eq(prod, G.robot_reference("scoopie", "efficiency", tier, ctx), 1e-9)
-			var alt: float = G.robot_reference("scoopie", "efficiency", tier, ctx, "research_add_first")
-			var no_research: float = G.robot_reference("scoopie", "efficiency", tier, {"levels": ctx["levels"]})
+			assert_almost_eq(prod, G.robot_ref("scoopie", "efficiency", tier, ctx), 1e-9)
+			var alt: float = G.robot_ref("scoopie", "efficiency", tier, ctx, "research_add_first")
+			var no_research: float = G.robot_ref("scoopie", "efficiency", tier, {"levels": ctx["levels"]})
 			worst_rel = maxf(worst_rel, alt / prod - 1.0)
 			rows.append("L%d Mk%d shipped=%.3f adds-first=%.3f (%+.1f%%) research gain shipped=%+.1f%% adds-first=%+.1f%%" % [lv, tier + 1,
 				prod, alt, (alt / prod - 1.0) * 100.0, (prod / no_research - 1.0) * 100.0, (alt / no_research - 1.0) * 100.0])

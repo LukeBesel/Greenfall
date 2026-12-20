@@ -3,7 +3,7 @@ extends RefCounted
 ## - sources(): every additive or multiplicative effect on a stat, read from the raw data files
 ##   (never through Economy), with the layer Economy.stat applies it in.
 ## - consumers(): production .gd lines that read a stat (static scan of the source tree).
-## - reference(): an independent re-statement of Economy.stat's composition from raw JSON, used as
+## - ref_value(): an independent re-statement of Economy.stat's composition from raw JSON, used as
 ##   the differential oracle (tests/test_c2_246.gd forces the same context onto the live game).
 ## - alt(): the same value under a different order of application (C247).
 ## Nothing here writes game state except apply_ctx(), which the test undoes with restore().
@@ -189,7 +189,7 @@ static func consumed(stat_id: String, cons: Dictionary) -> bool:
 ## looks_only, charm, nursery (count), profile (bool: a Cradle profile is loaded)}.
 ## order: "prod" (as shipped), "research_add_first" (research adds join the upgrade adds before
 ## any multiplier), "mul_first" (upgrade multipliers scale the base only, adds on top).
-static func reference(stat_id: String, ctx: Dictionary, order: String = "prod") -> float:
+static func ref_value(stat_id: String, ctx: Dictionary, order: String = "prod") -> float:
 	var lv: Dictionary = ctx.get("levels", {})
 	var b: float = base(stat_id)
 	var add: float = 0.0
@@ -252,9 +252,9 @@ static func reference(stat_id: String, ctx: Dictionary, order: String = "prod") 
 	return v
 
 
-## reference() for a robot: x Mk tier multiplier (speed, scoop_rate, capacity, efficiency).
-static func robot_reference(type_id: String, stat_id: String, tier: int, ctx: Dictionary, order: String = "prod") -> float:
-	var v: float = reference(type_id + "." + stat_id, ctx, order)
+## ref_value() for a robot: x Mk tier multiplier (speed, scoop_rate, capacity, efficiency).
+static func robot_ref(type_id: String, stat_id: String, tier: int, ctx: Dictionary, order: String = "prod") -> float:
+	var v: float = ref_value(type_id + "." + stat_id, ctx, order)
 	var tiers: Array = raw("res://data/robots.json").get("tiers", [])
 	if stat_id in TIER_STATS and not tiers.is_empty():
 		v *= float(tiers[clampi(tier, 0, tiers.size() - 1)].get("mult", 1.0))
