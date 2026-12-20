@@ -1,0 +1,84 @@
+far stops woke at (min): [35.7, 45.8, 60.5, 70.5, 93.2]
+window Gantry 45.8 -> Stack Works 93.2 min: 43 snapshots, Parts peak 505, cubes peak 2,481,800
+autoplay Parts in window: +2198 found (Lumi, net of same-minute spends), -1826 spent, 47.8/min gross over 45.9 min
+last snapshot before Gantry: 45.4 min, 18,945 cubes, 729 Parts
+
+| option | needs cubes / Parts | first minute | minutes of 43 |
+|---|---|---|---|
+| 0 now: table + reserve + Scoopie | 17,650 / 530 | never | 0 |
+| A table + Scoopie (Parts), reserve kept for cubes | 17,650 / 230 | 59.1 | 13 |
+| A2/B table + Scoopie, no reserve (relative to cost) | 5,150 / 230 | 59.1 | 13 |
+| B' table price only (Parts >= plan cost) | 5,000 / 200 | 59.1 | 14 |
+| 0 now: table + reserve + Scoopie + finder from Haul Bug plans (18.1 min) | 17,650 / 530 | 53.5 | 32 |
+| A2/B table + Scoopie, no reserve (relative to cost) + finder from Haul Bug plans (18.1 min) | 5,150 / 230 | 48.5 | 41 |
+| 0 now: table + reserve + Scoopie + finder from Gantry (45.8 min) | 17,650 / 530 | 60.1 | 25 |
+| A2/B table + Scoopie, no reserve (relative to cost) + finder from Gantry (45.8 min) | 5,150 / 230 | 52.5 | 36 |
+
+protected first Scoopie after buying the table (needs reserve + Scoopie = 12,650 / 330 left over):
+  as is: table+protected Scoopie in one wallet 17,650/530 first None, 0 min; first order exempt from reserve (C) 5,150/230 first 59.1, 13 min
+  finder from Haul Bug plans: table+protected Scoopie in one wallet 17,650/530 first 53.5, 32 min; first order exempt from reserve (C) 5,150/230 first 48.5, 41 min
+  finder from Gantry: table+protected Scoopie in one wallet 17,650/530 first 60.1, 25 min; first order exempt from reserve (C) 5,150/230 first 52.5, 36 min
+
+player buys the table at the reminder's first minute, then waits for the first protected Scoopie
+(wallet after purchase = autoplay wallet - 5,000 / 200; protected order needs 12,650 / 330 left
+ (Depot phase 12,650 / 380 ended at 46.5 min, before any reminder; 1,200,150 / 330 after Stack Works); C = first order needs only 150 / 30:
+| reminder rule | finder | reminder (table bought) | first protected Scoopie (now) | with C |
+|---|---|---|---|---|
+| 0 now: table + reserve + Scoopie | none | never | - | - |
+| 0 now: table + reserve + Scoopie | from plans 18.1 | 53.5 | 53.5 | 53.5 |
+| 0 now: table + reserve + Scoopie | from Gantry | 60.1 | 60.1 | 60.1 |
+| A table + Scoopie (Parts), reserve kept for cubes | none | 59.1 | never (to 94.6) | 59.1 |
+| A table + Scoopie (Parts), reserve kept for cubes | from plans 18.1 | 53.5 | 53.5 | 53.5 |
+| A table + Scoopie (Parts), reserve kept for cubes | from Gantry | 53.5 | 60.1 | 53.5 |
+| A2/B table + Scoopie, no reserve (relative to cost) | none | 59.1 | never (to 94.6) | 59.1 |
+| A2/B table + Scoopie, no reserve (relative to cost) | from plans 18.1 | 48.5 | 53.5 | 48.5 |
+| A2/B table + Scoopie, no reserve (relative to cost) | from Gantry | 52.5 | 60.1 | 52.5 |
+| B' table price only (Parts >= plan cost) | none | 59.1 | never (to 94.6) | 59.1 |
+| B' table price only (Parts >= plan cost) | from plans 18.1 | 48.5 | 53.5 | 48.5 |
+| B' table price only (Parts >= plan cost) | from Gantry | 51.5 | 60.1 | 52.5 |
+
+finder Parts/min by far bases (2.7 finds/min): {0: 5.4, 1: 10.8, 2: 16.2, 3: 21.6, 4: 27.0, 5: 32.4}
+per-minute wallet in window (min, cubes, Parts, far bases, finder-from-plans extra):
+   46.5         179    52 far=2 +272
+   47.5       3,177    53 far=2 +288
+   48.5       6,784    80 far=2 +304
+   49.5      11,407    90 far=2 +321
+   50.5       8,496   114 far=2 +337
+   51.5       9,754   135 far=2 +353
+   52.5      10,481   145 far=2 +369
+   53.5      20,901   151 far=2 +386
+   54.5      24,089   166 far=2 +402
+   55.5       9,971    16 far=2 +418
+   58.1      18,829   115 far=2 +459
+   59.1      25,717   238 far=2 +475
+   60.1      31,168   331 far=2 +492
+   61.2       6,893    33 far=3 +510
+   62.2      11,737   180 far=3 +526
+   63.2      27,475   248 far=3 +542
+   64.2      47,878   409 far=3 +558
+   65.2      77,040   505 far=3 +575
+   66.2      59,654   123 far=3 +596
+   68.2     264,626   174 far=3 +639
+   69.2     278,448   318 far=3 +661
+   70.2     318,272   445 far=3 +683
+   71.3      17,302    31 far=4 +713
+   72.3      22,066    52 far=4 +740
+   73.3     103,759    95 far=4 +767
+   74.3     105,283   135 far=4 +794
+   75.3     180,074     3 far=4 +821
+   76.3     103,970    47 far=4 +848
+   77.3     107,889   138 far=4 +875
+   78.3     104,414     0 far=4 +902
+   79.3     111,612    63 far=4 +929
+   80.3     104,433    89 far=4 +956
+   81.3     227,493    97 far=4 +983
+   82.3     333,565   180 far=4 +1010
+   83.3     109,673   239 far=4 +1037
+   84.3     102,411   306 far=4 +1064
+   85.3     105,570   352 far=4 +1091
+   86.3      62,860   201 far=4 +1118
+   87.3     103,345    40 far=4 +1145
+   88.3     394,827   168 far=4 +1172
+   90.5   1,805,461   321 far=4 +1230
+   91.5   2,302,184   424 far=4 +1257
+   92.5   2,481,800   424 far=4 +1284

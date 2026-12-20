@@ -1,0 +1,41 @@
+diff --git a/robots/fabricator/bot_fabricator.gd b/robots/fabricator/bot_fabricator.gd
+index 7389988..9f0d4df 100644
+--- a/robots/fabricator/bot_fabricator.gd
++++ b/robots/fabricator/bot_fabricator.gd
+@@ -233,7 +233,10 @@ func set_protected_funds(on: bool) -> void:
+ ## The price and what must be in the wallet differ when savings are protected.
+ func _required(type_id: String) -> Dictionary:
+ 	var bill := robot_cost(type_id, planet_id)
+-	if protected_funds():
++	# [X010 C] A new Verdance table pays its first robot like the purchase itself.
++	var st := state(planet_id)
++	var first := planet_id == "verdance" and (st.get("made", {}) as Dictionary).is_empty() and str(st.get("cur", "")) == ""
++	if protected_funds() and not first:
+ 		var keep := reserve()
+ 		for key: String in keep:
+ 			bill[key] = float(bill.get(key, 0.0)) + float(keep[key])
+diff --git a/systems/glim/glim_guide.gd b/systems/glim/glim_guide.gd
+index f410588..814a596 100644
+--- a/systems/glim/glim_guide.gd
++++ b/systems/glim/glim_guide.gd
+@@ -201,6 +201,10 @@ func next_cue(ob: Objectives) -> Dictionary:
+ 				return {}
+ 			return {"id": "base2/save", "text": tr("Save Parts for the Workshop. Your bales will sell for more.")}
+ 		if Objectives.parts_only_short(price):
++			# [X010 D] Point at the one robot that finds Parts before the slower ways.
++			var finders := ob.world.get("fleet") as SphereFleet if ob.world else null
++			if finders and finders.count("finder") == 0 and Research.robot_unlocked("finder") and not said.has("parts/finder"):
++				return {"id": "parts/finder", "text": tr("A Parts Finder at the Bot Bay searches the trash for Parts.")}
+ 			if ob.part_signal_available():
+ 				return {"id": "parts", "text": tr("Follow the signal. Press [%s] to collect the part.") % Settings.glyph("interact")}
+ 			if ob.metal_available():
+@@ -253,6 +257,9 @@ func _builder_ready(world: Node, price: Dictionary) -> bool:
+ 	var order := BotFabricator.robot_cost(first, "verdance")
+ 	for key: String in order:
+ 		keep[key] = float(keep.get(key, 0)) + float(order[key])
++	# [X010 A] Parts are found, not earned: test the table and its first
++	# order only. Cubes still cover the reserve and the current objective.
++	keep["parts"] = float(order.get("parts", 0))
+ 	return Objectives.LaunchJobs.spare(keep, BotFabricator.cost("verdance"))
+ 
+ 
