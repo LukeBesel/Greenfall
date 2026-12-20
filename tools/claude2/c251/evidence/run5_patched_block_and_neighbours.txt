@@ -1,0 +1,23 @@
+[c253] sanitize threshold cases=224; tool granted below its `at` (22): ["pinned/deep_drill/legacy=true/0.2499001", "pinned/deep_drill/legacy=true/0.2500000", "pinned/tide_pump/legacy=true/0.2499001", "pinned/tide_pump/legacy=true/0.2500000", "pinned/cryo_beacon/legacy=true/0.2499001", "pinned/cryo_beacon/legacy=true/0.2500000", "pinned/heat_core/legacy=true/0.2499001", "pinned/heat_core/legacy=tru
+[c253] states=61440 flight checks=245760 new-planet opens=33280 return flights below the planet's drive=53248 drive opens=25620 mismatches=0 ms=66842
+[c253] store_current(1.0) calls=15625, credit already above the cap (kept, not raised)=1949, mismatches=0
+[c253] local gates, Ochre 20%, exit beat on record, Tidewell not on record: flight_blocker(2)= given(1)=true discovered(2)=true
+[c253] local gates, Tidewell 20%, exit beat on record, Mk V: drive_blocker()=
+[c253] fresh save: 97 mandatory rules, tools among them: ["build:shuttle", "rocket", "rocket_tier>=1", "rocket_tier>=2", "rocket_tier>=3", "tech:deep_drill", "tech:tide_pump", "tech:cryo_beacon", "tech:heat_core", "repairs:verdance", "drive>=5", "drive>=6", "drive>=7"]
+[c253] older globe (no repair route): mandatory=90, tool rules no longer needed: ["rocket_tier>=1", "rocket_tier>=2", "rocket_tier>=3"]; tools still derived=4/4
+[c253] Mk V on record, Ochre never flown: mandatory=89, tool rules no longer needed: ["rocket_tier>=1", "rocket_tier>=2", "rocket_tier>=3", "drive>=5"]; tools still derived=4/4
+[c253] Ochre on record: mandatory=31, tool rules no longer needed: ["build:shuttle", "rocket", "rocket_tier>=1", "rocket_tier>=2", "rocket_tier>=3", "repairs:verdance", "drive>=5"]; tools still derived=4/4
+[c253] Verdance 100% on record: mandatory=86, tool rules no longer needed: ["rocket_tier>=1", "rocket_tier>=2", "rocket_tier>=3", "tech:deep_drill"]; tools still derived=4/4
+[c253] Ochre past its gate, 20%: mandatory=30, tool rules no longer needed: ["build:shuttle", "rocket", "rocket_tier>=1", "rocket_tier>=2", "rocket_tier>=3", "repairs:verdance", "drive>=5"]; tools still derived=4/4
+[c253] all five at 100%, Mk VI: mandatory=10, tool rules no longer needed: ["build:shuttle", "rocket", "rocket_tier>=1", "rocket_tier>=2", "rocket_tier>=3", "tech:deep_drill", "tech:tide_pump", "tech:cryo_beacon", "tech:heat_core", "repairs:verdance", "drive>=5", "drive>=6"]; tools still derived=4/4
+Tests               126
+Passing Tests       125
+Failing Tests         1
+Asserts           5149/5155
+real	7m37.683s
+    [Failed]:  [STRING_NAME(The harbour can manage now. We have the chart for Rime.)] expected to not equal ["The harbour can manage now. We have the chart for Rime."]:  The harbour can manage now. We
+    [Failed]:  [STRING_NAME(The harbour can manage now. We have the chart for Rime.)] expected to not equal ["The harbour can manage now. We have the chart for Rime."]:  The harbour can manage now. We
+    [Failed]:  [STRING_NAME(The harbour can manage now. We have the chart for Rime.)] expected to not equal ["The harbour can manage now. We have the chart for Rime."]:  The harbour can manage now. We
+    [Failed]:  [STRING_NAME(The harbour can manage now. We have the chart for Rime.)] expected to not equal ["The harbour can manage now. We have the chart for Rime."]:  The harbour can manage now. We
+    [Failed]:  [STRING_NAME(The harbour can manage now. We have the chart for Rime.)] expected to not equal ["The harbour can manage now. We have the chart for Rime."]:  The harbour can manage now. We
+    [Failed]:  [STRING_NAME(The harbour can manage now. We have the chart for Rime.)] expected to not equal ["The harbour can manage now. We have the chart for Rime."]:  The harbour can manage now. We

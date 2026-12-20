@@ -1,0 +1,11 @@
+Tests               111
+Passing Tests       110
+Failing Tests         1
+Asserts           2959/2965
+real	9m39.260s
+    [Failed]:  [STRING_NAME(The harbour can manage now. We have the chart for Rime.)] expected to not equal ["The harbour can manage now. We have the chart for Rime."]:  The harbour can manage now. We
+    [Failed]:  [STRING_NAME(The harbour can manage now. We have the chart for Rime.)] expected to not equal ["The harbour can manage now. We have the chart for Rime."]:  The harbour can manage now. We
+    [Failed]:  [STRING_NAME(The harbour can manage now. We have the chart for Rime.)] expected to not equal ["The harbour can manage now. We have the chart for Rime."]:  The harbour can manage now. We
+    [Failed]:  [STRING_NAME(The harbour can manage now. We have the chart for Rime.)] expected to not equal ["The harbour can manage now. We have the chart for Rime."]:  The harbour can manage now. We
+    [Failed]:  [STRING_NAME(The harbour can manage now. We have the chart for Rime.)] expected to not equal ["The harbour can manage now. We have the chart for Rime."]:  The harbour can manage now. We
+    [Failed]:  [STRING_NAME(The harbour can manage now. We have the chart for Rime.)] expected to not equal ["The harbour can manage now. We have the chart for Rime."]:  The harbour can manage now. We
