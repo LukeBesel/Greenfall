@@ -1,0 +1,1749 @@
+{
+ "A": {
+  "ops": [
+   [
+    "1",
+    "close-write",
+    "profile.save.tmp"
+   ],
+   [
+    "2",
+    "rename",
+    "profile.save.tmp",
+    "profile.save"
+   ],
+   [
+    "3",
+    "close-write",
+    "profile.save.tmp"
+   ],
+   [
+    "4",
+    "rename",
+    "profile.save",
+    "profile.save.bak"
+   ],
+   [
+    "5",
+    "rename",
+    "profile.save.tmp",
+    "profile.save"
+   ],
+   [
+    "6",
+    "close-write",
+    "slot_1.save.tmp"
+   ],
+   [
+    "7",
+    "rename",
+    "slot_1.save.tmp",
+    "slot_1.save"
+   ],
+   [
+    "8",
+    "close-write",
+    "profile.save.tmp"
+   ],
+   [
+    "9",
+    "unlink",
+    "profile.save.bak"
+   ],
+   [
+    "10",
+    "rename",
+    "profile.save",
+    "profile.save.bak"
+   ],
+   [
+    "11",
+    "rename",
+    "profile.save.tmp",
+    "profile.save"
+   ]
+  ],
+  "rows": [
+   {
+    "n": 1,
+    "tear": "",
+    "op": "close-write",
+    "path": "profile.save.tmp",
+    "files": [
+     "profile.save.tmp",
+     "slot_0.save"
+    ],
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1234.0,
+     "parts": 37.0,
+     "carry": 0.25,
+     "current": 0
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 2,
+    "tear": "",
+    "op": "rename",
+    "path": "profile.save.tmp",
+    "files": [
+     "profile.save.tmp",
+     "slot_0.save"
+    ],
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1234.0,
+     "parts": 37.0,
+     "carry": 0.25,
+     "current": 0
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 3,
+    "tear": "",
+    "op": "close-write",
+    "path": "profile.save.tmp",
+    "files": [
+     "profile.save",
+     "profile.save.tmp",
+     "slot_0.save"
+    ],
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1234.0,
+     "parts": 37.0,
+     "carry": 0.25,
+     "current": 0
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 4,
+    "tear": "",
+    "op": "rename",
+    "path": "profile.save",
+    "files": [
+     "profile.save",
+     "profile.save.tmp",
+     "slot_0.save"
+    ],
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1234.0,
+     "parts": 37.0,
+     "carry": 0.25,
+     "current": 0
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 5,
+    "tear": "",
+    "op": "rename",
+    "path": "profile.save.tmp",
+    "files": [
+     "profile.save.bak",
+     "profile.save.tmp",
+     "slot_0.save"
+    ],
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1234.0,
+     "parts": 37.0,
+     "carry": 0.25,
+     "current": 0
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 6,
+    "tear": "",
+    "op": "close-write",
+    "path": "slot_1.save.tmp",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "slot_0.save",
+     "slot_1.save.tmp"
+    ],
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4000.0,
+     "parts": 437.0,
+     "carry": 0.25,
+     "current": 1
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 7,
+    "tear": "",
+    "op": "rename",
+    "path": "slot_1.save.tmp",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "slot_0.save",
+     "slot_1.save.tmp"
+    ],
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4000.0,
+     "parts": 437.0,
+     "carry": 0.25,
+     "current": 1
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 8,
+    "tear": "",
+    "op": "close-write",
+    "path": "profile.save.tmp",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "profile.save.tmp",
+     "slot_0.save",
+     "slot_1.save"
+    ],
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4000.0,
+     "parts": 437.0,
+     "carry": 0.25,
+     "current": 1
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 9,
+    "tear": "",
+    "op": "unlink",
+    "path": "profile.save.bak",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "profile.save.tmp",
+     "slot_0.save",
+     "slot_1.save"
+    ],
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4000.0,
+     "parts": 437.0,
+     "carry": 0.25,
+     "current": 1
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 10,
+    "tear": "",
+    "op": "rename",
+    "path": "profile.save",
+    "files": [
+     "profile.save",
+     "profile.save.tmp",
+     "slot_0.save",
+     "slot_1.save"
+    ],
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4000.0,
+     "parts": 437.0,
+     "carry": 0.25,
+     "current": 1
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 11,
+    "tear": "",
+    "op": "rename",
+    "path": "profile.save.tmp",
+    "files": [
+     "profile.save.bak",
+     "profile.save.tmp",
+     "slot_0.save",
+     "slot_1.save"
+    ],
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4000.0,
+     "parts": 437.0,
+     "carry": 0.25,
+     "current": 1
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 1,
+    "tear": "half",
+    "op": "close-write",
+    "path": "profile.save.tmp",
+    "files": [
+     "profile.save.tmp",
+     "slot_0.save"
+    ],
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1234.0,
+     "parts": 37.0,
+     "carry": 0.25,
+     "current": 0
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 1,
+    "tear": "zero",
+    "op": "close-write",
+    "path": "profile.save.tmp",
+    "files": [
+     "profile.save.tmp",
+     "slot_0.save"
+    ],
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1234.0,
+     "parts": 37.0,
+     "carry": 0.25,
+     "current": 0
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 3,
+    "tear": "half",
+    "op": "close-write",
+    "path": "profile.save.tmp",
+    "files": [
+     "profile.save",
+     "profile.save.tmp",
+     "slot_0.save"
+    ],
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1234.0,
+     "parts": 37.0,
+     "carry": 0.25,
+     "current": 0
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 3,
+    "tear": "zero",
+    "op": "close-write",
+    "path": "profile.save.tmp",
+    "files": [
+     "profile.save",
+     "profile.save.tmp",
+     "slot_0.save"
+    ],
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1234.0,
+     "parts": 37.0,
+     "carry": 0.25,
+     "current": 0
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 6,
+    "tear": "half",
+    "op": "close-write",
+    "path": "slot_1.save.tmp",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "slot_0.save",
+     "slot_1.save.tmp"
+    ],
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1234.0,
+     "parts": 37.0,
+     "carry": 0.25,
+     "current": 0
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 6,
+    "tear": "zero",
+    "op": "close-write",
+    "path": "slot_1.save.tmp",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "slot_0.save",
+     "slot_1.save.tmp"
+    ],
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1234.0,
+     "parts": 37.0,
+     "carry": 0.25,
+     "current": 0
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 8,
+    "tear": "half",
+    "op": "close-write",
+    "path": "profile.save.tmp",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "profile.save.tmp",
+     "slot_0.save",
+     "slot_1.save"
+    ],
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4000.0,
+     "parts": 437.0,
+     "carry": 0.25,
+     "current": 1
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 8,
+    "tear": "zero",
+    "op": "close-write",
+    "path": "profile.save.tmp",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "profile.save.tmp",
+     "slot_0.save",
+     "slot_1.save"
+    ],
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4000.0,
+     "parts": 437.0,
+     "carry": 0.25,
+     "current": 1
+    },
+    "settle_diff": []
+   }
+  ]
+ },
+ "B": {
+  "ops": [
+   [
+    "1",
+    "close-write",
+    "profile.save.tmp"
+   ],
+   [
+    "2",
+    "unlink",
+    "profile.save.bak"
+   ],
+   [
+    "3",
+    "rename",
+    "profile.save",
+    "profile.save.bak"
+   ],
+   [
+    "4",
+    "rename",
+    "profile.save.tmp",
+    "profile.save"
+   ],
+   [
+    "5",
+    "close-write",
+    "profile.save.tmp"
+   ],
+   [
+    "6",
+    "unlink",
+    "profile.save.bak"
+   ],
+   [
+    "7",
+    "rename",
+    "profile.save",
+    "profile.save.bak"
+   ],
+   [
+    "8",
+    "rename",
+    "profile.save.tmp",
+    "profile.save"
+   ],
+   [
+    "9",
+    "close-write",
+    "slot_0.save.tmp"
+   ],
+   [
+    "10",
+    "rename",
+    "slot_0.save",
+    "slot_0.save.bak"
+   ],
+   [
+    "11",
+    "rename",
+    "slot_0.save.tmp",
+    "slot_0.save"
+   ],
+   [
+    "12",
+    "close-write",
+    "profile.save.tmp"
+   ],
+   [
+    "13",
+    "unlink",
+    "profile.save.bak"
+   ],
+   [
+    "14",
+    "rename",
+    "profile.save",
+    "profile.save.bak"
+   ],
+   [
+    "15",
+    "rename",
+    "profile.save.tmp",
+    "profile.save"
+   ]
+  ],
+  "rows": [
+   {
+    "n": 1,
+    "tear": "",
+    "op": "close-write",
+    "path": "profile.save.tmp",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "profile.save.tmp",
+     "slot_0.save",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4055.5,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 1
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 2,
+    "tear": "",
+    "op": "unlink",
+    "path": "profile.save.bak",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "profile.save.tmp",
+     "slot_0.save",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4055.5,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 1
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 3,
+    "tear": "",
+    "op": "rename",
+    "path": "profile.save",
+    "files": [
+     "profile.save",
+     "profile.save.tmp",
+     "slot_0.save",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4055.5,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 1
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 4,
+    "tear": "",
+    "op": "rename",
+    "path": "profile.save.tmp",
+    "files": [
+     "profile.save.bak",
+     "profile.save.tmp",
+     "slot_0.save",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4055.5,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 1
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 5,
+    "tear": "",
+    "op": "close-write",
+    "path": "profile.save.tmp",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "profile.save.tmp",
+     "slot_0.save",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4055.5,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 1
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 6,
+    "tear": "",
+    "op": "unlink",
+    "path": "profile.save.bak",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "profile.save.tmp",
+     "slot_0.save",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4055.5,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 1
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 7,
+    "tear": "",
+    "op": "rename",
+    "path": "profile.save",
+    "files": [
+     "profile.save",
+     "profile.save.tmp",
+     "slot_0.save",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4055.5,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 1
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 8,
+    "tear": "",
+    "op": "rename",
+    "path": "profile.save.tmp",
+    "files": [
+     "profile.save.bak",
+     "profile.save.tmp",
+     "slot_0.save",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1234.0,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 0
+    },
+    "settle_diff": [
+     ".slots.0.parts: 337.0 != 37.0"
+    ]
+   },
+   {
+    "n": 9,
+    "tear": "",
+    "op": "close-write",
+    "path": "slot_0.save.tmp",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "slot_0.save",
+     "slot_0.save.tmp",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1234.0,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 0
+    },
+    "settle_diff": [
+     ".slots.0.parts: 337.0 != 37.0"
+    ]
+   },
+   {
+    "n": 10,
+    "tear": "",
+    "op": "rename",
+    "path": "slot_0.save",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "slot_0.save",
+     "slot_0.save.tmp",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1234.0,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 0
+    },
+    "settle_diff": [
+     ".slots.0.parts: 337.0 != 37.0"
+    ]
+   },
+   {
+    "n": 11,
+    "tear": "",
+    "op": "rename",
+    "path": "slot_0.save.tmp",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "slot_0.save.bak",
+     "slot_0.save.tmp",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1234.0,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 0
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 12,
+    "tear": "",
+    "op": "close-write",
+    "path": "profile.save.tmp",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "profile.save.tmp",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1234.0,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 0
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 13,
+    "tear": "",
+    "op": "unlink",
+    "path": "profile.save.bak",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "profile.save.tmp",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1234.0,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 0
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 14,
+    "tear": "",
+    "op": "rename",
+    "path": "profile.save",
+    "files": [
+     "profile.save",
+     "profile.save.tmp",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1234.0,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 0
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 15,
+    "tear": "",
+    "op": "rename",
+    "path": "profile.save.tmp",
+    "files": [
+     "profile.save.bak",
+     "profile.save.tmp",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1234.0,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 0
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 1,
+    "tear": "half",
+    "op": "close-write",
+    "path": "profile.save.tmp",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "profile.save.tmp",
+     "slot_0.save",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4055.5,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 1
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 1,
+    "tear": "zero",
+    "op": "close-write",
+    "path": "profile.save.tmp",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "profile.save.tmp",
+     "slot_0.save",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4055.5,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 1
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 5,
+    "tear": "half",
+    "op": "close-write",
+    "path": "profile.save.tmp",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "profile.save.tmp",
+     "slot_0.save",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4055.5,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 1
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 5,
+    "tear": "zero",
+    "op": "close-write",
+    "path": "profile.save.tmp",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "profile.save.tmp",
+     "slot_0.save",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4055.5,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 1
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 9,
+    "tear": "half",
+    "op": "close-write",
+    "path": "slot_0.save.tmp",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "slot_0.save",
+     "slot_0.save.tmp",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1234.0,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 0
+    },
+    "settle_diff": [
+     ".slots.0.parts: 337.0 != 37.0"
+    ]
+   },
+   {
+    "n": 9,
+    "tear": "zero",
+    "op": "close-write",
+    "path": "slot_0.save.tmp",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "slot_0.save",
+     "slot_0.save.tmp",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1234.0,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 0
+    },
+    "settle_diff": [
+     ".slots.0.parts: 337.0 != 37.0"
+    ]
+   },
+   {
+    "n": 12,
+    "tear": "half",
+    "op": "close-write",
+    "path": "profile.save.tmp",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "profile.save.tmp",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1234.0,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 0
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 12,
+    "tear": "zero",
+    "op": "close-write",
+    "path": "profile.save.tmp",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "profile.save.tmp",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1234.0,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 0
+    },
+    "settle_diff": []
+   }
+  ]
+ },
+ "C": {
+  "ops": [
+   [
+    "1",
+    "close-write",
+    "profile.save.tmp"
+   ],
+   [
+    "2",
+    "unlink",
+    "profile.save.bak"
+   ],
+   [
+    "3",
+    "rename",
+    "profile.save",
+    "profile.save.bak"
+   ],
+   [
+    "4",
+    "rename",
+    "profile.save.tmp",
+    "profile.save"
+   ],
+   [
+    "5",
+    "close-write",
+    "profile.save.tmp"
+   ],
+   [
+    "6",
+    "unlink",
+    "profile.save.bak"
+   ],
+   [
+    "7",
+    "rename",
+    "profile.save",
+    "profile.save.bak"
+   ],
+   [
+    "8",
+    "rename",
+    "profile.save.tmp",
+    "profile.save"
+   ],
+   [
+    "9",
+    "close-write",
+    "slot_1.save.tmp"
+   ],
+   [
+    "10",
+    "unlink",
+    "slot_1.save.bak"
+   ],
+   [
+    "11",
+    "rename",
+    "slot_1.save",
+    "slot_1.save.bak"
+   ],
+   [
+    "12",
+    "rename",
+    "slot_1.save.tmp",
+    "slot_1.save"
+   ],
+   [
+    "13",
+    "close-write",
+    "profile.save.tmp"
+   ],
+   [
+    "14",
+    "unlink",
+    "profile.save.bak"
+   ],
+   [
+    "15",
+    "rename",
+    "profile.save",
+    "profile.save.bak"
+   ],
+   [
+    "16",
+    "rename",
+    "profile.save.tmp",
+    "profile.save"
+   ]
+  ],
+  "rows": [
+   {
+    "n": 1,
+    "tear": "",
+    "op": "close-write",
+    "path": "profile.save.tmp",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "profile.save.tmp",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1244.0,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 0
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 2,
+    "tear": "",
+    "op": "unlink",
+    "path": "profile.save.bak",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "profile.save.tmp",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1244.0,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 0
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 3,
+    "tear": "",
+    "op": "rename",
+    "path": "profile.save",
+    "files": [
+     "profile.save",
+     "profile.save.tmp",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1244.0,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 0
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 4,
+    "tear": "",
+    "op": "rename",
+    "path": "profile.save.tmp",
+    "files": [
+     "profile.save.bak",
+     "profile.save.tmp",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1244.0,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 0
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 5,
+    "tear": "",
+    "op": "close-write",
+    "path": "profile.save.tmp",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "profile.save.tmp",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1244.0,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 0
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 6,
+    "tear": "",
+    "op": "unlink",
+    "path": "profile.save.bak",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "profile.save.tmp",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1244.0,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 0
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 7,
+    "tear": "",
+    "op": "rename",
+    "path": "profile.save",
+    "files": [
+     "profile.save",
+     "profile.save.tmp",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1244.0,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 0
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 8,
+    "tear": "",
+    "op": "rename",
+    "path": "profile.save.tmp",
+    "files": [
+     "profile.save.bak",
+     "profile.save.tmp",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4055.5,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 1
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 9,
+    "tear": "",
+    "op": "close-write",
+    "path": "slot_1.save.tmp",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak",
+     "slot_1.save.tmp"
+    ],
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4055.5,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 1
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 10,
+    "tear": "",
+    "op": "unlink",
+    "path": "slot_1.save.bak",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak",
+     "slot_1.save.tmp"
+    ],
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4055.5,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 1
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 11,
+    "tear": "",
+    "op": "rename",
+    "path": "slot_1.save",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.tmp"
+    ],
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4055.5,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 1
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 12,
+    "tear": "",
+    "op": "rename",
+    "path": "slot_1.save.tmp",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save.bak",
+     "slot_1.save.tmp"
+    ],
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4055.5,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 1
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 13,
+    "tear": "",
+    "op": "close-write",
+    "path": "profile.save.tmp",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "profile.save.tmp",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4055.5,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 1
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 14,
+    "tear": "",
+    "op": "unlink",
+    "path": "profile.save.bak",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "profile.save.tmp",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4055.5,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 1
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 15,
+    "tear": "",
+    "op": "rename",
+    "path": "profile.save",
+    "files": [
+     "profile.save",
+     "profile.save.tmp",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4055.5,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 1
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 16,
+    "tear": "",
+    "op": "rename",
+    "path": "profile.save.tmp",
+    "files": [
+     "profile.save.bak",
+     "profile.save.tmp",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4055.5,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 1
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 1,
+    "tear": "half",
+    "op": "close-write",
+    "path": "profile.save.tmp",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "profile.save.tmp",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1244.0,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 0
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 1,
+    "tear": "zero",
+    "op": "close-write",
+    "path": "profile.save.tmp",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "profile.save.tmp",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1244.0,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 0
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 5,
+    "tear": "half",
+    "op": "close-write",
+    "path": "profile.save.tmp",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "profile.save.tmp",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1244.0,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 0
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 5,
+    "tear": "zero",
+    "op": "close-write",
+    "path": "profile.save.tmp",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "profile.save.tmp",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue": {
+     "planet": 0,
+     "slot": 0,
+     "cubes": 1244.0,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 0
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 9,
+    "tear": "half",
+    "op": "close-write",
+    "path": "slot_1.save.tmp",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak",
+     "slot_1.save.tmp"
+    ],
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4055.5,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 1
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 9,
+    "tear": "zero",
+    "op": "close-write",
+    "path": "slot_1.save.tmp",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak",
+     "slot_1.save.tmp"
+    ],
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4055.5,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 1
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 13,
+    "tear": "half",
+    "op": "close-write",
+    "path": "profile.save.tmp",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "profile.save.tmp",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4055.5,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 1
+    },
+    "settle_diff": []
+   },
+   {
+    "n": 13,
+    "tear": "zero",
+    "op": "close-write",
+    "path": "profile.save.tmp",
+    "files": [
+     "profile.save",
+     "profile.save.bak",
+     "profile.save.tmp",
+     "slot_0.save",
+     "slot_0.save.bak",
+     "slot_1.save",
+     "slot_1.save.bak"
+    ],
+    "continue": {
+     "planet": 1,
+     "slot": 1,
+     "cubes": 4055.5,
+     "parts": 337.0,
+     "carry": 0.75,
+     "current": 1
+    },
+    "settle_diff": []
+   }
+  ]
+ }
+}
