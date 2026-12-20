@@ -124,21 +124,22 @@ static func _vsize(v: Variant) -> Array:
 ## as "Class.var" -> [elements, bytes]. Only entries with any elements are listed.
 static func container_census(root: Node) -> Dictionary:
 	var out: Dictionary = {}
+	var names: Dictionary = {}
 	for g: Dictionary in ProjectSettings.get_global_class_list():
-		var path: String = g["path"]
-		if path.begins_with("res://addons/") or path.begins_with("res://tests/") or path.begins_with("res://tools/"):
-			continue
+		names[g["path"]] = g["class"]
+	for path: String in game_scripts():
 		if not ResourceLoader.has_cached(path):
 			continue  # never loaded: holds nothing
 		var sc: Script = load(path) as Script
 		if sc == null:
 			continue
+		var label: String = names.get(path, path.get_file())
 		for p: Dictionary in sc.get_property_list():
 			if not (int(p["usage"]) & PROPERTY_USAGE_SCRIPT_VARIABLE):
 				continue
 			var sz := _vsize(sc.get(p["name"]))
 			if int(sz[0]) > 0:
-				out["%s.%s" % [g["class"], p["name"]]] = sz
+				out["%s.%s" % [label, p["name"]]] = sz
 	for n: Node in root.get_children():
 		if not ProjectSettings.has_setting("autoload/" + String(n.name)):
 			continue
@@ -195,6 +196,30 @@ static func mesh_cache_audit() -> Dictionary:
 							bytes += (a as PackedColorArray).size() * 16
 		out[name] = {"entries": (d as Dictionary).size(), "meshes": seen.size(), "held_only_by_cache": only, "their_array_bytes": bytes}
 	return out
+
+
+static var _scripts: PackedStringArray = []
+
+
+## Every .gd file of the game (addons, tests and tools left out), listed once.
+static func game_scripts() -> PackedStringArray:
+	if not _scripts.is_empty():
+		return _scripts
+	var todo: Array[String] = ["res://"]
+	while not todo.is_empty():
+		var dir: String = todo.pop_back()
+		var da := DirAccess.open(dir)
+		if da == null:
+			continue
+		for sub: String in da.get_directories():
+			var p := dir.path_join(sub)
+			if sub.begins_with(".") or p in ["res://addons", "res://tests", "res://tools"]:
+				continue
+			todo.append(p)
+		for f: String in da.get_files():
+			if f.ends_with(".gd"):
+				_scripts.append(dir.path_join(f))
+	return _scripts
 
 
 static func orphan_ids() -> Array:

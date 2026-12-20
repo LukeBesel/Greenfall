@@ -78,8 +78,15 @@ func _take(label: String, cycle: int) -> Dictionary:
 				if not (sf.get("hex_piles")[c] as Array).is_empty():
 					with_piles += 1
 			s["cells_with_piles"] = with_piles
+			s["field_pieces"] = (sf.get("piece_pos") as Variant).size() if sf.get("piece_pos") != null else -1
+			var mat: Variant = sf.get("materialized")
+			var nm := 0
+			if mat is PackedByteArray:
+				for v: int in mat:
+					nm += 1 if v != 0 else 0
+			s["cells_materialized"] = nm
 	samples.append(s)
-	print("[o053]        junk mounds %s landmarks %s mound cells %s shown cells %s (cells with piles on the planet %s)" % [s.get("junk_mounds"), s.get("junk_landmarks"), s.get("junk_mound_cells"), s.get("junk_shown_cells"), s.get("cells_with_piles")])
+	print("[o053]        junk mounds %s landmarks %s mound cells %s shown cells %s (materialized cells %s, with piles %s, field pieces %s)" % [s.get("junk_mounds"), s.get("junk_landmarks"), s.get("junk_mound_cells"), s.get("junk_shown_cells"), s.get("cells_materialized"), s.get("cells_with_piles"), s.get("field_pieces")])
 	for mc: String in s["mesh_caches"]:
 		var e: Dictionary = s["mesh_caches"][mc]
 		print("[o053]        cache %s: %d entries, %d meshes, %d held only by the cache (%.2f MB of arrays)" % [mc, e["entries"], e["meshes"], e["held_only_by_cache"], float(e["their_array_bytes"]) / 1048576.0])
@@ -100,6 +107,32 @@ func _find_script(top: Node, file: String) -> Node:
 			return n
 		stack.append_array(n.get_children())
 	return null
+
+
+## The heaps and wrecks of the cells now shown, in a form that compares equal when rebuilt.
+func _extras_sig(jv: Node) -> Dictionary:
+	var shown: Dictionary = jv.get("_shown_cells")
+	var mounds: Dictionary = jv.get("_cell_mounds")
+	var props: Dictionary = jv.get("_cell_props")
+	var heaps: Array = []
+	var wrecks: Array = []
+	var cells: Array = shown.keys()
+	cells.sort()
+	for c: int in cells:
+		for e: Array in mounds.get(c, []):
+			var mi: MeshInstance3D = e[0]
+			var body: StaticBody3D = e[1]
+			var cs: CollisionShape3D = body.get_child(0) if body and body.get_child_count() > 0 else null
+			var pts: int = (cs.shape as ConvexPolygonShape3D).points.size() if cs and cs.shape is ConvexPolygonShape3D else -1
+			heaps.append([c, str(e[2]), mi.visible, str(mi.scale.snapped(Vector3.ONE * 0.001)), str(mi.global_position.snapped(Vector3.ONE * 0.01)), cs.disabled if cs else null, pts])
+		if props.has(c) and is_instance_valid(props[c]):
+			var n: Node3D = props[c]
+			var look := ""
+			for ch: Node in n.get_children():
+				if ch is MeshInstance3D and (ch as MeshInstance3D).mesh:
+					look = str((ch as MeshInstance3D).mesh.get_aabb())
+			wrecks.append([c, look, str(n.global_position.snapped(Vector3.ONE * 0.01)), n.get_child_count()])
+	return {"heaps": heaps, "wrecks": wrecks}
 
 
 func _site_of_order(planet: String, order: int) -> int:
@@ -228,6 +261,50 @@ func _run() -> void:
 					break
 				await _settle()
 				_take("far", c)
+		"tour":
+			# Every base of the planet in plan order and back home, twice: the ground a campaign's
+			# flights stream, and whether a second tour of the same routes keeps anything more.
+			var order: Array = HubPlan.entries(planet).duplicate()
+			order.sort_custom(func(x: Dictionary, y: Dictionary) -> bool: return int(x.get("order", 99)) < int(y.get("order", 99)))
+			for c: int in range(1, n + 1):
+				for e: Dictionary in order:
+					var site := int(e["site"])
+					if site == home:
+						continue
+					if not await _hop(site):
+						continue
+					await _settle()
+					_take("stop", c)
+				if await _hop(home):
+					await _settle()
+				_take("home", c)
+		"awayback":
+			# Fixture move (not a walk): Lumi is set 600 m off and back, so the junk ring streams the
+			# cells round the spot out and in again through the production path. The heaps and wrecks
+			# shown before and after must match (scale, visibility, collider state, wreck model).
+			var jv := _find_script(get_tree().current_scene, "sphere_junk_view.gd")
+			var patch: Node3D = get_tree().current_scene.get("patch") if get_tree().current_scene else null
+			if jv == null or patch == null:
+				out["error"] = "no junk view or no Lumi"
+			else:
+				var sig0 := _extras_sig(jv)
+				var p0: Vector3 = patch.global_position
+				var axis := p0.normalized().cross(Vector3.UP if absf(p0.normalized().y) < 0.9 else Vector3.RIGHT).normalized()
+				for c: int in range(1, n + 1):
+					patch.global_position = p0.rotated(axis, 600.0 / p0.length())
+					await _settle()
+					_take("off", c)
+					patch.global_position = p0
+					await _settle()
+					_take("back", c)
+					var sig1 := _extras_sig(jv)
+					var same := JSON.stringify(sig0) == JSON.stringify(sig1)
+					out["awayback_same_%d" % c] = same
+					out["awayback_sig_%d" % c] = [sig0, sig1]
+					print("[o053] awayback %d: %d heaps / %d wrecks before, %d / %d after, %s" % [c, sig0["heaps"].size(), sig0["wrecks"].size(), sig1["heaps"].size(), sig1["wrecks"].size(), "SAME" if same else "DIFFERENT"])
+					if not same:
+						print("[o053]   before %s" % JSON.stringify(sig0).left(1500))
+						print("[o053]   after  %s" % JSON.stringify(sig1).left(1500))
 		"idle":
 			for c: int in range(1, n + 1):
 				await get_tree().create_timer(float(_arg("idle-s", "40"))).timeout
