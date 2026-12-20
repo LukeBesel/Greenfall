@@ -201,6 +201,66 @@ func _p229() -> void:
 		print("[c229] class %s: %d of %d pairs differ %s" % [ck, int(classes[ck][1]), int(classes[ck][0]), str(classes[ck][2])])
 
 
+## Extras: traces behind single findings.
+func _px() -> void:
+	# x1 the smallest garden divergence across a save, slot by slot.
+	var g_ops: Array = [H.op("catch_up", -1, 130.0), H.op("grow", -1, 60.0), H.op("catch_up", -1, 130.0), H.op("grow", -1, 2.0), H.op("split"), H.op("grow", -1, 2.0), H.op("grow", -1, 20.0)]
+	for with: bool in [false, true]:
+		var w: RefCounted = H.new()
+		w.check_each = false
+		w.build(root, false, 1)
+		for o: Dictionary in g_ops:
+			if o["op"] == "split" and not with:
+				continue
+			w.apply(o)
+			print("[cx1] %s after %s: %s" % ["split  " if with else "unsplit", H.op_text(o, P), w.garden_detail()])
+		w.dispose()
+	# x2 a cell worked by the crew while the near ring is laying it (O040 defect 1), in this harness.
+	for case: Array in [[H.op("mat_begin", P[1]), H.op("crew_far", P[1], 63.0), H.op("mat", P[1])],
+			[H.op("mat_begin", P[1]), H.op("crew_far", P[1], 31.0), H.op("mat", P[1])],
+			[H.op("mat_begin", P[1]), H.op("catch_up", -1, 63.0), H.op("mat", P[1])],
+			[H.op("mat_begin", P[1]), H.op("split"), H.op("mat", P[1])]]:
+		var r: Dictionary = L.run(case, false, 1)
+		print("[cx2] %s" % L.text(case, P))
+		for l: String in r["lines"]:
+			print("[cx2]   " + l)
+		for v: String in r["violations"]:
+			print("[cx2]   -> " + v)
+	# x3 a save at the end of a log, and two saves in a row, change nothing.
+	var same: int = 0
+	var twice: int = 0
+	var lake_only: int = 0
+	for s: int in range(1, _seeds + 1):
+		var ops: Array = L.gen(_n, s)
+		var a: Dictionary = L.run(ops, false, s, false)
+		var b: Dictionary = L.run(ops + [H.op("split")], false, s, false)
+		var c: Dictionary = L.run(ops + [H.op("split"), H.op("split")], false, s, false)
+		var d: PackedStringArray = L.diff(a, b)
+		if d.is_empty():
+			same += 1
+		elif d == PackedStringArray(["clean"]):
+			lake_only += 1
+		else:
+			print("[cx3] seed %d: a save at the end changes %s" % [s, str(d)])
+		if L.diff(b, c).is_empty() and b["comp"]["pieces"] == c["comp"]["pieces"]:
+			twice += 1
+	print("[cx3] a save at the end of %d logs: %d unchanged, %d differ only in the lake count; a second save unchanged in %d" % [_seeds, same, lake_only, twice])
+	# x4 the junk grain: largest difference in a cell's junk over every split point of the random logs.
+	var worst: float = 0.0
+	var over: int = 0
+	var pts: int = 0
+	for s: int in range(1, mini(_seeds, 6) + 1):
+		var ops: Array = L.gen(mini(_n, 40), s)
+		var base: Dictionary = L.run(ops, false, s, false)
+		for k: int in range(0, ops.size() + 1):
+			var jd: float = L.junk_delta(base, L.run(L.with_split(ops, k), false, s, false))
+			worst = maxf(worst, jd)
+			pts += 1
+			if jd > 0.0101:
+				over += 1
+	print("[cx4] junk difference over %d split points: largest %.4f of a cell, %d above two pieces" % [pts, worst, over])
+
+
 func _p230() -> void:
 	# Smallest log per broken invariant, from the first seeds that break it.
 	var found: Dictionary = {}

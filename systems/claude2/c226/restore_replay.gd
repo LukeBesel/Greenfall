@@ -13,6 +13,7 @@ extends RefCounted
 ##   crew_piece  SphereField.remove_piece + SphereWork.write_cell           (T SphereCrew._work_pieces, pickup lines)
 ##   catch_up    SphereWork.take_units + HexLevels.track_away               (T RemoteProgress landing)
 ##   mat         SphereField.materialize                                    (OrbitPlanet near fill)
+##   mat_begin   SphereField.materialize_step, 1 us                         (OrbitPlanet._drain_fill, a cell begun this frame)
 ##   grow        AutoGrow.sow_step per cell + Garden._process + HexLevels.step
 ##   rain        Garden.rain_mult = Events.RAIN_GROW / 1.0                  (T Events._update_rain / end)
 ##   split       SphereCells/SphereField/Garden/HexLevels persist -> JSON -> rebuild (a save and load)
@@ -303,6 +304,9 @@ func apply(o: Dictionary) -> void:
 			yard.hex_levels.track_away(cleaned)
 		"mat":
 			field.materialize(c)
+		"mat_begin":  # the near ring lays a cell across frames ([v5load]): begun, not finished
+			if field.materialized[c] == 0:
+				field.materialize_step(c, 1)
 		"grow":
 			grow(x)
 		"rain":
@@ -371,6 +375,23 @@ func canon_cells(with_pieces: bool = false) -> Dictionary:
 			s += " m%d a%d" % [field.materialized[c], alive]
 		out[c] = s
 	return out
+
+
+## Every planted slot of the patch: "k<cell>/<slot in cell>:species,stage,progress" and the cell's growth inputs.
+func garden_detail() -> String:
+	var g: Garden = yard.garden
+	var out := PackedStringArray()
+	for c: int in patch:
+		var ids: PackedInt32Array = g.hex_slots.get(c, PackedInt32Array())
+		var parts := PackedStringArray()
+		for i: int in ids.size():
+			var s: int = ids[i]
+			if g.slot_species[s] >= 0:
+				parts.append("%d:%d,%d,%.4f" % [i, g.slot_species[s], g.slot_stage[s], g.slot_progress[s]])
+		if not parts.is_empty():
+			out.append("k%d[rate %.3f life %.3f bonus %.3f slots %d | %s]" % [patch.find(c), float(g.auto_rate.get(c, -1.0)), float(g.hex_life.get(c, -1.0)),
+				float(g.hex_grow_bonus.get(c, 0.0)), ids.size(), " ".join(parts)])
+	return "grow_pct %.4f %s" % [yard.hex_levels.bonus("grow_pct"), " ".join(out)]
 
 
 func _log(o: Dictionary, before: Dictionary) -> void:
@@ -491,6 +512,13 @@ func check() -> PackedStringArray:
 		# I5 a made dirty cell shows its ledger's fraction.
 		if field.materialized[c] == 1 and field.hex_clean[c] == 0 and absf(cells.junk[c] - (1.0 - field.removed_fraction(c))) > 0.0005:
 			out.append("I5|cell k%d cells junk %.4f, ledger %.4f" % [k, cells.junk[c], 1.0 - field.removed_fraction(c)])
+		# I10 a clean cell holds no live piece (O040 defect 1: a cell cleaned while it is being laid).
+		if field.materialized[c] == 1 and field.hex_clean[c] == 1:
+			var live: int = 0
+			for pid: int in field.pieces_in(c):
+				live += field.piece_alive[pid]
+			if live > 0:
+				out.append("I10|cell k%d clean with %d live pieces" % [k, live])
 		# I6 levels never drop, and only clean land has one.
 		var lv: int = int(yard.hex_levels.levels.get(c, 0))
 		if lv < int(_prev_level.get(c, 0)):
@@ -534,8 +562,10 @@ func gen(n: int, p_seed: int, with_grow: bool = true) -> Array:
 			out.append(op("crew_piece", c))
 		elif r < 0.76:
 			out.append(op("catch_up", -1, [5.0, 40.0, 130.0][rng.randi() % 3]))
-		elif r < 0.84:
+		elif r < 0.81:
 			out.append(op("mat", c))
+		elif r < 0.84:
+			out.append(op("mat_begin", c))
 		elif r < 0.94 and with_grow:
 			out.append(op("grow", -1, [2.0, 20.0, 60.0][rng.randi() % 3]))
 		elif with_grow:
