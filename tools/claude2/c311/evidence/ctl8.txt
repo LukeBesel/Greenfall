@@ -1,0 +1,11 @@
+[DevHooks] args: { "fresh": "1", "orbit": "1", "no-intro": "1", "hop-skip": "1", "save-dir": "c311_ctl8", "c2-out": "/tmp/c311/ctl8.json", "c2-mode": "idle", "c2-n": "8", "c2-idle-s": "15" }
+[c2] start      c00 objs 17502 nodes 5634 (outside junk 5475) res 2242 orph 0 static 1274.9 MB rss 1874.1 MB tweens 0 timers 1 listeners 301 dups 0 audio 11/93 playing holds [] hush [] film false toasts_held false
+[c2] idle       c01 objs 17512 nodes 5634 (outside junk 5475) res 2242 orph 0 static 1275.1 MB rss 1874.1 MB tweens 0 timers 1 listeners 301 dups 0 audio 21/93 playing holds [] hush [] film false toasts_held false
+[c2] idle       c02 objs 17519 nodes 5634 (outside junk 5475) res 2242 orph 0 static 1276.2 MB rss 1874.1 MB tweens 0 timers 1 listeners 301 dups 0 audio 21/93 playing holds [] hush [] film false toasts_held false
+[c2] idle       c03 objs 17526 nodes 5634 (outside junk 5475) res 2242 orph 0 static 1288.4 MB rss 1888.0 MB tweens 0 timers 1 listeners 301 dups 0 audio 21/93 playing holds [] hush [] film false toasts_held false
+[c2] idle       c04 objs 17528 nodes 5634 (outside junk 5475) res 2242 orph 0 static 1288.5 MB rss 1888.0 MB tweens 1 timers 1 listeners 301 dups 0 audio 11/93 playing holds [] hush [] film false toasts_held false
+[c2] idle       c05 objs 17529 nodes 5634 (outside junk 5475) res 2242 orph 0 static 1288.6 MB rss 1888.0 MB tweens 0 timers 1 listeners 301 dups 0 audio 11/93 playing holds [] hush [] film false toasts_held false
+[c2] idle       c06 objs 17532 nodes 5634 (outside junk 5475) res 2242 orph 0 static 1288.7 MB rss 1888.0 MB tweens 0 timers 1 listeners 301 dups 0 audio 11/93 playing holds [] hush [] film false toasts_held false
+[c2] idle       c07 objs 17527 nodes 5634 (outside junk 5475) res 2242 orph 0 static 1288.8 MB rss 1888.0 MB tweens 1 timers 1 listeners 301 dups 0 audio 1/93 playing holds [] hush [] film false toasts_held false
+[c2] idle       c08 objs 17537 nodes 5634 (outside junk 5475) res 2242 orph 0 static 1288.9 MB rss 1888.0 MB tweens 1 timers 1 listeners 301 dups 0 audio 11/93 playing holds [] hush [] film false toasts_held false
+exit 0 wall 559 s

@@ -1,0 +1,8 @@
+    C315 FP m=5: observed 0.0020 bound 0.0179 (n=4000, gaussian steps sd 3)
+    C315 FP m=7: observed 0.0008 bound 0.0083 (n=4000, gaussian steps sd 3)
+    C315 FP m=11: observed 0.0010 bound 0.0027 (n=4000, gaussian steps sd 3)
+    C315 FP heavy tails m=7: observed 0.0008 bound 0.0083
+    C315 detection drift 8 sd 1 m=7: 1.0000
+[1m5/5 passed.
+Tests                 5
+Passing Tests         5
