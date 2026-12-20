@@ -136,3 +136,52 @@ func test_sweep() -> void:
 				"volume": base["volume"], "per_min": base["per_min"], "offers": offers})
 	probe.close()
 	assert_true(true)
+
+
+# --- Bot Bay price after a Fabricator line, by planet ---------------------------
+
+class _Globe extends RefCounted:
+	var spec := {}
+
+class _Orbit extends RefCounted:
+	var globe := _Globe.new()
+
+class _World extends Node:
+	var orbit := _Orbit.new()
+
+class _Fleet extends Fleet:
+	var owned := 0
+	func count(_type_id: String) -> int:
+		return owned
+
+
+func _fleet_on(pid: String, owned: int) -> _Fleet:
+	var w := _World.new()
+	w.orbit.globe.spec = {"id": pid}
+	var f := _Fleet.new()
+	f.world = w
+	f.owned = owned
+	autofree(w)
+	autofree(f)
+	return f
+
+
+## robots/fleet.gd _priced_count leaves the Fabricator's own robots out of the
+## Bot Bay price on Verdance only. On Tidewell, Rime and Anvil every robot the
+## line has made raises the next hand hire by x1.35. Reproduces the asymmetry
+## (state: current behaviour; the proposed diff in docs/opus/O026.md flips the
+## second assertion).
+func test_bay_price_after_forty_line_robots() -> void:
+	var saved: Variant = GameState.flags.get("fabricator")
+	for pid: String in ["verdance", "tidewell"]:
+		GameState.flags["fabricator"] = {pid: {"built": true, "made": {"scoopie": 40}}}
+		var price := _fleet_on(pid, 40).build_cost("scoopie").to_float()
+		_line("bay_after_line", {"planet": pid, "owned": 40, "made_by_line": 40, "bay_price": price})
+		if pid == "verdance":
+			assert_eq(price, 150.0, "Verdance: line robots do not raise the hand price")
+		else:
+			assert_eq(price, Ledger.bay_cost("scoopie", 40), "Tidewell: 40 line robots make the next hand Scoopie cost 150 x 1.35^40")
+	if saved == null:
+		GameState.flags.erase("fabricator")
+	else:
+		GameState.flags["fabricator"] = saved
