@@ -109,6 +109,10 @@ func test_c291_random_walk_against_ledger() -> void:
 				lab.title_switch(w)
 				stray = Lab.make_cat(run % 4, "stray_%d_%d" % [run, step])
 				what = "title %d" % w
+			elif r < 97:
+				var on := rng.randf() < 0.5
+				lab.looks_only(on)
+				what = "looks_only %s" % on
 			else:
 				var n := rng.randi_range(1, 3)
 				lab.pet_wild(fauna, stray, n)

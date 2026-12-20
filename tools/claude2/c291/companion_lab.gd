@@ -15,6 +15,7 @@ var sel: int = -1               # last explicit Locker choice (-1 = walk alone)
 var hats: Dictionary = {}       # pet id -> hat id ("" removed)
 var adopted: Dictionary = {}    # world index -> wild cat record (independent per world)
 var juno_found: bool = false
+var looks: bool = false         # Designs "looks only" (a travelling CHOICES flag)
 var committed: Dictionary = {}  # ledger at the last disk save
 var log: Array[String] = []
 var ops: Dictionary = {}
@@ -27,7 +28,7 @@ func _req(ok: bool, what: String) -> void:
 
 
 func snapshot() -> Dictionary:
-	return {"owned": owned.duplicate(), "sel": sel, "hats": hats.duplicate(), "adopted": adopted.duplicate(true), "juno": juno_found}
+	return {"owned": owned.duplicate(), "sel": sel, "hats": hats.duplicate(), "adopted": adopted.duplicate(true), "juno": juno_found, "looks": looks}
 
 
 func rollback() -> void:
@@ -36,6 +37,7 @@ func rollback() -> void:
 	hats = (committed["hats"] as Dictionary).duplicate()
 	adopted = (committed["adopted"] as Dictionary).duplicate(true)
 	juno_found = bool(committed["juno"])
+	looks = bool(committed["looks"])
 
 
 func count(op: String) -> void:
@@ -55,6 +57,7 @@ func start(n: int, legacy: bool) -> void:
 	GameState.new_game()
 	GameState.flags["glim"] = {"owned": [Glim.key_of("hats", HAT)], "found": true}
 	juno_found = true
+	looks = false
 	owned = {}
 	sel = -1
 	hats = {}
@@ -90,6 +93,12 @@ func dress(hat: String) -> void:
 	Pets.dress(hat)
 	if sel >= 0:
 		hats[sel] = hat
+
+
+func looks_only(on: bool) -> void:
+	count("looks")
+	Designs.set_looks_only(on)
+	looks = on
 
 
 func save() -> void:
@@ -164,7 +173,7 @@ func diff() -> Array[String]:
 		out.append("hat game=%s ledger=%s" % [Pets.current_hat(), want_hat])
 	for s: String in STATS:
 		var want := 1.0
-		if sel >= 0 and Designs.COMPANIONS[sel][1] == s and not Designs.looks_only():
+		if sel >= 0 and Designs.COMPANIONS[sel][1] == s and not looks:
 			want = 1.03
 		if absf(Designs.companion_mult(s) - want) > 1e-9:
 			out.append("perk %s game=%f ledger=%f" % [s, Designs.companion_mult(s), want])
