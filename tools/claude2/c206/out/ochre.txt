@@ -1,0 +1,412 @@
+[c206] world up in 8267 ms
+[c206] planet=ochre R=1567 cells=118812 hubs=8 hinterland=false keep_out=false clean_threshold=0.950 leftover_from=0.80
+[c206] dims {"body_h":0.949999988079071,"body_lift":0.250000029802322,"body_mask":37,"body_r":0.5,"hop_h":0.6,"hop_reach":0.850000029802322,"hover":false,"max_slope_deg":42.0,"max_step":0.45,"scoop_ahead":0.25,"scoop_band":2.5,"scoop_reach":2.4}
+[c206] shipped probes: TargetReach box (0.9, 0.7, 0.9) at tan 0.62 (32 deg), reach 2.0 m, step 1.0 m; JumpReach r 0.45 h 0.90; HexLeftovers near 60 m
+[c206] counted cells 5499 (dirty 5499)
+[c206] hot spawn at (0, 1): cells 12, pieces 3000 (hop-only 0, unreachable 0), stranded cells 0, town built true, 138102 physics queries, 1380 ms
+[c206] c209 spawn: within 30 m (0.5 m nodes, dry) closed by both 0, by a streamed collider only 0, by a cold footprint only 0, open 11289; collider-only: -; footprint interiors closed by a collider, by ring: no footprints on this world (58 ms)
+[c206] hot hub0.0 at (0, -8): cells 2, pieces 500 (hop-only 0, unreachable 0), stranded cells 0, town built true, 109973 physics queries, 959 ms
+[c206] c209 hub0.0: within 30 m (0.5 m nodes, dry) closed by both 0, by a streamed collider only 488, by a cold footprint only 0, open 10801; collider-only: Sites/StartSite/Site_hub_base/SiteBody x432, Slice/CrashSite/LandingPod/PodBody x32, YardSite/BinBay/BayLamp/PostBody x7, StartSite/Depot/@Node3D/BinBody x4, Sites/StartSite/Depot/@StaticBody3D x4; footprint interiors closed by a collider, by ring: no footprints on this world (419 ms)
+[c206] hot hub0.1 at (45, -8): cells 14, pieces 3500 (hop-only 0, unreachable 0), stranded cells 0, town built true, 249585 physics queries, 2146 ms
+[c206] c209 hub0.1: within 30 m (0.5 m nodes, dry) closed by both 0, by a streamed collider only 109, by a cold footprint only 0, open 11180; collider-only: Sites/StartSite/Site_hub_base/SiteBody x106; footprint interiors closed by a collider, by ring: no footprints on this world (67 ms)
+[c206] hot hub0.2 at (-45, -8): cells 14, pieces 3500 (hop-only 0, unreachable 0), stranded cells 0, town built true, 259399 physics queries, 2171 ms
+[c206] c209 hub0.2: within 30 m (0.5 m nodes, dry) closed by both 0, by a streamed collider only 177, by a cold footprint only 0, open 11112; collider-only: Sites/StartSite/Site_hub_base/SiteBody x176; footprint interiors closed by a collider, by ring: no footprints on this world (69 ms)
+[c206] hot hub0.3 at (0, 37): cells 3, pieces 750 (hop-only 0, unreachable 0), stranded cells 0, town built true, 84086 physics queries, 927 ms
+[c206] c209 hub0.3: within 30 m (0.5 m nodes, dry) closed by both 0, by a streamed collider only 92, by a cold footprint only 0, open 6631; collider-only: Sites/StartSite/Site_hub_base/SiteBody x58, Slice/CrashSite/LandingPod/PodBody x32; footprint interiors closed by a collider, by ring: no footprints on this world (178 ms)
+[c206] hot hub1.0 at (0, -8): cells 0, pieces 0 (hop-only 0, unreachable 0), stranded cells 0, town built true, 0 physics queries, 12 ms
+[c206] c209 hub1.0: within 30 m (0.5 m nodes, dry) closed by both 0, by a streamed collider only 521, by a cold footprint only 0, open 10768; collider-only: Sites/HubSite/Site_toppled_excavator/SiteBody x477; footprint interiors closed by a collider, by ring: no footprints on this world (489 ms)
+[c206] hot hub1.1 at (45, -8): cells 4, pieces 1000 (hop-only 0, unreachable 0), stranded cells 0, town built true, 81420 physics queries, 568 ms
+[c206] c209 hub1.1: within 30 m (0.5 m nodes, dry) closed by both 0, by a streamed collider only 716, by a cold footprint only 0, open 9355; collider-only: Sites/HubSite/Site_toppled_excavator/SiteBody x663; footprint interiors closed by a collider, by ring: no footprints on this world (339 ms)
+[c206] hot hub1.2 at (-45, -8): cells 8, pieces 2000 (hop-only 0, unreachable 0), stranded cells 0, town built true, 155142 physics queries, 1143 ms
+[c206] c209 hub1.2: within 30 m (0.5 m nodes, dry) closed by both 0, by a streamed collider only 25, by a cold footprint only 0, open 11264; collider-only: Sites/HubSite/Site_toppled_excavator/SiteBody x25; footprint interiors closed by a collider, by ring: no footprints on this world (261 ms)
+[c206] hot hub1.3 at (0, 37): cells 5, pieces 1250 (hop-only 0, unreachable 0), stranded cells 0, town built true, 120288 physics queries, 806 ms
+[c206] c209 hub1.3: within 30 m (0.5 m nodes, dry) closed by both 0, by a streamed collider only 248, by a cold footprint only 0, open 11041; collider-only: Sites/HubSite/Site_toppled_excavator/SiteBody x223, BinBayAt/BinBay/BayLamp/PostBody x6; footprint interiors closed by a collider, by ring: no footprints on this world (223 ms)
+[c206] hot hub2.0 at (0, -8): cells 0, pieces 0 (hop-only 0, unreachable 0), stranded cells 0, town built true, 0 physics queries, 13 ms
+[c206] c209 hub2.0: within 30 m (0.5 m nodes, dry) closed by both 0, by a streamed collider only 1206, by a cold footprint only 0, open 10083; collider-only: Sites/HubSite/Site_oasis/SiteBody x1130, FarYard/Depot/@Node3D/BinBody x7, BinBayAt/BinBay/BayLamp/PostBody x7, FarYard/FarYard/Depot/@StaticBody3D x5; footprint interiors closed by a collider, by ring: no footprints on this world (522 ms)
+[c206] hot hub2.1 at (45, -8): cells 0, pieces 0 (hop-only 0, unreachable 0), stranded cells 0, town built true, 0 physics queries, 2 ms
+[c206] c209 hub2.1: within 30 m (0.5 m nodes, dry) closed by both 0, by a streamed collider only 228, by a cold footprint only 0, open 8155; collider-only: Sites/HubSite/Site_oasis/SiteBody x223; footprint interiors closed by a collider, by ring: no footprints on this world (319 ms)
+[c206] hot hub2.2 at (-45, -8): cells 7, pieces 1750 (hop-only 0, unreachable 0), stranded cells 0, town built true, 118970 physics queries, 915 ms
+[c206] c209 hub2.2: within 30 m (0.5 m nodes, dry) closed by both 0, by a streamed collider only 421, by a cold footprint only 0, open 10868; collider-only: Sites/HubSite/Site_oasis/SiteBody x397; footprint interiors closed by a collider, by ring: no footprints on this world (268 ms)
+[c206] hot hub2.3 at (-0, 37): cells 4, pieces 1000 (hop-only 0, unreachable 0), stranded cells 0, town built true, 102265 physics queries, 675 ms
+[c206] c209 hub2.3: within 30 m (0.5 m nodes, dry) closed by both 0, by a streamed collider only 482, by a cold footprint only 0, open 10511; collider-only: Sites/HubSite/Site_oasis/SiteBody x462, BinBayAt/BinBay/BayLamp/PostBody x6; footprint interiors closed by a collider, by ring: no footprints on this world (258 ms)
+[c206] hot hub3.0 at (0, -8): cells 0, pieces 0 (hop-only 0, unreachable 0), stranded cells 0, town built true, 0 physics queries, 14 ms
+[c206] c209 hub3.0: within 30 m (0.5 m nodes, dry) closed by both 0, by a streamed collider only 833, by a cold footprint only 0, open 10456; collider-only: Sites/HubSite/Site_hub_base/SiteBody x755, FarYard/Depot/@Node3D/BinBody x7, BinBayAt/BinBay/BayLamp/PostBody x7, FarYard/FarYard/Depot/@StaticBody3D x5; footprint interiors closed by a collider, by ring: no footprints on this world (478 ms)
+[c206] hot hub3.1 at (45, -8): cells 2, pieces 500 (hop-only 0, unreachable 0), stranded cells 0, town built true, 36428 physics queries, 267 ms
+[c206] c209 hub3.1: within 30 m (0.5 m nodes, dry) closed by both 0, by a streamed collider only 678, by a cold footprint only 0, open 9321; collider-only: Sites/HubSite/Site_hub_base/SiteBody x648; footprint interiors closed by a collider, by ring: no footprints on this world (304 ms)
+[c206] hot hub3.2 at (-45, -8): cells 5, pieces 1250 (hop-only 0, unreachable 0), stranded cells 0, town built true, 104144 physics queries, 756 ms
+[c206] c209 hub3.2: within 30 m (0.5 m nodes, dry) closed by both 0, by a streamed collider only 657, by a cold footprint only 0, open 10632; collider-only: Sites/HubSite/Site_hub_base/SiteBody x642; footprint interiors closed by a collider, by ring: no footprints on this world (329 ms)
+[c206] hot hub3.3 at (0, 37): cells 0, pieces 0 (hop-only 0, unreachable 0), stranded cells 0, town built true, 0 physics queries, 18 ms
+[c206] c209 hub3.3: within 30 m (0.5 m nodes, dry) closed by both 0, by a streamed collider only 63, by a cold footprint only 0, open 9976; collider-only: Sites/HubSite/Site_hub_base/SiteBody x45, BinBayAt/BinBay/BayLamp/PostBody x6; footprint interiors closed by a collider, by ring: no footprints on this world (524 ms)
+[c206] hot hub4.0 at (0, -8): cells 0, pieces 0 (hop-only 0, unreachable 0), stranded cells 0, town built true, 0 physics queries, 2 ms
+[c206] c209 hub4.0: within 30 m (0.5 m nodes, dry) closed by both 0, by a streamed collider only 686, by a cold footprint only 0, open 10603; collider-only: Sites/HubSite/Site_hub_base/SiteBody x633, FarYard/Depot/@Node3D/BinBody x8, FarYard/FarYard/Depot/@StaticBody3D x5; footprint interiors closed by a collider, by ring: no footprints on this world (532 ms)
+[c206] hot hub4.1 at (45, -8): cells 8, pieces 2000 (hop-only 0, unreachable 0), stranded cells 0, town built true, 145154 physics queries, 1079 ms
+[c206] c209 hub4.1: within 30 m (0.5 m nodes, dry) closed by both 0, by a streamed collider only 317, by a cold footprint only 0, open 10972; collider-only: Sites/HubSite/Site_hub_base/SiteBody x312; footprint interiors closed by a collider, by ring: no footprints on this world (291 ms)
+[c206] hot hub4.2 at (-45, -8): cells 8, pieces 2000 (hop-only 0, unreachable 0), stranded cells 0, town built true, 129644 physics queries, 1121 ms
+[c206] c209 hub4.2: within 30 m (0.5 m nodes, dry) closed by both 0, by a streamed collider only 85, by a cold footprint only 0, open 11204; collider-only: Sites/HubSite/Site_hub_base/SiteBody x85; footprint interiors closed by a collider, by ring: no footprints on this world (297 ms)
+[c206] hot hub4.3 at (0, 37): cells 4, pieces 1000 (hop-only 0, unreachable 0), stranded cells 0, town built true, 96296 physics queries, 639 ms
+[c206] c209 hub4.3: within 30 m (0.5 m nodes, dry) closed by both 0, by a streamed collider only 67, by a cold footprint only 0, open 11222; collider-only: Sites/HubSite/Site_hub_base/SiteBody x57; footprint interiors closed by a collider, by ring: no footprints on this world (185 ms)
+[c206] hot hub5.0 at (-0, -8): cells 0, pieces 0 (hop-only 0, unreachable 0), stranded cells 0, town built true, 0 physics queries, 8 ms
+[c206] c209 hub5.0: within 30 m (0.5 m nodes, dry) closed by both 0, by a streamed collider only 513, by a cold footprint only 0, open 10776; collider-only: Sites/HubSite/Site_toppled_excavator/SiteBody x458, BinBayAt/BinBay/BayLamp/PostBody x7, FarYard/FarYard/Depot/@StaticBody3D x5, FarYard/Depot/@Node3D/BinBody x4; footprint interiors closed by a collider, by ring: no footprints on this world (457 ms)
+[c206] hot hub5.1 at (45, -8): cells 4, pieces 1000 (hop-only 0, unreachable 0), stranded cells 0, town built true, 81060 physics queries, 793 ms
+[c206] c209 hub5.1: within 30 m (0.5 m nodes, dry) closed by both 0, by a streamed collider only 72, by a cold footprint only 0, open 9685; collider-only: Sites/HubSite/Site_toppled_excavator/SiteBody x71; footprint interiors closed by a collider, by ring: no footprints on this world (263 ms)
+[c206] hot hub5.2 at (-45, -8): cells 1, pieces 250 (hop-only 0, unreachable 0), stranded cells 0, town built true, 31358 physics queries, 492 ms
+[c206] c209 hub5.2: within 30 m (0.5 m nodes, dry) closed by both 0, by a streamed collider only 53, by a cold footprint only 0, open 7868; collider-only: Sites/HubSite/Site_toppled_excavator/SiteBody x53; footprint interiors closed by a collider, by ring: no footprints on this world (339 ms)
+[c206] hot hub5.3 at (0, 37): cells 1, pieces 250 (hop-only 0, unreachable 0), stranded cells 0, town built true, 21687 physics queries, 162 ms
+[c206] c209 hub5.3: within 30 m (0.5 m nodes, dry) closed by both 0, by a streamed collider only 64, by a cold footprint only 0, open 9684; collider-only: Sites/HubSite/Site_toppled_excavator/SiteBody x44, BinBayAt/BinBay/BayLamp/PostBody x6; footprint interiors closed by a collider, by ring: no footprints on this world (310 ms)
+[c206] hot hub6.0 at (0, -8): cells 0, pieces 0 (hop-only 0, unreachable 0), stranded cells 0, town built true, 0 physics queries, 5 ms
+[c206] c209 hub6.0: within 30 m (0.5 m nodes, dry) closed by both 0, by a streamed collider only 578, by a cold footprint only 0, open 10711; collider-only: Sites/HubSite/Site_hub_base/SiteBody x518, BinBayAt/BinBay/BayLamp/PostBody x7, FarYard/FarYard/Depot/@StaticBody3D x5, FarYard/Depot/@Node3D/BinBody x4; footprint interiors closed by a collider, by ring: no footprints on this world (652 ms)
+[c206] hot hub6.1 at (45, -8): cells 7, pieces 1750 (hop-only 0, unreachable 0), stranded cells 0, town built true, 119593 physics queries, 1357 ms
+[c206] c209 hub6.1: within 30 m (0.5 m nodes, dry) closed by both 0, by a streamed collider only 264, by a cold footprint only 0, open 11025; collider-only: Sites/HubSite/Site_hub_base/SiteBody x215; footprint interiors closed by a collider, by ring: no footprints on this world (294 ms)
+[c206] hot hub6.2 at (-45, -8): cells 3, pieces 750 (hop-only 0, unreachable 0), stranded cells 0, town built true, 47203 physics queries, 517 ms
+[c206] c209 hub6.2: within 30 m (0.5 m nodes, dry) closed by both 0, by a streamed collider only 373, by a cold footprint only 0, open 9859; collider-only: Sites/HubSite/Site_hub_base/SiteBody x339; footprint interiors closed by a collider, by ring: no footprints on this world (374 ms)
+[c206] hot hub6.3 at (0, 37): cells 5, pieces 1250 (hop-only 0, unreachable 0), stranded cells 0, town built true, 103114 physics queries, 1143 ms
+[c206] c209 hub6.3: within 30 m (0.5 m nodes, dry) closed by both 0, by a streamed collider only 785, by a cold footprint only 0, open 10504; collider-only: Sites/HubSite/Site_hub_base/SiteBody x639; footprint interiors closed by a collider, by ring: no footprints on this world (252 ms)
+[c206] hot hub7.0 at (0, -8): cells 0, pieces 0 (hop-only 0, unreachable 0), stranded cells 0, town built true, 0 physics queries, 13 ms
+[c206] c209 hub7.0: within 30 m (0.5 m nodes, dry) closed by both 0, by a streamed collider only 1130, by a cold footprint only 0, open 10159; collider-only: Sites/HubSite/Site_oasis/SiteBody x1074; footprint interiors closed by a collider, by ring: no footprints on this world (641 ms)
+[c206] hot hub7.1 at (45, -8): cells 7, pieces 1750 (hop-only 0, unreachable 0), stranded cells 0, town built true, 133970 physics queries, 1053 ms
+[c206] c209 hub7.1: within 30 m (0.5 m nodes, dry) closed by both 0, by a streamed collider only 228, by a cold footprint only 0, open 11061; collider-only: Sites/HubSite/Site_oasis/SiteBody x222; footprint interiors closed by a collider, by ring: no footprints on this world (320 ms)
+[c206] hot hub7.2 at (-45, -8): cells 7, pieces 1750 (hop-only 0, unreachable 0), stranded cells 0, town built true, 135367 physics queries, 1049 ms
+[c206] c209 hub7.2: within 30 m (0.5 m nodes, dry) closed by both 0, by a streamed collider only 305, by a cold footprint only 0, open 10984; collider-only: Sites/HubSite/Site_oasis/SiteBody x301; footprint interiors closed by a collider, by ring: no footprints on this world (264 ms)
+[c206] hot hub7.3 at (0, 37): cells 6, pieces 1500 (hop-only 0, unreachable 0), stranded cells 0, town built true, 139952 physics queries, 954 ms
+[c206] c209 hub7.3: within 30 m (0.5 m nodes, dry) closed by both 0, by a streamed collider only 329, by a cold footprint only 0, open 10960; collider-only: Sites/HubSite/Site_oasis/SiteBody x317, BinBayAt/BinBay/BayLamp/PostBody x6; footprint interiors closed by a collider, by ring: no footprints on this world (187 ms)
+[c206] cold ... 1000 of 5499 cells, 250000 pieces, 0 unreachable, 55608 ms
+[c206] cold ... 2000 of 5499 cells, 500000 pieces, 0 unreachable, 110020 ms
+[c206] cold ... 3000 of 5499 cells, 750000 pieces, 0 unreachable, 165604 ms
+[c206] cold ... 4000 of 5499 cells, 1000000 pieces, 0 unreachable, 220544 ms
+[c206] cold ... 5000 of 5499 cells, 1250000 pieces, 0 unreachable, 281704 ms
+[c206] cold pass: 5499 of 5499 counted cells visited (0 already clean), 1374750 pieces, 311773 ms
+[c206] totals c209_near_both=0 c209_near_cold_only=0 c209_near_free=340720 c209_near_hot_only=12793 cold_cells=5499 cold_clean_skipped=0 cold_counted=5499 cold_pieces=1374750 cold_visited=5499 cold_walk=1374750 hot_cells=141 hot_pieces=35250 hot_stands=33 hot_walk=35250 los_blocked_jumpable=985 los_blocked_tall=1 los_clear_nearest_stand=34263 los_clear_other_stand=1 los_pieces=35250
+[c206] matrix cold=walk ship=ok: 27495
+[c206] matrix hot=walk cold=walk ship=inside: 21
+[c206] matrix hot=walk cold=walk ship=ok: 4875
+[c206] matrix hot=walk cold=walk ship=under: 137
+[c206] c209 collider-only owners: Sites/HubSite/Site_hub_base/SiteBody x4888
+[c206] c209 collider-only owners: Sites/HubSite/Site_oasis/SiteBody x4126
+[c206] c209 collider-only owners: Sites/HubSite/Site_toppled_excavator/SiteBody x2014
+[c206] c209 collider-only owners: Sites/StartSite/Site_hub_base/SiteBody x772
+[c206] c209 collider-only owners: Slice/CrashSite/LandingPod/PodBody x64
+[c206] c209 collider-only owners: BinBayAt/BinBay/BayLamp/PostBody x58
+[c206] c209 collider-only owners: FarYard/Depot/@Node3D/BinBody x30
+[c206] c209 collider-only owners: FarYard/FarYard/Depot/@StaticBody3D x25
+[c206] c209 collider-only owners: YardSite/BinBay/BayLamp/PostBody x7
+[c206] c209 collider-only owners: StartSite/Depot/@Node3D/BinBody x4
+[c206] c209 collider-only owners: Sites/StartSite/Depot/@StaticBody3D x4
+[c206] c209 collider-only owners: StartSite/Site_hub_base/Workbench/BenchBody x4
+[c206] c208 line of sight blocked by: jumpable Sites/StartSite/Site_hub_base/SiteBody x982
+[c206] c208 line of sight blocked by: jumpable HubFrame/EasterEggs/Egg_campfire/Props x3
+[c206] c208 line of sight blocked by: tall HubFrame/EasterEggs/Egg_arcade/@StaticBody3D x1
+[c206] c208 case cell 56014 piece 4275 hub0 at (25.5, -28.0): reached by a walk, no clear line from any of 87 stands; in the way: Sites/StartSite/Site_hub_base/SiteBody, top 0.40 m (hoppable)
+[c206] c208 case cell 56014 piece 4276 hub0 at (34.6, -28.5): reached by a walk, no clear line from any of 87 stands; in the way: Sites/StartSite/Site_hub_base/SiteBody, top 0.26 m (hoppable)
+[c206] c208 case cell 56014 piece 4280 hub0 at (36.0, -30.3): reached by a walk, no clear line from any of 92 stands; in the way: Sites/StartSite/Site_hub_base/SiteBody, top 0.09 m (hoppable)
+[c206] c208 case cell 56014 piece 4281 hub0 at (22.7, -30.5): reached by a walk, no clear line from any of 86 stands; in the way: Sites/StartSite/Site_hub_base/SiteBody, top 0.46 m (hoppable)
+[c206] c208 case cell 56014 piece 4282 hub0 at (29.5, -29.1): reached by a walk, no clear line from any of 88 stands; in the way: Sites/StartSite/Site_hub_base/SiteBody, top 0.37 m (hoppable)
+[c206] c208 case cell 56014 piece 4284 hub0 at (23.4, -32.1): reached by a walk, no clear line from any of 87 stands; in the way: Sites/StartSite/Site_hub_base/SiteBody, top 0.30 m (hoppable)
+[c206] c208 case cell 56014 piece 4285 hub0 at (27.8, -26.0): reached by a walk, no clear line from any of 88 stands; in the way: Sites/StartSite/Site_hub_base/SiteBody, top 0.44 m (hoppable)
+[c206] c208 case cell 56014 piece 4291 hub0 at (29.2, -28.7): reached by a walk, no clear line from any of 87 stands; in the way: Sites/StartSite/Site_hub_base/SiteBody, top 0.40 m (hoppable)
+[c206] c208 case cell 56014 piece 4292 hub0 at (27.8, -32.5): reached by a walk, no clear line from any of 88 stands; in the way: Sites/StartSite/Site_hub_base/SiteBody, top 0.03 m (hoppable)
+[c206] c208 case cell 56014 piece 4295 hub0 at (25.8, -32.4): reached by a walk, no clear line from any of 88 stands; in the way: Sites/StartSite/Site_hub_base/SiteBody, top 0.20 m (hoppable)
+[c206] hub0: cold cells 799 pieces 199750 unreachable 0 (hover 0) cells-with 0 stranded 0 empty 0 | hot cells 45 pieces 11250 hop-only 0 unreachable 0 cells-with 0 stranded 0 | los blocked hoppable 982 tall 0
+[c206] hub1: cold cells 769 pieces 192250 unreachable 0 (hover 0) cells-with 0 stranded 0 empty 0 | hot cells 17 pieces 4250 hop-only 0 unreachable 0 cells-with 0 stranded 0 | los blocked hoppable 0 tall 0
+[c206] hub2: cold cells 442 pieces 110500 unreachable 0 (hover 0) cells-with 0 stranded 0 empty 0 | hot cells 11 pieces 2750 hop-only 0 unreachable 0 cells-with 0 stranded 0 | los blocked hoppable 0 tall 0
+[c206] hub3: cold cells 749 pieces 187250 unreachable 0 (hover 0) cells-with 0 stranded 0 empty 0 | hot cells 7 pieces 1750 hop-only 0 unreachable 0 cells-with 0 stranded 0 | los blocked hoppable 0 tall 0
+[c206] hub4: cold cells 956 pieces 239000 unreachable 0 (hover 0) cells-with 0 stranded 0 empty 0 | hot cells 20 pieces 5000 hop-only 0 unreachable 0 cells-with 0 stranded 0 | los blocked hoppable 0 tall 0
+[c206] hub5: cold cells 604 pieces 151000 unreachable 0 (hover 0) cells-with 0 stranded 0 empty 0 | hot cells 6 pieces 1500 hop-only 0 unreachable 0 cells-with 0 stranded 0 | los blocked hoppable 3 tall 1
+[c206] hub6: cold cells 355 pieces 88750 unreachable 0 (hover 0) cells-with 0 stranded 0 empty 0 | hot cells 15 pieces 3750 hop-only 0 unreachable 0 cells-with 0 stranded 0 | los blocked hoppable 0 tall 0
+[c206] hub7: cold cells 825 pieces 206250 unreachable 0 (hover 0) cells-with 0 stranded 0 empty 0 | hot cells 20 pieces 5000 hop-only 0 unreachable 0 cells-with 0 stranded 0 | los blocked hoppable 0 tall 0
+[c206] smallest: no unreachable piece found on ochre in what was swept
+[c206] coverage legend: n counted, not swept   c cold ok   H hot ok   0 no piece laid (O031)   u unreachable piece(s), cell still finishable   X stranded   (space) not counted / water / hub ground
+[c206] coverage hub0 (798 counted cells; '.' already clean):
+[c206] |                     cccc                 
+[c206] |                   ccc c c                
+[c206] |                 ccccccccccc              
+[c206] |               cc c cccccccc              
+[c206] |             cc ccccccc c cccc            
+[c206] |           cc ccccccc ccccccc c           
+[c206] |         cc ccccccc ccccccc cccc          
+[c206] |        c cccccc cccccccc ccccccc         
+[c206] |       ccccccc ccccccc cccccccc ccc       
+[c206] |      cccccc ccccccc ccccccc ccccccc      
+[c206] |      cccc ccccccc ccccccc cccccccccc     
+[c206] |      cc ccccccccccccccc ccccc c ccccc    
+[c206] |      cccccccccccccccccccccccccccccc c    
+[c206] |     cccccccc ccccc cccccccccccccc ccc    
+[c206] |     cccccc ccccc ccccccc cccccccccccc    
+[c206] |     cc c ccccc ccccccc ccccccccccccc     
+[c206] |      ccccccccccccccc ccccc c ccccc c     
+[c206] |     ccccccc cccccHcccccHcccccccc ccc     
+[c206] |     ccccc cccccHH HHHHH Hccccc ccccc     
+[c206] |         ccccccc HHH   HHHHcccccccc c     
+[c206] |          c  c cHHHH   HHHHc cccccccc     
+[c206] |              cccHHH   HHH ccccc cccc     
+[c206] |                   HHHHH ccccc cccccc     
+[c206] |                       Hcccc cccccccc     
+[c206] |                       cccccccccccccc     
+[c206] |                       cc ccccccccc cc    
+[c206] |                     cc ccccccccc cccc    
+[c206] |                     cccccccccc cccccc    
+[c206] |                    ccccccccc cccccccc    
+[c206] |                      cccccccccccccccc    
+[c206] |                    cccccc ccccccccccc    
+[c206] |                   ccccc ccccccccc c c    
+[c206] |                   ccc ccccccccc cccc     
+[c206] |                    ccccccccc ccccc       
+[c206] |                   cccccccc ccccc         
+[c206] |                   cccccc cccccc          
+[c206] |                   cc c cccccc            
+[c206] |                   ccccccccc              
+[c206] |                   ccccccc                
+[c206] |                  cccccc                  
+[c206] |                    cc                    
+[c206] coverage hub1 (766 counted cells; '.' already clean):
+[c206] |                      c c c               
+[c206] |                    cccccccc              
+[c206] |                   cc cccccccc            
+[c206] |                ccccccc c c c c           
+[c206] |              ccccccccccccccccccc         
+[c206] |            cccccccccccccccccccccc        
+[c206] |          cc c c c c c c cc c c c cc      
+[c206] |         c cccccccccccccccccccccccc c     
+[c206] |       ccccccccccccccccccccccccccccccc    
+[c206] |     cccccccccc c cc c c c c c c c ccccc  
+[c206] |     cccccc c cc cccccccccccccccc ccc c   
+[c206] |     cccc cc ccccccccccccccccccccccccc c  
+[c206] |    c cc cccccccccccc c c c cc c c c c    
+[c206] |     cccccccccc c c ccccccccccccccc       
+[c206] |    ccccccc c cccccccccc cccccc           
+[c206] |    ccccc ccccccccccccccccc c             
+[c206] |    ccc ccccccccccccc c c cc              
+[c206] |    c cccccccccc cHc   cHcc               
+[c206] |    cccccccc c cHH       H                
+[c206] |    cccccc cccccHH       H                
+[c206] |    cccc cccccccHH       H                
+[c206] |    cc ccccccccc H                        
+[c206] |   cc cccccccc ccc                        
+[c206] |    cccccccc ccccccH   Hc                 
+[c206] |   ccccccc cccccccccH Hc                  
+[c206] |   ccccc cccccccccc cHccc                 
+[c206] |   ccc cccccccc c cccccccc                
+[c206] |   c cccccccc ccccccccccc                 
+[c206] |   cccccccc ccccccccc c cc                
+[c206] |   cccccc ccccccccc cccccc                
+[c206] |    ccc ccccccccc ccccccccc               
+[c206] |      ccccccccc cccccccccc                
+[c206] |       cccccc cccccccc c ccc    c         
+[c206] |         cc cccccccc ccccccc c c c        
+[c206] |          cccccccc cccccccccccccc         
+[c206] |           ccccc cccccccc c ccc           
+[c206] |             c cccccccc ccccc             
+[c206] |              ccccccc cccccc              
+[c206] |                ccc cccccc                
+[c206] |                  cccccc                  
+[c206] |                   ccc                    
+[c206] coverage hub2 (438 counted cells; '.' already clean):
+[c206] |               cc                     c   
+[c206] |             cccc H                 ccc   
+[c206] |              c HH                ccccc   
+[c206] |            cccc H             c c cccc   
+[c206] |           cccccH             cccccc c    
+[c206] |       c ccc c cHH            ccccccccc   
+[c206] |      ccccccccccc             ccccccccc   
+[c206] |     cc c ccccccccc           c c ccccc   
+[c206] |    ccccccc c cccccHH H       ccccc c c   
+[c206] |     c ccccccccc ccccHc     ccccccccccc   
+[c206] |      cc c ccccccc cccc      c cccccccc   
+[c206] |      cccccc ccccccc c c   ccccc c c cc   
+[c206] |        ccccc c ccccccc   cccccccccccc    
+[c206] |      ccc ccccccc ccccc     c ccccccccc   
+[c206] |      cccccc cccccc c c    cccc c ccccc   
+[c206] |     c c ccccc ccccccc     cccccccc c     
+[c206] |    cccccccccccc c cc   cc    cccccc      
+[c206] |      ccccc c cccccc    c      c c        
+[c206] |       c cccccc ccccc c c     ccc         
+[c206] |        cc ccccccc cccccc    cc           
+[c206] |          cc c ccccc c cccccc             
+[c206] |            ccc cccccccc ccc              
+[c206] |             cccc c cccccc                
+[c206] |               cccccc c c                 
+[c206] |                 c ccccc                  
+[c206] coverage hub3 (749 counted cells; '.' already clean):
+[c206] |                  c                       
+[c206] |                 cccc                     
+[c206] |                ccccccc                   
+[c206] |              cccccc cccc                 
+[c206] |             c ccccccccccccc              
+[c206] |           cc c  cccc ccccc cc            
+[c206] |           c     cccccccccccc cc          
+[c206] |          c         ccc ccccccc cc        
+[c206] |                    ccccc ccccccc cc      
+[c206] |                  ccccccccc ccccccccc     
+[c206] |     c          ccc ccccccccc ccccc c     
+[c206] |    cc         cccccc cccccccccccccc c    
+[c206] |   ccc        ccccccccc ccccccc cccccc    
+[c206] |   cc c  cccccc ccccccccc ccccccc cccc    
+[c206] |    ccccc ccccccc ccccccccc cccccccccc    
+[c206] |    ccccccccccccccccccccccccccccccc cc    
+[c206] |    ccccccc c cccccccc   c ccccccccccc    
+[c206] |    c cc cccccccccHc       cccc ccccc     
+[c206] |     ccccccccccccH         cccccc ccccc   
+[c206] |     cc c ccccccH          cccccccccccc   
+[c206] |     ccccccc ccccH        Hc cccccc ccc   
+[c206] |     ccccccccc ccH       Hccccccccccccc   
+[c206] |      cccccccccc cc       cccc cccccc c   
+[c206] |      cc c ccccccc         ccccc cccccc   
+[c206] |      cccccc cccccc        ccccccccc cc   
+[c206] |      ccccccccccccc          c cccc cccc  
+[c206] |       cccccccccc           c    ccccccc  
+[c206] |      ccc ccccccc               ccccc cc  
+[c206] |      ccccc ccccc            c c ccccccc  
+[c206] |      ccccccc c             ccccccccccc   
+[c206] |      c c ccccc             cccccc ccc    
+[c206] |      cccccccc             ccc cccc c     
+[c206] |       ccccccc             ccccc ccc      
+[c206] |         ccccc              cccccc        
+[c206] |           ccc         c   cc ccc         
+[c206] |             c      ccccccccccc           
+[c206] |                 ccc ccccccccc            
+[c206] |                cccccc cccc c             
+[c206] |                  cccccccccc              
+[c206] |                    cccc c                
+[c206] |                      ccc                 
+[c206] coverage hub4 (956 counted cells; '.' already clean):
+[c206] |                        cccc              
+[c206] |                 cc ccccccccc             
+[c206] |             ccccccccccccccc c            
+[c206] |          cccccccccccccccccccc            
+[c206] |       ccccccc cc ccccccccccccc           
+[c206] |       ccccccccccccccccccccc ccc          
+[c206] |       ccccccccccccccccccccccccc          
+[c206] |      ccccccc cc cccccccccccccccc         
+[c206] |      cc ccccccccccccccccccc ccccc        
+[c206] |      ccccccccccccccccccccccccccccc       
+[c206] |     cc c cc cccccc cccccccccccccc c      
+[c206] |     ccccccccccccccccccccccc ccccccc      
+[c206] |     cccccccccccccccccccccccccccccc c     
+[c206] |    cc c c cc cc ccccccccccccccccccc c    
+[c206] |    ccccccccccccccccccccccccc ccccccc     
+[c206] |    ccccccccccccccH     cccccccccccccc    
+[c206] |     cc c cccccccHH      HHcccccccccccc   
+[c206] |    ccccccccccccHH       Hcccccc ccccccc  
+[c206] |    ccccccccccccHH       HHccccccccccccc  
+[c206] |    cc c cccc cccH       HHccccccccccccc  
+[c206] |    cccccccccccccc      Hcccccccccccc cc  
+[c206] |    ccccccccccccccc     ccccccccccccccc   
+[c206] |    c c cc c cccccccHHHHccccccccccccccc   
+[c206] |    cccccccccccccccccccccccccccccccccc    
+[c206] |    ccccccccccccccccccccccccccc cccccc    
+[c206] |     cccccccccccccccccccccccccccccccc     
+[c206] |       ccccccccccccccccccccccccccccc      
+[c206] |       cccccccccccccccc cccccccccccc      
+[c206] |       c c c cccccccccccccccccccccc       
+[c206] |        cccccccccccccccccccccc cccc       
+[c206] |        cccccccccccccc ccccccccccc        
+[c206] |        cccccc cccccccccccccccccc         
+[c206] |         ccccccccccccccccccc cccc         
+[c206] |         ccccccccc ccccccccccccc          
+[c206] |           cccc ccccccccccccccc           
+[c206] |               cccccccc ccc ccc           
+[c206] |                          cccc            
+[c206] coverage hub5 (604 counted cells; '.' already clean):
+[c206] |                ccc                       
+[c206] |               ccccccc                    
+[c206] |              c c cccccc                  
+[c206] |            ccccccc cccccc                
+[c206] |           c cccccccc cccccc              
+[c206] |          ccccc ccccccc ccccccc           
+[c206] |         cccccccc c cc cc cccc cc         
+[c206] |       ccc c cccccccc ccccccccc cc c      
+[c206] |      cccccccc ccccccccccccc cccc cccc    
+[c206] |     c c cc cccc cccccc cccccccccccccc    
+[c206] |   ccccccc cccc cc cccccc cccc cccc cc    
+[c206] |  c cccccccc c cccc cc ccccccccccccccc    
+[c206] |  ccc c cccccccc ccccccccc ccccc ccccc    
+[c206] |   c cccc ccccccccccccc ccccccccc cc cc   
+[c206] |    ccccc   cccccc cccccc cccc ccccccc    
+[c206] |   cc ccc     cccccc cccccccccccccc ccc   
+[c206] |   cccc c        cccccccccc c ccccccccc   
+[c206] |   cccccc        c c   cHcc      cccccc   
+[c206] |   c c ccc        H      H      ccccccc   
+[c206] |    c       c                    c cc c   
+[c206] |    c      ccc           H        cccccc  
+[c206] |            cc                    c cccc  
+[c206] |    c                            ccccccc  
+[c206] |    c                           cccccccc  
+[c206] |                      H         cccccccc  
+[c206] |                                   cc cc  
+[c206] |                                   ccccc  
+[c206] |                          c      c  cc cc 
+[c206] |     cc                   cc   ccccccccc  
+[c206] |      c                  cc    cccccccc   
+[c206] |     c                ccccccc ccccccc     
+[c206] |                     ccccc ccccccc c      
+[c206] |                       cccccccc ccc       
+[c206] |                       ccccc cccc         
+[c206] |                       ccccccccc          
+[c206] |                       ccc cccc           
+[c206] |                      c cccccc            
+[c206] |                      cccccc              
+[c206] |                     cccccc               
+[c206] |                    ccccc                 
+[c206] |                       c                  
+[c206] coverage hub6 (355 counted cells; '.' already clean):
+[c206] |                             cc      c    
+[c206] |                            ccccccc ccc   
+[c206] |                       c ccccccc cccccc   
+[c206] |                        Hcccccccccccccc   
+[c206] |                         Hcccccccccccc c  
+[c206] |                         HHccccccccccccc  
+[c206] |                 H       HHccccccccccccc  
+[c206] |                 H       cccccccccccccc c 
+[c206] |                 H       ccc ccccc ccccc  
+[c206] |                 cc     ccccccccccccccccc 
+[c206] |                 ccHHHHcccccccccccccccc   
+[c206] |                   cHccc cccccc cccc cc   
+[c206] |                   ccccccccccccccc ccc    
+[c206] |                  ccccccccccccccccccc     
+[c206] |                   cccccccc cccc ccc      
+[c206] |                    cccccccc ccccccc      
+[c206] |                   ccccccccccccccc        
+[c206] |                   cccccccccccccc         
+[c206] |                    ccc ccccccccc         
+[c206] |                   ccccccccccccc          
+[c206] |                   cccccccccccc           
+[c206] |                  cc cccc ccccc           
+[c206] |                   cccccccccc             
+[c206] |                    cccccccc              
+[c206] |                       ccc c              
+[c206] coverage hub7 (825 counted cells; '.' already clean):
+[c206] |                             ccc          
+[c206] |       c                   c cccc         
+[c206] |                       cccccccccc         
+[c206] |       c             ccc ccccccccc        
+[c206] |       ccc          ccccccccccc ccc       
+[c206] |      cccc       ccc ccccccccccccccc      
+[c206] |      cccccc  ccccccccccccc ccccccccc     
+[c206] |     ccccc ccccc cccccccccccccccccccc     
+[c206] |     ccccccccccccccccccc ccccccccccccc    
+[c206] |    ccc cccccc ccccccccccccccc cccc ccc   
+[c206] |    ccccccccc cccccc cccccccccccccccccc   
+[c206] |   cc cccccccc cccH    ccc ccccc ccccccc  
+[c206] |   cccccccc ccccH H      Hcccccccccc cccc 
+[c206] |  c ccccccccccccHH       HHccccccccccccc c
+[c206] |  cccccc ccccc ccH       Hccccccc ccccccc 
+[c206] | c ccccccccccccccH       HHcccccccccc ccc 
+[c206] |  cccc ccccccccccc      H cccc ccccccccc  
+[c206] |   cccccccc ccccc cH    cccccccccc ccccc  
+[c206] |   cc cccccccccccccHHH Hccc ccccccccc     
+[c206] |    ccccc cccc ccccccHccccccccc cccccc    
+[c206] |     cccccccccccccc ccccccccccccccccc     
+[c206] |     ccc ccc ccccccccccccccc ccccccccc    
+[c206] |      cccccccccc ccccccccccccccc ccc c    
+[c206] |       cccccccccccccc ccc ccccccccccc     
+[c206] |       ccc ccc cccccccccccccc ccc ccc     
+[c206] |        cccccccccc cccc cccccccccccc      
+[c206] |         ccc ccccccccccccc ccc ccccc      
+[c206] |         ccccccc ccc cccccccccccc cc      
+[c206] |          c cccccccccccc cccccccccc       
+[c206] |           ccc cccccccccccccccc ccc       
+[c206] |            cccccccccc ccccccccccc        
+[c206] |            c ccccccccccc c               
+[c206] |             ccc                          
+[c206] RESULT planet=ochre hot_stands=33 hot_cells=141 hot_pieces=35250 hot_unreachable=0 hot_stranded_cells=0 cold_cells=5499 cold_pieces=1374750 cold_unreachable=0 cold_stranded_cells=0 empty_cells=0 los_blocked=986 (442889 ms)
+[c206] END 451157 ms
+rc=0

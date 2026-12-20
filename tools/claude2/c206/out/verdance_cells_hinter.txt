@@ -1,0 +1,442 @@
+[c206] world up in 11153 ms
+[c206] planet=verdance R=1840 cells=163842 hubs=10 hinterland=true keep_out=true clean_threshold=0.950 leftover_from=0.80
+[c206] dims {"body_h":0.949999988079071,"body_lift":0.250000029802322,"body_mask":37,"body_r":0.5,"hop_h":0.6,"hop_reach":0.850000029802322,"hover":false,"max_slope_deg":42.0,"max_step":0.45,"scoop_ahead":0.25,"scoop_band":2.5,"scoop_reach":2.4}
+[c206] shipped probes: TargetReach box (0.9, 0.7, 0.9) at tan 0.62 (32 deg), reach 2.0 m, step 1.0 m; JumpReach r 0.45 h 0.90; HexLeftovers near 60 m
+[c206] counted cells 8864 (dirty 8864)
+[c206] hot spawn at (-0, 0): cells 19, pieces 3800 (hop-only 0, unreachable 0), stranded cells 0, town built true, 155918 physics queries, 1685 ms
+[c206] c209 spawn: within 30 m (0.5 m nodes, dry) closed by both 0, by a streamed collider only 0, by a cold footprint only 498, open 10791; collider-only: -; footprint interiors closed by a collider, by ring: 0-30 m 0/1; 30-50 m 0/416; 50-58 m 0/588; 58-70 m 0/636; 70-90 m 0/2938 (149 ms)
+[c206] hot cell18356 at (-148, -48): cells 19, pieces 3799 (hop-only 0, unreachable 0), stranded cells 0, town built true, 249704 physics queries, 2930 ms
+[c206] c209 cell18356: within 30 m (0.5 m nodes, dry) closed by both 2131, by a streamed collider only 0, by a cold footprint only 429, open 8729; collider-only: -; footprint interiors closed by a collider, by ring: 0-30 m 370/378; 30-50 m 413/418; 50-58 m 141/147; 58-70 m 128/211; 70-90 m 847/1165 (189 ms)
+[c206] hot cell72112 at (-148, -142): cells 21, pieces 4175 (hop-only 0, unreachable 0), stranded cells 0, town built true, 236627 physics queries, 3198 ms
+[c206] c209 cell72112: within 30 m (0.5 m nodes, dry) closed by both 1600, by a streamed collider only 21, by a cold footprint only 378, open 9290; collider-only: Globe/Junk/Landmark_covered_car/PropBody x13, Globe/Junk/@Node3D/PropBody x8; footprint interiors closed by a collider, by ring: 0-30 m 268/276; 30-50 m 539/548; 50-58 m 120/123; 58-70 m 235/239; 70-90 m 859/867 (201 ms)
+[c206] hot cell142899 at (-229, -135): cells 18, pieces 2771 (hop-only 0, unreachable 0), stranded cells 0, town built true, 166173 physics queries, 2049 ms
+[c206] c209 cell142899: within 30 m (0.5 m nodes, dry) closed by both 4545, by a streamed collider only 16, by a cold footprint only 3424, open 3304; collider-only: Globe/Junk/@Node3D/PropBody x16; footprint interiors closed by a collider, by ring: 0-30 m 1053/1704; 30-50 m 926/1779; 50-58 m 689/1129; 58-70 m 1314/2105; 70-90 m 1568/2448 (419 ms)
+[c206] hot cell143627 at (-7, -37): cells 15, pieces 2932 (hop-only 0, unreachable 0), stranded cells 0, town built true, 157530 physics queries, 1592 ms
+[c206] c209 cell143627: within 30 m (0.5 m nodes, dry) closed by both 2845, by a streamed collider only 148, by a cold footprint only 1254, open 7042; collider-only: Content/VerdanceSite_ruin_block/Furniture/FurnitureBody x92, Content/VerdanceSite_ruin_block/City/StreetProps x38, VerdanceSite_ruin_block/Dressing/Ruin/Props x16; footprint interiors closed by a collider, by ring: 0-30 m 527/625; 30-50 m 1664/1703; 50-58 m 734/740; 58-70 m 886/925; 70-90 m 2127/2541 (301 ms)
+[c206] hot hinter0: cells 0, pieces 0 (hop-only 0, unreachable 0), stranded cells 0, town built true, 0 physics queries, 14 ms
+[c206] c209 hinter0: within 30 m (0.5 m nodes, dry) closed by both 3147, by a streamed collider only 13, by a cold footprint only 1245, open 6884; collider-only: Globe/Junk/@Node3D/PropBody x13; footprint interiors closed by a collider, by ring: 0-30 m 526/571; 30-50 m 631/652; 50-58 m 258/282; 58-70 m 479/557; 70-90 m 20/971 (623 ms)
+[c206] hot hinter1: cells 0, pieces 0 (hop-only 0, unreachable 0), stranded cells 0, town built true, 0 physics queries, 2 ms
+[c206] c209 hinter1: within 30 m (0.5 m nodes, dry) closed by both 2881, by a streamed collider only 4, by a cold footprint only 966, open 7438; collider-only: Globe/Junk/@Node3D/PropBody x4; footprint interiors closed by a collider, by ring: 0-30 m 494/519; 30-50 m 856/905; 50-58 m 209/219; 58-70 m 450/490; 70-90 m 46/1188 (628 ms)
+[c206] hot hinter2: cells 0, pieces 0 (hop-only 0, unreachable 0), stranded cells 0, town built true, 0 physics queries, 3 ms
+[c206] c209 hinter2: within 30 m (0.5 m nodes, dry) closed by both 2367, by a streamed collider only 11, by a cold footprint only 839, open 8072; collider-only: root/Slice/Hinterland/Colliders x7, Globe/Junk/@Node3D/PropBody x4; footprint interiors closed by a collider, by ring: 0-30 m 423/450; 30-50 m 808/870; 50-58 m 376/395; 58-70 m 616/650; 70-90 m 58/1041 (677 ms)
+[c206] hot hinter3: cells 0, pieces 0 (hop-only 0, unreachable 0), stranded cells 0, town built true, 0 physics queries, 3 ms
+[c206] c209 hinter3: within 30 m (0.5 m nodes, dry) closed by both 2641, by a streamed collider only 12, by a cold footprint only 1054, open 7582; collider-only: root/Slice/Hinterland/Colliders x7, Globe/Junk/@Node3D/PropBody x5; footprint interiors closed by a collider, by ring: 0-30 m 455/479; 30-50 m 682/720; 50-58 m 305/323; 58-70 m 514/695; 70-90 m 19/1026 (692 ms)
+[c206] hot hinter4: cells 0, pieces 0 (hop-only 0, unreachable 0), stranded cells 0, town built true, 0 physics queries, 3 ms
+[c206] c209 hinter4: within 30 m (0.5 m nodes, dry) closed by both 2858, by a streamed collider only 10, by a cold footprint only 940, open 7481; collider-only: Globe/Junk/@Node3D/PropBody x10; footprint interiors closed by a collider, by ring: 0-30 m 525/556; 30-50 m 645/691; 50-58 m 249/265; 58-70 m 501/630; 70-90 m 61/1534 (1083 ms)
+[c206] hot hinter5: cells 0, pieces 0 (hop-only 0, unreachable 0), stranded cells 0, town built true, 0 physics queries, 2 ms
+[c206] c209 hinter5: within 30 m (0.5 m nodes, dry) closed by both 2588, by a streamed collider only 24, by a cold footprint only 1085, open 7592; collider-only: Globe/Junk/@Node3D/PropBody x18, root/Slice/Hinterland/Colliders x6; footprint interiors closed by a collider, by ring: 0-30 m 487/545; 30-50 m 761/800; 50-58 m 389/415; 58-70 m 400/415; 70-90 m 64/895 (685 ms)
+[c206] totals c209_cold_none_hot_ok=16 c209_near_both=27603 c209_near_cold_only=12112 c209_near_free=84205 c209_near_hot_only=259 hot_cells=92 hot_cells_empty=1 hot_pieces=17477 hot_stands=11 hot_walk=17477 los_clear_nearest_stand=17477 los_pieces=17477
+[c206] matrix hot=walk cold=none ship=shut: 2
+[c206] matrix hot=walk cold=walk ship=inside: 146
+[c206] matrix hot=walk cold=walk ship=ok: 2228
+[c206] matrix hot=walk cold=walk ship=shut: 22
+[c206] matrix hot=walk cold=walk ship=under: 99
+[c206] c209 ring 0-30 m: 5128 of 6104 footprint-interior nodes closed by a streamed collider
+[c206] c209 ring 30-50 m: 7925 of 9502 footprint-interior nodes closed by a streamed collider
+[c206] c209 ring 50-58 m: 3470 of 4626 footprint-interior nodes closed by a streamed collider
+[c206] c209 ring 58-70 m: 5523 of 7553 footprint-interior nodes closed by a streamed collider
+[c206] c209 ring 70-90 m: 5669 of 16614 footprint-interior nodes closed by a streamed collider
+[c206] c209 collider-only owners: Content/VerdanceSite_ruin_block/Furniture/FurnitureBody x92
+[c206] c209 collider-only owners: Globe/Junk/@Node3D/PropBody x78
+[c206] c209 collider-only owners: Content/VerdanceSite_ruin_block/City/StreetProps x38
+[c206] c209 collider-only owners: root/Slice/Hinterland/Colliders x20
+[c206] c209 collider-only owners: VerdanceSite_ruin_block/Dressing/Ruin/Props x16
+[c206] c209 collider-only owners: Globe/Junk/Landmark_covered_car/PropBody x13
+[c206] hub0: cold cells 0 pieces 0 unreachable 0 (hover 0) cells-with 0 stranded 0 empty 0 | hot cells 19 pieces 3800 hop-only 0 unreachable 0 cells-with 0 stranded 0 | los blocked hoppable 0 tall 0
+[c206] hub1: cold cells 0 pieces 0 unreachable 0 (hover 0) cells-with 0 stranded 0 empty 0 | hot cells 33 pieces 5703 hop-only 0 unreachable 0 cells-with 0 stranded 0 | los blocked hoppable 0 tall 0
+[c206] hub9: cold cells 0 pieces 0 unreachable 0 (hover 0) cells-with 0 stranded 0 empty 0 | hot cells 40 pieces 7974 hop-only 0 unreachable 0 cells-with 0 stranded 0 | los blocked hoppable 0 tall 0
+[c206] smallest: no unreachable piece found on verdance in what was swept
+[c206] coverage legend: n counted, not swept   c cold ok   H hot ok   0 no piece laid (O031)   u unreachable piece(s), cell still finishable   X stranded   (space) not counted / water / hub ground
+[c206] coverage hub0 (945 counted cells; '.' already clean):
+[c206] |                nn                        
+[c206] |               nnn                        
+[c206] |             nnnnnn n nn                  
+[c206] |           nnnnn nnnnnnnnn                
+[c206] |           nnnnnn nnnnn nnnn              
+[c206] |         nnn nnnnnnnnnnnnnn nnn           
+[c206] |       nnnnnnnnnnnnnnnnnnnnnnnnnnn        
+[c206] |      n nnnnnnnnnnnnnnnnnnnnnnnnnnnn      
+[c206] |     n n nnnn nnnn nn nnnnnnnnnnnnnn      
+[c206] |    nnnnnnnnnnnnnnn nnnnn nnnnnnnnnn      
+[c206] |  nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn nn      
+[c206] | nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn       
+[c206] | n n nn n nnnn nnnn nn nnnnnnnnnnnn       
+[c206] |  nnnnnnnnnnnnnnnnnnnnnnnn nnnnnnnn       
+[c206] |  nnnnnnnnnnnnnnnnnnnnnnnn nnnnnnn  n     
+[c206] |  nnnnnnnnnnnnnnnnnnnnnnnnnn nn n   n     
+[c206] |   nnnnnnnnnnnn nn n HHnnnnn nnnn         
+[c206] |   nnnnnnnnnnnnnnnnHHHHHnnnnnnnnn   n     
+[c206] |   nnnnnnnnnnn nnnnHH HHnnnn nnnn   n     
+[c206] |   n nn n nn nnnnnnHHH H nn n nn    n     
+[c206] |    nnnnnnnnnnnnnnnnHHHnnnnnnnnn    nn    
+[c206] |    nnnnnnnnnnnnnnnnnnnnnnnnnnnn    nn    
+[c206] |    nnnnnnnnnnnn nnnnnnnnnnnnnnn    nn    
+[c206] |     nnnnnnnnnn nn nn n n nn n n    n     
+[c206] |     nnnnnnnnnnnnnnnnnnnnnnnnnnnn  nnn    
+[c206] |     nnnnnnnnnnnnnnnnnnnnnnnnnn   nnnn    
+[c206] |      n n nnnnnnnnn nn n nnnnnn   nnnn    
+[c206] |      nnnnnn n nn nnnnnnnnn n    n n n    
+[c206] |      nnnnnnnnnnnnnnnnnnnnnnnn  nnnnnn    
+[c206] |       nnnnnnnnnnnnnnnnnnnnnnn  nnnnn     
+[c206] |         n nn n nn nn n n nn n  n n       
+[c206] |          nnnnnnnnnnnnnnnnnnnn   n        
+[c206] |           nnnnnnnnnnnnnnnnnnn            
+[c206] |             n nn n nn n nn n n           
+[c206] |              nnnnnnnnnnnnnnnn            
+[c206] |                nnnnnnnnnnnn              
+[c206] |                 n nn n n n               
+[c206] |                  nnnnnnnn                
+[c206] |                    nnnn                  
+[c206] coverage hub1 (982 counted cells; '.' already clean):
+[c206] |                     nnn                  
+[c206] |                   nnnnnnn                
+[c206] |                   nn n nn                
+[c206] |                 nnnnnnnnnnn              
+[c206] |               nnnnnnnnnnnnnnn            
+[c206] |              n n nn n nnnnnnnn           
+[c206] |             nnnnnnnnnnnn n n nn          
+[c206] |           nnnnnnnnnnnnnnnnnnnnnnn        
+[c206] |          n nnnnnnnnnnnnnnnnnnnnnnnn      
+[c206] |       Hnnnnnn n nn n n nnnnnnnnnnnnn     
+[c206] |      HHHnnnnnnnnnnnnnnnnn n nn n n nn    
+[c206] |      0 HHnn nnnnnnnnnnnnnnnnnnnnnnnnn    
+[c206] |     HHHHnnnnnn nnnnnnnnnnnnnnnnnnnnnn    
+[c206] |     HHHHnnnnnnnn nn n nn nnnnnnnnnnnn    
+[c206] |     nnHHnnnnnnnnnnnnnnnnnn nn n n nn     
+[c206] |     nnnnnnnnnnnnn  n nnnnnnnnnnnnnnnn    
+[c206] |    nnn n nnnnnnnn HHH Hnnnnnnnnnnnnnn    
+[c206] |    nnnnnnnnnnnnn n HHHn n nnnnnnnnnnn    
+[c206] |    nnnnnnnnnnnn  n HH  n  nn n n nn n    
+[c206] |    nnnnnnnnnnnnnn HHHHnnnnnnnnnnnnnnn    
+[c206] |    n nnnnnnn nn n  n H    nnnnnnnnnnn    
+[c206] |   n nnnnnnnnnnnnnnnnnnn nnnnnnnnnnnnn    
+[c206] |   nnnnnnnnnnnnn  n n nnn  nnn nn n n     
+[c206] |   nnnnnnnn nnnnnn nn nnn nnnnnnnnnnnn    
+[c206] |   nnnnnnnnnnn nnn  nnn  nnnnnnnnnnnnn    
+[c206] |  n n n nn nnnnnnn  n n nnnnnnnnnnnnnn    
+[c206] |  nnnnnnnnnnnnnnnnnnnnnn nnnnnnnnnnn n    
+[c206] |  nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn    
+[c206] |  nnnnnnnnnnnnn nnnnnnnnnnnnnnnnnnn n     
+[c206] |   nnnnn nn nnnn nnnnnnnn nnnn nnnnnn     
+[c206] |    nnn nnnnnnnnnnnnnnnnnnnnnnnnn nnn     
+[c206] |      nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn      
+[c206] |       nnnnnnnnnnnnnnnnnnnnnnnn nn        
+[c206] |         nnn nnnnnnnnnnnnnnnn nn          
+[c206] |          nnnnnnnnnnnn nnnnnnn            
+[c206] |            nnnnnnnnnnnnnnn               
+[c206] |             nnnnnnn nnnn                 
+[c206] |               n nn nn                    
+[c206] |                n nn                      
+[c206] |                 n                        
+[c206] coverage hub2 (563 counted cells; '.' already clean):
+[c206] |                                    n     
+[c206] |                                    nnn   
+[c206] |                                    nnnn  
+[c206] |                                  nnnn nn 
+[c206] |                                   n nnnn 
+[c206] |                                 nnnnnnnn 
+[c206] |                               nnnnnn n n 
+[c206] |    n nnn                     nnnnn nnnnn 
+[c206] |    nn nnnn               nnnnn n nnnnnn  
+[c206] |     nnnnnnn            nnnn n n nnnnn nn 
+[c206] |    nnnnnnnn        n nnnn nnnnnnn n nnnn 
+[c206] |    nnnn n          nnnn nnnnnn n n nnnnn 
+[c206] |    n nnnnn            nnnnnn nnnnnnn n n 
+[c206] |    nnnnnnn         nnnnnnn nnnnnn n n nn 
+[c206] |    nnnnnn         nnnn n nnnnnn nnnnnnn  
+[c206] |    nnnnn          nnnnnnnnnnn nnnnnn n   
+[c206] |   nn n nn         nn nnnnnn nnnnnn nnnn  
+[c206] |    nnnnnn       nn nnnnnn nnnnnn nnnnnn  
+[c206] |   nnnnnnn       nnnnnnn nnnnnn nnnnnn n  
+[c206] |   nnnnnnn        nnnn nnnnnn nnnnnn nnn  
+[c206] |   n n nnn     nnnnn nnnnnn nnnnnn nnnnn  
+[c206] |   nnnnnnn    nnnnn nnn n nnnnnn nnnnnn   
+[c206] |    nnnn n    nnn nnnnnn nnnnn nnnnnn nn  
+[c206] |      nnn       nnnnnn nnnn n nnnnn nnnn  
+[c206] |       n       nnnnn nnnn nnnnnn  nnnn n  
+[c206] |           nn    n nnnnnnnnnnn nnn nnnn   
+[c206] |            nn    nnnnn nnnn nnnnnn       
+[c206] |           n      nnn nnnn nnnnnn         
+[c206] |                 nn nnnnnnnnnnn           
+[c206] |               nn nnnnnn nnnn             
+[c206] |                nnnnnn nnnn               
+[c206] |                 nnn nnnn                 
+[c206] |                   nnnn                   
+[c206] coverage hub3 (799 counted cells; '.' already clean):
+[c206] |                       n                  
+[c206] |                    nnnnnn                
+[c206] |                  nn nnnn n               
+[c206] |               nnnnnnnnnnnnn              
+[c206] |              nnnnnnnnnnnnnnnn            
+[c206] |                nnnnnnnnnnnnnnn           
+[c206] |                n nnnnnnnnnnnnnn          
+[c206] |                 nnnnnnnnnnnnnnnnn        
+[c206] |                 nnnnnnnnnnnnnnnnnn       
+[c206] |                 nnnnnnnnnnnn nnnnn       
+[c206] |                 n nn nn nnnnnnnnnnn      
+[c206] |                  nnnnnnnnnnnnnnnnnnn     
+[c206] |                  nnnnnnnnnnnn nnnnnn     
+[c206] |                  nn n nn nn nnnnnnnnn    
+[c206] |                  nnnnnnnnnnnnnnnnnnnn    
+[c206] |                  nnnnnnnnnnnnnnnnnnnn    
+[c206] |                   nnnnnnnnnnnnnnnnnnn    
+[c206] |                   nn nn n nnnnnnnnnnnn   
+[c206] |                   nnnnnnnnnnnnnnnnnnnn   
+[c206] |                   nnnnnnnnnnnnnnnnnnnn   
+[c206] |                   n   nnnn nn nnnnnnnnn  
+[c206] |                   nnnnnnnnnnnnnnnnnnnnn  
+[c206] |      nnn         nnnnnnnnnnnnnnnnnnnnnn  
+[c206] |       n n       n nn nnnn nn n nnnnn nnn 
+[c206] |      nnnnnnn   nnnnnnnnnnnnnnnnnnnnnnnnn 
+[c206] |      nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn 
+[c206] |      nnnnnnnnnnn nn n nn nn n nn nnnnnn  
+[c206] |      n n nn nnnnnnnnnnnnnnnnnnnnnnnnnnn  
+[c206] |      nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn   
+[c206] |      nnnnn nn n nn nn n nn nnnn nn nn    
+[c206] |       n nnnnnnnnnnnnnnnnnnnnnnnnnnnn     
+[c206] |      nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn      
+[c206] |        nn nn nnnn nnnnnnnnnnnn nnn       
+[c206] |            nnnnnnnnnnnnnnnnnnnnnn        
+[c206] |               nnnnnnnnnnnnnnnnn          
+[c206] |                 nnnnnnnnnnnnnn           
+[c206] |                    n nnnn nnn            
+[c206] |                        nnnn              
+[c206] |                          n               
+[c206] coverage hub4 (1026 counted cells; '.' already clean):
+[c206] |                 nnn                      
+[c206] |                nnnnnnnnnnnnnn            
+[c206] |               nnnnnnnnnnnnnnnnnnnnn      
+[c206] |              nnnnnnnnnnnnnnnnnnnnnn      
+[c206] |              nnnnnnnnn nnnnnnnnnnnn      
+[c206] |             nnnnnnnnnnnnnnnnnnnnnnnn     
+[c206] |            nnnnnnnnnnnnnnnnnnnnnnnnn     
+[c206] |           nnnnnnnnnnnnnnnnnnnnnnnnnn     
+[c206] |          nnnnnnnnnnnnnnnnnnnnnnnnnn n    
+[c206] |         nnnnnnnnnnnnnnnnnnnnnnnnnnnnn    
+[c206] |       nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn    
+[c206] |      n n nnnnnnnnnnnnnnnnnnnnnnnnnnnn    
+[c206] |    nnnnnnnnnnnnnnnnnnnnnnnnnn nnnnn nn   
+[c206] |   nnnnnnnnnnnnnnnnnnnnnnnnnnnnn nnnnnn   
+[c206] |  nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn   
+[c206] |  nn n n nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn   
+[c206] |   nnnnnnnnnnnnnn nnnnnnnnnnnn nnnnn nnn  
+[c206] |   nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn  
+[c206] |   nnnnnnnnnnnnnnnnnn nnnnnnnnnnnnnnnnnn  
+[c206] |    n n nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn  
+[c206] |    nnnnnnnnnnnnnnnnn nnnnnnnn nnnnn nnnn 
+[c206] |    nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn  
+[c206] |    nnnnnnnnnnnnnn nnnnnnnnnnnnnn nnnnn   
+[c206] |     n nnnn nnnnnnnnnnnnnnnnnnnnnnnnnn    
+[c206] |     nnnnnnnnnnnnnnn nnnnnnnnn nnnnn n    
+[c206] |     nnnnn nnnnnnnnnnnnnnnnnnnnnnnnnn     
+[c206] |     nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn      
+[c206] |      nnnnnnnnnnnnnnnnnnnn nnnnnnnn       
+[c206] |      nnnnnnnnnnnnnnn nnnnnnnn nnn        
+[c206] |      nnnnnnnnnnnnnnnnnnnnnnnnnnn         
+[c206] |      nnnnnnnnnnnnnnnnnnnnnnnnnn          
+[c206] |      nnnnnnnnnnnnnnnnnnnnnnnnn           
+[c206] |      n nnnnnnnnnnnnnn nnnnnn n           
+[c206] |          nnnnnnnnnnnnnnnnnnnn            
+[c206] |             nnnnnnnnnnnnnnn              
+[c206] |               nnnnnnnnnnnn               
+[c206] |                      n nnn               
+[c206] coverage hub5 (908 counted cells; '.' already clean):
+[c206] |                        nnn               
+[c206] |                   nn  nnn                
+[c206] |               nnnnnn n nn                
+[c206] |           nnnnnnnn nnnnnn                
+[c206] |        nnnnnnn nnnnnn n   n              
+[c206] |        nnn nnnnnnn nnnnnnnnn             
+[c206] |        nnnnnnn nnnnnnn nnn nn            
+[c206] |        nnnnnnnnnnnnn nnnnnnnn            
+[c206] |        nnnnnnnnnnn nnnnn nnnn    nn      
+[c206] |       nnnnnnnn nnnnnnn nnnnn     n n     
+[c206] |       nnnnnnnnnnnnn nnnnnn n     nnnn    
+[c206] |       nnnnnnnnnnnn nn n nnn      nnnnn   
+[c206] |      nnnnnnnnn nnnnnnn nnnn    nnnnnnn   
+[c206] |      nnnnnnnnnnnnnnnnnnnnn nn nnnnnnnnnn 
+[c206] |       nnnnnnnnnnnnnn nnnnnnnnn nnnnnnnnnn
+[c206] |       nnnnnnnn nnn nnnnnn n nnnnnn nnnnnn
+[c206] |         nn nnnnnnnnnnn nnnnnn n nnnnnnnn 
+[c206] |        nnnnnnnnnn n nnnnnn nnnnnn nnnnnn 
+[c206] |        nnnnnnn nnnnnnnnn nnnnn nnn nnnnn 
+[c206] |        nnn nnnnnnn n n nnnnn nnnnnnnnn n 
+[c206] |       nnnnnnnnnn nnnnnnnnn nnnnnn n nnnn 
+[c206] |        nnnnnnn nnnnnn n nnnnnn nnn nn n  
+[c206] |       nnnn nnnnnnn nnn nn n nnnnnnnnnn   
+[c206] |       nnnnnnnnn nnnnnnnnnn nn nn nnnnnn  
+[c206] |         nnnnnnnnn nn nnnnnnnnn nnn n nn  
+[c206] |        nnn nnn nnn nnnnn nnnnnnnnnnnnn   
+[c206] |    n   nnnnnnnnnnnnnnn nnn nn n nnnnnn   
+[c206] |     nn nnnnnnnnnn n nnnnnnnnnn nn n nn   
+[c206] |      nnnnn nnn nnn nn n nnnnnnnnnnnnn    
+[c206] |      nnnnnnnnnnnnnnnnn nnn n nnnnnnnn    
+[c206] |       nnnnnnn nn nnnnnnnnnnnnn n nn n    
+[c206] |        nnn nnn nnn n nnnnnnnnnnnnn n     
+[c206] |         n   nnn nnnnnn nn n nnn nnn      
+[c206] |              nn nnnnnnnnnnnnn nnnnnn     
+[c206] |            nnn nn n nnn nnn nnn n nn     
+[c206] |           nnnnnnnnnnn nn nnnnnnn         
+[c206] |            n nn nnn nnn nn n             
+[c206] |             nn n nnnnnnn                 
+[c206] |              nn nn n                     
+[c206] |               nn                         
+[c206] coverage hub6 (613 counted cells; '.' already clean):
+[c206] |                       nnnnn              
+[c206] |                    nn nnnnnn nnnnnn      
+[c206] |                   nnnnnnnnnnnnnnnnn      
+[c206] |                 nnnnnnnnnnnnnnnnnnn      
+[c206] |                nnnnnnnnnnnnnnnnnnnn      
+[c206] |                 nnnn nnnnnnn nnnnnnn     
+[c206] |                nnnnnnnnnnnnnnnnnnnnn     
+[c206] |                nnnnnnnnnnnnnnnnnnnnn     
+[c206] |               nnnnnnnnnnnnnnnnnnnn n     
+[c206] |                nnnnnnnnnnnnnnnnnnnnnn    
+[c206] |                 nnnnnnnnnnnnnnnnnnn n    
+[c206] |                 nnnnnnnnnnnnnnnnnn n n   
+[c206] |                  nnnnnnnnn nnnnn nn nn   
+[c206] |                  nnnnnnnnnnnnn nnnnnnn   
+[c206] |                  nnnnnnnnnnnnnnnnn nn n  
+[c206] |                  nnnnn nnnnnn nn nnnnnn  
+[c206] |                   nnnnnnnnnnnnnnnn nnnn  
+[c206] |                  nnn nnnnnnnn nnnnnnn nn 
+[c206] |                  nnnnnnnnnnnnnnn nn nnn  
+[c206] |                  n nnnnnn nnnnnnnnnnnn n 
+[c206] |                  nnnnnnnnnnnn nnn nnn n n
+[c206] |                 nnnnnnnn nnnnnnn nn nn nn
+[c206] |                  nnnnn nnn nn nnn nnnnnn 
+[c206] |                  nnnnnnnnnnnnnnnnnnnn n  
+[c206] |                  nnnnnnn nnn nnn nn nnn  
+[c206] |                  nn nn nnn nn nnnnnnn    
+[c206] |                     nnnn nnn nnn nnn     
+[c206] |                     nnnnnnnnnnnnnnn      
+[c206] |                     nnn nn nn nn nn      
+[c206] |                      nnnnnnnnnnnnn       
+[c206] |                      nn nnn nnn n        
+[c206] |                     nn nnn nn nn         
+[c206] |                      nn nnn nnn          
+[c206] |                     nn nnnnnnn           
+[c206] |                     nnnnnn nn            
+[c206] |                       n nn nn            
+[c206] |                          nnn             
+[c206] |                           n              
+[c206] coverage hub7 (1026 counted cells; '.' already clean):
+[c206] |                nn n                      
+[c206] |               nnnnnnn                    
+[c206] |              nn nnnnnnn                  
+[c206] |             nnnnnn nnnnnnn               
+[c206] |            nnnnn nnnnnnnn nn             
+[c206] |           n nnnnnnnnnnnnnnnnnnn          
+[c206] |          nnnnnnnnn nnnnnnnnnnn nn        
+[c206] |         n nnn nnnnnnnnnnn nnnnnnnn       
+[c206] |         nnn nnnnnnnn nnnnnnnnnnn n       
+[c206] |       nnnnnnnnn nnnnnnnnnnn nn nnn       
+[c206] |       nnnnnnn nnnnnnnn nnnnnnnnnnnn      
+[c206] |      nnn nnnnnnnnnnnnnnnnnnnn nn nn      
+[c206] |     nn nnnnnnnn nnnnnnnn nn nnnnnnn      
+[c206] |    nnnnnnn nnnnnnnnnnn nnnnnnnnnnn       
+[c206] |    n nnn nnnnnnnn nnnnnnnnnnn nn nn      
+[c206] |     nnnnnnnn nn nnnnnnnn nnnnnnnnnnn     
+[c206] |     nnnnnn nnnnnnnn nnnnnnnnnnn nn n     
+[c206] |     n nnnnnnnnnnn nnnnnnnn nn nnnnnn     
+[c206] |      nnnnnnn nnnnnnnn nn nnnnnnnn nn     
+[c206] |      nn nn nnnnnnnn nnnnnnnn nn nnnn     
+[c206] |       nnnnnnnn nnnnn nnnnn nnnnnnnnnn    
+[c206] |      nnnnnnn nnnnnnnn nnnnnnnnnnn nn     
+[c206] |      nn nnnnnnnn nn nnnnnnnn nnnnnnnn    
+[c206] |       nnnnnnnn nnnnnnnnnnnnnnnnnnnn n    
+[c206] |      nnnn nnnnnnnnnnn nnnnnnnnnnn nnn    
+[c206] |      nnnnnnnnnnn nnnnnnnnnnn nnnnnnnnn   
+[c206] |      nnnnnnnnn nnnnnnnn nnnnnnnnnnn nn   
+[c206] |      nnnnnnnnnnnnn nnnnnnnnnnn nnnnnnn   
+[c206] |      nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn    
+[c206] |      nnnnnnnnnnnnnnnnnnnn nnnnnn nnn     
+[c206] |      nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn     
+[c206] |      nnnnnn nnnnnnnnnnnnnnn nnnnnn       
+[c206] |      nnn nnnnnnnnnnn nnnnnnnnnnn n       
+[c206] |       nnnnnnnnnnnnnnnnnnnnnnn nnn        
+[c206] |         nnnnnnn nnnnnnnnnnnnnnn          
+[c206] |            nnnnnnnnnnnnnnnnnnn           
+[c206] |              nnnnnnnnnnnnnnn             
+[c206] |                nnnnnnnnnnn               
+[c206] |                   nnnnnnn                
+[c206] |                    nn n                  
+[c206] |                      n                   
+[c206] coverage hub8 (1026 counted cells; '.' already clean):
+[c206] |                   n                      
+[c206] |                  n n                     
+[c206] |                nnnnnn                    
+[c206] |              nnnnnnnnnn                  
+[c206] |              nn n nn n n                 
+[c206] |            nnnnnnnnnnnnnnn               
+[c206] |          nnnnnnnnnnnnnnnnnn              
+[c206] |         nnnnnnnnnnnnnnnnnnnnnnn          
+[c206] |        n nn n nn n nn n nnnnnnnnn        
+[c206] |      nnnnnnnnnnnnnnnnnnnnnnnnn nnnn      
+[c206] |    nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn     
+[c206] |    nnnnnnnnnnnnnnnnnnnnnnnnnn n nn n     
+[c206] |    nn n n nn n nnnnnnnnnnnnnnnnnnnnnn    
+[c206] |    nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn    
+[c206] |    nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn    
+[c206] |    nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn nnn    
+[c206] |     nn n n nnnnnnn nnnnnnnnnnnnnnnnnnn   
+[c206] |    nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn   
+[c206] |    nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn   
+[c206] |    nnnnnnnnnnnnnnnnnnnnnnnn nnnnnnnnnn   
+[c206] |    n nnnnnnn nnnnnnn nnnnnnn nn n n nn   
+[c206] |    nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn  
+[c206] |    nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn  
+[c206] |     nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn  
+[c206] |     nnn nnnnnnnnnnnnnn nnnnnnn nnnnnn n  
+[c206] |     nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn n 
+[c206] |     nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn 
+[c206] |      nnnnnnnnnnn nnnnnnnnnnnnnnnnnnnnnnn 
+[c206] |     nnnnn nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn 
+[c206] |     nn nnnnnnnnnnnnnnnnnnnnnnnnnn n n n  
+[c206] |     nnnnnnn n n nnnnnnnnnnnnnnnnnnnnnn   
+[c206] |     nnnn n n n nnnnn nnnn nnnnnnnnnn     
+[c206] |       nnn nnnnnnnnn nnnn nnnnnnnnn       
+[c206] |          nn nnnn nnnnnnnnnnnnnnnn        
+[c206] |            nn nnnnnnn nnnnnnnnnn         
+[c206] |              nnnnn nnnn nnnnnn           
+[c206] |                 nnnn nnnnnnn             
+[c206] |                   nnnnnnn n              
+[c206] |                     nn nnn               
+[c206] |                       nn                 
+[c206] coverage hub9 (916 counted cells; '.' already clean):
+[c206] |                      nn   nn n           
+[c206] |                    nnnnnnnnnnn           
+[c206] |                   nnnnnnnnn nnnn         
+[c206] |                  nnnnnn nnnnnnnn         
+[c206] |        n nnn    nnnnnnnnnn n nnnn        
+[c206] |        nnnHHHnnnnn nnnnnnnnnnnn nn       
+[c206] |      nnnnHHHHHnnnnnnnnnnnnn nnnnnn       
+[c206] |        nnHHHHHnnnnnnnnnnnnnnnnnnn n      
+[c206] |     n nnnHHHHHnnnnnnnnnnnn nnnnnnnn      
+[c206] |     nn nnnHHHnnnnnn nn nnnnnnnnn nnn     
+[c206] |    n nnnnnnnnnnnnnnnnnnnnnnn nnnnnn      
+[c206] |    nnnnnnnHHHnnnnnnn n nnnnnnnnnn nn     
+[c206] |   nn nnnnHHHHnnnnnnnnnnnnn nnnnnnnn      
+[c206] |   nnnnnnnHHHHHnnnnn nn nnnnnnnnn nnnn    
+[c206] |  nn nnnnnHHHHnnnnnnnnnnnn nn nnnnnnnn    
+[c206] |  nnnnnn nnHHHnnnnnnnn nnnnnnnnn nn nnn   
+[c206] |  n nnnnnnnnnnnn nnnn n nnnn nnnnnnnnn n  
+[c206] |   nnnnnnnnnnnnnnnnn nnn nnnnnnnnn nnnnn  
+[c206] |    nnnnnnnnnnnn  n nnn nnn nn nnnnnnnn n 
+[c206] |    nnnnnnnnnnnnnn  nn nnnnnnnnnn nnnnnn  
+[c206] |     nnnnnnnnn nnnnnnnn n nnn nnnnnnnn n  
+[c206] |     nnnnnnnnnnnnnnnn n  nnnnnnn nnnnnn   
+[c206] |      nnnnnn nnnnnnnnnnn nn nnnnnnnnn n   
+[c206] |      nnn nnnnnnnnnn nnnnnnnnn nn nnnn    
+[c206] |       nnnnnnnn nnnnnnnnnn nnnnnnnnn n    
+[c206] |       n nnnnnnnnn nnnnnnnnnnnnn nnnn     
+[c206] |        nnnnnn nnnnnnnnnn nnnnnnnnn n     
+[c206] |         nnnnnnnnnnn nnnnnnnnnn nnnn      
+[c206] |         nnn nnnnnnnnnnn nn nnnnnnn       
+[c206] |          nnnnnnnnn nnnnnnnnnn nnnn       
+[c206] |          n nn nnnnnnnnnnn nnnnnnn        
+[c206] |           nnnnnnn nnnnnnnnnn n           
+[c206] |            n nnnnnn                      
+[c206] RESULT planet=verdance hot_stands=11 hot_cells=92 hot_pieces=17477 hot_unreachable=0 hot_stranded_cells=0 cold_cells=0 cold_pieces=0 cold_unreachable=0 cold_stranded_cells=0 empty_cells=0 los_blocked=0 (53861 ms)
+[c206] END 65014 ms
+rc=0
