@@ -1,0 +1,21 @@
+{
+ "bytes": 2914320,
+ "carry": {
+  "parts": 0.228685548305486
+ },
+ "cubes": [
+  4.59189672320146,
+  3
+ ],
+ "cycles": 100,
+ "drift": [],
+ "end_vs_base": [],
+ "first_drift_cycle": -1,
+ "ms": 13413,
+ "parts": [
+  5.37,
+  2
+ ],
+ "slot": 0,
+ "warmup_changes": []
+}
