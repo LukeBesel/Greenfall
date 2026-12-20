@@ -801,3 +801,152 @@ func test_c223_ownership_under_hub_order_rotation() -> void:
 	for r: String in rows:
 		print("[c223] order " + r)
 	await get_tree().process_frame
+
+
+# ---------------------------------------------------------------- C224 -------------------------
+
+## Shoreline fragments: per shipped hub, the connected pieces of junk-carrying lake inside the
+## hub's counted ball or its Skimmer disc. For each piece: is any of it in the hub's own Skimmer
+## disc (the only Skimmers that can ever be eligible: opus/O149), does the production search
+## (SphereCrew._free_target, role "skim") really hand out every disc cell of it, does a route
+## exist, and does the bale get a land drop linked to the hub's depot (_shore_slot).
+func test_c224_shoreline_fragments_and_home_skimmers() -> void:
+	var keep: Array = [GameState.orbit, GameState.flags, SphereCrew.active]
+	GameState.orbit = {}
+	var orphan_total: int = 0
+	var undrained_total: int = 0
+	var bad_drop_total: int = 0
+	var no_route_total: int = 0
+	for pid: String in T.PLANETS:
+		var t0: int = Time.get_ticks_msec()
+		var g: OrbitPlanet = await _globe(pid)
+		var grid: SphereGrid = g.grid
+		var cells := SphereCells.new(grid.cell_count())
+		cells.state = g.cells.state.duplicate()
+		cells.junk = g.cells.junk.duplicate()
+		cells.flags = g.cells.flags.duplicate()
+		var hubs := PackedInt32Array()
+		for site: Dictionary in g.sites:
+			hubs.append(int(site["cell"]))
+		var crew: SphereCrew = T.bare_crew(grid, cells, hubs, pid)
+		add_child(crew)
+		crew.set_process(false)
+		crew.set_physics_process(false)
+		var lim: float = crew.region_m()
+		var frags: int = 0
+		var frag_cells: int = 0
+		var orphans: int = 0         # fragments with no cell in the hub's disc
+		var orphan_cells: int = 0
+		var partial: int = 0         # fragments partly outside the disc
+		var partial_out_cells: int = 0
+		var tiny: int = 0            # fragments of 1-3 cells
+		var drained: int = 0
+		var expected: int = 0
+		var undrained: int = 0
+		var calls: int = 0
+		var drop_tests: int = 0
+		var bad_drop: int = 0
+		var far_shore: int = 0       # drop came from the fallback (no linked shore within 12 rings)
+		var no_route: int = 0
+		var worst_drop_m: float = 0.0
+		var worst_row: String = ""
+		for hub: int in hubs:
+			var ball: Dictionary = T.bfs(grid, hub, COUNT_RINGS)
+			var disc: Dictionary = T.disc_flood(grid, hub, lim)
+			var wet: Dictionary = {}
+			for c: int in ball:
+				if cells.state[c] == 5 and cells.junk[c] > SphereCells.CLEAN_LEFT:
+					wet[c] = true
+			for c: int in disc:
+				if cells.state[c] == 5 and cells.junk[c] > SphereCells.CLEAN_LEFT:
+					wet[c] = true
+			var comps: Array[PackedInt32Array] = T.components(grid, wet)
+			var want: Dictionary = {}
+			var comp_of: Dictionary = {}
+			for ci: int in comps.size():
+				var comp: PackedInt32Array = comps[ci]
+				frags += 1
+				frag_cells += comp.size()
+				if comp.size() <= 3:
+					tiny += 1
+				var inside: int = 0
+				for c: int in comp:
+					comp_of[c] = ci
+					if disc.has(c):
+						inside += 1
+						want[c] = true
+				if inside == 0:
+					orphans += 1
+					orphan_cells += comp.size()
+					if worst_row == "":
+						worst_row = "hub %d: fragment of %d cells at %.0f m, none in the %.0f m disc" % [hub, comp.size(), grid.distance_m(comp[0], hub), lim]
+				elif inside < comp.size():
+					partial += 1
+					partial_out_cells += comp.size() - inside
+			expected += want.size()
+			# Drain with the production search, the way a lone Skimmer would (hint = last pickup).
+			var from: int = hub
+			var got: Dictionary = {}
+			var per_comp_first: Dictionary = {}
+			while true:
+				crew._empty_work.clear()
+				var c: int = crew._free_target(from, hub, lim, "skim")
+				calls += 1
+				if c < 0 and from != hub:
+					from = hub
+					continue
+				if c < 0:
+					break
+				if got.has(c) or not want.has(c):
+					undrained += 1  # a cell outside the model, or handed out twice
+					break
+				got[c] = true
+				if not per_comp_first.has(comp_of[c]):
+					per_comp_first[comp_of[c]] = c
+				cells.junk[c] = 0.0
+				from = c
+			drained += got.size()
+			for c: int in want:
+				if not got.has(c):
+					undrained += 1
+			# One route and one drop per fragment (its first pickup), plus the farthest cell.
+			for ci: Variant in per_comp_first:
+				var c: int = per_comp_first[ci]
+				var far: int = c
+				for k: int in comps[int(ci)]:
+					if want.has(k) and grid.distance_m(k, hub) > grid.distance_m(far, hub):
+						far = k
+				for cell: int in [c, far]:
+					drop_tests += 1
+					if crew._land_route(hub, cell, "skim").is_empty():
+						no_route += 1
+					var near: bool = false
+					for k: int in grid.cells_around(cell, SphereCrew.SHORE_RINGS):
+						if not crew.blocked.has(k) and not crew._no_land_way(k) and crew.can_haul(hub, k):
+							near = true
+							break
+					if not near:
+						far_shore += 1
+					var slot: Vector3 = crew._shore_slot(cell, hub)
+					var sc: int = grid.cell_at(slot)
+					var dm: float = grid.distance_m(sc, cell)
+					if dm > worst_drop_m:
+						worst_drop_m = dm
+					if cells.state[sc] == 5 or crew._no_land_way(sc) or not crew.can_haul(hub, sc):
+						bad_drop += 1
+		print("[c224] %s: hubs %d, Skimmer disc %.0f m; fragments %d (%d cells; %d of 1-3 cells); wholly outside the hub's disc %d (%d cells); partly outside %d (%d cells outside); disc cells expected %d, handed out by _free_target %d in %d calls, missed or wrong %d; route+drop probes %d: no route %d, drop not on linked land %d, no linked shore within %d rings (fallback) %d, farthest drop %.0f m from the pickup; %s; %d ms" % [
+			pid, hubs.size(), lim, frags, frag_cells, tiny, orphans, orphan_cells, partial, partial_out_cells, expected, drained, calls, undrained,
+			drop_tests, no_route, bad_drop, SphereCrew.SHORE_RINGS, far_shore, worst_drop_m, worst_row if worst_row != "" else "no orphan fragment", Time.get_ticks_msec() - t0])
+		orphan_total += orphans
+		undrained_total += undrained
+		bad_drop_total += bad_drop
+		no_route_total += no_route
+		crew.queue_free()
+	GameState.orbit = keep[0]
+	GameState.flags = keep[1]
+	SphereCrew.active = keep[2]
+	await get_tree().process_frame
+	print("[c224] fragments with no eligible home Skimmer (all planets): %d" % orphan_total)
+	assert_eq(undrained_total, 0, "the Skimmer search hands out exactly the junk lake cells of its disc")
+	assert_eq(no_route_total, 0, "a Skimmer route exists to every fragment")
+	assert_eq(bad_drop_total, 0, "every fragment's bale drop is on land linked to its hub")
