@@ -193,3 +193,21 @@ func test_poor_backup_never_goes_negative() -> void:
 	assert_eq(Homeward.drive(), 5)
 	assert_true(_cubes() >= 0.0 and _parts() >= 0.0, "no negative balance")
 	assert_true(_cubes() <= 50.5 and _parts() <= 2.5, "never more than the backup held")
+
+
+## Two purchases back to back (Mk V then Mk VI), newest damaged: .bak holds the Mk V payment,
+## the receipt names Mk VI. Exactly the Mk VI price is owed, Mk V is not charged twice.
+func test_two_drives_back_to_back_charges_only_the_last() -> void:
+	_fund(100.0, 7.0)
+	assert_true(SaveManager.save_game(false))
+	assert_true(Homeward.buy_drive())
+	var after_v := [_cubes(), _parts()]
+	var cost6: Dictionary = _fund(0.0, 0.0)
+	assert_true(Homeward.buy_drive(), "Mk VI")
+	var paid := [_cubes(), _parts()]
+	_damage_newest()
+	_continue()
+	gut.p(_line("two drives (after V %.0f/%.0f, after VI %.0f/%.0f, VI cost %s)" % [after_v[0], after_v[1], paid[0], paid[1], cost6]))
+	assert_eq(Homeward.drive(), 6)
+	assert_true(_cubes() <= paid[0] + 0.5 and _parts() <= paid[1] + 0.5, "the Mk VI price is not handed back")
+	assert_true(_cubes() >= paid[0] - 0.5 and _parts() >= paid[1] - 0.5, "Mk V is not charged a second time")

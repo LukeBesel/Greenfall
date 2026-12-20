@@ -1,0 +1,67 @@
+diff --git a/autoload/SaveManager.gd b/autoload/SaveManager.gd
+index d4a4bc8..df968a1 100644
+--- a/autoload/SaveManager.gd
++++ b/autoload/SaveManager.gd
+@@ -360,6 +360,7 @@ func load_game() -> bool:
+ 			DirAccess.copy_absolute(path, newer)
+ 		push_warning("[save] %s is from a newer version (%d > %d): a copy stays as %s" % [path, int(d["version"]), GameState.SAVE_VERSION, newer.get_file()])
+ 	GameState.from_dict(migrate(d))
++	Homeward.settle_paid_drive()
+ 	CradleMode.CampaignParts.restore(d)
+ 	Pace.sync_flags()  # [pace]
+ 	EventBus.game_loaded.emit()
+diff --git a/systems/cradle_mode.gd b/systems/cradle_mode.gd
+index 85d97fa..f027fed 100644
+--- a/systems/cradle_mode.gd
++++ b/systems/cradle_mode.gd
+@@ -161,6 +161,8 @@ static func from_dict(d: Dictionary) -> Dictionary:
+ 		p[Pace.HAND_PRESS] = d[Pace.HAND_PRESS]
+ 	if d.get("travel_upgrades") is Dictionary:
+ 		p["travel_upgrades"] = d["travel_upgrades"].duplicate(true)
++	if d.get(Homeward.PAID_DRIVE) is Dictionary:
++		p[Homeward.PAID_DRIVE] = d[Homeward.PAID_DRIVE].duplicate(true)
+ 	var wallet := CampaignParts.receipt(d)
+ 	if not wallet.is_empty():
+ 		p[CampaignParts.KEY] = wallet
+diff --git a/systems/homeward.gd b/systems/homeward.gd
+index b455c75..594da5b 100644
+--- a/systems/homeward.gd
++++ b/systems/homeward.gd
+@@ -888,6 +888,8 @@ static func _pay_drive(tier: int, cost: Dictionary) -> bool:
+ 	var paid := SaveManager.save_game()
+ 	CradleMode.profile.erase("pending_drive")
+ 	if paid:
++		# Keep the receipt: the world can still load its older .bak (a damaged newest slot file).
++		CradleMode.profile[PAID_DRIVE] = {"tier": tier, "slot": SaveManager.slot, "token": token, "cost": cost.duplicate()}
+ 		return true
+ 	# A refused write must not spend a balance or count a refund as income.
+ 	if carry == null:
+@@ -910,6 +912,28 @@ static func _pay_drive(tier: int, cost: Dictionary) -> bool:
+ 	return false
+ 
+ 
++const PAID_DRIVE := "paid_drive"
++
++
++## A world that loads a checkpoint from before the last drive payment (load_game's .bak fallback)
++## pays that price again: the profile keeps the drive either way. Call before the shared Parts
++## wallet is restored, which replaces the world's Parts with the newer receipt when it applies.
++static func settle_paid_drive() -> void:
++	var r: Variant = CradleMode.profile.get(PAID_DRIVE)
++	if not (r is Dictionary) or int(r.get("slot", -1)) != SaveManager.slot or drive() < int(r.get("tier", 99)):
++		return
++	if GameState.flags.get("drive_payment") == r.get("token") or not (r.get("cost") is Dictionary):
++		return
++	for k: String in r.cost:
++		var id := _cur(k)
++		var have := GameState.get_currency(id)
++		var price := BigNum.from_float(float(r.cost[k]))
++		GameState.spend(id, price if have.gte(price) else have)
++	GameState.flags["drive_payment"] = r.token
++	GameState.stats["drive_tier"] = float(r.tier)
++	GameState.inc_stat("drive_upgrades")
++
++
+ static func cost_text(cost: Dictionary) -> String:
+ 	var bits: Array[String] = []
+ 	for k: String in cost:
