@@ -1,0 +1,163 @@
+# X002 raw [x002] lines, base 6762a034 (tag = case; fix_* = with O222_sled_in_save.diff applied in a disposable copy)
+## ochre_islet (ochre islet ) root=/home/claude/x002
+[x002] planet ochre, sled tier 1, hover_water before jets true
+[x002] islet cell 19856 (10 cells)
+[x002] islet: start on land 90 m away across water
+[x002] reached target in 3.7 s
+[x002] before_save {"accel":6.0,"alt":1.31,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"islet","cubes":0.0,"decel":4.5,"dirh":[0.215498,0.968804,-0.122393,1.314],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":27.6,"speed_mult":3.0,"tag":"before_save","turn":3.5,"water":false}
+[x002] saved true
+[x002] after_save {"accel":6.0,"alt":1.31,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"islet","cubes":0.0,"decel":4.5,"dirh":[0.215498,0.968804,-0.122393,1.314],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":27.6,"speed_mult":3.0,"tag":"after_save","turn":3.5,"water":false}
+[x002] read planet ochre, sled tier 1, jets lv 0
+[x002] loaded {"accel":15.0,"alt":0.0,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":4.0,"carried":[777001.0,777002.0,777003.0],"case":"islet","cubes":0.0,"decel":20.0,"dirh":[0.215498,0.968804,-0.122393,0.0],"fill":0.0,"hover_water":false,"mounted":false,"ride_height":0.0,"ride_prompt":"","sled_child_of_lumi":false,"sled_d":1385,"speed":0.0,"speed_mult":1.0,"tag":"loaded","turn":10.0,"water":false}
+[x002] islet: moved 34.0 m from the load spot in 20.0 s, rescued false
+[x002] load spot dry component: 10 cells, home pad in it false
+[x002] islet sweep: reached dry land off the islet false; ends on islet true
+[x002] islet escape sweep: 48 tries x 6 s, ever in water false, max distance from the load spot 60.1 m, left true, rescued-by-now false, sled 1393 m away, carried [777001.0, 777002.0, 777003.0]
+[x002] escape {"accel":15.0,"alt":0.0,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":4.0,"carried":[777001.0,777002.0,777003.0],"case":"islet","cubes":0.0,"decel":20.0,"dirh":[0.202236,0.971817,-0.121131,0.001],"fill":0.0,"hover_water":false,"mounted":false,"nearest_land_m":8,"rescued":false,"ride_height":0.0,"sled_child_of_lumi":false,"sled_d":1393,"sled_from_lumi_at_load_m":1385,"speed":0.0,"speed_mult":1.0,"t_out_s":-1.0,"tag":"after_escape","turn":10.0,"walked_m":0,"water":false}
+## ochre_lake (ochre lake ) root=/home/claude/x002
+[x002] planet ochre, sled tier 1, hover_water before jets true
+[x002] lake target cell 109457, 12 hops from land, 587 m from home
+[x002] start on shore 193 m from the lake centre (shore cell 173 m from it), water=false
+[x002] reached target in 7.4 s
+[x002] before_save {"accel":6.0,"alt":0.77,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"lake","cubes":0.0,"decel":4.5,"dirh":[0.077074,0.282599,-0.956137,0.774],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":27.2,"speed_mult":3.0,"tag":"before_save","turn":3.5,"water":true}
+[x002] saved true
+[x002] after_save {"accel":6.0,"alt":0.77,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"lake","cubes":0.0,"decel":4.5,"dirh":[0.077074,0.282599,-0.956137,0.774],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":27.2,"speed_mult":3.0,"tag":"after_save","turn":3.5,"water":true}
+[x002] read planet ochre, sled tier 1, jets lv 0
+[x002] loaded {"accel":15.0,"alt":0.0,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":4.0,"carried":[777001.0,777002.0,777003.0],"case":"lake","cubes":0.0,"decel":20.0,"dirh":[0.077074,0.282599,-0.956137,0.0],"fill":0.0,"hover_water":false,"mounted":false,"ride_height":0.0,"ride_prompt":"","sled_child_of_lumi":false,"sled_d":580,"speed":0.0,"speed_mult":1.0,"tag":"loaded","turn":10.0,"water":true}
+[x002] escape {"accel":15.0,"alt":0.29,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":4.0,"carried":[777001.0,777002.0,777003.0],"case":"lake","cubes":0.0,"decel":20.0,"dirh":[0.117768,0.192722,-0.974161,0.287],"fill":0.0,"hover_water":false,"mounted":false,"nearest_land_m":165,"rescued":false,"ride_height":0.0,"sled_child_of_lumi":false,"sled_d":621,"sled_from_lumi_at_load_m":580,"speed":2.5,"speed_mult":1.0,"t_out_s":21.4,"tag":"after_escape","turn":10.0,"walked_m":156,"water":false}
+## rime_islet (rime islet ) root=/home/claude/x002
+[x002] planet rime, sled tier 1, hover_water before jets true
+[x002] islet cell 224806 (30 cells)
+[x002] islet: start on land 120 m away across water
+[x002] reached target in 4.8 s
+[x002] before_save {"accel":6.0,"alt":0.8,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"islet","cubes":0.0,"decel":4.5,"dirh":[0.515473,-0.539916,0.665415,0.804],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":27.4,"speed_mult":3.0,"tag":"before_save","turn":3.5,"water":false}
+[x002] saved true
+[x002] after_save {"accel":6.0,"alt":0.8,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"islet","cubes":0.0,"decel":4.5,"dirh":[0.515473,-0.539916,0.665415,0.804],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":27.4,"speed_mult":3.0,"tag":"after_save","turn":3.5,"water":false}
+[x002] read planet rime, sled tier 1, jets lv 0
+[x002] loaded {"accel":15.0,"alt":0.0,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":4.0,"carried":[777001.0,777002.0,777003.0],"case":"islet","cubes":0.0,"decel":20.0,"dirh":[0.515473,-0.539916,0.665415,0.0],"fill":0.0,"hover_water":false,"mounted":false,"ride_height":0.0,"ride_prompt":"","sled_child_of_lumi":false,"sled_d":909,"speed":0.0,"speed_mult":1.0,"tag":"loaded","turn":10.0,"water":false}
+[x002] islet: moved 61.5 m from the load spot in 20.0 s, rescued false
+[x002] load spot dry component: 30 cells, home pad in it false
+[x002] islet sweep: reached dry land off the islet false; ends on islet true
+[x002] islet escape sweep: 48 tries x 6 s, ever in water false, max distance from the load spot 70.6 m, left true, rescued-by-now false, sled 928 m away, carried [777001.0, 777002.0, 777003.0]
+[x002] escape {"accel":15.0,"alt":0.0,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":4.0,"carried":[777001.0,777002.0,777003.0],"case":"islet","cubes":0.0,"decel":20.0,"dirh":[0.518507,-0.526959,0.673398,-0.001],"fill":0.0,"hover_water":false,"mounted":false,"nearest_land_m":8,"rescued":false,"ride_height":0.0,"sled_child_of_lumi":false,"sled_d":928,"sled_from_lumi_at_load_m":909,"speed":0.0,"speed_mult":1.0,"t_out_s":-1.0,"tag":"after_escape","turn":10.0,"walked_m":0,"water":false}
+## rime_lake (rime lake ) root=/home/claude/x002
+[x002] planet rime, sled tier 1, hover_water before jets true
+[x002] lake target cell 222809, 13 hops from land, 823 m from home
+[x002] start on shore 221 m from the lake centre (shore cell 201 m from it), water=false
+[x002] reached target in 8.5 s
+[x002] before_save {"accel":6.0,"alt":1.13,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"lake","cubes":0.0,"decel":4.5,"dirh":[0.499061,-0.616003,0.60949,1.133],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":27.6,"speed_mult":3.0,"tag":"before_save","turn":3.5,"water":true}
+[x002] saved true
+[x002] after_save {"accel":6.0,"alt":1.13,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"lake","cubes":0.0,"decel":4.5,"dirh":[0.499061,-0.616003,0.60949,1.133],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":27.6,"speed_mult":3.0,"tag":"after_save","turn":3.5,"water":true}
+[x002] read planet rime, sled tier 1, jets lv 0
+[x002] loaded {"accel":15.0,"alt":0.0,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":4.0,"carried":[777001.0,777002.0,777003.0],"case":"lake","cubes":0.0,"decel":20.0,"dirh":[0.499061,-0.616003,0.60949,0.0],"fill":0.0,"hover_water":false,"mounted":false,"ride_height":0.0,"ride_prompt":"","sled_child_of_lumi":false,"sled_d":817,"speed":0.0,"speed_mult":1.0,"tag":"loaded","turn":10.0,"water":true}
+[x002] escape {"accel":15.0,"alt":0.27,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":4.0,"carried":[777001.0,777002.0,777003.0],"case":"lake","cubes":0.0,"decel":20.0,"dirh":[0.54241,-0.622322,0.564364,0.275],"fill":0.0,"hover_water":false,"mounted":false,"nearest_land_m":193,"rescued":false,"ride_height":0.0,"sled_child_of_lumi":false,"sled_d":640,"sled_from_lumi_at_load_m":817,"speed":2.5,"speed_mult":1.0,"t_out_s":25.2,"tag":"after_escape","turn":10.0,"walked_m":184,"water":false}
+## anvil_islet (anvil islet --x002-r=5000) root=/home/claude/x002
+[x002] planet anvil, sled tier 1, hover_water before jets true
+[x002] islet cell 8292 (3 cells)
+[x002] islet: start on land 120 m away across water
+[x002] reached target in 4.8 s
+[x002] before_save {"accel":6.0,"alt":0.79,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"islet","cubes":0.0,"decel":4.5,"dirh":[0.930052,-0.295016,0.219017,0.792],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":27.2,"speed_mult":3.0,"tag":"before_save","turn":3.5,"water":false}
+[x002] saved true
+[x002] after_save {"accel":6.0,"alt":0.79,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"islet","cubes":0.0,"decel":4.5,"dirh":[0.930052,-0.295016,0.219017,0.792],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":27.2,"speed_mult":3.0,"tag":"after_save","turn":3.5,"water":false}
+[x002] read planet anvil, sled tier 1, jets lv 0
+[x002] loaded {"accel":15.0,"alt":0.0,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":4.0,"carried":[777001.0,777002.0,777003.0],"case":"islet","cubes":0.0,"decel":20.0,"dirh":[0.930052,-0.295016,0.219017,0.0],"fill":0.0,"hover_water":false,"mounted":false,"ride_height":0.0,"ride_prompt":"","sled_child_of_lumi":false,"sled_d":1981,"speed":0.0,"speed_mult":1.0,"tag":"loaded","turn":10.0,"water":false}
+[x002] islet: moved 24.5 m from the load spot in 20.0 s, rescued false
+[x002] load spot dry component: 3 cells, home pad in it false
+[x002] islet sweep: reached dry land off the islet false; ends on islet true
+[x002] islet escape sweep: 48 tries x 6 s, ever in water false, max distance from the load spot 29.9 m, left false, rescued-by-now false, sled 1984 m away, carried [777001.0, 777002.0, 777003.0]
+[x002] escape {"accel":15.0,"alt":0.0,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":4.0,"carried":[777001.0,777002.0,777003.0],"case":"islet","cubes":0.0,"decel":20.0,"dirh":[0.931416,-0.293648,0.215023,0.001],"fill":0.0,"hover_water":false,"mounted":false,"nearest_land_m":8,"rescued":false,"ride_height":0.0,"sled_child_of_lumi":false,"sled_d":1984,"sled_from_lumi_at_load_m":1981,"speed":0.0,"speed_mult":1.0,"t_out_s":-1.0,"tag":"after_escape","turn":10.0,"walked_m":0,"water":false}
+## anvil_lake (anvil lake ) root=/home/claude/x002
+[x002] planet anvil, sled tier 1, hover_water before jets true
+[x002] lake target cell 435167, 3 hops from land, 743 m from home
+[x002] start on shore 64 m from the lake centre (shore cell 44 m from it), water=false
+[x002] reached target in 3.3 s
+[x002] before_save {"accel":6.0,"alt":1.04,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"lake","cubes":0.0,"decel":4.5,"dirh":[0.503168,-0.861526,0.067776,1.042],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":27.6,"speed_mult":3.0,"tag":"before_save","turn":3.5,"water":true}
+[x002] saved true
+[x002] after_save {"accel":6.0,"alt":1.04,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"lake","cubes":0.0,"decel":4.5,"dirh":[0.503168,-0.861526,0.067776,1.042],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":27.6,"speed_mult":3.0,"tag":"after_save","turn":3.5,"water":true}
+[x002] read planet anvil, sled tier 1, jets lv 0
+[x002] loaded {"accel":15.0,"alt":0.0,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":4.0,"carried":[777001.0,777002.0,777003.0],"case":"lake","cubes":0.0,"decel":20.0,"dirh":[0.503168,-0.861527,0.067776,0.0],"fill":0.0,"hover_water":false,"mounted":false,"ride_height":0.0,"ride_prompt":"","sled_child_of_lumi":false,"sled_d":745,"speed":0.0,"speed_mult":1.0,"tag":"loaded","turn":10.0,"water":true}
+[x002] escape {"accel":15.0,"alt":0.23,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":4.0,"carried":[777001.0,777002.0,777003.0],"case":"lake","cubes":0.0,"decel":20.0,"dirh":[0.50588,-0.859368,0.074649,0.229],"fill":0.0,"hover_water":false,"mounted":false,"nearest_land_m":36,"rescued":false,"ride_height":0.0,"sled_child_of_lumi":false,"sled_d":732,"sled_from_lumi_at_load_m":745,"speed":2.4,"speed_mult":1.0,"t_out_s":4.1,"tag":"after_escape","turn":10.0,"walked_m":27,"water":false}
+## anvil_islet_jets (anvil islet --x002-r=5000 --x002-jets) root=/home/claude/x002
+[x002] planet anvil, sled tier 1, hover_water before jets true
+[x002] jets owned: stat hover_water 1.0
+[x002] islet cell 8292 (3 cells)
+[x002] islet: start on land 120 m away across water
+[x002] reached target in 4.8 s
+[x002] before_save {"accel":6.0,"alt":0.79,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"islet","cubes":0.0,"decel":4.5,"dirh":[0.930052,-0.295016,0.219017,0.792],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":27.2,"speed_mult":3.0,"tag":"before_save","turn":3.5,"water":false}
+[x002] saved true
+[x002] after_save {"accel":6.0,"alt":0.79,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"islet","cubes":0.0,"decel":4.5,"dirh":[0.930052,-0.295016,0.219017,0.792],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":27.2,"speed_mult":3.0,"tag":"after_save","turn":3.5,"water":false}
+[x002] read planet anvil, sled tier 1, jets lv 1
+[x002] loaded {"accel":15.0,"alt":0.0,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":4.0,"carried":[777001.0,777002.0,777003.0],"case":"islet","cubes":0.0,"decel":20.0,"dirh":[0.930052,-0.295016,0.219017,0.0],"fill":0.0,"hover_water":true,"mounted":false,"ride_height":0.0,"ride_prompt":"","sled_child_of_lumi":false,"sled_d":1981,"speed":0.0,"speed_mult":1.0,"tag":"loaded","turn":10.0,"water":false}
+[x002] islet: moved 81.0 m from the load spot in 20.0 s, rescued false
+[x002] load spot dry component: 3 cells, home pad in it false
+[x002] islet sweep: reached dry land off the islet true; ends on islet false
+[x002] islet escape sweep: 48 tries x 6 s, ever in water true, max distance from the load spot 535.5 m, left true, rescued-by-now true, sled 1869 m away, carried [777001.0, 777002.0, 777003.0]
+[x002] escape {"accel":15.0,"alt":-0.01,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":4.0,"carried":[777001.0,777002.0,777003.0],"case":"islet","cubes":0.0,"decel":20.0,"dirh":[0.925464,-0.323063,0.197854,-0.011],"fill":0.0,"hover_water":true,"mounted":false,"nearest_land_m":8,"rescued":false,"ride_height":0.0,"sled_child_of_lumi":false,"sled_d":1869,"sled_from_lumi_at_load_m":1981,"speed":0.9,"speed_mult":1.0,"t_out_s":-1.0,"tag":"after_escape","turn":10.0,"walked_m":0,"water":true}
+## tidewell_lake (tidewell lake ) root=/home/claude/x002
+[x002] planet tidewell, sled tier 1, hover_water before jets true
+[x002] lake target cell 183577, 8 hops from land, 888 m from home
+[x002] start on shore 148 m from the lake centre (shore cell 128 m from it), water=false
+[x002] reached target in 6.1 s
+[x002] before_save {"accel":6.0,"alt":0.82,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"lake","cubes":0.0,"decel":4.5,"dirh":[0.740646,-0.542302,-0.396676,0.82],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":27.1,"speed_mult":3.0,"tag":"before_save","turn":3.5,"water":true}
+[x002] saved true
+[x002] after_save {"accel":6.0,"alt":0.82,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"lake","cubes":0.0,"decel":4.5,"dirh":[0.740646,-0.542302,-0.396676,0.82],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":27.1,"speed_mult":3.0,"tag":"after_save","turn":3.5,"water":true}
+[x002] read planet tidewell, sled tier 1, jets lv 0
+[x002] loaded {"accel":15.0,"alt":0.0,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":4.0,"carried":[777001.0,777002.0,777003.0],"case":"lake","cubes":0.0,"decel":20.0,"dirh":[0.740646,-0.542302,-0.396676,0.0],"fill":0.0,"hover_water":false,"mounted":false,"ride_height":0.0,"ride_prompt":"","sled_child_of_lumi":false,"sled_d":876,"speed":0.0,"speed_mult":1.0,"tag":"loaded","turn":10.0,"water":true}
+[x002] escape {"accel":15.0,"alt":0.28,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":4.0,"carried":[777001.0,777002.0,777003.0],"case":"lake","cubes":0.0,"decel":20.0,"dirh":[0.709468,-0.576178,-0.4058,0.281],"fill":0.0,"hover_water":false,"mounted":false,"nearest_land_m":120,"rescued":false,"ride_height":0.0,"sled_child_of_lumi":false,"sled_d":773,"sled_from_lumi_at_load_m":876,"speed":2.5,"speed_mult":1.0,"t_out_s":15.4,"tag":"after_escape","turn":10.0,"walked_m":111,"water":false}
+## tidewell_camp_lake (tidewell lake --orbit-planet-hop=0 --x002-wait-planet=tidewell) root=/home/claude/x002
+[x002] travel_to_planet(tidewell) -> true
+[x002] planet tidewell, sled tier 1, hover_water before jets true
+[x002] lake target cell 171188, 8 hops from land, 597 m from home
+[x002] start on shore 146 m from the lake centre (shore cell 126 m from it), water=false
+[x002] reached target in 35.8 s
+[x002] before_save {"accel":6.0,"alt":0.82,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"lake","cubes":5000.0,"decel":4.5,"dirh":[0.188705,-0.889522,-0.416102,0.818],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":27.3,"speed_mult":3.0,"tag":"before_save","turn":3.5,"water":true}
+[x002] saved true
+[x002] after_save {"accel":6.0,"alt":0.82,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"lake","cubes":5000.0,"decel":4.5,"dirh":[0.188705,-0.889522,-0.416102,0.818],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":27.3,"speed_mult":3.0,"tag":"after_save","turn":3.5,"water":true}
+[x002] read planet tidewell, sled tier 1, jets lv 0
+[x002] loaded {"accel":15.0,"alt":0.0,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":4.0,"carried":[777001.0,777002.0,777003.0],"case":"lake","cubes":5000.0,"decel":20.0,"dirh":[0.188705,-0.889522,-0.416102,0.0],"fill":0.0,"hover_water":true,"mounted":false,"ride_height":0.0,"ride_prompt":"","sled_child_of_lumi":false,"sled_d":818,"speed":0.0,"speed_mult":1.0,"tag":"loaded","turn":10.0,"water":true}
+[x002] escape {"accel":15.0,"alt":0.17,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":4.0,"carried":[777001.0,777002.0,777003.0],"case":"lake","cubes":5037.94999957085,"decel":20.0,"dirh":[0.232946,-0.874906,-0.424589,0.17],"fill":0.0,"hover_water":true,"mounted":false,"nearest_land_m":118,"rescued":false,"ride_height":0.0,"sled_child_of_lumi":false,"sled_d":712,"sled_from_lumi_at_load_m":818,"speed":11.4,"speed_mult":1.0,"t_out_s":7.2,"tag":"after_escape","turn":10.0,"walked_m":110,"water":false}
+## fix_ochre_islet (ochre islet ) root=/home/claude/x002fix
+[x002] planet ochre, sled tier 1, hover_water before jets true
+[x002] islet cell 19856 (10 cells)
+[x002] islet: start on land 90 m away across water
+[x002] reached target in 3.7 s
+[x002] before_save {"accel":6.0,"alt":1.31,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"islet","cubes":0.0,"decel":4.5,"dirh":[0.215498,0.968804,-0.122393,1.314],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":27.6,"speed_mult":3.0,"tag":"before_save","turn":3.5,"water":false}
+[x002] saved true
+[x002] after_save {"accel":6.0,"alt":1.31,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"islet","cubes":0.0,"decel":4.5,"dirh":[0.215498,0.968804,-0.122393,1.314],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":27.6,"speed_mult":3.0,"tag":"after_save","turn":3.5,"water":false}
+[x002] read planet ochre, sled tier 1, jets lv 0
+[x002] loaded {"accel":15.0,"alt":0.0,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":4.0,"carried":[777001.0,777002.0,777003.0],"case":"islet","cubes":0.0,"decel":20.0,"dirh":[0.215498,0.968804,-0.122393,0.0],"fill":0.0,"hover_water":false,"mounted":false,"ride_height":0.0,"ride_prompt":"Ride the hover-sled","sled_child_of_lumi":false,"sled_d":0,"speed":0.0,"speed_mult":1.0,"tag":"loaded","turn":10.0,"water":false}
+[x002] remounted at load: rode 290 m in 12 s, on the sled true, in water false
+## fix_rime_islet (rime islet ) root=/home/claude/x002fix
+[x002] planet rime, sled tier 1, hover_water before jets true
+[x002] islet cell 224806 (30 cells)
+[x002] islet: start on land 120 m away across water
+[x002] reached target in 4.8 s
+[x002] before_save {"accel":6.0,"alt":0.8,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"islet","cubes":0.0,"decel":4.5,"dirh":[0.515473,-0.539916,0.665415,0.804],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":27.4,"speed_mult":3.0,"tag":"before_save","turn":3.5,"water":false}
+[x002] saved true
+[x002] after_save {"accel":6.0,"alt":0.8,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"islet","cubes":0.0,"decel":4.5,"dirh":[0.515473,-0.539916,0.665415,0.804],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":27.4,"speed_mult":3.0,"tag":"after_save","turn":3.5,"water":false}
+[x002] read planet rime, sled tier 1, jets lv 0
+[x002] loaded {"accel":15.0,"alt":0.0,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":4.0,"carried":[777001.0,777002.0,777003.0],"case":"islet","cubes":0.0,"decel":20.0,"dirh":[0.515473,-0.539916,0.665415,0.0],"fill":0.0,"hover_water":false,"mounted":false,"ride_height":0.0,"ride_prompt":"Ride the hover-sled","sled_child_of_lumi":false,"sled_d":0,"speed":0.0,"speed_mult":1.0,"tag":"loaded","turn":10.0,"water":false}
+[x002] remounted at load: rode 310 m in 12 s, on the sled true, in water true
+## fix_anvil_islet (anvil islet --x002-r=5000) root=/home/claude/x002fix
+[x002] planet anvil, sled tier 1, hover_water before jets true
+[x002] islet cell 8292 (3 cells)
+[x002] islet: start on land 120 m away across water
+[x002] reached target in 4.8 s
+[x002] before_save {"accel":6.0,"alt":0.79,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"islet","cubes":0.0,"decel":4.5,"dirh":[0.930052,-0.295016,0.219017,0.792],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":27.2,"speed_mult":3.0,"tag":"before_save","turn":3.5,"water":false}
+[x002] saved true
+[x002] after_save {"accel":6.0,"alt":0.79,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"islet","cubes":0.0,"decel":4.5,"dirh":[0.930052,-0.295016,0.219017,0.792],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":27.2,"speed_mult":3.0,"tag":"after_save","turn":3.5,"water":false}
+[x002] read planet anvil, sled tier 1, jets lv 0
+[x002] loaded {"accel":15.0,"alt":0.0,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":4.0,"carried":[777001.0,777002.0,777003.0],"case":"islet","cubes":0.0,"decel":20.0,"dirh":[0.930052,-0.295016,0.219017,0.0],"fill":0.0,"hover_water":false,"mounted":false,"ride_height":0.0,"ride_prompt":"Ride the hover-sled","sled_child_of_lumi":false,"sled_d":0,"speed":0.0,"speed_mult":1.0,"tag":"loaded","turn":10.0,"water":false}
+[x002] remounted at load: rode 301 m in 12 s, on the sled true, in water true
+## fix_tidewell_camp_lake (tidewell lake --orbit-planet-hop=0 --x002-wait-planet=tidewell) root=/home/claude/x002fix
+[x002] travel_to_planet(tidewell) -> true
+[x002] planet tidewell, sled tier 1, hover_water before jets true
+[x002] lake target cell 171188, 8 hops from land, 597 m from home
+[x002] start on shore 146 m from the lake centre (shore cell 126 m from it), water=false
+[x002] reached target in 35.6 s
+[x002] before_save {"accel":6.0,"alt":0.82,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"lake","cubes":5000.0,"decel":4.5,"dirh":[0.188705,-0.889522,-0.416102,0.818],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":27.3,"speed_mult":3.0,"tag":"before_save","turn":3.5,"water":true}
+[x002] saved true
+[x002] after_save {"accel":6.0,"alt":0.82,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"lake","cubes":5000.0,"decel":4.5,"dirh":[0.188705,-0.889522,-0.416102,0.818],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":27.3,"speed_mult":3.0,"tag":"after_save","turn":3.5,"water":true}
+[x002] read planet tidewell, sled tier 1, jets lv 0
+[x002] loaded {"accel":15.0,"alt":0.0,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":4.0,"carried":[777001.0,777002.0,777003.0],"case":"lake","cubes":5000.0,"decel":20.0,"dirh":[0.188705,-0.889522,-0.416102,0.0],"fill":0.0,"hover_water":true,"mounted":false,"ride_height":0.0,"ride_prompt":"Ride the hover-sled","sled_child_of_lumi":false,"sled_d":0,"speed":0.0,"speed_mult":1.0,"tag":"loaded","turn":10.0,"water":true}
+[x002] remounted at load: rode 309 m in 12 s, on the sled true, in water false
