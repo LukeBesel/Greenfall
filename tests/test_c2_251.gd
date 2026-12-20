@@ -305,7 +305,7 @@ func test_c253_stored_credit_grants_a_tool_only_at_its_threshold() -> void:
 						assert_eq(Homeward.has_tech(str(t["id"])), want, "%s %s legacy=%s share=%.12f" % [fixture, t["id"], legacy, v])
 						assert_almost_eq(Homeward.stored_pct(k), _credit(k, v, legacy), 1e-12)
 						assert_eq(Homeward.techs().size(), 1 if want else 0, "no other tool comes with it")
-						if want and v < at:
+						if want and v < at - 1e-9:  # below the threshold by more than float noise (SHARE_EPS)
 							early.append("%s/%s/legacy=%s/%.7f" % [fixture, t["id"], legacy, v])
 						checked += 1
 	print("[c253] sanitize threshold cases=%d; tool granted below its `at` (%d): %s" % [checked, early.size(), str(early)])
@@ -445,6 +445,20 @@ func test_c253_raised_gates_drop_a_chart_already_earned() -> void:
 	else:
 		assert_ne(why, "", "FINDING (local-gate fixture only): the chart is gone while the beat and the meters stay")
 	assert_true(StoryArc.given(1))
+	# The same for a drive: Tidewell at 20% with its exit beat on record, Mk VI not bought yet.
+	GameState.add_currency("cubes", BigNum.from_float(1.0e10))
+	GameState.add_currency("parts", BigNum.from_float(1.0e7))
+	_profile_of([0.15, 0.25, 0.2, 0.0, 0.0], 5, 3, false, [], beats + [StoryArc.exit_beat(2)])
+	var why6: String = Homeward.drive_blocker()
+	print("[c253] local gates, Tidewell 20%%, exit beat on record, Mk V: drive_blocker()=%s" % why6)
+	if FileAccess.get_file_as_string("res://systems/homeward.gd").contains("or beat_done(StoryArc.exit_beat(k))  # [c253]"):
+		assert_eq(why6, "", "with the proposed change the recorded exit beat keeps Mk VI open")
+	else:
+		assert_ne(why6, "", "FINDING (local-gate fixture only): Mk VI closes again")
+	_set_gates([0.15, 0.15, 0.15, 0.15])
+	_profile_of([0.15, 0.25, 0.2, 0.0, 0.0], 5, 3, false, [], beats + [StoryArc.exit_beat(2)])
+	assert_eq(Homeward.drive_blocker(), "", "pinned gates: Mk VI is open at Tidewell 20%")
+	_set_gates(LOCAL_GATES)
 	# Once on record, the planet stays open either way.
 	_profile_of([0.15, 0.2, 0.0, 0.0, 0.0], 5, 3, false, [], beats)
 	assert_eq(Homeward.flight_blocker(2), "")
@@ -484,6 +498,13 @@ func test_c253_history_removes_only_what_production_waives() -> void:
 		print("[c253] %s: mandatory=%d, tool rules no longer needed: %s; tools still derived=%d/4" % [name, m.size(), str(waived), techs_had.size()])
 		assert_eq(techs_had.size(), 4, "every tool is still on the way to the ending (%s)" % name)
 		if name == "older globe (no repair route)":
-			assert_eq(waived, ["repairs:verdance"], "an older globe waives the five workshop receipts and nothing else")
+			# repairs:verdance is still a rule there, but an empty one (first_repair_route() false).
+			assert_eq((g.rule("repairs:verdance")["needs"] as Array), ["start"])
+			assert_eq(waived, ["rocket_tier>=1", "rocket_tier>=2", "rocket_tier>=3"], "an older globe waives the workshop receipts (and so the rocket refits that reach them), nothing else")
 			assert_has(m, "build:shuttle")
 			assert_has(m, "rocket")
+			assert_has(m, "drive>=5")
+		if name == "Verdance 100% on record":
+			assert_has(waived, "tech:deep_drill", "only Verdance needs the drill: with Verdance's 100% on record it gates nothing")
+			for id: String in ["tech:tide_pump", "tech:cryo_beacon", "tech:heat_core", "build:shuttle", "rocket", "drive>=5", "drive>=6", "drive>=7"]:
+				assert_has(m, id)

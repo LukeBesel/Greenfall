@@ -485,43 +485,68 @@ func add_history(h: Dictionary) -> void:
 
 # --- Solve -------------------------------------------------------------------------------------
 
-## Least fixpoint. off: rule ids or tags left out. Returns {have: {atom: round}, fired: {rule id: round}}.
+## Least fixpoint, by layers: a rule fires in the first round at whose start all its needs are had.
+## off: rule ids or "tag:<t>" left out. only: if not empty, the rule ids allowed.
+## Returns {have: {atom: round}, fired: {rule id: round}}.
+var _wait: Dictionary = {}
+var _uniq: Array = []
+var _indexed: int = -1
+
+func _index() -> void:
+	if _indexed == rules.size():
+		return
+	_wait = {}
+	_uniq = []
+	for i: int in rules.size():
+		var u: Dictionary = {}
+		for n: String in rules[i]["needs"]:
+			u[n] = true
+		_uniq.append(u.keys())
+		for n: String in u:
+			if not _wait.has(n):
+				_wait[n] = []
+			(_wait[n] as Array).append(i)
+	_indexed = rules.size()
+
+
 func closure(off: Array = [], only: Dictionary = {}) -> Dictionary:
+	_index()
 	var have: Dictionary = {}
 	for f: String in facts:
 		have[f] = 0
 	var fired: Dictionary = {}
-	var live: Array = []
-	for r: Dictionary in rules:
-		if not only.is_empty() and not only.has(r["id"]):
+	var cnt: PackedInt32Array = PackedInt32Array()
+	cnt.resize(rules.size())
+	var ready: Array = []
+	for i: int in rules.size():
+		var r: Dictionary = rules[i]
+		if (not only.is_empty() and not only.has(r["id"])) or _is_off(r, off):
+			cnt[i] = -1
 			continue
-		if _is_off(r, off):
-			continue
-		live.append(r)
+		var miss: int = 0
+		for n: String in _uniq[i]:
+			if not have.has(n):
+				miss += 1
+		cnt[i] = miss
+		if miss == 0:
+			ready.append(i)
 	var round_i: int = 0
-	var grew: bool = true
-	while grew:
-		grew = false
+	while not ready.is_empty():
 		round_i += 1
-		var got: Array = []
-		for r: Dictionary in live:
-			if fired.has(r["id"]):
-				continue
-			var ok: bool = true
-			for n: String in r["needs"]:
-				if not have.has(n):
-					ok = false
-					break
-			if ok:
-				fired[r["id"]] = round_i
-				got.append(r)
-		for r: Dictionary in got:
-			for g: String in r["gives"]:
+		var fresh: Array = []
+		for i: int in ready:
+			fired[rules[i]["id"]] = round_i
+			for g: String in rules[i]["gives"]:
 				if not have.has(g):
 					have[g] = round_i
-					grew = true
-		if not got.is_empty():
-			grew = true
+					fresh.append(g)
+		ready = []
+		for a2: String in fresh:
+			for i: int in _wait.get(a2, []):
+				if cnt[i] > 0:
+					cnt[i] -= 1
+					if cnt[i] == 0:
+						ready.append(i)
 	return {"have": have, "fired": fired}
 
 
