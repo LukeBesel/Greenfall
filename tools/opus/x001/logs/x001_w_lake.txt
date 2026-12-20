@@ -1,0 +1,6 @@
+[x001] lake target cell 129753, 12 hops from land, 1172 m from home
+[x001] start on shore 206 m from the lake centre (shore cell 186 m from it), water=false
+[x001] reached target in 8.1 s
+[x001] before_save {"accel":6.0,"alt":0.67,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"lake","cubes":0.0,"decel":4.5,"dirh":[0.981912,-0.070683,-0.175652,0.669],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":27.1,"speed_mult":3.0,"tag":"before_save","turn":3.5,"water":true}
+[x001] saved true
+[x001] after_save {"accel":6.0,"alt":0.67,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"lake","cubes":0.0,"decel":4.5,"dirh":[0.981912,-0.070683,-0.175652,0.669],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":27.1,"speed_mult":3.0,"tag":"after_save","turn":3.5,"water":true}

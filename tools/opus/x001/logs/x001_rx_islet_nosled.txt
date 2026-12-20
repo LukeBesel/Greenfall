@@ -1,0 +1,4 @@
+[unstrand] Lumi loaded on 3 cells of land cut off by water, no sled: back at the start pad (494 us)
+[x001] loaded {"accel":15.0,"alt":0.0,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":4.0,"carried":[777001.0,777002.0,777003.0],"case":"islet_nosled","cubes":0.0,"decel":20.0,"dirh":[0.705065,0.168589,-0.688811,0.0],"fill":0.0,"hover_water":false,"land_cells":-1,"mounted":false,"owned_tier":0,"ride_height":0.0,"ride_prompt":"","sled_at":[0.705326,0.166445,-0.689065,0.0],"sled_child_of_lumi":false,"sled_d":4,"speed":0.0,"speed_mult":1.0,"tag":"loaded","turn":10.0,"unstrand_us":494,"water":false}
+[x001] cost stranded_land here: median 0.254 ms, max 0.390 ms over 21 calls, result 0 cells
+[x001] on foot toward home 15 s: moved 7.5 m (net 7.5 m closer), 4 m from home, land cells -1, rescues 0, carried [777001.0, 777002.0, 777003.0], bales_in_tree {"777001.0":1,"777002.0":1,"777003.0":1}, cubes 0.0

@@ -1,0 +1,5 @@
+[unstrand] Lumi loaded on 3 cells of land cut off by water: the sled is parked under him (545 us)
+[x001] loaded {"accel":15.0,"alt":0.0,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":4.0,"carried":[777001.0,777002.0,777003.0],"case":"islet","cubes":0.0,"decel":20.0,"dirh":[0.584478,0.253903,-0.770661,0.0],"fill":0.0,"hover_water":false,"land_cells":3,"mounted":false,"owned_tier":1,"ride_height":0.0,"ride_prompt":"Ride the hover-sled","sled_at":[0.584478,0.253903,-0.770661,-0.55],"sled_child_of_lumi":false,"sled_d":1,"speed":0.0,"speed_mult":1.0,"tag":"loaded","turn":10.0,"unstrand_us":545,"water":false}
+[x001] cost stranded_land here: median 0.371 ms, max 0.496 ms over 21 calls, result 3 cells
+[x001] rode on the parked sled: 325 m from the load spot, reached home true (13.3 s), 3 m from home, land cells under him -1, in water false
+[x001] on foot toward home 15 s: moved 6.1 m (net 6.0 m closer), 3 m from home, land cells -1, rescues 0, carried [], bales_in_tree {}, cubes 728439.4

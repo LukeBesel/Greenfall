@@ -1,0 +1,2 @@
+[DevHooks] args: { "orbit": "1", "no-intro": "1", "save-dir": "x001_land", "x001-phase": "read", "x001-case": "land", "x001-sweep": "1" }
+[x001] sweep: 7373 dry spots within 2.5 km (cells 163842, cell ~16.1 m across): median 7.176 ms, p95 10.762 ms, max 22.262 ms; stranded verdicts by the driver's own component size {"18":2,"24":2,"3":1,"8":1}

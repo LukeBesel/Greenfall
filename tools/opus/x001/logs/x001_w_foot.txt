@@ -1,0 +1,4 @@
+[x001] reached target in 4.3 s
+[x001] before_save {"accel":15.0,"alt":0.28,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":4.0,"carried":[777001.0,777002.0,777003.0],"case":"foot","cubes":0.0,"decel":20.0,"dirh":[0.718911,0.137907,-0.681285,0.281],"fill":0.0,"hover_water":false,"mounted":false,"ride_height":0.0,"sled_child_of_lumi":false,"sled_d":52,"speed":16.6,"speed_mult":1.0,"tag":"before_save","turn":10.0,"water":false}
+[x001] saved true
+[x001] after_save {"accel":15.0,"alt":0.28,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":4.0,"carried":[777001.0,777002.0,777003.0],"case":"foot","cubes":0.0,"decel":20.0,"dirh":[0.718911,0.137907,-0.681285,0.281],"fill":0.0,"hover_water":false,"mounted":false,"ride_height":0.0,"sled_child_of_lumi":false,"sled_d":52,"speed":16.6,"speed_mult":1.0,"tag":"after_save","turn":10.0,"water":false}

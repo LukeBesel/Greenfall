@@ -1,0 +1,6 @@
+[x001] islet cell 6326 (3 cells)
+[x001] islet: start on land 60 m away across water
+[x001] reached target in 2.5 s
+[x001] before_save {"accel":6.0,"alt":0.9,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"islet_o222","cubes":0.0,"decel":4.5,"dirh":[0.584478,0.253903,-0.770661,0.904],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":27.5,"speed_mult":3.0,"tag":"before_save","turn":3.5,"water":false}
+[x001] saved true
+[x001] after_save {"accel":6.0,"alt":0.9,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"islet_o222","cubes":0.0,"decel":4.5,"dirh":[0.584478,0.253903,-0.770661,0.904],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":27.5,"speed_mult":3.0,"tag":"after_save","turn":3.5,"water":false}
