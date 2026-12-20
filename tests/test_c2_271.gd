@@ -315,3 +315,57 @@ func test_c274_anvil_chain_census() -> void:
 		gut.p("[c274] carried rocket Mk%d: stats.rocket_tier=%s Homeward rocket=%s max=%d main=%d | %s" % [rt, str(GameState.stats.get("rocket_tier", null)),
 			str(Homeward.state().get("rocket_tier", null)), RocketTiers.max_tier(), HubPlan.main_total("anvil"), " ".join(lines)])
 		assert_gt(chain.size(), 4, "Anvil has its own chain")
+
+
+## Wakes `sites` on Anvil through production HubPlan.wake, price forced into the wallet.
+func _c274_wake(sites: Array) -> void:
+	for site: int in sites:
+		var cost := HubPlan.wake_cost("anvil")
+		for cur: String in cost:
+			GameState.add_currency(cur, BigNum.from_float(float(cost[cur])))
+		assert_true(GameState.spend_all(cost), "wake paid")
+		HubPlan.wake("anvil", site)
+
+
+func _c274_eval(ob: Objectives, chain: Array) -> Dictionary:
+	var done: PackedStringArray = []
+	var open: PackedStringArray = []
+	for d: Dictionary in chain:
+		if str(d.get("type", "")) != "stat":
+			continue
+		if ob.value_of(d) >= ob.target_of(d):
+			done.append(str(d.get("id", "")))
+		else:
+			open.append(str(d.get("id", "")))
+	return {"done": done, "open": open}
+
+
+## Optional earlier rewards on Anvil = the optional (non-main) far hubs and their landmark gifts.
+## History A wakes every optional hub first, history B only the main path. Production value_of.
+func test_c274_hub_steps_after_optional_wakes() -> void:
+	var ob := Objectives.new()
+	autofree(ob)
+	for hist: String in ["optional_first", "main_only"]:
+		Lab.arrive(Lab.gear("bare"), 0.0, {}, 3)
+		var main: Array = []
+		var opt: Array = []
+		for s: int in Lab.far_sites():
+			(main if HubPlan.is_main("anvil", s) else opt).append(s)
+		var chain := _c274_chain()
+		var before := _c274_eval(ob, chain)
+		if hist == "optional_first":
+			_c274_wake(opt)
+		var mid := _c274_eval(ob, chain)
+		var main_steps_left := 0
+		for s: int in main:
+			for st: Dictionary in HubPlan.chain("anvil", s):
+				if str(st.get("do", "")) == "wake":
+					main_steps_left += 1
+		_c274_wake(main)
+		var after := _c274_eval(ob, chain)
+		gut.p("[c274] %s: main=%d opt=%d hubs_woken=%d | at landing done=%s | after optional done=%s open=%s | main wake steps still offered=%d | after main open=%s" % [
+			hist, main.size(), opt.size(), int(GameState.stats.get("hubs_woken", 0)), ",".join(before.done), ",".join(mid.done), ",".join(mid.open),
+			main_steps_left, ",".join(after.open)])
+		assert_eq(main_steps_left, main.size(), "%s: every main hub still offers its wake step" % hist)
+		for id: String in after.open:
+			assert_true(id.begins_with("hub_fly_") or id == "anvil_gate", "%s: only fly/clean steps (no flight or cleaning in this fixture) stay open, got %s" % [hist, id])
