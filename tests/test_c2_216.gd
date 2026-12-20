@@ -79,19 +79,47 @@ func test_c217_exact_solver_bounds_the_live_crew() -> void:
 
 # --- C218 ----------------------------------------------------------------------------------------
 
-func test_c218_probe() -> void:
+## Six seeds x drivers 1..3 x five dispatch policies, the same painted patch and cleaners.
+## Prints one aggregate row per (drivers, policy). Asserts only what held on every seed.
+func test_c218_starvation_by_policy() -> void:
 	var ctx := _ctx()
-	for h: int in [1, 2, 3]:
-		for p: Array in [["live", {}], ["age", {"age_m_per_min": 30.0}], ["oldest", {}], ["assign", {}], ["minimax", {"age_m_per_min": 30.0}]]:
-			var w := Time.get_ticks_msec()
-			var r: Dictionary = Cases.c218(ctx, 4, h, 1800.0, 218, p[0], p[1], 120.0, 12)
-			r["wall_ms"] = Time.get_ticks_msec() - w
-			gut.p("[c2] " + JSON.stringify(r))
-	pass_test("probe")
+	var pols: Array = [["live", {}], ["age", {"age_m_per_min": 30.0}], ["oldest", {}], ["assign", {}], ["minimax", {"age_m_per_min": 30.0}]]
+	var agg := {}
+	for sd: int in range(218, 224):
+		for h: int in [1, 2, 3]:
+			for p: Array in pols:
+				var r: Dictionary = Cases.c218(ctx, 4, h, 1800.0, sd, p[0], p[1], 120.0, 12)
+				assert_eq(int(r.stranded), 0, "every bale lies inside the base's haul reach (not O027's D1)")
+				assert_eq(int(r.patch_dirty_left), 0, "the cleaners finish the painted patch")
+				var k := "%d/%s" % [h, p[0]]
+				if not agg.has(k):
+					agg[k] = {"case": "c218agg", "h": h, "policy": p[0], "seeds": 0, "born": 0, "delivered": 0, "starved_600": 0, "worst": [], "wait_p95": [], "wait_med": [], "empty_m": 0.0, "loaded_m": 0.0}
+				var a: Dictionary = agg[k]
+				a.seeds += 1
+				a.born += int(r.born)
+				a.delivered += int(r.delivered)
+				a.starved_600 += int(r.starved_600)
+				a.empty_m += float(r.empty_m)
+				a.loaded_m += float(r.loaded_m)
+				(a.worst as Array).append(float(r.worst))
+				(a.wait_p95 as Array).append(float(r.wait_p95))
+				(a.wait_med as Array).append(float(r.wait_med))
+	for k: String in agg:
+		var a: Dictionary = agg[k]
+		a.worst = Lab.summary(a.worst)
+		a.wait_p95 = Lab.summary(a.wait_p95)
+		a.wait_med = Lab.summary(a.wait_med)
+		gut.p("[c2] " + JSON.stringify(a))
+	# Two drivers against four cleaners is the regime where dispatch decides starvation.
+	assert_gt(int(agg["2/live"].starved_600), 0, "production dispatch leaves bales lying over ten minutes")
+	assert_lt(int(agg["2/minimax"].starved_600), int(agg["2/live"].starved_600), "matching with age credit starves fewer bales")
+	assert_lt(float(agg["2/minimax"].worst.peak), float(agg["2/live"].worst.peak), "and its worst wait is shorter")
+	assert_gt(float(agg["2/minimax"].delivered), 0.95 * float(agg["2/live"].delivered), "without delivering fewer bales")
 
 
-func test_c219_probe() -> void:
-	var a: int = HOME
+# --- C219 ----------------------------------------------------------------------------------------
+
+func _three_bases() -> PackedInt32Array:
 	var ring: PackedInt32Array = grid.cells_around(HOME, 10)
 	var b := -1
 	var c := -1
@@ -103,23 +131,43 @@ func test_c219_probe() -> void:
 			elif grid.distance_m(x, b) > 150.0 and grid.distance_m(x, b) < 175.0:
 				c = x
 				break
-	var bases := PackedInt32Array([a, b, c])
+	return PackedInt32Array([HOME, b, c])
+
+
+func test_c219_final_bale_between_bases() -> void:
+	var bases := _three_bases()
 	var ctx := _ctx(bases)
-	gut.p("[c2] " + JSON.stringify(Cases.overlap(ctx)))
+	var ov: Dictionary = Cases.overlap(ctx)
+	gut.p("[c2] " + JSON.stringify(ov))
+	var rows := {}
 	for cfg: Array in [["live", true, false], ["live", false, false], ["live", false, true], ["assign", true, false], ["assign", false, true]]:
 		var r: Dictionary = Cases.c219(ctx, bases, 60, 219, cfg[0], {"cross_base": true}, 1, cfg[1], cfg[2])
 		gut.p("[c2] " + JSON.stringify(r))
-	pass_test("probe")
+		rows["%s/%s/%s" % cfg] = r
+		assert_eq(int(r.done), 60, "the final bale is always delivered: no starvation, no deadlock")
+		assert_lte(float(r.extra_round_trip_m.peak), 2.0 * float(ov.reach_m), "bound: the detour never exceeds one haul reach each way")
+	var live: Dictionary = rows["live/true/false"]
+	var tied: Dictionary = rows["live/false/true"]
+	assert_lt(int(live.nearest_won), 30, "production: the nearest base wins under half the time")
+	assert_eq(int(tied.first_in_roster_won), 60, "production: when every driver looks on the same tick, roster order decides")
+	assert_eq(int(rows["assign/true/false"].nearest_won), 60, "matching across bases: the nearest driver always wins")
+	assert_eq(int(rows["assign/false/true"].nearest_won), 60)
 
 
-func test_c220_probe() -> void:
+# --- C220 ----------------------------------------------------------------------------------------
+
+func test_c220_policies_on_one_ledger() -> void:
 	var ctx := _ctx()
 	var live: Dictionary = Cases.live_run(ctx, 6, 2, 1800.0, 220)
 	(live.crew as Node).free()
 	var pols: Array = [["live", {}], ["assign", {}], ["age", {"age_m_per_min": 30.0}], ["minimax", {"age_m_per_min": 30.0}], ["oldest", {}]]
+	var n := (live.feed as Array).size()
+	assert_gt(n, 200)
 	for r: Dictionary in Cases.c220(ctx, live.feed, 2, 1800.0, 220, pols):
 		gut.p("[c2] " + JSON.stringify(r))
+		assert_eq(int(r.born), n, "every policy is fed the identical ledger")
+		assert_eq(int(r.delivered) + int(r.lying) + int(r.picked) - int(r.delivered), int(r.born), "no bale is lost or doubled: picked + lying = born")
 	for r: Dictionary in Cases.c220_exact(ctx, live.feed, 2, 8, 8, 220, pols):
 		gut.p("[c2] " + JSON.stringify(r))
 		assert_eq(int(r.below_optimum), 0, "no policy beats an exact optimum")
-	pass_test("probe")
+		assert_eq(int(r.undelivered), 0)
