@@ -1,0 +1,39 @@
+diff --git a/systems/cradle_mode.gd b/systems/cradle_mode.gd
+index 85d97fa..3f84a66 100644
+--- a/systems/cradle_mode.gd
++++ b/systems/cradle_mode.gd
+@@ -101,6 +101,34 @@ static func load_profile() -> void:
+ 		if tier > 0 and paid.get("flags", {}).get("drive_payment") == pending \
+ 				and paid.get("stats", {}).get("drive_tier") == tier:
+ 			Homeward.state()["drive"] = tier
++	adopt_paid_drive()
++
++
++## [O124] A profile restored from an older copy (a cloud sync, a backup or a
++## copied file) can predate drives that newer world checkpoints already paid
++## for. Their Parts and local money keep the debit, so the tier must survive
++## too. As for Parts, only a receipt revision newer than this profile's own
++## says a checkpoint is newer, never its time or a larger tier alone. A fresh
++## or reset profile has no receipt and adopts nothing.
++static func adopt_paid_drive() -> void:
++	var own := CampaignParts.receipt(_p())
++	if own.is_empty():
++		return
++	var tier := Homeward.drive()
++	for w: Dictionary in worlds():
++		if not CampaignParts.campaign(w):
++			continue
++		var s := int(w.get("slot", -1))
++		var data := SaveManager.read_world(SaveManager.slot_path(s))
++		var saved := CampaignParts.receipt(data)
++		if saved.is_empty() or s not in saved["slots"] or int(saved["rev"]) <= int(own["rev"]):
++			continue
++		var t: Variant = data.get("stats", {}).get("drive_tier")
++		if SaveManager._number(t) and t == int(t) and int(t) > tier and not Homeward.drive_def(int(t)).is_empty():
++			tier = int(t)
++	if tier > Homeward.drive():
++		push_warning("[save] the profile was older than its worlds: drive tier %d restored from a newer checkpoint" % tier)
++		Homeward.state()["drive"] = tier
+ 
+ 
+ ## The profile can already point to a new planet when a first landing is

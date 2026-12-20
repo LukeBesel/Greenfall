@@ -1,0 +1,92 @@
+diff --git a/systems/cradle_mode.gd b/systems/cradle_mode.gd
+index 85d97fa..65bcee4 100644
+--- a/systems/cradle_mode.gd
++++ b/systems/cradle_mode.gd
+@@ -88,7 +88,7 @@ static func profile_path() -> String:
+ 
+ 
+ static func load_profile() -> void:
+-	var d: Dictionary = SaveManager.read_save(profile_path())
++	var d: Dictionary = read_profile_copy(profile_path())
+ 	profile = from_dict(d)
+ 	# The game may have stopped after paying for a drive but before publishing
+ 	# its tier. Only the matching world checkpoint confirms this purchase.
+@@ -129,6 +129,39 @@ static func read_continue_save() -> Dictionary:
+ 	return saved
+ 
+ 
++## [O012] What each top-level key of a profile must be when it is there.
++const PROFILE_SHAPE: Dictionary = {"worlds": TYPE_ARRAY, "current": TYPE_FLOAT, "heirlooms": TYPE_DICTIONARY,
++	"homeward": TYPE_DICTIONARY, "locker": TYPE_DICTIONARY, "travel_upgrades": TYPE_DICTIONARY,
++	"starseeds": TYPE_FLOAT, "starseeds_total": TYPE_FLOAT}
++
++
++static func profile_well_formed(d: Dictionary) -> bool:
++	for k: String in PROFILE_SHAPE:
++		if d.has(k):
++			var t := typeof(d[k])
++			if t != int(PROFILE_SHAPE[k]) and not (int(PROFILE_SHAPE[k]) == TYPE_FLOAT and t == TYPE_INT):
++				return false
++	return true
++
++
++## [O012] The newest profile copy that reads and has a profile's shape: the file, the
++## .tmp of a write cut between its renames, then the profile before it. Unlike a world
++## slot, a lone profile.save.bak is never an erased game's leftover (delete_profile
++## removes the folder, reset_all rotates its fresh profile into the backup), so it is
++## used when the file itself is gone. Losing the profile used to forget every later
++## planet: the next flight made a second Ochre with a second arrival kit.
++static func read_profile_copy(path: String) -> Dictionary:
++	for ext: String in ["", ".tmp", SaveManager.BACKUP_EXT]:
++		if not FileAccess.file_exists(path + ext):
++			continue
++		var d := SaveManager.read_dict(path + ext)
++		if not d.is_empty() and profile_well_formed(d):
++			if ext != "":
++				push_warning("[save] %s could not be used: the profile from %s was loaded" % [path.get_file(), (path + ext).get_file()])
++			return d
++	return {}
++
++
+ static func save_profile() -> bool:
+ 	if not persist:
+ 		return false
+@@ -171,7 +204,7 @@ static func from_dict(d: Dictionary) -> Dictionary:
+ 		hl[str(k)] = int(d["heirlooms"][k])
+ 	p["heirlooms"] = hl
+ 	var ws: Array = []
+-	var records: Array = d.get("worlds", [])
++	var records: Array = d["worlds"] if d.get("worlds") is Array else []  # [O012] never a script error
+ 	var selected := clampi(int(d.get("current", 0)), 0, maxi(0, records.size() - 1))
+ 	for i in records.size():
+ 		var w: Variant = records[i]
+@@ -243,6 +276,7 @@ static func apply_current() -> void:
+ 	Economy.planet["name"] = world_name()
+ 
+ 
++
+ ## A new world's ground look on the district's FieldView (data/cradle.json world_types
+ ## ground_layers / fx, the same knobs the frontiers use). Call before FieldView.setup.
+ static func dress_view(view: FieldView) -> void:
+diff --git a/systems/profile_slots.gd b/systems/profile_slots.gd
+index 130fc71..b1b445e 100644
+--- a/systems/profile_slots.gd
++++ b/systems/profile_slots.gd
+@@ -82,7 +82,7 @@ static func read_profile(n: int) -> Dictionary:
+ 		return CradleMode.profile
+ 	# Apply the same world selection as Continue before reading a parked
+ 	# world's money or play time. A missing profile must still look empty.
+-	var saved := SaveManager.read_save(profile_file(n))
++	var saved := CradleMode.read_profile_copy(profile_file(n))  # [O012]
+ 	return CradleMode.from_dict(saved) if not saved.is_empty() else {}
+ 
+ 
+@@ -116,7 +116,7 @@ static func rename(n: int, new_name: String) -> bool:
+ 		if CradleMode.persist:
+ 			return CradleMode.save_profile()
+ 		return true
+-	var d: Dictionary = SaveManager.read_save(profile_file(n))
++	var d: Dictionary = CradleMode.read_profile_copy(profile_file(n))  # [O012]
+ 	if d.is_empty():
+ 		d = CradleMode.default_profile()
+ 	d["name"] = nm
