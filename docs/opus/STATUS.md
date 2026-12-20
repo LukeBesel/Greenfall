@@ -492,3 +492,12 @@ Note: the O051 handoff stamps its O251-O255 rows "07:30 UTC", but they were rela
 | 06:46 | O229 | bounded-pass | opus/O229-6762a034 a744ae92 | 6762a034 | day phase never resets timed events | | none |
 
 Open: O225 unclaimed (O221-O225 block owner, the O096 thread, has stopped). Handoffs: HANDOFF_O096-thread_2026-12-20.md, HANDOFF_O051-O055_2026-12-20.md.
+
+
+## Batch 07:03 UTC (2026-12-20): O225
+
+Last OPUS_REPLY read: af9de094 (no newer commit). O241-O249 have claim branches (O241 and O246 threads). No O250 branch yet.
+
+| UTC | ID | state | branch and tested SHA | base | test counts and metric | risk or question | next action |
+|---|---|---|---|---|---|---|---|
+| 07:03 | O225 | bounded-pass | opus/O225-6762a034 3f4fa44 | 6762a034 | real rides through Garden Row on the hub_fly_2 card: walk seen at 207 m, sled tier 3 (47.5 m/s) at 191 m, card flips in one poll, 0 reversals before the trigger | a miss needs a pass 219.66-220 m from the pad (217.1 m at O221's 142 m/s); side passes blocked by terrain, not measured | none |
