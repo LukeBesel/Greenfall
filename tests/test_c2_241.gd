@@ -343,7 +343,7 @@ func test_c243_differential_invalidation() -> void:
 			for idx: int in total:
 				var seq: Array = []
 				var x: int = idx
-				for i: int in len:
+				for i: int in ln:
 					seq.append(SYM[x % SYM.size()])
 					x /= SYM.size()
 				traces.append([start, seq])
@@ -511,7 +511,7 @@ func _all_seqs(max_len: int) -> Array:
 		for idx: int in int(pow(ACTS.size(), ln)):
 			var seq: Array = []
 			var x: int = idx
-			for i: int in len:
+			for i: int in ln:
 				seq.append(ACTS[x % ACTS.size()])
 				x /= ACTS.size()
 			out.append(seq)
