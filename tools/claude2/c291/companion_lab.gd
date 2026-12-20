@@ -228,3 +228,27 @@ func pet_wild(f: Fauna, a: Fauna.Animal, n: int) -> void:
 		if rec is Dictionary:
 			adopted[wi] = (rec as Dictionary).duplicate()
 			count("adopted")
+
+
+## --- C292+: whole-state snapshots ----------------------------------------------------------------
+
+## The save projection (GameState.to_dict) without its wall-clock stamp, JSON-normalised so ints,
+## floats and BigNums compare the way the save file would.
+static func state() -> Dictionary:
+	var d := GameState.to_dict()
+	d.erase("saved_unix")
+	return JSON.parse_string(JSON.stringify(d))
+
+
+## Paths that differ between two snapshots ("flags.pet_friends", "stats.cats_petted", ...).
+static func diff_paths(a: Variant, b: Variant, path: String = "") -> Array[String]:
+	var out: Array[String] = []
+	if a is Dictionary and b is Dictionary:
+		var keys := {}
+		for k: Variant in (a as Dictionary).keys() + (b as Dictionary).keys():
+			keys[k] = true
+		for k: Variant in keys:
+			out.append_array(diff_paths((a as Dictionary).get(k), (b as Dictionary).get(k), path + ("." if path != "" else "") + str(k)))
+	elif a != b:
+		out.append(path)
+	return out
