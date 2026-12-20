@@ -1,0 +1,57 @@
+## hop
+[o223] case hop event supply_drop, home -> pad 7 (Gantry Works) 1787 m straight
+[events] started supply_drop
+[o223] start supply_drop: true, left 600.00, pos [1298.7, 288.2, -1270.8], lumi [1303.1, 301.3, -1263.2]
+[hop] hub 0 -> 7: ok
+[o223] hop {"game_s":10.17,"left_after":589.33,"left_before":599.5,"lumi_to_event_m":1793,"ok":true,"to":7}
+[hop] hub 7 -> 0: ok
+[o223] hop {"game_s":12.19,"left_after":576.64,"left_before":588.83,"lumi_to_event_m":18,"ok":true,"to":0}
+[o223] back home by hop: game 301.47 s since the start, left 576.64, active true
+[o223] ended []
+[o223] started [{"hop_flying":false,"id":"supply_drop","lumi":[1303.1,301.3,-1263.2],"pos":[1298.7,288.2,-1270.8],"t":278.12}]
+## ride
+[o223] case ride event supply_drop, home -> pad 7 (Gantry Works) 1787 m straight
+[events] started supply_drop
+[o223] start supply_drop: true, left 600.00, pos [1306.5, 287.0, -1263.1], lumi [1303.1, 301.3, -1263.2]
+[o223] ride out: -1.00 s, left 599.50 -> 199.49
+[o223] ride back to the event: 31.98 s, left 199.49 -> 167.51, active true
+[o223] ended []
+[o223] started [{"hop_flying":false,"id":"supply_drop","lumi":[1303.1,301.3,-1263.2],"pos":[1306.5,287.0,-1263.1],"t":222.16}]
+## spawn
+[o223] case spawn event supply_drop, home -> pad 7 (Gantry Works) 1787 m straight
+[o223] spawn: next_in 2.0 s, home pad [1302.2, 308.2, -1262.4], dest pad [-327.2, 993.7, -1521.7]
+[hop] hub 0 -> 7: ok
+[o223] hop {"game_s":10.21,"left_after":-1.0,"left_before":-1.0,"lumi_to_event_m":-1,"ok":true,"to":7}
+[o223] spawn: active none (no position)
+[o223] ended []
+[o223] started []
+## endhop
+[o223] case endhop event supply_drop, home -> pad 7 (Gantry Works) 1787 m straight
+[events] started supply_drop
+[o223] start supply_drop: true, left 600.00, pos [1307.5, 286.8, -1262.1], lumi [1303.1, 301.3, -1263.2]
+[events] ended supply_drop handled=false  The supply crate's beacon timed out and a drone hauled it back up. Another will come.
+[hop] hub 0 -> 7: ok
+[o223] hop {"game_s":10.15,"left_after":-1.0,"left_before":5.0,"lumi_to_event_m":-1,"ok":true,"to":7}
+[o223] endhop: active false, next_in 356.4, recent ["supply_drop"], done {  } -> {  }, cubes 0.0 -> 0.0, saved active false
+[o223] ended [{"handled":false,"hop_flying":true,"id":"supply_drop","lumi":[1166.5,443.9,-1419.0],"t":230.97}]
+[o223] started [{"hop_flying":false,"id":"supply_drop","lumi":[1303.1,301.3,-1263.2],"pos":[1307.5,286.8,-1262.1],"t":225.72}]
+## fix_hop
+[o223] case hop event supply_drop, home -> pad 7 (Gantry Works) 1787 m straight
+[events] started supply_drop
+[o223] start supply_drop: true, left 600.00, pos [1304.6, 288.1, -1264.8], lumi [1303.1, 301.3, -1263.2]
+[hop] hub 0 -> 7: ok
+[o223] hop {"game_s":10.18,"left_after":599.5,"left_before":599.5,"lumi_to_event_m":1799,"ok":true,"to":7}
+[hop] hub 7 -> 0: ok
+[o223] hop {"game_s":12.06,"left_after":599.0,"left_before":599.0,"lumi_to_event_m":18,"ok":true,"to":0}
+[o223] back home by hop: game 271.83 s since the start, left 599.00, active true
+[o223] ended []
+[o223] started [{"hop_flying":false,"id":"supply_drop","lumi":[1303.1,301.3,-1263.2],"pos":[1304.6,288.1,-1264.8],"t":248.59}]
+## fix_endhop
+[o223] case endhop event supply_drop, home -> pad 7 (Gantry Works) 1787 m straight
+[events] started supply_drop
+[o223] start supply_drop: true, left 600.00, pos [1298.8, 290.5, -1270.2], lumi [1303.1, 301.3, -1263.2]
+[hop] hub 0 -> 7: ok
+[o223] hop {"game_s":10.22,"left_after":5.0,"left_before":5.0,"lumi_to_event_m":1792,"ok":true,"to":7}
+[o223] endhop: active true, next_in 302.2, recent [], done {  } -> {  }, cubes 0.0 -> 0.0, saved active true
+[o223] ended []
+[o223] started [{"hop_flying":false,"id":"supply_drop","lumi":[1303.1,301.3,-1263.2],"pos":[1298.8,290.5,-1270.2],"t":238.35}]
