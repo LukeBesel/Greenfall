@@ -92,6 +92,8 @@ func _run() -> void:
 		await _walk_case(w)
 	elif mode == "auto":
 		await _auto_case(w)
+	elif mode == "tide":
+		await _tide_case(w)
 	_finish()
 
 
@@ -277,6 +279,8 @@ func _auto_case(w: Node) -> void:
 	await WO._open_bench()
 	var before := {"cubes": _money(), "parts": _parts()}
 	var price := BenchTiers.next_cost()
+	await _to_tab(w, "build")
+	print("%s C267 bench tab=%s sel=%s" % [TAG, str((w.get("upgrades") as UpgradesScreen).get("_tab")), WO._sel(WO._ld())])
 	await WO._click_tag("bot_bay")
 	await WO._secs(1.0)
 	_check(BenchTiers.tier() == 2 and BotBay.built(), "C267 one click builds the home Bot Bay (tier %d)" % BenchTiers.tier())
@@ -294,5 +298,128 @@ func _auto_case(w: Node) -> void:
 		if fleet.build_block_reason(t) == "":
 			hireable.append(t)
 	print("%s C267 after the Bay: crew=%d cap=%d level=%d hireable=%s | %s" % [TAG, fleet.robot_total(), fleet.crew_cap(), fleet.base_level(), str(hireable), _options(w)])
+	for r: Dictionary in BenchBots.rows(fleet, Callable()):
+		if str(r.get("cat")) == "build":
+			print("%s C267 bay build row %s state=%s requires='%s'" % [TAG, str(r.get("id")), str(r.get("state")), str(r.get("requires", ""))])
+	var hub: Hub = w.get("hub") as Hub
+	if hub:
+		print("%s C267 next base level %d costs %s, crew cap %d -> %d" % [TAG, hub.level + 1, str(hub.level_def(hub.level + 1).get("cost", {})),
+			Fleet.crew_cap_at(hub.level), Fleet.crew_cap_at(hub.level + 1)])
 	await WO._close_bay()
 	print("%s C267 total %.1f gs, money %.0f -> %.0f, crew sales %d" % [TAG, WO._gt() - g0, m0, _money(), _crew_cashed()])
+
+
+## Clicks the workbench's tab button `id` with the pointer, as a player does (no-op if already on it).
+func _to_tab(w: Node, id: String) -> void:
+	var scr: UpgradesScreen = w.get("upgrades") as UpgradesScreen
+	if str(scr.get("_tab")) == id:
+		return
+	var btns: Array = scr.get("_tab_buttons")
+	for i: int in mini(UpgradesScreen.TABS.size(), btns.size()):
+		if str(UpgradesScreen.TABS[i]["id"]) == id:
+			_check((btns[i] as Button).visible, "the %s tab button is shown" % id)
+			await WO._click(btns[i] as Control)
+			await WO._secs(0.4)
+	_check(str(scr.get("_tab")) == id, "the bench is on the %s tab (%s)" % [id, str(scr.get("_tab"))])
+
+
+# --- C268: Tidewell task, then Rime for one new upgrade, then the same Tidewell task ----------
+
+## Waits for a ready world on planet k (input on, the arrival hop down), binds the walker to it.
+func _land(k: int, label: String) -> Node:
+	var t0 := Time.get_ticks_msec()
+	var w: Node = null
+	while Time.get_ticks_msec() - t0 < 900000:
+		await get_tree().create_timer(0.5, true, false, true).timeout
+		var s := _world()
+		if s != null and Homeward.current_planet() == k and s.get("orbit") != null and not bool(s.get("launching")):
+			w = s
+			break
+	if w == null:
+		_check(false, "%s: no world on planet %d after 900 s" % [label, k])
+		return null
+	var bound: bool = await WO._bind(w.get("orbit"))
+	_check(bound, "%s: bound the walker" % label)
+	await WO._wait(func() -> bool: return WO._input_on() and WO._ob.revealed, 180.0)
+	var hop: Variant = w.get_node_or_null("HubHop")
+	await WO._wait(func() -> bool: return (hop == null or not bool(hop.get("flying"))) and WO._input_on() and not bool(w.get("launching")), 180.0)
+	await WO._secs(1.0)
+	_p = WO._p
+	_last = Vector3.INF
+	print("%s %s landed on %s after %d ms wall; wallet money=%.0f parts=%.0f tread=%d heater=%d" % [TAG, label, Homeward.planet_name(k),
+		Time.get_ticks_msec() - t0, _money(), _parts(), GameState.level_of("tread_speed"), GameState.level_of("heater")])
+	_arrival_report(w)
+	return w
+
+
+## The C266 task without a purchase: landing -> bench open -> close -> half chest -> bin emptied.
+func _task(w: Node, label: String) -> Dictionary:
+	var out := {}
+	var g0 := WO._gt()
+	var m0 := _walked
+	var w0 := Time.get_ticks_msec()
+	await WO._open_bench()
+	out["bench_gs"] = WO._gt() - g0
+	out["bench_m"] = _walked - m0
+	_leg("%s landing->bench open" % label, g0, m0, w0)
+	await WO._close_bench()
+	g0 = WO._gt()
+	m0 = _walked
+	w0 = Time.get_ticks_msec()
+	await WO._scoop_load(0.5, 120.0)
+	out["scoop_gs"] = WO._gt() - g0
+	out["scoop_m"] = _walked - m0
+	_leg("%s bench->half chest" % label, g0, m0, w0)
+	var dumps0 := int(GameState.stats.get("junk_dumps", 0))
+	g0 = WO._gt()
+	m0 = _walked
+	w0 = Time.get_ticks_msec()
+	await WO._to_bin()
+	out["bin_gs"] = WO._gt() - g0
+	out["bin_m"] = _walked - m0
+	_leg("%s chest->bin emptied" % label, g0, m0, w0)
+	_check(int(GameState.stats.get("junk_dumps", 0)) > dumps0, "%s the bin takes the load" % label)
+	out["move_speed"] = float(WO._p.call("stat", "move_speed"))
+	print("%s %s task %s" % [TAG, label, JSON.stringify(out)])
+	return out
+
+
+func _tide_case(w: Node) -> void:
+	const TIDE := 2
+	const RIME := 3
+	var up := DevHooks.get_s("c268-up", "tread_speed")
+	_check(Homeward.current_planet() == TIDE, "C268 starts on Tidewell (%d)" % Homeward.current_planet())
+	var a: Dictionary = await _task(w, "C268 A Tidewell")
+	var tide_money := _money()
+	var lv_a := GameState.level_of(up)
+	# Forced flight (no Tidewell leave gate on a fresh start): Homeward.travel_to_planet as the rocket calls it.
+	print("%s C268 forced flight Tidewell -> Rime (Homeward.travel_to_planet)" % TAG)
+	WO._release_all()
+	var ok := Homeward.travel_to_planet(RIME, get_tree())
+	_check(ok, "C268 travel_to_planet(Rime) accepted")
+	w = await _land(RIME, "C268 Rime")
+	if w == null:
+		return
+	await WO._open_bench()
+	var m_before := _money()
+	var cost := Economy.cost_for_n(up, 1).to_float()
+	await WO._click_tag(up)
+	await WO._secs(0.5)
+	_check(GameState.level_of(up) == lv_a + 1, "C268 one click buys %s %d on Rime (now %d)" % [up, lv_a + 1, GameState.level_of(up)])
+	_check(absf((m_before - _money()) - cost) < 0.5, "C268 charged %.0f Ice (%.0f -> %.0f)" % [cost, m_before, _money()])
+	await WO._close_bench()
+	var rime_money := _money()
+	print("%s C268 forced flight Rime -> Tidewell (Homeward.travel_to_planet, the saved Tidewell world)" % TAG)
+	WO._release_all()
+	ok = Homeward.travel_to_planet(TIDE, get_tree())
+	_check(ok, "C268 travel_to_planet(Tidewell) accepted")
+	w = await _land(TIDE, "C268 Tidewell return")
+	if w == null:
+		return
+	_check(GameState.level_of(up) == lv_a + 1, "C268 %s %d came back to Tidewell (level %d)" % [up, lv_a + 1, GameState.level_of(up)])
+	_check(absf(_money() - tide_money) < 1.0, "C268 Tidewell money unchanged by the Rime purchase (%.0f -> %.0f)" % [tide_money, _money()])
+	var b: Dictionary = await _task(w, "C268 B Tidewell")
+	var rw := Homeward.world_of(RIME)
+	print("%s C268 Rime world record money after return: %s (left with %.0f)" % [TAG, str(CradleMode.worlds()[rw].get("cubes", "?")) if rw >= 0 else "-", rime_money])
+	for k: String in a:
+		print("%s C268 compare %s: A %.2f B %.2f delta %.2f" % [TAG, k, float(a[k]), float(b[k]), float(b[k]) - float(a[k])])
