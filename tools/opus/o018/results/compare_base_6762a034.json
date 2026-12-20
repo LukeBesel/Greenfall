@@ -1,0 +1,3935 @@
+[
+{
+"profile": 1,
+"stage": "game",
+"key": "Audio._duck_until_us",
+"seqs": [
+"seq231",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "Audio._next_player",
+"seqs": [
+"seq123",
+"seq231",
+"seq312"
+],
+"first_visit_too": true
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "Audio._turn_event",
+"seqs": [
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "GameState._clock",
+"seqs": [
+"seq123",
+"seq231",
+"seq312"
+],
+"first_visit_too": true
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "GameState.orbit",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "GameState.saved_unix",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "GameState.world",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "Loader._stall_stage",
+"seqs": [
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "SaveManager._write_box",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "SaveManager._write_path",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "Settings._text_binds",
+"seqs": [
+"seq231",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "Vfx._pool_idx",
+"seqs": [
+"seq231",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "Vfx._text_idx",
+"seqs": [
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "art/decor_props.gd::_mats",
+"seqs": [
+"seq231",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "art/kit/kit_mesh.gd::_prims",
+"seqs": [
+"seq231",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "art/kit/kit_mesh.gd::stats",
+"seqs": [
+"seq231",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "automation/ship_model.gd::_parts",
+"seqs": [
+"seq231",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "automation/ship_model.gd::_pts",
+"seqs": [
+"seq231",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "automation/ship_model.gd::_subs",
+"seqs": [
+"seq231",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "planet/cd_finds.gd::_ray",
+"seqs": [
+"seq231",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "planet/frontiers.gd::_by_id",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "planet/frontiers.gd::_cfg",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "planet/prop_colliders.gd::_cyls",
+"seqs": [
+"seq231",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "planet/sites/hub_hop.gd::_solid_shapes",
+"seqs": [
+"seq231",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "planet/sphere/sphere_path.gd::_came",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "planet/sphere/sphere_path.gd::_closed",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "planet/sphere/sphere_path.gd::_g",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "planet/sphere/sphere_path.gd::_gen",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "planet/sphere/sphere_path.gd::_seen",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "save.flags.design_best",
+"seqs": [
+"seq123"
+],
+"first_visit_too": true
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "save.orbit.bellford",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "save.orbit.cells",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "save.orbit.cells_n",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "save.orbit.crew_regions",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "save.orbit.cubes",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "save.orbit.field",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "save.orbit.freq",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "save.orbit.hex_levels",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "save.orbit.hub_worlds",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "save.orbit.hubs",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "save.orbit.lumi",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "save.orbit.pads",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "save.orbit.planet",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "save.orbit.robots",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "save.orbit.seed",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "save.orbit.shore",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "save.orbit.site_state",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "save.orbit.sites",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "save.stats.time_played",
+"seqs": [
+"seq123"
+],
+"first_visit_too": true
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "systems/build_budget.gd::last_at",
+"seqs": [
+"seq123",
+"seq231",
+"seq312"
+],
+"first_visit_too": true
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "systems/camp/yard_art.gd::_plain_cache",
+"seqs": [
+"seq231",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "systems/codex.gd::_entries",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "systems/remote_progress.gd::_acc",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": true
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "systems/ship_style.gd::_cfg",
+"seqs": [
+"seq231",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "systems/story_arc.gd::_cfg",
+"seqs": [
+"seq231",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "systems/tunes.gd::_glim",
+"seqs": [
+"seq231",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "systems/tunes.gd::_glim_checked",
+"seqs": [
+"seq231",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "systems/world_look.gd::_cfg",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "systems/world_look.gd::_planets",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "game",
+"key": "ui/ui_theme.gd::_stripe_tex",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "title_after",
+"key": "Audio._duck_until_us",
+"seqs": [
+"seq231",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "title_after",
+"key": "Audio._next_player",
+"seqs": [
+"seq123",
+"seq231",
+"seq312"
+],
+"first_visit_too": true
+},
+{
+"profile": 1,
+"stage": "title_after",
+"key": "Audio._turn_event",
+"seqs": [
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "title_after",
+"key": "SaveManager._write_box",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "title_after",
+"key": "SaveManager._write_path",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "title_after",
+"key": "Settings._text_binds",
+"seqs": [
+"seq231",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "title_after",
+"key": "Vfx._pool_idx",
+"seqs": [
+"seq231",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "title_after",
+"key": "Vfx._text_idx",
+"seqs": [
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "title_after",
+"key": "art/decor_props.gd::_mats",
+"seqs": [
+"seq231",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "title_after",
+"key": "art/kit/kit_mesh.gd::_prims",
+"seqs": [
+"seq231",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "title_after",
+"key": "art/kit/kit_mesh.gd::stats",
+"seqs": [
+"seq231",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "title_after",
+"key": "automation/ship_model.gd::_parts",
+"seqs": [
+"seq231",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "title_after",
+"key": "automation/ship_model.gd::_pts",
+"seqs": [
+"seq231",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "title_after",
+"key": "automation/ship_model.gd::_subs",
+"seqs": [
+"seq231",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "title_after",
+"key": "planet/cd_finds.gd::_ray",
+"seqs": [
+"seq231",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "title_after",
+"key": "planet/frontiers.gd::_by_id",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "title_after",
+"key": "planet/frontiers.gd::_cfg",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "title_after",
+"key": "planet/prop_colliders.gd::_cyls",
+"seqs": [
+"seq231",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "title_after",
+"key": "planet/sites/hub_hop.gd::_solid_shapes",
+"seqs": [
+"seq231",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "title_after",
+"key": "planet/sphere/sphere_path.gd::_came",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "title_after",
+"key": "planet/sphere/sphere_path.gd::_closed",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "title_after",
+"key": "planet/sphere/sphere_path.gd::_g",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "title_after",
+"key": "planet/sphere/sphere_path.gd::_gen",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "title_after",
+"key": "planet/sphere/sphere_path.gd::_seen",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "title_after",
+"key": "save.flags.research",
+"seqs": [
+"seq123",
+"seq231",
+"seq312"
+],
+"first_visit_too": true
+},
+{
+"profile": 1,
+"stage": "title_after",
+"key": "save.flags.songs",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": true
+},
+{
+"profile": 1,
+"stage": "title_after",
+"key": "save.orbit.hex_levels",
+"seqs": [
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "title_after",
+"key": "systems/build_budget.gd::last_at",
+"seqs": [
+"seq123",
+"seq231",
+"seq312"
+],
+"first_visit_too": true
+},
+{
+"profile": 1,
+"stage": "title_after",
+"key": "systems/camp/yard_art.gd::_plain_cache",
+"seqs": [
+"seq231",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "title_after",
+"key": "systems/codex.gd::_entries",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "title_after",
+"key": "systems/ship_style.gd::_cfg",
+"seqs": [
+"seq231",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "title_after",
+"key": "systems/story_arc.gd::_cfg",
+"seqs": [
+"seq231",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "title_after",
+"key": "systems/tunes.gd::_streams",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": true
+},
+{
+"profile": 1,
+"stage": "title_after",
+"key": "systems/world_look.gd::_cfg",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "title_after",
+"key": "systems/world_look.gd::_planets",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 1,
+"stage": "title_after",
+"key": "ui/ui_theme.gd::_stripe_tex",
+"seqs": [
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "Audio._sting_last",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "Audio._turn_event",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "Audio._turn_free_s",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "GameState._income_log",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "GameState.orbit",
+"seqs": [
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "GameState.saved_unix",
+"seqs": [
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "GameState.world",
+"seqs": [
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "SaveManager._write_box",
+"seqs": [
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "SaveManager._write_path",
+"seqs": [
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "Settings._text_binds",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "Vfx._pool_idx",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "Vfx._text_idx",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "art/decor_props.gd::_mats",
+"seqs": [
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "art/kit/kit_materials.gd::_cache",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "art/kit/kit_mesh.gd::_meshes",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "art/kit/kit_mesh.gd::_prims",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "art/kit/kit_mesh.gd::stats",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "audio/crew_sounds.gd::_voice_cache",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "automation/hub.gd::_far_frame",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "automation/junk_cube.gd::_band_mat",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "automation/junk_cube.gd::_mesh",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "automation/junk_cube.gd::_strap_mesh",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "core/beep_gate.gd::_next_ms",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "core/pace.gd::_dump_cfg",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "cradle.profile.campaign_parts",
+"seqs": [
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "cradle.profile.worlds",
+"seqs": [
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "fauna/fauna_rig.gd::_mats",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "fauna/fauna_rig.gd::_scenes",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "planet/bellford/bellford_river.gd::_cfg",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "planet/cd_finds.gd::_ray",
+"seqs": [
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "planet/mound_colliders.gd::_unit",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "planet/orbit/journey_ground.gd::_cfg",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "planet/prop_colliders.gd::_boxes",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "planet/sites/hub_landmarks.gd::_built",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "planet/sphere/sphere_path.gd::_came",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "planet/sphere/sphere_path.gd::_closed",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "planet/sphere/sphere_path.gd::_g",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "planet/sphere/sphere_path.gd::_gen",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "planet/sphere/sphere_path.gd::_seen",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "plants/town_green.gd::_crown",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "robots/kinds/far_proxy.gd::_cluster_cache",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "robots/kinds/far_proxy.gd::_mat",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "robots/kinds/far_proxy.gd::_prim_cache",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "robots/kinds/planet_robots.gd::_arc_cache",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "robots/kinds/planet_robots.gd::_cache",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "robots/kinds/planet_robots.gd::_ear_cache",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "robots/kinds/skimmer.gd::_net_tex",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "robots/kinds/skimmer.gd::_rb_cache",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "robots/kinds/wet_salvage.gd::_finish",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "robots/kinds/wet_salvage.gd::_scrap",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "robots/sphere/sphere_bales.gd::_cargo_mesh",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "robots/sphere/sphere_bales.gd::_strap",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "save.orbit.bellford",
+"seqs": [
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "save.orbit.cells",
+"seqs": [
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "save.orbit.cells_n",
+"seqs": [
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "save.orbit.crew_regions",
+"seqs": [
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "save.orbit.cubes",
+"seqs": [
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "save.orbit.day_t",
+"seqs": [
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "save.orbit.field",
+"seqs": [
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "save.orbit.hex_levels",
+"seqs": [
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "save.orbit.hexes_paid",
+"seqs": [
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "save.orbit.hub_worlds",
+"seqs": [
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "save.orbit.hubs",
+"seqs": [
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "save.orbit.lumi",
+"seqs": [
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "save.orbit.migrated",
+"seqs": [
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "save.orbit.pads",
+"seqs": [
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "save.orbit.planet",
+"seqs": [
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "save.orbit.robots",
+"seqs": [
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "save.orbit.seed",
+"seqs": [
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "save.orbit.shore",
+"seqs": [
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "save.orbit.site_state",
+"seqs": [
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "save.orbit.sites",
+"seqs": [
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "story/treasure_props.gd::_mats",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "systems/camp/yard_art.gd::_plain_cache",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "systems/tunes.gd::_glim",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "systems/tunes.gd::_glim_checked",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "game",
+"key": "systems/tunes.gd::_streams",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "Audio._sting_last",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "Audio._turn_event",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "Audio._turn_free_s",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "GameState._income_log",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "SaveManager._write_box",
+"seqs": [
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "SaveManager._write_path",
+"seqs": [
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "Settings._text_binds",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "Vfx._pool_idx",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "Vfx._text_idx",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "art/decor_props.gd::_mats",
+"seqs": [
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "art/kit/kit_materials.gd::_cache",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "art/kit/kit_mesh.gd::_meshes",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "art/kit/kit_mesh.gd::_prims",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "art/kit/kit_mesh.gd::stats",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "audio/crew_sounds.gd::_voice_cache",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "automation/hub.gd::_far_frame",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "automation/junk_cube.gd::_band_mat",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "automation/junk_cube.gd::_mesh",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "automation/junk_cube.gd::_strap_mesh",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "core/beep_gate.gd::_next_ms",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "core/pace.gd::_dump_cfg",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "cradle.profile.campaign_parts",
+"seqs": [
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "fauna/fauna_rig.gd::_mats",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "fauna/fauna_rig.gd::_scenes",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "planet/bellford/bellford_river.gd::_cfg",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "planet/cd_finds.gd::_ray",
+"seqs": [
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "planet/mound_colliders.gd::_unit",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "planet/orbit/journey_ground.gd::_cfg",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "planet/prop_colliders.gd::_boxes",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "planet/sites/hub_landmarks.gd::_built",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "planet/sphere/sphere_path.gd::_came",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "planet/sphere/sphere_path.gd::_closed",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "planet/sphere/sphere_path.gd::_g",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "planet/sphere/sphere_path.gd::_gen",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "planet/sphere/sphere_path.gd::_seen",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "plants/town_green.gd::_crown",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "robots/kinds/far_proxy.gd::_cluster_cache",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "robots/kinds/far_proxy.gd::_mat",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "robots/kinds/far_proxy.gd::_prim_cache",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "robots/kinds/planet_robots.gd::_arc_cache",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "robots/kinds/planet_robots.gd::_cache",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "robots/kinds/planet_robots.gd::_ear_cache",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "robots/kinds/skimmer.gd::_net_tex",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "robots/kinds/skimmer.gd::_rb_cache",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "robots/kinds/wet_salvage.gd::_finish",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "robots/kinds/wet_salvage.gd::_scrap",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "robots/sphere/sphere_bales.gd::_cargo_mesh",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "robots/sphere/sphere_bales.gd::_strap",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "save.flags.songs",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "story/treasure_props.gd::_mats",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "systems/camp/yard_art.gd::_plain_cache",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 2,
+"stage": "title_after",
+"key": "systems/tunes.gd::_streams",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "Audio._last_take",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "Audio._next_player",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "Audio._rep",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "Audio._sting_last",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "Audio._turn_event",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "Audio._turn_free_s",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "GameState._clock",
+"seqs": [
+"seq123",
+"seq231",
+"seq312"
+],
+"first_visit_too": true
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "GameState._income_log",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "GameState.orbit",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "GameState.saved_unix",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "GameState.stats",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": true
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "GameState.world",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "SaveManager._write_box",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "SaveManager._write_path",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "Settings._text_binds",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "Vfx._text_idx",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "art/decor_props.gd::_mats",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "art/kit/kit_materials.gd::_cache",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "art/kit/kit_mesh.gd::_meshes",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "art/kit/kit_mesh.gd::_prims",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "art/kit/kit_mesh.gd::stats",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "audio/crew_sounds.gd::_voice_cache",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "automation/hub.gd::_far_frame",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "automation/junk_cube.gd::_band_mat",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "automation/junk_cube.gd::_mesh",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "automation/junk_cube.gd::_strap_mesh",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "core/beep_gate.gd::_next_ms",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "core/pace.gd::_dump_cfg",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "cradle.profile.campaign_parts",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "cradle.profile.worlds",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "fauna/fauna_rig.gd::_mats",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "fauna/fauna_rig.gd::_scenes",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "planet/bellford/bellford_river.gd::_cfg",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "planet/frontiers.gd::_by_id",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "planet/frontiers.gd::_cfg",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "planet/junk_far_single.gd::_colors",
+"seqs": [
+"seq123",
+"seq231",
+"seq312"
+],
+"first_visit_too": true
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "planet/junk_looks.gd::_mats",
+"seqs": [
+"seq123",
+"seq231",
+"seq312"
+],
+"first_visit_too": true
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "planet/mound_colliders.gd::_unit",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "planet/orbit/journey_ground.gd::_cfg",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "planet/prop_colliders.gd::_boxes",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "planet/sites/hub_landmarks.gd::_built",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "planet/sphere/sphere_path.gd::_came",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "planet/sphere/sphere_path.gd::_closed",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "planet/sphere/sphere_path.gd::_g",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "planet/sphere/sphere_path.gd::_gen",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "planet/sphere/sphere_path.gd::_seen",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "plants/town_green.gd::_crown",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "robots/kinds/far_proxy.gd::_cluster_cache",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "robots/kinds/far_proxy.gd::_mat",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "robots/kinds/far_proxy.gd::_prim_cache",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "robots/kinds/planet_robots.gd::_arc_cache",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "robots/kinds/planet_robots.gd::_cache",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "robots/kinds/planet_robots.gd::_ear_cache",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "robots/kinds/skimmer.gd::_net_tex",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "robots/kinds/skimmer.gd::_rb_cache",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "robots/kinds/wet_salvage.gd::_finish",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "robots/kinds/wet_salvage.gd::_scrap",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "robots/robot_visual.gd::_glow_tex",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "robots/robot_visual.gd::_lamp_mat",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "robots/robot_visual.gd::_shade_tx",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "robots/robot_visual.gd::_sun_dir",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "robots/robot_visual.gd::_sun_frame",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "robots/robot_visual.gd::_visor_mat",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "robots/robot_visual.gd::_wparts",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "robots/sphere/bot_badge.gd::_mesh",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "robots/sphere/sphere_bales.gd::_cargo_mesh",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "robots/sphere/sphere_bales.gd::_strap",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "robots/worker_load.gd::_layers",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "robots/worker_load.gd::_metal",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "save.income_ticks",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": true
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "save.orbit.bellford",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "save.orbit.cells",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "save.orbit.cells_n",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "save.orbit.crew_regions",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "save.orbit.cubes",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "save.orbit.day_t",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "save.orbit.field",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "save.orbit.hex_levels",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "save.orbit.hexes_paid",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "save.orbit.hub_worlds",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "save.orbit.hubs",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "save.orbit.lumi",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "save.orbit.migrated",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "save.orbit.o011_crew",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "save.orbit.pads",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "save.orbit.planet",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "save.orbit.robots",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "save.orbit.seed",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "save.orbit.shore",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "save.orbit.site_state",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "save.orbit.sites",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "save.stats.time_played",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": true
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "story/treasure_props.gd::_mats",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "systems/camp/yard_art.gd::_plain_cache",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "systems/codex.gd::_cfg",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "systems/codex.gd::_entries",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "systems/remote_progress.gd::_acc",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": true
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "systems/research.gd::_mods",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "systems/research.gd::_mods_done",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "systems/research.gd::_mods_size",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "systems/tunes.gd::_glim",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "systems/tunes.gd::_glim_checked",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "systems/tunes.gd::_streams",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "systems/world_look.gd::_cfg",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "systems/world_look.gd::_planets",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "game",
+"key": "ui/ui_theme.gd::_stripe_tex",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "Audio._last_take",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "Audio._next_player",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "Audio._rep",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "Audio._sting_last",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "Audio._turn_event",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "Audio._turn_free_s",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "GameState._clock",
+"seqs": [
+"seq123",
+"seq231",
+"seq312"
+],
+"first_visit_too": true
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "GameState._income_log",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "GameState._sim_accum",
+"seqs": [
+"seq123",
+"seq231",
+"seq312"
+],
+"first_visit_too": true
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "GameState.stats",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": true
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "SaveManager._write_box",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "SaveManager._write_path",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "Settings._text_binds",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "Vfx._text_idx",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "art/decor_props.gd::_mats",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "art/kit/kit_materials.gd::_cache",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "art/kit/kit_mesh.gd::_meshes",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "art/kit/kit_mesh.gd::_prims",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "art/kit/kit_mesh.gd::stats",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "audio/crew_sounds.gd::_voice_cache",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "automation/hub.gd::_far_frame",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "automation/junk_cube.gd::_band_mat",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "automation/junk_cube.gd::_mesh",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "automation/junk_cube.gd::_strap_mesh",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "core/beep_gate.gd::_next_ms",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "core/pace.gd::_dump_cfg",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "cradle.profile.campaign_parts",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "cradle.profile.worlds",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": true
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "fauna/fauna_rig.gd::_mats",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "fauna/fauna_rig.gd::_scenes",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "planet/bellford/bellford_river.gd::_cfg",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "planet/frontiers.gd::_by_id",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "planet/frontiers.gd::_cfg",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "planet/junk_far_single.gd::_colors",
+"seqs": [
+"seq123",
+"seq231",
+"seq312"
+],
+"first_visit_too": true
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "planet/junk_looks.gd::_mats",
+"seqs": [
+"seq123",
+"seq231",
+"seq312"
+],
+"first_visit_too": true
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "planet/mound_colliders.gd::_unit",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "planet/orbit/journey_ground.gd::_cfg",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "planet/prop_colliders.gd::_boxes",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "planet/sites/hub_landmarks.gd::_built",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "planet/sphere/sphere_path.gd::_came",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "planet/sphere/sphere_path.gd::_closed",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "planet/sphere/sphere_path.gd::_g",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "planet/sphere/sphere_path.gd::_gen",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "planet/sphere/sphere_path.gd::_seen",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "plants/town_green.gd::_crown",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "robots/kinds/far_proxy.gd::_cluster_cache",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "robots/kinds/far_proxy.gd::_mat",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "robots/kinds/far_proxy.gd::_prim_cache",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "robots/kinds/planet_robots.gd::_arc_cache",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "robots/kinds/planet_robots.gd::_cache",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "robots/kinds/planet_robots.gd::_ear_cache",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "robots/kinds/skimmer.gd::_net_tex",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "robots/kinds/skimmer.gd::_rb_cache",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "robots/kinds/wet_salvage.gd::_finish",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "robots/kinds/wet_salvage.gd::_scrap",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "robots/robot_visual.gd::_glow_tex",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "robots/robot_visual.gd::_lamp_mat",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "robots/robot_visual.gd::_shade_tx",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "robots/robot_visual.gd::_sun_dir",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "robots/robot_visual.gd::_sun_frame",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "robots/robot_visual.gd::_visor_mat",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "robots/robot_visual.gd::_wparts",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "robots/sphere/bot_badge.gd::_mesh",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "robots/sphere/sphere_bales.gd::_cargo_mesh",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "robots/sphere/sphere_bales.gd::_strap",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "robots/worker_load.gd::_layers",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "robots/worker_load.gd::_metal",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "save.income_ticks",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": true
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "save.stats.time_played",
+"seqs": [
+"seq123",
+"seq312"
+],
+"first_visit_too": true
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "story/treasure_props.gd::_mats",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "systems/camp/yard_art.gd::_plain_cache",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "systems/codex.gd::_cfg",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "systems/codex.gd::_entries",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "systems/research.gd::_mods",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "systems/research.gd::_mods_done",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "systems/research.gd::_mods_size",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "systems/tunes.gd::_streams",
+"seqs": [
+"seq123"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "systems/world_look.gd::_cfg",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "systems/world_look.gd::_planets",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+},
+{
+"profile": 3,
+"stage": "title_after",
+"key": "ui/ui_theme.gd::_stripe_tex",
+"seqs": [
+"seq123",
+"seq231"
+],
+"first_visit_too": false
+}
+]
