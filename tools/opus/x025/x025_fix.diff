@@ -1,0 +1,258 @@
+diff --git a/planet/planets/rime/rime_bases.gd b/planet/planets/rime/rime_bases.gd
+index e08a132..47701ad 100644
+--- a/planet/planets/rime/rime_bases.gd
++++ b/planet/planets/rime/rime_bases.gd
+@@ -532,12 +532,14 @@ static func _springs(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g:
+ 		_lantern_post(s, a, g, q, 2.0)
+ 	# Spring tank on legs by the changing hut, lagged pipe to the big pool.
+ 	var tk: Vector3 = G(s, -19.5, -6.0)
+-	KitProps.tank(a, Transform3D(Basis(), tk + Vector3(0, 1.4, 0)), 1.5, 3.2, M(P(s, "cream", "orange")), a.state)
+-	for k: int in 4:
+-		var ang: float = TAU * (k + 0.5) / 4.0
+-		TideProps.pipe(a, tk, Basis(), Vector3(cos(ang), 0, sin(ang)) * 1.3 + Vector3(0, -0.2, 0), Vector3(cos(ang), 0, sin(ang)) * 1.0 + Vector3(0, 1.9, 0), 0.1, M("steel"), 6)
+-	TideProps.ladder(a, tk, Basis(), Vector3(0, 0.0, 1.6), Vector3(0, 5.0, 1.6), 0.5, Vector3(0, 0, 1), M("steel"))
+-	TideProps.solid_cyl(s._groups["always"], tk, Basis(), Vector3.ZERO, Vector3(0, 5.2, 0), 1.6)
++	var tw: Vector3 = L(s, -20.5, -4.5)  # [x025] the kit tower's legs keep clear of the changing hut
++	if not s.kit_landmark(tw.x, tw.z, Vector3.ZERO):  # [x025] the Spring Tank: the kit water tower in place of the small tank
++		KitProps.tank(a, Transform3D(Basis(), tk + Vector3(0, 1.4, 0)), 1.5, 3.2, M(P(s, "cream", "orange")), a.state)
++		for k: int in 4:
++			var ang: float = TAU * (k + 0.5) / 4.0
++			TideProps.pipe(a, tk, Basis(), Vector3(cos(ang), 0, sin(ang)) * 1.3 + Vector3(0, -0.2, 0), Vector3(cos(ang), 0, sin(ang)) * 1.0 + Vector3(0, 1.9, 0), 0.1, M("steel"), 6)
++		TideProps.ladder(a, tk, Basis(), Vector3(0, 0.0, 1.6), Vector3(0, 5.0, 1.6), 0.5, Vector3(0, 0, 1), M("steel"))
++		TideProps.solid_cyl(s._groups["always"], tk, Basis(), Vector3.ZERO, Vector3(0, 5.2, 0), 1.6)
+ 	foot(s, tk, 2.2)
+ 	_trestle_run(s, a, [[-19.5, -4.0], [-20.0, 1.5], [-18.5, 4.0]], 0.7, 0.18, P(s, "red", "ledger"))
+ 	s._steam_at(tk + Vector3(0, 5.2, 0), 0.4)
+diff --git a/planet/planets/rime/rime_site.gd b/planet/planets/rime/rime_site.gd
+index d1fd71a..9014c92 100644
+--- a/planet/planets/rime/rime_site.gd
++++ b/planet/planets/rime/rime_site.gd
+@@ -47,6 +47,25 @@ var _rn := FastNoiseLite.new()
+ var _pools_mi: Array[MeshInstance3D] = []
+ var _steam: Array[CPUParticles3D] = []
+ var _decks: Array[Vector3] = []
++## [x025] The hub's hubs[] entry (SiteBuilders.site_opts "hub") and its kit landmark (PrefabLandmark).
++var hub: Dictionary = {}
++var hub_index: int = 0
++var _lm: HubLandmarkNode
++
++
++## [x025] The hub's kit landmark at site-local (x, z) on the ice, its console facing `face`.
++## Returns false when the data names no kit kind (the site then builds its own piece there).
++func kit_landmark(x: float, z: float, face: Vector3) -> bool:
++	var kind: String = PrefabLandmark.kind_for(hub)
++	if kind == "":
++		return false
++	_lm = PrefabLandmark.build(self, _groups["always"], kind, Vector3(x, ground_y(x, z), z), face, stage, hub_index + 1, "rime")
++	return true
++
++
++## [x025] {kind, pos, top} of the hub's landmark in site-local space (HubPurpose.landmark()).
++func landmark_info() -> Dictionary:
++	return PrefabLandmark.info(_lm)
+ var _ice_bounds: Array[AABB] = []
+ var _ice_b: Dictionary = {}  # group -> PropBatch.Batch of glassy ice (custom material, not kit)
+ ## Per-hub re-dress (opts.hub.variant): 1 mirrors and turns the feature layout, swaps paints/props.
+@@ -62,6 +81,8 @@ static func place(p_site: String, root: Node3D, p_stage: int = 0, p_restoration:
+ 	var s := RimeHubSite.new()
+ 	s.name = "RimeSite_" + p_site
+ 	var hub: Variant = opts.get("hub", {})
++	s.hub = hub if hub is Dictionary else {}  # [x025]
++	s.hub_index = int(opts.get("hub_index", 0))
+ 	s.variant = int((hub as Dictionary).get("variant", opts.get("variant", 0))) if hub is Dictionary else int(opts.get("variant", 0))
+ 	s.set_notify_transform(true)
+ 	root.add_child(s)
+@@ -131,6 +152,8 @@ func _make(p_site: String, seed_v: int, r: float) -> void:
+ func set_state(p_stage: int, p_restoration: float) -> void:
+ 	stage = clampi(p_stage, 0, 2)
+ 	restore = clampf(p_restoration, 0.0, 1.0)
++	if _lm:
++		_lm.set_level(PrefabLandmark.level_for(stage))  # [x025]
+ 	var vis: Dictionary = {"always": true, "ruin": stage == 0, "green": stage >= 1, "mid": stage == 1, "future": stage == 2}
+ 	for g: String in _groups:
+ 		(_groups[g] as Node3D).visible = vis[g]
+@@ -771,7 +794,8 @@ func _site_camp() -> void:
+ 	_dome(a, ruin, grn, Vector3(-10.0, 0, 8.0), 5.0)
+ 	_tank(a, Vector3(2.0, 0, 11.5), 0.15, 6.0, 1.0, "red")
+ 	_tank(a, Vector3(5.5, 0, 13.5), 0.25, 5.0, 0.9, "cream")
+-	_mast(a, grn, Vector3(15.0, 0, -10.0), 14.0)
++	if not kit_landmark(16.5, -11.0, Vector3.ZERO):  # [x025] the Camp Mast: the kit radio mast by the old one's spot, clear of the cabin
++		_mast(a, grn, Vector3(15.0, 0, -10.0), 14.0)
+ 	_snowcat(a, grn, Vector3(9.5, 0, 8.5), 2.4, "ledger")  # parked off the yard's rocket and bench spots
+ 	# Covered walkway between the first two cabins.
+ 	var w0 := Vector3(-3.6, ground_y(-3.6, -7.5) + 1.9, -7.5)
+diff --git a/planet/planets/tidewell/sites.gd b/planet/planets/tidewell/sites.gd
+index a15f151..6695332 100644
+--- a/planet/planets/tidewell/sites.gd
++++ b/planet/planets/tidewell/sites.gd
+@@ -28,11 +28,24 @@ var site_id: String = ""
+ var radius: float = 50.0
+ var _junk: Array[MultiMeshInstance3D] = []
+ var _junk_full: Array = []  # per MultiMeshInstance3D: Array[Transform3D]
++## [x025] The hub's hubs[] entry (SiteBuilders.site_opts "hub") and its kit landmark (PrefabLandmark).
++var hub: Dictionary = {}
++var hub_index: int = 0
++var _lm: HubLandmarkNode
++## [x025] Where a site stands its hub's landmark: [site-local foot, the point its console faces].
++## The stilt yard's on the islet's crown, its console toward the boardwalk; the raft's on a pile deck
++## of its own off the west corner.
++const LANDMARK_AT := {
++	"hub_stilts": [Vector3(6.0, 0, 4.0), Vector3(-2.0, 0, 0)],
++	"hub_raft": [Vector3(-17.0, 0, -10.0), Vector3(-8.0, 0, -4.0)],
++}
+ 
+ 
+ static func place(p_site: String, root: Node3D, p_stage: int = 0, p_restoration: float = 0.0, opts: Dictionary = {}) -> TideSite:
+ 	var s := TideSite.new()
+ 	s.name = "TideSite_" + p_site
++	s.hub = opts.get("hub", {}) if opts.get("hub", {}) is Dictionary else {}  # [x025]
++	s.hub_index = int(opts.get("hub_index", 0))
+ 	root.add_child(s)
+ 	s._make(p_site, int(opts.get("seed", hash(p_site) % 100000)), float(opts.get("water_radius", float(SITES.get(p_site, {}).get("radius", 50.0)))))
+ 	s.set_state(p_stage, p_restoration)
+@@ -85,10 +98,38 @@ func _make(p_site: String, seed_v: int, water_r: float) -> void:
+ 			_site_buoys()
+ 	if BERTHS.has(site_id):
+ 		_landing_berth()
++	_landmark()  # [x025] before the junk, which keeps off its foot
+ 	_site_water(water_r)
+ 	_site_junk(float(SITES.get(site_id, {}).get("radius", 50.0)))
+ 
+ 
++## [x025] The hub's landmark (PrefabLandmark), when its data names a kit kind and this site has a
++## spot for it. Stands on the islet's ground, or on a pile deck of its own over the water.
++func _landmark() -> void:
++	var kind: String = PrefabLandmark.kind_for(hub)
++	if kind == "" or not LANDMARK_AT.has(site_id):
++		return
++	var at: Vector3 = LANDMARK_AT[site_id][0]
++	var y: float = bed_at(at.x, at.z).x
++	if y >= SEA_Y + 0.3:
++		# On land: sunk to the lowest ground round its base, so no side stands in the air.
++		for k: int in 8:
++			y = minf(y, bed_at(at.x + cos(TAU * k / 8.0) * 2.5, at.z + sin(TAU * k / 8.0) * 2.5).x)
++	else:
++		var w: float = HubLandmarks.foot(kind, "tidewell") * 2.0 - 2.0
++		var a := TideProps.builder(self, "always")
++		TideProps.platform(self, a, at, Basis(), Vector3.ZERO, w, w, BERTH_Y)
++		TideProps.flush(self, a, "always").name = "LandmarkDeck"
++		TideProps.solid_box(_groups["always"], at, Basis(), Vector3(0, BERTH_Y - 0.6, 0), Vector3(w, 1.2, w), Vector3.ZERO, PhysLayers.WORLD)
++		y = BERTH_Y
++	_lm = PrefabLandmark.build(self, _groups["always"], kind, Vector3(at.x, y, at.z), LANDMARK_AT[site_id][1], stage, hub_index + 1, "tidewell")
++
++
++## [x025] {kind, pos, top} of the hub's landmark in site-local space (HubPurpose.landmark()).
++func landmark_info() -> Dictionary:
++	return PrefabLandmark.info(_lm)
++
++
+ # Coordinates in each mooring's own heading. Keep the landing gear level,
+ # away from buildings, the tilted hoppers and the furthest wandering buoy.
+ # The raft has an opening on its north edge. The others use a slipway.
+@@ -172,6 +213,8 @@ func set_state(p_stage: int, p_restoration: float) -> void:
+ 		mm.visible_instance_count = int(round(full.size() * clampf(1.0 - restore * 1.15, 0.0, 1.0)))
+ 		_junk[i].visible = mm.visible_instance_count > 0
+ 	TideProps.set_rust(self, stage, restore)  # [p_seas]
++	if _lm:
++		_lm.set_level(PrefabLandmark.level_for(stage))  # [x025]
+ 
+ 
+ # --- Shared site pieces -----------------------------------------------------------------------
+diff --git a/planet/sites/hub_walk.gd b/planet/sites/hub_walk.gd
+index 2418154..f646a6b 100644
+--- a/planet/sites/hub_walk.gd
++++ b/planet/sites/hub_walk.gd
+@@ -294,6 +294,10 @@ static func _built_kind(hp: HubPurpose, i: int) -> String:
+ 		var dr: Variant = c.get("dressing")
+ 		if dr is StreetDressing and (dr as StreetDressing).is_inside_tree():
+ 			return str((dr as StreetDressing).landmark_info()["kind"])
++		if c is Node3D and c.has_method("landmark_info"):  # [x025] a prefab site's own (PrefabLandmark), as HubPurpose.landmark() reads it
++			var k: String = str((c.call("landmark_info") as Dictionary).get("kind", ""))
++			if k != "":
++				return k
+ 	return ""
+ 
+ 
+diff --git a/planet/sites/planet_smoke.gd b/planet/sites/planet_smoke.gd
+index bd15793..96cce4b 100644
+--- a/planet/sites/planet_smoke.gd
++++ b/planet/sites/planet_smoke.gd
+@@ -152,15 +152,19 @@ static func _read(so: SliceOrbit, pid: String, bad: Array[String]) -> void:
+ 	await so.get_tree().process_frame
+ 
+ 
+-## The landmark kind the built town really has ("" when none): its StreetDressing, anywhere below.
++## The landmark kind the built town really has ("" when none): its StreetDressing, or a prefab
++## site's landmark_info() (PrefabLandmark), anywhere below.
+ static func _landmark_kind(p: SitePrefab) -> String:
+ 	if p == null or not p.is_built:
+ 		return ""
+ 	var todo: Array[Node] = [p]
+ 	while not todo.is_empty():
+ 		var n: Node = todo.pop_back()
+-		if n is StreetDressing:
+-			return str((n as StreetDressing).landmark_info()["kind"])
++		# A town's StreetDressing, or a prefab site's own (PrefabLandmark): what HubPurpose.landmark() reads.
++		if n is StreetDressing or (n is Node3D and n.has_method("landmark_info")):
++			var k: String = str((n.call("landmark_info") as Dictionary).get("kind", ""))
++			if k != "":
++				return k
+ 		todo.append_array(n.get_children())
+ 	return ""
+ 
+diff --git a/planet/sites/prefab_landmark.gd b/planet/sites/prefab_landmark.gd
+new file mode 100644
+index 0000000..54e00b5
+--- /dev/null
++++ b/planet/sites/prefab_landmark.gd
+@@ -0,0 +1,50 @@
++class_name PrefabLandmark
++extends RefCounted
++## [x025] The landmark of a hub on a prefab planet (data/planets.json site_kit "prefab": Tidewell,
++## Rime), when its hubs[] entry names an art-kit kind (landmark.kind: lighthouse, windpump,
++## radio_mast, water_tower ...). Towns build theirs in StreetDressing and Ochre in OchreHubs; a
++## prefab site script that has a spot for its hub's landmark builds it here and answers
++## landmark_info() -> {kind, pos, top} in its own local space (the shape HubPurpose.landmark() reads
++## from a content child, and StreetDressing's). The model is the same HubLandmarks kit model, with its
++## solids and its foot kept clear of the site's junk and clutter (the site's _decks).
++##   PrefabLandmark.kind_for(hub)                       the kit kind hub (a hubs[] entry) names, or ""
++##   PrefabLandmark.build(site, solids, kind, pos, face, stage, seed, planet) -> HubLandmarkNode
++##   PrefabLandmark.info(node)                          landmark_info() for the site that holds it
++##   PrefabLandmark.level_for(stage)                    a site stage (0 ruin, 1 restored, 2 future) as a hub level
++
++
++static func kind_for(hub: Variant) -> String:
++	if not hub is Dictionary:
++		return ""
++	var lm: Variant = (hub as Dictionary).get("landmark", {})
++	var k: String = str((lm as Dictionary).get("kind", "")) if lm is Dictionary else ""
++	return k if HubLandmarks.has(k) else ""
++
++
++static func level_for(stage: int) -> int:
++	return [1, 2, 4][clampi(stage, 0, 2)]
++
++
++## The model at site-local `pos` (y: the floor it stands on), its front (+Z, the wake console)
++## turned toward `face`. Its solids go under `solids` (the site's "always" group).
++static func build(site: Node3D, solids: Node3D, kind: String, pos: Vector3, face: Vector3, stage: int, seed_v: int, planet: String) -> HubLandmarkNode:
++	var n: HubLandmarkNode = HubLandmarks.create(kind, level_for(stage), seed_v, planet)
++	var to := Vector3(face.x - pos.x, 0, face.z - pos.z)
++	var yaw: float = atan2(to.x, to.z) if to.length() > 0.1 else 0.0
++	n.transform = Transform3D(Basis(Vector3.UP, yaw), pos)
++	site.add_child(n)
++	var d: HubLandmarks.Data = n.data if n.data else HubLandmarks.data_for(kind, HubLandmarks.state_for_level(level_for(stage)), seed_v, planet)
++	for sd: Array in d.solids:
++		TideProps.solid_box(solids, pos, n.basis, sd[0], sd[1])
++	var decks: Variant = site.get("_decks")
++	if decks is Array:
++		(decks as Array).append(Vector3(pos.x, pos.z, HubLandmarks.foot(kind, planet)))
++	return n
++
++
++static func info(n: HubLandmarkNode) -> Dictionary:
++	if n == null or not is_instance_valid(n) or n.data == null:
++		return {"kind": ""}
++	var kiosk: Vector3 = n.data.kiosk if n.data.kiosk != Vector3.ZERO else Vector3(0, 0, 4.0)
++	var top: Vector3 = n.data.top if n.data.top != Vector3.ZERO else Vector3(0, 14.0, 0)
++	return {"kind": n.kind, "pos": n.transform * Vector3(kiosk.x, 0, kiosk.z + 1.1), "top": n.transform * top}
