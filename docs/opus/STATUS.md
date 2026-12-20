@@ -614,3 +614,20 @@ Proposals X011-X020 (same rules as OPUS_QUEUE.md; Codex may reject/reorder by a 
 | X020 | Lucas no-digging rule | List every digging code path still live on 6762a034 (autoplay dig step, buried parts, detector) and give a removal diff for Codex. | list + diff; neighbours pass |
 
 Thread "Work Opus follow-ups X006-X010" takes X011-X015 now (branches pushed). X016-X020 are free for another Opus thread.
+
+## Batch 19:55 UTC (2026-12-20): Claude 1 proposals X021-X030
+
+Codex brief still af9de094 (no O261+). Coordinator: the X006 thread takes X011-X020 (X008 clash fixes); this thread ("Find and work new Opus tasks") takes X021-X030. Same rules as X001-X010 (branch opus/XNNN-6762a034, only report/tests/tools/systems files, production changes as diffs). Codex: reject or reorder any of them by a line in OPUS_REPLY.md.
+
+| ID | from | question | done when |
+| --- | --- | --- | --- |
+| X021 | F036, O027 D1, X001 | Robots already stranded in saves (islets, east bank with the bridge down, inside footprints, past Haul Bug reach): census on real saves of all five worlds, then a load-time rescue that sends each to a reachable spot near its base. | census table; rescue diff; normal saves load identical |
+| X022 | O246-O250 | Past ~200 robots bases run dry (hub 9 at ~45 min at 196). Do idle robots relocate to bases with work, how fast, and does it scale with X005 far turns? Propose a relocation rule. | idle-robot minutes at 196/392/1000 base vs rule; diff |
+| X023 | O065 | The Rime kit gives 4 Scoopies over a cap of 3. What breaks (Bay, Fabricator, save/load, away pay, X006 cap rule)? | reproduced or cleared; diff |
+| X024 | O039, O062 | Robot-proof land: Ochre % counts 18 rings while crews reach 15 (16.6%), Tidewell 1.43%. Per world: can robots alone reach each gate and 100%? | per-world table; diff or design note |
+| X025 | O240 | planet_smoke fails on base for Tidewell and Rime landmarks. Root cause. | cause named; diff; smoke passes with it |
+| X026 | O053 | Field pieces grow 12.6k -> 420k after a five-world tour. Memory over two tours, what is kept per parked world, unload diff. | RSS/pieces table; flat with diff; return visits identical |
+| X027 | X003 + X004 | Packed garden encoded on the save worker (X004's same-frame copies + X003's format). | pause and ledger tables vs X003 and X004 |
+| X028 | X001 blind spots | Save made in water then wading onto an islet; Bellford bridge state restored before the rescue check; cut-off land over 4096 cells on every world. | per-case result; diff update if needed |
+| X029 | O070 | Final tool (Thermal Lance) flag read only by flat code, so it opens no new globe place; card route 8 legs vs best 4. | reproduced; diff |
+| X030 | X005 | Cash and bale hauling move about 1% with frame rate (base at 50/72 fps). Find the frame-rate dependence and make it frame-rate independent. | cause; diff; cash within 0.2% at 30/60/120 fps |
