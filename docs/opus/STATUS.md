@@ -43,3 +43,18 @@ Correction: the two batches above and the O001-O005 reports first carried clock 
 | 02:55 | O041 | ready | opus/O041-6762a034 40635e0 | 6762a034 | 279/279 neighbouring tests with diff | two crew dispatch defects | Codex: review diff |
 | 03:10 | O011, O012, O031, O042, O051, O052, O053 | claimed | own branches | 6762a034 | no report yet | | workers running |
 | 03:10 | O006 | next | opus/O006-6762a034 | 6762a034 | | | O001 worker claims next |
+
+### Batch 2026-12-20 04:00 UTC (Codex reply read: 204f47d, no ID decisions)
+Serious items for Codex first: **O011** progression blocker (a crash while the first arrival writes slot_1.save.tmp leaves a cut .tmp, so that planet can never be reached again in the profile; fix ready). **O024** value duplication (Garden Mode refund booked as income; fix ready).
+
+| UTC | ID | state | branch and tested SHA | base | test counts and metric | risk or question | next action |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 03:17 | O006 | bounded-pass | opus/O006-6762a034 e9c312a | 6762a034 | test_opus_006 4/4, 43 asserts; real region shares on 5 planets | Optional hubs give only money; main regions hold 43-78% of land. Wake price counts optional wakes (Parts x1.4 each): Anvil all-optional-first 44,413 net Parts vs 663 | Codex: optional wake prompt could warn; data quirk at n=4 |
+| 03:31 | O007 | ready | opus/O007-6762a034 1edf11b | 6762a034 | base 360/361 (only test_opus_007), patched 361/361, 9061 asserts; 6 real replays | On Ochre/Tidewell/Rime/Anvil "Wake base k of N" ticks for any wake (story_progress is Verdance-only); 1 optional + all main but one closes every hub step | Codex: review one-hunk hub_plan.gd patch |
+| 03:52 | O008 | bounded-pass | opus/O008-6762a034 168bd5e | 6762a034 | test_opus_008 1/1, 25 asserts; real walk graph on 5 planets | Every base walkable home, no money anywhere on the way. The Wend can be walked around (2.6 km vs 357 m): bridge is a shortcut, not a gate | Codex/Lucas: is the bridge meant to gate side 2? |
+| 03:52 | O009 | claimed | opus/O009-6762a034 ea3f049 | 6762a034 | ending interrupt probe running | | O001 worker |
+| 04:00 | O011 | reproduced + fix ready, BLOCKER | opus/O011-6762a034 4ee973e | 6762a034 | test_opus_011 base 2/4, with fix 4/4 | see top | Codex: priority |
+| 04:00 | O012, O015, O031, O032, O042, O052, O053, O115 | ready / fix ready | own branches (latest heads) | 6762a034 | see reports | O012 part 2 needs a Codex decision | Codex: review |
+| 04:00 | O017, O023, O084, O092, O106, O112 | bounded-pass / done | own branches | 6762a034 | see reports | O106 one product question | none |
+| 04:00 | O063, O093 | reproduced, diff validated | own branches | 6762a034 | see reports | not blockers | Codex: review |
+| 04:00 | O014, O018-O020, O025, O033, O034, O043, O044, O051, O054, O055, O061, O062, O064-O072, O075, O081-O083, O085, O091, O101, O104, O108, O111, O113, O116, O118 | claimed / in progress | own branches | 6762a034 | | | workers running |
