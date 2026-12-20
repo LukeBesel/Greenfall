@@ -1,0 +1,62 @@
+diff --git a/data/eggs.json b/data/eggs.json
+index 21ed805..6e42181 100644
+--- a/data/eggs.json
++++ b/data/eggs.json
+@@ -4,7 +4,7 @@
+   "wild_per_district": 4,
+   "frontier_sites": {
+     "dust_flats": {"planet": "ochre", "site": 6},
+-    "frozen_port": {"planet": "rime", "site": 3},
++    "frozen_port": {"planet": "rime", "site": 13},
+     "sunken_city": {"planet": "tidewell", "site": 1},
+     "cradle_landing": {"planet": "verdance", "site": 4}
+   },
+diff --git a/data/planets.json b/data/planets.json
+index a94a6eb..b87d85f 100644
+--- a/data/planets.json
++++ b/data/planets.json
+@@ -539,6 +539,7 @@
+         "town": "industrial",
+         "prefab": "hub_lake",
+         "variant": 1,
++        "requires_research": "thermal_lance",
+         "landmark": {
+           "kind": "lighthouse",
+           "name": "Ferry Lantern"
+diff --git a/planet/sites/hub_plan.gd b/planet/sites/hub_plan.gd
+index a4d0aa7..7f091f8 100644
+--- a/planet/sites/hub_plan.gd
++++ b/planet/sites/hub_plan.gd
+@@ -279,19 +279,30 @@ static func awake_progress(planet: String) -> Vector2i:
+ static func next_site(planet: String) -> int:
+ 	for e: Dictionary in entries(planet):
+ 		var s: int = int(e["site"])
+-		if not is_home(planet, s) and not woken(s):
++		if not is_home(planet, s) and not woken(s) and research_gate(planet, s) == "":
+ 			return s
+ 	return -1
+ 
+ 
++## [x029] A hub entry may name "requires_research" (data/planets.json): a late study opens it.
++## Returns the study still missing on this world, "" when none. A hub already seen or woken stays
++## listed (listed() checks those first), so no save loses a place it reached.
++static func research_gate(planet: String, site: int) -> String:
++	var rid: String = str(entry(planet, site).get("requires_research", ""))
++	return "" if rid == "" or not Research.exists(rid) or Research.has(rid) else rid
++
++
+ ## Whether the rocket lists this hub: home, every woken or visited hub, the next hub of the main
+-## path, and the extras once the main path is restored.
++## path, and the extras once the main path is restored. [x029] A hub with "requires_research" waits
++## for that study (research_gate), unless it was already seen or woken.
+ static func listed(planet: String, site: int) -> bool:
+ 	var e: Dictionary = entry(planet, site)
+ 	if e.is_empty():
+ 		return not has_plan(planet)
+ 	if is_home(planet, site) or woken(site) or seen(site):
+ 		return true
++	if research_gate(planet, site) != "":
++		return false
+ 	if is_main(planet, site):
+ 		return next_site(planet) == site
+ 	return restored_main(planet) >= main_total(planet)
