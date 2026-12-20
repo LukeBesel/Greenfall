@@ -72,7 +72,7 @@ func _run() -> void:
 		"crossing": real.get("crossing"), "use_crossing": true}
 	var ctx := {"grid": real.get("grid"), "cells": real.get("cells"), "surface": real.get("surface"), "world": world, "hub": hubs[ri],
 		"clean_type": _arg_s("c2-clean-type", "scoopie")}
-	_p({"case": "world", "ms": Time.get_ticks_msec() - _t0, "planet": world["planet"], "cells": (ctx["cells"] as SphereCells).n, "hubs": hubs.size(),
+	_p({"case": "world", "ms": Time.get_ticks_msec() - _t0, "planet": world["planet"], "cells": ctx["cells"].get("n"), "hubs": hubs.size(),
 		"hub_index": ri, "hub": hubs[ri], "rings": world["rings"], "region_m": float(real.call("region_m")), "blocked": (world["blocked"] as Dictionary).size(),
 		"sha": _arg_s("c2-sha", "?")})
 	var which := _arg_s("c2-cases", "216,217,218,219,220").split(",")
