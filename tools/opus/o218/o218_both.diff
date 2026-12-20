@@ -1,0 +1,29 @@
+diff --git a/autoload/SaveManager.gd b/autoload/SaveManager.gd
+index d4a4bc88..df462f11 100644
+--- a/autoload/SaveManager.gd
++++ b/autoload/SaveManager.gd
+@@ -409,6 +409,9 @@ static func write_dict(path: String, d: Dictionary) -> bool:
+ 	if FileAccess.file_exists(path):
+ 		DirAccess.remove_absolute(path + BACKUP_EXT)
+ 		if DirAccess.rename_absolute(path, path + BACKUP_EXT) != OK:
++			# [O218] The rename was refused: keep the previous checkpoint as the backup by copying it
++			# (a file held open for reading still copies) before it is replaced below.
++			DirAccess.copy_absolute(path, path + BACKUP_EXT)
+ 			DirAccess.remove_absolute(path)
+ 	return DirAccess.rename_absolute(tmp, path) == OK
+ 
+@@ -429,6 +432,14 @@ static func read_world(path: String) -> Dictionary:
+ static func _read_copy(path: String, world: bool) -> Dictionary:
+ 	if not FileAccess.file_exists(path) and not FileAccess.file_exists(path + ".tmp"):
+ 		return {}
++	if not world:
++		# [O218] A profile write whose last rename was refused (the file held open by a sync
++		# client or antivirus for the rest of the session) leaves the newer profile, already read
++		# back whole by write_dict, as .tmp beside the older file. The worlds it lists were saved
++		# after it. A .tmp cut mid-write does not parse and falls through to the order below.
++		var newer := read_dict(path + ".tmp") if FileAccess.file_exists(path + ".tmp") else {}
++		if not newer.is_empty() and float(newer.get("saved_unix", 0.0)) > float(read_dict(path).get("saved_unix", 0.0)):
++			return newer
+ 	for ext: String in ["", ".tmp", BACKUP_EXT]:
+ 		if not FileAccess.file_exists(path + ext):
+ 			continue

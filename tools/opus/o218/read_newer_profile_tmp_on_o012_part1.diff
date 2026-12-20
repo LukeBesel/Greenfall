@@ -1,0 +1,17 @@
+diff --git a/systems/cradle_mode.gd b/systems/cradle_mode.gd
+index 65bcee4b..0005aa48 100644
+--- a/systems/cradle_mode.gd
++++ b/systems/cradle_mode.gd
+@@ -151,6 +151,12 @@ static func profile_well_formed(d: Dictionary) -> bool:
+ ## used when the file itself is gone. Losing the profile used to forget every later
+ ## planet: the next flight made a second Ochre with a second arrival kit.
+ static func read_profile_copy(path: String) -> Dictionary:
++	# [O218] A write whose last rename was refused (profile.save held open by a sync client or
++	# antivirus) leaves the newer profile, already read back whole, as .tmp beside the older file.
++	var newer := SaveManager.read_dict(path + ".tmp") if FileAccess.file_exists(path + ".tmp") else {}
++	if not newer.is_empty() and profile_well_formed(newer) \
++			and float(newer.get("saved_unix", 0.0)) > float(SaveManager.read_dict(path).get("saved_unix", 0.0)):
++		return newer
+ 	for ext: String in ["", ".tmp", SaveManager.BACKUP_EXT]:
+ 		if not FileAccess.file_exists(path + ext):
+ 			continue
