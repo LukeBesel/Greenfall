@@ -1,0 +1,203 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[DevHooks] args: { "fresh": "1", "orbit": "1", "save-dir": "x027bench", "o055-levels": "0.5,0.95", "o055-n": "7", "o055-per-frame": "50", "o055-every": "20000", "o055-lumi": "100", "o055-seed": "55", "o055-gap": "60", "x027-modes": "1,2,3", "x027-sync": "3" }
+[loader] loading res://scenes/slice.tscn
+[town] hub 0 start town: 37 blocks (types { 1: 28, 2: 5, 4: 1, 3: 2, 0: 1 }), 108 buildings up to 25 floors, 0 blocks left to the lake
+[base-look] landing_yard: 65 solids
+[bellford] east bank town: 178 buildings round (354.0, 31.0)
+[town] hub 0 outskirts (start): { "tiles": 71, "buildings": 613, "skipped_wet": 169, "skipped_slope": 1, "lots": 51, "tallest": 30, "footprints": 613, "pilings": 293 }
+[sites] verdance hub 0 (start_yard): 0 junk cells under its buildings cleared
+[tunes] 92 songs listed, 18 with a file, 74 waiting for one (skipped)
+[tunes] context play
+[hubframe] hub 0
+[outposts] hub 0: 3 outposts hex6305@(-139,116) hex100362@(18,-181) hex152665@(167,70) levels []
+[eggs] hub 0: 12 eggs, 19 props placed
+[treasures] verdance hub 0: ["tin_rocket hex 100280 under trash"]
+[orbit] verdance f=128 near ring: pieces=12643 parts=29 landmarks=0 mounds=0
+[orbit] slice on the globe: R=1840m hexes=163842 around=11.6km hubs=10 (nearest hub mean 1616m, min 1105m) loaded=false built=15724ms planet=1697ms grid=88ms settle=1936ms junk_fill=2523ms
+[warmup] 695 materials across 2 viewports
+[loader] ready in 16777 ms, longest frame 250 ms (ending in stage build) (res://scenes/slice.tscn)
+[tunes] CD in the rubble: first:sunbaked at hex 99759 (still there)
+[x027] loaded in 18800 ms
+[tunes] CD found: sunbaked
+[tunes] first CD found: sunbaked
+[tunes] CD in the rubble: s:low_tide_lofi at hex 100305
+[tunes] CD in the rubble: s:strip_mine_shuffle at hex 25035
+[tunes] CD in the rubble: s:dune_caravan at hex 101154
+[tunes] CD in the rubble: s:glass_dunes at hex 152095
+[tunes] CD in the rubble: s:salt_and_sails at hex 25084
+[tunes] CD in the rubble: s:aurora_drift at hex 25003
+[tunes] CD in the rubble: s:ember_market at hex 38073
+[orbit-perf] process_ms avg=593.84 max=37113.68 physics_ms avg=12.80 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[tunes] now playing sunbaked (play)
+[core] beat 25%
+[orbit-perf] process_ms avg=357.67 max=705.92 physics_ms avg=7.20 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[orbit-perf] process_ms avg=356.89 max=1724.51 physics_ms avg=5.07 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[orbit-perf] process_ms avg=331.12 max=536.19 physics_ms avg=4.98 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[orbit-perf] process_ms avg=317.31 max=491.01 physics_ms avg=3.17 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[core] beat 50%
+[home] the Cradle answers
+[x027]   ... 20000 cells: materialize/work 1015 ms, collect 5922 ms, force/pay 85002 ms, frames 34419 ms
+[orbit-perf] process_ms avg=380.89 max=706.74 physics_ms avg=5.61 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[orbit-perf] process_ms avg=375.68 max=706.74 physics_ms avg=5.29 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[orbit-perf] process_ms avg=377.13 max=625.92 physics_ms avg=3.20 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[orbit-perf] process_ms avg=409.18 max=723.48 physics_ms avg=3.52 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[orbit-perf] process_ms avg=387.17 max=836.26 physics_ms avg=2.71 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[x027]   ... 40000 cells: materialize/work 660 ms, collect 0 ms, force/pay 80198 ms, frames 52983 ms
+[orbit-perf] process_ms avg=419.60 max=696.62 physics_ms avg=3.46 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[orbit-perf] process_ms avg=413.05 max=1106.30 physics_ms avg=3.62 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[orbit-perf] process_ms avg=439.53 max=1085.01 physics_ms avg=3.61 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[orbit-perf] process_ms avg=467.70 max=956.20 physics_ms avg=4.70 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[orbit-perf] process_ms avg=471.33 max=1260.15 physics_ms avg=5.90 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[orbit-perf] process_ms avg=542.03 max=1355.79 physics_ms avg=5.43 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[x027]   ... 60000 cells: materialize/work 729 ms, collect 0 ms, force/pay 84027 ms, frames 79673 ms
+[x027] cleaned land 61978 / 123956 (50.0%) in 444716 ms
+[orbit-perf] process_ms avg=513.83 max=1515.84 physics_ms avg=5.90 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[orbit-perf] process_ms avg=497.88 max=1328.13 physics_ms avg=7.86 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[x027] sample level 0.50 mode 1: main CPU 178.3 ms (wall 203.2), worker CPU 228.6 ms, landing CPU 4.0 ms, file 2469654 B
+[x027] level 0.50 mode 1: file BYTE-IDENTICAL to the sync save of the same frame (6852259 bytes vs 6852259), plants_bloomed 37382
+[x027] level 0.50 mode 1: garden fmt 2, decoded planted cells 56110
+[x027] sample level 0.50 mode 2: main CPU 73.4 ms (wall 114.6), worker CPU 1682.3 ms, landing CPU 1.5 ms, file 4501178 B
+[x027] level 0.50 mode 2: file BYTE-IDENTICAL to the sync save of the same frame (42450368 bytes vs 42450368), plants_bloomed 48105
+[x027] level 0.50 mode 2: garden fmt 1, decoded planted cells 57147
+[orbit-perf] process_ms avg=547.19 max=4226.42 physics_ms avg=8.13 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[x027] sample level 0.50 mode 3: main CPU 85.0 ms (wall 125.6), worker CPU 358.8 ms, landing CPU 0.0 ms, file 2527411 B
+[x027] level 0.50 mode 3: file BYTE-IDENTICAL to the sync save of the same frame (6818387 bytes vs 6818387), plants_bloomed 54681
+[x027] level 0.50 mode 3: garden fmt 2, decoded planted cells 57919
+[x027] sample level 0.50 mode 1: main CPU 159.3 ms (wall 193.6), worker CPU 218.0 ms, landing CPU 5.7 ms, file 2745997 B
+[orbit-perf] process_ms avg=2089.94 max=7775.74 physics_ms avg=5.25 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[x027] sample level 0.50 mode 2: main CPU 69.5 ms (wall 118.2), worker CPU 1650.8 ms, landing CPU 0.3 ms, file 4989254 B
+[x027] sample level 0.50 mode 3: main CPU 59.7 ms (wall 66.8), worker CPU 372.1 ms, landing CPU 0.0 ms, file 2927316 B
+[orbit-perf] process_ms avg=2690.05 max=5612.57 physics_ms avg=3.15 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[x027] sample level 0.50 mode 1: main CPU 159.0 ms (wall 179.5), worker CPU 201.0 ms, landing CPU 5.3 ms, file 2899409 B
+[x027] sample level 0.50 mode 2: main CPU 92.1 ms (wall 97.0), worker CPU 1672.2 ms, landing CPU 0.0 ms, file 5338405 B
+[orbit-perf] process_ms avg=1826.81 max=3982.06 physics_ms avg=3.30 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[x027] sample level 0.50 mode 3: main CPU 70.2 ms (wall 83.7), worker CPU 388.1 ms, landing CPU 0.0 ms, file 3006932 B
+[x027] sample level 0.50 mode 1: main CPU 159.9 ms (wall 241.5), worker CPU 212.5 ms, landing CPU 4.3 ms, file 3207522 B
+[orbit-perf] process_ms avg=1529.28 max=4138.76 physics_ms avg=4.39 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[x027] sample level 0.50 mode 2: main CPU 62.0 ms (wall 107.5), worker CPU 1707.9 ms, landing CPU 0.0 ms, file 5652146 B
+[x027] sample level 0.50 mode 3: main CPU 62.1 ms (wall 68.4), worker CPU 393.0 ms, landing CPU 0.0 ms, file 3331300 B
+[orbit-perf] process_ms avg=1760.73 max=4396.73 physics_ms avg=7.24 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[x027] sample level 0.50 mode 1: main CPU 169.5 ms (wall 232.8), worker CPU 228.1 ms, landing CPU 4.5 ms, file 3388754 B
+[x027] sample level 0.50 mode 2: main CPU 74.9 ms (wall 76.5), worker CPU 1689.7 ms, landing CPU 0.0 ms, file 5921176 B
+[orbit-perf] process_ms avg=1616.29 max=3757.20 physics_ms avg=5.23 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[x027] sample level 0.50 mode 3: main CPU 65.5 ms (wall 71.5), worker CPU 407.7 ms, landing CPU 0.0 ms, file 3499017 B
+[x027] sample level 0.50 mode 1: main CPU 163.6 ms (wall 166.2), worker CPU 201.7 ms, landing CPU 6.1 ms, file 3455931 B
+[orbit-perf] process_ms avg=1577.13 max=3719.95 physics_ms avg=2.05 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[x027] sample level 0.50 mode 2: main CPU 79.7 ms (wall 82.3), worker CPU 1677.3 ms, landing CPU 0.0 ms, file 6249655 B
+[x027] sample level 0.50 mode 3: main CPU 65.2 ms (wall 67.9), worker CPU 389.2 ms, landing CPU 0.0 ms, file 3555201 B
+[orbit-perf] process_ms avg=1530.58 max=4349.45 physics_ms avg=2.02 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[x027] sample level 0.50 mode 1: main CPU 173.9 ms (wall 176.7), worker CPU 226.1 ms, landing CPU 5.4 ms, file 3603621 B
+[x027] sample level 0.50 mode 2: main CPU 70.4 ms (wall 76.7), worker CPU 1716.0 ms, landing CPU 0.0 ms, file 6420035 B
+[orbit-perf] process_ms avg=1235.01 max=3075.38 physics_ms avg=2.39 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[x027] sample level 0.50 mode 3: main CPU 55.0 ms (wall 60.5), worker CPU 340.0 ms, landing CPU 0.0 ms, file 3699063 B
+[x027] ==== level 0.50
+[x027]   mode 1 file 3603621 B
+[x027]   mode 2 file 6420035 B
+[x027]   mode 3 file 3699063 B
+[x027]   m1 SYNC save_game(true,false) main CPU       med 422.95 ms  p90 422.95  max 440.98  min 403.11 (n=3)
+[x027]   m1 autosave main CPU                         med 163.62 ms  p90 173.91  max 178.34  min 159.03 (n=7)
+[x027]   m1 autosave main wall                        med 193.59 ms  p90 232.79  max 241.48  min 166.20 (n=7)
+[x027]   m1 landing finish_write main CPU             med 5.25 ms  p90 5.67  max 6.08  min 4.00 (n=7)
+[x027]   m1 load read_dict CPU                        med 99.32 ms  p90 99.32  max 99.32  min 99.32 (n=1)
+[x027]   m1 worker CPU (whole task)                   med 218.02 ms  p90 228.09  max 228.62  min 201.02 (n=7)
+[x027]   m1 worker wall (whole task)                  med 230.48 ms  p90 291.38  max 306.04  min 0.03 (n=7)
+[x027]   m2 SYNC save_game(true,false) main CPU       med 1679.39 ms  p90 1679.39  max 2147.32  min 1664.88 (n=3)
+[x027]   m2 autosave main CPU                         med 73.45 ms  p90 79.71  max 92.06  min 62.01 (n=7)
+[x027]   m2 autosave main wall                        med 96.98 ms  p90 114.57  max 118.20  min 76.53 (n=7)
+[x027]   m2 landing finish_write main CPU             med 0.00 ms  p90 0.29  max 1.52  min 0.00 (n=7)
+[x027]   m2 load read_dict CPU                        med 705.86 ms  p90 705.86  max 705.86  min 705.86 (n=1)
+[x027]   m2 worker CPU (whole task)                   med 1682.32 ms  p90 1707.90  max 1715.97  min 1650.75 (n=7)
+[x027]   m2 worker wall (whole task)                  med 1731.57 ms  p90 1923.78  max 2255.07  min 109.51 (n=7)
+[x027]   m3 SYNC save_game(true,false) main CPU       med 494.05 ms  p90 494.05  max 516.43  min 477.53 (n=3)
+[x027]   m3 autosave main CPU                         med 65.23 ms  p90 70.25  max 85.05  min 54.97 (n=7)
+[x027]   m3 autosave main wall                        med 68.41 ms  p90 83.67  max 125.57  min 60.46 (n=7)
+[x027]   m3 landing finish_write main CPU             med 0.00 ms  p90 0.00  max 0.00  min 0.00 (n=7)
+[x027]   m3 load read_dict CPU                        med 99.48 ms  p90 99.48  max 99.48  min 99.48 (n=1)
+[x027]   m3 worker CPU (whole task)                   med 388.15 ms  p90 393.04  max 407.72  min 340.03 (n=7)
+[x027]   m3 worker wall (whole task)                  med 403.92 ms  p90 462.68  max 467.93  min 184.92 (n=7)
+[orbit-perf] process_ms avg=2695.68 max=31661.25 physics_ms avg=2.76 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[orbit-perf] process_ms avg=599.20 max=1587.00 physics_ms avg=2.37 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[orbit-perf] process_ms avg=484.44 max=1664.14 physics_ms avg=2.31 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[orbit-perf] process_ms avg=527.82 max=1773.82 physics_ms avg=2.35 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[orbit-perf] process_ms avg=531.06 max=2118.46 physics_ms avg=4.02 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[orbit-perf] process_ms avg=604.50 max=1567.81 physics_ms avg=3.05 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[x027]   ... 20000 cells: materialize/work 615 ms, collect 0 ms, force/pay 75762 ms, frames 98524 ms
+[orbit-perf] process_ms avg=568.79 max=1939.82 physics_ms avg=2.47 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[orbit-perf] process_ms avg=574.21 max=1591.05 physics_ms avg=2.87 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[events] started rain_shower
+[orbit-perf] process_ms avg=582.77 max=1932.38 physics_ms avg=2.59 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[orbit-perf] process_ms avg=631.82 max=2155.98 physics_ms avg=2.81 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[orbit-perf] process_ms avg=535.82 max=1770.19 physics_ms avg=2.36 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[x027]   ... 40000 cells: materialize/work 614 ms, collect 0 ms, force/pay 73482 ms, frames 123534 ms
+[orbit-perf] process_ms avg=580.19 max=2051.56 physics_ms avg=2.94 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[orbit-perf] process_ms avg=629.42 max=2940.97 physics_ms avg=2.92 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[tunes] now playing greenfall_main (play)
+[orbit-perf] process_ms avg=578.42 max=1985.55 physics_ms avg=1.97 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[orbit-perf] process_ms avg=575.64 max=2482.81 physics_ms avg=2.70 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[x027] cleaned land 117759 / 123956 (95.0%) in 540427 ms
+[orbit-perf] process_ms avg=652.50 max=2478.32 physics_ms avg=2.71 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[orbit-perf] process_ms avg=744.28 max=2300.79 physics_ms avg=3.18 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[x027] sample level 0.95 mode 1: main CPU 398.6 ms (wall 402.1), worker CPU 647.2 ms, landing CPU 16.0 ms, file 6575323 B
+[x027] level 0.95 mode 1: file BYTE-IDENTICAL to the sync save of the same frame (25747248 bytes vs 25747248), plants_bloomed 849389
+[x027] level 0.95 mode 1: garden fmt 2, decoded planted cells 111742
+[x027] sample level 0.95 mode 2: main CPU 196.7 ms (wall 202.0), worker CPU 3418.6 ms, landing CPU 0.0 ms, file 11096182 B
+[x027] level 0.95 mode 2: file BYTE-IDENTICAL to the sync save of the same frame (95657487 bytes vs 95657487), plants_bloomed 867678
+[x027] level 0.95 mode 2: garden fmt 1, decoded planted cells 112895
+[orbit-perf] process_ms avg=1030.01 max=6114.02 physics_ms avg=2.75 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[x027] sample level 0.95 mode 3: main CPU 215.9 ms (wall 220.4), worker CPU 969.5 ms, landing CPU 0.0 ms, file 6786606 B
+[x027] level 0.95 mode 3: file BYTE-IDENTICAL to the sync save of the same frame (27002428 bytes vs 27002428), plants_bloomed 887019
+[x027] level 0.95 mode 3: garden fmt 2, decoded planted cells 113716
+[x027] sample level 0.95 mode 1: main CPU 400.4 ms (wall 403.6), worker CPU 698.0 ms, landing CPU 34.8 ms, file 6889142 B
+[orbit-perf] process_ms avg=3393.82 max=12995.44 physics_ms avg=2.49 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[x027] sample level 0.95 mode 2: main CPU 200.4 ms (wall 204.0), worker CPU 3519.8 ms, landing CPU 0.0 ms, file 11404953 B
+[x027] sample level 0.95 mode 3: main CPU 213.2 ms (wall 215.9), worker CPU 1054.0 ms, landing CPU 0.0 ms, file 7077992 B
+[orbit-perf] process_ms avg=2547.81 max=9338.98 physics_ms avg=2.15 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[x027] sample level 0.95 mode 1: main CPU 408.5 ms (wall 411.1), worker CPU 741.9 ms, landing CPU 19.0 ms, file 7125523 B
+[x027] sample level 0.95 mode 2: main CPU 216.3 ms (wall 216.8), worker CPU 3427.0 ms, landing CPU 0.0 ms, file 11756495 B
+[orbit-perf] process_ms avg=2026.14 max=5912.90 physics_ms avg=2.17 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[x027] sample level 0.95 mode 3: main CPU 207.4 ms (wall 208.9), worker CPU 1079.2 ms, landing CPU 0.0 ms, file 7311489 B
+[x027] sample level 0.95 mode 1: main CPU 418.8 ms (wall 420.2), worker CPU 771.9 ms, landing CPU 21.5 ms, file 7377035 B
+[orbit-perf] process_ms avg=2595.24 max=7998.24 physics_ms avg=2.11 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[x027] sample level 0.95 mode 2: main CPU 225.2 ms (wall 228.5), worker CPU 3485.9 ms, landing CPU 0.0 ms, file 12079492 B
+[x027] sample level 0.95 mode 3: main CPU 229.0 ms (wall 231.2), worker CPU 1136.7 ms, landing CPU 0.0 ms, file 7545140 B
+[orbit-perf] process_ms avg=2688.66 max=8264.46 physics_ms avg=2.05 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[x027] sample level 0.95 mode 1: main CPU 431.4 ms (wall 430.3), worker CPU 839.0 ms, landing CPU 22.8 ms, file 7609207 B
+[x027] sample level 0.95 mode 2: main CPU 248.6 ms (wall 252.0), worker CPU 4064.2 ms, landing CPU 0.0 ms, file 12350775 B
+[orbit-perf] process_ms avg=2237.18 max=7349.24 physics_ms avg=2.41 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[x027] sample level 0.95 mode 3: main CPU 276.9 ms (wall 284.6), worker CPU 1287.1 ms, landing CPU 0.0 ms, file 7762034 B
+[x027] sample level 0.95 mode 1: main CPU 455.8 ms (wall 457.7), worker CPU 896.7 ms, landing CPU 24.0 ms, file 7849812 B
+[orbit-perf] process_ms avg=3022.85 max=10617.47 physics_ms avg=3.15 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[x027] sample level 0.95 mode 2: main CPU 248.1 ms (wall 250.3), worker CPU 3702.3 ms, landing CPU 0.0 ms, file 12618236 B
+[x027] sample level 0.95 mode 3: main CPU 263.4 ms (wall 265.7), worker CPU 1237.4 ms, landing CPU 0.0 ms, file 7979030 B
+[orbit-perf] process_ms avg=2822.02 max=10428.19 physics_ms avg=4.04 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[x027] sample level 0.95 mode 1: main CPU 474.7 ms (wall 483.3), worker CPU 884.9 ms, landing CPU 26.0 ms, file 8048698 B
+[x027] sample level 0.95 mode 2: main CPU 264.8 ms (wall 269.1), worker CPU 3797.5 ms, landing CPU 0.0 ms, file 12947772 B
+[orbit-perf] process_ms avg=2368.47 max=7703.67 physics_ms avg=2.43 junk=12643 (near 0 far 0) junk_ms=0 mounds=0 landmarks=0 draw_calls=0 prims=0 streamer={"apply_us_max":1346,"apply_us_sum":7980,"build_us_max":174330,"build_us_sum":1678915,"built":19,"chunk_tris":79546,"collide":3,"horizon_m":441.820231197549,"jobs":0,"lod0":7,"lod1":12,"lod2":0,"near":65,"pending":0,"shell_ms":321,"shell_tris":61440,"view_alt":3.03572043039003}
+[x027] sample level 0.95 mode 3: main CPU 258.8 ms (wall 261.3), worker CPU 1331.1 ms, landing CPU 0.0 ms, file 8176042 B
+[x027] ==== level 0.95
+[x027]   mode 1 file 8048698 B
+[x027]   mode 2 file 12947772 B
+[x027]   mode 3 file 8176042 B
+[x027]   m1 SYNC save_game(true,false) main CPU       med 1434.35 ms  p90 1434.35  max 1499.45  min 1316.64 (n=3)
+[x027]   m1 autosave main CPU                         med 418.85 ms  p90 455.82  max 474.72  min 398.64 (n=7)
+[x027]   m1 autosave main wall                        med 420.19 ms  p90 457.65  max 483.31  min 402.08 (n=7)
+[x027]   m1 landing finish_write main CPU             med 22.84 ms  p90 26.03  max 34.82  min 16.00 (n=7)
+[x027]   m1 load read_dict CPU                        med 371.37 ms  p90 371.37  max 371.37  min 371.37 (n=1)
+[x027]   m1 worker CPU (whole task)                   med 771.94 ms  p90 884.87  max 896.74  min 647.21 (n=7)
+[x027]   m1 worker wall (whole task)                  med 778.14 ms  p90 898.24  max 902.44  min 7.73 (n=7)
+[x027]   m2 SYNC save_game(true,false) main CPU       med 3910.30 ms  p90 3910.30  max 4303.73  min 3886.42 (n=3)
+[x027]   m2 autosave main CPU                         med 225.15 ms  p90 248.59  max 264.81  min 196.72 (n=7)
+[x027]   m2 autosave main wall                        med 228.48 ms  p90 251.96  max 269.08  min 202.01 (n=7)
+[x027]   m2 landing finish_write main CPU             med 0.00 ms  p90 0.00  max 0.00  min 0.00 (n=7)
+[x027]   m2 load read_dict CPU                        med 1628.75 ms  p90 1628.75  max 1628.75  min 1628.75 (n=1)
+[x027]   m2 worker CPU (whole task)                   med 3519.83 ms  p90 3797.46  max 4064.16  min 3418.56 (n=7)
+[x027]   m2 worker wall (whole task)                  med 3534.20 ms  p90 3812.57  max 4080.83  min 512.17 (n=7)
+[x027]   m3 SYNC save_game(true,false) main CPU       med 1510.18 ms  p90 1510.18  max 1568.83  min 1508.54 (n=3)
+[x027]   m3 autosave main CPU                         med 228.97 ms  p90 263.35  max 276.86  min 207.41 (n=7)
+[x027]   m3 autosave main wall                        med 231.19 ms  p90 265.69  max 284.59  min 208.94 (n=7)
+[x027]   m3 landing finish_write main CPU             med 0.00 ms  p90 0.00  max 0.00  min 0.00 (n=7)
+[x027]   m3 load read_dict CPU                        med 347.49 ms  p90 347.49  max 347.49  min 347.49 (n=1)
+[x027]   m3 worker CPU (whole task)                   med 1136.74 ms  p90 1287.08  max 1331.11  min 969.54 (n=7)
+[x027]   m3 worker wall (whole task)                  med 1140.82 ms  p90 1327.26  max 1337.11  min 352.46 (n=7)
+[tunes] context none
