@@ -1,0 +1,776 @@
+{
+ "base": "6762a03497ed4ea6f291029ba11f03225b569f63",
+ "seed": "tools/opus/o119/quit_probe.gd --fresh seed, +5000 cubes, buy compartment_size x1 unsaved",
+ "cases": [
+  {
+   "case": "hop_1",
+   "class": "kept",
+   "quit_wrote": true,
+   "phase": {
+    "loader": false,
+    "stage": 0,
+    "in_flight": true,
+    "launching": false,
+    "scene": "res://scenes/slice.tscn"
+   },
+   "resume": {
+    "planet": 0,
+    "worlds": 1,
+    "hub": 0,
+    "rocket_site": 0,
+    "buy_level": 1,
+    "cubes": 4965.0,
+    "arrived_from_rocket": false
+   },
+   "judged_by": null
+  },
+  {
+   "case": "hop_200",
+   "class": "kept",
+   "quit_wrote": false,
+   "phase": {
+    "loader": false,
+    "stage": 0,
+    "in_flight": true,
+    "launching": false,
+    "scene": "res://scenes/slice.tscn"
+   },
+   "resume": {
+    "planet": 0,
+    "worlds": 1,
+    "hub": 0,
+    "rocket_site": 0,
+    "buy_level": 1,
+    "cubes": 4965.0,
+    "arrived_from_rocket": false
+   },
+   "judged_by": null
+  },
+  {
+   "case": "hop_400",
+   "class": "kept",
+   "quit_wrote": false,
+   "phase": {
+    "loader": false,
+    "stage": 0,
+    "in_flight": true,
+    "launching": false,
+    "scene": "res://scenes/slice.tscn"
+   },
+   "resume": {
+    "planet": 0,
+    "worlds": 1,
+    "hub": 0,
+    "rocket_site": 0,
+    "buy_level": 1,
+    "cubes": 4965.0,
+    "arrived_from_rocket": false
+   },
+   "judged_by": null
+  },
+  {
+   "case": "hop_60",
+   "class": "kept",
+   "quit_wrote": false,
+   "phase": {
+    "loader": false,
+    "stage": 0,
+    "in_flight": true,
+    "launching": false,
+    "scene": "res://scenes/slice.tscn"
+   },
+   "resume": {
+    "planet": 0,
+    "worlds": 1,
+    "hub": 0,
+    "rocket_site": 0,
+    "buy_level": 1,
+    "cubes": 4965.0,
+    "arrived_from_rocket": false
+   },
+   "judged_by": null
+  },
+  {
+   "case": "hop_800",
+   "class": "kept",
+   "quit_wrote": false,
+   "phase": {
+    "loader": false,
+    "stage": 0,
+    "in_flight": true,
+    "launching": false,
+    "scene": "res://scenes/slice.tscn"
+   },
+   "resume": {
+    "planet": 0,
+    "worlds": 1,
+    "hub": 0,
+    "rocket_site": 0,
+    "buy_level": 1,
+    "cubes": 4965.0,
+    "arrived_from_rocket": false
+   },
+   "judged_by": null
+  },
+  {
+   "case": "launch_1000",
+   "class": "kept",
+   "quit_wrote": false,
+   "phase": {
+    "loader": true,
+    "stage": 6,
+    "in_flight": false,
+    "launching": false,
+    "scene": "res://scenes/slice.tscn"
+   },
+   "resume": {
+    "planet": 0,
+    "worlds": 2,
+    "hub": 0,
+    "rocket_site": 0,
+    "buy_level": 1,
+    "cubes": 4965.0,
+    "arrived_from_rocket": false
+   },
+   "judged_by": null
+  },
+  {
+   "case": "launch_1100",
+   "class": "kept",
+   "quit_wrote": false,
+   "phase": {
+    "loader": false,
+    "stage": 0,
+    "in_flight": true,
+    "launching": false,
+    "scene": "res://scenes/slice.tscn"
+   },
+   "resume": {
+    "planet": 0,
+    "worlds": 2,
+    "hub": 0,
+    "rocket_site": 0,
+    "buy_level": 1,
+    "cubes": 4965.0,
+    "arrived_from_rocket": false
+   },
+   "judged_by": null
+  },
+  {
+   "case": "launch_1400",
+   "class": "kept",
+   "quit_wrote": false,
+   "phase": {
+    "loader": false,
+    "stage": 0,
+    "in_flight": true,
+    "launching": false,
+    "scene": "res://scenes/slice.tscn"
+   },
+   "resume": {
+    "planet": 0,
+    "worlds": 2,
+    "hub": 0,
+    "rocket_site": 0,
+    "buy_level": 1,
+    "cubes": 4965.0,
+    "arrived_from_rocket": false
+   },
+   "judged_by": null
+  },
+  {
+   "case": "launch_1700",
+   "class": "kept",
+   "quit_wrote": false,
+   "phase": {
+    "loader": false,
+    "stage": 0,
+    "in_flight": true,
+    "launching": false,
+    "scene": "res://scenes/slice.tscn"
+   },
+   "resume": {
+    "planet": 0,
+    "worlds": 2,
+    "hub": 0,
+    "rocket_site": 0,
+    "buy_level": 1,
+    "cubes": 4965.0,
+    "arrived_from_rocket": false
+   },
+   "judged_by": null
+  },
+  {
+   "case": "launch_2400",
+   "class": "kept",
+   "quit_wrote": true,
+   "phase": {
+    "loader": false,
+    "stage": 0,
+    "in_flight": false,
+    "launching": false,
+    "scene": "res://scenes/slice.tscn"
+   },
+   "resume": {
+    "planet": 1,
+    "worlds": 2,
+    "hub": 0,
+    "rocket_site": 0,
+    "buy_level": 1,
+    "cubes": 4000.0,
+    "arrived_from_rocket": false
+   },
+   "judged_by": "source slot 0 file"
+  },
+  {
+   "case": "launch_300",
+   "class": "kept",
+   "quit_wrote": false,
+   "phase": {
+    "loader": false,
+    "stage": 0,
+    "in_flight": true,
+    "launching": true,
+    "scene": "res://scenes/slice.tscn"
+   },
+   "resume": {
+    "planet": 0,
+    "worlds": 1,
+    "hub": 0,
+    "rocket_site": 0,
+    "buy_level": 1,
+    "cubes": 4965.0,
+    "arrived_from_rocket": false
+   },
+   "judged_by": null
+  },
+  {
+   "case": "launch_30",
+   "class": "kept",
+   "quit_wrote": false,
+   "phase": {
+    "loader": false,
+    "stage": 0,
+    "in_flight": true,
+    "launching": true,
+    "scene": "res://scenes/slice.tscn"
+   },
+   "resume": {
+    "planet": 0,
+    "worlds": 1,
+    "hub": 0,
+    "rocket_site": 0,
+    "buy_level": 1,
+    "cubes": 4965.0,
+    "arrived_from_rocket": false
+   },
+   "judged_by": null
+  },
+  {
+   "case": "launch_620",
+   "class": "kept",
+   "quit_wrote": false,
+   "phase": {
+    "loader": true,
+    "stage": 2,
+    "in_flight": false,
+    "launching": true,
+    "scene": "res://scenes/slice.tscn"
+   },
+   "resume": {
+    "planet": 0,
+    "worlds": 2,
+    "hub": 0,
+    "rocket_site": 0,
+    "buy_level": 1,
+    "cubes": 4965.0,
+    "arrived_from_rocket": false
+   },
+   "judged_by": null
+  },
+  {
+   "case": "launch_700",
+   "class": "kept",
+   "quit_wrote": false,
+   "phase": {
+    "loader": true,
+    "stage": 6,
+    "in_flight": false,
+    "launching": false,
+    "scene": "res://scenes/slice.tscn"
+   },
+   "resume": {
+    "planet": 0,
+    "worlds": 2,
+    "hub": 0,
+    "rocket_site": 0,
+    "buy_level": 1,
+    "cubes": 4965.0,
+    "arrived_from_rocket": false
+   },
+   "judged_by": null
+  },
+  {
+   "case": "launch_900",
+   "class": "kept",
+   "quit_wrote": false,
+   "phase": {
+    "loader": true,
+    "stage": 6,
+    "in_flight": false,
+    "launching": false,
+    "scene": "res://scenes/slice.tscn"
+   },
+   "resume": {
+    "planet": 0,
+    "worlds": 2,
+    "hub": 0,
+    "rocket_site": 0,
+    "buy_level": 1,
+    "cubes": 4965.0,
+    "arrived_from_rocket": false
+   },
+   "judged_by": null
+  },
+  {
+   "case": "none_30",
+   "class": "kept",
+   "quit_wrote": true,
+   "phase": {
+    "loader": false,
+    "stage": 0,
+    "in_flight": false,
+    "launching": false,
+    "scene": "res://scenes/slice.tscn"
+   },
+   "resume": {
+    "planet": 0,
+    "worlds": 1,
+    "hub": 0,
+    "rocket_site": 0,
+    "buy_level": 1,
+    "cubes": 4965.0,
+    "arrived_from_rocket": false
+   },
+   "judged_by": null
+  },
+  {
+   "case": "reload_1",
+   "class": "rolled-back",
+   "quit_wrote": false,
+   "phase": {
+    "loader": true,
+    "stage": 2,
+    "in_flight": false,
+    "launching": false,
+    "scene": "res://scenes/slice.tscn"
+   },
+   "resume": {
+    "planet": 0,
+    "worlds": 1,
+    "hub": 0,
+    "rocket_site": 0,
+    "buy_level": 0,
+    "cubes": 5000.0,
+    "arrived_from_rocket": false
+   },
+   "judged_by": null
+  },
+  {
+   "case": "reload_300",
+   "class": "rolled-back",
+   "quit_wrote": false,
+   "phase": {
+    "loader": true,
+    "stage": 6,
+    "in_flight": false,
+    "launching": false,
+    "scene": "res://scenes/slice.tscn"
+   },
+   "resume": {
+    "planet": 0,
+    "worlds": 1,
+    "hub": 0,
+    "rocket_site": 0,
+    "buy_level": 0,
+    "cubes": 5000.0,
+    "arrived_from_rocket": false
+   },
+   "judged_by": null
+  },
+  {
+   "case": "reload_60",
+   "class": "rolled-back",
+   "quit_wrote": false,
+   "phase": {
+    "loader": true,
+    "stage": 2,
+    "in_flight": false,
+    "launching": false,
+    "scene": "res://scenes/slice.tscn"
+   },
+   "resume": {
+    "planet": 0,
+    "worlds": 1,
+    "hub": 0,
+    "rocket_site": 0,
+    "buy_level": 0,
+    "cubes": 5000.0,
+    "arrived_from_rocket": false
+   },
+   "judged_by": null
+  },
+  {
+   "case": "title_1",
+   "class": "kept",
+   "quit_wrote": false,
+   "phase": {
+    "loader": true,
+    "stage": 2,
+    "in_flight": false,
+    "launching": false,
+    "scene": "res://scenes/slice.tscn"
+   },
+   "resume": {
+    "planet": 0,
+    "worlds": 1,
+    "hub": 0,
+    "rocket_site": 0,
+    "buy_level": 1,
+    "cubes": 4965.0,
+    "arrived_from_rocket": false
+   },
+   "judged_by": null
+  },
+  {
+   "case": "title_200",
+   "class": "kept",
+   "quit_wrote": false,
+   "phase": {
+    "loader": true,
+    "stage": 6,
+    "in_flight": false,
+    "launching": false,
+    "scene": "res://scenes/slice.tscn"
+   },
+   "resume": {
+    "planet": 0,
+    "worlds": 1,
+    "hub": 0,
+    "rocket_site": 0,
+    "buy_level": 1,
+    "cubes": 4965.0,
+    "arrived_from_rocket": false
+   },
+   "judged_by": null
+  },
+  {
+   "case": "title_20",
+   "class": "kept",
+   "quit_wrote": false,
+   "phase": {
+    "loader": true,
+    "stage": 2,
+    "in_flight": false,
+    "launching": false,
+    "scene": "res://scenes/slice.tscn"
+   },
+   "resume": {
+    "planet": 0,
+    "worlds": 1,
+    "hub": 0,
+    "rocket_site": 0,
+    "buy_level": 1,
+    "cubes": 4965.0,
+    "arrived_from_rocket": false
+   },
+   "judged_by": null
+  },
+  {
+   "case": "title_60",
+   "class": "kept",
+   "quit_wrote": false,
+   "phase": {
+    "loader": true,
+    "stage": 2,
+    "in_flight": false,
+    "launching": false,
+    "scene": "res://scenes/slice.tscn"
+   },
+   "resume": {
+    "planet": 0,
+    "worlds": 1,
+    "hub": 0,
+    "rocket_site": 0,
+    "buy_level": 1,
+    "cubes": 4965.0,
+    "arrived_from_rocket": false
+   },
+   "judged_by": null
+  },
+  {
+   "case": "homecoming_12000",
+   "class": "kept",
+   "quit_wrote": true,
+   "phase": {
+    "loader": false,
+    "stage": 0,
+    "in_flight": false,
+    "launching": false,
+    "scene": "res://scenes/slice.tscn"
+   },
+   "resume": {
+    "planet": 0,
+    "worlds": 1,
+    "hub": 0,
+    "rocket_site": 0,
+    "buy_level": 1,
+    "cubes": 4965.0,
+    "arrived_from_rocket": false
+   },
+   "judged_by": null
+  },
+  {
+   "case": "homecoming_1200",
+   "class": "kept",
+   "quit_wrote": true,
+   "phase": {
+    "loader": false,
+    "stage": 0,
+    "in_flight": false,
+    "launching": false,
+    "scene": "res://scenes/slice.tscn"
+   },
+   "resume": {
+    "planet": 0,
+    "worlds": 1,
+    "hub": 0,
+    "rocket_site": 0,
+    "buy_level": 1,
+    "cubes": 4965.0,
+    "arrived_from_rocket": false
+   },
+   "judged_by": null
+  },
+  {
+   "case": "homecoming_3000",
+   "class": "kept",
+   "quit_wrote": true,
+   "phase": {
+    "loader": false,
+    "stage": 0,
+    "in_flight": false,
+    "launching": false,
+    "scene": "res://scenes/slice.tscn"
+   },
+   "resume": {
+    "planet": 0,
+    "worlds": 1,
+    "hub": 0,
+    "rocket_site": 0,
+    "buy_level": 1,
+    "cubes": 4965.0,
+    "arrived_from_rocket": false
+   },
+   "judged_by": null
+  },
+  {
+   "case": "homecoming_300",
+   "class": "kept",
+   "quit_wrote": false,
+   "phase": {
+    "loader": false,
+    "stage": 0,
+    "in_flight": true,
+    "launching": true,
+    "scene": "res://scenes/slice.tscn"
+   },
+   "resume": {
+    "planet": 0,
+    "worlds": 1,
+    "hub": 0,
+    "rocket_site": 0,
+    "buy_level": 1,
+    "cubes": 4965.0,
+    "arrived_from_rocket": false
+   },
+   "judged_by": null
+  },
+  {
+   "case": "homecoming_30",
+   "class": "kept",
+   "quit_wrote": false,
+   "phase": {
+    "loader": false,
+    "stage": 0,
+    "in_flight": true,
+    "launching": true,
+    "scene": "res://scenes/slice.tscn"
+   },
+   "resume": {
+    "planet": 0,
+    "worlds": 1,
+    "hub": 0,
+    "rocket_site": 0,
+    "buy_level": 1,
+    "cubes": 4965.0,
+    "arrived_from_rocket": false
+   },
+   "judged_by": null
+  },
+  {
+   "case": "homecoming_6000",
+   "class": "kept",
+   "quit_wrote": true,
+   "phase": {
+    "loader": false,
+    "stage": 0,
+    "in_flight": false,
+    "launching": false,
+    "scene": "res://scenes/slice.tscn"
+   },
+   "resume": {
+    "planet": 0,
+    "worlds": 1,
+    "hub": 0,
+    "rocket_site": 0,
+    "buy_level": 1,
+    "cubes": 4965.0,
+    "arrived_from_rocket": false
+   },
+   "judged_by": null
+  },
+  {
+   "case": "nodev_none_30",
+   "class": "kept",
+   "quit_wrote": true,
+   "phase": {
+    "loader": false,
+    "stage": 0,
+    "in_flight": false,
+    "launching": false,
+    "scene": "res://scenes/slice.tscn"
+   },
+   "resume": {
+    "planet": 0,
+    "worlds": 1,
+    "hub": 0,
+    "rocket_site": 0,
+    "buy_level": 1,
+    "cubes": 4965.0,
+    "arrived_from_rocket": false
+   },
+   "judged_by": null
+  },
+  {
+   "case": "nodev_title_2000",
+   "class": "kept",
+   "quit_wrote": true,
+   "phase": {
+    "loader": false,
+    "stage": 0,
+    "in_flight": false,
+    "launching": false,
+    "scene": "res://scenes/slice.tscn"
+   },
+   "resume": {
+    "planet": 0,
+    "worlds": 1,
+    "hub": 0,
+    "rocket_site": 0,
+    "buy_level": 1,
+    "cubes": 4965.0,
+    "arrived_from_rocket": false
+   },
+   "judged_by": null
+  },
+  {
+   "case": "nodev_title_200",
+   "class": "kept",
+   "quit_wrote": false,
+   "phase": {
+    "loader": true,
+    "stage": 6,
+    "in_flight": false,
+    "launching": false,
+    "scene": "res://scenes/slice.tscn"
+   },
+   "resume": {
+    "planet": 0,
+    "worlds": 1,
+    "hub": 0,
+    "rocket_site": 0,
+    "buy_level": 1,
+    "cubes": 4965.0,
+    "arrived_from_rocket": false
+   },
+   "judged_by": null
+  },
+  {
+   "case": "nodev_title_60",
+   "class": "kept",
+   "quit_wrote": false,
+   "phase": {
+    "loader": true,
+    "stage": 2,
+    "in_flight": false,
+    "launching": false,
+    "scene": "res://scenes/slice.tscn"
+   },
+   "resume": {
+    "planet": 0,
+    "worlds": 1,
+    "hub": 0,
+    "rocket_site": 0,
+    "buy_level": 1,
+    "cubes": 4965.0,
+    "arrived_from_rocket": false
+   },
+   "judged_by": null
+  },
+  {
+   "case": "nodev_title_800",
+   "class": "kept",
+   "quit_wrote": true,
+   "phase": {
+    "loader": false,
+    "stage": 0,
+    "in_flight": false,
+    "launching": false,
+    "scene": "res://scenes/slice.tscn"
+   },
+   "resume": {
+    "planet": 0,
+    "worlds": 1,
+    "hub": 0,
+    "rocket_site": 0,
+    "buy_level": 1,
+    "cubes": 4965.0,
+    "arrived_from_rocket": false
+   },
+   "judged_by": null
+  },
+  {
+   "case": "title_2000",
+   "class": "kept",
+   "quit_wrote": true,
+   "phase": {
+    "loader": false,
+    "stage": 0,
+    "in_flight": false,
+    "launching": false,
+    "scene": "res://scenes/slice.tscn"
+   },
+   "resume": {
+    "planet": 0,
+    "worlds": 1,
+    "hub": 0,
+    "rocket_site": 0,
+    "buy_level": 1,
+    "cubes": 4965.0,
+    "arrived_from_rocket": false
+   },
+   "judged_by": null
+  }
+ ]
+}
