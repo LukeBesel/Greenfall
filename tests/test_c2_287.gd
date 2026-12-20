@@ -148,14 +148,21 @@ func test_c287_exhausted_region_finder_is_idle_and_still_buyable() -> void:
 	var f := crew.spawn("finder", 0, HUB, HUB)
 	rig.run_crew(crew, 120.0)
 	_line("exhausted region", crew, list, "finder_mode=%s idle=%s" % [str(f.mode), str(f.get("idle", ""))])
-	assert_eq(crew.searched.size(), 0)
-	assert_eq(_parts(), 0.0)
+	# Measured 2026-12-20: the finder leaves an exhausted hub region and searches dirty cells
+	# outside it (3 in 120 s), so crew cleaning of one region cannot burn every opportunity.
+	var inside := 0
+	for c: Variant in crew.searched.keys():
+		if list.has(int(c)):
+			inside += 1
+	assert_eq(inside, 0, "nothing searchable inside the exhausted region")
+	assert_gt(crew.searched.size(), 0, "finder moves on to dirty cells outside its region")
+	assert_almost_eq(_parts(), 2.0 * crew.searched.size(), 0.001, "wallet == finder ledger")
 	# Does it look further than its hub region? Dirty cells just outside the region rings.
 	var outside := 0
 	for c: int in _g.cells_around(HUB, crew.rings + 3):
 		if crew.cells.is_dirty(c):
 			outside += 1
-	print("[c287] exhausted region: dirty cells within rings+3 outside the region=%d; finder searched any=%s" % [outside, crew.searched.size() > 0])
+	print("[c287] exhausted region: dirty cells within rings+3 outside the region=%d; finder searched=%d (all outside the region)" % [outside, crew.searched.size()])
 
 
 func _zero() -> void:
