@@ -300,3 +300,130 @@ func test_c247_bale_limit_truncation_against_exact_arithmetic() -> void:
 	gut.p("bale_limit states %d, off %d" % [states, wasted_speed])
 	assert_eq(states, 16 * 16 * 6 * 4)
 	pass_test("measured: see C247 lines")
+
+
+# --- C248 ------------------------------------------------------------------------------------------
+
+func _c248_pay(r: Dictionary) -> float:
+	return float(r["cubes"]) + float(r["waiting_value"])
+
+
+func _c248_ctx(maxed: bool) -> Dictionary:
+	if not maxed:
+		return {"levels": {}, "research": [], "profile": false}
+	var lv: Dictionary = {}
+	for u: Dictionary in G.upgrades():
+		if u.has("robot"):
+			lv[str(u["id"])] = int(u.get("max_level", 0))
+	var done: Array = []
+	for n: Dictionary in G.raw("res://data/research.json").get("nodes", []):
+		done.append(str(n["id"]))
+	return {"levels": lv, "research": done, "profile": false}
+
+
+## Remote (away) earnings read the fleet's stats when Lumi lands, so upgrades bought after leaving
+## scale time already served. The three hard caps (24 h of play, junk left, care package extra)
+## are compared with no fleet upgrades and with every fleet upgrade and research node.
+## Simulated result: RemoteProgress / CrewRate pure maths on forced contexts, no landing is played.
+func test_c248_remote_caps_before_and_after_upgrades() -> void:
+	var cap_s: float = RemoteProgress.CAP_S
+	var care: Dictionary = RemoteProgress.care_cfg()
+	var care_cap: float = float(care.get("cost_cubes", 400)) * float(care.get("extra_cap", 0.75))
+	var fleets: Dictionary = {
+		"1 Scoopie Mk I, no hauler": [{"type": "scoopie", "tier": 0}],
+		"4 Scoopie Mk IV + Haul Bug": [{"type": "scoopie", "tier": 3}, {"type": "scoopie", "tier": 3}, {"type": "scoopie", "tier": 3},
+			{"type": "scoopie", "tier": 3}, {"type": "haulbug", "tier": 3}],
+		"6 Scrap Cutter Mk IV + Haul Bug": [{"type": "scrap_cutter", "tier": 3}, {"type": "scrap_cutter", "tier": 3}, {"type": "scrap_cutter", "tier": 3},
+			{"type": "scrap_cutter", "tier": 3}, {"type": "scrap_cutter", "tier": 3}, {"type": "scrap_cutter", "tier": 3}, {"type": "haulbug", "tier": 3}],
+	}
+	var junk: float = 5000.0
+	var checks: int = 0
+	var day: Dictionary = {}
+	var capped: Dictionary = {}
+	var worst_extra: float = 0.0
+	for maxed: bool in [false, true]:
+		_force(_c248_ctx(maxed))
+		for name: String in fleets:
+			var fleet: Array = fleets[name]
+			# 1. Time cap: 24 h and 72 h away pay the same.
+			var d1: Dictionary = RemoteProgress.compute(fleet, cap_s)
+			var d3: Dictionary = RemoteProgress.compute(fleet, cap_s * 3.0)
+			assert_eq(_c248_pay(d3), _c248_pay(d1), "time cap holds: %s maxed=%s" % [name, maxed])
+			assert_eq(float(d3["elapsed"]), cap_s)
+			day["%s|%s" % [name, maxed]] = d1
+			# 2. Junk cap: never more units than are left.
+			var j: Dictionary = RemoteProgress.compute(fleet, cap_s, junk)
+			assert_true(float(j["units"]) <= junk, "junk cap holds")
+			capped["%s|%s" % [name, maxed]] = j
+			# 3. Care package: the extra never passes extra_cap x cost, is 0 at the time cap and under a binding junk cap.
+			for el: float in [120.0, 300.0, 900.0, 3600.0, 6.0 * 3600.0, cap_s - 150.0, cap_s]:
+				for bo: float in [60.0, 300.0]:
+					var plain: Dictionary = RemoteProgress.compute(fleet, el)
+					var boosted: Dictionary = RemoteProgress.compute_boosted(fleet, el, INF, bo)
+					var extra: float = _c248_pay(boosted) - _c248_pay(plain)
+					worst_extra = maxf(worst_extra, extra)
+					checks += 1
+					assert_true(extra <= care_cap + 1e-6 and extra >= -1e-6, "care extra %.3f within 0..%.0f (%s, %.0f s, maxed=%s)" % [extra, care_cap, name, el, maxed])
+					assert_true(float(boosted["units"]) >= float(plain["units"]) - 1e-6)
+					if el >= cap_s:
+						assert_almost_eq(extra, 0.0, 1e-6, "no extra once the time cap is reached")
+			var jb: Dictionary = RemoteProgress.compute_boosted(fleet, cap_s, junk, 300.0)
+			assert_almost_eq(_c248_pay(jb), _c248_pay(j), 1e-6, "no care extra when the junk cap binds")
+	assert_true(care_cap < float(care.get("cost_cubes", 400)), "a care package can never pay for itself")
+	_out("C248", "care package: %d cases, largest extra %.2f cubes, cap %.0f, cost %.0f" % [checks, worst_extra, care_cap, float(care.get("cost_cubes", 400))])
+	# 4. What upgrades bought after leaving do to time already served.
+	var cost: float = 0.0
+	_force(_c248_ctx(false))
+	for id: String in ["bot_scoopie_scoop_rate", "bot_scoopie_efficiency"]:
+		for lv: int in Economy.upgrade_max(id):
+			cost += Economy.upgrade_cost(id, lv).to_float()
+	for name: String in fleets:
+		var a: Dictionary = day["%s|false" % name]
+		var b: Dictionary = day["%s|true" % name]
+		var ja: Dictionary = capped["%s|false" % name]
+		var jb2: Dictionary = capped["%s|true" % name]
+		_out("C248", "%s | 24 h uncapped: %.0f -> %.0f cubes (x%.2f), units %.0f -> %.0f | junk cap %.0f units: %.0f -> %.0f cubes (x%.2f), units %.0f -> %.0f" % [name,
+			_c248_pay(a), _c248_pay(b), _c248_pay(b) / _c248_pay(a), float(a["units"]), float(b["units"]),
+			junk, _c248_pay(ja), _c248_pay(jb2), _c248_pay(jb2) / _c248_pay(ja), float(ja["units"]), float(jb2["units"])])
+		# Under a binding junk cap the units are fixed, the value per unit is not.
+		assert_almost_eq(float(jb2["units"]), junk, 1e-6)
+	var s0: Dictionary = capped["4 Scoopie Mk IV + Haul Bug|false"]
+	var s1: Dictionary = capped["4 Scoopie Mk IV + Haul Bug|true"]
+	if float(s0["units"]) >= junk - 1e-6:
+		# Efficiency x(1 + 0.1 x 20) then + Bale Tuning 0.1: (0.6 x 3 + 0.1) / 0.6
+		assert_almost_eq(_c248_pay(s1) / _c248_pay(s0), 1.9 / 0.6, 1e-4, "junk-capped payout still scales with Efficiency and Bale Tuning")
+	_out("C248", "Scoopie Rate + Efficiency to max costs %.0f cubes" % cost)
+	# 5. The same world record pays more after the purchase (pending() is what landing pays for a flat save).
+	var w: Dictionary = {"away_s": 3600.0}
+	var snap: Dictionary = {"robots": fleets["4 Scoopie Mk IV + Haul Bug"], "junk_hexes": 37}
+	_force(_c248_ctx(false))
+	var before: float = _c248_pay(RemoteProgress.pending(snap, w))
+	_force(_c248_ctx(true))
+	var after: float = _c248_pay(RemoteProgress.pending(snap, w))
+	assert_gt(after, before, "upgrades bought after leaving raise the pay for the hour already served")
+	_out("C248", "one hour already served, 37 junk hexes: %.0f cubes before the purchases, %.0f after (x%.2f)" % [before, after, after / before])
+	assert_eq(float(w["away_s"]), 3600.0, "pending() does not consume the record")
+
+
+## The away counter itself: never past CAP_S, a care package's used seconds never past its length,
+## and a stay under min_away_s pays nothing however good the fleet is.
+func test_c248_away_counter_caps() -> void:
+	var w: Dictionary = {}
+	for i: int in 40:
+		RemoteProgress.add_away(w, 3600.0)
+	assert_eq(RemoteProgress.away_s(w), RemoteProgress.CAP_S)
+	var w2: Dictionary = {"boost_left_s": 300.0}
+	for i: int in 2000:
+		RemoteProgress.add_away(w2, 0.25)
+	assert_almost_eq(RemoteProgress.boost_used(w2), 300.0, 1e-6)
+	assert_almost_eq(RemoteProgress.boost_left(w2), 0.0, 1e-6)
+	_force(_c248_ctx(true))
+	var fleet: Array = [{"type": "scrap_cutter", "tier": 3}, {"type": "haulbug", "tier": 3}]
+	var short: Dictionary = RemoteProgress.pending({"robots": fleet, "junk_hexes": 37}, {"away_s": RemoteProgress.min_away_s() - 1.0, "boost_used_s": 100.0})
+	assert_eq(_c248_pay(short), 0.0, "under the minimum stay nothing is paid, boost included")
+	# A corrupt record (negative or huge) is clamped on read.
+	assert_eq(RemoteProgress.away_s({"away_s": 1e12}), RemoteProgress.CAP_S)
+	assert_eq(RemoteProgress.away_s({"away_s": -5.0}), 0.0)
+	var claim: Dictionary = RemoteProgress.landing_claim({"away_s": 1e12, "landing_claim": {"id": 9, "seconds": 1e12, "boost": 1e12}}, 3)
+	assert_eq(float(claim["seconds"]), RemoteProgress.CAP_S, "an unpaid earlier claim plus a new stay still caps at 24 h")
+	assert_true(float(claim["boost"]) <= float(claim["seconds"]))
