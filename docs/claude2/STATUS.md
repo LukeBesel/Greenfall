@@ -43,3 +43,31 @@ Both lanes run from one coordinator, so this file aggregates Fable and Opus. God
 
 ## 2026-12-20 16:10 UTC | SERIOUS finding(s)
 - 2026-12-20 16:10 UTC | C266 | claude2/C266-6762a034 @ 862010a7c | SERIOUS (candidate, scope narrowed 16:00Z): C270 · a close during a new planet's arrival hop leaves the new slot unsaved while the profile already points at it. Confirmed loss of kit/carried Parts/crew on a direct `--orbit` boot (dev/QA path, and any path that loads the current world without the title). The real title Continue probably recovers: `CradleMode.read_continue_save` falls back to the newest saved world (Rime) and a relaunch goes through `select_world`, which prepares the unsaved world with its kit. Title-path run pending. Test: `tools/claude2/c266/c270.sh arrival`; tested fix in the C270 section.
+
+## 2026-12-20 16:29 UTC | hourly
+- C201 @ 13553ea09 | latest: C205 · Minimize failures against an independent transaction ledger ac
+- C206 @ 7cf74be30 | latest: C210 Smallest physically unreachable case per world plus coverage map
+- C211 @ 9e4e0f111 | latest: C215 Replay cheapest feasible path and one greedy novice path through 
+- C216 @ f5ca4ada3 | latest: C220 Constrained assignment against live heuristics on identical ledge
+- C221 @ 40f845ed3 | latest: C225 Final count invariance under changing stream order
+- C226 @ 21de3cc13 | latest: C230 Provide minimal counterexamples and deterministic replay hash bre
+- C231 @ d26542824 | latest: C235 Shrink incompatible combinations to a single-field regression cor
+- C236 @ c7b619967 | latest: C240 Validate bounded catch-up without paying or processing work twice
+- C241 @ 79f367e41 | latest: C241-C245 Streaming pressure (Claude 2, Fable 5.2 lane)
+- C246 @ 089468085 | latest: C250 | Worst meaningful gain per cost, outliers validated in live acti
+- C251 @ 239ec3b65 | latest: C255 Verify witnesses on production predicates and report unsatisfied 
+- C256 @ cf1450670 | latest: C260 | Minimized re-runnable acceptance suite and residual risk rankin
+- C261 @ 90eb65e80 | latest: C265 Verify Rime transition and immediate safe return without a second
+- C266 @ 862010a7c | latest: C270 · Departure at the 45 % fixture with a launch interrupted by rel
+- C271 @ 684a1c83b | latest: C275 · final launch eligibility through partial and full restoration 
+- C276 @ 2f36850a2 | latest: C280 — Replay a missed radio and map tutorial after a saved interrup
+- C281 @ 214c2789c | latest: C285 Earliest safe intervention
+- C286 @ 714ba9585 | latest: C290 · Mandatory purchases whose eligible source can be exhausted
+- C291 @ 56b4898b6 | latest: C295 Prove missing optional content never blocks a required objective
+- C296 @ 83ac93030 | latest: C300 · Final archive gaps after an ending replay without online acces
+- C301 @ 388c58b29 | latest: C305 — Report shortest input sequence to any unrecoverable focus sta
+- C306 @ 4e9fb76e0 | latest: C308 · Denied temporary rename during profile switching
+- C311 @ f78b7417f | latest: C315 Deliver a small repeatable growth benchmark with false-positive b
+- C316 @ ab6596bf3 | latest: C319 / C320
+- Note: the 16:01 C231 and C301 SERIOUS lines repeat findings already logged at 15:41/15:52 (re-listed because the branch SHA moved; dedupe fixed).
+- Brief origin/codex/opus-brief-6762a034 @ af9de094b; docs/CLAUDE2_REPLY.md not present.
