@@ -3,16 +3,19 @@ extends GutTest
 ## Fixture grid (level 5, two hubs, rings 8), production SphereCrew via run_far, through
 ## tools/claude2/c281/backlog_bench.gd. Simulated result (far records), not play.
 ##
-## Ground truth per crew: run 7200 s; "unbounded" when the backlog at 2 h is above 20 and at
-## least 1.5x the backlog at 1 h. Detectors (Bench.detect) are scored on the first hour:
+## Ground truth per crew: run 7200 s; "unbounded" when the crew delivers under 92% of what it presses
+## over the 2 h and more than 20 bales lie waiting at the end (a haul deficit, independent of the
+## finite junk that flattens 8:1's curve). Detectors (Bench.detect) are scored on the whole 2 h:
 ##   - hint: production CrewTalk.needs_hauler thresholds (6 + 14 per Haul Bug waiting)
 ##   - trend: backlog rose over k consecutive windows of w minutes and made-hauled >= margin/min
 ##   - age: oldest waiting bale older than s seconds
+##   - deficit: over the last w minutes pressed - delivered >= rate/min, with >= floor bales waiting
 ## "Safe" = never fires on a bounded crew. "Earliest" = smallest first-fire time on unbounded ones.
 
 const Bench := preload("res://tools/claude2/c281/backlog_bench.gd")
 const T283 := preload("res://tests/test_c2_283.gd")
 const HOME := 100
+const PICK := "deficit w20 r0.5 f20"
 const CREWS: Array = [[1, 1], [2, 1], [3, 2], [4, 3], [5, 3], [3, 1], [4, 1], [4, 2], [6, 1], [6, 2], [8, 1]]
 
 var grid: SphereGrid
@@ -45,6 +48,13 @@ func _first_hour(series: Array) -> Array:
 	return series.filter(func(s: Dictionary) -> bool: return float(s["t"]) <= 3600.0)
 
 
+func _backlog_at(series: Array, t: float) -> int:
+	for s: Dictionary in series:
+		if float(s["t"]) >= t:
+			return int(s["backlog"])
+	return -1
+
+
 func test_detectors_against_bounded_and_unbounded_crews() -> void:
 	var b: RefCounted = T283.bench_for(grid)
 	var detectors := {
@@ -54,6 +64,14 @@ func test_detectors_against_bounded_and_unbounded_crews() -> void:
 		"trend w5 k3 m0.5": ["trend", {"w": 5, "k": 3, "margin": 0.5, "floor": 10}],
 		"age 300": ["age", {"s": 300.0}],
 		"age 600": ["age", {"s": 600.0}],
+		"deficit w20 r0.5 f20": ["deficit", {"w": 20, "rate": 0.5, "floor": 20}],
+		"deficit w20 r0.4 f20": ["deficit", {"w": 20, "rate": 0.4, "floor": 20}],
+		"deficit w15 r0.5 f20": ["deficit", {"w": 15, "rate": 0.5, "floor": 20}],
+		"deficit w30 r0.4 f20": ["deficit", {"w": 30, "rate": 0.4, "floor": 20}],
+		"deficit w20 r0.5 f30": ["deficit", {"w": 20, "rate": 0.5, "floor": 30}],
+		"deficit w40 r0.5 f20": ["deficit", {"w": 40, "rate": 0.5, "floor": 20}],
+		"deficit w60 r0.4 f20": ["deficit", {"w": 60, "rate": 0.4, "floor": 20}],
+		"deficit w30 r0.6 f20": ["deficit", {"w": 30, "rate": 0.6, "floor": 20}],
 	}
 	var verdict: Dictionary = {}  # detector -> {fp: [...], first: [...], missed: [...]}
 	for name: String in detectors:
@@ -63,12 +81,12 @@ func test_detectors_against_bounded_and_unbounded_crews() -> void:
 		assert_almost_eq(float(r.conservation_err), 0.0, 1e-6)
 		var at1: int = int(r.series[59]["backlog"])
 		var at2: int = int(r.waiting_end)
-		var unbounded := at2 > 20 and at2 >= int(1.5 * at1)
+		var unbounded := at2 > 20 and float(r.hauled) < 0.92 * float(r.bales_made)
 		var fires: Array[String] = []
 		for name: String in detectors:
 			var d: Array = detectors[name]
-			var t: float = Bench.detect(_first_hour(r.series), d[0], d[1])
-			fires.append("%s=%s" % [name, "-" if t < 0.0 else "%.0f" % t])
+			var t: float = Bench.detect(r.series, d[0], d[1])
+			fires.append("%s=%s" % [name, "-" if t < 0.0 else "%.0f(b%d)" % [t, _backlog_at(r.series, t)]])
 			if unbounded:
 				if t < 0.0:
 					verdict[name]["missed"].append("%d:%d" % pair)
@@ -85,5 +103,5 @@ func test_detectors_against_bounded_and_unbounded_crews() -> void:
 		gut.p("C285 detector %-18s false positives %s, missed %s, first fire median %s max %s" % [name, str(v.fp), str(v.missed),
 			"%.0f" % first[first.size() / 2] if not first.is_empty() else "-", "%.0f" % first.back() if not first.is_empty() else "-"])
 	assert_eq((verdict["hint"]["fp"] as Array).size(), 0, "the production hint never fires on a bounded crew")
-	assert_eq((verdict["trend w5 k2 m0.5"]["fp"] as Array).size(), 0, "the proposed trend detector never fires on a bounded crew")
-	assert_eq((verdict["trend w5 k2 m0.5"]["missed"] as Array).size(), 0, "and catches every unbounded one within the hour")
+	assert_eq((verdict[PICK]["fp"] as Array).size(), 0, "the proposed deficit detector never fires on a bounded crew")
+	assert_eq((verdict[PICK]["missed"] as Array).size(), 0, "and catches every unbounded one within 2 h")

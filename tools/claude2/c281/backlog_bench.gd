@@ -213,6 +213,19 @@ static func detect(series: Array, kind: String, p: Dictionary = {}) -> float:
 				var minutes: float = (float(series[i]["t"]) - float(series[i - w * k]["t"])) / 60.0
 				if (made - hauled) / maxf(minutes, 0.01) >= margin and int(series[i]["backlog"]) >= floor_n:
 					return float(series[i]["t"])
+		"deficit":
+			# C285 proposal: over the last w one-minute samples the crew pressed at least `rate` more
+			# bales per minute than it delivered, and at least `floor` bales lie waiting.
+			var w: int = int(p.get("w", 20))
+			var rate: float = float(p.get("rate", 0.5))
+			var floor_n: int = int(p.get("floor", 20))
+			var net := 0.0
+			for i: int in series.size():
+				net += float(series[i]["made"]) - float(series[i]["hauled"])
+				if i >= w:
+					net -= float(series[i - w]["made"]) - float(series[i - w]["hauled"])
+				if i + 1 >= w and net / float(w) >= rate and int(series[i]["backlog"]) >= floor_n:
+					return float(series[i]["t"])
 		"age":
 			var lim: float = float(p.get("s", 600.0))
 			for s: Dictionary in series:
