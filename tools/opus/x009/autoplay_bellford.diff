@@ -1,5 +1,5 @@
 --- a/tools/autoplay.gd	2026-12-20 16:21:49.693053517 +0000
-+++ b/tools/autoplay.gd	2026-12-20 16:33:11.836546577 +0000
++++ b/tools/autoplay.gd	2026-12-20 17:00:18.003953136 +0000
 @@ -222,6 +222,11 @@
  
  
@@ -12,16 +12,17 @@
  	var orb: Variant = world.get("orbit")  # [orbD] on a globe hub site: round its buildings along the streets
  	if orb is SliceOrbit and (orb as SliceOrbit).globe.site_manager:
  		var via: Vector3 = (orb as SliceOrbit).globe.site_manager.detour(p.global_position, target)
-@@ -335,6 +340,8 @@
+@@ -335,6 +340,9 @@
  		_escape_t -= delta
  		_move = _escape_dir
  		return
 +	if _do_bridge(p):
-+		return  # [X009] Bellford: the Wend Bridge's controls (the card's step, E there)
++		_watch_stuck(p, delta)  # [X009] Bellford: the Wend Bridge's controls (the card's step, E there)
++		return
  	if not (_do_tin(p) or _do_bench(p) or _do_shard(p) or _do_dump(p) or _do_deliver(p) or _do_pickup(p) or _do_dig(p) or _do_pet(p) or _do_garden(p)):
  		_do_clean(p)
  	_watch_stuck(p, delta)
-@@ -943,6 +950,10 @@
+@@ -943,6 +951,10 @@
  	var f: HexField = world.field
  	if _focus_hex >= 0 and not f.is_clean(_focus_hex) and not _skip_hex.has(_focus_hex):
  		return _focus_hex
@@ -32,7 +33,7 @@
  	var best: int = -1
  	var best_s: float = INF
  	for h: int in _hexes():
-@@ -961,6 +972,45 @@
+@@ -961,6 +973,45 @@
  	return best
  
  
@@ -50,7 +51,7 @@
 +	var spot: Vector3 = Bellford.repair_spot()
 +	var aim: Vector3 = Bellford.inst.crossing_target({"bank": "repair"}, p.global_position).get("pos", spot)
 +	if OrbitUp.ground_dist(p.global_position, spot) > 1.0:
-+		_go_raw(p, aim if OrbitUp.ground_dist(p.global_position, aim) > 0.6 else spot, 0.5)
++		_go(p, aim if OrbitUp.ground_dist(p.global_position, aim) > 0.6 else spot, 0.5)
 +	elif _now() - _bridge_e_t > 1.0:
 +		_bridge_e_t = _now()
 +		_interact = true
@@ -78,7 +79,7 @@
  func _do_clean(p: Patch) -> void:
  	if p.tool != Patch.Tool.SCOOP:
  		p.set_tool(Patch.Tool.SCOOP)
-@@ -1398,7 +1448,7 @@
+@@ -1398,7 +1449,7 @@
  			_stopping = true
  			_stop_run("ending played (one planet)")
  			return true
@@ -87,7 +88,7 @@
  		# [v6pace] The drive is the planet's leave point. If the launch itself stays blocked (the next
  		# planet's reach, the rocket's state), say why and end the pacing run with its report.
  		if _now() - float(_report.get("drive_5_s", _now())) > 120.0:
-@@ -1406,7 +1456,7 @@
+@@ -1406,7 +1457,7 @@
  			_stopping = true
  			_stop_run("drive-built")
  			return true
