@@ -160,3 +160,140 @@ func test_m5_quality_and_haul() -> void:
 		print("[c211] qh %s | hex/min %.3f sold/min %.2f unsold growth/min %.2f value/hex %.2f eff=%.2f" % [c[0], dh / 25.0, dc / 25.0, du / 25.0, (dc + du) / maxf(dh, 1.0), Economy.robot_stat("scoopie", "efficiency", int(c[2]))])
 		assert_gt(dh, 0.0)
 		_teardown_case()
+
+
+# ---------------------------------------------------------------------------------------------
+# C213 / C215: purchase paths on a fresh Tidewell landing to the Mk VI drive (1.2M money + 500
+# Parts + 15% clean). SIMULATED RESULT: forced fresh-landing state (arrival kit and wallet from
+# data/homeward.json), production crew simulation and prices, Lumi modelled at O028's floor rate.
+
+const ROBOT_ACTIONS := ["wake", "hire:scoopie", "hire:haulbug", "hire:finder", "tier:scoopie", "tier:haulbug",
+	"up:bot_scoopie_scoop_rate", "up:bot_scoopie_efficiency", "up:bot_scoopie_capacity", "up:bot_scoopie_speed",
+	"up:bot_haulbug_carry", "up:bot_haulbug_speed", "up:bot_finder_work_rate", "base"]
+const STEP_CAP_MIN := 600  ## simulated minutes stepped before the rest is extrapolated
+
+
+func _fresh_tidewell() -> void:
+	var a := Homeward.arrival_kit(2)
+	make(2, 0, kit(2), {"start_pct": 0.0, "cubes": float(a["cubes"]), "parts": float(a["parts"])})
+
+
+func _pct() -> float:
+	var c := _sites.planet_counts()
+	return float(c.x) / float(c.y)
+
+
+func _drive_ready() -> bool:
+	var cost := price("drive")
+	return not cost.is_empty() and Hub.can_pay(cost) and _pct() >= 0.15
+
+
+## Runs one path. `plan` = purchases bought strictly in order, each as soon as it is affordable
+## (an entry that is not offered is skipped); `novice` = instead buy the cheapest offered robot
+## action whenever one is affordable. Returns a result row; the drive is bought through
+## Homeward.buy_drive when money, Parts and the 15% gate are all met.
+func _run_path(label: String, plan: Array, novice: bool = false) -> Dictionary:
+	_fresh_tidewell()
+	var queue := plan.duplicate()
+	var minutes := 0
+	var idle := 0
+	var last_hex := -1
+	var bought_drive := false
+	var extrapolated := 0.0
+	var money_min := -1  # first simulated minute at which the drive's money and Parts are both in the wallet
+	var idle_min := -1   # minute after which the crew cleaned nothing more
+	var need: Dictionary = price("drive")
+	while minutes < STEP_CAP_MIN:
+		if money_min < 0 and (novice or queue.is_empty()) and Hub.can_pay(need):
+			money_min = minutes
+		if _drive_ready():
+			bought_drive = buy("drive")
+			break
+		if money_min >= 0 and idle >= 30:
+			break  # paid for, but the gate is short and the crew has nothing left to clean
+		if novice:
+			var best := ""
+			var best_cost := INF
+			for act: String in ROBOT_ACTIONS:
+				var c: Dictionary = price(act)
+				if not c.is_empty() and Hub.can_pay(c) and float(c.get("cubes", 0.0)) < best_cost:
+					best = act
+					best_cost = float(c.get("cubes", 0.0))
+			if best != "":
+				buy(best)
+		else:
+			while not queue.is_empty():
+				var c: Dictionary = price(str(queue[0]))
+				if c.is_empty():
+					queue.pop_front()
+				elif Hub.can_pay(c) and buy(str(queue[0])):
+					queue.pop_front()
+				else:
+					break
+		advance(60.0, lumi(2))
+		minutes += 1
+		idle = idle + 1 if hexes() == last_hex else 0
+		if idle == 30:
+			idle_min = minutes - 30
+		last_hex = hexes()
+		if not novice and queue.is_empty() and idle >= 30:
+			break  # crew has nothing left to clean and nothing left to buy: only Lumi earns now
+	assert_ledger(label)
+	if not bought_drive and money_min < 0:
+		var l: Dictionary = lumi(2)
+		var m_money := maxf(0.0, float(need["cubes"]) - bal("cubes")) / (float(l["cpm_x1"]) * Hub.trade_mult())
+		var m_parts := maxf(0.0, float(need["parts"]) - bal("parts")) / float(l["ppm"])
+		extrapolated = maxf(m_money, m_parts)
+	var buys: Array = []
+	for e: Dictionary in _log:
+		buys.append("%s@%dm" % [e["what"], int(float(e["t"]) / 60.0)])
+	if money_min < 0:
+		money_min = minutes + int(ceilf(extrapolated))
+	var gate_short := maxi(0, ceili(0.15 * float(_sites.planet_counts().y)) - _sites.planet_counts().x)
+	var row := {"label": label, "minutes": minutes, "drive": bought_drive, "extra_min": extrapolated, "total_h": money_min / 60.0, "gate_short": gate_short, "idle_min": idle_min,
+		"pct": _pct(), "hexes": hexes(), "money": bal("cubes"), "parts": bal("parts"), "spent": _spent.duplicate(), "trade": Hub.trade_mult(), "n_buys": _log.size()}
+	print("[c211] path %s | drive=%s stepped=%dmin extrapolated=%.0fmin paid_for_at=%.1fh crew_idle_from=%dmin gate_short_hexes=%d | far=%d trade=%.3f pct=%.4f hexes=%d money=%.0f parts=%.0f spent=%.0f/%.0f buys=%d" % [
+		label, str(bought_drive), minutes, extrapolated, row["total_h"], idle_min, gate_short, Hub.far_restored(), Hub.trade_mult(), _pct(), hexes(), bal("cubes"), bal("parts"), _spent["cubes"], _spent["parts"], _log.size()])
+	print("[c211] path %s purchases: %s" % [label, ", ".join(buys.slice(0, 60))])
+	_teardown_case()
+	return row
+
+
+func _wakes(n: int) -> Array:
+	var out: Array = []
+	for i: int in n:
+		out.append("wake")
+	return out
+
+
+## C213: first Mk VI with 0 optional base wakes against 1 (and 2..5 for the optimum).
+func test_c213_wakes_to_mk_vi() -> void:
+	_fresh_tidewell()
+	var quotes: Array = []
+	for act: String in ROBOT_ACTIONS + ["drive"]:
+		quotes.append("%s=%s" % [act, str(price(act))])
+	print("[c211] fresh Tidewell quotes: %s | wallet %.0f/%.0f trade %.4f crew cap %d" % ["; ".join(quotes), bal("cubes"), bal("parts"), Hub.trade_mult(), Fleet.crew_cap_at(4)])
+	_teardown_case()
+	var rows: Array = []
+	for n: int in 6:
+		rows.append(_run_path("wakes%d" % n, _wakes(n)))
+	assert_gt(float(rows[0]["total_h"]), float(rows[1]["total_h"]), "one wake reaches Mk VI sooner than none")
+
+
+## C215: cheapest feasible path found by the plan grid, and one greedy novice path.
+func test_c215_cheapest_and_novice() -> void:
+	var packs := {
+		"rate4": ["up:bot_scoopie_scoop_rate", "up:bot_scoopie_scoop_rate", "up:bot_scoopie_scoop_rate", "up:bot_scoopie_scoop_rate"],
+		"eff4": ["up:bot_scoopie_efficiency", "up:bot_scoopie_efficiency", "up:bot_scoopie_efficiency", "up:bot_scoopie_efficiency"],
+		"haul2": ["hire:haulbug", "hire:haulbug"],
+		"finder": ["hire:finder"],
+	}
+	var best: Dictionary = {}
+	for n: int in [3, 4, 5]:
+		for p: String in packs:
+			var row := _run_path("wakes%d+%s" % [n, p], _wakes(n) + packs[p])
+			if best.is_empty() or float(row["total_h"]) < float(best["total_h"]):
+				best = row
+	print("[c211] cheapest of grid: %s total=%.1fh spent=%s" % [best["label"], best["total_h"], str(best["spent"])])
+	var nov := _run_path("novice", [], true)
+	assert_gt(int(nov["n_buys"]), 0)
