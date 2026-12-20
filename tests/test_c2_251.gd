@@ -451,7 +451,7 @@ func test_c253_raised_gates_drop_a_chart_already_earned() -> void:
 	_profile_of([0.15, 0.25, 0.2, 0.0, 0.0], 5, 3, false, [], beats + [StoryArc.exit_beat(2)])
 	var why6: String = Homeward.drive_blocker()
 	print("[c253] local gates, Tidewell 20%%, exit beat on record, Mk V: drive_blocker()=%s" % why6)
-	if FileAccess.get_file_as_string("res://systems/homeward.gd").contains("or beat_done(StoryArc.exit_beat(k))  # [c253]"):
+	if FileAccess.get_file_as_string("res://systems/homeward.gd").contains("# [c253-drive]"):
 		assert_eq(why6, "", "with the proposed change the recorded exit beat keeps Mk VI open")
 	else:
 		assert_ne(why6, "", "FINDING (local-gate fixture only): Mk VI closes again")
@@ -555,6 +555,35 @@ func test_c254_shortest_route_to_the_ending_without_optional_rewards() -> void:
 		print("[c254] %s: rules=%d witness rules=%d actions: lower bound=%d, witness=%d, not mandatory (%d): %s; atoms only a reward gives: %s; ms=%d" % [
 			str(opts), g.rules.size(), s["rules"].size(), lower.size(), int(s["cost"]), extra.size(), str(extra), str(lost), Time.get_ticks_msec() - t0])
 		assert_gte(int(s["cost"]), lower.size())
+		# A tighter lower bound: atoms the ending cannot do without whose every producer is a player
+		# action. Each costs at least one action; producers are counted once (disjoint sets only).
+		var used: Dictionary = {}
+		var forced: Array = []
+		for a: String in g.by_give:
+			var prods: Array = []
+			var all_act: bool = true
+			for ri: int in g.by_give[a]:
+				var r: Dictionary = g.rules[ri]
+				if Dep._is_off(r, NO_REWARDS):
+					continue
+				prods.append(r["id"])
+				all_act = all_act and bool(r["act"])
+			if prods.is_empty() or not all_act:
+				continue
+			var clash: bool = false
+			for id: String in prods:
+				clash = clash or used.has(id)
+			if clash or g.closure(NO_REWARDS + prods)["have"].has("done"):
+				continue
+			for id: String in prods:
+				used[id] = true
+			forced.append(a)
+		var gap: Array = []
+		for id: String in _acts(g, s["rules"]):
+			if not used.has(id):
+				gap.append(id)
+		print("[c254] %s: atoms that force an action (disjoint producers)=%d, witness actions=%d, witness actions outside them: %s" % [str(opts), forced.size(), int(s["cost"]), str(gap)])
+		assert_lte(forced.size(), int(s["cost"]))
 		g.budget_ms = 20000
 		var t1: int = Time.get_ticks_msec()
 		var m: Dictionary = g.min_proof("done", NO_REWARDS)

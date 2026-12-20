@@ -1,0 +1,22 @@
+diff --git a/systems/homeward.gd b/systems/homeward.gd
+index b455c753e..179d86f1c 100644
+--- a/systems/homeward.gd
++++ b/systems/homeward.gd
+@@ -226,7 +226,7 @@ static func progress_blocker(nd: Dictionary) -> String:
+ 		var k: int = int(pp[0])
+ 		var need: float = float(pp[1])
+ 		if leave_pct(k) > 0.0:
+-			return departure_blocker(k)
++			return "" if k > 0 and beat_done(StoryArc.exit_beat(k)) else departure_blocker(k)  # [c253-drive]
+ 		# [pace2] or a base that far along there. [v6pace] Owner note 58: leaving a planet is not tied
+ 		# to cleaning it. Each planet names its own leave gate (planets[k].leave.base_level); the
+ 		# drive's or_base_level is the fallback.
+@@ -678,7 +678,7 @@ static func charted(k: int, pcts: Array) -> bool:
+ 	# has played (on Verdance: six stations awake; Signal Heights gives the star chart), not only at
+ 	# chart_at. Verdance's % is its Bloom Core charge, which is not tied to the stations.
+ 	if leave_pct(k - 1) > 0.0:  # [planets] the previous planet's clean share charts the way (pcts = planet_clean)
+-		return float(pcts[k - 1]) >= leave_pct(k - 1) - SHARE_EPS
++		return float(pcts[k - 1]) >= leave_pct(k - 1) - SHARE_EPS or beat_done(StoryArc.exit_beat(k - 1))  # [c253]
+ 	var lv: Variant = leave_def(k - 1)
+ 	if lv is Dictionary and str((lv as Dictionary).get("chart", "")) == "leave" and beat_done(StoryArc.exit_beat(k - 1)):
+ 		return true
