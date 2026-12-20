@@ -1,0 +1,36 @@
+[walk-input] PASS play: Lumi takes input
+[walk-input] PASS W let go under the map: after it closes Lumi stands (moved 0.00 m; open=[] paused=false input=true view=follow)
+[walk-input] PASS F held: Juno's panel opens (open=["glim_panel"] paused=true input=true view=follow)
+[walk-input] PASS F tapped: Juno's panel closes (open=[] paused=false input=true view=follow)
+[walk-input] PASS the F that closed the panel did not also scan (0 scans)
+[walk-input] PASS F held again: the panel opens
+[walk-input] PASS Esc with F still down: the panel stays shut (open=[] paused=false input=true view=follow)
+[walk-input] PASS letting go of F after that: no scan, nothing opens (0 scans; open=[] paused=false input=true view=follow)
+[walk-input] PASS a bale lies in reach
+[walk-input] FAIL E by the sled: Lumi gets on
+[walk-input] FAIL the same E did not also pick up the bale (carrying 1)
+[walk-input] PASS E on the sled: Lumi gets off
+[walk-input] FAIL the E that got him off did not also pick up the bale (carrying 1)
+[walk-input] PASS E: on the sled again
+[walk-input] PASS A on the sled: Lumi gets off, and does not hop or pick up (mounted false, 0 hops, carrying 0)
+[walk-input] FAIL riding, open_globe up (open=["globe_view"] paused=false input=false view=follow): E does not throw Lumi off the sled
+[walk-input] PASS riding, open_codex up (open=["codex_screen"] paused=false input=false view=follow): E does not throw Lumi off the sled
+[walk-input] PASS wheel up x30: the camera stops at its nearest (3.50)
+[walk-input] PASS wheel down x40: the camera stops at its farthest (26.00)
+[walk-input] PASS two fingers up on a trackpad: the camera comes closer (7.25 -> 3.98)
+[walk-input] PASS two fingers down: the camera backs off (3.98 -> 13.21)
+[walk-input] PASS pinch out on a trackpad: the camera comes closer (13.21 -> 6.37)
+[walk-input] PASS RB tapped: the scoop is the only tool and stays (0 -> 0), the camera comes one step closer (7.25 -> 6.38)
+[walk-input] PASS LB tapped: back to the first tool
+[walk-input] PASS LB tapped: the camera steps back out (7.21, was 7.25)
+[walk-input] PASS RB held: the camera comes closer, the tool stays (7.25 -> 6.38, tool 0)
+[walk-input] PASS LB held: the camera backs off (6.38 -> 7.21)
+[walk-input] PASS Ctrl + wheel: the camera zooms, the tool stays (7.25 -> 4.94)
+[walk-input] PASS E x6 at the bench: one screen (open=["upgrades_screen"] paused=false input=false view=follow)
+[walk-input] PASS Esc: the bench closes, play comes back (open=[] paused=false input=true view=follow)
+[walk-input] PASS Space x12: Lumi is back on the ground
+[walk-input] PASS and stands still (moved 0.00 m)
+[walk-input] PASS X holds the scoop
+[walk-input] PASS releasing X stops the scoop
+[walk-input] PASS C makes exactly one bale
+[walk-input] FAIL (4): E by the sled: Lumi gets on; the same E did not also pick up the bale (carrying 1); the E that got him off did not also pick up the bale (carrying 1); riding, open_globe up (open=["globe_view"] paused=false input=false view=follow): E does not throw Lumi off the sled
