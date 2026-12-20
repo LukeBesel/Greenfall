@@ -22,6 +22,7 @@ const Fixture := preload("res://tools/opus/o044/bank_fixture.gd")
 const STEP := 0.5
 const FAR_STEPS := 3
 const BEHIND_RINGS := 3
+const RING_M := 17.35  # one hex ring, as region_m() counts it
 
 
 class HeadCrew extends SphereCrew:
@@ -57,7 +58,7 @@ var _flags_before: Dictionary
 var _shares_before: Dictionary
 var allowed: Dictionary = {}  # cells the home crew may take while the bridge is down
 var ring_of: Dictionary = {}
-var bands: Array = [[5, 7], [5, 10], [5, 13]]  # rings round the pad (Lift I clears ~4.6)
+var bands: Array = [[5, 6], [5, 8], [5, 10]]  # hex rings round the pad (Lift I clears to ~4.6)
 var band_clean_t: Array = [-1.0, -1.0, -1.0]
 var _band_cells: Array = []
 
@@ -117,7 +118,7 @@ func build(parent: Node, run_seed: int, p_policy: String, band: int = 2) -> void
 		for c: int in front:
 			if crew.cells.state[c] != 5:
 				allowed[c] = true
-				ring_of[c] = roundi(crew.grid.distance_m(c, home) / GlobeSpec.HEX_M)
+				ring_of[c] = roundi(crew.grid.distance_m(c, home) / RING_M)
 			for nb: int in crew.grid.neighbors(c):
 				if seen.has(nb):
 					continue
@@ -316,4 +317,4 @@ func row() -> Dictionary:
 		"band_clean": band_clean_t, "cleaned_30": cleaned_30, "cleaned_60": cleaned_60, "lumi": cleaned_by_lumi,
 		"drive_clean_per_tile": drive_clean_m / cells, "drive_haul_m": drive_haul_m, "left_behind": left_behind_sum / maxf(1.0, float(left_behind_n)),
 		"idle_clean_s": idle_clean_s, "share_60": share_60, "west_needed": fx.town.west_needed(),
-		"dirty_start": dirty_start, "bank_switches": bank_switches, "band_dirty": band_dirty, "moves": int(crew.get("outward_moves")) if policy == "outward" else 0}
+		"dirty_start": dirty_start, "nbr_m": crew.grid.distance_m(fx.home, crew.grid.neighbors(fx.home)[0]), "bank_switches": bank_switches, "band_dirty": band_dirty, "moves": int(crew.get("outward_moves")) if policy == "outward" else 0}

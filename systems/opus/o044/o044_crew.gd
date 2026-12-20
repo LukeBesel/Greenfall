@@ -16,6 +16,7 @@ extends SphereCrew
 ## STAY_RINGS of where it was sent (F021's "it finds work where it was sent").
 
 var band: int = 2
+const OUTWARD_STEP_M := 17.35  # one hex ring, as region_m() counts it
 var outward_moves: int = 0  # picks replaced by a tile nearer the city
 
 
@@ -30,13 +31,13 @@ func _claim_in(from: int, hub: int, lim: float, role: String, who: String, zone:
 	if pick < 0 or band < 0 or role != "clean" or hub != hub_cell or not zone.is_empty() or not avoid.is_empty() or bank_goal:
 		return pick
 	for u: Dictionary in units:
-		if str(u["name"]) == who and u.has("sent_to") and grid.distance_m(pick, int(u["sent_to"])) < (STAY_RINGS + 0.5) * GlobeSpec.HEX_M:
+		if str(u["name"]) == who and u.has("sent_to") and grid.distance_m(pick, int(u["sent_to"])) < (STAY_RINGS + 0.5) * OUTWARD_STEP_M:
 			return pick
 	var free := _free_rings(hub, lim, pick)
 	var inner := 1 << 30
 	for c: int in free:
 		inner = mini(inner, int(free[c]))
-	if free.is_empty() or roundi(grid.distance_m(pick, hub) / GlobeSpec.HEX_M) <= inner + band:
+	if free.is_empty() or roundi(grid.distance_m(pick, hub) / OUTWARD_STEP_M) <= inner + band:
 		return pick
 	var near := {}
 	for c: int in free:
@@ -65,7 +66,7 @@ func _free_rings(hub: int, lim: float, keep: int) -> Dictionary:
 			steps += 1
 			if cells.state[c] != 5 and cells.is_dirty(c) and (c == keep or not _claimed.has(c)) \
 					and float(_skip.get(c, -1.0)) < _t and not cells.has_flag(c, SphereCells.F_HUB):
-				out[c] = roundi(grid.distance_m(c, hub) / GlobeSpec.HEX_M)
+				out[c] = roundi(grid.distance_m(c, hub) / OUTWARD_STEP_M)
 			for k: int in grid.nbr_count[c]:
 				var j: int = grid.nbr[c * SphereGrid.MAX_N + k]
 				if seen.has(j):
