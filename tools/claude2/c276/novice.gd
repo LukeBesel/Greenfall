@@ -430,6 +430,14 @@ static func _screen() -> String:
 			out.append("bot_bay")
 	if out.is_empty() and bool(w.call("any_modal_open")):
 		out.append("modal?")
+	# The Locker's panel (LockerPanel.open_overlay) is a CanvasLayer that pauses the tree; neither the
+	# world's fields nor any_modal_open() name it. A paused tree with no named screen is that overlay.
+	if out.is_empty() and w.get_tree().paused:
+		var lk := false
+		for c: Node in w.get_tree().root.find_children("*", "CanvasLayer", true, false):
+			if (c as CanvasLayer).layer == 40 and c.process_mode == Node.PROCESS_MODE_ALWAYS:
+				lk = true
+		out.append("locker_panel" if lk else "paused?")
 	return ",".join(out)
 
 

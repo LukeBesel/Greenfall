@@ -1,0 +1,705 @@
+{
+"control": false,
+"visits": [
+{
+"beam_same": true,
+"card_same": true,
+"changed": [
+"flags 46->48"
+],
+"closed_by": "Esc",
+"control_back": true,
+"floats": [],
+"input_after_E": true,
+"mid_changed": true,
+"prompt": "E   open locker",
+"reached": true,
+"screen": "locker_panel",
+"station": "LockerReach",
+"step": "checklist",
+"toasts": [],
+"walk_s": 0.4
+},
+{
+"beam_same": true,
+"card_same": true,
+"changed": [],
+"closed_by": "",
+"control_back": true,
+"floats": [],
+"input_after_E": true,
+"mid_changed": false,
+"prompt": "",
+"reached": true,
+"screen": "",
+"station": "TrashBinReach",
+"step": "checklist",
+"toasts": [
+"Not enough materials."
+],
+"walk_s": 3.3
+},
+{
+"beam_same": true,
+"card_same": true,
+"changed": [
+"flags 49->50"
+],
+"closed_by": "",
+"control_back": true,
+"floats": [
+"Gnome 1 / 5"
+],
+"input_after_E": true,
+"mid_changed": true,
+"prompt": "E   pick up gnome",
+"reached": true,
+"screen": "",
+"station": "Egg_gnomes_0",
+"step": "checklist",
+"toasts": [
+"Gnome 1 / 5   \u00b7   added to Lumi's collection"
+],
+"walk_s": 9.5
+},
+{
+"beam_same": true,
+"card_same": true,
+"changed": [],
+"closed_by": "Esc",
+"control_back": true,
+"floats": [],
+"input_after_E": true,
+"mid_changed": false,
+"prompt": "E   open locker",
+"reached": true,
+"screen": "locker_panel",
+"station": "LockerReach",
+"step": "dump3",
+"toasts": [],
+"walk_s": 3.4
+},
+{
+"beam_same": true,
+"card_same": true,
+"changed": [],
+"closed_by": "",
+"control_back": true,
+"floats": [],
+"input_after_E": true,
+"mid_changed": false,
+"prompt": "",
+"reached": true,
+"screen": "",
+"station": "TrashBinReach",
+"step": "dump3",
+"toasts": [
+"Not enough materials."
+],
+"walk_s": 3.2
+},
+{
+"beam_same": true,
+"card_same": true,
+"changed": [
+"flags 55->56"
+],
+"closed_by": "",
+"control_back": true,
+"floats": [],
+"input_after_E": true,
+"mid_changed": true,
+"prompt": "E   Give Biscuit a treat",
+"reached": true,
+"screen": "",
+"station": "@Node3D@6502",
+"step": "dump3",
+"toasts": [
+"Biscuit is your friend! Choose them at the Locker under Pets."
+],
+"walk_s": 9.7
+},
+{
+"beam_same": true,
+"card_same": true,
+"changed": [],
+"closed_by": "Tab",
+"control_back": true,
+"floats": [],
+"input_after_E": false,
+"mid_changed": false,
+"prompt": "E   Open the workbench",
+"reached": true,
+"screen": "upgrades",
+"station": "Workbench",
+"step": "dump3",
+"toasts": [],
+"walk_s": 11.0
+},
+{
+"beam_same": true,
+"card_same": true,
+"changed": [],
+"closed_by": "Esc",
+"control_back": true,
+"floats": [],
+"input_after_E": true,
+"mid_changed": false,
+"prompt": "E   open locker",
+"reached": true,
+"screen": "locker_panel",
+"station": "LockerReach",
+"step": "compartment",
+"toasts": [],
+"walk_s": 3.6
+},
+{
+"beam_same": true,
+"card_same": true,
+"changed": [],
+"closed_by": "",
+"control_back": true,
+"floats": [],
+"input_after_E": true,
+"mid_changed": false,
+"prompt": "",
+"reached": true,
+"screen": "",
+"station": "TrashBinReach",
+"step": "compartment",
+"toasts": [
+"Not enough materials."
+],
+"walk_s": 3.1
+},
+{
+"beam_same": true,
+"card_same": true,
+"changed": [],
+"closed_by": "Esc",
+"control_back": true,
+"floats": [],
+"input_after_E": true,
+"mid_changed": false,
+"prompt": "E   open locker",
+"reached": true,
+"screen": "locker_panel",
+"station": "LockerReach",
+"step": "baler",
+"toasts": [],
+"walk_s": 3.5
+},
+{
+"beam_same": true,
+"card_same": true,
+"changed": [],
+"closed_by": "",
+"control_back": true,
+"floats": [],
+"input_after_E": true,
+"mid_changed": false,
+"prompt": "",
+"reached": true,
+"screen": "",
+"station": "TrashBinReach",
+"step": "baler",
+"toasts": [
+"Not enough materials."
+],
+"walk_s": 3.2
+},
+{
+"beam_same": true,
+"card_same": true,
+"changed": [],
+"closed_by": "Tab",
+"control_back": true,
+"floats": [],
+"input_after_E": false,
+"mid_changed": false,
+"prompt": "E   Open the workbench",
+"reached": true,
+"screen": "upgrades",
+"station": "Workbench",
+"step": "baler",
+"toasts": [],
+"walk_s": 1.5
+},
+{
+"beam_same": true,
+"card_same": true,
+"changed": [],
+"closed_by": "Esc",
+"control_back": true,
+"floats": [],
+"input_after_E": true,
+"mid_changed": false,
+"prompt": "E   open locker",
+"reached": true,
+"screen": "locker_panel",
+"station": "LockerReach",
+"step": "power",
+"toasts": [],
+"walk_s": 3.8
+},
+{
+"beam_same": true,
+"card_same": true,
+"changed": [],
+"closed_by": "",
+"control_back": true,
+"floats": [],
+"input_after_E": true,
+"mid_changed": false,
+"prompt": "",
+"reached": true,
+"screen": "",
+"station": "TrashBinReach",
+"step": "power",
+"toasts": [
+"Not enough materials."
+],
+"walk_s": 3.2
+},
+{
+"beam_same": true,
+"card_same": true,
+"changed": [],
+"closed_by": "Tab",
+"control_back": true,
+"floats": [],
+"input_after_E": false,
+"mid_changed": false,
+"prompt": "E   Open the workbench",
+"reached": true,
+"screen": "upgrades",
+"station": "Workbench",
+"step": "power",
+"toasts": [],
+"walk_s": 1.3
+},
+{
+"beam_same": true,
+"card_same": true,
+"changed": [],
+"closed_by": "Esc",
+"control_back": true,
+"floats": [],
+"input_after_E": true,
+"mid_changed": false,
+"prompt": "E   open locker",
+"reached": true,
+"screen": "locker_panel",
+"station": "LockerReach",
+"step": "tower",
+"toasts": [],
+"walk_s": 3.7
+},
+{
+"beam_same": true,
+"card_same": true,
+"changed": [],
+"closed_by": "",
+"control_back": true,
+"floats": [],
+"input_after_E": true,
+"mid_changed": false,
+"prompt": "",
+"reached": true,
+"screen": "",
+"station": "TrashBinReach",
+"step": "tower",
+"toasts": [
+"Not enough materials."
+],
+"walk_s": 3.2
+},
+{
+"beam_same": true,
+"card_same": true,
+"changed": [
+"flags 65->66"
+],
+"closed_by": "",
+"control_back": true,
+"floats": [],
+"input_after_E": true,
+"mid_changed": true,
+"prompt": "E   boost the signal tower  \u00b7  900 cubes  \u00b7  60 parts",
+"reached": true,
+"screen": "",
+"station": "SignalTower",
+"step": "glim",
+"toasts": [
+"The tower needs 900 cubes  \u00b7  60 parts.",
+"New sighting: Rat. It's in the Codex now."
+],
+"walk_s": 4.8
+},
+{
+"beam_same": true,
+"card_same": true,
+"changed": [],
+"closed_by": "Esc",
+"control_back": true,
+"floats": [],
+"input_after_E": true,
+"mid_changed": false,
+"prompt": "E   open locker",
+"reached": true,
+"screen": "locker_panel",
+"station": "LockerReach",
+"step": "glim",
+"toasts": [],
+"walk_s": 1.4
+},
+{
+"beam_same": true,
+"card_same": true,
+"changed": [],
+"closed_by": "",
+"control_back": true,
+"floats": [],
+"input_after_E": true,
+"mid_changed": false,
+"prompt": "",
+"reached": true,
+"screen": "",
+"station": "TrashBinReach",
+"step": "glim",
+"toasts": [
+"Not enough materials."
+],
+"walk_s": 3.6
+},
+{
+"beam_same": true,
+"card_same": true,
+"changed": [],
+"closed_by": "Tab",
+"control_back": true,
+"floats": [],
+"input_after_E": false,
+"mid_changed": false,
+"prompt": "E   Open the workbench",
+"reached": true,
+"screen": "upgrades",
+"station": "Workbench",
+"step": "glim",
+"toasts": [],
+"walk_s": 1.5
+},
+{
+"beam_same": true,
+"card_same": true,
+"changed": [],
+"closed_by": "",
+"control_back": true,
+"floats": [],
+"input_after_E": true,
+"mid_changed": false,
+"prompt": "E   boost the signal tower  \u00b7  900 cubes  \u00b7  60 parts",
+"reached": true,
+"screen": "",
+"station": "SignalTower",
+"step": "hex",
+"toasts": [
+"The tower needs 900 cubes  \u00b7  60 parts."
+],
+"walk_s": 4.6
+},
+{
+"beam_same": true,
+"card_same": true,
+"changed": [],
+"closed_by": "Esc",
+"control_back": true,
+"floats": [],
+"input_after_E": true,
+"mid_changed": false,
+"prompt": "E   open locker",
+"reached": true,
+"screen": "locker_panel",
+"station": "LockerReach",
+"step": "hex",
+"toasts": [],
+"walk_s": 1.4
+},
+{
+"beam_same": true,
+"card_same": true,
+"changed": [],
+"closed_by": "",
+"control_back": true,
+"floats": [],
+"input_after_E": true,
+"mid_changed": false,
+"prompt": "",
+"reached": true,
+"screen": "",
+"station": "TrashBinReach",
+"step": "hex",
+"toasts": [
+"Not enough materials."
+],
+"walk_s": 3.4
+},
+{
+"beam_same": true,
+"card_same": true,
+"changed": [],
+"closed_by": "Tab",
+"control_back": true,
+"floats": [],
+"input_after_E": false,
+"mid_changed": false,
+"prompt": "E   Open the workbench",
+"reached": true,
+"screen": "upgrades",
+"station": "Workbench",
+"step": "hex",
+"toasts": [],
+"walk_s": 1.5
+},
+{
+"beam_same": true,
+"card_same": true,
+"changed": [],
+"closed_by": "",
+"control_back": true,
+"floats": [],
+"input_after_E": true,
+"mid_changed": false,
+"prompt": "E   boost the signal tower  \u00b7  900 cubes  \u00b7  60 parts",
+"reached": true,
+"screen": "",
+"station": "SignalTower",
+"step": "bench2",
+"toasts": [
+"The tower needs 900 cubes  \u00b7  60 parts."
+],
+"walk_s": 7.4
+},
+{
+"beam_same": true,
+"card_same": true,
+"changed": [],
+"closed_by": "Esc",
+"control_back": true,
+"floats": [],
+"input_after_E": true,
+"mid_changed": false,
+"prompt": "E   open locker",
+"reached": true,
+"screen": "locker_panel",
+"station": "LockerReach",
+"step": "bench2",
+"toasts": [],
+"walk_s": 1.3
+},
+{
+"beam_same": false,
+"card_same": true,
+"changed": [
+"cubes 291.4->41.4",
+"to bench->hex"
+],
+"closed_by": "",
+"control_back": true,
+"floats": [],
+"input_after_E": true,
+"mid_changed": true,
+"prompt": "E   Core Incinerator (Lv 1): upgrade to Twin Incinerator for 250 cubes",
+"reached": true,
+"screen": "",
+"station": "TrashBinReach",
+"step": "bench2",
+"toasts": [
+"Trash bin upgraded: Twin Incinerator. Bales sell for 108% here."
+],
+"walk_s": 3.5
+},
+{
+"beam_same": true,
+"card_same": true,
+"changed": [],
+"closed_by": "",
+"control_back": true,
+"floats": [],
+"input_after_E": true,
+"mid_changed": false,
+"prompt": "E   boost the signal tower  \u00b7  900 cubes  \u00b7  60 parts",
+"reached": true,
+"screen": "",
+"station": "SignalTower",
+"step": "robot",
+"toasts": [
+"The tower needs 900 cubes  \u00b7  60 parts."
+],
+"walk_s": 4.7
+},
+{
+"beam_same": true,
+"card_same": true,
+"changed": [],
+"closed_by": "Esc",
+"control_back": true,
+"floats": [],
+"input_after_E": true,
+"mid_changed": false,
+"prompt": "E   open locker",
+"reached": true,
+"screen": "locker_panel",
+"station": "LockerReach",
+"step": "robot",
+"toasts": [],
+"walk_s": 1.3
+},
+{
+"beam_same": true,
+"card_same": true,
+"changed": [],
+"closed_by": "Esc",
+"control_back": true,
+"floats": [],
+"input_after_E": false,
+"mid_changed": false,
+"prompt": "E   open the Bot Bay",
+"reached": true,
+"screen": "bot_bay",
+"station": "BotBayReach",
+"step": "robot",
+"toasts": [],
+"walk_s": 1.7
+},
+{
+"beam_same": true,
+"card_same": true,
+"changed": [],
+"closed_by": "",
+"control_back": true,
+"floats": [],
+"input_after_E": true,
+"mid_changed": false,
+"prompt": "",
+"reached": true,
+"screen": "",
+"station": "TrashBinReach",
+"step": "robot",
+"toasts": [
+"Requires base level 2."
+],
+"walk_s": 3.6
+},
+{
+"beam_same": true,
+"card_same": true,
+"changed": [],
+"closed_by": "Tab",
+"control_back": true,
+"floats": [],
+"input_after_E": false,
+"mid_changed": false,
+"prompt": "E   Open the workbench",
+"reached": true,
+"screen": "upgrades",
+"station": "Workbench",
+"step": "robot",
+"toasts": [],
+"walk_s": 1.5
+}
+],
+"steps": [
+{
+"detour_s": 20.0,
+"step": "checklist",
+"step_s": 24.5000000000003,
+"total_min": 0.743333333333339
+},
+{
+"detour_s": 38.1999999999992,
+"step": "dump3",
+"step_s": 13.0999999999993,
+"total_min": 1.59833333333331
+},
+{
+"detour_s": 11.8999999999993,
+"step": "compartment",
+"step_s": 49.5999999999972,
+"total_min": 2.62333333333326
+},
+{
+"detour_s": 16.899999999999,
+"step": "baler",
+"step_s": 112.200000000002,
+"total_min": 4.77499999999994
+},
+{
+"detour_s": 17.0000000000039,
+"step": "power",
+"step_s": 48.9000000000111,
+"total_min": 5.87333333333353
+},
+{
+"detour_s": 12.0000000000027,
+"step": "tower",
+"step_s": 6.50000000000148,
+"total_min": 6.18166666666693
+},
+{
+"detour_s": 22.200000000005,
+"step": "glim",
+"step_s": 86.4000000000196,
+"total_min": 7.99166666666734
+},
+{
+"detour_s": 21.800000000005,
+"step": "hex",
+"step_s": 74.3000000000168,
+"total_min": 9.59333333333437
+},
+{
+"detour_s": 19.6000000000045,
+"step": "bench2",
+"step_s": 354.300000000081,
+"total_min": 15.8250000000025
+},
+{
+"detour_s": 27.5000000000063,
+"step": "robot",
+"step_s": 72.2999999999876,
+"total_min": 17.4883333333357
+}
+],
+"fails": [
+"TrashBinReach @bench2: a wrong visit changed cubes 291.4->41.4"
+],
+"step_fails": [
+{
+"after": "tower",
+"fail": "bale on a buried part: Lumi stands on a part with the bale at his feet"
+},
+{
+"after": "hex",
+"fail": "parts: no dig prompt at the detector signal ()"
+}
+],
+"final": {
+"card": "hex3",
+"carried": 0,
+"cubes": 27.17,
+"dumps": 20,
+"fill": 0.0,
+"flags": 73,
+"glim": true,
+"levels": 3,
+"parts": 124.0,
+"robots": 1,
+"sold": 31,
+"step": 9,
+"tier": 2,
+"to": "hex",
+"tower": 1,
+"yard": 1
+}
+}
