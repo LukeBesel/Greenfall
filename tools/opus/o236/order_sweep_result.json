@@ -5,22 +5,25 @@
   "O015",
   "O024",
   "O124",
-  "O125onO012p1"
+  "O125onO012p1",
+  "O135"
  ],
  "files": [
   "autoload/GameState.gd",
+  "autoload/SaveManager.gd",
   "systems/cradle_mode.gd",
   "systems/decor.gd",
+  "systems/homeward.gd",
   "systems/profile_slots.gd"
  ],
- "legal_orders": 360,
- "illegal_orders_refused": 360,
+ "legal_orders": 2520,
+ "illegal_orders_refused": 2520,
  "distinct_final_trees": 1,
  "final_tree_sha256": [
-  "e13190ef6199d5281b1f38702c8ee29aad41dc5ba1e13e83037317e17846d3b3"
+  "abc44c84b9b632a9f2db9cd0a1931b8716a09820fb1e4be21a45dd76b96ca778"
  ],
  "orders_per_tree": [
-  360
+  2520
  ],
  "failures": []
 }

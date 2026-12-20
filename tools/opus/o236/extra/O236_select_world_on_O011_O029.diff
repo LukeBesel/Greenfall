@@ -1,0 +1,16 @@
+diff --git a/systems/cradle_mode.gd b/systems/cradle_mode.gd
+index 1bcda28..581a7bf 100644
+--- a/systems/cradle_mode.gd
++++ b/systems/cradle_mode.gd
+@@ -778,8 +778,9 @@ static func select_world(i: int) -> bool:
+ 	var slot := int(worlds()[i].get("slot", 0))
+ 	if slot == LEGACY_CHALLENGE_SLOT:
+ 		return false
+-	if slot != SaveManager.slot:
+-		set_aside_cut_landing(i)  # [O011]
++	# [O011][O236] Also when the cut landing is the profile's current world: a fresh launch
++	# points the slot at it, and the check below then refused it as unreadable.
++	set_aside_cut_landing(i)
+ 	if slot != SaveManager.slot and SaveManager.has_save(slot) and SaveManager.read_world(SaveManager.slot_path(slot)).is_empty():
+ 		return false
+ 	if SaveManager.slot != LEGACY_CHALLENGE_SLOT and not SaveManager.has_save():

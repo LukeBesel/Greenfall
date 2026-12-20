@@ -8,14 +8,14 @@ set -u
 WT=$1; REPO=$2; OUT=$3; shift 3
 GODOT=/home/claude/bin/godot
 P=$WT/tools/opus/o236/patches
-FOREIGN="011 012 015 024 124 125"
-NEIGH="test_save_damage test_profiles test_campaign_parts test_profile_rewards test_decor test_money test_extras test_crash_site"
+FOREIGN=${O236_FOREIGN:-"011 012 015 024 124 125 135 029"}
+NEIGH="test_save_damage test_profiles test_campaign_parts test_profile_rewards test_decor test_money test_extras test_crash_site test_cradle_mode test_homeward test_save test_orbit_save test_save_tree test_story_arc"
 OWN=${O236_OWN:-test_opus_236}
 export XDG_DATA_HOME=/home/claude/xdg/O236/d XDG_CACHE_HOME=/home/claude/xdg/O236/c XDG_CONFIG_HOME=/home/claude/xdg/O236/cf
 mkdir -p $XDG_DATA_HOME $XDG_CACHE_HOME $XDG_CONFIG_HOME
 cd "$WT" || exit 1
 restore() {
-  git checkout -q -- autoload/GameState.gd systems/cradle_mode.gd systems/decor.gd systems/profile_slots.gd
+  git checkout -q -- autoload/GameState.gd autoload/SaveManager.gd systems/cradle_mode.gd systems/decor.gd systems/homeward.gd systems/profile_slots.gd
   for i in $FOREIGN; do rm -f tests/test_opus_$i.gd tests/test_opus_$i.gd.uid; done
 }
 trap restore EXIT
@@ -26,7 +26,8 @@ for cfg in "$@"; do
   ok=1
   for p in ${list//,/ }; do
     [ -z "$p" ] && continue
-    git apply --whitespace=nowarn "$P/$p.diff" || { echo "APPLY FAIL $name $p"; ok=0; }
+    f="$P/$p.diff"; [ -f "$f" ] || f="$WT/tools/opus/o236/extra/$p.diff"
+    git apply --whitespace=nowarn "$f" || { echo "APPLY FAIL $name $p"; ok=0; }
   done
   [ $ok = 1 ] || continue
   suites="$OWN"; for i in $FOREIGN; do suites="$suites test_opus_$i"; done; suites="$suites ${O236_NEIGH-$NEIGH}"

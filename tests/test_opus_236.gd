@@ -5,9 +5,10 @@ extends GutTest
 ## the title's Continue path). Damage is a fixture: a cut .tmp as O011 writes it,
 ## a lost or older profile.save as O012 / O124 / O125 do.
 ##
-## On base 6762a034 these tests fail. With all five diffs of
-## tools/opus/o236/patches (any order) they pass; tools/opus/o236/run_matrix.sh
-## also runs them with each fix left out to show which fix each step needs.
+## On base 6762a034 these tests fail. With the seven diffs of
+## tools/opus/o236/patches (any order) plus tools/opus/o236/extra/O029onO011.diff and
+## extra/O236_select_world_on_O011_O029.diff they pass (one documented pending gap);
+## tools/opus/o236/run_matrix.sh also runs them with each fix left out.
 
 const STATE := ["currencies", "upgrades", "stats", "flags", "world", "parts", "districts", "current_hub",
 	"planet_state", "orbit", "flat_world", "created_unix", "saved_unix", "reload_in_memory", "_income_log", "_crew_sales", "_clock"]
@@ -112,13 +113,15 @@ func _campaign_with_paid_drive() -> float:
 	return floorf(_parts())
 
 
-func _pay_mk_v() -> void:
+func _pay_mk_v(autosave_before_buy := false) -> void:
 	Homeward.hud_override = Homeward.leave_pct(0)
 	var nd := Homeward.next_drive()
 	assert_eq(int(nd.get("tier", 0)), 5)
 	GameState.add_currency("cubes", BigNum.from_float(float(nd["cost"].cubes) + 31.75))
 	GameState.add_currency("parts", BigNum.from_float(float(nd["cost"].parts) + 9.0))
 	assert_eq(Homeward.drive_blocker(), "")
+	if autosave_before_buy:
+		assert_true(SaveManager.save_game(false), "the autosave that holds the funded wallet")
 	assert_true(Homeward.buy_drive())
 	Homeward.hud_override = -1.0
 	assert_eq(Homeward.drive(), 5)
@@ -317,3 +320,123 @@ func test_gap_single_world_rollback_before_any_receipt() -> void:
 		assert_eq(Homeward.drive(), 5, "tier kept")
 	else:
 		pending("O236 gap: single-world rollback before any Parts receipt loses Mk V (drive %d); Codex decision" % Homeward.drive())
+
+
+## O135 x O124 x O012 part 1: "a drive is owned only if it was paid once".
+## Campaign with receipts, Mk V paid on Verdance (buy_drive writes the paying
+## checkpoint and rotates the one before it into slot_0.save.bak), then no
+## further save. Damage: the world's newest file unreadable (O135: load_game
+## falls back to the pre-payment .bak), the profile rolled back to the copy from
+## before the drive (O124), or both. Expected with every fix: the tier is kept
+## and paid, or (both rolled back) neither kept nor paid. Never a free tier.
+func _drive_cases() -> Array:
+	return [["world_ok", "profile_ok"], ["world_junk", "profile_ok"], ["world_ok", "profile_old"],
+		["world_junk", "profile_old"], ["world_junk", "profile_lost_old_bak"]]
+
+
+func test_a_drive_is_owned_only_if_paid_once(c: Array = use_parameters(_drive_cases())) -> void:
+	GameState.add_currency("parts", BigNum.from_float(37.25))
+	assert_true(SaveManager.save_game(false))
+	assert_true(Homeward.travel_to_planet(OCHRE, null))
+	assert_true(SaveManager.save_game(false))
+	assert_true(Homeward.travel_to_planet(0, null))
+	assert_true(SaveManager.save_game(false))
+	assert_true(CradleMode.save_profile())
+	_snap("pre_drive")
+	_pay_mk_v(true)
+	SaveManager.finish_write()
+	var bak := SaveManager.read_world(SaveManager.slot_path(0) + SaveManager.BACKUP_EXT)
+	var unpaid := {"cubes": BigNum.from_serialized(bak.get("currencies", {}).get("cubes")).to_float(),
+		"parts": BigNum.from_serialized(bak.get("currencies", {}).get("parts")).to_float()}
+	var paid := {"cubes": GameState.get_currency("cubes").to_float(), "parts": _parts()}
+	if str(c[0]) == "world_junk":
+		var f := FileAccess.open(SaveManager.slot_path(0), FileAccess.WRITE)
+		f.store_buffer("not a save".to_utf8_buffer())
+		f = null
+	match str(c[1]):
+		"profile_old":
+			assert_true(SaveManager.write_dict(CradleMode.profile_path(), _gen["pre_drive"]))
+		"profile_lost_old_bak":
+			assert_true(SaveManager.write_dict(CradleMode.profile_path() + SaveManager.BACKUP_EXT, _gen["pre_drive"]))
+			DirAccess.remove_absolute(CradleMode.profile_path())
+	assert_true(_continue(), "%s/%s: Continue" % c)
+	var got := {"drive": Homeward.drive(), "cubes": GameState.get_currency("cubes").to_float(), "parts": _parts()}
+	gut.p("[O236] drive ledger %s/%s: unpaid %s paid %s -> got %s" % [c[0], c[1], unpaid, paid, got])
+	if got.drive >= 5:
+		assert_true(got.cubes <= paid.cubes + 0.00001, "%s/%s: tier kept, Cubes not refunded" % c)
+		assert_true(got.parts <= paid.parts + 0.00001, "%s/%s: tier kept, Parts not refunded" % c)
+	else:
+		assert_true(got.cubes >= unpaid.cubes - 0.00001 and got.parts >= unpaid.parts - 0.00001,
+			"%s/%s: tier lost, so its price must not stay paid" % c)
+	if str(c[1]) == "profile_ok" or str(c[0]) == "world_ok":
+		assert_eq(got.drive, 5, "%s/%s: one copy still proves the payment; the tier stays" % c)
+	assert_true(SaveManager.save_game(false))
+	assert_true(_continue())
+	assert_eq(Homeward.drive(), got.drive, "%s/%s: stable over a second cycle" % c)
+	assert_almost_eq(GameState.get_currency("cubes").to_float(), float(got.cubes), 0.00001, "%s/%s: no second charge or refund" % c)
+
+
+## O029 F2 x O011: O029's world-picker sequence (a cut first landing, Continue,
+## a Parts purchase saved on Verdance whose profile write is lost, then the
+## title's world picker on the new planet), with the cut landing in each shape:
+## no file at all (O029's case) or a cut .tmp (O011's case A, empty or junk).
+## Expected: the new planet starts from the newest receipt (7 + kit), and the
+## purchase stays owned and paid once.
+func _picker_cases() -> Array:
+	return [["no file"], ["empty .tmp"], ["junk .tmp"]]
+
+
+func test_world_picker_after_a_cut_landing_in_every_shape(c: Array = use_parameters(_picker_cases())) -> void:
+	GameState.add_currency("parts", BigNum.from_float(37.0))
+	assert_true(SaveManager.save_game(false))
+	assert_true(Homeward.travel_to_planet(OCHRE, null))  # the app stops during Ochre's first checkpoint
+	if str(c[0]) != "no file":
+		var f := FileAccess.open(SaveManager.slot_path(1) + ".tmp", FileAccess.WRITE)
+		f.store_buffer(PackedByteArray() if str(c[0]) == "empty .tmp" else "not a save".to_utf8_buffer())
+		f = null
+	_relaunch()
+	assert_false(CradleMode.read_continue_save().is_empty())
+	assert_true(SaveManager.load_game())
+	assert_eq(Homeward.current_planet(), 0)
+	assert_true(GameState.spend("parts", BigNum.from_float(30.0)))
+	GameState.upgrades["o236_bought"] = 1  # what the 30 Parts paid for, kept in Verdance's slot
+	var before := SaveManager.read_dict(CradleMode.profile_path())
+	assert_true(SaveManager.save_game(false))
+	SaveManager.finish_write()
+	assert_true(SaveManager.write_dict(CradleMode.profile_path(), before))  # the profile write is lost
+	_relaunch()
+	var kit := float(Homeward.arrival_kit(OCHRE)["parts"])
+	var picked := CradleMode.select_world(Homeward.world_of(OCHRE))
+	gut.p("[O236] picker %s: picked %s, planet %d, Parts %.2f (want %.2f)" % [c[0], picked, Homeward.current_planet(), _parts(), 7.0 + kit])
+	assert_true(picked, "%s: the world picker opens Ochre" % c[0])
+	if not picked:
+		return
+	assert_eq(Homeward.current_planet(), OCHRE)
+	assert_almost_eq(_parts(), 7.0 + kit, 0.001, "%s: the newest receipt, not the stale wallet" % c[0])
+	assert_true(SaveManager.save_game(false))
+	assert_true(Homeward.travel_to_planet(0, null))
+	assert_eq(int(GameState.upgrades.get("o236_bought", 0)), 1, "%s: the purchase is still owned" % c[0])
+	assert_almost_eq(_parts(), 7.0 + kit, 0.001, "%s: and paid for once" % c[0])
+
+
+## O011 gap (found by O029 x O011): a cut first landing, then a fresh launch and the
+## title's world picker on that planet, with no Continue in between. The profile
+## still points at the cut world, so SaveManager.slot is that slot and O011's
+## set-aside (only for slot != SaveManager.slot) never runs; select_world then
+## refuses it because its only copy is unreadable. Expected: Ochre opens with one kit.
+func test_title_picker_on_a_cut_first_landing_right_after_launch(cut: Variant = use_parameters(_cut_cases())) -> void:
+	GameState.add_currency("parts", BigNum.from_float(37.0))
+	assert_true(SaveManager.save_game(false))
+	assert_true(Homeward.travel_to_planet(OCHRE, null))
+	var f := FileAccess.open(SaveManager.slot_path(1) + ".tmp", FileAccess.WRITE)
+	f.store_buffer(cut)
+	f = null
+	_relaunch()
+	assert_eq(SaveManager.slot, 1, "a fresh launch points the slot at the cut world")
+	var kit := float(Homeward.arrival_kit(OCHRE)["parts"])
+	var picked := CradleMode.select_world(Homeward.world_of(OCHRE))
+	gut.p("[O236] fresh picker on a cut landing: picked %s, Parts %.2f (want %.2f)" % [picked, _parts(), 37.0 + kit])
+	assert_true(picked, "the world picker opens Ochre")
+	if picked:
+		assert_eq(Homeward.current_planet(), OCHRE)
+		assert_almost_eq(_parts(), 37.0 + kit, 0.001, "one arrival kit on the Verdance wallet")

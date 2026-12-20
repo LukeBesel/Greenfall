@@ -1,0 +1,16 @@
+O009_0 base=ok combined7=ok
+O029_0 base=ok combined7=error: patch failed: systems/cradle_mode.gd:685
+O110_0 base=ok combined7=ok
+O115_0 base=ok combined7=ok
+O121_0 base=ok combined7=ok
+O122_0 base=error: patch with only garbage at line 4 combined7=error: patch with only garbage at line 4
+O123_0 base=ok combined7=error: patch failed: systems/cradle_mode.gd:89
+O138_0 base=ok combined7=ok
+O159_0 base=ok combined7=ok
+O180_0 base=ok combined7=ok
+O186_0 base=ok combined7=ok
+O186_1 base=ok combined7=ok
+O186_2 base=ok combined7=ok
+O186_3 base=ok combined7=ok
+O190_0 base=ok combined7=ok
+O234_0 base=ok combined7=ok
