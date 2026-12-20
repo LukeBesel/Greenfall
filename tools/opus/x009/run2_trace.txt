@@ -1,0 +1,210 @@
+[bellford] east bank town: 178 buildings round (354.0, 31.0)
+[x009] bot installed
+[x009-min] 0  hud=0.0000  card=dump3  west=0.000 east=0.000 bridge=false banks=false cubes=0 parts=0 hop=0 task=clean
+[x009] 0.0 min  card dump3 "Fill the trash bin 3 times"  have - need -  west 0.000 east 0.000  hud=0.0000
+[x009] 0.4 min  card compartment "Buy a bigger chest"  have - need -  west 0.000 east 0.000  hud=0.0000
+[x009] 0.4 min  card baler "Save up for the Baler"  have - need -  west 0.000 east 0.000  hud=0.0000
+[x009-min] 1  hud=0.0000  card=baler  west=0.000 east=0.000 bridge=false banks=false cubes=39 parts=8 hop=0 task=clean
+[x009] 2.0 min  card power "Sell 3 bales"  have - need -  west 0.000 east 0.000  hud=0.0000
+[x009-min] 2  hud=0.0000  card=power  west=0.000 east=0.000 bridge=false banks=false cubes=5 parts=22 hop=0 task=clean
+[x009] 2.8 min  card tower "Build the signal tower"  have - need -  west 0.000 east 0.000  hud=0.0000
+[x009] 2.8 min  card glim "Repair Juno"  have - need -  west 0.000 east 0.000  hud=0.0000
+[x009-min] 3  hud=0.0000  card=glim  west=0.000 east=0.000 bridge=false banks=false cubes=38 parts=28 hop=0 task=clean
+[x009-min] 4  hud=0.0000  card=glim  west=0.000 east=0.000 bridge=false banks=false cubes=11 parts=34 hop=0 task=clean
+[x009-min] 5  hud=0.0000  card=glim  west=0.000 east=0.000 bridge=false banks=false cubes=30 parts=39 hop=0 task=clean
+[x009-min] 6  hud=0.0000  card=glim  west=0.000 east=0.000 bridge=false banks=false cubes=40 parts=43 hop=0 task=clean
+[x009] 6.8 min  card hex "Clean the glowing hex"  have - need -  west 0.000 east 0.000  hud=0.0000
+[x009] 7.0 min  card bench2 "Build the Bot Bay"  have - need -  west 0.001 east 0.000  hud=0.0001
+[x009-min] 7  hud=0.0001  card=bench2  west=0.001 east=0.000 bridge=false banks=false cubes=429 parts=30 hop=0 task=clean
+[x009] 7.1 min  card robot "Build your first robot"  have - need -  west 0.001 east 0.000  hud=0.0001
+[x009-min] 8  hud=0.0001  card=robot  west=0.001 east=0.000 bridge=false banks=false cubes=44 parts=53 hop=0 task=deliver
+[x009-min] 9  hud=0.0001  card=robot  west=0.001 east=0.000 bridge=false banks=false cubes=68 parts=134 hop=0 task=deliver
+[x009-min] 10  hud=0.0001  card=robot  west=0.001 east=0.000 bridge=false banks=false cubes=98 parts=139 hop=0 task=clean
+[x009-min] 11  hud=0.0001  card=robot  west=0.001 east=0.000 bridge=false banks=false cubes=122 parts=147 hop=0 task=clean
+[x009-min] 12  hud=0.0001  card=robot  west=0.001 east=0.000 bridge=false banks=false cubes=136 parts=157 hop=0 task=deliver
+[x009] 12.4 min  card hex3 "Clean 3 hexes"  have - need -  west 0.001 east 0.000  hud=0.0001
+[x009-min] 13  hud=0.0002  card=hex3  west=0.001 east=0.000 bridge=false banks=false cubes=255 parts=138 hop=0 task=clean
+[x009-min] 14  hud=0.0002  card=hex3  west=0.001 east=0.000 bridge=false banks=false cubes=78 parts=105 hop=0 task=clean
+[x009-min] 15  hud=0.0002  card=hex3  west=0.001 east=0.000 bridge=false banks=false cubes=169 parts=109 hop=0 task=deliver
+[x009] 15.9 min  card hex10 "Clean 10 hexes"  have - need -  west 0.001 east 0.000  hud=0.0003
+[x009-min] 16  hud=0.0003  card=hex10  west=0.002 east=0.000 bridge=false banks=false cubes=100 parts=99 hop=0 task=deliver
+[x009-min] 17  hud=0.0005  card=hex10  west=0.003 east=0.000 bridge=false banks=false cubes=136 parts=91 hop=0 task=clean
+[x009-min] 18  hud=0.0005  card=hex10  west=0.003 east=0.000 bridge=false banks=false cubes=241 parts=94 hop=0 task=clean
+[x009-min] 19  hud=0.0007  card=hex10  west=0.004 east=0.000 bridge=false banks=false cubes=443 parts=82 hop=0 task=clean
+[x009-min] 20  hud=0.0008  card=hex10  west=0.004 east=0.000 bridge=false banks=false cubes=493 parts=43 hop=0 task=clean
+[x009-min] 21  hud=0.0009  card=hex10  west=0.005 east=0.000 bridge=false banks=false cubes=259 parts=7 hop=0 task=clean
+[x009] 22.0 min  card base2 "Rebuild the base to level 2"  have - need -  west 0.006 east 0.000  hud=0.0011
+[x009-min] 22  hud=0.0011  card=base2  west=0.006 east=0.000 bridge=false banks=false cubes=1655 parts=34 hop=0 task=clean
+[x009-min] 23  hud=0.0012  card=base2  west=0.007 east=0.000 bridge=false banks=false cubes=1516 parts=52 hop=0 task=clean
+[x009-min] 24  hud=0.0014  card=base2  west=0.008 east=0.000 bridge=false banks=false cubes=1668 parts=65 hop=0 task=clean
+[x009] 24.5 min  card wend_approach "Clean the west bank"  have 14 need 100  west 0.009 east 0.000  hud=0.0016
+[x009-min] 25  hud=0.0016  card=wend_approach  west=0.009 east=0.000 bridge=false banks=false cubes=1137 parts=13 hop=0 task=clean
+[x009-min] 26  hud=0.0017  card=wend_approach  west=0.009 east=0.000 bridge=false banks=false cubes=1175 parts=43 hop=0 task=clean
+[x009-min] 27  hud=0.0019  card=wend_approach  west=0.011 east=0.000 bridge=false banks=false cubes=658 parts=33 hop=0 task=clean
+[x009-min] 28  hud=0.0021  card=wend_approach  west=0.012 east=0.000 bridge=false banks=false cubes=1396 parts=63 hop=0 task=clean
+[x009-min] 29  hud=0.0024  card=wend_approach  west=0.013 east=0.000 bridge=false banks=false cubes=1650 parts=32 hop=0 task=clean
+[x009-min] 30  hud=0.0026  card=wend_approach  west=0.014 east=0.000 bridge=false banks=false cubes=1471 parts=65 hop=0 task=clean
+[x009-min] 31  hud=0.0028  card=wend_approach  west=0.016 east=0.000 bridge=false banks=false cubes=1620 parts=40 hop=0 task=bench
+[x009-min] 32  hud=0.0032  card=wend_approach  west=0.018 east=0.000 bridge=false banks=false cubes=1418 parts=58 hop=0 task=clean
+[x009-min] 33  hud=0.0035  card=wend_approach  west=0.019 east=0.000 bridge=false banks=false cubes=1356 parts=19 hop=0 task=clean
+[x009-min] 34  hud=0.0037  card=wend_approach  west=0.021 east=0.000 bridge=false banks=false cubes=1977 parts=48 hop=0 task=clean
+[x009-min] 35  hud=0.0041  card=wend_approach  west=0.023 east=0.000 bridge=false banks=false cubes=186 parts=16 hop=0 task=clean
+[x009-min] 36  hud=0.0042  card=wend_approach  west=0.023 east=0.000 bridge=false banks=false cubes=464 parts=71 hop=0 task=clean
+[x009-min] 37  hud=0.0047  card=wend_approach  west=0.026 east=0.000 bridge=false banks=false cubes=1226 parts=55 hop=0 task=clean
+[x009-min] 38  hud=0.0049  card=wend_approach  west=0.027 east=0.000 bridge=false banks=false cubes=1804 parts=71 hop=0 task=clean
+[x009-min] 39  hud=0.0052  card=wend_approach  west=0.029 east=0.000 bridge=false banks=false cubes=1627 parts=202 hop=0 task=bench
+[x009-min] 40  hud=0.0054  card=wend_approach  west=0.030 east=0.000 bridge=false banks=false cubes=1774 parts=233 hop=0 task=clean
+[x009-min] 41  hud=0.0056  card=wend_approach  west=0.031 east=0.000 bridge=false banks=false cubes=2308 parts=268 hop=0 task=clean
+[x009-min] 42  hud=0.0061  card=wend_approach  west=0.034 east=0.000 bridge=false banks=false cubes=635 parts=317 hop=0 task=clean
+[x009-min] 43  hud=0.0062  card=wend_approach  west=0.035 east=0.000 bridge=false banks=false cubes=2535 parts=479 hop=0 task=clean
+[x009-min] 44  hud=0.0068  card=wend_approach  west=0.038 east=0.000 bridge=false banks=false cubes=4336 parts=557 hop=0 task=clean
+[x009-min] 45  hud=0.0070  card=wend_approach  west=0.039 east=0.000 bridge=false banks=false cubes=4167 parts=678 hop=0 task=bench
+[x009-min] 46  hud=0.0073  card=wend_approach  west=0.041 east=0.000 bridge=false banks=false cubes=4983 parts=720 hop=0 task=bench
+[x009-min] 47  hud=0.0077  card=wend_approach  west=0.043 east=0.000 bridge=false banks=false cubes=1624 parts=759 hop=0 task=clean
+[x009-min] 48  hud=0.0078  card=wend_approach  west=0.043 east=0.000 bridge=false banks=false cubes=1938 parts=737 hop=0 task=clean
+[x009-min] 49  hud=0.0085  card=wend_approach  west=0.047 east=0.000 bridge=false banks=false cubes=3058 parts=867 hop=0 task=clean
+[x009-min] 50  hud=0.0086  card=wend_approach  west=0.048 east=0.000 bridge=false banks=false cubes=3621 parts=1034 hop=0 task=clean
+[x009-min] 51  hud=0.0089  card=wend_approach  west=0.050 east=0.000 bridge=false banks=false cubes=4107 parts=1197 hop=0 task=clean
+[x009-min] 52  hud=0.0094  card=wend_approach  west=0.052 east=0.000 bridge=false banks=false cubes=6018 parts=1240 hop=0 task=clean
+[x009-min] 53  hud=0.0097  card=wend_approach  west=0.054 east=0.000 bridge=false banks=false cubes=5004 parts=1242 hop=0 task=clean
+[x009-min] 54  hud=0.0099  card=wend_approach  west=0.055 east=0.000 bridge=false banks=false cubes=6953 parts=1293 hop=0 task=bench
+[x009-min] 55  hud=0.0102  card=wend_approach  west=0.056 east=0.000 bridge=false banks=false cubes=6370 parts=1314 hop=0 task=clean
+[x009-min] 56  hud=0.0106  card=wend_approach  west=0.059 east=0.000 bridge=false banks=false cubes=6537 parts=1423 hop=0 task=clean
+[x009-min] 57  hud=0.0110  card=wend_approach  west=0.061 east=0.000 bridge=false banks=false cubes=8164 parts=1513 hop=0 task=clean
+[x009] 57.7 min  card wend_repair "Repair the Wend Bridge"  have - need -  west 0.063 east 0.000  hud=0.0113
+[x009-min] 58  hud=0.0113  card=wend_repair  west=0.063 east=0.000 bridge=false banks=false cubes=4877 parts=1119 hop=0 task=bench
+[x009] 58.3 min  E at the bridge controls (0.8 m)  prompt "E   Repair the Wend Bridge  (25 parts)"
+[bellford] bridge repaired
+[x009] 58.3 min  card wend_east "Clean the east bank"  have 0 need 9  west 0.063 east 0.000  hud=0.0113
+[x009] 58.3 min  bridge_fixed  planet 1.1% hubs 1 hexes 100 plants 0 base 2 income 1842/min robots 11  hud=0.0113  cubes=5256 parts=1094 
+[x009-min] 59  hud=0.0115  card=wend_east  west=0.064 east=0.000 bridge=true banks=false cubes=6455 parts=1094 hop=0 task=clean
+[x009-min] 60  hud=0.0119  card=wend_east  west=0.066 east=0.000 bridge=true banks=false cubes=7732 parts=1094 hop=0 task=clean
+[x009-min] 61  hud=0.0119  card=wend_east  west=0.066 east=0.000 bridge=true banks=false cubes=8749 parts=1115 hop=0 task=clean
+[x009-min] 62  hud=0.0120  card=wend_east  west=0.066 east=0.002 bridge=true banks=false cubes=5000 parts=479 hop=0 task=clean
+[x009-min] 63  hud=0.0121  card=wend_east  west=0.066 east=0.004 bridge=true banks=false cubes=3318 parts=479 hop=0 task=clean
+[x009-min] 64  hud=0.0125  card=wend_east  west=0.066 east=0.013 bridge=true banks=false cubes=4534 parts=504 hop=0 task=clean
+[bellford] both banks clean (west 7%, east 2%)
+[arc] 64.9 min  walking to site 9 (2083 m)
+[x009] 64.9 min  card hub_fly_2 "Walk to Garden Row"  have - need -  west 0.066 east 0.020  hud=0.0129
+[x009] 64.9 min  banks_clean  planet 1.3% hubs 1 hexes 114 plants 0 base 2 income 1262/min robots 11  hud=0.0129  cubes=5758 parts=596 
+[x009-min] 65  hud=0.0129  card=hub_fly_2  west=0.066 east=0.020 bridge=true banks=true cubes=5767 parts=596 hop=4 task=walk_base
+[x009-min] 66  hud=0.0129  card=hub_fly_2  west=0.066 east=0.027 bridge=true banks=true cubes=7009 parts=596 hop=4 task=walk_base
+[x009-min] 67  hud=0.0132  card=hub_fly_2  west=0.066 east=0.040 bridge=true banks=true cubes=9466 parts=664 hop=4 task=walk_base
+[arc] 67.9 min  walk snag 5 at 1237 m left (way round)
+[x009-min] 68  hud=0.0135  card=hub_fly_2  west=0.066 east=0.056 bridge=true banks=true cubes=11970 parts=664 hop=4 task=walk_base
+[arc] 68.8 min  walk snag 10 at 1086 m left (way round)
+[x009-min] 69  hud=0.0138  card=hub_fly_2  west=0.066 east=0.072 bridge=true banks=true cubes=16026 parts=664 hop=4 task=walk_base
+[x009-min] 70  hud=0.0141  card=hub_fly_2  west=0.066 east=0.083 bridge=true banks=true cubes=18398 parts=664 hop=4 task=walk_base
+[x009-min] 71  hud=0.0145  card=hub_fly_2  west=0.066 east=0.101 bridge=true banks=true cubes=20838 parts=664 hop=4 task=walk_base
+[x009-min] 72  hud=0.0147  card=hub_fly_2  west=0.066 east=0.117 bridge=true banks=true cubes=22631 parts=664 hop=4 task=walk_base
+[arc] 72.1 min  walk snag 15 at 0 m left (no way round)
+[arc] 72.3 min  landed at site 9 (walked 7.4 min)
+[x009] 72.3 min  card hub_wake_2 "Wake base 2 of 6"  have - need -  west 0.066 east 0.119  hud=0.0148
+[x009-min] 73  hud=0.0149  card=hub_wake_2  west=0.066 east=0.128 bridge=true banks=true cubes=24827 parts=725 hop=2 task=clean
+[x009-min] 74  hud=0.0156  card=hub_wake_2  west=0.066 east=0.146 bridge=true banks=true cubes=7328 parts=439 hop=2 task=far_walk
+[x009-min] 75  hud=0.0159  card=hub_wake_2  west=0.066 east=0.162 bridge=true banks=true cubes=940 parts=89 hop=2 task=bench
+[x009-min] 76  hud=0.0163  card=hub_wake_2  west=0.066 east=0.173 bridge=true banks=true cubes=2093 parts=57 hop=2 task=clean
+[arc] 76.4 min  station chain landed 72.3, clean from 72.3, build from 73.1, robot from 73.2, wake from 76.3
+[arc] 76.4 min  hub 2 restored (site 9)  x1.1 sales  planet 1.7% hubs 2 hexes 192 plants 0 base 3 income 3057/min robots 13  cubes=6279 earned=90642
+[x009] 76.4 min  card shuttle "Build the rocket"  have - need -  west 0.067 east 0.184  hud=0.0166
+[arc] 76.5 min  rocket built on site 9's pad  planet 1.7% hubs 2 hexes 192 plants 0 base 3 income 5049/min robots 13  cubes=6567
+[arc] 76.7 min  flying home from site 9
+[arc] 77.4 min  back at the start hub
+[x009-min] 77  hud=0.0170  card=hub_fly_3  west=0.067 east=0.196 bridge=true banks=true cubes=10771 parts=253 hop=0 task=clean
+[x009] 77.4 min  card hub_fly_3 "Fly to the next base"  have - need -  west 0.067 east 0.196  hud=0.0170
+[arc] 78.8 min  landed at site 7
+[x009-min] 78  hud=0.0178  card=hub_wake_3  west=0.068 east=0.218 bridge=true banks=true cubes=16944 parts=278 hop=2 task=bench
+[x009] 78.8 min  card hub_wake_3 "Wake base 3 of 6"  have - need -  west 0.068 east 0.218  hud=0.0178
+[x009-min] 79  hud=0.0179  card=hub_wake_3  west=0.068 east=0.218 bridge=true banks=true cubes=17957 parts=326 hop=2 task=clean
+[x009-min] 80  hud=0.0186  card=hub_wake_3  west=0.069 east=0.236 bridge=true banks=true cubes=10701 parts=74 hop=2 task=far_walk
+[x009-min] 81  hud=0.0193  card=hub_wake_3  west=0.070 east=0.249 bridge=true banks=true cubes=2582 parts=74 hop=2 task=far_walk
+[x009-min] 82  hud=0.0202  card=hub_wake_3  west=0.071 east=0.263 bridge=true banks=true cubes=2903 parts=105 hop=2 task=clean
+[x009-min] 83  hud=0.0210  card=hub_wake_3  west=0.072 east=0.281 bridge=true banks=true cubes=5590 parts=151 hop=2 task=clean
+[x009-min] 84  hud=0.0217  card=hub_wake_3  west=0.073 east=0.297 bridge=true banks=true cubes=9894 parts=225 hop=2 task=clean
+[arc] 84.4 min  station chain landed 78.8, clean from 78.8, build from 79.5, robot from 79.7, outposts from 82.7, wake from 84.1
+[arc] 84.4 min  hub 3 restored (site 7)  x3.8 sales  planet 2.2% hubs 3 hexes 292 plants 0 base 3 income 5485/min robots 14  cubes=12531 earned=132295
+[arc] 84.8 min  back at the start hub
+[x009] 84.8 min  card rocket_tier_2 "Upgrade the rocket to Mk II"  have - need -  west 0.073 east 0.315  hud=0.0222
+[x009-min] 85  hud=0.0225  card=rocket_tier_2  west=0.073 east=0.315 bridge=true banks=true cubes=14728 parts=310 hop=0 task=clean
+[arc] 85.6 min  rocket Mk 2  planet 2.3% hubs 3 hexes 310 plants 0 base 3 income 11388/min robots 14  cubes=16465 earned=144229
+[x009] 85.6 min  card base3 "Rebuild the base to level 3"  have - need -  west 0.074 east 0.326  hud=0.0231
+[x009] 85.6 min  card hub_fly_4 "Fly to the next base"  have - need -  west 0.074 east 0.326  hud=0.0231
+[arc] 86.8 min  landed at site 8
+[x009-min] 86  hud=0.0246  card=hub_wake_4  west=0.075 east=0.346 bridge=true banks=true cubes=25333 parts=181 hop=2 task=clean
+[x009] 86.8 min  card hub_wake_4 "Wake base 4 of 6"  have - need -  west 0.075 east 0.346  hud=0.0246
+[x009-min] 87  hud=0.0247  card=hub_wake_4  west=0.075 east=0.351 bridge=true banks=true cubes=25967 parts=274 hop=2 task=clean
+[x009-min] 88  hud=0.0260  card=hub_wake_4  west=0.077 east=0.362 bridge=true banks=true cubes=10283 parts=123 hop=2 task=clean
+[x009-min] 89  hud=0.0275  card=hub_wake_4  west=0.078 east=0.378 bridge=true banks=true cubes=26291 parts=259 hop=2 task=bench
+[arc] 89.7 min  station chain landed 86.8, clean from 86.8, build from 87.5, robot from 87.6, wake from 89.6
+[arc] 89.7 min  hub 4 restored (site 8)  x13.4 sales  planet 2.8% hubs 4 hexes 383 plants 0 base 3 income 5522/min robots 15  cubes=32465 earned=192159
+[arc] 90.0 min  back at the start hub
+[x009-min] 90  hud=0.0286  card=base_4  west=0.078 east=0.396 bridge=true banks=true cubes=34184 parts=200 hop=0 task=bench
+[x009] 90.0 min  card base_4 "Upgrade the base to level 4"  have - need -  west 0.078 east 0.396  hud=0.0286
+[x009-min] 91  hud=0.0303  card=base_4  west=0.080 east=0.413 bridge=true banks=true cubes=40365 parts=297 hop=0 task=clean
+[x009-min] 92  hud=0.0317  card=base_4  west=0.080 east=0.429 bridge=true banks=true cubes=64484 parts=366 hop=0 task=bench
+[x009] 92.3 min  card hub_fly_5 "Fly to the next base"  have - need -  west 0.080 east 0.436  hud=0.0322
+[arc] 93.0 min  landed at site 2
+[x009] 93.0 min  card hub_wake_5 "Wake base 5 of 6"  have - need -  west 0.081 east 0.447  hud=0.0332
+[x009-min] 93  hud=0.0333  card=hub_wake_5  west=0.081 east=0.449 bridge=true banks=true cubes=66089 parts=281 hop=2 task=clean
+[x009-min] 94  hud=0.0351  card=hub_wake_5  west=0.082 east=0.465 bridge=true banks=true cubes=71389 parts=278 hop=2 task=bench
+[x009-min] 95  hud=0.0367  card=hub_wake_5  west=0.083 east=0.483 bridge=true banks=true cubes=81706 parts=278 hop=2 task=bench
+[x009-min] 96  hud=0.0389  card=hub_wake_5  west=0.084 east=0.503 bridge=true banks=true cubes=86443 parts=436 hop=2 task=clean
+[arc] 97.0 min  station chain landed 93.0, clean from 93.0, build from 93.5, robot from 93.6, wake from 96.7
+[arc] 97.0 min  hub 5 restored (site 2)  x46.9 sales  planet 4.1% hubs 5 hexes 551 plants 0 base 4 income 60704/min robots 18  cubes=109581 earned=378710
+[arc] 97.3 min  back at the start hub
+[x009-min] 97  hud=0.0416  card=rocket_tier_3  west=0.085 east=0.528 bridge=true banks=true cubes=191092 parts=651 hop=0 task=landmark
+[x009] 97.3 min  card rocket_tier_3 "Upgrade the rocket to Mk III"  have - need -  west 0.085 east 0.528  hud=0.0416
+[arc] 97.3 min  rocket Mk 3  planet 4.2% hubs 5 hexes 561 plants 0 base 4 income 139779/min robots 18  cubes=91350 earned=460479
+[x009] 97.3 min  card base_5 "Upgrade the base to level 5"  have - need -  west 0.085 east 0.528  hud=0.0416
+[x009-min] 98  hud=0.0434  card=base_5  west=0.086 east=0.542 bridge=true banks=true cubes=107126 parts=621 hop=0 task=clean
+[x009] 98.3 min  card hub_fly_6 "Fly to the next base"  have - need -  west 0.086 east 0.546  hud=0.0443
+[x009-min] 99  hud=0.0461  card=hub_fly_6  west=0.086 east=0.564 bridge=true banks=true cubes=9155 parts=75 hop=0 task=clean
+[x009-min] 100  hud=0.0489  card=hub_fly_6  west=0.087 east=0.587 bridge=true banks=true cubes=7706 parts=75 hop=0 task=clean
+[x009-min] 101  hud=0.0520  card=hub_fly_6  west=0.087 east=0.609 bridge=true banks=true cubes=5875 parts=84 hop=0 task=clean
+[x009-min] 102  hud=0.0552  card=hub_fly_6  west=0.088 east=0.631 bridge=true banks=true cubes=78720 parts=3 hop=0 task=clean
+[x009-min] 103  hud=0.0587  card=hub_fly_6  west=0.089 east=0.656 bridge=true banks=true cubes=211832 parts=3 hop=0 task=clean
+[x009-min] 104  hud=0.0622  card=hub_fly_6  west=0.090 east=0.681 bridge=true banks=true cubes=203044 parts=42 hop=0 task=clean
+[x009-min] 105  hud=0.0660  card=hub_fly_6  west=0.092 east=0.708 bridge=true banks=true cubes=236909 parts=226 hop=0 task=bench
+[arc] 106.2 min  landed at site 4
+[x009-min] 106  hud=0.0702  card=hub_wake_6  west=0.095 east=0.735 bridge=true banks=true cubes=413352 parts=253 hop=2 task=bench
+[x009] 106.2 min  card hub_wake_6 "Wake base 6 of 6"  have - need -  west 0.095 east 0.735  hud=0.0702
+[x009-min] 107  hud=0.0737  card=hub_wake_6  west=0.097 east=0.753 bridge=true banks=true cubes=11719 parts=70 hop=2 task=clean
+[x009-min] 108  hud=0.0777  card=hub_wake_6  west=0.100 east=0.780 bridge=true banks=true cubes=41414 parts=70 hop=2 task=clean
+[x009-min] 109  hud=0.0817  card=hub_wake_6  west=0.104 east=0.796 bridge=true banks=true cubes=187665 parts=70 hop=2 task=clean
+[x009-min] 110  hud=0.0861  card=hub_wake_6  west=0.107 east=0.825 bridge=true banks=true cubes=831616 parts=70 hop=2 task=clean
+[x009-min] 111  hud=0.0902  card=hub_wake_6  west=0.112 east=0.854 bridge=true banks=true cubes=866504 parts=102 hop=2 task=far_walk
+[x009-min] 112  hud=0.0949  card=hub_wake_6  west=0.114 east=0.883 bridge=true banks=true cubes=903196 parts=102 hop=2 task=far_walk
+[arc] 112.1 min  station chain landed 106.2, clean from 106.2, build from 106.6, robot from 106.7, wake from 112.1
+[arc] 112.1 min  hub 6 restored (site 4)  x164.1 sales  planet 9.5% hubs 6 hexes 1186 plants 0 base 5 income 26916/min robots 25  cubes=704241 earned=2438467
+[x009] 112.1 min  card pct_17 "Clean Verdance to 10%"  have - need -  west 0.114 east 0.888  hud=0.0951
+[arc] 112.2 min  back at the start hub
+[x009-min] 113  hud=0.0991  card=pct_17  west=0.116 east=0.910 bridge=true banks=true cubes=16450 parts=1 hop=0 task=clean
+[x009] 113.3 min  card pct_21 "Clean Verdance to 13%"  have - need -  west 0.117 east 0.919  hud=0.1001
+[x009-min] 114  hud=0.1038  card=pct_21  west=0.118 east=0.933 bridge=true banks=true cubes=30199 parts=152 hop=0 task=clean
+[x009-min] 115  hud=0.1087  card=pct_21  west=0.121 east=0.951 bridge=true banks=true cubes=1218409 parts=257 hop=0 task=clean
+[x009-min] 116  hud=0.1136  card=pct_21  west=0.122 east=0.964 bridge=true banks=true cubes=546315 parts=388 hop=0 task=bench
+[x009-min] 117  hud=0.1187  card=pct_21  west=0.125 east=0.973 bridge=true banks=true cubes=887708 parts=451 hop=0 task=clean
+[x009-min] 118  hud=0.1239  card=pct_21  west=0.127 east=0.978 bridge=true banks=true cubes=2276769 parts=487 hop=0 task=bench
+[x009-min] 119  hud=0.1291  card=pct_21  west=0.129 east=0.980 bridge=true banks=true cubes=1646147 parts=691 hop=0 task=clean
+[x009] 119.1 min  card pct_25 "Clean Verdance to 15%"  have - need -  west 0.129 east 0.982  hud=0.1301
+[x009-min] 120  hud=0.1350  card=pct_25  west=0.133 east=0.982 bridge=true banks=true cubes=1035684 parts=491 hop=0 task=clean
+[x009-min] 121  hud=0.1407  card=pct_25  west=0.136 east=0.989 bridge=true banks=true cubes=673201 parts=996 hop=0 task=clean
+[x009-min] 122  hud=0.1472  card=pct_25  west=0.142 east=0.991 bridge=true banks=true cubes=1193312 parts=1238 hop=0 task=clean
+[home] leave gate open on verdance at 122.5 min
+[arc] verdance exit: Home: fuel 2/10, power 2/10
+[Autoplay]  122.5 min  goal {"id":"home_drive_5","n":39}
+[onboard] goal home_drive_5 done at 122.5 min
+[Autoplay] drive_5_s at 7350.3s
+[Campaign] drive_5_s at 122.5 min
+[arc] 122.5 min  built the Mk V drive  planet 15.0% hubs 6 hexes 1709 plants 0 base 5 income 773804/min robots 36
+[x009] 122.5 min  card home_land_1 "Fly to another planet"  have - need -  west 0.143 east 0.991  hud=0.1501
+[Autoplay] exit_beat_s at 7350.6s
+[Campaign] exit_beat_s at 122.5 min
+[x009-min] 123  hud=0.1529  card=home_land_1  west=0.144 east=0.991 bridge=true banks=true cubes=1100014 parts=868 hop=0 task=clean
+[x009] 123.0 min  hud_15pct  planet 15.3% hubs 6 hexes 1733 plants 0 base 5 income 1163912/min robots 36  hud=0.1529  cubes=1100014 parts=868 
+[x009-min] 124  hud=0.1593  card=home_land_1  west=0.149 east=0.991 bridge=true banks=true cubes=703488 parts=659 hop=0 task=clean
+[x009-min] 125  hud=0.1658  card=home_land_1  west=0.156 east=0.991 bridge=true banks=true cubes=2085815 parts=1355 hop=0 task=clean
+[x009-min] 126  hud=0.1726  card=home_land_1  west=0.161 east=0.991 bridge=true banks=true cubes=2652478 parts=2138 hop=0 task=clean
+[x009-min] 127  hud=0.1798  card=home_land_1  west=0.168 east=0.991 bridge=true banks=true cubes=3844766 parts=3083 hop=0 task=clean
+[x009-min] 128  hud=0.1883  card=home_land_1  west=0.173 east=0.991 bridge=true banks=true cubes=3302781 parts=312 hop=0 task=clean
+[x009-min] 129  hud=0.1972  card=home_land_1  west=0.180 east=0.991 bridge=true banks=true cubes=5466374 parts=1374 hop=0 task=clean

@@ -1,0 +1,150 @@
+[bellford] east bank town: 178 buildings round (354.0, 31.0)
+[card] 0.0 min  dump3  "Fill the trash bin 3 times"  cubes=0 earned=0  planet 0.0% hubs 1 hexes 0 plants 0 base 1 income 0/min robots 0
+[card] 0.4 min  compartment  "Buy a bigger chest"  price { "cubes": 35.0 }  cubes=51 earned=51  planet 0.0% hubs 1 hexes 0 plants 0 base 1 income 173/min robots 0
+[card] 0.4 min  baler  "Save up for the Baler"  price { "cubes": 80.0 }  cubes=26 earned=61  planet 0.0% hubs 1 hexes 0 plants 0 base 1 income 196/min robots 0
+[Autoplay]   0.9 min cubes=35 rate=1.33/s partscur=8 seeds=0 parts=0 hexes=0 lv=[0, 0, 0, 0, 0] robots={  } hub=1 task=dump goals=3 research= pos=(1306.7, 297.5, -1260.4) esc=0
+[card] 1.8 min  power  "Sell 3 bales"  cubes=1 earned=116  planet 0.0% hubs 1 hexes 0 plants 0 base 1 income 27/min robots 0
+[Autoplay]   1.9 min cubes=1 rate=0.38/s partscur=18 seeds=0 parts=0 hexes=0 lv=[0, 0, 0, 0, 0] robots={  } hub=1 task=clean goals=3 research= pos=(1305.1, 284.0, -1265.3) esc=0
+[card] 2.5 min  tower  "Build the signal tower"  price { "cubes": 50.0 }  cubes=95 earned=218  planet 0.0% hubs 1 hexes 0 plants 0 base 1 income 120/min robots 0
+[card] 2.5 min  glim  "Repair Juno"  price { "cubes": 80.0, "parts": 25.0 }  cubes=35 earned=218  planet 0.0% hubs 1 hexes 0 plants 0 base 1 income 116/min robots 0
+[Autoplay]   2.9 min cubes=40 rate=1.93/s partscur=50 seeds=0 parts=0 hexes=0 lv=[0, 0, 0, 0, 0] robots={  } hub=1 task=deliver goals=7 research= pos=(1306.1, 278.2, -1265.6) esc=0
+[Autoplay]   3.9 min cubes=13 rate=0.42/s partscur=54 seeds=0 parts=0 hexes=0 lv=[0, 0, 0, 0, 0] robots={  } hub=1 task=clean goals=7 research= pos=(1300.9, 296.4, -1266.6) esc=0
+[Autoplay]   4.9 min cubes=31 rate=0.38/s partscur=59 seeds=0 parts=0 hexes=0 lv=[0, 0, 0, 0, 0] robots={  } hub=1 task=clean goals=7 research= pos=(1301.0, 282.4, -1269.9) esc=0
+[Autoplay]   6.0 min cubes=48 rate=0.35/s partscur=65 seeds=0 parts=0 hexes=0 lv=[0, 0, 0, 0, 0] robots={  } hub=1 task=deliver goals=7 research= pos=(1303.8, 295.6, -1263.8) esc=0
+[card] 6.3 min  hex  "Clean the glowing hex"  cubes=46 earned=359  planet 0.0% hubs 1 hexes 0 plants 0 base 1 income 56/min robots 0
+[card] 6.4 min  bench2  "Build the Bot Bay"  price { "cubes": 180.0, "parts": 35.0 }  cubes=432 earned=790  planet 0.0% hubs 1 hexes 1 plants 0 base 1 income 498/min robots 0
+[card] 6.6 min  robot  "Build your first robot"  price { "cubes": 150.0, "parts": 30.0 }  cubes=27 earned=940  planet 0.0% hubs 1 hexes 1 plants 0 base 1 income 721/min robots 0
+[Autoplay]   7.0 min cubes=42 rate=10.85/s partscur=51 seeds=0 parts=0 hexes=1 lv=[1, 0, 0, 0, 0] robots={  } hub=1 task=clean goals=11 research= pos=(1303.3, 286.0, -1266.6) esc=0
+[Autoplay]   8.0 min cubes=65 rate=0.46/s partscur=64 seeds=0 parts=0 hexes=1 lv=[1, 0, 0, 0, 0] robots={  } hub=1 task=deliver goals=11 research= pos=(1305.6, 284.3, -1264.7) esc=0
+[Autoplay]   9.0 min cubes=95 rate=0.54/s partscur=69 seeds=0 parts=0 hexes=1 lv=[1, 0, 0, 0, 0] robots={  } hub=1 task=clean goals=11 research= pos=(1308.3, 299.3, -1258.3) esc=0
+[Autoplay]  10.0 min cubes=116 rate=0.47/s partscur=75 seeds=0 parts=0 hexes=1 lv=[1, 0, 0, 0, 0] robots={  } hub=1 task=clean goals=11 research= pos=(1303.9, 288.4, -1265.5) esc=0
+[Autoplay]  11.0 min cubes=130 rate=0.33/s partscur=82 seeds=0 parts=0 hexes=1 lv=[1, 0, 0, 0, 0] robots={  } hub=1 task=deliver goals=11 research= pos=(1303.3, 292.9, -1265.0) esc=0
+[card] 11.7 min  hex3  "Clean 3 hexes"  cubes=4 earned=1067  planet 0.0% hubs 1 hexes 1 plants 0 base 1 income 33/min robots 1
+[Autoplay]  12.0 min cubes=3 rate=0.40/s partscur=70 seeds=0 parts=0 hexes=1 lv=[1, 0, 0, 0, 0] robots={  } hub=1 task=deliver goals=11 research= pos=(1299.8, 282.3, -1271.1) esc=0
+[Autoplay]  13.0 min cubes=72 rate=4.94/s partscur=50 seeds=0 parts=0 hexes=2 lv=[2, 0, 0, 0, 0] robots={  } hub=1 task=clean goals=11 research= pos=(1301.0, 274.7, -1271.7) esc=0
+[Autoplay]  14.0 min cubes=164 rate=1.38/s partscur=78 seeds=0 parts=0 hexes=2 lv=[2, 0, 0, 0, 0] robots={  } hub=1 task=deliver goals=11 research= pos=(1310.6, 289.0, -1258.3) esc=0
+[Autoplay]  15.0 min cubes=230 rate=1.14/s partscur=97 seeds=0 parts=0 hexes=2 lv=[2, 0, 0, 0, 0] robots={  } hub=1 task=clean goals=11 research= pos=(1308.3, 270.2, -1265.2) esc=0
+[card] 15.3 min  hex10  "Clean 10 hexes"  cubes=882 earned=2148  planet 0.0% hubs 1 hexes 3 plants 0 base 1 income 760/min robots 2
+[Autoplay]  16.0 min cubes=74 rate=16.60/s partscur=51 seeds=0 parts=0 hexes=4 lv=[4, 1, 0, 0, 0] robots={  } hub=1 task=deliver goals=14 research= pos=(1309.4, 285.0, -1260.6) esc=0
+[Autoplay]  17.0 min cubes=63 rate=1.30/s partscur=66 seeds=0 parts=0 hexes=4 lv=[4, 3, 1, 0, 0] robots={  } hub=1 task=pickup goals=14 research= pos=(1307.6, 286.1, -1262.2) esc=0
+[Autoplay]  18.0 min cubes=401 rate=5.79/s partscur=72 seeds=0 parts=0 hexes=5 lv=[5, 4, 1, 0, 0] robots={  } hub=1 task=bench goals=14 research= pos=(1315.4, 263.6, -1259.5) esc=0
+[Autoplay]  19.0 min cubes=16 rate=11.15/s partscur=80 seeds=0 parts=0 hexes=7 lv=[7, 5, 1, 0, 0] robots={  } hub=1 task=clean goals=14 research= pos=(1297.7, 318.5, -1264.7) esc=0
+[Autoplay]  20.0 min cubes=659 rate=8.19/s partscur=141 seeds=0 parts=0 hexes=8 lv=[8, 6, 2, 0, 0] robots={  } hub=1 task=clean goals=14 research= pos=(1291.2, 327.1, -1269.2) esc=0
+[card] 20.5 min  base2  "Rebuild the base to level 2"  price { "cubes": 1500.0, "parts": 80.0 }  cubes=2072 earned=5469  planet 0.1% hubs 1 hexes 10 plants 0 base 1 income 1980/min robots 5
+[card] 20.7 min  wend_approach  "Clean the west bank"  cubes=1352 earned=6629  planet 0.1% hubs 1 hexes 10 plants 0 base 2 income 3308/min robots 5
+[Autoplay]  21.0 min cubes=461 rate=47.13/s partscur=43 seeds=0 parts=0 hexes=10 lv=[10, 10, 3, 0, 0] robots={  } hub=2 task=clean goals=20 research= pos=(1287.9, 331.0, -1271.8) esc=0
+[Autoplay]  22.0 min cubes=672 rate=7.80/s partscur=52 seeds=0 parts=0 hexes=11 lv=[11, 11, 4, 0, 0] robots={  } hub=2 task=bench goals=20 research= pos=(1306.3, 301.1, -1260.0) esc=1
+[Autoplay]  23.0 min cubes=575 rate=6.30/s partscur=14 seeds=0 parts=0 hexes=12 lv=[12, 12, 7, 0, 0] robots={  } hub=2 task=clean goals=20 research= pos=(1284.7, 348.3, -1271.0) esc=1
+[Autoplay]  24.0 min cubes=782 rate=6.96/s partscur=16 seeds=0 parts=0 hexes=13 lv=[13, 13, 10, 3, 1] robots={  } hub=2 task=bench goals=20 research= pos=(1287.6, 349.8, -1267.6) esc=4
+[Autoplay]  25.0 min cubes=1064 rate=10.97/s partscur=22 seeds=0 parts=0 hexes=15 lv=[15, 14, 11, 3, 1] robots={  } hub=2 task=clean goals=20 research= pos=(1281.2, 349.0, -1274.4) esc=4
+[Autoplay]  26.0 min cubes=1034 rate=10.33/s partscur=33 seeds=0 parts=0 hexes=17 lv=[17, 15, 12, 3, 1] robots={  } hub=2 task=clean goals=20 research= pos=(1305.9, 303.7, -1259.8) esc=4
+[Autoplay]  27.0 min cubes=1236 rate=6.82/s partscur=45 seeds=0 parts=0 hexes=18 lv=[18, 17, 14, 5, 2] robots={  } hub=2 task=bench goals=20 research= pos=(1300.3, 335.4, -1258.0) esc=4
+[Autoplay]  28.0 min cubes=1312 rate=14.95/s partscur=63 seeds=0 parts=0 hexes=21 lv=[21, 17, 14, 7, 3] robots={  } hub=2 task=clean goals=20 research= pos=(1311.6, 309.9, -1252.4) esc=4
+[Autoplay]  29.0 min cubes=1611 rate=13.37/s partscur=51 seeds=0 parts=0 hexes=23 lv=[23, 18, 15, 8, 4] robots={  } hub=2 task=bench goals=20 research= pos=(1310.5, 303.8, -1254.9) esc=4
+[Autoplay]  30.0 min cubes=1499 rate=11.93/s partscur=26 seeds=0 parts=0 hexes=25 lv=[25, 23, 18, 12, 7] robots={  } hub=2 task=clean goals=20 research= pos=(1308.8, 302.1, -1257.1) esc=4
+[Autoplay]  31.0 min cubes=1504 rate=17.02/s partscur=51 seeds=0 parts=0 hexes=28 lv=[28, 27, 20, 13, 7] robots={  } hub=2 task=clean goals=20 research= pos=(1302.3, 309.9, -1262.0) esc=4
+[Autoplay]  32.0 min cubes=827 rate=9.99/s partscur=4 seeds=0 parts=0 hexes=29 lv=[29, 28, 24, 15, 8] robots={  } hub=2 task=clean goals=20 research= pos=(1308.1, 302.1, -1257.8) esc=4
+[Autoplay]  33.0 min cubes=1842 rate=17.39/s partscur=28 seeds=0 parts=0 hexes=32 lv=[32, 31, 26, 16, 9] robots={  } hub=2 task=bench goals=20 research= pos=(1325.0, 336.1, -1232.4) esc=4
+[Autoplay]  34.0 min cubes=2359 rate=13.45/s partscur=53 seeds=0 parts=0 hexes=34 lv=[34, 32, 28, 17, 10] robots={  } hub=2 task=clean goals=20 research= pos=(1330.9, 327.8, -1228.1) esc=4
+[Autoplay]  35.0 min cubes=2384 rate=16.22/s partscur=79 seeds=0 parts=0 hexes=37 lv=[37, 33, 29, 17, 10] robots={  } hub=2 task=clean goals=20 research= pos=(1322.1, 301.9, -1243.4) esc=4
+[Autoplay]  36.0 min cubes=626 rate=17.77/s partscur=60 seeds=0 parts=0 hexes=40 lv=[40, 34, 31, 18, 11] robots={  } hub=2 task=clean goals=20 research=water_testing pos=(1328.2, 290.2, -1239.9) esc=4
+[Autoplay]  37.0 min cubes=466 rate=16.61/s partscur=61 seeds=0 parts=0 hexes=42 lv=[42, 39, 33, 20, 12] robots={  } hub=2 task=clean goals=20 research= pos=(1313.1, 293.2, -1254.8) esc=4
+[Autoplay]  38.0 min cubes=489 rate=23.19/s partscur=15 seeds=0 parts=0 hexes=46 lv=[46, 40, 34, 21, 13] robots={  } hub=2 task=clean goals=20 research= pos=(1340.7, 316.0, -1221.0) esc=4
+[Autoplay]  39.0 min cubes=1348 rate=14.42/s partscur=26 seeds=0 parts=0 hexes=48 lv=[48, 42, 37, 24, 16] robots={  } hub=2 task=clean goals=20 research= pos=(1310.5, 295.6, -1256.9) esc=4
+[Autoplay]  40.0 min cubes=1947 rate=15.27/s partscur=46 seeds=0 parts=0 hexes=50 lv=[50, 45, 41, 27, 18] robots={  } hub=2 task=clean goals=20 research= pos=(1322.6, 312.5, -1240.4) esc=4
+[Autoplay]  41.0 min cubes=773 rate=17.98/s partscur=88 seeds=0 parts=0 hexes=53 lv=[53, 52, 42, 29, 20] robots={  } hub=2 task=bench goals=20 research=conveyor pos=(1331.5, 315.5, -1230.5) esc=4
+[Autoplay]  42.0 min cubes=317 rate=12.58/s partscur=151 seeds=0 parts=0 hexes=55 lv=[55, 52, 45, 31, 21] robots={  } hub=2 task=clean goals=20 research=conveyor pos=(1340.0, 312.7, -1222.4) esc=4
+[Autoplay]  43.0 min cubes=756 rate=29.82/s partscur=196 seeds=0 parts=0 hexes=60 lv=[60, 55, 48, 33, 23] robots={  } hub=2 task=clean goals=20 research=conveyor pos=(1349.4, 316.3, -1211.9) esc=4
+[Autoplay]  44.0 min cubes=466 rate=11.85/s partscur=282 seeds=0 parts=0 hexes=61 lv=[61, 57, 49, 33, 23] robots={  } hub=2 task=bench goals=20 research=hardy_weeds pos=(1335.0, 319.3, -1226.0) esc=4
+[Autoplay]  45.0 min cubes=942 rate=24.87/s partscur=289 seeds=0 parts=0 hexes=65 lv=[65, 59, 53, 35, 24] robots={  } hub=2 task=clean goals=20 research=big_tanks pos=(1325.1, 259.8, -1250.4) esc=4
+[Autoplay]  46.0 min cubes=3237 rate=38.56/s partscur=371 seeds=0 parts=0 hexes=66 lv=[66, 63, 55, 39, 26] robots={  } hub=2 task=bench goals=20 research=wild_mint pos=(1318.6, 271.9, -1254.2) esc=4
+[Autoplay]  47.0 min cubes=2593 rate=12.73/s partscur=421 seeds=0 parts=0 hexes=68 lv=[68, 65, 57, 41, 29] robots={  } hub=2 task=bench goals=20 research=wide_beam pos=(1320.3, 267.4, -1253.6) esc=4
+[Autoplay]  48.0 min cubes=3637 rate=30.89/s partscur=454 seeds=0 parts=0 hexes=73 lv=[73, 66, 59, 42, 30] robots={  } hub=2 task=clean goals=20 research= pos=(1336.3, 247.4, -1241.9) esc=4
+[Autoplay]  49.0 min cubes=4443 rate=13.49/s partscur=612 seeds=0 parts=0 hexes=74 lv=[74, 70, 62, 45, 32] robots={  } hub=2 task=clean goals=20 research= pos=(1346.0, 240.7, -1233.4) esc=4
+[Autoplay]  50.0 min cubes=1245 rate=21.86/s partscur=655 seeds=0 parts=0 hexes=77 lv=[77, 71, 63, 47, 32] robots={  } hub=2 task=bench goals=20 research=auto_baler pos=(1343.8, 244.4, -1234.9) esc=4
+[Autoplay]  51.0 min cubes=1673 rate=21.61/s partscur=685 seeds=0 parts=0 hexes=80 lv=[80, 73, 63, 48, 33] robots={  } hub=2 task=clean goals=20 research=auto_baler pos=(1354.5, 251.2, -1222.1) esc=4
+[Autoplay]  52.0 min cubes=3089 rate=23.71/s partscur=827 seeds=0 parts=0 hexes=82 lv=[82, 74, 68, 52, 36] robots={  } hub=2 task=clean goals=20 research=auto_baler pos=(1345.7, 269.5, -1226.8) esc=4
+[Autoplay]  53.0 min cubes=4654 rate=37.96/s partscur=870 seeds=0 parts=0 hexes=87 lv=[87, 81, 72, 54, 37] robots={  } hub=2 task=bench goals=20 research=recycler pos=(1353.5, 280.0, -1216.3) esc=4
+[Autoplay]  54.0 min cubes=3744 rate=16.71/s partscur=851 seeds=0 parts=0 hexes=89 lv=[89, 83, 76, 57, 38] robots={  } hub=2 task=clean goals=20 research=recycler pos=(1344.2, 286.9, -1224.2) esc=4
+[Autoplay]  55.0 min cubes=5663 rate=31.98/s partscur=902 seeds=0 parts=0 hexes=94 lv=[94, 86, 82, 62, 41] robots={  } hub=2 task=clean goals=20 research=recycler pos=(1361.4, 298.8, -1203.6) esc=4
+[Autoplay]  56.0 min cubes=4152 rate=14.87/s partscur=697 seeds=0 parts=0 hexes=95 lv=[95, 91, 84, 63, 43] robots={  } hub=2 task=bench goals=20 research=bigger_hopper pos=(1352.0, 287.6, -1216.1) esc=4
+[Autoplay]  57.0 min cubes=5112 rate=31.26/s partscur=792 seeds=0 parts=0 hexes=99 lv=[99, 94, 89, 66, 44] robots={  } hub=2 task=clean goals=20 research=spray_heads pos=(1359.9, 315.1, -1201.3) esc=4
+[card] 57.1 min  wend_repair  "Repair the Wend Bridge"  price { "parts": 25.0 }  cubes=5425 earned=48856  planet 1.1% hubs 1 hexes 100 plants 0 base 2 income 2168/min robots 11
+[Autoplay]  58.0 min cubes=6467 rate=17.06/s partscur=919 seeds=0 parts=0 hexes=101 lv=[101, 97, 94, 67, 44] robots={  } hub=2 task=bench goals=20 research=auto_sort pos=(1359.9, 339.6, -1195.4) esc=4
+[Autoplay]  59.0 min cubes=6513 rate=27.48/s partscur=1035 seeds=0 parts=0 hexes=105 lv=[105, 104, 94, 68, 44] robots={  } hub=2 task=clean goals=20 research=auto_sort pos=(1350.5, 350.9, -1202.4) esc=4
+[Autoplay]  60.0 min cubes=8259 rate=29.20/s partscur=1344 seeds=0 parts=0 hexes=108 lv=[108, 106, 96, 69, 44] robots={  } hub=2 task=clean goals=20 research=auto_sort pos=(1337.7, 347.1, -1216.6) esc=4
+[Autoplay]  61.0 min cubes=5425 rate=27.87/s partscur=851 seeds=0 parts=0 hexes=111 lv=[111, 108, 99, 70, 44] robots={  } hub=2 task=clean goals=20 research=silt_filters pos=(1340.2, 333.8, -1217.1) esc=4
+[Autoplay]  62.0 min cubes=4510 rate=26.81/s partscur=1068 seeds=0 parts=0 hexes=115 lv=[115, 111, 105, 76, 47] robots={  } hub=2 task=clean goals=20 research=silt_filters pos=(1324.6, 341.6, -1231.4) esc=4
+[Autoplay]  63.0 min cubes=6352 rate=31.18/s partscur=1243 seeds=0 parts=0 hexes=119 lv=[119, 116, 107, 77, 48] robots={  } hub=2 task=clean goals=20 research=haul_routes pos=(1331.8, 357.4, -1220.1) esc=4
+[Autoplay]  64.0 min cubes=8631 rate=32.05/s partscur=1390 seeds=0 parts=0 hexes=123 lv=[123, 120, 112, 83, 51] robots={  } hub=2 task=clean goals=20 research=haul_routes pos=(1305.1, 393.4, -1239.1) esc=4
+[Autoplay]  65.0 min cubes=7459 rate=20.71/s partscur=1261 seeds=0 parts=0 hexes=125 lv=[125, 122, 119, 85, 53] robots={  } hub=2 task=clean goals=20 research=haul_routes pos=(1311.3, 390.7, -1233.3) esc=4
+[Autoplay]  66.0 min cubes=5767 rate=34.03/s partscur=1204 seeds=0 parts=0 hexes=129 lv=[129, 123, 121, 85, 53] robots={  } hub=2 task=clean goals=20 research= pos=(1295.3, 259.0, -1281.3) esc=4
+[Autoplay]  67.0 min cubes=3922 rate=32.92/s partscur=1257 seeds=0 parts=0 hexes=133 lv=[133, 129, 124, 89, 55] robots={  } hub=2 task=clean goals=20 research=rocket_cargo pos=(1306.7, 246.2, -1272.7) esc=4
+[Autoplay]  68.0 min cubes=5250 rate=22.43/s partscur=1315 seeds=0 parts=0 hexes=136 lv=[136, 131, 127, 92, 59] robots={  } hub=2 task=clean goals=20 research=rocket_cargo pos=(1302.4, 237.5, -1279.2) esc=4
+[Autoplay]  69.0 min cubes=7848 rate=43.51/s partscur=1364 seeds=0 parts=0 hexes=142 lv=[142, 135, 131, 96, 64] robots={  } hub=2 task=bench goals=20 research=rocket_cargo pos=(1319.5, 223.6, -1264.8) esc=4
+[Autoplay]  70.0 min cubes=6156 rate=13.57/s partscur=1404 seeds=0 parts=0 hexes=143 lv=[143, 138, 134, 100, 65] robots={  } hub=2 task=clean goals=20 research=rocket_cargo pos=(1321.6, 218.7, -1263.8) esc=4
+[Autoplay]  71.0 min cubes=9030 rate=41.19/s partscur=1662 seeds=0 parts=0 hexes=149 lv=[149, 142, 136, 102, 67] robots={  } hub=2 task=bench goals=20 research=pump_lines pos=(1304.4, 223.0, -1280.5) esc=4
+[Autoplay]  72.0 min cubes=826 rate=13.40/s partscur=1352 seeds=0 parts=0 hexes=150 lv=[150, 147, 140, 109, 71] robots={  } hub=3 task=clean goals=20 research=pump_lines pos=(1297.5, 226.3, -1286.8) esc=4
+[Autoplay]  73.0 min cubes=1408 rate=43.48/s partscur=1442 seeds=0 parts=0 hexes=156 lv=[156, 150, 145, 113, 75] robots={  } hub=3 task=clean goals=20 research=pump_lines pos=(1300.8, 225.5, -1283.6) esc=4
+[Autoplay]  74.0 min cubes=3106 rate=33.18/s partscur=1547 seeds=0 parts=0 hexes=157 lv=[157, 156, 147, 115, 77] robots={  } hub=3 task=clean goals=20 research=pump_lines pos=(1285.9, 208.8, -1303.0) esc=4
+[Autoplay]  75.0 min cubes=5036 rate=32.44/s partscur=1854 seeds=0 parts=0 hexes=162 lv=[162, 158, 152, 120, 78] robots={  } hub=3 task=clean goals=20 research=pollinator_survey pos=(1271.5, 190.9, -1322.2) esc=4
+[Autoplay]  76.0 min cubes=7210 rate=36.41/s partscur=1920 seeds=0 parts=0 hexes=166 lv=[166, 160, 154, 121, 79] robots={  } hub=3 task=bench goals=20 research=pollinator_survey pos=(1301.7, 181.8, -1293.3) esc=4
+[Autoplay]  77.0 min cubes=6596 rate=23.30/s partscur=1942 seeds=0 parts=0 hexes=170 lv=[169, 161, 156, 123, 83] robots={  } hub=3 task=clean goals=20 research=pollinator_survey pos=(1296.3, 177.9, -1299.6) esc=4
+[Autoplay]  78.0 min cubes=9050 rate=33.20/s partscur=2062 seeds=0 parts=0 hexes=173 lv=[173, 167, 161, 127, 85] robots={  } hub=3 task=bench goals=20 research=seedling_blueprint pos=(1308.9, 251.9, -1269.0) esc=4
+[Autoplay]  79.0 min cubes=3317 rate=31.28/s partscur=1869 seeds=0 parts=0 hexes=176 lv=[176, 173, 164, 134, 89] robots={  } hub=3 task=clean goals=20 research=seedling_blueprint pos=(1300.7, 197.9, -1290.4) esc=4
+[Autoplay]  80.0 min cubes=5192 rate=31.30/s partscur=2142 seeds=0 parts=0 hexes=180 lv=[180, 177, 172, 138, 93] robots={  } hub=3 task=clean goals=20 research=seedling_blueprint pos=(1274.4, 234.8, -1308.6) esc=4
+[Autoplay]  81.0 min cubes=4219 rate=25.46/s partscur=2208 seeds=0 parts=0 hexes=182 lv=[182, 179, 174, 140, 95] robots={  } hub=3 task=clean goals=20 research=drip_blueprint pos=(1271.9, 228.0, -1312.9) esc=4
+[Autoplay]  82.0 min cubes=6593 rate=39.62/s partscur=2280 seeds=0 parts=0 hexes=186 lv=[186, 182, 178, 143, 97] robots={  } hub=3 task=clean goals=20 research=drip_blueprint pos=(1299.9, 195.2, -1291.8) esc=5
+[Autoplay]  83.0 min cubes=10129 rate=41.95/s partscur=2423 seeds=0 parts=0 hexes=191 lv=[191, 189, 181, 146, 99] robots={  } hub=3 task=clean goals=20 research=drip_blueprint pos=(1312.5, 180.9, -1282.2) esc=5
+[Autoplay]  84.0 min cubes=12443 rate=38.58/s partscur=2596 seeds=0 parts=0 hexes=196 lv=[196, 189, 184, 149, 101] robots={  } hub=3 task=clean goals=20 research=bale_tuning pos=(1305.3, 162.4, -1294.0) esc=5
+[Autoplay]  85.0 min cubes=3243 rate=35.38/s partscur=2457 seeds=0 parts=0 hexes=200 lv=[200, 192, 188, 151, 104] robots={  } hub=3 task=clean goals=20 research=bale_tuning pos=(1308.6, 172.6, -1288.3) esc=5
+[Autoplay]  86.0 min cubes=5521 rate=38.09/s partscur=2584 seeds=0 parts=0 hexes=205 lv=[205, 197, 189, 151, 104] robots={  } hub=3 task=clean goals=20 research=multibot_blueprint pos=(1283.4, 168.1, -1315.0) esc=5
+[Autoplay]  87.0 min cubes=8511 rate=49.84/s partscur=2656 seeds=0 parts=0 hexes=214 lv=[214, 206, 194, 159, 109] robots={  } hub=3 task=bench goals=20 research=multibot_blueprint pos=(1304.7, 218.0, -1281.5) esc=5
+[Autoplay]  88.0 min cubes=7674 rate=28.13/s partscur=2689 seeds=0 parts=0 hexes=215 lv=[215, 210, 202, 161, 110] robots={  } hub=3 task=clean goals=20 research=multibot_blueprint pos=(1313.8, 242.1, -1266.3) esc=5
+[Autoplay]  89.0 min cubes=10371 rate=45.38/s partscur=2742 seeds=0 parts=0 hexes=220 lv=[220, 213, 208, 165, 114] robots={  } hub=3 task=clean goals=20 research=multibot_blueprint pos=(1346.0, 226.1, -1236.9) esc=5
+[Autoplay]  90.0 min cubes=10199 rate=24.09/s partscur=2664 seeds=0 parts=0 hexes=223 lv=[223, 221, 213, 168, 115] robots={  } hub=3 task=clean goals=20 research=irrigation pos=(1348.3, 228.3, -1234.0) esc=5
+[Autoplay]  91.0 min cubes=9142 rate=31.88/s partscur=2797 seeds=0 parts=0 hexes=227 lv=[227, 223, 214, 173, 118] robots={  } hub=3 task=clean goals=20 research=irrigation pos=(1353.1, 218.2, -1231.5) esc=5
+[Autoplay]  92.0 min cubes=11188 rate=24.80/s partscur=2862 seeds=0 parts=0 hexes=230 lv=[230, 225, 222, 180, 122] robots={  } hub=3 task=clean goals=20 research=irrigation pos=(1375.1, 192.0, -1215.0) esc=5
+[Autoplay]  93.0 min cubes=13767 rate=43.56/s partscur=2957 seeds=0 parts=0 hexes=235 lv=[235, 228, 224, 181, 123] robots={  } hub=3 task=clean goals=20 research=irrigation pos=(1366.0, 179.6, -1227.3) esc=5
+[Autoplay]  94.0 min cubes=15834 rate=34.74/s partscur=3277 seeds=0 parts=0 hexes=238 lv=[238, 235, 229, 187, 126] robots={  } hub=3 task=clean goals=20 research=field_magnet pos=(1377.2, 161.1, -1211.8) esc=5
+[Autoplay]  95.0 min cubes=19081 rate=54.66/s partscur=3510 seeds=0 parts=0 hexes=245 lv=[245, 240, 233, 196, 133] robots={  } hub=3 task=clean goals=20 research=field_magnet pos=(1374.4, 143.3, -1214.9) esc=5
+[Autoplay]  96.0 min cubes=21189 rate=35.24/s partscur=3594 seeds=0 parts=0 hexes=249 lv=[249, 243, 238, 202, 140] robots={  } hub=3 task=clean goals=20 research=field_magnet pos=(1369.1, 136.7, -1221.7) esc=5
+[Autoplay]  97.0 min cubes=24408 rate=54.02/s partscur=3756 seeds=0 parts=0 hexes=257 lv=[257, 250, 243, 205, 142] robots={  } hub=3 task=clean goals=20 research=tractor_beam pos=(1372.7, 117.2, -1220.7) esc=5
+[Autoplay]  98.0 min cubes=28919 rate=50.20/s partscur=3881 seeds=0 parts=0 hexes=264 lv=[264, 255, 248, 206, 143] robots={  } hub=3 task=clean goals=20 research=tractor_beam pos=(1356.4, 109.0, -1238.7) esc=5
+[Autoplay]  99.0 min cubes=31812 rate=38.48/s partscur=4063 seeds=0 parts=0 hexes=271 lv=[271, 261, 251, 210, 147] robots={  } hub=3 task=clean goals=20 research=tractor_beam pos=(1342.6, 105.8, -1253.7) esc=5
+[Autoplay] 100.0 min cubes=35656 rate=64.38/s partscur=4252 seeds=0 parts=0 hexes=279 lv=[279, 270, 258, 212, 149] robots={  } hub=3 task=clean goals=20 research=tractor_beam pos=(1326.1, 93.6, -1273.0) esc=5
+[Autoplay] 101.0 min cubes=45796 rate=171.00/s partscur=4371 seeds=0 parts=0 hexes=287 lv=[287, 275, 265, 214, 151] robots={  } hub=3 task=clean goals=20 research=tractor_beam pos=(1311.0, 78.4, -1289.1) esc=5
+[Autoplay] 102.0 min cubes=49076 rate=54.93/s partscur=4521 seeds=0 parts=0 hexes=295 lv=[295, 284, 274, 221, 155] robots={  } hub=3 task=clean goals=20 research= pos=(1321.0, 68.9, -1280.8) esc=5
+[Autoplay] 103.0 min cubes=51087 rate=33.74/s partscur=4681 seeds=0 parts=0 hexes=300 lv=[300, 293, 282, 226, 160] robots={  } hub=3 task=bench goals=20 research= pos=(1318.7, 228.5, -1264.5) esc=5
+[Autoplay] 104.0 min cubes=32086 rate=38.20/s partscur=4690 seeds=0 parts=0 hexes=302 lv=[302, 297, 288, 230, 164] robots={  } hub=3 task=clean goals=20 research=dew_condensers pos=(1333.1, 83.5, -1267.0) esc=5
+[Autoplay] 105.0 min cubes=36421 rate=61.50/s partscur=4918 seeds=0 parts=0 hexes=309 lv=[309, 303, 296, 235, 168] robots={  } hub=3 task=clean goals=20 research=dew_condensers pos=(1346.0, 72.6, -1253.5) esc=5
+[Autoplay] 106.0 min cubes=39055 rate=43.97/s partscur=5020 seeds=0 parts=0 hexes=314 lv=[314, 307, 300, 238, 171] robots={  } hub=3 task=clean goals=20 research=dew_condensers pos=(1362.6, 96.9, -1234.1) esc=5
+[Autoplay] 107.0 min cubes=42440 rate=56.71/s partscur=5176 seeds=0 parts=0 hexes=320 lv=[320, 313, 306, 245, 178] robots={  } hub=3 task=clean goals=20 research=dew_condensers pos=(1378.3, 95.9, -1217.0) esc=5
+[Autoplay] 108.0 min cubes=44793 rate=39.41/s partscur=5267 seeds=0 parts=0 hexes=325 lv=[325, 318, 311, 251, 183] robots={  } hub=3 task=clean goals=20 research=dew_condensers pos=(1381.6, 79.2, -1214.7) esc=5
+[Autoplay] 109.0 min cubes=47964 rate=52.86/s partscur=5396 seeds=0 parts=0 hexes=334 lv=[333, 321, 314, 258, 191] robots={  } hub=3 task=clean goals=20 research=dew_condensers pos=(1373.1, 60.8, -1226.1) esc=5
+[Autoplay] 110.0 min cubes=51181 rate=53.80/s partscur=5511 seeds=0 parts=0 hexes=340 lv=[340, 330, 320, 266, 199] robots={  } hub=3 task=clean goals=20 research=hedgerows pos=(1385.6, 64.7, -1211.6) esc=5
+[Autoplay] 111.0 min cubes=54784 rate=47.92/s partscur=5653 seeds=0 parts=0 hexes=349 lv=[349, 339, 328, 272, 204] robots={  } hub=3 task=clean goals=20 research=hedgerows pos=(1404.5, 68.2, -1187.2) esc=5
+[Autoplay] 112.0 min cubes=61782 rate=118.61/s partscur=5677 seeds=0 parts=0 hexes=352 lv=[352, 347, 340, 279, 212] robots={  } hub=3 task=bench goals=20 research=hedgerows pos=(1337.9, 161.7, -1260.3) esc=5
+[Autoplay] 113.0 min cubes=32044 rate=39.51/s partscur=3477 seeds=0 parts=0 hexes=358 lv=[358, 354, 346, 283, 216] robots={  } hub=3 task=clean goals=20 research=evergreens pos=(1337.1, 208.3, -1250.4) esc=8
+[Autoplay] 114.0 min cubes=34558 rate=29.22/s partscur=3508 seeds=0 parts=0 hexes=363 lv=[363, 357, 352, 289, 222] robots={  } hub=3 task=clean goals=20 research=evergreens pos=(1399.6, 64.7, -1194.1) esc=8
+[Autoplay] 115.0 min cubes=38922 rate=72.73/s partscur=3691 seeds=0 parts=0 hexes=375 lv=[375, 363, 356, 294, 227] robots={  } hub=3 task=clean goals=20 research=evergreens pos=(1410.7, 94.4, -1177.2) esc=8
+[Autoplay] 116.0 min cubes=41664 rate=45.86/s partscur=3790 seeds=0 parts=0 hexes=382 lv=[382, 374, 362, 297, 230] robots={  } hub=3 task=clean goals=20 research=evergreens pos=(1418.0, 105.7, -1168.0) esc=8
+[Autoplay] 117.0 min cubes=45286 rate=47.08/s partscur=3960 seeds=0 parts=0 hexes=390 lv=[390, 380, 373, 303, 236] robots={  } hub=3 task=clean goals=20 research=evergreens pos=(1401.5, 96.5, -1187.9) esc=8
+[Autoplay] 118.0 min cubes=47168 rate=31.37/s partscur=4037 seeds=0 parts=0 hexes=397 lv=[397, 390, 384, 311, 244] robots={  } hub=3 task=clean goals=20 research= pos=(1395.3, 113.2, -1193.8) esc=8
+[Autoplay] 119.0 min cubes=50683 rate=59.37/s partscur=4239 seeds=0 parts=0 hexes=407 lv=[407, 399, 392, 323, 256] robots={  } hub=3 task=clean goals=20 research= pos=(1379.0, 110.7, -1214.6) esc=8
+[Autoplay] 120.0 min cubes=54812 rate=69.95/s partscur=4325 seeds=0 parts=0 hexes=414 lv=[414, 408, 400, 329, 262] robots={  } hub=3 task=bench goals=20 research= pos=(1328.6, 222.1, -1255.8) esc=8
+[Autoplay] 121.0 min cubes=39572 rate=38.12/s partscur=4341 seeds=0 parts=0 hexes=420 lv=[420, 413, 411, 335, 268] robots={  } hub=3 task=clean goals=20 research=dune_fences pos=(1399.3, 128.0, -1187.4) esc=8
+[Autoplay] 122.0 min cubes=43319 rate=63.50/s partscur=4413 seeds=0 parts=0 hexes=427 lv=[427, 420, 416, 339, 272] robots={  } hub=3 task=clean goals=20 research=dune_fences pos=(1394.0, 135.7, -1192.8) esc=8
+[Autoplay] 123.0 min cubes=49292 rate=58.87/s partscur=4574 seeds=0 parts=0 hexes=437 lv=[437, 428, 420, 345, 278] robots={  } hub=3 task=clean goals=20 research=dune_fences pos=(1392.9, 144.6, -1193.0) esc=8
+[Autoplay] 124.0 min cubes=52106 rate=47.53/s partscur=4909 seeds=0 parts=0 hexes=444 lv=[444, 440, 428, 356, 289] robots={  } hub=3 task=clean goals=20 research=dune_fences pos=(1408.0, 142.9, -1176.7) esc=8
+[Autoplay] 125.0 min cubes=55652 rate=59.14/s partscur=5146 seeds=0 parts=0 hexes=452 lv=[452, 446, 439, 367, 300] robots={  } hub=3 task=clean goals=20 research=dune_fences pos=(1404.2, 170.8, -1176.2) esc=8
+[Autoplay] 126.0 min cubes=59517 rate=65.07/s partscur=5465 seeds=0 parts=0 hexes=461 lv=[461, 453, 448, 376, 309] robots={  } hub=3 task=clean goals=20 research=dune_fences pos=(1398.6, 174.4, -1182.2) esc=8
+[Autoplay] 127.0 min cubes=49985 rate=41.41/s partscur=4768 seeds=0 parts=0 hexes=468 lv=[468, 460, 454, 383, 316] robots={  } hub=3 task=clean goals=20 research= pos=(1311.2, 268.5, -1262.6) esc=9
+[Autoplay] 128.0 min cubes=52780 rate=47.05/s partscur=4861 seeds=0 parts=0 hexes=476 lv=[476, 466, 462, 394, 327] robots={  } hub=3 task=clean goals=20 research= pos=(1404.9, 185.8, -1172.7) esc=9
+[Autoplay] 129.0 min cubes=56488 rate=45.72/s partscur=4950 seeds=0 parts=0 hexes=483 lv=[483, 475, 467, 399, 332] robots={  } hub=3 task=clean goals=20 research= pos=(1394.0, 186.9, -1190.3) esc=9
+[Autoplay] 130.0 min cubes=58762 rate=38.53/s partscur=5004 seeds=0 parts=0 hexes=491 lv=[491, 483, 476, 403, 336] robots={  } hub=3 task=clean goals=20 research= pos=(1384.8, 172.7, -1202.3) esc=9
+[Autoplay] 131.0 min cubes=38657 rate=43.65/s partscur=4309 seeds=0 parts=0 hexes=497 lv=[497, 493, 484, 411, 344] robots={  } hub=3 task=clean goals=20 research= pos=(1381.1, 182.9, -1209.2) esc=9
+[Autoplay] 132.0 min cubes=41903 rate=54.27/s partscur=4415 seeds=0 parts=0 hexes=506 lv=[506, 500, 493, 422, 355] robots={  } hub=3 task=clean goals=20 research= pos=(1416.0, 181.5, -1159.2) esc=9
+[Autoplay] 133.0 min cubes=44117 rate=37.21/s partscur=4502 seeds=0 parts=0 hexes=513 lv=[513, 504, 500, 431, 364] robots={  } hub=3 task=clean goals=20 research= pos=(1410.9, 198.0, -1163.3) esc=9
+[Autoplay] 134.0 min cubes=46999 rate=48.60/s partscur=4593 seeds=0 parts=0 hexes=520 lv=[520, 513, 505, 437, 370] robots={  } hub=3 task=clean goals=20 research= pos=(1413.3, 215.1, -1158.7) esc=9
+[DevHooks] quitting after 2400.1s

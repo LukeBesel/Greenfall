@@ -1,0 +1,3 @@
+[arc] 129.3 min  PLANET EXIT: launch onward  planet 20.0% hubs 6 hexes 2145 plants 0 base 5 income 842828/min robots 39  earned=26063941
+[Autoplay] stopping: planet-exit at 129.3 min
+EXIT 0
