@@ -51,6 +51,11 @@ func test_measure() -> void:
 	var iw: Array = []
 	var i_open := 0
 	var i_age: Array = []
+	var i_by := {}
+	var gsc: Array = []
+	var hw: Array = []
+	var h_open: Array = []
+	var h_by := {}
 	var created := 0.0
 	var paid := 0.0
 	var faulty := 0
@@ -73,8 +78,22 @@ func test_measure() -> void:
 		waits.append_array(p.goal_waits)
 		iw.append_array(p.interrupted_waits)
 		i_open += p.interrupted.size()
+		gsc.append(p.max_goal_starve_called)
+		hw.append_array(p.half_waits)
+		for c: int in p.half_open:
+			h_open.append(p.t - float(p.half_open[c].t))
+			var hb := str(p.half_open[c].by)
+			h_by[hb] = int(h_by.get(hb, 0)) + 1
 		for c: int in p.interrupted:
 			i_age.append(p.t - float(p.interrupted[c]))
+			var k0 := str(p.interrupted_by.get(c, "?"))
+			if not i_by.has(k0):
+				i_by[k0] = [0, 0]
+			i_by[k0][1] += 1
+		for k1: String in p.interrupted_done_by:
+			if not i_by.has(k1):
+				i_by[k1] = [0, 0]
+			i_by[k1][0] += int(p.interrupted_done_by[k1])
 		created += float(sm.created_v)
 		paid += float(sm.paid)
 		if OS.has_environment("O048_ROWS"):
@@ -91,6 +110,9 @@ func test_measure() -> void:
 	print("[o048] max goal starve per run: median %.1f p95 %.1f max %.1f" % [pct(goal_st, 0.5), pct(goal_st, 0.95), pct(goal_st, 1.0)])
 	print("[o048] goal wait to clean (n=%d): median %.1f p95 %.1f max %.1f" % [waits.size(), pct(waits, 0.5), pct(waits, 0.95), pct(waits, 1.0)])
 	print("[o048] interrupted half-done hexes: finished %d (median %.1f p95 %.1f max %.1f s), still dirty at the end %d (age median %.1f max %.1f s)" % [iw.size(), pct(iw, 0.5), pct(iw, 0.95), pct(iw, 1.0), i_open, pct(i_age, 0.5), pct(i_age, 1.0)])
+	print("[o048] half-done hexes nobody held: resumed %d (median %.1f p95 %.1f max %.1f s); still unheld at the end %d (age median %.1f p95 %.1f max %.1f s) by last change %s" % [hw.size(), pct(hw, 0.5), pct(hw, 0.95), pct(hw, 1.0), h_open.size(), pct(h_open, 0.5), pct(h_open, 0.95), pct(h_open, 1.0), JSON.stringify(h_by)])
+	print("[o048] interrupted by goal [finished, still dirty]: %s" % JSON.stringify(i_by))
+	print("[o048] max goal starve with a CALLED cleaner free, per run: median %.1f p95 %.1f max %.1f" % [pct(gsc, 0.5), pct(gsc, 0.95), pct(gsc, 1.0)])
 	var keys := combos.keys()
 	keys.sort()
 	print("[o048] combos %s" % JSON.stringify(combos))

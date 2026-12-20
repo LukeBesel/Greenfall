@@ -61,6 +61,12 @@ var max_goal_starve := 0.0
 var superseded: Array[String] = []
 var interrupted: Dictionary = {}  # half-done hex left by a goal change -> t
 var interrupted_waits: Array[float] = []
+var interrupted_by: Dictionary = {}  # hex -> goal change that left it
+var interrupted_done_by: Dictionary = {}  # goal -> [finished, waits]
+var max_goal_starve_called := 0.0
+var half_open: Dictionary = {}  # half-done hex nobody holds -> {t, by}
+var half_waits: Array[float] = []
+var last_goal := ""
 var _bale_starve: Dictionary = {}  # bale id -> s unclaimed while a hauler of the yard idled
 var _fork_idle: Dictionary = {}  # name -> s idle with cargo aboard
 var _orphan_since: Dictionary = {}  # "c|name" -> t
@@ -402,15 +408,31 @@ func _check(dt: float) -> void:
 			if idle_haul.has(yard):
 				_bale_starve[id] = float(_bale_starve.get(id, 0.0)) + dt
 				max_bale_starve = maxf(max_bale_starve, _bale_starve[id])
+	# Any half-done hex (the crew's own work target) that nobody holds: left by a goal change.
+	for c: int in crew._left:
+		if not crew.is_claimed(c) and crew.cells.is_dirty(c):
+			if not half_open.has(c):
+				half_open[c] = {"t": t, "by": last_goal}
+	for c: int in half_open.keys():
+		if crew.is_claimed(c) or not crew.cells.is_dirty(c):
+			var age := t - float(half_open[c].t)
+			if age > STEP_S:
+				half_waits.append(age)
+			half_open.erase(c)
 	for c: int in interrupted.keys():
 		if not crew.cells.is_dirty(c):
 			interrupted_waits.append(t - float(interrupted[c]))
+			var k := str(interrupted_by.get(c, "?"))
+			interrupted_done_by[k] = int(interrupted_done_by.get(k, 0)) + 1
 			interrupted.erase(c)
 	# goals
 	var free_clean: Dictionary = {}
+	var free_called: Dictionary = {}
 	for u: Dictionary in crew.units:
 		if u.role == "clean" and (int(u.job) < 0 or not open_goals.has(int(u.job))) and not u.has("sweep_near"):
 			free_clean[int(u.hub)] = true
+			if crew.is_called(u):
+				free_called[int(u.hub)] = true
 	for c: int in open_goals.keys():
 		var g: Dictionary = open_goals[c]
 		if not crew.cells.is_dirty(c):
@@ -431,6 +453,9 @@ func _check(dt: float) -> void:
 		if free_clean.has(crew.nearest_hub(grid.centers[c])):
 			g.starve = float(g.starve) + dt
 			max_goal_starve = maxf(max_goal_starve, g.starve)
+		if free_called.has(crew.nearest_hub(grid.centers[c])):
+			g["starve_called"] = float(g.get("starve_called", 0.0)) + dt
+			max_goal_starve_called = maxf(max_goal_starve_called, g.starve_called)
 
 
 # --- Run --------------------------------------------------------------------------------------
@@ -461,9 +486,11 @@ func run(limit_s: float) -> void:
 			var note := _apply(u, op)
 			if was_job >= 0 and int(u.job) != was_job and crew.cells.is_dirty(was_job) and not crew.is_claimed(was_job):
 				interrupted[was_job] = t
+				interrupted_by[was_job] = str(op.goal)
 			if note == "":
 				skipped += 1
 			else:
+				last_goal = "%s/%s" % [op.state, op.goal]
 				applied.append({"t": t, "state": op.state, "goal": op.goal, "unit": before, "note": note})
 				if verbose:
 					print("[o048] t=%.2f %s/%s: %s -> %s" % [t, op.state, op.goal, before, note])
@@ -478,5 +505,5 @@ func summary() -> Dictionary:
 			unattended += 1
 	return {"applied": applied.size(), "skipped": skipped, "reloads": reloads, "faults": fault_kinds.duplicate(),
 		"created_v": created_v, "paid": paid_raw, "lumi_v": lumi_v, "max_bale_starve": max_bale_starve,
-		"max_fork_idle": max_fork_idle, "max_goal_starve": max_goal_starve, "goals_done": goal_waits.size(),
+		"max_fork_idle": max_fork_idle, "max_goal_starve": max_goal_starve, "max_goal_starve_called": max_goal_starve_called, "goals_done": goal_waits.size(),
 		"goals_open": open_goals.size(), "orders_superseded": superseded.size(), "interrupted_open": interrupted.size(), "interrupted_done": interrupted_waits.size(), "goals_open_unattended": unattended}
