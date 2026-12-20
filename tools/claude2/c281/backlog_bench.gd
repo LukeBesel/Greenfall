@@ -41,19 +41,7 @@ func run(cfg: Dictionary) -> Dictionary:
 	cells.flags = src_cells.flags.duplicate()
 	cells.biome = src_cells.biome.duplicate()
 	cells.level = src_cells.level.duplicate()
-	var crew := SphereCrew.new()
-	crew.visuals = false
-	crew.setup(grid, cells, null, surface, null, null, planet)
-	if rings > 0:
-		crew.rings = rings
-	crew.hub_cell = home_hub if home_hub >= 0 else hub
-	crew.depot_cell = int(depots.get(crew.hub_cell, crew.hub_cell))
-	crew.hubs = hubs.duplicate() if not hubs.is_empty() else PackedInt32Array([hub])
-	crew.depots = depots.duplicate()
-	crew.depot_points = depot_points.duplicate()
-	crew.blocked = blocked.duplicate()
-	if crossing != null and hub == crew.hub_cell:
-		crew.crossing = crossing
+	var crew := _new_crew(cells, hub)
 	var keep: float = float(cfg.get("keep", 1.0))
 	var lim_m: float = crew.region_m() + 60.0
 	var dirty0 := 0
@@ -91,6 +79,9 @@ func run(cfg: Dictionary) -> Dictionary:
 	var backlog_max := 0
 	var events_done: Array = []
 	var cleared_at := -1.0
+	var sleeps: Array = (cfg.get("sleep_at", []) as Array).duplicate()  # C284: hub sleep / wake times
+	sleeps.sort()
+	var sleep_log: Array = []
 	var t := 0.0
 	var wall0 := Time.get_ticks_msec()
 	while t < seconds - 1e-6:
@@ -101,6 +92,13 @@ func run(cfg: Dictionary) -> Dictionary:
 			events_done.append({"t": t, "add": ev["add"], "n": int(ev.get("n", 1)), "backlog": crew.bales.size()})
 		crew.run_far(step, step)
 		t += step
+		if not sleeps.is_empty() and float(sleeps[0]) <= t + 1e-6:
+			sleeps.pop_front()
+			var rep: Dictionary = _sleep(crew, cells, hub, bool(cfg.get("json", true)), born)
+			crew = rep["crew"]
+			rep.erase("crew")
+			rep["t"] = t
+			sleep_log.append(rep)
 		var live: Dictionary = {}
 		for b: Dictionary in crew.bales:
 			var id := int(b["id"])
@@ -167,10 +165,77 @@ func run(cfg: Dictionary) -> Dictionary:
 		"pressed_value": pressed_value, "delivered_value": delivered, "aboard_value": aboard, "lying_value": lying,
 		"conservation_err": pressed_value - (delivered + aboard + lying),
 		"hint_first_s": hint_first, "events": events_done, "cleared_at_s": cleared_at,
-		"series": series, "wall_ms": Time.get_ticks_msec() - wall0,
+		"series": series, "wall_ms": Time.get_ticks_msec() - wall0, "sleeps": sleep_log, "cashed": crew.cashed,
 	}
 	crew.free()
 	return res
+
+
+func _new_crew(cells: SphereCells, hub: int) -> SphereCrew:
+	var crew := SphereCrew.new()
+	crew.visuals = false
+	crew.setup(grid, cells, null, surface, null, null, planet)
+	if rings > 0:
+		crew.rings = rings
+	crew.hub_cell = home_hub if home_hub >= 0 else hub
+	crew.depot_cell = int(depots.get(crew.hub_cell, crew.hub_cell))
+	crew.hubs = hubs.duplicate() if not hubs.is_empty() else PackedInt32Array([hub])
+	crew.depots = depots.duplicate()
+	crew.depot_points = depot_points.duplicate()
+	crew.blocked = blocked.duplicate()
+	if crossing != null and hub == crew.hub_cell:
+		crew.crossing = crossing
+	return crew
+
+
+## C284: what a crew holds in value: [cashed, aboard (sum of every carry), lying (loose bales),
+## aboard bale count, loads with 2+ bales aboard, carry lists per unit].
+static func holdings(crew: SphereCrew) -> Dictionary:
+	var aboard := 0.0
+	var n := 0
+	var multi := 0
+	var carries: Array = []
+	for u: Dictionary in crew.units:
+		var c: Array = u["carry"]
+		carries.append(c.duplicate())
+		n += c.size()
+		if c.size() >= 2:
+			multi += 1
+		for v: float in c:
+			aboard += v
+	var lying := 0.0
+	var vals: Array = []
+	for b: Dictionary in crew.bales:
+		lying += float(b["value"])
+		vals.append(float(b["value"]))
+	return {"cashed": crew.cashed, "aboard": aboard, "lying": lying, "aboard_n": n, "multi_loads": multi, "carries": carries, "bale_values": vals}
+
+
+## C284: the hub sleeps (crew saved with SphereCrew.to_dict, as OrbitCrews.save_crew does; optionally
+## through JSON like a save file) and wakes (a fresh SphereCrew.from_dict, as restore_crew does).
+## Bale ids are renumbered on load: the ledger follows them by list order.
+func _sleep(old: SphereCrew, cells: SphereCells, hub: int, json: bool, born: Dictionary) -> Dictionary:
+	var before := holdings(old)
+	var d: Dictionary = old.to_dict()
+	if json:
+		d = JSON.parse_string(JSON.stringify(d))
+	var crew := _new_crew(cells, hub)
+	crew._bale_seq = old._bale_seq
+	crew.from_dict(d)
+	var remap: Dictionary = {}
+	for i: int in mini(old.bales.size(), crew.bales.size()):
+		remap[int(old.bales[i]["id"])] = int(crew.bales[i]["id"])
+	for oid: int in remap:
+		born[remap[oid]] = born[oid]
+		born.erase(oid)
+	var after := holdings(crew)
+	old.free()
+	return {"crew": crew, "before": before, "after": after,
+		"same": str(before) == str(after), "units": [old_units_n(before), crew.units.size()]}
+
+
+static func old_units_n(h: Dictionary) -> int:
+	return (h["carries"] as Array).size()
 
 
 static func _q(a: Array[float], q: float) -> float:
