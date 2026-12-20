@@ -711,3 +711,8 @@ func _depart_case(w: Node) -> void:
 			print("%s C270 ledger C (Anvil after relaunch): %s" % [TAG, JSON.stringify(_ledger270(nw))])
 	else:
 		print("%s C270 resumed on planet %d: %s" % [TAG, Homeward.current_planet(), JSON.stringify(_ledger270(w))])
+		var r := _ledger270(w)
+		_check(bool(r["kit_receipt"]), "C270 resumed new planet has its arrival kit receipt")
+		_check(float(r["money"]) >= 15000.0 - 1.0, "C270 resumed new planet keeps the kit money (%.0f)" % float(r["money"]))
+		_check(float(r["parts"]) >= float(a.get("parts", 0)) - 1.0, "C270 carried parts kept (%.0f -> %.0f)" % [float(a.get("parts", 0)), float(r["parts"])])
+		_check(int(r["crew"]) > 0, "C270 resumed new planet has a crew (%d)" % int(r["crew"]))
