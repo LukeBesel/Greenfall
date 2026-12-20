@@ -9,6 +9,7 @@ var _fails: Array[String] = []
 var _hex_events: int = 0
 var _restored_toasts: Array[String] = []
 var _lumi_set: Dictionary = {}
+var _hold: Dictionary = {}
 var _made_at_start: Dictionary = {}
 
 
@@ -24,7 +25,9 @@ func _run(so: Node) -> void:
 			_restored_toasts.append(t))
 	await _frames(30)
 	print("[o040] world up in %d ms planet=%s phase=%s" % [Time.get_ticks_msec() - _t0, so.globe.get("planet_id"), _arg_s("o040-phase", "fresh")])
-	if _arg_s("o040-phase", "fresh") == "fresh":
+	if _arg_s("o040-phase", "fresh") == "midlay":
+		await _midlay(so)
+	elif _arg_s("o040-phase", "fresh") == "fresh":
 		await _fresh(so)
 	else:
 		await _reload(so)
@@ -58,7 +61,37 @@ func _fresh(so: Node) -> void:
 	var L := Ledger.new(so)
 	var before := L.snapshot()
 	print("[o040] before clean: pc=%s dirty=%d stored=%.4f" % [str(before["pc"]), (before["dirty"] as Array).size(), Homeward.stored_pct(0)])
+	if _has("o040-kill-at-finish"):
+		# Hold back the last five counted cells, autosave, then finish them (the last hexes).
+		var sm: SiteManager = so.globe.site_manager
+		for c: int in sm._region_of:
+			if _hold.size() >= 5:
+				break
+			if sm.counts_for_pct(c, true) and so.globe.cells.is_dirty(c) and so.globe.field.materialized[c] == 0:
+				_hold[c] = true
 	var lumi_cells := await _clean_all(so, L)
+	if _has("o040-kill-at-finish"):
+		await _wait(3.0)
+		print("[o040] held back %s; live %.6f stored %.4f; autosave now: %s" % [str(_hold.keys()), Homeward.hud_fraction(false), Homeward.stored_pct(0), str(SaveManager.save_game())])
+		await _frames(5)
+		for c: int in _hold:
+			SphereWork.write_cell(so.globe.cells, so.globe.field, c, 0.0)
+		_hold.clear()
+		# A crash the moment the 100% is stored: store_current writes the profile at once
+		# (Homeward.save), the world slot only on the next autosave / quit.
+		for k: int in 400:
+			await tree.process_frame
+			if Homeward.stored_pct(0) >= 1.0:
+				break
+		var kref := L.snapshot()
+		kref["green_shown"] = Homeward.beat_done(Homeward.GREEN_SHOWN)
+		kref["green_log"] = Homeward.beat_done(Homeward.GREEN_LOG)
+		var kf := FileAccess.open(_arg_s("o040-ref", "/tmp/o040/ref.json"), FileAccess.WRITE)
+		kf.store_string(JSON.stringify(kref))
+		kf.close()
+		print("[o040] KILL at finish: stored=%.4f GREEN_LOG=%s GREEN_SHOWN=%s last world save=%s" % [Homeward.stored_pct(0), str(kref["green_log"]), str(kref["green_shown"]), str(SaveManager.get("_timer"))])
+		OS.kill(OS.get_process_id())
+		return
 	# Let the director's periodic survey see it (CHECK_S), as play would.
 	for k: int in 40:
 		await _wait(0.5)
@@ -153,7 +186,7 @@ func _clean_all(so: Node, L: RefCounted) -> int:
 	# The crews' writer for everything else (made cells whose pieces did not reach the 95% rule too).
 	var n := 0
 	for c: int in cells.n:
-		if field.cell_dirty(c):
+		if field.cell_dirty(c) and not _hold.has(c):
 			SphereWork.write_cell(cells, field, c, 0.0)
 			n += 1
 			if n % 4000 == 0:
@@ -172,6 +205,9 @@ func _reload(so: Node) -> void:
 	var ref: Dictionary = JSON.parse_string(f.get_as_text())
 	f.close()
 	var L := Ledger.new(so)
+	if _arg_s("o040-phase", "") == "after-kill":
+		await _after_kill(so, ref, L)
+		return
 	_fails.append_array(L.compare(ref, "reload/load"))
 	await _wait(8.0)
 	_fails.append_array(L.compare(ref, "reload/settled"))
@@ -323,3 +359,69 @@ func _mismatch(so: Node, tag: String) -> void:
 					first.append([c, cl.flags[c], snappedf(cl.junk[c], 0.001), f.hex_clean[c]])
 				break
 	print("[o040] mismatch %s: %d clean-by-survey cells hold live pieces %s" % [tag, n, str(first)])
+
+
+## Continue after a crash at the finish: the profile holds the 100%, the world slot is older.
+func _after_kill(so: Node, ref: Dictionary, L: RefCounted) -> void:
+	var now: Dictionary = L.snapshot()
+	var r: Dictionary = now["rewards"]
+	print("[o040] after-kill load: pc=%s frac=%.6f dirty=%d stored=%.4f restored=%s GREEN_LOG=%s GREEN_SHOWN=%s paid=%d cubes=%.1f beats=%s" % [str(now["pc"]), now["fraction"],
+		(now["dirty"] as Array).size(), r["stored0"], str(r["restored0"]), str(Homeward.beat_done(Homeward.GREEN_LOG)), str(Homeward.beat_done(Homeward.GREEN_SHOWN)), r["hexes_paid"], r["cubes"], str(r["beats"])])
+	_check(float(r["stored0"]) >= 1.0, "after-kill: the stored 100% survived the crash")
+	for k: int in 40:
+		await _wait(0.5)
+		if Homeward.beat_done(Homeward.GREEN_SHOWN):
+			break
+	_check(Homeward.beat_done(Homeward.GREEN_SHOWN), "after-kill: the finish moment is shown after Continue")
+	var shown_before := Homeward.beat_done(Homeward.GREEN_SHOWN)
+	var hud0 := Homeward.hud_fraction(false)
+	# Finish again what the world slot lost, with the same writers.
+	var g: OrbitPlanet = so.globe
+	var n := 0
+	for c: int in g.cells.n:
+		if g.field.cell_dirty(c):
+			SphereWork.write_cell(g.cells, g.field, c, 0.0)
+			n += 1
+	await _wait(6.0)
+	var again: Dictionary = L.snapshot()
+	var r2: Dictionary = again["rewards"]
+	print("[o040] after-kill reclean: %d cells, hud %.6f -> %.6f, relics %s -> %s, picks %d -> %d, beats %d -> %d, restored toasts %s" % [n, hud0, again["hud"], str(r["relics"]), str(r2["relics"]), r["picks"], r2["picks"],
+		(r["beats"] as Array).size(), (r2["beats"] as Array).size(), str(_restored_toasts)])
+	_check((r2["relics"] as Array).size() == (r["relics"] as Array).size() and int(r2["picks"]) == int(r["picks"]), "after-kill: no second relic or pick")
+	_check(shown_before and _restored_toasts.is_empty(), "after-kill: the finish moment played once")
+	_check(SaveManager.save_game(), "after-kill: save")
+
+
+## The near ring lays a cell across frames; a crew that finishes that cell meanwhile goes through
+## SphereWork.write_cell's "not made" branch. Walk Lumi into fresh ground and finish each cell the
+## moment it is half laid (the worst legal timing for a crew), then look at the ground.
+func _midlay(so: Node) -> void:
+	var g: OrbitPlanet = so.globe
+	var f: SphereField = g.field
+	var p: Patch = so.w.get("patch")
+	var hit: Dictionary = {}
+	for hub: int in [2, 3]:
+		var at: Vector3 = (g.sites[hub]["transform"] as Transform3D).origin
+		var up := at.normalized()
+		var side := up.cross(Vector3.UP if absf(up.y) < 0.9 else Vector3.RIGHT).normalized()
+		var d := (at + side * 120.0).normalized()
+		p.place_on_sphere(d * (g.grid.radius_m + g.terrain.height(d) + 0.6), up.cross(side).normalized())
+		for k: int in 600:
+			await tree.process_frame
+			var c: int = int(f.get("_mz_cell"))
+			if c >= 0 and f.materialized[c] == 0 and not hit.has(c) and hit.size() < int(_arg_f("o040-midlay-n", 12.0)):
+				SphereWork.write_cell(g.cells, f, c, 0.0)
+				hit[c] = true
+	await _wait(4.0)
+	var bad := 0
+	var pieces := 0
+	for c: int in hit:
+		var live := 0
+		for pid: int in f.pieces_in(c):
+			live += f.piece_alive[pid]
+		if live > 0 and not g.cells.is_dirty(c):
+			bad += 1
+			pieces += live
+		print("[o040] midlay cell %d: made=%d dirty=%s hex_clean=%d live pieces=%d removed=%.3f" % [c, f.materialized[c], str(g.cells.is_dirty(c)), f.hex_clean[c], live, f.removed_fraction(c)])
+	_check(not hit.is_empty(), "midlay: caught %d cells mid-lay" % hit.size())
+	_check(bad == 0, "midlay: %d of %d cells finished mid-lay show %d live pieces on clean ground" % [bad, hit.size(), pieces])
