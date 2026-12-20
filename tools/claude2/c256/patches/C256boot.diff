@@ -1,0 +1,17 @@
+--- a/systems/cradle_mode.gd	2026-12-20 15:36:43.165176809 +0000
++++ b/systems/cradle_mode.gd	2026-12-20 15:36:43.180025638 +0000
+@@ -44,10 +44,13 @@
+ 	else:
+ 		profile = default_profile()
+ 	apply_current()
+-	if persist and not DevHooks.has("fresh") and not SaveManager.has_save() and current_index() > 0:
++	if persist and not DevHooks.has("fresh") and current_index() > 0 \
++			and SaveManager.read_world(SaveManager.slot_path()).is_empty():
+ 		# [O029] A first landing cut before its checkpoint leaves the profile on a world with no
+ 		# save. Every start that skips the title's Continue (--orbit, any dev argument) must make
+ 		# the same choice: never build that planet blank, without its kit, over the Parts wallet.
++		# [C256] has_save() is also true for an empty .tmp or a torn first save, which load no
++		# better than a missing file: ask whether anything readable is there instead.
+ 		read_continue_save()
+ 	if DevHooks.has("heirlooms"):  # dev: --heirlooms=id:lv+id:lv
+ 		for spec: String in DevHooks.get_s("heirlooms", "").split("+", false):

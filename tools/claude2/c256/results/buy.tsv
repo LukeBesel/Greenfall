@@ -1,0 +1,96 @@
+base	swap	ok	has settle_paid_drive false, set_aside_cut_landing false
+base	buy/2a/none/continue	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+base	buy/2a/none/picker	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+base	buy/2a/none/boot	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+base	buy/2a/slot_torn/continue	BLOCKED-no-continue	{  }
+base	buy/2a/slot_torn/picker	BLOCKED-no-continue	{  }
+base	buy/2a/slot_torn/boot	LOSS-cubes-1200100+LOSS-parts-337	{ "blocked": "", "vc": 0.0, "oc": 4000.0, "drive": 0, "parts": 400.0 }
+base	buy/2a/prof_torn/continue	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+base	buy/2a/prof_torn/picker	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+base	buy/2a/prof_torn/boot	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+base	buy/2b/none/continue	ok-cp2	{ "blocked": "", "vc": 100.0, "oc": 4000.0, "drive": 5, "parts": 437.0 }
+base	buy/2b/none/picker	ok-cp2	{ "blocked": "", "vc": 100.0, "oc": 4000.0, "drive": 5, "parts": 437.0 }
+base	buy/2b/none/boot	ok-cp2	{ "blocked": "", "vc": 100.0, "oc": 4000.0, "drive": 5, "parts": 437.0 }
+base	buy/2b/slot_torn/continue	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+base	buy/2b/slot_torn/picker	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+base	buy/2b/slot_torn/boot	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+base	buy/2b/prof_torn/continue	LOSS-cubes-1200000+LOSS-parts-300	{ "blocked": "", "vc": 100.0, "oc": 4000.0, "drive": 0, "parts": 437.0 }
+base	buy/2b/prof_torn/picker	LOSS-cubes-1200000+LOSS-parts-300	{ "blocked": "", "vc": 100.0, "oc": 4000.0, "drive": 0, "parts": 437.0 }
+base	buy/2b/prof_torn/boot	LOSS-cubes-1200000+LOSS-parts-300	{ "blocked": "", "vc": 100.0, "oc": 4000.0, "drive": 0, "parts": 437.0 }
+O135	swap	ok	has settle_paid_drive true, set_aside_cut_landing false
+O135	buy/2a/none/continue	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+O135	buy/2a/none/picker	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+O135	buy/2a/none/boot	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+O135	buy/2a/slot_torn/continue	BLOCKED-no-continue	{  }
+O135	buy/2a/slot_torn/picker	BLOCKED-no-continue	{  }
+O135	buy/2a/slot_torn/boot	LOSS-cubes-1200100+LOSS-parts-337	{ "blocked": "", "vc": 0.0, "oc": 4000.0, "drive": 0, "parts": 400.0 }
+O135	buy/2a/prof_torn/continue	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+O135	buy/2a/prof_torn/picker	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+O135	buy/2a/prof_torn/boot	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+O135	buy/2b/none/continue	ok-cp2	{ "blocked": "", "vc": 100.0, "oc": 4000.0, "drive": 5, "parts": 437.0 }
+O135	buy/2b/none/picker	ok-cp2	{ "blocked": "", "vc": 100.0, "oc": 4000.0, "drive": 5, "parts": 437.0 }
+O135	buy/2b/none/boot	ok-cp2	{ "blocked": "", "vc": 100.0, "oc": 4000.0, "drive": 5, "parts": 437.0 }
+O135	buy/2b/slot_torn/continue	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+O135	buy/2b/slot_torn/picker	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+O135	buy/2b/slot_torn/boot	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+O135	buy/2b/prof_torn/continue	LOSS-cubes-1200000+LOSS-parts-300	{ "blocked": "", "vc": 100.0, "oc": 4000.0, "drive": 0, "parts": 437.0 }
+O135	buy/2b/prof_torn/picker	LOSS-cubes-1200000+LOSS-parts-300	{ "blocked": "", "vc": 100.0, "oc": 4000.0, "drive": 0, "parts": 437.0 }
+O135	buy/2b/prof_torn/boot	LOSS-cubes-1200000+LOSS-parts-300	{ "blocked": "", "vc": 100.0, "oc": 4000.0, "drive": 0, "parts": 437.0 }
+O124	swap	ok	has settle_paid_drive false, set_aside_cut_landing false
+O124	buy/2a/none/continue	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+O124	buy/2a/none/picker	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+O124	buy/2a/none/boot	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+O124	buy/2a/slot_torn/continue	BLOCKED-no-continue	{  }
+O124	buy/2a/slot_torn/picker	BLOCKED-no-continue	{  }
+O124	buy/2a/slot_torn/boot	LOSS-cubes-1200100+LOSS-parts-337	{ "blocked": "", "vc": 0.0, "oc": 4000.0, "drive": 0, "parts": 400.0 }
+O124	buy/2a/prof_torn/continue	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+O124	buy/2a/prof_torn/picker	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+O124	buy/2a/prof_torn/boot	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+O124	buy/2b/none/continue	ok-cp2	{ "blocked": "", "vc": 100.0, "oc": 4000.0, "drive": 5, "parts": 437.0 }
+O124	buy/2b/none/picker	ok-cp2	{ "blocked": "", "vc": 100.0, "oc": 4000.0, "drive": 5, "parts": 437.0 }
+O124	buy/2b/none/boot	ok-cp2	{ "blocked": "", "vc": 100.0, "oc": 4000.0, "drive": 5, "parts": 437.0 }
+O124	buy/2b/slot_torn/continue	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+O124	buy/2b/slot_torn/picker	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+O124	buy/2b/slot_torn/boot	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+O124	buy/2b/prof_torn/continue	LOSS-cubes-1200000+LOSS-parts-300	{ "blocked": "", "vc": 100.0, "oc": 4000.0, "drive": 0, "parts": 437.0 }
+O124	buy/2b/prof_torn/picker	LOSS-cubes-1200000+LOSS-parts-300	{ "blocked": "", "vc": 100.0, "oc": 4000.0, "drive": 0, "parts": 437.0 }
+O124	buy/2b/prof_torn/boot	LOSS-cubes-1200000+LOSS-parts-300	{ "blocked": "", "vc": 100.0, "oc": 4000.0, "drive": 0, "parts": 437.0 }
+O011+O012p1+O029v2+O135+O114+O124	swap	ok	has settle_paid_drive true, set_aside_cut_landing true
+O011+O012p1+O029v2+O135+O114+O124	buy/2a/none/continue	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+O011+O012p1+O029v2+O135+O114+O124	buy/2a/none/picker	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+O011+O012p1+O029v2+O135+O114+O124	buy/2a/none/boot	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+O011+O012p1+O029v2+O135+O114+O124	buy/2a/slot_torn/continue	BLOCKED-no-continue	{  }
+O011+O012p1+O029v2+O135+O114+O124	buy/2a/slot_torn/picker	BLOCKED-no-continue	{  }
+O011+O012p1+O029v2+O135+O114+O124	buy/2a/slot_torn/boot	LOSS-cubes-1200100+LOSS-parts-337	{ "blocked": "", "vc": 0.0, "oc": 4000.0, "drive": 0, "parts": 400.0 }
+O011+O012p1+O029v2+O135+O114+O124	buy/2a/prof_torn/continue	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+O011+O012p1+O029v2+O135+O114+O124	buy/2a/prof_torn/picker	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+O011+O012p1+O029v2+O135+O114+O124	buy/2a/prof_torn/boot	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+O011+O012p1+O029v2+O135+O114+O124	buy/2b/none/continue	ok-cp2	{ "blocked": "", "vc": 100.0, "oc": 4000.0, "drive": 5, "parts": 437.0 }
+O011+O012p1+O029v2+O135+O114+O124	buy/2b/none/picker	ok-cp2	{ "blocked": "", "vc": 100.0, "oc": 4000.0, "drive": 5, "parts": 437.0 }
+O011+O012p1+O029v2+O135+O114+O124	buy/2b/none/boot	ok-cp2	{ "blocked": "", "vc": 100.0, "oc": 4000.0, "drive": 5, "parts": 437.0 }
+O011+O012p1+O029v2+O135+O114+O124	buy/2b/slot_torn/continue	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+O011+O012p1+O029v2+O135+O114+O124	buy/2b/slot_torn/picker	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+O011+O012p1+O029v2+O135+O114+O124	buy/2b/slot_torn/boot	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+O011+O012p1+O029v2+O135+O114+O124	buy/2b/prof_torn/continue	LOSS-cubes-1200000+LOSS-parts-300	{ "blocked": "", "vc": 100.0, "oc": 4000.0, "drive": 0, "parts": 437.0 }
+O011+O012p1+O029v2+O135+O114+O124	buy/2b/prof_torn/picker	LOSS-cubes-1200000+LOSS-parts-300	{ "blocked": "", "vc": 100.0, "oc": 4000.0, "drive": 0, "parts": 437.0 }
+O011+O012p1+O029v2+O135+O114+O124	buy/2b/prof_torn/boot	LOSS-cubes-1200000+LOSS-parts-300	{ "blocked": "", "vc": 100.0, "oc": 4000.0, "drive": 0, "parts": 437.0 }
+O011+O012p1+O029v2+O135+O114+O124+C256boot	swap	ok	has settle_paid_drive true, set_aside_cut_landing true
+O011+O012p1+O029v2+O135+O114+O124+C256boot	buy/2a/none/continue	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+O011+O012p1+O029v2+O135+O114+O124+C256boot	buy/2a/none/picker	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+O011+O012p1+O029v2+O135+O114+O124+C256boot	buy/2a/none/boot	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+O011+O012p1+O029v2+O135+O114+O124+C256boot	buy/2a/slot_torn/continue	BLOCKED-no-continue	{  }
+O011+O012p1+O029v2+O135+O114+O124+C256boot	buy/2a/slot_torn/picker	BLOCKED-no-continue	{  }
+O011+O012p1+O029v2+O135+O114+O124+C256boot	buy/2a/slot_torn/boot	LOSS-cubes-1200100+LOSS-parts-337	{ "blocked": "", "vc": 0.0, "oc": 4000.0, "drive": 0, "parts": 400.0 }
+O011+O012p1+O029v2+O135+O114+O124+C256boot	buy/2a/prof_torn/continue	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+O011+O012p1+O029v2+O135+O114+O124+C256boot	buy/2a/prof_torn/picker	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+O011+O012p1+O029v2+O135+O114+O124+C256boot	buy/2a/prof_torn/boot	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+O011+O012p1+O029v2+O135+O114+O124+C256boot	buy/2b/none/continue	ok-cp2	{ "blocked": "", "vc": 100.0, "oc": 4000.0, "drive": 5, "parts": 437.0 }
+O011+O012p1+O029v2+O135+O114+O124+C256boot	buy/2b/none/picker	ok-cp2	{ "blocked": "", "vc": 100.0, "oc": 4000.0, "drive": 5, "parts": 437.0 }
+O011+O012p1+O029v2+O135+O114+O124+C256boot	buy/2b/none/boot	ok-cp2	{ "blocked": "", "vc": 100.0, "oc": 4000.0, "drive": 5, "parts": 437.0 }
+O011+O012p1+O029v2+O135+O114+O124+C256boot	buy/2b/slot_torn/continue	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+O011+O012p1+O029v2+O135+O114+O124+C256boot	buy/2b/slot_torn/picker	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+O011+O012p1+O029v2+O135+O114+O124+C256boot	buy/2b/slot_torn/boot	ok-cp1	{ "blocked": "", "vc": 1200100.0, "oc": 4000.0, "drive": 0, "parts": 737.0 }
+O011+O012p1+O029v2+O135+O114+O124+C256boot	buy/2b/prof_torn/continue	LOSS-cubes-1200000+LOSS-parts-300	{ "blocked": "", "vc": 100.0, "oc": 4000.0, "drive": 0, "parts": 437.0 }
+O011+O012p1+O029v2+O135+O114+O124+C256boot	buy/2b/prof_torn/picker	LOSS-cubes-1200000+LOSS-parts-300	{ "blocked": "", "vc": 100.0, "oc": 4000.0, "drive": 0, "parts": 437.0 }
+O011+O012p1+O029v2+O135+O114+O124+C256boot	buy/2b/prof_torn/boot	LOSS-cubes-1200000+LOSS-parts-300	{ "blocked": "", "vc": 100.0, "oc": 4000.0, "drive": 0, "parts": 437.0 }
+restore	swap	ok	

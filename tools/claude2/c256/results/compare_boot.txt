@@ -1,0 +1,54 @@
+config	rows	ok	DUP	LOSS	BLOCKED	MIX
+base	572	83	148	130	139	72
+O011+O012p1+O029v2	500	85	159	100	84	72
+O011+O012p1+O029v2+C256boot	479	85	159	43	120	72
+O011+O012p1+O029v2+O135+O114+O124	371	109	1	105	84	72
+O011+O012p1+O029v2+O135+O114+O124+C256boot	344	109	1	42	120	72
+
+INTERACTIONS (ok under a subset, violating under a superset):
+  total 0
+
+CHANGED VIOLATION (violating under both, different verdict):
+     6 rows  O011+O012p1+O029v2 -> O011+O012p1+O029v2+C256boot: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> DUP-cubes+1200000
+    36 rows  O011+O012p1+O029v2 -> O011+O012p1+O029v2+C256boot: LOSS-parts-437+LOSS-ochre-cubes-4000 -> BLOCKED-fly1
+     6 rows  O011+O012p1+O029v2 -> O011+O012p1+O029v2+O135+O114+O124: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+    36 rows  O011+O012p1+O029v2 -> O011+O012p1+O029v2+O135+O114+O124+C256boot: LOSS-parts-437+LOSS-ochre-cubes-4000 -> BLOCKED-fly1
+    36 rows  O011+O012p1+O029v2+O135+O114+O124 -> O011+O012p1+O029v2+O135+O114+O124+C256boot: LOSS-parts-437+LOSS-ochre-cubes-4000 -> BLOCKED-fly1
+    12 rows  base -> O011+O012p1+O029v2: BLOCKED-fly1 -> DUP-cubes+1200000
+     9 rows  base -> O011+O012p1+O029v2: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> DUP-cubes+1200000
+     1 rows  base -> O011+O012p1+O029v2: DUP-drive-refund+DUP-picker-parts+30 -> DUP-drive-refund
+    12 rows  base -> O011+O012p1+O029v2+C256boot: BLOCKED-fly1 -> DUP-cubes+1200000
+    15 rows  base -> O011+O012p1+O029v2+C256boot: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> DUP-cubes+1200000
+     1 rows  base -> O011+O012p1+O029v2+C256boot: DUP-drive-refund+DUP-picker-parts+30 -> DUP-drive-refund
+    36 rows  base -> O011+O012p1+O029v2+C256boot: LOSS-parts-437+LOSS-ochre-cubes-4000 -> BLOCKED-fly1
+     6 rows  base -> O011+O012p1+O029v2+O135+O114+O124: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+    36 rows  base -> O011+O012p1+O029v2+O135+O114+O124+C256boot: LOSS-parts-437+LOSS-ochre-cubes-4000 -> BLOCKED-fly1
+
+FIXED ONLY BY A COMBINATION:
+  picker_stale: ok under O011+O012p1+O029v2, violating under all of 1 subsets run
+  cut_arrival: ok under O011+O012p1+O029v2, violating under all of 1 subsets run
+  bak_refund: ok under O011+O012p1+O029v2+O135+O114+O124, violating under all of 2 subsets run
+  cloud_mix: ok under O011+O012p1+O029v2+O135+O114+O124, violating under all of 2 subsets run
+  cloud_lose: ok under O011+O012p1+O029v2+O135+O114+O124, violating under all of 2 subsets run
+  cloud_then_bak: ok under O011+O012p1+O029v2+O135+O114+O124, violating under all of 2 subsets run
+  cloud_mix_then_bak: ok under O011+O012p1+O029v2+O135+O114+O124, violating under all of 2 subsets run
+  bak_then_picker: ok under O011+O012p1+O029v2+O135+O114+O124, violating under all of 2 subsets run
+  ver0_newer_paid_torn/continue: ok under O011+O012p1+O029v2+O135+O114+O124, violating under all of 2 subsets run
+  ver0_newer_paid_torn/picker: ok under O011+O012p1+O029v2+O135+O114+O124, violating under all of 2 subsets run
+  ver0_newer_paid_torn/boot: ok under O011+O012p1+O029v2+O135+O114+O124, violating under all of 2 subsets run
+  ver0_newer_takeoff_torn/continue: ok under O011+O012p1+O029v2+O135+O114+O124, violating under all of 2 subsets run
+  ver0_newer_takeoff_torn/picker: ok under O011+O012p1+O029v2+O135+O114+O124, violating under all of 2 subsets run
+  ver0_newer_takeoff_torn/boot: ok under O011+O012p1+O029v2+O135+O114+O124, violating under all of 2 subsets run
+  ver6_newer_paid_torn/continue: ok under O011+O012p1+O029v2+O135+O114+O124, violating under all of 2 subsets run
+  ver6_newer_paid_torn/picker: ok under O011+O012p1+O029v2+O135+O114+O124, violating under all of 2 subsets run
+  ver6_newer_paid_torn/boot: ok under O011+O012p1+O029v2+O135+O114+O124, violating under all of 2 subsets run
+  ver6_newer_takeoff_torn/continue: ok under O011+O012p1+O029v2+O135+O114+O124, violating under all of 2 subsets run
+  ver6_newer_takeoff_torn/picker: ok under O011+O012p1+O029v2+O135+O114+O124, violating under all of 2 subsets run
+  ver6_newer_takeoff_torn/boot: ok under O011+O012p1+O029v2+O135+O114+O124, violating under all of 2 subsets run
+  ver3_newer_paid_torn/continue: ok under O011+O012p1+O029v2+O135+O114+O124, violating under all of 2 subsets run
+  ver3_newer_paid_torn/picker: ok under O011+O012p1+O029v2+O135+O114+O124, violating under all of 2 subsets run
+  ver3_newer_paid_torn/boot: ok under O011+O012p1+O029v2+O135+O114+O124, violating under all of 2 subsets run
+  ver3_newer_takeoff_torn/continue: ok under O011+O012p1+O029v2+O135+O114+O124, violating under all of 2 subsets run
+  ver3_newer_takeoff_torn/picker: ok under O011+O012p1+O029v2+O135+O114+O124, violating under all of 2 subsets run
+  ver3_newer_takeoff_torn/boot: ok under O011+O012p1+O029v2+O135+O114+O124, violating under all of 2 subsets run
+  total 26
