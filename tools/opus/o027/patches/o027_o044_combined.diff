@@ -1,0 +1,144 @@
+diff -u a/robots/sphere/sphere_crew.gd b/robots/sphere/sphere_crew.gd
+--- a/robots/sphere/sphere_crew.gd
++++ b/robots/sphere/sphere_crew.gd
+@@ -786,6 +786,7 @@
+ 	if u.role != "find":
+ 		_claimed[cell] = u["name"]
+ 	u["job"] = cell
++	u["sent_to"] = cell  # [O044] outward selection leaves it working where it was sent
+ 	_go(u, path)
+ 	u["mode"] = "go"
+ 
+@@ -1196,9 +1197,71 @@
+ 	var target := _free_target(from, hub, lim, role, zone, avoid, bank_goal, true)
+ 	if target >= 0 and role != "find":
+ 		_claimed[target] = who
++	if target >= 0 and outward_band >= 0 and role == "clean" and hub == hub_cell and zone.is_empty() and avoid.is_empty() and not bank_goal:
++		return _outward(from, hub, lim, who, target)
+ 	return target
+ 
+ 
++## [O044] City-outward selection for the plain search (F023's rule). Painted work, the sweep
++## beside a finished patch, Bellford's preferred bank, the home survey and an uncalled cleaner
++## keeping off paint pass a zone, an avoid set or bank_goal and keep their own order. A pick more
++## than `outward_band` rings (hex steps of OUTWARD_STEP_M) outside the innermost ring with free work is swapped for the
++## free tile nearest the robot within the band; nothing there keeps the pick. A cleaner sent by a
++## direct order keeps working within STAY_RINGS of where it was sent. -1 turns it off.
++var outward_band: int = 2
++const OUTWARD_STEP_M := 17.35  # one hex ring, as region_m() counts it
++
++
++func _outward(from: int, hub: int, lim: float, who: String, pick: int) -> int:
++	for u: Dictionary in units:
++		if str(u["name"]) == who and u.has("sent_to") and grid.distance_m(pick, int(u["sent_to"])) < (STAY_RINGS + 0.5) * OUTWARD_STEP_M:
++			return pick
++	var free := _free_rings(hub, lim, pick)
++	var inner := 1 << 30
++	for c: int in free:
++		inner = mini(inner, int(free[c]))
++	if free.is_empty() or roundi(grid.distance_m(pick, hub) / OUTWARD_STEP_M) <= inner + outward_band:
++		return pick
++	var band := {}
++	for c: int in free:
++		if int(free[c]) <= inner + outward_band:
++			band[c] = true
++	release(pick)
++	var better := _claim_in(from, hub, lim, "clean", who, band)
++	if better >= 0:
++		return better
++	_claimed[pick] = who
++	return pick
++
++
++## Free dirty land the home crew may take, by ring round the hub (the plain search's region:
++## inside the radius or on a Bellford bank, the east bank only once the bridge is repaired).
++func _free_rings(hub: int, lim: float, keep: int) -> Dictionary:
++	var out := {}
++	var closed := crossing != null and not Bellford.bridge_fixed()
++	var seen := {hub: true}
++	var front := PackedInt32Array([hub])
++	var steps := 0
++	while not front.is_empty() and steps < 6000:
++		var nxt := PackedInt32Array()
++		for c: int in front:
++			steps += 1
++			if cells.state[c] != 5 and cells.is_dirty(c) and (c == keep or not _claimed.has(c)) \
++					and float(_skip.get(c, -1.0)) < _t and not cells.has_flag(c, SphereCells.F_HUB):
++				out[c] = roundi(grid.distance_m(c, hub) / OUTWARD_STEP_M)
++			for k: int in grid.nbr_count[c]:
++				var j: int = grid.nbr[c * SphereGrid.MAX_N + k]
++				if seen.has(j):
++					continue
++				seen[j] = true
++				if closed and crossing.east.has(j):
++					continue
++				if grid.distance_m(j, hub) < lim or (crossing != null and crossing.includes(j)):
++					nxt.append(j)
++		front = nxt
++	return out
++
++
+ ## Hiring probes and real workers share the route and empty-search caches.
+ ## Only the worker actually claims the result.
+ func _free_target(from: int, hub: int, lim: float, role: String, zone: Dictionary = {}, avoid: Dictionary = {}, bank_goal: bool = false, assigning: bool = false) -> int:
+@@ -1226,6 +1289,10 @@
+ 	var area := PackedInt32Array()
+ 	var seen: Dictionary = {from: true}
+ 	var front := PackedInt32Array([from])
++	# [O027] Ground cleaners search the land joined to them first. A lake crossed hex by hex
++	# was "nearest" while the road round it ran hundreds of metres (Ochre hub 5: bales 250 m
++	# out, one Haul Bug at half its rate). Ground across water still comes, after that land.
++	var wet := PackedInt32Array()
+ 	var steps: int = 0
+ 	var depth := 0
+ 	var best := -1
+@@ -1247,7 +1314,12 @@
+ 			if (zone.is_empty() or zone.has(c)) and not avoid.has(c) and not _claimed.has(c) and float(_skip.get(c, -1.0)) < _t and wants(role, c):
+ 				if saw_water and not roads.has(c):
+ 					roads = haul_land(hub, c)
+-				if roads.is_empty() or roads.has(c) or not _local_cell(hub, c, lim, survey):
++				var local := _local_cell(hub, c, lim, survey)
++				# [O027] Painted ground past this base's haul reach (a patch running out of the
++				# region): its bales would lie where no Haul Bug of this base may collect them.
++				if role == "clean" and not local and not can_haul(hub, c):
++					pass
++				elif roads.is_empty() or roads.has(c) or not local:
+ 					if not bank_goal:
+ 						# The pickup radius also reaches beyond the counted streets.
+ 						# When all yards are awake, keep the nearest extra job in
+@@ -1272,8 +1344,14 @@
+ 					continue
+ 				seen[j] = true
+ 				if grid.distance_m(j, hub) < lim or survey.has(j) or zone.has(j) or (home and crossing.includes(j)):
+-					nxt.append(j)
++					if role == "clean" and cells.state[j] == 5 and cells.state[c] != 5:
++						wet.append(j)
++					else:
++						nxt.append(j)
+ 		front = nxt
++		if front.is_empty() and not wet.is_empty():
++			front = wet
++			wet = PackedInt32Array()
+ 		depth += 1
+ 		if depth >= cost:
+ 			break
+diff -u a/tests/test_opus_027.gd b/tests/test_opus_027.gd
+--- a/tests/test_opus_027.gd
++++ b/tests/test_opus_027.gd
+@@ -166,8 +166,8 @@
+ 		limit, stranded, int(crew.units[1]["log"]["hauled"])])
+ 	# Base 6762a034: the cleaner follows the painted patch out of its region and leaves bales that
+ 	# can_haul refuses for every base. Flip to assert_eq(stranded, 0) with the O027 D1 patch.
+-	assert_gt(outside, 0, "D1 reproduces: the cleaner worked painted ground past the haul limit")
+-	assert_gt(stranded, 0, "D1 reproduces: those bales lie where no Haul Bug may collect them")
++	assert_eq(outside, 0, "D1 fixed: no painted ground past the haul limit is worked")
++	assert_eq(stranded, 0, "D1 fixed: every bale lies where a Haul Bug may collect it")
+ 
+ 
+ # --- D2: a cleaner's nearest-first search walks across a lake ------------------------------------
+@@ -224,4 +224,4 @@
+ 	var pick := crew.claim_dirty(HOME, HOME, -1, "clean", "probe")
+ 	# Base 6762a034: the search steps across the lake and takes A. Flip to assert_eq(pick, b) with
+ 	# the O027 D2 patch.
+-	assert_eq(pick, a, "D2 reproduces: the hex-nearest cell across the lake wins over dry ground nearer by road")
++	assert_eq(pick, b, "D2 fixed: dry ground nearer by road comes before a cell across the lake")

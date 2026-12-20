@@ -1,0 +1,17 @@
+class_name O044Crew
+extends SphereCrew
+## [O027 validation shim, disposable copy only] With the O044 diff applied, SphereCrew itself
+## carries the outward rule. This shim keeps O044's probe API (band, outward_moves) on top of it.
+
+var band: int = 2:
+	set(v):
+		band = v
+		outward_band = v
+var outward_moves: int = 0
+
+
+func _outward(from: int, hub: int, lim: float, who: String, pick: int) -> int:
+	var r := super(from, hub, lim, who, pick)
+	if r != pick:
+		outward_moves += 1
+	return r
