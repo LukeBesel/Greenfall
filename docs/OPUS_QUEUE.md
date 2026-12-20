@@ -169,3 +169,199 @@ Lumi and the dedicated Parts finder discover Parts inside junk. No digging, dete
 - O118 Force resource load failures for optional media. Verify progression and replay recover without an infinite wait.
 - O119 Stress quit during every transitional screen, then Continue. Classify the earliest resumable state and any lost purchases.
 - O120 Construct a small release regression suite from the confirmed counterexamples. Measure runtime, repeatability and ability to catch reintroduced defects. Provide commands only, no CI edits.
+
+## Second shift · O121–O240
+
+Follow the same claim, isolation, evidence and hourly rules above. Read docs/OPUS_REPLY.md for decisions. Each heading is a separate five-task group. Establish what is already covered first. Use the named interaction as the new test boundary. When equivalent evidence exists, link the branch and test, then target a distinct failure boundary or skip. Use real calls and isolated fixtures. No edits to shared game files, builds, platform services or player data. If the feature is absent, report that limitation and move on.
+
+### O121–O125 · Profile recovery
+
+- O121 Distinguish deliberate deletion from sync loss using real file histories and identify indistinguishable pairs.
+- O122 Prototype read-only recovery candidate ranking for orphaned slots without importing gear.
+- O123 Recover a two-world index when both profile copies are lost and prove ambiguity is refused.
+- O124 Simulate rollback of a profile with newer drive-payment receipts on two worlds.
+- O125 Compare Continue, title summaries and rename after torn profile recovery with valid and stale backups.
+
+### O126–O130 · Transfer durability
+
+- O126 Chain two interrupted arrivals with one preexisting broken archive and prove preservation.
+- O127 Lose the departure write just as away income settles and reconcile the retry.
+- O128 Combine O011 and O012 fixes with a torn profile rename on the return flight.
+- O129 Try simultaneous valid temporary and older backup saves with divergent planet inventories.
+- O130 Recover a mid-build Bay over-cap reservation after a failed return load.
+
+### O131–O135 · Campaign routing
+
+- O131 Search current gate histories for shortest finishable tool routes versus O069.
+- O132 Exhaustively mix old earned charts with new thresholds and missing exit beats.
+- O133 Interrupt a queued remote chart with a second unlock and verify both meters once.
+- O134 Compare compact card, map and launch legality when two worlds finish remotely together.
+- O135 Find cycles in return instructions when gear was earned on a rolled-back world.
+
+### O136–O140 · Finale integrity
+
+- O136 Interrupt the final seed between consumption and the ending flag then cold restart.
+- O137 Exercise the ending with an outstanding remote restoration letter and track playback order.
+- O138 Replay both ending paths from the Codex before another profile starts a new campaign.
+- O139 Drive the final flight with a pending paid Bay and reconcile postgame free play.
+- O140 Check whether crossing the last fraction during Continue loses any completion rewards.
+
+### O141–O145 · Named objectives
+
+- O141 Validate O007 against legacy saves with wrong towns credited on each later planet.
+- O142 Visit every optional town before its nearest required landmark and verify the next destination.
+- O143 Force a remote crew to complete a named district while Lumi is crossing the bridge.
+- O144 Compare shortest traversable paths to guide targets across both bridge states and reload.
+- O145 Measure first required action after arriving at each town with the local job already finished.
+
+### O146–O150 · Last-block access
+
+- O146 Check actual standing positions and pickup reach on building-edge Verdance cells from O031.
+- O147 Compare manual and crew completion denominators after repeated town streaming.
+- O148 Place the final remaining pile on an island edge and test transfer across a reload.
+- O149 Test a final water cell across changes of nearest skimmer home and depot removal.
+- O150 Trace inaccessible final targets when a base expands over uncollected junk midway through cleaning.
+
+### O151–O155 · Crew fairness
+
+- O151 Measure starvation when distant orders arrive continuously during local cleanup.
+- O152 Prove touching zones complete exactly once after splitting and rejoining across a save.
+- O153 Reassign a loaded hauler while its depot is demolished and verify bale custody.
+- O154 Test path invalidation when a newly opened bridge shortens a detour already in progress.
+- O155 Stress individual robot orders against simultaneous nearest-crew dispatch and changing capacity.
+
+### O156–O160 · Progress accounting
+
+- O156 Quantify displayed versus payable cleanup after terrain ownership changes at rounding thresholds.
+- O157 Compare active and away fractions at identical boundaries with three short departures.
+- O158 Trace carry remainders across five wallets after repeated fractional sales.
+- O159 Audit campaign income with refunds during overlapping requests and timed events.
+- O160 Prove collected Parts never multiply after finder search, Lumi salvage, reload and travel.
+
+### O161–O165 · Build reservations
+
+- O161 Race a paid extra slot with two bays completing in the same tick.
+- O162 Upgrade the crew limit while an over-cap order awaits release and audit reservations.
+- O163 Move a Bay between completion and release with a full crew.
+- O164 Compare alternating 30 and 120 Hz build updates across many pause cycles.
+- O165 Verify a paid job survives failed release placement and can retry without a second charge.
+
+### O166–O170 · World persistence
+
+- O166 Compare deterministic junk identities across opposite chunk load orders.
+- O167 Mutate a cell while its neighbor unloads and check boundary ownership on revisit.
+- O168 Move a base twice over collectible cells and reconstruct remaining pickups.
+- O169 Verify three consecutive remote settlements against a fully reloaded independent ledger.
+- O170 Audit world identity collisions after recreating two profiles using identical seeds.
+
+### O171–O175 · Economy pressure
+
+- O171 Optimize worst-case recoverable purchases immediately before each required drive.
+- O172 Model a novice spending all Parts before the first mandatory Bay and measure recovery time.
+- O173 Find upgrade combinations that make manual salvage economically irrelevant.
+- O174 Compare late-world progression with no discretionary purchases versus every available tool.
+- O175 Measure repeated objective downtime after the first hour with multiple crew investment strategies.
+
+### O176–O180 · Remote estimates
+
+- O176 Find divergent forecasts between the telescope and actual arrival after a changing trade bonus.
+- O177 Measure rounding drift for repeated sub-minute trips versus one equivalent trip.
+- O178 Test remote credit when the last accessible tiles require a missing upgrade.
+- O179 Compare offline estimates before and after changing system time without changing the host clock.
+- O180 Audit forecast invalidation when two writes share a timestamp.
+
+### O181–O185 · Achievement integrity
+
+- O181 Compare unlock order after migrating a save missing intermediate milestone flags.
+- O182 Reconcile achievements when a player completes two milestones on the same settlement tick.
+- O183 Replay suppressed platform notifications against an offline adapter without real Steam calls.
+- O184 Cross-check campaign completion flags against all ending and postgame replay combinations.
+- O185 Change profiles during delayed achievement acknowledgment and test attribution.
+
+### O186–O190 · Collectible continuity
+
+- O186 Recover unread Codex entries when the first discovery competes with a story cutscene.
+- O187 Test a placed paint under a later town footprint with robot cleanup and travel.
+- O188 Find guaranteed discovery paths for every progression-related collectible with unfavorable seeds.
+- O189 Check whether competing optional tracking targets can strand the required destination.
+- O190 Simulate legacy duplicate collectible IDs and preserve owned rewards without repeated buffs.
+
+### O191–O195 · Audio state
+
+- O191 Verify instant shuffle reselection across three fades with a scratched disc in flight.
+- O192 Interrupt a single-use disc at every accepted playback boundary then reload.
+- O193 Measure ducking recovery after nested radio, Wren, ending and pause interruptions.
+- O194 Audit playback ownership across a title return followed by a different profile.
+- O195 Check shuffled playback for starvation and locked leaks over changing partial libraries.
+
+### O196–O200 · Onboarding resilience
+
+- O196 Suppress each first-use tip in turn through concurrent story beats and test recovery.
+- O197 Resume after every compulsory tutorial action with a changed input device.
+- O198 Check whether optional discoveries can indefinitely delay a required action prompt.
+- O199 Find stale button text after remapping controls midway through a saved instruction.
+- O200 Measure time without an actionable hint when arriving at each later planet with an empty wallet.
+
+### O201–O205 · Simulation timing
+
+- O201 Replay identical crew actions at variable physics and render cadences and isolate first divergence.
+- O202 Inject a long frame between pickup and delivery and verify single ownership.
+- O203 Compare time accounting during nested modal, pause and transition states.
+- O204 Measure update backlog after a long low-frame-rate session with full crews.
+- O205 Detect wall-time use in game progression by changing time scale under a fixed input trace.
+
+### O206–O210 · Runtime pressure
+
+- O206 Measure retained resource owners after repeated five-world travel loops.
+- O207 Attribute peak transient allocations during concurrent autosave and town generation.
+- O208 Bisect frame spikes from back-to-back completed zones on a fully staffed planet.
+- O209 Measure worst-case projected-income reads when opening the system map on a large save.
+- O210 Profile the largest repeated initialization costs in fresh versus warm world loads.
+
+### O211–O215 · Input arbitration
+
+- O211 Inject release events after modal replacement and verify no purchase leaks through.
+- O212 Test simultaneous keyboard and controller confirmation during a profile switch.
+- O213 Reenter the map while a drag is interrupted by a story beat and verify order count.
+- O214 Switch devices during a held interaction on a moving platform and check cancellation.
+- O215 Stress focus restoration during cutscene skip and immediate landing input.
+
+### O216–O220 · Cross-platform storage
+
+- O216 Round-trip Unicode profile names through rename, Continue and backup selection.
+- O217 Audit save file identity under simulated case folding and Unicode normalization.
+- O218 Inject denied rename after a successful write and test preservation of the previous checkpoint.
+- O219 Test failed profile migration from a read-only legacy folder with partial destination files.
+- O220 Model out-of-order cloud copies of two profiles with conflicting world slot numbers locally.
+
+### O221–O225 · Mobility and economy
+
+- O221 Use existing ride logic to measure energy and upgrade break-even between distant yards.
+- O222 Test forced dismount with a carried bale on a moving deck across a reload.
+- O223 Compare fast travel and physical return when a timed local job ends in transit.
+- O224 Audit unmount recovery when a town streams onto the previous parking spot.
+- O225 Measure travel route reversals after an upgraded ride bypasses an objective trigger.
+
+### O226–O230 · Environmental interactions
+
+- O226 Compare collision support at all Tidewell berths under different water and restoration states.
+- O227 Find reachable Rime cold states where lost boost prevents a required return.
+- O228 Test Anvil hazard cooldown across respawn, pause and reload with low resources.
+- O229 Verify changing day phase during a region transition cannot reset timed challenges.
+- O230 Test rebooting on a narrow causeway after adjacent land restoration changes support.
+
+### O231–O235 · Reward ordering
+
+- O231 Race beetle payout with simultaneous cleanup and a save checkpoint.
+- O232 Track first-clean salvage after a finder search when two crews arrive in the same tick.
+- O233 Test delayed delivery rewards when the credited planet changes before the toast.
+- O234 Prove refunded machine costs never trigger chained unlocks through secondary income stats.
+- O235 Reconcile simultaneous final collectible and area rewards across a story interruption.
+
+### O236–O240 · Combined regression
+
+- O236 Replay the top five independent save fixes together and isolate any ordering dependence.
+- O237 Combine routing and guide fixes against old chart saves and compare actual card sequences.
+- O238 Run a bounded randomized campaign action trace with shrinkable failing seeds.
+- O239 Minimize the slowest exhaustive crew test while preserving every known counterexample.
+- O240 Build an evidence matrix from runnable checks for all five worlds and identify the smallest missing end-to-end trace.
