@@ -21,8 +21,9 @@ extends GutTest
 ##   C256_ONLY=<prefix>     run only scenarios whose name starts with the prefix.
 ##
 ## tools/claude2/c256/expected/<label>.tsv pins the table of a label (regression check).
-## test_acceptance_no_wallet_violation asserts the CORRECT behaviour, so it fails on the pinned
-## base by design and passes on the combined fix set.
+## test_acceptance_no_wallet_violation allows only the pinned residual rows of the label (green on
+## the pinned base); C256_STRICT=1 demands zero violations and fails wherever residuals remain.
+##   C256_LABEL=<name>      which pinned table to compare with: base, combined, combined_boot.
 
 const STATE: Array = ["currencies", "upgrades", "stats", "flags", "world", "parts", "districts", "current_hub",
 	"planet_state", "orbit", "flat_world", "created_unix", "saved_unix", "reload_in_memory", "_income_log", "_crew_sales", "_clock"]
