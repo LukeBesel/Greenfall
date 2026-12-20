@@ -1,0 +1,32 @@
+diff --git a/ui/pad_hold.gd b/ui/pad_hold.gd
+index bab0980..3e0830c 100644
+--- a/ui/pad_hold.gd
++++ b/ui/pad_hold.gd
+@@ -24,6 +24,7 @@ const SHORT_ACTION: String = "open_globe"
+ const LONG_ACTION: String = "toggle_goals"
+ 
+ var _held: bool = false
++var _hold_device: int = -1
+ var _t: float = 0.0
+ var _fired_long: bool = false
+ var _release_next: String = ""
+@@ -63,6 +64,11 @@ func _ready() -> void:
+ 
+ ## [prompts] The pad in use went away and no other is connected: back to keyboard prompts.
+ func _on_joy_connection(device: int, connected: bool) -> void:
++	# The engine sends no release for a button held on a pad that goes away: end its hold here.
++	if not connected and _held and device == _hold_device:
++		_held = false
++		_fired_long = false
++		report(LONG_ACTION, 0.0)
+ 	if connected or not Settings.last_input_pad or device != Settings.last_pad_device:
+ 		return
+ 	if Input.get_connected_joypads().is_empty():
+@@ -76,6 +82,7 @@ func _input(event: InputEvent) -> void:
+ 	get_viewport().set_input_as_handled()
+ 	if event.is_pressed() and not event.is_echo():
+ 		_held = true
++		_hold_device = event.device
+ 		_t = 0.0
+ 		_fired_long = false
+ 	elif not event.is_pressed() and _held:
