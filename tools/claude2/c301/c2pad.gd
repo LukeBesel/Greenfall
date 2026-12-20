@@ -18,6 +18,9 @@ var _w: Node
 var _trace_on: bool = true
 var _frame0: int = 0
 var case_id: String = ""
+## Cases that switch device on purpose (C302) set this: key / mouse events are then counted, not failed.
+var allow_kbm: bool = false
+var _kbm_events: int = 0
 
 
 func _ready() -> void:
@@ -31,6 +34,9 @@ func _spy(ev: InputEvent) -> void:
 	if ev is InputEventJoypadButton or ev is InputEventJoypadMotion:
 		_pad_events += 1
 	elif ev is InputEventKey or ev is InputEventMouseButton or ev is InputEventMouseMotion:
+		_kbm_events += 1
+		if allow_kbm:
+			return
 		if _bad.size() < 12:
 			_bad.append(ev.as_text())
 
@@ -76,7 +82,7 @@ func _finish() -> void:
 	await frames(4)
 	_check(_bad.is_empty(), "no key, mouse button or mouse motion reached the window (%s)" % (", ".join(_bad) if not _bad.is_empty() else "none"))
 	_fails.append_array(WalkOpening._fails)
-	print("%s pad events seen by the window: %d" % [TAG, _pad_events])
+	print("%s pad events seen by the window: %d; key/mouse events: %d (allowed: %s)" % [TAG, _pad_events, _kbm_events, str(allow_kbm)])
 	print("%s RESULT %s" % [TAG, "pass" if _fails.is_empty() else "fail: " + "; ".join(_fails)])
 	get_tree().quit(0 if _fails.is_empty() else 1)
 
@@ -161,9 +167,9 @@ func cubes() -> float:
 
 func state_line() -> String:
 	var l := ld()
-	return "focus=%s row=%s sel=%s screens=%s input=%s cubes=%.1f %s=%d" % [
+	return "focus=%s row=%s sel=%s screens=%s input=%s pad=%s cubes=%.1f %s=%d" % [
 		fname(focus()), focus_row(), str(l.get("_sel")) if l and l.is_visible_in_tree() else "-",
-		screens(), str(WalkOpening._input_on()), cubes(), trace_upgrade, GameState.level_of(trace_upgrade)]
+		screens(), str(WalkOpening._input_on()), str(Settings.last_input_pad), cubes(), trace_upgrade, GameState.level_of(trace_upgrade)]
 
 
 func trace(label: String) -> void:
@@ -243,3 +249,55 @@ func lumi_moves(s: float = 0.5) -> bool:
 	axis(JOY_AXIS_LEFT_Y, 0.0)
 	await frames(4)
 	return p.global_position.distance_to(a) > 0.3
+
+
+# --- other devices and the window (C302) -----------------------------------------------------
+
+func raw_key(k: Key, down: bool) -> void:
+	var e := InputEventKey.new()
+	e.keycode = k
+	e.physical_keycode = k
+	e.pressed = down
+	Input.parse_input_event(e)
+	Input.flush_buffered_events()
+
+
+func key(k: Key, label: String = "", hold: int = 4, after: int = 4) -> void:
+	raw_key(k, true)
+	await frames(hold)
+	raw_key(k, false)
+	await frames(after)
+	trace("key %s %s" % [OS.get_keycode_string(k), label])
+
+
+## A real mouse sweep: `steps` moves of `step_px` (the device switch needs 48 px within 0.25 s).
+func mouse_sweep(from: Vector2, step_px: Vector2, steps: int = 6, label: String = "") -> Vector2:
+	var p := from
+	for i: int in steps:
+		var m := InputEventMouseMotion.new()
+		p += step_px
+		m.position = p
+		m.global_position = p
+		m.relative = step_px
+		m.screen_relative = step_px
+		Input.parse_input_event(m)
+		Input.flush_buffered_events()
+		await frames(1)
+	await frames(2)
+	trace("mouse sweep to %s %s" % [str(p), label])
+	return p
+
+
+## What the OS window sends when another window takes the focus: the Window propagates
+## NOTIFICATION_WM_WINDOW_FOCUS_OUT to its tree (Window._propagate_window_notification) and the
+## main loop sends NOTIFICATION_APPLICATION_FOCUS_OUT; then the same IN pair after `away_s`.
+func focus_out_in(away_s: float, label: String = "") -> void:
+	get_tree().root.propagate_notification(Window.NOTIFICATION_WM_WINDOW_FOCUS_OUT)
+	get_tree().root.propagate_notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	await frames(1)
+	trace("window focus out %s" % label)
+	await secs(away_s)
+	get_tree().root.propagate_notification(Window.NOTIFICATION_WM_WINDOW_FOCUS_IN)
+	get_tree().root.propagate_notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
+	await frames(2)
+	trace("window focus in after %.1f s" % away_s)
