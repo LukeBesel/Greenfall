@@ -532,7 +532,7 @@ func _surface(w: Node, ob: Variant) -> Dictionary:
 # Homeward.travel_to_planet, the call the rocket makes after its ascent; the launch UI is not driven).
 # The phase is kept in a file under user:// because each flight changes scene (the driver survives:
 # it is a child of root). Ledger: robots, wallets, kit flags, world records, drive, stored shares.
-var _legs: Array[int] = [2, 3]
+var _legs: Array[int] = [3, 2, 3]  # from Tidewell: Rime (first), back to Tidewell, Rime again
 var _snap: Array = []
 var _leg := -1
 var _arrive_t := 0.0
@@ -576,12 +576,17 @@ func _return_tick() -> void:
 
 
 func _return_verdict() -> void:
-	# _snap[0] Rime (start), [1] Tidewell (back), [2] Rime (again)
-	var r0: Dictionary = _snap[0]
-	var t1: Dictionary = _snap[1]
-	var r2: Dictionary = _snap[2]
+	# _snap[0] Tidewell (start), [1] Rime (first arrival), [2] Tidewell (back), [3] Rime (again)
+	var t0: Dictionary = _snap[0]
+	var r0: Dictionary = _snap[1]
+	var t1: Dictionary = _snap[2]
+	var r2: Dictionary = _snap[3]
+	if int(r0["worlds"]) != int(t0["worlds"]) + 1:
+		_fail("first Rime arrival did not add exactly one world record (%d -> %d)" % [t0["worlds"], r0["worlds"]])
 	if int(r2["robots"]) != int(r0["robots"]):
 		_fail("Rime robots %d -> %d after the round trip" % [r0["robots"], r2["robots"]])
+	if int(t1["robots"]) != int(t0["robots"]):
+		_fail("Tidewell robots %d -> %d after the round trip" % [t0["robots"], t1["robots"]])
 	if int(r2["late_start"]) != int(r0["late_start"]):
 		_fail("Rime kit crew list %d -> %d" % [r0["late_start"], r2["late_start"]])
 	if int(r2["worlds"]) != int(r0["worlds"]) or int(t1["worlds"]) != int(r0["worlds"]):
@@ -592,11 +597,15 @@ func _return_verdict() -> void:
 		_fail("Rime wallet rose by at least the kit (%.0f -> %.0f)" % [r0["wallet_cubes"], r2["wallet_cubes"]])
 	if not bool(t1["kit_flag"]) or not bool(r2["kit_flag"]):
 		print("%s NOTE kit receipt flag missing on a revisit (tidewell %s, rime %s)" % [TAG, t1["kit_flag"], r2["kit_flag"]])
-	for pid: String in r0["pct"]:
-		if float((r2["pct"] as Dictionary).get(pid, 0.0)) < float(r0["pct"][pid]) - 1e-9:
+	for pid: String in t0["pct"]:
+		if float((t1["pct"] as Dictionary).get(pid, 0.0)) < float(t0["pct"][pid]) - 1e-9:
 			_fail("stored share of %s dropped" % pid)
-	print("%s round trip: Rime robots %d/%d, Tidewell robots %d, Rime wallet %+.0f, Tidewell wallet %.0f, Rime survey %s -> %s" % [
-		TAG, r0["robots"], r2["robots"], t1["robots"], float(r2["wallet_cubes"]) - float(r0["wallet_cubes"]), t1["wallet_cubes"], str(r0["survey"]), str(r2["survey"])])
+	if Vector2i(t1["survey"]).x < Vector2i(t0["survey"]).x:
+		_fail("Tidewell survey dropped %s -> %s" % [str(t0["survey"]), str(t1["survey"])])
+	print("%s round trip: Tidewell robots %d->%d wallet %.0f->%.0f survey %s->%s; Rime robots %d->%d wallet %.0f->%.0f (kit at first arrival %+.0f) survey %s->%s; flights %d" % [
+		TAG, t0["robots"], t1["robots"], t0["wallet_cubes"], t1["wallet_cubes"], str(t0["survey"]), str(t1["survey"]),
+		r0["robots"], r2["robots"], r0["wallet_cubes"], r2["wallet_cubes"], float(r0["wallet_cubes"]) - float(t0["wallet_cubes"]),
+		str(r0["survey"]), str(r2["survey"]), r2["flights"]])
 
 
 ## Per base: counted cells, dirty, dirty land Lumi can reach on foot (not water, not locked, not
