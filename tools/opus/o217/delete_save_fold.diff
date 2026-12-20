@@ -1,0 +1,15 @@
+diff --git a/autoload/SaveManager.gd b/autoload/SaveManager.gd
+index d4a4bc88..086de710 100644
+--- a/autoload/SaveManager.gd
++++ b/autoload/SaveManager.gd
+@@ -372,8 +372,8 @@ func delete_save(s: int = -1) -> void:
+ 	var dir: String = path.get_base_dir()
+ 	if DirAccess.dir_exists_absolute(dir):
+ 		for nm: String in DirAccess.get_files_at(dir):  # or the erased game comes back from an older copy
+-			var ext: String = nm.trim_prefix(path.get_file())
+-			if ext != nm and (ext in [".tmp", BACKUP_EXT, BROKEN_EXT] or (ext.begins_with(".v") and ext.substr(2).is_valid_int())):
++			var ext: String = nm.to_lower().trim_prefix(path.get_file())  # [O217] a folding disk's other spelling is the same file
++			if ext != nm.to_lower() and (ext in [".tmp", BACKUP_EXT, BROKEN_EXT] or (ext.begins_with(".v") and ext.substr(2).is_valid_int())):
+ 				DirAccess.remove_absolute(dir.path_join(nm))
+ 	if FileAccess.file_exists(path):
+ 		DirAccess.remove_absolute(path)
