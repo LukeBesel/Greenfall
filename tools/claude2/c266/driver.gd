@@ -54,9 +54,18 @@ func _world() -> Node:
 func _run() -> void:
 	var t := 0.0
 	var w: Node = null
+	var pressed := false
 	while w == null:
 		await get_tree().create_timer(0.5, true, false, true).timeout
 		t += 0.5
+		# C270 title path: boot to the real title (no --orbit) and press Continue as a player does.
+		var sc := get_tree().current_scene
+		if DevHooks.has("c270-title") and not pressed and sc != null and sc.has_method("_on_continue") and t > 3.0:
+			pressed = true
+			var sv: Dictionary = sc.get("_save")
+			print("%s C270 title: continue save empty=%s current world=%d planet=%d slot=%d has_save=%s" % [TAG, str(sv.is_empty()),
+				CradleMode.current_index(), Homeward.current_planet(), SaveManager.slot, SaveManager.has_save()])
+			sc.call("_on_continue")
 		w = _world()
 		if t > 900.0:
 			_check(false, "no world after 900 s")
