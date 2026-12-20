@@ -1,0 +1,226 @@
+diff --git a/robots/sphere/sphere_crew.gd b/robots/sphere/sphere_crew.gd
+index 04ff7da..e0b5de0 100644
+--- a/robots/sphere/sphere_crew.gd
++++ b/robots/sphere/sphere_crew.gd
+@@ -53,6 +53,13 @@ var planet_id: String = "verdance"
+ var visuals: bool = true
+ ## Seconds between far-crew steps (records are cheap; a step can be any length).
+ var far_every: float = 0.25
++## [X005] Far robots take turns: split by roster slot into this many groups, one group every
++## far_every / far_turns seconds, so no frame steps the whole far crew (F094, O251). Each robot
++## still steps about once per far_every and is handed all the time since its own last step.
++var far_turns: int = 4
++## [X005] Past this many far robots per turn, more turns (up to FAR_TURNS_MAX). 0: fixed far_turns.
++var far_per_turn: int = 240
++const FAR_TURNS_MAX := 16
+ var units: Array[Dictionary] = []
+ var bales: Array[Dictionary] = []  # {id, cell, value, claimed}
+ ## Painted Command zones: role -> {cell: true}. Empty = the whole hub region.
+@@ -99,6 +106,18 @@ var zone_n: Dictionary = {}
+ var _paint_added: Dictionary = {}
+ var _assign_dirty: bool = true
+ var _assign_t: float = 0.0
++## [X022] Idle far robots at a base with no work left move to the nearest base that still has
++## work (the rocket carries them, as transfer()). Skimmers never move: they serve the water
++## nearest their spawn base. Painted-zone robots and visible robots stay. Bounded per pass.
++var relocate: bool = true
++const RELOC_EVERY_S := 10.0
++const RELOC_PER_PASS := 4
++const RELOC_IDLE_S := 30.0
++const RELOC_MIN_CELLS := 6.0  # reachable dirty cells per cleaner the destination must still have
++var _reloc_t: float = 0.0
++var _idle_since: Dictionary = {}  # slot -> crew time it was first seen idle (runtime, not saved)
++var relocations: int = 0  # runtime count, for probes
++var reloc_ride_s: float = 0.0  # runtime: seconds of rides handed out, for probes
+ const ASSIGN_EVERY_S: float = 0.4
+ ## [v8bot] Robots ranked by travel distance to a zone: only this many past n are routed (the rest by
+ ## straight distance), so a Fabricator fleet stays cheap.
+@@ -121,6 +140,10 @@ var _left: Dictionary = {}  # cell -> work target (junk left 0..1) while robots
+ var _skip: Dictionary = {}  # cell -> time it may be claimed again
+ var _bale_seq: int = 0
+ var _far_acc: float = 0.0
++var _far_next: int = 0  # [X005] the group whose turn is next
++var _far_due: int = 0  # [X005] groups due this frame, from _far_first on
++var _far_first: int = 0
++var _far_k: int = 1  # [X005] groups in the current round
+ var _t: float = 0.0
+ var _next_delivery_fx := 0.0
+ var _report_done: bool = false
+@@ -230,6 +253,7 @@ func spawn(type_id: String, tier: int, cell: int, hub: int = -1, p_name: String
+ 	# Transfers keep the same roster entry. Continue spawns every saved
+ 	# worker in order, so its slot is stable even when two names match.
+ 	u["slot"] = units.size()
++	u["far_t"] = _t  # [X005] crew time of this robot's last far step (not saved)
+ 	units.append(u)
+ 	_first_jobs[u.slot] = true
+ 	_assign_dirty = true  # [v8bot] a new robot may be one of a zone's nearest
+@@ -1035,6 +1059,96 @@ func transfer(u: Dictionary, hub: int) -> void:
+ 	greet(u)
+ 
+ 
++## [X022] Work left at a base: reachable dirty cells (cleaners) and bales its haulers can take.
++func _reloc_work(h: int, cache: Dictionary) -> Dictionary:
++	if cache.has(h):
++		return cache[h]
++	var w := {"cells": 0.0, "bales": bales_waiting(h, 60)}
++	if _free_target(h, h, region_m(), "clean") >= 0:
++		var cut: Array = _islands.get(h, [])
++		var n := 0
++		for c: int in SphereWork.region(grid, cells, h, SiteManager.REGION_RINGS if _surveys.has(h) else rings):
++			if cells.is_dirty(c) and not _claimed.has(c):
++				n += 1
++		for c: int in cut:
++			if cells.is_dirty(c):
++				n -= 1
++		w["cells"] = float(maxi(n, 1))
++	cache[h] = w
++	return w
++
++
++## [X022] One pass: robots idle for RELOC_IDLE_S at a base with nothing left go to the nearest
++## base (by yard distance) whose work per robot of their role is still worth the trip.
++func _relocate_idle() -> void:
++	if depot_points.size() < 2:
++		return
++	var staff := {}
++	for u: Dictionary in units:
++		var team: Dictionary = staff.get(int(u["hub"]), {"clean": 0, "haul": 0})
++		if team.has(str(u["role"])):
++			team[str(u["role"])] += 1
++		staff[int(u["hub"])] = team
++	var work := {}
++	var seen := {}
++	var moved := 0
++	for u: Dictionary in units:
++		var role := str(u["role"])
++		var src := int(u["hub"])
++		if u["bot"] != null or not role in ["clean", "haul"] or str(u["mode"]) != "idle" or int(u["job"]) >= 0 \
++				or int(u["bale"]) >= 0 or float(u["hopper"]) > 0.0 or not (u["carry"] as Array).is_empty() \
++				or is_same(u, rescue) or is_called(u) or not depot_points.has(src):
++			continue
++		if not str(u.get("idle", "")) in (["zone clean", "islands"] if role == "clean" else ["no bales"]):
++			continue
++		var slot := int(u["slot"])
++		seen[slot] = true
++		if not _idle_since.has(slot):
++			_idle_since[slot] = _t
++			continue
++		if moved >= RELOC_PER_PASS or _t - float(_idle_since[slot]) < RELOC_IDLE_S:
++			continue
++		var here_w := _reloc_work(src, work)
++		if (role == "clean" and float(here_w["cells"]) > 0.0) or (role == "haul" and int(here_w["bales"]) > 0):
++			continue
++		var best := -1
++		var best_d := INF
++		for hv: Variant in depot_points:
++			var h := int(hv)
++			if h == src:
++				continue
++			var team: Dictionary = staff.get(h, {"clean": 0, "haul": 0})
++			var w := _reloc_work(h, work)
++			var ok: bool
++			if role == "clean":
++				ok = float(w["cells"]) / float(int(team["clean"]) + 1) >= RELOC_MIN_CELLS
++			else:
++				ok = int(w["bales"]) > 2 * int(team["haul"]) or (int(team["clean"]) > int(team["haul"]) and float(w["cells"]) > 0.0)
++			var d := grid.distance_m(src, h)
++			if ok and d < best_d:
++				best = h
++				best_d = d
++		if best < 0:
++			continue
++		transfer(u, best)
++		relocations += 1
++		moved += 1
++		_idle_since.erase(slot)
++		staff[src][role] -= 1
++		var dst_team: Dictionary = staff.get(best, {"clean": 0, "haul": 0})
++		dst_team[role] += 1
++		staff[best] = dst_team
++		work.erase(best)  # its per-robot share changed; recount lazily
++		if u["bot"] == null:
++			# Far and unseen: it rides for the trip's length, then starts like any idle robot.
++			u["mode"] = "idle"
++			u["rescan"] = best_d * 1.3 / maxf(float((u["rec"] as Dictionary).get("speed", 3.0)), 0.5)
++			reloc_ride_s += float(u["rescan"])
++	for k: Variant in _idle_since.keys():
++		if not seen.has(k):
++			_idle_since.erase(k)
++
++
+ ## Moves up to `n` robots of `type_id` ("" = any type) from one hub to another. Returns how many.
+ func transfer_some(from_hub: int, to_hub: int, n: int, type_id: String = "") -> int:
+ 	var moved: int = 0
+@@ -2047,12 +2161,11 @@ func tick(delta: float) -> void:
+ 	if _assign_dirty and _t >= _assign_t:  # [v8bot]
+ 		_assign_t = _t + ASSIGN_EVERY_S
+ 		_assign_zones()
++	if relocate and _t >= _reloc_t:  # [X022]
++		_reloc_t = _t + RELOC_EVERY_S
++		_relocate_idle()
+ 	_refresh_swarm_obstacles(delta)
+-	_far_acc += delta
+-	var far_step: bool = _far_acc >= far_every
+-	var far_dt: float = _far_acc
+-	if far_step:
+-		_far_acc = 0.0
++	_far_turn(delta)
+ 	for u: Dictionary in units:
+ 		var near: bool = u["bot"] != null
+ 		if is_same(u, rescue):
+@@ -2070,7 +2183,11 @@ func tick(delta: float) -> void:
+ 				_think(u, delta)
+ 				_update_centre(u)
+ 				continue
+-		if not far_step:
++		if _far_due == 0 or (int(u.get("slot", 0)) % _far_k - _far_first + _far_k) % _far_k >= _far_due:
++			continue
++		var far_dt: float = _t - float(u.get("far_t", _t - far_every))
++		u["far_t"] = _t
++		if far_dt <= 0.0:
+ 			continue
+ 		SphereCrewSim.advance(u["rec"], far_dt, surface.radius)
+ 		_think(u, far_dt)
+@@ -2081,6 +2198,25 @@ func tick(delta: float) -> void:
+ 		_yard_drive.update(self)
+ 
+ 
++## [X005] Which far groups step this frame: _far_due groups from _far_first (0: none). A round of
++## _far_k turns spans far_every (or _far_k frames if longer), so at 60 fps one group a frame; a
++## long frame steps every group that came due in it (all of them past far_every, as before).
++## The group count is set at the start of a round from the far crew's size.
++func _far_turn(delta: float) -> void:
++	if _far_next == 0:
++		_far_k = maxi(1, far_turns)
++		if far_per_turn > 0:
++			_far_k = clampi(ceili(float(units.size() - _near_n) / float(far_per_turn)), _far_k, maxi(_far_k, FAR_TURNS_MAX))
++	_far_acc += delta
++	var turn: float = far_every / float(_far_k)
++	_far_first = _far_next
++	_far_due = mini(_far_k, int(_far_acc / turn))
++	if _far_due == 0:
++		return
++	_far_acc = 0.0  # as before: the remainder is not carried (each robot's own clock keeps its time)
++	_far_next = (_far_next + _far_due) % _far_k
++
++
+ ## Manually advance every robot as a far record (dev and tests: a crew with no frame loop).
+ func run_far(seconds: float, step_s: float = 1.0) -> void:
+ 	var left: float = seconds
+@@ -2092,6 +2228,8 @@ func run_far(seconds: float, step_s: float = 1.0) -> void:
+ 			if u["bot"] == null:
+ 				SphereCrewSim.advance(u["rec"], dt, surface.radius)
+ 				_think(u, dt)
++	for u: Dictionary in units:
++		u["far_t"] = _t  # [X005] run_far already handed this time on
+ 
+ 
+ ## Demote the farthest near robots while there are more than max_near.
+@@ -2178,6 +2316,7 @@ func _demote(u: Dictionary) -> void:
+ 	u["rec"] = SphereCrewSim.demote(b)
+ 	(u["rec"] as Dictionary)["cell"] = keep_cell
+ 	u["bot"] = null
++	u["far_t"] = _t  # [X005] it thought every frame while near; far time starts now
+ 	_near_n -= 1
+ 	if streamer:
+ 		streamer.remove_centre("bot:" + str(u["name"]))
