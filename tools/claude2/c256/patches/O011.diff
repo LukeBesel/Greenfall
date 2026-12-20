@@ -1,0 +1,53 @@
+diff --git a/systems/cradle_mode.gd b/systems/cradle_mode.gd
+index 85d97fa..89d0280 100644
+--- a/systems/cradle_mode.gd
++++ b/systems/cradle_mode.gd
+@@ -641,6 +641,7 @@ static func switch_world(i: int, tree: SceneTree = null) -> bool:
+ 	CampaignParts.leave_in_memory()
+ 	var carry: Dictionary = _carry_flags()
+ 	var origin := current_index()
++	set_aside_cut_landing(i)  # [O011]
+ 	_p()["current"] = i
+ 	apply_current()
+ 	if SaveManager.has_save():
+@@ -659,6 +660,31 @@ static func switch_world(i: int, tree: SceneTree = null) -> bool:
+ 	return true
+ 
+ 
++## [O011] A later world whose first arrival checkpoint was cut off mid-write
++## keeps only an unreadable .tmp: the world was never left (no last_unix), no
++## Parts receipt names its slot, and it has no save or backup. has_save() still
++## counted that .tmp, so the rocket and the world list refused the planet for
++## good. Move it aside as .broken so the landing is prepared again, exactly
++## like a landing that never wrote anything. Every other unreadable slot keeps
++## refusing (tests/test_profiles.gd test_unreadable_destination_...).
++static func set_aside_cut_landing(i: int) -> bool:
++	if i <= 0 or i >= worlds().size():
++		return false
++	var w: Dictionary = worlds()[i]
++	var slot := int(w.get("slot", -1))
++	if slot < 0 or slot == LEGACY_CHALLENGE_SLOT or w.has("last_unix") \
++			or slot in CampaignParts.receipt(_p()).get("slots", []):
++		return false
++	var path := SaveManager.slot_path(slot)
++	if FileAccess.file_exists(path) or FileAccess.file_exists(path + SaveManager.BACKUP_EXT) \
++			or not FileAccess.file_exists(path + ".tmp") or not SaveManager.read_world(path).is_empty():
++		return false
++	DirAccess.remove_absolute(path + SaveManager.BROKEN_EXT)
++	DirAccess.rename_absolute(path + ".tmp", path + SaveManager.BROKEN_EXT)
++	push_warning("[save] %s: a first landing cut off mid-write, kept as %s; the landing starts again" % [path.get_file(), (path + SaveManager.BROKEN_EXT).get_file()])
++	return true
++
++
+ ## Leaves the district: its nodes stop processing first (no stray physics frames on old state).
+ static func _change_scene(tree: SceneTree) -> void:
+ 	if tree == null:
+@@ -683,6 +709,8 @@ static func select_world(i: int) -> bool:
+ 	var slot := int(worlds()[i].get("slot", 0))
+ 	if slot == LEGACY_CHALLENGE_SLOT:
+ 		return false
++	if slot != SaveManager.slot:
++		set_aside_cut_landing(i)  # [O011]
+ 	if slot != SaveManager.slot and SaveManager.has_save(slot) and SaveManager.read_world(SaveManager.slot_path(slot)).is_empty():
+ 		return false
+ 	var carry: Dictionary = {}

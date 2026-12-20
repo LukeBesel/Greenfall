@@ -784,6 +784,10 @@ func _swap(cfg: String) -> String:
 	return ", ".join(errs)
 
 
+func _has(rel: String, method: String) -> bool:
+	return (load("res://" + rel) as GDScript).source_code.contains("func " + method + "(")
+
+
 func _write_out() -> void:
 	var out: String = OS.get_environment("C256_OUT")
 	if out == "":
@@ -830,7 +834,7 @@ func test_replay_matches_the_pinned_table() -> void:
 		if variants != "":
 			var err: String = _swap(cfg)
 			_row("swap", "ok" if err == "" else "BLOCKED-" + err, "has settle_paid_drive %s, set_aside_cut_landing %s" % [
-				Homeward.has_method("settle_paid_drive"), CradleMode.has_method("set_aside_cut_landing")])
+				_has("systems/homeward.gd", "settle_paid_drive"), _has("systems/cradle_mode.gd", "set_aside_cut_landing")])
 			if err != "":
 				continue
 		_run_all()
