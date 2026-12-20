@@ -1,0 +1,323 @@
+extends Node
+## C261 block driver (see probe.gd). Production calls only, except the lines printed as
+## "[c261] force": those are the fixture's forced state and are named in the report.
+
+const TIDEWELL := 2
+const TAG := "[c261]"
+
+var _mode := "stage"
+var _phase := "boot"
+var _t := 0.0
+var _pct := 0.14
+var _spread := "bases"
+var _hop_to := -1
+var _fails: Array[String] = []
+# watch mode
+var _watch_t := 0.0
+var _last_counts := Vector2i(-1, -1)
+var _start_game := -1.0
+var _clear_times: Array[float] = []
+var _by_lumi := 0
+var _quit_pct := 0.0
+var _quit_after := 0.0
+var _salt0 := 0.0
+var _sales := 0
+var _bales0 := 0
+var _crossed := {}
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	for a: String in OS.get_cmdline_user_args():
+		if a.begins_with("--c261-mode="):
+			_mode = a.get_slice("=", 1)
+		elif a.begins_with("--c261-pct="):
+			_pct = float(a.get_slice("=", 1))
+		elif a.begins_with("--c261-spread="):
+			_spread = a.get_slice("=", 1)
+		elif a.begins_with("--c261-hop="):
+			_hop_to = int(a.get_slice("=", 1))
+		elif a.begins_with("--c261-quit-pct="):
+			_quit_pct = float(a.get_slice("=", 1))
+		elif a.begins_with("--c261-quit-after="):
+			_quit_after = float(a.get_slice("=", 1))
+	print("%s driver mode=%s pct=%.4f spread=%s" % [TAG, _mode, _pct, _spread])
+
+
+func _world() -> Node:
+	var s := get_tree().current_scene
+	if s == null:
+		return null
+	var os_ := OrbitSites.of(s)
+	return s if os_ != null and os_.sm != null and s.get("patch") != null else null
+
+
+func _ready_world(w: Node) -> bool:
+	return w != null and not bool(w.get("launching")) and not OrbitSites.of(w).hop.flying \
+		and not bool(get_tree().root.get_node("SaveManager").call("in_flight")) and not Loader.active
+
+
+func _gt() -> float:
+	return float(GameState.stats.get("time_played", 0.0))
+
+
+func _fail(msg: String) -> void:
+	_fails.append(msg)
+	print("%s FAIL %s" % [TAG, msg])
+
+
+func _finish() -> void:
+	print("%s %s (%d fails)" % [TAG, "PASS" if _fails.is_empty() else "FAIL", _fails.size()])
+	set_process(false)
+	Engine.time_scale = 1.0
+	get_tree().quit(0 if _fails.is_empty() else 1)
+
+
+func _process(delta: float) -> void:
+	_t += delta
+	if _mode == "watch":
+		_watch(delta)
+		return
+	var w := _world()
+	match _phase:
+		"boot":
+			if _ready_world(w) and _t > 5.0 and Homeward.current_planet() == 0:
+				print("%s Verdance up; flying to Tidewell (production first arrival)" % TAG)
+				_phase = "flying"
+				_t = 0.0
+				# As O061: skip Verdance and Ochre. The route flag only gates the first Ochre launch and
+				# is not carried; the Baler is the one Lumi tool every campaign buys on Verdance.
+				print("%s force: erase verdance_repair_route, travel_upgrades.baler=1" % TAG)
+				GameState.flags.erase("verdance_repair_route")
+				var tu: Dictionary = CradleMode.profile.get("travel_upgrades", {})
+				tu["baler"] = 1
+				CradleMode.profile["travel_upgrades"] = tu
+				if not Homeward.travel_to_planet(TIDEWELL, get_tree()):
+					_fail("travel_to_planet refused")
+					_finish()
+			elif _t > 900.0:
+				_fail("timed out booting")
+				_finish()
+		"flying":
+			if _ready_world(w) and Homeward.current_planet() == TIDEWELL and _t > 3.0:
+				_phase = "settle"
+				_t = 0.0
+			elif _t > 1200.0:
+				_fail("timed out flying")
+				_finish()
+		"settle":
+			if _t > 8.0:
+				_phase = "staging"
+				_stage(w)
+		"staging", "hopping":
+			pass
+
+
+func _stage(w: Node) -> void:
+	var sites := OrbitSites.of(w)
+	var sm: SiteManager = sites.sm
+	var hp: HubPurpose = sites.purpose
+	var fleet := w.get("fleet") as SphereFleet
+	var so: Node = w.get("orbit")
+	var planet := sm.planet_id
+	print("%s landed on %s, counts %s, crew %d" % [TAG, planet, str(sm.live_counts()), fleet.robot_total()])
+	# 1. Money for the forced purchases (production purchase calls, wallet reset afterwards).
+	print("%s force: wallet top-up for staged purchases" % TAG)
+	GameState.add_currency("cubes", BigNum.from_float(5.0e7))
+	GameState.add_currency("parts", BigNum.from_float(5.0e4))
+	var hub := w.get("hub") as Hub
+	while hub and hub.level < 3:
+		if not hub.upgrade():
+			_fail("hub.upgrade refused at level %d" % hub.level)
+			break
+	print("%s base level %d" % [TAG, hub.level if hub else -1])
+	# Rocket tier for six bases (the earned route bought these; production upgrade, needs research for Mk+).
+	while RocketTiers.hub_limit() < HubPlan.main_total(planet) and RocketTiers.tier() < RocketTiers.max_tier():
+		if not RocketTiers.upgrade():
+			print("%s force: RocketTiers.upgrade refused (%s); setting the tier flag" % [TAG, RocketTiers.blocker()])
+			var nt := RocketTiers.tier() + 1
+			GameState.flags["rocket_tier"] = nt
+			GameState.stats["rocket_tier"] = nt
+	print("%s rocket tier %d (keeps %d bases)" % [TAG, RocketTiers.tier(), RocketTiers.hub_limit()])
+	# 2. Crew as tidewell_crew10 (handoff): kit 3 Scoopies + 2 Haul Bugs, a Dredger, 3 Scoopies, 1 Haul Bug.
+	for t: String in ["dredger", "scoopie", "scoopie", "scoopie", "haulbug"]:
+		var r: Variant = fleet.build(t, Vector3.ZERO)
+		if r == null:
+			var why := fleet.build_block_reason(t)
+			print("%s force: fleet.build(%s) refused (%s); spawn_kit instead" % [TAG, t, why])
+			if fleet.spawn_kit(t, "C261-%s" % t).is_empty():
+				_fail("could not add %s" % t)
+	print("%s crew %d (%s)" % [TAG, fleet.robot_total(), str({"scoopie": fleet.count("scoopie"), "haulbug": fleet.count("haulbug"), "dredger": fleet.count("dredger")})])
+	# 3. Every main base woken (free wake = forced; the earned route paid each one).
+	var mains: Array = []
+	for e: Dictionary in HubPlan.entries(planet):
+		var s: int = int(e["site"])
+		if HubPlan.is_main(planet, s) and not HubPlan.is_home(planet, s):
+			mains.append([int(e.get("order", 99)), s, str(e.get("name", ""))])
+	mains.sort()
+	print("%s force: free wake of main bases %s" % [TAG, str(mains)])
+	for m: Array in mains:
+		if not HubPlan.woken(int(m[1])):
+			hp.wake(int(m[1]), true)
+	print("%s bases %d/%d" % [TAG, HubPlan.restored_main(planet), HubPlan.main_total(planet)])
+	if HubPlan.restored_main(planet) != HubPlan.main_total(planet):
+		_fail("not every main base awake")
+	# 4. Stats the card needs that cleaning does not write.
+	GameState.stats["cubes_cashed"] = maxi(3, int(GameState.stats.get("cubes_cashed", 0)))
+	for key: String in ["hubs_seen", "hubs_woken"]:
+		GameState.stats[key] = maxi(mains.size(), int(GameState.stats.get(key, 0)))
+	print("%s force: stats.cubes_cashed>=3, hubs_seen/hubs_woken>=%d (the earned route flew to and woke each)" % [TAG, mains.size()])
+	# 5. Clean counted cells to the exact share.
+	var counts := sm.live_counts()
+	var need: int = ceili(_pct * float(counts.y) - 1e-6)
+	var hubs: Array[int] = [0]
+	if _spread == "bases":
+		for m: Array in mains:
+			hubs.append(int(m[1]))
+	var queues: Array = []
+	for h: int in hubs:
+		queues.append(_ring_order(sm, h))
+	var cleaned := 0
+	var k := 0
+	var guard := 0
+	var lists := {}
+	while sm.planet_counts().x < need and guard < 200000:
+		guard += 1
+		var q: Array = queues[k % queues.size()]
+		k += 1
+		if q.is_empty():
+			if queues.all(func(x: Array) -> bool: return x.is_empty()):
+				break
+			continue
+		var c: int = q.pop_front()
+		if not sm.counts_for_pct(c, sm.all_regions_count()) or not sm.cells.is_dirty(c):
+			continue
+		cleaned += LifeDev.clean_cells(so, PackedInt32Array([c]), 1)
+		lists[hubs[(k - 1) % hubs.size()]] = int(lists.get(hubs[(k - 1) % hubs.size()], 0)) + 1
+	counts = sm.planet_counts()
+	print("%s force: cleaned %d cells nearest-first round hubs %s (%s); survey %d/%d = %.4f (need %d)" % [
+		TAG, cleaned, str(hubs), str(lists), counts.x, counts.y, float(counts.x) / maxf(1.0, counts.y), need])
+	# 6. Hop to the last main yard (production hop), like the earned save at Bell Moorings.
+	var dest: int = _hop_to if _hop_to >= 0 else (int(mains[-1][1]) if not mains.is_empty() else 0)
+	_phase = "hopping"
+	if dest != sites.rocket_site():
+		print("%s hopping to site %d" % [TAG, dest])
+		var ok: bool = await sites.hop_to(dest)
+		if not ok:
+			_fail("hop to %d refused" % dest)
+	await get_tree().create_timer(6.0).timeout
+	# 7. Wallet as the earned tidewell_6_restarted save (handoff): 43,386 Salt, 12,013 Parts.
+	print("%s force: wallet set to 43386 Salt, 12013 Parts (handoff tidewell_6_restarted)" % TAG)
+	_set_wallet("cubes", 43386.0)
+	_set_wallet("parts", 12013.0)
+	var ob: Variant = w.get("objectives")
+	var cur: Dictionary = {}
+	for i: int in 90:  # the card advances one step at a time (Objectives NEXT_DELAY_S)
+		await get_tree().create_timer(1.0).timeout
+		cur = ob.call("current") if ob else {}
+		if str(cur.get("id", "")) == "tw_pct25" or not (_pct >= 0.14 and _pct < 0.15):
+			break
+	_set_wallet("cubes", 43386.0)
+	counts = sm.planet_counts()
+	print("%s checkpoint: site %d, rocket_site %d, card %s, survey %d/%d=%.4f, crew %d, Salt %.0f, Parts %.0f, game %.1f min" % [
+		TAG, hp.site, sites.rocket_site(), str(cur.get("id", "")), counts.x, counts.y, float(counts.x) / maxf(1.0, counts.y),
+		fleet.robot_total(), GameState.get_currency("cubes").to_float(), GameState.get_currency("parts").to_float(), _gt() / 60.0])
+	if str(cur.get("id", "")) != "tw_pct25" and _pct >= 0.14 and _pct < 0.15:
+		print("%s NOTE card is %s, not tw_pct25" % [TAG, str(cur.get("id", ""))])
+	if not SaveManager.save_game():
+		_fail("save refused")
+	SaveManager.finish_write()
+	await get_tree().create_timer(2.0).timeout
+	_finish()
+
+
+func _set_wallet(id: String, v: float) -> void:
+	var have := GameState.get_currency(id).to_float()
+	if have > v:
+		GameState.spend(id, BigNum.from_float(have - v))
+	elif have < v:
+		GameState.add_currency(id, BigNum.from_float(v - have))
+
+
+## Hub h's region cells, nearest the site centre first (ring order on the grid).
+func _ring_order(sm: SiteManager, h: int) -> Array:
+	if h >= sm.regions.size():
+		return []
+	var reg: PackedInt32Array = sm.regions[h]
+	var centre: int = int(sm.sites[h]["cell"])
+	var inreg := {}
+	for c: int in reg:
+		inreg[c] = true
+	var out: Array = []
+	var seen := {}
+	for r: int in range(0, 80):
+		var ring: PackedInt32Array = sm.grid.cells_around(centre, r)
+		for c: int in ring:
+			if inreg.has(c) and not seen.has(c):
+				seen[c] = true
+				out.append(c)
+		if seen.size() >= inreg.size():
+			break
+	return out
+
+
+# --- watch mode: an independent ledger beside any driver -------------------------------------------
+func _watch(delta: float) -> void:
+	var w := _world()
+	if not _ready_world(w):
+		return
+	var sites := OrbitSites.of(w)
+	var sm: SiteManager = sites.sm
+	if _start_game < 0.0:
+		if _t < 3.0:
+			return
+		_start_game = _gt()
+		_salt0 = GameState.get_currency("cubes").to_float()
+		_bales0 = int(GameState.stats.get("cubes_made", 0))
+		_last_counts = sm.live_counts()
+		var crew: SphereCrew = (w.get("fleet") as SphereFleet).crew
+		if crew:
+			crew.hub_bale_cashed.connect(func(_h: int, v: float) -> void:
+				if v > 0.0:
+					_sales += 1)
+		EventBus.hex_cleaned.connect(_on_clean)
+		print("%s watch start: survey %d/%d=%.4f, site %d, game %.1f min" % [TAG, _last_counts.x, _last_counts.y,
+			float(_last_counts.x) / maxf(1.0, _last_counts.y), sites.purpose.site, _start_game / 60.0])
+	_watch_t += delta
+	var c := sm.live_counts()
+	if c.x != _last_counts.x:
+		for i: int in maxi(0, c.x - _last_counts.x):
+			_clear_times.append(_gt() - _start_game)
+		_last_counts = c
+	var share := float(c.x) / maxf(1.0, float(c.y))
+	for p: int in [14, 15, 16, 20, 25, 30, 35]:
+		if share >= p / 100.0 - 1e-9 and not _crossed.has(p):
+			_crossed[p] = _gt() - _start_game
+			print("%s crossed %d%% at +%.1f game s (%d/%d), Salt %+.0f, bales %d, crew sales %d, Rime unlocked %s, leave_ready %s" % [
+				TAG, p, _crossed[p], c.x, c.y, GameState.get_currency("cubes").to_float() - _salt0,
+				int(GameState.stats.get("cubes_made", 0)) - _bales0, _sales, str(Homeward.unlocked(3)), str(Homeward.leave_ready(2))])
+	if _watch_t >= 30.0:
+		_watch_t = 0.0
+		print("%s +%.0f game s survey %d/%d=%.4f clears %d, Salt %+.0f, bales %d, crew sales %d, site %d" % [
+			TAG, _gt() - _start_game, c.x, c.y, share, _clear_times.size(), GameState.get_currency("cubes").to_float() - _salt0,
+			int(GameState.stats.get("cubes_made", 0)) - _bales0, _sales, sites.purpose.site])
+	if (_quit_pct > 0.0 and share >= _quit_pct) or (_quit_after > 0.0 and _gt() - _start_game >= _quit_after):
+		_summary()
+		_finish()
+
+
+func _on_clean(_c: int, _at: Vector3, _bonus: BigNum) -> void:
+	_by_lumi += 1
+
+
+func _summary() -> void:
+	var gaps: Array[float] = []
+	var prev := 0.0
+	for t: float in _clear_times:
+		gaps.append(t - prev)
+		prev = t
+	gaps.sort()
+	var longest: float = gaps[-1] if not gaps.is_empty() else 0.0
+	var med: float = gaps[gaps.size() / 2] if not gaps.is_empty() else 0.0
+	print("%s summary: %d survey clears (%d hex_cleaned events) in %.1f game s, median gap %.1f s, longest %.1f s, crossings %s" % [
+		TAG, _clear_times.size(), _by_lumi, _gt() - _start_game, med, longest, str(_crossed)])
