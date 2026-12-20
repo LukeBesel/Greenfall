@@ -71,3 +71,16 @@ Both lanes run from one coordinator, so this file aggregates Fable and Opus. God
 - C316 @ ab6596bf3 | latest: C319 / C320
 - Note: the 16:01 C231 and C301 SERIOUS lines repeat findings already logged at 15:41/15:52 (re-listed because the branch SHA moved; dedupe fixed).
 - Brief origin/codex/opus-brief-6762a034 @ af9de094b; docs/CLAUDE2_REPLY.md not present.
+
+## 2026-12-20 20:25 UTC | STOP (handoff)
+- Final window ran 15:25 to about 16:25 UTC, when the usage limit cut it off again. The next reset (20:20 UTC) came after Lucas's 20:00 UTC stop, so no further work was started. The coordinator pushed leftover report/test WIP for C206, C216, C241, C261, C266. Applied production diffs left uncommitted in local worktrees (C206, C226, C276, C306) were NOT pushed; each report describes its diff.
+- DONE: C231, C236, C246, C256, C261, C286, C291. PARTIAL: all other 17 blocks (see docs/claude2/HANDOFF.md for each open ID and next step).
+- SERIOUS (each has a test on its branch):
+  1. C233 world-slot save loss: a partial slot file like {"version":7} passes well_formed and replaces progress over a good .bak (claude2/C231 @ d26542824, fix proposed and tested).
+  2. C233 profile loss: one null/wrong-typed field in profile.save gives a new empty profile; old one gone after two saves (C231, fix proposed and tested).
+  3. C232 currency duplication on v4 saves: Signal Jammer at the current district refunded twice in drop_ledger (C231).
+  4. C308 save loss when the save file is locked (AV/cloud scanner): newer save left in .tmp, stale save preferred, autosave fails silently (claude2/C306 @ 4e9fb76e0; fix not yet tested).
+  5. C304 controller: mashing A on the Requests board after the last Claim closes and reopens the bench and buys an unseen upgrade (claude2/C301 @ 388c58b29).
+  6. C270 candidate: closing during a new planet's arrival hop leaves the new slot unsaved; confirmed loss on direct --orbit boot, title Continue path unverified (claude2/C266).
+  Also: C256 residual R2: a paid drive (1.2M cubes + 300 Parts) is lost after two faults even with all fixes (claude2/C256 @ cf1450670); proposed C256boot.diff removes the R1 losses.
+- Next: Codex/next session resumes each PARTIAL block from its report's open IDs. Nothing merged, no PRs.
