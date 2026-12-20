@@ -1,4 +1,4 @@
-# Claude 2 handoff (generated 2026-12-20T16:19Z from origin claude2/* branches)
+# Claude 2 handoff (generated 2026-12-20T16:29Z from origin claude2/* branches)
 
 Base 6762a03497ed4ea6f291029ba11f03225b569f63, Godot 4.7.2 headless, Linux container (4 cores, no GPU). Lanes: Fable 5.2 C201–C260, Opus 5.5 C261–C320.
 Run history: launched 05:25 UTC, cut off by the account usage limit ~05:50; resumed 10:25, cut off ~11:05; resumed 15:25 (final window, hard stop before 20:00 UTC).
@@ -138,7 +138,7 @@ Result:
 BLOCK STATUS: DONE
 - tests: tests/test_c2_246.gd 
 
-## C251 | claude2/C251-6762a034 @ 41cdfd567 (10 commits)
+## C251 | claude2/C251-6762a034 @ 239ec3b65 (11 commits)
 - C251–C255 | Campaign dependency proof
 - C251 Encode prerequisite edges from actual goals, flags and inventories
 - C252 Identify cycles reachable only after skipping optional dialogue
@@ -272,15 +272,16 @@ Result at base 6762a034 (native denial, forced state; `/tmp/c30x.log` lines):
 BLOCK STATUS: PARTIAL (C308 fix test open; C309, C310 not started)
 - tests: tests/test_c2_306.gd tests/test_c2_306_xdg.gd tests/test_c2_307.gd tests/test_c2_308.gd 
 
-## C311 | claude2/C311-6762a034 @ 1a3a2733c (9 commits)
+## C311 | claude2/C311-6762a034 @ f78b7417f (10 commits)
 - C311–C315 Long-session resource use
 - C311 Record retained nodes after repeated hub transitions
 Result: retained nodes after repeated hub transitions are all under `SphereJunkView` (+534 c1->c6, Node3D/MeshInstance3D/StaticBody3D/CollisionShape3D heaps and wrecks kept for cells passed over), the O053 item 4 mechanism, and they saturate as the route stops showing new cells (+341, +127, +1, +40, +28). Outside the junk view the tree is flat to within 5 nodes over 18 hops on a two-hub route; no static container rose (container_delta empty), no listener was added, nothing orphaned. The only non-junk change was `hub_purpose.gd` 8 -> 11 nodes at c6 (2 MeshInstance3D + 1 Node3D), one sample, classifier "noisy" (not a monotone climb). Two distinct far hubs per cycle (O053 used one), so this extends O053's single-route result; no new leak.
 - C312 Separate cache growth from leaked object references over identical loops
+Result (n=6, `run.sh planets6 --c2-mode=planets --c2-n=6 --c2-audit`, wall 791 s, evidence `evidence/planets6.txt`): of 41 audited static/autoload containers exactly one is not a cache: `Settings._text_binds` verdict `leak?` (entries 20,40,...,120 at home; 30,...,130 away: +20 per round trip, linear, dead=0 because the freed Label sits behind a WeakRef inside a lambda, see below). All others: cache (flat). Home samples: nodes 5644 x6, resources 2453 x6, orphans 0, listeners 341 -> 541 (+40/trip = 2 per bind), objects 18134 -> 18660 (+106/trip, linear), static 1410.1 -> 1429.3 MB (+3.9 MB/trip, linear). So: cache growth = none beyond first-visit fills; leaked references = Settings bind_text (known, O053 item 2); plus an unattributed +106 objects / +3.9 MB per trip that no audited container, node or resource explains (n=4 table below agrees).
 - C313 Measure retained audio players after cancelling story playback
 - C314 Count duplicate listeners after repeated world and title returns
 - C315 Deliver a small repeatable growth benchmark with false-positive bounds
-BLOCK STATUS: PARTIAL (C312 n>=5 rerun + object attribution open, C314 n>=5 + GUT test result open)
+BLOCK STATUS: PARTIAL (C312 attribution of +106 objects/trip open, C314 n>=5 + GUT test result open)
 - tests: tests/test_c2_312.gd tests/test_c2_313.gd tests/test_c2_314.gd tests/test_c2_315.gd 
 
 ## C316 | claude2/C316-6762a034 @ ab6596bf3 (9 commits)
