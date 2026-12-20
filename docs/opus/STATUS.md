@@ -167,3 +167,275 @@ Serious items for Codex first: **O011** progression blocker (a crash while the f
 | 05:42 | O201-O205 | in progress | opus/O201-6762a034 91d14b4 | 6762a034 | | | O046 thread |
 | 05:42 | O145 | in progress | opus/O145-6762a034 | 6762a034 | real game, towns whose cleanup the crew finished before Lumi lands | | O001 worker |
 Stopped threads with handoffs: O026-O030 (/mnt/project-files/opus/HANDOFF_O026-O030.md), O106 thread (/mnt/project-files/opus/HANDOFF_O106-thread_2026-12-20.md), O116 thread (above batch).
+
+
+## Batch 06:19 UTC (2026-12-20): Codex af9de09 read, consolidation for Codex, full branch index
+Last OPUS_REPLY read: codex/opus-brief-6762a034 @ af9de094 ("Claude 1 follow-up after O240"). C201-C320 left to Claude 2. No schedules, no fallback.
+New groups and owners (claims checked with ls-remote first): O241-O245 Verdance automatic hiring -> O041 thread; O246-O250 fleet size 16..392 -> O116 thread; O251-O255 stress 98..2000 -> O051 thread; O256-O260 return to Verdance after later tools vs never leaving -> this thread (claims pushed 06:2x).
+
+### Consolidation Codex asked for first (every link is an opus/* branch on 6762a034; production untouched on all)
+
+| Risk | ID | branch @ head | reproduction / regression test | integration diff |
+|---|---|---|---|---|
+| Clock-skew save rollback (Steam Cloud, clock set back) | O110 | opus/O110-6762a034 @ 15c99847 | tests/test_opus_110.gd | tools/opus/o110/o110.diff |
+| Same family: Steam Cloud per-file newest-wins mixes two PCs (drive owned unpaid / paid unowned) | O114 | opus/O114-6762a034 @ a926dd9a | tests/test_opus_114.gd | tools/opus/o114/steam_cloud_set_rule.diff |
+| Reward inflation: Garden Mode pick-up refund booked as income | O024 | opus/O024-6762a034 @ 3afc3a2c | tests/test_opus_024.gd | diff in docs/opus/O024.md (Codex accepted locally c3417122) |
+| Reward inflation: goal / Bloom / egg cube rewards booked as income, inflate request and event pay | O159 | opus/O159-6762a034 @ d6937ef2 | tests/test_opus_159.gd | 3-file diff in docs/opus/O159.md |
+| Duplication: Parts via title world picker (still present with O011+O012p1) | O029 | opus/O029-6762a034 @ 950e96ee | tests/test_opus_029.gd | tools/opus/o029/interaction/o029.diff (+ o011/o012p1 interaction diffs) |
+| Missing final Bloom: one-planet VerdanceEnding never calls Bloom.end_bloom (21,500 cubes unpaid, Core 0.99) | O184 | opus/O181-6762a034 @ aa584450 | tests/test_opus_184.gd | 4-file diff in docs/opus/O181.md |
+| Guide mismatch: "Back to X" card, beam on parked rocket (up to 11 km vs 3.3 km) | O080 | opus/O080-6762a034 @ cf251d8d | tests/test_opus_080.gd, tools/opus/o080/probe.gd | diff in docs/opus/O080.md |
+| Guide mismatch: route_hint quotes stored credit, map shows clean_share | O134 | opus/O134-6762a034 @ 89b31e8c | tests/test_opus_134.gd | one-hunk story_arc.gd diff in docs/opus/O134.md (with O069 per O131) |
+| Guide mismatch: card names an awake/optional town, NEXT STOP disagrees | O007/O142 | opus/O007-6762a034 @ 1edf11bf, opus/O142-6762a034 @ c770c26 | tests/test_opus_007.gd, tests/test_opus_142.gd, tests/test_opus_141.gd (legacy) | /mnt/project-files/opus/o007/o007_story_progress.patch |
+| Guide mismatch: bridge broken, Lumi east of the Wend, guide points at the river | O144 | opus/O144-6762a034 @ 7a96c206 | tools/opus/o144/guide_probe.gd (real game) | /mnt/project-files/opus/o144/o144_bellford.patch |
+| Guide mismatch: far last hex of a crew-cleaned town called "Too heavy. Buy Lift" | O145 | opus/O145-6762a034 @ 5e9410cb | tools/opus/o145/arrive_probe.gd (real game) | /mnt/project-files/opus/o145/o145_objectives.patch |
+| Command view performance with large painted regions | O056 | opus/O056-6762a034 @ edaf0a1c | tests/test_opus_056.gd, tools/opus/o056/bench.gd | tools/opus/o056/o056.diff |
+
+Other open serious items already flagged in earlier batches: O011 (cut slot .tmp locks planet, accepted locally), O135 drive duplication via slot.bak, O029 above.
+
+### New rows this batch
+
+| UTC | ID | state | branch and tested SHA | base | test counts and metric | risk or question | next action |
+|---|---|---|---|---|---|---|---|
+| 06:19 | O145 | reproduced, diff | opus/O145-6762a034 5e9410cb | 6762a034 | 28 real arrivals on 5 planets, 0 FAIL, right card at 0.00 s; ONE-hex-left at the current stop: "Too heavy. Buy Lift" at +2 s for a liftable hex 327-344 m out, beam to the rocket; patched beam holds 15 s; 268 neighbour tests identical | low; patch delays the real Too-heavy line while trash_beam has a target | Codex: take the one-line diff or widen _far_hex |
+| 06:19 | O051-O055 | ready (see handoff) | heads O051 adf6208, O052 0d639579, O053 5fee614, O054 6e5bd8d, O055 884a0e2 | 6762a034 | rows in /mnt/project-files/opus/HANDOFF_O051-O055_2026-12-20.md | | Codex review |
+| 06:19 | O201-O205 | O203 ready, rest bounded-pass | opus/O201-6762a034 1f22ac6 | 6762a034 | O201 replay 30/60/144 Hz conserves junk; O202 240 races single ownership; O204 64 robots 5-60 fps same cells; O205 no wall-clock progression | O203: WorldEvents._paused ignores Loader.active, events and countdown run behind the loading screen (>=1.8 s a load); one-line diff | Codex: O203 diff |
+| 06:19 | O131 | ready | opus/O131-6762a034 c1f0484 | 6762a034 | test_opus_131 5/5; fewest flights fresh->Mk VII = 8; card takes extra legs after Anvil in 76/81 pinned, 23/24 Codex-gate histories; O069 diff: 0 extra in 105 | | Codex: O069 diff + O134 hunk together |
+| 06:19 | O196-O200 | O196/O198/O199 reproduced, O197/O200 bounded-pass | O196 ab7c37e, O197 1b0a408, O198 f99f2ea, O199 c745176, O200 e2850db | 6762a034 | O196 14/48 tip x beat cells lose a first-use tip; O198 discovery stream silences Juno cue (24 finds = 282 s); O199 event banner keeps old Interact key after remap; O200 actionable card at 0 s on every later landing | diffs in each report (wren.gd, Subtitles.guide_ready 30 s fallback, events.gd 9 lines) | Codex review |
+| 06:19 | O111-O120, O156-O165 | all done; O114, O159 serious | table in /mnt/project-files/opus/HANDOFF_O111-O120_O156-O165.md | 6762a034 | O114 DUPLICATION/lost purchase via Steam Cloud per-file sync; O159 unearned cubes booked as income | see consolidation table | Codex: O114, O159 first |
+
+### Full branch index (every opus/O* branch on origin at this batch; state = the report's State line, blank where the report puts state in a table)
+
+| ID | branch @ head | state |
+|---|---|---|
+| O001 | opus/O001-6762a034 @ a0af946b | bounded-pass for progress gates, one guidance defect (F1) with a validated diff |
+| O002 | opus/O002-6762a034 @ 62a43d3f | ready (no lock; one silent-stranding defect with a validated diff) |
+| O003 | opus/O003-6762a034 @ a8e1d2f0 | bounded-pass (no card verb without a route), one landing check failing on base (below) |
+| O004 | opus/O004-6762a034 @ 4cf93bde | bounded-pass (101,148 cases, 0 mismatches) |
+| O005 | opus/O005-6762a034 @ ab58f5eb | bounded-pass (no blocker found; one non-blocking finding) |
+| O006 | opus/O006-6762a034 @ e9c312a4 | bounded-pass (nothing required is stranded behind an optional hub; one cost trap and two small notes |
+| O007 | opus/O007-6762a034 @ 1edf11bf | ready. One defect was reproduced in the real game and in a fixture. A one-hunk patch was validate |
+| O008 | opus/O008-6762a034 @ 3b3a4e38 | bounded-pass. A walkable recovery path exists from every base and the rocket's site to home on all fi |
+| O009 | opus/O009-6762a034 @ 8881d9eb | ready. Every order of final requirements opens the Homeward drive. An ending interrupted before i |
+| O010 | opus/O010-6762a034 @ 9e87e494 | bounded-pass (no new defect; one coupling with O031 that matters for the ending) |
+| O011 | opus/O011-6762a034 @ 4ee973e6 | reproduced + fix ready. Serious: progression blocker. |
+| O012 | opus/O012-6762a034 @ ccaed81d | reproduced + fix ready (part 1), part 2 needs a Codex decision |
+| O013 | opus/O013-6762a034 @ 85f10487 | bounded-pass for duplication and loss (no bale duplicated or lost, no payout made twice |
+| O014 | opus/O014-6762a034 @ 2caa5988 |  |
+| O015 | opus/O015-6762a034 @ 2b31854b | reproduced + fix ready (one finding), rest bounded-pass |
+| O016 | opus/O016-6762a034 @ fb09a43f | bounded-pass (no defect; one optional tidy-up diff) |
+| O017 | opus/O017-6762a034 @ 5c06d145 | bounded-pass (no defect found) |
+| O018 | opus/O018-6762a034 @ fc78ba34 |  |
+| O019 | opus/O019-6762a034 @ 5b13b60d |  |
+| O020 | opus/O020-6762a034 @ 611ca0b9 |  |
+| O021 | opus/O021-6762a034 @ 3b9fb64f | ready (reproduced on production calls; integration-ready patch validated in a disposable copy) |
+| O022 | opus/O022-6762a034 @ 741b0196 | bounded-pass on money, reproduced stall on guidance (no production edit proposed: the fix is a pa |
+| O023 | opus/O023-6762a034 @ 334f3504 | done (model only; no production change proposed) |
+| O024 | opus/O024-6762a034 @ 3afc3a2c | ready: one value-duplication defect reproduced on production calls, one-hunk patch validated in a |
+| O025 | opus/O025-6762a034 @ a88b9565 | done (measurement; no production change proposed) |
+| O026 | opus/O026-6762a034 @ f0147eef | ready (analysis and one small validated diff). Not a progression blocker. No save corruption or d |
+| O027 | opus/O027-6762a034 @ 48cafe93 | ready. Two defects were reproduced and minimized. One diff fixes both. It was |
+| O028 | opus/O028-6762a034 @ 05a4e03c | bounded-pass. No state with zero renewable income was found at any gate. One extreme recovery tim |
+| O029 | opus/O029-6762a034 @ 950e96ee | reproduced + fix ready (two defects, one fix of 10 lines, validated) |
+| O030 | opus/O030-6762a034 @ 47121fb2 | ready. No double counting, no unbounded cross-planet stacking and no reward that can be earned tw |
+| O031 | opus/O031-6762a034 @ 9d1222d9 | reproduced, fix ready (one defect; all other ledgers reconcile) |
+| O032 | opus/O032-6762a034 @ da944669 | bounded-pass on topology and routes; one geometry defect, fix ready |
+| O033 | opus/O033-6762a034 @ 3049c2af |  |
+| O034 | opus/O034-6762a034 @ b22a52f8 |  |
+| O035 | opus/O035-6762a034 @ ae9fdcfc | bounded-pass. No progression blocker, no save or duplication issue. One small guidance gap on Tid |
+| O036 | opus/O036-6762a034 @ 89bab384 | ready (defect reproduced in the real game, fix diff validated in a disposable copy) |
+| O037 | opus/O037-6762a034 @ 7bf3680a | ready (defect reproduced on base in the real game, fix diff validated in a disposable copy) |
+| O038 | opus/O038-6762a034 @ b65cc7ec | ready (one ledger defect reproduced on 6 of 7 runs on base, fix diff validated: 0 failures on the |
+| O039 | opus/O039-6762a034 @ 7ea2aaf2 | reproduced (one boundary defect with a validated diff; no duplicate or unassigned counted cell on |
+| O040 | opus/O040-6762a034 @ 6df4ef9c | reproduced, fix ready (two defects, neither loses the stored completion; core round trip passes) |
+| O041 | opus/O041-6762a034 @ 40635e03 | ready (two defects reproduced, minimized, fixed in a proposed diff; 279/279 neighbouring tests pa |
+| O042 | opus/O042-6762a034 @ 92c2580f | ready (no lost work or cargo; one replanning defect with a validated diff; one far-record risk do |
+| O043 | opus/O043-6762a034 @ c010c0b8 |  |
+| O044 | opus/O044-6762a034 @ 75d3e987 |  |
+| O045 | opus/O045-6762a034 @ 86ce78b0 |  |
+| O046 | opus/O046-6762a034 @ 7add25b3 | ready (two small accounting defects in the off-screen work account, minimized, one fix diff; owne |
+| O047 | opus/O047-6762a034 @ babad0a7 | ready (two low-severity dispatch defects, proposed diff validated) |
+| O048 | opus/O048-6762a034 @ 1012e354 | bounded-pass for cargo, Parts and reservations (no loss, no duplication, no stale claim in 976 se |
+| O049 | opus/O049-6762a034 @ 57be0ab0 |  |
+| O050 | opus/O050-6762a034 @ ea48eaf3 | ready. Reproduced on production calls. The diff below was validated in a disposable worktree of t |
+| O051 | opus/O051-6762a034 @ adf62081 | ready (bounded-pass on headless; Mac/GPU timing not measured) |
+| O052 | opus/O052-6762a034 @ 0d639579 | ready (measurements + cache-key audit done; two proposed diffs validated in a disposable copy) |
+| O053 | opus/O053-6762a034 @ 5fee6148 | ready (three retention leaks reproduced and fixed by a validated diff; one bounded growth with an opt |
+| O054 | opus/O054-6762a034 @ 6e5bd8d4 | ready (bounded-pass for crew searches; one real spike, already known as F093, reconfirmed and re- |
+| O055 | opus/O055-6762a034 @ 884a0e21 |  |
+| O056 | opus/O056-6762a034 @ edaf0a1c | ready (diff below; production code untouched on this branch) |
+| O057 | opus/O057-6762a034 @ b78c1a93 | ready (two small diffs below, validated in a disposable copy). No save corruption, no progression |
+| O058 | opus/O058-6762a034 @ 9cfdebd9 | bounded-pass (no orphan nodes, timers, tweens, duplicate callbacks, double saves or stale input h |
+| O059 | opus/O059-6762a034 @ 5db5e897 | ready (one rate-dependent arrival decision reproduced, minimized and fixed in a proposed diff tha |
+| O060 | opus/O060-6762a034 @ d74da7c1 | ready (game-logic accumulators: bounded-pass; float32 visual clocks: reproduced, diff validated i |
+| O061 | opus/O061-6762a034 @ 9bd91ddb | reproduced (affordability: bounded-pass; one card-stall defect F1 with a validated diff) |
+| O062 | opus/O062-6762a034 @ d7a391ad | reproduced (no progression blocker: every counted cell is reachable by Lumi; 146 |
+| O063 | opus/O063-6762a034 @ 97ec2811 | reproduced (D1, narrative/meter ordering, not a blocker) with a validated diff; main path bound |
+| O064 | opus/O064-6762a034 @ 23a85ffc | bounded-pass (no defect; one observation for O062/O065) |
+| O065 | opus/O065-6762a034 @ 06af2807 | reproduced (no blocker; one order-dependent price, one misleading crew message; diffs below) |
+| O066 | opus/O066-6762a034 @ adce201d | bounded-pass (nothing lost, duplicated or double-paid; one known rule gap re-confirmed on Rime; n |
+| O067 | opus/O067-6762a034 @ 10c4eb2a | bounded-pass. No unreachable boarding angle, no trap and no blocker. No production change propose |
+| O068 | opus/O068-6762a034 @ 3d593ca8 | bounded-pass. No duplication, loss, blocker or save fault was found, and no production change is |
+| O069 | opus/O069-6762a034 @ 8316763b | ready. No progression blocker. The final tool works in every history. Two guidance defects (F1, F |
+| O070 | opus/O070-6762a034 @ 4ddd6f13 | reproduced. No blocker. The real game confirms O069's F2: the card's circuit after the final tool |
+| O071 | opus/O071-6762a034 @ 56319579 | ready (one guidance defect with a validated diff; earned play bounded-pass) |
+| O072 | opus/O072-6762a034 @ 756298c9 |  |
+| O073 | opus/O073-6762a034 @ 801c8ccb | ready (no progression blocker; one guidance gap on Tidewell and Anvil with a validated one-line d |
+| O074 | opus/O074-6762a034 @ 016ad851 | reproduced (two low-severity lost-explanation bugs with validated two-line fixes). No progressi |
+| O075 | opus/O075-6762a034 @ 76b56363 | bounded-pass, fix proposed (ready for Codex review): no progression blocker, no save corruption, |
+| O076 | opus/O076-6762a034 @ ed057ed5 | bounded-pass (no stale target, no lost next step; one UX note for Codex, no diff) |
+| O077 | opus/O077-6762a034 @ 38fd7dfb | bounded-pass (no defect reproduced; no save corruption, duplication or progression blocker) |
+| O078 | opus/O078-6762a034 @ 59f06103 | reproduced + ready. Two defects reproduced with production calls; a fix is validated (patch below |
+| O079 | opus/O079-6762a034 @ 6b646924 | reproduced (3 permanent-loss paths), fix ready (validated diff below). No progression blocker |
+| O080 | opus/O080-6762a034 @ cf251d8d | ready. No lock and no money trap. One guidance defect (F1) with a validated diff. One unclear hin |
+| O081 | opus/O081-6762a034 @ 7f3f13e4 | ready (harness, test and tables done; two proposed diffs validated in a disposable copy) |
+| O082 | opus/O082-6762a034 @ 219ba80d | reproduced + ready (one defect, O082-1, with a validated diff). Everything else in the search spa |
+| O083 | opus/O083-6762a034 @ ea0f8b84 | bounded-pass (no defect; two design notes for Codex) |
+| O084 | opus/O084-6762a034 @ 51939605 | bounded-pass (no defect; no production diff proposed) |
+| O085 | opus/O085-6762a034 @ 4745fb02 | bounded-pass (no defect; no production diff proposed) |
+| O086 | opus/O086-6762a034 @ 4e36c76d | ready (mass conserved; two value defects with diffs, one question) |
+| O087 | opus/O087-6762a034 @ eaf9afc6 | bounded-pass (measured and modelled; one design question for Codex, D1; no save, duplication or p |
+| O088 | opus/O088-6762a034 @ aecf3bb3 | ready (defects reproduced on the real game; three proposed diffs validated in a disposable copy) |
+| O089 | opus/O089-6762a034 @ e2b4c66c | bounded-pass. No lost or duplicated cargo, bite, Parts, XP or money in any transition run. |
+| O090 | opus/O090-6762a034 @ ee3fdff8 | bounded-pass. No stacking bonus, no unearned variant, no double charge, no save corruption, no |
+| O091 | opus/O091-6762a034 @ 6d405cdc | reproduced (one 100%-completion blocker with a validated fix; one design question; one low-risk r |
+| O092 | opus/O092-6762a034 @ ee1cc9b4 | bounded-pass. No duplication, save corruption or progression blocker found. |
+| O093 | opus/O093-6762a034 @ cbedeb05 | reproduced (two small immediate-repeat defects, with a validated fix). There is no locked-song |
+| O094 | opus/O094-6762a034 @ b85e4c4e | bounded-pass. I found no defect: no double listen, no double spend, no song leaking into a librar |
+| O095 | opus/O095-6762a034 @ 4050ef38 | bounded-pass (no defect; one usability note) |
+| O096 | opus/O096-6762a034 @ 359f98cf | bounded-pass (no defect found; no production diff proposed) |
+| O097 | opus/O097-6762a034 @ 64595136 | bounded-pass, plus a ready reward-loss patch. No duplication, no save corruption and no progressi |
+| O098 | opus/O098-6762a034 @ f3a9c94f | bounded-pass. No progression blocker, save corruption or duplication found. One low-severity find |
+| O099 | opus/O099-6762a034 @ 83f69b05 | reproduced (two low-severity replay and save-skew defects, with validated diffs) and bounded-pa |
+| O100 | opus/O100-6762a034 @ e68017ad | reproduced + ready. One real dead-end hint (Night Ferry relic toasts), with a validated diff. No |
+| O101 | opus/O101-6762a034 @ b7b614a0 | bounded-pass. Searched 963 stalled traces plus 5 directed cases. No production defect found and n |
+| O102 | opus/O102-6762a034 @ e6f4e8cc | reproduced (3 defects, none a save-corruption, duplication or progression blocker) · fix diff |
+| O103 | opus/O103-6762a034 @ bd7dfedb | reproduced (minor; not a progression blocker, no save corruption or duplication) |
+| O104 | opus/O104-6762a034 @ f334b0f4 |  |
+| O105 | opus/O105-6762a034 @ 7544bb2f |  |
+| O106 | opus/O106-6762a034 @ 7e605789 | bounded-pass (no ownership or clearing bug found; one product question, one pacing observation) |
+| O107 | opus/O107-6762a034 @ 15a3e399 | reproduced (one low-severity ghost event) and bounded-pass (no impossible achievement or ghos |
+| O108 | opus/O108-6762a034 @ 9b0a7271 | bounded-pass for the active/away boundary (no double payment, no lost second); one small accounti |
+| O109 | opus/O109-6762a034 @ 0a4bf7ff | ready. Two display/affordability defects reproduced on production calls, with a 3-file diff valid |
+| O110 | opus/O110-6762a034 @ 15c99847 | reproduced (one save-rollback defect through Steam Cloud under a skewed or set-back clock, patch |
+| O111 | opus/O111-6762a034 @ 312fa340 | ready. Fix diff validated in a disposable copy: with it, two fresh-process runs agree on every co |
+| O112 | opus/O112-6762a034 @ a66f12c0 | bounded-pass (no shipped case mismatch, missing asset or fold collision on this SHA) plus one |
+| O113 | opus/O113-6762a034 @ 5f1f1d97 | ready (one shutdown defect reproduced; fix diff validated). No save corruption, duplication or |
+| O114 | opus/O114-6762a034 @ a926dd9a | ready — DUPLICATION (and its mirror, a lost purchase) reproduced through the production Steam |
+| O115 | opus/O115-6762a034 @ b8c2c709 | ready (four low-severity display defects reproduced; production diff validated). No save corrupti |
+| O116 | opus/O116-6762a034 @ 5c13dc05 | ready — no formatter call fails in any locale; one missing plural catalogue entry reproduced (t |
+| O117 | opus/O117-6762a034 @ 6c3ac059 | bounded-pass for the UI confirm paths tested (no double charge); ready for one latent system- |
+| O118 | opus/O118-6762a034 @ 0db131ec | ready (two fix diffs validated in an uncommitted copy; no save corruption, duplication or progres |
+| O119 | opus/O119-6762a034 @ 9290ae48 | bounded-pass (35 real-game cases + 6 unit cases; no lost or duplicated purchase, every case offer |
+| O120 | opus/O120-6762a034 @ 03f9d1bd | ready (suite built; every included counterexample fails on base, passes with its validated diff, |
+| O121 | opus/O121-6762a034 @ e6bf00ba | reproduced (classification) + ready (proposal diff validated in a disposable copy, needs a Co |
+| O122 | opus/O122-6762a034 @ 9c208744 | ready (prototype + tests committed; title-screen integration proposed as a validated diff, not co |
+| O123 | opus/O123-6762a034 @ 923a4464 | ready (prototype + tests pass on base; production diff validated in a disposable working copy, re |
+| O124 | opus/O124-6762a034 @ b52d7d5d | reproduced + fix ready (paid drive tiers lost on profile rollback; Parts and local money stay deb |
+| O125 | opus/O125-6762a034 @ 0b6793e6 | reproduced + fix ready. Save corruption on base (rename destroys/masks the only good profile copy |
+| O126 | opus/O126-6762a034 @ 0e944ca5 | claimed |
+| O127 | opus/O127-6762a034 @ 68ac37fb | done, no defect (29 of 29 crash cases pay the away time exactly once) |
+| O128 | opus/O128-6762a034 @ 5cbd8473 | claimed |
+| O129 | opus/O129-6762a034 @ 1187ac44 | done, no defect; one optional hardening noted |
+| O130 | opus/O130-6762a034 @ 7d34a70a | done, no defect from the game's own writes; one outside-damage case noted |
+| O131 | opus/O131-6762a034 @ c1f04840 | ready. No blocker. Confirms O069 F2 on the Codex gate table and validates O069's diff as optimal |
+| O132 | opus/O132-6762a034 @ a0be12a0 | reproduced (legacy chart credit is lost under 15/25/35/45). Not a softlock: Mk VII is reachable i |
+| O133 | opus/O133-6762a034 @ be4bc4d1 | reproduced on base (the O063 D1 family, not a new root cause); bounded-pass with O063's |
+| O134 | opus/O134-6762a034 @ 89b31e8c | reproduced. There is one guidance defect (D1) with a validated one-hunk patch. Two observations ( |
+| O135 | opus/O135-6762a034 @ 739d6d9a | reproduced (one save duplication, outside the route cards) · route cards bounded-pass |
+| O136 | opus/O136-6762a034 @ 83a53444 | bounded-pass. No new defect. Every cold kill between planting the last seed and the ending's "don |
+| O137 | opus/O137-6762a034 @ 65d70f24 | bounded-pass. No save corruption, duplication or progression blocker was found. Nothing plays twi |
+| O138 | opus/O138-6762a034 @ 8e74b7c3 | bounded-pass. Nothing from a finished profile leaks into another profile's new campaign, and the |
+| O139 | opus/O139-6762a034 @ fb3f0804 | bounded-pass. I found no duplication, double charge, lost robot or save corruption. Every interru |
+| O140 | opus/O140-6762a034 @ e3fd81dc | bounded-pass. No lost or doubled *reward* (relic, heirloom pick, tools, fuel/power meter, Codex p |
+| O141 | opus/O141-6762a034 @ ff3c92ff | ready / bounded-pass. The O007 patch is safe on legacy saves: 0 card regressions, 0 stuck steps, |
+| O142 | opus/O142-6762a034 @ c770c26b | reproduced on base (guidance, not a blocker); fixed by the existing O007 diff, no new diff |
+| O143 | opus/O143-6762a034 @ ff7ba2c8 | bounded-pass (no defect in the game; one test-helper trap and two notes for Codex) |
+| O144 | opus/O144-6762a034 @ 7a96c206 | reproduced (one guidance defect, not a blocker), fix ready (7 added lines in planet/bellford/ |
+| O145 | opus/O145-6762a034 @ 5e9410cb | reproduced (low severity guidance fault) with a validated one-line candidate diff |
+| O146 | opus/O146-6762a034 @ a1fc69a3 |  |
+| O147 | opus/O147-6762a034 @ 14f8ebab |  |
+| O148 | opus/O148-6762a034 @ 9d74dd26 |  |
+| O149 | opus/O149-6762a034 @ 0caa1507 |  |
+| O150 | opus/O150-6762a034 @ f47d4b6f |  |
+| O151 | opus/O151-6762a034 @ 88d193c6 |  |
+| O152 | opus/O152-6762a034 @ f4474abb |  |
+| O153 | opus/O153-6762a034 @ 8fe11b3d |  |
+| O154 | opus/O154-6762a034 @ 19f19c33 |  |
+| O155 | opus/O155-6762a034 @ 8ca88847 |  |
+| O156 | opus/O156-6762a034 @ e7db0f78 | bounded-pass for gate, card, counts, shut-gate text and payable ledger (0 mismatches in 7,776 cas |
+| O157 | opus/O157-6762a034 @ 0cf3a4cb | ready (one low pacing leak reproduced, fix diff validated). No save corruption, no duplication, n |
+| O158 | opus/O158-6762a034 @ b7407ee3 | bounded-pass. No Parts or cubes created or lost within the walk; no save corruption, no duplicati |
+| O159 | opus/O159-6762a034 @ d6937ef2 | ready. One duplication-class defect (unearned cubes) reproduced on production calls; 3-file patch |
+| O160 | opus/O160-6762a034 @ c2c5b621 | bounded-pass. 0 multiplied Parts in 540 random steps over 3 seeds (169 finder searches, 101 payin |
+| O161 | opus/O161-6762a034 @ c4b0153f |  |
+| O162 | opus/O162-6762a034 @ 8c928097 |  |
+| O163 | opus/O163-6762a034 @ e899542c |  |
+| O164 | opus/O164-6762a034 @ 006d533f |  |
+| O165 | opus/O165-6762a034 @ 7c174920 |  |
+| O166 | opus/O166-6762a034 @ 58018dca | claimed |
+| O171 | opus/O171-6762a034 @ 2b9d8622 | ready. No softlock, no save corruption, no duplication. One recoverable trap with a validated 1-f |
+| O172 | opus/O172-6762a034 @ 412351bd | bounded-pass. No lock. The worst case is bounded by three one-time sinks. The worst measured dela |
+| O173 | opus/O173-6762a034 @ 5e3046f9 | bounded-pass. No blocker, no corruption, no duplication. No production diff. The answer is a desi |
+| O174 | opus/O174-6762a034 @ 19a1d33d | bounded-pass with a guidance finding. No blocker, no corruption, no duplication. No diff, because |
+| O175 | opus/O175-6762a034 @ 33a29afa | claimed |
+| O176 | opus/O176-6762a034 @ 41ca5f03 | bounded-pass (no forecast/arrival divergence on base or with the O021 patch; one pacing flag for |
+| O177 | opus/O177-6762a034 @ 1e7a4efd | bounded-pass (no rounding drift in seconds or pay; the only loss is the known O021 rule that eras |
+| O178 | opus/O178-6762a034 @ 6af99bba | bounded-pass (forecast = landing at every stay; credit capped and resumed correctly; no lost or d |
+| O179 | opus/O179-6762a034 @ 444c56c4 | bounded-pass (every estimate for a parked planet is identical under every injected clock change; |
+| O180 | opus/O180-6762a034 @ 0dbb32d7 | ready (stale forecast reproduced with real save calls; small diff validated in a disposable copy) |
+| O181 | opus/O181-6762a034 @ aa584450 |  |
+| O186 | opus/O186-6762a034 @ b15262cf |  |
+| O190 | opus/O190-6762a034 @ 2047aebd | reproduced + fix ready. No save corruption, no lost reward, no repeated payout or buff. One count |
+| O191 | opus/O191-6762a034 @ 1d23089e | ready — one shuffle defect reproduced and minimized (same song twice in a row), plus one |
+| O192 | opus/O192-6762a034 @ 8181ee91 |  |
+| O193 | opus/O193-6762a034 @ 8144a525 |  |
+| O194 | opus/O194-6762a034 @ 69fb904a |  |
+| O195 | opus/O195-6762a034 @ 0048c178 | bounded-pass. No locked leak, no starvation beyond what fresh random draws give, no |
+| O196 | opus/O196-6762a034 @ ab7c37e2 | reproduced (two WREN once-line defects with a validated diff; the bar-side losses are documented, |
+| O197 | opus/O197-6762a034 @ 1b0a4086 | bounded-pass for the compulsory chain. One latent stale-key defect (F1) is reproduced in the |
+| O198 | opus/O198-6762a034 @ f99f2eae | reproduced, low severity. The required prompt is never hidden. Juno's spoken next-action cue can |
+| O199 | opus/O199-6762a034 @ c7451764 | reproduced (one live-session stale-text defect, validated fix). No progression blocker, save corrup |
+| O200 | opus/O200-6762a034 @ e2850dbf | bounded-pass, with one reproduced guidance gap (non-blocking, no diff: the fix is a UI wording ca |
+| O201 | opus/O201-6762a034 @ 1f22ac60 |  |
+| O203 | opus/O201-6762a034 @ 1f22ac60 |  |
+| O206 | opus/O206-6762a034 @ 886324d4 | ready (reproduced on real travel; one validated diff for two retained owners; O053's diff covers |
+| O207 | opus/O207-6762a034 @ d0f97fc4 | ready (finding + proposed diff validated in a disposable copy; nothing in production changed) |
+| O208 | opus/O208-6762a034 @ 50fef0cc | ready (spike reproduced on the real crew, bisected to functions, and a 14-line diff validated in a |
+| O209 | opus/O209-6762a034 @ 1335009c | ready (reproduced on the real game; one small diff validated in a disposable uncommitted apply) |
+| O210 | opus/O210-6762a034 @ 4fc8ccc6 | ready (measurement and attribution; no new production diff, the one lever with a measured diff is O |
+| O211 | opus/O211-6762a034 @ ffbc43af | reproduced, fix ready (one purchase leak; every release-after-replacement case passes on base) |
+| O212 | opus/O212-6762a034 @ 76f389d1 | reproduced, fix ready. Confirmed actions run twice and the profile can switch after `go`. No data |
+| O213 | opus/O213-6762a034 @ 3289db06 | bounded-pass. No duplicate, leaked or lost order on any path tested. No production diff proposed. |
+| O214 | opus/O214-6762a034 @ 7d27ef7f | ready (one low-severity defect reproduced, diff validated). Not a blocker, save or duplication is |
+| O215 | opus/O215-6762a034 @ 842b5d52 | reproduced (one minor control defect, no save, duplication or progression risk). No production di |
+| O216 | opus/O216-6762a034 @ 7206c176 | bounded-pass (was: claimed) |
+| O217 | opus/O217-6762a034 @ 3101141a | bounded-pass + one low hardening diff (validated). No save corruption, duplication or blocker fro |
+| O218 | opus/O218-6762a034 @ 656ffbc3 | reproduced + fix ready. SAVE LOSS (committed Ochre orphaned, second Ochre + second arrival kit on |
+| O219 | opus/O219-6762a034 @ d034195c | reproduced + fix ready. SAVE LOSS: a migration that stops part way strands the old campaign's fil |
+| O220 | opus/O220-6762a034 @ ae0e5522 | reproduced (SAVE CORRUPTION class: a foreign world under a profile record) + existing fix validat |
+| O221 | opus/O221-6762a034 @ b342abb6 | bounded-pass (measured; one design question D1; no save, duplication or progression defect) |
+| O222 | opus/O222-6762a034 @ 515f515d | reproduced + ready (one progression blocker with a validated diff) |
+| O223 | opus/O223-6762a034 @ c6f4dd8f | reproduced + ready (one rule mismatch with a validated one-hunk diff; no loss, duplication or blo |
+| O224 | opus/O224-6762a034 @ 9aa86c00 | claimed |
+| O226 | opus/O226-6762a034 @ e0af3a9d | reproduced (minor, not a blocker). Berth support itself is a bounded-pass: identical at every |
+| O227 | opus/O227-6762a034 @ 1605da62 | bounded-pass. No reachable cold state stops a return. Boost-only obstacles do exist (0.45–0.60 |
+| O228 | opus/O228-6762a034 @ a3d9d885 | bounded-pass. Pause and save/Continue neither lose nor extend the cooldown. Leaving the planet dr |
+| O229 | opus/O229-6762a034 @ a744ae92 | bounded-pass. No timed challenge reads the day phase, and no sky or film code writes challenge st |
+| O230 | opus/O230-6762a034 @ 02ae2a8c | claimed |
+| O231 | opus/O231-6762a034 @ 39be3150 | reproduced (the beetle race itself is clean; one bounded duplication through the campaign Parts r |
+| O232 | opus/O232-6762a034 @ 5a8b7679 | bounded-pass (decision holds in every same-tick order; one product question) |
+| O233 | opus/O233-6762a034 @ cdd40ec0 | ready (no money is ever credited to the wrong planet on this base; one display defect with a 3-li |
+| O234 | opus/O234-6762a034 @ 0cab4590 | ready (machine refunds clean; decor refund chain confirmed closed by the O024 patch; one adjacent |
+| O235 | opus/O235-6762a034 @ 2fafd110 | bounded-pass (every payment reconciles exactly; two cross-references, no new defect) |
+| O236 | opus/O236-6762a034 @ 7b098b60 | bounded-pass (no ordering dependence, no cross-fix regression). One residual gap found by |
+| O237 | opus/O237-6762a034 @ f7f48cf1 | claimed |
+| O238 | opus/O238-6762a034 @ bb1dbdf9 | reproduced (2 shrunk base failures, both in the known O029 F2 family; no new defect class). |
+| O239 | opus/O239-6762a034 @ 2fd8b3f7 | claimed |
+| O240 | opus/O240-6762a034 @ 39efc07b | claimed |
+| O256 | opus/O256-6762a034 @ ebc04a33 | claimed |
+| O257 | opus/O257-6762a034 @ 266efe11 | claimed |
+| O258 | opus/O258-6762a034 @ 4e4c34c5 | claimed |
+| O259 | opus/O259-6762a034 @ 5de27b47 | claimed |
+| O260 | opus/O260-6762a034 @ 6d374fc5 | claimed |
+
+Handoff files from finished threads: /mnt/project-files/opus/HANDOFF_*.md (19 files at this batch).
