@@ -1,0 +1,64 @@
+diff --git a/planet/cd_finds.gd b/planet/cd_finds.gd
+index 747ec7b6..f0a5e2ef 100644
+--- a/planet/cd_finds.gd
++++ b/planet/cd_finds.gd
+@@ -188,6 +188,9 @@ func _restore() -> void:
+ ## planet's first base.
+ func _place_first() -> void:
+ 	var song: String = Tunes.first_cd_id()
++	if song != "" and Tunes.first_cd_found() and bool(Tunes.st().get("card_due", false)):
++		_show_card(Tunes.first_cd_text(song))  # found, then saved before its card could show
++		return
+ 	if song == "" or Tunes.first_cd_found() or GameState.current_hub != 0 \
+ 			or SolarSystem.current_id() != str(Tunes.first_cd_cfg().get("planet", "verdance")):
+ 		return
+@@ -306,6 +309,7 @@ func _reveal_card() -> void:
+ 		return
+ 	var layer := _waiting_card
+ 	_waiting_card = null
++	Tunes.st().erase("card_due")
+ 	layer.show()
+ 	var root := Control.new()
+ 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+diff --git a/story/treasures.gd b/story/treasures.gd
+index 3669da4b..6c043b8f 100644
+--- a/story/treasures.gd
++++ b/story/treasures.gd
+@@ -129,10 +129,11 @@ static func cds(pid: String) -> Array[Dictionary]:
+ 	if sites.is_empty():
+ 		return out
+ 	var first: String = str(Tunes.cfg().get("first_cd", {}).get("song", ""))
++	var bonus: String = str(Tunes.cfg().get("first_cd", {}).get("bonus_track", ""))  # owned with the first CD: no base of its own
+ 	var i: int = 0
+ 	for s: Dictionary in Tunes.songs():
+ 		var sid: String = str(s["id"])
+-		if s.has("secret") or str(s.get("unlock", "cd")) != "cd" or Tunes.found_on(sid) != pid or sid == first or not Tunes.has_file(sid):
++		if s.has("secret") or str(s.get("unlock", "cd")) != "cd" or Tunes.found_on(sid) != pid or sid == first or sid == bonus or not Tunes.has_file(sid):
+ 			continue
+ 		out.append({"id": "cd:" + sid, "cd": sid, "kind": "cd", "reveal": "clean", "site": int(sites[i]),
+ 			"name": Tunes.title(sid)})
+diff --git a/systems/tunes.gd b/systems/tunes.gd
+index 9022bd2c..a0f296bc 100644
+--- a/systems/tunes.gd
++++ b/systems/tunes.gd
+@@ -705,6 +705,7 @@ static func find_first_cd() -> bool:
+ 	if id == "" or bool(st().get("first_cd", false)):
+ 		return false
+ 	st()["first_cd"] = true
++	st()["card_due"] = true  # cleared when its card shows (CdFinds._reveal_card): a save before then keeps it
+ 	Once.take("toast_first_cd")
+ 	grant(id, true)
+ 	_first_disc_bonus()
+diff --git a/tests/test_treasures.gd b/tests/test_treasures.gd
+index fba71b76..ab7a55eb 100644
+--- a/tests/test_treasures.gd
++++ b/tests/test_treasures.gd
+@@ -108,7 +108,7 @@ func test_the_first_verdance_cds_with_a_file_are_hidden_at_bases() -> void:
+ 	assert_false(first in hidden, "the first CD stays by the start pad")
+ 	var others: int = 0
+ 	for sid: String in Tunes.cds_left("verdance"):
+-		if sid != first and not sid in hidden:
++		if sid != first and sid != str(Tunes.cfg().get("first_cd", {}).get("bonus_track", "")) and not sid in hidden:
+ 			others += 1
+ 	assert_true(others == 0 or hidden.size() == room, "a base waits empty while %d CDs lie in the rubble" % others)
+ 	assert_gt(hidden.size(), 0)
