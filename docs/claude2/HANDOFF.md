@@ -1,4 +1,4 @@
-# Claude 2 handoff (generated 2026-12-20T16:29Z from origin claude2/* branches)
+# Claude 2 handoff (generated 2026-12-20T20:21Z from origin claude2/* branches)
 
 Base 6762a03497ed4ea6f291029ba11f03225b569f63, Godot 4.7.2 headless, Linux container (4 cores, no GPU). Lanes: Fable 5.2 C201–C260, Opus 5.5 C261–C320.
 Run history: launched 05:25 UTC, cut off by the account usage limit ~05:50; resumed 10:25, cut off ~11:05; resumed 15:25 (final window, hard stop before 20:00 UTC).
