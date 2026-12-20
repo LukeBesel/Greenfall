@@ -246,11 +246,8 @@ func test_c293_unfound_juno_runs_no_perks_even_with_max_tiers() -> void:
 	lab.start(1, false)
 	GameState.flags["glim"] = {"found": false, "tiers": {"light": 3, "scan": 3, "auto": 3, "magnet": 2}}
 	assert_gt(Glim.value("magnet", "radius", 0.0), 0.0, "tiers are held")
-	var d := GlimDirector.new()
-	d.world = Node.new()
-	d.add_child(d.world)
-	add_child_autofree(d)
-	d.set_process(false)
+	var d: GlimDirector = autofree(GlimDirector.new())  # outside the tree: no _ready, frames driven by hand
+	d.world = autofree(Node.new())
 	for i in 50:
 		d._process(0.2)
 	assert_eq(d._auto_t, 0.0, "no Auto-Scan clock")
