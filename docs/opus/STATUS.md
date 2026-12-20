@@ -501,3 +501,50 @@ Last OPUS_REPLY read: af9de094 (no newer commit). O241-O249 have claim branches 
 | UTC | ID | state | branch and tested SHA | base | test counts and metric | risk or question | next action |
 |---|---|---|---|---|---|---|---|
 | 07:03 | O225 | bounded-pass | opus/O225-6762a034 3f4fa44 | 6762a034 | real rides through Garden Row on the hub_fly_2 card: walk seen at 207 m, sled tier 3 (47.5 m/s) at 191 m, card flips in one poll, 0 reversals before the trigger | a miss needs a pass 219.66-220 m from the pad (217.1 m at O221's 142 m/s); side passes blocked by terrain, not measured | none |
+
+
+## Batch 07:30 UTC (2026-12-20): **O169 DUPLICATION**, O036 thread, O041 thread (O241-O245), O011 thread (O151-O155, O246-O250), O021 thread (O126-O130)
+
+Last OPUS_REPLY read: af9de094 (no newer commit).
+
+**DUPLICATION, flag first: O169** (opus/O169-6762a034 7511ab3a). When a profile is rolled back to an earlier generation (its .bak, or an older cloud copy), an away stay that was already settled is paid a second time. The validated diff is in docs/opus/O169.md. It belongs to the same family as O114 (Steam Cloud per-file newest-wins) and O135 (drive via slot.bak). Open blockers and duplications so far: O222 (islet sled softlock), O169, O114, O135, O029, O159/O024 (inflation).
+
+| UTC | ID | state | branch and tested SHA | base | test counts and metric | risk or question | next action |
+|---|---|---|---|---|---|---|---|
+| 07:30 | O169 | **ready, DUPLICATION** | opus/O169-6762a034 7511ab3a | 6762a034 | a profile rolled back to an older generation re-pays a settled away stay | duplication | Codex: diff in docs/opus/O169.md |
+| 07:30 | O036 | ready | opus/O036-6762a034 89bab38 | 6762a034 | Lift I does not clear the 80 m start area: 617 Lift-II pieces within 80 m of the pad; 34/81 cells cleanable at Lift I; 20/20 seeds fail | start-area data + SphereField.lift1_only ring diff | Codex |
+| 07:30 | O037 | ready | opus/O037-6762a034 7bf3680 | 6762a034 | Anvil "Finish cleaning Anvil": no marker for the last cell beyond ~242 m (14-ring search; planet-wide marker is Verdance-only) | not a hard softlock; same family as O145 | Codex: survey_route.gd + objectives.gd diff |
+| 07:30 | O038 | ready | opus/O038-6762a034 b65cc7e | 6762a034 | same-tick finishes: no double/lost pay; emptied lakes counted live but not after reload | design: lakes in or out of junk_hex_count | Codex/Lucas decide |
+| 07:30 | O166 | ready | opus/O166-6762a034 8ae8252d | 6762a034 | low: identity and per-cell volume drift, no corruption, Parts stable | diff validated | Codex |
+| 07:30 | O167 | claimed only | opus/O167-6762a034 89008174 | 6762a034 | | not reported | free for a new owner? |
+| 07:30 | O168 | ready | opus/O168-6762a034 c4b4506b | 6762a034 | low, no corruption, no duplication, no lost keepsake | see report | Codex |
+| 07:30 | O170 | bounded-pass | opus/O170-6762a034 db49986e | 6762a034 | no corruption, duplication or cross-profile leak | | none |
+| 07:30 | O171 | ready | opus/O171-6762a034 2b9d8622 | 6762a034 | no softlock; one recoverable trap | 1-function diff | Codex |
+| 07:30 | O172 | bounded-pass | opus/O172-6762a034 412351bd | 6762a034 | worst delay to the Bay +19 min; longest Bay card wait 13.5 min (under the 15-min target) | warning gap | none |
+| 07:30 | O173 | bounded-pass | opus/O173-6762a034 5e3046f9 | 6762a034 | no blocker; design observation | | none |
+| 07:30 | O174 | bounded-pass + guidance finding | opus/O174-6762a034 19a1d33d | 6762a034 | card/pacing data finding | Codex/Lucas own the data | Codex |
+| 07:30 | O175 | bounded-pass + pacing/guidance stall | opus/O175-6762a034 1ef2246b | 6762a034 | reproduced stall | card/pacing data | Codex |
+| 07:30 | O176 | bounded-pass | opus/O176-6762a034 41ca5f03 | 6762a034 | no forecast/arrival divergence (base and with O021 patch) | one pacing flag | Codex |
+| 07:30 | O177 | bounded-pass | opus/O177-6762a034 1e7a4efd | 6762a034 | no rounding drift; only loss is the known O021 sub-120 s rule | | none |
+| 07:30 | O178 | bounded-pass | opus/O178-6762a034 6af99bba | 6762a034 | forecast = landing at every stay; credit capped and resumed | one guidance finding | Codex |
+| 07:30 | O179 | bounded-pass | opus/O179-6762a034 444c56c4 | 6762a034 | parked-planet estimates identical under every clock change | | none |
+| 07:30 | O180 | ready | opus/O180-6762a034 0dbb32d7 | 6762a034 | stale forecast reproduced with real save calls (landing pays correctly) | low, latent; small diff | Codex |
+| 07:30 | O241 | measured | opus/O241-6762a034 c107791 | 6762a034 | Fabricator unlocks at Gantry Works (45.8 min); never bought in 95 min; Juno's reminder needs 17,650 cubes and 530 Parts (Parts peak 505, never fires) | options A-C | Codex/Lucas |
+| 07:30 | O242 | reproduced | opus/O242-6762a034 ae7b7f9 | 6762a034 | a first-timer can miss Start: table arrives paused, first Bay visit ends Juno's "Start it" line | diff breaks test_crew_handoff l.634, design call | Codex/Lucas |
+| 07:30 | O243 | measured | opus/O243-6762a034 3607d57 | 6762a034 | first protected Scoopie needs 12,650 cubes + 330 Parts; Stack Works' Fuel piece makes the reserve the 1.2M Mk V drive | options A-D | Codex/Lucas |
+| 07:30 | O244 | pass | opus/O244-6762a034 c664ac9 | 6762a034 | 120,000 priority ops vs independent ledger, 0 faults | | none |
+| 07:30 | O245 | pass | opus/O245-6762a034 17315c6 | 6762a034 | 29 deliveries/h all reach the chosen Bay base | a base with 3 tiles left still gets 4/29 robots (= F007) | note |
+| 07:30 | O151 | ready | opus/O151-6762a034 88d193c | 6762a034 | orders every 90 s for 3,600 s: base overtaken 35x, oldest open 5,033 s | far paint starves | Codex: ORDER_AGE_BOUND_S diff |
+| 07:30 | O152 | pass | opus/O152-6762a034 f4474ab | 6762a034 | 4,800 split/rejoin runs, 0 ledger faults | | none |
+| 07:30 | O153 | pass | opus/O153-6762a034 8fe11b3 | 6762a034 | 900 runs, 19,580 bales, 0 lost/doubled/stranded | | none |
+| 07:30 | O154 | pass + note | opus/O154-6762a034 19f19c3 | 6762a034 | real Bellford routes: 0/80 while bridge down, 80/80 after | fixtures with two hubs fake 2x detours | none |
+| 07:30 | O155 | ready (small) | opus/O155-6762a034 97b8045 | 6762a034 | 1,660 Command sends, 0 faults; one robot over the count up to ~1 min | optional 2-line send_to_selection diff | Codex |
+| 07:30 | O246-O250 | measured | opus/O246-6762a034 e01b5f1 (O247 852ff05, O248 b249cb7, O249 0ac0611, O250 31bf4fc) | 6762a034 | SYNTHETIC fleet 16/48/98/196/392 on real Verdance, 6 bases, 90 game min: 0.40 hex/cleaner/min linear to 98; bases run dry (hub 9 at ~45 min at 196); last 15 min at 392 only 10 hex/min; bale backlog grows at 1 hauler per cleaner | idle robots never move to bases with work (design) | Lucas/Codex: rebalancing idle crews, hauler ratio |
+| 07:30 | O126 | ready | opus/O126-6762a034 924c2eb0 | 6762a034 | an older <slot>.broken is deleted by a second set-aside (O011 fix) | SaveManager.set_aside diff + test_opus_126 | Codex (with O011) |
+| 07:30 | O127 | pass | opus/O127-6762a034 68ac37fb | 6762a034 | departure write lost while away pay settles: 29/29 pay once | | none |
+| 07:30 | O128 | pass | opus/O128-6762a034 43ffe901 | 6762a034 | O011 + O012p1 + cut rename: no interaction defect | | none |
+| 07:30 | O129 | pass | opus/O129-6762a034 1187ac44 | 6762a034 | 232 .tmp/.bak layouts: no dup, no lost world | optional rev-based pick | none |
+| 07:30 | O130 | pass | opus/O130-6762a034 7d34a70a | 6762a034 | paid Bay order kept or undone with cubes; Parts lost only on outside damage | | none |
+
+Unconfirmed note from the O041 thread: a fresh --autoplay --time-scale=8 run on 6762a034 never left the start base in 127 game minutes, while Codex's committed report hopped at 31 min. Check this before using autoplay as a pacing reference.
+Handoffs: HANDOFF_O021-thread_2026-12-20.md, HANDOFF_O241-O245_2026-12-20.md, HANDOFF_O011-O020_2026-12-20.md, HANDOFF_O036-O038.md, and the report copies O166-O180.md in /mnt/project-files/opus/.
