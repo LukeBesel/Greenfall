@@ -292,3 +292,26 @@ func test_c273_finder_leaves_junk_for_lumi() -> void:
 	assert_eq(dirty, crew.searched.size(), "every searched cell is still dirty for Lumi to clean and salvage")
 	assert_eq((GameState.orbit.get("hexes_paid", {}) as Dictionary).size(), paid0, "the finder pays no first-clean")
 	assert_almost_eq(float(GameState.orbit.get("salvage_acc", 0.0)), acc0, 0.0001, "the finder does not touch Lumi's salvage accumulator")
+
+
+# --- C274 · late objectives stay actionable after optional earlier rewards -----------------------
+
+func _c274_chain() -> Array:
+	return PlanetSteps.objectives([], "anvil")
+
+
+func _c274_stat_val(d: Dictionary) -> float:
+	return float(GameState.stats.get(str(d.get("key", "")), 0.0))
+
+
+func test_c274_anvil_chain_census() -> void:
+	for rt: int in [1, 3, 5]:
+		Lab.arrive(Lab.gear("bare"), 0.0, {}, rt)
+		var chain := _c274_chain()
+		var lines: PackedStringArray = []
+		for d: Dictionary in chain:
+			var v := _c274_stat_val(d) if str(d.get("type", "")) == "stat" else -1.0
+			lines.append("%s[%s %s>=%s v=%s]" % [d.get("id", "?"), d.get("type", ""), d.get("key", ""), str(d.get("target", "")), str(v)])
+		gut.p("[c274] carried rocket Mk%d: stats.rocket_tier=%s Homeward rocket=%s max=%d main=%d | %s" % [rt, str(GameState.stats.get("rocket_tier", null)),
+			str(Homeward.state().get("rocket_tier", null)), RocketTiers.max_tier(), HubPlan.main_total("anvil"), " ".join(lines)])
+		assert_gt(chain.size(), 4, "Anvil has its own chain")
