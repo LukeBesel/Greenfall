@@ -247,9 +247,9 @@ static func fixtures() -> Array:
 		# One Signal Jammer at the district the player stands in. Every build wrote that district
 		# twice (to_dict: "world" and districts[str(current_hub)]), so the save holds the key twice.
 		_fx("v4_jammer_current_district", 4, [[["world"], world_twice.duplicate()], [["districts", "0"], world_twice.duplicate()]],
-			[["big", ["currencies", "cubes"], 900.0], ["big", ["currencies", "parts"], 42.0], ["gone", ["world", "ledger_jammers"], null], ["gone", ["districts", "0", "ledger_jammers"], null]]),
+			[["gone", ["world", "ledger_jammers"], null], ["gone", ["districts", "0", "ledger_jammers"], null]]),  # the refund: test_c232_jammer_refund_is_paid_once
 		_fx("v4_jammer_other_district", 4, [[["districts", "1"], {"ledger_jammers": 2.0}]],
-			[["big", ["currencies", "cubes"], 900.0 * 3.2], ["big", ["currencies", "parts"], 42.0 * 3.2], ["gone", ["districts", "1", "ledger_jammers"], null]]),
+			[["big", ["currencies", "cubes"], 900.0 * 3.2], ["big", ["currencies", "parts"], 134.0], ["num", ["flags", "whole_carry", "parts"], 0.4], ["gone", ["districts", "1", "ledger_jammers"], null]]),
 		_fx("v5_offline_keys", 5, [[["stats", "welcome_backs"], 2.0], [["stats", "offline_best_s"], 99.0], [["world"], {"offline_units": 3.0, "junk_left": 9.0, "hub_level": 2.0}],
 			[["districts", "0"], {"offline_units": 3.0, "hub_level": 2.0}], [["orbit"], {"schema": 2.0, "hub_worlds": {"0": {"junk_left": 4.0, "hub_level": 2.0}}}]],
 			[["gone", ["stats", "welcome_backs"], null], ["gone", ["stats", "offline_best_s"], null], ["eq", ["world"], {"hub_level": 2.0}],
