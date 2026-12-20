@@ -1,0 +1,26 @@
+--- a/systems/cradle_mode.gd
++++ b/systems/cradle_mode.gd
+@@ -44,6 +44,11 @@
+ 	else:
+ 		profile = default_profile()
+ 	apply_current()
++	if persist and not DevHooks.has("fresh") and not SaveManager.has_save() and current_index() > 0:
++		# A first landing cut before its checkpoint leaves the profile on a world with no save.
++		# Every start that skips the title's Continue (--orbit, any dev argument) must make the
++		# same choice: never build that planet blank, without its kit, over the Parts wallet.
++		read_continue_save()
+ 	if DevHooks.has("heirlooms"):  # dev: --heirlooms=id:lv+id:lv
+ 		for spec: String in DevHooks.get_s("heirlooms", "").split("+", false):
+ 			(profile["heirlooms"] as Dictionary)[spec.get_slice(":", 0)] = int(spec.get_slice(":", 1))
+@@ -685,6 +690,11 @@
+ 		return false
+ 	if slot != SaveManager.slot and SaveManager.has_save(slot) and SaveManager.read_world(SaveManager.slot_path(slot)).is_empty():
+ 		return false
++	if SaveManager.slot != LEGACY_CHALLENGE_SLOT and not SaveManager.has_save():
++		# A first landing cut before its checkpoint leaves the profile on a world with no
++		# save. Start from the newest checkpoint, as Continue does, so its receipt, gear and
++		# carried flags are read below (a lost profile write can leave them only there).
++		read_continue_save()
+ 	var carry: Dictionary = {}
+ 	if SaveManager.slot != LEGACY_CHALLENGE_SLOT and SaveManager.has_save():
+ 		# The slot can be newer than the profile if the app closed between

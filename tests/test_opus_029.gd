@@ -480,3 +480,70 @@ func test_world_picker_after_a_cut_landing_uses_the_newest_receipt() -> void:
 	assert_true(Homeward.travel_to_planet(0, null))
 	assert_eq(int(GameState.upgrades.get("o029_bought", 0)), 1, "the purchase is still owned")
 	assert_almost_eq(_parts(), 7.0 + kit, 0.001, "and paid for once")
+
+
+## O029 F2 x O011 (added 2026-12-20, interaction with Codex's accepted O011/O012 part 1).
+## The same sequence as F2, but the first landing's checkpoint was cut mid-write, so Ochre's
+## slot holds only an unreadable .tmp (O011's torn first arrival). has_save() counts that .tmp,
+## so a guard that only asks "no save?" does not run Continue's choice. The picker must still
+## prepare Ochre from the newest receipt: 7 Parts + kit, the purchase paid for once.
+## FAILS on base, on base + O011 + O012 part 1, and with O029's first diff (the picker refuses
+## Ochre); passes with the combined diff in docs/opus/O029.md (needs O011's set_aside_cut_landing).
+func test_world_picker_after_a_torn_landing_uses_the_newest_receipt() -> void:
+	_wipe()
+	SaveManager.set_profile(1)
+	_relaunch()
+	GameState.add_currency("parts", BigNum.from_float(37.0))
+	assert_true(SaveManager.save_game(false))
+	assert_true(Homeward.travel_to_planet(1, null))
+	var tmp := SaveManager.slot_path(1) + ".tmp"
+	var f := FileAccess.open(tmp, FileAccess.WRITE)
+	f.store_buffer("torn arrival checkpoint".to_utf8_buffer())  # the app stops mid-write
+	f.close()
+	assert_true(SaveManager.has_save(1), "the cut .tmp counts as a save (O011)")
+	_relaunch()
+	assert_false(CradleMode.read_continue_save().is_empty())
+	assert_true(SaveManager.load_game())
+	assert_eq(Homeward.current_planet(), 0)
+	assert_true(GameState.spend("parts", BigNum.from_float(30.0)))
+	GameState.upgrades["o029_bought"] = 1
+	var before := SaveManager.read_dict(CradleMode.profile_path())
+	assert_true(SaveManager.save_game(false))
+	assert_true(SaveManager.write_dict(CradleMode.profile_path(), before))  # the profile write is lost
+	_relaunch()
+	var picked := CradleMode.select_world(Homeward.world_of(1))
+	gut.p("[o029] F2/O011: picker on the torn Ochre returned %s, now on %s with %.2f Parts" % [picked, Homeward.planet_name(Homeward.current_planet()), _parts()])
+	assert_true(picked, "the title can still open Ochre")
+	var kit := float(_kit(1)["parts"])
+	assert_eq(Homeward.current_planet(), 1)
+	assert_almost_eq(_parts(), 7.0 + kit, 0.001, "the newest receipt, not the stale wallet")
+	assert_true(SaveManager.save_game(false))
+	assert_true(Homeward.travel_to_planet(0, null))
+	assert_eq(int(GameState.upgrades.get("o029_bought", 0)), 1, "the purchase is still owned")
+	assert_almost_eq(_parts(), 7.0 + kit, 0.001, "and paid for once")
+
+
+## Exposure check (added 2026-12-20). The boot profile on the real title: main_menu._ready calls
+## read_continue_save before the world picker, so the picker starts on the newest checkpoint and
+## F2 does not happen there, even on base. F2 needs the picker on a profile opened from the
+## title's profile list (ProfileSlots/_use -> reload_for_profile, as _relaunch() models) or
+## --menu-nosave. This test passes on base and with the fix.
+func test_world_picker_on_the_boot_profile_after_title_continue_is_clean() -> void:
+	_wipe()
+	SaveManager.set_profile(1)
+	_relaunch()
+	GameState.add_currency("parts", BigNum.from_float(37.0))
+	assert_true(SaveManager.save_game(false))
+	assert_true(Homeward.travel_to_planet(1, null))
+	_relaunch()
+	assert_false(CradleMode.read_continue_save().is_empty())
+	assert_true(SaveManager.load_game())
+	assert_true(GameState.spend("parts", BigNum.from_float(30.0)))
+	GameState.upgrades["o029_bought"] = 1
+	var before := SaveManager.read_dict(CradleMode.profile_path())
+	assert_true(SaveManager.save_game(false))
+	assert_true(SaveManager.write_dict(CradleMode.profile_path(), before))
+	_relaunch()
+	assert_false(CradleMode.read_continue_save().is_empty())  # main_menu._ready
+	assert_true(CradleMode.select_world(Homeward.world_of(1)))
+	assert_almost_eq(_parts(), 7.0 + float(_kit(1)["parts"]), 0.001, "the title's own Continue already picks the newest receipt")
