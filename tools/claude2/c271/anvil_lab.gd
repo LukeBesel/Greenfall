@@ -139,8 +139,10 @@ static func buy(r: Dictionary) -> Dictionary:
 	elif r.tab == "research":
 		ok = Research.start(id)
 		if ok:
-			Research.grant(id)  # finish it at once: the lab is free for the next project
-			Research.state()["active"] = {}
+			# Finish it through the production clock path (Research.update), so the paid project
+			# completes like a played one. Research.grant on a running project cancels it and
+			# refunds the fee (the Garden Row case), which an earlier draft of this lab tripped.
+			Research.update(Research.now() + Research.duration(id) + 1.0)
 	elif id == "bench_tier" or id == "bot_bay":
 		ok = BenchTiers.buy(null)
 	else:
