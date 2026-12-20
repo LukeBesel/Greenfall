@@ -439,7 +439,7 @@ func test_c253_raised_gates_drop_a_chart_already_earned() -> void:
 	_profile_of([0.15, 0.2, 0.0, 0.0, 0.0], 5, 2, false, [], beats)
 	var why: String = Homeward.flight_blocker(2)
 	print("[c253] local gates, Ochre 20%%, exit beat on record, Tidewell not on record: flight_blocker(2)=%s given(1)=%s discovered(2)=%s" % [why, StoryArc.given(1), Homeward.discovered(2)])
-	var fixed: bool = FileAccess.get_file_as_string("res://systems/homeward.gd").contains("or beat_done(StoryArc.exit_beat(k - 1))  # [c253]")
+	var fixed: bool = FileAccess.get_file_as_string("res://systems/homeward.gd").contains("  # [c253]\n")
 	if fixed:
 		assert_eq(why, "", "with the proposed change the recorded exit beat keeps the chart")
 	else:

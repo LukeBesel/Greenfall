@@ -1,5 +1,5 @@
 diff --git a/systems/homeward.gd b/systems/homeward.gd
-index b455c753e..179d86f1c 100644
+index b455c753e..f8feb9d27 100644
 --- a/systems/homeward.gd
 +++ b/systems/homeward.gd
 @@ -226,7 +226,7 @@ static func progress_blocker(nd: Dictionary) -> String:
@@ -16,7 +16,7 @@ index b455c753e..179d86f1c 100644
  	# chart_at. Verdance's % is its Bloom Core charge, which is not tied to the stations.
  	if leave_pct(k - 1) > 0.0:  # [planets] the previous planet's clean share charts the way (pcts = planet_clean)
 -		return float(pcts[k - 1]) >= leave_pct(k - 1) - SHARE_EPS
-+		return float(pcts[k - 1]) >= leave_pct(k - 1) - SHARE_EPS or beat_done(StoryArc.exit_beat(k - 1))  # [c253]
++		return float(pcts[k - 1]) >= leave_pct(k - 1) - SHARE_EPS or (k > 1 and beat_done(StoryArc.exit_beat(k - 1)))  # [c253]
  	var lv: Variant = leave_def(k - 1)
  	if lv is Dictionary and str((lv as Dictionary).get("chart", "")) == "leave" and beat_done(StoryArc.exit_beat(k - 1)):
  		return true
