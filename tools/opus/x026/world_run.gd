@@ -20,6 +20,18 @@ var legs: Array = []
 var _prev_containers: Dictionary = {}
 ## planet -> {"at_leave": hashes, "cell": int, "clean_cell": int, "cells": PackedInt32Array}
 var _marks: Dictionary = {}
+var _prim_hash: Dictionary = {}  # KitMesh._prims key -> hash of its arrays when first seen
+
+
+static func _arr_hash(a: Variant) -> int:
+	var hs := PackedInt64Array()
+	if a is Array:
+		for e: Variant in a:
+			if e is PackedVector3Array or e is PackedVector2Array or e is PackedColorArray or e is PackedInt32Array or e is PackedFloat32Array:
+				hs.append(hash(e.to_byte_array()))
+			else:
+				hs.append(hash(var_to_str(e)))
+	return hash(hs.to_byte_array())
 
 
 func _ready() -> void:
@@ -91,6 +103,8 @@ func _state_hash(cells_set: PackedInt32Array) -> Dictionary:
 		h["cells.state"] = _h([c.get("state"), c.get("level"), c.get("flags"), c.get("green")])
 		h["hex_clean"] = _h(sf.get("hex_clean"))
 		var rows: Array = []
+		var counts: Array = []
+		var m: Dictionary = _marks.get(Homeward.current_planet(), {})
 		for cell: int in cells_set:
 			if (sf.get("materialized") as PackedByteArray)[cell] == 0:
 				sf.call("materialize", cell)
@@ -98,9 +112,17 @@ func _state_hash(cells_set: PackedInt32Array) -> Dictionary:
 			for p: int in sf.call("pieces_in", cell):
 				if (sf.get("piece_alive") as PackedByteArray)[p] == 1:
 					ps.append([str((sf.get("piece_pos") as PackedVector3Array)[p].snapped(Vector3.ONE * 0.01)), (sf.get("piece_model") as PackedStringArray)[p], (sf.get("piece_pose") as PackedByteArray)[p]])
-			rows.append([cell, ps.size(), ps])
-		h["field.cells"] = _h(rows)
-		h["field.alive_in_cells"] = rows.reduce(func(a: int, r: Array) -> int: return a + int(r[1]), 0)
+			counts.append([cell, ps.size()])
+			if cell != int(m.get("cell", -1)):
+				rows.append([cell, ps])
+			else:
+				h["field.pos_scooped_cell"] = _h(ps)
+		h["field.counts"] = _h(counts)
+		h["field.pos_other_cells"] = _h(rows)
+		h["field.alive_in_cells"] = counts.reduce(func(a: int, r: Array) -> int: return a + int(r[1]), 0)
+	if sf:
+		var g: SphereGrid = sf.get("grid")
+		h["grid"] = str(hash(g.centers.to_byte_array())) + "/" + str(hash(g.nbr.to_byte_array())) + "/" + str(g.cell_count())
 	var fleet: Object = get_tree().current_scene.get("fleet") if get_tree().current_scene else null
 	h["robots"] = int(fleet.call("robot_total")) if fleet and fleet.has_method("robot_total") else -1
 	h["robots.save"] = _h(d.get("world", {}).get("robots", d.get("orbit", {}).get("robots")))
@@ -140,6 +162,12 @@ func _perturb(planet: int) -> Dictionary:
 			if sf.call("force_clean", c):
 				cleaned = c
 				break
+	# write the cells back as play does (OrbitCrews.work_cell / StartJunkTidy: OrbitPlanet.write_cell)
+	var globe := _find_script(get_tree().current_scene, "orbit_planet.gd")
+	if globe:
+		globe.call("write_cell", at)
+		if cleaned >= 0:
+			globe.call("write_cell", cleaned)
 	print("[x026] perturb planet %d: scooped %d pieces of cell %d, cleaned cell %d" % [planet, took, at, cleaned])
 	return {"cell": at, "took": took, "clean_cell": cleaned, "cells": cells_set}
 
@@ -176,6 +204,19 @@ func _leg_sample(tour: int, planet: int, dt_ms: int) -> Dictionary:
 	for k: String in gm:
 		gtot += int(gm[k][1])
 	row["grid_mem_mb"] = float(gtot) / 1048576.0
+	var mism := 0
+	var checked := 0
+	for key: Variant in KitMesh._prims:
+		var hv := _arr_hash(KitMesh._prims[key])
+		if _prim_hash.has(key):
+			checked += 1
+			if _prim_hash[key] != hv:
+				mism += 1
+		else:
+			_prim_hash[key] = hv
+	row["kit_prims"] = KitMesh._prims.size()
+	row["kit_prims_rechecked"] = checked
+	row["kit_prims_mismatch"] = mism
 	var cb: Dictionary = s["container_bytes"]
 	var ce: Dictionary = s["container_elems"]
 	var tot := 0
@@ -197,6 +238,7 @@ func _leg_sample(tour: int, planet: int, dt_ms: int) -> Dictionary:
 	print("[x026] leg t%d %-9s load %6d ms rss %7.1f MB static %7.1f MB objs %d nodes %d res %d orph %d listeners %d pieces %s cells %s containers %.1f MB grids %d %.1f MB" % [
 		tour, row["name"], dt_ms, row["rss_mb"], row["static_mb"], row["objects"], row["nodes"], row["resources"], row["orphans"], row["listeners"],
 		str(row.get("field_pieces", "-")), str(row.get("cells_materialized", "-")), row["static_containers_mb"], gm.size(), row["grid_mem_mb"]])
+	print("[x026]   kit prims %d, rebuilt-or-kept checked %d, differing %d; grid %s" % [row["kit_prims"], checked, mism, str(sf.get("grid").cell_count()) if sf else "-"])
 	print("[x026]   container delta %s" % str(row["container_delta"].slice(0, 12)))
 	return row
 
@@ -236,8 +278,8 @@ func _run() -> void:
 			if not _marks.has(here):
 				var m := _perturb(here)
 				if not m.is_empty():
-					m["at_leave"] = _state_hash(m["cells"])
 					_marks[here] = m
+					m["at_leave"] = _state_hash(m["cells"])
 			else:
 				_marks[here]["at_leave"] = _state_hash(_marks[here]["cells"])
 			var old_id: int = get_tree().current_scene.get_instance_id()

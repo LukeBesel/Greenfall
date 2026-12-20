@@ -1,0 +1,67 @@
+diff --git a/planet/sphere/sphere_grid.gd b/planet/sphere/sphere_grid.gd
+index 4232b56..148572e 100644
+--- a/planet/sphere/sphere_grid.gd
++++ b/planet/sphere/sphere_grid.gd
+@@ -112,6 +112,11 @@ static func cached_freq(f: int) -> SphereGrid:
+ static var _mem: Dictionary = {}
+ 
+ 
++## [X026] CradleMode.park_caches: a parked world's grid is read again from its file on return.
++static func drop_cache() -> void:
++	_mem.clear()
++
++
+ static func cached(lv: int) -> SphereGrid:
+ 	if _mem.has(lv):
+ 		var src: SphereGrid = _mem[lv]
+diff --git a/planet/sphere/sphere_path.gd b/planet/sphere/sphere_path.gd
+index 4f68b01..75c1c6a 100644
+--- a/planet/sphere/sphere_path.gd
++++ b/planet/sphere/sphere_path.gd
+@@ -55,6 +55,16 @@ static var _g := PackedFloat64Array()
+ static var _came := PackedInt32Array()
+ 
+ 
++## [X026] CradleMode.park_caches: the scratch is sized for the largest grid searched (Anvil's
++## 655k cells, 13 MB); it is made again, as large as the next world needs, on its first search.
++static func drop_scratch() -> void:
++	_seen = PackedInt32Array()
++	_closed = PackedInt32Array()
++	_g = PackedFloat64Array()
++	_came = PackedInt32Array()
++	_gen = 0
++
++
+ static func astar_grid(grid: SphereGrid, from: int, to: int, passable: Callable = Callable(), max_expand: int = 20000) -> PackedInt32Array:
+ 	if from == to:
+ 		return PackedInt32Array([to])
+diff --git a/systems/cradle_mode.gd b/systems/cradle_mode.gd
+index 85d97fa..e83a160 100644
+--- a/systems/cradle_mode.gd
++++ b/systems/cradle_mode.gd
+@@ -666,11 +666,25 @@ static func _change_scene(tree: SceneTree) -> void:
+ 	tree.paused = false
+ 	if tree.current_scene:
+ 		tree.current_scene.process_mode = Node.PROCESS_MODE_DISABLED
++	park_caches()
+ 	# Deferred: callers can be deep inside the old scene's physics step (the autoplay bot is),
+ 	# and the old scene leaves the tree as soon as the change runs.
+ 	(tree.root.get_node("/root/Loader") as LoadingScreen).goto.call_deferred("res://scenes/slice.tscn")  # [intro2] loading screen
+ 
+ 
++## [X026] The world being left is parked: its save holds all of it, and its scene goes with the
++## change. Static caches built for it stayed for the session, one set per world ever visited: its
++## globe grid in SphereGrid._mem (Ochre 14 MB, Tidewell 33 MB, Rime 50 MB, Anvil 77 MB of arrays)
++## and the path search's scratch arrays, sized for the largest grid (13 MB). Both are made again
++## the same way on the next load (the grid from its user:// file, the scratch on the first
++## search), so a return visit is the same world; the old scene's own references keep what it
++## still uses until it is freed. (KitMesh._prims is left: its keys round sizes to 1 mm, so a
++## rebuilt part can differ from the one an earlier world built.)
++static func park_caches() -> void:
++	SphereGrid.drop_cache()
++	SpherePath.drop_scratch()
++
++
+ ## [worlds2] Title screen world picker: make world `i` the current one without changing scenes, so
+ ## Continue loads it. A world with no save yet is prepared fresh (with the carried-over meta flags
+ ## read from the save of the world that was current). Returns false for a bad index.

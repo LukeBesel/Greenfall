@@ -1,0 +1,56 @@
+run,tour,world,load_ms,rss_mb,static_mb,field_pieces,cells_materialized,objects,nodes,resources,orphans,listeners,grid_mem_mb,static_containers_mb,kit_prims,return_same_keys_differing
+base2,0,Verdance,0,1881.9,1274.3,12643,65,17507.0,5634.0,2242.0,0.0,192,19.6,13.8,,
+base2,1,Ochre,13169,1912.1,1215.9,23264,111,13531.0,3594.0,1796.0,0.0,211,33.0,21.4,,
+base2,1,Tidewell,15762,1949.5,1302.9,20200,143,13746.0,3663.0,1812.0,0.0,231,64.0,30.7,,
+base2,1,Rime,16400,2018.3,1393.2,20600,110,13924.0,3722.0,1817.0,0.0,251,111.3,38.6,,
+base2,1,Anvil,30048,2933.0,1650.4,21600,115,14501.0,4068.0,1826.0,0.0,271,185.1,56.9,,
+base2,1,Verdance,14955,3000.6,1593.5,16221,86,18705.0,5797.0,2484.0,0.0,292,185.1,48.8,,save.orbit save.currencies save.flags* cells.state field.pos_scooped_cell field.pos_other_cells
+base2,2,Ochre,10407,3000.7,1466.1,21136,104,13880.0,3536.0,1826.0,0.0,311,185.1,48.1,,save.orbit save.currencies save.flags* cells.state field.pos_scooped_cell field.counts field.alive_in_cells robots.save
+base2,2,Tidewell,12226,3000.7,1492.6,19966,144,14122.0,3688.0,1827.0,0.0,331,185.1,50.6,,save.orbit save.currencies save.flags* cells.state field.pos_scooped_cell robots.save
+base2,2,Rime,14364,2963.0,1519.3,20695,112,14299.0,3803.0,1823.0,0.0,351,185.1,53.1,,save.orbit save.currencies save.flags* cells.state field.pos_scooped_cell field.counts field.alive_in_cells robots.save
+base2,2,Anvil,16237,2986.2,1651.7,21220,114,14649.0,4061.0,1826.0,0.0,371,185.1,57.0,,save.orbit save.flags* cells.state field.pos_scooped_cell field.counts field.alive_in_cells robots.save
+base2,2,Verdance,15593,3009.1,1597.7,17619,93,18877.0,5825.0,2484.0,0.0,392,185.1,48.9,,save.orbit save.flags*
+o053b,0,Verdance,0,1878.7,1275.0,12643,65,17859.0,5634.0,2242.0,0.0,192,19.6,13.9,,
+o053b,1,Ochre,17107,1915.2,1196.0,25622,124,13377.0,3346.0,1772.0,0.0,191,33.0,21.4,,
+o053b,1,Tidewell,20045,1965.3,1284.0,20956,148,13669.0,3473.0,1788.0,0.0,191,64.0,30.7,,
+o053b,1,Rime,22946,2046.5,1378.1,20312,108,14002.0,3635.0,1793.0,0.0,191,111.3,38.6,,
+o053b,1,Anvil,38999,2919.3,1630.5,20712,110,14371.0,3850.0,1802.0,0.0,191,185.1,56.9,,
+o053b,1,Verdance,18461,2257.3,1590.0,17221,91,18847.0,5707.0,2484.0,0.0,192,185.1,48.8,,save.orbit save.currencies save.flags* cells.state field.pos_scooped_cell field.pos_other_cells
+o053b,2,Ochre,15702,2242.3,1462.2,24974,123,13891.0,3352.0,1826.0,0.0,191,185.1,48.1,,save.orbit save.currencies save.flags* cells.state field.pos_scooped_cell field.counts field.alive_in_cells robots.save
+o053b,2,Tidewell,18321,2242.3,1488.6,18210,125,14085.0,3484.0,1827.0,0.0,191,185.1,50.7,,save.orbit save.currencies save.flags* cells.junk cells.state field.pos_scooped_cell field.counts field.pos_other_cells field.alive_in_cells robots.save
+o053b,2,Rime,16476,2277.9,1514.2,20219,109,14300.0,3631.0,1823.0,0.0,191,185.1,53.1,,save.orbit save.currencies save.flags* cells.state field.pos_scooped_cell field.counts field.alive_in_cells robots.save
+o053b,2,Anvil,19447,2402.1,1646.1,18632,101,14599.0,3855.0,1826.0,0.0,191,185.1,57.0,,save.orbit save.flags* cells.junk cells.state field.pos_scooped_cell field.counts field.pos_other_cells field.alive_in_cells robots.save
+o053b,2,Verdance,16886,2251.7,1590.7,15811,83,18852.0,5707.0,2484.0,0.0,192,185.1,48.9,,save.orbit save.flags*
+trim2,0,Verdance,0,1881.5,1275.1,12643,65,17849.0,5634.0,2242.0,0.0,192,19.6,13.9,1498,
+trim2,1,Ochre,11292,1922.8,1176.9,24852,121,13372.0,3350.0,1772.0,0.0,191,14.5,21.4,1860,
+trim2,1,Tidewell,12783,1985.2,1251.5,20344,144,13669.0,3477.0,1788.0,0.0,191,32.2,30.7,2210,
+trim2,1,Rime,16716,2051.6,1313.5,22324,118,13959.0,3614.0,1793.0,0.0,191,48.5,38.6,2459,
+trim2,1,Anvil,30728,2858.6,1519.3,22600,120,14366.0,3850.0,1802.0,0.0,191,74.9,56.9,3562,
+trim2,1,Verdance,15341,2846.6,1411.0,18326,97,18835.0,5707.0,2484.0,0.0,192,19.6,36.3,3562,save.orbit save.currencies save.flags* cells.state field.pos_scooped_cell field.pos_other_cells
+trim2,2,Ochre,10350,2302.5,1279.7,26598,129,13872.0,3352.0,1826.0,0.0,191,14.5,37.8,3562,save.orbit save.currencies save.flags* cells.state field.pos_scooped_cell field.counts field.alive_in_cells robots.save
+trim2,2,Tidewell,10755,2303.0,1326.6,19164,138,14068.0,3480.0,1827.0,0.0,191,32.2,43.4,3562,save.orbit save.currencies save.flags* cells.state field.pos_scooped_cell robots.save
+trim2,2,Rime,13243,2286.0,1372.4,21895,118,14286.0,3631.0,1823.0,0.0,191,48.5,48.6,3562,save.orbit save.currencies save.flags* cells.state field.pos_scooped_cell field.counts field.alive_in_cells robots.save
+trim2,2,Anvil,15884,2476.3,1534.4,20704,112,14580.0,3849.0,1826.0,0.0,191,74.9,57.0,3562,save.orbit save.flags* cells.junk cells.state field.pos_scooped_cell field.counts field.pos_other_cells field.alive_in_cells robots.save
+trim2,2,Verdance,13737,2327.5,1410.9,16621,88,18833.0,5707.0,2484.0,0.0,192,19.6,36.4,3562,save.orbit save.flags*
+base,0,Verdance,0,1878.2,1274.7,12643,65,17513.0,5634.0,2242.0,0.0,192,-1,13.8,,
+base,1,Ochre,15155,1915.4,1215.8,21234,102,13452.0,3530.0,1796.0,0.0,211,-1,21.4,,
+base,1,Tidewell,19620,1982.4,1304.1,20596,146,13787.0,3689.0,1812.0,0.0,231,-1,30.7,,
+base,1,Rime,18035,2070.5,1397.8,21912,116,14105.0,3843.0,1817.0,0.0,251,-1,38.6,,
+base,1,Anvil,36486,2968.9,1649.6,19400,104,14387.0,3984.0,1826.0,0.0,271,-1,56.9,,
+base,1,Verdance,17616,2279.6,1593.3,17121,89,18706.0,5798.0,2484.0,0.0,292,-1,48.8,,save.orbit save.currencies save.flags* hex_clean field.cells field.alive_in_cells
+base,2,Ochre,14013,2279.6,1466.1,23008,109,13933.0,3584.0,1826.0,0.0,311,-1,48.1,,save.orbit save.currencies save.flags* hex_clean field.cells field.alive_in_cells robots.save
+base,2,Tidewell,15873,2280.1,1492.5,20720,146,14131.0,3699.0,1827.0,0.0,331,-1,50.6,,save.orbit save.currencies save.flags* hex_clean field.cells field.alive_in_cells robots.save
+base,2,Rime,15690,2280.1,1518.7,19000,102,14246.0,3759.0,1823.0,0.0,351,-1,53.1,,save.orbit save.currencies save.flags* hex_clean field.cells field.alive_in_cells robots.save
+base,2,Anvil,20316,2407.6,1651.9,23200,123,14713.0,4118.0,1826.0,0.0,371,-1,57.0,,save.orbit save.flags* cells.junk hex_clean field.cells field.alive_in_cells robots.save
+base,2,Verdance,20230,2348.3,1597.4,16511,85,18858.0,5798.0,2484.0,0.0,392,-1,48.9,,save.orbit save.flags*
+trim,0,Verdance,0,1879.5,1275.1,12643,65,17861.0,5634.0,2242.0,0.0,192,19.6,13.9,1498,
+trim,1,Ochre,13060,1915.4,1162.4,25852,125,13358.0,3350.0,1772.0,0.0,191,14.5,16.8,1083,
+trim,1,Tidewell,14698,1961.2,1224.9,20236,144,13544.0,3427.0,1788.0,0.0,191,32.2,22.6,979,
+trim,1,Rime,18227,2059.1,1287.1,22800,121,13955.0,3635.0,1793.0,0.0,191,48.5,27.5,883,
+trim,1,Anvil,30795,2826.1,1489.8,21980,116,14342.0,3850.0,1802.0,0.0,191,74.9,44.0,1756,
+trim,1,Verdance,15429,2838.0,1366.9,17019,90,18799.0,5707.0,2484.0,0.0,192,19.6,18.5,1395,save.orbit save.currencies save.flags* cells.state field.pos_scooped_cell field.pos_other_cells
+trim,2,Ochre,10897,2759.3,1231.0,22018,107,13827.0,3352.0,1826.0,0.0,191,14.5,18.9,1050,save.orbit save.currencies save.flags* cells.state field.pos_scooped_cell field.counts field.alive_in_cells robots.save
+trim,2,Tidewell,11306,2774.7,1272.4,20262,145,14007.0,3480.0,1827.0,0.0,191,32.2,24.2,979,save.orbit save.currencies save.flags* cells.state field.pos_scooped_cell robots.save
+trim,2,Rime,13925,2839.3,1316.1,23411,125,14225.0,3631.0,1823.0,0.0,191,48.5,28.4,883,save.orbit save.currencies save.flags* cells.state field.pos_scooped_cell field.counts field.alive_in_cells robots.save
+trim,2,Anvil,17967,3016.7,1505.0,22704,122,14545.0,3847.0,1826.0,0.0,191,74.9,44.0,1756,save.orbit save.flags* cells.state field.pos_scooped_cell field.counts field.alive_in_cells robots.save
+trim,2,Verdance,15574,2767.7,1367.6,17021,90,18801.0,5707.0,2484.0,0.0,192,19.6,18.6,1395,save.orbit save.flags*
