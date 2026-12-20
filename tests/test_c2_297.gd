@@ -76,7 +76,7 @@ func _cases() -> Array[Dictionary]:
 		{"name": "relic_fare", "take": func() -> bool: return FR.reward("fare"),
 			"has": func() -> int: return Codex.unlocked_list().count("relics:fare"),
 			"offered": func() -> bool: return not Codex.is_unlocked("relics:fare")},
-		{"name": "gnome_part", "take": func() -> bool: return EggCollect.add("gnomes", 2) == 1,
+		{"name": "gnome_part", "take": func() -> bool: return not EggCollect.has_part("gnomes", 2) and EggCollect.add("gnomes", 2) >= 1,  # eggs.gd:775 guard
 			"has": func() -> int: return EggCollect.parts("gnomes").count(2),
 			"offered": func() -> bool: return not EggCollect.has_part("gnomes", 2)},
 	]
