@@ -1,0 +1,30 @@
+diff --git a/planet/sites/orbit_sites.gd b/planet/sites/orbit_sites.gd
+index e08365ff..29bcb052 100644
+--- a/planet/sites/orbit_sites.gd
++++ b/planet/sites/orbit_sites.gd
+@@ -905,12 +905,24 @@ func hop_to(i: int, passenger: Dictionary = {}) -> bool:
+ 
+ 
+ func save_state() -> Dictionary:
+-	return sm.save_state() if sm else {}
++	var d: Dictionary = sm.save_state() if sm else {}
++	# [O222] A save made on the sled (autosave, focus-out, quit) remembers it. The sled is saved
++	# nowhere else, so Continue parked it back at the start pad and left Lumi wherever he rode:
++	# out in a lake, or on an islet that no walk, wade or pocket rescue leaves.
++	if sled != null and sled.mounted:
++		d["sled_mounted"] = true
++	return d
+ 
+ 
+ func load_state(d: Dictionary) -> void:
+ 	if sm and not d.is_empty():
+ 		sm.load_state(d)
++	# [O222] Saved on the sled: park it under Lumi (as dismount does), so E takes him on again.
++	# restore_world has already put him at the saved spot.
++	if bool(d.get("sled_mounted", false)) and sled != null and not sled.mounted:
++		var patch: Patch = so.w.get("patch")
++		if patch != null:
++			sled.global_transform = Transform3D(patch.global_basis, patch.global_position)
+ 
+ 
+ func _dev_hop() -> void:

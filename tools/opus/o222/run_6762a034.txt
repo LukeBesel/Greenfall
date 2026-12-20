@@ -1,0 +1,70 @@
+# base 6762a034 (lake, land, islet) then with tools/opus/o222/O222_sled_in_save.diff (fix_islet, fix_lake)
+## lake_w
+[o222] lake target cell 129753, 12 hops from land, 1172 m from home
+[o222] start on shore 206 m from the lake centre (shore cell 186 m from it), water=false
+[o222] reached target in 8.1 s
+[o222] before_save {"accel":6.0,"alt":0.67,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"lake","cubes":0.0,"decel":4.5,"dirh":[0.981912,-0.070683,-0.175652,0.669],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":27.1,"speed_mult":3.0,"tag":"before_save","turn":3.5,"water":true}
+[o222] saved true
+[o222] after_save {"accel":6.0,"alt":0.67,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"lake","cubes":0.0,"decel":4.5,"dirh":[0.981912,-0.070683,-0.175652,0.669],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":27.1,"speed_mult":3.0,"tag":"after_save","turn":3.5,"water":true}
+## lake_r
+[o222] loaded {"accel":15.0,"alt":0.0,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":4.0,"carried":[777001.0,777002.0,777003.0],"case":"lake","cubes":0.0,"decel":20.0,"dirh":[0.981912,-0.070683,-0.175652,0.0],"fill":0.0,"hover_water":false,"mounted":false,"ride_height":0.0,"sled_child_of_lumi":false,"sled_d":1157,"speed":0.0,"speed_mult":1.0,"tag":"loaded","turn":10.0,"water":true}
+[o222] escape {"accel":15.0,"alt":0.25,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":4.0,"carried":[777001.0,777002.0,777003.0],"case":"lake","cubes":0.0,"decel":20.0,"dirh":[0.986433,0.021122,-0.1628,0.248],"fill":0.0,"hover_water":false,"mounted":false,"nearest_land_m":178,"ride_height":0.0,"sled_child_of_lumi":false,"sled_d":1129,"sled_from_lumi_at_load_m":1157,"speed":2.5,"speed_mult":1.0,"t_out_s":23.0,"tag":"after_escape","turn":10.0,"walked_m":169,"water":false}
+## land_w
+[o222] reached target in 12.8 s
+[o222] before_save {"accel":6.0,"alt":0.8,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"land","cubes":0.0,"decel":4.5,"dirh":[0.749447,0.042454,-0.660702,0.799],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":27.2,"speed_mult":3.0,"tag":"before_save","turn":3.5,"water":false}
+[o222] saved true
+[o222] after_save {"accel":6.0,"alt":0.8,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"land","cubes":0.0,"decel":4.5,"dirh":[0.749447,0.042454,-0.660702,0.799],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":27.2,"speed_mult":3.0,"tag":"after_save","turn":3.5,"water":false}
+## land_r
+[o222] loaded {"accel":15.0,"alt":0.14,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":4.0,"carried":[777001.0,777002.0,777003.0],"case":"land","cubes":0.0,"decel":20.0,"dirh":[0.749432,0.042484,-0.660717,0.139],"fill":0.0,"hover_water":false,"mounted":false,"ride_height":0.0,"sled_child_of_lumi":false,"sled_d":248,"speed":0.0,"speed_mult":1.0,"tag":"loaded","turn":10.0,"water":false}
+[o222] escape {"accel":15.0,"alt":0.14,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":4.0,"carried":[777001.0,777002.0,777003.0],"case":"land","cubes":0.0,"decel":20.0,"dirh":[0.749432,0.042484,-0.660717,0.139],"fill":0.0,"hover_water":false,"mounted":false,"nearest_land_m":3,"ride_height":0.0,"sled_child_of_lumi":false,"sled_d":248,"sled_from_lumi_at_load_m":248,"speed":0.0,"speed_mult":1.0,"t_out_s":-1.0,"tag":"after_escape","turn":10.0,"walked_m":0,"water":false}
+## islet_w
+[o222] islet cell 6326 (3 cells)
+[o222] reached target in 0.0 s
+[o222] before_save {"accel":6.0,"alt":0.94,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"islet","cubes":0.0,"decel":4.5,"dirh":[0.581122,0.255529,-0.772659,0.941],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":0.0,"speed_mult":3.0,"tag":"before_save","turn":3.5,"water":false}
+[o222] saved true
+[o222] after_save {"accel":6.0,"alt":0.94,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"islet","cubes":0.0,"decel":4.5,"dirh":[0.581122,0.255529,-0.772659,0.941],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":0.0,"speed_mult":3.0,"tag":"after_save","turn":3.5,"water":false}
+## islet_r2
+[o222] loaded {"accel":15.0,"alt":0.62,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":4.0,"carried":[777001.0,777002.0,777003.0],"case":"islet","cubes":0.0,"decel":20.0,"dirh":[0.581082,0.255438,-0.77272,0.618],"fill":0.0,"hover_water":false,"mounted":false,"ride_height":0.0,"sled_child_of_lumi":false,"sled_d":321,"speed":0.0,"speed_mult":1.0,"tag":"loaded","turn":10.0,"water":false}
+[o222] islet: moved 8.0 m from the load spot in 20.0 s, rescued false
+[o222] islet escape sweep: 48 tries x 6 s, ever in water false, max distance from the load spot 27.1 m, left false, rescued-by-now false, sled 334 m away, carried [777001.0, 777002.0, 777003.0]
+[o222] escape {"accel":15.0,"alt":0.0,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":4.0,"carried":[777001.0,777002.0,777003.0],"case":"islet","cubes":0.0,"decel":20.0,"dirh":[0.578116,0.266933,-0.771056,0.001],"fill":0.0,"hover_water":false,"mounted":false,"nearest_land_m":0,"rescued":false,"ride_height":0.0,"sled_child_of_lumi":false,"sled_d":334,"sled_from_lumi_at_load_m":321,"speed":0.0,"speed_mult":1.0,"t_out_s":-1.0,"tag":"after_escape","turn":10.0,"walked_m":0,"water":false}
+## fix_islet_w
+[o222] islet cell 6326 (3 cells)
+[o222] reached target in 0.0 s
+[o222] before_save {"accel":6.0,"alt":0.94,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"islet","cubes":0.0,"decel":4.5,"dirh":[0.581122,0.255529,-0.772659,0.941],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":0.0,"speed_mult":3.0,"tag":"before_save","turn":3.5,"water":false}
+[o222] saved true
+[o222] after_save {"accel":6.0,"alt":0.94,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"islet","cubes":0.0,"decel":4.5,"dirh":[0.581122,0.255529,-0.772659,0.941],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":0.0,"speed_mult":3.0,"tag":"after_save","turn":3.5,"water":false}
+## fix_islet_r
+[o222] loaded {"accel":15.0,"alt":0.62,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":4.0,"carried":[777001.0,777002.0,777003.0],"case":"islet","cubes":0.0,"decel":20.0,"dirh":[0.581082,0.255438,-0.77272,0.618],"fill":0.0,"hover_water":false,"mounted":false,"ride_height":0.0,"ride_prompt":"Ride the hover-sled","sled_child_of_lumi":false,"sled_d":1,"speed":0.0,"speed_mult":1.0,"tag":"loaded","turn":10.0,"water":false}
+[o222] remounted at load: rode 279 m in 12 s, on the sled true, in water false
+## fix_lake_w
+[o222] lake target cell 129753, 12 hops from land, 1172 m from home
+[o222] start on shore 206 m from the lake centre (shore cell 186 m from it), water=false
+[o222] reached target in 8.1 s
+[o222] before_save {"accel":6.0,"alt":0.67,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"lake","cubes":0.0,"decel":4.5,"dirh":[0.981912,-0.070683,-0.175652,0.669],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":27.1,"speed_mult":3.0,"tag":"before_save","turn":3.5,"water":true}
+[o222] saved true
+[o222] after_save {"accel":6.0,"alt":0.67,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"lake","cubes":0.0,"decel":4.5,"dirh":[0.981912,-0.070683,-0.175652,0.669],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":27.1,"speed_mult":3.0,"tag":"after_save","turn":3.5,"water":true}
+## fix_lake_r
+[o222] loaded {"accel":15.0,"alt":0.0,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":4.0,"carried":[777001.0,777002.0,777003.0],"case":"lake","cubes":0.0,"decel":20.0,"dirh":[0.981912,-0.070683,-0.175652,0.0],"fill":0.0,"hover_water":false,"mounted":false,"ride_height":0.0,"ride_prompt":"Ride the hover-sled","sled_child_of_lumi":false,"sled_d":0,"speed":0.0,"speed_mult":1.0,"tag":"loaded","turn":10.0,"water":true}
+[o222] remounted at load: rode 309 m in 12 s, on the sled true, in water true
+
+## islet ridden onto (base)
+[o222] islet cell 6326 (3 cells)
+[o222] islet: start on land 60 m away across water
+[o222] reached target in 2.5 s
+[o222] before_save {"accel":6.0,"alt":0.9,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"islet","cubes":0.0,"decel":4.5,"dirh":[0.584478,0.253903,-0.770661,0.904],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":27.5,"speed_mult":3.0,"tag":"before_save","turn":3.5,"water":false}
+[o222] saved true
+[o222] after_save {"accel":6.0,"alt":0.9,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"islet","cubes":0.0,"decel":4.5,"dirh":[0.584478,0.253903,-0.770661,0.904],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":27.5,"speed_mult":3.0,"tag":"after_save","turn":3.5,"water":false}
+[o222] loaded {"accel":15.0,"alt":0.0,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":4.0,"carried":[777001.0,777002.0,777003.0],"case":"islet","cubes":0.0,"decel":20.0,"dirh":[0.584478,0.253903,-0.770661,0.0],"fill":0.0,"hover_water":false,"mounted":false,"ride_height":0.0,"ride_prompt":"","sled_child_of_lumi":false,"sled_d":313,"speed":0.0,"speed_mult":1.0,"tag":"loaded","turn":10.0,"water":false}
+[o222] islet: moved 0.6 m from the load spot in 20.0 s, rescued false
+[o222] islet escape sweep: 48 tries x 6 s, ever in water false, max distance from the load spot 29.5 m, left false, rescued-by-now false, sled 334 m away, carried [777001.0, 777002.0, 777003.0]
+[o222] escape {"accel":15.0,"alt":0.0,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":4.0,"carried":[777001.0,777002.0,777003.0],"case":"islet","cubes":0.0,"decel":20.0,"dirh":[0.578121,0.266945,-0.771049,0.001],"fill":0.0,"hover_water":false,"mounted":false,"nearest_land_m":8,"rescued":false,"ride_height":0.0,"sled_child_of_lumi":false,"sled_d":334,"sled_from_lumi_at_load_m":313,"speed":0.0,"speed_mult":1.0,"t_out_s":-1.0,"tag":"after_escape","turn":10.0,"walked_m":0,"water":false}
+## islet ridden onto (with diff)
+[o222] islet cell 6326 (3 cells)
+[o222] islet: start on land 60 m away across water
+[o222] reached target in 2.5 s
+[o222] before_save {"accel":6.0,"alt":0.9,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"islet","cubes":0.0,"decel":4.5,"dirh":[0.584478,0.253903,-0.770661,0.904],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":27.5,"speed_mult":3.0,"tag":"before_save","turn":3.5,"water":false}
+[o222] saved true
+[o222] after_save {"accel":6.0,"alt":0.9,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":2.2,"carried":[777001.0,777002.0,777003.0],"case":"islet","cubes":0.0,"decel":4.5,"dirh":[0.584478,0.253903,-0.770661,0.904],"fill":0.0,"hover_water":true,"mounted":true,"ride_height":0.55,"sled_child_of_lumi":true,"sled_d":0,"speed":27.5,"speed_mult":3.0,"tag":"after_save","turn":3.5,"water":false}
+[o222] loaded {"accel":15.0,"alt":0.0,"bales_in_tree":{"777001.0":1,"777002.0":1,"777003.0":1},"boost_mult":4.0,"carried":[777001.0,777002.0,777003.0],"case":"islet","cubes":0.0,"decel":20.0,"dirh":[0.584478,0.253903,-0.770661,0.0],"fill":0.0,"hover_water":false,"mounted":false,"ride_height":0.0,"ride_prompt":"Ride the hover-sled","sled_child_of_lumi":false,"sled_d":0,"speed":0.0,"speed_mult":1.0,"tag":"loaded","turn":10.0,"water":false}
+[o222] remounted at load: rode 277 m in 12 s, on the sled true, in water false
