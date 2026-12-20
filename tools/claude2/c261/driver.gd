@@ -24,6 +24,10 @@ var _salt0 := 0.0
 var _sales := 0
 var _bales0 := 0
 var _crossed := {}
+# actions mode (C264)
+var _gate := 0.0  # >0: fixture leave gate for Tidewell (in-memory data override, never saved)
+var _steps: Array[float] = [0.15, 0.20, 0.25, 0.30, 0.35]
+var _toasts: Array[String] = []
 
 
 func _ready() -> void:
@@ -39,6 +43,12 @@ func _ready() -> void:
 			_hop_to = int(a.get_slice("=", 1))
 		elif a.begins_with("--c261-quit-pct="):
 			_quit_pct = float(a.get_slice("=", 1))
+		elif a.begins_with("--c261-gate="):
+			_gate = float(a.get_slice("=", 1))
+		elif a.begins_with("--c261-steps="):
+			_steps = []
+			for x: String in a.get_slice("=", 1).split(","):
+				_steps.append(float(x))
 		elif a.begins_with("--c261-quit-after="):
 			_quit_after = float(a.get_slice("=", 1))
 	print("%s driver mode=%s pct=%.4f spread=%s" % [TAG, _mode, _pct, _spread])
@@ -77,6 +87,11 @@ func _process(delta: float) -> void:
 	_t += delta
 	if _mode == "watch":
 		_watch(delta)
+		return
+	if _mode == "actions":
+		if _phase == "boot" and _ready_world(_world()) and _t > 8.0:
+			_phase = "tracing"
+			_actions(_world())
 		return
 	var w := _world()
 	match _phase:
@@ -321,3 +336,80 @@ func _summary() -> void:
 	var med: float = gaps[gaps.size() / 2] if not gaps.is_empty() else 0.0
 	print("%s summary: %d survey clears (%d hex_cleaned events) in %.1f game s, median gap %.1f s, longest %.1f s, crossings %s" % [
 		TAG, _clear_times.size(), _by_lumi, _gt() - _start_game, med, longest, str(_crossed)])
+
+
+# --- actions mode (C264): force the survey up in steps, snapshot what the game offers ----------------
+func _actions(w: Node) -> void:
+	var sites := OrbitSites.of(w)
+	var sm: SiteManager = sites.sm
+	var so: Node = w.get("orbit")
+	var ob: Variant = w.get("objectives")
+	EventBus.toast.connect(func(t: String, k: String) -> void: _toasts.append("%s:%s" % [k, t]))
+	if _gate > 0.0:
+		print("%s force: fixture gate, Tidewell leave.pct %.2f -> %.2f (in memory only)" % [TAG, Homeward.leave_pct(TIDEWELL), _gate])
+		((Homeward.cfg()["planets"] as Array)[TIDEWELL]["leave"] as Dictionary)["pct"] = _gate
+	var hubs: Array[int] = []
+	for e: Dictionary in HubPlan.entries(sm.planet_id):
+		if HubPlan.woken(int(e["site"])) or HubPlan.is_home(sm.planet_id, int(e["site"])):
+			hubs.append(int(e["site"]))
+	var queues: Array = []
+	for h: int in hubs:
+		queues.append(_ring_order(sm, h))
+	var prev := _surface(w, ob)
+	print("%s surface at %.4f: %s" % [TAG, float(sm.planet_counts().x) / maxf(1.0, sm.planet_counts().y), JSON.stringify(prev)])
+	var k := 0
+	for target: float in _steps:
+		var need: int = ceili(target * float(sm.planet_counts().y) - 1e-6)
+		var cleaned := 0
+		var guard := 0
+		while sm.planet_counts().x < need and guard < 400000:
+			guard += 1
+			var q: Array = queues[k % queues.size()]
+			k += 1
+			if q.is_empty():
+				if queues.all(func(x: Array) -> bool: return x.is_empty()):
+					break
+				continue
+			var c: int = q.pop_front()
+			if not sm.counts_for_pct(c, sm.all_regions_count()) or not sm.cells.is_dirty(c):
+				continue
+			cleaned += LifeDev.clean_cells(so, PackedInt32Array([c]), 1)
+		_toasts.clear()
+		for i: int in 40:  # cards advance one step at a time; let goals and toasts settle
+			await get_tree().create_timer(1.0).timeout
+		var now := _surface(w, ob)
+		var cnt := sm.planet_counts()
+		print("%s force: cleaned %d cells to %d/%d=%.4f (target %.2f)" % [TAG, cleaned, cnt.x, cnt.y, float(cnt.x) / maxf(1.0, cnt.y), target])
+		var diff := {}
+		for key: String in now:
+			if str(now[key]) != str(prev.get(key)):
+				diff[key] = now[key]
+		print("%s new at %d%%: %s" % [TAG, roundi(target * 100.0), JSON.stringify(diff)])
+		print("%s toasts at %d%%: %s" % [TAG, roundi(target * 100.0), JSON.stringify(_toasts)])
+		prev = now
+	_finish()
+
+
+func _surface(w: Node, ob: Variant) -> Dictionary:
+	var cur: Dictionary = ob.call("current") if ob else {}
+	var gl: Variant = ob.call("goals") if ob else null  # story/goals.gd
+	var gdone: Array = []
+	var gopen: Array = []
+	if gl is Goals:
+		for g: Dictionary in (gl as Goals).chain:
+			var id := str(g.get("id", ""))
+			if (gl as Goals)._done.has(id):
+				gdone.append(id)
+			else:
+				gopen.append(id)
+	var nd := Homeward.next_drive()
+	return {
+		"card": str(cur.get("id", "")), "card_text": str(cur.get("text", "")),
+		"leave_ready": Homeward.leave_ready(TIDEWELL), "departure_blocker": Homeward.departure_blocker(TIDEWELL),
+		"rime_discovered": Homeward.discovered(3), "rime_unlocked": Homeward.unlocked(3), "rime_flight_blocker": Homeward.flight_blocker(3),
+		"anvil_unlocked": Homeward.unlocked(4),
+		"next_drive": str(nd.get("name", "")), "drive_blocker": Homeward.drive_blocker(),
+		"techs": Homeward.techs(), "cap_ochre": Homeward.cap_for(1), "cap_verdance": Homeward.cap_for(0),
+		"stored_pct_tw": snappedf(Homeward.stored_pct(TIDEWELL), 0.0001), "goals_done": gdone, "goals_open": gopen,
+		"salt": GameState.get_currency("cubes").to_float(), "parts": GameState.get_currency("parts").to_float(),
+	}
