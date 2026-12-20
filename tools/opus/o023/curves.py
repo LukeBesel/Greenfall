@@ -18,6 +18,7 @@ CURVES = {
     "A flat": [0.15, 0.15, 0.15, 0.15, 1.0],
     "B gentle": [0.15, 0.20, 0.30, 0.40, 1.0],
     "C steep": [0.15, 0.25, 0.40, 0.50, 1.0],
+    "Codex local": [0.15, 0.25, 0.35, 0.45, 1.0],  # OPUS_REPLY 81878d3
 }
 # Tier the player most likely has while working each planet (assumption).
 TIER = {"verdance": 1, "ochre": 1, "tidewell": 2, "rime": 2, "anvil": 3}
