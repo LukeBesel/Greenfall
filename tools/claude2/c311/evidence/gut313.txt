@@ -1,0 +1,17 @@
+/tmp/c311/gut313.log:    C313: 5 skipped films kept 10 bindings, 10 Settings.changed listeners
+/tmp/c311/gut313.log:[0m    C313 jukebox: after restart in fade: playing=true volume_db=-40.0 hushed=true
+/tmp/c311/gut313.log:[1m3/5 passed.
+/tmp/c311/gut313.log:Tests                 5
+/tmp/c311/gut313.log:Passing Tests         3
+/tmp/c311/gut313.log:Failing Tests         2
+/tmp/c311/gut313.log:Asserts           40/42
+/tmp/c311/gut313.log:[31m---- 2 failing tests ----
+/tmp/c311/gut313_fix.log:    C313: 5 skipped films kept 10 bindings, 10 Settings.changed listeners
+/tmp/c311/gut313_fix.log:[0m    C313 jukebox: after restart in fade: playing=true volume_db=2.0 hushed=true
+/tmp/c311/gut313_fix.log:[1m5/5 passed.
+/tmp/c311/gut313_fix.log:[1m17/17 passed.
+/tmp/c311/gut313_fix.log:[1m3/3 passed.
+/tmp/c311/gut313_fix.log:Tests                25
+/tmp/c311/gut313_fix.log:Passing Tests        25
+/tmp/c311/gut313_fix.log:Asserts             189
+/tmp/c311/gut313_fix.log:[32m---- All tests passed! ----

@@ -1,0 +1,48 @@
+[c2] start      c00 objs 17502 nodes 5634 (outside junk 5475) res 2242 orph 0 static 1274.8 MB rss 1876.2 MB tweens 0 timers 1 listeners 301 dups 0 audio 11/93 playing holds [] hush [] film false toasts_held false
+[c2] hops on verdance: home 0, a 9, b 7
+[c2] hop -> 9 ok in 4678 ms
+[c2] hop -> 7 ok in 4732 ms
+[c2] hop -> 0 ok in 1925 ms
+[c2] home       c01 objs 18671 nodes 6294 (outside junk 5665) res 2349 orph 0 static 1361.7 MB rss 1935.5 MB tweens 0 timers 1 listeners 309 dups 0 audio 21/93 playing holds [] hush [] film false toasts_held false
+[c2] hop -> 9 ok in 5052 ms
+[c2] hop -> 7 ok in 4348 ms
+[c2] hop -> 0 ok in 1440 ms
+[c2] home       c02 objs 19073 nodes 6635 (outside junk 5664) res 2349 orph 0 static 1365.2 MB rss 1940.6 MB tweens 1 timers 1 listeners 309 dups 0 audio 11/93 playing holds [] hush [] film false toasts_held false
+[c2] hop -> 9 ok in 3137 ms
+[c2] hop -> 7 ok in 4519 ms
+[c2] hop -> 0 ok in 1397 ms
+[c2] home       c03 objs 19239 nodes 6762 (outside junk 5663) res 2349 orph 0 static 1368.5 MB rss 1942.2 MB tweens 1 timers 1 listeners 309 dups 0 audio 21/93 playing holds [] hush [] film false toasts_held false
+[c2] hop -> 9 ok in 4928 ms
+[c2] hop -> 7 ok in 5464 ms
+[c2] hop -> 0 ok in 1553 ms
+[c2] home       c04 objs 19233 nodes 6763 (outside junk 5664) res 2349 orph 0 static 1369.4 MB rss 1961.3 MB tweens 0 timers 1 listeners 309 dups 0 audio 11/93 playing holds [] hush [] film false toasts_held false
+[c2] hop -> 9 ok in 4409 ms
+[c2] hop -> 7 ok in 5464 ms
+[c2] hop -> 0 ok in 1502 ms
+[c2] home       c05 objs 19292 nodes 6803 (outside junk 5664) res 2349 orph 0 static 1369.7 MB rss 1961.3 MB tweens 1 timers 1 listeners 309 dups 0 audio 11/93 playing holds [] hush [] film false toasts_held false
+[c2] hop -> 9 ok in 3603 ms
+[c2] hop -> 7 ok in 4504 ms
+[c2] hop -> 0 ok in 1357 ms
+[c2] home       c06 objs 19342 nodes 6831 (outside junk 5668) res 2349 orph 0 static 1370.2 MB rss 1961.3 MB tweens 2 timers 1 listeners 309 dups 0 audio 21/93 playing holds [] hush [] film false toasts_held false
+[c2] SERIES home n=6
+[c2]   objects            [18671, 19073, 19239, 19233, 19292, 19342] slope +114.46
+[c2]   nodes              [6294, 6635, 6762, 6763, 6803, 6831] slope +91.14
+[c2]   nodes_outside_skip [5665, 5664, 5663, 5664, 5664, 5668] slope +0.46
+[c2]   resources          [2349, 2349, 2349, 2349, 2349, 2349] slope +0.00
+[c2]   orphans            [0, 0, 0, 0, 0, 0] slope +0.00
+[c2]   mem_static         [1427871215, 1431516103, 1434963388, 1435879796, 1436206486, 1436771378] slope +1699667.77
+[c2]   listeners_total    [309, 309, 309, 309, 309, 309] slope +0.00
+[c2]   timers             [1, 1, 1, 1, 1, 1] slope +0.00
+[c2]   tweens             [0, 1, 1, 0, 1, 2] slope +0.26
+[c2]   audio players [93, 93, 93, 93, 93, 93] playing [21, 11, 21, 11, 11, 21]
+[c2]   class_delta [["MeshInstance3D", 2], ["Node3D", 1]]
+[c2]   anchor_delta [["hub_purpose.gd", 3]]
+[c2]   skipped_delta [["sphere_junk_view.gd", 534]]
+[c2]   listener_delta []
+[c2]   audio_owner_delta [["music_voices.gd|Music", 5], ["music_voices.gd|Jingles", -5]]
+[c2]   container_delta []
+[c2]   dups_last {  } scene_dups_last {  }
+[c2]   container_class {  }
+[c2]   listener_class {  }
+[c2]   anchor_class { "future_layer_sphere.gd": ["noisy", [10, 9, 8, 9, 9, 10]], "hub_purpose.gd": ["noisy", [8, 8, 8, 8, 8, 11]] }
+[c2] done
