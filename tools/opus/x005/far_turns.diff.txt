@@ -1,0 +1,104 @@
+--- a/robots/sphere/sphere_crew.gd
++++ b/robots/sphere/sphere_crew.gd
+@@ -53,6 +53,13 @@
+ var visuals: bool = true
+ ## Seconds between far-crew steps (records are cheap; a step can be any length).
+ var far_every: float = 0.25
++## [X005] Far robots take turns: split by roster slot into this many groups, one group every
++## far_every / far_turns seconds, so no frame steps the whole far crew (F094, O251). Each robot
++## still steps about once per far_every and is handed all the time since its own last step.
++var far_turns: int = 4
++## [X005] Past this many far robots per turn, more turns (up to FAR_TURNS_MAX). 0: fixed far_turns.
++var far_per_turn: int = 120
++const FAR_TURNS_MAX := 16
+ var units: Array[Dictionary] = []
+ var bales: Array[Dictionary] = []  # {id, cell, value, claimed}
+ ## Painted Command zones: role -> {cell: true}. Empty = the whole hub region.
+@@ -121,6 +128,10 @@
+ var _skip: Dictionary = {}  # cell -> time it may be claimed again
+ var _bale_seq: int = 0
+ var _far_acc: float = 0.0
++var _far_next: int = 0  # [X005] the group whose turn is next
++var _far_due: int = 0  # [X005] groups due this frame, from _far_first on
++var _far_first: int = 0
++var _far_k: int = 1  # [X005] groups in the current round
+ var _t: float = 0.0
+ var _next_delivery_fx := 0.0
+ var _report_done: bool = false
+@@ -230,6 +241,7 @@
+ 	# Transfers keep the same roster entry. Continue spawns every saved
+ 	# worker in order, so its slot is stable even when two names match.
+ 	u["slot"] = units.size()
++	u["far_t"] = _t  # [X005] crew time of this robot's last far step (not saved)
+ 	units.append(u)
+ 	_first_jobs[u.slot] = true
+ 	_assign_dirty = true  # [v8bot] a new robot may be one of a zone's nearest
+@@ -2048,11 +2060,7 @@
+ 		_assign_t = _t + ASSIGN_EVERY_S
+ 		_assign_zones()
+ 	_refresh_swarm_obstacles(delta)
+-	_far_acc += delta
+-	var far_step: bool = _far_acc >= far_every
+-	var far_dt: float = _far_acc
+-	if far_step:
+-		_far_acc = 0.0
++	_far_turn(delta)
+ 	for u: Dictionary in units:
+ 		var near: bool = u["bot"] != null
+ 		if is_same(u, rescue):
+@@ -2070,7 +2078,11 @@
+ 				_think(u, delta)
+ 				_update_centre(u)
+ 				continue
+-		if not far_step:
++		if _far_due == 0 or (int(u.get("slot", 0)) % _far_k - _far_first + _far_k) % _far_k >= _far_due:
++			continue
++		var far_dt: float = _t - float(u.get("far_t", _t - far_every))
++		u["far_t"] = _t
++		if far_dt <= 0.0:
+ 			continue
+ 		SphereCrewSim.advance(u["rec"], far_dt, surface.radius)
+ 		_think(u, far_dt)
+@@ -2081,6 +2093,25 @@
+ 		_yard_drive.update(self)
+ 
+ 
++## [X005] Which far groups step this frame: _far_due groups from _far_first (0: none). A round of
++## _far_k turns spans far_every (or _far_k frames, whichever is longer), so at 60 fps one group a
++## frame; a long frame steps every group that came due in it (all of them past far_every, as before). The group count is set at the
++## start of a round from the far crew's size.
++func _far_turn(delta: float) -> void:
++	if _far_next == 0:
++		_far_k = maxi(1, far_turns)
++		if far_per_turn > 0:
++			_far_k = clampi(ceili(float(units.size() - _near_n) / float(far_per_turn)), _far_k, maxi(_far_k, FAR_TURNS_MAX))
++	_far_acc += delta
++	var turn: float = far_every / float(_far_k)
++	_far_first = _far_next
++	_far_due = mini(_far_k, int(_far_acc / turn))
++	if _far_due == 0:
++		return
++	_far_acc = 0.0  # as before: the remainder is not carried (each robot's own clock keeps its time)
++	_far_next = (_far_next + _far_due) % _far_k
++
++
+ ## Manually advance every robot as a far record (dev and tests: a crew with no frame loop).
+ func run_far(seconds: float, step_s: float = 1.0) -> void:
+ 	var left: float = seconds
+@@ -2092,6 +2123,8 @@
+ 			if u["bot"] == null:
+ 				SphereCrewSim.advance(u["rec"], dt, surface.radius)
+ 				_think(u, dt)
++	for u: Dictionary in units:
++		u["far_t"] = _t  # [X005] run_far already handed this time on
+ 
+ 
+ ## Demote the farthest near robots while there are more than max_near.
+@@ -2178,6 +2211,7 @@
+ 	u["rec"] = SphereCrewSim.demote(b)
+ 	(u["rec"] as Dictionary)["cell"] = keep_cell
+ 	u["bot"] = null
++	u["far_t"] = _t  # [X005] it thought every frame while near; far time starts now
+ 	_near_n -= 1
+ 	if streamer:
+ 		streamer.remove_centre("bot:" + str(u["name"]))
