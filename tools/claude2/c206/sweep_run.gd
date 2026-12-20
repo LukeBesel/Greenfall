@@ -388,6 +388,17 @@ func _hot_pass() -> void:
 		await _goto(int(s[1]), s[2])
 		_hot_sweep(str(s[0]), int(s[1]))
 		_c209(str(s[0]))
+	# --c206-cells=a,b,c: stand at these cells too (to put real colliders to a cold verdict).
+	for a: String in OS.get_cmdline_user_args():
+		if a.begins_with("--c206-cells="):
+			for cs: String in a.split("=")[1].split(","):
+				var c: int = int(cs)
+				if c < 0 or c >= cells.n or not region_union.has(c):
+					continue
+				var hb: int = int(region_union[c])
+				await _goto(hb, terrain.ground(grid.centers[c]))
+				_hot_sweep("cell%d" % c, hb)
+				_c209("cell%d" % c)
 	if hinter != null and is_instance_valid(hinter):
 		var n: int = int(arg_f("c206-hinter", 6.0))
 		var spots: Array[Vector3] = HinterWalk._dense_spots(hinter, n) if n > 0 else ([] as Array[Vector3])
