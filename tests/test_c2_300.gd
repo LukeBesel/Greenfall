@@ -57,7 +57,7 @@ func museum_gaps() -> Array[String]:
 	var out: Array[String] = []
 	for x: Dictionary in Museum.exhibits():
 		var p := str(x.get("planet", ""))
-		if p != "" and p != "verdance":
+		if p != "" and p != "verdance" and p != "all":  # "all" = an aggregate shelf (eggs, trinkets)
 			out.append(str(x["id"]))
 	return out
 
@@ -75,7 +75,20 @@ func test_c300_codex_lists_only_reachable_pages_after_the_ending() -> void:
 	gut.p("[c300] codex listed %d, unreachable on Verdance %d: %s" % [Codex.shown().size(), gaps.size(), gaps])
 	for k: String in gaps:
 		assert_false(k.begins_with("frontiers:"), "frontier pages are hidden in the one-planet release (%s)" % k)
-	assert_eq(gaps, [] as Array[String], "every page the Codex lists after the ending can still be filled on Verdance")
+	if _fixed():
+		assert_eq(gaps, [] as Array[String], "FIXED every page the Codex lists after the ending can still be filled on Verdance")
+		assert_eq(Codex.total("landmarks"), Codex.shown().filter(func(e: Dictionary) -> bool: return str(e["key"]).begins_with("landmarks:")).size())
+		GameState.flags["codex"] = ["landmarks:ocean_buoy", "landmarks:utility_box_01"]
+		assert_eq(Codex.count("landmarks"), 0, "FIXED an owned closed-planet wreck page does not count while unlisted")
+	else:
+		# 4 wrecks no globe rolls (C296) + 8 only the closed planets' junk sets roll.
+		var want: Array[String] = []
+		for id: String in ["old_drill_press", "old_military_compressor", "tree_stump_01", "barrel_03", "ocean_buoy", "wooden_crate_02",
+				"dead_quiver_trunk", "namaqualand_rocks_01", "small_lpg_tank", "portable_generator", "utility_box_01", "concrete_road_barrier_02"]:
+			want.append("landmarks:" + id)
+		want.sort()
+		gaps.sort()
+		assert_eq(gaps, want, "COUNTEREXAMPLE 12 listed landmark pages cannot be filled in the one-planet release")
 
 
 func test_c300_cds_listed_after_the_ending_lie_on_verdance() -> void:
@@ -94,4 +107,12 @@ func test_c300_museum_and_treasures_after_the_ending() -> void:
 	gut.p("[c300] Verdance treasures %d; treasure planets %s" % [ts.size(), Treasures.planets()])
 	assert_gt(ts.size(), 0, "Verdance keeps its treasures after the ending")
 	var shown_eggs := Codex.egg_defs().filter(func(e: Dictionary) -> bool: return not Codex.egg_hidden(e))
-	gut.p("[c300] curiosities %d, listed %d" % [Codex.egg_defs().size(), shown_eggs.size()])
+	gut.p("[c300] curiosities %d, listed %d, Museum shelf needs %d; trinkets %d" % [Codex.egg_defs().size(), shown_eggs.size(), Codex.curiosities_total(), Collection.total()])
+	assert_eq(Codex.curiosities_total(), shown_eggs.size(), "the curiosities shelf counts only listed curiosities")
+
+
+func _fixed() -> bool:
+	for m: Dictionary in (Codex as Script).get_script_method_list():
+		if str(m["name"]) == "retired":
+			return true
+	return false

@@ -58,7 +58,7 @@ index 014445522..f0eb76a16 100644
  static func junk_coat(id: String) -> Color:
  	var c: Color = to_color(junk(id).get("tint"), Color(1, 1, 1, 0))
 diff --git a/systems/codex.gd b/systems/codex.gd
-index 75954a9c9..480746ef9 100644
+index 75954a9c9..d74952e3c 100644
 --- a/systems/codex.gd
 +++ b/systems/codex.gd
 @@ -20,7 +20,7 @@ static func cfg() -> Dictionary:
@@ -70,7 +70,7 @@ index 75954a9c9..480746ef9 100644
  	if not OnePlanet.on():
  		return all
  	return all.filter(func(c: Dictionary) -> bool: return not OnePlanet.codex_hidden(str(c["id"])))
-@@ -29,15 +29,32 @@ static func categories() -> Array:
+@@ -29,15 +29,37 @@ static func categories() -> Array:
  ## [one planet] The entries the Codex lists, in display order: entries() without the hidden ones.
  ## entries() itself stays whole, so a save that holds a hidden entry still loads and unlocks.
  static func shown() -> Array[Dictionary]:
@@ -84,10 +84,11 @@ index 75954a9c9..480746ef9 100644
  	return out
  
  
-+## [c296] Pages no world can fill: the flat game's frontier districts and the wrecks only the
-+## flat biomes rolled (no planet's globe junk set lists them: PlanetLook.globe_landmarks).
-+## Kept in entries() so an old key still loads.
-+static var _globe_lms: Dictionary = {}
++## [c296] Pages no world can fill: the flat game's frontier districts and the wrecks no OPEN
++## planet's globe rolls (PlanetLook.globe_landmarks; [c300] a planet this release has closed does
++## not count, so the one-planet release lists only Verdance's wrecks). Kept in entries() so an old
++## key still loads; an owned page still counts only while it is listed.
++static var _globe_lms: Dictionary = {}  # planet id -> Array[String] of wreck ids
 +
 +
 +static func retired(key: String) -> bool:
@@ -96,17 +97,21 @@ index 75954a9c9..480746ef9 100644
 +		return true
 +	if cat != "landmarks":
 +		return false
-+	if _globe_lms.is_empty():
-+		for pid: Variant in Tunes.planet_ids():
-+			for id: String in PlanetLook.globe_landmarks(str(pid)):
-+				_globe_lms[id] = true
-+	return not _globe_lms.has(key.get_slice(":", 1))
++	var id := key.get_slice(":", 1)
++	for pid: Variant in Tunes.planet_ids():
++		if OnePlanet.planet_closed(str(pid)):
++			continue
++		if not _globe_lms.has(pid):
++			_globe_lms[pid] = PlanetLook.globe_landmarks(str(pid))
++		if id in (_globe_lms[pid] as Array):
++			return false
++	return true
 +
 +
  ## All entries in display order: {key, cat, id, name, desc, hint}.
  static func entries() -> Array[Dictionary]:
  	if not _entries.is_empty():
-@@ -155,7 +172,7 @@ static func lesson_text(item: Dictionary) -> String:
+@@ -155,7 +177,7 @@ static func lesson_text(item: Dictionary) -> String:
  static func count(cat: String = "*") -> int:
  	var n: int = 0
  	for k: Variant in unlocked_list():
