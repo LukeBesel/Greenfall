@@ -1,0 +1,238 @@
+key	id	branch	sha	source	state	hunks	files	codex	duplicate_of	note
+C201_81a34a	C201	claude2/C201-6762a034	137d900c	tools/claude2/c201/patches/o011.diff	applies	3	systems/cradle_mode.gd			
+C201_d67b8b	C201	claude2/C201-6762a034	137d900c	tools/claude2/c201/patches/o011_o029.diff	applies	4	systems/cradle_mode.gd			
+C201_b517ab	C201	claude2/C201-6762a034	137d900c	tools/claude2/c201/patches/o029.diff	applies	2	systems/cradle_mode.gd			
+C296_3d06c0	C296	claude2/C296-6762a034	6cacc8d5	tools/claude2/c296/codex_retired_pages.diff	applies	3	systems/codex.gd			
+O001_9c48e0	O001	opus/O001-6762a034	a0af946b	docs/opus/O001.md#diff0	applies-fuzzy	1	systems/story_arc.gd			error: corrupt patch at line 17
+O002_5dd6d4	O002	opus/O002-6762a034	62a43d3f	docs/opus/O002.md#diff0	applies	2	ui/bench_lists.gd			
+O007_0c4e6a	O007	opus/O007-6762a034	1edf11bf	docs/opus/O007.md#diff0	applies	1	planet/sites/hub_plan.gd	agreed, Codex integrates		
+O009_dde8fb	O009	opus/O009-6762a034	8881d9eb	docs/opus/O009.md#diff0	applies	1	story/homecoming.gd			
+O011_c1c7be	O011	opus/O011-6762a034	4ee973e6	docs/opus/O011.md#diff0	applies	3	systems/cradle_mode.gd	accepted locally 67fb4122	C201_81a34a	
+O012_231676	O012	opus/O012-6762a034	ccaed81d	docs/opus/O012.md#diff0	applies	6	systems/cradle_mode.gd,systems/profile_slots.gd	part 1 accepted locally 67fb4122; part 2 rejected		
+O012_1e121f	O012	opus/O012-6762a034	ccaed81d	docs/opus/O012.md#diff1	applies	8	autoload/SaveManager.gd,systems/cradle_mode.gd,systems/profile_slots.gd	part 1 accepted locally 67fb4122; part 2 rejected		
+O013_7bd2ef	O013	opus/O013-6762a034	85f10487	docs/opus/O013.md#diff0	applies	2	automation/auto_baler.gd,automation/stations.gd			
+O015_f3ac1e	O015	opus/O015-6762a034	2b31854b	docs/opus/O015.md#diff0	applies	1	autoload/GameState.gd			
+O016_03593a	O016	opus/O016-6762a034	fb09a43f	docs/opus/O016.md#diff0	applies-fuzzy	1	robots/fabricator/bot_fabricator.gd			error: corrupt patch at line 15
+O021_816068	O021	opus/O021-6762a034	3b9fb64f	docs/opus/O021.md#diff0	applies	11	systems/remote_progress.gd,tests/test_remote_progress.gd,tests/test_campaign_parts.gd,tests/test_verdance_coverage.gd			
+O024_ba2a4e	O024	opus/O024-6762a034	3afc3a2c	docs/opus/O024.md#diff0	applies	1	systems/decor.gd	accepted locally c3417122		
+O026_7b0fdf	O026	opus/O026-6762a034	f0147eef	docs/opus/O026.md#diff0	applies-fuzzy	1	robots/fleet.gd			error: corrupt patch at line 14
+O027_09239f	O027	opus/O027-6762a034	48cafe93	docs/opus/O027.md#diff0	applies	3	robots/sphere/sphere_crew.gd			
+O027_147bee	O027	opus/O027-6762a034	48cafe93	tools/opus/o027/patches/o027_d1_d2.diff	rejects	5	robots/sphere/sphere_crew.gd,tests/test_opus_027.gd			error: tests/test_opus_027.gd: does not exist in index
+O027_caa723	O027	opus/O027-6762a034	48cafe93	tools/opus/o027/patches/o027_d1_only.diff	applies	1	robots/sphere/sphere_crew.gd			
+O027_171265	O027	opus/O027-6762a034	48cafe93	tools/opus/o027/patches/o027_o044_combined.diff	rejects	7	robots/sphere/sphere_crew.gd,tests/test_opus_027.gd			error: tests/test_opus_027.gd: does not exist in index
+O028_12ce86	O028	opus/O028-6762a034	05a4e03c	docs/opus/O028.md#diff0	applies	3	robots/fabricator/bot_fabricator.gd			
+O029_3b4b85	O029	opus/O029-6762a034	950e96ee	docs/opus/O029.md#diff0	applies	2	systems/cradle_mode.gd		C201_b517ab	
+O029_f7692b	O029	opus/O029-6762a034	950e96ee	docs/opus/O029.md#diff1	applies	2	systems/cradle_mode.gd			
+O029_62304b	O029	opus/O029-6762a034	950e96ee	tools/opus/o029/interaction/o011.diff	applies	3	systems/cradle_mode.gd		C201_81a34a	
+O029_62986f	O029	opus/O029-6762a034	950e96ee	tools/opus/o029/interaction/o012p1.diff	applies	6	systems/cradle_mode.gd,systems/profile_slots.gd		O012_231676	
+O029_1ec72d	O029	opus/O029-6762a034	950e96ee	tools/opus/o029/interaction/o029.diff	applies	2	systems/cradle_mode.gd		C201_b517ab	
+O029_0e193c	O029	opus/O029-6762a034	950e96ee	tools/opus/o029/interaction/o029_on_o011_o012p1.diff	applies	2	systems/cradle_mode.gd		O029_f7692b	
+O030_62acf4	O030	opus/O030-6762a034	47121fb2	docs/opus/O030.md#diff0	applies	1	robots/sphere/sphere_crew.gd			
+O031_ffa917	O031	opus/O031-6762a034	9d1222d9	docs/opus/O031.md#diff0	fragment	3		addressed locally 7ba535d0 (Codex's own change)		no file header or hunk
+O032_f9bd76	O032	opus/O032-6762a034	da944669	docs/opus/O032.md#diff0	rejects	4	planet/sphere/sphere_grid.gd			error: corrupt patch at line 6
+O033_d98618	O033	opus/O033-6762a034	3049c2af	docs/opus/O033.md#diff0	applies	2	player/lumi_style_rig.gd			
+O034_2f4a9d	O034	opus/O034-6762a034	b22a52f8	docs/opus/O034.md#diff0	applies	2	planet/sites/orbit_sites.gd			
+O035_31f1fc	O035	opus/O035-6762a034	ae9fdcfc	docs/opus/O035.md#diff0	applies-fuzzy	1	story/objectives.gd			error: corrupt patch at line 13
+O036_2c0e2d	O036	opus/O036-6762a034	89bab384	docs/opus/O036.md#diff0	applies	7	data/start_area.json,planet/orbit/orbit_planet.gd,planet/orbit/sphere_field.gd,planet/sites/start_area.gd			
+O037_30f6cc	O037	opus/O037-6762a034	7bf3680a	docs/opus/O037.md#diff0	applies	6	story/objectives.gd,story/survey_route.gd			
+O038_a48871	O038	opus/O038-6762a034	b65cc7ec	docs/opus/O038.md#diff0	applies	7	core/sphere_work.gd,planet/orbit/sphere_field.gd,planet/sites/site_manager.gd,robots/sphere/sphere_crew.gd			
+O039_a0efaa	O039	opus/O039-6762a034	7ea2aaf2	docs/opus/O039.md#diff0	rejects	2	robots/sphere/sphere_crew.gd,planet/orbit/orbit_crews.gd			error: corrupt patch at line 10
+O039_8b2b35	O039	opus/O039-6762a034	7ea2aaf2	docs/opus/O039.md#diff1	rejects	2	planet/orbit/orbit_crews.gd,robots/sphere/sphere_crew.gd			error: corrupt patch at line 16
+O040_eea382	O040	opus/O040-6762a034	6df4ef9c	docs/opus/O040.md#diff0	applies	4	planet/orbit/orbit_planet.gd,planet/orbit/sphere_field.gd			
+O041_8a7d22	O041	opus/O041-6762a034	40635e03	docs/opus/O041.md#diff0	applies	6	robots/sphere/sphere_crew.gd			
+O042_d4d394	O042	opus/O042-6762a034	92c2580f	docs/opus/O042.md#diff0	applies	2	robots/sphere/sphere_crew.gd			
+O043_e2e118	O043	opus/O043-6762a034	c010c0b8	docs/opus/O043.md#diff0	applies	1	robots/sphere/sphere_crew.gd			
+O044_120d51	O044	opus/O044-6762a034	75d3e987	docs/opus/O044.md#diff0	applies	2	robots/sphere/sphere_crew.gd			
+O045_f08502	O045	opus/O045-6762a034	86ce78b0	docs/opus/O045.md#diff0	applies	1	robots/sphere/sphere_crew.gd			
+O046_6274e7	O046	opus/O046-6762a034	7add25b3	docs/opus/O046.md#diff0	applies	3	robots/sphere/sphere_crew.gd,tests/test_sphere_crew.gd			
+O047_963ad5	O047	opus/O047-6762a034	babad0a7	docs/opus/O047.md#diff0	applies	6	robots/sphere/sphere_crew.gd			
+O048_92bf8e	O048	opus/O048-6762a034	1012e354	docs/opus/O048.md#diff0	applies	1	robots/sphere/sphere_crew.gd			
+O050_075819	O050	opus/O050-6762a034	ea48eaf3	docs/opus/O050.md#diff0	applies	1	planet/orbit/orbit_crews.gd			
+O051_9525ac	O051	opus/O051-6762a034	adf62081	docs/opus/O051.md#diff0	applies	13	audio/ambience.gd,autoload/Audio.gd,planet/planets/rime/rime_site.gd,planet/planets/tidewell/sites.gd,planet/sites/site_builders.gd,scenes/slice_orbit.gd			
+O052_7590f8	O052	opus/O052-6762a034	0d639579	docs/opus/O052.md#diff0	rejects	4	core/geosphere.gd,planet/sphere/sphere_shell.gd			error: corrupt patch at line 66
+O052_71f562	O052	opus/O052-6762a034	0d639579	docs/opus/O052.md#diff1	applies	1	planet/orbit/orbit_planet.gd			
+O053_b9da24	O053	opus/O053-6762a034	5fee6148	docs/opus/O053.md#diff0	applies	8	art/asset_lib.gd,autoload/Settings.gd,planet/lumi_lod.gd,planet/orbit/sphere_junk_view.gd			
+O054_054b48	O054	opus/O054-6762a034	6e5bd8d4	docs/opus/O054.md#diff0	applies	2	planet/orbit/sphere_field.gd			
+O054_569c26	O054	opus/O054-6762a034	6e5bd8d4	docs/opus/O054.md#diff1	applies	6	robots/sphere/sphere_crew.gd,tests/test_crew_scale.gd			
+O055_233f15	O055	opus/O055-6762a034	884a0e21	docs/opus/O055.md#diff0	applies	4	autoload/GameState.gd,plants/garden.gd,tests/test_garden_save.gd			
+O056_52010d	O056	opus/O056-6762a034	edaf0a1c	docs/opus/O056.md#diff0	applies	7	systems/fable/f051/signal_mask.gd,robots/sphere/sphere_command.gd,robots/sphere/command_overlay.gd			
+O056_452c63	O056	opus/O056-6762a034	edaf0a1c	tools/opus/o056/o056.diff	applies	7	systems/fable/f051/signal_mask.gd,robots/sphere/sphere_command.gd,robots/sphere/command_overlay.gd		O056_52010d	
+O057_9f538a	O057	opus/O057-6762a034	b78c1a93	docs/opus/O057.md#diff0	applies	2	planet/cd_finds.gd,planet/orbit_layers.gd			
+O058_a576b0	O058	opus/O058-6762a034	9cfdebd9	docs/opus/O058.md#diff0	applies	2	autoload/Settings.gd			
+O059_fc9096	O059	opus/O059-6762a034	5db5e897	docs/opus/O059.md#diff0	applies	3	planet/sphere/sphere_motor.gd,player/patch.gd			
+O060_e67a3d	O060	opus/O060-6762a034	d74da7c1	docs/opus/O060.md#diff0	applies	13	automation/recycler.gd,planet/future_layer.gd,planet/orbit/orbit_sky.gdshader,planet/orbit/sky_clouds.gdshaderinc,planet/planets/tidewell/env.gd,planet/sites/coast_mileposts.gd,planet/sky_director.gd,planet/street_dressing.gd,plants/composter.gd,robots/robot_kit.gd,robots/robot_visual.gd			
+O061_17b6c8	O061	opus/O061-6762a034	9bd91ddb	docs/opus/O061.md#diff0	applies	2	robots/sphere/sphere_crew.gd			
+O063_6a8436	O063	opus/O063-6762a034	97ec2811	docs/opus/O063.md#diff0	applies	4	systems/homeward_director.gd	accepted locally 2a05eb75 (covers O069 meter credit)		
+O065_e28d5b	O065	opus/O065-6762a034	06af2807	docs/opus/O065.md#diff0	applies	1	planet/sites/hub_plan.gd			
+O065_4e736b	O065	opus/O065-6762a034	06af2807	docs/opus/O065.md#diff1	applies-fuzzy	1	robots/fleet.gd			error: corrupt patch at line 12
+O069_318a0e	O069	opus/O069-6762a034	8316763b	docs/opus/O069.md#diff0	applies	2	story/objectives.gd,systems/story_arc.gd			
+O071_d73155	O071	opus/O071-6762a034	56319579	docs/opus/O071.md#diff0	applies	2	data/story_reasons.json,story/objectives.gd			
+O071_231ccf	O071	opus/O071-6762a034	56319579	tools/opus/o071/o071.diff	applies	2	data/story_reasons.json,story/objectives.gd		O071_d73155	
+O072_ee82de	O072	opus/O072-6762a034	756298c9	docs/opus/O072.md#diff0	applies	6	planet/bellford/bellford.gd,story/objectives.gd			
+O073_809e83	O073	opus/O073-6762a034	801c8ccb	docs/opus/O073.md#diff0	applies	1	story/objectives.gd			
+O074_a03ae8	O074	opus/O074-6762a034	016ad851	docs/opus/O074.md#diff0	rejects	2	plants/seed_finds.gd,story/wren.gd			error: corrupt patch at line 23
+O075_08c723	O075	opus/O075-6762a034	76b56363	docs/opus/O075.md#diff0	applies	3	story/objectives.gd			
+O075_8e4be0	O075	opus/O075-6762a034	76b56363	docs/opus/O075.md#diff1	applies	1	tools/beam_audit.gd			
+O075_df69cc	O075	opus/O075-6762a034	76b56363	tools/opus/o075/beam_audit.diff	applies	1	tools/beam_audit.gd		O075_8e4be0	
+O075_f27de5	O075	opus/O075-6762a034	76b56363	tools/opus/o075/objectives.diff	applies	3	story/objectives.gd		O075_08c723	
+O078_102fa0	O078	opus/O078-6762a034	59f06103	docs/opus/O078.md#diff0	applies	5	planet/cd_finds.gd,story/treasures.gd,systems/tunes.gd,tests/test_treasures.gd			
+O078_bd2252	O078	opus/O078-6762a034	59f06103	tools/opus/o078/fix.patch	applies	5	planet/cd_finds.gd,story/treasures.gd,systems/tunes.gd,tests/test_treasures.gd		O078_102fa0	
+O079_b460c1	O079	opus/O079-6762a034	6b646924	docs/opus/O079.md#diff0	applies	2	ui/subtitles.gd			
+O080_e463eb	O080	opus/O080-6762a034	cf251d8d	docs/opus/O080.md#diff0	applies	3	story/objectives.gd			
+O081_b1b205	O081	opus/O081-6762a034	7f3f13e4	docs/opus/O081.md#diff0	applies-fuzzy	2	player/vehicle.gd			error: corrupt patch at line 28
+O081_562dc7	O081	opus/O081-6762a034	7f3f13e4	docs/opus/O081.md#diff1	applies	1	player/patch.gd			
+O082_7a24ca	O082	opus/O082-6762a034	219ba80d	docs/opus/O082.md#diff0	applies	6	player/patch.gd			
+O082_15f832	O082	opus/O082-6762a034	219ba80d	docs/opus/O082.md#diff1	applies	3	tests/test_bale_handoff.gd			
+O082_338098	O082	opus/O082-6762a034	219ba80d	tools/opus/o082/fix_bale_handoff_tests.diff	applies	3	tests/test_bale_handoff.gd		O082_15f832	
+O082_19ae30	O082	opus/O082-6762a034	219ba80d	tools/opus/o082/fix_patch.diff	applies	6	player/patch.gd		O082_7a24ca	
+O086_37803b	O086	opus/O086-6762a034	4e36c76d	docs/opus/O086.md#diff0	rejects	2	automation/auto_baler.gd,automation/recycler.gd			error: corrupt patch at line 16
+O086_efbe75	O086	opus/O086-6762a034	4e36c76d	tools/opus/o086/proposed.diff	applies	2	automation/auto_baler.gd,automation/recycler.gd			
+O087_77c6b3	O087	opus/O087-6762a034	eaf9afc6	docs/opus/O087.md#diff0	applies-fuzzy	1	player/patch.gd			error: corrupt patch at line 12
+O087_2ce726	O087	opus/O087-6762a034	eaf9afc6	tools/opus/o087/D1_scoop_pace_on_sled.diff	applies	1	player/patch.gd			
+O087_0dc5c5	O087	opus/O087-6762a034	eaf9afc6	tools/opus/o087/feel_probe_o087.diff	applies	3	tools/feel_probe.gd			
+O088_8d47ec	O088	opus/O088-6762a034	aecf3bb3	docs/opus/O088.md#diff0	applies-fuzzy	4	planet/sites/target_reach.gd,player/patch.gd,player/vehicle.gd			error: corrupt patch at line 121
+O089_e3c721	O089	opus/O089-6762a034	e2b4c66c	docs/opus/O089.md#diff0	applies	1	player/patch.gd			
+O090_541415	O090	opus/O090-6762a034	ee3fdff8	docs/opus/O090.md#diff0	applies	1	systems/locker_items.gd			
+O091_554615	O091	opus/O091-6762a034	6d405cdc	docs/opus/O091.md#diff0	applies	1	story/eggs.gd			
+O093_c7cc7a	O093	opus/O093-6762a034	cbedeb05	docs/opus/O093.md#diff0	rejects	2	systems/tunes.gd,audio/tunes_director.gd	accepted locally e1ef76fb		error: corrupt patch at line 22
+O097_82f3c6	O097	opus/O097-6762a034	64595136	docs/opus/O097.md#diff0	applies	1	planet/sites/scrap_beetles.gd			
+O098_e780f4	O098	opus/O098-6762a034	f3a9c94f	docs/opus/O098.md#diff0	applies	5	fauna/fauna.gd,scenes/slice_orbit.gd			
+O099_6e22a9	O099	opus/O099-6762a034	83f69b05	docs/opus/O099.md#diff0	applies	1	systems/research.gd			
+O099_99e39c	O099	opus/O099-6762a034	83f69b05	docs/opus/O099.md#diff1	applies	1	systems/achievements.gd			
+O099_e44a43	O099	opus/O099-6762a034	83f69b05	docs/opus/O099.md#diff2	applies	1	tools/goal_audit.gd			
+O100_689db5	O100	opus/O100-6762a034	e68017ad	docs/opus/O100.md#diff0	applies	1	systems/field_relics.gd			
+O102_3e51ff	O102	opus/O102-6762a034	e6f4e8cc	docs/opus/O102.md#diff0	applies	6	autoload/Economy.gd,automation/auto_baler.gd,player/patch.gd,robots/robot.gd			
+O103_5e8261	O103	opus/O103-6762a034	bd7dfedb	docs/opus/O103.md#diff0	applies	2	story/launch_jobs.gd,systems/contracts.gd			
+O104_628220	O104	opus/O104-6762a034	f334b0f4	docs/opus/O104.md#diff0	applies	1	robots/sphere/sphere_fleet.gd			
+O107_d4f7a4	O107	opus/O107-6762a034	15a3e399	docs/opus/O107.md#diff0	applies	2	systems/events.gd			
+O108_5246fd	O108	opus/O108-6762a034	9b0a7271	docs/opus/O108.md#diff0	applies	2	robots/sphere/sphere_crew.gd			
+O109_9f9909	O109	opus/O109-6762a034	0a4bf7ff	docs/opus/O109.md#diff0	applies	4	autoload/GameState.gd,core/currencies.gd,ui/hub_panel.gd			
+O109_348929	O109	opus/O109-6762a034	0a4bf7ff	tools/opus/o109/o109_proposed.diff	applies	4	autoload/GameState.gd,core/currencies.gd,ui/hub_panel.gd		O109_9f9909	
+O110_7e85d7	O110	opus/O110-6762a034	15c99847	docs/opus/O110.md#diff0	applies	4	autoload/GameState.gd,systems/cradle_mode.gd,systems/remote_progress.gd			
+O110_736f51	O110	opus/O110-6762a034	15c99847	tools/opus/o110/o110.diff	applies	4	autoload/GameState.gd,systems/cradle_mode.gd,systems/remote_progress.gd		O110_7e85d7	
+O111_b75a73	O111	opus/O111-6762a034	312fa340	tools/opus/o111/determinism_fix.diff	applies	20	audio/tunes_director.gd,autoload/DevHooks.gd,fauna/fauna.gd,fauna/fauna_space.gd,planet/cd_finds.gd,planet/orbit/sphere_field.gd,planet/orbit/start_junk_tidy.gd,plants/seed_finds.gd,player/pickup_fx.gd,systems/achievements.gd,systems/build_budget.gd,systems/contracts.gd,systems/events.gd,systems/research.gd,systems/robot_builder.gd			
+O112_c13ba1	O112	opus/O112-6762a034	a66f12c0	docs/opus/O112.md#diff0	applies-fuzzy	1	art/asset_lib.gd			error: corrupt patch at line 26
+O113_53446c	O113	opus/O113-6762a034	5f1f1d97	docs/opus/O113.md#diff0	applies	1	steam/steam_service.gd			
+O114_99f4b4	O114	opus/O114-6762a034	a926dd9a	tools/opus/o114/steam_cloud_set_rule.diff	applies	2	steam/steam_cloud.gd			
+O115_f99b1e	O115	opus/O115-6762a034	b8c2c709	docs/opus/O115.md#diff0	applies	5	story/wren.gd,systems/cradle_mode.gd,systems/profile_slots.gd,systems/robot_builder.gd			
+O116_6cddd3	O116	opus/O116-6762a034	5c13dc05	docs/opus/O116.md#diff0	applies	1	ui/profile_picker.gd			
+O117_e3202e	O117	opus/O117-6762a034	6c3ac059	docs/opus/O117.md#diff0	applies	1	systems/extras/nursery.gd			
+O118_5d5c86	O118	opus/O118-6762a034	0db131ec	docs/opus/O118.md#diff0	applies	4	ui/album_art.gd,ui/loading_screen.gd			
+O118_92e6d7	O118	opus/O118-6762a034	0db131ec	tools/opus/o118/o118_fix.patch	applies	4	ui/album_art.gd,ui/loading_screen.gd		O118_5d5c86	
+O120_f7d05a	O120	opus/O120-6762a034	03f9d1bd	tools/opus/o120/fixes/C01_O011.diff	applies	3	systems/cradle_mode.gd		C201_81a34a	
+O120_49b018	O120	opus/O120-6762a034	03f9d1bd	tools/opus/o120/fixes/C02_O114.diff	applies	2	steam/steam_cloud.gd		O114_99f4b4	
+O120_775f31	O120	opus/O120-6762a034	03f9d1bd	tools/opus/o120/fixes/C03_O117.diff	applies	1	systems/extras/nursery.gd		O117_e3202e	
+O120_f26f43	O120	opus/O120-6762a034	03f9d1bd	tools/opus/o120/fixes/C04_O024.diff	applies	1	systems/decor.gd		O024_ba2a4e	
+O120_25372a	O120	opus/O120-6762a034	03f9d1bd	tools/opus/o120/fixes/C05_O110.diff	applies	4	autoload/GameState.gd,systems/cradle_mode.gd,systems/remote_progress.gd		O110_7e85d7	
+O120_da158f	O120	opus/O120-6762a034	03f9d1bd	tools/opus/o120/fixes/C06_O015.diff	applies	1	autoload/GameState.gd		O015_f3ac1e	
+O120_354d7d	O120	opus/O120-6762a034	03f9d1bd	tools/opus/o120/fixes/C07_O038.diff	applies	7	core/sphere_work.gd,planet/orbit/sphere_field.gd,planet/sites/site_manager.gd,robots/sphere/sphere_crew.gd		O038_a48871	
+O120_458f13	O120	opus/O120-6762a034	03f9d1bd	tools/opus/o120/fixes/C08_O113.diff	applies	1	steam/steam_service.gd		O113_53446c	
+O121_25b712	O121	opus/O121-6762a034	e6bf00ba	docs/opus/O121.md#diff0	applies	6	autoload/SaveManager.gd,steam/steam_cloud.gd,tests/test_save_damage.gd			
+O122_131cd9	O122	opus/O122-6762a034	9c208744	docs/opus/O122.md#diff0	rejects	1	systems/cradle_mode.gd			error: patch with only garbage at line 4
+O122_e76cd5	O122	opus/O122-6762a034	9c208744	tools/opus/o122/proposal.diff	applies	4	systems/cradle_mode.gd,systems/homeward.gd,ui/profile_picker.gd			
+O123_a1b63a	O123	opus/O123-6762a034	923a4464	docs/opus/O123.md#diff0	applies	8	systems/cradle_mode.gd,systems/homeward.gd			
+O124_4e502d	O124	opus/O124-6762a034	b52d7d5d	docs/opus/O124.md#diff0	applies	1	systems/cradle_mode.gd			
+O125_05f17f	O125	opus/O125-6762a034	0b6793e6	docs/opus/O125.md#diff0	applies	7	systems/cradle_mode.gd,systems/profile_slots.gd			
+O125_1ad291	O125	opus/O125-6762a034	0b6793e6	tools/opus/o125/o012_part1.diff	applies	6	systems/cradle_mode.gd,systems/profile_slots.gd		O012_231676	
+O125_813ae9	O125	opus/O125-6762a034	0b6793e6	tools/opus/o125/o125_on_o012_part1.diff	rejects	3	systems/profile_slots.gd			error: patch failed: systems/profile_slots.gd:117
+O126_85f1f6	O126	opus/O126-6762a034	924c2eb0	docs/opus/O126.md#diff0	rejects	1	systems/cradle_mode.gd			error: patch failed: systems/cradle_mode.gd:713
+O132_258dd5	O132	opus/O132-6762a034	a0be12a0	docs/opus/O132.md#diff0	rejects	3	systems/homeward.gd			error: corrupt patch at line 15
+O134_fe910c	O134	opus/O134-6762a034	89b31e8c	docs/opus/O134.md#diff0	applies-fuzzy	1	systems/story_arc.gd			error: corrupt patch at line 21
+O135_83bb85	O135	opus/O135-6762a034	739d6d9a	docs/opus/O135.md#diff0	applies	4	autoload/SaveManager.gd,systems/cradle_mode.gd,systems/homeward.gd			
+O138_a52d8b	O138	opus/O138-6762a034	8e74b7c3	docs/opus/O138.md#diff0	applies	4	story/homecoming.gd,story/verdance_ending.gd			
+O139_78fe12	O139	opus/O139-6762a034	fb3f0804	docs/opus/O139.md#diff0	applies-fuzzy	1	robots/sphere/sphere_fleet.gd			error: corrupt patch at line 10
+O140_126877	O140	opus/O140-6762a034	e3fd81dc	tools/opus/o140/restored_due.diff	applies	2	systems/homeward_director.gd			
+O140_2d8f90	O140	opus/O140-6762a034	e3fd81dc	tools/opus/o140/test_patched_assertions.diff	rejects	1	tests/test_opus_140.gd			error: tests/test_opus_140.gd: does not exist in index
+O144_d5b50a	O144	opus/O144-6762a034	7a96c206	docs/opus/O144.md#diff0	applies	1	planet/bellford/bellford.gd			
+O145_7494ac	O145	opus/O145-6762a034	5e9410cb	docs/opus/O145.md#diff0	fragment	1				no file header or hunk
+O151_fbbf66	O151	opus/O151-6762a034	88d193c6	tools/opus/o151/results/o151_age_bound.diff	applies	2	robots/sphere/sphere_crew.gd			
+O155_f8895b	O155	opus/O155-6762a034	97b80455	docs/opus/O155.md#diff0	applies	1	robots/sphere/sphere_command.gd			
+O156_fd9474	O156	opus/O156-6762a034	e7db0f78	docs/opus/O156.md#diff0	applies	1	ui/hud.gd			
+O157_760e65	O157	opus/O157-6762a034	0cf3a4cb	docs/opus/O157.md#diff0	applies	4	planet/sites/base_keepers.gd,scenes/slice_orbit.gd			
+O159_7ca3db	O159	opus/O159-6762a034	d6937ef2	docs/opus/O159.md#diff0	applies	3	story/eggs.gd,story/goals.gd,systems/bloom.gd			
+O165_1700f9	O165	opus/O165-6762a034	7c174920	docs/opus/O165.md#diff0	applies	3	robots/sphere/sphere_fleet.gd			
+O166_4a1f22	O166	opus/O166-6762a034	8ae8252d	docs/opus/O166.md#diff0	applies	4	planet/orbit/sphere_field.gd			
+O167_0c02e6	O167	opus/O167-6762a034	b52b63bf	docs/opus/O167.md#diff0	applies	5	planet/orbit/sphere_field.gd			
+O168_798490	O168	opus/O168-6762a034	c4b4506b	docs/opus/O168.md#diff0	applies	2	story/eggs.gd			
+O169_9ad75b	O169	opus/O169-6762a034	7511ab3a	docs/opus/O169.md#diff0	applies	6	systems/remote_progress.gd,tests/test_remote_progress.gd			
+O170_e37cd8	O170	opus/O170-6762a034	db49986e	docs/opus/O170.md#diff0	applies	2	autoload/SaveManager.gd			
+O171_1a1029	O171	opus/O171-6762a034	2b9d8622	docs/opus/O171.md#diff0	applies	1	robots/fabricator/bot_fabricator.gd			
+O180_129a58	O180	opus/O180-6762a034	0dbb32d7	docs/opus/O180.md#diff0	applies	3	systems/remote_progress.gd,autoload/SaveManager.gd			
+O180_bfca7b	O180	opus/O180-6762a034	0dbb32d7	tools/opus/o180/o180.diff	applies	3	systems/remote_progress.gd,autoload/SaveManager.gd		O180_129a58	
+O181_9d8901	O181	opus/O181-6762a034	aa584450	docs/opus/O181.md#diff0	applies	13	steam/steam_service.gd,systems/achievements.gd,systems/bloom.gd,ui/codex_screen.gd			
+O186_f9670e	O186	opus/O186-6762a034	b15262cf	docs/opus/O186.md#diff0	applies	1	systems/achievements.gd			
+O186_e78456	O186	opus/O186-6762a034	b15262cf	docs/opus/O186.md#diff1	applies	3	systems/field_relics.gd			
+O186_8aaeb1	O186	opus/O186-6762a034	b15262cf	docs/opus/O186.md#diff2	applies	3	story/waypoint.gd,story/waypoint_badge.gd			
+O186_72d445	O186	opus/O186-6762a034	b15262cf	docs/opus/O186.md#diff3	applies	3	autoload/SaveManager.gd			
+O186_9c5d88	O186	opus/O186-6762a034	b15262cf	tools/opus/o186/codex_lesson_film_hold.diff	applies	1	systems/achievements.gd		O186_f9670e	
+O186_0ce9c7	O186	opus/O186-6762a034	b15262cf	tools/opus/o187/field_relics_refit.diff	applies	3	systems/field_relics.gd		O186_e78456	
+O186_aed46e	O186	opus/O186-6762a034	b15262cf	tools/opus/o189/compass_cd_pin_yields.diff	applies	3	story/waypoint.gd,story/waypoint_badge.gd		O186_8aaeb1	
+O186_23d2e9	O186	opus/O186-6762a034	b15262cf	tools/opus/o190/save_dedupe_owned.diff	applies	3	autoload/SaveManager.gd		O186_72d445	
+O190_104359	O190	opus/O190-6762a034	2047aebd	docs/opus/O190.md#diff0	applies	2	autoload/SaveManager.gd,story/shards.gd			
+O191_9f65c5	O191	opus/O191-6762a034	1d23089e	docs/opus/O191.md#diff0	applies	2	audio/tunes_director.gd			
+O192_b29455	O192	opus/O192-6762a034	8181ee91	docs/opus/O192.md#diff0	applies-fuzzy	1	audio/tunes_director.gd			error: corrupt patch at line 12
+O193_377112	O193	opus/O193-6762a034	8144a525	docs/opus/O193.md#diff0	applies	7	autoload/Audio.gd,ui/subtitles.gd			
+O195_4b5f96	O195	opus/O195-6762a034	0048c178	docs/opus/O195.md#diff0	applies-fuzzy	1	systems/tunes.gd			error: corrupt patch at line 22
+O196_516425	O196	opus/O196-6762a034	ab7c37e2	docs/opus/O196.md#diff0	rejects	4	story/wren.gd			error: corrupt patch at line 10
+O196_825873	O196	opus/O196-6762a034	ab7c37e2	tools/opus/o196/fix.patch	applies	4	story/wren.gd			
+O197_2a0d74	O197	opus/O197-6762a034	1b0a4086	docs/opus/O197.md#diff0	applies	3	story/first_seed.gd			
+O198_a479b9	O198	opus/O198-6762a034	f99f2eae	docs/opus/O198.md#diff0	applies	3	ui/subtitles.gd			
+O199_3d313b	O199	opus/O199-6762a034	c7451764	docs/opus/O199.md#diff0	fragment	0				no file header or hunk
+O199_bce871	O199	opus/O199-6762a034	c7451764	tools/opus/o199/events_hint_refresh.diff	applies	1	systems/events.gd			
+O201_4c3323	O201	opus/O201-6762a034	1f22ac60	docs/opus/O203.md#diff0	applies	1	systems/events.gd			
+O206_1039ab	O206	opus/O206-6762a034	886324d4	docs/opus/O206.md#diff0	applies	3	planet/planets/tidewell/tide_props.gd,planet/sphere/sphere_grid.gd			
+O207_69a3c8	O207	opus/O207-6762a034	d0f97fc4	docs/opus/O207.md#diff0	applies	2	autoload/SaveManager.gd			
+O208_7edc5f	O208	opus/O208-6762a034	50fef0cc	docs/opus/O208.md#diff0	applies	3	robots/sphere/sphere_crew.gd			
+O209_334f85	O209	opus/O209-6762a034	1335009c	docs/opus/O209.md#diff0	applies	1	systems/remote_progress.gd			
+O211_65235f	O211	opus/O211-6762a034	ffbc43af	docs/opus/O211.md#diff0	applies	2	ui/upgrades_screen.gd			
+O212_268432	O212	opus/O212-6762a034	76f389d1	docs/opus/O212.md#diff0	applies	1	ui/profile_picker.gd			
+O214_cde563	O214	opus/O214-6762a034	7d27ef7f	docs/opus/O214.md#diff0	applies-fuzzy	3	ui/pad_hold.gd			error: corrupt patch at line 7
+O214_6e1c5e	O214	opus/O214-6762a034	7d27ef7f	tools/opus/o214/fix.patch	applies	3	ui/pad_hold.gd			
+O217_3497ec	O217	opus/O217-6762a034	3101141a	docs/opus/O217.md#diff0	fragment	0				no file header or hunk
+O217_d01d0c	O217	opus/O217-6762a034	3101141a	tools/opus/o217/delete_save_fold.diff	applies	1	autoload/SaveManager.gd			
+O218_b001e9	O218	opus/O218-6762a034	656ffbc3	docs/opus/O218.md#diff0	fragment	1				no file header or hunk
+O218_bcfc26	O218	opus/O218-6762a034	656ffbc3	docs/opus/O218.md#diff1	fragment	0				no file header or hunk
+O218_d31a8c	O218	opus/O218-6762a034	656ffbc3	tools/opus/o218/o218_both.diff	applies	2	autoload/SaveManager.gd			
+O218_1a40e6	O218	opus/O218-6762a034	656ffbc3	tools/opus/o218/read_newer_profile_tmp.diff	applies	1	autoload/SaveManager.gd			
+O218_77e07c	O218	opus/O218-6762a034	656ffbc3	tools/opus/o218/read_newer_profile_tmp_on_o012_part1.diff	rejects	1	systems/cradle_mode.gd			error: patch failed: systems/cradle_mode.gd:151
+O219_ff0c66	O219	opus/O219-6762a034	d034195c	tools/opus/o219/migration_completes.diff	applies	2	autoload/SaveManager.gd			
+O222_8f78f2	O222	opus/O222-6762a034	515f515d	docs/opus/O222.md#diff0	applies	1	planet/sites/orbit_sites.gd			
+O222_15ab90	O222	opus/O222-6762a034	515f515d	tools/opus/o222/O222_sled_in_save.diff	applies	1	planet/sites/orbit_sites.gd		O222_8f78f2	
+O223_ef356d	O223	opus/O223-6762a034	c6f4dd8f	docs/opus/O223.md#diff0	applies	1	systems/events.gd			
+O223_f51f31	O223	opus/O223-6762a034	c6f4dd8f	tools/opus/o223/O223_events_pause_in_hop.diff	applies	1	systems/events.gd		O223_ef356d	
+O224_2f57cf	O224	opus/O224-6762a034	16e8d270	docs/opus/O224.md#diff0	applies	2	player/vehicle.gd			
+O224_8f2ac4	O224	opus/O224-6762a034	16e8d270	tools/opus/o224/O224_unbury_sled.diff	applies	2	player/vehicle.gd		O224_2f57cf	
+O226_7884a6	O226	opus/O226-6762a034	e0af3a9d	docs/opus/O226.md#diff0	rejects	5	planet/sites/site_prefab.gd			error: corrupt patch at line 9
+O230_bb417b	O230	opus/O230-6762a034	9cbf31d5	docs/opus/O230.md#diff0	applies	8	planet/sphere/sphere_motor.gd,player/patch.gd,scenes/slice_orbit.gd			
+O233_48710e	O233	opus/O233-6762a034	cdd40ec0	docs/opus/O233.md#diff0	applies	1	scenes/slice_orbit.gd			
+O234_f1d54e	O234	opus/O234-6762a034	0cab4590	docs/opus/O234.md#diff0	applies	1	story/goals.gd			
+O236_0158cb	O236	opus/O236-6762a034	32fede05	docs/opus/O236.md#diff0	rejects	1	systems/cradle_mode.gd			error: patch failed: systems/cradle_mode.gd:778
+O236_4f4a38	O236	opus/O236-6762a034	32fede05	tools/opus/o236/extra/O029.diff	applies	2	systems/cradle_mode.gd		C201_b517ab	
+O236_49d65d	O236	opus/O236-6762a034	32fede05	tools/opus/o236/extra/O029onO011.diff	applies-fuzzy	2	systems/cradle_mode.gd			error: patch failed: systems/cradle_mode.gd:713
+O236_754450	O236	opus/O236-6762a034	32fede05	tools/opus/o236/extra/O236_select_world_on_O011_O029.diff	rejects	1	systems/cradle_mode.gd			error: patch failed: systems/cradle_mode.gd:778
+O236_3a7a32	O236	opus/O236-6762a034	32fede05	tools/opus/o236/patches/O011.diff	applies	3	systems/cradle_mode.gd		C201_81a34a	
+O236_824b87	O236	opus/O236-6762a034	32fede05	tools/opus/o236/patches/O012p1.diff	applies	6	systems/cradle_mode.gd,systems/profile_slots.gd		O012_231676	
+O236_f03e2d	O236	opus/O236-6762a034	32fede05	tools/opus/o236/patches/O015.diff	applies	1	autoload/GameState.gd		O015_f3ac1e	
+O236_2689cb	O236	opus/O236-6762a034	32fede05	tools/opus/o236/patches/O024.diff	applies	1	systems/decor.gd		O024_ba2a4e	
+O236_822133	O236	opus/O236-6762a034	32fede05	tools/opus/o236/patches/O124.diff	applies	1	systems/cradle_mode.gd		O124_4e502d	
+O236_d0ffb4	O236	opus/O236-6762a034	32fede05	tools/opus/o236/patches/O125onO012p1.diff	rejects	3	systems/profile_slots.gd			error: patch failed: systems/profile_slots.gd:117
+O236_7c6fb6	O236	opus/O236-6762a034	32fede05	tools/opus/o236/patches/O135.diff	applies	4	autoload/SaveManager.gd,systems/cradle_mode.gd,systems/homeward.gd		O135_83bb85	
+O237_b8c851	O237	opus/O237-6762a034	233edc73	docs/opus/O237.md#diff0	rejects	2	story/objectives.gd,systems/story_arc.gd			error: corrupt patch at line 28
+O237_8b4515	O237	opus/O237-6762a034	233edc73	tools/opus/o237/patches/O001.diff	applies	1	systems/story_arc.gd			
+O237_09473d	O237	opus/O237-6762a034	233edc73	tools/opus/o237/patches/O007.diff	applies	1	planet/sites/hub_plan.gd		O007_0c4e6a	
+O237_d4b556	O237	opus/O237-6762a034	233edc73	tools/opus/o237/patches/O035.diff	applies	1	story/objectives.gd			
+O237_3e7783	O237	opus/O237-6762a034	233edc73	tools/opus/o237/patches/O037.diff	applies	6	story/objectives.gd,story/survey_route.gd		O037_30f6cc	
+O237_cfc9ce	O237	opus/O237-6762a034	233edc73	tools/opus/o237/patches/O063.diff	applies	4	systems/homeward_director.gd		O063_6a8436	
+O237_bbcda7	O237	opus/O237-6762a034	233edc73	tools/opus/o237/patches/O069.diff	applies	2	story/objectives.gd,systems/story_arc.gd		O069_318a0e	
+O237_a0fde2	O237	opus/O237-6762a034	233edc73	tools/opus/o237/patches/O075a.diff	applies	3	story/objectives.gd		O075_08c723	
+O237_bda38a	O237	opus/O237-6762a034	233edc73	tools/opus/o237/patches/O075b.diff	applies	1	tools/beam_audit.gd		O075_8e4be0	
+O237_e626a6	O237	opus/O237-6762a034	233edc73	tools/opus/o237/patches/O080.diff	applies	3	story/objectives.gd		O080_e463eb	
+O237_b26943	O237	opus/O237-6762a034	233edc73	tools/opus/o237/patches/O132.diff	applies	3	systems/homeward.gd			
+O237_0a729f	O237	opus/O237-6762a034	233edc73	tools/opus/o237/patches/O134.diff	applies	1	systems/story_arc.gd			
+O237_22c256	O237	opus/O237-6762a034	233edc73	tools/opus/o237/patches_src/O001.report.diff	applies-fuzzy	1	systems/story_arc.gd			error: corrupt patch at line 17
+O237_aae944	O237	opus/O237-6762a034	233edc73	tools/opus/o237/patches_src/O001xO134.diff	applies	1	systems/story_arc.gd			
+O237_710093	O237	opus/O237-6762a034	233edc73	tools/opus/o237/patches_src/O035.report.diff	applies-fuzzy	1	story/objectives.gd			error: corrupt patch at line 13
+O237_e89229	O237	opus/O237-6762a034	233edc73	tools/opus/o237/patches_src/O134.report.diff	applies-fuzzy	1	systems/story_arc.gd			error: corrupt patch at line 21
+O237_7c8215	O237	opus/O237-6762a034	233edc73	tools/opus/o237/patches_src/O237_owed_gift_on_O069.diff	rejects	2	story/objectives.gd,systems/story_arc.gd			error: patch failed: story/objectives.gd:529
+O239_960a2b	O239	opus/O239-6762a034	5f8dddee	docs/opus/O239.md#diff0	rejects	1	tools/fable/f036/preempt_search.gd			error: No valid patches in input (allow with "--allow-empty")
+O242_ddc832	O242	opus/O242-6762a034	ae7b7f9a	docs/opus/O242.md#diff0	applies	1	ui/upgrades_screen.gd			

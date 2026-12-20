@@ -1,0 +1,6 @@
+base 6762a03497ed4ea6f291029ba11f03225b569f63
+branches 365
+candidates 237 {'applies': 190, 'applies-fuzzy': 18, 'rejects': 23, 'fragment': 6}
+unique applicable 143 (duplicates 47)
+pairs sharing a file 440 {'conflict': 41, 'commute': 396, 'a-contains-b': 1, 'a-then-b-only': 1, 'b-contains-a': 1, 'b-requires-a': 12}
+cumulative order: applied 114, skipped 29, final tree fbff279e31759845e49c146a168801dbe75dbbaf

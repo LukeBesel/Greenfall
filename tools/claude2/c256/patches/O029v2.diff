@@ -1,0 +1,27 @@
+--- a/systems/cradle_mode.gd
++++ b/systems/cradle_mode.gd
+@@ -44,6 +44,11 @@
+ 	else:
+ 		profile = default_profile()
+ 	apply_current()
++	if persist and not DevHooks.has("fresh") and not SaveManager.has_save() and current_index() > 0:
++		# [O029] A first landing cut before its checkpoint leaves the profile on a world with no
++		# save. Every start that skips the title's Continue (--orbit, any dev argument) must make
++		# the same choice: never build that planet blank, without its kit, over the Parts wallet.
++		read_continue_save()
+ 	if DevHooks.has("heirlooms"):  # dev: --heirlooms=id:lv+id:lv
+ 		for spec: String in DevHooks.get_s("heirlooms", "").split("+", false):
+ 			(profile["heirlooms"] as Dictionary)[spec.get_slice(":", 0)] = int(spec.get_slice(":", 1))
+@@ -738,6 +743,12 @@
+ 	if i < 0 or i >= worlds().size():
+ 		return false
+ 	SaveManager.finish_write()
++	if SaveManager.slot != LEGACY_CHALLENGE_SLOT and SaveManager.read_world(SaveManager.slot_path()).is_empty():
++		# [O029] A first landing cut before (or during, O011) its checkpoint leaves the profile on
++		# a world with no readable save. Start from the newest checkpoint, as Continue does, so
++		# its receipt, gear and carried flags are read below (a lost profile write can leave them
++		# only there). Profiles opened from the title's profile list skip main_menu's Continue.
++		read_continue_save()
+ 	# Reject an unreadable selection before archiving gear or changing the
+ 	# profile pointer. An unsaved first landing can still be prepared below.
+ 	var slot := int(worlds()[i].get("slot", 0))

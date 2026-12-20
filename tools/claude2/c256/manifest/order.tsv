@@ -1,0 +1,144 @@
+step	key	id	source	files
+1	O007_0c4e6a	O007	opus/O007-6762a034@1edf11bf:docs/opus/O007.md#diff0	planet/sites/hub_plan.gd
+2	O012_231676	O012	opus/O012-6762a034@ccaed81d:docs/opus/O012.md#diff0	systems/cradle_mode.gd,systems/profile_slots.gd
+3	O024_ba2a4e	O024	opus/O024-6762a034@3afc3a2c:docs/opus/O024.md#diff0	systems/decor.gd
+4	O063_6a8436	O063	opus/O063-6762a034@97ec2811:docs/opus/O063.md#diff0	systems/homeward_director.gd
+5	O002_5dd6d4	O002	opus/O002-6762a034@62a43d3f:docs/opus/O002.md#diff0	ui/bench_lists.gd
+6	O009_dde8fb	O009	opus/O009-6762a034@8881d9eb:docs/opus/O009.md#diff0	story/homecoming.gd
+7	O013_7bd2ef	O013	opus/O013-6762a034@85f10487:docs/opus/O013.md#diff0	automation/auto_baler.gd,automation/stations.gd
+8	O015_f3ac1e	O015	opus/O015-6762a034@2b31854b:docs/opus/O015.md#diff0	autoload/GameState.gd
+9	O021_816068	O021	opus/O021-6762a034@3b9fb64f:docs/opus/O021.md#diff0	systems/remote_progress.gd,tests/test_remote_progress.gd,tests/test_campaign_parts.gd,tests/test_verdance_coverage.gd
+10	O027_09239f	O027	opus/O027-6762a034@48cafe93:docs/opus/O027.md#diff0	robots/sphere/sphere_crew.gd
+11	O028_12ce86	O028	opus/O028-6762a034@05a4e03c:docs/opus/O028.md#diff0	robots/fabricator/bot_fabricator.gd
+12	O029_f7692b	O029	opus/O029-6762a034@950e96ee:docs/opus/O029.md#diff1	systems/cradle_mode.gd
+13	O030_62acf4	O030	opus/O030-6762a034@47121fb2:docs/opus/O030.md#diff0	robots/sphere/sphere_crew.gd
+14	O033_d98618	O033	opus/O033-6762a034@3049c2af:docs/opus/O033.md#diff0	player/lumi_style_rig.gd
+15	O034_2f4a9d	O034	opus/O034-6762a034@b22a52f8:docs/opus/O034.md#diff0	planet/sites/orbit_sites.gd
+16	O036_2c0e2d	O036	opus/O036-6762a034@89bab384:docs/opus/O036.md#diff0	data/start_area.json,planet/orbit/orbit_planet.gd,planet/orbit/sphere_field.gd,planet/sites/start_area.gd
+17	O037_30f6cc	O037	opus/O037-6762a034@7bf3680a:docs/opus/O037.md#diff0	story/objectives.gd,story/survey_route.gd
+18	O038_a48871	O038	opus/O038-6762a034@b65cc7ec:docs/opus/O038.md#diff0	core/sphere_work.gd,planet/orbit/sphere_field.gd,planet/sites/site_manager.gd,robots/sphere/sphere_crew.gd
+19	O040_eea382	O040	opus/O040-6762a034@6df4ef9c:docs/opus/O040.md#diff0	planet/orbit/orbit_planet.gd,planet/orbit/sphere_field.gd
+20	O041_8a7d22	O041	opus/O041-6762a034@40635e03:docs/opus/O041.md#diff0	robots/sphere/sphere_crew.gd
+21	O042_d4d394	O042	opus/O042-6762a034@92c2580f:docs/opus/O042.md#diff0	robots/sphere/sphere_crew.gd
+22	O043_e2e118	O043	opus/O043-6762a034@c010c0b8:docs/opus/O043.md#diff0	robots/sphere/sphere_crew.gd
+23	O044_120d51	O044	opus/O044-6762a034@75d3e987:docs/opus/O044.md#diff0	robots/sphere/sphere_crew.gd
+24	O046_6274e7	O046	opus/O046-6762a034@7add25b3:docs/opus/O046.md#diff0	robots/sphere/sphere_crew.gd,tests/test_sphere_crew.gd
+25	O048_92bf8e	O048	opus/O048-6762a034@1012e354:docs/opus/O048.md#diff0	robots/sphere/sphere_crew.gd
+26	O050_075819	O050	opus/O050-6762a034@ea48eaf3:docs/opus/O050.md#diff0	planet/orbit/orbit_crews.gd
+27	O051_9525ac	O051	opus/O051-6762a034@adf62081:docs/opus/O051.md#diff0	audio/ambience.gd,autoload/Audio.gd,planet/planets/rime/rime_site.gd,planet/planets/tidewell/sites.gd,planet/sites/site_builders.gd,scenes/slice_orbit.gd
+28	O052_71f562	O052	opus/O052-6762a034@0d639579:docs/opus/O052.md#diff1	planet/orbit/orbit_planet.gd
+29	O053_b9da24	O053	opus/O053-6762a034@5fee6148:docs/opus/O053.md#diff0	art/asset_lib.gd,autoload/Settings.gd,planet/lumi_lod.gd,planet/orbit/sphere_junk_view.gd
+30	O055_233f15	O055	opus/O055-6762a034@884a0e21:docs/opus/O055.md#diff0	autoload/GameState.gd,plants/garden.gd,tests/test_garden_save.gd
+31	O056_52010d	O056	opus/O056-6762a034@edaf0a1c:docs/opus/O056.md#diff0	systems/fable/f051/signal_mask.gd,robots/sphere/sphere_command.gd,robots/sphere/command_overlay.gd
+32	O057_9f538a	O057	opus/O057-6762a034@b78c1a93:docs/opus/O057.md#diff0	planet/cd_finds.gd,planet/orbit_layers.gd
+33	O059_fc9096	O059	opus/O059-6762a034@5db5e897:docs/opus/O059.md#diff0	planet/sphere/sphere_motor.gd,player/patch.gd
+34	O060_e67a3d	O060	opus/O060-6762a034@d74da7c1:docs/opus/O060.md#diff0	automation/recycler.gd,planet/future_layer.gd,planet/orbit/orbit_sky.gdshader,planet/orbit/sky_clouds.gdshaderinc,planet/planets/tidewell/env.gd,planet/sites/coast_mileposts.gd,planet/sky_director.gd,planet/street_dressing.gd,plants/composter.gd,robots/robot_kit.gd,robots/robot_visual.gd
+35	O061_17b6c8	O061	opus/O061-6762a034@9bd91ddb:docs/opus/O061.md#diff0	robots/sphere/sphere_crew.gd
+36	O065_e28d5b	O065	opus/O065-6762a034@06af2807:docs/opus/O065.md#diff0	planet/sites/hub_plan.gd
+37	O069_318a0e	O069	opus/O069-6762a034@8316763b:docs/opus/O069.md#diff0	story/objectives.gd,systems/story_arc.gd
+38	O071_d73155	O071	opus/O071-6762a034@56319579:docs/opus/O071.md#diff0	data/story_reasons.json,story/objectives.gd
+39	O072_ee82de	O072	opus/O072-6762a034@756298c9:docs/opus/O072.md#diff0	planet/bellford/bellford.gd,story/objectives.gd
+40	O073_809e83	O073	opus/O073-6762a034@801c8ccb:docs/opus/O073.md#diff0	story/objectives.gd
+41	O075_08c723	O075	opus/O075-6762a034@76b56363:docs/opus/O075.md#diff0	story/objectives.gd
+42	O075_8e4be0	O075	opus/O075-6762a034@76b56363:docs/opus/O075.md#diff1	tools/beam_audit.gd
+43	O078_102fa0	O078	opus/O078-6762a034@59f06103:docs/opus/O078.md#diff0	planet/cd_finds.gd,story/treasures.gd,systems/tunes.gd,tests/test_treasures.gd
+44	O079_b460c1	O079	opus/O079-6762a034@6b646924:docs/opus/O079.md#diff0	ui/subtitles.gd
+45	O080_e463eb	O080	opus/O080-6762a034@cf251d8d:docs/opus/O080.md#diff0	story/objectives.gd
+46	O081_562dc7	O081	opus/O081-6762a034@7f3f13e4:docs/opus/O081.md#diff1	player/patch.gd
+47	O082_7a24ca	O082	opus/O082-6762a034@219ba80d:docs/opus/O082.md#diff0	player/patch.gd
+48	O082_15f832	O082	opus/O082-6762a034@219ba80d:docs/opus/O082.md#diff1	tests/test_bale_handoff.gd
+49	O087_2ce726	O087	opus/O087-6762a034@eaf9afc6:tools/opus/o087/D1_scoop_pace_on_sled.diff	player/patch.gd
+50	O087_0dc5c5	O087	opus/O087-6762a034@eaf9afc6:tools/opus/o087/feel_probe_o087.diff	tools/feel_probe.gd
+51	O089_e3c721	O089	opus/O089-6762a034@e2b4c66c:docs/opus/O089.md#diff0	player/patch.gd
+52	O090_541415	O090	opus/O090-6762a034@ee3fdff8:docs/opus/O090.md#diff0	systems/locker_items.gd
+53	O091_554615	O091	opus/O091-6762a034@6d405cdc:docs/opus/O091.md#diff0	story/eggs.gd
+54	O097_82f3c6	O097	opus/O097-6762a034@64595136:docs/opus/O097.md#diff0	planet/sites/scrap_beetles.gd
+55	O098_e780f4	O098	opus/O098-6762a034@f3a9c94f:docs/opus/O098.md#diff0	fauna/fauna.gd,scenes/slice_orbit.gd
+56	O099_6e22a9	O099	opus/O099-6762a034@83f69b05:docs/opus/O099.md#diff0	systems/research.gd
+57	O099_99e39c	O099	opus/O099-6762a034@83f69b05:docs/opus/O099.md#diff1	systems/achievements.gd
+58	O099_e44a43	O099	opus/O099-6762a034@83f69b05:docs/opus/O099.md#diff2	tools/goal_audit.gd
+59	O100_689db5	O100	opus/O100-6762a034@e68017ad:docs/opus/O100.md#diff0	systems/field_relics.gd
+60	O103_5e8261	O103	opus/O103-6762a034@bd7dfedb:docs/opus/O103.md#diff0	story/launch_jobs.gd,systems/contracts.gd
+61	O104_628220	O104	opus/O104-6762a034@f334b0f4:docs/opus/O104.md#diff0	robots/sphere/sphere_fleet.gd
+62	O107_d4f7a4	O107	opus/O107-6762a034@15a3e399:docs/opus/O107.md#diff0	systems/events.gd
+63	O108_5246fd	O108	opus/O108-6762a034@9b0a7271:docs/opus/O108.md#diff0	robots/sphere/sphere_crew.gd
+64	O109_9f9909	O109	opus/O109-6762a034@0a4bf7ff:docs/opus/O109.md#diff0	autoload/GameState.gd,core/currencies.gd,ui/hub_panel.gd
+65	O111_b75a73	O111	opus/O111-6762a034@312fa340:tools/opus/o111/determinism_fix.diff	audio/tunes_director.gd,autoload/DevHooks.gd,fauna/fauna.gd,fauna/fauna_space.gd,planet/cd_finds.gd,planet/orbit/sphere_field.gd,planet/orbit/start_junk_tidy.gd,plants/seed_finds.gd,player/pickup_fx.gd,systems/achievements.gd,systems/build_budget.gd,systems/contracts.gd,systems/events.gd,systems/research.gd,systems/robot_builder.gd
+66	O113_53446c	O113	opus/O113-6762a034@5f1f1d97:docs/opus/O113.md#diff0	steam/steam_service.gd
+67	O114_99f4b4	O114	opus/O114-6762a034@a926dd9a:tools/opus/o114/steam_cloud_set_rule.diff	steam/steam_cloud.gd
+68	O115_f99b1e	O115	opus/O115-6762a034@b8c2c709:docs/opus/O115.md#diff0	story/wren.gd,systems/cradle_mode.gd,systems/profile_slots.gd,systems/robot_builder.gd
+69	O116_6cddd3	O116	opus/O116-6762a034@5c13dc05:docs/opus/O116.md#diff0	ui/profile_picker.gd
+70	O117_e3202e	O117	opus/O117-6762a034@6c3ac059:docs/opus/O117.md#diff0	systems/extras/nursery.gd
+71	O118_5d5c86	O118	opus/O118-6762a034@0db131ec:docs/opus/O118.md#diff0	ui/album_art.gd,ui/loading_screen.gd
+72	O121_25b712	O121	opus/O121-6762a034@e6bf00ba:docs/opus/O121.md#diff0	autoload/SaveManager.gd,steam/steam_cloud.gd,tests/test_save_damage.gd
+73	O122_e76cd5	O122	opus/O122-6762a034@9c208744:tools/opus/o122/proposal.diff	systems/cradle_mode.gd,systems/homeward.gd,ui/profile_picker.gd
+74	O124_4e502d	O124	opus/O124-6762a034@b52d7d5d:docs/opus/O124.md#diff0	systems/cradle_mode.gd
+75	O135_83bb85	O135	opus/O135-6762a034@739d6d9a:docs/opus/O135.md#diff0	autoload/SaveManager.gd,systems/cradle_mode.gd,systems/homeward.gd
+76	O140_126877	O140	opus/O140-6762a034@e3fd81dc:tools/opus/o140/restored_due.diff	systems/homeward_director.gd
+77	O155_f8895b	O155	opus/O155-6762a034@97b80455:docs/opus/O155.md#diff0	robots/sphere/sphere_command.gd
+78	O156_fd9474	O156	opus/O156-6762a034@e7db0f78:docs/opus/O156.md#diff0	ui/hud.gd
+79	O157_760e65	O157	opus/O157-6762a034@0cf3a4cb:docs/opus/O157.md#diff0	planet/sites/base_keepers.gd,scenes/slice_orbit.gd
+80	O159_7ca3db	O159	opus/O159-6762a034@d6937ef2:docs/opus/O159.md#diff0	story/eggs.gd,story/goals.gd,systems/bloom.gd
+81	O165_1700f9	O165	opus/O165-6762a034@7c174920:docs/opus/O165.md#diff0	robots/sphere/sphere_fleet.gd
+82	O167_0c02e6	O167	opus/O167-6762a034@b52b63bf:docs/opus/O167.md#diff0	planet/orbit/sphere_field.gd
+83	O168_798490	O168	opus/O168-6762a034@c4b4506b:docs/opus/O168.md#diff0	story/eggs.gd
+84	O169_9ad75b	O169	opus/O169-6762a034@7511ab3a:docs/opus/O169.md#diff0	systems/remote_progress.gd,tests/test_remote_progress.gd
+85	O171_1a1029	O171	opus/O171-6762a034@2b9d8622:docs/opus/O171.md#diff0	robots/fabricator/bot_fabricator.gd
+86	O186_f9670e	O186	opus/O186-6762a034@b15262cf:docs/opus/O186.md#diff0	systems/achievements.gd
+87	O186_e78456	O186	opus/O186-6762a034@b15262cf:docs/opus/O186.md#diff1	systems/field_relics.gd
+88	O186_8aaeb1	O186	opus/O186-6762a034@b15262cf:docs/opus/O186.md#diff2	story/waypoint.gd,story/waypoint_badge.gd
+89	O186_72d445	O186	opus/O186-6762a034@b15262cf:docs/opus/O186.md#diff3	autoload/SaveManager.gd
+90	O191_9f65c5	O191	opus/O191-6762a034@1d23089e:docs/opus/O191.md#diff0	audio/tunes_director.gd
+91	O193_377112	O193	opus/O193-6762a034@8144a525:docs/opus/O193.md#diff0	autoload/Audio.gd,ui/subtitles.gd
+92	O196_825873	O196	opus/O196-6762a034@ab7c37e2:tools/opus/o196/fix.patch	story/wren.gd
+93	O197_2a0d74	O197	opus/O197-6762a034@1b0a4086:docs/opus/O197.md#diff0	story/first_seed.gd
+94	O198_a479b9	O198	opus/O198-6762a034@f99f2eae:docs/opus/O198.md#diff0	ui/subtitles.gd
+95	O199_bce871	O199	opus/O199-6762a034@c7451764:tools/opus/o199/events_hint_refresh.diff	systems/events.gd
+96	O201_4c3323	O201	opus/O201-6762a034@1f22ac60:docs/opus/O203.md#diff0	systems/events.gd
+97	C201_81a34a	C201	claude2/C201-6762a034@137d900c:tools/claude2/c201/patches/o011.diff	systems/cradle_mode.gd
+98	O206_1039ab	O206	opus/O206-6762a034@886324d4:docs/opus/O206.md#diff0	planet/planets/tidewell/tide_props.gd,planet/sphere/sphere_grid.gd
+99	O207_69a3c8	O207	opus/O207-6762a034@d0f97fc4:docs/opus/O207.md#diff0	autoload/SaveManager.gd
+100	O208_7edc5f	O208	opus/O208-6762a034@50fef0cc:docs/opus/O208.md#diff0	robots/sphere/sphere_crew.gd
+101	O211_65235f	O211	opus/O211-6762a034@ffbc43af:docs/opus/O211.md#diff0	ui/upgrades_screen.gd
+102	O212_268432	O212	opus/O212-6762a034@76f389d1:docs/opus/O212.md#diff0	ui/profile_picker.gd
+103	O214_6e1c5e	O214	opus/O214-6762a034@7d27ef7f:tools/opus/o214/fix.patch	ui/pad_hold.gd
+104	O218_d31a8c	O218	opus/O218-6762a034@656ffbc3:tools/opus/o218/o218_both.diff	autoload/SaveManager.gd
+105	O219_ff0c66	O219	opus/O219-6762a034@d034195c:tools/opus/o219/migration_completes.diff	autoload/SaveManager.gd
+106	O222_8f78f2	O222	opus/O222-6762a034@515f515d:docs/opus/O222.md#diff0	planet/sites/orbit_sites.gd
+107	O223_ef356d	O223	opus/O223-6762a034@c6f4dd8f:docs/opus/O223.md#diff0	systems/events.gd
+108	O224_2f57cf	O224	opus/O224-6762a034@16e8d270:docs/opus/O224.md#diff0	player/vehicle.gd
+109	O233_48710e	O233	opus/O233-6762a034@cdd40ec0:docs/opus/O233.md#diff0	scenes/slice_orbit.gd
+110	O237_8b4515	O237	opus/O237-6762a034@233edc73:tools/opus/o237/patches/O001.diff	systems/story_arc.gd
+111	O237_d4b556	O237	opus/O237-6762a034@233edc73:tools/opus/o237/patches/O035.diff	story/objectives.gd
+112	O237_b26943	O237	opus/O237-6762a034@233edc73:tools/opus/o237/patches/O132.diff	systems/homeward.gd
+113	O242_ddc832	O242	opus/O242-6762a034@ae7b7f9a:docs/opus/O242.md#diff0	ui/upgrades_screen.gd
+114	C296_3d06c0	C296	claude2/C296-6762a034@6cacc8d5:tools/claude2/c296/codex_retired_pages.diff	systems/codex.gd
+SKIPPED	O012_1e121f	O012	opus/O012-6762a034@ccaed81d:docs/opus/O012.md#diff1	error: patch failed: autoload/SaveManager.gd:427
+SKIPPED	O027_caa723	O027	opus/O027-6762a034@48cafe93:tools/opus/o027/patches/o027_d1_only.diff	error: patch failed: robots/sphere/sphere_crew.gd:1247
+SKIPPED	O045_f08502	O045	opus/O045-6762a034@86ce78b0:docs/opus/O045.md#diff0	error: patch failed: robots/sphere/sphere_crew.gd:1196
+SKIPPED	O047_963ad5	O047	opus/O047-6762a034@babad0a7:docs/opus/O047.md#diff0	error: patch failed: robots/sphere/sphere_crew.gd:786
+SKIPPED	O054_054b48	O054	opus/O054-6762a034@6e5bd8d4:docs/opus/O054.md#diff0	error: patch failed: planet/orbit/sphere_field.gd:405
+SKIPPED	O054_569c26	O054	opus/O054-6762a034@6e5bd8d4:docs/opus/O054.md#diff1	error: patch failed: robots/sphere/sphere_crew.gd:1199
+SKIPPED	O058_a576b0	O058	opus/O058-6762a034@9cfdebd9:docs/opus/O058.md#diff0	error: patch failed: autoload/Settings.gd:870
+SKIPPED	O086_efbe75	O086	opus/O086-6762a034@4e36c76d:tools/opus/o086/proposed.diff	error: patch failed: automation/auto_baler.gd:326
+SKIPPED	O102_3e51ff	O102	opus/O102-6762a034@e6f4e8cc:docs/opus/O102.md#diff0	error: patch failed: player/patch.gd:962
+SKIPPED	O110_7e85d7	O110	opus/O110-6762a034@15c99847:docs/opus/O110.md#diff0	error: patch failed: autoload/GameState.gd:429
+SKIPPED	O123_a1b63a	O123	opus/O123-6762a034@923a4464:docs/opus/O123.md#diff0	error: patch failed: systems/cradle_mode.gd:89
+SKIPPED	O125_05f17f	O125	opus/O125-6762a034@0b6793e6:docs/opus/O125.md#diff0	error: patch failed: systems/cradle_mode.gd:88
+SKIPPED	O138_a52d8b	O138	opus/O138-6762a034@8e74b7c3:docs/opus/O138.md#diff0	error: patch failed: story/homecoming.gd:101
+SKIPPED	O144_d5b50a	O144	opus/O144-6762a034@7a96c206:docs/opus/O144.md#diff0	error: patch failed: planet/bellford/bellford.gd:464
+SKIPPED	O151_fbbf66	O151	opus/O151-6762a034@88d193c6:tools/opus/o151/results/o151_age_bound.diff	error: patch failed: robots/sphere/sphere_crew.gd:1193
+SKIPPED	O166_4a1f22	O166	opus/O166-6762a034@8ae8252d:docs/opus/O166.md#diff0	error: patch failed: planet/orbit/sphere_field.gd:346
+SKIPPED	O170_e37cd8	O170	opus/O170-6762a034@db49986e:docs/opus/O170.md#diff0	error: patch failed: autoload/SaveManager.gd:127
+SKIPPED	O180_129a58	O180	opus/O180-6762a034@0dbb32d7:docs/opus/O180.md#diff0	error: patch failed: autoload/SaveManager.gd:369
+SKIPPED	O181_9d8901	O181	opus/O181-6762a034@aa584450:docs/opus/O181.md#diff0	error: patch failed: steam/steam_service.gd:207
+SKIPPED	O190_104359	O190	opus/O190-6762a034@2047aebd:docs/opus/O190.md#diff0	error: patch failed: autoload/SaveManager.gd:532
+SKIPPED	C201_d67b8b	C201	claude2/C201-6762a034@137d900c:tools/claude2/c201/patches/o011_o029.diff	error: patch failed: systems/cradle_mode.gd:44
+SKIPPED	C201_b517ab	C201	claude2/C201-6762a034@137d900c:tools/claude2/c201/patches/o029.diff	error: patch failed: systems/cradle_mode.gd:44
+SKIPPED	O209_334f85	O209	opus/O209-6762a034@1335009c:docs/opus/O209.md#diff0	error: patch failed: systems/remote_progress.gd:515
+SKIPPED	O217_d01d0c	O217	opus/O217-6762a034@3101141a:tools/opus/o217/delete_save_fold.diff	error: patch failed: autoload/SaveManager.gd:372
+SKIPPED	O218_1a40e6	O218	opus/O218-6762a034@656ffbc3:tools/opus/o218/read_newer_profile_tmp.diff	error: patch failed: autoload/SaveManager.gd:429
+SKIPPED	O230_bb417b	O230	opus/O230-6762a034@9cbf31d5:docs/opus/O230.md#diff0	error: patch failed: planet/sphere/sphere_motor.gd:105
+SKIPPED	O234_f1d54e	O234	opus/O234-6762a034@0cab4590:docs/opus/O234.md#diff0	error: patch failed: story/goals.gd:376
+SKIPPED	O237_0a729f	O237	opus/O237-6762a034@233edc73:tools/opus/o237/patches/O134.diff	error: patch failed: systems/story_arc.gd:131
+SKIPPED	O237_aae944	O237	opus/O237-6762a034@233edc73:tools/opus/o237/patches_src/O001xO134.diff	error: patch failed: systems/story_arc.gd:131

@@ -6,13 +6,17 @@
 # A config is a +-joined list of patch names in tools/claude2/c256/patches (without .diff), or
 # "base". O011+O029 conflict textually in systems/cradle_mode.gd (both add lines at the same two
 # places); whenever both are named, O011_O029_merged.diff (both hunks, O011's first) replaces them.
+# O029v2 is O029's own later rebase (docs/opus/O029.md#diff1 @ 950e96ee): it applies only after
+# O011 and O012p1, in that order, and moves the picker's fallback before the unreadable-slot check.
 set -eu
 REPO=$1; OUT=$2; shift 2
 HERE=$(cd "$(dirname "$0")" && pwd)
 BASE=6762a03497ed4ea6f291029ba11f03225b569f63
 HOT="systems/homeward.gd systems/profile_slots.gd systems/cradle_mode.gd steam/steam_cloud.gd autoload/SaveManager.gd"
-[ $# -gt 0 ] || set -- base O011 O029 O135 O114 O011+O029 O011+O135 O011+O114 O029+O135 O029+O114 O135+O114 \
-	O011+O029+O135 O011+O029+O114 O011+O135+O114 O029+O135+O114 O011+O029+O135+O114
+[ $# -gt 0 ] || set -- base O011 O012p1 O011+O012p1 O029 O135 O114 O029+O135 O029+O114 O135+O114 O029+O135+O114 \
+	O011+O012p1+O029 O011+O012p1+O135 O011+O012p1+O114 O011+O012p1+O029+O135 O011+O012p1+O029+O114 \
+	O011+O012p1+O135+O114 O011+O012p1+O029+O135+O114 \
+	O011+O012p1+O029v2 O011+O012p1+O029v2+O135 O011+O012p1+O029v2+O114 O011+O012p1+O029v2+O135+O114
 mkdir -p "$OUT"
 export GIT_INDEX_FILE="$OUT/.tmp.index"
 for cfg in "$@"; do

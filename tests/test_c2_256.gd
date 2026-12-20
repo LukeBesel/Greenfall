@@ -482,8 +482,14 @@ var _fm_dir: String = ""
 ## The shared timeline. Checkpoint j (1..5) is the save folder's bytes after:
 ## 1 Verdance funded and saved, 2 Mk V bought, 3 take-off for Ochre (profile points at it, no
 ## Ochre save yet), 4 Ochre's arrival checkpoint, 5 Ochre played on (+11 Parts, +500 cubes).
-func _timeline() -> bool:
-	_fm_dir = _fresh("fm")
+##
+## `age` > 0 turns checkpoint 1 into a genuine older save before anything else happens: the file is
+## rewritten as save version `age` (6: 40 seeds, worth 1000 cubes at the save rate; 3 and below:
+## also three held robot part items worth their Parts value, and no Parts receipt), its backup is
+## removed, and production loads it (SaveManager.migrate). The ledger is the same as age 0, so from
+## checkpoint 2 on the folder is mixed: a current slot_0.save next to an old-version slot_0.save.bak.
+func _timeline(age: int = 0) -> bool:
+	_fm_dir = _fresh("fm%d" % age)
 	_fm_cps = [{}]
 	_fm_led = [{}]
 	Homeward.hud_override = Homeward.leave_pct(0)
@@ -494,6 +500,24 @@ func _timeline() -> bool:
 	_add("cubes", pc + C_EXTRA)
 	_add("parts", pp + P0)
 	var ok: bool = SaveManager.save_game(false)
+	if age > 0 and ok:
+		var items: Array = [{"type": "arm", "rarity": 0}, {"type": "eye", "rarity": 1}, {"type": "core", "rarity": 2}]
+		var worth: float = RobotParts.items_value(items)
+		_edit_file(SaveManager.slot_path(), func(d: Dictionary) -> void:
+			d["version"] = age
+			var cur: Dictionary = d["currencies"]
+			cur["seeds"] = BigNum.from_float(40.0).serialize()
+			cur["cubes"] = BigNum.from_float(pc + C_EXTRA - 40.0 * Currencies.rate("seeds", true)).serialize()
+			if age <= 3:
+				cur["parts"] = BigNum.from_float(pp + P0 - worth).serialize()
+				d["parts"] = items
+				d.erase("campaign_parts"))
+		DirAccess.remove_absolute(SaveManager.slot_path() + SaveManager.BACKUP_EXT)
+		_relaunch()
+		ok = SaveManager.load_game() and absf(_cubes() - (pc + C_EXTRA)) < EPS and absf(_parts() - (pp + P0)) < 0.001
+		if not ok:
+			_row("age%d_setup" % age, "BLOCKED-migration-ledger", "cubes %.0f want %.0f parts %.0f want %.0f" % [_cubes(), pc + C_EXTRA, _parts(), pp + P0])
+		Homeward.hud_override = Homeward.leave_pct(0)
 	_fm_cps.append(_dir_bytes(_fm_dir))
 	_fm_led.append({"drive": 0, "vc": pc + C_EXTRA, "parts": pp + P0, "landed": false, "oc": 0.0})
 	ok = ok and Homeward.buy_drive()
@@ -615,52 +639,60 @@ func _edit_file(path: String, edit: Callable) -> void:
 	DirAccess.rename_absolute(side, path)
 
 
-func sc_versions() -> void:
-	if not _timeline():
-		_row("ver_setup", "BLOCKED-setup")
+## A newer build (version +1, with a field this build does not know) wrote some of the files, then
+## the player went back to this build. `age` is the version of the oldest file of the timeline, so
+## age 3 and 6 mix three save versions in one folder. Each case: checkpoint, slot_0 version, slot_1
+## version, extra fault. (A slot marked "older" here is only relabelled; the genuine old files are
+## the backups the aged timeline leaves.)
+func sc_versions(age: int = 0) -> void:
+	if not _timeline(age):
+		_row("ver%d_setup" % age, "BLOCKED-setup")
 		return
 	var cur: int = GameState.SAVE_VERSION
 	var cases: Array = [
-		# name, slot_0 version, slot_1 version, extra fault
-		["ver_newer_ochre", cur, cur + 1, ""],
-		["ver_newer_verdance", cur + 1, cur, ""],
-		["ver_newer_both", cur + 1, cur + 1, ""],
-		["ver_older_verdance", cur - 1, cur, ""],
-		["ver_older_both", cur - 1, cur - 1, ""],
-		["ver_mixed_old_new", cur - 1, cur + 1, ""],
-		["ver_mixed_new_old", cur + 1, cur - 1, ""],
-		["ver_newer_ochre_torn", cur, cur + 1, "slot_torn"],
-		["ver_newer_verdance_prof_lost", cur + 1, cur, "prof_lost"],
-		["ver_mixed_old_new_prof_torn", cur - 1, cur + 1, "prof_torn"],
-		["ver_newer_profile", cur, cur, "newer_profile"],
+		["newer_ochre", 5, cur, cur + 1, ""],
+		["newer_verdance", 5, cur + 1, cur, ""],
+		["newer_both", 5, cur + 1, cur + 1, ""],
+		["relabel_older_verdance", 5, cur - 1, cur, ""],
+		["relabel_old_new", 5, cur - 1, cur + 1, ""],
+		["newer_ochre_torn", 5, cur, cur + 1, "slot_torn"],
+		["newer_verdance_prof_lost", 5, cur + 1, cur, "prof_lost"],
+		["relabel_old_new_prof_torn", 5, cur - 1, cur + 1, "prof_torn"],
+		["newer_profile", 5, cur, cur, "newer_profile"],
+		["newer_paid", 2, cur + 1, cur, ""],
+		["newer_paid_torn", 2, cur + 1, cur, "slot_torn"],
+		["newer_paid_prof_lost", 2, cur + 1, cur, "prof_lost"],
+		["newer_takeoff_torn", 3, cur + 1, cur, "slot_torn"],
 	]
-	for c: Array in cases:
+	for c0: Array in cases:
+		var k: int = int(c0[1])
+		var c: Array = ["ver%d_%s" % [age, c0[0]], c0[2], c0[3], c0[4]]
 		for entry: String in ENTRIES:
-			_dir_restore(_fm_dir, _fm_cps[5])
+			_dir_restore(_fm_dir, _fm_cps[k])
 			var vers: Array = [int(c[1]), int(c[2])]
 			for s: int in 2:
 				var v: int = vers[s]
-				if v != cur:
+				if v != cur and FileAccess.file_exists(_fm_dir.path_join("slot_%d.save" % s)):
 					_edit_file(_fm_dir.path_join("slot_%d.save" % s), func(d: Dictionary) -> void:
 						d["version"] = v
 						if v > cur:
 							d["c256_from_the_future"] = {"keep": 1})
 			var copies: Dictionary = {}
 			for s: int in 2:
-				if int(vers[s]) > cur:
+				if int(vers[s]) > cur and FileAccess.file_exists(_fm_dir.path_join("slot_%d.save" % s)):
 					copies[s] = FileAccess.get_file_as_bytes(_fm_dir.path_join("slot_%d.save" % s))
 			if str(c[3]) == "newer_profile":
 				_edit_file(_fm_dir.path_join("profile.save"), func(d: Dictionary) -> void:
 					d["version"] = int(d.get("version", 1)) + 1
 					d["c256_from_the_future"] = {"keep": 1})
 			elif str(c[3]) != "":
-				_fault(str(c[3]), 5)
+				_fault(str(c[3]), k)
 			var why: String = _resume(entry)
 			var verdict: String = "BLOCKED-" + why
 			var f: Dictionary = {}
 			if why == "":
 				f = _follow()
-				verdict = _judge(5, f)
+				verdict = _judge(k, f)
 			# The newer file must stay next to the slot, byte for byte, once that slot was loaded.
 			var kept: Array = []
 			for s: int in copies:
@@ -696,9 +728,10 @@ func _fault(kind: String, k: int) -> void:
 			_garbage(_fm_dir.path_join("profile.save"))
 
 
-func sc_fault_matrix() -> void:
-	if not _timeline():
-		_row("fm_setup", "BLOCKED-setup")
+func sc_fault_matrix(age: int = 0) -> void:
+	var tag: String = "fm" if age == 0 else "fm%d" % age
+	if not _timeline(age):
+		_row(tag + "_setup", "BLOCKED-setup")
 		return
 	var counts: Dictionary = {}
 	var bad: int = 0
@@ -723,7 +756,7 @@ func sc_fault_matrix() -> void:
 				runs += 1
 				var cls: String = verdict.get_slice("-", 0)
 				counts["%s/%s" % [entry, cls]] = int(counts.get("%s/%s" % [entry, cls], 0)) + 1
-				var name: String = "fm/cp%d/%s/%s" % [k, "+".join(combo) if not combo.is_empty() else "none", entry]
+				var name: String = "%s/cp%d/%s/%s" % [tag, k, "+".join(combo) if not combo.is_empty() else "none", entry]
 				lines.append("%s=%s" % [name, verdict])
 				if not verdict.begins_with("ok"):
 					bad += 1
@@ -733,7 +766,7 @@ func sc_fault_matrix() -> void:
 	var summary: PackedStringArray = PackedStringArray()
 	for key: String in keys:
 		summary.append("%s %d" % [key, int(counts[key])])
-	_row("fm_summary", "ok" if bad == 0 else "VIOLATIONS-%d" % bad, "runs %d | %s | table hash %s" % [runs, ", ".join(summary), "\n".join(lines).md5_text().substr(0, 12)])
+	_row(tag + "_summary", "ok" if bad == 0 else "VIOLATIONS-%d" % bad, "runs %d | %s | table hash %s" % [runs, ", ".join(summary), "\n".join(lines).md5_text().substr(0, 12)])
 	_quiet()
 
 
@@ -754,10 +787,12 @@ func _run_all() -> void:
 		sc_cloud("cloud_mix_then_bak", 400.0, 0.0, true)
 	if _want("bak_then_picker"):
 		sc_bak_then_picker()
-	if _want("ver"):
-		sc_versions()
-	if _want("fm"):
-		sc_fault_matrix()
+	for age: int in [0, 6, 3]:
+		if _want("ver%d" % age):
+			sc_versions(age)
+	for age: int in [0, 6, 3]:
+		if _want("fm" if age == 0 else "fm%d" % age) and (age == 0 or _only != "fm"):
+			sc_fault_matrix(age)
 	_quiet()
 
 
@@ -865,7 +900,7 @@ func test_acceptance_no_wallet_violation() -> void:
 		_restore_globals()
 	var bad: PackedStringArray = PackedStringArray()
 	for r: Array in _rows:
-		if str(r[0]) == _cfg and not str(r[2]).begins_with("ok") and str(r[1]) != "fm_summary":
+		if str(r[0]) == _cfg and not str(r[2]).begins_with("ok") and not str(r[1]).ends_with("_summary"):
 			bad.append("%s=%s" % [r[1], r[2]])
 	gut.p("[c2-256] acceptance '%s': %d violating rows" % [_cfg, bad.size()])
 	assert_eq(bad.size(), 0, "wallet violations under '%s': %s" % [_cfg, ", ".join(bad).left(1500)])
