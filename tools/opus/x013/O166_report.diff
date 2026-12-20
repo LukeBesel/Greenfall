@@ -1,0 +1,45 @@
+diff --git a/planet/orbit/sphere_field.gd b/planet/orbit/sphere_field.gd
+index 561a16b..e782d17 100644
+--- a/planet/orbit/sphere_field.gd
++++ b/planet/orbit/sphere_field.gd
+@@ -346,7 +346,7 @@ func _mz_run(budget_us: int) -> PackedInt32Array:
+ 		if not biome_set.is_empty() and not mdl.is_empty():  # [planet-looks] the planet's own junk (own RNG: the main draws never shift)
+ 			mdl = biome_model(mdl, Economy.junk_ids[ti], cell, cell * 4096 + k)  # keyed by cell and slot: the same swap after a reload
+ 		if small_only.has(cell) and float(mdl.get("vol", 0.5)) >= Pace.MEDIUM_VOL:  # [v1yard] no big items at the start; [v2feel] nor medium: all liftable at Lift 0
+-			mdl = _tiny_model(Economy.junk_types[Economy.junk_ids[ti]], Economy.junk_ids[ti], piece_pos.size())
++			mdl = _tiny_model(Economy.junk_types[Economy.junk_ids[ti]], Economy.junk_ids[ti], cell * 4096 + k)  # [o166] keyed by cell and slot, not load order
+ 		var mid: String = str(mdl.get("id", ""))
+ 		var vol: float = float(mdl.get("vol", 0.5))
+ 		var lie: bool = rng.randf() < float(mdl.get("lie", 0.3))
+@@ -385,9 +385,9 @@ func _mz_run(budget_us: int) -> PackedInt32Array:
+ 
+ 
+ ## [v2feel] A small-class model (liftable at Lift Strength 0) of a junk type, else a trash bag.
+-func _tiny_model(t: Dictionary, type_id: String, pid: int) -> Dictionary:
++func _tiny_model(t: Dictionary, type_id: String, key: int) -> Dictionary:
+ 	var r := RandomNumberGenerator.new()
+-	r.seed = hash([seed_value, pid, 4142])
++	r.seed = hash([seed_value, key, 4142])
+ 	var pool: Array = []
+ 	for m: Variant in (biome_set.get("models", {}) as Dictionary).get(type_id, []) + t.get("models", []):
+ 		if float((m as Dictionary).get("vol", 1.0)) < Pace.MEDIUM_VOL:
+@@ -593,7 +593,9 @@ func relocate_blocked(cell: int, hidden: Callable = Callable()) -> Array:
+ 		return (keep_out.is_valid() and bool(keep_out.call(d))) or (hidden.is_valid() and bool(hidden.call(terrain.ground(d) + d * lift)))
+ 	var ctr: Vector3 = grid.centers[cell]
+ 	var f: Basis = SphereGrid.frame(ctr)
+-	for pid: int in pieces_in(cell):
++	var cell_pids: PackedInt32Array = pieces_in(cell)
++	for slot: int in cell_pids.size():
++		var pid: int = cell_pids[slot]
+ 		if piece_alive[pid] == 0:
+ 			continue
+ 		var d0: Vector3 = piece_pos[pid].normalized()
+@@ -601,7 +603,7 @@ func relocate_blocked(cell: int, hidden: Callable = Callable()) -> Array:
+ 			continue
+ 		var lift: float = maxf(piece_lift[pid], 0.05)
+ 		var rng := RandomNumberGenerator.new()
+-		rng.seed = hash([seed_value, pid, 6071])
++		rng.seed = hash([seed_value, cell, slot, 6071])  # [o166] the piece's slot in its cell, not its load-order id
+ 		var d: Vector3 = d0
+ 		for t: int in KEEP_OUT_TRIES * 2:
+ 			var r: float = sqrt(rng.randf()) * hex_size * 0.92

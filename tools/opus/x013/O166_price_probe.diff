@@ -1,0 +1,13 @@
+diff --git a/data/upgrades.json b/data/upgrades.json
+index a511533..82f17a3 100644
+--- a/data/upgrades.json
++++ b/data/upgrades.json
+@@ -107,7 +107,7 @@
+       "amount": 0.12,
+       "unit": "x",
+       "first_cost": 10,
+-      "base_cost": 150,
++      "base_cost": 128,
+       "growth": 1.65,
+       "max_level": 30,
+       "requires": {

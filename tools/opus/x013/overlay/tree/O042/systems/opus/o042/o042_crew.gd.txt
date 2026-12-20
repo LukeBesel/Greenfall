@@ -1,0 +1,5 @@
+class_name O042Crew
+extends SphereCrew
+## [x013] With the O042 diff applied SphereCrew.set_obstacles re-plans by itself; the prototype is empty.
+
+var replans := 0

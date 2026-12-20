@@ -1,0 +1,319 @@
+diff --git a/data/story_reasons.json b/data/story_reasons.json
+index a04a3f5..9e262a2 100644
+--- a/data/story_reasons.json
++++ b/data/story_reasons.json
+@@ -34,6 +34,13 @@
+       "rocket_tier_": "A bigger rocket can fly to more bases."
+     },
+     "by_kind": {
++      "stat:ark_bridge_opened": "Pause > Ark Bridge: the Cradle's world select and Heirloom shop.",
++      "stat:worlds_seeded": "Pause > Ark Bridge: choose a seed from the vault to start a new world.",
++      "stat:heirloom_levels": "Heirlooms are bought in Pause > Ark Bridge and travel to every world.",
++      "stat:decor_placed": "Garden Mode ({garden_mode}): place decorations to raise a base's charm.",
++      "stat:decor_kinds": "Garden Mode ({garden_mode}): place decorations to raise a base's charm.",
++      "stat:decor_charm_best": "Garden Mode ({garden_mode}): place decorations to raise a base's charm.",
++      "stat:eggs_found": "Find every curiosity. Codex > Curiosities has the hints.",
+       "stat:junk_scooped": "Every piece you pick up is one less on Verdance.",
+       "stat:junk_dumps": "The bin turns trash into cubes.",
+       "stat:upgrades_bought": "Better tools mean more trash in every trip.",
+diff --git a/locale/de.po b/locale/de.po
+index aed2336..2c15796 100644
+--- a/locale/de.po
++++ b/locale/de.po
+@@ -14612,7 +14612,7 @@ msgstr "Ein Fernseher auf einem Gartenstuhl läuft noch. Richte die Antenne aus.
+ msgid "The Golden Cube"
+ msgstr "Der goldene Würfel"
+ 
+-#: data/museum.json:exhibits[curiosities].hint
++#: data/museum.json:exhibits[curiosities].hint data/story_reasons.json:goal_reasons
+ msgid "Find every curiosity. Codex > Curiosities has the hints."
+ msgstr "Finde jede Kuriosität. Hinweise stehen im Kodex unter Kuriositäten."
+ 
+@@ -18072,6 +18072,22 @@ msgstr "Eine geweckte Basis räumt weiter auf und macht das Signal stärker."
+ msgid "A bigger rocket can fly to more bases."
+ msgstr "Eine größere Rakete kann zu mehr Basen fliegen."
+ 
++#: data/story_reasons.json:goal_reasons
++msgid "Pause > Ark Bridge: the Cradle's world select and Heirloom shop."
++msgstr ""
++
++#: data/story_reasons.json:goal_reasons
++msgid "Pause > Ark Bridge: choose a seed from the vault to start a new world."
++msgstr ""
++
++#: data/story_reasons.json:goal_reasons
++msgid "Heirlooms are bought in Pause > Ark Bridge and travel to every world."
++msgstr ""
++
++#: data/story_reasons.json:goal_reasons
++msgid "Garden Mode ({garden_mode}): place decorations to raise a base's charm."
++msgstr ""
++
+ #: data/story_reasons.json:goal_reasons
+ msgid "Every piece you pick up is one less on Verdance."
+ msgstr "Jedes Teil, das du aufhebst, liegt nicht mehr auf Verdance herum."
+diff --git a/locale/es.po b/locale/es.po
+index ada3417..dcd4e29 100644
+--- a/locale/es.po
++++ b/locale/es.po
+@@ -14612,7 +14612,7 @@ msgstr "Un televisor sobre una silla de jardín sigue encendido. Ajusta la anten
+ msgid "The Golden Cube"
+ msgstr "El Cubo Dorado"
+ 
+-#: data/museum.json:exhibits[curiosities].hint
++#: data/museum.json:exhibits[curiosities].hint data/story_reasons.json:goal_reasons
+ msgid "Find every curiosity. Codex > Curiosities has the hints."
+ msgstr "Encuentra todas las curiosidades. Las pistas están en Códice > Curiosidades."
+ 
+@@ -18072,6 +18072,22 @@ msgstr "Una base despierta sigue limpiando y hace más fuerte la señal."
+ msgid "A bigger rocket can fly to more bases."
+ msgstr "Un cohete más grande puede volar a más bases."
+ 
++#: data/story_reasons.json:goal_reasons
++msgid "Pause > Ark Bridge: the Cradle's world select and Heirloom shop."
++msgstr ""
++
++#: data/story_reasons.json:goal_reasons
++msgid "Pause > Ark Bridge: choose a seed from the vault to start a new world."
++msgstr ""
++
++#: data/story_reasons.json:goal_reasons
++msgid "Heirlooms are bought in Pause > Ark Bridge and travel to every world."
++msgstr ""
++
++#: data/story_reasons.json:goal_reasons
++msgid "Garden Mode ({garden_mode}): place decorations to raise a base's charm."
++msgstr ""
++
+ #: data/story_reasons.json:goal_reasons
+ msgid "Every piece you pick up is one less on Verdance."
+ msgstr "Cada pieza que recoges es una menos en Verdance."
+diff --git a/locale/fr.po b/locale/fr.po
+index 27b119a..2ae9756 100644
+--- a/locale/fr.po
++++ b/locale/fr.po
+@@ -14612,7 +14612,7 @@ msgstr "Une télé sur une chaise de jardin est encore allumée. Règle l'antenn
+ msgid "The Golden Cube"
+ msgstr "Le Cube d'or"
+ 
+-#: data/museum.json:exhibits[curiosities].hint
++#: data/museum.json:exhibits[curiosities].hint data/story_reasons.json:goal_reasons
+ msgid "Find every curiosity. Codex > Curiosities has the hints."
+ msgstr "Trouve toutes les curiosités. Les indices sont dans Codex > Curiosités."
+ 
+@@ -18072,6 +18072,22 @@ msgstr "Une base réveillée continue de nettoyer et rend le signal plus fort."
+ msgid "A bigger rocket can fly to more bases."
+ msgstr "Une fusée plus grande peut voler vers plus de bases."
+ 
++#: data/story_reasons.json:goal_reasons
++msgid "Pause > Ark Bridge: the Cradle's world select and Heirloom shop."
++msgstr ""
++
++#: data/story_reasons.json:goal_reasons
++msgid "Pause > Ark Bridge: choose a seed from the vault to start a new world."
++msgstr ""
++
++#: data/story_reasons.json:goal_reasons
++msgid "Heirlooms are bought in Pause > Ark Bridge and travel to every world."
++msgstr ""
++
++#: data/story_reasons.json:goal_reasons
++msgid "Garden Mode ({garden_mode}): place decorations to raise a base's charm."
++msgstr ""
++
+ #: data/story_reasons.json:goal_reasons
+ msgid "Every piece you pick up is one less on Verdance."
+ msgstr "Chaque déchet ramassé, c'est un de moins sur Verdance."
+diff --git a/locale/greenfall.pot b/locale/greenfall.pot
+index dad6020..ceed473 100644
+--- a/locale/greenfall.pot
++++ b/locale/greenfall.pot
+@@ -14423,7 +14423,7 @@ msgstr ""
+ msgid "The Golden Cube"
+ msgstr ""
+ 
+-#: data/museum.json:exhibits[curiosities].hint
++#: data/museum.json:exhibits[curiosities].hint data/story_reasons.json:goal_reasons
+ msgid "Find every curiosity. Codex > Curiosities has the hints."
+ msgstr ""
+ 
+@@ -17819,6 +17819,22 @@ msgstr ""
+ msgid "A bigger rocket can fly to more bases."
+ msgstr ""
+ 
++#: data/story_reasons.json:goal_reasons
++msgid "Pause > Ark Bridge: the Cradle's world select and Heirloom shop."
++msgstr ""
++
++#: data/story_reasons.json:goal_reasons
++msgid "Pause > Ark Bridge: choose a seed from the vault to start a new world."
++msgstr ""
++
++#: data/story_reasons.json:goal_reasons
++msgid "Heirlooms are bought in Pause > Ark Bridge and travel to every world."
++msgstr ""
++
++#: data/story_reasons.json:goal_reasons
++msgid "Garden Mode ({garden_mode}): place decorations to raise a base's charm."
++msgstr ""
++
+ #: data/story_reasons.json:goal_reasons
+ msgid "Every piece you pick up is one less on Verdance."
+ msgstr ""
+diff --git a/locale/ja.po b/locale/ja.po
+index 3d8211e..b9379a3 100644
+--- a/locale/ja.po
++++ b/locale/ja.po
+@@ -14583,7 +14583,7 @@ msgstr "芝生の椅子のテレビがまだついている。アンテナを調
+ msgid "The Golden Cube"
+ msgstr "黄金のキューブ"
+ 
+-#: data/museum.json:exhibits[curiosities].hint
++#: data/museum.json:exhibits[curiosities].hint data/story_reasons.json:goal_reasons
+ msgid "Find every curiosity. Codex > Curiosities has the hints."
+ msgstr "すべての珍品を見つけよう。ヒントは図鑑の「珍品」に。"
+ 
+@@ -18043,6 +18043,22 @@ msgstr "起こした基地は掃除を続け、電波も強くしてくれる。
+ msgid "A bigger rocket can fly to more bases."
+ msgstr "大きなロケットなら、もっと多くの基地へ飛べる。"
+ 
++#: data/story_reasons.json:goal_reasons
++msgid "Pause > Ark Bridge: the Cradle's world select and Heirloom shop."
++msgstr ""
++
++#: data/story_reasons.json:goal_reasons
++msgid "Pause > Ark Bridge: choose a seed from the vault to start a new world."
++msgstr ""
++
++#: data/story_reasons.json:goal_reasons
++msgid "Heirlooms are bought in Pause > Ark Bridge and travel to every world."
++msgstr ""
++
++#: data/story_reasons.json:goal_reasons
++msgid "Garden Mode ({garden_mode}): place decorations to raise a base's charm."
++msgstr ""
++
+ #: data/story_reasons.json:goal_reasons
+ msgid "Every piece you pick up is one less on Verdance."
+ msgstr "ひとつ拾うたびに、Verdance のゴミがひとつ減る。"
+diff --git a/locale/pseudo.po b/locale/pseudo.po
+index 3f4d982..6c9136e 100644
+--- a/locale/pseudo.po
++++ b/locale/pseudo.po
+@@ -14609,7 +14609,7 @@ msgstr "[À ŢV ôñ à ļàŵñ çĥàîŕ îš šţîļļ ôñ. Àðĵûšţ 
+ msgid "The Golden Cube"
+ msgstr "[Ţĥé Ĝôļðéñ Çûbé ~~]"
+ 
+-#: data/museum.json:exhibits[curiosities].hint
++#: data/museum.json:exhibits[curiosities].hint data/story_reasons.json:goal_reasons
+ msgid "Find every curiosity. Codex > Curiosities has the hints."
+ msgstr "[Fîñð évéŕý çûŕîôšîţý. Çôðéx > Çûŕîôšîţîéš ĥàš ţĥé ĥîñţš. ~~~~~~~~~~~~~~~~~]"
+ 
+@@ -18069,6 +18069,22 @@ msgstr "[À ŵôķéñ bàšé ķééþš çļéàñîñĝ, àñð màķéš ţ
+ msgid "A bigger rocket can fly to more bases."
+ msgstr "[À bîĝĝéŕ ŕôçķéţ çàñ ƒļý ţô môŕé bàšéš. ~~~~~~~~~~]"
+ 
++#: data/story_reasons.json:goal_reasons
++msgid "Pause > Ark Bridge: the Cradle's world select and Heirloom shop."
++msgstr "[Þàûšé > Àŕķ Bŕîðĝé: ţĥé Çŕàðļé'š ŵôŕļð šéļéçţ àñð Ĥéîŕļôôm šĥôþ. ~~~~~~~~~~~~~~~~~~~]"
++
++#: data/story_reasons.json:goal_reasons
++msgid "Pause > Ark Bridge: choose a seed from the vault to start a new world."
++msgstr "[Þàûšé > Àŕķ Bŕîðĝé: çĥôôšé à šééð ƒŕôm ţĥé vàûļţ ţô šţàŕţ à ñéŵ ŵôŕļð. ~~~~~~~~~~~~~~~~~~~~~]"
++
++#: data/story_reasons.json:goal_reasons
++msgid "Heirlooms are bought in Pause > Ark Bridge and travel to every world."
++msgstr "[Ĥéîŕļôômš àŕé bôûĝĥţ îñ Þàûšé > Àŕķ Bŕîðĝé àñð ţŕàvéļ ţô évéŕý ŵôŕļð. ~~~~~~~~~~~~~~~~~~~~~]"
++
++#: data/story_reasons.json:goal_reasons
++msgid "Garden Mode ({garden_mode}): place decorations to raise a base's charm."
++msgstr "[Ĝàŕðéñ Môðé ({garden_mode}): þļàçé ðéçôŕàţîôñš ţô ŕàîšé à bàšé'š çĥàŕm. ~~~~~~~~~~~~~~~~~~~~~~]"
++
+ #: data/story_reasons.json:goal_reasons
+ msgid "Every piece you pick up is one less on Verdance."
+ msgstr "[Évéŕý þîéçé ýôû þîçķ ûþ îš ôñé ļéšš ôñ Véŕðàñçé. ~~~~~~~~~~~~~~]"
+diff --git a/locale/pt_BR.po b/locale/pt_BR.po
+index fb85aca..fac079e 100644
+--- a/locale/pt_BR.po
++++ b/locale/pt_BR.po
+@@ -14612,7 +14612,7 @@ msgstr "Uma TV numa cadeira de jardim ainda está ligada. Ajuste a antena."
+ msgid "The Golden Cube"
+ msgstr "O Cubo Dourado"
+ 
+-#: data/museum.json:exhibits[curiosities].hint
++#: data/museum.json:exhibits[curiosities].hint data/story_reasons.json:goal_reasons
+ msgid "Find every curiosity. Codex > Curiosities has the hints."
+ msgstr "Encontre todas as curiosidades. As dicas estão em Códice > Curiosidades."
+ 
+@@ -18072,6 +18072,22 @@ msgstr "Uma base acordada continua limpando e deixa o sinal mais forte."
+ msgid "A bigger rocket can fly to more bases."
+ msgstr "Um foguete maior consegue voar até mais bases."
+ 
++#: data/story_reasons.json:goal_reasons
++msgid "Pause > Ark Bridge: the Cradle's world select and Heirloom shop."
++msgstr ""
++
++#: data/story_reasons.json:goal_reasons
++msgid "Pause > Ark Bridge: choose a seed from the vault to start a new world."
++msgstr ""
++
++#: data/story_reasons.json:goal_reasons
++msgid "Heirlooms are bought in Pause > Ark Bridge and travel to every world."
++msgstr ""
++
++#: data/story_reasons.json:goal_reasons
++msgid "Garden Mode ({garden_mode}): place decorations to raise a base's charm."
++msgstr ""
++
+ #: data/story_reasons.json:goal_reasons
+ msgid "Every piece you pick up is one less on Verdance."
+ msgstr "Cada peça que você pega é uma a menos em Verdance."
+diff --git a/locale/zh_CN.po b/locale/zh_CN.po
+index 90c6172..0ed68c2 100644
+--- a/locale/zh_CN.po
++++ b/locale/zh_CN.po
+@@ -14583,7 +14583,7 @@ msgstr "草坪椅上的电视还开着。调一调天线。"
+ msgid "The Golden Cube"
+ msgstr "金色方块"
+ 
+-#: data/museum.json:exhibits[curiosities].hint
++#: data/museum.json:exhibits[curiosities].hint data/story_reasons.json:goal_reasons
+ msgid "Find every curiosity. Codex > Curiosities has the hints."
+ msgstr "找到每一件奇物。提示见图鉴 > 奇物。"
+ 
+@@ -18043,6 +18043,22 @@ msgstr "被唤醒的基地会一直清理，还会让信号更强。"
+ msgid "A bigger rocket can fly to more bases."
+ msgstr "更大的火箭能飞到更多的基地。"
+ 
++#: data/story_reasons.json:goal_reasons
++msgid "Pause > Ark Bridge: the Cradle's world select and Heirloom shop."
++msgstr ""
++
++#: data/story_reasons.json:goal_reasons
++msgid "Pause > Ark Bridge: choose a seed from the vault to start a new world."
++msgstr ""
++
++#: data/story_reasons.json:goal_reasons
++msgid "Heirlooms are bought in Pause > Ark Bridge and travel to every world."
++msgstr ""
++
++#: data/story_reasons.json:goal_reasons
++msgid "Garden Mode ({garden_mode}): place decorations to raise a base's charm."
++msgstr ""
++
+ #: data/story_reasons.json:goal_reasons
+ msgid "Every piece you pick up is one less on Verdance."
+ msgstr "你每捡起一件，Verdance 上的垃圾就少一件。"
+diff --git a/story/objectives.gd b/story/objectives.gd
+index 737c533..643c0aa 100644
+--- a/story/objectives.gd
++++ b/story/objectives.gd
+@@ -2408,7 +2408,7 @@ const HEX_STATS: Array[String] = ["hexes_cleaned", "junk_scooped", "cubes_made",
+ ## card's why line says how.
+ ## [beam] "Robots press N bales": the robots do it wherever they work; the beam stood on the scale.
+ const NO_PLACE_STATS: Array[String] = ["robot_bales", "cats_petted", "perfect_cubes", "air_filtered", "eggs_found", "decor_placed", "decor_kinds",
+-	"decor_charm_best", "heirloom_levels"]
++	"decor_charm_best", "heirloom_levels", "ark_bridge_opened", "worlds_seeded"]  # [o071] menu actions (Pause > Ark Bridge): a dirty hex can't advance them
+ 
+ 
+ ## Mixed blocks across the Wend contain fridges. Offer Lift II while Lumi
