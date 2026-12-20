@@ -654,6 +654,11 @@ func _depart_case(w: Node) -> void:
 		_check(Homeward.current_planet() == RIME_K, "C270 starts on Rime")
 		# Forced state: the drive a real Rime arrival already has (Rime's nav is 6).
 		Homeward.state()["drive"] = maxi(Homeward.drive(), 6)
+		# and the pinned 15 % the earlier planets needed for Rime to be found and reached at all
+		# (a --planet-start profile has never seen them).
+		for k: int in 3:
+			var st0: Dictionary = Homeward.state()["pct"]
+			st0[str(Homeward.planet_def(k)["id"])] = maxf(float(st0.get(str(Homeward.planet_def(k)["id"]), 0.0)), 0.15)
 		_gate_probe(w)
 		_check(SystemMap.launch_blocker(w, ANVIL_K) == "", "C270 at 45.00 %% Anvil is open (%s)" % SystemMap.launch_blocker(w, ANVIL_K))
 		var f := FileAccess.open(LEDGER, FileAccess.WRITE)
