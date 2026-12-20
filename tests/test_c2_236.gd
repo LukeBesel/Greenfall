@@ -6,6 +6,8 @@ extends GutTest
 const Rig := preload("res://tools/claude2/c236/timing_rig.gd")
 const SEED := 236
 const TYPES: Array[String] = ["scoopie", "haulbug", "multibot", "finder"]
+## Junk units in a land cell's last 5%: write_cell sweeps them free once a cell is 95% cleared.
+const CRUMB := SphereWork.UNITS_PER_CELL * SphereCells.CLEAN_LEFT
 const FLEET: Array = [["scoopie", 0], ["scoopie", 0], ["scoopie", 0], ["haulbug", 0]]
 
 var _g: SphereGrid
@@ -221,9 +223,13 @@ func test_c236_work_gates_on_fleet_and_crew() -> void:
 	Loader.active = false
 	town.yard.launching = false
 	gut.p("[c236] 1 s through each gate [order, crew, play ticks]: %s" % str(seen))
-	assert_eq(seen["none"], [1.0, 1.0, 10])
+	# 120 steps of 1/120 s sum to a hair under 1.0 in floats: the tenth tick may wait one step.
+	assert_eq((seen["none"] as Array).slice(0, 2), [1.0, 1.0])
+	assert_between(int(seen["none"][2]), 9, 10)
 	assert_eq(seen["loader"], [0.0, 0.0, 0])
-	assert_eq(seen["launching"], [0.0, 0.0, 10], "the play clock runs through the launch film; the crew and the Bay do not")
+	assert_eq((seen["launching"] as Array).slice(0, 2), [0.0, 0.0], "the crew and the Bay stop for the launch film")
+	assert_between(int(seen["launching"][2]), 9, 10, "the play clock runs through the launch film")
+	assert_between(int(seen["none"][2]) + int(seen["launching"][2]), 19, 20, "2 s of play: 20 ticks less the float lag of one")
 	yard.close()
 	town.close()
 
@@ -242,7 +248,9 @@ func test_c237_bay_order_under_frame_partitions() -> void:
 			var m := Rig.RefTimeline.new()
 			var frames := 0
 			var last := 0.0
-			for us: int in Rig.partition(120_000_000, kind, _rng(scale_pm + 1)):
+			var rng := _rng(scale_pm + 1)
+			while frames < 200000:
+				var us: int = Rig.partition(400000, kind, rng)[0]
 				var w0 := m.work_us
 				m.frame(us, scale_pm)
 				last = (m.work_us - w0) / 1.0e6
@@ -303,7 +311,7 @@ func test_c237_away_seconds_under_save_partitions() -> void:
 				claims += 0 if claim.is_empty() else 1
 			else:
 				early += 0 if claim.is_empty() else 1
-	gut.p("[c237] away: %d runs each of 1199 and 1200 ticks; worst |away_s - exact| %.3e s; claims at 120.0 s %d/%d; claims at 119.9 s %d/%d" % [RUNS, worst, claims, RUNS, early, RUNS])
+	gut.p("[c237] away: %d runs each of 1199 and 1200 ticks; worst |away_s - exact| %.12f s; claims at 120.0 s %d/%d; claims at 119.9 s %d/%d" % [RUNS, worst, claims, RUNS, early, RUNS])
 	assert_lt(worst, 1.0e-9)
 	assert_eq(claims, RUNS, "120 s of play always earns the landing claim")
 	assert_eq(early, 0, "119.9 s never does")
@@ -511,7 +519,9 @@ func test_c238_arrival_boundaries() -> void:
 	var pay := float(res.get("cubes", 0.0)) + float(res.get("waiting_value", 0.0))
 	assert_eq(res.get("elapsed"), 600.0)
 	assert_almost_eq(GameState.get_currency("cubes").to_float() - cubes0, pay, 1.0e-3)
-	assert_almost_eq(ground0 - town.on_ground(), float(res["units"]), 0.05, "what is paid left the ground")
+	var swept := ground0 - town.on_ground() - float(res["units"])
+	gut.p("[c238] ground -%.4f, paid units %.4f: %.4f swept unpaid (the 5%% crumb rule, at most %.2f a stay)" % [ground0 - town.on_ground(), float(res["units"]), swept, CRUMB])
+	assert_between(swept, -0.05, CRUMB + 0.05, "what is paid left the ground; at most one crumb more")
 	assert_true(RemoteProgress.arrive(oc).is_empty(), "a second arrival pays nothing")
 	assert_almost_eq(GameState.get_currency("cubes").to_float() - cubes0, pay, 1.0e-3)
 	home["away_s"] = 1.0e9
@@ -591,17 +601,17 @@ func test_c239_career_drift() -> void:
 		CradleMode.profile = CradleMode.from_dict(JSON.parse_string(JSON.stringify(CradleMode.to_dict())))
 		home = CradleMode.worlds()[0]
 		# every fourth session Lumi lands at home: the away count is read and starts again
-		away_err = maxf(away_err, absf(RemoteProgress.away_s(home) - (m.ticks - away_ticks0) / 10.0))
+		away_err = maxf(away_err, absf(RemoteProgress.away_s(home) - (_pc.ticks - away_ticks0) / 10.0))
 		if s % 4 == 3:
 			away_total += RemoteProgress.away_s(home)
 			home.erase("away_s")
-			away_ticks0 = m.ticks
+			away_ticks0 = _pc.ticks
 	EventBus.sim_tick.disconnect(tick_fn)
 	var played := _pc.played()
 	var ideal := m.frame_us / 1.0e6
 	gut.p("[c239] career: %d sessions, %d frames, real %.1f h, engine dropped %.1f s; frame clock %.3f s; model ticks %d; game ticks %d; time_played %.6f" % [
 		SESSIONS, frames, m.real_us / 3.6e9, m.dropped_us / 1.0e6, ideal, m.ticks, _pc.ticks, played])
-	gut.p("[c239] time_played - ticks/10 = %.3e s; frame clock - time_played = %.3f s (launch film %.0f s is in both; %.3f s of tick remainders lost at %d quits); away counted %.1f s, worst |away - ticks| %.3e s" % [
+	gut.p("[c239] time_played - ticks/10 = %.9f s; frame clock - time_played = %.3f s (launch film %.0f s is in both; %.3f s of tick remainders lost at %d quits); away counted %.1f s, worst |away - ticks| %.9f s" % [
 		played - _pc.ticks / 10.0, ideal - played, 0.0, lost_remainder, SESSIONS, away_total, away_err])
 	gut.p("[c239] Bay builds %d: mean overshoot %.4f s, max %.4f s; wall %.1f s" % [builds, over_sum / maxi(builds, 1), over_max, (Time.get_ticks_msec() - t_wall) / 1000.0])
 	assert_between(m.ticks - _pc.ticks, 0, SESSIONS, "at most one tick a session behind the model")
@@ -666,7 +676,8 @@ func test_c240_catch_up_pays_the_ground_once() -> void:
 			pay += float(res.get("cubes", 0.0)) + float(res.get("waiting_value", 0.0))
 		var off := ground0 - town.on_ground()
 		rows.append([split, units, pay, off])
-		assert_almost_eq(off, units, 0.5, "x%d: units paid are the units that left the ground" % split)
+		gut.p("[c240] x%d: %.4f units swept unpaid (%.4f a stay; bound %.2f a stay)" % [split, off - units, (off - units) / split, CRUMB])
+		assert_between(off - units, -0.05, split * CRUMB + 0.05, "x%d: units paid left the ground; at most one swept crumb a stay more" % split)
 		assert_almost_eq(GameState.get_currency("cubes").to_float() - cubes0, pay, 0.01, "x%d: the wallet got what the arrivals reported" % split)
 		gut.p("[c240] one hour away in %d stays of %.0f s: %.2f units, %.2f cubes, ground -%.2f" % [split, 3600.0 / split, units, pay, off])
 		town.close()
