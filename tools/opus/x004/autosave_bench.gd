@@ -181,7 +181,8 @@ func _measure(lv: float) -> void:
 		add.call("m%d save_game main thread" % mode, _us() - t)
 		var ref_bytes := PackedByteArray()
 		var bloom_stat: int = int(GameState.stats.get("plants_bloomed", 0))
-		if not checked.has(mode):  # base's save of this same frame (nothing has run since)
+		var check_modes: String = _arg("x004-check-modes", "0,1,2")
+		if not checked.has(mode) and str(mode) in check_modes.split(","):  # base's save of this same frame (nothing has run since)
 			var su: float = GameState.saved_unix
 			var keep: Variant = GameState.world.get("garden")
 			GameState.world["garden"] = gdn.persist_sparse()
@@ -198,6 +199,7 @@ func _measure(lv: float) -> void:
 		t = _us()
 		SaveManager.finish_write()  # what _process does on the frame the write lands
 		add.call("m%d finish_write on landing (main)" % mode, _us() - t)
+		print("%s sample level %.2f mode %d: main %.1f ms, worker %.1f ms, landing %.1f ms" % [TAG, lv, mode, rows["m%d save_game main thread" % mode][-1] / 1000.0, rows["m%d (worker) whole background write" % mode][-1] / 1000.0, rows["m%d finish_write on landing (main)" % mode][-1] / 1000.0])
 		if not ref_bytes.is_empty():
 			checked[mode] = true
 			var f := FileAccess.open_compressed(SaveManager.slot_path(), FileAccess.READ, FileAccess.COMPRESSION_ZSTD)
