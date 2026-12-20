@@ -25,7 +25,8 @@ class World extends Node3D:
 
 
 func before_each() -> void:
-	_old = [GameState.flags.duplicate(true), GameState.currencies.duplicate(), PlanetCfg.current, Loader.active]
+	if _old.is_empty():
+		_old = [GameState.flags.duplicate(true), GameState.currencies.duplicate(), PlanetCfg.current, Loader.active, GameState.stats.duplicate(true)]
 	PlanetCfg.current = "verdance"
 	GameState.flags.erase("fabricator")
 	GameState.flags.erase("bay_orders_verdance")
@@ -39,6 +40,8 @@ func after_each() -> void:
 	GameState.currencies = _old[1]
 	PlanetCfg.current = _old[2]
 	Loader.active = _old[3]
+	GameState.stats = _old[4]
+	_old = []
 
 
 func _fleet(w: World) -> SphereFleet:
