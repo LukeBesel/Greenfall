@@ -1,0 +1,193 @@
+config	rows	ok	DUP	LOSS	BLOCKED	MIX
+O011	530	84	160	130	84	72
+O011+O012p1	530	84	160	130	84	72
+O011+O012p1+O029	500	85	159	100	84	72
+O011+O012p1+O029+O114	500	89	156	99	84	72
+O011+O012p1+O029+O135	371	108	1	106	84	72
+O011+O012p1+O029+O135+O114	371	109	1	105	84	72
+O011+O012p1+O029v2	500	85	159	100	84	72
+O011+O012p1+O029v2+O114	500	89	156	99	84	72
+O011+O012p1+O029v2+O135	371	108	1	106	84	72
+O011+O012p1+O029v2+O135+O114	371	109	1	105	84	72
+O011+O012p1+O029v2+O135+O114+O124	371	109	1	105	84	72
+O011+O012p1+O114	530	88	157	129	84	72
+O011+O012p1+O135	407	103	3	145	84	72
+O011+O012p1+O135+O114	407	104	3	144	84	72
+O012p1	572	83	148	130	139	72
+O029	542	84	147	100	139	72
+O029+O114	542	88	144	99	139	72
+O029+O135	425	107	1	106	139	72
+O029+O135+O114	425	108	1	105	139	72
+O114	572	87	145	129	139	72
+O124	572	83	148	130	139	72
+O124+O135	461	102	3	145	139	72
+O135	461	102	3	145	139	72
+O135+O114	461	103	3	144	139	72
+base	572	83	148	130	139	72
+
+INTERACTIONS (ok under a subset, violating under a superset):
+  total 0
+
+CHANGED VIOLATION (violating under both, different verdict):
+     9 rows  O011 -> O011+O012p1+O029: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> DUP-cubes+1200000
+     1 rows  O011 -> O011+O012p1+O029: DUP-drive-refund+DUP-picker-parts+30 -> DUP-drive-refund
+     9 rows  O011 -> O011+O012p1+O029+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> DUP-cubes+1200000
+     1 rows  O011 -> O011+O012p1+O029+O114: DUP-drive-refund+DUP-picker-parts+30 -> DUP-drive-refund
+     6 rows  O011 -> O011+O012p1+O029+O135: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     6 rows  O011 -> O011+O012p1+O029+O135+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     9 rows  O011 -> O011+O012p1+O029v2: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> DUP-cubes+1200000
+     1 rows  O011 -> O011+O012p1+O029v2: DUP-drive-refund+DUP-picker-parts+30 -> DUP-drive-refund
+     9 rows  O011 -> O011+O012p1+O029v2+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> DUP-cubes+1200000
+     1 rows  O011 -> O011+O012p1+O029v2+O114: DUP-drive-refund+DUP-picker-parts+30 -> DUP-drive-refund
+     6 rows  O011 -> O011+O012p1+O029v2+O135: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     6 rows  O011 -> O011+O012p1+O029v2+O135+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     6 rows  O011 -> O011+O012p1+O029v2+O135+O114+O124: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+    15 rows  O011 -> O011+O012p1+O135: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     1 rows  O011 -> O011+O012p1+O135: DUP-drive-refund+DUP-picker-parts+30 -> DUP-picker-parts+30
+    15 rows  O011 -> O011+O012p1+O135+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     1 rows  O011 -> O011+O012p1+O135+O114: DUP-drive-refund+DUP-picker-parts+30 -> DUP-picker-parts+30
+     9 rows  O011+O012p1 -> O011+O012p1+O029: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> DUP-cubes+1200000
+     1 rows  O011+O012p1 -> O011+O012p1+O029: DUP-drive-refund+DUP-picker-parts+30 -> DUP-drive-refund
+     9 rows  O011+O012p1 -> O011+O012p1+O029+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> DUP-cubes+1200000
+     1 rows  O011+O012p1 -> O011+O012p1+O029+O114: DUP-drive-refund+DUP-picker-parts+30 -> DUP-drive-refund
+     6 rows  O011+O012p1 -> O011+O012p1+O029+O135: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     6 rows  O011+O012p1 -> O011+O012p1+O029+O135+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     9 rows  O011+O012p1 -> O011+O012p1+O029v2: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> DUP-cubes+1200000
+     1 rows  O011+O012p1 -> O011+O012p1+O029v2: DUP-drive-refund+DUP-picker-parts+30 -> DUP-drive-refund
+     9 rows  O011+O012p1 -> O011+O012p1+O029v2+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> DUP-cubes+1200000
+     1 rows  O011+O012p1 -> O011+O012p1+O029v2+O114: DUP-drive-refund+DUP-picker-parts+30 -> DUP-drive-refund
+     6 rows  O011+O012p1 -> O011+O012p1+O029v2+O135: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     6 rows  O011+O012p1 -> O011+O012p1+O029v2+O135+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     6 rows  O011+O012p1 -> O011+O012p1+O029v2+O135+O114+O124: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+    15 rows  O011+O012p1 -> O011+O012p1+O135: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     1 rows  O011+O012p1 -> O011+O012p1+O135: DUP-drive-refund+DUP-picker-parts+30 -> DUP-picker-parts+30
+    15 rows  O011+O012p1 -> O011+O012p1+O135+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     1 rows  O011+O012p1 -> O011+O012p1+O135+O114: DUP-drive-refund+DUP-picker-parts+30 -> DUP-picker-parts+30
+     6 rows  O011+O012p1+O029 -> O011+O012p1+O029+O135: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     6 rows  O011+O012p1+O029 -> O011+O012p1+O029+O135+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     6 rows  O011+O012p1+O029 -> O011+O012p1+O029v2+O135: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     6 rows  O011+O012p1+O029 -> O011+O012p1+O029v2+O135+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     6 rows  O011+O012p1+O029 -> O011+O012p1+O029v2+O135+O114+O124: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     6 rows  O011+O012p1+O029+O114 -> O011+O012p1+O029+O135+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     6 rows  O011+O012p1+O029+O114 -> O011+O012p1+O029v2+O135+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     6 rows  O011+O012p1+O029+O114 -> O011+O012p1+O029v2+O135+O114+O124: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     6 rows  O011+O012p1+O029v2 -> O011+O012p1+O029+O135: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     6 rows  O011+O012p1+O029v2 -> O011+O012p1+O029+O135+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     6 rows  O011+O012p1+O029v2 -> O011+O012p1+O029v2+O135: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     6 rows  O011+O012p1+O029v2 -> O011+O012p1+O029v2+O135+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     6 rows  O011+O012p1+O029v2 -> O011+O012p1+O029v2+O135+O114+O124: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     6 rows  O011+O012p1+O029v2+O114 -> O011+O012p1+O029+O135+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     6 rows  O011+O012p1+O029v2+O114 -> O011+O012p1+O029v2+O135+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     6 rows  O011+O012p1+O029v2+O114 -> O011+O012p1+O029v2+O135+O114+O124: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     9 rows  O011+O012p1+O114 -> O011+O012p1+O029+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> DUP-cubes+1200000
+     1 rows  O011+O012p1+O114 -> O011+O012p1+O029+O114: DUP-drive-refund+DUP-picker-parts+30 -> DUP-drive-refund
+     6 rows  O011+O012p1+O114 -> O011+O012p1+O029+O135+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     9 rows  O011+O012p1+O114 -> O011+O012p1+O029v2+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> DUP-cubes+1200000
+     1 rows  O011+O012p1+O114 -> O011+O012p1+O029v2+O114: DUP-drive-refund+DUP-picker-parts+30 -> DUP-drive-refund
+     6 rows  O011+O012p1+O114 -> O011+O012p1+O029v2+O135+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     6 rows  O011+O012p1+O114 -> O011+O012p1+O029v2+O135+O114+O124: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+    15 rows  O011+O012p1+O114 -> O011+O012p1+O135+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     1 rows  O011+O012p1+O114 -> O011+O012p1+O135+O114: DUP-drive-refund+DUP-picker-parts+30 -> DUP-picker-parts+30
+    12 rows  O012p1 -> O011+O012p1: BLOCKED-fly1 -> DUP-cubes+1200000
+    12 rows  O012p1 -> O011+O012p1+O029: BLOCKED-fly1 -> DUP-cubes+1200000
+     9 rows  O012p1 -> O011+O012p1+O029: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> DUP-cubes+1200000
+     1 rows  O012p1 -> O011+O012p1+O029: DUP-drive-refund+DUP-picker-parts+30 -> DUP-drive-refund
+    12 rows  O012p1 -> O011+O012p1+O029+O114: BLOCKED-fly1 -> DUP-cubes+1200000
+     9 rows  O012p1 -> O011+O012p1+O029+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> DUP-cubes+1200000
+     1 rows  O012p1 -> O011+O012p1+O029+O114: DUP-drive-refund+DUP-picker-parts+30 -> DUP-drive-refund
+     6 rows  O012p1 -> O011+O012p1+O029+O135: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     6 rows  O012p1 -> O011+O012p1+O029+O135+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+    12 rows  O012p1 -> O011+O012p1+O029v2: BLOCKED-fly1 -> DUP-cubes+1200000
+     9 rows  O012p1 -> O011+O012p1+O029v2: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> DUP-cubes+1200000
+     1 rows  O012p1 -> O011+O012p1+O029v2: DUP-drive-refund+DUP-picker-parts+30 -> DUP-drive-refund
+    12 rows  O012p1 -> O011+O012p1+O029v2+O114: BLOCKED-fly1 -> DUP-cubes+1200000
+     9 rows  O012p1 -> O011+O012p1+O029v2+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> DUP-cubes+1200000
+     1 rows  O012p1 -> O011+O012p1+O029v2+O114: DUP-drive-refund+DUP-picker-parts+30 -> DUP-drive-refund
+     6 rows  O012p1 -> O011+O012p1+O029v2+O135: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     6 rows  O012p1 -> O011+O012p1+O029v2+O135+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     6 rows  O012p1 -> O011+O012p1+O029v2+O135+O114+O124: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+    12 rows  O012p1 -> O011+O012p1+O114: BLOCKED-fly1 -> DUP-cubes+1200000
+    15 rows  O012p1 -> O011+O012p1+O135: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     1 rows  O012p1 -> O011+O012p1+O135: DUP-drive-refund+DUP-picker-parts+30 -> DUP-picker-parts+30
+    15 rows  O012p1 -> O011+O012p1+O135+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     1 rows  O012p1 -> O011+O012p1+O135+O114: DUP-drive-refund+DUP-picker-parts+30 -> DUP-picker-parts+30
+    12 rows  O029 -> O011+O012p1+O029: BLOCKED-fly1 -> DUP-cubes+1200000
+    12 rows  O029 -> O011+O012p1+O029+O114: BLOCKED-fly1 -> DUP-cubes+1200000
+     6 rows  O029 -> O011+O012p1+O029+O135: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     6 rows  O029 -> O011+O012p1+O029+O135+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+    12 rows  O029 -> O011+O012p1+O029v2: BLOCKED-fly1 -> DUP-cubes+1200000
+    12 rows  O029 -> O011+O012p1+O029v2+O114: BLOCKED-fly1 -> DUP-cubes+1200000
+     6 rows  O029 -> O011+O012p1+O029v2+O135: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     6 rows  O029 -> O011+O012p1+O029v2+O135+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     6 rows  O029 -> O011+O012p1+O029v2+O135+O114+O124: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     6 rows  O029 -> O029+O135: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     6 rows  O029 -> O029+O135+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+    12 rows  O029+O114 -> O011+O012p1+O029+O114: BLOCKED-fly1 -> DUP-cubes+1200000
+     6 rows  O029+O114 -> O011+O012p1+O029+O135+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+    12 rows  O029+O114 -> O011+O012p1+O029v2+O114: BLOCKED-fly1 -> DUP-cubes+1200000
+     6 rows  O029+O114 -> O011+O012p1+O029v2+O135+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     6 rows  O029+O114 -> O011+O012p1+O029v2+O135+O114+O124: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     6 rows  O029+O114 -> O029+O135+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+    12 rows  O114 -> O011+O012p1+O029+O114: BLOCKED-fly1 -> DUP-cubes+1200000
+     9 rows  O114 -> O011+O012p1+O029+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> DUP-cubes+1200000
+     1 rows  O114 -> O011+O012p1+O029+O114: DUP-drive-refund+DUP-picker-parts+30 -> DUP-drive-refund
+     6 rows  O114 -> O011+O012p1+O029+O135+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+    12 rows  O114 -> O011+O012p1+O029v2+O114: BLOCKED-fly1 -> DUP-cubes+1200000
+     9 rows  O114 -> O011+O012p1+O029v2+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> DUP-cubes+1200000
+     1 rows  O114 -> O011+O012p1+O029v2+O114: DUP-drive-refund+DUP-picker-parts+30 -> DUP-drive-refund
+     6 rows  O114 -> O011+O012p1+O029v2+O135+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     6 rows  O114 -> O011+O012p1+O029v2+O135+O114+O124: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+    12 rows  O114 -> O011+O012p1+O114: BLOCKED-fly1 -> DUP-cubes+1200000
+    15 rows  O114 -> O011+O012p1+O135+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     1 rows  O114 -> O011+O012p1+O135+O114: DUP-drive-refund+DUP-picker-parts+30 -> DUP-picker-parts+30
+     9 rows  O114 -> O029+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> DUP-cubes+1200000
+     1 rows  O114 -> O029+O114: DUP-drive-refund+DUP-picker-parts+30 -> DUP-drive-refund
+     6 rows  O114 -> O029+O135+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+    15 rows  O114 -> O135+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     1 rows  O114 -> O135+O114: DUP-drive-refund+DUP-picker-parts+30 -> DUP-picker-parts+30
+     6 rows  O124 -> O011+O012p1+O029v2+O135+O114+O124: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+    15 rows  O124 -> O124+O135: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     1 rows  O124 -> O124+O135: DUP-drive-refund+DUP-picker-parts+30 -> DUP-picker-parts+30
+    12 rows  base -> O011: BLOCKED-fly1 -> DUP-cubes+1200000
+    12 rows  base -> O011+O012p1: BLOCKED-fly1 -> DUP-cubes+1200000
+    12 rows  base -> O011+O012p1+O029: BLOCKED-fly1 -> DUP-cubes+1200000
+     9 rows  base -> O011+O012p1+O029: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> DUP-cubes+1200000
+     1 rows  base -> O011+O012p1+O029: DUP-drive-refund+DUP-picker-parts+30 -> DUP-drive-refund
+    12 rows  base -> O011+O012p1+O029+O114: BLOCKED-fly1 -> DUP-cubes+1200000
+     9 rows  base -> O011+O012p1+O029+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> DUP-cubes+1200000
+     1 rows  base -> O011+O012p1+O029+O114: DUP-drive-refund+DUP-picker-parts+30 -> DUP-drive-refund
+     6 rows  base -> O011+O012p1+O029+O135: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     6 rows  base -> O011+O012p1+O029+O135+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+    12 rows  base -> O011+O012p1+O029v2: BLOCKED-fly1 -> DUP-cubes+1200000
+     9 rows  base -> O011+O012p1+O029v2: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> DUP-cubes+1200000
+     1 rows  base -> O011+O012p1+O029v2: DUP-drive-refund+DUP-picker-parts+30 -> DUP-drive-refund
+    12 rows  base -> O011+O012p1+O029v2+O114: BLOCKED-fly1 -> DUP-cubes+1200000
+     9 rows  base -> O011+O012p1+O029v2+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> DUP-cubes+1200000
+     1 rows  base -> O011+O012p1+O029v2+O114: DUP-drive-refund+DUP-picker-parts+30 -> DUP-drive-refund
+     6 rows  base -> O011+O012p1+O029v2+O135: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     6 rows  base -> O011+O012p1+O029v2+O135+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     6 rows  base -> O011+O012p1+O029v2+O135+O114+O124: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+    12 rows  base -> O011+O012p1+O114: BLOCKED-fly1 -> DUP-cubes+1200000
+    15 rows  base -> O011+O012p1+O135: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     1 rows  base -> O011+O012p1+O135: DUP-drive-refund+DUP-picker-parts+30 -> DUP-picker-parts+30
+    15 rows  base -> O011+O012p1+O135+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     1 rows  base -> O011+O012p1+O135+O114: DUP-drive-refund+DUP-picker-parts+30 -> DUP-picker-parts+30
+     9 rows  base -> O029: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> DUP-cubes+1200000
+     1 rows  base -> O029: DUP-drive-refund+DUP-picker-parts+30 -> DUP-drive-refund
+     9 rows  base -> O029+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> DUP-cubes+1200000
+     1 rows  base -> O029+O114: DUP-drive-refund+DUP-picker-parts+30 -> DUP-drive-refund
+     6 rows  base -> O029+O135: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     6 rows  base -> O029+O135+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+    15 rows  base -> O124+O135: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     1 rows  base -> O124+O135: DUP-drive-refund+DUP-picker-parts+30 -> DUP-picker-parts+30
+    15 rows  base -> O135: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     1 rows  base -> O135: DUP-drive-refund+DUP-picker-parts+30 -> DUP-picker-parts+30
+    15 rows  base -> O135+O114: DUP-cubes+1200000+LOSS-parts-437+LOSS-ochre-cubes-4000 -> LOSS-parts-437+LOSS-ochre-cubes-4000
+     1 rows  base -> O135+O114: DUP-drive-refund+DUP-picker-parts+30 -> DUP-picker-parts+30
+
+FIXED ONLY BY A COMBINATION:
+  bak_then_picker: ok under O029+O135, violating under all of 3 subsets run
+  ver0_newer_takeoff_torn/boot: ok under O029+O135, violating under all of 3 subsets run
+  ver6_newer_takeoff_torn/boot: ok under O029+O135, violating under all of 3 subsets run
+  ver3_newer_takeoff_torn/boot: ok under O029+O135, violating under all of 3 subsets run
+  total 4
