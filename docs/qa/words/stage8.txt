@@ -1,0 +1,7 @@
+# Track G10 (words), stage 8: far bases. A base is "awake" once its landmark is woken (it was also "restored").
+Restored: %d%% clean ==> Awake: %d%% clean
+Restored. Next: take the rocket to %s. ==> This base is awake. Next: fly to %s.
+Bases restored: %d of %d ==> Bases awake: %d of %d
+An old base off the route. Wake it for Parts. ==> An old base off the route. Wake it for parts.
+Built: %s. It is this base's own. ==> Built: %s. It belongs to this base.
+E   Rocket: choose a destination ==> E   Rocket: choose where to fly

@@ -1,0 +1,397 @@
+extends RefCounted
+## Shared pieces for the green suburbs (Garden Row, Tank Hill, Lake Light): pitched-roof cottages
+## and sheds, glasshouses, fruit trees, picket fences, hedges, water butts, a timber boardwalk on
+## piles, and a scan for the nearest shore. All built into KitMesh.Builders with the kit's named
+## surfaces, so KitMat gives them the base's state (rust and fade when broken, clean when restored).
+## Plants come in three builders that a base shows or hides by state: dead (bare branches, dry
+## weeds) while broken, green (leaves, crops) from repaired, bloom (blossom, fruit, flowers) when
+## restored.
+
+const TIMBER: String = "paint:#6b4c34"
+const TIMBER_DARK: String = "paint:#4a3526"
+const BRICK: String = "paint:#7a3c2c"
+const ROOF: String = "paint:#3f3a37"
+const ROOF_TILE: String = "paint:#8e4a32"
+const FRAME: String = "paint:#d9d4c6"
+const PICKET: String = "paint:#cfc6b2"
+const BUTT: String = "paint:#34483a"
+const POT: String = "paint:#a65a3a"
+const BARK: String = "paint:#4e3d2e"
+
+## Wall colours for a cottage row: brick, cream render, sage, rose render, pale blue-grey.
+const WALLS: Array[String] = ["paint:#7a3c2c", "paint:#d4c4a0", "paint:#8d9a78", "paint:#c49a84", "paint:#9aa4a8"]
+
+
+static var _mats: Dictionary = {}
+
+
+## The kit's leaf material toned down for gardens: a deep, natural green (the kit's is lime at
+## noon), straw-dry while broken.
+static func garden_leaves(state: String) -> Material:
+	if _mats.has(state):
+		return _mats[state]
+	var m: StandardMaterial3D = (KitMat.leaves(state) as StandardMaterial3D).duplicate()
+	m.albedo_color = Color(0.46, 0.6, 0.3) if state != "broken" else Color(0.42, 0.36, 0.22)  # dead hedges: dark twigs, not the desert's khaki
+	m.roughness = 0.9
+	_mats[state] = m
+	return m
+
+
+## KitMat.apply, then the garden leaf material on every "leaves" surface.
+static func apply(mi: MeshInstance3D, state: String, powered: bool) -> void:
+	KitMat.apply(mi, state, powered)
+	var am: ArrayMesh = mi.mesh as ArrayMesh
+	if am == null:
+		return
+	for i: int in am.get_surface_count():
+		if am.surface_get_name(i) == "leaves":
+			mi.set_surface_override_material(i, garden_leaves(state))
+
+
+static func x(pos: Vector3, rot_deg: Vector3 = Vector3.ZERO) -> Transform3D:
+	return KitMesh.xf(pos, rot_deg)
+
+
+## A plain box (12 triangles, no bevel) for the many small parts: pickets, planks, rails, rows.
+static func plain_box() -> Array:
+	return KitMesh._prim("green:plainbox", func() -> Array:
+		var v := PackedVector3Array()
+		var n := PackedVector3Array()
+		var c := PackedColorArray()
+		var uv := PackedVector2Array()
+		var idx := PackedInt32Array()
+		var faces: Array = [[Vector3(1, 0, 0), Vector3(0, 0, 1), Vector3(0, 1, 0)], [Vector3(-1, 0, 0), Vector3(0, 0, -1), Vector3(0, 1, 0)],
+			[Vector3(0, 1, 0), Vector3(1, 0, 0), Vector3(0, 0, 1)], [Vector3(0, -1, 0), Vector3(1, 0, 0), Vector3(0, 0, -1)],
+			[Vector3(0, 0, 1), Vector3(-1, 0, 0), Vector3(0, 1, 0)], [Vector3(0, 0, -1), Vector3(1, 0, 0), Vector3(0, 1, 0)]]
+		for f: Array in faces:
+			var nn: Vector3 = f[0]
+			var u: Vector3 = f[1]
+			var w: Vector3 = f[2]
+			var base: int = v.size()
+			for q: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
+				var p: Vector3 = (nn + u * q.x + w * q.y) * 0.5
+				v.append(p)
+				n.append(nn)
+				c.append(Color(0.0, lerpf(0.55, 1.0, p.y + 0.5), 0.0))
+				uv.append(Vector2(q.x * 0.5 + 0.5, q.y * 0.5 + 0.5))
+			# wind so the face's front is along nn
+			if u.cross(w).dot(nn) > 0.0:
+				idx.append_array([base, base + 2, base + 1, base, base + 3, base + 2])
+			else:
+				idx.append_array([base, base + 1, base + 2, base, base + 2, base + 3])
+		return [v, n, c, uv, idx])
+
+
+static func bx(b: KitMesh.Builder, key: String, size: Vector3, t: Transform3D) -> void:
+	b.add(key, plain_box(), t * Transform3D(Basis().scaled(size), Vector3.ZERO))
+
+
+## A box: bevelled (the kit's worn edges) when it is big enough to show them, else plain.
+static func box(b: KitMesh.Builder, key: String, size: Vector3, t: Transform3D, bevel: float = -1.0, seg: int = 1) -> void:
+	if bevel == 0.0 or minf(size.x, minf(size.y, size.z)) < 0.5 or size.length() < 2.5:
+		bx(b, key, size, t)
+	else:
+		b.box(key, size, t, bevel, seg)
+
+
+## Bearing (rad, atan2(z, x) in site metres) and distance of the nearest water from the centre,
+## scanning out to r_max. {"a": bearing, "r": distance} or {} when there is none (the preview).
+static func nearest_water(c: BaseCharacter, r_min: float = 30.0, r_max: float = 700.0, steps: int = 48) -> Dictionary:
+	var best: Dictionary = {}
+	for k: int in steps:
+		var a: float = TAU * float(k) / steps
+		var r: float = r_min
+		while r <= r_max:
+			if c.wet(cos(a) * r, sin(a) * r):
+				if best.is_empty() or r < float(best["r"]):
+					best = {"a": a, "r": r}
+				break
+			r += 8.0
+	return best
+
+
+## First wet distance along bearing a (step 1.5 m) between r0 and r1, or -1.
+static func shore_r(c: BaseCharacter, a: float, r0: float, r1: float) -> float:
+	var r: float = r0
+	while r <= r1:
+		if c.wet(cos(a) * r, sin(a) * r):
+			return r
+		r += 1.5
+	return -1.0
+
+
+## A small house: walls w (x) by d (z) by h, a 45-degree gable roof with the ridge along x, a door
+## and two windows on the +z face, a chimney. t at the ground centre.
+static func cottage(b: KitMesh.Builder, t: Transform3D, w: float, d: float, h: float, wall: String, roof: String = ROOF, chimney: bool = true) -> void:
+	box(b, wall, Vector3(w, h, d), t * x(Vector3(0, h * 0.5, 0)), 0.05)
+	box(b, "concrete", Vector3(w + 0.2, 0.3, d + 0.2), t * x(Vector3(0, 0.15, 0)), 0.04)
+	# gable fill: a diamond whose lower half hides in the walls
+	var s: float = d / sqrt(2.0)
+	box(b, wall, Vector3(w - 0.04, s, s), t * x(Vector3(0, h, 0), Vector3(45, 0, 0)), 0.02)
+	var sl: float = d * 0.5 * sqrt(2.0) + 0.45
+	for sd: float in [-1.0, 1.0]:
+		box(b, roof, Vector3(w + 0.5, 0.14, sl), t * x(Vector3(0, h + d * 0.25 + 0.08, sd * d * 0.25), Vector3(sd * 45.0, 0, 0)), 0.03)
+	box(b, roof, Vector3(w + 0.55, 0.16, 0.22), t * x(Vector3(0, h + d * 0.5 + 0.12, 0)), 0.03)
+	# front: door, windows with sills
+	box(b, TIMBER_DARK, Vector3(0.95, 2.05, 0.08), t * x(Vector3(-w * 0.2, 1.05 + 0.3, d * 0.5 + 0.03)), 0.02)
+	box(b, "concrete", Vector3(1.3, 0.18, 0.6), t * x(Vector3(-w * 0.2, 0.09, d * 0.5 + 0.3)), 0.03)
+	for wx: float in [w * 0.22]:
+		box(b, "glass", Vector3(1.1, 1.0, 0.06), t * x(Vector3(wx, 1.75, d * 0.5 + 0.02)), 0.01)
+		box(b, FRAME, Vector3(1.25, 0.08, 0.16), t * x(Vector3(wx, 1.22, d * 0.5 + 0.06)), 0.01)
+	box(b, "glass", Vector3(0.9, 0.9, 0.06), t * x(Vector3(0, 1.8, -d * 0.5 - 0.02)), 0.01)
+	if chimney:
+		box(b, BRICK, Vector3(0.55, 1.6, 0.55), t * x(Vector3(w * 0.32, h + d * 0.35 + 0.3, -d * 0.12)), 0.03)
+
+
+## Timber shed w x d, mono-pitch roof falling to -z, door on +z. Height h at the front.
+static func shed(b: KitMesh.Builder, t: Transform3D, w: float, d: float, h: float, wall: String = TIMBER, roof: String = ROOF) -> void:
+	box(b, wall, Vector3(w, h, d), t * x(Vector3(0, h * 0.5, 0)), 0.03)
+	box(b, roof, Vector3(w + 0.4, 0.1, d + 0.5), t * x(Vector3(0, h + 0.05, 0), Vector3(-10, 0, 0)), 0.02)
+	box(b, TIMBER_DARK, Vector3(0.85, 1.85, 0.06), t * x(Vector3(w * 0.2, 0.95, d * 0.5 + 0.02)), 0.01)
+	box(b, "glass", Vector3(0.7, 0.5, 0.05), t * x(Vector3(-w * 0.25, 1.4, d * 0.5 + 0.02)), 0.01)
+	# vertical boards read as timber
+	var n: int = int(w / 0.5)
+	for k: int in n:
+		box(b, TIMBER_DARK, Vector3(0.04, h - 0.1, 0.03), t * x(Vector3(-w * 0.5 + (k + 0.5) * w / n, h * 0.5, -d * 0.5 - 0.015)), 0.0)
+
+
+## A glasshouse w (x) by d (z): low brick base, white frame, glass walls and a pitched glass roof,
+## staging benches with pots inside. green: builder for the plants on the benches.
+static func glasshouse(b: KitMesh.Builder, green: KitMesh.Builder, t: Transform3D, w: float, d: float, broken: bool) -> void:
+	var h: float = 2.1
+	box(b, BRICK, Vector3(w, 0.55, d), t * x(Vector3(0, 0.275, 0)), 0.03)
+	var rise: float = d * 0.5 * tan(deg_to_rad(32.0))
+	# frame: posts every ~1.2 m on the long sides, rafters, ridge
+	var n: int = maxi(2, int(w / 1.2))
+	for k: int in n + 1:
+		var px: float = -w * 0.5 + w * float(k) / n
+		for sd: float in [-1.0, 1.0]:
+			b.rod(FRAME, t * Vector3(px, 0.55, sd * d * 0.5), t * Vector3(px, h, sd * d * 0.5), 0.035, 4)
+			b.rod(FRAME, t * Vector3(px, h, sd * d * 0.5), t * Vector3(px, h + rise, 0), 0.03, 4)
+	for sd: float in [-1.0, 1.0]:
+		b.rod(FRAME, t * Vector3(-w * 0.5, h, sd * d * 0.5), t * Vector3(w * 0.5, h, sd * d * 0.5), 0.035, 4)
+		b.rod(FRAME, t * Vector3(sd * w * 0.5, 0.55, -d * 0.5), t * Vector3(sd * w * 0.5, 0.55, d * 0.5), 0.03, 4)
+		b.rod(FRAME, t * Vector3(sd * w * 0.5, h, -d * 0.5), t * Vector3(sd * w * 0.5, h, d * 0.5), 0.03, 4)
+		b.rod(FRAME, t * Vector3(sd * w * 0.5, 0.55, -d * 0.25), t * Vector3(sd * w * 0.5, h + rise * 0.5, -d * 0.25), 0.03, 4)
+		b.rod(FRAME, t * Vector3(sd * w * 0.5, 0.55, d * 0.25), t * Vector3(sd * w * 0.5, h + rise * 0.5, d * 0.25), 0.03, 4)
+	b.rod(FRAME, t * Vector3(-w * 0.5, h + rise, 0), t * Vector3(w * 0.5, h + rise, 0), 0.04, 4)
+	# glass: long walls in panes (a few gone when broken), ends, roof
+	for k: int in n:
+		var cx: float = -w * 0.5 + w * (k + 0.5) / n
+		for sd: float in [-1.0, 1.0]:
+			if broken and b.rng.randf() < 0.3:
+				continue
+			box(b, "glasshouse", Vector3(w / n - 0.06, h - 0.6, 0.02), t * x(Vector3(cx, 0.55 + (h - 0.55) * 0.5, sd * d * 0.5)), 0.0)
+			if broken and b.rng.randf() < 0.3:
+				continue
+			var sl: float = d * 0.5 / cos(deg_to_rad(32.0))
+			box(b, "glasshouse", Vector3(w / n - 0.06, 0.02, sl), t * x(Vector3(cx, h + rise * 0.5, sd * d * 0.25), Vector3(sd * 32.0, 0, 0)), 0.0)
+	for sd: float in [-1.0, 1.0]:
+		box(b, "glasshouse", Vector3(0.02, h - 0.55, d - 0.06), t * x(Vector3(sd * w * 0.5, 0.55 + (h - 0.55) * 0.5, 0)), 0.0)
+	box(b, TIMBER_DARK, Vector3(0.05, 1.9, 0.8), t * x(Vector3(w * 0.5 + 0.03, 1.0, 0)), 0.01)
+	# staging benches with pots; plants go in the green builder
+	for sd: float in [-1.0, 1.0]:
+		box(b, TIMBER, Vector3(w - 1.0, 0.06, 0.7), t * x(Vector3(0, 0.85, sd * (d * 0.5 - 0.55))), 0.01)
+		var m: int = int((w - 1.2) / 0.5)
+		for k: int in m:
+			var p := Vector3(-w * 0.5 + 0.8 + k * 0.5, 0.88, sd * (d * 0.5 - 0.55))
+			b.cyl(POT, 0.13, 0.2, t * x(p), 0.02, 6)
+			if green:
+				green.add("leaves", KitMesh.pebble(k % 4), t * x(p + Vector3(0, 0.2, 0)) * Transform3D(Basis().scaled(Vector3(0.2, 0.26, 0.2)), Vector3.ZERO), -1.0, 0.6)
+
+
+## A fruit tree: trunk and bare branches into `wood` (always there), a canopy into `green`, blossom
+## and fruit into `bloom`. s scales the tree (1 = about 4 m).
+static func fruit_tree(wood: KitMesh.Builder, green: KitMesh.Builder, bloom: KitMesh.Builder, t: Transform3D, s: float = 1.0) -> void:
+	var rng: RandomNumberGenerator = wood.rng
+	var top := Vector3(0, 1.5 * s, 0)
+	wood.rod(BARK, t * Vector3.ZERO, t * top, 0.13 * s, 6)
+	var tips: Array[Vector3] = []
+	for k: int in 5:
+		var a: float = TAU * k / 5.0 + rng.randf() * 0.6
+		var tip: Vector3 = top + Vector3(cos(a) * 1.2 * s, rng.randf_range(0.9, 1.7) * s, sin(a) * 1.2 * s)
+		wood.rod(BARK, t * top, t * tip, 0.06 * s, 5)
+		var tw: Vector3 = tip + Vector3(cos(a + 0.8) * 0.5 * s, 0.5 * s, sin(a + 0.8) * 0.5 * s)
+		wood.rod(BARK, t * tip, t * tw, 0.03 * s, 4)
+		tips.append(tip)
+	if green:
+		for k: int in 3:
+			KitProps.bush(green, t * x(tips[k * 2 % tips.size()] - Vector3(0, 0.6 * s, 0)), rng.randf_range(0.85, 1.05) * s)
+		KitProps.bush(green, t * x(top + Vector3(0, 0.9 * s, 0)), 1.1 * s)
+	if bloom:
+		for k: int in 9:
+			var tip2: Vector3 = tips[k % tips.size()]
+			var o := Vector3(rng.randf_range(-0.8, 0.8), rng.randf_range(-0.3, 0.6), rng.randf_range(-0.8, 0.8)) * s
+			var key: String = "paint:#f2c4cc" if k % 3 != 0 else "paint:#d0582c"
+			bloom.add(key, KitMesh.pebble(k % 4), t * x(tip2 + o + Vector3(0, 0.15 * s, 0)) * Transform3D(Basis().scaled(Vector3.ONE * 0.12 * s), Vector3.ZERO), -1.0, 0.0)
+
+
+## Picket fence from a to c (site metres, y = 0): posts, two rails, pickets every 0.16 m.
+## gate: leave a gap of this width in the middle. pickets false: posts and rails only.
+static func picket(b: KitMesh.Builder, a: Vector3, c: Vector3, h: float = 0.9, gate: float = 0.0, broken: bool = false, key: String = PICKET, pickets: bool = true) -> void:
+	var l: float = a.distance_to(c)
+	var dir: Vector3 = (c - a) / l
+	var yaw: float = atan2(-dir.z, dir.x)
+	var segs: Array[Vector2] = [Vector2(0, l)]
+	if gate > 0.0:
+		segs = [Vector2(0, l * 0.5 - gate * 0.5), Vector2(l * 0.5 + gate * 0.5, l)]
+	for sg: Vector2 in segs:
+		var p0: Vector3 = a + dir * sg.x
+		var len: float = sg.y - sg.x
+		if len < 0.3:
+			continue
+		var mid: Vector3 = p0 + dir * len * 0.5
+		for ry: float in [0.3, h - 0.18]:
+			if broken and b.rng.randf() < 0.3:
+				continue
+			box(b, key, Vector3(len, 0.07, 0.03), Transform3D(Basis(Vector3.UP, yaw), mid + Vector3(0, ry, 0)), 0.0)
+		var np: int = int(len / 1.8) + 1
+		for k: int in np + 1:
+			var pp: Vector3 = p0 + dir * len * float(k) / np
+			box(b, TIMBER_DARK, Vector3(0.09, h + 0.05, 0.09), Transform3D(Basis(Vector3.UP, yaw), pp + Vector3(0, (h + 0.05) * 0.5, 0)), 0.0)
+		var nk: int = int(len / 0.2) if pickets else 0
+		for k: int in nk:
+			if broken and b.rng.randf() < 0.22:
+				continue
+			var q: Vector3 = p0 + dir * (k + 0.5) * len / nk
+			var tilt: float = b.rng.randf_range(-14.0, 14.0) if broken else 0.0
+			box(b, key, Vector3(0.07, h - 0.06, 0.02), Transform3D(Basis(Vector3.UP, yaw) * Basis(Vector3(1, 0, 0), deg_to_rad(tilt)), q + Vector3(0, (h - 0.06) * 0.5, 0.02)), 0.0)
+
+
+## A clipped hedge from a to c: one long leafy box with a few bumps.
+static func hedge(b: KitMesh.Builder, a: Vector3, c: Vector3, h: float = 1.1, w: float = 0.8) -> void:
+	var l: float = a.distance_to(c)
+	if l < 0.5:
+		return
+	var dir: Vector3 = (c - a) / l
+	var yaw: float = atan2(-dir.z, dir.x)
+	var bs := Basis(Vector3.UP, yaw)
+	bx(b, "leaves", Vector3(l, h, w), Transform3D(bs, (a + c) * 0.5 + Vector3(0, h * 0.5, 0)))
+	var n: int = int(l / 2.5)
+	for k: int in n:
+		var p: Vector3 = a + dir * (k + 0.5) * l / n
+		bx(b, "leaves", Vector3(1.4, 0.3, w * 0.8), Transform3D(bs, p + Vector3(0, h + 0.05, 0)) * x(Vector3.ZERO, Vector3(0, b.rng.randf_range(-8, 8), 0)))
+
+
+## Water butt (rain barrel) with a lid and a tap.
+static func water_butt(b: KitMesh.Builder, t: Transform3D) -> void:
+	b.cyl(BUTT, 0.38, 1.05, t, 0.04, 10)
+	b.cyl(BUTT, 0.41, 0.06, t * x(Vector3(0, 1.05, 0)), 0.02, 10)
+	box(b, "steel", Vector3(0.06, 0.06, 0.16), t * x(Vector3(0, 0.25, 0.42)), 0.0)
+	box(b, "concrete", Vector3(0.9, 0.2, 0.9), t * x(Vector3(0, -0.1, 0)), 0.03)
+
+
+## A raised bed (timber edge, soil) w x d with crop rows along x into `green`, dry weeds into `dead`.
+static func bed(b: KitMesh.Builder, green: KitMesh.Builder, dead: KitMesh.Builder, bloom: KitMesh.Builder, t: Transform3D, w: float, d: float, crop: int) -> void:
+	bx(b, TIMBER, Vector3(w, 0.26, d), t * x(Vector3(0, 0.13, 0)))
+	box(b, "dirt", Vector3(w - 0.16, 0.06, d - 0.16), t * x(Vector3(0, 0.26, 0)), 0.01)
+	var rows: int = maxi(2, int(d / 0.75))
+	var rng: RandomNumberGenerator = b.rng
+	for r: int in rows:
+		var z: float = -d * 0.5 + (r + 0.5) * d / rows
+		if green:
+			match crop % 4:
+				0:  # cabbages: round heads in a row
+					var n: int = int(w / 0.55)
+					for k: int in n:
+						bx(green, "leaves", Vector3(0.36, 0.28, 0.36), t * x(Vector3(-w * 0.5 + (k + 0.5) * w / n, 0.4, z), Vector3(0, 45.0 + k * 17.0, 0)))
+				1:  # a hedge-like row (beans, potatoes)
+					box(green, "leaves", Vector3(w - 0.4, 0.38, 0.36), t * x(Vector3(0, 0.45, z)), 0.15, 1)
+				2:  # canes with runner beans
+					for k: int in int(w / 0.9):
+						var px: float = -w * 0.5 + 0.45 + k * 0.9
+						b.rod(TIMBER_DARK, t * Vector3(px, 0.26, z - 0.12), t * Vector3(px, 1.9, z), 0.015, 3)
+						b.rod(TIMBER_DARK, t * Vector3(px, 0.26, z + 0.12), t * Vector3(px, 1.9, z), 0.015, 3)
+					box(green, "leaves", Vector3(w - 0.4, 1.1, 0.3), t * x(Vector3(0, 1.0, z)), 0.12, 1)
+				_:  # low leafy row with flowers when restored
+					box(green, "leaves", Vector3(w - 0.4, 0.22, 0.42), t * x(Vector3(0, 0.36, z)), 0.1, 1)
+					if bloom:
+						for k: int in int(w / 0.5):
+							var fk: String = ["paint:flower_a", "paint:flower_b", "paint:yellow"][(k + r) % 3]
+							bloom.add(fk, KitMesh.pebble(k % 4), t * x(Vector3(-w * 0.5 + 0.3 + k * 0.5, 0.5, z + rng.randf_range(-0.12, 0.12))) * Transform3D(Basis().scaled(Vector3.ONE * 0.08), Vector3.ZERO), -1.0, 0.0)
+		if dead and rng.randf() < 0.7:
+			box(dead, "paint:#6d5a3a", Vector3(w * rng.randf_range(0.3, 0.8), 0.14, 0.3), t * x(Vector3(rng.randf_range(-0.5, 0.5), 0.33, z), Vector3(0, rng.randf_range(-6, 6), 0)), 0.06, 1)
+
+
+## Timber boardwalk along the polyline pts (site metres, y = deck height): planks w wide on piles
+## that go down to y = pile_y, a rail on the `rail_side` (+1 right of travel, -1 left, 0 none).
+static func boardwalk(b: KitMesh.Builder, pts: PackedVector3Array, w: float, pile_y: float, rail_side: float, broken: bool) -> void:
+	for i: int in pts.size() - 1:
+		var a: Vector3 = pts[i]
+		var c: Vector3 = pts[i + 1]
+		var l: float = Vector2(c.x - a.x, c.z - a.z).length()
+		if l < 0.1:
+			continue
+		var dir: Vector3 = (c - a).normalized()
+		var yaw: float = atan2(-dir.z, dir.x)
+		var bs := Basis(Vector3.UP, yaw)
+		var side: Vector3 = Vector3(-dir.z, 0, dir.x)
+		# deck planks across the walk
+		var np: int = int(l / 0.32)
+		for k: int in np:
+			if broken and b.rng.randf() < 0.06:
+				continue
+			var p: Vector3 = a + (c - a) * (k + 0.5) / np
+			box(b, TIMBER if k % 3 else TIMBER_DARK, Vector3(0.28, 0.08, w), Transform3D(bs, p + Vector3(0, -0.04, 0)), 0.0)
+		# bearers and piles
+		for sd: float in [-0.45, 0.45]:
+			box(b, TIMBER_DARK, Vector3(l + 0.2, 0.22, 0.16), Transform3D(bs, (a + c) * 0.5 + side * sd * w + Vector3(0, -0.2, 0)), 0.0)
+		var nk: int = maxi(1, int(l / 3.0))
+		for k: int in nk + 1:
+			var p2: Vector3 = a + (c - a) * float(k) / nk
+			for sd: float in [-0.5, 0.5]:
+				var pp: Vector3 = p2 + side * sd * w
+				var ptop: float = pp.y + (1.1 if rail_side * sd > 0.0 else -0.1)
+				bx(b, TIMBER_DARK, Vector3(0.24, ptop - pile_y, 0.24), x(Vector3(pp.x, (ptop + pile_y) * 0.5, pp.z), Vector3(0, yaw * 57.3, 0)))
+		if rail_side != 0.0:
+			var ra: Vector3 = a + side * rail_side * w * 0.5
+			var rc: Vector3 = c + side * rail_side * w * 0.5
+			if not (broken and b.rng.randf() < 0.3):
+				b.rod("paint:rail", ra + Vector3(0, 1.0, 0), rc + Vector3(0, 1.0, 0), 0.035, 6)
+			b.rod("paint:rail", ra + Vector3(0, 0.55, 0), rc + Vector3(0, 0.55, 0), 0.025, 6)
+
+
+## A mooring post (dolphin): a cluster of three timber piles bound with a steel band, from y0 up.
+static func dolphin(b: KitMesh.Builder, p: Vector3, y0: float, top: float) -> void:
+	for k: int in 3:
+		var a: float = TAU * k / 3.0
+		var q: Vector3 = p + Vector3(cos(a) * 0.22, 0, sin(a) * 0.22)
+		b.rod(TIMBER_DARK, Vector3(q.x, y0, q.z), Vector3(q.x, top - k * 0.15, q.z), 0.16, 6)
+	b.cyl("rusty", 0.42, 0.18, x(Vector3(p.x, top - 0.7, p.z)), 0.02, 10)
+
+
+## A small rowing boat (length along local z), hull in `paint`, thwarts in timber.
+static func boat(b: KitMesh.Builder, t: Transform3D, l: float, paint: String) -> void:
+	var p := PackedVector3Array([Vector3(0, 0, 0), Vector3(0.45, 0.05, 1), Vector3(0.62, 0.45, 1), Vector3(0.66, 0.55, 0), Vector3(0, 0.55, 0)])
+	var hull: Array = KitMesh.lathe(p, 10)
+	b.add(paint, hull, t * Transform3D(Basis().scaled(Vector3(1.0, 1.0, l / 1.32)), Vector3.ZERO))
+	box(b, "paint:#2c2a28", Vector3(0.95, 0.08, l * 0.7), t * x(Vector3(0, 0.42, 0)), 0.02)
+	for z: float in [-l * 0.18, l * 0.15]:
+		box(b, TIMBER, Vector3(1.05, 0.06, 0.22), t * x(Vector3(0, 0.5, z)), 0.01)
+
+
+## Lights from a builder's lamp requests as warm OmniLights under parent (hidden until shown).
+static func lamps(parent: Node3D, b: KitMesh.Builder, xf: Transform3D, max_n: int = 6) -> Array[OmniLight3D]:
+	var out: Array[OmniLight3D] = []
+	for d: Dictionary in b.lights:
+		if out.size() >= max_n:
+			break
+		var l := OmniLight3D.new()
+		l.position = xf * (d["pos"] as Vector3)
+		l.light_color = KitMat.GLOW["warm"]
+		l.omni_range = 9.0
+		l.light_energy = 1.4
+		l.shadow_enabled = false
+		l.visible = false
+		parent.add_child(l)
+		out.append(l)
+	return out
+
+
+## A plain ladder up local +y on t: two rails and a rung every 0.35 m (cheap: rods and plain boxes).
+static func ladder(b: KitMesh.Builder, t: Transform3D, height: float, key: String = "paint:rail") -> void:
+	for sx: float in [-0.22, 0.22]:
+		b.rod(key, t * Vector3(sx, 0, 0), t * Vector3(sx, height + 0.9, 0), 0.03, 4)
+	var n: int = int(height / 0.35)
+	for k: int in n:
+		bx(b, key, Vector3(0.44, 0.03, 0.03), t * x(Vector3(0, 0.3 + k * 0.35, 0)))
