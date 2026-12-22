@@ -296,6 +296,7 @@ var _shadow_blur: float = 1.0
 var _sky_turns := 0.0
 var _sky_world := "verdance"
 var _cloud_t: float = 0.0
+const CLOUD_T_WRAP: float = 21.0 * 512.0  # [O060] 10,752 s
 var _cloud_target: float = 0.35
 var _weather_t: float = 120.0
 var weather_grace: float = 0.0  # active seconds of clear sky after a landing
@@ -587,7 +588,10 @@ func _apply_sphere_inner() -> void:
 	sky_shader.set_shader_parameter("clarity", clarity)
 	sky_shader.set_shader_parameter("morning", 1.0 if time_of_day < 0.5 else 0.0)  # [sky] dawn's cooler palette
 	sky_shader.set_shader_parameter("clouds", clouds)
-	sky_shader.set_shader_parameter("cloud_t", _cloud_t)
+	# [O060] Shader floats are 32-bit. Twinkle, aurora and meteors (21 s period) take a wrapped
+	# clock (a multiple of 21 s, < 1 ms resolution); the cloud wind keeps an unwrapped offset.
+	sky_shader.set_shader_parameter("cloud_t", fposmod(_cloud_t, CLOUD_T_WRAP))
+	sky_shader.set_shader_parameter("cloud_wind", Vector3(3.0, 0.35, 1.4) * _cloud_t)
 	sky_shader.set_shader_parameter("storm", clampf(maxf(storm, film_dust), 0.0, 1.0))
 	sky_shader.set_shader_parameter("rain", clampf(rain + snow * 0.35, 0.0, 1.0))
 	# [opening-sky] Under the film's dust the suns are soft warm glows, not crisp discs (0 in play:

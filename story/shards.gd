@@ -152,6 +152,10 @@ func take(pos: Vector3) -> Dictionary:
 		if n.global_position.distance_to(pos) < 2.0:
 			var i: int = int(_placed[hid])
 			var list: Array = GameState.flags.get("shards_found", [])
+			if str(docs[i]["id"]) in list:  # [O190] a shard counts once
+				n.queue_free()
+				_visible.erase(hid)
+				return docs[i]
 			list.append(str(docs[i]["id"]))
 			GameState.flags["shards_found"] = list
 			GameState.inc_stat("shards_found")

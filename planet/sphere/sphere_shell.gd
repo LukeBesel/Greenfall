@@ -100,10 +100,15 @@ func _map_cells() -> void:
 	var tmp: String = "%s.%d.tmp" % [path, OS.get_process_id()]  # [perf] whole file or none: checks run side by side and all read this cache (tools/check_exit.sh)
 	var f := FileAccess.open(tmp, FileAccess.WRITE)
 	if f:
-		f.store_var([nf, nc, _owner, _start, _members])
+		f.store_var([MAP_VERSION, nf, nc, _owner, _start, _members])
 		f.close()
 		if DirAccess.rename_absolute(tmp, path) != OK:
 			DirAccess.remove_absolute(tmp)
+
+
+## The map follows both grids' cell ids: bump with SphereGrid.CACHE_VERSION / FREQ_CACHE_VERSION.
+## Older files (5 entries, no version) are rebuilt once.
+const MAP_VERSION: int = SphereGrid.CACHE_VERSION * 100 + SphereGrid.FREQ_CACHE_VERSION
 
 
 func _load_map(path: String, nf: int, nc: int) -> bool:
@@ -113,11 +118,11 @@ func _load_map(path: String, nf: int, nc: int) -> bool:
 	if f == null:
 		return false
 	var v: Variant = f.get_var()
-	if not (v is Array) or (v as Array).size() != 5 or int(v[0]) != nf or int(v[1]) != nc:
+	if not (v is Array) or (v as Array).size() != 6 or int(v[0]) != MAP_VERSION or int(v[1]) != nf or int(v[2]) != nc:
 		return false
-	_owner = v[2]
-	_start = v[3]
-	_members = v[4]
+	_owner = v[3]
+	_start = v[4]
+	_members = v[5]
 	return _owner.size() == nf and _start.size() == nc + 1 and _members.size() == nf
 
 

@@ -142,8 +142,15 @@ static func configure(p: SitePrefab, opts: Dictionary = {}) -> bool:
 			if path == "" or not ResourceLoader.exists(path):
 				push_warning("SiteBuilders: no script for '%s' on '%s'" % [sid, p.planet_id])
 				return false
-			var scr: Script = load(path)
+			# [O051] Compile the planet's site script inside the build, in a slice of its own:
+			# a first load costs up to 330 ms (Rime) and used to land in the same frame as the
+			# synchronous yard build that follows it.
 			p.builder = func(parent: Node3D, st: int, r: float) -> void:
+				await BuildBudget.check("site script")
+				var scr: Script = load(path)
+				await BuildBudget.check("site script")
+				if not is_instance_valid(parent):
+					return
 				if _has_static(scr, "build_async"):  # [orbE] yields behind the loading screen (AnvilSites)
 					if _static_argc(scr, "build_async") >= 5:  # [planet-looks] per-hub opts
 						await scr.call("build_async", parent, sid, st, r, site_opts(p.planet_id, sid, opts))

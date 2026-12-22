@@ -26,6 +26,15 @@ static func attach(p_sites: OrbitSites) -> BaseKeepers:
 	var k := BaseKeepers.new()
 	k.name = "BaseKeepers"
 	k.sites = p_sites
+	# [opus O157] What the keepers owed when the last scene went (a departure, a Continue): the
+	# fraction of a cell per hub and the unticked seconds. Kept with the world save (GameState.orbit,
+	# SliceOrbit.ROCKET_KEYS), so three short stays clean what one stay of the same length does.
+	var kv: Variant = GameState.orbit.get("keep_acc", {})
+	if kv is Dictionary:
+		for h: Variant in kv:
+			if str(h).is_valid_int():
+				k._acc[int(str(h))] = clampf(float((kv as Dictionary)[h]), 0.0, 0.999999)
+	k._t = clampf(float(GameState.orbit.get("keep_t", 0.0)), 0.0, TICK_S)
 	p_sites.add_child(k)
 	return k
 
@@ -46,9 +55,11 @@ static func rate(level: int, robots: int, c: Dictionary = {}) -> float:
 func _process(delta: float) -> void:
 	_t += delta
 	if _t < TICK_S:
+		GameState.orbit["keep_t"] = _t  # [opus O157]
 		return
 	var dt: float = _t
 	_t = 0.0
+	GameState.orbit["keep_t"] = 0.0
 	var sm: SiteManager = sites.sm if sites else null
 	if sm == null or sm.cells == null or sites.so == null:
 		return
@@ -65,6 +76,10 @@ func _process(delta: float) -> void:
 		_acc[i] = owed - float(n)
 		if n > 0:
 			_clear(i, n)
+	var owed: Dictionary = {}  # [opus O157]
+	for h: Variant in _acc:
+		owed[str(h)] = _acc[h]
+	GameState.orbit["keep_acc"] = owed
 	if DevHooks.has("keep-report"):  # dev: a [keep] line a game minute
 		_rep_t += dt
 		if _rep_t >= 60.0:

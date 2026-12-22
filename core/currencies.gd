@@ -215,7 +215,7 @@ static func cost_text(cost: Dictionary, mult: float = 1.0, exact: bool = false) 
 		var v: float = float(f.get(id, 0.0)) * mult
 		if v <= 0.0:
 			continue
-		bits.append(L10nFmt.amount(id, price_units(v), false, "", exact))
+		bits.append(L10nFmt.amount(id, price_units(v) if exact else display_price(v), false, "", exact))
 	return "  ·  ".join(bits)
 
 
@@ -287,6 +287,12 @@ static func have(id: String) -> String:
 	return have_text(shown(id))
 
 
+## [O109] The balance in exact digits ("1 499"), for a line that also shows a compact price: a short
+## balance never reads the same as the price ("1.5K cubes (have 1.5K)"). Same shown value as have().
+static func have_exact(id: String) -> String:
+	return exact_text(shown(id))
+
+
 ## A scaled price is payable in whole units. Ignore roundoff near an integer.
 static func price_units(v: float) -> float:
 	return ceilf(snap_amount(v))
@@ -322,7 +328,22 @@ static func have_amount_text(id: String, spendable: bool = false) -> String:
 
 ## "1.2K cubes" / "40 parts" / "3 seeds" (whole units, rounded up so a cost is never under-read).
 static func amount_text(id: String, v: float) -> String:
-	return L10nFmt.amount(id, price_units(v))
+	return L10nFmt.amount(id, display_price(v))
+
+
+## [O109] A price in the player's number format, rounded UP at the digits that format shows
+## (two decimals of K/M/B, or of the mantissa): 1 234 567 reads "1.24M", never "1.23M".
+## Whole prices under 1000 are unchanged.
+static func display_price(v: float) -> float:
+	var units := price_units(v)
+	if units < 1000.0 or units >= 1.0e15:
+		return units
+	var e: int = BigNum.from_float(units).exponent
+	var keep: int = e - 2  # SCIENTIFIC: d.dd x 10^e
+	if Settings.number_format == BigNum.Format.SHORT or Settings.number_format == BigNum.Format.ENGINEERING:
+		keep = int(floor(e / 3.0)) * 3 - 2  # 12.34K, 123.45K
+	var step := pow(10.0, keep)
+	return units if step <= 1.0 else ceilf(snap_amount(units / step)) * step
 
 
 ## Save migration: folds a serialized currencies dict ({id: [mantissa, exp]}) into the three.

@@ -194,11 +194,17 @@ var starts_total: int = 0      # gameplay messages that took a radio slot
 var cradle_starts := 0         # the title and each new line in the timed conversation
 var _starts: Array[float] = []  # the bar's clock at each start inside the window
 var _last_hint: float = -1000.0
+## Longest the guide waits on toasts alone (guide_ready), and the bar clock when it last could start.
+const GUIDE_WAIT_S: float = 30.0
+var _guide_free_t: float = 0.0
+var _guide_free_run: float = 0.0
 
 
 ## [guide] True until the first robot is built.
+## A later world starts with fresh stats (GameState.new_game) and its kit robots are not counted, so
+## only the first world waits: there a one-shot climate warning was cut after its Once was spent.
 static func hints_wait() -> bool:
-	return int(GameState.stats.get("robots_built", 0)) <= 0
+	return int(GameState.stats.get("robots_built", 0)) <= 0 and CradleMode.current_index() == 0
 
 
 ## [guide] True when queue item `q` begins a message (not a later part of one).
@@ -516,6 +522,7 @@ func _enter_tree() -> void:
 func _exit_tree() -> void:
 	if current == self:
 		current = null
+	Audio.end_duck(self)  # [O193] a bar freed mid-line (title return, film end) leaves no duck behind
 
 
 func _ready() -> void:
@@ -612,9 +619,9 @@ func _duck_line() -> void:
 	if _under_screen or _speech_hidden or _cur.is_empty() or str(_cur.get("speaker", "")).begins_with("toast:"):
 		return
 	match _phase:
-		1: Audio.duck(_hold + 2.0 * FADE_S - _pt)
-		2: Audio.duck(_hold + FADE_S - _pt)
-		3: Audio.duck(FADE_S - _pt)
+		1: Audio.duck(_hold + 2.0 * FADE_S - _pt, self)
+		2: Audio.duck(_hold + FADE_S - _pt, self)
+		3: Audio.duck(FADE_S - _pt, self)
 
 
 func _apply_settings() -> void:
@@ -651,7 +658,17 @@ func _fit_width() -> void:
 ## Directions are ephemeral. Juno waits for a free slot and checks the
 ## live objective again instead of queuing instructions behind radio scenes.
 func guide_ready() -> bool:
-	return Settings.subtitles_enabled and story_toast_ready()
+	if not Settings.subtitles_enabled:
+		return false
+	if story_toast_ready():
+		return true
+	# A steady run of toasts (finds, keepsakes, CDs) kept the bar from ever being idle with a free
+	# pace slot, so the next instruction waited for as long as they kept coming. After GUIDE_WAIT_S
+	# the guide may queue once no speech is up or waiting: speech goes ahead of toasts and still
+	# takes the next pace slot.
+	if _clock - _guide_free_t < GUIDE_WAIT_S or is_busy("*"):
+		return false
+	return not (Loader.active or not visible or _under_screen or film_holds_toasts or hushed() or _is_low())
 
 
 ## Story notices and Juno share the same pacing. Turning off spoken
@@ -821,6 +838,7 @@ func show_now(text: String, speaker: String = "") -> void:
 	_queue = _queue.filter(func(q: Dictionary) -> bool: return int(q["prio"]) < 3)
 	if _phase == 2 and not _cur.is_empty():
 		_log_shown()
+	Audio.end_duck(self)  # [O193] the cut line's reading time no longer holds the music down
 	_cur = {}
 	_phase = 0
 	_beeps_left = 0
@@ -834,6 +852,8 @@ func show_now(text: String, speaker: String = "") -> void:
 ## [v7look] Hides the bar for `s` seconds; the line in it pauses and resumes after (0 releases now).
 func hush(s: float) -> void:
 	_hush_s = s
+	if s > 0.0:
+		Audio.end_duck(self)  # [O193] the line is off screen: the music comes back until it resumes
 
 
 ## [v7look] Whether the bar is hushed (tools/ui_audit_run.gd).
@@ -885,7 +905,11 @@ func _next() -> void:
 		_pill.visible = false
 		return
 	var head: Dictionary = _queue[0]
-	if is_start(head) and int(head.get("prio", 3)) < 2 and STALE_S.has(int(head["prio"])) and _clock - float(head.get("t", _clock)) > float(STALE_S[int(head["prio"])]):
+	# A hint or goal ages from when it is next in line, not while story and speech go first:
+	# a burst of milestones otherwise spent its 45 s and dropped one-shot instructions unseen.
+	if int(head.get("prio", 3)) == 1 and not head.has("head_t"):
+		head["head_t"] = _clock
+	if is_start(head) and int(head.get("prio", 3)) < 2 and STALE_S.has(int(head["prio"])) and _clock - float(head.get("head_t", head.get("t", _clock))) > float(STALE_S[int(head["prio"])]):
 		_queue.pop_front()
 		_next()  # waited too long; it no longer matters
 		return
@@ -1168,6 +1192,13 @@ func _process(delta: float) -> void:
 	if _hush_s > 0.0:
 		return
 	_clock += delta
+	# Only a free spell long enough for a guide to settle (GlimGuide.SETTLE_S) counts as a turn.
+	if _phase == 0 and _queue.is_empty() and pace_wait({"speaker": "toast:story"}, _starts, _last_hint, _clock) <= 0.0:
+		_guide_free_run += delta
+		if _guide_free_run >= 1.0:
+			_guide_free_t = _clock
+	else:
+		_guide_free_run = 0.0
 	if _phase == 5:  # [guide] holding the next message back for the pace
 		if _queue.is_empty() or not _waiting_for_slot(_queue[0]):
 			_next()
@@ -1175,6 +1206,8 @@ func _process(delta: float) -> void:
 	if _phase == 0:
 		offset = Vector2.ZERO
 		return
+	if _phase in [1, 2, 3]:
+		_duck_line()  # [O193] the text clock stalls (hush, a frame, a pausing screen) while the duck's runs: re-cover the rest
 	_pt += delta
 	if _beeps_left > 0:  # [main] beep-talk
 		_beep_t -= delta

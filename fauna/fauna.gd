@@ -279,8 +279,9 @@ func _rp_apply_part(budget_us: int) -> bool:
 	var fd: Dictionary = _rp_fd
 	var plan: Array = _rp_plan
 	var spawn_r: float = float(_cfg.get("spawn_radius", 55.0))
+	var a0: int = _rp_ai
 	while _rp_ai < plan.size():
-		if budget_us > 0 and (_rp_ai & 15) == 0 and Time.get_ticks_usec() - t0 > budget_us:
+		if (_rp_ai & 15) == 0 and BuildBudget.slice_over(t0, budget_us, _rp_ai - a0):
 			return false
 		var e: Dictionary = plan[_rp_ai]
 		_rp_ai += 1
@@ -354,7 +355,9 @@ func _rp_apply_split() -> bool:
 ## time this call (true is returned when all are done or the round's cap is reached).
 func _rp_spawn(budget_us: int) -> bool:
 	var t0: int = Time.get_ticks_usec()
+	var n: int = 0
 	while not _rp_keys.is_empty():
+		n += 1
 		var key: String = _rp_keys.pop_front()
 		if not _desired.has(key) or float(_cooldown.get(key, 0.0)) > 0.0:
 			continue
@@ -364,7 +367,7 @@ func _rp_spawn(budget_us: int) -> bool:
 		if _rp_spawned >= (40 if age < 4.0 else 12) and not dense and not DevHooks.has("fauna-look"):
 			_rp_keys = []
 			break
-		if budget_us > 0 and Time.get_ticks_usec() - t0 > budget_us:
+		if BuildBudget.slice_over(t0, budget_us, n):
 			return false
 	return true
 
@@ -1237,11 +1240,13 @@ func _warm_step(budget_us: int) -> void:
 		return
 	var t0: int = Time.get_ticks_usec()
 	var f: HexField = world.field
+	var n: int = 0
 	while _warm_i >= 0:
-		if budget_us > 0 and Time.get_ticks_usec() - t0 > budget_us:
+		if BuildBudget.slice_over(t0, budget_us, n):
 			return
 		var i: int = _warm_i
 		_warm_i -= 1
+		n += 1
 		var w: Vector3 = _warm_pend[i]
 		w.y = _ground_y(w)
 		_warm_pend[i] = w

@@ -27,6 +27,10 @@ var _hints := PackedInt32Array()
 var _cells := PackedInt32Array()
 var _in := PackedByteArray()
 var _built: bool = false
+var _frame_rev: int = -1
+var _frame_focus := Vector3.ZERO
+var _frame_m: float = -1.0
+var _frame_out := PackedInt32Array()
 
 
 func _init(p_grid: SphereGrid, p_ladder_m: Array[float] = PROPOSED_LADDER_M) -> void:
@@ -187,10 +191,31 @@ func frame(focus: Vector3, view_m: float) -> PackedInt32Array:
 	var f: Vector3 = focus.normalized()
 	if view_m >= whole_planet_m():
 		return _cells.duplicate()
+	# [O056] One-entry memo: the overlay asks the same question every frame while the view rests.
+	if _frame_rev == revision and _frame_focus == f and _frame_m == view_m:
+		return _frame_out
 	var lim: float = cos(view_m / grid.radius_m)
-	for c: int in _cells:
-		if grid.centers[c].dot(f) >= lim:
-			out.append(c)
+	# [O056] Only the grid chunks that can reach the view, not every cell in signal: the cost
+	# follows the view, not the size of the signal. A view wider than the signal keeps the old walk.
+	var chunks := grid.chunks_within(f, view_m)
+	var span: int = 0
+	for ch: int in chunks:
+		span += grid.chunk_start[ch + 1] - grid.chunk_start[ch]
+	if span < _cells.size():
+		for ch: int in chunks:
+			for k: int in range(grid.chunk_start[ch], grid.chunk_start[ch + 1]):
+				var c: int = grid.chunk_cells[k]
+				if _in[c] == 1 and grid.centers[c].dot(f) >= lim:
+					out.append(c)
+		out.sort()  # same order as before: ascending, like cells()
+	else:
+		for c: int in _cells:
+			if grid.centers[c].dot(f) >= lim:
+				out.append(c)
+	_frame_rev = revision
+	_frame_focus = f
+	_frame_m = view_m
+	_frame_out = out
 	return out
 
 

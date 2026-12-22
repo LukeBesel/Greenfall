@@ -9,6 +9,7 @@ extends Node
 signal completed(index: int)
 
 const BEAT_S: float = 0.7
+const Settlement := preload("res://systems/settlement.gd")  # [x018] one-shot Parts receipts
 
 var world: Node
 var cfg: Dictionary
@@ -376,8 +377,21 @@ func complete(i: int) -> void:
 		_return_pending = true
 	var r: Dictionary = reward_of(i)
 	for k: String in r:
-		if float(r[k]) > 0.0:
-			GameState.add_currency(k, BigNum.from_float(float(r[k])))
+		if float(r[k]) <= 0.0:
+			continue
+		# [O234] A goal reward counts as earned but not as production: like requests, events and
+		# levels it must not raise the income window that the next request or event quote reads.
+		if Currencies.canonical(k) == Currencies.CUBES:
+			GameState.award_scaled_cubes(float(r[k]))
+		else:
+			if k == Currencies.CUBES:
+				# [opus O159] A one-time reward counts toward lifetime earnings, never toward the
+				# production rate and floor that price requests and events (as HubPlan.grant).
+				GameState.award_scaled_cubes(float(r[k]))
+			elif k == "parts":
+				Settlement.pay_parts_once("goal:" + id, float(r[k]))  # [x018] goals_done is world state
+			else:
+				GameState.add_currency(k, BigNum.from_float(float(r[k])))
 	GameState.inc_stat("goals_completed")
 	if not quiet:
 		Audio.play("coin", 1.15, -6.0)

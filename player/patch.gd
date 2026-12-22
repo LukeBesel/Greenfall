@@ -30,6 +30,10 @@ var detector: PartDetector
 var pickup_fx: PickupFx
 
 var _scoop_timer: float = 0.0
+## [O082] The plain pulse period still to run since the last take. Letting go of the scoop clears
+## only the Perfect pause on top of it, so tapping never pulses faster than holding.
+var _pulse_left: float = 0.0
+var _tap_skips: bool = false
 var _incoming: Dictionary = {}  # timer ID -> [type, volume] already removed from the field
 var _held_bites: Array[int] = []
 var _magnet_arm := Pace.MagnetArm.new()
@@ -136,6 +140,7 @@ func enable_sphere(surface: SphereSurface, cam_node: Node3D) -> void:
 	# [v6feel] A round body that slides on the level: a box caught on every corner, post and heap
 	# (its flat front met them square on), and turning beside a wall shoved him off it.
 	sphere_motor.flat_slide = true
+	sphere_motor.max_dt = 1.0 / 120.0  # [O059] the rate the hop and the hover spring are tuned at
 	sphere_motor.ray_mask = PhysLayers.WORLD | PhysLayers.PROP
 	sphere_motor.step_mask = PhysLayers.WORLD | PhysLayers.PROP
 	sphere_motor.ray_top = 0.9
@@ -299,6 +304,11 @@ func _rescue() -> void:
 		return  # nowhere better was found
 	Vfx.burst("puff", from + up() * 0.1, Color(0.78, 0.95, 1.0, 0.6), 1.5)
 	place_on_sphere(to, forward())
+	# [O088] A sled he got off in this pocket (it hovers over lakes and low fences he can't cross on
+	# foot) comes along, or it would be left where he can't walk back to it.
+	var sled: HoverSled = world.get_node_or_null("HoverSled") as HoverSled
+	if sled != null and not sled.mounted and sled.global_position.distance_to(from) < 12.0 and t.shut_in(sled.global_position, soft, false):
+		sled.global_transform = Transform3D(global_basis, global_position - up() * sphere_motor.ride_height - global_basis.z * 1.2)
 	Vfx.burst("puff", to + up() * 0.1, Color(0.78, 0.95, 1.0, 0.6), 1.5)
 	Audio.play("hop", 0.85, float(_hop_fx.get("hop_db", -9.0)), 0.05, "lumi")
 	rescues += 1
@@ -330,7 +340,7 @@ func has_use_target() -> bool:
 		return true
 	if nearest_loose_cube() != null and carried.size() < carry_cap():
 		return true
-	return detector != null and detector.can_dig()
+	return false  # [X020] nothing to dig (was detector.can_dig())
 
 
 ## [v11jump] How far the hop has lifted him off his take-off height (0 on the ground): the camera
@@ -356,8 +366,8 @@ func _fit_shape() -> void:
 
 
 ## [orbit] Puts Lumi on the planet's ground under `pos`, facing `fwd`.
-func place_on_sphere(pos: Vector3, fwd: Vector3) -> void:
-	sphere_motor.place(self, pos, fwd)
+func place_on_sphere(pos: Vector3, fwd: Vector3, keep_height: bool = false) -> void:
+	sphere_motor.place(self, pos, fwd, keep_height)
 	_break_trail()
 	if model:
 		model.air = false  # [v11jump] moved in the middle of a hop
@@ -675,13 +685,14 @@ func _move(delta: float) -> void:
 	# Wading: Patch can't swim yet. Shallow lake water slows him and splashes.
 	var here: int = world.field.hex_at_exact(global_position) if world and world.field else -1  # [v9a] as _water_at
 	var hover: bool = can_hover_water()
-	if here >= 0 and world.field.is_water(here) and not hover:  # [planet-tidewell] floats over water there
+	var wet: bool = here >= 0 and world.field.is_water(here) and not Bellford.deck_at(global_position)  # [O230] the repaired Wend deck is land here too (as _water_at)
+	if wet and not hover:  # [planet-tidewell] floats over water there
 		speed *= 0.45
 		if _tangent(velocity).length() > 0.5 and randf() < 0.15:
 			Vfx.burst("soil", global_position + up() * 0.15, Color(0.6, 0.7, 0.75, 0.7), 0.3)
 	# [v4bots] Owner item 54: no Hover Jets, no lakes. On land he stops at the shore (sliding along
 	# it); already in the water (a load, a knock) he can still wade out.
-	var shore: bool = here >= 0 and not hover and not world.field.is_water(here)
+	var shore: bool = here >= 0 and not hover and not wet
 	var from: Vector3 = global_position
 	var raw: Vector3 = wish
 	var put_back: bool = false
@@ -694,6 +705,9 @@ func _move(delta: float) -> void:
 	if sphere_motor:
 		sphere_motor.speed = speed
 		var boost: bool = released and not cine_hold and input.has_method("boost_held") and bool(input.call("boost_held"))
+		# [O081] The scoop sets the pace while it runs: the boost (x4 on foot) no longer multiplies
+		# scoop_walk / scoop_work / scoop_crawl, which let a boosted sweep outrun the scoop.
+		boost = boost and scoop_k >= 1.0
 		if not cine_hold and input.get("enabled") != false:
 			var pushing := boost and wish.length_squared() > 0.01
 			var ready := thermal.tick(delta, world, global_position, here, pushing, _scoop_busy > 0.0 or _cubing > 0.0)
@@ -947,6 +961,7 @@ func _scoop_ready() -> bool:
 
 
 func _handle_scoop(delta: float) -> void:
+	_pulse_left = maxf(0.0, _pulse_left - delta)
 	if world == null or not _scoop_ready():
 		_break_trail()
 		return
@@ -962,7 +977,10 @@ func _handle_scoop(delta: float) -> void:
 			return
 		holding = true
 	if not holding or not has_room:
-		_scoop_timer = 0.0
+		# A modal reads as no Scoop. Freeze the Perfect window instead of
+		# spending it: only a real release or a full chest ends the wait.
+		if input.get("enabled") != false or not has_room:
+			_scoop_timer = 0.0 if _tap_skips else _pulse_left  # [O082 x O102]
 		_break_trail()
 		if not has_room:
 			_scoop_busy = 0.0
@@ -1049,6 +1067,8 @@ func _handle_scoop(delta: float) -> void:
 		var period := 1.0 / maxf(stat("scoop_rate"), 0.5)
 		# Long hitches never bank extra scoops.
 		_scoop_timer = period - late if late < period else period
+		_pulse_left = _scoop_timer
+		_tap_skips = false
 		# Match the checkmark as soon as the bite is reserved. Its flight
 		# can take 0.52 s, nearly the whole time available to react.
 		if manual and compartment.entered_band(before, cap, band):
@@ -1060,6 +1080,7 @@ func _handle_scoop(delta: float) -> void:
 			# Releasing and pressing again skips the delay. Automation never waits.
 			if compartment.can_accept(cap):
 				_scoop_timer = maxf(_scoop_timer, float(Economy.cube_rules.get("perfect_window_s", 0.74)))
+				_tap_skips = true
 		_scoop_busy = _scoop_timer + 0.2  # [g9] he works the trash in reach before he moves on
 
 
@@ -1365,7 +1386,8 @@ func press_grade(info: Dictionary) -> String:
 func _spawn_cube() -> void:
 	var cap: float = capacity()
 	var contents: Dictionary = compartment.take_all()
-	_scoop_timer = 0.0  # the Perfect window belonged to the ejected load
+	_scoop_timer = _pulse_left  # the Perfect window belonged to the ejected load
+	_tap_skips = false
 	_break_trail()
 	var info: Dictionary = Economy.evaluate_cube(contents, cap)
 	if world.get("events") != null:
@@ -1505,8 +1527,6 @@ func _handle_interact() -> void:
 		var c := pickup_target()
 		if c:
 			pick_up(c)
-		elif detector.can_dig() and carried.is_empty():
-			detector.dig(_on_part_found)
 		elif not carried.is_empty() and _carry_prompt().is_empty():
 			place_top_cube()
 		elif world and world.has_method("try_interact"):
@@ -1870,8 +1890,6 @@ func _update_hints(delta: float) -> void:
 		var pid: int = world.field.find_scoop_target(scoop_origin(), forward(), stat("scoop_reach") + 2.0, stat("scoop_width") + 1.5)
 		if pid >= 0:
 			look = world.field.piece_pos[pid]
-	if prompt == "" and detector.can_dig() and carried.is_empty():
-		prompt = "dig"
 	if world and world.has_method("interact_prompt") and prompt == "":
 		prompt = world.interact_prompt(self)
 	if _cubing > 0.0 and near_cube == null:
@@ -1997,6 +2015,12 @@ func restore_cargo(d: Dictionary) -> void:
 		events.streak.bale_peak = clampi(int(peak), 0, events.streak.max_tier) if valid else 0
 	_show_chest(capacity())
 	EventBus.compartment_changed.emit(compartment.fill, capacity())
+	# The saved stack replaces the live one. Restoring twice never adds a copy.
+	for old: JunkCube in carried:
+		if is_instance_valid(old):
+			old.queue_free()
+	carried.clear()
+	_lifts.clear()
 	for cd: Dictionary in d.get("carried", []):
 		var cube: JunkCube = JunkCube.from_dict(cd)
 		world.add_cube(cube)

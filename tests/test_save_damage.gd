@@ -296,4 +296,6 @@ func test_a_newer_save_is_kept_aside() -> void:
 	var kept: Dictionary = SaveManager.read_dict("%s.v%d" % [SaveManager.slot_path(), GameState.SAVE_VERSION + 3])
 	assert_eq(int((kept.get("from_the_future", {}) as Dictionary).get("moons", 0)), 4)
 	SaveManager.delete_save()
-	assert_eq(DirAccess.get_files_at(SaveManager.save_dir()).size(), 0, "erasing the game erases the copies: %s" % str(DirAccess.get_files_at(SaveManager.save_dir())))
+	var left := Array(DirAccess.get_files_at(SaveManager.save_dir())).filter(func(n: String) -> bool: return not n.begins_with(SaveManager.ERASED_FILE))
+	assert_eq(left.size(), 0, "erasing the game erases the copies: %s" % str(left))
+	assert_gt(SaveManager.erased_at(SaveManager.save_dir(), SaveManager.slot_path().get_file()), 0.0, "and records the deletion")

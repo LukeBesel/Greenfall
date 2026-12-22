@@ -342,7 +342,9 @@ func overfill_limit(capacity: float, perfect_max: float) -> float:
 
 ## contents: type_id -> volume. Returns {value: BigNum, pure: bool, perfect: bool, lumpy: bool,
 ## dominant: type_id, colors: Array[Color], volume: float}.
-func evaluate_cube(contents: Dictionary, capacity: float, value_mult: float = -1.0) -> Dictionary:
+## graded = false: machines and crews press to size with no Perfect timing,
+## so neither the flag nor perfect_mult applies.
+func evaluate_cube(contents: Dictionary, capacity: float, value_mult: float = -1.0, graded: bool = true) -> Dictionary:
 	var vol: float = 0.0
 	var base_value: float = 0.0
 	var dominant: String = ""
@@ -355,14 +357,16 @@ func evaluate_cube(contents: Dictionary, capacity: float, value_mult: float = -1
 		types_present += 1
 		vol += v
 		base_value += v * float(junk_types.get(t, {}).get("value", 1.0))
-		if v > dom_vol:
-			dom_vol = v
+		# Equal shares: the pricier material leads, then the id, never scoop order.
+		var tie := absf(v - dom_vol) <= 0.0001
+		if (v > dom_vol and not tie) or (tie and _leads(t, dominant)):
+			dom_vol = maxf(v, dom_vol)
 			dominant = t
 	var fill: float = vol / maxf(capacity, 0.001)
 	var band: Array = cube_rules.get("perfect_band", [0.9, 1.0])
 	var pure: bool = types_present == 1
 	var lumpy: bool = fill > float(band[1]) + 0.0001
-	var perfect: bool = not lumpy and fill >= float(band[0])
+	var perfect: bool = graded and not lumpy and fill >= float(band[0])
 	var base_mult: float = value_mult if value_mult >= 0.0 else stat("cube_value_mult")
 	var mult := base_mult
 	if pure:
@@ -385,6 +389,12 @@ func evaluate_cube(contents: Dictionary, capacity: float, value_mult: float = -1
 		"pure": pure, "perfect": perfect, "lumpy": lumpy,
 		"dominant": dominant, "colors": colors, "volume": vol, "fill": fill,
 	}
+
+
+func _leads(a: String, b: String) -> bool:
+	var pa := float(junk_types.get(a, {}).get("value", 1.0))
+	var pb := float(junk_types.get(b, {}).get("value", 1.0))
+	return pa > pb or (pa == pb and a < b)
 
 
 func rarity(idx: int) -> Dictionary:

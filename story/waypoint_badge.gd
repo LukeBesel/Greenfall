@@ -245,6 +245,8 @@ class Navigator extends Control:
 	var home := ""
 	var personal := ""
 	var personal_angle := 0.0
+	## The pin was placed for the player (a USB CD clue), not chosen: the goal keeps its entry.
+	var pin_yields := false
 	var route_angle := 0.0
 	var home_angle := 0.0
 	var contacts: Array[Vector2] = []
@@ -344,6 +346,8 @@ class Navigator extends Control:
 		elif _preferred == "" or absf(home_m - goal_m) > TIE_M:
 			_preferred = "home" if home_m < goal_m else "goal"
 		pins.append_array([base, goal] if _preferred == "home" else [goal, base])
+		if pin_yields:
+			pins.push_back(pins.pop_front())
 		var result: Array[Dictionary] = []
 		for pin: Dictionary in pins:
 			if pin.label == "":

@@ -94,6 +94,21 @@ static func active() -> bool:
 	return current != null
 
 
+## [O111] Wall-clock work slices in play (fauna, start-area tidy, junk laying). In a replay run
+## (--deterministic) a slice is a fixed number of steps instead (budget_us / DET_US_PER_STEP, at least
+## 1), so the same inputs reach the same state on the same frame on any machine. Normal play is unchanged.
+static var deterministic: bool = false
+const DET_US_PER_STEP: int = 25
+
+
+static func slice_over(t0_us: int, budget_us: int, steps: int) -> bool:
+	if budget_us <= 0:
+		return false
+	if deterministic:
+		return steps >= maxi(1, budget_us / DET_US_PER_STEP)
+	return Time.get_ticks_usec() - t0_us > budget_us
+
+
 ## True when the current frame's work slice is used up (never without a budget).
 static func due() -> bool:
 	return current != null and Time.get_ticks_usec() - current._since >= current._slice_us

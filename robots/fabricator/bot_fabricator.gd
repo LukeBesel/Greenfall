@@ -233,11 +233,25 @@ func set_protected_funds(on: bool) -> void:
 ## The price and what must be in the wallet differ when savings are protected.
 func _required(type_id: String) -> Dictionary:
 	var bill := robot_cost(type_id, planet_id)
-	if protected_funds():
-		var keep := reserve()
-		for key: String in keep:
-			bill[key] = float(bill.get(key, 0.0)) + float(keep[key])
+	var keep: Dictionary = reserve() if protected_funds() else {}
+	var hold := drive_hold(planet_id)
+	for key: String in hold:
+		keep[key] = maxf(float(keep.get(key, 0.0)), float(hold[key]))
+	for key: String in keep:
+		bill[key] = float(bill.get(key, 0.0)) + float(keep[key])
 	return bill
+
+
+## Off Verdance the line has no reserve and no protect switch, and it spends shared
+## Parts the next drive needs. Once the wallet already holds the drive's money, keep the
+## whole drive bill so the line stops before it takes those Parts (O171).
+static func drive_hold(pid: String) -> Dictionary:
+	if pid == "verdance":
+		return {}
+	var cost: Dictionary = Homeward.next_drive().get("cost", {})
+	if cost.is_empty() or Currencies.missing("cubes", float(cost.get("cubes", 0.0))) > 0.0:
+		return {}
+	return cost.duplicate()
 
 
 ## Stage the receipt and queue together before a wallet listener can

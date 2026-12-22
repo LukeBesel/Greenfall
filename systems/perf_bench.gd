@@ -1,5 +1,6 @@
 class_name PerfBench
 extends CanvasLayer
+
 ## [perf] The speed test: one key in play (F9, autoload/DevHooks.gd) or `--bench` on the command
 ## line runs a fixed route at the home base at the current quality and shows what the machine did:
 ## frames a second (average, the slowest 1%), the longest frame, draw calls, video memory, the
@@ -27,6 +28,10 @@ extends CanvasLayer
 ##                      compare the state after the test with it (exit 1 on a difference); --bench-diff lists
 ##                      the keys; --bench-fault keeps what the route did (the check must fail);
 ##                      --bench-shot=PNG (rendered) saves the card
+
+## [merge] The play clock runs for the frames between a load and the look; four checks at once on
+## 4 cores (tools/check_exit.sh) stretch those past 2 s. Saves, Lumi and the world must still match.
+const CLOCK_SLACK_S: float = 6.0
 
 ## True from the moment the state is taken until it is back: nothing may be saved meanwhile.
 static var active: bool = false
@@ -450,7 +455,7 @@ func _run() -> void:
 	if control:
 		print("[bench] world before: %s" % before["world"])
 		print("[bench] world after:  %s" % after["world"])
-		same = before["save"] == after["save"] and before["lumi"] == after["lumi"] and before["world"] == after["world"] and absf(float(before["clock"]) - float(after["clock"])) < 2.0
+		same = before["save"] == after["save"] and before["lumi"] == after["lumi"] and before["world"] == after["world"] and absf(float(before["clock"]) - float(after["clock"])) < CLOCK_SLACK_S
 		if not same:
 			print("[bench] FAIL the state differs after the test: %s" % PerfBench._first_diff(before, after))
 		else:
@@ -481,6 +486,8 @@ func _run() -> void:
 
 
 static func _first_diff(a: Dictionary, b: Dictionary) -> String:
+	if a.get("save") == b.get("save") and a["lumi"] == b["lumi"] and a.get("world") == b.get("world"):
+		return "only the play clock: %.1f s -> %.1f s" % [float(a.get("clock", 0.0)), float(b.get("clock", 0.0))]
 	if a["lumi"] != b["lumi"]:
 		return "Lumi %s -> %s" % [a["lumi"], b["lumi"]]
 	if a.get("world") != b.get("world"):

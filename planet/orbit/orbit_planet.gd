@@ -60,8 +60,10 @@ func build(p_seed: int, p_spec: Dictionary = GlobeSpec.DEFAULT, n_hubs: int = -1
 		grid = SphereGrid.for_freq(f, GlobeSpec.HEX_M)
 		stats["grid_load_ms"] = Time.get_ticks_msec() - t0  # [orbE]
 		var lv: int = SphereGrid.level_of_freq(f)
-		# The survey runs on the same cells: level grids keep their GeoSphere, others share this grid.
-		planet = PlanetData.new(seed_value, lv, GlobeSpec.HEX_M) if lv >= 0 else PlanetData.new(seed_value, 0, GlobeSpec.HEX_M, GeoSphere.from_grid(grid))
+		# The survey runs on the same cells, read from this grid (same ids as GeoSphere; level grids
+		# used to generate and cache their own GeoSphere: 1.4 s on Verdance, 5.6 s on Anvil the
+		# first time, and an unversioned user://geosphere_<lv>.bin after). [O052]
+		planet = PlanetData.new(seed_value, maxi(lv, 0), GlobeSpec.HEX_M, GeoSphere.from_grid(grid))
 		terrain = SphereTerrain.new(grid, seed_value)
 		planet.generate()
 		# The survey's elevation lifts the macro terrain: lakes sit low, hills read from Command view.
@@ -125,6 +127,13 @@ func build(p_seed: int, p_spec: Dictionary = GlobeSpec.DEFAULT, n_hubs: int = -1
 		var c0: int = start_cell()
 		for c: int in grid.cells_within(grid.centers[c0], StartArea.radius_m(), c0):  # [v8hex] data/start_area.json
 			field.small_only[c] = true
+		# [o036] Every cell with ground within lift1_radius_m of the pad (centre within it plus a cell)
+		# holds nothing over Lift I.
+		var l1: float = StartArea.lift1_radius_m()
+		if l1 > 0.0:
+			for c: int in grid.cells_within(grid.centers[c0], l1 + field.hex_size, c0):
+				if not field.small_only.has(c):
+					field.lift1_only[c] = true
 		# [v9c] Round every far station's pad too (station_radius_m): its "clean N hexes here" step
 		# must be doable with the starting Lift (no step on the card asks for Lift; at Lift 0 not one
 		# hex within 100 m of any station could be finished).
@@ -376,6 +385,10 @@ var bellford: Dictionary = {}
 
 func refill_far_pads() -> int:
 	var n: int = 0
+	# [opus O040] A planet already restored keeps its 100%: the old pad ground joins the count as
+	# clean ground instead of getting its junk back (Homeward's stored % is kept either way).
+	var k: int = Homeward.planet_index(str(spec.get("id", planet_id)))
+	var finished: bool = k >= 0 and Homeward.restored(k)
 	for s: Dictionary in sites:
 		var i: int = int(s["index"])
 		var ko: YardKeepOut = _far_pad(s, i)
@@ -387,8 +400,8 @@ func refill_far_pads() -> int:
 			if ko.cell_inside(grid, c) or planet.state[c] == WATER or planet.junk[c] <= 0.0:
 				continue
 			cells.flags[c] &= ~SphereCells.F_HUB
-			cells.state[c] = planet.state[c]
-			cells.junk[c] = planet.junk[c]
+			cells.state[c] = 1 if finished else planet.state[c]
+			cells.junk[c] = 0.0 if finished else planet.junk[c]
 			n += 1
 	return n
 

@@ -77,6 +77,10 @@ func after_each() -> void:
 	GameState.world = _world
 	_fake.free()
 	if DirAccess.dir_exists_absolute(TMP_DIR):
+		for c: String in SteamCloud.conflicts(TMP_DIR):  # [o114] kept losing sets
+			for f: String in DirAccess.get_files_at(TMP_DIR.path_join(c)):
+				DirAccess.remove_absolute(TMP_DIR.path_join(c).path_join(f))
+			DirAccess.remove_absolute(TMP_DIR.path_join(c))
 		for f: String in DirAccess.get_files_at(TMP_DIR):
 			DirAccess.remove_absolute(TMP_DIR.path_join(f))
 		DirAccess.remove_absolute(TMP_DIR)
@@ -153,18 +157,23 @@ func test_cloud_sync_newest_wins() -> void:
 	_fake.cloud_on = true
 	var cloud := SteamCloud.new(_fake)
 	DirAccess.make_dir_recursive_absolute(TMP_DIR)
-	# Slot 0: cloud is newer -> local replaced (old local kept as .local_bak).
+	# [o114] One profile is one set: the side with the newest save wins every file, the losing side is kept
+	# in conflict_<stamp>/ (was: newest wins per file, which mixed two machines' games).
+	# Cloud set (2000) is newer than the whole local set (newest 1500): local replaced, old local kept aside.
 	_write_save(TMP_DIR.path_join("slot_0.save"), 2000.0, "cloud")
 	assert_true(cloud.push(TMP_DIR.path_join("slot_0.save")))
 	_write_save(TMP_DIR.path_join("slot_0.save"), 1000.0, "local-old")
-	# Slot 1: local only -> uploaded.
+	# Slot 1: local only, part of the older local set -> archived with it, not mixed into the cloud set.
 	_write_save(TMP_DIR.path_join("slot_1.save"), 1500.0, "local-only")
 	var res: Dictionary = cloud.sync_dir(TMP_DIR)
 	assert_eq(res.get("slot_0.save"), "cloud")
-	assert_eq(res.get("slot_1.save"), "local")
+	assert_eq(res.get("slot_1.save"), "archived")
 	assert_eq(str(SaveManager.read_dict(TMP_DIR.path_join("slot_0.save"))["flags"]["m"]), "cloud")
-	assert_true(FileAccess.file_exists(TMP_DIR.path_join("slot_0.save.local_bak")))
-	assert_true(_fake.files.has("slot_1.save"))
+	assert_ne(cloud.last_conflict, "", "the losing local set is kept")
+	assert_eq(str(SaveManager.read_dict(cloud.last_conflict.path_join("slot_0.save"))["flags"]["m"]), "local-old")
+	assert_eq(str(SaveManager.read_dict(cloud.last_conflict.path_join("slot_1.save"))["flags"]["m"]), "local-only")
+	assert_false(FileAccess.file_exists(TMP_DIR.path_join("slot_1.save")))
+	assert_false(_fake.files.has("slot_1.save"))
 	# Local newer than cloud -> pushed up, local untouched.
 	_write_save(TMP_DIR.path_join("slot_0.save"), 3000.0, "local-new")
 	res = cloud.sync_dir(TMP_DIR)
@@ -283,7 +292,8 @@ func test_short_cloud_read_preserves_both_devices_and_can_retry() -> void:
 	_fake.short_read = false
 	assert_eq(cloud.sync_dir(TMP_DIR, "r_p1_").get("slot_0.save"), "cloud")
 	assert_eq(SaveManager.read_dict(path).flags.m, "Mac")
-	assert_eq(SaveManager.read_dict(path + ".local_bak").flags.m, "Windows")
+	# [o114] the replaced local copy is kept in the conflict folder (nothing in the game read .local_bak)
+	assert_eq(str(SaveManager.read_dict(cloud.last_conflict.path_join("slot_0.save")).get("flags", {}).get("m", "")), "Windows")
 
 
 func test_cloud_checks_the_save_itself_even_when_reported_size_matches() -> void:

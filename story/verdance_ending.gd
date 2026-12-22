@@ -379,7 +379,8 @@ func _end() -> void:
 	_fade.color.a = 1.0  # the hour goes back under black
 	_restore()
 	GameState.flags[FLAG] = true
-	GameState.flags[FLAG_AT] = [_c.x, _c.y, _c.z]
+	if not (GameState.flags.get(FLAG_AT) is Array):  # a replay leaves the ark where it first parked
+		GameState.flags[FLAG_AT] = [_c.x, _c.y, _c.z]
 	print("[ending] done%s" % (" (skipped)" if _skipped else ""))
 	if not GameState.flags.get("credits_seen", false) and not _skipped:
 		GameState.flags["credits_seen"] = true

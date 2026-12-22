@@ -90,7 +90,9 @@ func _process(_dt: float) -> void:
 		return
 	var t0: int = Time.get_ticks_usec()
 	var did: bool = not _q.is_empty()
-	while not _q.is_empty() and Time.get_ticks_usec() - t0 < 2000:
+	var n: int = 0
+	while not _q.is_empty() and not BuildBudget.slice_over(t0, 2000, n):
+		n += 1
 		var c: int = _q.pop_front()
 		_queued.erase(c)
 		var t1: int = Time.get_ticks_usec()

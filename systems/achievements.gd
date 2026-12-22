@@ -12,7 +12,8 @@ var world: Node
 var _t: float = 0.0
 ## Ignore toasts for unlocks found on the first check after loading (old saves catching up).
 var _first: bool = true
-var _landing_notice: bool = false
+## [o182] Every unlock since the last tick, whoever ran the check (the museum, a landing).
+var _heard: Array[String] = []
 
 
 static func defs() -> Array:
@@ -97,6 +98,9 @@ static func value_of(cond: Dictionary) -> float:
 				for k: int in range(1, Homeward.planets().size()):
 					if "%s_arrive" % Homeward.planet_def(k)["id"] in beats:
 						return 1.0
+			# [o099] Curiosities: the page counts flags.eggs_found; never read the stat lower than that.
+			if key == "eggs_found":
+				count = maxf(count, float(EasterEggs.found_count()))
 			return count
 		"junk_kg":
 			return Codex.junk_kg(key if key != "" else "*")
@@ -140,9 +144,24 @@ static func met(a: Dictionary) -> bool:
 static func _award(a: Dictionary, stamp: float) -> bool:
 	if a.is_empty() or is_unlocked(a["id"]) or not met(a):
 		return false
-	unlocked_map()[a["id"]] = stamp
+	unlocked_map()[a["id"]] = minf(stamp, _earned_by(a))
 	EventBus.achievement_unlocked.emit(a["id"])
 	return true
+
+
+## [o181] A lower tier back-filled after a higher one (an older save, a tier added later) was
+## earned no later than that tier: keep the history in tier order. INF when there is none.
+static func _earned_by(a: Dictionary) -> float:
+	var c: Dictionary = a.get("cond", {})
+	var best: float = INF
+	var um: Dictionary = unlocked_map()
+	for b: Dictionary in defs():
+		var bc: Dictionary = b.get("cond", {})
+		var s: Variant = um.get(b["id"])
+		if (s is float or s is int) and str(bc.get("type", "")) == str(c.get("type", "")) and str(bc.get("key", "")) == str(c.get("key", "")) \
+				and float(bc.get("target", 1.0)) > float(c.get("target", 1.0)):
+			best = minf(best, float(s))
+	return best
 
 
 ## Commit this one unlock with the touchdown save. An immediate return
@@ -151,8 +170,7 @@ func record_landing() -> void:
 	if Homeward.current_planet() <= 0:
 		return
 	GameState.inc_stat("planets_landed")
-	if _award(def("home_landed"), Time.get_unix_time_from_system()):
-		_landing_notice = true
+	_award(def("home_landed"), Time.get_unix_time_from_system())
 
 
 ## Unlocks every achievement whose condition is now met. Returns the new ids.
@@ -171,11 +189,17 @@ static func check_all(now_unix: float = -1.0) -> Array[String]:
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	EventBus.achievement_unlocked.connect(_on_unlocked)
 	EventBus.hex_restored.connect(_on_hex_restored)  # [v9a] a method: a lambda using no member outlived the node (one more per world load)
 	EventBus.research_completed.connect(func(_id: String) -> void: _t = 1.0)
 	EventBus.hex_cleaned.connect(func(_h: int, _p: Vector3, _b: BigNum) -> void: _t = maxf(_t, 0.7))
 	Designs.dev_hooks(world)  # [skins] --design / --designs-all / --design-unlock
 	LumiStyle.dev_hooks(world)  # [style] --lumi-random / --lumi-set / --lumi-builder
+
+
+func _on_unlocked(id: String) -> void:
+	if not (id in _heard):
+		_heard.append(id)
 
 
 func _on_hex_restored(_h: int) -> void:
@@ -200,23 +224,27 @@ func _codex_lesson(found: Array[String]) -> String:
 		# The landing report has two lines with a pause in between.
 		if GameState.flags.has("wren_gantry"):
 			return ""
+		# Also on the first try while a film holds the bar: the film can end in a
+		# scene change (an interplanet climb-out) that drops the held line with its bar.
 		var bar := Subtitles.current
-		if delayed and is_instance_valid(bar) and not bar.story_toast_ready():
+		if (delayed or Subtitles.film_holds_toasts) and is_instance_valid(bar) and not bar.story_toast_ready():
 			return ""
 	GameState.flags.erase("codex_lesson_pending")
 	return Codex.lesson_text(Codex.entry(key)) if delayed and key != "" else lesson
 
 
 func _process(delta: float) -> void:
+	if Loader.active:  # [O111] the 1 s check starts with the world, not with a loading screen of any length
+		_t = 0.0
+		return
 	_t += delta
 	if _t < 1.0:
 		return
 	_t = 0.0
 	var found: Array[String] = Codex.scan(world)
-	var got: Array[String] = check_all()
-	if _landing_notice:
-		got.append("home_landed")
-		_landing_notice = false
+	check_all()
+	var got: Array[String] = _heard.duplicate()
+	_heard.clear()
 	Designs.check_unlocks(_first)  # [skins] Lumi's unlockable designs (quiet on the first check after loading)
 	if not _first and (not found.is_empty() or GameState.flags.get("codex_lesson_pending", false)):
 		var lesson := _codex_lesson(found)

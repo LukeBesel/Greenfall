@@ -1,5 +1,7 @@
 class_name LumiLevel
 extends Node
+
+const Settlement := preload("res://systems/settlement.gd")  # [x018] one-shot Parts receipts
 ## Lumi Level: a light, always-on progression earned from everything Lumi does (scoops, bales,
 ## parts, hexes cleaned and levelled, goals, world events, achievements, research, robots).
 ## Each level pays a small reward (cubes scaled to progress, seeds, now and then a robot part,
@@ -248,6 +250,12 @@ func _grant(lv: int) -> String:
 		GameState.add_currency("seeds", BigNum.from_float(int(plan["seeds"])))
 		extra.append(tr("+%d seeds") % int(plan["seeds"]))
 	var parts_paid: float = 0.0  # [qafix] QA #20: every Parts gain shows as one "+N parts"
+	# [x018] The level is world state (flags.lumi), the Parts the shared wallet's: a world file
+	# older than the wallet levels Lumi again and pays the cubes/seeds/curio again, not the Parts.
+	var parts_due: bool = Settlement.parts_due("lumi_level:%d" % lv)
+	if not parts_due:
+		plan["parts"] = 0
+		plan["bonus_parts"] = 0
 	if int(plan["parts"]) > 0:
 		var types: Array = Economy.parts.get("types", [])
 		var t: int = randi() % maxi(types.size(), 1)
@@ -261,9 +269,11 @@ func _grant(lv: int) -> String:
 			extra.append(tr(str(Collection.def(tid).get("name", tid))))
 		else:
 			bonus += int(rw.get("trinket_parts", 15))
-	if bonus > 0:
+	if bonus > 0 and parts_due:
 		GameState.add_currency("parts", BigNum.from_float(bonus))
 		parts_paid += bonus
+	if parts_paid > 0.0:
+		Settlement.note_parts("lumi_level:%d" % lv)  # [x018]
 	last_reward = {"cubes": cubes, "parts": parts_paid, "extra": "  ".join(extra)}
 	bits.append_array(extra)
 	if parts_paid > 0.0:

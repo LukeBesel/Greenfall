@@ -911,7 +911,10 @@ func test_verdance_full_line_stops_speed_purchases_but_not_local_hires() -> void
 	for count: int in [98, 99]:
 		if count == 99:
 			f.set_paused(true)
-			assert_not_null(fleet.build("scoopie", Vector3.ZERO), "the local cleaner slot is still open")
+			# [X006] The planet cap holds at the bench too; only a paid Bay order goes one over.
+			assert_null(fleet.build("scoopie", Vector3.ZERO), "no new hire past the planet cap")
+			assert_eq(fleet.build_block_reason("scoopie"), tr("No room for more robots."))
+			fleet.crew.spawn("scoopie", 0, 100)  # stands in for that one paid Bay robot
 		assert_eq(f.fleet_size(), count)
 		var cubes := GameState.get_currency("cubes").to_float()
 		var parts := GameState.get_currency("parts").to_float()

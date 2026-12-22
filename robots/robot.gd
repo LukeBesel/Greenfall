@@ -561,8 +561,7 @@ func _make_bale() -> void:
 		return
 	var cap: float = stat("capacity")
 	var contents: Dictionary = hopper.take_all()
-	var info: Dictionary = Economy.evaluate_cube(contents, cap, stat("efficiency"))
-	info["perfect"] = false
+	var info: Dictionary = Economy.evaluate_cube(contents, cap, stat("efficiency"), false)
 	var cube: JunkCube = JunkCube.create(info["value"], info)
 	world.add_cube(cube)
 	cube.global_position = global_position + global_transform.basis.z * 0.7 + Vector3(0, 0.5, 0)

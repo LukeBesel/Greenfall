@@ -38,6 +38,14 @@ const SOURCES: Dictionary = {
 	"planets_restored": "core",  # [planets] Homeward.mirror_stats: a planet at 100% (the save's HUD %)
 	"relics_found": "core",  # [planets] Homeward.mirror_stats: the relic of a planet at 100%
 	"homecoming": "core",  # [planets] Homeward.mirror_stats once the Homeward launch ends the game (OrbitSites.launch_home)
+	# [o099] Trail achievements (all live writers on the round world):
+	"cat_friend": "core", "cat_styled": "core", "cat_metres": "core",  # fauna/trail_cat.gd select / _process
+	"cds_found": "core",  # systems/tunes.gd grant
+	"glim_scans": "core",  # systems/glim/glim_director.gd do_scan
+	"lumi_levels": "core",  # systems/lumi_level.gd add
+	"bellford_bridge": "core",  # planet/bellford/bellford.gd _fix
+	"planet_flights": "core",  # systems/homeward.gd travel_to_planet
+	"robots_rescued": "core",  # robots/sphere/sphere_crew.gd _check_rescue
 	"water_tanks": "closed:no Water Tanks on the round world (the flat WaterNet; SphereFleet has none)",
 }
 

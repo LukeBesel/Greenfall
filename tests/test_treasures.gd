@@ -108,7 +108,7 @@ func test_the_first_verdance_cds_with_a_file_are_hidden_at_bases() -> void:
 	assert_false(first in hidden, "the first CD stays by the start pad")
 	var others: int = 0
 	for sid: String in Tunes.cds_left("verdance"):
-		if sid != first and not sid in hidden:
+		if sid != first and sid != str(Tunes.cfg().get("first_cd", {}).get("bonus_track", "")) and not sid in hidden:
 			others += 1
 	assert_true(others == 0 or hidden.size() == room, "a base waits empty while %d CDs lie in the rubble" % others)
 	assert_gt(hidden.size(), 0)

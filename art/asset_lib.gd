@@ -35,6 +35,18 @@ static func model_mesh_lite(id: String, max_tris: int = 1500) -> Mesh:
 
 
 static var _lite_by_rid: Dictionary = {}
+## [O053] key -> WeakRef of the source mesh. A source that came from a scene file (a kit, the fire
+## escape, a plant model) is a new object with a new RID every time that file is loaded again, so
+## its entry here could never be hit again and held its light mesh for the rest of the session
+## (Verdance: 76 meshes, about 5 MB of arrays, per visit). Entries whose source is gone are dropped.
+static var _lite_src: Dictionary = {}
+
+
+static func _prune_lite() -> void:
+	for k: Variant in _lite_src.keys():
+		if (_lite_src[k] as WeakRef).get_ref() == null:
+			_lite_src.erase(k)
+			_lite_by_rid.erase(k)
 
 
 # [v5load] Surface data for worker threads. Reading a mesh back from the rendering server
@@ -157,11 +169,14 @@ static func lite(full: Mesh, max_tris: int) -> Mesh:
 		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 		out.surface_set_material(s, full.surface_get_material(s))
 		made.append(arrays)
+	_prune_lite()
 	if total_lite >= total_full:
 		_lite_by_rid[key] = full
+		_lite_src[key] = weakref(full)
 		return full
 	surf_note(out, made)
 	_lite_by_rid[key] = out
+	_lite_src[key] = weakref(full)
 	return out
 
 
@@ -182,16 +197,17 @@ static func model_part(id: String, node_name: String) -> Mesh:
 	if tracing and not traced.has("part:" + id + "::" + node_name):
 		traced.append("part:" + id + "::" + node_name)
 	var t0: int = Time.get_ticks_usec()
-	var ps: PackedScene = load(MODEL_DIR % [id, id])
-	var root: Node = ps.instantiate()
+	var ps: PackedScene = load(MODEL_DIR % [id, id]) if has_model(id) else null
 	var mesh: Mesh = null
-	var found: Array = []
-	_collect(root, Transform3D.IDENTITY, found)
-	for f: Dictionary in found:
-		if String((f["mi"] as Node).name) == node_name:
-			mesh = (f["mi"] as MeshInstance3D).mesh
-			_apply_overrides(f["mi"], mesh)
-	root.free()
+	if ps != null:  # [o112] an id that does not resolve (wrong case on Linux / in a .pck) falls back below
+		var root: Node = ps.instantiate()
+		var found: Array = []
+		_collect(root, Transform3D.IDENTITY, found)
+		for f: Dictionary in found:
+			if String((f["mi"] as Node).name) == node_name:
+				mesh = (f["mi"] as MeshInstance3D).mesh
+				_apply_overrides(f["mi"], mesh)
+		root.free()
 	if mesh == null:
 		mesh = model_mesh(id)
 	_parts[key] = mesh

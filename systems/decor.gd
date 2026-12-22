@@ -250,7 +250,12 @@ func remove(index: int, refund: bool = true) -> Dictionary:
 		return {}
 	var it: Dictionary = items[index]
 	if refund:
-		GameState.add_all(cost(str(it["t"])))  # [money]
+		# [O024] A refund, not income: picking an item up must not count as cubes earned (income
+		# rate, lifetime and production totals), which requests, events and Lumi levels pay from.
+		var c: Dictionary = Currencies.fold(cost(str(it["t"])))
+		for id: String in Currencies.IDS:
+			if float(c.get(id, 0.0)) > 0.0:
+				GameState.refund_currency(id, BigNum.from_float(float(c[id])))
 	nodes[index].queue_free()
 	items.remove_at(index)
 	nodes.remove_at(index)

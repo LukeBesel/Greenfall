@@ -1265,7 +1265,7 @@ func _animate_worker(speed: float, working: bool, delta: float) -> void:
 		_turn = lerpf(_turn, rate, clampf(delta * 7.0, 0.0, 1.0))
 	# The outside tyres cover more ground. On the spot the two sides counter-rotate.
 	for w: Node3D in _wheels:
-		w.rotation.x -= (speed + rate * w.position.x) * delta / float(w.get_meta("r", 0.12))
+		w.rotation.x = wrapf(w.rotation.x - (speed + rate * w.position.x) * delta / float(w.get_meta("r", 0.12)), -PI, PI)  # [O060]
 	# The Haul Bug's load: the crew's Cargo node (two meshes a bale) sits on the bed and rides the body.
 	var cargo: Node3D = null
 	if not _clamps.is_empty():
@@ -1799,7 +1799,7 @@ func animate(speed: float, working: bool, delta: float) -> void:
 			PlanetRobots.feel(self, working, delta)
 		return
 	for w: Node3D in _wheels:
-		w.rotation.x -= speed * delta / float(w.get_meta("r", 0.12))
+		w.rotation.x = wrapf(w.rotation.x - speed * delta / float(w.get_meta("r", 0.12)), -PI, PI)  # [O060]
 	if hover and _body:
 		_body.position.y = sin(_t * 2.2) * 0.035
 		_body.rotation.z = sin(_t * 1.3) * 0.03

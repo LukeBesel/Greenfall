@@ -133,7 +133,7 @@ func _process(delta: float) -> void:
 	var have: bool = hopper() >= compost_per_cycle()
 	if have:
 		_cycle_t += delta
-		_drum.rotation.z += delta * 1.6
+		_drum.rotation.z = wrapf(_drum.rotation.z + delta * 1.6, -PI, PI)  # [O060]
 		_steam_t -= delta
 		if _steam_t <= 0.0:
 			_steam_t = 1.2

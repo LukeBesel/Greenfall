@@ -20,11 +20,14 @@ const SOUND_NEAR_M: float = 3.0  # [v4calm] the beep is heard only this close to
 const SOUND_GAP_S: float = 2.0  # [v4calm] shortest gap between audible beeps (was 0.45)
 const SOUND_DB: float = -24.0  # [v4calm] quiet
 var _flash: float = 0.0
+## [X020] Digging is not part of the game (Lucas, 15 Dec). Kept as a switch only for old tests.
+static var DIGGING: bool = false
 
 
 func _ready() -> void:
 	# Keep old field data readable. Only developer probes poll buried points.
-	set_process(DevHooks.has("detector-on"))
+	# [X020] No digging (Lucas, 15 Dec): the detector never listens, even with --detector-on.
+	set_process(false)
 	_cfg = Economy.parts.get("detector", {})
 
 
@@ -100,6 +103,8 @@ static func active() -> bool:
 ## A reading worth calling out in the default HUD. Carrying or reaching
 ## for a bale takes priority over digging on the same interaction button.
 static func strong_signal(p: Patch) -> bool:
+	if not DIGGING:
+		return false  # [X020] no signal, so no "Follow the signal" hint, lesson or HUD find line
 	if p == null or not p.carried.is_empty() or p.prompt == "pick_up" or not active():
 		return false
 	var det := p.detector
@@ -108,6 +113,8 @@ static func strong_signal(p: Patch) -> bool:
 
 
 func can_dig() -> bool:
+	if not DIGGING:
+		return false  # [X020]
 	if target < 0 or digging > 0.0:
 		return false
 	return field.part_distance(target, patch.global_position) <= float(_cfg.get("dig_range", 1.4))  # [orbB]

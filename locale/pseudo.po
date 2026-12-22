@@ -14609,7 +14609,7 @@ msgstr "[À ŢV ôñ à ļàŵñ çĥàîŕ îš šţîļļ ôñ. Àðĵûšţ �
 msgid "The Golden Cube"
 msgstr "[Ţĥé Ĝôļðéñ Çûbé ~~]"
 
-#: data/museum.json:exhibits[curiosities].hint
+#: data/museum.json:exhibits[curiosities].hint data/story_reasons.json:goal_reasons
 msgid "Find every curiosity. Codex > Curiosities has the hints."
 msgstr "[Fîñð évéŕý çûŕîôšîţý. Çôðéx > Çûŕîôšîţîéš ĥàš ţĥé ĥîñţš. ~~~~~~~~~~~~~~~~~]"
 
@@ -18068,6 +18068,22 @@ msgstr "[À ŵôķéñ bàšé ķééþš çļéàñîñĝ, àñð màķéš ţ�
 #: data/story_reasons.json:goal_reasons
 msgid "A bigger rocket can fly to more bases."
 msgstr "[À bîĝĝéŕ ŕôçķéţ çàñ ƒļý ţô môŕé bàšéš. ~~~~~~~~~~]"
+
+#: data/story_reasons.json:goal_reasons
+msgid "Pause > Ark Bridge: the Cradle's world select and Heirloom shop."
+msgstr "[Þàûšé > Àŕķ Bŕîðĝé: ţĥé Çŕàðļé'š ŵôŕļð šéļéçţ àñð Ĥéîŕļôôm šĥôþ. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/story_reasons.json:goal_reasons
+msgid "Pause > Ark Bridge: choose a seed from the vault to start a new world."
+msgstr "[Þàûšé > Àŕķ Bŕîðĝé: çĥôôšé à šééð ƒŕôm ţĥé vàûļţ ţô šţàŕţ à ñéŵ ŵôŕļð. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/story_reasons.json:goal_reasons
+msgid "Heirlooms are bought in Pause > Ark Bridge and travel to every world."
+msgstr "[Ĥéîŕļôômš àŕé bôûĝĥţ îñ Þàûšé > Àŕķ Bŕîðĝé àñð ţŕàvéļ ţô évéŕý ŵôŕļð. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/story_reasons.json:goal_reasons
+msgid "Garden Mode ({garden_mode}): place decorations to raise a base's charm."
+msgstr "[Ĝàŕðéñ Môðé ({garden_mode}): þļàçé ðéçôŕàţîôñš ţô ŕàîšé à bàšé'š çĥàŕm. ~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/story_reasons.json:goal_reasons
 msgid "Every piece you pick up is one less on Verdance."

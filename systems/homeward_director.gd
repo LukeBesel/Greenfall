@@ -230,8 +230,9 @@ static func registry_entry(id: String) -> Dictionary:
 ## [v6pace] Owner note 58: the moment the way onward opens (the planet's leave gate, Homeward
 ## .system_open), WREN says the planet's own line first (planets[k].leave.toast in the data), as
 ## part of v6story's exit beat, so it is said once.
-func _leave_line() -> void:
-	var k: int = Homeward.current_planet()
+func _leave_line(k: int = -1) -> void:
+	if k < 0:
+		k = Homeward.current_planet()
 	var lv: Variant = Homeward.leave_def(k)
 	print("[home] leave gate open on %s at %.1f min" % [str(Homeward.planet_def(k).get("id", "")), float(GameState.stats.get("time_played", 0.0)) / 60.0])
 	if not (lv is Dictionary) or str((lv as Dictionary).get("toast", "")) == "":
@@ -326,13 +327,33 @@ func record_survey(share: float) -> void:
 	# awake is not "past": the beat is still owed (the drive could be bought in the seconds before
 	# this check, e.g. right after a reload), so it is spoken, not marked silently.
 	var past: bool = k == 0 and not Homeward.first_repair_route() and (Homeward.answered() or (Homeward.drive() >= 5 and not StoryArc.leave_open(0)))
+	# [O063] Once the next planet has been visited the news is stale: credit the meters silently.
+	var stale: bool = k > 0 and k + 1 < Homeward.planets().size() and Homeward.world_of(k + 1) >= 0
 	if not ("exit" in _queue) and not Homeward.beat_done(StoryArc.exit_beat(k)) and (past or StoryArc.leave_open(k)):
-		if past:
+		if past or stale:
 			Homeward.mark_beat(StoryArc.exit_beat(k))
 		else:
 			_queue.append("exit")
+	_owed_exits(k)
 	_on_restored(got)
 	_pump()
+
+
+## [O063] A later planet's way onward can open while Lumi is elsewhere: its crews' away work
+## crosses the gate, or the beat was queued at boarding and died with the scene. Rime is then
+## charted and launchable, so say the chart (and add the meters) at the next quiet moment wherever
+## Lumi is. Once the planet after it has been visited the news is stale: credit it silently.
+func _owed_exits(here: int) -> void:
+	for j: int in range(1, Homeward.planets().size()):
+		var key: String = "exit:%d" % j
+		if j == here or Homeward.world_of(j) < 0 or Homeward.beat_done(StoryArc.exit_beat(j)) or key in _queue:
+			continue
+		if Homeward.leave_pct(j) <= 0.0 or not StoryArc.leave_open(j):
+			continue
+		if j + 1 < Homeward.planets().size() and Homeward.world_of(j + 1) >= 0:
+			Homeward.mark_beat(StoryArc.exit_beat(j))
+		else:
+			_queue.append(key)
 
 
 # --- [end] The ending ------------------------------------------------------------------------
@@ -444,9 +465,19 @@ func _restore_records() -> void:
 	# missing only its letter. Never consume a pending first celebration.
 	if Homeward.restored(0) and Homeward.beat_done(Homeward.GREEN_SHOWN) and not Homeward.beat_done(Homeward.GREEN_LOG):
 		Codex.unlock("homeward:" + Homeward.GREEN_LOG)
+	# [O140] A later planet's finish moment stays owed across a quit (see _on_restored).
+	var here := Homeward.current_planet()
+	if here > 0 and Homeward.restored(here) and Homeward.beat_done(_restored_due(here)) \
+			and not Homeward.beat_done("%s_restored" % _pid(here)) and "restored:%d" % here not in _queue:
+		_queue.append("restored:%d" % here)
 	if Homeward.current_planet() == 0 and Homeward.restored(0) and Homeward.beat_done(Homeward.GREEN_LOG) \
 			and not Homeward.beat_done(Homeward.GREEN_SHOWN) and "restored:0" not in _queue:
 		_queue.append("restored:0")
+
+
+## [O140] Profile beat: planet k (k > 0) reached 100% and its restored moment has not played yet.
+func _restored_due(k: int) -> String:
+	return "%s_restored_due" % _pid(k)
 
 
 func _on_restored(got: Array[int]) -> void:
@@ -454,6 +485,11 @@ func _on_restored(got: Array[int]) -> void:
 		if k == 0 and Homeward.beat_done(Homeward.GREEN_LOG):
 			_restore_records()
 		else:
+			# [O140] store_current has already saved the survey, relic and pick. Save the moment
+			# as owed too: Continue crosses 100% behind the loading screen, and the queue below
+			# waits for a quiet frame that a quit there never reaches.
+			if k > 0 and not Homeward.ends_here() and not Homeward.beat_done("%s_restored" % _pid(k)):
+				Homeward.mark_beat(_restored_due(k))
 			_queue.append("restored:%d" % k)
 	_pump()
 
@@ -496,6 +532,8 @@ func _pump() -> void:
 		_doc_beat("%s_half" % _pid(), "home_half")
 	elif b == "exit":  # [v6story]
 		_exit_beat(Homeward.current_planet())
+	elif b.begins_with("exit:"):  # [O063] an owed exit from another planet
+		_exit_beat(int(b.get_slice(":", 1)))
 	elif b.begins_with("restored:"):
 		_restored_beat(int(b.get_slice(":", 1)))
 	_busy = false
@@ -506,7 +544,7 @@ func _pump() -> void:
 ## the reason to fly on (data/story_arc.json), each once; the meters show as a toast.
 func _exit_beat(k: int) -> void:
 	Homeward.mark_beat(StoryArc.exit_beat(k))
-	_leave_line()  # [v6pace]
+	_leave_line(k)  # [v6pace]
 	var m: Vector2i = StoryArc.meter()
 	StoryArc.speak(world, StoryArc.exit_lines(k, m))
 	EventBus.toast.emit(StoryArc.format_meter(m), "story")
@@ -791,7 +829,9 @@ func _finish_restoration(k: int, renewed: bool) -> void:
 	if k > 0:
 		# A single report for the fifth world. The card follows the pilot
 		# through the trip back, the ship purchase and planting the seed.
+		(Homeward.state()["beats"] as Array).erase(_restored_due(k))
 		_doc_beat("%s_restored" % str(d["id"]), "" if Homeward.beat_done(Homeward.SYSTEM_VOICE_DUE) else "home_restored")
+		Homeward.save()
 
 
 # --- Travel (automation/rocket.gd hooks) ------------------------------------------------------

@@ -150,7 +150,8 @@ static func cost_text(cost: Dictionary, mult: float = 1.0) -> String:
 			continue
 		var need := BigNum.from_float(float(f[k]) * mult)
 		var have: BigNum = GameState.get_currency(k)
-		parts.append(L10nFmt.amount(k, need.to_float()) + ("" if have.gte(need) else TranslationServer.translate(" (have %s)") % Currencies.have(k)))
+		# [O109] Price rounded up, balance in exact digits: never "1.5K cubes (have 1.5K)" while short.
+		parts.append(Currencies.amount_text(k, need.to_float()) + ("" if have.gte(need) else TranslationServer.translate(" (have %s)") % Currencies.have_exact(k)))
 	return ",  ".join(parts)
 
 

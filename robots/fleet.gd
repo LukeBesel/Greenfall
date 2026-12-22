@@ -157,7 +157,8 @@ func build_block_reason(type_id: String) -> String:
 		# local hiring slots. A maxed base has no further upgrade to offer.
 		var n := crew_size(crew_of_type(type_id))
 		var cap := crew_cap()
-		if n > cap or base_level() >= (Hub._hub_cfg()["levels"] as Array).size():
+		var top := (Hub._hub_cfg()["levels"] as Array).size()
+		if base_level() >= top or n >= crew_cap_at(top):
 			return tr("No room for more robots.")
 		return tr("Crew full (%d/%d): upgrade the base") % [n, cap]
 	if not GameState.can_afford("parts", build_parts(type_id)):  # [ui2] builds cost Parts + cubes
@@ -172,9 +173,9 @@ func build_block_reason(type_id: String) -> String:
 func _priced_count(type_id: String) -> int:
 	var n := count(type_id)
 	var lines: Dictionary = GameState.flags.get("fabricator", {})
-	var local: Dictionary = lines.get("verdance", {})
-	if local.get("built", false) and BotFabricator.planet_of(world) == "verdance":
-		n -= int(local.get("made", {}).get(type_id, 0))
+	var local: Variant = lines.get(BotFabricator.planet_of(world), {})
+	if local is Dictionary and (local as Dictionary).get("built", false):
+		n -= int(((local as Dictionary).get("made", {}) as Dictionary).get(type_id, 0))
 	return maxi(0, n)
 
 

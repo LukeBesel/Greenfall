@@ -131,6 +131,10 @@ func _ensure_shot(snd: String) -> void:
 		return
 	if _shot_cache.has(snd):
 		return
+	_shot_cache[snd] = _shot_list(snd)
+
+
+static func _shot_list(snd: String) -> Array:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(snd) & 0x7FFFFFFF
 	var list: Array = []
@@ -142,7 +146,36 @@ func _ensure_shot(snd: String) -> void:
 			"amb_buoy": pcm = Synth.buoy_bell(v)
 			"amb_devil": pcm = Synth.dust_devil(rng, v)
 		list.append(Synth.MusicSynth.to_wav(pcm, false))
-	_shot_cache[snd] = list
+	return list
+
+
+## [O051] The streams a bed (bed(id), read on the main thread) still needs, synthesised without
+## touching the caches: pure maths, safe on a worker while the planet builds. adopt() files them.
+static func synth_bed(b: Dictionary, have_loops: Dictionary, have_shots: Dictionary) -> Dictionary:
+	var out: Dictionary = {"loops": {}, "shots": {}}
+	if b.is_empty():
+		return out
+	for lid: String in b["loops"]:
+		if lid == "crickets" or have_loops.has(lid):
+			continue  # crickets come from FaunaSounds (its own task in the build)
+		var pcm: PackedFloat32Array = Synth.loop_pcm(lid)
+		if not pcm.is_empty():
+			out["loops"][lid] = Synth.MusicSynth.to_wav(pcm, true)
+	for e: Array in b["events"]:
+		var snd: String = str(e[0])
+		if snd.begins_with("amb_") and not have_shots.has(snd):
+			out["shots"][snd] = _shot_list(snd)
+	return out
+
+
+## Main thread: files synth_bed's streams (an entry made meanwhile wins).
+static func adopt(made: Dictionary) -> void:
+	for lid: String in made.get("loops", {}):
+		if not _loop_cache.has(lid):
+			_loop_cache[lid] = made["loops"][lid]
+	for snd: String in made.get("shots", {}):
+		if not _shot_cache.has(snd):
+			_shot_cache[snd] = made["shots"][snd]
 
 
 func _process(delta: float) -> void:

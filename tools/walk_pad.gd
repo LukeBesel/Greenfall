@@ -637,6 +637,28 @@ static func _scan(label: String) -> void:
 		_check(pl.text.begins_with(Settings.glyph("interact") + " "), "%s: the prompt line starts with %s (%s)" % [label, Settings.glyph("interact"), pl.text])
 
 
+static var _songs_cache: Array[String] = []
+static var _songs_read: bool = false
+
+
+## Song titles and band names from data/songs.json (shown when a song starts; never a key name).
+static func _song_names() -> Array[String]:
+	if _songs_read:
+		return _songs_cache
+	_songs_read = true
+	var f: FileAccess = FileAccess.open("res://data/songs.json", FileAccess.READ)
+	var d: Variant = JSON.parse_string(f.get_as_text()) if f else null
+	if d is Dictionary:
+		for e: Variant in (d as Dictionary).get("songs", []):
+			if e is Dictionary and str((e as Dictionary).get("title", "")) != "":
+				_songs_cache.append(str((e as Dictionary)["title"]))
+		var a: Variant = (d as Dictionary).get("artists", {})
+		for e: Variant in (a.values() if a is Dictionary else (a if a is Array else [])):
+			if e is Dictionary and str((e as Dictionary).get("name", "")) != "":
+				_songs_cache.append(str((e as Dictionary)["name"]))
+	return _songs_cache
+
+
 static func _scan_node(n: Node, found: Array[String]) -> void:
 	if n is CanvasItem and not (n as CanvasItem).visible:
 		return
@@ -653,6 +675,8 @@ static func _scan_node(n: Node, found: Array[String]) -> void:
 		elif n is Label or n is Button:
 			t = str(n.get("text"))
 		if t != "":
+			for nm: String in _song_names():  # a song's own name ("Morning Shift" on the now-playing line) is no key
+				t = t.replace(nm, "")
 			var m: RegExMatch = _re.search(t)
 			if m:
 				found.append("'%s' in \"%s\" (%s)" % [m.get_string(), t.replace("\n", " ").left(70), n.name])

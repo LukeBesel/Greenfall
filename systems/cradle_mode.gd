@@ -23,6 +23,8 @@ const PROFILE_VERSION: int = 1
 const LEGACY_CHALLENGE_SLOT := 9
 const LockerItems := preload("res://systems/locker_items.gd")
 const CampaignParts := preload("res://systems/campaign_parts.gd")
+const Settlement := preload("res://systems/settlement.gd")  # [x007] settlement receipts
+const IndexRecovery := preload("res://systems/profile_index_recovery.gd")
 
 ## The profile in memory (see the class doc). Static so pure helpers and tests can reach it.
 static var profile: Dictionary = {}
@@ -44,6 +46,11 @@ static func boot() -> void:
 	else:
 		profile = default_profile()
 	apply_current()
+	if persist and not DevHooks.has("fresh") and not SaveManager.has_save() and current_index() > 0:
+		# A first landing cut before its checkpoint leaves the profile on a world with no save.
+		# Every start that skips the title's Continue (--orbit, any dev argument) must make the
+		# same choice: never build that planet blank, without its kit, over the Parts wallet.
+		read_continue_save()
 	if DevHooks.has("heirlooms"):  # dev: --heirlooms=id:lv+id:lv
 		for spec: String in DevHooks.get_s("heirlooms", "").split("+", false):
 			(profile["heirlooms"] as Dictionary)[spec.get_slice(":", 0)] = int(spec.get_slice(":", 1))
@@ -88,7 +95,9 @@ static func profile_path() -> String:
 
 
 static func load_profile() -> void:
-	var d: Dictionary = SaveManager.read_save(profile_path())
+	var d: Dictionary = read_profile_copy(profile_path())
+	if not d.get("worlds") is Array:
+		d = recover_index(d)
 	profile = from_dict(d)
 	# The game may have stopped after paying for a drive but before publishing
 	# its tier. Only the matching world checkpoint confirms this purchase.
@@ -101,6 +110,34 @@ static func load_profile() -> void:
 		if tier > 0 and paid.get("flags", {}).get("drive_payment") == pending \
 				and paid.get("stats", {}).get("drive_tier") == tier:
 			Homeward.state()["drive"] = tier
+	adopt_paid_drive()
+
+
+## [O124] A profile restored from an older copy (a cloud sync, a backup or a
+## copied file) can predate drives that newer world checkpoints already paid
+## for. Their Parts and local money keep the debit, so the tier must survive
+## too. As for Parts, only a receipt revision newer than this profile's own
+## says a checkpoint is newer, never its time or a larger tier alone. A fresh
+## or reset profile has no receipt and adopts nothing.
+static func adopt_paid_drive() -> void:
+	var own := CampaignParts.receipt(_p())
+	if own.is_empty():
+		return
+	var tier := Homeward.drive()
+	for w: Dictionary in worlds():
+		if not CampaignParts.campaign(w):
+			continue
+		var s := int(w.get("slot", -1))
+		var data := SaveManager.read_world(SaveManager.slot_path(s))
+		var saved := CampaignParts.receipt(data)
+		if saved.is_empty() or s not in saved["slots"] or int(saved["rev"]) <= int(own["rev"]):
+			continue
+		var t: Variant = data.get("stats", {}).get("drive_tier")
+		if SaveManager._number(t) and t == int(t) and int(t) > tier and not Homeward.drive_def(int(t)).is_empty():
+			tier = int(t)
+	if tier > Homeward.drive():
+		push_warning("[save] the profile was older than its worlds: drive tier %d restored from a newer checkpoint" % tier)
+		Homeward.state()["drive"] = tier
 
 
 ## The profile can already point to a new planet when a first landing is
@@ -129,11 +166,109 @@ static func read_continue_save() -> Dictionary:
 	return saved
 
 
+## [O123] Every copy of the profile is lost or unusable, so nothing links the world saves to
+## their planets. Rebuild the index from the world saves when exactly one index fits them
+## (systems/profile_index_recovery.gd). Otherwise start from the default profile with a hold:
+## while a slot it names is still on disk, no new world is made for a planet that slot could be,
+## so the next flight cannot make a second Ochre with a second arrival kit. Writes nothing.
+static func recover_index(lost: Dictionary) -> Dictionary:
+	var dir := SaveManager.save_dir()
+	if not persist or path_override != "" or IndexRecovery.slot_files(dir).is_empty():
+		return lost
+	var r := IndexRecovery.reconstruct(dir)
+	if r["ok"]:
+		if (r["worlds"] as Array).size() > 1:
+			push_warning("[save] %s could not be read: %d worlds were relinked from their saves" % [PROFILE_FILE, (r["worlds"] as Array).size()])
+		# [X016] O169: a relinked record has no away_total_s, but its slot still holds
+		# flags.landing_paid_upto from the lost profile's count. Start the record's count at that
+		# mark, or landing_claim caps every later stay on that world at 0 until it catches up.
+		var rp: Variant = (r["profile"] as Dictionary).get("worlds")
+		if rp is Array:
+			for w: Variant in rp:
+				if w is Dictionary and not (w as Dictionary).has("away_total_s"):
+					var f: Variant = SaveManager.read_world(SaveManager.slot_path(int(w.get("slot", -1)))).get("flags", {})
+					if f is Dictionary and SaveManager._number(f.get("landing_paid_upto")) and float(f["landing_paid_upto"]) > 0.0:
+						w["away_total_s"] = float(f["landing_paid_upto"])
+		return r["profile"]
+	var hold := {}
+	var could := IndexRecovery.could_hold(r, [0])
+	for s: int in could:
+		hold[str(s)] = str(Homeward.planet_def(int(could[s])).get("id", "")) if int(could[s]) >= 0 else ""
+	# Slots the newest Parts receipt counts but no file is left of: their arrival kit is already
+	# in the balance. A new world reuses such a slot first, so CampaignParts never pays it again.
+	var reuse: Array = []
+	for x: Dictionary in r["refusals"]:
+		if x["reason"] == "receipt_missing_slot":
+			reuse.append(int(x["slot"]))
+	push_warning("[save] %s could not be read and the world saves do not fit one profile (%s): new planets those saves could be stay closed" % [PROFILE_FILE, r["reason"]])
+	return {"index_hold": {"reason": str(r["reason"]), "slots": hold, "reuse": reuse}}
+
+
+## [O123] True while a world save left unlinked by a lost profile could be planet `planet_id`
+## ("" asks for a beyond-the-system world) and is still on disk.
+static func index_held(planet_id: String) -> bool:
+	var h: Variant = _p().get("index_hold")
+	if not h is Dictionary or not h.get("slots") is Dictionary:
+		return false
+	for s: String in h["slots"]:
+		var held := str(h["slots"][s])
+		if held != "" and held != planet_id:
+			continue
+		var path := SaveManager.slot_path(int(s))
+		for ext: String in ["", ".tmp", SaveManager.BACKUP_EXT, SaveManager.BROKEN_EXT]:
+			if FileAccess.file_exists(path + ext):
+				return true
+	return false
+
+
+## [O012] What each top-level key of a profile must be when it is there.
+const PROFILE_SHAPE: Dictionary = {"worlds": TYPE_ARRAY, "current": TYPE_FLOAT, "heirlooms": TYPE_DICTIONARY,
+	"homeward": TYPE_DICTIONARY, "locker": TYPE_DICTIONARY, "travel_upgrades": TYPE_DICTIONARY,
+	"starseeds": TYPE_FLOAT, "starseeds_total": TYPE_FLOAT}
+
+
+static func profile_well_formed(d: Dictionary) -> bool:
+	for k: String in PROFILE_SHAPE:
+		if d.has(k):
+			var t := typeof(d[k])
+			if t != int(PROFILE_SHAPE[k]) and not (int(PROFILE_SHAPE[k]) == TYPE_FLOAT and t == TYPE_INT):
+				return false
+	return true
+
+
+## [O012] The newest profile copy that reads and has a profile's shape: the file, the
+## .tmp of a write cut between its renames, then the profile before it. Unlike a world
+## slot, a lone profile.save.bak is never an erased game's leftover (delete_profile
+## removes the folder, reset_all rotates its fresh profile into the backup), so it is
+## used when the file itself is gone. Losing the profile used to forget every later
+## planet: the next flight made a second Ochre with a second arrival kit.
+static func read_profile_copy(path: String) -> Dictionary:
+	# [O218] A write whose last rename was refused (profile.save held open by a sync client or
+	# antivirus) leaves the newer profile, already read back whole, as .tmp beside the older file.
+	var newer := SaveManager.read_dict(path + ".tmp") if FileAccess.file_exists(path + ".tmp") else {}
+	if not newer.is_empty() and profile_well_formed(newer) \
+			and float(newer.get("saved_unix", 0.0)) > float(SaveManager.read_dict(path).get("saved_unix", 0.0)):
+		return newer
+	for ext: String in ["", ".tmp", SaveManager.BACKUP_EXT]:
+		if not FileAccess.file_exists(path + ext):
+			continue
+		var d := SaveManager.read_dict(path + ext)
+		if not d.is_empty() and profile_well_formed(d):
+			if ext != "":
+				push_warning("[save] %s could not be used: the profile from %s was loaded" % [path.get_file(), (path + ext).get_file()])
+			return d
+	return {}
+
+
 static func save_profile() -> bool:
 	if not persist:
 		return false
 	DirAccess.make_dir_recursive_absolute(profile_path().get_base_dir())
-	_p()["saved_unix"] = Time.get_unix_time_from_system()  # [worlds2] Steam Cloud: newest profile wins
+	# [worlds2] Steam Cloud: newest profile wins. [O110] Never behind the stamp it was loaded with.
+	var was: float = float(_p().get("saved_unix", 0.0))
+	if is_finite(was):  # [X016] a profile made after a deletion of this file is stamped after its record
+		was = maxf(was, SaveManager.erased_at(profile_path().get_base_dir(), PROFILE_FILE) - 1.0)
+	_p()["saved_unix"] = Time.get_unix_time_from_system() if not is_finite(was) else maxf(Time.get_unix_time_from_system(), was + 1.0)
 	var ok: bool = SaveManager.write_dict(profile_path(), to_dict())
 	if ok:
 		SteamService.on_saved(profile_path())  # [worlds2] the profile syncs with the world slots
@@ -148,22 +283,29 @@ static func to_dict() -> Dictionary:
 static func from_dict(d: Dictionary) -> Dictionary:
 	var p: Dictionary = default_profile()
 	if d.is_empty():
+		p[Settlement.KEY] = Settlement.new_book()  # [x007] a brand-new profile: its campaign id
 		return p
 	for k: String in ["starseeds", "starseeds_total"]:
 		p[k] = float(d.get(k, 0.0))
 	p["unlocked"] = bool(d.get("unlocked", false))
 	p["saved_unix"] = float(d.get("saved_unix", 0.0))  # [worlds2]
-	if d.has("name"):  # [worlds2] the save profile's name (systems/profile_slots.gd)
-		p["name"] = str(d["name"])
+	if d.get("name") is String:  # [worlds2] the save profile's name (systems/profile_slots.gd)
+		p["name"] = d["name"]
 	if d.get("locker") is Dictionary:
 		p["locker"] = d["locker"].duplicate(true)
 	if d.get(Pace.HAND_PRESS) is bool:
 		p[Pace.HAND_PRESS] = d[Pace.HAND_PRESS]
 	if d.get("travel_upgrades") is Dictionary:
 		p["travel_upgrades"] = d["travel_upgrades"].duplicate(true)
+	if d.get(Homeward.PAID_DRIVE) is Dictionary:
+		p[Homeward.PAID_DRIVE] = d[Homeward.PAID_DRIVE].duplicate(true)
 	var wallet := CampaignParts.receipt(d)
 	if not wallet.is_empty():
 		p[CampaignParts.KEY] = wallet
+	if d.has(Settlement.KEY):  # [x007]
+		p[Settlement.KEY] = Settlement.sanitize(d[Settlement.KEY])
+	if d.get("index_hold") is Dictionary:  # [O123] see recover_index
+		p["index_hold"] = d["index_hold"].duplicate(true)
 	if d.has("wren_relay"):
 		p["wren_relay"] = clampi(int(d["wren_relay"]), 0, SignalTower.max_tier())
 	var hl: Dictionary = {}
@@ -171,7 +313,7 @@ static func from_dict(d: Dictionary) -> Dictionary:
 		hl[str(k)] = int(d["heirlooms"][k])
 	p["heirlooms"] = hl
 	var ws: Array = []
-	var records: Array = d.get("worlds", [])
+	var records: Array = d["worlds"] if d.get("worlds") is Array else []  # [O012] never a script error
 	var selected := clampi(int(d.get("current", 0)), 0, maxi(0, records.size() - 1))
 	for i in records.size():
 		var w: Variant = records[i]
@@ -241,6 +383,7 @@ static func has_modifier(id: String) -> bool:
 static func apply_current() -> void:
 	SaveManager.slot = int(current_world().get("slot", 0))
 	Economy.planet["name"] = world_name()
+
 
 
 ## A new world's ground look on the district's FieldView (data/cradle.json world_types
@@ -473,6 +616,12 @@ static func _next_slot() -> int:
 	var used: Array = []
 	for w: Dictionary in worlds():
 		used.append(int(w.get("slot", 0)))
+	var h: Variant = _p().get("index_hold")  # [O123] see recover_index
+	if h is Dictionary and h.get("reuse") is Array:
+		for r: Variant in h["reuse"]:
+			if SaveManager._number(r) and int(r) not in used and int(r) not in [7, 8, LEGACY_CHALLENGE_SLOT] \
+					and not SaveManager.has_save(int(r)) and not FileAccess.file_exists(SaveManager.slot_path(int(r)) + SaveManager.BACKUP_EXT):
+				return int(r)
 	var s: int = 0
 	# A reset interrupted before cleanup may have left an unlisted world
 	# on disk. Never attach that slot to a new planet.
@@ -616,6 +765,8 @@ static func _carry_flags() -> Dictionary:
 
 ## Seeds a new world and starts it. Saves the world being left first. Returns the new record.
 static func launch_new_world(tree: SceneTree = null, slot: int = -1) -> Dictionary:
+	if index_held(""):  # [O123]
+		return {}
 	bank()
 	if tree:
 		SaveManager.save_game()
@@ -641,6 +792,7 @@ static func switch_world(i: int, tree: SceneTree = null) -> bool:
 	CampaignParts.leave_in_memory()
 	var carry: Dictionary = _carry_flags()
 	var origin := current_index()
+	set_aside_cut_landing(i)  # [O011]
 	_p()["current"] = i
 	apply_current()
 	if SaveManager.has_save():
@@ -656,6 +808,30 @@ static func switch_world(i: int, tree: SceneTree = null) -> bool:
 	save_profile()
 	mirror_stats()
 	_change_scene(tree)
+	return true
+
+
+## [O011] A later world whose first arrival checkpoint was cut off mid-write
+## keeps only an unreadable .tmp: the world was never left (no last_unix), no
+## Parts receipt names its slot, and it has no save or backup. has_save() still
+## counted that .tmp, so the rocket and the world list refused the planet for
+## good. Move it aside as .broken so the landing is prepared again, exactly
+## like a landing that never wrote anything. Every other unreadable slot keeps
+## refusing (tests/test_profiles.gd test_unreadable_destination_...).
+static func set_aside_cut_landing(i: int) -> bool:
+	if i <= 0 or i >= worlds().size():
+		return false
+	var w: Dictionary = worlds()[i]
+	var slot := int(w.get("slot", -1))
+	if slot < 0 or slot == LEGACY_CHALLENGE_SLOT or w.has("last_unix") \
+			or slot in CampaignParts.receipt(_p()).get("slots", []):
+		return false
+	var path := SaveManager.slot_path(slot)
+	if FileAccess.file_exists(path) or FileAccess.file_exists(path + SaveManager.BACKUP_EXT) \
+			or not FileAccess.file_exists(path + ".tmp") or not SaveManager.read_world(path).is_empty():
+		return false
+	var kept := SaveManager.set_aside(path + ".tmp", path)  # [O126] keeps an older .broken
+	push_warning("[save] %s: a first landing cut off mid-write, kept as %s; the landing starts again" % [path.get_file(), kept.get_file()])
 	return true
 
 
@@ -683,8 +859,16 @@ static func select_world(i: int) -> bool:
 	var slot := int(worlds()[i].get("slot", 0))
 	if slot == LEGACY_CHALLENGE_SLOT:
 		return false
+	# [O011][O236] Also when the cut landing is the profile's current world: a fresh launch
+	# points the slot at it, and the check below then refused it as unreadable.
+	set_aside_cut_landing(i)
 	if slot != SaveManager.slot and SaveManager.has_save(slot) and SaveManager.read_world(SaveManager.slot_path(slot)).is_empty():
 		return false
+	if SaveManager.slot != LEGACY_CHALLENGE_SLOT and not SaveManager.has_save():
+		# A first landing cut before its checkpoint leaves the profile on a world with no
+		# save. Start from the newest checkpoint, as Continue does, so its receipt, gear and
+		# carried flags are read below (a lost profile write can leave them only there).
+		read_continue_save()
 	var carry: Dictionary = {}
 	if SaveManager.slot != LEGACY_CHALLENGE_SLOT and SaveManager.has_save():
 		# The slot can be newer than the profile if the app closed between
@@ -714,6 +898,41 @@ static func select_world(i: int) -> bool:
 	return true
 
 
+## [O122] Recovery candidates for the title's "Recover a planet" list (read-only scan).
+const RecoveryCandidates := preload("res://systems/opus/o122/recovery_candidates.gd")
+
+
+## [O122] Lists one orphaned world again, only after the player confirmed that exact slot on
+## the title. Re-scans first and refuses unless the slot is still offered, or the player picked
+## it out of a tie. An unlisted slot gets a bare planet record (no arrival kit, carry, Parts,
+## tools or locker gear: its own save keeps its own Cubes). A listed slot with only its backup
+## left gets the backup copied to the main file (the backup stays). The current world, its
+## Parts receipt and Continue's choice do not change.
+static func restore_orphan(slot: int, picked_from_tie: bool = false) -> bool:
+	if not persist:
+		return false
+	SaveManager.finish_write()
+	var c: Dictionary = {}
+	for x: Dictionary in RecoveryCandidates.scan(SaveManager.save_dir(), _p())["candidates"]:
+		if int(x["slot"]) == slot:
+			c = x
+	if c.is_empty() or not (c["status"] == "offer" or (picked_from_tie and c["status"] == "tie")):
+		return false
+	var path := SaveManager.slot_path(slot)
+	if str(c.get("best_copy", "")).ends_with(SaveManager.BACKUP_EXT) and not SaveManager.has_save(slot):
+		var b := SaveManager.read_dict(path + SaveManager.BACKUP_EXT)
+		if b.is_empty() or not SaveManager.well_formed(b) or not SaveManager.write_dict(path, b):
+			return false
+	if c["kind"] == "lone_backup":
+		return SaveManager.has_save(slot)
+	var k := Homeward.planet_index(str(c["planet"]))
+	if k < 0 or Homeward.world_of(k) >= 0 or SaveManager.read_world(path).is_empty():
+		return false
+	var w := Homeward.make_planet_world(k, slot)
+	w["recovered_unix"] = Time.get_unix_time_from_system()
+	return save_profile()
+
+
 ## [worlds2] After SaveManager.set_profile: read that save profile's Cradle profile and point the
 ## save slot at its current world.
 static func reload_for_profile() -> void:
@@ -740,13 +959,17 @@ static func _fresh_profile() -> Dictionary:
 static func reset_all(pilot_name: String = "") -> bool:
 	SaveManager.finish_write()
 	var fresh := _fresh_profile()
+	fresh[Settlement.KEY] = Settlement.new_book()  # [x007] a new campaign id: no old world's receipt applies
 	var clean := ProfileSlots.clean_name(pilot_name)
 	if clean != "":
 		fresh["name"] = clean
 	if persist:
 		var path := profile_path()
 		DirAccess.make_dir_recursive_absolute(path.get_base_dir())
-		fresh["saved_unix"] = Time.get_unix_time_from_system()
+		# [X016] after the profile it replaces (O110: that stamp can be ahead of this clock), or a
+		# sync keeps the old profile as the newer one and the New Game is undone on the next start
+		var was: float = float(_p().get("saved_unix", 0.0))
+		fresh["saved_unix"] = maxf(Time.get_unix_time_from_system(), was + 1.0 if is_finite(was) else 0.0)
 		if not SaveManager.write_dict(path, fresh):
 			return false
 		for w: Dictionary in worlds():

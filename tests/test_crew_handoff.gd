@@ -1041,7 +1041,9 @@ func test_local_hiring_distinguishes_full_overflow_and_max_level() -> void:
 	BotFabricator.spawn_on_globe(crew, [{"cell": HOME}], "scoopie", 0)
 	assert_eq(fleet.crew_size("clean"), cap + 1)
 	assert_false(fleet.can_build("scoopie"))
-	assert_eq(fleet.build_block_reason("scoopie"), "No room for more robots.")
+	# [o065] Over the cap below the top level an upgrade still opens room, so the reason says so
+	# (was "No room for more robots.", which told the player nothing would help).
+	assert_eq(fleet.build_block_reason("scoopie"), "Crew full (%d/%d): upgrade the base" % [cap + 1, cap])
 	assert_string_contains(BenchBots.counter(fleet), "CLEANERS %d (FULL)" % (cap + 1))
 	assert_string_contains(BenchBots.counter(fleet), "HAULERS 0/%d" % cap)
 	var row := _build_row(fleet, "build_scoopie")

@@ -50,8 +50,7 @@ func _ready() -> void:
 			say("perfect", 0.35))
 	EventBus.upgrade_bought.connect(func(_id: String, _l: int) -> void:
 		say("upgrade", 0.3)
-		if GameState.get_currency("parts").to_float() < 40.0 and not GameState.flags.get("wren_hint_robot", false):  # [ui2] parts are a currency
-			GameState.flags["wren_hint_robot"] = true
+		if GameState.get_currency("parts").to_float() < 40.0 and int(GameState.stats.get("robots_built", 0)) <= 0 and not Once.done("wren_first_robot_hint"):  # [ui2] parts are a currency; [O196] spent when she says it, and only before a robot
 			say("first_robot_hint", 1.0, true))
 	EventBus.robot_built.connect(func(rname: String) -> void: say("robot_built", 1.0, true, {"robot": rname}))
 	EventBus.part_found.connect(func(_t: int, rarity: int) -> void:
@@ -233,7 +232,9 @@ func say(trigger: String, chance: float = 1.0, important: bool = false, vars: Di
 		return
 	if trigger in MUTED or (trigger.begins_with("event_") and stage_override < 0):  # [v4calm] item 49 (events: their toast says it)
 		return
-	if trigger in ONCE and not Once.take("wren_" + trigger):  # [v4calm] item 47
+	# [v4calm] item 47. [O196] Taken when the line is spoken (_process), not here: a save while it
+	# waits (behind a modal or earlier lines), or an empty pool at this signal stage, spent it unsaid.
+	if trigger in ONCE and (Once.done("wren_" + trigger) or _queue.any(func(q: Dictionary) -> bool: return q.get("once", "") == "wren_" + trigger)):
 		return
 	if not important:  # [onboard] chatter: much rarer, spaced out
 		chance *= CHATTER_MULT
@@ -269,14 +270,31 @@ func say(trigger: String, chance: float = 1.0, important: bool = false, vars: Di
 	var pick: int = options[randi() % options.size()]
 	used.append(pick)
 	GameState.flags[used_key] = used
-	var text: String = tr(str(pool[pick])).format({"name": GameState.flags.get("patch_name", "Lumi")}.merged(vars))
+	var text: String = fill(tr(str(pool[pick])), {"name": GameState.flags.get("patch_name", "Lumi")}.merged(vars))
 	if stage_override >= 0:
 		_pass[text] = true
 	_queue.append({"text": text, "stage": st if stage_override < 0 else stage_override})
+	if trigger in ONCE:
+		_queue.back()["once"] = "wren_" + trigger
 	# A quick purchase can leave the frame repair or first hire receipt
 	# waiting beneath the menu. Let the player see it before WREN reacts.
 	if trigger in ["signal_up", "robot_built"]:
 		_queue.back()["after_story"] = true
+
+
+## {key} substitution in one pass: a robot's chosen name is inserted as typed, never scanned again.
+static func fill(template: String, vars: Dictionary) -> String:
+	var out := ""
+	var i := 0
+	while i < template.length():
+		var a := template.find("{", i)
+		var b := template.find("}", a + 1) if a >= 0 else -1
+		if b < 0:
+			break
+		var key := template.substr(a + 1, b - a - 1)
+		out += template.substr(i, a - i) + (str(vars[key]) if vars.has(key) else template.substr(a, b + 1 - a))
+		i = b + 1
+	return out + template.substr(i)
 
 
 ## [clarity] One line at a time: her next line waits until the bar has shown the one before it
@@ -338,11 +356,12 @@ func _process(delta: float) -> void:
 				speak(tr("Remember that first blade of grass, Lumi? Look at your map now [%s].") % Settings.glyph("open_globe"), stage())
 	if _cooldown <= 0.0 and not _queue.is_empty() and not modal and not _bar_busy():  # [v2guide] nothing during modals
 		var l: Dictionary = _queue.pop_front()
-		line_started.emit(l["text"], int(l["stage"]))
-		var cue: Callable = l.get("cue", Callable())
-		if cue.is_valid() and awake():
-			cue.call()
-		_cooldown = Subtitles.total_time(str(l["text"])) + 0.6  # [intro2] the line is fully read before the next
+		if not l.has("once") or Once.take(str(l["once"])):  # [O196] a once line is spent as it is spoken
+			line_started.emit(l["text"], int(l["stage"]))
+			var cue: Callable = l.get("cue", Callable())
+			if cue.is_valid() and awake():
+				cue.call()
+			_cooldown = Subtitles.total_time(str(l["text"])) + 0.6  # [intro2] the line is fully read before the next
 	# Idle remark once per idle stretch.
 	if world and world.patch:
 		var idle: float = world.patch._idle_time

@@ -96,6 +96,7 @@ static func progress(ms: Dictionary, m: Dictionary) -> float:
 ## Marks every newly met milestone done and pays it. Returns the new ids (in data order).
 ## held_finale: [qa] a milestone that plays the finale waits (Homeward.finale_closed).
 static func check(m: Dictionary, held_finale: bool = false) -> Array[String]:
+	reconcile()
 	var out: Array[String] = []
 	for ms: Dictionary in milestones():
 		var id: String = str(ms["id"])
@@ -110,11 +111,29 @@ static func check(m: Dictionary, held_finale: bool = false) -> Array[String]:
 	return out
 
 
+## [o181] The two records of a milestone agree: bloom_done pays, flags.bloom_<id> is the
+## achievement. A save holding one without the other gets the missing one, never a second payment.
+## [o184] Where the game ends, the ending film (story/verdance_ending.gd) is the finale: once it has
+## been seen the finale milestone, its reward and the full Bloom Core follow, as after BloomFinale.
+static func reconcile() -> void:
+	for ms: Dictionary in milestones():
+		var id: String = str(ms["id"])
+		if is_done(id):
+			GameState.flags["bloom_" + id] = true
+		elif GameState.flags.get("bloom_" + id, false):
+			done_list().append(id)
+	if Homeward.ends_here() and VerdanceEnding.seen():
+		end_bloom()
+
+
 static func _pay(reward: Dictionary, mult: float) -> String:
 	var bits: Array[String] = []
 	for k: String in reward:
 		var amt: float = round(float(reward[k]) * mult)
-		GameState.add_currency(k, BigNum.from_float(amt))
+		if k == Currencies.CUBES:
+			GameState.award_scaled_cubes(amt)  # [opus O159] a milestone gift, not production
+		else:
+			GameState.add_currency(k, BigNum.from_float(amt))
 		bits.append(L10nFmt.amount(k, amt, true))  # [i18n2]
 	return "  ".join(bits)
 

@@ -10,6 +10,8 @@ var _cur: Dictionary
 
 
 func before_each() -> void:
+	# Digging is off in the game; these older tests still cover the dormant code.
+	PartDetector.DIGGING = true
 	_flags = GameState.flags.duplicate(true)
 	_stats = GameState.stats.duplicate(true)
 	_cur = GameState.currencies.duplicate()
@@ -18,6 +20,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	PartDetector.DIGGING = false
 	GameState.flags = _flags
 	GameState.stats = _stats
 	GameState.currencies = _cur
@@ -922,6 +925,9 @@ func test_recycler_pays_the_last_bridge_part_between_guide_updates() -> void:
 	var town: Bellford = autofree(Bellford.new())
 	Bellford.inst = town
 	town.geo = BellfordRiver.frame(Vector3.UP, 1840.0)
+	# [o072] A real Bellford always has its river line (BellfordRiver.carve); the bank checks need it.
+	# Lumi stands at the site centre, on the pad's (west) bank, 160 m short of the river.
+	town.geo.merge({"N": Vector2.RIGHT, "T": Vector2.DOWN, "D": 160.0, "A": 0.0, "L": 520.0, "hw": 15.0})
 	town.so = autofree(SliceOrbit.new())
 	town.so.globe = autofree(OrbitPlanet.new())
 	town.so.globe.shore_v = 5

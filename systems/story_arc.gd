@@ -131,23 +131,49 @@ static func route_hint() -> String:
 	var next_world := next_unfinished()
 	if next_world >= 0:
 		var share := Homeward.stored_pct(next_world)
-		# The last tool can lift Verdance's ceiling while Lumi is away.
-		# Match the map's survey until landing records the restoration.
-		if next_world == 0 and Homeward.current_planet() > 0:
-			share = Homeward.clean_share(0)
+		# Away crews (and, on Verdance, the last tool) can raise another world's share
+		# while Lumi is elsewhere. Match the map's survey until landing records it.
+		if Homeward.current_planet() >= 0 and next_world != Homeward.current_planet():
+			share = Homeward.clean_share(next_world)
 			if share >= 1.0:
-				return TranslationServer.translate("Return to Landing Yard on Verdance")
-		return TranslationServer.translate("Restore every planet. %s is %d%% clean.") % [Homeward.planet_name(next_world), floori(share * 100.0)]
+				# [O001 F1] Finished by its crews: landing records it, so say where to fly.
+				if next_world == 0:
+					return TranslationServer.translate("Return to Landing Yard on Verdance")
+				return TranslationServer.translate("Fly to %s") % Homeward.planet_name(next_world)
+		return TranslationServer.translate("Restore every planet. %s is %d%% clean.") % [Homeward.planet_name(next_world), floori(share * 100.0 + 1e-8)]
 	return TranslationServer.translate("Build the Homeward rocket at Landing Yard on Verdance.")
 
 
 ## The compact card and the expanded explanation must agree on where to fly.
+## Every tool comes from a later world, so a world that every tool already lifts (cap 100%) can
+## be finished in one visit. Prefer those, lowest credit first, and keep Verdance for last: the
+## Homeward rocket is built there. Otherwise the lowest credit, as before.
 static func next_unfinished() -> int:
 	var next_world: int = -1
+	var ready: int = -1
 	for k: int in Homeward.planets().size():
-		if not Homeward.restored(k) and (next_world < 0 or Homeward.stored_pct(k) < Homeward.stored_pct(next_world)):
+		if Homeward.restored(k):
+			continue
+		if next_world < 0 or Homeward.stored_pct(k) < Homeward.stored_pct(next_world):
 			next_world = k
-	return next_world
+		if k > 0 and Homeward.cap_for(k) >= 1.0 and (ready < 0 or Homeward.stored_pct(k) < Homeward.stored_pct(ready)):
+			ready = k
+	return ready if ready >= 0 else next_world
+
+
+## A visited world whose gate already reads open but whose gift never reached the meters: its
+## crews crossed the gate while Lumi was away. Landing there plays its exit beat. -1 if none.
+static func owed_gift(here: int) -> int:
+	for k: int in Homeward.planets().size():
+		if k != here and Homeward.world_of(k) >= 0 and not given(k) and leave_open(k):
+			return k
+	# [O237] A legacy save can owe a gift whose gate a later, higher threshold has not reached
+	# yet (no exit beat, so no kept chart). That world still has work: send Lumi there.
+	for k: int in Homeward.planets().size():
+		if k != here and Homeward.world_of(k) >= 0 and not given(k) and Homeward.leave_pct(k) > 0.0 \
+				and Homeward.cap_for(k) > Homeward.stored_pct(k) + Homeward.SHARE_EPS:
+			return k
+	return -1
 
 
 static func reason(k: int) -> String:

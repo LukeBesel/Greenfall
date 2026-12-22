@@ -78,7 +78,7 @@ var _pool_ok: bool = false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	rng.randomize()
+	DevHooks.seed_rng(rng, "tunes")
 	if AudioServer.get_bus_index(BUS) == -1:
 		AudioServer.add_bus()
 		var idx: int = AudioServer.bus_count - 1
@@ -177,6 +177,10 @@ func _start_scratch() -> bool:
 	_crackle.play()
 	print("[tunes] scratched CD: %s (last play)" % scratch)
 	scratch_started.emit(scratch)
+	# The copy is spent. Write that now (on the autosave's worker thread): a crash before
+	# the next minute's autosave must not hand back a disc that has already been heard.
+	if not manual and scratch == id:
+		SaveManager.save_game(true, true)
 	return true
 
 
@@ -267,6 +271,13 @@ func _select_radio_song(id: String) -> void:
 			_fade_all(1.5)
 			slot["target"] = 1.0
 			_main = i
+			# Heard again: the shuffle must not pick it straight after.
+			if recent.is_empty() or recent[recent.size() - 1] != id:
+				recent.append(id)
+			while recent.size() > 6:
+				recent.remove_at(0)
+			if recent.is_empty() or recent[recent.size() - 1] != id:
+				recent.append(id)  # heard again: the shuffle must not pick it next
 			return
 	_start(id, 1.5)
 
@@ -639,6 +650,9 @@ func _start(id: String, fade: float) -> bool:
 		return false
 	_fade_all(fade)
 	var k: int = 1 - _main
+	# A third pick inside one crossfade: reuse the quieter player, so the cut is barely heard.
+	if str(_slot[k]["id"]) != "" and str(_slot[_main]["id"]) != id and float(_slot[_main]["gain"]) < float(_slot[k]["gain"]):
+		k = _main
 	# The intro and story cues deliberately restart at zero. Drop any old copy first.
 	for i: int in _slot.size():
 		if _slot[i]["id"] == id:

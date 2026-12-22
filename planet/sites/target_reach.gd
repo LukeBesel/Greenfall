@@ -73,7 +73,7 @@ func why(d: Vector3) -> String:
 ## why() without the collider probe (footprints, water, slope only): the walk out uses this.
 func why_ground(d: Vector3) -> String:
 	var c: int = field.grid.cell_at(d)
-	if c < 0 or field.is_water(c):
+	if c < 0 or (field.is_water(c) and not Bellford.deck_at(terrain.ground(d))):  # [O088] the repaired Wend Bridge is land (as Patch._water_at)
 		return "water"
 	if keep_out and keep_out.in_building(d):
 		return "building"

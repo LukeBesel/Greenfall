@@ -71,7 +71,7 @@ class Slot:
 func _ready() -> void:
 	top_level = true
 	global_transform = Transform3D.IDENTITY
-	_rng.randomize()
+	DevHooks.seed_rng(_rng, "pickup_fx")
 	var glow_shader: Shader = preload("res://art/shaders/pickup_glow.gdshader")
 	for i: int in POOL:
 		var s := Slot.new()

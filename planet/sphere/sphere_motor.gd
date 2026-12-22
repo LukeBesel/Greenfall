@@ -105,6 +105,11 @@ var _hop_from: float = 0.0   # analytic altitude at take-off
 var _perch: float = 0.0      # [v11jump] extra ride height while he rests on a body the ground ray does not see (a bale)
 var _wall_q: PhysicsShapeQueryParameters3D
 var _retry_floor := false
+## [O059] Longest single integration step (s); 0 = none. A longer delta (Engine.time_scale above 1:
+## the --time-scale=4 / 8 autoplay, soaks and walk tools) is split into equal substeps, so the hop,
+## the hover spring and the slide integrate as at the rate they were tuned at. One call at 1x.
+var max_dt: float = 0.0
+var _keep_top: float = 0.0  # [O230] place(keep_height): look for a floor from this high (0: FLOOR_UP_M)
 
 
 func _init(p_surface: SphereSurface = null) -> void:
@@ -116,8 +121,11 @@ func up(body: Node3D) -> Vector3:
 
 
 ## Places the body on the ground under `pos`, facing `facing` (projected to the tangent plane).
-func place(body: CharacterBody3D, pos: Vector3, facing: Vector3) -> void:
+## keep_height [O230]: `pos` is where he stood (a save): a floor up to that height (a raised deck
+## more than FLOOR_UP_M over the ground, like the repaired Wend Bridge) is stood on, not passed under.
+func place(body: CharacterBody3D, pos: Vector3, facing: Vector3, keep_height: bool = false) -> void:
 	var u: Vector3 = surface.up_at(pos)
+	_keep_top = maxf(0.0, (pos - surface.ground(u)).dot(u) - ride_height + 0.6) if keep_height else 0.0
 	body.global_position = surface.ground(u) + u * ride_height
 	fwd = SphereMath.tangent_dir(facing, u, fwd)
 	_last_up = u
@@ -149,7 +157,8 @@ func _stand_on_floor(body: CharacterBody3D, u: Vector3) -> bool:
 	if space == null:
 		return false
 	var foot := surface.ground(u)
-	var ray := PhysicsRayQueryParameters3D.create(foot + u * SiteReach.FLOOR_UP_M, foot, PhysLayers.WORLD, [body.get_rid()])
+	var keep: bool = _keep_top > SiteReach.FLOOR_UP_M
+	var ray := PhysicsRayQueryParameters3D.create(foot + u * (_keep_top if keep else SiteReach.FLOOR_UP_M), foot, PhysLayers.WORLD, [body.get_rid()])
 	var hit := space.intersect_ray(ray)
 	if hit.is_empty() or not hit["collider"] is StaticBody3D or (hit["normal"] as Vector3).dot(u) < cos(max_slope):
 		return false
@@ -168,8 +177,9 @@ func _stand_on_floor(body: CharacterBody3D, u: Vector3) -> bool:
 		probe.transform = cs.global_transform.translated(target - body.global_position)
 		if not space.intersect_shape(probe, 1).is_empty():
 			return false  # no room to stand here
-		if lift > ray_top:
-			# If he already fits below a high slab it is a roof, not a floor.
+		if lift > ray_top and not keep:
+			# If he already fits below a high slab it is a roof, not a floor. (Not for a saved spot:
+			# he stood on it, at that height.)
 			probe.transform = cs.global_transform
 			if not space.intersect_shape(probe, 8).any(func(h: Dictionary) -> bool: return h["rid"] == hit["rid"]):
 				return false
@@ -207,9 +217,22 @@ func sample_ground(body: CharacterBody3D, u: Vector3) -> Array:
 
 
 func step(body: CharacterBody3D, wish: Vector3, delta: float, boost: bool = false, jump: bool = false) -> void:
+	if max_dt <= 0.0 or delta <= max_dt * 1.001:
+		_step(body, wish, delta, boost, jump)
+		return
+	var n: int = ceili(delta / max_dt - 0.001)
+	var all_hits: Array[KinematicCollision3D] = []
+	for i: int in n:
+		_step(body, wish, delta / float(n), boost, jump and i == 0)
+		all_hits.append_array(hits)
+	hits = all_hits
+
+
+func _step(body: CharacterBody3D, wish: Vector3, delta: float, boost: bool, jump: bool) -> void:
 	if _retry_floor:
 		_retry_floor = false
 		_stand_on_floor(body, up(body))
+	_keep_top = 0.0
 	var p0: Vector3 = body.global_position
 	var u: Vector3 = surface.up_at(p0)
 	if _last_up == Vector3.ZERO:

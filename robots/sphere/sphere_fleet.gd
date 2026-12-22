@@ -67,7 +67,22 @@ func bay_orders() -> Dictionary:
 	return GameState.flags.get("bay_orders_" + PlanetSteps.planet(), {})
 
 
+## [X006] The planet's fleet cap: the same number the Fabricator stops at (98 on Verdance),
+## read from the planet's globe spec (the live globe is generated from it).
+## Every new robot needs room under it as well as under its Bay's job crew limit. A paid Bay
+## order is checked when it is placed; at release it may still go one over (release_role), so
+## each Bay adds at most one robot past either limit. Nothing removes a robot already here.
+func planet_cap() -> int:
+	var freq := int(GlobeSpec.of(PlanetSteps.planet()).frequency)
+	return BotFabricator.cap_for_cells(GlobeSpec.cells_for(freq)) if crew != null else 0
+
+
 func build_block_reason(type_id: String) -> String:
+	# The one Parts Finder is not a crew robot and stays exempt.
+	var cap := planet_cap()
+	if type_id != "finder" and cap > 0 and robot_total() >= cap \
+			and PlanetRobots.allowed_here(type_id, count(type_id)) and Research.robot_unlocked(type_id):
+		return tr("No room for more robots.")
 	if type_id == "finder":
 		if count(type_id) > 0:
 			return tr("Your Parts Finder is already on duty.")
@@ -111,22 +126,27 @@ func advance_orders(delta: float) -> void:
 ## fills the crew during assembly. Normal hiring still uses join_crew.
 func release_role(bay: BotBay, rid: String) -> String:
 	var order: Dictionary = bay_orders().get(bay.key, {})
-	if not crew or bay.world != world or order.get("type") != rid or not Economy.robots.has(rid):
+	if not crew or bay.world != world or not bay.is_inside_tree() or order.get("type") != rid or not Economy.robots.has(rid):
 		return ""
 	if rid == "finder" and count(rid) > 0:
 		return ""
-	var role := join_crew(rid)
-	if role != "":
-		return role
+	# Count the Bay's own yard, not the one Lumi stands nearest.
+	var hub := crew.nearest_hub(crew.grid.centers[crew.grid.cell_at(bay.build_point())])
+	var counts := {}
+	for unit: Dictionary in crew.hub_robots(hub):
+		counts[unit.role] = int(counts.get(unit.role, 0)) + 1
+	var limit := crew_cap()
+	var jobs: Array[String] = [crew_of_type(rid)]
+	if str(Economy.robots[rid].get("role", "")) == "any":
+		jobs = AUTO_JOBS if AutoGrow.on() else MULTI_JOBS
+	for j: String in jobs:
+		if int(counts.get(j, 0)) < limit:
+			return j
 	var paid: Variant = order.get("paid")
 	if not paid is Dictionary or (float(paid.get("parts", 0)) <= 0 and float(paid.get("cubes", 0)) <= 0):
 		return ""
-	var hub := crew.nearest_hub(crew.grid.centers[crew.grid.cell_at(bay.build_point())])
-	var counts := {}
-	var limit := crew_cap()
-	for unit: Dictionary in crew.hub_robots(hub):
-		counts[unit.role] = int(counts.get(unit.role, 0)) + 1
-		if counts[unit.role] > limit:
+	for role: String in counts:
+		if counts[role] > limit:
 			return ""
 	return crew_of_type(rid)
 
@@ -134,7 +154,8 @@ func release_role(bay: BotBay, rid: String) -> String:
 func release_order(bay: BotBay, rid: String) -> bool:
 	var orders := bay_orders()
 	var order: Dictionary = orders.get(bay.key, {})
-	if not crew or bay.world != world or order.get("type") != rid or order.left > 0.0:
+	# A detached Bay has no position: keep the order until it stands in the world again.
+	if not crew or bay.world != world or not bay.is_inside_tree() or order.get("type") != rid or order.left > 0.0:
 		return false
 	var role := release_role(bay, rid)
 	orders.erase(bay.key)
@@ -143,7 +164,14 @@ func release_order(bay: BotBay, rid: String) -> bool:
 		if order.get("paid") is Dictionary:
 			GameState.settle_order(order.paid, true)
 		return true
-	return _roll_out(rid, bay.build_point(), role) != null
+	var hired := crew.units.size()
+	if _roll_out(rid, bay.build_point(), role) != null:
+		return true
+	# Placement failed before the robot joined the crew: keep the paid
+	# order so the next press retries it without a second charge.
+	if crew.units.size() == hired:
+		orders[bay.key] = order
+	return false
 
 
 func _process(_delta: float) -> void:

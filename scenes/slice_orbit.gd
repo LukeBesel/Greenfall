@@ -72,6 +72,8 @@ func build(p_world: Node3D) -> void:
 	var pid: String = GlobeSpec.current_id() if DevHooks.has("orbit-planet") else str(od.get("planet_id", home_pid))
 	var spec: Dictionary = GlobeSpec.of(pid)
 	PlanetCfg.use_planet(pid)  # [v7planet] life, hub plan, sky and sound follow the globe's planet (core/planet_cfg.gd)
+	var snd_out: Dictionary = {}
+	var snd_task: int = BuildBudget.add_task(Audio.planet_sound_work(pid, snd_out), "planet sound") if BuildBudget.active() else -1  # [O051] the planet's instruments and ambience bed (pure maths)
 	if pid != home_pid:  # [v7planet] a planet outside the campaign's current one (--orbit-planet): its own name on the HUD
 		Economy.planet["name"] = PlanetCfg.name_of(pid)
 	if int(od.get("freq", spec["frequency"])) != int(spec["frequency"]) or str(od.get("planet_id", pid)) != pid:
@@ -247,6 +249,9 @@ func build(p_world: Node3D) -> void:
 	if calls_task >= 0:
 		await BuildBudget.join(calls_task)
 		FaunaNativeSounds.ensure(calls)
+	if snd_task >= 0:
+		await BuildBudget.join(snd_task)
+		Audio.adopt_planet_sound(snd_out)
 	BuildBudget.sub(0.2)
 	if BuildBudget.active():
 		await FaunaModels.prewarm()  # [v5load] the animals' procedural meshes, before the hub frame makes the wildlife
@@ -487,7 +492,7 @@ func on_hex_clean(hid: int, quiet: bool = false, report: Dictionary = {}, by_lum
 			ob.clear_receipt = gain
 	var parts := 0
 	if first and by_lumi:
-		parts = HexSalvage.pay()
+		parts = HexSalvage.pay(hid)  # [x018] keyed: a rolled-back world does not pay this hex's Parts twice
 	if not report.is_empty():
 		# Record the actual payment separately from sales. Never pay on return.
 		report["bonus"] = float(report.get("bonus", 0.0)) + bonus.to_float()
@@ -1437,7 +1442,14 @@ func persist_save() -> void:
 		cubes.append(cd)
 	var gdn: Garden = w.get("garden")
 	if gdn:
-		GameState.world["garden"] = gdn.persist()  # the hub's dict (GameState.world on the globe)
+		if SaveManager.gathering_for_worker and gdn.sparse:
+			# [x004] The autosave: copies of the slot arrays now (this frame, with the stats and
+			# the wallet), the garden dict built on the save thread.
+			var job := GardenSaveJob.take(gdn, GameState.world)
+			SaveManager.defer_to_worker(job)
+			GameState.world["garden"] = job.shell
+		else:
+			GameState.world["garden"] = gdn.persist()  # the hub's dict (GameState.world on the globe)
 	var pd: Dictionary = patch.to_dict()
 	pd.erase("pos")
 	pd.erase("yaw")
@@ -1487,7 +1499,7 @@ func _lumi_save_pos(patch: Patch) -> Vector3:
 ## [playtest] + "bot_bays" (BotBay.mark_built for a far base): dropped by every autosave, a far
 ## base's Bot Bay was unbuilt again a minute after it was paid for, the card asked for it again
 ## and each new payment went the same way.
-const ROCKET_KEYS: Array[String] = ["rocket_site", "rocket_owned", "hubs_flown", "hub_plan", "bot_bays", "salvage_acc"]  # [v6hubs] + each hub's purpose state (planet/sites/hub_plan.gd)
+const ROCKET_KEYS: Array[String] = ["rocket_site", "rocket_owned", "hubs_flown", "hub_plan", "bot_bays", "salvage_acc", "keep_acc", "keep_t"]  # [v6hubs] + each hub's purpose state (planet/sites/hub_plan.gd)
 
 
 ## What save_world carries over from the old GameState.orbit (the keys it does not rebuild).
@@ -1517,7 +1529,7 @@ func restore_world() -> void:
 	if ld.has("at"):
 		var p: Vector3 = g.from_dirh(ld["at"])
 		var f: Array = ld.get("fwd", [0.0, 0.0, -1.0])
-		patch.place_on_sphere(p, Vector3(float(f[0]), float(f[1]), float(f[2])))
+		patch.place_on_sphere(p, Vector3(float(f[0]), float(f[1]), float(f[2])), true)  # [O230] on a raised deck, stay on it
 		cam.reset_frame(patch.forward())
 		cam.snap()
 		if DevHooks.has("intro"):
@@ -1536,7 +1548,10 @@ func restore_world() -> void:
 	if objectives:
 		objectives.restore_away_hexes(g.site_manager)
 	if float(remote.get("cubes", 0.0)) + float(remote.get("waiting_value", 0.0)) >= 1.0:
-		get_tree().create_timer(2.5).timeout.connect(func() -> void: EventBus.toast.emit(RemoteProgress.arrival_text(remote), "story"))
+		# [O233] Word the line now, for the planet that was paid: during a world switch this scene is
+		# only disabled under the loader and a later wording would name the next planet and money.
+		var arrival_line := RemoteProgress.arrival_text(remote)
+		get_tree().create_timer(2.5).timeout.connect(func() -> void: EventBus.toast.emit(arrival_line, "story"))
 	if not remote.is_empty() and HomewardDirector.of(w) != null:  # [away] the cleaned cells go into the stored planet % now
 		HomewardDirector.of(w).check_soon()
 	if ClockCheck.wanted():

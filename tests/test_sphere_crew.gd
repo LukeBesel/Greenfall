@@ -692,6 +692,8 @@ func test_scoopie_settles_whole_piece_overhang_once_without_crediting_player_pic
 	assert_false(crew._left.has(c))
 	crew._settle_pieces(u, c)
 	assert_almost_eq(float(u.hopper), expected, 0.0001)
+	# O046: paid 40%, removed only 35%: the 5% still lying is already in the
+	# hopper, and the near sweep pays it again when it takes the piece.
 	crew._left[c] = [0.60, 0.65]
 	crew._settle_pieces(u, c)
-	assert_almost_eq(float(u.hopper), expected, 0.0001)
+	assert_almost_eq(float(u.hopper), 0.0, 0.0001, "the prepaid 5% goes back")

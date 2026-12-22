@@ -138,11 +138,18 @@ func nearest_from(dir: Vector3, start: int) -> int:
 
 
 ## Saves/loads the generated grid to a compact binary file (generation takes a few seconds).
+## The header names the format: bump CACHE_VERSION whenever cell ids, neighbour order or triangles
+## change (with SphereGrid.CACHE_VERSION: PlanetData's ids must equal the streamer's). Files from
+## before the header start with the level (< 16), so they never match and are rebuilt once.
+const CACHE_VERSION: int = 0x47454F01  # "GEO" + 1
+
+
 func save_cache(path: String) -> void:
 	var tmp: String = "%s.%d.tmp" % [path, OS.get_process_id()]  # [perf] whole file or none: checks run side by side and all read this cache (tools/check_exit.sh)
 	var f := FileAccess.open(tmp, FileAccess.WRITE)
 	if f == null:
 		return
+	f.store_32(CACHE_VERSION)
 	f.store_32(level)
 	f.store_var(centers)
 	f.store_var(neighbor_start)
@@ -157,7 +164,7 @@ func load_cache(path: String) -> bool:
 	if not FileAccess.file_exists(path):
 		return false
 	var f := FileAccess.open(path, FileAccess.READ)
-	if f == null or f.get_32() != level:
+	if f == null or f.get_32() != CACHE_VERSION or f.get_32() != level:
 		return false
 	centers = f.get_var()
 	neighbor_start = f.get_var()

@@ -317,17 +317,27 @@ static func _far_bench_row(so: SliceOrbit, site: int, what: String) -> void:
 		return
 	var b3: Vector3 = bp
 	WalkTravel._stand(so, p, b3 + (b3 - so.sites.sm.pad_xf(site).origin).normalized() * 1.6, b3)
-	await WalkTravel._frames(tree, 6)
-	await WalkTravel._tap(tree, "interact")
-	await WalkTravel._wait(tree, 1.0)
 	var up: UpgradesScreen = w.get("upgrades") as UpgradesScreen
 	var has: bool = false
-	if up and up.is_open:
-		for n: Node in up.find_children("*", "", true, false):
-			var t: String = str(n.get("text")) if (n is Label or n is Button) and (n as Control).is_visible_in_tree() else ""
-			if what in t.to_lower():
-				has = true
+	# [green] On a busy runner the prompt can come a moment after Lumi is put there, and the screen's
+	# rows a moment after it opens: up to three E presses, each looked at for up to 3 s.
+	for attempt: int in 3:
+		await WalkTravel._frames(tree, 6)
+		if not (up and up.is_open):
+			await WalkTravel._tap(tree, "interact")
+		for k: int in 6:
+			await WalkTravel._wait(tree, 0.5)
+			if up and up.is_open:
+				for n: Node in up.find_children("*", "", true, false):
+					var t: String = str(n.get("text")) if (n is Label or n is Button) and (n as Control).is_visible_in_tree() else ""
+					if what in t.to_lower():
+						has = true
+						break
+			if has:
 				break
+		if has:
+			break
+		print("%s   all: at %s E at the workbench, try %d: open %s, no '%s' row yet" % [TAG, HubPlan.hub_name(so.sites.sm.planet_id, site), attempt + 1, str(up != null and up.is_open), what])
 	WalkTravel._check(up != null and up.is_open and has, "at %s the card '%s' points at this base's workbench: E opens it, and it has the %s" % [HubPlan.hub_name(so.sites.sm.planet_id, site), card, what])
 	await WalkTravel._shot(tree, "far_bench_%d" % site)
 	if up and up.is_open:

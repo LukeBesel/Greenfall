@@ -155,9 +155,12 @@ func test_return_to_gantry_follows_the_unfinished_repair_after_a_supply_hop(joy:
 	GameState.orbit.rocket_owned = true
 	HubPlan.state(7).seen = true
 	stops.sm.sites[7] = {"transform": Transform3D(Basis.IDENTITY, Vector3(2000, 0, 0))}
+	stops.sm.sites[9] = {"transform": Transform3D.IDENTITY}  # [o080] the rocket's pad (rocket_site 9), where rocket_spot stands below
 	stops.so = autofree(SliceOrbit.new())
 	stops.so.sites = stops
 	stops.purpose = autofree(HubPurpose.new())
+	stops.purpose.sites = stops  # [o080] as HubPurpose.attach: the card asks it where the rocket is
+	stops.purpose.sm = stops.sm
 	stops.purpose.site = 9
 	var yard: FlightYard = autofree(FlightYard.new())
 	yard.orbit = stops.so
@@ -168,7 +171,9 @@ func test_return_to_gantry_follows_the_unfinished_repair_after_a_supply_hop(joy:
 	ob.revealed = true
 	ob.chain = [{"id": "hub_wake_3", "key": "hubs_woken", "type": "stat", "target": 2}]
 	var card := ob.current()
-	assert_eq(card.desc, tr("Back to %s") % HubPlan.hub_name("verdance", 7))
+	# [o080] The rocket is the way back to Gantry Works (no walk is shorter), so the card names it with the
+	# beam on the rocket (was "Back to %s" while the beam stood on the rocket, O080 F1).
+	assert_eq(card.desc, tr("Next stop, %s. Pick it at the rocket.") % HubPlan.hub_name("verdance", 7))
 	assert_eq(ob.progress(false, card), [-1.0, ""], "the repair has no partial credit while the pad loads")
 	stops.rocket_spot = Node3D.new()
 	add_child_autofree(stops.rocket_spot)

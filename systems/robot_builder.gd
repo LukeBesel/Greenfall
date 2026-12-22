@@ -287,7 +287,7 @@ static func note_build(build: Dictionary) -> void:
 
 ## Rename a robot (unique in the fleet). Its own Command order follows the new name.
 static func rename(fleet: Fleet, r: Robot, new_name: String) -> String:
-	var n: String = new_name.strip_edges().left(16)
+	var n: String = ProfileSlots.clean_name(new_name, 16)
 	if n == r.robot_name:
 		return ""
 	if n.length() < 2:
@@ -491,7 +491,7 @@ static func scan_of(r: Robot) -> float:
 # --- World hooks (instance) ----------------------------------------------------------------
 
 func _ready() -> void:
-	rng.randomize()
+	DevHooks.seed_rng(rng, "robot_builder")
 	cfg()
 	EventBus.robot_built.connect(_on_robot_built)
 	EventBus.part_found.connect(_on_part_found)

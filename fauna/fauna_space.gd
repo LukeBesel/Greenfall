@@ -137,9 +137,11 @@ func scan_begin(root: Node, skip: Array = []) -> void:
 ## Continues the scan for about budget_us (0: to the end). True when it is done.
 func scan_step(budget_us: int) -> bool:
 	var t0: int = Time.get_ticks_usec()
+	var n: int = 0
 	while not _stack.is_empty():
-		if budget_us > 0 and Time.get_ticks_usec() - t0 > budget_us:
+		if BuildBudget.slice_over(t0, budget_us, n):
 			return false
+		n += 1
 		# [v5play] The stack lives across frames now: a node freed meanwhile (a streamed chunk, a
 		# swept heap) must not be assigned to a typed variable (SCRIPT ERROR "previously freed
 		# instance", 14 times in a 90-minute autoplay; each one cut the scan short).

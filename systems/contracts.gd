@@ -13,6 +13,7 @@ extends Node
 ## the state dictionary so the tests can drive them.
 
 const PATH: String = "res://data/events.json"
+const Settlement := preload("res://systems/settlement.gd")  # [x018] one-shot Parts receipts
 
 static var _cfg: Dictionary = {}
 ## [ui2] Simple board: a new request starts right away (no Accept / Pass) and never runs out of
@@ -179,6 +180,15 @@ static func needs_bales(tpl: String) -> bool:
 	return false
 
 
+## [O103] Every board request is fed by junk (scooping, pressing, cleaning, Parts in trash).
+## With no dirty cell left on this world, an unfinished one cannot move here.
+static func junk_left(world: Node) -> bool:
+	var f: Variant = world.get("field") if world else null
+	if not (f is HexField):
+		return true
+	return (f as HexField).cleaned_count < (f as HexField).junk_hex_count
+
+
 static func accept_slot(slot: Dictionary, value: float) -> void:
 	slot["state"] = "active"
 	slot["left"] = float(slot.get("time_s", 600))
@@ -317,7 +327,7 @@ static func unlock_due(hub_level: int, played_s: float, st: Dictionary) -> bool:
 
 
 func _ready() -> void:
-	rng.randomize()
+	DevHooks.seed_rng(rng, "contracts")
 	if unlocked() and (BenchTiers.tab_open("contracts") or GameState.flags.get("requests_unlocked", false)):  # [onboard] [v9b] once the bench has the board
 		GameState.flags["requests_unlocked"] = true
 		step(state(), 0.0, live_value, new_offer)  # a fresh board is filled right away
@@ -537,7 +547,7 @@ func grant_track(st: Dictionary) -> void:
 		var n: int = int(t.get("n", 0))
 		last_n = maxi(last_n, n)
 		if n > granted and n <= done:
-			_grant_step(t)
+			_grant_step(t, "track:%d" % n)  # [x018] keyed by the track count it pays for
 	var every: int = maxi(int(cfg().get("repeat_every", 5)), 1)
 	@warning_ignore("integer_division")
 	var reps_before: int = maxi(0, granted - last_n) / every
@@ -546,11 +556,12 @@ func grant_track(st: Dictionary) -> void:
 	for k: int in reps_now - reps_before:
 		# Keep the Parts payout. The finite track has only three capsules,
 		# so a repeat also carries one missing curio until the set is full.
-		_grant_step({"kind": "part", "rarity": 3, "capsule": true})
+		_grant_step({"kind": "part", "rarity": 3, "capsule": true}, "track_rep:%d" % (reps_before + k + 1))  # [x018]
 	st["track_done"] = maxi(granted, done)
 
 
-func _grant_step(t: Dictionary) -> void:
+## [x018] key: the one-shot receipt of a "part" step's Parts ("" pays as before).
+func _grant_step(t: Dictionary, key: String = "") -> void:
 	match str(t.get("kind", "")):
 		"livery":
 			var id: String = str(t.get("id", ""))
@@ -571,13 +582,18 @@ func _grant_step(t: Dictionary) -> void:
 		"part":
 			var ty: int = rng.randi() % maxi(Economy.parts.get("types", [1]).size(), 1)
 			var r: int = int(t.get("rarity", 3))
-			RobotParts.salvage(ty, r)  # [ui2] pays Parts
-			var reward := RobotParts.gain_text(r)
+			var reward := ""
+			if key == "" or Settlement.parts_due(key):
+				RobotParts.salvage(ty, r)  # [ui2] pays Parts
+				reward = RobotParts.gain_text(r)
+				if key != "":
+					Settlement.note_parts(key)  # [x018] the track counter is world state (flags.contracts)
 			if t.get("capsule", false):
 				var bonus := Collection.roll("capsule", rng.randf())
 				if bonus != "" and Collection.grant(bonus, true):
-					reward += "  +  " + tr(str(Collection.def(bonus)["name"]))
-			EventBus.toast.emit(tr("Requests reward: %s.") % reward, "story")
+					reward += ("  +  " if reward != "" else "") + tr(str(Collection.def(bonus)["name"]))
+			if reward != "":
+				EventBus.toast.emit(tr("Requests reward: %s.") % reward, "story")
 	Audio.play("fanfare", 1.1, -8.0)
 
 

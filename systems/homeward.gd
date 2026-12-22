@@ -15,6 +15,7 @@ extends RefCounted
 ##   beats    [story milestones and pending radio lines]
 ## Pure helpers (tests): planet_pct, system_pct, can_reach, drive_blocker.
 
+const Settlement := preload("res://systems/settlement.gd")  # [x007] settlement receipts
 const PATH: String = "res://data/homeward.json"
 ## Rocket targets below this are planets (-100 - planet index); HOME is the launch to the Cradle.
 const PLANET_BASE: int = -100
@@ -298,9 +299,14 @@ static func leave_pct(k: int) -> float:
 
 
 ## [planets] True once planet k is clean enough to move on (its leave.pct reached on planet_clean).
+## Keep legacy chart credit: once planet k's exit beat has played (its gift is in the meters and
+## WREN announced the next chart), a later, higher leave.pct does not close the way again. Verdance
+## keeps its own gate (its beat can be marked silently on old saves, and its repairs still apply).
 static func leave_ready(k: int) -> bool:
 	var need: float = leave_pct(k)
-	return need > 0.0 and clean_share(k) >= need - SHARE_EPS
+	if need <= 0.0:
+		return false
+	return clean_share(k) >= need - SHARE_EPS or (k > 0 and beat_done(StoryArc.exit_beat(k)))
 
 
 ## Fresh Verdance globes require the five workshop receipts. Older saves may
@@ -678,7 +684,8 @@ static func charted(k: int, pcts: Array) -> bool:
 	# has played (on Verdance: six stations awake; Signal Heights gives the star chart), not only at
 	# chart_at. Verdance's % is its Bloom Core charge, which is not tied to the stations.
 	if leave_pct(k - 1) > 0.0:  # [planets] the previous planet's clean share charts the way (pcts = planet_clean)
-		return float(pcts[k - 1]) >= leave_pct(k - 1) - SHARE_EPS
+		# A chart earned under an older, lower gate stays earned (leave_ready).
+		return float(pcts[k - 1]) >= leave_pct(k - 1) - SHARE_EPS or (k > 1 and beat_done(StoryArc.exit_beat(k - 1)))
 	var lv: Variant = leave_def(k - 1)
 	if lv is Dictionary and str((lv as Dictionary).get("chart", "")) == "leave" and beat_done(StoryArc.exit_beat(k - 1)):
 		return true
@@ -717,6 +724,8 @@ static func can_reach(k: int) -> bool:
 static func flight_blocker(k: int) -> String:
 	if k >= 0 and world_of(k) >= 0:
 		return ""
+	if k > 0 and CradleMode.index_held(str(planet_def(k).get("id", ""))):  # [O123]
+		return TranslationServer.translate("A save of %s is still on this computer but is not linked to this profile") % planet_name(k)
 	if k > 0 and first_repair_route():
 		var why := departure_blocker(0)
 		if why != "":
@@ -743,6 +752,8 @@ static func discovered_of(k: int, pcts: Array, seen: Array, visited: Array) -> b
 	var at: float = float(cfg().get("discover_at", 0.25))
 	if leave_pct(k - 1) > 0.0:  # [planets] found when the planet before it opens the way
 		at = minf(at, leave_pct(k - 1))
+		if k > 1 and beat_done(StoryArc.exit_beat(k - 1)):  # a legacy chart stays found (charted)
+			return true
 	return float(pcts[k - 1]) >= at - SHARE_EPS
 
 
@@ -884,11 +895,16 @@ static func _pay_drive(tier: int, cost: Dictionary) -> bool:
 	var old := GameState.stats.duplicate()
 	var previous: Variant = GameState.flags.get("drive_payment")
 	GameState.flags["drive_payment"] = token
+	var staged: Variant = Settlement.stage_drive(tier, token, cost)  # [x007] world half of the receipt
 	_spend_drive(tier, cost)
 	var paid := SaveManager.save_game()
 	CradleMode.profile.erase("pending_drive")
 	if paid:
+		Settlement.commit_drive()  # [x007] profile half, published with the tier by buy_drive's save()
+		# Keep the receipt: the world can still load its older .bak (a damaged newest slot file).
+		CradleMode.profile[PAID_DRIVE] = {"tier": tier, "slot": SaveManager.slot, "token": token, "cost": cost.duplicate()}
 		return true
+	Settlement.unstage_drive(staged)
 	# A refused write must not spend a balance or count a refund as income.
 	if carry == null:
 		GameState.flags.erase("whole_carry")
@@ -908,6 +924,28 @@ static func _pay_drive(tier: int, cost: Dictionary) -> bool:
 		GameState.currencies[id] = funds[id]
 		EventBus.currency_changed.emit(id, funds[id])
 	return false
+
+
+const PAID_DRIVE := "paid_drive"
+
+
+## A world that loads a checkpoint from before the last drive payment (load_game's .bak fallback)
+## pays that price again: the profile keeps the drive either way. Call before the shared Parts
+## wallet is restored, which replaces the world's Parts with the newer receipt when it applies.
+static func settle_paid_drive() -> void:
+	var r: Variant = CradleMode.profile.get(PAID_DRIVE)
+	if not (r is Dictionary) or int(r.get("slot", -1)) != SaveManager.slot or drive() < int(r.get("tier", 99)):
+		return
+	if GameState.flags.get("drive_payment") == r.get("token") or not (r.get("cost") is Dictionary):
+		return
+	for k: String in r.cost:
+		var id := _cur(k)
+		var have := GameState.get_currency(id)
+		var price := BigNum.from_float(float(r.cost[k]))
+		GameState.spend(id, price if have.gte(price) else have)
+	GameState.flags["drive_payment"] = r.token
+	GameState.stats["drive_tier"] = float(r.tier)
+	GameState.inc_stat("drive_upgrades")
 
 
 static func cost_text(cost: Dictionary) -> String:
@@ -1015,9 +1053,10 @@ static func apply_kit(a: Dictionary) -> Dictionary:
 
 
 ## Creates planet k's world record (fixed seed, name, type, modifiers) in the profile.
-static func make_planet_world(k: int) -> Dictionary:
+## slot >= 0: list an existing slot file (CradleMode.restore_orphan, O122).
+static func make_planet_world(k: int, slot: int = -1) -> Dictionary:
 	var d: Dictionary = planet_def(k)
-	var w: Dictionary = CradleMode._add_world()
+	var w: Dictionary = CradleMode._add_world(slot)
 	w["seed"] = int(d.get("seed", 1))
 	w["name"] = str(d.get("name", "?"))
 	w["type"] = str(d.get("type", "rust_world"))
@@ -1040,6 +1079,8 @@ static func travel_to_planet(k: int, tree: SceneTree) -> bool:
 	if wi >= 0:
 		if not CradleMode.switch_world(wi, tree):
 			return false
+	elif CradleMode.index_held(str(planet_def(k).get("id", ""))):
+		return false  # [O123] this planet's own save may still be on disk, unlinked
 	else:
 		CradleMode.bank()
 		if tree:

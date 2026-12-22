@@ -2,7 +2,7 @@ class_name AutoplayBot
 extends InputSource
 ## Playtest bot that plays like a sensible human through the first couple of hours:
 ##   - cleans one focus hex at a time (the nearest unfinished one), bales near the Perfect band,
-##     sells bales (until Haul Bugs take over), digs up detector parts on the way;
+##     sells bales (until Haul Bugs take over);
 ##   - shops at the workbench: goal-unblocking upgrades first, then robots ([ui2] Parts + cubes;
 ##     Parts for the next base level are kept unless the robot can't wait), base levels, stations,
 ##     research, cheap upgrades;
@@ -71,7 +71,6 @@ var _research_idle_max: float = 0.0
 var _research_starved_s: float = 0.0
 var _parts_bought: int = 0
 var _water_target: int = -1
-var _dig_target: int = -1
 var _stall_check_t: float = 0.0
 var _escape_t: float = 0.0
 var _escape_dir := Vector3.ZERO
@@ -335,7 +334,7 @@ func update(delta: float) -> void:
 		_escape_t -= delta
 		_move = _escape_dir
 		return
-	if not (_do_tin(p) or _do_bench(p) or _do_shard(p) or _do_dump(p) or _do_deliver(p) or _do_pickup(p) or _do_dig(p) or _do_pet(p) or _do_garden(p)):
+	if not (_do_tin(p) or _do_bench(p) or _do_shard(p) or _do_dump(p) or _do_deliver(p) or _do_pickup(p) or _do_pet(p) or _do_garden(p)):
 		_do_clean(p)
 	_watch_stuck(p, delta)
 
@@ -745,35 +744,6 @@ func _do_pickup(p: Patch) -> bool:
 	if dist < 1.5 and _cooldown <= 0.0:
 		_interact = true
 		_cooldown = 0.4
-	return true
-
-
-## Buried parts: dig the ones the detector finds close by (a person follows the beeping).
-func _do_dig(p: Patch) -> bool:
-	if _at_far():
-		return false  # [v6pace] the station's step first (digging there kept pulling it off half-cleaned cells)
-	if not p.carried.is_empty():
-		return false
-	var det: PartDetector = p.detector
-	if _dig_target >= 0 and world.field.part_found[_dig_target] == 1:
-		_dig_target = -1
-	if _dig_target < 0:
-		if det.target < 0 or _skip_hex.has(-100 - det.target):
-			return false
-		var pp: Vector3 = world.field.part_pos[det.target]
-		if (Vector2(pp.x - p.global_position.x, pp.z - p.global_position.z).length() if JunkCube.planet_radius <= 0.0 else pp.distance_to(p.global_position)) > 14.0:  # [orbB]
-			return false
-		_dig_target = det.target
-	_set_task("dig")
-	if _task_t > 40.0:
-		_skip_hex[-100 - _dig_target] = true  # can't reach it; forget it
-		_dig_target = -1
-		_set_task("")
-		return false
-	_go(p, world.field.part_pos[_dig_target], 0.5)
-	if det.can_dig() and _cooldown <= 0.0 and p.nearest_loose_cube() == null:
-		_interact = true
-		_cooldown = 0.6
 	return true
 
 

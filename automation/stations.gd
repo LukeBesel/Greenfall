@@ -422,6 +422,12 @@ func _restore_held(list: Array) -> void:
 		if recycler and cd.get("recycler_queue", false):
 			recycler.restore_queued(c, cd)
 			continue
+		if baler and cd.get("baler_out", false):
+			# [O013] Pressed (or on the ramp) at save time: loose at the end of the press's ramp. It
+			# went to the base's feeder hopper, so a Continue carried it from the cleaning frontier to
+			# the base, where the belt sold or recycled it and it took an auto-route slot.
+			add_loose(c, baler.transform * Vector3(0, 0.14 + c.size * 0.5, 1.95))
+			continue
 		# Earlier saves and the auto-baler have no assigned destination.
 		var base: Vector3 = conveyor.hopper_pos() if conveyor else Vector3(1.5, 0, 1.5)
 		@warning_ignore("integer_division")

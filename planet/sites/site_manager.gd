@@ -83,6 +83,9 @@ func setup(p_globe: Node3D, p_planet: String, p_sites: Array[Dictionary], p_seed
 	cells = globe.get("cells")
 	sites = p_sites
 	_seed = p_seed
+	var fld: Variant = globe.get("field")
+	if fld is SphereField:  # [opus O031] a cell wholly under buildings is building ground, not a junk hex
+		(fld as SphereField).empty_cell = _clear_cell
 	prefabs.resize(sites.size())
 	built = PackedByteArray()
 	built.resize(sites.size())
@@ -332,10 +335,11 @@ func _clear_cell(c: int) -> void:
 		var f: SphereField = field
 		f.hex_left[c] = 0.0
 		if f.hex_hub[c] == 0:
+			if f.counts_hex(c):  # [opus O038] a lake was never in the counts
+				f.junk_hex_count -= 1
+				if f.hex_clean[c] == 1:
+					f.cleaned_count -= 1
 			f.hex_hub[c] = 1
-			f.junk_hex_count -= 1
-			if f.hex_clean[c] == 1:
-				f.cleaned_count -= 1
 		f.hex_clean[c] = 1
 
 

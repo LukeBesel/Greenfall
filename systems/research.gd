@@ -380,8 +380,11 @@ static func update(t: float = -1.0) -> Array[String]:
 
 
 static func _complete(id: String, counted: bool = true) -> void:
-	if not has(id):
-		done_list().append(id)
+	# [o099] An older save can name a finished project in its active slot or twice in its queue
+	# (a grant that did not cancel it). Finishing it again counted research_done again.
+	if has(id):
+		return
+	done_list().append(id)
 	_mods_size = -1
 	if counted:
 		GameState.inc_stat("research_done")
@@ -731,6 +734,9 @@ func _on_hex_restored(_h: int) -> void:
 
 
 func _process(delta: float) -> void:
+	if Loader.active:  # [O111] the 0.5 s tick starts with the world, not with a loading screen of any length
+		_tick = 0.0
+		return
 	_tick += delta
 	if _tick < 0.5 or not is_same(_local_stats, GameState.stats):
 		return

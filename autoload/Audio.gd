@@ -52,6 +52,8 @@ var _hold_id: String = ""  # [sound] radio preview (wins over the world while se
 var _hold_resto: float = 0.0
 var _duck_until_us: int = 0
 var _duck: float = 0.0  # 0..1, smoothed
+var _duck_by: Dictionary = {}  # [O193] owner -> real usec its duck ends (end_duck drops it early)
+var _duck_anon_us: int = 0  # [O193] the latest end of a duck asked for without an owner
 ## [eggs2] Hush: a source that plays its own music in the world (the jukebox) fades the whole
 ## score out (mood layers, stingers, radio tracks: everything on the Music bus) while it plays.
 const HUSH_FADE_S: float = 1.5
@@ -210,10 +212,29 @@ func _set_bus_level(idx: int, linear: float, offset_db: float) -> void:
 
 ## [sound] Dips music (and the ambience bed) for `seconds`, e.g. while a WREN line types out.
 ## Overlapping calls extend the duck; it eases back in after.
-func duck(seconds: float) -> void:
+## [O193] `owner` (e.g. the subtitle bar) may end its own duck early with end_duck(): a line that is
+## cleared or replaced no longer keeps the music down for the rest of its old reading time.
+func duck(seconds: float, owner: Object = null) -> void:
 	if is_nan(seconds) or seconds <= 0.0:
 		return
-	_duck_until_us = maxi(_duck_until_us, Time.get_ticks_usec() + int(minf(seconds, 30.0) * 1000000.0))
+	var until: int = Time.get_ticks_usec() + int(minf(seconds, 30.0) * 1000000.0)
+	_duck_until_us = maxi(_duck_until_us, until)
+	if owner == null:
+		_duck_anon_us = maxi(_duck_anon_us, until)
+	else:
+		_duck_by[owner.get_instance_id()] = maxi(int(_duck_by.get(owner.get_instance_id(), 0)), until)
+
+
+## [O193] Ends `owner`'s duck now; other owners' ducks (and ownerless ones) keep their time. The
+## gain eases back over release_s as usual.
+func end_duck(owner: Object) -> void:
+	if owner == null or not _duck_by.has(owner.get_instance_id()):
+		return
+	_duck_by.erase(owner.get_instance_id())
+	var keep: int = _duck_anon_us
+	for k: int in _duck_by:
+		keep = maxi(keep, int(_duck_by[k]))
+	_duck_until_us = mini(_duck_until_us, maxi(keep, Time.get_ticks_usec()))
 
 
 func get_duck() -> float:
@@ -627,6 +648,41 @@ func _apply_theme(id: String, resto: float) -> void:
 	if _ambience:
 		_ambience.call("set_planet", _planet_id if _hold_id == "" else id)
 	_apply_resto(resto)
+
+
+## [O051] Main thread, at the start of a world build: what the worker needs to synthesise planet
+## `id`'s instruments and ambience bed (copies, so the task never reads live state). Run the
+## returned callable on a worker (BuildBudget.add_task), then pass `out` to adopt_planet_sound().
+## A first arrival on Tidewell or Anvil made these on the main thread in one 0.4 s loader frame.
+func planet_sound_work(id: String, out: Dictionary) -> Callable:
+	var theme: String = id if PlanetThemes.has(id) else SoundCfg.theme_of(id)
+	var have: Dictionary = {}
+	for n: String in _music_samples:
+		have[n] = true
+	var b: Dictionary = AmbienceBeds.bed(id).duplicate(true) if id != "" else {}
+	var have_loops: Dictionary = {}
+	for lid: String in AmbienceBeds._loop_cache:
+		have_loops[lid] = true
+	var have_shots: Dictionary = {}
+	for snd: String in AmbienceBeds._shot_cache:
+		have_shots[snd] = true
+	out["theme"] = theme
+	return func() -> void:
+		out["inst"] = PlanetSynth.build(theme, have) if PlanetThemes.has(theme) else {}
+		out["bed"] = AmbienceBeds.synth_bed(b, have_loops, have_shots)
+
+
+func adopt_planet_sound(out: Dictionary) -> void:
+	var extra: Dictionary = {}
+	var inst: Dictionary = out.get("inst", {})
+	for n: String in inst:
+		if not _music_samples.has(n):
+			extra[n] = inst[n]
+	if not extra.is_empty():
+		_music_samples.merge(extra)
+		if _music_voices:
+			_music_voices.call("add_samples", extra)
+	AmbienceBeds.adopt(out.get("bed", {}))
 
 
 ## Builds instrument group `group` (a planet id, "groove" or "homecoming") if any is missing.

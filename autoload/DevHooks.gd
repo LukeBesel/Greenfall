@@ -112,6 +112,8 @@ func _ready() -> void:
 		Settings.colorblind = true
 	if has("no-subs"):  # [v7look] close-up shots: WREN's lines off (toasts still show)
 		Settings.subtitles_enabled = false
+	if has("deterministic"):  # [O111] replay runs: fixed work slices, seeded RNGs (systems/build_budget.gd)
+		BuildBudget.deterministic = true
 	if has("time-scale"):
 		Engine.time_scale = float(args["time-scale"])
 		# [pace2] Keep each physics step as short as at 4x: at 16x a 120 Hz tick is 0.13 s of game
@@ -138,6 +140,15 @@ func _ready() -> void:
 		get_tree().change_scene_to_file.call_deferred("res://art/kit/kit_lineup.tscn")
 	if not args.is_empty():
 		print("[DevHooks] args: ", args)
+
+
+## [O111] rng.randomize(), except in a replay run (--deterministic): a seed from --seed and salt, so
+## world events, Requests and finds roll the same on every run.
+func seed_rng(rng: RandomNumberGenerator, salt: String) -> void:
+	if has("deterministic"):
+		rng.seed = hash("%s|%s" % [get_s("seed", "0"), salt])
+	else:
+		rng.randomize()
 
 
 func has(flag: String) -> bool:

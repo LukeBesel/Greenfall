@@ -78,7 +78,7 @@ func _process(delta: float) -> void:
 	if pilot and pilot.sphere_motor:
 		wake = pilot.sphere_motor.boost_t * (1.0 - smoothstep(5.0, 19.0, sqrt(range_sq)))
 	_spin = move_toward(_spin, wake, delta * (1.8 if wake > _spin else 0.42))
-	_rotor.rotation.z -= delta * (0.58 + 4.3 * _spin)
+	_rotor.rotation.z = wrapf(_rotor.rotation.z - delta * (0.58 + 4.3 * _spin), -PI, PI)  # [O060] float32 angle
 
 
 func _blocks_view(at: Vector3, camera: Camera3D) -> bool:

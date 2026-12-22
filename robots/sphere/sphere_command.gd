@@ -56,7 +56,9 @@ func refresh_signal(delta: float) -> void:
 
 
 func in_signal(cell: int) -> bool:
-	return cell >= 0 and (coverage == null or coverage.covers(cell))
+	# [O056] The mask's bitset (built once per mask; frame() builds it anyway) instead of testing
+	# every relay on each call: the painted-zone loop asks this for every painted cell every frame.
+	return cell >= 0 and (coverage == null or coverage.sees_cell(cell))
 
 
 func worker_visible(unit: Dictionary) -> bool:
@@ -115,13 +117,25 @@ func focus_in_signal() -> bool:
 	return coverage == null or cam == null or cam.command_focus == Vector3.ZERO or in_signal(grid.cell_at(cam.command_focus))
 
 
+var _here_memo: Array = []
+
+
 func zone_here() -> bool:
 	if crew == null or not focus_in_signal():
 		return false
-	for cell: int in crew.zone_for(role, view_hub()):
+	# [O056] Asked several times a frame; the answer only changes with the paint or the mask.
+	# zone_for() hands out a new dictionary whenever the paint changes, so its identity is the key.
+	var z: Dictionary = crew.zone_for(role, view_hub())
+	var rev: int = coverage.revision if coverage else -1
+	if _here_memo.size() == 5 and is_same(_here_memo[0], z) and int(_here_memo[1]) == z.size() and is_same(_here_memo[2], coverage) and int(_here_memo[3]) == rev:
+		return bool(_here_memo[4])
+	var hit := false
+	for cell: int in z:
 		if in_signal(cell):
-			return true
-	return false
+			hit = true
+			break
+	_here_memo = [z, z.size(), coverage, rev, hit]
+	return hit
 
 
 ## [v8bot] [count shown, robots of the job here]: count 0 = all.
@@ -768,7 +782,9 @@ func send_to_selection(job: String) -> void:
 	var limit := crew.zone_count(job, hub)
 	var already := 0
 	for u: Dictionary in workers:
-		if u.role == job and area.has(int(u.job)) and in_signal(int(u.job)):
+		# A called robot between two tiles of this zone (job -1 or its last tile beside it) still
+		# fills one of the zone's places: sending another would go over the count.
+		if u.role == job and ((area.has(int(u.job)) and in_signal(int(u.job))) or (limit > 0 and crew.is_called(u))):
 			already += 1
 	var available := workers.size() if limit == 0 else maxi(0, limit - already)
 	var sent := 0

@@ -352,6 +352,19 @@ static func _judge(tag: String, card: String, exp: Dictionary) -> void:
 			return
 		var f: SphereField = so.globe.field
 		var h: int = f.hex_at(raw as Vector3)
+		# [green] The robots can finish the beam's hex in the moment before the look (CI, earn_100k):
+		# the beam moves on to the next dirty hex shortly after; give it up to 6 s to do so.
+		for k: int in 12:
+			if h < 0 or not f.is_clean(h):
+				break
+			await _wait(0.5)
+			raw = ob.waypoint_target()
+			shown = ob.waypoint.get("_target")
+			nb = _beams()
+			if raw == null:
+				_check(nb == 0, tag, "trash: no beam (the hex outline shows it; beams showing %d)" % nb)
+				return
+			h = f.hex_at(raw as Vector3)
 		var why: String = ""
 		if h < 0 or f.is_clean(h) or f.is_water(h) or f.hex_hub[h] != 0:
 			why = "not a dirty land hex (hex %d)" % h
@@ -579,6 +592,19 @@ static func _fly_step(id: String) -> void:
 	if hp.site != 0:
 		await _fly(0)
 	_at_home_spot()
+	# [merge] The journey's "Walk to Garden Row": on foot, the beam stands on that base's pad.
+	var def: Dictionary = {}
+	for d: Dictionary in ob.chain:
+		if str(d.get("id", "")) == id:
+			def = d
+	if not def.is_empty() and ob.walking(def):
+		_broke()
+		await _wait(SETTLE_S)
+		await _judge(id + " on foot", id, {"at": ob.walk_point(def), "what": "the base's pad", "r": 2.0})
+		var to_w: int = HubPlan.next_site(hp.planet)
+		if to_w >= 0:
+			await _fly(to_w)  # standing in for the walk: arriving counts the step (hubs_seen)
+		return
 	_broke()
 	await _wait(SETTLE_S)
 	if ob.step_price().is_empty():
@@ -646,6 +672,13 @@ static func _far_chain(card: String, site: int, reload: bool) -> void:
 					await _reload_check(tag)
 					site = hp.site
 				HubPlan.state(site)["outposts"] = int(st.get("need", 1))
+				await _wait(1.0)
+			"robot":  # [merge] this base's own robots, built at its Bot Bay (stations guide)
+				await _judge(tag, card, {"at": hp.build_target(), "what": "Bot Bay", "r": 2.0})
+				var cr: SphereCrew = so.crews.crew if so.crews else null
+				var hc: int = int(os_.sm.sites[site]["cell"])
+				while cr != null and cr.hub_robots(hc).size() < int(st.get("need", 1)):
+					cr.spawn("scoopie", 0, cr.depot_of(hc), hc)
 				await _wait(1.0)
 			"wake":
 				var lm: Dictionary = hp.landmark(site)
@@ -787,7 +820,9 @@ static func _goal_expect(id: String, typ: String, key: String, d: Dictionary) ->
 			var wp: Variant = (sh as ShardSystem).waypoint(p.global_position).get("pos", null) if sh is ShardSystem else null
 			return {"at": wp, "what": "memory shard", "r": 3.0} if wp is Vector3 else {"trash": true}
 		"radio_plays", "robots_retired", "builder_parts_fitted", "builder_full_custom":
-			var anchor: String = {"radio_plays": "radio", "robots_retired": "nursery"}.get(key, "locker")
+			var anchor: String = {"radio_plays": "radio"}.get(key, "locker")  # [O075] a robot retires from the Locker's builder
+			if key == "robots_retired" and not YardBuilds.built("nursery"):
+				return {"at": _bench(), "what": "workbench (build the nursery)", "r": 3.0}
 			if YardBuilds.built(anchor):
 				return {"at": so.yard_point(anchor), "what": anchor, "r": 3.0}
 			return {"at": _bench(), "what": "workbench (build the %s)" % anchor, "r": 3.0}
@@ -829,6 +864,11 @@ static func _part_ending() -> void:
 		_rich()
 		await _far_chain("hub_wake_6", hp.site, false)
 	_check(HubPlan.restored_main(hp.planet) == HubPlan.main_total(hp.planet), "ending", "six of six bases awake (%d)" % HubPlan.restored_main(hp.planet))
+	if not Homeward.ends_here():
+		# [merge] Planets are open (Lucas, 8 Dec): six bases lead on to the next planet, not to the
+		# one-planet ending. That ending is checked with --close-planets (test_one_planet_ending).
+		print("[beam-audit] the next planet is open: no one-planet ending to audit")
+		return
 	if hp.site <= 0:
 		for i: int in range(1, os_.sm.sites.size()):
 			if HubPlan.is_main(hp.planet, i) and not HubPlan.is_home(hp.planet, i):

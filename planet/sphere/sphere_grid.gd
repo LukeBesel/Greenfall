@@ -33,7 +33,7 @@ extends RefCounted
 
 const MAX_N: int = 6       # neighbour / corner stride
 const CHUNK_DROP: int = 4  # chunk = cell of level (level - 4): ~256 cells per chunk
-const CACHE_VERSION: int = 2
+const CACHE_VERSION: int = 3
 
 var level: int = 6
 var freq: int = 64  # [orbB] subdivision frequency: 10·freq²+2 cells (2^level for level grids)
@@ -43,7 +43,7 @@ var nbr_count := PackedByteArray()     # 5 or 6
 var nbr := PackedInt32Array()          # cell * 6 + k (unused 6th slot of a pentagon = -1)
 var cell_tri := PackedInt32Array()     # cell * 6 + k -> triangle whose centroid is corner k
 var tris := PackedInt32Array()         # icosphere triangles, CCW from outside (3 per tri)
-var tri_center := PackedVector3Array() # normalised triangle centroids (the polygon corners)
+var tri_center := PackedVector3Array() # triangle circumcentres on the unit sphere (the polygon corners = Voronoi vertices)
 # Chunks
 var chunk_level: int = 2
 var cell_chunk := PackedInt32Array()
@@ -96,38 +96,55 @@ static func cached_freq(f: int) -> SphereGrid:
 	if lv >= 0:
 		return cached(lv)
 	var key: String = "f%d" % f
-	if _mem.has(key):
-		return (_mem[key] as SphereGrid)._shallow()
+	var hit := _live(key)
+	if hit != null:
+		return hit._shallow()
 	var g := SphereGrid.new()
 	var path: String = "user://sphere_grid_f%d.bin" % f
 	if not g.load_cache_freq(path, f):
 		g.generate_freq(f)
 		g.save_cache_freq(path)
-	_mem[key] = g
+	_mem[key] = weakref(g)
 	return g._shallow()
 
 
 ## Loaded from user://sphere_grid_<level>.bin when present, else generated and saved.
-## Generated grids are shared per level within a run.
+## Generated grids are shared per level within a run while any copy of them is in use.
+## [O206] key -> WeakRef of the grid. Every copy handed out (_shallow) holds its source, so a grid
+## stays while a planet uses it and goes with that planet's scene. It used to be kept for the whole
+## session: after one visit to every planet 185 MB of grids, 165 MB of them for planets not loaded.
 static var _mem: Dictionary = {}
 
 
+static func _live(key: Variant) -> SphereGrid:
+	var r: Variant = _mem.get(key)
+	var g: SphereGrid = (r as WeakRef).get_ref() if r is WeakRef else null
+	if g == null:
+		_mem.erase(key)
+	return g
+
+
 static func cached(lv: int) -> SphereGrid:
-	if _mem.has(lv):
-		var src: SphereGrid = _mem[lv]
+	var src := _live(lv)
+	if src != null:
 		return src._shallow()
 	var g := SphereGrid.new()
 	var path: String = "user://sphere_grid_%d.bin" % lv
 	if not g.load_cache(path, lv):
 		g.generate(lv)
 		g.save_cache(path)
-	_mem[lv] = g
+	_mem[lv] = weakref(g)
 	return g._shallow()
+
+
+## [O206] The cached grid a shallow copy came from: keeps it (and its _mem entry) alive while in use.
+var _src: SphereGrid = null
 
 
 ## Shares the (read-only) packed arrays; only radius_m is per instance.
 func _shallow() -> SphereGrid:
 	var g := SphereGrid.new()
+	g._src = self if _src == null else _src
 	g.level = level
 	g.freq = freq
 	g.chunk_center = chunk_center
@@ -382,7 +399,11 @@ func _build_topology() -> void:
 		var a: int = tris[f * 3]
 		var b: int = tris[f * 3 + 1]
 		var c: int = tris[f * 3 + 2]
-		tri_center[f] = (centers[a] + centers[b] + centers[c]).normalized()
+		# [opus O032] The Voronoi vertex (circumcentre), not the centroid: cell_at picks the nearest
+		# centre, so its cell edges meet exactly here. The centroid sat up to 1.35 m off, and drawn
+		# polygons (ground, lakes, outlines) gave ~3% of each hex to a neighbour.
+		var cc: Vector3 = (centers[b] - centers[a]).cross(centers[c] - centers[a]).normalized()
+		tri_center[f] = cc if cc.dot(centers[a]) > 0.0 else -cc
 		inc[a * MAX_N + inc_n[a]] = f
 		inc_n[a] += 1
 		inc[b * MAX_N + inc_n[b]] = f
@@ -749,7 +770,7 @@ func load_cache(path: String, lv: int) -> bool:
 
 
 ## [orbB] Frequency (lattice) grid cache: its own file and layout (chunk centres stored).
-const FREQ_CACHE_VERSION: int = 1
+const FREQ_CACHE_VERSION: int = 2
 
 
 func save_cache_freq(path: String) -> void:
