@@ -1196,6 +1196,7 @@ func reseat_yard() -> void:
 # --- Hub and workbench (the start site) ---------------------------------------------------
 
 const BENCH_RANGE: float = 3.2
+const BENCH_CLOSE: float = 15.0  # in the yard: "move closer", not "head back"
 
 
 ## The base: hub.json levels, costs and scrubbers, logic only (the site prefab shows each level).
@@ -1256,7 +1257,9 @@ func open_upgrades() -> void:
 			hud.call("peek_hints")
 		if not GameState.flags.get("bench_hint_seen", false):
 			GameState.flags["bench_hint_seen"] = true
-			EventBus.toast.emit(tr("Upgrades need a workbench. Head back to the base."), "info")
+			var pilot: Patch = w.get("patch")
+			var close := pilot != null and pilot.global_position.distance_to(bench_position()) < BENCH_CLOSE
+			EventBus.toast.emit(tr("Move closer to the workbench.") if close else tr("Upgrades need a workbench. Head back to the base."), "info")
 		return
 	if not Camp.bench_ok() and not DevHooks.has("open"):  # the first E repairs the broken bench
 		var camp: Camp = w.get("camp")

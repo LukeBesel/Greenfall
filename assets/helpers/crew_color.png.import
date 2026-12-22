@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cb2mavnwrdggt"
-path.bptc="res://.godot/imported/crew_color.png-f36a62b7e8133900553c5f18d159b254.bptc.ctex"
-path.astc="res://.godot/imported/crew_color.png-f36a62b7e8133900553c5f18d159b254.astc.ctex"
+path.s3tc="res://.godot/imported/crew_color.png-f36a62b7e8133900553c5f18d159b254.s3tc.ctex"
+path.etc2="res://.godot/imported/crew_color.png-f36a62b7e8133900553c5f18d159b254.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,7 +13,7 @@ metadata={
 [deps]
 
 source_file="res://assets/helpers/crew_color.png"
-dest_files=["res://.godot/imported/crew_color.png-f36a62b7e8133900553c5f18d159b254.bptc.ctex", "res://.godot/imported/crew_color.png-f36a62b7e8133900553c5f18d159b254.astc.ctex"]
+dest_files=["res://.godot/imported/crew_color.png-f36a62b7e8133900553c5f18d159b254.s3tc.ctex", "res://.godot/imported/crew_color.png-f36a62b7e8133900553c5f18d159b254.etc2.ctex"]
 
 [params]
 

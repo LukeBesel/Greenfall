@@ -1808,7 +1808,7 @@ msgid "Dirty"
 msgstr "Sujo"
 
 #: robots/sphere/command_overlay.gd:632 ui/builder_panel.gd:21 ui/globe_view.gd:246
-#: ui/hud.gd:688 ui/settings_panel.gd:982 data/hex_levels.json:auto_levels[1].name
+#: ui/hud.gd:688 ui/settings_panel.gd:988 data/hex_levels.json:auto_levels[1].name
 #: data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr "Limpar"
@@ -2142,11 +2142,15 @@ msgstr "E   Consertar a bancada"
 msgid "E   Open the workbench"
 msgstr "E   Abrir a bancada"
 
-#: scenes/slice_orbit.gd:1255
+#: scenes/slice_orbit.gd:1258
+msgid "Move closer to the workbench."
+msgstr "Chegue mais perto da bancada."
+
+#: scenes/slice_orbit.gd:1258
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "Melhorias precisam de uma bancada. Volte para a base."
 
-#: scenes/slice_orbit.gd:1355 systems/camp/camp.gd:256
+#: scenes/slice_orbit.gd:1358 systems/camp/camp.gd:256
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "Bancada consertada! Aperte %s nela para comprar melhorias."
 
@@ -3006,7 +3010,7 @@ msgstr "Recolha metal para obter peças enquanto a equipe vende fardos."
 msgid "Stack another bale or sell at the scale."
 msgstr "Empilhe outro fardo ou venda na balança."
 
-#: story/objectives.gd:3759 ui/settings_panel.gd:957
+#: story/objectives.gd:3759 ui/settings_panel.gd:963
 msgid "Carry your bale to the scale by the bin."
 msgstr "Leve seu fardo até a balança, ao lado da lixeira."
 
@@ -4081,20 +4085,20 @@ msgstr "Perfil %d"
 msgid "%d:%02d h"
 msgstr "%d:%02d h"
 
-#: systems/quality_detect.gd:139 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:142 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "Low"
 msgstr "Baixo"
 
-#: systems/quality_detect.gd:139 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:142 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 #: ui/settings_panel.gd:752
 msgid "Medium"
 msgstr "Médio"
 
-#: systems/quality_detect.gd:139 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:142 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "High"
 msgstr "Alto"
 
-#: systems/quality_detect.gd:139 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:142 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "Ultra"
 msgstr "Ultra"
 
@@ -5392,14 +5396,14 @@ msgstr "A cada %d s, procure um robô livre para transferir de graça. Termine o
 #: ui/bench_bots.gd:693 ui/bench_lists.gd:97 ui/bench_lists.gd:98
 #: ui/bench_lists.gd:109 ui/bench_lists.gd:118 ui/fabricator_panel.gd:297
 #: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
-#: ui/settings_panel.gd:855
+#: ui/settings_panel.gd:861
 msgid "On"
 msgstr "Ligado"
 
 #: ui/bench_bots.gd:693 ui/bench_lists.gd:97 ui/bench_lists.gd:109
 #: ui/bench_lists.gd:118 ui/colorblind_palette.gd:24 ui/fabricator_panel.gd:297
 #: ui/photo_mode.gd:373 ui/photo_panel.gd:243 ui/photo_panel.gd:245
-#: ui/photo_panel.gd:283 ui/settings_panel.gd:855
+#: ui/photo_panel.gd:283 ui/settings_panel.gd:861
 msgid "Off"
 msgstr "Desligado"
 
@@ -5429,7 +5433,7 @@ msgid "This base"
 msgstr "Esta base"
 
 #: ui/bench_lists.gd:15 ui/photo_mode.gd:389 ui/photo_mode.gd:416
-#: ui/settings_panel.gd:982 ui/tunes_picker.gd:326 ui/upgrades_panel.gd:32
+#: ui/settings_panel.gd:988 ui/tunes_picker.gd:326 ui/upgrades_panel.gd:32
 msgid "Lumi"
 msgstr "Lumi"
 
@@ -8671,15 +8675,15 @@ msgstr "Sem clarões, tremores ou piscadas; uma câmera mais estável."
 msgid "Camera shake"
 msgstr "Tremor da câmera"
 
-#: ui/settings_panel.gd:953
+#: ui/settings_panel.gd:959
 msgid "WREN"
 msgstr "WREN"
 
-#: ui/settings_panel.gd:982
+#: ui/settings_panel.gd:988
 msgid "Next step"
 msgstr "Próximo passo"
 
-#: ui/settings_panel.gd:982
+#: ui/settings_panel.gd:988
 msgid "Can't / danger"
 msgstr "Não dá / perigo"
 
