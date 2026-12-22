@@ -17,7 +17,8 @@ Planet 1 can be finished. Two scripted players used real keys and clicks from a 
 2. "Clean the west bank" stays on the card for 25 minutes, three times longer than any other goal. There is plenty to buy in it (about 10 upgrades every 5 minutes), but the goal itself does not change. A halfway beat at 25 blocks would help.
 3. After base 6 cubes stop mattering. The goal follower reached 790,000 cubes with 184 Parts before shopping again, and free play starts with 1.8 million cubes and 63 Parts. Parts are the only real price by then.
 4. From base 6 to the ending is 23 minutes of percent goals (10, 13, 15), about 8 minutes each, with no new place or machine.
-5. Real speed on a weak laptop: see `docs/PLAYTEST_REPORT.md` on `team/playtest`.
+5. After the ending the game plays itself. Left alone for 64 minutes with 31 robots, the finished save went from 1,445 to 4,324 of 8,725 blocks (17% to 50%) and from 2 to 42 million cubes with no key pressed. The Mk V drive (1.2 million cubes, 300 Parts) became affordable on its own. Good for an idle player, but it leaves little for Lumi to do.
+6. Real speed on a weak laptop: see `docs/PLAYTEST_REPORT.md` on `team/playtest`.
 
 **Improved since the first pass:** the west bank takes 25 minutes instead of stalling past 46, failed saves warn the player, a full planet no longer blocks a new base, quitting to the title is clean.
 
