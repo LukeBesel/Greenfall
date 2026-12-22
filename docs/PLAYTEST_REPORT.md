@@ -124,8 +124,39 @@ The game's own test (`--bench --bench-scale=0.6`), 1280x720, one run of about 41
 - The late-game run also logged a script error: `Resumed function '_beat_memory()' after await, but class instance is gone` at `story/core_charge.gd:348`.
 - Big trash piles: about 15 FPS on Low, read from the log while playing beside one. No separate test yet.
 
+### First robot (scripted run)
+- Command: `--fresh --orbit --no-intro --quality=0 --save-dir=walkfull --walk-opening --walk-opening-full --perf`, normal speed, on the real screen.
+- It drives the game with simulated key and mouse input and earns every price. Nobody played this part by hand.
+- Result: PASS. The first robot rolled out after 10.7 game minutes, about 14 minutes with loading.
+- Frame rate on Low: 15.1 FPS average, lowest 3-second reading 5.4.
+- 16 of its 20 bales were overfull and 4 were Perfect. The script does not aim for Perfect here, so this does not show what a person would get.
+
+### First robot again, at double speed (scripted run)
+- Command: the same walk with `--walk-opening-crew --time-scale=2`, new save `walkcrew`.
+- Result: FAIL, exit 1, so it never went on to the two-cleaner crew or the bridge. The first robot was still built, after 10.6 game minutes. Average 9 FPS.
+- Two checks failed: the workbench prompt text was empty when Lumi stood at the bench, and the use button did not pick up a bale ("bale none m away").
+- Neither failed in the normal-speed run, so the fast-forward at 9 FPS may be the cause. Not confirmed: a repeat at normal speed is needed.
+
+### Ending walk (scripted run)
+- Command: `--fresh --orbit --no-intro --quality=0 --save-dir=walkend --walk-travel --walk-travel-ending --walk-travel-shots=user://gf_shots/ending`.
+- Result: FAIL. The ending never started and I stopped the run at 20 minutes.
+- The walk wakes the six stations and expects the ending. The game asked for "Clean 10% of base areas" at 1.76%. `story/ending_watch.gd` says the ending is owed at 15% clean. The walk also expects `Homeward.ends_here()`, the version where the later planets are closed (`--close-planets`). It was run without that flag, so this failure is not evidence of a broken ending. With the flag: UNTESTED.
+- Average 11.5 FPS on Low, with one 3-second reading of 0.26 FPS.
+- The follow-up run (`--walk-travel-end`) also failed, but it had no finished ending to load, so it says nothing about saving after the ending.
+
+![Where the ending walk stuck](playtest/s1_ending_walk_stuck.jpg)
+
+### Ending film (played directly by the game's own option)
+- Command: `--fresh --orbit --no-intro --quality=0 --save-dir=film --verdance-ending=4 --ending-shots=user://gf_shots/film --perf`.
+- Result: the film, stats, credits and "Next: Ochre" card all came up, and the game went on afterwards. Exit 0, no logged errors.
+- The space shots mostly ran at 38 to 43 FPS on Low. Town shots were mostly 19 to 26. One cut to space gave a 5.8 FPS reading and a frame of about 3 s.
+- The credits' small text is hard to read at 1280x720.
+- It started from an empty save, so the zeros in the stats and the unchanged "after" yard are expected.
+- NOT tested: reaching the ending from a real save at 15% clean.
+
+![Ending film, step by step](playtest/s1_ending_film_sheet.jpg)
 ### Not tested yet
-First robot, bridge, later bases, ending, a real late game reached by playing, title screen, controller, sound, full screen, an exported build.
+Bridge, later bases, ending, a real late game reached by playing, title screen, controller, sound, full screen, an exported build.
 
 ### Where this session stopped
 Next: play from the first upgrade to the first robot, then the bridge, later bases and the ending.
