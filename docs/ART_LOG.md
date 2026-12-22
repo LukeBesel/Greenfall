@@ -6,7 +6,7 @@
 
 **Atlas layout** — Keep [color](../assets/litter/litter_color.png), [normal](../assets/litter/litter_normal.png) and [ORM](../assets/litter/litter_orm.png) beside all GLBs. One shared 2048² set with six-pixel edge padding per tile. Slots run left to right from the top in four columns and eight rows. ORM uses red for occlusion, green for roughness and blue for metal. External image URI notices in the validator are expected.
 
-Original, unbranded meshes in metres with Y up and one surface each. Reuse the first imported Greenfall_Litter material across MultiMesh instances. Game frames use the camera below on a neutral floor. Detail views use a narrower lens.
+Original, unbranded meshes in metres with Y up and one surface each. Use the same [ORM material](../assets/litter/litter.tres) as material_override on each litter MultiMeshInstance3D. The two-sided material keeps torn edges visible. Godot 4.7.2 loaded all ten with that single resource in an isolated test. [Shared material at play distance](bakeoff/codex/production/shared_10.png) · [Close comparison](bakeoff/codex/production/shared_detail.png). All ten GLBs passed Khronos validation with zero errors or warnings. Game frames use the camera below on a neutral floor. Detail views use a narrower lens.
 
 | Asset | Path | Triangles | Textures | Render | Known issues | Status |
 |---|---|---:|---|---|---|---|
