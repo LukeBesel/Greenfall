@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Check for review changes first. Deliver the verified distance meshes for can_02 next. Wait for a review slot before starting cracked tyre 02.
+**Next step** — Check for review changes first. Deliver the verified distance meshes for can_03 next. Wait for a review slot before starting cracked tyre 02.
 
 ## Production art
 
@@ -11,7 +11,7 @@ Original, unbranded meshes in metres with Y up and one surface each. Load the li
 | Asset | Path | Triangles | Textures | Render | Known issues | Status |
 |---|---|---:|---|---|---|---|
 | Crushed can · citrus | [can_01.glb](../assets/litter/can_01.glb) · [Mesh](../assets/litter/can_01.res) | 796 | 2K · slot 1 | [Game](bakeoff/codex/production/can_01_game.png) · [Detail](bakeoff/codex/production/can_01_detail.png) | Small at distance | READY FOR REVIEW |
-| Crushed can · compressed green | [can_02.glb](../assets/litter/can_02.glb) | 796 | 2K · slot 2 | [Game](bakeoff/codex/production/can_02_game.png) · [Detail](bakeoff/codex/production/can_02_detail.png) | Small at distance | READY FOR REVIEW |
+| Crushed can · compressed green | [can_02.glb](../assets/litter/can_02.glb) · [Mesh](../assets/litter/can_02.res) | 796 | 2K · slot 2 | [Game](bakeoff/codex/production/can_02_game.png) · [Detail](bakeoff/codex/production/can_02_detail.png) | Small at distance | READY FOR REVIEW |
 | Crushed can · fallen blue | [can_03.glb](../assets/litter/can_03.glb) | 796 | 2K · slot 3 | [Game](bakeoff/codex/production/can_03_game.png) · [Detail](bakeoff/codex/production/can_03_detail.png) | Small at distance | READY FOR REVIEW |
 | Plastic bottle · blue cap | [bottle_01.glb](../assets/litter/bottle_01.glb) | 796 | 2K · slot 4 | [Game](bakeoff/codex/production/bottle_01_game.png) · [Detail](bakeoff/codex/production/bottle_01_detail.png) | Use street height for prone pose | READY FOR REVIEW |
 | Plastic bottle · folded neck | [bottle_02.glb](../assets/litter/bottle_02.glb) | 796 | 2K · slot 5 | [Game](bakeoff/codex/production/bottle_02_game.png) · [Detail](bakeoff/codex/production/bottle_02_detail.png) · [Scale](bakeoff/codex/production/scale_5.png) | Use street height for prone pose | READY FOR REVIEW |
