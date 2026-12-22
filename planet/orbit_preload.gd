@@ -204,6 +204,8 @@ static func start() -> int:
 		RenderingServer.get_video_adapter_type(),
 		RenderingServer.get_video_adapter_name()
 	)
+	for path: String in YardModels.PATHS:
+		_queue(path, serial)
 	var ids: PackedStringArray = PackedStringArray()
 	var entries := listed()
 	var cached := _cached_junk(entries)

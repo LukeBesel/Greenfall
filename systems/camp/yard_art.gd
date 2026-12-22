@@ -363,16 +363,7 @@ class Kit:
 		for l: Array in lights:
 			if low and float(l[2]) < YardArt.LOW_KEEP_E:
 				continue
-			var ol := OmniLight3D.new()
-			ol.position = l[0]
-			ol.light_color = l[1]
-			YardArt.night_light(ol, float(l[2]) * YardArt.KIT_LIGHT_X)
-			ol.omni_range = l[3]
-			ol.omni_attenuation = 1.2
-			ol.shadow_enabled = false
-			ol.visible = false
-			ol.set_meta("yard_light", true)
-			m.add_child(ol)
+			YardArt._omni(m, l[0], l[1], float(l[2]), l[3])
 
 
 # --- Night light ------------------------------------------------------------------------------------
@@ -408,6 +399,25 @@ const LANTERN_E: float = 1.8
 const KIT_LIGHT_X: float = 2.0
 const LOW_KEEP_E: float = 0.5
 const DAY_K: float = 0.12
+
+
+## A machine's small light under `m`, as a Kit's: dark until powered, and on Low only the pool lights.
+static func kit_light(m: Node3D, pos: Vector3, col: Color, energy: float, rng: float) -> void:
+	if Settings.quality != Settings.Quality.LOW or energy >= LOW_KEEP_E:
+		_omni(m, pos, col, energy, rng)
+
+
+static func _omni(m: Node3D, pos: Vector3, col: Color, energy: float, rng: float) -> void:
+	var ol := OmniLight3D.new()
+	ol.position = pos
+	ol.light_color = col
+	night_light(ol, energy * KIT_LIGHT_X)
+	ol.omni_range = rng
+	ol.omni_attenuation = 1.2
+	ol.shadow_enabled = false
+	ol.visible = false
+	ol.set_meta("yard_light", true)
+	m.add_child(ol)
 
 
 static func night_light(l: Light3D, energy: float) -> void:
@@ -466,6 +476,9 @@ static func set_powered(root: Node, on: bool) -> void:
 		var st: String = str(root.get_meta("kit_state"))
 		_finish(root as MeshInstance3D, st, on)
 		root.set_meta("kit_powered", on)
+	elif root is MeshInstance3D and root.has_meta("yard_part"):
+		root.set_meta("yard_on", on)
+		YardModels.show_state(root as MeshInstance3D)
 	if root is Light3D and root.has_meta("yard_light"):
 		(root as Light3D).visible = on
 	if root is Node3D and root.has_meta("yard_shaft"):  # [art4b] a lit lantern's shaft of light
@@ -506,6 +519,9 @@ static func set_wear(root: Node, wear: float) -> void:
 		var st: String = state_for(wear)
 		root.set_meta("kit_state", st)
 		_finish(root as MeshInstance3D, st, bool(root.get_meta("kit_powered", false)))
+	elif root is MeshInstance3D and root.has_meta("yard_part"):
+		root.set_meta("yard_worn", state_for(wear) == "broken")
+		YardModels.show_state(root as MeshInstance3D)
 	for c: Node in root.get_children():
 		set_wear(c, wear)
 
@@ -818,31 +834,30 @@ static func _shack_clutter(frame: Node3D) -> void:
 # the slumped pegboard and the drawer are children of it (camp.gd treats the bench's other direct
 # MeshInstance3D children as its tools).
 static func dress_bench(bench: Node3D) -> void:
+	await YardModels.fetch(YardModels.BENCH)
 	var body: MeshInstance3D = bench.get_child(0)
-	bench_body().into(body, 0.15)
-	await BuildBudget.check("yard bench")
-	var upper: MeshInstance3D = bench_upper().mi(0.15, "Upper")
-	body.add_child(upper)
-	await BuildBudget.check("yard bench")
-	var drawer: MeshInstance3D = bench_drawer().mi(0.15, "Drawer")
-	drawer.position = Vector3(-0.65, 0.54, 0.0)
-	body.add_child(drawer)
-	await BuildBudget.check("yard bench")
-	var scraps: MeshInstance3D = bench_scraps().mi(0.6, "Scraps")
-	body.add_child(scraps)
 	body.set_meta("yard_bench", true)
-	# [art-bases] The Settlers' storm lantern on the bench top. Owner's rule: nothing works when you land,
-	# only what you fix or build. So it is dark while the bench is broken and comes on, with the
-	# stutter of a lamp finding power, the moment Lumi fixes the bench: the lamp coming on is the
-	# reward for step 1, and from then on the bench stands in a warm pool at night. A child of the
-	# body, so bench_state's set_powered(body, ok) drives it with the bench's other lights.
+	YardModels.bench_part(body, "Body")
+	# [art-bases] The Settlers' storm lantern stands on the bench top. Owner's rule: nothing works when
+	# you land, only what you fix or build. So it is dark while the bench is broken and comes on, with
+	# the stutter of a lamp finding power, the moment Lumi fixes the bench: the reward for step 1. A
+	# child of the body, so bench_state's set_powered(body, ok) drives it with the bench's other lights.
+	for nm: String in ["Upper", "Drawer", "Scraps", "Lantern"]:
+		var part := MeshInstance3D.new()
+		part.name = nm
+		YardModels.bench_part(part, nm)
+		body.add_child(part)
+	(body.get_node("Drawer") as Node3D).transform = YardModels.DRAWER_FIXED
+	for nm: String in ["Drawer", "Scraps"]:  # low or inside the cabinet: their shadows are not seen
+		(body.get_node(nm) as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	kit_light(body.get_node("Upper") as Node3D, Vector3(0.62, 1.35, 0.2), WARM, 0.7, 1.8)
+	kit_light(body.get_node("Lantern") as Node3D, Vector3(-0.68, 1.51, 0.67), POOL, LANTERN_E / KIT_LIGHT_X, 5.0)
 	await BuildBudget.check("yard bench")
-	if body.get_node_or_null("Lantern") == null:
-		body.add_child(bench_lantern().mi(0.15, "Lantern"))
+	YardModels.bench_far(body)
 
 
-## The storm lantern that stands on the workbench (bench-local; the top is at y 0.96).
-static func bench_lantern(at: Vector3 = Vector3(-0.98, 0.96, 0.22)) -> Kit:
+## The storm lantern on a far base's field bench (`at`: its foot, bench-local).
+static func bench_lantern(at: Vector3) -> Kit:
 	var k := Kit.new()
 	k.cyl(0.075, 0.05, at + Vector3(0, 0.025, 0), TEAL_D, Vector3.ZERO, 0.012, 12)
 	k.glow_cyl(0.05, 0.13, at + Vector3(0, 0.115, 0), WARM, Vector3.ZERO, 10)
@@ -883,170 +898,6 @@ static func field_bench() -> Kit:
 	return k
 
 
-## The bench's own paint: old workshop green, dulled. Kit paint is read as linear light, so ENAMEL
-## came out as pale plastic under the evening sun; these are what the eye should see.
-const BENCH := Color(0.15, 0.2, 0.175)
-const BENCH_D := Color(0.085, 0.115, 0.105)
-const BENCH_TAG := Color(0.42, 0.39, 0.32)
-
-
-static func bench_body() -> Kit:
-	# [art4] An old steel shop bench (owner's world target): two teal pedestals, drawers on the
-	# left and a cupboard on the right, a plank top in a steel angle frame with a wear plate, a
-	# vice, a big hand wheel on a stand, a rag over the edge; and what Lumi added: a power cell on
-	# the shelf between the pedestals and a thin status strip under the top (dark until fixed).
-	var k := Kit.new()
-	var top := Color(0.2, 0.135, 0.085)
-	var patch := Color(0.27, 0.27, 0.25)
-	k.box(Vector3(2.3, 0.07, 0.86), Vector3(0, 0.915, 0), top, Vector3.ZERO, 0.012)
-	for i: int in 4:  # plank joints
-		k.box(Vector3(2.26, 0.006, 0.008), Vector3(0, 0.951, -0.3 + i * 0.2), top.darkened(0.5), Vector3.ZERO, 0.002)
-	k.box(Vector3(2.34, 0.09, 0.03), Vector3(0, 0.9, 0.44), GUNMETAL, Vector3.ZERO, 0.006)  # steel angle round the top
-	k.box(Vector3(2.34, 0.09, 0.03), Vector3(0, 0.9, -0.44), GUNMETAL, Vector3.ZERO, 0.006)
-	for sx: float in [-1.0, 1.0]:
-		k.box(Vector3(0.03, 0.09, 0.88), Vector3(sx * 1.16, 0.9, 0), GUNMETAL, Vector3.ZERO, 0.006)
-		for z: float in [-0.3, 0.0, 0.3]:
-			k.bolt(Vector3(sx * 1.177, 0.9, z), Vector3(sx, 0, 0), STEEL, 0.012)
-	k.box(Vector3(0.62, 0.012, 0.5), Vector3(0.5, 0.955, 0.12), STEEL, Vector3.ZERO, 0.004)  # wear plate
-	k.bolts4(Vector3(0.5, 0.961, 0.12), Vector3(0.27, 0, 0), Vector3(0, 0, 0.21), Vector3.UP, GUNMETAL, 0.012)
-	# Left pedestal: three drawers (the middle one is its own part and hangs out while broken).
-	k.box(Vector3(0.9, 0.74, 0.78), Vector3(-0.65, 0.51, 0), BENCH, Vector3.ZERO, 0.018)
-	for y: float in [0.35, 0.73]:
-		k.box(Vector3(0.8, 0.165, 0.03), Vector3(-0.65, y, 0.395), BENCH.lightened(0.06), Vector3.ZERO, 0.008)
-		k.box(Vector3(0.3, 0.022, 0.03), Vector3(-0.65, y + 0.03, 0.425), STEEL, Vector3.ZERO, 0.007)
-		for hx: float in [-0.14, 0.14]:
-			k.box(Vector3(0.02, 0.022, 0.03), Vector3(-0.65 + hx, y + 0.03, 0.41), GUNMETAL, Vector3.ZERO, 0.004)
-		k.box(Vector3(0.1, 0.045, 0.008), Vector3(-0.4, y - 0.03, 0.412), BENCH_TAG, Vector3.ZERO, 0.002)  # label holder
-	k.box(Vector3(0.8, 0.165, 0.02), Vector3(-0.65, 0.54, 0.37), DARK, Vector3.ZERO, 0.004)  # the middle drawer's dark mouth
-	# Right pedestal: a cupboard with a louvred door and a riveted patch plate (a hand repair).
-	k.box(Vector3(0.84, 0.74, 0.78), Vector3(0.68, 0.51, 0), BENCH, Vector3.ZERO, 0.018)
-	k.box(Vector3(0.74, 0.64, 0.03), Vector3(0.68, 0.51, 0.395), BENCH.lightened(0.05), Vector3(0, -2.5, 0), 0.008)
-	k.vent(0.44, 0.16, Vector3(0.68, 0.3, 0.413), BENCH_D, Vector3(0, -2.5, 0), 4)
-	k.box(Vector3(0.3, 0.2, 0.012), Vector3(0.56, 0.66, 0.416), patch, Vector3(0, -2.5, 3), 0.003)
-	k.bolts4(Vector3(0.56, 0.66, 0.423), Vector3(0.13, 0, 0), Vector3(0, 0.08, 0), Vector3.BACK, GUNMETAL, 0.011)
-	k.box(Vector3(0.03, 0.14, 0.035), Vector3(0.38, 0.52, 0.425), STEEL, Vector3.ZERO, 0.008)  # door handle
-	for y: float in [0.28, 0.74]:
-		k.cyl(0.016, 0.09, Vector3(1.06, y, 0.4), GUNMETAL, Vector3.ZERO, 0.004, 8)  # hinges
-	for x: float in [-1.04, -0.26, 0.32, 1.04]:  # feet with rubber pads
-		for z: float in [-0.32, 0.32]:
-			k.box(Vector3(0.06, 0.14, 0.06), Vector3(x, 0.08, z), GUNMETAL, Vector3.ZERO, 0.008)
-			k.box(Vector3(0.1, 0.025, 0.1), Vector3(x, 0.0125, z), RUBBER, Vector3.ZERO, 0.006)
-	# Between the pedestals: back panel, apron, a shelf with the power cell Lumi wired in.
-	k.box(Vector3(0.5, 0.7, 0.025), Vector3(0.02, 0.52, -0.37), BENCH_D, Vector3.ZERO, 0.006)
-	k.box(Vector3(2.2, 0.06, 0.03), Vector3(0, 0.855, 0.39), BENCH_D, Vector3.ZERO, 0.008)
-	k.box(Vector3(0.5, 0.03, 0.7), Vector3(0.02, 0.3, 0), BENCH_D, Vector3.ZERO, 0.008)
-	k.box(Vector3(0.3, 0.24, 0.34), Vector3(0.02, 0.435, -0.05), DARK, Vector3.ZERO, 0.03)
-	for x: float in [-0.13, 0.17]:
-		k.box(Vector3(0.03, 0.26, 0.36), Vector3(x, 0.435, -0.05), GUNMETAL, Vector3.ZERO, 0.006)
-	k.glow_box(Vector3(0.16, 0.03, 0.012), Vector3(0.02, 0.5, 0.125), CYAN)
-	k.glow_box(Vector3(0.03, 0.03, 0.012), Vector3(-0.07, 0.4, 0.125), MINT)
-	k.cable([Vector3(0.1, 0.55, -0.1), Vector3(0.22, 0.7, -0.25), Vector3(0.2, 0.86, -0.36)], 0.014)
-	k.glow_box(Vector3(0.5, 0.014, 0.01), Vector3(0.02, 0.84, 0.408), CYAN)  # status strip under the top
-	# A bench vice at the right front corner (cast iron, a bright screw).
-	k.box(Vector3(0.2, 0.05, 0.22), Vector3(0.98, 0.975, 0.28), DARK, Vector3.ZERO, 0.012)
-	k.box(Vector3(0.14, 0.1, 0.16), Vector3(0.98, 1.05, 0.25), GUNMETAL, Vector3.ZERO, 0.02)
-	k.box(Vector3(0.19, 0.12, 0.04), Vector3(0.98, 1.09, 0.4), DARK, Vector3.ZERO, 0.012)
-	k.box(Vector3(0.19, 0.12, 0.04), Vector3(0.98, 1.09, 0.31), DARK, Vector3.ZERO, 0.012)
-	k.cyl(0.016, 0.26, Vector3(0.98, 1.04, 0.47), STEEL, Vector3(90, 0, 0), 0.004, 8)
-	k.cyl(0.009, 0.24, Vector3(0.98, 1.04, 0.59), STEEL, Vector3(0, 0, 80), 0.003, 6)
-	# The big hand wheel on its stand, left rear of the top.
-	var wc := Vector3(-0.72, 1.44, -0.16)
-	k.box(Vector3(0.22, 0.03, 0.16), Vector3(wc.x, 0.965, wc.z - 0.03), GUNMETAL, Vector3.ZERO, 0.008)
-	k.box(Vector3(0.07, 0.5, 0.05), Vector3(wc.x, 1.21, wc.z - 0.05), GUNMETAL, Vector3.ZERO, 0.012)
-	k.cyl(0.03, 0.14, wc + Vector3(0, 0, -0.01), STEEL, Vector3(90, 0, 0), 0.006, 10)
-	k.cyl(0.075, 0.07, wc + Vector3(0, 0, 0.04), BRASS, Vector3(90, 0, 0), 0.015, 14)
-	k.ring(0.34, 0.03, wc + Vector3(0, 0, 0.04), top.lightened(0.08))
-	k.ring(0.22, 0.012, wc + Vector3(0, 0, 0.04), BRASS)
-	for a: int in 8:
-		var d := Vector3(cos(a * TAU / 8.0), sin(a * TAU / 8.0), 0)
-		k.pipe(wc + Vector3(0, 0, 0.04) + d * 0.06, wc + Vector3(0, 0, 0.04) + d * 0.43, 0.017, top.lightened(0.08), false)
-		k.cyl(0.026, 0.07, wc + Vector3(0, 0, 0.04) + d * 0.455, top.darkened(0.15), Vector3(0, 0, rad_to_deg(atan2(d.y, d.x)) - 90.0), 0.01, 8)
-	# A rag over the front edge, a mug, an oil can, a coil of wire.
-	var rag := Color(0.36, 0.33, 0.27)
-	k.box(Vector3(0.3, 0.014, 0.24), Vector3(0.05, 0.958, 0.33), rag, Vector3(0, 8, 0), 0.005, "pad")
-	k.box(Vector3(0.3, 0.26, 0.014), Vector3(0.068, 0.83, 0.466), rag, Vector3(3, 8, 2), 0.005, "pad")
-	k.box(Vector3(0.12, 0.1, 0.014), Vector3(0.16, 0.7, 0.472), rag.darkened(0.12), Vector3(3, 8, -6), 0.005, "pad")
-	k.cyl(0.045, 0.1, Vector3(-0.22, 1.0, 0.22), BENCH_TAG, Vector3.ZERO, 0.012, 12)
-	k.box(Vector3(0.016, 0.06, 0.05), Vector3(-0.16, 1.0, 0.22), BENCH_TAG, Vector3.ZERO, 0.006)
-	k.cyl(0.06, 0.09, Vector3(0.2, 0.995, -0.2), RED.darkened(0.2), Vector3.ZERO, 0.02, 12, "paint", 0.03)
-	k.pipe(Vector3(0.2, 1.03, -0.2), Vector3(0.34, 1.12, -0.2), 0.008, STEEL, false)
-	k.ring(0.08, 0.018, Vector3(-0.2, 0.972, -0.18), DARK, Vector3(90, 0, 0))
-	# Cable from the top down the back to the floor.
-	k.cable([Vector3(0.9, 0.95, -0.42), Vector3(1.0, 0.7, -0.44), Vector3(1.14, 0.2, -0.44), Vector3(1.3, 0.03, -0.3)], 0.018)
-	return k
-
-
-## The pegboard, its shelf, the desk lamp and a little monitor (powered once the bench is fixed).
-static func bench_upper() -> Kit:
-	var k := Kit.new()
-	for x: float in [-1.05, 1.05]:
-		k.box(Vector3(0.08, 0.92, 0.08), Vector3(x, 1.4, -0.38), BENCH)
-	k.box(Vector3(2.06, 0.64, 0.04), Vector3(0, 1.38, -0.4), BENCH_D)
-	for i: int in 9:  # peg holes as tiny dark studs
-		for j: int in 3:
-			k.box(Vector3(0.025, 0.025, 0.01), Vector3(-0.9 + i * 0.225, 1.2 + j * 0.18, -0.375), DARK, Vector3.ZERO, 0.004)
-	# Tools on the pegboard: wrench, hammer, saw, a coil of wire.
-	k.box(Vector3(0.05, 0.36, 0.02), Vector3(-0.3, 1.4, -0.36), STEEL, Vector3(0, 0, 18), 0.008)
-	k.cyl(0.05, 0.02, Vector3(-0.355, 1.57, -0.36), STEEL, Vector3(90, 0, 0), 0.005, 8)
-	k.box(Vector3(0.04, 0.32, 0.03), Vector3(0.0, 1.38, -0.36), WOOD, Vector3.ZERO, 0.01)
-	k.box(Vector3(0.16, 0.06, 0.05), Vector3(0.0, 1.55, -0.355), GUNMETAL, Vector3.ZERO, 0.012)
-	k.box(Vector3(0.36, 0.12, 0.01), Vector3(0.36, 1.32, -0.37), STEEL, Vector3(0, 0, -8), 0.004)
-	k.box(Vector3(0.1, 0.1, 0.04), Vector3(0.18, 1.34, -0.36), RED, Vector3(0, 0, -8), 0.012)
-	k.cyl(0.09, 0.05, Vector3(0.75, 1.4, -0.36), BRASS, Vector3(90, 0, 0), 0.015, 14)
-	k.cyl(0.05, 0.055, Vector3(0.75, 1.4, -0.36), DARK, Vector3(90, 0, 0), 0.01, 10)
-	# Parts bins.
-	for i: int in 2:
-		k.box(Vector3(0.18, 0.1, 0.12), Vector3(-0.2 + i * 0.2, 1.14, -0.32), [BENCH_TAG, GUNMETAL][i], Vector3.ZERO, 0.015)
-	# Top shelf with jars.
-	k.box(Vector3(2.12, 0.04, 0.22), Vector3(0, 1.82, -0.32), BENCH)
-	for i: int in 5:
-		k.cyl(0.045, 0.1, Vector3(-0.85 + i * 0.16, 1.89, -0.3), [BENCH_TAG, GUNMETAL, BENCH_TAG, DARK, BRASS][i], Vector3.ZERO, 0.01, 10)
-	# Monitor on the shelf.
-	k.box(Vector3(0.46, 0.3, 0.05), Vector3(0.55, 2.0, -0.3), DARK, Vector3.ZERO, 0.012)
-	# Reuse the glow box's twelve triangles for a dark instrument face
-	# and five strokes of the scope trace. Power follows the lamp.
-	var face := Vector3(0.55, 2, -0.271)
-	k.b.add("paint:#142429", KitMesh.quad(Vector2(0.40, 0.24)), Transform3D(Basis.IDENTITY, face))
-	var trace := PackedVector2Array([Vector2(-0.166, 0), Vector2(-0.075, 0), Vector2(-0.036, 0.061),
-		Vector2(0.016, -0.061), Vector2(0.056, 0), Vector2(0.166, 0)])
-	for i: int in trace.size() - 1:
-		var stroke := trace[i + 1] - trace[i]
-		var mid := trace[i] + stroke * 0.5
-		var xf := Transform3D(Basis(Vector3.BACK, stroke.angle()), face + Vector3(mid.x, mid.y, 0.005))
-		k.b.add("trim:#702a07", KitMesh.quad(Vector2(stroke.length() + 0.012, 0.024)), xf, 0.5)
-	k.box(Vector3(0.1, 0.04, 0.08), Vector3(0.55, 1.86, -0.32), DARK)
-	# Desk lamp clamped to the right post.
-	k.pipe(Vector3(1.0, 1.75, -0.36), Vector3(0.82, 1.92, 0.0), 0.014, GUNMETAL, false)
-	k.pipe(Vector3(0.82, 1.92, 0.0), Vector3(0.68, 1.62, 0.14), 0.014, GUNMETAL, false)
-	k.cyl(0.035, 0.05, Vector3(0.82, 1.92, 0.0), GUNMETAL, Vector3(0, 0, 90))
-	k.cyl(0.1, 0.12, Vector3(0.68, 1.58, 0.14), BENCH_D, Vector3(25, 0, 0), -1.0, 14, "paint", 0.035)
-	k.glow_cyl(0.065, 0.02, Vector3(0.68, 1.52, 0.17), WARM, Vector3(25, 0, 0))
-	k.light(Vector3(0.62, 1.35, 0.2), WARM, 0.7, 1.8)
-	return k
-
-
-static func bench_drawer() -> Kit:
-	var k := Kit.new()
-	k.box(Vector3(0.8, 0.165, 0.03), Vector3(0, 0, 0.395), BENCH.lightened(0.06), Vector3.ZERO, 0.008)
-	k.box(Vector3(0.3, 0.022, 0.03), Vector3(0, 0.03, 0.425), STEEL, Vector3.ZERO, 0.007)
-	for hx: float in [-0.14, 0.14]:
-		k.box(Vector3(0.02, 0.022, 0.03), Vector3(hx, 0.03, 0.41), GUNMETAL, Vector3.ZERO, 0.004)
-	k.box(Vector3(0.74, 0.13, 0.56), Vector3(0, -0.005, 0.1), DARK.lightened(0.1), Vector3.ZERO, 0.01)
-	k.box(Vector3(0.2, 0.05, 0.3), Vector3(-0.15, 0.07, 0.12), GUNMETAL, Vector3(0, 20, 0), 0.01)  # tools left in it
-	k.cyl(0.02, 0.3, Vector3(0.15, 0.075, 0.1), ORANGE, Vector3(90, 30, 0), 0.006, 8)
-	return k
-
-
-## Bits that only lie about while the bench is broken: a torn-off panel, a spring, loose wire.
-static func bench_scraps() -> Kit:
-	var k := Kit.new()
-	k.box(Vector3(0.54, 0.02, 0.4), Vector3(0.2, 0.012, 0.75), BENCH_D, Vector3(4, 25, 3), 0.008)
-	k.box(Vector3(0.3, 0.02, 0.22), Vector3(-0.5, 0.012, 0.8), ORANGE, Vector3(0, -40, 5), 0.008)
-	k.cable([Vector3(0.95, 0.88, 0.42), Vector3(1.05, 0.6, 0.55), Vector3(1.0, 0.25, 0.62), Vector3(0.8, 0.02, 0.75)], 0.012, RED)
-	k.cable([Vector3(0.9, 0.86, 0.4), Vector3(0.95, 0.5, 0.48), Vector3(1.1, 0.02, 0.6)], 0.012, YELLOW)
-	return k
-
-
 ## Broken: rusty, the pegboard has slumped back against the wall, the middle drawer hangs out,
 ## scraps on the floor, everything dark. Fixed: clean paint, all in place, lamp and screen lit.
 static func bench_state(bench: Node3D, ok: bool, animate: bool) -> void:
@@ -1058,10 +909,11 @@ static func bench_state(bench: Node3D, ok: bool, animate: bool) -> void:
 	var upper: Node3D = body.get_node_or_null("Upper") as Node3D
 	var drawer: Node3D = body.get_node_or_null("Drawer") as Node3D
 	var scraps: Node3D = body.get_node_or_null("Scraps") as Node3D
-	var up_xf: Transform3D = Transform3D.IDENTITY if ok else Transform3D(Basis.from_euler(Vector3(-0.32, 0.04, 0.1)), Vector3(0.1, -0.42, -0.2))
-	var dr_xf := Transform3D(Basis(), Vector3(-0.65, 0.54, 0.0)) if ok else Transform3D(Basis.from_euler(Vector3(0.5, 0.0, 0.22)), Vector3(-0.62, 0.42, 0.34))
+	var up_xf: Transform3D = YardModels.UPPER_FIXED if ok else YardModels.UPPER_BROKEN
+	var dr_xf: Transform3D = YardModels.DRAWER_FIXED if ok else YardModels.DRAWER_BROKEN
 	set_wear(body, 0.15 if ok else 0.72)  # [art-bases] old-town furniture Lumi mended: "repaired" (used), not a new machine
 	set_powered(body, ok)
+	YardModels.bench_far_state(body, ok)
 	# Ground contact follows silent setup and repairs too. Only animated
 	# repairs trigger the light and sound cue below.
 	if not body.has_meta("bench_upright") or body.get_meta("bench_upright") != ok:
@@ -2253,158 +2105,6 @@ static func fabricator_shell() -> Kit:
 	k.pipe(Vector3(-1.3, 0.25, -1.75), Vector3(-1.3, 2.4, -1.75), 0.07, GUNMETAL, true)
 	k.pipe(Vector3(-1.3, 2.4, -1.75), Vector3(1.3, 2.4, -1.75), 0.07, GUNMETAL, true)
 	k.cable([Vector3(1.95, 0.3, 0.25), Vector3(1.7, 0.25, -0.2), Vector3(1.3, 0.26, -0.6)], 0.025)
-	return k
-
-
-# --- Bot Bay (systems/camp/bot_bay.gd) ---------------------------------------------------------------
-
-## [v10pace] The yard's robot assembly bay: a small open booth (front +Z, about 3.2 x 2.6 m). A
-## hazard-edged plinth, cream side walls, a teal back wall with tool racks, a yellow gantry with a
-## hoist, a console with a lit screen, parts bins, and the robot picture sign on top.
-static func bot_bay() -> Kit:
-	# [art4b] The robot assembly bay: an old quayside boat shed taken over as a workshop (front +Z,
-	# about 3.2 x 2.6 m; walls, back and console stand where their colliders are). Steel portal
-	# frames, corrugated side walls on angle frames with a window each, a planked back wall with a
-	# tool board, a roller-shutter drum over the mouth, an I-beam runway with a chain hoist; and
-	# the new kit: a folded assembly arm on the back wall, light strips up the door posts, a
-	# console with a glass slab screen, a power cell and cable trunking.
-	var k := Kit.new()
-	var patch := Color(0.6, 0.6, 0.56)
-	var galv := Color(0.56, 0.58, 0.58)
-	k.box(Vector3(3.2, 0.18, 2.6), Vector3(0, 0.09, -0.1), Color.WHITE, Vector3.ZERO, 0.04, "concrete")
-	k.hazard(Vector3(3.22, 0.05, 2.62), Vector3(0, 0.165, -0.1))
-	k.box(Vector3(2.1, 0.02, 1.9), Vector3(0, 0.2, 0.0), GUNMETAL, Vector3.ZERO, 0.005)  # checker floor plate
-	for i: int in 5:
-		k.box(Vector3(2.0, 0.008, 0.02), Vector3(0, 0.212, -0.8 + i * 0.4), DARK, Vector3.ZERO, 0.002)
-	k.bolts4(Vector3(0, 0.21, 0), Vector3(0.98, 0, 0), Vector3(0, 0, 0.88), Vector3.UP, STEEL, 0.014)
-	k.decal("chevrons", Vector2(0.8, 0.26), Vector3(0, 0.225, 0.95), Vector3(-90, 0, 0))
-	for s: float in [-1.0, 1.0]:  # side walls: portal posts front and back, sheet between, a window
-		for z: float in [-1.1, 0.7]:
-			k.hpost(Vector3(s * 1.3, 0.18, z), 2.28, 0.16, TEAL)
-			k.box(Vector3(0.26, 0.025, 0.26), Vector3(s * 1.3, 0.193, z), GUNMETAL, Vector3.ZERO, 0.005)
-		k.corrugated_wall(2.2, 1.66, Vector3(s * 1.38, 1.3, -0.2), galv if s < 0 else CREAM.darkened(0.08), 0.14)
-		k.box(Vector3(0.04, 2.2, 1.66), Vector3(s * 1.22, 1.3, -0.2), CREAM.darkened(0.18), Vector3.ZERO, 0.006)  # inner lining
-		k.box(Vector3(0.12, 0.06, 1.8), Vector3(s * 1.3, 2.43, -0.2), TEAL, Vector3.ZERO, 0.008)  # eaves rail
-		k.box(Vector3(0.1, 0.05, 1.7), Vector3(s * 1.3, 1.1, -0.2), TEAL_D, Vector3.ZERO, 0.006)  # mid rail
-		k.box(Vector3(0.05, 0.5, 0.6), Vector3(s * 1.4, 1.62, -0.25), TEAL, Vector3.ZERO, 0.008)  # window frame
-		k.box(Vector3(0.02, 0.42, 0.52), Vector3(s * 1.425, 1.62, -0.25), Color(0.06, 0.1, 0.13), Vector3.ZERO, 0.004, "glass")
-		k.box(Vector3(0.03, 0.42, 0.025), Vector3(s * 1.43, 1.62, -0.25), TEAL, Vector3.ZERO, 0.004)
-		k.hazard(Vector3(0.18, 0.3, 0.014), Vector3(s * 1.3, 0.38, 0.787))
-		k.glow_box(Vector3(0.025, 1.5, 0.02), Vector3(s * 1.2, 1.35, 0.76), CYAN)  # door-post light strip
-		k.box(Vector3(0.05, 1.56, 0.03), Vector3(s * 1.2, 1.35, 0.745), DARK, Vector3.ZERO, 0.006)
-		for y: float in [0.6, 1.3, 2.0]:  # rivets on the outer flange
-			k.bolt(Vector3(s * 1.385, y, 0.7), Vector3(s, 0, 0), STEEL, 0.011)
-			k.bolt(Vector3(s * 1.385, y, -1.1), Vector3(s, 0, 0), STEEL, 0.011)
-	k.box(Vector3(0.44, 0.3, 0.012), Vector3(-1.435, 0.7, 0.2), patch, Vector3(4, 0, 0), 0.003)  # a patched sheet
-	k.bolts4(Vector3(-1.443, 0.7, 0.2), Vector3(0, 0.12, 0), Vector3(0, 0, 0.19), Vector3.LEFT, GUNMETAL, 0.011)
-	# Back wall: planks in a steel frame, a tool board, a vent, the folded assembly arm.
-	k.box(Vector3(2.9, 2.2, 0.08), Vector3(0, 1.28, -1.14), TEAL_D, Vector3.ZERO, 0.01)
-	for i: int in 7:
-		k.box(Vector3(2.44, 0.28, 0.03), Vector3(0, 0.36 + i * 0.3, -1.085), WOOD.darkened(0.12 + 0.05 * (i % 3)), Vector3.ZERO, 0.006)
-	for x: float in [-1.2, 0.0, 1.2]:
-		k.box(Vector3(0.06, 2.1, 0.05), Vector3(x, 1.26, -1.06), TEAL, Vector3.ZERO, 0.006)
-	k.box(Vector3(0.9, 0.6, 0.02), Vector3(-0.62, 1.5, -1.055), TEAL_D.lightened(0.08), Vector3.ZERO, 0.004)  # tool board
-	k.box(Vector3(0.04, 0.34, 0.016), Vector3(-0.9, 1.5, -1.04), STEEL, Vector3(0, 0, 14), 0.004)
-	k.cyl(0.045, 0.016, Vector3(-0.94, 1.66, -1.04), STEEL, Vector3(90, 0, 0), 0.004, 8)
-	k.box(Vector3(0.03, 0.3, 0.02), Vector3(-0.66, 1.48, -1.04), WOOD, Vector3.ZERO, 0.006)
-	k.box(Vector3(0.13, 0.05, 0.04), Vector3(-0.66, 1.64, -1.035), GUNMETAL, Vector3.ZERO, 0.008)
-	k.ring(0.1, 0.016, Vector3(-0.38, 1.5, -1.035), STEEL)
-	k.vent(0.44, 0.28, Vector3(0.75, 0.62, -1.066), TEAL_D, Vector3.ZERO, 4)
-	k.decal("logo", Vector2(0.4, 0.4), Vector3(0.0, 2.05, -1.066))
-	# the arm, folded on its wall bracket: shoulder, two links with a hose, a gripper
-	k.box(Vector3(0.24, 0.24, 0.1), Vector3(0.62, 1.7, -1.03), GUNMETAL, Vector3.ZERO, 0.02)
-	k.cyl(0.085, 0.14, Vector3(0.62, 1.7, -0.93), DARK, Vector3(90, 0, 0), 0.02, 12)
-	k.box(Vector3(0.09, 0.56, 0.09), Vector3(0.75, 1.47, -0.9), CREAM, Vector3(0, 0, 28), 0.02)
-	k.cyl(0.065, 0.13, Vector3(0.88, 1.23, -0.9), DARK, Vector3(90, 0, 0), 0.015, 12)
-	k.box(Vector3(0.075, 0.46, 0.075), Vector3(0.74, 1.1, -0.9), CREAM, Vector3(0, 0, -36), 0.016)
-	k.cyl(0.045, 0.08, Vector3(0.6, 0.93, -0.9), GUNMETAL, Vector3(0, 0, -36), 0.01, 10)
-	for s: float in [-1.0, 1.0]:
-		k.box(Vector3(0.02, 0.1, 0.035), Vector3(0.57 + s * 0.035, 0.86, -0.9), STEEL, Vector3(0, 0, -36 + s * 14.0), 0.005)
-	k.cable([Vector3(0.66, 1.62, -0.86), Vector3(0.86, 1.42, -0.83), Vector3(0.92, 1.2, -0.84), Vector3(0.7, 1.02, -0.85)], 0.014)
-	k.glow_box(Vector3(0.025, 0.025, 0.012), Vector3(0.62, 1.78, -0.975), WARM)
-	# Roof: three bows with a sheet, the roller-shutter drum over the mouth with two slats showing.
-	for z: float in [-1.1, -0.2, 0.7]:
-		k.ibeam_x(Vector3(0, 2.5, z), 2.76, 0.12, 0.1, TEAL)
-	k.corrugated(Vector2(2.96, 2.0), Vector3(0, 2.585, -0.2), galv.darkened(0.06), Vector3.ZERO, 0.18)
-	k.cyl(0.13, 2.5, Vector3(0, 2.36, 0.74), TEAL_D, Vector3(0, 0, 90), 0.02, 12)
-	for s: float in [-1.0, 1.0]:
-		k.box(Vector3(0.03, 0.34, 0.3), Vector3(s * 1.26, 2.36, 0.76), TEAL_D, Vector3.ZERO, 0.008)
-	for i: int in 2:
-		k.box(Vector3(2.44, 0.085, 0.016), Vector3(0, 2.18 - i * 0.09, 0.84), ORANGE, Vector3.ZERO, 0.004)  # [art-bases] the bay's one service-orange band: the shutter's two slats
-	k.box(Vector3(2.44, 0.03, 0.03), Vector3(0, 2.05, 0.84), GUNMETAL, Vector3.ZERO, 0.006)
-	# Runway beam and chain hoist over the pad.
-	k.ibeam_z(Vector3(0, 2.38, -0.2), 1.76, 0.12, 0.09, TEAL_D)
-	k.box(Vector3(0.2, 0.1, 0.24), Vector3(0, 2.28, 0.0), GUNMETAL, Vector3.ZERO, 0.015)
-	for s: float in [-1.0, 1.0]:
-		k.cyl(0.035, 0.03, Vector3(s * 0.07, 2.36, 0.0), STEEL, Vector3(0, 0, 90), 0.006, 10)
-	k.box(Vector3(0.17, 0.2, 0.17), Vector3(0, 2.14, 0.0), CREAM, Vector3.ZERO, 0.03)
-	k.chain(Vector3(0, 2.04, 0.0), Vector3(0, 1.72, 0.0))
-	k.chain(Vector3(0.07, 2.08, 0.05), Vector3(0.07, 1.4, 0.05))
-	k.box(Vector3(0.06, 0.08, 0.04), Vector3(0, 1.68, 0.0), GUNMETAL, Vector3.ZERO, 0.012)
-	k.ring(0.04, 0.012, Vector3(0, 1.61, 0.0), STEEL, Vector3.ZERO, 10)
-	# The picture sign (a robot's head) over the bay mouth: data/machine_art.json signs.bot_bay.
-	var sg: float = float(MachineArt.sign_def("bot_bay").get("size", 0.8))
-	for x: float in [-0.14, 0.14]:
-		k.box(Vector3(0.04, 0.24, 0.04), Vector3(x, 2.7, 0.5), GUNMETAL, Vector3.ZERO, 0.008)
-	MachineArt.put_sign(k, "bot_bay", Vector3(0, 2.76 + sg * 0.5, 0.5), Vector3.ZERO, true)
-	k.cyl(0.09, 0.06, Vector3(1.3, 2.5, 0.6), DARK, Vector3.ZERO, 0.012, 12)
-	k.glow_cyl(0.065, 0.11, Vector3(1.3, 2.585, 0.6), MINT, Vector3.ZERO, 12)
-	for a: int in 4:
-		var d := Vector3(cos(a * PI * 0.5), 0, sin(a * PI * 0.5)) * 0.08
-		k.pipe(Vector3(1.3, 2.53, 0.6) + d, Vector3(1.3, 2.66, 0.6) + d, 0.005, DARK, false)
-	# Console by the right post (the E spot): an old control desk with a new glass slab on an arm.
-	k.box(Vector3(0.5, 0.86, 0.42), Vector3(1.28, 0.61, 1.0), TEAL, Vector3.ZERO, 0.014)
-	k.box(Vector3(0.44, 0.5, 0.014), Vector3(1.28, 0.5, 1.214), TEAL.lightened(0.05), Vector3.ZERO, 0.004)
-	for y: float in [0.34, 0.66]:
-		k.cyl(0.011, 0.07, Vector3(1.05, y, 1.214), GUNMETAL, Vector3.ZERO, 0.003, 8)
-	k.box(Vector3(0.52, 0.05, 0.46), Vector3(1.28, 1.06, 0.98), GUNMETAL, Vector3(-12, 0, 0), 0.008)
-	k.cyl(0.03, 0.03, Vector3(1.14, 1.1, 1.08), RED, Vector3(-12, 0, 0), 0.008, 10)
-	k.box(Vector3(0.03, 0.06, 0.03), Vector3(1.42, 1.115, 1.06), STEEL, Vector3(-30, 0, 0), 0.006)
-	k.pipe(Vector3(1.28, 1.08, 0.86), Vector3(1.28, 1.32, 0.82), 0.014, GUNMETAL, false)
-	k.box(Vector3(0.44, 0.27, 0.03), Vector3(1.28, 1.4, 0.84), DARK, Vector3(-18, 0, 0), 0.01)
-	k.glow_box(Vector3(0.38, 0.21, 0.01), Vector3(1.28, 1.404, 0.857), CYAN, Vector3(-18, 0, 0))
-	for i: int in 3:
-		k.glow_box(Vector3(0.035, 0.035, 0.012), Vector3(1.16 + i * 0.12, 0.85, 1.214), [MINT, AMBER, MINT][i])
-	# Parts crates by the left post, a power cell, cable trunking along the floor.
-	for i: int in 2:
-		for j: int in 2:
-			k.box(Vector3(0.34, 0.22, 0.38), Vector3(-1.3, 0.3 + j * 0.24, 1.02 - i * 0.02 * j), [CREAM, GUNMETAL, TEAL_D][(i + j) % 3], Vector3(0, 4.0 * j, 0), 0.016)
-	k.box(Vector3(0.05, 0.03, 0.4), Vector3(-1.3, 0.66, 1.02), DARK, Vector3.ZERO, 0.006)
-	k.pipe(Vector3(-1.15, 0.2, -1.22), Vector3(-1.15, 2.1, -1.22), 0.045, GUNMETAL, true)
-	k.box(Vector3(0.28, 0.34, 0.2), Vector3(0.95, 0.38, -0.9), DARK, Vector3.ZERO, 0.03)
-	for y: float in [0.28, 0.48]:
-		k.box(Vector3(0.3, 0.025, 0.22), Vector3(0.95, y, -0.9), STEEL, Vector3.ZERO, 0.004)
-	k.glow_box(Vector3(0.14, 0.03, 0.01), Vector3(0.95, 0.38, -0.798), CYAN)
-	k.box(Vector3(0.06, 0.03, 1.7), Vector3(1.08, 0.215, -0.1), DARK, Vector3.ZERO, 0.008)
-	k.cable([Vector3(1.28, 0.25, 0.8), Vector3(1.12, 0.24, 0.72), Vector3(1.08, 0.24, 0.6)], 0.02)
-	# [art-bases] The bay is where every robot is made: it is lit inside (a strip lamp under the middle
-	# roof bow, on whenever the bay has power) and a rack on the left wall holds the parts robots are
-	# made of: two wheels, two shell domes, a drive unit. So the mouth is never a dark hole and you
-	# can tell what comes out of it.
-	k.box(Vector3(1.0, 0.05, 0.14), Vector3(0, 2.41, -0.5), TEAL_D, Vector3.ZERO, 0.01)
-	k.glow_box(Vector3(0.9, 0.02, 0.09), Vector3(0, 2.38, -0.5), WARM)
-	k.light(Vector3(0, 2.1, -0.3), WARM, 0.55, 3.8)
-	for y: float in [0.82, 1.42]:
-		k.box(Vector3(0.26, 0.03, 1.3), Vector3(-1.07, y, -0.35), TEAL_D, Vector3.ZERO, 0.006)
-	for z: float in [-0.72, -0.36]:
-		k.cyl(0.15, 0.1, Vector3(-1.07, 0.985, z), RUBBER, Vector3(0, 0, 90), 0.03, 12)
-		k.cyl(0.07, 0.11, Vector3(-1.07, 0.985, z), STEEL, Vector3(0, 0, 90), 0.0, 8)
-	k.box(Vector3(0.2, 0.2, 0.3), Vector3(-1.07, 0.935, 0.02), TEAL_D, Vector3.ZERO, 0.03)
-	k.cyl(0.05, 0.06, Vector3(-1.07, 0.935, 0.2), STEEL, Vector3(90, 0, 0), 0.01, 10)
-	for z: float in [-0.7, -0.22]:
-		k.dome(0.17, 0.2, Vector3(-1.07, 1.435, z), "paint", CREAM)
-	k.light(Vector3(0, 1.9, 0.9), WARM, 0.3, 2.2)
-	return k
-
-
-## The Bot Bay's round pad and its ring of lights: lit only while a robot is being put together.
-static func bot_bay_pad() -> Kit:
-	var k := Kit.new()
-	k.cyl(0.62, 0.06, Vector3(0, 0.25, 0.0), GUNMETAL, Vector3.ZERO, 0.02, 24)
-	for i: int in 18:
-		var a: float = TAU * i / 18.0
-		k.glow_box(Vector3(0.11, 0.02, 0.035), Vector3(cos(a) * 0.54, 0.285, sin(a) * 0.54), CYAN, Vector3(0, -rad_to_deg(a) + 90.0, 0))
-	k.light(Vector3(0, 1.4, 0.1), CYAN, 0.9, 3.2)
 	return k
 
 

@@ -159,6 +159,7 @@ func _setup() -> void:
 	world.add_child(locker)
 	locker.setup(world)
 	await _slice("camp:locker")
+	await YardModels.fetch(YardModels.BAY)
 	var bay := BotBay.new()  # [v10pace] the Bot Bay is its own machine: E opens its own screen
 	world.add_child(bay)
 	bay.setup(world)
@@ -266,6 +267,18 @@ func repair_now() -> void:
 static var BROKEN_DELTA := Transform3D(Basis.from_euler(Vector3(0.06, 0.1, -0.2)), Vector3(0.15, -0.16, 0.05))
 
 
+## The tools hop back up in front of the cabinet and over the bench top, not through it: how far each
+## one's path bows out at its middle (bench space, metres): toolbox, clipboard, oil tin.
+const TOOL_ARCS: Array[Vector3] = [Vector3(0, 1.09, 0.38), Vector3(0, 0.64, 0.27), Vector3(0.205, 0.53, 0.34)]
+
+
+static func tool_path(from: Transform3D, to: Transform3D, over: Vector3, u: float) -> Transform3D:
+	var f: float = u * u * (3.0 - 2.0 * u)
+	var xf: Transform3D = from.interpolate_with(to, f)
+	xf.origin += over * (4.0 * f * (1.0 - f))
+	return xf
+
+
 func _apply_bench(ok: bool, animate: bool) -> void:
 	if _bench == null:
 		return
@@ -283,7 +296,9 @@ func _apply_bench(ok: bool, animate: bool) -> void:
 		else:
 			var tw := create_tween()
 			tw.tween_interval(0.25 + i * 0.12)
-			tw.tween_property(n, "transform", xf, 0.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			var from: Transform3D = n.transform
+			var over: Vector3 = TOOL_ARCS[mini(i, TOOL_ARCS.size() - 1)]
+			tw.tween_method(func(u: float) -> void: n.transform = tool_path(from, xf, over, u), 0.0, 1.0, 0.4)
 		i += 1
 	YardArt.bench_state(_bench, ok, animate)  # [yard] rust, slumped pegboard and dark lamp until fixed
 

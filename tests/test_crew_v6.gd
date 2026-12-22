@@ -426,6 +426,8 @@ func test_paid_bay_waits_for_release_and_survives_continue(full: bool = use_para
 	Loader.active = was_loading
 	bay._refresh_order_sign()
 	assert_true(bay._order_sign.text.ends_with("00:33"))
+	assert_gt(bay._order_sign.offset.x * bay._order_sign.pixel_size, BotBay.BADGE_R, "the timer starts beside the roof badge")
+	assert_eq(bay._order_sign.horizontal_alignment, HORIZONTAL_ALIGNMENT_LEFT)
 	assert_true(objective.current().has("_assembly"))
 	assert_eq(objective.step_price(), {})
 	GameState.flags = JSON.parse_string(JSON.stringify(GameState.flags))

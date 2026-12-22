@@ -334,17 +334,12 @@ func _process(_delta: float) -> void:
 
 
 ## [art-bases] The Bot Bay and the Locker on their own (the game builds them in systems/camp/bot_bay.gd
-## and locker_cabinet.gd from the same YardArt calls), lit as built.
+## and locker_cabinet.gd from the same calls), lit as built.
 func _build_bases() -> void:
 	var bay := Node3D.new()
 	bay.position = Vector3(140, 0, -12)
 	add_child(bay)
-	var shell: MeshInstance3D = YardArt.bot_bay().mi(0.12, "BayShell")
-	bay.add_child(shell)
-	YardArt.set_powered(shell, true)
-	var pad: MeshInstance3D = YardArt.bot_bay_pad().mi(0.12, "BayPad")
-	bay.add_child(pad)
-	YardArt.set_powered(pad, DevHooks.has("bay-busy"))
+	YardArt.set_powered(YardModels.bot_bay(bay)[1], DevHooks.has("bay-busy"))
 	var lk: MeshInstance3D = YardArt.locker().mi(0.12, "LockerBody")
 	lk.position = Vector3(146, 0, -12)
 	add_child(lk)

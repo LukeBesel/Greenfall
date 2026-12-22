@@ -782,7 +782,7 @@ func _bench_tilt(vf: Basis, reach: float, velocity := Vector3.ZERO) -> float:
 	var board := bench_board.global_transform
 	if board.origin.distance_squared_to(_focus) > 81.0 or not bench_board.is_visible_in_tree():
 		return 0.0
-	# Shelf centre and half width in YardArt.bench_upper's local space.
+	# Shelf centre and half width in the local space of the bench's Upper part (YardModels).
 	var shelf := board * Vector3(0, 1.84, -0.32) - _focus
 	var across := board.basis.x.dot(vf.x)
 	if absf(across) < 0.16:

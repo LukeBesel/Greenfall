@@ -29,10 +29,7 @@ func _make(id: String) -> Node3D:
 			return lk
 		"bot_bay":
 			var root := Node3D.new()
-			root.add_child(YardArt.bot_bay_pad().mi(0.15))
-			var bb: MeshInstance3D = YardArt.bot_bay().mi(0.15)
-			root.add_child(bb)
-			YardArt.set_powered(bb, true)
+			YardModels.bot_bay(root)
 			return root
 		"composter":
 			var cp: Dictionary = YardArt.composter()
