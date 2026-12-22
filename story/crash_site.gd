@@ -140,6 +140,7 @@ func _show_service() -> void:
 	var on: bool = stage == 1 or stage == 2
 	_service.visible = on
 	YardArt.set_powered(_service, on)
+	EscapePod.Finish.dress(_service, 0.2)  # the pod's own worn finish (powering puts the Kit's back)
 	for c: Node in _service.find_children("*", "CollisionShape3D", true, false):
 		(c as CollisionShape3D).disabled = not on
 
@@ -166,27 +167,21 @@ func _build_ground() -> void:
 		mi.position = back * float(layer[3]) + Vector3(0, float(layer[2]), 0)
 		add_child(mi)
 	# Thrown-up earth: low clods along the furrow's lips and in a bank in front of the pod.
-	var dirt := StandardMaterial3D.new()
-	dirt.albedo_color = Color(0.3, 0.24, 0.18)
-	dirt.roughness = 1.0
-	var burnt := StandardMaterial3D.new()
-	burnt.albedo_color = Color(0.11, 0.09, 0.08)
-	burnt.roughness = 1.0
+	var dirt: StandardMaterial3D = AssetLib.pbr_material("dirt", 0.9, Color(0.8, 0.76, 0.72), true)
+	var burnt: StandardMaterial3D = AssetLib.pbr_material("dirt", 0.9, Color(0.3, 0.28, 0.27), true)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 404
 	var side: Vector3 = back.cross(Vector3.UP).normalized()
-	for i: int in 22:
+	for i: int in 46:
 		var along: float = rng.randf_range(-1.6, 5.5)
 		var lat: float = (1.0 if i % 2 == 0 else -1.0) * rng.randf_range(0.9, 1.4) * (1.0 - clampf(along / 7.0, 0.0, 0.6))
 		if along < 0.0:
 			lat *= rng.randf_range(0.0, 1.0)  # the bank in front
-		var p: Vector3 = back * along + side * lat
 		var clod := MeshInstance3D.new()
-		clod.mesh = ProcMesh.sphere(rng.randf_range(0.12, 0.3), 7, 4)
+		clod.mesh = _clod(rng)
 		clod.material_override = burnt if rng.randf() < 0.35 else dirt
-		clod.scale = Vector3(1.4, rng.randf_range(0.35, 0.6), 1.0)
 		clod.rotation.y = rng.randf() * TAU
-		clod.position = p + Vector3(0, 0.0, 0)
+		clod.position = back * along + side * lat
 		add_child(clod)
 	# Two hull shards that broke off on impact.
 	var shard_m: Material = EscapePod.paint(EscapePod.PANEL, 0.4, 0.5)
@@ -197,6 +192,26 @@ func _build_ground() -> void:
 		sh.position = back * (2.6 + k * 1.7) + side * (0.7 - k * 1.3) + Vector3(0, 0.05, 0)
 		sh.rotation = Vector3(0.3, rng.randf() * TAU, 0.2)
 		add_child(sh)
+
+
+## A broken lump of earth: hard, uneven faces (smooth balls read as pebbles in a toy box).
+static func _clod(rng: RandomNumberGenerator) -> ArrayMesh:
+	var size: float = rng.randf_range(0.07, 0.26)
+	var arr: Array = ProcMesh.sphere(1.0, 9, 5).surface_get_arrays(0)
+	var vs: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+	var pushed: Dictionary = {}
+	for i: int in vs.size():
+		var key: Vector3i = Vector3i((vs[i] * 50.0).round())  # the seam's twin vertices move together
+		if not pushed.has(key):
+			pushed[key] = rng.randf_range(0.68, 1.15)
+		vs[i] = vs[i] * float(pushed[key]) * size * Vector3(1.3, 0.55, 1.0)
+	var idx: PackedInt32Array = arr[Mesh.ARRAY_INDEX]
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i: int in idx:
+		st.add_vertex(vs[i])
+	st.generate_normals()
+	return st.commit()
 
 
 # --- Damage -----------------------------------------------------------------------------

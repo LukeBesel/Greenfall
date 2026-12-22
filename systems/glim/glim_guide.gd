@@ -82,8 +82,6 @@ func tick(delta: float, world: Node) -> String:
 	said[id] = true
 	if topic != id:
 		said[topic] = true
-	if id == "signal":
-		GameState.flags["signal_explained"] = true
 	GameState.flags["glim_guide"] = said
 	GameState.flags.erase("glim_hello")
 	_wait = GAP_S
@@ -151,8 +149,6 @@ func next_cue(ob: Objectives) -> Dictionary:
 		var pilot := ob._patch()
 		if is_instance_valid(pilot) and pilot.carried.is_empty():
 			return {"id": "hex3/scoopie", "text": d["desc"]}
-	if target.get("to") == "hex" and not GameState.flags.get("signal_explained", false) and ob.part_lesson_ready():
-		return {"id": "signal", "text": tr("Watch your red lamp. Faster flashes mean Parts are close.")}
 	# Lumi can finish the first hex before repairing Juno. Offer the control
 	# hints on the next cleanup instead, unless the player has already scanned.
 	if said.has("hello") and not said.has("scan") and target.get("to") == "hex" and GameState.stats.get("glim_scans", 0) == 0:
@@ -185,24 +181,18 @@ func next_cue(ob: Objectives) -> Dictionary:
 				return {"id": "base2/metal", "text": tr("Tap %s. Diamonds mark metal for Parts.") % button}
 	if d.has("_bay_action"):
 		return {"id": "bench2/" + str(d["_bay_action"]), "text": str(d["desc"])}
-	if d.has("_haul_price") and ob.part_signal_available():
-		return {"id": "parts", "text": tr("Follow the signal. Press [%s] to collect the part.") % Settings.glyph("interact")}
 	var price := ob.step_price()
 	var work: Dictionary = d.get("_launch_work", {})
 	if work.get("cue") in ["assembling", "release"]:
 		return {}  # The timer and the Bay's ready notice cover the paid order.
-	if work.get("local_signal", false):
-		return {"id": "parts", "text": work.why}
 	if not work.is_empty() and (work.get("cue") in ["claim", "fund_trip"] or not Objectives.parts_only_short(price)):
 		return _automatic_task(d, target, ob)
 	if not price.is_empty() and not GameState.can_afford_all(price):
 		if d.get("id") == "base2" and not GameState.can_afford_all({"parts": price.get("parts", 0)}):
-			if said.has("base2/metal") or ob.part_signal_available():
+			if said.has("base2/metal"):
 				return {}
 			return {"id": "base2/save", "text": tr("Save Parts for the Workshop. Your bales will sell for more.")}
 		if Objectives.parts_only_short(price):
-			if ob.part_signal_available():
-				return {"id": "parts", "text": tr("Follow the signal. Press [%s] to collect the part.") % Settings.glyph("interact")}
 			if ob.metal_available():
 				return {"id": "parts", "text": tr("Scoop up scrap metal for Parts.")}
 			if target.get("to") == "hex" and HexSalvage.per_hex() > 0.0:

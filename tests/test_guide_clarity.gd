@@ -1000,30 +1000,6 @@ func test_workshop_only_suggests_salvage_that_can_actually_pay_parts() -> void:
 	w.hub.data["materials"]["metal"]["per_unit"] = rate
 	f.piece_alive[0] = 0
 	assert_eq(o.situation_hint(), "")
-	var det: PartDetector = autofree(PartDetector.new())
-	lumi.detector = det
-	det.patch = lumi
-	det.field = f
-	det.target = 0
-	det.strength = 0.9
-	f.part_found.append(0)
-	f.part_pos.append(lumi.position + Vector3.RIGHT * 4.0)
-	assert_eq(o.situation_hint(), "", "quiet detector during the checklist")
-	GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
-	det.strength = 0.49
-	assert_eq(o.situation_hint(), "", "no instruction for an invisible weak signal")
-	det.strength = 0.5
-	assert_string_contains(o.situation_hint(), Settings.glyph("interact"))
-	assert_eq(o.signal_part, 0)
-	lumi.prompt = "dig"
-	assert_eq(o.situation_hint(), "", "the prompt is already offering that action")
-	lumi.prompt = "pick_up"
-	assert_eq(o.situation_hint(), "", "the interaction button would pick up a bale")
-	assert_eq(o.signal_part, -1)
-	lumi.prompt = ""
-	f.part_found[0] = 1
-	assert_eq(o.situation_hint(), "", "no repeat dig after claiming a part")
-	f.part_found[0] = 0
 	GameState.currencies["parts"] = BigNum.from_float(o.step_price()["parts"])
 	GameState.currencies["cubes"] = BigNum.from_float(o.step_price()["cubes"])
 	assert_eq(o.situation_hint(), "")
@@ -1173,24 +1149,6 @@ func test_manual_scan_marks_only_liftable_metal_while_saving_for_parts(job: Stri
 	f.piece_alive[0] = 0
 	assert_false(juno.parts_scan_ready(o), "the only metal left here is too large")
 	f.piece_alive[0] = 1
-	var detector: PartDetector = autofree(PartDetector.new())
-	detector.patch = lumi
-	detector.field = f
-	lumi.detector = detector
-	detector.target = 0
-	detector.strength = 0.9
-	f.part_found.append(0)
-	f.part_pos.append(Vector3.RIGHT)
-	assert_false(juno.parts_scan_ready(o), "a buried part takes precedence")
-	GameState.flags["signal_explained"] = true
-	if job == "base2":
-		assert_true(juno.guide.next_cue(o).is_empty(), "leave the lamp and dig prompt clear")
-	else:
-		assert_string_contains(juno.guide.next_cue(o).get("text", ""), "collect the part")
-	lumi.prompt = "pick_up"
-	assert_false(juno.parts_scan_ready(o), "a bale on top of buried Parts does not override this")
-	lumi.prompt = ""
-	f.part_found[0] = 1
 	assert_true(juno.parts_scan_ready(o))
 	var before := GameState.get_currency("parts").to_float()
 	assert_eq(juno.do_scan(), 3)
@@ -2341,3 +2299,30 @@ func test_yard_beam_recovers_when_a_robot_clears_the_last_nearby_target() -> voi
 	f.hex_clean[3] = 1
 	assert_null(ob.trash_beam(), "unrelated work outside the repair stays unmarked")
 	assert_eq(Objectives.nearest_trash_hex(f, Vector3.ZERO, 14), 0)
+
+
+## The Bot Bay card used to swap "scrap metal" and "new hexes" every few seconds.
+func test_the_parts_hint_holds_one_answer_while_scrap_comes_and_goes() -> void:
+	var was: Variant = GameState.stats.get("time_played", 0.0)
+	var o := FlickerMetal.new()
+	add_child_autofree(o)
+	o.set_process(false)
+	o.near = true
+	GameState.stats["time_played"] = 100.0
+	assert_true(o.metal_available())
+	o.near = false
+	GameState.stats["time_played"] = 104.0
+	await get_tree().process_frame
+	assert_true(o.metal_available(), "one scoop does not change the plan")
+	GameState.stats["time_played"] = 100.0 + Objectives.METAL_HOLD_S
+	await get_tree().process_frame
+	assert_false(o.metal_available())
+	GameState.stats["time_played"] = was
+
+
+class FlickerMetal extends Objectives:
+	var near := false
+	func _ready() -> void:
+		pass
+	func _metal_near() -> bool:
+		return near

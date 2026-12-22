@@ -15,5 +15,5 @@
 	"baler": {"body": "#bdb5a8", "press": "#b89a3a", "trim": "#d9d2c4"},
 	"belt": {"frame": "#bdb5a8", "motor": "#d9772b"},
 	"recycler": {"body": "#bdb5a8", "hopper": "#b89a3a", "kiln": "#5c4d45"},
-	"pod": {"service": true, "cart": "#ede3cc", "cart_trim": "#bdb5a8", "cone": "#d9772b", "cabin_wall": "#d6ccb5", "cabin_pad": "#ede3cc", "cabin_seat": "#f5801f", "cabin_frame": "#2b3340", "cabin_console": "#2e8f99", "cabin_floor": "#4a525c", "cabin_screen": "#73e0ff", "cabin_lamp": "#ffcc85"}
+	"pod": {"service": true, "cart": "#4d5b57", "cart_trim": "#3b3f40", "cone": "#a8501f", "cabin_wall": "#7f7a76", "cabin_pad": "#7d7868", "cabin_seat": "#5a3a26", "cabin_frame": "#34373a", "cabin_console": "#4c5250", "cabin_floor": "#4a4b4a", "cabin_screen": "#73e0ff", "cabin_lamp": "#ffcc85"}
 }

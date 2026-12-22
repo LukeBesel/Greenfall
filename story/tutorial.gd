@@ -270,6 +270,15 @@ func _progress(id: String) -> void:
 	_advance()
 
 
+## The player knows the ropes: the checklist goes and the story goal takes the card at once.
+## Nothing is lost, the bench still offers its repair on the spot.
+func skip() -> void:
+	if done():
+		return
+	step = STEPS.size() - 1
+	_advance()
+
+
 func _chest_full() -> bool:
 	var p := world.get("patch") as Patch if world else null
 	return p != null and p.compartment.fill >= p.capacity()

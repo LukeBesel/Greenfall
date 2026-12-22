@@ -230,12 +230,7 @@ func test_drive_parts_skip_paid_blocks_and_follow_ready_parts_claims_only() -> v
 	var due := job.duplicate(true)
 	due.pay = "parts"
 	Contracts.slots().append(due)
-	_world.patch.prompt = "dig"
 	assert_false(_ob.current().has("_survey_stop"))
-	assert_string_contains(_ob.current().desc, "collect the part")
-	assert_eq(_ob.step_target(_ob.current()).to, "")
-	assert_null(_ob.guide_target(), "let the detector lead")
-	_world.patch.prompt = ""
 	assert_eq(_ob.current()._launch_work.get("claim_slot"), 1)
 	assert_eq(_ob.bench_row(), ["contracts", "claim"])
 	assert_eq(_ob.guide_target(), _world.bench_pos())
