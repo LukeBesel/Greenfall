@@ -47,7 +47,7 @@ The first import of the assets took 492 s. Players never see that step.
 
 **2. Low is far below 60 FPS too.**
 - Steps: Settings, Quality preset, Low, restart the game, walk into the street.
-- Seen: 13 to 17 FPS in the yard and street, about 15 FPS beside a trash pile. One stall to 2 FPS on first walking into the street.
+- Seen: 13 to 17 FPS in the yard and street, 12 to 17 FPS beside big trash piles, 6 to 13 while they were cleared. One stall to 2 FPS on first walking into the street.
 - On Low the graphics chip was only 47 to 67% busy, so the limit there looks like the processor side of the game.
 
 ![Beside a pile on Low](playtest/s1_pile_low.jpg)
@@ -101,6 +101,17 @@ The first import of the assets took 492 s. Players never see that step.
 
 ![Meteors](playtest/s1_film_meteors.jpg)
 
+**12. A pressed bale can vanish in the earned run.** Cause not confirmed, seen in two scripted runs.
+- See "Two cleaners and the first hauler" below. It may only be the script losing track of a bale that sold itself.
+
+**13. The camera can end up against a building, looking straight down.** Seen once, after a test tool placed Lumi there.
+- Steps: the command under Big trash piles, appliances heap. A wall fills the lower half of the screen and Lumi is hidden near the top.
+- NOT confirmed by walking there.
+
+![Camera against a wall](playtest/s1_camera_wall.jpg)
+
+**14. The small text in the credits is hard to read at 1280x720.** Picture under Ending film.
+
 ### What worked
 Played by hand: the film's subtitles, pausing when the window loses focus, repairing the workbench, picking up trash, the first Part, emptying the bin (35 cubes), buying Chest Size 1, saving and continuing after two restarts. The tutorial text changed itself to match the toggle scoop setting.
 
@@ -122,7 +133,22 @@ The game's own test (`--bench --bench-scale=0.6`), 1280x720, one run of about 41
 - The late game is set up in memory by the test (126 grown hexes, 26 robots). Nobody played up to it.
 - In the late-game run Lumi moved only 7 m and scooped nothing, against 80 m and 13 pieces in the normal run, so its route did not play out properly.
 - The late-game run also logged a script error: `Resumed function '_beat_memory()' after await, but class instance is gone` at `story/core_charge.gd:348`.
-- Big trash piles: about 15 FPS on Low, read from the log while playing beside one. No separate test yet.
+
+### Big trash piles
+Command: `--fresh --orbit --no-intro --quality=0 --save-dir=piles --pile-shots=FOLDER --pile-clear --perf`. The game's own tool places Lumi beside the largest nearby heap of each kind. One reading each, on Low.
+
+| Heap | Pieces | FPS |
+|---|---|---|
+| Street | 119 | 12 |
+| Bags | 45 | 16 |
+| Scrap | 51 | 12 |
+| Tires | 42 | 14 |
+| Appliances | 43 | 17 |
+| Landfill (biggest) | 164 | 17 |
+
+While the tool cleared the heaps, 3-second readings were 5.7 to 12.9 FPS. It also saves pictures then, which slows the game, so real play may be faster.
+
+![Landfill heap on Low](playtest/s1_landfill_low.jpg)
 
 ### First robot (scripted run)
 - Command: `--fresh --orbit --no-intro --quality=0 --save-dir=walkfull --walk-opening --walk-opening-full --perf`, normal speed, on the real screen.
@@ -135,7 +161,36 @@ The game's own test (`--bench --bench-scale=0.6`), 1280x720, one run of about 41
 - Command: the same walk with `--walk-opening-crew --time-scale=2`, new save `walkcrew`.
 - Result: FAIL, exit 1, so it never went on to the two-cleaner crew or the bridge. The first robot was still built, after 10.6 game minutes. Average 9 FPS.
 - Two checks failed: the workbench prompt text was empty when Lumi stood at the bench, and the use button did not pick up a bale ("bale none m away").
-- Neither failed in the normal-speed run, so the fast-forward at 9 FPS may be the cause. Not confirmed: a repeat at normal speed is needed.
+- The prompt failure did not come back at normal speed. The bale failure did: see the next run.
+
+### Two cleaners and the first hauler (scripted run, normal speed)
+- Command: `--fresh --orbit --no-intro --quality=0 --save-dir=walkcrew1x --walk-opening --walk-opening-full --walk-opening-crew --perf`.
+- Result: FAIL after 36 minutes. The second cleaner was built after 16.3 game minutes. The hauler (Haul Bug) was not, so the paid route to the bridge never started.
+- Average 13.6 FPS on Low, lowest 3-second reading 7.8.
+- First failure: a new bale disappeared about two seconds after it was pressed, before the script could pick it up. This was near the yard at (-6.5, 2.5). It also happened in the double-speed run.
+- Likely cause, NOT confirmed: the bale sold itself on the scale and the script lost track of it. If a player can also lose a bale without being paid, this is a real bug. Please check by hand: press a bale beside the scale and watch the cube count.
+- The other three failures follow from it: the script went to buy the hauler with 38 of the 40 Parts it costs.
+
+### Bridge (scripted run, normal speed)
+- Command: `--fresh --orbit --no-intro --quality=0 --save-dir=bridge --walk-bellford --perf`.
+- Result: PASS, exit 0, no logged errors.
+- Shown: the broken bridge holds Lumi back, the repair is refused when one Part short, E repairs it for the exact price, and Lumi walks over to the east bank. The repair is in the save data; reloading it was not tested.
+- Shortcuts: a new save, with the cleaning and the Parts given by the test and Lumi placed at the start points. Nobody earned their way to the bridge.
+- About 17 FPS on Low, from only 8 readings.
+
+### Later bases: Garden Row and Gantry Works (scripted run, normal speed)
+- Command: `--fresh --orbit --no-intro --quality=0 --save-dir=stations --walk-stations --perf`.
+- Result: ALL PASS, exit 0, 9.3 minutes, no logged errors.
+- At each base Lumi landed, the Workbench, Locker and Bot Bay were built, and two Scoopies and a Haul Bug were made. In 150 s each crew worked 2 hexes and earned 14 cubes.
+- Shortcuts: home crew and money given by the test. Nobody earned their way there.
+- 13.8 FPS average on Low, lowest 3-second reading 8.1.
+- The other later bases: UNTESTED.
+
+### Title screen
+- Command: `--menu --save-dir=walkcrew1x --perf`. It came up and looks finished, with Continue showing the save's planet, time and cubes.
+- Mostly 37 to 48 FPS. The menu buttons, Continue included, were NOT tested.
+
+![Title screen](playtest/s1_title.jpg)
 
 ### Ending walk (scripted run)
 - Command: `--fresh --orbit --no-intro --quality=0 --save-dir=walkend --walk-travel --walk-travel-ending --walk-travel-shots=user://gf_shots/ending`.
@@ -155,8 +210,16 @@ The game's own test (`--bench --bench-scale=0.6`), 1280x720, one run of about 41
 - NOT tested: reaching the ending from a real save at 15% clean.
 
 ![Ending film, step by step](playtest/s1_ending_film_sheet.jpg)
+
 ### Not tested yet
-Bridge, later bases, ending, a real late game reached by playing, title screen, controller, sound, full screen, an exported build.
+- Reaching the bridge, later bases, late game or ending by playing. All were set up by test tools.
+- The other later bases, and loading a save made after the ending.
+- Title screen buttons, controller, sound, full screen, High in the late game, an exported build.
 
 ### Where this session stopped
-Next: play from the first upgrade to the first robot, then the bridge, later bases and the ending.
+Next session, in order:
+1. Press a bale beside the scale by hand and watch whether it pays.
+2. Get the earned run past the first hauler, then on to the bridge.
+3. Run the ending walk with `--close-planets`.
+4. Click through the title screen, and try the `‹` arrow in Settings.
+5. Time the blank window from a copy outside the synced folder.
