@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Inspect the small litter on the approach from 32 m to pickup range, starting with the amber jar and foil tray. Ten pieces await review. Finish the fridge when a slot opens.
+**Next step** — Test the amber jar’s broken rim, loose pieces and lid across all quality settings. Ten pieces await review. Finish the fridge when a slot opens.
 
 ## Production art
 
@@ -56,7 +56,7 @@ Each Game view uses the Verdance camera at 7.25 m, −0.27 rad and 62° vertical
 | Broken glass · wired pane | [glass_02.glb](../assets/litter/glass_02.glb) · [Mesh](../assets/litter/glass_02.res) | 680 | 2K · slot 20 | [Game](bakeoff/codex/production/glass_02_game.jpg) · [Detail](bakeoff/codex/production/glass_02_detail.jpg) · [Scale](bakeoff/codex/production/scale_20.jpg) · [Group](bakeoff/codex/production/scale_20_detail.jpg) | Opaque wired glass. Diffused pane glare and supported all three sloping shards at each detail level. | APPROVED |
 | Broken glass · amber preserve jar | [glass_03.glb](../assets/litter/glass_03.glb) · [Mesh](../assets/litter/glass_03.res) | 792 | 2K · slot 21 | [Game](bakeoff/codex/production/glass_03_game.jpg) · [Detail](bakeoff/codex/production/glass_03_detail.jpg) | Opaque amber. Preserve the lid height. Tiny loose chips drop out first at distance. | READY FOR REVIEW |
 | Food container · sprung clamshell | [food_01.glb](../assets/litter/food_01.glb) · [Mesh](../assets/litter/food_01.res) | 784 | 2K · slot 22 | [Game](bakeoff/codex/production/food_01_game.jpg) · [Detail](bakeoff/codex/production/food_01_detail.jpg) | Darkened the unbleached fibre to keep the pressed ribs readable in sun. The base falls into shade behind the lid. | READY FOR REVIEW |
-| Food container · peeled foil tray | [food_02.glb](../assets/litter/food_02.glb) · [Mesh](../assets/litter/food_02.res) | 784 | 2K · slot 23 | [Game](bakeoff/codex/production/food_02_game.jpg) · [Detail](bakeoff/codex/production/food_02_detail.jpg) | Increased texture space for the torn lid. The serving dome print is on the back. | READY FOR REVIEW |
+| Food container · peeled foil tray | [food_02.glb](../assets/litter/food_02.glb) · [Mesh](../assets/litter/food_02.res) | 784 | 2K · slot 23 | [Game](bakeoff/codex/production/food_02_game.jpg) · [Detail](bakeoff/codex/production/food_02_detail.jpg) | The paper seal bends back at the torn corners. Its printed side faces away from the opening. | READY FOR REVIEW |
 | Food container · opened tomato tin | [food_03.glb](../assets/litter/food_03.glb) · [Mesh](../assets/litter/food_03.res) | 780 | 2K · slot 24 | [Game](bakeoff/codex/production/food_03_game.jpg) · [Detail](bakeoff/codex/production/food_03_detail.jpg) | A folded hinge joins the lid to the rim at all seven levels. The pull tab disappears below 240 triangles. | READY FOR REVIEW |
 | Scrap metal · torn roofing | [scrap_01.glb](../assets/litter/scrap_01.glb) · [Mesh](../assets/litter/scrap_01.res) | 784 | 2K · slot 25 | [Game](bakeoff/codex/production/scrap_01_game.jpg) · [Detail](bakeoff/codex/production/scrap_01_detail.jpg) · [Scale](bakeoff/codex/production/scale_25.jpg) · [Group](bakeoff/codex/production/scale_25_detail.jpg) | The bent corner hides one corrugation head-on. The Game view turns the sheet 50° to show its waves. | READY FOR REVIEW |
 | Scrap metal · broken exhaust | [scrap_02.glb](../assets/litter/scrap_02.glb) · [Mesh](../assets/litter/scrap_02.res) | 796 | 2K · slot 26 | [Game](bakeoff/codex/production/scrap_02_game.jpg) · [Detail](bakeoff/codex/production/scrap_02_detail.jpg) | Crimped shield and flange studs simplify at distance. | READY FOR REVIEW |
@@ -125,6 +125,10 @@ The last column gives the overlap I tried on a flat 30 mm street, measured to th
 **Tin detail** — [Low near](bakeoff/codex/production/food_03_lowdetail.jpg) · [Low far enlarged](bakeoff/codex/production/food_03_fardetail.jpg)
 
 The folded joint spans 20.5 mm on Low near, up from 3.3 mm. The smallest mesh keeps the outer rim in contact when tipped. With the default placement, three small gaps became zero across 672 fitted checks covering the seven pieces, two poses, three scales, two surfaces, four quality settings and both distance bands. Blender confirmed the lid meets the can at all seven levels. Triangle counts and atlas maps are unchanged.
+
+**Foil tray** — [Printed side](bakeoff/codex/production/food_02_back.jpg) · [Low near](bakeoff/codex/production/food_02_lowdetail.jpg) · [Low far enlarged](bakeoff/codex/production/food_02_fardetail.jpg)
+
+The new fold exposes the fluting and keeps the split in the lid visible as Lumi approaches. Contact along the crimp now spans at least 193 mm at all seven levels, up from 0.6 mm on the simplest mesh. I checked both sides, both ends, and Low at 26.3, 14, 7.25 and 5.9 m. The smallest silhouette loses the split. The earlier studio and street group shots show the previous bend.
 
 ## Verdance field check · slots 11–20
 
