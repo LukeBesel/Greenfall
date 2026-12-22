@@ -65,7 +65,7 @@ msgstr "需要基地等级 %d"
 msgid "Mk I"
 msgstr "Mk I"
 
-#: autoload/SaveManager.gd:331
+#: autoload/SaveManager.gd:334 ui/pause_menu.gd:246
 msgid "The game could not be saved. Check for free disk space."
 msgstr "无法保存游戏。请检查磁盘可用空间。"
 
@@ -131,7 +131,7 @@ msgid "Lens view"
 msgstr "透镜视图"
 
 #: autoload/Settings.gd:20 systems/codex.gd:150 systems/homeward_director.gd:557
-#: ui/codex_screen.gd:18 ui/pause_menu.gd:92
+#: ui/codex_screen.gd:18 ui/pause_menu.gd:94
 msgid "Codex"
 msgstr "图鉴"
 
@@ -1349,7 +1349,7 @@ msgstr "未解锁 · 研究 %s"
 
 #: robots/fleet.gd:162 robots/fabricator/bot_fabricator.gd:961 robots/fabricator/bot_fabricator.gd:991
 #: robots/fabricator/bot_fabricator.gd:1030 robots/fabricator/bot_fabricator.gd:1068 robots/fabricator/bot_fabricator.gd:1079
-#: robots/sphere/sphere_fleet.gd:85 tools/audit_fabricator.gd:492 tools/audit_fabricator.gd:502
+#: robots/sphere/sphere_fleet.gd:92 tools/audit_fabricator.gd:492 tools/audit_fabricator.gd:502
 #: ui/bench_bots.gd:663 ui/bench_bots.gd:714 ui/fabricator_panel.gd:251
 #: ui/fabricator_panel.gd:412
 msgid "No room for more robots."
@@ -1577,7 +1577,7 @@ msgstr "等待交付。"
 msgid "Robots %d / %d"
 msgstr "机器人 %d / %d"
 
-#: robots/fabricator/bot_fabricator.gd:1064 ui/pause_menu.gd:66
+#: robots/fabricator/bot_fabricator.gd:1064 ui/pause_menu.gd:68 ui/pause_menu.gd:263
 msgid "PAUSED"
 msgstr "已暂停"
 
@@ -2073,31 +2073,31 @@ msgstr "%s陷进沙里了！打开Juno的地图，走到“救援”标记处。
 msgid "%s is stuck in mud! Open Juno’s map and walk to Help."
 msgstr "%s陷进泥里了！打开Juno的地图，走到“救援”标记处。"
 
-#: robots/sphere/sphere_fleet.gd:88
+#: robots/sphere/sphere_fleet.gd:95
 msgid "Your Parts Finder is already on duty."
 msgstr "你的零件搜寻机器人已经在工作了。"
 
-#: robots/sphere/sphere_fleet.gd:91
+#: robots/sphere/sphere_fleet.gd:98
 msgid "A Parts Finder is already on order."
 msgstr "你已经订购了零件搜寻机器人。"
 
-#: robots/sphere/sphere_fleet.gd:110
+#: robots/sphere/sphere_fleet.gd:117
 msgid "Building for 1 min. Keep cleaning while you wait."
 msgstr "组装需要1分钟。你可以继续清理。"
 
-#: robots/sphere/sphere_fleet.gd:122 story/objectives.gd:1565
+#: robots/sphere/sphere_fleet.gd:129 story/objectives.gd:1565
 msgid "%s ready! Return to the Bot Bay to release it."
 msgstr "%s 已就绪！返回机器人舱放它出来。"
 
-#: robots/sphere/sphere_fleet.gd:251 systems/camp/machine_reveal.gd:51
+#: robots/sphere/sphere_fleet.gd:258 systems/camp/machine_reveal.gd:51
 msgid "%s built."
 msgstr "%s 建好了。"
 
-#: robots/sphere/sphere_fleet.gd:254
+#: robots/sphere/sphere_fleet.gd:261
 msgid "Meet %s! Your first Scoopie is on cleanup duty."
 msgstr "认识一下%s！你的第一台Scoopie开始清理啦。"
 
-#: robots/sphere/sphere_fleet.gd:256
+#: robots/sphere/sphere_fleet.gd:263
 msgid "%s %s is built. It starts cleaning."
 msgstr "%s %s 造好了。它开始清理。"
 
@@ -3833,7 +3833,7 @@ msgstr "在Verdance的降落场建造。"
 msgid "Rocket drive built: %s."
 msgstr "火箭推进器已建成：%s。"
 
-#: systems/homeward_director.gd:557 ui/pause_menu.gd:95
+#: systems/homeward_director.gd:557 ui/pause_menu.gd:97
 msgid "Codex  [%s]"
 msgstr "图鉴  [%s]"
 
@@ -4038,7 +4038,7 @@ msgstr "E   向地精巡逻队敬礼"
 msgid "Every plinth is full. The Museum is complete: everything Lumi found, kept for whoever comes next."
 msgstr "所有展台都已摆满。博物馆完成了：Lumi 找到的一切，为后来的人保存。"
 
-#: systems/perf_bench.gd:486 ui/pause_menu.gd:166
+#: systems/perf_bench.gd:486 ui/pause_menu.gd:169
 msgid "F9: speed test"
 msgstr "F9：速度测试"
 
@@ -4427,7 +4427,7 @@ msgstr "演奏：%s，来自%s"
 
 #: systems/tunes.gd:749 systems/glim/glim.gd:23 ui/bench_lists.gd:15
 #: ui/glim_bench.gd:13 ui/key_hints.gd:23 ui/key_hints.gd:31
-#: ui/locker_panel.gd:248 ui/pause_menu.gd:267 ui/tunes_picker.gd:326
+#: ui/locker_panel.gd:248 ui/pause_menu.gd:286 ui/tunes_picker.gd:326
 msgid "Juno"
 msgstr "Juno"
 
@@ -4971,7 +4971,7 @@ msgstr "机器"
 
 #: tools/focus_shot.gd:65 tools/full_run.gd:469 tools/title_walk.gd:176
 #: tools/walk_opening.gd:1188 tools/walk_pad.gd:573 ui/main_menu.gd:427
-#: ui/pause_menu.gd:144
+#: ui/pause_menu.gd:146 ui/pause_menu.gd:265
 msgid "Quit"
 msgstr "退出"
 
@@ -4980,7 +4980,7 @@ msgstr "退出"
 msgid "Upgrade"
 msgstr "升级"
 
-#: tools/rewatch_check.gd:216 ui/codex_screen.gd:100 ui/pause_menu.gd:100
+#: tools/rewatch_check.gd:216 ui/codex_screen.gd:100 ui/pause_menu.gd:102
 msgid "Watch the opening again"
 msgstr "再看一遍开头"
 
@@ -5015,7 +5015,7 @@ msgid "Erase and start"
 msgstr "删除并开始"
 
 #: tools/title_walk.gd:176 tools/walk_pad_title.gd:78 ui/main_menu.gd:425
-#: ui/main_menu.gd:832 ui/pause_menu.gd:140
+#: ui/main_menu.gd:832 ui/pause_menu.gd:142
 msgid "Settings"
 msgstr "设置"
 
@@ -6429,7 +6429,7 @@ msgstr "照片"
 msgid "Photos you take in photo mode show up here."
 msgstr "在拍照模式中拍的照片会出现在这里。"
 
-#: ui/extras_panel.gd:283 ui/pause_menu.gd:114 ui/pause_menu.gd:123
+#: ui/extras_panel.gd:283 ui/pause_menu.gd:116 ui/pause_menu.gd:125
 msgid "Photo mode  [%s]"
 msgstr "拍照模式  [%s]"
 
@@ -6513,7 +6513,7 @@ msgstr "比例 · 设为 0 即可跳过该机型。"
 msgid "Each robot is paid for when work starts. Set its share to zero to skip it."
 msgstr "每台机器人在开始组装时扣款。将比例设为零即可跳过该型号。"
 
-#: ui/fabricator_panel.gd:303 ui/pause_menu.gd:90
+#: ui/fabricator_panel.gd:303 ui/pause_menu.gd:92
 msgid "Resume"
 msgstr "继续"
 
@@ -7664,21 +7664,25 @@ msgstr "Nintendo Switch"
 msgid "Generic"
 msgstr "通用"
 
-#: ui/pause_menu.gd:107
+#: ui/pause_menu.gd:109
 msgid "Skip tutorial"
 msgstr "跳过教程"
 
-#: ui/pause_menu.gd:125 ui/pause_menu.gd:132 ui/pause_menu.gd:267
+#: ui/pause_menu.gd:127 ui/pause_menu.gd:134 ui/pause_menu.gd:286
 msgid "Radio  [%s]"
 msgstr "收音机  [%s]"
 
-#: ui/pause_menu.gd:135 data/achievements.json:achievements[home_relics].name
+#: ui/pause_menu.gd:137 data/achievements.json:achievements[home_relics].name
 msgid "Keepsakes"
 msgstr "纪念品"
 
-#: ui/pause_menu.gd:145
+#: ui/pause_menu.gd:148 ui/pause_menu.gd:266
 msgid "Saves the game and goes back to the title screen."
 msgstr "保存游戏并返回标题画面。"
+
+#: ui/pause_menu.gd:249
+msgid "Quit without saving"
+msgstr "不保存并退出"
 
 #: ui/photo_filters.gd:11
 msgid "Natural"

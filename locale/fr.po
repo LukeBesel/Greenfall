@@ -65,7 +65,7 @@ msgstr "Nécessite base niveau %d"
 msgid "Mk I"
 msgstr "Mk I"
 
-#: autoload/SaveManager.gd:331
+#: autoload/SaveManager.gd:334 ui/pause_menu.gd:246
 msgid "The game could not be saved. Check for free disk space."
 msgstr "La partie n’a pas pu être sauvegardée. Vérifie qu’il reste de l’espace disque."
 
@@ -131,7 +131,7 @@ msgid "Lens view"
 msgstr "Vue lentille"
 
 #: autoload/Settings.gd:20 systems/codex.gd:150 systems/homeward_director.gd:557
-#: ui/codex_screen.gd:18 ui/pause_menu.gd:92
+#: ui/codex_screen.gd:18 ui/pause_menu.gd:94
 msgid "Codex"
 msgstr "Codex"
 
@@ -1351,7 +1351,7 @@ msgstr "Verrouillé · recherche %s"
 
 #: robots/fleet.gd:162 robots/fabricator/bot_fabricator.gd:961 robots/fabricator/bot_fabricator.gd:991
 #: robots/fabricator/bot_fabricator.gd:1030 robots/fabricator/bot_fabricator.gd:1068 robots/fabricator/bot_fabricator.gd:1079
-#: robots/sphere/sphere_fleet.gd:85 tools/audit_fabricator.gd:492 tools/audit_fabricator.gd:502
+#: robots/sphere/sphere_fleet.gd:92 tools/audit_fabricator.gd:492 tools/audit_fabricator.gd:502
 #: ui/bench_bots.gd:663 ui/bench_bots.gd:714 ui/fabricator_panel.gd:251
 #: ui/fabricator_panel.gd:412
 msgid "No room for more robots."
@@ -1580,7 +1580,7 @@ msgstr "En attente de livraison."
 msgid "Robots %d / %d"
 msgstr "Robots %d / %d"
 
-#: robots/fabricator/bot_fabricator.gd:1064 ui/pause_menu.gd:66
+#: robots/fabricator/bot_fabricator.gd:1064 ui/pause_menu.gd:68 ui/pause_menu.gd:263
 msgid "PAUSED"
 msgstr "PAUSE"
 
@@ -2082,31 +2082,31 @@ msgstr "%s est coincé dans le sable ! Ouvre la carte de Juno et va au repère A
 msgid "%s is stuck in mud! Open Juno’s map and walk to Help."
 msgstr "%s est coincé dans la boue ! Ouvre la carte de Juno et va au repère Aide."
 
-#: robots/sphere/sphere_fleet.gd:88
+#: robots/sphere/sphere_fleet.gd:95
 msgid "Your Parts Finder is already on duty."
 msgstr "Ton Cherche-pièces travaille déjà."
 
-#: robots/sphere/sphere_fleet.gd:91
+#: robots/sphere/sphere_fleet.gd:98
 msgid "A Parts Finder is already on order."
 msgstr "Tu as déjà commandé un Cherche-pièces."
 
-#: robots/sphere/sphere_fleet.gd:110
+#: robots/sphere/sphere_fleet.gd:117
 msgid "Building for 1 min. Keep cleaning while you wait."
 msgstr "Montage en 1 min. Continue de nettoyer."
 
-#: robots/sphere/sphere_fleet.gd:122 story/objectives.gd:1565
+#: robots/sphere/sphere_fleet.gd:129 story/objectives.gd:1565
 msgid "%s ready! Return to the Bot Bay to release it."
 msgstr "%s est prêt ! Retourne à l’atelier pour le libérer."
 
-#: robots/sphere/sphere_fleet.gd:251 systems/camp/machine_reveal.gd:51
+#: robots/sphere/sphere_fleet.gd:258 systems/camp/machine_reveal.gd:51
 msgid "%s built."
 msgstr "%s construit."
 
-#: robots/sphere/sphere_fleet.gd:254
+#: robots/sphere/sphere_fleet.gd:261
 msgid "Meet %s! Your first Scoopie is on cleanup duty."
 msgstr "Voici %s ! Ton premier Scoopie se met au nettoyage."
 
-#: robots/sphere/sphere_fleet.gd:256
+#: robots/sphere/sphere_fleet.gd:263
 msgid "%s %s is built. It starts cleaning."
 msgstr "%s %s est construit. Il commence à nettoyer."
 
@@ -3842,7 +3842,7 @@ msgstr "Construis-la dans la Cour d’atterrissage de Verdance."
 msgid "Rocket drive built: %s."
 msgstr "Propulsion construite : %s."
 
-#: systems/homeward_director.gd:557 ui/pause_menu.gd:95
+#: systems/homeward_director.gd:557 ui/pause_menu.gd:97
 msgid "Codex  [%s]"
 msgstr "Codex  [%s]"
 
@@ -4061,7 +4061,7 @@ msgstr "E   saluer la Patrouille de nains"
 msgid "Every plinth is full. The Museum is complete: everything Lumi found, kept for whoever comes next."
 msgstr "Chaque socle est occupé. Le Musée est complet : tout ce que Lumi a trouvé, gardé pour ceux qui viendront après."
 
-#: systems/perf_bench.gd:486 ui/pause_menu.gd:166
+#: systems/perf_bench.gd:486 ui/pause_menu.gd:169
 msgid "F9: speed test"
 msgstr "F9 : test de vitesse"
 
@@ -4450,7 +4450,7 @@ msgstr "par %s, de %s"
 
 #: systems/tunes.gd:749 systems/glim/glim.gd:23 ui/bench_lists.gd:15
 #: ui/glim_bench.gd:13 ui/key_hints.gd:23 ui/key_hints.gd:31
-#: ui/locker_panel.gd:248 ui/pause_menu.gd:267 ui/tunes_picker.gd:326
+#: ui/locker_panel.gd:248 ui/pause_menu.gd:286 ui/tunes_picker.gd:326
 msgid "Juno"
 msgstr "Juno"
 
@@ -4994,7 +4994,7 @@ msgstr "Machines"
 
 #: tools/focus_shot.gd:65 tools/full_run.gd:469 tools/title_walk.gd:176
 #: tools/walk_opening.gd:1188 tools/walk_pad.gd:573 ui/main_menu.gd:427
-#: ui/pause_menu.gd:144
+#: ui/pause_menu.gd:146 ui/pause_menu.gd:265
 msgid "Quit"
 msgstr "Quitter"
 
@@ -5003,7 +5003,7 @@ msgstr "Quitter"
 msgid "Upgrade"
 msgstr "Améliorer"
 
-#: tools/rewatch_check.gd:216 ui/codex_screen.gd:100 ui/pause_menu.gd:100
+#: tools/rewatch_check.gd:216 ui/codex_screen.gd:100 ui/pause_menu.gd:102
 msgid "Watch the opening again"
 msgstr "Revoir le début"
 
@@ -5038,7 +5038,7 @@ msgid "Erase and start"
 msgstr "Effacer et commencer"
 
 #: tools/title_walk.gd:176 tools/walk_pad_title.gd:78 ui/main_menu.gd:425
-#: ui/main_menu.gd:832 ui/pause_menu.gd:140
+#: ui/main_menu.gd:832 ui/pause_menu.gd:142
 msgid "Settings"
 msgstr "Paramètres"
 
@@ -6456,7 +6456,7 @@ msgstr "Photo"
 msgid "Photos you take in photo mode show up here."
 msgstr "Les photos prises en mode photo apparaissent ici."
 
-#: ui/extras_panel.gd:283 ui/pause_menu.gd:114 ui/pause_menu.gd:123
+#: ui/extras_panel.gd:283 ui/pause_menu.gd:116 ui/pause_menu.gd:125
 msgid "Photo mode  [%s]"
 msgstr "Mode photo  [%s]"
 
@@ -6540,7 +6540,7 @@ msgstr "Répartition · Mettez un modèle à 0 pour l’ignorer."
 msgid "Each robot is paid for when work starts. Set its share to zero to skip it."
 msgstr "Chaque robot est payé en début de montage. Réglez sa part sur zéro pour l’ignorer."
 
-#: ui/fabricator_panel.gd:303 ui/pause_menu.gd:90
+#: ui/fabricator_panel.gd:303 ui/pause_menu.gd:92
 msgid "Resume"
 msgstr "Reprendre"
 
@@ -7691,21 +7691,25 @@ msgstr "Nintendo Switch"
 msgid "Generic"
 msgstr "Générique"
 
-#: ui/pause_menu.gd:107
+#: ui/pause_menu.gd:109
 msgid "Skip tutorial"
 msgstr "Passer le tutoriel"
 
-#: ui/pause_menu.gd:125 ui/pause_menu.gd:132 ui/pause_menu.gd:267
+#: ui/pause_menu.gd:127 ui/pause_menu.gd:134 ui/pause_menu.gd:286
 msgid "Radio  [%s]"
 msgstr "Radio  [%s]"
 
-#: ui/pause_menu.gd:135 data/achievements.json:achievements[home_relics].name
+#: ui/pause_menu.gd:137 data/achievements.json:achievements[home_relics].name
 msgid "Keepsakes"
 msgstr "Souvenirs"
 
-#: ui/pause_menu.gd:145
+#: ui/pause_menu.gd:148 ui/pause_menu.gd:266
 msgid "Saves the game and goes back to the title screen."
 msgstr "Sauvegarde la partie et revient à l'écran titre."
+
+#: ui/pause_menu.gd:249
+msgid "Quit without saving"
+msgstr "Quitter sans sauvegarder"
 
 #: ui/photo_filters.gd:11
 msgid "Natural"

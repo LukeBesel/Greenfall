@@ -62,7 +62,7 @@ msgstr "[Ñééðš bàšé ļévéļ %d ~~~~]"
 msgid "Mk I"
 msgstr "[Mķ Î ~]"
 
-#: autoload/SaveManager.gd:331
+#: autoload/SaveManager.gd:334 ui/pause_menu.gd:246
 msgid "The game could not be saved. Check for free disk space."
 msgstr "[Ţĥé ĝàmé çôûļð ñôţ bé šàvéð. Çĥéçķ ƒôŕ ƒŕéé ðîšķ šþàçé. ~~~~~~~~~~~~~~~~]"
 
@@ -128,7 +128,7 @@ msgid "Lens view"
 msgstr "[Ļéñš vîéŵ ~]"
 
 #: autoload/Settings.gd:20 systems/codex.gd:150 systems/homeward_director.gd:557
-#: ui/codex_screen.gd:18 ui/pause_menu.gd:92
+#: ui/codex_screen.gd:18 ui/pause_menu.gd:94
 msgid "Codex"
 msgstr "[Çôðéx ~]"
 
@@ -1348,7 +1348,7 @@ msgstr "[Ļôçķéð · ŕéšéàŕçĥ %s ~~~~]"
 
 #: robots/fleet.gd:162 robots/fabricator/bot_fabricator.gd:961 robots/fabricator/bot_fabricator.gd:991
 #: robots/fabricator/bot_fabricator.gd:1030 robots/fabricator/bot_fabricator.gd:1068 robots/fabricator/bot_fabricator.gd:1079
-#: robots/sphere/sphere_fleet.gd:85 tools/audit_fabricator.gd:492 tools/audit_fabricator.gd:502
+#: robots/sphere/sphere_fleet.gd:92 tools/audit_fabricator.gd:492 tools/audit_fabricator.gd:502
 #: ui/bench_bots.gd:663 ui/bench_bots.gd:714 ui/fabricator_panel.gd:251
 #: ui/fabricator_panel.gd:412
 msgid "No room for more robots."
@@ -1577,7 +1577,7 @@ msgstr "[Ŵàîţîñĝ ƒôŕ ðéļîvéŕý. ~~~~]"
 msgid "Robots %d / %d"
 msgstr "[Ŕôbôţš %d / %d ~~]"
 
-#: robots/fabricator/bot_fabricator.gd:1064 ui/pause_menu.gd:66
+#: robots/fabricator/bot_fabricator.gd:1064 ui/pause_menu.gd:68 ui/pause_menu.gd:263
 msgid "PAUSED"
 msgstr "[ÞÀÛŠÉÐ ~]"
 
@@ -2079,31 +2079,31 @@ msgstr "[%s îš šţûçķ îñ šàñð! Ôþéñ Ĵûñô’š màþ àñð �
 msgid "%s is stuck in mud! Open Juno’s map and walk to Help."
 msgstr "[%s îš šţûçķ îñ mûð! Ôþéñ Ĵûñô’š màþ àñð ŵàļķ ţô Ĥéļþ. ~~~~~~~~~~~~~~~~]"
 
-#: robots/sphere/sphere_fleet.gd:88
+#: robots/sphere/sphere_fleet.gd:95
 msgid "Your Parts Finder is already on duty."
 msgstr "[Ýôûŕ Þàŕţš Fîñðéŕ îš àļŕéàðý ôñ ðûţý. ~~~~~~~~~~]"
 
-#: robots/sphere/sphere_fleet.gd:91
+#: robots/sphere/sphere_fleet.gd:98
 msgid "A Parts Finder is already on order."
 msgstr "[À Þàŕţš Fîñðéŕ îš àļŕéàðý ôñ ôŕðéŕ. ~~~~~~~~~]"
 
-#: robots/sphere/sphere_fleet.gd:110
+#: robots/sphere/sphere_fleet.gd:117
 msgid "Building for 1 min. Keep cleaning while you wait."
 msgstr "[Bûîļðîñĝ ƒôŕ 1 mîñ. Ķééþ çļéàñîñĝ ŵĥîļé ýôû ŵàîţ. ~~~~~~~~~~~~~~]"
 
-#: robots/sphere/sphere_fleet.gd:122 story/objectives.gd:1565
+#: robots/sphere/sphere_fleet.gd:129 story/objectives.gd:1565
 msgid "%s ready! Return to the Bot Bay to release it."
 msgstr "[%s ŕéàðý! Ŕéţûŕñ ţô ţĥé Bôţ Bàý ţô ŕéļéàšé îţ. ~~~~~~~~~~~~~]"
 
-#: robots/sphere/sphere_fleet.gd:251 systems/camp/machine_reveal.gd:51
+#: robots/sphere/sphere_fleet.gd:258 systems/camp/machine_reveal.gd:51
 msgid "%s built."
 msgstr "[%s bûîļţ. ~]"
 
-#: robots/sphere/sphere_fleet.gd:254
+#: robots/sphere/sphere_fleet.gd:261
 msgid "Meet %s! Your first Scoopie is on cleanup duty."
 msgstr "[Mééţ %s! Ýôûŕ ƒîŕšţ Šçôôþîé îš ôñ çļéàñûþ ðûţý. ~~~~~~~~~~~~~]"
 
-#: robots/sphere/sphere_fleet.gd:256
+#: robots/sphere/sphere_fleet.gd:263
 msgid "%s %s is built. It starts cleaning."
 msgstr "[%s %s îš bûîļţ. Îţ šţàŕţš çļéàñîñĝ. ~~~~~~~~~]"
 
@@ -3839,7 +3839,7 @@ msgstr "[Bûîļð îţ àţ Véŕðàñçé'š Ļàñðîñĝ Ýàŕð ~~~~~~~~
 msgid "Rocket drive built: %s."
 msgstr "[Ŕôçķéţ ðŕîvé bûîļţ: %s. ~~~~~]"
 
-#: systems/homeward_director.gd:557 ui/pause_menu.gd:95
+#: systems/homeward_director.gd:557 ui/pause_menu.gd:97
 msgid "Codex  [%s]"
 msgstr "[Çôðéx  [%s] ~]"
 
@@ -4058,7 +4058,7 @@ msgstr "E   [šàļûţé ţĥé Ĝñômé Þàţŕôļ ~~~~~]"
 msgid "Every plinth is full. The Museum is complete: everything Lumi found, kept for whoever comes next."
 msgstr "[Évéŕý þļîñţĥ îš ƒûļļ. Ţĥé Mûšéûm îš çômþļéţé: évéŕýţĥîñĝ Ļûmî ƒôûñð, ķéþţ ƒôŕ ŵĥôévéŕ çôméš ñéxţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/perf_bench.gd:486 ui/pause_menu.gd:166
+#: systems/perf_bench.gd:486 ui/pause_menu.gd:169
 msgid "F9: speed test"
 msgstr "[F9: šþééð ţéšţ ~~]"
 
@@ -4447,7 +4447,7 @@ msgstr "[bý %s, ƒŕôm %s ~~]"
 
 #: systems/tunes.gd:749 systems/glim/glim.gd:23 ui/bench_lists.gd:15
 #: ui/glim_bench.gd:13 ui/key_hints.gd:23 ui/key_hints.gd:31
-#: ui/locker_panel.gd:248 ui/pause_menu.gd:267 ui/tunes_picker.gd:326
+#: ui/locker_panel.gd:248 ui/pause_menu.gd:286 ui/tunes_picker.gd:326
 msgid "Juno"
 msgstr "[Ĵûñô ~]"
 
@@ -4991,7 +4991,7 @@ msgstr "[Màçĥîñéš ~]"
 
 #: tools/focus_shot.gd:65 tools/full_run.gd:469 tools/title_walk.gd:176
 #: tools/walk_opening.gd:1188 tools/walk_pad.gd:573 ui/main_menu.gd:427
-#: ui/pause_menu.gd:144
+#: ui/pause_menu.gd:146 ui/pause_menu.gd:265
 msgid "Quit"
 msgstr "[Qûîţ ~]"
 
@@ -5000,7 +5000,7 @@ msgstr "[Qûîţ ~]"
 msgid "Upgrade"
 msgstr "[Ûþĝŕàðé ~]"
 
-#: tools/rewatch_check.gd:216 ui/codex_screen.gd:100 ui/pause_menu.gd:100
+#: tools/rewatch_check.gd:216 ui/codex_screen.gd:100 ui/pause_menu.gd:102
 msgid "Watch the opening again"
 msgstr "[Ŵàţçĥ ţĥé ôþéñîñĝ àĝàîñ ~~~~~]"
 
@@ -5035,7 +5035,7 @@ msgid "Erase and start"
 msgstr "[Éŕàšé àñð šţàŕţ ~~]"
 
 #: tools/title_walk.gd:176 tools/walk_pad_title.gd:78 ui/main_menu.gd:425
-#: ui/main_menu.gd:832 ui/pause_menu.gd:140
+#: ui/main_menu.gd:832 ui/pause_menu.gd:142
 msgid "Settings"
 msgstr "[Šéţţîñĝš ~]"
 
@@ -6453,7 +6453,7 @@ msgstr "[Þĥôţô ~]"
 msgid "Photos you take in photo mode show up here."
 msgstr "[Þĥôţôš ýôû ţàķé îñ þĥôţô môðé šĥôŵ ûþ ĥéŕé. ~~~~~~~~~~~~]"
 
-#: ui/extras_panel.gd:283 ui/pause_menu.gd:114 ui/pause_menu.gd:123
+#: ui/extras_panel.gd:283 ui/pause_menu.gd:116 ui/pause_menu.gd:125
 msgid "Photo mode  [%s]"
 msgstr "[Þĥôţô môðé  [%s] ~~~]"
 
@@ -6537,7 +6537,7 @@ msgstr "[Mîx · Šéţ à môðéļ ţô 0 ţô šķîþ îţ. ~~~~~~~~~]"
 msgid "Each robot is paid for when work starts. Set its share to zero to skip it."
 msgstr "[Éàçĥ ŕôbôţ îš þàîð ƒôŕ ŵĥéñ ŵôŕķ šţàŕţš. Šéţ îţš šĥàŕé ţô žéŕô ţô šķîþ îţ. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/fabricator_panel.gd:303 ui/pause_menu.gd:90
+#: ui/fabricator_panel.gd:303 ui/pause_menu.gd:92
 msgid "Resume"
 msgstr "[Ŕéšûmé ~]"
 
@@ -7688,21 +7688,25 @@ msgstr "[Ñîñţéñðô Šŵîţçĥ ~~]"
 msgid "Generic"
 msgstr "[Ĝéñéŕîç ~]"
 
-#: ui/pause_menu.gd:107
+#: ui/pause_menu.gd:109
 msgid "Skip tutorial"
 msgstr "[Šķîþ ţûţôŕîàļ ~~]"
 
-#: ui/pause_menu.gd:125 ui/pause_menu.gd:132 ui/pause_menu.gd:267
+#: ui/pause_menu.gd:127 ui/pause_menu.gd:134 ui/pause_menu.gd:286
 msgid "Radio  [%s]"
 msgstr "[Ŕàðîô  [%s] ~]"
 
-#: ui/pause_menu.gd:135 data/achievements.json:achievements[home_relics].name
+#: ui/pause_menu.gd:137 data/achievements.json:achievements[home_relics].name
 msgid "Keepsakes"
 msgstr "[Ķééþšàķéš ~]"
 
-#: ui/pause_menu.gd:145
+#: ui/pause_menu.gd:148 ui/pause_menu.gd:266
 msgid "Saves the game and goes back to the title screen."
 msgstr "[Šàvéš ţĥé ĝàmé àñð ĝôéš bàçķ ţô ţĥé ţîţļé šçŕééñ. ~~~~~~~~~~~~~~]"
+
+#: ui/pause_menu.gd:249
+msgid "Quit without saving"
+msgstr "[Qûîţ ŵîţĥôûţ šàvîñĝ ~~~~]"
 
 #: ui/photo_filters.gd:11
 msgid "Natural"

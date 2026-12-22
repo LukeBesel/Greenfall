@@ -20,6 +20,8 @@ var _buttons: Array[Button] = []
 # [hud2] The fit (_fit): the panel, its title and button box, the key strip, and what it was fitted to.
 var _panel: PanelContainer
 var _title: Label
+var _quit_btn: Button
+var _save_failed: bool = false
 var _vb: VBoxContainer
 var _btn_box: VBoxContainer
 var _btn_pad: MarginContainer  # the list's side margins: a gutter for the scroll bar when it scrolls
@@ -142,6 +144,7 @@ func _ready() -> void:
 	# [ui2] No Save button: the game autosaves every minute and on quit. Quit saves and goes to
 	# the title screen (Quit to desktop lives on the title screen).
 	var quit_btn: Button = _button(vb, tr("Quit"), _quit_to_title)
+	_quit_btn = quit_btn
 	quit_btn.tooltip_text = tr("Saves the game and goes back to the title screen.")  # [focus] no Save button: say it saves
 	buttons.append(quit_btn)
 	_buttons = buttons
@@ -235,8 +238,18 @@ func _open_settings() -> void:
 	_settings.open_panel()
 
 
+## A save that fails (a full disk) keeps the player here with the reason; a second press leaves anyway.
 func _quit_to_title() -> void:
 	SaveManager.save_game()
+	if SaveManager.write_failed and not _save_failed:
+		_save_failed = true
+		_title.text = tr("The game could not be saved. Check for free disk space.")
+		_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_title.add_theme_font_size_override("font_size", 18)
+		_quit_btn.text = tr("Quit without saving")
+		_quit_btn.tooltip_text = ""
+		_fit()
+		return
 	is_open = false
 	get_tree().paused = false
 	EventBus.ui_modal_changed.emit(false)
@@ -245,6 +258,12 @@ func _quit_to_title() -> void:
 
 
 func open_menu() -> void:
+	if _save_failed:  # try again from the start: the disk may have room now
+		_save_failed = false
+		_title.text = tr("PAUSED")
+		_title.add_theme_font_size_override("font_size", 28)
+		_quit_btn.text = tr("Quit")
+		_quit_btn.tooltip_text = tr("Saves the game and goes back to the title screen.")
 	var cx: Node = get_parent().get("codex") if get_parent() else null  # [ui7] never stack on the Codex
 	if cx and bool(cx.get("is_open")) and cx.has_method("close_screen"):
 		cx.call("close_screen")
