@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Check how the amber jar, food containers and scrap sit on open ground and roads. Ten pieces await review. Finish the fridge when a slot opens.
+**Next step** — Inspect the small litter on the approach from 32 m to pickup range, starting with the amber jar and foil tray. Ten pieces await review. Finish the fridge when a slot opens.
 
 ## Production art
 
@@ -57,7 +57,7 @@ Each Game view uses the Verdance camera at 7.25 m, −0.27 rad and 62° vertical
 | Broken glass · amber preserve jar | [glass_03.glb](../assets/litter/glass_03.glb) · [Mesh](../assets/litter/glass_03.res) | 792 | 2K · slot 21 | [Game](bakeoff/codex/production/glass_03_game.jpg) · [Detail](bakeoff/codex/production/glass_03_detail.jpg) | Opaque amber. Preserve the lid height. Tiny loose chips drop out first at distance. | READY FOR REVIEW |
 | Food container · sprung clamshell | [food_01.glb](../assets/litter/food_01.glb) · [Mesh](../assets/litter/food_01.res) | 784 | 2K · slot 22 | [Game](bakeoff/codex/production/food_01_game.jpg) · [Detail](bakeoff/codex/production/food_01_detail.jpg) | Darkened the unbleached fibre to keep the pressed ribs readable in sun. The base falls into shade behind the lid. | READY FOR REVIEW |
 | Food container · peeled foil tray | [food_02.glb](../assets/litter/food_02.glb) · [Mesh](../assets/litter/food_02.res) | 784 | 2K · slot 23 | [Game](bakeoff/codex/production/food_02_game.jpg) · [Detail](bakeoff/codex/production/food_02_detail.jpg) | Increased texture space for the torn lid. The serving dome print is on the back. | READY FOR REVIEW |
-| Food container · opened tomato tin | [food_03.glb](../assets/litter/food_03.glb) · [Mesh](../assets/litter/food_03.res) | 780 | 2K · slot 24 | [Game](bakeoff/codex/production/food_03_game.jpg) · [Detail](bakeoff/codex/production/food_03_detail.jpg) | The lid touches the rim at all seven levels. The pull tab disappears below 240 triangles. | READY FOR REVIEW |
+| Food container · opened tomato tin | [food_03.glb](../assets/litter/food_03.glb) · [Mesh](../assets/litter/food_03.res) | 780 | 2K · slot 24 | [Game](bakeoff/codex/production/food_03_game.jpg) · [Detail](bakeoff/codex/production/food_03_detail.jpg) | A folded hinge joins the lid to the rim at all seven levels. The pull tab disappears below 240 triangles. | READY FOR REVIEW |
 | Scrap metal · torn roofing | [scrap_01.glb](../assets/litter/scrap_01.glb) · [Mesh](../assets/litter/scrap_01.res) | 784 | 2K · slot 25 | [Game](bakeoff/codex/production/scrap_01_game.jpg) · [Detail](bakeoff/codex/production/scrap_01_detail.jpg) · [Scale](bakeoff/codex/production/scale_25.jpg) · [Group](bakeoff/codex/production/scale_25_detail.jpg) | The bent corner hides one corrugation head-on. The Game view turns the sheet 50° to show its waves. | READY FOR REVIEW |
 | Scrap metal · broken exhaust | [scrap_02.glb](../assets/litter/scrap_02.glb) · [Mesh](../assets/litter/scrap_02.res) | 796 | 2K · slot 26 | [Game](bakeoff/codex/production/scrap_02_game.jpg) · [Detail](bakeoff/codex/production/scrap_02_detail.jpg) | Crimped shield and flange studs simplify at distance. | READY FOR REVIEW |
 | Scrap metal · bound copper cable | [scrap_03.glb](../assets/litter/scrap_03.glb) · [Mesh](../assets/litter/scrap_03.res) | 796 | 2K · slot 27 | [Game](bakeoff/codex/production/scrap_03_game.jpg) · [Detail](bakeoff/codex/production/scrap_03_detail.jpg) | Two turns replace the wound bundle at the lowest level. | READY FOR REVIEW |
@@ -105,6 +105,26 @@ With 8,400 test pieces across 42 cells, the field and pile code passed 56 buffer
 I inspected the last seven staged on the crossing by day and at night on Low in the 23c930055 build. The shots use the live player camera at 7.25 m, 62° vertical field of view and −0.27 rad pitch. The closer daytime view uses 5.9 m. The amber opening, open clamshell and stripped coil separate well. The foil tray and corrugated edge are subtle at night. The Blender view uses the source GLBs at true relative sizes. These placements are for material review only.
 
 All 27 GLBs reference the same three 2048² maps. One of each piece totals 21,089 triangles at full detail. Successive totals are 13,005, 8,385, 6,239, 4,672, 3,128 and 2,116. All 189 index sets meet budget. The 8,400-instance test passed on all four quality settings in Compatibility mode. I checked 56 complete buffer states, 7,452 sampled transforms and 216 sets of loose and pile material bindings. Removing 1,200 instances left the correct 7,200 after streaming. This checks correctness only.
+
+**Ground contact, slots 21–27** — [Regular camera](bakeoff/codex/production/fitted27_base.jpg) · [Shallower placement](bakeoff/codex/production/fitted27_thin.jpg) · [Close before](bakeoff/codex/production/fitted27_base_near.jpg) · [Close after](bakeoff/codex/production/fitted27_thin_near.jpg) · [Other side](bakeoff/codex/production/fitted27_reverse.jpg)
+
+I tested a fit to existing pickups on Low with temporary look entries in memory. The game supplied the old model bounds, pose, near and far meshes and street offset. The tin lies on its side. For comparison, these full-scale [standalone pieces](bakeoff/codex/production/thin27_base_near.jpg) show the road cutting through the roofing and the bottoms of the two trays. [Less overlap](bakeoff/codex/production/thin27_thin_near.jpg) restores those surfaces.
+
+The last column gives the overlap I tried on a flat 30 mm street, measured to the lowest drawn vertex after the shader's 12 mm sink. For the thin pieces, try these depths on solid pavement. The table describes this art test only. The lead controls the final mapping and placement.
+
+| Slot | Test pickup | Fit multiplier | Keep on base | Trial overlap |
+|---|---|---:|---|---:|
+| 21 · Amber jar | `jug_01` | 0.89 | Yes | 1.5 mm |
+| 22 · Clamshell | `long_life_food` | 2.15 | Yes | 3 mm |
+| 23 · Foil tray | `oil_tin` | 2.10 | Yes | 2 mm |
+| 24 · Tomato tin | `can_rusted` | 1.22 | No | 2.5 mm |
+| 25 · Roofing | `metal_jerrycan` | 1.88 | Yes | 4 mm |
+| 26 · Exhaust | `rusted_wheel_rim_01` | 1.46 | Yes | 4 mm |
+| 27 · Cable | `rusted_wheel_rim_01` | 1.68 | Yes | 3 mm |
+
+**Tin detail** — [Low near](bakeoff/codex/production/food_03_lowdetail.jpg) · [Low far enlarged](bakeoff/codex/production/food_03_fardetail.jpg)
+
+The folded joint spans 20.5 mm on Low near, up from 3.3 mm. The smallest mesh keeps the outer rim in contact when tipped. With the default placement, three small gaps became zero across 672 fitted checks covering the seven pieces, two poses, three scales, two surfaces, four quality settings and both distance bands. Blender confirmed the lid meets the can at all seven levels. Triangle counts and atlas maps are unchanged.
 
 ## Verdance field check · slots 11–20
 
