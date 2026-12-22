@@ -2599,10 +2599,10 @@ func test_the_depot_is_offered_once_before_the_walk_and_never_from_garden_rows_b
 	world.hub.level = 2
 	var guide := director.guide
 	GameState.flags["walk_from_m"] = 1700.0
-	var need: Dictionary = guide._crossing_budget(world.fleet)
-	var depot: Dictionary = world.hub.level_def(3)["cost"]
+	var need: Dictionary = GlimDirector.GuideVoice._depot_budget(world.hub)
+	assert_gt(float(need["cubes"]), float(world.hub.level_def(3)["cost"]["cubes"]) + float(HubPlan.wake_cost("verdance")["cubes"]))
 	for key: String in ["cubes", "parts"]:
-		GameState.currencies[key] = BigNum.from_float(float(need.get(key, 0)) + float(depot.get(key, 0)))
+		GameState.currencies[key] = BigNum.from_float(float(need[key]))
 	assert_eq(guide.next_cue(walk).id, "hub_fly_2/depot")
 	world.hub.level = 3
 	assert_ne(guide.next_cue(walk).id, "hub_fly_2/depot", "already built")
@@ -2610,8 +2610,8 @@ func test_the_depot_is_offered_once_before_the_walk_and_never_from_garden_rows_b
 	walk.left = 1500.0
 	assert_ne(guide.next_cue(walk).id, "hub_fly_2/depot", "too far along to turn back")
 	walk.left = 1700.0
-	GameState.currencies["cubes"] = BigNum.from_float(float(need["cubes"]) + float(depot["cubes"]) - 1.0)
+	GameState.currencies["cubes"] = BigNum.from_float(float(need["cubes"]) - 1.0)
 	assert_ne(guide.next_cue(walk).id, "hub_fly_2/depot", "Garden Row stays paid for")
-	GameState.currencies["cubes"] = BigNum.from_float(float(need["cubes"]) + float(depot["cubes"]))
+	GameState.currencies["cubes"] = BigNum.from_float(float(need["cubes"]))
 	GameState.flags["glim_guide"] = {"hub_fly_2/depot": true}
 	assert_eq(guide.next_cue(walk).id, "hub_fly_2", "said once, then the directions")

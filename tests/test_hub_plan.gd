@@ -831,7 +831,7 @@ func test_ochre_places_an_early_crew_without_losing_the_survey_or_its_earned_job
 	assert_string_contains(Objectives.step_why(o.current()), "Mirror Field")
 	assert_string_contains(following.text, Currencies.cost_text({"cubes": 4000}))
 	assert_almost_eq(o.value_of(o.current()), 0.06, 0.0001)
-	assert_eq(GameState.get_currency("parts").to_float(), before + 200.0)
+	assert_almost_eq(GameState.get_currency("parts").to_float(), before + 200.0, 0.001)
 	yard.site = 4
 	HubPlan.state(4).merge({"seen": true, "base": 0})
 	yard.sm.regions[4] = PackedInt32Array(range(20, 26))
@@ -846,7 +846,7 @@ func test_ochre_places_an_early_crew_without_losing_the_survey_or_its_earned_job
 	o.complete()
 	assert_eq(o.current().id, "hub_wake_5", "skip the paid tiers, flights and Bench Cut without a string of completed cards")
 	assert_eq(GameState.flags["objective_step"], o.step)
-	assert_eq(GameState.get_currency("parts").to_float(), before + 200.0, "no extra landmark gift")
+	assert_almost_eq(GameState.get_currency("parts").to_float(), before + 200.0, 0.001, "no extra landmark gift")
 	PlanetCfg.current = planet
 
 

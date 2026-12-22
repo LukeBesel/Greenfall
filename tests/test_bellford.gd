@@ -305,6 +305,14 @@ func test_new_west_route_and_legacy_repair_thresholds() -> void:
 			assert_string_contains(town.prompt(true), "/ %d" % goal)
 		else:
 			assert_eq(task.id, "wend_repair", "a save made when 100 blocks were asked can cross too")
+	town.totals.west = Vector2i(ceili(goal / 2.0) - 1, 1599)
+	var cubes := GameState.get_currency("cubes").to_float()
+	town._halfway()
+	assert_eq(GameState.get_currency("cubes").to_float(), cubes, "not yet halfway")
+	town.totals.west.x += 1
+	town._halfway()
+	town._halfway()
+	assert_eq(GameState.get_currency("cubes").to_float(), cubes + float(starter["west_half"]["cubes"]), "the find comes once")
 	town.totals.west = Vector2i(10, 50)
 	assert_eq(town.west_needed(), 0.2)
 	GameState.flags = {}

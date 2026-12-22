@@ -7,6 +7,9 @@ extends Node
 ## open_stage() puts a SpaceStage (the off-world sets) full screen under the letterbox.
 
 signal ended
+## Every drawn frame while the beat lives. Wait on this, not on the tree's process_frame: when the
+## world is left in the middle of a beat, a wait on the tree wakes a script that is already gone.
+signal frame
 
 var world: Node
 var cam: Camera3D
@@ -28,6 +31,7 @@ var _pauser: StoryPause
 
 func begin() -> void:
 	running = true
+	get_tree().process_frame.connect(frame.emit)
 	# The crew keeps working under a live film. Reserve the subtitle
 	# space for the dialogue, then deliver any queued rewards on return.
 	_holding_rewards = not Subtitles.film_holds_toasts
@@ -151,7 +155,7 @@ func hold(s: float) -> bool:
 	# the pause menu and stands still while the film is paused (StoryPause: Engine.time_scale 0).
 	var t: float = 0.0
 	while t < s and not skipped:
-		await get_tree().process_frame
+		await frame
 		t += get_process_delta_time()
 	return skipped
 
@@ -166,7 +170,7 @@ func end() -> void:
 	if subs and is_instance_valid(subs):
 		var waited: float = 0.0
 		while subs.is_busy() and waited < 25.0 and not skipped:
-			await get_tree().process_frame
+			await frame
 			waited += get_process_delta_time()
 		if skipped:
 			subs.clear()

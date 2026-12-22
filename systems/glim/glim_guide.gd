@@ -362,11 +362,17 @@ func _depot_before_walk(ob: Objectives, d: Dictionary) -> bool:
 	var left := ob.walk_left_m(d)
 	if float(GameState.flags.get("walk_from_m", left)) - left > DEPOT_WALK_M:
 		return false
-	var total := _crossing_budget(fleet)
-	var depot: Dictionary = hub.level_def(3).get("cost", {})
-	for key: String in depot:
-		total[key] = float(total.get(key, 0)) + float(depot[key])
-	return GameState.can_afford_all(total)
+	return GameState.can_afford_all(_depot_budget(hub))
+
+
+## The Depot, and what Garden Row asks for first. The crew at home earns the rest of Garden Row's
+## bill several times over during the walk.
+static func _depot_budget(hub: Hub) -> Dictionary:
+	var total: Dictionary = hub.level_def(3).get("cost", {}).duplicate()
+	for price: Dictionary in [HubPlan.wake_cost("verdance"), FarYard.cost("verdance", "bench")]:
+		for key: String in price:
+			total[key] = float(total.get(key, 0)) + float(price[key])
+	return total
 
 
 static func _crossing_budget(fleet: SphereFleet) -> Dictionary:

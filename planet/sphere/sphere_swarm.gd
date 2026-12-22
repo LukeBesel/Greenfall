@@ -24,6 +24,7 @@ func add(b: SphereBot) -> void:
 
 func remove(b: SphereBot) -> void:
 	bots.erase(b)
+	_nearby.erase(b)
 	if b.swarm == self:
 		b.swarm = null
 
@@ -121,6 +122,34 @@ func obstacles_near(d: Vector3, radius_m: float) -> Array:
 	for i: int in idx:
 		var o: Array = obstacles[i]
 		if d.angle_to(o[0]) < lim + float(o[1]) / surface.radius:
+			out.append(o)
+	return out
+
+
+## The same answer for a robot that asks every frame: what is round it is looked up a little wider
+## and kept until it has driven that margin, or the crew hands over a new list.
+const NEARBY_M: float = 12.0
+const NEARBY_MARGIN_M: float = 3.0
+var _nearby: Dictionary = {}  # SphereBot -> [direction it was looked up from, the obstacles]
+var _nearby_src: Array = []
+var _nearby_n: int = -1
+
+
+func obstacles_round(me: SphereBot, radius_m: float) -> Array:
+	if radius_m > NEARBY_M or obstacles.size() <= OBS_LINEAR:
+		return obstacles_near(me.dir, radius_m)
+	if not is_same(_nearby_src, obstacles) or _nearby_n != obstacles.size():
+		_nearby_src = obstacles
+		_nearby_n = obstacles.size()
+		_nearby.clear()
+	var kept: Array = _nearby.get(me, [])
+	if kept.is_empty() or me.dir.distance_to(kept[0]) * surface.radius > NEARBY_MARGIN_M * 0.9:
+		kept = [me.dir, obstacles_near(me.dir, NEARBY_M + NEARBY_MARGIN_M)]
+		_nearby[me] = kept
+	var lim: float = radius_m / surface.radius
+	var out: Array = []
+	for o: Array in kept[1]:
+		if me.dir.angle_to(o[0]) < lim + float(o[1]) / surface.radius:
 			out.append(o)
 	return out
 
