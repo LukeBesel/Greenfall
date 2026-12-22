@@ -927,7 +927,7 @@ func _build_stats() -> Control:
 	_stat_card(grid, tr("Robots"), "", [
 		[Color(0.4, 0.72, 1.0), tr("Robots built"), _int(st.get("robots_built", 0))],
 		[UITheme.CREAM, tr("Bales by robots"), _int(st.get("robot_bales", 0))],
-		[UITheme.GOLD, tr("Parts dug up"), _int(st.get("parts_found", 0))],
+		[UITheme.GOLD, tr("Parts found"), _int(st.get("parts_found", 0))],
 	])
 	_stat_card(grid, tr("Exploring"), "", [
 		[UITheme.CREAM, tr("Distance rolled"), _dist(float(st.get("distance_m", 0.0)))],
@@ -956,7 +956,7 @@ func _stat_card(parent: Control, title: String, subtitle: String, rows: Array) -
 	pc.set_meta("own_focus_ring", true)  # [v6screens] its border turns gold on focus (tools/ui_audit.gd)
 	parent.add_child(pc)
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 6)
+	vb.add_theme_constant_override("separation", 3)  # all six cards fit a 16:9 window without scrolling
 	pc.add_child(vb)
 	var th := HBoxContainer.new()
 	vb.add_child(th)

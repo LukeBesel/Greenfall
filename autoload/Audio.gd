@@ -31,6 +31,7 @@ const MusicTracks := preload("res://audio/music_tracks.gd")  # [sound]
 const AmbienceBeds := preload("res://audio/ambience.gd")  # [sound]
 const AmbienceSynth := preload("res://audio/ambience_synth.gd")  # [sound]
 const TunesDirector := preload("res://audio/tunes_director.gd")  # [tunes]
+const Materials := preload("res://audio/material_synth.gd")
 ## [sound] Mix: how far music / ambience dip while WREN speaks, and the attack / release times.
 ## [v6sound] Fallbacks only: the values in use are "duck" in data/sound.json.
 const DUCK_MUSIC_DB: float = -7.0
@@ -78,6 +79,10 @@ var _rep: Dictionary = {}  # [v9s] key -> [game_t of its last play, repeats in t
 var _ladder_root: int = 0  # [v9s] semitones the current scoop ladder starts on
 var _planet_id: String = "verdance"  # the planet itself (its theme may be another planet's)
 var sound_log: Node  # audio/sound_log.gd, only with --sound-log
+var _pile_players: Array[AudioStreamPlayer] = []  # junk sounds only: they never cut another sound off
+var _pile_last_s: float = -100.0  # game_t of the last junk sound, for the softening run
+var _pile_run: int = 0
+var _scoop_step: int = 0  # the combo step of the scoop's last ladder call
 
 
 func _ready() -> void:
@@ -90,6 +95,13 @@ func _ready() -> void:
 		p.bus = "SFX"
 		add_child(p)
 		_players.append(p)
+	for i: int in maxi(1, int(_pile_cfg("voices", 6.0))):
+		var p := AudioStreamPlayer.new()
+		p.name = "Junk%d" % i
+		p.bus = "SFX"
+		add_child(p)
+		_pile_players.append(p)
+	EventBus.junk_scooped.connect(_on_junk_scooped)
 	var music_samples: Dictionary = MusicSynth.build_all()
 	music_samples.merge(PlanetSynth.build("groove", music_samples))  # [sound] Verdance's upbeat tracks
 	_music_samples = music_samples
@@ -337,12 +349,7 @@ func play(sound: String, pitch: float = 1.0, volume_db: float = 0.0, jitter: flo
 		return
 	volume_db -= _soften_db(key, SoundCfg.soften(sound, tag))
 	jitter = maxf(jitter, SoundCfg.pitch_spread(sound, tag))
-	# [v8pause] Don't steal a sound held by the pause (it resumes on unpause) unless all are held.
-	for i: int in _players.size():
-		if not _players[_next_player].stream_paused:
-			break
-		_next_player = (_next_player + 1) % _players.size()
-	var p: AudioStreamPlayer = _players[_next_player]
+	var p: AudioStreamPlayer = _players[_free_player()]
 	_next_player = (_next_player + 1) % _players.size()
 	p.stream_paused = false
 	p.stream = list[pick_take(sound, list.size())]
@@ -352,6 +359,24 @@ func play(sound: String, pitch: float = 1.0, volume_db: float = 0.0, jitter: flo
 	p.play()
 	if sound_log:
 		sound_log.call("played", key, p.bus, p.volume_db, p.stream.get_length() / p.pitch_scale, str(p.stream.get_instance_id()), p.pitch_scale)
+
+
+## The one-shot player to use, from _next_player on: a silent one, so no tail is cut (a cut tail
+## clicks); with none, the next that the pause does not hold ([v8pause] a held sound resumes).
+func _free_player() -> int:
+	var spare: int = -1
+	for i: int in _players.size():
+		var k: int = (_next_player + i) % _players.size()
+		if _players[k].stream_paused:
+			continue
+		if not _players[k].playing:
+			_next_player = k
+			return k
+		if spare < 0:
+			spare = k
+	if spare >= 0:
+		_next_player = spare
+	return _next_player
 
 
 ## [v9s] Which take of a sound plays: random, never the same as last time (when it has more than one).
@@ -438,6 +463,8 @@ func play_ladder(sound: String, step: int, volume_db: float = 0.0, tag: String =
 		if roots.size() > 0:
 			_ladder_root = int(roots[pick_take("ladder_root:" + sound, roots.size())])
 	var s: int = ladder_semitones(step) + _ladder_root
+	if tag == "scoop":
+		_scoop_step = step
 	play(sound, pow(2.0, s / 12.0), volume_db - 0.25 * float(s) / 2.0, 0.0, tag)
 
 
@@ -446,6 +473,105 @@ static func ladder_semitones(step: int) -> int:
 	if step < up.size():
 		return up[maxi(step, 0)]
 	return 12 if (step - up.size()) % 2 == 0 else 9
+
+
+# --- Junk: what each material sounds like ------------------------------------------
+# data/sound.json "junk" holds the numbers; audio/material_synth.gd the sounds.
+
+## A piece of `material` coming loose or landing at `world_pos`. size 0 (a scrap) to 1 (a big
+## piece): bigger is lower and a little louder. Call it once for each thing the player should
+## hear; too many at once are dropped, so a whole heap letting go never turns into noise.
+func pile(material: String, size: float, world_pos: Vector3) -> void:
+	var s: float = _size01(size)
+	var db: float = lerpf(_pile_cfg("small_db", -12.0), _pile_cfg("big_db", -7.0), s)
+	_junk_at(material_sound(material), world_pos, lerpf(1.18, 0.82, s), db, "pile")
+
+
+## A heap settling at `world_pos`: a soft shift, a rustle and small pieces ticking down.
+func pile_slump(size: float, world_pos: Vector3) -> void:
+	var s: float = _size01(size)
+	var db: float = lerpf(_pile_cfg("slump_small_db", -13.0), _pile_cfg("slump_big_db", -6.0), s)
+	_junk_at("pile_slump", world_pos, lerpf(1.15, 0.85, s), db, "pile")
+
+
+## The sound of a material: a junk type id ("paper"), a material name ("cardboard") or an alias
+## (data/sound.json junk.aliases). An unknown name sounds like plastic, the middle of the set.
+func material_sound(material: String) -> String:
+	var m: String = material.to_lower()
+	var aliases: Variant = SoundCfg._d("junk").get("aliases")
+	if aliases is Dictionary:
+		m = str((aliases as Dictionary).get(m, m))
+	return "mat_" + (m if Materials.MATERIALS.has(m) else "plastic")
+
+
+## Junk sounds playing now.
+func junk_voices() -> int:
+	var n: int = 0
+	for p: AudioStreamPlayer in _pile_players:
+		if p.playing:
+			n += 1
+	return n
+
+
+## Lumi's scoop: the piece reaching the chest sounds like what it is, a little higher as a combo
+## builds (the ladder, narrowed so a can still sounds like a can).
+func _on_junk_scooped(type_id: String, _world_pos: Vector3) -> void:
+	var semis: float = float(ladder_semitones(_scoop_step)) * _pile_cfg("combo_pitch", 0.3)
+	_junk_play(material_sound(type_id), pow(2.0, semis / 12.0), _pile_cfg("scoop_db", -7.0), "scoop")
+
+
+func _junk_at(sound: String, at: Vector3, pitch: float, volume_db: float, tag: String) -> void:
+	if not at.is_finite():
+		return
+	var d: float = listener_distance(at)
+	var near: float = maxf(1.0, _pile_cfg("near_m", 12.0))
+	if d > _pile_cfg("far_m", 36.0):
+		return
+	_junk_play(sound, pitch, volume_db - 20.0 * log(maxf(d, near) / near) / log(10.0), tag)
+
+
+## One junk sound, on its own small pool. A full pool, too many of one sound or one too soon
+## after itself: dropped, never cut off (a cut tail clicks). Sounds in quick succession come softer.
+func _junk_play(sound: String, pitch: float, volume_db: float, tag: String) -> void:
+	var list: Array = _sounds.get(sound, [])
+	if list.is_empty() or _world_paused:
+		return
+	var key: String = tag + ":" + sound
+	var trim: float = SoundCfg.sound_db(sound, tag)
+	var free: AudioStreamPlayer = null
+	var same: int = 0
+	for p: AudioStreamPlayer in _pile_players:
+		if not p.playing and not p.stream_paused:
+			free = p
+		elif p.stream in list:
+			same += 1
+	var most: int = int(_pile_cfg("slump_voices" if sound == "pile_slump" else "same_voices", 2.0))
+	var gap: float = _pile_cfg("gap_s", 0.05)
+	if free == null or same >= most or trim <= SoundCfg.OFF_DB or game_t - float(_last_play.get(key, -1000.0)) < gap:
+		if sound_log:
+			sound_log.call("dropped", key)
+		return
+	_last_play[key] = game_t
+	_pile_run = _pile_run + 1 if game_t - _pile_last_s < _pile_cfg("run_window_s", 0.5) else 0
+	_pile_last_s = game_t
+	var soft: float = minf(float(_pile_run) * _pile_cfg("soften_db", 1.0), _pile_cfg("soften_max_db", 5.0))
+	var jitter: float = _pile_cfg("pitch_spread", 0.07)
+	var level: float = _pile_cfg("level_spread_db", 1.5)
+	free.stream = list[pick_take(sound, list.size())]
+	free.pitch_scale = maxf(0.05, pitch * (1.0 + _rng.randf_range(-jitter, jitter)))
+	free.volume_db = volume_db + trim - soft + _rng.randf_range(-level, level)
+	free.bus = SoundCfg.bus_of(sound)
+	free.play()
+	if sound_log:
+		sound_log.call("played", key, free.bus, free.volume_db, free.stream.get_length() / free.pitch_scale, str(free.stream.get_instance_id()), free.pitch_scale)
+
+
+static func _size01(size: float) -> float:
+	return 0.5 if is_nan(size) else clampf(size, 0.0, 1.0)
+
+
+static func _pile_cfg(key: String, fallback: float) -> float:
+	return float(SoundCfg._d("junk").get(key, fallback))
 
 
 ## Continuous looping sound at `level` 0..1 (0 stops it). Cheap to call every frame; the
@@ -1587,6 +1713,7 @@ func _generate_all() -> void:
 	_generate_work_cues()
 	FindSounds.register(self)  # [finds] find, find_rare, cd_case, shelf_set (audio/find_sounds.gd)
 	preload("res://audio/crew_synth.gd").register(self)  # each robot kind's own work sounds
+	Materials.register(self)  # mat_<material> and pile_slump: junk picked up, landing, settling
 	# Focus: moving over a button on the title, the profiles and the world list. The same takes
 	# as the blip under a name of its own, so data/sound.json bus_of can put it on the Interface
 	# bus: as "blip" it followed the Sound effects slider.

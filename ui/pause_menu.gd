@@ -56,7 +56,7 @@ func _ready() -> void:
 	_menu = center
 	var panel := PanelContainer.new()
 	panel.custom_minimum_size = Vector2(380, 0)
-	panel.add_theme_stylebox_override("panel", BenchKit.holo(Color(BenchKit.HOLO, 0.5), Color(0.02, 0.035, 0.045, 0.88), 1.0, 12, 22))  # [ui2] holo
+	panel.add_theme_stylebox_override("panel", SettingsPanel.glass())
 	center.add_child(panel)
 	_panel = panel
 	var outer := VBoxContainer.new()
@@ -104,6 +104,13 @@ func _ready() -> void:
 			get_tree().create_timer(0.25).timeout.connect((it as Intro).replay))
 	film_btn.name = "FilmBtn"
 	buttons.append(film_btn)
+	var skip_btn: Button = _button(vb, tr("Skip tutorial"), func() -> void:
+		close_menu()
+		var tut := _tutorial()
+		if tut:
+			tut.skip())
+	skip_btn.name = "SkipTutorialBtn"  # only while the opening checklist runs
+	buttons.append(skip_btn)
 	var photo_btn: Button = _button(vb, tr("Photo mode  [%s]") % Settings.glyph("photo_mode"), func() -> void:  # [photo]
 		close_menu()
 		photo_requested.emit()
@@ -112,7 +119,6 @@ func _ready() -> void:
 		var ph: Variant = get_parent().get("photo") if get_parent() else null
 		if ph is PhotoMode and photo_requested.get_connections().is_empty():
 			(ph as PhotoMode).open.call_deferred(true))
-	Settings.bind_text(photo_btn, func() -> String: return _tagged(tr("Photo mode  [%s]"), "photo_mode"))  # [g4pad]
 	photo_btn.name = "PhotoBtn"  # [camp3] hidden until Blink, the camera bot, is built
 	Settings.bind_text(photo_btn, func() -> String: return PromptGlyph.shortcut(tr("Photo mode  [%s]"), "photo_mode"))  # [prompts] no "[P]" on a pad
 	buttons.append(photo_btn)
@@ -122,7 +128,6 @@ func _ready() -> void:
 		var pk: Node = w.find_child("TunesPicker", true, false) if w else null
 		if pk:
 			pk.call_deferred("open"))
-	Settings.bind_text(radio_btn, func() -> String: return _tagged(tr("Radio  [%s]"), TunesPicker.ACTION))  # [g4pad]
 	radio_btn.name = "RadioBtn"  # hidden until the first CD is found
 	Settings.bind_text(radio_btn, func() -> String: return PromptGlyph.shortcut(tr("Radio  [%s]"), TunesPicker.ACTION))  # [prompts]
 	buttons.append(radio_btn)
@@ -154,7 +159,8 @@ func _ready() -> void:
 	keys_mc.add_child(_hints)
 	_center_keys = keys_mc
 	_root.add_child(keys_mc)
-	# [perf] The speed test's key (systems/perf_bench.gd): one quiet line in the corner.
+	# [perf] The speed test's key (systems/perf_bench.gd): one quiet line in the corner. A tool for
+	# testers, so a release build does not show it (F9 still works there).
 	var bench := Label.new()
 	bench.name = "SpeedTestHint"
 	bench.text = tr("F9: speed test")
@@ -165,6 +171,7 @@ func _ready() -> void:
 	bench.add_theme_font_size_override("font_size", 13)
 	bench.modulate = Color(1, 1, 1, 0.55)
 	bench.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bench.visible = OS.is_debug_build()
 	_root.add_child(bench)
 	_settings = SettingsPanel.new()
 	_settings.dim_background = false
@@ -213,7 +220,7 @@ func _button(parent: Control, text: String, cb: Callable) -> Button:
 	b.text = text
 	b.custom_minimum_size = Vector2(0, 46)
 	b.add_theme_font_size_override("font_size", 17)
-	BenchKit.style_action(b, BenchKit.HOLO)  # [ui2]
+	Inst.tab(b, false)  # the buttons of the Settings screen it opens
 	b.pressed.connect(func() -> void:
 		Audio.play("click", 1.0, -6.0)
 		cb.call())
@@ -249,6 +256,8 @@ func open_menu() -> void:
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	EventBus.ui_modal_changed.emit(true)
+	var tut := _tutorial()
+	(_menu.find_child("SkipTutorialBtn", true, false) as Button).visible = tut != null and not tut.done()
 	var pb: Button = _menu.find_child("PhotoBtn", true, false) as Button  # [camp3]
 	if pb:
 		pb.visible = CameraBot.available()
@@ -320,6 +329,8 @@ func _fit() -> void:
 		# room on their left as the bar and its gap take on their right.
 		_set_gutter(_scroll.get_v_scroll_bar().get_combined_minimum_size().x + SCROLL_GAP)
 		ph = _panel.get_combined_minimum_size().y
+	# A plain column does not clip, so the chosen button's slight grow keeps its side edges.
+	_scroll.clip_contents = _scroll.vertical_scroll_mode != ScrollContainer.SCROLL_MODE_DISABLED
 	if _center_keys == null or _hints == null:
 		return
 	var pad: float = _hints.get_theme_stylebox("panel").get_minimum_size().x
@@ -373,3 +384,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if is_open and not _settings.is_open and (event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel")):
 		close_menu()
 		get_viewport().set_input_as_handled()
+
+
+func _tutorial() -> Tutorial:
+	return get_parent().get("tutorial") as Tutorial if get_parent() else null

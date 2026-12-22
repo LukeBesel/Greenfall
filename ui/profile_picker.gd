@@ -31,12 +31,12 @@ func _ready() -> void:
 	add_child(center)
 	var pc := PanelContainer.new()
 	pc.custom_minimum_size = Vector2(700, 0)
-	pc.add_theme_stylebox_override("panel", UITheme.box(Color(0.06, 0.065, 0.07, 0.95), UITheme.GOLD, 1, 6, 22))
+	pc.add_theme_stylebox_override("panel", SettingsPanel.glass())
 	center.add_child(pc)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 10)
 	pc.add_child(vb)
-	vb.add_child(UITheme.label(tr("SAVE PROFILES"), 26, UITheme.GOLD))
+	vb.add_child(UITheme.label(tr("SAVE PROFILES"), 28, BenchKit.HOLO))
 	_subtitle = UITheme.label("", 14, UITheme.MUTED)
 	_subtitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(_subtitle)
@@ -107,14 +107,23 @@ func _card(n: int) -> Control:
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vb.add_theme_constant_override("separation", 2)
 	hb.add_child(vb)
-	var title := UITheme.label(str(s["name"]).to_upper() + ("   " + tr("ACTIVE") if active else ""), 18, Color.WHITE)
-	vb.add_child(title)
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 12)
+	vb.add_child(head)
+	head.add_child(UITheme.label(str(s["name"]).to_upper(), 18, Color.WHITE))
+	if active:
+		var tag := UITheme.label(tr("ACTIVE"), 13, UITheme.GOLD)
+		tag.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		head.add_child(tag)
 	var line := summary_text(s)
-	var l1 := UITheme.label(line[0], 13, Color(0.4, 0.75, 1.0) if not s["empty"] else UITheme.MUTED)
+	var l1 := UITheme.label(line[0], 14, UITheme.CREAM if not s["empty"] else UITheme.MUTED)
 	l1.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(l1)
 	if line[1] != "":
-		vb.add_child(UITheme.label(line[1], 12, UITheme.MUTED))
+		vb.add_child(UITheme.label(line[1], 13, UITheme.MUTED))
+	var gap := Control.new()
+	gap.custom_minimum_size = Vector2(0, 4)
+	vb.add_child(gap)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
 	vb.add_child(row)
@@ -404,12 +413,12 @@ func _dialog_box(title: String) -> VBoxContainer:
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_dialog.add_child(center)
 	var pc := PanelContainer.new()
-	pc.add_theme_stylebox_override("panel", UITheme.box(Color(0.06, 0.065, 0.07, 0.97), UITheme.GOLD, 1, 6, 22))
+	pc.add_theme_stylebox_override("panel", SettingsPanel.glass())
 	center.add_child(pc)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 14)
 	pc.add_child(vb)
-	vb.add_child(UITheme.label(title, 22, UITheme.GOLD))
+	vb.add_child(UITheme.label(title.to_upper(), 22, BenchKit.HOLO))
 	return vb
 
 

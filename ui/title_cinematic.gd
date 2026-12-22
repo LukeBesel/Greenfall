@@ -1,38 +1,45 @@
 class_name TitleCinematic
 extends Node
 ## [pod2] The title screen's slow cinematic behind the menu (owner): the camera starts high over the
-## junk-covered district, drifts over the crash site (the smoking, sparking pod), then glides down to
-## Lumi, who cleans nearby piece by piece (beam, the piece lifts and vanishes, a little hop). Then it
-## rises again and the loop starts over; cleaned pieces quietly come back while the camera is high.
-## main_menu.gd builds the district; this adds the crash site and the cleaning, and drives the
-## camera and Lumi. Low preset: fewer pieces. Dev: --title-t=SECONDS starts the loop at a time,
+## junk-covered district with the crash site (the smoking, sparking pod) beyond, glides down to
+## Lumi and Juno, and stays while Lumi cleans nearby piece by piece (beam, the piece lifts and
+## vanishes, a little hop). Then it rises again and the loop starts over; cleaned pieces quietly
+## come back while the camera is high.
+## Lumi and Juno are in the right half of the picture for the whole loop, clear of the menu, and
+## the title opens on the close view (OPEN_AT), so they are the first thing a player sees.
+## main_menu.gd builds the district; this adds the crash site, Juno and the cleaning, and drives
+## the camera and Lumi. Low preset: fewer pieces. Dev: --title-t=SECONDS starts the loop at a time,
 ## --title-hold keeps the camera there (screenshots).
 
 const LOOP: float = 72.0
 const POD_AT := Vector3(-8.5, 0.0, 10.0)
-## The lens approaches the smoking pod from above and to one side. As
-## it backs down the clearing, Lumi enters the foreground below the pod.
-## Keep both subjects in the right half, away from the title buttons.
 const CLEAN_AT := 21.5
 const CLOSE := 27.0
+## Where a fresh title screen joins the loop: close in, Lumi looking at the player.
+const OPEN_AT := 14.0
+## Lumi's middle, and how far right of (x) and above (y) the picture's centre he sits, as the
+## tangent of the angle: the same place on a 16:9 and a 16:10 screen, give or take a little.
+const LUMI_AT := Vector3(0.0, 0.95, 0.0)
+const FRAME := Vector2(0.29, -0.08)
+const FACE := -0.5
+## [seconds, camera position]. The gaze follows from FRAME.
 const SHOT := [
-	[0.0, Vector3(1.0, 14.0, 13.5), Vector3(-7.0, 0.0, 12.5)],
-	[4.0, Vector3(-0.5, 10.0, 11.9), Vector3(-6.5, 0.5, 13.0)],
-	[8.0, Vector3(-1.4, 6.0, 9.0), Vector3(-7.0, 1.0, 12.0)],
-	[12.0, Vector3(-0.6, 3.8, 5.3), Vector3(-6.5, 1.35, 11.7)],
-	[16.0, Vector3(2.2, 3.7, 0.4), Vector3(-5.5, 1.2, 11.7)],
-	[21.0, Vector3(4.1, 2.7, -4.0), Vector3(-5.1, 1.35, 12.0)],
-	[CLOSE, Vector3(4.0, 2.1, -5.0), Vector3(-5.0, 1.4, 12.0)],
-	[43.0, Vector3(3.4, 1.65, -4.4), Vector3(-4.1, 1.15, 12.0)],
-	[56.0, Vector3(3.0, 1.83, -4.6), Vector3(-4.7, 1.4, 12.0)],
-	[63.0, Vector3(5.4, 7.5, -0.4), Vector3(-4.0, 1.2, 10.0)],
-	[68.0, Vector3(4.1, 12.7, 8.0), Vector3(-6.0, 0.8, 11.0)],
+	[0.0, Vector3(6.2, 8.8, -9.0)],
+	[5.0, Vector3(5.6, 6.8, -8.4)],
+	[10.0, Vector3(4.2, 3.7, -6.8)],
+	[14.0, Vector3(3.2, 2.2, -5.5)],
+	[CLOSE, Vector3(2.6, 1.8, -4.9)],
+	[43.0, Vector3(2.1, 1.65, -5.0)],
+	[56.0, Vector3(2.8, 1.8, -5.1)],
+	[63.0, Vector3(4.8, 5.4, -7.4)],
+	[68.0, Vector3(6.0, 8.2, -8.8)],
 ]
 
 var menu: Node3D
 var cam: Camera3D
 var pivot: Node3D
 var model: PatchModel
+var juno: GlimBot
 
 var _t: float = 0.0
 var _site: CrashSite
@@ -48,7 +55,7 @@ func setup(menu_: Node3D, cam_: Camera3D, pivot_: Node3D, model_: PatchModel) ->
 	cam = cam_
 	pivot = pivot_
 	model = model_
-	_t = DevHooks.get_f("title-t", 0.0)
+	_t = DevHooks.get_f("title-t", CLOSE if Settings.reduced_motion else OPEN_AT)
 	# The crash site, damaged (smoke, sparks), its door open toward the clearing.
 	var pod: Node3D = EscapePod.build()
 	_site = CrashSite.attach(menu, pod, POD_AT, -2.3)
@@ -74,12 +81,19 @@ func setup(menu_: Node3D, cam_: Camera3D, pivot_: Node3D, model_: PatchModel) ->
 		_pieces.append({"node": mi, "home": mi.transform, "gone": false})
 	_home = pivot.position
 	pivot.position.y = _home.y + 0.32
-	pivot.rotation.y = -0.63
+	pivot.rotation.y = FACE
+	# Juno at Lumi's shoulder, following him as in play.
+	juno = GlimBot.new()
+	juno.target = pivot
+	juno.set_meta("display_model", true)
+	menu.add_child(juno)
+	juno.set_light(2.5, 0.5)
+	juno.snap_to_target()
 	step(0.0)
 
 
-## A periodic spline in shot seconds. Position and gaze keep their
-## velocity across every key, including the climb into the first frame.
+## A periodic spline in shot seconds. The position keeps its velocity across every key, including
+## the climb into the first frame; the gaze holds Lumi at FRAME, always level.
 static func camera_pose(time_s: float, reduced: bool = false) -> Transform3D:
 	var t := CLOSE if reduced else fposmod(time_s, LOOP)
 	var n := SHOT.size()
@@ -94,10 +108,9 @@ static func camera_pose(time_s: float, reduced: bool = false) -> Transform3D:
 	var before := float(prev[0]) - start - (LOOP if i == 0 else 0.0)
 	var span := float(b[0]) - start + (LOOP if i + 1 >= n else 0.0)
 	var after := float(following[0]) - start + (LOOP if i + 2 >= n else 0.0)
-	var u := (t - start) / span
-	var pos := (a[1] as Vector3).cubic_interpolate_in_time(b[1], prev[1], following[1], u, span, before, after)
-	var aim := (a[2] as Vector3).cubic_interpolate_in_time(b[2], prev[2], following[2], u, span, before, after)
-	return Transform3D(Basis.IDENTITY, pos).looking_at(aim, Vector3.UP)
+	var pos := (a[1] as Vector3).cubic_interpolate_in_time(b[1], prev[1], following[1], (t - start) / span, span, before, after)
+	var to_lumi := Transform3D(Basis.IDENTITY, pos).looking_at(LUMI_AT, Vector3.UP).basis
+	return Transform3D(Basis.IDENTITY, pos).looking_at(pos + to_lumi * Vector3(-FRAME.x, -FRAME.y, -1.0), Vector3.UP)
 
 
 func step(delta: float) -> void:
@@ -108,6 +121,7 @@ func step(delta: float) -> void:
 		_t = fposmod(_t + dt, LOOP)
 	cam.transform = camera_pose(_t, Settings.reduced_motion)
 	cam.h_offset = 0.0
+	juno.aim_lens(cam.global_position if _t < CLEAN_AT or _t > 57.0 else null)
 	if dt > 0.0:
 		_clean(dt)
 
@@ -127,7 +141,8 @@ func _clean(delta: float) -> void:
 	if _t < (4.0 if Settings.reduced_motion else CLEAN_AT):
 		# Let the camera find Lumi before the first pickup.
 		pivot.position = pivot.position.lerp(_home + Vector3(0, 0.32 + bob, 0), minf(1.0, delta * 1.5))
-		model.look_toward(null)
+		pivot.rotation.y = lerp_angle(pivot.rotation.y, FACE, minf(1.0, delta * 1.5))
+		model.look_toward(cam.global_position)
 		model.beam_at(null)
 		return
 	if _target < 0:
@@ -139,7 +154,7 @@ func _clean(delta: float) -> void:
 	if _target < 0:
 		# All clean: drift home, happy.
 		pivot.position = pivot.position.lerp(_home + Vector3(0, 0.32 + bob, 0), minf(1.0, delta * 1.5))
-		pivot.rotation.y = lerp_angle(pivot.rotation.y, -0.63, minf(1.0, delta * 1.5))
+		pivot.rotation.y = lerp_angle(pivot.rotation.y, FACE, minf(1.0, delta * 1.5))
 		model.beam_at(null)
 		model.look_toward(cam.global_position if _t < 57.0 else null)
 		return

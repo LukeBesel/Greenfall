@@ -870,14 +870,21 @@ static func field_bench() -> Kit:
 	return k
 
 
+## The bench's own paint: old workshop green, dulled. Kit paint is read as linear light, so ENAMEL
+## came out as pale plastic under the evening sun; these are what the eye should see.
+const BENCH := Color(0.15, 0.2, 0.175)
+const BENCH_D := Color(0.085, 0.115, 0.105)
+const BENCH_TAG := Color(0.42, 0.39, 0.32)
+
+
 static func bench_body() -> Kit:
 	# [art4] An old steel shop bench (owner's world target): two teal pedestals, drawers on the
 	# left and a cupboard on the right, a plank top in a steel angle frame with a wear plate, a
 	# vice, a big hand wheel on a stand, a rag over the edge; and what Lumi added: a power cell on
 	# the shelf between the pedestals and a thin status strip under the top (dark until fixed).
 	var k := Kit.new()
-	var top := Color(0.42, 0.3, 0.19)
-	var patch := Color(0.6, 0.6, 0.56)
+	var top := Color(0.2, 0.135, 0.085)
+	var patch := Color(0.27, 0.27, 0.25)
 	k.box(Vector3(2.3, 0.07, 0.86), Vector3(0, 0.915, 0), top, Vector3.ZERO, 0.012)
 	for i: int in 4:  # plank joints
 		k.box(Vector3(2.26, 0.006, 0.008), Vector3(0, 0.951, -0.3 + i * 0.2), top.darkened(0.5), Vector3.ZERO, 0.002)
@@ -890,18 +897,18 @@ static func bench_body() -> Kit:
 	k.box(Vector3(0.62, 0.012, 0.5), Vector3(0.5, 0.955, 0.12), STEEL, Vector3.ZERO, 0.004)  # wear plate
 	k.bolts4(Vector3(0.5, 0.961, 0.12), Vector3(0.27, 0, 0), Vector3(0, 0, 0.21), Vector3.UP, GUNMETAL, 0.012)
 	# Left pedestal: three drawers (the middle one is its own part and hangs out while broken).
-	k.box(Vector3(0.9, 0.74, 0.78), Vector3(-0.65, 0.51, 0), ENAMEL, Vector3.ZERO, 0.018)
+	k.box(Vector3(0.9, 0.74, 0.78), Vector3(-0.65, 0.51, 0), BENCH, Vector3.ZERO, 0.018)
 	for y: float in [0.35, 0.73]:
-		k.box(Vector3(0.8, 0.165, 0.03), Vector3(-0.65, y, 0.395), ENAMEL.lightened(0.06), Vector3.ZERO, 0.008)
+		k.box(Vector3(0.8, 0.165, 0.03), Vector3(-0.65, y, 0.395), BENCH.lightened(0.06), Vector3.ZERO, 0.008)
 		k.box(Vector3(0.3, 0.022, 0.03), Vector3(-0.65, y + 0.03, 0.425), STEEL, Vector3.ZERO, 0.007)
 		for hx: float in [-0.14, 0.14]:
 			k.box(Vector3(0.02, 0.022, 0.03), Vector3(-0.65 + hx, y + 0.03, 0.41), GUNMETAL, Vector3.ZERO, 0.004)
-		k.box(Vector3(0.1, 0.045, 0.008), Vector3(-0.4, y - 0.03, 0.412), CREAM, Vector3.ZERO, 0.002)  # label holder
+		k.box(Vector3(0.1, 0.045, 0.008), Vector3(-0.4, y - 0.03, 0.412), BENCH_TAG, Vector3.ZERO, 0.002)  # label holder
 	k.box(Vector3(0.8, 0.165, 0.02), Vector3(-0.65, 0.54, 0.37), DARK, Vector3.ZERO, 0.004)  # the middle drawer's dark mouth
 	# Right pedestal: a cupboard with a louvred door and a riveted patch plate (a hand repair).
-	k.box(Vector3(0.84, 0.74, 0.78), Vector3(0.68, 0.51, 0), ENAMEL, Vector3.ZERO, 0.018)
-	k.box(Vector3(0.74, 0.64, 0.03), Vector3(0.68, 0.51, 0.395), ENAMEL.lightened(0.05), Vector3(0, -2.5, 0), 0.008)
-	k.vent(0.44, 0.16, Vector3(0.68, 0.3, 0.413), ENAMEL_D, Vector3(0, -2.5, 0), 4)
+	k.box(Vector3(0.84, 0.74, 0.78), Vector3(0.68, 0.51, 0), BENCH, Vector3.ZERO, 0.018)
+	k.box(Vector3(0.74, 0.64, 0.03), Vector3(0.68, 0.51, 0.395), BENCH.lightened(0.05), Vector3(0, -2.5, 0), 0.008)
+	k.vent(0.44, 0.16, Vector3(0.68, 0.3, 0.413), BENCH_D, Vector3(0, -2.5, 0), 4)
 	k.box(Vector3(0.3, 0.2, 0.012), Vector3(0.56, 0.66, 0.416), patch, Vector3(0, -2.5, 3), 0.003)
 	k.bolts4(Vector3(0.56, 0.66, 0.423), Vector3(0.13, 0, 0), Vector3(0, 0.08, 0), Vector3.BACK, GUNMETAL, 0.011)
 	k.box(Vector3(0.03, 0.14, 0.035), Vector3(0.38, 0.52, 0.425), STEEL, Vector3.ZERO, 0.008)  # door handle
@@ -912,9 +919,9 @@ static func bench_body() -> Kit:
 			k.box(Vector3(0.06, 0.14, 0.06), Vector3(x, 0.08, z), GUNMETAL, Vector3.ZERO, 0.008)
 			k.box(Vector3(0.1, 0.025, 0.1), Vector3(x, 0.0125, z), RUBBER, Vector3.ZERO, 0.006)
 	# Between the pedestals: back panel, apron, a shelf with the power cell Lumi wired in.
-	k.box(Vector3(0.5, 0.7, 0.025), Vector3(0.02, 0.52, -0.37), ENAMEL_D, Vector3.ZERO, 0.006)
-	k.box(Vector3(2.2, 0.06, 0.03), Vector3(0, 0.855, 0.39), ENAMEL_D, Vector3.ZERO, 0.008)
-	k.box(Vector3(0.5, 0.03, 0.7), Vector3(0.02, 0.3, 0), ENAMEL_D, Vector3.ZERO, 0.008)
+	k.box(Vector3(0.5, 0.7, 0.025), Vector3(0.02, 0.52, -0.37), BENCH_D, Vector3.ZERO, 0.006)
+	k.box(Vector3(2.2, 0.06, 0.03), Vector3(0, 0.855, 0.39), BENCH_D, Vector3.ZERO, 0.008)
+	k.box(Vector3(0.5, 0.03, 0.7), Vector3(0.02, 0.3, 0), BENCH_D, Vector3.ZERO, 0.008)
 	k.box(Vector3(0.3, 0.24, 0.34), Vector3(0.02, 0.435, -0.05), DARK, Vector3.ZERO, 0.03)
 	for x: float in [-0.13, 0.17]:
 		k.box(Vector3(0.03, 0.26, 0.36), Vector3(x, 0.435, -0.05), GUNMETAL, Vector3.ZERO, 0.006)
@@ -942,12 +949,12 @@ static func bench_body() -> Kit:
 		k.pipe(wc + Vector3(0, 0, 0.04) + d * 0.06, wc + Vector3(0, 0, 0.04) + d * 0.43, 0.017, top.lightened(0.08), false)
 		k.cyl(0.026, 0.07, wc + Vector3(0, 0, 0.04) + d * 0.455, top.darkened(0.15), Vector3(0, 0, rad_to_deg(atan2(d.y, d.x)) - 90.0), 0.01, 8)
 	# A rag over the front edge, a mug, an oil can, a coil of wire.
-	var rag := Color(0.66, 0.62, 0.52)
+	var rag := Color(0.36, 0.33, 0.27)
 	k.box(Vector3(0.3, 0.014, 0.24), Vector3(0.05, 0.958, 0.33), rag, Vector3(0, 8, 0), 0.005, "pad")
 	k.box(Vector3(0.3, 0.26, 0.014), Vector3(0.068, 0.83, 0.466), rag, Vector3(3, 8, 2), 0.005, "pad")
 	k.box(Vector3(0.12, 0.1, 0.014), Vector3(0.16, 0.7, 0.472), rag.darkened(0.12), Vector3(3, 8, -6), 0.005, "pad")
-	k.cyl(0.045, 0.1, Vector3(-0.22, 1.0, 0.22), CREAM, Vector3.ZERO, 0.012, 12)
-	k.box(Vector3(0.016, 0.06, 0.05), Vector3(-0.16, 1.0, 0.22), CREAM, Vector3.ZERO, 0.006)
+	k.cyl(0.045, 0.1, Vector3(-0.22, 1.0, 0.22), BENCH_TAG, Vector3.ZERO, 0.012, 12)
+	k.box(Vector3(0.016, 0.06, 0.05), Vector3(-0.16, 1.0, 0.22), BENCH_TAG, Vector3.ZERO, 0.006)
 	k.cyl(0.06, 0.09, Vector3(0.2, 0.995, -0.2), RED.darkened(0.2), Vector3.ZERO, 0.02, 12, "paint", 0.03)
 	k.pipe(Vector3(0.2, 1.03, -0.2), Vector3(0.34, 1.12, -0.2), 0.008, STEEL, false)
 	k.ring(0.08, 0.018, Vector3(-0.2, 0.972, -0.18), DARK, Vector3(90, 0, 0))
@@ -960,8 +967,8 @@ static func bench_body() -> Kit:
 static func bench_upper() -> Kit:
 	var k := Kit.new()
 	for x: float in [-1.05, 1.05]:
-		k.box(Vector3(0.08, 0.92, 0.08), Vector3(x, 1.4, -0.38), ENAMEL)
-	k.box(Vector3(2.06, 0.64, 0.04), Vector3(0, 1.38, -0.4), ENAMEL_D)
+		k.box(Vector3(0.08, 0.92, 0.08), Vector3(x, 1.4, -0.38), BENCH)
+	k.box(Vector3(2.06, 0.64, 0.04), Vector3(0, 1.38, -0.4), BENCH_D)
 	for i: int in 9:  # peg holes as tiny dark studs
 		for j: int in 3:
 			k.box(Vector3(0.025, 0.025, 0.01), Vector3(-0.9 + i * 0.225, 1.2 + j * 0.18, -0.375), DARK, Vector3.ZERO, 0.004)
@@ -976,11 +983,11 @@ static func bench_upper() -> Kit:
 	k.cyl(0.05, 0.055, Vector3(0.75, 1.4, -0.36), DARK, Vector3(90, 0, 0), 0.01, 10)
 	# Parts bins.
 	for i: int in 2:
-		k.box(Vector3(0.18, 0.1, 0.12), Vector3(-0.2 + i * 0.2, 1.14, -0.32), [CREAM, GUNMETAL][i], Vector3.ZERO, 0.015)
+		k.box(Vector3(0.18, 0.1, 0.12), Vector3(-0.2 + i * 0.2, 1.14, -0.32), [BENCH_TAG, GUNMETAL][i], Vector3.ZERO, 0.015)
 	# Top shelf with jars.
-	k.box(Vector3(2.12, 0.04, 0.22), Vector3(0, 1.82, -0.32), ENAMEL)
+	k.box(Vector3(2.12, 0.04, 0.22), Vector3(0, 1.82, -0.32), BENCH)
 	for i: int in 5:
-		k.cyl(0.045, 0.1, Vector3(-0.85 + i * 0.16, 1.89, -0.3), [CREAM, GUNMETAL, CREAM, DARK, BRASS][i], Vector3.ZERO, 0.01, 10)
+		k.cyl(0.045, 0.1, Vector3(-0.85 + i * 0.16, 1.89, -0.3), [BENCH_TAG, GUNMETAL, BENCH_TAG, DARK, BRASS][i], Vector3.ZERO, 0.01, 10)
 	# Monitor on the shelf.
 	k.box(Vector3(0.46, 0.3, 0.05), Vector3(0.55, 2.0, -0.3), DARK, Vector3.ZERO, 0.012)
 	# Reuse the glow box's twelve triangles for a dark instrument face
@@ -999,7 +1006,7 @@ static func bench_upper() -> Kit:
 	k.pipe(Vector3(1.0, 1.75, -0.36), Vector3(0.82, 1.92, 0.0), 0.014, GUNMETAL, false)
 	k.pipe(Vector3(0.82, 1.92, 0.0), Vector3(0.68, 1.62, 0.14), 0.014, GUNMETAL, false)
 	k.cyl(0.035, 0.05, Vector3(0.82, 1.92, 0.0), GUNMETAL, Vector3(0, 0, 90))
-	k.cyl(0.1, 0.12, Vector3(0.68, 1.58, 0.14), ENAMEL_D, Vector3(25, 0, 0), -1.0, 14, "paint", 0.035)
+	k.cyl(0.1, 0.12, Vector3(0.68, 1.58, 0.14), BENCH_D, Vector3(25, 0, 0), -1.0, 14, "paint", 0.035)
 	k.glow_cyl(0.065, 0.02, Vector3(0.68, 1.52, 0.17), WARM, Vector3(25, 0, 0))
 	k.light(Vector3(0.62, 1.35, 0.2), WARM, 0.7, 1.8)
 	return k
@@ -1007,7 +1014,7 @@ static func bench_upper() -> Kit:
 
 static func bench_drawer() -> Kit:
 	var k := Kit.new()
-	k.box(Vector3(0.8, 0.165, 0.03), Vector3(0, 0, 0.395), ENAMEL.lightened(0.06), Vector3.ZERO, 0.008)
+	k.box(Vector3(0.8, 0.165, 0.03), Vector3(0, 0, 0.395), BENCH.lightened(0.06), Vector3.ZERO, 0.008)
 	k.box(Vector3(0.3, 0.022, 0.03), Vector3(0, 0.03, 0.425), STEEL, Vector3.ZERO, 0.007)
 	for hx: float in [-0.14, 0.14]:
 		k.box(Vector3(0.02, 0.022, 0.03), Vector3(hx, 0.03, 0.41), GUNMETAL, Vector3.ZERO, 0.004)
@@ -1020,7 +1027,7 @@ static func bench_drawer() -> Kit:
 ## Bits that only lie about while the bench is broken: a torn-off panel, a spring, loose wire.
 static func bench_scraps() -> Kit:
 	var k := Kit.new()
-	k.box(Vector3(0.54, 0.02, 0.4), Vector3(0.2, 0.012, 0.75), ENAMEL_D, Vector3(4, 25, 3), 0.008)
+	k.box(Vector3(0.54, 0.02, 0.4), Vector3(0.2, 0.012, 0.75), BENCH_D, Vector3(4, 25, 3), 0.008)
 	k.box(Vector3(0.3, 0.02, 0.22), Vector3(-0.5, 0.012, 0.8), ORANGE, Vector3(0, -40, 5), 0.008)
 	k.cable([Vector3(0.95, 0.88, 0.42), Vector3(1.05, 0.6, 0.55), Vector3(1.0, 0.25, 0.62), Vector3(0.8, 0.02, 0.75)], 0.012, RED)
 	k.cable([Vector3(0.9, 0.86, 0.4), Vector3(0.95, 0.5, 0.48), Vector3(1.1, 0.02, 0.6)], 0.012, YELLOW)

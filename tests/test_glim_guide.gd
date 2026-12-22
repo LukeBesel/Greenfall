@@ -542,27 +542,21 @@ func test_second_scoopie_waits_for_free_hands_and_a_quiet_press_then_clears_on_h
 	assert_false(card.current().has("_scoopie_offer"))
 
 
-func test_second_scoopie_requires_live_funds_and_leaves_the_lamp_lesson_after_continue() -> void:
+func test_second_scoopie_requires_live_funds_and_leaves_the_cleanup_cue_after_continue() -> void:
 	_second_scoopie_offer()
 	GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
-	var det: PartDetector = autofree(PartDetector.new())
-	world.patch.detector = det
-	det.field = HexField.new()
-	det.field.part_found.append(0)
-	det.target = 0
-	det.strength = 0.8
 	var guide := director.guide
 	for key: String in ["cubes", "parts"]:
 		var price: BigNum = GameState.currencies[key]
 		GameState.currencies[key] = BigNum.from_float(price.to_float() - 1.0)
-		assert_eq(guide.next_cue(card).id, "signal", key)
+		assert_eq(guide.next_cue(card).id, "hex3", key)
 		GameState.currencies[key] = price
 	assert_eq(guide.next_cue(card).id, "hex3/scoopie")
 	_settle()
 	assert_true(GameState.flags.glim_guide.has("hex3/scoopie"))
 	GameState.flags = JSON.parse_string(JSON.stringify(GameState.flags))
 	assert_true(card.current().has("_scoopie_offer"), "the card keeps the affordable choice")
-	assert_eq(guide.next_cue(card).id, "signal", "the invitation does not block the next lesson")
+	assert_eq(guide.next_cue(card).id, "hex3", "the invitation does not block the cleanup")
 	GameState.stats.hexes_cleaned = 3
 	assert_true(guide.next_cue(card).is_empty(), "no suggestion on the completed cleanup step")
 
@@ -581,65 +575,6 @@ func test_scan_hint_survives_a_first_hex_finished_before_the_repair() -> void:
 	assert_string_contains(director.guide.next_cue(card).text, "metal")
 	card.price = {}
 	assert_eq(director.guide.next_cue(card).id, "bench2")
-
-
-func test_first_hex_leaves_the_lamp_lesson_for_a_quiet_patch_after_celebrating() -> void:
-	GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
-	var det: PartDetector = autofree(PartDetector.new())
-	world.patch.detector = det
-	det.field = HexField.new()
-	det.field.part_found.append(0)
-	det.target = 0
-	det.strength = 0.8
-	card.target = {"to": "hex"}
-	card.chain[0]["id"] = "hex"
-	GameState.flags["glim_guide"] = {"hello": true, "scan": true}
-	assert_true(card.part_signal_available(), "the buried part is still live")
-	assert_false(card._radio_signal_due())
-	assert_ne(director.guide.next_cue(card).get("id"), "signal")
-	card.chain[0]["id"] = "hex3"
-	for busy in ["_cubing", "_scoop_busy", "pending"]:
-		var target: Object = world.patch.compartment if busy == "pending" else world.patch
-		target.set(busy, 0.2)
-		assert_false(card._radio_signal_due())
-		assert_ne(director.guide.next_cue(card).get("id"), "signal")
-		target.set(busy, 0.0)
-	assert_false(GameState.flags.has("signal_explained"))
-	assert_eq(director.guide.next_cue(card).get("id"), "signal")
-	assert_true(card._radio_signal_due())
-
-
-func test_first_signal_is_visible_and_still_present_when_the_speaker_gets_a_turn() -> void:
-	GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
-	var det: PartDetector = autofree(PartDetector.new())
-	world.patch.detector = det
-	det.field = HexField.new()
-	det.field.part_found.append(0)
-	det.target = 0
-	det.strength = 0.49
-	card._explain_signal()
-	assert_eq(world.wren.queued(), 0)
-	det.strength = 0.7
-	card._explain_signal()
-	assert_eq(world.wren.queued(), 1)
-	det.field.part_found[0] = 1
-	world.wren._process(0.1)
-	assert_eq(world.wren.queued(), 0, "a stale introduction is discarded")
-	assert_false(GameState.flags.has("signal_explained"))
-	Glim.set_found()
-	GameState.flags["glim_repaired"] = true
-	det.field.part_found[0] = 0
-	card.target = {"to": "hex"}
-	card._explain_signal()
-	assert_eq(world.wren.queued(), 0, "Juno now handles detector directions")
-	_settle()
-	assert_string_contains(bar.current_text(), "flashes")
-	assert_false(bar.current_text().contains("beeps"), "only the lamp speeds up")
-	assert_true(GameState.flags.get("signal_explained", false))
-	card.price = {"parts": 90000}
-	assert_string_contains(director.guide.next_cue(card).text, "collect the part")
-	det.field.part_found[0] = 1
-	assert_false(director.guide.next_cue(card).text.contains("collect the part"))
 
 
 func test_first_bot_bay_card_moves_from_prerequisite_to_earnings_to_the_build_tab() -> void:
@@ -1850,7 +1785,7 @@ func test_identical_launch_work_speaks_once_across_new_cards_and_continue() -> v
 	assert_string_contains(director.guide.next_cue(card).text, "scrap metal", "more sales cannot fix a Parts shortfall")
 
 
-func test_drive_claim_flight_and_signal_take_priority_over_generic_salvage() -> void:
+func test_drive_claim_and_flight_take_priority_over_generic_salvage() -> void:
 	Glim.set_found()
 	card.chain = [{"id": "home_drive_5", "key": "drive_tier", "target": 5}]
 	card.price = {"parts": 9999}
@@ -1859,8 +1794,6 @@ func test_drive_claim_flight_and_signal_take_priority_over_generic_salvage() -> 
 	assert_true(director.guide.next_cue(card).is_empty(), "the request already announced its reward")
 	card.chain[0]["_launch_work"] = {"cue": "fund_trip", "why": "Next stop, Garden Row."}
 	assert_eq(director.guide.next_cue(card).get("text"), "Next stop, Garden Row.")
-	card.chain[0]["_launch_work"] = {"cue": "parts", "local_signal": true, "why": "Dig here."}
-	assert_eq(director.guide.next_cue(card).get("text"), "Dig here.")
 
 
 func test_optional_crew_and_tool_advice_never_spends_the_funded_rocket_cue() -> void:

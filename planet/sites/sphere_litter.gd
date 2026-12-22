@@ -157,12 +157,11 @@ func _process(delta: float) -> void:
 	if _job_cells.is_empty():
 		return
 	var q: int = clampi(Settings.quality, 0, 3)
-	_job_ctx = {"q": q, "n_mesh": _meshes.size(), "rem": {}, "piles": {}}
+	_job_ctx = {"q": q, "n_mesh": _meshes.size(), "rem": {}}
 	if _art and is_instance_valid(_sites):
 		_job_ctx["towns"] = _towns()
 	for c: int in _job_cells:  # field state read here, so the thread never reads what the game writes
 		_job_ctx["rem"][c] = sfield.removed_fraction(c)
-		_job_ctx["piles"][c] = (sfield.hex_piles[c] as Array).duplicate() if c < sfield.hex_piles.size() else []
 	var kob: Object = sfield.keep_out.get_object() if sfield.keep_out.is_valid() else null
 	if kob is YardKeepOut:  # [v1world] a copy for the worker (footprints may still be appended on the main thread)
 		var yk: YardKeepOut = kob
@@ -365,6 +364,7 @@ func _compute_cell(c: int) -> Dictionary:
 	for kd: Array in KINDS:
 		w_drift += float(kd[2])
 		w_gap += float(kd[3])
+	# Litter lies on the ground under the heaps too (TrashPileView draws those), so it shows as they go.
 	var n: int = int(PI * CELL_R * CELL_R * PER_M2_Q[q] * density_mult)
 	# A flat town has its exact surface plane. Skip all 81 noise samples there.
 	var hg := PackedFloat32Array() if in_town else _height_grid(dir, f, origin)
@@ -372,9 +372,7 @@ func _compute_cell(c: int) -> Dictionary:
 	var nb := PackedVector3Array()
 	for o: int in grid.neighbors(c):
 		nb.append(grid.centers[o])
-	var piles: Array = _job_ctx["piles"][c]
 	var ko: Dictionary = _job_ctx.get("ko", {})
-	var pile_k: float = 0.3 + 0.7 * (1.0 - rem)
 	var raw := PackedFloat32Array()  # 16 floats a piece (3x4 transform, colour), all meshes
 	var raw_m := PackedInt32Array()
 	var raw_p := PackedVector3Array()
@@ -425,10 +423,6 @@ func _compute_cell(c: int) -> Dictionary:
 		if street.y > 0.0:
 			# Long wrappers catch in a broken line along the gutter.
 			yaw += sin(2.0 * (street.z - yaw)) * street.y
-		for pile: Vector4 in piles:  # the carpet runs over the heaps too (as the flat one does)
-			var dd: float = Vector2(lx - pile.x, lz - pile.y).length() / pile.z
-			if dd < 1.0:
-				y = maxf(y, gh + pile.w * sqrt(1.0 - dd * dd) * pile_k * 0.9)
 		var bas := ground * Basis(Vector3.UP, yaw)
 		if _art and m < 4:
 			# [art3] a kind for this spot: paper and cardboard in the drifts, small dark stuff between

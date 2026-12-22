@@ -125,3 +125,17 @@ func test_passing_the_repaired_bench_keeps_the_first_pickup_prompt_clear() -> vo
 	for step in [3, 4]:
 		yard.tutorial.step = step
 		assert_eq(HUD._field_prompt(yard, yard.patch.prompt), yard.patch.prompt)
+
+
+func test_a_returning_player_can_skip_the_checklist() -> void:
+	var tut := yard.tutorial
+	tut.world = yard
+	watch_signals(EventBus)
+	tut.skip()
+	assert_true(tut.done())
+	assert_eq(int(GameState.flags["tutorial_step"]), Tutorial.STEPS.size())
+	assert_signal_emitted_with_parameters(EventBus, "tutorial_changed", [""])
+	tut.skip()
+	assert_signal_emit_count(EventBus, "tutorial_changed", 1, "skipping twice changes nothing")
+	GameState.flags.erase("tutorial_step")
+	GameState.flags.erase("tutorial_count")

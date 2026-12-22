@@ -17,6 +17,8 @@ extends RefCounted
 ## lamps), 2 restored (clean paint, lit fins, a soft hover glow underneath), 3 planter-beacon (late
 ## upgrade: a ring of seedlings round the skirt and a soft beacon beam). animate() drives the
 ## flicker, strobe and sway each frame.
+## The finish is a used machine, never a toy: aged enamel, thin joints and rivets, soot, chips and
+## dust (pod_paint.gdshader), canvas pads (pod_cloth.gdshader), tread plate and scorched steel.
 ## Nodes: "Body", "Hatch" (rotation.x: 0 shut, OPEN open), "Scorch", "PodLight", "Spill", "Beacon",
 ## "Fin0..2/Lamp", "Canopy", "Skirt", "HoverGlow", "HoverLight".
 
@@ -33,17 +35,17 @@ const WALL: float = 0.07
 const DOOR_GAP: float = 0.012
 const HEIGHT: float = 2.26
 # The Seedglider palette (automation/ship_model.gd on wt/ship).
-const PEARL := Color(0.93, 0.93, 0.91)
-const PANEL := Color(0.82, 0.83, 0.84)
-const TANGERINE := Color(1.0, 0.5, 0.16)
-const TRIM := Color(0.09, 0.1, 0.115)
-const STEEL := Color(0.62, 0.64, 0.68)
+const PEARL := Color(0.60, 0.59, 0.55)
+const PANEL := Color(0.52, 0.52, 0.49)
+const TANGERINE := Color(0.58, 0.25, 0.09)
+const TRIM := Color(0.15, 0.155, 0.16)
+const STEEL := Color(0.43, 0.44, 0.45)
 const CYAN := Color(0.3, 0.88, 1.0)
 const LAMP := Color(1.0, 0.36, 0.12)
 const SOOT := Color(0.36, 0.32, 0.28)
 ## [v7pod] How bright the cabin's light out of the open door is per repair stage (x 1.4 energy).
-const CABIN_LIGHT: Array[float] = [0.3, 0.75, 1.0, 1.0]
-const PAINT_SHADER := preload("res://art/shaders/pod_paint.gdshader")
+const CABIN_LIGHT: Array[float] = [0.22, 0.42, 0.55, 0.55]
+const Finish := preload("res://systems/camp/worn_finish.gd")
 
 ## (radius, y) of the shell, bottom to top: the heat shield (a wide shallow dish), a step in to
 ## the body, the gumdrop taper, the flat shoulder and the parachute cap.
@@ -360,15 +362,9 @@ static func _box(parent: Node3D, size: Vector3, mat: Material, pos: Vector3, nam
 
 # --- Materials -------------------------------------------------------------------------
 
-## Hull paint (art/shaders/pod_paint.gdshader): Seedglider satin with re-entry heat. wear 0..1.
-static func paint(color: Color, rough: float = 0.3, wear: float = 0.0, height: float = -1.0) -> ShaderMaterial:
-	var m := ShaderMaterial.new()
-	m.shader = PAINT_SHADER
-	m.set_shader_parameter("paint_color", color)
-	m.set_shader_parameter("roughness", rough)
-	m.set_shader_parameter("heat", wear)
-	m.set_shader_parameter("height_override", height)
-	return m
+## Hull paint (art/shaders/pod_paint.gdshader): aged enamel with re-entry heat. wear 0..1.
+static func paint(color: Color, rough: float = 0.45, wear: float = 0.0, height: float = -1.0) -> ShaderMaterial:
+	return Finish.paint(color, rough, wear, height)
 
 
 ## Re-entry heat on every paint material of the pod (0 clean .. 1 just landed).
@@ -377,26 +373,20 @@ static func set_wear(pod: Node3D, _color: Color, wear: float) -> void:
 		m.set_shader_parameter("heat", wear)
 
 
-static func _trim() -> StandardMaterial3D:
-	var m := StandardMaterial3D.new()
-	m.albedo_color = TRIM
-	m.roughness = 0.4
-	m.metallic = 0.5
-	return m
+## Heat-blackened structural steel (the heat shield, frames, vents).
+static func _trim() -> ShaderMaterial:
+	return Finish.metal(TRIM, 0.3)
 
 
+## Tinted, dusty flight glass: dark, with the sky in it. The dust film breaks the reflection up.
 static func _glass() -> StandardMaterial3D:
 	var g := StandardMaterial3D.new()
-	g.albedo_color = Color(0.05, 0.28, 0.38)
-	g.roughness = 0.04
-	g.metallic = 0.4
-	g.clearcoat_enabled = true
-	g.clearcoat = 1.0
-	g.emission_enabled = true
-	g.emission = Color(0.1, 0.55, 0.7)
-	g.emission_energy_multiplier = 0.25
-	g.rim_enabled = true
-	g.rim = 0.4
+	g.albedo_color = Color(0.022, 0.028, 0.03)
+	g.metallic_specular = 0.75
+	g.roughness = 0.5
+	g.roughness_texture = AssetLib.tex("rusty_metal_03", "diff")
+	g.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_RED
+	g.uv1_scale = Vector3(0.7, 0.4, 1.0)
 	return g
 
 
@@ -472,29 +462,23 @@ static func crack_texture() -> ImageTexture:
 static func build() -> Node3D:
 	var pod := Node3D.new()
 	pod.name = "LandingPod"
-	var shell: ShaderMaterial = paint(Color(1.0, 0.47, 0.07), 0.34)
+	var shell: ShaderMaterial = paint(TANGERINE, 0.5)
+	shell.set_shader_parameter("upper_color", PEARL)
 	shell.set_shader_parameter("rescue_panels", true)
-	var accent: ShaderMaterial = paint(TANGERINE, 0.3)
-	var panel_m: ShaderMaterial = paint(PANEL, 0.36)
+	var accent: ShaderMaterial = paint(TANGERINE.darkened(0.12), 0.5)
+	var panel_m: ShaderMaterial = paint(PANEL, 0.48)
 	var paints: Array[ShaderMaterial] = [shell, accent, panel_m]
 	pod.set_meta("paints", paints)
-	var dark: StandardMaterial3D = _trim()
+	var dark: ShaderMaterial = _trim()
 	var seam: StandardMaterial3D = Mats.lamp(CYAN, 1.5)
 	pod.set_meta("seam", seam)
-	# [v7pod] The cabin's inner wall: a clean matte cream (the old lining was a dim brown with a
-	# warm self-glow, which read as a flat smear through the hatch). Both sides drawn, so no gaps.
-	var lining := StandardMaterial3D.new()
-	lining.albedo_color = MachineArt.col("pod", "cabin_wall", Color(0.84, 0.8, 0.71))
-	lining.roughness = 0.92
-	lining.cull_mode = BaseMaterial3D.CULL_DISABLED
-	var ramp := StandardMaterial3D.new()
-	ramp.albedo_color = Color(0.58, 0.59, 0.6)
-	ramp.roughness = 0.55
-	ramp.metallic = 0.4
-	var gasket := StandardMaterial3D.new()
-	gasket.albedo_color = Color(0.05, 0.05, 0.055)
-	gasket.roughness = 0.6
-	gasket.cull_mode = BaseMaterial3D.CULL_DISABLED
+	# The cabin's inner wall: scuffed painted sheet, jointed and riveted like the outside.
+	var lining: ShaderMaterial = paint(MachineArt.col("pod", "cabin_wall", Color(0.4, 0.4, 0.37)), 0.7, 0.12)
+	lining.set_shader_parameter("rescue_panels", true)
+	lining.set_shader_parameter("streaks", 0.25)
+	var ramp: ShaderMaterial = Finish.metal(Color(0.3, 0.3, 0.3), 0.2)
+	# The hull's cut edge round the doorway: bare sheet gone dull, not a black line.
+	var gasket: ShaderMaterial = Finish.metal(Color(0.36, 0.36, 0.35), 0.2)
 	var body := MeshInstance3D.new()
 	body.name = "Body"
 	body.mesh = _commit(_shell_mesh(0.0, false, true, false), [shell, accent, dark, seam] as Array[Material])
@@ -512,7 +496,7 @@ static func build() -> Node3D:
 	jamb.material_override = gasket
 	pod.add_child(jamb)
 	_build_cabin(pod)  # [v7pod] floor, padded seat, console, wall pads, lamps
-	_build_canopy(pod, dark)
+	_build_canopy(pod)
 	_build_skirt(pod, dark, accent)
 	_build_fins(pod, accent)
 	_build_greebles(pod, dark, seam, panel_m)
@@ -560,36 +544,41 @@ static func _build_cabin(pod: Node3D) -> void:
 	# pads use the kit "pad" key: no paint wear (it read as grime smudges on the backrest).
 	k.box(Vector3(0.3, 0.3, 0.26), Vector3(0, 0.57, 0.33), frame, Vector3.ZERO, 0.03)
 	k.box(Vector3(0.4, 0.04, 0.34), Vector3(0, 0.71, 0.32), frame, Vector3.ZERO, 0.012)
-	k.box(Vector3(0.48, 0.11, 0.38), Vector3(0, 0.78, 0.31), seat_c, Vector3.ZERO, 0.05, "pad")
-	k.box(Vector3(0.46, 0.62, 0.1), Vector3(0, 1.13, 0.52), seat_c, Vector3(-4, 0, 0), 0.05, "pad")
-	k.box(Vector3(0.3, 0.15, 0.1), Vector3(0, 1.53, 0.5), seat_c, Vector3(-8, 0, 0), 0.05, "pad")
-	k.box(Vector3(0.5, 0.05, 0.09), Vector3(0, 0.83, 0.56), frame, Vector3.ZERO, 0.015)
+	for sx: float in [-1.0, 1.0]:  # the cushion in two halves, the back in ribbed segments
+		k.box(Vector3(0.225, 0.09, 0.37), Vector3(sx * 0.115, 0.775, 0.31), seat_c, Vector3(3, 0, 0), 0.03, "pad")
+	k.box(Vector3(0.5, 0.68, 0.035), Vector3(0, 1.14, 0.565), frame, Vector3(-4, 0, 0), 0.012)
+	for i: int in 4:
+		k.box(Vector3(0.42, 0.135, 0.075), Vector3(0, 0.9 + i * 0.145, 0.5 + i * 0.01), seat_c, Vector3(-4, 0, 0), 0.028, "pad")
+	k.box(Vector3(0.26, 0.13, 0.075), Vector3(0, 1.52, 0.515), seat_c, Vector3(-8, 0, 0), 0.028, "pad")
 	for sx: float in [-1.0, 1.0]:
-		k.box(Vector3(0.08, 0.15, 0.36), Vector3(sx * 0.27, 0.9, 0.36), seat_c, Vector3.ZERO, 0.035, "pad")  # [v7look] one pad colour per surface: the cabin's draw-call budget
-		k.box(Vector3(0.05, 0.12, 0.05), Vector3(sx * 0.27, 0.78, 0.22), frame, Vector3.ZERO, 0.012)
-		k.box(Vector3(0.012, 0.5, 0.012), Vector3(sx * 0.08, 1.14, 0.466), seat_c.darkened(0.22), Vector3(-4, 0, 0), 0.004)
-		k.box(Vector3(0.05, 0.56, 0.014), Vector3(sx * 0.13, 1.1, 0.462), wall_pad, Vector3(-4, 0, sx * -6.0), 0.005, "pad")
-	k.box(Vector3(0.09, 0.07, 0.02), Vector3(0, 0.92, 0.46), YardArt.STEEL, Vector3.ZERO, 0.01)
+		k.pipe(Vector3(sx * 0.08, 1.4, 0.56), Vector3(sx * 0.08, 1.52, 0.55), 0.011, YardArt.STEEL, false)
+		k.box(Vector3(0.055, 0.45, 0.1), Vector3(sx * 0.235, 1.08, 0.485), seat_c, Vector3(-4, sx * -14.0, 0), 0.022, "pad")
+		k.box(Vector3(0.055, 0.035, 0.32), Vector3(sx * 0.275, 0.95, 0.36), seat_c, Vector3.ZERO, 0.014, "pad")  # arm rests
+		k.box(Vector3(0.03, 0.18, 0.035), Vector3(sx * 0.275, 0.85, 0.26), frame, Vector3.ZERO, 0.008)
+		k.box(Vector3(0.03, 0.18, 0.035), Vector3(sx * 0.275, 0.85, 0.46), frame, Vector3.ZERO, 0.008)
+		k.box(Vector3(0.036, 0.6, 0.006), Vector3(sx * 0.1, 1.14, 0.45), wall_pad, Vector3(-4, 0, sx * -5.0), 0.002, "pad")
+		k.box(Vector3(0.05, 0.035, 0.012), Vector3(sx * 0.085, 1.0, 0.44), YardArt.STEEL, Vector3(-4, 0, sx * -5.0), 0.004)
+	k.box(Vector3(0.075, 0.06, 0.02), Vector3(0, 0.88, 0.435), YardArt.STEEL, Vector3.ZERO, 0.008)
 	# Quilted wall pads on the flanks and a padded strip under the door's top edge inside.
 	for j: int in [1, 2, 10, 11]:
 		for y: float in [0.86, 1.28]:
 			k.push(_wall_xf(j, y, 0.025))
-			k.box(Vector3(0.24, 0.34, 0.05), Vector3.ZERO, wall_pad, Vector3.ZERO, 0.035, "pad")
-			k.box(Vector3(0.012, 0.3, 0.012), Vector3(0, 0, 0.026), wall_pad.darkened(0.12), Vector3.ZERO, 0.004)
+			k.box(Vector3(0.24, 0.34, 0.035), Vector3.ZERO, wall_pad, Vector3.ZERO, 0.014, "pad")
+			k.box(Vector3(0.006, 0.32, 0.006), Vector3(0, 0, 0.018), wall_pad.darkened(0.12), Vector3.ZERO, 0.004)
 			k.pop()
 	for j: int in [3, 9]:
 		k.push(_wall_xf(j, 1.38, 0.02))
-		k.box(Vector3(0.24, 0.3, 0.04), Vector3.ZERO, wall_pad, Vector3.ZERO, 0.03, "pad")
+		k.box(Vector3(0.24, 0.3, 0.03), Vector3.ZERO, wall_pad, Vector3.ZERO, 0.012, "pad")
 		k.pop()
 	# The console on the +X wall, facing the cradle and the door: a teal desk with a raked face, a
 	# screen (Lumi's C-eye mark on it) and two round buttons.
 	var cpos := Vector3(0.47, 0.0, -0.02)
 	var cxf: Transform3D = ProcMesh.xf(cpos, Vector3(0, -110, 0))
 	k.push(cxf)
-	k.box(Vector3(0.34, 0.5, 0.2), Vector3(0, 0.69, 0.0), console_c, Vector3.ZERO, 0.03)
-	k.box(Vector3(0.38, 0.05, 0.24), Vector3(0, 0.95, 0.0), wall_pad, Vector3.ZERO, 0.02)
+	k.box(Vector3(0.34, 0.5, 0.2), Vector3(0, 0.69, 0.0), console_c, Vector3.ZERO, 0.01)
+	k.box(Vector3(0.38, 0.05, 0.24), Vector3(0, 0.95, 0.0), frame, Vector3.ZERO, 0.008)
 	k.push(ProcMesh.xf(Vector3(0, 1.06, 0.02), Vector3(-35, 0, 0)))
-	k.box(Vector3(0.32, 0.2, 0.05), Vector3.ZERO, frame, Vector3.ZERO, 0.02)
+	k.box(Vector3(0.32, 0.2, 0.05), Vector3.ZERO, frame, Vector3.ZERO, 0.008)
 	k.glow_box(Vector3(0.22, 0.12, 0.012), Vector3(0, 0.01, 0.026), screen)
 	k.pop()
 	k.glow_cyl(0.028, 0.02, Vector3(-0.09, 0.985, 0.07), lamp)
@@ -627,29 +616,29 @@ static func _build_cabin(pod: Node3D) -> void:
 
 
 ## The raked canopy over the door: a faceted glass visor proud of the shell, with frame bars.
-static func _build_canopy(pod: Node3D, dark: StandardMaterial3D) -> void:
+static func _build_canopy(pod: Node3D) -> void:
 	var patch := Rect2(DOOR_J0, CANOPY_Y0, DOOR_J1 - DOOR_J0, CANOPY_Y1 - CANOPY_Y0)
 	var canopy := MeshInstance3D.new()
 	canopy.name = "Canopy"
 	canopy.mesh = _commit(_shell_mesh(-0.03, false, false, false, 0.0, patch), [_glass()] as Array[Material])
 	pod.add_child(canopy)
 	pod.set_meta("canopy", canopy)
+	var frame_m: ShaderMaterial = paint(PANEL.darkened(0.35), 0.5, 0.0, 1.6)
 	for j: int in range(DOOR_J0, DOOR_J1 + 1):
 		var a: float = _ang(j)
-		_bar(pod, _pt(a, CANOPY_Y0, _door_r(CANOPY_Y0) + 0.034), _pt(a, CANOPY_Y1, _door_r(CANOPY_Y1) + 0.034), 0.016, dark)
+		_bar(pod, _pt(a, CANOPY_Y0, _door_r(CANOPY_Y0) + 0.034), _pt(a, CANOPY_Y1, _door_r(CANOPY_Y1) + 0.034), 0.011, frame_m)
 	for y: float in [CANOPY_Y0, CANOPY_Y1]:
 		for j: int in range(DOOR_J0, DOOR_J1):
-			_bar(pod, _pt(_ang(j), y, _door_r(y) + 0.034), _pt(_ang(j + 1), y, _door_r(y) + 0.034), 0.018, dark)
+			_bar(pod, _pt(_ang(j), y, _door_r(y) + 0.034), _pt(_ang(j + 1), y, _door_r(y) + 0.034), 0.012, frame_m)
 
 
 ## Under the heat shield: the retro pack (a short graphite ring with four bells), a tangerine lip
 ## round the shield's widest edge and the hover glow pool (restored pods only).
-static func _build_skirt(pod: Node3D, dark: StandardMaterial3D, accent: ShaderMaterial) -> void:
+static func _build_skirt(pod: Node3D, dark: ShaderMaterial, accent: ShaderMaterial) -> void:
 	var skirt := MeshInstance3D.new()
 	skirt.name = "Skirt"
 	skirt.mesh = _skirt_mesh()
-	var sm: StandardMaterial3D = dark.duplicate()
-	sm.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var sm: ShaderMaterial = dark
 	skirt.material_override = sm
 	pod.add_child(skirt)
 	var lip := MeshInstance3D.new()
@@ -716,7 +705,7 @@ static func _build_fins(pod: Node3D, _accent: ShaderMaterial) -> void:
 	var lamps: Array[StandardMaterial3D] = []
 	var k := YardArt.Kit.new()
 	var graphite := Color(0.17, 0.18, 0.2)
-	var light := Color(0.66, 0.68, 0.71)  # painted, not the kit's bare steel (it weathers to a rusty rope)
+	var light := Color(0.42, 0.43, 0.43)  # painted, not the kit's bare steel (it weathers to a rusty rope)
 	for i: int in 3:
 		var fin := Node3D.new()
 		fin.name = "Fin%d" % i
@@ -727,22 +716,35 @@ static func _build_fins(pod: Node3D, _accent: ShaderMaterial) -> void:
 		# Three outboard braking jets share the ark's stepped armour and
 		# light strips. Keep them in the leg batch and clear of the ramp.
 		var rake := Vector3(-7, 0, 0)
-		k.box(Vector3(0.38, 1.03, 0.29), Vector3(0, 1.12, 1.15), graphite, rake, 0.065)
-		k.box(Vector3(0.42, 0.72, 0.29), Vector3(0, 1.27, 1.15), PEARL, rake, 0.07)
-		k.box(Vector3(0.44, 0.1, 0.31), Vector3(0, 1.05, 1.18), TANGERINE, rake, 0.02)
-		k.box(Vector3(0.28, 0.39, 0.08), Vector3(0, 1.32, 1.28), TRIM, rake, 0.025)
+		var xf := Transform3D(Basis.from_euler(rake * PI / 180.0), Vector3(0, 1.12, 1.15))
+		k.box(Vector3(0.38, 1.03, 0.27), xf.origin, graphite, rake, 0.02)
+		k.push(xf)
+		# Painted armour in two plates with a real gap, a faded band, bolts, a louvred intake.
+		k.box(Vector3(0.41, 0.36, 0.29), Vector3(0, 0.33, 0), PEARL, Vector3.ZERO, 0.018)
+		k.box(Vector3(0.41, 0.3, 0.29), Vector3(0, -0.012, 0), PEARL.darkened(0.12), Vector3.ZERO, 0.018)
+		k.box(Vector3(0.415, 0.055, 0.295), Vector3(0, -0.2, 0), TANGERINE, Vector3.ZERO, 0.006)
+		k.box(Vector3(0.27, 0.25, 0.02), Vector3(0, 0.33, 0.142), graphite, Vector3.ZERO, 0.005)
+		for r: int in 6:
+			k.box(Vector3(0.25, 0.012, 0.03), Vector3(0, 0.235 + r * 0.038, 0.152), YardArt.GUNMETAL, Vector3(28, 0, 0), 0.002)
+		k.box(Vector3(0.2, 0.15, 0.012), Vector3(0.04, -0.01, 0.148), PEARL.darkened(0.3), Vector3.ZERO, 0.004)
+		k.bolts4(Vector3(0.04, -0.01, 0.154), Vector3(0.085, 0, 0), Vector3(0, 0.06, 0), Vector3.BACK, YardArt.STEEL, 0.007)
+		k.bolts4(Vector3(0, 0.33, 0.146), Vector3(0.175, 0, 0), Vector3(0, 0.15, 0), Vector3.BACK, YardArt.STEEL, 0.009)
+		k.box(Vector3(0.24, 0.16, 0.02), Vector3(0, -0.36, 0.135), YardArt.GUNMETAL, Vector3.ZERO, 0.005)
+		k.pop()
 		for side: float in [-1.0, 1.0]:
-			k.glow_box(Vector3(0.024, 0.31, 0.02), Vector3(side * 0.09, 1.33, 1.323), CYAN, rake)
+			k.glow_box(Vector3(0.008, 0.2, 0.008), Vector3(side * 0.16, 1.33, 1.315), CYAN, rake)
+			k.pipe(Vector3(side * 0.15, 0.62, 1.04), Vector3(side * 0.15, 0.95, 1.09), 0.014, YardArt.RUBBER, false)
 		k.cyl(0.17, 0.16, Vector3(0, 0.85, 1.21), STEEL, rake, 0.012, 12)
 		k.cyl(0.15, 0.1, Vector3(0, 0.74, 1.22), TRIM, rake, 0.01, 12)
 		var hip := Vector3(0, 0.66, 1.06)
 		var knee := Vector3(0, 0.36, 1.24)
 		var foot := Vector3(0, 0.07, 1.3)
-		k.box(Vector3(0.3, 0.26, 0.14), Vector3(0, 0.66, 1.01), YardArt.ORANGE, Vector3(-8, 0, 0), 0.03)
+		k.box(Vector3(0.3, 0.26, 0.14), Vector3(0, 0.66, 1.01), TANGERINE.darkened(0.15), Vector3(-8, 0, 0), 0.012)
 		k.hazard(Vector3(0.3, 0.05, 0.145), Vector3(0, 0.5, 0.86), Vector3(-8, 0, 0))
 		k.pipe(hip, knee, 0.055, graphite, false)
 		k.pipe(Vector3(0, 0.42, 0.9), knee + Vector3(0, -0.02, -0.04), 0.03, light, false)
-		k.box(Vector3(0.16, 0.14, 0.16), knee, YardArt.ORANGE, Vector3(-30, 0, 0), 0.035)
+		k.box(Vector3(0.13, 0.12, 0.13), knee, graphite, Vector3(-30, 0, 0), 0.012)
+		k.cyl(0.05, 0.17, knee, YardArt.STEEL, Vector3(0, 0, 90), 0.006, 12)
 		k.pipe(knee, foot, 0.045, light, false)
 		k.cyl(0.2, 0.05, Vector3(0, 0.06, 1.3), graphite, Vector3.ZERO, 0.015, 16)
 		k.cyl(0.17, 0.035, Vector3(0, 0.018, 1.3), YardArt.RUBBER, Vector3.ZERO, 0.01, 16)
@@ -756,7 +758,8 @@ static func _build_fins(pod: Node3D, _accent: ShaderMaterial) -> void:
 		bulb.material_override = lm
 		bulb.position = Vector3(0, 0.36, 1.34)
 		fin.add_child(bulb)
-	var legs: MeshInstance3D = k.mi(0.12, "Legs")
+	var legs: MeshInstance3D = k.mi(0.3, "Legs")
+	Finish.dress(legs, 0.55)
 	pod.add_child(legs)
 	pod.set_meta("fin_lamps", lamps)
 
@@ -799,7 +802,7 @@ static func _seam_strips(pod: Node3D, js: Array, y0: float, y1: float, w: float,
 
 ## Panel seams, raised plates, vent grilles, thruster blocks, grab rails, the docking collar and the
 ## beacon lamp on the parachute cap.
-static func _build_greebles(pod: Node3D, dark: StandardMaterial3D, seam: StandardMaterial3D, panel_m: ShaderMaterial) -> void:
+static func _build_greebles(pod: Node3D, dark: ShaderMaterial, seam: StandardMaterial3D, panel_m: ShaderMaterial) -> void:
 	# [v7pod] The chine seams follow the curved shell (they were straight bars from end to end, which
 	# cut right through the cabin and showed as dark lines down its inner wall).
 	_seam_strips(pod, [0, 2, 10], 0.44, 2.02, 0.006, 0.006, dark)
@@ -833,7 +836,8 @@ static func _build_greebles(pod: Node3D, dark: StandardMaterial3D, seam: Standar
 		k.bolt(Vector3(sin(a) * 0.4, 2.1, cos(a) * 0.4), Vector3.UP, YardArt.STEEL, 0.02)
 		k.box(Vector3(0.05, 0.07, 0.03), Vector3(sin(a) * 0.365, 2.14, cos(a) * 0.365), YardArt.STEEL, Vector3(0, rad_to_deg(a), 0), 0.008)
 	k.cyl(0.07, 0.03, Vector3(0, HEIGHT + 0.005, 0), graphite, Vector3.ZERO, 0.008, 12)
-	var ext: MeshInstance3D = k.mi(0.12, "Fittings")
+	var ext: MeshInstance3D = k.mi(0.3, "Fittings")
+	Finish.dress(ext, 0.4)
 	pod.add_child(ext)
 	for j: int in [4, 8]:
 		var f: Node3D = _on_facet(pod, j, 1.0)
@@ -849,7 +853,7 @@ static func _build_greebles(pod: Node3D, dark: StandardMaterial3D, seam: Standar
 
 
 ## The door with its porthole (Lumi's C-eye glyph), grab bar and status line.
-static func _build_door(pod: Node3D, shell: ShaderMaterial, ramp: StandardMaterial3D, gasket: StandardMaterial3D, accent: ShaderMaterial, seam: StandardMaterial3D) -> void:
+static func _build_door(pod: Node3D, shell: ShaderMaterial, ramp: ShaderMaterial, gasket: ShaderMaterial, accent: ShaderMaterial, seam: StandardMaterial3D) -> void:
 	var hinge := Vector3(0, DOOR_Y0, -_door_r(DOOR_Y0) * cos(PI / SEGS) + 0.02)
 	var hatch := Node3D.new()
 	hatch.name = "Hatch"
@@ -865,6 +869,18 @@ static func _build_door(pod: Node3D, shell: ShaderMaterial, ramp: StandardMateri
 	edge.mesh = _jamb_mesh(-0.004, WALL * 0.6, hinge, DOOR_GAP)
 	edge.material_override = gasket
 	hatch.add_child(edge)
+	# A flat tread plate from sill to tip: what Lumi walks down. It bridges the door's curve, so the
+	# heat shield's rim no longer shows through the open ramp.
+	var y0: float = DOOR_Y0 + 0.05
+	var y1: float = DOOR_Y1 - 0.1
+	var foot := Vector3(0, y0, -_door_r(y0) * cos(PI / SEGS) + 0.05) - hinge
+	var tip := Vector3(0, y1, -_door_r(y1) * cos(PI / SEGS) + 0.05) - hinge
+	var deck := MeshInstance3D.new()
+	deck.name = "Deck"
+	deck.mesh = ProcMesh.box(Vector3(0.92, foot.distance_to(tip), 0.02))
+	deck.material_override = AssetLib.pbr_material("metal_plate", 1.5, Color(0.8, 0.95, 1.5), true)
+	deck.transform = Transform3D(Basis(Vector3.RIGHT, atan2(tip.z - foot.z, tip.y - foot.y)), (foot + tip) * 0.5)
+	hatch.add_child(deck)
 	var f: Node3D = _on_facet(hatch, FRONT, 1.12)
 	f.position -= hinge
 	var bezel := MeshInstance3D.new()
@@ -898,7 +914,7 @@ static func _build_door(pod: Node3D, shell: ShaderMaterial, ramp: StandardMateri
 static func _build_lights(pod: Node3D) -> void:
 	var light := OmniLight3D.new()
 	light.name = "PodLight"
-	light.light_color = Color(1.0, 0.78, 0.5)
+	light.light_color = Color(1.0, 0.76, 0.66)
 	light.light_energy = 0.0
 	light.omni_range = 3.2
 	light.position = Vector3(0, 1.45, -0.2)  # [v7pod] up by the lamps, clear of the seat's padding
@@ -1117,16 +1133,17 @@ static func _cabin_stage(pod: Node3D, stage: int) -> void:
 	var c: Dictionary = pod.get_meta("cabin", {})
 	if c.is_empty():
 		return
-	YardArt.set_wear(c["cabin"], 0.3 if stage == 0 else 0.1)
+	YardArt.set_wear(c["cabin"], 0.3)
 	YardArt.set_powered(c["cabin"], stage >= 1)
 	YardArt.set_powered(c["lamps"], stage >= 2)
+	Finish.dress(c["cabin"], 0.15)  # the Kit just put its own materials back
 	var alarm: StandardMaterial3D = (c["alarm"] as MeshInstance3D).material_override
 	alarm.emission = [Color(1.0, 0.16, 0.1), Color(1.0, 0.6, 0.15), Color(0.4, 1.0, 0.5), Color(0.4, 1.0, 0.5)][stage]
 	alarm.albedo_color = alarm.emission.darkened(0.3)
 	alarm.emission_energy_multiplier = 0.0 if stage == 0 else 2.0
 	pod.set_meta("cabin_k", CABIN_LIGHT[stage])
 	var light: OmniLight3D = pod.get_node("PodLight")
-	light.light_color = Color(1.0, 0.6, 0.4) if stage == 0 else Color(1.0, 0.78, 0.5)
+	light.light_color = Color(1.0, 0.64, 0.5) if stage == 0 else Color(1.0, 0.76, 0.66)
 	var hatch: Node3D = pod.get_node("Hatch")
 	if hatch.rotation.x < -0.5:  # open: match the light to the stage
 		set_open(pod, true, -(hatch.rotation.x - OPEN))

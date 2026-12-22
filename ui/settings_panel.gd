@@ -12,6 +12,8 @@ signal closed
 const TABS: Array[String] = ["Basics", "Audio", "Graphics", "Controls", "Gameplay", "Accessibility"]  # l10n
 const ROW_W: float = 300.0
 const BIND_W: float = 190.0
+const LIST_H: float = 510.0  # the list at full height
+const EDGE: float = 18.0  # clear space kept above and below the panel
 ## Seconds a rebind capture waits before giving up (pad-only players have no Esc).
 const CAPTURE_TIMEOUT: float = 8.0
 const UI_SCALES: Array[float] = [0.8, 0.9, 1.0, 1.1, 1.25, 1.4, 1.5]
@@ -25,6 +27,7 @@ var _pages: Array[VBoxContainer] = []
 var _tab: int = 0
 var _scroll: ScrollContainer
 var _back: Button
+var _gutter: MarginContainer
 var _reset: Button
 var _footer_note: Label
 var _confirm_reset := false
@@ -41,6 +44,14 @@ var _tabs_hint: Control
 var _back_hint: Control
 
 
+## The panel of the front-end screens (settings, pause, profiles, planets): [ui2] the holo frame on
+## a near-solid fill, so nothing behind it shows through the words.
+static func glass() -> StyleBoxFlat:
+	var sb := BenchKit.holo(Color(BenchKit.HOLO, 0.5), BenchKit.GLASS, 1.0, 12, 22)
+	sb.bg_color.a = 0.97
+	return sb
+
+
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	theme = UITheme.get_theme()
@@ -55,7 +66,7 @@ func _ready() -> void:
 	add_child(center)
 	_panel = PanelContainer.new()
 	_panel.custom_minimum_size = Vector2(860, 0)
-	_panel.add_theme_stylebox_override("panel", BenchKit.holo(Color(BenchKit.HOLO, 0.5), Color(0.02, 0.035, 0.045, 0.79), 1.0, 12, 22))  # [ui2] holo
+	_panel.add_theme_stylebox_override("panel", glass())
 	center.add_child(_panel)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 12)
@@ -106,9 +117,13 @@ func _ready() -> void:
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_scroll.follow_focus = true
 	vb.add_child(_scroll)
+	_gutter = MarginContainer.new()
+	_gutter.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_scroll.add_child(_gutter)
 	var stack := VBoxContainer.new()
 	stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_scroll.add_child(stack)
+	_gutter.add_child(stack)
+	_scroll.get_v_scroll_bar().visibility_changed.connect(_fit_gutter)
 	for i: int in TABS.size():
 		var page := VBoxContainer.new()
 		page.add_theme_constant_override("separation", 4)
@@ -118,6 +133,7 @@ func _ready() -> void:
 	_build_all()
 
 	var foot := HBoxContainer.new()
+	foot.add_theme_constant_override("separation", 10)
 	vb.add_child(foot)
 	_footer_note = UITheme.label("", 13, UITheme.MUTED)
 	_footer_note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -142,6 +158,7 @@ func _ready() -> void:
 	visible = false
 	_fit()
 	get_viewport().size_changed.connect(_fit)
+	_panel.minimum_size_changed.connect(_fit)  # wrapped text finds its height after the first layout
 
 
 ## [l10n] Rebuilds the pages after a language change so every row shows the new language, and
@@ -166,8 +183,20 @@ func _relocalize() -> void:
 ## Keeps the panel inside the visible area at large UI scales.
 func _fit() -> void:
 	var vs: Vector2 = get_viewport_rect().size
-	_panel.custom_minimum_size.x = minf(860.0, vs.x - 24.0)
-	_scroll.custom_minimum_size.y = clampf(vs.y - 240.0, 220.0, 470.0)  # [ui5] tall enough for every Basics row at 720 p
+	var w: float = minf(860.0, vs.x - 24.0)
+	if not is_equal_approx(_panel.custom_minimum_size.x, w):
+		_panel.custom_minimum_size.x = w
+	# [ui5] Tall enough for every Basics row at 720 p. Everything round the list (title, tabs, footer,
+	# padding) is measured, so the room it leaves is used and the panel never touches the screen edge.
+	var chrome: float = _panel.get_combined_minimum_size().y - _scroll.get_combined_minimum_size().y
+	var h: float = clampf(vs.y - chrome - 2.0 * EDGE, 200.0, LIST_H)
+	if not is_equal_approx(_scroll.custom_minimum_size.y, h):
+		_scroll.custom_minimum_size.y = h
+
+
+## The scroll bar gets its own strip instead of lying against the values.
+func _fit_gutter() -> void:
+	_gutter.add_theme_constant_override("margin_right", 10 if _scroll.get_v_scroll_bar().visible else 0)
 
 
 # --- Open / close -------------------------------------------------------------------
@@ -283,6 +312,8 @@ func _set_more(on: bool) -> void:
 	if _tabs_hint:
 		_tabs_hint.visible = on
 		_back_hint.visible = not on
+	if _back:  # the tab row takes room from the list
+		_fit()
 
 
 ## [v6screens] The languages a player can pick: Settings.LANGUAGES without the translators' test
@@ -333,15 +364,15 @@ func _build_basics(p: VBoxContainer) -> void:
 		Settings.apply_language()
 		_relocalize.call_deferred())
 	var more := Button.new()
-	more.text = tr("More settings  (sound, graphics, controls, accessibility)")
-	more.custom_minimum_size = Vector2(0, 44)
-	more.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # [v6screens] long in some languages
-	more.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	more.text = tr("More settings")
+	more.custom_minimum_size = Vector2(ROW_W, 36)
+	Inst.tab(more, false)
+	more.add_theme_font_size_override("font_size", 15)
 	more.pressed.connect(func() -> void:
 		_set_more(true)
 		select_tab(1)
 		_tab_buttons[1].grab_focus.call_deferred())
-	_row(p, tr("Everything else"), more)
+	_row(p, tr("Everything else"), more, tr("Graphics, controls, subtitles and accessibility."))
 
 
 func _show_tab(i: int) -> void:
@@ -421,20 +452,20 @@ func _build_audio(p: VBoxContainer) -> void:
 
 func _build_graphics(p: VBoxContainer) -> void:
 	_section(p, tr("Rendering"))
-	var hint: String = tr("Low drops GI and fog; Ultra adds reflections.") if RenderingServer.get_current_rendering_method() == "forward_plus" \
+	var hint: String = tr("Low runs fastest. Ultra looks best and needs a strong graphics card.") if RenderingServer.get_current_rendering_method() == "forward_plus" \
 		else tr("This renderer always uses the Low preset.")
 	if Settings.quality_note != "":  # [deck] auto-detected preset
 		hint = (tr("Detected: %s for %s. ") % [QualityDetect.preset_name(Settings.quality), Settings.quality_note]) if Settings.quality_auto \
 			else (tr("Your choice (hardware: %s). ") % Settings.quality_note)
-		hint += tr("Low drops GI, fog and shadows detail; Ultra adds reflections.")
+		hint += tr("Low runs fastest. Ultra looks best and needs a strong graphics card.")
 	_cycler(p, tr("Quality preset"), [tr("Low"), tr("Medium"), tr("High"), tr("Ultra")], Settings.quality, _queue_quality, hint)  # [deck] a manual choice turns auto-detection off
 	# [deck] Renderer: Mobile is lighter on old integrated GPUs (always the Low look). Restart needed.
 	var methods: Array[String] = ["forward_plus", "mobile"]
 	var cur_m: int = 1 if Settings.renderer_override() == "mobile" else 0
 	var running: String = RenderingServer.get_current_rendering_method()
-	_cycler(p, tr("Renderer"), [tr("Standard (Forward+)"), tr("Light (Mobile)")], cur_m, func(i: int) -> void:
+	_cycler(p, tr("Renderer"), [tr("Standard"), tr("Light")], cur_m, func(i: int) -> void:
 		Settings.set_renderer_override(methods[i]),
-		tr("Light suits older integrated graphics. Takes effect after restarting the game (now: %s).") % running.capitalize().replace("_", " "))
+		tr("Light suits older integrated graphics. Restart the game to change it (now: %s).") % (tr("Standard") if running == "forward_plus" else tr("Light")))
 	var scales: Array[float] = [0.5, 0.67, 0.75, 0.85, 1.0]
 	var idx: int = 4
 	for k: int in scales.size():
@@ -552,7 +583,7 @@ func _refresh_bindings() -> void:
 			for o: InputEvent in InputMap.action_get_events(action):
 				if Settings.is_pad_event(o) == pad and o != ev:
 					alts.append(Settings.event_label(o))
-			b.tooltip_text = ("Also: " + ", ".join(alts)) if not alts.is_empty() else ""
+			b.tooltip_text = (tr("Also: %s") % ", ".join(alts)) if not alts.is_empty() else ""
 			var clash: bool = false
 			for other: String in conf.get(action, []):
 				for o: InputEvent in InputMap.action_get_events(action):

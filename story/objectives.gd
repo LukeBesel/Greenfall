@@ -8,8 +8,7 @@ extends Node
 ## Then one objective at a time shows on the HUD card (ui/objective_card.gd) with a one-line why.
 ## Objectives that target a hex outline it on the ground (story/objective_hex.gd) with its % clean
 ## and, for the last few pieces, point at what is left (TutorialMarker).
-## Also explains the part detector's signal the first time it matters.
-## Persisted in GameState.flags: objective_step, onboard_brief, signal_explained.
+## Persisted in GameState.flags: objective_step, onboard_brief.
 
 signal changed(index: int)
 signal completed(index: int)
@@ -992,8 +991,6 @@ func _bay_card(def: Dictionary) -> Dictionary:
 			return def
 		elif GameState.can_afford_all({"parts": cost.get("parts", 0)}):
 			why = tr("Sell bales at the scale for cubes.")
-		elif part_signal_available():
-			why = tr("Follow the signal. Press [%s] to collect the part.") % Settings.glyph("interact")
 		elif metal_available():
 			why = tr("Scoop up scrap metal for Parts.") if parts_only_short(cost) else tr("Scoop metal for Parts. Sell bales for cubes.")
 		else:
@@ -1079,10 +1076,6 @@ static func _spare_drive_parts(cost: Dictionary) -> float:
 ## from it, never spending the Parts set aside for the flight.
 func _drive_work(cost: Dictionary, site: int, fleet: SphereFleet, bay: bool, launch_ready: bool) -> Dictionary:
 	if parts_only_short(cost):
-		var p := _patch()
-		if p and (p.prompt == "dig" or part_signal_available()):
-			return {"why": tr("Follow the signal. Press [%s] to collect the part.") % Settings.glyph("interact"),
-				"cue": "parts", "local_signal": true}
 		if site == 0 or (site > 0 and FarYard.is_built(site, "bench")):
 			var claim := LaunchJobs.board_job(world.get("contracts") as Contracts, true, "parts")
 			if not claim.is_empty():
@@ -1741,7 +1734,6 @@ func _on_parts_changed(id: String, balance: BigNum) -> void:
 	if need > 0.0 and balance.to_float() >= need:
 		situation = ""
 		situation_kind = ""
-		signal_part = -1
 		_t = 0.0
 
 
@@ -1761,7 +1753,6 @@ func _process(delta: float) -> void:
 			_t = REFRESH_S
 			waypoint.set_target(null if guide_off() else waypoint_target())
 		return
-	_explain_signal()
 	_narrate()  # [v2guide]
 	_full_float_t = maxf(0.0, _full_float_t - delta)
 	_bale_reminder(delta)
@@ -2534,8 +2525,6 @@ func step_target(def: Dictionary) -> Dictionary:
 		if job.get("cue") == "release":
 			var ready_bay := BotBay.of(world, job.site)
 			return {"to": "place", "row": ["bots", job.bay], "pos": ready_bay.stand_point() if ready_bay else null}
-		if job.get("local_signal", false):
-			return out  # The detector and dig prompt already point to the Part.
 		out["to"] = "hex"
 		if job.has("bay"):
 			out["row"] = ["bots", job["bay"]]
@@ -3290,45 +3279,6 @@ func _float_full(p: Node3D, line: String) -> bool:
 	return true
 
 
-# --- The part detector -------------------------------------------------------------------------
-
-## A faint reading is hidden in the compact HUD. Wait until the same buried
-## part can be seen by the player, and let a level celebration finish first.
-func part_signal_available() -> bool:
-	if not PartDetector.strong_signal(_patch()):
-		return false
-	var hud := world.get("hud") as HUD
-	if hud and (not hud.visible or (hud.hotbar and hud.hotbar.celebrating())):
-		return false
-	return Settings.hud_mode != Settings.HudMode.HIDDEN
-
-
-## A live detector still works while Lumi is pressing a bale. Only defer
-## the spoken lesson. The first block already has a scan and its own payoff.
-func part_lesson_ready() -> bool:
-	if _hold > 0.0 or current().get("id") == "hex" or not part_signal_available():
-		return false
-	var p := _patch()
-	return p and p._scoop_busy <= 0.0 and p.compartment.pending <= 0.0 and p._cubing <= 0.0
-
-
-func _radio_signal_due() -> bool:
-	if GameState.flags.get("signal_explained", false):
-		return false
-	if GameState.flags.get("glim_repaired", false) and GlimDirector.of(world):
-		return false  # Juno explains it in play once he wakes
-	return part_lesson_ready()
-
-
-func _explain_signal() -> void:
-	if not _radio_signal_due():
-		return
-	var w: Wren = _wren()
-	if w and w.awake() and w.queued() == 0 and GameState.flags.get("wren_briefed", false):
-		w.speak(tr("Watch your red lamp. Faster flashes mean Parts are close."), w.stage(), false,
-			_radio_signal_due, func() -> void: GameState.flags["signal_explained"] = true)
-
-
 # --- Dev ---------------------------------------------------------------------------------------
 
 func _dev_clean(frac: float) -> void:
@@ -3388,7 +3338,7 @@ var _took_offer := false
 ## agree: "bin", "depot" (the scale), "bench", "home", or "" (the line names no place, e.g. "press
 ## the key for a bale": the beam stays on the step's own target).
 var situation_to: String = ""
-var signal_part: int = -1  # an active dig hint can help with this detector signal
+var signal_part: int = -1  # always -1 since digging went; ui/hud.gd still reads it
 var _empty_t: float = 0.0
 var _was_full: bool = false
 
@@ -3697,9 +3647,6 @@ static func parts_only_short(price: Dictionary) -> bool:
 func _crew_parts_hint(p: Patch, f: HexField, only_parts: bool) -> String:
 	if f == null or not p.carried.is_empty() or p.prompt == "dig":
 		return ""
-	if part_signal_available():
-		signal_part = p.detector.target
-		return tr("Follow the signal. Press [%s] to collect the part.") % Settings.glyph("interact")
 	var fleet := world.get("fleet") as SphereFleet
 	if fleet and fleet.crew:
 		for bot: Dictionary in fleet.crew.units:
@@ -3716,7 +3663,9 @@ func _crew_parts_hint(p: Patch, f: HexField, only_parts: bool) -> String:
 
 ## Juno's cue and the card agree on whether nearby metal can pay Parts.
 ## The card can be read several times in a frame. Query the field once.
+const METAL_HOLD_S: float = 30.0
 var _metal_frame: int = -1
+var _metal_since: float = -1.0
 var _metal_available: bool = false
 
 
@@ -3726,8 +3675,21 @@ func metal_available() -> bool:
 	var frame := Engine.get_process_frames()
 	if frame != _metal_frame:
 		_metal_frame = frame
-		_metal_available = _metal_near()
+		var near := _metal_near()
+		var now := float(GameState.stats.get("time_played", 0.0))
+		# The nearest scrap comes and goes with every scoop, and a bale in hand or a full chest hides
+		# it. The card swapped between two ways to earn Parts every few seconds: one answer now holds.
+		if near != _metal_available and not _hands_busy() and (_metal_since < 0.0 or now < _metal_since or now - _metal_since >= METAL_HOLD_S):
+			_metal_available = near
+			_metal_since = now
 	return _metal_available
+
+
+
+## Lumi cannot scoop right now: that says nothing about the scrap around him.
+func _hands_busy() -> bool:
+	var p := _patch()
+	return p != null and (not p.carried.is_empty() or p.compartment == null or not p.compartment.can_accept(p.capacity()))
 
 
 ## Match the materials actually paid by Slice.salvage_materials.
@@ -3762,7 +3724,7 @@ func parts_metal() -> int:
 	var p := _patch()
 	if not p or p._cubing > 0.0 or not p.carried.is_empty() or not p.compartment or not p.compartment.can_accept(p.capacity()):
 		return -1
-	if p.prompt in ["dig", "pick_up"] or PartDetector.strong_signal(p) or (p.detector and p.detector.digging > 0.0):
+	if p.prompt == "pick_up":
 		return -1
 	var need := float(price.get("parts", 0))
 	return _salvage_metal() if not GameState.can_afford("parts", BigNum.from_float(need)) else -1
@@ -3813,7 +3775,6 @@ func _carry_line(yard: FarYard, far: bool) -> String:
 func situation_hint(dt: float = 0.0) -> String:
 	situation_price = false
 	situation_to = ""
-	signal_part = -1
 	if not _home_route.is_empty():
 		situation_kind = ""
 		return ""
@@ -3907,9 +3868,9 @@ func situation_hint(dt: float = 0.0) -> String:
 			var task := current()
 			var job := str(task.get("id", ""))
 			var launch: Dictionary = task.get("_launch_work", {})
-			if launch.get("local_signal", false) or launch.get("cue") in ["claim", "fund_trip"]:
+			if launch.get("cue") in ["claim", "fund_trip"]:
 				situation_kind = "part"
-				return ""  # The card already names the signal, reward or next yard.
+				return ""  # The card already names the reward or next yard.
 			if job == "bench2":
 				situation_kind = "part"
 				return ""  # the Bot Bay's own live instructions already cover this

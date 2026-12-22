@@ -1,0 +1,45 @@
+{
+	"_doc": "Trash piles (planet/orbit/trash_piles.gd, trash_pile_view.gd). A pile gathers part of a hex's own junk pieces, so what a hex pays never changes. kinds: weight = how often, start = allowed where only small junk lies (round the landing yard), draws = how strongly each junk type is pulled into the pile (0 = left on the ground), fill = [model, weight, size] of the pieces that pad the heap out (drawn only, never scooped), slope = 1 flat dome to 2 steep cone, flies = flies over it, sound = its main material. sizes: weight, radius and height in metres [from, to], share = part of the hex's pieces it takes, fill = padding pieces per square metre, roll = pieces that may tumble after one is taken.",
+	"empty_share": 0.12,
+	"second_share": 0.45,
+	"huge_one_in": 34,
+	"skirt_share": 0.6,
+	"sizes": {
+		"small": {"weight": 5, "radius": [1.3, 1.7], "height": [0.6, 0.85], "share": 0.3, "fill": 8.0, "roll": 1},
+		"medium": {"weight": 4, "radius": [2.2, 2.8], "height": [1.2, 1.65], "share": 0.45, "fill": 7.5, "roll": 2},
+		"large": {"weight": 2, "radius": [3.3, 4.0], "height": [2.0, 2.7], "share": 0.62, "fill": 7.0, "roll": 3},
+		"huge": {"weight": 0, "radius": [5.4, 6.2], "height": [3.5, 4.3], "share": 0.82, "fill": 6.0, "roll": 3}
+	},
+	"kinds": {
+		"street": {
+			"weight": 3, "start": true, "slope": 1.15, "flies": false, "sound": "paper",
+			"draws": {"metal": 0.8, "plastic": 1.0, "glass": 1.0, "rubber": 0.3, "electronics": 0.3, "paper": 1.4},
+			"fill": [["cardboard_box_01", 3, 1.0], ["plastic_bottle_gallon", 2, 1.0], ["trashbag", 2, 0.85], ["can_rusted", 2, 1.2], ["compost_bag_02", 1.5, 0.95], ["wine_bottles_01", 1, 1.0]]
+		},
+		"bags": {
+			"weight": 4, "start": true, "slope": 1.35, "flies": true, "sound": "cloth",
+			"draws": {"metal": 0.3, "plastic": 1.6, "glass": 0.4, "rubber": 0.2, "electronics": 0.2, "paper": 1.2},
+			"fill": [["trashbag", 8, 1.12], ["compost_bag_02", 1.5, 1.0], ["cardboard_box_01", 1.2, 1.0], ["cement_bag", 0.8, 1.0]]
+		},
+		"scrap": {
+			"weight": 3, "start": false, "slope": 1.45, "flies": false, "sound": "metal",
+			"draws": {"metal": 2.0, "plastic": 0.2, "glass": 0.2, "rubber": 0.3, "electronics": 0.9, "paper": 0.1},
+			"fill": [["metal_jerrycan", 3, 1.15], ["oil_tin", 2.5, 1.3], ["rusted_wheel_rim_01", 3, 1.15], ["can_rusted", 1, 1.5], ["vintage_microwave", 1, 1.0]]
+		},
+		"tires": {
+			"weight": 2, "start": false, "slope": 1.3, "flies": false, "sound": "rubber",
+			"draws": {"metal": 0.4, "plastic": 0.1, "glass": 0.1, "rubber": 2.5, "electronics": 0.1, "paper": 0.1},
+			"fill": [["old_tyre", 9, 1.05], ["rusted_wheel_rim_01", 1.2, 1.0]]
+		},
+		"appliances": {
+			"weight": 2, "start": false, "slope": 1.5, "flies": false, "sound": "electronics",
+			"draws": {"metal": 0.6, "plastic": 0.3, "glass": 0.3, "rubber": 0.1, "electronics": 3.0, "paper": 0.4},
+			"fill": [["vintage_microwave", 4, 1.25], ["Television_01", 4, 1.2], ["boombox", 1.5, 1.1], ["plastic_crate_01", 1.5, 1.0], ["cardboard_box_01", 1, 1.0]]
+		},
+		"landfill": {
+			"weight": 0, "start": false, "slope": 1.4, "flies": true, "sound": "metal",
+			"draws": {"metal": 1.0, "plastic": 1.0, "glass": 1.0, "rubber": 1.0, "electronics": 1.0, "paper": 1.0},
+			"fill": [["trashbag", 5, 1.25], ["old_tyre", 2.2, 1.1], ["vintage_microwave", 1.3, 1.25], ["Television_01", 1.2, 1.2], ["cardboard_box_01", 2, 1.2], ["metal_jerrycan", 1, 1.2], ["plastic_crate_01", 1, 1.1], ["cement_bag", 1, 1.0]]
+		}
+	}
+}

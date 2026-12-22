@@ -8,7 +8,7 @@ extends Control
 ## preset, Test laser (X), Cancel, Done (wears the look). LB / RB step through the slots;
 ## B / Esc = Done. Opened from the Locker (or --lumi-builder).
 ##
-## Browsing never equips a design. Locked designs show a name, silhouette and unlock hint.
+## Browsing never equips a design. Locked designs show "???", a silhouette and the unlock hint.
 ## Other dressable bots plug into the Locker through CosmeticTargets (systems/cosmetic_targets.gd).
 ##
 ## Self-contained Control, two ways to host it:
@@ -325,10 +325,19 @@ func _select(slot: String, focus_editor: bool = true) -> void:
 	if slot == "laser" and changed:
 		_preview.demo_beam()
 	if focus_editor and _first_editor and is_instance_valid(_first_editor):
-		var target := _first_editor
-		(func() -> void:
-			if is_instance_valid(target) and target.is_visible_in_tree() and target == _first_editor:
-				target.grab_focus()).call_deferred()
+		_focus_editor.call_deferred(_first_editor.get_instance_id())
+
+
+## By instance id: a rebuild may free the control before this deferred call runs.
+func _focus_editor(id: int) -> void:
+	var target := instance_from_id(id) as Control
+	if target != null and target == _first_editor and target.is_visible_in_tree():
+		target.grab_focus()
+
+
+## A locked design is "???" until it is earned; only the way to unlock it shows.
+func _design_name(id: String) -> String:
+	return tr(str(Designs.def(id).get("name", id)) if Designs.is_unlocked(id) else LumiStyle.LOCKED_NAME)
 
 
 func _clear_editor() -> void:
@@ -408,7 +417,7 @@ func _page_preset(step: int) -> void:
 func _try_preset(id: String) -> void:
 	_preset_at = maxi(0,LumiStyle.preset_ids().find(id))
 	if is_instance_valid(_preset_title):
-		_preset_title.text = tr(str(Designs.def(id).get("name",id)))
+		_preset_title.text = _design_name(id)
 		_preset_title.disabled = not Designs.is_unlocked(id)
 	if not Designs.is_unlocked(id):
 		_end_trial()
@@ -445,11 +454,11 @@ func _build_presets() -> void:
 	nav.add_child(HoloFrame.step_button(1,tr("Next design"),_page_preset))
 	_preset_at = maxi(0,LumiStyle.preset_ids().find(str(edit.get("bonus",""))))
 	var current_id := LumiStyle.preset_ids()[_preset_at]
-	_preset_title.text = tr(str(Designs.def(current_id).get("name",current_id)))
+	_preset_title.text = _design_name(current_id)
 	_preset_title.disabled = not Designs.is_unlocked(current_id)
 	for id: String in LumiStyle.preset_ids():
 		var unlocked: bool = Designs.is_unlocked(id)
-		var nm: String = tr(str(Designs.def(id).get("name", id)))
+		var nm: String = _design_name(id)
 		var sub: String = tr(str(Designs.def(id).get("tagline", ""))) if unlocked else Designs.unlock_text(id)
 		var on: bool = unlocked and LumiStyle.same(edit, LumiStyle.preset(id))
 		if not unlocked:
@@ -625,7 +634,7 @@ func _build_bonus() -> void:
 		var unlocked: bool = Designs.is_unlocked(id)
 		var on: bool = str(edit["bonus"]) == id
 		var sub: String = Designs.buff_text(id) if unlocked else (tr("Locked: %s") % Designs.unlock_text(id))
-		var b := _row_btn(tr(str(Designs.def(id).get("name", id))), sub, PatchModel.glow_of(id) if unlocked else UITheme.MUTED, on, not unlocked)
+		var b := _row_btn(_design_name(id), sub, PatchModel.glow_of(id) if unlocked else UITheme.MUTED, on, not unlocked)
 		b.pressed.connect(func() -> void:
 			if not Designs.is_unlocked(id):
 				_locked_feedback(Designs.unlock_text(id), Designs.progress(id))

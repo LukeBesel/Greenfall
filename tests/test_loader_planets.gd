@@ -144,13 +144,11 @@ func test_lumi_keeps_scooping_while_actual_load_progress_waits() -> void:
 	assert_eq(s, 1.0)
 
 
-func test_title_descends_past_the_pod_and_loops_without_a_cut() -> void:
+func test_title_descends_to_lumi_and_loops_without_a_cut() -> void:
 	var high := TitleCinematic.camera_pose(0.0)
 	var close := TitleCinematic.camera_pose(TitleCinematic.CLOSE)
-	assert_gt(high.origin.y, 10.0)
+	assert_gt(high.origin.y, 8.0)
 	assert_lt(close.origin.y, 2.5)
-	var pod := TitleCinematic.POD_AT + Vector3.UP
-	var min_pod_distance := INF
 	var prev := high
 	var max_step := 0.0
 	var max_angle := 0.0
@@ -158,14 +156,36 @@ func test_title_descends_past_the_pod_and_loops_without_a_cut() -> void:
 		var now := TitleCinematic.camera_pose(i / 30.0)
 		max_step = maxf(max_step, prev.origin.distance_to(now.origin))
 		max_angle = maxf(max_angle, prev.basis.get_rotation_quaternion().angle_to(now.basis.get_rotation_quaternion()))
-		min_pod_distance = minf(min_pod_distance, now.origin.distance_to(pod))
 		prev = now
-	assert_lt(min_pod_distance, 9.5)
 	assert_lt(max_step, 0.11, "no jumps at the close pass or loop seam")
 	assert_lt(max_angle, deg_to_rad(1.0), "the gaze also moves continuously")
 	assert_true(prev.is_equal_approx(high))
 	assert_true(TitleCinematic.camera_pose(2.0, true).is_equal_approx(close))
 	assert_true(TitleCinematic.camera_pose(52.0, true).is_equal_approx(close))
+
+
+## Lumi is on the title for the whole loop, right of the menu, on 16:9 and 16:10; so is Juno,
+## who keeps clear of the big title; and the pod stands in the close picture.
+func test_title_keeps_lumi_and_juno_in_the_picture() -> void:
+	var up := tan(deg_to_rad(21.0))  # half of the title camera's 42 degree field of view
+	var juno_at := Vector3(0.0, 0.32, 0.0) + Basis(Vector3.UP, TitleCinematic.FACE) * GlimBot.FOLLOW_OFFSET
+	for aspect: float in [16.0 / 9.0, 16.0 / 10.0]:
+		for i: int in int(TitleCinematic.LOOP * 4.0):
+			var pose := TitleCinematic.camera_pose(i / 4.0)
+			var lumi := _on_screen(pose, TitleCinematic.LUMI_AT, up, aspect)
+			assert_between(lumi.x, 0.6, 0.85, "Lumi at %.2f s" % (i / 4.0))
+			assert_between(lumi.y, 0.4, 0.75, "Lumi at %.2f s" % (i / 4.0))
+			var juno := _on_screen(pose, juno_at, up, aspect)
+			assert_between(juno.x, 0.54, 0.95, "Juno at %.2f s" % (i / 4.0))
+			assert_between(juno.y, 0.1, 0.75, "Juno at %.2f s" % (i / 4.0))
+		var pod := _on_screen(TitleCinematic.camera_pose(TitleCinematic.CLOSE), TitleCinematic.POD_AT + Vector3.UP, up, aspect)
+		assert_between(pod.x, 0.6, 0.97)
+
+
+## Where a point lands on the screen, 0..1 from the top left.
+func _on_screen(pose: Transform3D, point: Vector3, up: float, aspect: float) -> Vector2:
+	var p := pose.affine_inverse() * point
+	return Vector2(0.5 + p.x / -p.z / (up * aspect) * 0.5, 0.5 - p.y / -p.z / up * 0.5)
 
 
 func test_only_the_first_real_ochre_transfer_gets_the_first_orbit_caption() -> void:

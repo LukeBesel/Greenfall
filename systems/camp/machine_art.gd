@@ -497,13 +497,18 @@ static func pod_service() -> YardArt.Kit:
 	var body: Color = col("pod", "cart", YardArt.CREAM)
 	var trim: Color = col("pod", "cart_trim", YardArt.TEAL)
 	var cone: Color = col("pod", "cone", YardArt.ORANGE)
-	k.box(Vector3(0.58, 0.62, 0.92), Vector3(0, 0.5, 0), body, Vector3.ZERO, 0.05)
-	k.box(Vector3(0.66, 0.07, 1.0), Vector3(0, 0.845, 0), trim, Vector3.ZERO, 0.025)
-	k.box(Vector3(0.62, 0.06, 0.96), Vector3(0, 0.2, 0), trim.darkened(0.2), Vector3.ZERO, 0.02)
+	k.box(Vector3(0.58, 0.62, 0.92), Vector3(0, 0.5, 0), body, Vector3.ZERO, 0.012)
+	k.box(Vector3(0.66, 0.07, 1.0), Vector3(0, 0.845, 0), trim, Vector3.ZERO, 0.01)
+	k.box(Vector3(0.62, 0.06, 0.96), Vector3(0, 0.2, 0), trim.darkened(0.2), Vector3.ZERO, 0.008)
 	k.hazard(Vector3(0.05, 0.1, 0.94), Vector3(-0.3, 0.22, 0))
-	for i: int in 3:
-		k.box(Vector3(0.03, 0.15, 0.8), Vector3(-0.295, 0.33 + i * 0.18, 0), YardArt.ORANGE.lightened(0.12), Vector3.ZERO, 0.012)
-		k.box(Vector3(0.03, 0.025, 0.3), Vector3(-0.32, 0.35 + i * 0.18, 0), YardArt.STEEL, Vector3.ZERO, 0.008)
+	for i: int in 3:  # drawers with a gap round them, a pull and two worn screws each
+		var y: float = 0.33 + i * 0.18
+		k.box(Vector3(0.012, 0.165, 0.83), Vector3(-0.287, y, 0), YardArt.DARK)
+		k.box(Vector3(0.024, 0.15, 0.81), Vector3(-0.297, y, 0), body.lightened(0.07 * i), Vector3(0, 0.6 * (i - 1), 0))
+		k.box(Vector3(0.022, 0.018, 0.34), Vector3(-0.322, y + 0.03, 0), YardArt.STEEL)
+		for z: float in [-0.36, 0.36]:
+			k.bolt(Vector3(-0.309, y, z), Vector3.LEFT, YardArt.STEEL, 0.008)
+	k.box(Vector3(0.008, 0.035, 0.82), Vector3(-0.31, 0.785, 0), cone)  # one faded service band
 	for x: float in [-0.22, 0.22]:
 		for z: float in [-0.36, 0.36]:
 			k.cyl(0.09, 0.06, Vector3(x, 0.09, z), YardArt.RUBBER, Vector3(90, 0, 0), 0.02, 12)
@@ -512,17 +517,17 @@ static func pod_service() -> YardArt.Kit:
 	for z: float in [-0.4, 0.4]:
 		k.pipe(Vector3(0.24, 0.6, z), Vector3(0.3, 0.75, z), 0.018, YardArt.STEEL, false)
 	# On top: a red toolbox, a spanner, a coil of cable, a work lamp on a stalk.
-	k.box(Vector3(0.24, 0.17, 0.4), Vector3(0.08, 0.965, 0.22), YardArt.RED, Vector3(0, 8, 0), 0.03)
+	k.box(Vector3(0.24, 0.17, 0.4), Vector3(0.08, 0.965, 0.22), YardArt.RED, Vector3(0, 8, 0), 0.01)
 	k.box(Vector3(0.05, 0.03, 0.2), Vector3(0.08, 1.065, 0.22), YardArt.GUNMETAL, Vector3(0, 8, 0), 0.01)
 	k.box(Vector3(0.05, 0.02, 0.3), Vector3(-0.1, 0.89, -0.2), YardArt.STEEL, Vector3(0, 30, 0), 0.006)
 	k.cyl(0.05, 0.02, Vector3(-0.17, 0.89, -0.32), YardArt.STEEL, Vector3.ZERO, 0.005, 8)
-	k.cyl(0.11, 0.07, Vector3(0.12, 0.915, -0.26), YardArt.ORANGE, Vector3.ZERO, 0.02, 14)
+	k.cyl(0.11, 0.07, Vector3(0.12, 0.915, -0.26), YardArt.RUBBER, Vector3.ZERO, 0.02, 14)
 	k.cyl(0.06, 0.075, Vector3(0.12, 0.915, -0.26), YardArt.DARK, Vector3.ZERO, 0.012, 10)
 	k.pipe(Vector3(0.22, 0.88, 0.42), Vector3(0.22, 1.75, 0.42), 0.022, trim, false)
-	k.cyl(0.1, 0.13, Vector3(0.14, 1.76, 0.42), YardArt.ORANGE, Vector3(0, 0, 65), -1.0, 14, "paint", 0.05)
+	k.cyl(0.1, 0.13, Vector3(0.14, 1.76, 0.42), trim, Vector3(0, 0, 65), -1.0, 14, "paint", 0.05)
 	k.glow_cyl(0.075, 0.02, Vector3(0.075, 1.73, 0.42), YardArt.WARM, Vector3(0, 0, 65))
 	k.light(Vector3(-0.5, 1.5, 0.42), YardArt.WARM, 0.8, 4.0)
-	k.cable([Vector3(-0.1, 0.9, -0.3), Vector3(-0.4, 0.5, -0.5), Vector3(-0.7, 0.04, -0.7), Vector3(-1.3, 0.04, -0.5), Vector3(-1.9, 0.04, -0.75)], 0.022, YardArt.ORANGE)
+	k.cable([Vector3(-0.1, 0.9, -0.3), Vector3(-0.4, 0.5, -0.5), Vector3(-0.7, 0.04, -0.7), Vector3(-1.3, 0.04, -0.5), Vector3(-1.9, 0.04, -0.75)], 0.016, YardArt.RUBBER)
 	# Three cones round the work area.
 	for c: Vector3 in [Vector3(-0.9, 0, 0.9), Vector3(-0.2, 0, -1.25), Vector3(0.75, 0, 0.95)]:
 		k.box(Vector3(0.3, 0.035, 0.3), c + Vector3(0, 0.018, 0), YardArt.DARK, Vector3.ZERO, 0.012)

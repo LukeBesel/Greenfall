@@ -33,7 +33,7 @@ func test_materialize_is_deterministic_and_matches_junk() -> void:
 	for pid: int in pids:
 		assert_eq(_field.hex_at(_field.piece_pos[pid]) in _field.hexes_near(_field.hex_center(_cell), 1), true)
 		var alt: float = _field.piece_pos[pid].length() - (_grid.radius_m + _terrain.height(_field.piece_pos[pid].normalized()))
-		assert_true(alt > -0.5 and alt < 2.0, "pieces sit on the ground (alt %.2f)" % alt)
+		assert_true(alt > -0.5 and alt < 4.5, "pieces sit on the ground or on a heap (alt %.2f)" % alt)
 
 
 func test_scoop_target_in_front_on_the_sphere() -> void:

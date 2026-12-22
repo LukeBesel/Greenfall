@@ -54,6 +54,8 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	if Loader.busy():  # comes in with the menu, never through the loading picture
+		return
 	var id: String = Tunes.now_playing()
 	if id != _id:
 		_id = id
