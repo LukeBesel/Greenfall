@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Review the deformed lid, side folds and seal on barrel 03. Check the lead’s decisions before slot 21.
+**Next step** — Check the corroded inner wall of barrel 02 and run the day and night checks. Check the lead’s review before slot 21.
 
 ## Production art
 
@@ -9,6 +9,8 @@ The lead approved slots 1–10 in `1f6c7e50f`. The shared material fix below fol
 [Blender material study](bakeoff/codex/production/litter_studio.png) · [In game by day](bakeoff/codex/production/verdance_day.png) · [At night](bakeoff/codex/production/verdance_night.png) · [Closer view](bakeoff/codex/production/verdance_near.png)
 
 **Handoff** — Use the **Mesh** links for Godot 4.7.2 MultiMesh. These are ArrayMeshes with six reduced levels, matching shadow meshes and one [shared material](../assets/litter/litter.tres). The GLBs are the source meshes for interchange. All listed litter GLBs passed Khronos validation with zero errors or warnings. Use one version of each piece. If loading a GLB directly, assign the shared material.
+
+**Model IDs** — Register the litter meshes under distinct keys such as `litter_barrel_03`. The vendor catalog already uses `barrel_03` and `Barrel_01`. Keep the source paths and old save IDs intact.
 
 **Atlas** — Keep [color](../assets/litter/litter_color.png), [normal](../assets/litter/litter_normal.png) and [ORM](../assets/litter/litter_orm.png) beside the GLBs. The three 2048² maps share four columns and eight rows, filled left to right from the top. Each 512 × 256 slot has six pixels of edge padding on every side. ORM packs occlusion in red, roughness in green and metalness in blue. All litter pieces use one mesh, one surface, metres, Y up and a ground pivot. These are scoopable visuals. They have no static colliders.
 
@@ -37,7 +39,7 @@ Each Game view uses the Verdance camera at 7.25 m, −0.27 rad and 62° vertical
 | Cracked tyre · ruptured casing | [tyre_03.glb](../assets/litter/tyre_03.glb) · [Mesh](../assets/litter/tyre_03.res) | 792 | 2K · slot 12 | [Game](bakeoff/codex/production/tyre_03_game.jpg) · [Detail](bakeoff/codex/production/tyre_03_detail.jpg) | Split reads best facing the player | READY FOR REVIEW |
 | Rusted barrel · dented teal | [barrel_01.glb](../assets/litter/barrel_01.glb) · [Mesh](../assets/litter/barrel_01.res) | 800 | 2K · slot 13 | [Game](bakeoff/codex/production/barrel_01_game.jpg) · [Detail](bakeoff/codex/production/barrel_01_detail.jpg) | Lid plugs flatten in the far band | READY FOR REVIEW |
 | Rusted barrel · ruptured red | [barrel_02.glb](../assets/litter/barrel_02.glb) · [Mesh](../assets/litter/barrel_02.res) | 800 | 2K · slot 14 | [Game](bakeoff/codex/production/barrel_02_game.jpg) · [Detail](bakeoff/codex/production/barrel_02_detail.jpg) | Model rests on its side. Avoid extra tilt | READY FOR REVIEW |
-| Rusted barrel · oil-stained ochre | [barrel_03.glb](../assets/litter/barrel_03.glb) · [Mesh](../assets/litter/barrel_03.res) | 796 | 2K · slot 15 | [Game](bakeoff/codex/production/barrel_03_game.jpg) · [Detail](bakeoff/codex/production/barrel_03_detail.jpg) · [Scale](bakeoff/codex/production/scale_15.jpg) · [Group](bakeoff/codex/production/scale_15_detail.jpg) | Crushed to 0.62 m tall | READY FOR REVIEW |
+| Rusted barrel · oil-stained ochre | [barrel_03.glb](../assets/litter/barrel_03.glb) · [Mesh](../assets/litter/barrel_03.res) | 800 | 2K · slot 15 | [Game](bakeoff/codex/production/barrel_03_game.jpg) · [Detail](bakeoff/codex/production/barrel_03_detail.jpg) · [Scale](bakeoff/codex/production/scale_15.jpg) · [Group](bakeoff/codex/production/scale_15_detail.jpg) | Use a distinct key. The vendor catalog already has barrel_03 | READY FOR REVIEW |
 | Wet cardboard · collapsed parcel | [cardboard_01.glb](../assets/litter/cardboard_01.glb) · [Mesh](../assets/litter/cardboard_01.res) | 736 | 2K · slot 16 | [Game](bakeoff/codex/production/cardboard_01_game.jpg) · [Detail](bakeoff/codex/production/cardboard_01_detail.jpg) | Loose tape is visible only up close | READY FOR REVIEW |
 | Wet cardboard · soaked layers | [cardboard_02.glb](../assets/litter/cardboard_02.glb) · [Mesh](../assets/litter/cardboard_02.res) | 728 | 2K · slot 17 | [Game](bakeoff/codex/production/cardboard_02_game.jpg) · [Detail](bakeoff/codex/production/cardboard_02_detail.jpg) | Low profile. Preserve the street height | READY FOR REVIEW |
 | Wet cardboard · open carton | [cardboard_03.glb](../assets/litter/cardboard_03.glb) · [Mesh](../assets/litter/cardboard_03.res) | 740 | 2K · slot 18 | [Game](bakeoff/codex/production/cardboard_03_game.jpg) · [Detail](bakeoff/codex/production/cardboard_03_detail.jpg) | Thin flap. Keep upright in loose litter | READY FOR REVIEW |
