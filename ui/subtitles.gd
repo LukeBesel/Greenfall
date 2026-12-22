@@ -56,6 +56,7 @@ const TOAST_MAX_QUEUE: int = 6
 const STALE_S: Dictionary = {1: 45.0, 0: 20.0, -1: 12.0}  # [v4calm] was {0: 25, -1: 40}; [guide] a hint or "goal done" line held back 45 s by the pace is stale too
 const INFO_STYLE := {"prio": 0, "col": Color(0.95, 0.94, 0.9)}
 const TOAST_KINDS: Dictionary = {
+	"warn": {"prio": 2, "col": Color(1.0, 0.86, 0.6)},  # goes next, see WARNINGS
 	"story": {"prio": 2, "col": Color(1.0, 0.86, 0.6)},
 	"goal": {"prio": 1, "col": Color(0.7, 0.93, 1.0)},
 	"level": {"prio": 1, "col": Color(0.72, 1.0, 0.85)},
@@ -69,6 +70,19 @@ const TOAST_KINDS: Dictionary = {
 	"reward": {"prio": -1, "col": Color(0.88, 0.88, 0.85)},  # [v4calm] cut (CUT_KINDS)
 	"tip": {"prio": 1, "col": Color(0.78, 1.0, 0.78)},  # [v4calm] same as hint
 }
+
+## Messages the player has to act on, by their English text, with the check that they still hold
+## (_still_true). They arrive as info, hint or story like any other line, and used to wait behind the
+## rest of a burst until they were dropped. A sender may also use the kind "warn" itself.
+const WARNINGS: Dictionary = {
+	"%s is stuck in sand! Open Juno’s map and walk to Help.": "stuck",
+	"%s is stuck in mud! Open Juno’s map and walk to Help.": "stuck",
+	"%s has the hiccups. Walk over and press {interact}.": "hiccup",
+	"Hot casing. Ease off boost or cross clean ground. Fit an Air Conditioner at the workbench.": "climate",
+	"Frost building. Boost to warm up or cross clean ground. Fit a Heater at the workbench.": "climate",
+}
+## A warning without a check of its own is dropped after this long.
+const WARN_STALE_S: float = 45.0
 
 const SPEAKERS: Dictionary = {
 	"": {"tag": "", "tag_col": Color(1, 1, 1), "col": Color(0.95, 0.94, 0.9)},
@@ -237,11 +251,48 @@ static func pace_wait(q: Dictionary, starts: Array[float], last_hint: float, now
 	for t: float in starts:
 		if now - t < PACE_WINDOW_S:
 			inside.append(t)
-	if inside.size() >= PACE_MAX:
-		wait = inside[inside.size() - PACE_MAX] + PACE_WINDOW_S - now
+	# One warning may start on top of a full window: a hot casing stalls long before the window ends.
+	var most: int = PACE_MAX + (1 if is_warning(q) else 0)
+	if inside.size() >= most:
+		wait = inside[inside.size() - most] + PACE_WINDOW_S - now
 	if str(q.get("speaker", "")).substr(6) in HINT_KINDS:
 		wait = maxf(wait, last_hint + HINT_GAP_S - now)
 	return maxf(wait, 0.0)
+
+
+static func is_warning(q: Dictionary) -> bool:
+	return str(q.get("speaker", "")) == "toast:warn"
+
+
+## The check for a known warning ("" for any other line), whatever the language and the robot's name.
+static func warning_check(text: String) -> String:
+	for source: String in WARNINGS:
+		var parts: PackedStringArray = Tutorial.glyphs(TranslationServer.translate(source)).split("%s")
+		if text == parts[0] or (parts.size() == 2 and text.length() > parts[0].length() + parts[1].length() \
+				and text.begins_with(parts[0]) and text.ends_with(parts[1])):
+			return WARNINGS[source]
+	return ""
+
+
+## Whether a waiting warning still holds. With no world to ask (or no check) it does, until WARN_STALE_S.
+func _still_true(q: Dictionary) -> bool:
+	match str(q.get("check", "")):
+		"stuck":
+			var orbit: Node = world.get("orbit") if world else null
+			var crews: Node = orbit.get("crews") if orbit else null
+			var crew: Node = crews.get("crew") if crews else null
+			if crew:
+				var lost: Dictionary = crew.get("rescue")
+				return not lost.is_empty() and str(lost.get("name", "")) in str(q["text"])
+		"hiccup":
+			var events: Node = world.get("events") if world else null
+			if events:
+				return str((events.get("active") as Dictionary).get("id", "")) == "robot_hiccup"
+		"climate":
+			var lumi: Node = world.get("patch") if world else null
+			if lumi:
+				return lumi.get("thermal").needs_gauge()
+	return _clock - float(q.get("t", _clock)) <= WARN_STALE_S
 
 
 ## [v4calm] Seconds of empty bar after a line before the next one: a short beat between spoken
@@ -774,7 +825,10 @@ func queue_toast(text: String, kind: String = "info") -> void:
 			return
 	# Merge and expire whole notices. Splitting before a merge left old
 	# numbers in the tail, even when the first page had been updated.
-	_enqueue([{"text": text, "speaker": "toast:" + kind, "last": true, "prio": prio, "t": _clock, "key": key}])
+	var item := {"text": text, "speaker": "toast:" + kind, "last": true, "prio": prio, "t": _clock, "key": key}
+	if kind == "warn":
+		item["check"] = warning_check(text)
+	_enqueue([item])
 	# Too many toasts waiting: the lowest-value, oldest go (story is kept).
 	var n: int = 0
 	for q: Dictionary in _queue:
@@ -800,6 +854,8 @@ static func toast_kind(text: String, kind: String) -> String:
 			return "achievement"
 		if text.begins_with(TranslationServer.translate("New sighting: %s. It's in the Codex now.").get_slice("%", 0)) or text.begins_with("New sighting"):
 			return "low"
+		if warning_check(text) != "":
+			return "warn"
 	return kind if TOAST_KINDS.has(kind) else "info"
 
 
@@ -810,6 +866,7 @@ static func merge_key(text: String) -> String:
 
 
 ## Inserts after everything of the same or higher priority (stable), never before the line on screen.
+## A warning goes before all but other warnings and the rest of the message on screen.
 func _enqueue(items: Array[Dictionary]) -> void:
 	if items.is_empty():
 		return
@@ -818,9 +875,12 @@ func _enqueue(items: Array[Dictionary]) -> void:
 	if visible and not _under_screen and _is_low() and int(items[0]["prio"]) >= 3:
 		items[0]["film_cue"] = true
 	var prio: int = int(items[0]["prio"])
+	var warning := is_warning(items[0])
 	var at: int = _queue.size()
 	for k: int in _queue.size():
-		if int(_queue[k]["prio"]) < prio:
+		if is_warning(_queue[k]):
+			continue
+		if (warning and is_start(_queue[k])) or (not warning and int(_queue[k]["prio"]) < prio):
 			at = k
 			break
 	for i: int in items.size():
@@ -912,6 +972,10 @@ func _next() -> void:
 	if is_start(head) and int(head.get("prio", 3)) < 2 and STALE_S.has(int(head["prio"])) and _clock - float(head.get("head_t", head.get("t", _clock))) > float(STALE_S[int(head["prio"])]):
 		_queue.pop_front()
 		_next()  # waited too long; it no longer matters
+		return
+	if is_warning(head) and is_start(head) and not _still_true(head):
+		_queue.pop_front()
+		_next()  # the robot is free, the casing is cool: nothing to say
 		return
 	# A purchase can queue lines synchronously while the Bot Bay hides both layers.
 	# Only a visible bar over a hidden HUD gets the cinematic timing.

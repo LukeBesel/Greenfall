@@ -1,14 +1,15 @@
 # Lead board (22 Dec 2026)
 
 **NEEDS FROM LUCAS**
-- Before any paid release: seven songs were made on Suno's free plan, which does not allow commercial use (audio/songs/README.md lists them). Remake them on a paid plan, pick replacements, or launch with only the game's own 11 songs, which our scripts composed without samples (docs/steam/music_rights.json). Nothing else waits on this.
+- Nothing right now.
 
-**Before Steam is connected**
+**Before the game is sold on Steam**
+- Seven songs were made on Suno's free plan, which does not allow commercial use (audio/songs/README.md, docs/steam/music_rights.json). Lucas, 22 Dec: keep using them for now. Before the game is sold: remake them on a paid plan, replace them, or launch with only our own 11 songs.
 - Two Steam accounts on one computer share the same save folder, so their saves can end up in each other's cloud (steam/steam_cloud.gd has no owner check; study: branch fable/verdance-F161-4f5366d, docs/fable/F164.md). Give each account its own save folder when the Steam extension goes in. Nobody can hit this today: the game ships without Steam.
 
 **In progress:** launch push with helpers, each on its own files.
 
-**Exact next step:** review and merge the three running helpers (speed round two, scripted walks, full playthrough to the ending), then the macOS build.
+**Exact next step:** merge the running helpers as they report: first launch of the exported app (systems/shader_preheat.gd), pacing (data prices, docs/PACING.md), art slots 11 to 30 in streets and piles, scrap beetles, painted orders, controls and river loads. Then the full test suite, a new macOS build with a timed first launch, and speed (steady 60 FPS).
 
 **Done on 22 Dec**
 1. About 150 fixes from old branches; docs and folders tidied; Lumi and Juno stay as they are in the game (Lucas chose option A).
