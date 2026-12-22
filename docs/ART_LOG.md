@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Check lead decisions on the ten pending pieces. Fix any requested changes first, then finish the updated bag_03 import and renders. Hold new assets until a review slot opens.
+**Next step** — Check lead decisions on the ten pending pieces. Fix any requested changes first, then finish the updated tyre_01 import and renders. Hold new assets until a review slot opens.
 
 ## Production art
 
@@ -18,7 +18,7 @@ Original, unbranded meshes in metres with Y up and one surface each. Use the sam
 | Plastic bottle · amber cap | [bottle_03.glb](../assets/litter/bottle_03.glb) | 796 | 2K · slot 6 | [Game](bakeoff/codex/production/bottle_03_game.png) · [Detail](bakeoff/codex/production/bottle_03_detail.png) | Small at distance | READY FOR REVIEW |
 | Torn bag · can | [bag_01.glb](../assets/litter/bag_01.glb) | 783 | 2K · slot 7 | [Game](bakeoff/codex/production/bag_01_game.png) · [Detail](bakeoff/codex/production/bag_01_detail.png) | Thin film uses two-sided shading | READY FOR REVIEW |
 | Torn bag · bottle | [bag_02.glb](../assets/litter/bag_02.glb) | 773 | 2K · slot 8 | [Game](bakeoff/codex/production/bag_02_game.png) · [Detail](bakeoff/codex/production/bag_02_detail.png) | Thin film uses two-sided shading | READY FOR REVIEW |
-| Torn bag · cup | [bag_03.glb](../assets/litter/bag_03.glb) | 792 | 2K · slot 9 | [Game](bakeoff/codex/production/bag_03_game.png) · [Detail](bakeoff/codex/production/bag_03_detail.png) | Check on terrain | READY FOR REVIEW |
+| Torn bag · cup | [bag_03.glb](../assets/litter/bag_03.glb) | 783 | 2K · slot 9 | [Game](bakeoff/codex/production/bag_03_game.png) · [Detail](bakeoff/codex/production/bag_03_detail.png) | Thin film uses two-sided shading | READY FOR REVIEW |
 | Cracked tyre · split sidewall | [tyre_01.glb](../assets/litter/tyre_01.glb) | 768 | 2K · slot 10 | [Game](bakeoff/codex/production/tyre_01_game.png) · [Detail](bakeoff/codex/production/tyre_01_detail.png) · [Scale](bakeoff/codex/production/scale_10.png) | Check on terrain | READY FOR REVIEW |
 
 ## Closed character tests
