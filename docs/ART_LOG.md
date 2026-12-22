@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Check Drip’s four tank fittings, fill indicator and nozzle clearances for slot 42. Then Parts Finder, Multibot and Skimmer.
+**Next step** — Check the rearward mast adjustment on Parts Finder at full lift for slot 43. Then Multibot and Skimmer.
 
 ## Production art
 
@@ -198,6 +198,7 @@ The donor bonnet has a faded double stripe on one half and a riveted repair on t
 | Job | Body library | Near, assembled¹ | Far | Gameplay | Status |
 |---|---|---:|---:|---|---|
 | Seedling | [seedling.glb](../assets/helpers/seedling.glb) · 4,092 stored | 10,482 / 11,032 / 11,130 / 13,290 | 572 / 596 | [Verdance](bakeoff/codex/production/seedling41_lane.jpg) · [Detail](bakeoff/codex/production/seedling41_shop.jpg) | READY FOR REVIEW |
+| Drip | [drip.glb](../assets/helpers/drip.glb) · 15,272 stored | 10,532 / 11,002 / 11,208 / 13,556 | 572 / 596 | [Verdance](bakeoff/codex/production/drip42_lane.jpg) · [Detail](bakeoff/codex/production/drip42_shop.jpg) | READY FOR REVIEW |
 
 ¹ Restored, Salvage, Modern, Hover. Same open-eye counting method as Scoopie. All these helpers reuse its 2,048² crew colour, normal and ORM atlas. The game shots are crops at native resolution from a live Verdance session with the proposed meshes temporarily attached to the existing rigs. I checked the regular follow camera at 62° vertical, 7.25 m arm and −0.27 rad pitch. The lead still has to connect the art.
 
@@ -206,6 +207,16 @@ The donor bonnet has a faded double stripe on one half and a riveted repair on t
 **Distance switch** — The live role attachments created with `_mi` and `_rod` can stay visible beyond the worker’s 34 m cutoff. I tested giving those meshes the same visibility end and 3 m margin as `_wpart`. Set that before any shadow-only early exit. This removes 384–1,288 unnecessary triangles per distant unit. Keep the existing face and lamp behaviour.
 
 **Seedling** — `sc_body_seedling` adds a raised seed drum mount, a graduated inspection slot, band latches and a chute collar. The sprout and SEEDS stencil are the game’s. Checked all 107 captured poses on each finish, including the overhead throw. No moving part hit the new fittings. No role socket moves.
+
+**Drip** — Choose `sc_body_drip_restored` (3,854 triangles), `_salvage` (3,878), `_modern` (3,838) or `_hover` (3,702). The four pressure fittings share the tank’s body pivot. Keep the moving level, gauge and spray effect. I checked the [live fill indicators](bakeoff/codex/production/drip42_fill.jpg) at settings of 24%, 57% and 98% on all four versions. The added round pressure dial is a fixed part.
+
+**Hose clearance for the lead** — The original cable and nozzle cross the lift and visor. These are the body-local points I tested in metres. Keep the original tank end, radius and material. Change the other two cable points and apply the last column to all front nozzle pieces and `nozzle_point`. Hover needs no change. These offsets hide part of the hose inside the body. I checked the reroute on screen and in a sweep of 107 captured poses and 318 intermediate poses per wheeled look.
+
+| Finish | Cable control | Cable end | Nozzle translation |
+|---|---|---|---|
+| Restored | (.30, .60, .10) | (.24, .49, −.41) | (0, −.13, .03) |
+| Salvage | (−.30, .50, .10) | (−.24, .49, −.41) | (.07, −.11, −.05) |
+| Modern | (.30, .60, .10) | (.24, .49, −.41) | (−.05, −.15, −.07) |
 
 ## Haul Bug · current game, for the lead
 
