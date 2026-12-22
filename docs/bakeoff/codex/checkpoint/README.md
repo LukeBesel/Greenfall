@@ -1,20 +1,22 @@
 # Planet 1 art in progress
 
-These are original, editable mesh and material sources. Keep them out of the game importer. The approval queue is in [the art log](../../../ART_LOG.md). Nothing here is submitted for review.
+These are original, editable mesh and material sources. Keep them out of the game importer. The approval queue is in [the art log](../../../ART_LOG.md). Source files here do not count as separate submissions.
 
 ## Editable sources and remaining work
 
-Recheck the lead’s current assets and mount points before export. The last check used Godot 4.7.2. Keep the existing in-game Lumi and Juno unchanged. All five submitted workers and the other two approved workers use the crew atlas. Keep that atlas independent of the yard machines.
+Recheck the lead’s current assets and mount points before export. The last check used Godot 4.7.2. Keep the existing in-game Lumi and Juno unchanged. All seven approved workers use the crew atlas. Keep that atlas independent of the yard machines.
 
 | Source folder | What to reopen | Status and integration |
 |---|---|---|
 | [workbench](workbench/README.md) | Five near meshes plus five matching far meshes | Submitted in slot 46. Retain the repair animation. The source includes the revised far drawer pulls. |
 | [bay](bay/README.md) | Shell, pad, switched indicators and a far assembly | Submitted in slot 47. The source includes the raised plate, service hardware and lamp details. See the placement checks in the log. |
-| [incinerator](incinerator/README.md) | Twenty shared parts covering five chest drop-off tiers | Bake the powered surfaces. Check the throw and press in-game. Preserve the feed event, audio and light timing. |
-| [shop](shop/README.md) | Display, entrance, interior, pavement and apartment | Complete the shared building textures. Check joined rows in the game for both growth states. |
+| [incinerator](incinerator/README.md) | Twenty shared parts covering five chest drop-off tiers | Submitted in slot 48. Retain the live mouth, ram and intake events. See the tested lift path and light comparison. |
+| [charger](charger/README.md) | Deck, coil post and signal cap at three levels of detail | Submitted in slot 49. Retain the point light, charge field and label. Keep only the post solid. |
+| [signal](signal/README.md) | Four mast levels, four Low, four far and two optional signs | Submitted in slot 50. Leave the pulse, data-controlled sign and interaction volume with the game. |
+| [shop](shop/README.md) | Display, entrance, interior, pavement and apartment | The display bay and 2K building sheet are in slot 51. Test the doorway beside that bay and keep the shop on the existing street grid. |
 | [factory](factory/README.md) | Mill window and freight door | Use the same building sheet. Verify against the current factory wall grid and windows. |
 
-The five landing yard machines have priority over the building drafts. After the first three, match the level-three recharge pad and coil at `Outpost.CHARGER` in `automation/outpost.gd` and the live `YardArt.signal_tower` tiers. Check the lead’s latest station names before starting.
+All five yard machines share the same textures. The building studies need a separate shared trim sheet and must replace existing surfaces. Preserve the original openings and the current building count. Keep each far mesh below 600 triangles.
 
 ## How to read the mesh files
 
@@ -35,4 +37,4 @@ For the yard use one shared sheet for the five machines. The geometry separates 
 
 The building material study is in `quay_fields.npz`. The ten existing fields have one six-channel uint8 array named `FIELD_rgborm` containing sRGB plus linear occlusion, roughness and metallic, and a signed 16-bit `FIELD_relief` array in micrometres. Bake normals from height in metres before packing. Each field covers 3 m. Allow 12 px of dilated padding inside each edge. Brick is 1,000 px across before padding. The others are 488 px.
 
-For the planned 2,048² trim sheet, use four 512 px columns. Brick fills the upper left two columns over the first two rows. Limestone and plaster finish row one. Paint and timber finish row two. Row three is paving, floor, iron and bronze. Row four is leaf, stem, glass and fittings. **Leaf, stem and glass are missing.** Test the tint multipliers, texture repeats, UV seams, normals and alpha ordering on adjacent pieces before considering an export.
+The finished 2,048² sheet uses four columns of 512 px. Brick fills the left half of the first two rows. The right half holds limestone and plaster above paint and timber. Row three contains paving, floor, iron and bronze. Row four contains leaf, stem, glass and fittings. The first three fields on that row are in `quay_extra.npz`, with the same encoding. Keep mass colour and contact shading in linear vertex colours. The material references in each GLB import enable this in Godot. The generated model and the shared files in [assets/buildings](../../../../assets/buildings/) are the runtime copies. Keep the editable archives here.
