@@ -1,8 +1,24 @@
 # Art log
 
-**Next step** — Resume slot 46 from the [workbench sources](bakeoff/codex/checkpoint/workbench/README.md). Recheck `YardArt.dress_bench` on the latest lead branch, then map the five near parts and five matching far parts onto one shared 2K landing yard atlas. Test the repair sequence and both lamp positions in the game before submitting the model and its follow-camera views.
+**Next step** — Submit slot 47, the [Bot Bay](bakeoff/codex/checkpoint/bay/README.md). Check the empty workshop, the live build light and its four-second shutoff, the order sign and both rollout paths on the yard atlas, then attach game-camera views. The chest incinerator, charger and signal tower follow.
 
-## 22 December 2026 · Art handoff
+## Landing yard · slots 46–50
+
+**Handoff after 46** — The lead approved slots 1–40. The five helpers and this workbench are ready for review. The [Bot Bay](bakeoff/codex/checkpoint/bay/README.md) and [five incinerator tiers](bakeoff/codex/checkpoint/incinerator/README.md) have geometry but still need materials, validation and in-game checks. The charger and signal tower have mesh studies, with export, socket and light tests still to do. The [building studies](bakeoff/codex/checkpoint/README.md) need finished materials and field tests. Nature, decals and model icons follow the remaining buildings and stations. Lumi and Juno are unchanged.
+
+### 46 · Settlers’ workbench · READY FOR REVIEW
+
+[Model](../assets/yard/workbench.glb) · [Before and after repair](bakeoff/codex/production/workbench46_game.jpg) · [Tools, cabinet and lamps](bakeoff/codex/production/workbench46_detail.jpg) · [Distance check](bakeoff/codex/production/workbench46_range.jpg)
+
+The broken bench draws 9,778 triangles near or 648 far. The repaired bench draws 9,134 or 600. The library stores 20,172 triangles including the alternate states and one 12-triangle `BenchSolid-convcolonly` hull. Metres, +Y up, +Z towards the operator, origin at the floor. The glTF validator reported zero errors and warnings.
+
+I inspected both states in a temporary Verdance session with the new meshes fitted to the existing bench. The first pair uses the 62° follow camera, 7.25 m arm and 9.97 m range. The last strip shows the full repaired mesh, the far replacement and the broken far mesh at 25.73 m, enlarged 3×. I adjusted the distant drawers after the first comparison. The repair tween brought the board and drawer back to their sockets, hid the scraps and settled both lights on at 1.15 s. The loose props still have the old straight return path through the cabinet. [Assembly notes and suggested arcs](bakeoff/codex/checkpoint/workbench/README.md) are for the lead. No gameplay code changed.
+
+Keep child 0 and its `yard_bench` metadata. Replace its mesh with `Body`. Keep `Upper` with its sign, `Drawer` at (−0.65, 0.54, 0) once, `Lantern` and `Scraps` under that child. Add `Worn` to the first four names while broken, then `Far` to any name for distance. Hide scraps after repair. Keep the existing lights and use `LanternWorn` for the unlit frames of the flicker. Remove old `kit_state` metadata and material overrides on replaced meshes. Match the `Yard`, `Lamp` and `Pilot` surfaces by name. Use the site's existing collision when integrating.
+
+**Shared yard materials** — Original meshes and procedural surfaces made for Greenfall, using the team's yard dimensions and sockets. No outside assets. The five stations share one 2,048 × 2,048 PBR set with [base colour](../assets/yard/yard_color.png), [tangent normal](../assets/yard/yard_normal.png) and [occlusion, roughness and metalness](../assets/yard/yard_orm.png). Keep the textures beside the GLBs. Godot 4.7.2 imports use `compress/high_quality=false` with mipmaps. Each GLB is a parts library. Mount one state and detail level at a time.
+
+## Earlier checkpoint · 22 December 2026, 21:22 UTC
 
 **Done** — The lead approved and merged slots 1–40, including the 27 litter pieces, large junk, Vision TV, scrap beetle, Scoopie and Haul Bug. Slots 41–45 are pushed and awaiting review. [Seedling, Drip, Parts Finder, Multibot and Skimmer](bakeoff/codex/production/stage45.jpg) share the crew atlas. All five have game-camera views and attachment notes below. No rework requests are open. The in-game Lumi and Juno remain unchanged.
 
