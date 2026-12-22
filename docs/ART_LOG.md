@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Compare the Haul Bug pickup from the front and behind in Verdance, then check Drip’s gauge. Ten pieces await review. Finish the fridge when a slot opens.
+**Next step** — Check Drip’s water gauge from behind, at rest and while watering in Verdance. Ten pieces await review. Finish the fridge when a slot opens.
 
 ## Production art
 
@@ -136,6 +136,12 @@ I staged the existing Restored bots at the Verdance crossing on Low with the 7.2
 **Reproduce** — Use `SphereBales.dress_cargo` with seven bales. Start the eighth lift on tick 88, move at 2.55 m/s from tick 94 and inspect tick 160 at 60 Hz. A load counter alone resets when `Cargo` is absent. In a separate 107-pose check with 7 → 8 → 2 → 6 bales, the tyre cut into a lower bale in 21 samples on each wheeled build.
 
 **For integration** — In a pose test I limited the visual drop at the wheel line to 63 mm, including the tilt contribution at 0.52 m fore/aft and 0.44 m either side. Scaling the body drop and tilt together before positioning `Cargo` cleared the bales in all 107 samples. The current deck still cuts the tyres. The same test with raised wheel wells and the tyres matched to their axles cleared both. This is a measurement for `RobotVisual._animate_worker`. No bot model or gameplay change is included here.
+
+**[Pickup clearance](bakeoff/codex/production/haul_reach.jpg)** — With the current rig, a 46 cm bale lifted from 1.55 m ahead clips the visor on ticks 14–28 at 60 Hz. For a 60 cm bale 170° around the cab, look at the right-hand pair on tick 9. The new path passes outside the cab. These crops use the same Restored model and poses. I changed the transforms in memory for the comparison.
+
+**Animation handoff** — Test `FORK_SEAT = (0, −0.007, −1.385)` in Cargo coordinates. Extend the fork tips 205 mm from their present pivot (Z scale 1.10 → 1.761). In `_reach_bale` use `smoothstep(-1.2, 0.3, from.origin.z)` for `behind`, ±1.10 m for `_reach_side`, and subtract `0.55 * arc * t * behind` on local Z. Keep the existing lift and duration.
+
+I replayed the 13 reach samples offline for 72 headings, distances 1.55 and 2.50 m, bales 1 and 8, Restored and Hover. With the 60 cm test bale aligned to the bot, 475 of 576 approaches had the bale or its strap pass through the visor. The test path cleared the visor on all 576, including the approaches with seven bales already in the bed. On the subsequent lift, the seated strap still meets the current deck. Turning sources, slopes and interpolated frames need a live check.
 
 ## Verdance field check · slots 21–27 and full atlas
 
