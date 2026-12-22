@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Test both scrap beetle meshes for slot 38 against the walk, notice and recoil poses in Godot. Check that each beetle can brighten its own lamps. Scoopie follows.
+**Next step** — Finish Scoopie for slot 39. Check the split bearings under load, the four finishes and the distance swap in Verdance, then hand off Haul Bug.
 
 ## Production art
 
@@ -153,6 +153,22 @@ With 8,400 test pieces across 42 cells, the field and pile code passed 56 buffer
 **For the lead** — Keep both surfaces. Use a separate `MeshInstance3D` for a set that can play visions. Surface 0 is the cabinet. Surface 1 is `Picture`, a 464 × 348 mm quad with UV0 running from (0, 0) at the upper left to (1, 1) at the lower right. Duplicate its material and use `set_surface_override_material(1, copy)` on that instance. Assign the same 4∶3 texture to albedo and emission. Use `EMISSION_OP_MULTIPLY` so the picture keeps its blacks. Clear the override to turn it off. The side-by-side test shares the cabinet and mesh and only the right set gets the override. The test card exists only in the review images. The lead supplies playback and story content.
 
 Godot 4.7.2 verified the UV corners and all ten levels including shadows. I inspected the 7.25 m, 62° vertical FOV, −0.27 rad follow view on worn asphalt, the 30 m proxy and close checks of every level. To select an authored total of at most `n` triangles with the two-surface version of `AssetLib.lite`, request `2 * (n - 2)`. The reducer currently splits the request evenly between surfaces.
+
+## Scrap beetle · slot 38
+
+| Files | Triangles | Follow view | Status |
+|---|---:|---|---|
+| [Near](../assets/critters/beetle/beetle.glb) · [Far](../assets/critters/beetle/beetle_far.glb) | 5,942 / 1,200 | [Rest](bakeoff/codex/production/beetle_game.jpg) · [Walk](bakeoff/codex/production/beetle_walk.jpg) · [Notice](bakeoff/codex/production/beetle_notice.jpg) · [Far at 7.25 m](bakeoff/codex/production/beetle_proxy.jpg) · [At 30 m](bakeoff/codex/production/beetle_far.jpg) | READY FOR REVIEW |
+
+[Bonnet and lamps](bakeoff/codex/production/beetle_detail.jpg) · [Warning](bakeoff/codex/production/beetle_signal.jpg) · [Coils](bakeoff/codex/production/beetle_side.jpg) · [Back](bakeoff/codex/production/beetle_back.jpg) · [Hinges](bakeoff/codex/production/beetle_hinge.jpg) · [Far mesh](bakeoff/codex/production/beetle_budget.jpg) · [Side by side](bakeoff/codex/production/beetle_pair.jpg)
+
+The donor bonnet has a faded double stripe on one half and a riveted repair on the other. Both rigs use the same 2048² [colour](../assets/critters/beetle/beetle_color.png), [normal](../assets/critters/beetle/beetle_normal.png) and [ORM](../assets/critters/beetle/beetle_orm.png) maps. The near rig is 1.607 m long and 1.889 m across the feet. +Y is up, +Z faces Lumi and the scene origin sits on the ground. The existing moving clearance box in `scrap_beetles.gd` remains responsible for fit. There is no static body on the rig.
+
+**Mounting** — Keep `_beetle` as the game's motion root. Put the scene under it at local Y = −0.57 m to cancel the ride height already supplied by `_pose`. `Body` carries ten children on both levels. In order, `Leg1` to `Leg3` are left rear, middle and front, then `Leg4` to `Leg6` are right rear, middle and front. `FeelerL` and `FeelerR` pivot at their sockets. `ShellL` and `ShellR` pivot on the centre hinge. I checked opening them around local Z, negative on the left and positive on the right. The game has no shell opening motion yet.
+
+**Lamp control** — Duplicate `Body` surface 1 (`AmberEyes`) per beetle and set it as a surface override. Put the duplicate into `_eyes` so the game's notice flash affects only that beetle. The two feeler tips share `FeelerLights` on their own surface 1. The metal on surface 0 stays shared.
+
+**Footing for the lead** — I drove both imports through the actual `_pose` in Godot 4.7.2. The stock bump pitch can bury the front feet by 162 mm. The pictures use a tested visual correction. At each unadjusted pose, transform these [four points per shoe](bakeoff/codex/production/beetle_contacts.json) from leg-local to the local ground plane. Subtract the lowest signed height along ground up from the visual child only. Start from the base offset on every tick. This preserves the gameplay position, rotation and clearance box. Over 1,714 poses per mesh covering idle, walk, notice, back, bump and recovery, the corrected lowest point stayed within −0.51 to +6.08 mm of a flat surface. Slopes and folded spawn scale still need an integration check. The [pose results](bakeoff/codex/production/beetle_clearance.csv) are in millimetres. The follow camera used 7.25 m, −0.27 rad and 62° vertical FOV at 1920 × 1080.
 
 ## Haul Bug · current game, for the lead
 
