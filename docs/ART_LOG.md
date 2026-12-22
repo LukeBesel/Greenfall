@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Check Skimmer’s catch, head clearance and far mesh in an actual Verdance lake, then put all five helpers on one scale sheet for slot 45.
+**Next step** — Save the unfinished landing yard and building sources under docs/bakeoff/codex, then resume with the workbench material atlas for slot 46.
 
 ## Production art
 
@@ -201,6 +201,7 @@ The donor bonnet has a faded double stripe on one half and a riveted repair on t
 | Drip | [drip.glb](../assets/helpers/drip.glb) · 15,272 stored | 10,532 / 11,002 / 11,208 / 13,556 | 572 / 596 | [Verdance](bakeoff/codex/production/drip42_lane.jpg) · [Detail](bakeoff/codex/production/drip42_shop.jpg) | READY FOR REVIEW |
 | Parts Finder | [finder.glb](../assets/helpers/finder.glb) · 4,286 stored | 10,428 / 10,978 / 11,076 / 13,236 | 572 / 596 | [Verdance](bakeoff/codex/production/finder43_lane.jpg) · [Detail](bakeoff/codex/production/finder43_shop.jpg) | READY FOR REVIEW |
 | Multibot | [multibot.glb](../assets/helpers/multibot.glb) · 4,246 stored | 10,772 / 11,322 / 11,420 / 13,580 | 572 / 596 | [Verdance](bakeoff/codex/production/multibot44_lane.jpg) · [Detail](bakeoff/codex/production/multibot44_shop.jpg) | READY FOR REVIEW |
+| Skimmer | [skimmer.glb](../assets/helpers/skimmer.glb) · 11,820 stored | 8,894 / 9,438 / 8,918 / 9,002 | 632 / 640 | [Verdance](bakeoff/codex/production/skimmer45_lake.jpg) · [Catch](bakeoff/codex/production/skimmer45_catch.jpg) | READY FOR REVIEW |
 
 ¹ Restored, Salvage, Modern, Hover. Same open-eye counting method as Scoopie. All these helpers reuse its 2,048² crew colour, normal and ORM atlas. The game shots are crops at native resolution from a live Verdance session with the proposed meshes temporarily attached to the existing rigs. I checked the regular follow camera at 62° vertical, 7.25 m arm and −0.27 rad pitch. The lead still has to connect the art.
 
@@ -223,6 +224,14 @@ The donor bonnet has a faded double stripe on one half and a riveted repair on t
 **Parts Finder** — `sc_body_finder` carries the lead screw, twin feeds and heat sinks. The original throw clips the scanner. The support in this file is already 80 mm farther aft. Shift the game’s mast, dish and glowing ring as a unit by adding 0.08 to `top.z` in the Finder branch before computing `sensor`. Leave the body where it is. With this adjustment I found no strikes in the 428 captured poses.
 
 **Multibot** — `sc_body_multibot` adds a braced tool tray, hose couplings, a valve on the green cartridge, jaw inserts and retaining rails. The three tool colours and MULTI stencil remain live. No socket changes. The lift clears the rack in all 107 recorded poses per finish.
+
+**Skimmer** — [Five helpers at the same scale](bakeoff/codex/production/stage45.jpg). The four lake views are native crops from Verdance cell 99802 with the real follow camera. The count above includes visible rig meshes at rest, excluding the ground card. With a wet catch I counted 10,094 / 10,638 / 10,118 / 10,202 triangles. The 11,820 stored triangles include all alternatives and a 12-triangle placement hull.
+
+Keep the procedural Skimmer, its moving catch, corks, net, facial expressions, live glow and paint. After `RobotFarProxy.build`, use `_wpart` with shadows off and identity transforms. Attach one of `sk_restored` (also Modern), `sk_salvage` or `sk_hover` to `_body`, `sk_head` to `_head`, and `sk_lift` and `sk_hoop` to the existing lift and hoop under the `sk` metadata. Keep the imported `Forge` material. `sk_launch-convcolonly` is for placement checks.
+
+**Distance check** — Save the live far mesh’s material from surface 0 before switching to the matching `sk_far_restored`, `sk_far_salvage` or `sk_far_hover`. Override surface 0 with that same vertex-colour material and surface 1 with `_eye_mat`. The bare imported material rendered white at range in Godot 4.7.2. [31.3 m above, 40.7 m below](bakeoff/codex/production/skimmer45_range.jpg) shows the corrected result. Far counts dropped from 1,027 / 1,331 / 1,027 / 1,043 to 632 / 640 / 632 / 640.
+
+**Motion and height for the lead** — The game’s high lift can carry the wet catch through the head. In the temporary test I moved the neck forward by up to 75 mm after the existing bob, using `neck.position.z = NECK_Z - .075 * smoothstep(70.0, 100.0, float(shown[1]))`. The pontoons sit visibly above the lake in the current placement. Water height, gameplay and animation code are unchanged.
 
 ## Haul Bug · current game, for the lead
 
