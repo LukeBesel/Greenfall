@@ -10,7 +10,7 @@ Recheck the lead’s current assets and mount points before export. The last che
 |---|---|---|
 | [workbench](workbench/README.md) | Five near meshes plus five matching far meshes | Submitted in slot 46. Retain the repair animation. The source includes the revised far drawer pulls. |
 | [bay](bay/README.md) | Shell, pad, switched indicators and a far assembly | Submitted in slot 47. The source includes the raised plate, service hardware and lamp details. See the placement checks in the log. |
-| [incinerator](incinerator/README.md) | Twenty shared parts covering five chest drop-off tiers | Bake the powered surfaces. Check the throw and press in-game. Preserve the feed event, audio and light timing. |
+| [incinerator](incinerator/README.md) | Twenty shared parts covering five chest drop-off tiers | Submitted in slot 48. Retain the live mouth, ram and intake events. See the tested lift path and light comparison. |
 | [shop](shop/README.md) | Display, entrance, interior, pavement and apartment | Complete the shared building textures. Check joined rows in the game for both growth states. |
 | [factory](factory/README.md) | Mill window and freight door | Use the same building sheet. Verify against the current factory wall grid and windows. |
 

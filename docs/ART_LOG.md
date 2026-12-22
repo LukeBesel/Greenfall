@@ -1,8 +1,18 @@
 # Art log
 
-**Next step** — Finish [slot 48, the chest incinerator](bakeoff/codex/checkpoint/incinerator/README.md) on the shared yard atlas. Check the five tier swaps at the landing Depot, the mouth, the intake glow, the press stroke and reduced motion. Then test the charger and signal tower.
+**Next step** — Test the level-three outpost charger at Verdance outpost 0 for slot 49. Check terrain fit, approach clearance, the sign, both pulse channels and the post collider before submitting. Then finish the four signal tower tiers and the five-machine scale sheet.
 
 ## Landing yard · slots 46–50
+
+### 48 · Chest incinerator · READY FOR REVIEW
+
+[Model](../assets/yard/incinerator.glb) · [Five upgrades](bakeoff/codex/production/incinerator48_game.jpg) · [Intake and press](bakeoff/codex/production/incinerator48_intake.jpg) · [Coils and rear access](bakeoff/codex/production/incinerator48_service.jpg) · [Light test](bakeoff/codex/production/incinerator48_pulse.jpg) · [Distance comparison](bakeoff/codex/production/incinerator48_range.jpg) · [Part list, sockets and motion tests](bakeoff/codex/checkpoint/incinerator/README.md)
+
+One original metre-scale depot assembly. Use one tier at a time. Core, Twin, Plasma, Core Press and Fusion draw **5,660 / 6,424 / 6,504 / 7,932 / 7,956** triangles close and **424 / 496 / 496 / 684 / 684** far. File total 18,320 including three 12-triangle import hulls. The shared 2,048² yard colour, normal and ORM maps supply enamel, bronze, refractory steel and wear. No new texture imports. Keep `Body`, `Induction`, `Hearth` and `Ram` on the existing chamber. Keep the live box, mouth, light channels, sound and pickup events. Skip the proxy bodies in play. Both ram meshes mount at (0, 1.95, 0).
+
+Checked all five tiers on the Verdance Depot in a temporary game session. Standard camera, 62° vertical, 7.25 m arm. The last image in the upgrade grid shows a staged bale at the proposed drop point. At 20.5 m the distance pairs have the full mesh on the left. Each tier matched the mouth and collision box. Both press tiers reached 1.35 m and returned to 1.95 m. Reduced motion held the plasma at 1.4. Khronos validation passed with zero errors or warnings.
+
+**For the lead** — The live throw intersects the lip. The two-stage lift in the assembly notes cleared all 1,320 numerical trials. The light test compares the stock materials above with the proposed tint below at rest and at peak. The lower tint preserves more headroom on Low without changing the 0.42 s rise or 0.38 s return. No scripts or scenes changed.
 
 ### 47 · Bot Bay · APPROVED
 
