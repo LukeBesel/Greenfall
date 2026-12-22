@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Inspect and submit torn bag · cup on the shared litter atlas.
+**Next step** — Inspect and submit cracked tyre · split sidewall on the shared litter atlas.
 
 ## Production art
 
@@ -18,6 +18,7 @@ Original, unbranded meshes in metres with Y up and one surface each. Reuse the f
 | Plastic bottle · amber cap | [bottle_03.glb](../assets/litter/bottle_03.glb) | 796 | 2K · slot 6 | [Game](bakeoff/codex/production/bottle_03_game.png) · [Detail](bakeoff/codex/production/bottle_03_detail.png) | Check on terrain | READY FOR REVIEW |
 | Torn bag · can | [bag_01.glb](../assets/litter/bag_01.glb) | 792 | 2K · slot 7 | [Game](bakeoff/codex/production/bag_01_game.png) · [Detail](bakeoff/codex/production/bag_01_detail.png) | Check on terrain | READY FOR REVIEW |
 | Torn bag · bottle | [bag_02.glb](../assets/litter/bag_02.glb) | 782 | 2K · slot 8 | [Game](bakeoff/codex/production/bag_02_game.png) · [Detail](bakeoff/codex/production/bag_02_detail.png) | Check on terrain | READY FOR REVIEW |
+| Torn bag · cup | [bag_03.glb](../assets/litter/bag_03.glb) | 792 | 2K · slot 9 | [Game](bakeoff/codex/production/bag_03_game.png) · [Detail](bakeoff/codex/production/bag_03_detail.png) | Check on terrain | READY FOR REVIEW |
 
 ## Closed character tests
 
