@@ -18,7 +18,7 @@ dest_files=["res://.godot/imported/beetle_orm.png-47d9430af86632a0135e60ba0a1142
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

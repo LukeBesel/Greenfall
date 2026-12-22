@@ -18,7 +18,7 @@ dest_files=["res://.godot/imported/car_color.png-27336fd73871f0c827e9ab82a1721ee
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

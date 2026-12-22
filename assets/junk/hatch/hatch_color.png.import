@@ -18,7 +18,7 @@ dest_files=["res://.godot/imported/hatch_color.png-e1d83d9ceaef4d8c94442526dc2ba
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

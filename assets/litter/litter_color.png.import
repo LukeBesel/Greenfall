@@ -18,7 +18,7 @@ dest_files=["res://.godot/imported/litter_color.png-270c627fda2560e0426e95fa15fc
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

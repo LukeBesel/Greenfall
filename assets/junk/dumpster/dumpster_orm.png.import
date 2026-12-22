@@ -18,7 +18,7 @@ dest_files=["res://.godot/imported/dumpster_orm.png-9b5c6454c92962ac6d94ab153203
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
