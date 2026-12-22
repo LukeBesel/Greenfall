@@ -466,6 +466,13 @@ static func _station(fleet: SphereFleet, optional := false) -> void:
 		_mark(id)
 	if not WalkOpening._fails.is_empty():
 		return
+	# The card offers whichever local robot the wallet covers. Take the driver first when only it does.
+	if fleet.crew_size("clean") < 1 and fleet.crew_size("haul") < 1 \
+			and WalkOpening._wallet("parts") < fleet.build_parts("scoopie").to_float() \
+			and GameState.can_afford_all({"cubes": fleet.build_cost("haulbug").to_float(), "parts": fleet.build_parts("haulbug").to_float()}):
+		await _hire(fleet, "haulbug", "haul")
+	if not WalkOpening._fails.is_empty():
+		return
 	if fleet.crew_size("clean") < 1:
 		await _hire(fleet, "scoopie", "clean")
 	if not WalkOpening._fails.is_empty():

@@ -554,7 +554,7 @@ func test_ochres_full_landing_bay_offers_one_affordable_level_for_the_existing_c
 	assert_eq(list._sel, ID)
 	var offer := list._find(ID)
 	assert_eq(offer.table.back(), [tr("Levels from earlier crews"), "+1"])
-	assert_eq(offer.price, {"cubes": 176.0})
+	assert_eq(offer.price, {"cubes": price})
 	assert_true(list.select_id("build_haulbug"))
 	screen.close_screen()
 	screen.open_screen()

@@ -1075,7 +1075,7 @@ func test_manual_scan_marks_only_liftable_metal_while_saving_for_parts(job: Stri
 		w.fleet.crew = autofree(SphereCrew.new())
 		w.fleet.crew.hub_cell = 17
 		if job == "hex10":
-			GameState.stats["hexes_cleaned"] = 5
+			GameState.stats["hexes_cleaned"] = 4
 			for i: int in 2:
 				w.fleet.crew.units.append({"hub": 17, "type": "scoopie", "role": "clean"})
 		assert_eq(o.parts_metal(), -1, "WREN has yet to send plans")

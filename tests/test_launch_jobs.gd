@@ -747,5 +747,5 @@ func test_large_sale_keeps_mk_ii_drivers_ahead_of_mk_iii_cleaners() -> void:
 	assert_false(_work("pct_25", false, true).has("bay"))
 	assert_true(fleet.upgrade_tier("haulbug"))
 	assert_true(Homeward.cost_ok(drive))
-	_budget(5000, 1000)
+	_budget(int((fleet.tier_requirements("scoopie")["cost"] as BigNum).to_float()) + 500, 1000)
 	assert_eq(_work("pct_21", false, true).get("bay"), "tier_scoopie")

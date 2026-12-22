@@ -260,10 +260,12 @@ func _base() -> bool:
 
 func _cross() -> bool:
 	# Exercise each live card, with the same per-job safety bound as other work.
-	for milestone: int in range(30, 100, 10):
+	var starter := (Economy.read_json("res://data/bellford.json")["starter"] as Dictionary)
+	var goal := int(starter["west_blocks"])
+	for milestone: int in range(30, goal, 10):
 		_river._measure()
-		assert_eq(_river.crossing_task().need, 100)
-		assert_eq(_river.crossing_task().stage, 10)
+		assert_eq(_river.crossing_task().need, goal)
+		assert_eq(_river.crossing_task().stage, int(starter["west_stage"]))
 		assert_false(_river._can_repair())
 		var reached := func() -> bool:
 			_river._measure()
@@ -275,7 +277,7 @@ func _cross() -> bool:
 			if not _equipment(["lift_strength"]):
 				return false
 			_mark("Lift Strength II")
-	assert_eq(_river.crossing_task().need, 100)
+	assert_eq(_river.crossing_task().need, goal)
 	var condition := func() -> bool:
 		_river._measure()
 		return _river.shares.west >= _river.west_needed()
@@ -291,7 +293,7 @@ func _cross() -> bool:
 	_mark("Wend repaired")
 	assert_eq(Pace.lift_class(), Pace.SIZE_LARGE)
 	assert_false(task.desc.contains("Lift Strength II"), "the heavy-junk hint retires at Lift II")
-	assert_gte(_river.totals.west.x, 100)
+	assert_gte(_river.totals.west.x, goal)
 	_target(_river.east_cells)
 	for bank: String in ["east", "west"]:
 		if bank == "west":

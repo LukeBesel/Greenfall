@@ -255,7 +255,7 @@ func test_bay_shows_the_first_robot_kit_separately_from_its_purchase_price() -> 
 	assert_eq(kit.get_child(0).currency, "cubes")
 	assert_eq(kit.get_child(1).text, "+150")
 	assert_eq(kit.get_child(2).currency, "parts")
-	assert_eq(kit.get_child(3).text, "+40")
+	assert_eq(kit.get_child(3).text, "+55")
 	assert_lt(kit.get_combined_minimum_size().x, 180.0)
 	assert_true(panel._d_cost.visible)
 	assert_eq(panel._d_cost.get_child(1).text, "180")

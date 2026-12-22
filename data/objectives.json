@@ -136,13 +136,13 @@
     },
     {
       "id": "hex10",
-      "text": "Clean 10 hexes",
+      "text": "Clean 5 hexes",
       "desc": "The hexes your crew clears count too.",
       "type": "stat",
       "key": "hexes_cleaned",
-      "target": 10,
+      "target": 5,
       "lines": [
-        "Let's clear ten hexes. I'll count the crew's, too."
+        "Let's clear five hexes. I'll count the crew's, too."
       ]
     },
     {

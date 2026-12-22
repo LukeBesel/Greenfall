@@ -219,6 +219,14 @@ static func reserve_for(w: Node, pid: String) -> Dictionary:
 			bill = hub.level_def(3).get("cost", {})
 	for key: String in bill:
 		keep[key] = maxf(float(keep.get(key, 0.0)), float(bill[key]))
+	# From the fourth far base on, a wake costs more than the usual reserve. Once the wallet covers
+	# it, automatic orders may not take it back below. Before that they go on: each new robot earns,
+	# so holding the line back while the player saves would only delay the wake (F191).
+	if pid == "verdance" and HubPlan.next_site(pid) >= 0:
+		var wake := HubPlan.wake_cost(pid)
+		if GameState.can_afford_all(wake):
+			for key: String in wake:
+				keep[key] = maxf(float(keep.get(key, 0.0)), float(wake[key]))
 	return keep
 
 

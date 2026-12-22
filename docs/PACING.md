@@ -1037,6 +1037,26 @@ Prices changed: base level 2 Parts 80 → 40, level 3 9,000 cubes and 350 Parts 
 
 Still long: a player who never browses waits 14.5 minutes between Mk II cleaners and the 13% goal, with only the cleanup and the drive left. That one wait grew from 11.2, because the bases before it now come sooner. The tables further down were made before these prices.
 
+## Whole planet with the scripted player · 22 December 2026
+
+`tools/full_run.gd` plays the real game at 8× from a fresh save to free play. Game minutes, one run each way, no person playing:
+
+| Moment | Before | After |
+|---|---:|---:|
+| First robot | 7.7 | 7.7 |
+| Second robot | 15.8 | 13.3 |
+| Haul Bug | 28.2 | 17.3 |
+| Base level 2 | 30.8 | 19.5 |
+| West bank done | 67.0 | 41.3 |
+| Bases 2, 3, 4, 5, 6 awake | 81, 91, 98, 104, 111 | 60, 70, 77, 83, 93 |
+| 5% / 10% / 15% clean | 107 / 126 / 139 | 89 / 108 / 121 |
+| Free play after the ending | 141 | 123 |
+| Cubes held at free play | 3.9M | 1.8M |
+
+What changed: 15 more Parts from the Bot Bay and 35 from three early goals, the Haul Bug guided after 5 clean hexes, 50 blocks on the west bank in steps of 5, and dearer crew upgrades (see BALANCE.md). The after column has two legs before 10% and one from that save. Luck matters: with few Parts finds the Haul Bug came at 20.5 in a trial with a goal of 6 hexes.
+
+Still long: 41 to 54 has no purchase. It holds the bridge repair, the east bank and the walk to Garden Row. The pace model now uses the live block count. It used 1% of the bank (16 blocks) before, so the older tables in this file have the bridge too early.
+
 ## Estimated active minutes to leave Verdance
 
 Run `python3 tools/verdance_pace.py --trace` for a projected purchase ledger and sensitivity comparisons. A fresh seed 4471 Bellford report counted 8,864 eligible land hexes, 1,599 on the west bank and 445 on the east. Repair opens at 16 west, the banks need 32 west and 9 east, and 15% requires 1,330 qualifying clears. The bank boundaries extend beyond the yard's region. The model estimates 14% overlap for east-bank work, counting only that share toward departure. Use `--cells N` to test a different planetary total.

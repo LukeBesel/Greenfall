@@ -987,3 +987,13 @@ does not close) at random times; the watchdog in those runs found `paused=true`,
 A cube Request, a world event and a Lumi level all price themselves through `WorldEvents.progress_cubes`. The income rate behind it averages a window that can be as short as 10 seconds, so one sale just before claiming a 180-second Request paid 18 times that sale. In the pace model a typical player at minute 192 sells a full stack for about 87,000 cubes, which quoted about 1.57 million: more than the 1.2 million drive.
 
 The payment is now limited to `max(cap_min_cubes, production_earned * cap_earned_frac) * income_s / 90` (`data/events.json` `reward`, 1,000 and 0.05). A 180-second Request pays at most 10% of everything sold on that planet, about 1.3 to 3 minutes of steady income in the model from minute 144 on, more in a brief lull such as a flight. The 1,000 floor keeps the first level-ups as they were.
+
+## Crew upgrades no longer run away (22 Dec 2026)
+
+A robot tier multiplies both pick-up speed and bale value (Mk II 1.5 × 1.5, Mk III 2.4 × 2.4), and the crew levels multiply that again. In a full run Mk III Scoopies cost 4,500 cubes at minute 130, when one load sold for more than 200,000, and income doubled at once. The wallet went from 20,000 to 3.9 million in nine minutes.
+
+`data/robots.json`: Scoopie pick-up speed and movement growth 1.6 → 1.75, bale quality 1.7 → 1.9, Mk III `cost_mult` 30 → 300, Mk IV 150 → 3,000. Owned tiers and levels stay. After it, the wallet at 10 to 15% moved between about 20,000 and 1.2 million and kept being spent. The Mk V drive costs 1.2 million.
+
+`sell_growth` stays at 3.5. In the pace model 3.2, 3.0 and 2.8 moved a typical drive from 230 to 241, 263 and 294 minutes, so slower players would pay for the fast player's surplus. The model does not simulate crew tiers above Mk II, so it cannot check this change. `cost_mult` also applies on later planets, which were not run.
+
+From the fourth far base on, a wake costs more than the Bot Fabricator's usual reserve. Once the wallet covers the wake, automatic orders keep that amount. Before that they go on, because each new robot earns.

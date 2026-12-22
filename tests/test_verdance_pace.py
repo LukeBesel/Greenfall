@@ -29,13 +29,13 @@ class VerdancePaceTests(unittest.TestCase):
         run = Run(Route())
         run.woken = run.base = 2
         run.mark("Bot Fabricator")
-        run.money, run.parts = 12650, 379
+        run.money, run.parts = 12650, 329
         run.advance(0.25, work=False, moving=True)
         self.assertIsNone(run.assembly)
         run.parts += 1
         run.advance(1, work=False, moving=True)
         self.assertEqual(run.assembly, "scoopie")
-        self.assertEqual((run.money, run.parts), (12500, 350))
+        self.assertEqual((run.money, run.parts), (12500, 300))
         self.assertEqual(run.count("scoopie"), 1)
         run.advance(1, work=False, moving=True)
         self.assertEqual(run.count("scoopie"), 2)
@@ -82,21 +82,21 @@ class VerdancePaceTests(unittest.TestCase):
     def test_gantry_budget_starts_the_first_order_before_the_next_purchase(self):
         run = Run(Route(fabricator="gantry_works", fund_first_order=True))
         run.woken = run.base = 2
-        run.money, run.parts = 17650, 580
+        run.money, run.parts = 17650, 530
         run.build_table()
         self.assertEqual(run.assembly, "scoopie")
         self.assertEqual(run.times["First automatic payment"], run.times["Bot Fabricator"])
         self.assertEqual((run.spent, run.spent_parts), (5150, 230))
         self.assertGreaterEqual(run.money, 12500)
-        self.assertGreaterEqual(run.parts, 350)
+        self.assertGreaterEqual(run.parts, 300)
         run.buy("Tower II", {"cubes": 900, "parts": 60})
-        self.assertLess(run.parts, 350)
+        self.assertLess(run.parts, 300)
         run.advance(1.5, work=False, moving=True)
         self.assertEqual(run.made["scoopie"], 1)
         self.assertAlmostEqual(run.times["First delivery"] - run.times["Bot Fabricator"], 2)
 
     def test_builder_tip_leaves_the_larger_of_the_job_and_reserve_after_first_payment(self):
-        for job, cubes, parts in [({"cubes": 900}, 17650, 580),
+        for job, cubes, parts in [({"cubes": 900}, 17650, 530),
                                   ({"cubes": 16000, "parts": 450}, 21150, 680)]:
             for wakes, dc, dp in [(1, 0, 0), (2, -1, 0), (2, 0, -1), (2, 0, 0), (5, 0, 0)]:
                 with self.subTest(job=job, wakes=wakes, dc=dc, dp=dp):

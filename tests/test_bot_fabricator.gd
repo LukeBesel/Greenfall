@@ -1205,6 +1205,51 @@ func test_unbuilt_table_separates_the_price_worker_and_protected_balance() -> vo
 		assert_true(GameState.can_afford_all(table))
 
 
+## F191: the fourth wake (38,000) is dearer than the usual 12,500. The line keeps earning helpers
+## until the player can pay, then it may not take the next base away again.
+func test_automatic_orders_never_take_back_an_affordable_wake() -> void:
+	var f := _verdance_fab()
+	GameState.flags.erase("rocket_piece_fuel")
+	GameState.flags.erase("rocket_piece_plates")
+	var usual: Dictionary = f.settings("verdance")["reserve"]
+	for entry: Dictionary in HubPlan.entries("verdance"):
+		HubPlan.state(int(entry.site)).woken = HubPlan.woken_count("verdance") < 3 and not HubPlan.is_home("verdance", int(entry.site))
+	assert_eq(HubPlan.woken_count("verdance"), 3)
+	var wake := HubPlan.wake_cost("verdance")
+	assert_gt(float(wake.cubes), float(usual.cubes))
+	var bot := BotFabricator.robot_cost("scoopie", "verdance")
+	f.set_mix({"scoopie": 1})
+	f.set_paused(false)
+	# Still saving: one cube or one Part short of the wake, the line works as before.
+	_give(float(wake.cubes) - 1.0, 5000.0)
+	assert_eq(f.reserve().cubes, usual.cubes)
+	f.tick(0.01)
+	assert_eq(BotFabricator.state("verdance")["cur"], "scoopie", "a line that waits here would only delay the wake")
+	assert_true(f.reserve().cubes == usual.cubes)
+	# Affordable: no automatic order may go below it, up to the last cube.
+	BotFabricator.state("verdance")["cur"] = ""
+	BotFabricator.state("verdance").erase("paid")
+	var most := float(wake.cubes) + float(bot.cubes) - 1.0
+	_give(most, 5000.0)
+	assert_eq(float(f.reserve().cubes), float(wake.cubes))
+	f.tick(0.01)
+	assert_eq(BotFabricator.state("verdance")["cur"], "")
+	assert_eq(GameState.get_currency("cubes").to_float(), most)
+	_give(most + 1.0, 5000.0)
+	f.tick(0.01)
+	assert_eq(BotFabricator.state("verdance")["cur"], "scoopie")
+	assert_true(GameState.can_afford_all(wake), "the next base is still paid for")
+	# The player's own buys are never held back, and the switch still turns the rule off.
+	assert_true(GameState.spend("cubes", BigNum.from_float(1000.0)))
+	assert_eq(f.reserve().cubes, usual.cubes, "after a purchase of their own the line goes on as before")
+	BotFabricator.state("verdance")["cur"] = ""
+	BotFabricator.state("verdance").erase("paid")
+	f.set_protected_funds(false)
+	_give(float(wake.cubes), 5000.0)
+	f.tick(0.01)
+	assert_eq(BotFabricator.state("verdance")["cur"], "scoopie")
+
+
 func test_gantry_orders_follow_the_depot_reserve(override_savings: bool = use_parameters([false, true])) -> void:
 	var f := _verdance_fab()
 	var yard = autofree(preload("res://scenes/slice.gd").new())
