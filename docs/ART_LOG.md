@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Check lead decisions on the ten pending pieces. Fix any requested changes first, then finish the updated tyre_01 import and renders. Hold new assets until a review slot opens.
+**Next step** — Read the lead’s decisions on the ten pending litter meshes. Address requested corrections first. Once a review slot opens, build cracked tyre 02 in atlas slot 11 and check it on Verdance asphalt.
 
 ## Production art
 
@@ -19,7 +19,19 @@ Original, unbranded meshes in metres with Y up and one surface each. Use the sam
 | Torn bag · can | [bag_01.glb](../assets/litter/bag_01.glb) | 783 | 2K · slot 7 | [Game](bakeoff/codex/production/bag_01_game.png) · [Detail](bakeoff/codex/production/bag_01_detail.png) | Thin film uses two-sided shading | READY FOR REVIEW |
 | Torn bag · bottle | [bag_02.glb](../assets/litter/bag_02.glb) | 773 | 2K · slot 8 | [Game](bakeoff/codex/production/bag_02_game.png) · [Detail](bakeoff/codex/production/bag_02_detail.png) | Thin film uses two-sided shading | READY FOR REVIEW |
 | Torn bag · cup | [bag_03.glb](../assets/litter/bag_03.glb) | 783 | 2K · slot 9 | [Game](bakeoff/codex/production/bag_03_game.png) · [Detail](bakeoff/codex/production/bag_03_detail.png) | Thin film uses two-sided shading | READY FOR REVIEW |
-| Cracked tyre · split sidewall | [tyre_01.glb](../assets/litter/tyre_01.glb) | 768 | 2K · slot 10 | [Game](bakeoff/codex/production/tyre_01_game.png) · [Detail](bakeoff/codex/production/tyre_01_detail.png) · [Scale](bakeoff/codex/production/scale_10.png) | Check on terrain | READY FOR REVIEW |
+| Cracked tyre · split sidewall | [tyre_01.glb](../assets/litter/tyre_01.glb) | 788 | 2K · slot 10 | [Game](bakeoff/codex/production/tyre_01_game.png) · [Detail](bakeoff/codex/production/tyre_01_detail.png) · [Scale](bakeoff/codex/production/scale_10.png) | Check tilt on steep slopes | READY FOR REVIEW |
+
+## Verdance field check · first ten
+
+[Default camera](bakeoff/codex/production/verdance_day.png) · [Night](bakeoff/codex/production/verdance_night.png) · [Closer view](bakeoff/codex/production/verdance_near.png)
+
+The ten pieces in the open patch of asphalt in front of Lumi use the shared material. The tyre is on the left. The three bags sit behind the cans and bottles. Two bottles are on their sides. Distant litter and the surrounding city come from the game.
+
+I inspected each model in Godot 4.7.2 and in fresh single-hub Verdance sessions by day and night on Low, with a 130 m far plane. The game camera measured 7.25 m, −0.27 rad pitch and 62° vertical FOV. On Low at night, contact shadows soften and the dark bags rely on the creases and tears for contrast. The closer view used 5.9 m and −0.55 rad. A temporary harness hid overlapping pieces and placed the new meshes as MultiMesh instances for these captures. Production spawning, collection and performance at full density still need integration testing.
+
+- Keep the fitted street offset when spawning these pieces. This crossing sits about 3 cm above the terrain. Fitting to raw terrain alone can bury most of a flat can. Use the rotated mesh bounds for sideways bottles. The blue can and tyre already lie flat.
+- Each tracked Godot import enables generated LODs and a shadow mesh. The inspected imports produced four to six simpler levels per can, seven per bottle, two per bag and three for the tyre. Bag film, torn edges and paper are thin, two-sided surfaces. Treat these scoopable pieces as visual meshes.
+- Original procedural geometry and PBR maps for Greenfall. No external source art or real product marks in this set.
 
 ## Closed character tests
 
