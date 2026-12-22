@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Check the lead’s review for slots 11–20 and correct any findings first. Verify the loose splinters on Verdance streets. With a free slot, build broken glass 03 in slot 21.
+**Next step** — Recheck both closed barrel lids and test the second set by day and night. Check the lead’s review before starting slot 21.
 
 ## Production art
 
@@ -41,7 +41,7 @@ Each Game view uses the Verdance camera at 7.25 m, −0.27 rad and 62° vertical
 | Wet cardboard · collapsed parcel | [cardboard_01.glb](../assets/litter/cardboard_01.glb) · [Mesh](../assets/litter/cardboard_01.res) | 736 | 2K · slot 16 | [Game](bakeoff/codex/production/cardboard_01_game.jpg) · [Detail](bakeoff/codex/production/cardboard_01_detail.jpg) | Loose tape is visible only up close | READY FOR REVIEW |
 | Wet cardboard · soaked layers | [cardboard_02.glb](../assets/litter/cardboard_02.glb) · [Mesh](../assets/litter/cardboard_02.res) | 728 | 2K · slot 17 | [Game](bakeoff/codex/production/cardboard_02_game.jpg) · [Detail](bakeoff/codex/production/cardboard_02_detail.jpg) | Low profile. Preserve the street height | READY FOR REVIEW |
 | Wet cardboard · open carton | [cardboard_03.glb](../assets/litter/cardboard_03.glb) · [Mesh](../assets/litter/cardboard_03.res) | 740 | 2K · slot 18 | [Game](bakeoff/codex/production/cardboard_03_game.jpg) · [Detail](bakeoff/codex/production/cardboard_03_detail.jpg) | Thin flap. Keep upright in loose litter | READY FOR REVIEW |
-| Broken glass · green longneck | [glass_01.glb](../assets/litter/glass_01.glb) · [Mesh](../assets/litter/glass_01.res) | 796 | 2K · slot 19 | [Game](bakeoff/codex/production/glass_01_game.jpg) · [Detail](bakeoff/codex/production/glass_01_detail.jpg) | Opaque glass. Preserve street height for loose shards | READY FOR REVIEW |
+| Broken glass · green longneck | [glass_01.glb](../assets/litter/glass_01.glb) · [Mesh](../assets/litter/glass_01.res) | 796 | 2K · slot 19 | [Game](bakeoff/codex/production/glass_01_game.jpg) · [Detail](bakeoff/codex/production/glass_01_detail.jpg) | Opaque glass. Three splinters lean on the bottle. Seat the pivot 12 mm above the road mesh | READY FOR REVIEW |
 | Broken glass · wired pane | [glass_02.glb](../assets/litter/glass_02.glb) · [Mesh](../assets/litter/glass_02.res) | 680 | 2K · slot 20 | [Game](bakeoff/codex/production/glass_02_game.jpg) · [Detail](bakeoff/codex/production/glass_02_detail.jpg) · [Scale](bakeoff/codex/production/scale_20.jpg) · [Group](bakeoff/codex/production/scale_20_detail.jpg) | Opaque glass with tinted facets and a rusted sill | READY FOR REVIEW |
 
 ## Placement check for the lead · piles
