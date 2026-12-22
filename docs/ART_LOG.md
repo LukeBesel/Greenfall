@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Check for review changes first. Deliver the verified distance meshes for bag_03 next. Wait for a review slot before starting cracked tyre 02.
+**Next step** — Check for review changes first. Deliver the verified distance meshes for tyre_01 next. Wait for a review slot before starting cracked tyre 02.
 
 ## Production art
 
@@ -18,7 +18,7 @@ Original, unbranded meshes in metres with Y up and one surface each. Load the li
 | Plastic bottle · amber cap | [bottle_03.glb](../assets/litter/bottle_03.glb) · [Mesh](../assets/litter/bottle_03.res) | 796 | 2K · slot 6 | [Game](bakeoff/codex/production/bottle_03_game.png) · [Detail](bakeoff/codex/production/bottle_03_detail.png) | Small at distance | READY FOR REVIEW |
 | Torn bag · can | [bag_01.glb](../assets/litter/bag_01.glb) · [Mesh](../assets/litter/bag_01.res) | 783 | 2K · slot 7 | [Game](bakeoff/codex/production/bag_01_game.png) · [Detail](bakeoff/codex/production/bag_01_detail.png) | Thin film uses two-sided shading | READY FOR REVIEW |
 | Torn bag · bottle | [bag_02.glb](../assets/litter/bag_02.glb) · [Mesh](../assets/litter/bag_02.res) | 773 | 2K · slot 8 | [Game](bakeoff/codex/production/bag_02_game.png) · [Detail](bakeoff/codex/production/bag_02_detail.png) | Thin film uses two-sided shading | READY FOR REVIEW |
-| Torn bag · cup | [bag_03.glb](../assets/litter/bag_03.glb) | 783 | 2K · slot 9 | [Game](bakeoff/codex/production/bag_03_game.png) · [Detail](bakeoff/codex/production/bag_03_detail.png) | Thin film uses two-sided shading | READY FOR REVIEW |
+| Torn bag · cup | [bag_03.glb](../assets/litter/bag_03.glb) · [Mesh](../assets/litter/bag_03.res) | 783 | 2K · slot 9 | [Game](bakeoff/codex/production/bag_03_game.png) · [Detail](bakeoff/codex/production/bag_03_detail.png) | Thin film uses two-sided shading | READY FOR REVIEW |
 | Cracked tyre · split sidewall | [tyre_01.glb](../assets/litter/tyre_01.glb) | 788 | 2K · slot 10 | [Game](bakeoff/codex/production/tyre_01_game.png) · [Detail](bakeoff/codex/production/tyre_01_detail.png) · [Scale](bakeoff/codex/production/scale_10.png) | Check tilt on steep slopes | READY FOR REVIEW |
 
 ## Verdance field check · first ten
