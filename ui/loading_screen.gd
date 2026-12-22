@@ -294,6 +294,7 @@ func _status_text(stage: int) -> String:
 		0: return tr("Loading")
 		1: return tr("Setting the scene")
 		2: return tr("Warming up")
+		3: return tr("Ready")
 	return ""
 
 
@@ -458,6 +459,7 @@ func _process(delta: float) -> void:
 				target = 1.0
 				if shown >= 0.985 or _headless():
 					_stage = 4
+					_status.text = _status_text(3)
 					_fading_out = true
 					var stages: Array = ["idle", "load", "pre-build", "warm-up", "fade", "switch", "build"]
 					last_load = {"ready_ms": Time.get_ticks_msec() - _shown_ms, "build_ms": _warm_t0 - _build_t0, "warmup_ms": Time.get_ticks_msec() - _warm_t0,
@@ -682,6 +684,11 @@ func _draw_bar() -> void:
 	var ss := flight_text_size(small_font, st, 15.0 * k, bw)
 	var sw: float = small_font.get_string_size(st, HORIZONTAL_ALIGNMENT_LEFT, -1, ss).x
 	c.draw_string(small_font, Vector2((sz.x - sw) * 0.5 + 1.5 * k, by + 31.0 * k), st, HORIZONTAL_ALIGNMENT_LEFT, -1, ss, Color(CREAM, 0.8))
+	if ShaderPreheat.first_time:
+		var first := tr("The first start takes longer. After that it is quick.")
+		var fs := flight_text_size(small_font, first, 15.0 * k, sz.x * 0.9)
+		var fw: float = small_font.get_string_size(first, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		c.draw_string(small_font, Vector2((sz.x - fw) * 0.5, by + 55.0 * k), first, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(CREAM, 0.8))
 
 
 static func status_line(caption: String, progress: float, complete: bool) -> String:

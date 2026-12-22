@@ -2109,27 +2109,27 @@ msgstr "走到发射台上的火箭旁，按 [%s] 选择要飞去的地方。"
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "能量电池充能中：%s。火箭升级能让它们充得更快。"
 
-#: scenes/slice_orbit.gd:525
+#: scenes/slice_orbit.gd:527
 msgid "Found %s paint! Try it at the Locker by the workbench."
 msgstr "找到了%s涂料！去工作台旁的衣柜试试吧。"
 
-#: scenes/slice_orbit.gd:547 ui/objective_card.gd:803
+#: scenes/slice_orbit.gd:549 ui/objective_card.gd:803
 msgid "Milestone: %d hexes clean!"
 msgstr "里程碑：%d 个六角格已清理！"
 
-#: scenes/slice_orbit.gd:627 systems/camp/camp.gd:210 tools/orbit_roundtrip.gd:569
+#: scenes/slice_orbit.gd:629 systems/camp/camp.gd:210 tools/orbit_roundtrip.gd:569
 msgid "E   Fix the workbench"
 msgstr "E   修理工作台"
 
-#: scenes/slice_orbit.gd:627 systems/camp/camp.gd:211 ui/hud.gd:898
+#: scenes/slice_orbit.gd:629 systems/camp/camp.gd:211 ui/hud.gd:898
 msgid "E   Open the workbench"
 msgstr "E   打开工作台"
 
-#: scenes/slice_orbit.gd:1249
+#: scenes/slice_orbit.gd:1255
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "升级需要工作台。回基地去吧。"
 
-#: scenes/slice_orbit.gd:1349 systems/camp/camp.gd:256
+#: scenes/slice_orbit.gd:1355 systems/camp/camp.gd:256
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "工作台修好了！在它旁边按 %s 购买升级。"
 
@@ -4038,7 +4038,7 @@ msgstr "E   向地精巡逻队敬礼"
 msgid "Every plinth is full. The Museum is complete: everything Lumi found, kept for whoever comes next."
 msgstr "所有展台都已摆满。博物馆完成了：Lumi 找到的一切，为后来的人保存。"
 
-#: systems/perf_bench.gd:486 ui/pause_menu.gd:169
+#: systems/perf_bench.gd:533 ui/pause_menu.gd:169
 msgid "F9: speed test"
 msgstr "F9：速度测试"
 
@@ -5264,7 +5264,7 @@ msgstr "组装时间"
 msgid "%s is ready."
 msgstr "%s准备好了。"
 
-#: ui/bench_bots.gd:358 ui/bench_bots.gd:361
+#: ui/bench_bots.gd:358 ui/bench_bots.gd:361 ui/loading_screen.gd:297
 msgid "Ready"
 msgstr "就绪"
 
@@ -7272,7 +7272,11 @@ msgstr "加载中"
 msgid "Warming up"
 msgstr "预热中"
 
-#: ui/loading_screen.gd:710 data/homeward.json:docs.verdance_first_orbit.title
+#: ui/loading_screen.gd:688
+msgid "The first start takes longer. After that it is quick."
+msgstr "首次启动需要更长时间，之后会很快。"
+
+#: ui/loading_screen.gd:717 data/homeward.json:docs.verdance_first_orbit.title
 msgid "First orbit"
 msgstr "首次进入轨道"
 

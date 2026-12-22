@@ -40,6 +40,28 @@ static func merge(pod: Node3D) -> Dictionary:
 	return {"meshes": n_mesh, "surfaces_out": n_out}
 
 
+## merge() behind the loading screen: hands frames back between gathering and building each part.
+static func merge_sliced(pod: Node3D) -> void:
+	if pod == null or DevHooks.has("no-pod-batch"):
+		return
+	unmerge(pod)
+	var keep: Dictionary = _referenced(pod)
+	var skip: Array[String] = NAMED.duplicate()
+	skip.append_array(GROUPS)
+	var hosts: Array[Node3D] = []
+	for g: String in GROUPS:
+		var grp: Node3D = pod.find_child(g, true, false) as Node3D
+		if grp:
+			hosts.append(grp)
+	hosts.append(pod)
+	for host: Node3D in hosts:
+		var none: Array[String] = []
+		var got: Dictionary = _gather(host, keep, skip if host == pod else none)
+		await BuildBudget.check("yard:pod gather")
+		_emit(host, got)
+		await BuildBudget.check("yard:pod merge")
+
+
 static func unmerge(pod: Node3D) -> void:
 	for n: Node in pod.find_children(NODE_NAME + "*", "", true, false):
 		var host: Node = n.get_parent()
@@ -72,6 +94,10 @@ static func _collect(v: Variant, out: Dictionary) -> void:
 
 ## Merges the eligible meshes under `host` (in host's space) into PodMerged children.
 static func _merge_into(host: Node3D, keep: Dictionary, skip: Array[String]) -> Dictionary:
+	return _emit(host, _gather(host, keep, skip))
+
+
+static func _gather(host: Node3D, keep: Dictionary, skip: Array[String]) -> Dictionary:
 	var groups: Dictionary = {}
 	var order: Array = []
 	var hidden: Array[MeshInstance3D] = []
@@ -101,6 +127,13 @@ static func _merge_into(host: Node3D, keep: Dictionary, skip: Array[String]) -> 
 					hidden.append(mi)
 					continue
 			stack.append([c, cx])
+	return {"groups": groups, "order": order, "hidden": hidden}
+
+
+static func _emit(host: Node3D, got: Dictionary) -> Dictionary:
+	var groups: Dictionary = got["groups"]
+	var order: Array = got["order"]
+	var hidden: Array[MeshInstance3D] = got["hidden"]
 	if hidden.size() < 2:
 		return {"meshes": 0, "surfaces_out": 0}
 	var by_shadow: Dictionary = {}

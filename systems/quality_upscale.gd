@@ -37,9 +37,15 @@ static func _later() -> void:
 
 
 static func apply() -> void:
-	if not wanted(Settings.quality, supported()):
-		return
 	var vp: Viewport = Settings.get_tree().root
+	if not wanted(Settings.quality, supported()):
+		if vp.scaling_3d_mode == Viewport.SCALING_3D_MODE_METALFX_TEMPORAL:
+			Settings.apply_display()
+		return
+	put(vp)
+
+
+static func put(vp: Viewport) -> void:
 	vp.use_taa = false  # MetalFX smooths edges itself
 	vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_METALFX_TEMPORAL
 	vp.scaling_3d_scale = scale_for(Settings.quality, Settings.render_scale)

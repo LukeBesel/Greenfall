@@ -2118,27 +2118,27 @@ msgstr "Geh zur Rakete auf der Startrampe und drück [%s], um dein Ziel zu wähl
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "Energiezellen laden: %s. Raketen-Upgrades füllen sie schneller."
 
-#: scenes/slice_orbit.gd:525
+#: scenes/slice_orbit.gd:527
 msgid "Found %s paint! Try it at the Locker by the workbench."
 msgstr "Farbe %s gefunden! Probiere sie am Spind neben der Werkbank aus."
 
-#: scenes/slice_orbit.gd:547 ui/objective_card.gd:803
+#: scenes/slice_orbit.gd:549 ui/objective_card.gd:803
 msgid "Milestone: %d hexes clean!"
 msgstr "Meilenstein: %d Hexfelder sauber!"
 
-#: scenes/slice_orbit.gd:627 systems/camp/camp.gd:210 tools/orbit_roundtrip.gd:569
+#: scenes/slice_orbit.gd:629 systems/camp/camp.gd:210 tools/orbit_roundtrip.gd:569
 msgid "E   Fix the workbench"
 msgstr "E   Werkbank reparieren"
 
-#: scenes/slice_orbit.gd:627 systems/camp/camp.gd:211 ui/hud.gd:898
+#: scenes/slice_orbit.gd:629 systems/camp/camp.gd:211 ui/hud.gd:898
 msgid "E   Open the workbench"
 msgstr "E   Werkbank öffnen"
 
-#: scenes/slice_orbit.gd:1249
+#: scenes/slice_orbit.gd:1255
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "Upgrades brauchen eine Werkbank. Zurück zur Basis."
 
-#: scenes/slice_orbit.gd:1349 systems/camp/camp.gd:256
+#: scenes/slice_orbit.gd:1355 systems/camp/camp.gd:256
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "Werkbank repariert! Drück dort %s, um Upgrades zu kaufen."
 
@@ -4061,7 +4061,7 @@ msgstr "E   die Gnom-Patrouille grüßen"
 msgid "Every plinth is full. The Museum is complete: everything Lumi found, kept for whoever comes next."
 msgstr "Jeder Sockel ist besetzt. Das Museum ist vollständig: alles, was Lumi fand, aufbewahrt für alle, die nach uns kommen."
 
-#: systems/perf_bench.gd:486 ui/pause_menu.gd:169
+#: systems/perf_bench.gd:533 ui/pause_menu.gd:169
 msgid "F9: speed test"
 msgstr "F9: Geschwindigkeitstest"
 
@@ -5287,7 +5287,7 @@ msgstr "Bauzeit"
 msgid "%s is ready."
 msgstr "%s ist bereit."
 
-#: ui/bench_bots.gd:358 ui/bench_bots.gd:361
+#: ui/bench_bots.gd:358 ui/bench_bots.gd:361 ui/loading_screen.gd:297
 msgid "Ready"
 msgstr "Bereit"
 
@@ -7299,7 +7299,11 @@ msgstr "Lädt"
 msgid "Warming up"
 msgstr "Wärmt auf"
 
-#: ui/loading_screen.gd:710 data/homeward.json:docs.verdance_first_orbit.title
+#: ui/loading_screen.gd:688
+msgid "The first start takes longer. After that it is quick."
+msgstr "Der erste Start dauert länger. Danach geht es schnell."
+
+#: ui/loading_screen.gd:717 data/homeward.json:docs.verdance_first_orbit.title
 msgid "First orbit"
 msgstr "Erster Orbit"
 

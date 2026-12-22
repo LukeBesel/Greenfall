@@ -159,7 +159,7 @@ func _build(p: TrashPiles.Pile, near: bool) -> Shown:
 	s.stain = _stain(p, rng)
 	s.stain.visible = not DevHooks.has("no-stain")
 	s.root.add_child(s.stain)
-	s.core = _pool.add(_pool.group("core", _core_mesh, false), Transform3D())
+	s.core = _pool.add(_pool.group("core", _core_mesh), Transform3D())
 	_stand(s)
 	return s
 
@@ -218,7 +218,8 @@ func _stand(s: Shown) -> void:
 
 func _fill_group(f: Fill, near: bool) -> int:
 	var key: String = "%s|%s|%d" % [f.model, f.look, 0 if near else 1]
-	return _pool.group(key, func() -> Mesh: return _fill_mesh(f.model, f.look, near), near)
+	return _pool.group(key, func() -> Mesh: return _fill_mesh(f.model, f.look, near),
+		(func() -> Mesh: return _fill_mesh(f.model, f.look, false)) if near else Callable())
 
 
 ## The same meshes the loose junk is drawn with (SphereJunkView), so a heap adds no new art to load.

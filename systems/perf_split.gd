@@ -111,6 +111,7 @@ func _setup(w: Node) -> void:
 		if sun == null and (l as DirectionalLight3D).visible and l.get_viewport() == vp:
 			sun = l
 	print("[split] preset %s, 3D scale %.2f, vsync off" % [QualityDetect.preset_name(Settings.quality), vp.scaling_3d_scale])
+	_print_heaviest(w)
 	var nothing := func() -> Callable: return Callable()
 	_cases.append(["baseline", nothing])
 	if sun:
@@ -121,23 +122,6 @@ func _setup(w: Node) -> void:
 		for p: StringName in ShaderPreheat.EFFECTS:
 			if bool(env.get(p)):
 				_cases.append(["no " + str(p).trim_suffix("_enabled"), _with(env, p, false)])
-	_cases.append(["GI at half size", func() -> Callable:
-		RenderingServer.gi_set_use_half_resolution(true)
-		return func() -> void: RenderingServer.gi_set_use_half_resolution(false)])
-	for l: Node in w.find_children("*", "OmniLight3D", true, false):
-		if (l as OmniLight3D).shadow_enabled:  # Juno's lantern: it flickers until he wakes, so a steady copy of it
-			_cases.append(["one more shadowed lamp like %s" % l.get_parent().name, func() -> Callable:
-				var lamp := OmniLight3D.new()
-				lamp.omni_range = (l as OmniLight3D).omni_range
-				lamp.light_energy = 0.9
-				lamp.shadow_enabled = true
-				w.add_child(lamp)
-				lamp.global_position = (l as OmniLight3D).global_position
-				return lamp.queue_free])
-			break
-	_cases.append(["SDFGI 8 rays", func() -> Callable:
-		RenderingServer.environment_set_sdfgi_ray_count(RenderingServer.ENV_SDFGI_RAY_COUNT_8)
-		return func() -> void: RenderingServer.environment_set_sdfgi_ray_count(RenderingServer.ENV_SDFGI_RAY_COUNT_16)])
 	_cases.append(["SSIL low", func() -> Callable:
 		RenderingServer.environment_set_ssil_quality(RenderingServer.ENV_SSIL_QUALITY_LOW, true, 0.5, 4, 50.0, 300.0)
 		return func() -> void: RenderingServer.environment_set_ssil_quality(RenderingServer.ENV_SSIL_QUALITY_MEDIUM, true, 0.5, 4, 50.0, 300.0)])
@@ -170,6 +154,18 @@ func _setup(w: Node) -> void:
 		if n.visible:
 			_cases.append(["hide %s/%s (%dk)" % [str(n.get_parent().name).left(10), str(n.name).left(14), int(r[0]) / 1000], _with(n, &"visible", false)])
 	_cases.append(["baseline again", nothing])
+
+
+## The meshes with the most triangles in all their copies together, wherever they stand.
+static func _print_heaviest(w: Node) -> void:
+	var rows: Array[Array] = []
+	for g: Node in w.find_children("*", "GeometryInstance3D", true, false):
+		var n: int = _tris(g)
+		if n > 0:
+			rows.append([n, "%s/%s" % [g.get_parent().name, g.name]])
+	rows.sort_custom(func(a: Array, b: Array) -> bool: return int(a[0]) > int(b[0]))
+	for r: Array in rows.slice(0, 40):
+		print("[split] mesh %5dk  %s" % [int(r[0]) / 1000, r[1]])
 
 
 ## The scene's top nodes, and the children of the big containers.

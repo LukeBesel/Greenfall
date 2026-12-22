@@ -68,7 +68,6 @@ func build(p_world: Node3D) -> void:
 		calls_task = BuildBudget.add_task(FaunaNativeSounds.synth_all.bind(calls), "native calls")
 	if BuildBudget.active():
 		await ShaderPreheat.run(w)
-	QualityUpscale.follow()
 	var preload_n: int = OrbitPreload.start()  # [orbE] junk models load on threads while the planet builds
 	# The planet: --orbit-planet=<id>, else the saved one, else Verdance. Its size is data (GlobeSpec).
 	var home_pid: String = str(Homeward.planet_def(maxi(Homeward.current_planet(), 0)).get("id", "verdance"))  # [orbD] a new world after an interplanet flight
@@ -300,6 +299,7 @@ func build(p_world: Node3D) -> void:
 	BuildBudget.lap("orbit junk fill")
 	await BuildBudget.check("orbit junk")  # [orbE]
 	Settings.apply_quality_to_tree(w)
+	QualityUpscale.follow()  # after the preset: that switches TAA on, and MetalFX does not go with it
 	day.after_quality(view_mode == "command")
 	BuildBudget.lap("orbit quality")
 	if DevHooks.has("give"):
@@ -311,6 +311,8 @@ func build(p_world: Node3D) -> void:
 	w.add_child(dev)
 	if DevHooks.has("perf-split"):
 		w.add_child(PerfSplit.new())
+	if DevHooks.has("motion-shots"):
+		w.add_child(load("res://tools/motion_shots.gd").new())
 	if not w.get("bot") and DisplayServer.get_name() != "headless":
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	w.add_to_group("persist")
@@ -751,7 +753,7 @@ func _build_yard_systems() -> void:
 	GlimDirector.attach(w)  # Glim the lantern bot: light, hex scanner, upgrades, looks (systems/glim/)
 	BuildBudget.lap("yard:GlimDirector")
 	await BuildBudget.check("yard:GlimDirector")  # [v5load]
-	_start_intro_or_place_pod()  # [orbE] the intro cinematic on the globe (new games); else the pod as before
+	await _start_intro_or_place_pod()  # [orbE] the intro cinematic on the globe (new games); else the pod as before
 	BuildBudget.lap("yard:_start_intro_or_place_pod")
 	await BuildBudget.check("yard:_start_intro_or_place_pod")  # [v5load]
 	var cc := CoreCharge.new()  # Lumi's Bloom Core charge and its story beats (story/core_charge.gd)
@@ -960,6 +962,7 @@ func _start_intro_or_place_pod() -> void:
 	intro.world = w
 	w.add_child(intro)
 	w.set("intro", intro)
+	await BuildBudget.check("yard:intro")
 	intro.site_fn = func() -> Transform3D:
 		var at: Vector3 = yard_point("pod")
 		return Intro.site_for_anchor(Transform3D(SphereGrid.frame(at.normalized()), at))
@@ -981,7 +984,7 @@ func _start_intro_or_place_pod() -> void:
 	# [v11film] The film's frame, pod and yard hooks are set on every load, not only for a new
 	# game: watching it again from the pause menu or the Codex needs them too.
 	if not intro.should_play():
-		_place_pod()
+		await _place_pod()
 		return
 	var hud: Node = w.get("hud")
 	if hud:
@@ -998,8 +1001,11 @@ func _place_pod() -> void:
 	var fire: Node = pod.get_node_or_null("ReentryFire")
 	if fire:
 		fire.queue_free()
+	await BuildBudget.check("yard:pod")
 	var at: Vector3 = yard_point("pod")
-	var site: Node3D = CrashSite.attach(w, pod, at, 0.5)
+	var site: CrashSite = CrashSite.place(w, pod, at)
+	await BuildBudget.check("yard:pod placed")
+	await site.setup(0.5, true)
 	site.global_basis = SphereGrid.frame(at.normalized()) * Basis(Vector3.UP, 0.5)
 	EscapePod.set_open(pod, true, CrashSite.LEAN.x)
 	pod_body(pod)  # [v1yard] colliders that fit the model (it was one box round the fins and the open ramp)

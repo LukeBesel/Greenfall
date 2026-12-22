@@ -30,6 +30,7 @@ var _sacks: Dictionary = {}       # group -> near bounds, same seat in both band
 var _g_heavy := PackedByteArray()
 var _g_mm: Array[MultiMesh] = []   # 2 per group: [near, far]
 var _g_mmi: Array[MultiMeshInstance3D] = []
+var _g_cast: Dictionary = {}       # group -> MultiMeshInstance3D: the near pieces again as light meshes that only cast shadows
 var _g_pids: Array[PackedInt32Array] = []
 var _where := PackedByteArray()    # pid -> 0 hidden, 1 near, 2 far
 var _slot := PackedInt32Array()    # pid -> index in its buffer
@@ -158,12 +159,16 @@ func _group_for(model: String, vol: float, look: String = "") -> int:
 		mmi.multimesh = mm
 		mmi.extra_cull_margin = 4.0
 		mmi.material_overlay = _coat_material()  # [planet-looks] null on Verdance
-		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if vol >= 1.2 and k == 0 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		mmi.visible = false
 		add_child(mmi)
 		_g_mm.append(mm)
 		_g_mmi.append(mmi)
 		_g_pids.append(PackedInt32Array())
+	if vol >= 1.2:
+		var cast := InstancePool.caster(_g_mm[g * 2 + 1].mesh)
+		add_child(cast)
+		_g_cast[g] = cast
 	return g
 
 
@@ -374,14 +379,15 @@ func _append(pid: int, where: int) -> void:
 	var i: int = list.size()
 	if i >= mm.instance_count:  # grow (resizing clears the buffer: write the packed ones back)
 		mm.instance_count = maxi(64, mm.instance_count * 2)
+		if where == 1 and _g_cast.has(g):
+			(_g_cast[g] as MultiMeshInstance3D).multimesh.instance_count = mm.instance_count
 		for k: int in i:
-			mm.set_instance_transform(k, _xf(list[k]))
+			_draw_at(b, k, _xf(list[k]))
 	list.append(pid)
 	if _vol0[pid] == 0.0:
 		_vol0[pid] = sfield.piece_vol[pid]
-	mm.set_instance_transform(i, _xf(pid))
-	mm.visible_instance_count = i + 1
-	_g_mmi[b].visible = true
+	_draw_at(b, i, _xf(pid))
+	_draw_count(b, i + 1)
 	_g_pids[b] = list
 	_where[pid] = where
 	_slot[pid] = i
@@ -391,7 +397,6 @@ func _remove(pid: int) -> void:
 	if pid >= _where.size() or _where[pid] == 0:
 		return
 	var b: int = _grp[pid] * 2 + _where[pid] - 1
-	var mm: MultiMesh = _g_mm[b]
 	var list: PackedInt32Array = _g_pids[b]
 	var i: int = _slot[pid]
 	var last: int = list.size() - 1
@@ -399,12 +404,10 @@ func _remove(pid: int) -> void:
 		var moved: int = list[last]
 		list[i] = moved
 		_slot[moved] = i
-		mm.set_instance_transform(i, _xf(moved))
-	mm.set_instance_transform(last, _hidden_xf)
+		_draw_at(b, i, _xf(moved))
+	_draw_at(b, last, _hidden_xf)
 	list.resize(last)
-	mm.visible_instance_count = last
-	if last == 0:
-		_g_mmi[b].visible = false
+	_draw_count(b, last)
 	_g_pids[b] = list
 	_where[pid] = 0
 
@@ -544,11 +547,16 @@ func rebuild_async(near: PackedInt32Array) -> void:
 
 
 func _build_far(g: int) -> void:
+	_g_mm[g * 2 + 1].mesh = _far_mesh_of(g)
+	if _g_cast.has(g):
+		(_g_cast[g] as MultiMeshInstance3D).multimesh.mesh = _g_mm[g * 2 + 1].mesh
+
+
+func _far_mesh_of(g: int) -> Mesh:
 	if _g_look[g] != "":  # [art3] a kit piece: its own light mesh, the kit's one material
-		_g_mm[g * 2 + 1].mesh = JunkLooks.look_mesh(_g_look[g], 1)
-		return
+		return JunkLooks.look_mesh(_g_look[g], 1)
 	var fm: Mesh = JunkLod.far_mesh(_g_model[g], JunkLod.FAR_TRIS[quality] * (4 if _g_heavy[g] == 1 else 1))
-	_g_mm[g * 2 + 1].mesh = fm if DevHooks.has("no-far-single") else JunkLooks.far(JunkFarSingle.single(fm), _g_model[g])  # [orbE] one draw per far model
+	return fm if DevHooks.has("no-far-single") else JunkLooks.far(JunkFarSingle.single(fm), _g_model[g])  # [orbE] one draw per far model
 
 
 ## budget_us > 0 [v5load]: also stop once this call has used that much time (play: 2.5 ms a frame).
@@ -742,7 +750,23 @@ func _reseat_piece(pid: int) -> void:
 
 func _set_xf(pid: int) -> void:
 	if pid < _where.size() and _where[pid] != 0:
-		_g_mm[_grp[pid] * 2 + _where[pid] - 1].set_instance_transform(_slot[pid], _xf(pid))
+		_draw_at(_grp[pid] * 2 + _where[pid] - 1, _slot[pid], _xf(pid))
+
+
+## Buffer b's copy i, and its shadow when b is a near buffer whose pieces cast one.
+func _draw_at(b: int, i: int, xf: Transform3D) -> void:
+	_g_mm[b].set_instance_transform(i, xf)
+	if b % 2 == 0 and _g_cast.has(b / 2):
+		(_g_cast[b / 2] as MultiMeshInstance3D).multimesh.set_instance_transform(i, xf)
+
+
+func _draw_count(b: int, n: int) -> void:
+	_g_mm[b].visible_instance_count = n
+	_g_mmi[b].visible = n > 0
+	if b % 2 == 0 and _g_cast.has(b / 2):
+		var cast: MultiMeshInstance3D = _g_cast[b / 2]
+		cast.multimesh.visible_instance_count = n
+		cast.visible = n > 0
 
 
 var focus_cell: int = -1
