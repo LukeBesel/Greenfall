@@ -932,6 +932,30 @@ func test_verdance_full_line_stops_speed_purchases_but_not_local_hires() -> void
 	await get_tree().process_frame  # the Bay queues its temporary preview for deletion
 
 
+## A full planet used to refuse the one robot a new base needs before it can be woken, and only a
+## woken base can be sent a robot: that base stayed asleep for good.
+func test_full_planet_still_lets_a_new_base_hire_its_first_robot() -> void:
+	const FAR := 1500
+	var fleet := SphereFleet.new()
+	fleet.crew = _crew()
+	add_child_autofree(fleet)
+	Research.grant("salvage_logic")
+	fleet.crew.hubs = PackedInt32Array([100, FAR])
+	var lumi := Node3D.new()
+	add_child_autofree(lumi)
+	fleet.crew.focus = lumi
+	_give(1e7, 1e6)
+	for i: int in fleet.planet_cap():
+		fleet.crew.spawn("haulbug", 0, 100)
+	lumi.global_position = fleet.crew.surface.center_fn.call(100) * _g5.radius_m
+	assert_eq(fleet.build_block_reason("scoopie"), tr("No room for more robots."), "the home base keeps the limit")
+	lumi.global_position = fleet.crew.surface.center_fn.call(FAR) * _g5.radius_m
+	assert_eq(fleet.here_hub(), FAR)
+	assert_eq(fleet.build_block_reason("scoopie"), "", "the first robot here")
+	fleet.crew.spawn("scoopie", 0, FAR, FAR)
+	assert_eq(fleet.build_block_reason("scoopie"), tr("No room for more robots."), "only the first")
+
+
 func test_verdance_manual_last_hire_refunds_only_the_paid_order_once() -> void:
 	GameState.flags.erase("fabricator")
 	var crew := _crew()
