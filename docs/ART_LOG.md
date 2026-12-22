@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Verify the dented teal steel drum in slot 13 and its two bungs at street distance, then deliver the fallen and crushed barrels.
+**Next step** — Inspect the crushed opening and interior of barrel 02 in slot 14, then check barrel 03 and make the next scale sheet.
 
 ## Production art
 
@@ -35,6 +35,7 @@ Each Game view uses the Verdance camera at 7.25 m, −0.27 rad and 62° vertical
 |---|---|---:|---|---|---|---|
 | Cracked tyre · peeled tread | [tyre_02.glb](../assets/litter/tyre_02.glb) · [Mesh](../assets/litter/tyre_02.res) | 796 | 2K · slot 11 | [Game](bakeoff/codex/production/tyre_02_game.jpg) · [Detail](bakeoff/codex/production/tyre_02_detail.jpg) | Wire ends are only on the full mesh | READY FOR REVIEW |
 | Cracked tyre · ruptured casing | [tyre_03.glb](../assets/litter/tyre_03.glb) · [Mesh](../assets/litter/tyre_03.res) | 792 | 2K · slot 12 | [Game](bakeoff/codex/production/tyre_03_game.jpg) · [Detail](bakeoff/codex/production/tyre_03_detail.jpg) | Split reads best facing the player | READY FOR REVIEW |
+| Rusted barrel · dented teal | [barrel_01.glb](../assets/litter/barrel_01.glb) · [Mesh](../assets/litter/barrel_01.res) | 796 | 2K · slot 13 | [Game](bakeoff/codex/production/barrel_01_game.jpg) · [Detail](bakeoff/codex/production/barrel_01_detail.jpg) | Lid hardware flattens in the far band | READY FOR REVIEW |
 
 ## Verdance field check · first ten
 
