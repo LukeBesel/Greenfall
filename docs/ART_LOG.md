@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Check the drain hose on the Low washer against the full model from behind and at street distance. Ten pieces await review. Finish the fridge when a slot opens.
+**Next step** — Compare the revised street props beside Lumi in daylight and at night on Verdance. Ten pieces await review. Finish the fridge when a slot opens.
 
 ## Production art
 
@@ -74,7 +74,7 @@ Each Game view uses the Verdance camera at 7.25 m, −0.27 rad and 62° vertical
 
 **Field meshes, slots 28–30** — [Low](bakeoff/codex/production/frame30_low.jpg) · [Low detail](bakeoff/codex/production/frame30_low_detail.jpg) · [Low back](bakeoff/codex/production/frame30_low_back.jpg) · [Medium](bakeoff/codex/production/frame30_medium.jpg) · [High](bakeoff/codex/production/frame30_high.jpg) · [High detail](bakeoff/codex/production/frame30_high_detail.jpg) · [High back](bakeoff/codex/production/frame30_high_back.jpg)
 
-The revised Low models use 320 triangles each. The car keeps its broken side windows open, two tapered front seat backs and a steel support behind the exposed brake. [Medium](bakeoff/codex/production/car_med.jpg) also keeps the dashboard and door frame. The trolley has separate steel forks and rubber tyres on [Low](bakeoff/codex/production/cart_low.jpg), [Medium](bakeoff/codex/production/cart_med.jpg) and [High](bakeoff/codex/production/cart_game.jpg). The hubs have a ring of grease around each axle. All four tyres touch the road. The Low wheels still look angular up close. The washer keeps its recessed drum mouth, handle and six pressed ribs. The revised field meshes passed another 8,400-piece test across four settings. For the reduced car I baked the worn trim, door catches, broken windscreen and exposed brake from the full car into shared space on its 2K sheet. The far rear wheels retain the vent pattern. The underside and cabin materials use the same atlas across all eleven levels.
+The revised Low models use 320 triangles each. The car keeps its broken side windows open, two tapered front seat backs and a steel support behind the exposed brake. [Medium](bakeoff/codex/production/car_med.jpg) also keeps the dashboard and door frame. The trolley has separate steel forks and rubber tyres on [Low](bakeoff/codex/production/cart_low.jpg), [Medium](bakeoff/codex/production/cart_med.jpg) and [High](bakeoff/codex/production/cart_game.jpg). The hubs have a ring of grease around each axle. All four tyres touch the road. The Low wheels still look angular up close. The washer keeps its recessed drum mouth, handle and six pressed ribs. Its [drain hose](bakeoff/codex/production/washer_hose.jpg) bends around the rear service hatch. The top row shows native crops from 7.25 m. The row below shows the same meshes up close, from Low to Medium, High and the full model. The ribs follow the curve on all three field meshes. The revised field meshes passed another 8,400-piece test across four settings. For the reduced car I baked the worn trim, door catches, broken windscreen and exposed brake from the full car into shared space on its 2K sheet. The far rear wheels retain the vent pattern. The underside and cabin materials use the same atlas across all eleven levels.
 
 **Moving camera** — [Near](bakeoff/codex/production/motion30_close.png) · [Distance change](bakeoff/codex/production/motion30_switch.png)
 
