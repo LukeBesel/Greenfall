@@ -9,4 +9,4 @@ Harbor Lights and Pocket Orbit are original instrumental game tracks composed fo
 
 ## December 22 · Lumi and Juno face-off
 
-docs/bakeoff/claude/ is original work modelled by script in Blender for Greenfall, with procedural textures. No outside or AI-generated assets.
+docs/bakeoff/claude/ is original work modelled by script in Blender for Greenfall, with procedural textures. No outside or AI-generated assets are in the models. Lettering uses Barlow Bold (OFL, already in ui/fonts/barlow). The hero and play-camera pictures borrow the repo's Poly Haven props and textures (CC0, listed in docs/CREDITS.md) as a backdrop.
