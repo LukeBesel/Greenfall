@@ -144,6 +144,7 @@ func _rebuild(gain: int = 0) -> void:
 	var hs := ScrollContainer.new()
 	hs.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	hs.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	hs.follow_focus = true
 	hl.add_child(hs)
 	_heir_box = VBoxContainer.new()
 	_heir_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -153,7 +154,8 @@ func _rebuild(gain: int = 0) -> void:
 		_heir_box.add_child(_heirloom_row(h))
 	var foot := HBoxContainer.new()
 	outer.add_child(foot)
-	var hint := UITheme.label(tr("Enter / A  choose      Esc / B  back"), 12, UITheme.MUTED)
+	# Live glyphs: the typed hint named the keys to a pad player too.
+	var hint := PromptLabel.new(tr("{ui_accept}  confirm") + "     " + tr("{ui_cancel}  close"), 12)
 	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	foot.add_child(hint)
 	var back := Button.new()
@@ -162,8 +164,20 @@ func _rebuild(gain: int = 0) -> void:
 	back.pressed.connect(close_bridge)
 	UITheme.juice(back, 1.02)
 	foot.add_child(back)
+	_link_heirlooms(back)
 	if _first == null:
 		_first = back
+
+
+## Up / down walk the Heirloom buttons one by one: the D-pad's geometric search cannot see rows
+## scrolled out of the list, so it skipped to "Back" and a pad never reached the last ones.
+func _link_heirlooms(back: Button) -> void:
+	var list: Array[Node] = _heir_box.find_children("*", "Button", true, false)
+	for i: int in list.size():
+		var b: Button = list[i]
+		if i > 0:
+			b.focus_neighbor_top = b.get_path_to(list[i - 1])
+		b.focus_neighbor_bottom = b.get_path_to(list[i + 1] if i < list.size() - 1 else back)
 
 
 func _world_row(i: int) -> Control:
