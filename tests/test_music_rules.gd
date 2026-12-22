@@ -116,6 +116,39 @@ func test_pick_rule_skips_the_intro_song_when_checking_repeats() -> void:
 	assert_eq(Tunes.pick_main_rule([MAIN] as Array[String], [MAIN], _rng, func(_x: String) -> float: return 1.0), "", "only the main theme and it just played: silence")
 
 
+func test_a_restart_does_not_open_on_the_song_that_played_last() -> void:
+	Tunes.grant("sunbaked", true)
+	Tunes.grant("morning_shift", true)
+	for last: String in [MAIN, "sunbaked", "morning_shift"]:
+		for i: int in 20:
+			var d: Node = _director()
+			Tunes.st()["last"] = last
+			d.context = "play"
+			d._recall_last()
+			assert_ne(Tunes.pick_next("verdance", "explore", 0.0, d.recent, _rng), last)
+			assert_ne(Tunes.pick_any(d.recent, _rng), last)
+
+
+func test_a_scratched_cd_does_not_hide_the_song_before_it() -> void:
+	Tunes.grant("sunbaked", true)
+	var d: Node = _director()
+	d.context = "play"
+	assert_true(d._start("sunbaked", 0.1))
+	assert_eq(Tunes.st().get("last"), "sunbaked")
+	Tunes.held().append("dune_caravan")
+	d.scratch = "dune_caravan"
+	assert_true(d._start("dune_caravan", 0.1))
+	assert_eq(d.recent[-1], "sunbaked", "the disc leaves the list alone")
+	assert_eq(Tunes.play_count("dune_caravan"), 1)
+	d.scratch = ""
+
+
+func test_no_disc_is_spent_without_a_sound_device() -> void:
+	assert_true(Tunes.no_sound_device("Dummy", "macOS"))
+	assert_false(Tunes.no_sound_device("CoreAudio", "macOS"))
+	assert_false(Tunes.no_sound_device("Dummy", "headless"), "test runs have no sound and still play discs")
+
+
 func test_background_shuffle_follows_the_rules() -> void:
 	for id: String in ["clean_sweep", "morning_shift", "dune_caravan", "strip_mine_shuffle"]:
 		Tunes.grant(id, true)

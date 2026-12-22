@@ -512,9 +512,17 @@ func _drive(dt: float) -> void:
 			gap_left -= dt
 			if gap_left > 0.0:
 				return
+			_recall_last()
 			var id: String = Tunes.pick_next(_planet(), Audio.get_music_mood(), Audio.get_restoration(), recent, rng)
 			if id == "" or not _start(id, 2.0):
 				gap_left = 5.0  # nothing fits (yet), or the file would not load: look again soon
+
+
+## The game was closed and opened: the song that played last time must not open this one too.
+func _recall_last() -> void:
+	var last: String = str(Tunes.st().get("last", ""))
+	if recent.is_empty() and last != "":
+		recent.append(last)
 
 
 func _drive_radio(s: Dictionary, playing: bool, xf: float) -> void:
@@ -522,6 +530,7 @@ func _drive_radio(s: Dictionary, playing: bool, xf: float) -> void:
 		return
 	if radio == Tunes.SHUFFLE:
 		if not playing or float(s["t"]) >= float(s["len"]) - xf:
+			_recall_last()
 			var id: String = Tunes.pick_any(recent, rng)
 			if id != "" and (not playing or id != str(s["id"])):
 				_start(id, xf if playing else END_FADE_S)
@@ -673,10 +682,13 @@ func _start(id: String, fade: float) -> bool:
 	if scratch == id and (not _p[k].playing or not Tunes.spend_scratched(id, _scratch_in_rubble)):
 		_clear_slot(k)
 		return false
-	if recent.is_empty() or recent[recent.size() - 1] != id:
-		recent.append(id)
-		if scratch != id:
+	# A scratched CD stays out of the list, or the song before it could come straight back after it.
+	if scratch != id:
+		if recent.is_empty() or recent[recent.size() - 1] != id:
+			recent.append(id)
 			Tunes.note_play(id)
+		if context == "play":
+			Tunes.st()["last"] = id
 	while recent.size() > 6:
 		recent.remove_at(0)
 	print("[tunes] now playing %s (%s%s)" % [id, context, (", CD player " + radio) if radio != "" and context == "play" else ""])
