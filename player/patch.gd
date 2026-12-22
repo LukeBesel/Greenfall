@@ -1493,6 +1493,11 @@ func _at_bay_controls() -> bool:
 	return task.has("_scoopie_offer") or task.has("_haul_offer")
 
 
+## The spots where E is the station's, whatever Lumi carries or has at his feet.
+func _at_controls() -> bool:
+	return _at_bay_controls() or Bellford.at_repair_controls(self) or Outposts.at_repair_controls(self)
+
+
 ## Input and Juno share one choice, including when a bale is under the bench.
 func pickup_target() -> JunkCube:
 	if carried.size() >= carry_cap():
@@ -1503,12 +1508,12 @@ func pickup_target() -> JunkCube:
 			return _ejected_bale
 		return null
 	var loose := nearest_loose_cube()
-	return null if loose and (_bench_first(loose) or _at_bay_controls() or Bellford.at_repair_controls(self)) else loose
+	return null if loose and (_bench_first(loose) or _at_controls()) else loose
 
 
 ## Keep the stack at the controls. The dedicated drop button still works.
 func _carry_prompt() -> String:
-	if Bellford.at_repair_controls(self) or _at_bay_controls():
+	if _at_controls():
 		return world.interact_prompt(self)
 	return OrbitSites.boarding_prompt(world, global_position)
 
