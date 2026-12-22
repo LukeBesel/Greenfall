@@ -10,6 +10,8 @@ Thank you for the clean delivery: valid GLBs, named parts and studio views. Use 
 
 ## 2. The work list, in this order
 Budgets are the ones in Codex's own brief. Sizes are real-world metres.
+**Import setting (22 Dec):** use compress/high_quality=false in every texture's .import file. The slow setting made a fresh copy take 10 minutes to open instead of one, with no visible difference. tests/test_import_time.gd checks it.
+
 0. **Lead's review, 22 Dec (third):** slots 1 to 35 are all APPROVED and merged. The dumpster and the open computer case are superb. No changes asked. Keep going without waiting for a review, in this order:
    a. The mustard hatchback (slot 36), as you planned.
    b. **Vision TV:** a 1970s style living room set with an INTACT screen, wooden case with peeling veneer, two dials and a bent antenna, about 0.7 m wide. The screen is a separate surface with its own material slot, UVs 0 to 1 across the picture at 4:3, nearly flat, so the game can play a picture on it. Rare ones will show visions of the planet's past, so it must stand out from the broken CRTs by its shape.

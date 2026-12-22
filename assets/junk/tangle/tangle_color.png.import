@@ -18,7 +18,7 @@ dest_files=["res://.godot/imported/tangle_color.png-f9d89c69ec8f82c3b84fafe476e9
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

@@ -18,7 +18,7 @@ dest_files=["res://.godot/imported/tower_orm.png-00a5f61170610ae3e4fa0bdde1ec023
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
