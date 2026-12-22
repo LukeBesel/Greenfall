@@ -1013,7 +1013,7 @@ func auto_detect_display(cfg: ConfigFile) -> void:
 	var d: Dictionary = QualityDetect.pick(QualityDetect.probe_info())
 	if not has_q:
 		# [v10ui] A new install starts on High (owner: "Default quality preset to high."). Only
-		# hardware that cannot run it (software GPU, Compatibility / Mobile renderer, Steam Deck)
+		# hardware that cannot run it (built-in PC graphics, software GPU, Compatibility / Mobile, Steam Deck)
 		# gets the detected Low and the frame-rate probe; High is not stepped down behind the
 		# player's back.
 		_detected_quality(d, not cfg.has_section_key("display", "render_scale"))
