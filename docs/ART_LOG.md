@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Check whether the exhaust inlet and shield remain visible at 120 and 80 triangles. Ten pieces await review. Finish the fridge when a slot opens.
+**Next step** — Compare wheel and body detail on the wrecked car across the field meshes. Ten pieces await review. Finish the fridge when a slot opens.
 
 ## Production art
 
@@ -59,7 +59,7 @@ Each Game view uses the Verdance camera at 7.25 m, −0.27 rad and 62° vertical
 | Food container · peeled foil tray | [food_02.glb](../assets/litter/food_02.glb) · [Mesh](../assets/litter/food_02.res) | 784 | 2K · slot 23 | [Game](bakeoff/codex/production/food_02_game.jpg) · [Detail](bakeoff/codex/production/food_02_detail.jpg) | The torn seal bends away from the fluting. The pressed base keeps the foil floor visible on pavement. | READY FOR REVIEW |
 | Food container · opened tomato tin | [food_03.glb](../assets/litter/food_03.glb) · [Mesh](../assets/litter/food_03.res) | 780 | 2K · slot 24 | [Game](bakeoff/codex/production/food_03_game.jpg) · [Detail](bakeoff/codex/production/food_03_detail.jpg) | A folded hinge joins the lid to the rim at all seven levels. The pull tab disappears below 240 triangles. | READY FOR REVIEW |
 | Scrap metal · torn roofing | [scrap_01.glb](../assets/litter/scrap_01.glb) · [Mesh](../assets/litter/scrap_01.res) | 784 | 2K · slot 25 | [Game](bakeoff/codex/production/scrap_01_game.jpg) · [Detail](bakeoff/codex/production/scrap_01_detail.jpg) · [Scale](bakeoff/codex/production/scale_25.jpg) · [Group](bakeoff/codex/production/scale_25_detail.jpg) | [Low near](bakeoff/codex/production/scrap_01_lowdetail.jpg) shows the rusty corrugations. [Far](bakeoff/codex/production/scrap_01_fardetail.jpg) retains the two upturned points. One hides the nearest trough head-on. | READY FOR REVIEW |
-| Scrap metal · broken exhaust | [scrap_02.glb](../assets/litter/scrap_02.glb) · [Mesh](../assets/litter/scrap_02.res) | 796 | 2K · slot 26 | [Game](bakeoff/codex/production/scrap_02_game.jpg) · [Detail](bakeoff/codex/production/scrap_02_detail.jpg) | Crimped shield and flange studs simplify at distance. | READY FOR REVIEW |
+| Scrap metal · broken exhaust | [scrap_02.glb](../assets/litter/scrap_02.glb) · [Mesh](../assets/litter/scrap_02.res) | 796 | 2K · slot 26 | [Game](bakeoff/codex/production/scrap_02_game.jpg) · [Detail](bakeoff/codex/production/scrap_02_detail.jpg) | [Low near](bakeoff/codex/production/scrap_02_lowdetail.jpg) retains the crimped shield. [Far](bakeoff/codex/production/scrap_02_fardetail.jpg) keeps the inlet and raised shield. The flange studs drop out and the end cap texture stretches at 80 triangles. | READY FOR REVIEW |
 | Scrap metal · bound copper cable | [scrap_03.glb](../assets/litter/scrap_03.glb) · [Mesh](../assets/litter/scrap_03.res) | 796 | 2K · slot 27 | [Game](bakeoff/codex/production/scrap_03_game.jpg) · [Detail](bakeoff/codex/production/scrap_03_detail.jpg) | [Low near](bakeoff/codex/production/scrap_03_lowdetail.jpg) shows the full bundle. [Low far](bakeoff/codex/production/scrap_03_fardetail.jpg) preserves the two ends but skips the middle winding. | READY FOR REVIEW |
 
 ## Large junk
@@ -104,7 +104,7 @@ With 8,400 test pieces across 42 cells, the field and pile code passed 56 buffer
 
 I inspected the last seven staged on the crossing by day and at night on Low in the 23c930055 build. The shots use the live player camera at 7.25 m, 62° vertical field of view and −0.27 rad pitch. The closer daytime view uses 5.9 m. The amber opening, open clamshell and stripped coil separate well. The foil tray and corrugated edge are subtle at night. The Blender view uses the source GLBs at true relative sizes. These placements are for material review only.
 
-All 27 GLBs reference the same three 2048² maps. One of each piece totals 21,089 triangles at full detail. Successive totals are 13,009, 8,411, 6,297, 4,712, 3,138 and 2,122. All 189 index sets meet budget. The 8,400-instance test passed on all four quality settings in Compatibility mode. I checked 56 complete buffer states, 7,452 sampled transforms and 216 sets of loose and pile material bindings. Removing 1,200 instances left the correct 7,200 after streaming. This checks correctness only.
+All 27 GLBs reference the same three 2048² maps. One of each piece totals 21,089 triangles at full detail. Successive totals are 13,009, 8,411, 6,297, 4,712, 3,136 and 2,122. All 189 index sets meet budget. The 8,400-instance test passed on all four quality settings in Compatibility mode. I checked 56 complete buffer states, 7,452 sampled transforms and 216 sets of loose and pile material bindings. Removing 1,200 instances left the correct 7,200 after streaming. This checks correctness only.
 
 **On slopes, slots 21–27** — [Player camera](bakeoff/codex/production/hill27_game.png) · [Closer](bakeoff/codex/production/hill27_close.png)
 
