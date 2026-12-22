@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Finish Haul Bug for slot 40. Check the loaded and empty beds, both drive types at night and the shared scale view with the hatchback, TV and beetle.
+**Next step** — Check Seedling at the Verdance crossing for slot 41, both with the chute visible and with the lift moving. Follow with Drip, Parts Finder, Multibot and Skimmer.
 
 ## Production art
 
@@ -170,11 +170,12 @@ The donor bonnet has a faded double stripe on one half and a riveted repair on t
 
 **Footing for the lead** — I drove both imports through the actual `_pose` in Godot 4.7.2. The stock bump pitch can bury the front feet by 162 mm. The pictures use a tested visual correction. At each unadjusted pose, transform these [four points per shoe](bakeoff/codex/production/beetle_contacts.json) from leg-local to the local ground plane. Subtract the lowest signed height along ground up from the visual child only. Start from the base offset on every tick. This preserves the gameplay position, rotation and clearance box. Over 1,714 poses per mesh covering idle, walk, notice, back, bump and recovery, the corrected lowest point stayed within −0.51 to +6.08 mm of a flat surface. Slopes and folded spawn scale still need an integration check. The [pose results](bakeoff/codex/production/beetle_clearance.csv) are in millimetres. The follow camera used 7.25 m, −0.27 rad and 62° vertical FOV at 1920 × 1080.
 
-## Helper bots · slot 39
+## Helper bots · slots 39–40
 
 | Unit | GLB | Assembled near¹ | Far | Follow camera | Status |
 |---|---|---:|---:|---|---|
 | Scoopie | [scoopie.glb](../assets/helpers/scoopie.glb) | 8,824 / 9,374 / 9,472 / 11,632 | 572 wheels · 596 hover | [Verdance](bakeoff/codex/production/crew39_lane.jpg) · [Finishes](bakeoff/codex/production/crew39_looks.jpg) · [Work cycle](bakeoff/codex/production/crew39_work.jpg) · [Closer](bakeoff/codex/production/scoopie39_detail.jpg) | READY FOR REVIEW |
+| Haul Bug | [haulbug.glb](../assets/helpers/haulbug.glb) | 9,466 / 9,936 / 10,354 / 14,710 | 660 per variant | [Load test](bakeoff/codex/production/haul40_load.jpg) · [Closer](bakeoff/codex/production/haul40_detail.jpg) · [After dark](bakeoff/codex/production/crew40_dusk.jpg) · [Shared scale 36–40](bakeoff/codex/production/stage40.jpg) | READY FOR REVIEW |
 
 ¹ Restored, Salvage, Modern, Hover. These are full open-eye assemblies with the existing faces, instanced wheels or pods, arms and lights. They exclude cargo, the ground effect, inactive options and the unused beam. Scoopie stores 8,746 triangles including alternatives and a 12-triangle hull. One unit is one metre, Y up, local forward −Z. The part origins are the live worker sockets. The GLB is a library for the current robot rig. Spawning its scene as a single robot would overlap the alternatives.
 
@@ -185,6 +186,10 @@ The donor bonnet has a faded double stripe on one half and a riveted repair on t
 **Checks** — I staged the helpers at the crossing in a fresh Verdance session with the game camera at 7.25 m, 62° vertical field of view and −0.27 rad pitch. The bots flank the unchanged player. I cleared nearby loose litter for the test. The close angles use the same rigs on a separate stage with the project’s CC0 worn asphalt from Poly Haven. The four finishes read from top to bottom in the order above. The range crops show the 24 m view first, then the two drives at 41–42 m empty and loaded, at 3× nearest-neighbour scale. The pictures show the production GLBs loaded temporarily on the existing rigs. The lead still needs to wire them in. The split bearings clear the ram throughout 245 boom angles. I also checked 107 recorded poses on each finish. The pivot rod stays seated. The lit hover units use the same two housing surfaces and separate light as before.
 
 **Distance check for the lead** — [Approach and far models](bakeoff/codex/production/crew39_range.jpg). I also saw a partial Lumi when the first staged view opened at 27.1 m in a paused session. In a separate sweep starting at 7.25 m the body stayed present through the same distance in both directions. Check `LumiLod` first-frame visibility near the 30 m switch with its 3 m margin, particularly on entering Command. No player assets or camera scripts changed.
+
+**Haul Bug** — 10,872 triangles stored including five alternatives and a 12-triangle `hb_carrier-convcolonly`. Uses the same three 2K maps and assembly method. Use `hb_guard` under the moving head. Retain `hb_feeler`, `hb_beacon`, `hb_body`, `hb_base`, `hb_patch`, `hb_guts`, `hb_fork`, `hb_clamp_l`, `hb_clamp_r`, `hb_tyre`, `hb_meter`, `hb_ring`, `hb_status`, `hb_lamps`, `hb_body_glow`, `hb_hub_glow`, `hb_pod` and `hb_pod_glow`. Keep the real bales on `Cargo`. Swap `hb_far_open` and `hb_far_carry` at the empty/loaded transition. For Hover use `hb_far_hover` and `hb_far_hover_carry`. `hb_far` is a fallback for an unmodified loader.
+
+**Eight-bale landing** — I matched the tyres to their axles, raised the deck and changed the clamp pads. In 107 recorded poses per finish the new assembly cleared the tyres, straps and bales with a **63 mm maximum visual drop at the wheels**. Without that limit I still saw tyre contact on 14 loaded poses per wheeled finish. See the following reproduction and pickup notes for the lead. The last frame of the load test uses the limit temporarily and moves Cargo with the body, with the bed height offset at +5 mm. The ground and vehicle shaders are unchanged.
 
 ## Haul Bug · current game, for the lead
 
