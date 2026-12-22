@@ -70,6 +70,21 @@ func test_night_is_readable_and_day_is_lit() -> void:
 	assert_false(_sd.moon.visible)
 
 
+## SDFGI swaps the sky fill for its own probes, which left streets in shade pure black at noon.
+func test_the_sky_fill_lights_the_shade_on_every_preset() -> void:
+	_setup(1840.0, Vector3(0, 0, 1840), 0.5)
+	var was: int = Settings.quality
+	for q: int in 4:
+		Settings.quality = q
+		_sd.env.sdfgi_enabled = q >= Settings.Quality.HIGH  # what the preset asks for
+		for t: float in [0.26, 0.5, 0.74, 0.0]:
+			_sd.spin = SkyDirector.spin_for_local_time(t, _pos)
+			_sd._apply_sphere()
+			assert_false(_sd.env.sdfgi_enabled, "preset %d at %.2f" % [q, t])
+			assert_gt(_sd.env.ambient_light_energy, 0.85)
+	Settings.quality = was
+
+
 func _lamp_layers() -> OrbitLayers:
 	_setup(1840.0, Vector3(0, 0, 1840), 0.0)
 	var layers := OrbitLayers.new()

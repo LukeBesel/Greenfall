@@ -96,6 +96,7 @@ func _ready() -> void:
 	env.adjustment_enabled = true
 	env.adjustment_saturation = 1.1
 	env.adjustment_contrast = 1.05
+	env.set_meta("own_look", true)  # the quality preset leaves it alone (Settings.apply_quality_to_tree)
 	var we := WorldEnvironment.new()
 	we.environment = env
 	vp.add_child(we)
