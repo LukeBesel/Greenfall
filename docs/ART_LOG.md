@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Finish the fractured amber jar for slot 21 and check its lid and shards on the road at 7.25 m. Follow with food containers in slots 22–24, then scrap metal in 25–27.
+**Next step** — Check the open fibre clamshell for slot 22 at both field distances, then the foil tray and opened tin.
 
 ## Production art
 
@@ -52,6 +52,7 @@ Each Game view uses the Verdance camera at 7.25 m, −0.27 rad and 62° vertical
 | Wet cardboard · open carton | [cardboard_03.glb](../assets/litter/cardboard_03.glb) · [Mesh](../assets/litter/cardboard_03.res) | 740 | 2K · slot 18 | [Game](bakeoff/codex/production/cardboard_03_game.jpg) · [Detail](bakeoff/codex/production/cardboard_03_detail.jpg) | Water damage starts at the foot of the carton. Keep its torn flaps upright on the street. | APPROVED |
 | Broken glass · green longneck | [glass_01.glb](../assets/litter/glass_01.glb) · [Mesh](../assets/litter/glass_01.res) | 796 | 2K · slot 19 | [Game](bakeoff/codex/production/glass_01_game.jpg) · [Detail](bakeoff/codex/production/glass_01_detail.jpg) | Opaque glass. Three splinters lean on the bottle. Seat the pivot 12 mm above the road mesh | APPROVED |
 | Broken glass · wired pane | [glass_02.glb](../assets/litter/glass_02.glb) · [Mesh](../assets/litter/glass_02.res) | 680 | 2K · slot 20 | [Game](bakeoff/codex/production/glass_02_game.jpg) · [Detail](bakeoff/codex/production/glass_02_detail.jpg) · [Scale](bakeoff/codex/production/scale_20.jpg) · [Group](bakeoff/codex/production/scale_20_detail.jpg) | Opaque wired glass. Diffused pane glare and supported all three sloping shards at each detail level. | APPROVED |
+| Broken glass · amber preserve jar | [glass_03.glb](../assets/litter/glass_03.glb) · [Mesh](../assets/litter/glass_03.res) | 792 | 2K · slot 21 | [Game](bakeoff/codex/production/glass_03_game.jpg) · [Detail](bakeoff/codex/production/glass_03_detail.jpg) | Opaque amber. Preserve the lid height. Tiny loose chips drop out first at distance. | READY FOR REVIEW |
 
 ## Verdance field check · slots 11–20
 
