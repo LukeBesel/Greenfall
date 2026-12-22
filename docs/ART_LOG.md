@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Check the lead’s review of slots 11–20 and fix any requested changes. With a free slot, build the fractured amber jar in slot 21, then the three food containers.
+**Next step** — Finish the fractured amber jar for slot 21 and check its lid and shards on the road at 7.25 m. Follow with food containers in slots 22–24, then scrap metal in 25–27.
 
 ## Production art
 
@@ -13,7 +13,7 @@ I inspected the same four views on `7404f942a` and `1649d3b33` with this art. Ve
 | 11–20 | [Tyres, drums, paper and glass](bakeoff/codex/production/batch20_studio.png) | [Day](bakeoff/codex/production/batch20_street.jpg) | [Night](bakeoff/codex/production/batch20_dusk.jpg) | [Closer](bakeoff/codex/production/batch20_street_near.jpg) |
 | 1–10 | [Cans, bottles, bags and tyre](bakeoff/codex/production/litter_studio.png) | [Day](bakeoff/codex/production/verdance_day.png) | [Night](bakeoff/codex/production/verdance_night.png) | [Closer](bakeoff/codex/production/verdance_near.png) |
 
-The lead approved slots 1–10 in `1f6c7e50f`. The shared material fix below follows that review. The geometry and LODs of those ten pieces are unchanged.
+The lead approved slots 1–10 in `1f6c7e50f` and all 20 in `23c930055`. The first ten are in the streets and piles. The second ten are merged and await placement.
 
 **Handoff** — Use the **Mesh** links for Godot 4.7.2 MultiMesh. These are ArrayMeshes with six reduced levels, matching shadow meshes and one [shared material](../assets/litter/litter.tres). The GLBs are the source meshes for interchange. All listed litter GLBs passed Khronos validation with zero errors or warnings. Use one version of each piece. If loading a GLB directly, assign the shared material.
 
@@ -42,16 +42,16 @@ Each Game view uses the Verdance camera at 7.25 m, −0.27 rad and 62° vertical
 
 | Asset | Path | Triangles | Textures | Render | Known issues | Status |
 |---|---|---:|---|---|---|---|
-| Cracked tyre · peeled tread | [tyre_02.glb](../assets/litter/tyre_02.glb) · [Mesh](../assets/litter/tyre_02.res) | 796 | 2K · slot 11 | [Game](bakeoff/codex/production/tyre_02_game.jpg) · [Detail](bakeoff/codex/production/tyre_02_detail.jpg) | Wire ends are only on the full mesh | READY FOR REVIEW |
-| Cracked tyre · ruptured casing | [tyre_03.glb](../assets/litter/tyre_03.glb) · [Mesh](../assets/litter/tyre_03.res) | 794 | 2K · slot 12 | [Game](bakeoff/codex/production/tyre_03_game.jpg) · [Detail](bakeoff/codex/production/tyre_03_detail.jpg) | Exposed cords stay embedded through the reductions. Turn the split toward the player for close views. | READY FOR REVIEW |
-| Rusted barrel · dented teal | [barrel_01.glb](../assets/litter/barrel_01.glb) · [Mesh](../assets/litter/barrel_01.res) | 800 | 2K · slot 13 | [Game](bakeoff/codex/production/barrel_01_game.jpg) · [Detail](bakeoff/codex/production/barrel_01_detail.jpg) | Lid plugs flatten in the far band | READY FOR REVIEW |
-| Rusted barrel · ruptured red | [barrel_02.glb](../assets/litter/barrel_02.glb) · [Mesh](../assets/litter/barrel_02.res) | 800 | 2K · slot 14 | [Game](bakeoff/codex/production/barrel_02_game.jpg) · [Detail](bakeoff/codex/production/barrel_02_detail.jpg) | Model rests on its side. Avoid extra tilt | READY FOR REVIEW |
-| Rusted barrel · oil-stained ochre | [barrel_03.glb](../assets/litter/barrel_03.glb) · [Mesh](../assets/litter/barrel_03.res) | 800 | 2K · slot 15 | [Game](bakeoff/codex/production/barrel_03_game.jpg) · [Detail](bakeoff/codex/production/barrel_03_detail.jpg) · [Scale](bakeoff/codex/production/scale_15.jpg) · [Group](bakeoff/codex/production/scale_15_detail.jpg) | Use a distinct key. The vendor catalog already has barrel_03 | READY FOR REVIEW |
-| Wet cardboard · collapsed parcel | [cardboard_01.glb](../assets/litter/cardboard_01.glb) · [Mesh](../assets/litter/cardboard_01.res) | 736 | 2K · slot 16 | [Game](bakeoff/codex/production/cardboard_01_game.jpg) · [Detail](bakeoff/codex/production/cardboard_01_detail.jpg) | Loose tape is visible only up close | READY FOR REVIEW |
-| Wet cardboard · soaked layers | [cardboard_02.glb](../assets/litter/cardboard_02.glb) · [Mesh](../assets/litter/cardboard_02.res) | 728 | 2K · slot 17 | [Game](bakeoff/codex/production/cardboard_02_game.jpg) · [Detail](bakeoff/codex/production/cardboard_02_detail.jpg) | Layers stay in contact through all six reductions. Preserve pavement height for the thin edges. | READY FOR REVIEW |
-| Wet cardboard · open carton | [cardboard_03.glb](../assets/litter/cardboard_03.glb) · [Mesh](../assets/litter/cardboard_03.res) | 740 | 2K · slot 18 | [Game](bakeoff/codex/production/cardboard_03_game.jpg) · [Detail](bakeoff/codex/production/cardboard_03_detail.jpg) | Water damage starts at the foot of the carton. Keep its torn flaps upright on the street. | READY FOR REVIEW |
-| Broken glass · green longneck | [glass_01.glb](../assets/litter/glass_01.glb) · [Mesh](../assets/litter/glass_01.res) | 796 | 2K · slot 19 | [Game](bakeoff/codex/production/glass_01_game.jpg) · [Detail](bakeoff/codex/production/glass_01_detail.jpg) | Opaque glass. Three splinters lean on the bottle. Seat the pivot 12 mm above the road mesh | READY FOR REVIEW |
-| Broken glass · wired pane | [glass_02.glb](../assets/litter/glass_02.glb) · [Mesh](../assets/litter/glass_02.res) | 680 | 2K · slot 20 | [Game](bakeoff/codex/production/glass_02_game.jpg) · [Detail](bakeoff/codex/production/glass_02_detail.jpg) · [Scale](bakeoff/codex/production/scale_20.jpg) · [Group](bakeoff/codex/production/scale_20_detail.jpg) | Opaque wired glass. Diffused pane glare and supported all three sloping shards at each detail level. | READY FOR REVIEW |
+| Cracked tyre · peeled tread | [tyre_02.glb](../assets/litter/tyre_02.glb) · [Mesh](../assets/litter/tyre_02.res) | 796 | 2K · slot 11 | [Game](bakeoff/codex/production/tyre_02_game.jpg) · [Detail](bakeoff/codex/production/tyre_02_detail.jpg) | Wire ends are only on the full mesh | APPROVED |
+| Cracked tyre · ruptured casing | [tyre_03.glb](../assets/litter/tyre_03.glb) · [Mesh](../assets/litter/tyre_03.res) | 794 | 2K · slot 12 | [Game](bakeoff/codex/production/tyre_03_game.jpg) · [Detail](bakeoff/codex/production/tyre_03_detail.jpg) | Exposed cords stay embedded through the reductions. Turn the split toward the player for close views. | APPROVED |
+| Rusted barrel · dented teal | [barrel_01.glb](../assets/litter/barrel_01.glb) · [Mesh](../assets/litter/barrel_01.res) | 800 | 2K · slot 13 | [Game](bakeoff/codex/production/barrel_01_game.jpg) · [Detail](bakeoff/codex/production/barrel_01_detail.jpg) | Lid plugs flatten in the far band | APPROVED |
+| Rusted barrel · ruptured red | [barrel_02.glb](../assets/litter/barrel_02.glb) · [Mesh](../assets/litter/barrel_02.res) | 800 | 2K · slot 14 | [Game](bakeoff/codex/production/barrel_02_game.jpg) · [Detail](bakeoff/codex/production/barrel_02_detail.jpg) | Model rests on its side. Avoid extra tilt | APPROVED |
+| Rusted barrel · oil-stained ochre | [barrel_03.glb](../assets/litter/barrel_03.glb) · [Mesh](../assets/litter/barrel_03.res) | 800 | 2K · slot 15 | [Game](bakeoff/codex/production/barrel_03_game.jpg) · [Detail](bakeoff/codex/production/barrel_03_detail.jpg) · [Scale](bakeoff/codex/production/scale_15.jpg) · [Group](bakeoff/codex/production/scale_15_detail.jpg) | Use a distinct key. The vendor catalog already has barrel_03 | APPROVED |
+| Wet cardboard · collapsed parcel | [cardboard_01.glb](../assets/litter/cardboard_01.glb) · [Mesh](../assets/litter/cardboard_01.res) | 736 | 2K · slot 16 | [Game](bakeoff/codex/production/cardboard_01_game.jpg) · [Detail](bakeoff/codex/production/cardboard_01_detail.jpg) | Loose tape is visible only up close | APPROVED |
+| Wet cardboard · soaked layers | [cardboard_02.glb](../assets/litter/cardboard_02.glb) · [Mesh](../assets/litter/cardboard_02.res) | 728 | 2K · slot 17 | [Game](bakeoff/codex/production/cardboard_02_game.jpg) · [Detail](bakeoff/codex/production/cardboard_02_detail.jpg) | Layers stay in contact through all six reductions. Preserve pavement height for the thin edges. | APPROVED |
+| Wet cardboard · open carton | [cardboard_03.glb](../assets/litter/cardboard_03.glb) · [Mesh](../assets/litter/cardboard_03.res) | 740 | 2K · slot 18 | [Game](bakeoff/codex/production/cardboard_03_game.jpg) · [Detail](bakeoff/codex/production/cardboard_03_detail.jpg) | Water damage starts at the foot of the carton. Keep its torn flaps upright on the street. | APPROVED |
+| Broken glass · green longneck | [glass_01.glb](../assets/litter/glass_01.glb) · [Mesh](../assets/litter/glass_01.res) | 796 | 2K · slot 19 | [Game](bakeoff/codex/production/glass_01_game.jpg) · [Detail](bakeoff/codex/production/glass_01_detail.jpg) | Opaque glass. Three splinters lean on the bottle. Seat the pivot 12 mm above the road mesh | APPROVED |
+| Broken glass · wired pane | [glass_02.glb](../assets/litter/glass_02.glb) · [Mesh](../assets/litter/glass_02.res) | 680 | 2K · slot 20 | [Game](bakeoff/codex/production/glass_02_game.jpg) · [Detail](bakeoff/codex/production/glass_02_detail.jpg) · [Scale](bakeoff/codex/production/scale_20.jpg) · [Group](bakeoff/codex/production/scale_20_detail.jpg) | Opaque wired glass. Diffused pane glare and supported all three sloping shards at each detail level. | APPROVED |
 
 ## Verdance field check · slots 11–20
 
@@ -70,6 +70,33 @@ I checked the three rotations below with the Low near and far meshes on the lead
 The full twenty passed the same 8,400-instance sphere test described below across all four quality presets. All 5,520 sampled transforms matched. The loose and pile checks covered 160 combinations of piece, quality and band. All retained the color, normal and packed maps. Each preset kept 7,200 visible pieces after removing 1,200 and streaming out and back. These are correctness checks, with no frame-rate claim.
 
 ## Placement check for the lead · piles
+
+### Stacked litter · 20 models
+
+[Street mix](bakeoff/codex/production/piles20_street.jpg) · [Drum mix](bakeoff/codex/production/piles20_scrap.jpg) · [Tyre mix](bakeoff/codex/production/piles20_tyres.jpg)
+
+Each sheet shows a simulated heap at 100%, 51% and 15% remaining. The upper row uses the stock placement on `1649d3b33` with test mixes. The lower row stages the same contents from the ground up. I checked all nine pairs with the 7.25 m camera, the full heaps from the side and at distance, and contact between the rendered High meshes in Blender. Captions use the project’s Barlow font (SIL OFL).
+
+Across the three stock heaps, **64 of 390** fillers had no contact path to the pavement, core or a supported neighbour at full height. At 51% the count was 33 of 318, and at 15% it was 9 of 69. All nine staged heaps had zero disconnected pieces within the 3 mm pavement tolerance, including the field shader’s 12 mm drop. A contact does not guarantee a stable stack.
+
+For the lower row I placed long-lived, heavy pieces first, laid some on their sides, tried nearby spots within 0.5 m, and settled each on the surface below. As the core shrank, pieces moved down in the same order without changing their horizontal positions or turns. This offline experiment can make heaps taller. Only flat ground and discrete stages were tested. The lead owns runtime placement.
+
+**Optional poses** — [Game](bakeoff/codex/production/batch20_sides.jpg) · [Detail](bakeoff/codex/production/batch20_sides_near.jpg)
+
+The table follows the images from left to right. Normalize each quaternion in Godot order, rotate the raw model locally, then turn it around the surface normal. Multiply the lift by uniform scale and add the shader allowance separately. Recompute lift for a mesh fitted to another bounding box. The teal drum sits up to 7.8 mm into the surface so it stays grounded at distance.
+
+| Piece | Local rotation (x, y, z, w) | Lift (m) |
+|---|---|---:|
+| barrel_01 | (0.572786, 0, -0.415082, 0.706841) | 0.286193 |
+| bag_01 | (-0.438799, 0, 0.511892, 0.738527) | 0.181383 |
+| bag_02 | (-0.644863, 0, 0.302227, 0.702005) | 0.223713 |
+| can_01 | (0.600033, 0, -0.406941, 0.688737) | 0.032605 |
+| can_02 | (0.682957, 0, -0.101666, 0.723349) | 0.032671 |
+| cardboard_03 | (0.000635, 0, -0.698821, 0.715296) | 0.204565 |
+| bag_03 | (0.399615, 0, 0.477849, 0.782284) | 0.136864 |
+| barrel_03 | (0.543751, 0, -0.537406, 0.644615) | 0.359509 |
+
+### Earlier penetration test · 15 models
 
 [Tyres as placed](bakeoff/codex/production/heap_tyres_full.jpg) · [Adjusted](bakeoff/codex/production/heap_tyres_seated.jpg) · [Mixed drums as placed](bakeoff/codex/production/heap_municipal_full.jpg) · [Adjusted](bakeoff/codex/production/heap_municipal_seated.jpg)
 
