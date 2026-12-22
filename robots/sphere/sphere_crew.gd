@@ -547,6 +547,10 @@ func _hopper_full(u: Dictionary) -> bool:
 			if _route_to(u, grid.cell_at(dp), "to_baler"):
 				_append_goal(u, surface.up_at(dp))
 				return true
+	if _bank_full(u):
+		_drop_job(u)
+		u["idle"] = "bank full"
+		return true
 	_drop_bale(u)
 	return false
 
@@ -1171,9 +1175,23 @@ func _started_cells(hub: int, lim: float, role: String) -> Dictionary:
 ## Skip a search for a finished or fully claimed order.
 func _open_paint(zone: Dictionary) -> bool:
 	for c: int in zone:
-		if cells.is_dirty(c) and not _claimed.has(c) and float(_skip.get(c, -1.0)) < _t:
+		if cells.is_dirty(c) and not _claimed.has(c) and float(_skip.get(c, -1.0)) < _t and not _paint_waits(c):
 			return true
 	return false
+
+
+## Painted trash with no land way from any base it belongs to: an island, or the far bank while the
+## bridge is down. It keeps its paint but holds no order open and calls nobody. It is work again as
+## soon as a road reaches it. haul_land remembers each base's roads, so this is a lookup.
+func _paint_waits(c: int) -> bool:
+	if not cells.is_dirty(c):
+		return false
+	if hubs.is_empty():
+		return not haul_land(hub_cell, c).has(c)
+	for hub: int in hubs:
+		if _zone_reaches(hub, c) and haul_land(hub, c).has(c):
+			return false
+	return true
 
 
 ## This is a priority within the existing road network. Preserve the
@@ -1285,7 +1303,7 @@ func _overdue_order(zone: Dictionary, avoid: Dictionary) -> Dictionary:
 	for c: int in zone:
 		if not _painted_at.has(c):
 			_painted_at[c] = _t  # painted before a load
-		if not _claimed.has(c) and not avoid.has(c) and cells.is_dirty(c):
+		if not _claimed.has(c) and not avoid.has(c) and cells.is_dirty(c) and not _paint_waits(c):
 			oldest = minf(oldest, float(_painted_at[c]))
 	if oldest == INF or _t - oldest < ORDER_AGE_BOUND_S:
 		return {}
@@ -1408,7 +1426,8 @@ func _free_target(from: int, hub: int, lim: float, role: String, zone: Dictionar
 				var local := _local_cell(hub, c, lim, survey)
 				# [O027] Painted ground past this base's haul reach (a patch running out of the
 				# region): its bales would lie where no Haul Bug of this base may collect them.
-				if role == "clean" and not local and not can_haul(hub, c):
+				# can_haul also takes the shore beside a lone hex in a lake; a cleaner needs the hex.
+				if role == "clean" and not local and not (can_haul(hub, c) and haul_land(hub, c).has(c)):
 					pass
 				elif roads.is_empty() or roads.has(c) or not local:
 					if not bank_goal:
@@ -1699,6 +1718,8 @@ func set_obstacles(key: Variant, circles: Array) -> void:
 	for k: Variant in _site_obs:
 		for c: int in SphereObstacles.blocked_cells(grid, _site_obs[k], -2.0):  # inflated: routes keep 2 m off walls
 			blocked[c] = true
+	for shore: ShoreField in _shores.values():
+		shore.find_banks()  # no load lands in a new building
 	_pocket.clear()  # [g11] the buildings changed
 	_obs_t = INF  # refresh the swarm's list on the next tick
 	_evict = true
@@ -1894,24 +1915,31 @@ func zone_cell_done(role: String, c: int) -> bool:
 
 ## Keep clean connectors in the order until its last edge-connected
 ## neighbour finishes. The overlay can show their restored borders meanwhile.
+## Hexes no robot can reach do not hold it open: they stay painted and wait (_paint_waits).
 func _completed_patch(seed: int, z: Dictionary, seen: Dictionary) -> int:
 	if seen.has(seed) or not z.has(seed):
 		return 0
 	var patch: Array[int] = [seed]
 	seen[seed] = true
 	var done := true
+	var waiting := {}
 	var i := 0
 	while i < patch.size():
 		var cell := patch[i]
 		i += 1
 		if not zone_cell_done("clean", cell):
-			done = false
+			if _paint_waits(cell):
+				waiting[cell] = true
+			else:
+				done = false
 		for nb: int in grid.neighbors(cell):
 			if z.has(nb) and not seen.has(nb):
 				seen[nb] = true
 				patch.append(nb)
 	if not done:
 		return 0
+	if not waiting.is_empty():
+		patch = patch.filter(func(c: int) -> bool: return not waiting.has(c))
 	var worked := false
 	for cell: int in patch:
 		if _pending_area.erase(cell):
@@ -2210,6 +2238,8 @@ func _assign_zones() -> void:
 		var r2: String = k.get_slice("|", 0)
 		var hub := int(k.get_slice("|", 1))
 		var z: Dictionary = zone_for(r2, hub)
+		if r2 == "clean":
+			z = _reachable_paint(z)
 		if z.is_empty():
 			continue
 		# A full erase and repaint can happen between two crew ticks.
@@ -2246,6 +2276,15 @@ func _assign_zones() -> void:
 			if not is_called(prior) and bool(was.get(prior["name"], false)) and z.has(int(prior["job"])):
 				_answer_call(prior, {})
 	_paint_added.clear()
+
+
+## `z` without the hexes that wait for a road, so they call nobody off other work.
+func _reachable_paint(z: Dictionary) -> Dictionary:
+	var out := {}
+	for c: int in z:
+		if not _paint_waits(c):
+			out[c] = true
+	return out
 
 
 ## [v8bot] A robot just called to zone `z`: a job outside it is dropped (its hopper is kept), so it
@@ -2656,6 +2695,9 @@ func _find_job(u: Dictionary) -> bool:
 	if not (u["carry"] as Array).is_empty():
 		return _deliver_load(u)
 	if role in ["clean", "skim"] and float(u["hopper"]) >= _capacity(u):
+		if _bank_full(u):
+			u["idle"] = "bank full"
+			return false
 		_drop_bale(u)
 	if role in CrewTending.ROLES and tending.live():
 		return _find_tending(u, here)
@@ -2680,6 +2722,9 @@ func _find_job(u: Dictionary) -> bool:
 	if c < 0:
 		c = claim_dirty(here, int(u["hub"]), rings, role, str(u["name"]), is_called(u))
 	if c < 0:
+		if _bank_full(u):
+			u["idle"] = "bank full"
+			return false
 		if role in ["clean", "skim"] and float(u["hopper"]) > 0.0:
 			_drop_bale(u)  # nothing left: bale what it has so the haulers can take it
 		# Between cleaning jobs a Multibot can take a load to its own scale.
@@ -3428,12 +3473,15 @@ func _no_land_way(c: int) -> bool:
 var _land: Dictionary = {}  # hub -> {cell: true}
 var _frontiers: Dictionary = {}  # hub -> pending road search, until the whole area is known
 var _islands: Dictionary = {}  # hub -> land cut off by water
+var _shores: Dictionary = {}  # hub -> ShoreField: the bank each water hex lands its loads on
 
 
 func _forget_roads(hub: int) -> void:
 	_land.erase(hub)
 	_frontiers.erase(hub)
 	_islands.erase(hub)
+	_shores.erase(hub)
+	_assign_dirty = true  # painted ground may have gained or lost its road
 
 
 func _check_bridge(hub: int) -> void:
@@ -3541,7 +3589,51 @@ const SHORE_GAP_M := 1.85
 
 
 func _shore_slot(source: int, hub: int) -> Vector3:
-	var anchor := _shore_of(source, hub)
+	var anchor := _shore_anchor(source, hub)
+	var slot := _free_shore_slot(anchor, hub)
+	return slot if slot != Vector3.ZERO else anchor
+
+
+## The bank a load from `source` belongs on. Bellford has two, so there the road counts too.
+func _shore_anchor(source: int, hub: int) -> Vector3:
+	if crossing != null and hub == hub_cell and cells.state[source] == 5:
+		_check_bridge(hub)
+		if not _shores.has(hub):
+			_shores[hub] = ShoreField.new(self, hub)
+		var bank := (_shores[hub] as ShoreField).bank(source)
+		if bank >= 0:
+			return grid.centers[bank]
+	return _shore_of(source, hub)
+
+
+## Land where a load may lie for a driver of `hub`.
+func shore_usable(c: int, hub: int) -> bool:
+	if blocked.has(c) or _no_land_way(c):
+		return false
+	if crossing and (c == crossing.west_end or c == crossing.east_end):
+		return false
+	return can_haul(hub, c)
+
+
+## A boat keeps its load while other loads fill every spot on its bank: they would lie on one
+## point. A bank no driver can use, or one too small for any spot, never holds a boat up.
+func _bank_full(u: Dictionary) -> bool:
+	if str(u["role"]) != "skim" or float(u["hopper"]) <= 0.0 or bales.is_empty():
+		return false
+	var hub := int(u["hub"])
+	var anchor := _shore_anchor(unit_cell(u), hub)
+	var bank := grid.cell_at(anchor)
+	if not can_haul(hub, bank) or _free_shore_slot(anchor, hub) != Vector3.ZERO:
+		return false
+	var near := grid.cells_around(bank, 2)
+	for bale: Dictionary in bales:
+		if int(bale["cell"]) in near:
+			return true
+	return false
+
+
+## A free spot on the bank round `anchor`, or ZERO when every one is taken.
+func _free_shore_slot(anchor: Vector3, hub: int) -> Vector3:
 	var start := grid.cell_at(anchor)
 	var walls := _walls_at(hub) if not _site_obs.is_empty() else swarm
 	var candidates := grid.cells_around(start, 2)
@@ -3553,9 +3645,7 @@ func _shore_slot(source: int, hub: int) -> Vector3:
 	# inland one bale at a time, keeping the same distance between rows.
 	for row: int in 3:
 		for c: int in candidates:
-			if blocked.has(c) or _no_land_way(c):
-				continue
-			if crossing and (c == crossing.west_end or c == crossing.east_end):
+			if not shore_usable(c, hub):
 				continue
 			var land := grid.centers[c]
 			var toward := Vector3.ZERO
@@ -3569,8 +3659,6 @@ func _shore_slot(source: int, hub: int) -> Vector3:
 					continue
 				width = grid.distance_m(c, grid.neighbors(c)[0])
 				toward = anchor.slide(land)
-			if not can_haul(hub, c):
-				continue
 			if toward.length_squared() < 1e-12:
 				toward = SphereMath.any_perpendicular(land)
 			toward = toward.normalized()
@@ -3591,7 +3679,7 @@ func _shore_slot(source: int, hub: int) -> Vector3:
 						break
 				if free:
 					return slot
-	return anchor
+	return Vector3.ZERO
 
 
 ## A skimmer needs a shore connected to its own scale. Two neighbouring

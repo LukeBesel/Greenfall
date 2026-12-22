@@ -106,6 +106,22 @@ func update(delta: float) -> void:
 	_sample_move()
 
 
+## A full screen is still up, or the window is in the background, where a controller goes on
+## sending. The old TV and the telescope's eyepiece are not in the world's own list of screens.
+func keys_withheld() -> bool:
+	if InputGuard.away:
+		return true
+	if not is_instance_valid(body) and _find_body() == null:
+		return false
+	var w: Variant = body.get("world")
+	if not is_instance_valid(w):
+		return false
+	if (w as Object).has_method("any_screen_open") and bool((w as Object).call("any_screen_open")):
+		return true
+	var eggs: Variant = (w as Object).get("eggs")
+	return is_instance_valid(eggs) and (is_instance_valid(eggs.get("_tv")) or is_instance_valid(eggs.get("_peek")))
+
+
 ## A screen or a film took the keys or gave them back, or the window lost focus: what was held in
 ## memory is dropped. Called each physics tick by update() and each frame by InputGuard (the pause
 ## menu stops the ticks).
@@ -123,6 +139,7 @@ func _sync() -> void:
 			_scoop_block = true  # pressed while the keys were away (the click that closed a screen)
 		_drop_latched()
 		InputGuard.release_orphans(OWN_ACTIONS)
+		swallow()  # the press that closed the last screen does nothing in play
 	_was_enabled = enabled
 
 

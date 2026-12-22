@@ -11,6 +11,9 @@ extends Node
 
 ## Bumped on every focus loss; SphereInput compares it to drop latched presses.
 static var focus_epoch: int = 0
+## The window is in the background. A controller still reaches the game there, so Lumi's input
+## reads nothing until the window is back (SphereInput.keys_withheld).
+static var away: bool = false
 static var _inst: InputGuard
 
 ## Tests and tools/input_probe.gd: a headless run never captures the mouse.
@@ -49,13 +52,16 @@ static func watch(o: Object) -> void:
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	away = false
 	_last_mode = Input.mouse_mode
 
 
 func _notification(what: int) -> void:
 	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED]:
+		away = true
 		focus_lost()
 	elif what in [NOTIFICATION_APPLICATION_FOCUS_IN, NOTIFICATION_WM_WINDOW_FOCUS_IN, NOTIFICATION_APPLICATION_RESUMED]:
+		away = false
 		settle()
 
 
@@ -90,6 +96,8 @@ func _check_mode() -> void:
 
 func _input(event: InputEvent) -> void:
 	_check_mode()
+	if away and (event is InputEventKey or event is InputEventMouseButton) and event.is_pressed():
+		away = false  # only the front window gets these: the message that it came back was lost
 	if event is InputEventMouseMotion and _captured() and settling():
 		dropped += 1
 		get_viewport().set_input_as_handled()

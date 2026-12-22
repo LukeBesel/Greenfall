@@ -131,7 +131,7 @@ msgstr "レンズビュー"
 msgid "Codex"
 msgstr "図鑑"
 
-#: autoload/Settings.gd:20 systems/codex.gd:150 systems/tunes.gd:743
+#: autoload/Settings.gd:20 systems/codex.gd:150 systems/tunes.gd:750
 #: ui/extras_panel.gd:283 ui/fabricator_panel.gd:305
 msgid "Pause"
 msgstr "ポーズ"
@@ -564,7 +564,7 @@ msgstr "鳥たちはきみを気に入ったみたい。パンくず袋をコレ
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "このネコはきみを自分のものだと決めたらしい。%s だよ。これからはこの基地で暮らすって。"
 
-#: fauna/fauna.gd:2953 ui/subtitles.gd:801
+#: fauna/fauna.gd:2953 ui/subtitles.gd:855
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "新しく発見：%s。図鑑に追加されたよ。"
 
@@ -1021,7 +1021,7 @@ msgstr "ロケットは飛行中。"
 msgid "Bases awake: %d of %d"
 msgstr "目を覚ました基地：%d / %d"
 
-#: planet/sites/orbit_sites.gd:239 tools/walk_travel.gd:1483 ui/rockets_panel.gd:51
+#: planet/sites/orbit_sites.gd:239 tools/walk_travel.gd:1492 ui/rockets_panel.gd:51
 msgid "Flying costs nothing."
 msgstr "飛ぶのにお金はかからない。"
 
@@ -1045,11 +1045,11 @@ msgstr "先にロケットを強化"
 msgid "%s site"
 msgstr "%sの地点"
 
-#: planet/sites/scrap_beetles.gd:101
+#: planet/sites/scrap_beetles.gd:383
 msgid "Hold %s to toss scrap  ·  %d/2"
 msgstr "%s長押しでゴミを投げる  ·  %d/2"
 
-#: planet/sites/scrap_beetles.gd:122
+#: planet/sites/scrap_beetles.gd:407
 msgid "Scrap beetle cleared! +%d parts"
 msgstr "ゴミ虫を退治！ パーツ +%d"
 
@@ -1538,7 +1538,7 @@ msgstr "まだだめ。"
 msgid "Crew shuttle"
 msgstr "ロボシャトル"
 
-#: robots/fabricator/bot_fabricator.gd:538 robots/sphere/crew_talk.gd:122 robots/sphere/sphere_command.gd:797
+#: robots/fabricator/bot_fabricator.gd:538 robots/sphere/crew_talk.gd:123 robots/sphere/sphere_command.gd:797
 #: tools/ui_audit_run.gd:515
 msgid "On my way to work."
 msgstr "仕事に向かっている。"
@@ -1577,7 +1577,7 @@ msgstr "ロボット %d / %d"
 msgid "PAUSED"
 msgstr "ポーズ中"
 
-#: robots/fabricator/bot_fabricator.gd:1060 robots/fabricator/bot_fabricator.gd:1071 robots/sphere/crew_talk.gd:72
+#: robots/fabricator/bot_fabricator.gd:1060 robots/fabricator/bot_fabricator.gd:1071 robots/sphere/crew_talk.gd:73
 #: tools/audit_fabricator.gd:335 tools/audit_fabricator.gd:500 ui/ark_bridge.gd:303
 #: ui/bench_bots.gd:422 ui/bench_bots.gd:716 ui/bench_bots.gd:750
 #: ui/settings_panel.gd:726
@@ -1613,7 +1613,7 @@ msgstr "次"
 msgid "Cleaners"
 msgstr "清掃係"
 
-#: robots/sphere/command_overlay.gd:17 robots/sphere/command_overlay.gd:303 robots/sphere/crew_talk.gd:72
+#: robots/sphere/command_overlay.gd:17 robots/sphere/command_overlay.gd:303 robots/sphere/crew_talk.gd:73
 #: ui/bench_bots.gd:402 ui/bench_bots.gd:763 ui/coin_flight.gd:155
 #: ui/crew_board.gd:11 ui/currency_cluster.gd:331
 msgid "Haulers"
@@ -1655,7 +1655,7 @@ msgstr "最初に掃除する水面を選ぼう。"
 msgid "ROBOT COMMAND"
 msgstr "ロボット司令"
 
-#: robots/sphere/command_overlay.gd:146 systems/events.gd:1164
+#: robots/sphere/command_overlay.gd:146 systems/events.gd:1169
 msgid "Signal %d%%"
 msgstr "シグナル %d%%"
 
@@ -1718,7 +1718,7 @@ msgstr "- か + をクリック（キー - +）：来る数"
 msgid "OTHER BASES"
 msgstr "ほかの基地"
 
-#: robots/sphere/command_overlay.gd:308 robots/sphere/crew_talk.gd:103
+#: robots/sphere/command_overlay.gd:308 robots/sphere/crew_talk.gd:104
 msgid "%d working"
 msgstr "%d台が作業中"
 
@@ -1882,109 +1882,113 @@ msgid "No trash on the lakes here."
 msgstr "このあたりの湖にゴミはない。"
 
 #: robots/sphere/crew_talk.gd:32
+msgid "The shore is full. A Haul Bug must clear it."
+msgstr "岸がいっぱいです。Haul Bugに運んでもらいましょう。"
+
+#: robots/sphere/crew_talk.gd:33
 msgid "I can't find a way there. Trying another spot."
 msgstr "そこへ行く道がない。別の場所をためすよ。"
 
-#: robots/sphere/crew_talk.gd:34
+#: robots/sphere/crew_talk.gd:35
 msgid "Nothing to plant yet. I am helping clean up."
 msgstr "まだ植える場所がない。掃除を手伝うよ。"
 
-#: robots/sphere/crew_talk.gd:34
+#: robots/sphere/crew_talk.gd:35
 msgid "Nothing to water yet. I am helping clean up."
 msgstr "まだ水をやる場所がない。掃除を手伝うよ。"
 
-#: robots/sphere/crew_talk.gd:60
+#: robots/sphere/crew_talk.gd:61
 msgid "%d bale waiting"
 msgid_plural "%d bales waiting"
 msgstr[0] "回収待ちのベール%d個"
 
-#: robots/sphere/crew_talk.gd:74
+#: robots/sphere/crew_talk.gd:75
 msgid "Bales are piling up. One more Haul Bug would help."
 msgstr "ベールがたまっている。Haul Bug がもう1台いると助かる。"
 
-#: robots/sphere/crew_talk.gd:75
+#: robots/sphere/crew_talk.gd:76
 msgid "Bales are piling up. Build a Haul Bug."
 msgstr "ベールがたまっている。Haul Bug を作ろう。"
 
-#: robots/sphere/crew_talk.gd:105
+#: robots/sphere/crew_talk.gd:106
 msgid "%d waiting"
 msgstr "%d台が待機中"
 
-#: robots/sphere/crew_talk.gd:106
+#: robots/sphere/crew_talk.gd:107
 msgid "%d working, %d waiting"
 msgstr "%d台が作業中、%d台が待機中"
 
-#: robots/sphere/crew_talk.gd:112
+#: robots/sphere/crew_talk.gd:113
 msgid "Stuck! Walk up to free me."
 msgstr "動けないよ！近くに来て助けて。"
 
-#: robots/sphere/crew_talk.gd:118
+#: robots/sphere/crew_talk.gd:119
 msgid "Just built. Looking around."
 msgstr "できたばかり。まわりを見ている。"
 
-#: robots/sphere/crew_talk.gd:130
+#: robots/sphere/crew_talk.gd:131
 msgid "Fetching a bale."
 msgstr "ベールを取りに行く。"
 
-#: robots/sphere/crew_talk.gd:131
+#: robots/sphere/crew_talk.gd:132
 msgid "Carrying bales home."
 msgstr "ベールを持ち帰っている。"
 
-#: robots/sphere/crew_talk.gd:138
+#: robots/sphere/crew_talk.gd:139
 msgid "Tipping trash into the baler."
 msgstr "ゴミをベーラーに入れている。"
 
-#: robots/sphere/crew_talk.gd:140
+#: robots/sphere/crew_talk.gd:141
 msgid "Filling my water tank."
 msgstr "水タンクを満たしている。"
 
-#: robots/sphere/crew_talk.gd:144
+#: robots/sphere/crew_talk.gd:145
 msgid "Looking for work."
 msgstr "仕事を探している。"
 
 #. a robot kind and its Mk tier, e.g. "Scoopie (Mk II)".
-#: robots/sphere/crew_talk.gd:152
+#: robots/sphere/crew_talk.gd:153
 msgid "%s (%s)"
 msgstr "%s（%s）"
 
-#: robots/sphere/crew_talk.gd:153
+#: robots/sphere/crew_talk.gd:154
 msgid "%s the %s: %s"
 msgstr "%s（%s）：%s"
 
-#: robots/sphere/crew_talk.gd:189
+#: robots/sphere/crew_talk.gd:190
 msgid "No robots here yet"
 msgstr "ここにはまだロボットがいない"
 
-#: robots/sphere/crew_talk.gd:194
+#: robots/sphere/crew_talk.gd:195
 msgid "%d robot working here"
 msgid_plural "%d robots working here"
 msgstr[0] "ロボット%d台がここで作業中"
 
-#: robots/sphere/crew_talk.gd:203
+#: robots/sphere/crew_talk.gd:204
 msgid "%d bale · no Haul Bug"
 msgid_plural "%d bales · no Haul Bug"
 msgstr[0] "ベール%d個 · Haul Bugなし"
 
-#: robots/sphere/crew_talk.gd:211
+#: robots/sphere/crew_talk.gd:212
 msgid "%s, about %d hexes an hour"
 msgstr "%s、1時間に約%dヘックス"
 
-#: robots/sphere/crew_talk.gd:225
+#: robots/sphere/crew_talk.gd:226
 msgid "%d cleared"
 msgstr "%dマス清掃"
 
-#: robots/sphere/crew_talk.gd:240
+#: robots/sphere/crew_talk.gd:241
 msgid "Your robots here cleaned %d hex."
 msgid_plural "Your robots here cleaned %d hexes."
 msgstr[0] "ここのロボットが%dヘックスを片づけた。"
 
 #. %s is an amount of the planet's money with its word ("320 cubes", "320 glass").
-#: robots/sphere/crew_talk.gd:243
+#: robots/sphere/crew_talk.gd:244
 msgid "Your robots here earned %s."
 msgstr "ここのロボットが%sをかせいだ。"
 
 #. %d is a number of hexes; %s an amount of the planet's money with its word ("320 cubes").
-#: robots/sphere/crew_talk.gd:245
+#: robots/sphere/crew_talk.gd:246
 msgid "Your robots here cleaned %d hex and earned %s."
 msgid_plural "Your robots here cleaned %d hexes and earned %s."
 msgstr[0] "ここのロボットが%dヘックスを片づけ、%sをかせいだ。"
@@ -2053,15 +2057,15 @@ msgstr "そこまで行ける空きロボットがいません。もっと近く
 msgid "Robots heading there or working: %d"
 msgstr "移動中・作業中のロボット：%d台"
 
-#: robots/sphere/sphere_crew.gd:2324
+#: robots/sphere/sphere_crew.gd:2363
 msgid "%s is free! Back to work."
 msgstr "%sが動けるようになったよ！作業に戻ろう。"
 
-#: robots/sphere/sphere_crew.gd:2346
+#: robots/sphere/sphere_crew.gd:2385
 msgid "%s is stuck in sand! Open Juno’s map and walk to Help."
 msgstr "%sが砂にはまったよ！Junoの地図を開いて「救助」まで歩こう。"
 
-#: robots/sphere/sphere_crew.gd:2346
+#: robots/sphere/sphere_crew.gd:2385
 msgid "%s is stuck in mud! Open Juno’s map and walk to Help."
 msgstr "%sが泥にはまったよ！Junoの地図を開いて「救助」まで歩こう。"
 
@@ -2101,27 +2105,27 @@ msgstr "発射台のロケットまで歩いて、[%s]を押して行き先を�
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "エネルギーセル充電中：%s。ロケットのアップグレードで充電が速くなる。"
 
-#: scenes/slice_orbit.gd:520
+#: scenes/slice_orbit.gd:525
 msgid "Found %s paint! Try it at the Locker by the workbench."
 msgstr "%sの塗料を発見！作業台のそばのロッカーで試そう。"
 
-#: scenes/slice_orbit.gd:542 ui/objective_card.gd:803
+#: scenes/slice_orbit.gd:547 ui/objective_card.gd:803
 msgid "Milestone: %d hexes clean!"
 msgstr "マイルストーン：きれいなヘックス %d 個！"
 
-#: scenes/slice_orbit.gd:622 systems/camp/camp.gd:210 tools/orbit_roundtrip.gd:569
+#: scenes/slice_orbit.gd:627 systems/camp/camp.gd:210 tools/orbit_roundtrip.gd:569
 msgid "E   Fix the workbench"
 msgstr "E   作業台を直す"
 
-#: scenes/slice_orbit.gd:622 systems/camp/camp.gd:211 ui/hud.gd:898
+#: scenes/slice_orbit.gd:627 systems/camp/camp.gd:211 ui/hud.gd:898
 msgid "E   Open the workbench"
 msgstr "E   作業台を開く"
 
-#: scenes/slice_orbit.gd:1244
+#: scenes/slice_orbit.gd:1249
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "アップグレードには作業台が必要。基地に戻ろう。"
 
-#: scenes/slice_orbit.gd:1344 systems/camp/camp.gd:256
+#: scenes/slice_orbit.gd:1349 systems/camp/camp.gd:256
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "作業台が直った！そばで %s を押してアップグレードを買おう。"
 
@@ -2700,7 +2704,7 @@ msgstr "%sへ飛ぶ"
 
 #: story/objectives.gd:389 story/objectives.gd:675 story/objectives.gd:1527
 #: ui/bench_lists.gd:15 ui/globe_view.gd:294 ui/locker_editors.gd:318
-#: ui/locker_panel.gd:253 ui/upgrades_panel.gd:49 data/camp.json:builds.shuttle.name
+#: ui/locker_panel.gd:254 ui/upgrades_panel.gd:49 data/camp.json:builds.shuttle.name
 msgid "Rocket"
 msgstr "ロケット"
 
@@ -2969,7 +2973,7 @@ msgstr "風力ポンプに予備の浮上コイルがある。ここの作業は
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "ベーラーを取り付けた。収納をいっぱいにして、[%s] を押してベールを作ろう。"
 
-#: story/objectives.gd:3262 story/objectives.gd:3790 tools/walk_opening.gd:1364
+#: story/objectives.gd:3262 story/objectives.gd:3790 tools/walk_opening.gd:1382
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "収納がいっぱい。[%s] を押してベールを作ろう。"
 
@@ -3122,7 +3126,7 @@ msgstr "スペース  一時停止   ·   Esc  スキップ"
 msgid "Fly to %s for scrap to sell."
 msgstr "%sへ飛んで、売れるガラクタを集めよう。"
 
-#: story/treasures.gd:311 tools/walk_treasures.gd:180
+#: story/treasures.gd:311 tools/walk_treasures.gd:182
 msgid "E   Pick up the CD"
 msgstr "E   CDを拾う"
 
@@ -3130,7 +3134,7 @@ msgstr "E   CDを拾う"
 msgid "E   Pick up the %s"
 msgstr "E   %sを拾う"
 
-#: story/treasures.gd:467 systems/collection.gd:53
+#: story/treasures.gd:467 systems/collection.gd:53 tools/walk_treasures.gd:111
 msgid "New for your Collection: %s. See it in the Codex ({open_codex})."
 msgstr "コレクションに追加：%s。図鑑（{open_codex}）で見られます。"
 
@@ -3314,7 +3318,7 @@ msgstr "Lumi、最初の草の芽を覚えてる？ 今の地図を見てみて 
 msgid "%d achievements unlocked. See them in the Codex ({open_codex})."
 msgstr "実績を %d 個解除。図鑑（{open_codex}）で見られます。"
 
-#: systems/achievements.gd:263 ui/subtitles.gd:799
+#: systems/achievements.gd:263 ui/subtitles.gd:853
 msgid "Achievement: %s. %s"
 msgstr "実績：%s。%s"
 
@@ -3501,7 +3505,7 @@ msgid "Unlocks after %d requests"
 msgstr "依頼 %d 件で解放"
 
 #: systems/contracts.gd:618 ui/glim_panel.gd:437 ui/glim_panel.gd:734
-#: ui/globe_view.gd:905 ui/holo_frame.gd:132 ui/locker_panel.gd:267
+#: ui/globe_view.gd:905 ui/holo_frame.gd:132 ui/locker_panel.gd:268
 #: ui/pinned_goal.gd:154 ui/tunes_picker.gd:848
 msgid "Locked"
 msgstr "ロック中"
@@ -3580,104 +3584,104 @@ msgid "CRADLE · SUPPLY"
 msgstr "CRADLE号 · 補給"
 
 #. compass directions fill "%s of you" ("north of you").
-#: systems/events.gd:331
+#: systems/events.gd:336
 msgid "north"
 msgstr "北"
 
 #. compass directions fill "%s of you" ("north of you").
-#: systems/events.gd:331
+#: systems/events.gd:336
 msgid "north-east"
 msgstr "北東"
 
-#: systems/events.gd:332
+#: systems/events.gd:337
 msgid "east"
 msgstr "東"
 
-#: systems/events.gd:332
+#: systems/events.gd:337
 msgid "south-east"
 msgstr "南東"
 
-#: systems/events.gd:333
+#: systems/events.gd:338
 msgid "south"
 msgstr "南"
 
-#: systems/events.gd:333
+#: systems/events.gd:338
 msgid "south-west"
 msgstr "南西"
 
-#: systems/events.gd:334
+#: systems/events.gd:339
 msgid "west"
 msgstr "西"
 
-#: systems/events.gd:334
+#: systems/events.gd:339
 msgid "north-west"
 msgstr "北西"
 
-#: systems/events.gd:656 systems/lumi_level.gd:251
+#: systems/events.gd:661 systems/lumi_level.gd:251
 msgid "+%d seeds"
 msgstr "+%d 種"
 
-#: systems/events.gd:806
+#: systems/events.gd:811
 msgid "%d pieces of trash left around the crate"
 msgstr "箱の周りにゴミが残り %d 個"
 
-#: systems/events.gd:831
+#: systems/events.gd:836
 msgid "Supply crate opened: %s"
 msgstr "補給箱を開けた：%s"
 
-#: systems/events.gd:833
+#: systems/events.gd:838
 msgid "The supply crate's beacon timed out and a drone hauled it back up. Another will come."
 msgstr "補給箱のビーコンが時間切れになり、ドローンが引き上げていった。また来るよ。"
 
-#: systems/events.gd:898
+#: systems/events.gd:903
 msgid "The rain moves on. The ground soaked it up: %s"
 msgstr "雨が去っていく。大地が吸い込んだ：%s"
 
-#: systems/events.gd:926
+#: systems/events.gd:931
 msgid "E   fix %s's hiccup"
 msgstr "E   %s のしゃっくりを治す"
 
-#: systems/events.gd:953
+#: systems/events.gd:958
 msgid "%s is %d m away"
 msgstr "%s まで %d m"
 
-#: systems/events.gd:955
+#: systems/events.gd:960
 msgid "%s shook off its hiccups on its own. It looks embarrassed."
 msgstr "%s はひとりでしゃっくりが止まった。ちょっと恥ずかしそう。"
 
-#: systems/events.gd:969
+#: systems/events.gd:974
 msgid "%s is fixed and back to work. %s"
 msgstr "%s は修理されて仕事に戻った。%s"
 
-#: systems/events.gd:1032
+#: systems/events.gd:1037
 msgid "Wildlife Visit: %s"
 msgstr "生き物がやってきた：%s"
 
-#: systems/events.gd:1033
+#: systems/events.gd:1038
 msgid "E   take a photo of the %s"
 msgstr "E   %s の写真を撮る"
 
-#: systems/events.gd:1074
+#: systems/events.gd:1079
 msgid "%s, %d m away"
 msgstr "%s、%d m 先"
 
-#: systems/events.gd:1077
+#: systems/events.gd:1082
 msgid "The %s wandered off. It'll be back somewhere green."
 msgstr "%s はどこかへ行ってしまった。どこか緑のある場所にまた現れるよ。"
 
-#: systems/events.gd:1107
+#: systems/events.gd:1112
 msgid "Snap! The %s is in your Collection. %s"
 msgstr "パシャ！%s がコレクションに入った。%s"
 
-#: systems/events.gd:1107
+#: systems/events.gd:1112
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "パシャ！%s のすてきな写真をもう一枚。%s"
 
-#: systems/events.gd:1168
+#: systems/events.gd:1173
 msgid "That was the signal: a stash with a rare part inside. %s"
 msgstr "あれがシグナルの正体：レアパーツが入った隠し場所。%s"
 
-#: systems/events.gd:1170
+#: systems/events.gd:1175
 msgid "The signal faded. The part is still down there; the detector will find it."
 msgstr "シグナルが消えた。パーツはまだ下にある。探知機が見つけてくれる。"
 
@@ -4030,7 +4034,7 @@ msgstr "E   ノーム・パトロールに敬礼"
 msgid "Every plinth is full. The Museum is complete: everything Lumi found, kept for whoever comes next."
 msgstr "すべての台座が埋まった。博物館は完成：Lumiが見つけたすべてを、あとから来る誰かのために。"
 
-#: systems/perf_bench.gd:484 ui/pause_menu.gd:166
+#: systems/perf_bench.gd:486 ui/pause_menu.gd:166
 msgid "F9: speed test"
 msgstr "F9：スピードテスト"
 
@@ -4401,7 +4405,7 @@ msgstr "CDプレーヤーのそばで %s を押そう。Juno の「ミュージ�
 msgid "Press %s to play it anywhere."
 msgstr "%s を押せばどこでもこの曲を聴けるよ。"
 
-#: systems/tunes.gd:463 systems/tunes.gd:749
+#: systems/tunes.gd:463 systems/tunes.gd:756
 msgid "New CD: %s by %s"
 msgstr "新しいCD：%s（%s）"
 
@@ -4417,29 +4421,29 @@ msgstr "%s"
 msgid "by %s, from %s"
 msgstr "%s（%s出身）"
 
-#: systems/tunes.gd:742 systems/glim/glim.gd:23 ui/bench_lists.gd:15
+#: systems/tunes.gd:749 systems/glim/glim.gd:23 ui/bench_lists.gd:15
 #: ui/glim_bench.gd:13 ui/key_hints.gd:23 ui/key_hints.gd:31
-#: ui/locker_panel.gd:247 ui/pause_menu.gd:267 ui/tunes_picker.gd:326
+#: ui/locker_panel.gd:248 ui/pause_menu.gd:267 ui/tunes_picker.gd:326
 msgid "Juno"
 msgstr "Juno"
 
-#: systems/tunes.gd:742 ui/key_names.gd:15
+#: systems/tunes.gd:749 ui/key_names.gd:15
 msgid "Radio"
 msgstr "ラジオ"
 
-#: systems/tunes.gd:751
+#: systems/tunes.gd:758
 msgid "New CD found – playing now!"
 msgstr "新しいCDを発見！再生中"
 
-#: systems/tunes.gd:751
+#: systems/tunes.gd:758
 msgid "%s by %s"
 msgstr "%s（%s）"
 
-#: systems/tunes.gd:752
+#: systems/tunes.gd:759
 msgid "A song from before the disaster! Juno can play your CDs."
 msgstr "災害が起きる前の曲だ！JunoがCDを再生してくれるよ。"
 
-#: systems/tunes.gd:752
+#: systems/tunes.gd:759
 msgid "Replay or switch songs"
 msgstr "もう一度聴く・曲を変える"
 
@@ -4507,7 +4511,7 @@ msgstr "博物館"
 msgid "A hall with a plinth for everything Lumi found, for whoever comes next."
 msgstr "ルミが見つけたすべてを台座に飾るホール。次に来る誰かのために。"
 
-#: systems/camp/locker_cabinet.gd:85 ui/locker_panel.gd:74
+#: systems/camp/locker_cabinet.gd:85 ui/locker_panel.gd:75
 msgid "LOCKER"
 msgstr "ロッカー"
 
@@ -4961,7 +4965,7 @@ msgstr "製造機はロボットごとに組み立て開始時に代金を引き
 msgid "Machines"
 msgstr "機械"
 
-#: tools/focus_shot.gd:65 tools/title_walk.gd:176 tools/walk_opening.gd:1180
+#: tools/focus_shot.gd:65 tools/title_walk.gd:176 tools/walk_opening.gd:1188
 #: tools/walk_pad.gd:573 ui/main_menu.gd:427 ui/pause_menu.gd:144
 msgid "Quit"
 msgstr "終了"
@@ -5015,7 +5019,7 @@ msgstr "設定"
 msgid "Back"
 msgstr "戻る"
 
-#: tools/ui_audit_run.gd:365 ui/locker_panel.gd:80 ui/profile_picker.gd:357
+#: tools/ui_audit_run.gd:365 ui/locker_panel.gd:81 ui/profile_picker.gd:357
 #: ui/telescope_view.gd:387 ui/tunes_picker.gd:328
 msgid "Close"
 msgstr "閉じる"
@@ -5040,18 +5044,14 @@ msgstr "作業台で追加強化も可能"
 msgid "Fly"
 msgstr "飛ぶ"
 
-#: tools/walk_travel.gd:1419 ui/system_map.gd:1039
+#: tools/walk_travel.gd:1428 ui/system_map.gd:1039
 msgid "Rocket not ready"
 msgstr "ロケットの準備ができていない"
 
-#: tools/walk_treasures.gd:62 tools/walk_treasures.gd:94 tools/walk_treasures.gd:110
-#: tools/walk_treasures.gd:112 data/treasures.json:planets.verdance.treasures[tin_rocket].name
+#: tools/walk_treasures.gd:62 tools/walk_treasures.gd:94 tools/walk_treasures.gd:111
+#: tools/walk_treasures.gd:114 data/treasures.json:planets.verdance.treasures[tin_rocket].name
 msgid "Tin Rocket"
 msgstr "ブリキのロケット"
-
-#: tools/walk_treasures.gd:110
-msgid "Found: %s. Kept in Pause > Keepsakes > Treasures."
-msgstr "見つけた：%s。ポーズ > 思い出の品 > 宝物 に保管しました。"
 
 #: ui/allocation_board.gd:13
 msgid "ALLOCATION BOARD   ·   MULTIBOTS"
@@ -5222,7 +5222,7 @@ msgid "Models"
 msgstr "モデル"
 
 #: ui/bench_bots.gd:13 ui/bench_bots.gd:441 ui/bench_bots.gd:715
-#: ui/codex_screen.gd:974 ui/locker_panel.gd:252 ui/upgrades_screen.gd:15
+#: ui/codex_screen.gd:974 ui/locker_panel.gd:253 ui/upgrades_screen.gd:15
 #: data/codex.json:categories[robots].name
 msgid "Robots"
 msgstr "ロボット"
@@ -7340,7 +7340,7 @@ msgstr "トリム"
 msgid "Every %s wears this"
 msgstr "すべての%sがこれを着る"
 
-#: ui/locker_editors.gd:136 ui/locker_panel.gd:204
+#: ui/locker_editors.gd:136 ui/locker_panel.gd:205
 msgid "Build the Locker in the Build tab, then open it in the yard."
 msgstr "建設タブでロッカーを建て、庭で開こう。"
 
@@ -7369,23 +7369,23 @@ msgstr "解放して着る"
 msgid "Plain"
 msgstr "無地"
 
-#: ui/locker_panel.gd:154
+#: ui/locker_panel.gd:155
 msgid "Previous category"
 msgstr "前のカテゴリー"
 
-#: ui/locker_panel.gd:154
+#: ui/locker_panel.gd:155
 msgid "Next category"
 msgstr "次のカテゴリー"
 
-#: ui/locker_panel.gd:203
+#: ui/locker_panel.gd:204
 msgid "The Locker"
 msgstr "ロッカー"
 
-#: ui/locker_panel.gd:205
+#: ui/locker_panel.gd:206
 msgid "Style Lumi and every robot: colours, eyes, head pieces, toppers, robot paint. New pieces unlock as you play."
 msgstr "Lumi とすべてのロボットを着せ替え：色、目、頭パーツ、飾り、ロボットの塗装。新しいパーツは遊ぶうちに増えるよ。"
 
-#: ui/locker_panel.gd:254
+#: ui/locker_panel.gd:255
 msgid "Pets"
 msgstr "ペット"
 
@@ -20626,6 +20626,9 @@ msgstr "Tidewellの30%を片づける"
 #: data/chains/tidewell.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewellを30%に"
+
+#~ msgid "Found: %s. Kept in Pause > Keepsakes > Treasures."
+#~ msgstr "見つけた：%s。ポーズ > 思い出の品 > 宝物 に保管しました。"
 
 #~ msgid "%s hex left  ·  %s%%"
 #~ msgstr[0] "残り%sマス  ·  %s%%"

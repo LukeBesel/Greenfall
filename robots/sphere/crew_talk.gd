@@ -29,12 +29,13 @@ const IDLE_LINE: Dictionary = {
 	"nothing to water": "Nothing to water yet.",
 	"no water": "No water nearby to fill my tank.",
 	"no lake junk": "No trash on the lakes here.",
+	"bank full": "The shore is full. A Haul Bug must clear it.",
 	"no path": "I can't find a way there. Trying another spot.",
 }
 const HELP_CLEAN: Dictionary = {"plant": "Nothing to plant yet. I am helping clean up.", "water": "Nothing to water yet. I am helping clean up."}
 # l10n:end
 ## Idle reasons the player can do something about (the badge shows "!" instead of "z").
-const HELP_REASONS: Array[String] = ["zone done", "out of seeds", "no water", "islands"]
+const HELP_REASONS: Array[String] = ["zone done", "out of seeds", "no water", "islands", "bank full"]
 
 
 
