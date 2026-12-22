@@ -1,16 +1,16 @@
 # Art log
 
-**Next step** — Check the review queue. Resolve corrections first, then verify authored near and far detail on the ten pending pieces. Inspect the bags and tyre especially. Wait for an open slot before building cracked tyre 02.
+**Next step** — Check for review changes first. Deliver the verified distance meshes for can_02 next. Wait for a review slot before starting cracked tyre 02.
 
 ## Production art
 
 **Atlas layout** — Keep [color](../assets/litter/litter_color.png), [normal](../assets/litter/litter_normal.png) and [ORM](../assets/litter/litter_orm.png) beside all GLBs. One shared 2048² set with six-pixel edge padding per tile. Slots run left to right from the top in four columns and eight rows. ORM uses red for occlusion, green for roughness and blue for metal. External image URI notices in the validator are expected.
 
-Original, unbranded meshes in metres with Y up and one surface each. Use the same [ORM material](../assets/litter/litter.tres) as material_override on each litter MultiMeshInstance3D. The two-sided material keeps torn edges visible. Godot 4.7.2 loaded all ten with that single resource in an isolated test. [Shared material at play distance](bakeoff/codex/production/shared_10.png) · [Close comparison](bakeoff/codex/production/shared_detail.png). All ten GLBs passed Khronos validation with zero errors or warnings. Game frames use the camera below on a neutral floor. Detail views use a narrower lens.
+Original, unbranded meshes in metres with Y up and one surface each. Load the linked **Mesh** resources for MultiMesh. Each is a Godot 4.7.2 ArrayMesh with the same [ORM material](../assets/litter/litter.tres) already assigned. If using a source GLB directly, assign that material as the MultiMeshInstance3D override. The two-sided material keeps torn edges visible. Godot 4.7.2 loaded all ten with that single resource in an isolated test. [Shared material at play distance](bakeoff/codex/production/shared_10.png) · [Close comparison](bakeoff/codex/production/shared_detail.png). All ten GLBs passed Khronos validation with zero errors or warnings. Game frames use the camera below on a neutral floor. Detail views use a narrower lens.
 
 | Asset | Path | Triangles | Textures | Render | Known issues | Status |
 |---|---|---:|---|---|---|---|
-| Crushed can · citrus | [can_01.glb](../assets/litter/can_01.glb) | 796 | 2K · slot 1 | [Game](bakeoff/codex/production/can_01_game.png) · [Detail](bakeoff/codex/production/can_01_detail.png) | Small at distance | READY FOR REVIEW |
+| Crushed can · citrus | [can_01.glb](../assets/litter/can_01.glb) · [Mesh](../assets/litter/can_01.res) | 796 | 2K · slot 1 | [Game](bakeoff/codex/production/can_01_game.png) · [Detail](bakeoff/codex/production/can_01_detail.png) | Small at distance | READY FOR REVIEW |
 | Crushed can · compressed green | [can_02.glb](../assets/litter/can_02.glb) | 796 | 2K · slot 2 | [Game](bakeoff/codex/production/can_02_game.png) · [Detail](bakeoff/codex/production/can_02_detail.png) | Small at distance | READY FOR REVIEW |
 | Crushed can · fallen blue | [can_03.glb](../assets/litter/can_03.glb) | 796 | 2K · slot 3 | [Game](bakeoff/codex/production/can_03_game.png) · [Detail](bakeoff/codex/production/can_03_detail.png) | Small at distance | READY FOR REVIEW |
 | Plastic bottle · blue cap | [bottle_01.glb](../assets/litter/bottle_01.glb) | 796 | 2K · slot 4 | [Game](bakeoff/codex/production/bottle_01_game.png) · [Detail](bakeoff/codex/production/bottle_01_detail.png) | Use street height for prone pose | READY FOR REVIEW |
@@ -37,7 +37,7 @@ I inspected each model in Godot 4.7.2 and in fresh single-hub Verdance sessions 
 
 The color and ORM maps use high-quality GPU compression. The normal map uses two-channel compression. All three retain 11 mip levels beyond the base. Godot 4.7.2 Compatibility reported 16 MiB for the set on the desktop test renderer, down from 48 MiB. The source PNGs are unchanged. The neutral-floor renders use the revised import settings. The Verdance captures above predate compression.
 
-The automatic reductions selected by `AssetLib.lite` and `JunkLod.far_mesh` can drop the bag ties, collapse the tyre or lift parts of a bag above the ground. Use the full models for close inspection until the distance checks below are complete.
+On the GLBs, the automatic reductions selected by `AssetLib.lite` and `JunkLod.far_mesh` can drop the bag ties, collapse the tyre or lift parts of a bag above the ground. The linked Mesh resources have hand-built reductions instead. The full-detail surface matches the imported GLB including UVs, normals and tangents. Each has six reduced index buffers, with corresponding shadow levels. Load one version of a piece. Keep the source GLB for interchange.
 
 ## Closed character tests
 
