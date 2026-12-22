@@ -131,7 +131,7 @@ msgstr "Linsenansicht"
 msgid "Codex"
 msgstr "Kodex"
 
-#: autoload/Settings.gd:20 systems/codex.gd:150 systems/tunes.gd:743
+#: autoload/Settings.gd:20 systems/codex.gd:150 systems/tunes.gd:750
 #: ui/extras_panel.gd:283 ui/fabricator_panel.gd:305
 msgid "Pause"
 msgstr "Pause"
@@ -564,7 +564,7 @@ msgstr "Die Vögel finden dich jetzt ganz in Ordnung. Krümeltüte zu deiner Sam
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "Die Katze hat beschlossen, dass du zu ihr gehörst. Darf ich vorstellen: %s. Sie wohnt jetzt an dieser Basis."
 
-#: fauna/fauna.gd:2953 ui/subtitles.gd:801
+#: fauna/fauna.gd:2953 ui/subtitles.gd:855
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "Neue Sichtung: %s. Steht jetzt im Kodex."
 
@@ -1023,7 +1023,7 @@ msgstr "Die Rakete ist unterwegs."
 msgid "Bases awake: %d of %d"
 msgstr "Wache Basen: %d von %d"
 
-#: planet/sites/orbit_sites.gd:239 tools/walk_travel.gd:1483 ui/rockets_panel.gd:51
+#: planet/sites/orbit_sites.gd:239 tools/walk_travel.gd:1492 ui/rockets_panel.gd:51
 msgid "Flying costs nothing."
 msgstr "Fliegen kostet nichts."
 
@@ -1047,11 +1047,11 @@ msgstr "Erst die Rakete aufrüsten"
 msgid "%s site"
 msgstr "Ort: %s"
 
-#: planet/sites/scrap_beetles.gd:101
+#: planet/sites/scrap_beetles.gd:383
 msgid "Hold %s to toss scrap  ·  %d/2"
 msgstr "Halte %s gedrückt, um Schrott zu werfen  ·  %d/2"
 
-#: planet/sites/scrap_beetles.gd:122
+#: planet/sites/scrap_beetles.gd:407
 msgid "Scrap beetle cleared! +%d parts"
 msgstr "Schrottkäfer besiegt! +%d Teile"
 
@@ -1541,7 +1541,7 @@ msgstr "Noch nicht."
 msgid "Crew shuttle"
 msgstr "Crew-Shuttle"
 
-#: robots/fabricator/bot_fabricator.gd:538 robots/sphere/crew_talk.gd:122 robots/sphere/sphere_command.gd:797
+#: robots/fabricator/bot_fabricator.gd:538 robots/sphere/crew_talk.gd:123 robots/sphere/sphere_command.gd:797
 #: tools/ui_audit_run.gd:515
 msgid "On my way to work."
 msgstr "Ich fahre zur Arbeit."
@@ -1580,7 +1580,7 @@ msgstr "Roboter %d / %d"
 msgid "PAUSED"
 msgstr "PAUSE"
 
-#: robots/fabricator/bot_fabricator.gd:1060 robots/fabricator/bot_fabricator.gd:1071 robots/sphere/crew_talk.gd:72
+#: robots/fabricator/bot_fabricator.gd:1060 robots/fabricator/bot_fabricator.gd:1071 robots/sphere/crew_talk.gd:73
 #: tools/audit_fabricator.gd:335 tools/audit_fabricator.gd:500 ui/ark_bridge.gd:303
 #: ui/bench_bots.gd:422 ui/bench_bots.gd:716 ui/bench_bots.gd:750
 #: ui/settings_panel.gd:726
@@ -1616,7 +1616,7 @@ msgstr "Nächste"
 msgid "Cleaners"
 msgstr "Putzer"
 
-#: robots/sphere/command_overlay.gd:17 robots/sphere/command_overlay.gd:303 robots/sphere/crew_talk.gd:72
+#: robots/sphere/command_overlay.gd:17 robots/sphere/command_overlay.gd:303 robots/sphere/crew_talk.gd:73
 #: ui/bench_bots.gd:402 ui/bench_bots.gd:763 ui/coin_flight.gd:155
 #: ui/crew_board.gd:11 ui/currency_cluster.gd:331
 msgid "Haulers"
@@ -1658,7 +1658,7 @@ msgstr "Wähle zuerst eine Wasserfläche."
 msgid "ROBOT COMMAND"
 msgstr "ROBOTER-ZENTRALE"
 
-#: robots/sphere/command_overlay.gd:146 systems/events.gd:1164
+#: robots/sphere/command_overlay.gd:146 systems/events.gd:1169
 msgid "Signal %d%%"
 msgstr "Signal %d%%"
 
@@ -1722,7 +1722,7 @@ msgstr "Klick - oder + (oder Tasten - +): wie viele kommen"
 msgid "OTHER BASES"
 msgstr "ANDERE BASEN"
 
-#: robots/sphere/command_overlay.gd:308 robots/sphere/crew_talk.gd:103
+#: robots/sphere/command_overlay.gd:308 robots/sphere/crew_talk.gd:104
 msgid "%d working"
 msgstr "%d arbeiten"
 
@@ -1886,113 +1886,117 @@ msgid "No trash on the lakes here."
 msgstr "Hier liegt kein Müll auf den Seen."
 
 #: robots/sphere/crew_talk.gd:32
+msgid "The shore is full. A Haul Bug must clear it."
+msgstr "Das Ufer ist voll. Ein Haul Bug muss es räumen."
+
+#: robots/sphere/crew_talk.gd:33
 msgid "I can't find a way there. Trying another spot."
 msgstr "Ich finde keinen Weg dorthin. Ich versuche eine andere Stelle."
 
-#: robots/sphere/crew_talk.gd:34
+#: robots/sphere/crew_talk.gd:35
 msgid "Nothing to plant yet. I am helping clean up."
 msgstr "Noch nichts zu pflanzen. Ich helfe beim Putzen."
 
-#: robots/sphere/crew_talk.gd:34
+#: robots/sphere/crew_talk.gd:35
 msgid "Nothing to water yet. I am helping clean up."
 msgstr "Noch nichts zu gießen. Ich helfe beim Putzen."
 
-#: robots/sphere/crew_talk.gd:60
+#: robots/sphere/crew_talk.gd:61
 msgid "%d bale waiting"
 msgid_plural "%d bales waiting"
 msgstr[0] "%d Ballen wartet"
 msgstr[1] "%d Ballen warten"
 
-#: robots/sphere/crew_talk.gd:74
+#: robots/sphere/crew_talk.gd:75
 msgid "Bales are piling up. One more Haul Bug would help."
 msgstr "Die Ballen stapeln sich. Noch ein Haul Bug würde helfen."
 
-#: robots/sphere/crew_talk.gd:75
+#: robots/sphere/crew_talk.gd:76
 msgid "Bales are piling up. Build a Haul Bug."
 msgstr "Die Ballen stapeln sich. Bau einen Haul Bug."
 
-#: robots/sphere/crew_talk.gd:105
+#: robots/sphere/crew_talk.gd:106
 msgid "%d waiting"
 msgstr "%d warten"
 
-#: robots/sphere/crew_talk.gd:106
+#: robots/sphere/crew_talk.gd:107
 msgid "%d working, %d waiting"
 msgstr "%d arbeiten, %d warten"
 
-#: robots/sphere/crew_talk.gd:112
+#: robots/sphere/crew_talk.gd:113
 msgid "Stuck! Walk up to free me."
 msgstr "Ich stecke fest! Komm und befrei mich."
 
-#: robots/sphere/crew_talk.gd:118
+#: robots/sphere/crew_talk.gd:119
 msgid "Just built. Looking around."
 msgstr "Gerade gebaut. Ich schau mich um."
 
-#: robots/sphere/crew_talk.gd:130
+#: robots/sphere/crew_talk.gd:131
 msgid "Fetching a bale."
 msgstr "Ich hole einen Ballen."
 
-#: robots/sphere/crew_talk.gd:131
+#: robots/sphere/crew_talk.gd:132
 msgid "Carrying bales home."
 msgstr "Ich bringe Ballen nach Hause."
 
-#: robots/sphere/crew_talk.gd:138
+#: robots/sphere/crew_talk.gd:139
 msgid "Tipping trash into the baler."
 msgstr "Ich kippe Müll in die Ballenpresse."
 
-#: robots/sphere/crew_talk.gd:140
+#: robots/sphere/crew_talk.gd:141
 msgid "Filling my water tank."
 msgstr "Ich fülle meinen Wassertank."
 
-#: robots/sphere/crew_talk.gd:144
+#: robots/sphere/crew_talk.gd:145
 msgid "Looking for work."
 msgstr "Ich suche Arbeit."
 
 #. a robot kind and its Mk tier, e.g. "Scoopie (Mk II)".
-#: robots/sphere/crew_talk.gd:152
+#: robots/sphere/crew_talk.gd:153
 msgid "%s (%s)"
 msgstr "%s (%s)"
 
-#: robots/sphere/crew_talk.gd:153
+#: robots/sphere/crew_talk.gd:154
 msgid "%s the %s: %s"
 msgstr "%s (%s): %s"
 
-#: robots/sphere/crew_talk.gd:189
+#: robots/sphere/crew_talk.gd:190
 msgid "No robots here yet"
 msgstr "Noch keine Roboter hier"
 
-#: robots/sphere/crew_talk.gd:194
+#: robots/sphere/crew_talk.gd:195
 msgid "%d robot working here"
 msgid_plural "%d robots working here"
 msgstr[0] "%d Roboter arbeitet hier"
 msgstr[1] "%d Roboter arbeiten hier"
 
-#: robots/sphere/crew_talk.gd:203
+#: robots/sphere/crew_talk.gd:204
 msgid "%d bale · no Haul Bug"
 msgid_plural "%d bales · no Haul Bug"
 msgstr[0] "%d Ballen · kein Haul Bug"
 msgstr[1] "%d Ballen · kein Haul Bug"
 
-#: robots/sphere/crew_talk.gd:211
+#: robots/sphere/crew_talk.gd:212
 msgid "%s, about %d hexes an hour"
 msgstr "%s, etwa %d Hexfelder pro Stunde"
 
-#: robots/sphere/crew_talk.gd:225
+#: robots/sphere/crew_talk.gd:226
 msgid "%d cleared"
 msgstr "Saubere Felder +%d"
 
-#: robots/sphere/crew_talk.gd:240
+#: robots/sphere/crew_talk.gd:241
 msgid "Your robots here cleaned %d hex."
 msgid_plural "Your robots here cleaned %d hexes."
 msgstr[0] "Deine Roboter hier haben %d Hexfeld geräumt."
 msgstr[1] "Deine Roboter hier haben %d Hexfelder geräumt."
 
 #. %s is an amount of the planet's money with its word ("320 cubes", "320 glass").
-#: robots/sphere/crew_talk.gd:243
+#: robots/sphere/crew_talk.gd:244
 msgid "Your robots here earned %s."
 msgstr "Deine Roboter hier haben %s verdient."
 
 #. %d is a number of hexes; %s an amount of the planet's money with its word ("320 cubes").
-#: robots/sphere/crew_talk.gd:245
+#: robots/sphere/crew_talk.gd:246
 msgid "Your robots here cleaned %d hex and earned %s."
 msgid_plural "Your robots here cleaned %d hexes and earned %s."
 msgstr[0] "Deine Roboter hier haben %d Hexfeld geräumt und %s verdient."
@@ -2062,15 +2066,15 @@ msgstr "Kein freier Roboter kommt dorthin. Wähle ein näheres Feld."
 msgid "Robots heading there or working: %d"
 msgstr "Roboter unterwegs oder schon dort im Einsatz: %d"
 
-#: robots/sphere/sphere_crew.gd:2324
+#: robots/sphere/sphere_crew.gd:2363
 msgid "%s is free! Back to work."
 msgstr "%s ist frei! Weiter geht’s."
 
-#: robots/sphere/sphere_crew.gd:2346
+#: robots/sphere/sphere_crew.gd:2385
 msgid "%s is stuck in sand! Open Juno’s map and walk to Help."
 msgstr "%s steckt im Sand fest! Öffne Junos Karte und geh zu „Hilfe“."
 
-#: robots/sphere/sphere_crew.gd:2346
+#: robots/sphere/sphere_crew.gd:2385
 msgid "%s is stuck in mud! Open Juno’s map and walk to Help."
 msgstr "%s steckt im Schlamm fest! Öffne Junos Karte und geh zu „Hilfe“."
 
@@ -2110,27 +2114,27 @@ msgstr "Geh zur Rakete auf der Startrampe und drück [%s], um dein Ziel zu wähl
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "Energiezellen laden: %s. Raketen-Upgrades füllen sie schneller."
 
-#: scenes/slice_orbit.gd:520
+#: scenes/slice_orbit.gd:525
 msgid "Found %s paint! Try it at the Locker by the workbench."
 msgstr "Farbe %s gefunden! Probiere sie am Spind neben der Werkbank aus."
 
-#: scenes/slice_orbit.gd:542 ui/objective_card.gd:803
+#: scenes/slice_orbit.gd:547 ui/objective_card.gd:803
 msgid "Milestone: %d hexes clean!"
 msgstr "Meilenstein: %d Hexfelder sauber!"
 
-#: scenes/slice_orbit.gd:622 systems/camp/camp.gd:210 tools/orbit_roundtrip.gd:569
+#: scenes/slice_orbit.gd:627 systems/camp/camp.gd:210 tools/orbit_roundtrip.gd:569
 msgid "E   Fix the workbench"
 msgstr "E   Werkbank reparieren"
 
-#: scenes/slice_orbit.gd:622 systems/camp/camp.gd:211 ui/hud.gd:898
+#: scenes/slice_orbit.gd:627 systems/camp/camp.gd:211 ui/hud.gd:898
 msgid "E   Open the workbench"
 msgstr "E   Werkbank öffnen"
 
-#: scenes/slice_orbit.gd:1244
+#: scenes/slice_orbit.gd:1249
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "Upgrades brauchen eine Werkbank. Zurück zur Basis."
 
-#: scenes/slice_orbit.gd:1344 systems/camp/camp.gd:256
+#: scenes/slice_orbit.gd:1349 systems/camp/camp.gd:256
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "Werkbank repariert! Drück dort %s, um Upgrades zu kaufen."
 
@@ -2709,7 +2713,7 @@ msgstr "Flieg nach %s"
 
 #: story/objectives.gd:389 story/objectives.gd:675 story/objectives.gd:1527
 #: ui/bench_lists.gd:15 ui/globe_view.gd:294 ui/locker_editors.gd:318
-#: ui/locker_panel.gd:253 ui/upgrades_panel.gd:49 data/camp.json:builds.shuttle.name
+#: ui/locker_panel.gd:254 ui/upgrades_panel.gd:49 data/camp.json:builds.shuttle.name
 msgid "Rocket"
 msgstr "Rakete"
 
@@ -2978,7 +2982,7 @@ msgstr "Die Windpumpe hat eine Ersatz-Hubspule. Dein Team kann hier weiterarbeit
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "Ballenpresse eingebaut. Füll dein Brustfach, dann drück [%s] für einen Ballen."
 
-#: story/objectives.gd:3262 story/objectives.gd:3790 tools/walk_opening.gd:1364
+#: story/objectives.gd:3262 story/objectives.gd:3790 tools/walk_opening.gd:1382
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "Dein Brustfach ist voll. Drück [%s] für einen Ballen."
 
@@ -3131,7 +3135,7 @@ msgstr "Leertaste  Pause   ·   Esc  überspringen"
 msgid "Fly to %s for scrap to sell."
 msgstr "Flieg nach %s und sammle Schrott zum Verkaufen."
 
-#: story/treasures.gd:311 tools/walk_treasures.gd:180
+#: story/treasures.gd:311 tools/walk_treasures.gd:182
 msgid "E   Pick up the CD"
 msgstr "E   CD aufheben"
 
@@ -3139,7 +3143,7 @@ msgstr "E   CD aufheben"
 msgid "E   Pick up the %s"
 msgstr "E   Aufheben: %s"
 
-#: story/treasures.gd:467 systems/collection.gd:53
+#: story/treasures.gd:467 systems/collection.gd:53 tools/walk_treasures.gd:111
 msgid "New for your Collection: %s. See it in the Codex ({open_codex})."
 msgstr "Neu in deiner Sammlung: %s. Sieh es dir im Kodex an ({open_codex})."
 
@@ -3323,7 +3327,7 @@ msgstr "Erinnerst du dich an den ersten Grashalm, Lumi? Schau jetzt mal auf dein
 msgid "%d achievements unlocked. See them in the Codex ({open_codex})."
 msgstr "%d Erfolge freigeschaltet. Sieh sie dir im Kodex an ({open_codex})."
 
-#: systems/achievements.gd:263 ui/subtitles.gd:799
+#: systems/achievements.gd:263 ui/subtitles.gd:853
 msgid "Achievement: %s. %s"
 msgstr "Erfolg: %s. %s"
 
@@ -3510,7 +3514,7 @@ msgid "Unlocks after %d requests"
 msgstr "Frei nach %d Aufträgen"
 
 #: systems/contracts.gd:618 ui/glim_panel.gd:437 ui/glim_panel.gd:734
-#: ui/globe_view.gd:905 ui/holo_frame.gd:132 ui/locker_panel.gd:267
+#: ui/globe_view.gd:905 ui/holo_frame.gd:132 ui/locker_panel.gd:268
 #: ui/pinned_goal.gd:154 ui/tunes_picker.gd:848
 msgid "Locked"
 msgstr "Gesperrt"
@@ -3589,104 +3593,104 @@ msgid "CRADLE · SUPPLY"
 msgstr "CRADLE · VERSORGUNG"
 
 #. compass directions fill "%s of you" ("north of you").
-#: systems/events.gd:331
+#: systems/events.gd:336
 msgid "north"
 msgstr "nördlich"
 
 #. compass directions fill "%s of you" ("north of you").
-#: systems/events.gd:331
+#: systems/events.gd:336
 msgid "north-east"
 msgstr "nordöstlich"
 
-#: systems/events.gd:332
+#: systems/events.gd:337
 msgid "east"
 msgstr "östlich"
 
-#: systems/events.gd:332
+#: systems/events.gd:337
 msgid "south-east"
 msgstr "südöstlich"
 
-#: systems/events.gd:333
+#: systems/events.gd:338
 msgid "south"
 msgstr "südlich"
 
-#: systems/events.gd:333
+#: systems/events.gd:338
 msgid "south-west"
 msgstr "südwestlich"
 
-#: systems/events.gd:334
+#: systems/events.gd:339
 msgid "west"
 msgstr "westlich"
 
-#: systems/events.gd:334
+#: systems/events.gd:339
 msgid "north-west"
 msgstr "nordwestlich"
 
-#: systems/events.gd:656 systems/lumi_level.gd:251
+#: systems/events.gd:661 systems/lumi_level.gd:251
 msgid "+%d seeds"
 msgstr "+%d Samen"
 
-#: systems/events.gd:806
+#: systems/events.gd:811
 msgid "%d pieces of trash left around the crate"
 msgstr "Noch %d Stück Müll um die Kiste"
 
-#: systems/events.gd:831
+#: systems/events.gd:836
 msgid "Supply crate opened: %s"
 msgstr "Versorgungskiste geöffnet: %s"
 
-#: systems/events.gd:833
+#: systems/events.gd:838
 msgid "The supply crate's beacon timed out and a drone hauled it back up. Another will come."
 msgstr "Das Leuchtfeuer der Versorgungskiste ist abgelaufen, und eine Drohne hat sie wieder hochgezogen. Es kommt eine neue."
 
-#: systems/events.gd:898
+#: systems/events.gd:903
 msgid "The rain moves on. The ground soaked it up: %s"
 msgstr "Der Regen zieht weiter. Der Boden hat ihn aufgesogen: %s"
 
-#: systems/events.gd:926
+#: systems/events.gd:931
 msgid "E   fix %s's hiccup"
 msgstr "E   %s vom Schluckauf befreien"
 
-#: systems/events.gd:953
+#: systems/events.gd:958
 msgid "%s is %d m away"
 msgstr "%s ist %d m entfernt"
 
-#: systems/events.gd:955
+#: systems/events.gd:960
 msgid "%s shook off its hiccups on its own. It looks embarrassed."
 msgstr "%s hat den Schluckauf selbst abgeschüttelt. Es wirkt verlegen."
 
-#: systems/events.gd:969
+#: systems/events.gd:974
 msgid "%s is fixed and back to work. %s"
 msgstr "%s ist repariert und wieder bei der Arbeit. %s"
 
-#: systems/events.gd:1032
+#: systems/events.gd:1037
 msgid "Wildlife Visit: %s"
 msgstr "Tierbesuch: %s"
 
-#: systems/events.gd:1033
+#: systems/events.gd:1038
 msgid "E   take a photo of the %s"
 msgstr "E   %s fotografieren"
 
-#: systems/events.gd:1074
+#: systems/events.gd:1079
 msgid "%s, %d m away"
 msgstr "%s, %d m entfernt"
 
-#: systems/events.gd:1077
+#: systems/events.gd:1082
 msgid "The %s wandered off. It'll be back somewhere green."
 msgstr "%s ist weitergezogen. Taucht irgendwo im Grünen wieder auf."
 
-#: systems/events.gd:1107
+#: systems/events.gd:1112
 msgid "Snap! The %s is in your Collection. %s"
 msgstr "Klick! %s ist jetzt in deiner Sammlung. %s"
 
-#: systems/events.gd:1107
+#: systems/events.gd:1112
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "Klick! Noch ein schönes Foto: %s. %s"
 
-#: systems/events.gd:1168
+#: systems/events.gd:1173
 msgid "That was the signal: a stash with a rare part inside. %s"
 msgstr "Das war das Signal: ein Versteck mit einem seltenen Teil darin. %s"
 
-#: systems/events.gd:1170
+#: systems/events.gd:1175
 msgid "The signal faded. The part is still down there; the detector will find it."
 msgstr "Das Signal ist verblasst. Das Teil liegt noch da unten; der Detektor findet es."
 
@@ -4053,7 +4057,7 @@ msgstr "E   die Gnom-Patrouille grüßen"
 msgid "Every plinth is full. The Museum is complete: everything Lumi found, kept for whoever comes next."
 msgstr "Jeder Sockel ist besetzt. Das Museum ist vollständig: alles, was Lumi fand, aufbewahrt für alle, die nach uns kommen."
 
-#: systems/perf_bench.gd:484 ui/pause_menu.gd:166
+#: systems/perf_bench.gd:486 ui/pause_menu.gd:166
 msgid "F9: speed test"
 msgstr "F9: Geschwindigkeitstest"
 
@@ -4424,7 +4428,7 @@ msgstr "Drücke %s am CD-Player. Mit Junos Musik-Upgrade kannst du überall Musi
 msgid "Press %s to play it anywhere."
 msgstr "Drücke %s, um den Titel überall abzuspielen."
 
-#: systems/tunes.gd:463 systems/tunes.gd:749
+#: systems/tunes.gd:463 systems/tunes.gd:756
 msgid "New CD: %s by %s"
 msgstr "Neue CD: %s von %s"
 
@@ -4440,29 +4444,29 @@ msgstr "von %s"
 msgid "by %s, from %s"
 msgstr "von %s, aus %s"
 
-#: systems/tunes.gd:742 systems/glim/glim.gd:23 ui/bench_lists.gd:15
+#: systems/tunes.gd:749 systems/glim/glim.gd:23 ui/bench_lists.gd:15
 #: ui/glim_bench.gd:13 ui/key_hints.gd:23 ui/key_hints.gd:31
-#: ui/locker_panel.gd:247 ui/pause_menu.gd:267 ui/tunes_picker.gd:326
+#: ui/locker_panel.gd:248 ui/pause_menu.gd:267 ui/tunes_picker.gd:326
 msgid "Juno"
 msgstr "Juno"
 
-#: systems/tunes.gd:742 ui/key_names.gd:15
+#: systems/tunes.gd:749 ui/key_names.gd:15
 msgid "Radio"
 msgstr "Radio"
 
-#: systems/tunes.gd:751
+#: systems/tunes.gd:758
 msgid "New CD found – playing now!"
 msgstr "Neue CD gefunden – läuft jetzt!"
 
-#: systems/tunes.gd:751
+#: systems/tunes.gd:758
 msgid "%s by %s"
 msgstr "%s von %s"
 
-#: systems/tunes.gd:752
+#: systems/tunes.gd:759
 msgid "A song from before the disaster! Juno can play your CDs."
 msgstr "Ein Lied von vor der Katastrophe! Juno kann deine CDs abspielen."
 
-#: systems/tunes.gd:752
+#: systems/tunes.gd:759
 msgid "Replay or switch songs"
 msgstr "Nochmal hören oder Titel wechseln"
 
@@ -4530,7 +4534,7 @@ msgstr "Museum"
 msgid "A hall with a plinth for everything Lumi found, for whoever comes next."
 msgstr "Eine Halle mit einem Sockel für alles, was Lumi gefunden hat, für die, die nach uns kommen."
 
-#: systems/camp/locker_cabinet.gd:85 ui/locker_panel.gd:74
+#: systems/camp/locker_cabinet.gd:85 ui/locker_panel.gd:75
 msgid "LOCKER"
 msgstr "SPIND"
 
@@ -4984,7 +4988,7 @@ msgstr "Der Fabrikator bucht den Preis jedes Roboters zu Baubeginn ab."
 msgid "Machines"
 msgstr "Maschinen"
 
-#: tools/focus_shot.gd:65 tools/title_walk.gd:176 tools/walk_opening.gd:1180
+#: tools/focus_shot.gd:65 tools/title_walk.gd:176 tools/walk_opening.gd:1188
 #: tools/walk_pad.gd:573 ui/main_menu.gd:427 ui/pause_menu.gd:144
 msgid "Quit"
 msgstr "Beenden"
@@ -5038,7 +5042,7 @@ msgstr "Einstellungen"
 msgid "Back"
 msgstr "Zurück"
 
-#: tools/ui_audit_run.gd:365 ui/locker_panel.gd:80 ui/profile_picker.gd:357
+#: tools/ui_audit_run.gd:365 ui/locker_panel.gd:81 ui/profile_picker.gd:357
 #: ui/telescope_view.gd:387 ui/tunes_picker.gd:328
 msgid "Close"
 msgstr "Schließen"
@@ -5063,18 +5067,14 @@ msgstr "Werkbank · Extra-Upgrades"
 msgid "Fly"
 msgstr "Fliegen"
 
-#: tools/walk_travel.gd:1419 ui/system_map.gd:1039
+#: tools/walk_travel.gd:1428 ui/system_map.gd:1039
 msgid "Rocket not ready"
 msgstr "Rakete nicht bereit"
 
-#: tools/walk_treasures.gd:62 tools/walk_treasures.gd:94 tools/walk_treasures.gd:110
-#: tools/walk_treasures.gd:112 data/treasures.json:planets.verdance.treasures[tin_rocket].name
+#: tools/walk_treasures.gd:62 tools/walk_treasures.gd:94 tools/walk_treasures.gd:111
+#: tools/walk_treasures.gd:114 data/treasures.json:planets.verdance.treasures[tin_rocket].name
 msgid "Tin Rocket"
 msgstr "Blechrakete"
-
-#: tools/walk_treasures.gd:110
-msgid "Found: %s. Kept in Pause > Keepsakes > Treasures."
-msgstr "Gefunden: %s. Aufbewahrt unter Pause > Andenken > Schätze."
 
 #: ui/allocation_board.gd:13
 msgid "ALLOCATION BOARD   ·   MULTIBOTS"
@@ -5245,7 +5245,7 @@ msgid "Models"
 msgstr "Modelle"
 
 #: ui/bench_bots.gd:13 ui/bench_bots.gd:441 ui/bench_bots.gd:715
-#: ui/codex_screen.gd:974 ui/locker_panel.gd:252 ui/upgrades_screen.gd:15
+#: ui/codex_screen.gd:974 ui/locker_panel.gd:253 ui/upgrades_screen.gd:15
 #: data/codex.json:categories[robots].name
 msgid "Robots"
 msgstr "Roboter"
@@ -7367,7 +7367,7 @@ msgstr "Zierleisten"
 msgid "Every %s wears this"
 msgstr "Jeder %s trägt das"
 
-#: ui/locker_editors.gd:136 ui/locker_panel.gd:204
+#: ui/locker_editors.gd:136 ui/locker_panel.gd:205
 msgid "Build the Locker in the Build tab, then open it in the yard."
 msgstr "Baue den Spind im Bauen-Tab und öffne ihn dann im Hof."
 
@@ -7396,23 +7396,23 @@ msgstr "Freischalten und anziehen"
 msgid "Plain"
 msgstr "Schlicht"
 
-#: ui/locker_panel.gd:154
+#: ui/locker_panel.gd:155
 msgid "Previous category"
 msgstr "Vorherige Kategorie"
 
-#: ui/locker_panel.gd:154
+#: ui/locker_panel.gd:155
 msgid "Next category"
 msgstr "Nächste Kategorie"
 
-#: ui/locker_panel.gd:203
+#: ui/locker_panel.gd:204
 msgid "The Locker"
 msgstr "Der Spind"
 
-#: ui/locker_panel.gd:205
+#: ui/locker_panel.gd:206
 msgid "Style Lumi and every robot: colours, eyes, head pieces, toppers, robot paint. New pieces unlock as you play."
 msgstr "Gestalte Lumi und jeden Roboter: Farben, Augen, Kopfteile, Aufsätze, Roboterlack. Neues schaltest du beim Spielen frei."
 
-#: ui/locker_panel.gd:254
+#: ui/locker_panel.gd:255
 msgid "Pets"
 msgstr "Haustiere"
 
@@ -20654,6 +20654,9 @@ msgstr "Räum 30% von Tidewell auf"
 #: data/chains/tidewell.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewell auf 30%"
+
+#~ msgid "Found: %s. Kept in Pause > Keepsakes > Treasures."
+#~ msgstr "Gefunden: %s. Aufbewahrt unter Pause > Andenken > Schätze."
 
 #~ msgid "%s hex left  ·  %s%%"
 #~ msgstr[0] "Noch %s Feld  ·  %s%%"

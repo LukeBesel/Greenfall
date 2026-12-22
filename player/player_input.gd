@@ -2,7 +2,12 @@ class_name PlayerInput
 extends InputSource
 ## Reads named input actions (keyboard/mouse/controller; touch overlay injects the same actions).
 
+## Set by whoever takes the keys and gives them back. Reads false as well while keys_withheld() says so:
+## each screen only knows about itself, and the first of two to close gave the keys back under the
+## other (tests/test_screen_input.gd).
 var enabled: bool = true:
+	get:
+		return enabled and not keys_withheld()
 	set(v):
 		if v and not enabled:
 			_enabled_at = Engine.get_physics_frames()
@@ -11,6 +16,11 @@ var _scoop_toggled: bool = false
 ## Physics frame input was last re-enabled on. The press that closed a modal (B on a controller
 ## is both ui_cancel and drop; E closes a memory shard) must not also act in gameplay.
 var _enabled_at: int = -1
+
+
+## Whether something keeps the keys from Lumi whatever `enabled` was last set to (SphereInput).
+func keys_withheld() -> bool:
+	return false
 
 
 ## A press something outside play already used (E got Lumi on or off the sled): the next physics

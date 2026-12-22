@@ -574,6 +574,7 @@ static func stuck_keys(tree: SceneTree, lumi: Patch) -> Dictionary:
 	g.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
 	await ticks(tree, 2)
 	out["a toggled scoop is off after leaving the window"] = tog and not inp.scoop_held()
+	g.notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
 	Settings.hold_to_scoop = hold0
 	# A press with nothing behind it (made in code, or a touch button whose release never came).
 	await _home(tree, lumi)
