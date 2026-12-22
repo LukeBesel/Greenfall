@@ -134,7 +134,7 @@ func test_first_robot_brings_no_look_before_the_locker() -> void:
 	assert_false(RobotBuilder.count("treads") > 0 or RobotBuilder.count("bobble_plant") > 0, "no robot look with the first robot")
 	assert_true(said.is_empty(), "and no message about looks (%s)" % str(said))
 	YardBuilds.mark_built("locker")
-	rb._starter_looks()
+	rb.starter_looks()
 	assert_true(RobotBuilder.count("treads") > 0 and RobotBuilder.count("bobble_plant") > 0, "they are in the Locker once it stands")
 	assert_true(said.is_empty(), "without a word")
 	EventBus.toast.disconnect(on_toast)
@@ -312,3 +312,18 @@ func test_haul_plans_come_before_the_first_flight() -> void:
 			assert_lte(float(c[1]), 600.0, "minutes, not a third of an hour, after the first robot")
 		if str(c[0]) == "stat":
 			assert_lt(float(c[2]), 10.0, "before the ten-hex step ends")
+
+
+func test_opening_the_locker_hands_out_the_first_robot_looks_once() -> void:
+	YardBuilds.mark_built("locker")
+	GameState.stats["robots_built"] = 1.0
+	for i: int in 2:
+		var w := Node3D.new()
+		add_child_autofree(w)
+		var cl: CanvasLayer = LockerPanel.open_overlay(w)
+		assert_eq(RobotBuilder.count("bobble_plant"), 1, "the Bobble Plant comes with the Locker, once")
+		assert_eq(RobotBuilder.count("treads"), 1)
+		get_tree().paused = false  # the Locker pauses the world, and with it this test's waits
+		await wait_seconds(0.6)
+		cl.queue_free()
+		await wait_process_frames(2)

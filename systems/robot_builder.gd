@@ -509,12 +509,12 @@ static func sample_inventory() -> void:
 ## [v10pace] The first robot used to come with treads and a bobble plant and a toast about the
 ## Locker, long before there was a Locker (owner: "I got a cosmetic wayyy to fast"). They are the
 ## Locker's first two robot looks now: put in it, without a word, once a Locker stands and a robot
-## exists (_starter_looks, from _process).
+## exists (starter_looks, when the Locker opens).
 func _on_robot_built(_n: String) -> void:
-	_starter_looks()
+	starter_looks()
 
 
-func _starter_looks() -> void:
+static func starter_looks() -> void:
 	if st().get("starter", false) or not LockerCabinet.owned():
 		return
 	var v: Variant = GameState.stats.get("robots_built", 0.0)
@@ -547,7 +547,7 @@ func _process(delta: float) -> void:
 		return
 	var dt: float = _tick
 	_tick = 0.0
-	_starter_looks()  # [v10pace]
+	starter_looks()
 	var fl: Fleet = world.get("fleet")
 	if fl == null:
 		return
