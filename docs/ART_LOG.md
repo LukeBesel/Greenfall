@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Check the torn opening and rear of cardboard 03 in slot 18. Then inspect the broken glass.
+**Next step** — Inspect the broken green bottle in slot 19 at game distance and under the field shader.
 
 ## Production art
 
@@ -39,6 +39,8 @@ Each Game view uses the Verdance camera at 7.25 m, −0.27 rad and 62° vertical
 | Rusted barrel · ruptured red | [barrel_02.glb](../assets/litter/barrel_02.glb) · [Mesh](../assets/litter/barrel_02.res) | 800 | 2K · slot 14 | [Game](bakeoff/codex/production/barrel_02_game.jpg) · [Detail](bakeoff/codex/production/barrel_02_detail.jpg) | Model rests on its side. Avoid extra tilt | READY FOR REVIEW |
 | Rusted barrel · oil-stained ochre | [barrel_03.glb](../assets/litter/barrel_03.glb) · [Mesh](../assets/litter/barrel_03.res) | 796 | 2K · slot 15 | [Game](bakeoff/codex/production/barrel_03_game.jpg) · [Detail](bakeoff/codex/production/barrel_03_detail.jpg) · [Scale](bakeoff/codex/production/scale_15.jpg) · [Group](bakeoff/codex/production/scale_15_detail.jpg) | Crushed to 0.62 m tall | READY FOR REVIEW |
 | Wet cardboard · collapsed parcel | [cardboard_01.glb](../assets/litter/cardboard_01.glb) · [Mesh](../assets/litter/cardboard_01.res) | 736 | 2K · slot 16 | [Game](bakeoff/codex/production/cardboard_01_game.jpg) · [Detail](bakeoff/codex/production/cardboard_01_detail.jpg) | Loose tape is visible only up close | READY FOR REVIEW |
+| Wet cardboard · soaked layers | [cardboard_02.glb](../assets/litter/cardboard_02.glb) · [Mesh](../assets/litter/cardboard_02.res) | 728 | 2K · slot 17 | [Game](bakeoff/codex/production/cardboard_02_game.jpg) · [Detail](bakeoff/codex/production/cardboard_02_detail.jpg) | Low profile. Preserve the street height | READY FOR REVIEW |
+| Wet cardboard · open carton | [cardboard_03.glb](../assets/litter/cardboard_03.glb) · [Mesh](../assets/litter/cardboard_03.res) | 740 | 2K · slot 18 | [Game](bakeoff/codex/production/cardboard_03_game.jpg) · [Detail](bakeoff/codex/production/cardboard_03_detail.jpg) | Thin flap. Keep upright in loose litter | READY FOR REVIEW |
 
 ## Placement check for the lead · piles
 
@@ -49,7 +51,6 @@ A temporary harness tested the first 15 assets with `TrashPileView` from `180180
 **Issue for integration** — A grounded pivot can put the rim of a tipped drum or an upright tyre through the road. At full height 37 of 390 filler meshes reached more than 12 cm below the test plane. At 51% remaining it was 48 of 318. I measured the lowest indexed vertex after the final rotation and scaling, before shader displacement. The deepest reached 44.5 cm below the plane.
 
 **Tested in the harness** — Leave each piece's pivot at ground level. After applying lean and the random turn, raise only the pieces whose lowest point would sit more than 36 mm below the local ground. Cache that point relative to the pivot when the tilt changes and reuse it during settling. With the 12 mm shader offset the visible allowance here is about 48 mm. The test brought both counts over 12 cm to zero. This still allows overlaps between pieces. Use fewer barrels near the edge and retest on slopes.
-| Wet cardboard · soaked layers | [cardboard_02.glb](../assets/litter/cardboard_02.glb) · [Mesh](../assets/litter/cardboard_02.res) | 728 | 2K · slot 17 | [Game](bakeoff/codex/production/cardboard_02_game.jpg) · [Detail](bakeoff/codex/production/cardboard_02_detail.jpg) | Low profile. Preserve the street height | READY FOR REVIEW |
 
 ## Verdance field check · first ten
 
