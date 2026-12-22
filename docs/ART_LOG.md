@@ -1,11 +1,16 @@
 # Art log
 
-**Next step** — Pack crushed can 01 onto the shared 2K litter atlas and inspect it in Godot at play distance.
+**Next step** — Inspect and submit crushed can · compressed green on the shared litter atlas.
 
 ## Production art
 
+**Atlas layout** — Keep [color](../assets/litter/litter_color.png), [normal](../assets/litter/litter_normal.png) and [ORM](../assets/litter/litter_orm.png) beside all GLBs. One shared 2048² set with six-pixel edge padding per tile. Slots run left to right from the top in four columns and eight rows. ORM uses red for occlusion, green for roughness and blue for metal. External image URI notices in the validator are expected.
+
+Original, unbranded meshes in metres with Y up and one surface each. Reuse the first imported Greenfall_Litter material across MultiMesh instances. Game frames use the camera below on a neutral floor. Detail views use a narrower lens.
+
 | Asset | Path | Triangles | Textures | Render | Known issues | Status |
 |---|---|---:|---|---|---|---|
+| Crushed can · citrus | [can_01.glb](../assets/litter/can_01.glb) | 780 | 2K · slot 1 | [Game](bakeoff/codex/production/can_01_game.png) · [Detail](bakeoff/codex/production/can_01_detail.png) | Small at distance | READY FOR REVIEW |
 
 ## Closed character tests
 
