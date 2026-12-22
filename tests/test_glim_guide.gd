@@ -84,6 +84,8 @@ var _spoken: Array[String] = []
 
 
 func before_each() -> void:
+	# Digging is off in the game; these older tests still cover the dormant code.
+	PartDetector.DIGGING = true
 	_saved = GameState.to_dict()
 	GameState.new_game()
 	_planet = PlanetCfg.current
@@ -117,6 +119,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	PartDetector.DIGGING = false
 	GameState.from_dict(_saved)
 	PlanetCfg.current = _planet
 	Settings.subtitles_enabled = _subtitles

@@ -2043,7 +2043,9 @@ func _shore() -> void:
 				if wet3:
 					wet += 1
 					lines.append("[shore] IN THE LAKE along the edge from (%.1f, %.1f) pushed %d degrees" % [lp0.x, lp0.z, h * 45])
-				elif went3 < minf(0.15, 0.3 * walk * cl3 * 0.8) and cl3 > 0.05 and not bumped3:
+				# A push nearly square into the bank (the rule lets under a tenth of it through) is not
+				# dead: the same line tools/walk_opening.gd draws (clamp over 0.1, 9 Dec).
+				elif went3 < minf(0.15, 0.3 * walk * cl3 * 0.8) and cl3 > 0.1 and not bumped3:
 					dead += 1
 					lines.append("[shore] DEAD along the edge at (%.1f, %.1f) (pressed into the shore from (%.0f, %.0f)), pushed %d degrees for 0.8 s: moved %.3f m though the shore rule lets him go (clamp %.2f)" % [lp0.x, lp0.z, q[0], q[1], h * 45, went3, cl3])
 	# A run at the water on the boost, from 7 m inland where the way is clear.

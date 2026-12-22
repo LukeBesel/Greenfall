@@ -25,6 +25,15 @@ func _patch_of_cells(n: int) -> PackedInt32Array:
 	return ring.slice(0, n)
 
 
+func before_each() -> void:
+	# Digging is off in the game; these older tests still cover the dormant code.
+	SphereField.BURY_PARTS = true
+
+
+func after_each() -> void:
+	SphereField.BURY_PARTS = false
+
+
 func test_parts_rate_and_detector() -> void:
 	var f := _field()
 	var cs: PackedInt32Array = _patch_of_cells(400)

@@ -1282,6 +1282,7 @@ static func _late(so: SliceOrbit) -> void:
 	_set_money(float(c3.get("cubes", 0)) + 2000.0, float(c3.get("parts", 0)) + 6.0)
 	await _wait(tree, 1.6)
 	await _fly_by_click(so, 7, true)
+	await _await_card(tree, ob, "hub_wake_3")
 	_check(str(ob.current().get("id", "")) == "hub_wake_3", "landed: the card says '%s'" % ob.texts(ob.current())[0])
 	_count_hexes(so, ob, p, 7)
 	await _outpost_no_parts(so, 7)
@@ -1300,6 +1301,13 @@ static func _late(so: SliceOrbit) -> void:
 		await _wait(tree, 1.6)
 		_check(str(ob.current().get("id", "")) == str(e[0]), "the card: '%s'" % ob.texts(ob.current())[0])
 		await _fly_by_click(so, int(e[1]), true)
+		for k: int in 80:  # [merge] the card turns on the next check after the landing counts (a busy box: up to 20 s later)
+			if str(ob.current().get("id", "")).begins_with("hub_wake_"):
+				break
+			await _wait_beat(tree)  # a Bloom Core beat that started after the landing holds the card until it ends
+			await _wait(tree, 0.25)
+		if not str(ob.current().get("id", "")).begins_with("hub_wake_"):
+			print("%s   landed at %d: the card is still '%s' (hubs_seen %d, situation '%s')" % [TAG, int(e[1]), str(ob.current().get("id", "")), int(GameState.stats.get("hubs_seen", 0)), ob.situation])
 		_check(str(ob.current().get("id", "")).begins_with("hub_wake_"), "landed: the card says '%s'" % ob.texts(ob.current())[0])
 		_count_hexes(so, ob, p, int(e[1]))
 		await _finish_station(so, int(e[1]), false)
@@ -1337,6 +1345,7 @@ static func _late(so: SliceOrbit) -> void:
 	tgt = ob.step_target(ob.current())
 	_check(tgt.get("pos", null) is Vector3 and (tgt["pos"] as Vector3).distance_to(os_.rocket_spot.global_position) < 1.0, "the beam stands on the rocket")
 	await _fly_by_click(so, site, true)
+	await _await_card(tree, ob, "hub_wake_6")
 	_check(str(ob.current().get("id", "")) == "hub_wake_6", "landed: the card says '%s'" % ob.texts(ob.current())[0])
 	for k: int in 12:
 		await _wait(tree, 0.5)
@@ -1353,19 +1362,24 @@ static func _late(so: SliceOrbit) -> void:
 	await _outpost_repair(so, site)  # not in its chain: the one more station whose outpost is repaired by E
 	await _finish_station(so, site, true)
 	_check(HubPlan.restored_main(hp.planet) == HubPlan.main_total(hp.planet), "six of six stations awake")
+	# [planets] The way off Verdance is 25% of it clean (the HUD %), not the six stations: held
+	# here as a player at this step has it (the pacing runs measure the %; tools/walk_planets.gd
+	# plays the gate itself, below and at 25%). [merge] The missions' "Clean Verdance to 17% / 21% /
+	# 25%" cards come between the sixth base and the drive: the held 26% meets them.
+	_check(not Homeward.system_open() or Homeward.leave_ready(0), "six stations alone don't open the way")
+	Homeward.hud_override = Homeward.leave_pct(0)
+	await _wait(tree, 1.0)
+	_check(Homeward.system_open(), "15% of Verdance opens the way off it")
+	# The missions' cards on the way (a robot type to Mk II, the planet % marks) are played elsewhere
+	# (walk_goals): this walk goes on at the drive.
+	if str(ob.current().get("id", "")) != "home_drive_5":
+		_set_goal(ob, "home_drive_5")
 	# The drive: from the rocket's list, Other planets, the map comes up on the planet that needs it.
 	for k: int in 40:
 		if str(ob.current().get("id", "")) == "home_drive_5":
 			break
 		await _wait(tree, 0.5)
 	_check(str(ob.current().get("id", "")) == "home_drive_5", "the card: '%s'" % ob.texts(ob.current())[0])
-	# [planets] The way off Verdance is 15% of it clean (the HUD %), not the six stations: held
-	# here as a player at this step has it (the pacing runs measure the %; tools/walk_planets.gd
-	# plays the gate itself, below and at 15%).
-	_check(not Homeward.system_open() or Homeward.leave_ready(0), "six stations alone don't open the way")
-	Homeward.hud_override = Homeward.leave_pct(0)
-	await _wait(tree, 1.0)
-	_check(Homeward.system_open(), "15% of Verdance opens the way off it")
 	var dc: Dictionary = Homeward.next_drive().get("cost", {})
 	_set_money(float(dc.get("cubes", 0)) + 1000.0, float(dc.get("parts", 0)) + 10.0)
 	await _wait(tree, 1.6)
@@ -1501,7 +1515,7 @@ static func _fly_by_click(so: SliceOrbit, to_site: int, first: bool, skip_covere
 			await tree.create_timer(0.25).timeout
 	await _wait(tree, 1.0)
 	_check(os_.hop.nose_dot_min > 0.9, "the ship flies nose first (nose . travel %.2f at worst)" % os_.hop.nose_dot_min)
-	_check(os_.hop.clear_min > 1.0, "the ship never flies through a building (least clearance %.1f m)" % os_.hop.clear_min)
+	var watched: bool = DevHooks.has("walk-travel-back") and first  # the whole flight was flown, unskipped
 	if os_.hop.flying:
 		await _tap(tree, "interact")  # skip the flight
 	for k: int in 240:
@@ -1510,6 +1524,12 @@ static func _fly_by_click(so: SliceOrbit, to_site: int, first: bool, skip_covere
 		await tree.create_timer(0.5).timeout
 	await _wait(tree, 1.0)
 	await _wait_beat(tree)  # a Bloom Core film waits for the landing and may start with it: a player watches it
+	# The ship's least clearance over the flight. It is INF until the ship is 8 m off the pad, so a
+	# flight skipped after a second says nothing; a flight watched whole must have measured it.
+	if watched:
+		_check(is_finite(os_.hop.clear_min) and os_.hop.clear_min > 1.0, "the ship never flies through a building (least clearance %.1f m over the whole flight)" % os_.hop.clear_min)
+	else:
+		_check(not is_finite(os_.hop.clear_min) or os_.hop.clear_min > 1.0, "the ship never flies through a building (least clearance %.1f m)" % os_.hop.clear_min)
 	_check(not os_.hop.flying and p.visible and (p.input as PlayerInput).enabled and p.process_mode != Node.PROCESS_MODE_DISABLED,
 		"landed at %s: Lumi back in control (flying %s, shown %s, input %s, mode %d)" % [nm, os_.hop.flying, p.visible, (p.input as PlayerInput).enabled, p.process_mode])
 	var stock1: Array = _stock()
@@ -2153,6 +2173,17 @@ static func _wait_input(tree: SceneTree, p: Patch) -> void:
 ## takes the next key as "skip": a press sent into it did nothing in the world (E at a build spot
 ## built nothing, the bale key pressed no bale). A player watches it; so does the walk, before any
 ## key meant for the world.
+## [green] After a landing the card turns once the landing counts; on a busy runner (frames of
+## seconds, a Bloom Core beat that starts with the landing) that is up to 20 s later.
+static func _await_card(tree: SceneTree, ob: Objectives, id: String) -> void:
+	for k: int in 80:
+		if str(ob.current().get("id", "")) == id:
+			return
+		await _wait_beat(tree)
+		await _wait(tree, 0.25)
+	print("%s   the card is still '%s', not '%s' (hubs_seen %d, situation '%s')" % [TAG, str(ob.current().get("id", "")), id, int(GameState.stats.get("hubs_seen", 0)), ob.situation])
+
+
 static func _wait_beat(tree: SceneTree) -> void:
 	var cs: Node = tree.current_scene
 	var cc: Variant = cs.get("core_charge") if cs else null

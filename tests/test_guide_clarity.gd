@@ -10,6 +10,8 @@ var _cur: Dictionary
 
 
 func before_each() -> void:
+	# Digging is off in the game; these older tests still cover the dormant code.
+	PartDetector.DIGGING = true
 	_flags = GameState.flags.duplicate(true)
 	_stats = GameState.stats.duplicate(true)
 	_cur = GameState.currencies.duplicate()
@@ -18,6 +20,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	PartDetector.DIGGING = false
 	GameState.flags = _flags
 	GameState.stats = _stats
 	GameState.currencies = _cur

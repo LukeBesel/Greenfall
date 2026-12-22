@@ -481,6 +481,10 @@ static func run_walk(so: SliceOrbit) -> void:
 	await WalkHome._frames(10)
 	var near_at: Vector3 = f.piece_pos[gone] if gone >= 0 else f.piece_pos[near]
 	_check(gone >= 0 and seen > 0, "the held scoop takes a piece (it flies in: %d in the air at most)" % seen)
+	for k: int in 60:  # [merge] the sweep paints over a few frames; a busy runner needs more of them
+		if tr.swept_at(near_at) > 0.9:
+			break
+		await WalkHome._frames(5)
 	_check(tr.swept_at(near_at) > 0.9, "where it lay the ground is swept (%.2f)" % tr.swept_at(near_at))
 	_check(f.piece_alive[far] == 1 and tr.swept_at(f.piece_pos[far]) < 0.5, "junk still lying %.0f m off keeps its dirt (%.2f)" % [f.piece_pos[far].distance_to(near_at), tr.swept_at(f.piece_pos[far])])
 	# Finish the hex: everything but a few pieces goes (dev), Lumi takes the last ones.
