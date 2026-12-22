@@ -16,7 +16,7 @@ extends Node
 ##   --ui-audit-stay                       no quit; the long line stays up (for a `--shot` render)
 ## Prints `[ui-audit]` lines and `[ui-audit] done: N issues` and quits (exit 1 on issues). An issue
 ## seen in several configurations is printed once with how many and the first few.
-## The checks themselves are tools/ui_audit.gd (UIAudit). See docs/QA_VERDANCE.md.
+## The checks themselves are tools/ui_audit.gd (UIAudit). See docs/archive/QA_VERDANCE.md.
 ##
 ## Play pass: a long WREN line on the subtitle bar at the default camera, with the goal stack as
 ## it is and expanded. The bar must not touch Lumi's body (LumiScreen) or the goal stack, and where

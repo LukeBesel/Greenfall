@@ -546,7 +546,7 @@ tuned by the first-seed helper; this section is the 1 h+ ramp and everything aft
   drives `RocketTiers.now_override` from the game clock (players are unaffected; recharge is also
   clamped to one full cycle, so a clock change can't strand the rocket).
 
-**Measured (autoplay, game time; see docs/WALKTHROUGH.md for the full step list):**
+**Measured (autoplay, game time; see docs/archive/WALKTHROUGH.md for the full step list):**
 | Milestone | Before | After |
 |---|---|---|
 | Seed tin | 31 min | (first-seed helper) |

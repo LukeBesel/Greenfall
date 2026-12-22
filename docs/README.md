@@ -1,0 +1,26 @@
+# Which document answers which question
+
+Everything in this folder is current unless a note says otherwise. Older plans, handoffs and one-off reports are in [archive/](archive/README.md).
+
+| Question | Document |
+|---|---|
+| **What are we doing now?** | [TASKS.md](TASKS.md) |
+| What has Lucas asked for? | [LUCAS_PLAN.md](LUCAS_PLAN.md) (189 source requirements), [OWNER_FEEDBACK.md](OWNER_FEEDBACK.md) |
+| Why was it done this way? | [DECISIONS.md](DECISIONS.md) |
+| What is the game? | [GAME_DESIGN.md](GAME_DESIGN.md) (original brief; AGENTS.md and LUCAS_PLAN.md win where they differ) |
+| How is the code put together? | [ARCHITECTURE.md](ARCHITECTURE.md) (written in November, before the flat world was removed: check it against the code) |
+| How do I change a number or behaviour? | [ADJUSTING.md](ADJUSTING.md) |
+| How do I test or take a screenshot? | [TOOLS.md](TOOLS.md) |
+| **Team requests and logs** | [ART_REQUESTS.md](ART_REQUESTS.md), [ART_LOG.md](ART_LOG.md), [QA_REQUESTS.md](QA_REQUESTS.md), [QA_LOG.md](QA_LOG.md) |
+| How should it look? | [ART_DIRECTION.md](ART_DIRECTION.md), [ART_KIT.md](ART_KIT.md), [art/](art/), [reference/](reference/), [bakeoff/](bakeoff/) |
+| How does the art check work? | [ART_BASELINE.md](ART_BASELINE.md) (data: art_baseline.json) |
+| Who made this asset? | [ASSET_SOURCES.md](ASSET_SOURCES.md), [CREDITS.md](CREDITS.md) (shown in the game) |
+| How long and how hard is it? | [PACING.md](PACING.md), [BALANCE.md](BALANCE.md) |
+| How fast does it run? | [PERFORMANCE.md](PERFORMANCE.md) |
+| What is the story? | [STORY_ARC.md](STORY_ARC.md), [STORY_VERDANCE.md](STORY_VERDANCE.md) |
+| How is the start city built? | [BELLFORD.md](BELLFORD.md) |
+| How do I add a planet or its robots? | [NEW_PLANET.md](NEW_PLANET.md), [ROBOTS_LATER_PLANETS.md](ROBOTS_LATER_PLANETS.md) |
+| Sound, music, languages | [AUDIO.md](AUDIO.md), [music/](music/), [LOCALIZATION.md](LOCALIZATION.md) |
+| How do people play a test build? | [PLAYTEST.md](PLAYTEST.md) |
+| Steam page material | [steam/](steam/) |
+| Test evidence and old screenshots | [qa/](qa/), [progress/](progress/) |

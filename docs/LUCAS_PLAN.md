@@ -1,6 +1,6 @@
 # Greenfall · the route home
 
-**Game-wide rule for every contributor.** Treat each [playthrough example](ROADMAP.md#mac-playthrough-notes--december-13) as a test case for a wider problem. Find every place the same behavior occurs, fix the shared cause where possible and verify the example plus a different case. Apply this to every feature, screen, input method, base and planet where relevant. Start on Verdance. Record coverage, exceptions and remaining checks in the [handoff](HANDOFF.md#how-to-verify-a-shared-fix).
+**Game-wide rule for every contributor.** Treat each [playthrough example](archive/ROADMAP.md#mac-playthrough-notes--december-13) as a test case for a wider problem. Find every place the same behavior occurs, fix the shared cause where possible and verify the example plus a different case. Apply this to every feature, screen, input method, base and planet where relevant. Start on Verdance. Record coverage, exceptions and remaining checks in the [handoff](archive/HANDOFF.md#how-to-verify-a-shared-fix).
 
 Lumi needs a way back to WREN and the Settlers. Every load should help him make something, every new machine should change what he can do, and every crew should leave a place recognizably healthier. The player should know what to try next and have room to get sidetracked. Keep the existing game, its profiles and the work of other contributors.
 
@@ -98,13 +98,13 @@ Use one eye per side, a red beacon on Lumi, scuffs and glints, and a grounded ho
 
 ### How to track work
 
-- [TASKS](TASKS.md) holds current checks and handoffs. [PACING](PACING.md) records what was timed, simulated or staged. [VISUAL_AUDIT](VISUAL_AUDIT.md) compares the live game with the references. Retest any affected route after changes.
+- [TASKS](archive/TASKS_2026-12-16.md) holds current checks and handoffs. [PACING](PACING.md) records what was timed, simulated or staged. [VISUAL_AUDIT](archive/VISUAL_AUDIT.md) compares the live game with the references. Retest any affected route after changes.
 - Use [the standing Claude queue](https://github.com/LukeBesel/Greenfall/issues/98) through December 13 at 2 PM Central. It includes independent site art and tests. Respect [the original crane and windpump assignment](https://github.com/LukeBesel/Greenfall/issues/97). Keep changes isolated until tested.
 - The checklist quotes the supplied brief. An open box means acceptance is still to be demonstrated for the current build. It can include working features. Check an item only with reproducible evidence in the verification log. Mark later overrides there with the revised test. Check coverage with `python3 tools/check_lucas_plan.py` from the project root.
 
 ## Verification log
 
-Initial integration evidence is in [TASKS](TASKS.md). A staged walk or low-preset still is partial evidence for timing or art quality. Record one line per accepted ID with its test or capture and the observed result.
+Initial integration evidence is in [TASKS](archive/TASKS_2026-12-16.md). A staged walk or low-preset still is partial evidence for timing or art quality. Record one line per accepted ID with its test or capture and the observed result.
 
 - GF-011 · The five entries in data/homeward.json pass tests/test_homeward.gd test_five_fixed_planets_in_order and tests/test_planets_gate.gd test_every_planet_is_open.
 - GF-014 · The five globe radius factors in data/planets.json are 1.00, 0.85, 1.30, 1.60 and 2.00 in campaign order. Sphere area scales with the square of the radius, giving Anvil four times the surface area of Verdance.

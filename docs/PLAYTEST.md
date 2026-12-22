@@ -24,7 +24,7 @@ launch, the file picker and local signing still need hardware verification.
 
 This small private update includes the Bot Bay plans, first-sale feedback,
 improved driver assignments, Mac control hints, parked car changes and a fix for the Cradle interrupting shuttle flights. Use this update directly on the original app even if you previously applied the 2de891e2 update.
-Check [the handoff](HANDOFF.md) for any newer source changes.
+Check [the handoff](archive/HANDOFF.md) for any newer source changes.
 
 **Keyboard navigation.** Use **Q / E** for workbench tabs. With a row selected, use **← / →** for categories like Machines or Fabricator and **↑ / ↓** for rows. The D-pad works the same way. **Return** or controller **A** confirms a purchase. On the built Fabricator, confirm once to focus Start and again to start automatic orders. Esc returns to the list.
 
@@ -104,4 +104,4 @@ Saves live in Godot's user folder:
 
 ## Reporting issues
 
-Note what you were doing and take a screenshot. Then tell Claude, or add it to `docs/ROADMAP.md`.
+Note what you were doing and take a screenshot. Then tell Claude, or add it to `docs/archive/ROADMAP.md`.

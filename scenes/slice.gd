@@ -2,7 +2,7 @@ extends Node3D
 ## The game scene: one planet as a walkable globe. This node is `world` for Lumi (Patch), the HUD,
 ## the Depot and every system; SliceOrbit (scenes/slice_orbit.gd) builds everything into it and
 ## owns the hex-clean flow, interaction, modals and saving. The methods below forward to it.
-## (The flat district this scene used to build is gone: docs/FLAT_REMOVAL.md.)
+## (The flat district this scene used to build is gone: docs/archive/FLAT_REMOVAL.md.)
 
 var field: HexField
 var layout: CityLayout

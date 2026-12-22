@@ -278,7 +278,7 @@ Use the [fresh opening settings](../PACING.md#a-choice-after-two-sales) without 
 
 On a controller, press a bale as the second Scoopie becomes affordable. Check that Juno waits until the press is over, then makes one offer. Ignore it and check that the street stays marked and the Parts lesson can still play. If you accept, look for the Scoopie price button on entry and the same street after closing the Bay. The third clear should go straight to the ten-block goal. In each goal the partial fill should move during the sweep while the numeric count holds steady.
 
-See the [two compact cards](../VISUAL_AUDIT.md#december-13--first-crew-progress). The early route hit all 79 answered cues and reached the Workshop. A separate deferred run reached the same step at 16.4 minutes with 98 of 99 hits. It failed the rhythm check. A 93.98% load showed the button when Scoop resumed with zero time before the next bite. After the 320 ms reaction, the load was already at 101.16%.
+See the [two compact cards](../archive/VISUAL_AUDIT.md#december-13--first-crew-progress). The early route hit all 79 answered cues and reached the Workshop. A separate deferred run reached the same step at 16.4 minutes with 98 of 99 hits. It failed the rhythm check. A 93.98% load showed the button when Scoop resumed with zero time before the next bite. After the 320 ms reaction, the load was already at 101.16%.
 
 Repeat the [press handoff](../../tests/test_bale_handoff.gd) with a load in the Perfect band and a piece in flight. Let go of Scoop and watch for the button. Press Scoop again near litter. A pickup can now happen immediately, so the old button should disappear. The check still reports the actual grade. A continuous hold keeps the existing countdown. The grade boundaries, pickup interval and reaction setting are unchanged.
 
@@ -490,7 +490,7 @@ this route.
 
 ## Saving for the next hire
 
-Check the [compact card and Goals](../VISUAL_AUDIT.md#december-13--saving-for-a-second-scoopie) with one Scoopie working. Sell a bale. Only the missing whole units should change. When cubes are covered, look for a direction to earn Parts and a single gold gear price. Once both balances are sufficient, check for the Bot Bay invitation. Keep clearing the original three hexes if desired. Buying early should count once. The Haul Bug can likewise start working before ten clears.
+Check the [compact card and Goals](../archive/VISUAL_AUDIT.md#december-13--saving-for-a-second-scoopie) with one Scoopie working. Sell a bale. Only the missing whole units should change. When cubes are covered, look for a direction to earn Parts and a single gold gear price. Once both balances are sufficient, check for the Bot Bay invitation. Keep clearing the original three hexes if desired. Buying early should count once. The Haul Bug can likewise start working before ten clears.
 
 A fresh 4× controller walk on December 13 used the rhythm option with a 320 ms response, crew assistance and the early Haul Bug choice. It hired Scoopies at 7.0 and 9.5 game minutes and paid for the driver at 12.4 with five cleared blocks. The first automatic sale paid 28.77 cubes. The Workshop objective appeared at 17.4. All 91 answered cues earned Perfect and four bales were lumpy. The guide recorded no faults or stuck stretches. The walk preceded the last change to folding the selling tip. A replay of the earned save and the HUD tests cover that change. The script already knows where to go and how to time presses. Compare a new player's first hire with the 25-minute design target before changing prices.
 

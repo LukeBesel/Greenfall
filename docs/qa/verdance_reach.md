@@ -501,7 +501,7 @@ Open **Build next** while the first robot is assembling. Queue a more expensive 
 
 ### Following a cleaner after the first return
 
-The [paid assembly screens](../VISUAL_AUDIT.md#december-13--assembly-after-landing) show Nib-38 travelling to work at Fairground and Stack Works as the likely destination of the next paid Scoopie. The image uses a copy of the earlier 4× return. On a separate 1× return from the same 14% branch, Nib-38 still held slot 38. The line had already charged for the next worker and saved 20.11% progress at Mk III.
+The [paid assembly screens](../archive/VISUAL_AUDIT.md#december-13--assembly-after-landing) show Nib-38 travelling to work at Fairground and Stack Works as the likely destination of the next paid Scoopie. The image uses a copy of the earlier 4× return. On a separate 1× return from the same 14% branch, Nib-38 still held slot 38. The line had already charged for the next worker and saved 20.11% progress at Mk III.
 
 An isolated copy of that 1× return ran unattended at 4× with 30 fixed frames per second. Nib-38’s own junk counter rose from zero to 0.54096 after 47.47 game seconds. At 48 seconds Widget-39 reached Stack Works in slot 39, matching the actual delivery record. The live crew went from 39 to 40. The wallet gained 828,460.72 cubes overall during the observation. Other workers were also selling, so that balance is a fleet result.
 

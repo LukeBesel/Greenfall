@@ -49,7 +49,7 @@ func test_every_goal_type_is_known_and_its_key_exists() -> void:
 			"stat":
 				# Something in the game raises this stat (inc_stat or a direct stats write).
 				# [v6flat] Except the live frontier districts' stats: they went with the flat world, and
-				# their goals wait for a decision on data/goals.json (docs/FLAT_REMOVAL.md, leftovers).
+				# their goals wait for a decision on data/goals.json (docs/archive/FLAT_REMOVAL.md, leftovers).
 				if key in RETIRED_FRONTIER_STATS:
 					continue
 				assert_true(code.contains('"%s"' % key), "stat %s (goal %s) is written somewhere" % [key, id])

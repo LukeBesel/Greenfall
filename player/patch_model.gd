@@ -120,7 +120,7 @@ var _sleep_seen: bool = false
 ## colour (_mats["side"]); their lens, ring light and steel fins stay as modelled.
 const SIDE_REMAP := {"dark": "side", "trim": "side"}
 ## Add-ons in designs.glb were modelled for an earlier, lower and wider head and a wider torso (not
-## rebuilt, see docs/HANDOVER_AURORA.md): offsets and scales that seat them on the current shapes.
+## rebuilt, see docs/archive/HANDOVER_AURORA.md): offsets and scales that seat them on the current shapes.
 ## [art2] Re-fitted to the concept-proportioned head (narrower, ears higher) and the slimmer torso.
 const ACC_FIT := {
 	"acc_catears": {"pos": Vector3(0, 0.155, 0), "scale": Vector3(0.85, 1, 1)},

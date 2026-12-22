@@ -1,5 +1,5 @@
 extends Node
-## [orbB] Which of the slice's systems a run builds, flat or on the globe (docs/ORBIT_PARITY.md):
+## [orbB] Which of the slice's systems a run builds, flat or on the globe (docs/archive/ORBIT_PARITY.md):
 ##   godot --headless --path . res://tools/system_audit.tscn -- --fresh [--orbit]
 ## Prints the slice's named members (set or null) and every script class in the slice's tree,
 ## then quits. Compare the flat and --orbit outputs.

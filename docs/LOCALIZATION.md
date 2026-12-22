@@ -144,7 +144,7 @@ Review workflow, per language:
 5. For `zh_CN` and `ja`, rebuild the font subsets after editing (`python3 tools/build_cjk_fonts.py`,
    below); the test fails if a translation uses a character the font lacks.
 6. When a language is reviewed, edit its header comment to `Reviewed: <who>, <date>` (and drop
-   "MACHINE DRAFT"), and note it in docs/ROADMAP.md.
+   "MACHINE DRAFT"), and note it in docs/archive/ROADMAP.md.
 
 Known draft caveats a reviewer should look at:
 

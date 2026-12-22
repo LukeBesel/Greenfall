@@ -4,7 +4,7 @@
 
 **Balance and economy data QA owns:** data/upgrades.json, parts.json, camp.json (costs only), workbench.json (costs only), research.json, robots.json (costs and rates), fabricator.json, hex_levels.json, goals.json (targets), lumi_level.json, currencies.json, bellford.json (costs), and each world's prices in data/frontiers.json. Everything else in data/ belongs to the lead.
 
-**Much already exists, so do not rebuild it:** about 670 files in tests/ (GUT), tools/run_tests.sh, tools/autoplay*.gd, tools/walk_*.gd, tools/check_exit.sh. Start from docs/PACING.md, docs/BALANCE.md and docs/QA_STATUS.md.
+**Much already exists, so do not rebuild it:** about 670 files in tests/ (GUT), tools/run_tests.sh, tools/autoplay*.gd, tools/walk_*.gd, tools/check_exit.sh. Start from docs/PACING.md, docs/BALANCE.md and docs/archive/QA_STATUS.md.
 
 1. Run the smoke test and the existing test suite on this Mac and record the real pass and fail counts.
 2. Play the first 15 minutes from a new save and write the honest review.

@@ -1,5 +1,5 @@
 extends GutTest
-## [v3qa] Owner item 41: glitch fixes on round Verdance (docs/QA_VERDANCE.md).
+## [v3qa] Owner item 41: glitch fixes on round Verdance (docs/archive/QA_VERDANCE.md).
 
 var _g5: SphereGrid
 var _t5: SphereTerrain

@@ -1,5 +1,5 @@
 extends GutTest
-## [v6qa] Known-glitch list fixes on round Verdance (docs/QA_VERDANCE.md, "Known-glitch list").
+## [v6qa] Known-glitch list fixes on round Verdance (docs/archive/QA_VERDANCE.md, "Known-glitch list").
 
 
 func _hinterland() -> Hinterland:
