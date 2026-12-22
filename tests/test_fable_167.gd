@@ -1,7 +1,7 @@
 extends GutTest
 ## [f167] Player names with accents, emoji and Windows device names through the real profile
 ## save (ProfileSlots.rename, CradleMode.reset_all, SaveManager.write_dict / read_save) and the
-## title card (ProfileSlots.summary). docs/fable/F166.md (F167) has the table this prints.
+## title card (ProfileSlots.summary). docs/fable/F167.md has the table this prints.
 
 const Guard := preload("res://systems/fable/f167/name_guard.gd")
 

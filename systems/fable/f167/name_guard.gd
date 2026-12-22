@@ -3,7 +3,7 @@ extends RefCounted
 ## half, a check for characters that hide or reorder text, and detectors for a name reaching a
 ## file path or a machine path reaching saved or displayed data.
 ##
-## Nothing here is wired in. ProfileSlots.clean_name is the live rule; docs/fable/F166.md (F167)
+## Nothing here is wired in. ProfileSlots.clean_name is the live rule; docs/fable/F167.md
 ## has what it does to each name and the proposed two-line change.
 
 ## Windows device names: a file called one of these (with any extension) cannot be created.
