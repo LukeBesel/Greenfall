@@ -1,5 +1,31 @@
 # Pacing sheet · 13 December 2026
 
+## Two full runs to the ending, 22 December 2026 (build 5bf57d3b)
+
+One headless run each, real keys and clicks, seed 4471, game minutes. The opening ran at 6x and
+the rest at 8x. The script never gets lost, so read these as the fast end. Commands are in
+[QA_LOG.md](QA_LOG.md).
+
+| Milestone | Follows goals | Ignores the Haul Bug |
+|---|---:|---:|
+| First robot | 8.7 | 9.2 |
+| Haul Bug | 14.8 | about 38 to 40 |
+| West bank clean (50 blocks) | 43.5 | 51.3 |
+| Base 2 awake | 61.2 | 68.6 |
+| Base 3 awake | 72.6 | 80.6 |
+| Base 4 awake | 82.7 | 88.0 |
+| Base 5 awake | 95.9 | 101.6 |
+| Base 6 awake | 104.2 | 110.2 |
+| 10% clean | 113.0 | 118.9 |
+| Free play after the ending | 127.9 | 133.8 |
+
+Hiring the Haul Bug 25 minutes late costs about 6 minutes by the end. Skipping it is a mild
+mistake, not a trap.
+
+Longest goals on the card for the goal follower: Clean the west bank 25.3, Clean to 10% 8.5,
+Clean to 13% 8.2, Fly to the next base 7.9, Clean the east bank 5.7, Walk to Garden Row 5.3.
+Nothing was bought or opened from 42.6 to 56.6.
+
 ## Keyboard and trackpad controls through six bases
 
 An earned keyboard route used X for the beam, C for timed presses,
