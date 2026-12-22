@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Render the revised car, washer and trolley together in Blender. Check the front corner and side supports under grazing light. Ten pieces await review. Finish the fridge when a slot opens.
+**Next step** — Check the drain hose on the Low washer against the full model from behind and at street distance. Ten pieces await review. Finish the fridge when a slot opens.
 
 ## Production art
 
@@ -67,6 +67,8 @@ Each Game view uses the Verdance camera at 7.25 m, −0.27 rad and 62° vertical
 **Engine handoff** — Use the Mesh link for batched street and pile pieces. Each Godot 4.7.2 ArrayMesh has one surface, a welded shadow mesh and custom distance levels. The last seven counts are High, Medium and Low near, then Ultra, High, Medium and Low far. The three counts before those are for High, Medium and Low landmarks. High and Ultra share the near mesh. GLBs include the full model and one simple convex collision hull, counted separately below. They import as one visual mesh and a static collider. Use the collider for standalone solid props only. Each model has a Y-up ground pivot in metres, and one 2048² color, normal and packed ORM set shared across all its levels. Use distinct asset keys to avoid replacing old save IDs.
 
 **Review views** — Game uses the actual High field mesh and material, 7.25 m camera distance, −0.27 rad pitch and 62° vertical field of view on the existing Poly Haven Worn Asphalt test surface (CC0). Detail and Back are close views of the full mesh. I checked the distance levels, including the Low far mesh at 30 m. Art and textures are original procedural work for Greenfall. The staging surface is excluded from the models.
+
+**Blender comparison, slots 28–30** — The studio view uses the full GLBs from `f69600803` in Blender 5.3.1 Cycles. Raking light picks out the two fixings on the torn bumper and the bent steel below the open door. The bumper changed after the crossing test below.
 
 **Verdance crossing, slots 28–30** — I staged the three models from `c10f114fe` next to Lumi in two fresh Low sessions on the `23c930055` runtime with a 60 m far plane. The day and night views show all three at 320 triangles with the player camera at 7.25 m. The dark door seal separates the washer glass from the drum. Worn red corner guards mark the edges of the trolley basket. You can see the front seat backs through the broken windows. Compare [High field](bakeoff/codex/production/road30_high.jpg), [High landmark by day](bakeoff/codex/production/road30_landmark.jpg) and [High landmark at night](bakeoff/codex/production/road30_landmark_night.jpg) in the same lighting. The closer view uses the High landmark meshes with a narrower field of view. Use a separate model key for each large prop. `SphereJunkView` enables near shadows at group creation for volume ≥ 1.2. With small-litter settings the wheels lose their shadows and appear to float. Shadows are faint at night even with the large-prop settings. These are placement tests. The lead controls spawns.
 
