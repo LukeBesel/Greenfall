@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Inspect and submit cracked tyre · split sidewall on the shared litter atlas.
+**Next step** — Check the ten review decisions. Address any requested fixes first. When a slot opens, build and inspect cracked tyre 02.
 
 ## Production art
 
@@ -19,6 +19,7 @@ Original, unbranded meshes in metres with Y up and one surface each. Reuse the f
 | Torn bag · can | [bag_01.glb](../assets/litter/bag_01.glb) | 792 | 2K · slot 7 | [Game](bakeoff/codex/production/bag_01_game.png) · [Detail](bakeoff/codex/production/bag_01_detail.png) | Check on terrain | READY FOR REVIEW |
 | Torn bag · bottle | [bag_02.glb](../assets/litter/bag_02.glb) | 782 | 2K · slot 8 | [Game](bakeoff/codex/production/bag_02_game.png) · [Detail](bakeoff/codex/production/bag_02_detail.png) | Check on terrain | READY FOR REVIEW |
 | Torn bag · cup | [bag_03.glb](../assets/litter/bag_03.glb) | 792 | 2K · slot 9 | [Game](bakeoff/codex/production/bag_03_game.png) · [Detail](bakeoff/codex/production/bag_03_detail.png) | Check on terrain | READY FOR REVIEW |
+| Cracked tyre · split sidewall | [tyre_01.glb](../assets/litter/tyre_01.glb) | 768 | 2K · slot 10 | [Game](bakeoff/codex/production/tyre_01_game.png) · [Detail](bakeoff/codex/production/tyre_01_detail.png) · [Scale](bakeoff/codex/production/scale_10.png) | Check on terrain | READY FOR REVIEW |
 
 ## Closed character tests
 
