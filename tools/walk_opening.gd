@@ -1052,9 +1052,13 @@ static func _spot_test() -> void:
 				var f2: HexField = _w.get("field") as HexField
 				var det2: PartDetector = _p.get("detector") as PartDetector
 				var pi: int = f2.nearest_part(at, 80.0)
-				if pi < 0:
+				# (15 Dec) No digging (Lucas, PartDetector.DIGGING): no part lies buried. The spot still
+				# plays the press and the pick-up, and nothing may be dug by it.
+				if pi < 0 and PartDetector.DIGGING:
 					_check(false, "digbale %s: a buried part within 80 m" % sp)
 					continue
+				var part_at: Vector3 = f2.part_pos[pi] if pi >= 0 else at
+				var off: Vector3 = _flat(at - part_at).normalized() * 0.5 if at.distance_to(part_at) > 0.6 else Vector3.ZERO
 				# [v15qa] Empty hands first. The step before this one (64 key directions on the shore) may
 				# or may not carry the bale of the last spot over the scale: with it still in hand (he carries
 				# one) the new bale cannot be picked up, the prompt rightly says "place" and E places it, and
@@ -1068,13 +1072,17 @@ static func _spot_test() -> void:
 					if is_instance_valid(put) and not put.carried:
 						put.queue_free()
 				for n0: Node in _tree.get_nodes_in_group("junk_cube"):  # and no loose bale of an earlier spot in reach
-					if n0 is JunkCube and not (n0 as JunkCube).carried and _flat((n0 as Node3D).global_position - f2.part_pos[pi]).length() < 6.0:
+					if n0 is JunkCube and not (n0 as JunkCube).carried and _flat((n0 as Node3D).global_position - part_at).length() < 6.0:
 						n0.queue_free()
 				await _frames(3)
 				if held0 > 0:
 					print("%s spot %s digbale: Lumi came with %d bale(s) in hand: put down first" % [TAG, sp, held0])
-				_stand(f2.part_pos[pi] + _flat(at - f2.part_pos[pi]).normalized() * 0.5, f2.part_pos[pi])
-				await _wait(func() -> bool: return det2.can_dig(), 6.0)
+				_stand(part_at + off, part_at if off != Vector3.ZERO else Objectives.bin_point(_w))
+				if PartDetector.DIGGING:
+					await _wait(func() -> bool: return det2.can_dig(), 6.0)
+				else:
+					await _secs(1.0)
+					_check(not det2.can_dig(), "digbale %s: nothing to dig" % sp)
 				GameState.upgrades["baler"] = maxi(1, GameState.level_of("baler"))
 				_p.compartment.fill = 0.0
 				_p.compartment.contents.clear()
@@ -1241,6 +1249,14 @@ static func _reload(label: String) -> void:
 		return
 	var b: Dictionary = _snap()
 	var diff: Array[String] = []
+	# (22 Dec) The outline is not saved: it is picked afresh on load, the most-cleared hex near Lumi. With
+	# a robot out that can be the robot's. On a step any hex counts for, that is right as long as the
+	# old hex kept its work and the new one is further along (tools/walk_home.gd has the same rule).
+	var kept: float = (_w.get("field") as HexField).removed_fraction(int(a["hex"])) if int(a["hex"]) >= 0 else 0.0
+	var repicked: bool = int(a["robots"]) > 0 and a["card"] == b["card"] and not bool(_ob.current().get("hex", false)) and int(a["hex"]) >= 0 \
+		and int(b["hex"]) >= 0 and int(b["hex"]) != int(a["hex"]) and kept >= float(a["clean"]) - 0.01 and float(b["clean"]) >= float(a["clean"])
+	if repicked:
+		print("%s note: reload at %s: the outline moved from hex %d (%.0f%%, kept %.0f%%) to hex %d (%.0f%%)" % [TAG, label, int(a["hex"]), float(a["clean"]) * 100.0, kept * 100.0, int(b["hex"]), float(b["clean"]) * 100.0])
 	# Owner item 110: nothing is earned while the game is closed, however long the quit took: the
 	# money and the cleaned ground after Continue are the saved ones.
 	for k: String in a:
@@ -1251,6 +1267,8 @@ static func _reload(label: String) -> void:
 			same = absf(float(x) - float(y)) < 1.0
 		elif k == "chest":
 			same = absf(float(x) - float(y)) < 0.35
+		elif k in ["hex", "clean"] and repicked:
+			continue
 		elif k == "clean" and int(a["robots"]) > 0:
 			# [v10pace] a robot out keeps cleaning between this look and the save at Quit: a little more is fine
 			same = float(y) >= float(x) - 0.001 and float(y) - float(x) <= 0.05
@@ -1629,7 +1647,8 @@ static func _make_and_lift_bale(reload_label: String, on_part: bool) -> void:
 	var dig_too: bool = det != null and det.can_dig() and bale != null and _p.nearest_loose_cube() == bale
 	var parts_b: float = GameState.get_currency("parts").to_float()
 	if on_part:
-		_check(dig_too, "bale on a buried part: Lumi stands on a part with the bale at his feet")
+		# (15 Dec) No digging (Lucas): nothing is there to dig, so E by a bale can only mean the bale.
+		_check(dig_too == PartDetector.DIGGING, "bale: nothing to dig by it (can dig %s)" % dig_too)
 		var tip := _card(true)
 		_check(tip.contains("[%s]" % Settings.glyph("interact")) and not tip.contains("[%s]" % Settings.bale_prompt()),
 			"first sale: the card teaches pickup after a press (%s)" % tip)

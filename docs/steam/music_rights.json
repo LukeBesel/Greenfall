@@ -33,5 +33,60 @@
     "file": "sunbaked.mp3",
     "status": "personal use only",
     "evidence": "audio/songs/README.md"
+  },
+  "c53c4a97581301e3cfa9e81387d117279574ce0e8c4ed1ae34496a168ff2c6e6": {
+    "file": "aurora_drift.ogg",
+    "status": "own work, not yet re-rendered to confirm",
+    "evidence": "tools/compose_old_world.py composes and synthesizes it note by note, without samples or sound fonts"
+  },
+  "067cc641986c7c1f85f316d23be06acc7f0cbcd469a8fce48bd6d332f075d918": {
+    "file": "ember_market.ogg",
+    "status": "own work, not yet re-rendered to confirm",
+    "evidence": "tools/compose_old_world.py composes and synthesizes it note by note, without samples or sound fonts"
+  },
+  "4abc79f40d229e6fdb32ee8b5d93e24db38e2c99350099e3c78ab4116647b356": {
+    "file": "glass_dunes.ogg",
+    "status": "own work, not yet re-rendered to confirm",
+    "evidence": "tools/compose_old_world.py composes and synthesizes it note by note, without samples or sound fonts"
+  },
+  "fa6dd71d110d62e8f51de57722838e5b14a68b2327bb0712154ef2b8642f6ce3": {
+    "file": "harbor_lights.ogg",
+    "status": "own work, not yet re-rendered to confirm",
+    "evidence": "tools/compose_bonus.py composes and synthesizes it note by note, without samples or sound fonts"
+  },
+  "45c5c24a5251fecd39b3c5cb5beead831e21ee6b4c1b124dee5b659337345e00": {
+    "file": "low_tide_lofi.ogg",
+    "status": "own work, not yet re-rendered to confirm",
+    "evidence": "tools/compose_old_world.py composes and synthesizes it note by note, without samples or sound fonts"
+  },
+  "31a6b8849113b9d857381a02eeec5a7382e146c79fe2f93bf3cf8ae3e9598e12": {
+    "file": "neon_gutters.ogg",
+    "status": "own work, not yet re-rendered to confirm",
+    "evidence": "tools/compose_old_world.py composes and synthesizes it note by note, without samples or sound fonts"
+  },
+  "d2ed85565361bfd6df80ff92cd5b910978122b452233d38765c69a711e68f73d": {
+    "file": "old_town_at_rest.ogg",
+    "status": "own work, not yet re-rendered to confirm",
+    "evidence": "tools/compose_old_world.py composes and synthesizes it note by note, without samples or sound fonts"
+  },
+  "93351855e3901c23e152a3df3fa03ac6f10b0339c84f31744d25e336a8c47f0f": {
+    "file": "pocket_orbit.ogg",
+    "status": "own work, not yet re-rendered to confirm",
+    "evidence": "tools/compose_bonus.py composes and synthesizes it note by note, without samples or sound fonts"
+  },
+  "dafaa86d9e56e2abe2523a590d6624e473a88e4b19e222e947f358a58f8e0494": {
+    "file": "salt_and_sails.ogg",
+    "status": "own work, not yet re-rendered to confirm",
+    "evidence": "tools/compose_old_world.py composes and synthesizes it note by note, without samples or sound fonts"
+  },
+  "6af9423b73624d7e005ac37dae769e61d49185e7864a98597860ebb96f07ce85": {
+    "file": "sprout_step.ogg",
+    "status": "own work, not yet re-rendered to confirm",
+    "evidence": "tools/compose_old_world.py composes and synthesizes it note by note, without samples or sound fonts"
+  },
+  "9016fcefb84dec4156dd40328ca4560bc4bb3951fdbf57dc3494a3d3f971ad96": {
+    "file": "verdance_in_bloom.ogg",
+    "status": "own work, not yet re-rendered to confirm",
+    "evidence": "tools/compose_old_world.py composes and synthesizes it note by note, without samples or sound fonts"
   }
 }

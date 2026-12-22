@@ -987,9 +987,10 @@ static func _midflight(so: SliceOrbit) -> void:
 	# 1. Out of the pad: the pause key in the air.
 	if not await _lift_off(so, site):
 		return
-	await _wait(tree, 1.0)
 	var hop: HubHop = so.sites.hop
+	await _airborne(tree, hop)
 	var pr0: float = hop.progress
+	_check(hop.flying and pr0 > 0.02, "the ship is in the air (progress %.3f)" % pr0)
 	await _tap(tree, "pause")
 	var pm: PauseMenu = w.get("pause_menu") as PauseMenu
 	_check(pm != null and pm.is_open, "the pause key in the air opens the pause menu")
@@ -1040,6 +1041,14 @@ static func _lift_off(so: SliceOrbit, to_site: int) -> bool:
 	await _frames(tree, 3)
 	_check(os_.hop.flying, "the click on Fly lifts off for %s" % HubPlan.hub_name(os_.purpose.planet, to_site))
 	return os_.hop.flying
+
+
+## Waits until the ship has left the pad (its progress starts after the boarding and the spool-up).
+static func _airborne(tree: SceneTree, hop: HubHop) -> void:
+	for k: int in 1000:
+		if hop.progress > 0.02 or not hop.flying:
+			return
+		await tree.create_timer(0.02).timeout
 
 
 ## After a Continue from a save made in the air: Lumi on the ground by the rocket's pad, in control.

@@ -586,7 +586,13 @@ static func _next_world(tree: SceneTree, what: String) -> SliceOrbit:
 		var at: Array = checkpoint.get("lumi", {}).get("at", [])
 		_check(at.size() == 4 and so.globe.from_dirh(at).distance_to(pad) < 6.5, "%s: the saved pilot is within reach of the ship" % what)
 		var inside := WalkBases._inside(p)
-		_check(absf(so.globe.terrain.altitude(p.global_position)) < 0.6 and inside.is_empty(), "%s: Lumi stands on the surface, clear of obstacles %s" % [what, str(inside)])
+		# Tidewell's first base is a raft: its deck lies 0.75 m over the water (tide_props.gd), so what
+		# counts there is a solid floor right under the feet.
+		var up := p.global_position.normalized()
+		var ray := PhysicsRayQueryParameters3D.create(p.global_position + up * 0.5, p.global_position - up * 0.3, 1, [p.get_rid()])
+		var floor_hit: Dictionary = p.get_world_3d().direct_space_state.intersect_ray(ray)
+		_check((absf(so.globe.terrain.altitude(p.global_position)) < 0.6 or not floor_hit.is_empty()) and inside.is_empty(), "%s: Lumi stands on the surface, clear of obstacles %s (%.2f m over the ground, solid floor underfoot %s, %.1f m from the pad, pad %.2f m over it)" % [
+			what, str(inside), so.globe.terrain.altitude(p.global_position), str(not floor_hit.is_empty()), p.global_position.distance_to(pad), so.globe.terrain.altitude(pad)])
 	_film(false)
 	return so
 

@@ -585,7 +585,10 @@ static func _quit_mid_flight(so: SliceOrbit, to_site: int) -> SliceOrbit:
 	WalkTravel._check(os_.hop.flying, "quit in flight: the ship lifts off")
 	# The flight stops with the game: under the pause menu the ship does not fly on, and the key
 	# that closes the menu does not skip the flight.
-	await WalkTravel._wait(tree, 0.6)
+	# (22 Dec) In the air: Lumi climbs aboard and the engine spools up for a few seconds on the pad first
+	# (HubHop.BOARD_S, SPOOL_S; progress stays 0), and a pause there said nothing about the flight.
+	await WalkTravel._airborne(tree, os_.hop)
+	WalkTravel._check(os_.hop.flying and os_.hop.progress > 0.02, "quit in flight: the ship is in the air (progress %.3f)" % os_.hop.progress)
 	await WalkTravel._tap(tree, "pause")
 	await WalkTravel._frames(tree, 6)
 	var pm: PauseMenu = w.get("pause_menu") as PauseMenu

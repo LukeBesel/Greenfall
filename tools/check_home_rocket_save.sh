@@ -17,6 +17,6 @@ grep -q "^\[home-rocket\] written" "$LOG" || { echo "[home-rocket] FAIL the old 
 if grep -q "SCRIPT ERROR" "$LOAD"; then echo "[home-rocket] FAIL script error on load"; grep -m3 -A2 "SCRIPT ERROR" "$LOAD"; code=1; fi
 grep -q "^\[rocket\] parked true at site 0, list \[9" "$LOAD" || { echo "[home-rocket] FAIL no rocket at home with Garden Row on its list:"; grep -m2 "^\[rocket\]" "$LOAD"; code=1; }
 grep -q "^\[hop\] hub 0 -> 9: ok" "$LOAD" || { echo "[home-rocket] FAIL the hop to Garden Row didn't land:"; grep -m3 "^\[hop\]" "$LOAD"; code=1; }
-grep -q "card: Wake base 2 of 6" "$LOAD" || { echo "[home-rocket] FAIL the card didn't move on to waking Garden Row"; code=1; }
+grep -q "task=hub_wake_2" "$LOAD" || { echo "[home-rocket] FAIL the card didn't move on to waking Garden Row"; code=1; }
 [ $code -eq 0 ] && echo "[home-rocket] PASS the rocket built at home still flies to Garden Row"
 exit $code

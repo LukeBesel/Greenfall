@@ -15,6 +15,8 @@ static func run_dev(so: SliceOrbit) -> void:
 
 static func _run(so: SliceOrbit) -> void:
 	var tree := so.get_tree()
+	if not DevHooks.has("time-scale"):
+		Engine.time_scale = 4.0  # nine game minutes of building and up to nine of hauling: at x1 the watchdog ends it first
 	var watchdog := tree.create_timer(600.0, true, false, true)
 	watchdog.timeout.connect(func() -> void:
 		_fail("walk timed out")
