@@ -9,7 +9,10 @@
 1. Run the smoke test and the existing test suite on this Mac and record the real pass and fail counts.
 2. Play the first 15 minutes from a new save and write the honest review.
 3. Planting (Seedling) and watering (Drip) robots now exist, unlocked by the studies seedling_blueprint and drip_blueprint. Multibots do all four jobs. Check them in real play: are they worth their price, do they ever stop working, does the land visibly change?
-4. When does the first helper bot arrive for a person? The model says about minute 23, a scripted run said about 12, the target is 10 to 15. Play it and write the real minute.
+4. When does the first helper bot arrive for a person? The latest scripted run said minute 8, the second robot minute 13. Play it and write the real minute.
 5. Requests now have a cap (data/events.json). Try to break it: sell a huge load, then claim.
 6. Play with a controller only, from the title to the second base. Note every place you need a mouse.
 7. Listen: do any of the new cleaning sounds get tiring after ten minutes?
+8. New pacing from 22 Dec: 50 west bank blocks (was 100), more early Parts, Haul Bug card at 5 hexes. Play from a new save with your own style and compare with docs/PACING.md. Minute 41 to 54 (bridge, east bank, walk) has nothing to buy: does it feel empty?
+9. tools/walk_opening.gd is flaky: it gives up on the first hex at about 94% when it cannot get a clear line to the last pieces, and once the outlined hex changed after Continue while saving up for Juno (hex 99759 to 25024). Find out whether a real player can see either, and make the walk itself steady.
+10. Judge loading only on the second start of a copy from GitHub: the first start prepares all files once.
