@@ -555,6 +555,12 @@ static func _build_spot(so: SliceOrbit, site: int, id: String, chain: bool = tru
 	EventBus.currency_changed.disconnect(watch)
 	_check(FarYard.is_built(site, id) and absf(float(paid[0]) - float(cost.get("cubes", 0))) < 0.6 and _said("Built"),
 		"E with the price builds it there and takes the price (%.0f cubes; %s)" % [float(paid[0]), _quote("Built")])
+	# The marking looks twice a game second (BuildSpot.CHECK_S). _wait above counts real seconds, in
+	# which a slow machine may run only a few frames, so give it up to 3 game seconds more.
+	for k: int in 12:
+		if not is_instance_valid(mark) or not mark.is_inside_tree():
+			break
+		await _frames(tree, Engine.physics_ticks_per_second / 4)
 	_check(not is_instance_valid(mark) or not mark.is_inside_tree(), "the spot's marking is gone once it is built")
 	await _shot(tree, "built_%s_%d" % [id, site])
 	if id == "bench":
