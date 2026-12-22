@@ -1,12 +1,15 @@
 # Art log
 
-**Next step** — Inspect the second batch in Verdance by day and at night. Check the lead’s decisions for slots 11–20, then resume with glass 03 when a slot opens.
+**Next step** — Check the lead’s review of slots 11–20 and fix any requested changes. With a free slot, build the fractured amber jar in slot 21, then the three food containers.
 
 ## Production art
 
-The lead approved slots 1–10 in `1f6c7e50f`. The shared material fix below follows that review. The geometry and LODs of those ten pieces are unchanged.
+| Review group | Materials in Blender | Verdance in daylight | Verdance at night | Closer game view |
+|---|---|---|---|---|
+| 11–20 | [Tyres, drums, paper and glass](bakeoff/codex/production/batch20_studio.png) | [Day](bakeoff/codex/production/batch20_street.jpg) | [Night](bakeoff/codex/production/batch20_dusk.jpg) | [Closer](bakeoff/codex/production/batch20_street_near.jpg) |
+| 1–10 | [Cans, bottles, bags and tyre](bakeoff/codex/production/litter_studio.png) | [Day](bakeoff/codex/production/verdance_day.png) | [Night](bakeoff/codex/production/verdance_night.png) | [Closer](bakeoff/codex/production/verdance_near.png) |
 
-[Blender material study](bakeoff/codex/production/litter_studio.png) · [In game by day](bakeoff/codex/production/verdance_day.png) · [At night](bakeoff/codex/production/verdance_night.png) · [Closer view](bakeoff/codex/production/verdance_near.png)
+The lead approved slots 1–10 in `1f6c7e50f`. The shared material fix below follows that review. The geometry and LODs of those ten pieces are unchanged.
 
 **Handoff** — Use the **Mesh** links for Godot 4.7.2 MultiMesh. These are ArrayMeshes with six reduced levels, matching shadow meshes and one [shared material](../assets/litter/litter.tres). The GLBs are the source meshes for interchange. All listed litter GLBs passed Khronos validation with zero errors or warnings. Use one version of each piece. If loading a GLB directly, assign the shared material.
 
@@ -45,6 +48,18 @@ Each Game view uses the Verdance camera at 7.25 m, −0.27 rad and 62° vertical
 | Wet cardboard · open carton | [cardboard_03.glb](../assets/litter/cardboard_03.glb) · [Mesh](../assets/litter/cardboard_03.res) | 740 | 2K · slot 18 | [Game](bakeoff/codex/production/cardboard_03_game.jpg) · [Detail](bakeoff/codex/production/cardboard_03_detail.jpg) | Thin flap. Keep upright in loose litter | READY FOR REVIEW |
 | Broken glass · green longneck | [glass_01.glb](../assets/litter/glass_01.glb) · [Mesh](../assets/litter/glass_01.res) | 796 | 2K · slot 19 | [Game](bakeoff/codex/production/glass_01_game.jpg) · [Detail](bakeoff/codex/production/glass_01_detail.jpg) | Opaque glass. Three splinters lean on the bottle. Seat the pivot 12 mm above the road mesh | READY FOR REVIEW |
 | Broken glass · wired pane | [glass_02.glb](../assets/litter/glass_02.glb) · [Mesh](../assets/litter/glass_02.res) | 680 | 2K · slot 20 | [Game](bakeoff/codex/production/glass_02_game.jpg) · [Detail](bakeoff/codex/production/glass_02_detail.jpg) · [Scale](bakeoff/codex/production/scale_20.jpg) · [Group](bakeoff/codex/production/scale_20_detail.jpg) | Opaque glass with tinted facets and a rusted sill | READY FOR REVIEW |
+
+## Verdance field check · slots 11–20
+
+I inspected the second set in Godot 4.7.2 at the same crossing by day and at night on Low. These are staged tests on the live sphere with one hub, a 90 m far plane, the normal camera and the game's MultiMeshes. The closer view uses 5.9 m and −0.55 rad. The Blender 5.3.1 study uses the same GLBs on a procedural wet floor with studio lights. All floor and lighting setups are for inspection only.
+
+**Street placement** — [All 20 at game distance](bakeoff/codex/production/batch20_native_all.jpg) · [Default overlap](bakeoff/codex/production/batch20_native_close.jpg) · [4 mm overlap on light pieces](bakeoff/codex/production/batch20_native_fix.jpg)
+
+In a separate test on `1801808d5`, I gave each model a temporary ID and placed it once in its authored pose at full scale. The test ran `SphereField._lifts`, `_add_piece` and `SphereJunkView._xf`. All twenty were visible. The model bounds after the shader offset sat 12 mm into the street for the broken bottle, 30 mm for the wired pane and 19–46 mm for the cardboard. This hides individual shards and folded layers. The comparison raises just cans, cardboard and glass to 4 mm of overlap with the road grid at this crossing. For those models, try 2–4 mm of overlap on solid pavement, allowing for the shader's 12 mm sink. Keep the terrain, water and heap cases separate. The bottle remains small at this distance. No changes to scripts, placement rules or saved games.
+
+**Distance and pickup** — I checked the second set in Forward+ and Compatibility on software GPUs. The [Forward+ sheet](bakeoff/codex/production/batch20_forward.jpg) shows the source, then the Low, Medium and High near meshes, followed by the four far meshes from Low to Ultra, read left to right by row.
+
+The full twenty passed the same 8,400-instance sphere test described below across all four quality presets. All 5,520 sampled transforms matched. The loose and pile checks covered 160 combinations of piece, quality and band. All retained the color, normal and packed maps. Each preset kept 7,200 visible pieces after removing 1,200 and streaming out and back. These are correctness checks, with no frame-rate claim.
 
 ## Placement check for the lead · piles
 
