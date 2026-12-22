@@ -41,10 +41,14 @@ static func saved_role(r: Dictionary) -> String:
 	return role_of(str(r.get("type", "")), assigned)
 
 
+## The jobs a Multibot can have, in the order a press in the Command view steps through them.
+const JOBS: Array[String] = ["clean", "haul", "plant", "water"]
+
+
 static func role_of(type_id: String, assigned: String = "") -> String:
 	var r: String = str(Economy.robots.get(type_id, {}).get("role", "clean"))
 	if r == "any":
-		return "haul" if assigned == "haul" else "clean"
+		return assigned if assigned in JOBS else "clean"
 	return r
 
 

@@ -248,6 +248,53 @@ func sow_auto(hid: int, max_fill: float) -> bool:
 	return true
 
 
+## A planter robot's step: sprouts on the hex's soil until `fill` of it (0..1) is grown. They start
+## a stage ahead of seeds the wind brought. Returns the number planted.
+func tend_sow(hid: int, fill: float) -> int:
+	ensure_hex(hid)
+	var free: Array[int] = []
+	var grown: int = 0
+	for sl: int in hex_slots.get(hid, PackedInt32Array()):
+		if slot_species[sl] >= 0:
+			grown += 1
+			if slot_stage[sl] == 0:
+				slot_stage[sl] = 1
+				_update_inst(sl)
+		elif plantable(sl):
+			free.append(sl)
+	var n: int = clampi(ceili(fill * float(free.size() + grown)) - grown, 0, free.size())
+	for i: int in n:
+		var at: int = randi() % free.size()
+		var slot: int = free[at]
+		free.remove_at(at)
+		slot_species[slot] = _pick_species(slot)
+		slot_stage[slot] = 1
+		slot_progress[slot] = 0.0
+		slot_water[slot] = AUTO_WATER
+		_update_inst(slot)
+	if n > 0:
+		GameState.inc_stat("plants_sprouted", n)
+	_recount(hid)
+	return n
+
+
+## A waterer robot's step: every `parts`-th plant of the hex, from `part` on, grows `stages`.
+func tend_water(hid: int, part: int, parts: int, stages: int = 1) -> void:
+	ensure_hex(hid)
+	var i: int = 0
+	for sl: int in hex_slots.get(hid, PackedInt32Array()):
+		if slot_species[sl] < 0:
+			continue
+		if i % parts == part and slot_stage[sl] < 4:
+			slot_stage[sl] = mini(4, slot_stage[sl] + stages)
+			slot_progress[sl] = 0.0
+			if slot_stage[sl] == 4:
+				GameState.inc_stat("plants_bloomed")
+			_update_inst(sl)
+		i += 1
+	_recount(hid)
+
+
 ## [v13goals] Slots of a hex that can carry a plant (grown or free soil, not paving).
 func soil_count(hid: int) -> int:
 	# Sowing on confirmed soil replaces one free space with one plant.

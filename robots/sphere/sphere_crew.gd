@@ -150,6 +150,7 @@ var _yard_walls := {}  # hub cell -> obstacle lookup independent of Lumi's posit
 var blocked: Dictionary = {}  # cell -> true
 ## Near bales as real JunkCubes (only with visuals).
 var bale_view: SphereBales
+var tending := CrewTending.new(self)  # planting and watering, step by step
 var _obs_t: float = 0.0
 var _evict: bool = false  # new buildings: move robots that stand inside one out (once)
 const OBSTACLE_RANGE_M: float = 500.0
@@ -901,8 +902,40 @@ func _zone_reaches(hub: int, c: int, lim: float = -1.0) -> bool:
 ## Planting and watering keep to a painted zone (seeds and water cost something). Cleaning and
 ## skimming treat it as "here first": once the zone is clean they go on around the hub, so a robot
 ## never stands idle while there is work in reach.
-static func zone_strict(role: String) -> bool:
-	return role == "plant" or role == "water"
+## While the ground greens by itself they cost nothing, so planters and waterers go on too.
+func zone_strict(role: String) -> bool:
+	return role in CrewTending.ROLES and not tending.live()
+
+
+## The work a robot is doing now: its job, or cleaning while a planter or waterer has none.
+static func task(u: Dictionary) -> String:
+	return str(u.get("task", u["role"]))
+
+
+## Gives a Multibot another job. "" when done, else the reason ("only": its type has one job,
+## "busy": it is stuck, on a ride or has bales on its forks).
+func set_job(u: Dictionary, job: String) -> String:
+	if str(Economy.robots.get(str(u["type"]), {}).get("role", "")) != "any" or job not in SphereRobotKinds.JOBS:
+		return "only"
+	if is_same(u, rescue) or u["mode"] == "passenger" or not (u.get("carry", []) as Array).is_empty():
+		return "busy"
+	if str(u["role"]) == job:
+		return ""
+	_drop_job(u)
+	_leave_patch(u)
+	if float(u["hopper"]) > 0.0:
+		_drop_bale(u)
+	u["pid"] = -1
+	u["role"] = job
+	u["called"] = false
+	u["idle"] = ""
+	u["rescan"] = 0.0
+	_assign_dirty = true
+	if u["bot"] != null:
+		var bd := (u["bot"] as SphereBot).get_node_or_null("Badge") as BotBadge
+		if bd != null:
+			bd.set_role(job)
+	return ""
 
 
 func _hub_log(hub: int) -> Dictionary:
@@ -1367,7 +1400,7 @@ func _free_target(from: int, hub: int, lim: float, role: String, zone: Dictionar
 			# A nearest-first search can look through water. Once it reaches a
 			# shore, limit ground pickups to land linked to the base's scale.
 			# Otherwise a group of islands can keep winning every route retry.
-			if role in ["clean", "find"] and cells.state[c] == 5:
+			if role != "skim" and cells.state[c] == 5:
 				saw_water = true
 			if (zone.is_empty() or zone.has(c)) and not avoid.has(c) and not _claimed.has(c) and float(_skip.get(c, -1.0)) < _t and wants(role, c):
 				if saw_water and not roads.has(c):
@@ -1409,7 +1442,7 @@ func _free_target(from: int, hub: int, lim: float, role: String, zone: Dictionar
 					m = 1 if grid.distance_m(j, hub) < lim else 2
 					inside[j] = m
 				if m == 1 or survey.has(j) or zone.has(j) or (home and crossing.includes(j)):
-					if role == "clean" and cells.state[j] == 5 and cells.state[c] != 5:
+					if role in ["clean", "plant", "water"] and cells.state[j] == 5 and cells.state[c] != 5:
 						wet.append(j)
 					else:
 						nxt.append(j)
@@ -1433,6 +1466,8 @@ var searched: Dictionary = {}
 
 
 func wants(role: String, c: int) -> bool:
+	if role in CrewTending.ROLES and tending.live():
+		return tending.wants(role, c)
 	match role:
 		"find":
 			return cells.is_dirty(c) and not searched.has(c)
@@ -1844,6 +1879,8 @@ func set_zone_cell(role: String, cell: int, on: bool) -> void:
 ## a water zone painted on ground still being planted (or a plant zone on junk) keeps its paint
 ## until that ground reaches the role's step and the robot has done it.
 func zone_cell_done(role: String, c: int) -> bool:
+	if role in CrewTending.ROLES and tending.live():
+		return tending.cell_done(role, c)
 	var s: int = cells.state[c]
 	match role:
 		"plant":
@@ -2516,7 +2553,7 @@ func _think(u: Dictionary, dt: float) -> void:
 	# Lumi can finish a robot's target while it drives there or sweeps.
 	# Keep its hopper and move on without reporting another completed hex.
 	var job: int = int(u["job"])
-	if job >= 0 and u["role"] in ["clean", "skim"] and not (cells.is_dirty(job) or water_dirty(job)):
+	if job >= 0 and task(u) in ["clean", "skim"] and not (cells.is_dirty(job) or water_dirty(job)):
 		_settle_pieces(u, job)  # O046: pay pieces it removed ahead of its account
 		_close_paint(u, job)
 		_drop_job(u)
@@ -2533,7 +2570,7 @@ func _think(u: Dictionary, dt: float) -> void:
 			bd.set_state(CrewTalk.state(self, u))
 			if str(u["role"]) == "water":
 				var rv: RobotVisual = b.visual as RobotVisual
-				bd.set_spray(u["mode"] == "work", rv.nozzle_point if rv != null else Vector3(0, 0.7, -0.55))
+				bd.set_spray(u["mode"] == "work" and task(u) == "water" and not b.has_goal(), rv.nozzle_point if rv != null else Vector3(0, 0.7, -0.55))
 				if rv != null:
 					rv.set_fill(clampf(float(u.get("water", _tank(u))) / maxf(_tank(u), 0.1), 0.0, 1.0))
 		# Piece work: the stand points are outside the walls, so only the last couple of metres skip
@@ -2602,6 +2639,7 @@ func _think(u: Dictionary, dt: float) -> void:
 
 func _find_job(u: Dictionary) -> bool:
 	_first_jobs.erase(u.slot)
+	u.erase("task")
 	var role: String = u["role"]
 	var here: int = unit_cell(u)
 	# Failed routes hide a job from the whole crew. A home robot stranded
@@ -2619,6 +2657,8 @@ func _find_job(u: Dictionary) -> bool:
 		return _deliver_load(u)
 	if role in ["clean", "skim"] and float(u["hopper"]) >= _capacity(u):
 		_drop_bale(u)
+	if role in CrewTending.ROLES and tending.live():
+		return _find_tending(u, here)
 	if role == "water" and float(u.get("water", _tank(u))) < WATER_PER_CELL:
 		return _go_refill(u, here)
 	if role == "plant" and spend_seeds and not GameState.can_afford("seeds", BigNum.from_float(1.0)):
@@ -2655,6 +2695,45 @@ func _find_job(u: Dictionary) -> bool:
 	u["job"] = c
 	u["idle"] = ""
 	return _route_to(u, c, "go")
+
+
+## A planter's or waterer's next hex. With none in reach (or no way to water) it cleans, slowly, so
+## it is never idle beside dirty ground.
+func _find_tending(u: Dictionary, here: int) -> bool:
+	var role: String = u["role"]
+	var hub := int(u["hub"])
+	var c := -1
+	if not tending.resting(role, hub):
+		c = claim_dirty(here, hub, rings, role, str(u["name"]), is_called(u))
+		if c < 0:
+			tending.rest(role, hub)
+	if c >= 0:
+		if float(u["hopper"]) > 0.0:
+			_drop_bale(u)  # what it picked up while helping
+		if role == "water" and float(u.get("water", _tank(u))) < WATER_PER_CELL:
+			release(c)
+			if _go_refill(u, here):
+				return true
+		else:
+			u["job"] = c
+			u["idle"] = ""
+			if _route_to(u, c, "go"):
+				return true
+		tending.rest(role, hub)  # no way there or no water: help out before the next try
+	if float(u["hopper"]) >= _capacity(u):
+		_drop_bale(u)
+	c = claim_dirty(here, hub, rings, "clean", str(u["name"]), false)
+	if c >= 0:
+		u["job"] = c
+		u["idle"] = ""
+		if _route_to(u, c, "go"):
+			u["task"] = "clean"
+			return true
+		return false
+	if float(u["hopper"]) > 0.0:
+		_drop_bale(u)
+	u["idle"] = "nothing to plant" if role == "plant" else "nothing to water"
+	return false
 
 
 func _route_from_worker(u: Dictionary, c: int) -> PackedInt32Array:
@@ -2807,9 +2886,19 @@ func _arrive(u: Dictionary) -> void:
 
 func _work(u: Dictionary, dt: float) -> void:
 	var c: int = int(u["job"])
-	var role: String = u["role"]
+	var role: String = task(u)
 	if c < 0:
 		u["mode"] = "idle"
+		return
+	if role != str(u["role"]) and tending.has_work(u):  # helping out: back to its own job
+		_settle_pieces(u, c)
+		_leave_patch(u)
+		_drop_job(u)
+		u["pid"] = -1
+		u["rescan"] = 0.0
+		return
+	if role in CrewTending.ROLES and tending.live():
+		tending.work(u, role, dt)
 		return
 	if role == "find":
 		if not wants(role, c):
@@ -3170,6 +3259,10 @@ func _finish_job(u: Dictionary) -> void:
 	_close_paint(u, int(u.job))
 	u.erase("brush_from")
 	u.erase("ordered")
+	if u.has("tend_key"):
+		u.erase("tend_key")
+		if u["bot"] != null:
+			(u["bot"] as SphereBot).stop_m = 0.5
 	if u.role != "find":
 		release(int(u["job"]))
 	u["job"] = -1
@@ -3178,8 +3271,13 @@ func _finish_job(u: Dictionary) -> void:
 
 
 func _drop_job(u: Dictionary) -> void:
+	u.erase("task")
 	u.erase("brush_from")
 	u.erase("ordered")
+	if u.has("tend_key"):
+		u.erase("tend_key")
+		if u["bot"] != null:
+			(u["bot"] as SphereBot).stop_m = 0.5
 	if int(u["job"]) >= 0 and u.role != "find":
 		release(int(u["job"]))
 	u["job"] = -1
@@ -3825,7 +3923,7 @@ func status_text(u: Dictionary) -> String:
 		"go":
 			return "heading to hex %d" % int(u["job"])
 		"work":
-			return {"find": "searching", "plant": "planting", "water": "watering", "skim": "skimming"}.get(str(u["role"]), "cleaning") + " hex %d" % int(u["job"])
+			return {"find": "searching", "plant": "planting", "water": "watering", "skim": "skimming"}.get(task(u), "cleaning") + " hex %d" % int(u["job"])
 		"to_bale":
 			return "fetching a bale"
 		"to_depot":
@@ -3903,9 +4001,11 @@ func to_dict() -> Dictionary:
 		# Store each planet's effective rates for the telescope. Live robots
 		# recalculate them after loading the planet's own research.
 		list.append({"name": u["name"], "type": u["type"], "tier": u["tier"], "hub": u["hub"], "dir": [d.x, d.y, d.z],
-			"role": u["role"], "unit_rate": CrewRate.unit_rate(u["type"], u["tier"]),
+			"role": u["role"], "unit_rate": 0.0 if u["role"] in CrewTending.ROLES else CrewRate.unit_rate(u["type"], u["tier"]),
 			"efficiency": Economy.robot_stat(u["type"], "efficiency", u["tier"]),
 			"heading": [h.x, h.y, h.z], "hopper": u["hopper"], "carry": (u["carry"] as Array).duplicate(), "log": (u["log"] as Dictionary).duplicate()})
+		if u.has("water"):
+			list[-1]["water"] = u["water"]
 		if u.has("manual_raw"):
 			list[-1]["manual_raw"] = (u["manual_raw"] as Dictionary).duplicate()
 			if u.has("manual_info"):
@@ -3938,7 +4038,7 @@ func to_dict() -> Dictionary:
 	var wl: Dictionary = {}
 	for c: Variant in _left:
 		wl[str(c)] = (_left[c] as Array).duplicate()
-	return {"v": 1, "searched": searched.keys(), "robots": list, "bales": bl, "cashed": cashed, "zones": zd, "finished_area": finished, "zone_n": zone_n.duplicate(), "hub_log": hl, "work_left": wl}  # [v8bot] zone_n
+	return {"v": 1, "searched": searched.keys(), "robots": list, "bales": bl, "cashed": cashed, "zones": zd, "finished_area": finished, "zone_n": zone_n.duplicate(), "hub_log": hl, "work_left": wl, "tended": tending.to_dict()}  # [v8bot] zone_n
 
 
 func from_dict(d: Dictionary) -> void:
@@ -3946,6 +4046,7 @@ func from_dict(d: Dictionary) -> void:
 		if u["bot"] != null:
 			_demote(u)
 	units.clear()
+	tending.from_dict(d.get("tended"))
 	searched.clear()
 	for cell: Variant in d.get("searched", []):
 		if (cell is int or cell is float) and int(cell) >= 0 and int(cell) < grid.cell_count():
@@ -3975,6 +4076,8 @@ func from_dict(d: Dictionary) -> void:
 		if u["bot"] != null:
 			(u["bot"] as SphereBot).from_record(rec)
 		u["hopper"] = float(r.get("hopper", 0.0))
+		if r.has("water"):
+			u["water"] = clampf(float(r["water"]), 0.0, _tank(u))
 		_show_hopper(u)
 		u["carry"] = (r.get("carry", []) as Array).duplicate()
 		if r.get("manual_raw") is Dictionary and not (u["carry"] as Array).is_empty():

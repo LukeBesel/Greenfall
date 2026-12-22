@@ -140,7 +140,7 @@ func test_garden_ramp_stats_and_research() -> void:
 	var eff: Array = Research.def("pollinator_survey").get("effects", [])
 	var stats: Array = eff.map(func(e: Dictionary) -> String: return str(e.get("stat", "")))
 	assert_true("plant_growth" in stats and not ("seed_yield" in stats), "Pollinator Survey speeds the greening up (v13goals: no seeds)")
-	assert_gt(Research.cost("seedling_blueprint").to_float(), 100.0, "its robotics slot (now Sorting Arms) waits for the mid game")
+	assert_gt(Research.cost("seedling_blueprint").to_float(), 100.0, "it waits for the mid game")
 
 
 func test_credits_roll_reads_credits_md() -> void:

@@ -4,9 +4,11 @@ extends GutTest
 ## currency, no planting or watering tool, robot, goal, card, Request or line that asks for it, and
 ## clean ground greens by itself (plants/auto_grow.gd). An old save with seeds, planting robots and
 ## the seed step loads clean. Fails if planting text or a planting step comes back.
+## Since 22 Dec planting and watering are robot jobs (the owner's brief: robots clean, plant or water;
+## robots/sphere/crew_tending.gd). The player still never plants, waters or handles seeds.
 
 ## Player text that asks the player to plant, water or deal in seeds.
-const ASKS: String = "(?i)\\bplant (a|the|it|some|seeds?|more)\\b|\\bplanting\\b|\\bwatering\\b|\\bwater (it|them|the plants?|the garden|the seeds?)\\b|seed tin|\\b(find|found|out of|more|no|\\+\\d+) seeds\\b|\\bseed stock\\b.*\\bplant|\\bdrips?\\b|\\bseedlings? (bot|robot|planter)\\b|compost press|\\bthirsty\\b"
+const ASKS: String = "(?i)\\bplant (a|the|it|some|seeds?|more)\\b|\\bplanting\\b|\\bwatering\\b|\\bwater (it|them|the plants?|the garden|the seeds?)\\b|seed tin|\\b(find|found|out of|more|no|\\+\\d+) seeds\\b|\\bseed stock\\b.*\\bplant|\\bseedlings? (bot|robot|planter)\\b|compost press|\\bthirsty\\b"
 ## The data a player meets on Verdance (their shown fields; ids, keys and _doc notes are not text).
 const FILES: Array[String] = ["objectives", "goals", "achievements", "story_reasons", "research", "robots", "events",
 	"currencies", "codex", "workbench", "lumi_level", "planets", "glim", "upgrades", "builds"]
@@ -86,7 +88,8 @@ func test_no_planting_goal_robot_or_step() -> void:
 		var c: Dictionary = a.get("cond", {})
 		assert_false(str(c.get("key", "")) in ["plants_planted", "seeds_unlocked"], "achievement %s asks for planting" % str(a["id"]))
 	for t: Dictionary in Economy.read_json("res://data/robots.json").get("types", []):
-		assert_false(str(t.get("role", "")) in ["plant", "water"], "robot %s plants or waters" % str(t["id"]))
+		if str(t.get("role", "")) in ["plant", "water"]:
+			assert_true(t.has("requires_research"), "%s comes from research, never at the start" % str(t["id"]))
 	var ids: Array = (Economy.read_json("res://data/objectives.json").get("objectives", []) as Array).map(func(d: Dictionary) -> String: return str(d["id"]))
 	for gone: String in ["seed", "scoop_size", "hex2", "map"]:
 		assert_false(gone in ids, "the step %s is gone" % gone)

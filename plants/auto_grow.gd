@@ -6,7 +6,8 @@ extends RefCounted
 ## garden's own plants, sown here without seeds and never thirsty, then the wildlife that follows the
 ## hex levels (fauna/). The more of a hex's neighbourhood is clean, the faster it greens, so a hex a
 ## robot cleans next to another one comes up quicker than a lone one.
-## Turned back on with data/plants.json "player_planting": true (seeds, the seed tin, the watering
+## Crew robots can plant and water on top of this (robots/sphere/crew_tending.gd): their hexes come
+## up minutes sooner. Planting by hand is turned back on with data/plants.json "player_planting": true (seeds, the seed tin, the watering
 ## can, the planting robots and their goals come back with it).
 ## Nothing of its own is saved: the plants are the garden's (saved as before), and the hex levels
 ## follow from them (plants/hex_levels.gd).
@@ -16,6 +17,17 @@ const PATH: String = "res://data/plants.json"
 static var _cfg: Dictionary = {}
 ## Tests flip this to run the old planting rules without editing data.
 static var force: int = -1  # -1 data, 0 planting by hand, 1 automatic
+
+
+static var _data: Dictionary = {}
+
+
+## The whole of data/plants.json (read once).
+static func data() -> Dictionary:
+	if _data.is_empty():
+		var d: Variant = Economy.read_json(PATH)
+		_data = d if d is Dictionary else {}
+	return _data
 
 
 static func cfg() -> Dictionary:

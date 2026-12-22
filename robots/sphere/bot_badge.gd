@@ -170,6 +170,14 @@ func set_state(p_state: int) -> void:
 	_lamp.scale = Vector3.ONE
 
 
+## Another job for the same robot: the lamp takes its colour.
+func set_role(p_role: String) -> void:
+	role = p_role
+	var now := state
+	state = -1
+	set_state(now)
+
+
 ## Water spray at `at` (local to the robot) while `on`: a Drip watering.
 func set_spray(on: bool, at: Vector3 = Vector3.ZERO) -> void:
 	if not on and _spray == null:
