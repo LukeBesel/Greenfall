@@ -64,8 +64,16 @@ msgstr ""
 msgid "Mk I"
 msgstr ""
 
-#: autoload/SaveManager.gd:334 ui/pause_menu.gd:246
+#: autoload/SaveManager.gd:351 ui/pause_menu.gd:246
 msgid "The game could not be saved. Check for free disk space."
+msgstr ""
+
+#: autoload/SaveManager.gd:485
+msgid "A save file was damaged and could not be opened. It is kept, and a new game has started."
+msgstr ""
+
+#: autoload/SaveManager.gd:486
+msgid "A save file was damaged. The copy saved before it was loaded, and the damaged file is kept."
 msgstr ""
 
 #: autoload/Settings.gd:15
@@ -773,7 +781,7 @@ msgstr ""
 msgid "Cross the bridge, Lumi. Your crew can bring the bales back."
 msgstr ""
 
-#: planet/bellford/bellford.gd:345 story/objectives.gd:2458 systems/glim/glim_guide.gd:478
+#: planet/bellford/bellford.gd:345 story/objectives.gd:2458 systems/glim/glim_guide.gd:499
 msgid "Let your crew handle heavy junk or buy Lift Strength II at the workbench."
 msgstr ""
 
@@ -1022,7 +1030,7 @@ msgstr ""
 msgid "The rocket is in flight."
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:243 tools/walk_opening_garden.gd:762
+#: planet/sites/orbit_sites.gd:243 tools/walk_opening_garden.gd:769
 msgid "Bases awake: %d of %d"
 msgstr ""
 
@@ -1795,7 +1803,7 @@ msgid "Dirty"
 msgstr ""
 
 #: robots/sphere/command_overlay.gd:632 ui/builder_panel.gd:21 ui/globe_view.gd:246
-#: ui/hud.gd:688 ui/settings_panel.gd:982 data/hex_levels.json:auto_levels[1].name
+#: ui/hud.gd:688 ui/settings_panel.gd:988 data/hex_levels.json:auto_levels[1].name
 #: data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr ""
@@ -2113,27 +2121,31 @@ msgstr ""
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr ""
 
-#: scenes/slice_orbit.gd:525
+#: scenes/slice_orbit.gd:527
 msgid "Found %s paint! Try it at the Locker by the workbench."
 msgstr ""
 
-#: scenes/slice_orbit.gd:547 ui/objective_card.gd:803
+#: scenes/slice_orbit.gd:549 ui/objective_card.gd:803
 msgid "Milestone: %d hexes clean!"
 msgstr ""
 
-#: scenes/slice_orbit.gd:627 systems/camp/camp.gd:210 tools/orbit_roundtrip.gd:569
+#: scenes/slice_orbit.gd:629 systems/camp/camp.gd:210 tools/orbit_roundtrip.gd:569
 msgid "E   Fix the workbench"
 msgstr ""
 
-#: scenes/slice_orbit.gd:627 systems/camp/camp.gd:211 ui/hud.gd:898
+#: scenes/slice_orbit.gd:629 systems/camp/camp.gd:211 ui/hud.gd:898
 msgid "E   Open the workbench"
 msgstr ""
 
-#: scenes/slice_orbit.gd:1249
+#: scenes/slice_orbit.gd:1258
+msgid "Move closer to the workbench."
+msgstr ""
+
+#: scenes/slice_orbit.gd:1258
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr ""
 
-#: scenes/slice_orbit.gd:1349 systems/camp/camp.gd:256
+#: scenes/slice_orbit.gd:1358 systems/camp/camp.gd:256
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr ""
 
@@ -2670,11 +2682,11 @@ msgstr ""
 msgid "Bales carried"
 msgstr ""
 
-#: story/launch_jobs.gd:184 systems/glim/glim_guide.gd:894 data/robots.json:types[scoopie].upgrades[1].name
+#: story/launch_jobs.gd:184 systems/glim/glim_guide.gd:915 data/robots.json:types[scoopie].upgrades[1].name
 msgid "Pick-up speed"
 msgstr ""
 
-#: story/launch_jobs.gd:185 systems/glim/glim_guide.gd:911
+#: story/launch_jobs.gd:185 systems/glim/glim_guide.gd:932
 msgid "Try %s at the Bot Bay. It speeds up every Scoopie."
 msgstr ""
 
@@ -2717,7 +2729,7 @@ msgstr ""
 msgid "Back to %s"
 msgstr ""
 
-#: story/objectives.gd:497 systems/glim/glim_guide.gd:145
+#: story/objectives.gd:497 systems/glim/glim_guide.gd:146
 msgid "We could fly to %s and start a crew there."
 msgstr ""
 
@@ -2762,7 +2774,7 @@ msgstr ""
 msgid "Find Parts in junk to build the Bot Bay."
 msgstr ""
 
-#: story/objectives.gd:666 story/objectives.gd:1639 systems/glim/glim_guide.gd:214
+#: story/objectives.gd:666 story/objectives.gd:1639 systems/glim/glim_guide.gd:215
 msgid "Sell bales at the scale for %s."
 msgstr ""
 
@@ -2770,8 +2782,8 @@ msgstr ""
 msgid "Fly to %s. Open Upgrades at the workbench."
 msgstr ""
 
-#: story/objectives.gd:719 systems/glim/glim_guide.gd:391 systems/glim/glim_guide.gd:691
-#: systems/glim/glim_guide.gd:883
+#: story/objectives.gd:719 systems/glim/glim_guide.gd:412 systems/glim/glim_guide.gd:712
+#: systems/glim/glim_guide.gd:904
 msgid "Add a Haul Bug here to sell the crew’s bales."
 msgstr ""
 
@@ -2836,7 +2848,7 @@ msgstr ""
 
 #: story/objectives.gd:935 story/objectives.gd:940 story/objectives.gd:958
 #: story/objectives.gd:997 story/objectives.gd:1083 story/objectives.gd:3659
-#: story/survey_route.gd:205 systems/glim/glim_guide.gd:199
+#: story/survey_route.gd:205 systems/glim/glim_guide.gd:200
 msgid "Clean new hexes for Parts."
 msgstr ""
 
@@ -2845,7 +2857,7 @@ msgid "You can build a second Scoopie at the Bot Bay now."
 msgstr ""
 
 #: story/objectives.gd:956 story/objectives.gd:993 story/objectives.gd:1641
-#: story/objectives.gd:3752 story/survey_route.gd:186 systems/glim/glim_guide.gd:215
+#: story/objectives.gd:3752 story/survey_route.gd:186 systems/glim/glim_guide.gd:216
 #: ui/objective_card.gd:401 ui/objective_card.gd:493
 msgid "Sell bales at the scale for cubes."
 msgstr ""
@@ -2854,7 +2866,7 @@ msgstr ""
 msgid "Scoopie"
 msgstr ""
 
-#: story/objectives.gd:995 story/objectives.gd:3657 systems/glim/glim_guide.gd:197
+#: story/objectives.gd:995 story/objectives.gd:3657 systems/glim/glim_guide.gd:198
 msgid "Scoop up scrap metal for Parts."
 msgstr ""
 
@@ -2894,7 +2906,7 @@ msgstr ""
 msgid "Build the Request Board to earn cubes."
 msgstr ""
 
-#: story/objectives.gd:1126 systems/glim/glim_guide.gd:723
+#: story/objectives.gd:1126 systems/glim/glim_guide.gd:744
 msgid "I'll watch the crew. You can upgrade %s at the bench."
 msgstr ""
 
@@ -2919,7 +2931,7 @@ msgid "Release %s"
 msgstr ""
 
 #: story/objectives.gd:1621 story/survey_route.gd:203 story/survey_route.gd:210
-#: systems/glim/glim_guide.gd:666 ui/system_map.gd:919
+#: systems/glim/glim_guide.gd:687 ui/system_map.gd:919
 msgid "Next stop, %s. Pick it at the rocket."
 msgstr ""
 
@@ -2984,7 +2996,7 @@ msgstr ""
 msgid "Stack another bale or sell at the scale."
 msgstr ""
 
-#: story/objectives.gd:3759 ui/settings_panel.gd:957
+#: story/objectives.gd:3759 ui/settings_panel.gd:963
 msgid "Carry your bale to the scale by the bin."
 msgstr ""
 
@@ -4047,7 +4059,7 @@ msgstr ""
 msgid "Every plinth is full. The Museum is complete: everything Lumi found, kept for whoever comes next."
 msgstr ""
 
-#: systems/perf_bench.gd:486 ui/pause_menu.gd:169
+#: systems/perf_bench.gd:533 ui/pause_menu.gd:169
 msgid "F9: speed test"
 msgstr ""
 
@@ -4059,20 +4071,20 @@ msgstr ""
 msgid "%d:%02d h"
 msgstr ""
 
-#: systems/quality_detect.gd:139 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:142 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "Low"
 msgstr ""
 
-#: systems/quality_detect.gd:139 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:142 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 #: ui/settings_panel.gd:752
 msgid "Medium"
 msgstr ""
 
-#: systems/quality_detect.gd:139 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:142 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "High"
 msgstr ""
 
-#: systems/quality_detect.gd:139 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:142 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "Ultra"
 msgstr ""
 
@@ -4660,243 +4672,247 @@ msgstr ""
 msgid "Juno is still scanning. Try again in a moment."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:106
+#: systems/glim/glim_guide.gd:107
 msgid "Lumi! Follow my light. For music, open %s."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:127
+#: systems/glim/glim_guide.gd:128
 msgid "I'll lead you to the scale. Bring that bale!"
 msgstr ""
 
-#: systems/glim/glim_guide.gd:129
+#: systems/glim/glim_guide.gd:130
 msgid "Full chest? Let's empty it at the bin."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:133
+#: systems/glim/glim_guide.gd:134
 msgid "Let's fly back to the workbench at home."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:139
+#: systems/glim/glim_guide.gd:140
 msgid "Your builder is ready. Start it at the Bot Bay."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:156
+#: systems/glim/glim_guide.gd:157
 msgid "Tap %s and I'll light up the last scraps. Hold %s for my upgrades."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:162
+#: systems/glim/glim_guide.gd:163
 msgid "Press %s for my map. Pick a dirty hex to send Scoopie there first."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:181
+#: systems/glim/glim_guide.gd:182
 msgid "Tap %s. Diamonds mark metal for Parts."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:194
+#: systems/glim/glim_guide.gd:195
 msgid "Save Parts for the Workshop. Your bales will sell for more."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:211
+#: systems/glim/glim_guide.gd:212
 msgid "Press bales. Your Haul Bug sells them for %s."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:212
+#: systems/glim/glim_guide.gd:213
 msgid "Press bales. Your Haul Bug sells them for cubes."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:223
+#: systems/glim/glim_guide.gd:219
+msgid "We can afford the Depot at the home workbench. Bales sell for more with it."
+msgstr ""
+
+#: systems/glim/glim_guide.gd:227
 msgid "Want a bot that builds bots? Look in Build → Machines."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:435
+#: systems/glim/glim_guide.gd:456
 msgid "Until we hire a Haul Bug, press [%s] by a bale and carry it to the scale."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:448
+#: systems/glim/glim_guide.gd:469
 msgid "Press [%s] to pick up Scoopie's bale. Take it to the scale to reach %d sales!"
 msgstr ""
 
-#: systems/glim/glim_guide.gd:450
+#: systems/glim/glim_guide.gd:471
 msgid "Scoopie made a bale! Press [%s] beside it and take it to the scale."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:456
+#: systems/glim/glim_guide.gd:477
 msgid "This way to %s. I'll stay close."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:466
+#: systems/glim/glim_guide.gd:487
 msgid "This way to %s. Click and hold [%s] to boost."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:467
+#: systems/glim/glim_guide.gd:488
 msgid "This way to %s. Hold [%s] to boost."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:475
+#: systems/glim/glim_guide.gd:496
 msgid "More towns need supplies. Let's upgrade the rocket at the workbench."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:480 ui/list_detail.gd:916
+#: systems/glim/glim_guide.gd:501 ui/list_detail.gd:916
 msgid "Scoop Size II grabs up to three pieces at once."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:487
+#: systems/glim/glim_guide.gd:508
 msgid "Follow my light to the east bank."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:489
+#: systems/glim/glim_guide.gd:510
 msgid "Help the crew clear the east bank for rocket parts."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:491
+#: systems/glim/glim_guide.gd:512
 msgid "Repair this outpost for %s to shorten the drive."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:493
+#: systems/glim/glim_guide.gd:514
 msgid "Clear this bank for rocket parts. I'll light the way."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:506
+#: systems/glim/glim_guide.gd:527
 msgid "Pick %s at the rocket. I'm riding inside this time!"
 msgstr ""
 
-#: systems/glim/glim_guide.gd:526
+#: systems/glim/glim_guide.gd:547
 msgid "Keep cleaning or fly to {base}. Wake it to earn {reward}."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:540
+#: systems/glim/glim_guide.gd:561
 msgid "I checked twice, Lumi. We cleared the streets in all ten towns!"
 msgstr ""
 
-#: systems/glim/glim_guide.gd:542
+#: systems/glim/glim_guide.gd:563
 msgid "All ten towns are clear, Lumi! Ochre's drill gets us past 68%."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:582
+#: systems/glim/glim_guide.gd:603
 msgid "Let's build a Bot Bay at the workbench. I could use a hand."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:584
+#: systems/glim/glim_guide.gd:605
 msgid "The Bot Bay is ready. Let's make our first helper!"
 msgstr ""
 
-#: systems/glim/glim_guide.gd:586
+#: systems/glim/glim_guide.gd:607
 msgid "Look at it go! Let's clear three hexes together."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:586
+#: systems/glim/glim_guide.gd:607
 msgid "Let's clear three hexes. Scoopie's work counts too."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:591
+#: systems/glim/glim_guide.gd:612
 msgid "Haul the crew’s bales while they clear the next hex."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:593 data/objectives.json:objectives[hex10].lines
+#: systems/glim/glim_guide.gd:614 data/objectives.json:objectives[hex10].lines
 msgid "Let's clear five hexes. I'll count the crew's, too."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:603
+#: systems/glim/glim_guide.gd:624
 msgid "Your tools came along. Sell bales at the scale for %d%% more %s."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:605
+#: systems/glim/glim_guide.gd:626
 msgid "Your tools came along, Lumi. Sell bales at the scale for %s."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:607
+#: systems/glim/glim_guide.gd:628
 msgid "Three hexes, Lumi. Let's see where those tracks go."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:610
+#: systems/glim/glim_guide.gd:631
 msgid "We found the coil! Build the rocket on Garden Row's pad."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:612
+#: systems/glim/glim_guide.gd:633
 msgid "Build our rocket on the marked pad at Garden Row."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:648
+#: systems/glim/glim_guide.gd:669
 msgid "Press bales for our Haul Bug. Its sales will help fund %s."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:652 systems/glim/glim_guide.gd:718
+#: systems/glim/glim_guide.gd:673 systems/glim/glim_guide.gd:739
 msgid "For %s, a Bot Bay and Haul Bug can sell our bales here."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:653
+#: systems/glim/glim_guide.gd:674
 msgid "Bales pay more now! Scoop the marked hex and sell at the scale to fund %s."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:661
+#: systems/glim/glim_guide.gd:682
 msgid "Pick %s at the rocket. We need that star chart."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:663
+#: systems/glim/glim_guide.gd:684
 msgid "Fly to %s. The Big Wheel has a fuel cell."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:665
+#: systems/glim/glim_guide.gd:686
 msgid "Fly to %s for the thrusters. Let's beat gravity!"
 msgstr ""
 
-#: systems/glim/glim_guide.gd:703
+#: systems/glim/glim_guide.gd:724
 msgid "Help the crew clear the yard for the crane."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:705
+#: systems/glim/glim_guide.gd:726
 msgid "Help the crew clear the streets below the mast."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:707
+#: systems/glim/glim_guide.gd:728
 msgid "Let's help the crew. I want to see that wheel turn!"
 msgstr ""
 
-#: systems/glim/glim_guide.gd:709
+#: systems/glim/glim_guide.gd:730
 msgid "Six crews! Let's clear the last hexes for the thrusters."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:719
+#: systems/glim/glim_guide.gd:740
 msgid "Clear the hexes around the %s."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:721
+#: systems/glim/glim_guide.gd:742
 msgid "The crew can help us clear the rest of this patch."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:725
+#: systems/glim/glim_guide.gd:746
 msgid "I see Garden Row's Windpump! Clear one hex for our crew."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:727
+#: systems/glim/glim_guide.gd:748
 msgid "I'm still with you, Lumi. Clear one hex for our repair crew."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:729
+#: systems/glim/glim_guide.gd:750
 msgid "Let's clear a spot for our crew at %s."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:735
+#: systems/glim/glim_guide.gd:756
 msgid "Let's clear the marked hex so we can repair the outpost."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:737
+#: systems/glim/glim_guide.gd:758
 msgid "This outpost needs repairs. Follow me!"
 msgstr ""
 
-#: systems/glim/glim_guide.gd:739
+#: systems/glim/glim_guide.gd:760
 msgid "I've marked a spot for the %s."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:743
+#: systems/glim/glim_guide.gd:764
 msgid "Wake the crane. Let's get those plates on our rocket."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:748
+#: systems/glim/glim_guide.gd:769
 msgid "Wake the Windpump and every bale sells for %s× as much!"
 msgstr ""
 
-#: systems/glim/glim_guide.gd:750
+#: systems/glim/glim_guide.gd:771
 msgid "Time to wake the %s. Right this way!"
 msgstr ""
 
@@ -4978,7 +4994,7 @@ msgstr ""
 msgid "Machines"
 msgstr ""
 
-#: tools/focus_shot.gd:65 tools/full_run.gd:469 tools/title_walk.gd:176
+#: tools/focus_shot.gd:65 tools/full_run.gd:488 tools/title_walk.gd:176
 #: tools/walk_opening.gd:1188 tools/walk_pad.gd:573 ui/main_menu.gd:427
 #: ui/pause_menu.gd:146 ui/pause_menu.gd:265
 msgid "Quit"
@@ -5273,7 +5289,7 @@ msgstr ""
 msgid "%s is ready."
 msgstr ""
 
-#: ui/bench_bots.gd:358 ui/bench_bots.gd:361
+#: ui/bench_bots.gd:358 ui/bench_bots.gd:361 ui/loading_screen.gd:297
 msgid "Ready"
 msgstr ""
 
@@ -5366,14 +5382,14 @@ msgstr ""
 #: ui/bench_bots.gd:693 ui/bench_lists.gd:97 ui/bench_lists.gd:98
 #: ui/bench_lists.gd:109 ui/bench_lists.gd:118 ui/fabricator_panel.gd:297
 #: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
-#: ui/settings_panel.gd:855
+#: ui/settings_panel.gd:861
 msgid "On"
 msgstr ""
 
 #: ui/bench_bots.gd:693 ui/bench_lists.gd:97 ui/bench_lists.gd:109
 #: ui/bench_lists.gd:118 ui/colorblind_palette.gd:24 ui/fabricator_panel.gd:297
 #: ui/photo_mode.gd:373 ui/photo_panel.gd:243 ui/photo_panel.gd:245
-#: ui/photo_panel.gd:283 ui/settings_panel.gd:855
+#: ui/photo_panel.gd:283 ui/settings_panel.gd:861
 msgid "Off"
 msgstr ""
 
@@ -5403,7 +5419,7 @@ msgid "This base"
 msgstr ""
 
 #: ui/bench_lists.gd:15 ui/photo_mode.gd:389 ui/photo_mode.gd:416
-#: ui/settings_panel.gd:982 ui/tunes_picker.gd:326 ui/upgrades_panel.gd:32
+#: ui/settings_panel.gd:988 ui/tunes_picker.gd:326 ui/upgrades_panel.gd:32
 msgid "Lumi"
 msgstr ""
 
@@ -7277,7 +7293,11 @@ msgstr ""
 msgid "Warming up"
 msgstr ""
 
-#: ui/loading_screen.gd:710 data/homeward.json:docs.verdance_first_orbit.title
+#: ui/loading_screen.gd:688
+msgid "The first start takes longer. After that it is quick."
+msgstr ""
+
+#: ui/loading_screen.gd:717 data/homeward.json:docs.verdance_first_orbit.title
 msgid "First orbit"
 msgstr ""
 
@@ -8630,15 +8650,15 @@ msgstr ""
 msgid "Camera shake"
 msgstr ""
 
-#: ui/settings_panel.gd:953
+#: ui/settings_panel.gd:959
 msgid "WREN"
 msgstr ""
 
-#: ui/settings_panel.gd:982
+#: ui/settings_panel.gd:988
 msgid "Next step"
 msgstr ""
 
-#: ui/settings_panel.gd:982
+#: ui/settings_panel.gd:988
 msgid "Can't / danger"
 msgstr ""
 

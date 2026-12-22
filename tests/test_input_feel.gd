@@ -164,3 +164,32 @@ func test_paused_window_focus_changes_clear_held_actions_and_settle_on_return() 
 		guard.notification(pair[1])
 		assert_true(guard.settling())
 	get_tree().paused = paused
+
+
+## On a slow computer a quick tap can begin and end between two ticks.
+func test_a_tap_shorter_than_a_tick_still_scoops_once() -> void:
+	var hold := Settings.hold_to_scoop
+	var inp := SphereInput.new()
+	inp.enabled = true
+	inp._was_enabled = true
+	Settings.hold_to_scoop = false
+	await get_tree().physics_frame
+	Input.action_press("scoop")
+	Input.action_release("scoop")
+	await get_tree().physics_frame  # reported from the next tick on
+	inp.update(0.016)
+	assert_true(inp._scoop_toggled, "toggle: on")
+	for i: int in 3:
+		await get_tree().physics_frame
+		inp.update(0.016)
+	assert_true(inp._scoop_toggled, "stays on, and one tap is not counted twice")
+	Settings.hold_to_scoop = true
+	Input.action_press("scoop")
+	Input.action_release("scoop")
+	await get_tree().physics_frame  # reported from the next tick on
+	inp.update(0.016)
+	assert_true(inp._scoop_on, "hold: one tick of scooping")
+	await get_tree().physics_frame
+	inp.update(0.016)
+	assert_false(inp._scoop_on)
+	Settings.hold_to_scoop = hold

@@ -157,6 +157,8 @@ func _update_scoop(delta: float) -> void:
 	var down: bool = _scoop_trig.feed(raw, InputFeel.num("trigger_press"), InputFeel.num("trigger_release"))
 	if not down:
 		_scoop_block = false
+		# A tap that began and ended between two ticks (a slow computer) still counts as one tick held.
+		down = not _scoop_on and raw <= 0.0 and enabled and _fresh() and InputMap.has_action("scoop") and Input.is_action_just_pressed("scoop")
 	var was: bool = _scoop_on
 	_scoop_on = down and enabled and not _scoop_block
 	if _scoop_on:

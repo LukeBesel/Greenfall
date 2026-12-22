@@ -968,7 +968,7 @@ func apply_render_quality(env: Environment, vp: Viewport) -> void:
 	env.ambient_light_energy = 1.25 if env.sdfgi_enabled else 1.7
 	env.glow_enabled = q >= Quality.MEDIUM
 	if vp:
-		vp.use_taa = q >= Quality.HIGH
+		vp.use_taa = q >= Quality.HIGH and vp.scaling_3d_mode != Viewport.SCALING_3D_MODE_METALFX_TEMPORAL  # MetalFX does its own
 		# Compatibility lacks FXAA and TAA. Keep hardware coverage AA on its
 		# 3D pass instead. The UI still renders at native canvas resolution.
 		var compat := renderer == "gl_compatibility"
@@ -1013,7 +1013,7 @@ func auto_detect_display(cfg: ConfigFile) -> void:
 	var d: Dictionary = QualityDetect.pick(QualityDetect.probe_info())
 	if not has_q:
 		# [v10ui] A new install starts on High (owner: "Default quality preset to high."). Only
-		# hardware that cannot run it (software GPU, Compatibility / Mobile renderer, Steam Deck)
+		# hardware that cannot run it (built-in PC graphics, software GPU, Compatibility / Mobile, Steam Deck)
 		# gets the detected Low and the frame-rate probe; High is not stepped down behind the
 		# player's back.
 		_detected_quality(d, not cfg.has_section_key("display", "render_scale"))

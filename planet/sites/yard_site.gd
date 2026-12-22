@@ -9,7 +9,7 @@ extends Node3D
 ##   This node follows the same saved state for the rest, the way their flat systems decide:
 ##   extra yard lamps and compost press, radio and nursery (YardBuilds.built), telescope
 ##   (GameState.world.telescope.built), stations (Stations.built_in_state), Bot Fabricator
-##   (BotFabricator.built), and the escape pod in its crash site (always there).
+##   (BotFabricator.built). The escape pod is slice_orbit._place_pod's.
 ## Already on the globe with their own models: the depot and its bin tiers, the signal tower
 ## tiers, the locker, Blink (camera_bot).
 ## Use (scenes/slice_orbit.gd, before Camp.attach): var bits := YardSite.build(slice, prefab, bench)
@@ -26,7 +26,6 @@ var _nursery: Node3D
 var _telescope: Node3D
 var _stations: Dictionary = {}  # id -> Node3D
 var _fabricator: FabricatorModel
-var _pod: Node3D
 var _poll: float = 0.0
 var _solid_sig: String = ""  # [yard-obstacles] last solid_signature() the crew was told about
 var _bench_sign: Node3D  # [v6yard]
@@ -162,13 +161,13 @@ func _build(bench: Node3D) -> void:
 			YardArt.street_lamp().into(sl, 0.15)
 			light.position.y = YardArt.LAMP_HEAD_Y - 0.3
 			_extra_lamps.append(holder)
-	await BuildBudget.check("yard site")  # [v5load]
+	await BuildBudget.check("yard lamps")  # [v5load]
 	var gen_holder: Node3D = _slot("generator")
 	var gen := MeshInstance3D.new()
 	gen.name = "Generator"
 	gen_holder.add_child(gen)
 	bits["generator"] = gen
-	YardArt.dress_board(bits)  # the yard helper's models into the flat node layout
+	await YardArt.dress_board(bits)  # the yard helper's models into the flat node layout
 	gen.position = Vector3.ZERO  # dress_board moves it out from under the flat lean-to; here the anchor is the spot
 	# [v6yard] The workbench's picture sign (a spanner). Until the lean-to stands it sits on the
 	# bench's pegboard shelf (and slumps with it while the bench is broken); then the one on the
@@ -182,9 +181,9 @@ func _build(bench: Node3D) -> void:
 		_roof_sign.position = SIGN_ON_ROOF
 		_roof_sign.visible = false
 		shack.add_child(_roof_sign)
-	await BuildBudget.check("yard site")  # [v5load]
+	await BuildBudget.check("yard board")  # [v5load]
 	_bin_bay()
-	await BuildBudget.check("yard site")  # [v5load]
+	await BuildBudget.check("yard bin bay")  # [v5load]
 	# Compost press, CD-player stand, robot nursery (the models their systems build).
 	_composter = _slot("composter")
 	var cp: Dictionary = YardArt.composter()
@@ -194,16 +193,16 @@ func _build(bench: Node3D) -> void:
 		m.position = pair[1]
 		_composter.add_child(m)
 	YardArt.solid(_composter, Vector3(1.6, 1.4, 1.2), Vector3(0.5, 0.7, 0), "ComposterBody")
-	await BuildBudget.check("yard site")  # [v5load]
+	await BuildBudget.check("yard composter")  # [v5load]
 	_radio = _slot("radio")
 	_radio.add_child(YardArt.radio_stand().mi(0.15, "Stand"))
 	YardArt.solid(_radio, Vector3(1.2, 1.3, 0.8), Vector3(0, 0.65, 0), "RadioBody")
-	await BuildBudget.check("yard site")  # [v5load]
+	await BuildBudget.check("yard radio")  # [v5load]
 	_nursery = _slot("nursery")
 	_nursery.add_child(YardArt.nursery(Vector2(5.0, 3.4)).mi(0.15, "Garden"))
 	_nursery.add_child(YardArt.nursery_grass(Vector2(5.0, 3.4)))
 	# The telescope's own model (automation/telescope.gd), without its view or remote progress.
-	await BuildBudget.check("yard site")  # [v5load]
+	await BuildBudget.check("yard nursery")  # [v5load]
 	_telescope = _slot("telescope")
 	var sc := Telescope.new()
 	sc.data = RemoteProgress.cfg()
@@ -215,7 +214,7 @@ func _build(bench: Node3D) -> void:
 		_telescope.add_child(model)
 	sc.free()
 	# Stations: the real machine nodes, idle (their logic is the flat game's Stations), in a row.
-	await BuildBudget.check("yard site")  # [v5load]
+	await BuildBudget.check("yard telescope")  # [v5load]
 	var st_root: Node3D = _slot("stations")
 	var row: Array = [["conveyor", Conveyor.new(), Vector3(0, 0, 0)], ["auto_baler", AutoBaler.new(), Vector3(0, 0, -3.2)], ["recycler", Recycler.new(), Vector3(0, 0, 3.2)]]
 	for e: Array in row:
@@ -225,7 +224,7 @@ func _build(bench: Node3D) -> void:
 		st_root.add_child(n)
 		_stations[e[0]] = n
 	# The Bot Fabricator (systems/camp/fabricator_model.gd; logic: robots/fabricator, orbC).
-	await BuildBudget.check("yard site")  # [v5load]
+	await BuildBudget.check("yard stations")  # [v5load]
 	var fab_slot: Node3D = _slot("fabricator")
 	_fabricator = FabricatorModel.new()
 	fab_slot.add_child(_fabricator)
@@ -233,13 +232,7 @@ func _build(bench: Node3D) -> void:
 	var line := BotFabricator.of(world)
 	if line:
 		line.bind_table(_fabricator)
-	# The escape pod in its crash site (story/intro.gd's pod, story/crash_site.gd), hatch open.
-	await BuildBudget.check("yard site")  # [v5load]
-	var pod_slot: Node3D = _slot("pod")
-	_pod = Intro.build_pod()
-	CrashSite.attach(pod_slot, _pod, pod_slot.global_position if pod_slot.is_inside_tree() else Vector3.ZERO, 0.5)
-	EscapePod.set_open(_pod, true, CrashSite.LEAN.x)
-	await BuildBudget.check("yard site")  # [v5load]
+	await BuildBudget.check("yard fabricator")  # [v5load]
 	BuildBudget.busy -= 1
 	if DevHooks.has("yard-all"):  # dev: the telescope, stations and Fabricator as built (their systems aren't on the globe yet)
 		GameState.world["telescope"] = {"built": true}
@@ -337,10 +330,6 @@ func _yield_to_real_systems() -> void:
 	if _telescope and tel and tel.built():
 		_telescope.queue_free()
 		_telescope = null
-	# The crashed pod: orbB's CrashSite on the slice (meta "orbit_pod", or a child named CrashSite).
-	if _pod and (world.has_meta("orbit_pod") or world.get_node_or_null("CrashSite") != null):
-		_pod.get_parent().queue_free()  # this node's crash site holder
-		_pod = null
 	# [orbB] The compost press: the real Composter (its drum, press and label) once it shows.
 	var cmp: Node3D = world.get("composter") as Node3D
 	if _composter and cmp and cmp.visible:
@@ -443,7 +432,7 @@ func report() -> String:
 		if n:
 			parts.append("%s:%s" % [k, "on" if n.is_visible_in_tree() else "off"])
 	var mine: Dictionary = {"lamps+": _extra_lamps[0] if not _extra_lamps.is_empty() else null, "composter": _composter, "radio": _radio,
-		"nursery": _nursery, "telescope": _telescope, "fabricator": _fabricator, "pod": _pod}
+		"nursery": _nursery, "telescope": _telescope, "fabricator": _fabricator}
 	for id: String in _stations:
 		mine[id] = _stations[id]
 	for k: String in mine:

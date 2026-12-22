@@ -40,15 +40,17 @@ static var _inst: PerfBench = null
 static var last_report: Dictionary = {}
 
 const REPORT_PATH: String = "user://perf_report.json"
-## Steps: [id, seconds, site-local start (x, z) or null to carry on from where Lumi is, heading (x, z)].
+## Steps: [id, seconds, site-local start (x, z), heading (x, z)]; null: at the biggest trash pile near the yard.
 const ROUTE: Array = [
 	["stand", 8.0, Vector2(0.0, 7.0), Vector2(0.0, -1.0)],
 	["walk_yard", 14.0, Vector2(6.0, 9.0), Vector2(-1.0, 0.0)],
 	["boost_street", 14.0, Vector2(0.0, -14.0), Vector2(0.0, -1.0)],
 	["look_lake", 8.0, Vector2(0.0, 13.0), Vector2(0.0, 1.0)],
 	["scoop", 10.0, Vector2(13.0, 3.0), Vector2(1.0, 0.0)],
+	["trash_pile", 14.0, null, null],
 	["map", 8.0, Vector2(0.0, 7.0), Vector2(0.0, -1.0)],
 ]
+const PILE_WITHIN_M: float = 90.0  # of the yard, so the town round it is loaded
 const HELD: Array[String] = ["move_forward", "boost", "scoop"]
 ## The late-game case: rings of hexes round the pad grown to level 5, and this crew at work.
 const LATE_RINGS: int = 6
@@ -206,6 +208,28 @@ func _place(so: SliceOrbit, at: Vector2, heading: Vector2) -> void:
 		so.cam.snap()
 
 
+static func _biggest_pile(so: SliceOrbit) -> TrashPiles.Pile:
+	var f: SphereField = so.globe.field
+	var yard: Vector3 = so.globe.site_point(0, Vector3.ZERO)
+	var best: TrashPiles.Pile = null
+	for p: TrashPiles.Pile in f.all_piles:
+		if p.left > 0.9 and f.hex_center(p.cell).distance_to(yard) < PILE_WITHIN_M and (best == null or p.shape.w > best.shape.w):
+			best = p
+	return best
+
+
+## On the yard's side of the heap, looking at it.
+func _place_at_pile(so: SliceOrbit, pile: TrashPiles.Pile) -> void:
+	var f: SphereField = so.globe.field
+	var at: Vector3 = f.pile_transform(pile.cell, pile.shape).origin
+	var way: Vector3 = (so.globe.site_point(0, Vector3.ZERO) - at).slide(at.normalized()).normalized()
+	var d: Vector3 = (at + way * (pile.shape.z + 2.6)).normalized()
+	(so.w.get("patch") as Patch).place_on_sphere(d * (f.terrain.R + f.terrain.height(d) + 0.6), -way)
+	so.cam.reset_frame(-way)
+	so.cam.snap()
+	print("[bench] biggest pile: %s, %.1f m high, %.1f m across, %d pieces" % [pile.kind, pile.shape.w, pile.shape.z * 2.0, pile.total])
+
+
 ## The state a test must leave as it found it, as text: the whole save (without its time stamp)
 ## and where Lumi stands.
 static func fingerprint(tree: SceneTree) -> Dictionary:
@@ -255,7 +279,8 @@ static func _walk_diff(at: String, x: Variant, y: Variant) -> void:
 
 
 ## Save keys that are clocks (they tick between a load and the look at it).
-const CLOCKS: Array = [["stats", "time_played"], ["orbit", "day_t"], ["flags", "orbit_spin"], ["flags", "time_of_day"]]
+const CLOCKS: Array = [["stats", "time_played"], ["orbit", "day_t"], ["flags", "orbit_spin"], ["flags", "time_of_day"],
+	["flags", "sky_turns_verdance"], ["orbit", "keep_t"]]  # the night sky's turns and the keepers' tick run on the same way
 
 
 ## The heavy case, in memory only (the state was taken before): the start area clean and fully
@@ -386,8 +411,16 @@ func _run() -> void:
 		so = _orbit()
 		if so == null:
 			break
-		_place(so, st[2], st[3])
-		await _wall(0.6)  # the camera settles; not counted
+		var pile: TrashPiles.Pile = null
+		if st[2] != null:
+			_place(so, st[2], st[3])
+			await _wall(0.6)  # the camera settles; not counted
+		else:
+			pile = _biggest_pile(so)
+			if pile == null:
+				continue
+			_place_at_pile(so, pile)
+			await _wall(2.0)  # the junk round it comes in too
 		var from: Vector3 = (so.w.get("patch") as Node3D).global_position
 		_step = str(st[0])
 		var secs: float = float(st[1]) * _scale
@@ -412,6 +445,18 @@ func _run() -> void:
 				_action("scoop", true)
 				_action("move_forward", true)
 				await _wall(secs)
+			"trash_pile":  # stand looking at it, then clear it away piece by piece
+				await _wall(secs * 0.4)
+				var f: SphereField = so.globe.field
+				var rest: Array = f.pieces_in(pile.cell).duplicate()
+				var until: int = Time.get_ticks_msec() + int(secs * 600.0)
+				while Time.get_ticks_msec() < until and not _stop and is_instance_valid(so.w):
+					while not rest.is_empty():
+						var pid: int = rest.pop_back()
+						if f.piece_alive[pid] == 1 and f.pile_of(pid) == pile:
+							so.collect_piece(pid)
+							break
+					await _wall(0.1)
 			"map":
 				await _wall(secs * 0.15)
 				_action("open_globe", true)
@@ -477,6 +522,8 @@ func _run() -> void:
 	if not headless:
 		DisplayServer.clipboard_set(line)
 	print("[bench] %s" % line)
+	for id: String in (last_report["steps"] as Dictionary):
+		print("[bench]   %s: %s" % [id, JSON.stringify(last_report["steps"][id])])
 	print("[bench] saved to %s" % ProjectSettings.globalize_path(REPORT_PATH))
 	_banner.text = ""
 	_show_card(rep, line)

@@ -5,6 +5,7 @@ extends RefCounted
 const CHECK_S := 0.35
 const SETTLE_S := 1.0
 const GAP_S := 11.0
+const DEPOT_WALK_M := 150.0  # further on, turning back is not worth it
 
 var _wait := 0.0
 var _candidate := ""
@@ -213,6 +214,9 @@ func next_cue(ob: Objectives) -> Dictionary:
 		if not Currencies.local_is_cubes():
 			return {"id": "earn", "text": tr("Sell bales at the scale for %s.") % Currencies.local_unit()}
 		return {"id": "earn", "text": tr("Sell bales at the scale for cubes.")}
+	# Both banks are done and the walk is long: the one stretch with savings and nothing to buy.
+	if d.get("id") == "hub_fly_2" and not said.has("hub_fly_2/depot") and _depot_before_walk(ob, d):
+		return {"id": "hub_fly_2/depot", "text": tr("We can afford the Depot at the home workbench. Bales sell for more with it.")}
 	var task := _automatic_task(d, target, ob)
 	if not task.is_empty() and not said.has(task.id) and not said.has(task.get("topic", task.id)):
 		return task
@@ -346,6 +350,23 @@ func _can_relieve_crossing(fleet: SphereFleet) -> bool:
 	if not fleet.can_build("haulbug") or not CrewTalk.needs_hauler(fleet.crew, home):
 		return false
 	return GameState.can_afford_all(_crossing_budget(fleet))
+
+
+## The card asks for the Depot only after the second rocket, but it is sold from base level 2 on.
+## Offered while Lumi is still near home, and only if Garden Row stays paid for.
+func _depot_before_walk(ob: Objectives, d: Dictionary) -> bool:
+	var hub := ob.world.get("hub") as Hub if ob.world else null
+	var fleet := ob.world.get("fleet") as SphereFleet if ob.world else null
+	if not hub or hub.level != 2 or not fleet or not fleet.crew or not ob.walking(d):
+		return false
+	var left := ob.walk_left_m(d)
+	if float(GameState.flags.get("walk_from_m", left)) - left > DEPOT_WALK_M:
+		return false
+	var total := _crossing_budget(fleet)
+	var depot: Dictionary = hub.level_def(3).get("cost", {})
+	for key: String in depot:
+		total[key] = float(total.get(key, 0)) + float(depot[key])
+	return GameState.can_afford_all(total)
 
 
 static func _crossing_budget(fleet: SphereFleet) -> Dictionary:

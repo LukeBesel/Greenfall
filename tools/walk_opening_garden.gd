@@ -73,6 +73,9 @@ static func run(order: int = 2, onward: Callable = Callable(), after_wake: bool 
 		WalkOpening._check(SaveManager.save_game(), "saved the damaged ship at Garden Row" if detour else "saved the paid crew and the wake at " + _town)
 
 
+static var before_walk := Callable()  # tools/full_run.gd: what the player buys at home before the long walk
+
+
 static func _play(fleet: SphereFleet) -> void:
 	var hub := WalkOpening._w.get("hub") as Hub
 	var compare := DevHooks.has("walk-opening-garden-tools")
@@ -107,6 +110,10 @@ static func _play(fleet: SphereFleet) -> void:
 		if not await WalkOpening._on_step("hub_fly_2"):
 			WalkOpening._check(false, "the route leads out of Bellford")
 			return
+		if before_walk.is_valid():
+			await before_walk.call()
+			if not WalkOpening._fails.is_empty():
+				return
 		var trip := await WalkJourney.walk_there(WalkOpening._so, false)
 		_mark("walk to Garden Row")
 		WalkOpening._check(bool(trip.get("arrived", false)) and WalkJourney._fails.is_empty(),
