@@ -11,6 +11,9 @@ extends RefCounted
 ##   contact darkening, with junk_far.gdshader for distant vertex colours.
 ## - built-up finds such as the radio and returns sack keep their shared
 ##   salvage_models.gdshader, including the contents, as one draw per band.
+## - the art partner's litter (assets/litter: cans, bottles, torn bags, a split tyre) is named the
+##   same way. Its hand-built reductions are kept, and its one atlas goes in the piece shader, so
+##   it gets the same dirt, sink and seat as everything round it.
 ## A look id is "" (the model itself) or "<model>#<k>" (the model's k-th kit variant).
 
 const DATA: String = "res://data/junk_looks.json"
@@ -19,6 +22,11 @@ const MAX_SIZE: float = 0.5  # metres (size as StartArea.junk_props measures it)
 ## bottles), "junk_kit_b" the colony's own hardware (power cells, hull plates, a downed drone).
 const KITS: Array[String] = ["junk_kit", "junk_kit_b"]
 const KIT_DIR: String = "res://art/models/junk/"
+## The litter set (docs/ART_LOG.md "Production art"): one mesh file each, one shared atlas. The .glb
+## files beside them have worse automatic reductions: never load those.
+const LITTER: Array[String] = ["can_01", "can_02", "can_03", "bottle_01", "bottle_02", "bottle_03", "bag_01", "bag_02", "bag_03", "tyre_01"]
+const LITTER_DIR: String = "res://assets/litter/"
+const LITTER_NEAR_TRIS: Array[int] = [320, 500, 500, 500]  # by quality preset; far uses JunkLod.FAR_TRIS
 const PIECE_SHADER: String = "res://art/shaders/junk_piece.gdshader"
 const FAR_SHADER: String = "res://art/shaders/junk_far.gdshader"
 const QuayProps := preload("res://art/quay_props.gd")
@@ -41,6 +49,7 @@ const INKS := {
 static var _data: Dictionary = {}
 static var _loaded: bool = false
 static var _kit: Dictionary = {}       # "<name>_lod0" -> Mesh (as exported)
+static var _litter: Dictionary = {}    # litter piece -> its full Mesh (kept: AssetLib.lite caches by RID)
 static var _kit_of: Dictionary = {}    # piece name -> the kit it comes from
 static var _fit: Dictionary = {}       # "look id|lod" -> Mesh fitted into its host's box
 static var _fit_box: Dictionary = {}   # look id -> AABB of the fitted lod0
@@ -109,9 +118,27 @@ static func all_looks() -> PackedStringArray:
 	return out
 
 
+static func is_litter(piece: String) -> bool:
+	return LITTER.has(piece)
+
+
+## Triangle budget of a litter piece for this quality preset: lod 0 near, 1 far.
+static func litter_tris(lod: int) -> int:
+	var q: int = clampi(Settings.quality, 0, 3)
+	return LITTER_NEAR_TRIS[q] if lod == 0 else JunkLod.FAR_TRIS[q]
+
+
+static func _litter_full(piece: String) -> Mesh:
+	if not _litter.has(piece):
+		_litter[piece] = load(LITTER_DIR + piece + ".res")
+	return _litter[piece]
+
+
 static func kit_mesh(name: String, lod: int) -> Mesh:
 	if Salvage.has_item(name):
 		return Salvage.new().mesh(name, 1 - lod)
+	if is_litter(name):
+		return AssetLib.lite(_litter_full(name), litter_tris(lod))
 	if _kit.is_empty():
 		for kit: String in KITS:
 			var path: String = KIT_DIR + kit + ".glb"
@@ -136,6 +163,11 @@ static func fetch() -> void:
 		keep.append(await BuildBudget.fetch(KIT_DIR + kit + ".glb"))
 		for t: String in ["albedo", "orm", "normal"]:
 			keep.append(await BuildBudget.fetch("%s%s_%s.png" % [KIT_DIR, kit, t]))
+	for t: String in ["color", "orm", "normal"]:
+		keep.append(await BuildBudget.fetch("%slitter_%s.png" % [LITTER_DIR, t]))
+	for piece: String in LITTER:
+		keep.append(await BuildBudget.fetch(LITTER_DIR + piece + ".res"))
+		_litter_full(piece)
 	kit_mesh("", 0)
 	for kit: String in KITS:
 		_kit_material("", AABB(), false, kit)
@@ -146,10 +178,12 @@ static func fetch() -> void:
 ## `scale`), its base on the host's base and centred on the host or its pickup
 ## pivot, so the piece's own transform and seat hold. lod 0 near, 1 far.
 static func look_mesh(look: String, lod: int) -> Mesh:
+	var sp: Dictionary = spec(look)
 	var key: String = "%s|%d" % [look, lod]
+	if is_litter(str(sp.get("mesh", ""))):
+		key += "|%d" % litter_tris(lod)  # its reductions follow the quality preset
 	if _fit.has(key):
 		return _fit[key]
-	var sp: Dictionary = spec(look)
 	var src0: Mesh = kit_mesh(str(sp.get("mesh", "")), 0)
 	var src: Mesh = kit_mesh(str(sp.get("mesh", "")), lod)
 	if src0 == null or src == null:
@@ -220,7 +254,10 @@ static func lie_drop(look: String) -> float:
 	var hb: AABB = AssetLib.model_aabb(host(look))
 	if is_flat(look):
 		return hb.size.z * 0.5 + hb.position.y  # back on its base: lying seat minus upright seat
-	return maxf(0.0, (hb.size.z - look_aabb(look, "").size.z) * 0.5)
+	var drop: float = (hb.size.z - look_aabb(look, "").size.z) * 0.5
+	# A litter bottle is rounder than the flask it stands in for: seat its own side on the ground
+	# (a negative drop), or half of it would lie under the soil.
+	return drop if is_litter(str(spec(look).get("mesh", ""))) else maxf(0.0, drop)
 
 
 ## A loose sack slumps, a tightly packed one stands tall and narrow. Its
@@ -270,13 +307,16 @@ static func _apply_tone(m: ShaderMaterial, model: String, box: AABB) -> void:
 	m.set_shader_parameter("dirt_h", clampf(minf(box.size.y, box.size.z) * float(g.get("dirt_share", 0.3)), 0.025, float(g.get("dirt_max", 0.14))))
 
 
-## The kit a piece comes from ("junk_kit" for a name no kit has).
+## The kit a piece comes from ("litter" for the litter set, "junk_kit" for a name no kit has).
 static func kit_of(piece: String) -> String:
+	if is_litter(piece):
+		return "litter"
 	kit_mesh("", 0)
 	return _kit_of.get(piece, KITS[0])
 
 
-## The tone entry of a kit in junk_looks.json: "kit" for the first, "kit_b" for junk_kit_b.
+## The tone entry of a kit in junk_looks.json: "kit" for the first, "kit_b" for junk_kit_b,
+## "litter" for the litter set.
 static func _kit_tone(kit: String) -> String:
 	return "kit" if kit == KITS[0] else kit.trim_prefix("junk_")
 
@@ -292,9 +332,10 @@ static func _kit_material(look: String, box: AABB, far: bool = false, kit: Strin
 		m.set_shader_parameter("profile", QuayProps.PROFILES[item])
 	else:
 		m.shader = _shader(false)
-	m.set_shader_parameter("albedo_tex", load("%s%s_albedo.png" % [KIT_DIR, kit]))
-	m.set_shader_parameter("orm_tex", load("%s%s_orm.png" % [KIT_DIR, kit]))
-	m.set_shader_parameter("normal_tex", load("%s%s_normal.png" % [KIT_DIR, kit]))
+	var maps: String = (LITTER_DIR if kit == "litter" else KIT_DIR) + kit
+	m.set_shader_parameter("albedo_tex", load(maps + ("_color.png" if kit == "litter" else "_albedo.png")))
+	m.set_shader_parameter("orm_tex", load(maps + "_orm.png"))
+	m.set_shader_parameter("normal_tex", load(maps + "_normal.png"))
 	m.set_shader_parameter("ao_mix", 1.0)
 	if far:
 		m.set_shader_parameter("normal_scale", 0.4)
