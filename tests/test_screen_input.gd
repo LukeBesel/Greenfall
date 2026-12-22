@@ -220,3 +220,18 @@ func test_a_key_press_proves_the_window_is_back() -> void:
 	await _ticks(5)
 	_key("move_forward", true)
 	assert_gt(await _moved(), 0.5)
+
+
+## Quit to title takes the world out of the tree a frame before it is freed, and the input guard
+## still asks it about open screens then.
+func test_a_world_on_its_way_out_answers_without_an_error() -> void:
+	var parent: Node = _world.get_parent()
+	parent.remove_child(_world)
+	var so: SliceOrbit = _so()
+	var modal: Variant = so.any_modal_open()
+	var screen: Variant = so.any_screen_open()
+	parent.add_child(_world)
+	await _ticks(2)
+	assert_eq(modal, false, "no screen is open in a world outside the tree")
+	assert_eq(screen, false, "no screen is open in a world outside the tree")
+	assert_engine_error_count(0)
