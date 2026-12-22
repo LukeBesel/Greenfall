@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://boabw7u2hjban"
-path.bptc="res://.godot/imported/crew_orm.png-fbfbc66e56fc5668a6de6fa87b0e5b52.bptc.ctex"
-path.astc="res://.godot/imported/crew_orm.png-fbfbc66e56fc5668a6de6fa87b0e5b52.astc.ctex"
+path.s3tc="res://.godot/imported/crew_orm.png-fbfbc66e56fc5668a6de6fa87b0e5b52.s3tc.ctex"
+path.etc2="res://.godot/imported/crew_orm.png-fbfbc66e56fc5668a6de6fa87b0e5b52.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,7 +13,7 @@ metadata={
 [deps]
 
 source_file="res://assets/helpers/crew_orm.png"
-dest_files=["res://.godot/imported/crew_orm.png-fbfbc66e56fc5668a6de6fa87b0e5b52.bptc.ctex", "res://.godot/imported/crew_orm.png-fbfbc66e56fc5668a6de6fa87b0e5b52.astc.ctex"]
+dest_files=["res://.godot/imported/crew_orm.png-fbfbc66e56fc5668a6de6fa87b0e5b52.s3tc.ctex", "res://.godot/imported/crew_orm.png-fbfbc66e56fc5668a6de6fa87b0e5b52.etc2.ctex"]
 
 [params]
 

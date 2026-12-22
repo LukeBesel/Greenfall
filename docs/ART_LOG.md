@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Check Seedling at the Verdance crossing for slot 41, both with the chute visible and with the lift moving. Follow with Drip, Parts Finder, Multibot and Skimmer.
+**Next step** — Check Drip’s four tank fittings, fill indicator and nozzle clearances for slot 42. Then Parts Finder, Multibot and Skimmer.
 
 ## Production art
 
@@ -179,6 +179,8 @@ The donor bonnet has a faded double stripe on one half and a riveted repair on t
 
 ¹ Restored, Salvage, Modern, Hover. These are full open-eye assemblies with the existing faces, instanced wheels or pods, arms and lights. They exclude cargo, the ground effect, inactive options and the unused beam. Scoopie stores 8,746 triangles including alternatives and a 12-triangle hull. One unit is one metre, Y up, local forward −Z. The part origins are the live worker sockets. The GLB is a library for the current robot rig. Spawning its scene as a single robot would overlap the alternatives.
 
+**Scoopie shading check** — I corrected the normals and tangents on two small triangles inside the hopper mount. Geometry, UVs and sockets are identical. [Both workers at the crossing](bakeoff/codex/production/crew39_fast.jpg) use the faster import setting. Godot 4.7.2 regenerated the colour and ORM texture paths for S3TC and ETC2.
+
 **Shared crew atlas** — 2,048² [colour](../assets/helpers/crew_color.png), [OpenGL normal](../assets/helpers/crew_normal.png) and [occlusion, roughness, metal](../assets/helpers/crew_orm.png). Greenfall's original workers and live materials, with new geometry and original procedural maps for steel, cast hubs, tread, lacquer, vents and fasteners. Retain the `Forge` material from the file. Keep the usual material-name substitutions for the painted surfaces, glass, rubber, lights and tools. Do not override the entire mesh with one material.
 
 **Assembly** — After loading the original worker parts in `RobotVisual`, overlay the named meshes from this library. Keep the procedural face, blink, expressions and recolouring. Attach `sc_guard` at zero under the moving `_head` using the usual `_wpart` path with shadows off. Keep `sc_body`, `sc_base`, `sc_patch`, `sc_guts`, `sc_tyre`, `sc_antenna` and `sc_beacon` at their current sockets. `sc_boom`, `sc_bucket`, `sc_ram_cyl` and `sc_ram_rod` have separate pivots. `sc_lamps`, `sc_status`, `sc_body_glow`, `sc_hub_glow` and `sc_ring` keep their current material assignments. Use `sc_pod` and `sc_pod_glow` for Hover. Assign the far mesh on each instance, `sc_far_hover` for Hover and `sc_far` otherwise. `sc_carrier-convcolonly` is optional for placement previews. Leave the live bot's collider in charge.
@@ -190,6 +192,20 @@ The donor bonnet has a faded double stripe on one half and a riveted repair on t
 **Haul Bug** — 10,872 triangles stored including five alternatives and a 12-triangle `hb_carrier-convcolonly`. Uses the same three 2K maps and assembly method. Use `hb_guard` under the moving head. Retain `hb_feeler`, `hb_beacon`, `hb_body`, `hb_base`, `hb_patch`, `hb_guts`, `hb_fork`, `hb_clamp_l`, `hb_clamp_r`, `hb_tyre`, `hb_meter`, `hb_ring`, `hb_status`, `hb_lamps`, `hb_body_glow`, `hb_hub_glow`, `hb_pod` and `hb_pod_glow`. Keep the real bales on `Cargo`. Swap `hb_far_open` and `hb_far_carry` at the empty/loaded transition. For Hover use `hb_far_hover` and `hb_far_hover_carry`. `hb_far` is a fallback for an unmodified loader.
 
 **Eight-bale landing** — I matched the tyres to their axles, raised the deck and changed the clamp pads. In 107 recorded poses per finish the new assembly cleared the tyres, straps and bales with a **63 mm maximum visual drop at the wheels**. Without that limit I still saw tyre contact on 14 loaded poses per wheeled finish. See the following reproduction and pickup notes for the lead. The last frame of the load test uses the limit temporarily and moves Cargo with the body, with the bed height offset at +5 mm. The ground and vehicle shaders are unchanged.
+
+## Crew equipment · slots 41–45
+
+| Job | Body library | Near, assembled¹ | Far | Gameplay | Status |
+|---|---|---:|---:|---|---|
+| Seedling | [seedling.glb](../assets/helpers/seedling.glb) · 4,092 stored | 10,482 / 11,032 / 11,130 / 13,290 | 572 / 596 | [Verdance](bakeoff/codex/production/seedling41_lane.jpg) · [Detail](bakeoff/codex/production/seedling41_shop.jpg) | READY FOR REVIEW |
+
+¹ Restored, Salvage, Modern, Hover. Same open-eye counting method as Scoopie. All these helpers reuse its 2,048² crew colour, normal and ORM atlas. The game shots are crops at native resolution from a live Verdance session with the proposed meshes temporarily attached to the existing rigs. I checked the regular follow camera at 62° vertical, 7.25 m arm and −0.27 rad pitch. The lead still has to connect the art.
+
+**Assembly for the land crew** — Select just one replacement for `sc_body` at the original body pivot, in metres. Keep Scoopie’s other mechanical parts, ground contact, far meshes, live face, paint overrides and `_job_kit`. Use the GLB’s `Forge` surface directly. Leave off the extra `sc_guard` on the four job variants. Keep the body choice local to the unit so two workers with different jobs can stand together.
+
+**Distance switch** — The live role attachments created with `_mi` and `_rod` can stay visible beyond the worker’s 34 m cutoff. I tested giving those meshes the same visibility end and 3 m margin as `_wpart`. Set that before any shadow-only early exit. This removes 384–1,288 unnecessary triangles per distant unit. Keep the existing face and lamp behaviour.
+
+**Seedling** — `sc_body_seedling` adds a raised seed drum mount, a graduated inspection slot, band latches and a chute collar. The sprout and SEEDS stencil are the game’s. Checked all 107 captured poses on each finish, including the overhead throw. No moving part hit the new fittings. No role socket moves.
 
 ## Haul Bug · current game, for the lead
 
