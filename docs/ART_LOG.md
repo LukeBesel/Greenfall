@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Refresh the Verdance crossing views for the three revised field meshes. Ten pieces await review. Finish the fridge when a slot opens.
+**Next step** — Inspect the 80-triangle car window and the trolley rails at 26 m and 32 m on both sides. Ten pieces await review. Finish the fridge when a slot opens.
 
 ## Production art
 
@@ -68,7 +68,7 @@ Each Game view uses the Verdance camera at 7.25 m, −0.27 rad and 62° vertical
 
 **Review views** — Game uses the actual High field mesh and material, 7.25 m camera distance, −0.27 rad pitch and 62° vertical field of view on the existing Poly Haven Worn Asphalt test surface (CC0). Detail and Back are close views of the full mesh. I checked the distance levels, including the Low far mesh at 30 m. Art and textures are original procedural work for Greenfall. The staging surface is excluded from the models.
 
-**Verdance crossing, slots 28–30** — I staged the three models next to Lumi in fresh Low sessions on `23c930055`. The day and night views show the Low field meshes. Compare [High field](bakeoff/codex/production/road30_high.jpg), [High landmark by day](bakeoff/codex/production/road30_landmark.jpg) and [High landmark at night](bakeoff/codex/production/road30_landmark_night.jpg) in the same lighting. The closer view uses the High landmark meshes with a narrower field of view. Use a separate model key for each large prop. `SphereJunkView` enables near shadows at group creation for volume ≥ 1.2. With small-litter settings the wheels lose their shadows and appear to float. These are placement tests. The lead controls spawns.
+**Verdance crossing, slots 28–30** — I staged the three models from `a3afb231c` next to Lumi in two fresh Low sessions on the `23c930055` runtime. The day and night views show all three at 320 triangles with the player camera at 7.25 m. The new drum opening and basket wires stay visible. The front seats lose definition on Low. Compare [High field](bakeoff/codex/production/road30_high.jpg), [High landmark by day](bakeoff/codex/production/road30_landmark.jpg) and [High landmark at night](bakeoff/codex/production/road30_landmark_night.jpg) in the same lighting. The closer view uses the High landmark meshes with a narrower field of view. Use a separate model key for each large prop. `SphereJunkView` enables near shadows at group creation for volume ≥ 1.2. With small-litter settings the wheels lose their shadows and appear to float. These are placement tests. The lead controls spawns.
 
 **Field meshes, slots 28–30** — [Low](bakeoff/codex/production/frame30_low.jpg) · [Low detail](bakeoff/codex/production/frame30_low_detail.jpg) · [Low back](bakeoff/codex/production/frame30_low_back.jpg) · [Medium](bakeoff/codex/production/frame30_medium.jpg) · [High](bakeoff/codex/production/frame30_high.jpg) · [High detail](bakeoff/codex/production/frame30_high_detail.jpg) · [High back](bakeoff/codex/production/frame30_high_back.jpg)
 
