@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Finish Scoopie for slot 39. Check the split bearings under load, the four finishes and the distance swap in Verdance, then hand off Haul Bug.
+**Next step** — Finish Haul Bug for slot 40. Check the loaded and empty beds, both drive types at night and the shared scale view with the hatchback, TV and beetle.
 
 ## Production art
 
@@ -169,6 +169,22 @@ The donor bonnet has a faded double stripe on one half and a riveted repair on t
 **Lamp control** — Duplicate `Body` surface 1 (`AmberEyes`) per beetle and set it as a surface override. Put the duplicate into `_eyes` so the game's notice flash affects only that beetle. The two feeler tips share `FeelerLights` on their own surface 1. The metal on surface 0 stays shared.
 
 **Footing for the lead** — I drove both imports through the actual `_pose` in Godot 4.7.2. The stock bump pitch can bury the front feet by 162 mm. The pictures use a tested visual correction. At each unadjusted pose, transform these [four points per shoe](bakeoff/codex/production/beetle_contacts.json) from leg-local to the local ground plane. Subtract the lowest signed height along ground up from the visual child only. Start from the base offset on every tick. This preserves the gameplay position, rotation and clearance box. Over 1,714 poses per mesh covering idle, walk, notice, back, bump and recovery, the corrected lowest point stayed within −0.51 to +6.08 mm of a flat surface. Slopes and folded spawn scale still need an integration check. The [pose results](bakeoff/codex/production/beetle_clearance.csv) are in millimetres. The follow camera used 7.25 m, −0.27 rad and 62° vertical FOV at 1920 × 1080.
+
+## Helper bots · slot 39
+
+| Unit | GLB | Assembled near¹ | Far | Follow camera | Status |
+|---|---|---:|---:|---|---|
+| Scoopie | [scoopie.glb](../assets/helpers/scoopie.glb) | 8,824 / 9,374 / 9,472 / 11,632 | 572 wheels · 596 hover | [Verdance](bakeoff/codex/production/crew39_lane.jpg) · [Finishes](bakeoff/codex/production/crew39_looks.jpg) · [Work cycle](bakeoff/codex/production/crew39_work.jpg) · [Closer](bakeoff/codex/production/scoopie39_detail.jpg) | READY FOR REVIEW |
+
+¹ Restored, Salvage, Modern, Hover. These are full open-eye assemblies with the existing faces, instanced wheels or pods, arms and lights. They exclude cargo, the ground effect, inactive options and the unused beam. Scoopie stores 8,746 triangles including alternatives and a 12-triangle hull. One unit is one metre, Y up, local forward −Z. The part origins are the live worker sockets. The GLB is a library for the current robot rig. Spawning its scene as a single robot would overlap the alternatives.
+
+**Shared crew atlas** — 2,048² [colour](../assets/helpers/crew_color.png), [OpenGL normal](../assets/helpers/crew_normal.png) and [occlusion, roughness, metal](../assets/helpers/crew_orm.png). Greenfall's original workers and live materials, with new geometry and original procedural maps for steel, cast hubs, tread, lacquer, vents and fasteners. Retain the `Forge` material from the file. Keep the usual material-name substitutions for the painted surfaces, glass, rubber, lights and tools. Do not override the entire mesh with one material.
+
+**Assembly** — After loading the original worker parts in `RobotVisual`, overlay the named meshes from this library. Keep the procedural face, blink, expressions and recolouring. Attach `sc_guard` at zero under the moving `_head` using the usual `_wpart` path with shadows off. Keep `sc_body`, `sc_base`, `sc_patch`, `sc_guts`, `sc_tyre`, `sc_antenna` and `sc_beacon` at their current sockets. `sc_boom`, `sc_bucket`, `sc_ram_cyl` and `sc_ram_rod` have separate pivots. `sc_lamps`, `sc_status`, `sc_body_glow`, `sc_hub_glow` and `sc_ring` keep their current material assignments. Use `sc_pod` and `sc_pod_glow` for Hover. Assign the far mesh on each instance, `sc_far_hover` for Hover and `sc_far` otherwise. `sc_carrier-convcolonly` is optional for placement previews. Leave the live bot's collider in charge.
+
+**Checks** — I staged the helpers at the crossing in a fresh Verdance session with the game camera at 7.25 m, 62° vertical field of view and −0.27 rad pitch. The bots flank the unchanged player. I cleared nearby loose litter for the test. The close angles use the same rigs on a separate stage with the project’s CC0 worn asphalt from Poly Haven. The four finishes read from top to bottom in the order above. The range crops show the 24 m view first, then the two drives at 41–42 m empty and loaded, at 3× nearest-neighbour scale. The pictures show the production GLBs loaded temporarily on the existing rigs. The lead still needs to wire them in. The split bearings clear the ram throughout 245 boom angles. I also checked 107 recorded poses on each finish. The pivot rod stays seated. The lit hover units use the same two housing surfaces and separate light as before.
+
+**Distance check for the lead** — [Approach and far models](bakeoff/codex/production/crew39_range.jpg). I also saw a partial Lumi when the first staged view opened at 27.1 m in a paused session. In a separate sweep starting at 7.25 m the body stayed present through the same distance in both directions. Check `LumiLod` first-frame visibility near the 30 m switch with its 3 m margin, particularly on entering Command. No player assets or camera scripts changed.
 
 ## Haul Bug · current game, for the lead
 
