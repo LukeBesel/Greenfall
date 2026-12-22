@@ -16,7 +16,7 @@ This section wins over anything older below or in other docs where they conflict
 - Existing models live in `art/`. New art goes in `assets/`; the lead wires it into the game.
 - The player's robot is **Lumi** and his companion is **Juno** (`glim` in code). In this repo "Patch" is one of Lumi's colour looks, not a separate character. Where a brief says Patch the main robot, read Lumi.
 - Standing choices from Lucas: no digging mechanic, no gold rings, no timed salvage surges, calm effects, realistic materials, nothing that resembles a known character.
-- Lumi and Juno follow ChatGPT's designs (Lucas, 22 Dec). Claude's versions in docs/bakeoff/claude/ were rejected: do not wire them in.
+- **Lumi and Juno stay as they are in the game** (Lucas, 22 Dec). Do not remodel or restyle them. Nothing in docs/bakeoff/ goes into the game.
 
 # Working rules
 

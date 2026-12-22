@@ -1,6 +1,6 @@
 # Lumi and Juno: both sides
 
-**Decided 22 Dec 2026: Lucas rejected Claude's versions and chose ChatGPT's designs.** Kept as a record.
+**Decided 22 Dec 2026: Lucas keeps the Lumi and Juno already in the game.** Neither new set is used. Kept as a record.
 
 ![side by side](COMPARE.png)
 
