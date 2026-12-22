@@ -4,6 +4,8 @@
 - Nothing right now.
 
 **Before the game is sold on Steam**
+- The name: "Greenfall" is one letter away from the game series GreedFall. Get a trademark check before the store page is public.
+- Store text, tags and system requirements are drafted in docs/steam/STORE_TEXT.md. Lucas approves the wording and corrects the AI disclosure. System requirements wait for the laptop's new numbers.
 - Seven songs were made on Suno's free plan, which does not allow commercial use (audio/songs/README.md, docs/steam/music_rights.json). Lucas, 22 Dec: keep using them for now. Before the game is sold: remake them on a paid plan, replace them, or launch with only our own 11 songs.
 - Two Steam accounts on one computer share the same save folder, so their saves can end up in each other's cloud (steam/steam_cloud.gd has no owner check; study: branch fable/verdance-F161-4f5366d, docs/fable/F164.md). Give each account its own save folder when the Steam extension goes in. Nobody can hit this today: the game ships without Steam.
 
