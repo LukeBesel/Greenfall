@@ -101,9 +101,11 @@ The first import of the assets took 492 s. Players never see that step.
 
 ![Meteors](playtest/s1_film_meteors.jpg)
 
-**12. A pressed bale can vanish in the earned run.** Cause not confirmed, seen in two scripted runs.
-- See "Two cleaners and the first hauler" below. It may only be the script losing track of a bale that sold itself.
-
+**12. Test trap: the title screen wipes a save opened with `--save-dir`.** Players are not affected.
+- Steps: play with `--save-dir=NAME`, quit, start again with `--menu --save-dir=NAME`, wait on the title for two minutes, close.
+- Seen: a save with 26 minutes played and 2.94K cubes became an empty new game. The backup was overwritten too.
+- Cause (read in code): the title turns saving off with `SaveManager.enabled = false`, but `save_game()` still saves whenever `--save-dir` is set. The 60 s autosave then writes the title's blank state.
+- Normal play has no `--save-dir`, so by code the title does not save. Not timed in a normal run.
 **13. The camera can end up against a building, looking straight down.** Seen once, after a test tool placed Lumi there.
 - Steps: the command under Big trash piles, appliances heap. A wall fills the lower half of the screen and Lumi is hidden near the top.
 - NOT confirmed by walking there.
@@ -168,7 +170,8 @@ While the tool cleared the heaps, 3-second readings were 5.7 to 12.9 FPS. It als
 - Result: FAIL after 36 minutes. The second cleaner was built after 16.3 game minutes. The hauler (Haul Bug) was not, so the paid route to the bridge never started.
 - Average 13.6 FPS on Low, lowest 3-second reading 7.8.
 - First failure: a new bale disappeared about two seconds after it was pressed, before the script could pick it up. This was near the yard at (-6.5, 2.5). It also happened in the double-speed run.
-- Likely cause, NOT confirmed: the bale sold itself on the scale and the script lost track of it. If a player can also lose a bale without being paid, this is a real bug. Please check by hand: press a bale beside the scale and watch the cube count.
+- Not a lost bale: in the double-speed run the count right after this step was 9 made and 9 sold. By code, a loose bale touching the scale plate is sold and paid at once. The script did not expect that. The normal-speed run looks the same, but its save was wiped by problem 12, so that one is not proven.
+- Worth a fix in `tools/walk_opening.gd` so the walk does not fail at random.
 - The other three failures follow from it: the script went to buy the hauler with 38 of the 40 Parts it costs.
 
 ### Bridge (scripted run, normal speed)
@@ -192,15 +195,14 @@ While the tool cleared the heaps, 3-second readings were 5.7 to 12.9 FPS. It als
 
 ![Title screen](playtest/s1_title.jpg)
 
-### Ending walk (scripted run)
-- Command: `--fresh --orbit --no-intro --quality=0 --save-dir=walkend --walk-travel --walk-travel-ending --walk-travel-shots=user://gf_shots/ending`.
-- Result: FAIL. The ending never started and I stopped the run at 20 minutes.
-- The walk wakes the six stations and expects the ending. The game asked for "Clean 10% of base areas" at 1.76%. `story/ending_watch.gd` says the ending is owed at 15% clean. The walk also expects `Homeward.ends_here()`, the version where the later planets are closed (`--close-planets`). It was run without that flag, so this failure is not evidence of a broken ending. With the flag: UNTESTED.
-- Average 11.5 FPS on Low, with one 3-second reading of 0.26 FPS.
-- The follow-up run (`--walk-travel-end`) also failed, but it had no finished ending to load, so it says nothing about saving after the ending.
-
-![Where the ending walk stuck](playtest/s1_ending_walk_stuck.jpg)
-
+### Ending walk (scripted run, normal speed)
+- Command: `--orbit --no-intro --quality=0 --save-dir=walkend2 --close-planets --walk-travel --perf --fresh --walk-travel-ending`.
+- Result: the whole ending played. With six stations awake the goal turned to "Go home", standing by the signal tower started the film, its 6 lines were said, the credits rolled and were skipped with a key, the controls came back, and it did not play twice.
+- One check failed, so the run exits 1: "nothing said about 'fuel'". It looks like a false alarm. The only logged line with that word is the Fairground's own wake line, "Forty summers on one fuel cell" (`data/planets.json`). The check wants no talk of fuel for leaving.
+- Shortcuts: the six stations were woken by the test, and `--close-planets` picks the one-planet version. The default version has the later planets open and its ending comes at 15% clean: reaching that one is UNTESTED.
+- Average 8.5 FPS on Low, from 21 readings.
+- An earlier try without `--close-planets` never reached the ending. That was the wrong setting for this test, not a game bug.
+- Loading the save made after the ending: not run yet.
 ### Ending film (played directly by the game's own option)
 - Command: `--fresh --orbit --no-intro --quality=0 --save-dir=film --verdance-ending=4 --ending-shots=user://gf_shots/film --perf`.
 - Result: the film, stats, credits and "Next: Ochre" card all came up, and the game went on afterwards. Exit 0, no logged errors.
@@ -218,8 +220,7 @@ While the tool cleared the heaps, 3-second readings were 5.7 to 12.9 FPS. It als
 
 ### Where this session stopped
 Next session, in order:
-1. Press a bale beside the scale by hand and watch whether it pays.
-2. Get the earned run past the first hauler, then on to the bridge.
-3. Run the ending walk with `--close-planets`.
-4. Click through the title screen, and try the `‹` arrow in Settings.
-5. Time the blank window from a copy outside the synced folder.
+1. Get the earned run past the first hauler, then on to the bridge.
+2. Load the save made after the ending.
+3. Click through the title screen, and try the `‹` arrow in Settings.
+4. Time the blank window from a copy outside the synced folder.
