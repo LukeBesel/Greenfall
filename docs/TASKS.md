@@ -5,7 +5,7 @@
 
 **In progress:** launch push with helpers, each on its own files.
 
-**Exact next step:** merge the first-load work and the new litter in the streets when their helpers report, then measure the frame rate on a quiet Mac and cut the cost of piles, then act on the later-game audit.
+**Exact next step:** review and merge the three running helpers (speed round two, scripted walks, full playthrough to the ending), then the macOS build.
 
 **Done on 22 Dec**
 1. About 150 fixes from old branches; docs and folders tidied; Lumi and Juno stay as they are in the game (Lucas chose option A).
@@ -17,15 +17,20 @@
 7. Workbench x1 / x10 / Max, pinned goal on the HUD, Bot Bay Crew page, clearer map icons.
 8. Ten litter models from the art branch approved and merged.
 9. Title screen walks pass with a mouse and with a controller, new game included.
+10. New litter models in the streets and piles.
+11. Opening film: the grey fog over the space scenes is gone. Shaded streets are readable at every hour.
+12. Survey globe, Robot Command, garden, Codex and notices read clearly; dead-end studies and pages hidden.
+13. Pacing: longest wait for a typical player about 6 minutes in the model (docs/PACING.md). Requests cannot pay a jackpot.
+14. First start compiles shaders without long freezes. High runs at 50 to 60 FPS at 1080p on the M5 (docs/PERFORMANCE.md).
 
 **Queue, ranked by what a player notices**
-1. Frame rate: busy streets with piles run at about 20 to 45 FPS at 1080p on the M5 (measured while other work was running). Target 60. Draw calls reach 3,300 and 22 million triangles in the worst view seen.
-2. First launch freezes on the loading screen while shaders compile (helper running).
-3. New litter models in the street and piles (helper running).
-4. Later-game audit (helper running), then its fixes.
-5. macOS build, Steam screenshot list, check walks. No publishing without Lucas.
+1. A full playthrough from a new save to free play after the ending (helper running).
+2. Steady 60 FPS, also beside the biggest pile (helper running).
+3. Scripted walks: real bugs apart from stale checks (helper running).
+4. macOS build, Steam screenshot list. No publishing without Lucas.
+5. Redo ui/pictures/ending_before.jpg with the new litter and light.
 
-**UNTESTED:** a real save played to 15% and through the ending; buying planting robots after real research; controller play of the Crew page; how the new sounds sound to a person.
+**UNTESTED:** a real save played to 15% and through the ending; Ultra preset and Windows speed; a first start on a Mac that never ran the game; buying planting robots after real research; controller play of the Crew page; how the new sounds sound to a person.
 
 **Small leftovers:** Ochre lines that say "Dig" (data/planets.json 697 and 721); "Warming up 100%" while the loader fades; dormant digging code; docs/ADJUSTING.md cites a muted sound.
 

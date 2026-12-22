@@ -8,5 +8,8 @@
 
 1. Run the smoke test and the existing test suite on this Mac and record the real pass and fail counts.
 2. Play the first 15 minutes from a new save and write the honest review.
-3. Nothing is planted by the player at the moment and grass returns by itself. The new brief makes cleaning, planting and watering separate bot jobs. Until the lead builds that, measure cleaning only and mark the rest UNTESTED.
-4. Earlier data puts the first helper bot at about 25 minutes, against the new 10 to 15 minute target. Confirm it and propose a fix.
+3. Planting (Seedling) and watering (Drip) robots now exist, unlocked by the studies seedling_blueprint and drip_blueprint. Multibots do all four jobs. Check them in real play: are they worth their price, do they ever stop working, does the land visibly change?
+4. When does the first helper bot arrive for a person? The model says about minute 23, a scripted run said about 12, the target is 10 to 15. Play it and write the real minute.
+5. Requests now have a cap (data/events.json). Try to break it: sell a huge load, then claim.
+6. Play with a controller only, from the title to the second base. Note every place you need a mouse.
+7. Listen: do any of the new cleaning sounds get tiring after ten minutes?
