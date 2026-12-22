@@ -17,4 +17,4 @@ pod_paint.gdshader and pod_cloth.gdshader are project-made shaders. The pod, rep
 
 ## December 22 · Ending and litter
 
-ui/pictures/ending_before.jpg is our own picture of the game, taken with tools/ending_shots.gd (--ending-still). Take it again whenever the landing yard's look changes, or the wipe in the ending film will not match. assets/litter/ (27 models, one shared texture set) and assets/junk/car, cart and washer are original work made for Greenfall by the art workspace; no outside sources.
+ui/pictures/ending_before.jpg is our own picture of the game, taken with tools/ending_shots.gd (--ending-still). Take it again whenever the landing yard's look changes, or the wipe in the ending film will not match. assets/litter/ (27 models, one shared texture set) and everything in assets/junk/ made by the art workspace (car, cart, washer, fridge, dumpster, tangle, crt, tower) are original work made for Greenfall by the art workspace; no outside sources.

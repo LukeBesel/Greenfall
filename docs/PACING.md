@@ -312,10 +312,10 @@ These are checkpoints in intended order. Record actual elapsed play time, availa
 | Optional after 2 bales | Carry Stack I adds a slot. Bale Pressure I raises sale value by 12% | 8 or 10 | — |
 | Signal Tower I | Restore WREN's connection | 50 | — |
 | Juno | Repair the lantern companion | 80 | 25 |
-| Bot Bay | Tower I and 1 clean hex. Grants Salvage Logic, 150 cubes and 40 Parts | 180 | 35 |
+| Bot Bay | Tower I and 1 clean hex. Grants Salvage Logic, 150 cubes and 55 Parts | 180 | 35 |
 | First Scoopie | Starts the automation clock and leaves bales for collection | 150 | 30 |
 | Second Scoopie | Guided after 3 clean hexes. Same-type cost scales with ownership | 203 | 36 |
-| Haul Bug | Optional once a busy yard qualifies. Guided after 10 clean hexes. Sells both Lumi’s and the crew’s bales | 400 | 40 |
+| Haul Bug | Optional once a busy yard qualifies. Guided after 5 clean hexes. Sells both Lumi’s and the crew’s bales | 400 | 40 |
 | Home Workshop | Upgrade home base to level 2 | 1,500 | 40 |
 | Wend Bridge | On a fresh landing, clean 1% of West Bellford and repair the crossing. Reach 2% on each bank before leaving town | — | 25 |
 | Garden Row yard | Walk to base 2, clear 1 local hex, buy a bench and Bot Bay | 600 | 20 |
@@ -329,7 +329,7 @@ These are checkpoints in intended order. Record actual elapsed play time, availa
 
 - A pure bale doubles material value. A 90–100% fill multiplies value by 1.5. Together they pay 3× before other modifiers. The meter includes incoming pieces and highlights their share of the bar. A held manual scoop pauses for at least 0.42 seconds on entering the perfect band. Pressing locks in the displayed amount. A single overshoot up to 9% of capacity or 1.53 units, whichever is smaller, still earns the base price. More earns ×0.8. Every overfill counts toward the lumpy bale achievement. The auto-growth Clean level lists 25 cubes. Growth after cleanup runs on the planet.
 - On Verdance the early Haul Bug plan needs Salvage Logic and four clean hexes. It arrives after **420 seconds of play since the first robot** or sooner if Landing Yard has two working cleaners and six reachable, unclaimed bales. The Bot Bay sells the driver for the usual price. Lumi can keep cleaning the marked block and decide when to hire. Reaching the Haul Bug objective, base level 3 or an existing Haul Bug bypasses the last two conditions. Fast players should see the plans by the next research tick after the objective starts. Test a reload at this step.
-- Check that the Bot Bay pays 150 cubes and 40 Parts once, including after a save and reload. This covers the entire first Scoopie even when building the Bay used the last cube. Same-type builds scale by 1.35 per robot for cubes and 1.2 for Parts. Round each price up after scaling. Bench upgrades also round each level up, including bulk buys.
+- Check that the Bot Bay pays 150 cubes and 55 Parts once, including after a save and reload. This covers the entire first Scoopie even when building the Bay used the last cube. Same-type builds scale by 1.35 per robot for cubes and 1.2 for Parts. Round each price up after scaling. Bench upgrades also round each level up, including bulk buys.
 
 ### Busy Landing Yard · December 12
 
