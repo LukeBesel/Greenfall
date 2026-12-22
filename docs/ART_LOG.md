@@ -4,9 +4,9 @@
 
 ## Production art
 
-**In-game placement, slots 1–10** — [Crossing](bakeoff/codex/production/lead10_game.jpg) · [Reverse](bakeoff/codex/production/lead10_reverse.jpg)
+**In-game placement, slots 1–10** — [Crossing](bakeoff/codex/production/shade10_game.jpg) · [Reverse](bakeoff/codex/production/shade10_reverse.jpg) · Earlier lighting at the [crossing](bakeoff/codex/production/lead10_game.jpg) and [reverse angle](bakeoff/codex/production/lead10_reverse.jpg)
 
-I inspected four views after merging the lead’s `7404f942a`. Verdance chose all placements in a fresh single-hub session on Low with a 60 m far plane. All ten approved models appeared among 2,178 loaded pieces using the new art. Six also appeared among 1,276 pieces of pile filler using that art. These are loaded instance counts, including pieces outside the camera. I checked the normal distance and the closer views. `test_junk_looks.gd` passed all ten tests and 5,118 assertions.
+I inspected the same four views on `7404f942a` and `1649d3b33` with this art. Verdance chose all placements in fresh single-hub sessions on Low with a 60 m far plane. The new lighting makes the dark sacks easier to distinguish from shaded pavement. Both builds loaded all ten approved models across 2,178 field pieces and six of them across 1,276 pile fillers. These counts include pieces outside the camera. The first integration passed all ten tests and 5,118 assertions in `test_junk_looks.gd`.
 
 | Review group | Materials in Blender | Verdance in daylight | Verdance at night | Closer game view |
 |---|---|---|---|---|
