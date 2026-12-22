@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Check the ten review decisions. Address any requested fixes first. When a slot opens, build and inspect cracked tyre 02.
+**Next step** — Check lead decisions on the ten pending pieces. Fix any requested changes first, then finish the updated can_02 import and renders. Hold new assets until a review slot opens.
 
 ## Production art
 
@@ -10,7 +10,7 @@ Original, unbranded meshes in metres with Y up and one surface each. Use the sam
 
 | Asset | Path | Triangles | Textures | Render | Known issues | Status |
 |---|---|---:|---|---|---|---|
-| Crushed can · citrus | [can_01.glb](../assets/litter/can_01.glb) | 780 | 2K · slot 1 | [Game](bakeoff/codex/production/can_01_game.png) · [Detail](bakeoff/codex/production/can_01_detail.png) | Small at distance | READY FOR REVIEW |
+| Crushed can · citrus | [can_01.glb](../assets/litter/can_01.glb) | 796 | 2K · slot 1 | [Game](bakeoff/codex/production/can_01_game.png) · [Detail](bakeoff/codex/production/can_01_detail.png) | Small at distance | READY FOR REVIEW |
 | Crushed can · compressed green | [can_02.glb](../assets/litter/can_02.glb) | 780 | 2K · slot 2 | [Game](bakeoff/codex/production/can_02_game.png) · [Detail](bakeoff/codex/production/can_02_detail.png) | Small at distance | READY FOR REVIEW |
 | Crushed can · fallen blue | [can_03.glb](../assets/litter/can_03.glb) | 780 | 2K · slot 3 | [Game](bakeoff/codex/production/can_03_game.png) · [Detail](bakeoff/codex/production/can_03_detail.png) | Small at distance | READY FOR REVIEW |
 | Plastic bottle · blue cap | [bottle_01.glb](../assets/litter/bottle_01.glb) | 796 | 2K · slot 4 | [Game](bakeoff/codex/production/bottle_01_game.png) · [Detail](bakeoff/codex/production/bottle_01_detail.png) | Check on terrain | READY FOR REVIEW |
