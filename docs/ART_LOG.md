@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Check the folded foil tray in slot 23 for glare on its rim and support under its lid, then the opened tin.
+**Next step** — Check the opened food tin and its curled pull tab in slot 24, then the three scrap models.
 
 ## Production art
 
@@ -54,6 +54,7 @@ Each Game view uses the Verdance camera at 7.25 m, −0.27 rad and 62° vertical
 | Broken glass · wired pane | [glass_02.glb](../assets/litter/glass_02.glb) · [Mesh](../assets/litter/glass_02.res) | 680 | 2K · slot 20 | [Game](bakeoff/codex/production/glass_02_game.jpg) · [Detail](bakeoff/codex/production/glass_02_detail.jpg) · [Scale](bakeoff/codex/production/scale_20.jpg) · [Group](bakeoff/codex/production/scale_20_detail.jpg) | Opaque wired glass. Diffused pane glare and supported all three sloping shards at each detail level. | APPROVED |
 | Broken glass · amber preserve jar | [glass_03.glb](../assets/litter/glass_03.glb) · [Mesh](../assets/litter/glass_03.res) | 792 | 2K · slot 21 | [Game](bakeoff/codex/production/glass_03_game.jpg) · [Detail](bakeoff/codex/production/glass_03_detail.jpg) | Opaque amber. Preserve the lid height. Tiny loose chips drop out first at distance. | READY FOR REVIEW |
 | Food container · sprung clamshell | [food_01.glb](../assets/litter/food_01.glb) · [Mesh](../assets/litter/food_01.res) | 784 | 2K · slot 22 | [Game](bakeoff/codex/production/food_01_game.jpg) · [Detail](bakeoff/codex/production/food_01_detail.jpg) | Darkened the unbleached fibre to keep the pressed ribs readable in sun. The base falls into shade behind the lid. | READY FOR REVIEW |
+| Food container · peeled foil tray | [food_02.glb](../assets/litter/food_02.glb) · [Mesh](../assets/litter/food_02.res) | 784 | 2K · slot 23 | [Game](bakeoff/codex/production/food_02_game.jpg) · [Detail](bakeoff/codex/production/food_02_detail.jpg) | Increased texture space for the torn lid. The serving dome print is on the back. | READY FOR REVIEW |
 
 ## Verdance field check · slots 11–20
 
