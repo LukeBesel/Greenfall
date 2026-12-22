@@ -67,7 +67,7 @@ func build(p_world: Node3D) -> void:
 	if BuildBudget.active() and not Audio.has_sound("glasswing_call"):
 		calls_task = BuildBudget.add_task(FaunaNativeSounds.synth_all.bind(calls), "native calls")
 	if BuildBudget.active():
-		await ShaderPreheat.run(w)
+		await ShaderPreheat.run()
 	var preload_n: int = OrbitPreload.start()  # [orbE] junk models load on threads while the planet builds
 	# The planet: --orbit-planet=<id>, else the saved one, else Verdance. Its size is data (GlobeSpec).
 	var home_pid: String = str(Homeward.planet_def(maxi(Homeward.current_planet(), 0)).get("id", "verdance"))  # [orbD] a new world after an interplanet flight

@@ -958,14 +958,14 @@ func apply_render_quality(env: Environment, vp: Viewport) -> void:
 	var renderer := RenderingServer.get_current_rendering_method()
 	if renderer != "forward_plus":
 		q = Quality.LOW
-	env.sdfgi_enabled = (q >= Quality.HIGH) and not env.has_meta("no_sdfgi")  # the globe lights its shade itself (SkyDirector)
+	env.sdfgi_enabled = false  # it makes a first launch build a second, larger set of every shader (docs/PERFORMANCE.md)
 	env.ssil_enabled = q >= Quality.HIGH
 	env.ssr_enabled = q >= Quality.ULTRA
 	env.ssao_enabled = q >= Quality.MEDIUM
 	env.volumetric_fog_enabled = q >= Quality.MEDIUM
 	env.fog_density = 0.0025 if env.volumetric_fog_enabled else 0.005
 	# Without GI the scene loses bounce light: lift ambient so Low still looks bright.
-	env.ambient_light_energy = 1.25 if env.sdfgi_enabled else 1.7
+	env.ambient_light_energy = 1.7
 	env.glow_enabled = q >= Quality.MEDIUM
 	if vp:
 		vp.use_taa = false  # needs motion vectors: a second, larger set of every shader (QualityUpscale)

@@ -73,7 +73,14 @@ func start(scene: Node) -> void:
 		var all: Array[Material] = []
 		for vp: Viewport in by_vp:
 			all.append_array(by_vp[vp])
+		if scene.scene_file_path == "res://scenes/main_menu.tscn":
+			ShaderPreheat.record_title(all)
+			return
+		all.append_array(ShaderPreheat.model_materials())
+		all.append_array(load("res://tools/material_scan.gd").held(get_tree().root))
 		ShaderPreheat.record(all)
+		# What the first seconds of play add: flies, litter near Lumi, labels.
+		get_tree().create_timer(12.0).timeout.connect(func() -> void: ShaderPreheat.record_tree(scene.get_tree().root, false))
 	print("[warmup] %d materials across %d viewports" % [_count, _rigs.size()])
 
 
@@ -92,6 +99,8 @@ static func _materials_of(gi: GeometryInstance3D) -> Array[Material]:
 		out.append(gi.material_override)
 	if gi.material_overlay:
 		out.append(gi.material_overlay)
+	if gi is Label3D or gi is SpriteBase3D:
+		out.append(_flat_material(gi))
 	var mesh: Mesh = null
 	if gi is MeshInstance3D:
 		var mi: MeshInstance3D = gi
@@ -112,6 +121,29 @@ static func _materials_of(gi: GeometryInstance3D) -> Array[Material]:
 			if sm:
 				out.append(sm)
 	return out
+
+
+## The material Godot makes inside a 3D label or sprite (StandardMaterial3D::get_material_for_2d):
+## one with the same settings shares its shader.
+static func _flat_material(n: GeometryInstance3D) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_PER_PIXEL if n.get("shaded") else BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.transparency = [BaseMaterial3D.TRANSPARENCY_ALPHA, BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR,
+		BaseMaterial3D.TRANSPARENCY_ALPHA_DEPTH_PRE_PASS, BaseMaterial3D.TRANSPARENCY_ALPHA_HASH][int(n.get("alpha_cut"))]
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED if n.get("double_sided") else BaseMaterial3D.CULL_BACK
+	m.vertex_color_is_srgb = true
+	m.vertex_color_use_as_albedo = true
+	m.no_depth_test = n.get("no_depth_test")
+	m.fixed_size = n.get("fixed_size")
+	m.alpha_antialiasing_mode = n.get("alpha_antialiasing_mode")
+	m.texture_filter = n.get("texture_filter")
+	if n is Label3D:
+		var font: Font = (n as Label3D).font
+		m.albedo_texture_msdf = font is FontFile and (font as FontFile).multichannel_signed_distance_field
+	if int(n.get("billboard")) != BaseMaterial3D.BILLBOARD_DISABLED:
+		m.billboard_keep_scale = true
+		m.billboard_mode = n.get("billboard")
+	return m
 
 
 func _process(_delta: float) -> void:

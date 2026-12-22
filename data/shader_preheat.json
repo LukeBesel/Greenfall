@@ -1,5 +1,477 @@
 {
+	"codes": [
+		{
+			"code": "\nshader_type spatial;\nrender_mode cull_disabled, diffuse_lambert, specular_disabled;\nvarying vec3 tint;\nvarying float edge;\nvoid vertex() {\n\tfloat ph = INSTANCE_CUSTOM.r * 6.283;\n\tfloat sp = 0.5 + INSTANCE_CUSTOM.g * 0.4;\n\tfloat t = TIME * sp + ph;\n\tfloat rad = 1.3 + INSTANCE_CUSTOM.b * 1.6;\n\t// A lazy figure round the home spot; the body turns to where it is going.\n\tvec3 off = vec3(sin(t * 0.7) * rad + sin(t * 1.9) * 0.3, 0.55 + sin(t * 1.3 + ph) * 0.3 + INSTANCE_CUSTOM.b * 0.5, cos(t * 0.53 + ph) * rad);\n\tvec2 vel = vec2(cos(t * 0.7) * 0.7 * rad + cos(t * 1.9) * 0.57, -sin(t * 0.53 + ph) * 0.53 * rad);\n\tfloat a = atan(vel.x, vel.y);\n\tfloat flap = sin(TIME * (11.0 + INSTANCE_CUSTOM.g * 5.0) + ph);\n\tvec3 v = VERTEX;\n\tv.y += abs(v.x) * flap * 0.9;\n\tv.x *= 1.0 - 0.35 * abs(flap);\n\tfloat c = cos(a);\n\tfloat s = sin(a);\n\tv = vec3(v.x * c + v.z * s, v.y, -v.x * s + v.z * c);\n\tVERTEX = v + off;\n\ttint = COLOR.rgb;\n\tedge = UV.x;\n}\nvoid fragment() {\n\tALBEDO = tint * mix(1.0, 0.35, smoothstep(0.75, 1.0, edge));\n\tROUGHNESS = 1.0;\n}\n"
+		},
+		{
+			"code": "\nshader_type spatial;\nrender_mode unshaded, blend_add, cull_disabled, depth_draw_never;\nuniform float amount = 1.0;\nvarying float glow;\nvoid vertex() {\n\tfloat ph = INSTANCE_CUSTOM.r * 6.283;\n\tfloat t = TIME * (0.25 + INSTANCE_CUSTOM.g * 0.2) + ph;\n\tfloat rad = 1.0 + INSTANCE_CUSTOM.b * 2.2;\n\tvec3 off = vec3(sin(t * 0.9) * rad, 0.5 + sin(t * 0.6 + ph) * 0.35 + INSTANCE_CUSTOM.b * 0.7, cos(t * 0.7 + ph) * rad);\n\tglow = pow(max(sin(TIME * (0.9 + INSTANCE_CUSTOM.g * 0.8) + ph * 3.0), 0.0), 2.0) * amount;\n\t// Billboard: the quad faces the camera at the animated spot.\n\tvec3 centre = (MODEL_MATRIX * vec4(off, 1.0)).xyz;\n\tvec3 right = INV_VIEW_MATRIX[0].xyz;\n\tvec3 upv = INV_VIEW_MATRIX[1].xyz;\n\tvec3 wp = centre + (right * VERTEX.x + upv * VERTEX.y) * (0.6 + 0.4 * glow);\n\tVERTEX = (inverse(MODEL_MATRIX) * vec4(wp, 1.0)).xyz;\n}\nvoid fragment() {\n\tfloat d = length(UV - 0.5) * 2.0;\n\tfloat core = smoothstep(1.0, 0.0, d);\n\tALBEDO = vec3(0.85, 1.0, 0.35) * core * core * glow * 2.2;\n}\n"
+		},
+		{
+			"code": "\nshader_type spatial;\nrender_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;\nuniform vec4 tint : source_color = vec4(1.0, 0.7, 0.26, 1.0);\nuniform float alpha = 1.0;\nuniform float energy = 2.1;\nuniform bool goal = false;\nuniform mat4 yard_from_hex = mat4(1.0);\nuniform float yard_half = -1.0;\nvarying vec2 yard_pos;\nvoid vertex() {\n\tyard_pos = (yard_from_hex * vec4(VERTEX, 1.0)).xz;\n}\nvoid fragment() {\n\tfloat a;\n\tvec3 col = tint.rgb;\n\t// Size the smallest features in screen pixels. A fixed-width band\n\t// swamped nearby pickups, but making it thin throughout lost the far side.\n\tfloat px = min(fwidth(UV.y), 0.5);\n\tif (COLOR.a > 0.75) {\n\t\tfloat d = abs(UV.y - 0.5) * 2.0;\n\t\tfloat width = goal ? min(0.28, 0.075 + 1.12 * px) : 0.125;\n\t\tfloat feather = clamp(px, 0.025, 0.24);\n\t\tfloat core = 1.0 - smoothstep(width - feather, width + feather, d);\n\t\tfloat halo = exp(-d * d * 6.0);\n\t\ta = 0.88 * core + (goal ? 0.27 : 0.16) * halo;\n\t\tif (goal) {\n\t\t\tfloat filament = 1.0 - smoothstep(0.0, width * 1.34 + feather, d);\n\t\t\tcol = mix(tint.rgb * vec3(1.0, 0.68, 0.46), vec3(1.0, 0.94, 0.63), 0.87 * filament);\n\t\t}\n\t} else if (COLOR.a > 0.25) {\n\t\t// The same surface viewed from up close only has a short ground glow.\n\t\tfloat far_edge = smoothstep(0.025, 0.14, px);\n\t\tfloat y = max(0.0, 1.0 - UV.y);\n\t\ta = mix(0.33 * y * y * y * y, 0.68 * y * y, far_edge);\n\t} else {\n\t\ta = pow(1.0 - UV.y, 2.2) * 0.1;\n\t}\n\t// Cut the entire ribbon, including its halo and standing curtain, at the quay.\n\tfloat edge = max(abs(yard_pos.x), abs(yard_pos.y));\n\ta *= smoothstep(yard_half, yard_half + 0.12, edge);\n\tALBEDO = col * energy;\n\tALPHA = clamp(a * alpha, 0.0, 1.0);\n}\n"
+		},
+		{
+			"code": "\nshader_type spatial;\nrender_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled;\nuniform vec4 tint : source_color = vec4(0.35, 0.95, 1.0, 1.0);\nuniform float radius = 1.0;\nuniform float width = 0.35;\nuniform float fade = 1.0;\nvarying vec3 wp;\nvoid vertex() { wp = (MODEL_MATRIX * vec4(VERTEX, 0.0)).xyz; }\nvoid fragment() {\n\tfloat d = length(wp);\n\tfloat band = 1.0 - smoothstep(0.0, width, abs(d - radius));\n\tfloat trail = smoothstep(radius - width * 6.0, radius, d) * step(d, radius) * 0.18;\n\tfloat a = (band * 0.9 + trail) * fade;\n\tALBEDO = tint.rgb * a;\n\tALPHA = a;\n}\n"
+		},
+		{
+			"code": "\nshader_type spatial;\nrender_mode unshaded, blend_mix, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;\nuniform vec4 tint : source_color = vec4(1.0, 0.7, 0.26, 1.0);\nuniform float alpha = 1.0;\nuniform float energy = 2.1;\nuniform bool goal = false;\nuniform mat4 yard_from_hex = mat4(1.0);\nuniform float yard_half = -1.0;\nvarying vec2 yard_pos;\nvoid vertex() {\n\tyard_pos = (yard_from_hex * vec4(VERTEX, 1.0)).xz;\n}\nvoid fragment() {\n\tfloat a;\n\tvec3 col = tint.rgb;\n\t// Size the smallest features in screen pixels. A fixed-width band\n\t// swamped nearby pickups, but making it thin throughout lost the far side.\n\tfloat px = min(fwidth(UV.y), 0.5);\n\tif (COLOR.a > 0.75) {\n\t\tfloat d = abs(UV.y - 0.5) * 2.0;\n\t\tfloat width = goal ? min(0.28, 0.075 + 1.12 * px) : 0.125;\n\t\tfloat feather = clamp(px, 0.025, 0.24);\n\t\tfloat core = 1.0 - smoothstep(width - feather, width + feather, d);\n\t\tfloat halo = exp(-d * d * 6.0);\n\t\ta = 0.88 * core + (goal ? 0.27 : 0.16) * halo;\n\t\tif (goal) {\n\t\t\tfloat filament = 1.0 - smoothstep(0.0, width * 1.34 + feather, d);\n\t\t\tcol = mix(tint.rgb * vec3(1.0, 0.68, 0.46), vec3(1.0, 0.94, 0.63), 0.87 * filament);\n\t\t}\n\t} else if (COLOR.a > 0.25) {\n\t\t// The same surface viewed from up close only has a short ground glow.\n\t\tfloat far_edge = smoothstep(0.025, 0.14, px);\n\t\tfloat y = max(0.0, 1.0 - UV.y);\n\t\ta = mix(0.33 * y * y * y * y, 0.68 * y * y, far_edge);\n\t} else {\n\t\ta = pow(1.0 - UV.y, 2.2) * 0.1;\n\t}\n\t// Cut the entire ribbon, including its halo and standing curtain, at the quay.\n\tfloat edge = max(abs(yard_pos.x), abs(yard_pos.y));\n\ta *= smoothstep(yard_half, yard_half + 0.12, edge);\n\tALBEDO = col * energy;\n\tALPHA = clamp(a * alpha, 0.0, 1.0);\n}\n"
+		},
+		{
+			"code": "\nshader_type spatial;\nrender_mode unshaded, blend_mix, depth_draw_never, cull_disabled, shadows_disabled;\nvoid fragment() {\n\tALBEDO = COLOR.rgb;\n\tALPHA = COLOR.a;\n}\n"
+		},
+		{
+			"code": "\nshader_type spatial;\nrender_mode unshaded, blend_mix, depth_draw_never, shadows_disabled;\nvoid fragment() {\n\tvec2 p = abs(UV - vec2(0.5)) * 1.2;\n\tfloat d = abs(max(p.x, p.y) - 0.47);\n\tfloat aa = clamp(fwidth(d), 0.001, 0.02);\n\tfloat core = 1.0 - smoothstep(0.017 - aa, 0.017 + aa, d);\n\tfloat halo = exp(-d * d * 420.0);\n\tALBEDO = mix(vec3(0.01, 0.9, 0.09), vec3(0.19, 1.0, 0.35), core);\n\tALPHA = max(core, 0.66 * halo);\n}\n"
+		},
+		{
+			"code": "shader_type spatial;\nrender_mode cull_back, diffuse_lambert;\n// [water] life: floating junk. INSTANCE_CUSTOM: r presence (1 afloat .. 0 sunk), g its beat,\n// b range / 100 m (past it the piece shrinks away), a how much it bobs.\nvarying float v_p;\nvoid vertex() {\n\tvec4 cu = INSTANCE_CUSTOM;\n\tfloat p = clamp(cu.r, 0.0, 1.0);\n\tfloat ph = cu.g * 6.2832;\n\tfloat t = TIME;\n\tfloat dist = length(MODEL_MATRIX[3].xyz - INV_VIEW_MATRIX[3].xyz);\n\tfloat far_k = 1.0 - smoothstep(cu.b * 100.0 - 12.0, cu.b * 100.0, dist);\n\tfloat s = smoothstep(0.0, 0.55, p) * far_k;\n\tvec3 v = VERTEX;\n\t// A lazy bob and roll, each piece on its own beat, and a wander of a few decimetres.\n\tfloat rx = sin(t * 0.63 + ph * 2.3) * 0.05 * cu.a;\n\tfloat rz = sin(t * 0.51 + ph * 3.7) * 0.05 * cu.a;\n\tvec3 w = v;\n\tw.y += v.x * rz - v.z * rx;\n\tw.z += v.y * rx;\n\tw.x -= v.y * rz;\n\tw *= s;\n\tw.xz += vec2(sin(t * 0.041 + ph), sin(t * 0.033 + ph * 1.6)) * 0.3 * cu.a;\n\tw.y += (sin(t * 0.8 + ph) * 0.02 + sin(t * 0.47 + ph * 1.9) * 0.012) * cu.a;\n\tw.y -= (1.0 - p) * 0.6;  // cleaned: it sinks\n\tVERTEX = w;\n\tv_p = p;\n}\nvoid fragment() {\n\t// Going under, it takes the colour of the murk.\n\tALBEDO = mix(COLOR.rgb, vec3(0.15, 0.14, 0.1), (1.0 - v_p) * 0.65);\n\tROUGHNESS = 0.72;\n\tSPECULAR = 0.35;\n}\n"
+		},
+		{
+			"code": "shader_type spatial;\nrender_mode cull_disabled, diffuse_lambert;\n// [water] life: reeds, lily pads, flowers, rocks. INSTANCE_CUSTOM: r presence (0 .. 1 grown),\n// g its beat, b range / 100 m, a sway (0: a pad or a rock, which open out from the centre).\n// COLOR.a: wet gloss (a rock's top).\nvarying vec3 v_up;\nvarying float v_soft;\nvoid vertex() {\n\tvec4 cu = INSTANCE_CUSTOM;\n\tfloat ph = cu.g * 6.2832;\n\tvec3 org = MODEL_MATRIX[3].xyz;\n\tfloat dist = length(org - INV_VIEW_MATRIX[3].xyz);\n\tfloat far_k = 1.0 - smoothstep(cu.b * 100.0 - 12.0, cu.b * 100.0, dist);\n\tfloat g = smoothstep(0.0, 1.0, clamp(cu.r, 0.0, 1.0)) * far_k;\n\tvec3 v = VERTEX;\n\tif (cu.a > 0.0) {\n\t\t// Stems rise from their foot; the tips lean with a slow breeze.\n\t\tv.xz *= smoothstep(0.0, 0.3, g);\n\t\tv.y *= g;\n\t\tfloat h = max(v.y, 0.0);\n\t\tfloat b1 = sin(TIME * 1.05 + ph + dot(org, vec3(0.13, 0.11, 0.17)));\n\t\tfloat b2 = sin(TIME * 1.7 + ph * 1.7);\n\t\tv.x += h * h * cu.a * (0.05 + 0.035 * b1);\n\t\tv.z += h * h * cu.a * 0.025 * b2;\n\t} else {\n\t\tv *= g;\n\t}\n\tVERTEX = v;\n\tv_up = normalize((MODELVIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz);\n\tv_soft = cu.a > 0.0 ? 0.5 : 0.0;\n}\nvoid fragment() {\n\tALBEDO = COLOR.rgb;\n\tNORMAL = normalize(mix(NORMAL, v_up, v_soft));  // thin blades: soft light, no dark backs\n\tROUGHNESS = mix(0.85, 0.3, COLOR.a);\n\tSPECULAR = mix(0.3, 0.6, COLOR.a);\n}\n"
+		},
+		{
+			"code": "shader_type spatial;\nrender_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled;\nuniform float show = 0.0;  // 0 while the opening checklist runs, then fades in\nvoid fragment() {\n\tfloat side = 1.0 - abs(UV.x - 0.5) * 2.0;\n\tfloat up = UV.y;  // 1 at the foot\n\t// Pale, cool light, as off a disc: amber is the guide beam's colour (the one next step) and\n\t// nothing else in the world wears it.\n\tALBEDO = vec3(0.8, 0.93, 1.0);\n\tfloat core = smoothstep(0.0, 0.7, side) * 0.55 + smoothstep(0.55, 1.0, side) * 0.45;  // a brighter middle\n\tALPHA = 0.62 * show * core * up * smoothstep(2.0, 6.0, length(VERTEX));  // fades out near the camera: never a white screen\n}\n"
+		}
+	],
+	"later_materials": [
+		{
+			"backlight_enabled": true,
+			"vertex_color_use_as_albedo": true
+		},
+		{
+			"billboard_keep_scale": true,
+			"billboard_mode": 1.0,
+			"depth_draw_mode": 2.0,
+			"shading_mode": 0.0,
+			"transparency": 1.0,
+			"vertex_color_use_as_albedo": true
+		},
+		{
+			"blend_mode": 1.0,
+			"cull_mode": 2.0,
+			"shading_mode": 0.0
+		},
+		{
+			"blend_mode": 1.0,
+			"disable_fog": true,
+			"shading_mode": 0.0
+		},
+		{
+			"blend_mode": 1.0,
+			"disable_receive_shadows": true,
+			"shading_mode": 0.0,
+			"transparency": 1.0
+		},
+		{
+			"clearcoat_enabled": true,
+			"emission_enabled": true,
+			"rim_enabled": true
+		},
+		{
+			"clearcoat_enabled": true,
+			"transparency": 1.0
+		},
+		{
+			"clearcoat_enabled": true,
+			"vertex_color_use_as_albedo": true
+		},
+		{
+			"cull_mode": 1.0,
+			"shading_mode": 0.0,
+			"transparency": 1.0
+		},
+		{
+			"cull_mode": 2.0,
+			"shading_mode": 0.0
+		},
+		{
+			"cull_mode": 2.0,
+			"transparency": 1.0
+		},
+		{
+			"emission_enabled": true,
+			"transparency": 1.0
+		},
+		{
+			"emission_enabled": true,
+			"vertex_color_use_as_albedo": true
+		},
+		{
+			"shading_mode": 0.0,
+			"vertex_color_use_as_albedo": true
+		}
+	],
+	"later_shaders": [
+		"res://art/shaders/ark_dome.gdshader",
+		"res://art/shaders/ark_hull.gdshader",
+		"res://art/shaders/fauna.gdshader",
+		"res://art/shaders/fauna_eye.gdshader",
+		"res://art/shaders/fauna_fur.gdshader",
+		"res://art/shaders/hologram.gdshader",
+		"res://art/shaders/space_atmosphere.gdshader",
+		"res://art/shaders/space_planet.gdshader",
+		"res://art/shaders/town_turf.gdshader",
+		"res://art/shaders/worker_far.gdshader",
+		"res://art/shaders/worker_wheel.gdshader",
+		"res://robots/worker_tool.gdshader"
+	],
 	"materials": [
+		{
+			"ao_enabled": true,
+			"cull_mode": 2.0,
+			"metallic_texture_channel": 2.0,
+			"normal_enabled": true,
+			"roughness_texture_channel": 1.0,
+			"texture_filter": 5.0
+		},
+		{
+			"ao_enabled": true,
+			"metallic_texture_channel": 2.0,
+			"normal_enabled": true,
+			"roughness_texture_channel": 1.0,
+			"texture_filter": 5.0,
+			"uv1_triplanar": true
+		},
+		{
+			"backlight_enabled": true,
+			"cull_mode": 2.0,
+			"diffuse_mode": 2.0,
+			"vertex_color_use_as_albedo": true
+		},
+		{
+			"backlight_enabled": true,
+			"cull_mode": 2.0,
+			"rim_enabled": true
+		},
+		{
+			"billboard_keep_scale": true,
+			"billboard_mode": 1.0,
+			"blend_mode": 1.0,
+			"disable_fog": true,
+			"shading_mode": 0.0,
+			"transparency": 1.0
+		},
+		{
+			"billboard_keep_scale": true,
+			"billboard_mode": 1.0,
+			"blend_mode": 1.0,
+			"shading_mode": 0.0,
+			"transparency": 1.0,
+			"vertex_color_use_as_albedo": true
+		},
+		{
+			"billboard_keep_scale": true,
+			"billboard_mode": 1.0,
+			"blend_mode": 1.0,
+			"shading_mode": 0.0,
+			"transparency": 1.0
+		},
+		{
+			"billboard_keep_scale": true,
+			"billboard_mode": 1.0,
+			"cull_mode": 2.0,
+			"fixed_size": true,
+			"no_depth_test": true,
+			"shading_mode": 0.0,
+			"transparency": 1.0,
+			"vertex_color_is_srgb": true,
+			"vertex_color_use_as_albedo": true
+		},
+		{
+			"billboard_keep_scale": true,
+			"billboard_mode": 1.0,
+			"cull_mode": 2.0,
+			"no_depth_test": true,
+			"shading_mode": 0.0,
+			"transparency": 1.0,
+			"vertex_color_is_srgb": true,
+			"vertex_color_use_as_albedo": true
+		},
+		{
+			"billboard_keep_scale": true,
+			"billboard_mode": 1.0,
+			"shading_mode": 0.0,
+			"transparency": 1.0,
+			"vertex_color_use_as_albedo": true
+		},
+		{
+			"billboard_keep_scale": true,
+			"billboard_mode": 2.0,
+			"cull_mode": 2.0,
+			"shading_mode": 0.0,
+			"transparency": 1.0,
+			"vertex_color_is_srgb": true,
+			"vertex_color_use_as_albedo": true
+		},
+		{
+			"billboard_keep_scale": true,
+			"billboard_mode": 3.0,
+			"cull_mode": 2.0,
+			"distance_fade_mode": 1.0,
+			"shading_mode": 0.0,
+			"transparency": 1.0
+		},
+		{
+			"billboard_mode": 3.0,
+			"disable_receive_shadows": true,
+			"shading_mode": 0.0,
+			"transparency": 1.0,
+			"vertex_color_use_as_albedo": true
+		},
+		{
+			"billboard_mode": 3.0,
+			"shading_mode": 0.0
+		},
+		{
+			"blend_mode": 1.0,
+			"cull_mode": 2.0,
+			"disable_fog": true,
+			"shading_mode": 0.0,
+			"transparency": 1.0
+		},
+		{
+			"blend_mode": 1.0,
+			"cull_mode": 2.0,
+			"shading_mode": 0.0,
+			"transparency": 1.0
+		},
+		{
+			"blend_mode": 1.0,
+			"disable_fog": true,
+			"shading_mode": 0.0,
+			"transparency": 1.0
+		},
+		{
+			"blend_mode": 1.0,
+			"shading_mode": 0.0,
+			"transparency": 1.0
+		},
+		{
+			"clearcoat_enabled": true,
+			"cull_mode": 2.0
+		},
+		{
+			"clearcoat_enabled": true,
+			"emission_enabled": true,
+			"vertex_color_is_srgb": true,
+			"vertex_color_use_as_albedo": true
+		},
+		{
+			"clearcoat_enabled": true,
+			"emission_enabled": true
+		},
+		{
+			"clearcoat_enabled": true
+		},
+		{
+			"cull_mode": 2.0,
+			"diffuse_mode": 2.0,
+			"normal_enabled": true,
+			"texture_filter": 5.0,
+			"uv1_triplanar": true,
+			"vertex_color_use_as_albedo": true
+		},
+		{
+			"cull_mode": 2.0,
+			"emission_enabled": true,
+			"transparency": 1.0
+		},
+		{
+			"cull_mode": 2.0,
+			"emission_enabled": true
+		},
+		{
+			"cull_mode": 2.0,
+			"emission_operator": 1.0,
+			"metallic_texture_channel": 2.0,
+			"normal_enabled": true,
+			"roughness_texture_channel": 1.0
+		},
+		{
+			"cull_mode": 2.0,
+			"metallic_texture_channel": 2.0,
+			"normal_enabled": true,
+			"roughness_texture_channel": 1.0,
+			"texture_filter": 5.0,
+			"transparency": 4.0
+		},
+		{
+			"cull_mode": 2.0,
+			"metallic_texture_channel": 2.0,
+			"normal_enabled": true,
+			"roughness_texture_channel": 1.0,
+			"texture_filter": 5.0
+		},
+		{
+			"cull_mode": 2.0,
+			"metallic_texture_channel": 2.0,
+			"normal_enabled": true,
+			"roughness_texture_channel": 1.0,
+			"transparency": 1.0
+		},
+		{
+			"cull_mode": 2.0,
+			"metallic_texture_channel": 2.0,
+			"normal_enabled": true,
+			"roughness_texture_channel": 1.0,
+			"transparency": 2.0
+		},
+		{
+			"cull_mode": 2.0,
+			"metallic_texture_channel": 2.0,
+			"normal_enabled": true,
+			"roughness_texture_channel": 1.0,
+			"transparency": 4.0
+		},
+		{
+			"cull_mode": 2.0,
+			"metallic_texture_channel": 2.0,
+			"normal_enabled": true,
+			"roughness_texture_channel": 1.0
+		},
+		{
+			"cull_mode": 2.0,
+			"metallic_texture_channel": 2.0,
+			"roughness_texture_channel": 1.0,
+			"transparency": 2.0
+		},
+		{
+			"cull_mode": 2.0,
+			"shading_mode": 0.0,
+			"transparency": 1.0,
+			"vertex_color_is_srgb": true,
+			"vertex_color_use_as_albedo": true
+		},
+		{
+			"cull_mode": 2.0,
+			"shading_mode": 0.0,
+			"transparency": 1.0
+		},
+		{
+			"cull_mode": 2.0,
+			"transparency": 1.0,
+			"vertex_color_is_srgb": true,
+			"vertex_color_use_as_albedo": true
+		},
+		{
+			"cull_mode": 2.0,
+			"uv1_triplanar": true,
+			"uv1_world_triplanar": true,
+			"vertex_color_is_srgb": true,
+			"vertex_color_use_as_albedo": true
+		},
+		{
+			"cull_mode": 2.0,
+			"vertex_color_is_srgb": true,
+			"vertex_color_use_as_albedo": true
+		},
+		{
+			"cull_mode": 2.0,
+			"vertex_color_use_as_albedo": true
+		},
+		{
+			"cull_mode": 2.0
+		},
+		{
+			"emission_enabled": true
+		},
+		{
+			"metallic_texture_channel": 2.0,
+			"normal_enabled": true,
+			"roughness_texture_channel": 1.0
+		},
+		{
+			"normal_enabled": true,
+			"uv1_triplanar": true
+		},
+		{
+			"rim_enabled": true
+		},
+		{
+			"shading_mode": 0.0,
+			"transparency": 1.0,
+			"vertex_color_is_srgb": true,
+			"vertex_color_use_as_albedo": true
+		},
+		{
+			"shading_mode": 0.0,
+			"transparency": 1.0
+		},
+		{
+			"shading_mode": 0.0
+		},
+		{
+			"texture_filter": 5.0,
+			"transparency": 2.0
+		},
+		{
+			"transparency": 1.0
+		},
+		{
+			"transparency": 2.0
+		},
+		{
+			"transparency": 4.0,
+			"vertex_color_is_srgb": true,
+			"vertex_color_use_as_albedo": true
+		},
+		{
+			"uv1_triplanar": true
+		},
+		{
+			"vertex_color_is_srgb": true,
+			"vertex_color_use_as_albedo": true
+		},
+		{
+			"vertex_color_use_as_albedo": true
+		},
+		{}
+	],
+	"shaders": [
+		"res://art/kit/kit_surface.gdshader",
+		"res://art/kit/kit_trim.gdshader",
+		"res://art/models/outpost/outpost_pad.gdshader",
+		"res://art/shaders/building_city.gdshader",
+		"res://art/shaders/building_ivy.gdshader",
+		"res://art/shaders/deco.gdshader",
+		"res://art/shaders/fabric.gdshader",
+		"res://art/shaders/hero_paint.gdshader",
+		"res://art/shaders/junk_far.gdshader",
+		"res://art/shaders/junk_piece.gdshader",
+		"res://art/shaders/lamp_pool.gdshader",
+		"res://art/shaders/light_seam.gdshader",
+		"res://art/shaders/litter_carpet.gdshader",
+		"res://art/shaders/litter_item.gdshader",
+		"res://art/shaders/mural.gdshader",
+		"res://art/shaders/neon.gdshader",
+		"res://art/shaders/parked_vehicles.gdshader",
+		"res://art/shaders/pickup_fx.gdshader",
+		"res://art/shaders/pickup_glow.gdshader",
+		"res://art/shaders/pod_cloth.gdshader",
+		"res://art/shaders/pod_paint.gdshader",
+		"res://art/shaders/puddle.gdshader",
+		"res://art/shaders/quay_props.gdshader",
+		"res://art/shaders/road_paint.gdshader",
+		"res://art/shaders/salvage_models.gdshader",
+		"res://art/shaders/smoke_plume.gdshader",
+		"res://art/shaders/street_glass.gdshader",
+		"res://art/shaders/sun_disc.gdshader",
+		"res://art/shaders/town_road.gdshader",
+		"res://art/shaders/tractor_beam.gdshader",
+		"res://art/shaders/vault_panel.gdshader",
+		"res://art/shaders/worn_metal.gdshader",
+		"res://planet/sites/mirror_water.gdshader",
+		"res://planet/sphere/sphere_ground.gdshader",
+		"res://planet/sphere/sphere_shell.gdshader",
+		"res://plants/flora.gdshader",
+		"res://player/lumi_hatch.gdshader",
+		"res://player/lumi_plume.gdshader",
+		"res://player/lumi_vent.gdshader",
+		"res://player/lumi_visor.gdshader",
+		"res://systems/glim/glim_display.gdshader",
+		"res://systems/glim/glim_enamel.gdshader",
+		"res://systems/glim/glim_lift.gdshader"
+	],
+	"title_codes": [],
+	"title_materials": [
 		{
 			"ao_enabled": true,
 			"metallic_texture_channel": 2,
@@ -9,159 +481,44 @@
 			"uv1_triplanar": true
 		},
 		{
-			"backlight_enabled": true,
-			"cull_mode": 2,
-			"diffuse_mode": 2,
-			"vertex_color_use_as_albedo": true
-		},
-		{
-			"backlight_enabled": true,
-			"vertex_color_use_as_albedo": true
-		},
-		{
-			"billboard_keep_scale": true,
-			"billboard_mode": 1,
-			"blend_mode": 1,
-			"disable_fog": true,
-			"shading_mode": 0,
-			"transparency": 1
-		},
-		{
-			"billboard_keep_scale": true,
-			"billboard_mode": 1,
-			"blend_mode": 1,
-			"shading_mode": 0,
-			"transparency": 1,
-			"vertex_color_use_as_albedo": true
-		},
-		{
-			"billboard_keep_scale": true,
-			"billboard_mode": 1,
-			"blend_mode": 1,
-			"shading_mode": 0,
-			"transparency": 1
-		},
-		{
-			"billboard_keep_scale": true,
-			"billboard_mode": 1,
-			"depth_draw_mode": 2,
-			"shading_mode": 0,
-			"transparency": 1,
-			"vertex_color_use_as_albedo": true
-		},
-		{
-			"billboard_keep_scale": true,
-			"billboard_mode": 1,
-			"shading_mode": 0,
-			"transparency": 1,
-			"vertex_color_use_as_albedo": true
-		},
-		{
-			"billboard_keep_scale": true,
-			"billboard_mode": 3,
-			"cull_mode": 2,
-			"distance_fade_mode": 1,
-			"shading_mode": 0,
-			"transparency": 1
-		},
-		{
-			"billboard_mode": 3,
-			"disable_receive_shadows": true,
-			"shading_mode": 0,
-			"transparency": 1,
-			"vertex_color_use_as_albedo": true
-		},
-		{
-			"billboard_mode": 3,
-			"shading_mode": 0
-		},
-		{
-			"blend_mode": 1,
-			"cull_mode": 2,
-			"disable_fog": true,
-			"shading_mode": 0,
-			"transparency": 1
-		},
-		{
-			"blend_mode": 1,
-			"cull_mode": 2,
-			"shading_mode": 0,
-			"transparency": 1
-		},
-		{
-			"blend_mode": 1,
-			"cull_mode": 2,
-			"shading_mode": 0
-		},
-		{
-			"blend_mode": 1,
-			"disable_fog": true,
-			"shading_mode": 0,
-			"transparency": 1
-		},
-		{
-			"blend_mode": 1,
-			"disable_fog": true,
-			"shading_mode": 0
-		},
-		{
-			"blend_mode": 1,
-			"disable_receive_shadows": true,
-			"shading_mode": 0,
-			"transparency": 1
-		},
-		{
-			"blend_mode": 1,
-			"shading_mode": 0,
-			"transparency": 1
-		},
-		{
-			"clearcoat_enabled": true,
-			"cull_mode": 2
-		},
-		{
-			"clearcoat_enabled": true,
-			"emission_enabled": true,
-			"rim_enabled": true
-		},
-		{
-			"clearcoat_enabled": true,
-			"emission_enabled": true
-		},
-		{
-			"clearcoat_enabled": true,
-			"transparency": 1
-		},
-		{
-			"clearcoat_enabled": true,
-			"vertex_color_use_as_albedo": true
-		},
-		{
-			"clearcoat_enabled": true
-		},
-		{
-			"cull_mode": 1,
-			"shading_mode": 0,
-			"transparency": 1
-		},
-		{
-			"cull_mode": 2,
-			"emission_enabled": true
-		},
-		{
-			"cull_mode": 2,
-			"metallic_texture_channel": 2,
-			"normal_enabled": true,
-			"roughness_texture_channel": 1,
-			"texture_filter": 5,
-			"transparency": 4
-		},
-		{
-			"cull_mode": 2,
+			"ao_enabled": true,
 			"metallic_texture_channel": 2,
 			"normal_enabled": true,
 			"roughness_texture_channel": 1,
 			"texture_filter": 5
+		},
+		{
+			"billboard_mode": 3,
+			"disable_receive_shadows": true,
+			"shading_mode": 0,
+			"transparency": 1,
+			"vertex_color_use_as_albedo": true
+		},
+		{
+			"blend_mode": 1,
+			"cull_mode": 2,
+			"disable_fog": true,
+			"shading_mode": 0,
+			"transparency": 1
+		},
+		{
+			"blend_mode": 1,
+			"disable_fog": true,
+			"shading_mode": 0,
+			"transparency": 1
+		},
+		{
+			"blend_mode": 1,
+			"shading_mode": 0,
+			"transparency": 1
+		},
+		{
+			"clearcoat_enabled": true,
+			"emission_enabled": true
+		},
+		{
+			"cull_mode": 2,
+			"emission_enabled": true
 		},
 		{
 			"cull_mode": 2,
@@ -199,70 +556,30 @@
 		{
 			"cull_mode": 2,
 			"shading_mode": 0,
-			"transparency": 1
-		},
-		{
-			"cull_mode": 2,
-			"shading_mode": 0
-		},
-		{
-			"cull_mode": 2,
-			"transparency": 1
-		},
-		{
-			"cull_mode": 2,
-			"uv1_triplanar": true,
-			"uv1_world_triplanar": true,
+			"transparency": 1,
 			"vertex_color_is_srgb": true,
-			"vertex_color_use_as_albedo": true
-		},
-		{
-			"cull_mode": 2,
-			"vertex_color_is_srgb": true,
-			"vertex_color_use_as_albedo": true
-		},
-		{
-			"cull_mode": 2,
 			"vertex_color_use_as_albedo": true
 		},
 		{
 			"cull_mode": 2
 		},
 		{
-			"emission_enabled": true,
-			"transparency": 1
-		},
-		{
-			"emission_enabled": true,
-			"vertex_color_use_as_albedo": true
-		},
-		{
 			"emission_enabled": true
 		},
 		{
-			"normal_enabled": true,
-			"uv1_triplanar": true
-		},
-		{
 			"shading_mode": 0,
 			"transparency": 1
-		},
-		{
-			"shading_mode": 0,
-			"vertex_color_use_as_albedo": true
 		},
 		{
 			"shading_mode": 0
 		},
 		{
-			"texture_filter": 5,
-			"transparency": 2
-		},
-		{
 			"transparency": 1
 		},
 		{
-			"transparency": 2
+			"transparency": 4,
+			"vertex_color_is_srgb": true,
+			"vertex_color_use_as_albedo": true
 		},
 		{
 			"uv1_triplanar": true
@@ -276,58 +593,19 @@
 		},
 		{}
 	],
-	"shaders": [
+	"title_shaders": [
 		"res://art/kit/kit_surface.gdshader",
 		"res://art/kit/kit_trim.gdshader",
-		"res://art/models/outpost/outpost_pad.gdshader",
-		"res://art/shaders/ark_dome.gdshader",
-		"res://art/shaders/ark_hull.gdshader",
-		"res://art/shaders/building_city.gdshader",
-		"res://art/shaders/building_ivy.gdshader",
-		"res://art/shaders/deco.gdshader",
-		"res://art/shaders/fabric.gdshader",
-		"res://art/shaders/fauna.gdshader",
-		"res://art/shaders/fauna_eye.gdshader",
-		"res://art/shaders/fauna_fur.gdshader",
 		"res://art/shaders/hero_paint.gdshader",
-		"res://art/shaders/hologram.gdshader",
-		"res://art/shaders/junk_far.gdshader",
-		"res://art/shaders/junk_piece.gdshader",
-		"res://art/shaders/lamp_pool.gdshader",
-		"res://art/shaders/light_seam.gdshader",
-		"res://art/shaders/litter_carpet.gdshader",
-		"res://art/shaders/litter_item.gdshader",
-		"res://art/shaders/mural.gdshader",
-		"res://art/shaders/neon.gdshader",
-		"res://art/shaders/parked_vehicles.gdshader",
-		"res://art/shaders/pickup_fx.gdshader",
-		"res://art/shaders/pickup_glow.gdshader",
 		"res://art/shaders/pod_cloth.gdshader",
 		"res://art/shaders/pod_paint.gdshader",
-		"res://art/shaders/puddle.gdshader",
-		"res://art/shaders/quay_props.gdshader",
-		"res://art/shaders/road_paint.gdshader",
-		"res://art/shaders/salvage_models.gdshader",
 		"res://art/shaders/smoke_plume.gdshader",
-		"res://art/shaders/space_atmosphere.gdshader",
-		"res://art/shaders/space_planet.gdshader",
-		"res://art/shaders/street_glass.gdshader",
-		"res://art/shaders/sun_disc.gdshader",
-		"res://art/shaders/town_road.gdshader",
-		"res://art/shaders/town_turf.gdshader",
 		"res://art/shaders/tractor_beam.gdshader",
 		"res://art/shaders/vault_panel.gdshader",
-		"res://art/shaders/worker_far.gdshader",
-		"res://art/shaders/worker_wheel.gdshader",
-		"res://art/shaders/worn_metal.gdshader",
-		"res://planet/sphere/sphere_ground.gdshader",
-		"res://planet/sphere/sphere_shell.gdshader",
-		"res://plants/flora.gdshader",
 		"res://player/lumi_hatch.gdshader",
 		"res://player/lumi_plume.gdshader",
 		"res://player/lumi_vent.gdshader",
 		"res://player/lumi_visor.gdshader",
-		"res://robots/worker_tool.gdshader",
 		"res://systems/glim/glim_display.gdshader",
 		"res://systems/glim/glim_enamel.gdshader",
 		"res://systems/glim/glim_lift.gdshader"

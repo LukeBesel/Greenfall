@@ -31,6 +31,7 @@ var _save: Dictionary = {}
 ## Intro fade start (wall clock: the first frames can be very slow while shaders compile, and
 ## engine delta is clamped then, so a tween could still be dark seconds later).
 var _intro_ms: int = -1
+var building: bool = false  # a first launch compiles the title's shaders first; the loader waits (ui/loading_screen.gd)
 
 
 func _ready() -> void:
@@ -55,8 +56,13 @@ func _ready() -> void:
 	if DevHooks.has("menu-long-save"):  # [v8ui] the longest Continue line (ui audit, title shots)
 		_save = long_save()
 	Tunes.setup_title(_save)  # [tunes] a random song (the synth score if there are no files)
+	building = true
+	process_mode = Node.PROCESS_MODE_DISABLED  # nothing to move or press yet
+	await ShaderPreheat.title()
+	process_mode = Node.PROCESS_MODE_INHERIT
 	_build_stage()
 	_build_ui()
+	building = false
 
 
 # --- 3D stage -------------------------------------------------------------------------
@@ -102,6 +108,7 @@ func _build_stage() -> void:
 	var we := WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
+	env.set_meta("no_sdfgi", true)  # SDFGI made the first launch build a second, larger set of every shader: 67 s more
 	Settings.apply_render_quality(env, get_viewport())
 	env.fog_density = 1.0
 	env.ambient_light_energy *= 0.8
