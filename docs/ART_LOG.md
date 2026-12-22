@@ -4,7 +4,7 @@
 
 ## Landing yard · slots 46–50
 
-### 47 · Bot Bay · READY FOR REVIEW
+### 47 · Bot Bay · APPROVED
 
 [Model](../assets/yard/bot_bay.glb) · [Follow camera](bakeoff/codex/production/bay47_game.jpg) · [Rollout detail](bakeoff/codex/production/bay47_rollout.jpg) · [Side and rear](bakeoff/codex/production/bay47_workshop.jpg) · [Distance comparison](bakeoff/codex/production/bay47_range.jpg) · [Sources and sockets](bakeoff/codex/checkpoint/bay/README.md)
 
@@ -16,7 +16,7 @@ I checked the empty and powered workshop, both exit directions and the far mesh 
 
 **Handoff after 46** — The lead approved slots 1–40. The five helpers and this workbench are ready for review. The [Bot Bay](bakeoff/codex/checkpoint/bay/README.md) and [five incinerator tiers](bakeoff/codex/checkpoint/incinerator/README.md) have geometry but still need materials, validation and in-game checks. The charger and signal tower have mesh studies, with export, socket and light tests still to do. The [building studies](bakeoff/codex/checkpoint/README.md) need finished materials and field tests. Nature, decals and model icons follow the remaining buildings and stations. Lumi and Juno are unchanged.
 
-### 46 · Settlers’ workbench · READY FOR REVIEW
+### 46 · Settlers’ workbench · APPROVED
 
 [Model](../assets/yard/workbench.glb) · [Before and after repair](bakeoff/codex/production/workbench46_game.jpg) · [Tools, cabinet and lamps](bakeoff/codex/production/workbench46_detail.jpg) · [Distance check](bakeoff/codex/production/workbench46_range.jpg)
 
@@ -233,11 +233,11 @@ The donor bonnet has a faded double stripe on one half and a riveted repair on t
 
 | Job | Body library | Near, assembled¹ | Far | Gameplay | Status |
 |---|---|---:|---:|---|---|
-| Seedling | [seedling.glb](../assets/helpers/seedling.glb) · 4,092 stored | 10,482 / 11,032 / 11,130 / 13,290 | 572 / 596 | [Verdance](bakeoff/codex/production/seedling41_lane.jpg) · [Detail](bakeoff/codex/production/seedling41_shop.jpg) | READY FOR REVIEW |
-| Drip | [drip.glb](../assets/helpers/drip.glb) · 15,272 stored | 10,532 / 11,002 / 11,208 / 13,556 | 572 / 596 | [Verdance](bakeoff/codex/production/drip42_lane.jpg) · [Detail](bakeoff/codex/production/drip42_shop.jpg) | READY FOR REVIEW |
-| Parts Finder | [finder.glb](../assets/helpers/finder.glb) · 4,286 stored | 10,428 / 10,978 / 11,076 / 13,236 | 572 / 596 | [Verdance](bakeoff/codex/production/finder43_lane.jpg) · [Detail](bakeoff/codex/production/finder43_shop.jpg) | READY FOR REVIEW |
-| Multibot | [multibot.glb](../assets/helpers/multibot.glb) · 4,246 stored | 10,772 / 11,322 / 11,420 / 13,580 | 572 / 596 | [Verdance](bakeoff/codex/production/multibot44_lane.jpg) · [Detail](bakeoff/codex/production/multibot44_shop.jpg) | READY FOR REVIEW |
-| Skimmer | [skimmer.glb](../assets/helpers/skimmer.glb) · 11,820 stored | 8,894 / 9,438 / 8,918 / 9,002 | 632 / 640 | [Verdance](bakeoff/codex/production/skimmer45_lake.jpg) · [Catch](bakeoff/codex/production/skimmer45_catch.jpg) | READY FOR REVIEW |
+| Seedling | [seedling.glb](../assets/helpers/seedling.glb) · 4,092 stored | 10,482 / 11,032 / 11,130 / 13,290 | 572 / 596 | [Verdance](bakeoff/codex/production/seedling41_lane.jpg) · [Detail](bakeoff/codex/production/seedling41_shop.jpg) | APPROVED |
+| Drip | [drip.glb](../assets/helpers/drip.glb) · 15,272 stored | 10,532 / 11,002 / 11,208 / 13,556 | 572 / 596 | [Verdance](bakeoff/codex/production/drip42_lane.jpg) · [Detail](bakeoff/codex/production/drip42_shop.jpg) | APPROVED |
+| Parts Finder | [finder.glb](../assets/helpers/finder.glb) · 4,286 stored | 10,428 / 10,978 / 11,076 / 13,236 | 572 / 596 | [Verdance](bakeoff/codex/production/finder43_lane.jpg) · [Detail](bakeoff/codex/production/finder43_shop.jpg) | APPROVED |
+| Multibot | [multibot.glb](../assets/helpers/multibot.glb) · 4,246 stored | 10,772 / 11,322 / 11,420 / 13,580 | 572 / 596 | [Verdance](bakeoff/codex/production/multibot44_lane.jpg) · [Detail](bakeoff/codex/production/multibot44_shop.jpg) | APPROVED |
+| Skimmer | [skimmer.glb](../assets/helpers/skimmer.glb) · 11,820 stored | 8,894 / 9,438 / 8,918 / 9,002 | 632 / 640 | [Verdance](bakeoff/codex/production/skimmer45_lake.jpg) · [Catch](bakeoff/codex/production/skimmer45_catch.jpg) | APPROVED |
 
 ¹ Restored, Salvage, Modern, Hover. Same open-eye counting method as Scoopie. All these helpers reuse its 2,048² crew colour, normal and ORM atlas. The game shots are crops at native resolution from a live Verdance session with the proposed meshes temporarily attached to the existing rigs. I checked the regular follow camera at 62° vertical, 7.25 m arm and −0.27 rad pitch. The lead still has to connect the art.
 
