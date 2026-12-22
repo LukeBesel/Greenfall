@@ -690,11 +690,19 @@ static func _find_marks() -> Node:
 # --- hex10 / hex20: Lumi cleans one, the Scoopies another --------------------------------------
 
 static func _part_hex10() -> void:
-	await _hex_goal("hex10", 10)
+	await _hex_goal("hex10", _hex_target("hex10"))
 
 
 static func _part_hex20() -> void:
-	await _hex_goal("hex20", 20)
+	await _hex_goal("hex20", _hex_target("hex20"))
+
+
+## How many hexes a step of the card asks for (data/objectives.json).
+static func _hex_target(id: String) -> int:
+	for d: Dictionary in ob.chain:
+		if str(d.get("id", "")) == id:
+			return int(d.get("target", 0))
+	return 0
 
 
 static func _hex_goal(id: String, goal: int) -> void:
@@ -1149,9 +1157,9 @@ static func _part_shuttle() -> void:
 	# The state before: no rocket was ever built or flown, WREN has not asked for one.
 	# [v10pace] Base 2 comes right before the shuttle: step back to an unfinished step before it so
 	# the walk step has not started yet (it is what sets shuttle_plans). [v13goals] The map step
-	# is gone: "Clean 10 hexes" one short (the count is put back before the shuttle step).
+	# is gone: the "hex10" step one hex short (the count is put back before the shuttle step).
 	var hexes_real: float = float(GameState.stats.get("hexes_cleaned", 0.0))
-	GameState.stats["hexes_cleaned"] = 9.0
+	GameState.stats["hexes_cleaned"] = float(_hex_target("hex10") - 1)
 	await _goto("hex10")
 	GameState.flags.erase("shuttle_plans")
 	await tree.create_timer(1.0).timeout
@@ -1170,7 +1178,7 @@ static func _part_shuttle() -> void:
 	# (11 Dec) Bellford: the river crosses the town, so the step starts with the home bank and the
 	# Wend Bridge (tools/walk_bellford.gd plays that). The walk is on the card once they are done.
 	if Bellford.crossing_due():
-		_check(str(ob.current().get("id", "")) == "wend_approach" and c[0] == "Clean the west bank" and c[3].contains("/ 100"), "shuttle: the west bank and the bridge come first (%s)" % str(c))
+		_check(str(ob.current().get("id", "")) == "wend_approach" and c[0] == "Clean the west bank" and c[3].contains("/ %d" % int(Bellford.cfgv("starter", {}).get("west_blocks", 0))), "shuttle: the west bank and the bridge come first (%s)" % str(c))
 		_check(ob.waypoint_target() == null or not Bellford.on_east(ob.waypoint_target() as Vector3), "shuttle: until then the beam stays on Lumi's bank")
 		WalkBellford.stage_route()
 		await _goto("hub_fly_2")
