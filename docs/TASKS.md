@@ -11,6 +11,12 @@
 
 **Exact next step:** merge the running helpers as they report: first launch of the exported app (systems/shader_preheat.gd), pacing (data prices, docs/PACING.md), art slots 11 to 30 in streets and piles, scrap beetles, painted orders, controls and river loads. Then the full test suite, a new macOS build with a timed first launch, and speed (steady 60 FPS).
 
+**Next feature after first launch, pacing and speed: visions on old TVs** (Lucas, 22 Dec: "Maybe rare tvs give you visions or flashbacks from history of what the planet use to be. not neccessarily human life either")
+- Build on what exists: story/tv_broadcast.gd (the rewatchable "Still Broadcasting" set in the yard), data/shards.json, the museum and the Codex. No second system.
+- First version, Verdance only: five rare TVs in dirty land and trash piles, seen by a flicker and heard by soft static before they are found. Lumi tunes one in and a vision of about 20 seconds plays: the real place as it was, then the static takes it back. Skippable, rewatchable in the Codex, saved.
+- What they show, oldest first, mostly not people: a shallow sea with drifting giants; a forest of tree-high ferns and herds; the first birds over the river; the Settlers' town on a summer evening; the last rocket leaving and the first litter blowing in. They must agree with docs/STORY_VERDANCE.md (the Settlers left 300 years ago; miners dug the world up).
+- Rare means one every 25 minutes or so on the way to the ending, never needed for progress. The set model comes from Codex's CRT monitor when it lands.
+
 **Done on 22 Dec**
 1. About 150 fixes from old branches; docs and folders tidied; Lumi and Juno stay as they are in the game (Lucas chose option A).
 2. Junk sounds by material. Trash piles: six kinds, four sizes, piece by piece (data/trash_piles.json).

@@ -399,3 +399,7 @@ Direction: the flat world's vibe is better, so build it into the round world: bu
 
       43 cards before, 34 after. WREN's briefing at the tower is two lines, not three (the tower was a burst: the brief and the next card's line), and the seed's burst (signal, tin, scene, water hint, sprout) is gone with the seed.
     - **Fast travel and bases:** see the v13goals hand-off in docs/archive/ROADMAP.md (what a base is for, why you fly, what you do there, how you get back, what the rocket screen says; what was fixed in text and what is left for the base helpers).
+
+## 22 December 2026: visions on old TVs
+
+"Maybe rare tvs give you visions or flashbacks from history of what the planet use to be. not neccessarily human life either" Planned in docs/TASKS.md, not built yet.
