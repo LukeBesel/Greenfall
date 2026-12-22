@@ -8,6 +8,7 @@ Recheck the lead’s current assets and mount points before export. The last che
 
 | Source folder | What to reopen | Status and integration |
 |---|---|---|
+| [mid](mid/README.md) | Worker light meshes, face sockets and eye bindings | Use the approved pivots. See the art log for status by role. |
 | [workbench](workbench/README.md) | Five near meshes plus five matching far meshes | Submitted in slot 46. Retain the repair animation. The source includes the revised far drawer pulls. |
 | [bay](bay/README.md) | Shell, pad, switched indicators and a far assembly | Submitted in slot 47. The source includes the raised plate, service hardware and lamp details. See the placement checks in the log. |
 | [incinerator](incinerator/README.md) | Twenty shared parts covering five chest drop-off tiers | Submitted in slot 48. Retain the live mouth, ram and intake events. See the tested lift path and light comparison. |

@@ -1,6 +1,18 @@
 # Art log
 
-**Next step** — Fit the entrance beside the display on the existing shop grid in slot 52. Check the threshold and the opening in both states and the join at Low. Check for review changes before staging.
+**Next step** — Finish the Haul Bug middle mesh handoff in slot 40M. Check the six wheel contacts and loaded bed against the same paired views. Then finish the other five workers and the beetle before shop entry 52.
+
+## Laptop meshes · slots 38–45
+
+### 39M · Scoopie · READY FOR REVIEW
+
+[Tool and drive](../assets/helpers/scoopie_mid.glb) · [Two face sizes](../assets/helpers/worker_faces_mid.glb) · [Eyes](../assets/helpers/worker_eyes_mid.glb) · [Mounts and sources](bakeoff/codex/checkpoint/mid/README.md)
+
+[Street](bakeoff/codex/production/crew39m_street.jpg) · [Rear](bakeoff/codex/production/crew39m_rear.jpg) · [Working](bakeoff/codex/production/crew39m_work.jpg) · [Distance](bakeoff/codex/production/crew39m_range.jpg) · [Detail](bakeoff/codex/production/crew39m_detail.jpg) · [Expressions](bakeoff/codex/production/crew39m_faces.jpg)
+
+Scoopie is on the left of Lumi in the chase view. Compare Near on the left with Mid on the right of each sheet. Restored, Salvage, Modern and Hover go from 8,824 / 9,374 / 9,472 / 11,632 to **2,222 / 2,286 / 2,456 / 2,520** active triangles with open eyes. The linkage still folds behind the cheeks and the bucket keeps its cutting teeth. The detail strip pairs Near above Mid for the first two finishes. Expression rows show open, happy, focus and sleepy.
+
+Inspected in Verdance with Godot 4.7.2, 62° and 7.25 m, with extra closer and distance views. The camera test assigned meshes privately. Lead still owns runtime selection and laptop timing. Keep the full and distant rigs, painter, tool overrides and collision. Use the shared 520 mm face, including both light rims. Swap the shape table on each eye so a blink or expression change stays at the selected level. All three libraries reuse the crew maps. Fresh import and glTF validation passed.
 
 ## Quayside replacements · slots 51–57
 
