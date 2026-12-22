@@ -9,7 +9,7 @@
 
 **In progress:** launch push with helpers, each on its own files.
 
-**Exact next step:** review and merge the three running helpers (speed round two, scripted walks, full playthrough to the ending), then the macOS build.
+**Exact next step:** merge the running helpers as they report: first launch of the exported app (systems/shader_preheat.gd), pacing (data prices, docs/PACING.md), art slots 11 to 30 in streets and piles, scrap beetles, painted orders, controls and river loads. Then the full test suite, a new macOS build with a timed first launch, and speed (steady 60 FPS).
 
 **Done on 22 Dec**
 1. About 150 fixes from old branches; docs and folders tidied; Lumi and Juno stay as they are in the game (Lucas chose option A).

@@ -37,7 +37,7 @@ func _ready() -> void:
 
 ## WREN and routine status share Lumi’s cyan. A tip or story cue gets a warm signal.
 static func accent(kind: String) -> Color:
-	return UITheme.GOLD if kind in ["hint", "tip", "story"] else TransmissionPanel.SIGNAL
+	return UITheme.GOLD if kind in ["hint", "tip", "story", "warn"] else TransmissionPanel.SIGNAL
 
 
 ## [v9d] A small picture for a toast (ui/step_icons.gd), from the line's English source when it
