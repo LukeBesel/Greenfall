@@ -1,6 +1,18 @@
 # Art log
 
-**Next step** — Fit the shop display bay to a live storefront in slot 51. Bake the shared building trim sheet, replace a matching wall section in a test copy, then compare ruined and overgrown at full, Low and far. Check the latest review status before staging another model.
+**Next step** — Fit the entrance beside the display on the existing shop grid in slot 52. Check the threshold and the opening in both states and the join at Low. Check for review changes before staging.
+
+## Quayside replacements · slots 51–57
+
+### 51 · Quay shop display · READY FOR REVIEW
+
+[Model](../assets/buildings/shop_window.glb) · [Street comparison](bakeoff/codex/production/window51_game.jpg) · [Joinery and damage](bakeoff/codex/production/window51_trim.jpg) · [Full and Low](bakeoff/codex/production/window51_low.jpg) · [Distance](bakeoff/codex/production/window51_range.jpg) · [Editable sources](bakeoff/codex/checkpoint/shop/README.md)
+
+One 3 m bay replaces the wall, the window insert and the ground plinth at the existing façade transform. The pivot is the right foot as seen from the street, +Y up, +Z out. Use one of `WindowRuined` or `WindowOvergrown`, with an optional `Low` or `Far` suffix. Full / Low / far triangles are **3,297 / 845 / 577** and **4,189 / 1,079 / 593**. The GLB stores 10,592 including the 12-triangle `Wall` proxy. Keep the existing gameplay collision when the wall is solid and omit the proxy.
+
+All seven planned modules share three 2,048² maps in [assets/buildings](../assets/buildings/). The GLB import binds `quay.tres` for the solid parts and `quay_glass.tres` for the single layer of glass. Keep both vertex tints, the window opacity and the supplied normals. Bypass the old material fade and automatic simplification for these meshes. I checked a fresh Godot import with the game's compression settings and verified the shared references. Khronos validation gave zero errors and warnings.
+
+I replaced those three draws in a private Verdance test at block (−1, 0), building seed 4041482507, bay 1. The first strip shows the original, broken glazing with crossed repairs, then the regrown ivy. The other comparisons show both states, full on the left and the cheaper mesh on the right. I inspected the 62° follow camera at 8.26 m and 18.07 m, with the existing sign, plants and market canopy in place. Low simplifies the individual arch joints. The far sash loses the fine glazing bars. These are art tests. The lead still owns the game swap.
 
 ## Landing yard · slots 46–50
 

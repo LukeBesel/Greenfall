@@ -32,3 +32,11 @@ Apartment pair shop_flat. Use one complete module per upper storey at multiples 
 | shop_room | 4183 / 558 | 4524 / 550 |
 | shop_walk | 3450 / 504 | 3960 / 524 |
 | shop_flat | 3385 / 523 | 4276 / 636 |
+
+## Game exports
+
+The original `_1` figures above describe an archived draft. The shipped sets below use `_0`, `_low` and `_far` in both states. Load just one mesh per placement. Positions are in metres. Each shares `quay.tres` for the opaque surface and, where needed, `quay_glass.tres` for glass. Use the supplied proxies directly, with both tint and normal strength unchanged. Bypass automatic mesh simplification and additional opacity fades. Keep one source of collision.
+
+| Module | Ruined full / Low / far | Overgrown full / Low / far |
+|---|---:|---:|
+| `shop_window` | 3,297 / 845 / 577 | 4,189 / 1,079 / 593 |
