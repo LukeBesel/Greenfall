@@ -152,6 +152,7 @@ static func _towns() -> bool:
 			fleet.crew.hub_bale_cashed.connect(report)
 			match order:
 				2:
+					Towns.before_walk = _depot_before_walk
 					await Towns._play(fleet)
 				3:
 					await Towns._gantry(fleet)
@@ -197,6 +198,24 @@ static func _plan_reserve(order: int) -> void:
 	for b: Dictionary in bills:
 		for k: String in b:
 			_reserve[k] = float(_reserve.get(k, 0.0)) + float(b[k])
+
+
+## Juno's offer (glim_guide "hub_fly_2/depot"): back over the bridge for the Depot when it is affordable.
+static func _depot_before_walk() -> void:
+	var hub := WalkOpening._w.get("hub") as Hub
+	var price: Dictionary = hub.level_def(3).get("cost", {})
+	if hub.level != 2 or not GameState.can_afford_all(price):
+		return
+	var need: Dictionary = GlimDirector.GuideVoice._crossing_budget(_fleet())
+	for key: String in price:
+		need[key] = float(need.get(key, 0)) + float(price[key])
+	if not GameState.can_afford_all(need):
+		print("%s the Depot waits: Garden Row comes first" % TAG)
+		return
+	if Bellford.on_east(WalkOpening._p.global_position):
+		await Towns._cross("west")
+	await _shop({"kind": "bench", "tab": "patch", "id": "hub_level", "price": price})
+	_ok("the Depot before the walk")
 
 
 ## Bellford's west bank, up to the bridge, with the home bench and Bot Bay in use.

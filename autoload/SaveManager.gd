@@ -270,7 +270,24 @@ static func _save_files(dir: String) -> Array[String]:
 	return out
 
 
+## What load_game has to tell the player about a damaged file. The HUD does not exist yet while a
+## save is read, so the line waits until the loading screen is gone.
+var damage_notice: String = ""
+var _notice_wait: float = 0.0
+const NOTICE_DELAY: float = 2.0
+
+
+func _tell_damage(delta: float) -> void:
+	if damage_notice == "" or loading():
+		return
+	_notice_wait -= delta
+	if _notice_wait <= 0.0:
+		EventBus.toast.emit(damage_notice, "story")
+		damage_notice = ""
+
+
 func _process(delta: float) -> void:
+	_tell_damage(delta)
 	if _write_task >= 0 and WorkerThreadPool.is_task_completed(_write_task):
 		finish_write()
 	_timer += delta
@@ -449,6 +466,7 @@ func load_game() -> bool:
 	# The newest copy that reads and has a save's shape: the file, then the .tmp a crash between
 	# the two renames leaves ([beat]), then the save before it (BACKUP_EXT).
 	var d: Dictionary = {}
+	var damaged := false
 	for ext: String in ["", ".tmp", BACKUP_EXT]:
 		if FileAccess.file_exists(path + ext):
 			d = read_dict(path + ext)
@@ -457,10 +475,16 @@ func load_game() -> bool:
 					DirAccess.rename_absolute(path + ext, path)
 				break
 			d = {}
-			if ext == "":
-				# Out of the way, so the next save never rotates the unreadable file over the good backup.
-				var kept := set_aside(path, path)  # [O126] never over an older .broken
-				push_warning("[save] %s could not be read: kept as %s, loading the copy before it if there is one" % [path, kept.get_file()])
+			damaged = true
+			# Out of the way, so no later save rotates over the good backup, or deletes an unreadable
+			# backup that may be partly recoverable. A half-written .tmp is left where it is.
+			if ext != ".tmp":
+				var kept := set_aside(path + ext, path)  # [O126] never over an older .broken
+				push_warning("[save] %s could not be read: kept as %s, loading the copy before it if there is one" % [path + ext, kept.get_file()])
+	if damaged:
+		damage_notice = tr("A save file was damaged and could not be opened. It is kept, and a new game has started.") if d.is_empty() \
+			else tr("A save file was damaged. The copy saved before it was loaded, and the damaged file is kept.")
+		_notice_wait = NOTICE_DELAY
 	if d.is_empty():
 		return false
 	if int(d.get("version", 0)) > GameState.SAVE_VERSION:
@@ -658,7 +682,19 @@ static func _read_copy(path: String, world: bool) -> Dictionary:
 	return {}
 
 
+## A compressed file ends with its magic word again. A half-written one does not, and reading it can
+## hand back stale memory that still parses, so it is refused before it is opened.
+static func whole_file(path: String) -> bool:
+	var f := FileAccess.open(path, FileAccess.READ)
+	if f == null or f.get_length() < 8:
+		return false
+	f.seek(f.get_length() - 4)
+	return f.get_buffer(4).get_string_from_ascii() == "GCPF"
+
+
 static func read_dict(path: String) -> Dictionary:
+	if not whole_file(path):
+		return {}
 	var f := FileAccess.open_compressed(path, FileAccess.READ, FileAccess.COMPRESSION_ZSTD)
 	if f == null:
 		return {}
