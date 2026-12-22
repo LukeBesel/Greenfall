@@ -59,8 +59,8 @@ never "nothing of Verdance's score on Ochre" "^\[music\].*planet=ochre theme=ver
 
 play ending --homecoming=3 --time-scale=4 --music-watch-quit=ending --quit-after=1700
 want "the ending plays the homecoming mood" "^\[music\].*mood=homecoming"
-want "the credits end" "^\[finale\] credits done"
-if awk '/^\[finale\] credits done/{done=1} done && /^\[music\]/{last=$0} END{exit !(done && last ~ /mood=(base|explore|night)/)}' "$log"; then
+want "the credits end" "^\[credits\] done"
+if awk '/^\[credits\] done/{done=1} done && /^\[music\]/{last=$0} END{exit !(done && last ~ /mood=(base|explore|night)/)}' "$log"; then
 	echo "[planet-music] PASS after the credits the planet's own music is back"
 else
 	echo "[planet-music] FAIL after the credits the mood is still the ending's"

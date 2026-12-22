@@ -43,7 +43,7 @@ if not m or int(m.group(1)) <= 0 or int(m.group(2)) <= 0:
 m = re.search(r"\[bench\] card shown: (\d+) labels, pause menu hint: (.+)", t)
 if not m or int(m.group(1)) < 18 or "F9" not in m.group(2):
     bad.append("the card or the pause menu's hint is missing")
-if not re.search(r"\[bench\] saved to \S+perf_report\.json", t):
+if not re.search(r"\[bench\] saved to .+perf_report\.json", t):
     bad.append("no report file")
 for b in bad:
     print("[check_bench] FAIL " + b)

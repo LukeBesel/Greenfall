@@ -27,6 +27,7 @@ const TAG: String = "[beam-audit]"
 const SETTLE_S: float = 0.9  # the card refreshes every 0.25 s; the beam fades in over 0.5 s
 ## The beam's shown point may move off a target that stands in a building or a collider
 ## (TargetReach.beacon_point) but must stay this close (m) to be "at" it.
+const TITLE_MAX_S: float = 15.0
 const SHOWN_NEAR_M: float = 12.0
 
 static var so: SliceOrbit
@@ -163,6 +164,15 @@ static func _goal(id: String) -> void:
 		if not arr.has(gid):
 			arr.append(gid)
 	arr.erase(id)
+	# (13 Dec) The starter challenges left over at Signal Heights wait until the bases' route is done
+	# (Goals.verdance_card_index): free play is when the card can show one.
+	var ids: Array = g.chain.map(func(d: Dictionary) -> String: return str(d["id"]))
+	var at: int = ids.find(id)
+	if at >= 0 and at < g._route_start and g._route_end != "":
+		if not arr.has(g._route_end):
+			arr.append(g._route_end)
+	elif at <= ids.find(g._route_end):
+		arr.erase(g._route_end)
 	GameState.flags["goals_done"] = arr
 	g.load_chain()
 	ob.changed.emit(ob.step)
@@ -332,6 +342,7 @@ static func _card_id() -> String:
 ## card: the id the card must show ("" = no card).
 static func _judge(tag: String, card: String, exp: Dictionary) -> void:
 	await _wait(SETTLE_S)
+	await _through_titles(tag)
 	await _through_cines(tag)
 	var got: String = _card_id()
 	if got != card:
@@ -397,6 +408,24 @@ static func _judge(tag: String, card: String, exp: Dictionary) -> void:
 	if nb != (0 if near else 1):
 		bad.append("%d beams showing" % nb)
 	_check(bad.is_empty(), tag, "%s: %s%s" % [what, _vstr(raw), ("  BAD: " + ", ".join(bad)) if not bad.is_empty() else ""])
+
+
+## A base's arrival (or restoration) title has the screen to itself for a few seconds: the HUD steps
+## aside and the marker with it (Waypoint._process, since 13 Dec). No beam through it, it has to end,
+## and the step is judged after it.
+static func _through_titles(tag: String) -> void:
+	var hud: HUD = w.get("hud") as HUD
+	if hud == null or not hud.all_held():
+		return
+	var worst: int = 0
+	var t: float = 0.0
+	while hud.all_held() and t < TITLE_MAX_S:
+		if t >= 1.0:  # after its first second (the beam fades out in a fifth of one)
+			worst = maxi(worst, _beams())
+		await _wait(0.25)
+		t += 0.25
+	_check(worst == 0 and not hud.all_held(), tag + " title", "no beam under the base's title, and the title ends (beams %d, waited %.1f s)" % [worst, t])
+	await _wait(SETTLE_S)
 
 
 ## A cinematic (a Bloom Core beat) owns the screen: no beam through it; the step is judged after.
@@ -526,12 +555,13 @@ static func _story_step(id: String) -> void:
 				await _reload_check(id)
 		"haul":
 			_rich()
-			await _judge(id + " plans not in", id, {"trash": true})
-			Research.grant(Research.robot_requirement("haulbug"))
-			if Research.robot_unlocked("haulbug"):
-				await _judge(id + " plans in", id, {"at": _bay(), "what": "Bot Bay", "r": 2.0})
-			else:
-				print("%s   haul: the Haul Bug plans could not be granted here (only the trash state checked)" % TAG)
+			# (13 Dec) The step asks for the plans itself (haul_requested): they come with it, no wait.
+			for k: int in 12:
+				if Research.robot_unlocked("haulbug"):
+					break
+				await _wait(0.25)
+			_check(Research.robot_unlocked("haulbug"), id, "the Haul Bug plans come with the step")
+			await _judge(id, id, {"at": _bay(), "what": "Bot Bay", "r": 2.0})
 		"map":
 			await _judge(id, id, {"none": true})
 		_:
@@ -598,6 +628,17 @@ static func _fly_step(id: String) -> void:
 		if str(d.get("id", "")) == id:
 			def = d
 	if not def.is_empty() and ob.walking(def):
+		# (11 Dec) Bellford's river: the home bank, the Wend Bridge and the east bank come before the walk.
+		if Bellford.crossing_due():
+			_broke()
+			await _judge(id + " west bank first", "wend_approach", {"trash": true})
+			_check(not (ob.waypoint_target() is Vector3) or not Bellford.on_east(ob.waypoint_target() as Vector3), id + " west bank first", "the beam stays on Lumi's bank")
+			WalkBellford.clear_for_test(Bellford.inst, "west", Bellford.inst.west_needed())
+			_rich()
+			await _judge(id + " bridge", "wend_repair", {"at": ob.step_target(ob.current()).get("pos", null), "what": "bridge controls", "r": 2.0})
+			_check(ob.waypoint_target() is Vector3 and (ob.waypoint_target() as Vector3).distance_to(Bellford.repair_spot()) < 80.0, id + " bridge", "the beam leads to the bridge")
+			WalkBellford.stage_route()
+			_at_home_spot()
 		_broke()
 		await _wait(SETTLE_S)
 		await _judge(id + " on foot", id, {"at": ob.walk_point(def), "what": "the base's pad", "r": 2.0})
@@ -737,6 +778,7 @@ static func _part_goals() -> void:
 	var g: Goals = ob.goals()
 	var n: int = 0
 	var folded: int = 0
+	await _route_first(g)
 	for i: int in g.chain.size():
 		var d: Dictionary = g.chain[i]
 		var id: String = str(d.get("id", ""))
@@ -764,6 +806,22 @@ static func _part_goals() -> void:
 	print("%s goals: %d judged, %d folded" % [TAG, n, folded])
 
 
+## With starter challenges still open the card goes straight on along the bases' route.
+static func _route_first(g: Goals) -> void:
+	if g._route_start <= 0:
+		_check(false, "route first", "the goal chain has no route start")
+		return
+	ob.step = ob.chain.size()
+	ob.revealed = true
+	GameState.flags["objective_step"] = ob.step
+	GameState.flags["goals_done"] = []
+	g.load_chain()
+	ob.changed.emit(ob.step)
+	_at_home_spot()
+	_rich()
+	await _judge("route first, starter goals open", str(g.chain[g._route_start]["id"]), {"at": _bench(), "what": "workbench", "r": 3.0})
+
+
 static func _goal_step(id: String, d: Dictionary) -> void:
 	var typ: String = str(d.get("type", "stat"))
 	var key: String = str(d.get("key", ""))
@@ -777,6 +835,8 @@ static func _goal_step(id: String, d: Dictionary) -> void:
 		await _judge(id + " short of the price", id, {"trash": true})
 		_rich()
 	await _judge(id, id, exp)
+	if key == "rocket_tier":  # what the goal leaves behind: without it the rocket is at its limit and the next flight's card rightly leads to the bench
+		GameState.flags["rocket_tier"] = maxi(RocketTiers.tier(), int(d.get("target", 1)))
 	# the base's own chain, as for the story's wakes (the last base's in the ending part: its wake opens the ending)
 	if key == "hubs_woken" and hp.site == 0 and HubPlan.restored_main(hp.planet) < HubPlan.main_total(hp.planet) - 1:
 		var nx: int = HubPlan.next_site(hp.planet)
