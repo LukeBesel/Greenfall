@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Finish the shared wheel, door and cracked glass detail on the reduced car and check all eleven levels. Ten pieces await review. Finish the fridge when a slot opens.
+**Next step** — Refresh the litter group views with the folded seal, hinged lid and raised tray bases. Ten pieces await review. Finish the fridge when a slot opens.
 
 ## Production art
 
@@ -72,7 +72,7 @@ Each Game view uses the Verdance camera at 7.25 m, −0.27 rad and 62° vertical
 
 **Field meshes, slots 28–30** — [Low](bakeoff/codex/production/frame30_low.jpg) · [Low detail](bakeoff/codex/production/frame30_low_detail.jpg) · [Low back](bakeoff/codex/production/frame30_low_back.jpg) · [Medium](bakeoff/codex/production/frame30_medium.jpg) · [High](bakeoff/codex/production/frame30_high.jpg) · [High detail](bakeoff/codex/production/frame30_high_detail.jpg) · [High back](bakeoff/codex/production/frame30_high_back.jpg)
 
-The revised Low models use 320 triangles each. The car keeps its broken side windows open and has a steel support behind the exposed brake. The trolley has separate forks and tyres. The washer keeps its recessed drum mouth, handle and six pressed ribs. The revised field meshes passed another 8,400-piece test across four settings. The landmark and full-detail models are unchanged.
+The revised Low models use 320 triangles each. The car keeps its broken side windows open and has a steel support behind the exposed brake. The trolley has separate forks and tyres. The washer keeps its recessed drum mouth, handle and six pressed ribs. The revised field meshes passed another 8,400-piece test across four settings. For the reduced car I baked the worn trim, door catches, broken windscreen and exposed brake from the full car into shared space on its 2K sheet. The ten-sided and eight-sided rear rims at 120 and 80 triangles retain the vent pattern. The landmark and full-detail models are unchanged.
 
 **Road contact, slots 28–30** — [Low at 26 m](bakeoff/codex/production/rest30_low_standing_far_range.jpg) · [High at 32 m](bakeoff/codex/production/rest30_high_standing_far_range.jpg) · [Far mesh detail](bakeoff/codex/production/reverse30_low_far_front_detail.jpg) · [Reverse](bakeoff/codex/production/reverse30_low_far_back_detail.jpg)
 
@@ -96,7 +96,7 @@ With 8,400 test pieces across 42 cells, the field and pile code passed 56 buffer
 
 | Asset | Path | Full + collision | Reduced triangles | Maps | Render | Known issues | Status |
 |---|---|---:|---|---|---|---|---|
-| Wrecked estate car | [car.glb](../assets/junk/car/car.glb) · [Mesh](../assets/junk/car/car.res) · [PBR](../assets/junk/car/car.tres) | 14,436 + 40 | 12000 / 5998 / 2600 / 698 / 496 / 320 / 240 / 180 / 120 / 80 | 2K | [Game](bakeoff/codex/production/car_game.jpg) · [Detail](bakeoff/codex/production/car_detail.jpg) · [Back](bakeoff/codex/production/car_back.jpg) | The door stays ajar and the stripped brake remains visible. Far meshes close the side windows and simplify the wheels. | READY FOR REVIEW |
+| Wrecked estate car | [car.glb](../assets/junk/car/car.glb) · [Mesh](../assets/junk/car/car.res) · [PBR](../assets/junk/car/car.tres) | 14,436 + 40 | 12000 / 5998 / 2600 / 698 / 496 / 320 / 240 / 180 / 120 / 80 | 2K | [Game](bakeoff/codex/production/car_game.jpg) · [Detail](bakeoff/codex/production/car_detail.jpg) · [Back](bakeoff/codex/production/car_back.jpg) | A separate door shows the belt stripe and recessed handle on [High](bakeoff/codex/production/car_high.jpg) and [Low](bakeoff/codex/production/car_lowdetail.jpg). The [far wheels](bakeoff/codex/production/car_fardetail.jpg) keep the rim holes. The far side windows close and the flat front tyre simplifies. | READY FOR REVIEW |
 | Shopping trolley | [cart.glb](../assets/junk/cart/cart.glb) · [Mesh](../assets/junk/cart/cart.res) · [PBR](../assets/junk/cart/cart.tres) | 14,572 + 16 | 12000 / 6000 / 2870 / 700 / 500 / 320 / 240 / 180 / 120 / 80 | 2K | [Game](bakeoff/codex/production/cart_game.jpg) · [Detail](bakeoff/codex/production/cart_detail.jpg) · [Back](bakeoff/codex/production/cart_back.jpg) | The stiffeners and orange seat now survive [Medium](bakeoff/codex/production/reverse30_medium_far_back_detail.jpg) and [Low on its side](bakeoff/codex/production/rest30_low_rest_far_detail.jpg). Distant casters are angular and the front grid drops out on Low. | READY FOR REVIEW |
 | Washing machine | [washer.glb](../assets/junk/washer/washer.glb) · [Mesh](../assets/junk/washer/washer.res) · [PBR](../assets/junk/washer/washer.tres) | 14,632 + 28 | 11996 / 5994 / 2838 / 680 / 490 / 320 / 228 / 164 / 120 / 80 | 2K | [Game](bakeoff/codex/production/washer_game.jpg) · [Detail](bakeoff/codex/production/washer_detail.jpg) · [Back](bakeoff/codex/production/washer_back.jpg) · [Scale](bakeoff/codex/production/scale_30.jpg) · [Group](bakeoff/codex/production/scale_30_detail.jpg) | Allow 1.08 m for the open door. Both [80](bakeoff/codex/production/washer_fardetail.jpg) and [120](bakeoff/codex/production/washer_far2.jpg) keep a recessed drum and ten-sided door. The drawer flattens at 80. | READY FOR REVIEW |
 
