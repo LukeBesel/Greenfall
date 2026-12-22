@@ -1,18 +1,18 @@
 # Art log
 
-**Next step** — Inspect the six existing Juno designs with the shell scuff pass and submit the material for review.
+**Next step** — Pack crushed can 01 onto the shared 2K litter atlas and inspect it in Godot at play distance.
 
 ## Production art
 
-Use the existing in-game characters. The comparison GLBs below are archived and should never be wired into play. The captures use live character classes in an isolated Godot test with the camera settings below. The lead still needs to bind the resources and check the complete Locker and expression cycles in play.
-
 | Asset | Path | Triangles | Textures | Render | Known issues | Status |
 |---|---|---:|---|---|---|---|
-| Lumi · six live looks | [Enamel](../assets/characters/lumi/enamel.tres) | unchanged | Existing paint shader | [Game](bakeoff/codex/production/lumi_game.png) · [Six looks](bakeoff/codex/production/lumi_detail.png) | Lead hookup pending | READY FOR REVIEW |
 
-### Integration
+## Closed character tests
 
-- Lumi — In PatchModel, copy only the 11 shader_parameter entries authored in enamel.tres onto the existing _mats["paint"] at creation. Retain the live shader instance, wear amount, mask, custom paint, eye materials, hat sockets and all transforms. Game view shows Aurora from behind.
+Keep both existing in-game rigs unchanged per the updated brief. No action for integration. Isolated Godot material studies on the live classes are archived here only. The comparison GLBs below are also retired.
+
+- Lumi — [Enamel preset](bakeoff/codex/production/enamel.tres) · [Six looks](bakeoff/codex/production/lumi_detail.png) · [Rear gameplay view](bakeoff/codex/production/lumi_game.png)
+- Juno — [Scuff overlay](bakeoff/codex/production/scuffs.tres) · [Six designs and selected hats](bakeoff/codex/production/juno_detail.png) · [Game](bakeoff/codex/production/juno_game.png)
 
 ## Archived face-off
 
