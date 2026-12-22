@@ -1,30 +1,76 @@
 extends Node3D
-## Optional open-country encounter. A beetle belongs to one dirty cell,
-## never owns any of its pieces, and cannot obstruct Lumi or the crew.
+## Optional open-country encounter: a small robot pest out in the dirty land of Verdance.
+## It belongs to one dirty hex (`cell`, its home and the key of its reward for good), never owns any
+## of that hex's pieces, and has no body, so it cannot obstruct Lumi, Juno or the crew.
+## When Lumi comes near it rears up, walks at him across hexes, bumps him (a small shove, a little
+## loose junk out of the chest), backs off, and goes home at the end of its leash, at a yard, a road
+## or water. Two tossed tins end it and it pays once, whatever happened to its hex meanwhile.
+## There is one node and so at most one beetle at a time. Numbers: data/scrap_beetles.json.
+## Saved in GameState.flags: scrap_beetle_<cell> (paid), beetle_fight (a fight under way, so
+## Continue brings it back) and beetle_spill (loose junk lying about).
 
-const RANGE_M := 18.0
-const MIN_YARD_M := 220.0
 const Settlement := preload("res://systems/settlement.gd")  # [x007] settlement receipts
-const REWARD := 5
-const TOSS_S := 0.45
 const ACCENT := Color("#ffbd48")
 const CYAN := Color("#50ffdf")
+const FIGHT := "beetle_fight"
+const SPILL := "beetle_spill"
+const SCAN_S := 0.75
+const STEER_S := 0.2
+const TURNS: Array[float] = [0.0, 0.55, -0.55, 1.1, -1.1, 1.7, -1.7]
+const STUCK_S := 2.0
+const RIDE_M := 0.57
+
+enum Mood { REST, NOTICE, HUNT, BACK, HOME }
+
+static var cfg: Dictionary = {}
+
 var sites: OrbitSites
 var lumi: Patch
 var cell := -1
 var hits := 0
+var mood := Mood.REST
+var bumps := 0
+var home := Vector3.ZERO
 var _clock := 0.0
 var _scan := 0.0
+var _wait := 0.0       # play time before the next beetle may turn up
 var _recover := 0.0
+var _mood_t := 0.0
+var _calm := 0.0       # leaves Lumi alone for this long
+var _stuck := 0.0
+var _steer := 0.0
+var _heading := Vector3.ZERO
+var _face := Vector3.ZERO
+var _gait := 0.0
+var _pace := 0.0       # how fast it walks right now (m/s)
+var _size := 0.0       # it unfolds when it turns up and folds away when it leaves
+var _leaving := false
 var _beetle: Node3D
 var _legs: Array[Node3D] = []
+var _feelers: Array[Node3D] = []
+var _eyes: Array[StandardMaterial3D] = []
 var _tip: Label3D
 var _tin: Node3D
 var _flight := -1.0
 var _from := Vector3.ZERO
+var _spills: Array[Dictionary] = []  # {type, vol, at, node, t: seconds of flight left (-1 = lying)}
+var _spill_scan := 0.0
+var _box: PhysicsShapeQueryParameters3D
+
+
+static func num(key: String) -> float:
+	return float(_cfg().get(key, 0.0))
+
+
+static func _cfg() -> Dictionary:
+	if cfg.is_empty():
+		cfg = Economy.read_json("res://data/scrap_beetles.json")
+	return cfg
 
 
 static func attach(owner_sites: OrbitSites, player: Patch) -> void:
+	if owner_sites.has_node("ScrapBeetles"):
+		return
 	var encounter := new()
 	encounter.name = "ScrapBeetles"
 	encounter.sites = owner_sites
@@ -47,44 +93,280 @@ static func arc(a: Vector3, b: Vector3, up: Vector3, t: float) -> Vector3:
 
 
 static func in_reach(offset: Vector3, forward: Vector3) -> bool:
-	return offset.length_squared() <= RANGE_M * RANGE_M and forward.dot(offset.normalized()) > 0.72
+	return offset.length() <= num("toss_range_m") and forward.dot(offset.normalized()) > 0.72
+
+
+func _ready() -> void:
+	_wait = num("first_wait_s")
+	_restore_spills()
+
+
+## Dev and tests: the next scan may bring a beetle.
+func skip_wait() -> void:
+	_wait = 0.0
+	_scan = 0.0
 
 
 func _physics_process(delta: float) -> void:
+	_scan -= delta
+	if cell < 0 and _scan > 0.0 and _spills.is_empty():
+		return
 	if not is_instance_valid(lumi) or not lumi.is_inside_tree():
 		return
-	var so := sites.so
-	_scan -= delta
-	if cell < 0 and _scan > 0.0:
-		return
-	var hud := so.w.get("hud") as HUD
-	if not so.cam or so.cam.view != "follow" or lumi.cine_hold or so.w.call("any_modal_open") or (hud and (not hud.visible or hud.all_held())):
+	if not _awake():
 		if _tip:
 			_tip.hide()
 		return
+	if not _spills.is_empty():
+		_tend_spills(delta)
 	if cell < 0:
-		_scan = 0.75
-		_find()
+		if _scan > 0.0:
+			return
+		_scan = SCAN_S
+		_wait -= SCAN_S
+		if not _resume_fight() and _wait <= 0.0:
+			_find()
 		if cell < 0:
 			return
-	# A started fight (a hit landed or a tin in the air) outlives tile completion:
-	# the reward belongs to the kill. An untouched beetle still leaves restored ground.
-	var engaged := hits > 0 or _flight >= 0.0
-	if (not engaged and not so.globe.cells.is_dirty(cell)) or global_position.distance_squared_to(lumi.global_position) > 65.0 * 65.0:
+	_live(delta)
+
+
+## False during films, titles, menus and screens, and while Lumi drives or flies.
+func _awake() -> bool:
+	var so := sites.so
+	if not so.cam or so.cam.view != "follow" or lumi.cine_hold or lumi.process_mode == Node.PROCESS_MODE_DISABLED:
+		return false
+	var hud := so.w.get("hud") as HUD
+	if hud and (not hud.visible or hud.all_held()):
+		return false
+	var sled := lumi.get_node_or_null("HoverSled") as HoverSled
+	if sled and sled.mounted:
+		return false
+	return not so.w.call("any_modal_open") and not so.any_screen_open()
+
+
+## Lumi took it on (a tin in the air counts), or it is already after him.
+func _engaged() -> bool:
+	return hits > 0 or _flight >= 0.0 or mood != Mood.REST
+
+
+func _live(delta: float) -> void:
+	# A tin in the air always lands. A started fight outlives its hex: the reward belongs to the
+	# kill. Only an untouched, resting beetle leaves restored ground.
+	if _flight < 0.0 and global_position.distance_to(lumi.global_position) > num("leave_m"):
+		GameState.flags.erase(FIGHT)  # Lumi walked away from it
+		_clear()
+		return
+	_leaving = not _engaged() and not sites.so.globe.cells.is_dirty(cell)
+	_size = move_toward(_size, 0.0 if _leaving else 1.0, delta * 1.6)
+	if _leaving and _size <= 0.0:
 		_clear()
 		return
 	_clock += delta
 	_recover = maxf(0.0, _recover - delta)
+	_calm = maxf(0.0, _calm - delta)
+	_think(delta)
+	_pose(delta)
+	_toss(delta)
+
+
+# --- Its mind ---------------------------------------------------------------------------------
+
+func _set_mood(m: Mood) -> void:
+	mood = m
+	_mood_t = 0.0
+	_stuck = 0.0
+	_steer = 0.0
+
+
+func _think(delta: float) -> void:
+	_mood_t += delta
+	_pace = 0.0
+	var to_lumi := (lumi.global_position - global_position).slide(global_basis.y)
+	match mood:
+		Mood.REST:
+			_turn(to_lumi, 2.0, delta)
+			if not _leaving and _calm <= 0.0 and to_lumi.length() < num("notice_m") and _may_hunt() and not Hotbar.radio_active():
+				_notice()
+		Mood.NOTICE:
+			_turn(to_lumi, 7.0, delta)
+			if _mood_t >= num("notice_s"):
+				_set_mood(Mood.HUNT)
+		Mood.HUNT:
+			if not _may_hunt() or to_lumi.length() > num("lose_m") or _stuck > STUCK_S:
+				_go_home()
+			elif to_lumi.length() <= num("bump_m"):
+				_bump(to_lumi)
+			elif _recover <= 0.0:
+				_walk(to_lumi, minf(num("walk_mps"), lumi.stat("move_speed") * 0.7), delta)
+		Mood.BACK:
+			if _mood_t < 1.5:
+				_walk(-to_lumi, num("home_mps"), delta, true)
+			else:
+				_turn(to_lumi, 3.0, delta)
+			if _mood_t >= num("back_s"):
+				if bumps >= int(num("bumps")) or not _may_hunt():
+					_go_home()
+				else:
+					_set_mood(Mood.HUNT)
+		Mood.HOME:
+			var way := (home - global_position).slide(global_basis.y)
+			if way.length() < 0.5 or _stuck > STUCK_S * 2.0:  # boxed in: it rests where it is
+				bumps = 0
+				_set_mood(Mood.REST)
+			elif _calm <= 0.0 and to_lumi.length() < num("notice_m") * 0.7 and _may_hunt() and not Hotbar.radio_active():
+				bumps = 0
+				_notice()
+			else:
+				_walk(way, num("home_mps"), delta)
+
+
+## Lumi is somewhere a beetle goes: near its home, on dry open ground.
+func _may_hunt() -> bool:
+	var at := lumi.global_position
+	return at.distance_to(home) < num("leash_m") and global_position.distance_to(home) < num("leash_m") and not off_limits(at)
+
+
+func _notice() -> void:
+	_set_mood(Mood.NOTICE)
+	Audio.play_at("squeak", global_position, 1.5, -12.0)
+	Audio.play_at("servo", global_position, 1.25, -14.0)
+
+
+func _go_home() -> void:
+	_calm = num("rest_s")
+	_set_mood(Mood.HOME)
+
+
+func _bump(to_lumi: Vector3) -> void:
+	bumps += 1
+	_set_mood(Mood.BACK)
 	var up := global_basis.y
-	var toward := to_local(lumi.global_position)
-	_beetle.rotation.y = lerp_angle(_beetle.rotation.y, atan2(toward.x, toward.z), minf(delta * 4.0, 1.0))
-	_beetle.position.y = 0.57 + sin(_clock * 3.0) * 0.05 + _recover * 0.6
-	_beetle.rotation.x = -_recover
+	var way := to_lumi.normalized() if to_lumi.length() > 0.05 else _face
+	Audio.play_at("clunk", global_position, 1.3, -9.0)
+	Vfx.burst("dust", global_position + _face * 1.2 + up * 0.3, FxPalette.dust(0.4), 0.6)
+	if lumi.model:
+		lumi.model.squash(0.25)
+	lumi.rumble(0.12, 0.2, 0.08)
+	if lumi.sphere_motor:
+		# Through his own motor, so walls and the shore stop him as they always do.
+		lumi.sphere_motor.hv += way * num("push_mps")
+	_spill(way)
+
+
+# --- Walking ----------------------------------------------------------------------------------
+
+## Ground no beetle sets foot on: water, a base's yard, reserved building ground, a road into a base.
+func off_limits(at: Vector3) -> bool:
+	var globe := sites.so.globe
+	var c := globe.grid.cell_at(at.normalized())
+	if globe.cells.state[c] == OrbitPlanet.WATER or globe.cells.has_flag(c, SphereCells.F_HUB) or globe.cells.has_flag(c, SphereCells.F_SITE):
+		return true
+	return globe.terrain.on_service_road(at, 1.5) or _near_base(at, num("yard_clear_m") - num("leash_m"))
+
+
+func _near_base(at: Vector3, r: float) -> bool:
+	for s: Dictionary in sites.sm.sites:
+		if at.distance_to((s["transform"] as Transform3D).origin) < r:
+			return true
+	return false
+
+
+func _turn(to: Vector3, rate: float, delta: float) -> void:
+	var up := global_basis.y
+	var want := to.slide(up)
+	if want.length_squared() < 0.01:
+		return
+	var a := _face.signed_angle_to(want, up)
+	_face = _face.rotated(up, a * minf(delta * rate, 1.0)).slide(up).normalized()
+
+
+## One step over the ground towards `to`, round what stands in the way.
+func _walk(to: Vector3, speed: float, delta: float, backwards := false) -> void:
+	var up := global_basis.y
+	_steer -= delta
+	if _steer <= 0.0:
+		_steer = STEER_S
+		_heading = _clear_way(to.slide(up).normalized())
+	if _heading == Vector3.ZERO:
+		_stuck += delta
+		_turn(to, 4.0, delta)
+		return
+	_stuck = maxf(0.0, _stuck - delta * 0.5)
+	_turn(-_heading if backwards else _heading, 5.0, delta)
+	_pace = -speed if backwards else speed
+	_stand_at(global_position + _heading.slide(up).normalized() * speed * delta)
+
+
+func _clear_way(wish: Vector3) -> Vector3:
+	var up := global_basis.y
+	for turn: float in TURNS:
+		var dir := wish.rotated(up, turn)
+		var at := sites.so.globe.terrain.ground((global_position + dir * 1.5).normalized())
+		if absf(at.length() - global_position.length()) < 1.0 and not off_limits(at) and _fits(at, dir):
+			return dir
+	return Vector3.ZERO
+
+
+func _stand_at(at: Vector3) -> void:
+	var globe := sites.so.globe
+	var up := at.normalized()
+	var pt := globe.terrain.ground(up)
+	var tilt := globe.terrain.ground_normal(up)
+	_face = _face.slide(tilt).normalized() if _face.slide(tilt).length() > 0.01 else SphereGrid.frame(up).z
+	global_transform = Transform3D(Basis(tilt.cross(_face), tilt, _face), pt)
+
+
+## Nothing solid (heaps, props, walls, bales, robots) stands in the space a beetle takes up.
+func _fits(at: Vector3, face: Vector3) -> bool:
+	if _box == null:
+		var fit: Array = _cfg()["fit_m"]
+		var shape := BoxShape3D.new()
+		shape.size = Vector3(fit[0], fit[1], fit[2])
+		_box = PhysicsShapeQueryParameters3D.new()
+		_box.shape = shape
+		_box.collision_mask = PhysLayers.SOLID | PhysLayers.CUBE | PhysLayers.ROBOT
+	var up := sites.so.globe.terrain.ground_normal(at.normalized())
+	var z := face.slide(up).normalized()
+	_box.transform = Transform3D(Basis(up.cross(z), up, z), at + up * (0.35 + (_box.shape as BoxShape3D).size.y * 0.5))
+	return get_world_3d().direct_space_state.intersect_shape(_box, 1).is_empty()
+
+
+# --- Looks ------------------------------------------------------------------------------------
+
+func _pose(delta: float) -> void:
+	var walking := absf(_pace) > 0.01
+	_gait += _pace * delta * 4.2
+	var rear := 0.0
+	if mood == Mood.NOTICE:  # the tell: it sits up, feelers high, eyes bright
+		rear = sin(clampf(_mood_t / num("notice_s"), 0.0, 1.0) * PI)
+	var lunge := maxf(0.0, 1.0 - _mood_t / 0.25) if mood == Mood.BACK else 0.0
+	_beetle.scale = Vector3.ONE * maxf(_size, 0.01)
+	_beetle.position = Vector3(0.0, (RIDE_M + rear * 0.22 + _recover * 0.6) * _size + (absf(sin(_gait)) * 0.06 if walking else sin(_clock * 3.0) * 0.03), lunge * 0.35)
+	_beetle.rotation = Vector3(-_recover - rear * 0.42 + lunge * 0.2, 0.0, sin(_gait) * 0.05 if walking else 0.0)
 	for i: int in _legs.size():
-		_legs[i].rotation.x = sin(_clock * 5.0 + PI * (i % 2)) * 0.22
+		var side := -1.0 if i < 3 else 1.0
+		var step := _gait + PI * (i % 2)
+		if walking:
+			_legs[i].rotation = Vector3(0.0, -side * sin(step) * 0.42, side * maxf(0.0, cos(step)) * 0.38)
+		else:
+			var front := rear if i % 3 == 2 else 0.0
+			_legs[i].rotation = Vector3(0.0, -side * front * 0.5, side * (front * 0.7 + maxf(0.0, sin(_clock * 1.7 + i * 2.1) - 0.9)))
+	for i: int in _feelers.size():
+		_feelers[i].rotation = Vector3(-0.5 * rear + sin(_clock * 2.3 + i * 1.7) * 0.09, 0.0, 0.0)
+	var glow := 2.0 + rear * 3.0 + (1.0 if mood == Mood.HUNT else 0.0)
+	for mat: StandardMaterial3D in _eyes:
+		mat.emission_energy_multiplier = glow
+
+
+# --- The toss ---------------------------------------------------------------------------------
+
+func _toss(delta: float) -> void:
+	var up := global_basis.y
 	var aim := _beetle.global_position
 	if _flight >= 0.0:
-		_flight = minf(1.0, _flight + delta / TOSS_S)
+		_tip.hide()
+		_flight = minf(1.0, _flight + delta / num("toss_s"))
 		_tin.global_position = arc(_from, aim, up, _flight)
 		_tin.rotation.x = _flight * TAU
 		if _flight >= 1.0:
@@ -114,67 +396,258 @@ func _impact(at: Vector3) -> void:
 	hits += 1
 	Vfx.burst("sparkle", at, ACCENT, 0.55)
 	Audio.play("blip", 0.8 if hits == 1 else 1.6, -6.0)
-	if hits < 2:
+	if hits < int(num("hits")):
+		GameState.flags[FIGHT] = {"cell": cell, "hits": hits}
 		return
+	GameState.flags.erase(FIGHT)
 	if claim(GameState.flags, cell):
-		GameState.add_currency("parts", BigNum.from_float(REWARD))
-		FeelFx.parts_paid(lumi, REWARD)
-		EventBus.toast.emit(tr("Scrap beetle cleared! +%d parts") % REWARD, "info")
+		var pay := int(num("reward_parts"))
+		GameState.add_currency("parts", BigNum.from_float(pay))
+		FeelFx.parts_paid(lumi, pay)
+		EventBus.toast.emit(tr("Scrap beetle cleared! +%d parts") % pay, "info")
 		Vfx.ring(at, 1.8, CYAN)
 	_clear()
+	var wait: Array = _cfg()["wait_s"]
+	_wait = randf_range(float(wait[0]), float(wait[1]))
 
 
 func _clear() -> void:
 	cell = -1
 	hits = 0
+	bumps = 0
+	_set_mood(Mood.REST)
 	_recover = 0.0
+	_calm = 0.0
 	_flight = -1.0
-	_tin.hide()
-	_tip.hide()
+	_leaving = false
+	_wait = num("missed_wait_s")
+	if _tin:
+		_tin.hide()
+		_tip.hide()
 	hide()
 
+
+# --- Where one turns up -----------------------------------------------------------------------
 
 func _find() -> void:
 	var globe := sites.so.globe
 	var here := lumi.global_position
-	var grid := globe.grid
-	for i: int in sites.sm.sites.size():
-		if here.distance_to((sites.sm.sites[i]["transform"] as Transform3D).origin) < MIN_YARD_M - 45.0:
-			return
-	for id: int in grid.cells_within(here.normalized(), 45.0):
+	if _near_base(here, num("yard_clear_m") - num("look_m")):
+		return
+	var near := Array(globe.grid.cells_within(here.normalized(), num("look_m")))
+	var centers := globe.grid.centers
+	var up := here.normalized()
+	near.sort_custom(func(a: int, b: int) -> bool: return centers[a].distance_squared_to(up) < centers[b].distance_squared_to(up))
+	for id: int in near:
 		# Stable sparse encounters across all Verdance yards and Continue.
-		if hash(id) % 43 != 0 or GameState.flags.has("scrap_beetle_%d" % id) or not globe.cells.is_dirty(id):
+		if hash(id) % int(num("one_in")) != 0 or GameState.flags.has("scrap_beetle_%d" % id) or not globe.cells.is_dirty(id):
 			continue
-		var up := grid.centers[id]
-		var pt := globe.terrain.ground(up)
-		if globe.terrain.on_service_road(pt) or not _open_ground(pt, up):
+		if globe.terrain.ground(globe.grid.centers[id]).distance_to(here) < num("not_nearer_m"):
 			continue
-		if not _beetle:
-			_model()
-		cell = id
-		global_transform = Transform3D(SphereGrid.frame(up), pt)
-		show()
+		var spot := _spot(id)
+		if spot != Vector3.ZERO:
+			_appear(id, spot)
+			return
+
+
+## A fight that was under way when the game was saved goes on, dirty hex or not.
+func _resume_fight() -> bool:
+	var fight: Variant = GameState.flags.get(FIGHT)
+	if not fight is Dictionary:
+		return false
+	var globe := sites.so.globe
+	var id := int(fight.get("cell", -1))
+	if id < 0 or id >= globe.grid.cell_count() or GameState.flags.has("scrap_beetle_%d" % id):
+		GameState.flags.erase(FIGHT)
+		return false
+	var centre := globe.terrain.ground(globe.grid.centers[id])
+	if centre.distance_to(lumi.global_position) > num("leave_m") - 5.0:
+		return false
+	var spot := _spot(id)
+	_appear(id, spot if spot != Vector3.ZERO else centre)
+	hits = clampi(int(fight.get("hits", 1)), 0, int(num("hits")) - 1)
+	_calm = 2.0
+	return true
+
+
+func _appear(id: int, spot: Vector3) -> void:
+	if not _beetle:
+		_model()
+	cell = id
+	home = spot
+	_size = 0.0
+	_face = (lumi.global_position - spot).slide(spot.normalized()).normalized()
+	_stand_at(spot)
+	show()
+
+
+## A free, level, dry place in this hex, the centre first; ZERO when there is none (or the hex's
+## heaps are not laid yet, so nobody can tell).
+func _spot(id: int) -> Vector3:
+	var globe := sites.so.globe
+	if globe.field and globe.field.materialized[id] == 0:
+		return Vector3.ZERO
+	if sites.hinterland and sites.hinterland.is_track_cell(id):
+		return Vector3.ZERO
+	var centre := globe.terrain.ground(globe.grid.centers[id])
+	var frame := SphereGrid.frame(globe.grid.centers[id])
+	for ring: float in _cfg()["spot_rings_m"]:
+		for k: int in (6 if ring > 0.0 else 1):
+			var at := globe.terrain.ground((centre + frame.x.rotated(frame.y, k * TAU / 6.0) * ring).normalized())
+			if globe.grid.cell_at(at.normalized()) == id and _open_ground(at):
+				return at
+	return Vector3.ZERO
+
+
+func _open_ground(pt: Vector3) -> bool:
+	if off_limits(pt) or _near_base(pt, num("yard_clear_m")):
+		return false
+	var globe := sites.so.globe
+	var frame := SphereGrid.frame(pt.normalized())
+	for dir: Vector3 in [frame.x, -frame.x, frame.z, -frame.z]:
+		var side := globe.terrain.ground((pt + dir * 2.0).normalized())
+		if globe.cells.state[globe.grid.cell_at(side.normalized())] == OrbitPlanet.WATER or absf(side.length() - pt.length()) > 0.8:
+			return false
+	return not _on_heap(pt) and _fits(pt, frame.z)
+
+
+## Low heaps have no collider, so ask the field.
+func _on_heap(pt: Vector3) -> bool:
+	var field := sites.so.globe.field
+	if field == null:
+		return false
+	for c: int in field.hexes_near(pt, 1):
+		if field.hex_piles[c].is_empty():
+			continue
+		var at := field.cell_local(c, pt)
+		for heap: Vector4 in field.hex_piles[c]:
+			if at.distance_to(Vector2(heap.x, heap.y)) < heap.z + 1.0:
+				return true
+	return false
+
+
+# --- Junk a bump shakes loose -----------------------------------------------------------------
+
+## A little of what fills most of the chest, onto the ground beside Lumi. Never money or Parts.
+func _spill(way: Vector3) -> void:
+	var chest := lumi.compartment
+	if chest.fill < 1.0 or lumi._cubing > 0.0 or _spills.size() >= int(num("spill_pieces_max")):
+		return
+	var type_id := ""
+	for t: String in chest.contents:
+		if type_id == "" or float(chest.contents[t]) > float(chest.contents[type_id]):
+			type_id = t
+	var vol := minf(minf(chest.fill * num("spill_share"), num("spill_max")), float(chest.contents[type_id]))
+	chest.contents[type_id] = float(chest.contents[type_id]) - vol
+	if chest.contents[type_id] <= 0.0001:
+		chest.contents.erase(type_id)
+	chest.fill = maxf(0.0, chest.fill - vol)
+	_show_chest()
+	var up := lumi.up()
+	var side := way.rotated(up, PI * 0.5 * (1.0 if randf() < 0.5 else -1.0)).rotated(up, randf_range(-0.4, 0.4))
+	var at := lumi.global_position + side * 1.1
+	if off_limits(at):
+		at = lumi.global_position
+	at = sites.so.globe.terrain.ground(at.normalized())
+	var piece := _lay_spill(type_id, vol, at)
+	_save_spills()
+	var node: Node3D = piece["node"]
+	var from := lumi.global_position + up * 0.8
+	var rest := node.global_position
+	var tw := node.create_tween()
+	tw.tween_method(func(t: float) -> void: node.global_position = arc(from, rest, up, t), 0.0, 1.0, 0.4)
+	tw.tween_callback(Audio.pile.bind(type_id, 0.2, rest))
+
+
+func _show_chest() -> void:
+	var cap := lumi.capacity()
+	lumi._show_chest(cap)
+	EventBus.compartment_changed.emit(lumi.compartment.fill, cap)
+
+
+func _lay_spill(type_id: String, vol: float, at: Vector3) -> Dictionary:
+	var node := MeshInstance3D.new()
+	node.top_level = true
+	node.visibility_range_end = 60.0
+	add_child(node)
+	var up := at.normalized()
+	var lift := 0.0
+	var best := INF
+	for m: Dictionary in (Economy.junk_types[type_id] as Dictionary).get("models", []):  # a thing of about that size
+		var off := absf(float(m["vol"]) - vol)
+		if off < best and AssetLib.has_mesh(str(m["id"])):
+			best = off
+			node.mesh = AssetLib.model_mesh(str(m["id"]))
+			lift = -AssetLib.model_aabb(str(m["id"])).position.y
+	if node.mesh == null:
+		node.mesh = ProcMesh.rounded_box(Vector3(0.24, 0.14, 0.2), 0.03, 1)
+		lift = 0.07
+	node.global_transform = Transform3D(SphereGrid.frame(up).rotated(up, fposmod(vol * 97.0, TAU)), at + up * lift)
+	var piece := {"type": type_id, "vol": vol, "at": at, "node": node, "t": -1.0}
+	_spills.append(piece)
+	return piece
+
+
+## The scoop takes a spilled piece back like any other: same reach, same room in the chest. It was
+## paid and counted when it was first picked up, so it only goes back in.
+func _tend_spills(delta: float) -> void:
+	for piece: Dictionary in _spills.duplicate():
+		if piece["t"] < 0.0:
+			continue
+		piece["t"] -= delta
+		if piece["t"] <= 0.0:
+			_spills.erase(piece)
+			lumi.compartment.add(piece["type"], piece["vol"])
+			_save_spills()
+			_show_chest()
+			Audio.play("clink", 1.0, -9.0, 0.04, "scoop")
+	_spill_scan -= delta
+	if _spill_scan > 0.0:
+		return
+	_spill_scan = 0.1
+	if lumi.tool != Patch.Tool.SCOOP or not lumi._scoop_ready() or not lumi.input or not (lumi.input.scoop_held() or Pace.auto_collect()):
+		return
+	var mouth := lumi.scoop_origin()
+	var ahead := lumi.forward()
+	for piece: Dictionary in _spills:
+		var gap: Vector3 = ((piece["at"] as Vector3) - mouth).slide(lumi.up())
+		var z := gap.dot(ahead)
+		if piece["t"] >= 0.0 or z < -0.6 or z > lumi.stat("scoop_reach") or gap.slide(ahead).length() > lumi.stat("scoop_width") * 0.5 + maxf(z, 0.0) * 0.25:
+			continue
+		if not lumi.compartment.can_accept(lumi.capacity()):
+			return
+		lumi.compartment.reserve(piece["vol"])
+		piece["t"] = 0.4
+		var node: MeshInstance3D = piece["node"]
+		if lumi.pickup_fx:
+			lumi.model.scoop_take(0.3, 0.4)
+			lumi.pickup_fx.launch(node.mesh, node.global_transform, 0.4, false, Color.html(str(Economy.junk_types[piece["type"]].get("cube_color", "#888888"))))
+		node.queue_free()
 		return
 
 
-func _open_ground(pt: Vector3, up: Vector3) -> bool:
-	for i: int in sites.sm.sites.size():
-		if pt.distance_to((sites.sm.sites[i]["transform"] as Transform3D).origin) < MIN_YARD_M:
-			return false
-	var globe := sites.so.globe
-	var frame := SphereGrid.frame(up)
-	for dir: Vector3 in [frame.x, -frame.x, frame.z, -frame.z]:
-		var d := (pt + dir * 5.0).normalized()
-		if globe.cells.state[globe.grid.cell_at(d)] == 5 or absf(globe.terrain.ground(d).length() - pt.length()) > 1.2:
-			return false
-	var box := BoxShape3D.new()
-	box.size = Vector3(9, 2.4, 9)
-	var q := PhysicsShapeQueryParameters3D.new()
-	q.shape = box
-	q.collision_mask = PhysLayers.SOLID
-	q.transform = Transform3D(frame, pt + up * 1.45)
-	return get_world_3d().direct_space_state.intersect_shape(q, 1).is_empty()
+## A piece stays in the save until it is really back in the chest.
+func _save_spills() -> void:
+	if _spills.is_empty():
+		GameState.flags.erase(SPILL)
+		return
+	var out: Array = []
+	for piece: Dictionary in _spills:
+		var at: Vector3 = piece["at"]
+		out.append([piece["type"], piece["vol"], at.x, at.y, at.z])
+	GameState.flags[SPILL] = out
 
+
+func _restore_spills() -> void:
+	var saved: Variant = GameState.flags.get(SPILL)
+	if not saved is Array:
+		return
+	for row: Variant in saved:
+		if row is Array and row.size() == 5 and Economy.junk_types.has(row[0]) and float(row[1]) > 0.0:
+			_lay_spill(row[0], float(row[1]), Vector3(row[2], row[3], row[4]))
+
+
+# --- Its body ---------------------------------------------------------------------------------
 
 func _model() -> void:
 	_beetle = Node3D.new()
@@ -185,9 +658,15 @@ func _model() -> void:
 	_part(_beetle, Vector3(0, 0, 0.82), Vector3(1.25, 0.83, 0.88), graphite)
 	for side: int in [-1, 1]:
 		_part(_beetle, Vector3(side * 0.42, 0.23, -0.12), Vector3(0.78, 0.83, 1.69), shell).rotation.z = -side * 0.3
-		_part(_beetle, Vector3(side * 0.29, 0.07, 1.18), Vector3(0.28, 0.17, 0.14), ACCENT, true)
-		_part(_beetle, Vector3(side * 0.38, 0.58, 0.86), Vector3(0.055, 0.79, 0.055), graphite).rotation.z = -side * 0.48
-		_part(_beetle, Vector3(side * 0.56, 0.92, 0.86), Vector3.ONE * 0.16, CYAN, true)
+		var eye := _part(_beetle, Vector3(side * 0.29, 0.07, 1.18), Vector3(0.28, 0.17, 0.14), ACCENT, true)
+		_eyes.append((eye.mesh as SphereMesh).material)
+		var root := Vector3(side * 0.2, 0.25, 0.86)
+		var feeler := Node3D.new()
+		feeler.position = root
+		_beetle.add_child(feeler)
+		_feelers.append(feeler)
+		_part(feeler, Vector3(side * 0.38, 0.58, 0.86) - root, Vector3(0.055, 0.79, 0.055), graphite).rotation.z = -side * 0.48
+		_part(feeler, Vector3(side * 0.56, 0.92, 0.86) - root, Vector3.ONE * 0.16, CYAN, true)
 		for z: int in [-1, 0, 1]:
 			var joint := Node3D.new()
 			_beetle.add_child(joint)
