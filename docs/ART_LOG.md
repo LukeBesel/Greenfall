@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Check the broken green bottle’s 80-triangle neck for intersecting faces in the native mesh. Compare a correction against the approved version in Godot. Ten pieces await review. Finish the fridge when a slot opens.
+**Next step** — Refine the folded hood and exposed engine bay on the estate car at the 700-triangle field budget. Verify the 500 and 320 levels next. Ten pieces await review. Finish the fridge when a slot opens.
 
 ## Production art
 
@@ -131,6 +131,8 @@ Both tray floors clear the street. At night the coil keeps its outline, but its 
 
 All 27 GLBs reference the same three 2048² maps. One of each piece totals 21,089 triangles at full detail. Successive totals are 13,009, 8,431, 6,309, 4,714, 3,150 and 2,122. All 189 index sets meet budget. The 8,400-instance test passed on all four quality settings in Compatibility mode. I checked 56 complete buffer states, 7,452 sampled transforms and 216 sets of loose and pile material bindings. Removing 1,200 instances left the correct 7,200 after streaming. This checks correctness only.
 
+**Forward+** — [Seven pickups on asphalt](bakeoff/codex/production/forward27.jpg). I inspected 16 Vulkan frames on llvmpipe. The upper strips show the regular 7.25 m view and the views just past each preset’s changeover. The lower views use the same 32° inspection lens and 3.55 m distance throughout. Medium and High use the same near geometry. All seven keep their material maps in both bands. Hardware performance remains untested.
+
 **Copper coil** — The 80-triangle mesh now has a hollow core with two bent ends. Three bands use the dark jacket and exposed copper from the same atlas. The middle winding looks solid when magnified. At 120 triangles and above the turns are separate. I checked the new mesh at the actual Low switch and forced it at 7.25 m for the comparison.
 
 **Amber jar** — Reusing the lid and base perimeter freed eight triangles for a shard on Low, Medium and High far. The shard rests on the same three points in all three meshes. Ultra keeps the same shard with a fuller edge. The 240-triangle mesh and all closer levels are unchanged.
@@ -188,6 +190,8 @@ I inspected the second set in Godot 4.7.2 at the same crossing by day and at nig
 **Street placement** — [All 20 at game distance](bakeoff/codex/production/batch20_native_all.jpg) · [Default overlap](bakeoff/codex/production/batch20_native_close.jpg) · [4 mm overlap on light pieces](bakeoff/codex/production/batch20_native_fix.jpg)
 
 In a separate test on `1801808d5`, I gave each model a temporary ID and placed it once in its authored pose at full scale. The test ran `SphereField._lifts`, `_add_piece` and `SphereJunkView._xf`. All twenty were visible. The model bounds after the shader offset sat 12 mm into the street for the broken bottle, 30 mm for the wired pane and 19–46 mm for the cardboard. This hides individual shards and folded layers. The comparison raises just cans, cardboard and glass to 4 mm of overlap with the road grid at this crossing. For those models, try 2–4 mm of overlap on solid pavement, allowing for the shader's 12 mm sink. Keep the terrain, water and heap cases separate. The bottle remains small at this distance. No changes to scripts, placement rules or saved games.
+
+**Slot 19, green bottle** — The approved 80-triangle neck has 32 pairs of crossing triangles. A local correction removes all 32 without changing the other six levels, vertex positions, texture or contact points. I inspected the alternative in Godot at game distance and close up. The correction stays in a separate test copy until a review slot opens. The approved files here are unchanged.
 
 **Sideways bottles** — [Sunrise on the street](bakeoff/codex/production/batch20_sunrise.jpg) · [Closer view of the contact points](bakeoff/codex/production/batch20_pose.jpg)
 
