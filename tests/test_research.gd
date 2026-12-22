@@ -102,7 +102,10 @@ func test_arrival_plans_count_on_the_tree_but_not_for_the_paid_project_award() -
 			Research.unlock_story(id)
 		var count := Research.shown_counts()
 		assert_eq(count.y - count.x, expected_left[k], Homeward.planet_name(k))
-		assert_string_ends_with(BenchLists.research_counter(), "%d / %d" % [count.x, count.y])
+		var listed := BenchLists.study_counts()
+		assert_string_ends_with(BenchLists.research_counter(), "%d / %d" % [listed.x, listed.y])
+		for id: String in BenchLists.studies():
+			assert_false(bool(Research.def(id).get("study_only", false)), id + " changes nothing, so it is not offered")
 		assert_eq(Research.finished_count(), 0)
 		assert_false(Achievements.met(Achievements.def("research_all")))
 	for id: String in Research.ids():

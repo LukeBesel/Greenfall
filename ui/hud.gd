@@ -456,9 +456,15 @@ func show_toast(text: String, kind: String = "info") -> void:
 	if Subtitles.cut(text, kind):  # [v4calm] item 49: reward chatter never shows
 		return
 	if "{" in text:  # [v9d] key names follow the player's binding ({interact} -> [E] / [A])
-		text = Objectives.glyphs(tr(text))
+		text = Objectives.glyphs(_bare_keys(tr(text)))
 	if not Subtitles.post(text, kind):
 		_notify.push(text, kind)
+
+
+## A key stands in its own brackets, so a line that also puts it in parentheses, "({open_codex})",
+## read "([K])". Drops the parentheses, in every language.
+static func _bare_keys(text: String) -> String:
+	return RegEx.create_from_string("[(（](\\{[a-z0-9_]+\\})[)）]").sub(text, "$1", true)
 
 
 func notify(text: String, kind: String = "info") -> void:

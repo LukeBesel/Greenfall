@@ -1163,6 +1163,11 @@ static func avoid_player(origin: Vector2, panel: Vector2, deck: Rect2) -> Vector
 	return origin
 
 
+## Whether a scene, film or full screen has the view (the HUD is away). Cards that belong to play wait.
+static func scene_up() -> bool:
+	return current != null and is_instance_valid(current) and current._is_low()
+
+
 func _is_low() -> bool:
 	# The preview and replay own their captions, even without a gameplay HUD.
 	if get_parent() is Intro and (get_parent() as Intro).busy():

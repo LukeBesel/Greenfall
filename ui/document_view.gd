@@ -28,6 +28,10 @@ func _ready() -> void:
 	_root.add_child(center)
 	_paper = PanelContainer.new()
 	_paper.custom_minimum_size = Vector2(520, 0)
+	# Dark ink on light paper: the theme's dark drop shadow (made for light text) smeared it.
+	var ink := Theme.new()
+	ink.set_color("font_shadow_color", "Label", Color.TRANSPARENT)
+	_paper.theme = ink
 	center.add_child(_paper)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 10)
@@ -35,10 +39,8 @@ func _ready() -> void:
 	_kind = UITheme.label("", 12, Color(0.35, 0.33, 0.3))
 	vb.add_child(_kind)
 	_title = UITheme.label("", 20, Color(0.15, 0.14, 0.12))
-	_title.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
 	vb.add_child(_title)
 	_body = UITheme.label("", 17, Color(0.12, 0.11, 0.1))
-	_body.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
 	_body.autowrap_mode = TextServer.AUTOWRAP_WORD
 	_body.custom_minimum_size = Vector2(480, 0)
 	vb.add_child(_body)

@@ -216,6 +216,13 @@ func _automation_locked(id: String) -> bool:
 	return id in ["magnet_arm", "auto_compactor", "auto_collect"] and not field_automation_open()
 
 
+## Field automation stays off the lists until Ochre is within reach: its chart is open, or Verdance
+## is clean enough to leave. One already fitted always shows.
+func upgrade_hidden(id: String) -> bool:
+	return _automation_locked(id) and GameState.level_of(id) == 0 \
+		and not Homeward.unlocked(1) and not Homeward.leave_ready(0)
+
+
 func is_unlocked(id: String) -> bool:
 	if _automation_locked(id):
 		return false

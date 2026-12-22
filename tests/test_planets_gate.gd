@@ -293,7 +293,7 @@ func test_leave_lines_are_translated() -> void:
 	texts.append("Clean %d%% of %s (%d%% now)")
 	texts.append("Clean %d%% of base areas (%d%% now)")
 	texts.append("Clean %d%% of base areas")
-	texts.append("%s · World")
+	texts.append("%s · Goal %d%% clean")
 	texts.append("Base areas")
 	var was: String = TranslationServer.get_locale()
 	for loc: String in ["de", "fr", "es", "pt_BR", "zh_CN", "ja"]:

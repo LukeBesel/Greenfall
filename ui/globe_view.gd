@@ -10,12 +10,12 @@ signal closed
 ## [v2map] Owner note 40: our own look, a warm seed-keeper's hologram. Restoration reads as junk
 ## grey turning to leaf green as hexes are cleaned and planted; water a deep teal.
 const COLORS: Dictionary = {
-	PlanetData.State.JUNK: Color(0.6, 0.55, 0.48),
-	PlanetData.State.CLEAN: Color(0.86, 0.84, 0.62),
-	PlanetData.State.PLANTED: Color(0.68, 0.86, 0.45),
-	PlanetData.State.GROWING: Color(0.5, 0.84, 0.38),
-	PlanetData.State.RESTORED: Color(0.36, 0.8, 0.32),
-	PlanetData.State.WATER: Color(0.17, 0.27, 0.29),  # [light] the art direction's water: a cold grey-green toward blue-grey teal (it was a saturated teal); as dark as before so the glyphs read
+	PlanetData.State.JUNK: Color(0.55, 0.45, 0.36),
+	PlanetData.State.CLEAN: Color(0.93, 0.86, 0.6),
+	PlanetData.State.PLANTED: Color(0.66, 0.84, 0.4),
+	PlanetData.State.GROWING: Color(0.46, 0.8, 0.33),
+	PlanetData.State.RESTORED: Color(0.27, 0.72, 0.27),
+	PlanetData.State.WATER: Color(0.1, 0.25, 0.33),  # [light] the art direction's water: a cold grey-green toward blue-grey teal (it was a saturated teal); as dark as before so the glyphs read
 }
 
 var planet: PlanetData
@@ -957,10 +957,9 @@ func _build_mesh() -> void:
 	if shell and _shell_snap:  # [orbE] the big hexes of the far shell, coloured from the snapshot
 		var snap: Image = _shell_snap
 		# [v2map] no gaps between the big hexes: at hand-held size they were sub-pixel and stippled
-		_globe.mesh = SphereMapMesh.build(shell.coarse, func(c: int) -> Color: return SphereMapMesh.survey_color(SphereMapMesh.shares(snap, c)), 1.004, 1.0)
+		_globe.mesh = SphereMapMesh.build(shell.coarse, func(c: int) -> Color: return SphereMapMesh.survey_color(SphereMapMesh.shares(snap, c)).srgb_to_linear(), 1.004, 1.0)
 		if _holo_mat == null:
-			_holo_mat = ShaderMaterial.new()
-			_holo_mat.shader = preload("res://art/shaders/hologram.gdshader")
+			_holo_mat = _hologram_material()
 		_globe.mesh.surface_set_material(0, _holo_mat)
 		if _grid_lines == null:
 			_grid_lines = MeshInstance3D.new()
@@ -977,6 +976,7 @@ func _build_mesh() -> void:
 			col = col.lerp(Color(1.0, 0.85, 0.6), 0.3)
 		if st == PlanetData.State.JUNK:
 			col = col.darkened(0.25 * planet.junk[i])
+		col = col.srgb_to_linear()
 		var c: Vector3 = g.centers[i] * (1.0 + (0.004 if st != PlanetData.State.WATER else -0.002))
 		var corners: PackedVector3Array = g.corners(i)
 		for k: int in corners.size():
@@ -997,14 +997,24 @@ func _build_mesh() -> void:
 	var m := ArrayMesh.new()
 	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	if _holo_mat == null:
-		_holo_mat = ShaderMaterial.new()
-		_holo_mat.shader = preload("res://art/shaders/hologram.gdshader")
+		_holo_mat = _hologram_material()
 	m.surface_set_material(0, _holo_mat)
 	_globe.mesh = m
 	if _grid_lines == null:
 		_grid_lines = MeshInstance3D.new()
 		_grid_lines.mesh = _lat_long_mesh()
 		_pivot.add_child(_grid_lines)
+
+
+## The shader reads vertex colours as light, so callers hand them over linear: sRGB values drawn as
+## they were came out pale, and land, water and clean ground ran together. A thinner rim and a more
+## solid globe keep the edge and the bright world behind from washing it out again.
+static func _hologram_material() -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = preload("res://art/shaders/hologram.gdshader")
+	m.set_shader_parameter("alpha", 0.97)
+	m.set_shader_parameter("rim_color", Color(0.3, 0.6, 0.55))
+	return m
 
 
 ## Thin latitude/longitude lines just above the surface, like a holo projection grid.
@@ -1765,14 +1775,15 @@ func _place_glyphs() -> void:
 				var l := Label3D.new()
 				l.text = str(_placed_names[hi])
 				l.font_size = 30
-				l.outline_size = 10
-				l.modulate = Color(0.98, 0.93, 0.8)
-				l.outline_modulate = Color(0.03, 0.08, 0.07, 0.9)
+				l.outline_size = 14
+				l.modulate = Color(1.0, 0.97, 0.88)
+				l.outline_modulate = Color(0.02, 0.05, 0.06)
 				l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 				l.no_depth_test = true
 				l.pixel_size = GLYPH_PX * 1.0  # [v7look] was 0.55: about 8 px tall at 1280x720, unreadable
 				l.offset = Vector2(0, -62)
-				l.render_priority = 2
+				l.render_priority = 3
+				l.outline_render_priority = 2  # the default (-1) drew the outline under the globe, so names had none
 				g.add_child(l)
 	if pod_dir.is_valid():
 		var pd: Vector3 = pod_dir.call()

@@ -163,6 +163,8 @@ static func upgrades(world: Node) -> Array:
 	var machines: Array = []
 	var pilot := world.get("patch") as Patch if world else null
 	for id: String in bench_order():  # [v1guide] fixed order
+		if Economy.upgrade_hidden(id):
+			continue
 		var tab: String = str(Economy.upgrade_defs[id].get("tab", "patch"))
 		if tab == "patch":
 			if Economy.upgrade_defs[id].has("chart_levels") and Economy.available_levels(id) == 0:
@@ -428,9 +430,22 @@ static func research_cats() -> Array:
 	return out
 
 
+## The projects the lists show: the known tree without studies that change nothing in the game
+## (data/research.json "study_only"). One that a save has finished or paid for stays.
+static func studies() -> Array[String]:
+	return Research.shown_ids().filter(func(id: String) -> bool:
+		return not bool(Research.def(id).get("study_only", false)) or Research.has(id) or Research.is_active(id) or Research.is_queued(id))
+
+
+## Known and listed projects, for the counters.
+static func study_counts() -> Vector2i:
+	var listed := studies()
+	return Vector2i(listed.filter(func(id: String) -> bool: return Research.has(id)).size(), listed.size())
+
+
 static func research() -> Array:
 	var out: Array = []
-	for id: String in Research.shown_ids():  # [end] without the nodes a closed planet's tech locks for good
+	for id: String in studies():  # [end] without the nodes a closed planet's tech locks for good
 		var d: Dictionary = Research.def(id)
 		var st: String = Research.status(id)
 		var cost: Dictionary = {"cubes": Research.cost(id).to_float()}
@@ -504,7 +519,7 @@ static func research() -> Array:
 
 static func research_counter() -> String:
 	var a: Dictionary = Research.active()
-	var projects := Research.shown_counts()
+	var projects := study_counts()
 	var line: String = _tr("PROJECTS KNOWN  %d / %d") % [projects.x, projects.y]
 	if not a.is_empty():
 		line = _tr("%s  ·  %s left") % [_tr(str(Research.def(Research.active_id()).get("name", ""))), Research.time_text(Research.remaining())] + "     " + line

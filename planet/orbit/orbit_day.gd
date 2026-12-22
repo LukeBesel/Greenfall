@@ -106,6 +106,7 @@ func release_lamp() -> void:
 ## The quality pass sets the flat-world fog density; on the globe that is several times too thick.
 func after_quality(command_view: bool) -> void:
 	env.fog_density = 0.0003 if command_view else 0.0011
+	env.sdfgi_enabled = false  # SkyDirector lights the shade; off here too, so no frame builds the probes
 
 
 ## World direction toward a sun at rotation phase phi (the planet's spin axis is world +Y).

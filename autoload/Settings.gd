@@ -937,7 +937,8 @@ func apply_quality_to_tree(root: Node) -> void:
 		return
 	for n: Node in root.find_children("*", "WorldEnvironment", true, false):
 		var we: WorldEnvironment = n as WorldEnvironment
-		if we.environment:
+		# "own_look": the film's stage sets its own light. The preset's fog turned black space grey.
+		if we.environment and not we.environment.has_meta("own_look"):
 			apply_render_quality(we.environment, root.get_viewport())
 	for n: Node in root.find_children("*", "DirectionalLight3D", true, false):
 		var sun: DirectionalLight3D = n as DirectionalLight3D
@@ -957,7 +958,7 @@ func apply_render_quality(env: Environment, vp: Viewport) -> void:
 	var renderer := RenderingServer.get_current_rendering_method()
 	if renderer != "forward_plus":
 		q = Quality.LOW
-	env.sdfgi_enabled = q >= Quality.HIGH
+	env.sdfgi_enabled = (q >= Quality.HIGH) and not env.has_meta("no_sdfgi")  # the globe lights its shade itself (SkyDirector)
 	env.ssil_enabled = q >= Quality.HIGH
 	env.ssr_enabled = q >= Quality.ULTRA
 	env.ssao_enabled = q >= Quality.MEDIUM

@@ -225,6 +225,21 @@ func test_the_vault_is_a_room_with_plants() -> void:
 	assert_false(st._vault_leaves.emitting)
 
 
+## The quality preset turned its fog on in the film's stage: black space came out as grey haze.
+func test_the_quality_preset_leaves_space_black() -> void:
+	var was: int = Settings.quality
+	var st := SpaceStage.new()
+	add_child_autofree(st)
+	var own: float = st.env.ambient_light_energy
+	for q: int in 4:
+		Settings.quality = q
+		Settings.apply_quality_to_tree(self)
+		assert_false(st.env.volumetric_fog_enabled, "preset %d" % q)
+		assert_false(st.env.sdfgi_enabled, "preset %d" % q)
+		assert_almost_eq(st.env.ambient_light_energy, own, 0.001)
+	Settings.quality = was
+
+
 func test_rewatch_is_offered_for_a_while_near_the_pod() -> void:
 	var flags: Dictionary = GameState.flags.duplicate(true)
 	var stats: Dictionary = GameState.stats.duplicate(true)

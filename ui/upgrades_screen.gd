@@ -378,6 +378,8 @@ func _populate() -> void:
 	for id: String in Economy.upgrade_order:
 		if str(Economy.upgrade_defs[id].get("tab", "patch")) != _tab or _tab == "bots":  # [ui2] bot upgrades live on their RobotCard
 			continue
+		if Economy.upgrade_hidden(id):
+			continue
 		var rs: String = str(Economy.upgrade_defs[id].get("requires_station", ""))
 		if rs != "" and not Stations.built_in_state(rs):
 			continue  # [camp] machine upgrades only show once the machine stands in the yard

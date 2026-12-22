@@ -249,8 +249,11 @@ func test_field_automation_opens_on_landing_and_can_be_disabled() -> void:
 	GameState.currencies.cubes = BigNum.from_float(20000)
 	for id: String in ["auto_compactor", "magnet_arm", "auto_collect"]:
 		assert_eq(Economy.lock_reason(id), tr("Land on Ochre"))
+		assert_true(Economy.upgrade_hidden(id), "not listed before Ochre is within reach")
 		assert_eq(Economy.buy_upgrade(id, 0), 0)
 	GameState.upgrades = {"auto_compactor": 1, "magnet_arm": 1}
+	assert_false(Economy.upgrade_hidden("magnet_arm"), "one already fitted stays listed")
+	assert_eq(BenchLists.upgrades(null).filter(func(row: Dictionary) -> bool: return row.id == "auto_collect"), [])
 	assert_eq(Economy.buy_upgrade("auto_collect"), 0)
 	assert_true(Pace.automatic_press())
 	CradleMode.worlds().append({"index": 1, "planet": "ochre"})

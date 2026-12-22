@@ -23,12 +23,20 @@ func test_water_and_base_pads_never_show_as_completed_land() -> void:
 			assert_eq(CommandOverlay.survey_state(cells, c, selected), CommandOverlay.Survey.HIDDEN)
 
 
-func test_remaining_share_does_not_round_away_the_last_block() -> void:
-	assert_eq(CommandOverlay.remaining_text(Vector2i.ZERO), "")
-	assert_eq(CommandOverlay.remaining_text(Vector2i(18, 123956)), "123 938 hexes left  ·  >99.9%")
-	assert_eq(CommandOverlay.remaining_text(Vector2i(25, 100)), "75 hexes left  ·  75.0%")
-	assert_eq(CommandOverlay.remaining_text(Vector2i(9999, 10000)), "1 hex left  ·  <0.1%")
-	assert_eq(CommandOverlay.remaining_text(Vector2i(10, 10)), "0 hexes left  ·  0.0%")
+func test_clean_share_and_hexes() -> void:
+	assert_eq(CommandOverlay.clean_text(Vector2i.ZERO), "")
+	assert_eq(CommandOverlay.clean_text(Vector2i(3, 743)), "0.4% clean  ·  3 of 743 hexes")
+	assert_eq(CommandOverlay.clean_text(Vector2i(10, 10)), "100% clean  ·  10 of 10 hexes")
+
+
+func test_planet_line_counts_toward_the_goal_until_it_is_met() -> void:
+	assert_eq(CommandOverlay.planet_lines("Verdance", Vector2i.ZERO, 0.15, false), [] as Array[String])
+	assert_eq(CommandOverlay.planet_lines("Verdance", Vector2i(30, 1000), 0.15, false),
+		["Verdance · Goal 15% clean", "3% clean  ·  30 of 150 hexes"] as Array[String])
+	assert_eq(CommandOverlay.planet_lines("Verdance", Vector2i(200, 1000), 0.15, true),
+		["Verdance", "20% clean  ·  200 of 1,000 hexes"] as Array[String])
+	assert_eq(CommandOverlay.planet_lines("Anvil", Vector2i(1, 10), 0.0, false),
+		["Anvil", "10% clean  ·  1 of 10 hexes"] as Array[String])
 
 
 func test_world_counts_include_wilderness_and_track_land_changes_and_reload() -> void:

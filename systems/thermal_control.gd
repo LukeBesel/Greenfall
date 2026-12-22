@@ -144,7 +144,7 @@ static func forecast(pid: String) -> String:
 	var cfg: Dictionary = PlanetCfg.value(pid, "climate", {})
 	var part := str(cfg.get("module", ""))
 	if part == "":
-		return TranslationServer.translate("Rain refills the watering can.") if pid in ["verdance", "tidewell"] else ""
+		return TranslationServer.translate("Rain helps plants grow faster.") if pid in ["verdance", "tidewell"] else ""
 	var weather := TranslationServer.translate("Midday heat")
 	if part == "heater":
 		weather = TranslationServer.translate("Snow and frost")
