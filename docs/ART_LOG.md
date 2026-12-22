@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Check the copper coil at the two lowest far budgets, including both cut ends. Ten pieces await review. Finish the fridge when a slot opens.
+**Next step** — Check whether the open clamshell needs deeper moulding to clear paved streets. Ten pieces await review. Finish the fridge when a slot opens.
 
 ## Production art
 
@@ -60,7 +60,7 @@ Each Game view uses the Verdance camera at 7.25 m, −0.27 rad and 62° vertical
 | Food container · opened tomato tin | [food_03.glb](../assets/litter/food_03.glb) · [Mesh](../assets/litter/food_03.res) | 780 | 2K · slot 24 | [Game](bakeoff/codex/production/food_03_game.jpg) · [Detail](bakeoff/codex/production/food_03_detail.jpg) | A folded hinge joins the lid to the rim at all seven levels. The pull tab disappears below 240 triangles. | READY FOR REVIEW |
 | Scrap metal · torn roofing | [scrap_01.glb](../assets/litter/scrap_01.glb) · [Mesh](../assets/litter/scrap_01.res) | 784 | 2K · slot 25 | [Game](bakeoff/codex/production/scrap_01_game.jpg) · [Detail](bakeoff/codex/production/scrap_01_detail.jpg) · [Scale](bakeoff/codex/production/scale_25.jpg) · [Group](bakeoff/codex/production/scale_25_detail.jpg) | The bent corner hides one corrugation head-on. The Game view turns the sheet 50° to show its waves. | READY FOR REVIEW |
 | Scrap metal · broken exhaust | [scrap_02.glb](../assets/litter/scrap_02.glb) · [Mesh](../assets/litter/scrap_02.res) | 796 | 2K · slot 26 | [Game](bakeoff/codex/production/scrap_02_game.jpg) · [Detail](bakeoff/codex/production/scrap_02_detail.jpg) | Crimped shield and flange studs simplify at distance. | READY FOR REVIEW |
-| Scrap metal · bound copper cable | [scrap_03.glb](../assets/litter/scrap_03.glb) · [Mesh](../assets/litter/scrap_03.res) | 796 | 2K · slot 27 | [Game](bakeoff/codex/production/scrap_03_game.jpg) · [Detail](bakeoff/codex/production/scrap_03_detail.jpg) | Two turns replace the wound bundle at the lowest level. | READY FOR REVIEW |
+| Scrap metal · bound copper cable | [scrap_03.glb](../assets/litter/scrap_03.glb) · [Mesh](../assets/litter/scrap_03.res) | 796 | 2K · slot 27 | [Game](bakeoff/codex/production/scrap_03_game.jpg) · [Detail](bakeoff/codex/production/scrap_03_detail.jpg) | [Low near](bakeoff/codex/production/scrap_03_lowdetail.jpg) shows the full bundle. [Low far](bakeoff/codex/production/scrap_03_fardetail.jpg) preserves the two ends but skips the middle winding. | READY FOR REVIEW |
 
 ## Large junk
 
@@ -104,7 +104,7 @@ With 8,400 test pieces across 42 cells, the field and pile code passed 56 buffer
 
 I inspected the last seven staged on the crossing by day and at night on Low in the 23c930055 build. The shots use the live player camera at 7.25 m, 62° vertical field of view and −0.27 rad pitch. The closer daytime view uses 5.9 m. The amber opening, open clamshell and stripped coil separate well. The foil tray and corrugated edge are subtle at night. The Blender view uses the source GLBs at true relative sizes. These placements are for material review only.
 
-All 27 GLBs reference the same three 2048² maps. One of each piece totals 21,089 triangles at full detail. Successive totals are 13,009, 8,411, 6,269, 4,688, 3,128 and 2,116. All 189 index sets meet budget. The 8,400-instance test passed on all four quality settings in Compatibility mode. I checked 56 complete buffer states, 7,452 sampled transforms and 216 sets of loose and pile material bindings. Removing 1,200 instances left the correct 7,200 after streaming. This checks correctness only.
+All 27 GLBs reference the same three 2048² maps. One of each piece totals 21,089 triangles at full detail. Successive totals are 13,009, 8,411, 6,269, 4,688, 3,134 and 2,118. All 189 index sets meet budget. The 8,400-instance test passed on all four quality settings in Compatibility mode. I checked 56 complete buffer states, 7,452 sampled transforms and 216 sets of loose and pile material bindings. Removing 1,200 instances left the correct 7,200 after streaming. This checks correctness only.
 
 **Ground contact, slots 21–27** — [Regular camera](bakeoff/codex/production/fitted27_base.jpg) · [Shallower placement](bakeoff/codex/production/fitted27_thin.jpg) · [Close before](bakeoff/codex/production/fitted27_base_near.jpg) · [Close after](bakeoff/codex/production/fitted27_thin_near.jpg) · [Other side](bakeoff/codex/production/fitted27_reverse.jpg)
 
