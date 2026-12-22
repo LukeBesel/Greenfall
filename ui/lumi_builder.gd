@@ -203,6 +203,12 @@ func _build() -> void:
 	_done_btn = _foot_btn(tr("Done"), "B", _done) if standalone else _foot_btn(tr("Wear look"), "", _done)
 	HoloFrame.compact(_done_btn)
 	foot.add_child(_done_btn)
+	# Left / right walk the footer: the D-pad's geometric search jumped from "Test laser" up into
+	# the editor, so in the Locker a pad could not reach Cancel or Wear look.
+	var fb: Array[Node] = foot.get_children().filter(func(n: Node) -> bool: return n is Button)
+	for i: int in fb.size() - 1:
+		(fb[i] as Button).focus_neighbor_right = fb[i].get_path_to(fb[i + 1])
+		(fb[i + 1] as Button).focus_neighbor_left = fb[i + 1].get_path_to(fb[i])
 
 
 func _foot_btn(text: String, pad: String, cb: Callable) -> Button:

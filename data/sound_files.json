@@ -1,0 +1,224 @@
+{
+ "_doc": "Recorded effects (audio/sfx/) by the name the game plays them under. autoload/Audio.gd puts them in place of the synthesized sound of that name. Mixed by tools/build_sounds.py; sources and licences: docs/ASSET_SOURCES.md. keep_for: a tag that still gets the synthesized sound (the scoop's layers).",
+ "sounds": {
+  "meteor_pass": [
+   "meteor_pass_1.ogg",
+   "meteor_pass_2.ogg",
+   "meteor_pass_3.ogg"
+  ],
+  "engine_blast": [
+   "engine_blast_1.ogg"
+  ],
+  "hull_flex": [
+   "hull_flex_1.ogg",
+   "hull_flex_2.ogg",
+   "hull_flex_3.ogg"
+  ],
+  "dome_break": [
+   "dome_break_1.ogg"
+  ],
+  "air_out": [
+   "air_out_1.ogg",
+   "air_out_2.ogg"
+  ],
+  "ship_alarm": [
+   "ship_alarm_1.ogg"
+  ],
+  "bay_release": [
+   "bay_release_1.ogg"
+  ],
+  "pod_door": [
+   "pod_door_1.ogg"
+  ],
+  "reentry": [
+   "reentry_1.ogg"
+  ],
+  "pod_fall": [
+   "pod_fall_1.ogg"
+  ],
+  "pod_crash": [
+   "pod_crash_1.ogg"
+  ],
+  "pod_hatch": [
+   "pod_hatch_1.ogg"
+  ],
+  "roar": [
+   "roar_1.ogg",
+   "roar_2.ogg",
+   "roar_3.ogg"
+  ],
+  "lift_off": [
+   "lift_off_1.ogg"
+  ],
+  "siren": [
+   "siren_1.wav"
+  ],
+  "charge": [
+   "charge_1.ogg"
+  ],
+  "impact": [
+   "impact_1.ogg",
+   "impact_2.ogg",
+   "impact_3.ogg"
+  ],
+  "whoosh": [
+   "whoosh_1.wav",
+   "whoosh_2.wav",
+   "whoosh_3.wav",
+   "whoosh_4.wav"
+  ],
+  "steam": [
+   "steam_1.wav",
+   "steam_2.wav",
+   "steam_3.wav"
+  ],
+  "hydraulic": [
+   "hydraulic_1.wav",
+   "hydraulic_2.wav",
+   "hydraulic_3.wav"
+  ],
+  "groan": [
+   "groan_1.wav",
+   "groan_2.wav",
+   "groan_3.wav"
+  ],
+  "clunk": [
+   "clunk_1.wav",
+   "clunk_2.wav",
+   "clunk_3.wav",
+   "clunk_4.wav"
+  ],
+  "thunk": [
+   "thunk_1.wav",
+   "thunk_2.wav",
+   "thunk_3.wav"
+  ],
+  "thud": [
+   "thud_1.wav",
+   "thud_2.wav",
+   "thud_3.wav",
+   "thud_4.wav"
+  ],
+  "crunch": [
+   "crunch_1.wav",
+   "crunch_2.wav",
+   "crunch_3.wav"
+  ],
+  "servo": [
+   "servo_1.wav",
+   "servo_2.wav",
+   "servo_3.wav",
+   "servo_4.wav"
+  ],
+  "zap": [
+   "zap_1.wav",
+   "zap_2.wav",
+   "zap_3.wav"
+  ],
+  "dig": [
+   "dig_1.wav",
+   "dig_2.wav",
+   "dig_3.wav"
+  ],
+  "click": [
+   "click_1.wav",
+   "click_2.wav",
+   "click_3.wav",
+   "click_4.wav"
+  ],
+  "tick": [
+   "tick_1.wav",
+   "tick_2.wav",
+   "tick_3.wav"
+  ],
+  "focus": [
+   "focus_1.wav",
+   "focus_2.wav",
+   "focus_3.wav"
+  ],
+  "buzz": [
+   "buzz_1.wav",
+   "buzz_2.wav",
+   "buzz_3.wav"
+  ],
+  "chime": [
+   "chime_1.wav",
+   "chime_2.wav",
+   "chime_3.wav"
+  ],
+  "ding": [
+   "ding_1.wav",
+   "ding_2.wav",
+   "ding_3.wav"
+  ],
+  "confirm": [
+   "confirm_1.wav",
+   "confirm_2.wav",
+   "confirm_3.wav"
+  ],
+  "buy": [
+   "buy_1.wav",
+   "buy_2.wav",
+   "buy_3.wav"
+  ],
+  "coin": [
+   "coin_1.wav",
+   "coin_2.wav",
+   "coin_3.wav"
+  ],
+  "sparkle": [
+   "sparkle_1.wav",
+   "sparkle_2.wav",
+   "sparkle_3.wav"
+  ],
+  "fanfare": [
+   "fanfare_1.wav",
+   "fanfare_2.wav"
+  ],
+  "rubber_duck": [
+   "rubber_duck_1.wav",
+   "rubber_duck_2.wav",
+   "rubber_duck_3.wav"
+  ],
+  "phone_ring": [
+   "phone_ring_1.wav"
+  ],
+  "tv_static": [
+   "tv_static_1.wav"
+  ],
+  "radio": [
+   "radio_1.wav",
+   "radio_2.wav",
+   "radio_3.wav"
+  ],
+  "cradle_drive": [
+   "cradle_drive_1.wav"
+  ],
+  "incoming": [
+   "incoming_1.ogg"
+  ],
+  "ark_arrive": [
+   "ark_arrive_1.ogg"
+  ],
+  "error": [
+   "buzz_1.wav",
+   "buzz_2.wav",
+   "buzz_3.wav"
+  ],
+  "upgrade": [
+   "confirm_1.wav",
+   "confirm_2.wav",
+   "confirm_3.wav"
+  ]
+ },
+ "loops": [
+  "cradle_drive"
+ ],
+ "keep_for": {
+  "scoop": [
+   "whoosh",
+   "servo",
+   "sparkle"
+  ]
+ }
+}

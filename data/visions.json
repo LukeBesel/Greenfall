@@ -1,0 +1,27 @@
+{
+	"_doc": "Rare old TVs that show Verdance as it was (story/vision_tvs.gd, vision_player.gd, vision_scenes.gd). slots: one TV per town on the way to the ending, in the order the player usually reaches them (site = town number, minute = about when, min_m / max_m = metres from that town's landing pad). Which vision a slot shows is shuffled by the save's seed. visions: oldest first; age numbers them in the Codex, scene picks the set, line is WREN's one line after it.",
+	"length_s": 20.0,
+	"tune_in_s": 1.6,
+	"fade_s": 1.4,
+	"static_out_s": 1.3,
+	"use_m": 2.8,
+	"hear_m": 24.0,
+	"wake_m": 70.0,
+	"warm_m": 26.0,
+	"open_m": 7.0,
+	"clear_m": 1.3,
+	"slots": [
+		{"site": 0, "minute": 20, "min_m": 34, "max_m": 78},
+		{"site": 9, "minute": 48, "min_m": 30, "max_m": 78},
+		{"site": 8, "minute": 70, "min_m": 30, "max_m": 78},
+		{"site": 2, "minute": 92, "min_m": 30, "max_m": 78},
+		{"site": 4, "minute": 115, "min_m": 30, "max_m": 78}
+	],
+	"visions": [
+		{"id": "sea", "age": 1, "scene": "sea", "name": "The warm sea", "desc": "Before there was land here, there was light and shallow water. Something very large lived in it, and was in no hurry.", "line": "vision_sea"},
+		{"id": "ferns", "age": 2, "scene": "ferns", "name": "The fern forest", "desc": "The sea went out and the ferns came up, as tall as houses. The herds walked under them for longer than anyone has counted.", "line": "vision_ferns"},
+		{"id": "birds", "age": 3, "scene": "birds", "name": "The first birds", "desc": "A river valley at sunrise, and the first wings over it. One day a city will stand on these banks.", "line": "vision_birds"},
+		{"id": "town", "age": 4, "scene": "town", "name": "A summer evening", "desc": "The Settlers put their tables out in the street and stayed until the lamps burned low.", "line": "vision_town"},
+		{"id": "leaving", "age": 5, "scene": "leaving", "name": "The last rocket", "desc": "Everyone who was going had gone. The wind came down the street and found something to play with.", "line": "vision_leaving"}
+	]
+}

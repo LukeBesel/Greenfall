@@ -907,7 +907,7 @@ func _effect(e: Dictionary) -> void:
 	var top: Vector3 = n.global_position + OrbitUp.up(n.global_position) * 1.6
 	match str(e["kind"]):
 		"duck":
-			Audio.play("quack", 1.0, -2.0)
+			Audio.play("rubber_duck", 1.0, -2.0)
 			_squash(anim)
 			Vfx.float_text(top, tr("QUACK!"), Color(1.0, 0.9, 0.3), 1.3, 1.2)
 			EventBus.toast.emit(_duck_hint(), "hint")

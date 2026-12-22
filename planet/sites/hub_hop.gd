@@ -847,8 +847,7 @@ func _leg(dir_a: Vector3, axis: Vector3, a0: float, a1: float, outbound: bool, t
 	_lift0 = ship.lift if outbound else 0.0
 	_cues.clear()
 	if outbound:  # the ship leaves the pad: one burn for the whole leg, never retriggered
-		Audio.play("thud", 0.6, -7.0, 0.0, "hop")
-		Audio.play("roar", 1.0, -6.0, 0.03, "hop")
+		Audio.play("lift_off", 1.0, -8.0, 0.03, "hop")
 		_feel(cam, 0.3, 0.25, 0.6, 0.9)
 	else:
 		Audio.play("roar", 0.85, -11.0, 0.03, "hop")

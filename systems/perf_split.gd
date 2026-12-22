@@ -125,17 +125,10 @@ func _setup(w: Node) -> void:
 	_cases.append(["SSIL low", func() -> Callable:
 		RenderingServer.environment_set_ssil_quality(RenderingServer.ENV_SSIL_QUALITY_LOW, true, 0.5, 4, 50.0, 300.0)
 		return func() -> void: RenderingServer.environment_set_ssil_quality(RenderingServer.ENV_SSIL_QUALITY_MEDIUM, true, 0.5, 4, 50.0, 300.0)])
-	if vp.scaling_3d_mode == Viewport.SCALING_3D_MODE_METALFX_TEMPORAL:
-		_cases.append(["full size with TAA, no MetalFX", func() -> Callable:
-			var was: float = vp.scaling_3d_scale
-			vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
-			vp.scaling_3d_scale = 1.0
-			vp.use_taa = true
-			return func() -> void:
-				vp.use_taa = false
-				vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_METALFX_TEMPORAL
-				vp.scaling_3d_scale = was])
-	_cases.append(["no TAA", _with(vp, &"use_taa", false)])
+	_cases.append(["no edge smoothing", _with(vp, &"screen_space_aa", Viewport.SCREEN_SPACE_AA_DISABLED)])
+	_cases.append(["FXAA", _with(vp, &"screen_space_aa", Viewport.SCREEN_SPACE_AA_FXAA)])
+	if vp.scaling_3d_mode == Viewport.SCALING_3D_MODE_METALFX_SPATIAL:
+		_cases.append(["full size, no MetalFX", _with(vp, &"scaling_3d_scale", 1.0)])
 	_cases.append(["3D scale 0.5", _with(vp, &"scaling_3d_scale", 0.5)])
 	_cases.append(["mesh LOD threshold 4", _with(vp, &"mesh_lod_threshold", 4.0)])
 	_cases.append(["no 3D", _with(vp, &"disable_3d", true)])
