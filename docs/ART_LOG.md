@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Inspect Seedling’s rear chute and bucket lift with the fast crew textures, then hand off slot 41. Follow with Drip, Parts Finder, Multibot and Skimmer.
+**Next step** — Check Drip’s four tank fittings, fill indicator and nozzle clearances for slot 42. Then Parts Finder, Multibot and Skimmer.
 
 ## Production art
 
@@ -192,6 +192,20 @@ The donor bonnet has a faded double stripe on one half and a riveted repair on t
 **Haul Bug** — 10,872 triangles stored including five alternatives and a 12-triangle `hb_carrier-convcolonly`. Uses the same three 2K maps and assembly method. Use `hb_guard` under the moving head. Retain `hb_feeler`, `hb_beacon`, `hb_body`, `hb_base`, `hb_patch`, `hb_guts`, `hb_fork`, `hb_clamp_l`, `hb_clamp_r`, `hb_tyre`, `hb_meter`, `hb_ring`, `hb_status`, `hb_lamps`, `hb_body_glow`, `hb_hub_glow`, `hb_pod` and `hb_pod_glow`. Keep the real bales on `Cargo`. Swap `hb_far_open` and `hb_far_carry` at the empty/loaded transition. For Hover use `hb_far_hover` and `hb_far_hover_carry`. `hb_far` is a fallback for an unmodified loader.
 
 **Eight-bale landing** — I matched the tyres to their axles, raised the deck and changed the clamp pads. In 107 recorded poses per finish the new assembly cleared the tyres, straps and bales with a **63 mm maximum visual drop at the wheels**. Without that limit I still saw tyre contact on 14 loaded poses per wheeled finish. See the following reproduction and pickup notes for the lead. The last frame of the load test uses the limit temporarily and moves Cargo with the body, with the bed height offset at +5 mm. The ground and vehicle shaders are unchanged.
+
+## Crew equipment · slots 41–45
+
+| Job | Body library | Near, assembled¹ | Far | Gameplay | Status |
+|---|---|---:|---:|---|---|
+| Seedling | [seedling.glb](../assets/helpers/seedling.glb) · 4,092 stored | 10,482 / 11,032 / 11,130 / 13,290 | 572 / 596 | [Verdance](bakeoff/codex/production/seedling41_lane.jpg) · [Detail](bakeoff/codex/production/seedling41_shop.jpg) | READY FOR REVIEW |
+
+¹ Restored, Salvage, Modern, Hover. Same open-eye counting method as Scoopie. All these helpers reuse its 2,048² crew colour, normal and ORM atlas. The game shots are crops at native resolution from a live Verdance session with the proposed meshes temporarily attached to the existing rigs. I checked the regular follow camera at 62° vertical, 7.25 m arm and −0.27 rad pitch. The lead still has to connect the art.
+
+**Assembly for the land crew** — Select just one replacement for `sc_body` at the original body pivot, in metres. Keep Scoopie’s other mechanical parts, ground contact, far meshes, live face, paint overrides and `_job_kit`. Use the GLB’s `Forge` surface directly. Leave off the extra `sc_guard` on the four job variants. Keep the body choice local to the unit so two workers with different jobs can stand together.
+
+**Distance switch** — The live role attachments created with `_mi` and `_rod` can stay visible beyond the worker’s 34 m cutoff. I tested giving those meshes the same visibility end and 3 m margin as `_wpart`. Set that before any shadow-only early exit. This removes 384–1,288 unnecessary triangles per distant unit. Keep the existing face and lamp behaviour.
+
+**Seedling** — `sc_body_seedling` adds a raised seed drum mount, a graduated inspection slot, band latches and a chute collar. The sprout and SEEDS stencil are the game’s. Checked all 107 captured poses on each finish, including the overhead throw. No moving part hit the new fittings. No role socket moves.
 
 ## Haul Bug · current game, for the lead
 
