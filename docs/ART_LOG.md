@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Verify the open carcass of tyre 03 at slot 12 from the front and back, then deliver the rusted barrels.
+**Next step** — Verify the dented teal steel drum in slot 13 and its two bungs at street distance, then deliver the fallen and crushed barrels.
 
 ## Production art
 
@@ -34,6 +34,7 @@ Each Game view uses the Verdance camera at 7.25 m, −0.27 rad and 62° vertical
 | Asset | Path | Triangles | Textures | Render | Known issues | Status |
 |---|---|---:|---|---|---|---|
 | Cracked tyre · peeled tread | [tyre_02.glb](../assets/litter/tyre_02.glb) · [Mesh](../assets/litter/tyre_02.res) | 796 | 2K · slot 11 | [Game](bakeoff/codex/production/tyre_02_game.jpg) · [Detail](bakeoff/codex/production/tyre_02_detail.jpg) | Wire ends are only on the full mesh | READY FOR REVIEW |
+| Cracked tyre · ruptured casing | [tyre_03.glb](../assets/litter/tyre_03.glb) · [Mesh](../assets/litter/tyre_03.res) | 792 | 2K · slot 12 | [Game](bakeoff/codex/production/tyre_03_game.jpg) · [Detail](bakeoff/codex/production/tyre_03_detail.jpg) | Split reads best facing the player | READY FOR REVIEW |
 
 ## Verdance field check · first ten
 
