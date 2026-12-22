@@ -2,14 +2,14 @@
 
 These are original, editable mesh and material sources. Keep them out of the game importer. The approval queue is in [the art log](../../../ART_LOG.md). Nothing here is submitted for review.
 
-## Resume with the workbench
+## Editable sources and remaining work
 
 Recheck the lead’s current assets and mount points before export. The last check used Godot 4.7.2. Keep the existing in-game Lumi and Juno unchanged. All five submitted workers and the other two approved workers use the crew atlas. Keep that atlas independent of the yard machines.
 
-| Source folder | What to reopen | What remains |
+| Source folder | What to reopen | Status and integration |
 |---|---|---|
-| [workbench](workbench/README.md) | Five near meshes plus five matching far meshes | Lay out the shared yard materials, bake both states and check the drawer, light, loose tools and sign in the live repair sequence. |
-| [bay](bay/README.md) | Shell, pad, switched indicators and a far assembly | Bake the same materials. Check the first Scoopie build, Haul Bug’s exit and the timer above the canopy. |
+| [workbench](workbench/README.md) | Five near meshes plus five matching far meshes | Submitted in slot 46. Retain the repair animation. The source includes the revised far drawer pulls. |
+| [bay](bay/README.md) | Shell, pad, switched indicators and a far assembly | Submitted in slot 47. The source includes the raised plate, service hardware and lamp details. See the placement checks in the log. |
 | [incinerator](incinerator/README.md) | Twenty shared parts covering five chest drop-off tiers | Bake the powered surfaces. Check the throw and press in-game. Preserve the feed event, audio and light timing. |
 | [shop](shop/README.md) | Display, entrance, interior, pavement and apartment | Complete the shared building textures. Check joined rows in the game for both growth states. |
 | [factory](factory/README.md) | Mill window and freight door | Use the same building sheet. Verify against the current factory wall grid and windows. |
@@ -18,7 +18,7 @@ The five landing yard machines have priority over the building drafts. After the
 
 ## How to read the mesh files
 
-Each NPZ is a ZIP of standard NumPy arrays. Open with NumPy’s `load` using `allow_pickle=False`. These files preserve the original authored positions, part groups, material masks and smoothing instructions before the GLB bake. They contain no executable code. The raster previews show construction only. The gameplay camera, final materials and lighting are still to do.
+Each NPZ is a ZIP of standard NumPy arrays. Open with NumPy’s `load` using `allow_pickle=False`. These files preserve the original authored positions, part groups, material masks and smoothing instructions before the GLB bake. They contain no executable code. The raster previews show construction only. See the art log for the latest gameplay views and lighting checks.
 
 | Key | Meaning |
 |---|---|

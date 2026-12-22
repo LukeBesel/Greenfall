@@ -1,8 +1,18 @@
 # Art log
 
-**Next step** — Submit slot 47, the [Bot Bay](bakeoff/codex/checkpoint/bay/README.md). Check the empty workshop, the live build light and its four-second shutoff, the order sign and both rollout paths on the yard atlas, then attach game-camera views. The chest incinerator, charger and signal tower follow.
+**Next step** — Finish [slot 48, the chest incinerator](bakeoff/codex/checkpoint/incinerator/README.md) on the shared yard atlas. Check the five tier swaps at the landing Depot, the mouth, the intake glow, the press stroke and reduced motion. Then test the charger and signal tower.
 
 ## Landing yard · slots 46–50
+
+### 47 · Bot Bay · READY FOR REVIEW
+
+[Model](../assets/yard/bot_bay.glb) · [Follow camera](bakeoff/codex/production/bay47_game.jpg) · [Rollout detail](bakeoff/codex/production/bay47_rollout.jpg) · [Side and rear](bakeoff/codex/production/bay47_workshop.jpg) · [Distance comparison](bakeoff/codex/production/bay47_range.jpg) · [Sources and sockets](bakeoff/codex/checkpoint/bay/README.md)
+
+The near bay draws 12,606 triangles idle or 12,822 powered. `BayShell` includes the badge, hoist, stowed arm, loaded shelves, terminal and frame. Keep `BayPad` in place and toggle the 18 indicators on its child `BayRing` with `yard_shaft`. `BayFar` replaces all three with 860 triangles on one surface. Total stored 13,718, including three optional box hulls. Keep the live colliders, anchors, light nodes and purchase logic. Remove `kit_state` and old material overrides from the two mesh nodes. Same 2K yard PBR set as slot 46, original work for Greenfall. The glTF validator reported zero errors and warnings.
+
+I checked the empty and powered workshop, both exit directions and the far mesh at 22.28 m and 28.39 m in temporary Verdance sessions. The follow camera used a 62° field of view and a 7.25 m arm at 10.68 m. The pad light and indicators were on at 3.99 s and off at 4.01 s. I raised the tread and turntable above the uneven paving and retested the supports over 128 angle intervals. The original travel height leaves at least 37 mm between the combined crew envelope and the upright hardware on level ground. A simulated 100 mm lift still left 7 mm of clearance. Prefer the near mesh during a build and keep it until the bay is under 70 pixels wide. The distance panels show both meshes at the same positions, full on the left.
+
+**Integration checks** — [Timer](bakeoff/codex/production/bay47_timer.jpg) shows the stock label obscured by the badge and the tested local position (0, 3.50, 0.50) clear of it. [Wheel height](bakeoff/codex/production/bay47_clearance.jpg) shows the approved bots at terrain height on the left and the tested lift on the right. The close views use those trial offsets. Scoopie at +96 mm was within 4 mm of all four contacts. Haul Bug at +94 mm, 0.43 m into rollout, had five wheels within 6 mm and one 29 mm above the lower paving. Follow the visual deck height onto the quay and taper the offset as the wheels leave it. No runtime changes here.
 
 **Handoff after 46** — The lead approved slots 1–40. The five helpers and this workbench are ready for review. The [Bot Bay](bakeoff/codex/checkpoint/bay/README.md) and [five incinerator tiers](bakeoff/codex/checkpoint/incinerator/README.md) have geometry but still need materials, validation and in-game checks. The charger and signal tower have mesh studies, with export, socket and light tests still to do. The [building studies](bakeoff/codex/checkpoint/README.md) need finished materials and field tests. Nature, decals and model icons follow the remaining buildings and stations. Lumi and Juno are unchanged.
 
