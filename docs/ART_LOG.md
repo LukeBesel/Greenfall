@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Ten pieces await review. Check the car, trolley and washer together on Verdance in daylight and at night. Finish the fridge when review space opens.
+**Next step** — Recheck the shadows of slots 28–30 on Verdance, then add the street and studio comparisons. Once reviews open, finish the fridge.
 
 ## Production art
 
@@ -63,15 +63,21 @@ Each Game view uses the Verdance camera at 7.25 m, −0.27 rad and 62° vertical
 
 ## Large junk
 
-**Engine handoff** — Use the Mesh link for batched street and pile pieces. Each Godot 4.7.2 ArrayMesh has one surface, a welded shadow mesh and eight custom distance levels. The counts run from the first reduction to High, Medium and Low near, then Ultra, High, Medium and Low far. High and Ultra share the near mesh. GLBs include the full model and one simple convex collision hull, counted separately below. They import as one visual mesh and a static collider. Use the collider for standalone solid props only. Each model has a Y-up ground pivot in metres, and one 2048² color, normal and packed ORM set shared across its nine levels. Use distinct asset keys to avoid replacing old save IDs.
+**Engine handoff** — Use the Mesh link for batched street and pile pieces. Each Godot 4.7.2 ArrayMesh has one surface, a welded shadow mesh and custom distance levels. The last seven counts are High, Medium and Low near, then Ultra, High, Medium and Low far. The three counts before those are for High, Medium and Low landmarks. High and Ultra share the near mesh. GLBs include the full model and one simple convex collision hull, counted separately below. They import as one visual mesh and a static collider. Use the collider for standalone solid props only. Each model has a Y-up ground pivot in metres, and one 2048² color, normal and packed ORM set shared across its nine levels. Use distinct asset keys to avoid replacing old save IDs.
 
 **Review views** — Game uses the actual High field mesh and material, 7.25 m camera distance, −0.27 rad pitch and 62° vertical field of view on the existing Poly Haven Worn Asphalt test surface (CC0). Detail and Back are close views of the full mesh. I checked the distance levels, including the Low far mesh at 30 m. Art and textures are original procedural work for Greenfall. The staging surface is excluded from the models.
 
+**Landmarks, slots 28–30** — [Low](bakeoff/codex/production/lm30_low.jpg) · [Medium](bakeoff/codex/production/lm30_medium.jpg) · [High](bakeoff/codex/production/lm30_high.jpg) · [Ultra](bakeoff/codex/production/lm30_ultra.jpg) · [Medium back](bakeoff/codex/production/lm30_medium_back.jpg) · [High back](bakeoff/codex/production/lm30_high_back.jpg)
+
+The three meshes now support all four landmark budgets in `SphereJunkView`. The 6K and 12K levels reuse existing parts and textures. Ultra uses the full mesh. Car wheel contrast is consistent across the reductions. I inspected all four presets with the game camera. I compared the vertex buffers, original triangle lists and matching shadow lists against the first delivery. All were unchanged. Each additional level is one index list and its shadow list.
+
+With 8,400 test pieces across 42 cells, the field and pile code passed 56 buffer checks, 828 sampled transforms and 24 material checks across four presets. In each run 271 pickups shrank, 1,200 were removed and 7,200 remained after rebuilding. The test measures correctness. Frame rate was outside its scope.
+
 | Asset | Path | Full + collision | Reduced triangles | Maps | Render | Known issues | Status |
 |---|---|---:|---|---|---|---|---|
-| Wrecked estate car | [car.glb](../assets/junk/car/car.glb) · [Mesh](../assets/junk/car/car.res) · [PBR](../assets/junk/car/car.tres) | 14,436 + 40 | 2600 / 698 / 496 / 320 / 240 / 180 / 112 / 80 | 2K | [Game](bakeoff/codex/production/car_game.jpg) · [Detail](bakeoff/codex/production/car_detail.jpg) · [Back](bakeoff/codex/production/car_back.jpg) | The open door and exposed hub simplify at distance. Low closes the broken windows. | READY FOR REVIEW |
-| Shopping trolley | [cart.glb](../assets/junk/cart/cart.glb) · [Mesh](../assets/junk/cart/cart.res) · [PBR](../assets/junk/cart/cart.tres) | 14,572 + 16 | 2870 / 700 / 500 / 320 / 236 / 180 / 116 / 80 | 2K | [Game](bakeoff/codex/production/cart_game.jpg) · [Detail](bakeoff/codex/production/cart_detail.jpg) · [Back](bakeoff/codex/production/cart_back.jpg) | The basket stays open. Wires thin out and the wheel forks become wedges at distance. | READY FOR REVIEW |
-| Washing machine | [washer.glb](../assets/junk/washer/washer.glb) · [Mesh](../assets/junk/washer/washer.res) · [PBR](../assets/junk/washer/washer.tres) | 14,632 + 28 | 2838 / 680 / 490 / 284 / 228 / 164 / 120 / 76 | 2K | [Game](bakeoff/codex/production/washer_game.jpg) · [Detail](bakeoff/codex/production/washer_detail.jpg) · [Back](bakeoff/codex/production/washer_back.jpg) · [Scale](bakeoff/codex/production/scale_30.jpg) · [Group](bakeoff/codex/production/scale_30_detail.jpg) | Allow 1.08 m of depth for the swung door. Far meshes simplify the drum, hose and broken fascia. | READY FOR REVIEW |
+| Wrecked estate car | [car.glb](../assets/junk/car/car.glb) · [Mesh](../assets/junk/car/car.res) · [PBR](../assets/junk/car/car.tres) | 14,436 + 40 | 12000 / 5998 / 2600 / 698 / 496 / 320 / 240 / 180 / 112 / 80 | 2K | [Game](bakeoff/codex/production/car_game.jpg) · [Detail](bakeoff/codex/production/car_detail.jpg) · [Back](bakeoff/codex/production/car_back.jpg) | The open door and exposed hub simplify at distance. Low closes the broken windows. | READY FOR REVIEW |
+| Shopping trolley | [cart.glb](../assets/junk/cart/cart.glb) · [Mesh](../assets/junk/cart/cart.res) · [PBR](../assets/junk/cart/cart.tres) | 14,572 + 16 | 12000 / 6000 / 2870 / 700 / 500 / 320 / 236 / 180 / 116 / 80 | 2K | [Game](bakeoff/codex/production/cart_game.jpg) · [Detail](bakeoff/codex/production/cart_detail.jpg) · [Back](bakeoff/codex/production/cart_back.jpg) | The basket stays open. Wires thin out and the wheel forks become wedges at distance. | READY FOR REVIEW |
+| Washing machine | [washer.glb](../assets/junk/washer/washer.glb) · [Mesh](../assets/junk/washer/washer.res) · [PBR](../assets/junk/washer/washer.tres) | 14,632 + 28 | 11996 / 5994 / 2838 / 680 / 490 / 284 / 228 / 164 / 120 / 76 | 2K | [Game](bakeoff/codex/production/washer_game.jpg) · [Detail](bakeoff/codex/production/washer_detail.jpg) · [Back](bakeoff/codex/production/washer_back.jpg) · [Scale](bakeoff/codex/production/scale_30.jpg) · [Group](bakeoff/codex/production/scale_30_detail.jpg) | Allow 1.08 m of depth for the swung door. Far meshes simplify the drum, hose and broken fascia. | READY FOR REVIEW |
 
 ## Verdance field check · slots 21–27 and full atlas
 
