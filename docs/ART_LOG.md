@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Test slots 21–27 together at street scale in the latest Verdance day and night lighting on Low and High. Ten pieces await review. Finish the fridge when a slot opens.
+**Next step** — Check the broken green bottle’s 80-triangle neck for intersecting faces in the native mesh. Compare a correction against the approved version in Godot. Ten pieces await review. Finish the fridge when a slot opens.
 
 ## Production art
 
@@ -123,7 +123,11 @@ With 8,400 test pieces across 42 cells, the field and pile code passed 56 buffer
 
 ## Verdance field check · slots 21–27 and full atlas
 
-I staged all seven revised pieces on the Verdance crossing in two fresh sessions on Low using the lead’s runtime and the art in `ba5a261cc`. I checked the in-game camera at 7.25 m, 62° vertical field of view and −0.27 rad pitch by day and at night. The closer view uses 5.9 m and −0.55 rad. Both tray floors clear the street. The amber opening, separate lid and curl of copper read at night, though the fine end of the wire is subtle. The Blender 5.3.1 view uses the source GLBs at the same relative sizes, including the folded foil seal and the hinge on the can. These are staged material checks. The live game chooses its own spawns.
+**Low and High meshes** — [Normal camera](bakeoff/codex/production/batch27_crossing.png) · [Closer view](bakeoff/codex/production/batch27_closer.png)
+
+I staged the seven pickups on the Verdance crossing with the runtime from `23c930055` and the art from `871107fc2`. The sheets show native pixels from two fresh Godot sessions. Each pair keeps the same Low lighting and camera, with the Low meshes on the left (2,130 triangles) and the High meshes on the right (3,292). The regular camera uses 7.25 m and −0.27 rad pitch. The closer view uses 5.9 m and −0.55 rad. Both use 62° vertical field of view and a 60 m far plane.
+
+Both tray floors clear the street. At night the coil keeps its outline, but its thin end and the loose glass chip blend into the pavement. The Blender view shows the source models at matching relative scale before the inner wall correction on the tin. The game chooses its own spawns.
 
 All 27 GLBs reference the same three 2048² maps. One of each piece totals 21,089 triangles at full detail. Successive totals are 13,009, 8,431, 6,309, 4,714, 3,150 and 2,122. All 189 index sets meet budget. The 8,400-instance test passed on all four quality settings in Compatibility mode. I checked 56 complete buffer states, 7,452 sampled transforms and 216 sets of loose and pile material bindings. Removing 1,200 instances left the correct 7,200 after streaming. This checks correctness only.
 
