@@ -65,6 +65,10 @@ msgstr "Requer base nível %d"
 msgid "Mk I"
 msgstr "Mk I"
 
+#: autoload/SaveManager.gd:331
+msgid "The game could not be saved. Check for free disk space."
+msgstr "Não foi possível salvar o jogo. Verifique se há espaço livre no disco."
+
 #: autoload/Settings.gd:15
 msgid "Move forward"
 msgstr "Avançar"

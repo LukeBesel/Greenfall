@@ -64,6 +64,10 @@ msgstr ""
 msgid "Mk I"
 msgstr ""
 
+#: autoload/SaveManager.gd:331
+msgid "The game could not be saved. Check for free disk space."
+msgstr ""
+
 #: autoload/Settings.gd:15
 msgid "Move forward"
 msgstr ""

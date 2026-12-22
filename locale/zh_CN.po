@@ -65,6 +65,10 @@ msgstr "需要基地等级 %d"
 msgid "Mk I"
 msgstr "Mk I"
 
+#: autoload/SaveManager.gd:331
+msgid "The game could not be saved. Check for free disk space."
+msgstr "无法保存游戏。请检查磁盘可用空间。"
+
 #: autoload/Settings.gd:15
 msgid "Move forward"
 msgstr "前进"

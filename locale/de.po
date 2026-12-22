@@ -65,6 +65,10 @@ msgstr "Benötigt Basisstufe %d"
 msgid "Mk I"
 msgstr "Mk I"
 
+#: autoload/SaveManager.gd:331
+msgid "The game could not be saved. Check for free disk space."
+msgstr "Das Spiel konnte nicht gespeichert werden. Prüfe, ob genug Speicherplatz frei ist."
+
 #: autoload/Settings.gd:15
 msgid "Move forward"
 msgstr "Vorwärts"
