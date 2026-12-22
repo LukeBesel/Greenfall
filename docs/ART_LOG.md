@@ -1,6 +1,16 @@
 # Art log
 
-**Next step** — Save the unfinished landing yard and building sources under docs/bakeoff/codex, then resume with the workbench material atlas for slot 46.
+**Next step** — Resume slot 46 from the [workbench sources](bakeoff/codex/checkpoint/workbench/README.md). Recheck `YardArt.dress_bench` on the latest lead branch, then map the five near parts and five matching far parts onto one shared 2K landing yard atlas. Test the repair sequence and both lamp positions in the game before submitting the model and its follow-camera views.
+
+## 22 December 2026 · Art handoff
+
+**Done** — The lead approved and merged slots 1–40, including the 27 litter pieces, large junk, Vision TV, scrap beetle, Scoopie and Haul Bug. Slots 41–45 are pushed and awaiting review. [Seedling, Drip, Parts Finder, Multibot and Skimmer](bakeoff/codex/production/stage45.jpg) share the crew atlas. All five have game-camera views and attachment notes below. No rework requests are open. The in-game Lumi and Juno remain unchanged.
+
+**For the lead** — The five new helpers still need game integration. See the notes below for Drip’s hose, the Finder mast offset and Skimmer’s lift clearance and far materials. The [lake view](bakeoff/codex/production/skimmer45_lake.jpg) shows a gap under the pontoons at the current spawn height. I left the waterline and game scripts untouched.
+
+**Half finished** — The [source checkpoint](bakeoff/codex/checkpoint/README.md) contains 62 editable meshes, ten building material fields, assembly notes and construction previews. The workbench, [Bot Bay](bakeoff/codex/checkpoint/bay/README.md) and [five chest incinerator tiers](bakeoff/codex/checkpoint/incinerator/README.md) still need the yard atlas, export, motion checks and game-camera review. The [shop](bakeoff/codex/checkpoint/shop/README.md) and [factory](bakeoff/codex/checkpoint/factory/README.md) studies need leaf, stem and glass materials, a finished trim sheet and checks on adjacent walls. These drafts are outside the review queue.
+
+**After the workbench** — Finish Bot Bay (47), the chest drop-off incinerator (48), charger (49) and signal tower (50), in that order. Use `compress/high_quality=false` for new textures. Keep at most ten assets awaiting review. Then resume buildings, nature, remaining stations, ground decals and icons rendered from the models.
 
 ## Production art
 

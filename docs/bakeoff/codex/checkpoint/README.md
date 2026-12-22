@@ -1,0 +1,38 @@
+# Planet 1 art in progress
+
+These are original, editable mesh and material sources. Keep them out of the game importer. The approval queue is in [the art log](../../../ART_LOG.md). Nothing here is submitted for review.
+
+## Resume with the workbench
+
+Recheck the lead’s current assets and mount points before export. The last check used Godot 4.7.2. Keep the existing in-game Lumi and Juno unchanged. All five submitted workers and the other two approved workers use the crew atlas. Keep that atlas independent of the yard machines.
+
+| Source folder | What to reopen | What remains |
+|---|---|---|
+| [workbench](workbench/README.md) | Five near meshes plus five matching far meshes | Lay out the shared yard materials, bake both states and check the drawer, light, loose tools and sign in the live repair sequence. |
+| [bay](bay/README.md) | Shell, pad, switched indicators and a far assembly | Bake the same materials. Check the first Scoopie build, Haul Bug’s exit and the timer above the canopy. |
+| [incinerator](incinerator/README.md) | Twenty shared parts covering five chest drop-off tiers | Bake the powered surfaces. Check the throw and press in-game. Preserve the feed event, audio and light timing. |
+| [shop](shop/README.md) | Display, entrance, interior, pavement and apartment | Complete the shared building textures. Check joined rows in the game for both growth states. |
+| [factory](factory/README.md) | Mill window and freight door | Use the same building sheet. Verify against the current factory wall grid and windows. |
+
+The five landing yard machines have priority over the building drafts. After the first three, match the level-three recharge pad and coil at `Outpost.CHARGER` in `automation/outpost.gd` and the live `YardArt.signal_tower` tiers. Check the lead’s latest station names before starting.
+
+## How to read the mesh files
+
+Each NPZ is a ZIP of standard NumPy arrays. Open with NumPy’s `load` using `allow_pickle=False`. These files preserve the original authored positions, part groups, material masks and smoothing instructions before the GLB bake. They contain no executable code. The raster previews show construction only. The gameplay camera, final materials and lighting are still to do.
+
+| Key | Meaning |
+|---|---|
+| `v` | XYZ in metres, Y up. Use the local coordinates as supplied. |
+| `f` | Zero-based triangular vertex indices, counterclockwise. |
+| `mat` | Per-face material and sRGB tint. An optional suffix after @ picks the tile or custom mark. |
+| `angle` | Per-face crease threshold in degrees. Split at material boundaries too. |
+| `pid` | Per-face solid ID for isolating pieces. |
+| `uv` | Buildings only. Three pairs per triangle in metres across a 3 m swatch. V grows down. The JSON next to each file groups part ranges. |
+
+## Materials
+
+For the yard use one shared sheet for the five machines. The geometry separates paint, machined steel, copper, rigid plastic, rubber, wood, cloth, concrete, screen glass and powered strips. Add sparse wear at exposed edges, darken joints and hand grips, and keep lettering out of the far meshes. Store colour, tangent-space normal and packed occlusion, roughness and metallic maps. Use `compress/high_quality=false` for every new texture. Check alignment on the unlit and lit states.
+
+The building material study is in `quay_fields.npz`. The ten existing fields have one six-channel uint8 array named `FIELD_rgborm` containing sRGB plus linear occlusion, roughness and metallic, and a signed 16-bit `FIELD_relief` array in micrometres. Bake normals from height in metres before packing. Each field covers 3 m. Allow 12 px of dilated padding inside each edge. Brick is 1,000 px across before padding. The others are 488 px.
+
+For the planned 2,048² trim sheet, use four 512 px columns. Brick fills the upper left two columns over the first two rows. Limestone and plaster finish row one. Paint and timber finish row two. Row three is paving, floor, iron and bronze. Row four is leaf, stem, glass and fittings. **Leaf, stem and glass are missing.** Test the tint multipliers, texture repeats, UV seams, normals and alpha ordering on adjacent pieces before considering an export.
