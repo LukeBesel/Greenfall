@@ -7,15 +7,18 @@
 - Seven songs were made on Suno's free plan, which does not allow commercial use (audio/songs/README.md, docs/steam/music_rights.json). Lucas, 22 Dec: keep using them for now. Before the game is sold: remake them on a paid plan, replace them, or launch with only our own 11 songs.
 - Two Steam accounts on one computer share the same save folder, so their saves can end up in each other's cloud (steam/steam_cloud.gd has no owner check; study: branch fable/verdance-F161-4f5366d, docs/fable/F164.md). Give each account its own save folder when the Steam extension goes in. Nobody can hit this today: the game ships without Steam.
 
-**In progress:** launch push with helpers, each on its own files.
+**Launch target:** an ordinary Windows laptop with built-in graphics must run this game (docs/PLAYTEST_REPORT.md). Lucas, 22 Dec: load and speed at least 50% better, ahead of new content.
+| What | Before | Now | Measured |
+|---|---|---|---|
+| First launch, waiting in all | 303 s | 82 s | exported Mac app, 1080p High |
+| Start to first picture | 7.3 s | 0.3 s | this Mac |
+| Later launch, title + New Game | 20 s | 17 s | exported Mac app: NOT there yet |
+| Low, processor slowed four times | 19 FPS | 40 FPS | this Mac, a simulation |
+| Windows laptop | High 8 to 13, Low 13 to 17 FPS, 67 to 78 s blank | UNTESTED on the new build | team/playtest |
 
-**Exact next step:** merge the running helpers as they report: first launch of the exported app (systems/shader_preheat.gd), pacing (data prices, docs/PACING.md), art slots 11 to 30 in streets and piles, scrap beetles, painted orders, controls and river loads. Then the full test suite, a new macOS build with a timed first launch, and speed (steady 60 FPS).
+**In progress, each on its own files:** later launches and long frames; Low preset with less on screen; memory; Codex's helpers 41 to 45; workbench, Bot Bay, then incinerator, charger and signal tower (slots 46 to 50). In the cloud: leftovers, translations, Steam text, film review, code review, QA.
 
-**Next feature after first launch, pacing and speed: visions on old TVs** (Lucas, 22 Dec: "Maybe rare tvs give you visions or flashbacks from history of what the planet use to be. not neccessarily human life either")
-- Build on what exists: story/tv_broadcast.gd (the rewatchable "Still Broadcasting" set in the yard), data/shards.json, the museum and the Codex. No second system.
-- First version, Verdance only: five rare TVs in dirty land and trash piles, seen by a flicker and heard by soft static before they are found. Lumi tunes one in and a vision of about 20 seconds plays: the real place as it was, then the static takes it back. Skippable, rewatchable in the Codex, saved.
-- What they show, oldest first, mostly not people: a shallow sea with drifting giants; a forest of tree-high ferns and herds; the first birds over the river; the Settlers' town on a summer evening; the last rocket leaving and the first litter blowing in. They must agree with docs/STORY_VERDANCE.md (the Settlers left 300 years ago; miners dug the world up).
-- Rare means one every 25 minutes or so on the way to the ending, never needed for progress. The set model comes from Codex's CRT monitor when it lands.
+**Exact next step:** review and commit the slices the helpers hand over, then export the Mac app with packed shaders (tools/pack_shader_cache.sh), time it again and take the Steam pictures (docs/steam/SCREENSHOTS.md).
 
 **Done on 22 Dec**
 1. About 150 fixes from old branches; docs and folders tidied; Lumi and Juno stay as they are in the game (Lucas chose option A).
@@ -33,10 +36,16 @@
 13. Pacing: longest wait for a typical player about 6 minutes in the model (docs/PACING.md). Requests cannot pay a jackpot.
 14. First start compiles shaders without long freezes. High runs at 50 to 60 FPS at 1080p on the M5 (docs/PERFORMANCE.md).
 
+15. Five rare TVs show visions of the planet's past (story/vision_*.gd, data/visions.json).
+16. About 100 recorded sounds; burning meteors in the film; controller-only play through nearly every screen by script.
+17. Codex's junk (21 to 36), beetle, Scoopie and Haul Bug in the game. Slots 1 to 51 approved.
+18. A find halfway through the west bank; the Depot costs less and is offered sooner.
+19. First picture at once, quick exit, first launch 73% shorter, half the physics ticks on slow computers.
+
 **Queue, ranked by what a player notices**
-1. A full playthrough from a new save to free play after the ending (helper running).
-2. Steady 60 FPS, also beside the biggest pile (helper running).
-3. Scripted walks: real bugs apart from stale checks (helper running).
+1. Later launches in half the time.
+2. The Windows laptop on the new build, then whatever it shows.
+3. Minutes 43 to 57 replayed with the cheaper Depot; money after the ending; a beat between base 6 and the ending (QA requests 11 to 14).
 4. macOS build, Steam screenshot list. No publishing without Lucas.
 5. Redo ui/pictures/ending_before.jpg with the new litter and light.
 
