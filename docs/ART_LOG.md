@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Test the lightest trolley meshes from both directions and on their side. Ten pieces await review. Finish the fridge when a slot opens.
+**Next step** — Check the torn corner of the roof panel across the four far meshes. Ten pieces await review. Finish the fridge when a slot opens.
 
 ## Production art
 
@@ -85,7 +85,7 @@ The standard quarter turn puts weight on the open doors. For a fall onto the opp
 | Piece | Local rotation (x, y, z, w) | Lift (m) | Spread (mm) |
 |---|---|---:|---:|
 | Car | (-0.768208, 0.0, 0.002069, 0.640198) | 0.946051 | 51.2 |
-| Trolley | (0.615876, 0.0, 0.369625, 0.695754) | 0.312333 | 36.0 |
+| Trolley | (0.615876, 0.0, 0.369625, 0.695754) | 0.312333 | 36.3 |
 | Washer | (-0.011717, 0.0, 0.706153, 0.707962) | 0.303454 | 3.6 |
 
 **Landmarks, slots 28–30** — [Low](bakeoff/codex/production/lm30_low.jpg) · [Medium](bakeoff/codex/production/lm30_medium.jpg) · [High](bakeoff/codex/production/lm30_high.jpg) · [Ultra](bakeoff/codex/production/lm30_ultra.jpg) · [Medium back](bakeoff/codex/production/lm30_medium_back.jpg) · [High back](bakeoff/codex/production/lm30_high_back.jpg)
@@ -97,7 +97,7 @@ With 8,400 test pieces across 42 cells, the field and pile code passed 56 buffer
 | Asset | Path | Full + collision | Reduced triangles | Maps | Render | Known issues | Status |
 |---|---|---:|---|---|---|---|---|
 | Wrecked estate car | [car.glb](../assets/junk/car/car.glb) · [Mesh](../assets/junk/car/car.res) · [PBR](../assets/junk/car/car.tres) | 14,436 + 40 | 12000 / 5998 / 2600 / 698 / 496 / 320 / 240 / 180 / 120 / 80 | 2K | [Game](bakeoff/codex/production/car_game.jpg) · [Detail](bakeoff/codex/production/car_detail.jpg) · [Back](bakeoff/codex/production/car_back.jpg) | The door stays ajar and the stripped brake remains visible. Far meshes close the side windows and simplify the wheels. | READY FOR REVIEW |
-| Shopping trolley | [cart.glb](../assets/junk/cart/cart.glb) · [Mesh](../assets/junk/cart/cart.res) · [PBR](../assets/junk/cart/cart.tres) | 14,572 + 16 | 12000 / 6000 / 2870 / 700 / 500 / 320 / 240 / 180 / 120 / 80 | 2K | [Game](bakeoff/codex/production/cart_game.jpg) · [Detail](bakeoff/codex/production/cart_detail.jpg) · [Back](bakeoff/codex/production/cart_back.jpg) | The rim and orange seat stay visible at distance. Far meshes use angular casters and fewer wires. | READY FOR REVIEW |
+| Shopping trolley | [cart.glb](../assets/junk/cart/cart.glb) · [Mesh](../assets/junk/cart/cart.res) · [PBR](../assets/junk/cart/cart.tres) | 14,572 + 16 | 12000 / 6000 / 2870 / 700 / 500 / 320 / 240 / 180 / 120 / 80 | 2K | [Game](bakeoff/codex/production/cart_game.jpg) · [Detail](bakeoff/codex/production/cart_detail.jpg) · [Back](bakeoff/codex/production/cart_back.jpg) | The stiffeners and orange seat now survive [Medium](bakeoff/codex/production/reverse30_medium_far_back_detail.jpg) and [Low on its side](bakeoff/codex/production/rest30_low_rest_far_detail.jpg). Distant casters are angular and the front grid drops out on Low. | READY FOR REVIEW |
 | Washing machine | [washer.glb](../assets/junk/washer/washer.glb) · [Mesh](../assets/junk/washer/washer.res) · [PBR](../assets/junk/washer/washer.tres) | 14,632 + 28 | 11996 / 5994 / 2838 / 680 / 490 / 320 / 228 / 164 / 120 / 76 | 2K | [Game](bakeoff/codex/production/washer_game.jpg) · [Detail](bakeoff/codex/production/washer_detail.jpg) · [Back](bakeoff/codex/production/washer_back.jpg) · [Scale](bakeoff/codex/production/scale_30.jpg) · [Group](bakeoff/codex/production/scale_30_detail.jpg) | Allow 1.08 m of depth for the swung door. Far meshes simplify the drum, hose and broken fascia. | READY FOR REVIEW |
 
 ## Verdance field check · slots 21–27 and full atlas
